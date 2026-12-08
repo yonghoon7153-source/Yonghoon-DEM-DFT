@@ -1,0 +1,204 @@
+{
+ "cases": [
+  {
+   "expect": "문제 0",
+   "id": "M00",
+   "ok": true,
+   "problems": []
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M01",
+   "n_problems": 4,
+   "ok": true,
+   "problems": [
+    "자체 검증 T16j tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[*]: 결과의 매개 nodeid 20 개 ≠ 기대 21 개 (순서 포함 · 더도 덜도 없음)",
+    "자체 검증 T16j tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]: 결과에 없음",
+    "자체 검증 41 개 ≠ 기대표 n_nodeids 42",
+    "결과 순서 ≠ NODEIDS_A 를 두 파일로 거른 순서 (133)"
+   ],
+   "what": "매개 자체 검증 하나가 빠짐"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M02",
+   "n_problems": 3,
+   "ok": true,
+   "problems": [
+    "자체 검증 T16j tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[*]: 결과의 매개 nodeid 22 개 ≠ 기대 21 개 (순서 포함 · 더도 덜도 없음)",
+    "결과 nodeid 집합 134 (results 134) ≠ 자체 검증 42 + 대상 91",
+    "결과 순서 ≠ NODEIDS_A 를 두 파일로 거른 순서 (133)"
+   ],
+   "what": "매개 자체 검증에 목록 밖 nodeid 하나가 더 있음"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M03",
+   "n_problems": 2,
+   "ok": true,
+   "problems": [
+    "자체 검증 T16j tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[*]: 결과의 매개 nodeid 21 개 ≠ 기대 21 개 (순서 포함 · 더도 덜도 없음)",
+    "결과 순서 ≠ NODEIDS_A 를 두 파일로 거른 순서 (133)"
+   ],
+   "what": "매개 자체 검증 둘의 순서가 바뀜"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M04",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "자체 검증 tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]: {'setup': 'passed', 'call': 'passed', 'teardown': 'passed'} · 계수 {'reserved': {'K1': 0, 'K2': 0, 'K3': 2, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}} ≠ 기대 {'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'reserved': {'K1': 0, 'K2': 0, 'K3': 1, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}}"
+   ],
+   "what": "매개 자체 검증 하나의 K3 예약 1 → 2"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M05",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "자체 검증 tests/test_c4a_callcount.py::test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table: {'setup': 'passed', 'call': 'failed', 'teardown': 'passed'} · 계수 {'reserved': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}} ≠ 기대 {'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'reserved': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}}"
+   ],
+   "what": "exact 자체 검증 하나의 call 이 failed"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M06",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "대상 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: ['exc_type']"
+   ],
+   "what": "대상 하나의 예외 형이 RuntimeError"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M07",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "대상 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: ['message', 'raised_stmt']"
+   ],
+   "what": "대상 하나의 기대 메시지와 stdout 이 어긋남"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M08",
+   "m08": {
+    "co_name_kept": "__init__",
+    "moved_to_line": 185,
+    "moved_to_qualname": "t_range",
+    "nodeid": "tests/test_reil_c4a.py::test_t11_the_recorder_keeps_20_keys_counts_overflow_and_reports_a_lower_bound",
+    "same_name_other_def_found": false,
+    "try1_checks_would_pass": true
+   },
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "대상 tests/test_reil_c4a.py::test_t11_the_recorder_keeps_20_keys_counts_overflow_and_reports_a_lower_bound: ['raised_qualname', 'raised_stmt']"
+   ],
+   "what": "대상 _WarnBox.__init__ 의 기록 줄을 다른 함수의 줄로 옮기고 co_name 은 그대로 — 파일 · 이름 끝 (1 차의 검사) 만 보면 통과하는 꼴 (옮긴 곳 = m08 칸)"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M09",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "대상 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: ['no_calls']"
+   ],
+   "what": "대상 하나에 실제 호출 시도 1"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M10",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "계수기 ok = False"
+   ],
+   "what": "계수기 ok false"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M11",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "stdout 끝줄 '=================== 90 failed, 43 passed in 60.47s (0:01:00) ===================' ≠ '91 failed, 42 passed in …'"
+   ],
+   "what": "stdout 끝줄 90 failed, 43 passed"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M12",
+   "n_problems": 2,
+   "ok": true,
+   "problems": [
+    "결과 순서 ≠ NODEIDS_A 를 두 파일로 거른 순서 (133)",
+    "자체 검증이 먼저가 아니다"
+   ],
+   "what": "대상 하나가 자체 검증보다 앞에"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M13",
+   "n_problems": 55,
+   "ok": true,
+   "problems": [
+    "골격 파일 scripts/reil_c4a_run.py 의 바이트 sha ≠ BOOTSTRAP_A (b0 봉인) — 일어난 곳을 볼 수 없다",
+    "대상 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: ['raised_qualname', 'raised_stmt']",
+    "대상 tests/test_reil_c4a.py::test_t02_gate_keys_are_int_and_agree_with_stage_a_and_str_keys_are_refused: ['raised_qualname', 'raised_stmt']",
+    "대상 tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[xlsx]: ['raised_qualname', 'raised_stmt']",
+    "대상 tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[util]: ['raised_qualname', 'raised_stmt']"
+   ],
+   "what": "골격 파일 바이트가 b0 봉인과 다름"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M14",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "수집 오류 · 건너뜀: {'errors': ['tests/test_reil_c4a.py: ImportError'], 'skips': []}"
+   ],
+   "what": "수집 오류 하나"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M15",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "대상 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: ['call_failed', 'exc_type', 'raised_file', 'raised_co_name', 'raised_qualname', 'raised_stmt']"
+   ],
+   "what": "대상 하나의 call 이 passed (예상 밖 통과)"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M16",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "계수기 머리의 실행용 표 ≠ B1_RECORD_A 의 결과 표 (C4A_ALLOW_RUN · sha)"
+   ],
+   "what": "계수기 머리의 실행용 표 sha 가 다름"
+  }
+ ],
+ "inputs_sha256": {
+  "B1_RECORD_A.json": "046c70855d6d905dd5a6c5d094e048a21cc95113b9d268661c0082389ccee6b3",
+  "BOOTSTRAP_A.json": "a0512f5658b1d80f2ad1cfb49406e723f9a76b07d7015ea7d799d885cd4d41f4",
+  "CALLS_RED_A.json": "f9c154e249dc4f740272332b6b45ca2ba92d378ef673eb0781de6ab2741076b9",
+  "EXPECT_A.json": "c5c1ea8054817e7933f37991606143d821bfcc50e8183c289966ff92941b9a40",
+  "NODEIDS_A.txt": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378",
+  "run.json": "045c486f5f9b3c6d0f1d9e85e05b6f6bbaeb5269032bfe8651f4b72c08b281fc",
+  "stdout.log": "f6c81658b2d3bd9fd5c83c247cce53411b0fa2942fb17d8db9cc38d0beea0c2c"
+ },
+ "judge_sha256": "6050029c99dc990d95a369bd3bd6ae38f40d24168fb2cab6902cadbb5004bd68",
+ "killed": 16,
+ "kind": "C4A_B2_JUDGE_MUTATION",
+ "n": 17,
+ "ok": true,
+ "tool_sha256": "8264405eeb8fa3e820bcac2a8631ef7ae869a8ab59184d752c5192ca6be3adb6"
+}

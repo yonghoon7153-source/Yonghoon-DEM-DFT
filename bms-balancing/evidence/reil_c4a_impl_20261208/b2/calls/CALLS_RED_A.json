@@ -1,0 +1,6692 @@
+{
+ "alias_audit": [],
+ "buckets": {
+  "tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly": {
+   "blocks": [],
+   "fork_children": [
+    {
+     "context": "fork",
+     "end_records": 1,
+     "exitcode_observed": 0,
+     "exitcode_recorded": 0,
+     "pid": 751,
+     "start_records": 1
+    }
+   ],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 2,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 2,
+     "returned": 2,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/762559064c1d52ca85d85e091f09c79b.jsonl",
+   "ledger_lines": 14,
+   "ledger_problems": [],
+   "ledger_sha256": "997e9002c8e60a464a96cbebda273449f002b42fbe8cfb57d87cef0c75a4c649",
+   "limits": {
+    "K1": 1,
+    "K2": 1,
+    "K3": 2,
+    "K4": 1,
+    "K5": 1,
+    "K6": 1,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_c",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 749,
+     "program": "selfcheck_python_c_pass",
+     "starttime": 31016
+    },
+    {
+     "by_pid": 742,
+     "cls": "git",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 750,
+     "program": "git",
+     "starttime": 31017
+    }
+   ],
+   "phases": {
+    "call": {
+     "K1": 1,
+     "K2": 1,
+     "K3": 2,
+     "K4": 1,
+     "K5": 1,
+     "K6": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/abf5a16ecfb15162db763c29b6755c63.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "6dd9836edb88ea7cbfd9c9e29a3de7f0710df66dd84add02b1b6320ea2ff5b8a",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 752,
+     "program": "subpytest",
+     "starttime": 31019
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/263cc0be2ecf5a8ef83fe0116cd1aae8.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "6a18bcf350c0fafb8a9448189e63403d0fe653438b8e9a05e68a250abe8ab09e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 760,
+     "program": "subpytest",
+     "starttime": 31139
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/9bac53552a8d94ffdfa6182a8f760fec.jsonl",
+   "ledger_lines": 4,
+   "ledger_problems": [],
+   "ledger_sha256": "3e52028aea072e83d5eeb4a538c467e854d291a5a80228ec34af23dd8f448186",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 1,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_c",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 759,
+     "program": "selfcheck_python_c_pass",
+     "starttime": 31137
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1,
+     "K4": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/d9ed5fc31fa0e2771d4037d6d77d3777.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "97fa7f37c481cbbfa62011681d7ef57031f5a2fe7c0259acd5003babb7ae3735",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 778,
+     "program": "subpytest",
+     "starttime": 31367
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/23b636f233e2cc519181f21518c8cc61.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "a725fdfcc1a898e854c4f54cb63408eff385b69fb232fa0676d7b0d2e58e87ae",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 770,
+     "program": "subpytest",
+     "starttime": 31250
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run": {
+   "blocks": [],
+   "fork_children": [
+    {
+     "context": "fork",
+     "end_records": 0,
+     "exitcode_observed": -9,
+     "exitcode_recorded": null,
+     "pid": 769,
+     "start_records": 1
+    }
+   ],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 0,
+     "unfinished": 1
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/b442ce4383ccfafe68168475f9b03b17.jsonl",
+   "ledger_lines": 6,
+   "ledger_problems": [],
+   "ledger_sha256": "58e9bbda301850448ba53d6cd993682e99be7ab21d947a0c1039e83a686ea474",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 1,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [],
+   "phases": {
+    "call": {
+     "K1": 1,
+     "K4": 1,
+     "K5": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid": {
+   "blocks": [],
+   "fork_children": [
+    {
+     "context": "fork",
+     "end_records": 1,
+     "exitcode_observed": 0,
+     "exitcode_recorded": 0,
+     "pid": 767,
+     "start_records": 1
+    }
+   ],
+   "kinds": {
+    "K1": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/118cf0f61f6b55d7543f86b1389e7e51.jsonl",
+   "ledger_lines": 8,
+   "ledger_problems": [],
+   "ledger_sha256": "5b3a521bb369096ee2f007acd79d05193c668c2dd0f61230c51f64a8ee0163b9",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 767,
+     "cls": "python_c",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 768,
+     "program": "selfcheck_python_c_pass",
+     "starttime": 31245
+    }
+   ],
+   "phases": {
+    "call": {
+     "K1": 1,
+     "K3": 1,
+     "K5": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/98ddbd4b4129aa41d3079dc5652edec6.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "faf5b4de49f29a6dd69a526a69e23db8f76933ef96b1559e5f3e07fbc2878ace",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 796,
+     "program": "subpytest",
+     "starttime": 31888
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/383934f1b20949b2afc22cde7b696da7.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "6a8c0d60f4fef6127b05e1a756d58652eafe7f98c9b631afd7514a3e1b04f75c",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 789,
+     "program": "subpytest",
+     "starttime": 31771
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/ed83c023e3f73441139f805563617b9c.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "bdb548c6e931cb94f3a6f1b6fc16a4b92b2c688dfdfb09b9f9f2d794502dc034",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_script",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": 786,
+     "pid": 786,
+     "program": "selfcheck_script_d",
+     "starttime": 31766
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/838896699c18213ec7177cc089c2ae86.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "5eceb6bd3e36d2240e64aa82b4affcfeb58b76134d4d4534aad45da563407d31",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 877,
+     "program": "subpytest",
+     "starttime": 33119
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/558a1eeecf75f54a0c368ea53f8671ba.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "04a3408e95aa9cdccdad82668ed9345544e72b7ad37e909328133d6512bcf7e3",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 884,
+     "program": "subpytest",
+     "starttime": 33237
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/c61125f0f8d70986864a9daa5e12b596.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "ab58878d56fdb98b001fe4ba6de8b60a33d504bf936ebe514d9c8712c85f90be",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 870,
+     "program": "subpytest",
+     "starttime": 33006
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/cb5a33e056d7f3528f2517ec0604bfab.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "ba2ccede340ca80f2824555a3ed157d0abe5312258c703beccd9dc9e5c656e95",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 891,
+     "program": "subpytest",
+     "starttime": 33345
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/d75fc6719812b703cf17c587eb526cc8.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "bec522016c389326548e9caf0f2cba827f770a01e8d3986f6a75fbcceb3bd5c9",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 909,
+     "program": "subpytest",
+     "starttime": 33575
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/471e4476cf1ca4895fe364ad769f1a61.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "b8bdc69f9b5409ed96a7643de67f93a783fbbcee39a281d770fce81ee2171c6f",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 901,
+     "program": "subpytest",
+     "starttime": 33463
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16h_spawn_and_forkserver_starts_are_blocked": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/e8a96d6fb0b02c6d66c00a0b2fe18824.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "38d909083f7f40cfd931cd9e3197358e6dbc5947f67bb8f988dc6ad601446506",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 916,
+     "program": "subpytest",
+     "starttime": 33683
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/0f224adf932c10e159afd8f7607b9e2e.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "1e83b7e9d3b9cf972a718c78bddce2883eac252b52f6ca86b2dbcc2ffb7d708f",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 923,
+     "program": "subpytest",
+     "starttime": 33791
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 2,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 2,
+     "returned": 2,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/405d9a478a5b25220de14788218e51fd.jsonl",
+   "ledger_lines": 4,
+   "ledger_problems": [],
+   "ledger_sha256": "c84f30deb77f8c59be3a90e10afe2e58b4b29dc0b99b15a5032483e5edd062a2",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 2,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 930,
+     "program": "subpytest",
+     "starttime": 33908
+    },
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 937,
+     "program": "subpytest",
+     "starttime": 34021
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 2
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[allow_sha_mismatch]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/ccb45647f384bdb2408979f362428e0d.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "5faae2108a5a1ec2e6b61d3475f20f42bed35e8734eb27ce2efe68c013c07d5e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1078,
+     "program": "subpytest",
+     "starttime": 34227
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_selfcheck_order]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/6d2d1ab46b366bec3b59babe5c200405.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "1d2f7bedd623e7507cd9a45721808d6568c62e24397b1ad6df9c9b5216420755",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1246,
+     "program": "subpytest",
+     "starttime": 35688
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_nonzero]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/b6d56b1e8e33839d65fb78fc65e67a5d.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "dfff9b7212e0ad5bc1589308575d2f70a0238756a9866ff080ee5a132a7dbf66",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1150,
+     "program": "subpytest",
+     "starttime": 34736
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_rows]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/2887f0f39e63f661e2b5d26ac2d2163b.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "2b686cd3cfe7ba39503433c65d340f0da7b1722ec66d0c0dc7ae64f3eb82ffc1",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1157,
+     "program": "subpytest",
+     "starttime": 34834
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_with_run_table]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/c7c82528063cc60fe6a4b2bdbee9f53d.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "72d891af4d3bc5830bf13b68633be6e48c7ae599864d8b1f6d4784c53ad1e2d3",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1122,
+     "program": "subpytest",
+     "starttime": 34329
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_without_collect_only]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/be1f35fa1125805942792712a8d09d9b.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "0e1bc77faa1deee84b2aa2ee9dc3f78b7349a6cc9f30a3a8bd9a6deae98abe77",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1211,
+     "program": "subpytest",
+     "starttime": 35138
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/fc6871b119714c33826d022ab05ecb89.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "6cc9310296c04cd83f99274fa9619bcc9d309353051e8cb1017bc3c4b69a028e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1267,
+     "program": "subpytest",
+     "starttime": 35992
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[disallowed_skip]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/159c7a7010f44fd0693436c896b944d7.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "7fe2d87c82da7de72c942e91711d2a396bc13b4fff8e57f47920d63a9d9c7c86",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1253,
+     "program": "subpytest",
+     "starttime": 35786
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/e542ff126359c297f2b4d2d33277bbf3.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "e747f62d9f07f3815dc01023b74f57c7673b08491b1d57e5e28e674006023d67",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1274,
+     "program": "subpytest",
+     "starttime": 36110
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/0f02b92b4e920b86d00b9c2fe6b2789a.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "c5d978ca4f86619ceda28cba41c6caab5902471bb4eb4de74827a12a805fdacd",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1068,
+     "program": "subpytest",
+     "starttime": 34129
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_order]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/113a15787b14dd5b181f593027c07829.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "c19f65fe7bec8b21ff854a379b924eb4e7fbe35e488da3bef55289f360f10b95",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1225,
+     "program": "subpytest",
+     "starttime": 35364
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_swap]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/dc1b127082cd7e64537b382a477a0865.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "15b00238a3c81434343c9469a83fba5b681e30c8c08076fae73785a94413cc2e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1218,
+     "program": "subpytest",
+     "starttime": 35241
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeids_sha_mismatch]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/0e27339ca2fc096cfc82d39b1f6f11e5.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "c6d6bad68a4ab1f384d7d46c871e19dce11d0d6a6f3678da70ca433f997dd1f2",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1204,
+     "program": "subpytest",
+     "starttime": 35040
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_selfcheck_not_first]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/30d97b8ca8c8587dd039e8e47212a343.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "70c40e1e42729ff0c7b0e78b1082e6554c9bd3351ea7cd258db8560c1b83e32b",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1232,
+     "program": "subpytest",
+     "starttime": 35477
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/065dd565dafb44f4aa70c5a1cd6fb4c4.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "1733b88d3deed326681b505f69cb1f12fab2036d956b9181e14a190f6217acc0",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1129,
+     "program": "subpytest",
+     "starttime": 34427
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_table_arg]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/a2392e0cfa614995b81b210b23157f96.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "909205ed7d8904fa61b02b6020666af6052510a5f80d66db3a49285f8d5d5a8f",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1136,
+     "program": "subpytest",
+     "starttime": 34530
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[selfcheck_failure_stops]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/e54c000d504c42c287c16c4852e54435.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "23501dbf6cb490fc26c0fdcd2dd4465b49e633c0d92f7eb188a3edb9f31dea0b",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1260,
+     "program": "subpytest",
+     "starttime": 35889
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[session_end_gap]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/be82a105a0475959c4325b839c99fd05.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "a7085af48c19513ffc29f52e74c8f07ba60b6a55861eaf2ea05fdafd97b34c7a",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1281,
+     "program": "subpytest",
+     "starttime": 36228
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_sha_mismatch]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/99bf5729b44b2333dce960cfbc074a0b.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "38ca4102db667df7f04338d01dcd32d9e69233aa8c440e997c3ecd01e9985b17",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1164,
+     "program": "subpytest",
+     "starttime": 34937
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/8d6d0cd21209ba6f67e799c4de946925.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "4d2341e2dc93ba81494f24d981909aedfdfc9892e73fdce611f370ee5b0c351d",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1143,
+     "program": "subpytest",
+     "starttime": 34638
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[unmatched_row]": {
+   "blocks": [],
+   "fork_children": [],
+   "kinds": {
+    "K1": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K2": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K3": {
+     "attempts": 1,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 1,
+     "returned": 1,
+     "unfinished": 0
+    },
+    "K4": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K5": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K6": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    },
+    "K7": {
+     "attempts": 0,
+     "blocked": 0,
+     "raised": 0,
+     "reserved": 0,
+     "returned": 0,
+     "unfinished": 0
+    }
+   },
+   "ledger": "ledger/f27b9d3c0f447c2d8bf822009424a252.jsonl",
+   "ledger_lines": 2,
+   "ledger_problems": [],
+   "ledger_sha256": "9ae0297db4225905d24761f6410e1756dbbded8ac16a65a9848dd84e9e736845",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "out_of_scope": [
+    {
+     "by_pid": 742,
+     "cls": "python_m",
+     "note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+     "pgid": null,
+     "pid": 1239,
+     "program": "subpytest",
+     "starttime": 35580
+    }
+   ],
+   "phases": {
+    "call": {
+     "K3": 1
+    }
+   },
+   "problems": []
+  }
+ },
+ "collect": {
+  "errors": [],
+  "skips": []
+ },
+ "head": {
+  "allow": {
+   "kind": "C4A_ALLOW_RUN",
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/b1/calls/ALLOW_A.json",
+   "sha256": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178"
+  },
+  "argv": [
+   "-rA",
+   "-p",
+   "no:cacheprovider",
+   "-p",
+   "tests.c4a_callcount",
+   "--rootdir",
+   "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "--c4a-mode",
+   "run",
+   "--c4a-allow",
+   "evidence/reil_c4a_impl_20261208/b1/calls/ALLOW_A.json",
+   "--c4a-allow-sha256",
+   "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+   "--c4a-calls",
+   "evidence/reil_c4a_impl_20261208/b2/calls",
+   "tests/test_c4a_callcount.py",
+   "tests/test_reil_c4a.py"
+  ],
+  "calls_dir": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/b2/calls",
+  "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+  "end_utc": "2026-12-08T07:13:55Z",
+  "exitstatus": 1,
+  "kind": "C4A_CALLS",
+  "main_pid": 742,
+  "mode": "run",
+  "plugin": {
+   "bytes": 79493,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/tests/c4a_callcount.py",
+   "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+  },
+  "pytest": "9.1.1",
+  "python": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "result_table": null,
+  "schema": "c4a-calls-v1",
+  "selfcheck_file": "tests/test_c4a_callcount.py",
+  "stage": "RED",
+  "start_utc": "2026-12-08T07:12:54Z",
+  "table": null
+ },
+ "installed": [
+  "scipy.optimize.minimize",
+  "pymoo.optimize.minimize",
+  "subprocess.Popen",
+  "os.kill",
+  "posix.kill",
+  "os.killpg",
+  "posix.killpg",
+  "multiprocessing.process.BaseProcess.start",
+  "multiprocessing.process.BaseProcess._bootstrap",
+  "openpyxl.load_workbook",
+  "openpyxl.open",
+  "openpyxl.reader.excel.load_workbook",
+  "pandas.read_excel",
+  "pandas.io.excel.read_excel",
+  "pandas.io.excel._base.read_excel"
+ ],
+ "items": [
+  "tests/test_c4a_callcount.py::test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table",
+  "tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly",
+  "tests/test_c4a_callcount.py::test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession",
+  "tests/test_c4a_callcount.py::test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers",
+  "tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test",
+  "tests/test_c4a_callcount.py::test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid",
+  "tests/test_c4a_callcount.py::test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run",
+  "tests/test_c4a_callcount.py::test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid",
+  "tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid",
+  "tests/test_c4a_callcount.py::test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group",
+  "tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked",
+  "tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid",
+  "tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution",
+  "tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test",
+  "tests/test_c4a_callcount.py::test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket",
+  "tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs",
+  "tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked",
+  "tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left",
+  "tests/test_c4a_callcount.py::test_t16h_spawn_and_forkserver_starts_are_blocked",
+  "tests/test_c4a_callcount.py::test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session",
+  "tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[allow_sha_mismatch]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_with_run_table]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_table_arg]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_nonzero]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_rows]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_sha_mismatch]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeids_sha_mismatch]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_without_collect_only]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_swap]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_order]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_selfcheck_not_first]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[unmatched_row]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_selfcheck_order]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[disallowed_skip]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[selfcheck_failure_stops]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]",
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[session_end_gap]",
+  "tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays",
+  "tests/test_reil_c4a.py::test_t02_gate_keys_are_int_and_agree_with_stage_a_and_str_keys_are_refused",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[xlsx]",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[util]",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[p0]",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[c6]",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[arrays_manifest]",
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[e3a]",
+  "tests/test_reil_c4a.py::test_t03_a_missing_input_or_a_missing_expected_value_is_refused_before_start",
+  "tests/test_reil_c4a.py::test_t04_changing_an_npy_and_its_local_manifest_together_is_still_caught",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-added]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-missing]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-changed]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-source_and_list]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-added]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-missing]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-changed]",
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-source_and_list]",
+  "tests/test_reil_c4a.py::test_t06_a_duplicate_in_place_of_a_run_hides_from_plan_counts_but_not_from_row_integrity",
+  "tests/test_reil_c4a.py::test_t07_127_and_129_rows_cancel_in_the_total_but_both_units_are_integrity_errors",
+  "tests/test_reil_c4a.py::test_t07_x0_or_run_id_different_from_the_plan_is_a_row_error",
+  "tests/test_reil_c4a.py::test_t07_legitimate_not_started_and_started_interrupted_rows_are_not_errors",
+  "tests/test_reil_c4a.py::test_t07_c2_a_row_whose_unit_differs_from_the_plan_is_a_row_error_and_the_original_row_is_kept",
+  "tests/test_reil_c4a.py::test_t08_legitimate_not_runs_are_counted_with_reasons_and_are_not_errors",
+  "tests/test_reil_c4a.py::test_t09_a_wave_1_global_stop_publishes_store_a_once_with_no_rho_entry_and_one_supervisor_line",
+  "tests/test_reil_c4a.py::test_t10_a_stop_inside_a_rho_wave_leaves_the_later_rho_unrun_and_every_wave_measures_to_the_same_deadline",
+  "tests/test_reil_c4a.py::test_t10_a_wave_with_at_most_60_s_left_is_not_started",
+  "tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[owned_alive_after_1]",
+  "tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[drain_ok_false]",
+  "tests/test_reil_c4a.py::test_t11_the_recorder_keeps_20_keys_counts_overflow_and_reports_a_lower_bound",
+  "tests/test_reil_c4a.py::test_t11_truncation_at_240_bytes_and_a_prefix_collision_make_the_distinct_count_inexact",
+  "tests/test_reil_c4a.py::test_t11_the_recorder_retains_only_its_five_slots_with_at_most_20_keys_of_240_bytes",
+  "tests/test_reil_c4a.py::test_t11_a_late_unknown_option_after_the_key_cap_is_still_a_structural_stop",
+  "tests/test_reil_c4a.py::test_t11_an_early_structural_error_partial_keeps_the_warning_counts_at_that_point",
+  "tests/test_reil_c4a.py::test_t11_the_run_aggregate_caps_truncated_keys_at_50_and_says_reevaluation_warnings_are_not_counted",
+  "tests/test_reil_c4a.py::test_t12_the_single_n5_judgment_classifies_samples_solver_error_exclusions_and_format_errors",
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[nan_wall]",
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[negative_wall]",
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[bool_n_eval]",
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[zero_n_eval]",
+  "tests/test_reil_c4a.py::test_t12_eligible_7_does_not_judge_and_8_does",
+  "tests/test_reil_c4a.py::test_t12_the_upper_median_and_the_strict_comparison_decide_the_cost_stop",
+  "tests/test_reil_c4a.py::test_t12_zero_evaluation_solver_error_rows_are_not_cost_samples",
+  "tests/test_reil_c4a.py::test_t12_a_unit_past_900_s_in_progress_is_a_reason_and_its_origin_is_the_snapshot_start",
+  "tests/test_reil_c4a.py::test_t12_late_completion_is_judged_by_the_tick_that_first_observes_it",
+  "tests/test_reil_c4a.py::test_t12_a_unit_closed_when_its_last_completion_is_seen_by_900_s_is_not_examined_again",
+  "tests/test_reil_c4a.py::test_t13_store_a_round_trips_and_is_published_exclusively",
+  "tests/test_reil_c4a.py::test_t13_a_write_failure_is_not_retried_and_makes_the_run_invalid",
+  "tests/test_reil_c4a.py::test_t13_end_record_carries_the_published_sha_and_a_failed_publish_is_attempted_once",
+  "tests/test_reil_c4a.py::test_t14_the_child_argv_is_fixed_and_carries_the_execution_request_not_the_implementation_request",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[no_section]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[unrelated_section]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[rejected]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[implementation_only]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[two_blocks]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[scope_differs]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_and_sha_swapped]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_sha_arg]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_body_changed]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_limits]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_sources_sha]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_inputs_sha]",
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_times]",
+  "tests/test_reil_c4a.py::test_t14_the_matching_execution_approval_launches_exactly_one_child",
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[data_sha]",
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[frame]",
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[pycache]",
+  "tests/test_reil_c4a.py::test_t14_check_4_after_the_child_exits_measures_the_stderr_file_and_refuses_handoff_over_the_limit",
+  "tests/test_reil_c4a.py::test_t14_run_a_refuses_an_unbound_execution_approval_before_start_with_the_same_record",
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[final_wave_alive]",
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_exitcodes]",
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_samples]",
+  "tests/test_reil_c4a.py::test_t15_outer_v3_watches_phase_a_with_the_28800_s_allowance_and_slices_that_cover_it",
+  "tests/test_reil_c4a.py::test_t15_outer_v3_keeps_the_e_steps_of_v2",
+  "tests/test_reil_c4a.py::test_t15_judge_v3_keeps_the_e_steps_of_v2_on_the_same_fixture",
+  "tests/test_reil_c4a.py::test_t15_judge_v3_lists_the_phase_a_items_and_unverified_items_are_false_on_an_empty_fixture",
+  "tests/test_reil_c4a.py::test_t15_judge_v3_handoff_list_is_empty_unless_execution_validity_is_true",
+  "tests/test_reil_c4a.py::test_t15_judge_v3_a_final_measurement_over_the_limit_after_the_launcher_returns_is_false",
+  "tests/test_reil_c4a.py::test_t15_judge_v3_a_changed_approval_section_text_is_false",
+  "tests/test_reil_c4a.py::test_t15_end_writer_v3_collects_phase_a_and_keeps_the_e_step_rows_of_v2",
+  "tests/test_reil_c4a.py::test_t17_bad_rows_from_the_final_drain_keep_the_first_reason_and_each_error_is_kept",
+  "tests/test_reil_c4a.py::test_t17_a_zero_evaluation_solver_error_row_is_not_a_row_error",
+  "tests/test_reil_c4a.py::test_t17_a_last_completion_at_900_5_s_by_t_end_is_exceeded_and_stops_without_touching_validity",
+  "tests/test_reil_c4a.py::test_t17_a_completed_row_without_t_end_is_undetermined_and_makes_the_run_invalid",
+  "tests/test_reil_c4a.py::test_t17_capacity_over_the_limit_when_remeasured_after_return_stops_and_invalidates",
+  "tests/test_reil_c4a.py::test_t17_with_no_global_stop_the_first_failure_in_p1_to_p6_order_is_the_reason_and_later_checks_still_run",
+  "tests/test_reil_c4a.py::test_t18_the_absolute_deadlines_are_made_once_from_their_origins",
+  "tests/test_reil_c4a.py::test_t18_preparation_past_d_prep_starts_no_wave_and_only_records",
+  "tests/test_reil_c4a.py::test_t18_the_last_wave_returning_after_d_clean_makes_the_run_invalid",
+  "tests/test_reil_c4a.py::test_t18_the_record_window_runs_from_t_rec0_to_d_rec_not_t_rec0_plus_900_s",
+  "tests/test_reil_c4a.py::test_t18_a_write_that_would_start_after_d_rec_is_not_started_and_files_already_written_keep_their_sha"
+ ],
+ "not_run": [],
+ "ok": true,
+ "out_of_scope_note": "분리 해석기 자식 안의 호출 · 손주 · git 내부 프로세스는 세지 않는다 (요청서 v4 §3 I7 · §9-6) — 생성 · 프로그램 신원 · 종료 · 그룹 빔만 본다",
+ "pre_configure_blocks": [],
+ "problems": [],
+ "results": {
+  "tests/test_c4a_callcount.py::test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16h_spawn_and_forkserver_starts_are_blocked": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[allow_sha_mismatch]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_selfcheck_order]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_nonzero]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_rows]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_with_run_table]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_without_collect_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[disallowed_skip]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_order]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_swap]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeids_sha_mismatch]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_selfcheck_not_first]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_table_arg]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[selfcheck_failure_stops]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[session_end_gap]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_sha_mismatch]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[unmatched_row]": {
+   "call": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:116:plan_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t02_gate_keys_are_int_and_agree_with_stage_a_and_str_keys_are_refused": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:122:gates_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_a_missing_input_or_a_missing_expected_value_is_refused_before_start": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[arrays_manifest]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[c6]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[e3a]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[p0]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[util]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[xlsx]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:159:input_binding_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t04_changing_an_npy_and_its_local_manifest_together_is_still_caught": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:152:check_arrays_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-added]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:157:frame_problems",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:157:frame_problems",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:157:frame_problems",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-source_and_list]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:157:frame_problems",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-added]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:137:load_sources_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:137:load_sources_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-missing]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:137:load_sources_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-source_and_list]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:137:load_sources_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t06_a_duplicate_in_place_of_a_run_hides_from_plan_counts_but_not_from_row_integrity": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:283:row_integrity_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t07_127_and_129_rows_cancel_in_the_total_but_both_units_are_integrity_errors": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:283:row_integrity_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t07_c2_a_row_whose_unit_differs_from_the_plan_is_a_row_error_and_the_original_row_is_kept": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:283:row_integrity_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t07_legitimate_not_started_and_started_interrupted_rows_are_not_errors": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:283:row_integrity_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t07_x0_or_run_id_different_from_the_plan_is_a_row_error": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:283:row_integrity_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t08_legitimate_not_runs_are_counted_with_reasons_and_are_not_errors": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:291:counts_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t09_a_wave_1_global_stop_publishes_store_a_once_with_no_rho_entry_and_one_supervisor_line": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t10_a_stop_inside_a_rho_wave_leaves_the_later_rho_unrun_and_every_wave_measures_to_the_same_deadline": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t10_a_wave_with_at_most_60_s_left_is_not_started": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[drain_ok_false]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[owned_alive_after_1]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_a_late_unknown_option_after_the_key_cap_is_still_a_structural_stop": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1047:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_an_early_structural_error_partial_keeps_the_warning_counts_at_that_point": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1047:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_the_recorder_keeps_20_keys_counts_overflow_and_reports_a_lower_bound": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1047:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_the_recorder_retains_only_its_five_slots_with_at_most_20_keys_of_240_bytes": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1047:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_the_run_aggregate_caps_truncated_keys_at_50_and_says_reevaluation_warnings_are_not_counted": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:300:warnings_summary_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t11_truncation_at_240_bytes_and_a_prefix_collision_make_the_distinct_count_inexact": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1047:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[bool_n_eval]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[nan_wall]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[negative_wall]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[zero_n_eval]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_unit_closed_when_its_last_completion_is_seen_by_900_s_is_not_examined_again": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_a_unit_past_900_s_in_progress_is_a_reason_and_its_origin_is_the_snapshot_start": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_eligible_7_does_not_judge_and_8_does": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_late_completion_is_judged_by_the_tick_that_first_observes_it": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_the_single_n5_judgment_classifies_samples_solver_error_exclusions_and_format_errors": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py:1073:cost_sample_judgment",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_the_upper_median_and_the_strict_comparison_decide_the_cost_stop": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t12_zero_evaluation_solver_error_rows_are_not_cost_samples": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:206:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t13_a_write_failure_is_not_retried_and_makes_the_run_invalid": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:309:publish_store_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t13_end_record_carries_the_published_sha_and_a_failed_publish_is_attempted_once": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t13_store_a_round_trips_and_is_published_exclusively": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:309:publish_store_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[data_sha]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[frame]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[pycache]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_check_4_after_the_child_exits_measures_the_stderr_file_and_refuses_handoff_over_the_limit": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[final_wave_alive]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_exitcodes]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_samples]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_run_a_refuses_an_unbound_execution_approval_before_start_with_the_same_record": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:174:check_approval_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_the_child_argv_is_fixed_and_carries_the_execution_request_not_the_implementation_request": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:142:build_argv",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_the_matching_execution_approval_launches_exactly_one_child": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_inputs_sha]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_limits]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_sources_sha]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_times]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[implementation_only]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[no_section]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[rejected]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_and_sha_swapped]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_body_changed]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_sha_arg]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[scope_differs]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[two_blocks]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[unrelated_section]": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py:150:measure_inputs",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_end_writer_v3_collects_phase_a_and_keeps_the_e_step_rows_of_v2": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt:26:step_row",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_judge_v3_a_changed_approval_section_text_is_false": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:76:section_unchanged",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_judge_v3_a_final_measurement_over_the_limit_after_the_launcher_returns_is_false": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:64:final_measure",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_judge_v3_handoff_list_is_empty_unless_execution_validity_is_true": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:58:handoff_list",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_judge_v3_keeps_the_e_steps_of_v2_on_the_same_fixture": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:52:judge",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_judge_v3_lists_the_phase_a_items_and_unverified_items_are_false_on_an_empty_fixture": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:52:judge",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_outer_v3_keeps_the_e_steps_of_v2": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt:38:watch_plan",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t15_outer_v3_watches_phase_a_with_the_28800_s_allowance_and_slices_that_cover_it": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt:38:watch_plan",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_a_completed_row_without_t_end_is_undetermined_and_makes_the_run_invalid": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_a_last_completion_at_900_5_s_by_t_end_is_exceeded_and_stops_without_touching_validity": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_a_zero_evaluation_solver_error_row_is_not_a_row_error": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_bad_rows_from_the_final_drain_keep_the_first_reason_and_each_error_is_kept": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_capacity_over_the_limit_when_remeasured_after_return_stops_and_invalidates": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t17_with_no_global_stop_the_first_failure_in_p1_to_p6_order_is_the_reason_and_later_checks_still_run": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:253:__init__",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t18_a_write_that_would_start_after_d_rec_is_not_started_and_files_already_written_keep_their_sha": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t18_preparation_past_d_prep_starts_no_wave_and_only_records": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t18_the_absolute_deadlines_are_made_once_from_their_origins": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:181:deadlines_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t18_the_last_wave_returning_after_d_clean_makes_the_run_invalid": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  },
+  "tests/test_reil_c4a.py::test_t18_the_record_window_runs_from_t_rec0_to_d_rec_not_t_rec0_plus_900_s": {
+   "call": {
+    "c4a": [],
+    "exc_type": "NotImplementedError",
+    "exc_where": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py:359:execute_a",
+    "outcome": "failed"
+   },
+   "setup": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   },
+   "teardown": {
+    "c4a": [],
+    "exc_type": null,
+    "exc_where": null,
+    "outcome": "passed"
+   }
+  }
+ },
+ "stopped": null
+}
