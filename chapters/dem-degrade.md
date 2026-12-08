@@ -4,73 +4,73 @@
 
 > 균열, 박리, 응력에 따른 계면 저항 변화.
 
-## 장 서문 — 사이클 열화는 입계 균열과 계면 화학이 함께 만든다
+## 장 서문 — 사이클 열화는 접촉 손실과 계면 분해가 얽혀 일어난다
 
-*읽기 카드 48편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-06 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
+*읽기 카드 49편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
 
-전고체 복합양극이 사이클 중 용량을 잃는 경로는 세 갈래로 모인다. 첫째는 활물질 2차입자의 입계 균열, 둘째는 활물질과 고체전해질 사이의 접촉 손실, 셋째는 계면의 화학 분해다. [근거: Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Jung et al. 2019 (`jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb`); Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`)]
+고체전지 복합양극이 사이클 중 성능을 잃는 경로로 활물질과 고체전해질의 접촉 손실, 입자 균열, 계면 화학분해가 함께 보고된다. [근거: Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`); Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`)]
 
-입자 강도, 균열 위치, 접촉 손실의 크기는 측정과 모델로 꽤 정해졌다. 그러나 한 셀의 저항 증가를 기계 몫과 화학 몫으로 나눈 연구는 아직 없다. [근거: Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`); Heenan et al. 2020 (`heenan2020_nmc811_calendering_defects_cycling_cracking_multiscale_xct`); Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`); Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`)]
+무엇이 언제 일어나는지는 영상과 임피던스 분해로 꽤 드러났다. 그러나 저항 증가에서 기계 몫과 화학 몫을 한 셀 안에서 나눈 연구는 아직 없다. [근거: Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`)]
 
-압력은 잃은 접촉을 되찾는 수단이면서 활물질 응력을 키우는 원인이기도 하다. 그래서 제조압인지 작동압인지를 가려 읽어야 한다. [근거: Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`); Park et al. 2026 (`park2026_thiolene_sbr_binder_assb`); Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`)]
+입자와 전해질의 강도, 인성 값은 측정 규약과 스케일에 따라 크게 달라 모델 입력으로 옮기기 전에 조건부터 맞춰야 한다. [근거: Hiramatsu · Oka 1966 (`hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`)]
 
-### 입자는 어디서 깨지나
+### 접촉은 어떻게 사라지나
 
-NMC 2차입자의 강도는 측정 기하와 전기화학 이력에 따라 크게 달라진다. Wheatcroft et al. 2023은 pristine NMC811 강도를 평판에서 207 ± 49 MPa, 원뿔팁에서 67 ± 21 MPa로 적었다. 같은 논문에서 4.3 V까지 충전한 입자는 11 ± 4 MPa에서 깨졌다. Dang et al. 2019의 NMC111도 첫 탈리튬화 뒤 Weibull 평균 강도가 22 MPa로 떨어졌다. 두 값은 모두 Hiramatsu·Oka 1966의 두 점하중 식에서 나왔지만 계수가 다르다. 검토 측은 두 값을 깨지는 하중으로 바꿔 견주어야 한다고 본다. [근거: Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`); Hiramatsu · Oka 1966 (`hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load`)]
+충전 중 활물질이 수축하면 고체전해질이 빈자리를 메우지 못해 입자 둘레에 틈이 생긴다. Koerver et al. 2017은 첫 충전 뒤 NCM-811 입자 둘레가 벌어진 모습을 SEM으로 보였다. 원문은 이 틈을 활물질의 격자 수축과 연결했다. Bucci et al. 2018의 해석 모델은 대부분의 물성 조합에서 부피 ~7.5 % 변화면 박리가 시작된다고 예측했다. 원문은 식에 입자 크기가 없어 입자를 작게 해서는 개시를 막을 수 없다고 적었다. [근거: Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`)]
 
-균열은 제조 단계와 충전 단계 두 곳에서 생긴다. Heenan et al. 2020은 운전 전 캘린더링 시트에서 결함 없는 입자를 69.8 %로 셌다. Zhang et al. 2023은 균열 분율이 원분말의 0.12 %에서 압연 뒤 7.13 %로 커진다고 적었다. Parks et al. 2023은 충전 전에 균열이 없던 입자를 충전하자 부피가 평균 +19 % 늘었고, 그 대부분이 중심에서 시작한 입계 균열의 공극이라고 보고했다. 어느 경우든 균열은 주로 입계를 따라 난다. [근거: Heenan et al. 2020 (`heenan2020_nmc811_calendering_defects_cycling_cracking_multiscale_xct`); Zhang et al. 2023 (`zhang2023_pfib_multiscale_imaging_4d_thick_cathode`); Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Sedlatschek et al. 2026 (`sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile`)]
+손실된 접촉의 양뿐 아니라 그 손실이 놓인 자리도 성능을 가른다. Shi et al. 2020에서 복합양극 공극은 순환 전 2.87 vol%에서 50회 후 9.50 vol%로 늘었고, 입자 곁의 공극이 판상 균열로 이어졌다. 원문은 접촉 손실이 입자 한쪽에 몰리면 리튬이 남은 접점까지 더 멀리 가야 한다고 해석했다. Lee et al. 2025는 단입자 계산에서 접촉이 한쪽에 몰리면 급수축이 더 일찍 온다고 보였다. 실제 전극에서는 작은 LPSCl을 쓴 쪽의 사이클 후 평균 둘레 피복률이 78.8%로 큰 LPSCl의 57.2%보다 높았다. [근거: Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`); Lee et al. 2025 (`lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model`)]
 
-### 계면은 어떻게 벌어지나
+### 저항은 어디서 커지나
 
-활물질과 고체전해질 사이의 접촉은 사이클 중 줄어들고, 그 손실의 일부는 압력으로 되돌릴 수 있다. Koerver et al. 2017은 첫 충전 뒤 NCM-811 입자 둘레에서 전해질과의 경계가 벌어진 것을 보았고, 원문은 이를 충전 중 격자 수축과 연결했다. Shi et al. 2020에서 복합양극 공극률은 순환 전 2.87 vol%에서 50회 후 9.50 vol%로 늘었다. 같은 셀에 300 MPa를 다시 가하자 방전용량이 약 80 mAh g⁻¹까지 돌아왔다. 검토 측은 이 결과가 셀 전체의 전기화학 회복일 뿐, 양극 접촉면이 복원된 것을 본 것은 아니라고 본다. [근거: Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`)]
+임피던스를 전송선 모형이나 DRT로 나눈 연구들은 대개 이온저항보다 계면저항이 크게 자란다고 보고한다. Yun et al. 2023에서 LPSCl 양극의 R_int는 341.7에서 982.3 Ω·cm²로 커졌다. Wang et al. 2026의 건식 후막 양극에서도 R_ct2가 83.8에서 939.7 Ω cm²로 커졌다. 이 양극에서 한 사이클 안의 입자 간 접촉 피크 D1은 안정했고, 원문은 열화를 계면 화학분해로 설명했다. 검토 측은 D1 안정이 한 사이클 안에서만 성립한다고 본다. [근거: Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`); Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`)]
 
-박리가 언제 시작되고 얼마나 해로운지는 주로 모델이 답했다. Bucci et al. 2018의 해석 모델은 박리 면적이 같더라도 연속된 박리가 흩어진 박리보다 평균 FPT를 훨씬 크게 늘린다고 적었다. Lee et al. 2025는 피복률이 같아도 접촉이 몰린 경우 표면 급수축이 1,211 s에, 고르게 퍼진 경우 1,480 s에 시작된다고 계산했다. 실제 전극에서 2C 100사이클 뒤 평균 둘레 피복률은 작은 LPSCl을 쓴 쪽이 78.8%, 큰 LPSCl을 쓴 쪽이 57.2%였다. 두 결과는 접촉의 양뿐 아니라 배치도 계면을 좌우한다는 쪽을 가리킨다. 다만 실제 박리 시각은 어느 쪽도 측정하지 않았다. [근거: Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`); Lee et al. 2025 (`lee2025_localized_cathode_contact_kinetic_delamination_chemomechanical_model`)]
+같은 계면저항 증가를 기계 쪽으로 읽는 연구도 있어 해석이 갈린다. Kang et al. 2023은 음극만 Li-In으로 바꾼 셀에서 R_int가 28.8에서 170.4 Ω·cm²로 오르고 NCA 입계 균열이 생겼다고 보고했다. 원문은 그 원인을 음극이 양극에 전달한 응력으로 보았다. Gandla et al. 2026 총설은 균열이 만든 접촉 손실이 용량 감소를 지배한다고 판정했다. 반대로 Jung et al. 2019는 전위 없이 숙성만 해도 베어 NCM의 입계 이온 저항이 389 Ω 늘었다고 보였고, Koerver et al. 2017의 검토 측은 양극측 저항만으로 두 원인의 몫을 나눌 수 없다고 본다. [근거: Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Jung et al. 2019 (`jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`)]
 
-### 기계냐 화학이냐
+### 활물질은 얼마나 약한가
 
-저항을 성분별로 나눈 실험들은 대개 이온망보다 계면 쪽 저항이 크게 자란다고 보고한다. Kang et al. 2023에서 Li-In 셀의 양극 계면저항 R_int는 28.8에서 170.4 Ω·cm²로 커졌지만, 이온저항은 거의 그대로였다. Wang et al. 2026의 건식 후막 양극에서도 계면 전하이동 저항 R_ct2가 83.8에서 939.7 Ω cm²로 커졌고, 분리막 벌크 저항은 거의 변하지 않았다. 그런데 원인 해석은 두 논문이 갈린다. Kang et al. 2023은 음극 부피변화가 동적 접촉과 NCA 입계 균열을 부른다고 보았고, Wang et al. 2026은 사후 SEM에서 박리가 보이지 않았다며 계면 화학분해를 원인으로 꼽았다. 검토 측은 Wang et al. 2026에서 접촉이 안정했다는 관측이 한 사이클 안에서만 성립한다고 본다. [근거: Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`)]
+다결정 Ni-rich 2차입자는 입계를 따라 깨지고, 첫 충전만으로도 강도가 크게 떨어진다. Dang et al. 2019에서 NMC111 2차입자의 Weibull 평균 강도는 pristine 188 MPa에서 첫 탈리튬화 뒤 22 MPa로 떨어졌다. Wheatcroft et al. 2023은 NMC811 강도가 평판에서 207 ± 49 MPa, 원뿔팁에서 67 ± 21 MPa로 접촉 기하에 따라 갈린다고 보고했다. 두 강도는 Hiramatsu and Oka 1966의 강도 식을 서로 다른 계수로 쓴 명목값이다. 검토 측은 계수를 맞춘 뒤에야 두 값을 견줄 수 있다고 본다. [근거: Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Hiramatsu · Oka 1966 (`hiramatsu1966_tensile_strength_irregular_piece_sphere_point_load`)]
 
-화학 반응만으로도, 그리고 전해질의 종류에 따라서도 열화를 주도하는 성분이 바뀐다. Jung et al. 2019는 전위를 걸지 않고 SOC 0에 두기만 해도 40 h 뒤 베어 NCM의 입계 이온 저항이 389 Ω 늘고, LiNbO₃ 코팅 NCM은 21 Ω 느는 데 그쳤다고 적었다. Yun et al. 2023에서는 LPSCl 양극의 계면 저항과 할라이드 LIC 양극의 이온수송 저항이 각각 주로 커졌고, 원문은 LIC 쪽 원인을 가압 균열로 보았다. Kang et al. 2026은 분해가 균열을 부르고, 균열로 새로 드러난 표면이 다시 분해되는 되먹임 고리로 두 과정을 묶었다. Koerver et al. 2017은 두 몫을 따로 측정하지 않았고, Gandla et al. 2026은 한 셀의 임피던스 성장을 기계 몫과 화학 몫으로 나눈 연구가 아직 없다고 적었다. [근거: Jung et al. 2019 (`jung2019_cathode_electrolyte_chemical_reaction_sulfide_assb`); Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`); Kang et al. 2026 (`kang2026_intertwined_electrochemo_mechanical_sulfide_assb_review`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`)]
+충전 중 균열은 격자 변형과 입계 응력에서 시작하지만, 제조 단계의 결함과 섞여 있다. Parks et al. 2023은 같은 입자를 충전 전후로 찍었고, 2차입자 부피가 평균 +19 % 늘어난 몫의 대부분이 입계 균열 공극이었다. Heenan et al. 2020은 사이클 전 캘린더링 시트에서도 결함 없는 입자가 Material 1에서 69.8 %에 그쳤다고 보고했다. Jung et al. 2023에서는 입계가 없는 단결정 NCM이 ASSB 150 사이클 유지율 84.9 %로 다결정의 65.6 %보다 높았고 균열도 적었다. [근거: Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Heenan et al. 2020 (`heenan2020_nmc811_calendering_defects_cycling_cracking_multiscale_xct`); Jung et al. 2023 (`jung2023_single_crystal_ncm_morphology`)]
 
-### 압력의 두 얼굴
+### 파괴 물성의 스케일 차
 
-작동압은 계면 접촉을 지키는 대신 활물질 응력을 키운다. Taghikhani et al. 2025의 2D 모형에서는 적층압이 계면 균열을 줄였다. 검토 측이 그림에서 읽은 충전 용량은 무압일 때 150.7, 40 MPa일 때 185.7 mAh g⁻¹였다. Ben Hadj Ali et al. 2026의 한 방향 결합 3D 모델에서는 68 MPa가 반쪽 셀의 팽창을 줄이는 대신 AM 평균 응력을 키웠다. Kang et al. 2023과 Kang et al. 2025는 사이클 중 확산 유발 응력이 GPa급이어서 수백 MPa 수준의 압력보다 훨씬 크다고 보았다. 검토 측은 이 결론을 사이클 중 균열에만 한정해 읽는다. [근거: Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`); Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Kang et al. 2025 (`kang2025_toughened_bimodal_nca_lzo`)]
+Li₆PS₅Cl의 영률과 파괴인성은 측정 스케일과 시편 밀도에 따라 크게 달라진다. Song et al. 2025는 다공 펠릿의 mm 시편에서 E 4.7 ± 1.1 GPa, K_Ic 0.17 ± 0.03 MPa·m^½를 얻었고, 원문은 이 값이 나노압입 문헌값보다 크게 낮다고 적었다. Perera 2024는 SPS로 조밀화한 Li₆PS₅Cl에서 K_IC 0.669 ± 0.033 MPa m^0.5를 쟀다. Xie et al. 2024의 입계 K_Ic 0.038 MPa√m은 문헌 탄성값과 입계 E 감소 가정을 넣은 파생값이라 계산된 인성으로 인용할 수 없다. [근거: Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`); Perera 2024 (`perera2024_fracture_toughening_solid_electrolytes_thesis`); Xie et al. 2024 (`xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes`)]
 
-제조압과 낮은 작동압은 서로 다른 축으로 읽어야 한다. So et al. 2021의 연성 입자 DEM에서는 제조압이 높을수록 Si 팽창에 따른 SE 균열과 영구 전도도 감소가 작았다. Alabdali et al.의 DEM은 등방 저압 압밀이 단축 고압 압밀과 비슷한 전도도를 내면서도 입자 응력을 크게 낮춘다고 적었다. Park et al. 2026에서는 0.3 MPa로 작동할 때 가교 SBR 바인더가 접착 강화형보다 용량과 수명을 더 개선했다. Jun et al. 2026의 전도성 바인더도 5 MPa에서는 PVDF를 앞섰지만, 70 MPa에서는 순위가 뒤집혔다. [근거: So, Inoue, Hirate, Nunoshita, Ishikawa, Tsuge 2021 (`so2021_dem_fabrication_degradation_ductile_particles`); Alabdali et al. (`dem_mechanical_stresses_ssb_electrode_cycling`); Park et al. 2026 (`park2026_thiolene_sbr_binder_assb`); Jun et al. 2026 (`jun2026_ppma_econductive_binder_si_lowpressure_assb`)]
+활물질의 인성도 무엇을 어떻게 쟀느냐에 따라 범위가 넓다. Xu et al. 2017에서 NMC532 이차입자의 계면 파괴인성은 0.102 ± 0.03 MPa·m^½로 소결 펠릿 0.309 ± 0.04 MPa·m^½의 약 3분의 1이었다. Stallard et al. 2022 리뷰는 강도 자료에서 다결정 NMC333의 K_IC를 0.05–0.3 MPa·m^½로 추정했고, 검토 측은 이를 결함 크기 가정에 기댄 범위로 본다. Sedlatschek et al. 2026은 NMC811 입계를 직접 당겨 특성강도 745 MPa를 얻었지만, 시편은 셋뿐이다. [근거: Xu et al. 2017 (`xu2017_nmc532_nanoindentation_modulus_hardness_toughness`); Stallard et al. 2022 (`stallard2022_cathode_mechanical_properties_review`); Sedlatschek et al. 2026 (`sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile`)]
 
-### 물성값은 척도를 탄다
+### 압력은 득인가 실인가
 
-고체전해질의 영률과 파괴 물성은 측정 척도에 따라 크게 달라진다. Song et al. 2025가 다공 Li₆PS₅Cl 펠릿을 mm 크기 시편으로 잰 영률은 4.7 ± 1.1 GPa로, 같은 재료의 나노압입 문헌값 28.0 GPa보다 훨씬 낮았다. Xie et al. 2024의 DFT는 Li₆PS₅Cl의 입계 분리 일이 bulk 벽개 에너지보다 낮을 수 있다고 보았다. 다만 이 논문의 파괴 인성은 문헌 탄성값과 가정을 넣어 얻은 파생값이다. 검토 측은 Li et al. 2026의 총설이 4.7 GPa를 치밀체 값들과 부류 표시 없이 한 표에 섞었다고 본다. [근거: Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`); Xie et al. 2024 (`xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes`); Li et al. 2026 (`li2026_electrochemomechanical_coupling_asslmb_review`)]
+모델들은 적층압이 계면 분리를 줄인다는 방향에서는 대체로 같지만, 그 대가는 다르게 그린다. Taghikhani et al. 2025의 2D phase-field 모형에서는 적층압이 계면 균열을 줄여 충전 용량을 지켰고, 검토 측은 효과가 0 MPa와 5 MPa 사이에서 거의 다 나타나는 문턱형으로 읽는다. Ben Hadj Ali et al. 2026의 한 방향 결합 3D 모델에서는 68 MPa가 두께 팽창을 줄이는 대신 활물질 응력을 키웠다. Kang et al. 2023과 Kang et al. 2025는 확산 유발 응력이 GPa급이어서 수백 MPa 압력은 사이클 중 균열에 기여가 작다고 보았다. Kalnaus et al. 2023 총설은 외부 압력이 양극 안에 국소 고전단 영역을 만들어 균열을 더 낼 수 있다고 적었다. [근거: Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`); Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Kang et al. 2025 (`kang2025_toughened_bimodal_nca_lzo`); Kalnaus et al. 2023 (`kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review`)]
 
-모델이 입력하는 파괴에너지는 같은 뿌리에서 나온 경우가 많다. Bucci et al. 2017은 팽창 7.5 % 미만과 SE 파괴에너지 4 J/m² 이상을 함께 만족하면 균열이 억제된다고 적었는데, 이 모델의 G_c 추정은 glassy Li₂S-P₂S₅ 값에서 환산한 것이다. 검토 측은 Taghikhani et al. 2025가 쓴 LPSC G_c 2.785 J m⁻²도 Li₂S–P₂S₅ 유리의 파괴 인성에서 온 값이라고 본다. 활물질 쪽 사정도 비슷하다. Stallard et al. 2022의 다결정 NMC333 K_IC 0.05–0.3 MPa·m^½은 결함 크기를 결정립의 절반으로 가정해 강도에서 거꾸로 계산한 범위다. [근거: Bucci et al. 2017 (`bucci2017_chemomech_failure_assb_cycling_czm`); Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Stallard et al. 2022 (`stallard2022_cathode_mechanical_properties_review`)]
+실용 적층압 영역에서는 바인더가 접촉을 지키는 수단으로 시험되고 있다. Gandla et al. 2026은 실용 기준 ≤2 MPa에서 장기 검증된 코팅이 없다고 적었다. Park et al. 2026은 0.3 MPa에서 가교 SBR이 접착 강화형보다 용량과 수명을 크게 개선했다고 보고했지만, 70 MPa에서는 바인더 차이가 작았다. Jun et al. 2026의 전도성 바인더도 5 MPa 부근에서만 PVDF를 앞섰고, 70 MPa에서는 순위가 뒤집혔다. [근거: Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Park et al. 2026 (`park2026_thiolene_sbr_binder_assb`); Jun et al. 2026 (`jun2026_ppma_econductive_binder_si_lowpressure_assb`)]
 
 ### 이 장의 값
 
 | 값 | 표기 | 근거 |
 |---|---|---|
-| NMC811 pristine 평판 명목강도 | 207 ± 49 MPa | Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) |
-| NMC111 pristine Weibull 평균 강도 | 188 MPa | Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`) |
-| NMC811 입계 특성강도, 미세인장 | 745 MPa | Sedlatschek et al. 2026 (`sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile`) |
-| NMC811 충전 뒤 2차입자 부피 증가 | +19 % | Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`) |
-| 복합양극 공극률, 순환 전·10회·50회 | 2.87 / 3.23 / 9.50 vol% | Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`) |
+| NMC111 2차입자 pristine 평균 강도 | 188 MPa | Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`) |
+| NMC811 2차입자 평판 명목강도 | 207 ± 49 MPa | Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) |
+| 박리 개시 부피변화(해석 모델) | ~7.5 % | Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`) |
+| NMC 복합양극 공극(순환 전·10회·50회) | 2.87 / 3.23 / 9.50 vol% | Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`) |
+| NMC811 2차입자 충전 부피팽창 평균 | +19 % | Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`) |
+| NCM-LPSCl 사이클 후 계면 저항 | 982.3 Ω·cm² | Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`) |
 | 건식 후막 양극 R_ct2, 50 사이클 | 939.7 Ω cm² | Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`) |
-| 다공 Li₆PS₅Cl 펠릿 벌크 영률 | 4.7 ± 1.1 GPa | Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`) |
-| SE 균열 방지 AM 팽창 임계(모델) | ΔV ≤ 7.5 % | Bucci et al. 2017 (`bucci2017_chemomech_failure_assb_cycling_czm`) |
+| 다공 Li₆PS₅Cl 벌크 파괴인성 | 0.17 ± 0.03 MPa·m^½ | Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`) |
 
 ### 아직 열린 문제
 
-- 셀 저항 증가 가운데 접촉 손실과 계면 분해가 각각 얼마를 차지하는지는 아직 나뉘지 않았다. Kang et al. 2023은 입계 균열과 동적 접촉을, Wang et al. 2026은 화학분해를 원인으로 꼽아 해석이 갈린다. [근거: Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`); Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`)]
-- 고체전해질이 무를수록 유리한지를 두고 모델들이 엇갈린다. Bucci et al. 2017은 compliant SE가 사이클 중 더 잘 깨진다고 보았다. Bucci et al. 2018은 무른 SE가 박리 개시를 늦추지만 핵생성 뒤 전파는 불안정하게 만든다고 적었다. 반면 Li et al. 2026이 정리한 Farzanian 모형은 E < 20 GPa인 황화물이 결함을 억제한다고 보았다. [근거: Bucci et al. 2017 (`bucci2017_chemomech_failure_assb_cycling_czm`); Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`); Li et al. 2026 (`li2026_electrochemomechanical_coupling_asslmb_review`)]
-- 응력이 전기화학에 미치는 크기는 모델마다 자릿수가 다르다. Sun et al. 2026의 2D 모형은 기계 과전압이 방전 상태에서 ≈ −100 mV에 이른다고 적었다. Ben Hadj Ali et al. 2026의 3D 양방향 결합 모델에서 검토 측이 읽은 평균 과전압 차는 약 2.3 mV다. 검토 측은 두 값이 ≈50배 차이 나며, Sun et al. 2026에는 기계 결합만 끈 대조 계산이 없다고 본다. [근거: Sun et al. 2026 (`sun2026_ssb_interface_electromechanical_gaps_account`); Ben Hadj Ali et al. 2026 (`benhadjali2026_fully_coupled_chemomech_stress_3d_assb_cathode`)]
-- 입자 강도와 균열 측정의 대부분은 액체 전해질 반쪽셀 이력을 거친 입자에서 나왔다. 고체전해질 안에서 사이클한 입자에 같은 값을 쓸 수 있는지는 확인되지 않았다. Jung et al. 2023은 ASSB에서 단결정이 다결정보다 덜 깨진다는 방향을 보였지만, 균열 정도는 정성 비교에 그친다. [근거: Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Xu et al. 2017 (`xu2017_nmc532_nanoindentation_modulus_hardness_toughness`); Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`); Jung et al. 2023 (`jung2023_single_crystal_ncm_morphology`)]
+- 저항 증가에서 기계 몫과 화학 몫을 한 셀 안에서 나눈 연구는 아직 없다. Gandla et al. 2026은 균열이 만든 접촉 손실을, Wang et al. 2026은 계면 화학분해를 주된 원인으로 보아 결론이 갈린다. [근거: Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`); Wang et al. 2026 (`wang2026_dryprocess_thick_cathode_failure_ncm94`); Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`)]
+- 적층압이 사이클 균열을 줄이는지 키우는지는 정해지지 않았다. Taghikhani et al. 2025의 모형에서는 압력이 계면 균열을 줄였지만, Pei et al. 2025의 산화물 모델에서는 음극이 더 뜨거울 때 압력을 높이자 균열 면적이 커졌고 Kalnaus et al. 2023은 외부 압력이 균열을 더 낼 수 있다고 적었다. [근거: Taghikhani et al. 2025 (`taghikhani2025_electrochemomechanical_phase_field_fracture_assb_composite_cathode`); Pei et al. 2025 (`pei2025_assb_abnormal_thermal_crack_dendrite`); Kalnaus et al. 2023 (`kalnaus2023_ssb_critical_role_of_mechanics_stress_relief_review`); Ben Hadj Ali et al. 2026 (`benhadjali2026_oneway_chemomech_stress_stack_pressure_3d_assb_cathode`)]
+- 순환한 활물질의 강도와 인성 값은 대부분 액체 전해질 반쪽셀에서 얻은 것이라 황화물 전고체 조건의 값은 비어 있다. [근거: Dang et al. 2019 (`dang2019_nmc111_secondary_particle_flat_punch_fracture_strength`); Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`); Xu et al. 2017 (`xu2017_nmc532_nanoindentation_modulus_hardness_toughness`); Parks et al. 2023 (`intergranular_cracking_nmc811_jmca2023`)]
+- Li₆PS₅Cl의 영률은 다공 벌크 4.7 GPa, FEM 입력 22.1 GPa, 국소 FS 32.8 GPa, 조밀 압입 37.8 ± 0.8 GPa로 퍼져 있어 모델에 넣을 값의 부류가 정해지지 않았다. [근거: Song et al. 2025 (`song2025_porous_argyrodite_modulus_fracture_toughness`); Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`); Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`); Perera 2024 (`perera2024_fracture_toughening_solid_electrolytes_thesis`)]
 
 ### 먼저 읽을 논문
 
-1. Gandla et al. 2026 (`gandla2026_layered_cathode_degradation_diagnostics_review`) — 진단 신호, 기전, 완화책을 한 사슬로 엮고 기계 몫과 화학 몫이 나뉘지 않았다는 공백을 적어, 장 전체의 지도 역할을 한다.
-2. Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) — 입자 강도가 접촉 기하와 충전 상태에 따라 어떻게 달라지는지를 한 실험에서 보여 주고, 강도 규약 문제도 함께 드러낸다.
-3. Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`) — 공극 증가, 접촉 손실 면적, 재가압 회복을 한 계에서 측정해 접촉 손실 논의의 실험 기준점이 된다.
-4. Kang et al. 2023 (`kim2023_chemomech_failure_highstrain_anode`) — 음극만 바꾼 비교와 TLM 저항 분해로 기계 응력과 계면 열화가 얽히는 방식을 보여 준다.
-5. Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`) — 박리 개시 임계와 박리 배치의 효과를 해석식 설계맵으로 정리해, 뒤의 계산 논문들을 읽을 틀을 준다.
+1. Koerver et al. 2017 (`koerver2017_capacity_fade_ssb_interphase_chemomechanics_ncm811_thiophosphate`) — 계면 반응의 흔적과 입자 둘레 틈이 같은 양극에 함께 나타나 이 장의 쟁점이 여기서 출발한다.
+2. Bucci et al. 2018 (`bucci2018_mechanical_instability_interface_delamination`) — 박리가 시작되는 조건을 닫힌 식으로 주어 이후 실험과 모델이 기준선으로 삼는다.
+3. Shi et al. 2020 (`shi2020_assb_cathode_contact_loss_fib_sem_tomography`) — 공극과 접촉 손실을 3D로 세고 재가압으로 용량 일부가 돌아옴을 보인 실측이다.
+4. Yun et al. 2023 (`yun2023_deciphering_degradation_halide_vs_sulfide`) — 전해질 종류에 따라 계면 반응과 이온수송 중 지배 인자가 바뀌는 대조를 보여 준다.
+5. Wheatcroft et al. 2023 (`wheatcroft2023_nmc811_secondary_particle_fracture_insitu_sem`) — 입자 강도가 접촉 기하와 충전 상태에 따라 얼마나 변하는지와 강도 규약 문제를 함께 보여 준다.
 
 ## 이 장의 논문 (49편)
 
