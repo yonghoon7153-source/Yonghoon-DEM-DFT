@@ -4271,3 +4271,18 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   판정 도구의 변이 검사 `c/mutation_judge_c.json`: 진짜 입력 문제 0 · 변이 16 모두 잡힘.
 - **밝힘:** 고치지 않은 작은 항목 (각 검토의 NIT · 실행 요청 단계로 넘기는 것) 은 d 의 결과 검토 발송문에 모은다 (`c/notes/C_WORKING_STATE.md` 의 목록 · 검토 넷의 원문).
 - **다음:** d (v4 §7 d) — `seal-sources-a` (SOURCES_A · FRAME) · 끝 기록 (세 실행 · sha 사슬) · 비밀 검사 · 커밋 · push · 결과 § · 결과 검토 발송문 → 멈춤.
+
+## §158 C4-A d — seal-sources-a rc 0 (SOURCES_A `a2f7169e…` · FRAME `bf873b2d…`) · 끝 기록 (실행 유효성 true · sha 사슬 일치) · 사후 RES-IF1 rc 0 · 결과 보고서 · 결과 검토 발송문 · 멈춤 (1저자 결정 대기) (2026-12-08 UTC · 덧붙임 — 위 §0–§157 은 그대로)
+
+- **d ① `seal-sources-a` (1 회 · `evidence/reil_c4a_impl_20261208/d/run_seal.py` · 실행 전 커밋 `e3ead19`):** 봉인 venv python `-I -B` · b1 과 같은 env · 0.174 s · rc 0 · stderr 0 B →
+  `d/sources/SOURCES_A.json` `a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e` (run-a 가 import 하는 소스 7) ·
+  `d/sources/SOURCES_A_FRAME.json` `bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278` (launcher · 외곽 · 판정기 · 끝 기록 작성기 v3 — 4).
+  목록의 구현 파일 sha = `c/IMPL_FINAL.json` (GREEN 이 시험한 바이트) = 지금 바이트. 목록 자체는 신뢰의 근거가 아니다 — 목록 sha 는 결과 검토를 거쳐 실행 요청서의 결속 블록에 적는다.
+- **d ② 끝 기록 `d/END_RECORD_A.json` (`48fe4e9a…`):** 세 실행 (b1 COLLECT · b2 RED · c GREEN) 의 기록 · 계수기 산출 · RES-IF1 확인 넷 · 판정 · sha 사슬 (v4 §7 d) ·
+  봉인 목록 = IMPL_FINAL = 지금 바이트 → **실행 유효성 true · 어긋남 0**.
+- **사후 RES-IF1 확인 (`gates/post_d.json` · v4 가 요구하지 않은 것):** rc 0 · 대상 8 같음 · 1.358 s — GREEN · 봉인 실행 뒤에도 봉인 venv 의 RECORD 밖 0 · 0. 기록 커밋 `1ce9079`.
+- **결과 보고서 `docs/REIL_C4A_IMPL_RESULT_20261208.md` (20,799 B · `193a4cba…`) · 발송문 `docs/REIL_C4A_IMPL_RESULT_SEND_20261208.md`:** 요청 ID `REIL-C4A-IMPL-RESULT` ·
+  범위 일곱 · 질문 Q1–Q8 · 판정 다섯 · 차단 기준 (a)–(e) · 회신 = 인계 ZIP (새 지적 ID `IMR-`). 보고서 §7 에 고치지 않은 작은 항목 (검토 넷의 NIT · 실행 요청 단계로 넘기는 것) 을 모았다.
+- **규율 8:** 같은 본문을 두 창 (Codex · agy) 에 서로의 판정을 보지 않게 준다. 앞 회차 (재봉인 결과) 는 Codex 를 쓸 수 없어 agy 한 창이었다 (§147) — 이번 회차의 창은 1저자가 정한다.
+- **멈춤 (v4 §7 d 의 끝):** 이 검토의 회신과 1저자 확인 전에는 실행 요청서를 쓰지 않는다. 실자료 실행 승인은 0 이다. COMSOL 보류 그대로.
+- **1저자가 정할 것:** ① 발송 창 — Codex · agy 둘 (규율 8 기본) / agy 한 창 (앞 회차처럼) ② 발송 (붙여 넣기 본문은 이 § 가 든 커밋 SHA 를 채워 따로 준다).
