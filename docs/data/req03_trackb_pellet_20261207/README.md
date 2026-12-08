@@ -6,6 +6,7 @@
 - **QC Summary (54/54 PASS)**:
   - `E_eff` invariance across all GB distributions per packing: `seed 101: 12.562 GPa (0.0000%)`, `seed 202: 12.718 GPa (0.0000%)`, `seed 303: 12.747 GPa (0.0000%)` (threshold `<= 0.5%`).
   - Lateral zero-stress control (`P2-01` sign-corrected virial): `max(|σ_lat|/|σ_zz|) = 0.95% <= 1.0%` (`54/54 PASS`).
+  - `[정정 12-08 · REQ03B-XCHK-P1-01 · 1저자 Q7]` 위 줄은 상자 부피 분모 · 실행 창 값이다. 침대 부피 분모로는 실행 창 직접 초과 35/54 · 같은 파단 전 궤적으로 확정 초과 48/54 · 미확인 6/54 · 확인된 통과 0/54 (agy 판정 · 우리 재현 같음 · '같은 궤적' = [추론]) — `docs/reviews/agy_review_req03b_xchk_20261208.md` · `docs/reviews/req03b_xchk_fix_plan_20261208.md`.
   - Complete-separation runs with closed energy ledger (`residual < 2%`): `32/54`.
   - Rate-halving quasistatic check (`SENS_rateHalf_Cmean`): `ΔE_eff = -1.10%`, `Δσ_init = -2.07%`, `Δσ_peak = -3.19%`.
   - Load–unload linear-brittle check (`SENS_unload_Cmean`): `unload_residual_strain = 0.0`.
