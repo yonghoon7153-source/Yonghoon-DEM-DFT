@@ -422,6 +422,8 @@ MID_GUARDS = {
     "in_caption": "같은 블록의 캡션 글 안이다 (블록 머리 · 앞 가운데 캡션 뒤로 . ! ? 로 끝난 줄이 아직 없다) — 캡션 속 "
                   "'Fig. 2. …' 로 시작하는 줄일 수 있다 (머리가 굵고 앞 줄 끝이 안 굵으면 나눈다)",
     "key_has_caption": "이 PDF 에 같은 번호의 블록 머리 캡션이 이미 있다 — 그 캡션이 이긴다 (가운데 줄은 본문 · 이어지는 쪽일 수 있다)",
+    "ref_lead": "앞 줄이 참조 이끔말 ('(cf.' · 'cf.' · 'see' · 'e.g.' · 'i.e.' · 'viz.' · 'compare') 로 끝난다 — 본문 속 그림 참조 "
+                "('… (cf. ↵ Figure S5: 0% Al-LCO).' · clausnitzer SI 2026-12-08) 다 (글꼴 근거와 상관없이 안 나눈다)",
     "key_ambiguous": "막이를 통과한 같은 번호 가운데 줄이 이 PDF 에 둘 이상 — 어느 것이 캡션인지 모른다 (둘 다 안 나눈다)",
     "no_line_geometry": "줄 좌표를 못 맞췄다 (dict 블록 번호 · bbox · 빈 줄 뺀 줄 글이 blocks 와 다르다) — 나누지 않는다",
 }
@@ -440,6 +442,15 @@ def _mid_head_kind(line):
     if tail in ("", ".", ":", "|", "—"):
         return "head_only"
     return "strong" if tail[:1] in ".|:—" else "weak"
+
+
+_REF_LEAD = re.compile(r"(?:^|[\s(\[])(?:cf|c\.f|see(?:\s+also)?|e\.g|i\.e|viz|compare|cp)\.?,?\s*$", re.I)
+
+
+def _mid_ref_lead(prev):
+    """앞 줄이 참조 이끔말로 끝나는가 ('… (cf.' · '… see' · '… e.g.,' — MID_GUARDS ref_lead) · 순수 문자열 함수.
+    ⛔ 못 하는 것: 이끔말 없이 끊긴 참조 ('… shown in' ↵ 'Fig. 3.') 는 prose_wrap 몫이다 · 'Fig.' 머리가 블록 경계에서 갈린 것은 못 본다."""
+    return bool(_REF_LEAD.search(" ".join((prev or "").split())))
 
 
 def _mid_prose_wrap(prev):
@@ -701,6 +712,9 @@ def doc_page_blocks(doc, si_file, log=None):
         if c["key"] in have:
             c["why"] = "key_has_caption"
             continue
+        if _mid_ref_lead(c["prev"]):           # '(cf. ↵ Figure S5: …' — 본문 속 참조 (2026-12-08 · 굵기와 상관없이)
+            c["why"] = "ref_lead"
+            continue
         pno, bi = c["pno"], c["bi"]
         if pno not in dcache:
             dcache[pno] = _dict_lines_by_block(doc[pno])
@@ -754,6 +768,12 @@ def merge_caption(blocks, cap, gap=14.0):
     ⚠ 왜 (2026-08-06 실측, Zhou 2026 SI): 캡션이 그림 **위**에 오는 SI 에서 캡션 본문이
       2~3 블록으로 쪼개져 있었다. 첫 블록만 캡션으로 보면 "그 아래 영역"이 두 번째 캡션
       줄까지밖에 안 돼(높이 3 pt) 그림을 통째로 놓친다.
+    ⛔ 2026-12-08 (lab 렌더 · peng2023 Fig. 1 · adeli Fig. 1): 두 단 쪽에서 왼 단 캡션 바로 밑의 **쪽 너비 꼬리글**이 '좁은 쪽 기준'
+      겹침 1.0 이라 이어 붙어 합친 캡션이 x 35–559 (두 단) 가 됐다 → 위 영역이 옆 단 본문에 막혀 '영역 없음'. 이제 옆 단 글
+      (지금까지 합친 캡션과 같은 높이 · 가로로 COL_GUTTER 넘게 떨어진 블록) 과 가로로 겹치는 블록은 캡션 꼬리가 아니다 (거기서 멈춘다).
+      좁은 머리 ('Figure 1' 만 한 블록) 다음의 넓은 본문은 그대로 붙는다 (같은 줄 나머지는 간격이 COL_GUTTER 보다 좁아 옆 단이 아니다).
+    못 하는 것: 같은 줄 나머지 블록이 머리보다 **위에서** 시작하면 (y0 가 더 작으면) 정렬 순서상 머리 앞이라 캡션 글에 안 들어간다
+      (영역은 머리 기준이라 크롭은 그대로 · 캡션 글만 짧다 · selftest M3 는 머리 다음에 오는 꼴만 본다).
     """
     order = sorted(blocks, key=lambda b: (b[1], b[0]))
     try:
@@ -769,9 +789,15 @@ def merge_caption(blocks, cap, gap=14.0):
             break
         if is_caption(b[4]):                   # 다음 그림 캡션이면 멈춘다
             break
+        if any(c[1] < r.y1 - 0.5 and c[3] > r.y0 + 0.5 and (c[0] >= r.x1 + COL_GUTTER or c[2] <= r.x0 - COL_GUTTER)
+               and band_overlap((b[0], b[2]), (c[0], c[2])) > 0.2 for c in blocks if c is not b):
+            break                              # 옆 단까지 걸친 블록 (쪽 너비 꼬리글 · 2026-12-08) — 캡션 꼬리가 아니다
         r |= fitz.Rect(b[:4])
         txt.append(b[4])
     return r, " ".join(" ".join(txt).split())
+
+
+COL_GUTTER = 6.0          # pt — 합친 캡션과 이만큼 넘게 가로로 떨어진 같은 높이 글 = 옆 단 (merge_caption 이 그 단까지 걸친 블록을 안 붙인다)
 
 
 _GCACHE = {}
@@ -790,7 +816,7 @@ def graphics(page):
     ck = (page.parent.name, page.number)
     if ck in _GCACHE:
         return _GCACHE[ck]
-    out, thin = [], []
+    out, thin, dots = [], [], []
     for it in page.get_image_info():
         out.append(("img", fitz.Rect(it["bbox"])))
     for d in page.get_drawings():
@@ -799,9 +825,123 @@ def graphics(page):
             out.append(("draw", r))
         elif r.width > 1.5 or r.height > 1.5:  # 가는 선 (축 틀 · 눈금 · 표 괘선) — 그래픽엔 안 넣고 tight 가로 범위에만 쓴다
             thin.append(r)
+        elif r.width > 0 and r.height > 0:     # 점 (두 변 다 ≤ 1.5 pt · 입자 · 산점 그림 — klar2016 f17 · 12-08) — 약한 그림 판정 (_gfx_ok) 의 구조 근거로만 센다
+            dots.append(r)
     _GCACHE[ck] = out
     _GCACHE[("thin",) + ck] = thin
+    _GCACHE[("dots",) + ck] = dots
     return out
+
+
+def _page_words(page):
+    """이 쪽의 낱말 상자 (fitz.Rect) — 그림 위 글 판정 (`_figure_text` ③) · 잉크 판정 (`_ink_outside_text`) 이 쓴다 (쪽당 1 회 · 같은 캐시)."""
+    ck = ("words", page.parent.name, page.number)
+    if ck not in _GCACHE:
+        _GCACHE[ck] = [fitz.Rect(w[:4]) for w in page.get_text("words")]
+    return _GCACHE[ck]
+
+
+# ── 약한 그림 (2026-12-08 · lab 렌더 30 장 중 9 장 — 사용자 '개선할 수 있는부분이면 끝까지가도 되고') ─────────────────────────
+# 크롭 상자는 맞았는데 '그래픽 없음' 으로 버린 그림: 단순한 벡터 그래프는 get_drawings 의 두 변 > 1.5 pt 경로가 6 개 (min_draw) 보다
+#   적다 (kim2026 SI 막대 2–4 · zaby2026 4 · peng2023 XRD 3 · shenouda2020 도식 5 — 축 · 눈금은 가는 선이라 안 센다) ·
+#   입자 그림은 점 (두 변 ≤ 1.5 pt) 이라 하나도 안 센다 (klar2016 f17 img0/draw0).
+# 고침: 강한 판정 (이미지 · 벡터 ≥ min_draw) 을 못 넘으면 약한 판정 — 구조 근거 (벡터 + 가는 선 + 점 ≥ GFX_MIN_ITEMS) 와
+#   글 밖 잉크 (낱말 상자 밖 어두운 픽셀 비율 ≥ INK_MIN) 가 둘 다 있거나, 글 밖 잉크가 INK_STRONG 이상이거나,
+#   구조 근거가 GFX_MANY_ITEMS 이상이고 잉크가 INK_FLOOR 이상이면 (점 그림) 그림이다.
+#   본문 문단 오탐 (캡션 꼴 본문 줄 위의 글 영역) 은 잉크가 다 낱말 상자 안이라 0 에 가깝다 — 그 막이는 그대로다.
+INK_MIN = 0.01            # 글 밖 잉크 비율 (72 dpi 회색 < 200 · 낱말 상자 ± 1 pt 를 뺀 넓이 기준) — 구조 근거와 같이
+INK_STRONG = 0.05         # 이 이상이면 구조 근거 없이도 그림 (get_drawings 가 안 돌려주는 음영 · 메시 칠 · 점 그림)
+GFX_MIN_ITEMS = 3         # 벡터 (draw) + 가는 선 + 점 — 중심이 영역 안에 든 것
+GFX_MANY_ITEMS = 40       # 구조 근거가 이만큼 많으면 (점 그림 · 입자 그림) 잉크는 INK_FLOOR 만 넘으면 된다 —
+INK_FLOOR = 0.002         #   72 dpi 는 작은 점 (지름 ≤ 1.5 pt) 의 칠을 덜 센다 (합성 점 1.3 pt × 150 개 = 0.0025 · × 700 = 0.012) · 흰 점은 0
+KEEP_BLANK_GFX = 0.995    # 쪽만 하지 않은 그래픽이 크롭에 걸쳐 있으면 '거의 백지' 문턱을 이만큼 올린다 (가는 선 그림 · mesarovicfleck2000 f6 0.985)
+
+
+def _ink_outside_text(page, rect, dpi=72):
+    """rect 안에서 **낱말 상자 밖** 어두운 픽셀 (회색 < 200) 비율 (0–1) — 글이 아닌 칠 (선 · 막대 · 점 · 사진) 의 양.
+    낱말 상자 (`_page_words`) 를 사방 1 pt 넓혀 가린다 (글자 가장자리 번짐) · 분모는 가리지 않은 픽셀 수.
+    ⛔ 못 하는 것: 돌린 쪽 (page.rotation ≠ 0) 은 픽스맵 방향이 달라 0 을 돌려준다 (약한 판정을 안 한다) · 글 층이 없는 글
+      (윤곽선으로 그린 글 · 스캔) 은 잉크로 센다 (스캔 쪽은 쪽 이미지가 있어 강한 판정에서 이미 통과한다)."""
+    if page.rotation:
+        return 0.0
+    rect = fitz.Rect(rect) & page.rect
+    if rect.is_empty or rect.width < 2 or rect.height < 2:
+        return 0.0
+    pix = page.get_pixmap(clip=rect, dpi=dpi, colorspace=fitz.csGRAY, alpha=False)
+    w, h = pix.width, pix.height
+    if w * h == 0:
+        return 0.0
+    sx, sy = w / rect.width, h / rect.height
+    mask = bytearray(w * h)
+    for wr in _page_words(page):
+        if not wr.intersects(rect):
+            continue
+        c0, c1 = max(0, int((wr.x0 - 1 - rect.x0) * sx)), min(w, int(math.ceil((wr.x1 + 1 - rect.x0) * sx)))
+        r0, r1 = max(0, int((wr.y0 - 1 - rect.y0) * sy)), min(h, int(math.ceil((wr.y1 + 1 - rect.y0) * sy)))
+        if c1 > c0:
+            for rr in range(r0, r1):
+                mask[rr * w + c0: rr * w + c1] = b"\x01" * (c1 - c0)
+    s = pix.samples
+    ink = tot = 0
+    for i in range(w * h):
+        if not mask[i]:
+            tot += 1
+            ink += s[i] < 200
+    return ink / tot if tot else 0.0
+
+
+def _gfx_ok(page, rect, ni, nd, min_draw=6, diag=None):
+    """그림 영역 판정 — 강한 판정 (이미지 · 벡터 ≥ min_draw · 종전 그대로) 이거나 약한 판정 (위 주석) 이면 True.
+    diag = dict 를 주면 약한 판정 재료 {ink, thin, dots, items, ok} 를 채운다 (`--why_gaps` 보고 · 크롭 기록 weak_gfx).
+    ⛔ 못 하는 것: 그림 방향은 모른다 — 캡션이 그림 위인 문서에서 위 영역의 남의 그림도 통과한다 (방향은 extract 의 문서 다수결이 정한다 ·
+      `_weak_region`) · 표 (글이 대부분) 에는 쓰지 않는다."""
+    if ni or nd >= min_draw:
+        return True
+    if rect is None:
+        return False
+    rect = fitz.Rect(rect)
+    graphics(page)
+    ck = (page.parent.name, page.number)
+
+    def _in(r):
+        return rect.contains(fitz.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))
+    n_thin = sum(1 for r in _GCACHE.get(("thin",) + ck, ()) if _in(r))
+    n_dots = sum(1 for r in _GCACHE.get(("dots",) + ck, ()) if _in(r))
+    items = nd + n_thin + n_dots
+    ink = _ink_outside_text(page, rect)
+    ok = (ink >= INK_STRONG or (items >= GFX_MIN_ITEMS and ink >= INK_MIN)
+          or (items >= GFX_MANY_ITEMS and ink >= INK_FLOOR))
+    if diag is not None:
+        diag.update(ink=round(ink, 4), thin=n_thin, dots=n_dots, items=items, ok=ok)
+    return ok
+
+
+def _weak_tight(page, rect, blocks, margin=6.0):
+    """약한 판정으로 통과한 영역에 이미지 · 벡터가 하나도 안 걸렸으면 (`_side_rect` 가 그래픽에 못 맞춘 날 영역 — 점 그림 · 가는 선
+    그림) 그 안의 가는 선 · 점 (중심이 영역 안) 과 영역 안에 통째로 든 글 블록 (라벨 — 경계가 아닌 글) 의 합에 맞춘다 (사방 margin).
+    영역보다 넓어지지 않는다 · 가는 선 · 점이 하나도 없으면 그대로. ⚠ 좌표로 모은다 (두께 0 인 선의 Rect 는 비어서 `|=` 가 무시한다)."""
+    rect = fitz.Rect(rect)
+    graphics(page)
+    ck = (page.parent.name, page.number)
+    pts = [r for r in list(_GCACHE.get(("thin",) + ck, ())) + list(_GCACHE.get(("dots",) + ck, ()))
+           if rect.contains(fitz.Point((r.x0 + r.x1) / 2, (r.y0 + r.y1) / 2))]
+    if not pts:
+        return rect
+    pts += [fitz.Rect(b[:4]) for b in blocks if rect.contains(fitz.Rect(b[:4]))]
+    u = fitz.Rect(min(r.x0 for r in pts), min(r.y0 for r in pts), max(r.x1 for r in pts), max(r.y1 for r in pts))
+    return fitz.Rect(u.x0 - margin, u.y0 - margin, u.x1 + margin, u.y1 + margin) & rect
+
+
+def _keep_blank_for(page, rect, kind, keep_blank, weak=None):
+    """이 크롭의 '거의 백지' 문턱 — 그림 · 도식에 쪽만 하지 않은 그래픽 (이미지 · 벡터) 이 걸쳐 있거나 약한 판정으로 들어왔으면
+    `KEEP_BLANK_GFX` 까지 올린다 (가는 선 그림 · 2026-12-08 mesarovicfleck2000 f6 0.985) · 표 · 그래픽 없는 크롭은 종전 문턱.
+    ⛔ 못 하는 것: 흰 칠 상자 (가림막) 도 그래픽이라 문턱이 올라간다 — 그래도 KEEP_BLANK_GFX 를 넘는 백지는 그대로 버린다."""
+    if kind == "table":
+        return keep_blank
+    big = PAGE_GFX * page.rect.get_area()
+    if weak or any(r.intersects(rect) and r.get_area() < big for _k, r in graphics(page)):
+        return max(keep_blank, KEEP_BLANK_GFX)
+    return keep_blank
 
 
 def _thin_lines(page):
@@ -907,6 +1047,11 @@ def table_rect_above(page, cap, tables, start_y=-1e9, margin=5.0):
 
 LABEL_ROW_GAP = 12.0      # pt — 낱말 수 산문 꼴 블록 바로 위 (아래) 에서 그래픽이 이 안에 끝나면 (시작하면) 그림 안 글
 HEAD_LABEL_GAP = 6.0      # pt — 머리글 띠 블록 바로 아래 (위) 에서 이 안에 그래픽이 시작하면 (끝나면) 그 그림의 패널 기호
+SUBCAP_MAX_H = 30.0       # pt — 패널 소제목 · 범례 줄로 볼 블록 높이 상한 (두세 줄 · deklerk2018 '(c) Activation energies …' 두 줄 22 pt)
+ON_FIG_FRAC = 0.8         # 블록 낱말 중 이 비율 이상이 이미지 (또는 그림 틀) 안이면 그림 위 글
+ON_FIG_PAD = 3.0          # pt — 그림 위 글 블록은 바탕 (이미지 · 그림 틀) 하나를 사방 이만큼 넓힌 안에 통째로 들어야 한다
+SCAN_IMG = 0.6            # 쪽 넓이의 이만큼 넘는 이미지가 있으면 스캔 쪽 (OCR 글 층)
+SCAN_WORDY = 0.35         # 스캔 쪽에서 낱말 꼴 비율이 이보다 낮은 낱말 수 산문 꼴 블록 = OCR 눈금 · 범례 줄 ('0.825V 0.76V …' 0 · 본문 ≈ 0.7)
 
 
 def _wordy(t):
@@ -924,8 +1069,19 @@ def _wordy(t):
     return n / len(toks)
 
 
-def _figure_text(blocks, gfx, pr, up=True, tables=()):
+def _figure_text(blocks, gfx, pr, up=True, tables=(), gk=None, words=None, scan=False):
     """그림 **안**에 있는 글 블록 → {bbox 튜플} (경계로 쓰지 않을 것 · 크롭에는 그림 안 라벨로 넣는다).
+
+    ⛔⛔ 2026-12-08 (lab 렌더 30 장 · `litdb/_curation/crop_gaps_pages_2026_12_08/`) — 아래 ①② 를 다 피한 그림 안 글 셋이
+      경계가 되어 '영역 없음' (또는 캡션 아래 빈칸을 잘라 '그래픽 없음 · 거의 백지') 이 났다 — 셋 다 글 꼴은 산문 (_wordy ≥ 0.5):
+      ③ **그림 위 글**: 이미지 위에 얹힌 라벨 ('Current collector 20 µm' · 글머리 '• ρgh: Gravitational forces' · kim2026 SI 12 · 13) ·
+         벡터 틀 상자 안 글머리 목록 (schreiner2020 Fig. 1 모듈 상자) → 블록 낱말의 ON_FIG_FRAC 이상이 이미지 안이거나
+         **다른 그래픽을 품은** 벡터 틀 안이면 (gk · words 를 줄 때만 · 쪽만 한 이미지는 빼고 — 스캔 쪽은 다 그 안이다).
+      ④ **패널 소제목 · 범례 줄**: '(a) Bootstrap ensemble (b) Dropout ensemble …' · 'Through Pores (96%) Dead-end Pores (4%)'
+         (aqib2026 SI 8 · kurniawan2025 Fig. 3 · nguyen2020 Fig. 5 · deklerk2018 SI 4 · 5) → 낮은 블록 (≤ SUBCAP_MAX_H) 이 같은 단
+         그래픽 바로 아래 (LABEL_ROW_GAP 안) 이고 바로 밑에 캡션이나 다른 그래픽이 붙어 있으면 (위 · 아래 뒤집은 꼴도).
+      ⑤ **스캔 쪽 OCR 눈금 · 범례**: 쪽만 한 이미지 (scan) 위의 OCR 글 'I I I I I . . . . "~ 500 500 700 900 300' · '0.825V 0.76V …'
+         (patil1987 · storakers1997) — 그래픽이 쪽 이미지 하나라 ① 의 기하 근거가 없다 → 낱말 꼴 비율 < SCAN_WORDY 면 그림 안 글.
 
     ⛔⛔ 2026-12-01 (lu2024 *Nature* Fig. 2 · 위 패널 a · b 잘림 — 같은 꼴을 inbox 의 Nature 계열 PDF 둘에서 재현:
       ko2025 *Nat. Commun.* p6 Fig. 3 · sandoval2025 *Nat. Mater.* p3 · p6 · 큐레이터 손 크롭 `recrop` 이 있는 그 그림들):
@@ -954,6 +1110,27 @@ def _figure_text(blocks, gfx, pr, up=True, tables=()):
     # 캡션 (이어 붙인 꼬리까지 · merge_caption) 안의 글도 늘 경계 — 아래첨자 · 위첨자에서 갈린 캡션 꼬리
     #   ('g = 0.067), and (d) high-conductivity SE (κel' · chatterjee2025 SI p10 Fig. S4) 가 숫자 · 기호뿐이라 ① 에 걸렸다 (inbox 대조).
     capregs = [merge_caption(blocks, c)[0] for c in blocks if is_caption(c[4])]
+    # ③ 그림 위 글의 바탕 — 쪽만 하지 않은 이미지 · 다른 그래픽을 통째로 품은 벡터 틀 (같은 사각형의 칠 · 획 겹침은 품은 것으로 안 본다)
+    imgs = [fitz.Rect(r) for k, r in (gk or ()) if k == "img" and fitz.Rect(r).get_area() < big]
+    draws = [fitz.Rect(r) for k, r in (gk or ()) if k == "draw" and fitz.Rect(r).get_area() < big]
+    frames = [d for d in draws if any(d.contains(o) and o.get_area() < 0.9 * d.get_area() for o in imgs + draws)]
+    bases = imgs + frames
+    wpts = [fitz.Point((w.x0 + w.x1) / 2, (w.y0 + w.y1) / 2) for w in (words or ())]
+
+    def _near(b, rs, above):
+        return any(band_overlap((b[0], b[2]), (r.x0, r.x1)) > 0.2
+                   and (-0.5 <= b[1] - r.y1 <= LABEL_ROW_GAP if above else -0.5 <= r.y0 - b[3] <= LABEL_ROW_GAP) for r in rs)
+
+    def _band_outer(b):
+        """머리글 · 꼬리글 띠 (쪽 위 · 아래 z) 블록이면 (띠 안인가, 그보다 바깥에 다른 글이 있는가) — ② · ③ 이 같이 쓴다."""
+        top, bot = b[3] <= pr.y0 + z, b[1] >= pr.y1 - z
+        if top:
+            return True, top, any(c is not b and c[3] <= b[1] + 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
+                                  for c in blocks)
+        if bot:
+            return True, top, any(c is not b and c[1] >= b[3] - 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
+                                  for c in blocks)
+        return False, False, False
     out = set()
     for b in blocks:
         t = " ".join((b[4] or "").split())
@@ -962,8 +1139,27 @@ def _figure_text(blocks, gfx, pr, up=True, tables=()):
         br = fitz.Rect(b[:4])
         if any((br & tb).get_area() > 0.5 * max(br.get_area(), 1e-6) for tb in tabs + capregs):
             continue
+        if bases and wpts:                     # ③ 그림 위 글 (2026-12-08)
+            # 블록이 바탕 하나 안 (± ON_FIG_PAD) 에 들고 낱말 중심의 ON_FIG_FRAC 이상이 바탕 안이어야 한다 · 띠의 맨 바깥 줄
+            #   (러닝헤드 · 쪽번호) 은 안 된다 — 배치 사각형이 러닝헤드 높이까지 올라온 잘린 이미지 (lu_longrh 시험 꼴) 가 그 줄을 덮는다.
+            inb = [pt for pt in wpts if br.contains(pt)]
+            host = [r for r in bases if fitz.Rect(r.x0 - ON_FIG_PAD, r.y0 - ON_FIG_PAD,
+                                                   r.x1 + ON_FIG_PAD, r.y1 + ON_FIG_PAD).contains(br)]
+            inband, _top, outer = _band_outer(b)
+            if (inb and host and (outer or not inband)
+                    and sum(1 for pt in inb if any(r.contains(pt) for r in host)) >= ON_FIG_FRAC * len(inb)):
+                out.add(tuple(b[:4]))
+                continue
+        if br.height <= SUBCAP_MAX_H:          # ④ 패널 소제목 · 범례 줄 (2026-12-08) — 그래픽 바로 아래 + 바로 밑 캡션 · 그래픽 (뒤집은 꼴도)
+            ga, gb = _near(b, g, True), _near(b, g, False)
+            if (ga and (gb or _near(b, capregs, False))) or (gb and _near(b, capregs, True)):
+                out.add(tuple(b[:4]))
+                continue
         if len(t.split()) >= 8 and len(t) >= 45:
             if _wordy(t) >= 0.5:
+                continue
+            if scan and _wordy(t) < SCAN_WORDY:   # ⑤ 스캔 쪽 OCR 눈금 · 범례 (2026-12-08)
+                out.add(tuple(b[:4]))
                 continue
             tall = br.width <= 16 and br.height >= 3 * br.width   # 누운 축 제목 (글자마다 갈려 낱말 수를 넘는다 · ko2025 p5)
             for r in g:
@@ -980,15 +1176,10 @@ def _figure_text(blocks, gfx, pr, up=True, tables=()):
                     out.add(tuple(b[:4]))
                     break
             continue
-        top, bot = b[3] <= pr.y0 + z, b[1] >= pr.y1 - z
-        if not (top or bot):
+        inband, top, outer = _band_outer(b)
+        if not inband:
             continue
-        if top:
-            outer = any(c is not b and c[3] <= b[1] + 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
-                        for c in blocks)
-        else:
-            outer = any(c is not b and c[1] >= b[3] - 0.5 and band_overlap((b[0], b[2]), (c[0], c[2])) > 0
-                        for c in blocks)
+        bot = not top
         if not outer:
             continue
         for r in g:
@@ -1263,7 +1454,8 @@ def _side_rect(page, cap, blocks, up, margin=6.0, tables=(), diag=None, tight=Fa
     x0, y0, x1, y1 = cap[:4]
     band, pr = (x0, x1), page.rect
     gk = graphics(page)
-    fig = _figure_text(blocks, [r for _k, r in gk], pr, up=up, tables=tables)
+    scan = any(k == "img" and r.get_area() >= SCAN_IMG * pr.get_area() for k, r in gk)
+    fig = _figure_text(blocks, [r for _k, r in gk], pr, up=up, tables=tables, gk=gk, words=_page_words(page), scan=scan)
     for again in (False, True):
         if up:
             lim, who = _up_bound(cap, blocks, pr, fig)
@@ -1418,13 +1610,15 @@ def _fname_prefix(kind):
 
 
 def region_for(page, cap, kind, blocks, tables=(), min_draw=6, stop_y=1e9,
-               cap_below=False, start_y=-1e9):
+               cap_below=False, start_y=-1e9, info=None):
     """캡션 블록 → (잘라낼 사각형, 이미지수, 벡터수).
 
     figure/scheme 는 캡션 **위**가 기본. ⚠ SI 는 캡션을 그림 **위**에 두는 쪽이 많다
     (실측: Zhou 2026 SI 의 Fig S1/S2/S12 는 캡션이 쪽 맨 위 y=76 이고 그림이 그 아래).
     위가 비면 아래로 한 번 더 본다 — 표는 처음부터 아래.
     단 cap_below (문서가 표 캡션을 표 아래에 붙이는 양식 · table_caption_below) 면 표는 **위**를 본다 (2026-11-16).
+    info = dict 를 주면 그림 · 도식의 강한 판정이 통과한 쪽 (side = 'up' · 'down' · 'beside' · 못 넘으면 None) 을 적는다
+      (extract 가 문서 다수결로 약한 그림 (`_weak_region`) 의 방향을 정한다 · 2026-12-08). 표는 안 적는다.
     """
     if kind == "table" and caption_rotation(page, cap) == 90:
         # 누운 표는 쪽 전체를 잡는다. 표가 쪽을 거의 다 채우므로 잘라내다 잘릴 위험이
@@ -1449,16 +1643,38 @@ def region_for(page, cap, kind, blocks, tables=(), min_draw=6, stop_y=1e9,
             return r, 1, 0
         return _side_rect(page, cap, blocks, up=False, tables=tables)
 
+    info = {} if info is None else info
     r, ni, nd = _side_rect(page, cap, blocks, up=True, tables=tables, tight=True)
     if r is not None and (ni or nd >= min_draw):
+        info["side"] = "up"
         return r, ni, nd
     r2, ni2, nd2 = _side_rect(page, cap, blocks, up=False, tables=tables, tight=True)
     if r2 is not None and (ni2 or nd2 >= min_draw):
+        info["side"] = "down"
         return r2, ni2, nd2
     r3, ni3, nd3 = _beside_rect(page, cap, blocks)      # 옆캡션 (위·아래가 다 비었을 때만 · 2026-09-27)
     if r3 is not None and (ni3 or nd3 >= min_draw):
+        info["side"] = "beside"
         return r3, ni3, nd3
+    info["side"] = None
     return (r, ni, nd) if r is not None else (r2, ni2, nd2)
+
+
+def _weak_region(page, cap, blocks, tables=(), order=("up", "down"), min_draw=6, info=None):
+    """강한 판정 (이미지 · 벡터 ≥ min_draw) 이 위 · 아래 · 옆 다 못 넘은 그림 · 도식 캡션 → 약한 판정 (`_gfx_ok`) 으로 위 · 아래를
+    order 차례로 다시 본다 → (rect, 이미지수, 벡터수) 또는 None. info = dict 면 {side, weak (= _gfx_ok 재료)} 를 적는다.
+    order = extract 의 문서 다수결 (강한 판정이 통과한 쪽이 아래가 더 많으면 아래부터 — 캡션이 그림 위인 SI 에서 위 영역의
+      **앞 그림**을 잡지 않게) · 다수결이 없으면 (--why · 강한 판정 0 개) 위부터.
+    ⛔ 못 하는 것: 옆캡션 (`_beside_rect`) 은 약한 판정을 안 한다 · 강한 판정이 하나도 없는 문서에서 캡션이 그림 위이면 위 영역의
+      앞 그림을 잡을 수 있다 (크롭 기록 weak_gfx 로 표시 — 눈으로 확인)."""
+    for side in order:
+        r, ni, nd = _side_rect(page, cap, blocks, up=side == "up", tables=tables, tight=True)
+        d = {}
+        if r is not None and _gfx_ok(page, r, ni, nd, min_draw, diag=d):
+            if info is not None:
+                info.update(side=side, weak=d)
+            return (_weak_tight(page, r, blocks) if not (ni or nd) else r), ni, nd
+    return None
 
 
 def _upright(path, deg):
@@ -1901,13 +2117,16 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
         cap_below, n_above, n_below = table_caption_below([(c, t) for _b, c, t in pre])
         votes.append({"src": Path(pdf_path).name, "above_adjacent": n_above,
                       "below_adjacent": n_below, "caption_below": cap_below})
+        # 둘째 바퀴 앞 (2026-12-08 · 약한 그림): 캡션마다 영역을 먼저 다 잡고, 그림 · 도식의 **강한 판정이 통과한 쪽** (위 · 아래) 을
+        #   문서 다수결로 센다 → 강한 판정을 못 넘은 캡션은 그 쪽부터 약한 판정 (`_weak_region`) 을 본다. 캡션이 그림 위인 SI 에서
+        #   위 영역 (= 앞 그림) 을 잡지 않게. 영역 계산은 종전과 같은 한 번이다 (두 번째 바퀴는 이 값을 쓴다).
+        regs, fig_side = {}, Counter()
         for pno, (blocks, caps, tabs) in enumerate(pre):
             page = doc[pno]
-            for cap, hit in caps:
+            for ci, (cap, hit) in enumerate(caps):
                 if not hit:
                     continue
                 kind = hit[0]
-                key, label = _cap_key(hit, si)  # SI 의 "Figure 3" 은 곧 Fig S3
                 cr, caption = merge_caption(blocks, cap)
                 # 같은 쪽에서 이 캡션 다음에 오는 캡션의 시작선 — 표 크롭의 아래 한계
                 stop_y = min([b[1] for b, h in caps
@@ -1917,16 +2136,36 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                 start_y = max([b[3] for b, h in caps
                                if h and b[3] < cr.y0 - 1
                                and band_overlap((cr.x0, cr.x1), (b[0], b[2])) > 0.30] or [-1e9])
+                inf = {}
                 rect, n_img, n_draw = region_for(page, tuple(cr), kind, blocks, tabs,
                                                  min_draw=min_draw, stop_y=stop_y,
-                                                 cap_below=cap_below, start_y=start_y)
+                                                 cap_below=cap_below, start_y=start_y, info=inf)
+                regs[(pno, ci)] = (cr, caption, stop_y, start_y, rect, n_img, n_draw)
+                if kind != "table" and inf.get("side") in ("up", "down"):
+                    fig_side[inf["side"]] += 1
+        weak_order = ("down", "up") if fig_side["down"] > fig_side["up"] else ("up", "down")
+        for pno, (blocks, caps, tabs) in enumerate(pre):
+            page = doc[pno]
+            for ci, (cap, hit) in enumerate(caps):
+                if not hit:
+                    continue
+                kind = hit[0]
+                key, label = _cap_key(hit, si)  # SI 의 "Figure 3" 은 곧 Fig S3
+                cr, caption, stop_y, start_y, rect, n_img, n_draw = regs[(pno, ci)]
                 if rect is None:
                     skipped.append((key, pno + 1, SKIP_NO_REGION))
                     continue
-                # ② 기하 검증 — 그래픽이 없으면 본문 문단 오탐
+                # ② 기하 검증 — 그래픽이 없으면 본문 문단 오탐 · 강한 판정을 못 넘으면 약한 판정 (2026-12-08 · 문서 다수결 방향부터)
+                weak = None
                 if kind != "table" and n_img == 0 and n_draw < min_draw:
-                    skipped.append((key, pno + 1, f"{SKIP_NO_GFX}(img{n_img}/draw{n_draw})"))
-                    continue
+                    wi = {}
+                    wk = _weak_region(page, tuple(cr), blocks, tabs, weak_order, min_draw, info=wi)
+                    if wk is None:
+                        skipped.append((key, pno + 1, f"{SKIP_NO_GFX}(img{n_img}/draw{n_draw})"))
+                        continue
+                    rect, n_img, n_draw = wk
+                    weak = {k: v for k, v in (wi.get("weak") or {}).items() if k != "ok"}
+                    weak.update(side=wi.get("side"), order="→".join(weak_order))
                 # 긴 변이 maxpx 를 넘지 않도록 이 그림만 dpi 를 낮춘다.
                 #   ⚠ repo 에 커밋하는 파일이라 크기가 중요하다: 200 dpi 고정이면 논문 1편에
                 #     11 MB 까지 갔다(Zhou 2026, 25장). 화면 판독에는 긴 변 1500 px 면 충분.
@@ -1938,6 +2177,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                 rot = caption_rotation(page, tuple(cr)) if kind == "table" else 0
                 pix = page.get_pixmap(clip=rect, dpi=d_eff)
                 br = blank_ratio(pix)
+                keep_b = _keep_blank_for(page, rect, kind, keep_blank, weak)
                 fallback = None
                 if br > keep_blank and kind == "table" and not cap_below:
                     # ⛔ 2026-11-24 실측 (choi2025 Nat. Commun. SI Table S1–S3) — 표를 표로 못 찾은 문서는 다수결이
@@ -1952,7 +2192,7 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                         if blank_ratio(pix2) <= keep_blank:
                             rect, pix, d_eff, br = r2, pix2, d2, blank_ratio(pix2)
                             fallback = "아래가 거의 백지라 캡션 위를 잘랐다 (이 표만 캡션이 표 아래인 꼴로 추정 · 눈으로 확인)"
-                if br > keep_blank:
+                if br > keep_b:
                     skipped.append((key, pno + 1, f"{SKIP_BLANK}({br:.3f})"))
                     continue
                 fn = f"{_fname_prefix(kind)}_{label.upper()}.png"
@@ -1963,6 +2203,8 @@ def extract(pdf_paths, slug, dpi=200, dry=False, min_draw=6, keep_blank=0.985,
                        "src": Path(pdf_path).name, "blank": round(br, 3)}
                 if fallback:
                     rec["auto_fallback"] = fallback
+                if weak:                       # 약한 판정으로 들어온 크롭 (2026-12-08) — 눈으로 볼 목록 · 재료 {ink, thin, dots, items, side, order}
+                    rec["weak_gfx"] = weak
                 if key in seen:
                     # ⛔⛔ 2026-12-01 — 같은 번호 캡션이 또 나오면 종전엔 '큰 쪽만' 남겼다: 작은 쪽은 제외 목록 한 줄 (18 행 안에 묻힘 ·
                     #   figures.json 엔 흔적 없음) · 큰 쪽이 뒤에 오면 앞 크롭의 PNG 를 **같은 이름으로 덮어쓰고 색인 행도 지웠다**.
@@ -2656,23 +2898,40 @@ def _bound_why(b, pr):
     return f"{BOUND_KINDS[k]} {' '.join((b[4] or '').split())[:56]!r}"
 
 
-def _why_caption(page, blocks, cap, kind, detail=False):
+def _why_caption(page, blocks, cap, kind, detail=False, weak_order=("up", "down")):
     """캡션 하나의 `--why` 진단 → dict (why() 가 찍고 `--why_gaps` 가 `_why_json` 으로 보고 파일에 싣는다 · 계산은 이 한 곳).
 
     extract 와 같은 블록 (page_blocks 를 부르는 쪽이 준다) · 같은 병합 (merge_caption) · 같은 위 · 아래 영역 (_side_rect · diag) ·
     같은 최종 크롭 (region_for · 그림 · 도식만) 이다. detail = 성공해도 쪽 그래픽 · 캡션 위 그래픽 · 앞뒤 블록 · 캡션 회전까지
     (`--why_key`) — 실패 (ok 거짓) 면 늘 담는다.
+    2026-12-08 — 강한 판정이 위 · 아래 · 옆 다 못 넘은 그림 · 도식은 약한 판정 (`_gfx_ok`) 을 위 · 아래 영역마다 재서 쪽 diag 에 'weak'
+      ({ink, thin, dots, items, ok}) 를 싣고, weak_order 차례로 처음 통과한 쪽을 최종 크롭 · ok 로 삼는다 (r['weak'] = 재료 + side).
     ⛔ 못 하는 것: 표의 최종 크롭 (문서 단위 다수결 · 표 검출은 extract 의 첫 바퀴) · 옆캡션 (_beside_rect) 의 막힌 사유 ·
-      '거의 백지' (렌더해야 안다 — extract 가 판정한다).
+      '거의 백지' (렌더해야 안다 — extract 가 판정한다) · 약한 그림의 **방향 다수결** (extract 는 문서의 강한 판정이 통과한 쪽을 세어
+      아래가 많으면 아래부터 본다 · 여기는 캡션 하나만 보므로 weak_order (기본 위부터) — 캡션이 그림 위인 SI 에서 extract 와 다를 수 있다).
     """
     cr, captxt = merge_caption(blocks, cap)
     du, dw = {}, {}
     up, ui, ud = _side_rect(page, tuple(cr), blocks, up=True, diag=du, tight=kind != "table")
     dn, di, dd = _side_rect(page, tuple(cr), blocks, up=False, diag=dw, tight=kind != "table")
     ok = (up is not None and (ui or ud >= 6)) or (dn is not None and (di or dd >= 6))
+    inf, weak = {}, None
+    final = region_for(page, tuple(cr), kind, blocks, info=inf)[0] if kind != "table" else None
+    if kind != "table" and inf.get("side") is None:     # 강한 판정이 다 못 넘었다 → 약한 판정 (extract 의 `_weak_region` 과 같은 영역)
+        by = {"up": (up, ui, ud, du), "down": (dn, di, dd, dw)}
+        for nm in weak_order:
+            rect_, ni_, nd_, dg = by[nm]
+            if rect_ is None:
+                continue
+            d = {}
+            if _gfx_ok(page, rect_, ni_, nd_, diag=d) and weak is None:
+                weak, ok = {k: v for k, v in d.items() if k != "ok"}, True
+                final = _weak_tight(page, rect_, blocks) if not (ni_ or nd_) else rect_   # extract `_weak_region` 과 같다
+                weak["side"] = nm
+            dg["weak"] = d
     r = {"ok": ok, "kind": kind, "cap": cap, "merged": cr, "caption": captxt, "page_rect": page.rect,
          "sides": (("위", up, ui, ud, du), ("아래", dn, di, dd, dw)),
-         "final": region_for(page, tuple(cr), kind, blocks)[0] if kind != "table" else None,
+         "final": final, "weak": weak,
          "detail": bool(not ok or detail)}
     if r["detail"]:
         g = graphics(page)
@@ -2701,12 +2960,16 @@ def _why_json(r):
     """`_why_caption` 결과 → 보고 파일용 dict (같은 값을 글 대신 칸으로 · 쪽 좌표는 pt)."""
     out = {"ok": bool(r["ok"]), "caption_block": _r1(r["cap"]), "merged": _r1(r["merged"]),
            "caption": r["caption"][:200], "page_rect": _r1(r["page_rect"]), "final": _r1(r["final"])}
+    if r.get("weak"):                          # 약한 판정으로 통과 (2026-12-08) — 그 쪽 · 재료
+        out["weak"] = dict(r["weak"])
     for nm, rect, ni, nd, dg in r["sides"]:
         side = {"limit_y": round(dg["lim"], 1) if "lim" in dg else None,
                 "limit_kind": _bound_kind(dg.get("by")) if "lim" in dg else None,
                 "limit_text": " ".join((dg["by"][4] or "").split())[:80] if dg.get("by") is not None else None,
                 "fig_text": [" ".join((b[4] or "").split())[:40] for b in (dg.get("fig") or [])[:4]],
                 "rect": _r1(rect), "img": int(ni), "draw": int(nd), "widen": dg.get("widen")}
+        if dg.get("weak"):                     # 약한 판정 재료 {ink, thin, dots, items, ok} (2026-12-08 · 강한 판정을 못 넘은 쪽만)
+            side["weak"] = dict(dg["weak"])
         if "lim" in dg:                        # 그래픽에 맞추기 전 빈 높이 (경계 ↔ 캡션 · _side_rect 가 ±2 pt 를 뺀다)
             side["space"] = round((r["merged"].y0 - dg["lim"] if nm == "위" else dg["lim"] - r["merged"].y1) - 4, 1)
         out["up" if nm == "위" else "down"] = side
@@ -2778,10 +3041,14 @@ def why(slug, pdfs, key=None):
                     else:
                         print(f"      {nm}: {tuple(round(v) for v in rr)} "
                               f"h={rr.height:.0f} 이미지{ni} 벡터{nd}"
-                              + (f" · {dg['widen']}" if dg.get("widen") else ""))
+                              + (f" · {dg['widen']}" if dg.get("widen") else "")
+                              + (f" · 약한 판정 {'통과' if dg['weak'].get('ok') else '탈락'} (글 밖 잉크 {dg['weak'].get('ink')} · "
+                                 f"선 {dg['weak'].get('thin')} · 점 {dg['weak'].get('dots')} · 구조 {dg['weak'].get('items')})"
+                                 if dg.get("weak") else ""))
                 if kind != "table":
                     fin = r["final"]
-                    print(f"      최종 (extract 와 같은 길): {tuple(round(v) for v in fin) if fin is not None else '없음'}")
+                    print(f"      최종 (extract 와 같은 길): {tuple(round(v) for v in fin) if fin is not None else '없음'}"
+                          + (f" · 약한 그림 ({'위' if r['weak']['side'] == 'up' else '아래'} · 방향 다수결은 extract 만)" if r.get("weak") else ""))
                 if r["detail"]:
                     g = r["graphics"]
                     if r["rotated_deg"]:
@@ -3356,14 +3623,20 @@ def _gap_detail(cause, kr):
                    if fx else ""))
     if cause == "found_now" and kr.get("now"):
         n = kr["now"]
-        return f"{n['src']} p{n['page']} 지금 크롭 {n['bbox']}"
+        wg = n.get("weak_gfx")
+        return (f"{n['src']} p{n['page']} 지금 크롭 {n['bbox']}"
+                + (f" · 약한 그림 ({wg.get('side')} · 잉크 {wg.get('ink')} · 선 {wg.get('thin')} · 점 {wg.get('dots')})" if wg else ""))
     if cause in ("crop_no_region", "crop_rotated") and cap:
         return (f"{cap['src']} p{cap['page']} " + (f"캡션 {cap.get('rotated_deg')}° · " if cause == "crop_rotated" else "")
                 + side("위", cap.get("up")) + " · " + side("아래", cap.get("down")))
     if cause == "crop_no_graphics" and cap:
         u, d = cap.get("up") or {}, cap.get("down") or {}
+
+        def wk(sd):                            # 약한 판정 재료 (2026-12-08 · 영역이 있을 때만)
+            w = sd.get("weak")
+            return f" (잉크 {w.get('ink')} · 선 {w.get('thin')} · 점 {w.get('dots')})" if w else ""
         return (f"{cap['src']} p{cap['page']} 쪽 그래픽 {cap.get('graphics_on_page')} · 캡션 위 그래픽 {cap.get('graphics_above')} · "
-                f"위 영역 img{u.get('img')}/draw{u.get('draw')} · 아래 img{d.get('img')}/draw{d.get('draw')}")
+                f"위 영역 img{u.get('img')}/draw{u.get('draw')}{wk(u)} · 아래 img{d.get('img')}/draw{d.get('draw')}{wk(d)}")
     if cause in ("crop_blank", "crop_other") and kr.get("skipped"):
         return "; ".join(kr["skipped"][:2])
     if cause in ("caption_mid_block", "caption_rejected") and cand:
@@ -3490,6 +3763,8 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, 
             r = found[k]
             kr.update(cause="found_now", now={"src": r["src"], "page": r["page"], "bbox": r["bbox"],
                                               "caption": r["caption"][:160], "w": r["w"], "h": r["h"]})
+            if r.get("weak_gfx"):              # 약한 그림 판정으로 들어온 크롭 (2026-12-08) — 눈으로 볼 표지
+                kr["now"]["weak_gfx"] = r["weak_gfx"]
         else:
             sk = [(Path(s["src"]).name, p, w) for s in src for kk, p, w in s["skipped"] if kk == k]
             caps, lines = scan[k]["captions"], scan[k]["lines"]
@@ -6609,6 +6884,383 @@ def selftest():
         pb, base, lg = _mid(t14)
         chk("⛔음성 ②b: 머리와 뒤가 같은 글꼴 (문서 캡션도 가운데 줄도 Helvetica 한 글꼴 · 앞 줄만 Courier) 은 짝 근거가 아니다 → prose_wrap (안 나눔)",
             pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("f2", False, "prose_wrap")])
+
+        # ── 2026-12-08 크롭 고침 (lab 렌더 30 장의 실패 꼴 · litdb/_curation/crop_gaps_pages_2026_12_08) ──
+        #   약한 그림 (벡터 < min_draw 인 선 · 점 그림) · '거의 백지' 문턱 · 그림 안 글 ③④⑤ · 쪽 너비 꼬리글 · 참조 이끔말.
+        #   재현 줄 (⛔재현) = 고치기 전 길이 이 픽스처에서 실제로 틀렸음을 같은 함수로 보인다 (헛것을 재지 않게).
+        G = globals()
+        CPR = ("Composition-driven machine learning has emerged as an effective strategy for the discovery "
+               "of new solid electrolytes with high ionic conductivity and good stability in practice. ") * 2
+        CLC = (" The figure is drawn with vector paths only and has no embedded raster image at all, "
+               "which is common for plots exported from analysis software.")
+
+        def _box(p, r, t, fs=9):
+            p.insert_textbox(fitz.Rect(*r), t, fontsize=fs)
+
+        def _bars(p, y0, y1, x0=100, x1=400):
+            """축 (가는 선) · 눈금 · 막대 셋 · 축 제목 — 벡터 3 개라 강한 판정 (≥ min_draw) 을 못 넘는 그림."""
+            p.draw_line((x0, y1), (x1, y1), width=0.6)
+            p.draw_line((x0, y1), (x0, y0), width=0.6)
+            for x in range(x0 + 50, x1, 50):
+                p.draw_line((x, y1), (x, y1 + 4), width=0.5)
+            for i, f in enumerate((0.45, 0.8, 0.6)):
+                bx = x0 + 40 + i * 80
+                p.draw_rect(fitz.Rect(bx, y1 - f * (y1 - y0), bx + 40, y1), color=(0, 0, 0), fill=(0.3, 0.3, 0.8), width=0.5)
+            p.insert_text(((x0 + x1) / 2 - 15, y1 + 16), "Time (ps)", fontsize=7)
+
+        def _cap1(path):
+            dd = fitz.open(path)
+            pg = dd[0]
+            bl = page_blocks(pg)
+            cap = [b for b in bl if is_caption(b[4])][0]
+            return dd, pg, bl, cap
+
+        def _crop(path, slug, key):
+            _GCACHE.clear()
+            m, sk = extract([path], slug, dry=True)
+            return {f["key"]: f for f in m["figures"]}.get(key), sk
+
+        # W1 막대 그림 (벡터 3 · 가는 선 7) — 약한 판정으로 받는다
+        w1 = _mdoc("weak_w1.pdf", [lambda p: (_box(p, (60, 40, 540, 120), CPR), _bars(p, 150, 330),
+                                              _box(p, (60, 360, 540, 410), "Fig. 1. A simple bar chart with three bars." + CLC),
+                                              _box(p, (60, 430, 540, 530), CPR))])
+        fw1, sw1 = _crop(w1, "weak_w1", "f1")
+        dd, pg, bl, cap = _cap1(w1)
+        inf = {}
+        _r, ni, nd = region_for(pg, tuple(merge_caption(bl, cap)[0]), "figure", bl, info=inf)
+        chk("⛔재현 W1: 막대 셋 그림은 강한 판정 (이미지 0 · 벡터 3 < 6) 을 위 · 아래 다 못 넘는다 (종전 = '그래픽 없음' 으로 버림)",
+            ni == 0 and nd == 3 and inf.get("side") is None)
+        chk("★W1 약한 그림: 막대 셋 + 가는 축선 → 크롭 (위 · 기록 weak_gfx {ink, thin, dots, items, side, order} · ok 는 안 싣는다) · "
+            "크롭이 제일 높은 막대 (y 186) 를 담고 위 본문 · 캡션은 안 담는다",
+            fw1 is not None and not sw1 and set(fw1.get("weak_gfx") or {}) == {"ink", "thin", "dots", "items", "side", "order"}
+            and fw1["weak_gfx"]["side"] == "up" and fw1["weak_gfx"]["order"] == "up→down" and fw1["weak_gfx"]["ink"] >= INK_STRONG
+            and 110 < fw1["bbox"][1] <= 186 and fw1["bbox"][3] <= 362)
+        chk("_ink_outside_text: 본문 문단 영역은 글 상자를 빼면 ≈ 0 · 막대 영역은 INK_STRONG 이상",
+            _ink_outside_text(pg, fitz.Rect(60, 40, 540, 125)) < 0.005
+            and _ink_outside_text(pg, fitz.Rect(100, 150, 400, 335)) >= INK_STRONG)
+        dd.close()
+
+        # W1b 선 그림 (곡선 경로 2 · 축 · 눈금 가는 선) — 구조 ≥ GFX_MIN_ITEMS · 잉크 INK_MIN–INK_STRONG 가지
+        def _w1b(p):
+            _box(p, (60, 40, 540, 120), CPR)
+            p.draw_line((100, 330), (400, 330), width=0.6)
+            p.draw_line((100, 330), (100, 150), width=0.6)
+            for x in range(150, 400, 50):
+                p.draw_line((x, 330), (x, 334), width=0.5)
+            for c in range(2):
+                p.draw_polyline([(105 + i * 7.5, 320 - 150 * (i / 39.0) ** (1.5 + c)) for i in range(40)], color=(0, 0, 0), width=1.2)
+            _box(p, (60, 360, 540, 410), "Fig. 1. Two measured curves drawn as single vector paths." + CLC)
+            _box(p, (60, 430, 540, 530), CPR)
+        fw1b, _s = _crop(_mdoc("weak_w1b.pdf", [_w1b]), "weak_w1b", "f1")
+        wb = (fw1b or {}).get("weak_gfx") or {}
+        chk("★W1b 선 그림: 곡선 경로 2 (벡터 < 6) + 축 · 눈금 → 구조 GFX_MIN_ITEMS–GFX_MANY_ITEMS · 잉크 INK_MIN–INK_STRONG 로 받는다",
+            fw1b is not None and GFX_MIN_ITEMS <= wb.get("items", 0) < GFX_MANY_ITEMS and INK_MIN <= wb.get("ink", 0) < INK_STRONG)
+
+        # W6 칠한 넓이 그림 (경로 하나 · 구조 1) — 잉크만으로 (INK_STRONG) 받는다 · ⛔ 옅은 칠 (회색 235) 은 잉크 0
+        def _w6(fill):
+            def b(p):
+                _box(p, (60, 40, 540, 120), CPR)
+                p.draw_polyline([(110, 330)] + [(110 + i * 8, 330 - 120 * (1 - ((i - 20) / 20.0) ** 2)) for i in range(41)]
+                                + [(430, 330)], color=None, fill=fill, closePath=True)
+                _box(p, (60, 360, 540, 410), "Fig. 1. A filled area plot drawn as one closed vector path." + CLC)
+                _box(p, (60, 430, 540, 530), CPR)
+            return b
+        fw6, _s = _crop(_mdoc("weak_w6.pdf", [_w6((0.2, 0.2, 0.6))]), "weak_w6", "f1")
+        fw6w, sw6w = _crop(_mdoc("weak_w6w.pdf", [_w6((0.92, 0.92, 0.92))]), "weak_w6w", "f1")
+        chk("★W6 칠한 넓이 경로 하나 (구조 1 < GFX_MIN_ITEMS) → 글 밖 잉크 ≥ INK_STRONG 로 받는다 · ⛔ 옅은 칠은 '그래픽 없음'",
+            fw6 is not None and (fw6.get("weak_gfx") or {}).get("items") == 1 and fw6["weak_gfx"]["ink"] >= INK_STRONG
+            and fw6w is None and [s.split("(")[0] for _k, _p, s in sw6w] == [SKIP_NO_GFX])
+
+        # W2 ⛔음성 — 밑줄 (가는 선 1) + 글머리 네모 2 개 + 캡션 꼴 줄: 구조 근거 3 개지만 글 밖 잉크가 INK_MIN 미만
+        def _w2(p):
+            _box(p, (60, 40, 540, 120), CPR)
+            p.insert_text((80, 170), "Highlights of the synthetic test", fontsize=9)
+            p.draw_line((80, 173), (230, 173), width=0.6)
+            for k, y in enumerate((200, 230)):
+                p.draw_rect(fitz.Rect(80, y - 6, 84, y - 2), color=(0, 0, 0), fill=(0, 0, 0), width=0)
+                p.insert_text((90, y), f"Item {k + 1} of the list", fontsize=9)
+            _box(p, (60, 360, 540, 410), "Fig. 1. A caption-like line without any figure above or below." + CLC)
+            _box(p, (60, 430, 540, 530), CPR)
+        w2 = _mdoc("weak_w2.pdf", [_w2])
+        fw2, sw2 = _crop(w2, "weak_w2", "f1")
+        chk("⛔음성 W2: 밑줄 · 글머리 네모뿐인 영역 (구조 3 · 글 밖 잉크 < INK_MIN) 은 약한 판정도 못 넘는다 → '그래픽 없음'",
+            fw2 is None and [(k, s.split("(")[0]) for k, _p, s in sw2] == [("f1", SKIP_NO_GFX)])
+
+        # W3 점 그림 (지름 1.3 pt 점 300 개 · 72 dpi 잉크 < INK_MIN) — 구조 근거가 많으면 INK_FLOOR 만 넘어도 받는다 · 크롭은 점에 맞춘다
+        def _w3(col):
+            def b(p):
+                _box(p, (60, 40, 540, 120), CPR)
+                a1, a2 = 0.7548776662466927, 0.5698402909980532      # R2 준난수 (결정적)
+                for i in range(300):
+                    p.draw_circle((120 + 330 * ((0.5 + a1 * i) % 1), 150 + 170 * ((0.5 + a2 * i) % 1)), 0.65,
+                                  color=col, fill=col, width=0)
+                _box(p, (60, 340, 540, 400), "Fig. 1. Particle positions of the packed bed shown as a dot cloud." + CLC)
+                _box(p, (60, 420, 540, 520), CPR)
+            return b
+        fw3, sw3 = _crop(_mdoc("weak_w3.pdf", [_w3((0, 0, 0))]), "weak_w3", "f1")
+        chk("★W3 점 그림: 점 300 개 (구조 ≥ GFX_MANY_ITEMS) · 잉크 INK_FLOOR–INK_MIN → 크롭 · 점 구름에 맞춘다 (본문 · 캡션 안 담음)",
+            fw3 is not None and (fw3.get("weak_gfx") or {}).get("dots") == 300
+            and INK_FLOOR <= fw3["weak_gfx"]["ink"] < INK_MIN
+            and 140 <= fw3["bbox"][1] <= 152 and 318 <= fw3["bbox"][3] <= 330 and 110 <= fw3["bbox"][0] <= 122)
+        fw3w, sw3w = _crop(_mdoc("weak_w3w.pdf", [_w3((1, 1, 1))]), "weak_w3w", "f1")
+        chk("⛔음성 W3: 흰 점 300 개 (구조는 같고 잉크 0) → 받지 않는다 ('그래픽 없음')",
+            fw3w is None and [s.split("(")[0] for _k, _p, s in sw3w] == [SKIP_NO_GFX])
+
+        # W4 문서 다수결 — 캡션이 그림 위인 문서 (1 · 2 쪽 이미지) 의 3 쪽 막대 그림 둘
+        def _cap_at(p, y, n):
+            p.insert_text((60, y), f"Fig. {n}. Results of the synthetic run number {n} with the caption above the plot.", fontsize=9)
+        w4 = _mdoc("weak_w4.pdf", [lambda p: (_cap_at(p, 70, 1), _img(p, (60, 90, 540, 300)), _box(p, (60, 320, 540, 420), CPR)),
+                                   lambda p: (_cap_at(p, 70, 2), _img(p, (60, 90, 540, 300)), _box(p, (60, 320, 540, 420), CPR)),
+                                   lambda p: (_cap_at(p, 70, 3), _bars(p, 110, 250), _cap_at(p, 300, 4), _bars(p, 340, 480),
+                                              _box(p, (60, 520, 540, 620), CPR))])
+        _GCACHE.clear()
+        m4, s4 = extract([w4], "weak_w4", dry=True)
+        f4 = {f["key"]: f for f in m4["figures"]}
+        chk("★W4 다수결: 강한 판정이 '아래' 로 통과한 문서 (1 · 2 쪽) 면 약한 그림도 아래부터 → f3 · f4 둘 다 자기 캡션 아래 막대 "
+            "(기록 side down · order down→up)",
+            sorted(f4) == ["f1", "f2", "f3", "f4"] and all((f4[k].get("weak_gfx") or {}).get("side") == "down"
+                                                         and f4[k]["weak_gfx"]["order"] == "down→up" for k in ("f3", "f4"))
+            and f4["f4"]["bbox"][1] >= 300 and f4["f3"]["bbox"][3] <= 296)
+        dd = fitz.open(w4)
+        pg = dd[2]
+        bl = page_blocks(pg)
+        c4 = [b for b in bl if b[4].startswith("Fig. 4")][0]
+        wi = {}
+        wr = _weak_region(pg, tuple(merge_caption(bl, c4)[0]), bl, (), ("up", "down"), 6, info=wi)
+        chk("⛔재현 W4: 다수결 없이 위부터 보면 (종전 순서) f4 가 위 영역의 **f3 막대**를 잡는다",
+            wr is not None and wi.get("side") == "up" and wr[0].y1 <= 296)
+        dd.close()
+
+        # W5 성긴 선 그림 (선 0.5 pt · 벡터 ≥ 6 · 백지율 0.985–0.995) — 그래픽이 걸친 크롭만 '거의 백지' 문턱을 KEEP_BLANK_GFX 로
+        def _w5(col):
+            def b(p):
+                _box(p, (60, 40, 540, 120), CPR)
+                for (x, y) in ((110, 160), (520, 160), (110, 400), (520, 400), (300, 160), (300, 400)):
+                    p.draw_rect(fitz.Rect(x, y, x + 3, y + 3), color=col, width=0.3)
+                for c in range(4):
+                    prev = None
+                    for i in range(60):
+                        pt = (115 + i * 6.7, 300 + 80 * ((-1) ** c) * ((i / 60.0) ** 2) - c * 30)
+                        if prev:
+                            p.draw_line(prev, pt, width=0.5, color=col)
+                        prev = pt
+                _box(p, (60, 440, 540, 500), "Fig. 1. Four sparse curves of the strain field drawn with hairlines." + CLC)
+                _box(p, (60, 520, 540, 620), CPR)
+            return b
+        w5 = _mdoc("weak_w5.pdf", [_w5((0, 0, 0))])
+        fw5, sw5 = _crop(w5, "weak_w5", "f1")
+        chk("★W5 성긴 선 그림: 백지율 0.985 초과 (종전 문턱이면 '거의 백지') · KEEP_BLANK_GFX 이하 → 남긴다 (강한 판정 · weak_gfx 없음)",
+            fw5 is not None and 0.985 < fw5["blank"] <= KEEP_BLANK_GFX and "weak_gfx" not in fw5)
+        fw5w, sw5w = _crop(_mdoc("weak_w5w.pdf", [_w5((1, 1, 1))]), "weak_w5w", "f1")
+        chk("⛔음성 W5: 같은 그림을 흰 선으로 (벡터 ≥ 6 · 백지율 1.0) → 올린 문턱도 넘어 '거의 백지'",
+            fw5w is None and [s.split("(")[0] for _k, _p, s in sw5w] == [SKIP_BLANK])
+        dd = fitz.open(w5)
+        pg = dd[0]
+        rr = fitz.Rect(100, 150, 540, 420)
+        far = fitz.Rect(60, 640, 540, 760)
+        chk("_keep_blank_for: 표는 그대로 · 그래픽이 걸친 그림 크롭 · 약한 크롭은 KEEP_BLANK_GFX · ⛔ 그래픽 없는 자리는 그대로 · "
+            "더 큰 keep_blank 는 안 낮춘다",
+            _keep_blank_for(pg, rr, "table", 0.985) == 0.985 and _keep_blank_for(pg, rr, "figure", 0.985) == KEEP_BLANK_GFX
+            and _keep_blank_for(pg, far, "figure", 0.985) == 0.985
+            and _keep_blank_for(pg, far, "figure", 0.985, {"ink": 0.003}) == KEEP_BLANK_GFX
+            and _keep_blank_for(pg, rr, "figure", 0.999) == 0.999)
+        dd.close()
+
+        # FT1 그림 위 긴 라벨 (낱말 꼴 산문) — ③ 이미지 안 글은 경계가 아니다
+        FTL = "Operando X-ray tomography of the lithium metal anode during plating and stripping at one milliampere"
+        ft1 = _mdoc("ft_ft1.pdf", [lambda p: (_box(p, (60, 40, 540, 120), CPR), _img(p, (60, 136, 540, 330)),
+                                              p.insert_text((80, 152), FTL, fontsize=8),
+                                              _box(p, (60, 345, 540, 400), "Fig. 1. Tomography of the anode with a long label." + CLC),
+                                              _box(p, (60, 420, 540, 520), CPR))])
+        f1t, _s = _crop(ft1, "ft_ft1", "f1")
+        dd, pg, bl, cap = _cap1(ft1)
+        gk = graphics(pg)
+        lab = [tuple(b[:4]) for b in bl if b[4].startswith("Operando")]
+        chk("⛔재현 FT1: 낱말 · 기하만 보는 종전 판정 (gk · words 없음) 은 그림 위 긴 라벨을 경계로 둔다",
+            len(lab) == 1 and lab[0] not in _figure_text(bl, [r for _k, r in gk], pg.rect, up=True))
+        chk("★FT1 ③ 그림 위 글: 라벨 낱말이 이미지 안 → 그림 안 글 · 크롭이 이미지 위끝까지 (y0 ≤ 142)",
+            lab[0] in _figure_text(bl, [r for _k, r in gk], pg.rect, up=True, gk=gk, words=_page_words(pg))
+            and f1t is not None and f1t["bbox"][1] <= 142)
+        dd.close()
+        RH = "Article | Electro-chemo-mechanics of lithium in solid state batteries"
+        f1b, _s = _crop(_mdoc("ft_ft1b.pdf", [lambda p: (p.insert_text((40, 48), RH, fontsize=8), _img(p, (30, 38, 565, 300)),
+                                                         _box(p, (40, 320, 555, 380), "Fig. 2 | Physical properties of the electrolyte. "
+                                                              "a, Ionic conductivities. b, Conductivities at low temperature.", 8),
+                                                         _box(p, (40, 400, 555, 600), CPR * 2, 8))]), "ft_ft1b", "f2")
+        chk("⛔음성 FT1b ③: 잘린 이미지 배치 사각형이 쪽 맨 위 러닝헤드 (띠의 맨 바깥 줄) 를 덮어도 러닝헤드는 그림 안 글이 아니다 "
+            "(크롭 y0 ≥ 49 · lu_longrh 꼴)",
+            f1b is not None and f1b["bbox"][1] >= 49 and f1b["bbox"][3] >= 290)
+
+        # FT2 벡터 틀 상자 안 글머리 목록 — 다른 그래픽 (아이콘) 을 품은 틀만 바탕
+        def _ft2(icon):
+            def b(p):
+                p.draw_rect(fitz.Rect(60, 130, 540, 330), color=(0, 0, 0), width=0.8)
+                if icon:
+                    p.draw_rect(fitz.Rect(80, 150, 100, 170), color=(0, 0, 0), fill=(0.2, 0.5, 0.8), width=0.5)
+                _box(p, (110, 150, 520, 220), "- Particle size distribution of the cathode active material in the mixer\n"
+                                              "- Contact network between the solid electrolyte and the cathode particles")
+            return b
+        res = []
+        for nm, icon in (("ft_ft2a.pdf", True), ("ft_ft2b.pdf", False)):
+            dd = fitz.open(_mdoc(nm, [_ft2(icon)]))
+            pg = dd[0]
+            _GCACHE.clear()
+            bl = page_blocks(pg)
+            gk = graphics(pg)
+            lst = [tuple(b[:4]) for b in bl if b[4].lstrip().startswith("-")]
+            res.append(len(lst) == 1 and lst[0] in _figure_text(bl, [r for _k, r in gk], pg.rect, up=True, gk=gk,
+                                                                words=_page_words(pg)))
+            dd.close()
+        chk("★FT2 ③ 아이콘을 품은 벡터 틀 안 글머리 목록 → 그림 안 글 · ⛔ 아무 그래픽도 안 품은 틀 (곁글 상자) 안 글은 아니다",
+            res == [True, False])
+
+        dd = fitz.open(_mdoc("ft_ft2c.pdf", [lambda p: (_img(p, (60, 136, 540, 330)),
+                                                        _box(p, (80, 277, 520, 346), CPR + "The cells were cycled at room "
+                                                             "temperature for two hundred cycles with a constant current."))]))
+        pg = dd[0]
+        _GCACHE.clear()
+        bl = page_blocks(pg)
+        gk = graphics(pg)
+        par = [b for b in bl if b[4].startswith("Composition")]
+        inside = sum(1 for w in _page_words(pg) if (w.y0 + w.y1) / 2 < 330) / max(1, len(_page_words(pg)))
+        chk("⛔음성 FT2 ③: 낱말 대부분 (≥ ON_FIG_FRAC) 이 이미지 안이어도 블록이 이미지 밖까지 걸치면 (바탕 하나에 안 담김) 그림 안 글이 아니다",
+            len(par) == 1 and par[0][3] > 333 and inside >= ON_FIG_FRAC
+            and tuple(par[0][:4]) not in _figure_text(bl, [r for _k, r in gk], pg.rect, up=True, gk=gk, words=_page_words(pg)))
+        dd.close()
+
+        # FT3 ④ 패널 소제목 줄 — 그래픽 바로 아래 + 바로 밑 캡션 (뒤집은 꼴: 캡션 바로 아래 + 바로 밑 그래픽)
+        SUB = "(a) Bootstrap ensemble (b) Dropout ensemble (c) Deep ensemble of models"
+        UCAP = "Fig. 1. Uncertainty of three ensembles for the synthetic test."
+        f3a, _s = _crop(_mdoc("ft_ft3a.pdf", [lambda p: (_box(p, (60, 40, 540, 120), CPR), _img(p, (60, 140, 540, 300)),
+                                                         p.insert_text((80, 310), SUB, fontsize=8),
+                                                         p.insert_text((60, 326), UCAP, fontsize=9),
+                                                         _box(p, (60, 350, 540, 450), CPR))]), "ft_ft3a", "f1")
+        chk("★FT3 ④ 소제목 줄 (그림 바로 아래 · 캡션 바로 위) 은 경계가 아니다 → 크롭이 이미지 (y 140–300) 와 소제목 줄을 담는다",
+            f3a is not None and f3a["bbox"][1] <= 140 and f3a["bbox"][3] >= 311)
+        ft3b = _mdoc("ft_ft3b.pdf", [lambda p: (p.insert_text((60, 90), UCAP, fontsize=9), p.insert_text((200, 104), SUB, fontsize=8),
+                                                _img(p, (60, 110, 540, 300)), _box(p, (60, 330, 540, 430), CPR))])
+        f3b, _s = _crop(ft3b, "ft_ft3b", "f1")
+        chk("★FT3 ④ 뒤집은 꼴 (캡션 바로 아래 · 그림 바로 위 소제목 줄 · 캡션과 가로로 덜 겹쳐 캡션 꼬리로 안 붙는 줄) → "
+            "아래 크롭이 소제목 줄부터 이미지 끝까지",
+            f3b is not None and f3b["bbox"][1] <= 97 and f3b["bbox"][3] >= 300)
+        dd = fitz.open(_mdoc("ft_ft3c.pdf", [lambda p: (_img(p, (60, 140, 540, 300)),
+                                                        p.insert_text((60, 310), "The cells were assembled in an argon glovebox.", fontsize=9),
+                                                        _box(p, (60, 318, 540, 420), CPR))]))
+        pg = dd[0]
+        _GCACHE.clear()
+        bl = page_blocks(pg)
+        gk = graphics(pg)
+        one = [tuple(b[:4]) for b in bl if b[4].startswith("The cells")]
+        chk("⛔음성 FT3 ④: 그림 바로 아래 한 줄 문단 + 그 밑이 본문 (캡션 · 그래픽 아님) 이면 경계 그대로",
+            len(one) == 1 and one[0] not in _figure_text(bl, [r for _k, r in gk], pg.rect, up=True, gk=gk, words=_page_words(pg)))
+        dd.close()
+
+        # FT4 ⑤ 스캔 쪽 OCR 눈금 줄 (낱말 꼴 < SCAN_WORDY) — 쪽만 한 이미지라 기하 근거가 없다
+        TK = "0.825V 0.76V 0.70V 0.65V 0.60V 0.55V 0.50V 0.45V"
+        tkb = (100.0, 250.0, 400.0, 262.0, TK, 0, 0)
+        chk("_figure_text ⑤: 스캔 쪽 (scan) 이면 숫자 눈금 줄은 그림 안 글 · ⛔ scan 아니면 (기하 근거 없음) 경계 · ⛔ 스캔 쪽 산문은 경계",
+            tuple(tkb[:4]) in _figure_text([tkb], [], fitz.Rect(0, 0, 595, 791), scan=True)
+            and not _figure_text([tkb], [], fitz.Rect(0, 0, 595, 791), scan=False)
+            and not _figure_text([(100.0, 250.0, 400.0, 262.0, CPR[:120], 0, 0)], [], fitz.Rect(0, 0, 595, 791), scan=True))
+        f5s, _s = _crop(_mdoc("ft_ft4.pdf", [lambda p: (_img(p, (0, 0, 595, 791)), _box(p, (60, 40, 540, 130), CPR),
+                                                        p.insert_text((100, 260), TK, fontsize=8),
+                                                        _box(p, (60, 400, 540, 450), "Fig. 5. Polarization curves of the scanned cell." + CLC),
+                                                        _box(p, (60, 470, 540, 570), CPR))]), "ft_ft4", "f5")
+        chk("★FT4 ⑤ 스캔 쪽 (쪽만 한 이미지 + OCR 글): 그림 가운데 눈금 줄에서 멈추지 않는다 → 크롭이 위 본문 바로 밑부터 (y0 < 200)",
+            f5s is not None and f5s["bbox"][1] < 200 and f5s["bbox"][3] <= 400)
+
+        # M1–M3 쪽 너비 꼬리글 · 좁은 캡션 머리 (merge_caption 옆 단 막이 · COL_GUTTER)
+        NC2 = ("Fig. 2 | Physical properties and ion-transport mechanism of the electrolyte. a, Ionic conductivities "
+               "with different concentrations. b, Conductivities from 60 °C to −70 °C. c, Solvation environment.")
+        FOOT = ("Nature Energy | Volume 9 | March 2024 | 123-130 | www.nature.com/natureenergy | Article page 5 of 12 | "
+                "doi.org/10.1038/s41560")
+
+        def _foot(beside):
+            def b(p):
+                _img(p, (40, 100, 290, 400))
+                _box(p, (40, 410, 290, 470), NC2, 7)
+                _box(p, (305, 60, 555, 200), CPR, 8)
+                _box(p, (305, 210, 555, 380), CPR, 8)
+                if beside:
+                    _box(p, (305, 390, 555, 760), CPR * 2, 8)
+                p.insert_text((40, 451), FOOT, fontsize=8)
+            return b
+        mrs = []
+        for nm, bs in (("mg_m1.pdf", False), ("mg_m2.pdf", True)):
+            dd, pg, bl, cap = _cap1(_mdoc(nm, [_foot(bs)]))
+            mrs.append(merge_caption(bl, cap)[0])
+            dd.close()
+        chk("⛔재현 M1: 옆 단 글이 없으면 캡션 바로 밑 쪽 너비 줄은 (종전대로) 캡션 꼬리로 붙는다 → 합친 캡션이 옆 단까지 (x1 > 450)",
+            mrs[0].x1 > 450)
+        chk("★M2 옆 단 글 (캡션과 같은 높이 · 가로로 COL_GUTTER 넘게 떨어짐) 과 겹치는 쪽 너비 줄은 캡션 꼬리가 아니다 → 왼 단에 머문다",
+            mrs[1].x1 < 292)
+        HD = "Figure 1 | Synthetic composite"
+        hx = 40 + fitz.get_text_length(HD, fontname="hebo", fontsize=9)
+        dd, pg, bl, cap = _cap1(_mdoc("mg_m3.pdf", [lambda p: (   # 쓰는 차례 = 나머지 → 본문 → 머리 (머리가 따로 한 블록이 된다)
+            p.insert_text((hx + 2.5, 419.5), "cathode at three loadings and two pressures.", fontsize=9),
+            _box(p, (40, 425, 290, 470), "The body of the caption continues here with more words about every panel."),
+            p.insert_text((40, 420), HD, fontsize=9, fontname="hebo"))]))
+        mr = merge_caption(bl, cap)[0]
+        chk("★M3 좁은 머리 블록 'Figure 1 | Synthetic composite' + 같은 줄 나머지 (따로 한 블록 · 간격 2.5 pt < COL_GUTTER · 위로 0.5 pt) "
+            "→ 아래 본문은 그대로 붙는다 (같은 줄 나머지는 옆 단이 아니다)",
+            cap[4].startswith("Figure 1 |") and cap[2] < 175 and mr.y1 >= 445)
+        dd.close()
+        e2e = _mdoc("mg_m4.pdf", [_foot(True)])
+        fm, _s = _crop(e2e, "mg_m4", "f2")
+        old = G["COL_GUTTER"]
+        try:
+            G["COL_GUTTER"] = 1e9                  # 옆 단 막이를 끈 종전 길
+            fm0, _s0 = _crop(e2e, "mg_m4", "f2")
+        finally:
+            G["COL_GUTTER"] = old
+        chk("★M4 끝에서 끝: 두 단 쪽 왼 단 그림 f2 → 이미지 위끝까지 크롭 (y0 ≤ 102) · ⛔재현 막이를 끄면 합친 캡션이 두 단이 되어 못 자른다",
+            fm is not None and fm["bbox"][1] <= 102 and (fm0 is None or fm0["bbox"][1] > 102))
+
+        # R1 참조 이끔말 — '(cf. ↵ Figure S5: …' 는 본문 속 참조 (clausnitzer SI 꼴)
+        RL = "The interface resistance grows with the number of cycles in all of the cells (cf."
+        pb, base, lg = _mid(_mdoc("mid_r1.pdf", [lambda p: (_img(p), _txt(318, RL + "\nFigure S5: 0% Al-LCO). The same trend holds for "
+                                                                         "the other cells.")(p))]))
+        chk("★R1 앞 줄이 '(cf.' 로 끝나면 가운데 'Figure S5: …' 를 나누지 않는다 (기록 why=ref_lead)",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("fS5", False, "ref_lead")])
+        pb, base, lg = _mid(_mdoc("mid_r1b.pdf", [lambda p: (_img(p), _txt(318, RL, fs=9)(p),
+                                                             _txt(329, "Figure S5:", fs=9, font="hebo")(p),
+                                                             _txt(329, " 0% Al-LCO). The same trend holds.", fs=9, x=104)(p))]))
+        chk("★R1 굵은 머리 'Figure S5:' 여도 (굵기 근거와 상관없이) '(cf.' 뒤면 안 나눈다",
+            pb == base and [(e["key"], e["split"], e["why"]) for e in lg] == [("fS5", False, "ref_lead")])
+        chk("_mid_ref_lead: '(cf.' · 'cf.' · 'see' · 'see also' · 'e.g.,' · 'i.e.' · 'viz.' · 'compare' · '(cp.' 끝 ○ · "
+            "⛔ 문장 끝 · 'shown in' · 'oversee.' · 'the sea' · 빈 줄 · None ×",
+            all(_mid_ref_lead(s) for s in ("growth of the layer (cf.", "as before, cf.", "for details see", "see also",
+                                           "other oxides, e.g.,", "the same, i.e.", "the phases, viz.", "compare", "the trend (cp."))
+            and not any(_mid_ref_lead(s) for s in ("of the bulk phase.", "the curves shown in", "we oversee.", "near the sea", "", None)))
+
+        # Y1 진단 길 (--why · --why_gaps) 이 약한 판정을 같은 재료로 싣는가
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            G["why"]("weak_w1", [w1])          # 이 함수 안에 같은 이름의 지역 변수 (why = 막이 사유 글) 가 있어 모듈 함수로 부른다
+            G["why"]("weak_w2", [w2])
+        out = buf.getvalue()
+        chk("why: 약한 판정 통과 · 탈락 줄 (글 밖 잉크 · 선 · 점 · 구조) 과 최종 줄의 '약한 그림 (위 …)' 을 찍는다",
+            "약한 판정 통과 (글 밖 잉크" in out and "약한 판정 탈락 (글 밖 잉크" in out and "· 약한 그림 (위 · 방향 다수결은 extract 만)" in out)
+        res = []
+        for path in (w1, w2):
+            dd, pg, bl, cap = _cap1(path)
+            _GCACHE.clear()
+            res.append(_why_json(_why_caption(pg, bl, cap, "figure")))
+            dd.close()
+        j1, j2 = res
+        chk("_why_json: 통과 = ok · weak {재료 + side} · 위 쪽 weak.ok · ⛔ 탈락 = ok 거짓 · 맨 위 weak 없음 · 위 쪽 weak.ok 거짓",
+            j1["ok"] and j1.get("weak", {}).get("side") == "up" and (j1["up"].get("weak") or {}).get("ok") is True
+            and not j2["ok"] and "weak" not in j2 and (j2["up"].get("weak") or {}).get("ok") is False)
+        dn = _gap_detail("found_now", {"now": {"src": "a.pdf", "page": 3, "bbox": [1, 2, 3, 4],
+                                               "weak_gfx": {"side": "up", "ink": 0.3, "thin": 6, "dots": 0}}})
+        dn0 = _gap_detail("found_now", {"now": {"src": "a.pdf", "page": 3, "bbox": [1, 2, 3, 4]}})
+        dg = _gap_detail("crop_no_graphics", {"captions": [{"src": "a.pdf", "page": 1, "graphics_on_page": 3, "graphics_above": 1,
+                                                            "up": {"img": 0, "draw": 2, "weak": {"ink": 0.001, "thin": 1, "dots": 0,
+                                                                                                 "ok": False}},
+                                                            "down": {"img": 0, "draw": 0}}]})
+        chk("_gap_detail: found_now 에 약한 그림 재료 · ⛔ 약한 그림이 아니면 그 말이 없다 · crop_no_graphics 는 쪽마다 잉크 · 선 · 점 (있는 쪽만)",
+            dn.endswith("· 약한 그림 (up · 잉크 0.3 · 선 6 · 점 0)") and "약한 그림" not in dn0
+            and "위 영역 img0/draw2 (잉크 0.001 · 선 1 · 점 0)" in dg and dg.endswith("아래 img0/draw0"))
 
     print(f"\nselftest: {ok} 통과 / {fail} 실패")
     return 1 if fail else 0
