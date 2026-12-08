@@ -1,0 +1,7 @@
+[2026-12-08 13:20:05] [GPU1 dev=1][U10] U10_UNIT --arch cuda
+[2026-12-08 13:20:10] [GPU1 dev=1][U10-PASS]
+[2026-12-08 13:20:10] [GPU1 dev=1][START] w1e_m3_mu25_v0025_10c_s101 (no=3 model=full_mpm mu=0.25 mach=0.0025 cells=10 shift=0.0 seed=101)
+[2026-12-08 19:14:04] [GPU1 dev=1][DONE] w1e_m3_mu25_v0025_10c_s101 rc=0 receipt=1 npz=1 wall_s=21232
+[2026-12-08 19:14:04] [GPU1 dev=1][START] w1e_m3_mu25_v0025_8c_s101 (no=1 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.0 seed=101)
+[2026-12-08 21:31:55] [GPU1 dev=1][DONE] w1e_m3_mu25_v0025_8c_s101 rc=0 receipt=1 npz=1 wall_s=8270
+[2026-12-08 21:31:55] [GPU1 dev=1][LANE-END]

@@ -1,0 +1,36 @@
+[2026-12-08 13:19:44] === WAVE 1E START | SLURM_JOB_ID=399839 | GPUS=0,1,2 | CPUS=60 ===
+code/scripts/suyoung_3d_am_benchmark.py: OK
+code/scripts/suyoung_3d_stage4_dev.py: OK
+code/scripts/additives.py: OK
+[2026-12-08 13:19:44] SHA 3/3 OK
+[2026-12-08 13:19:45] ENV OK python 3.10.20 · numpy 1.26.4 · taichi 1.7.3
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+[2026-12-08 13:20:05] [GPU2 dev=2][U10] U10_UNIT --arch cuda
+[2026-12-08 13:20:05] [GPU0 dev=0][U10] U10_UNIT --arch cuda
+[2026-12-08 13:20:05] [GPU1 dev=1][U10] U10_UNIT --arch cuda
+[2026-12-08 13:20:10] [GPU0 dev=0][U10-PASS]
+[2026-12-08 13:20:10] [GPU0 dev=0][START] w1e_m3_mu25_v00125_8c_s101 (no=2 model=full_mpm mu=0.25 mach=0.00125 cells=8 shift=0.0 seed=101)
+[2026-12-08 13:20:10] [GPU1 dev=1][U10-PASS]
+[2026-12-08 13:20:10] [GPU1 dev=1][START] w1e_m3_mu25_v0025_10c_s101 (no=3 model=full_mpm mu=0.25 mach=0.0025 cells=10 shift=0.0 seed=101)
+[2026-12-08 13:20:10] [GPU2 dev=2][U10-PASS]
+[2026-12-08 13:20:10] [GPU2 dev=2][START] w1e_m3_mu00_v0025_8c_s101 (no=8 model=full_mpm mu=0.0 mach=0.0025 cells=8 shift=0.0 seed=101)
+[2026-12-08 15:48:22] [GPU2 dev=2][DONE] w1e_m3_mu00_v0025_8c_s101 rc=0 receipt=1 npz=1 wall_s=8892
+[2026-12-08 15:48:22] [GPU2 dev=2][START] w1e_m3_mu25_v0025_8c_s202 (no=5 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.0 seed=202)
+[2026-12-08 18:02:13] [GPU0 dev=0][DONE] w1e_m3_mu25_v00125_8c_s101 rc=0 receipt=1 npz=1 wall_s=16923
+[2026-12-08 18:02:13] [GPU0 dev=0][START] w1e_m3_mu25_v0025_8c_s303 (no=6 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.0 seed=303)
+[2026-12-08 18:19:27] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_8c_s202 rc=0 receipt=1 npz=1 wall_s=9064
+[2026-12-08 18:19:27] [GPU2 dev=2][START] w1e_m3_mu25_v0025_8c_sh05 (no=4 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.5 seed=101)
+[2026-12-08 19:14:04] [GPU1 dev=1][DONE] w1e_m3_mu25_v0025_10c_s101 rc=0 receipt=1 npz=1 wall_s=21232
+[2026-12-08 19:14:04] [GPU1 dev=1][START] w1e_m3_mu25_v0025_8c_s101 (no=1 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.0 seed=101)
+[2026-12-08 20:30:27] [GPU0 dev=0][DONE] w1e_m3_mu25_v0025_8c_s303 rc=0 receipt=1 npz=1 wall_s=8894
+[2026-12-08 20:30:27] [GPU0 dev=0][LANE-END]
+[2026-12-08 20:40:49] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_8c_sh05 rc=0 receipt=1 npz=1 wall_s=8482
+[2026-12-08 20:40:49] [GPU2 dev=2][START] w1e_m3_mu25_v0025_6c_s101 (no=7 model=full_mpm mu=0.25 mach=0.0025 cells=6 shift=0.0 seed=101)
+[2026-12-08 21:30:01] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_6c_s101 rc=1 receipt=1 npz=1 wall_s=2952
+[2026-12-08 21:30:01] [GPU2 dev=2][LANE-END]
+[2026-12-08 21:31:55] [GPU1 dev=1][DONE] w1e_m3_mu25_v0025_8c_s101 rc=0 receipt=1 npz=1 wall_s=8270
+[2026-12-08 21:31:55] [GPU1 dev=1][LANE-END]
+[2026-12-08 21:31:55] --- 세 장 끝 ---
+runner_status=ALL_RECEIPTS receipts=8/8 rc0=7 missing=- npz_bad=- notrun=-
+[2026-12-08 21:32:08] 다음: bash w1e_ibb.sh collect (가져올 묶음 + npz ①②③④ 목록)
+=== WAVE1E_RUNNER_RC=0 ===

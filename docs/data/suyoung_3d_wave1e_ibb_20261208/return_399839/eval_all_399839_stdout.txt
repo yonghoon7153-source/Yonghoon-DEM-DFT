@@ -1,0 +1,1027 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1E_M3_8C_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "number_tag": "개발 자료 · GPU 첫 실행",
+  "recontact_rule": "registration §5-3 (나): strict detection unchanged; one accepted recontact-only INCOMPLETE shape whose load side is judged and whose unload side is UNLOAD_RECONTACT_HOLD; every other INCOMPLETE or inconsistent record = TECH_ERROR; recontact never triggers a re-run",
+  "auto_rerun_on_recontact": false,
+  "plan_check": {
+    "problems": []
+  },
+  "arm_set": {
+    "present": [
+      "w1e_m3_mu25_v0025_8c_s101",
+      "w1e_m3_mu25_v00125_8c_s101",
+      "w1e_m3_mu25_v0025_10c_s101",
+      "w1e_m3_mu25_v0025_8c_sh05",
+      "w1e_m3_mu25_v0025_8c_s202",
+      "w1e_m3_mu25_v0025_8c_s303",
+      "w1e_m3_mu25_v0025_6c_s101",
+      "w1e_m3_mu00_v0025_8c_s101"
+    ],
+    "missing": [],
+    "extra": [],
+    "duplicate": [],
+    "bad": [],
+    "tech_reasons": []
+  },
+  "quasistatic_verdict": {
+    "gate": "EVAL_W1E_QS",
+    "m3_quasistatic_go": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "mechanical_verdict": "GO",
+    "transport_verdict": "SCIENTIFIC_HOLD",
+    "arm_v_name": "w1e_m3_mu25_v0025_8c_s101",
+    "arm_vhalf_name": "w1e_m3_mu25_v00125_8c_s101",
+    "dens_gen": "lab20261014",
+    "speed_ratio": 0.5,
+    "d_phi_abs": 0.00281,
+    "d_fam_abs": 0.0036,
+    "rel_tau2": 0.07167,
+    "pressure_parity": {
+      "d_p_top_rel_target": 0.005,
+      "d_p_bot_rel_target": 0.04933,
+      "d_p_mean_rel_target": 0.02217
+    },
+    "ke_am_v": 0.004295,
+    "ke_am_vhalf": 0.001025,
+    "ke_am_reduction_ratio": 4.1902,
+    "ke_am_velocity_exponent": 2.067,
+    "non_inertial_sliding_mixed": false,
+    "estimator_phi_fam_converged": true,
+    "arm_completion": {
+      "arm_v": {
+        "name": "w1e_m3_mu25_v0025_8c_s101",
+        "expected_name": "w1e_m3_mu25_v0025_8c_s101",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      },
+      "arm_vhalf": {
+        "name": "w1e_m3_mu25_v00125_8c_s101",
+        "expected_name": "w1e_m3_mu25_v00125_8c_s101",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      }
+    },
+    "unload_side": {
+      "arm_v": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 10.013,
+          "phi_after_unload_bed": 0.66344,
+          "porosity_after_unload_bed": 0.33656,
+          "z_bed_load_um": 10.7806,
+          "z_bed_unload_um": 11.86,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "arm_vhalf": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 13.23,
+          "phi_after_unload_bed": 0.6465,
+          "porosity_after_unload_bed": 0.3535,
+          "z_bed_load_um": 10.7488,
+          "z_bed_unload_um": 12.1708,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      }
+    },
+    "unload_recontact_hold_arms": [],
+    "recontact_summaries": {
+      "arm_v": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 166460,
+        "final_detach_step": 166460,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 8.4e-05,
+        "p_bot_unload_end_gpa": 0.002527,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "arm_vhalf": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 349220,
+        "final_detach_step": 349220,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 7.1e-05,
+        "p_bot_unload_end_gpa": 0.001672,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "recontact_rule": "registration §5-3 (나): strict detection unchanged; one accepted recontact-only INCOMPLETE shape whose load side is judged and whose unload side is UNLOAD_RECONTACT_HOLD; every other INCOMPLETE or inconsistent record = TECH_ERROR; recontact never triggers a re-run",
+    "mechanical_hold_reasons": [],
+    "transport_hold_reasons": [
+      "rel_tau2=0.07167>=0.05"
+    ],
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "rel_tau2=0.07167>=0.05"
+    ],
+    "three_dimensional_go": false
+  },
+  "grid_shift_verdict": {
+    "gate": "EVAL_W1E_GRID_SHIFT",
+    "grid_shift_gate_go": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "mechanical_verdict": "GO",
+    "transport_verdict": "SCIENTIFIC_HOLD",
+    "dens_gen": "lab20261014",
+    "grid_d_phi_abs": 0.00712,
+    "grid_d_fam_abs": 0.0156,
+    "grid_rel_tau2": 0.09554,
+    "shift_d_phi_abs": 0.00481,
+    "shift_d_fam_abs": 0.0086,
+    "shift_rel_tau2": 0.05971,
+    "dx_um_used": 0.125,
+    "dx_source": "base arm d_se_um / cells_per_d_se (registration §2-3; not a hard-coded grid)",
+    "shift_dh_over_dx8": -0.5656,
+    "shift_dz_after_load_over_dx8": -0.0656,
+    "classified_as_8c_height_quantization_hold": false,
+    "pressure_parity_grid": {
+      "d_p_top_rel_target": 0.00753,
+      "d_p_bot_rel_target": 0.0797,
+      "d_p_mean_rel_target": 0.03608
+    },
+    "pressure_parity_shift": {
+      "d_p_top_rel_target": 0.00167,
+      "d_p_bot_rel_target": 0.0072,
+      "d_p_mean_rel_target": 0.00443
+    },
+    "report_only_three_level": {
+      "report_only": true,
+      "used_in_gate": false,
+      "role": "report_only_6c (registration §10 Q2): three-level increments 6c -> 8c -> 10c",
+      "status": "OK",
+      "arm_6c_name": "w1e_m3_mu25_v0025_6c_s101",
+      "arm_6c_completion_class": "RECONTACT_ONLY_INCOMPLETE",
+      "unavailable_reasons": [],
+      "arm_6c_mechanical_hold_reasons": [],
+      "arm_6c_transport_hold_reasons": [],
+      "increments": {
+        "phi_at_target": {
+          "v6": 0.71621,
+          "v8": 0.72928,
+          "v10": 0.7364,
+          "d_6_8": 0.01307,
+          "d_8_10": 0.00712,
+          "ratio_R": 1.835674
+        },
+        "f_am_top_at_target": {
+          "v6": 0.6735,
+          "v8": 0.7679,
+          "v10": 0.7835,
+          "d_6_8": 0.0944,
+          "d_8_10": 0.0156,
+          "ratio_R": 6.051282
+        },
+        "tau2_bulk_fv": {
+          "v6": 10.1295,
+          "v8": 7.3205,
+          "v10": 6.6821,
+          "d_6_8": -2.809,
+          "d_8_10": -0.6384,
+          "ratio_R": 4.400063
+        }
+      },
+      "rel_tau2_6_8": 0.383717,
+      "rel_tau2_8_10": 0.095539,
+      "reference_R": {
+        "first_order": 1.666667,
+        "second_order": 2.160494
+      },
+      "note": "report-only (registration §4-4 / §10 Q2): R = |d_6_8| / |d_8_10|; smooth 1st-order convergence 1.67, 2nd-order 2.16; R <= 1 = the increment is not shrinking; no threshold, never a gate input",
+      "unload_side_6c": {
+        "unload_side_status": "UNLOAD_RECONTACT_HOLD",
+        "unload_recontact_flag": true,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [
+          "springback_pct",
+          "phi_after_unload_bed",
+          "porosity_after_unload_bed",
+          "z_bed_unload_um",
+          "voxel_unload.*",
+          "voxel_unload.se_percolating",
+          "voxel_unload.tau2_bulk_fv"
+        ],
+        "values": {
+          "springback_pct": 20.563,
+          "phi_after_unload_bed": 0.59252,
+          "porosity_after_unload_bed": 0.40748,
+          "z_bed_load_um": 11.0146,
+          "z_bed_unload_um": 13.2795,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "recontact_summary_6c": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 139330,
+        "final_detach_step": 140905,
+        "recontact_interval_upper_bound_substeps": 1080,
+        "post_first_detach_rows_above_thr": 3,
+        "max_sampled_p_peak_after_first_detach_gpa": 0.00012,
+        "recorded_detection_p_peak_gpa": 0.0001,
+        "p_top_unload_end_gpa": 5.6e-05,
+        "p_bot_unload_end_gpa": 0.003057,
+        "detach_confirm_steps_target": 495,
+        "trace_detach_rows": 2,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "arm_completion": {
+      "base": {
+        "name": "w1e_m3_mu25_v0025_8c_s101",
+        "expected_name": "w1e_m3_mu25_v0025_8c_s101",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      },
+      "refined": {
+        "name": "w1e_m3_mu25_v0025_10c_s101",
+        "expected_name": "w1e_m3_mu25_v0025_10c_s101",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      },
+      "shifted": {
+        "name": "w1e_m3_mu25_v0025_8c_sh05",
+        "expected_name": "w1e_m3_mu25_v0025_8c_sh05",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      }
+    },
+    "unload_side": {
+      "base": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 10.013,
+          "phi_after_unload_bed": 0.66344,
+          "porosity_after_unload_bed": 0.33656,
+          "z_bed_load_um": 10.7806,
+          "z_bed_unload_um": 11.86,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "refined": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 7.721,
+          "phi_after_unload_bed": 0.68551,
+          "porosity_after_unload_bed": 0.31449,
+          "z_bed_load_um": 10.6555,
+          "z_bed_unload_um": 11.4782,
+          "voxel_unload.se_percolating": true,
+          "voxel_unload.tau2_bulk_fv": 75.8891,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "shifted": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 10.122,
+          "phi_after_unload_bed": 0.66729,
+          "porosity_after_unload_bed": 0.33271,
+          "z_bed_load_um": 10.7077,
+          "z_bed_unload_um": 11.7915,
+          "voxel_unload.se_percolating": true,
+          "voxel_unload.tau2_bulk_fv": 237.8018,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      }
+    },
+    "unload_recontact_hold_arms": [],
+    "recontact_summaries": {
+      "base": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 166460,
+        "final_detach_step": 166460,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 8.4e-05,
+        "p_bot_unload_end_gpa": 0.002527,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "refined": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 203630,
+        "final_detach_step": 203630,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 4.8e-05,
+        "p_bot_unload_end_gpa": 0.0019,
+        "detach_confirm_steps_target": 825,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "shifted": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 168020,
+        "final_detach_step": 168020,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 6.6e-05,
+        "p_bot_unload_end_gpa": 0.002652,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "recontact_rule": "registration §5-3 (나): strict detection unchanged; one accepted recontact-only INCOMPLETE shape whose load side is judged and whose unload side is UNLOAD_RECONTACT_HOLD; every other INCOMPLETE or inconsistent record = TECH_ERROR; recontact never triggers a re-run",
+    "mechanical_hold_reasons": [],
+    "transport_hold_reasons": [
+      "shift_rel_tau2=0.05971>=0.05"
+    ],
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "shift_rel_tau2=0.05971>=0.05"
+    ],
+    "three_dimensional_go": false
+  },
+  "multiseed_summary": {
+    "gate": "EVAL_W1E_SEEDS",
+    "m3_multiseed_valid": false,
+    "outcome_class": "SCIENTIFIC_HOLD",
+    "mechanical_verdict": "SCIENTIFIC_HOLD",
+    "transport_verdict": "GO",
+    "summary": null,
+    "diagnostic_summary_if_hold": {
+      "dens_gen": "lab20261014",
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "phi_at_target": {
+        "mean": 0.73468,
+        "std": 0.00641,
+        "min": 0.72928,
+        "max": 0.74176,
+        "cv_pct": 0.872
+      },
+      "f_am_top_at_target": {
+        "mean": 0.65947,
+        "std": 0.11322,
+        "min": 0.542,
+        "max": 0.7679,
+        "cv_pct": 17.169
+      },
+      "tau2_bulk_fv": {
+        "mean": 6.28937,
+        "std": 0.8937,
+        "min": 5.738,
+        "max": 7.3205,
+        "cv_pct": 14.21
+      },
+      "tau2_bulk_fv_log_stats": {
+        "geom_mean": 6.2491,
+        "ln_std": 0.1372,
+        "max_over_min": 1.2758
+      },
+      "springback_pct": {
+        "mean": 11.26067,
+        "std": 1.36159,
+        "min": 10.013,
+        "max": 12.713,
+        "cv_pct": 12.092
+      },
+      "springback_pct_unload_side_status": "REPORT_ONLY",
+      "springback_pct_held_arms": [],
+      "ke_am_over_wext_target": {
+        "mean": 0.00366,
+        "std": 0.00089,
+        "min": 0.00264,
+        "max": 0.0043,
+        "cv_pct": 24.39
+      },
+      "ke_se_over_wext_target": {
+        "mean": 0.00073,
+        "std": 0.00012,
+        "min": 0.00059,
+        "max": 0.0008,
+        "cv_pct": 16.531
+      },
+      "a_real_over_a_am_diagnostic_only": {
+        "mean": 0.00089,
+        "std": 0.00044,
+        "min": 0.00058,
+        "max": 0.00139,
+        "cv_pct": 49.118
+      }
+    },
+    "arm_completion": {
+      "seed_arm_0": {
+        "name": "w1e_m3_mu25_v0025_8c_s101",
+        "expected_name": "w1e_m3_mu25_v0025_8c_s101",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      },
+      "seed_arm_1": {
+        "name": "w1e_m3_mu25_v0025_8c_s202",
+        "expected_name": "w1e_m3_mu25_v0025_8c_s202",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      },
+      "seed_arm_2": {
+        "name": "w1e_m3_mu25_v0025_8c_s303",
+        "expected_name": "w1e_m3_mu25_v0025_8c_s303",
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY",
+        "has_technical_errors": false
+      }
+    },
+    "unload_side": {
+      "seed_arm_0": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 10.013,
+          "phi_after_unload_bed": 0.66344,
+          "porosity_after_unload_bed": 0.33656,
+          "z_bed_load_um": 10.7806,
+          "z_bed_unload_um": 11.86,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "seed_arm_1": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 12.713,
+          "phi_after_unload_bed": 0.65654,
+          "porosity_after_unload_bed": 0.34346,
+          "z_bed_load_um": 10.6329,
+          "z_bed_unload_um": 11.9846,
+          "voxel_unload.se_percolating": true,
+          "voxel_unload.tau2_bulk_fv": 108.4117,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "seed_arm_2": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 11.056,
+          "phi_after_unload_bed": 0.65915,
+          "porosity_after_unload_bed": 0.34085,
+          "z_bed_load_um": 10.7488,
+          "z_bed_unload_um": 11.9372,
+          "voxel_unload.se_percolating": true,
+          "voxel_unload.tau2_bulk_fv": 84.8286,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      }
+    },
+    "unload_recontact_hold_arms": [],
+    "recontact_summaries": {
+      "seed_arm_0": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 166460,
+        "final_detach_step": 166460,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 8.4e-05,
+        "p_bot_unload_end_gpa": 0.002527,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "seed_arm_1": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 175980,
+        "final_detach_step": 175980,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 9.7e-05,
+        "p_bot_unload_end_gpa": 0.002166,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "seed_arm_2": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 170280,
+        "final_detach_step": 170280,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 4.9e-05,
+        "p_bot_unload_end_gpa": 0.002294,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "recontact_rule": "registration §5-3 (나): strict detection unchanged; one accepted recontact-only INCOMPLETE shape whose load side is judged and whose unload side is UNLOAD_RECONTACT_HOLD; every other INCOMPLETE or inconsistent record = TECH_ERROR; recontact never triggers a re-run",
+    "mechanical_hold_reasons": [
+      "achieved_pressure_bot_mismatch:s101=0.31248_vs_s202=0.27227_rel=0.13403>=0.10",
+      "achieved_pressure_bot_mismatch:s101=0.31248_vs_s303=0.27267_rel=0.13270>=0.10"
+    ],
+    "transport_hold_reasons": [],
+    "technical_error_reasons": [],
+    "scientific_hold_reasons": [
+      "achieved_pressure_bot_mismatch:s101=0.31248_vs_s202=0.27227_rel=0.13403>=0.10",
+      "achieved_pressure_bot_mismatch:s101=0.31248_vs_s303=0.27267_rel=0.13270>=0.10"
+    ],
+    "three_dimensional_go": false
+  },
+  "report_only_mu00_vs_mu25": {
+    "report": "REPORT_W1E_MU00_VS_MU25",
+    "report_only": true,
+    "used_in_gate": false,
+    "role": "report_only_mu00 (registration §10 Q3): friction reference at 8c; never enters a gate",
+    "status": "OK",
+    "arm_mu00_name": "w1e_m3_mu00_v0025_8c_s101",
+    "arm_mu25_name": "w1e_m3_mu25_v0025_8c_s101",
+    "completion": {
+      "mu00": {
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY"
+      },
+      "mu25": {
+        "completion_class": "PASS",
+        "unload_side_status": "REPORT_ONLY"
+      }
+    },
+    "mu00_mechanical_hold_reasons": [],
+    "mu00_transport_hold_reasons": [],
+    "informational_notes": [],
+    "unavailable_reasons": [],
+    "differences": {
+      "d_phi": 0.01151,
+      "d_phi_abs": 0.01151,
+      "d_fam": -0.0391,
+      "d_fam_abs": 0.0391,
+      "tau2_mu00": 5.9897,
+      "tau2_mu25": 7.3205,
+      "d_tau2": -1.3308,
+      "rel_tau2_vs_mu25": 0.181791,
+      "ke_am_over_wext_mu00": 0.007885,
+      "ke_am_over_wext_mu25": 0.004295,
+      "pressure_parity_informational": {
+        "d_p_top_rel_target": 0.02407,
+        "d_p_bot_rel_target": 0.0331,
+        "d_p_mean_rel_target": 0.00452
+      }
+    },
+    "unload_side": {
+      "mu00": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 11.491,
+          "phi_after_unload_bed": 0.66486,
+          "porosity_after_unload_bed": 0.33514,
+          "z_bed_load_um": 10.6149,
+          "z_bed_unload_um": 11.8347,
+          "voxel_unload.se_percolating": true,
+          "voxel_unload.tau2_bulk_fv": 699.6006,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      },
+      "mu25": {
+        "unload_side_status": "REPORT_ONLY",
+        "unload_recontact_flag": false,
+        "judged": false,
+        "report_only": true,
+        "held_observables": [],
+        "values": {
+          "springback_pct": 10.013,
+          "phi_after_unload_bed": 0.66344,
+          "porosity_after_unload_bed": 0.33656,
+          "z_bed_load_um": 10.7806,
+          "z_bed_unload_um": 11.86,
+          "voxel_unload.se_percolating": false,
+          "voxel_unload.tau2_bulk_fv": null,
+          "voxel_unload.fv_converged": true
+        },
+        "springback_recompute_ok": true,
+        "notes": []
+      }
+    },
+    "recontact_summaries": {
+      "mu00": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 172700,
+        "final_detach_step": 172700,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 6.1e-05,
+        "p_bot_unload_end_gpa": 0.002531,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      },
+      "mu25": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 166460,
+        "final_detach_step": 166460,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 8.4e-05,
+        "p_bot_unload_end_gpa": 0.002527,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "note": "differences = mu=0 minus mu=0.25 (development data, report-only)"
+  },
+  "arm_records": {
+    "w1e_m3_mu25_v0025_8c_s101": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 166460,
+        "final_detach_step": 166460,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 8.4e-05,
+        "p_bot_unload_end_gpa": 0.002527,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v00125_8c_s101": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 349220,
+        "final_detach_step": 349220,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 7.1e-05,
+        "p_bot_unload_end_gpa": 0.001672,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v0025_10c_s101": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 203630,
+        "final_detach_step": 203630,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 4.8e-05,
+        "p_bot_unload_end_gpa": 0.0019,
+        "detach_confirm_steps_target": 825,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v0025_8c_sh05": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 168020,
+        "final_detach_step": 168020,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 6.6e-05,
+        "p_bot_unload_end_gpa": 0.002652,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v0025_8c_s202": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 175980,
+        "final_detach_step": 175980,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 9.7e-05,
+        "p_bot_unload_end_gpa": 0.002166,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v0025_8c_s303": {
+      "presence": "PRESENT",
+      "report_only": false,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 170280,
+        "final_detach_step": 170280,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 4.9e-05,
+        "p_bot_unload_end_gpa": 0.002294,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu25_v0025_6c_s101": {
+      "presence": "PRESENT",
+      "report_only": true,
+      "completion_class": "RECONTACT_ONLY_INCOMPLETE",
+      "unload_side_status": "UNLOAD_RECONTACT_HOLD",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 139330,
+        "final_detach_step": 140905,
+        "recontact_interval_upper_bound_substeps": 1080,
+        "post_first_detach_rows_above_thr": 3,
+        "max_sampled_p_peak_after_first_detach_gpa": 0.00012,
+        "recorded_detection_p_peak_gpa": 0.0001,
+        "p_top_unload_end_gpa": 5.6e-05,
+        "p_bot_unload_end_gpa": 0.003057,
+        "detach_confirm_steps_target": 495,
+        "trace_detach_rows": 2,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    },
+    "w1e_m3_mu00_v0025_8c_s101": {
+      "presence": "PRESENT",
+      "report_only": true,
+      "completion_class": "PASS",
+      "unload_side_status": "REPORT_ONLY",
+      "technical_error_reasons": [],
+      "recontact_summary": {
+        "report_only": true,
+        "used_in_judgment": false,
+        "summary_status": "OK",
+        "first_detach_step": 172700,
+        "final_detach_step": 172700,
+        "recontact_interval_upper_bound_substeps": null,
+        "post_first_detach_rows_above_thr": 0,
+        "max_sampled_p_peak_after_first_detach_gpa": null,
+        "recorded_detection_p_peak_gpa": 0.0,
+        "p_top_unload_end_gpa": 6.1e-05,
+        "p_bot_unload_end_gpa": 0.002531,
+        "detach_confirm_steps_target": 660,
+        "trace_detach_rows": 1,
+        "trace_consistent_with_receipt": true,
+        "trace_stride_substeps": 300,
+        "trace_value_rounding_decimals": 5,
+        "detach_threshold_gpa": 0.0001,
+        "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+        "notes": []
+      }
+    }
+  }
+}

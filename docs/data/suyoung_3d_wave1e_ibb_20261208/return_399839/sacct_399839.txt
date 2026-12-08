@@ -1,0 +1,1 @@
+399839|w1e_full|COMPLETED|08:12:25|0:0||billing=60,cpu=60,gres/gpu:rtx3090=3,mem=515000M,node=1

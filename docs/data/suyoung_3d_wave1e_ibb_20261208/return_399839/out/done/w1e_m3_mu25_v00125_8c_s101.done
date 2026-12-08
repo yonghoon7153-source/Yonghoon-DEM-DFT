@@ -1,0 +1,13 @@
+arm=w1e_m3_mu25_v00125_8c_s101
+no=2
+lane=0
+gpu_dev=0
+rc=0
+receipt=1
+npz=1
+json_sha256=4f0b7e594e5fd6d3ffdc5ab2c467d74c0e221f42f98ab37c209e38ed779e5349
+npz_sha256=bec1b5da9c09e3ccc3475bad007090fe9e5df872b8580a1813ab784bb1c3e69c
+start_epoch=1796703610
+end_epoch=1796720533
+wall_s=16923
+slurm_job_id=399839

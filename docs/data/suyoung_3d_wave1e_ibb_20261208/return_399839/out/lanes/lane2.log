@@ -1,0 +1,11 @@
+[2026-12-08 13:20:05] [GPU2 dev=2][U10] U10_UNIT --arch cuda
+[2026-12-08 13:20:10] [GPU2 dev=2][U10-PASS]
+[2026-12-08 13:20:10] [GPU2 dev=2][START] w1e_m3_mu00_v0025_8c_s101 (no=8 model=full_mpm mu=0.0 mach=0.0025 cells=8 shift=0.0 seed=101)
+[2026-12-08 15:48:22] [GPU2 dev=2][DONE] w1e_m3_mu00_v0025_8c_s101 rc=0 receipt=1 npz=1 wall_s=8892
+[2026-12-08 15:48:22] [GPU2 dev=2][START] w1e_m3_mu25_v0025_8c_s202 (no=5 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.0 seed=202)
+[2026-12-08 18:19:27] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_8c_s202 rc=0 receipt=1 npz=1 wall_s=9064
+[2026-12-08 18:19:27] [GPU2 dev=2][START] w1e_m3_mu25_v0025_8c_sh05 (no=4 model=full_mpm mu=0.25 mach=0.0025 cells=8 shift=0.5 seed=101)
+[2026-12-08 20:40:49] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_8c_sh05 rc=0 receipt=1 npz=1 wall_s=8482
+[2026-12-08 20:40:49] [GPU2 dev=2][START] w1e_m3_mu25_v0025_6c_s101 (no=7 model=full_mpm mu=0.25 mach=0.0025 cells=6 shift=0.0 seed=101)
+[2026-12-08 21:30:01] [GPU2 dev=2][DONE] w1e_m3_mu25_v0025_6c_s101 rc=1 receipt=1 npz=1 wall_s=2952
+[2026-12-08 21:30:01] [GPU2 dev=2][LANE-END]

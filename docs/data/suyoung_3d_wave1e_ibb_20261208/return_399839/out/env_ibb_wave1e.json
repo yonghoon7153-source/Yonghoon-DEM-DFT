@@ -1,0 +1,22 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1E_M3_8C_LAB20261014",
+  "number_tag": "개발 자료 · GPU 첫 실행",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-08T04:19:45Z",
+  "slurm_job_id": "399839",
+  "cuda_visible_devices": "0,1,2",
+  "n_gpus_allocated": 3,
+  "slurm_cpus_per_task": "60",
+  "module_load_cuda_rc": 0,
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": "1.7.3",
+  "cupy": "13.6.0",
+  "gpu_summary": [
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06"
+  ],
+  "producer_same_content_as_commit": "d84db02379e57733463318faac46684460e83693"
+}

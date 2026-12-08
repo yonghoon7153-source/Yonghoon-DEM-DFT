@@ -1,0 +1,6 @@
+# Wave 1E · job 399839 · 가져올 것 (개발 자료 · GPU 첫 실행) · npz = 등록 §3 의 ① ② ③ ④ (사후 ANALYZE_STATE)
+w1e_ibb_jsons_399839.tgz
+out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s101.npz 7b2191348798f46a7332510369671553e0a80d6fcd4606e97a93adb05626f304
+out_wave1e_d84db0237_ibb/w1e_m3_mu25_v00125_8c_s101.npz bec1b5da9c09e3ccc3475bad007090fe9e5df872b8580a1813ab784bb1c3e69c
+out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_10c_s101.npz 30dfead2e1a75f29568d08bbab44bd65f648cb22c3630e043b1a7f23bf1eae08
+out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_sh05.npz f851e98c44df0c29782a7063c44500862ac87496e623090ebbce99da3b0c4886
