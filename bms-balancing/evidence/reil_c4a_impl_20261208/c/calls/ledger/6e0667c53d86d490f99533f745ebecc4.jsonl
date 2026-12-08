@@ -1,0 +1,2 @@
+{"aseq":61,"bucket":"tests/test_reil_c4_0a_fix.py::test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence","detail":{"func":"pymoo.optimize.minimize"},"ev":"reserve","kinds":["K2"],"main":13838,"phase":"call","pid":13838,"ppid":13815,"ptok":"13838@main","res":"13838@main#61","t":8238.176155019}
+{"bucket":"tests/test_reil_c4_0a_fix.py::test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence","ev":"end","exc":null,"extra":{},"kinds":["K2"],"main":13838,"outcome":"returned","phase":"call","pid":13838,"ppid":13815,"ptok":"13838@main","res":"13838@main#61","t":8245.113334147}

@@ -1,0 +1,191 @@
+{
+ "cases": [
+  {
+   "expect": "문제 0",
+   "id": "M00",
+   "n_problems": 0,
+   "ok": true,
+   "problems": [],
+   "what": "진짜 GREEN 입력"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M01",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "nodeid tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays: {'setup': 'passed', 'call': 'failed', 'teardown': 'passed'} · 계수기 사유 {} · 예외 {'setup': None, 'call': None, 'teardown': None}"
+   ],
+   "what": "대상 nodeid 하나의 call failed"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M02",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "nodeid tests/test_reil_c4_0b2.py::test_b0_1_phase_a_rows_are_unchanged_by_the_generalization: {'setup': 'passed', 'call': 'skipped', 'teardown': 'passed'} · 계수기 사유 {} · 예외 {'setup': None, 'call': None, 'teardown': None}"
+   ],
+   "what": "회귀 nodeid 하나의 call skipped"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M03",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "결과 items (351) ≠ NODEIDS_A (352) — 같은 집합 · 같은 순서가 아니다"
+   ],
+   "what": "마지막 nodeid 가 빠짐"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M04",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "결과 items (352) ≠ NODEIDS_A (352) — 같은 집합 · 같은 순서가 아니다"
+   ],
+   "what": "nodeid 둘의 순서가 바뀜"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M05",
+   "n_problems": 2,
+   "ok": true,
+   "problems": [
+    "버킷 tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly K3: 차단 1",
+    "자체 검증 tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly: 계수 {'reserved': {'K1': 1, 'K2': 1, 'K3': 2, 'K4': 1, 'K5': 1, 'K6': 1, 'K7': 0}, 'blocked': {'K1': 0, 'K2': 0, 'K3': 1, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}} ≠ 기대 {'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'reserved': {'K1': 1, 'K2': 1, 'K3': 2, 'K4': 1, 'K5': 1, 'K6': 1, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}}"
+   ],
+   "what": "버킷 하나에 K3 차단 1"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M06",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "버킷 tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays K3: 예약 1 > 상한 0"
+   ],
+   "what": "대상 nodeid 에 K3 예약 1 (상한 0)"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M07",
+   "n_problems": 2,
+   "ok": true,
+   "problems": [
+    "버킷 tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode] K3: 예약 2 > 상한 1",
+    "자체 검증 tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]: 계수 {'reserved': {'K1': 0, 'K2': 0, 'K3': 2, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}} ≠ 기대 {'blocked': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'reserved': {'K1': 0, 'K2': 0, 'K3': 1, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}, 'unfinished': {'K1': 0, 'K2': 0, 'K3': 0, 'K4': 0, 'K5': 0, 'K6': 0, 'K7': 0}}"
+   ],
+   "what": "자체 검증 매개 nodeid 하나의 K3 예약 + 1"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M08",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "계수기 머리 stage RED · mode run · exitstatus 0 (기대 GREEN · run · 0)"
+   ],
+   "what": "계수기 머리 stage RED"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M09",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "계수기 ok = False"
+   ],
+   "what": "계수기 ok false"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M10",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "수집 건너뜀 ['tests/test_reil_c4e1_runner.py', 'tests/test_reil_c4e.py'] ≠ B1 의 허용 건너뜀 ['tests/test_reil_c4e1_runner.py'] (runner 모듈만)"
+   ],
+   "what": "허용 밖 모듈의 수집 건너뜀"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M11",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "stdout 끝줄 '================== 352 passed, 1 failed, 1 skipped in 118.51s (0:01:58) ==================' ≠ '352 passed, 1 skipped in …'"
+   ],
+   "what": "stdout 끝줄에 1 failed"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M12",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "회귀 기록 fix_outcome = [] (기대 [c4a_green.nsga2_synthetic_outcome.json])"
+   ],
+   "what": "회귀 기록 fix_outcome 없음"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M13",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "sha 사슬: B1 결과 sha · 표 파일 · c 인자 · CALLS 머리 · CALLS_RED 머리가 같지 않다 ({'bootstrap_⑤_table': 'dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76', 'bootstrap_⑦_collect': '2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41', 'b1_input_table': 'dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76', 'b1_input_collect': '2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41', 'b1_result': '414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178', 'allow_file': '414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178', 'run_arg': '414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178', 'calls_head': '0000000000000000000000000000000000000000000000000000000000000000', 'red_head': '414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178'})"
+   ],
+   "what": "sha 사슬 — 계수기 머리의 실행용 표 sha 가 다름"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M14",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "run.json rc 1 · timed_out False · kill None (기대 0 · False · 없음)"
+   ],
+   "what": "run rc 1"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M15",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "nodeid tests/test_reil_c4e1_launch.py::test_l1_precheck_passes_only_with_fixed_list_exact_bytes_seal_binding_clean_interpreter_and_approved_specs: {'setup': 'passed', 'call': 'passed', 'teardown': 'passed'} · 계수기 사유 {'teardown': ['가짜 사유']} · 예외 {'setup': None, 'call': None, 'teardown': None}"
+   ],
+   "what": "teardown 에 계수기 사유"
+  },
+  {
+   "expect": "문제 ≥ 1",
+   "id": "M16",
+   "n_problems": 1,
+   "ok": true,
+   "problems": [
+    "계수기 alias_audit 가 비어 있지 않다: [{'where': 'scripts.reil_c4a_run.x', 'original': 'subprocess.Popen'}]"
+   ],
+   "what": "별칭 감사 한 줄"
+  }
+ ],
+ "inputs_sha256": {
+  "ALLOW_A.json": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "B1_RECORD_A.json": "046c70855d6d905dd5a6c5d094e048a21cc95113b9d268661c0082389ccee6b3",
+  "BOOTSTRAP_A.json": "a0512f5658b1d80f2ad1cfb49406e723f9a76b07d7015ea7d799d885cd4d41f4",
+  "CALLS": "c7cff8fb08ea1d5f17ad24093e072dab7524a8f82fc0c357f9c966dbe0542bb0",
+  "CALLS_RED_A.json": "f9c154e249dc4f740272332b6b45ca2ba92d378ef673eb0781de6ab2741076b9",
+  "EXPECT_A.json": "c5c1ea8054817e7933f37991606143d821bfcc50e8183c289966ff92941b9a40",
+  "NODEIDS_A.txt": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378",
+  "run.json": "d5082cdc0493e28a405d1972a735af974ef1ca04e9df1ef35b6ce6012349e2cd",
+  "stdout.log": "8f36eb1adb334897305c6313caea75de503a1d8ac0308ea9a44056a7afda181d"
+ },
+ "judge_sha256": "bef9e324f7e4eff79c429107ec5542fbee879e5a359799273ec7d3193d0d3708",
+ "killed": 16,
+ "kind": "C4A_C_JUDGE_MUTATION",
+ "n": 17,
+ "ok": true,
+ "tool_sha256": "b74695e9f4b3a9c1081bea3fd57e3da23c11a3e7dea99a3817da19e19f5f4f07"
+}

@@ -1,0 +1,527 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.1.1, pluggy-1.6.0
+rootdir: /home/user/Yonghoon-DEM-DFT/bms-balancing
+plugins: platformdirs-4.12.3
+collected 352 items / 1 skipped
+
+tests/test_c4a_callcount.py ..........................................   [ 11%]
+tests/test_reil_c4_0a.py ..........................                      [ 19%]
+tests/test_reil_c4_0a_fix.py ..............                              [ 23%]
+tests/test_reil_c4_0b1.py .............................................. [ 36%]
+.....                                                                    [ 37%]
+tests/test_reil_c4_0b1_fix.py ...............                            [ 42%]
+tests/test_reil_c4_0b1_fix2.py .....                                     [ 43%]
+tests/test_reil_c4_0b2.py ...........................................    [ 55%]
+tests/test_reil_c4_0b2_fix.py .....                                      [ 57%]
+tests/test_reil_c4e.py .....................                             [ 63%]
+tests/test_reil_c4e1_launch.py .................................         [ 72%]
+tests/test_reil_c4e_fix.py ......                                        [ 74%]
+tests/test_reil_c4a.py ................................................. [ 88%]
+..........................................                               [100%]
+
+==================================== PASSES ====================================
+___ test_07_the_preserved_util_copy_runs_one_nsga2_case_on_synthetic_curves ____
+----------------------------- Captured stdout call -----------------------------
+NSGA2_SYNTHETIC_OUTCOME returned 5000
+_____________________ test_08_the_cli_has_no_default_seal ______________________
+----------------------------- Captured stderr call -----------------------------
+usage: reil_c4_e3a identity [-h] --venv VENV --seal SEAL
+                            --seal-manifest-sha256 SEAL_MANIFEST_SHA256 --out
+                            OUT
+reil_c4_e3a identity: error: the following arguments are required: --seal, --seal-manifest-sha256
+___________________ test_10_the_cli_requires_explicit_paths ____________________
+----------------------------- Captured stderr call -----------------------------
+usage: reil_c4_h seal-arrays [-h] --out OUT --p0-result P0_RESULT
+reil_c4_h seal-arrays: error: the following arguments are required: --p0-result
+usage: reil_c4_h dryrun [-h] --venv VENV --seal SEAL --seal-manifest-sha256
+                        SEAL_MANIFEST_SHA256 --arrays ARRAYS --h-arrays
+                        H_ARRAYS --h-manifest-sha256 H_MANIFEST_SHA256
+                        --util-copy UTIL_COPY --p0-result P0_RESULT --out OUT
+                        [--n-workers N_WORKERS]
+reil_c4_h dryrun: error: the following arguments are required: --seal, --seal-manifest-sha256, --arrays, --h-arrays, --h-manifest-sha256, --util-copy, --p0-result, --out
+_ test_d_2_the_phase_b_dry_run_refuses_bad_arrays_data_paths_and_an_existing_output _
+----------------------------- Captured stderr call -----------------------------
+usage: reil_c4_hb dryrun-b [-h] --venv VENV --seal SEAL --seal-manifest-sha256
+                           SEAL_MANIFEST_SHA256 --arrays ARRAYS --h-arrays
+                           H_ARRAYS --h-manifest-sha256 H_MANIFEST_SHA256
+                           --util-copy UTIL_COPY --p0-result P0_RESULT --out
+                           OUT
+reil_c4_hb dryrun-b: error: the following arguments are required: --seal, --seal-manifest-sha256, --arrays, --h-arrays, --h-manifest-sha256, --util-copy, --p0-result, --out
+_ test_l9_a_failed_precheck_never_starts_the_child_and_records_launched_false __
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0}
+_ test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "run", "launched": true, "complete": false, "rc": 2, "timed_out": false, "errors": 0}
+{"step": "run", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+____ test_l11_timeout_kills_the_whole_process_group_including_grandchildren ____
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": true, "complete": false, "rc": -9, "timed_out": true, "errors": 0}
+_ test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0}
+_ test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0}
+______ test_l16_a_leaf_extension_module_beside_an_approved_module_blocks _______
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0}
+_ test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": true, "complete": false, "rc": null, "timed_out": true, "errors": 0}
+_ test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 1}
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 1}
+{"step": "run", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 1}
+_ test_l21_a_failed_start_record_never_starts_the_child_and_is_not_treated_as_empty_normal_output _
+----------------------------- Captured stdout call -----------------------------
+{"step": "run", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 1}
+_ test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child _
+----------------------------- Captured stdout call -----------------------------
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+__ test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source __
+----------------------------- Captured stdout call -----------------------------
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+_ test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git _
+----------------------------- Captured stdout call -----------------------------
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+_ test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child _
+----------------------------- Captured stdout call -----------------------------
+{"step": "fetch", "launched": true, "complete": true, "rc": 0, "timed_out": false, "errors": 0}
+_ test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write _
+----------------------------- Captured stdout call -----------------------------
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+{"step": "fetch", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0}
+_________ test_n1_e_the_run_cli_requires_the_trusted_list_and_its_sha __________
+----------------------------- Captured stderr call -----------------------------
+usage: reil_c4e_run run [-h] --venv VENV --seal SEAL --seal-manifest-sha256
+                        SEAL_MANIFEST_SHA256 --out OUT --xlsx XLSX --util UTIL
+                        --approval APPROVAL --sources SOURCES --sources-sha256
+                        SOURCES_SHA256
+reil_c4e_run run: error: the following arguments are required: --sources, --sources-sha256
+usage: reil_c4e_run run [-h] --venv VENV --seal SEAL --seal-manifest-sha256
+                        SEAL_MANIFEST_SHA256 --out OUT --xlsx XLSX --util UTIL
+                        --approval APPROVAL --sources SOURCES --sources-sha256
+                        SOURCES_SHA256
+reil_c4e_run run: error: the following arguments are required: --sources-sha256
+usage: reil_c4e_run run [-h] --venv VENV --seal SEAL --seal-manifest-sha256
+                        SEAL_MANIFEST_SHA256 --out OUT --xlsx XLSX --util UTIL
+                        --approval APPROVAL --sources SOURCES --sources-sha256
+                        SOURCES_SHA256
+reil_c4e_run run: error: the following arguments are required: --sources
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[no_section] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[unrelated_section] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[rejected] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[implementation_only] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[two_blocks] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[scope_differs] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[request_and_sha_swapped] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[request_sha_arg] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[request_body_changed] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_limits] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_sources_sha] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_inputs_sha] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_times] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_____ test_t14_the_matching_execution_approval_launches_exactly_one_child ______
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0, "handoff_allowed": false}
+_ test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[data_sha] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[frame] _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": false, "complete": false, "rc": null, "timed_out": null, "errors": 0, "handoff_allowed": false}
+_ test_t14_check_4_after_the_child_exits_measures_the_stderr_file_and_refuses_handoff_over_the_limit _
+----------------------------- Captured stdout call -----------------------------
+{"step": "phase_a", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0, "handoff_allowed": false}
+{"step": "phase_a", "launched": true, "complete": false, "rc": 0, "timed_out": false, "errors": 0, "handoff_allowed": false}
+=========================== short test summary info ============================
+PASSED tests/test_c4a_callcount.py::test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table
+PASSED tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly
+PASSED tests/test_c4a_callcount.py::test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession
+PASSED tests/test_c4a_callcount.py::test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers
+PASSED tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test
+PASSED tests/test_c4a_callcount.py::test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid
+PASSED tests/test_c4a_callcount.py::test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run
+PASSED tests/test_c4a_callcount.py::test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid
+PASSED tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid
+PASSED tests/test_c4a_callcount.py::test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group
+PASSED tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked
+PASSED tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid
+PASSED tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution
+PASSED tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test
+PASSED tests/test_c4a_callcount.py::test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket
+PASSED tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs
+PASSED tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked
+PASSED tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left
+PASSED tests/test_c4a_callcount.py::test_t16h_spawn_and_forkserver_starts_are_blocked
+PASSED tests/test_c4a_callcount.py::test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session
+PASSED tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[allow_sha_mismatch]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_with_run_table]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_table_arg]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_nonzero]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_rows]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_sha_mismatch]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeids_sha_mismatch]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_without_collect_only]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_swap]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_order]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_selfcheck_not_first]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[unmatched_row]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_selfcheck_order]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[disallowed_skip]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[selfcheck_failure_stops]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]
+PASSED tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[session_end_gap]
+PASSED tests/test_reil_c4_0a.py::test_01_a_late_successful_sample_does_not_hide_the_gap
+PASSED tests/test_reil_c4_0a.py::test_01_the_gap_is_measured_when_the_sample_arrives_not_when_it_was_requested
+PASSED tests/test_reil_c4_0a.py::test_01_none_exception_and_first_delay_are_told_apart
+PASSED tests/test_reil_c4_0a.py::test_02_a_slow_sample_past_the_deadline_stops_before_new_tasks_start
+PASSED tests/test_reil_c4_0a.py::test_02_workers_check_the_deadline_themselves
+PASSED tests/test_reil_c4_0a.py::test_02_a_late_rss_sample_inside_supervise_is_a_global_stop
+PASSED tests/test_reil_c4_0a.py::test_02_all_tasks_complete_without_a_stop
+PASSED tests/test_reil_c4_0a.py::test_03_output_bytes_sum_every_owned_root_once
+PASSED tests/test_reil_c4_0a.py::test_03_a_size_limit_broken_by_the_final_write_is_not_success
+PASSED tests/test_reil_c4_0a.py::test_03_final_record_within_limits_is_complete_and_hashed
+PASSED tests/test_reil_c4_0a.py::test_04_exact_and_sub_paths_are_owned_but_prefix_siblings_are_not
+PASSED tests/test_reil_c4_0a.py::test_04_split_dirty_keeps_the_raw_text_and_does_not_own_ambiguous_lines
+PASSED tests/test_reil_c4_0a.py::test_05_phase_a_arrays_regenerate_byte_for_byte_against_the_accepted_seal
+PASSED tests/test_reil_c4_0a.py::test_05_seal_arrays_writes_a_new_folder_with_manifest_and_refuses_an_existing_one
+PASSED tests/test_reil_c4_0a.py::test_05_a_mismatch_with_the_accepted_seal_writes_nothing
+PASSED tests/test_reil_c4_0a.py::test_06_algorithm_branches_follow_the_util_code
+PASSED tests/test_reil_c4_0a.py::test_06_the_plan_has_66_calls_fixed_by_call_id
+PASSED tests/test_reil_c4_0a.py::test_07_a_call_records_counts_extrapolation_and_actual_violation
+PASSED tests/test_reil_c4_0a.py::test_07_missing_G_is_recorded_as_missing_not_zero
+PASSED tests/test_reil_c4_0a.py::test_07_the_original_model_and_util_functions_are_unchanged
+PASSED tests/test_reil_c4_0a.py::test_07_a_util_value_error_is_a_local_error_row_and_memory_error_is_structural
+PASSED tests/test_reil_c4_0a.py::test_07_the_preserved_util_copy_runs_one_nsga2_case_on_synthetic_curves
+PASSED tests/test_reil_c4_0a.py::test_08_identity_requires_the_full_manifest_sha_of_the_named_seal
+PASSED tests/test_reil_c4_0a.py::test_08_the_cli_has_no_default_seal
+PASSED tests/test_reil_c4_0a.py::test_09_dryrun_writes_the_plan_without_calling_the_optimizer
+PASSED tests/test_reil_c4_0a.py::test_09_data_paths_are_refused
+PASSED tests/test_reil_c4_0a_fix.py::test_n1_a_an_array_changed_together_with_both_local_records_is_refused
+PASSED tests/test_reil_c4_0a_fix.py::test_n1_b_check_arrays_authenticates_the_c6_manifest_before_using_its_entries
+PASSED tests/test_reil_c4_0a_fix.py::test_n1_c_untouched_arrays_match_every_c6_entry_directly
+PASSED tests/test_reil_c4_0a_fix.py::test_n2_a_a_slow_last_write_past_the_limit_is_not_complete
+PASSED tests/test_reil_c4_0a_fix.py::test_n2_b_a_slow_final_size_scan_past_the_limit_is_not_complete
+PASSED tests/test_reil_c4_0a_fix.py::test_n2_c_within_limits_is_complete_and_returns_the_judged_snapshot
+PASSED tests/test_reil_c4_0a_fix.py::test_n2_d_time_and_size_both_over_are_both_recorded
+PASSED tests/test_reil_c4_0a_fix.py::test_n3_a_a_slow_terminal_disk_sample_cannot_hide_an_rss_gap
+PASSED tests/test_reil_c4_0a_fix.py::test_n3_b_a_quick_terminal_disk_sample_still_ends_normally
+PASSED tests/test_reil_c4_0a_fix.py::test_n3_c_a_freshness_check_does_not_refresh_the_watch
+PASSED tests/test_reil_c4_0a_fix.py::test_n4_a_worker_loop_forwards_the_structural_partial
+PASSED tests/test_reil_c4_0a_fix.py::test_n4_b_the_partial_crosses_the_worker_boundary_and_the_task_stays_interrupted
+PASSED tests/test_reil_c4_0a_fix.py::test_n4_c_an_error_inside_our_wrapper_is_structural_not_util_local
+PASSED tests/test_reil_c4_0a_fix.py::test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence
+PASSED tests/test_reil_c4_0b1.py::test_01_label_format_and_seed_are_the_registered_strings
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw0]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw1]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw2]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw3]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw4]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw5]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw6]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw7]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw8]
+PASSED tests/test_reil_c4_0b1.py::test_01_label_rejects_tokens_outside_the_table[kw9]
+PASSED tests/test_reil_c4_0b1.py::test_02_the_unit_table_has_77_units_in_a_fixed_order
+PASSED tests/test_reil_c4_0b1.py::test_03_t_range_is_the_closed_form_in_exact_rationals
+PASSED tests/test_reil_c4_0b1.py::test_03_grid_is_41_exact_points_plus_nominal_offsets_with_duplicates_and_outside_dropped
+PASSED tests/test_reil_c4_0b1.py::test_03_free_variable_boxes_follow_the_elimination
+PASSED tests/test_reil_c4_0b1.py::test_03_region_boxes_agree_with_the_c6_seal_boxes
+PASSED tests/test_reil_c4_0b1.py::test_04_simultaneous_box_and_the_p0_exclusion
+PASSED tests/test_reil_c4_0b1.py::test_04_the_p0_record_and_the_recomputed_status_must_agree
+PASSED tests/test_reil_c4_0b1.py::test_05_the_array_plan_from_p0_has_134_simultaneous_labels_and_unique_seeds
+PASSED tests/test_reil_c4_0b1.py::test_05_sobol_points_use_the_c6_generator_call
+PASSED tests/test_reil_c4_0b1.py::test_05_seal_writes_index_seed_table_rules_and_manifest_and_check_regenerates
+PASSED tests/test_reil_c4_0b1.py::test_05_check_fails_closed_on_a_changed_array_or_manifest
+PASSED tests/test_reil_c4_0b1.py::test_05_rules_record_seals_the_label_format_and_the_annex_text
+PASSED tests/test_reil_c4_0b1.py::test_06_a_grid_point_crossing_is_one_crossing_identified_by_index
+PASSED tests/test_reil_c4_0b1.py::test_06_a_touch_without_sign_change_counts_once_and_two_touches_are_two
+PASSED tests/test_reil_c4_0b1.py::test_06_a_flat_segment_at_the_cutoff_is_nonfinite
+PASSED tests/test_reil_c4_0b1.py::test_06_interior_crossings_use_linear_interpolation_on_strict_sign_change
+PASSED tests/test_reil_c4_0b1.py::test_06_endpoint_gate_uses_nu_0_01_and_the_nearest_cutoff
+PASSED tests/test_reil_c4_0b1.py::test_06_v_full_is_the_same_curve_objective_fun_builds
+PASSED tests/test_reil_c4_0b1.py::test_06_j_v_and_j_d_are_square_roots_of_f2_and_f4
+PASSED tests/test_reil_c4_0b1.py::test_06_rho_needs_finite_positive_denominators
+PASSED tests/test_reil_c4_0b1.py::test_06_j_vs_is_finite_on_a_crossing_curve_and_invariant_under_scaling
+PASSED tests/test_reil_c4_0b1.py::test_06_j_vs_refuses_a_rejected_gate
+PASSED tests/test_reil_c4_0b1.py::test_06_v_full_that_cannot_be_built_is_nonfinite_not_an_exception
+PASSED tests/test_reil_c4_0b1.py::test_07_exact_residuals_per_region_and_feasibility_class
+PASSED tests/test_reil_c4_0b1.py::test_07_witness_reasons_are_the_registered_three
+PASSED tests/test_reil_c4_0b1.py::test_07_termination_is_converged_budget_or_unclassified
+PASSED tests/test_reil_c4_0b1.py::test_07_active_bounds_and_g_are_recorded
+PASSED tests/test_reil_c4_0b1.py::test_08_phase_a_tasks_are_128_per_unit_from_the_sealed_region_arrays
+PASSED tests/test_reil_c4_0b1.py::test_08_a_run_records_reeval_residuals_class_termination_and_constraints
+PASSED tests/test_reil_c4_0b1.py::test_08_a_util_error_is_solver_error_and_our_error_is_structural
+PASSED tests/test_reil_c4_0b1.py::test_08_rho_runs_use_the_phase_a_denominators_and_record_both_components
+PASSED tests/test_reil_c4_0b1.py::test_08_summary_is_min_over_valid_witnesses_with_seed_minima_and_reason_counts
+PASSED tests/test_reil_c4_0b1.py::test_08_rho_denominators_need_both_a0_units_finite_positive
+PASSED tests/test_reil_c4_0b1.py::test_09_thresholds_follow_the_correspondence_table
+PASSED tests/test_reil_c4_0b1.py::test_09_reading_marks_points_within_1e_9_as_near_boundary
+PASSED tests/test_reil_c4_0b1.py::test_09_common_update_keeps_pools_independent_and_excludes_controls
+PASSED tests/test_reil_c4_0b1.py::test_09_common_update_refuses_a_final_above_the_pre_update_value
+PASSED tests/test_reil_c4_0b1.py::test_10_dryrun_writes_only_the_plan
+PASSED tests/test_reil_c4_0b1.py::test_10_dryrun_refuses_incomplete_arrays_and_data_paths
+PASSED tests/test_reil_c4_0b1.py::test_10_the_cli_requires_explicit_paths
+PASSED tests/test_reil_c4_0b1_fix.py::test_n1_a_counts_and_the_stop_error_cross_the_worker_boundary
+PASSED tests/test_reil_c4_0b1_fix.py::test_n1_b_an_unknown_option_stop_keeps_counts_and_warnings
+PASSED tests/test_reil_c4_0b1_fix.py::test_n1_c_an_error_in_our_code_after_the_run_keeps_the_row_so_far
+PASSED tests/test_reil_c4_0b1_fix.py::test_n1_d_the_same_path_without_an_error_completes
+PASSED tests/test_reil_c4_0b1_fix.py::test_n2_a_termination_is_converged_budget_or_unclassified
+PASSED tests/test_reil_c4_0b1_fix.py::test_n2_b_an_unclassified_return_stops_before_the_reeval
+PASSED tests/test_reil_c4_0b1_fix.py::test_n2_c_success_and_budget_returns_continue_to_the_reeval[0-True-converged]
+PASSED tests/test_reil_c4_0b1_fix.py::test_n2_c_success_and_budget_returns_continue_to_the_reeval[5-False-budget]
+PASSED tests/test_reil_c4_0b1_fix.py::test_n2_d_an_unclassified_return_is_a_global_stop_across_the_worker_boundary
+PASSED tests/test_reil_c4_0b1_fix.py::test_n3_a_a_local_reeval_exception_is_reeval_error_and_counted_apart
+PASSED tests/test_reil_c4_0b1_fix.py::test_n3_b_a_normal_nan_return_stays_nonfinite
+PASSED tests/test_reil_c4_0b1_fix.py::test_n3_c_a_structural_reeval_error_stops_with_the_termination_kept
+PASSED tests/test_reil_c4_0b1_fix.py::test_a1_a_the_dryrun_only_reads
+PASSED tests/test_reil_c4_0b1_fix.py::test_a1_b_byte_mode_refuses_an_array_changed_together_with_its_manifest_entry
+PASSED tests/test_reil_c4_0b1_fix.py::test_a1_c_byte_mode_accepts_an_untouched_seal_without_the_generator
+PASSED tests/test_reil_c4_0b1_fix2.py::test_r1_a_a_known_return_survives_the_option_warning_stop
+PASSED tests/test_reil_c4_0b1_fix2.py::test_r1_b_the_return_fields_cross_the_worker_boundary
+PASSED tests/test_reil_c4_0b1_fix2.py::test_r1_c_without_a_return_nothing_is_filled_and_the_original_error_is_kept
+PASSED tests/test_reil_c4_0b1_fix2.py::test_r1_d_the_same_path_without_the_warning_completes
+PASSED tests/test_reil_c4_0b1_fix2.py::test_r1_e_the_real_scipy_warning_path_keeps_the_returned_point
+PASSED tests/test_reil_c4_0b2.py::test_b0_1_phase_a_rows_are_unchanged_by_the_generalization
+PASSED tests/test_reil_c4_0b2.py::test_b0_2_the_option_warning_stop_keeps_the_return_fields_in_every_phase_b_problem[profile]
+PASSED tests/test_reil_c4_0b2.py::test_b0_2_the_option_warning_stop_keeps_the_return_fields_in_every_phase_b_problem[simultaneous]
+PASSED tests/test_reil_c4_0b2.py::test_b0_2_the_option_warning_stop_keeps_the_return_fields_in_every_phase_b_problem[nominal]
+PASSED tests/test_reil_c4_0b2.py::test_b0_3_an_unclassified_termination_stops_everything_in_phase_b
+PASSED tests/test_reil_c4_0b2.py::test_b0_4_phase_b_local_errors_are_rows_and_our_errors_are_structural
+PASSED tests/test_reil_c4_0b2.py::test_b0_5_phase_b_rows_record_the_free_and_full_point_and_the_extra_residuals
+PASSED tests/test_reil_c4_0b2.py::test_p_1_profile_order_is_the_center_then_outward_by_distance_and_t
+PASSED tests/test_reil_c4_0b2.py::test_p_2_elimination_rebuilds_the_full_point_and_moves_g_and_the_d_n_box[m_P-0.9-x00]
+PASSED tests/test_reil_c4_0b2.py::test_p_2_elimination_rebuilds_the_full_point_and_moves_g_and_the_d_n_box[m_N-0.8-x01]
+PASSED tests/test_reil_c4_0b2.py::test_p_2_elimination_rebuilds_the_full_point_and_moves_g_and_the_d_n_box[LII-0.8365-x02]
+PASSED tests/test_reil_c4_0b2.py::test_p_3_profile_starts_follow_the_registered_chain_duplicates_and_shortages
+PASSED tests/test_reil_c4_0b2.py::test_p_4_sobol_starts_come_from_the_sealed_block_and_a_changed_block_is_refused
+PASSED tests/test_reil_c4_0b2.py::test_p_5_rounding_clips_are_for_starts_only_and_recorded
+PASSED tests/test_reil_c4_0b2.py::test_p_6_a_grid_point_is_the_valid_minimum_and_unevaluated_points_never_run
+PASSED tests/test_reil_c4_0b2.py::test_p_7_adaptive_starts_are_sealed_before_the_run_and_cannot_be_rewritten
+PASSED tests/test_reil_c4_0b2.py::test_s_1_simultaneous_starts_are_the_top_four_clipped_plus_the_first_twelve_sobol
+PASSED tests/test_reil_c4_0b2.py::test_s_2_simultaneous_shortage_and_duplicates_after_clipping_are_recorded
+PASSED tests/test_reil_c4_0b2.py::test_s_3_the_simultaneous_problem_has_the_box_g_and_both_lii_faces
+PASSED tests/test_reil_c4_0b2.py::test_s_4_prior_incompatible_runs_nothing_and_other_points_never_become_simultaneous_witnesses
+PASSED tests/test_reil_c4_0b2.py::test_n_1_the_nominal_interval_and_201_points_are_exact_and_each_point_is_evaluated
+PASSED tests/test_reil_c4_0b2.py::test_n_2_the_lowest_grid_point_is_refined_once_and_the_smaller_valid_value_wins
+PASSED tests/test_reil_c4_0b2.py::test_h_1_the_positive_control_takes_the_first_valid_candidate_and_checks_symmetry
+PASSED tests/test_reil_c4_0b2.py::test_h_2_a_symmetry_failure_rejects_the_h4_implementation_for_every_cell
+PASSED tests/test_reil_c4_0b2.py::test_h_3_without_a_valid_candidate_the_cell_h4_is_unfit_unverifiable
+PASSED tests/test_reil_c4_0b2.py::test_h_4_the_negative_control_needs_distinguishable_absolute_curves
+PASSED tests/test_reil_c4_0b2.py::test_h_5_control_points_never_enter_the_pools_witnesses_or_readings
+PASSED tests/test_reil_c4_0b2.py::test_r_1_an_h4_unit_that_reaches_ray_stops_the_cell_region_without_an_update
+PASSED tests/test_reil_c4_0b2.py::test_r_2_with_every_h4_unit_endpoint_gated_ray_is_never_reached_and_never_counted_complete
+PASSED tests/test_reil_c4_0b2.py::test_l_1_compatibility_grades_follow_the_exact_set_of_each_claim
+PASSED tests/test_reil_c4_0b2.py::test_l_2_wide_needs_two_satisfied_witnesses_more_than_two_tau_apart_in_actual_h_k
+PASSED tests/test_reil_c4_0b2.py::test_l_3_grid_statuses_and_side_labels_attach_together_and_never_replace_each_other
+PASSED tests/test_reil_c4_0b2.py::test_l_4_the_main_reading_is_after_the_update_and_the_pre_update_reading_is_kept
+PASSED tests/test_reil_c4_0b2.py::test_c_1_rho_never_starts_on_an_incomplete_single_objective_phase_a
+PASSED tests/test_reil_c4_0b2.py::test_c_2_non_positive_denominators_or_an_empty_mask_make_the_combined_unit_unfit
+PASSED tests/test_reil_c4_0b2.py::test_c_3_rho_starts_only_after_both_phase_a_completion_records
+PASSED tests/test_reil_c4_0b2.py::test_c_4_the_common_update_refuses_when_a_registered_search_is_missing
+PASSED tests/test_reil_c4_0b2.py::test_c_5_the_common_update_runs_exactly_once
+PASSED tests/test_reil_c4_0b2.py::test_c_6_the_reading_rereads_the_same_final_stored_points_and_every_rho_pair
+PASSED tests/test_reil_c4_0b2.py::test_c_7_not_run_and_unresolved_are_counted_apart_and_the_plan_adds_up
+PASSED tests/test_reil_c4_0b2.py::test_c_8_end_to_end_one_cell_a0_through_supervise_and_phase_b
+PASSED tests/test_reil_c4_0b2.py::test_d_1_the_phase_b_dry_run_writes_only_plan_b
+PASSED tests/test_reil_c4_0b2.py::test_d_2_the_phase_b_dry_run_refuses_bad_arrays_data_paths_and_an_existing_output
+PASSED tests/test_reil_c4_0b2_fix.py::test_n1_a_a_wave_one_structural_stop_classifies_every_planned_unit_and_never_promotes_unfit
+PASSED tests/test_reil_c4_0b2_fix.py::test_n1_b_a_rho_wave_stop_classifies_the_remaining_rho_units_without_running_them
+PASSED tests/test_reil_c4_0b2_fix.py::test_n2_a_the_profile_center_and_order_follow_the_stored_float_grid
+PASSED tests/test_reil_c4_0b2_fix.py::test_n3_a_width_claims_carry_their_own_support_grades_and_side_labels_in_the_reading
+PASSED tests/test_reil_c4_0b2_fix.py::test_n3_b_narrow_and_empty_widths_keep_the_basis_labels_and_the_boundary_row_cut
+PASSED tests/test_reil_c4e.py::test_m_1_a_rule_reason_is_a_global_stop_with_three_states
+PASSED tests/test_reil_c4e.py::test_m_2_snapshot_coordinates_and_rule_exception_without_a_process
+PASSED tests/test_reil_c4e.py::test_r_1_call_cap_active_late_between_samples_equal_and_reason
+PASSED tests/test_reil_c4e.py::test_r_2_cost_projection_upper_median_returned_only_minimum_eight_and_boundary
+PASSED tests/test_reil_c4e.py::test_r_3_the_rule_never_reads_result_values
+PASSED tests/test_reil_c4e.py::test_r_4_rule_input_validation_raises_instead_of_dropping_or_zero_filling
+PASSED tests/test_reil_c4e.py::test_r_5_judgment_raw_basis_has_every_key_and_no_result_values
+PASSED tests/test_reil_c4e.py::test_r_6_call_cap_three_paths_fork_fork_and_pure_final_drain
+PASSED tests/test_reil_c4e.py::test_t_1_nonzero_origin_prep_boundary_relative_deadline_and_no_start_after_stop
+PASSED tests/test_reil_c4e.py::test_d_1_prepare_order_stops_before_later_steps
+PASSED tests/test_reil_c4e.py::test_d_2_exact_p0_binding_or_stop_before_any_optimizer
+PASSED tests/test_reil_c4e.py::test_d_3_halfcell_is_exactly_q_pe_v_pe_q_ne_v_ne_and_a_swap_fails
+PASSED tests/test_reil_c4e.py::test_d_4_paths_inside_the_repo_pickles_notebooks_existing_outputs_and_fetch_targets_are_refused
+PASSED tests/test_reil_c4e.py::test_d_5_fetch_takes_only_two_paths_from_the_fixed_commit_of_a_local_repo
+PASSED tests/test_reil_c4e.py::test_d_6_identity_start_end_table_and_consumed_digests
+PASSED tests/test_reil_c4e.py::test_s_1_the_plan_is_the_c4_0a_plan
+PASSED tests/test_reil_c4e.py::test_s_2_complete_needs_66_returned_fields_operation_record_identity_and_the_stage_and
+PASSED tests/test_reil_c4e.py::test_s_3_operation_and_real_finalization_failures_each_leave_incomplete
+PASSED tests/test_reil_c4e.py::test_s_4_end_to_end_synthetic_run_complete_and_one_local_error_incomplete
+PASSED tests/test_reil_c4e.py::test_s_5_plan_e_writes_one_plan_without_util_data_optimizer_or_network
+PASSED tests/test_reil_c4e.py::test_s_6_the_observed_tally_partitions_the_66_calls
+PASSED tests/test_reil_c4e1_launch.py::test_l1_precheck_passes_only_with_fixed_list_exact_bytes_seal_binding_clean_interpreter_and_approved_specs
+PASSED tests/test_reil_c4e1_launch.py::test_l2_list_sha_schema_path_set_entry_format_and_non_json_each_block
+PASSED tests/test_reil_c4e1_launch.py::test_l3_changed_same_size_missing_symlinked_module_or_linked_parent_each_block
+PASSED tests/test_reil_c4e1_launch.py::test_l4_a_shadowing_scripts_package_module_zip_entry_or_our_init_blocks
+PASSED tests/test_reil_c4e1_launch.py::test_l5_interpreter_flags_fixed_argv_head_and_run_script_path_are_checked
+PASSED tests/test_reil_c4e1_launch.py::test_l6_stage_verdict_is_the_and_of_precheck_child_rc_timeout_and_postcheck
+PASSED tests/test_reil_c4e1_launch.py::test_l7_child_result_reads_the_last_stdout_line_and_needs_final_complete_for_run
+PASSED tests/test_reil_c4e1_launch.py::test_l8_identity_link_binds_the_run_import_paths_to_the_checked_paths
+PASSED tests/test_reil_c4e1_launch.py::test_l9_a_failed_precheck_never_starts_the_child_and_records_launched_false
+PASSED tests/test_reil_c4e1_launch.py::test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds
+PASSED tests/test_reil_c4e1_launch.py::test_l11_timeout_kills_the_whole_process_group_including_grandchildren
+PASSED tests/test_reil_c4e1_launch.py::test_l12_refuses_to_overwrite_records_or_reuse_a_pycache_folder
+PASSED tests/test_reil_c4e1_launch.py::test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder
+PASSED tests/test_reil_c4e1_launch.py::test_l14_independence_fixed_commands_constants_and_main_rules
+PASSED tests/test_reil_c4e1_launch.py::test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it
+PASSED tests/test_reil_c4e1_launch.py::test_l16_a_leaf_extension_module_beside_an_approved_module_blocks
+PASSED tests/test_reil_c4e1_launch.py::test_l17_extra_executed_files_and_the_seal_lock_binding_each_block
+PASSED tests/test_reil_c4e1_launch.py::test_l18_process_observation_errors_stay_unknown_and_only_vanished_pids_are_gone
+PASSED tests/test_reil_c4e1_launch.py::test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited
+PASSED tests/test_reil_c4e1_launch.py::test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state
+PASSED tests/test_reil_c4e1_launch.py::test_l21_a_failed_start_record_never_starts_the_child_and_is_not_treated_as_empty_normal_output
+PASSED tests/test_reil_c4e1_launch.py::test_l22_child_env_keeps_only_the_ca_among_git_variables_and_removes_secrets
+PASSED tests/test_reil_c4e1_launch.py::test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child
+PASSED tests/test_reil_c4e1_launch.py::test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source
+PASSED tests/test_reil_c4e1_launch.py::test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git
+PASSED tests/test_reil_c4e1_launch.py::test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child
+PASSED tests/test_reil_c4e1_launch.py::test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped
+PASSED tests/test_reil_c4e1_launch.py::test_l28_fetch_env_drops_every_inherited_config_source_and_adds_only_the_fixed_list
+PASSED tests/test_reil_c4e1_launch.py::test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child
+PASSED tests/test_reil_c4e1_launch.py::test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write
+PASSED tests/test_reil_c4e1_launch.py::test_l31_cleanup_starts_observations_only_before_one_common_deadline_and_reports_unverified_when_it_cannot_look
+PASSED tests/test_reil_c4e1_launch.py::test_l32_an_exception_inside_cleanup_is_caught_and_only_an_emergency_kill_and_observation_follow_under_the_same_deadline
+PASSED tests/test_reil_c4e1_launch.py::test_l33_postcheck_fails_the_stage_for_a_cleanup_that_reached_its_deadline_or_did_not_end_empty
+PASSED tests/test_reil_c4e_fix.py::test_n1_a_a_trusted_list_binds_the_five_modules_to_start_end_and_acceptance
+PASSED tests/test_reil_c4e_fix.py::test_n1_b_missing_extra_or_malformed_entries_and_list_sha_mismatch_stop_before_util_import
+PASSED tests/test_reil_c4e_fix.py::test_n1_c_unapproved_bytes_that_stay_unchanged_from_start_to_end_are_refused
+PASSED tests/test_reil_c4e_fix.py::test_n1_d_a_module_changed_during_the_run_fails_acceptance_through_the_real_finalize
+PASSED tests/test_reil_c4e_fix.py::test_n1_e_the_run_cli_requires_the_trusted_list_and_its_sha
+PASSED tests/test_reil_c4e_fix.py::test_n1_f_seal_sources_writes_exactly_the_five_paths_and_round_trips
+PASSED tests/test_reil_c4a.py::test_t01_plan_a_counts_registered_gated_and_planned_runs_from_the_real_p0_and_sealed_arrays
+PASSED tests/test_reil_c4a.py::test_t02_gate_keys_are_int_and_agree_with_stage_a_and_str_keys_are_refused
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[xlsx]
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[util]
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[p0]
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[c6]
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[arrays_manifest]
+PASSED tests/test_reil_c4a.py::test_t03_an_input_sha_mismatch_is_refused_before_start[e3a]
+PASSED tests/test_reil_c4a.py::test_t03_a_missing_input_or_a_missing_expected_value_is_refused_before_start
+PASSED tests/test_reil_c4a.py::test_t04_changing_an_npy_and_its_local_manifest_together_is_still_caught
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-added]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-missing]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-changed]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[sources_a-source_and_list]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-added]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-missing]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-changed]
+PASSED tests/test_reil_c4a.py::test_t05_a_source_list_refuses_added_missing_or_changed_entries_and_a_list_rewritten_with_its_sources[frame-source_and_list]
+PASSED tests/test_reil_c4a.py::test_t06_a_duplicate_in_place_of_a_run_hides_from_plan_counts_but_not_from_row_integrity
+PASSED tests/test_reil_c4a.py::test_t07_127_and_129_rows_cancel_in_the_total_but_both_units_are_integrity_errors
+PASSED tests/test_reil_c4a.py::test_t07_x0_or_run_id_different_from_the_plan_is_a_row_error
+PASSED tests/test_reil_c4a.py::test_t07_legitimate_not_started_and_started_interrupted_rows_are_not_errors
+PASSED tests/test_reil_c4a.py::test_t07_c2_a_row_whose_unit_differs_from_the_plan_is_a_row_error_and_the_original_row_is_kept
+PASSED tests/test_reil_c4a.py::test_t08_legitimate_not_runs_are_counted_with_reasons_and_are_not_errors
+PASSED tests/test_reil_c4a.py::test_t09_a_wave_1_global_stop_publishes_store_a_once_with_no_rho_entry_and_one_supervisor_line
+PASSED tests/test_reil_c4a.py::test_t10_a_stop_inside_a_rho_wave_leaves_the_later_rho_unrun_and_every_wave_measures_to_the_same_deadline
+PASSED tests/test_reil_c4a.py::test_t10_a_wave_with_at_most_60_s_left_is_not_started
+PASSED tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[owned_alive_after_1]
+PASSED tests/test_reil_c4a.py::test_t10_live_workers_or_a_failed_drain_with_no_global_stop_become_a_persistent_string_stop[drain_ok_false]
+PASSED tests/test_reil_c4a.py::test_t11_the_recorder_keeps_20_keys_counts_overflow_and_reports_a_lower_bound
+PASSED tests/test_reil_c4a.py::test_t11_truncation_at_240_bytes_and_a_prefix_collision_make_the_distinct_count_inexact
+PASSED tests/test_reil_c4a.py::test_t11_the_recorder_retains_only_its_five_slots_with_at_most_20_keys_of_240_bytes
+PASSED tests/test_reil_c4a.py::test_t11_a_late_unknown_option_after_the_key_cap_is_still_a_structural_stop
+PASSED tests/test_reil_c4a.py::test_t11_an_early_structural_error_partial_keeps_the_warning_counts_at_that_point
+PASSED tests/test_reil_c4a.py::test_t11_the_run_aggregate_caps_truncated_keys_at_50_and_says_reevaluation_warnings_are_not_counted
+PASSED tests/test_reil_c4a.py::test_t12_the_single_n5_judgment_classifies_samples_solver_error_exclusions_and_format_errors
+PASSED tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[nan_wall]
+PASSED tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[negative_wall]
+PASSED tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[bool_n_eval]
+PASSED tests/test_reil_c4a.py::test_t12_a_malformed_normal_return_row_is_a_string_reason_not_a_structural_error[zero_n_eval]
+PASSED tests/test_reil_c4a.py::test_t12_eligible_7_does_not_judge_and_8_does
+PASSED tests/test_reil_c4a.py::test_t12_the_upper_median_and_the_strict_comparison_decide_the_cost_stop
+PASSED tests/test_reil_c4a.py::test_t12_zero_evaluation_solver_error_rows_are_not_cost_samples
+PASSED tests/test_reil_c4a.py::test_t12_a_unit_past_900_s_in_progress_is_a_reason_and_its_origin_is_the_snapshot_start
+PASSED tests/test_reil_c4a.py::test_t12_late_completion_is_judged_by_the_tick_that_first_observes_it
+PASSED tests/test_reil_c4a.py::test_t12_a_unit_closed_when_its_last_completion_is_seen_by_900_s_is_not_examined_again
+PASSED tests/test_reil_c4a.py::test_t13_store_a_round_trips_and_is_published_exclusively
+PASSED tests/test_reil_c4a.py::test_t13_a_write_failure_is_not_retried_and_makes_the_run_invalid
+PASSED tests/test_reil_c4a.py::test_t13_end_record_carries_the_published_sha_and_a_failed_publish_is_attempted_once
+PASSED tests/test_reil_c4a.py::test_t14_the_child_argv_is_fixed_and_carries_the_execution_request_not_the_implementation_request
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[no_section]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[unrelated_section]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[rejected]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[implementation_only]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[two_blocks]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[scope_differs]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_and_sha_swapped]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_sha_arg]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[request_body_changed]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_limits]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_sources_sha]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_inputs_sha]
+PASSED tests/test_reil_c4a.py::test_t14_without_the_matching_execution_approval_no_child_is_launched[binding_times]
+PASSED tests/test_reil_c4a.py::test_t14_the_matching_execution_approval_launches_exactly_one_child
+PASSED tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[data_sha]
+PASSED tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[frame]
+PASSED tests/test_reil_c4a.py::test_t14_a_data_sha_or_frame_mismatch_or_an_existing_pycache_folder_launches_no_child[pycache]
+PASSED tests/test_reil_c4a.py::test_t14_check_4_after_the_child_exits_measures_the_stderr_file_and_refuses_handoff_over_the_limit
+PASSED tests/test_reil_c4a.py::test_t14_run_a_refuses_an_unbound_execution_approval_before_start_with_the_same_record
+PASSED tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[final_wave_alive]
+PASSED tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_exitcodes]
+PASSED tests/test_reil_c4a.py::test_t14_cleanup_left_over_or_missing_supervisor_evidence_makes_the_run_invalid[missing_samples]
+PASSED tests/test_reil_c4a.py::test_t15_outer_v3_watches_phase_a_with_the_28800_s_allowance_and_slices_that_cover_it
+PASSED tests/test_reil_c4a.py::test_t15_outer_v3_keeps_the_e_steps_of_v2
+PASSED tests/test_reil_c4a.py::test_t15_judge_v3_keeps_the_e_steps_of_v2_on_the_same_fixture
+PASSED tests/test_reil_c4a.py::test_t15_judge_v3_lists_the_phase_a_items_and_unverified_items_are_false_on_an_empty_fixture
+PASSED tests/test_reil_c4a.py::test_t15_judge_v3_handoff_list_is_empty_unless_execution_validity_is_true
+PASSED tests/test_reil_c4a.py::test_t15_judge_v3_a_final_measurement_over_the_limit_after_the_launcher_returns_is_false
+PASSED tests/test_reil_c4a.py::test_t15_judge_v3_a_changed_approval_section_text_is_false
+PASSED tests/test_reil_c4a.py::test_t15_end_writer_v3_collects_phase_a_and_keeps_the_e_step_rows_of_v2
+PASSED tests/test_reil_c4a.py::test_t17_bad_rows_from_the_final_drain_keep_the_first_reason_and_each_error_is_kept
+PASSED tests/test_reil_c4a.py::test_t17_a_zero_evaluation_solver_error_row_is_not_a_row_error
+PASSED tests/test_reil_c4a.py::test_t17_a_last_completion_at_900_5_s_by_t_end_is_exceeded_and_stops_without_touching_validity
+PASSED tests/test_reil_c4a.py::test_t17_a_completed_row_without_t_end_is_undetermined_and_makes_the_run_invalid
+PASSED tests/test_reil_c4a.py::test_t17_capacity_over_the_limit_when_remeasured_after_return_stops_and_invalidates
+PASSED tests/test_reil_c4a.py::test_t17_with_no_global_stop_the_first_failure_in_p1_to_p6_order_is_the_reason_and_later_checks_still_run
+PASSED tests/test_reil_c4a.py::test_t18_the_absolute_deadlines_are_made_once_from_their_origins
+PASSED tests/test_reil_c4a.py::test_t18_preparation_past_d_prep_starts_no_wave_and_only_records
+PASSED tests/test_reil_c4a.py::test_t18_the_last_wave_returning_after_d_clean_makes_the_run_invalid
+PASSED tests/test_reil_c4a.py::test_t18_the_record_window_runs_from_t_rec0_to_d_rec_not_t_rec0_plus_900_s
+PASSED tests/test_reil_c4a.py::test_t18_a_write_that_would_start_after_d_rec_is_not_started_and_files_already_written_keep_their_sha
+SKIPPED [1] tests/test_reil_c4e1_runner.py:38: REIL_C4E1_RUNNER_UNDER_TEST 없음 — 단계 밖에서는 이 파일을 시험하지 않는다
+================== 352 passed, 1 skipped in 118.51s (0:01:58) ==================
