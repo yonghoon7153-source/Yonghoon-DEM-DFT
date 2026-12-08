@@ -996,6 +996,146 @@ def build(tag, path, disp, a, pool):
     return info
 
 
+# ── 중성 셀 (Li₂S 양극 도핑 · 2026-12-08) ───────────────────────────────────────
+#   카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json §11 QE_숫자:
+#   'SEI NEB 규약 그대로 (절연체 갈래 · ecut 60/480 Ry · gaussian 0.005 · path_thr 0.05 · GBRV v1.4) ·
+#    차이 = 중성 셀 (jellium 안 씀 · 하전 공공 아님) · E4 nscf 는 고정 점유 (§2 E4)'.
+#   build() 는 하전 공공 (V_Li⁻ · tot_charge −1 · jellium) 을 만들므로 그 갈래를 건드리지 않고 옆에 둔다.
+NEUTRAL_STAGES = ("relax", "scf", "nscf", "neb_noci", "neb_ci")
+NEUTRAL_NSCF_K = (4, 4, 4)            # 3×3×3 셀에서 4×4×4 Γ 중심 (프리미티브 12×12×12 · 카드 §2 E4)
+NEUTRAL_KDENS = 0.04                  # SEI NEB 기본 (--kdens) — 3×3×3 Li₂S 셀에서 3×3×3
+GBRV_NAME = r"_pbe_v[\d.]+\.uspp\."   # GBRV 파일 이름 꼴 (li_pbe_v1.4.uspp.F.UPF) — 판 숫자는 원소마다 다르다
+
+
+def relaxed_rows(relax_out, symbols):
+    """수렴한 relax.out 의 마지막 좌표 → [[x, y, z], …] (Å). JOB DONE · 'Begin final coordinates' 가 없거나
+    원자 목록 (심볼 열) 이 다르면 ValueError — 미수렴 좌표를 조용히 승계하지 않는다 (build() 의 승계 규칙과 같다)."""
+    txt = open(relax_out, errors="ignore").read()
+    if "JOB DONE" not in txt or "Begin final coordinates" not in txt:
+        raise ValueError(f"{relax_out}: 수렴한 relax 가 아니다 (JOB DONE · Begin final coordinates 없음)")
+    i2 = txt.rfind("Begin final coordinates")
+    e2 = txt.find("End final coordinates", i2)
+    rows = _atomic_rows(txt, i2, e2 if e2 > 0 else None)
+    if not rows or [r[0] for r in rows] != list(symbols):
+        raise ValueError(f"{relax_out}: 마지막 좌표의 원자 목록이 입력과 다르다 (또는 angstrom 이 아니다)")
+    return [r[1] for r in rows]
+
+
+def neutral_cell_inputs(out_dir, prefix, atoms, pool, pseudo_dir, stage, final_atoms=None, kpts=None,
+                        kdens=NEUTRAL_KDENS, nstep=100, images=7, path_thr=0.05, pp_name_pattern=GBRV_NAME,
+                        pseudo_dir_run=None):
+    """중성 셀 QE 입력 한 단계 → {'path', 'nelec', 'nbnd', 'kpts', …} (meta_<stage>.json 도 쓴다).
+
+    stage: relax (이온만 · 고정 셀 · tstress) · scf (같은 번짐 · verbosity high — 금속 지킴용 띠) ·
+           nscf (occupations 'fixed' · 4×4×4 Γ 중심 · nbnd = int(nelec/2·1.35)+8 · verbosity high · 같은 prefix 의 scf 를 읽는다) ·
+           neb_noci (첫 단계 · from_scratch) · neb_ci (CI 'auto' · restart — <prefix>.path 가 있어야 쓴다).
+    숫자는 절연체 갈래 그대로 — ecut 60/480 · gaussian 0.005 · conv_thr 1e-8 · mixing 0.3 · 200 걸음 · forc_conv_thr 1e-3 ·
+    bfgs · broyden · k_max 0.3 / k_min 0.2 · num_of_images 7 (끝 포함) · path_thr 0.05. 다른 점은 tot_charge 0.0 (jellium 없음).
+    atoms = ASE Atoms (relax · neb 은 시작 구조 · scf · nscf 는 **DFT 이완 좌표** — relaxed_rows 로 넣는다).
+    final_atoms = NEB 마지막 상 (같은 원자 순서 · 감싸지 않은 좌표 — li2s_orbits.hop_endpoint 꼴).
+
+    ⛔ 못 하는 것: 계산을 돌리지 않는다 · 이완 좌표를 스스로 찾지 않는다 (relaxed_rows 로 넘겨 받는다) ·
+      스핀 분극 · +U 를 안 쓴다 (카드: 닫힌 껍질만 · +U 는 2 단계 후보) · 홀수 전자 셀은 거부한다 (중성 + 닫힌 껍질 전제 —
+      보상이 빠진 셀이다) · PP 의 GBRV 판 숫자를 확인하지 않는다 (파일 이름 꼴과 z_valence 만 본다 — 해시는 매니페스트가 본다).
+    """
+    from ase.data import atomic_masses, atomic_numbers
+    if stage not in NEUTRAL_STAGES:
+        raise ValueError(f"stage {stage!r} — 아는 값 {NEUTRAL_STAGES}")
+    sym = atoms.get_chemical_symbols()
+    els = sorted(set(sym))
+    for e in els:
+        if e not in pool:
+            raise ValueError(f"{e} PP 가 pool 에 없다")
+        if pp_name_pattern and not re.search(pp_name_pattern, pool[e]):
+            raise ValueError(f"{e} PP {pool[e]} 가 GBRV 이름 꼴이 아니다 (pp_name_pattern=None 으로 끄면 그 사실을 meta 에 남긴다)")
+    zv = {e: zval(os.path.join(pseudo_dir, pool[e])) for e in els}
+    lost = [e for e, z in zv.items() if z is None]
+    if lost:
+        raise ValueError(f"z_valence 를 못 읽었다: {lost} — 전자 수를 0 으로 세지 않는다")
+    nelec = sum(zv[e] for e in sym)
+    if abs(nelec - round(nelec)) > 1e-6 or int(round(nelec)) % 2:
+        raise ValueError(f"전자 수 {nelec} 가 짝수 정수가 아니다 — 중성 닫힌 껍질 셀이 아니다 (보상 공공이 빠졌나)")
+    nelec = int(round(nelec))
+    cell = np.asarray(atoms.cell.array, float)
+    if abs(np.linalg.det(cell)) < 1e-6:
+        raise ValueError("셀이 없다")
+    k = list(NEUTRAL_NSCF_K) if stage == "nscf" else (list(kpts) if kpts is not None else kmesh(cell, kdens))
+    nbnd = int(nelec / 2 * 1.35) + 8
+    os.makedirs(out_dir, exist_ok=True)
+    pdir = pseudo_dir_run or pseudo_dir
+    calc = {"relax": "relax", "scf": "scf", "nscf": "nscf", "neb_noci": "scf", "neb_ci": "scf"}[stage]
+    control = ["&CONTROL", f"    calculation     = '{calc}'", f"    prefix          = '{prefix}'",
+               "    outdir          = './tmp'", f"    pseudo_dir      = '{pdir}'", "    tprnfor         = .true."]
+    if stage in ("relax", "scf"):
+        control.append("    tstress         = .true.")
+    if stage == "relax":
+        control.append("    forc_conv_thr   = 1.0d-3")
+    if stage in ("scf", "nscf"):
+        control.append("    verbosity       = 'high'")       # &CONTROL 소속 (build_dft_inputs 2026-08-07 사고)
+    system = ["&SYSTEM", "    ibrav           = 0", f"    nat             = {len(atoms)}", f"    ntyp            = {len(els)}",
+              f"    ecutwfc         = {ECUTWFC}", f"    ecutrho         = {ECUTRHO}", "    tot_charge      = 0.0"]
+    if stage == "nscf":
+        system += [f"    nbnd            = {nbnd}", "    occupations     = 'fixed'"]
+    else:
+        system += ["    occupations     = 'smearing'", "    smearing        = 'gaussian'", "    degauss         = 0.005"]
+    elec = ["&ELECTRONS", "    conv_thr        = 1.0d-8", "    mixing_beta     = 0.3", "    electron_maxstep = 200", "/"]
+    species = ["ATOMIC_SPECIES"] + [f"  {e:3s} {atomic_masses[atomic_numbers[e]]:8.3f}  {pool[e]}" for e in els]
+    cellc = ["CELL_PARAMETERS angstrom"] + ["  %16.10f %16.10f %16.10f" % tuple(v) for v in cell]
+    kcard = ["K_POINTS automatic", "  %d %d %d 0 0 0" % tuple(k)]
+
+    def posblock(at):
+        return ["ATOMIC_POSITIONS angstrom"] + [f"  {e:3s} %16.10f %16.10f %16.10f" % tuple(r)
+                                                for e, r in zip(at.get_chemical_symbols(), at.positions)]
+    meta = {"stage": stage, "prefix": prefix, "nat": len(atoms), "nelec": nelec, "tot_charge": 0.0, "jellium": False,
+            "charged_vacancy": False, "ecut_Ry": [ECUTWFC, ECUTRHO], "kpts": k, "kpts_shift": [0, 0, 0],
+            "pps": {e: pool[e] for e in els}, "z_valence": zv, "pp_name_pattern": pp_name_pattern,
+            "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json §11 QE_숫자 · §2 E4",
+            "convention": "SEI NEB 절연체 갈래 (build_neb_inputs.build) + 중성 셀"}
+    if stage == "nscf":
+        meta.update({"occupations": "fixed", "nbnd": nbnd, "reads": f"같은 prefix '{prefix}' 의 scf (outdir ./tmp)"})
+    else:
+        meta.update({"occupations": "smearing", "smearing": "gaussian", "degauss_Ry": 0.005})
+    if stage.startswith("neb"):
+        if final_atoms is None:
+            raise ValueError("NEB 은 final_atoms (마지막 상) 이 있어야")
+        if final_atoms.get_chemical_symbols() != sym or len(final_atoms) != len(atoms):
+            raise ValueError("두 끝점의 원자 순서가 다르다 (QE NEB 은 같아야 한다)")
+        if not np.allclose(final_atoms.cell.array, cell, atol=1e-6):
+            raise ValueError("두 끝점의 셀이 다르다")
+        dmax = float(np.linalg.norm(final_atoms.positions - atoms.positions, axis=1).max())
+        if dmax < 0.5:
+            raise ValueError(f"두 끝점이 사실상 같다 (최대 변위 {dmax:.3f} Å < 0.5) — NEB 을 걸면 Ea≈0 (build() 와 같은 규칙)")
+        if images < 3:
+            raise ValueError("num_of_images 는 끝 포함 3 이상")
+        ci = stage == "neb_ci"
+        if ci and not os.path.isfile(os.path.join(out_dir, f"{prefix}.path")):
+            raise ValueError(f"CI 단계인데 체크포인트 {prefix}.path 가 {out_dir} 에 없다 — no-CI 를 먼저 끝낸다 "
+                             f"(restart_mode='restart' 가 조용히 처음부터 도는 것을 막는다 · 리뷰 I P0-3)")
+        body = ["BEGIN", "BEGIN_PATH_INPUT", "&PATH", "  string_method   = 'neb'", f"  nstep_path      = {nstep}",
+                "  opt_scheme      = 'broyden'", f"  num_of_images   = {images}", "  k_max           = 0.3",
+                "  k_min           = 0.2", f"  CI_scheme       = '{'auto' if ci else 'no-CI'}'",
+                f"  restart_mode    = '{'restart' if ci else 'from_scratch'}'", f"  path_thr        = {path_thr}", "/",
+                "END_PATH_INPUT", "BEGIN_ENGINE_INPUT", *control, "/", *system, "/", *elec, "", *species, "",
+                "BEGIN_POSITIONS", "FIRST_IMAGE", *posblock(atoms), "LAST_IMAGE", *posblock(final_atoms), "END_POSITIONS", "",
+                *kcard, "", *cellc, "END_ENGINE_INPUT", "END", ""]
+        meta.update({"num_of_images_incl_endpoints": images, "path_thr": path_thr, "nstep_path": nstep,
+                     "CI_scheme": "auto" if ci else "no-CI", "restart_mode": "restart" if ci else "from_scratch",
+                     "endpoint_displacement_max_A": dmax})
+        name = "neb_ci.in" if ci else "neb.in"
+    else:
+        body = [*control, "/", *system, "/", *elec]
+        if stage == "relax":
+            body += ["&IONS", "    ion_dynamics    = 'bfgs'", "/"]
+        body += ["", *species, "", *cellc, "", *posblock(atoms), "", *kcard, ""]
+        name = f"{stage}.in"
+    path = os.path.join(out_dir, name)
+    with open(path, "w") as fh:
+        fh.write("\n".join(body))
+    with open(os.path.join(out_dir, f"meta_{stage}.json"), "w") as fh:
+        json.dump(meta, fh, ensure_ascii=False, indent=1)
+    return dict(meta, path=path, nbnd=nbnd if stage == "nscf" else None)
+
+
 # ── UMA 정찰 (2026-08-19) ────────────────────────────────────────────────────
 def _atomic_rows(text, start=0, end=None):
     """ATOMIC_POSITIONS 블록 하나 → [(심볼, [x,y,z]), …]. 단위가 angstrom 이 아니면 None."""
@@ -1207,6 +1347,7 @@ def _selftest():
 
     ⛔ 이 selftest 가 못 하는 것: QE 입력 생성 · pseudo 배치 · 구조 파싱은 안 본다
       (파일·네트워크가 필요하다). 여기서 고정하는 것은 **순수 기하/해시**뿐이다.
+      단 중성 셀 갈래 (neutral_cell_inputs · relaxed_rows · 2026-12-08) 는 가짜 UPF · 가짜 relax.out 으로 쓴 파일까지 본다.
     """
     import numpy as _np
     fails, n, neg = [], 0, 0
@@ -1557,6 +1698,107 @@ def _selftest():
             neg += 1
     else:
         print("   ⚠ scf_probe 시험 건너뜀 — 구조 파일이 없다:", _STRUCT)
+
+    # ── 중성 셀 입력 (Li₂S 양극 도핑 · 2026-12-08) — 가짜 UPF 로 · 파일만 본다 ──────────
+    import tempfile as _tf
+    from ase import Atoms as _At
+    with _tf.TemporaryDirectory() as _nd:
+        _pp = os.path.join(_nd, "pp")
+        os.makedirs(_pp)
+        for _e, _z in (("li", 3), ("s", 6), ("zr", 12)):
+            with open(os.path.join(_pp, f"{_e}_pbe_v1.4.uspp.F.UPF"), "w") as _fh:
+                _fh.write(f'<PP_HEADER z_valence="{_z}.0" />\n')
+        with open(os.path.join(_pp, "Zr.pbe-spn-kjpaw.UPF"), "w") as _fh:
+            _fh.write('<PP_HEADER z_valence="12.0" />\n')
+        _pool = {"Li": "li_pbe_v1.4.uspp.F.UPF", "S": "s_pbe_v1.4.uspp.F.UPF", "Zr": "zr_pbe_v1.4.uspp.F.UPF"}
+        _a = 5.7052
+        _cell = _np.array([[0, 2, 2], [2, 0, 2], [2, 2, 0]], float) * (_a / 4) * 3
+        _sp, _lp = [], []
+        for _i in range(3):
+            for _j in range(3):
+                for _k in range(3):
+                    _b = _i * _np.array([0, 2, 2]) + _j * _np.array([2, 0, 2]) + _k * _np.array([2, 2, 0])
+                    _sp.append(_b * _a / 4)
+                    _lp += [(_b + 1) * _a / 4, (_b - 1) * _a / 4]
+        # Zr_Li + 3 V_Li (중성 · 전자 짝수) — Li 0 번을 Zr 로 · Li 1·2·3 번을 뺀다
+        _syms = ["S"] * 27 + ["Zr"] + ["Li"] * 50
+        _pos = _sp + [_lp[0]] + _lp[4:]
+        _at = _At(_syms, positions=_pos, cell=_cell, pbc=True)
+        _r = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "relax")
+        _t = open(_r["path"]).read()
+        ck("neutral_relax_charge0", ("tot_charge      = 0.0" in _t) and ("tot_charge      = -1" not in _t), True)
+        ck("neutral_relax_numbers", all(x in _t for x in ("ecutwfc         = 60.0", "ecutrho         = 480.0",
+                                                           "smearing        = 'gaussian'", "degauss         = 0.005",
+                                                           "calculation     = 'relax'", "ion_dynamics    = 'bfgs'",
+                                                           "forc_conv_thr   = 1.0d-3", "tstress         = .true.")), True)
+        ck("neutral_relax_k_sei", _r["kpts"], [3, 3, 3])
+        ck("neutral_nelec", _r["nelec"], 27 * 6 + 12 + 50 * 3)
+        _n = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "nscf")
+        _t = open(_n["path"]).read()
+        ck("neutral_nscf_fixed", ("occupations     = 'fixed'" in _t) and ("smearing" not in _t) and ("degauss" not in _t), True)
+        ck("neutral_nscf_nbnd", f"nbnd            = {int(324 / 2 * 1.35) + 8}" in _t, True)
+        ck("neutral_nscf_k444", ("  4 4 4 0 0 0" in _t) and ("verbosity       = 'high'" in _t) and ("calculation     = 'nscf'" in _t), True)
+        _sc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "scf")
+        _t = open(_sc["path"]).read()
+        ck("neutral_scf_bands_printed", ("verbosity       = 'high'" in _t) and ("smearing        = 'gaussian'" in _t), True)
+        _fin = _at.copy()
+        _fin.positions[28] = _fin.positions[28] + _np.array([_a / 2, 0, 0])
+        _nb = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin)
+        _t = open(_nb["path"]).read()
+        ck("neutral_neb_noci", all(x in _t for x in ("num_of_images   = 7", "path_thr        = 0.05", "CI_scheme       = 'no-CI'",
+                                                      "restart_mode    = 'from_scratch'", "opt_scheme      = 'broyden'",
+                                                      "tot_charge      = 0.0", "k_max           = 0.3")), True)
+        ck_raises("neutral_neb_ci_needs_checkpoint",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin), ValueError)
+        open(os.path.join(_nd, "zr", "zr.path"), "w").close()
+        _nc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin)
+        _t = open(_nc["path"]).read()
+        ck("neutral_neb_ci_restart", ("CI_scheme       = 'auto'" in _t) and ("restart_mode    = 'restart'" in _t), True)
+        # 음성: 보상 공공 하나가 빠진 셀 (전자 홀수) · z_valence 없음 · 끝점 같음 · 순서 다름 · 모르는 단계 · GBRV 꼴 아님
+        _odd = _At(["S"] * 27 + ["Zr"] + ["Li"] * 51, positions=_sp + [_lp[0]] + _lp[3:], cell=_cell, pbc=True)
+        ck_raises("neutral_odd_electrons_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "odd"), "odd", _odd, _pool, _pp, "relax"), ValueError)
+        ck_raises("neutral_missing_zval_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zv"), "zv", _at, dict(_pool, Zr="zr_pbe_v1.9.uspp.F.UPF"), _pp,
+                                              "relax"), ValueError)
+        ck_raises("neutral_same_endpoints_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_at.copy()),
+                  ValueError)
+        _rev = _At(list(reversed(_syms)), positions=list(reversed(_pos)), cell=_cell, pbc=True)
+        ck_raises("neutral_order_mismatch_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_rev),
+                  ValueError)
+        ck_raises("neutral_unknown_stage", lambda: neutral_cell_inputs(_nd, "x", _at, _pool, _pp, "vc-relax"), ValueError)
+        ck_raises("neutral_missing_pp_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "np"), "np", _at, {k: v for k, v in _pool.items() if k != "Zr"}, _pp,
+                                              "relax"), ValueError)
+        ck_raises("neutral_neb_needs_final",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci"), ValueError)
+        _fc = _fin.copy()
+        _fc.set_cell(_cell * 1.01, scale_atoms=False)
+        ck_raises("neutral_cell_mismatch_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fc), ValueError)
+        ck_raises("neutral_images_min3",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin, images=2),
+                  ValueError)
+        ck_raises("neutral_non_gbrv_name",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "pw"), "pw", _at, dict(_pool, Zr="Zr.pbe-spn-kjpaw.UPF"), _pp,
+                                              "relax"), ValueError)
+        # relaxed_rows — 수렴한 것만 · 원자 목록이 같은 것만
+        _ro = os.path.join(_nd, "relax.out")
+        with open(_ro, "w") as _fh:
+            _fh.write("Begin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+                      "End final coordinates\n JOB DONE.\n")
+        ck("relaxed_rows_ok", relaxed_rows(_ro, ["Li", "S"]), [[0.1, 0.2, 0.3], [1.0, 1.0, 1.0]])
+        ck_raises("relaxed_rows_symbols", lambda: relaxed_rows(_ro, ["S", "Li"]), ValueError)
+        with open(_ro, "w") as _fh:                  # 마지막 좌표는 찍혔는데 JOB DONE 이 없다 (끝 SCF 중 끊김 · 잘린 파일)
+            _fh.write("Begin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+                      "End final coordinates\n")
+        ck_raises("relaxed_rows_no_job_done", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
+        with open(_ro, "w") as _fh:                  # nstep 에 걸려 끝났다 (JOB DONE 은 있고 마지막 좌표 블록은 없다)
+            _fh.write("ATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+                      "     The maximum number of steps has been reached.\n JOB DONE.\n")
+        ck_raises("relaxed_rows_nstep_reached", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
 
     if fails:
         print(f"⛔ selftest 실패 {len(fails)}/{n}")

@@ -16,6 +16,14 @@
            tools/doping/run_uma_screening.py 입력 목록 (+ 호스트 comp1_V0_k444) 을 쓴다
   collect  (gabia) 1단계 원본 <런>/02_screen/uma_results.json 에서 구성별 총에너지와 그 런의 기준값 (baseline) 을 모은다
   combine  (어디서나 · numpy) 위 둘 + UMA 이완 결과 → 관문 · 구성별 · 전구체별 ΔE · Origin CSV · 그림 · element_effects 라벨
+  shell-fetch (gabia · mp_api · 2026-12-08 Li₂S 양극 도핑 카드 §11 E1) 원소 계 (예 Li-S-Zr) 의 모든 부분계에서 MP 껍질 후보상 —
+           화학식마다 창 안 전부 + 실험 관측 최저 · **창은 인자로만** (--window 필수 · 카드 0.10 · fetch 의 0.03 기본값과 다르다)
+
+껍질 LP (shell_lp · 2026-12-08 · 트랙 Li₂S 양극 도핑 · 카드 li2s_cathode_doping_screen_estimand_2026_12_08.json §2 E1)
+  교환상 고정 (Li₂S · LiCl · Li₃PS₄ · element_effects.balance) 옆에 둔다: 후보상 묶음에서
+      min_α Σ α_p E_p   ·   Σ α_p n_p = n(도핑 셀)   ·   α_p ≥ 0
+  를 꼭짓점 (기저 해) 을 다 세어 정확히 푼다 (선형계획 근사 없음) · 이긴 분해 (상 · α · MP id) 와 동점 분해를 같이 돌려준다 ·
+  수지가 안 맞으면 (어떤 α ≥ 0 로도 원자 수가 안 닫히면) 멈춘다. E1 의 나눗셈 · 압력 보정 · 값 형식은 tools/doping/li2s_screen.py.
 
 이완은 이 도구가 하지 않는다 — 1단계와 같은 코드 tools/doping/run_uma_screening.py (UMA-s-1p1 omat · FIRE · FrechetCellFilter ·
 fmax 0.05 · steps 1500) 가 한다. 그 도구가 --base 로 canonical 호스트를 다시 이완해 1단계 기준값을 재현하는지가 대조 잡이다.
@@ -27,16 +35,22 @@ fmax 0.05 · steps 1500) 가 한다. 그 도구가 --base 로 canonical 호스�
   · 다형 선택은 '창 안 MP 후보 중 UMA 최저' 다 — 실험 상과 다를 수 있다 (표에 표지 · 예측 구조면 표지).
   · 농도 · 배치 엔트로피 · 온도 항이 없다 (0 K UMA 에너지).
   · UMA 의 화학 정확도를 검증하지 않는다 — DFT 가 아니다.
+  · 껍질 LP 는 준 후보상 안에서만 최저를 찾는다 — MP 껍질 밖 (창 밖 · 관측 아님 · MP 에 없는) 상이 실제로 더 낮아도 모른다 ·
+    상 에너지는 받은 그대로 쓴다 (이완 · 같은 방법인지 확인은 부르는 쪽).
+  · shell-fetch 는 MP 가 돌려준 material_id 만 적는다 — MP 가 id 를 옮기는 중이면 (mp-1211324 → mp-aaacqxxk) 옛 id 는
+    이 응답에 없을 수 있다 (옛 id 로 따로 물어 둘 다 적는 것은 부르는 쪽 · 기계 블록).
 
   python3 tools/cascade/dissolution_energy.py --selftest
   python3 tools/cascade/dissolution_energy.py fetch --out <dir>                      # gabia (MP_API_KEY · uma env)
   python3 tools/cascade/dissolution_energy.py collect --out <dir>/stage1_energies.json
   python3 tools/cascade/dissolution_energy.py combine --mp_dir <dir>/mp --uma <dir>/uma/uma_results.json \\
           --stage1 <dir>/stage1_energies.json --out <dir>/result
+  python3 tools/cascade/dissolution_energy.py shell-fetch --out <dir> --window 0.10 --chemsys Li-S-Zr Li-S-Cu-I Li-S-Se
 """
 import argparse
 import csv
 import glob
+import itertools
 import json
 import math
 import os
@@ -71,19 +85,23 @@ def prec_counts(f):
 
 
 # ---------------------------------------------------------------- fetch
-def select_candidates(docs, window=0.03, max_n=4, max_sites=200):
+def select_candidates(docs, window=0.03, max_n=4, max_sites=200, fallback_lowest=True):
     """MP 후보 고르기. docs = dict (material_id · energy_above_hull · theoretical · nsites · deprecated).
     ① deprecated 버림 ② E_hull ≤ window 를 E_hull 순으로 max_n 개 (nsites > max_sites 는 건너뜀) ③ 창 안이 없으면 최저 하나
-    ④ 실험 관측 (theoretical False) 최저는 창 · 개수 · 크기와 상관없이 늘 넣는다. E_hull None 은 정렬 맨 뒤 (0.0 을 거짓으로 읽지 않는다)."""
+    ④ 실험 관측 (theoretical False) 최저는 창 · 개수 · 크기와 상관없이 늘 넣는다. E_hull None 은 정렬 맨 뒤 (0.0 을 거짓으로 읽지 않는다).
+    max_n=None · max_sites=None 이면 자르지 않는다 · fallback_lowest=False 면 ③ 을 안 한다 (껍질 LP · select_shell)."""
+    if window is None:
+        raise ValueError('창 (eV/atom) 이 없다 — 조용히 기본값으로 돌지 않는다')
     live = [d for d in docs if not d.get('deprecated')]
     key = lambda d: (math.inf if d.get('energy_above_hull') is None else d['energy_above_hull'], d['material_id'])
     live.sort(key=key)
     picked = []
     for d in live:
         eh = d.get('energy_above_hull')
-        if eh is not None and eh <= window and len(picked) < max_n and (d.get('nsites') or 0) <= max_sites:
+        if (eh is not None and eh <= window and (max_n is None or len(picked) < max_n)
+                and (max_sites is None or (d.get('nsites') or 0) <= max_sites)):
             picked.append((d, 'within_window'))
-    if not picked and live:
+    if fallback_lowest and not picked and live:
         picked.append((live[0], 'lowest_overall'))
     obs = [d for d in live if d.get('theoretical') is False]
     if obs and all(p[0]['material_id'] != obs[0]['material_id'] for p in picked):
@@ -171,6 +189,125 @@ def fetch(out, formulas, rester, window, max_n, max_sites, writer=write_structur
     with open(os.path.join(out, 'structures_summary.json'), 'w', encoding='utf-8') as fh:
         json.dump({'structures': summary, 'baseline': {'note': 'H1 = run_uma_screening --base ' + HOST_H1_CIF}}, fh, indent=1)
     return man, summary
+
+
+# ---------------------------------------------------------------- 껍질 LP (2026-12-08 · Li₂S 양극 도핑 카드 §2 E1)
+def chemsys_subsystems(elements):
+    """원소 계의 부분계 전부 (원소 하나부터 · 'Li-S-Zr' → Li · S · Zr · Li-S · Li-Zr · S-Zr · Li-S-Zr)."""
+    els = sorted(set(elements))
+    return ['-'.join(c) for r in range(1, len(els) + 1) for c in itertools.combinations(els, r)]
+
+
+def select_shell(docs, window):
+    """껍질 LP 후보: 화학식마다 E_hull ≤ window 전부 + 실험 관측 최저 (창 밖이어도) · 창 밖이면서 관측 아닌 상은 넣지 않는다 ·
+    개수 · 크기 자르기 없음 (카드 '창 0.10 eV/atom 안 전부 + 실험 관측 최저는 늘 넣음'). window 는 반드시 인자로."""
+    if window is None:
+        raise ValueError('창 (eV/atom) 이 없다 — 껍질 LP 창은 인자로만 (카드 0.10 · fetch 기본 0.03 과 다르다)')
+    groups = {}
+    for d in docs:
+        groups.setdefault(d.get('formula_pretty'), []).append(d)
+    out = []
+    for f in sorted(groups, key=str):
+        out += select_candidates(groups[f], window=window, max_n=None, max_sites=None, fallback_lowest=False)
+    return out
+
+
+def fetch_shell(out, chemsys_list, rester, window, writer=write_structure, db_version=None):
+    """원소 계마다 부분계를 다 물어 (chemsys) 껍질 후보상을 고르고 구조 · manifest_shell.json 을 쓴다."""
+    if window is None:
+        raise ValueError('창이 없다 — --window 를 준다')
+    os.makedirs(os.path.join(out, 'structures'), exist_ok=True)
+    man = {'what': '껍질 LP 후보상 (dissolution_energy.py shell-fetch)', 'date': datetime.now().strftime('%F %T'),
+           'mp_database_version': db_version, 'window_eV_per_atom': window,
+           'window_source': '인자 (이 도구 fetch 의 기본값 0.03 을 쓰지 않는다)',
+           'rule': '화학식마다 E_hull ≤ 창 전부 + 실험 관측 최저 (창 밖이어도) · deprecated 버림 · 개수 · 크기 자르기 없음',
+           'chemsys': {}, 'missing': [], 'errors': {}}
+    summary = []
+    for cs in chemsys_list:
+        subs = chemsys_subsystems(cs.split('-'))
+        docs = {}
+        for sub in subs:
+            try:
+                for d in rester.materials.summary.search(chemsys=sub, fields=FIELDS):
+                    dd = _doc_dict(d) | {'_obj': d}
+                    docs.setdefault(dd['material_id'], dd)
+            except Exception as e:                           # 하나 실패해도 나머지는 받는다 — 빠진 것은 manifest 에 남는다
+                man['errors'][f'{cs}:{sub}'] = f'{type(e).__name__}: {e}'[:300]
+                man['missing'].append(f'{cs}:{sub}')
+        plain = [{k: v for k, v in d.items() if k != '_obj'} for d in docs.values()]
+        sel = select_shell(plain, window)
+        ent = {'subsystems': subs, 'n_docs': len(plain), 'docs': sorted(plain, key=lambda d: d['material_id']), 'selected': []}
+        for sel_d in sel:
+            name = f"{sel_d['formula_pretty']}__{sel_d['material_id']}"
+            path = writer(docs[sel_d['material_id']]['_obj'].structure, os.path.join(out, 'structures', name))
+            ent['selected'].append({k: sel_d.get(k) for k in ('material_id', 'formula_pretty', 'energy_above_hull', 'theoretical',
+                                                                'nsites', 'spacegroup', 'reason')} | {'xyz_file': path})
+            summary.append({'name': name, 'xyz_file': path, 'chemsys': cs, 'formula': sel_d['formula_pretty'],
+                            'material_id': sel_d['material_id'], 'reason': sel_d['reason']})
+        man['chemsys'][cs] = ent
+    with open(os.path.join(out, 'manifest_shell.json'), 'w', encoding='utf-8') as fh:
+        json.dump(man, fh, indent=1, ensure_ascii=False, default=str)
+    with open(os.path.join(out, 'structures_summary_shell.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'structures': summary}, fh, indent=1, ensure_ascii=False)
+    return man, summary
+
+
+def shell_lp(target, phases, tol=1e-9, tie_eV=1e-6):
+    """껍질 LP: min_α Σ α_p E_p · Σ α_p n_p = n(target) · α_p ≥ 0 (꼭짓점 전수 · 정확).
+
+    target = {원소: 원자 수} · phases = [{'name', 'counts' {원소: 화학식 단위당 수}, 'energy' (eV/화학식 단위), (material_id · legacy_id)}].
+    → {'E_min_eV', 'winner' [{name · alpha · id}], 'ties' (같은 최저의 다른 분해), 'n_vertices', 'dropped_phases', 'elements'}.
+    대상에 없는 원소를 가진 상은 α = 0 일 수밖에 없어 뺀다 (기록). 에너지가 숫자가 아니면 멈춘다 (빈 값을 0 으로 두지 않는다).
+    ⛔ 수지가 안 맞으면 ValueError: 어떤 α 로도 원자 수가 안 닫히거나 (상 묶음 부족) · 닫히는 해가 음수 α 를 요구할 때.
+    """
+    if not phases:
+        raise ValueError('후보상이 없다')
+    els = sorted(e for e, n in target.items() if n)
+    use, dropped = [], []
+    for p in phases:
+        (dropped if any(n and e not in els for e, n in p['counts'].items()) else use).append(p)
+    for p in use:
+        en = p.get('energy')
+        if isinstance(en, bool) or not isinstance(en, (int, float)) or not math.isfinite(en):
+            raise ValueError(f"{p.get('name')}: 에너지가 숫자가 아니다 ({en!r}) — 빈 값을 0 으로 두지 않는다")
+    if not use:
+        raise ValueError(f'수지가 안 맞는 상 묶음 — {els} 만 가진 후보상이 없다')
+    A = np.array([[float(p['counts'].get(e, 0)) for p in use] for e in els])
+    b = np.array([float(target[e]) for e in els])
+    r = int(np.linalg.matrix_rank(A))
+    if int(np.linalg.matrix_rank(np.column_stack([A, b]))) > r:
+        raise ValueError(f"수지가 안 맞는 상 묶음 — {els} 를 {[p['name'] for p in use]} 로 못 닫는다")
+    rows = []
+    for i in range(len(els)):
+        if int(np.linalg.matrix_rank(A[rows + [i]])) > len(rows):
+            rows.append(i)
+    Ar, br = A[rows], b[rows]
+    E = np.array([float(p['energy']) for p in use])
+    verts = {}
+    for cols in itertools.combinations(range(len(use)), r):
+        M = Ar[:, cols]
+        if abs(np.linalg.det(M)) < 1e-10:
+            continue
+        x = np.linalg.solve(M, br)
+        if (x < -tol).any():
+            continue
+        alpha = np.zeros(len(use))
+        alpha[list(cols)] = np.where(np.abs(x) <= tol, 0.0, x)
+        if np.abs(A @ alpha - b).max() > 1e-6:
+            continue
+        verts[tuple(np.round(alpha, 9))] = float(alpha @ E)
+    if not verts:
+        raise ValueError('수지가 안 맞는 상 묶음 — α ≥ 0 인 분해가 없다 (음수 계수로만 닫힌다)')
+    emin = min(verts.values())
+    names = lambda k: [use[i]['name'] for i in range(len(k)) if k[i] > 0]
+    best = sorted((k for k, v in verts.items() if v <= emin + tie_eV), key=names)
+
+    def dec(k):
+        return [dict({'name': use[i]['name'], 'alpha': float(k[i])},
+                     **{kk: use[i][kk] for kk in ('material_id', 'legacy_id') if kk in use[i]})
+                for i in range(len(k)) if k[i] > 0]
+    return {'E_min_eV': emin, 'winner': dec(best[0]), 'ties': [dec(k) for k in best[1:]], 'n_vertices': len(verts),
+            'n_phases_used': len(use), 'dropped_phases': [p['name'] for p in dropped], 'elements': els}
 
 
 # ---------------------------------------------------------------- collect
@@ -654,8 +791,113 @@ def _selftest():
             and {r['precursor']: r['dE_min_per_key_atom_eV'] for r in bp}['AlCl3'] == ''
             and abs(float({r['precursor']: r['dE_min_per_key_atom_eV'] for r in bp}['Al2O3']) - (plant_al + 0.10)) < 1e-5,
             'files: label CSV has the two eligible precursors · blank (not 0) for the non-neutral one')
+    _selftest_shell(chk)
     print(f'selftest: {sum(ok)}/{len(ok)}')
     return 0 if all(ok) else 1
+
+
+def _selftest_shell(chk):
+    """껍질 LP · 껍질 후보 고르기 (Li₂S 양극 도핑 카드 §11 selftest ③ 다상 수지 · 음성 포함)."""
+    from types import SimpleNamespace as NS
+    Ph = lambda name, f, e, mid=None: {'name': name, 'counts': formula_counts(f), 'energy': e, 'material_id': mid or 'mp-' + name}
+    tgt = formula_counts('Li52CuS26I')
+    base = [Ph('Li2S', 'Li2S', -14.0), Ph('LiI', 'LiI', -6.0), Ph('Cu2S', 'Cu2S', -10.0), Ph('CuI', 'CuI', -2.0),
+            Ph('Li', 'Li', -1.9), Ph('S', 'S', -4.1), Ph('Cu', 'Cu', -1.0), Ph('I', 'I', -0.5), Ph('LiCuS', 'LiCuS', -11.0),
+            Ph('CuS', 'CuS', -8.4)]
+    r = shell_lp(tgt, base)
+    win = {w['name']: w['alpha'] for w in r['winner']}
+    chk(set(win) == {'Li2S', 'LiI', 'Cu2S'} and abs(win['Li2S'] - 25.5) < 1e-9 and abs(win['LiI'] - 1) < 1e-9
+        and abs(win['Cu2S'] - 0.5) < 1e-9, '③ 다상 수지: Li₅₂CuS₂₆I → 25.5 Li₂S + LiI + ½ Cu₂S (이긴 분해 · α 정확)')
+    chk(all(sum(w['alpha'] * formula_counts(w['name']).get(e, 0) for w in r['winner']) == n for e, n in tgt.items()),
+        '③ 이긴 분해의 원자 수 = 대상 (Li 52 · Cu 1 · S 26 · I 1)')
+    try:
+        from scipy.optimize import linprog
+        rng = np.random.default_rng(11)
+        bad = 0
+        for _ in range(40):
+            ph = [dict(p, energy=p['energy'] + float(rng.normal(0, 0.8))) for p in base]
+            got = shell_lp(tgt, ph)['E_min_eV']
+            els = sorted(tgt)
+            A = np.array([[p['counts'].get(e, 0) for p in ph] for e in els], float)
+            lp = linprog([p['energy'] for p in ph], A_eq=A, b_eq=[tgt[e] for e in els], bounds=(0, None), method='highs')
+            bad += (not lp.success) or abs(lp.fun - got) > 1e-6
+        chk(bad == 0, '③ 꼭짓점 전수 = scipy linprog (무작위 에너지 40 번)')
+    except ImportError:
+        print('  ⚠ scipy 없음 — linprog 교차 확인을 건너뛴다 (센 칸 아님)')
+    for nm, ph in (('I 상 없음', [p for p in base if 'I' not in p['counts']]),
+                   ('Cu 상 없음', [p for p in base if 'Cu' not in p['counts']])):
+        try:
+            shell_lp(tgt, ph)
+            chk(False, f'③ 음성: 수지가 안 맞는 상 묶음 ({nm}) 은 거부')
+        except ValueError as e:
+            chk('못 닫는다' in str(e), f'③ 음성: 수지가 안 맞는 상 묶음 ({nm}) 은 거부 (원자 수 수지 검사가 잡는다)')
+    zr = formula_counts('Li50ZrS27')
+    try:
+        shell_lp(zr, [Ph('Li2S', 'Li2S', -14.0), Ph('ZrS3', 'ZrS3', -25.0), Ph('S', 'S', -4.1)])
+        chk(False, '③ 음성: 음수 α 로만 닫히는 묶음 (25 Li₂S + ZrS₃ − S) 은 거부')
+    except ValueError as e:
+        chk('α ≥ 0' in str(e), '③ 음성: 음수 α 로만 닫히는 묶음 (25 Li₂S + ZrS₃ − S) 은 거부 (α ≥ 0 검사가 잡는다)')
+    rd = shell_lp(zr, [Ph('Li2S', 'Li2S', -14.0), Ph('Li2ZrS3', 'Li2ZrS3', -48.0), Ph('ZrS2', 'ZrS2', -20.0), Ph('S', 'S', -4.1),
+                       Ph('LiCl', 'LiCl', -100.0)])
+    chk(rd['dropped_phases'] == ['LiCl'] and {w['name']: w['alpha'] for w in rd['winner']} == {'Li2S': 24.0, 'Li2ZrS3': 1.0},
+        '③ 대상에 없는 원소 (Cl) 를 가진 상은 뺀다 (기록) — 에너지가 아무리 낮아도 분해에 안 들어간다')
+    try:
+        shell_lp(zr, [Ph('Li2S', 'Li2S', -14.0), dict(Ph('ZrS2', 'ZrS2', -20.0), energy=None)])
+        chk(False, '③ 음성: 에너지 없는 상 (None) 을 0 으로 읽지 않고 멈춘다')
+    except ValueError:
+        chk(True, '③ 음성: 에너지 없는 상 (None) 을 0 으로 읽지 않고 멈춘다')
+    two = lambda e3, e2: {w['name']: w['alpha'] for w in shell_lp(zr, [Ph('Li2S', 'Li2S', -14.0), Ph('Li2ZrS3', 'Li2ZrS3', e3),
+                                                                   Ph('ZrS2', 'ZrS2', e2), Ph('S', 'S', -4.1)])['winner']}
+    chk(two(-48.0, -20.0) == {'Li2S': 24.0, 'Li2ZrS3': 1.0} and two(-30.0, -20.0) == {'Li2S': 25.0, 'ZrS2': 1.0},
+        '③ Li₅₀ZrS₂₇ = 24 Li₂S + Li₂ZrS₃ 또는 25 Li₂S + ZrS₂ — 에너지가 낮은 쪽을 고른다 (카드 수지 예 둘)')
+    rt = shell_lp(zr, [Ph('Li2S', 'Li2S', -14.0), Ph('Li2ZrS3', 'Li2ZrS3', -34.0), Ph('ZrS2', 'ZrS2', -20.0)])
+    chk(len(rt['ties']) == 1 and len(rt['winner']) == 2, '③ 같은 최저의 두 분해는 동점으로 같이 기록')
+    # 껍질 후보 고르기
+    D = lambda mid, f, eh, th, ns=10, dep=False: {'material_id': mid, 'formula_pretty': f, 'energy_above_hull': eh,
+                                                 'theoretical': th, 'nsites': ns, 'deprecated': dep}
+    docs = [D('mp-1', 'ZrS2', 0.0, False, 3), D('mp-2', 'ZrS2', 0.08, True, 400), D('mp-3', 'ZrS2', 0.12, True),
+            D('mp-4', 'ZrS3', 0.0, False), D('mp-5', 'Li2ZrS3', 0.15, False), D('mp-6', 'Li2ZrS3', 0.2, True),
+            D('mp-7', 'Zr3S4', 0.09, True), D('mp-8', 'Zr3S4', 0.05, True, 10, True), D('mp-9', 'ZrS', None, False)]
+    sel = {(d['material_id'], d['reason']) for d in select_shell(docs, 0.10)}
+    chk(sel == {('mp-1', 'within_window'), ('mp-2', 'within_window'), ('mp-4', 'within_window'),
+                ('mp-5', 'lowest_observed'), ('mp-7', 'within_window'), ('mp-9', 'lowest_observed')},
+        '껍질 후보: 창 0.10 안 전부 (개수 · 크기 자르기 없음) + 관측 최저 (창 밖 · E_hull 없음도) · 창 밖 예측 상 · deprecated 는 뺌')
+    chk({d['material_id'] for d in select_shell(docs, 0.03)} == {'mp-1', 'mp-4', 'mp-5', 'mp-9'},
+        '껍질 후보 음성: 창 0.03 이면 0.08 · 0.09 상이 빠진다 (창이 결과를 바꾼다 → 인자로 받아 기록)')
+    for fn in (lambda: select_shell(docs, None), lambda: select_candidates(docs, None)):
+        try:
+            fn()
+            chk(False, '껍질 후보 음성: 창 None 은 거부 (조용히 기본값으로 돌지 않는다)')
+        except ValueError:
+            chk(True, '껍질 후보 음성: 창 None 은 거부 (조용히 기본값으로 돌지 않는다)')
+    chk(chemsys_subsystems(['Zr', 'S', 'Li']) == ['Li', 'S', 'Zr', 'Li-S', 'Li-Zr', 'S-Zr', 'Li-S-Zr']
+        and len(chemsys_subsystems('Li-S-Cu-I'.split('-'))) == 15, '부분계: Li-S-Zr 7 · Li-S-Cu-I 15')
+    import tempfile
+    asked = []
+
+    class Fake:
+        class materials:
+            class summary:
+                @staticmethod
+                def search(chemsys, fields):
+                    asked.append(chemsys)
+                    if chemsys == 'S-Zr':
+                        return [NS(material_id='mp-1', formula_pretty='ZrS2', energy_above_hull=0.0, theoretical=False, nsites=3,
+                                   symmetry=NS(symbol='P-3m1'), deprecated=False, structure='S'),
+                                NS(material_id='mp-3', formula_pretty='ZrS2', energy_above_hull=0.12, theoretical=True, nsites=3,
+                                   symmetry=NS(symbol='P1'), deprecated=False, structure='S')]
+                    if chemsys == 'Li-S':
+                        raise RuntimeError('MP down')
+                    return []
+    with tempfile.TemporaryDirectory() as td:
+        written = []
+        man, summ = fetch_shell(td, ['Li-S-Zr'], Fake, 0.10, writer=lambda st, stub: written.append(stub) or stub + '.extxyz',
+                                db_version='2025.x')
+        ent = man['chemsys']['Li-S-Zr']
+        chk(sorted(asked) == sorted(chemsys_subsystems(['Li', 'S', 'Zr'])) and man['window_eV_per_atom'] == 0.10
+            and [d['material_id'] for d in ent['selected']] == ['mp-1'] and ent['n_docs'] == 2
+            and man['missing'] == ['Li-S-Zr:Li-S'] and len(written) == 1 and os.path.isfile(os.path.join(td, 'manifest_shell.json')),
+            'shell-fetch: 부분계 7 개를 다 묻고 · 창 0.10 기록 · 엔트리 전부 적음 · 실패한 부분계는 missing 에 남김')
 
 
 def main():
@@ -681,7 +923,24 @@ def main():
     m.add_argument('--out', required=True)
     m.add_argument('--tol_baseline', type=float, default=5e-4)
     m.add_argument('--allow_baseline_mismatch', action='store_true')
+    sh = sub.add_parser('shell-fetch', help='껍질 LP 후보상 (Li₂S 양극 도핑 카드 §2 E1)')
+    sh.add_argument('--out', required=True)
+    sh.add_argument('--chemsys', nargs='+', required=True, help='예: Li-S-Zr Li-S-Cu-I Li-S-Se')
+    sh.add_argument('--window', type=float, required=True, help='eV/atom — 기본값 없음 (카드 0.10 · 매니페스트에 적힌다)')
     a = ap.parse_args()
+    if a.cmd == 'shell-fetch':
+        key = os.environ.get('MP_API_KEY') or os.environ.get('PMG_MAPI_KEY')
+        if not key:
+            sys.exit('⛔ MP_API_KEY 가 없다 (⚠ 파일에 넣지 말 것)')
+        from mp_api.client import MPRester
+        with MPRester(key) as r:
+            try:
+                dbv = r.get_database_version()
+            except Exception:
+                dbv = None
+            man, summ = fetch_shell(a.out, a.chemsys, r, a.window, db_version=dbv)
+        print(f"MP {dbv} · 창 {a.window} · 계 {len(a.chemsys)} · 후보상 {len(summ)} · missing {man['missing']}")
+        return 0 if not man['missing'] else 6
     if a.cmd == 'fetch':
         key = os.environ.get('MP_API_KEY') or os.environ.get('PMG_MAPI_KEY')
         if not key:

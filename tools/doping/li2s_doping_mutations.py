@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Li₂S 양극 도핑 0 단계 도구의 깨기 (변이) 시험 — 검사 한 줄씩 끄고 그 도구의 selftest 가 빨개지는지 본다.
+(트랙 Li₂S 양극 도핑 · 1저자 = 재민 · 카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json §11 'selftest ①–⑪ · 음성 포함')
+
+  python3 tools/doping/li2s_doping_mutations.py --selftest         # 정적 검사 (몇 초) — 변이 대상이 도구에 정확히 한 번씩 ·
+                                                                   #   바꾼 소스가 문법상 맞는지 + 음성 (없는 대상 · 두 번 있는 대상 ·
+                                                                   #   문법이 깨지는 변이 · 판독기가 초록 · 빨강을 가르는지)
+  python3 tools/doping/li2s_doping_mutations.py                    # 변이 전부 (약 4 분 · CPU 1 코어) → '깨기 N/N 빨강'
+  python3 tools/doping/li2s_doping_mutations.py --only screen      # 도구 하나만 (orbits · screen · dissolution · neb)
+
+대상 넷 — 바꾼 것 (2026-12-08) 의 검사만 끈다:
+  orbits       tools/doping/li2s_orbits.py           (궤도 정규형 · Burnside · 문법 · 홉 · 먼 자리 · 심기)
+  screen       tools/doping/li2s_screen.py           (값 형식 · 매니페스트 봉인 · 자리 검사 · E1–E4 · G0–G4 · 순위 · UMA 구동기)
+  dissolution  tools/cascade/dissolution_energy.py   (껍질 LP · 껍질 후보 · shell-fetch 갈래만 — 옛 fetch · combine 은 안 건드린다)
+  neb          tools/sei/build_neb_inputs.py         (중성 셀 갈래 neutral_cell_inputs · relaxed_rows 만)
+
+변이마다 도구를 고친 사본 _mut_<도구>.py 를 **그 도구와 같은 폴더**에 만들어 '--selftest' 를 돌리고 지운다 (같은 폴더의 다른 도구를
+import 하고 · 저장소 뿌리를 __file__ 로 찾기 때문). 빨강 = selftest 가 N/N 이 아님 (crash 포함 · neb 은 종료코드 ≠ 0) ·
+줄마다 처음 ✗ 난 시험 이름을 같이 찍는다 — 빨강이 그 변이의 자기 시험 때문인지 볼 수 있게.
+li2s_screen 은 li2s_orbits 를 import 한다 — orbits 변이는 orbits 의 selftest 로만 본다 (screen 사본은 원본 orbits 를 읽는다).
+
+⛔ 이 도구가 못 하는 것
+  · 검사 '모든' 경로를 덮는다고 보증하지 않는다 — 목록에 있는 줄만 끈다 (새 검사를 넣으면 목록에 더한다).
+  · 빨강의 이유를 판정하지 않는다 — 처음 ✗ 이름을 보여 줄 뿐이다 (crash 는 ✗ 없이 끝날 수 있다).
+  · 실제 UMA · QE 출력에 대한 검사가 아니다 — 도구 selftest 의 장난감 계산기 · 가짜 QE 출력 · 가짜 UPF 위에서 돈다.
+  · 두 겹 지킴 (한 검사를 꺼도 다른 검사가 같은 오류를 잡는 곳) 은 앞 검사를 끄면 초록이 된다 — 그런 줄은 목록에서 빼고
+    아래 SKIPPED 에 이유를 적었다 (조용히 빼지 않는다).
+"""
+from __future__ import annotations
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE))
+from b2o3_bo_dft_mutations import problems  # noqa: E402  (대상 한 번 · 문법 검사 — 같은 규칙을 다시 쓰지 않는다)
+
+# ── li2s_orbits ─────────────────────────────────────────────────────────────
+M_ORB = [
+ ("정규형 = 군 안 최소", "            if best is None or key < best:", "            if best is None:"),
+ ("Burnside 음이온 인수", "            if self.k_x:\n                f *= _fix_count(self.pS[g], self.x_cand, self.k_x)",
+  "            if False:\n                f *= _fix_count(self.pS[g], self.x_cand, self.k_x)"),
+ ("Burnside ↔ 전수 대조", "    if len(reps) != n_b:", "    if False:"),
+ ("8c 이분 거부 (가)", "    if kind == '8c':\n        raise Undefined(", "    if False:\n        raise Undefined("),
+ ("문법 = 첫 · 둘째 껍질", "if 1 <= self.shell_of[i] <= 2]", "if 1 <= self.shell_of[i] <= 3]"),
+ ("N_cap 문턱", "    if n_full <= n_cap:", "    if True:"),
+ ("탈출 = 둘째 껍질만 (넷째 뺌)", "        n2 = {i for i in range(cell.n_li) if fam.shell_of[i] == 2}",
+  "        n2 = {i for i in range(cell.n_li) if fam.shell_of[i] in (2, 4)}"),
+ ("심기 결정 없음 → 멈춤", "        if beyond not in EMBED_BEYOND_OPTIONS:", "        if False:"),
+ ("자리 고정 군 = S 부격자 보존", "                if ({tuple(self.reduce(p)) for p in p0 + (self.S - p0) @ R.T} == Sset",
+  "                if (True"),
+ ("fcc 길이 검사", "    if np.ptp(ln) > rtol * ln.mean():", "    if False:"),
+ ("공공 자리 검사 (중복 · 도펀트 자리)",
+  "        if len(v) != self.k_v or len(set(v)) != len(v) or any(i not in self.v_cand for i in v):", "        if False:"),
+ ("Cu/I 탈출 규칙 없음 → 멈춤", "        if cu_i_escape not in CU_I_ESCAPE_OPTIONS:", "        if False:"),
+ ("문법 없는 묶음 → 멈춤", "        if self.k_x or self.kind not in GRAMMAR_SITES:", "        if False:"),
+ ("E2 동점 → 거리 합", "    tied2 = [k for k in tied if dsum[k] >= smax - 1e-9]", "    tied2 = list(tied)"),
+ ("E2 동점 → 궤도 ID 순", "    oid, site, k = keyed[0]", "    oid, site, k = keyed[-1]"),
+ ("E3 (다) 동점 → 거리 합", "    tied2 = [k for k in tied if sums[k] >= smax - 1e-9]", "    tied2 = list(tied)"),
+ ("E3 (다) 동점 → 끝 궤도 ID 순", "    oid, to, k = keyed[0]", "    oid, to, k = keyed[-1]"),
+]
+
+# ── li2s_screen ─────────────────────────────────────────────────────────────
+M_SCR = [
+ # 값 형식 (⑧ null 격리 · ④ 단위)
+ ("없는 값은 None (0 금지)", "        if v is not None:\n            raise TypedError(f'{st} 값은 None 이어야",
+  "        if False:\n            raise TypedError(f'{st} 값은 None 이어야"),
+ ("ok 값 유한", "    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)",
+  "    return isinstance(x, (int, float)) and not isinstance(x, bool)"),
+ ("단위 같음", "    if a.get('unit') is not None and b.get('unit') is not None and a['unit'] != b['unit']:", "    if False:"),
+ ("개수 = 양의 정수", "    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:", "    if False:"),
+ ("평균 = ok 만", "        if v['status'] == 'ok':\n            use.append(v['value'])",
+  "        if v['status'] in ('ok', 'flagged'):\n            use.append(v['value'])"),
+ ("문턱 = ok 만 (or 0 함정)", "    return (tv['value'] <= t['value']) if tv['status'] == 'ok' else None",
+  "    return (tv['value'] or 0.0) <= t['value']"),
+ ("결정 선택지", "    if ch not in DECISION_OPTIONS.get(did, {}):", "    if False:"),
+ ("여러 칸 결정 (D06 · D07)", "        if set(parts) != set(want) or any(parts[k] not in want[k] for k in want):", "        if False:"),
+ # 매니페스트 (⑨ 문 연동)
+ ("빈 문자열 = 빈 칸", "    return v is None or (isinstance(v, (str, list, dict, tuple)) and len(v) == 0)", "    return v is None"),
+ ("안 고른 결정 → 봉인 거부", "            miss.append(f\"결정 {d['id']} ({d['topic']}) 안 고름\")", "            pass"),
+ ("PP 해시 = 10-09", "        if info.get('expected_sha256') and info.get('sha256') and info['sha256'] != info['expected_sha256']:",
+  "        if False:"),
+ ("MP 스냅숏 계 빠짐", "    if ent and lost:", "    if False:"),
+ ("MP 창 0.10", "    if _get(m, 'mp_snapshot.window_eV_per_atom') != 0.10:", "    if False:"),
+ ("카드 파일 해시", "        if _sha256_file(os.path.join(root, CARD_PATH)) != _get(m, 'card.sha256'):", "        if False:"),
+ ("결정 active", "    if decision_state(root) != 'active':", "    if False:"),
+ ("필수 칸 id_migration_note", "    'mp_snapshot.id_migration_note',\n", ""),
+ ("이미 봉인 → 다시 봉인 거부", "    if m.get('seal'):\n        raise ReadoutRefused('이미 봉인됐다", "    if False:\n        raise ReadoutRefused('이미 봉인됐다"),
+ ("해시에서 seal 뺌", "    return hashlib.sha256(_canon_json({k: v for k, v in m.items() if k != 'seal'})).hexdigest()",
+  "    return hashlib.sha256(_canon_json(m)).hexdigest()"),
+ ("봉인 해시 다시 셈", "    if manifest_hash(m) != s['sha256']:", "    if False:"),
+ ("결과 해시 = 봉인", "    if results.get('manifest_sha256') != sha:", "    if False:"),
+ ("봉인 없는 판독 거부", "    if not s.get('sha256'):\n        raise ReadoutRefused('봉인 안 된", "    if False:\n        raise ReadoutRefused('봉인 안 된"),
+ ("봉인 뒤 칸 고침 거부", "def set_field(m, path, value):\n    if m.get('seal'):", "def set_field(m, path, value):\n    if False:"),
+ # ② 자리 검사
+ ("도펀트 변위 > 1.0 Å", "    big = [i for i, d in dop.items() if d > t]", "    big = []"),
+ ("빈 8c 앞뒤 비교", "for k in ('dopant_sites', 'empty_8c', 'occupied_4b', 'empty_4a')", "for k in ('dopant_sites', 'occupied_4b', 'empty_4a')"),
+ ("한 자리 원자 둘", "    if after['double']:\n        reasons.append", "    if False:\n        reasons.append"),
+ ("원자 수 = 자리표", "    if len(pos) != len(smap):", "    if False:"),
+ ("자리 검사 → 에너지 표지", "    return with_flags(energy, 'site_reconstructed') if sc['reconstructed'] else energy", "    return energy"),
+ ("국소 집합 선택지", "    if mode not in LOCAL_MODES:", "    if False:"),
+ ("낮은 상태 = 둘 다 ok", "    if not (E8c['status'] == 'ok' and E4b['status'] == 'ok'):", "    if False:"),
+ ("탈출 최저 홉 = ok 만",
+  "    use = [(p['escape']['value'], i) for i, p in enumerate(profiles) if check(p['escape'])['status'] == 'ok']",
+  "    use = [(p['escape']['value'], i) for i, p in enumerate(profiles) if check(p['escape'])['status'] in ('ok', 'flagged')]"),
+ # ③ E1
+ ("E1_corr 부호 (− P²V₀/2B)", "    rec['E1_corr'] = sub(raw, per_cluster(ok(corr, 'eV/cell'), n_dop))",
+  "    rec['E1_corr'] = sub(raw, per_cluster(ok(-corr, 'eV/cell'), n_dop))"),
+ ("E1_corr B₀ 없음 → 정의 안 됨", "    if stress_GPa is None or not _num(V0_A3) or not _num(B0_GPa) or B0_GPa <= 0:",
+  "    if stress_GPa is None:"),
+ ("E1 이긴 상만 (G0 ⑤)", "        if lost:\n            raise ValueError(f'UMA 가 이긴 상", "        if False:\n            raise ValueError(f'UMA 가 이긴 상"),
+ ("E1 묶음당 (÷ N_dop)", "    raw = per_cluster(sub(E_doped, ok(lp['E_min_eV'], 'eV/cell')), n_dop)",
+  "    raw = per_cluster(sub(E_doped, ok(lp['E_min_eV'], 'eV/cell')), 1)"),
+ ("D16 cstar", "    if how == 'cstar' or pick['global_min'] is None:", "    if pick['global_min'] is None:"),
+ # E2 (⑩)
+ ("C* = ok 만", "    use = sorted((c for c in configs if c['energy']['status'] == 'ok'), key=",
+  "    use = sorted((c for c in configs if c['energy']['status'] in ('ok', 'flagged')), key="),
+ ("E2 > 0 → 검색 불완전", "    if e2['value'] > 0:\n        e2 = with_flags(e2, '검색 불완전')", "    if False:\n        e2 = with_flags(e2, '검색 불완전')"),
+ ("k_V 0 → E2 정의 안 됨", "    if k_v == 0:\n        return {'E2': undefined(", "    if False:\n        return {'E2': undefined("),
+ ("E2 C* 값 없음", "    if cstar_energy['status'] != 'ok':", "    if False:"),
+ ("E2 공공마다 한 번", "    if len(released) != k_v or len({r['w'] for r in released}) != k_v:", "    if False:"),
+ ("E2 값 없는 풀어낸 상태", "    if bad:\n        return {'E2': failed(f\"풀어낸 상태 {[r['w'] for r in bad]}",
+  "    if False:\n        return {'E2': failed(f\"풀어낸 상태 {[r['w'] for r in bad]}"),
+ ("E2 재구성 상태 뺌", "    use = [r for r in released if r['energy']['status'] == 'ok']",
+  "    use = [r for r in released if r['energy']['status'] in ('ok', 'flagged')]"),
+ # E3 (⑥)
+ ("봉우리 = 양옆보다 높음 (and)", "if runs[i] > runs[i - 1] and runs[i] > runs[i + 1])", "if runs[i] > runs[i - 1] or runs[i] > runs[i + 1])"),
+ ("같은 값 꼭대기 묶기", "        if not runs or x != runs[-1]:", "        if True:"),
+ ("미수렴 NEB → failed", "    if len(E) < 3 or not all(math.isfinite(x) for x in E) or not converged:",
+  "    if len(E) < 3 or not all(math.isfinite(x) for x in E):"),
+ ("수렴 여부 필수", "    if converged not in (True, False):", "    if False:"),
+ ("구경꾼 0.8 Å", "    if spect is not None and spect > THRESH['spectator_disp'][0]:", "    if False:"),
+ ("봉우리 ≠ 1 (0 도)", "    if npk != 1:", "    if npk > 1:"),
+ ("KRA = E‡ − ½(E_i + E_f)", "'KRA': mk(es - 0.5 * (ei + ef))", "'KRA': mk(es - ei)"),
+ ("비대칭 D05", "        kra = with_flags(kra, '비대칭') if need(dec, 'D05') == 'hold' else with_note(kra, '비대칭')",
+  "        kra = with_note(kra, '비대칭')"),
+ ("탈출 최소 값 없음 → failed", "        if any(v['status'] in ('failed', 'undefined') for v in vals):", "        if False:"),
+ ("탈출 최소 표지 합침", "            esc = flagged(m, 'eV', fl) if fl else ok(m, 'eV')", "            esc = ok(m, 'eV')"),
+ ("E_eff = max", "        return ok(max(esc_min['value'], trap), 'eV', escape_term=True)", "        return ok(trap, 'eV', escape_term=True)"),
+ ("E_eff 열쇠 ok 만", "    if any(v['status'] != 'ok' for v in used):", "    if False:"),
+ # E4 (⑤)
+ ("금속 지킴 = SCF 먼저", "    metal = gs['gap'] <= 0 or gn['gap'] <= 0", "    metal = gn['gap'] <= 0"),
+ ("gap = max(0, ·)", "    g = max(0.0, gn['gap'])", "    g = gn['gap']"),
+ ("nscf 판독 무효 → failed", "    if gn['verdict'].startswith('⛔'):", "    if False:"),
+ # G0
+ ("G0 ① 기준 = UMA C*", "            r = min(cs, key=lambda m: (m['uma']['value'], m.get('label', '')))", "            r = cs[0]"),
+ ("G0 ① D06 ref", "            e = e + ([0.0] if d06['ref'] == 'include' else [])", "            e = e + []"),
+ ("G0 ① 문턱", "        ok1 = (sum(errs) / len(errs) <= t) if d06['group'] == 'pooled' else all(v <= t for v in per.values())",
+  "        ok1 = True"),
+ ("G0 ② 힘 문턱", "            ok2 = max(g) <= tg and max(lo) <= tl", "            ok2 = True"),
+ ("G0 ③ 부호", "            put('3', math.copysign(1, z['uma']['value']) == math.copysign(1, z['dft']['value']), tested=True)",
+  "            put('3', True, tested=True)"),
+ ("G0 ④ 차", "            good = abs(u['value'] - d['value']) <= THRESH['G0_4_E2_abs'][0]", "            good = True"),
+ ("G0 ④ 부호", "                good = good and math.copysign(1, u['value']) == math.copysign(1, d['value'])", "                good = good"),
+ ("G0 ⑤ 절대 차", "        absok = all(abs(u['value'] - d['value']) <= THRESH['G0_5_E1_abs'][0] for u, d in vals.values())",
+  "        absok = True"),
+ ("G0 ⑤ 순서",
+  "            order = sorted(keys, key=lambda k: vals[k][0]['value']) == sorted(keys, key=lambda k: vals[k][1]['value'])",
+  "            order = True"),
+ ("G0 ⑥ 탈출", "            rows6[k] = abs(u['value'] - d['value']) <= THRESH['G0_6_E3_abs'][0]", "            rows6[k] = True"),
+ ("G0 = 여섯 다 True", "    passed = all(c['passed'] is True for c in crit.values()) and len(crit) == 6",
+  "    passed = all(c['passed'] is not False for c in crit.values())"),
+ # G1 – G4
+ ("G1 = G0 통과 뒤", "    if not g0.get('pass'):\n        return {'state': 'not_evaluated'", "    if False:\n        return {'state': 'not_evaluated'"),
+ ("G1 metallic → 통과 쪽", "            rows[k] = 'metallic → 통과 쪽'\n            continue",
+  "            rows[k] = 'metallic → 통과 쪽'\n            widened.append(k)\n            continue"),
+ ("G1 문턱 +0.10", "        if v['value'] >= t:", "        if v['value'] > t + 1.0:"),
+ ("G1 닫힘 = 둘 다", "    state = 'close' if len(widened) == 2 else", "    state = 'close' if len(widened) >= 3 else"),
+ ("1 단계 = 사용자 결정", "    if g1.get('state') == 'user_decision' and user_choice == 'proceed':", "    if g1.get('state') == 'user_decision':"),
+ ("G2 D09", "    return G2_LITERAL if need(dec, 'D09') == 'literal' else G2_FORMULA", "    return G2_LITERAL"),
+ ("G2 층 3", "    return 1 if v <= g2_threshold(dec) else (2 if v <= THRESH['G2_ceiling'][0] else 3)",
+  "    return 1 if v <= g2_threshold(dec) else 2"),
+ ("G2 Se 양성 대조", "    return 'active' if t == 1 else 'flag_only_user_decision'", "    return 'active'"),
+ ("G3 |P|", "    flag = abs(P) > THRESH['G3_P'][0] or sd > THRESH['G3_sdev'][0]", "    flag = sd > THRESH['G3_sdev'][0]"),
+ ("G3 ‖σ_dev‖", "    flag = abs(P) > THRESH['G3_P'][0] or sd > THRESH['G3_sdev'][0]", "    flag = abs(P) > THRESH['G3_P'][0]"),
+ ("G4 E2 0.05", "        out['E2'] = abs(big['E2']['value'] - small['E2']['value']) > THRESH['G4_E2'][0]", "        out['E2'] = False"),
+ ("G4 ΔE3 0.04", "        out['dE3'] = abs(d_b - d_s) > THRESH['G4_E3'][0]", "        out['dE3'] = False"),
+ ("G4 판정 불가 목록", "    unknown = [k for k, v in out.items() if v is None and not (k == 'far_KRA' and scope == 'dE3_only')]",
+  "    unknown = []"),
+ # 순위 (§12 · ⑨)
+ ("순위 G0 거부", "    if not gates.get('g0', {}).get('pass'):\n        raise GateRefused", "    if False:\n        raise GateRefused"),
+ ("순위 G1 연동", "    stage1_allowed(gates.get('g1', {}), gates.get('g1_user_choice'))", "    pass"),
+ ("순위 보류 (E_eff ok 아님)", "        if ee['status'] != 'ok':\n            out['held'].append", "        if False:\n            out['held'].append"),
+ ("상태 못 고름 → 보류", "    if not all(v['status'] == 'ok' for v in vals.values()):\n        return None", "    if False:\n        return None"),
+ ("자리 미정 0.10", "    if vals[ks[1]]['value'] - vals[ks[0]]['value'] < THRESH['site_undetermined'][0]:", "    if False:"),
+ ("동점 → k_V 먼저", "        order += sorted(g, key=lambda r: (-r['k_V'], r['E1_corr']['value'], r['element']))",
+  "        order += sorted(g, key=lambda r: (r['E1_corr']['value'], -r['k_V'], r['element']))"),
+ ("동점 창 0.05", "    for g in _tie_groups(out['ranked'], tie_how, THRESH['rank_tie'][0]):", "    for g in _tie_groups(out['ranked'], tie_how, 0.0):"),
+ ("G2 층 3 순위 밖", "        if mode == 'active' and tier == 3:", "        if False:"),
+ ("등전자 순위 밖", "        if kv == 0:\n            mark =", "        if False:\n            mark ="),
+ ("2 단계 K = 5", "    out['stage2'] = [r['element'] for r in order[:K]]", "    out['stage2'] = [r['element'] for r in order]"),
+ # UMA 구동기 · B₀
+ ("이완 수렴 = 힘", "    conv = fm <= fmax", "    conv = True"),
+ ("응력 없음 = None (0 아님)", "        s = None\n    conv = fm <= fmax", "        s = np.zeros((3, 3))\n    conv = fm <= fmax"),
+ ("B₀ 7 점", "    if len(V) != 7 or len(E) != 7:", "    if False:"),
+ ("B₀ 최저가 끝점", "    if im in (0, 6):", "    if False:"),
+ ("NEB 결정 D01–D03", "    count, ci, tangent = need(dec, 'D01'), need(dec, 'D02'), need(dec, 'D03')",
+  "    count, ci, tangent = 'interior', 'staged', 'improvedtangent'"),
+ ("NEB 상 수 D01", "    n_int = UMA_NEB['images'] if count == 'interior' else UMA_NEB['images'] - 2", "    n_int = UMA_NEB['images']"),
+ ("NEB CI 켬 (staged)", "        neb.climb = True", "        neb.climb = False"),
+ ("NEB 끝점 원자 순서", "    if len(initial) != len(final) or initial.get_chemical_symbols() != final.get_chemical_symbols():",
+  "    if False:"),
+]
+
+# ── dissolution_energy (껍질 LP · 껍질 후보 갈래) ───────────────────────────────
+M_DIS = [
+ ("LP 수지 (rank)", "    if int(np.linalg.matrix_rank(np.column_stack([A, b]))) > r:", "    if False:"),
+ ("LP α ≥ 0", "        if (x < -tol).any():\n            continue", "        if False:\n            continue"),
+ ("LP 에너지 숫자", "        if isinstance(en, bool) or not isinstance(en, (int, float)) or not math.isfinite(en):", "        if False:"),
+ ("LP 최저", "    emin = min(verts.values())", "    emin = max(verts.values())"),
+ ("LP 동점 기록", "    best = sorted((k for k, v in verts.items() if v <= emin + tie_eV), key=names)",
+  "    best = [min(verts, key=verts.get)]"),
+ ("LP 대상 밖 원소 상 뺌", "        (dropped if any(n and e not in els for e, n in p['counts'].items()) else use).append(p)",
+  "        use.append(p)"),
+ ("껍질 후보 자르기 없음", "window=window, max_n=None, max_sites=None, fallback_lowest=False)",
+  "window=window, max_n=4, max_sites=200, fallback_lowest=False)"),
+ ("껍질 후보 '창 밖 최저' 안 넣음", "max_n=None, max_sites=None, fallback_lowest=False)", "max_n=None, max_sites=None, fallback_lowest=True)"),
+ ("관측 최저 늘 넣음", "    if obs and all(p[0]['material_id'] != obs[0]['material_id'] for p in picked):", "    if False:"),
+ ("창 None 거부", "    if window is None:\n        raise ValueError('창 (eV/atom) 이 없다 — 조용히", "    if False:\n        raise ValueError('창 (eV/atom) 이 없다 — 조용히"),
+ ("부분계 = 원소 하나부터", "    return ['-'.join(c) for r in range(1, len(els) + 1) for c in itertools.combinations(els, r)]",
+  "    return ['-'.join(c) for r in range(2, len(els) + 1) for c in itertools.combinations(els, r)]"),
+ ("shell-fetch 실패 기록", "                man['missing'].append(f'{cs}:{sub}')", "                pass"),
+]
+
+# ── build_neb_inputs (중성 셀 갈래) ───────────────────────────────────────────
+M_NEB = [
+ ("중성 tot_charge 0", 'f"    ecutrho         = {ECUTRHO}", "    tot_charge      = 0.0"]',
+  'f"    ecutrho         = {ECUTRHO}", "    tot_charge      = -1"]'),
+ ("nscf 고정 점유", "        system += [f\"    nbnd            = {nbnd}\", \"    occupations     = 'fixed'\"]",
+  "        system += [f\"    nbnd            = {nbnd}\", \"    occupations     = 'smearing'\"]"),
+ ("nbnd = nelec/2·1.35 + 8", "    nbnd = int(nelec / 2 * 1.35) + 8", "    nbnd = int(nelec / 2) + 8"),
+ ("홀수 전자 거부", "    if abs(nelec - round(nelec)) > 1e-6 or int(round(nelec)) % 2:", "    if abs(nelec - round(nelec)) > 1e-6:"),
+ ("z_valence 없음 거부", "    if lost:\n        raise ValueError(f\"z_valence 를 못 읽었다", "    if False:\n        raise ValueError(f\"z_valence 를 못 읽었다"),
+ ("PP 가 pool 에 없음", "        if e not in pool:\n            raise ValueError(f\"{e} PP 가 pool 에 없다\")",
+  "        if False:\n            raise ValueError(f\"{e} PP 가 pool 에 없다\")"),
+ ("GBRV 이름 꼴", "        if pp_name_pattern and not re.search(pp_name_pattern, pool[e]):", "        if False:"),
+ ("모르는 단계 거부", "    if stage not in NEUTRAL_STAGES:", "    if False:"),
+ ("nscf 4×4×4", "    k = list(NEUTRAL_NSCF_K) if stage == \"nscf\" else (list(kpts) if kpts is not None else kmesh(cell, kdens))",
+  "    k = (list(kpts) if kpts is not None else kmesh(cell, kdens))"),
+ ("scf 띠 찍기 (verbosity high)", "    if stage in (\"scf\", \"nscf\"):\n        control.append", "    if stage in (\"nscf\",):\n        control.append"),
+ ("NEB 마지막 상 필수", "        if final_atoms is None:\n            raise ValueError(\"NEB 은 final_atoms", "        if False:\n            raise ValueError(\"NEB 은 final_atoms"),
+ ("NEB 끝점 원자 순서", "        if final_atoms.get_chemical_symbols() != sym or len(final_atoms) != len(atoms):", "        if False:"),
+ ("NEB 끝점 셀 같음", "        if not np.allclose(final_atoms.cell.array, cell, atol=1e-6):", "        if False:"),
+ ("NEB 끝점 같음 (0.5 Å)", "        if dmax < 0.5:\n            raise ValueError(f\"두 끝점이 사실상 같다",
+  "        if False:\n            raise ValueError(f\"두 끝점이 사실상 같다"),
+ ("NEB 상 수 ≥ 3", "        if images < 3:", "        if False:"),
+ ("CI 체크포인트 (.path)", "        if ci and not os.path.isfile(os.path.join(out_dir, f\"{prefix}.path\")):", "        if False:"),
+ ("CI scheme auto", "f\"  CI_scheme       = '{'auto' if ci else 'no-CI'}'\"", "f\"  CI_scheme       = 'no-CI'\""),
+ ("relaxed_rows 수렴만", "    if \"JOB DONE\" not in txt or \"Begin final coordinates\" not in txt:", "    if False:"),
+ ("relaxed_rows 원자 목록", "    if not rows or [r[0] for r in rows] != list(symbols):", "    if not rows:"),
+]
+
+# 두 겹 지킴 · 다른 줄이 같은 오류를 먼저 잡는 곳 — 목록에서 뺀 이유 (조용히 빼지 않는다)
+SKIPPED = [
+ ("orbits", "궤도 크기 합 = 원 배치 수", "Burnside ↔ 전수 대조가 먼저 잡는다 (크기 합만 틀리고 개수가 맞는 거짓 전수 정규형은 시험으로 만들 길이 없다)"),
+ ("orbits", "첫 껍질 변 12", "격자 기하에서 늘 12 — 내부 단언 (틀릴 입력이 없다)"),
+ ("orbits", "심은 뒤 거리 보존", "내부 단언 — 둘째 껍질 안 결함만 심고 그 거리는 정의상 보존된다 (깨진 입력을 만들 길이 없다)"),
+ ("screen", "E1 도핑 셀 값 없음 지름길", "sub() 가 undefined · failed 를 그대로 넘겨 같은 답 — 지름길이다"),
+ ("screen", "G1 Δgap undefined · failed → incomplete", "다음 줄 (status ≠ ok → incomplete) 이 같은 상태를 낸다 — 두 겹 지킴"),
+ ("dissolution", "LP 꼭짓점 잔차 ≤ 1e-6", "rank 수지 검사 뒤에는 늘 참 — 두 겹 지킴"),
+ ("dissolution", "select_shell · fetch_shell 의 창 None", "select_candidates 의 같은 검사가 먼저 잡는다 — 두 겹 지킴 (그 검사는 목록에 있다)"),
+]
+
+TARGETS = {
+    "orbits": (HERE / "li2s_orbits.py", M_ORB, "nm"),
+    "screen": (HERE / "li2s_screen.py", M_SCR, "nm"),
+    "dissolution": (ROOT / "tools" / "cascade" / "dissolution_energy.py", M_DIS, "nm"),
+    "neb": (ROOT / "tools" / "sei" / "build_neb_inputs.py", M_NEB, "neb"),
+}
+
+
+def mut_path(tool: Path) -> Path:
+    """사본은 도구와 같은 폴더 · 이름 앞에 _mut_ (도구 자신을 덮어쓰지 않는다)."""
+    return tool.with_name("_mut_" + tool.name)
+
+
+def is_red(kind: str, stdout: str, rc: int):
+    """→ (빨강?, 요약). nm = 'selftest: N/M' (N ≠ M 또는 줄 없음 = 빨강) · neb = '✅ selftest N/N 통과' 가 없거나 rc ≠ 0 = 빨강."""
+    if kind == "nm":
+        m = re.search(r"selftest: (\d+)/(\d+)", stdout)
+        return (m is None or m.group(1) != m.group(2) or rc != 0), (m.group(0) if m else f"crash rc={rc}")
+    m = re.search(r"✅ selftest (\d+)/(\d+) 통과", stdout)
+    return (m is None or rc != 0), (m.group(0) if m else f"rc={rc}")
+
+
+def first_fail(stdout: str) -> str:
+    return next((ln.strip() for ln in stdout.splitlines() if ln.strip().startswith("✗")), "")
+
+
+def _selftest() -> int:
+    ok = [0, 0]
+
+    def chk(c, m):
+        ok[0] += 1
+        ok[1] += bool(c)
+        print(("  ✓ " if c else "  ✗ ") + m)
+
+    srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in TARGETS.items()}
+    for k, (p, muts, _) in TARGETS.items():
+        bad = problems(srcs[k], muts)
+        chk(bad == [], f"[양성] {k} 변이 {len(muts)} 개 — 대상이 정확히 한 번씩 · 바꾼 소스 문법 맞음" + (f" {bad}" if bad else ""))
+        chk(len({n for n, _, _ in muts}) == len(muts), f"[양성] {k} 변이 이름이 안 겹친다")
+        chk(mut_path(p) != p and mut_path(p).parent == p.parent and mut_path(p).name.startswith("_mut_"),
+            f"[양성] {k} 사본은 같은 폴더의 _mut_ 파일 (도구를 덮어쓰지 않는다)")
+    src = srcs["screen"]
+    fake = [("없는 대상", "if 이런_줄은_없다:", "if False:")]
+    chk(problems(src, fake) and "0 곳" in problems(src, fake)[0][1], "[음성] 도구에 없는 대상을 잡는다 (낡은 변이)")
+    dup = [("두 번", "\n", "\n")]
+    chk(problems(src, dup) and "곳" in problems(src, dup)[0][1], "[음성] 여러 번 있는 대상을 잡는다 (어느 줄을 끄는지 모름)")
+    syn = [("문법", M_SCR[2][1], "    if (:")]
+    chk(problems(src, syn) and "문법" in problems(src, syn)[0][1], "[음성] 문법이 깨지는 변이를 잡는다 (가짜 빨강)")
+    chk(is_red("nm", "  ✗ x\nselftest: 80/81\n", 1)[0] and not is_red("nm", "selftest: 81/81\n", 0)[0]
+        and is_red("nm", "Traceback ...\n", 1)[0] and is_red("nm", "selftest: 81/81\n", 1)[0],
+        "[음성] 판독: N ≠ M · 줄 없음 (crash) · 종료코드 ≠ 0 = 빨강 · N/N 이고 0 = 초록")
+    chk(is_red("neb", "⛔ selftest 실패 1/121\n   ✗ a\n", 1)[0] and not is_red("neb", "✅ selftest 121/121 통과 (…)\n", 0)[0]
+        and is_red("neb", "", 1)[0], "[음성] neb 판독: '⛔ selftest 실패' · 빈 출력 = 빨강 · '✅ … 통과' + 0 = 초록")
+    chk(first_fail("  ✓ a\n  ✗ ② 자리\n  ✗ b\n") == "✗ ② 자리", "[양성] 처음 ✗ 줄을 고른다")
+    print(f"selftest: {ok[1]}/{ok[0]}")
+    return 0 if ok[0] == ok[1] else 1
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    if "--selftest" in args:
+        return _selftest()
+    only = args[args.index("--only") + 1] if "--only" in args else None
+    if only is not None and only not in TARGETS:
+        print(f"⛔ --only 는 {list(TARGETS)} 중 하나")
+        return 2
+    todo = {k: v for k, v in TARGETS.items() if only in (None, k)}
+    srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in todo.items()}
+    bad = [(k,) + b for k, (p, muts, _) in todo.items() for b in problems(srcs[k], muts)]
+    if bad:
+        print("⛔ 변이 목록이 도구와 맞지 않는다 — 돌리지 않는다:", bad)
+        return 2
+    red = n = 0
+    green = []
+    for k, (tool, muts, kind) in todo.items():
+        mp = mut_path(tool)
+        if mp.exists():
+            print(f"⛔ {mp} 가 이미 있다 (앞 실행이 끊겼나) — 지우고 다시 돌린다")
+            return 2
+        print(f"── {k} ({tool.relative_to(ROOT)} · 변이 {len(muts)})", flush=True)
+        try:
+            for name, old, new in muts:
+                mp.write_text(srcs[k].replace(old, new), encoding="utf-8")
+                r = subprocess.run([sys.executable, str(mp), "--selftest"], capture_output=True, text=True, timeout=900,
+                                   cwd=str(ROOT))
+                hit, summ = is_red(kind, r.stdout, r.returncode)
+                red += hit
+                n += 1
+                if not hit:
+                    green.append(f"{k}: {name}")
+                why = first_fail(r.stdout) or ((r.stderr.strip().splitlines() or [''])[-1] if hit else '')
+                print(f"  {'빨강' if hit else '⛔초록'} {name} ({summ}) {why[:110]}", flush=True)
+        finally:
+            mp.unlink(missing_ok=True)
+    left = [str(mut_path(p)) for p, _, _ in TARGETS.values() if mut_path(p).exists()]
+    print(f"깨기 {red}/{n} 빨강 (" + " · ".join(f"{k} {len(v[1])}" for k, v in todo.items()) + ")"
+          + (f" · 초록 {green}" if green else "") + (f" · ⛔ 사본이 남았다 {left}" if left else ""))
+    print(f"목록에서 뺀 줄 {len(SKIPPED)} (두 겹 지킴 · 내부 단언 — 이유는 SKIPPED)")
+    return 0 if red == n and not left else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

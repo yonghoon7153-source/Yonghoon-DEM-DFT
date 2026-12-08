@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지�
 date: 2026-12-08
 updated: 2026-12-08
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
-status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ⏭ 코드 (§11) → 0 단계
+status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ⏭ 열린 결정 D01–D16 → 0 단계
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -145,3 +145,11 @@ evidenceScope: single-source
 - ✅ **사용자 결정 일곱 = 다 권고대로** (12-08 *'다 권고대로 ㅇㅇ'* · 처분표 §3) — ① E2 = 풀어내기 · 검색 N_cap ② E1 껍질 LP · G2 x_ref 0.02 · 세 층 ③ DFT 기준상 vc-relax 예외 (≤ 6 잡 · 허락) ④ G0 문턱 · NEB 1 → 2 ⑤ G1 = 전자만 굳은 문 · 이온은 기록 ⑥ E4 nscf 4×4×4 · +U 는 문장에 쓸 때만 ⑦ 1 단계 명단 · 순위 · K = 초안 표 (기계는 아직 사용자).
 - ✅ **카드 초안 개정 2** (12-08 · 카드 키 `초안_개정_2 (2026-12-08 · 비준 전 · 계산 0 건)`) — §2 E1–E4 다시 씀 · §3 · §4 G0–G4 · 비용 상한 · §4a · 새 절 §11 도구 계획 (코드는 비준 뒤) · §12 1 단계 명단 27 + 내부 대조 둘 · 순위 규칙 (초안).
 - ✅ **비준 12-08** (사용자 *'다 권고대로 할게'* · 비준 네 건 설명 직후 · 739cede4 · 개정 2 그대로 · 계산 0 건) → ⏭ **코드 (§11)** → 0 단계. 비준 때 같이 본 것: §12 명단 · 뺀 것과 이유 · 순위 열쇠 E_eff = max(탈출 최소, −E2 + 먼 KRA) · K = 5 · E4 +U 의 U 값 · 출처 · UMA NEB 설정 (상 7 · CI · fmax 0.03) · 기계 → 그 다음에 코드.
+
+- ✅ **코드 §11 — 0 단계 도구 (12-08 · 에이전트가 쓰고 메인이 검토)** — 새 파일 셋 + 기존 도구 넓힘 둘 (새 파일 대신 · 코드 규율 사다리 ③):
+  · `tools/doping/li2s_orbits.py` — 배치 궤도 정규형 (Burnside 검산) · 홉 끝점 · `tools/doping/li2s_screen.py` — E1–E4 판독 · G0–G4 · 매니페스트 봉인 · 순위 · 열린 결정 `OPEN_DECISIONS` (D01–D16) · `tools/doping/li2s_doping_mutations.py` — 깨기 시험.
+  · `tools/cascade/dissolution_energy.py` — 껍질 LP `shell_lp` (꼭짓점 전수 · scipy linprog 와 대조) · `select_shell` · `shell-fetch` (창은 인자로만 · 기본값 없음) · ⚠ `select_candidates(window=None)` 은 이제 멈춘다 (부르는 곳 셋 다 창을 준다 · 확인함).
+  · `tools/sei/build_neb_inputs.py` — 중성 셀 `neutral_cell_inputs` (relax · scf · nscf 고정 점유 4×4×4 · NEB no-CI → CI) · `relaxed_rows` (수렴한 relax 만 승계) · 하전 갈래 `build()` 는 안 건드림 (지운 줄 0 · 추가만).
+  · 메인이 다시 돌림: selftest 37/37 · 96/96 · 34/34 · 126/126 · 깨기 147/147 빨강 (orbits 17 · screen 99 · dissolution 12 · neb 19 · 목록에서 뺀 7 줄은 SKIPPED 에 이유) · convention_check 0 위반.
+  · 안 시험한 길: UMA 불러오기 · 구조 쓰기 · 실제 MP 응답 (shell-fetch) · 실제 QE 출력 — 0 단계 첫 잡에서 본다. 곁: 하전 갈래의 전자 수 셈 (`build_neb_inputs.py` 의 `zval(...) or 0`) 은 옛 줄이라 이번에 안 고쳤다 (새 중성 갈래는 z_valence 를 못 읽으면 멈춘다).
+  · ⏭ 매니페스트 봉인 전에 **D01–D16 을 사용자가 고른다** — 안 고르면 도구가 판독을 거부한다 (`OpenDecision`).
