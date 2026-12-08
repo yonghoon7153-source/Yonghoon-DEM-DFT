@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<리포>/scripts/test_suyoung_2d_k02ul_frames.py", line 74, in <module>
+    import suyoung_2d_k02ul_frames as W  # noqa: E402  (시험 먼저 커밋에서는 이 줄에서 ModuleNotFoundError)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'suyoung_2d_k02ul_frames'
+rc=1
