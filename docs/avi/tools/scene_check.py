@@ -808,6 +808,19 @@ def _run_rc(good, mut):
         shutil.rmtree(d, ignore_errors=True)
 
 
+#: '안 사라짐' — 렌더러는 avi_render.INF = 1e9 로, 이 점검기는 inf 로 적는다.  이 값 넘는 시각끼리는 같은 '안 사라짐' 으로 본다.
+NEVER_T = 1e8
+
+
+def _same_t(a, b, tol=1e-9):
+    """두 개체 시각이 같은가 (렌더러 대조용) — '안 사라짐' (≥ NEVER_T · inf) 끼리는 같고, 그 밖은 차 ≤ tol."""
+    if a is None or b is None:
+        return a is None and b is None
+    if a >= NEVER_T or b >= NEVER_T:
+        return a >= NEVER_T and b >= NEVER_T
+    return abs(a - b) <= tol
+
+
 def _render_consistency(ep01):
     """렌더러 (avi_render.schedule) 와 이 점검기의 개체 시각 (나타남 · 사라짐) 이 같은가 — PIL 이 있는 기계에서만.
     → (None, 까닭) = 미측정 · (True / False, 글)."""
@@ -818,15 +831,17 @@ def _render_consistency(ep01):
     eps = [demo_ep()]
     if os.path.exists(os.path.join(ep01, "scenes.json")):
         eps.append(T.load(os.path.join(ep01, "scenes.json")))
-    bad = 0
+    bad = n = 0
     for ep in eps:
         tl = T.build(ep)
         mine = {el.id: (el.t_in, el.t_out) for el in schedule(ep, tl, [])}
         for el in R.schedule(ep, tl):
+            n += 1
             a = mine.get(el.id)
-            if a is None or abs(a[0] - el.t_in) > 1e-9 or not (a[1] == el.t_out or abs(a[1] - el.t_out) < 1e-9):
+            if a is None or not _same_t(a[0], el.t_in) or not _same_t(a[1], el.t_out):
                 bad += 1
-    return bad == 0, f"렌더러 (avi_render.schedule) ↔ 점검기 개체 시각 (나타남 · 사라짐) 같음 — 편 {len(eps)} · 다름 {bad}"
+        bad += len(set(mine) - {el.id for el in R.schedule(ep, tl)})          # 점검기에만 있는 개체도 다름
+    return bad == 0, f"렌더러 (avi_render.schedule) ↔ 점검기 개체 시각 (나타남 · 사라짐) 같음 — 편 {len(eps)} · 개체 {n} · 다름 {bad}"
 
 
 def main(argv=None):
