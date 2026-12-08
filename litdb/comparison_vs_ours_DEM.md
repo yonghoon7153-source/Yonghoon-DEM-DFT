@@ -3576,6 +3576,12 @@
 > · 원문 [인쇄 SI Table S8 · S11 · 본문 p.6]: 76 / 84 / 92 wt% (AM-4 + SE-1) 의 2D τ w/ void 2.6 / 4.2 / 19.0 · w/o void 2.1 / 2.4 / 4.2 · 측정 밀도 3.38 → 3.49 g cm⁻³ (92 wt% AM-4 → 삼봉) · 2D DEM 충전 밀도 (삼봉 · SE 밀도 1.8) 90.04 % · SE 12.21 → 22.97 vol% 에서 88.83 → 90.30 % (단조 증가) · 3 C 과전압의 67.9 % = 양극 이온 수송 (Fig. 3j).
 > · 우리 쪽: 2D DEM 화면은 작은 AM 분율 10–90 % 에서 충전 밀도가 단조 감소 (내부 극대 없음 [판독 Fig. 4e]) — 우리 Furnas dip (DEM · AM 75–85 wt% · 3D) 과는 추세만 견준다 · 그 DEM 은 void 를 < 3 % 로 채워 목 기공을 지우므로 DEM τ 순위 (단일 4 µm ≈6.5 < 삼봉 ≈9.3 [판독]) 가 실험 (19.0 > 8.5) 과 거꾸로다 → 검증 표적은 실험 표 (Table S8 · Fig. S4) 에서 가져오고, 기공을 출력으로 남기는 우리 DEM 이 그 빈칸 (기공 ↔ AM 함량 ↔ τ) 을 채운다.
 > · ⛔ 2D 원판 DEM · 'packing density' 정의 · 접촉 수 · 배위수 없음 (카드 §14) · 절대 충전 밀도 비교 금지.
+> · 2026-12-08 덧붙임 (저자 코드 commit daf6e61a 를 직접 읽음 · 카드 '코드 저장소 리뷰' 절): **'packing density' 정의 닫힘** = 침강 침대 (AM + DEM SE 원판) 의 (CAM ∪ SE) 면적 분율 · 바닥 0–90 µm 띠 (Y_CUT = 0.45 × 200 µm) — 'CAM skeleton' 이 아니다 (카드 §14 ⑭ 해소 · 위 ⛔ 줄의 '정의' 항목은 이것으로 대체).
+> · τ 구조의 SE 양은 조성이 아니라 규칙이 정한다 (`fill_of_void = 0.92` → SE = 0.92 × 비-CAM 면적). 예제 (단일 4 µm · f 0.4/0.4/0.2) 는 DEM SE 17.08 % → τ 구조 SE 31.24 % · void 2.72 % (실측 92 wt% AM-4 = SE 16.3 · void 9.4 % · Table S8). micro-gap (ε* = 스캔 상한 1.4 µm) 이 CAM 성분을 976 → 1146 (= CAM 원판 수) 으로 만들어 **AM–AM 접촉을 모두 끊는다** → DEM τ 는 목 기공 · 접촉 막힘을 구조적으로 못 본다 (위 '순위 반대' 의 코드 근거) · CAM 충전 ↑ ⇒ SE ↓ ⇒ τ ↑ 라 두 화면 기준이 서로 당긴다 [추론].
+> · τ 정의 (§J): Porespy `tortuosity_fd` 의 τ = φ_eff × F (= φ_eff / D_eff · D_bulk 1) = 우리 **tau2** · φ_eff = 관통 영역 분율 (우리 φ_SE = 비관통 포함 전체). NetworkX 'local tortuosity' = 임의 한 쌍 경로 ÷ 직선 거리 → `tau_geo_SE_dij` 아님. 예제 DEM τ_x 7.38 · τ_y 5.66 · 평균 6.52 [카드 산술] ≈ Fig. 4g AM-4 ≈6.5 [판독] → 그림 τ 가 x · y 평균일 가능성 [추론 · 원문 확인 필요].
+> · 한계 (코드): 시드 40 고정 · 메타에 null (`_get('SEED')` 대소문자) · 배치 실행기에 조합 하나뿐 (Fig. 4 격자 · S33 10 회 없음) · COMSOL · 3D 모형 · 학습 자료 · YOLO 가중치 (Drive 링크) · SAM 3 (승인제) 저장소 밖 · 단면 'minute dilation' 은 `iterations=0` (팽창 없음).
+> · 카드 정정 (12-08 크롭 재판독 · §5.6 본문은 그대로): Fig. 3d 92 wt% 3 C 실제 ≈36 · 이상 5 C ≈86 / 3 C ≈141 mAh g⁻¹ (12-06 쪽그림 값 ≈20 · ≈115–135 · ≈155–175 를 대신) · Fig. 3j 실제 5.1 % = 음극 전하 이동 (확산 아님 · 실제 쪽 확산 조각 없음) → 전하 이동 절대값이 실제 ↔ 이상에서 같다 (양극 0.041 ↔ 0.039 · 음극 0.032 ↔ 0.031 V [카드 산술]).
+> · 우리 쪽: §7c '우리' 열은 비워 둔다 (`our_dem_baseline.md` 자리표시) — 각 행을 채울 우리 3D DEM 출력 (압밀 기공률 · 띠 AM ∪ SE 고체 분율 · Furnas dip · `tau2_ion_<mode>` · 관통 SE 분율 · `f_ion_<mode>` · 배위수) 은 카드 '코드 저장소 리뷰' 절 표. 같은 정의 대조 경로 = Porespy `tortuosity_fd` 를 우리 침대 (복셀 · 단면) 에 걸기.
 
 ## E. 우리 계산이 문헌을 "검증/교차검증"하는 지점 (강점으로 쓸 것)
 - ★★ **Giannis 2021 의 β 가 정말 자유변수인지 — 우리가 저자보다 잘 판정할 수 있다** (2026-08-25 신설,
@@ -6255,6 +6261,24 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 | 【MLIP 정확도】 | `mehdizadeh2025_umlip_cleavage_energy_benchmark` · `focassio2024_umlip_surfaces_assessment` | UMA 로 입계 W 를 훑어도 되나의 근거 | uma-m-1p1 · 단일점 · 금속 · 단원소 표면만 — LPSCl 은 분포 밖 |
 | 【DFT 2γ · 전자】 · 【phase-field】 | `tian2019_se_electronic_mechanical_descriptors_dendrite` · `pei2026_crack_dendrite_coevolution_phase_field` | 결함면 전자 · 균열–Li 결합 개념 · 열 기울기 효과 | 'fracture energy' = 2γ · 재료 상수 본문 없음 |
 
+### I-39. `hong2026_anode_free_ssb_interfacial_engineering_review` — ★★ (리뷰 · 자체 데이터 0 · W 아님 · G_c 아님) **무음극 SSB 계면 공학 지도 — 부피 1 mAh cm⁻² ≈ 4.85 µm · 압력은 '창' (낮으면 공극 · 높으면 SE 균열 · 하드웨어 질량) · Table 2 압력 1–30 MPa · RT–80 °C**
+
+> **무엇을 주나.** *Chem. Eng. J.*, 545, 179721 (2026) · SE 네 부류 비교 (`Table 1` · `Fig. 4`) → 실패 기전 (`Fig. 5` · 박리 공극 · 적층압 창) → 탄소 층 · Ag–C · 전환 · 이중층 · SE 쪽 Ag exsolution (`Fig. 6` · `7`) → 분석법 (`Fig. 8`–`10`) · `Table 2` AFSSB 16 편 셀 조건.
+>
+> **우리 축에 닿는 곳.**
+> ① **부피 변화 입력** — 조밀 Li 1 mAh cm⁻² ≈ 4.85 µm (산술 4.851 · Li 0.534 g cm⁻³) · 3–5 mAh cm⁻² → 15–25 µm / 반주기 · 다공 석출이면 더 두껍다 · cryo-FIB 실측 1 mAh cm⁻² = 4.4 µm (ref 61 · Mg/W 층 · 조밀 대비 산술 90.7 %).
+> ② **압력 창** — ref 22 (1 차 미확인) 2 → 10 MPa 에 최대 석출 1.24 → 4.56 mAh cm⁻² · 리뷰 결론 '높은 압력으로 덮지 말고 현실 · 고른 압력 창' · `Table 2` 의 ≤ 2 MPa 행 = 50 (1 MPa · 80 °C) · 52 · 62 (2 MPa) · 17 (2–4 MPa · 60 °C).
+> ③ **pressiometry** — `Fig. 10b` (ref 77 · 자기 인용) 1 mAh cm⁻² 까지 압력 변화 figure-read ≈ 0.013–0.069 MPa (AgC150 · 030 · 010) — 장치 · 셀 · 용량 의존이라 다른 논문 ΔP 와 크기 비교 금지 (ahn2026 원고 digest 의 operando ΔP 와 자릿수가 다르다 · 값은 그 카드에서).
+> ④ **W_ad 카드 쌍 근거** — Li₂S · Li₃P · LiCl \| Li (`Fig. 8d` XPS · `Fig. 9e` ToF-SIMS 상별 불균일 SEI) · Ag(111) \| Li · Li₃Ag \| Li (`Fig. 6d` · `Fig. 8c` · LLZO 계 XRD).
+>
+> **인용 금지 / 한정어**
+> · `Table 2` 칸을 DEM 입력으로 쓰지 않는다 (칸 오류 의심 다섯 · 별표 추정 · SE 종류 열 없음).
+> · `Fig. 6f` 응력 지도 (+100 ~ −300 MPa) 는 원 논문 (ref 50 = I-36) 모델 출력 — 입력 금지 (I-36 규율과 같음).
+> · 점착 · 핵생성 세기 수치 0 — W 순서 근거로 쓰지 않는다 · LLZO 결과 (`Fig. 8b,c` · `9d`) 를 LPSCl 로 옮기지 않는다.
+> 상세: digest §3 · §4.4 · §7 · §10 · §15.
+
+> 2026-12-08 추가 — `hong2026_anode_free_ssb_interfacial_engineering_review` [Hong26AFRev] — 무음극 SSB 리뷰 (자체 데이터 0) · 부피 환산 · 압력 창 · Table 2 조건 지도 · pressiometry 예 · 상세 위.
+
 ## J. tortuosity 정의 묶음 — **같은 양 · 다른 이름** (2026-10-03 신설 7 편 · 같은 날 10 편 + 10 편 추가 = 27 편)
 
 > 문헌마다 같은 양을 τ 로도 τ² 로도 부른다. 이 절은 **양**으로 묶고 이름은 원문 그대로 병기한다.
@@ -6337,6 +6361,7 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 > 2026-12-06 추가 — `vajja2027_image_based_tortuosity_bayesian_regression` [Vajja27] (J. V. R. Vajja · B. C. Chang · M. Sudarshan · A. L. Garner · V. Tomar, J. Energy Storage 187 (2027) 126092 · 영상 대리 모형 (Bayesian 선형 회귀) + TauFactor · 12-06 Claude API 묶음) — 원문 τ = Eq. (3) τ = εF_cv/F_p (D_eff/D = ε/τ) = 우리 **tau2** (수송 tortuosity · √ 아님) · 말 정의는 경로 비 (p.1 · p.2) 인데 계산은 factor — 둘에 같은 기호 τ · NMC532 **기공 상** (액체 전해액 · SE 상 아님) · 잠근 holdout 32 개 RMSE 0.1677 (Bayesian) ↔ 다공도만 쓰는 보정 Bruggeman 0.1648 · 실측 2 개 0.6026 ↔ 합성 30 개 0.0761 (Table 4 · 5) → **다공도 1 매개 기준선이 영상 ML 과 동률** = 우리 LHS ML 보고에 다공도-only 기준선을 같이 둘 근거 · ⚠ Eq. (8) τ = ε^−α 인데 Fig. 8 곡선 · RMSE 는 ε^−α/2 꼴 (카드 §14 · [판독]).
 > 2026-12-06 추가 — `dahari2026_calendering_microstructure_rate_data_fused_imaging` [Dahari26] (A. Dahari · N. E. Courtier · … · A. A. Franco · S. J. Cooper, ChemRxiv 10.26434/chemrxiv.15013086/v1 (2026-11-30 · 동료 심사 전) · PFIB-SEM + micro-XCT 데이터 융합 + TauFactor 2 + DFN (PyBaMM · PyBOP) · 12-06 Claude API 묶음) — 전해질 τ = TauFactor 2 유속 풀이의 tortuosity factor = 우리 **tau2** (CBD 아래-해상 기공을 10 % 전도상으로 포함) · NMC111 Cal0 → Cal30 (두께 90.9 → 61.2 µm) 에서 1.67 → 2.73 (Table 2 [인쇄]) · Bruggeman 보다 24–52 % 크고 압축할수록 차가 커진다 [카드 산술] · DFN 분리막 'τ_sep ≈ 4.1' (Table 1) 은 Bruggeman 지수 1.5 의 MacMullin 꼴 — 같은 기호를 섞지 않는다 · ⚠ 미세구조 값 묶음이 Table 2 ↔ Table 1 · Fig. 6 · 8 에서 어긋난다 (Cal0 σ_eff 6.60 ↔ 4.6008 S m⁻¹ · τ 1.67 ↔ 1.7011 · 카드 §14) · 우리 압축 침대 검증 표적 = 두께 · 3 상 분율 (Table 2) · AM 면적당 등가 두께 보존 34.3–35.0 µm [카드 산술] · 압력 미보고 → 변위 제어로 맞춘다.
+> 2026-12-08 추가 — `nam2026_particle_packing_theory_assb_composite_electrode` [Nam26Pack] — 원문 τ (Eq. 10 · Table S8 · Fig. 3b · 4d–g) = Porespy `tortuosity_fd` 의 φ_eff·D_bulk/D_eff (저자 코드 commit daf6e61a 로 확인 · D_bulk = 1 · φ_eff = 입출구를 잇는 관통 영역 분율) = 우리 **tau2** (√ 아님) · 2D 래스터 · x · y 따로 (표 값이 어느 축인지 [미확인]) · 'w/o void' τ = 비-CAM 전부 전도 · NetworkX 'local tortuosity' = 골격 최단 경로 ÷ 임의 한 쌍 직선 거리 → τ_geo (`tau_geo_SE_dij` · 경로 ÷ 두께) 아님.
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

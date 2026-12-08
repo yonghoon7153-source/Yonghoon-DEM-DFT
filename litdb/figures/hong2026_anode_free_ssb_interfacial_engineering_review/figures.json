@@ -1,0 +1,298 @@
+{
+ "slug": "hong2026_anode_free_ssb_interfacial_engineering_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-08",
+ "sources": [
+  "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Schematic illustration of Li plating and stripping in an anode-free battery. 2",
+   "rotated_deg": 0,
+   "bbox": [
+    121.2,
+    682.4,
+    473.1,
+    730.8
+   ],
+   "w": 1468,
+   "h": 202,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.525,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭 · 원해상도)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "Fig. 2. Schematics of cell configurations and estimated energy densities for different battery systems, including lithium-ion battery (LIB), solid-state battery (SSB), lithium metal battery (LMB), lithium metal solid-state battery (LMSSB), anode-free lithium metal battery (AFALMB), and anode-free solid-state battery (AFSSB). Reproduced with permission [14]. Copyright 2021, Wiley-VCH. can accelerate contact loss and void formation, amplifying current in­ homogeneity and degradation. species, which triggers continuous decomposition of the electrolyte upon direct contact with Li metal. In contrast, antiperovskite-type ox­ ides have shown improved compatibility with Li metal, capable of forming stable interfaces [30]. Their relatively low melting points (<300 ◦C) further promote close interfacial contact, making them attractive candidates for integration with Li metal anodes. Such inter­ fac",
+   "rotated_deg": 0,
+   "bbox": [
+    64.2,
+    50.3,
+    530.5,
+    306.0
+   ],
+   "w": 1944,
+   "h": 1066,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.638,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭 · 원해상도)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 4,
+   "file": "fig_3.png",
+   "caption": "Fig. 3. Comparison of governing design strategies for addressing key challenges in anode-free battery systems employing liquid and solid electrolytes. Reproduced with permission [23]. Copyright 2025, Wiley-VCH. Reproduced from ref. [24] under a Creative Commons Attribution 4.0 International License (CC BY 4.0). Reproduced with permission [25]. Copyright 2024, American Chemical Society. Reproduced with permission [26]. Copyright 2016, American Chemical Society. Reproduced with permission [27]. Copyright 2016, American Chemical Society.",
+   "rotated_deg": 0,
+   "bbox": [
+    63.6,
+    49.9,
+    531.4,
+    685.0
+   ],
+   "w": 1950,
+   "h": 2648,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.63,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 안정창 패널 2 배 확대 · 막대 끝 픽셀 측정 (축 0–7 V 프레임)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. Comparison of key properties for (a) oxide-, (b) sulfide-, (c) halide-, and (d) polymer-based solid electrolytes.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.7,
+    50.0,
+    502.4,
+    381.0
+   ],
+   "w": 1708,
+   "h": 1380,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.821,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 레이더 꼭짓점 반지름 픽셀 측정 (외곽 고리 기준)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. (a) Comparison of homogeneous stripping at low current densities and heterogeneous stripping at high current densities. Interfacial voids generated during stripping impede Li+ transport and increase the local current density, triggering dendritic Li growth upon subsequent plating. (b) Influence of stack pressure on interfacial contact during Li plating. Moderate stack pressure facilitates Li creep to eliminate interfacial voids and ensure intimate contact at the electrode/electrolyte interface. Reproduced with permission from ref. [41]. Copyright 2025, Springer Nature. (c) Schematic evolution of the current collector|solid electrolyte interface during cycling. Reproduced with permission [44]. Copyright 2023, American Chemical Society. intimate contact to severe contact loss and dendrite propagation, induced by void formation during stripping and current focusing during subsequent",
+   "rotated_deg": 0,
+   "bbox": [
+    56.7,
+    50.3,
+    538.2,
+    324.0
+   ],
+   "w": 2007,
+   "h": 1142,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.592,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭 · 원해상도)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 8,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Carbon-mediated Li transport and carbon–metal interlayer strategies for regulating Li deposition in AFSSBs. (a) MIEC-enabled Li+ transport in carbon via interfacial diffusion pathways. Reproduced with permission from ref. [45]. Copyright 2020, Springer Nature. (b) Sequential carbon lithiation, followed by Li nucleation and growth, highlighting carbon as a transient Li reservoir. Reproduced from ref. [46] with permission from the Royal Society of Chemistry. (c) Ag–C composite interlayers that guide Li deposition in anode-free cells. Reproduced with permission from ref. [17]. Copyright 2020, Springer Nature. (d) Mechanism of Li+ transport through carbon, Li–Ag alloy formation, and subsequent Li deposition. Reproduced from ref. [48] under a Creative Commons Attribution License (CC BY). (e) Effect of carbon pore structure on Li distribution within the interlayer. Reproduced from ref. [49] with permission from the Royal Society of Chemistry. (f) Influence of Ag nanoparticle size on Li distribution within the interlayer. Reproduced from ref. [50] under a Creative Commons Attribution License (CC BY). (g) Diverse carbon-metal interlayers with distinct Li deposition behavior. Reproduced from ref. [52] under a Creative Commons Attribution License (CC BY). (h) Sn–carbon bilayer design enabling spatial control of Li deposition and dendrite suppression. Reproduced from ref. [53] under a Creative Commons Attribution 4.0 International License (CC BY 4.0). (i) Carbon-based interlayers with ion-conductive Li3N, forming mixed-conducting networks for stabilized Li deposition. Reproduced with permission from ref. [54]. Copyright 2024, American Chemical Society.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.2,
+    49.9,
+    548.5,
+    686.4
+   ],
+   "w": 2094,
+   "h": 2653,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.582,
+   "manual_crop": "추출기 영역 없음 (p9) · 손 크롭 12-08 — 그림 본체는 앞쪽 p8 전면의 래스터 한 장 (2043 × 2602 px · ICC RGB · 배치 bbox 52.2, 55.9, 542.5, 680.4 pt ≈ 원본 300 dpi) · p8 글자는 머리말 · 쪽 번호 · 오른쪽 아래 '(caption on next page)' 뿐 · 캡션은 p9 맨 위 (그 아래 왼쪽 화살표 달린 가로줄 = 벡터 조각 174 개) → 도구가 캡션 쪽 (p9) 에서만 영역을 찾아 빈손 · clip = 래스터 bbox + 6 pt · 300 dpi · PIL 재압축 (도구 _shrink 와 같은 규칙) · 캡션 글은 이 칸에 (p9 글 층에서)",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (manual crop, 2094 × 2653) + 패널 b · e 확대 크롭으로 다시 봄"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 10,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Conversion-driven nanoparticle design and sputtered interfacial layer strategies for regulating Li deposition in AFSSBs. (a) Electrochemical activation and interfacial evolution of conversion-type systems. Reproduced with permission from ref. [55]. Copyright 2023, Wiley-VCH GmbH. (b) Conversion of metal compounds forming lithiophilic metal domains and LiF interphase at the interface. Reproduced with permission from ref. [56]. Copyright 2022, Wiley-VCH GmbH. (c) Dual-seed nanoparticle design enabling sequential lithiation and spatially distributed Li growth. Reproduced from ref. [57] under a Creative Commons Attribution License (CC BY). (d) MgF2 dispersed on carbon enabling conversion-driven Mg–Li alloy and LiF formation. Reproduced with permission from ref. [58]. Copyright 2024, Wiley- VCH GmbH. (e) Li concentration gradient-driven Li accommodation within Mg particles. Reproduced",
+   "rotated_deg": 0,
+   "bbox": [
+    48.5,
+    49.5,
+    545.9,
+    612.9
+   ],
+   "w": 2074,
+   "h": 2348,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.614,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 패널 a · i 확대"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 13,
+   "file": "fig_8.png",
+   "caption": "Fig. 8. (a) Operando optical microscopy images of Li deposition on carbon-only, Ag–C, and Zn–C at selected Li deposition times. Reproduced from ref. [52] under a Creative Commons Attribution License (CC BY). (b) Operando SEM images of Cu/Au/Ag/Zn interlayer|LLZO|Li cells at the pristine state, after the end of Li plating (EoLP), and after the end of Li stripping (EoLS). (c) Operando XRD patterns of an Ag|LLZO|Li cell during Li plating/stripping. Inset shows the corresponding charge/ discharge profile. Reproduced from ref. [70] under a Creative Commons Attribution 4.0 International License (CC BY 4.0). (d) Operando XPS peak fitting of LPSCl and LGPS surfaces acquired using an electron-gun virtual electrode. Reproduced from ref. [71] under a Creative Commons license. (e) In situ EIS during Li plating/ stripping in LPSCl-based AFSSBs comparing bare Cu with Ag or Au interlayers. Reproduced w",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    49.8,
+    565.8,
+    630.0
+   ],
+   "w": 2227,
+   "h": 2418,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.569,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 패널 d (LPSCl XPS) · e (EIS) 확대"
+  },
+  {
+   "key": "f9",
+   "kind": "figure",
+   "label": "9",
+   "page": 14,
+   "file": "fig_9.png",
+   "caption": "Fig. 9. (a) Cryo-TEM images of Li deposits on Cu, Ni, and Au current collectors. Reproduced from ref. [73] under a Creative Commons Attribution License (CC BY). (b) Cryo-FIB cross-sectional SEM images and EDXS maps of Li|SE|Mg/W-Cu cells, after electrodeposition to 1 mAh cm−2 and electrodissolution to 0.2 V. Reproduced with permission from ref. [61]. Copyright 2025, Wiley-VCH GmbH. (c) Synchrotron X-ray μCT of bare Cu and Ag-coated electrodes after Li electrodeposition, including representative reconstructed slices from anode-free half-cells with bare Cu and Ag-coated electrodes after deposition and corresponding 3D renderings of a subvolume at the Li/LPSCl interface. Reproduced with permission from ref. [72]. Copyright 2023, Elsevier. (d) Cross-sectional EBSD images with inverse pole figure (IPF) maps for lithium electrodeposited on the bare Cu current collector (top), with a gold inter",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    49.4,
+    509.7,
+    588.0
+   ],
+   "w": 1770,
+   "h": 2245,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.461,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 패널 d (EBSD 축척) · e (계면상 두께) 확대"
+  },
+  {
+   "key": "f10",
+   "kind": "figure",
+   "label": "10",
+   "page": 15,
+   "file": "fig_10.png",
+   "caption": "Fig. 10. Characterization tools for probing structural, mechanical, and chemical failure mechanisms in AFSSBs. (a) Three-dimensional X-ray microscopy (XRM) visualization of void formation and interfacial contact loss within electrodes. Reproduced with permission from ref. [76]. Copyright 2023, Wiley-VCH GmbH. (b) Pressiometry for probing Li deposition morphology through pressure evolution during cycling. Reproduced with permission from ref. [77]. Copyright 2026, American Chemical Society. (c) Operando XPS for tracking interfacial decomposition and reaction product evolution. Reproduced with permission from ref. [58]. Copyright 2024, Wiley-VCH GmbH. (d) Three-dimensional ToF-SIMS chemical mapping of interfacial decomposition products. Reproduced with permission from ref. [58]. Copyright 2024, Wiley-VCH GmbH. 15",
+   "rotated_deg": 0,
+   "bbox": [
+    31.6,
+    312.6,
+    565.8,
+    683.0
+   ],
+   "w": 2227,
+   "h": 1544,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.655,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (도구 크롭) + 패널 b 2 배 확대"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 5,
+   "file": "tab_1.png",
+   "caption": "Table 1 Representative property ranges and characteristics of major solid electrolyte families, providing the basis for the radar-plot comparison in Fig. 4. Type Ionic conductivity Oxidative stability Reductive stability Mechanical strength Moisture stability (S•cm−1) (V vs. Li/Li+) (V vs. Li/Li+) Oxide 10−5–10−3 Up to 4.5 V Moderate (Unstable near 0 V) High Good Sulfide 10−4–10−2 2.0–2.5 V Moderate Moderate Limited Halide 10−4–10−3 Up to 4.5 V Poor (Unstable near 0 V) Moderate Moderate Polymer 10−8–10−4 3.6–4.0 V Good (Compatible near 0 V) Limited Good",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    407.3,
+    556.7,
+    524.4
+   ],
+   "w": 2185,
+   "h": 490,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 12,
+   "file": "tab_2.png",
+   "caption": "Table 2 Comparison of reported cell-design parameters, cycling conditions, and electrochemical performance of representative AFSSBs. Ref. Areal Capacity (mAh•cm−2) Cathode Loading (mg•cm−2) Stack Pressure Current Density (mA•cm−2) Full-cell Full-cell Coulombic Half-cell initial",
+   "rotated_deg": 0,
+   "bbox": [
+    32.6,
+    47.5,
+    558.5,
+    386.2
+   ],
+   "w": 2193,
+   "h": 1412,
+   "dpi": 300,
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "blank": 0.945,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read — 칸 배치 대조용 (값은 PDF 글 층 · ref 46 수명 칸이 빈칸임을 이미지로 확인)"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f6",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p9 영역 없음"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p7",
+    "p9"
+   ],
+   "resolved": "manual_crop fig_6.png (2026-12-08, litdb-curator) - 그림 본체 p8 · 캡션 p9 (caption on next page) - see figures[f6].manual_crop"
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}
