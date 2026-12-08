@@ -1,0 +1,24 @@
+{
+ "base": "bms-balancing/",
+ "files": {
+  "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+   "bytes": 11793,
+   "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+  },
+  "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+   "bytes": 46813,
+   "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+  },
+  "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+   "bytes": 42583,
+   "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+  },
+  "scripts/reil_c4a_launch.py": {
+   "bytes": 74614,
+   "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+  }
+ },
+ "schema": "reil-c4a-frame-sources-v1",
+ "scope": "launcher_a · 외곽 · 판정기 · 끝 기록 작성기 v3 · wrapper (요청서 v4 §4-1)",
+ "trust": "이 파일 자체는 신뢰의 근거가 아니다 — 목록 바이트의 sha256 을 결과 검토를 거쳐 실행 요청서의 c4a-binding 블록에 적고, run-a · launcher_a 는 그 값을 명시 인자로만 받는다 (요청서 v4 §4-1 · §4-2)"
+}

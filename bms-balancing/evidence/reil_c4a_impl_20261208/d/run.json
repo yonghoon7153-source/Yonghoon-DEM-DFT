@@ -1,0 +1,47 @@
+{
+ "argv": [
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "-I",
+  "-B",
+  "scripts/reil_c4a_run.py",
+  "seal-sources-a",
+  "--out",
+  "evidence/reil_c4a_impl_20261208/d/sources"
+ ],
+ "basis": "요청서 v4 §7 d",
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "elapsed_s": 0.174,
+ "end_utc": "2026-12-08T09:29:18.729+00:00",
+ "env": {
+  "HOME": "/root",
+  "LANG": "C.UTF-8",
+  "MPLCONFIGDIR": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_mplconfig_20261208",
+  "PATH": "/usr/bin:/bin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPATH": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/pytest_t",
+  "TMPDIR": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_tmp_20261208"
+ },
+ "git_head": "e3ead19b276bb5a4ba70c3c8f7124dc0b1a2dd23",
+ "impl_final_sha256": "0c315fe807129cceae2a2fa8245fef14edd8c87242ec34e2580a1902709f1e3b",
+ "kind": "C4A_STAGE_RUN",
+ "limit_s": 120,
+ "produced": [
+  {
+   "bytes": 1351,
+   "path": "SOURCES_A.json",
+   "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+  },
+  {
+   "bytes": 1070,
+   "path": "SOURCES_A_FRAME.json",
+   "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+  }
+ ],
+ "rc": 0,
+ "stage": "d_seal_sources_a",
+ "start_utc": "2026-12-08T09:29:18.555+00:00",
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_sha256": "16a247aac0c2bf53c2b2319a1ff4a07231630357a49fcb834755d2cc26d354f0",
+ "timed_out": false,
+ "tool_sha256": "71b404c28131bcea17a6dd705a55261d0e35ba12bd6a9383a158c54a26aa8788"
+}

@@ -1,0 +1,36 @@
+{
+ "base": "bms-balancing/",
+ "files": {
+  "scripts/reil_c4_e3a.py": {
+   "bytes": 32311,
+   "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+  },
+  "scripts/reil_c4_h.py": {
+   "bytes": 72864,
+   "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+  },
+  "scripts/reil_c4_hb.py": {
+   "bytes": 85307,
+   "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+  },
+  "scripts/reil_c4_monitor.py": {
+   "bytes": 21546,
+   "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+  },
+  "scripts/reil_c4a_run.py": {
+   "bytes": 137867,
+   "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+  },
+  "scripts/reil_c5_pilot.py": {
+   "bytes": 47164,
+   "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+  },
+  "scripts/reil_p0.py": {
+   "bytes": 23941,
+   "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+  }
+ },
+ "schema": "reil-c4a-sources-v1",
+ "scope": "run-a 가 import 하는 소스 (요청서 v4 §4-1)",
+ "trust": "이 파일 자체는 신뢰의 근거가 아니다 — 목록 바이트의 sha256 을 결과 검토를 거쳐 실행 요청서의 c4a-binding 블록에 적고, run-a · launcher_a 는 그 값을 명시 인자로만 받는다 (요청서 v4 §4-1 · §4-2)"
+}

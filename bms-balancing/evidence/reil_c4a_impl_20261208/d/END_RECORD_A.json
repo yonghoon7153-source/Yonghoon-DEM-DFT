@@ -1,0 +1,179 @@
+{
+ "basis": "요청서 v4 §7 d",
+ "counter_outputs": {
+  "b1": {
+   "ALLOW_A.json": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+   "B1_RECORD_A.json": "046c70855d6d905dd5a6c5d094e048a21cc95113b9d268661c0082389ccee6b3",
+   "CALLS_COLLECT_A.json": "08b5028d44d4117d8cbc3d1853d56fdd143838e2933c8963f7baca9eb9a03dc8",
+   "NODEIDS_A.txt": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378"
+  },
+  "b2": {
+   "CALLS_RED_A.json": "f9c154e249dc4f740272332b6b45ca2ba92d378ef673eb0781de6ab2741076b9"
+  },
+  "c": {
+   "CALLS_GREEN_A.json": "c7cff8fb08ea1d5f17ad24093e072dab7524a8f82fc0c357f9c966dbe0542bb0"
+  }
+ },
+ "gates": {
+  "post_d": {
+   "boot_utc": "2026-12-08T07:07:45.000+00:00",
+   "ok": true,
+   "path": "gates/post_d.json",
+   "sha256": "9060feb0ab0d3e6b973fe98e9d637141f19f5ee61a21331183ed8269f74940bc",
+   "started_utc": "2026-12-08T09:29:28.336+00:00"
+  },
+  "pre_b1": {
+   "boot_utc": "2026-12-08T07:07:45.000+00:00",
+   "ok": true,
+   "path": "gates/pre_b1.json",
+   "sha256": "da251ba7dd3904daadaf9fb47d505e31a62f64cab992dacdfb4657b4b08f80b1",
+   "started_utc": "2026-12-08T07:09:53.975+00:00"
+  },
+  "pre_b2": {
+   "boot_utc": "2026-12-08T07:07:45.000+00:00",
+   "ok": true,
+   "path": "gates/pre_b2.json",
+   "sha256": "1bbb540a956cac94112c1ba1d1e179e8b59ba664fd1982aa7f6b01efbf734263",
+   "started_utc": "2026-12-08T07:12:43.447+00:00"
+  },
+  "pre_c": {
+   "boot_utc": "2026-12-08T07:07:45.000+00:00",
+   "ok": true,
+   "path": "gates/pre_c.json",
+   "sha256": "5bc72ea56728ae46fe37dc35328773672eb64e164979367df38eadbfb41324c4",
+   "started_utc": "2026-12-08T09:23:12.228+00:00"
+  }
+ },
+ "impl_final": {
+  "commit": "1896b424de586135c2771c23a5721f9c5c3857dc",
+  "path": "c/IMPL_FINAL.json",
+  "sha256": "0c315fe807129cceae2a2fa8245fef14edd8c87242ec34e2580a1902709f1e3b"
+ },
+ "judges": {
+  "b2": {
+   "note": "1 차 (judge_try1_fnmatch_bug.json) 는 판정 도구 결함 — 원장 §156",
+   "ok": true,
+   "path": "b2/judge_try2.json",
+   "sha256": "0f95d45f930766d6d5ea80097a476691dbed314fa302a9bb930b86ab474ce145"
+  },
+  "c": {
+   "ok": true,
+   "path": "c/judge.json",
+   "sha256": "a353454f71080909c130f0b16c1171200992877e19372d50dd058f0f714a1f30"
+  },
+  "mutation": {
+   "b2": "90d05875b50c6eaa29ff634ffd6812b11b1355ee06d31e0e20065eda2d927a7b",
+   "c": "3e65389d344faf0974b8b45d7a7483ae55dd48b60d268258674b0fcb3ccf819e"
+  }
+ },
+ "kind": "C4A_END_RECORD",
+ "runs": {
+  "b1": {
+   "elapsed_s": 4.356,
+   "path": "b1/run.json",
+   "rc": 0,
+   "sha256": "b58d601da01169151148f5d7cb234bd394aabe12386f69ff6a9f84045156d8f5",
+   "stage": "COLLECT",
+   "start_utc": "2026-12-08T07:10:43.962+00:00",
+   "timed_out": false
+  },
+  "b2": {
+   "elapsed_s": 61.505,
+   "path": "b2/run.json",
+   "rc": 1,
+   "sha256": "045c486f5f9b3c6d0f1d9e85e05b6f6bbaeb5269032bfe8651f4b72c08b281fc",
+   "stage": "RED",
+   "start_utc": "2026-12-08T07:12:53.988+00:00",
+   "timed_out": false
+  },
+  "c": {
+   "elapsed_s": 120.638,
+   "path": "c/run.json",
+   "rc": 0,
+   "sha256": "d5082cdc0493e28a405d1972a735af974ef1ca04e9df1ef35b6ce6012349e2cd",
+   "stage": "GREEN",
+   "start_utc": "2026-12-08T09:23:48.897+00:00",
+   "timed_out": false
+  }
+ },
+ "seal_run": {
+  "path": "d/run.json",
+  "rc": 0,
+  "sha256": "2b311258fe7b00c18658422107d8a0fc8fa88a4fed5c5a3c9ce7d8f140b20b62"
+ },
+ "sealed_lists": {
+  "SOURCES_A.json": {
+   "bytes": 1351,
+   "files": {
+    "scripts/reil_c4_e3a.py": {
+     "bytes": 32311,
+     "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+    },
+    "scripts/reil_c4_h.py": {
+     "bytes": 72864,
+     "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+    },
+    "scripts/reil_c4_hb.py": {
+     "bytes": 85307,
+     "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+    },
+    "scripts/reil_c4_monitor.py": {
+     "bytes": 21546,
+     "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+    },
+    "scripts/reil_c4a_run.py": {
+     "bytes": 137867,
+     "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+    },
+    "scripts/reil_c5_pilot.py": {
+     "bytes": 47164,
+     "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+    },
+    "scripts/reil_p0.py": {
+     "bytes": 23941,
+     "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+    }
+   },
+   "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+  },
+  "SOURCES_A_FRAME.json": {
+   "bytes": 1070,
+   "files": {
+    "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+     "bytes": 11793,
+     "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+    },
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+     "bytes": 46813,
+     "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+    },
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+     "bytes": 42583,
+     "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+    },
+    "scripts/reil_c4a_launch.py": {
+     "bytes": 74614,
+     "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+    }
+   },
+   "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+  }
+ },
+ "sha_chain": {
+  "allow_a_file": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "b1_input_collect": "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41",
+  "b1_input_table": "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76",
+  "b1_result_table": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "b2_arg": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "bootstrap_⑤_table": "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76",
+  "bootstrap_⑦_collect": "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41",
+  "c_arg": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "calls_green_head": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178",
+  "calls_red_head": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178"
+ },
+ "tool_sha256": "8af6f7e864b0b6cca57ac896ffce2814c67f3ad74e85216d30218a3177662d92",
+ "validity": {
+  "reasons": [],
+  "valid": true
+ }
+}
