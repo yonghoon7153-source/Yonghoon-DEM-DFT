@@ -3641,6 +3641,41 @@ class _CandTimeout(Exception):
     """`_timed` 의 시간 초과 (후보 한 장의 읽기 · 대조 · `--refresh` 의 편 하나 dry 비교가 제한을 넘었다)."""
 
 
+def _no_core_dump():
+    """이 프로세스가 신호로 죽을 때 코어를 안 남기게 한다 (`_timed` 의 자식이 맨 먼저 부른다 · 부모는 안 건드린다) → 'prctl' | 'rlimit' | None.
+    왜 (2026-12-08 lab selftest 444/1 — `--refresh` 자식 시험 하나만 빨강 · 이 컨테이너는 core_pattern 'core' · ulimit -c 0 이라 초록):
+      core_pattern 이 파이프면 (WSL2 의 충돌 수집기 · apport 등) `ulimit -c 0` 이 안 듣고, 죽는 자식은 제 메모리 전체를 그 파이프로 다
+      흘려보낸 뒤에야 끝난다. 큰 부모를 fork 한 자식이면 몇 초가 걸려, 부모가 시간 제한 안에 '값 없이 끝남 (SIGSEGV)' 을 못 받고
+      '시간 초과' 로 읽는다 (같은 일이 실제 `--refresh` 의 PyMuPDF SIGSEGV 편에서도 난다 · 그때마다 큰 코어 파일이 생긴다).
+    Linux 는 prctl(PR_SET_DUMPABLE, 0) — 파일 · 파이프 core_pattern 둘 다 코어를 안 만든다. 그게 없으면 RLIMIT_CORE 를 0 으로 (파일 코어만 막는다).
+    ⛔ 못 하는 것: Linux 가 아니고 core_pattern 이 파이프면 못 막는다 · 덤프 불가 프로세스는 같은 사용자의 ptrace (gdb · py-spy) 와
+      /proc/<pid>/exe readlink 도 막힌다 (짧은 추출 자식이라 쓰지 않는다) · faulthandler 의 파이썬 스택은 그대로 남는다 (그게 우리가 읽는 것) ·
+      lab 의 core_pattern 이 실제로 파이프인지는 이 도구가 확인하지 않는다 (lab 블록이 찍는다)."""
+    try:
+        import ctypes
+        u_ = ctypes.c_ulong
+        if ctypes.CDLL(None, use_errno=True).prctl(ctypes.c_int(4), u_(0), u_(0), u_(0), u_(0)) == 0:     # PR_SET_DUMPABLE = 4 · 0 = 코어 없음
+            return "prctl"
+    except Exception:
+        pass
+    try:
+        import resource
+        resource.setrlimit(resource.RLIMIT_CORE, (0, resource.getrlimit(resource.RLIMIT_CORE)[1]))
+        return "rlimit"
+    except Exception:
+        return None
+
+
+def _dumpable():
+    """이 프로세스의 PR_GET_DUMPABLE 값 (1 = 코어를 남긴다 · 0 = 안 남긴다) · 못 읽으면 None (Linux 아님 등) — selftest 용."""
+    try:
+        import ctypes
+        u_ = ctypes.c_ulong
+        return int(ctypes.CDLL(None, use_errno=True).prctl(ctypes.c_int(3), u_(0), u_(0), u_(0), u_(0)))   # PR_GET_DUMPABLE = 3
+    except Exception:
+        return None
+
+
 def _timed(fn, timeout, *args, **kw):
     """fn(*args, **kw) 를 fork 한 자식 프로세스에서 돌려 timeout 초 안에 끝나면 그 값 (pickle 되는 것) · 넘으면 자식을 끝내고 _CandTimeout.
     자식에서 난 예외는 RuntimeError ('<이름>: <글>') 로 · 자식이 값 없이 죽으면 RuntimeError ('종료 코드 N' · 신호로 죽었으면
@@ -3648,6 +3683,7 @@ def _timed(fn, timeout, *args, **kw):
     자식 안에서는 faulthandler 를 켠다 — C 안에서 죽으면 (PyMuPDF SIGSEGV 등) 죽은 자리의 파이썬 스택이 stderr 에 남는다 (2026-12-08 lab
       `--refresh` rc 139: 진행 줄을 걸러 둔 로그로는 어느 편 · 어느 함수에서 죽었는지 못 읽었다).
     끝낼 때는 SIGTERM → 5 s 뒤에도 살아 있으면 SIGKILL (MuPDF 가 C 안에서 돌면 SIGINT · 파이썬 예외로는 못 세운다).
+    자식은 코어를 안 남긴다 (`_no_core_dump` · 2026-12-08 — 파이프 core_pattern 에서 죽는 자식이 코어를 다 흘릴 때까지 안 끝나 SIGSEGV 가 '시간 초과' 로 읽혔다).
     ⛔ 못 하는 것: fork 가 없는 곳 (Windows 원판 파이썬) · timeout 이 None · 0 이하면 시간 제한 없이 이 프로세스에서 돈다 (자식도 faulthandler 도 없다) ·
       부모가 SIGKILL 로 죽으면 돌던 자식이 남을 수 있다 (daemon 정리는 부모가 정상 종료할 때만) ·
       stderr 가 진짜 파일이 아니면 (StringIO 등) faulthandler 를 못 켠다 (조용히 건너뛴다 · 결과는 같다)."""
@@ -3661,6 +3697,7 @@ def _timed(fn, timeout, *args, **kw):
 
     def _child():
         r.close()
+        _no_core_dump()                        # 죽어도 코어를 안 흘린다 — 흘리는 동안 안 끝나 시간 초과로 읽힌다 (부모는 그대로)
         try:                                   # 죽은 자리의 파이썬 스택을 stderr 에 (부모 프로세스는 안 건드린다)
             faulthandler.enable(file=sys.__stderr__ or sys.stderr)
         except Exception:
@@ -4931,9 +4968,12 @@ def selftest():
     global OUT_ROOT, PAPERS, PDF_MAP, INBOX
     ok = fail = 0
 
-    def chk(name, cond):
+    def chk(name, cond, why=None):
+        """why: 실패했을 때만 한 줄 더 찍는다 (여러 조건을 묶은 시험이 어느 조건에서 떨어졌는지 — 2026-12-08 lab 444/1 은 이름만 찍혀 못 갈랐다)."""
         nonlocal ok, fail
         print(("  ⭕ " if cond else "  ⛔ ") + name)
+        if not cond and why:
+            print("      ↳ " + (why() if callable(why) else str(why)))
         ok, fail = ok + bool(cond), fail + (not cond)
 
     # --- 파일이름 접두사 (2026-08-29 han2025 회귀: Scheme 1 이 Figure 1 을 덮어썼다)
@@ -6587,6 +6627,15 @@ def selftest():
             in_child_ = _timed(os.getpid, 20) != os.getpid()
             chk("_timed: 제한 0 이면 이 프로세스 · 있으면 fork 자식 (pid 로 가른다) · 값은 그대로 돌아온다",
                 _timed(os.getpid, 0) == os.getpid() and in_child_ and _timed(sorted, 20, [3, 1, 2]) == [1, 2, 3])
+            # ── 자식은 코어를 안 남긴다 (2026-12-08 lab 444/1: 파이프 core_pattern 에서 SIGSEGV 자식이 코어를 다 흘릴 때까지 안 끝나 '시간 초과' 로 읽혔다)
+            dmp_p0 = _dumpable()
+            dmp_c = _timed(_dumpable, 20)
+            dmp_p1 = _dumpable()
+            if dmp_p0 is None:                          # prctl 이 없는 곳 (Linux 아님) — 잴 수 없다 · 자식에서 부르기만 해도 죽지 않는지만
+                chk("⚪ _timed 자식 코어 끔: prctl 없음 (Linux 아님) — 잴 수 없어 '자식에서 불러도 죽지 않음' 만", dmp_c is None)
+            else:
+                chk("★⛔음성 _timed 자식은 코어를 안 남긴다 (자식 PR_GET_DUMPABLE 0) · 부모 값은 그대로 (1 → 1 · 부모에서 끄면 빨강)",
+                    dmp_p0 == 1 and dmp_c == 0 and dmp_p1 == dmp_p0, why=f"부모 {dmp_p0} → {dmp_p1} · 자식 {dmp_c}")
 
             def _boom():
                 raise ValueError("boom")
@@ -6674,16 +6723,25 @@ def selftest():
             o0, o1 = (outs_ + ["", ""])[:2]
             lost_blk = o0.split("⚠ 비교 못 한 편", 1)[1] if "⚠ 비교 못 한 편" in o0 else ""
             mv_blk = o0.split("ℹ 키는 같고 영역만 옮겨 간 편", 1)[1].split("※", 1)[0] if "ℹ 키는 같고 영역만 옮겨 간 편" in o0 else ""
+            r_parts = {"반환 5": rcs_[:1] == [5],
+                       "머리줄 (2 편 · 7 편 중 · 비교 못 함 3)": "=== 재추출 대상: 2편 (PDF 가 있는 7편 중 · 비교 못 함 3)" in o0,
+                       "d_diff 줄": re.search(r"^\s+d_diff\s+2 →\s+3\s+\(\+1\) · 더함 f2$", o0, re.M) is not None,
+                       "e_same 없음": not re.search(r"^\s+e_same\s+\d+ →", o0, re.M),
+                       "a_boom = ValueError": re.search(r"^\s+a_boom\s+RuntimeError: ValueError: boom-refresh$", lost_blk, re.M) is not None,
+                       "b_segv = 종료 코드 -11 · SIGSEGV":
+                           re.search(r"^\s+b_segv\s+RuntimeError: 자식이 값 없이 끝남 \(종료 코드 -11 · SIGSEGV\)$", lost_blk, re.M) is not None,
+                       "c_hang = 시간 초과 1.5 s": re.search(r"^\s+c_hang\s+시간 초과 \(1\.5 s 넘음\)$", lost_blk, re.M) is not None,
+                       "dry 폴더 그대로": r_hash1 == r_hash0, "< 20 s": dt_r < 20, "자식 안 남음": not left_r}
+
+            def _r_why():
+                bad_ = [k_ for k_, v_ in r_parts.items() if not v_]
+                seg_ = [re.sub(r"\s+", " ", l_.strip()) for l_ in lost_blk.splitlines() if re.match(r"^\s+(a_boom|b_segv|c_hang)\s", l_)]
+                return (f"떨어진 조건: {' · '.join(bad_)} | 걸린 시간 {dt_r:.1f} s · 남은 자식 {len(left_r)} · 반환 {rcs_[:2]} | "
+                        f"비교 못 한 줄: {' / '.join(seg_) or '없음'}")
             chk("★--refresh 편마다 자식: 예외 · SIGSEGV · 시간 초과인 편이 있어도 끝까지 비교해 표를 낸다 — 반환 5 · 재추출 대상 2 "
                 "(d_diff 2 → 3 · 더함 f2 · 죽은 편 뒤) · 비교 못 함 3 (ValueError · 종료 코드 -11 · SIGSEGV · 시간 초과) · e_same 표에 없음 · "
                 "dry 는 폴더 그대로 · 자식 안 남음 · < 20 s",
-                rcs_[:1] == [5] and "=== 재추출 대상: 2편 (PDF 가 있는 7편 중 · 비교 못 함 3)" in o0
-                and re.search(r"^\s+d_diff\s+2 →\s+3\s+\(\+1\) · 더함 f2$", o0, re.M) is not None
-                and not re.search(r"^\s+e_same\s+\d+ →", o0, re.M)
-                and re.search(r"^\s+a_boom\s+RuntimeError: ValueError: boom-refresh$", lost_blk, re.M) is not None
-                and re.search(r"^\s+b_segv\s+RuntimeError: 자식이 값 없이 끝남 \(종료 코드 -11 · SIGSEGV\)$", lost_blk, re.M) is not None
-                and re.search(r"^\s+c_hang\s+시간 초과 \(1\.5 s 넘음\)$", lost_blk, re.M) is not None
-                and r_hash1 == r_hash0 and dt_r < 20 and not left_r)
+                all(r_parts.values()), why=_r_why)
             chk("★--refresh 키 단위 (12-08): 장수가 같아도 (3 → 3) 키가 바뀐 편 (f_swap · f9 빠지고 f2 생김) 이 재추출 대상 · 줄에 '더함 f2 · 뺌 f9' · "
                 "⛔ 종전 (장수만) 이면 표에 없었다",
                 re.search(r"^\s+f_swap\s+3 →\s+3\s+\(\+0\) · 더함 f2 · 뺌 f9$", o0, re.M) is not None)
