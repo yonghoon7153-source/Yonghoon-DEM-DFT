@@ -13,8 +13,13 @@
   python3 -I avi.py voice-auto EP_DIR [--run] [--rounds 2 --takes 2 --budget-x 3] [--bgm music.wav]
                               (voice stage on its own: typecast smart 1.0 for out-of-date lines -> audio-prep -> audio-qc ->
                                retake jumps up to --rounds -> EP_DIR/audio/voice_auto_report.md · default = preview, 0 calls)
+  python3 -I avi.py silence-gate FILE [--ep EP_DIR --timing EP_DIR/audio/timing.json]
+                              (3 s 침묵 게이트 — 음성 · 최종 MP4 · 끝 5 s 빼고 · 장 카드 자리 빼고 · rc 0 통과 · 1 걸림 · 2 판정 못 함)
+  python3 -I avi.py scene-check EP_DIR [--timing T | --timeline EP_DIR/timeline.json] [--video MP4 --fps 2] [--out DIR]
+                              (S5 · S8 장면 점검 — scene_check.py · rc 1 = 막음)
+  python3 -I avi.py tc-stage plan|build|import …   (Typecast 무대 폴더 — avi_tc_stage.py)
   python3 -I avi.py selftest
-EP_DIR must contain scenes.json.  Run with `python3 -I` from anywhere.
+EP_DIR must contain scenes.json.  Run with `python3 -I` from anywhere.  audio-qc = rc 1 when the 3 s silence gate fails.
 """
 import os
 
@@ -28,8 +33,7 @@ import sys  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-import avi_style as S  # noqa: E402
-import avi_timeline as T  # noqa: E402
+import avi_timeline as T  # noqa: E402      (avi_style · avi_render = PIL → 렌더 명령 안에서만 부른다)
 
 
 def _ep(ep_dir):
@@ -121,7 +125,41 @@ def cmd_audio_qc(a):
     lines = None
     if a.text:
         lines = [l.strip() for l in open(a.text, encoding="utf-8") if l.strip() and not l.startswith("#")]
-    print(avi_audio.qc(ep, a.ep, wav=a.wav, text_lines=lines))
+    rep = avi_audio.qc(ep, a.ep, wav=a.wav, text_lines=lines)
+    print(rep)
+    s = json.load(open(rep[:-3] + ".json", encoding="utf-8"))["summary"]
+    if a.wav is None and s.get("silence_gate_ok") is False:
+        print(f"⛔ 3 s 침묵 게이트 걸림 {s.get('silence_runs')} 곳 (최대 {s.get('silence_max_s')} s) — '## 3 s 침묵 게이트'", file=sys.stderr)
+        sys.exit(1)
+
+
+def cmd_silence_gate(a):
+    import avi_audio as A
+    x = A.decode(a.file)
+    cards, lines = [], None
+    if a.timing:
+        tj = json.load(open(a.timing, encoding="utf-8"))
+        L = tj["lines"]
+        lines = [dict(id=d["id"], t0=d["t0"], t1=d["t1"]) for d in L]
+        if a.ep:
+            ep, _ = _ep(a.ep)
+            lid = {ln["id"]: ln for sc in ep["scenes"] for ln in sc["lines"]}
+            cards = [(L[k - 1]["t1"], d["t0"]) for k, d in enumerate(L) if k and (lid.get(d["id"]) or {}).get("card_before") == "full"]
+    g = A.silence_gate(x, cards=cards, lines=lines)
+    print(json.dumps(g, ensure_ascii=False, indent=1))
+    sys.exit(0 if g["ok"] else (2 if g["ok"] is None else 1))
+
+
+def cmd_scene_check(a):
+    import scene_check
+    rep = scene_check.run(a.ep, timing=a.timing, timeline=a.timeline, video=a.video, fps=a.fps, out=a.out)
+    print(f"{os.path.join(rep['out'], 'scene_check.md')} · 걸림 {rep['counts'] or '없음'} · rc {rep['rc']}")
+    sys.exit(rep["rc"])
+
+
+def cmd_tc_stage(a):
+    import avi_tc_stage
+    sys.exit(avi_tc_stage.main(a.rest))
 
 
 def cmd_thumb(a):
@@ -153,12 +191,14 @@ def cmd_voice_auto(a):
 
 def cmd_selftest(a):
     import avi_audio
+    import avi_card
+    import avi_tc_stage
     import avi_typecast
     import avi_voice_auto
-    ok1 = avi_audio.selftest(os.path.join(os.path.dirname(HERE), "selftest"))
-    ok2 = avi_typecast.selftest()
-    ok3 = avi_voice_auto.selftest()
-    sys.exit(0 if (ok1 and ok2 and ok3) else 1)
+    import scene_check
+    oks = [avi_audio.selftest(os.path.join(os.path.dirname(HERE), "selftest")), avi_typecast.selftest(), avi_voice_auto.selftest(),
+           scene_check.selftest(), avi_card.selftest(), avi_tc_stage.selftest()]
+    sys.exit(0 if all(oks) else 1)
 
 
 def main():
@@ -188,6 +228,13 @@ def main():
     p.add_argument("--run", action="store_true"); p.add_argument("--rounds", type=int, default=2)
     p.add_argument("--takes", type=int, default=2); p.add_argument("--budget-x", type=float, default=3.0)
     p.add_argument("--bgm"); p.add_argument("--bgm-lufs", type=float, default=-28.0); p.set_defaults(f=cmd_voice_auto)
+    p = sub.add_parser("silence-gate", help="3 s 침묵 게이트 (음성 · 최종 MP4)"); p.add_argument("file")
+    p.add_argument("--ep"); p.add_argument("--timing"); p.set_defaults(f=cmd_silence_gate)
+    p = sub.add_parser("scene-check", help="S5 · S8 장면 점검 (scene_check.py)"); p.add_argument("ep"); p.add_argument("--timing")
+    p.add_argument("--timeline"); p.add_argument("--video"); p.add_argument("--fps", type=float, default=2.0); p.add_argument("--out")
+    p.set_defaults(f=cmd_scene_check)
+    p = sub.add_parser("tc-stage", help="Typecast 무대 폴더 (avi_tc_stage.py plan · build · import)")
+    p.add_argument("rest", nargs=argparse.REMAINDER); p.set_defaults(f=cmd_tc_stage)
     p = sub.add_parser("selftest"); p.set_defaults(f=cmd_selftest)
     a = ap.parse_args()
     a.f(a)
