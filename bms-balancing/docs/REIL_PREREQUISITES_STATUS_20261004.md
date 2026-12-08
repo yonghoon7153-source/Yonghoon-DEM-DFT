@@ -4244,3 +4244,30 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   HEAD blob = 작업 바이트 (`git hash-object --no-filters` · 빈 값은 실패로 친다) 로 모두 같다. 이번 커밋 때 처음 쓴 blob 확인 명령이 경로 기준을 잘못 잡아 빈 값끼리 같다고 나온 것을 보고 다시 돌린 확인이다 —
   앞선 커밋들까지 거슬러 덮는다.
 - **다음:** c (v4 §7 c) — I1–I5 구현 (골격 몸통을 바꾼다) → 정적 자체 검토 → c 직전 RES-IF1 확인 → GREEN 1 회 (NODEIDS_A 352 전체 · 같은 순서 · 같은 `ALLOW_A.json` sha) → d.
+
+## §157 C4-A c — I1–I5 구현 · 정적 자체 검토 (독립 넷 · GREEN 실패 지적 0 · 고침 묶음) · c 직전 RES-IF1 rc 0 · GREEN 1 회 rc 0 (352 passed · 1 skipped · 계수기 GREEN ok) · 판정 ok · 다음 = d (2026-12-08 UTC · 덧붙임 — 위 §0–§156 은 그대로)
+
+- **구현 (세 갈래 · 파일이 겹치지 않게 · 구현자 · 검토자의 pytest · 대상 import · 대상 실행 0 — 읽기 · AST 검사 · stdlib 읽기만):**
+  `scripts/reil_c4_h.py` (I3) `7c614cd1…` · `scripts/reil_c4a_run.py` (I1 · I2 · I4) `90319a15…` · `scripts/reil_c4a_launch.py` (I5) `69f996ae…` ·
+  v3 초안 outer `609dbc46…` · judge `7ba6551e…` · end writer `bfe8c3f3…` — GREEN 대상의 확정 신원 `evidence/reil_c4a_impl_20261208/c/IMPL_FINAL.json`
+  (커밋 `1896b42` 의 blob · 기록 커밋 `54ea02c`). 그 사이의 WIP 커밋 (`af8b54d` · `406f013` · `a8b087f` · `da39db3` · `7dadb5c` · `0955aa0` · `4ed91ae` · `e82456a`) 은
+  Stop hook 요구로 올린 진행 중 상태다 — GREEN 대상은 `1896b42` 의 바이트뿐이다. 구현 노트 셋 · 검토 넷은 `c/notes/` (scratchpad 원본을 바이트 그대로).
+- **정적 자체 검토 (독립 넷 · 구현자 노트 없이 코드 · 명세 · 시험만):** H (h.py · ~90%) · R1 (run.py 계획 · 결속 · 무결성 · 판정 · ~95%) · R2 (run.py
+  StopRule_A · RunnerA · execute_a · ~90%) · L (launcher · 초안 셋 · run.py 대응점 9 · ~90%) — 모두 GREEN 실패 지적 0. 명세 어긋남 · 실자료 경로 위험은 GREEN 전에 고쳤다:
+  R-A IDENTITY 에 승인 대조 sha 셋 (§4-2 4) · R-B 감시의 디스크 표본 초과 = 확인 ① → P6 · 유효성 false · 인계 0 (§5-1 · §3 I3 표) · R-C RULE_A 에 wave 별 P4 · P5 (I4 198) ·
+  R-D 규칙이 예외를 던지지 않음 · R-E SUPERVISOR 줄 쓰기 실패 문구 → END_RECORD · R-F 준비 단계의 경로 · 읽기 · JSON 오류 → C4AStop · L-A E1 launcher 의 identity_link 이식 ·
+  L-B judge v3 의 경로 비교 양쪽 정규화 · D1 launcher 의 블록 파서가 RecursionError 도 거부 문제로 · D2 StopRule_A 내부 예외 → 유효성 false (조정자가 고침 · R2 가 확인).
+  고친 차이는 같은 검토자가 다시 봤다 — 모두 GREEN 실패 0.
+- **이번 구현이 정한 것 (실행 요청의 결속 블록 · 결과 검토에서 다시 본다):** `LIMITS_A` 의 `rss_gap` 5.0 · `disk_gap` 15.0 s (v4 에 값이 없고 감시가 요구 · E 선례
+  `reil_c4e_run.py` 78–79 · run-a 와 launcher 같은 값) · judge v3 `MAX_CALLS["phase_a"]` = 5 (조각 6,600 s × 5 = 33,000 ≥ 28,800 + 60) · run-a 의 기록 이름 집합 12
+  (STORE_A · SUPERVISOR_A.jsonl · HEADER · IDENTITY · ROWS_A · COUNTS · ROW_INTEGRITY_A · WARNINGS · RULE_A · RESOURCES · OPERATION · END_RECORD).
+- **c 직전 RES-IF1 확인:** rc 0 · 대상 8 모두 같음 · 3.619 s · 부팅 2026-12-08T07:07:45 그대로 (`gates/pre_c.json` · 커밋 `f2bcc7f`).
+- **GREEN (1 회 · 재시도 0 · `c/run_c.py`):** 09:23:48Z → 09:25:49Z · 120.638 s (상한 1,800) · rc 0 · 끝줄 `352 passed, 1 skipped in 118.51s` (건너뜀 = runner 모듈 —
+  v4 c 의 허용) · 계수기 `GREEN ok` · 명령 = b1 과 같은 13 파일 · 같은 순서 · b2 와 같은 실행용 표 · env = b1 · b2 + v4 459–460 의 두 변수 · 회귀 기록
+  `fix_outcome/c4a_green.nsga2_synthetic_outcome.json` (`1f259a52…`). 기록 커밋 `2543f82`. GREEN 이 도는 동안 저장소에 git 쓰기 0 (회귀 시험이 실제 저장소에 git 을 부른다).
+- **판정 (`c/judge_c.py` → `c/judge.json`):** ok true · 문제 0 — 352/352 passed (setup · call · teardown) · 자체 검증 42 의 계수 = 기대표 · 버킷 90 의 차단 0 ·
+  예약 ≤ 상한 · 수집 오류 0 · 별칭 감사 0 · sha 사슬 (v4 §7 d) 일치: BOOTSTRAP ⑤ `dd58887f…` · ⑦ `2433a8cd…` = B1 입력 sha · B1 결과 sha = 표 파일 = c 인자 =
+  CALLS_GREEN 머리 = CALLS_RED 머리 = `414750f0…`. 미종료 기록 1 (자체 검증 T16c 의 SIGKILL 자식 K1 1 — 그 시험이 일부러 내는 것 · 기대 계수와 같음).
+  판정 도구의 변이 검사 `c/mutation_judge_c.json`: 진짜 입력 문제 0 · 변이 16 모두 잡힘.
+- **밝힘:** 고치지 않은 작은 항목 (각 검토의 NIT · 실행 요청 단계로 넘기는 것) 은 d 의 결과 검토 발송문에 모은다 (`c/notes/C_WORKING_STATE.md` 의 목록 · 검토 넷의 원문).
+- **다음:** d (v4 §7 d) — `seal-sources-a` (SOURCES_A · FRAME) · 끝 기록 (세 실행 · sha 사슬) · 비밀 검사 · 커밋 · push · 결과 § · 결과 검토 발송문 → 멈춤.
