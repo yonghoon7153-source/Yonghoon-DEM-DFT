@@ -1,0 +1,34 @@
+=== S1. Bundle (A) & (B): DOCX vs MD Parity and OOXML Layout Check ===
+[OK] A-answer   : num_toks=900/900 (diff 0) | words=4641 (diff=heading nums only) | A4 | 맑은 고딕 | tblHeader=8/8 cantSplit=53/53 tbl=9pt PAGE=True
+[OK] A-explainer: num_toks=233/233 (diff 0) | words=2044 (diff=heading nums only) | A4 | 맑은 고딕 | tblHeader=4/4 cantSplit=26/26 tbl=9pt PAGE=True
+[OK] B-reply    : num_toks=281/281 (diff 0) | words=2705 (diff=heading nums only) | A4 | 맑은 고딕 | tblHeader=6/6 cantSplit=24/24 tbl=9pt PAGE=True
+
+=== S2. Bundle (A): Arithmetic, Option D/B Stability-Rule dt, Hertz+BPM & Binary Logs ===
+Option D params: eps=1.0393% u_break=0.5197 nm f_rc=45.57 nN k_r=87683.1 nN/um (s_k=22.249x) W=11.84 aJ
+Option D sqrt(s_k/10) scaling from 10x mold (3.454 h): 5.15 h (send table claims ~3.5 h)
+  Option D stability rule [damping_sqrt_sk ]: N=8:m=6,dt=8.33e-07,t=4.15h | N=10:m=8,dt=6.25e-07,t=5.53h | N=12:m=9,dt=5.56e-07,t=6.22h
+  Option D stability rule [damping_1x_fixed]: N=8:m=2,dt=2.50e-06,t=1.38h | N=10:m=2,dt=2.50e-06,t=1.38h | N=12:m=2,dt=2.50e-06,t=1.38h
+[CONFIRMED WADSEND-A-P2-01] Option B prereg Q7 ratified '4 런' (with x1 diag arm) vs send doc still states '3 런' & x30 ~6-7 h & Option D ~3.5 h
+[OK] Explainer math: Niu Ag E=81.09 GPa | CNF EA/L=1.963e+07 nN/um | pull_speed_ratio=600.0x | Jeong 41 gf/mm=402.1 N/m
+  A3 overlay/pair yes Hertz @ +u_break [CB-CB (PVDF)]: F_H=367.4 nN (18.7x f_rc)
+  A3 overlay/pair yes Hertz @ +u_break [Ag-Ag (PVDF)]: F_H=761.2 nN (38.6x f_rc)
+  A3 overlay/pair yes Hertz @ +u_break [CNF-CB (SBR)]: F_H=10382.2 nN (326.4x f_rc)
+[OK] Binary log check: Stage 2/3/B3/T1c record stable_30Sep2026_update1; Stage 5 prereg/results have no binary line (WADSEND-A-P3-01)
+[OK] Bundle (A) send files: 0 repo paths, 0 agent/server names, 0 ledger IDs, 0 first-author names
+
+=== S3. Canonical litdb Card Verification (Bundle A: 17 cards | Bundle B: 4 cards) ===
+[OK] Canonical litdb cards verified: Bundle (A) 17/17 OK | Bundle (B) 4/4 OK (miss=0)
+
+=== S4. Bundle (B): Arithmetic, Area-Ratio JSON, Two-Sphere JSON & Continuum Mechanics ===
+[OK] Mapping: E*=12.63 GPa | Kn(0.25)=32.164 | T=[84.1, 134.2, 166.3, 189.8, 256.2] MPa | df=[2.62, 4.17, 5.17, 5.9, 7.96] nm
+[OK] Area JSON (4 beds): A_bond/A_GB p10=[0.353,0.373] med=[0.559,0.579] p90=[0.684,0.705] | m p10=[1.42,1.46] med=[1.73,1.79] p90=[2.68,2.83]
+[OK] Cut-plane & all-face JSON: sum_ratio=[0.490,0.509] | phi_proj=[0.473,0.493] (1/phi=[2.03,2.11]) | phi_affine=[0.284,0.297] (1/phi=[3.37,3.53])
+[OK] Face est=[(47.0, 48.8), (75.0, 77.8), (106.1, 110.1)] MPa (47-110) | k_p10_p90=9.91-53.46 (10-54x) | k_med=15.66-43.88 (16-44x)
+[OK] B6 mechanics: l_cz/a = pi/2 = 1.5708 (strength-controlled, NOT LEFM) | at phi=0.57 (eta=a/R_GB=0.755), Mikic constriction factor (1-eta)^1.5 = 0.121 (K_n*phi overestimates excess compliance -> softer)
+[OK] Two-sphere JSON: 18/18 PASS | W=0.11 passing case=['T2_W0p11_xie111_Sigma1']
+
+=== S5. Bundle (B): Internal Trace & Removed Pellet-Section Remnant Check ===
+[OK] Bundle (B) leak & removal check: 0 internal paths/agents/commits/ledgers/first-author | 0 removed pellet numbers
+[CONFIRMED WADSEND-B-P2-01] §8 1 states '옆 응력 분모는 남은 기록으로 다시 셌다' without noting execution-window upper-bound only (planned E_eff/registration window still requires rerun)
+
+=== ALL WAD-SEND-1209 CHECKS COMPLETED DETERMINISTICALLY ===
