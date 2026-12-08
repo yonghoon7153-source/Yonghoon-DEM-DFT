@@ -1,0 +1,6 @@
+threshold ±0.3: groups with differing outcomes = 1727
+threshold ±0.5: groups with differing outcomes = 0
+threshold ±0.7: groups with differing outcomes = 1067
+first-eval OK at moved start: max d_P/m_P = 1.6667 · max d_N/m_N = 2.0000
+first-eval fail @184 at moved start: min d_P/m_P = 5.0000 · points [((0.3, 0.3, 1.5, -0.5), 22), ((0.3, 0.3, 1.5, 0.5), 22), ((0.3, 0.9, 1.5, 0.5), 66), ((0.3, 0.9, 1.5, 1.5), 22), ((0.3, 1.5, 1.5, -0.5), 22), ((0.3, 1.5, 1.5, 1.5), 22)]
+first-eval fail @185 at moved start: min d_N/m_N = 5.0000 · max d_P/m_P = 1.6667 · points [((0.9, 0.3, 0.5, 1.5), 66), ((0.9, 0.3, 1.5, 1.5), 22), ((1.5, 0.3, -0.5, 1.5), 44), ((1.5, 0.3, 0.5, 1.5), 22), ((1.5, 0.3, 1.5, 1.5), 22)]

@@ -1,0 +1,6 @@
+error lines: {184: 1078, 185: 821}
+rows with first eval OK: 6688 · n_eval=1 errors: {184: 176, 185: 176} · later errors: {184: 902, 185: 645}
+first-eval OK  : max d_P/m_P = 2.696015 · max d_N/m_N = 2.676821
+n_eval=1 @184 : min d_P/m_P = 1.785039
+n_eval=1 @185 : min d_N/m_N = 2.126671 · max d_P/m_P = 1.193594
+first-eval OK rows by objective|region: {'J_D|A0': 1408, 'J_V|A0': 1408, 'J_V|A1': 1232, 'J_V|A2': 1232, 'rho|A0': 1408}

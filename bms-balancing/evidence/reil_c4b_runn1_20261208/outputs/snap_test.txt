@@ -1,0 +1,3 @@
+units 55 · distinct snapped starts per unit: {59: 55}
+groups 3245 · groups with ≥2 runs 1925 · identical outcome within group 1925 · differing 0
+converged runs whose full outcome duplicates another run in the same unit: 2869
