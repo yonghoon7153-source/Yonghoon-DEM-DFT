@@ -575,8 +575,32 @@ class TestW1ERecontactRuleNa(unittest.TestCase):
             arm["verdict"].update(m.get("verdict", {}))
             c = w1e.classify_arm_completion("arm", arm)
             self.assertEqual(c["completion_class"], w1e.COMPLETION_TECH, label)
+            if label.startswith(("recontact_", "verdict_recontact_free")):
+                # the reason names the recontact field explicitly (not only the generic inconsistency)
+                self.assertTrue(any("pass_with_recontact_field" in r for r in c["tech_reasons"]), (label, c["tech_reasons"]))
             res = w1e.evaluate_w1e_quasistatic_gate(arm, make_receipt(A2))
             self.assertEqual(res["outcome_class"], TECH, label)
+
+    def test_truthy_non_bool_fields_are_tech_error(self):
+        """Python treats 1 == True: a PASS-shaped record whose flags are 1 / 1.0 / 'True' must not pass."""
+        for bad in (1, 1.0, "True", "yes"):
+            for k in RECONTACT_ONLY_VERDICT:
+                arm = make_receipt(A1)
+                arm["verdict"][k] = bad
+                c = w1e.classify_arm_completion("arm", arm)
+                self.assertEqual(c["completion_class"], w1e.COMPLETION_TECH, (k, bad))
+                self.assertIn(f"invalid_type:arm.verdict.{k}:{bad!r}", c["tech_reasons"])
+            for k in ("reached_target", "detached", "detach_stabilization_complete"):
+                arm = make_receipt(A1)
+                arm[k] = bad
+                c = w1e.classify_arm_completion("arm", arm)
+                self.assertEqual(c["completion_class"], w1e.COMPLETION_TECH, (k, bad))
+                self.assertIn(f"invalid_type:arm.{k}:{bad!r}", c["tech_reasons"])
+        for falsy in (0, 0.0, "", None):
+            arm = make_receipt(A1)
+            arm["recontact_after_detach"] = falsy
+            c = w1e.classify_arm_completion("arm", arm)
+            self.assertEqual(c["completion_class"], w1e.COMPLETION_TECH, falsy)
 
     def test_unknown_status_strings_are_tech_error(self):
         for st in ("AM_3WAY_FAIL", "", None, "am_3way_pass", "AM_3WAY_PASS ", "U10_AM_3WAY_PASS", 1, True):
@@ -977,6 +1001,26 @@ class TestW1EGridShiftGate(unittest.TestCase):
         self.assertIsNone(blk["increments"]["tau2_bulk_fv"]["ratio_R"])
         self.assertIn("coarse_6c_se_not_percolating", blk["arm_6c_transport_hold_reasons"])
 
+    def test_three_level_pack_mismatch_unavailable(self):
+        arms = default_arms()
+        c6 = make_receipt(A7, pack_sha256=f"{202:064x}", **default_arms_kw(A7))
+        res = w1e.evaluate_w1e_grid_shift(arms[A1], arms[A3], arms[A4], coarse_6c=c6)
+        blk = res["report_only_three_level"]
+        self.assertEqual(blk["status"], "UNAVAILABLE")
+        self.assertIn("pack_sha256_mismatch_6c_vs_8c", blk["unavailable_reasons"])
+        self.assertIsNone(blk["increments"])
+        self.assertEqual(_gate_core(res), _gate_core(w1e.evaluate_w1e_grid_shift(arms[A1], arms[A3], arms[A4])))
+
+    def test_three_level_unavailable_when_8c_or_10c_broken(self):
+        arms = default_arms()
+        bad10 = copy.deepcopy(arms[A3])
+        bad10["label"] = "x"
+        for b, r in ((arms[A1], None), (None, arms[A3]), (arms[A1], bad10), (arms[A1], "junk")):
+            res = w1e.evaluate_w1e_grid_shift(b, r, arms[A4], coarse_6c=arms[A7])
+            self.assertEqual(res["outcome_class"], TECH)
+            self.assertEqual(res["report_only_three_level"]["status"], "UNAVAILABLE")
+            self.assertIsNone(res["report_only_three_level"]["increments"])
+
     def test_refined_or_shifted_recontact_only_judged_on_load_side(self):
         arms = default_arms()
         for nm, tag in ((A3, "refined"), (A4, "shifted"), (A1, "base")):
@@ -1055,6 +1099,10 @@ class TestW1ESeeds(unittest.TestCase):
             ms = w1e.evaluate_w1e_multiseed_summary(lst)
             self.assertEqual(ms["outcome_class"], TECH, repr(lst)[:80])
             self.assertFalse(ms["m3_multiseed_valid"])
+        ms = w1e.evaluate_w1e_multiseed_summary([arms[A1], arms[A5], arms[A5]])
+        self.assertIn("seed_arm_2_duplicate_seed:202", ms["technical_error_reasons"])
+        ms = w1e.evaluate_w1e_multiseed_summary([arms[A1], arms[A5], dup_pack])
+        self.assertIn("duplicate_pack_sha256_count:2", ms["technical_error_reasons"])
 
     def test_pairwise_parity_hold(self):
         arms = default_arms()
@@ -1109,6 +1157,14 @@ class TestW1EMu00Report(unittest.TestCase):
         self.assertEqual(w1e.report_w1e_mu00_vs_mu25(None, arms[A1])["status"], "MISSING")
         self.assertEqual(w1e.report_w1e_mu00_vs_mu25(arms[A8], None)["status"], "UNAVAILABLE")
         self.assertEqual(w1e.report_w1e_mu00_vs_mu25(arms[A8], arms[A1], context_tech_reasons=["x"])["status"], "UNAVAILABLE")
+
+    def test_mu00_pack_mismatch_unavailable(self):
+        arms = default_arms()
+        a8 = make_receipt(A8, pack_sha256=f"{303:064x}", **default_arms_kw(A8))
+        rep = w1e.report_w1e_mu00_vs_mu25(a8, arms[A1])
+        self.assertEqual(rep["status"], "UNAVAILABLE")
+        self.assertIn("pack_sha256_mismatch_mu00_vs_mu25", rep["unavailable_reasons"])
+        self.assertIsNone(rep["differences"])
 
     def test_mu00_arm_cannot_enter_a_gate(self):
         arms = default_arms()
@@ -1273,6 +1329,7 @@ class TestW1EBundle(unittest.TestCase):
         arms = default_arms()
         out = w1e.evaluate_w1e_bundle([(n, r) for n, r in arms.items() if n != A2], self.plan)
         self.assertEqual(out["arm_set"]["missing"], [A2])
+        self.assertEqual(out["arm_records"][A2]["presence"], "MISSING")
         self.assertEqual(out["quasistatic_verdict"]["outcome_class"], TECH)
         self.assertIn(f"missing_arm:{A2}", out["quasistatic_verdict"]["technical_error_reasons"])
         self.assertEqual(out["grid_shift_verdict"]["outcome_class"], GO)
@@ -1299,6 +1356,9 @@ class TestW1EBundle(unittest.TestCase):
         arms = default_arms()
         out = w1e.evaluate_w1e_bundle(self._items(arms) + [("copy.json", copy.deepcopy(arms[A1]))], self.plan)
         self.assertEqual(out["arm_set"]["duplicate"], [A1])
+        self.assertNotIn(A1, out["arm_set"]["present"])
+        self.assertEqual(out["arm_records"][A1]["presence"], "DUPLICATE")
+        self.assertIsNone(out["arm_records"][A1]["completion_class"])
         for k in ("quasistatic_verdict", "grid_shift_verdict", "multiseed_summary"):
             self.assertEqual(out[k]["outcome_class"], TECH, k)
             self.assertIn(f"duplicate_arm:{A1}", out[k]["technical_error_reasons"])
