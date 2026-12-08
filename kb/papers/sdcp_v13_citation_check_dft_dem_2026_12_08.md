@@ -166,3 +166,7 @@ evidenceScope: single-source
   · [56] 서지는 Crossref 와 맞다 (12-08 · 저자 7 · *Phys. Rev. B* 84, 045115 · 2011 · 제목 'Formation enthalpies by mixing GGA and GGA+U calculations') — ⏩ 12-08 사용자 PDF (10 쪽 · sha256 `42c8efe8575528ac3a85a9d3d55a58469edb74dda101396fd1ab8d63fe7a6a70` · 저장소에 안 둔다) 로 판정 = **안 맞음** (Table I · Ni 6.0 · Wang 6.4 · 6.2 없음 · §7 줄 3).
     이 인용은 08-23 에 내가 원문을 안 읽고 달았다 — pymatgen MPRelaxSet 의 Ni 6.2 (08-23 MATCH) 를 보고 'MP 스킴 논문에 6.2 가 실려 있다' 고 짐작했다 (`docs/manuscripts/sdcp_dft_methods_draft_2026_08_23.md` §7 정정 · CLAUDE.md '레퍼런스는 로컬 PDF / litdb digest 기준' 위반 · 2026-07 Kim/Cui 와 같은 꼴).
     litdb 카드는 아직 없다 — 논문 에이전트는 사용자가 나중에 따로 (12-08 *'나중에 토큰 생기면 논문에이전트 별도로 내가 할게'*) · 이름에 Jain 이 든 카드 jain2026 (ML 파이프라인) 은 다른 논문.
+  · ⏩ 사용자 12-08 *'그럼 수정할 논문이 뭐야'* → 권고: [56] 을 **G. C. Moore, M. K. Horton, E. Linscott, A. M. Ganose, M. Siron, D. D. O'Regan, K. A. Persson, *Phys. Rev. Mater.* 2024, *8*, 014409** 하나로 —
+    Table I *'Comparison of computed U_eff in the present work with values used by the Materials Project'* 의 MP 열에 Ni **6.2** eV (arXiv 2201.04213 판으로 확인 · 출판본은 안 봄 · 서지 Crossref 일치 · 7 명 · 2024-01-29) · Table II 의 'reported MP' 열도 Ni-d 6.2.
+    그 논문은 6.2 의 출처로 MP 문서 (ref [38] 'S. P. Ong, GGA+U calculations' · docs.materialsproject.org) 를 단다 ⇒ 6.2 의 원래 자리는 논문이 아니라 MP 문서다 (Wang 2006 방법으로 MP 설정에 맞춘 값 · Wang 2006 자체 Ni 6.4 · Jain 2011 6.0 — Jain Table I).
+    [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
