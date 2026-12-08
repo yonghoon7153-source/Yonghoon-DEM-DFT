@@ -22,7 +22,6 @@ Nothing here talks to a real scheduler: sbatch / squeue / sacct / ldd / mpirun /
 import argparse
 import base64
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -736,17 +735,25 @@ def group_s():
     text = BLOCK.read_text(encoding="utf-8")
     lines = text.split("\n")
     check("S4a 블록 첫 줄 = set +H", lines[0] == "set +H", lines[0])
-    opens = [ln for ln in lines if "<<" in ln]
+    # walk the block the way bash reads it: outside a heredoc body every line is a command; a body ends at its delimiter
+    opens, bodies, shell_lines, i = [], {}, [], 0
+    while i < len(lines):
+        ln = lines[i]
+        if "<<" in ln:
+            opens.append(ln)
+            m = re.search(r"> (\S+) <<'([A-Z0-9_]+)'$", ln)
+            if not m:
+                break
+            j = lines.index(m.group(2), i + 1)
+            bodies[m.group(1).rsplit("/", 1)[-1]] = (ln, "\n".join(lines[i + 1:j]) + "\n")
+            i = j + 1
+            continue
+        shell_lines.append(ln)
+        i += 1
     quoted = all(re.search(r"<<'([A-Z0-9_]+)'$", ln) for ln in opens)
-    check("S4b heredoc 구분자 전부 따옴표 · 셋 (도구 · 감싸개 · make_mixer_resume base64)", quoted and len(opens) == 3, opens)
-    bodies = {}
-    for ln in opens:
-        delim = re.search(r"<<'([A-Z0-9_]+)'$", ln).group(1)
-        i = lines.index(ln)
-        j = lines.index(delim, i + 1)
-        dest = re.search(r"> (\S+) <<", ln).group(1)
-        bodies[dest.rsplit("/", 1)[-1]] = (ln, "\n".join(lines[i + 1:j]) + "\n")
-    gate = [ln for ln in lines if ln.startswith("if ") and "md5sum" in ln]
+    check("S4b heredoc 구분자 전부 따옴표 · 셋 (도구 · 감싸개 · make_mixer_resume base64)", quoted and len(opens) == 3
+          and len(bodies) == 3, opens)
+    gate = [ln for ln in shell_lines if ln.startswith("if ") and "md5sum" in ln]
     check("S4c md5 게이트 한 줄 · 통과하면 find · 아니면 아무것도 안 함", len(gate) == 1 and "mb2r.sh find" in gate[0]
           and "아무것도 안 함" in gate[0], gate)
     md5s = dict(re.findall(r"md5sum < \S+/(\S+) \| cut -c1-32\)\" = ([0-9a-f]{32})", gate[0] if gate else ""))
@@ -860,6 +867,19 @@ def group_u(tmp):
           par(7000000, 200000, "restart/a.bin", "restart/b.bin") == "restart/a.bin"
           and par(7200000, 200000, "restart/a.bin", "restart/b.bin") == "restart/b.bin"
           and par(6600000, 200000, "restart/a.bin", "restart/b.bin") == "restart/a.bin")
+    run = tmp / "disk/arms/B2S3U/MIXER_B2_B2S3U"
+    run.mkdir(parents=True)
+    arm = t["Arm"]("B2S3U", run)
+    (run / "small.bin").write_bytes(b"x" * 1000)
+    ok_small = "free_bytes" in t["disk_check"](arm, "test")
+    v = os.statvfs(str(run))
+    with open(str(run / "sparse.bin"), "wb") as f:
+        f.truncate(v.f_bavail * v.f_frsize)
+    try:
+        t["disk_check"](arm, "test")
+        check("U4 빈 공간 검사: 작은 폴더 통과 · 빈 공간만큼 큰 (sparse) 폴더면 [disk] 로 멈춤", False)
+    except t["Stop"] as e:
+        check("U4 빈 공간 검사: 작은 폴더 통과 · 빈 공간만큼 큰 (sparse) 폴더면 [disk] 로 멈춤", ok_small and e.codes == ("disk",), e.codes)
 
 
 # ───────────────────────── D: dry run 1 ─────────────────────────
@@ -949,8 +969,9 @@ def group_d(py, keep):
         mutate_find(fx, "LIGGGHTS 바이너리가 바뀜", "binary_sha", lambda: fx.lmp.write_bytes(keepl + b"# changed\n"),
                     lambda: fx.lmp.write_bytes(keepl))
         w2 = fx.roots["B2S3U"]
-        mutate_find(fx, "B2S3U 설치가 없음", "missing", lambda: os.rename(str(w2), str(w2) + "_hidden"),
-                    lambda: os.rename(str(w2) + "_hidden", str(w2)))
+        hidden = tmp / "outside_home_w2"
+        mutate_find(fx, "B2S3U 설치가 HOME 아래에 없음", "missing", lambda: os.rename(str(w2), str(hidden)),
+                    lambda: os.rename(str(hidden), str(w2)))
         log = fx.run_dir("B2S3U") / "log.liggghts"
         keeplog = log.read_bytes()
 
@@ -1018,16 +1039,19 @@ def group_d(py, keep):
               and len(fx.sbatch_calls()) == n_calls, r.stdout[-800:])
         r = fx.tool("smoke", "--retry", "B2S3U")
         check("D9 통과한 팔은 --retry 거부", r.returncode == 2 and len(fx.sbatch_calls()) == n_calls, r.stdout[-600:])
-        r = fx.tool("smoke", "--retry", "B2S4U")
+        r = fx.tool("smoke", "--retry", "B2S4U", FAKE_SQUEUE_EXTRA="880|mxsB2S3U|RUNNING|20|cpu-60|cpu")
         jid = re.findall(r"SMOKE_SUBMITTED arm=B2S4U job=(\d+) attempt=2", r.stdout)
-        check("D10 실패한 팔만 --retry (시도 2 · 새 폴더)", r.returncode == 0 and len(jid) == 1 and len(fx.sbatch_calls()) == n_calls + 1
-              and (fx.rs("B2S4U") / "smoke_2").is_dir(), r.stdout[-800:])
+        check("D10 실패한 팔만 --retry (시도 2 · 새 폴더 · 다른 팔 시험이 큐에 있어도 됨)", r.returncode == 0 and len(jid) == 1
+              and len(fx.sbatch_calls()) == n_calls + 1 and (fx.rs("B2S4U") / "smoke_2").is_dir(), r.stdout[-800:])
         fx.wait_jobs(jid)
         r = fx.tool("smoke")
         check("D10 다시 판정 → 셋 다 PASS", "SMOKE_ALL_PASS" in r.stdout and r.stdout.count("SMOKE_PASS ") == 3, r.stdout[-1500:])
         n_calls = len(fx.sbatch_calls())
         check("D10 여기까지 sbatch = 시험 잡만 (mxs 4 · mxr 0)", len(calls_named(fx, "mxs")) == 4 and not calls_named(fx, "mxr") and n_calls == 4)
         # ── start ──
+        r = fx.tool("start", FAKE_SQUEUE_EXTRA="881|mxsB2S4C|RUNNING|20|cpu-60|cpu")
+        check("D11 시험 잡이 아직 큐에 있으면 start 안 함 [same_name] · sbatch 0", r.returncode == 2 and "same_name" in codes(r.stdout)
+              and len(fx.sbatch_calls()) == n_calls, r.stdout[-800:])
         r = fx.tool("start", FAKE_DIVERGE="MIXER_B2_B2S4C")
         rs = calls_named(fx, "mxr")
         times = {opt(c, "job-name"): opt(c, "time") for c in rs}
