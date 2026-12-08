@@ -1,0 +1,352 @@
+{
+ "report_schema": "gb_rigid_separation.read v2 (결과 전 개정 2 · 2026-12-08)",
+ "read_decision": "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs",
+ "name": "010_0.25",
+ "area_A2": 71.838991,
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "decision": "D-2026-12-07-dem-req03-gb-rigid-separation",
+ "structure": {
+  "name": "010_0.25",
+  "source": "010_0.25.json",
+  "source_sha256": "0b89dcf422fd273eb44330208a372baded24279d7f2886bff1bc61537782068c",
+  "source_repo": "caneparesearch/project_grainboundary @ 1497dd208fdd (MIT)",
+  "nat": 156,
+  "composition": {
+   "Cl": 12,
+   "Li": 72,
+   "P": 12,
+   "S": 60
+  },
+  "area_A2": 71.838991,
+  "c0_A": 44.31703,
+  "open_interface": "셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · c → c + δ",
+  "boundary": "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)"
+ },
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)"
+ },
+ "k": {
+  "main": [
+   2,
+   3,
+   1
+  ],
+  "probe": [
+   3,
+   5,
+   1
+  ]
+ },
+ "dem_input": {
+  "quantities": [
+   "W_sep_rigid"
+  ],
+  "note": "DEM 12-08 답 2 — DEM 은 W 하나만 받는다 (W_sep^rigid) · T_n,max^int · K_n^int 는 DEM 입력이 아니다 (참고 값) · δ_c 는 두 정의를 따로 적는다 (답 4)"
+ },
+ "definitions": {
+  "W_sep_rigid": {
+   "unit": "J/m^2",
+   "definition": "Delta E/A at delta = 10 A (plateau); a value only when gate G2 passes",
+   "dem_input": "yes"
+  },
+  "W_sep_rigid_lower_bound": {
+   "unit": "J/m^2",
+   "definition": "Delta E/A at delta = 10 A when gate G2 fails; a lower bound only",
+   "dem_input": "no"
+  },
+  "UBER_W": {
+   "unit": "J/m^2",
+   "definition": "UBER amplitude W fitted to the points with delta <= 6 A; blank when gate G4 fails",
+   "dem_input": "no"
+  },
+  "UBER_l": {
+   "unit": "A",
+   "definition": "UBER length scale l",
+   "dem_input": "no"
+  },
+  "UBER_R2": {
+   "unit": "1",
+   "definition": "R^2 of the UBER fit (gate G4 needs >= 0.99)",
+   "dem_input": "no"
+  },
+  "UBER_RMSE_fit": {
+   "unit": "J/m^2",
+   "definition": "RMSE of (Delta E/A - UBER) over the fitted points (delta <= 6 A)",
+   "dem_input": "no"
+  },
+  "UBER_RMSE_all": {
+   "unit": "J/m^2",
+   "definition": "RMSE of (Delta E/A - UBER) over all main points, including those beyond the fit range",
+   "dem_input": "no"
+  },
+  "T_n_max_int": {
+   "unit": "GPa",
+   "definition": "UBER peak normal traction W/(e l); reference only, not a DEM input",
+   "dem_input": "no"
+  },
+  "K_n_int": {
+   "unit": "GPa/A",
+   "definition": "UBER initial normal stiffness W/l^2; reference only, not a DEM input",
+   "dem_input": "no"
+  },
+  "K_n_int_MPa_per_nm": {
+   "unit": "MPa/nm",
+   "definition": "K_n_int in MPa/nm (1 GPa/A = 1e4 MPa/nm); not a DEM input",
+   "dem_input": "no"
+  },
+  "delta_c99": {
+   "unit": "A",
+   "definition": "card definition: delta at which the UBER curve reaches 0.99 W (= 6.638 l)",
+   "dem_input": "no"
+  },
+  "delta_c_lin": {
+   "unit": "A",
+   "definition": "DEM linear-brittle definition: T_n,max / K_n (= l/e); do not mix with delta_c99",
+   "dem_input": "no"
+  },
+  "kprobe_dW": {
+   "unit": "J/m^2",
+   "definition": "W at delta = 10 A from the denser k probe minus the main-k W (pass if |dW| <= 0.01)",
+   "dem_input": "no"
+  }
+ },
+ "definitions_points_csv": {
+  "delta_A": "opening of the cell-boundary interface (c -> c + delta), A",
+  "dE_per_A_J_m2": "[E(delta) - E(0)] / A, J/m^2",
+  "dE_uber_J_m2": "UBER curve W [1 - (1 + delta/l) exp(-delta/l)] at delta; blank when gate G4 fails",
+  "resid_J_m2": "dE_per_A_J_m2 - dE_uber_J_m2; blank when gate G4 fails",
+  "in_fit": "1 if delta <= 6 A (point used in the UBER fit), else 0",
+  "T_num_GPa": "central difference of Delta E/A, 1 (J/m^2)/A = 10 GPa; blank at the two ends",
+  "T_uber_GPa": "UBER traction (W/l^2) delta exp(-delta/l); blank when gate G4 fails"
+ },
+ "points": [
+  {
+   "delta_A": 0.0,
+   "dE_per_A_J_m2": 0.0,
+   "dE_uber_J_m2": 0.0,
+   "resid_J_m2": 0.0,
+   "in_fit": true,
+   "T_num_GPa": null,
+   "T_uber_GPa": 0.0
+  },
+  {
+   "delta_A": 0.25,
+   "dE_per_A_J_m2": 0.029894771835358745,
+   "dE_uber_J_m2": 0.029397024503894465,
+   "resid_J_m2": 0.0004977473314642794,
+   "in_fit": true,
+   "T_num_GPa": 1.9298106910729762,
+   "T_uber_GPa": 2.088151987870244
+  },
+  {
+   "delta_A": 0.5,
+   "dE_per_A_J_m2": 0.09649053455364881,
+   "dE_uber_J_m2": 0.09430492023162906,
+   "resid_J_m2": 0.0021856143220197466,
+   "in_fit": true,
+   "T_num_GPa": 2.8856058992284153,
+   "T_uber_GPa": 2.9533091651465537
+  },
+  {
+   "delta_A": 0.75,
+   "dE_per_A_J_m2": 0.1741750667967795,
+   "dE_uber_J_m2": 0.1714046046744187,
+   "resid_J_m2": 0.0027704621223607895,
+   "in_fit": true,
+   "T_num_GPa": 3.075420100944931,
+   "T_uber_GPa": 3.132686847845705
+  },
+  {
+   "delta_A": 1.0,
+   "dE_per_A_J_m2": 0.25026153960089537,
+   "dE_uber_J_m2": 0.2479893082150995,
+   "resid_J_m2": 0.002272231385795853,
+   "in_fit": true,
+   "T_num_GPa": 2.895808112152693,
+   "T_uber_GPa": 2.9537418198863685
+  },
+  {
+   "delta_A": 1.25,
+   "dE_per_A_J_m2": 0.31896547240441414,
+   "dE_uber_J_m2": 0.3177488780391501,
+   "resid_J_m2": 0.0012165943652640565,
+   "in_fit": true,
+   "T_num_GPa": 2.5573557211981814,
+   "T_uber_GPa": 2.6109548175909447
+  },
+  {
+   "delta_A": 1.5,
+   "dE_per_A_J_m2": 0.3781293256608044,
+   "dE_uber_J_m2": 0.37811307237984043,
+   "resid_J_m2": 1.625328096399592e-05,
+   "in_fit": true,
+   "T_num_GPa": 1.9835288327422242,
+   "T_uber_GPa": 2.2156309035070216
+  },
+  {
+   "delta_A": 2.0,
+   "dE_per_A_J_m2": 0.46773013486008097,
+   "dE_uber_J_m2": 0.4698235443829996,
+   "resid_J_m2": -0.0020934095229186434,
+   "in_fit": true,
+   "T_num_GPa": 1.4749179817571627,
+   "T_uber_GPa": 1.4773036597624103
+  },
+  {
+   "delta_A": 2.5,
+   "dE_per_A_J_m2": 0.5256211238365207,
+   "dE_uber_J_m2": 0.5290069786196323,
+   "resid_J_m2": -0.003385854783111597,
+   "in_fit": true,
+   "T_num_GPa": 0.9389501171736436,
+   "T_uber_GPa": 0.9234500513881347
+  },
+  {
+   "delta_A": 3.0,
+   "dE_per_A_J_m2": 0.5616251465774453,
+   "dE_uber_J_m2": 0.5652647469216465,
+   "resid_J_m2": -0.003639600344201188,
+   "in_fit": true,
+   "T_num_GPa": 0.4804685382716892,
+   "T_uber_GPa": 0.5541512011444274
+  },
+  {
+   "delta_A": 4.0,
+   "dE_per_A_J_m2": 0.5976914045772741,
+   "dE_uber_J_m2": 0.5991265650579781,
+   "resid_J_m2": -0.001435160480704023,
+   "in_fit": true,
+   "T_num_GPa": 0.252120313490507,
+   "T_uber_GPa": 0.1847711924810662
+  },
+  {
+   "delta_A": 5.0,
+   "dE_per_A_J_m2": 0.6120492092755467,
+   "dE_uber_J_m2": 0.6100938637678468,
+   "resid_J_m2": 0.001955345507699935,
+   "in_fit": true,
+   "T_num_GPa": 0.1020556593444244,
+   "T_uber_GPa": 0.05775791680428692
+  },
+  {
+   "delta_A": 6.0,
+   "dE_per_A_J_m2": 0.618102536446159,
+   "dE_uber_J_m2": 0.6134615158502887,
+   "resid_J_m2": 0.004641020595870238,
+   "in_fit": true,
+   "T_num_GPa": 0.0332916659285909,
+   "T_uber_GPa": 0.01733245227475738
+  },
+  {
+   "delta_A": 8.0,
+   "dE_per_A_J_m2": 0.622036709054124,
+   "dE_uber_J_m2": 0.6147487527663705,
+   "resid_J_m2": 0.007287956287753472,
+   "in_fit": false,
+   "T_num_GPa": 0.012094152670243663,
+   "T_uber_GPa": 0.0014452176004415792
+  },
+  {
+   "delta_A": 10.0,
+   "dE_per_A_J_m2": 0.6229401975142564,
+   "dE_uber_J_m2": 0.6148536901289834,
+   "resid_J_m2": 0.008086507385273056,
+   "in_fit": false,
+   "T_num_GPa": null,
+   "T_uber_GPa": 0.0001129738026706549
+  }
+ ],
+ "gates": {
+  "G0_mem": {
+   "ram_est_max_GB": 25.0,
+   "pass": false
+  },
+  "G3_converged": {
+   "pass": true
+  },
+  "G1_force_delta0": {
+   "Fmax_eVA": 0.13314835891280746,
+   "state": "표지"
+  },
+  "G2_plateau": {
+   "diff_last_two_J_m2": 0.00090348846013244,
+   "pass": true
+  },
+  "G4_uber": {
+   "R2": 0.9998781851133574,
+   "RMSE_fit_J_m2": 0.0024156337720865747,
+   "n_fit": 13,
+   "fit_dmax_A": 6.0,
+   "pass": true
+  },
+  "G5_sanity": {
+   "W_sep_rigid_positive": true,
+   "ref_wad_xie_J_m2": 0.2817,
+   "pass": true
+  },
+  "kprobe": {
+   "dW_J_m2": -5.197903334708265e-05,
+   "pass": true,
+   "k": [
+    3,
+    5,
+    1
+   ]
+  }
+ },
+ "verdict": "게이트 걸림: G0_mem",
+ "W_sep_rigid_J_m2": 0.6229401975142564,
+ "W_sep_rigid_lower_bound_J_m2": null,
+ "uber": {
+  "W_J_m2": 0.6148624292878152,
+  "l_A": 0.7215,
+  "R2": 0.9998781851133574,
+  "RMSE_fit_J_m2": 0.0024156337720865747,
+  "n_fit": 13,
+  "T_max_GPa": 3.1350692568775735,
+  "K_n_GPa_per_A": 11.811506295122538,
+  "K_n_MPa_per_nm": 118115.06295122538,
+  "delta_c99_A": 4.7893170000000005,
+  "delta_c_lin_A": 0.26542501680519565,
+  "RMSE_all_J_m2": 0.0035996725158016695
+ },
+ "d3_note": "D3(BJ) · simple-dftd3 · PBE 매개변수 · 같은 기하에 더함 (사후)",
+ "d3_curve_J_m2": [
+  0.0,
+  0.06121782301835303,
+  0.15576053616262026,
+  0.25785070984922476,
+  0.3557843582487269,
+  0.4441904205348166,
+  0.5209083511512779,
+  0.6394968989169105,
+  0.719065104655467,
+  0.7707235968266454,
+  0.8257074182185528,
+  0.849830497838971,
+  0.8613844666040902,
+  0.8708997692938555,
+  0.8743863060513815
+ ],
+ "uber_d3": {
+  "W_J_m2": 0.8466407197545716,
+  "l_A": 0.7105,
+  "R2": 0.9981096830313085,
+  "RMSE_fit_J_m2": 0.01289596312394633,
+  "n_fit": 13,
+  "T_max_GPa": 4.3836976052962635,
+  "K_n_GPa_per_A": 16.77146452067032,
+  "K_n_MPa_per_nm": 167714.64520670322,
+  "delta_c99_A": 4.716299,
+  "delta_c_lin_A": 0.2613783429523098,
+  "RMSE_all_J_m2": 0.015334812632606075
+ }
+}

@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지�
 date: 2026-12-08
 updated: 2026-12-08
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
-status: 개설 · 카드 초안 개정 2 (proposed · 12-08 · agy 반박 FE 처분 + 사용자 결정 일곱 '다 권고대로') · 계산 0 건 · ⏭ 비준 · 코드는 비준 뒤
+status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ⏭ 코드 (§11) → 0 단계
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -61,7 +61,7 @@ evidenceScope: single-source
 
 ## 3. 계획 — cascade 식 깔때기 (카드 · 결정)
 
-- 카드 `db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json` · 결정 `D-2026-12-08-li2s-cathode-doping-screen` (**proposed** · 계산 0 건).
+- 카드 `db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json` · 결정 `D-2026-12-08-li2s-cathode-doping-screen` (**active** · 사용자 비준 12-08 · 개정 2 그대로 · 계산 0 건).
 
 | 단계 | 무엇 | 도구 | 결과 전 게이트 |
 |---|---|---|---|
@@ -144,4 +144,4 @@ evidenceScope: single-source
   P0 여섯 한 줄씩: ① 8c 둘레 '첫 껍질 안' 홉이 없다 (이분 격자) ② Cu/I · 다공공의 E2 · E3 가 안 정해진다 ③ E1 기준상이 원자 수지를 못 맞춘다 (껍질 LP 로) ④ G0 15 meV/atom = 셀당 1.2 eV (헛문) · E1 · Zr 8c/4b 순서 빠짐 ⑤ G1 이 이온 쪽 약한 근거로 트랙을 닫는다 ⑥ 결과 뒤 손잡이 (순위 규칙 · 명단 · 자르기 · '필요하면' · 홀수 셀 X 접힘).
 - ✅ **사용자 결정 일곱 = 다 권고대로** (12-08 *'다 권고대로 ㅇㅇ'* · 처분표 §3) — ① E2 = 풀어내기 · 검색 N_cap ② E1 껍질 LP · G2 x_ref 0.02 · 세 층 ③ DFT 기준상 vc-relax 예외 (≤ 6 잡 · 허락) ④ G0 문턱 · NEB 1 → 2 ⑤ G1 = 전자만 굳은 문 · 이온은 기록 ⑥ E4 nscf 4×4×4 · +U 는 문장에 쓸 때만 ⑦ 1 단계 명단 · 순위 · K = 초안 표 (기계는 아직 사용자).
 - ✅ **카드 초안 개정 2** (12-08 · 카드 키 `초안_개정_2 (2026-12-08 · 비준 전 · 계산 0 건)`) — §2 E1–E4 다시 씀 · §3 · §4 G0–G4 · 비용 상한 · §4a · 새 절 §11 도구 계획 (코드는 비준 뒤) · §12 1 단계 명단 27 + 내부 대조 둘 · 순위 규칙 (초안).
-- ⏭ **비준** (사용자) — 같이 볼 것: §12 명단 · 뺀 것과 이유 · 순위 열쇠 E_eff = max(탈출 최소, −E2 + 먼 KRA) · K = 5 · E4 +U 의 U 값 · 출처 · UMA NEB 설정 (상 7 · CI · fmax 0.03) · 기계 → 그 다음에 코드.
+- ✅ **비준 12-08** (사용자 *'다 권고대로 할게'* · 비준 네 건 설명 직후 · 739cede4 · 개정 2 그대로 · 계산 0 건) → ⏭ **코드 (§11)** → 0 단계. 비준 때 같이 본 것: §12 명단 · 뺀 것과 이유 · 순위 열쇠 E_eff = max(탈출 최소, −E2 + 먼 KRA) · K = 5 · E4 +U 의 U 값 · 출처 · UMA NEB 설정 (상 7 · CI · fmax 0.03) · 기계 → 그 다음에 코드.

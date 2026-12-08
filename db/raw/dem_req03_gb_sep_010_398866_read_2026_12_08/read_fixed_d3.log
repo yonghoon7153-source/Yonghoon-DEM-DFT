@@ -1,0 +1,41 @@
+{
+ "verdict": "게이트 걸림: G0_mem",
+ "gates": {
+  "G0_mem": {
+   "ram_est_max_GB": 25.0,
+   "pass": false
+  },
+  "G3_converged": {
+   "pass": true
+  },
+  "G1_force_delta0": {
+   "Fmax_eVA": 0.13314835891280746,
+   "state": "표지"
+  },
+  "G2_plateau": {
+   "diff_last_two_J_m2": 0.00090348846013244,
+   "pass": true
+  },
+  "G4_uber": {
+   "R2": 0.9998781851133574,
+   "RMSE_fit_J_m2": 0.0024156337720865747,
+   "n_fit": 13,
+   "fit_dmax_A": 6.0,
+   "pass": true
+  },
+  "G5_sanity": {
+   "W_sep_rigid_positive": true,
+   "ref_wad_xie_J_m2": 0.2817,
+   "pass": true
+  },
+  "kprobe": {
+   "dW_J_m2": -5.197903334708265e-05,
+   "pass": true,
+   "k": [
+    3,
+    5,
+    1
+   ]
+  }
+ }
+}

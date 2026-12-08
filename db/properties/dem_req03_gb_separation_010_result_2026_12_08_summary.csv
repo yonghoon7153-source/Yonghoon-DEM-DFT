@@ -1,0 +1,14 @@
+quantity,value,unit,definition,dem_input
+W_sep_rigid,0.62294,J/m^2,Delta E/A at delta = 10 A (plateau); a value only when gate G2 passes,yes
+W_sep_rigid_lower_bound,,J/m^2,Delta E/A at delta = 10 A when gate G2 fails; a lower bound only,no
+UBER_W,0.614862,J/m^2,UBER amplitude W fitted to the points with delta <= 6 A; blank when gate G4 fails,no
+UBER_l,0.7215,A,UBER length scale l,no
+UBER_R2,0.999878,1,R^2 of the UBER fit (gate G4 needs >= 0.99),no
+UBER_RMSE_fit,0.00241563,J/m^2,RMSE of (Delta E/A - UBER) over the fitted points (delta <= 6 A),no
+UBER_RMSE_all,0.00359967,J/m^2,"RMSE of (Delta E/A - UBER) over all main points, including those beyond the fit range",no
+T_n_max_int,3.13507,GPa,"UBER peak normal traction W/(e l); reference only, not a DEM input",no
+K_n_int,11.8115,GPa/A,"UBER initial normal stiffness W/l^2; reference only, not a DEM input",no
+K_n_int_MPa_per_nm,118115,MPa/nm,K_n_int in MPa/nm (1 GPa/A = 1e4 MPa/nm); not a DEM input,no
+delta_c99,4.78932,A,card definition: delta at which the UBER curve reaches 0.99 W (= 6.638 l),no
+delta_c_lin,0.265425,A,"DEM linear-brittle definition: T_n,max / K_n (= l/e); do not mix with delta_c99",no
+kprobe_dW,-5.1979e-05,J/m^2,W at delta = 10 A from the denser k probe minus the main-k W (pass if |dW| <= 0.01),no
