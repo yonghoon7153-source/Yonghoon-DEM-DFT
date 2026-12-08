@@ -1,0 +1,90 @@
+{
+ "argv": [
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "-B",
+  "-m",
+  "pytest",
+  "--collect-only",
+  "-q",
+  "-p",
+  "no:cacheprovider",
+  "-p",
+  "tests.c4a_callcount",
+  "--rootdir",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+  "--c4a-mode",
+  "collect",
+  "--c4a-allow",
+  "evidence/reil_c4a_impl_20261208/b0/ALLOW_COLLECT_A.json",
+  "--c4a-allow-sha256",
+  "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41",
+  "--c4a-table",
+  "evidence/reil_c4a_impl_20261208/b0/ALLOW_A_TABLE.json",
+  "--c4a-table-sha256",
+  "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76",
+  "--c4a-calls",
+  "evidence/reil_c4a_impl_20261208/b1/calls",
+  "tests/test_c4a_callcount.py",
+  "tests/test_reil_c4_0a.py",
+  "tests/test_reil_c4_0a_fix.py",
+  "tests/test_reil_c4_0b1.py",
+  "tests/test_reil_c4_0b1_fix.py",
+  "tests/test_reil_c4_0b1_fix2.py",
+  "tests/test_reil_c4_0b2.py",
+  "tests/test_reil_c4_0b2_fix.py",
+  "tests/test_reil_c4e.py",
+  "tests/test_reil_c4e1_launch.py",
+  "tests/test_reil_c4e1_runner.py",
+  "tests/test_reil_c4e_fix.py",
+  "tests/test_reil_c4a.py"
+ ],
+ "basis": "요청서 v4 §7 b1 · 원장 §154",
+ "bootstrap_sha256": "a0512f5658b1d80f2ad1cfb49406e723f9a76b07d7015ea7d799d885cd4d41f4",
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "elapsed_s": 4.356,
+ "end_utc": "2026-12-08T07:10:48.319+00:00",
+ "env": {
+  "HOME": "/root",
+  "LANG": "C.UTF-8",
+  "MPLCONFIGDIR": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_mplconfig_20261208",
+  "PATH": "/usr/bin:/bin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "PYTHONPATH": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/pytest_t",
+  "TMPDIR": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_tmp_20261208"
+ },
+ "gate_pre_b1": {
+  "path": "evidence/reil_c4a_impl_20261208/gates/pre_b1.json",
+  "sha256": "da251ba7dd3904daadaf9fb47d505e31a62f64cab992dacdfb4657b4b08f80b1"
+ },
+ "kind": "C4A_STAGE_RUN",
+ "limit_s": 120,
+ "produced": [
+  {
+   "bytes": 141391,
+   "path": "ALLOW_A.json",
+   "sha256": "414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178"
+  },
+  {
+   "bytes": 10518,
+   "path": "B1_RECORD_A.json",
+   "sha256": "046c70855d6d905dd5a6c5d094e048a21cc95113b9d268661c0082389ccee6b3"
+  },
+  {
+   "bytes": 77067,
+   "path": "CALLS_COLLECT_A.json",
+   "sha256": "08b5028d44d4117d8cbc3d1853d56fdd143838e2933c8963f7baca9eb9a03dc8"
+  },
+  {
+   "bytes": 35027,
+   "path": "NODEIDS_A.txt",
+   "sha256": "fe85bd735f209a9ab4c4c645e0f9258c8941aee4d58f5488ca88c7df64097378"
+  }
+ ],
+ "rc": 0,
+ "stage": "b1",
+ "start_utc": "2026-12-08T07:10:43.962+00:00",
+ "stderr_sha256": "151ed0b845d71fc69bf5bbcbde2e5db28cb5998f27828f6ac12fd35a471d1d69",
+ "stdout_sha256": "de05ab8ee5b6aa7947a97be7d02c2f8423ff51401876fd6dc2b40356a8fb70c1",
+ "timed_out": false,
+ "tool_sha256": "dd9385a66fd8be1112dc2bf5eb5b49c81c518c15803bf5b8f25cb71d8472c6a8"
+}

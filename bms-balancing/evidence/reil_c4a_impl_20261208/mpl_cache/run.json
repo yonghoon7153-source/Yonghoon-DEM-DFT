@@ -1,0 +1,33 @@
+{
+ "argv": [
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "-I",
+  "-B",
+  "-c",
+  "import json, sys, time\nt = time.monotonic()\nimport matplotlib, matplotlib.font_manager as fm\nprint(json.dumps({'matplotlib': matplotlib.__version__, 'cachedir': matplotlib.get_cachedir(), 'configdir': matplotlib.get_configdir(),\n                  'n_ttf': len(fm.fontManager.ttflist), 'n_afm': len(fm.fontManager.afmlist), 'elapsed_s': round(time.monotonic() - t, 3),\n                  'executable': sys.executable, 'isolated': sys.flags.isolated, 'dont_write_bytecode': sys.dont_write_bytecode}))\n"
+ ],
+ "basis": "원장 §153 (가) · §154",
+ "cwd": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad",
+ "elapsed_s": 5.748,
+ "end_utc": "2026-12-08T07:09:47.432+00:00",
+ "env": {
+  "HOME": "/root",
+  "MPLCONFIGDIR": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_mplconfig_20261208",
+  "PATH": "/usr/bin:/bin"
+ },
+ "fontconfig_cache_after": null,
+ "fontconfig_cache_before": null,
+ "kind": "C4A_MPL_CACHE_STEP",
+ "mplconfig_files": [
+  {
+   "bytes": 73482,
+   "path": "fontlist-v3.11.0.json",
+   "sha256": "92b1f12d02216593858b775902d999dc28bdd72e0d1ed23b817f45adc11c43a8"
+  }
+ ],
+ "rc": 0,
+ "start_utc": "2026-12-08T07:09:41.684+00:00",
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "stdout_sha256": "a04847a046f9e459b7ae0acc8dd1a788c03ec69c76b95cb69cd1a57553ebf4a7",
+ "tool_sha256": "e5df66e81e6df2544d2806fd2b5f9c41a77d145745d92e659d2a615ea531a0d1"
+}
