@@ -57,7 +57,7 @@ NODE_PATH=<docx 설치 경로> SDCP_DFT_OUT=<출력폴더> node docs/manuscripts
 > | `SDCP_DFT_methods_TableS1.docx` · `sdcp_dft_methods_build.js` | **`Table_S1_DFT_parameters.docx` · `table_s1_build.js`** (2026-09-08) — 제목 "adsorption-energy DFT calculations" · 자가도핑 행 제거 · 분자 계산은 Supplementary Note 2 각주 · Ref 번호 본문 계열 |
 > | 본문 `Computational details` 초안 | `kb/papers/self_doping_dft_paragraph_2026_09_08.md` (분자 ORCA 문단 + 슬랩 문단 두 문장 개정 · 흡착 문단은 **보류 초안**) |
 > | `Methods_DFT_v9_for_coauthors.docx` / `methods_dft_v9_for_coauthors.md` (08-30) | 공저자용 상세판. ⚠ 코드 표기가 **VASP** — 원고·Table S1 은 **QE**. 값 복구 시 맞출 것 (1저자) |
-> | *"Ref. S4 · S5 출처 미정"* | S4(U 6.2) 는 08-23 당일 닫힘(Jain 2011) · AFM 배열은 인용 대상 아님 — 위 문장은 신설 시점 문구다 |
+> | *"Ref. S4 · S5 출처 미정"* | S4(U 6.2) 는 08-23 당일 닫힘(Jain 2011) · AFM 배열은 인용 대상 아님 — 위 문장은 신설 시점 문구다 · ⛔ 12-08: Jain 2011 에 6.2 가 없다 (Table I Ni 6.0 · 인용 틀림 · SDCP v13 점검 §7) |
 >
 > ⛔ E_ads 절대값·0.346 eV 헤드라인은 **인용 보류** (`HZ-sdcp-wave1-absolute-eads`, 마감 카드
 > `db/properties/sdcp_neutral_closed_2026_08_28.json`). 어느 판의 문서든 값을 채우지 않는다.
