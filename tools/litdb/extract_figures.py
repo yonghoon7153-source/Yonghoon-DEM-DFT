@@ -91,6 +91,7 @@ import hashlib
 import io
 import json
 import math
+import multiprocessing
 import os
 import re
 import shutil
@@ -3234,8 +3235,12 @@ FIND_PAGES = 2
 FIND_TITLE_MIN = 25                            # 정규화 (영숫자 소문자) 제목이 이보다 짧으면 제목으로 찾지 않는다 (흔한 말 충돌)
 FIND_TITLE_LEN = 60                            # 정규화 제목 앞 이만큼이 글에 있으면 제목 일치
 FIND_DOI_MIN = 10                              # 정규화 DOI 가 이보다 짧으면 DOI 로 찾지 않는다
+FIND_TIMEOUT = 300.0                           # 후보 한 장의 파일 사실 읽기 · 대조 추출이 각각 이 초를 넘으면 자식 프로세스를 끝내고 '시간 초과 · 대조 안 함'
+#   으로 남긴다 (`_timed` · `--find_timeout`) — 2026-12-08 lab 실측: kang2025 의 후보 한 장 (바탕화면 11 MB · 첫 쪽에 DOI · 제목) 의
+#   dpi 300 dry 추출이 2 시간 반 넘게 안 끝나 43 편 실행이 7 번째 편에 묶였다 (MuPDF 가 C 안에서 돌면 Ctrl-C 도 안 듣는다).
 _HEAD_CACHE = {}                               # 경로 → 첫 쪽들 정규화 글 ('' = 못 읽음)
 REDACTED = "(가림 · 원본이 아닌 듯한 파일)"       # 의심 쪽 파일의 링크 대상 · 첫 쪽 글은 보고에 안 싣는다 (개인 파일일 수 있다 · lab 실측 12-08)
+REDACTED_UNCHECKED = "(가림 · 시간 초과로 대조 못 한 파일)"   # 원본인지 모르는 후보 — 경로는 안 싣고 sha16 · 바이트 · 쪽만 남긴다
 
 
 def _side_of(k):
@@ -3432,10 +3437,78 @@ def _side_names(sources):
     return out
 
 
-def _find_candidates(slug, side, names, figs, roots, dpi, maxpx, skip_sha=(), ident=None, find=False):
+class _CandTimeout(Exception):
+    """`_timed` 의 시간 초과 (후보 한 장의 읽기 · 대조가 제한을 넘었다)."""
+
+
+def _timed(fn, timeout, *args, **kw):
+    """fn(*args, **kw) 를 fork 한 자식 프로세스에서 돌려 timeout 초 안에 끝나면 그 값 (pickle 되는 것) · 넘으면 자식을 끝내고 _CandTimeout.
+    자식에서 난 예외는 RuntimeError ('<이름>: <글>') 로 · 자식이 값 없이 죽으면 RuntimeError ('종료 코드 N').
+    끝낼 때는 SIGTERM → 5 s 뒤에도 살아 있으면 SIGKILL (MuPDF 가 C 안에서 돌면 SIGINT · 파이썬 예외로는 못 세운다).
+    ⛔ 못 하는 것: fork 가 없는 곳 (Windows 원판 파이썬) · timeout 이 None · 0 이하면 시간 제한 없이 이 프로세스에서 돈다 ·
+      부모가 SIGKILL 로 죽으면 돌던 자식이 남을 수 있다 (daemon 정리는 부모가 정상 종료할 때만)."""
+    try:
+        ctx = multiprocessing.get_context("fork")
+    except ValueError:
+        ctx = None
+    if ctx is None or not timeout or timeout <= 0:
+        return fn(*args, **kw)
+    r, w = ctx.Pipe(duplex=False)
+
+    def _child():
+        r.close()
+        try:
+            w.send(("ok", fn(*args, **kw)))
+        except BaseException as e:             # noqa: BLE001 — 자식 안 실패는 다 부모에게 넘긴다
+            try:
+                w.send(("err", f"{type(e).__name__}: {e}"))
+            except Exception:
+                pass
+        finally:
+            w.close()
+    for s_ in (sys.stdout, sys.stderr):        # 버퍼에 남은 줄이 자식 종료 때 한 번 더 써지지 않게
+        try:
+            s_.flush()
+        except Exception:
+            pass
+    p = ctx.Process(target=_child, daemon=True)
+    p.start()
+    w.close()
+    try:
+        if not r.poll(timeout):
+            raise _CandTimeout(f"{timeout:g} s 넘음")
+        try:
+            kind, val = r.recv()
+        except EOFError:
+            p.join(5)
+            raise RuntimeError(f"자식이 값 없이 끝남 (종료 코드 {p.exitcode})") from None
+        if kind != "ok":
+            raise RuntimeError(val)
+        return val
+    finally:
+        r.close()
+        if p.is_alive():
+            p.terminate()
+            p.join(5)
+        if p.is_alive():
+            p.kill()
+        p.join(5)
+
+
+def _cand_check(link, slug, figs, side, dpi, maxpx):
+    """후보 한 장 대조 (`_find_candidates` 가 `_timed` 로 자식 프로세스에서 부른다) → `_source_check` 의 그 쪽 칸 (pickle 되는 dict)."""
+    meta, _sk = extract([link], slug, dry=True, dpi=dpi, maxpx=maxpx)
+    return _source_check(figs, meta["figures"])[side]
+
+
+def _find_candidates(slug, side, names, figs, roots, dpi, maxpx, skip_sha=(), ident=None, find=False, timeout=FIND_TIMEOUT):
     """그 쪽 (본문 / SI) 원본 후보를 roots 에서 찾아 저장 행과 대조 (`--pdf_roots` · `--pdf_find` · 읽기만 · extract 는 dry) →
-    [{path (~ 로 줄임), match ['name' · 'doi' · 'title' · 'sha'], bytes, sha16, pages, stored, same_key, same_page, confirmed, error, _path}]
+    [{path (~ 로 줄임), match ['name' · 'doi' · 'title' · 'sha'], bytes, sha16, pages, stored, same_key, same_page, confirmed, error,
+    timeout, elapsed_s, _path}]
     — 확인된 것 → same_page 많은 차례 (대조 못 한 후보는 맨 뒤). _path = 실제 경로 (`--relink_apply` 용 · 보고 파일에 쓰기 전에 뺀다).
+    시간 제한 (2026-12-08 · `--find_timeout`): 후보마다 파일 사실 읽기 (`_file_facts`) 와 대조 추출 (`_cand_check`) 을 따로 `_timed` 자식에서
+      돌린다 — 넘으면 timeout True · confirmed None (링크를 안 건다) · 경로 가림 (REDACTED_UNCHECKED · 원본인지 모른다) · sha16 · 바이트 · 쪽은 남김.
+      같은 파일 묶기 · 건너뛰기는 그 전에 sha (바이트만 읽는다 · MuPDF 안 씀) 로 한다.
     찾는 길: ① names (지금 링크 이름 · figures.json sources 의 그 쪽 이름) 과 **같은 파일 이름** (대소문자 무시) ② find 면 digest 열쇠
       (ident · `_digest_ident`) 의 DOI · 제목이 첫 FIND_PAGES 쪽 글에 있는 PDF (_HEAD_CACHE — why_gaps 가 미리 읽는다) ·
       'sha' = 찾은 후보의 sha16 이 ident.sha 앞자리와 같음 (찾은 후보에만 붙인다 · 전수 해시 아님).
@@ -3443,7 +3516,8 @@ def _find_candidates(slug, side, names, figs, roots, dpi, maxpx, skip_sha=(), id
       출판사 이름 (예 'adma…-sup-0001' 아닌 것) 도 그 쪽 키 (fS…) 로 잘린다 · confirmed = `_confirmed`.
     skip_sha = 지금 쓰는 파일 sha (같은 파일은 후보가 아니다) · 같은 sha 사본은 하나로 묶고 찾은 사유를 합친다.
     ⛔ 못 하는 것: 이름도 다르고 첫 쪽들에 DOI · 제목이 없는 파일 (스캔본 · 표지 없는 SI) 은 못 찾는다 · 저장 행이 MISMATCH_MIN 개 미만인
-      쪽은 확인 못 한다 (confirmed None) · 후보 하나만 넣은 추출이라 본문 · SI 를 같이 넣었을 때와 키가 다를 수 있다."""
+      쪽은 확인 못 한다 (confirmed None) · 후보 하나만 넣은 추출이라 본문 · SI 를 같이 넣었을 때와 키가 다를 수 있다 ·
+      시간 초과 후보는 원본이어도 안 건다 (사람이 --find_timeout 을 늘려 다시 돌린다) · 후보마다 자식 프로세스 하나 (fork) 를 더 쓴다."""
     idx = _pdf_index(roots)
     cand = {}
     for nm in names:
@@ -3459,31 +3533,52 @@ def _find_candidates(slug, side, names, figs, roots, dpi, maxpx, skip_sha=(), id
     skip = set(x for x in skip_sha if x)
     with tempfile.TemporaryDirectory() as td:
         for i, c in enumerate(sorted(cand)):
-            ff = _file_facts(c)
+            t_c = time.time()
+            try:
+                sha0, n0, _h0 = _sha16(c)      # 바이트만 읽는다 (MuPDF 안 씀 · 안 막힌다) — 같은 파일 묶기 · 건너뛰기를 자식보다 먼저
+            except OSError:
+                sha0, n0 = None, None
+            if sha0 and sha0 in skip:
+                continue
+            if sha0 and sha0 in by_sha:        # 같은 파일 사본 — 사유만 합친다
+                by_sha[sha0]["match"] = sorted(set(by_sha[sha0]["match"]) | cand[c])
+                continue
+            tmo = None
+            if sha0 is None:                   # 못 읽은 파일 (깨진 링크 · 권한 · 클라우드에만 있음) — MuPDF 까지 안 간다
+                ff = _file_facts(c)
+            else:
+                try:
+                    ff = _timed(_file_facts, timeout, c)
+                except _CandTimeout as e:
+                    tmo, ff = f"파일 읽기 {e}", {"bytes": n0, "sha16": sha0, "pages": None, "error": None}
+                except Exception as e:         # 자식 실패 — 행은 남기고 대조는 해 본다
+                    ff = {"bytes": n0, "sha16": sha0, "pages": None, "error": f"{type(e).__name__}: {e}"}
             sha = ff.get("sha16")
-            if sha and sha in skip:
-                continue
-            if sha and sha in by_sha:          # 같은 파일 사본 — 사유만 합친다
-                by_sha[sha]["match"] = sorted(set(by_sha[sha]["match"]) | cand[c])
-                continue
             mt = set(cand[c])
             if sha and any(sha.startswith(x[:16]) or x.startswith(sha) for x in (ident or {}).get("sha") or ()):
                 mt.add("sha")
             row = {"path": _tilde(c), "match": sorted(mt), "bytes": ff["bytes"], "sha16": sha, "pages": ff["pages"],
-                   "error": ff.get("error"), "stored": None, "same_key": None, "same_page": None, "confirmed": None, "_path": c}
+                   "error": ff.get("error"), "stored": None, "same_key": None, "same_page": None, "confirmed": None,
+                   "timeout": False, "elapsed_s": None, "_path": c}
             if not sha:                        # 못 읽은 후보 (깨진 링크 · 클라우드에만 있음 · 권한) — 조용히 버리지 않고 남긴다 (대조는 못 함)
                 row["error"] = row["error"] or "파일 없음 (깨진 링크 · 지워진 파일)"
                 out.append(row)
                 continue
             by_sha[sha] = row
-            link = Path(td) / f"c{i}{' Sup)' if side == 'SI' else ''}.pdf"
-            try:
-                os.symlink(os.path.abspath(c), link)
-                meta, _sk = extract([str(link)], slug, dry=True, dpi=dpi, maxpx=maxpx)
-                sc = _source_check(figs, meta["figures"])[side]
-                row.update(stored=sc["stored"], same_key=sc["same_key"], same_page=sc["same_page"], confirmed=_confirmed(sc))
-            except Exception as e:             # 후보 하나가 깨져도 나머지는 본다
-                row["error"] = f"{type(e).__name__}: {e}"
+            if tmo is None:
+                link = Path(td) / f"c{i}{' Sup)' if side == 'SI' else ''}.pdf"
+                try:
+                    os.symlink(os.path.abspath(c), link)
+                    sc = _timed(_cand_check, timeout, str(link), slug, figs, side, dpi, maxpx)
+                    row.update(stored=sc["stored"], same_key=sc["same_key"], same_page=sc["same_page"], confirmed=_confirmed(sc))
+                except _CandTimeout as e:
+                    tmo = f"대조 추출 {e}"
+                except Exception as e:         # 후보 하나가 깨져도 나머지는 본다
+                    row["error"] = f"{type(e).__name__}: {e}"
+            if tmo is not None:                # 원본인지 모른다 — 경로는 가린다 (개인 파일일 수 있다) · 링크는 안 건다 (confirmed None)
+                row.update(timeout=True, path=REDACTED_UNCHECKED,
+                           error=f"시간 초과 ({tmo}) — 대조 안 함 · 늘리려면 --find_timeout <초>")
+            row["elapsed_s"] = round(time.time() - t_c, 1)
             if row["confirmed"] is False:      # 원본이 아닌 파일 (같은 이름 · DOI 를 인용한 남의 문서) — 경로는 싣지 않는다 (개인 파일일 수 있다)
                 row["path"] = REDACTED
             out.append(row)
@@ -3653,7 +3748,7 @@ def _gap_detail(cause, kr):
     return ""
 
 
-def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, find=False):
+def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, find=False, find_timeout=FIND_TIMEOUT):
     """대상 한 편 → 보고 파일의 논문 항목 (읽기만 · extract 는 dry).
 
     t = `_gap_targets` 의 한 항목 · v = match_inbox 의 그 slug 짝 ({main, si, why}) or None. v 가 없으면 figures.json 의 sources
@@ -3674,7 +3769,7 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, 
             if (paths and scs.get("suspect")) or (not paths and ((scs.get("stored") or 0) >= 1 or names[side])):
                 nm = list(dict.fromkeys([p.name for p in paths] + names[side]))
                 out[side] = _find_candidates(slug, side, nm, t.get("figs"), roots, dpi, maxpx, skip_sha=skip,
-                                             ident=t.get("ident"), find=find)
+                                             ident=t.get("ident"), find=find, timeout=find_timeout)
         return out
     main, si, how = ([Path(p) for p in v["main"]], [Path(p) for p in v["si"]], v["why"]) if v else ([], [], None)
     if not main and not si:
@@ -3816,7 +3911,7 @@ def _why_gaps_paper(t, v, box, dpi=300, maxpx=3000, pages_dir=None, roots=None, 
 
 
 def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_dir=None, roots=None, find=False,
-             relink_apply=False):
+             relink_apply=False, find_timeout=FIND_TIMEOUT):
     """빠진 그림 묶음 진단 (`--why_gaps`) — `--audit` 의 번호 구멍 · 그림 0 개 논문을 한 번에 `--why` 처럼 본다 (읽기만).
 
     ① 대상: `_gap_targets` (번호 구멍 중 digest 가 그 번호를 다루는 것 + 그림 0 개 · `--only` 부분 일치 · `--slug` 정확히)
@@ -3830,7 +3925,8 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
        sources 이름이 있는 쪽) 도 찾는다.
     ⑥ find (`--pdf_find`) = 이름이 달라도 digest 머리의 DOI · 제목이 첫 FIND_PAGES 쪽 글에 있는 PDF 를 후보로 (뿌리 PDF 전부를 한 번 읽는다) ·
        relink_apply (`--relink_apply`) = 확인된 첫 후보 (confirmed True) 로 box 의 링크를 바꿔 건다 (`_apply_relink` · box 는 링크만 든 폴더 ·
-       litdb/inbox 는 거부) — 바꾼 뒤의 진단은 다음 실행에서 본다.
+       litdb/inbox 는 거부) — 바꾼 뒤의 진단은 다음 실행에서 본다 · find_timeout (`--find_timeout` · 기본 FIND_TIMEOUT 초) = 후보 한 장의
+       읽기 · 대조가 이걸 넘으면 끊고 '시간 초과' 로 남긴다 (화면 ⏱ · summary cand_timeouts · `_timed`).
     반환 0 · 보고 파일 · 쪽 그림 폴더가 그림 폴더 · digest 폴더 안이면 2 (쓰지 않는다) · find · relink_apply 인데 roots 가 없거나
       relink_apply 인데 box 가 litdb/inbox 이거나 진짜 PDF 가 들었으면 2 (아무것도 안 쓴다).
     ⛔ 못 하는 것: 크롭을 고치거나 다시 자르지 않는다 (원인만 적는다) · found_now 는 '지금 판으로 다시 돌리면 생긴다' 는 뜻이지 그 크롭이
@@ -3896,14 +3992,15 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
         allp = sorted({c for ps in _pdf_index(roots).values() for c in ps})
         new, bad = _pdf_heads(allp)
         heads = {"files": len(allp), "read": new, "unreadable": bad, "pages": FIND_PAGES, "s": round(time.time() - t_h, 1)}
-        print(f"   --pdf_find: 첫 {FIND_PAGES} 쪽 글 {len(allp)} 개 · 못 읽음 {bad} · {heads['s']} s")
+        print(f"   --pdf_find: 첫 {FIND_PAGES} 쪽 글 {len(allp)} 개 · 못 읽음 {bad} · {heads['s']} s · 후보 한 장 시간 제한 {find_timeout:g} s",
+              flush=True)
     papers, t_all = [], time.time()
     for i, t in enumerate(targets, 1):
         print(f"[{i}/{len(targets)}] {t['slug'][:60]} … ", end="", flush=True)
         t0 = time.time()
         try:
             rec = _why_gaps_paper(t, assign.get(t["slug"]), box, dpi=dpi, maxpx=maxpx, pages_dir=pages_dir, roots=roots,
-                                  find=find)
+                                  find=find, find_timeout=find_timeout)
         except Exception as e:                 # 진단 쪽 결함 — 그 편만 pdf_error 로 남기고 계속
             rec = {"slug": t["slug"], "error": f"{type(e).__name__}: {e}", "keys": [
                 {"key": k, "cause": "pdf_error", "branch": None, "detail": f"진단 오류 {type(e).__name__}: {e}",
@@ -3916,9 +4013,11 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
         rec["elapsed_s"] = round(time.time() - t0, 1)
         papers.append(rec)
         pdf = rec.get("pdf") or {}
+        nto = sum(1 for rows in (rec.get("relink") or {}).values() for r in rows if r.get("timeout"))
         print(f"({len(pdf.get('main', []))}+{len(pdf.get('si', []))} PDF · {rec['elapsed_s']} s) "
               + " · ".join(f"{x['key']} {x['cause']}{'/' + x['branch'] if x.get('branch') else ''}" for x in rec["keys"][:6])
-              + (f" · 외 {len(rec['keys']) - 6}" if len(rec["keys"]) > 6 else ""), flush=True)
+              + (f" · 외 {len(rec['keys']) - 6}" if len(rec["keys"]) > 6 else "")
+              + (f" · ⏱ 후보 시간 초과 {nto}" if nto else ""), flush=True)
     for p in papers:                           # 실제 경로 (_path · 링크 바꾸기 용) 는 보고 파일에 안 싣는다 (확인 못 한 후보 경로는 이미 가렸다)
         for rows in (p.get("relink") or {}).values():
             for r in rows:
@@ -3943,14 +4042,17 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
                     "sides_confirmed": sum(1 for _p, sd, _v in sides
                                            if any(r.get("confirmed") is True for r in (_p.get("relink") or {}).get(sd) or ())),
                     "relinked_done": sum(1 for a in acts if a.get("done")),
-                    "relinked_skipped": sum(1 for a in acts if not a.get("done"))},
+                    "relinked_skipped": sum(1 for a in acts if not a.get("done")),
+                    "cand_timeouts": sum(1 for p in papers for rows in (p.get("relink") or {}).values() for r in rows
+                                         if r.get("timeout"))},
         "mismatch_rule": {"min_stored": MISMATCH_MIN, "frac_same_page": MISMATCH_FRAC},
         "pages_dir": _tilde(Path(pages_dir).resolve()) if pages_dir is not None else None,
         "pages_written": sum(1 for _s, x in keys if x.get("render")),
         "pdf_roots": [_tilde(Path(r).expanduser()) for r in roots] if roots else None,
         "pdf_roots_index": root_stats, "pdf_roots_s": root_s,
         "find": bool(find), "find_rule": {"pages": FIND_PAGES, "title_min": FIND_TITLE_MIN, "title_len": FIND_TITLE_LEN,
-                                          "doi_min": FIND_DOI_MIN} if find else None, "pdf_heads": heads,
+                                          "doi_min": FIND_DOI_MIN, "timeout_s": find_timeout} if find else None, "pdf_heads": heads,
+        "cand_timeout_s": find_timeout if roots else None,
         "relink_apply": bool(relink_apply), "box_resolved": _tilde(box.resolve()) if relink_apply else None,
         "excluded": excluded, "match_notes": notes, "papers": papers}
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -3972,8 +4074,9 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
             return " · 후보 0"
         b = rl[0]
         ok = {True: "✓", False: "✗"}.get(b.get("confirmed"), "?")
+        nt = sum(1 for r in rl if r.get("timeout"))
         return (f" · 후보 {len(rl)} (최선 {ok} {b.get('same_page')}/{b.get('stored')} {'+'.join(b.get('match') or [])} "
-                f"{str(b.get('path'))[-56:]})")
+                f"{str(b.get('path'))[-56:]})" + (f" · ⏱ 시간 초과 {nt}" if nt else ""))
     sus = [(p, side, v) for p, side, v in sides if v.get("suspect")]
     if sus:
         print(f"=== 원본과 다른 듯한 PDF (쪽 {len(sus)} · 편 {report['summary']['papers_pdf_suspect']} · 본문=SI 같은 파일 "
@@ -3999,6 +4102,9 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
         for p in papers:
             if p.get("relinked_error"):
                 print(f"  ⚠ {p['slug'][:40]} 링크 바꾸기 오류: {p['relinked_error']}")
+    if report["summary"]["cand_timeouts"]:
+        print(f"⏱ 후보 시간 초과 {report['summary']['cand_timeouts']} 장 ({find_timeout:g} s) — 대조 안 함 · 링크 안 걸었다 · 경로 가림 "
+              "(sha16 · 바이트 · 쪽은 보고 파일) · 늘리려면 --find_timeout <초>")
     if pages_dir is not None:
         print(f"→ 쪽 그림 {report['pages_written']} 장 · {report['pages_dir']}")
     try:
@@ -6239,6 +6345,62 @@ def selftest():
             chk("★읽기만 (find 를 켜도 · apply 없이): 링크 폴더 · 남의 파일 그대로 · 링크 바꿈 0",
                 _khash(box) == h_box and _khash(store) == h_store and not gk1.get("relinked")
                 and r1.get("summary", {}).get("relinked_done") == 0)
+            # ── 후보 시간 제한 (2026-12-08 lab 실측: 후보 한 장의 dpi 300 dry 추출이 2 시간 반 넘게 안 끝나 43 편 실행이 7 번째 편에 묶였다)
+            in_child_ = _timed(os.getpid, 20) != os.getpid()
+            chk("_timed: 제한 0 이면 이 프로세스 · 있으면 fork 자식 (pid 로 가른다) · 값은 그대로 돌아온다",
+                _timed(os.getpid, 0) == os.getpid() and in_child_ and _timed(sorted, 20, [3, 1, 2]) == [1, 2, 3])
+
+            def _boom():
+                raise ValueError("boom")
+            errs_ = []
+            for fn_, a_ in ((_boom, ()), (os._exit, (3,))):
+                if fn_ is os._exit and not in_child_:   # 자식이 아니면 이 selftest 가 죽는다 — 부르지 않고 실패로 남긴다
+                    errs_.append(None)
+                    continue
+                try:
+                    _timed(fn_, 20, *a_)
+                    errs_.append(None)
+                except Exception as e:
+                    errs_.append(e)
+            chk("⛔음성 _timed: 자식 예외는 RuntimeError ('ValueError: boom') · 값 없이 죽은 자식은 종료 코드를 단 RuntimeError (시간 초과 아님)",
+                isinstance(errs_[0], RuntimeError) and "ValueError: boom" in str(errs_[0])
+                and isinstance(errs_[1], RuntimeError) and "종료 코드 3" in str(errs_[1])
+                and not isinstance(errs_[1], _CandTimeout))
+            alt2 = T / "alt2"
+            _kpdf(alt2 / "slow" / "hang_notes.pdf", f"Reading notes, doi {KDOI}.", ["", "1"])   # 첫 쪽에 DOI 가 있는 남의 파일 · 대조가 안 끝나는 척
+            _g, _ex = globals(), extract
+
+            def _slow_extract(paths, *a_, **k_):
+                if any(os.path.realpath(x).endswith("hang_notes.pdf") for x in paths):
+                    time.sleep(12)
+                return _ex(paths, *a_, **k_)
+            _g["extract"] = _slow_extract
+            buf, t_h0 = io.StringIO(), time.time()
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc_t = why_gaps(box, out_path=rep / "rt.json", dpi=72, maxpx=0, roots=[alt, alt2], find=True, find_timeout=1.5)
+            finally:
+                _g["extract"] = _ex
+            dt_h, left_ = time.time() - t_h0, multiprocessing.active_children()
+            rt = json.loads((rep / "rt.json").read_text(encoding="utf-8")) if (rep / "rt.json").exists() else {"papers": []}
+            gkt = {p_["slug"]: p_ for p_ in rt["papers"]}.get("gk_find") or {}
+            rmt, rst = (gkt.get("relink") or {}).get("본문") or [], (gkt.get("relink") or {}).get("SI") or []
+            hm, hs = [x for x in rmt if x.get("timeout")], [x for x in rst if x.get("timeout")]
+            chk("⛔음성 시간 제한: 대조가 안 끝나는 후보 (첫 쪽에 DOI 가 있는 남의 파일) 는 1.5 s 에 끊고 행으로 남긴다 — 본문 · SI 한 장씩 · "
+                "확인 None · 경로 가림 · sha16 · 쪽 2 남김 · 맨 뒤 · 원본은 그대로 첫 후보 (본문 4/4 · SI 3/3 ✓) · 실행은 끝까지 (< 15 s) · "
+                "자식 안 남음 · 화면 ⏱ · 보고 timeout_s · cand_timeouts 2 · 읽기만",
+                rc_t == 0 and len(hm) == 1 and len(hs) == 1 and len(rmt) == 4 and len(rst) == 4
+                and all(x["confirmed"] is None and x["path"] == REDACTED_UNCHECKED and x["sha16"] and x["pages"] == 2
+                        and "시간 초과" in str(x["error"]) and x["elapsed_s"] is not None for x in hm + hs)
+                and rmt[-1] is hm[0] and rst[-1] is hs[0]
+                and rmt[0]["confirmed"] is True and rmt[0]["same_page"] == 4 and rst[0]["confirmed"] is True
+                and rst[0]["same_page"] == 3 and dt_h < 15 and not left_
+                and re.search(r"\[\d+/\d+\] gk_find … \(.*· ⏱ 후보 시간 초과 2$", buf.getvalue(), re.M)
+                and "⏱ 후보 시간 초과 2 장 (1.5 s)" in buf.getvalue() and "후보 한 장 시간 제한 1.5 s" in buf.getvalue()
+                and (rt.get("find_rule") or {}).get("timeout_s") == 1.5
+                and rt.get("summary", {}).get("cand_timeouts") == 2
+                and "hang_notes" not in (rep / "rt.json").read_text(encoding="utf-8")
+                and _khash(box) == h_box)
             for nm_, kw_ in (("뿌리 없음", dict(find=True)), ("뿌리 없음 apply", dict(relink_apply=True)),
                              ("진짜 PDF 폴더", dict(roots=[alt], find=True, relink_apply=True, box_=realbox)),
                              ("litdb/inbox", dict(roots=[alt], find=True, relink_apply=True, inbox_=True))):
@@ -6297,7 +6459,8 @@ def selftest():
                 rcf == 0 and FS.get(("gm_nosi", "fS3")) == "pdf_not_found")
             argv_keep = sys.argv
             sys.argv = ["extract_figures.py", "--why_gaps", "--slug", "gk_find", "--inbox_dir", str(box), "--why_out",
-                        str(rep / "cli.json"), "--pdf_roots", str(alt), "--pdf_find", "--dpi", "72", "--maxpx", "0"]
+                        str(rep / "cli.json"), "--pdf_roots", str(alt), "--pdf_find", "--dpi", "72", "--maxpx", "0",
+                        "--find_timeout", "7"]
             try:
                 with contextlib.redirect_stdout(io.StringIO()):
                     rc_m = main()
@@ -6306,8 +6469,9 @@ def selftest():
             finally:
                 sys.argv = argv_keep
             cj = json.loads((rep / "cli.json").read_text(encoding="utf-8")) if (rep / "cli.json").exists() else {}
-            chk("★호출부: CLI --pdf_find 가 why_gaps 에 닿는다 (보고 find True · pdf_heads)",
-                rc_m == 0 and cj.get("find") is True and (cj.get("pdf_heads") or {}).get("files") == 4)
+            chk("★호출부: CLI --pdf_find · --find_timeout 이 why_gaps 에 닿는다 (보고 find True · pdf_heads · timeout_s 7)",
+                rc_m == 0 and cj.get("find") is True and (cj.get("pdf_heads") or {}).get("files") == 4
+                and (cj.get("find_rule") or {}).get("timeout_s") == 7.0 and cj.get("cand_timeout_s") == 7.0)
         finally:
             OUT_ROOT, PAPERS, PDF_MAP, INBOX = keep
 
@@ -7469,6 +7633,9 @@ def main():
                     help="--why_gaps --pdf_roots 에서 이름만이 아니라 내용 (digest 머리의 DOI · 제목 · 첫 2 쪽 글) 으로도 원본 후보를 찾는다")
     ap.add_argument("--relink_apply", action="store_true",
                     help="--why_gaps --pdf_roots 에서 확인된 원본 (저장 행 대조 통과) 으로 --inbox_dir (링크만 든 폴더) 의 링크를 바꿔 건다")
+    ap.add_argument("--find_timeout", type=float, default=FIND_TIMEOUT, metavar="SEC",
+                    help=f"--why_gaps --pdf_roots 에서 후보 한 장의 읽기 · 대조 제한 (초 · 기본 {FIND_TIMEOUT:g} · 0 이면 제한 없음) — "
+                         "넘으면 끊고 '시간 초과 · 대조 안 함' 으로 남긴다 (링크 안 건다)")
     ap.add_argument("--fill_gaps", action="store_true",
                     help="빠진 것만 채우는 다시 자르기: --why_gaps 와 같은 대상 중 지금 추출기가 자르는 빠진 키만 figures.json · PNG 에 더한다 "
                          "(기본 미리보기 · --apply 로 쓴다 · 있는 행 · 손작업은 안 건드린다 · --only · --slug 로 좁힌다)")
@@ -7509,7 +7676,7 @@ def main():
             raise SystemExit(f"⛔ {box} 가 없다 — --inbox_dir 로 PDF 폴더를 가리킨다 (랩 WSL: ~/litdb-api/litdb/inbox)")
         return why_gaps(box, only=a.only, slug=a.slug, out_path=a.why_out or None, dpi=a.dpi, maxpx=a.maxpx,
                         pages_dir=Path(a.why_pages).expanduser() if a.why_pages else None, roots=a.pdf_roots,
-                        find=a.pdf_find, relink_apply=a.relink_apply)
+                        find=a.pdf_find, relink_apply=a.relink_apply, find_timeout=a.find_timeout)
     if a.why_pages or a.pdf_roots or a.pdf_find or a.relink_apply:
         print("⚠ --why_pages · --pdf_roots · --pdf_find · --relink_apply 는 --why_gaps 와만 쓴다 — 이번 실행에서는 무시한다")
 
