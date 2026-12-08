@@ -29,35 +29,6 @@
    "blank": 0.959
   },
   {
-   "key": "f2",
-   "kind": "figure",
-   "label": "2",
-   "page": 3,
-   "file": "fig_2.png",
-   "caption": "FIGURE 2 Clustering analysis and stability evaluation. (a) Two-dimensional PCA projection of the reactivity-profile space. Gray points indicate noise identified via HDBSCAN, while colored points denote clusters determined by k-medoids. (b) Mean mutual reaction energies for each cluster against 10 oxide cathodes and 7 sulfide SEs. Error bars represent the 95% confidence interval.",
-   "rotated_deg": 0,
-   "bbox": [
-    95.3,
-    594.5,
-    568.1,
-    678.6
-   ],
-   "w": 1970,
-   "h": 352,
-   "dpi": 300,
-   "src": "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
-   "blank": 0.937,
-   "weak_gfx": {
-    "ink": 0.0168,
-    "thin": 6,
-    "dots": 24,
-    "items": 33,
-    "side": "up",
-    "order": "up→down"
-   },
-   "gap_fill": "2026-12-09 --fill_gaps"
-  },
-  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -292,6 +263,26 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "f2",
+   "file": "fig_2.png",
+   "page": 3,
+   "bbox": [
+    95.3,
+    594.5,
+    568.1,
+    678.6
+   ],
+   "src": "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
+   "caption": "FIGURE 2 Clustering analysis and stability evaluation. (a) Two-dimensional PCA projection of the reactivity-profile spac",
+   "png_sha256": "24da9fb75aae444de50f29f1a900d1c6d7ee00315574a2d7d180eab5856bf559",
+   "date": "2026-12-09",
+   "why": "이 PNG 는 그림 2 의 맨 아래 띠뿐이다 ((a) 가로축 이름 'Principle component 1' · 눈금 · (b) 가로축 물질 이름 · 'Cathodes' · 'SEs' 묶음) — 캡션의 (a) PCA 산점도 · (b) 클러스터별 평균 반응 에너지 막대 본체가 없다 (1970×352 px · 약한 그래픽 문 · ink 0.0168) · 진짜 그림 2 는 아직 안 잘렸다 (p3 · 캡션 위)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_08_review.json",
+   "added_by": "2026-12-09 --fill_gaps (lab 83170055)"
   }
  ]
 }

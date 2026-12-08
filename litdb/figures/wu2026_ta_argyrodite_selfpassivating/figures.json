@@ -389,27 +389,6 @@
    "blank": 0.843
   },
   {
-   "key": "fS15",
-   "kind": "figure",
-   "label": "S15",
-   "page": 19,
-   "file": "fig_S15.png",
-   "caption": "Figure S15. Critical current density (CCD) of the Li/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li cell. The charge/discharge time at each current density was set to 1h.",
-   "rotated_deg": 0,
-   "bbox": [
-    84.0,
-    733.6,
-    513.7,
-    815.0
-   ],
-   "w": 1791,
-   "h": 340,
-   "dpi": 300,
-   "src": "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
-   "blank": 0.429,
-   "gap_fill": "2026-12-09 --fill_gaps"
-  },
-  {
    "key": "fS17",
    "kind": "figure",
    "label": "S17",
@@ -783,6 +762,26 @@
    ],
    "dpi": 300,
    "maxpx": 3000
+  }
+ ],
+ "withdrawn": [
+  {
+   "key": "fS15",
+   "file": "fig_S15.png",
+   "page": 19,
+   "bbox": [
+    84.0,
+    733.6,
+    513.7,
+    815.0
+   ],
+   "src": "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
+   "caption": "Figure S15. Critical current density (CCD) of the Li/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li cell. The charge/discharge time",
+   "png_sha256": "ee92b211687e683d8b5fa5ee79e0689a7de76b6654b68dab9017527be96830af",
+   "date": "2026-12-09",
+   "why": "캡션은 CCD (Li/SE/Li 계단 전류) 인데 PNG 는 단면 SEM · EDS 띠 ('Pristine state' · 'After cycling' · 'Li metal' · 아래 원소 이름 잘림) 다 — 다른 그림 · digest 가 이미 '이 SI 판에서 S15 · S16 · S21 자리가 빈 쪽' 이라고 적었다 (p19 아래 815 pt 앞 띠 · 1791×340 px)",
+   "review": "litdb/_curation/crop_gaps_fill_2026_12_08_review.json",
+   "added_by": "2026-12-09 --fill_gaps (lab 83170055)"
   }
  ]
 }

@@ -358,16 +358,17 @@
    "rotated_deg": 0,
    "bbox": [
     66.0,
-    152.2,
+    186.8,
     524.5,
     557.6
    ],
    "w": 1911,
-   "h": 1690,
+   "h": 1546,
    "dpi": 300,
    "src": "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
-   "blank": 0.953,
-   "gap_fill": "2026-12-09 --fill_gaps"
+   "blank": 0.963,
+   "gap_fill": "2026-12-09 --fill_gaps",
+   "recrop": "2026-12-09 · 위 144 px (본문 줄 'the MD simulation at that temperature.' · 아래는 빈 줄) 를 잘라냈다 (같은 300 dpi 렌더의 부분 · bbox 윗변 152.2 → 186.8 pt) · litdb/_curation/crop_gaps_fill_2026_12_08_review.json"
   },
   {
    "key": "fS5",

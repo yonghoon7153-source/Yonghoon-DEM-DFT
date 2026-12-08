@@ -1,0 +1,352 @@
+{
+ "generated": "2026-12-09",
+ "about": "--fill_gaps 둘째 적용 (lab 커밋 83170055 · 36 장 · 24 편) 을 다 열어 본 판정과 처분 + 같은 블록의 --refresh 미리보기 (refresh_preview_2026_12_08b.log) 판정",
+ "report": "litdb/_curation/crop_gaps_fill_2026_12_08.json",
+ "seen": "36/36 — PNG 를 9 장씩 한 판으로 모아 (긴 변 560 px) 열어 보고 캡션과 대조 · 의심 다섯 장은 가장자리를 원해상도로 다시 봄 (deklerk fS4 위 · ning fS16 아래 · storakers f7 위) · 쪽 그림 (PDF) 은 안 봄 (PDF 는 lab 에만 있다)",
+ "summary": {
+  "ok": 31,
+  "wrong": 2,
+  "cosmetic": 2,
+  "unsure": 1,
+  "wrong_keys": [
+   "park2026 f2",
+   "wu2026 fS15"
+  ],
+  "cosmetic_keys": [
+   "deklerk2018 fS4 (고침)",
+   "ning2023 fS16 (둠)"
+  ],
+  "unsure_keys": [
+   "storakers1997 f7"
+  ]
+ },
+ "verdicts": [
+  {
+   "slug": "adeli2019_halide_substitution_boosting_argyrodite",
+   "key": "f1",
+   "page": 2,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "0c4ddd70efbb999c4382916844b05f8c4f8a6216a1c1ea2a17aad0aa6d92a8c1"
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "key": "fS4",
+   "page": 5,
+   "verdict": "cosmetic",
+   "note": "세 판 다 있음 · 위에 본문 줄 하나 ('the MD simulation at that temperature.') → 위 144 px 잘라냄 (recrop)",
+   "png_sha256_lab": "8e48fced74fca0499567df6d68d468f4a32a18d55ff2cfba0e2ccb9bc56837ab"
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "key": "fS5",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "8df927a6defe4810426a5367ec652a4d2fefd4d4b6ca458debf84b5b519feed7"
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "key": "fS8",
+   "page": 9,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "c16f23a8daaf6a4464561eb1808f6feac40e54f45cd07c52b857af1060f88758"
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "key": "fS12",
+   "page": 13,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "83a9d526fb51b8134c38898f5cfd5829b986c122e46389c8ea6aad8f0d3a715b"
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "key": "fS13",
+   "page": 14,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "e312453af71719e9a3836e961b6e48209ceefa3f528cb69502c3ddc7d2d9b01b"
+  },
+  {
+   "slug": "kim2026_charge_engineered_cnf_binder",
+   "key": "fS21",
+   "page": 22,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "753d96a4091b20407083c883b10dae54c56737d5ba3e287044c589ed6a1d71c5"
+  },
+  {
+   "slug": "klar2016_dp_sand_animation",
+   "key": "f17",
+   "page": 9,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "c1025358654f043ba487b29eeb2c50239ea256584e7e117805bd85011705c3f6"
+  },
+  {
+   "slug": "kurniawan2025_comparative_ensemble_uq_nnip",
+   "key": "f3",
+   "page": 7,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "3079a4d6631e45361efc0344057e91cc6875004f0164d13090d9c845cdd6d2bb"
+  },
+  {
+   "slug": "kurniawan2025_comparative_ensemble_uq_nnip",
+   "key": "f5",
+   "page": 10,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "aa73f60466660c5d00bc75880ba497bef393da6227012db58619ca5068f737b5"
+  },
+  {
+   "slug": "li2026_mci_vs_sei_na3ps4_na_mlip_md",
+   "key": "fS6",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "d425e0627d51451fb415021a010ee04e7853c83634e7b2e72c8e4356bc2ccd72"
+  },
+  {
+   "slug": "mazhnik2019_hardness_fracture_toughness_model",
+   "key": "f1",
+   "page": 3,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "3960e449bc702047ff7a2057df2ee68e3fc1cb7dca8050214094fe5067eaf7a1"
+  },
+  {
+   "slug": "mesarovicfleck2000_dissimilar_elastoplastic_indentation",
+   "key": "f6",
+   "page": 14,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "8093382f56c576d5b367059ed9a71408c0037883c9b21f66198893cb8f1cdecc"
+  },
+  {
+   "slug": "nguyen2020_electrode_tortuosity_factor",
+   "key": "f5",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "009f2a078c00fb4fa6191775dd43a4ff5c8cb771d64c4189912d82a8bbe328fb"
+  },
+  {
+   "slug": "ning2023_dendrite_initiation_propagation_li_ssb",
+   "key": "fS16",
+   "page": 12,
+   "verdict": "cosmetic",
+   "note": "점 넷 · 축 눈금 다 있음 · 가로축 이름 'Stack Pressure (MPa)' 아래 절반이 잘림 → 둠 (PDF 가 있는 lab 에서 아래로 늘려 다시 자르면 됨)",
+   "png_sha256_lab": "0e7a6fe4c00de5a273b39eb10322cb4c6a83231a1c5cc8aeb8bc3a4a14d7abfe"
+  },
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "key": "f2",
+   "page": 3,
+   "verdict": "wrong",
+   "note": "그림 2 의 맨 아래 띠뿐 — (a) PCA 산점도 · (b) 막대 본체가 없다 (1970×352 px · 약한 그래픽 문) → 뺌",
+   "png_sha256_lab": "24da9fb75aae444de50f29f1a900d1c6d7ee00315574a2d7d180eab5856bf559"
+  },
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "key": "f4",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "bb2c769ad7ec7048c90c03b92d5d17ac817353a87af7ed0b4889d1039603a63d"
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "key": "f1",
+   "page": 4,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "27dd197d14bc1a127b6ef99c0bc76da8fc42f55aee6bd5a64724ca61c781b9d3"
+  },
+  {
+   "slug": "patil1987_self_doped_conducting_polymers",
+   "key": "f4",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "b6ee4b2387d3f02ffd86863fdfc720534554da812430111c5bda7e5c5bff667a"
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "key": "f1",
+   "page": 2,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "a3d3c668d0b38d22b34531d67f5c1868e92f65acbd7e2b2eba61e20fda4063ef"
+  },
+  {
+   "slug": "peng2023_ebeam_charging_li_growth",
+   "key": "fS9",
+   "page": 10,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "1e9230fa7e17135098c92866eb64d2fb12f52193ffe0ac52505cbd681ca30993"
+  },
+  {
+   "slug": "petmad2026_lightweight_universal_interatomic_potential_mad",
+   "key": "fS3",
+   "page": 6,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "24c5d3c393c459bd3a91de3f994ab6eb168316d32869056876ebfbca1d3f721e"
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "key": "f2",
+   "page": 5,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "df5468780dcb432d7e179f1b97e8b5bffe2138cf7dd6726e4b3670d8a23a8531"
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "key": "f4",
+   "page": 7,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "e4015102d5a97659ec4515b2c4db172ebb7f7648d716294be05a5e773cd83b5b"
+  },
+  {
+   "slug": "roman2026_operando_void_formation_recovery_li_se_interface",
+   "key": "f5",
+   "page": 8,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "3aa0159a6b662f75951ee471c1ed2c4dda2ad86740d65e21280bda6e3b78304a"
+  },
+  {
+   "slug": "schreiner2020_dem_calendering_lib",
+   "key": "f1",
+   "page": 3,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "661fd733f6072f8a77f3cc3dc5b9f93ac728af02fa3be42fb69ac441c02added"
+  },
+  {
+   "slug": "schwietert2020_redox_activity_vs_electrochemical_stability",
+   "key": "fS5",
+   "page": 14,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "0853f3dd8dd819a09e6cc612a1b29faf63395141d0fe7935e25c7d40debd272f"
+  },
+  {
+   "slug": "shenouda2020_dem_metal_powder_am_liggghts_tutorial",
+   "key": "f1",
+   "page": 30,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "566fabc85b09836e8af3cc42b4bbfaa29fe83a7f7269a1ca57de37faed312e4f"
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "key": "f5",
+   "page": 16,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "3de7e1024cfed555a5a66cd4de6a13dd25b90334ef3929533fec91e94051711b"
+  },
+  {
+   "slug": "storakers1997_similarity_inelastic_contact",
+   "key": "f7",
+   "page": 18,
+   "verdict": "unsure",
+   "note": "스캔본 · 점 · 범례 · 아래 축 있음 · 위 틀 선이 안 보이고 맨 위 점이 가장자리에 붙음 → 위가 조금 잘렸을 수 있다 (쪽 그림으로 확인 필요) · 둠",
+   "png_sha256_lab": "60cab6ac2fdde22b31bf7195c26f344c995325ba395779fc72e8dcd0632f99f0"
+  },
+  {
+   "slug": "wang2022_resistive_decomposing_interfaces_se_alkali_metal",
+   "key": "fS10",
+   "page": 19,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "93248427f5e151ace6f81deb1238f93e25f6b0bb3d41fe3b22ef80526f193b18"
+  },
+  {
+   "slug": "wang2026_layered_li_organic_framework_electrolyte",
+   "key": "fS13",
+   "page": 29,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "64b5db0ae08327293fe065714ecf9ae0d419a0f32f8c82f6652a8b90669baa07"
+  },
+  {
+   "slug": "wang2026_layered_li_organic_framework_electrolyte",
+   "key": "fS22",
+   "page": 38,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "e7902bab7f7b85ee6d17a439ba5b0d3f7f66472b46c7ce16ba9acd95236babc0"
+  },
+  {
+   "slug": "wu2026_ta_argyrodite_selfpassivating",
+   "key": "fS15",
+   "page": 19,
+   "verdict": "wrong",
+   "note": "캡션 = CCD · PNG = 단면 SEM · EDS 띠 (다른 그림 · 아래 원소 이름 잘림) · digest 가 이미 'S15 자리 빈 쪽' → 뺌",
+   "png_sha256_lab": "ee92b211687e683d8b5fa5ee79e0689a7de76b6654b68dab9017527be96830af"
+  },
+  {
+   "slug": "yu2026_pvdf_mos2_anion_solvent_confinement",
+   "key": "fS19",
+   "page": 25,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "c1c129977e9ad6c15785b912aa04e1aae6d4667cc793ed4ab78d8509a39af990"
+  },
+  {
+   "slug": "zaby2026_reliable_conductivity_estimates_md",
+   "key": "fS6",
+   "page": 17,
+   "verdict": "ok",
+   "note": "캡션과 맞음",
+   "png_sha256_lab": "177dddf963731f1d7829af7ffab533ef297314536a069833090a488cb3d1c636"
+  }
+ ],
+ "actions": [
+  {
+   "slug": "park2026_ml_framework_stable_interfaces_assb",
+   "do": "f2 행 · PNG 뺌 (figures.json withdrawn 에 기록 · 다시 잘려도 안 넣는다)"
+  },
+  {
+   "slug": "wu2026_ta_argyrodite_selfpassivating",
+   "do": "fS15 행 · PNG 뺌 (withdrawn 에 기록)"
+  },
+  {
+   "slug": "deklerk2018_diffusion_analysis_md_beta_li3ps4",
+   "do": "fS4 PNG 위 144 px 잘라냄 (같은 300 dpi 렌더의 부분) · bbox 윗변 152.2 → 186.8 · h 1690 → 1546 · blank 다시 잼 (0.963) + recrop 표지"
+  },
+  {
+   "slug": "*",
+   "do": "litdb/figures/_sources.json 장수 다시 씀 (extract_figures._write_sources_index · 769 편)"
+  }
+ ],
+ "how": "한 번 쓰는 스크립트 (저장소 밖) — extract_figures._dump_like 로 figures.json 을 같은 꼴로 다시 씀 · 행 · PNG 대조 (세 편 다 빠진 PNG 0 · 남는 PNG 0)",
+ "digest_check": "두 키 다 오늘 더한 크롭이라 digest 가 이 PNG 를 본 적 없다 · wu2026 digest 는 이미 'S15 · S16 · S21 자리가 빈 쪽' 이라 적었다 — digest 는 안 고친다",
+ "class_note": "틀린 둘은 둘 다 가로로 긴 띠 (가로/세로 5.6 · 5.3 — 나머지 34 장은 3.8 이하) · 12-02 의 zaby fS2 · fS4 · fS17 · luo fS2 도 '다른 그림 (또는 제 그림) 의 띠' 였다 → 띠 크롭은 사람 확인 목록으로 돌리는 검사를 다음 도구 고침에 넣을 후보",
+ "refresh_preview": {
+  "log": "litdb/_curation/refresh_preview_2026_12_08b.log",
+  "compared": "45 편 중 43 편 (비교 못 함 2 · rc 5)",
+  "not_compared": {
+   "lu2024_ligand_channel_ultrafast_li_conduction": "시간 초과 (1800 s)",
+   "yu2025_cng_host_suppress_argyrodite_oxidation_lis": "SIGSEGV (-11) — faulthandler 스택: extract → page.find_tables → page.get_layout → pymupdf.layout (onnx BoxRFDGNN) → page_get_textpage · 우리 코드가 아니라 PyMuPDF 의 표 찾기 안 레이아웃 모델 경로"
+  },
+  "key_changes": "16 편 — → 0 장 네 편 (horst2025 손작업 9 · 원본 빠짐 12 · jeio 손작업 9 · nasa_jsc 손작업 3 · perseverance 손작업 9) 말고 빠지는 키 14 개 (dahari t1 · kim2025 fS3 · kim2026 fS11 · liu2025 fED1 fS15 fS2 fS4 · nam2026 f3 f5 · nasa_jpl f4-5 · ttu fp7 · turyshev f2 · zhang2023 tS1 · zhang2026 fS33) 중 13 개가 manual_crop 행 (추출기가 만든 적 없는 손 크롭) · 남은 liu2025 fED1 은 사람이 'S1' → 'ED1' 로 이름을 바꾼 행 (표지 없음 · digest 4 줄) — 추출기가 퇴행한 키는 0",
+  "apply_scope": "--apply 는 🔒 (손작업 · 원본 빠짐) 편을 건너뛴다 (extract_figures.refresh 2984 줄) → 16 편 중 실제로 덮어쓸 편은 peng2026_er_dn_solvent_screening_csa_methf_lis (80 → 81 · 더함 tS10p4 · 영역 바뀜 여럿) · vanberkel2026_interconnect_bottlenecks (8 → 10 · 더함 t1 t2 · 영역 바뀜 f2 f3 f6 f7 f8) 둘뿐",
+  "verdict": "적용하지 않는다 (지금) — 두 편의 새 크롭을 안 봤다 · 12-02 처럼 lab 이 새 판 크롭을 렌더해 옛 PNG 와 나란히 본 뒤 정한다 · 키는 같고 영역만 옮긴 19 편은 재추출 대상이 아니다 (보고만)"
+ },
+ "follow_ups": [
+  "park2026 그림 2 · 진짜 그래픽 자르기 (p3 · 캡션 위 · 약한 그래픽 문이 아래 띠만 잡은 까닭부터) — PDF 가 있는 lab",
+  "ning2023 fS16 가로축 이름 · storakers1997 f7 위 — lab 쪽 그림으로 보고 필요하면 늘려 다시 자르기 (recrop)",
+  "refresh 적용 판정 — peng2026 · vanberkel2026 새 판 크롭 렌더 (review_sbs) → 옛 · 새 나란히",
+  "비교 못 한 두 편 — yu2025 SIGSEGV · lu2024 시간 초과: PyMuPDF 표 찾기의 레이아웃 모델 경로 (find_tables use_layout) — 그 편만 레이아웃을 끈 비교를 따로 할지 (기존 크롭을 만든 설정과 같아야 비교가 된다 · lab 판 확인부터)",
+  "pdf_mismatch 5 편 (lai2020 · liu2026 · luo2022 · yuan2026 · zhang2026 SI) · pdf_not_found 14 키 — 맞는 SI PDF 가 있어야 한다 (사용자)"
+ ]
+}
