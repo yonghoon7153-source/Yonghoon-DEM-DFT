@@ -1,0 +1,167 @@
+#!/bin/bash
+# test_run_gb_relax_ibb.sh — run_gb_relax_ibb.sbatch 를 가짜 홈 (가짜 pw.x · mpirun · nvidia-smi · ldd · squeue · hostname) 에서 돌려 본다. 돈 · GPU · 네트워크 없음.
+#   bash tools/wad/test_run_gb_relax_ibb.sh   → '시험 N/N'
+#   런타임은 진짜 tools/lib/qe_gpu_runtime.sh (가짜 ldd 가 링크 목록을 흉내낸다) · 가짜 QE 출력은 gb_rigid_separation._fake_relax_out (파이썬 selftest 와 같은 줄 꼴).
+# 보는 것: ① 다 끝남 (기록 꼴 · tmp 지움 · running.txt 지움 · 파이썬 read 가 r0_gate.txt · chain.log 를 읽는다) ② R0 식 없음 · 넘음 · 문턱 그 자리 · 줄 없음 (음성)
+#   ③ 봉인 (R0.txt 고침 · SRC 와 폴더 봉인 다름 · 봉인 밖 입력 · 음성) ④ R1 맞대기 — 같은 가짜 출력에서 실행기 ok_out = 파이썬 r1_check (relax 9 꼴 · scf 2 꼴)
+#   ⑤ pw.x 0 아닌 끝 ⑥ 이어 돌리기 (끝난 단계 건너뜀 · 덜 끝난 단계는 옮기고 처음부터 · 끝까지 돌고 실패한 단계는 다시 안 돎)
+#   ⑦ 중복 실행 가드 (이 폴더의 pw.x · running.txt 의 RUNNING 잡 → 폴더를 안 건드림 · 끝난 잡 · 자기 잡은 통과) ⑧ 런타임 거부 · GPU 수 · CPU 수 · NGPU 값 (음성)
+#   ⑨ 강체 scf 단계 (bfgs 없이 scf 규칙) ⑩ 러너 파일에 주소 · 계정 · 홈 경로 없음
+# 못 하는 것: 진짜 QE · Slurm · GPU · 다른 노드를 시험하지 않는다 (흐름 · 멈춤 규칙 · 기록 꼴만) · 가짜 출력에 없는 QE 줄 꼴은 모른다.
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd); RUNNER=$HERE/run_gb_relax_ibb.sbatch; LIB=$HERE/../lib/qe_gpu_runtime.sh; WATCH=$HERE/../electronic/watch_qe_chain_ibb.sh
+T=$(mktemp -d); ok=0; bad=0
+chk() { if eval "$2"; then ok=$((ok+1)); else bad=$((bad+1)); echo "FAIL [$1] $2"; fi; }
+# 가짜 QE 출력 꼴 (한 번만) + 파이썬 r1_check 판정표
+mkdir -p "$T/outs"
+python3 - "$HERE" "$T/outs" <<'PY' || { echo "가짜 출력을 못 만든다"; exit 1; }
+import os, sys
+sys.path.insert(0, sys.argv[1])
+import gb_rigid_separation as g
+out = sys.argv[2]
+els, pos = ["Li", "S"], [[0.0, 0.0, 1.0], [1.0, 1.0, 2.0]]
+st = [(-100.0, 0.05, 1.0), (-100.001, 0.01, 0.5)]
+f = g._fake_relax_out
+V = {"good": f(els, st, final_pos=pos), "nobfgs": f(els, st, bfgs=False), "maxstep": f(els, st, bfgs=False, maxstep=True),
+     "lastnc": f(els, st, bfgs=False, last_conv=False), "nodone": f(els, st, bfgs=False, done=False),
+     "both": f(els, st, final_pos=pos, maxstep=True), "scfgood": f(els, st[:1], bfgs=False), "scfnc": f(els, st[:1], bfgs=False, last_conv=False),
+     "ncnodone": f(els, st, bfgs=False, last_conv=False, done=False), "donemiss": f(els, st, final_pos=pos, done=False)}
+V["midnc"] = V["good"].replace("convergence has been achieved in  14 iterations", "convergence NOT achieved after 300 iterations: stopping", 1)
+V["noconv"] = V["good"].replace("     convergence has been achieved in  14 iterations", "")   # bfgs · JOB DONE 은 있고 SCF 수렴 줄만 없다
+with open(os.path.join(out, "verdict.txt"), "w") as fh:
+    for k, txt in V.items():
+        p = os.path.join(out, k + ".out")
+        open(p, "w").write(txt)
+        r = g.parse_relax_out(p, len(els))
+        for calc in ("relax", "scf"):
+            fh.write(f"{k} {calc} {int(g.r1_check(r, calc)[0])}\n")
+PY
+mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 어림 (기본 12.00) · KEEP_HOME=1 이면 옛 계산 폴더를 남긴다
+  [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
+  mkdir -p "$T/home/work/pseudo" "$T/src" "$T/repo/tools/lib" "$T/bin" "$T/mpi/lib" "$T/mpi/bin"
+  for i in 01_gb_relax 02_open_relax; do printf "&CONTROL\n    calculation = 'relax'\n    outdir      = './tmp_%s'\n/\n" "$i" > "$T/src/$i.in"; done
+  [ "${WITH_SCF:-0}" = 1 ] && printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n/\n" > "$T/src/03_rigid_d08p00.in"
+  echo '{"mode":"relax","states":[{"tag":"01_gb_relax","state":"gb"},{"tag":"02_open_relax","state":"open"}],"r0":{"per_card_GB":{}}}' > "$T/src/manifest.json"
+  printf 'N=2\nLIMIT_GB=23\nNGPU=1 PER_CARD_GB=10.00 BASIS=시험 한 장\nNGPU=2 PER_CARD_GB=%s BASIS=시험 두 장\nNGPU=3 PER_CARD_GB=none BASIS=식 없음\n' "${R0_2:-12.00}" > "$T/src/R0.txt"
+  (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); echo "0000  Li.pbe-s-van_ak.UPF" > "$T/src/PSEUDO_SHA256"
+  cat > "$T/bin/pw.x" <<EOF
+#!/bin/bash
+f=\$4; n=\$(basename "\$f" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$T/ran.txt"
+cp running.txt "$T/running_seen.txt" 2>/dev/null; echo "\$ESPRESSO_PSEUDO \$OMP_NUM_THREADS" > "$T/env_seen.txt"; echo "\$1 \$2" >> "$T/nk.txt"
+case \$n in 01_*) echo "0, 2000" >> gpumem.csv;; 02_*) echo "0, 3000" >> gpumem.csv;; esac
+v=\$(eval "echo \\\${MODE_\$n:-}"); [ -n "\$v" ] || { grep -q "'scf'" "\$f" && v=scfgood || v=good; }
+cat "$T/outs/\$v.out"; exit "\$(eval "echo \\\${FAKE_RC_\$n:-0}")"
+EOF
+  printf '#!/bin/bash\necho "$2 $3" >> "%s/mpi.txt"\nshift 3; exec "$@"\n' "$T" > "$T/mpi/bin/mpirun"   # --oversubscribe -np N 를 적고 버린 뒤 pw.x
+  : > "$T/mpi/lib/libmpi.so.40"
+  printf '#!/bin/bash\nif [ "${FAKE_LDD_FAIL:-0}" = 1 ]; then echo "	libc.so.6 => /lib/libc.so.6 (0x2)"; else echo "	libmpi.so.40 => %s/mpi/lib/libmpi.so.40 (0x1)"; fi\n' "$T" > "$T/bin/ldd"
+  cat > "$T/bin/nvidia-smi" <<'EOF'
+#!/bin/bash
+case "$*" in *memory.used*) exit 0;; *index,name*) echo "0, FAKE 3090, 0, 24576 MiB";; *) for i in $(seq 0 $(( ${FAKE_NGPU:-1} - 1 ))); do echo "$i"; done;; esac
+EOF
+  printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -j ] && j=$2; shift; done\ncase " ${FAKE_SQ_RUNNING:-} " in *" $j "*) echo RUNNING;; esac\n' > "$T/bin/squeue"
+  printf '#!/bin/bash\necho fakenode\n' > "$T/bin/hostname"
+  chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
+  cp "$LIB" "$T/repo/tools/lib/qe_gpu_runtime.sh"
+  : > "$T/ran.txt"; : > "$T/mpi.txt"; rm -f "$T/running_seen.txt" "$T/env_seen.txt" "$T/nk.txt"
+}
+run() {  # $1 잡 id · 나머지 = 추가 export
+  local id=$1; shift
+  (cd "$T" && env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" SLURM_JOB_NAME=gbrlx SLURM_JOB_ID="$id" \
+     SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" "$@" bash "$RUNNER" > "$T/log_$id.txt" 2>&1); echo $?
+}
+J() { echo "$T/home/work/ibb_jobs/gbrlx_$1"; }
+waitpw() {  # $1 폴더 — 그 폴더를 cwd 로 쓰는 pw.x 가 뜰 때까지 (다른 시험의 pw.x 는 안 센다 · 변이 시험을 나란히 돌린다)
+  local d; d=$(readlink -f "$1")
+  for _ in $(seq 50); do for p in $(pgrep -x pw.x); do [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null)" = "$d" ] && return 0; done; sleep 0.1; done; return 1; }
+watchv() {  # $1 잡 id — 감시 화면 (VERDICT=gates) 의 판정 줄
+  env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" RUN="$(J "$1")" VERDICT=gates KIND="입계 이완" bash "$WATCH" "$1" 2>&1 | grep "^판정"; }
+py() { python3 -c "import json, sys; sys.path.insert(0, '$HERE'); import gb_rigid_separation as g; d = sys.argv[1]; man = json.load(open(d + '/manifest.json')); $1" "$2"; }
+# ① 다 끝남 (NGPU 1 · R0 10.00 ≤ 23)
+mkfake; rc=$(run 101 SLURM_CPUS_PER_TASK=8); R=$(J 101)
+chk 1 '[ "$rc" = 0 ]'; chk 1 'grep -q "^RC=0" "$R/done.txt"'; chk 1 '[ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax " ]'
+chk 1 '[ ! -d "$R/tmp_01_gb_relax" ] && [ ! -d "$R/tmp_02_open_relax" ]'; chk 1 '[ ! -e "$R/STOPPED.txt" ] && [ ! -e "$R/running.txt" ]'
+chk 1 'grep -qx "NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=23 RESULT=통과 BASIS=시험 한 장" "$R/r0_gate.txt"'
+chk 1 'grep -qE "시작 01_gb_relax \(gpumem 줄 0\)$" "$R/chain.log" && grep -qE "시작 02_open_relax \(gpumem 줄 1\)$" "$R/chain.log"'
+chk 1 '[ "$(grep -c "^-np 1$" "$T/mpi.txt")" = 2 ]'; chk 1 '[ -s "$R/R0.txt" ] && [ -s "$R/manifest.json" ] && cmp -s "$R/SHA256SUMS" "$T/src/SHA256SUMS"'
+chk 1 '[ "$(py "s = g._r0_state(d, man); print(s[\"pass\"], {k: round(v, 3) for k, v in s[\"gpumem\"][\"per_state_GiB\"].items()})" "$R")" = "True {'"'"'01_gb_relax'"'"': 1.953, '"'"'02_open_relax'"'"': 2.93}" ]'
+chk 1 'grep -q "R0 NGPU=1 PER_CARD_GB=10.00" "$R/node.txt"'
+chk 1 'grep -qE "^101 fakenode [0-9]+$" "$T/running_seen.txt"'; chk 1 '[ "$(sort -u "$T/nk.txt")" = "-nk 1" ]'; chk 1 '[ "$(cat "$T/env_seen.txt")" = "$T/home/work/pseudo 1" ]'; chk 1 'cmp -s "$R/PSEUDO_SHA256" "$T/src/PSEUDO_SHA256"'
+chk 1 '[ "$(watchv 101)" = "판정   단계 수렴 (카드 R1 꼴) 2/2 ✅ · R0 통과 · 값 · 나머지 게이트는 판독 도구로 (gb_rigid_separation.py read --relax)" ]'
+# ② R0 — 식 없음 (3 장) · 넘음 · 문턱 그 자리 (23.00 통과 · 23.01 걸림) · 줄 없음 (4 장)
+mkfake; rc=$(run 201 NGPU=3 FAKE_NGPU=3); R=$(J 201)
+chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ]'; chk 2 'grep -q "R0 식없음 — NGPU=3 장마다 어림이 없다" "$R/STOPPED.txt" && grep -q "^RC=5" "$R/done.txt"'
+chk 2 'grep -q "^NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=식없음 BASIS=식 없음$" "$R/r0_gate.txt"'; chk 2 '[ "$(py "print(g._r0_state(d, man)[\"pass\"])" "$R")" = False ]'
+R0_2=23.36 mkfake; rc=$(run 202 NGPU=2 FAKE_NGPU=2); R=$(J 202)
+chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "RESULT=넘음" "$R/r0_gate.txt" && grep -q "23.36 GB > 문턱 23 GB" "$R/STOPPED.txt"'; chk 2 '[ "$(py "print(g._r0_state(d, man)[\"pass\"])" "$R")" = False ]'
+R0_2=23.00 mkfake; rc=$(run 203 NGPU=2 FAKE_NGPU=2); chk 2 '[ "$rc" = 0 ] && [ "$(grep -c "^-np 2$" "$T/mpi.txt")" = 2 ]'
+R0_2=23.01 mkfake; rc=$(run 204 NGPU=2 FAKE_NGPU=2); chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ]'
+mkfake; rc=$(run 205 NGPU=4 FAKE_NGPU=4); R=$(J 205)
+chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "^NGPU=4 PER_CARD_GB=none LIMIT_GB=23 RESULT=못읽음 BASIS=$" "$R/r0_gate.txt"'
+mkfake; sed -i '/^LIMIT_GB=/d' "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); rc=$(run 206); R=$(J 206)   # 문턱 줄이 없다 (봉인은 맞다)
+chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "^NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=? RESULT=못읽음 " "$R/r0_gate.txt" && grep -q "LIMIT_GB 가 없다" "$R/STOPPED.txt"'
+# ③ 봉인 — R0.txt 를 봉인 뒤 고침 · 이어 돌리기 폴더 봉인 ≠ SRC 봉인 · 봉인 밖 입력
+mkfake; sed -i 's/^NGPU=1 PER_CARD_GB=10.00/NGPU=1 PER_CARD_GB=1.00/' "$T/src/R0.txt"; rc=$(run 301); R=$(J 301)
+chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q sha256 "$R/STOPPED.txt" && [ ! -e "$R/r0_gate.txt" ]'
+mkfake; rc=$(run 302); OLD=$(J 302); KEEP_HOME=1 R0_2=11.00 mkfake; rc=$(run 303 RUN_DIR="$OLD")
+chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SHA256SUMS 가 다르다" "$OLD/STOPPED.txt"'
+mkfake; rc=$(run 304); OLD=$(J 304); printf "&CONTROL\n/\n" > "$OLD/05_extra.in"; KEEP_HOME=1 mkfake; rc=$(run 305 RUN_DIR="$OLD")
+chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인 밖 입력 05_extra.in" "$OLD/STOPPED.txt"'
+mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "복사 실패 R0.txt" "$(J 307)/STOPPED.txt"'
+mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
+mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
+# ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 1 ] && grep -qx "good relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv; do
+  mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
+  chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
+  [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
+  wv=$(watchv 40); chk "4 감시 $v" "[ \"\$(echo \"$wv\" | grep -c '걸림: 01_gb_relax')\" = \"\$((1 - $want))\" ]"   # 감시 화면 ok_out = 실행기 = r1_check
+done
+for v in scfgood scfnc; do
+  WITH_SCF=1 mkfake; rc=$(run 41 MODE_03_rigid_d08p00=$v); want=$(sed -n "s/^$v scf //p" "$T/outs/verdict.txt")
+  chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
+done
+mkfake; rc=$(run 42 MODE_01_gb_relax=nobfgs); chk 4 'grep -q "bfgs converged 없음" "$(J 42)/STOPPED.txt"'
+mkfake; rc=$(run 43 MODE_01_gb_relax=maxstep); chk 4 'grep -q "최대 스텝" "$(J 43)/STOPPED.txt"'
+mkfake; rc=$(run 44 MODE_01_gb_relax=donemiss); chk 4 'grep -q "STOP 01_gb_relax rc=4 (JOB DONE 없음 — " "$(J 44)/STOPPED.txt"'
+mkfake; rc=$(run 45 MODE_01_gb_relax=noconv); chk 4 'grep -q "STOP 01_gb_relax rc=4 (수렴 줄 없음 — " "$(J 45)/STOPPED.txt"'
+# ⑤ pw.x 가 0 아닌 값으로 끝남 (출력은 멀쩡) → 그 값으로 멈춤 · 뒤 단계 안 돎
+mkfake; rc=$(run 501 FAKE_RC_01_gb_relax=7); chk 5 '[ "$rc" = 7 ] && grep -q "STOP 01_gb_relax rc=7" "$(J 501)/STOPPED.txt" && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "^RC=7 " "$(J 501)/done.txt"'
+# ⑥ 이어 돌리기 — 02 가 덜 끝남 (JOB DONE 없음) → 01 건너뜀 · 02 는 옮기고 처음부터 / 01 이 끝까지 돌고 실패 → 다시 안 돎
+mkfake; rc=$(run 601 MODE_02_open_relax=nodone); OLD=$(J 601); chk 6 '[ "$rc" = 4 ] && [ -d "$OLD/tmp_02_open_relax" ]'
+KEEP_HOME=1 mkfake; rc=$(run 602 RUN_DIR="$OLD")
+chk 6 '[ "$rc" = 0 ] && [ "$(cat "$T/ran.txt")" = 02_open_relax ]'; chk 6 '[ -L "$(J 602)" ] && grep -q "^RC=0" "$OLD/done.txt" && [ ! -e "$OLD/STOPPED.txt" ]'
+chk 6 'ls "$OLD" | grep -q "^02_open_relax.out.incomplete_" && ls "$OLD" | grep -q "^tmp_02_open_relax.incomplete_" && ! grep -q "JOB DONE" "$OLD"/02_open_relax.out.incomplete_*'
+chk 6 'grep -q "건너뜀 01_gb_relax" "$OLD/chain.log" && [ "$(grep -c "시작 02_open_relax" "$OLD/chain.log")" = 2 ]'
+chk 6 '[ "$(py "print({k: round(v, 3) for k, v in g._gpumem_peaks(d, [\"01_gb_relax\", \"02_open_relax\"])[\"per_state_GiB\"].items()})" "$OLD")" = "{'"'"'01_gb_relax'"'"': 1.953, '"'"'02_open_relax'"'"': 2.93}" ]'
+mkfake; rc=$(run 603 MODE_01_gb_relax=nobfgs); OLD=$(J 603); KEEP_HOME=1 mkfake; rc=$(run 604 RUN_DIR="$OLD")
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음)" "$OLD/STOPPED.txt"'
+mkfake; rc=$(run 605 MODE_01_gb_relax=lastnc); OLD=$(J 605); KEEP_HOME=1 mkfake; rc=$(run 606 RUN_DIR="$OLD")
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "다시 돌리지 않는다" "$OLD/STOPPED.txt"'
+mkfake; rc=$(run 607 MODE_01_gb_relax=ncnodone); OLD=$(J 607); KEEP_HOME=1 mkfake; rc=$(run 608 RUN_DIR="$OLD")   # 미수렴 줄이 있으면 JOB DONE 이 없어도 '끝까지 돈 실패'
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음 · SCF 미수렴 · JOB DONE 없음)" "$OLD/STOPPED.txt"'
+# ⑦ 중복 실행 가드 — 이 폴더를 cwd 로 쓰는 pw.x · running.txt 의 RUNNING 잡 → RC 6 · 폴더를 안 건드림 (done.txt 그대로 · STOPPED 없음)
+mkfake; rc=$(run 701); OLD=$(J 701); mkdir -p "$T/guard"; cp "$(command -v sleep)" "$T/guard/pw.x"
+(cd "$OLD" && exec "$T/guard/pw.x" 30) & GP=$!; waitpw "$OLD"
+KEEP_HOME=1 mkfake; rc=$(run 702 RUN_DIR="$OLD"); kill "$GP" 2>/dev/null; wait "$GP" 2>/dev/null
+chk 7 '[ "$rc" = 6 ] && [ ! -s "$T/ran.txt" ] && grep -q "^RC=0" "$OLD/done.txt" && [ ! -e "$OLD/STOPPED.txt" ] && grep -q "중복 실행 가드" "$T/log_702.txt"'
+(cd "$T" && exec "$T/guard/pw.x" 30) & GP=$!; waitpw "$T"   # 다른 폴더의 pw.x 는 막지 않는다 (음성의 거울)
+KEEP_HOME=1 mkfake; rc=$(run 703 RUN_DIR="$OLD"); kill "$GP" 2>/dev/null; wait "$GP" 2>/dev/null; chk 7 '[ "$rc" = 0 ]'
+echo "555 othernode 999" > "$OLD/running.txt"; KEEP_HOME=1 mkfake; rc=$(run 704 RUN_DIR="$OLD" FAKE_SQ_RUNNING=555)
+chk 7 '[ "$rc" = 6 ] && grep -q "^RC=0" "$OLD/done.txt" && grep -q "^555 " "$OLD/running.txt"'
+KEEP_HOME=1 mkfake; rc=$(run 705 RUN_DIR="$OLD" FAKE_SQ_RUNNING=777); chk 7 '[ "$rc" = 0 ] && [ ! -e "$OLD/running.txt" ]'   # 555 는 큐에 없다 → 남은 표지
+echo "706 fakenode 1" > "$OLD/running.txt"; KEEP_HOME=1 mkfake; rc=$(run 706 RUN_DIR="$OLD" FAKE_SQ_RUNNING=706); chk 7 '[ "$rc" = 0 ]'   # 자기 잡 (재대기)
+# ⑧ 런타임 거부 (STOPPED 를 남긴다) · GPU 수 · CPU 수 · NGPU 값 (음성)
+mkfake; rc=$(run 801 FAKE_LDD_FAIL=1); chk 8 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "런타임" "$(J 801)/STOPPED.txt" && grep -q "^RC=2" "$(J 801)/done.txt"'
+mkfake; rc=$(run 802 NGPU=2 FAKE_NGPU=1); chk 8 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "보이는 GPU 1 장 ≠ NGPU=2" "$(J 802)/STOPPED.txt"'
+mkfake; rc=$(run 803 NGPU=2 FAKE_NGPU=2 SLURM_CPUS_PER_TASK=7); chk 8 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "장마다 4–8" "$(J 803)/STOPPED.txt"'
+mkfake; rc=$(run 804 SLURM_CPUS_PER_TASK=9); chk 8 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ]'
+mkfake; rc=$(run 805 NGPU=2 FAKE_NGPU=2 SLURM_CPUS_PER_TASK=16); chk 8 '[ "$rc" = 0 ]'
+mkfake; rc=$(run 806 SLURM_CPUS_PER_TASK=4); chk 8 '[ "$rc" = 0 ]'
+for v in abc 0 5; do mkfake; rc=$(run 807 NGPU=$v FAKE_NGPU=1); chk "8 NGPU=$v" "[ \"$rc\" = 2 ] && [ ! -s \"$T/ran.txt\" ] && grep -q \"NGPU=$v (1–4 만\" \"$(J 807)/STOPPED.txt\""; done   # 장 수 검사에서 (GPU 수 검사까지 안 간다)
+# ⑨ 강체 scf 단계 — bfgs 줄 없이 scf 규칙으로 성공 · 차례 01 → 02 → 03
+WITH_SCF=1 mkfake; rc=$(run 901); chk 9 '[ "$rc" = 0 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax 03_rigid_d08p00 " ] && grep -q "끝 03_rigid_d08p00 (scf" "$(J 901)/chain.log"'
+# ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
+chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
+rm -rf "$T"; echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]

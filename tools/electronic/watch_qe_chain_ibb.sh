@@ -1,22 +1,59 @@
 #!/bin/bash
 # watch_qe_chain_ibb.sh — ibb 의 QE 잡 맞춤 감시 ('서버매니저' ⑤ 화면): 사슬 (01_* → 02_* → 03_* : vc-relax/relax · scf · nscf) 이나 단일 scf (scf.in · 벤치).
 #   watch -n 30 'bash ~/work/ibb_jobs/watch_qe_chain_ibb.sh 383558'
-#   계산 폴더 = RUN (주면 그것) · 아니면 ~/ahj/runs/*_<JOBID> · ~/work/ibb_jobs/*_<JOBID>.
+#   입계 이완 사슬 (tools/wad/run_gb_relax_ibb.sbatch): watch -n 30 'KIND="입계 이완" VERDICT=gates bash $HOME/work/ibb_jobs/watch_qe_chain_ibb.sh <JOBID>'
+#   계산 폴더 = RUN (주면 그것) · 아니면 ~/ahj/runs/*_<JOBID> · ~/work/ibb_jobs/*_<JOBID>. 머리 = '══ <KIND (기본 QE 사슬)> · 잡 <JOBID> · <시각> ══'
 #   재현 판정 기준 (결과 전에 정한 값 · 환경변수):
 #     띠틈 사슬  GAP_REF eV · GAP_TOL eV · VOL_TOL % (기본 = LZO_gap 3.9345 · 0.005 · 0.1)
 #     에너지     E_REF Ry · E_TOL Ry (기본 1e-7) — E_REF 를 주면 이쪽으로 판정 · WALL_REF s · MEM_REF GB 는 나란히 보이기만 (합격선 아님)
-# 보는 것: Slurm 상태 · 단계 표 · 이완 (BFGS 스텝 · 에너지 · 힘 · 압력 · 부피) · scf (반복 · 정확도) · nscf (k 점)
-#          · GPU 메모리 (장 수 · 지금 / 최대 — 장마다) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · 메모리) · 끝나면 판정.
+#     VERDICT=gates  단계마다 수렴만 센다 (카드 R1 꼴 = 실행기 run_gb_relax_ibb.sbatch 의 ok_out) · 값 · 나머지 게이트는 판독 도구로 · VERDICT=none 은 판정 안 함
+# 보는 것: Slurm 상태 · 단계 표 · 이완 (BFGS 스텝 · SCF 수 · 에너지 · 힘 최대 (크기 · 성분 · eV/Å · 마지막 온전한 블록) 와 입력 forc_conv_thr 문턱 ·
+#          압력 · σzz · 부피 (vc-relax 만)) · 쌍극자 (dipfield 입력만 · 마지막 Dipole · 장 보정) · scf (반복 · 정확도) · nscf (k 점) · R0 (r0_gate.txt)
+#          · GPU 메모리 (장 수 · 지금 / 최대 — 장마다 · R0 문턱을 넘으면 ⚠) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · JOB DONE 인데 bfgs 수렴 없음 · 메모리) · 끝나면 판정.
 # 못 하는 것: 계산이 옳은지는 판정하지 않는다 (정해 둔 기준과 대조만) · ETA 없음 · 0N_*.in · scf.in 밖의 입력은 못 본다
-#            · 큐를 떠난 잡은 sacct 한 줄만 · 경고 문자열 목록에 없는 고장은 못 잡는다 · nscf 가 k 점 줄을 안 찍으면 0 으로 보인다.
+#            · 큐를 떠난 잡은 sacct 한 줄만 · 경고 문자열 목록에 없는 고장은 못 잡는다 · nscf 가 k 점 줄을 안 찍으면 0 으로 보인다
+#            · 이완의 '끝' 은 BFGS 만 안다 (damp · fire 는 'bfgs converged' 를 안 찍어 미수렴으로 보인다) · 힘은 원자 줄 수 = 'number of atoms/cell' 인 블록만
+#            · W 같은 판독값은 안 낸다 (gb_rigid_separation.py read --relax) · R0 줄은 실행기의 시작 전 어림이다 (실측은 GPU 줄).
 #   단계 이름 = 두 자리 번호 NN_*.in (00–99) · 9 개 넘으면 한 줄로 센다 · VERDICT=none 이면 끝나도 판정하지 않는다 (값은 판독 도구로) · STOPPED.txt 를 보인다
 #   bash watch_qe_chain_ibb.sh --selftest   # 가짜 출력으로 단계 · 판정 · 경고 길 확인 (음성 포함)
 set +H
 
+cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다 (cut -c 는 바이트)
+calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" 2>/dev/null | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }   # 줄이 없으면 QE 기본값
+ok_out() {  # $1 출력 · $2 calculation — 실행기 run_gb_relax_ibb.sbatch 의 ok_out 과 같은 규칙 (카드 R1 꼴)
+  [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
+  case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
+  return 0
+}
+relax_bad() {  # $1 출력 · $2 calculation — 이완이 끝났는데 BFGS 수렴이 아니다 (최대 스텝 · JOB DONE 인데 'bfgs converged' 없음)
+  case $2 in relax|vc-relax) ;; *) return 1;; esac
+  grep -aq "maximum number of steps has been reached" "$1" && return 0
+  grep -aq "JOB DONE" "$1" && ! grep -aq "bfgs converged" "$1"
+}
+force_max() {  # 마지막 온전한 힘 블록 (원자 줄 수 = 'number of atoms/cell' · 뒤에 Total force · 성분 기여 블록은 뺀다) → '<크기 최대> · <성분 최대>' eV/Å
+  awk 'function ab(x) { return x < 0 ? -x : x }
+    /number of atoms\/cell/ { nat = $NF }
+    /Forces acting on atoms/ { inb = 1; st = 0; k = 0; mn = 0; mc = 0; next }
+    inb == 1 { if ($0 ~ /atom +[0-9]+ +type +[0-9]+ +force += +/) { fx = $(NF-2); fy = $(NF-1); fz = $NF; n2 = sqrt(fx*fx + fy*fy + fz*fz); if (n2 > mn) mn = n2
+                 if (ab(fx) > mc) mc = ab(fx); if (ab(fy) > mc) mc = ab(fy); if (ab(fz) > mc) mc = ab(fz); st = 1; k++; next }
+               else if (st || $0 ~ /[^ \t]/) inb = 2 }
+    /Total force/ { if (inb && k > 0 && (nat == "" || k == nat + 0)) { N = mn; C = mc; have = 1 }; inb = 0 }
+    END { if (have) printf "%.4f · %.4f", N * 25.71104309541616, C * 25.71104309541616 }' "$1"
+}
+forc_thr() {  # 입력의 forc_conv_thr (Ry/Bohr · 없으면 QE 기본 1.0d-3) → eV/Å (QE 는 성분마다 이 값과 견준다)
+  local x; x=$(grep -aoiE "forc_conv_thr *= *[0-9.]+([dDeE][-+]?[0-9]+)?" "$1" 2>/dev/null | head -1 | sed -E 's/.*= *//')
+  awk -v x="${x:-1.0d-3}" 'BEGIN { gsub(/[dD]/, "e", x); printf "%.4f", x * 25.71104309541616 }'
+}
+stress_last() {  # 마지막 stress 블록 → 'P <p> kbar · σzz <zz> kbar' (아래 세 줄이 6 칸이 아니면 σzz —)
+  awk '/total +stress/ { s = NR; p = $NF; z = ""; good = 1; next }
+       s && NR <= s + 3 { if (NF != 6) good = 0; if (NR == s + 3) z = $6 }
+       END { if (s) printf "P %s kbar · σzz %s", p, (good && z != "") ? z " kbar" : "—" }' "$1"
+}
+
 main() {
   local J=$1 q alive R f n m line="" cur="" o calc
   GAP_REF=${GAP_REF:-3.9345}; GAP_TOL=${GAP_TOL:-0.005}; VOL_TOL=${VOL_TOL:-0.1}
-  echo "══ QE 사슬 · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
+  echo "══ ${KIND:-QE 사슬} · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
   q=$(squeue -j "$J" -h -o "%j %T · 경과 %M / 한도 %l · %R" 2>/dev/null)
   if [ -n "$q" ]; then echo "Slurm  $q"
   else echo "Slurm  큐에 없음 · sacct: $(sacct -j "$J" -X -n -o State,Elapsed,ExitCode 2>/dev/null | head -1 | xargs)"; fi
@@ -25,11 +62,12 @@ main() {
   [ -d "$R" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다"; return 0; }
   case $R in "$HOME"/*) echo "폴더   ~${R#$HOME}";; *) echo "폴더   $R";; esac
   cd "$R" || return 0
-  local ntot=0 nd=0 nw=0 nbad=0 run_n="" bad_n=""
+  local ntot=0 nd=0 nw=0 nbad=0 run_n="" bad_n="" nobfgs=""
   for f in $(ls [0-9][0-9]_*.in scf.in 2>/dev/null); do
     n=${f%.in}; ntot=$((ntot+1))
     if [ ! -s "$n.out" ]; then m="대기"; nw=$((nw+1))
     elif grep -aq "convergence NOT achieved" "$n.out"; then m="미수렴"; nbad=$((nbad+1)); bad_n=$n; cur=$n   # QE 는 미수렴에도 JOB DONE 을 찍는다
+    elif relax_bad "$n.out" "$(calc_of "$f")"; then m="미수렴"; nbad=$((nbad+1)); bad_n=$n; cur=$n; nobfgs="$nobfgs $n"   # 이완은 JOB DONE 만으로 끝이 아니다
     elif grep -aq "JOB DONE" "$n.out"; then m="끝"; nd=$((nd+1))
     elif [ $alive = 1 ]; then m="진행"; cur=$n; run_n=$n
     else m="멈춤"; cur=$n; nbad=$((nbad+1)); bad_n=$n; fi
@@ -39,13 +77,22 @@ main() {
   else echo "단계 $line"; fi
   if [ -n "$cur" ]; then
     o=$cur.out
-    calc=$(grep -aoE "calculation *= *'[a-z-]+'" "$cur.in" | grep -oE "[a-z-]+'$" | tr -d "'")
-    calc=${calc:-scf}   # 줄이 없으면 QE 기본값
+    calc=$(calc_of "$cur.in")
     case $calc in
       vc-relax|relax)
-        echo "이완   $calc · BFGS $(grep -a 'number of bfgs steps' "$o" | tail -1 | awk '{print $NF}') 스텝 · SCF $(grep -ac '^!' "$o") 번 · E $(grep -a '^!' "$o" | tail -1 | awk '{print $(NF-1)}') Ry"
-        echo "       힘 $(grep -a 'Total force' "$o" | tail -1 | awk '{print $4}') · P $(grep -a 'P=' "$o" | tail -1 | awk '{print $NF}') kbar · V $(grep -a 'new unit-cell volume' "$o" | tail -1 | sed -E 's/.*\( *([0-9.]+) Ang.*/\1/') Å³ · 정확도 $(grep -a 'estimated scf accuracy' "$o" | tail -1 | awk '{print $(NF-1)}')"
-        grep -aq "bfgs converged" "$o" && echo "       ✅ bfgs converged — 마지막 scf 중";;
+        local fm ps v=""
+        fm=$(force_max "$o"); ps=$(stress_last "$o")
+        [ "$calc" = vc-relax ] && v=" · V $(grep -a 'new unit-cell volume' "$o" | tail -1 | sed -E 's/.*\( *([0-9.]+) Ang.*/\1/') Å³"
+        local bs e1; bs=$(grep -a 'number of bfgs steps' "$o" | tail -1 | awk '{print $NF}'); e1=$(grep -a '^!' "$o" | tail -1 | awk '{print $(NF-1)}')
+        echo "이완   $calc · BFGS ${bs:-—} 스텝 · SCF $(grep -ac '^!' "$o") 번 · E ${e1:-—} Ry"
+        echo "       힘 최대 ${fm:-— · —} eV/Å (크기 · 성분 · 문턱 성분 $(forc_thr "$cur.in")) · Total force $(grep -a 'Total force' "$o" | tail -1 | awk '{print $4}') · ${ps:-P —}$v · 정확도 $(grep -a 'estimated scf accuracy' "$o" | tail -1 | awk '{print $(NF-1)}')"
+        if grep -aqiE "dipfield *= *\.true\." "$cur.in"; then
+          echo "쌍극자 Dipole $(grep -aE '^ +Dipole +-?[0-9]' "$o" | tail -1 | awk '{print $2 " Ry au · " $5 " Debye"}') · 장 보정 $(grep -a 'electric field correction' "$o" | tail -1 | awk '{print $(NF-1)}') Ry (마지막 · dipfield)"
+        fi
+        if grep -aq "bfgs converged" "$o"; then
+          if [ "$calc" = vc-relax ]; then echo "       ✅ bfgs converged — 마지막 scf 중"
+          else echo "       ✅ $(grep -a 'bfgs converged' "$o" | tail -1 | sed -E 's/^ +//')"; fi
+        fi;;
       scf)
         echo "scf    반복 $(grep -ac 'iteration #' "$o") · 정확도 $(grep -a 'estimated scf accuracy' "$o" | tail -1 | awk '{print $(NF-1)}') Ry";;
       nscf)
@@ -53,22 +100,39 @@ main() {
       *) echo "계산   ${calc:-?} · 줄 $(wc -l < "$o")";;
     esac
   fi
-  if [ -s gpumem.csv ]; then
-    local ng; ng=$(awk -F, '{print $1}' gpumem.csv | sort -u | wc -l)
-    local now=""; [ -s done.txt ] || now=" · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB"   # 끝난 잡엔 '지금' 이 없다
-    echo "GPU    ${ng} 장${now} · 최대 $(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}"
+  local r0lim=""
+  if [ -s r0_gate.txt ]; then
+    echo "R0     $(cut -d' ' -f1-4 r0_gate.txt) (실행기 · 시작 전 어림 · 힘 할당까지 · 장마다)"
+    r0lim=$(sed -nE 's/.*LIMIT_GB=([0-9]+(\.[0-9]+)?).*/\1/p' r0_gate.txt | head -1)
   fi
-  grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" [0-9][0-9]_*.out scf.out 2>/dev/null | head -3 | cut -c1-110 | sed 's/^/⚠ 경고 /'
+  if [ -s gpumem.csv ]; then
+    local ng mx; ng=$(awk -F, '{print $1}' gpumem.csv | sort -u | wc -l)
+    mx=$(sort -t, -k2 -n gpumem.csv | tail -1 | awk -F, '{print $2 + 0}')
+    local now=""; [ -s done.txt ] || now=" · 지금 $(tail -n "$ng" gpumem.csv | sort -t, -k2 -n | tail -1 | awk -F, '{printf "%.1f", $2/1024}') GB"   # 끝난 잡엔 '지금' 이 없다
+    echo "GPU    ${ng} 장${now} · 최대 $(awk -v m="$mx" 'BEGIN{printf "%.1f", m/1024}') GB / 24 (장마다)${MEM_REF:+ · 기준 $MEM_REF GB}${r0lim:+ · R0 문턱 $r0lim GB}"
+    [ -n "$r0lim" ] && awk -v m="$mx" -v l="$r0lim" 'BEGIN{exit !(m/1024 > l)}' &&
+      echo "⚠ 경고 GPU 장마다 최대 $(awk -v m="$mx" 'BEGIN{printf "%.2f", m/1024}') GB > R0 문턱 $r0lim GB (판독의 R0 가 걸린다)"
+  fi
+  grep -aiE "Error in routine|convergence NOT achieved|maximum number of steps|cannot allocate|out of memory|CUDA error" [0-9][0-9]_*.out scf.out 2>/dev/null | head -3 | cutu 110 | sed 's/^/⚠ 경고 /'
+  for n in $nobfgs; do grep -aq "maximum number of steps has been reached" "$n.out" || echo "⚠ 경고 $n: JOB DONE 인데 'bfgs converged' 없음 (이완 미수렴 · 카드 R1)"; done
   # 정상 종료에도 stderr 에 찍히는 줄은 거른다: IEEE 예외 알림 · NVHPC 의 'FORTRAN STOP' (코드 없는 것만)
   local BENIGN='IEEE|ieee_|floating-point|^ *FORTRAN STOP *$|^ *$'
-  for f in [0-9][0-9]_*.err scf.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cut -c1-90)"; done
+  for f in [0-9][0-9]_*.err scf.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cutu 90)"; done
   [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
-  [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cut -c1-100)"
+  [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cutu 160)"
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv e w
     if [ "${VERDICT:-}" = none ]; then
       echo "판정   없음 — 이 사슬의 값은 판독 도구로 본다 (사용자가 판독을 부를 때)"
+    elif [ "${VERDICT:-}" = gates ]; then
+      local k=0 kt=0 badl="" nol=""
+      for f in $(ls [0-9][0-9]_*.in scf.in 2>/dev/null); do
+        n=${f%.in}; kt=$((kt+1))
+        if [ ! -s "$n.out" ]; then nol="$nol $n"
+        elif ok_out "$n.out" "$(calc_of "$f")"; then k=$((k+1)); else badl="$badl $n"; fi
+      done
+      echo "판정   단계 수렴 (카드 R1 꼴) $k/$kt$([ "$k" = "$kt" ] && echo " ✅")${badl:+ ⚠ 걸림:$badl}${nol:+ · 안 돎:$nol}$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE 's/.*RESULT=([^ ]+).*/\1/p' r0_gate.txt)") · 값 · 나머지 게이트는 판독 도구로 (gb_rigid_separation.py read --relax)"
     elif [ -n "${E_REF:-}" ]; then
       e=$(grep -ah '^!' [0-9][0-9]_*.out scf.out 2>/dev/null | tail -1 | awk '{print $(NF-1)}')
       w=$(sed -nE 's/.*WALL_S=([0-9]+).*/\1/p' done.txt)
@@ -94,7 +158,7 @@ selftest() {
   chk() { if echo "$out" | grep -q -- "$2"; then ok=$((ok+1)); else bad=$((bad+1)); echo "FAIL [$1] '$2' 없음"; echo "$out" | sed 's/^/    /'; fi; }
   nchk() { if echo "$out" | grep -q -- "$2"; then bad=$((bad+1)); echo "FAIL [$1] '$2' 가 있으면 안 됨"; else ok=$((ok+1)); fi; }
   done_case() {  # $1 폴더 · $2 VBM · $3 CBM · $4 부피 차
-    mk "$1"; for s in 01_vcrelax 02_scf; do echo "JOB DONE" > "$T/$1/$s.out"; done
+    mk "$1"; printf 'bfgs converged in   5 scf cycles and   4 bfgs steps\nJOB DONE\n' > "$T/$1/01_vcrelax.out"; echo "JOB DONE" > "$T/$1/02_scf.out"
     printf "highest occupied, lowest unoccupied level (ev):     %s   %s\nJOB DONE\n" "$2" "$3" > "$T/$1/03_nscf_gap.out"
     echo "volume_A3 new=120.1 ref=120.0 diff_percent=$4" > "$T/$1/volume.txt"; echo "RC=0 WALL_S=900" > "$T/$1/done.txt"; }
   # A 이완 진행 중
@@ -102,7 +166,7 @@ selftest() {
   printf '0, 10240\n0, 15360\n0, 12288\n' > "$T/A/gpumem.csv"
   out=$(FAKE_Q="LZO_gap RUNNING · 경과 5:00 / 한도 4:00:00 · gpu03" RUN=$T/A main 1); chk A "01_vcrelax\[진행\]"; chk A "BFGS 3 스텝"; chk A "P -1.23 kbar"; chk A "V 120.06965"; chk A "최대 15.0 GB"; nchk A "판정"
   # B 끝 · 기준 안 (양성)
-  done_case B 6.7420 10.6765 0.010; out=$(FAKE_Q="" RUN=$T/B main 1); chk B "03_nscf_gap\[끝\]"; chk B "재현 ✅"
+  done_case B 6.7420 10.6765 0.010; out=$(FAKE_Q="" RUN=$T/B main 1); chk B "03_nscf_gap\[끝\]"; chk B "01_vcrelax\[끝\]"; chk B "재현 ✅"; chk B "══ QE 사슬 · 잡 1"; nchk B "R0 "
   # C 띠틈 0.01 eV 어긋남 (음성)
   done_case C 6.7420 10.6865 0.010; out=$(FAKE_Q="" RUN=$T/C main 1); chk C "기준 넘음"
   # D 부피 0.2 % 어긋남 (음성)
@@ -110,16 +174,20 @@ selftest() {
   # E QE 오류 줄 · 큐에 없음 → 멈춤 (음성)
   mk E; printf ' Error in routine cdiaghg (12):\n problems computing cholesky\n' > "$T/E/01_vcrelax.out"; echo "Note: The following floating-point exceptions are signalling: IEEE_UNDERFLOW_FLAG" > "$T/E/01_vcrelax.err"
   out=$(FAKE_Q="" RUN=$T/E main 1); chk E "01_vcrelax\[멈춤\]"; chk E "⚠ 경고"; nchk E "err "
+  # E2 긴 오류 줄 → 경고 줄은 110 글자에서 자른다 (watch 폭 · 끝 표지가 안 보여야 한다 · 음성)
+  printf '     Error in routine c_bands (1): %s ENDMARK\n' "$(printf 'x%.0s' $(seq 1 120))" >> "$T/E/01_vcrelax.out"
+  out=$(FAKE_Q="" RUN=$T/E main 1); chk E2 "⚠ 경고 01_vcrelax.out:     Error in routine c_bands (1): xxx"; nchk E2 "ENDMARK"
   # G 진짜 오류 줄은 err 로 보인다 · B 의 FORTRAN STOP 은 안 보인다 (음성 · 양성)
   mk G; echo "MPI_ABORT was invoked on rank 0" > "$T/G/01_vcrelax.err"; out=$(FAKE_Q="" RUN=$T/G main 1); chk G "err    01_vcrelax.err: MPI_ABORT"
   echo "FORTRAN STOP" > "$T/B/01_vcrelax.err"; out=$(FAKE_Q="" RUN=$T/B main 1); nchk B2 "err "; chk B2 "재현 ✅"
   # H 이완 끝 · scf 진행 중 → 부피 줄은 보이고 판정은 아직 없다
-  mk H; echo "JOB DONE" > "$T/H/01_vcrelax.out"; echo "iteration #  3" > "$T/H/02_scf.out"; echo "volume_A3 new=123.844 ref=123.869 diff_percent=-0.020" > "$T/H/volume.txt"
-  out=$(FAKE_Q="LZO_gap RUNNING · 경과 9:00 / 한도 4:00:00 · gpu02" RUN=$T/H main 1); chk H "부피   volume_A3"; chk H "02_scf\[진행\]"; nchk H "판정"
+  mk H; printf 'bfgs converged in   5 scf cycles and   4 bfgs steps\nJOB DONE\n' > "$T/H/01_vcrelax.out"; echo "iteration #  3" > "$T/H/02_scf.out"; echo "volume_A3 new=123.844 ref=123.869 diff_percent=-0.020" > "$T/H/volume.txt"
+  out=$(FAKE_Q="LZO_gap RUNNING · 경과 9:00 / 한도 4:00:00 · gpu02" RUN=$T/H main 1); chk H "부피   volume_A3"; chk H "02_scf\[진행\]"; chk H "01_vcrelax\[끝\]"; nchk H "판정"
   # I 단일 scf 벤치 · 4 장 · 에너지 기준 안 (양성)
   mkdir -p "$T/I"; echo "  calculation = 'scf'" > "$T/I/scf.in"; printf '!    total energy              =   -2428.95718261 Ry\nJOB DONE\n' > "$T/I/scf.out"; echo "RC=0 WALL_S=900" > "$T/I/done.txt"
   printf '0, 15000\n1, 14000\n2, 14500\n3, 13000\n0, 12000\n1, 11000\n2, 10000\n3, 9000\n' > "$T/I/gpumem.csv"
   out=$(FAKE_Q="" E_REF=-2428.95718263 WALL_REF=1234 MEM_REF=14.4 RUN=$T/I main 1); chk I "scf\[끝\]"; chk I "재현 ✅"; chk I "빠르기 ×1.37"; chk I "4 장 · 최대 14.6 GB"; nchk I "지금"; chk I "기준 14.4 GB"
+  nchk I "⚠ 경고 GPU"; nchk I "R0 문턱"   # r0_gate.txt 가 없으면 문턱과 비교하지 않는다 (빈 문턱과 견주면 늘 '넘음' 이 된다)
   # J 에너지 1e-6 Ry 어긋남 (음성) · 에너지 모드에선 띠틈 줄을 안 찾는다
   mkdir -p "$T/J"; cp "$T/I/scf.in" "$T/I/done.txt" "$T/J/"; printf '!    total energy              =   -2428.95718163 Ry\nJOB DONE\n' > "$T/J/scf.out"
   out=$(FAKE_Q="" E_REF=-2428.95718263 RUN=$T/J main 1); chk J "기준 넘음"; nchk J "띠틈"
@@ -134,8 +202,57 @@ selftest() {
   printf 'convergence NOT achieved after 300 iterations\nJOB DONE.\n' > "$T/L/06_d.out"; echo "STOP 06_d rc=4 (수렴 실패)" > "$T/L/STOPPED.txt"; echo "RC=4 WALL_S=100" > "$T/L/done.txt"
   out=$(FAKE_Q="" VERDICT=none RUN=$T/L main 1); chk M "멈춤/미수렴 1 (06_d)"; chk M "⚠ 멈춤 STOP 06_d"; chk M "판정   없음"; nchk M "띠틈"; nchk M "끝 6"
   # N 짧은 사슬에서 미수렴 칸 (음성 · 옛 화면 꼴)
-  mk N; printf 'JOB DONE\n' > "$T/N/01_vcrelax.out"; printf 'convergence NOT achieved\nJOB DONE\n' > "$T/N/02_scf.out"
-  out=$(FAKE_Q="" RUN=$T/N main 1); chk N "02_scf\[미수렴\]"; nchk N "02_scf\[끝\]"
+  mk N; printf 'bfgs converged in   2 scf cycles and   1 bfgs steps\nJOB DONE\n' > "$T/N/01_vcrelax.out"; printf 'convergence NOT achieved\nJOB DONE\n' > "$T/N/02_scf.out"
+  out=$(FAKE_Q="" RUN=$T/N main 1); chk N "02_scf\[미수렴\]"; nchk N "02_scf\[끝\]"; chk N "01_vcrelax\[끝\]"
+  # O 입계 이완 사슬 — 01 끝 · 02 (열림 · dipfield · forc_conv_thr 5.0d-4) 진행: 힘 = 마지막 온전한 블록 (성분 기여 줄 · 덜 쓴 블록은 뺀다) · σzz · 쌍극자 · R0 · KIND
+  mkdir -p "$T/O"; printf "  calculation = 'relax'\n" > "$T/O/01_gb_relax.in"; printf "  calculation = 'relax'\n  forc_conv_thr = 5.0d-4\n  dipfield    = .true.\n" > "$T/O/02_open_relax.in"
+  printf '     convergence has been achieved in  14 iterations\n     bfgs converged in   3 scf cycles and   2 bfgs steps\n     JOB DONE.\n' > "$T/O/01_gb_relax.out"
+  local FB='     Forces acting on atoms (cartesian axes, Ry/au):\n\n'
+  printf "     number of atoms/cell      =            2\n${FB}     atom    1 type  1   force =     0.00300000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000   -0.00300000\n\n     Total force =     0.004243     Total SCF correction =     0.000001\n     convergence has been achieved in  14 iterations\n!    total energy              =    -500.12345678 Ry\n        Dipole          -0.0030 Ry au,         -0.0076 Debye\n        Dipole field     0.0000 Ry au,\n     electric field correction =      -0.00002000 Ry\n${FB}     atom    1 type  1   force =     0.00097240    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00090000   -0.00099000\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force =     0.05000000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000    0.00000000\n\n     Total force =     0.001200     Total SCF correction =     0.000001\n\n          total   stress  (Ry/bohr**3)                   (kbar)     P=       -0.33\n  -0.00000680   0.00000000   0.00000000         -1.00        0.00        0.00\n   0.00000000  -0.00000680   0.00000000          0.00       -1.00        0.00\n   0.00000000   0.00000000   0.00000068          0.00        0.00        1.00\n\n     number of bfgs steps   =    2\n${FB}     atom    1 type  1   force =     0.90000000    0.00000000    0.00000000\n" > "$T/O/02_open_relax.out"
+  echo "NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=23 RESULT=통과 BASIS=시험" > "$T/O/r0_gate.txt"; printf '0, 20000\n' > "$T/O/gpumem.csv"
+  out=$(FAKE_Q="gbrlx010 RUNNING · 경과 9:00:00 / 한도 6-00:00:00 · gpu02" KIND="입계 이완" RUN=$T/O main 1)
+  chk O "══ 입계 이완 · 잡 1 · "; chk O "01_gb_relax\[끝\]  02_open_relax\[진행\]"; chk O "이완   relax · BFGS 2 스텝 · SCF 1 번 · E -500.12345678 Ry"
+  chk O "힘 최대 0.0344 · 0.0255 eV/Å (크기 · 성분 · 문턱 성분 0.0129)"; chk O "P -0.33 kbar · σzz 1.00 kbar"; nchk O "Å³"
+  chk O "쌍극자 Dipole -0.0030 Ry au · -0.0076 Debye · 장 보정 -0.00002000 Ry"; chk O "R0     NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=23 RESULT=통과"
+  chk O "최대 19.5 GB / 24 (장마다) · R0 문턱 23 GB"; nchk O "⚠"; nchk O "판정"
+  # O2 원자 줄 수 ≠ 'number of atoms/cell' 이면 그 블록을 안 쓴다 · 문턱 기본 (forc_conv_thr 없음) · stress 아래 줄이 6 칸이 아니면 σzz — (음성)
+  sed -i 's/number of atoms\/cell      =            2/number of atoms\/cell      =            3/; s/^   0.00000000  -0.00000680   0.00000000.*/   0.0   0.0/' "$T/O/02_open_relax.out"
+  printf "  calculation = 'relax'\n" > "$T/O/02_open_relax.in"
+  out=$(FAKE_Q="gbrlx010 RUNNING · 경과 9:00:00 / 한도 6-00:00:00 · gpu02" RUN=$T/O main 1); chk O2 "힘 최대 — · — eV/Å (크기 · 성분 · 문턱 성분 0.0257)"; chk O2 "σzz —"; nchk O2 "쌍극자"
+  # V 이완 진행 · 'bfgs converged' 는 찍혔고 JOB DONE 전 (끝 좌표 쓰는 중) · bfgs 스텝 줄 없음 → ✅ 줄 · 'BFGS — 스텝'
+  mkdir -p "$T/V"; printf "  calculation = 'relax'\n" > "$T/V/01_gb_relax.in"; printf '     convergence has been achieved in  14 iterations\n     bfgs converged in   3 scf cycles and   2 bfgs steps\n' > "$T/V/01_gb_relax.out"
+  out=$(FAKE_Q="gbrlx010 RUNNING · 경과 1:00:00 / 한도 6-00:00:00 · gpu02" RUN=$T/V main 1); chk V "01_gb_relax\[진행\]"; chk V "       ✅ bfgs converged in   3 scf cycles and   2 bfgs steps"; chk V "BFGS — 스텝 · SCF 0 번 · E — Ry"
+  # X 이완 진행 · SCF 둘 · BFGS 스텝 둘 → 스텝 · 에너지는 마지막 값 (처음 값이 아니다 · 음성)
+  mkdir -p "$T/X"; printf "  calculation = 'relax'\n" > "$T/X/01_gb_relax.in"
+  printf '!    total energy              =    -500.10000000 Ry\n     number of bfgs steps   =    1\n!    total energy              =    -500.20000000 Ry\n     number of bfgs steps   =    2\n' > "$T/X/01_gb_relax.out"
+  out=$(FAKE_Q="gbrlx010 RUNNING · 경과 1:00:00 / 한도 6-00:00:00 · gpu02" RUN=$T/X main 1); chk X "이완   relax · BFGS 2 스텝 · SCF 2 번 · E -500.20000000 Ry"
+  # P 이완이 JOB DONE 인데 'bfgs converged' 없음 → 끝이 아니라 미수렴 · 경고 (음성)
+  mkdir -p "$T/P"; cp "$T/O/01_gb_relax.in" "$T/O/02_open_relax.in" "$T/P/"; printf '     convergence has been achieved in  14 iterations\n     JOB DONE.\n' > "$T/P/01_gb_relax.out"
+  out=$(FAKE_Q="" RUN=$T/P main 1); chk P "01_gb_relax\[미수렴\]"; nchk P "01_gb_relax\[끝\]"; chk P "⚠ 경고 01_gb_relax: JOB DONE 인데 'bfgs converged' 없음"
+  # Q 최대 스텝 (JOB DONE 있음 · bfgs 줄이 같이 있어도) → 미수렴 · 경고는 한 번 (음성)
+  printf '     bfgs converged in  50 scf cycles and  49 bfgs steps\n     The maximum number of steps has been reached.\n     JOB DONE.\n' > "$T/P/01_gb_relax.out"
+  out=$(FAKE_Q="" RUN=$T/P main 1); chk Q "01_gb_relax\[미수렴\]"; chk Q "⚠ 경고 01_gb_relax.out:     The maximum number of steps"; nchk Q "JOB DONE 인데"
+  # R VERDICT=gates — 다 수렴 → 2/2 ✅ · R0 통과 / 하나가 bfgs 없음 → 1/2 걸림 · 값 (J/m²) 은 안 낸다 (양성 · 음성)
+  mkdir -p "$T/R"; cp "$T/O/01_gb_relax.in" "$T/O/01_gb_relax.out" "$T/O/r0_gate.txt" "$T/R/"; cp "$T/O/01_gb_relax.in" "$T/R/02_open_relax.in"; cp "$T/O/01_gb_relax.out" "$T/R/02_open_relax.out"
+  echo "RC=0 WALL_S=900" > "$T/R/done.txt"; printf '0, 23700\n' > "$T/R/gpumem.csv"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R "판정   단계 수렴 (카드 R1 꼴) 2/2 ✅ · R0 통과"; nchk R "J/m"; nchk R "띠틈"
+  chk R "⚠ 경고 GPU 장마다 최대 23.14 GB > R0 문턱 23 GB"
+  printf '     convergence has been achieved in  14 iterations\n     JOB DONE.\n' > "$T/R/02_open_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R2 "2 ⚠ 걸림: 02_open_relax"; nchk R2 "✅"
+  # R3 수렴 줄 · bfgs converged 는 있고 JOB DONE 이 없다 (끝 좌표 쓰다 끊김) → 걸림 (음성 · 실행기 ok_out 과 같다)
+  printf '     convergence has been achieved in  14 iterations\n     bfgs converged in   3 scf cycles and   2 bfgs steps\n' > "$T/R/02_open_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R3 "1/2 ⚠ 걸림: 02_open_relax"; nchk R3 "2/2"; chk R3 "02_open_relax\[멈춤\]"
+  # S GPU 최대가 R0 문턱 그 자리 (23 GB = 23552 MiB) → 경고 없음 (문턱은 '넘음' 만)
+  printf '0, 23552\n' > "$T/R/gpumem.csv"; out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); nchk S "R0 문턱 23 GB (판독"
+  # U 긴 한국어 멈춤 줄 · 경고 줄 → 잘라도 UTF-8 이 온전하다 (cut -c 는 바이트라 반쪽 글자가 남았다 · 음성) · 안 돈 단계는 '걸림' 이 아니다
+  mkdir -p "$T/U"; cp "$T/O/01_gb_relax.in" "$T/O/02_open_relax.in" "$T/U/"; echo "RC=5 WALL_S=0" > "$T/U/done.txt"
+  echo "STOP: R0 식없음 — NGPU=3 장마다 어림이 없다 (R0.txt — 이 장 수의 식을 1저자가 정한다) · 카드: 넘으면 멈추고 장 수를 묻는다 (r0_gate.txt)" > "$T/U/STOPPED.txt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/U main 1); chk U "⚠ 멈춤 STOP: R0 식없음"; chk U "0/2 · 안 돎: 01_gb_relax 02_open_relax"; nchk U "걸림"
+  if command -v iconv >/dev/null 2>&1; then
+    for w in 100 101 102 160 161 162; do x=$(echo "$out" | grep -a "^⚠ 멈춤" | cutu $w); echo "$x" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1 && ok=$((ok+1)) || { bad=$((bad+1)); echo "FAIL [U] cutu $w 가 UTF-8 을 깬다"; }; done
+    x=$(echo "가나다라" | cut -c1-4); if echo "$x" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1; then bad=$((bad+1)); echo "FAIL [U] 음성 — cut -c 가 반쪽 글자를 안 만든다 (시험이 헛것)"; else ok=$((ok+1)); fi
+    x=$(echo "$out" | grep -a "^⚠ 멈춤"); [ -n "$x" ] && echo "$x" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1 && ok=$((ok+1)) || { bad=$((bad+1)); echo "FAIL [U] 멈춤 줄이 UTF-8 이 아니다"; }
+  fi
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

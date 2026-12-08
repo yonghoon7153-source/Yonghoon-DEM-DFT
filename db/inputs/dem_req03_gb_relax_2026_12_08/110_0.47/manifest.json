@@ -1,0 +1,151 @@
+{
+ "tool": "tools/wad/gb_rigid_separation.py",
+ "mode": "relax",
+ "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+ "card_key": "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)",
+ "theta_card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+ "decision": "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+ "name": "110_0.47",
+ "source": "110_0.47.json",
+ "source_path": "db/inputs/dem_req03_gb_sep_2026_12_07/source/110_0.47.json",
+ "source_sha256": "cacc28e5b1dad0105bc9581965a0008d144da6c8cf53e00c8bfad4e08e9e31da",
+ "source_repo": "caneparesearch/project_grainboundary @ 1497dd208fdd (MIT)",
+ "boundary": "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)",
+ "gb_type": "⟨100⟩ 법선 같은 방위 (Σ1)",
+ "gb_type_check": "이 도구는 입계 꼴을 확인하지 않는다 — 받은 글을 옮겨 적는다 (점검 함수는 θ 도구 gb_csl_bicrystal.py 몫)",
+ "nat": 208,
+ "area_A2": 103.944005,
+ "c0_A": 39.510461,
+ "composition": {
+  "Cl": 16,
+  "Li": 96,
+  "P": 16,
+  "S": 80
+ },
+ "reduction": null,
+ "ps4": {
+  "P": 16,
+  "S_per_P": 4,
+  "cutoff_A": 2.6,
+  "bonds_across_open_plane": 0
+ },
+ "open_interface": "셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · 열린 상태 c → c + 10 Å",
+ "settings": {
+  "functional": "PBE (vdW 없음 · Xie 2024 와 같다)",
+  "ecutwfc_Ry": 52,
+  "ecutrho_Ry": 520,
+  "occupations": "smearing gaussian 0.01 Ry",
+  "conv_thr_Ry": 1e-08,
+  "mixing": "local-TF · beta 0.2 · ndim 8",
+  "electron_maxstep": 300,
+  "k_rule": "n_i = ceil(20.0 Å / |a_i|) (주) · ceil(30.0 Å / |a_i|) (탐침) · c 방향 1",
+  "pseudo": "GBRV v1.4 USPP (Cl · Li · S) + pslibrary 1.0.0 (P)",
+  "relax": "relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · 셀 고정 (이온만) · tstress · tprnfor",
+  "dipfield": "열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · 진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)",
+  "nstep": "카드에 없음 → QE 기본 (relax 50)"
+ },
+ "gates": {
+  "R0_mem_per_card_GB": 23.0,
+  "R2_force_eVA": 0.026,
+  "R3_tol_J_m2": 0.01,
+  "R4_B_GPa": 21.7,
+  "R4_tol_J_m2": 0.01,
+  "R5_flag_J_m2": 0.005,
+  "setting_tol_J_m2": 0.1,
+  "control_tol_meV": 2.0,
+  "G1_force_flag_eVA": 0.1,
+  "G1_force_stop_eVA": 0.3,
+  "G2_plateau_abs_J_m2": 0.005,
+  "G2_plateau_rel": 0.02
+ },
+ "ref_wad_xie_J_m2": 0.56,
+ "k": [
+  2,
+  3,
+  1
+ ],
+ "dipole_open": {
+  "tefield": true,
+  "dipfield": true,
+  "edir": 3,
+  "eamp": 0.0,
+  "emaxpos": 0.88812,
+  "eopreg": 0.0202,
+  "region_A": [
+   43.9712,
+   44.9713
+  ],
+  "c_A": 49.510461,
+  "clearance_A": {
+   "to_top_atom": 4.562,
+   "to_bottom_image": 4.561
+  },
+  "min_clear_rule_A": 4.0,
+  "width_A": 1.0,
+  "rule": "진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)"
+ },
+ "states": [
+  {
+   "tag": "01_gb_relax",
+   "state": "gb",
+   "delta_A": 0.0,
+   "calc": "relax",
+   "dipfield": false,
+   "dipole": null,
+   "k": [
+    2,
+    3,
+    1
+   ]
+  },
+  {
+   "tag": "02_open_relax",
+   "state": "open",
+   "delta_A": 10.0,
+   "calc": "relax",
+   "dipfield": true,
+   "dipole": {
+    "tefield": true,
+    "dipfield": true,
+    "edir": 3,
+    "eamp": 0.0,
+    "emaxpos": 0.88812,
+    "eopreg": 0.0202,
+    "region_A": [
+     43.9712,
+     44.9713
+    ],
+    "c_A": 49.510461,
+    "clearance_A": {
+     "to_top_atom": 4.562,
+     "to_bottom_image": 4.561
+    },
+    "min_clear_rule_A": 4.0,
+    "width_A": 1.0,
+    "rule": "진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)"
+   },
+   "k": [
+    2,
+    3,
+    1
+   ]
+  }
+ ],
+ "control": null,
+ "g2": {
+  "source": null,
+  "note": "δ 8 점 없음 · 빌릴 1 단계 판독 없음 — 이 입계에서 G2 를 못 본다"
+ },
+ "r0": {
+  "file": "R0.txt",
+  "limit_GB": 23.0,
+  "per_card_GB": {
+   "1": 48.71,
+   "2": 41.53,
+   "3": null,
+   "4": null
+  }
+ },
+ "chain": "01 → 02 (→ 03 …) · 한 상태라도 R1 을 못 넘으면 실행기가 멈춘다 (run_gb_relax_ibb.sbatch)",
+ "input_contract": "load_structure 의 꼴 (relaxed_structures · lattice.matrix · sites[].species[0].element · abc)"
+}
