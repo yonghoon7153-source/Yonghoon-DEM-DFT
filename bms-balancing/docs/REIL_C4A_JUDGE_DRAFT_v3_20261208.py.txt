@@ -18,6 +18,7 @@ c 에서 정한 것 (phase_a 만 · E 단계에는 닿지 않는다):
   더한 공통 항목 둘: `overall.phase_a_args` (인자 셋의 꼴) · `phase_a.frame` (FRAME 목록 sha · 항목 = 저장소 바이트 = 증거 폴더의 사본).
 - 읽는 run-a 기록 (이름 · 키는 run-a docstring 의 계약): `run/` 파일 집합 = `RUN_FILES_A` (wave 0 이면 SUPERVISOR_A.jsonl 없음 허용) ·
   COUNTS.json = `counts_a` · ROW_INTEGRITY_A.json = `row_integrity_a` · END_RECORD.json 의 store_publish · validity · experiment · waves · handoff ·
+  counts_for_validity ·
   SUPERVISOR_A.jsonl (runner_a 호출마다 한 줄 — supervise_called · owned_alive_after · drain_ok · post_checks · units) · WARNINGS.json =
   `warnings_summary_a` · HEADER.json / IDENTITY.json 안의 `section_sha256` (깊이와 무관하게 모은 값이 모두 같아야 한다).
 - 읽는 launcher_a 기록: `<name>.precheck.json` (approval · approval_problems) · `<name>.meta.json` (check4 · stage · handoff_allowed).
@@ -30,7 +31,7 @@ import json
 import re
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 BMS = Path("/home/user/Yonghoon-DEM-DFT/bms-balancing")
 #: E 단계 (v2 그대로)
@@ -172,30 +173,46 @@ def launch_argv_a(ev: Path, section: str, o: dict) -> list:
     return argv
 
 
-def fenced(data: bytes, tag: str) -> list:
-    """```<tag> 줄 (줄 머리부터 정확히 · 끝의 \\r 만 무시) 부터 다음 ``` 줄 전까지의 블록 바이트 목록 (launcher_a 와 같은 규칙 · 닫히지 않은 블록은 세지
-    않는다)."""
-    opening, closing = ("```" + tag).encode("utf-8"), b"```"
-    blocks, cur = [], None
-    for ln in bytes(data).split(b"\n"):
-        s = ln[:-1] if ln.endswith(b"\r") else ln
-        if cur is None:
-            if s == opening:
-                cur = []
-        elif s == closing:
-            blocks.append(b"\n".join(cur))
-            cur = None
+def fenced(text: str, tag: str) -> tuple:
+    """```<tag> … ``` 블록 → (본문 목록 (닫히지 않으면 None), 줄 머리가 ```<tag> 인 줄 수) — 줄의 앞뒤 공백은 무시 (run-a · launcher_a 와 같은 규칙)."""
+    lines = text.split("\n")
+    opens = sum(1 for ln in lines if ln.strip().startswith("```" + tag))
+    out, i = [], 0
+    while i < len(lines):
+        if lines[i].strip() == "```" + tag:
+            j = i + 1
+            while j < len(lines) and lines[j].strip() != "```":
+                j += 1
+            out.append("\n".join(lines[i + 1:j]) if j < len(lines) else None)
+            i = j + 1
         else:
-            cur.append(ln)
-    return blocks
+            i += 1
+    return out, opens
 
 
-def block_doc(raw: bytes):
+def unique_pairs(pairs) -> dict:
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise ValueError(f"중복 키 {k!r}")
+        d[k] = v
+    return d
+
+
+def one_block(data, tag: str):
+    """바이트 (UTF-8) 안의 블록이 정확히 하나 (여는 줄도 하나 · 닫힘) · JSON 객체 (중복 키 거부) → (블록 수, 객체 또는 None) — run-a 와 같은 규칙."""
     try:
-        doc = json.loads(raw.decode("utf-8"))
+        text = bytes(data).decode("utf-8")
+    except (TypeError, UnicodeDecodeError):
+        return 0, None
+    blocks, opens = fenced(text, tag)
+    if len(blocks) != 1 or opens != 1 or blocks[0] is None:
+        return len(blocks), None
+    try:
+        doc = json.loads(blocks[0], object_pairs_hook=unique_pairs)
     except ValueError:
-        return None
-    return doc if isinstance(doc, dict) else None
+        return 1, None
+    return 1, doc if isinstance(doc, dict) else None
 
 
 def deep_values(doc, key, depth=6) -> list:
@@ -451,14 +468,16 @@ def judge(ev: Path, step: str, section: str) -> dict:
             if rd.is_dir() and not rd.is_symlink() else None
         want_files = sorted(RUN_FILES_A) if sb is not None or not wave0 else sorted(set(RUN_FILES_A) - {"SUPERVISOR_A.jsonl"})
         item("phase_a.run_files", got is not None and got == want_files, got)
-        # 2. COUNTS — 두 항등식 · 미계상 0
+        # 2. COUNTS — 두 항등식 · 미계상 0 (COUNTS.json 의 plan_counts 와 END_RECORD 의 counts_for_validity — store 에 없는 계획 unit 포함)
         c = jload("run/COUNTS.json") or {}
-        ids, pa = c.get("identities"), dget(c, "plan_counts", "phase_a")
+        ids, pa, cv = c.get("identities"), dget(c, "plan_counts", "phase_a"), er.get("counts_for_validity")
         item("phase_a.counts", isinstance(ids, dict) and set(ids) == {"units", "runs"} and ids["units"] is True and ids["runs"] is True
              and dget(pa, "unaccounted_units") == [] and is_int(dget(pa, "unaccounted_runs")) and pa["unaccounted_runs"] == 0
-             and is_int(dget(pa, "row_count_mismatch")) and pa["row_count_mismatch"] == 0,
+             and is_int(dget(pa, "row_count_mismatch")) and pa["row_count_mismatch"] == 0
+             and dget(cv, "unaccounted_units") == [] and is_int(dget(cv, "unaccounted_runs")) and cv["unaccounted_runs"] == 0
+             and is_int(dget(cv, "row_count_mismatch")) and cv["row_count_mismatch"] == 0 and dget(cv, "plan_units_missing_from_store") == [],
              {"identities": ids, "unaccounted_units": dget(pa, "unaccounted_units"), "unaccounted_runs": dget(pa, "unaccounted_runs"),
-              "row_count_mismatch": dget(pa, "row_count_mismatch")})
+              "row_count_mismatch": dget(pa, "row_count_mismatch"), "counts_for_validity": cv})
         # 3. ROW_INTEGRITY_A — 모든 run unit 의 integrity_ok · 구조 오류 0
         ri = jload("run/ROW_INTEGRITY_A.json") or {}
         ri_units = ri.get("units")
@@ -492,15 +511,13 @@ def judge(ev: Path, step: str, section: str) -> dict:
         if args_ok:
             req = o["execution_request"]
             rb, lb2 = read(req["path"]), read(str(LEDGER))
-            bnd = [block_doc(x) for x in fenced(rb, "c4a-binding")] if rb is not None else []
+            n_bnd, b0 = one_block(rb, "c4a-binding") if rb is not None else (0, None)
             text = section_text(lb2, section) if lb2 is not None else None
-            apv = [block_doc(x) for x in fenced(text, "c4a-approval")] if text is not None else []
-            b0 = bnd[0] if len(bnd) == 1 else None
-            a0 = apv[0] if len(apv) == 1 else None
+            n_apv, a0 = one_block(text, "c4a-approval") if text is not None else (0, None)
             er0 = a0.get("execution_request") if isinstance(a0, dict) else None
             rel = er0.get("path") if isinstance(er0, dict) else None
             same = False
-            if isinstance(rel, str) and rel and not Path(rel).is_absolute():
+            if isinstance(rel, str) and rel and not PurePosixPath(rel).is_absolute() and ".." not in PurePosixPath(rel).parts:
                 try:
                     same = (BMS / rel).resolve() == Path(req["path"]).resolve()
                 except (OSError, ValueError, RuntimeError):
@@ -513,7 +530,7 @@ def judge(ev: Path, step: str, section: str) -> dict:
                      and isinstance(er0, dict) and set(er0) == {"path", "sha256"} and er0.get("sha256") == req["sha256"] and same
                      and isinstance(a0.get("user_text"), str) and a0["user_text"].strip() != ""
                      and pc.get("ok") is True and pc.get("approval_problems") == [] and dget(pc, "approval", "request_sha256") == req["sha256"])
-            ap_obs.update(binding_blocks=len(bnd), approval_blocks=len(apv), request_sha256=None if rb is None else sha256(rb),
+            ap_obs.update(binding_blocks=n_bnd, approval_blocks=n_apv, request_sha256=None if rb is None else sha256(rb),
                           points_to_request=same)
         item("phase_a.approval_binding", ap_ok, ap_obs)
         # 9. 유효성과 실험 결과를 따로 적음 (END_RECORD 의 validity {valid, reasons} · experiment)

@@ -887,7 +887,7 @@ def precheck(evidence, argv, prefix, *, env, execution_request, execution_reques
     머리줄의 env_profile sha) · 개별 모듈 가림 (`LEAVES`) · 해석기 · 플래그 · 실행 스크립트 (argv) · 탐침 (`run` 으로 · 플래그 · sys.path 가림 ·
     적재 선택 — v6 와 같은 판정) · 자료 둘 (`data_files`) · 입력 (`measure_inputs`) · 실행 승인 결속 (`approval_problems` — consumed = 실제 인자 ·
     `limits` · `TIMES_S` (child_wait = child_wait_s) · `N_WORKERS` · `TICK_S` · `DISK_EVERY_S` · paths {"work", "data", "evidence"}).
-    c 에서 더한 것: 승인 절 형식 · 실행 요청서가 이 구현 요청서가 아님 · limits 의 disk_new (확인 ④ 의 상한) 가 양의 정수.
+    c 에서 더한 것: 실행 요청서가 이 구현 요청서가 아님 · limits 의 disk_new (확인 ④ 의 상한) 가 양의 정수 (승인 절 형식은 `approval_problems`).
     반환 {"ok", "problems", …기록}."""
     bms, probs = Path(repo) / "bms-balancing", []
     entries, p = _load_list(sources, sources_sha256, relpaths=SOURCES_A_RELPATHS, schema=SOURCES_A_SCHEMA, label="SOURCES_A")
@@ -923,8 +923,6 @@ def precheck(evidence, argv, prefix, *, env, execution_request, execution_reques
     approval, aprobs = approval_problems(ledger=ledger, section=section, request=execution_request, request_sha256=execution_request_sha256,
                                          consumed=consumed, bms=bms)
     probs += aprobs
-    if not isinstance(section, str) or not SECTION.match(section):
-        probs.append(f"승인 절은 §NN 형식이어야 한다: {section!r}")
     try:
         if Path(execution_request).resolve() == (bms / IMPL_REQUEST).resolve():
             probs.append(f"실행 요청서 자리에 구현 요청서 {IMPL_REQUEST} — implementation_basis 는 실행 승인이 아니다")
