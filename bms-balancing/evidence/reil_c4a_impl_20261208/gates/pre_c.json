@@ -1,0 +1,133 @@
+{
+ "basis": "docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md 덧붙임 (RES-IF1 · 원장 §148 · §149)",
+ "checks": {
+  "deb": {
+   "info": {
+    "libpython3.11-stdlib": [
+     "3.11.18-1+noble1"
+    ],
+    "python3.11-minimal": [
+     "3.11.18-1+noble1"
+    ],
+    "python3.11-venv": [
+     "3.11.18-1+noble1"
+    ]
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "installed": {
+   "info": {
+    "bytes_read": 334320440,
+    "expected_from_09a": 7657,
+    "explained_collisions_used": [
+     "about-time-4.2.1.RECORD ../../../LICENSE"
+    ],
+    "hashed_rows_checked": 7657,
+    "hashless_rows": 5707
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "interpreter": {
+   "info": {
+    "path": "/usr/bin/python3.11",
+    "sha256": "ca969be9adfbddc0a593745da84da0348a4c2baf849daae18806a344708934c4",
+    "size": 6644312,
+    "venv_python_realpath": "/usr/bin/python3.11"
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "libc": {
+   "info": {
+    "observed": "glibc 2.39"
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "pins": {
+   "info": {},
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "records": {
+   "info": {
+    "science": {
+     "disk": 30,
+     "preserved": 30
+    },
+    "test_tools": {
+     "disk": 4,
+     "preserved": 4
+    }
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "seal": {
+   "info": {
+    "files": 11,
+    "manifest_sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  },
+  "unlisted": {
+   "info": {
+    "science": {
+     "count": 0,
+     "scanned": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/lib/python3.11/site-packages",
+     "unlisted": []
+    },
+    "test_tools": {
+     "count": 0,
+     "scanned": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/pytest_t",
+     "unlisted": []
+    }
+   },
+   "n_problems": 0,
+   "ok": true,
+   "problems": []
+  }
+ },
+ "elapsed_s": 3.619,
+ "ended_utc": "2026-12-08T09:23:15.847+00:00",
+ "kind": "C4A_ENV_GATE",
+ "observed": {
+  "boot_utc": "2026-12-08T07:07:45.000+00:00",
+  "python": {
+   "dont_write_bytecode": true,
+   "executable": "/usr/bin/python3.11",
+   "isolated": 1
+  },
+  "uname_release": "6.18.44-fc-v1362"
+ },
+ "ok": true,
+ "plan": {
+  "checker": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_env_reseal_check.py",
+  "checker_sha": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+  "dpkg_status": "/var/lib/dpkg/status",
+  "interp": "/usr/bin/python3.11",
+  "manifest_sha": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+  "r09a": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124/09a_records.json",
+  "r09a_sha": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0",
+  "rec_sci": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124/09_records",
+  "rec_test": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124/09_test_tool_records",
+  "repo": "/home/user/Yonghoon-DEM-DFT",
+  "s0_json": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4_env_20261124/00_s0_precheck.json",
+  "s0_sha": "c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c",
+  "seal": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124",
+  "target": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/pytest_t",
+  "venv": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv"
+ },
+ "started_utc": "2026-12-08T09:23:12.228+00:00",
+ "tool_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+}
