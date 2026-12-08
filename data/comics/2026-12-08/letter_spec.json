@@ -1,0 +1,150 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [143, 132],
+      "text": "외국인이 5조 가까이 샀대요!\n모닝 케이크 제가 쏠게요!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [347, 139],
+      "text": "잘 먹을게.\n오늘 속보는 봤어?",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "dy": -3
+    },
+    {
+      "seed": [549, 127],
+      "text": "네?! 5조 가까이 사더니\n이틀 새 1.5조를 팔았대요?!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [220, 512],
+      "text": "프리마켓 삼전 2%·하닉 3% 하락,\n메모리 정점 우려래요!",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [538, 515],
+      "text": "이틀 팔았다고 끝난 거 아냐.\n실제 주문부터 봐야지.",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "dy": -3
+    },
+    {
+      "seed": [128, 892],
+      "text": "맞아요! 남 변심에 안 흔들리고\n실제 주문부터 확인할게요!",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [332, 892],
+      "text": "오, 오늘은 제법\n차분하게 보는데?",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [542, 893],
+      "text": "확인 끝! 케이크 실제 주문이\n2개에서 0개로 줄었어요!",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    },
+    {
+      "seed": [749, 892],
+      "text": "……내 케이크 주문을\n취소하면 어떡하냐.",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.82,
+      "dy": 1
+    }
+  ],
+  "screens": [
+    {
+      "seed": [757, 258],
+      "bg_rgba": [253, 253, 251, 255],
+      "pad_x": 6,
+      "pad_y": 10,
+      "gap": 10,
+      "badge": {
+        "text": "속보 · 08:41",
+        "size": 11,
+        "px": 8,
+        "py": 4,
+        "radius": 6,
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "외국인\n5거래일\n5조 후",
+        "size": 14,
+        "fill": [28, 25, 23, 255]
+      },
+      "value": {
+        "text": "이틀 새\n1.5조\n매도",
+        "size": 16,
+        "fill": [185, 62, 48, 255]
+      },
+      "chart": {
+        "type": "line",
+        "height": 42,
+        "color": [50, 98, 152, 255],
+        "points": [0.85, 0.78, 0.55, 0.28, 0.16],
+        "arrow": true
+      }
+    },
+    {
+      "seed": [590, 1191],
+      "bg_rgba": [255, 255, 255, 255],
+      "pad_x": 8,
+      "pad_y": 4,
+      "gap": 3,
+      "title": {
+        "text": "사내 카페 주문 앱",
+        "size": 13,
+        "fill": [28, 25, 23, 255]
+      },
+      "subtitle": {
+        "text": "조각 케이크 2개 → 주문 취소",
+        "size": 12,
+        "fill": [185, 62, 48, 255]
+      }
+    }
+  ],
+  "footer": "2026-12-08 09:00 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255]
+}
