@@ -658,7 +658,10 @@ def selftest():
               json.load(open(os.path.join(d, "audio_in", "typecast_ledger.json"), encoding="utf-8"))))
     # 12-08 (hj01 인계 교훈 행 11 · 스킬 §7-1 4 · §16 #10 — 시험 먼저): 다시 찍은 판 = 높이만 보지 않고 쉼표 없는 자리 쉼 · 끝 꼬리 ·
     # 빠르기 · 잘림을 먼저 거르고, 통과한 판 중에서 이웃 높이에 가장 가까운 판
-    _selftest_take_gate(d, ok, check, fake_wav, calls)
+    try:
+        _selftest_take_gate(d, ok, check, fake_wav, calls)
+    except Exception as ex:                                       # noqa: BLE001 — a crash is a FAIL (and the temp folder still goes)
+        ok.append((f"★ 판 고르기 관문 시험 [{type(ex).__name__}: {ex}]", False))
     for name_, good in ok:
         print(("PASS " if good else "FAIL ") + name_)
     shutil.rmtree(d, ignore_errors=True)
