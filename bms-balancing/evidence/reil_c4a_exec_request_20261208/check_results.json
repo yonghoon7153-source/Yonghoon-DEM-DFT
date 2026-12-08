@@ -1,0 +1,236 @@
+[
+ {
+  "cat": "L",
+  "name": "블록 위치",
+  "ok": true,
+  "detail": "§4 1 · §7-3 1 · §8 1"
+ },
+ {
+  "cat": "L",
+  "name": "이름표 중복 0",
+  "ok": true,
+  "detail": "줄 43 (§4 37 · §7-3 6) · 이름표 ['a0', 'a1', 'a2', 'b1', 'b10', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9', 'c1', 'c2', 'c3', 'c4', 'c5', 'c6', 'c7', 'g0', 'g1', 'g3', 'h1', 'r0', 'r1', 'r10', 'r11', 'r12', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'x1', 'x2', 'x3', 'x4', 'x5', 'x6']"
+ },
+ {
+  "cat": "F",
+  "name": "고정 명령 넷",
+  "ok": true,
+  "detail": "['<무자격 git>', '<비밀 검사>', '<자료 검사>', '<확인>']"
+ },
+ {
+  "cat": "F",
+  "name": "<확인> = 템플릿 §8 글자",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "P",
+  "name": "r3 본문 = 템플릿 d3 본문",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "P",
+  "name": "python -c 본문 AST",
+  "ok": true,
+  "detail": "7 개 (명령 줄 안 · 고정 명령 넷 포함 — 펼치기 전)"
+ },
+ {
+  "cat": "B",
+  "name": "남은 자리표시자 0",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "cat": "B",
+  "name": "bash -n",
+  "ok": true,
+  "detail": "42 줄 · 실패 []"
+ },
+ {
+  "cat": "P",
+  "name": "펼친 뒤 python 본문 AST",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "cat": "T",
+  "name": "<자료 검사> 바이트 다름 → rc 1 · 기록",
+  "ok": true,
+  "detail": "{\"dir\": \"/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_exec/fixture/dc_wrong\", \"names\": [\"LFP_Data.xlsx\", \"util_"
+ },
+ {
+  "cat": "T",
+  "name": "<자료 검사> 기록이 이미 있으면 예외 (x 배타)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<자료 검사> 여분 항목 → rc 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<자료 검사> 폴더 링크 → rc 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<자료 검사> 기대값만 바꾼 사본 → rc 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<비밀 검사> 원장 · .gitattributes · 요청서 · E1 기록 · 노트 → hits 0",
+  "ok": true,
+  "detail": "files 8 patterns 10 env_names 7 hits 0"
+ },
+ {
+  "cat": "T",
+  "name": "<비밀 검사> 합성 토큰 → rc 1 · 값 출력 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<비밀 검사> 환경의 비밀 형태 값 → env:<이름> · 값 출력 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<비밀 검사> 파일 없음 → rc 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<무자격 git> 뺀 이름 = E1-2 의 규칙 (E1 launcher v6 child_env)",
+  "ok": true,
+  "detail": "뺀 18 · 남는 GIT_* ['GIT_ALLOW_PROTOCOL', 'GIT_SSL_CAINFO', 'GIT_TERMINAL_PROMPT']"
+ },
+ {
+  "cat": "T",
+  "name": "<무자격 git> 남는 GIT_* = SSL_CAINFO · ALLOW_PROTOCOL · TERMINAL_PROMPT 뿐 · 비밀 형태 이름 0",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "T",
+  "name": "<무자격 git> stderr 에 값 없음 (이름 · argv 만)",
+  "ok": true,
+  "detail": "값 노출 []"
+ },
+ {
+  "cat": "T",
+  "name": "b6 → 외곽 overall 규칙 통과 · 목록 둘 = 결속 블록 · 요청서 경로",
+  "ok": true,
+  "detail": "T_a 1796000000 · T_end 1796036000"
+ },
+ {
+  "cat": "T",
+  "name": "launcher_a 인자 = main 의 규칙 (절대 · hex64 · 절 꼴)",
+  "ok": true,
+  "detail": "phase_a --evidence /home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208 --approval-section §199 --execution-request"
+ },
+ {
+  "cat": "T",
+  "name": "h1 합성 정상 → rc 0 · basis upper_bound",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": true, \"store_a\": true, \"t_a0_minus_S0\": 10.0, \"upper_bound_s\": 260.251, \"basis\": \"upper_bound\", \"ok\": true}"
+ },
+ {
+  "cat": "T",
+  "name": "h1 준비 400 s (상한 > 300 · 추정 10 s) → rc 0 · basis estimate",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": true, \"store_a\": true, \"t_a0_minus_S0\": 10.0, \"upper_bound_s\": 410.001, \"basis\": \"estimate\", \"ok\": true}"
+ },
+ {
+  "cat": "T",
+  "name": "h1 어긋남 identity → rc 1 · section 거짓",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": false, \"store_a\": true, \"t_a0_minus_S0\": 10.0, \"upper_bound_s\": 260.251, \"basis\": \"upper_bound\", \"ok\": false}"
+ },
+ {
+  "cat": "T",
+  "name": "h1 어긋남 store → rc 1 · store_a 거짓",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": true, \"store_a\": false, \"t_a0_minus_S0\": 10.0, \"upper_bound_s\": 260.251, \"basis\": \"upper_bound\", \"ok\": false}"
+ },
+ {
+  "cat": "T",
+  "name": "h1 어긋남 event → rc 1 · store_a 거짓",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": true, \"store_a\": false, \"t_a0_minus_S0\": 10.0, \"upper_bound_s\": 260.251, \"basis\": \"upper_bound\", \"ok\": false}"
+ },
+ {
+  "cat": "T",
+  "name": "h1 어긋남 time → rc 1 · t_a0_minus_S0 거짓",
+  "ok": true,
+  "detail": "{\"validity\": true, \"section\": true, \"store_a\": true, \"t_a0_minus_S0\": 299.5, \"upper_bound_s\": 549.751, \"basis\": null, \"ok\": false}"
+ },
+ {
+  "cat": "S",
+  "name": "판정기 RUN_FILES_A = run-a 의 기록 열둘",
+  "ok": true,
+  "detail": "['COUNTS.json', 'END_RECORD.json', 'HEADER.json', 'IDENTITY.json', 'OPERATION.json', 'RESOURCES.json', 'ROWS_A.json', 'ROW_INTEGRITY_A.json', 'RULE_A.json', 'STORE_A.json', 'SUPERVISOR_A.jsonl', 'WARNINGS.json']"
+ },
+ {
+  "cat": "S",
+  "name": "launcher RECORD_FILES = 외곽 LAUNCHER_FILES",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "S",
+  "name": "복사본 셋 = 외곽 FRAME_COPIES = 판정기 FRAME_COPIES = 작성기 COPIES_A",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "S",
+  "name": "FRAME_RELPATHS 세 곳 같음 · 목록 파일의 경로 집합",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "S",
+  "name": "판정기 ABSENT ⊂ 외곽이 쓰는 이름 (+ kill · leftover_2)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "S",
+  "name": "c 목록 수 = 27 + 2n (n = 1–5)",
+  "ok": true,
+  "detail": "29 · 31 · 33 · 35 · 37"
+ },
+ {
+  "cat": "S",
+  "name": "U2 ↔ 상수 결합 (§1-2 · §9 의 산술)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "cat": "S",
+  "name": "판정기 phase_a 항목 수 (AST)",
+  "ok": true,
+  "detail": "57 (공통 43 · phase_a 14)"
+ },
+ {
+  "cat": "S",
+  "name": "줄 번호 인용 표본 41",
+  "ok": true,
+  "detail": "[]"
+ },
+ {
+  "cat": "X",
+  "name": "마지막 § 뒤에 '\\n## §' 덧붙임 → 원문 sha 바뀜 · 빈 줄 없는 덧붙임 → 같음",
+  "ok": true,
+  "detail": "끝 바이트 b'.\\n'"
+ }
+]

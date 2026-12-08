@@ -1,0 +1,14 @@
+원본: rc 0 (OK)
+[잡힘] float→int (limits_a.grace 20.0 → 20) — 결과: FAIL ['limits_a', '블록 ≠ values 의 계산값']
+[잡힘] int→float (n_workers 4 → 4.0) — 결과: FAIL ['n_workers', '블록 ≠ values 의 계산값']
+[잡힘] times_s 에서 child_wait 뺌 — 결과: FAIL ['times_s', '블록 ≠ values 의 계산값']
+[잡힘] 측정 몫 25800.0 → 25801.0 — 결과: FAIL ['times_s', '블록 ≠ values 의 계산값']
+[잡힘] evidence 경로 끝에 / — 결과: FAIL ['paths', '블록 ≠ values 의 계산값']
+[잡힘] E3A sha 한 자리 — 결과: FAIL ['inputs', '블록 ≠ values 의 계산값']
+[잡힘] 자료 bytes 하나 다름 — 결과: FAIL ['inputs', '블록 ≠ values 의 계산값']
+[잡힘] FRAME 목록 sha 한 자리 — 결과: FAIL ['sources_a_frame', '블록 ≠ values 의 계산값']
+[잡힘] 입력 하나 뺌 (E3A_RULE) — 결과: FAIL ['inputs', '블록 ≠ values 의 계산값']
+[잡힘] approval_scope 글자 — 결과: FAIL ['approval_scope', '블록 ≠ values 의 계산값']
+[잡힘] 중복 키 (tick_s 둘) — c4a-binding 블록 1 · 여는 줄 1
+[잡힘] 블록 둘 (여는 줄 하나 더) — FAIL 블록이 정확히 하나가 아니다
+변이 12 · 잡힘 12

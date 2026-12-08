@@ -1,0 +1,1713 @@
+{
+ "e_run": {
+  "lines": {
+   "CALL_CAP_S": 75,
+   "COST_MIN_SAMPLES": 76,
+   "COST_REASON": 80,
+   "FETCH_TIMEOUT_S": 62,
+   "INPUT_NAMES": 70,
+   "LIMITS": 78,
+   "MODULE_RELPATHS": 67,
+   "N_WORKERS": 73,
+   "OPERATION_KEYS": 84,
+   "P0_RESULT_SHA": 64,
+   "RECORD_FILES": 82,
+   "REF_KEYS": 96,
+   "REQUIRED_FIELDS": 87,
+   "REQUIRED_IDENTITY": 71,
+   "ROW_KEYS": 95,
+   "SOURCES_SCHEMA": 69,
+   "SOURCE_COMMIT": 58,
+   "SOURCE_URL": 57,
+   "TICK_S": 74,
+   "UTIL_BYTES": 59
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4e_run.py",
+  "types": {
+   "CALL_CAP_S": "float",
+   "COST_MIN_SAMPLES": "int",
+   "COST_REASON": "str",
+   "FETCH_TIMEOUT_S": "float",
+   "INPUT_NAMES": "tuple",
+   "LIMITS": "dict",
+   "MODULE_RELPATHS": "tuple",
+   "N_WORKERS": "int",
+   "OPERATION_KEYS": "tuple",
+   "P0_RESULT_SHA": "str",
+   "RECORD_FILES": "tuple",
+   "REF_KEYS": "tuple",
+   "REQUIRED_FIELDS": "tuple",
+   "REQUIRED_IDENTITY": "tuple",
+   "ROW_KEYS": "tuple",
+   "SOURCES_SCHEMA": "str",
+   "SOURCE_COMMIT": "str",
+   "SOURCE_URL": "str",
+   "TICK_S": "float",
+   "UTIL_BYTES": "int"
+  },
+  "values": {
+   "CALL_CAP_S": 1800.0,
+   "COST_MIN_SAMPLES": 8,
+   "COST_REASON": "비용 중단 — 고정 비용 투영 모형에서 측정 마감 초과로 추정",
+   "FETCH_TIMEOUT_S": 240.0,
+   "INPUT_NAMES": [
+    "LFP_Data.xlsx",
+    "util_LFP.py",
+    "P0_RESULT.json",
+    "NOTEBOOK_SOURCE_EXCERPTS.json",
+    "MANIFEST.json"
+   ],
+   "LIMITS": {
+    "disk_free": 5368709120,
+    "disk_gap": 15.0,
+    "disk_new": 1073741824,
+    "grace": 60.0,
+    "measure": 9000.0,
+    "prep": 900.0,
+    "record": 9900.0,
+    "rss": 4294967296,
+    "rss_gap": 5.0,
+    "stage": 10800.0
+   },
+   "MODULE_RELPATHS": [
+    "scripts/reil_c4e_run.py",
+    "scripts/reil_c4_e3a.py",
+    "scripts/reil_c4_monitor.py",
+    "scripts/reil_c5_pilot.py",
+    "scripts/reil_p0.py"
+   ],
+   "N_WORKERS": 4,
+   "OPERATION_KEYS": [
+    "global_stop",
+    "structural",
+    "workers",
+    "worker_end",
+    "worker_deadline",
+    "exitcodes",
+    "owned_alive_after",
+    "drain_ok",
+    "t_stop",
+    "deadline_rel"
+   ],
+   "P0_RESULT_SHA": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90",
+   "RECORD_FILES": [
+    "ROWS.json",
+    "AGGREGATE.json",
+    "OPERATION.json",
+    "RESOURCES.json",
+    "RULE.json",
+    "IDENTITY.json",
+    "HEADER.json",
+    "END_RECORD.json"
+   ],
+   "REF_KEYS": [
+    "sheet",
+    "step_idx",
+    "cell_idx",
+    "n_points",
+    "V_first",
+    "V_last",
+    "Q_first",
+    "Q_last"
+   ],
+   "REQUIRED_FIELDS": [
+    "task_id",
+    "call_id",
+    "case",
+    "row",
+    "obj_selection",
+    "algorithm",
+    "worker",
+    "n_eval",
+    "n_nonfinite",
+    "n_nonfinite_any_of_4",
+    "n_out_eval_PE",
+    "n_out_eval_NE",
+    "n_out_eval_any",
+    "n_out_unknown_eval",
+    "n_dvdq_observed",
+    "n_eval_x_out_of_box",
+    "n_eval_G_violated",
+    "extraction",
+    "model_digest",
+    "halfcell_digest",
+    "warnings_count",
+    "warnings_distinct_overflow",
+    "success_is_evidence",
+    "n_eval_minus_expected",
+    "termination",
+    "error",
+    "X",
+    "F",
+    "G",
+    "G_status",
+    "n_solutions",
+    "F_nonfinite_count",
+    "G_violation_recomputed",
+    "G_violation_exact",
+    "box_violation_exact",
+    "success_reported",
+    "wall",
+    "cpu",
+    "state",
+    "t_start_rel"
+   ],
+   "REQUIRED_IDENTITY": [
+    "LFP_Data.xlsx",
+    "util_LFP.py",
+    "P0_RESULT.json",
+    "NOTEBOOK_SOURCE_EXCERPTS.json",
+    "MANIFEST.json",
+    "scripts/reil_c4e_run.py",
+    "scripts/reil_c4_e3a.py",
+    "scripts/reil_c4_monitor.py",
+    "scripts/reil_c5_pilot.py",
+    "scripts/reil_p0.py"
+   ],
+   "ROW_KEYS": [
+    "n_points",
+    "V_first",
+    "V_last",
+    "Q_first",
+    "Q_exp_max"
+   ],
+   "SOURCES_SCHEMA": "reil-c4e-sources-v1",
+   "SOURCE_COMMIT": "1188c371e5836df4a7e5f5acf336a34ffd4027e6",
+   "SOURCE_URL": "https://github.com/REIL-UConn/Multi-Objective-Optimization-for-Lithium-Ion-Battery-Degradation-Diagnostics.git",
+   "TICK_S": 1.0,
+   "UTIL_BYTES": 33754
+  }
+ },
+ "end": {
+  "lines": {
+   "BMS": 25,
+   "COPIES": 32,
+   "COPIES_A": 33,
+   "EVIDENCE_NAME": 28,
+   "EVIDENCE_NAME_A": 29,
+   "E_STEPS": 31,
+   "LAUNCHER": 26,
+   "LAUNCHER_A": 27,
+   "OUT": 34,
+   "STEPS": 30,
+   "TEXT_MAX": 35
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt",
+  "types": {
+   "BMS": "str",
+   "COPIES": "tuple",
+   "COPIES_A": "tuple",
+   "EVIDENCE_NAME": "dict",
+   "EVIDENCE_NAME_A": "dict",
+   "E_STEPS": "tuple",
+   "LAUNCHER": "str",
+   "LAUNCHER_A": "str",
+   "OUT": "str",
+   "STEPS": "dict",
+   "TEXT_MAX": "int"
+  },
+  "values": {
+   "BMS": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "COPIES": [
+    "00_outer.py",
+    "00_judge.py",
+    "00_end_writer.py",
+    "00_identity_c4.py"
+   ],
+   "COPIES_A": [
+    "00_outer.py",
+    "00_judge.py",
+    "00_end_writer.py"
+   ],
+   "EVIDENCE_NAME": {
+    "__re__": "^reil_c4e1_20[0-9]{6}$"
+   },
+   "EVIDENCE_NAME_A": {
+    "__re__": "^reil_c4a_20[0-9]{6}$"
+   },
+   "E_STEPS": [
+    "identity",
+    "fetch",
+    "run"
+   ],
+   "LAUNCHER": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4e1_launch.py",
+   "LAUNCHER_A": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+   "OUT": "06_end.json",
+   "STEPS": {
+    "fetch": "04_fetch",
+    "identity": "03_identity",
+    "phase_a": "07_phase_a",
+    "run": "05_run"
+   },
+   "TEXT_MAX": 200
+  }
+ },
+ "gate": {
+  "lines": {
+   "INTERP": 32,
+   "MAX_LIST": 38,
+   "PINS": 34,
+   "SP": 31,
+   "_PYC": 39
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_env_gate.py",
+  "types": {
+   "INTERP": "str",
+   "MAX_LIST": "int",
+   "PINS": "dict",
+   "SP": "str",
+   "_PYC": "dict"
+  },
+  "values": {
+   "INTERP": "/usr/bin/python3.11",
+   "MAX_LIST": 50,
+   "PINS": {
+    "checker": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+    "manifest": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+    "r09a": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0",
+    "s0": "c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c"
+   },
+   "SP": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad",
+   "_PYC": {
+    "__re__": "(?:.*/)?__pycache__/[^/]+\\.pyc"
+   }
+  }
+ },
+ "judge": {
+  "lines": {
+   "ABSENT": 80,
+   "ALLOW_S": 49,
+   "APPROVAL_DECISION": 100,
+   "APPROVAL_KEYS": 102,
+   "APPROVAL_KIND": 99,
+   "APPROVAL_SCOPE": 101,
+   "A_ARGS": 92,
+   "BINDING_KEYS": 103,
+   "BMS": 39,
+   "DATA_FILES": 75,
+   "DISK_NEW_A": 105,
+   "EPOCH_FORMAT": 74,
+   "EVIDENCE_NAME": 72,
+   "EVIDENCE_NAME_A": 85,
+   "FRAME_COPIES": 97,
+   "FRAME_LAUNCHER": 96,
+   "FRAME_RELPATHS": 94,
+   "FRAME_SCHEMA": 93,
+   "HEX40": 73,
+   "HEX64": 88,
+   "K_BEGIN": 82,
+   "K_END": 82,
+   "K_OVERALL": 82,
+   "K_OVERALL_A": 87,
+   "K_SLICE": 82,
+   "K_START": 82,
+   "K_WATCH": 82,
+   "LAUNCHER": 41,
+   "LAUNCHER_A": 46,
+   "LAUNCHER_SHA256": 42,
+   "LEDGER": 47,
+   "MAX_CALLS": 51,
+   "PHASE_A_ITEMS": 55,
+   "POST_CHECKS": 109,
+   "PY": 44,
+   "REQUEST": 43,
+   "RESERVE_S": 71,
+   "RUN_FILES": 77,
+   "RUN_FILES_A": 90,
+   "SECTION": 53,
+   "STAGE_TERMS": 79,
+   "STAGE_TERMS_A": 89,
+   "START_WAIT_S": 52,
+   "STEPS": 48,
+   "TOTAL_S": 70,
+   "TOTAL_S_A": 86,
+   "WARN_AGG_MAX_KEYS": 106,
+   "WARN_DISTINCT_LABEL": 107,
+   "WARN_REEVAL_NOTE": 108
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+  "types": {
+   "ABSENT": "tuple",
+   "ALLOW_S": "dict",
+   "APPROVAL_DECISION": "str",
+   "APPROVAL_KEYS": "tuple",
+   "APPROVAL_KIND": "str",
+   "APPROVAL_SCOPE": "str",
+   "A_ARGS": "tuple",
+   "BINDING_KEYS": "tuple",
+   "BMS": "str",
+   "DATA_FILES": "dict",
+   "DISK_NEW_A": "int",
+   "EPOCH_FORMAT": "dict",
+   "EVIDENCE_NAME": "dict",
+   "EVIDENCE_NAME_A": "dict",
+   "FRAME_COPIES": "dict",
+   "FRAME_LAUNCHER": "str",
+   "FRAME_RELPATHS": "tuple",
+   "FRAME_SCHEMA": "str",
+   "HEX40": "dict",
+   "HEX64": "dict",
+   "K_BEGIN": "str",
+   "K_END": "str",
+   "K_OVERALL": "str",
+   "K_OVERALL_A": "str",
+   "K_SLICE": "str",
+   "K_START": "str",
+   "K_WATCH": "str",
+   "LAUNCHER": "str",
+   "LAUNCHER_A": "str",
+   "LAUNCHER_SHA256": "str",
+   "LEDGER": "str",
+   "MAX_CALLS": "dict",
+   "PHASE_A_ITEMS": "tuple",
+   "POST_CHECKS": "tuple",
+   "PY": "str",
+   "REQUEST": "str",
+   "RESERVE_S": "int",
+   "RUN_FILES": "tuple",
+   "RUN_FILES_A": "tuple",
+   "SECTION": "dict",
+   "STAGE_TERMS": "tuple",
+   "STAGE_TERMS_A": "tuple",
+   "START_WAIT_S": "float",
+   "STEPS": "dict",
+   "TOTAL_S": "int",
+   "TOTAL_S_A": "int",
+   "WARN_AGG_MAX_KEYS": "int",
+   "WARN_DISTINCT_LABEL": "str",
+   "WARN_REEVAL_NOTE": "str"
+  },
+  "values": {
+   "ABSENT": [
+    "outer_error.json",
+    "outer_start.json.tmp",
+    "outer_end.json.tmp",
+    "outer_rc.txt.tmp",
+    "outer_error.json.tmp",
+    "kill.json",
+    "leftover_2.json"
+   ],
+   "ALLOW_S": {
+    "fetch": 1800.0,
+    "identity": 900.0,
+    "phase_a": 28800.0,
+    "run": 12600.0
+   },
+   "APPROVAL_DECISION": "APPROVED",
+   "APPROVAL_KEYS": [
+    "kind",
+    "decision",
+    "scope",
+    "execution_request",
+    "user_text"
+   ],
+   "APPROVAL_KIND": "C4A_EXECUTION",
+   "APPROVAL_SCOPE": "C4-A phase_a 실자료 실행 1 회",
+   "A_ARGS": [
+    [
+     "execution_request",
+     "--execution-request"
+    ],
+    [
+     "sources_a",
+     "--sources"
+    ],
+    [
+     "sources_a_frame",
+     "--frame-sources"
+    ]
+   ],
+   "BINDING_KEYS": [
+    "approval_scope",
+    "sources_a",
+    "sources_a_frame",
+    "inputs",
+    "limits_a",
+    "times_s",
+    "n_workers",
+    "tick_s",
+    "disk_every_s",
+    "paths"
+   ],
+   "BMS": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "DATA_FILES": {
+    "LFP_Data.xlsx": {
+     "bytes": 10841377,
+     "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+    },
+    "util_LFP.py": {
+     "bytes": 33754,
+     "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+    }
+   },
+   "DISK_NEW_A": 1073741824,
+   "EPOCH_FORMAT": {
+    "__re__": {
+     "__bytes__": "[0-9]{10}\\n"
+    }
+   },
+   "EVIDENCE_NAME": {
+    "__re__": "^reil_c4e1_20[0-9]{6}$"
+   },
+   "EVIDENCE_NAME_A": {
+    "__re__": "^reil_c4a_20[0-9]{6}$"
+   },
+   "FRAME_COPIES": {
+    "00_end_writer.py": "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt",
+    "00_judge.py": "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "00_outer.py": "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt"
+   },
+   "FRAME_LAUNCHER": "scripts/reil_c4a_launch.py",
+   "FRAME_RELPATHS": [
+    "scripts/reil_c4a_launch.py",
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt"
+   ],
+   "FRAME_SCHEMA": "reil-c4a-frame-sources-v1",
+   "HEX40": {
+    "__re__": "[0-9a-f]{40}"
+   },
+   "HEX64": {
+    "__re__": "[0-9a-f]{64}"
+   },
+   "K_BEGIN": "REIL_E113_WATCH_BEGIN",
+   "K_END": "REIL_E113_OUTER_END",
+   "K_OVERALL": "REIL_E113_OVERALL",
+   "K_OVERALL_A": "REIL_C4A_OVERALL",
+   "K_SLICE": "REIL_E113_WATCH_SLICE",
+   "K_START": "REIL_E113_OUTER_START",
+   "K_WATCH": "REIL_E113_WATCH",
+   "LAUNCHER": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4e1_launch.py",
+   "LAUNCHER_A": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+   "LAUNCHER_SHA256": "2c70712381aec657f81c8e72c85e8c06e654364aefe9e38e5254ecfece9e4ebf",
+   "LEDGER": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+   "MAX_CALLS": {
+    "fetch": 1,
+    "identity": 1,
+    "phase_a": 5,
+    "run": 2
+   },
+   "PHASE_A_ITEMS": [
+    "phase_a.run_files",
+    "phase_a.counts",
+    "phase_a.row_integrity",
+    "phase_a.store_a",
+    "phase_a.warnings",
+    "phase_a.supervisor_lines",
+    "phase_a.cleanup",
+    "phase_a.approval_binding",
+    "phase_a.validity_separate",
+    "phase_a.post_checks",
+    "phase_a.check4",
+    "phase_a.check5",
+    "phase_a.section_unchanged",
+    "phase_a.handoff"
+   ],
+   "POST_CHECKS": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6"
+   ],
+   "PY": "/usr/bin/python3.11",
+   "REQUEST": "docs/REIL_C4E_E1_0B_APPROVAL_REQUEST_20261030.md",
+   "RESERVE_S": 1800,
+   "RUN_FILES": [
+    "AGGREGATE.json",
+    "END_RECORD.json",
+    "HEADER.json",
+    "IDENTITY.json",
+    "OPERATION.json",
+    "RESOURCES.json",
+    "ROWS.json",
+    "RULE.json"
+   ],
+   "RUN_FILES_A": [
+    "COUNTS.json",
+    "END_RECORD.json",
+    "HEADER.json",
+    "IDENTITY.json",
+    "OPERATION.json",
+    "RESOURCES.json",
+    "ROWS_A.json",
+    "ROW_INTEGRITY_A.json",
+    "RULE_A.json",
+    "STORE_A.json",
+    "SUPERVISOR_A.jsonl",
+    "WARNINGS.json"
+   ],
+   "SECTION": {
+    "__re__": "^§[0-9]{2,3}$"
+   },
+   "STAGE_TERMS": [
+    "precheck_ok",
+    "child_ok",
+    "rc_0",
+    "timeout_false",
+    "postcheck_ok"
+   ],
+   "STAGE_TERMS_A": [
+    "precheck_ok",
+    "child_ok",
+    "rc_0",
+    "timeout_false",
+    "postcheck_ok",
+    "check4_ok"
+   ],
+   "START_WAIT_S": 60.0,
+   "STEPS": {
+    "fetch": "04_fetch",
+    "identity": "03_identity",
+    "phase_a": "07_phase_a",
+    "run": "05_run"
+   },
+   "TOTAL_S": 21600,
+   "TOTAL_S_A": 36000,
+   "WARN_AGG_MAX_KEYS": 50,
+   "WARN_DISTINCT_LABEL": "잘린 키 (≤ 240 B) 기준 고유 수",
+   "WARN_REEVAL_NOTE": "미집계 (stderr)"
+  }
+ },
+ "launch": {
+  "lines": {
+   "APPROVAL_DECISION": 119,
+   "APPROVAL_KEYS": 121,
+   "APPROVAL_KIND": 118,
+   "APPROVAL_SCOPE": 120,
+   "ARRAYS": 63,
+   "BINDING_KEYS": 122,
+   "BMS": 45,
+   "C6_LOCK": 53,
+   "C6_LOCK_SHA256": 54,
+   "CHILD_WAIT_S": 130,
+   "CLEANUP_S": 140,
+   "DATA": 48,
+   "DATA_FILES": 60,
+   "DISK_EVERY_S": 129,
+   "DROP": 146,
+   "E3A_RUN": 64,
+   "ENV_PROFILE": 56,
+   "ENV_SET_KEYS": 147,
+   "EVIDENCE_NAME": 150,
+   "EXTRA_EXECUTED": 57,
+   "FRAME_RELPATHS": 77,
+   "FRAME_SCHEMA": 79,
+   "GIT_KEEP": 145,
+   "GIT_TIMEOUT_S": 137,
+   "GROUP_GRACE_S": 139,
+   "IMPL_REQUEST": 66,
+   "INPUT_ARRAYS": 156,
+   "INPUT_C6": 155,
+   "INPUT_DATA": 153,
+   "INPUT_E3A": 157,
+   "INPUT_P0": 154,
+   "KILL_WAIT_S": 138,
+   "LEAVES": 81,
+   "LEDGER": 65,
+   "LIMITS_A": 133,
+   "NAMESPACE_LOADERS": 84,
+   "N_WORKERS": 127,
+   "P0_RESULT": 62,
+   "PATHFINDER": 82,
+   "POLL_S": 141,
+   "PROBE": 86,
+   "PROBE_TIMEOUT_S": 136,
+   "PROC": 142,
+   "PY": 50,
+   "RECORD_FILES": 151,
+   "REPO": 44,
+   "RUN_SCRIPT": 70,
+   "SEAL": 51,
+   "SEAL_MANIFEST_SHA256": 52,
+   "SECRET": 144,
+   "SECTION": 143,
+   "SOURCES_A_RELPATHS": 74,
+   "SOURCES_A_SCHEMA": 76,
+   "SOURCE_LOADER": 83,
+   "SP": 46,
+   "STEP": 68,
+   "STEP_NAME": 69,
+   "TICK_S": 128,
+   "TIMES_S": 131,
+   "VENV": 49,
+   "WORK": 47
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+  "types": {
+   "APPROVAL_DECISION": "str",
+   "APPROVAL_KEYS": "tuple",
+   "APPROVAL_KIND": "str",
+   "APPROVAL_SCOPE": "str",
+   "ARRAYS": "str",
+   "BINDING_KEYS": "tuple",
+   "BMS": "str",
+   "C6_LOCK": "str",
+   "C6_LOCK_SHA256": "str",
+   "CHILD_WAIT_S": "float",
+   "CLEANUP_S": "float",
+   "DATA": "str",
+   "DATA_FILES": "dict",
+   "DISK_EVERY_S": "float",
+   "DROP": "tuple",
+   "E3A_RUN": "str",
+   "ENV_PROFILE": "str",
+   "ENV_SET_KEYS": "tuple",
+   "EVIDENCE_NAME": "dict",
+   "EXTRA_EXECUTED": "dict",
+   "FRAME_RELPATHS": "tuple",
+   "FRAME_SCHEMA": "str",
+   "GIT_KEEP": "tuple",
+   "GIT_TIMEOUT_S": "float",
+   "GROUP_GRACE_S": "float",
+   "IMPL_REQUEST": "str",
+   "INPUT_ARRAYS": "str",
+   "INPUT_C6": "str",
+   "INPUT_DATA": "tuple",
+   "INPUT_E3A": "str",
+   "INPUT_P0": "str",
+   "KILL_WAIT_S": "float",
+   "LEAVES": "tuple",
+   "LEDGER": "str",
+   "LIMITS_A": "dict",
+   "NAMESPACE_LOADERS": "tuple",
+   "N_WORKERS": "int",
+   "P0_RESULT": "str",
+   "PATHFINDER": "str",
+   "POLL_S": "float",
+   "PROBE": "str",
+   "PROBE_TIMEOUT_S": "float",
+   "PROC": "str",
+   "PY": "str",
+   "RECORD_FILES": "tuple",
+   "REPO": "str",
+   "RUN_SCRIPT": "str",
+   "SEAL": "str",
+   "SEAL_MANIFEST_SHA256": "str",
+   "SECRET": "dict",
+   "SECTION": "dict",
+   "SOURCES_A_RELPATHS": "tuple",
+   "SOURCES_A_SCHEMA": "str",
+   "SOURCE_LOADER": "str",
+   "SP": "str",
+   "STEP": "str",
+   "STEP_NAME": "str",
+   "TICK_S": "float",
+   "TIMES_S": "dict",
+   "VENV": "str",
+   "WORK": "str"
+  },
+  "values": {
+   "APPROVAL_DECISION": "APPROVED",
+   "APPROVAL_KEYS": [
+    "kind",
+    "decision",
+    "scope",
+    "execution_request",
+    "user_text"
+   ],
+   "APPROVAL_KIND": "C4A_EXECUTION",
+   "APPROVAL_SCOPE": "C4-A phase_a 실자료 실행 1 회",
+   "ARRAYS": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c4_arrays_20261013",
+   "BINDING_KEYS": [
+    "approval_scope",
+    "sources_a",
+    "sources_a_frame",
+    "inputs",
+    "limits_a",
+    "times_s",
+    "n_workers",
+    "tick_s",
+    "disk_every_s",
+    "paths"
+   ],
+   "BMS": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "C6_LOCK": "REIL_C6.lock.txt",
+   "C6_LOCK_SHA256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59",
+   "CHILD_WAIT_S": 28500.0,
+   "CLEANUP_S": 20.0,
+   "DATA": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data",
+   "DATA_FILES": {
+    "LFP_Data.xlsx": {
+     "bytes": 10841377,
+     "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+    },
+    "util_LFP.py": {
+     "bytes": 33754,
+     "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+    }
+   },
+   "DISK_EVERY_S": 5.0,
+   "DROP": [
+    "SSH_ASKPASS"
+   ],
+   "E3A_RUN": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run",
+   "ENV_PROFILE": "degradation-degeneracy/tools/env_profile.py",
+   "ENV_SET_KEYS": [
+    "MPLBACKEND",
+    "MPLCONFIGDIR",
+    "TMPDIR",
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "GIT_TERMINAL_PROMPT"
+   ],
+   "EVIDENCE_NAME": {
+    "__re__": "^reil_c4a_20[0-9]{6}$"
+   },
+   "EXTRA_EXECUTED": {
+    "bms-balancing/scripts/reil_c6_profile.py": {
+     "bytes": 15915,
+     "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+     "bytes": 22333,
+     "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+    }
+   },
+   "FRAME_RELPATHS": [
+    "scripts/reil_c4a_launch.py",
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt"
+   ],
+   "FRAME_SCHEMA": "reil-c4a-frame-sources-v1",
+   "GIT_KEEP": [
+    "GIT_SSL_CAINFO"
+   ],
+   "GIT_TIMEOUT_S": 60.0,
+   "GROUP_GRACE_S": 5.0,
+   "IMPL_REQUEST": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md",
+   "INPUT_ARRAYS": "ARRAYS_MANIFEST.json",
+   "INPUT_C6": "C6_MANIFEST.json",
+   "INPUT_DATA": [
+    "LFP_Data.xlsx",
+    "util_LFP.py"
+   ],
+   "INPUT_E3A": "E3A_",
+   "INPUT_P0": "P0_RESULT.json",
+   "KILL_WAIT_S": 10.0,
+   "LEAVES": [
+    "reil_c4_h",
+    "reil_c4_hb",
+    "reil_c4_monitor",
+    "reil_c5_pilot",
+    "reil_c4_e3a"
+   ],
+   "LEDGER": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+   "LIMITS_A": {
+    "disk_free": 5368709120,
+    "disk_gap": 15.0,
+    "disk_new": 1073741824,
+    "grace": 20.0,
+    "rss": 4294967296,
+    "rss_gap": 5.0
+   },
+   "NAMESPACE_LOADERS": [
+    null,
+    "_frozen_importlib_external.NamespaceLoader",
+    "_frozen_importlib_external._NamespaceLoader"
+   ],
+   "N_WORKERS": 4,
+   "P0_RESULT": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_p0_20261006/P0_RESULT.json",
+   "PATHFINDER": "_frozen_importlib_external.PathFinder",
+   "POLL_S": 0.1,
+   "PROBE": "import json, sys\nm = sys.modules.get(\"sitecustomize\")\ndef name(o):\n    t = o if isinstance(o, type) else type(o)\n    return t.__module__ + \".\" + t.__qualname__\nout = {\"path\": list(sys.path), \"executable\": sys.executable, \"prefix\": sys.prefix, \"version\": sys.version,\n       \"isolated\": sys.flags.isolated, \"ignore_environment\": sys.flags.ignore_environment, \"no_user_site\": sys.flags.no_user_site,\n       \"safe_path\": sys.flags.safe_path, \"dont_write_bytecode\": sys.flags.dont_write_bytecode, \"pycache_prefix\": sys.pycache_prefix,\n       \"sitecustomize\": getattr(m, \"__file__\", None), \"meta_path\": [name(f) for f in sys.meta_path]}\nsys.path.insert(0, BMS)\ndef find(fullname, path):\n    for f in sys.meta_path:\n        fs = getattr(f, \"find_spec\", None)\n        s = fs(fullname, path) if fs is not None else None\n        if s is not None:\n            return name(f), s\n    return None, None\ndef desc(f, s):\n    if s is None:\n        return {\"finder\": f, \"found\": False}\n    loc = s.submodule_search_locations\n    return {\"finder\": f, \"found\": True, \"origin\": s.origin, \"loader\": None if s.loader is None else name(s.loader),\n            \"locations\": None if loc is None else [str(x) for x in loc]}\nspecs = {\"scripts\": desc(*find(\"scripts\", None))}\nlocs = specs[\"scripts\"].get(\"locations\") or []\nfor leaf in LEAVES:\n    specs[\"scripts.\" + leaf] = desc(*find(\"scripts.\" + leaf, list(locs)))\nout[\"specs\"] = specs\nprint(json.dumps(out))\n",
+   "PROBE_TIMEOUT_S": 60.0,
+   "PROC": "/proc",
+   "PY": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+   "RECORD_FILES": [
+    "precheck.json",
+    "meta.json",
+    "stdout.log",
+    "stderr.log",
+    "porcelain_start.txt",
+    "porcelain_end.txt"
+   ],
+   "REPO": "/home/user/Yonghoon-DEM-DFT",
+   "RUN_SCRIPT": "scripts/reil_c4a_run.py",
+   "SEAL": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124",
+   "SEAL_MANIFEST_SHA256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+   "SECRET": {
+    "__re__": "TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_"
+   },
+   "SECTION": {
+    "__re__": "^§[0-9]{2,3}$"
+   },
+   "SOURCES_A_RELPATHS": [
+    "scripts/reil_c4a_run.py",
+    "scripts/reil_c4_h.py",
+    "scripts/reil_c4_hb.py",
+    "scripts/reil_c4_monitor.py",
+    "scripts/reil_c5_pilot.py",
+    "scripts/reil_p0.py",
+    "scripts/reil_c4_e3a.py"
+   ],
+   "SOURCES_A_SCHEMA": "reil-c4a-sources-v1",
+   "SOURCE_LOADER": "_frozen_importlib_external.SourceFileLoader",
+   "SP": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad",
+   "STEP": "phase_a",
+   "STEP_NAME": "07_phase_a",
+   "TICK_S": 1.0,
+   "TIMES_S": {
+    "child_wait": 28500.0,
+    "clean": 600.0,
+    "measure": 25800.0,
+    "prep": 900.0,
+    "record": 900.0,
+    "remaining_min": 60.0,
+    "unit": 900.0
+   },
+   "VENV": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv",
+   "WORK": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a"
+  }
+ },
+ "outer": {
+  "lines": {
+   "ALLOW_S": 44,
+   "A_ARGS": 80,
+   "BMS": 34,
+   "COMMIT_MAX": 66,
+   "DATA_SHA256": 63,
+   "EPOCH_FORMAT": 68,
+   "EVIDENCE_NAME": 49,
+   "EVIDENCE_NAME_A": 50,
+   "FILE_MAX": 65,
+   "FIXED_COPIES": 62,
+   "FRAME_COPIES": 85,
+   "FRAME_LAUNCHER": 84,
+   "FRAME_RELPATHS": 82,
+   "FRAME_SCHEMA": 81,
+   "HEX64": 69,
+   "K_BEGIN": 77,
+   "K_END": 76,
+   "K_ERROR": 76,
+   "K_MISSING": 76,
+   "K_OVERALL": 77,
+   "K_OVERALL_A": 78,
+   "K_SLICE": 77,
+   "K_START": 76,
+   "K_WATCH": 77,
+   "LAUNCHER": 39,
+   "LAUNCHER_A": 42,
+   "LAUNCHER_FILES": 71,
+   "LAUNCHER_SHA256": 40,
+   "MODES": 48,
+   "OUTER_RECORDS": 72,
+   "OVERALL": 61,
+   "POLL_S": 56,
+   "PROC": 36,
+   "PY": 37,
+   "RC_FORMAT": 67,
+   "REPO": 33,
+   "RESERVE_S": 60,
+   "SECTION": 51,
+   "SHELL_FILES": 74,
+   "SLICE_S_A": 47,
+   "SP": 35,
+   "START_POLL_S": 55,
+   "START_WAIT_S": 45,
+   "STEPS": 43,
+   "TOTAL_S": 58,
+   "TOTAL_S_A": 59,
+   "URL_ACCOUNT": 70,
+   "WAIT_SLICE_S": 46,
+   "WATCH": 75,
+   "WORK": 53,
+   "WORK_A": 54,
+   "WRAPPER_EXIT_S": 57
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+  "types": {
+   "ALLOW_S": "dict",
+   "A_ARGS": "tuple",
+   "BMS": "str",
+   "COMMIT_MAX": "int",
+   "DATA_SHA256": "list",
+   "EPOCH_FORMAT": "dict",
+   "EVIDENCE_NAME": "dict",
+   "EVIDENCE_NAME_A": "dict",
+   "FILE_MAX": "int",
+   "FIXED_COPIES": "tuple",
+   "FRAME_COPIES": "dict",
+   "FRAME_LAUNCHER": "str",
+   "FRAME_RELPATHS": "tuple",
+   "FRAME_SCHEMA": "str",
+   "HEX64": "dict",
+   "K_BEGIN": "str",
+   "K_END": "str",
+   "K_ERROR": "str",
+   "K_MISSING": "str",
+   "K_OVERALL": "str",
+   "K_OVERALL_A": "str",
+   "K_SLICE": "str",
+   "K_START": "str",
+   "K_WATCH": "str",
+   "LAUNCHER": "str",
+   "LAUNCHER_A": "str",
+   "LAUNCHER_FILES": "tuple",
+   "LAUNCHER_SHA256": "str",
+   "MODES": "tuple",
+   "OUTER_RECORDS": "tuple",
+   "OVERALL": "str",
+   "POLL_S": "float",
+   "PROC": "str",
+   "PY": "str",
+   "RC_FORMAT": "dict",
+   "REPO": "str",
+   "RESERVE_S": "int",
+   "SECTION": "dict",
+   "SHELL_FILES": "tuple",
+   "SLICE_S_A": "float",
+   "SP": "str",
+   "START_POLL_S": "float",
+   "START_WAIT_S": "float",
+   "STEPS": "dict",
+   "TOTAL_S": "int",
+   "TOTAL_S_A": "int",
+   "URL_ACCOUNT": "dict",
+   "WAIT_SLICE_S": "float",
+   "WATCH": "tuple",
+   "WORK": "str",
+   "WORK_A": "str",
+   "WRAPPER_EXIT_S": "float"
+  },
+  "values": {
+   "ALLOW_S": {
+    "fetch": 1800.0,
+    "identity": 900.0,
+    "phase_a": 28800.0,
+    "run": 12600.0
+   },
+   "A_ARGS": [
+    [
+     "execution_request",
+     "--execution-request"
+    ],
+    [
+     "sources_a",
+     "--sources"
+    ],
+    [
+     "sources_a_frame",
+     "--frame-sources"
+    ]
+   ],
+   "BMS": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+   "COMMIT_MAX": 104857600,
+   "DATA_SHA256": [
+    "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76",
+    "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+   ],
+   "EPOCH_FORMAT": {
+    "__re__": {
+     "__bytes__": "[0-9]{10}\\n"
+    }
+   },
+   "EVIDENCE_NAME": {
+    "__re__": "^reil_c4e1_20[0-9]{6}$"
+   },
+   "EVIDENCE_NAME_A": {
+    "__re__": "^reil_c4a_20[0-9]{6}$"
+   },
+   "FILE_MAX": 52428800,
+   "FIXED_COPIES": [
+    "00_identity_c4.py",
+    "00_outer.py",
+    "00_judge.py",
+    "00_end_writer.py"
+   ],
+   "FRAME_COPIES": {
+    "00_end_writer.py": "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt",
+    "00_judge.py": "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "00_outer.py": "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt"
+   },
+   "FRAME_LAUNCHER": "scripts/reil_c4a_launch.py",
+   "FRAME_RELPATHS": [
+    "scripts/reil_c4a_launch.py",
+    "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt"
+   ],
+   "FRAME_SCHEMA": "reil-c4a-frame-sources-v1",
+   "HEX64": {
+    "__re__": "[0-9a-f]{64}"
+   },
+   "K_BEGIN": "REIL_E113_WATCH_BEGIN",
+   "K_END": "REIL_E113_OUTER_END",
+   "K_ERROR": "REIL_E113_OUTER_ERROR",
+   "K_MISSING": "REIL_E113_START_MISSING",
+   "K_OVERALL": "REIL_E113_OVERALL",
+   "K_OVERALL_A": "REIL_C4A_OVERALL",
+   "K_SLICE": "REIL_E113_WATCH_SLICE",
+   "K_START": "REIL_E113_OUTER_START",
+   "K_WATCH": "REIL_E113_WATCH",
+   "LAUNCHER": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4e1_launch.py",
+   "LAUNCHER_A": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+   "LAUNCHER_FILES": [
+    "precheck.json",
+    "meta.json",
+    "stdout.log",
+    "stderr.log",
+    "porcelain_start.txt",
+    "porcelain_end.txt"
+   ],
+   "LAUNCHER_SHA256": "2c70712381aec657f81c8e72c85e8c06e654364aefe9e38e5254ecfece9e4ebf",
+   "MODES": [
+    "start",
+    "wait",
+    "observe",
+    "kill",
+    "freeze",
+    "check"
+   ],
+   "OUTER_RECORDS": [
+    "outer_start.json",
+    "outer_end.json",
+    "outer_rc.txt",
+    "outer_error.json"
+   ],
+   "OVERALL": "00_overall.json",
+   "POLL_S": 5.0,
+   "PROC": "/proc",
+   "PY": "/usr/bin/python3.11",
+   "RC_FORMAT": {
+    "__re__": {
+     "__bytes__": "[0-9]+\\n"
+    }
+   },
+   "REPO": "/home/user/Yonghoon-DEM-DFT",
+   "RESERVE_S": 1800,
+   "SECTION": {
+    "__re__": "^§[0-9]{2,3}$"
+   },
+   "SHELL_FILES": [
+    "launch_epoch.txt",
+    "wrapper_output.txt"
+   ],
+   "SLICE_S_A": 6600.0,
+   "SP": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad",
+   "START_POLL_S": 1.0,
+   "START_WAIT_S": 60.0,
+   "STEPS": {
+    "fetch": "04_fetch",
+    "identity": "03_identity",
+    "phase_a": "07_phase_a",
+    "run": "05_run"
+   },
+   "TOTAL_S": 21600,
+   "TOTAL_S_A": 36000,
+   "URL_ACCOUNT": {
+    "__re__": {
+     "__bytes__": "[A-Za-z][A-Za-z0-9+.-]*://[^/\\s\\\"@]+@"
+    }
+   },
+   "WAIT_SLICE_S": 6600.0,
+   "WATCH": [
+    "watch.json",
+    "watch.json.tmp"
+   ],
+   "WORK": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1",
+   "WORK_A": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a",
+   "WRAPPER_EXIT_S": 10.0
+  }
+ },
+ "p0": {
+  "lines": {
+   "BOX_M": 44,
+   "CELL_IDX": 37,
+   "D_INT": 45,
+   "LABELS": 26,
+   "NOMINAL": 24,
+   "NOTEBOOK_CELLS": 52,
+   "REF_CELL": 40,
+   "REF_STEP": 40,
+   "SHA_NOTEBOOK": 50,
+   "SHA_UTIL": 49,
+   "SHA_XLSX": 48,
+   "SHEETS_ALL": 35,
+   "SHEETS_ANALYSIS": 29,
+   "SHEETS_OUTSIDE": 33,
+   "SHEETS_REF": 32,
+   "SIZE_XLSX": 51,
+   "STEP_IDX": 38,
+   "TAUS": 42,
+   "UTIL_IMPORT_ALLOW": 53
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_p0.py",
+  "types": {
+   "BOX_M": "dict",
+   "CELL_IDX": "list",
+   "D_INT": "dict",
+   "LABELS": "list",
+   "NOMINAL": "list",
+   "NOTEBOOK_CELLS": "tuple",
+   "REF_CELL": "int",
+   "REF_STEP": "int",
+   "SHA_NOTEBOOK": "str",
+   "SHA_UTIL": "str",
+   "SHA_XLSX": "str",
+   "SHEETS_ALL": "list",
+   "SHEETS_ANALYSIS": "list",
+   "SHEETS_OUTSIDE": "list",
+   "SHEETS_REF": "list",
+   "SIZE_XLSX": "int",
+   "STEP_IDX": "list",
+   "TAUS": "tuple",
+   "UTIL_IMPORT_ALLOW": "list"
+  },
+  "values": {
+   "BOX_M": {
+    "A0": [
+     [
+      "0.6",
+      "1.1"
+     ],
+     [
+      "0.5",
+      "1.1"
+     ]
+    ],
+    "A1": [
+     [
+      "0.3",
+      "1.5"
+     ],
+     [
+      "0.3",
+      "1.5"
+     ]
+    ],
+    "A2": [
+     [
+      "0.3",
+      "1.5"
+     ],
+     [
+      "0.3",
+      "1.5"
+     ]
+    ]
+   },
+   "CELL_IDX": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ],
+   "D_INT": {
+    "A0": [
+     "1e-4",
+     "0.5"
+    ],
+    "A1": [
+     "1e-4",
+     "2"
+    ],
+    "A2": [
+     "-2",
+     "2"
+    ]
+   },
+   "LABELS": [
+    "Fresh",
+    "LLI-1",
+    "LLI-2",
+    "LAM_PE-1",
+    "LAM_NE-1",
+    "LAM_PE,LLI-1",
+    "LAM_PE,LLI-2",
+    "LAM_NE,LLI-1",
+    "LAM_NE,LLI-2",
+    "All mode-1",
+    "All mode-2"
+   ],
+   "NOMINAL": [
+    [
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "0.9"
+    ],
+    [
+     "1",
+     "1",
+     "0.8"
+    ],
+    [
+     "0.64",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "0.56",
+     "1"
+    ],
+    [
+     "0.64",
+     "1",
+     "0.64"
+    ],
+    [
+     "0.64",
+     "1",
+     "0.58"
+    ],
+    [
+     "1",
+     "0.56",
+     "0.9"
+    ],
+    [
+     "1",
+     "0.56",
+     "0.8"
+    ],
+    [
+     "0.64",
+     "0.56",
+     "0.58"
+    ],
+    [
+     "0.64",
+     "0.56",
+     "0.51"
+    ]
+   ],
+   "NOTEBOOK_CELLS": [
+    3,
+    4,
+    6,
+    8,
+    9,
+    11
+   ],
+   "REF_CELL": 1,
+   "REF_STEP": 6,
+   "SHA_NOTEBOOK": "388f2a6f101abf42ef8c7c1c627b7046e8bf900b913d22f83435b39eb81a9e29",
+   "SHA_UTIL": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76",
+   "SHA_XLSX": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1",
+   "SHEETS_ALL": [
+    "15-LFP 16-Gr Full-cell @ C_20",
+    "15-LFP 16-Gr SOC-10",
+    "15-LFP 16-Gr SOC-20",
+    "12-LFP 16-Gr SOC-100",
+    "15-LFP 12-Gr Full-cell @ C_20",
+    "Full cell after FM SOC 0",
+    "Full cell after FM SOC 10",
+    "15-LFP 12-Gr SOC-10",
+    "15-LFP 12-Gr SOC-20",
+    "12-LFP 12-Gr SOC-10",
+    "12-LFP 12-Gr SOC-20",
+    "12-LFP C_20 Updated",
+    "12-Graphite Half-cell @ C_20",
+    "12-LFP 16-Gr Full-cell @ C_20",
+    "12-LFP 16-Gr SOC-10",
+    "12-LFP Half-cell @ C_20",
+    "12-Graphite Half-cell @ C_30",
+    "Half cell after FM",
+    "12-14 12-15"
+   ],
+   "SHEETS_ANALYSIS": [
+    "15-LFP 16-Gr Full-cell @ C_20",
+    "15-LFP 16-Gr SOC-10",
+    "15-LFP 16-Gr SOC-20",
+    "12-LFP 16-Gr SOC-100",
+    "15-LFP 12-Gr Full-cell @ C_20",
+    "Full cell after FM SOC 0",
+    "Full cell after FM SOC 10",
+    "15-LFP 12-Gr SOC-10",
+    "15-LFP 12-Gr SOC-20",
+    "12-LFP 12-Gr SOC-10",
+    "12-LFP 12-Gr SOC-20"
+   ],
+   "SHEETS_OUTSIDE": [
+    "12-LFP 16-Gr Full-cell @ C_20",
+    "12-LFP 16-Gr SOC-10",
+    "12-LFP Half-cell @ C_20",
+    "12-Graphite Half-cell @ C_30",
+    "Half cell after FM",
+    "12-14 12-15"
+   ],
+   "SHEETS_REF": [
+    "12-LFP C_20 Updated",
+    "12-Graphite Half-cell @ C_20"
+   ],
+   "SIZE_XLSX": 10841377,
+   "STEP_IDX": [
+    6,
+    6,
+    6,
+    7,
+    6,
+    0,
+    0,
+    6,
+    6,
+    6,
+    6
+   ],
+   "TAUS": [
+    "0",
+    "0.02",
+    "0.05"
+   ],
+   "UTIL_IMPORT_ALLOW": [
+    "datetime",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pickle",
+    "pymoo",
+    "scipy",
+    "seaborn"
+   ]
+  }
+ },
+ "run": {
+  "lines": {
+   "APPROVAL_DECISION": 106,
+   "APPROVAL_KEYS": 108,
+   "APPROVAL_KIND": 105,
+   "APPROVAL_SCOPE": 107,
+   "ARRAYS_MANIFEST_SHA256": 86,
+   "BINDING_KEYS": 109,
+   "CHILD_WAIT_S": 64,
+   "CLEAN_S": 62,
+   "COST_FORMAT_PREFIX": 128,
+   "COST_MIN_SAMPLES": 59,
+   "COST_REASON_PREFIX": 129,
+   "DISK_EVERY_S": 56,
+   "E3A_PREFIX": 100,
+   "E3A_RUN_FILES": 91,
+   "END_SCHEMA": 123,
+   "FRAME_NAME": 78,
+   "IMPL_REQUEST": 104,
+   "INPUT_NAMES": 99,
+   "LIMITS_A": 71,
+   "MEASURE_A": 61,
+   "MIN_REMAINING_S": 58,
+   "N_WORKERS": 54,
+   "P0_RESULT_SHA256": 82,
+   "PERSISTENT_PREFIX": 126,
+   "PLAN_A_NAME": 122,
+   "PLAN_A_SCHEMA": 122,
+   "POST_PREFIX": 127,
+   "PREP_S": 60,
+   "RECORD_FILES_A": 120,
+   "RECORD_S": 63,
+   "REMAINING_REASON": 125,
+   "SEAL_MANIFEST_SHA256": 84,
+   "SOURCES_A_NAME": 78,
+   "SOURCES_A_RELPATHS": 75,
+   "SOURCES_A_SCHEMA": 77,
+   "STORE_A_KEYS": 113,
+   "STORE_A_NAME": 114,
+   "STORE_A_SCHEMA": 114,
+   "SUPERVISOR_KEYS": 116,
+   "SUPERVISOR_NAME": 118,
+   "TICK_S": 55,
+   "TIMES_S": 66,
+   "UNIT_LIMIT_S": 57,
+   "UNIT_VERDICTS": 131,
+   "UTIL_BYTES": 90,
+   "WARN_AGG_MAX_KEYS": 133,
+   "WARN_DISTINCT_LABEL": 134,
+   "WARN_REEVAL_NOTE": 135,
+   "_CHECK_NAMES": 148,
+   "_CHECK_ORDER": 147,
+   "_COST_FORMAT_HEAD": 144,
+   "_DISK_SAMPLE_HEAD": 146,
+   "_REF_KEYS_P0": 161,
+   "_ROW_KEYS_P0": 160,
+   "_RULE_ERROR_PREFIX": 145,
+   "_RULE_TEXT": 152,
+   "_SECTION": 149,
+   "_STDERR_NOTE": 159,
+   "_TERMINATIONS": 143,
+   "_TICK_FIELDS": 150
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py",
+  "types": {
+   "APPROVAL_DECISION": "str",
+   "APPROVAL_KEYS": "tuple",
+   "APPROVAL_KIND": "str",
+   "APPROVAL_SCOPE": "str",
+   "ARRAYS_MANIFEST_SHA256": "str",
+   "BINDING_KEYS": "tuple",
+   "CHILD_WAIT_S": "float",
+   "CLEAN_S": "float",
+   "COST_FORMAT_PREFIX": "str",
+   "COST_MIN_SAMPLES": "int",
+   "COST_REASON_PREFIX": "str",
+   "DISK_EVERY_S": "float",
+   "E3A_PREFIX": "str",
+   "E3A_RUN_FILES": "dict",
+   "END_SCHEMA": "str",
+   "FRAME_NAME": "str",
+   "IMPL_REQUEST": "str",
+   "INPUT_NAMES": "tuple",
+   "LIMITS_A": "dict",
+   "MEASURE_A": "float",
+   "MIN_REMAINING_S": "float",
+   "N_WORKERS": "int",
+   "P0_RESULT_SHA256": "str",
+   "PERSISTENT_PREFIX": "str",
+   "PLAN_A_NAME": "str",
+   "PLAN_A_SCHEMA": "str",
+   "POST_PREFIX": "str",
+   "PREP_S": "float",
+   "RECORD_FILES_A": "tuple",
+   "RECORD_S": "float",
+   "REMAINING_REASON": "str",
+   "SEAL_MANIFEST_SHA256": "str",
+   "SOURCES_A_NAME": "str",
+   "SOURCES_A_RELPATHS": "tuple",
+   "SOURCES_A_SCHEMA": "str",
+   "STORE_A_KEYS": "tuple",
+   "STORE_A_NAME": "str",
+   "STORE_A_SCHEMA": "str",
+   "SUPERVISOR_KEYS": "tuple",
+   "SUPERVISOR_NAME": "str",
+   "TICK_S": "float",
+   "TIMES_S": "dict",
+   "UNIT_LIMIT_S": "int",
+   "UNIT_VERDICTS": "tuple",
+   "UTIL_BYTES": "int",
+   "WARN_AGG_MAX_KEYS": "int",
+   "WARN_DISTINCT_LABEL": "str",
+   "WARN_REEVAL_NOTE": "str",
+   "_CHECK_NAMES": "dict",
+   "_CHECK_ORDER": "dict",
+   "_COST_FORMAT_HEAD": "str",
+   "_DISK_SAMPLE_HEAD": "str",
+   "_REF_KEYS_P0": "tuple",
+   "_ROW_KEYS_P0": "tuple",
+   "_RULE_ERROR_PREFIX": "str",
+   "_RULE_TEXT": "dict",
+   "_SECTION": "dict",
+   "_STDERR_NOTE": "str",
+   "_TERMINATIONS": "tuple",
+   "_TICK_FIELDS": "tuple"
+  },
+  "values": {
+   "APPROVAL_DECISION": "APPROVED",
+   "APPROVAL_KEYS": [
+    "kind",
+    "decision",
+    "scope",
+    "execution_request",
+    "user_text"
+   ],
+   "APPROVAL_KIND": "C4A_EXECUTION",
+   "APPROVAL_SCOPE": "C4-A phase_a 실자료 실행 1 회",
+   "ARRAYS_MANIFEST_SHA256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c",
+   "BINDING_KEYS": [
+    "approval_scope",
+    "sources_a",
+    "sources_a_frame",
+    "inputs",
+    "limits_a",
+    "times_s",
+    "n_workers",
+    "tick_s",
+    "disk_every_s",
+    "paths"
+   ],
+   "CHILD_WAIT_S": 28500.0,
+   "CLEAN_S": 600.0,
+   "COST_FORMAT_PREFIX": "비용 표본 형식 오류 — task ",
+   "COST_MIN_SAMPLES": 8,
+   "COST_REASON_PREFIX": "비용 중단 — ",
+   "DISK_EVERY_S": 5.0,
+   "E3A_PREFIX": "E3A_",
+   "E3A_RUN_FILES": {
+    "AGGREGATE.json": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142",
+    "END_RECORD.json": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42",
+    "HEADER.json": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec",
+    "IDENTITY.json": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e",
+    "OPERATION.json": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c",
+    "RESOURCES.json": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37",
+    "ROWS.json": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6",
+    "RULE.json": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+   },
+   "END_SCHEMA": "reil-c4a-end-record-v1",
+   "FRAME_NAME": "SOURCES_A_FRAME.json",
+   "IMPL_REQUEST": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md",
+   "INPUT_NAMES": [
+    "LFP_Data.xlsx",
+    "util_LFP.py",
+    "P0_RESULT.json",
+    "C6_MANIFEST.json",
+    "ARRAYS_MANIFEST.json"
+   ],
+   "LIMITS_A": {
+    "disk_free": 5368709120,
+    "disk_gap": 15.0,
+    "disk_new": 1073741824,
+    "grace": 20.0,
+    "rss": 4294967296,
+    "rss_gap": 5.0
+   },
+   "MEASURE_A": 25800.0,
+   "MIN_REMAINING_S": 60.0,
+   "N_WORKERS": 4,
+   "P0_RESULT_SHA256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90",
+   "PERSISTENT_PREFIX": "지속 전역 중지 — ",
+   "PLAN_A_NAME": "PLAN_A.json",
+   "PLAN_A_SCHEMA": "reil-c4a-plan-a-v1",
+   "POST_PREFIX": "runner_a 사후 검사 — ",
+   "PREP_S": 900.0,
+   "RECORD_FILES_A": [
+    "HEADER.json",
+    "IDENTITY.json",
+    "ROWS_A.json",
+    "COUNTS.json",
+    "ROW_INTEGRITY_A.json",
+    "WARNINGS.json",
+    "RULE_A.json",
+    "RESOURCES.json",
+    "OPERATION.json",
+    "END_RECORD.json"
+   ],
+   "RECORD_S": 900.0,
+   "REMAINING_REASON": "단계 경계 — 남은 측정 시간",
+   "SEAL_MANIFEST_SHA256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+   "SOURCES_A_NAME": "SOURCES_A.json",
+   "SOURCES_A_RELPATHS": [
+    "scripts/reil_c4a_run.py",
+    "scripts/reil_c4_h.py",
+    "scripts/reil_c4_hb.py",
+    "scripts/reil_c4_monitor.py",
+    "scripts/reil_c5_pilot.py",
+    "scripts/reil_p0.py",
+    "scripts/reil_c4_e3a.py"
+   ],
+   "SOURCES_A_SCHEMA": "reil-c4a-sources-v1",
+   "STORE_A_KEYS": [
+    "planned_units",
+    "phase_a",
+    "not_run",
+    "summaries",
+    "rho_denominators",
+    "events",
+    "next_task_id",
+    "seq"
+   ],
+   "STORE_A_NAME": "STORE_A.json",
+   "STORE_A_SCHEMA": "reil-c4a-store-a-v1",
+   "SUPERVISOR_KEYS": [
+    "samples",
+    "structural",
+    "owned_alive_after",
+    "drain_ok",
+    "exitcodes",
+    "workers",
+    "worker_end",
+    "worker_deadline",
+    "t_stop",
+    "deadline_rel",
+    "global_stop"
+   ],
+   "SUPERVISOR_NAME": "SUPERVISOR_A.jsonl",
+   "TICK_S": 1.0,
+   "TIMES_S": {
+    "child_wait": 28500.0,
+    "clean": 600.0,
+    "measure": 25800.0,
+    "prep": 900.0,
+    "record": 900.0,
+    "remaining_min": 60.0,
+    "unit": 900.0
+   },
+   "UNIT_LIMIT_S": 900,
+   "UNIT_VERDICTS": [
+    "WITHIN_900",
+    "EXCEEDED_900",
+    "UNDETERMINED",
+    "INCOMPLETE"
+   ],
+   "UTIL_BYTES": 33754,
+   "WARN_AGG_MAX_KEYS": 50,
+   "WARN_DISTINCT_LABEL": "잘린 키 (≤ 240 B) 기준 고유 수",
+   "WARN_REEVAL_NOTE": "미집계 (stderr)",
+   "_CHECK_NAMES": {
+    "P1": "정리",
+    "P2": "필수 증거",
+    "P3": "반환 행 신원",
+    "P4": "최종 반환 재검증",
+    "P5": "unit 900 s",
+    "P6": "용량"
+   },
+   "_CHECK_ORDER": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 3,
+    "P4": 4,
+    "P5": 5,
+    "P6": 6
+   },
+   "_COST_FORMAT_HEAD": "비용 표본 형식 오류 — ",
+   "_DISK_SAMPLE_HEAD": "디스크 표본:",
+   "_REF_KEYS_P0": [
+    "sheet",
+    "step_idx",
+    "cell_idx",
+    "n_points",
+    "V_first",
+    "V_last",
+    "Q_first",
+    "Q_last"
+   ],
+   "_ROW_KEYS_P0": [
+    "n_points",
+    "V_first",
+    "V_last",
+    "Q_first",
+    "Q_exp_max"
+   ],
+   "_RULE_ERROR_PREFIX": "StopRule_A 내부 예외 — ",
+   "_RULE_TEXT": {
+    "cost": "적격 ≥ COST_MIN_SAMPLES 일 때만 · c = 적격 c 의 위쪽 중앙 (오름차순 0-기반 ⌊n/2⌋) · now_rel + (n_remaining × maxfev × c) / n_workers > deadline_rel (엄격한 >) 이면 사유",
+    "errors": "규칙 안 예외 (꼴 밖 snapshot · 유한 아닌 now_rel · 계산 예외) 는 던지지 않고 'StopRule_A 내부 예외 — …' 사유로 멈춘다",
+    "priority": "같은 tick 의 사유가 여럿이면 형식 오류 → 비용 → unit 순의 처음 것",
+    "samples": "N5 판정 함수 하나 (h.cost_sample_judgment) — format_error 하나라도 있으면 사유 (첫 task 는 id 순) · solver_error 는 표본 밖",
+    "unit": "첫 시작 = snapshot started 최소 · 모든 task done 이 처음 관측된 tick 의 now_rel ≤ 첫 시작 + unit_limit_s 일 때만 닫힘 · 닫히지 않았고 now_rel − 첫 시작 > unit_limit_s 이면 사유 (진행 중 · 완료 하한 · 미확인)"
+   },
+   "_SECTION": {
+    "__re__": "^§[0-9]{2,3}$"
+   },
+   "_STDERR_NOTE": "run-a 끝 기록 시점 (최종 아님) — 최종 크기는 launcher_a meta (확인 ④)",
+   "_TERMINATIONS": [
+    "converged",
+    "budget",
+    "solver_error"
+   ],
+   "_TICK_FIELDS": [
+    "now_rel",
+    "n_done",
+    "n_eligible",
+    "n_excluded_solver_error",
+    "n_format_error",
+    "c_upper_median",
+    "n_remaining",
+    "projected",
+    "reason_kind"
+   ]
+  }
+ }
+}
