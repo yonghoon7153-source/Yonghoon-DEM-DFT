@@ -1,0 +1,20 @@
+# 이 컨테이너 (python 3.11.18 · numpy 2.4.6) 에서 판 확인 줄만 3.14.4 · 2.5.5 로 꾸민 가짜 해석기 + 12-07 원본 trace 두 개 (회수 full 묶음) + K02F_SMOKE_STEPS=2
+# 기대 = 실제 판이 달라 앞 걸음이 12-07 과 끝자리에서 달라지고 check 가 멈춰 본 런을 띄우지 않는다 (fail-closed)
+# block.txt md5 e703c9880cbdcafa45c95f6c3ee3218c
+
+[K02F check] ~/k02ul_frames_20261208 · 팔 K02UL_A05_g16_s303 K02UL_F05_g16_s303 · 프레임 매 100 걸음 · 개발 자료 (영상 그림용 · 판정에 쓰지 않음)
+  ✅ 도구 k02ul_frames.py (md5 같음)
+  ✅ python 3.14.4 · numpy 2.5.5 (12-07 K02 런과 같은 판) · <T>/fakepy
+  ✅ 스레드 변수 넷 = 1 또는 비어 있음 (비어 있으면 도구가 1 로 둔다 · 12-07 과 같음)
+  ✅ 코드 핀 7b311b1e5 의 10 파일 sha256 10/10 같음 (~/old_k02/repo 에서 code/ 로 복사 · 그 폴더는 그대로)
+  ✅ 디스크 여유 33 GB (≥ 2 GB · 프레임 두 팔 ≈ 0.15 GB [추정])
+  · K02UL_A05_g16_s303 12-07 원본 trace 있음 (칸마다 대조 · sha256 = 12-07 기록) — ~/k02ul_20261207/K02UL_A05_g16_s303/trace.csv
+  · K02UL_F05_g16_s303 12-07 원본 trace 있음 (칸마다 대조 · sha256 = 12-07 기록) — ~/k02ul_20261207/K02UL_F05_g16_s303/trace.csv
+  ⛔ K02UL_A05_g16_s303 앞 2 걸음 시험 rc 4: DIFFERENT 첫 차이: 행 2 (step 2) 열 mean_abs_theta_AM_rad · 새 7.97019724346179e-09 · 원본 7.970197243461768e-09 · 차 2.151e-23 (상대 2.698e-15)
+  ⛔ K02UL_F05_g16_s303 앞 2 걸음 시험 rc 4: DIFFERENT 첫 차이: 행 2 (step 2) 열 mean_abs_theta_AM_rad · 새 7.97019724346179e-09 · 원본 7.970197243461768e-09 · 차 2.151e-23 (상대 2.698e-15)
+[K02F check] ⛔ 2 개 — 본 런 띄우지 않음 (smoke/ 의 로그 · 영수증)
+[K02F status] 12-08 08:18 · ~/k02ul_frames_20261208 · 개발 자료 (영상 그림용 · 판정에 쓰지 않음)
+  · 아직 띄우지 않음 (check → start)
+
+# 띄운 것: out/ 없음 · pids/ 없음 · check_ok 없음
+# 시험 프레임 (A05): f_000000.npz f_000002.npz frames_manifest.json static.npz 

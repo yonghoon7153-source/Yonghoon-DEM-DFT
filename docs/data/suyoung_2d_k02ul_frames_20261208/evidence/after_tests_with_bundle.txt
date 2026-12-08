@@ -1,0 +1,35 @@
+test_A1_code_manifest_is_pin_content (__main__.A_PinsAndArgs.test_A1_code_manifest_is_pin_content) ... ok
+test_A2_manifest_agrees_with_k02_runner_and_engine_pins (__main__.A_PinsAndArgs.test_A2_manifest_agrees_with_k02_runner_and_engine_pins) ... ok
+test_A3_driver_kwargs_equal_k02_runner (__main__.A_PinsAndArgs.test_A3_driver_kwargs_equal_k02_runner) ... ok
+test_A4_expected_trace_hashes_equal_1207_record (__main__.A_PinsAndArgs.test_A4_expected_trace_hashes_equal_1207_record) ... ok
+test_A5_verify_code_refuses_changed_or_missing (__main__.A_PinsAndArgs.test_A5_verify_code_refuses_changed_or_missing) ... ok
+test_A6_wrapper_source_is_paste_safe (__main__.A_PinsAndArgs.test_A6_wrapper_source_is_paste_safe) ... ok
+test_B1_default_and_frames_bit_identical_to_direct (__main__.B_Scripted.test_B1_default_and_frames_bit_identical_to_direct) ... ok
+test_B2_frames_at_expected_steps_hold_exact_state (__main__.B_Scripted.test_B2_frames_at_expected_steps_hold_exact_state) ... ok
+test_B3_frame_every_step_and_restore_after_exception (__main__.B_Scripted.test_B3_frame_every_step_and_restore_after_exception) ... ok
+test_B4_recorder_reads_only (__main__.B_Scripted.test_B4_recorder_reads_only) ... ok
+test_B5_run_refuses_existing_out_or_frames (__main__.B_Scripted.test_B5_run_refuses_existing_out_or_frames) ... ok
+test_C1_A05_g12_s303 (__main__.C_RealShortPrefix.test_C1_A05_g12_s303) ... ok
+test_C2_F05_g12_s303 (__main__.C_RealShortPrefix.test_C2_F05_g12_s303) ... ok
+test_C3_bundle_prefix_hash_and_compare (__main__.C_RealShortPrefix.test_C3_bundle_prefix_hash_and_compare) ... ok
+test_D1_exact (__main__.D_Compare.test_D1_exact) ... ok
+test_D2_first_numeric_difference (__main__.D_Compare.test_D2_first_numeric_difference) ... ok
+test_D3_row_count_and_prefix (__main__.D_Compare.test_D3_row_count_and_prefix) ... ok
+test_D4_header_and_format (__main__.D_Compare.test_D4_header_and_format) ... ok
+test_D5_cli_compare (__main__.D_Compare.test_D5_cli_compare) ... ok
+test_E10_failed_smoke_blocks_later_start (__main__.E_BlockAndShell.test_E10_failed_smoke_blocks_later_start) ... ok
+test_E1_block_fresh (__main__.E_BlockAndShell.test_E1_block_fresh) ... ok
+test_E2_block_lint_and_gate (__main__.E_BlockAndShell.test_E2_block_lint_and_gate) ... ok
+test_E3_wrong_version_never_launches (__main__.E_BlockAndShell.test_E3_wrong_version_never_launches) ... ok
+test_E4_broken_paste_does_nothing (__main__.E_BlockAndShell.test_E4_broken_paste_does_nothing) ... ok
+test_E5_missing_code_stops (__main__.E_BlockAndShell.test_E5_missing_code_stops) ... ok
+test_E6_code_found_by_content_and_byte_flip_stops (__main__.E_BlockAndShell.test_E6_code_found_by_content_and_byte_flip_stops) ... ok
+test_E7_real_smoke_without_reference_stops (__main__.E_BlockAndShell.test_E7_real_smoke_without_reference_stops) ... ok
+test_E8_real_smoke_against_1207_original (__main__.E_BlockAndShell.test_E8_real_smoke_against_1207_original) ... ok
+test_E9_start_status_with_fake_runs (__main__.E_BlockAndShell.test_E9_start_status_with_fake_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 34.932s
+
+OK
+rc=0

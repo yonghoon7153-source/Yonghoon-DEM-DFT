@@ -1,0 +1,18 @@
+잡음 · M1 기록기가 상태 x 를 float32 로 덮어씀 · 시험 B1 C1 · rc 1 · FAIL: test_B1_default_and_frames_bit_identical_to_direct (__main__.B_Scripted.test_B1_default_and_frames_bit_identical_to_direct) | FAIL: test_C1_A05_g12_s303 (__main__.C_RealShortPrefix.test_C1_A05_g12_s303) | Ran 2 tests in 8.266s | FAILED (failures=2)
+잡음 · M2 기록기 클래스를 되돌리지 않음 · 시험 B1 B3 · rc 1 · FAIL: test_B1_default_and_frames_bit_identical_to_direct (__main__.B_Scripted.test_B1_default_and_frames_bit_identical_to_direct) | FAIL: test_B3_frame_every_step_and_restore_after_exception (__main__.B_Scripted.test_B3_frame_every_step_and_restore_after_exception) | Ran 2 tests in 0.058s | FAILED (failures=2)
+잡음 · M3 limit_s 7200 (CLI RUN_3B 기본) · 시험 A3 · rc 1 · FAIL: test_A3_driver_kwargs_equal_k02_runner (__main__.A_PinsAndArgs.test_A3_driver_kwargs_equal_k02_runner) | Ran 1 test in 0.032s | FAILED (failures=1)
+잡음 · M4 마지막 가압 걸음 프레임을 안 씀 · 시험 B2 · rc 1 · FAIL: test_B2_frames_at_expected_steps_hold_exact_state (__main__.B_Scripted.test_B2_frames_at_expected_steps_hold_exact_state) | Ran 1 test in 0.014s | FAILED (failures=1)
+잡음 · M5 대조기가 앞 10 열만 봄 · 시험 D5 · rc 1 · FAIL: test_D5_cli_compare (__main__.D_Compare.test_D5_cli_compare) | Ran 1 test in 0.211s | FAILED (failures=1)
+잡음 · M6 코드 대조가 마지막 파일을 건너뜀 · 시험 A5 · rc 1 · FAIL: test_A5_verify_code_refuses_changed_or_missing (__main__.A_PinsAndArgs.test_A5_verify_code_refuses_changed_or_missing) | Ran 1 test in 0.004s | FAILED (failures=1)
+잡음 · M7 프레임 phase 번호 LOAD ↔ UNLOAD · 시험 B2 · rc 1 · FAIL: test_B2_frames_at_expected_steps_hold_exact_state (__main__.B_Scripted.test_B2_frames_at_expected_steps_hold_exact_state) | Ran 1 test in 0.026s | FAILED (failures=1)
+잡음 · M8 기준 없음을 EXACT_MATCH 로 · 시험 E7 · rc 1 · FAIL: test_E7_real_smoke_without_reference_stops (__main__.E_BlockAndShell.test_E7_real_smoke_without_reference_stops) | Ran 1 test in 4.552s | FAILED (failures=1)
+잡음 · M9 셸이 numpy 판을 안 봄 · 시험 E3 · rc 1 · FAIL: test_E3_wrong_version_never_launches (__main__.E_BlockAndShell.test_E3_wrong_version_never_launches) | Ran 1 test in 1.790s | FAILED (failures=1)
+잡음 · M10 블록이 check 실패에도 start · 시험 E2 · rc 1 · FAIL: test_E2_block_lint_and_gate (__main__.E_BlockAndShell.test_E2_block_lint_and_gate) | Ran 1 test in 0.005s | FAILED (failures=1)
+잡음 · M11 start 가 check 통과 기록을 안 봄 · 시험 E10 · rc 1 · FAIL: test_E10_failed_smoke_blocks_later_start (__main__.E_BlockAndShell.test_E10_failed_smoke_blocks_later_start) | Ran 1 test in 1.340s | FAILED (failures=1)
+잡음 · M12 check 가 시험 실패를 무시 · 시험 E7 E10 · rc 1 · FAIL: test_E10_failed_smoke_blocks_later_start (__main__.E_BlockAndShell.test_E10_failed_smoke_blocks_later_start) | FAIL: test_E7_real_smoke_without_reference_stops (__main__.E_BlockAndShell.test_E7_real_smoke_without_reference_stops) | Ran 2 tests in 6.108s | FAILED (failures=2)
+잡음 · M13 se_J 를 단위 행렬 det 로 · 시험 B2 · rc 1 · FAIL: test_B2_frames_at_expected_steps_hold_exact_state (__main__.B_Scripted.test_B2_frames_at_expected_steps_hold_exact_state) | Ran 1 test in 0.028s | FAILED (failures=1)
+변이 13/13 잡음 · 원본 sha256 되돌림 확인 4 파일
+  scripts/suyoung_2d_k02ul_frames.py sha256 bf7ae0444339ac8c3ac48038f530418c1bca3b54a0e46ecea56c8aade9c88ad0
+  docs/data/suyoung_2d_k02ul_frames_20261208/k02f.sh sha256 33eb372785b10e477f15204d511d3ad18b5dca7e48ac478389f75de049b26e69
+  docs/data/suyoung_2d_k02ul_frames_20261208/block.txt sha256 13c1eeb44870d99403458d6dad9d620f63fea9f31f08a709b7838a907ccc081e
+  docs/data/suyoung_2d_k02ul_frames_20261208/make_block.py sha256 3feb0bd5d909f42ca9105af0334a4a0872a71257ed287cac41958889895236bd
