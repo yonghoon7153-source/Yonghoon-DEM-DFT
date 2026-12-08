@@ -3,7 +3,7 @@
 - 1저자가 ibb 에서 받은 w1e_ibb_jsons_399839.tgz (sha256 7cf0372c7c135d5a919889b66c8a8e6fff6931f03b1af2ce9e6ef049d90113cb = collect 화면과 같음 · 49 항목 · 경로 탈출 · 링크 0 · 홈 경로 · 계정 글자 0) 를 그대로 풀었다.  npz 는 없다 (① ② ③ ④ = 따로 받음 · ⑤–⑧ = ibb 에 둠).
 - 러너: done 8/8 · 영수증 8/8 · ALL_RECEIPTS · WAVE1E_RUNNER_RC=0 · rc 0 = 7 · rc 1 = ⑦ `w1e_m3_mu25_v0025_6c_s101` (AM_3WAY_INCOMPLETE · 보고 전용 팔).
 - 평가 = 결과 열기 전에 커밋한 등록 평가기 (`scripts/suyoung_3d_wave1e.py` · `b8ce53269` · `dc837a569`) 의 `EVAL_W1E_ALL` (영수증 JSON 여덟) → eval_all_399839.json · 종료 코드 1 = HOLD 가 있다는 뜻 (기술 오류 아님).  ⬜ 팔별 `VERIFY_WAVE1E_ARM` (JSON + npz) = npz ①–④ 받은 뒤.
-- **공식 기록 = 1저자 확인 대기** (Wave 1D 와 같은 순서).
+- ✅ **공식 기록 (1저자 12-08 밤 *"권고대로 ㅇㅇ"*)** = 등록 평가기 출력대로 — 세 관문 SCIENTIFIC_HOLD · 기술 오류 0 · 3D GO 아님 · VERIFY 4/4 (아래 절).
 
 | 관문 | 결과 | 사유 (평가기 출력 그대로) |
 |---|---|---|
