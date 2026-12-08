@@ -325,3 +325,5 @@ evidence/reil_c4a_exec_request_20261208/** -text
 reviews/review_reil_c4a_exec_v1_20261208/** -text
 # 2026-12-08: REIL C4-A phase_a 실자료 실행의 증거 폴더 (원장 §167 승인 · 실행 요청서 v2 · 요청서 §7 — 기록 · 복사본 · run/ 의 바이트 그대로)
 evidence/reil_c4a_20261208/** -text
+# 2026-12-08: REIL C4-A phase_a 실행에 쓴 스크래치 도구의 사본 (펼침 도구 · 승인 § · 결과 § 작성기 · 커밋 목록 — 원장 §168 의 밝힐 것 7 · §169) — 펼침 도구는 모델 이름이 든 한 줄만 가린 사본 (원본 sha 는 README) — bytes 그대로
+evidence/reil_c4a_run_tools_20261208/** -text
