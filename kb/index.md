@@ -1,13 +1,15 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 692
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 693
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 483건)
-- 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 484건)
+- 2026-12-08 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-08 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 발송 대기 — 보낸 곳 = agy 만 · Codex 는 토큰이 열리면…
+- 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 개정 1 (proposed · 12-08 권고대로…
 - 2026-12-07 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-07 · `kb/projects/handoff_2026_12_07_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-02 를 friendly 로 (2026-12-07 · litdb 두 세션 합침 · DEM 요청문 03) · 준비 끝 — 대피 세션이 friendly b176895bc 를 3be…
 - 2026-12-06 · `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…
@@ -15,7 +17,6 @@
 - 2026-12-02 · `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용) · ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682……
 - 2026-12-02 · `kb/projects/handoff_2026_12_02_evacuation.md` — 대피 인계 — 2026-12-02 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · W_ad U 단계 gabia 진행 · litdb 빠진 그림 진단 끝) · 진행
 - 2026-12-02 · `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기) · 도구 덧붙임 5 판 (결과 전 · W 0 건) · 지금 = kgy 블…
-- 2026-12-01 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-01 · `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류) · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
 - 2026-12-01 · `kb/reviews/agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` — EV 프롬프트 — cascade 묶음 3 (우주 판) 카드 §1–3 · 시나리오별 문 + 주축 · 새 축 ⑦ (산물 Li 수송 BVSE) 반박 — 보낸 곳 = agy 만 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…
@@ -26,7 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_EX_reply_hj01_video_script_2026_12_01.md` — EX 회신 (agy · ⚑보조) — 혁주 편 설명 영상 (LZO 코팅 계면 · 10 분) 대본 · 화면 · 출처 · GO (조건부 · P1 하나 + P2 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 - 2026-12-01 · `kb/reviews/agy_EY_prompt_space_k1_alpha_T_card_2026_12_01.md` — EY 프롬프트 — 우주배터리 K1 α(T) 보고량 카드 §1–3 (LPSCl comp1 · UMA 등방 NPT · 기획 창 −20 … 60 °C) 반박 — 보낸 곳 = agy 만 · 발송 대기 — 보낸 곳 = agy 만 · Codex 에는 보내지 않는…
 - 2026-12-01 · `kb/reviews/agy_EY_reply_space_k1_alpha_T_card_2026_12_01.md` — EY 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 §1–3 · GO (조건부 · P1 여섯 + 추가 하나) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
-- 2026-12-01 · `kb/reviews/agy_EZ_prompt_cascade_bundle3c_space_card_2026_12_01.md` — EZ 프롬프트 — cascade 묶음 3C (우주 판 · 시나리오 C 하나) 카드 2 차 반박 · 주축 ⑦ f_cond,3D(τ) (bvlain eV BVSE) · 기준 물질 순서 게이트 · 묶음 2 축 비퇴보 문 — 보낼 곳 = agy 먼저 · 보냄 · 회신 받음 2026-12-01 (agy · GO 조건부 — …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,9 +215,9 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (329)
+## reviews/ (330)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-01 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-08 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
 - `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수)  (2026-12-01 · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…)
@@ -237,6 +237,7 @@
 - `kb/reviews/agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` — FC 회신 (agy · ⚑보조) — W_ad Ag–C|Li 사전등록 덧붙임 2 (B8a Li₃Ag | Li) + 도구 반박 · GO (조건부 · P1 둘 + P2 둘)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` — FD 프롬프트 — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 (열린 질문 일곱 · Q14 파일럿 과도 = 캠페인 멈춤 · Q23 과도 판정 2√2 × SE · 파일럿 100 ps) 반박 — 보낼 곳 = agy  (2026-12-01 · 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO …)
 - `kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` — FD 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 반박 · GO (조건부 · P1 하나 + P2 넷)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
+- `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-08 · 발송 대기 — 보낸 곳 = agy 만 · Codex 는 토큰이 열리면…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)
@@ -604,7 +605,7 @@
 - `kb/projects/handoff_cei_2026_09_30.md` — CEI (Nd 계면) 인계 카드 — 실험 쪽 1저자에게 작업 양도 (2026-09-30)  (2026-09-30 · 발송 대기 — 외부 리뷰 회신 CM(NO-GO) 이행판 · 사용자가 …)
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
-- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-08 · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …)
+- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-08 · 개설 · 카드 초안 개정 1 (proposed · 12-08 권고대로…)
 - `kb/projects/li2s_glass_bmeas_650k_letter_DA_send_2026_10_19.md` — li2s_glass_bmeas_650k_letter_DA_send_2026_10_19
 - `kb/projects/li2s_glass_control_cost_letter_CS_send_2026_10_05.md` — li2s_glass_control_cost_letter_CS_send_2026_10_05
 - `kb/projects/li2s_glass_control_readout_letter_CX_send_2026_10_14.md` — li2s_glass_control_readout_letter_CX_send_2026_10_14
