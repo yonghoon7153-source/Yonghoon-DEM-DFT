@@ -756,7 +756,8 @@ class H_RunnerAndReadout(unittest.TestCase):
         _write_local_dump(rd / "breaks_eq.dump", [(0, BRK_COLS, [])])
         _write_local_dump(rd / "bonds_pull.dump", [(0, BOND_COLS, [[1, 11, 12, 4, 0.1, 0.1], [2, 1, 11, 3, 0.195, 0.195]]),
                                                    (6000, BOND_COLS, [[1, 11, 12, 4, 0.1045, 0.1], [2, 1, 11, 3, 0.2, 0.195]])])
-        _write_local_dump(rd / "breaks_pull.dump", [(0, BRK_COLS, []), (12000, BRK_COLS, [[1, 11, 12, 7000, 0.5, 1.0, 1.6]])])
+        # record interval at step_mult 1 = 2000 steps: a break at step 7000 is published at step 8000
+        _write_local_dump(rd / "breaks_pull.dump", [(0, BRK_COLS, []), (8000, BRK_COLS, [[1, 11, 12, 7000, 0.5, 1.0, 1.6]])])
         _write_local_dump(rd / "skel_eq.dump", [(0, SKEL_COLS, [[1, 1, 2, 1, 0.25, 0.25, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0]])])
         _write_local_dump(rd / "skel_pull.dump", [(0, SKEL_COLS, [[1, 1, 2, 1, 0.25, 0.25, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0]])])
         stdout = PST_OK.replace("z_agc_top=2.8", "z_agc_top=2.55").replace("z_cnf_top=1.45", "z_cnf_top=0.95")
@@ -785,6 +786,26 @@ class H_RunnerAndReadout(unittest.TestCase):
                 self.assertTrue((rd / "readout.json").is_file())
                 self.assertTrue((rd / "peel_curve_WBSB_t4x10_mold20_B_s101.csv").is_file())
                 self.assertIn("pull_trace.txt", rec["raw_sha256"])
+
+    def test_H4_prep_keeps_stdout_opt_in(self) -> None:
+        stdout = "STATE_FORM Ptop=150 Pbot=150 ztop=3\nSTATE_ZERO z_agc_top=2.8 z_cnf_top=1.4 ke=0 Pbot=0\n"
+
+        def stub(argv: list[str], cwd: Any = None, **_kw: Any) -> Any:
+            _write_local_dump(Path(cwd) / "pairs_zero.dump", [(0, ["index", "c_ploc[1]", "c_ploc[2]", "c_ploc[3]",
+                                                                   "c_ploc[4]", "c_pdat[1]", "c_pdat[2]"],
+                                                               [[1, 1, 30, 1, 2, 0.1945, 10.0]])])
+            return __import__("subprocess").CompletedProcess(argv, 0, stdout=stdout, stderr="warn\n")
+
+        for keep in (False, True):
+            with tempfile.TemporaryDirectory() as td:
+                wd = Path(td) / "prep"
+                with mock.patch.object(s2.subprocess, "run", side_effect=stub):
+                    res = s2.prepare_eq_zero_for_bonds("mold", 150.0, 20.0, 101, "lmp_stub", wd, keep_stdout=keep)
+                self.assertEqual(res["states"]["STATE_ZERO"]["z_agc_top"], 2.8)
+                self.assertEqual((wd / "prep_stdout.txt").is_file(), keep)
+                if keep:
+                    self.assertEqual((wd / "prep_stdout.txt").read_text(encoding="utf-8"), stdout)
+                    self.assertEqual((wd / "prep_stderr.txt").read_text(encoding="utf-8"), "warn\n")
 
     def test_H3_arm_specs(self) -> None:
         _need_wbs(self)

@@ -79,17 +79,81 @@ def build_pair_table_custom(
     return tbl
 
 
+#: 1x binder-bridge coefficients, LAMMPS bpm/rotational order
+#: (K_r K_s K_t K_b f_rc f_sc tau_tc tau_bc gamma_n gamma_s gamma_r gamma_t) — Stage 2 prereg Block 2B.
+#: A strength multiplier s multiplies the first eight and sqrt(s) the four damping terms (u_break fixed).
+#: Type 3: interfacial SBR-like bridge (1x: sigma_b=5 MPa, r_b=0.045 um, u_break=40 nm -> f_rc=31.81 nN)
+#: Type 4: Ag-C intralayer PVDF-like bridge (1x: sigma_b=8 MPa, r_b=0.028 um, u_break=5 nm -> f_rc=19.70 nN)
+BINDER_BOND_COEFF_1X: dict[int, tuple[float, ...]] = {
+    3: (795.2, 278.3, 0.20, 0.30, 31.81, 19.09, 100.0, 100.0, 2.0, 1.0, 0.01, 0.01),
+    4: (3941.0, 1458.0, 1.00, 1.50, 19.70, 11.82, 100.0, 100.0, 3.0, 1.5, 0.02, 0.02),
+}
+#: Type 1 & 2 in binder runs: CNF fibre ring & 28 mat cross-link skeleton, same stiffness/damping as the
+#: binder-free decks, break thresholds set out of reach (1e7 / 1e6 nN) = the "unbreakable" VGCF skeleton.
+SKELETON_BOND_COEFF_BINDER: dict[int, str] = {
+    1: "1.9635e7 7.5519e6 5.8999e4 7.6699e4 1.0e7 1.0e7 1.0e6 1.0e6 180.0 110.0 0.80 0.90",
+    2: "2.0000e6 1.0000e6 5.0000e3 5.0000e3 1.0e6 1.0e6 1.0e5 1.0e5 60.0 40.0 0.20 0.25",
+}
+#: frame keyword absent = LAMMPS default `frame average`: breaking uses |f_r|/f_rc (compression breaks too).
+BINDER_BOND_STYLE = "bond_style bpm/rotational overlay/pair yes smooth no break yes"
+
+
+def _positive_finite_scale(value: Any, name: str) -> float:
+    try:
+        v = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{name} must be a number, got {value!r}") from exc
+    if not math.isfinite(v) or v <= 0.0:
+        raise ValueError(f"{name} must be finite and > 0, got {value!r}")
+    return v
+
+
+def binder_bond_coeff_values(btype: int, scale: float) -> list[float]:
+    """Numeric bond_coeff values for a bond type: types 3/4 scaled (s, sqrt(s)); types 1/2 = skeleton (unscaled)."""
+    if btype in BINDER_BOND_COEFF_1X:
+        vals = BINDER_BOND_COEFF_1X[btype]
+        sq = math.sqrt(scale)
+        return [v * scale for v in vals[:8]] + [v * sq for v in vals[8:]]
+    if btype in SKELETON_BOND_COEFF_BINDER:
+        return [float(t) for t in SKELETON_BOND_COEFF_BINDER[btype].split()]
+    raise ValueError(f"unknown bond type {btype}")
+
+
+def _binder_bond_coeff_line(btype: int, sc: float) -> str:
+    sq = math.sqrt(sc)
+    vals = BINDER_BOND_COEFF_1X[btype]
+    return f"bond_coeff {btype} " + " ".join(
+        [f"{v * sc:.6e}" for v in vals[:8]] + [f"{v * sq:.6e}" for v in vals[8:]]
+    )
+
+
 def pair_coeff_block_custom(
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
     binder_scale: float | None = None,
+    *,
+    binder_scale_t3: float | None = None,
+    binder_scale_t4: float | None = None,
+    bond_style_suffix: str = "",
 ) -> str:
+    """JKR pair block + bpm/rotational bond block.
+
+    ``binder_scale`` (uniform, as in Stage 2-5) multiplies both bridge types.  ``binder_scale_t3`` /
+    ``binder_scale_t4`` (option B screen, docs/reviews/wad_binder_screen_optionB_prereg_20261208.md)
+    override it per type; left out they equal ``binder_scale`` so the text stays byte-identical.
+    ``bond_style_suffix`` may only add a ``store/local`` record keyword to the bond_style line.
+    """
     lines = ["pair_style granular"]
     for (i, j), (E_in, eta, nu, gamma, _) in sorted(ptbl.items()):
         lines.append(
             f"pair_coeff {i} {j} jkr {E_in:.6e} {eta:.6e} {nu:.4f} {gamma:.4f} "
             f"tangential mindlin NULL 1.0 0.30 damping viscoelastic"
         )
+    suffix = bond_style_suffix.strip()
+    if suffix and ("\n" in bond_style_suffix or "\r" in bond_style_suffix or not suffix.startswith("store/local ")):
+        raise ValueError(f"bond_style_suffix may only be a one-line store/local keyword, got {bond_style_suffix!r}")
     if binder_scale is None:
+        if binder_scale_t3 is not None or binder_scale_t4 is not None or suffix:
+            raise ValueError("per-type binder scales / store/local need binder_scale (binder=bonds)")
         lines += [
             "bond_style bpm/rotational overlay/pair yes smooth no break no",
             "bond_coeff 1 1.9635e7 7.5519e6 5.8999e4 7.6699e4 0 0 0 0 180.0 110.0 0.80 0.90",
@@ -97,20 +161,14 @@ def pair_coeff_block_custom(
         ]
     else:
         sc = float(binder_scale)
-        sq = math.sqrt(sc)
-        # Type 1 & 2: CNF axial & 28 mat skeleton junctions (non-breaking high threshold 1e12)
-        # Type 3: interfacial SBR/PVDF bridge (1x: sigma_b=5 MPa, r_b=0.045 um, u_break=40 nm -> f_rc=31.81 nN)
-        # Type 4: Ag-C intralayer PVDF bridge (1x: sigma_b=8 MPa, r_b=0.028 um, u_break=5 nm -> f_rc=19.70 nN)
+        sc3 = sc if binder_scale_t3 is None else _positive_finite_scale(binder_scale_t3, "binder_scale_t3")
+        sc4 = sc if binder_scale_t4 is None else _positive_finite_scale(binder_scale_t4, "binder_scale_t4")
         lines += [
-            "bond_style bpm/rotational overlay/pair yes smooth no break yes",
-            "bond_coeff 1 1.9635e7 7.5519e6 5.8999e4 7.6699e4 1.0e7 1.0e7 1.0e6 1.0e6 180.0 110.0 0.80 0.90",
-            "bond_coeff 2 2.0000e6 1.0000e6 5.0000e3 5.0000e3 1.0e6 1.0e6 1.0e5 1.0e5 60.0 40.0 0.20 0.25",
-            f"bond_coeff 3 {795.2*sc:.6e} {278.3*sc:.6e} {0.20*sc:.6e} {0.30*sc:.6e} "
-            f"{31.81*sc:.6e} {19.09*sc:.6e} {100.0*sc:.6e} {100.0*sc:.6e} "
-            f"{2.0*sq:.6e} {1.0*sq:.6e} {0.01*sq:.6e} {0.01*sq:.6e}",
-            f"bond_coeff 4 {3941.0*sc:.6e} {1458.0*sc:.6e} {1.00*sc:.6e} {1.50*sc:.6e} "
-            f"{19.70*sc:.6e} {11.82*sc:.6e} {100.0*sc:.6e} {100.0*sc:.6e} "
-            f"{3.0*sq:.6e} {1.5*sq:.6e} {0.02*sq:.6e} {0.02*sq:.6e}",
+            BINDER_BOND_STYLE + (" " + suffix if suffix else ""),
+            f"bond_coeff 1 {SKELETON_BOND_COEFF_BINDER[1]}",
+            f"bond_coeff 2 {SKELETON_BOND_COEFF_BINDER[2]}",
+            _binder_bond_coeff_line(3, sc3),
+            _binder_bond_coeff_line(4, sc4),
         ]
     return "\n".join(lines)
 
@@ -860,8 +918,12 @@ def prepare_eq_zero_for_bonds(
     seed: int,
     lmp_bin: str,
     work_dir: Path,
+    keep_stdout: bool = False,
 ) -> dict[str, Any]:
-    """Run Phase 0-2 once for (branch, seed) and save eq_zero.data + exact touching contacts for Block 2B."""
+    """Run Phase 0-2 once for (branch, seed) and save eq_zero.data + exact touching contacts for Block 2B.
+
+    keep_stdout=True (option B screen) also writes prep_stdout.txt / prep_stderr.txt into work_dir.
+    """
     ptbl = build_pair_table_custom(0.332, 0.493, 5.0, 20.0, 20.0)
     bed = s1.build_stage1_bed(seed=seed, include_agc=True)
     dt = 5.0e-6
@@ -963,6 +1025,9 @@ write_data eq_zero.data nocoeff
     t0 = time.perf_counter()
     proc = subprocess.run([lmp_bin, "-log", "none", "-in", "in.prep"], cwd=str(work_dir), capture_output=True, text=True)
     wall = time.perf_counter() - t0
+    if keep_stdout:
+        (work_dir / "prep_stdout.txt").write_text(proc.stdout or "", encoding="utf-8")
+        (work_dir / "prep_stderr.txt").write_text(proc.stderr or "", encoding="utf-8")
     if proc.returncode != 0:
         raise RuntimeError(f"Prep {branch} failed:\n{proc.stdout[-2500:]}\n{proc.stderr[-1000:]}")
     states: dict[str, dict[str, float]] = {}

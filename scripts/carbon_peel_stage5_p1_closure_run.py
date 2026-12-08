@@ -374,18 +374,108 @@ def postprocess_stage5(
     return res
 
 
+#: Option B screen diagnostics (docs/reviews/wad_binder_screen_optionB_prereg_20261208.md §5) — opt-in only.
+#: store/local records every broken bond (the LAMMPS fix is created by the bond style; attributes in this order).
+DIAG_BREAK_FIX_ID = "brkbond"
+DIAG_BREAK_ATTRS = ("id1", "id2", "time", "x", "y", "z")
+DIAG_KEYS = ("brk_every", "bond_every", "skel_every", "thermo_every")
+DIAG_EQ_THERMO_COLS = "step ke c_erot_d c_wmax_d c_vmax_d pe ebond v_nb_live"
+DIAG_PULL_THERMO_COLS = "step v_disp_grip v_F_top v_nb_live ke c_erot_d c_wmax_d c_vmax_d"
+
+
+def diag_settings(diag: dict[str, Any], step_mult: int) -> dict[str, int]:
+    """Validate base-step cadences and scale them by step_mult (same physical times as the Stage 5 base dt).
+
+    Every cadence must divide 20,000 base steps: then it divides the pull chunk (20,000) and the
+    re-equilibration cycle (35,000 + 25,000 = 60,000), so the store/local interval ends exactly at the
+    end of the re-equilibration (no record left pending across ``reset_timestep``).
+    """
+    if not isinstance(diag, dict) or set(diag) != set(DIAG_KEYS):
+        raise ValueError(f"diag must have exactly the keys {DIAG_KEYS}, got {diag!r}")
+    out: dict[str, int] = {}
+    for k in DIAG_KEYS:
+        v = diag[k]
+        if isinstance(v, bool) or not isinstance(v, int) or v <= 0 or 20000 % v != 0:
+            raise ValueError(f"diag[{k!r}] must be a positive int dividing 20000, got {v!r}")
+        out[k] = v * step_mult
+    return out
+
+
+def diag_store_local_suffix(d: dict[str, int]) -> str:
+    return f"store/local {DIAG_BREAK_FIX_ID} {d['brk_every']} " + " ".join(DIAG_BREAK_ATTRS)
+
+
+def diag_compute_block() -> str:
+    return "\n".join([
+        "# --- WBS-B diagnostics: break records, bond states, VGCF skeleton forces, rotation/velocity monitor ---",
+        "compute bprop_d all property/local batom1 batom2 btype",
+        "compute bloc_d all bond/local dist b1",
+        "compute bprop_sk cnf_grp property/local batom1 batom2 btype",
+        "compute bloc_sk cnf_grp bond/local dist b1 dx dy dz b5 b6 b7",
+        "compute erot_d all erotate/sphere",
+        "compute pom_d all property/atom omegax omegay omegaz",
+        "variable wmag_d atom sqrt(c_pom_d[1]^2+c_pom_d[2]^2+c_pom_d[3]^2)",
+        "variable vmag_d atom sqrt(vx^2+vy^2+vz^2)",
+        "compute wmax_d all reduce max v_wmag_d",
+        "compute vmax_d all reduce max v_vmag_d",
+    ])
+
+
+def diag_dump_block(phase: str, d: dict[str, int]) -> str:
+    brk_cols = " ".join(f"f_{DIAG_BREAK_FIX_ID}[{k}]" for k in range(1, len(DIAG_BREAK_ATTRS) + 1))
+    sk_cols = " ".join(f"c_bloc_sk[{k}]" for k in range(1, 9))
+    return "\n".join([
+        f"dump dbrk_{phase} all local {d['brk_every']} breaks_{phase}.dump index {brk_cols}",
+        f"dump_modify dbrk_{phase} format float %.12g",
+        f"dump dbond_{phase} all local {d['bond_every']} bonds_{phase}.dump index "
+        "c_bprop_d[1] c_bprop_d[2] c_bprop_d[3] c_bloc_d[1] c_bloc_d[2]",
+        f"dump_modify dbond_{phase} format float %.12g",
+        f"dump dskel_{phase} all local {d['skel_every']} skel_{phase}.dump index "
+        f"c_bprop_sk[1] c_bprop_sk[2] c_bprop_sk[3] {sk_cols}",
+        f"dump_modify dskel_{phase} format float %.12g",
+    ])
+
+
+def diag_undump_block(phase: str) -> str:
+    return "\n".join(f"undump {name}_{phase}" for name in ("dbrk", "dbond", "dskel"))
+
+
+def _check_step_mult(value: Any) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+        raise ValueError(f"step_mult must be an int >= 1, got {value!r}")
+    return value
+
+
 def build_bonded_pull_deck(
     spec: dict[str, Any],
     bed: dict[str, Any],
     ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
     eq_only: bool = False,
 ) -> str:
-    """Build P1-1 fixed LAMMPS deck: post-bond 0 MPa free-surface re-equilibration + pull."""
+    """Build P1-1 fixed LAMMPS deck: post-bond 0 MPa free-surface re-equilibration + pull.
+
+    Opt-in spec keys (option B screen; absent = the Stage 5 deck byte for byte):
+      binder_scale_t3 / binder_scale_t4  per-bridge-type multipliers (need an explicit step_mult)
+      step_mult                          dt = 5e-6 us / step_mult (output cadences keep physical time)
+      eq_cycles                          re-equilibration cycles (default 3; 1 = pre-stability test)
+      diag                               break records + bond / skeleton dumps + rotation monitor
+    """
     binder_scale = float(spec["binder_scale"])
     v_pull = float(spec["velocity_mps"])
     max_disp = float(spec["max_disp_um"])
-    # 10x BPM rotational damping on 60 nm Ag spheres requires dt <= 1.0e-6 us for explicit stability
-    step_mult = 5 if binder_scale >= 5.0 else 1
+    sc_t3 = spec.get("binder_scale_t3")
+    sc_t4 = spec.get("binder_scale_t4")
+    if "step_mult" in spec:
+        step_mult = _check_step_mult(spec["step_mult"])
+    elif sc_t3 is not None or sc_t4 is not None:
+        raise ValueError("per-type binder scales need an explicit step_mult (registered dt rule)")
+    else:
+        # 10x BPM rotational damping on 60 nm Ag spheres requires dt <= 1.0e-6 us for explicit stability
+        step_mult = 5 if binder_scale >= 5.0 else 1
+    eq_cycles = spec.get("eq_cycles", 3)
+    if isinstance(eq_cycles, bool) or not isinstance(eq_cycles, int) or not 1 <= eq_cycles <= 3:
+        raise ValueError(f"eq_cycles must be an int in 1..3, got {eq_cycles!r}")
+    diag = None if spec.get("diag") is None else diag_settings(spec["diag"], step_mult)
     dt = 5.0e-6 / step_mult
     A_app = bed["A_app_um2"]
     bot_ids_str = " ".join(str(i) for i in bed["bot_grip_ids"])
@@ -398,6 +488,23 @@ def build_bonded_pull_deck(
     f_stop_nN = 10.0 if spec["pressure_branch"] == "mold" else 5.0
     dg_min_stop = 0.25 if spec["pressure_branch"] == "mold" else 0.20
 
+    if diag is None:
+        bond_suffix = ""
+        diag_compute = ""
+        diag_eq_dumps = ""
+        diag_eq_undump = ""
+        diag_pull_dumps = ""
+        eq_thermo_every, eq_thermo_cols = 20000 * step_mult, "step ke pe ebond v_nb_live"
+        pull_thermo_every, pull_thermo_cols = n_chunk_steps, "step v_disp_grip v_F_top v_nb_live ke"
+    else:
+        bond_suffix = diag_store_local_suffix(diag)
+        diag_compute = "\n" + diag_compute_block() + "\n"
+        diag_eq_dumps = "\n" + diag_dump_block("eq", diag) + "\n"
+        diag_eq_undump = diag_undump_block("eq")
+        diag_pull_dumps = "\n" + diag_dump_block("pull", diag) + "\n"
+        eq_thermo_every, eq_thermo_cols = diag["thermo_every"], DIAG_EQ_THERMO_COLS
+        pull_thermo_every, pull_thermo_cols = diag["thermo_every"], DIAG_PULL_THERMO_COLS
+
     pull_block = "" if eq_only else f"""
 fix ftrace all print {trace_every} "$(step) ${{t_us}} ${{disp_band}} ${{disp_grip}} ${{F_top}} ${{F_bot}} $(ke) ${{nb_live}}" file pull_trace.txt screen no title "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke nbonds"
 
@@ -405,9 +512,9 @@ compute ploc all property/local patom1 patom2 ptype1 ptype2
 compute pdat all pair/local dist force
 dump dpair all local {dump_every} pairs.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]
 dump datom all custom {n_chunk_steps} atoms_key.dump id type x y z
-
-thermo {n_chunk_steps}
-thermo_style custom step v_disp_grip v_F_top v_nb_live ke
+{diag_pull_dumps}
+thermo {pull_thermo_every}
+thermo_style custom {pull_thermo_cols}
 
 variable peak_seen equal 0
 variable zero_streak equal 0
@@ -447,7 +554,7 @@ group agc_grp type 2 3
 group bot_grip id {bot_ids_str}
 group free_all subtract all bot_grip
 
-{s2.pair_coeff_block_custom(ptbl, binder_scale=binder_scale)}
+{s2.pair_coeff_block_custom(ptbl, binder_scale=binder_scale, binder_scale_t3=sc_t3, binder_scale_t4=sc_t4, bond_style_suffix=bond_suffix)}
 
 neighbor 0.15 bin
 neigh_modify delay 0 every 1 check yes
@@ -457,20 +564,20 @@ fix wfloor all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential min
 compute nb_at all nbond/atom
 compute nb_tot all reduce sum c_nb_at
 variable nb_live equal "0.5 * c_nb_tot"
-
+{diag_compute}
 timestep {dt:.8e}
 velocity all set 0.0 0.0 0.0
 fix f_bot bot_grip move linear 0.0 0.0 0.0
 
-thermo {20000 * step_mult}
-thermo_style custom step ke pe ebond v_nb_live
+thermo {eq_thermo_every}
+thermo_style custom {eq_thermo_cols}
 
 run 0
 variable nb_pre_eq equal $(v_nb_live)
-
+{diag_eq_dumps}
 # --- P1-1 FIX: Post-bond 0 MPa free-surface re-equilibration (up to 3 cycles) ---
 fix int_eq free_all nve/bpm/sphere
-variable eq_cyc loop 3
+variable eq_cyc loop {eq_cycles}
 label eq_loop
   fix fdrag_eq free_all viscous 0.15
   run {eq_damp_steps}
@@ -481,7 +588,7 @@ label eq_loop
 next eq_cyc
 jump SELF eq_loop
 label eq_done
-
+{diag_eq_undump}
 variable nb_post_eq equal $(v_nb_live)
 variable ke_post_eq equal $(ke)
 variable pe_post_eq equal $(pe)
@@ -763,6 +870,44 @@ print "PULL_DONE final_step=$(step) final_disp_grip=$(v_disp_grip) final_disp_ba
 """
 
 
+def bond_eq_diag(
+    stdout: str,
+    pairs_eq_path: Path,
+    ptbl: dict[tuple[int, int], tuple[float, float, float, float, float]],
+) -> tuple[dict[str, Any], dict[str, float]]:
+    """Post-bond 0 MPa re-equilibration diagnostics from the STATE_BOND_EQ line + pairs_eq.dump.
+
+    Returns (eq_diag, eq_state).  Same numbers as the inline code Stage 5 ran with (P1-1 gate).
+    """
+    eq_state: dict[str, float] = {}
+    for ln in stdout.splitlines():
+        if ln.startswith("STATE_BOND_EQ "):
+            for tok in ln.split()[1:]:
+                if "=" in tok:
+                    k, v = tok.split("=", 1)
+                    eq_state[k] = float(v)
+    pe_contact = estimate_contact_pe_micro(pairs_eq_path, ptbl)
+    ebond = eq_state.get("ebond", 0.0)
+    pe_tot = max(ebond + pe_contact, 1e-18)
+    ke_eq = eq_state.get("ke", 0.0)
+    nb_pre = int(round(eq_state.get("nb_pre", 0.0)))
+    nb_post = int(round(eq_state.get("nb_post", 0.0)))
+    eq_diag = {
+        "nbonds_pre_eq": nb_pre,
+        "nbonds_post_eq": nb_post,
+        "nbonds_broken_during_eq": max(0, nb_pre - nb_post),
+        "ke_post_eq": ke_eq,
+        "ebond_post_eq": ebond,
+        "pe_contact_est_post_eq": round(pe_contact, 6),
+        "ke_over_pe_total": ke_eq / pe_tot,
+        "ke_over_ebond": (ke_eq / ebond) if ebond > 1e-18 else None,
+        "sigma_start_eq_MPa": round(eq_state.get("sig_start", 0.0), 6),
+        "pass_sigma_start_lt_0p03": abs(eq_state.get("sig_start", 999.0)) < 0.03,
+        "pass_ke_over_pe_le_1e4": (ke_eq / pe_tot) <= 1.0e-4,
+    }
+    return eq_diag, eq_state
+
+
 def run_stage5_bonded_case(spec: dict[str, Any], prep: dict[str, Any], lmp_bin: str, out_dir: Path) -> dict[str, Any]:
     case_id = spec["case_id"]
     bed = prep["bed"]
@@ -777,32 +922,7 @@ def run_stage5_bonded_case(spec: dict[str, Any], prep: dict[str, Any], lmp_bin: 
         wall = time.perf_counter() - t0
         if proc.returncode != 0:
             raise RuntimeError(f"Stage 5B {case_id} failed (rc={proc.returncode}):\n{proc.stdout[-2500:]}\n{proc.stderr[-1000:]}")
-        eq_state: dict[str, float] = {}
-        for ln in proc.stdout.splitlines():
-            if ln.startswith("STATE_BOND_EQ "):
-                for tok in ln.split()[1:]:
-                    if "=" in tok:
-                        k, v = tok.split("=", 1)
-                        eq_state[k] = float(v)
-        pe_contact = estimate_contact_pe_micro(tdir / "pairs_eq.dump", ptbl)
-        ebond = eq_state.get("ebond", 0.0)
-        pe_tot = max(ebond + pe_contact, 1e-18)
-        ke_eq = eq_state.get("ke", 0.0)
-        nb_pre = int(round(eq_state.get("nb_pre", 0.0)))
-        nb_post = int(round(eq_state.get("nb_post", 0.0)))
-        eq_diag = {
-            "nbonds_pre_eq": nb_pre,
-            "nbonds_post_eq": nb_post,
-            "nbonds_broken_during_eq": max(0, nb_pre - nb_post),
-            "ke_post_eq": ke_eq,
-            "ebond_post_eq": ebond,
-            "pe_contact_est_post_eq": round(pe_contact, 6),
-            "ke_over_pe_total": ke_eq / pe_tot,
-            "ke_over_ebond": (ke_eq / ebond) if ebond > 1e-18 else None,
-            "sigma_start_eq_MPa": round(eq_state.get("sig_start", 0.0), 6),
-            "pass_sigma_start_lt_0p03": abs(eq_state.get("sig_start", 999.0)) < 0.03,
-            "pass_ke_over_pe_le_1e4": (ke_eq / pe_tot) <= 1.0e-4,
-        }
+        eq_diag, _ = bond_eq_diag(proc.stdout, tdir / "pairs_eq.dump", ptbl)
         return postprocess_stage5(spec, bed, ptbl, prep["states"], tdir, out_dir, wall, bond_stats=bond_stats, eq_diag=eq_diag)
 
 
