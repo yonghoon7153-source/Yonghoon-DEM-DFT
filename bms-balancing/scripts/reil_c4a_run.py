@@ -142,6 +142,8 @@ class C4AStop(Exception):
 # ---------------------------------------------------------------- 작은 도우미 (c)
 _TERMINATIONS = ("converged", "budget", "solver_error")
 _COST_FORMAT_HEAD = "비용 표본 형식 오류 — "            # cost_sample_judgment 의 reason 머리 (규칙 사유에서는 task 번호 뒤로 옮긴다)
+_RULE_ERROR_PREFIX = "StopRule_A 내부 예외 — "          # 규칙 안 예외 (꼴 밖 snapshot · 계산 예외) 의 사유 머리 — 던지지 않고 멈춘다
+_DISK_SAMPLE_HEAD = "디스크 표본:"                      # 감시의 wave 안 디스크 표본 초과 사유 머리 (reil_c4_monitor.py 329) — 용량 확인 ①
 _CHECK_ORDER = {"P1": 1, "P2": 2, "P3": 3, "P4": 4, "P5": 5, "P6": 6}
 _CHECK_NAMES = {"P1": "정리", "P2": "필수 증거", "P3": "반환 행 신원", "P4": "최종 반환 재검증", "P5": "unit 900 s", "P6": "용량"}
 _SECTION = re.compile(r"^§[0-9]{2,3}$")
@@ -152,7 +154,8 @@ _RULE_TEXT = {"samples": "N5 판정 함수 하나 (h.cost_sample_judgment) — f
                       "now_rel + (n_remaining × maxfev × c) / n_workers > deadline_rel (엄격한 >) 이면 사유",
               "unit": "첫 시작 = snapshot started 최소 · 모든 task done 이 처음 관측된 tick 의 now_rel ≤ 첫 시작 + unit_limit_s 일 때만 닫힘 · "
                       "닫히지 않았고 now_rel − 첫 시작 > unit_limit_s 이면 사유 (진행 중 · 완료 하한 · 미확인)",
-              "priority": "같은 tick 의 사유가 여럿이면 형식 오류 → 비용 → unit 순의 처음 것"}
+              "priority": "같은 tick 의 사유가 여럿이면 형식 오류 → 비용 → unit 순의 처음 것",
+              "errors": "규칙 안 예외 (꼴 밖 snapshot · 유한 아닌 now_rel · 계산 예외) 는 던지지 않고 'StopRule_A 내부 예외 — …' 사유로 멈춘다"}
 _STDERR_NOTE = "run-a 끝 기록 시점 (최종 아님) — 최종 크기는 launcher_a meta (확인 ④)"
 _ROW_KEYS_P0 = ("n_points", "V_first", "V_last", "Q_first", "Q_exp_max")
 _REF_KEYS_P0 = ("sheet", "step_idx", "cell_idx", "n_points", "V_first", "V_last", "Q_first", "Q_last")
@@ -754,7 +757,8 @@ class StopRule_A:
       now_rel − 첫 시작 > unit_limit_s 이면 사유 — "unit <이름> 900 s 초과 (진행 중)" (done 이 아닌 task 가 있음) · "unit <이름> 900 s 초과 (완료
       하한)" (모두 done · max(started + wall) − 첫 시작 > 900) · "unit <이름> 900 s 미확인 (완료 관측 지연)" (모두 done · 하한 ≤ 900 · 형식이 틀린
       wall 은 하한에서 빼고 이쪽). 미확인도 정상 완료로 추정하지 않는다 — 멈춘다.
-    `record()` = RULE_A.json 의 wave 몫 (판정 입력 · 사유)."""
+    `record()` = RULE_A.json 의 wave 몫 (판정 입력 · 사유).
+    (c 수정 묶음 R-D: 규칙 안 예외 — 꼴 밖 snapshot · 유한 아닌 now_rel · 계산 예외 — 는 던지지 않고 `_RULE_ERROR_PREFIX` 사유로 멈춘다.)"""
 
     def __init__(self, wave_id, task_unit, maxfev, n_workers=4, unit_limit_s=900, *, deadline_rel):
         """wave_id — runner_a 의 wave 순번 · task_unit — {task_id: unit 이름} (그 wave 의 계획) · maxfev — COBYQA 옵션의 maxfev ·
@@ -775,6 +779,7 @@ class StopRule_A:
         self._stop = None
         self._n_calls = 0
         self._ticks = []
+        self._errors = []                        # 규칙 안 예외 → 사유 (던지지 않는다)
 
     def _judge(self, tid, d):
         raw = (d.get("wall"), d.get("n_eval"), d.get("termination")) if isinstance(d, dict) else None
@@ -826,7 +831,24 @@ class StopRule_A:
 
     def __call__(self, snap):
         self._n_calls += 1
+        try:
+            return self._tick(snap)
+        except Exception as e:  # noqa: BLE001 — 규칙은 예외를 던지지 않는다 · 내부 예외도 문자열 사유 (fail-closed 중지 · 구조 오류와 섞지 않음)
+            try:
+                reason = f"{_RULE_ERROR_PREFIX}{type(e).__name__}: {e} (wave {self.wave_id})"[:400]
+            except Exception:  # noqa: BLE001
+                reason = f"{_RULE_ERROR_PREFIX}{type(e).__name__}"
+            self._errors.append(reason)
+            self._ticks.append([None] * (len(_TICK_FIELDS) - 1) + ["error"])
+            if self._stop is None:
+                self._stop = reason
+            return reason
+
+    def _tick(self, snap):
+        """한 tick 의 판정 (예외는 `__call__` 이 사유로 바꾼다)."""
         now = snap["now_rel"]
+        if not _finite(now):                                          # 시각이 수가 아니면 시간 규칙이 조용히 꺼진다 — 멈춘다
+            raise ValueError(f"snapshot now_rel {_n3(now)} 가 유한한 수가 아니다")
         started = snap.get("started") or {}
         done = snap.get("done") or {}
         planned = snap.get("planned") or []
@@ -867,12 +889,12 @@ class StopRule_A:
 
     def record(self) -> dict:
         """{"params" (생성자 인자 · 규칙 문구), "n_calls", "stop" (처음 돌려준 사유 또는 None), "closed_units" (닫힌 unit 이름 목록),
-        "unit_reasons" ({unit: 사유}), "ticks" (tick 마다 판정 입력 요약)}."""
+        "unit_reasons" ({unit: 사유}), "ticks" (tick 마다 판정 입력 요약), "errors" (규칙 안 예외의 사유 목록)}."""
         return {"params": {"wave_id": self.wave_id, "n_tasks": len(self.task_unit), "units": list(self._unit_tasks), "maxfev": self.maxfev,
                            "n_workers": self.n_workers, "unit_limit_s": self.unit_limit_s, "deadline_rel": self.deadline_rel,
                            "min_samples": COST_MIN_SAMPLES, "rules": dict(_RULE_TEXT), "tick_fields": list(_TICK_FIELDS)},
                 "n_calls": self._n_calls, "stop": self._stop, "closed_units": list(self._closed), "closed_at": dict(self._closed),
-                "unit_reasons": dict(self._unit_reasons), "ticks": [list(t) for t in self._ticks]}
+                "unit_reasons": dict(self._unit_reasons), "ticks": [list(t) for t in self._ticks], "errors": list(self._errors)}
 
 
 # ---------------------------------------------------------------- runner 어댑터 runner_a (§3 I1 · N4 · T09 · T10 · T14 · T17 · T18)
@@ -929,18 +951,40 @@ def _resources(samples, p6) -> dict:
             "disk_free_min": min(fv) if fv else None, "p6": p6}
 
 
+def _check1_disk(stop, samples, limits) -> dict:
+    """용량 확인 ① (wave 안 표본 · 감시 — §3 I3 표 · §5-1) 의 초과 근거 — supervise 의 global_stop 이 감시의 디스크 표본 초과 사유
+    (`_DISK_SAMPLE_HEAD` 로 시작) 인가 · 감시가 남긴 디스크 표본 중 상한을 넘은 것 (새 산출 > disk_new 또는 여유 < disk_free — 공백 사유에
+    가려진 초과 표본 포함) 의 수와 처음 것."""
+    by_reason = isinstance(stop, str) and stop.startswith(_DISK_SAMPLE_HEAD)
+    s = samples if isinstance(samples, dict) else {}
+    disk = s.get("disk") if isinstance(s.get("disk"), list) else []
+    n, first = 0, None
+    for x in disk:
+        d = x.get("value") if isinstance(x, dict) else None
+        if not (isinstance(d, (list, tuple)) and len(d) == 2 and _finite(d[0]) and _finite(d[1])):
+            continue
+        if d[0] > limits["disk_new"] or d[1] < limits["disk_free"]:
+            n += 1
+            if first is None:
+                first = {"t_after": x.get("t_after"), "new": d[0], "free": d[1]}
+    return {"by_reason": by_reason, "samples_over": n, "first_over": first}
+
+
 def _first_fail(fails):
     i = min(range(len(fails)), key=lambda k: (_CHECK_ORDER.get(fails[k]["check"], 9), k))
     return fails[i]
 
 
 def _describe(f) -> str:
-    v = dict(f.get("value") or {})
-    item = v.pop("item", None)
-    where = [x for x in ((f"unit {f['unit']}" if f.get("unit") is not None else None),
-                         (f"task {f['task_id']}" if f.get("task_id") is not None else None)) if x]
-    return (f"{f['check']} {_CHECK_NAMES.get(f['check'], '')} — {item}" + (f" ({' · '.join(where)})" if where else "")
-            + f" {json.dumps(_plain(v), ensure_ascii=False, sort_keys=True)}")
+    try:
+        v = dict(f.get("value") or {})
+        item = v.pop("item", None)
+        where = [x for x in ((f"unit {f['unit']}" if f.get("unit") is not None else None),
+                             (f"task {f['task_id']}" if f.get("task_id") is not None else None)) if x]
+        return (f"{f['check']} {_CHECK_NAMES.get(f['check'], '')} — {item}" + (f" ({' · '.join(where)})" if where else "")
+                + f" {json.dumps(_plain(v), ensure_ascii=False, sort_keys=True)}")
+    except Exception:  # noqa: BLE001 — 사유 문자열은 예외를 던지지 않는다 (직렬화 못 하는 값 등 — 항목 원문은 post_checks 에)
+        return f"{f.get('check')} {_CHECK_NAMES.get(f.get('check'), '')} — (값 기술 실패)"
 
 
 class RunnerA:
@@ -963,6 +1007,8 @@ class RunnerA:
     ≤ 900 → WITHIN_900 · 모든 task 가 COMPLETED 가 아니면 INCOMPLETE · COMPLETED 중 시각 근거 (P4 의 시각 항목) 가 없는 행이 있거나 루프 안
     규칙이 닫은 unit 을 t_end 가 초과로 보면 (또는 그 반대) UNDETERMINED — 루프 안 관측이 없는 것만으로는 어긋남이 아니다) · P6 용량
     (`disk_sample(out_roots, free_path)` 재측정 — 새 산출 > limits["disk_new"] 또는 여유 < limits["disk_free"]).
+    (c 수정 묶음 R-B: P6 은 확인 ① 도 본다 — supervise 의 global_stop 이 감시의 디스크 표본 초과 사유 (`디스크 표본:` 으로 시작) 이거나 반환
+    samples 의 디스크 표본에 상한 초과가 있으면 P6 항목 {"item": "check_1_in_wave_sample", "check_point": "①", "reason", …} · 최초 사유는 그대로.)
     실패 (EXCEEDED_900 포함) 는 모두 `post_checks` 항목 {"wave", "check": "P1"…"P6", "task_id", "unit", "value"} 으로 남긴다 (지우거나 합치지
     않는다). 최초 사유 = supervise 의 global_stop (문자열 그대로) · 없으면 순서상 첫 실패의 `POST_PREFIX + "<P#> …"` (400 자). 최초 사유가
     생기면 지속 전역 중지로 걸고 그 문자열을 global_stop 으로 돌려준다 (HB 1109 · 1168 이 그것만 보고 후속 ρ 를 막는다).
@@ -1001,6 +1047,7 @@ class RunnerA:
         self._units = {}
         self._waves = []
         self._rules = []
+        self._wave_rules = []                      # wave 마다 {wave, StopRule_A.record(), P4 실패, P5 판정} — RULE_A.json 의 "waves"
         self._errors = []
         self._line_errors = []
 
@@ -1076,6 +1123,8 @@ class RunnerA:
         self._waves.append({"wave": wave, "supervise_called": False, "reason": why, "first_unit": ident["first_unit"],
                             "task_ids": ident["task_ids"], "n_tasks": ident["n_tasks"], "t0": ident["t0"], "t0_utc": ident["t0_utc"],
                             "remaining": remaining, "global_stop_returned": stop, "n_post_checks": 0, "line_ok": ok, "line_error": err})
+        self._wave_rules.append({"wave": wave, "supervise_called": False, "reason": why, "stop_rule": None, "p4_failures": [],
+                                 "p5_units": {u: {"verdict": "INCOMPLETE", "basis": {}} for u in order}})
         return {"states": states, "global_stop": stop}
 
     def _p5(self, u, tids, count, rows, time_ok, t0, rule) -> tuple:
@@ -1110,7 +1159,10 @@ class RunnerA:
             self._errors.append({"wave": wave, "error": text})
             if self._persistent is None:
                 self._persistent = f"runner_a — supervise 예외 (wave {wave}) — {text}"[:400]
-            self._rules.append(rule.record())
+            rule_rec = rule.record()
+            self._rules.append(rule_rec)
+            self._wave_rules.append({"wave": wave, "supervise_called": True, "error": text, "stop_rule": rule_rec, "p4_failures": [],
+                                     "p5_units": {}})
             ok, err = self._write_line({"wave": wave, "supervise_called": True, "reason": None, **ident, "limits": limits, "error": text,
                                         "post_checks": [], "units": {}, "global_stop_returned": None})
             if not ok:
@@ -1180,14 +1232,18 @@ class RunnerA:
         unit_tids = {}
         for t in tasks:
             unit_tids.setdefault(t.get("unit"), []).append(t.get("task_id"))
-        verdicts = {}
+        verdicts, p5_basis = {}, {}
         for u in order:
             verdict, info = self._p5(u, unit_tids[u], count, rows, time_ok, now, rule)
             if verdict in ("EXCEEDED_900", "UNDETERMINED"):
                 fail("P5", verdict, unit=u, **info)
             p4_ok = not any(f["check"] == "P4" and f["unit"] == u for f in fails)
             verdicts[u] = {"p4_ok": p4_ok, "p5": verdict}
-        # P6 용량 — 반환 뒤 재측정 (확인 ②)
+            p5_basis[u] = {"verdict": verdict, "basis": info}
+        # P6 용량 — 확인 ① wave 안 표본 (감시의 디스크 표본 초과 사유 · 표본 원근거 — 최초 사유는 supervise 의 것 그대로) · 확인 ② 반환 뒤 재측정
+        c1 = _check1_disk(sup_stop, res_d.get("samples"), limits)
+        if c1["by_reason"] or c1["samples_over"]:
+            fail("P6", "check_1_in_wave_sample", check_point="①", reason=sup_stop, **c1)
         ds = self.disk_sample if self.disk_sample is not None else mon.disk_sample
         p6 = None
         try:
@@ -1213,13 +1269,17 @@ class RunnerA:
         ok, err = self._write_line(line)                              # P2 — 그 wave 의 한 줄 (P1–P6 판정을 담아 마지막에)
         if not ok:
             fail("P2", "supervisor_line", error=err)
+            self._line_errors.append({"wave": wave, "error": err})   # END_RECORD · OPERATION 의 줄 쓰기 실패 목록에도
             if sup_stop is None:
                 first = (POST_PREFIX + _describe(_first_fail(fails)) + f" · wave {wave} 실패 {len(fails)} 건")[:400]
         if first is not None and self._persistent is None:            # 지속 전역 중지
             self._persistent = first
         self._post_checks.extend(fails)
         self._units.update(verdicts)
-        self._rules.append(rule.record())
+        rule_rec = rule.record()
+        self._rules.append(rule_rec)
+        self._wave_rules.append({"wave": wave, "supervise_called": True, "stop_rule": rule_rec,
+                                 "p4_failures": [f for f in fails if f["check"] == "P4"], "p5_units": p5_basis})
         self._waves.append({"wave": wave, "supervise_called": True, "reason": None, "first_unit": ident["first_unit"],
                             "task_ids": ident["task_ids"], "n_tasks": ident["n_tasks"], "t0": now, "t0_utc": ident["t0_utc"],
                             "remaining": remaining, "t_return": t_ret, "global_stop_supervise": sup_stop, "global_stop_returned": first,
@@ -1235,7 +1295,9 @@ class RunnerA:
         """{"calls" (runner_a 호출 수), "supervise_calls", "supervisor_lines" (SUPERVISOR_A.jsonl 의 줄 수 — 다시 읽어 센다), "persistent_stop"
         (str 또는 None), "post_checks" (모든 wave), "units" ({unit: {"p4_ok": bool, "p5": UNIT_VERDICTS 의 하나}}), "waves", "rules" (wave 마다
         StopRule_A.record()), "ok", "problems"}. ok = P1 · P2 · P3 · P4 · P6 실패 0 · P5 UNDETERMINED 0 · supervisor_lines == calls · supervise 예외
-        0 (EXCEEDED_900 은 실험상 중지 — ok 를 바꾸지 않는다). problems = ok 가 false 인 이유 (문자열)."""
+        0 (EXCEEDED_900 은 실험상 중지 — ok 를 바꾸지 않는다). problems = ok 가 false 인 이유 (문자열).
+        (c 더함: "supervise_errors" · "line_errors" (모든 경로의 줄 쓰기 실패) · "wave_rules" (runner_a 호출마다 {"wave", "supervise_called",
+        "stop_rule" (StopRule_A.record() 또는 None), "p4_failures" (그 wave 의 P4 항목), "p5_units" ({unit: {"verdict", "basis"}})} — RULE_A.json).)"""
         lines = self._count_lines()
         fails = self._post_checks
         bad = Counter(f["check"] for f in fails if f["check"] in ("P1", "P2", "P3", "P4", "P6"))
@@ -1252,7 +1314,8 @@ class RunnerA:
         return {"calls": self._calls, "supervise_calls": self._supervise_calls, "supervisor_lines": lines, "persistent_stop": self._persistent,
                 "post_checks": copy.deepcopy(fails), "units": {u: dict(v) for u, v in self._units.items()},
                 "waves": copy.deepcopy(self._waves), "rules": copy.deepcopy(self._rules), "ok": not problems, "problems": problems,
-                "supervise_errors": copy.deepcopy(self._errors), "line_errors": copy.deepcopy(self._line_errors)}
+                "supervise_errors": copy.deepcopy(self._errors), "line_errors": copy.deepcopy(self._line_errors),
+                "wave_rules": copy.deepcopy(self._wave_rules)}
 
 
 # ---------------------------------------------------------------- 행 무결성 · 수 · 경고 집계 (§5-1 · §3 I3 · T06 · T07 · T08 · T11)
@@ -1288,7 +1351,7 @@ def _completed_errors(r, task) -> list:
             try:
                 xs = [float(v) for v in r["x0"]]
                 want = [float(v) for v in task.get("x0")]
-            except (TypeError, ValueError) as e:
+            except (TypeError, ValueError, OverflowError) as e:   # OverflowError — float 로 못 바꾸는 큰 int
                 errs.append(("field", f"x0 형식 {type(e).__name__}: {e}"))
             else:
                 if xs != want:
@@ -1545,7 +1608,7 @@ def _bound_frame_path(request_bytes: bytes):
             b = json.loads(blocks[0])
             p = b.get("sources_a_frame", {}).get("path") if isinstance(b, dict) and isinstance(b.get("sources_a_frame"), dict) else None
             return p if isinstance(p, str) and p else None
-    except (UnicodeDecodeError, ValueError):
+    except (ValueError, RecursionError):                          # UnicodeDecodeError 포함 — 없음으로 (결속 대조가 거부)
         pass
     return None
 
@@ -1553,7 +1616,7 @@ def _bound_frame_path(request_bytes: bytes):
 def _sha_or_none(p):
     try:
         return _sha(Path(p).read_bytes())
-    except (OSError, TypeError):
+    except (OSError, TypeError, ValueError):                      # ValueError — 경로의 NUL 등 (없음 → 결속 대조가 거부)
         return None
 
 
@@ -1634,7 +1697,11 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
     if xlsx.name != "LFP_Data.xlsx" or util_path.name != "util_LFP.py" or xlsx.parent != util_path.parent:
         raise C4AStop(f"자료 인자는 한 자료 폴더의 LFP_Data.xlsx · util_LFP.py 다: {xlsx} · {util_path}")
     for name, p in (("xlsx", xlsx), ("util", util_path)):
-        if mon.owned(p.resolve(), [REPO.resolve()]):
+        try:
+            inside = mon.owned(p.resolve(), [REPO.resolve()])
+        except (OSError, RuntimeError, ValueError) as e:          # 경로 풀기 실패도 시작 전 거부 (fail-closed)
+            raise C4AStop(f"{name} 경로 {p} 를 풀지 못한다: {type(e).__name__}: {e}") from None
+        if inside:
             raise C4AStop(f"{name} 경로가 저장소 안이다: {p} — 원자료는 저장소 밖에서만 읽는다")
     if out != evidence / "run":
         raise C4AStop(f"출력 폴더 {out} ≠ 증거 폴더/run ({evidence / 'run'}) — 확인 ④ 의 같은 루트")
@@ -1654,29 +1721,40 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
     # 3. 소스 목록
     src = load_sources_a(sources, sources_sha256)
     # 4. 환경 identity
-    ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=seal_manifest_sha256)
-    if not ident.get("ok"):
-        raise _stop(f"환경 identity 실패: {ident.get('problems')}", ident)
+    try:
+        ident = e3a.identity(venv=venv, seal=seal, manifest_sha256=seal_manifest_sha256)
+    except Exception as e:  # noqa: BLE001 — 식별 중 읽기 · 경로 예외도 시작 전 거부
+        raise C4AStop(f"환경 identity 예외: {type(e).__name__}: {e}"[:600]) from None
+    if not isinstance(ident, dict) or not ident.get("ok"):
+        raise _stop(f"환경 identity 실패: {ident.get('problems') if isinstance(ident, dict) else repr(ident)[:300]}", ident)
     # 5. 입력 결속 (+ 소스 — 끝 식별 재해시의 같은 표) · 배열 결속
     files_all = {**files, **{rel: BMS / rel for rel in SOURCES_A_RELPATHS}}
     expected_all = {**_expected_inputs(), **src}
     id_start = input_binding_a(files_all, expected_all)
     arr = check_arrays_a(arrays, arrays_manifest_sha256=ARRAYS_MANIFEST_SHA256, seal=seal, seal_manifest_sha256=seal_manifest_sha256)
     # 6. 출력 폴더 새로
-    if out.exists() or out.is_symlink():
-        raise C4AStop(f"출력 폴더가 이미 있다: {out} — 새로 만든다 (덮어쓰기 · 재사용 없음)")
-    if not evidence.is_dir():
-        raise C4AStop(f"증거 폴더가 없다: {evidence}")
-    out.mkdir()
+    try:
+        if out.exists() or out.is_symlink():
+            raise C4AStop(f"출력 폴더가 이미 있다: {out} — 새로 만든다 (덮어쓰기 · 재사용 없음)")
+        if not evidence.is_dir():
+            raise C4AStop(f"증거 폴더가 없다: {evidence}")
+        out.mkdir()
+    except OSError as e:                                          # 확인 · 만들기의 OS 예외도 시작 전 거부
+        raise C4AStop(f"출력 폴더 {out} 를 새로 만들지 못한다: {type(e).__name__}: {e}") from None
     # 7. util 적재 (sha · AST 최상위 검사 뒤)
     try:
         util, uf = c5.load_util(util_path, p0.SHA_UTIL)
     except c5.GlobalStop as e:
         raise C4AStop(f"util 적재 거부: {e}") from None
+    except Exception as e:  # noqa: BLE001 — 경로 · 읽기 · 적재 예외도 시작 전 거부 (fail-closed)
+        raise C4AStop(f"util 적재 실패: {type(e).__name__}: {e}"[:600]) from None
     # 8. 행별 Model · halfcell — P0 기록과 정확 대조
     p0_doc = _json_obj(_read_bytes(P0_RESULT, "P0 기록"), "P0 기록")
-    loaded = _load_inputs_a(util, xlsx)
-    probs = _binding_problems_a(loaded, p0_doc)
+    try:
+        loaded = _load_inputs_a(util, xlsx)
+        probs = _binding_problems_a(loaded, p0_doc)
+    except Exception as e:  # noqa: BLE001 — 자료 읽기 · 대조 예외도 시작 전 거부 (optimizer 0)
+        raise C4AStop(f"자료 적재 · P0 대조 실패: {type(e).__name__}: {e}"[:600]) from None
     if probs:
         raise C4AStop("P0 적재 대조 불일치 — optimizer 를 부르지 않는다: " + "; ".join(probs[:20]))
     # 9. 옵션 (C6 COBYQA_OPTIONS.json 바이트의 표 ↔ 실제 전달)
@@ -1697,6 +1775,8 @@ def prepare_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sour
         phase_a = h.load_phase_a_arrays(arrays)
     except (HStop, e3a.E3aStop) as e:
         raise C4AStop(f"Phase A 배열 적재 거부: {e}") from None
+    except Exception as e:  # noqa: BLE001 — MANIFEST JSON · npy 읽기 예외도 시작 전 거부
+        raise C4AStop(f"Phase A 배열 적재 실패: {type(e).__name__}: {e}"[:600]) from None
     ctx = {"util": util, "util_file": uf, "models": loaded["models"], "halfcell": loaded["halfcell"], "options": options, "gates": gates,
            "denominators": {}}
     header = {"kind": "REIL C4-A run-a HEADER (사전 기록)", "argv": list(sys.argv), "cwd": os.getcwd(), "start_utc": _utc(), "t_a0": t_a0,
@@ -1772,17 +1852,22 @@ def _finish_a(prep, *, store, runner, stage, dl, t_a0, t_run0, t_rec0, prep_exce
     pub_rec = pub if isinstance(pub, dict) else {"ok": False, "sha256": None, "error": f"게시 반환 꼴 {pub!r}"[:300]}
 
     stage_rec = {"called": stage.get("called"), "stop": stage.get("stop"), "error": stage.get("error"), "result": stage.get("result")}
+    hdr = prep.get("header") if isinstance(prep.get("header"), dict) else {}
+    apv = hdr.get("approval") if isinstance(hdr.get("approval"), dict) else {}   # check_approval_a 의 반환 — HEADER.approval 과 같은 값
     content = {
         "HEADER.json": {**(prep.get("header") or {}), "deadlines": deadlines, "limits_a": LIMITS_A, "times_s": TIMES_S, "n_workers": N_WORKERS,
                         "tick_s": TICK_S, "disk_every_s": DISK_EVERY_S, "units": list(prep.get("units") or []), "maxfev": prep.get("maxfev"),
                         "record_files": [STORE_A_NAME, SUPERVISOR_NAME, *RECORD_FILES_A]},
-        "IDENTITY.json": {"start": id_start, "end": id_end, "changed": changed, "rehash_error": rehash_error},
+        "IDENTITY.json": {"start": id_start, "end": id_end, "changed": changed, "rehash_error": rehash_error,
+                          "ledger_sha256": apv.get("ledger_sha256"), "section_sha256": apv.get("section_sha256"),   # §4-2 4 — HEADER 와 같은 값
+                          "request_sha256": apv.get("request_sha256"), "approval_section": hdr.get("approval_section")},
         "ROWS_A.json": {"rows": rows, "n_rows": len(rows), "order": "STORE_A.phase_a 의 unit 순 · 행 순 (원행 그대로 — 고치지 않는다)"},
         "COUNTS.json": counts,
         "ROW_INTEGRITY_A.json": integrity,
         "WARNINGS.json": warnings_summary_a(rows),
-        "RULE_A.json": {"rules": rec["rules"], "post_checks": rec["post_checks"], "units": rec["units"],
-                        "note": "StopRule_A 의 wave 몫 (판정 입력 · 사유) · runner_a 사후 검사 P1–P6 (P4 · P5 판정 포함)"},
+        "RULE_A.json": {"rules": rec["rules"], "post_checks": rec["post_checks"], "units": rec["units"], "waves": rec["wave_rules"],
+                        "note": "StopRule_A 의 wave 몫 (판정 입력 · 사유) · runner_a 사후 검사 P1–P6 (P4 · P5 판정 포함) · waves = runner_a 호출마다 "
+                                "{wave, StopRule_A.record(), 그 wave 의 P4 실패, P5 unit 판정 (근거 포함)} (§3 I4)"},
         "RESOURCES.json": {"waves": [{"wave": w.get("wave"), "resources": w.get("resources")} for w in rec["waves"]], "limits_a": LIMITS_A,
                            "note": "표본 원문은 SUPERVISOR_A.jsonl 의 samples · 끝 재측정 (확인 ③) 은 run-a 반환의 record.output_bytes_after"},
         "OPERATION.json": {"stage_a": stage_rec, "prep_exceeded": bool(prep_exceeded), "deadlines": deadlines, "waves": rec["waves"],
@@ -1817,7 +1902,8 @@ def _finish_a(prep, *, store, runner, stage, dl, t_a0, t_run0, t_rec0, prep_exce
                                   "names": sorted(names_before), "expected": sorted(expected)},
            "counts_for_validity": {"unaccounted_units": counts_v["unaccounted_units"], "unaccounted_runs": counts_v["unaccounted_runs"],
                                    "row_count_mismatch": counts_v["row_count_mismatch"], "plan_units_missing_from_store": missing},
-           "runner": {k: rec[k] for k in ("calls", "supervise_calls", "supervisor_lines", "persistent_stop", "ok", "problems")},
+           "runner": {k: rec[k] for k in ("calls", "supervise_calls", "supervisor_lines", "persistent_stop", "ok", "problems", "line_errors",
+                                          "supervise_errors")},
            "row_integrity_ok": integrity["ok"], "pre": pre_v}
     end_written = False
     if can_end:
@@ -1889,13 +1975,27 @@ def execute_a(prep, *, t_a0, clock=time.monotonic, supervise=None, disk_sample=N
 
 def run_a(*, venv, seal, seal_manifest_sha256, arrays, xlsx, util_path, sources, sources_sha256, execution_request, execution_request_sha256,
           approval_section, work, evidence, out, clock=time.monotonic) -> dict:
-    """`run-a` 1 회 — t_a0 = 첫 clock() → `prepare_a` → `execute_a`. 실자료 · 실행 승인 (§4-2) 에서만."""
+    """`run-a` 1 회 — t_a0 = 첫 clock() → `prepare_a` → `execute_a`. 실자료 · 실행 승인 (§4-2) 에서만.
+    준비의 예외는 모두 시작 전 거부 (C4AStop · rc 3) — C4AStop · HStop 밖의 예외도 형 · 위치 · 원문을 적은 C4AStop 으로 (wave 0)."""
     t_a0 = clock()
-    prep = prepare_a(venv=venv, seal=seal, seal_manifest_sha256=seal_manifest_sha256, arrays=arrays, xlsx=xlsx, util_path=util_path,
-                     sources=sources, sources_sha256=sources_sha256, execution_request=execution_request,
-                     execution_request_sha256=execution_request_sha256, approval_section=approval_section, work=work, evidence=evidence,
-                     out=out, t_a0=t_a0, clock=clock)
+    try:
+        prep = prepare_a(venv=venv, seal=seal, seal_manifest_sha256=seal_manifest_sha256, arrays=arrays, xlsx=xlsx, util_path=util_path,
+                         sources=sources, sources_sha256=sources_sha256, execution_request=execution_request,
+                         execution_request_sha256=execution_request_sha256, approval_section=approval_section, work=work, evidence=evidence,
+                         out=out, t_a0=t_a0, clock=clock)
+    except (C4AStop, HStop):
+        raise
+    except Exception as e:  # noqa: BLE001 — 경로 풀기 · 파일 · JSON 읽기 등 준비 예외 → 시작 전 거부 (fail-closed)
+        raise C4AStop(f"준비 예외 (시작 전 거부) — {type(e).__name__} ({_where(e)}): {e}"[:600]) from None
     return execute_a(prep, t_a0=t_a0, clock=clock)
+
+
+def _where(e) -> str:
+    """예외가 난 마지막 프레임 `<파일 이름>:<줄>` (traceback 모듈 없이)."""
+    tb = e.__traceback__
+    while tb is not None and tb.tb_next is not None:
+        tb = tb.tb_next
+    return f"{Path(tb.tb_frame.f_code.co_filename).name}:{tb.tb_lineno}" if tb is not None else "?"
 
 
 # ---------------------------------------------------------------- CLI
