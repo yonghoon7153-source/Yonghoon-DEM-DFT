@@ -512,14 +512,16 @@ def _unique_pairs(pairs) -> dict:
 
 
 def _one_block(text: str, tag: str, where: str) -> tuple:
-    """블록이 정확히 하나 (여는 줄도 하나 · 닫힘) · JSON 객체 (중복 키 거부) → (객체 또는 None, 문제)."""
+    """블록이 정확히 하나 (여는 줄도 하나 · 닫힘) · JSON 객체 (중복 키 거부) → (객체 또는 None, 문제).
+    c (D1 · run-a `_one_block` 648–651 과 같게): 아주 깊은 중첩의 RecursionError 도 ValueError 와 같이 거부 문제 (예외를 올리지 않는다) — 문구도
+    run-a 의 C4AStop 과 글자까지 같다 (자르지 않는다 · 양쪽이 같은 거부 기록)."""
     blocks, opens = _fenced(text, tag)
     if len(blocks) != 1 or opens != 1 or blocks[0] is None:
         return None, [f"{where}: ```{tag} 블록이 정확히 하나가 아니다 (블록 {len(blocks)} · 여는 줄 {opens})"]
     try:
         doc = json.loads(blocks[0], object_pairs_hook=_unique_pairs)
-    except ValueError as e:
-        return None, [f"{where}: ```{tag} 블록이 JSON 이 아니다 — {e}"[:300]]
+    except (ValueError, RecursionError) as e:                    # RecursionError — 아주 깊은 중첩 (run-a 와 같은 거부)
+        return None, [f"{where}: ```{tag} 블록이 JSON 이 아니다 — {type(e).__name__}: {e}"]
     if not isinstance(doc, dict):
         return None, [f"{where}: ```{tag} 블록이 JSON 객체가 아니다"]
     return doc, []
