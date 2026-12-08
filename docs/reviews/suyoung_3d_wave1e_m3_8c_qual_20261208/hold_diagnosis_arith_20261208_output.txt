@@ -1,0 +1,282 @@
+====================================================================================================
+Wave 1E hold diagnosis arithmetic — 개발 자료 · GPU 첫 실행 · receipts only · report-only (판정 아님)
+====================================================================================================
+
+[S0] inputs (repo-relative path · bytes · sha256)
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/eval_all_399839.json  37081  cd0b707c16c51affe00a20f4dfdeb8924dba0aef43cd329f388848faee33e44c
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/wave1e_run_status.json  6529  1d77a86352014c7c6c4ce8e20e0ffad0de8f2b81ad9b98dedf092b35e12ffbc4
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/sacct_399839.txt  96  2b18c7e08fb24c9fef1fa83340955bd9879b84c8135cdd2aa62d5e6b46679392
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu00_v0025_8c_s101.json  215503  a88796c21ffc8eba5e3579bc393fff091088279cdce8b2ba263ce77cb88f4a19
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v00125_8c_s101.json  417424  4f0b7e594e5fd6d3ffdc5ab2c467d74c0e221f42f98ab37c209e38ed779e5349
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_10c_s101.json  254777  cff154ddeb17158f32e0ca70f7efcafe094e8b6628098272196ffde067d901bf
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_6c_s101.json  173333  271526881015768c36f60d61180d16b012e6942be7d33c2e18a47035b352adaf
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s101.json  208992  03c3d87fe06cd4ef0784acc264df7b1e5ac9cd438b2a57f9e6b19d2dd51f7494
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s202.json  219029  12cd57082b803a762a487494ea281121b5d3633c0ba529a68af14270266ac453
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s303.json  213205  4b8d6d9bc7b9b8c5918c632ddea9ff197978f96209f01b692a551305a9c63b25
+  docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_sh05.json  211044  556702274ef36d4b8ba571d6677fb5b74b38d3e645f3fbf078a3612a2dd58264
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu00_v00125_s101.json  377335  16df983043fd6a45fb1cbff2089da27fca8c3789ed95e3520b3c275294f666d6
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu00_v0025_s101.json  178494  2bc2cc6ac6402b6a63f950a859a4bbda64d729f47dce6af695c8d9664bb4511e
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu00_v005_s101.json  92892  4252a94f8a4c035afc3378e9ba73a173fc3f774958617bbae8d8d124cd97f9a6
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v00125_s101.json  363221  84a774ce3d9a1ed1c54c1f157eedebdb6ae0cf1df341de233077a4f838b6ef36
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_6c_sh05.json  171449  3e7ec29bf2806a08f10f5730ff4ab623a059da77bdd1af27947ed6c119d33b19
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_8c.json  209013  cf1029726821c200bab828c861503dd2426fdb5194d27f47d9f6f8da17f9cdb5
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_8c_sh05.json  211065  626516afabee3ad0a99c811a97ae3c9864415aaa1ca7928b595fe1e0c983892f
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_s101.json  173345  20e0f09c094934d3042bc4f1f1c519fb662300ab89b4ad85a9c46c193ee6d4e6
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_s202.json  171776  98b5ee45766c1011ca0b82a6c113132cdfff607d0183406e8168da4f72229a6a
+  docs/data/suyoung_3d_wave1d_ibb_20261207/w1d_m3_mu25_v0025_s303.json  164853  34f9a827dd51bf4516177b0c4a3e4ea8538701deff5d9d819dae5c501e340b1e
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu00_v0025_s101.json  184789  63fac19a542fde3d01d41bf38ef08fba990abed5e1da4f9a7085aaa73b10fca5
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu00_v005_s101.json  95065  754fdd8aa1a3cf288e24bfcb2b81e4596a3da81c3495cffa343522f43468ca15
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v0025_s101.json  178069  499d8665fdb019dd1d08a0e6679cffeba9e3afb55a7c62930d8501177c40127b
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v005_6c_sh05.json  92302  5bb36d0116ed8ebedf56276ee7a1d277429637f8bd9effcc69166745fa5eb546
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v005_8c.json  120712  ccb95fd1c88b4ee030ba7c286ea7dbb6bec2afe84c09beecb890662e3b6a1b10
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v005_s101.json  92987  c6ba298365b077971a5e70807aa8a065230f744cb63f32b1cea8700739f534dc
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v005_s202.json  99394  32f2f825e2d7984bfe64180410966b98f24207e4a2016e1cf570689f13284f93
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v005_s303.json  90235  4cf3aeff8a38dbd26c69e627413ab5ea1d5ced3f086862e06ce028f03e2b78b0
+  docs/data/suyoung_3d_wave1c_ibb_20261207/w1c_m3_mu25_v010_s101.json  54200  91a1cc70b8375fb06a95bc7876da3824f8a2e1d4929bb79e71975a759bf1f2ec
+  docs/data/suyoung_3d_wave1c_ibb_20261207/anz_w1c_m3_mu00_v005_s101_rgb0.json  3199  6b567dad379e19a3f8d28023da0bbef68f81b42bd2d6bcce05cf81bb21c37dec
+  docs/data/suyoung_3d_wave1c_ibb_20261207/anz_w1c_m3_mu25_v0025_s101_rgb0.json  3197  61257e0e08a9aa05ac65f960b851ef610a7e6da60ae36dc35a295c291bbebd8f
+  docs/data/suyoung_3d_wave1c_ibb_20261207/anz_w1c_m3_mu25_v005_6c_sh05_rgb0.json  3195  764bd0e76aac4f9cc38820bc68a8fc14ae5d7e0ed2326be2dc0ae523f0f995fa
+  docs/data/suyoung_3d_wave1c_ibb_20261207/anz_w1c_m3_mu25_v005_8c_rgb0.json  3195  0dc7f9be5322d9600cbf446ff877d9ec4fc7f3e9d99e4fc6c240018988454161
+  docs/data/suyoung_3d_wave1c_ibb_20261207/anz_w1c_m3_mu25_v005_s101_rgb0.json  3198  f1d440d5f6b5ff967c24ceb9e089e0700d089b3d244f6027140a20017f5265c3
+
+[S1] gate numbers recomputed from the receipts vs eval_all_399839.json (5-decimal rounding)
+  QS (① v vs ② v/2):
+    d_phi 0.00281 [OK] · d_fam 0.0036 [OK] · rel_tau2 = |tau2_v - tau2_vhalf| / tau2_vhalf = |7.3205 - 6.8309| / 6.8309 = 0.07167 [OK]
+    pair parity /0.30: top 0.005 [OK] · bot 0.04933 [OK] · mean 0.02217 [OK]
+    KE_AM/W 0.004295 -> 0.001025 · ratio 4.1902 [OK] · exponent log2 = 2.067
+  GRID (① 8c vs ③ 10c, ref = ③):
+    d_phi 0.00712 [OK] · d_fam 0.0156 [OK] · rel_tau2 |7.3205 - 6.6821| / 6.6821 = 0.09554 [OK]
+    pair parity /0.30: top 0.00753 · bot 0.0797 [OK] · mean 0.03608
+  SHIFT (① vs ④ 0.5 dx, ref = ①):
+    d_phi 0.00481 [OK] · d_fam 0.0086 [OK] · rel_tau2 |7.3205 - 6.8834| / 7.3205 = 0.05971 [OK]
+    dh/dx8 = -0.5656 [OK] · pair parity /0.30: top 0.00167 · bot 0.0072 · mean 0.00443
+  THREE-LEVEL (⑦ 6c · ① 8c · ③ 10c, report-only):
+    phi_at_target: 0.71621 -> 0.72928 -> 0.7364 · d68 0.01307 · d810 0.00712 · R 1.835674 [OK]
+    f_am_top_at_target: 0.6735 -> 0.7679 -> 0.7835 · d68 0.0944 · d810 0.0156 · R 6.051282 [OK]
+    tau2_bulk_fv: 10.1295 -> 7.3205 -> 6.6821 · d68 -2.809 · d810 -0.6384 · R 4.400063 [OK]
+    smooth h^p ratio for cells 6-8-10: p=1 -> R 1.667
+    smooth h^p ratio for cells 6-8-10: p=2 -> R 2.16
+    smooth h^p ratio for cells 6-8-10: p=3 -> R 2.808
+    smooth h^p ratio for cells 6-8-10: p=4 -> R 3.659
+    smooth h^p ratio for cells 6-8-10: p=5 -> R 4.78
+  SEEDS (① s101 · ⑤ s202 · ⑥ s303; pair parity relative to target 0.30 GPa, threshold 0.10):
+    s101 vs s202: p_top 0.00603 · p_bot 0.13403 · p_mean 0.064  (p_bot 0.31248 vs 0.27227)
+    s101 vs s303: p_top 0.0082 · p_bot 0.1327 · p_mean 0.06225  (p_bot 0.31248 vs 0.27267)
+    s202 vs s303: p_top 0.00217 · p_bot 0.00133 · p_mean 0.00175  (p_bot 0.27227 vs 0.27267)
+    evaluator mechanical_hold_reasons = ['achieved_pressure_bot_mismatch:s101=0.31248_vs_s202=0.27227_rel=0.13403>=0.10', 'achieved_pressure_bot_mismatch:s101=0.31248_vs_s303=0.27267_rel=0.13270>=0.10']
+    phi_at_target: mean 0.73468 · sd 0.00641 · cv% 0.872 [OK]
+    f_am_top_at_target: mean 0.65947 · sd 0.11322 · cv% 17.169 [OK]
+    tau2_bulk_fv: [7.3205, 5.738, 5.8096] · mean 6.28937 · sd 0.8937 · cv% 14.21 [OK]
+  MU00 (⑧ mu=0 minus ① mu=0.25, report-only):
+    d_phi 0.01151 [OK] · d_fam -0.0391 [OK] · tau2 5.9897 vs 7.3205 · rel 0.181791 [OK]
+  S1 result: ALL OK
+
+[S2] margins = statistic / registered threshold (> 1 = fails · strict <)
+  QS d_phi                       0.00281 / 0.01   = 0.281
+  QS d_fam                        0.0036 / 0.05   = 0.072
+  QS rel_tau2                    0.07167 / 0.05   = 1.433
+  QS p_bot parity                0.04933 / 0.10   = 0.493
+  GRID d_phi                     0.00712 / 0.01   = 0.712
+  GRID d_fam                      0.0156 / 0.05   = 0.312
+  GRID rel_tau2                  0.09554 / 0.10   = 0.955
+  GRID p_bot parity               0.0797 / 0.10   = 0.797
+  SHIFT d_phi                    0.00481 / 0.005  = 0.962
+  SHIFT d_fam                     0.0086 / 0.03   = 0.287
+  SHIFT rel_tau2                 0.05971 / 0.05   = 1.194
+  SHIFT p_bot parity              0.0072 / 0.10   = 0.072
+  SEEDS p_bot s101-s202          0.13403 / 0.10   = 1.34
+  SEEDS p_bot s101-s303           0.1327 / 0.10   = 1.327
+  SEEDS p_bot s202-s303          0.00133 / 0.10   = 0.013
+
+[S3] same-input replicate pairs (Wave 1D receipt <-> Wave 1E receipt · registration §6-6 · report-only)
+  w1d_m3_mu25_v0025_8c <-> ① w1e_m3_mu25_v0025_8c_s101: identity keys differing = none (checked 31 keys)
+    tau2 7.3202 vs 7.3205 · |diff|/W1D = 4e-05 · phi 0.72921 vs 0.72928 · f_AM 0.7679 vs 0.7679
+    trigger step 143600 vs 143620 · z_lid 10.790281 vs 10.789272 um (diff -0.0081 dx) · p_top/p_bot 0.30125/0.31255 vs 0.30146/0.31248
+    eps_voxel 0.2783 vs 0.27826 · phi_se_voxel 0.3023 vs 0.30237 · sigma_se_rel_fv 0.041297 vs 0.041305
+    unload side (report-only): se_percolating True vs False · tau2_ul 363.0936 vs None · springback 10.007 vs 10.013
+  w1d_m3_mu25_v0025_8c_sh05 <-> ④ w1e_m3_mu25_v0025_8c_sh05: identity keys differing = none (checked 31 keys)
+    tau2 6.9972 vs 6.8834 · |diff|/W1D = 0.01626 · phi 0.73416 vs 0.73409 · f_AM 0.7759 vs 0.7765
+    trigger step 145040 vs 145020 · z_lid 10.717574 vs 10.718584 um (diff 0.0081 dx) · p_top/p_bot 0.30074/0.31006 vs 0.30096/0.31032
+    eps_voxel 0.27812 vs 0.27803 · phi_se_voxel 0.30229 vs 0.30237 · sigma_se_rel_fv 0.043202 vs 0.043928
+    unload side (report-only): se_percolating True vs True · tau2_ul 165.2873 vs 237.8018 · springback 10.13 vs 10.122
+  w1d_m3_mu25_v0025_s101 <-> ⑦ w1e_m3_mu25_v0025_6c_s101: identity keys differing = none (checked 31 keys)
+    tau2 10.0814 vs 10.1295 · |diff|/W1D = 0.00477 · phi 0.71621 vs 0.71621 · f_AM 0.6736 vs 0.6735
+    trigger step 105100 vs 105100 · z_lid 10.986152 vs 10.986152 um (diff 0.0 dx) · p_top/p_bot 0.30682/0.2791 vs 0.30662/0.27936
+    eps_voxel 0.29834 vs 0.29825 · phi_se_voxel 0.29195 vs 0.29204 · sigma_se_rel_fv 0.028959 vs 0.028831
+    unload side (report-only): se_percolating False vs False · tau2_ul None vs None · springback 20.56 vs 20.563
+  shift statistic on identical inputs: Wave 1D pair rel_tau2 = 0.04412 (d_phi 0.00495) · Wave 1E pair = 0.05971 (d_phi 0.00481) · registered threshold 0.05
+  6c shift (Wave 1D, development data): rel_tau2 = 0.05015 · d_phi 0.0054
+  6c shift (Wave 1C, old density generation, Mach 0.005): rel_tau2 = 0.00325 · d_phi 0.00505
+
+[S4] voxel composition of the gate pairs (voxel_load = hold-end state)
+  arm                               eps_vox phi_SE_vox phi_AM_vox sigma_rel     tau2  phi_tgt  z_lid um
+  ① w1e_m3_mu25_v0025_8c_s101       0.27826    0.30237    0.41937  0.041305   7.3205  0.72928 10.789272
+  ② w1e_m3_mu25_v00125_8c_s101      0.27669    0.30417    0.41914  0.044529   6.8309  0.73209 10.747869
+  ④ w1e_m3_mu25_v0025_8c_sh05       0.27803    0.30237     0.4196  0.043928   6.8834  0.73409 10.718584
+  ③ w1e_m3_mu25_v0025_10c_s101      0.26948    0.30902     0.4215  0.046246   6.6821   0.7364 10.684877
+  ⑤ w1e_m3_mu25_v0025_8c_s202       0.26801    0.30732    0.42467  0.053558    5.738  0.74176 10.607685
+  ⑥ w1e_m3_mu25_v0025_8c_s303       0.27653     0.3035    0.41997  0.052241   5.8096  0.73299 10.734655
+  ⑧ w1e_m3_mu00_v0025_8c_s101       0.26809    0.30745    0.42446   0.05133   5.9897  0.74079  10.62164
+  ⑦ w1e_m3_mu25_v0025_6c_s101       0.29825    0.29204    0.40971  0.028831  10.1295  0.71621 10.986152
+  QS ② vs ①      d_phi_tgt +0.00281 · d_eps_vox -0.00157 · d_phi_SE_vox +0.00180 · dln(sigma_rel) +0.0752 · dln(tau2) -0.0692 · d z_lid -0.331 dx(ref)
+  SHIFT ④ vs ①   d_phi_tgt +0.00481 · d_eps_vox -0.00023 · d_phi_SE_vox +0.00000 · dln(sigma_rel) +0.0616 · dln(tau2) -0.0616 · d z_lid -0.566 dx(ref)
+  GRID ③ vs ①    d_phi_tgt +0.00712 · d_eps_vox -0.00878 · d_phi_SE_vox +0.00665 · dln(sigma_rel) +0.1130 · dln(tau2) -0.0912 · d z_lid -0.835 dx(ref)
+  MU0 ⑧ vs ①     d_phi_tgt +0.01151 · d_eps_vox -0.01017 · d_phi_SE_vox +0.00508 · dln(sigma_rel) +0.2173 · dln(tau2) -0.2006 · d z_lid -1.341 dx(ref)
+  SEED ⑤ vs ①    d_phi_tgt +0.01248 · d_eps_vox -0.01025 · d_phi_SE_vox +0.00495 · dln(sigma_rel) +0.2598 · dln(tau2) -0.2436 · d z_lid -1.453 dx(ref)
+  SEED ⑥ vs ①    d_phi_tgt +0.00371 · d_eps_vox -0.00173 · d_phi_SE_vox +0.00113 · dln(sigma_rel) +0.2349 · dln(tau2) -0.2312 · d z_lid -0.437 dx(ref)
+  SEED ⑥ vs ⑤    d_phi_tgt -0.00877 · d_eps_vox +0.00852 · d_phi_SE_vox -0.00382 · dln(sigma_rel) -0.0249 · dln(tau2) +0.0124 · d z_lid +1.016 dx(ref)
+
+[S5] speed comparisons in the record (slower arm second) · rel = |tau2_fast - tau2_slow| / tau2_slow
+  W1E  8c mu0.25 Mach 0.0025 -> 0.00125: phi 0.72928 -> 0.73209 · tau2 7.3205 -> 6.8309 · rel 0.0717 · d z_lid -0.331 dx · slower -> lower tau2
+  W1D  6c mu0.25 Mach 0.0025 -> 0.00125: phi 0.71621 -> 0.71969 · tau2 10.0814 -> 8.6786 · rel 0.1616 · d z_lid -0.319 dx · slower -> lower tau2
+  W1D  6c mu0.0 Mach 0.005 -> 0.0025: phi 0.72699 -> 0.72762 · tau2 8.7117 -> 7.9534 · rel 0.0953 · d z_lid -0.057 dx · slower -> lower tau2
+  W1D  6c mu0.0 Mach 0.0025 -> 0.00125: phi 0.72762 -> 0.73031 · tau2 7.9534 -> 7.4811 · rel 0.0631 · d z_lid -0.238 dx · slower -> lower tau2
+  W1C* 6c mu0.25 Mach 0.01 -> 0.005: phi 0.68705 -> 0.68641 · tau2 43.2982 -> 37.2456 · rel 0.1625 · d z_lid +0.060 dx · slower -> lower tau2
+  W1C* 6c mu0.25 Mach 0.005 -> 0.0025: phi 0.68641 -> 0.69486 · tau2 37.2456 -> 25.5317 · rel 0.4588 · d z_lid -0.788 dx · slower -> lower tau2
+  W1C* 6c mu0.0 Mach 0.005 -> 0.0025: phi 0.69855 -> 0.70663 · tau2 25.4029 -> 18.5319 · rel 0.3708 · d z_lid -0.728 dx · slower -> lower tau2
+  same sign (slower -> lower tau2 and higher phi?): tau2 7/7 · phi 6/7   (* W1C = old density generation: sign only, magnitudes not comparable)
+  hold relaxation (p_top_at_target - p_top_hold_end) / p_top_at_target, and p_bot/p_top at hold end:
+    W1E  w1e_m3_mu00_v0025_8c_s101        Mach 0.0025  8c relax  17.5 % · p_bot/p_top(hold end) 1.173
+    W1E  w1e_m3_mu25_v00125_8c_s101       Mach 0.00125 8c relax   9.7 % · p_bot/p_top(hold end) 1.083
+    W1E  w1e_m3_mu25_v0025_10c_s101       Mach 0.0025  10c relax  21.4 % · p_bot/p_top(hold end) 1.227
+    W1E  w1e_m3_mu25_v0025_6c_s101        Mach 0.0025  6c relax  23.6 % · p_bot/p_top(hold end) 1.214
+    W1E  w1e_m3_mu25_v0025_8c_s101        Mach 0.0025  8c relax  17.9 % · p_bot/p_top(hold end) 1.250
+    W1E  w1e_m3_mu25_v0025_8c_s202        Mach 0.0025  8c relax  26.7 % · p_bot/p_top(hold end) 1.242
+    W1E  w1e_m3_mu25_v0025_8c_s303        Mach 0.0025  8c relax  26.0 % · p_bot/p_top(hold end) 1.247
+    W1E  w1e_m3_mu25_v0025_8c_sh05        Mach 0.0025  8c relax  17.8 % · p_bot/p_top(hold end) 1.253
+    W1D  w1d_m3_mu00_v00125_s101          Mach 0.00125 6c relax   9.3 % · p_bot/p_top(hold end) 1.118
+    W1D  w1d_m3_mu00_v0025_s101           Mach 0.0025  6c relax  26.4 % · p_bot/p_top(hold end) 1.256
+    W1D  w1d_m3_mu00_v005_s101            Mach 0.005   6c relax  34.9 % · p_bot/p_top(hold end) 1.472
+    W1D  w1d_m3_mu25_v00125_s101          Mach 0.00125 6c relax  10.4 % · p_bot/p_top(hold end) 1.120
+    W1D  w1d_m3_mu25_v0025_6c_sh05        Mach 0.0025  6c relax  23.5 % · p_bot/p_top(hold end) 1.210
+    W1D  w1d_m3_mu25_v0025_8c             Mach 0.0025  8c relax  17.9 % · p_bot/p_top(hold end) 1.250
+    W1D  w1d_m3_mu25_v0025_8c_sh05        Mach 0.0025  8c relax  17.5 % · p_bot/p_top(hold end) 1.250
+    W1D  w1d_m3_mu25_v0025_s101           Mach 0.0025  6c relax  23.8 % · p_bot/p_top(hold end) 1.215
+    W1D  w1d_m3_mu25_v0025_s202           Mach 0.0025  6c relax  14.1 % · p_bot/p_top(hold end) 1.125
+    W1D  w1d_m3_mu25_v0025_s303           Mach 0.0025  6c relax  25.8 % · p_bot/p_top(hold end) 1.202
+    W1C* w1c_m3_mu00_v0025_s101           Mach 0.0025  6c relax  20.6 % · p_bot/p_top(hold end) 1.163
+    W1C* w1c_m3_mu00_v005_s101            Mach 0.005   6c relax  35.3 % · p_bot/p_top(hold end) 1.550
+    W1C* w1c_m3_mu25_v0025_s101           Mach 0.0025  6c relax  12.5 % · p_bot/p_top(hold end) 1.092
+    W1C* w1c_m3_mu25_v005_6c_sh05         Mach 0.005   6c relax  38.6 % · p_bot/p_top(hold end) 1.520
+    W1C* w1c_m3_mu25_v005_8c              Mach 0.005   8c relax  34.7 % · p_bot/p_top(hold end) 1.445
+    W1C* w1c_m3_mu25_v005_s101            Mach 0.005   6c relax  38.4 % · p_bot/p_top(hold end) 1.502
+    W1C* w1c_m3_mu25_v005_s202            Mach 0.005   6c relax  31.5 % · p_bot/p_top(hold end) 1.358
+    W1C* w1c_m3_mu25_v005_s303            Mach 0.005   6c relax  38.4 % · p_bot/p_top(hold end) 1.451
+    W1C* w1c_m3_mu25_v010_s101            Mach 0.01    6c relax  45.6 % · p_bot/p_top(hold end) 1.954
+    Mach 0.00125: n 3 · relax 9.3 – 10.4 %
+    Mach 0.0025: n 16 · relax 12.5 – 26.7 %
+    Mach 0.005: n 7 · relax 31.5 – 38.6 %
+    Mach 0.01: n 1 · relax 45.6 – 45.6 %
+
+[S6] trigger timing (load trace, stride 300 substeps): force balance at target, 'hover' time, top->bottom lag
+  hover = time from the last load row with p_top < 0.27 GPa to the load_target row (producer time units)
+  lag   = best k in 0..6 of corr(diff p_top[t], diff p_bot[t+k]) over the last 120 load rows
+  W1E w1e_m3_mu00_v0025_8c_s101        Mach 0.0025  8c s101 FB  1.99 % · p_bot-p_top -0.00613 · hover 2640 sub = 0.438 · lag 4 rows (corr 0.552) = 0.199
+  W1E w1e_m3_mu25_v00125_8c_s101       Mach 0.00125 8c s101 FB  1.74 % · p_bot-p_top -0.00528 · hover 3580 sub = 0.594 · lag 4 rows (corr 0.577) = 0.199
+  W1E w1e_m3_mu25_v0025_10c_s101       Mach 0.0025  10c s101 FB  4.99 % · p_bot-p_top -0.01515 · hover 600 sub = 0.080 · lag 5 rows (corr 0.607) = 0.199
+  W1E w1e_m3_mu25_v0025_6c_s101        Mach 0.0025  6c s101 FB  8.89 % · p_bot-p_top -0.02726 · hover 400 sub = 0.088 · lag 3 rows (corr 0.513) = 0.199
+  W1E w1e_m3_mu25_v0025_8c_s101        Mach 0.0025  8c s101 FB  3.66 % · p_bot-p_top +0.01102 · hover 1720 sub = 0.285 · lag 4 rows (corr 0.493) = 0.199
+  W1E w1e_m3_mu25_v0025_8c_s202        Mach 0.0025  8c s202 FB 10.22 % · p_bot-p_top -0.03100 · hover 380 sub = 0.063 · lag 4 rows (corr 0.640) = 0.199
+  W1E w1e_m3_mu25_v0025_8c_s303        Mach 0.0025  8c s303 FB 10.28 % · p_bot-p_top -0.03125 · hover 400 sub = 0.066 · lag 4 rows (corr 0.609) = 0.199
+  W1E w1e_m3_mu25_v0025_8c_sh05        Mach 0.0025  8c s101 FB  3.11 % · p_bot-p_top +0.00936 · hover 1920 sub = 0.318 · lag 4 rows (corr 0.511) = 0.199
+  W1D w1d_m3_mu00_v00125_s101          Mach 0.00125 6c s101 FB  0.14 % · p_bot-p_top -0.00041 · hover 2000 sub = 0.442 · lag 3 rows (corr 0.613) = 0.199
+  W1D w1d_m3_mu00_v0025_s101           Mach 0.0025  6c s101 FB 10.26 % · p_bot-p_top -0.03114 · hover 560 sub = 0.124 · lag 3 rows (corr 0.577) = 0.199
+  W1D w1d_m3_mu00_v005_s101            Mach 0.005   6c s101 FB  1.76 % · p_bot-p_top +0.00545 · hover 360 sub = 0.080 · lag 3 rows (corr 0.644) = 0.199
+  W1D w1d_m3_mu25_v00125_s101          Mach 0.00125 6c s101 FB  0.29 % · p_bot-p_top -0.00088 · hover 2080 sub = 0.460 · lag 3 rows (corr 0.533) = 0.199
+  W1D w1d_m3_mu25_v0025_6c_sh05        Mach 0.0025  6c s101 FB  9.02 % · p_bot-p_top -0.02785 · hover 360 sub = 0.080 · lag 3 rows (corr 0.468) = 0.199
+  W1D w1d_m3_mu25_v0025_8c             Mach 0.0025  8c s101 FB  3.75 % · p_bot-p_top +0.01130 · hover 1700 sub = 0.282 · lag 4 rows (corr 0.494) = 0.199
+  W1D w1d_m3_mu25_v0025_8c_sh05        Mach 0.0025  8c s101 FB  3.10 % · p_bot-p_top +0.00932 · hover 1940 sub = 0.322 · lag 4 rows (corr 0.517) = 0.199
+  W1D w1d_m3_mu25_v0025_s101           Mach 0.0025  6c s101 FB  9.03 % · p_bot-p_top -0.02772 · hover 400 sub = 0.088 · lag 3 rows (corr 0.515) = 0.199
+  W1D w1d_m3_mu25_v0025_s202           Mach 0.0025  6c s202 FB  1.80 % · p_bot-p_top -0.00576 · hover 2460 sub = 0.544 · lag 3 rows (corr 0.520) = 0.199
+  W1D w1d_m3_mu25_v0025_s303           Mach 0.0025  6c s303 FB 12.42 % · p_bot-p_top -0.03810 · hover 260 sub = 0.057 · lag 3 rows (corr 0.556) = 0.199
+  hover >= 0.28: n 9 · FB 0.14 – 3.75 %
+  hover <= 0.13: n 9 · FB 1.76 – 12.42 % · FB < 0.04: ['w1d_m3_mu00_v005_s101']
+  0.13 < hover < 0.28: n 0
+  lag by grid (rows, time): {6: {(3, 0.199)}, 8: {(4, 0.199)}, 10: {(5, 0.199)}}
+    6c: best 3 rows · one row = 0.066338 -> lag in [0.1658, 0.2322]
+    8c: best 4 rows · one row = 0.049754 -> lag in [0.1741, 0.2239]
+    10c: best 5 rows · one row = 0.039803 -> lag in [0.1791, 0.2189]
+  intersection over grids: lag in [0.1791, 0.2189] producer time units (a lag fixed in substeps would give the same row count on every grid)
+  Mach 0.00125: n 3 · FB 0.14 – 1.74 %
+  Mach 0.0025: n 14 · FB 1.80 – 12.42 %
+  Mach 0.005: n 1 · FB 1.76 – 1.76 %
+  robustness (same 18 arms): hover level and correlation window varied
+    level 0.26 GPa: hover >= 0.28 n 10 FB max 4.99 % · hover <= 0.13 n 4 FB 10.22 – 12.42 % (n with FB >= 0.04: 4) · in between n 4
+    level 0.27 GPa: hover >= 0.28 n 9 FB max 3.75 % · hover <= 0.13 n 9 FB 1.76 – 12.42 % (n with FB >= 0.04: 8) · in between n 0
+    level 0.28 GPa: hover >= 0.28 n 7 FB max 3.75 % · hover <= 0.13 n 9 FB 1.76 – 12.42 % (n with FB >= 0.04: 8) · in between n 2
+    window 60 rows: best lag rows by grid {6: {3}, 8: {3, 4}, 10: {5}}
+    window 120 rows: best lag rows by grid {6: {3}, 8: {4}, 10: {5}}
+    window 200 rows: best lag rows by grid {6: {3}, 8: {4}, 10: {5}}
+  seed 101 / 202 / 303 p_bot at target by grid (the 'high p_bot' seed):
+    6c: [0.2791, 0.3131, 0.26866]
+    8c: [0.31248, 0.27227, 0.27267]
+  last 6 load rows + target (p_top / p_bot GPa) for the three 8c seeds:
+    ① w1e_m3_mu25_v0025_8c_s101: 141900: 0.25304/0.2694 | 142200: 0.28912/0.27358 | 142500: 0.29854/0.27613 | 142800: 0.28793/0.28237 | 143100: 0.28647/0.29509 | 143400: 0.29622/0.30748 | 143620: 0.30146/0.31248
+    ⑤ w1e_m3_mu25_v0025_8c_s202: 145500: 0.25933/0.26358 | 145800: 0.26105/0.27417 | 146100: 0.26121/0.27856 | 146400: 0.2604/0.2776 | 146700: 0.25949/0.27509 | 147000: 0.29881/0.27292 | 147080: 0.30327/0.27227
+    ⑥ w1e_m3_mu25_v0025_8c_s303: 143100: 0.23663/0.24117 | 143400: 0.24067/0.25754 | 143700: 0.24345/0.26634 | 144000: 0.24673/0.26927 | 144300: 0.24986/0.27077 | 144600: 0.29207/0.27251 | 144700: 0.30392/0.27267
+
+[S7] yardsticks from the receipts (producer time units; t_hold_phys is in the same unit)
+  ⑦ 6c Mach 0.0025: c_p = v_wall/Mach = 6.0890 box/time · bed h = 0.5507 box · one-way P-wave transit 0.0904 (409 substeps) · trigger window 3 frames x 20 = 0.0133 · hold t_hold_phys 0.109458 (495 substeps) · lid travel per transit 0.165 dx
+  ① 8c Mach 0.0025: c_p = v_wall/Mach = 6.0890 box/time · bed h = 0.5390 box · one-way P-wave transit 0.0885 (534 substeps) · trigger window 3 frames x 20 = 0.0100 · hold t_hold_phys 0.109458 (660 substeps) · lid travel per transit 0.216 dx
+  ③ 10c Mach 0.0025: c_p = v_wall/Mach = 6.0890 box/time · bed h = 0.5328 box · one-way P-wave transit 0.0875 (659 substeps) · trigger window 3 frames x 20 = 0.0080 · hold t_hold_phys 0.109458 (825 substeps) · lid travel per transit 0.266 dx
+  ② 8c Mach 0.00125: c_p = v_wall/Mach = 6.0890 box/time · bed h = 0.5374 box · one-way P-wave transit 0.0883 (532 substeps) · trigger window 3 frames x 20 = 0.0100 · hold t_hold_phys 0.109458 (660 substeps) · lid travel per transit 0.107 dx
+  ① share of load substeps after p_top first reached 0.23 GPa: 2.87 % (4120 of 143620)
+  ② share of load substeps after p_top first reached 0.23 GPa: 2.69 % (7780 of 288880)
+
+[S8] cost from the receipts (RTX 3090 · one computation per card)
+  ⑧ w1e_m3_mu00_v0025_8c_s101        total_s  8887.699 (2.47 h) · wall_s 8892 · steps load/hold/unload 146940/660/25925 · steps/s 19.65 · vram_est 2.691 GB
+  ② w1e_m3_mu25_v00125_8c_s101       total_s 16919.564 (4.70 h) · wall_s 16923 · steps load/hold/unload 288880/660/60505 · steps/s 20.71 · vram_est 2.691 GB
+  ③ w1e_m3_mu25_v0025_10c_s101       total_s 21230.568 (5.90 h) · wall_s 21232 · steps load/hold/unload 181800/825/22037 · steps/s 9.67 · vram_est 5.234 GB
+  ⑦ w1e_m3_mu25_v0025_6c_s101        total_s  2939.106 (0.82 h) · wall_s 2952 · steps load/hold/unload 105100/495/35929 · steps/s 48.52 · vram_est 1.154 GB
+  ① w1e_m3_mu25_v0025_8c_s101        total_s  8268.609 (2.30 h) · wall_s 8270 · steps load/hold/unload 143620/660/23005 · steps/s 20.28 · vram_est 2.691 GB
+  ⑤ w1e_m3_mu25_v0025_8c_s202        total_s  9053.768 (2.51 h) · wall_s 9064 · steps load/hold/unload 147080/660/29065 · steps/s 19.66 · vram_est 2.691 GB
+  ⑥ w1e_m3_mu25_v0025_8c_s303        total_s  8882.202 (2.47 h) · wall_s 8894 · steps load/hold/unload 144700/660/25745 · steps/s 19.4 · vram_est 2.691 GB
+  ④ w1e_m3_mu25_v0025_8c_sh05        total_s   8481.22 (2.36 h) · wall_s 8482 · steps load/hold/unload 145020/660/23165 · steps/s 19.95 · vram_est 2.691 GB
+  sum of arm total_s = 84662.7 s = 23.52 GPU-h · job 399839 elapsed 08:12:25 on 3 cards
+  8c Mach 0.0025 arms (5): 8269 – 9054 s (2.30 – 2.51 h)
+  8c Mach 0.00125 (②): 16920 s (4.70 h) · ratio to ① 2.046
+  10c Mach 0.0025 (③): 21231 s (5.90 h) · ratio to ① 2.568 = 1.25^4.23
+  [추정] 8c Mach 0.000625 (v/4) ≈ 2 x ② = 33839 s (9.40 h) · load steps ≈ 4 x ① = 574480 > registered --max-load-steps 480000
+  [추정] 10c Mach 0.00125 ≈ ③ x (②/①) = 43443 s (12.07 h)
+  [추정] 12c Mach 0.0025 ≈ ③ x 1.2^4.23 = 45874 s (12.74 h) · vram ≈ 9.04 GB
+
+[S9] ANALYZE_STATE reproduction check (Wave 1C · r_gb = 0 · same npz as the receipt)
+  w1c_m3_mu00_v005_s101: ANALYZE_STATE tau2 25.4029 · receipt tau2 25.4029 · equal True
+  w1c_m3_mu25_v0025_s101: ANALYZE_STATE tau2 25.5317 · receipt tau2 25.5317 · equal True
+  w1c_m3_mu25_v005_6c_sh05: ANALYZE_STATE tau2 37.3666 · receipt tau2 37.3666 · equal True
+  w1c_m3_mu25_v005_8c: ANALYZE_STATE tau2 21.375 · receipt tau2 21.375 · equal True
+  w1c_m3_mu25_v005_s101: ANALYZE_STATE tau2 37.2456 · receipt tau2 37.2456 · equal True
+  equal 5/5
+
+[S10] registration §6 predictions vs Wave 1E results (report-only)
+  §6-1 shift d_phi predicted 0.0042–0.0049 for |dh/dx| 0.50–0.58 -> observed 0.00481 at -0.5656
+  §6-2 8c->10c predicted |d_phi| 0.0060–0.0078 · |d_fam| 0.044–0.057 · rel_tau2 0.21–0.29 -> observed 0.00712 · 0.0156 · 0.09554
+  §6-3 most likely recontact = ② -> observed ② recontact False · ⑦ recontact True
+  §6-4 ② KE_AM/W ≈ 0.0017 -> observed 0.001025
+  §6-5 seed pair p_bot parity 'may be better than 6c' (6c Wave 1D: 0.113 / 0.148) -> observed 0.13403 (both 8c development arms behind the prediction were seed 101)
+
+[S11] plan arithmetic (plan_after_hold_20261208.md · 추정 = assumptions stated on each line)
+  8c Mach 0.0025 arm 2.30–2.51 h (used 2.4) · 8c Mach 0.00125 4.70 h (worst 6.97 h · registration §3)
+  8c Mach 0.000625: load ≈ 4 x 143620 = 574480 · unload ≈ 121010–159133 (x2 or x2.63 of ②) · steps/s 20.28–20.71 -> 9.34–10.06 h · nominal 2 x ② = 9.40 h · worst (unload cap 422514) ≈ 13.52 h
+  Q-1 (v/4 s101): 9.4 GPU-h · worst 13.5
+  Q-2 (v: 0.25, 0.75 · v/2: 0.25, 0.5, 0.75): 18.9 GPU-h · worst 25.9
+  S-2 (v: 0.25, 0.75): 4.8 GPU-h · worst 5.0
+  S-3 (10c 0.5 dx): 5.9 GPU-h
+  D-1 (v/2: s202, s303): 9.4 GPU-h · worst 13.9
+  (가) = D-1 + S-2: 14.2 GPU-h · worst 19.0
+  (나) = Q-1 + D-1 + S-2 + v/2 0.5 dx: 28.3 GPU-h · worst 39.5
+  (다) = (나) + v/4 0.5 dx + 10c v/2: 49.8 GPU-h
+  (나) card 0: v/4 s101: 9.40 h (worst 13.52 h)
+  (나) card 1: v/2 s202 -> v 0.25 -> v 0.75: 9.50 h (worst 12.00 h)
+  (나) card 2: v/2 s303 -> v/2 0.5 dx: 9.40 h (worst 13.94 h)
+  (나) wall ≈ 9.50 h (v/4 upper estimate 10.06 h) · worst 13.94 h -> --time = 2 x worst ≈ 27.9 h
+  (가) wall ≈ 4.80 h (worst 6.97 h)
+  (다) 4-card wall ≈ 14.10 h
+  10c Mach 0.00125 ≈ 12.07 h
+  S-2 at Mach 0.00125 instead: 2 x 4.70 = 9.40 GPU-h (+4.60) · (나) card 1 would be 14.10 h
+  Q-1 prediction: rel_tau2(v/2 vs v/4) ≈ 0.07167 x (0.0631 / 0.0953 = 0.6621) = 0.0475 (Wave 1D 6c mu=0 ladder ratio moved to 8c mu=0.25 · 추정)
+  Q-4: final approach (p_top >= 0.23 GPa) = 4120 substeps of ①; at v/4 that segment needs x4 -> +12360 substeps ≈ 10.2 min
+  D-3: hold 0.6 time units at 8c = 3618 substeps (now 660) -> +2958 substeps ≈ 2.4 min per arm
+  hold-end p_bot parity (NOT a registered estimator · check only): s101-s202 0.1108 · s101-s303 0.09677
+
+end · exit 0
