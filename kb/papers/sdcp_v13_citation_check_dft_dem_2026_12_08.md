@@ -179,4 +179,6 @@ evidenceScope: single-source
     입자마다 거리 껍질 안의 도전재 개체를 세는 배터리 모의 논문이 없다. 가장 가까운 것 = **D. Pinson, R. P. Zou, A. B. Yu, P. Zulli, M. J. McCarthy, *J. Phys. D: Appl. Phys.* 1998, *31*, 457** (Crossref 일치 · DOI 10.1088/0022-3727/31/4/016 · litdb `pinson1998_coordination_number_binary_sphere_mixtures`) —
     이원 구 충전의 부분 배위수 C_ls (큰 구 하나에 닿은 작은 구 수 · digest p.2 *'number of contact points per particle'* · p.3 *'partial mean coordination number'*) = 'AM 하나당 CA 접촉 수' 와 같은 종류의 양 · 0.15 µm 껍질 규칙은 없다 (강철구 실험 · 액교 자국으로 실접촉/근접접촉을 가림)
     ⇒ 바꾸면 **반만 맞음** (지금 [43] 은 안 맞음) · [43] 은 원고에 한 번 → 목록만 바꾸면 번호 그대로 (인용을 빼면 뒤 번호가 다 밀린다) · digest 기준으로 봤고 PDF 는 이번에 직접 안 봤다.
+    · 사용자 12-08 *'이걸 reference로 해도 되긴 해?'* → 맞는 절반은 양의 정의뿐이다. 세는 규칙은 **반대**다: Pinson 은 실제로 닿은 것만 셌고 근접접촉은 뺐다 (digest p.3 *'the real contact results'* · 액교가 보이는 쌍을 다 세지 않는다).
+      0.15 µm 껍질 세기는 닿지 않은 근접 개체까지 넣는다 ⇒ '방법 출처' 로 읽히면 안 맞고, 'AM 하나당 CA 접촉 수' 라는 양의 일반 정의로만 반만 맞는다.
     [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
