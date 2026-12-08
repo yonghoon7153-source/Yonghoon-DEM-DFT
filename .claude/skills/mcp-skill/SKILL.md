@@ -69,3 +69,4 @@ description: 1저자가 "MCP 스킬" · "커넥터 붙여" · "플러그인 붙�
 - ✅ ③-⑤ 음성 = 12-02 결정 (내부 MeloTTS · 공개 Typecast 문정) → §2-5.
 - ✅ PhotoCraft (그림 자르기 · 크기 · 썸네일 · SEM 사진 정리) = 12-02 1저자 PC 설치 (Windows MSI · 0.23.1 · 해시 대조 · 확인 시험 1–3 통과) · MCP 등록 = 보류 (Windows 에 `claude` 명령 없음 · 최종 산출은 CLI) · `docs/mcp/photocraft_skill/tool_entry_photocraft.md` §4-2 · §6 · §10.
 - 1 단계 도구 (vtracer · typecast 자동 태그 · stdio MCP) · 랩 주간 · 연구세미나 자동 정리 (1저자 PC 로컬 · 리포에는 방법만).
+- ✅ **마무리 (1저자 12-08 *"다른 mcp 스킬들도 이제 마무리하고"*)** — stdio MCP = **닫음** (우리 도구는 세션이 명령으로 바로 부른다 · MCP 로 감쌀 이득 없음 · 다시 열 조건 = 다른 앱이 같은 도구를 불러야 할 때) · PhotoCraft MCP 등록 = **닫음** (Windows 에 `claude` 명령 없음 · 1저자 PC 설치 · CLI 는 그대로 씀) · vtracer = **쓰는 법만** (우리 래스터 그림 → SVG · 남의 논문 그림 벡터화 금지 · 필요할 때 pip wheel · 도구는 만들지 않음) · typecast-autotag = **AVI 로 옮김** (공개판 편 음성 단계 S6 직전 숫자 · 단위 읽기 점검으로 한 번 시험 · 소스부터 읽고 미리 빌드한 바이너리는 쓰지 않음 · 결과 = 진행 기록) · 랩 주간 · 연구세미나 자동 정리 = 1저자 PC 로컬 (리포에는 방법만 · 지금까지 적은 그대로).  이 스킬의 남은 일 = 없음 (위 다시 열 조건 때만).
