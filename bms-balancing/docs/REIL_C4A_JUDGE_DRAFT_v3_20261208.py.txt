@@ -23,11 +23,14 @@ c 에서 정한 것 (phase_a 만 · E 단계에는 닿지 않는다):
   `warnings_summary_a` · HEADER.json / IDENTITY.json 안의 `section_sha256` (깊이와 무관하게 모은 값이 모두 같아야 한다).
 - 읽는 launcher_a 기록: `<name>.precheck.json` (approval · approval_problems) · `<name>.meta.json` (check4 · stage · handoff_allowed).
 - 증거 폴더 밖에서 읽는 것: 실행 요청서 · SOURCES_A_FRAME 목록 · FRAME 의 파일 · 원장 — 파일마다 한 번 · inputs 의 키는 절대 경로.
+- (fix batch L-B) 전체 기록의 경로 원문과 launcher_a · run-a 가 `Path(인자)` 로 정규화한 경로를 대조할 때 (외곽 argv · meta 의 request · 결속 블록의
+  sources_a · sources_a_frame) 양쪽 다 `norm_path` (posixpath.normpath · 파일 시스템 접근 없음) — `//` · 끝의 `/` 로 유효한 실행이 STOP 이 되지 않게.
 - 실험 결과는 항목으로 세지 않고 `experimental_result` 에 따로 적는다 (verdict 와 실행 유효성은 실험 결과에 기대지 않는다) · `handoff` =
   `handoff_list(execution_validity, units)` — units 는 run-a 의 인계 목록 안에서 판정기가 따로 본 무결성 · P4 · P5 (phase_a_complete 는 run-a 의 것).
 """
 import hashlib
 import json
+import posixpath
 import re
 import sys
 from datetime import datetime, timezone
@@ -157,6 +160,19 @@ def dget(d, *keys):
             return None
         d = d.get(k)
     return d
+
+
+def norm_path(v):
+    """c (fix batch L-B) — 절대 경로 문자열의 어휘 정규화 (`posixpath.normpath` = POSIX 의 os.path.normpath · 파일 시스템을 보지 않는다 — `//` ·
+    끝의 `/` · `.` · `..` 를 글자로만 접는다). 문자열이 아니거나 절대 경로가 아니면 그대로 (phase_a 에서만 쓴다 — E 단계의 비교는 v2 그대로)."""
+    return posixpath.normpath(v) if isinstance(v, str) and v.startswith("/") else v
+
+
+def same_arg(a, b) -> bool:
+    """두 {"path", "sha256"} 가 같은가 — sha 는 그대로 · path 는 `norm_path` 로 양쪽 모두 (00_overall.json 의 원문 ↔ launcher_a · run-a 가
+    `Path(인자)` 로 정규화해 결속 블록과 대조한 경로)."""
+    return (isinstance(a, dict) and isinstance(b, dict) and set(a) == set(b) == {"path", "sha256"} and a["sha256"] == b["sha256"]
+            and isinstance(a["path"], str) and isinstance(b["path"], str) and norm_path(a["path"]) == norm_path(b["path"]))
 
 
 def arg_ok(v) -> bool:
@@ -324,7 +340,12 @@ def judge(ev: Path, step: str, section: str) -> dict:
         want_summary = {"step": step, "launched": True, "complete": True, "rc": 0, "timed_out": False, "errors": 0}
     item("outer.start_kind_step", s.get("kind") == K_START and s.get("step") == step and s.get("name") == name and s.get("section") == section,
          [s.get("kind"), s.get("step"), s.get("name"), s.get("section")])
-    item("outer.start_argv", want_argv is not None and s.get("argv") == want_argv, s.get("argv"))
+    if is_a:  # L-B — 경로 원소는 양쪽 다 norm_path (원소 수 · 순서 · 그 밖의 원소는 그대로 비교)
+        argv_ok = (want_argv is not None and isinstance(s.get("argv"), list)
+                   and [norm_path(x) for x in s["argv"]] == [norm_path(x) for x in want_argv])
+    else:
+        argv_ok = want_argv is not None and s.get("argv") == want_argv
+    item("outer.start_argv", argv_ok, s.get("argv"))
     item("outer.start_launcher", want_launcher is not None and (s.get("launcher") or {}).get("sha256") == want_launcher,
          (s.get("launcher") or {}).get("sha256"))
     item("outer.start_session_leader", is_int(s.get("pid")) and s.get("pid") == s.get("sid") == s.get("pgid"),
@@ -405,7 +426,9 @@ def judge(ev: Path, step: str, section: str) -> dict:
     stage = m.get("stage") if isinstance(m.get("stage"), dict) else {}
     post = m.get("postcheck") if isinstance(m.get("postcheck"), dict) else {}
     records = m.get("records") if isinstance(m.get("records"), dict) else {}
-    item("meta.identity", m.get("step") == step and m.get("name") == name and want_request is not None and m.get("request") == want_request
+    # phase_a: 전체 기록의 원문 경로 ↔ launcher_a meta 의 `str(Path(인자))` — 양쪽 다 norm_path (L-B) · E: v2 의 식 그대로
+    req_ok = (norm_path(m.get("request")) == norm_path(want_request)) if is_a else (m.get("request") == want_request)
+    item("meta.identity", m.get("step") == step and m.get("name") == name and want_request is not None and req_ok
          and m.get("approval_section") == section, [m.get("step"), m.get("name"), m.get("request"), m.get("approval_section")])
     item("meta.launcher", want_launcher is not None and (m.get("launcher") or {}).get("sha256") == want_launcher
          and (m.get("launcher") or {}).get("path") == launcher_path, m.get("launcher"))
@@ -524,7 +547,7 @@ def judge(ev: Path, step: str, section: str) -> dict:
                     same = False
             ap_ok = (rb is not None and sha256(rb) == req["sha256"]
                      and isinstance(b0, dict) and set(b0) == set(BINDING_KEYS) and b0.get("approval_scope") == APPROVAL_SCOPE
-                     and b0.get("sources_a") == o["sources_a"] and b0.get("sources_a_frame") == o["sources_a_frame"]
+                     and same_arg(b0.get("sources_a"), o["sources_a"]) and same_arg(b0.get("sources_a_frame"), o["sources_a_frame"])
                      and isinstance(a0, dict) and set(a0) == set(APPROVAL_KEYS) and a0.get("kind") == APPROVAL_KIND
                      and a0.get("decision") == APPROVAL_DECISION and a0.get("scope") == APPROVAL_SCOPE
                      and isinstance(er0, dict) and set(er0) == {"path", "sha256"} and er0.get("sha256") == req["sha256"] and same

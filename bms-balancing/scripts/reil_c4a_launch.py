@@ -414,6 +414,40 @@ def _record_problems(records: dict, heads=("head_start", "head_end"), porcelains
     return probs
 
 
+def _identity_link(path, modules, *, relpaths=SOURCES_A_RELPATHS) -> list:
+    """v6 `identity_link` (576–598) — run-a 의 IDENTITY.json 시작 · 끝 표 (`input_binding_a` 의 표 · 키 = 입력 이름 · SOURCES_A 경로 · 행 {path, sha256,
+    bytes, expected, ok}) 의 모듈 행 = 사전 대조의 경로 · 목록 (실제 적재 경로 ↔ 대조 경로). 표 밖의 키 (끝 식별 변화 · sha 키 등) 는 보지 않는다.
+    파일이 없음 · 읽지 못함 · 표 · 행 없음 · 다름 → 문제 (예외를 올리지 않는다)."""
+    try:
+        if not isinstance(modules, dict) or set(modules) != set(relpaths):
+            return [f"사전 대조 모듈 집합이 SOURCES_A 와 다르다: {sorted(modules) if isinstance(modules, dict) else modules!r}"[:300]]
+        b, why = _read_regular(path)
+        if b is None:
+            return [f"run-a IDENTITY.json {path}: {why}"]
+        try:
+            rec = json.loads(b)
+        except ValueError as e:
+            return [f"run-a IDENTITY.json 이 JSON 이 아니다 ({e.__class__.__name__})"]
+        probs = []
+        for side in ("start", "end"):
+            table = rec.get(side) if isinstance(rec, dict) else None
+            if not isinstance(table, dict):
+                probs.append(f"IDENTITY.json {side} 표가 없다")
+                continue
+            for rel in relpaths:
+                row, r = modules[rel], table.get(rel)
+                want = row.get("expected") if isinstance(row, dict) else None
+                if not isinstance(r, dict):
+                    probs.append(f"IDENTITY.json {side} · {rel}: 행이 없다")
+                elif not isinstance(row, dict) or r.get("path") != row.get("path"):
+                    probs.append(f"IDENTITY.json {side} · {rel}: 적재 경로 {r.get('path')} ≠ 대조 경로 {row.get('path') if isinstance(row, dict) else row}")
+                elif not isinstance(want, dict) or r.get("sha256") != want.get("sha256") or r.get("bytes") != want.get("bytes"):
+                    probs.append(f"IDENTITY.json {side} · {rel}: sha256 · bytes 가 목록과 다르다")
+        return probs
+    except Exception as e:  # noqa: BLE001 — 대조 안의 예외도 문제로 남긴다 (사후 대조는 예외를 올리지 않는다)
+        return [f"IDENTITY.json 대조 예외 {e.__class__.__name__}: {e}"[:300]]
+
+
 def _child_result(stdout_text: str) -> tuple:
     """run-a stdout 의 마지막 비어 있지 않은 줄 (JSON 객체) → (ok, 요약). ok = 그 줄의 `ok` 가 True (run-a 의 `ok` = 최종 실행 유효성 — 거부면
     {"ok": false, "stop", "kind"})."""
@@ -948,7 +982,9 @@ def check4(roots, limit_bytes) -> dict:
 def postcheck(evidence, pre, prefix, child, *, env, repo, data, data_files, extra, records, sources, sources_sha256, frame_sources,
               frame_sources_sha256) -> dict:
     """자식이 끝난 뒤 대조 (v6 의 사후 대조 — 목록 둘 · 실행 파일 · 자료 다시 · pycache 폴더 파일 0 · 정리 끝 상태 empty · 기한 안 · 미종료 0 ·
-    자식 단계 오류 0 · Git 기록 성공 · 단계 중 HEAD 불변) → {"ok", "problems", …}. run-a 의 기록 이름 (`run/`) 은 적기만 한다 (판정은 판정기 v3)."""
+    자식 단계 오류 0 · Git 기록 성공 · 단계 중 HEAD 불변) → {"ok", "problems", …}. run-a 의 기록 이름 (`run/`) 은 적기만 한다 (판정은 판정기 v3).
+    c (fix batch L-A · v6 619): run-a 의 `run/IDENTITY.json` 시작 · 끝 표의 모듈 행 (path · sha256 · bytes) = 사전 대조한 SOURCES_A 모듈
+    (`_identity_link` — 파일 없음 · 읽지 못함 · 다름 = 문제 · 단계 판정 false · 인계 0)."""
     entries = ((pre or {}).get("sources") or {}).get("entries")
     if not entries:
         return {"ok": False, "problems": ["사전 대조의 SOURCES_A 항목이 없다"], "utc": _utc()}
@@ -965,6 +1001,8 @@ def postcheck(evidence, pre, prefix, child, *, env, repo, data, data_files, extr
     probs += p
     data_rows, p = _check_files(data, data_files, label="자료")
     probs += p
+    link = _identity_link(Path(evidence) / "run" / "IDENTITY.json", (pre or {}).get("modules") or {})   # v6 619 — 실제 적재 경로 ↔ 대조 경로
+    probs += link
     left = sorted(str(x) for x in Path(prefix).rglob("*")) if Path(prefix).is_dir() else ["(pycache 폴더가 없다)"]
     if left:
         probs.append(f"pycache 폴더에 남은 것 {left[:5]}")
@@ -982,7 +1020,7 @@ def postcheck(evidence, pre, prefix, child, *, env, repo, data, data_files, extr
     run_files = sorted(str(x.relative_to(rd)) for x in rd.rglob("*") if x.is_file() or x.is_symlink()) \
         if rd.is_dir() and not rd.is_symlink() else None
     return {"ok": not probs, "problems": probs, "utc": _utc(), "modules": modules, "frame": frame_rows, "extra_executed": extra_rows,
-            "data": data_rows, "run_files": run_files}
+            "data": data_rows, "identity_link": link, "run_files": run_files}
 
 
 def stage_verdict(*, precheck_ok, child_ok, rc, timed_out, postcheck_ok, check4_ok) -> dict:
