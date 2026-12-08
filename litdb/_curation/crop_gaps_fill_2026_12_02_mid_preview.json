@@ -2,7 +2,7 @@
  "generated": "2026-12-02 19:36",
  "tool": "tools/litdb/extract_figures.py --fill_gaps",
  "apply": false,
- "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "inbox": "~/litdb_gap_inbox",
  "only": null,
  "slug": null,
  "dpi": 300,

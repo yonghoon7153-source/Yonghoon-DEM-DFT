@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-02 21:12",
  "tool": "tools/litdb/extract_figures.py --why_gaps",
- "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "inbox": "~/litdb_gap_inbox",
  "only": null,
  "slug": null,
  "dpi": 300,
@@ -316,7 +316,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug adeli2019_halide_substitution_boosting_argyrodite --pdf '/home/yonghoon71/litdb_gap_inbox/DFT 먹인 논문/33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug adeli2019_halide_substitution_boosting_argyrodite --pdf ~/'litdb_gap_inbox/DFT 먹인 논문/33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf'"
     }
    ],
    "elapsed_s": 3.5
@@ -431,7 +431,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug aqib2026_multifidelity_active_learning_alloy_design --pdf /home/yonghoon71/litdb_gap_inbox/02976f90-99._Sup_A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug aqib2026_multifidelity_active_learning_alloy_design --pdf ~/litdb_gap_inbox/02976f90-99._Sup_A_multifidelity_active_learning_framework_for_accelerated_alloy_design.pdf"
     }
    ],
    "elapsed_s": 12.5
@@ -471,7 +471,7 @@
      "n_lines": {},
      "chars": 0,
      "pages": 12,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug ascend_horizon --pdf '/home/yonghoon71/litdb_gap_inbox/V07 ASCEND1.pdf' '/home/yonghoon71/litdb_gap_inbox/V07 ASCEND2.pdf' '/home/yonghoon71/litdb_gap_inbox/V07 ASCEND3.pdf' '/home/yonghoon71/litdb_gap_inbox/V07 ASCEND4.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug ascend_horizon --pdf ~/'litdb_gap_inbox/V07 ASCEND1.pdf' ~/'litdb_gap_inbox/V07 ASCEND2.pdf' ~/'litdb_gap_inbox/V07 ASCEND3.pdf' ~/'litdb_gap_inbox/V07 ASCEND4.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -583,7 +583,7 @@
       "head_rejected": 2,
       "ref": 3
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug chen2011_percolation_micromodel_composite_electrode --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/52. Percolation micro-model to predict the effective properties of the composites.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug chen2011_percolation_micromodel_composite_electrode --pdf ~/'litdb_gap_inbox/DEM 논문/52. Percolation micro-model to predict the effective properties of the composites.pdf'"
     }
    ],
    "elapsed_s": 0.8
@@ -804,7 +804,7 @@
       "line_label": 1,
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug clausnitzer2024_degradation_mechanisms_cathode_llzo --pdf /home/yonghoon71/litdb_gap_inbox/654e8db5-18._Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug clausnitzer2024_degradation_mechanisms_cathode_llzo --pdf ~/litdb_gap_inbox/654e8db5-18._Impact_of_degradation_mechanisms_at_the_cathodeelectrolyte_interface_of_garnet-based_all-solid-state_batteries.pdf"
     }
    ],
    "elapsed_s": 4.3
@@ -944,7 +944,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS4 --slug deklerk2018_diffusion_analysis_md_beta_li3ps4 --pdf /home/yonghoon71/litdb_gap_inbox/1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS4 --slug deklerk2018_diffusion_analysis_md_beta_li3ps4 --pdf ~/litdb_gap_inbox/1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
     },
     {
      "key": "fS5",
@@ -1045,7 +1045,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug deklerk2018_diffusion_analysis_md_beta_li3ps4 --pdf /home/yonghoon71/litdb_gap_inbox/1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug deklerk2018_diffusion_analysis_md_beta_li3ps4 --pdf ~/litdb_gap_inbox/1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
     }
    ],
    "elapsed_s": 0.9
@@ -1114,7 +1114,7 @@
       "mid_caption": 1,
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f3 --slug jadidi2023_dem_batch_solid_mixers_review --pdf /home/yonghoon71/litdb_gap_inbox/5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f3 --slug jadidi2023_dem_batch_solid_mixers_review --pdf ~/litdb_gap_inbox/5629f9d5-07._A_comprehensive_review_of_the_application_of_DEM_in_the_investigation_of_batch_solid_mixers.pdf"
     }
    ],
    "elapsed_s": 0.9
@@ -1200,7 +1200,7 @@
       "mid_caption": 1,
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f7 --slug kahle2020_ht_aimd_screening --pdf '/home/yonghoon71/litdb_gap_inbox/DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f7 --slug kahle2020_ht_aimd_screening --pdf ~/'litdb_gap_inbox/DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf'"
     },
     {
      "key": "f13",
@@ -1247,7 +1247,7 @@
       "mid_caption": 1,
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f13 --slug kahle2020_ht_aimd_screening --pdf '/home/yonghoon71/litdb_gap_inbox/DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f13 --slug kahle2020_ht_aimd_screening --pdf ~/'litdb_gap_inbox/DFT 먹인 논문/41. High-throughput computational screening for solid-state Li-ion conductors.pdf'"
     }
    ],
    "elapsed_s": 33.3
@@ -1324,7 +1324,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS1 --slug kang2025_bollard_anchored_binder_dry_electrode --pdf /home/yonghoon71/litdb_gap_inbox/f5fb19c3-Advanced_Materials__2025__Kang__Bollard_Anchored_Binder_System_for_High_Loading_Cathodes_Fabricated_via_Dry_Electrode.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS1 --slug kang2025_bollard_anchored_binder_dry_electrode --pdf ~/litdb_gap_inbox/f5fb19c3-Advanced_Materials__2025__Kang__Bollard_Anchored_Binder_System_for_High_Loading_Cathodes_Fabricated_via_Dry_Electrode.pdf"
     }
    ],
    "elapsed_s": 1.0
@@ -1457,7 +1457,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug kim2026_charge_engineered_cnf_binder --pdf '/home/yonghoon71/litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug kim2026_charge_engineered_cnf_binder --pdf ~/'litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
     },
     {
      "key": "fS12",
@@ -1548,7 +1548,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS12 --slug kim2026_charge_engineered_cnf_binder --pdf '/home/yonghoon71/litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS12 --slug kim2026_charge_engineered_cnf_binder --pdf ~/'litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
     },
     {
      "key": "fS13",
@@ -1639,7 +1639,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS13 --slug kim2026_charge_engineered_cnf_binder --pdf '/home/yonghoon71/litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS13 --slug kim2026_charge_engineered_cnf_binder --pdf ~/'litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
     },
     {
      "key": "fS21",
@@ -1740,7 +1740,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS21 --slug kim2026_charge_engineered_cnf_binder --pdf '/home/yonghoon71/litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS21 --slug kim2026_charge_engineered_cnf_binder --pdf ~/'litdb_gap_inbox/이용민 교수님/04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf'"
     }
    ],
    "elapsed_s": 4.5
@@ -1872,7 +1872,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f17 --slug klar2016_dp_sand_animation --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/13. Drucker-Prager Elastoplasticity for Sand Animation.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f17 --slug klar2016_dp_sand_animation --pdf ~/'litdb_gap_inbox/DEM 논문/13. Drucker-Prager Elastoplasticity for Sand Animation.pdf'"
     }
    ],
    "elapsed_s": 8.7
@@ -1986,7 +1986,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f3 --slug kurniawan2025_comparative_ensemble_uq_nnip --pdf /home/yonghoon71/litdb_gap_inbox/3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f3 --slug kurniawan2025_comparative_ensemble_uq_nnip --pdf ~/litdb_gap_inbox/3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
     },
     {
      "key": "f5",
@@ -2087,7 +2087,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug kurniawan2025_comparative_ensemble_uq_nnip --pdf /home/yonghoon71/litdb_gap_inbox/3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug kurniawan2025_comparative_ensemble_uq_nnip --pdf ~/litdb_gap_inbox/3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
     }
    ],
    "elapsed_s": 4.4
@@ -2134,7 +2134,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS3 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS3 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     },
     {
      "key": "fS6",
@@ -2149,7 +2149,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     },
     {
      "key": "fS7",
@@ -2164,7 +2164,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     },
     {
      "key": "fS8",
@@ -2179,7 +2179,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     },
     {
      "key": "fS9",
@@ -2194,7 +2194,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     },
     {
      "key": "fS10",
@@ -2209,7 +2209,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf '/home/yonghoon71/litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug lai2020_li2s_interfacial_layer_amorphous_sulfide_cse --pdf ~/'litdb_gap_inbox/85. Sup) Lai2020_Li2S_Interfacial_Layer_Amorphous_Sulfide_CSE.pdf'"
     }
    ],
    "elapsed_s": 0.2
@@ -2248,7 +2248,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug li2026_mci_vs_sei_na3ps4_na_mlip_md --pdf '/home/yonghoon71/litdb_gap_inbox/132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug li2026_mci_vs_sei_na3ps4_na_mlip_md --pdf ~/'litdb_gap_inbox/132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -2338,7 +2338,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS7",
@@ -2353,7 +2353,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS10",
@@ -2368,7 +2368,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS11",
@@ -2383,7 +2383,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS11 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS11 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS13",
@@ -2398,7 +2398,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS13 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS13 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS14",
@@ -2413,7 +2413,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS14 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS14 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS17",
@@ -2428,7 +2428,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS17 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS17 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS18",
@@ -2443,7 +2443,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS18 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS18 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS23",
@@ -2458,7 +2458,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS23 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS23 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS28",
@@ -2473,7 +2473,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS28 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS28 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS30",
@@ -2488,7 +2488,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS30 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS30 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS31",
@@ -2503,7 +2503,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS31 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS31 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     },
     {
      "key": "fS35",
@@ -2518,7 +2518,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS35 --slug liu2024_pband_center_sbo_dual_interface --pdf '/home/yonghoon71/litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS35 --slug liu2024_pband_center_sbo_dual_interface --pdf ~/'litdb_gap_inbox/84. Liu2024_pBand_Center_Sulfur_Argyrodite_Dual_Interface.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -2557,7 +2557,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug liu2026_carbon_interlayer_preconditioning_plated_li_anode_free --pdf '/home/yonghoon71/litdb_gap_inbox/c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug liu2026_carbon_interlayer_preconditioning_plated_li_anode_free --pdf ~/'litdb_gap_inbox/c1. Sup) Effect_of_Carbon_Interlayer_Preconditioning_on_In-Situ_Plated_Lithium_Metal_Stability_in_Anode-Free_Solid-State_Batteries.pdf'"
     }
    ],
    "elapsed_s": 6.3
@@ -2677,7 +2677,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug liyaru_gaf3_codoping_argyrodite --pdf '/home/yonghoon71/litdb_gap_inbox/DFT 먹인 논문/45. Sup) ﻿Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug liyaru_gaf3_codoping_argyrodite --pdf ~/'litdb_gap_inbox/DFT 먹인 논문/45. Sup) ﻿Dual-Functional GaF Co-Doped Argyrodite Sulfide Electrolytes for All-Solid-State Lithium Batteries.pdf'"
     }
    ],
    "elapsed_s": 3.5
@@ -2729,7 +2729,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug luo2022_cryotem_li_dendrite_sulfide_interphase --pdf '/home/yonghoon71/litdb_gap_inbox/72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug luo2022_cryotem_li_dendrite_sulfide_interphase --pdf ~/'litdb_gap_inbox/72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf'"
     },
     {
      "key": "fS4",
@@ -2744,7 +2744,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS4 --slug luo2022_cryotem_li_dendrite_sulfide_interphase --pdf '/home/yonghoon71/litdb_gap_inbox/72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS4 --slug luo2022_cryotem_li_dendrite_sulfide_interphase --pdf ~/'litdb_gap_inbox/72. Sup) Luo2022_CryoTEM_Li_Dendrite_Sulfide_Interphase.pdf'"
     }
    ],
    "elapsed_s": 0.2
@@ -2889,7 +2889,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f6 --slug mesarovicfleck2000_dissimilar_elastoplastic_indentation --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f6 --slug mesarovicfleck2000_dissimilar_elastoplastic_indentation --pdf ~/'litdb_gap_inbox/DEM 논문/04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf'"
     }
    ],
    "elapsed_s": 1.3
@@ -3072,7 +3072,7 @@
      "n_lines": {
       "ref": 14
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f6 --slug mun2025_dry_electrode_technology_assb_review --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/30. Advanced Materials - 2025 - Mun - Paving the Way for Next‐Generation All‐Solid‐State Batteries Dry Electrode Technology.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f6 --slug mun2025_dry_electrode_technology_assb_review --pdf ~/'litdb_gap_inbox/DEM 논문/30. Advanced Materials - 2025 - Mun - Paving the Way for Next‐Generation All‐Solid‐State Batteries Dry Electrode Technology.pdf'"
     }
    ],
    "elapsed_s": 2.2
@@ -3110,7 +3110,7 @@
      "n_lines": {},
      "chars": 11150,
      "pages": 4,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_sabers_patents --pdf '/home/yonghoon71/litdb_gap_inbox/V05 NASA SABERS 특허1.pdf' '/home/yonghoon71/litdb_gap_inbox/V05 NASA SABERS 특허2.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_sabers_patents --pdf ~/'litdb_gap_inbox/V05 NASA SABERS 특허1.pdf' ~/'litdb_gap_inbox/V05 NASA SABERS 특허2.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -3148,7 +3148,7 @@
      "n_lines": {},
      "chars": 0,
      "pages": 4,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_spears_2026 --pdf '/home/yonghoon71/litdb_gap_inbox/V04 NASA Langley SPEARS.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_spears_2026 --pdf ~/'litdb_gap_inbox/V04 NASA Langley SPEARS.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -3319,7 +3319,7 @@
       "head_rejected": 1,
       "ref": 4
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug nguyen2020_electrode_tortuosity_factor --pdf '/home/yonghoon71/litdb_gap_inbox/6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug nguyen2020_electrode_tortuosity_factor --pdf ~/'litdb_gap_inbox/6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf'"
     }
    ],
    "elapsed_s": 1.1
@@ -3368,7 +3368,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug nisar2024_dem_effective_electrical_conductivity_sps --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug nisar2024_dem_effective_electrical_conductivity_sps --pdf ~/'litdb_gap_inbox/DEM 논문/39. Discrete element model for effective electrical conductivity of spark plasma sintered porous materials.pdf'"
     }
    ],
    "elapsed_s": 0.7
@@ -3406,7 +3406,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug park2026_ml_framework_stable_interfaces_assb --pdf '/home/yonghoon71/litdb_gap_inbox/125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug park2026_ml_framework_stable_interfaces_assb --pdf ~/'litdb_gap_inbox/125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf'"
     },
     {
      "key": "f4",
@@ -3421,7 +3421,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug park2026_ml_framework_stable_interfaces_assb --pdf '/home/yonghoon71/litdb_gap_inbox/125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug park2026_ml_framework_stable_interfaces_assb --pdf ~/'litdb_gap_inbox/125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -3560,7 +3560,7 @@
      "n_lines": {
       "ref": 3
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug patil1987_self_doped_conducting_polymers --pdf /home/yonghoon71/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug patil1987_self_doped_conducting_polymers --pdf ~/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
     },
     {
      "key": "f2",
@@ -3675,7 +3675,7 @@
       "head_rejected": 1,
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug patil1987_self_doped_conducting_polymers --pdf /home/yonghoon71/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug patil1987_self_doped_conducting_polymers --pdf ~/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
     },
     {
      "key": "f4",
@@ -3776,7 +3776,7 @@
       "head_rejected": 1,
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug patil1987_self_doped_conducting_polymers --pdf /home/yonghoon71/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug patil1987_self_doped_conducting_polymers --pdf ~/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
     },
     {
      "key": "f5",
@@ -3803,7 +3803,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug patil1987_self_doped_conducting_polymers --pdf /home/yonghoon71/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug patil1987_self_doped_conducting_polymers --pdf ~/litdb_gap_inbox/8fd57b40-71._Selfdoped_conducting_polymers.pdf"
     }
    ],
    "elapsed_s": 0.5
@@ -3990,7 +3990,7 @@
       "mid_caption": 1,
       "ref": 7
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb_gap_inbox/5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug peng2023_ebeam_charging_li_growth --pdf ~/'litdb_gap_inbox/5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
     },
     {
      "key": "fS9",
@@ -4079,7 +4079,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb_gap_inbox/5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug peng2023_ebeam_charging_li_growth --pdf ~/'litdb_gap_inbox/5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
     }
    ],
    "elapsed_s": 1.8
@@ -4224,7 +4224,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS3 --slug petmad2026_lightweight_universal_interatomic_potential_mad --pdf /home/yonghoon71/litdb_gap_inbox/c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS3 --slug petmad2026_lightweight_universal_interatomic_potential_mad --pdf ~/litdb_gap_inbox/c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
     }
    ],
    "elapsed_s": 44.8
@@ -4265,7 +4265,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf '/home/yonghoon71/litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf ~/'litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
     },
     {
      "key": "f4",
@@ -4280,7 +4280,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf '/home/yonghoon71/litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f4 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf ~/'litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
     },
     {
      "key": "f5",
@@ -4295,7 +4295,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf '/home/yonghoon71/litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug roman2026_operando_void_formation_recovery_li_se_interface --pdf ~/'litdb_gap_inbox/c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf'"
     }
    ],
    "elapsed_s": 6.1
@@ -4418,7 +4418,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug schreiner2020_dem_calendering_lib --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug schreiner2020_dem_calendering_lib --pdf ~/'litdb_gap_inbox/DEM 논문/50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf'"
     }
    ],
    "elapsed_s": 0.9
@@ -4458,7 +4458,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug schwietert2020_redox_activity_vs_electrochemical_stability --pdf '/home/yonghoon71/litdb_gap_inbox/6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS5 --slug schwietert2020_redox_activity_vs_electrochemical_stability --pdf ~/'litdb_gap_inbox/6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf'"
     },
     {
      "key": "fS8",
@@ -4473,7 +4473,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug schwietert2020_redox_activity_vs_electrochemical_stability --pdf '/home/yonghoon71/litdb_gap_inbox/6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug schwietert2020_redox_activity_vs_electrochemical_stability --pdf ~/'litdb_gap_inbox/6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -4599,7 +4599,7 @@
      "n_lines": {
       "ref": 1
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug shenouda2020_dem_metal_powder_am_liggghts_tutorial --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug shenouda2020_dem_metal_powder_am_liggghts_tutorial --pdf ~/'litdb_gap_inbox/DEM 논문/20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf'"
     }
    ],
    "elapsed_s": 1.3
@@ -4649,7 +4649,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug so2022_dem_contact_model_assb_compaction_sintering --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf' '/home/yonghoon71/litdb_gap_inbox/DEM 논문/41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f2 --slug so2022_dem_contact_model_assb_compaction_sintering --pdf ~/'litdb_gap_inbox/DEM 논문/18. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf' ~/'litdb_gap_inbox/DEM 논문/41. Contact model for DEM simulation of compaction and sintering of all-solid-state battery electrodes.pdf'"
     }
    ],
    "elapsed_s": 1.5
@@ -4722,7 +4722,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug storakers1997_similarity_inelastic_contact --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug storakers1997_similarity_inelastic_contact --pdf ~/'litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
     },
     {
      "key": "f5",
@@ -4822,7 +4822,7 @@
      "n_lines": {
       "ref": 2
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug storakers1997_similarity_inelastic_contact --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug storakers1997_similarity_inelastic_contact --pdf ~/'litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
     },
     {
      "key": "f7",
@@ -4946,7 +4946,7 @@
      "n_lines": {
       "ref": 3
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f7 --slug storakers1997_similarity_inelastic_contact --pdf '/home/yonghoon71/litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f7 --slug storakers1997_similarity_inelastic_contact --pdf ~/'litdb_gap_inbox/DEM 논문/06. Similarity analysis of inelastic contact.pdf'"
     }
    ],
    "elapsed_s": 0.7
@@ -4981,7 +4981,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key t1 --slug thiel1981_comment_ordered_random_mixture_nomenclature --pdf /home/yonghoon71/litdb_gap_inbox/33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key t1 --slug thiel1981_comment_ordered_random_mixture_nomenclature --pdf ~/litdb_gap_inbox/33f93f2f-114-1._Suggestion_on_the_nomenclature_of_powder_mixtures.pdf"
     }
    ],
    "elapsed_s": 0.1
@@ -5020,7 +5020,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug wang2022_resistive_decomposing_interfaces_se_alkali_metal --pdf '/home/yonghoon71/litdb_gap_inbox/3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS10 --slug wang2022_resistive_decomposing_interfaces_se_alkali_metal --pdf ~/'litdb_gap_inbox/3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -5199,7 +5199,7 @@
       "head_rejected": 1,
       "ref": 6
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug whitten2023_ups_practical_best_practices --pdf '/home/yonghoon71/litdb_gap_inbox/DFT 먹인 논문/10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f5 --slug whitten2023_ups_practical_best_practices --pdf ~/'litdb_gap_inbox/DFT 먹인 논문/10. Ultraviolet photoelectron spectroscopy Practical aspects and best practices.pdf'"
     }
    ],
    "elapsed_s": 0.9
@@ -5242,7 +5242,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS15 --slug wu2026_ta_argyrodite_selfpassivating --pdf '/home/yonghoon71/litdb_gap_inbox/58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS15 --slug wu2026_ta_argyrodite_selfpassivating --pdf ~/'litdb_gap_inbox/58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf'"
     },
     {
      "key": "fS21",
@@ -5257,7 +5257,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS21 --slug wu2026_ta_argyrodite_selfpassivating --pdf '/home/yonghoon71/litdb_gap_inbox/58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS21 --slug wu2026_ta_argyrodite_selfpassivating --pdf ~/'litdb_gap_inbox/58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf'"
     }
    ],
    "elapsed_s": 0.1
@@ -5296,7 +5296,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS19 --slug yu2026_pvdf_mos2_anion_solvent_confinement --pdf '/home/yonghoon71/litdb_gap_inbox/114. Sup) AdvEnergyMater_aenm71556_SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS19 --slug yu2026_pvdf_mos2_anion_solvent_confinement --pdf ~/'litdb_gap_inbox/114. Sup) AdvEnergyMater_aenm71556_SI.pdf'"
     }
    ],
    "elapsed_s": 0.2
@@ -5344,7 +5344,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf '/home/yonghoon71/litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS7 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf ~/'litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
     },
     {
      "key": "fS23",
@@ -5359,7 +5359,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS23 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf '/home/yonghoon71/litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS23 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf ~/'litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
     },
     {
      "key": "fS28",
@@ -5374,7 +5374,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS28 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf '/home/yonghoon71/litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS28 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf ~/'litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
     },
     {
      "key": "fS30",
@@ -5389,7 +5389,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS30 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf '/home/yonghoon71/litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS30 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf ~/'litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
     },
     {
      "key": "fS35",
@@ -5404,7 +5404,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS35 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf '/home/yonghoon71/litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS35 --slug yuan2026_layered_composite_electrolyte_stress_homogenization_li_metal --pdf ~/'litdb_gap_inbox/Yuan 2026 - Sup) Stress homogenization layered composite electrolyte ASSLMB (Nat Commun s41467-026-78129-0) SI.pdf'"
     }
    ],
    "elapsed_s": 7.8
@@ -5464,7 +5464,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug zaby2026_reliable_conductivity_estimates_md --pdf /home/yonghoon71/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS2 --slug zaby2026_reliable_conductivity_estimates_md --pdf ~/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
     },
     {
      "key": "fS6",
@@ -5557,7 +5557,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug zaby2026_reliable_conductivity_estimates_md --pdf /home/yonghoon71/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS6 --slug zaby2026_reliable_conductivity_estimates_md --pdf ~/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
     },
     {
      "key": "fS17",
@@ -5584,7 +5584,7 @@
      },
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS17 --slug zaby2026_reliable_conductivity_estimates_md --pdf /home/yonghoon71/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS17 --slug zaby2026_reliable_conductivity_estimates_md --pdf ~/litdb_gap_inbox/ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
     }
    ],
    "elapsed_s": 13.6
@@ -5623,7 +5623,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill --pdf '/home/yonghoon71/litdb_gap_inbox/61. Sup) Zhang2026_Minimum_AbInitio_Data_MLIP.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS8 --slug zhang2026_minimum_abinitio_data_mlip_mace_finetune_nep_distill --pdf ~/'litdb_gap_inbox/61. Sup) Zhang2026_Minimum_AbInitio_Data_MLIP.pdf'"
     }
    ],
    "elapsed_s": 0.1

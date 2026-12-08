@@ -3245,8 +3245,19 @@ def _gap_targets(only="", slug=None):
 
 
 def _sh(x):
-    """셸 한 낱말로 (빈칸 · 따옴표가 든 PDF 이름 · 'litdb/inbox/31. Sup) ….pdf')."""
-    x = str(x)
+    """셸 한 낱말로 (빈칸 · 따옴표가 든 PDF 이름 · 'litdb/inbox/31. Sup) ….pdf').
+
+    홈 아래 경로는 '~/' + 나머지로 쓴다 — why_cmd 가 보고 파일에 들어가 저장소에 올라간다 (2026-12-08: 올라간 보고 25 개에
+      lab 홈 경로 1,712 곳 · 계정 이름 포함). '~/' 를 따옴표 **밖**에 두어 bash 가 그대로 펼친다 (복사해 붙여도 돈다).
+    ⛔ 못 하는 것: /mnt/<드라이브>/Users/<이름> 은 `_tilde` 처럼 '<드라이브>:~' 로 가린다 — 그 줄은 그대로는 안 돈다 (이름을 싣지 않는 쪽을 골랐다)."""
+    x, h = str(x), str(Path.home())
+    if h not in ("", "/") and (x == h or x.startswith(h + "/")):
+        rest = x[len(h) + 1:]
+        return "~" if not rest else "~/" + _sh_word(rest)
+    return _sh_word(_tilde(x) if x.startswith("/mnt/") else x)
+
+
+def _sh_word(x):
     return x if re.fullmatch(r"[A-Za-z0-9_./=:+-]+", x) else "'" + x.replace("'", "'\\''") + "'"
 
 
@@ -4077,7 +4088,7 @@ def why_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, pages_
     acts = [a for p in papers for a in p.get("relinked") or ()]
     report = {
         "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": "tools/litdb/extract_figures.py --why_gaps",
-        "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
+        "inbox": _tilde(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
         "elapsed_s": round(time.time() - t_all, 1),
         "causes": GAP_CAUSES, "caption_branches": CAPTION_BRANCHES, "mid_guards": MID_GUARDS, "bound_kinds": BOUND_KINDS,
         "summary": {"papers": len(papers), "keys": len(keys), "by_cause": dict(by.most_common()),
@@ -4598,7 +4609,7 @@ def fill_gaps(box, only="", slug=None, out_path=None, dpi=300, maxpx=3000, apply
     written = [p["slug"] for p in papers if p.get("written")]
     report = {
         "generated": time.strftime("%Y-%m-%d %H:%M"), "tool": f"tools/litdb/extract_figures.py {GAP_FILL_TAG}",
-        "apply": bool(apply_it), "inbox": str(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
+        "apply": bool(apply_it), "inbox": _tilde(box), "only": only or None, "slug": slug or None, "dpi": dpi, "maxpx": maxpx,
         "elapsed_s": round(time.time() - t_all, 1), "skips": FILL_SKIPS,
         "summary": {"papers": len(papers), "keys": sum(len(p.get("keys") or []) or 1 for p in papers), "added": n_add,
                     "papers_with_added": sum(1 for p in papers if p["added"]), "papers_written": len(written),
@@ -6393,6 +6404,30 @@ def selftest():
             chk("★읽기만 (find 를 켜도 · apply 없이): 링크 폴더 · 남의 파일 그대로 · 링크 바꿈 0",
                 _khash(box) == h_box and _khash(store) == h_store and not gk1.get("relinked")
                 and r1.get("summary", {}).get("relinked_done") == 0)
+            # ── 보고 파일에 홈 경로 없음 (2026-12-08: 올라간 crop_gaps 보고 25 개에 lab 홈 경로 1,712 곳 — "inbox" · why_cmd · 계정 이름 포함)
+            h_keep = os.environ.get("HOME")
+            os.environ["HOME"] = str(T)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_h = why_gaps(box, out_path=rep / "rh.json", dpi=72, maxpx=0)
+                sh1, sh2 = _sh(str(T / "x y" / "33. A'b.pdf")), _sh(str(T / ".venvs" / "py3"))
+                sh3, sh4 = _sh("/mnt/c/Users/Someone/Desktop/a b.pdf"), _sh("/opt/x y.pdf")
+                ex1 = subprocess.run(["bash", "-c", f"printf %s {sh1}"], capture_output=True, text=True,
+                                     env=dict(os.environ, HOME=str(T))).stdout
+            finally:
+                if h_keep is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = h_keep
+            rh_txt = (rep / "rh.json").read_text(encoding="utf-8") if (rep / "rh.json").exists() else ""
+            rh = json.loads(rh_txt) if rh_txt else {"papers": []}
+            cmds_h = [k_["why_cmd"] for p_ in rh["papers"] for k_ in p_.get("keys") or () if k_.get("why_cmd")]   # PDF 없는 편은 why_cmd 없음
+            chk("⛔음성 보고 파일에 홈 경로 없음 (HOME = 임시 폴더): inbox '~/box' · why_cmd 의 --pdf 는 '~/' 로 시작 · 보고 글에 홈 0 곳",
+                rc_h == 0 and rh.get("inbox") == "~/box" and str(T) not in rh_txt and len(cmds_h) >= 4
+                and all("--pdf ~/box/" in c_ for c_ in cmds_h))
+            chk("_sh: 홈 아래 = '~/' + 따옴표 낀 나머지 (bash 가 펼쳐 원래 경로 · 작은따옴표도) · /mnt/<드라이브>/Users/<이름> → 'C:~' · 홈 밖 그대로",
+                sh1 == "~/'x y/33. A'\\''b.pdf'" and ex1 == str(T / "x y" / "33. A'b.pdf") and sh2 == "~/.venvs/py3"
+                and sh3 == "'C:~/Desktop/a b.pdf'" and sh4 == "'/opt/x y.pdf'")
             # ── 후보 시간 제한 (2026-12-08 lab 실측: 후보 한 장의 dpi 300 dry 추출이 2 시간 반 넘게 안 끝나 43 편 실행이 7 번째 편에 묶였다)
             in_child_ = _timed(os.getpid, 20) != os.getpid()
             chk("_timed: 제한 0 이면 이 프로세스 · 있으면 fork 자식 (pid 로 가른다) · 값은 그대로 돌아온다",
@@ -6674,10 +6709,20 @@ def selftest():
         keep_gt = _git_tracked
         OUT_ROOT, PAPERS, PDF_MAP = froot, pap, T / "pdf_map.tsv"
         try:
-            h0 = _fhash()
-            with contextlib.redirect_stdout(io.StringIO()):
-                rc_d = fill_gaps(box, out_path=rep / "dry.json", dpi=72, maxpx=0)
+            h0, h_keep2 = _fhash(), os.environ.get("HOME")
+            os.environ["HOME"] = str(T)                # 보고에 홈 경로가 안 들어가는지 같이 본다 (아래 ⛔음성)
+            try:
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc_d = fill_gaps(box, out_path=rep / "dry.json", dpi=72, maxpx=0)
+            finally:
+                if h_keep2 is None:
+                    os.environ.pop("HOME", None)
+                else:
+                    os.environ["HOME"] = h_keep2
             rd = json.loads((rep / "dry.json").read_text(encoding="utf-8"))
+            chk("⛔음성 --fill_gaps 보고에 홈 경로 없음 (HOME = 임시 폴더): inbox '~/<폴더>' · 보고 글에 홈 0 곳",
+                box.parent == T and rd.get("inbox") == "~/" + box.name
+                and str(T) not in (rep / "dry.json").read_text(encoding="utf-8"))
             P = {p_["slug"]: p_ for p_ in rd["papers"]}
             S = {(s_, x["key"]): x["skip"] for s_, p_ in P.items() for x in p_["skipped"]}
             ga = P.get("gfa_fill", {}).get("added") or [{}]

@@ -2,7 +2,7 @@
  "generated": "2026-12-02 21:24",
  "tool": "tools/litdb/extract_figures.py --fill_gaps",
  "apply": true,
- "inbox": "/home/yonghoon71/litdb_gap_inbox",
+ "inbox": "~/litdb_gap_inbox",
  "only": "kahle2020_ht_aimd",
  "slug": null,
  "dpi": 300,

@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-02 13:18",
  "tool": "tools/litdb/extract_figures.py --why_gaps",
- "inbox": "/home/yonghoon71/litdb-api/litdb/inbox",
+ "inbox": "~/litdb-api/litdb/inbox",
  "only": null,
  "slug": null,
  "dpi": 300,
@@ -268,7 +268,7 @@
      "n_lines": {},
      "chars": 0,
      "pages": 12,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug ascend_horizon --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND1.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND2.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND3.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V07 ASCEND4.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug ascend_horizon --pdf ~/'litdb-api/litdb/inbox/V07 ASCEND1.pdf' ~/'litdb-api/litdb/inbox/V07 ASCEND2.pdf' ~/'litdb-api/litdb/inbox/V07 ASCEND3.pdf' ~/'litdb-api/litdb/inbox/V07 ASCEND4.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -1836,7 +1836,7 @@
      "n_lines": {},
      "chars": 11150,
      "pages": 4,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_sabers_patents --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V05 NASA SABERS 특허1.pdf' '/home/yonghoon71/litdb-api/litdb/inbox/V05 NASA SABERS 특허2.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_sabers_patents --pdf ~/'litdb-api/litdb/inbox/V05 NASA SABERS 특허1.pdf' ~/'litdb-api/litdb/inbox/V05 NASA SABERS 특허2.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -1874,7 +1874,7 @@
      "n_lines": {},
      "chars": 0,
      "pages": 4,
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_spears_2026 --pdf '/home/yonghoon71/litdb-api/litdb/inbox/V04 NASA Langley SPEARS.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --slug nasa_spears_2026 --pdf ~/'litdb-api/litdb/inbox/V04 NASA Langley SPEARS.pdf'"
     }
    ],
    "keys_from": "PDF",
@@ -2292,7 +2292,7 @@
       "mid_caption": 1,
       "ref": 7
      },
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb-api/litdb/inbox/5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key f1 --slug peng2023_ebeam_charging_li_growth --pdf ~/'litdb-api/litdb/inbox/5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
     },
     {
      "key": "fS9",
@@ -2381,7 +2381,7 @@
      "now": null,
      "candidates": [],
      "n_lines": {},
-     "why_cmd": "/home/yonghoon71/.venvs/litdb/bin/python3 /home/yonghoon71/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug peng2023_ebeam_charging_li_growth --pdf '/home/yonghoon71/litdb-api/litdb/inbox/5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
+     "why_cmd": "~/.venvs/litdb/bin/python3 ~/wt_litdb_gaps/tools/litdb/extract_figures.py --why --why_key fS9 --slug peng2023_ebeam_charging_li_growth --pdf ~/'litdb-api/litdb/inbox/5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf'"
     }
    ],
    "elapsed_s": 1.7

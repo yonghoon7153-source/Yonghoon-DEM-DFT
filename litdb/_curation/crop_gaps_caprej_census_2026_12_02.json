@@ -2,8 +2,8 @@
  "old": "tools/litdb/_ef_old_8b87.py",
  "new": "tools/litdb/extract_figures.py",
  "dirs": [
-  "/home/yonghoon71/litdb_gap_inbox",
-  "/home/yonghoon71/litdb-api/litdb/inbox"
+  "~/litdb_gap_inbox",
+  "~/litdb-api/litdb/inbox"
  ],
  "counts": {
   "pdf": 148,
