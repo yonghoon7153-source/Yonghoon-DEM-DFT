@@ -1,37 +1,37 @@
 {
   "date": "2026-12-08",
   "generated_at": "2026-12-08 09:01 KST",
-  "market_line": "코스피 5,158.10 (-1.26%) · 코스닥 691.13 (-2.28%) · 원/달러 1,313.9원 · 기술 조건 5/5 충족 202종목",
+  "market_line": "코스피 5,328.41 (+2.00%) · 코스닥 729.53 (+3.15%) · 원/달러 1,320.5원 · 기술 조건 5/5 충족 454종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-08",
-    "updated_at": "2026-12-08 09:07 KST",
+    "updated_at": "2026-12-08 15:47 KST",
     "indices": [
       {
         "id": "KOSPI",
         "name": "코스피",
-        "close": 5158.1,
-        "change_pct": -1.26,
+        "close": 5328.41,
+        "change_pct": 2.0,
         "trade_date": "2026-12-08",
-        "observed_at": "12-08 09:06 KST",
-        "session": "장중"
+        "observed_at": "12-08 15:46 KST",
+        "session": "마감"
       },
       {
         "id": "KOSDAQ",
         "name": "코스닥",
-        "close": 691.13,
-        "change_pct": -2.28,
+        "close": 729.53,
+        "change_pct": 3.15,
         "trade_date": "2026-12-08",
-        "observed_at": "12-08 09:06 KST",
-        "session": "장중"
+        "observed_at": "12-08 15:47 KST",
+        "session": "마감"
       },
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1313.9,
-        "change_pct": 0.07,
+        "close": 1320.5,
+        "change_pct": 0.57,
         "trade_date": "2026-12-08",
-        "observed_at": "12-08 09:05 KST",
+        "observed_at": "12-08 15:45 KST",
         "session": "실시간/지연"
       },
       {
@@ -65,30 +65,30 @@
     "breadth_and_investor_flow_eok": {
       "KOSPI": {
         "bizdate": "20261208",
-        "observed_at": "12-08 09:06 KST",
-        "session": "장중",
+        "observed_at": "12-08 15:46 KST",
+        "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": -72,
-        "foreign_eok": -757,
-        "institution_eok": 786,
-        "upper": 0,
-        "rise": 254,
-        "steady": 49,
-        "fall": 568,
+        "personal_eok": -2165,
+        "foreign_eok": -10050,
+        "institution_eok": 3072,
+        "upper": 1,
+        "rise": 724,
+        "steady": 28,
+        "fall": 158,
         "lower": 0
       },
       "KOSDAQ": {
         "bizdate": "20261208",
-        "observed_at": "12-08 09:06 KST",
-        "session": "장중",
+        "observed_at": "12-08 15:47 KST",
+        "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": 266,
-        "foreign_eok": -222,
-        "institution_eok": -41,
-        "upper": 2,
-        "rise": 390,
-        "steady": 87,
-        "fall": 1204,
+        "personal_eok": -135,
+        "foreign_eok": -776,
+        "institution_eok": 837,
+        "upper": 8,
+        "rise": 1336,
+        "steady": 60,
+        "fall": 354,
         "lower": 1
       }
     }
@@ -758,12 +758,12 @@
   "comic": {
     "date": "2026-12-08",
     "generated_at": "2026-12-08 09:01",
-    "title": "오늘 아침 내 케이크가 사라진 이유",
-    "subtitle": "12월 8일 모닝 브리핑 · 6컷 시황 만화",
+    "title": "[반도체·AI] “5조 가까이 사더니 벌써 변심?” 외국인, 삼전닉스 이틀 새…",
+    "subtitle": "오늘의 단일 주제 · 반도체·AI · 코스피 5,223.94 (+0.00%) · 코스닥 707.27 (+0.00%) · 원/달러 1,312.5원 · 기술 조건 5/5 충족 203종목",
     "topic": "반도체·AI",
     "panel_count": 6,
-    "sheet_image": "/comics/2026-12-08/sheet.jpg",
-    "panels": [],
-    "updated_at": "2026-12-08 09:07"
+    "sheet_image": null,
+    "generator": "awaiting_internal_review_and_banana",
+    "panels": []
   }
 }
