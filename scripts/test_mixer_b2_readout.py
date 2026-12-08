@@ -291,6 +291,9 @@ class Fixture:
                                               "start_unix": 1796000000.0})
             files["job_end.json"] = jbytes({"job_id": ORIG_JOB[arm], "returncode": 0, "end_unix": 1796292035.5,
                                             "state": "EXITED_REQUIRES_QUALIFICATION"})
+        if self.mut.get("orig_job_end") == arm:
+            files["job_end.json"] = jbytes({"job_id": ORIG_JOB[arm], "returncode": 143, "end_unix": 1796500000.0,
+                                            "state": "TECH_HOLD"})
         for hook in self.mut.get("files_hooks", []):
             hook(arm, files)
         self.frames[arm] = frames
@@ -355,6 +358,15 @@ class Fixture:
                 hook(fam, release)
             wroot.mkdir(parents=True)
             (wroot / "release.json").write_bytes(jbytes(release))
+            if w == 1:
+                sbuf = io.BytesIO()
+                with gzip.GzipFile(fileobj=sbuf, mode="wb", mtime=0) as gz:
+                    with tarfile.open(fileobj=gz, mode="w") as t:
+                        data = jbytes(release)
+                        ti = tarfile.TarInfo("release.json")
+                        ti.size = len(data)
+                        t.addfile(ti, io.BytesIO(data))
+                (wroot / "source.tar.gz").write_bytes(sbuf.getvalue())
             waves[str(w)] = release
             for arm in arms:
                 ctx = wroot / "arms" / arm
@@ -702,6 +714,14 @@ def run_good(R, tmp, block):
           rec["observer_sha256"] == APPROVED and rec["rules"] == {"b2s3c": "na", "resumed_log": "rlc1",
                                                                   "count_rule": "observer"}
           and rec["tool_sha256"] == sha(fx.tool / "mixer_b2_readout.py") and "numpy" in rec["runtime"])
+    ob = {a: rec["arms"][a]["original_timeout_bundle"] for a in ORDER}
+    check("G16 resumed arms: original TIMEOUT bundle folder reported (absent here), fresh arms none",
+          all(ob[a] == {"present": False} for a in RESUME) and all(ob[a] is None for a in ORDER if a not in RESUME), ob)
+    src = {a: rec["arms"][a]["wave_source_tar"] for a in ORDER}
+    check("G15 source.tar.gz of each wave root reported (present + release member equal / absent)",
+          src["B2S2U"]["present"] is True and src["B2S2U"]["release_member_equal"] is True
+          and src["B2S4C"]["present"] is False and "CHECK_SOURCE wave=1 source_tar=present release_member_equal=yes"
+          in ins.stdout, src)
     return fx, readout
 
 
@@ -820,6 +840,36 @@ def run_frames(R, tmp, block):
           None if readout is None else arms["B2S4C"])
 
 
+def run_frames2(R, tmp, block):
+    def dup(arm, files):
+        if arm == "B2S3C":
+            files["post/mix_0%d.liggghts" % (40 * DE)] = files["post/mix_%d.liggghts" % (40 * DE)]
+    fx = scenario(tmp, "fdup", {"files_hooks": [dup]})
+    R.install(fx, block)
+    R.tool(fx, "start", *GOOD_RULES)
+    readout, arms, _ = load_out(fx)
+    check("F5 a second spelling of one step (leading zero) under post/: refused (frame_set)", readout is not None and
+          arms["B2S3C"]["status"] == "TECH" and arms["B2S3C"]["code"] == "frame_set", None if readout is None else
+          arms["B2S3C"])
+    def rename(arm, files):
+        if arm == "B2S3C":
+            files["post/mix_0%d.liggghts" % (40 * DE)] = files.pop("post/mix_%d.liggghts" % (40 * DE))
+    fx = scenario(tmp, "fren", {"files_hooks": [rename]})
+    R.install(fx, block)
+    R.tool(fx, "start", *GOOD_RULES)
+    readout, arms, _ = load_out(fx)
+    check("F5b one frame renamed to a non-canonical spelling (no duplicate): refused (frame_set)", readout is not None
+          and arms["B2S3C"]["status"] == "TECH" and arms["B2S3C"]["code"] == "frame_set", None if readout is None else
+          arms["B2S3C"])
+    fx = scenario(tmp, "origend", {"orig_job_end": "B2S4U"})
+    R.install(fx, block)
+    R.tool(fx, "start", *GOOD_RULES)
+    readout, arms, _ = load_out(fx)
+    check("F6 resumed arm whose original job left a job_end.json: read, and its presence recorded", readout is not None
+          and arms["B2S4U"]["status"] == "OK" and arms["B2S4U"]["resume"]["original_job_end"]["present"] is True,
+          None if readout is None else arms["B2S4U"])
+
+
 def run_observer(R, tmp, block):
     fx = scenario(tmp, "obs")
     R.install(fx, block)
@@ -875,6 +925,15 @@ def run_swap(R, tmp, block):
     r = R.tool(fx, "check")
     check("S1 U/C pointer + collection swapped: check stops on the record (role, ratio, case)", r.returncode == 2
           and "record" in r.stdout, r.stdout[-800:])
+    fx = scenario(tmp, "onefield")
+    R.install(fx, block)
+    ptr = fx.home / "SYNTHETIC_tasks" / "mixer-b2-ms-w1" / "arms" / "B2S2U" / "return.json"
+    rec = json.loads(ptr.read_bytes())
+    rec["ratio"] = 1.0
+    ptr.write_bytes(jbytes(rec))
+    r = R.tool(fx, "check")
+    check("S4 pointer differing in one record field only (ratio; directory and hashes intact): check stops (record)",
+          r.returncode == 2 and "record" in r.stdout and "ratio" in r.stdout, r.stdout[-600:])
     fx = scenario(tmp, "swapdeck", {"deck_from": ("B2S3C", "B2S3U")})
     R.install(fx, block)
     R.tool(fx, "start", *GOOD_RULES)
@@ -886,12 +945,22 @@ def run_swap(R, tmp, block):
           readout["pairs"]["B2S3"]["status"] == "MISSING")
 
 
+def observer_dir(tmp):
+    """The nine approved modules in a fresh folder (scripts/ here + make_mixer_resume.py at commit 974181de3)."""
+    d = Path(tempfile.mkdtemp(prefix="SYNTHETIC_observer_", dir=str(tmp)))
+    for n in APPROVED:
+        src = git_show(MMR_COMMIT + ":scripts/make_mixer_resume.py") if n == "make_mixer_resume" \
+            else (REPO / "scripts" / (n + ".py")).read_bytes()
+        (d / (n + ".py")).write_bytes(src)
+    return d
+
+
 def run_rlc(R, tmp, tool_mod_path):
     spec = importlib.util.spec_from_file_location("mb2read_tool", str(tool_mod_path))
     T = importlib.util.module_from_spec(spec)
     sys.modules["mb2read_tool"] = T
     spec.loader.exec_module(T)
-    obs = T.load_observer(Path(tool_mod_path).parent / "observer", APPROVED)
+    obs = T.load_observer(observer_dir(tmp), APPROVED)
     deck = deck_text("B2S3U")
     r = RESUME["B2S3U"]
     in_resume = transform_resume(deck, r["file"], r["ckpt"])
@@ -918,6 +987,12 @@ def run_rlc(R, tmp, tool_mod_path):
     for name, o, rl in cases:
         res, err = run(o, rl)
         check(name + ": refused", res is None and bool(err), res)
+    info = good.replace(b"Reading restart file ...\n", b"Reading restart file ...\n  read_restart CPU = 0 seconds\n")
+    res, err = run(orig, info)
+    check("L8 a 'read_restart CPU' info line next to the echo is not a second echo: accepted", res is not None, err)
+    two = good.replace(b"Reading restart file ...\n", b"Reading restart file ...\nread_restart restart/b.bin\n")
+    res, err = run(orig, two)
+    check("L9 a second read_restart echo (another file): refused", res is None and bool(err))
     bad_ir = in_resume.replace("run %d upto" % TOTAL, "run %d upto" % (TOTAL - 1)).encode()
     res, err = run(orig, good, ir=bad_ir)
     check("L7 resume deck whose run target is not the original run total: refused", res is None)
@@ -1022,12 +1097,9 @@ def run_selfcheck(R, tmp, tool_mod_path):
     d = Path(tempfile.mkdtemp(prefix="SYNTHETIC_selfcheck_", dir=str(tmp)))
     home = d / "home"
     tdir = home / DEST
-    (tdir / "observer").mkdir(parents=True)
+    tdir.mkdir(parents=True)
     shutil.copy2(str(tool_mod_path), str(tdir / "mixer_b2_readout.py"))
-    for n in APPROVED:
-        src = git_show(MMR_COMMIT + ":scripts/make_mixer_resume.py") if n == "make_mixer_resume" \
-            else (REPO / "scripts" / (n + ".py")).read_bytes()
-        (tdir / "observer" / (n + ".py")).write_bytes(src)
+    shutil.copytree(str(observer_dir(tmp)), str(tdir / "observer"))
     env = dict(os.environ, HOME=str(home))
     env.pop("MB2READ_PROFILE", None)
     r = subprocess.run([R.py, "-I", "-B", str(tdir / "mixer_b2_readout.py"), "selfcheck"], env=env, cwd=str(home),
@@ -1057,7 +1129,7 @@ def main():
             b = R.build_block(block)
             check("T1 block generator writes a block", b.returncode == 0 and block.is_file(), b.stdout + b.stderr)
         groups = [("B", lambda: run_block(R, tmp, block)), ("G", lambda: run_good(R, tmp, block)),
-                  ("R", lambda: run_rules(R, tmp, block)), ("F", lambda: run_frames(R, tmp, block)),
+                  ("R", lambda: run_rules(R, tmp, block)), ("F", lambda: run_frames(R, tmp, block)), ("F", lambda: run_frames2(R, tmp, block)),
                   ("O", lambda: run_observer(R, tmp, block)), ("M", lambda: run_missing(R, tmp, block)),
                   ("S", lambda: run_swap(R, tmp, block)), ("L", lambda: run_rlc(R, tmp, TOOL_SRC)),
                   ("Q", lambda: run_sched(R, tmp, block)), ("E", lambda: run_embedded(TOOL_SRC)),
