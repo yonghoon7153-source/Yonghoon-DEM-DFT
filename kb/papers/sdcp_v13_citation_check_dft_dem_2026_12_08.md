@@ -21,9 +21,12 @@ evidenceScope: single-source
 - 만든 길: 서지 = Crossref REST (DOI 17) · arXiv API ([S3]) · 뒷받침 = litdb digest 줄 인용. 서브에이전트가 표를 쓰고, 메인이 digest 줄 10 개 (kang2025 :248 · :251 · han2025 :226 · hong2026 :115 · :121 · zhang2026 :893 · ohno2020 :5 · :170 · uma2026 :5 · open_items :3238) 와 원고 두 곳 (SI Table S1 Source 칸 'Ref. S1' · 'Ref. S2' · ¶63 의 [42] = DEM → MPM 문장 · [43] = 0.15 µm 껍질 세기 문장) 을 직접 대조했다 — 다 일치.
 - 제외 (사용자 12-08 *"이건 괜찮아"*): 흡착에너지 값 (−0.96 / −0.79 eV · 인용 위험 원장 HOLD) · 'QE 대 실제 계산 코드' 질문.
 - 못 쓴 길: OpenAlex · reference-lookup 서버는 이 환경에서 막혔다 (프록시 403).
+- ⏩ **범위 (사용자 12-08 · 사용자는 이 원고의 1저자가 아니다)**: reference 가 붙은 문장에 맞는지만 판정한다 — *'reference가 맞냐 안맞냐만 얘기혀'* · *'이런 츳코미 말고'* (VGCF 지름 'Measured' 를 '제조사 값' 으로 바꾸라 한 지적에 — 잰 값이라 Measured 로 적었다).
+  원고 고칠 꼴 · 원고 서술 (측정 · 가정 표기 · 숫자 · 방법 문구) 지적 · 결정 질문은 내지 않는다. **판정 정본 = §7** — §1–§6 은 그 전 기록이다 (§2 의 '부분' 넷 · §3 의 고칠 꼴 · §6 대조).
 
 ## 1. 결론
 
+- ⏩ 12-08 사용자 범위로 다시 판정 (§7): **안 맞음 3** ([42] · [43] · [18] 서지) · **반만 맞음 2** (SI Table S1 'Ref. S1' · 'Ref. S2') · **확인 못 함 1** ([56]) · 나머지 맞음 · 인용이 안 달린 자리는 판정 대상이 아니라 뺐다. 아래 줄들은 첫 판 기록이다.
 - 고유 18 편 (본문 10 + SI 10 − 중복 2: [58] = [S4] · [60] = [S8]) 모두 실재하고 서지가 맞다 (Crossref 18 — [S3] 은 12-08 DEM 대조 때 NeurIPS 학회판 레코드를 찾았다 · §6).
 - 뒷받침: 뒷받침 11 · 부분 6 ([19] · [42] · [43] · [58] · [S5] · [S7]) · 찾지 못함 0 · 미확인 1 ([56] · PDF 없음). ⏩ 12-08 DEM 대조로 [S5] · [S7] 을 '뒷받침' 에서 '부분' 으로 고쳤다 (첫 판이 틀렸다 · §6).
 - 먼저 고칠 것: SI Table S1 Source 칸 회귀 · ¶63 의 [42] · [43] 자리 · SI Table S2 의 [S5] · [S7] 표지.
@@ -55,6 +58,8 @@ evidenceScope: single-source
 | [S10] *Carbon* 2001, 39, 1287 | SI Table S2 VGCF 단섬유 σ 1.0 × 10⁴ S cm⁻¹ | ✅ 7 명 일치 | 뒷받침 (흑연화 조건) | `litdb/papers/endo2001_vgcf_basic_properties_battery_applications.md:83` 흑연화 s-VGCF 1 × 10⁻⁴ Ω cm · `:24` 흑연화 = HTT 2800 °C · `:25` 탄화 (HTT 1200 °C) 1 × 10⁻³ Ω cm · `:26` four-point | 선택 (§4) |
 
 ## 3. 먼저 고칠 것 (우선순위 순)
+
+⏹ **12-08 사용자 범위 밖** — 고칠 꼴은 내지 않는다 (기록으로만 둔다 · 판정은 §7). §3-11 (PTFE 길이 'assumed') · §3-13 · §3-14 · §3-15 는 reference 판정이 아니라서 철회한다.
 
 1. **SI Table S1 Source 칸 회귀** ('Code / functional' · 'Dispersion / Hubbard U' 줄) — [S1] = PBE 만 (QE = 본문 [55] · SI 목록에 없음) · [S2] = D3 만 (U 출처 Jain 2011 = 본문 [56] 빠짐). 08-23 에 U 출처를 Jain 2011 로 채운 기록이 있다 (`kb/open_items.md:3238`). 고칠 꼴: **"Ref. 55, S1"** · **"Ref. S2, 56"** (또는 QE · Jain 을 SI 목록에 더함).
 2. **¶63 [42]** — DEM · MPM 이 없는 논문이다. (a) [42] 를 수송 모사 문장 (¶65 이온 전류 분포 · ¶111 "potential difference of 1 V") 으로 옮기거나 (b) 그 자리에 두려면 역할을 밝힌다 — 예 "…; microstructure-resolved transport simulations of this type have been applied to dry- and wet-processed sulfide cathodes.[42]". DEM 단계는 [57] 에 [60] 을 더한다 (같은 소재계 LIGGGHTS DEM 선례 · `litdb/papers/bazzoun2026_dem_fem_rnm_ionic.md:13` · `:27`). MPM 원전은 새로 (litdb 후보 `sulsky1994_mpm_particle_method_history_dependent_materials` · `nezamabadi2022_mpm_cd_plastic_particle_compaction` — 이 문장 뒷받침은 안 봄).
@@ -114,3 +119,29 @@ evidenceScope: single-source
 | (md 12) | [19] | 고칠 것 | 같음 (§3-4) | kang2025 `:207` (PFP · DFT 아님) | 일치 |
 | (md 15) | σ_ion 유효값 각주 | 고칠 것 | §4 [S8] 각주 선택 | — | 선택 |
 | — | [S3] 저자 순서 | 맞음 | 고칠 것 (arXiv 순서) | Crossref 학회판 순서 = 원고 순서 | **첫 판 철회** (§3-6) |
+
+## 7. 판정만 (12-08 · 사용자 범위 · 정본)
+
+판정 말: 맞음 · 반만 맞음 (한 칸에 묶인 둘 중 하나만) · 안 맞음 · 확인 못 함 (원문 없음) · 대상 없음 (인용이 안 달린 자리). 번호는 DEM 세션 목록 (§6).
+
+| DEM # | 자리 | reference | 판정 | 근거 |
+|---|---|---|---|---|
+| 2 | ¶63 DEM → MPM 으로 3D 미세구조 | [42] | 안 맞음 | DEM · MPM 이 없다 — GeoDict 확률 생성 + ConductoDict 유한체적 (hong2026 `:115` · `:121–122`) · 서지는 맞다 · MPM 은 원고에 인용이 없다 (대상 없음) |
+| 3 | ¶101 U = 6.2 eV (Ni 3d) | [56] | 확인 못 함 | Jain 2011 원문 U 표가 없다 · 같은 논문을 인용한 han2025 `:199` 는 Ni 6.0 을 썼다 |
+| 4 | ¶63 0.15 µm 껍질 안 도전 개체 수 | [43] | 안 맞음 | 입자별 껍질 세기가 없다 — 2D 화소 4-이웃 접촉분율 · 최대 연결 클러스터 (zhang2026 `:893` · `:121`) |
+| 5 | SI Table S2 NCM811 E 140 GPa | [S5] | 맞음 | 원문 138 ± 24 GPa (나노압입 n = 29 · sedlatschek `:23`) — 140 은 반올림 자리 |
+| 6 | SI Table S2 LPSCl ν (DEM contact) 0.3 | [S7] | 맞음 | 원문 Table S6 의 ν_SE 0.3 (cronk `:220`) — 사용자 09-26 결정이 이 출처를 골랐다 (cronk `:13`) |
+| 7 | ¶107 · SI Table S2 캡션 '≈ 10 % (cold-pressed 펠릿 전형)' | [58] = [S4] | 맞음 | 원문 상대밀도 79–95 % (공극 5–21 %) 범위 안 (ohno `:169` · `:170`) · 본문은 못 봤다 |
+| 8 | 서지 [18] | [18] | 안 맞음 (서지) | Crossref 저자 20 명 · 원고 16 명 (S.-K. Jung · M. De Volder · T.-H. Kim · G. Song 빠짐) · 캡션의 PTFE 길이 · 지름은 인용이 없다 (대상 없음) |
+| 9 | ¶101 방법 인용 · D3 감쇠형 | [55] | 맞음 (QE) | PBE · D3 · UMA 이름 · 감쇠형은 인용이 안 달린 자리 (대상 없음) |
+| 10 | SI Table S2 σ_e 256.1 · VGCF 지름 0.15 µm 'Measured' | — | 대상 없음 | 잰 값 · 인용 없음 (§3-15 철회) |
+| md 11 | SI Table S2 VGCF E 100 GPa 'Assumed (Ref. S9)' | [S9] | 맞음 | 원문 6–207 GPa 범위 안 (lawrence `:27`) |
+| md 12 | ¶53 술폰산 H–표면 O 수소결합 · PTFE vdW | [19,28] | 맞음 | [28] 술폰산–표면 O 수소결합 (han2025 `:226`) · [19] PTFE = 사다리 맨 아래 vdW 접착 (kang2025 `:56` · `:108`) |
+| md 15 | SI Table S2 LPSCl σ_ion 'Calibrated (Ref. S8)' | [S8] = [60] | 맞음 | 맞춘 표적 = S8 의 복합양극 EIS (bazzoun `:18`) |
+| — | SI Table S1 'Quantum ESPRESSO; PBE' | [S1] | 반만 맞음 | S1 = PBE 논문 · QE 는 S1 이 아니다 (QE = 본문 [55]) |
+| — | SI Table S1 'Grimme D3; 6.2 eV' | [S2] | 반만 맞음 | S2 = D3 논문 · U 6.2 eV 는 S2 에 없다 |
+| — | 나머지 | [55] · [57] · [59] · [60] · [S3] · [S6] · [S10] | 맞음 | §2 그대로 |
+
+- 첫 판과 달라진 것: §2 · §6 의 '부분' 넷 ([19] · [58] · [S5] · [S7]) → 맞음. 그때 '부분' 은 우리 카드의 쓰는 꼴 규칙 (sedlatschek `:345` · cronk `:15`) 과 원문의 방법 한계 ([19] 분산 포함 여부 · [58] 본문 미확인) 까지 판정에 섞었다 — 'reference 가 그 문장에 맞나' 로는 맞음이다.
+  ⚠ [S7] 의 12-08 '부분' 은 사용자 09-26 결정 (Cronk 를 출처로 고름) 과도 어긋났다.
+- 철회: §3-11 (PTFE 길이 'assumed') · §3-13 · §3-14 · §3-15 — reference 판정이 아니다. §3-2 · §3-3 · §3-5 · §3-8 · §3-9 · §3-12 의 고칠 꼴은 범위 밖 (기록으로만).
