@@ -1,0 +1,46 @@
+[V1] Observer identity, make_qualifier isolation, and MXB2-READ-P2-01
+  observer_modules_9of9_match=True transform_974_eq_head=True
+  make_qualifier_mutated_keys=['case_id', 'frame_pm', 'seed'] frame_pm_mutated=['seed']
+  P2-01_repro: qualifier_accepted_U_deck_as_B2S2C=True rb_read_deck_ced_match=False
+[V2] Resumed-arm frame isolation and stage_archive guards
+  pre_resume_ignored: OK pre_resume_dumps=1 staged_count=4
+  dir_entry: REFUSED code=archive_member
+  post_extra_file: REFUSED code=frame_set
+  post_subdir_frame: REFUSED code=frame_set
+  symlink_member: REFUSED code=archive_member
+  path_traversal: REFUSED code=archive_member
+[V3] RLC-1 realistic LIGGGHTS 3.8 log + MXB2-READ-P2-02 counterexamples
+  realistic_3.8_partial_thermo  : ACCEPTED partial=25 cut_last=6830000 r_procs=20 r_rows=3
+  P2-02_partial_ERROR_no_nl     : ACCEPTED partial=48 cut_last=6830000 r_procs=20 r_rows=3
+  P2-02_partial_Loop_no_nl      : ACCEPTED partial=102 cut_last=6830000 r_procs=20 r_rows=3
+  P2-02_partial_10KB_garbage    : ACCEPTED partial=10000 cut_last=6830000 r_procs=20 r_rows=3
+  partial_truncated_utf8        : REFUSED  UnicodeDecodeError(-)
+  P2-02_cut_only_setup_row      : ACCEPTED partial=None cut_last=1121213 r_procs=20 r_rows=3
+  warning_inside_resume_table   : REFUSED  Refuse(rlc1_log)
+  P2-02_resume_procs_1          : ACCEPTED partial=None cut_last=6830000 r_procs=1 r_rows=3
+  P2-02_resume_skips_mid_rows   : ACCEPTED partial=None cut_last=6830000 r_procs=20 r_rows=2
+  post_loop_ERROR_with_nl       : REFUSED  Refuse(rlc1_log)
+  P2-02_standalone_zero_CED_ir  : ACCEPTED partial=None cut_last=6830000 r_procs=20 r_rows=3
+[V4] Pairing single-field diffs, screen blinding, queue_facts, and MXB2-READ-P3-02
+  single_field_pointer_diffs_refused=5/5
+  screen_blinding_clean=True say_call_sites=28
+  queue_facts_same=0 used=34
+  P3-02_same_second_mkdir_FileExistsError=True
+[V5] B2S3C eligibility matrix and --count-rule Binomial analysis
+  arm=B2S3C rule=ga prm=True -> ok=False why=w9_recovery_only_rule_ga
+  arm=B2S3C rule=na prm=True -> ok=True why=yes
+  arm=B2S3C rule=na prm=False -> ok=False why=post_runtime_not_matched
+  arm=B2S2U rule=na prm=True -> ok=False why=w9_recovery_only
+  p_num_AM_P=0.170019 E_AM_P=143.16 SD=10.90 P_eq_134=0.02623 P_3seeds_eq_134=1.805e-05 P_eq_143=0.03659
+[V6] Arithmetic, exhaustive count_of, exact t, prereg line 40, and MXB2-READ-P3-01
+  count_of_exhaustive_pairs=1090694 fails=0
+  t_closed=4.3026527297494637 t_scipy=4.3026527297494619 t_exact_err=5.332e-11 t_reg_err=2.730e-06
+  sd0_and_nu_ne_nc_exact_delta=-495765000/4916104903 both_practical=True
+  category_boundaries_8of8=PASS
+  P3-01_repro: clu_opposite_ci=[2.0, 2.0] boundary_flag=True | att_zero_ci=[0.0, 0.0] boundary_flag=False
+  prereg_sha256=7c3fb2256beee96d50b835472b3b59cf61e633e334993ce2483f34ea195c560b redecode_check=fresh
+[V7] Hygiene gate MXB2-READ-P2-03, block.txt invariants, and committed receipts
+  P2-03_repro: put_x_wrote_standalone_USER=True put_x_blocked_HOME=True
+  block_lines=6382 block_bytes=413478 block_md5=d144084150882a598088c1cce9048e97 make_block_check=fresh
+  embedded_vs_committed_resume_receipts=3/3_MATCH
+VERIFY_MXB2_READOUT_ALL_PASS
