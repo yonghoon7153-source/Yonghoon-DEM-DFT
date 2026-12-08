@@ -17024,6 +17024,72 @@
         "근거_발화": "사용자 2026-12-08 AskUserQuestion '같은 입력 · 3090 두 장 (Recommended)'",
         "decision_digest": "sha256:acbded25c605a9d1c606d895949ba2bd1bdc55f4c1e6f6104813d3a81225e80b"
       }
+    },
+    {
+      "id": "D-2026-12-08-li2s-cathode-doping-screen",
+      "schema_version": 2,
+      "kind": "estimand",
+      "scope": "li2s_cathode.doping_screen",
+      "slot": "li2s_cathode_doping_screen_uma_dft",
+      "applies_to": {
+        "systems": [
+          "Li₂S 반형석 (mp-1153 · SEI NEB 이완 구조) · 프리미티브 3×3×3 · 도펀트 1 개 + Li 공공 보상"
+        ],
+        "tasks": [
+          "dissolution_energy",
+          "dopant_vacancy_binding",
+          "vacancy_migration_barrier",
+          "doped_cell_gap_shift"
+        ],
+        "methods": [
+          "uma-s-1p1-omat",
+          "qe-7.4.1-gpu-pbe"
+        ],
+        "use_cases": [
+          "screening"
+        ]
+      },
+      "title": "Li₂S 양극 bulk 도핑 거르기 (트랙 Li₂S 양극 도핑 · 1저자 미확인) — 녹아 들어가는 에너지 · 공공 결합 · 공공 이동 장벽 (UMA → DFT) · 도핑 셀 띠틈 변화 (DFT) · 0 단계 = 문헌 도펀트 셋 UMA ↔ DFT 대조",
+      "statement": "카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json 이 내용이다 — 설계 (격자 치환 · Li 공공 보상 · 3×3×3 · 닫힌 껍질 도펀트만) · 보고량 E1–E4 · 상태 집계 (배치마다 · 검색한 배치 중 최저) · 결과 전 게이트 G0 (UMA ↔ DFT: 힘 RMSE ≤ 0.15 eV/Å · 상대 에너지 MAE ≤ 15 meV/atom · 결합 부호 · 장벽 한 경로) · G1 (기준 도펀트 방향) · G2 (고용) · G3 (고정 셀 · 이온만) · G4 (4×4×4 탐침 재개 규칙). 비준 전에 채울 칸: 카드 §10 (논문 셋 · 문턱 · 비용 상한 · 기계).",
+      "rationale": "사용자 2026-12-08 이 트랙을 열고 'UMA로 스크리닝해서 우리 cascade 하는 느낌으로' 를 요청 — 계산 규율 (던지기 전 보고량 카드) 과 cascade 교훈 (도펀트 화학의 UMA ↔ DFT 대조를 먼저 · 결과 전 게이트 · 비용 상한) 에 따라 카드를 먼저 낸다. 무도핑 Li₂S 에는 운반체가 없어 cascade 식 D_rel 은 쓰지 않고 정적 양으로 간다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand",
+      "results_seen": false,
+      "results_seen_note": "계산 0 건 · 문헌 셋은 주간보고 표의 한 줄 요약만 봤다",
+      "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
+      "evidence": [
+        "kb/projects/li2s_cathode_doping_track_2026_12_08.md",
+        "db/properties/li2s_layer1_g1_prereg_2026_09_14.json",
+        "db/properties/li2s_neb_cellconv_runlog_2026_10_09.json",
+        "db/properties/cascade_dissolution_energy_estimand_2026_10_14.json"
+      ],
+      "reopen_criteria": [
+        "G0 이 떨어지면 문턱을 바꾸지 않는다 — DFT 로 직접 갈지 멈출지는 사용자가 정한다",
+        "G1 이 떨어지면 새 도펀트 순위 없이 닫는다",
+        "'도펀트 · 배치를 하나 더 봤다' 는 재개 사유가 아니다"
+      ],
+      "track": {
+        "name": "Li₂S 양극 도핑",
+        "first_author": "미확인 — 사용자에게 물음 (2026-12-08)"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "초안 · 계산 0 건 · 비준 전 §10 열린 칸을 채운다"
+        }
+      ],
+      "_note": "proposed — 비준 대기 (1저자 확인 뒤 · 논문 셋을 읽고 카드 개정 → 비준)."
     }
   ]
 }
