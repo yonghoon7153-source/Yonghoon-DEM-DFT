@@ -509,6 +509,29 @@
    "blank": 0.887
   },
   {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 22,
+   "file": "fig_S21.png",
+   "caption": "Fig. S21 a-b. CV results at varying temperatures of ZLS-0 and ZLS-0.2 cathodes. c. corresponding activation energies.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.85,
+    88.83,
+    564.15,
+    252.03
+   ],
+   "w": 2081,
+   "h": 681,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.89,
+   "manual_crop": "추출기 번호 공백 (SI p22) · 손 크롭 12-08 — 박힌 래스터 (Image97) bbox + 6 pt · 300 dpi · 원인: 캡션 'Fig. S21 a-b. …' 의 패널 범위 'a-b.' 를 PANEL_RE 가 못 받아 lowercase_rest (본문 문장) 로 떨굼",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read (열어서 확인 — 세 패널 a·b·c 다 들어감 · 잘림 없음 · 캡션 · 이웃 글 안 들어감)"
+  },
+  {
    "key": "fS22",
    "kind": "figure",
    "label": "S22",
@@ -723,7 +746,8 @@
    "refs": [
     "p5",
     "p22"
-   ]
+   ],
+   "resolved": "manual_crop fig_S21.png (2026-12-08, litdb-curator) - see figures[fS21].manual_crop"
   }
  ],
  "duplicate_labels": [],
