@@ -42,3 +42,9 @@
      - At `6c`, springback grows as unload slows (`μ=0.0`: `16.8% → 22.8% → 34.2%`; `μ=0.25`: `20.6% → 30.7%`), breaking post-unload SE percolation on **`8/8` `6c` arms** (`percU = False`).
      - At **`8c`**, springback drops by half (**`10.01% / 10.13%`**), `phi_ul` jumps `0.593 → 0.663–0.667`, and **post-unload SE percolation is restored (`percU = True` on `2/2` `8c` arms**, `tau2_ul = 363 / 165`, near threshold under cohesionless `W_ad = 0`).
   6. **Cross-check vs `req03_se3p` (`398363`, 400 MPa)**: **`w1d_full` had ZERO hold-pressure growth and ZERO nonfinite blowups (`nf = 0` on `10/10`)**, confirming the `req03_se3p` `400 MPa` blowup was specific to `K=8` high-pressure pure-SE compaction (`c3p_frac = 44.24%`), NOT `300 MPa` 12-field composite Wave 1D.
+
+## 1저자 판정 (12-08 · 본 세션 기록)
+
+- 1저자 12-08 *"ㄱㄱ"* (권고대로) = **Wave 1D 는 등록된 평가기 출력대로 `TECH_ERROR` 로 기록한다** — 평가 JSON 다섯 (`evals/eval_w1d_*.json`) 모두 `outcome_class: "TECH_ERROR"` · 기술 사유 둘 = 칸 이름 결함 (원장 `W1DE-P201` · 모든 팔) + 탈압 재접촉으로 `AM_3WAY_INCOMPLETE` 인 팔 (평가마다 하나 이상).  위 agy 읽기 (`SCIENTIFIC_HOLD`) 는 Antigravity 의 읽기로 남긴다 · `wave1d_run_status.json` 의 `eval_tech_fail 0` 은 평가 파일과 어긋난 채로 둔다 (소급 수정 없음).
+- 완결 6 팔 (`AM_3WAY_PASS`) 의 값 = 개발 자료로 남긴다 (판정에 쓰지 않음).  판정 창 · 문턱은 옮기지 않는다.
+- 다음 = Wave 1E 등록 초안 (평가기 칸 이름 고침 · 재접촉 경계 규칙을 결과 전에 정함 · 촘촘한 격자 기준 · 시험 먼저).  재접촉 규칙은 Wave 1D 결과를 본 뒤 정하는 것이므로 Wave 1E 새 실행에만 쓰고 Wave 1D 재판정에는 쓰지 않는다.
