@@ -4217,3 +4217,30 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   - `NODEIDS_A.txt` `fe85bd735f20…` (352 — 자체 검증 42 · 대상 91 · 회귀 219) · 실행용 표 `ALLOW_A.json` `414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178` (b2 · c 의 인자).
 - **다음:** b2 직전 RES-IF1 확인 → b2 (RED 1 회 · 자체 검증 먼저 · 대상은 골격의 NotImplementedError · 상한 600 s). 명령은 §153 의 틀 (`--c4a-mode run` · `ALLOW_A.json` + 위 sha · `--c4a-table` 없음 ·
   `-rA` · `-x` 없음 · 경로 = 자체 검증 파일 → 대상 파일).
+
+## §156 C4-A — b2 직전 RES-IF1 확인 rc 0 · b2 (RED 1 회) rc 1 = 기대 (91 failed · 42 passed · 계수기 RED ok) · 판정 2 차 ok (자체 검증 42/42 · 대상 91/91) · 판정 도구 1 차 결함을 밝힘 · 다음 = c (2026-12-08 UTC · 덧붙임 — 위 §0–§155 는 그대로)
+
+- **기록 커밋** `0bfc0da` (`evidence/reil_c4a_impl_20261208/gates/pre_b2.*` · `b2/run_b2.py` — b2 를 띄우기 전) · `eb747dc` (`b2/` 의 실행 기록 · 계수기 산출 · 판정 · `b2/README.txt`).
+- **b2 직전 RES-IF1 확인:** rc 0 · 대상 8 모두 같음 · 1.229 s (`gates/pre_b2.json`).
+- **b2 (RED 1 회 · §155 의 틀 · 재시도 0):** rc 1 (기대 — 대상이 골격에서 실패) · 61.505 s (상한 600 · 시간 초과 없음) · 끝줄 `91 failed, 42 passed in 60.47s`.
+  계수기 `b2/calls/CALLS_RED_A.json` (`f9c154e249dc…`): stage RED · ok true · 문제 0 · 멈춤 없음 · 수집 오류 · 건너뜀 0 · 별칭 감사 0 · configure 전 차단 0 ·
+  실행용 표 = `ALLOW_A.json` `414750f0…` (B1_RECORD_A 의 결과 표).
+- **판정 (기대표 `b0/EXPECT_A.json` `c5c1ea80…` 와 대조 · b2 는 다시 돌리지 않음 — 남은 기록만 다시 읽음):**
+  - 1 차 `b2/judge_b2_try1.py` → `b2/judge_try1_fnmatch_bug.json`: ok false · 문제 2. **판정 도구의 결함**이다 — 자체 검증의 매개 꼴 `…fail_closed[*]` 를 fnmatch 로 맞췄는데
+    fnmatch 는 `[*]` 를 '문자 * 하나' 의 집합으로 읽어 매개 nodeid 21 개를 하나도 찾지 못했다. 기대표의 매개 항목은 명시 목록 `nodeids` (21) 와 `counts_each` 를 갖는데 1 차가 읽지 않았다.
+    그 21 개는 결과에 모두 있고 passed 다 (2 차가 본다). 도구가 쓴 이름 (`judge.json` · `judge_b2.py`) 은 판을 가리려고 바꿨다 (바이트 그대로 · `tool_sha256` 일치).
+  - 2 차 `b2/judge_b2_try2.py` (`6050029c99dc…`) → `b2/judge_try2.json` (`0f95d45f9307…`): **ok true · 문제 0.** 자체 검증 42/42 (exact 21 · 매개 21 · 단계 셋 passed · 계수 = 기대표) ·
+    대상 91/91 (call failed · 예외 형 정확히 NotImplementedError · 메시지 = `<file>:<qualname>` · 일어난 곳 = 골격 함수 · 실제 호출 0 · setup · teardown passed) ·
+    결과 순서 = NODEIDS_A 를 두 파일로 거른 순서 · 자체 검증 먼저. 대상의 골격 파일별: `scripts/reil_c4a_run.py` 54 · `scripts/reil_c4a_launch.py` 23 · `scripts/reil_c4_h.py` 6 ·
+    JUDGE 초안 5 · OUTER 초안 2 · END_WRITER 초안 1.
+  - 2 차는 1 차보다 엄격하다: 일어난 곳을 기대표 규칙 (`co_qualname == qualname`) 그대로 본다. 계수기 기록은 `path:line:co_name` 만 남기므로, b0 봉인 바이트 (BOOTSTRAP_A 의 sha 를 먼저 확인) 의
+    AST 로 그 줄을 품은 함수의 qualname 과 그 줄의 문장 `raise NotImplementedError("<기대 메시지>")` 를 본다 (1 차는 파일 · 이름 끝만 봤다).
+  - 2 차 도구의 변이 검사 `b2/mutation_judge_try2.json` (`90d05875b50c…`): 진짜 입력 문제 0 · 하나씩 고친 입력 16 개 모두 잡힘. M08 은 1 차의 검사로는 통과하는 꼴이다
+    (`_WarnBox.__init__` 의 기록 줄을 다른 함수 줄로 옮기고 co_name 은 그대로) — 2 차의 qualname 검사가 잡았다.
+- **밝힘 (d 의 결과 검토 발송문에도 적는다):** '단계마다 첫 예상 밖 결과에서 멈춤' (§154) 은 단계 실행의 결과에 대한 규칙으로 읽었다. b2 의 결과는 기대와 같고,
+  1 차 판정의 ok false 는 판정 도구의 결함이다 (근거: 기대표의 명시 목록 · 결과에 21 개 모두 passed · 2 차의 변이 검사). b2 는 다시 돌리지 않았다.
+  판정 도구 정정과 이 판단은 결과 검토에서 반박을 받는다.
+- **곁 확인:** `eb747dc` 시점 HEAD 의 C4-A 파일 126 개 (`evidence/reil_c4a_impl_20261208/**` · 결과 검토 반입 · 확인 도구 · 골격 셋 · 계수기 · 시험 셋 · docs 초안 셋) 가
+  HEAD blob = 작업 바이트 (`git hash-object --no-filters` · 빈 값은 실패로 친다) 로 모두 같다. 이번 커밋 때 처음 쓴 blob 확인 명령이 경로 기준을 잘못 잡아 빈 값끼리 같다고 나온 것을 보고 다시 돌린 확인이다 —
+  앞선 커밋들까지 거슬러 덮는다.
+- **다음:** c (v4 §7 c) — I1–I5 구현 (골격 몸통을 바꾼다) → 정적 자체 검토 → c 직전 RES-IF1 확인 → GREEN 1 회 (NODEIDS_A 352 전체 · 같은 순서 · 같은 `ALLOW_A.json` sha) → d.
