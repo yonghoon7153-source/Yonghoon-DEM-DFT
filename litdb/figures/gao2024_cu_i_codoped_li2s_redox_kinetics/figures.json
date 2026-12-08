@@ -26,7 +26,8 @@
    "h": 2096,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.482
+   "blank": 0.482,
+   "viewed": true
   },
   {
    "key": "f2",
@@ -46,7 +47,8 @@
    "h": 2167,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.816
+   "blank": 0.816,
+   "viewed": true
   },
   {
    "key": "f3",
@@ -66,7 +68,8 @@
    "h": 1070,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.824
+   "blank": 0.824,
+   "viewed": true
   },
   {
    "key": "f4",
@@ -86,7 +89,8 @@
    "h": 1150,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.837
+   "blank": 0.837,
+   "viewed": true
   },
   {
    "key": "f5",
@@ -106,7 +110,8 @@
    "h": 587,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.734
+   "blank": 0.734,
+   "viewed": true
   },
   {
    "key": "f6",
@@ -126,7 +131,8 @@
    "h": 1585,
    "dpi": 300,
    "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.57
+   "blank": 0.57,
+   "viewed": true
   },
   {
    "key": "fS1",
@@ -146,7 +152,8 @@
    "h": 1368,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.161
+   "blank": 0.161,
+   "viewed": true
   },
   {
    "key": "fS2",
@@ -166,7 +173,8 @@
    "h": 2608,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.892
+   "blank": 0.892,
+   "viewed": true
   },
   {
    "key": "fS3",
@@ -177,16 +185,18 @@
    "caption": "Figure S3 XRD patterns of identified Li2S, Li6PS5Cl electrolyte, and the composite cathode material with (100-x)Li2S-xCuI (x=5, 10, 15, 20, 25)",
    "rotated_deg": 0,
    "bbox": [
-    84.0,
-    71.6,
-    494.1,
-    666.0
+    170.0,
+    450.0,
+    425.0,
+    664.0
    ],
-   "w": 1709,
-   "h": 2478,
+   "w": 1063,
+   "h": 892,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.698
+   "blank": 0.698,
+   "manual_crop": "추출기 영역 오인 (SI p5) · 손 크롭 12-08 — 도구 크롭 (84, 71.6, 494, 666) 이 쪽 위의 Table S6 이어진 행 (y 72–417) 까지 품었다 → 그림 이미지 (176, 455, 419, 660) 만 clip (170, 450, 425, 664) · 300 dpi · 크롭 실독 (litdb-curator)",
+   "viewed": true
   },
   {
    "key": "fS4",
@@ -206,7 +216,8 @@
    "h": 664,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.187
+   "blank": 0.187,
+   "viewed": true
   },
   {
    "key": "fS5",
@@ -266,7 +277,9 @@
    "h": 997,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.869
+   "blank": 0.869,
+   "viewed": true,
+   "check_2026_12_08": "추출기 출력의 'fS7 p4 영역 없음' 은 본문 PDF p4 의 문단 머리 'Figure S7 (Supporting Information) and Figure 2a show …' (본문 언급 · 캡션 아님) 를 캡션 후보로 본 것 — 진짜 Figure S7 은 SI p7 (캡션 y 307–336) 이고 fig_S7.png 는 맞다 (4 곡선 x=5·10·15·20 · 25 ℃ 0.02 C · IC 54.33/66.66/74.06/85.22 %) · 다시 자르지 않음 (litdb-curator 12-08)"
   },
   {
    "key": "fS8",
@@ -286,7 +299,8 @@
    "h": 968,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.868
+   "blank": 0.868,
+   "viewed": true
   },
   {
    "key": "fS9",
@@ -306,7 +320,8 @@
    "h": 1043,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.864
+   "blank": 0.864,
+   "viewed": true
   },
   {
    "key": "fS10",
@@ -326,7 +341,8 @@
    "h": 1424,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.928
+   "blank": 0.928,
+   "viewed": true
   },
   {
    "key": "fS11",
@@ -337,16 +353,18 @@
    "caption": "Figure S11 Charge-discharge curves of the all-solid-state cells with 85Li2S-15LiI as the active material at different rates.",
    "rotated_deg": 0,
    "bbox": [
-    133.5,
-    116.0,
-    461.3,
-    518.7
+    155.0,
+    297.0,
+    440.0,
+    522.0
    ],
-   "w": 1366,
-   "h": 1679,
+   "w": 1189,
+   "h": 938,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.85
+   "blank": 0.85,
+   "manual_crop": "추출기 영역 오인 (SI p9) · 손 크롭 12-08 — 도구 크롭 (133, 116, 461, 519) 이 위의 Table S7 몸통 (머리 음영 벡터를 그래픽으로 셈) 까지 품었다 → 그림 이미지 (160, 302, 435, 518) 만 clip (155, 297, 440, 522) · 300 dpi · 크롭 실독 (litdb-curator)",
+   "viewed": true
   },
   {
    "key": "fS12",
@@ -366,7 +384,8 @@
    "h": 923,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.882
+   "blank": 0.882,
+   "viewed": true
   },
   {
    "key": "fS13",
@@ -386,7 +405,8 @@
    "h": 906,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.842
+   "blank": 0.842,
+   "viewed": true
   },
   {
    "key": "fS14",
@@ -406,7 +426,8 @@
    "h": 985,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.882
+   "blank": 0.882,
+   "viewed": true
   },
   {
    "key": "fS15",
@@ -426,7 +447,8 @@
    "h": 1426,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.848
+   "blank": 0.848,
+   "viewed": true
   },
   {
    "key": "fS16",
@@ -446,7 +468,8 @@
    "h": 2157,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.896
+   "blank": 0.896,
+   "viewed": true
   },
   {
    "key": "fS17",
@@ -466,7 +489,8 @@
    "h": 928,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.851
+   "blank": 0.851,
+   "viewed": true
   },
   {
    "key": "fS18",
@@ -486,7 +510,8 @@
    "h": 854,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.858
+   "blank": 0.858,
+   "viewed": true
   },
   {
    "key": "fS19",
@@ -506,7 +531,8 @@
    "h": 963,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.899
+   "blank": 0.899,
+   "viewed": true
   },
   {
    "key": "fS20",
@@ -526,7 +552,8 @@
    "h": 795,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.89
+   "blank": 0.89,
+   "viewed": true
   },
   {
    "key": "fS21",
@@ -546,7 +573,8 @@
    "h": 908,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.87
+   "blank": 0.87,
+   "viewed": true
   },
   {
    "key": "t1",
@@ -587,6 +615,52 @@
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
    "blank": 0.697
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 3,
+   "file": "tab_S2.png",
+   "caption": "Table S2 Wyckoff Positions, Atomic Coordinates, and Occupancies through Rietveld refinement for 95Li2S-5CuI. Atom Site x y z Occupancy S1 4 0 0 0 0.95 I1 4 0 0 0 0.05 Li1 8 0.25 0.25 0.25 0.813 Cu1 8 0.25 0.25 0.25 0.025 Li2 4 0.5 0.5 0.5 0.314 Cu2 4 0.5 0.5 0.5 0.010",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    740.0,
+    513.0,
+    762.0
+   ],
+   "pages": [
+    3,
+    4
+   ],
+   "pieces": [
+    {
+     "page": 3,
+     "bbox": [
+      85.0,
+      740.0,
+      513.0,
+      762.0
+     ]
+    },
+    {
+     "page": 4,
+     "bbox": [
+      85.0,
+      69.0,
+      513.0,
+      206.0
+     ]
+    }
+   ],
+   "w": 1784,
+   "h": 676,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "manual_crop": "추출기 누락 (SI p3 — 캡션 첫 줄만 쪽 맨 아래 y 744–758 에 있고 캡션 끝 줄 · 표 몸통은 SI p4 위 y 73–198 로 넘어감 → 캡션 아래 영역이 백지라 '거의 백지 (1.000)' 로 버림 · missing_labels tS2) · 손 크롭 12-08 — 2 조각 세로 이어 붙임: SI p3 clip y 740–762 (캡션 첫 줄) + SI p4 clip y 69–206 (캡션 끝 줄 'refinement for 95Li2S-5CuI.' + 표) · x 85–513 · 300 dpi · 크롭 실독 · 값은 PDF 글자층에서 (litdb-curator)",
+   "viewed": true,
+   "note": "text table - values taken from the PDF text layer, not from this image"
   },
   {
    "key": "tS3",
@@ -654,19 +728,46 @@
    "label": "S6",
    "page": 4,
    "file": "tab_S6.png",
-   "caption": "Table S6 Rietveld refinement results for (100-x)Li2S-xCuI (x=5, 10, 15) Samples x=5 x=10 x=15 Radiation type Cu Kα, λ=1.54060 Å",
+   "caption": "Table S6 Rietveld refinement results for (100-x)Li2S-xCuI (x=5, 10, 15) Samples x=5 x=10 x=15 Radiation type Cu Kα, λ=1.54060 Å 2θ interval (°) 5.00-80.00 Step size of 2θ (°) 0.01 Space group Fm-3m (225) Z 4 a (Å) 5.717(1) 5.7164(5) 5.7115(6) b (Å) 5.717(1) 5.7164(5) 5.7115(6) c (Å) 5.717(1) 5.7164(5) 5.7115(6) V (Å3) 186.85(10) 186.80(5) 186.32(6) Number of structure parameters 10 10 10 Number of profile parameters 12 14 18 Rp (%) 2.59 2.53 2.71 Rwp (%) 3.35 3.26 3.51 S 1.08 1.07 1.21",
    "rotated_deg": 0,
    "bbox": [
-    84.8,
+    85.0,
     691.0,
-    493.1,
-    766.8
+    493.0,
+    767.0
    ],
-   "w": 1702,
-   "h": 316,
+   "w": 1701,
+   "h": 1801,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.283
+   "blank": 0.283,
+   "pages": [
+    4,
+    5
+   ],
+   "pieces": [
+    {
+     "page": 4,
+     "bbox": [
+      85.0,
+      691.0,
+      493.0,
+      767.0
+     ]
+    },
+    {
+     "page": 5,
+     "bbox": [
+      85.0,
+      68.0,
+      493.0,
+      421.0
+     ]
+    }
+   ],
+   "manual_crop": "추출기 영역 오인 (SI p4→p5) · 손 크롭 12-08 — 도구 크롭은 SI p4 의 머리 두 줄 (Samples · Radiation type) 에서 끊겼고 나머지 행 (2θ 구간 … S) 은 SI p5 위 y 72–417 에 있어 fig_S3 크롭에 섞여 들어갔다 → 2 조각 세로 이어 붙임: SI p4 clip y 691–767 + SI p5 clip y 68–421 · x 85–493 · 300 dpi · 크롭 실독 · 값은 PDF 글자층에서 (litdb-curator)",
+   "viewed": true,
+   "note": "text table - values taken from the PDF text layer, not from this image"
   },
   {
    "key": "tS7",
@@ -677,16 +778,19 @@
    "caption": "Table S7 The values of fitting results of the 85Li2S-15CuI/LPSCl/Li-In cell before cycle, after 1 cycle, and after 500 cycles. Before cycle After 1 cycle After 500 cycles Re (Ω) 35.92 43.31 43.70 Rct (Ω) 22.57 16.80 15.52 Rinf (Ω) -- -- 19.21",
    "rotated_deg": 0,
    "bbox": [
-    84.0,
-    296.0,
-    514.4,
-    518.7
+    85.0,
+    73.0,
+    513.0,
+    250.0
    ],
-   "w": 1794,
-   "h": 929,
+   "w": 1784,
+   "h": 738,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.911
+   "blank": 0.911,
+   "manual_crop": "추출기 영역 오인 (SI p9) · 손 크롭 12-08 — 도구 크롭 (84, 296, 514, 519) 이 표가 아니라 Figure S11 그림 자리였다 (표는 캡션 y 77–114 · 몸통 y 119–246) → clip (85, 73, 513, 250) 캡션 포함 · 300 dpi · 크롭 실독 · 값은 PDF 글자층에서 (litdb-curator)",
+   "viewed": true,
+   "note": "text table - values taken from the PDF text layer, not from this image"
   },
   {
    "key": "tS8",
@@ -694,7 +798,7 @@
    "label": "S8",
    "page": 11,
    "file": "tab_S8.png",
-   "caption": "Table S8. Detailed comparison of the electrochemical performance of the 85Li2S- 15CuI with the state-of-the-art ASSLSBs reported in the kinds of literature including cell performance and operating conditions. Initial specific Mass loadin Temperatu Areal capacity/ mAh·cm- Cycle life /Capacity Active material re; Current Capaci Referen g/ mg·cm ty/ mAh·g- retention ce 2 density (%) −2 1 Li2S−LiI 0.9-1.1 25 ℃; 2 C 970 0.873~1.0 67 2000/100 % [1] 2.54 25 ℃; 0.05 C 948 2.41 50/67% [2] 7.64 25 ℃; 0.05 C 912 6.97 20/43.86% Li2S−LiI 60 ℃; 2 mAcm-2 700 1.225 700/92% [3] 25 ℃; 0.25 C 800 1.4 100/87.5% Li2S@C 1.75 Li2S−CaI2 -- 30 ℃; 0.05 C 971 -- 30/88% [4] Li2S−Li3PO4 -Li2SO4 10 25 ℃; 0.05 C 900 9 100/100% [5] Li2S 1.7 50 ℃; 0.1C 997 1.695 100/86.4% [6] 2 25 ℃; 0.2 mAcm-2 550 1.1 1000/77% [7] 4 25 ℃; 1 mA cm-2 450 1.8 500/100% Li2S @LiVS2 92Li2S−8P2S 5-AB 12 60 ℃; 0.5 mA cm-2 880.3 10.6 80/93.5% [",
+   "caption": "Table S8. Detailed comparison of the electrochemical performance of the 85Li2S- 15CuI with the state-of-the-art ASSLSBs reported in the kinds of literature including cell performance and operating conditions. Initial specific Mass loadin Temperatu Areal capacity/ mAh·cm- Cycle life /Capacity Active material re; Current Capaci Referen g/ mg·cm ty/ mAh·g- retention ce 2 density (%) −2 1 Li2S−LiI 0.9-1.1 25 ℃; 2 C 970 0.873~1.0 67 2000/100 % [1] 2.54 25 ℃; 0.05 C 948 2.41 50/67% [2] 7.64 25 ℃; 0.05 C 912 6.97 20/43.86% Li2S−LiI 60 ℃; 2 mAcm-2 700 1.225 700/92% [3] 25 ℃; 0.25 C 800 1.4 100/87.5% Li2S@C 1.75 Li2S−CaI2 -- 30 ℃; 0.05 C 971 -- 30/88% [4] Li2S−Li3PO4 -Li2SO4 10 25 ℃; 0.05 C 900 9 100/100% [5] Li2S 1.7 50 ℃; 0.1C 997 1.695 100/86.4% [6] 2 25 ℃; 0.2 mAcm-2 550 1.1 1000/77% [7] 4 25 ℃; 1 mA cm-2 450 1.8 500/100% Li2S @LiVS2 92Li2S−8P2S 5-AB 12 60 ℃; 0.5 mA cm-2 880.3 10.6 80/93.5% [ … (SI p12 continuation) MoS6 -- 25; 0.1 A g-1 550 -- 1000/69.25% [14] 85Li2S−15CuI 1.0 25 ℃; 0.2 C (0.23 A g-1) 853.73 0.853 500/105% This work 1.0 25 ℃; 2 C (2.3 A g-1) 588.52 0.588 6000/84.41% 5.0 25 ℃; 0.2 C (0.23 A g-1) 807.6 4.07 100/81.22%",
    "rotated_deg": 0,
    "bbox": [
     85.0,
@@ -703,10 +807,37 @@
     773.2
    ],
    "w": 1786,
-   "h": 2937,
+   "h": 3646,
    "dpi": 300,
    "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
-   "blank": 0.923
+   "blank": 0.923,
+   "pages": [
+    11,
+    12
+   ],
+   "pieces": [
+    {
+     "page": 11,
+     "bbox": [
+      85.0,
+      68.4,
+      513.4,
+      773.2
+     ]
+    },
+    {
+     "page": 12,
+     "bbox": [
+      85.0,
+      68.0,
+      510.0,
+      235.0
+     ]
+    }
+   ],
+   "manual_crop": "추출기 영역 오인 (SI p11→p12) · 손 크롭 12-08 — 도구 크롭은 SI p11 에서 끝나 SI p12 위의 이어진 행 (MoS6 · 'This work' 세 행 · y 72–231) 이 빠졌다 → 2 조각 세로 이어 붙임: SI p11 clip (85, 68.4, 513.4, 773.2) (도구 영역 그대로) + SI p12 clip (85, 68, 510, 235) · 300 dpi · 크롭 실독 · 값은 PDF 글자층에서 (litdb-curator)",
+   "viewed": true,
+   "note": "text table - values taken from the PDF text layer, not from this image"
   },
   {
    "key": "tS9",
@@ -740,7 +871,8 @@
    "refs": [
     "p4",
     "p3"
-   ]
+   ],
+   "resolved": "manual_crop tab_S2.png (2026-12-08, litdb-curator) — figures[tS2].manual_crop · 값은 SI p4 글자층"
   }
  ],
  "duplicate_labels": [],
@@ -757,5 +889,6 @@
    "below_adjacent": 5,
    "caption_below": false
   }
- ]
+ ],
+ "note_manual": "2026-12-08 litdb-curator: 손 크롭 6 장 = tab_S2 (새로 · p3+p4) · tab_S6 (p4+p5) · fig_S3 · tab_S7 · fig_S11 · tab_S8 (p11+p12) — 전부 SI 의 쪽 넘김 · 표 머리 음영 때문에 생긴 영역 오인. 옛 크롭 5 장은 저장소 밖 백업. 덜 중요한 남은 흠 (안 고침): fig_S10 위에 Figure S9 캡션 끝 줄 'different rates.' · fig_S14 위에 Figure S13 캡션 끝 줄 'at different rates.' 이 한 줄씩 섞임. Video S1 (7.6 s · 파우치 자르기 시험 · Fig. 6h) 은 저장소 밖에서 1 fps 8 장으로 봤고 저장하지 않음."
 }
