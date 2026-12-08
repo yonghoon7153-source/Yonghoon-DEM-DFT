@@ -138,7 +138,7 @@ INCAR 주석에도 *"기하는 DFT 최소점이 아니다 — E_ads 를 인용�
 
 | 항목 | 뺀 이유 | 물으면 |
 |---|---|---|
-| ~~`Ref. S4` U(Ni 3d) = 6.2 eV 출처~~ ✅ **닫힘 (2026-08-23)** | gabia 확인 결과 **MP 기본값과 일치**(O-group Co 3.32 / Mn 3.9 / Ni 6.2 / Fe 5.3 = MP 세트 그대로) → Source 를 `Ref. S3, S4` 로 채웠다 (S4 = Jain 2011) | 더 요구하면 방법론 조상 Wang–Maxisch–Ceder *PRB* **73**, 195107 (2006) 추가. **U 민감도(4 vs 6.2)는 여전히 미실시** — 그건 새 계산이다 |
+| ~~`Ref. S4` U(Ni 3d) = 6.2 eV 출처~~ ✅ **닫힘 (2026-08-23)** | gabia 확인 결과 **MP 기본값과 일치**(O-group Co 3.32 / Mn 3.9 / Ni 6.2 / Fe 5.3 = MP 세트 그대로) → Source 를 `Ref. S3, S4` 로 채웠다 (S4 = Jain 2011) | 더 요구하면 방법론 조상 Wang–Maxisch–Ceder *PRB* **73**, 195107 (2006) 추가. **U 민감도(4 vs 6.2)는 여전히 미실시** — 그건 새 계산이다 · ⛔ 12-08 정정: Jain 2011 Table I 의 Ni 는 6.0 eV (Wang 6.4) · 6.2 는 그 논문에 없다 → S4 (= v13 [56]) 인용은 안 맞다 (`kb/papers/sdcp_v13_citation_check_dft_dem_2026_12_08.md` §7) |
 | `Ref. S5` LiNiO₂ AFM 배열 출처 | **인용 대상이 아니다** — 문헌 수치가 아니라 우리 모델링 선택. Source "-" 가 맞다 | "the antiferromagnetic configuration used here" 로 서술 |
 
 지도교수 규칙(*"정량 수치는 뭘 참고해서 쓴 거면 출처가 있어야 한다"*)에 걸리던 U 값은

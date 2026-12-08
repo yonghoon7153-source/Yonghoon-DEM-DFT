@@ -10,7 +10,7 @@
 > | §1 결론 *"SDCP 가 PTFE 보다 더 강하게 흡착"* | ⛔ **인용 보류.** `HZ-sdcp-wave1-absolute-eads` (BLOCKED) — 절대 E_ads 4종과 0.346 eV 헤드라인. 마감 카드 `db/properties/sdcp_neutral_closed_2026_08_28.json` 의 허용_서술.비교 = *"보류 중 — 지금은 쓰지 않는다"*. **부등호 방향 서술도 보류**(reference-equivalence 복구 전). 회신 O·P |
 > | §2 조각 4종 중 `sdcp_doped` | ⛔ **원고 Table S1 에서 뺐다** (2026-09-08, 1저자 발견 P0) — `sdcp_doped_closed` 가 표면 흡착 수치 전부를 닫았다. 현행 표는 **중성만** |
 > | §4-1 *"E_ads 수치 — wave1 회수 대기"* | 회수됐다. 그러나 위 BLOCKED 라 **원고에 넣지 않는다**. 1저자: *"값은 나중에 고친다"* (2026-09-09) |
-> | §4-3 U(Ni 3d) 6.2 eV 출처 | ✅ 닫힘 (08-23 당일, §7) — 현행 Table S1 도 Jain 2011 을 단다 (`Ref. S2, 49`) |
+> | §4-3 U(Ni 3d) 6.2 eV 출처 | ✅ 닫힘 (08-23 당일, §7) — 현행 Table S1 도 Jain 2011 을 단다 (`Ref. S2, 49`) · ⛔ 12-08: Jain 2011 에 6.2 가 없다 — 인용이 틀렸다 (§7 정정) |
 > | 산출물 `SDCP_DFT_methods_TableS1.docx` · `sdcp_dft_methods_build.js` | **대체됨** → `Table_S1_DFT_parameters.docx` · `table_s1_build.js` (2026-09-08, `c5c2cc120`): 제목 좁힘 · 자가도핑 행 제거 · 분자 계산 각주(Supplementary Note 2) · 참조 번호 본문 계열(48/49/S1–S3) |
 > | 본문 문단 초안 | **대체됨** → `kb/papers/self_doping_dft_paragraph_2026_09_08.md` (분자 ORCA 문단 신설 · 흡착 문단은 보류 초안 A/B 로 분리) |
 > | §6 *"원고는 QE 로 기술한다 … 숫자를 낸 코드와 Methods 가 다르면 사실과 어긋난다"* | ⏳ **아직 열려 있다.** 현행 원고·Table S1(09-08) 은 QE 표기, `methods_dft_v9_for_coauthors.md`(08-30) 는 VASP 표기. wave1 값이 BLOCKED 인 지금은 충돌이 표면화되지 않지만, 값을 복구해 넣는 시점에 **코드 표기 = 값을 낸 코드** 를 맞춰야 한다. 1저자 결정 사항 |
@@ -188,6 +188,10 @@ O-group 네 값이 **Materials Project 파라미터 세트 그대로**다 — Ni
   UMA 는 S4 → **S5** 로 밀렸다.
 
 **왜 Jain 2011 하나인가** — 6.2 라는 값이 실제로 실려 있는 것이 MP 의 GGA+U 스킴 논문이다.
+
+> ⛔ **정정 2026-12-08 — 위 문장은 틀렸다.** Jain 2011 원문 (사용자 PDF · 10 쪽) Table I (p. 2) 의 Ni U 는 **6.0 eV** (이 논문 값) · 6.4 eV (Wang *et al.* 맞춤) 이고, **6.2 는 논문 어디에도 없다**.
+> 08-23 에 원문을 안 읽고 'MP 세트에 6.2 → MP 스킴 논문에 6.2' 로 짐작해 달았다 (레퍼런스는 로컬 PDF / litdb digest 기준 규칙 위반).
+> 08-23 에 확인된 것은 '우리 6.2 = pymatgen MPRelaxSet 설정값' 까지다. SDCP v13 점검의 [56] 판정 = 안 맞음 (`kb/papers/sdcp_v13_citation_check_dft_dem_2026_12_08.md` §7).
 Wang–Maxisch–Ceder *PRB* **73**, 195107 (2006) 은 그 U 세트를 만든 **방법론 조상**이라
 같이 달아도 되지만, 표를 압축하기로 한 방침(2026-08-23)에 맞춰 한 건만 뒀다.
 심사에서 요구하면 그때 추가한다 — 문장은 kb 카드에.
