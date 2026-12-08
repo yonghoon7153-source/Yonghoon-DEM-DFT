@@ -145,3 +145,19 @@ evidenceScope: single-source
 - 첫 판과 달라진 것: §2 · §6 의 '부분' 넷 ([19] · [58] · [S5] · [S7]) → 맞음. 그때 '부분' 은 우리 카드의 쓰는 꼴 규칙 (sedlatschek `:345` · cronk `:15`) 과 원문의 방법 한계 ([19] 분산 포함 여부 · [58] 본문 미확인) 까지 판정에 섞었다 — 'reference 가 그 문장에 맞나' 로는 맞음이다.
   ⚠ [S7] 의 12-08 '부분' 은 사용자 09-26 결정 (Cronk 를 출처로 고름) 과도 어긋났다.
 - 철회: §3-11 (PTFE 길이 'assumed') · §3-13 · §3-14 · §3-15 — reference 판정이 아니다. §3-2 · §3-3 · §3-5 · §3-8 · §3-9 · §3-12 의 고칠 꼴은 범위 밖 (기록으로만).
+
+## 8. #2 자리 (¶63 DEM → MPM 문장) 에 litdb 가 권하는 것 (사용자 질문 12-08)
+
+다 litdb digest 가 있고 서지는 Crossref 로 맞췄다 (12-08). 원고에 넣을지 · 어디에 넣을지는 원고 쪽 몫이다.
+
+| 역할 | 논문 | 근거 (카드) |
+|---|---|---|
+| MPM (꼭) | Y. Hu, Y. Fang, Z. Ge, Z. Qu, Y. Zhu, A. Pradhana, C. Jiang, *ACM Trans. Graph.* **2018**, *37*, 150 | MLS-MPM 원전 · 우리 MPM 한 걸음 = 이 논문 §4 의 여섯 단계 (hu2018 `:18`) · 그래픽스 논문이라 방법 출처로만 |
+| MPM (꼭) | D. Sulsky, Z. Chen, H. L. Schreyer, *Comput. Methods Appl. Mech. Eng.* **1994**, *118*, 179 | MPM 원전 (sulsky1994 · DOI 10.1016/0045-7825(94)90112-0 — 카드의 'DOI 미확인' 은 Crossref 로 풀림) |
+| DEM (이미 목록) | [57] LIGGGHTS · [60] Bazzoun 2026 | 도구 · 같은 소재계 DEM 선례 |
+| DEM (더하면 좋음) | A. M. Bazzoun, J. Piruzjam, S. Hink, L. Rubacek, A. Fill, T. Carraro, K. P. Birke, *Electrochim. Acta* **2025**, *535*, 146536 | 같은 공정 (단축 냉간가압 LPSCl + NCM811) · 같은 코드 (LIGGGHTS) 의 DEM 압밀 캘리브레이션 (bazzoun2025 `:13`–`:15`) |
+| 흐름 선례 (선택) | M. Mohammadhosseinzadeh, H. Ghorbani-Menghari, J. H. Kim, *SoftwareX* **2026**, *33*, 102495 | LIGGGHTS DEM → 연속체 (MPFEM) 압축 흐름 · 넘기는 시점은 반대 (그쪽 P ≈ 0 · 우리 300 MPa 압축 뒤 · pycompact `:236`) |
+| 흐름 선례 (선택) | S. Nezamabadi, M. Ghadiri, J.-Y. Delenne, F. Radjai, *Comput. Part. Mech.* **2022**, *9*, 45 | MPM 으로 소성 입자 다발 압밀 (2D · 원판 300 개 · nezamabadi2022 `:2`) |
+
+- [42] 는 이 문장 대신 수송 모사 문장 (¶111 'potential difference of 1 V') 과 맞는다 (hong2026 `:121–122`).
+- litdb 밖 (웹 검색 1 회 · 12-08): ASSB 양극을 DEM → MPM 으로 압밀한 2024–2026 논문은 못 찾았다. 가장 가까운 것은 학회 초록 (MP-DEM · 전극 미세구조 하중) 하나라 인용 후보로 두지 않는다.
