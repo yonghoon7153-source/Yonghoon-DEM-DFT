@@ -1,0 +1,784 @@
+{
+ "copies": {
+  "00_end_writer.py": {
+   "bytes": 11793,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_end_writer.py",
+   "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+  },
+  "00_judge.py": {
+   "bytes": 46813,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_judge.py",
+   "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+  },
+  "00_outer.py": {
+   "bytes": 42583,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_outer.py",
+   "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+  }
+ },
+ "disk_avail_bytes": 24930897920,
+ "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+ "git_name_check": {
+  "git_env_names": [
+   "GIT_ASKPASS",
+   "GIT_CONFIG_COUNT",
+   "GIT_CONFIG_KEY_0",
+   "GIT_CONFIG_KEY_1",
+   "GIT_CONFIG_KEY_2",
+   "GIT_CONFIG_VALUE_0",
+   "GIT_CONFIG_VALUE_1",
+   "GIT_CONFIG_VALUE_2",
+   "GIT_EDITOR",
+   "GIT_SSL_CAINFO",
+   "GIT_TERMINAL_PROMPT"
+  ],
+  "outside_allowlist": []
+ },
+ "kind": "REIL_E113_END",
+ "launcher": {
+  "bytes": 74614,
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+  "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+ },
+ "note": "모으기만 한다 (판정 아님) · 파일마다 한 번 읽은 같은 버퍼 · 원자 snapshot 아님 · push 전 기록이라 g3 의 반환을 담지 않는다",
+ "overall": {
+  "bytes": 714,
+  "fields": {
+   "R": 1800,
+   "T_a": 1796734170,
+   "T_end": 1796770170,
+   "kind": "REIL_C4A_OVERALL",
+   "section": "§167"
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_overall.json",
+  "sha256": "02f5f85eb3bdb1d5401d0160a4514ad12dd79240cae2a0b2ff77400ceaa5c2f7"
+ },
+ "probe": {},
+ "read_path": {
+  "bytes": 515,
+  "fields": {
+   "status": "public_served"
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/03_read_path.json",
+  "sha256": "c67f0935140316f500227f92d01a1fccd336fce102dd48c8534c66f8a01c733f"
+ },
+ "start_seal": {
+  "bytes": 1864,
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_start.txt",
+  "sha256": "f62c1bd314cc2bc592ac207c00accb6b54f6c4a2e9594d2d4d45c989497eb0d8"
+ },
+ "steps": {
+  "phase_a": {
+   "frozen": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/frozen_07_phase_a.json",
+    "why": "없음 또는 일반 파일 아님"
+   },
+   "judge": {
+    "bytes": 33374,
+    "fields": {
+     "execution_validity": true,
+     "experimental_result": {
+      "experiment": {
+       "executed_runs": 7040,
+       "global_stops": [],
+       "not_run": {
+        "J_Vs|A0|0": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|1": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|10": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|2": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|3": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|4": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|5": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|6": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|7": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|8": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A0|9": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|0": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|1": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|10": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|2": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|3": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|4": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|5": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|6": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|7": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|8": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        },
+        "J_Vs|A1|9": {
+         "category": "NOT_RUN:ENDPOINT_GATE",
+         "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+        }
+       },
+       "note": "실험 결과 — 실행 유효성과 따로 (§5-1) · EXCEEDED_900 은 실험상 중지",
+       "persistent_stop": null,
+       "post_checks": 0,
+       "run_states": {
+        "COMPLETED": 7040
+       },
+       "stage_a": {
+        "called": true,
+        "error": null,
+        "result": {
+         "planned": [
+          "J_V|A0|0",
+          "J_V|A1|0",
+          "J_V|A2|0",
+          "J_D|A0|0",
+          "rho|A0|0",
+          "J_Vs|A0|0",
+          "J_Vs|A1|0",
+          "J_V|A0|1",
+          "J_V|A1|1",
+          "J_V|A2|1",
+          "J_D|A0|1",
+          "rho|A0|1",
+          "J_Vs|A0|1",
+          "J_Vs|A1|1",
+          "J_V|A0|2",
+          "J_V|A1|2",
+          "J_V|A2|2",
+          "J_D|A0|2",
+          "rho|A0|2",
+          "J_Vs|A0|2",
+          "J_Vs|A1|2",
+          "J_V|A0|3",
+          "J_V|A1|3",
+          "J_V|A2|3",
+          "J_D|A0|3",
+          "rho|A0|3",
+          "J_Vs|A0|3",
+          "J_Vs|A1|3",
+          "J_V|A0|4",
+          "J_V|A1|4",
+          "J_V|A2|4",
+          "J_D|A0|4",
+          "rho|A0|4",
+          "J_Vs|A0|4",
+          "J_Vs|A1|4",
+          "J_V|A0|5",
+          "J_V|A1|5",
+          "J_V|A2|5",
+          "J_D|A0|5",
+          "rho|A0|5",
+          "J_Vs|A0|5",
+          "J_Vs|A1|5",
+          "J_V|A0|6",
+          "J_V|A1|6",
+          "J_V|A2|6",
+          "J_D|A0|6",
+          "rho|A0|6",
+          "J_Vs|A0|6",
+          "J_Vs|A1|6",
+          "J_V|A0|7",
+          "J_V|A1|7",
+          "J_V|A2|7",
+          "J_D|A0|7",
+          "rho|A0|7",
+          "J_Vs|A0|7",
+          "J_Vs|A1|7",
+          "J_V|A0|8",
+          "J_V|A1|8",
+          "J_V|A2|8",
+          "J_D|A0|8",
+          "rho|A0|8",
+          "J_Vs|A0|8",
+          "J_Vs|A1|8",
+          "J_V|A0|9",
+          "J_V|A1|9",
+          "J_V|A2|9",
+          "J_D|A0|9",
+          "rho|A0|9",
+          "J_Vs|A0|9",
+          "J_Vs|A1|9",
+          "J_V|A0|10",
+          "J_V|A1|10",
+          "J_V|A2|10",
+          "J_D|A0|10",
+          "rho|A0|10",
+          "J_Vs|A0|10",
+          "J_Vs|A1|10"
+         ],
+         "rho": [
+          {
+           "complete": true,
+           "denominators": [
+            0.007361234051041796,
+            0.009931550701110079
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.010115008594038695,
+            0.012713267335106342
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.011868570993284405,
+            0.014931891898299262
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.04227544688191665,
+            0.01813773515223322
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.018613064194135838,
+            0.04708450912827439
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.011420655632474045,
+            0.04513384922723009
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.012331169328363336,
+            0.043822083107927984
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.018752709216253036,
+            0.04175824675215626
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.015050346061256038,
+            0.05420896612755099
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.009120065050356042,
+            0.020954850119202964
+           ],
+           "status": "DONE"
+          },
+          {
+           "complete": true,
+           "denominators": [
+            0.006835030235804225,
+            0.029740529417673738
+           ],
+           "status": "DONE"
+          }
+         ],
+         "wave1": [
+          "J_V|A0|0",
+          "J_V|A1|0",
+          "J_V|A2|0",
+          "J_D|A0|0",
+          "J_V|A0|1",
+          "J_V|A1|1",
+          "J_V|A2|1",
+          "J_D|A0|1",
+          "J_V|A0|2",
+          "J_V|A1|2",
+          "J_V|A2|2",
+          "J_D|A0|2",
+          "J_V|A0|3",
+          "J_V|A1|3",
+          "J_V|A2|3",
+          "J_D|A0|3",
+          "J_V|A0|4",
+          "J_V|A1|4",
+          "J_V|A2|4",
+          "J_D|A0|4",
+          "J_V|A0|5",
+          "J_V|A1|5",
+          "J_V|A2|5",
+          "J_D|A0|5",
+          "J_V|A0|6",
+          "J_V|A1|6",
+          "J_V|A2|6",
+          "J_D|A0|6",
+          "J_V|A0|7",
+          "J_V|A1|7",
+          "J_V|A2|7",
+          "J_D|A0|7",
+          "J_V|A0|8",
+          "J_V|A1|8",
+          "J_V|A2|8",
+          "J_D|A0|8",
+          "J_V|A0|9",
+          "J_V|A1|9",
+          "J_V|A2|9",
+          "J_D|A0|9",
+          "J_V|A0|10",
+          "J_V|A1|10",
+          "J_V|A2|10",
+          "J_D|A0|10"
+         ]
+        },
+        "stop": null
+       },
+       "unfit_units": 0,
+       "unit_classes": {
+        "미완 (기타)": 0,
+        "미착수": 0,
+        "완료": 55,
+        "착수 뒤 중단": 0
+       },
+       "unit_verdicts": {
+        "J_D|A0|0": "WITHIN_900",
+        "J_D|A0|1": "WITHIN_900",
+        "J_D|A0|10": "WITHIN_900",
+        "J_D|A0|2": "WITHIN_900",
+        "J_D|A0|3": "WITHIN_900",
+        "J_D|A0|4": "WITHIN_900",
+        "J_D|A0|5": "WITHIN_900",
+        "J_D|A0|6": "WITHIN_900",
+        "J_D|A0|7": "WITHIN_900",
+        "J_D|A0|8": "WITHIN_900",
+        "J_D|A0|9": "WITHIN_900",
+        "J_V|A0|0": "WITHIN_900",
+        "J_V|A0|1": "WITHIN_900",
+        "J_V|A0|10": "WITHIN_900",
+        "J_V|A0|2": "WITHIN_900",
+        "J_V|A0|3": "WITHIN_900",
+        "J_V|A0|4": "WITHIN_900",
+        "J_V|A0|5": "WITHIN_900",
+        "J_V|A0|6": "WITHIN_900",
+        "J_V|A0|7": "WITHIN_900",
+        "J_V|A0|8": "WITHIN_900",
+        "J_V|A0|9": "WITHIN_900",
+        "J_V|A1|0": "WITHIN_900",
+        "J_V|A1|1": "WITHIN_900",
+        "J_V|A1|10": "WITHIN_900",
+        "J_V|A1|2": "WITHIN_900",
+        "J_V|A1|3": "WITHIN_900",
+        "J_V|A1|4": "WITHIN_900",
+        "J_V|A1|5": "WITHIN_900",
+        "J_V|A1|6": "WITHIN_900",
+        "J_V|A1|7": "WITHIN_900",
+        "J_V|A1|8": "WITHIN_900",
+        "J_V|A1|9": "WITHIN_900",
+        "J_V|A2|0": "WITHIN_900",
+        "J_V|A2|1": "WITHIN_900",
+        "J_V|A2|10": "WITHIN_900",
+        "J_V|A2|2": "WITHIN_900",
+        "J_V|A2|3": "WITHIN_900",
+        "J_V|A2|4": "WITHIN_900",
+        "J_V|A2|5": "WITHIN_900",
+        "J_V|A2|6": "WITHIN_900",
+        "J_V|A2|7": "WITHIN_900",
+        "J_V|A2|8": "WITHIN_900",
+        "J_V|A2|9": "WITHIN_900",
+        "rho|A0|0": "WITHIN_900",
+        "rho|A0|1": "WITHIN_900",
+        "rho|A0|10": "WITHIN_900",
+        "rho|A0|2": "WITHIN_900",
+        "rho|A0|3": "WITHIN_900",
+        "rho|A0|4": "WITHIN_900",
+        "rho|A0|5": "WITHIN_900",
+        "rho|A0|6": "WITHIN_900",
+        "rho|A0|7": "WITHIN_900",
+        "rho|A0|8": "WITHIN_900",
+        "rho|A0|9": "WITHIN_900"
+       }
+      },
+      "handoff_excluded": {},
+      "run_a_handoff": [
+       "J_D|A0|0",
+       "J_D|A0|1",
+       "J_D|A0|10",
+       "J_D|A0|2",
+       "J_D|A0|3",
+       "J_D|A0|4",
+       "J_D|A0|5",
+       "J_D|A0|6",
+       "J_D|A0|7",
+       "J_D|A0|8",
+       "J_D|A0|9",
+       "J_V|A0|0",
+       "J_V|A0|1",
+       "J_V|A0|10",
+       "J_V|A0|2",
+       "J_V|A0|3",
+       "J_V|A0|4",
+       "J_V|A0|5",
+       "J_V|A0|6",
+       "J_V|A0|7",
+       "J_V|A0|8",
+       "J_V|A0|9",
+       "J_V|A1|0",
+       "J_V|A1|1",
+       "J_V|A1|10",
+       "J_V|A1|2",
+       "J_V|A1|3",
+       "J_V|A1|4",
+       "J_V|A1|5",
+       "J_V|A1|6",
+       "J_V|A1|7",
+       "J_V|A1|8",
+       "J_V|A1|9",
+       "J_V|A2|0",
+       "J_V|A2|1",
+       "J_V|A2|10",
+       "J_V|A2|2",
+       "J_V|A2|3",
+       "J_V|A2|4",
+       "J_V|A2|5",
+       "J_V|A2|6",
+       "J_V|A2|7",
+       "J_V|A2|8",
+       "J_V|A2|9",
+       "rho|A0|0",
+       "rho|A0|1",
+       "rho|A0|10",
+       "rho|A0|2",
+       "rho|A0|3",
+       "rho|A0|4",
+       "rho|A0|5",
+       "rho|A0|6",
+       "rho|A0|7",
+       "rho|A0|8",
+       "rho|A0|9"
+      ],
+      "run_a_ok": true,
+      "unit_p5": {
+       "J_D|A0|0": "WITHIN_900",
+       "J_D|A0|1": "WITHIN_900",
+       "J_D|A0|10": "WITHIN_900",
+       "J_D|A0|2": "WITHIN_900",
+       "J_D|A0|3": "WITHIN_900",
+       "J_D|A0|4": "WITHIN_900",
+       "J_D|A0|5": "WITHIN_900",
+       "J_D|A0|6": "WITHIN_900",
+       "J_D|A0|7": "WITHIN_900",
+       "J_D|A0|8": "WITHIN_900",
+       "J_D|A0|9": "WITHIN_900",
+       "J_V|A0|0": "WITHIN_900",
+       "J_V|A0|1": "WITHIN_900",
+       "J_V|A0|10": "WITHIN_900",
+       "J_V|A0|2": "WITHIN_900",
+       "J_V|A0|3": "WITHIN_900",
+       "J_V|A0|4": "WITHIN_900",
+       "J_V|A0|5": "WITHIN_900",
+       "J_V|A0|6": "WITHIN_900",
+       "J_V|A0|7": "WITHIN_900",
+       "J_V|A0|8": "WITHIN_900",
+       "J_V|A0|9": "WITHIN_900",
+       "J_V|A1|0": "WITHIN_900",
+       "J_V|A1|1": "WITHIN_900",
+       "J_V|A1|10": "WITHIN_900",
+       "J_V|A1|2": "WITHIN_900",
+       "J_V|A1|3": "WITHIN_900",
+       "J_V|A1|4": "WITHIN_900",
+       "J_V|A1|5": "WITHIN_900",
+       "J_V|A1|6": "WITHIN_900",
+       "J_V|A1|7": "WITHIN_900",
+       "J_V|A1|8": "WITHIN_900",
+       "J_V|A1|9": "WITHIN_900",
+       "J_V|A2|0": "WITHIN_900",
+       "J_V|A2|1": "WITHIN_900",
+       "J_V|A2|10": "WITHIN_900",
+       "J_V|A2|2": "WITHIN_900",
+       "J_V|A2|3": "WITHIN_900",
+       "J_V|A2|4": "WITHIN_900",
+       "J_V|A2|5": "WITHIN_900",
+       "J_V|A2|6": "WITHIN_900",
+       "J_V|A2|7": "WITHIN_900",
+       "J_V|A2|8": "WITHIN_900",
+       "J_V|A2|9": "WITHIN_900",
+       "rho|A0|0": "WITHIN_900",
+       "rho|A0|1": "WITHIN_900",
+       "rho|A0|10": "WITHIN_900",
+       "rho|A0|2": "WITHIN_900",
+       "rho|A0|3": "WITHIN_900",
+       "rho|A0|4": "WITHIN_900",
+       "rho|A0|5": "WITHIN_900",
+       "rho|A0|6": "WITHIN_900",
+       "rho|A0|7": "WITHIN_900",
+       "rho|A0|8": "WITHIN_900",
+       "rho|A0|9": "WITHIN_900"
+      }
+     },
+     "failed": [],
+     "handoff": [
+      "J_D|A0|0",
+      "J_D|A0|1",
+      "J_D|A0|10",
+      "J_D|A0|2",
+      "J_D|A0|3",
+      "J_D|A0|4",
+      "J_D|A0|5",
+      "J_D|A0|6",
+      "J_D|A0|7",
+      "J_D|A0|8",
+      "J_D|A0|9",
+      "J_V|A0|0",
+      "J_V|A0|1",
+      "J_V|A0|10",
+      "J_V|A0|2",
+      "J_V|A0|3",
+      "J_V|A0|4",
+      "J_V|A0|5",
+      "J_V|A0|6",
+      "J_V|A0|7",
+      "J_V|A0|8",
+      "J_V|A0|9",
+      "J_V|A1|0",
+      "J_V|A1|1",
+      "J_V|A1|10",
+      "J_V|A1|2",
+      "J_V|A1|3",
+      "J_V|A1|4",
+      "J_V|A1|5",
+      "J_V|A1|6",
+      "J_V|A1|7",
+      "J_V|A1|8",
+      "J_V|A1|9",
+      "J_V|A2|0",
+      "J_V|A2|1",
+      "J_V|A2|10",
+      "J_V|A2|2",
+      "J_V|A2|3",
+      "J_V|A2|4",
+      "J_V|A2|5",
+      "J_V|A2|6",
+      "J_V|A2|7",
+      "J_V|A2|8",
+      "J_V|A2|9",
+      "rho|A0|0",
+      "rho|A0|1",
+      "rho|A0|10",
+      "rho|A0|2",
+      "rho|A0|3",
+      "rho|A0|4",
+      "rho|A0|5",
+      "rho|A0|6",
+      "rho|A0|7",
+      "rho|A0|8",
+      "rho|A0|9"
+     ],
+     "verdict": "MATCH"
+    },
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.judge.json",
+    "sha256": "ee3a9fa95b0d3fc202b3a1ff0abe70ebbe059fec8b5e3172430361d3fcf3a660"
+   },
+   "kill.json": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.kill.json",
+    "why": "없음 또는 일반 파일 아님"
+   },
+   "launch_epoch.txt": {
+    "bytes": 11,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.launch_epoch.txt",
+    "sha256": "b59aec70f6e4d1a82703710e1d5c29a92d75237138d5880f3f1fb04b6e0f7503",
+    "text": "1796734354\n"
+   },
+   "leftover_1.json": {
+    "alive_count": 0,
+    "bytes": 490,
+    "errors": 0,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.leftover_1.json",
+    "sha256": "bdee077b18c054a7e6690ff0d576bd0deea806499528ba6fe7de08a547b2c0d2",
+    "sid": 739,
+    "sid_error": null
+   },
+   "leftover_2.json": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.leftover_2.json",
+    "why": "없음 또는 일반 파일 아님"
+   },
+   "meta": {
+    "approval_section": "§167",
+    "bytes": 11619,
+    "check4_bytes": 45797534,
+    "check4_limit": 1073741824,
+    "check4_ok": true,
+    "child_deadline_hit": false,
+    "child_group_status": "empty",
+    "child_maxrss_kib": 385948,
+    "child_rc": 0,
+    "child_timed_out": false,
+    "end_utc": "2026-12-08T13:09:58.285Z",
+    "errors": 0,
+    "handoff_allowed": true,
+    "launched": true,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.meta.json",
+    "precheck_ok": true,
+    "request": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+    "sha256": "df563ffb189ee11766b690323f1492c10c3769b4f60806ecb2aa1ca93b303dbe",
+    "stage_complete": true,
+    "stage_terms": {
+     "check4_ok": true,
+     "child_ok": true,
+     "postcheck_ok": true,
+     "precheck_ok": true,
+     "rc_0": true,
+     "timeout_false": true
+    },
+    "start_utc": "2026-12-08T12:52:34.348Z"
+   },
+   "outer_end": {
+    "bytes": 490,
+    "fields": {
+     "end_snapshot_epoch": 1796735398.297152,
+     "kind": "REIL_E113_OUTER_END",
+     "launcher_exit_epoch": 1796735398.2970858,
+     "rc": 0,
+     "start_sha256": "5065b411d335cc163c8b0ca81e59272ded73c4c401e5f6b65d1201805ecf23a8"
+    },
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.outer_end.json",
+    "sha256": "f2539106d80527a9857af75427a21ce54d316f151e676499b279496487c77e19"
+   },
+   "outer_error": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.outer_error.json",
+    "why": "없음 또는 일반 파일 아님"
+   },
+   "outer_rc.txt": {
+    "bytes": 2,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.outer_rc.txt",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "text": "0\n"
+   },
+   "outer_start": {
+    "bytes": 1931,
+    "fields": {
+     "deadline_epoch": 1796763154.283499,
+     "epoch": 1796734354.283499,
+     "kind": "REIL_E113_OUTER_START",
+     "launch_epoch": 1796734354,
+     "overall_sha256": "02f5f85eb3bdb1d5401d0160a4514ad12dd79240cae2a0b2ff77400ceaa5c2f7",
+     "sid": 739,
+     "utc": "2026-12-08T12:52:34.283Z"
+    },
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.outer_start.json",
+    "sha256": "5065b411d335cc163c8b0ca81e59272ded73c4c401e5f6b65d1201805ecf23a8"
+   },
+   "outer_stderr.txt": {
+    "bytes": 0,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.outer_stderr.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+   },
+   "outer_tmp": {},
+   "watch": {
+    "07_phase_a.watch.json": {
+     "bytes": 588,
+     "fields": {
+      "begin_sha256": "e695ff583a2e6e87a251e1f48c457739b34a57895dec79c8c9085ae1eaccc472",
+      "deadline_epoch": 1796763154.283499,
+      "k": 1,
+      "kind": "REIL_E113_WATCH",
+      "observed_epoch": 1796735401.992685,
+      "prev_sha256": null,
+      "rc": 0,
+      "state": "published"
+     },
+     "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.watch.json",
+     "sha256": "856ee7ecdf2cb456303d76b689000e9e405ae439817492dba246c90ac01a0069"
+    },
+    "07_phase_a.watch_1.begin.json": {
+     "bytes": 239,
+     "fields": {
+      "begin_sha256": null,
+      "deadline_epoch": null,
+      "k": 1,
+      "kind": "REIL_E113_WATCH_BEGIN",
+      "observed_epoch": null,
+      "prev_sha256": null,
+      "rc": null,
+      "state": null
+     },
+     "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.watch_1.begin.json",
+     "sha256": "e695ff583a2e6e87a251e1f48c457739b34a57895dec79c8c9085ae1eaccc472"
+    }
+   },
+   "wrapper_output.txt": {
+    "bytes": 0,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/07_phase_a.wrapper_output.txt",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "text": ""
+   }
+  }
+ },
+ "utc": "2026-12-08T13:13:12Z"
+}
