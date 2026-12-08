@@ -21,24 +21,28 @@
 """
 from __future__ import annotations
 
-import contextlib
-import hashlib
-import json
-import math
 import os
-import re
-import shutil
-import stat
-import subprocess
-import sys
-import tempfile
-import time
-import types
-import unittest
-from pathlib import Path
-from unittest import mock
 
-import numpy as np
+for _key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_key, "1")      # numpy 를 부르기 전에 — 12-07 런 · 도구 CLI 와 같은 단일 스레드 BLAS
+
+import contextlib  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+import math  # noqa: E402
+import re  # noqa: E402
+import shutil  # noqa: E402
+import stat  # noqa: E402
+import subprocess  # noqa: E402
+import sys  # noqa: E402
+import tempfile  # noqa: E402
+import time  # noqa: E402
+import types  # noqa: E402
+import unittest  # noqa: E402
+from pathlib import Path  # noqa: E402
+from unittest import mock  # noqa: E402
+
+import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
@@ -289,15 +293,19 @@ class A_PinsAndArgs(_Tmp):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(REPO / rel, root / rel)
         self.assertEqual(W.verify_code(root), PIN_FILES)
-        victim = root / "scripts/suyoung_u6b_dev.py"
-        raw = bytearray(victim.read_bytes())
-        raw[100] ^= 1
-        victim.write_bytes(bytes(raw))
-        with self.assertRaisesRegex(W.Stop, "suyoung_u6b_dev.py"):
-            W.verify_code(root)
-        victim.unlink()
-        with self.assertRaisesRegex(W.Stop, "suyoung_u6b_dev.py"):
-            W.verify_code(root)
+        for rel in PIN_FILES:                       # 열 파일 하나씩 — 어느 하나를 건너뛰어도 잡힌다
+            victim = root / rel
+            good = victim.read_bytes()
+            raw = bytearray(good)
+            raw[100] ^= 1
+            victim.write_bytes(bytes(raw))
+            with self.assertRaisesRegex(W.Stop, re.escape(rel)):
+                W.verify_code(root)
+            victim.unlink()
+            with self.assertRaisesRegex(W.Stop, re.escape(rel)):
+                W.verify_code(root)
+            victim.write_bytes(good)
+        self.assertEqual(W.verify_code(root), PIN_FILES)
 
     def test_A6_wrapper_source_is_paste_safe(self):
         raw = WRAPPER.read_bytes()
@@ -524,7 +532,7 @@ class D_Compare(unittest.TestCase):
 
     def test_D3_row_count_and_prefix(self):
         a = make_trace(12)
-        b = make_trace(10)
+        b = b"".join(ln + b"\r\n" for ln in a.split(b"\r\n")[:11])         # 머리 + 앞 10 행 (짧은 시험 접두 꼴)
         r = W.compare_traces(b, a)
         self.assertFalse(r["match"])
         self.assertEqual(r["first_difference"]["kind"], "row_count")
@@ -573,7 +581,6 @@ case " $* " in
   *K02F_VERSION_PROBE*) echo "K02F_VERSION_PROBE ${FAKE_PYV:-3.14.4} ${FAKE_NPV:-2.5.5}"; exit 0;;
 esac
 echo "$*" >> "${FAKE_LOG:-/dev/null}"
-if [ "${FAKE_MODE:-fake}" = delegate ]; then exec "$REAL_PY" "$@"; fi
 args=("$@"); sub=""; out=""; frames=""; receipt=""; arm=""; maxs=""
 for ((i=0; i<${#args[@]}; i++)); do
   case "${args[$i]}" in
@@ -585,6 +592,11 @@ for ((i=0; i<${#args[@]}; i++)); do
     --max-steps) maxs="${args[$((i+1))]}";;
   esac
 done
+if [ "${FAKE_MODE:-fake}" = delegate ]; then
+  # 실제 해석기로 넘기되 긴 본 런 (--max-steps 없는 run) 은 거부 — 시험이 몇 시간짜리 런을 띄우지 않게
+  if [ "$sub" = run ] && [ -z "$maxs" ]; then echo "REFUSED_FULL_RUN_IN_TEST" >> "${FAKE_LOG:-/dev/null}"; exit 9; fi
+  exec "$REAL_PY" "$@"
+fi
 case "$sub" in
   run)
     sleep "${FAKE_SLEEP:-0}"
@@ -598,6 +610,15 @@ case "$sub" in
   *) exec "$REAL_PY" "$@";;
 esac
 """
+
+
+def _alive(pid: int) -> bool:
+    """좀비 (Z) 는 끝난 것으로 본다 — 컨테이너의 PID 1 이 바로 거두지 않을 수 있다."""
+    try:
+        state = Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[0]
+    except (OSError, IndexError):
+        return False
+    return not state == "Z"
 
 
 class E_BlockAndShell(_Tmp):
@@ -619,9 +640,7 @@ class E_BlockAndShell(_Tmp):
             except (ValueError, IndexError):
                 continue
             for _ in range(60):
-                try:
-                    os.kill(pid, 0)
-                except OSError:
+                if not _alive(pid):
                     break
                 time.sleep(0.25)
         super().tearDown()
@@ -731,6 +750,7 @@ class E_BlockAndShell(_Tmp):
         self.assertIn("NO_REFERENCE", out)
         self.assertFalse((self.run_dir / "check_ok").exists(), out)
         self.assertFalse((self.run_dir / "out").exists(), out)
+        self.assertNotIn("REFUSED_FULL_RUN_IN_TEST", self.log.read_text())
 
     @unittest.skipUnless(BUNDLE, "K02F_TEST_BUNDLE 없음 — 원본과의 첫 차이 길은 건너뜀")
     def test_E8_real_smoke_against_1207_original(self):
@@ -746,6 +766,7 @@ class E_BlockAndShell(_Tmp):
             self.assertIn("첫 차이", out)
             self.assertFalse((self.run_dir / "check_ok").exists(), out)
             self.assertFalse((self.run_dir / "out").exists(), out)
+            self.assertNotIn("REFUSED_FULL_RUN_IN_TEST", self.log.read_text())
         else:
             self.assertTrue((self.run_dir / "check_ok").exists(), out)
 
@@ -759,15 +780,15 @@ class E_BlockAndShell(_Tmp):
         again = self.tool("start", FAKE_MODE="fake")
         self.assertNotEqual(again.returncode, 0)
         self.assertIn("이미", again.stdout + again.stderr)
+        st = None
         for _ in range(60):
-            if all((self.run_dir / "out" / f"{a}.receipt.verdict").is_file() for a in CHOSEN):
+            st = self.tool("status", FAKE_MODE="fake")
+            if all(re.search(rf"{a}  끝 .*EXACT_MATCH", st.stdout) for a in CHOSEN):
                 break
             time.sleep(0.5)
-        time.sleep(0.5)
-        st = self.tool("status", FAKE_MODE="fake")
         self.assertEqual(st.returncode, 0, st.stdout + st.stderr)
         for arm in CHOSEN:
-            self.assertRegex(st.stdout, rf"{arm}.*EXACT_MATCH")
+            self.assertRegex(st.stdout, rf"{arm}  끝 .*EXACT_MATCH")
         calls = [ln for ln in self.log.read_text().splitlines() if " run " in f" {ln} "]
         full = [c for c in calls if "--max-steps" not in c]
         smoke = [c for c in calls if "--max-steps 100" in c]
@@ -784,6 +805,19 @@ class E_BlockAndShell(_Tmp):
             self.assertIn(f"--frames {self.run_dir}/out/{arm}.frames", c)
         v = self.tool("verify", FAKE_MODE="fake")
         self.assertIn("EXACT_MATCH", v.stdout)
+
+    def test_E10_failed_smoke_blocks_later_start(self):
+        self.plant_code()
+        r = self.paste(FAKE_MODE="fake", FAKE_VERDICT="DIFFERENT")
+        out = r.stdout + r.stderr
+        self.assertIn("DIFFERENT", out)
+        self.assertFalse((self.run_dir / "check_ok").exists(), out)
+        self.assertFalse((self.run_dir / "out").exists(), out)
+        s = self.tool("start", FAKE_MODE="fake")                  # 판 · 코드는 맞아도 check 통과 기록이 없으면 거부
+        self.assertNotEqual(s.returncode, 0)
+        self.assertIn("check 통과 기록 없음", s.stdout)
+        self.assertFalse((self.run_dir / "out").exists(), s.stdout)
+        self.assertFalse((self.run_dir / "pids").exists(), s.stdout)
 
 
 if __name__ == "__main__":
