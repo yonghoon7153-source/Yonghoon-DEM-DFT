@@ -206,7 +206,7 @@ TTS 시트 (`docs/avi/<편>/tts_sheet.tsv`) 칸: 번호 · 장면 · 화면 자�
 | 음량 | ffmpeg `ebur128` (통합 · LRA · 참 최고점) | 통합 −14 LUFS ± 1 · 참 최고점 ≤ −1 dBTP (레퍼런스 −14.1 · −1.1) | 정본 `avi_audio.py` (`audio-qc` · BS.1770-4 자체 구현 · 11-25 v3.1 판 — 재는 법 칸의 ffmpeg `ebur128` 는 대조용) · LRA = 미측정 |
 | 음악 | 말 없는 구간 음량 | 말보다 13–14 LU 낮게 (레퍼런스 음악 −27.7 LUFS) | 섞기 = 정본 `avi_audio.py` prep (`--bgm` · −28 LUFS) · 말 없는 구간 재기 = 미측정 (11-25 판 · ep01 = 음악 없음) |
 | 말 빠르기 | 문장 음절 수 ÷ (말 길이 − 0.12 s 넘는 쉼) | 시트 배율 × 7.2 음절/s 의 ± 10 % (⚠ 7.2 = **잠정값** — 고른 목소리의 오디션 빠르기로 바꾼다) · 문장 값들이 한 값에 몰리지 않음 | 정본 `avi_audio.py` (`audio-qc` 문장별 빠르기 · 11-25 판) |
-| 쉼 | ffmpeg `silencedetect` (말 기준 레벨 −12 dB · 0.12 s 이상) | 시트 값 ± 0.1 s · 역할 문턱 (문단 끝 · 물음 뒤 ≥ 0.8 s · 절 경계 1.3–1.7 s · 40 음절 넘는 문장 안 쉼 ≥ 1) = **참고값** (1저자 12-02 · 게이트 아님 · ep01 분포 p10 / p50 / p90 = 0.20 / 0.39 / 0.80 s 와 함께 본다) · 게이트 = **3 s 넘는 침묵 0** (끝 5 s 빼고 · 도구 ⬜ 시험 먼저) | 정본 `avi_audio.py` (`audio-qc` 문장 뒤 쉼 · 안 쉼 · 자체 무음 찾기 — `silencedetect` 는 대조용) · 긴 문장 숨 = 정본 `avi_prosody.py` (11-25 판) |
+| 쉼 | ffmpeg `silencedetect` (말 기준 레벨 −12 dB · 0.12 s 이상) | 시트 값 ± 0.1 s · 역할 문턱 (문단 끝 · 물음 뒤 ≥ 0.8 s · 절 경계 1.3–1.7 s · 40 음절 넘는 문장 안 쉼 ≥ 1) = **참고값** (1저자 12-02 · 게이트 아님 · ep01 분포 p10 / p50 / p90 = 0.20 / 0.39 / 0.80 s 와 함께 본다) · 게이트 = **3 s 넘는 침묵 0** (끝 5 s 빼고 · 장 카드 자리 (card_before='full') 빼고 · 도구 = `avi_audio.silence_gate` · `avi.py silence-gate` · audio-qc rc 1 · 12-08) | 정본 `avi_audio.py` (`audio-qc` 문장 뒤 쉼 · 안 쉼 · 자체 무음 찾기 — `silencedetect` 는 대조용) · 긴 문장 숨 = 정본 `avi_prosody.py` (11-25 판) |
 | 억양 | F0 (YIN) — 문장 끝 0.25 s ↔ 문장 중앙 | 물음 끝이 −4 반음 넘게 떨어지면 다시 · 모든 문장 끝이 같은 꼴이면 표지 | 정본 `avi_audio.py` (`audio-qc` 끝 반음 · 11-25 판) |
 | 잘림 · 잡음 | 문장 파일 앞뒤 무음 · 최대 표본 · 디지털 0 구간 | 잘림 0 · 클리핑 0 · 숨 · 잡음은 1저자가 듣고 판정 | 클리핑 = 정본 `avi_audio.py` · 앞뒤 무음 · 디지털 0 구간 = 미측정 (11-25 판) |
 | 이음매 (S7) | 이어 붙인 음성에서 이웃 문장 높이 (F0 중앙) 차 · 원장의 톤 · 빠르기 · 방식 바뀜 · '…요.' 다음 짧은 쉼 (`avi.py audio-qc` 의 이음매 절) | ≥ 2.5 반음 = 뜀 → §7-1 다시 찍기 · 작은 뜀 (< 3.5 반음) 그대로 · 이어지는 말 끊김 = 표지 | 정본 `avi_audio.py` (`audio-qc` 이음매 절 · 11-25 판) |
@@ -226,7 +226,7 @@ TTS 시트 (`docs/avi/<편>/tts_sheet.tsv`) 칸: 번호 · 장면 · 화면 자�
 1. 목소리 · 방식 (공개판 편 · 내부 자료 편 = 로컬 TTS · 정본 표 S6) = 문정 (`tc_68f9c6a72f0f04a417bb136f` · `ssfm-v31`) · smart (앞뒤 문장을 같이 보냄) · 빠르기 1.0 한 값 · 톤 (프리셋) 을 섞지 않음 · 문장별 빠르기를 보내지 않음 (1저자 11-24 밤 — 1.0 · 1.1 · 1.2 비교 뒤 "1 이 가장 자연스러운데" · V0 프리셋 섞음 · V1 모두 normal · V2 smart 중 V2).
 2. 길이 = S0 에서 편마다 정한 값 (기본 5–8 분 · ep01 = 1저자 11-24 "길이는 상관없엉" = 그 편의 예외) — 그 안에서 빠르기 1.0 으로 늘어난 길이 그대로 쓴다 · 정한 길이를 넘으면 대본을 줄이지 말고 1저자에게 묻는다.
 3. 만들 줄 = 원장 (`audio_in/typecast_ledger.json`) 과 안 맞는 줄만 (글 · 앞뒤 문장 · 빠르기 · 방식 · 파일 해시) — 맞는 판은 다시 찍지 않는다.  원장에 없는 파일 (손으로 넣은 판) 은 덮어쓰지도 다시 찍지도 않는다 (묻기).
-4. 이음매 점검 — 이웃 문장 높이 (F0 중앙) 차 ≥ 2.5 반음 = 뜀. ⚠ 1저자 12-02 (hj01 교훈): 장 경계 · 물음 → 답 · 제목 앞뒤 이음매는 뜀으로 세지 않는다 (기준 ep01 에도 큰 높이 차 이음매가 적지 않다 · 값은 잣대에 따라 다름) · 다시 찍을 후보 = '이어짐' 짝만 · 다시 찍은 판은 높이만 보지 않고 문장 안 쉼 · 끝 꼬리 · 빠르기도 보고 고른다 (도구 ⬜ 시험 먼저 · §16 #10).
+4. 이음매 점검 — 이웃 문장 높이 (F0 중앙) 차 ≥ 2.5 반음 = 뜀. ⚠ 1저자 12-02 (hj01 교훈): 장 경계 · 물음 → 답 · 제목 앞뒤 이음매는 뜀으로 세지 않는다 (기준 ep01 에도 큰 높이 차 이음매가 적지 않다 · 값은 잣대에 따라 다름) · 다시 찍을 후보 = '이어짐' 짝만 · 다시 찍은 판은 높이만 보지 않고 문장 안 쉼 · 끝 꼬리 · 빠르기도 보고 고른다 (도구 = 이음매 종류 `avi_audio.joins` (제목 = 대본 줄 role 'title') · 판 고르기 관문 `avi_typecast.take_verdict` = 쉼표 없는 자리 쉼 < 0.15 s · 안 잘림 · 끝 꼬리 ≤ 편 p90 · 빠르기 ≥ 편 p10 을 통과한 판 (지금 판 포함) 중에서 높이 · 통과한 판이 없으면 지금 판 · 12-08 · §16 #10).
 5. 다시 찍기 — 뜀마다 이웃 기하평균에서 더 먼 문장 하나 (거의 같으면 뜀이 더 많은 문장 · 첫 · 끝 문장은 이웃이 하나뿐) · 2 판씩 × 2 회 · 지금 판과 새 판 중 이웃 높이에 가장 가까운 판을 쓴다.  뜀 0 이면 멈춘다.
 6. 끝말 고침 — 다시 찍기 2 회 × 2 판 (원래 판까지 다섯 판) 을 다 썼는데도 튀는 문장 (보고의 '끝말 고침 후보') 만.  **뜻 그대로 끝말만 차분하게** (예 '~거죠' → '~셈입니다' · '~죠' → '~ㅂ니다') · 끝말 바꿈이 원인 주장을 만들거나 (예: 부연을 '…때문' 으로) 숫자 · 부정 · 가설 · 범위를 바꾸면 뜻이 바뀐 것 → S4 (1저자) · `build_scenes.py` 의 그 줄만 고친다 (자막이 따로 적힌 줄은 자막도) → 대본 글이 바뀌었으니 새 사본 해시 + S4 규칙 다시 (그 문장 · 양옆 전환 · 첫 질문 · 끝 답 · §4-1) → `avi.py tts` → `avi.py plan` → voice-auto 한 번 더 (그 문장 + 앞뒤가 원장과 안 맞게 되어 다시 만들고, 다시 찍기 횟수는 0 부터 · 글자 예산은 0 부터가 아니라 이어 쓴다 — 아래 예산 원장).  이미 차분한 꼴 (~ㅂ니다 · ~다) · 이어지는 말 (~는데요 · ~고요) · 물음은 끝말을 바꾸지 않는다.  명령은 글을 고치지 않는다.
 7. 남은 작은 뜀 (< 3.5 반음) = 그대로.  두 번째 voice-auto 뒤에도 남은 큰 뜀 (≥ 3.5 반음) = 더 돌리지 않고 보고 (1저자 귀).
@@ -267,7 +267,7 @@ v3 가 S7 수치 점검을 지난 뒤에도 1저자가 끝소리 · 한 문장�
 - 판정문 문장 그대로: “저자 지적 위치는 지표와 관계없이 청취 목록에 넣는다. 위치마다 원음·수정음·앞뒤 문장과 수용된 대조 한 곳을 짝짓고 수정·유지·미판정을 기록한다. 자동 보고에는 측정 범위와 표본 부족을 표시한다. 귀 확인 전의 처분은 ‘수치 개선·청취 대기’로 적는다.”
 - 도구 = §7 표의 청취 후보 세 줄 (정본 · 편별 · 미측정 + 판) · 정상 강조 · 어미는 보존한다 · 전체 −14 LUFS 는 세 국소 문제를 가르지 못한다.
 
-## 8. 촘촘한 장면 점검 (정본 S5 무음 미리보기 · S8 최종 렌더 · 0.5–1 초 간격 · 도구 자리 `docs/avi/tools/scene_check.py` — **아직 없음** · 지금은 `avi.py stills` + 작업 폴더의 프레임 대조표 스크립트)
+## 8. 촘촘한 장면 점검 (정본 S5 무음 미리보기 · S8 최종 렌더 · 0.5–1 초 간격 · 도구 = `docs/avi/tools/scene_check.py` (`avi.py scene-check` · 12-08 · 계획 점검 + `--video` 프레임 점검 · 아래 4 의 자동 검사 · 무게 막음 / 다듬기 / 표지) · 대조표 그림 = `avi.py stills` + 작업 폴더의 프레임 대조표 스크립트)
 
 왜: 영상 C (2:24–2:39) 가 말한 실패 — AI 가 검사 항목을 전부 통과했다고 보고했는데, 장면마다 사진 한 장씩만 보고 통과시켜 손이 책상 아래서 나오는 화면을 놓쳤다.  영상 B (6:23–6:34) 는 5 초마다 한 장 뽑아 같은 그림이 이어지는지 (지루함) 를 봤다.  ⇒ 우리는 **장면마다 한 장이 아니라 영상 전체를 0.5 s 간격으로 다 본다** (1 s 는 1저자가 허락한 긴 편만) + 움직이는 구간은 더 촘촘히.
 
@@ -320,7 +320,7 @@ v3 가 S7 수치 점검을 지난 뒤에도 1저자가 끝소리 · 한 문장�
 ## 11. 같은 지적이 두 번 오면
 
 1. `docs/avi/README.md` 규칙 표에 **한 줄** (날짜 · 계기 · 규칙) — 짧게.
-2. 가능하면 검사기에 그 반례를 **먼저** 넣어 막는다 (`docs/avi/tools/` — 대본 검사기 · 장면 점검기 자리는 아직 비어 있다 · 음성은 `avi_audio.py`).
+2. 가능하면 검사기에 그 반례를 **먼저** 넣어 막는다 (`docs/avi/tools/` — 대본 검사기 자리는 아직 비어 있다 · 장면 = `scene_check.py` · 음성 = `avi_audio.py`).
 3. 다음 판 보고에 "이번에 검사기로 막은 것" 한 줄.
 - 규칙만 적고 끝내지 않는다 — 영상 C (1:58–2:21) 가 말한 것: 규칙에 적어도 또 쓰더라 → 만든 뒤 프로그램이 한 번 더 본다 · 규칙은 두 번 넘게 고친 것만 짧게.
 
@@ -399,12 +399,12 @@ v3 가 S7 수치 점검을 지난 뒤에도 1저자가 끝소리 · 한 문장�
 - `webapp/test_video_page.py` (게이트 `scripts/check_all.sh` · CI `discipline.yml`) — 편 0 개 안내 · 등록부 깨짐 fail-closed · 경로 탈출 404 · Range 206 · 받기 머리 · srt → vtt · 토글 · 챕터 · 내부 배지 · INTERNAL 이름 거부 · zip-slip · 해시 어긋남 거부 · 템플릿에 자료 값 없음 · 공개 검사 규칙 (git 커밋 식별자 · 제작 표지 · 내부 숫자 수 경계) · 공개판 역할 (시청자 대본 · 공개 장면 · 제작 기록 뺌 · 등록도 같은 기준) · 내부판 그대로 · `docs/avi/tools` 옮긴 도구 (같은 폴더 모듈 · 음성 모델 도구 = 모듈 첫머리 torch 없음 · 홈 경로 없음) · 공개 보류 (다른 컴퓨터 = 404 · 이 컴퓨터 = 빨간 배지 · 까닭 · 장면 투영 · 캐시 열쇠 · 30 s TTL) · 판 대조 (MP4 길이 · 자막 수 · 자막 마지막 줄 · 자막 끝 ≤ MP4 · 장면 파일 문장 · 공개판 = 다 잼 · 검토 후보 = 미측정 기록) · 등록 = 공개판 판 대조 기록 필수 · 기록 없는 등록된 공개판 = 보류.
 - `webapp/app.py` 는 망 배치 봉인 32 파일 중 하나 — 고치면 등록 문서 둘 (`docs/reviews/lhs_network_batch_registration_20261007_g2.md` §9 · `docs/reviews/lhs_network_batch_registration_20261012_supp20.md` §9) 에 대기 지문 (`code_fp_pending`) 을 선언하고 `scripts/supp20_input_receipt.py --selftest` 를 확인한다.  영상 라이브러리 (`webapp/video_library.py`) 는 라우트 함수 안에서만 import 한다 (194 실행기 `DEP_LAZY_OFFPATH`).
 
-## 14. 자리 — 있는 파일 · 아직 없는 파일 (11-25 리포 판)
+## 14. 자리 — 있는 파일 · 아직 없는 파일 (11-25 리포 판 · 12-08 도구 덧붙임)
 
 있는 것:
 - `docs/avi/README.md` — 도구 값 (명령 인자 · 기본값 · 파일 자리) · §11 규칙 표 자리 (순서 · 단계 규칙의 정본 = 이 스킬 · 머리 정본 관계)
 - `docs/avi/series_plan.md` — 시리즈 · 편 목록 (§2 를 대신한다)
-- `docs/avi/tools/` — `avi.py` (plan · stills · render · tts · audio-prep · audio-qc · typecast · voice-auto · thumb · selftest) · `avi_style.py` (양식 값 · 글꼴 = `AVI_FONT_DIR`) · `avi_timeline.py` · `avi_render.py` · `avi_tts.py` · `avi_audio.py` (v3.1 — 문장 안 숨 줄이기 · 문장별 음량 · 대본 ↔ 음성 판 대조) · `avi_prosody.py` (S7 강약 · 이어지는 말 · 숨 · 대리 지표) · `avi_melo.py` (내부 자료 편 기본 로컬 TTS · MeloTTS-Korean · MIT) · `avi_xtts.py` (내부 자료 편 예비 로컬 TTS · XTTS-v2 · CPML · 모델 파일 11-25 지움 = 쓰려면 다시 받음) · `avi_typecast.py` (Typecast API · 키 = 세션 프록시) · `avi_voice_auto.py` (§7-1) · `avi_thumb.py` · `korean_text.py` · `ban_sweep_files.py` · 레퍼런스 측정 `audio_measure.py` · `ref_*.py`
+- `docs/avi/tools/` — `avi.py` (plan · stills · render · tts · audio-prep · audio-qc · typecast · voice-auto · thumb · silence-gate · scene-check · tc-stage · selftest) · `avi_style.py` (양식 값 · 글꼴 = `AVI_FONT_DIR`) · `avi_timeline.py` · `avi_render.py` · `avi_tts.py` · `avi_audio.py` (v3.1 — 문장 안 숨 줄이기 · 문장별 음량 · 대본 ↔ 음성 판 대조 · 12-08 — 이음매 종류 · 3 s 침묵 게이트 · 숨 줄이기 확인 · 문장 세기 창 (이득은 제안 파일만) · 듣기 목록) · `avi_prosody.py` (S7 강약 · 이어지는 말 · 숨 · 대리 지표 · 12-08 쉼표 없는 자리 쉼) · `avi_melo.py` (내부 자료 편 기본 로컬 TTS · MeloTTS-Korean · MIT) · `avi_xtts.py` (내부 자료 편 예비 로컬 TTS · XTTS-v2 · CPML · 모델 파일 11-25 지움 = 쓰려면 다시 받음) · `avi_typecast.py` (Typecast API · 키 = 세션 프록시 · 12-08 판 고르기 관문) · `avi_voice_auto.py` (§7-1) · `scene_check.py` (S5 · S8 장면 점검 · §8 · 12-08) · `avi_card.py` (장 카드 빌더 · full / overlay · 12-08) · `avi_tc_stage.py` (Typecast 무대 폴더 · §16 #7 · 12-08) · `avi_thumb.py` · `korean_text.py` · `ban_sweep_files.py` · 레퍼런스 측정 `audio_measure.py` · `ref_*.py`
 - `docs/avi/ep01_mixer/` (**9:22.9 판 글** · 11-25 낮 — 그 뒤 v3 · v3.1 · v3.2 의 글은 작업 폴더 · 공개 꾸러미는 MP4 와 같은 빌드에서 꾸린다 · §13-4) — `build_scenes.py` · `scenes.json` · `script.md` · `script_header.md` · `ep01.srt` · `timeline.json` · TTS 내보내기 넷 + `voice_audition.txt` · `tts_emotion_map.md` · `qc.md` (최종판 QC) · `final_check.md` + `final_check.py` · `qa_frames.py` · `rubric_ep01_v2.md` · `DECISIONS.md` (둘 다 공개 사본) · `thumbnail.png`
 - `scripts/avi_package_episode.py` · `scripts/avi_register_episode.py` · `webapp/video_library.py` — §13
 - `docs/video_reference/README.md` — 레퍼런스 목록 (빈 칸 = 1저자)
@@ -414,8 +414,8 @@ v3 가 S7 수치 점검을 지난 뒤에도 1저자가 끝소리 · 한 문장�
 - `docs/avi/rubric.md` — §9 기준표 정본 (지금 = 이 스킬 §9)
 - `docs/avi/pronunciation.md` — 읽는 법 사전
 - `docs/avi/<편>/` 의 `brief.md` · `sources.md` · `tts_sheet.tsv` · `description.md` · `qc_report.json` (ep01 은 `script_header.md` · `qc.md` 가 그 몫 일부)
-- `docs/avi/tools/lint_script.py` (대본 검사기 · §6 S2) · `scene_check.py` (§8) · 받아쓰기 (ASR) 대조 도구 (§7) · `tts_elevenlabs.py` (API 를 쓸 때만 · Typecast = `avi_typecast.py`)
-- 정본 S7 청취 후보 셋 (§7-2) 의 편 전체 순위 도구 — 지금 = ep01 v3.1 편별 도구 (`creak_all.py` · `end_jitter.py` · `census.py` · 리포 밖) · 다음 편에 쓸 수 없으면 미측정 (강약 · 이어지는 말 · 숨 = `avi_prosody.py` 로 옮김 · 11-25 J26)
+- `docs/avi/tools/lint_script.py` (대본 검사기 · §6 S2) · 받아쓰기 (ASR) 대조 도구 (§7) · `tts_elevenlabs.py` (API 를 쓸 때만 · Typecast = `avi_typecast.py`)
+- 정본 S7 청취 후보 셋 (§7-2) 의 편 전체 순위 도구 — ② 한 문장 음량 = `avi_audio.loudness` (12-08 · 청취 후보 + 창 이득 제안) · ③ 문장 안 저레벨 소리 = `avi_audio.breath_check` 의 숨 후보 수 (같은 규칙 · 문장마다 · 듣기 목록에는 안 올림 · 12-08) · ① 문장 끝 기계음 = 아직 ep01 v3.1 편별 도구 (`creak_all.py` · `end_jitter.py` · 리포 밖) — 다음 편은 미측정 (강약 · 이어지는 말 · 숨 = `avi_prosody.py` 로 옮김 · 11-25 J26)
 - `docs/avi/<편>/review/` — S3 · S4 대본 리뷰 기록 · S9b `final_flow_review.md` (ep01 = v3.3 판 검수 = 11-25 J27 반입 · v3.4 바뀐 곳 검수 = 본 세션 몫)
 - `docs/video_reference/<영상 ID>_transcript.md` — 전사 (지금 판 = 작업 폴더의 `reference_content/`)
 
@@ -460,8 +460,8 @@ v3 가 S7 수치 점검을 지난 뒤에도 1저자가 끝소리 · 한 문장�
 | 4 | 내부 자료 편 로컬 TTS 끝말 ('~었어요' 어색 = MeloTTS · 1저자 11-25) | MeloTTS 기본 · XTTS-v2 예비 | 새 로컬 TTS 시험 = MCP 스킬 2 단계 (12-01 ~) |
 | 5 | 레퍼런스 양식 (장 카드 · 샷 · 음악) | 1저자 답 대기 | 다음 편부터 (답 뒤) |
 | 6 | GPU 확인 (`nvidia-smi`) | 1저자 답 대기 | 로컬 TTS · 렌더 기계 고르기 |
-| 7 | v3.2 때 미룬 Typecast 무대 폴더 (작업 폴더 `v3_N/tc_stage/`) 를 도구로 고치는 일 | 판마다 손으로 만듦 | 2 차에서 |
+| 7 | v3.2 때 미룬 Typecast 무대 폴더 (작업 폴더 `v3_N/tc_stage/`) 를 도구로 고치는 일 | ✅ 12-08 도구 = `avi_tc_stage.py` (`avi.py tc-stage`) — plan (원장 판을 글로 맞춤: 그대로 · 옮김 · 글만 같음 · 새 줄 · 손 판) → build (만들 줄 + 앞뒤 문장 · 문맥 해시 = 편과 같음 · API 0) → `avi.py typecast <무대> --run --lines …` → import (해시 · 두 번 들임 거부 · 옮김 · 옛 판 = audio_in/replaced/ · 한 원장 · 남은 다시 만들 줄 보고) · 시험 10 | 다음 편에서 실제 끼우기 한 번 (실제 Typecast · 1저자 보고) |
 | 8 | 편별 Codex 반박 리뷰 (내용 포함) 시점 | YouTube 공개 = 안 함 (1저자 11-25 밤 · ep01) → 바깥 공개가 없어 지금은 열지 않는다 | 바깥 공개를 다시 정할 때 그 전에 한 번 (권고) · S11 줄에 적는다 |
 | 9 | S9b 입력 묶음 도구 (묶음 그림 · 잰 쉼 · 경계 · 해시) | 작업 폴더 스크립트 (리포 밖) · 성긴 칸 그림의 시각 표지가 반 칸 이르다 (8 s 칸에서 약 4 s · ep01 v3.4 S9b 조수가 찾음) | 고쳐서 리포 도구로 |
-| 10 | hj01 인계 교훈 (12-02 · 제안 22 · 1저자 Q1–Q5 *"권고대로"*) | 글 고침 = 맨 위 12-02 결정 줄 · S2b · §4-3 · §4-8 · §7 쉼 · §7-1 이음매 · S11 조건부 승인 | 도구 고침 (시험 먼저) = 3 s 침묵 게이트 · 다시 찍은 판 고르기 (안 쉼 · 끝 꼬리 · 빠르기) · 숨 줄이기 켜짐 확인 · 문장 세기 창 · 듣기 목록 (줄 안 높이 폭 · 쉼표 없는 자리 쉼) · 꾸러미 '화면 출처 ⊂ 참고 문헌' · 장 카드 · 빌더 · S5 검사기 옮기기 (인계 검사 스크립트 = 리포 밖 · 방법만) |
+| 10 | hj01 인계 교훈 (12-02 · 제안 22 · 1저자 Q1–Q5 *"권고대로"*) | 글 고침 = 맨 위 12-02 결정 줄 · S2b · §4-3 · §4-8 · §7 쉼 · §7-1 이음매 · S11 조건부 승인 · ✅ 도구 고침 12-08 (시험 먼저 · 1저자 12-08 Q4) = 3 s 침묵 게이트 `avi_audio.silence_gate` · 이음매 종류 (장 경계 · 물음→답 · 제목 = 뜀 아님) · 판 고르기 관문 `avi_typecast.take_verdict` · 숨 줄이기 확인 `breath_check` (문장마다) + voice-auto 꺼짐 알림 · 문장 세기 창 `loudness` (청취 후보 + 이득 제안 파일만) · 듣기 목록 `listen` (`audio/listen_list.json` · 저자 지적 = `listen_marks.json`) · 꾸러미 '화면 출처 ⊂ 참고 문헌' (`video_library.source_refs_check` · 공개판 거부) + 공개판에서 빠지는 역할은 개수 검사 밖 · 장 카드 빌더 `avi_card.py` · S5 검사기 `scene_check.py` (방법만 · 렌더러 ↔ 점검기 개체 시각 = PIL 있는 파이썬에서 편 2 · 개체 420 · 다름 0) | 남은 것 = 숨 줄이기 값 (ep01 −10 / 0.18 ↔ hj01 −15 / 0.12 · 1저자) · 문장 이득 자동 적용 여부 (1저자 '자동 허용') · 장 카드 기본 꼴 (full + 음악 ↔ overlay · 1저자) · 빌더 검사 `lint_script.py` (hj01 행 18 앞 절 · 이번에 안 함) · 이번에 정한 잠정값 (이름 붙은 상수 · 다음 편 뒤 다시) = 듣기 목록 상위 10 · 세기 창 앞뒤 3 문장 · 쉼표 없는 쉼 0.15 s · 쉼표 자리 허용 2.5 음절 · 12 % · 숨 확인 허용 3 dB |
 | 11 | ep01 손 튜닝 → 자동 규칙 (Q5) | 1저자 12-02 권고대로 | ep01 기록 (판 고르기 · line_gain · 감정 설정) 에서 먼저 뽑고, 모자라면 1저자에게 짧게 묻는다 |

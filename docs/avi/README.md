@@ -91,17 +91,20 @@
 
 | 파일 | 하는 일 |
 |---|---|
-| `avi.py` | 명령 진입점 (`plan · stills · render · tts · audio-prep · audio-qc · typecast · voice-auto · thumb · selftest`) · numpy 스레드 1 개 고정 |
+| `avi.py` | 명령 진입점 (`plan · stills · render · tts · audio-prep · audio-qc · typecast · voice-auto · thumb · silence-gate · scene-check · tc-stage · selftest`) · numpy 스레드 1 개 고정 · 12-08: `audio-qc` = 3 s 침묵 게이트에 걸리면 종료 코드 1 (나레이션) · `silence-gate <wav · mp4>` = 0 통과 · 1 걸림 · 2 못 잼 |
 | `avi_style.py` | 측정한 색 · 글꼴 (`AVI_FONT_DIR`) · 자막 크기 · 종이 결 배경 |
 | `avi_timeline.py` | 문장 → 말 구간 → 자막 구간 → 장면 구간 · 시간 닻 (`LINE~낱말+0.3` 등) · SRT · 그림 개체의 상대 경로를 편 폴더 기준으로 푼다 |
 | `avi_render.py` | 개체 (원 · 점 무리 · 글 · 큰 숫자 · 선 · 칠 · 상자 · 사람 · 혼합기 · 묶음 · 그림) → 3 배 초표본 스프라이트 → 프레임 합성 → ffmpeg 파이프 (바뀐 프레임만 새로 그림) |
 | `avi_tts.py` | TSV · ElevenLabs · 평문 · SSML · 오디션 · script.md |
-| `avi_audio.py` | 음성 받기 · 문장 정렬 (동적 계획법) · 쉼 다시 맞춤 · BS.1770-4 음량 · 참 최고점 제한기 · 음악 섞기 · QC · 합성 시험 · v3.1 (11-25) = 문장 안 숨 줄이기 (`voice_model.breath_db`) · 문장별 음량 (편 폴더 audio_in 의 `line_gain.json` · 그 판 sha256 일 때만) · 대본 ↔ 음성 판 대조 (다르면 멈춤) |
-| `avi_prosody.py` | 스킬 S7 강약 · 이어지는 말 · 숨 — 대리 지표 (강조 낱말 높이 · 세기 · 이음 쉼 · 긴 문장 숨 · 문턱 = ep01 v2 경험값 · 듣기 확인 = 1저자) · `avi_audio.qc()` 가 부른다 |
+| `avi_audio.py` | 음성 받기 · 문장 정렬 (동적 계획법) · 쉼 다시 맞춤 · BS.1770-4 음량 · 참 최고점 제한기 · 음악 섞기 · QC · 합성 시험 · v3.1 (11-25) = 문장 안 숨 줄이기 (`voice_model.breath_db`) · 문장별 음량 (편 폴더 audio_in 의 `line_gain.json` · 그 판 sha256 일 때만) · 대본 ↔ 음성 판 대조 (다르면 멈춤) · 12-08 (스킬 §16 #10) = `silence_gate` (3 s 넘는 침묵 · 끝 5 s 와 장 카드 자리 (card_before='full') 빼고 · 문장 안 / 사이 구분) · 이음매 종류 `join_kind` (장 경계 · 물음→답 · 제목 = 뜀으로 세지 않음) · `breath_check` (숨 줄이기가 문장마다 실제로 됐나 = 원 음성 ↔ 나레이션에서 다시 잼) · `loudness` (문장 세기 창 = 문장마다 LUFS · 이웃 두 문장 평균과 ≥ 2.5 LU = 청취 후보 · 앞뒤 3 문장 중앙값 ± 1.5 LU 밖 = 이득 제안 → audio/`line_gain_proposal.json` 만 · `line_gain.json` 은 안 씀 · 자동 적용 = 1저자) · `listen` (듣기 목록 audio/`listen_list.json` = 저자 지적 (편 폴더의 `listen_marks.json`) · 문장 안 높이 폭 상위 10 · 쉼표 없는 자리 쉼 상위 10 · 세기 튐 · 이득 제안 · 처분 칸) |
+| `avi_prosody.py` | 스킬 S7 강약 · 이어지는 말 · 숨 — 대리 지표 (강조 낱말 높이 · 세기 · 이음 쉼 · 긴 문장 숨 · 문턱 = ep01 v2 경험값 · 듣기 확인 = 1저자) · `avi_audio.qc()` 가 부른다 · 12-08 `nocomma_gaps` = 문장 안 쉼 중 대본 쉼표 자리 (음절 위치 어림) 에 없는 것 |
 | `avi_melo.py` | 내부 자료 편 기본 로컬 TTS — MeloTTS-Korean (MIT · 화자 KR 하나 · 1저자 11-25 = 빠르기 1.2 · 문장 통째 `--speed 1.2 --no-split` · 한국어 BERT 라이선스 표기 없음 → 내부 자료 편 전용 · 다른 언어 앞단 9 = 대역) · venv · 캐시 · 소스 = 리포 밖 (`HF_HOME` · `NLTK_DATA` · `AVI_MELO_SRC`) · torch 는 함수 안에서만 |
 | `avi_xtts.py` | 내부 자료 편 예비 로컬 TTS — XTTS-v2 (CPML 비상업 · 내부 자료 편 전용 · 한국어가 외국인 억양으로 들린다 · 1저자 11-25) · 모델 · venv = 리포 밖 (`AVI_XTTS_MODEL_DIR` · 모델 파일 11-25 지움 = 쓰려면 다시 받는다 · 승인된 모델 받기는 대본 전송이 아니다) · 클립 지표 (끝소리 거칠기 대리 · 음량) · torch 는 함수 안에서만 |
-| `avi_typecast.py` | Typecast 문정 API (smart · 빠르기 1.0) — 문장마다 wav · 원장 (글 · 앞뒤 문장 · 빠르기 · 방식 · 파일 해시) · 다시 찍기 · 내부 자료 편 거부 (폴더 · episode · 제목 이름) · 키는 세션 프록시가 넣는다 (코드 · 리포에 키 없음) |
-| `avi_voice_auto.py` | 음성 단계 자동 판단 (위 '음성 단계 자동 판단' · 스킬 §7-1) — 만들 줄 · 이음매 · 다시 찍기 · 글자 예산 지킴 · 보고 |
+| `avi_typecast.py` | Typecast 문정 API (smart · 빠르기 1.0) — 문장마다 wav · 원장 (글 · 앞뒤 문장 · 빠르기 · 방식 · 파일 해시) · 다시 찍기 · 내부 자료 편 거부 (폴더 · episode · 제목 이름) · 키는 세션 프록시가 넣는다 (코드 · 리포에 키 없음) · 12-08 판 고르기 관문 `take_verdict` (쉼표 없는 자리 쉼 0 · 끝 잘림 없음 · 끝 꼬리 ≤ 편 p90 · 빠르기 ≥ 편 p10 → 통과한 판 중 이웃 높이에 가장 가까운 판 · 통과한 판이 없으면 지금 판 그대로 + 보고 · 못 잰 칸 = '미측정' 으로 적고 걸림으로 치지 않음 · 원장 `take_check`) |
+| `avi_voice_auto.py` | 음성 단계 자동 판단 (위 '음성 단계 자동 판단' · 스킬 §7-1) — 만들 줄 · 이음매 · 다시 찍기 · 글자 예산 지킴 · 보고 · 12-08 = 다시 찍기 대상 = 이음매 종류 '이어짐' 만 · 뜀으로 세지 않은 큰 차 따로 보고 · 숨 줄이기 꺼짐 알림 · 3 s 침묵 게이트 결과를 보고 · `DECISIONS.md` 줄에 |
+| `scene_check.py` | **S5 · S8 장면 점검 (12-08 · 리포 판 · 인계 검사 스크립트는 방법만)** — 시간표 · scenes.json 에서 (PIL 없이 · 렌더러와 같은 나타남 / 사라짐 규칙) 걸림을 무게로 (막음 · 다듬기 · 표지): 닻 · id · keep · 샷 뒤 바뀜 · 깜빡 (< 0.6 s) · 말하는 중 빈 화면 · 정지 > 5 s · 출처 없는 숫자 · 자막 (길이 · 마침표 · 말 밖 · 늦음 · 틈) · 가장자리 · 자막 가림 · 사라짐 겹침 · 문장꼴 제목 · 장 카드 길이 · 썸네일 — `--video` 면 MP4 칸 (ffmpeg → numpy) 으로 정지 · 깜빡 · 빈 화면 · 가장자리도 · 출력 `scene_check.md` · `.json` · 막음 있으면 종료 코드 1 |
+| `avi_card.py` | **장 카드 빌더 (12-08)** — `apply_cards(EP, mode="full" · "overlay")` 를 `build_scenes.py` 에서 · full = 레퍼런스 꼴 (4.0 s · 점 줄 + 명사구 제목 · 그 장 앞 카드 샷 · 앞 쉼 늘림 · `card_before='full'` · 음악 없으면 알림) · overlay = hj01 겹침 꼴 (그 장 첫 샷 위쪽 · 제목 ≥ 1.5 s · 앞 쉼 > 1.2 s 면 알림) · 기본 꼴 = 1저자 |
+| `avi_tc_stage.py` | **Typecast 무대 폴더 (12-08 · 스킬 §16 #7)** — `plan` (원장 판을 글로 맞춤: 그대로 · 옮김 · 글만 같음 · 새 줄 · 손 판) → `build <편> <무대>` (만들 줄 + 그 앞뒤 문장 · smart 문맥 해시 = 편과 같음 · API 0 · `stage.json`) → `avi.py typecast <무대> --run --lines …` → `import <무대>` (대본 · 원장 해시 대조 · 두 번 들임 거부 · 옮김 · 옛 판 = audio_in/replaced/ · 한 원장 · 남은 다시 만들 줄 보고) |
 | `avi_thumb.py` | 썸네일 (numpy 광선 추적으로 그린 분말 물체 · 부드러운 그림자) |
 | `korean_text.py` | 숫자 · 영어를 읽는 꼴로 · 음절 수 |
 | `ban_sweep_files.py` | 리포 밖 파일 (대본 · 자막 · 설명란 초안) 의 철회값 스윕 — 리포 `--ban-sweep` 과 같은 등록부 · 같은 정규화 |
@@ -112,7 +115,7 @@
 - 움직임 (레퍼런스에서 잰 꼴): `fade` (나타남) · `pop` (작게 시작해 커짐) · `draw` (선 그어짐) · `grow` (막대 자람) · `count` (숫자 세어 올라감 0.9 s · 색 연보라 → 남보라) · 점 무리 `stagger` (0.02–0.04 s 간격) · `moves` (옮겨 감) · 다음 장면에서 `keep` (같은 개체가 새 자리로 미끄러짐 = 레퍼런스의 magic move) · `dim` (흐려져 배경이 됨) · 장면이 바뀌면 남기지 않은 개체는 0.3 s 에 사라진다.  자막은 컷으로 바뀐다.
 - 시간 닻: `s03_l05` (문장 시작) · `s03_l05@0.5` (말 구간 절반) · `s03_l05~무게는` (그 낱말을 말하는 때 — 음절 위치로 어림) · `s03_l05$` (문장 끝) · 끝에 `+0.4` / `-0.2` 초.
 - 렌더 부하: ffmpeg `-threads 1` 기본 (`--threads` 로 바꿈) · 한 번에 하나만 · 게이트가 도는 기계에서는 `nice -n 19`.  무음 미리보기 8 분 ≈ 10–15 분.
-- 시험: `python3 -I tools/avi.py selftest` (합성 음성으로 정렬 ≤ 0.06 s · 쉼 다시 맞춤 · −14 LUFS · 참 최고점 · QC 보고 · 이음매 + Typecast · voice-auto 를 가짜 API 로 — 11-25 PASS 53 · 작업 폴더 · 리포 사본 둘 다 · 네트워크를 끊고 돌려 실제 호출 0 · 11-25 J26 리포 사본 = `avi_audio` v3.1 + `avi_prosody` 옮긴 뒤 PASS 77) — 산출물은 `tools/` 옆 `selftest/` 에 쓴다 (리포에서는 `.gitignore` · 가짜 API 임시 폴더는 끝에 지운다).
+- 시험: `python3 -I tools/avi.py selftest` (합성 음성으로 정렬 ≤ 0.06 s · 쉼 다시 맞춤 · −14 LUFS · 참 최고점 · QC 보고 · 이음매 + Typecast · voice-auto 를 가짜 API 로 — 11-25 PASS 53 · 작업 폴더 · 리포 사본 둘 다 · 네트워크를 끊고 돌려 실제 호출 0 · 11-25 J26 리포 사본 = `avi_audio` v3.1 + `avi_prosody` 옮긴 뒤 PASS 77 · 12-08 #10 · #7 도구 뒤 = 여섯 모듈 (`avi_audio` · `avi_typecast` · `avi_voice_auto` · `scene_check` · `avi_card` · `avi_tc_stage`) PASS 149 · SKIP 1 (렌더러 시각 대조 = PIL 이 있는 파이썬에서만 돈다 · 12-08 PIL 있는 3.12 venv 에서 `scene_check.py --selftest` = 23/23 · 렌더러 ↔ 점검기 개체 시각 = 편 2 · 개체 420 · 다름 0) · 보고서 안 경로는 보고서 폴더 기준 = 리포 `check_doc_refs` 가 docs/avi/<편>/ 아래 보고서도 읽기 때문) — 산출물은 `tools/` 옆 `selftest/` 에 쓴다 (리포에서는 `.gitignore` · 가짜 API 임시 폴더는 끝에 지운다).
 
 ## 4. 말 빠르기 모형 (무음 미리보기)
 
