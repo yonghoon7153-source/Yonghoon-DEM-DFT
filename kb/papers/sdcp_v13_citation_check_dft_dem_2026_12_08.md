@@ -208,3 +208,5 @@ evidenceScope: single-source
       ⇒ **맞음** (위 '반만 맞음' 을 고친다) — ¶63 문장 *'counting the distinct conductive entities within a … shell surrounding each AM particle'* 이 그 방법 그대로다 (입자마다 · 경계에서 정한 폭 안 · 서로 다른 개체 · 접촉으로 부름) ·
       폭만 다르다 — 그쪽은 최대 3 화소 = 60 nm (체비쇼프 · 2D 단면) · 0.15 µm 는 그 논문 값이 아니다 (방법 인용으로 맞음).
     [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
+  · ⏩ 사용자 12-08 *'마지막으로 이거 남았는데'* (SI Table S1 'Ref. S1' · 'Ref. S2' 반만 맞음) → 칸마다 논문 하나가 모자란다: S1 칸 QE = 본문 [55] (Giannozzi 2009) · S2 칸 U 6.2 = Moore 2024 (위 [56] 대체 권고와 같은 논문 · Table I Ni MP Ueff 6.2) ·
+    §3-1 의 '또는 QE · Jain 을 SI 목록에 더함' 은 이제 틀리다 (Jain 2011 에 6.2 없음) · 'Ref. 55, S1' · 'Ref. S2, 56' 은 [56] 을 Moore 로 바꾼 뒤에만 맞음 (SI 목록에 새로 넣으면 등장 순서 번호라면 S3 뒤가 밀린다).
