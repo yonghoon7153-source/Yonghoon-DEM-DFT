@@ -34,3 +34,5 @@
 | Alt. stiffness law (E/d) | `0.849` | `0.689` | `25.06 / 36.36` |
 | LEFM √2 strength form | `0.780` | `0.699` | `39.30 / 56.23` |
 | 2× box size (20.7 µm, 8× vol.) | `0.769` | `0.696` | `27.41 / 39.38` |
+
+> `[표지 12-08 · REQ03B 고침 계획 Q10]` 이 폴더의 req03_trackB_pellet_summary.json 은 같은 54 런의 **후처리 파생 요약** (최상위 칸 13) 이다.  러너가 직접 쓴 원 요약 (칸 8) 은 agy 원자료 묶음 ZIP 의 pellet_54/ 에만 있다 — 이름이 같아 혼동하기 쉽다 (값 차이 아님 · `docs/reviews/req03b_xchk_fix_plan_20261208.md` §4).
