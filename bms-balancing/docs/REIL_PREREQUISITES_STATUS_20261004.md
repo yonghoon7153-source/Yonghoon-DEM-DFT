@@ -4507,3 +4507,26 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
 - **C4-B:** 결과 검토 (`REIL-C4A-RUN-RESULT`) 회신을 받은 뒤 요청서 작성을 시작한다 (1저자 "ㄱㄱ"). 지금 있는 것은 `scripts/reil_c4_hb.py` 의 `run_phase_b` 등 계산 부품뿐이고 C4-B 의
   실행기 · launcher · 판정기는 없다 — C4-A 처럼 범위안부터. 그 전까지 C4-B 의 승인 0.
 - **지금 상태:** 실행 0 (C4-A 는 §168 에서 끝) · C4-B 0 · COMSOL 보류 그대로.
+
+## §170 C4-A 실행 결과 검토 (`REIL-C4A-RUN-RESULT`) — agy 회신 반입 · 대조 ([agy · 대조 중] `ACCEPT` · 조건 0 · 비차단 셋 재현됨) · §169 의 1저자 결정대로 결과 수용 · C4-B 범위안 착수
+
+- **회신 (1저자가 올림 · 2026-12-08):** `AGY_REIL-C4A-RUN-RESULT_review.zip` (29,320 B · sha256 `b476a9cc8444594719b581c0d24b7ae193d7cfb0c4fe873e2ce2d36bd82d98ee` = 회신 본문의 값) ·
+  5 파일 · testzip 통과 · 경로 넘김 · 링크 · 코드 0 · 비밀 검사 hits 0 · `PROMPT_RECEIVED.txt` = 새 판 붙여 넣기 본문 (대상 `e17047d`) 과 바이트가 같다. 보존
+  `reviews/review_reil_c4a_run_result_20261208/agy/` (ZIP + originals/ · 보존 규칙 커밋 `11df736` 먼저). 회신의 로컬 경로 (검토자 기계의 사용자 이름) 는 앞 회신 · 요청 문서에도 이미 있어 바이트
+  그대로 둔다.
+- **판정 (VERDICT.json):** `ACCEPT` · 대상 `e17047d2…` · 하드 차단 0 · 조건 0 · 비차단 `RUN-N1`–`N3` (P3). Q1–Q7 모두 예 / 없음 · Q8 = 조건 없이 `ACCEPT`. 검토자의 독립 재계산: 증거 50 파일
+  45,874,976 B · tree `a0e845ce…` (cd650f0 = e17047d) · 50 / 50 blob · `00_start.txt` 12 / 12 · 판정기 57 항목 · check5 45,810,846 B · a 커밋 원장에서 자른 §167 = `995faa45…` · h1 상한
+  15.7285 s · ROWS_A = STORE_A 7,040 행 전수 · stderr 72,128 줄 전수 분류.
+- **대조표 (한 창):**
+
+  | 지적 | agy | 우리 재현 | 처분 |
+  |---|---|---|---|
+  | `RUN-N1` | COMPLETED 7,040 행의 안쪽이 갈린다 (converged 5,141 · solver_error 1,899) — C4-B 입력 설계에 반영 | **재현됨** — `run/ROWS_A.json`: `status` 0 (메시지 "The lower bound for the trust-region radius has been reached") 5,141 행 · `error` (kind `local` · "cannot reshape array of size 0 into shape (0,newaxis)") 1,899 행 (27 %) · 오류 행은 **모두 `J_V` 계열** · 55 unit 중 22 unit 에 섞여 있고 (전부 오류인 unit 0) 그 22 unit 은 모두 인계 목록 안 | C4-B 범위안의 첫 질문으로 올린다 (원인 — 구현 결함인지 자료 · 모형의 성질인지 — 과 인계 행의 처리) · 이 실행의 판정은 그대로 |
+  | `RUN-N2` | git 밖의 세션 기록 (배경 실행의 반환 알림 · 가리지 않은 원본 `expand.py` · 밝힐 것 1–4 의 실시간 호출) 은 요청자 보고로 구분 | 해당 — 커밋된 기록과 모순 없음 | 기록 |
+  | `RUN-N3` | stderr 9,526,048 B · 72,128 줄 = np.gradient `RuntimeWarning` 쌍 100 % · traceback 0 — C4-B 규모에서 크기 · 출력 잡기 고려 | **재현됨** (RuntimeWarning 36,064 줄 + 코드 줄 36,064 · `_function_base_impl.py` · Traceback 0) | C4-B 범위안에 넣는다 |
+
+  - 사소한 어긋남 (판정에 영향 없음): 회신 본문이 구현 증거 폴더의 tree 를 또 39 자 (`2f6ba6d9e961098d77eb…` — 한 자 빠짐) 로 적었다 — 실제 `2f6ba6d9e961098d977eb5fe53005caac1f001ff` (§166 과 같은 옮겨 적기 실수).
+- **처분 (1저자 · §169 "agy 회신오고 요청서는 ㄱㄱ하자"):** 회신이 조건 없는 `ACCEPT` 이므로 §169 의 결정대로 C4-A phase_a 실행 1 회의 결과 (증거 `evidence/reil_c4a_20261208/` · 원장 §167 ·
+  §168) 를 유효한 실행 기록으로 수용하고, 인계 목록 55 unit 을 **C4-B 의 입력 후보로 기록**한다 (C4-B 승인 아님). 다음 = C4-B 범위안 (문서만 · 실행 0) — 실행기 · launcher · 판정기가 아직
+  없어 C4-A 처럼 범위안부터 · 첫 질문 = `RUN-N1` 의 오류 행 · `RUN-N3` 의 stderr.
+- **지금 상태:** 실행 0 · C4-B 승인 0 · COMSOL 보류 그대로.

@@ -1,0 +1,78 @@
+{
+  "request_id": "REIL-C4A-RUN-RESULT",
+  "reviewer": "AGY",
+  "target_commit": "e17047d25d3ea77b15cce80c16c2f4da5e304815",
+  "verdict": "ACCEPT",
+  "independence_note": "Independent adversarial static and record-crosscheck review at XHigh reasoning strength on branch claude/14-gate-code-review-9qkx05 solely on target commit e17047d25d3ea77b15cce80c16c2f4da5e304815, its local ancestor chain from prior-round d911240a4ad7f973838e96f4e94a12731c15a355 (including approval commit a=12653e62eb38232a80dcfa734d83e8d064ec5a81, evidence commits b=8e6d1d07, c=257ef74e, g=71f23dcc, r=cd650f08, and §168 commit 9d3d7041), and git diff against sealed implementation commit ede0168ec15e74263f500a6406f3073be8eda32d — all exported read-only from the local repository (/home/yonghoon71/Yonghoon-BMS/.git) with zero git fetch/clone or network access. Inspected zero commits after e17047d25d3ea77b15cce80c16c2f4da5e304815, zero Codex verdicts, and zero Claude synthesis drafts for this round. Executed or imported zero supplied scripts, shell lines, fixed commands, outer/judge/end_writer drafts, launcher, run-a, RES-IF1 tool, tests, or run_tools copies; performed zero venv/pip/install, zero real-data opening, zero COMSOL execution, and zero repository edits/commits/branches/PRs.",
+  "answers": [
+    {
+      "qid": "Q1",
+      "answer": "YES; disclosures 1-4 in §168 do NOT alter the verdict (원자료 대조 · 요청자 보고 구분). Commit history (12653e62 -> 8e6d1d07 -> 257ef74e -> 71f23dcc -> cd650f08 -> 9d3d7041), 02_restore/02_git.txt (r5-r9 rc=0 with REIL_C4A_GIT_PRECHECK ok before r7), 03_read_path.json (r0 12:47:30Z -> r2 12:49:08Z before T_a 12:49:30Z, clone_command_executed=false), 00_overall.json, 00_start.txt, b9/b10, c1-c7, g0/g1/g3, h1, and run_tools copies (expand.py, build_ledger167/168.py, list_{b,c,g}.txt) all align with v2 §4/§7-3/§8 with 0 retries and 0 ledger changes from a through r. None of §168 disclosures 1-4 changes validity: (1) duplicate read-only check calls (b x5, c x1) wrote 0 bytes and matched identically; (2) correcting the manual-check key lookup from stage to stage.terms was read-only and matches 07_phase_a.meta.json:363-370; (3) post-g3 read-only fetch/rev-parse occurred outside the budget window (budget verified solely from 08_g3_return_1.txt, matching E1 §116 precedent); (4) skipping add_repo's suggested clone and colon-name commands strictly followed v2 §5-1. Session-ephemeral elements (unredacted SP expand.py line 23 and live tool-return stdout) remain explicitly tagged 요청자 보고 (RUN-N2)."
+    },
+    {
+      "qid": "Q2",
+      "answer": "YES (원자료 대조; live background shell-tool return notification = 요청자 보고). Independent raw-file verification confirms 07_phase_a.judge.json verdict='MATCH', execution_validity=true, 57/57 items ok, failed=[], and all underlying raw records match: 00_overall.json, launch_epoch 1796734354, outer_start epoch 1796734354.283499 (S0 - launch_epoch = 0.283 s <= 60 s; deadline = S0 + 28800 <= T_end - R), outer_end rc=0, outer_rc.txt='0\\n', 0 B outer_stderr.txt and wrapper_output.txt, outer_stdout.txt exact summary JSON, watch_1.begin -> watch.json (k=1, state='published', observed_epoch 1796735401.993 <= deadline), leftover_1.json (alive_count=0, rows=[], errors=[], sid=739, sid_error=null), meta.json (stage.complete=true, 6/6 stage.terms true, precheck_ok=true, postcheck.ok=true, child.rc=0, timed_out=false, group='empty', deadline_hit=false, head_start==head_end==8e6d1d074b60b5a25115663918e00f51424bfb78, check4 45,797,534 B <= 1 GiB), check5 exact match (45,810,846 B == b+c minus judge.json), precheck.json (ok=true, 0 problems, 0 approval_problems, modules 7/7, frame 4/4, extra 2/2, data 2/2), and run/END_RECORD.json (validity.valid=true, reasons=[], 12/12 run/ files)."
+    },
+    {
+      "qid": "Q3",
+      "answer": "YES (원자료 대조) — zero mismatches across all 4 evidence commit gates and every SHA chain. All 50 evidence files in evidence/reil_c4a_20261208/ match git ls-tree blob SHA-1s (50/50) and tree a0e845ce621397e4a1073fa90a7c117325673942 (identical at cd650f08 and e17047d2). Commits b (8e6d1d07, 14 files, 117,683 B), c (257ef74e, 29 files, 45,726,537 B), g (71f23dcc, 5 files, 28,380 B), and r (cd650f08, 2 files, 2,376 B) are disjoint, complete, match list_{b,c,g}.txt and v2 §7-1, and stay under 50 MiB/file (max STORE_A.json 13,224,168 B) and 100 MiB/commit. All 12/12 SHAs in 00_start.txt (15 lines) match disk bytes and v2 §1-1 (including ledger at commit a 12653e62 = 15c698c9...); 00_{outer,judge,end_writer}.py match the 3 v3 FRAME drafts byte-for-byte; all SHAs in 06_end.json, END_RECORD.json (10 files), stdout.log (11 files), and outer/watch cross-links match with 0 discrepancies; independent 60-file scan finds 0 secret/URL-account/raw-data/disallowed-extension hits; .gitattributes -text rules precede the bytes."
+    },
+    {
+      "qid": "Q4",
+      "answer": "YES (원자료 대조) — independent re-computation matches 09_postrun.json (h1) and 08_gate_post.json (g0) identically. Slicing §167 from commit a (12653e62) ledger bytes (sha256 15c698c9f79cc04b34b8dc496b92e48f38e3971875524c9c3d30af46cfdaef31) yields 995faa4590fbfccde3afc5b2703f7e9cc5fa3b7fd08fdf3663d3cec607f13d54, matching HEADER.approval.section_sha256, IDENTITY.section_sha256 (both keys present), precheck.approval.section_sha256, judge.now, and 09_postrun.json (and confirming appending §168 added exact trailing '\\n' to §167 in the current ledger). STORE_A.json is present, matches sha256 9d05499e..., and all 55 handoff units end with phase_a_complete. Timing re-calculation confirms upper_bound_s = 15.728501 s (<= 300 s, basis='upper_bound'), diff_s = 0.876185 s, order_ok=true. Both b9 (02_gate.json) and g0 (08_gate_post.json) passed 8/8 checks with tool_sha256 ad0e38d5..., rc='0\\n', and 0 B stderr."
+    },
+    {
+      "qid": "Q5",
+      "answer": "YES (원자료 대조; non-blocking breakdown note RUN-N1). Independent parsing of all 12 run/ files confirms every figure reported in §168: 77 planned units (9,856 runs) = 55 executed units (7,040 rows in ROWS_A.json == exact value match in STORE_A.json['phase_a'], 128/unit, 100% state='COMPLETED', 0 NaN/Inf) + 22 NOT_RUN:ENDPOINT_GATE units (2,816 runs; J_Vs|A0|0..10 and J_Vs|A1|0..10, confirmed against HEADER.json['gates'] accepted=false for all 11 cells 0..10); 0 global stops; persistent_stop=null; 0 post-check failures across 12 waves in SUPERVISOR_A.jsonl (wave 1: 44 units, waves 2-12: 1 rho unit each; owned_alive_after=0, drain_ok=true); 55/55 unit_classes='완료' and P5='WITHIN_900'; measured window t_rec0 - t_run0 = 1556.971792 - 532.013733 = 1024.958 s (1,024.96 s, ~4% of 25,800 s); prep_exceeded=false; peak RSS 1.27 GB < 4 GiB. Non-blocking note RUN-N1: within the 7,040 COMPLETED rows, 5,141 are converged (valid) and 1,899 are solver_error (invalid:SOLVER_ERROR in J_V|A1 and J_V|A2 from util_LFP.py:184-185)."
+    },
+    {
+      "qid": "Q6",
+      "answer": "YES, as recorded C4-B input candidates only — NOT C4-B approval (원자료 대조 · 정적 추론). The 55-unit handoff list in END_RECORD.json['handoff']['units'] matches 07_phase_a.judge.json['handoff'], 06_end.json, 09_postrun.json, and STORE_A.json['phase_a'] identically (excluded={}), with every unit verified integrity_ok=true (structural=[]), phase_a_complete=true in STORE_A events, p4_ok=true, and p5='WITHIN_900' under valid execution_validity=true and handoff_allowed=true. When scoping C4-B in a separate request/approval, carry forward RUN-N1: the 22 J_V|A1 and J_V|A2 units each have 40-42 converged (valid) rows and 86-88 solver_error rows, while J_D|A0, J_V|A0, and rho|A0 (33 units) are 100% converged (128/128 each)."
+    },
+    {
+      "qid": "Q7",
+      "answer": "NONE — 0 blocking issues among all §168 disclosures (1-8) and §169 (원자료 대조 · 정적 추론). None triggers blocking criteria (a)-(e): zero fail-open, zero record/SHA/timestamp mismatch, zero skipped pre-execution check, zero secret/raw-data leakage, and zero modification to sealed code, tests, seals, or prior evidence. Only three non-blocking record/C4-B planning notes (RUN-N1..RUN-N3) are logged."
+    },
+    {
+      "qid": "Q8",
+      "answer": "Not needed — verdict is outright ACCEPT (0 blocking defects RUN-B* and 0 pre-acceptance conditions RUN-IF*; 3 non-blocking notes RUN-N1..RUN-N3 only). The REIL C4-A phase_a real-data execution 1x result (commit e17047d2, evidence tree a0e845ce621397e4a1073fa90a7c117325673942) is accepted as a valid execution record. This acceptance does NOT authorize C4-B execution, external release, or COMSOL resumption."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RUN-N1",
+      "ref": "Q5, Q6; bms-balancing/evidence/reil_c4a_20261208/run/ROWS_A.json, STORE_A.json, ROW_INTEGRITY_A.json; bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md §168 (L4486); scripts/reil_c4_h.py:624-638,861,1095-1105; scripts/reil_c4a_run.py:143,1373,1548",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Ledger §168 (L4486) reports the 7,040 executed runs as 'run_states COMPLETED 7,040' without showing the termination/witness breakdown inside ROWS_A.json / STORE_A.json: 5,141 rows are termination='converged' (witness='valid') and 1,899 rows are termination='solver_error' (witness='invalid:SOLVER_ERROR'). Specifically, J_D|A0 (1,408/1,408), J_V|A0 (1,408/1,408), and rho|A0 (1,408/1,408) are 100% converged, whereas J_V|A1 has 458 converged / 950 solver_error (40-42 converged per unit) and J_V|A2 has 459 converged / 949 solver_error (40-42 converged per unit); 100% of the 1,899 solver_error rows originate from util_LFP.py:184-185 (scipy.interpolate._polyint._reshape_yi ValueError: cannot reshape array of size 0 into shape (0,newaxis)). Under the sealed C4-A protocol (reil_c4_h.py:1095-1105, reil_c4a_run.py:143,1373,1548), solver_error is a valid COMPLETED category excluded from cost-sample medians (N5) and does NOT invalidate execution validity or the 55-unit handoff list; however, this breakdown is important factual context when designing C4-B.",
+      "min_fix": "No edit to C4-A evidence or verdict required. Carry this exact breakdown (5,141 converged vs 1,899 solver_error concentrated in J_V|A1 and J_V|A2, leaving 40-42 valid rows per unit in those 22 units) explicitly into the upcoming C4-B scope/request document (and optionally note it in the next ledger summary).",
+      "close_condition": "Accepted as non-blocking factual record / C4-B scoping input."
+    },
+    {
+      "id": "RUN-N2",
+      "ref": "Q1, Q2, Q7; bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md §168 (L4476, L4487-4495), §169 (L4503-4504); bms-balancing/evidence/reil_c4a_run_tools_20261208/README.txt, expand.py",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 요청자 보고",
+      "claim": "Three session-ephemeral audit assertions cannot be independently re-verified from git blobs alone and must remain explicitly labeled '요청자 보고' alongside the verified disk records: (1) manual-verdict-only item E113_V2_N1 (that the background shell tool returned exit notification 0 for c2 watch); (2) that the unredacted scratch script SP/c4a_run/expand.py (reported sha256 aa584ab2359fc50547b5dc5c9504ce86a637da7102bc15291fd4e68290e67fb2, 4,971 B) differed from the committed copy evidence/reil_c4a_run_tools_20261208/expand.py (79dbc912..., 5,002 B) solely at line 23 (ATTR commit attribution string); and (3) the live tool invocation transcript for §168 disclosures 1-4. All committed artifacts (02_git.txt, 00_overall.json, 07_phase_a.*, build_ledger167/168.py, list_{b,c,g}.txt, and git commit diffs) are 100% consistent with these reports.",
+      "min_fix": "No remediation required; preserve the explicit evidence-level distinction ('원자료 대조' vs '요청자 보고') in integrated campaign records.",
+      "close_condition": "Accepted as non-blocking static-review boundary disclosure."
+    },
+    {
+      "id": "RUN-N3",
+      "ref": "Q1, Q3, Q5; bms-balancing/evidence/reil_c4a_20261208/07_phase_a.stderr.log, run/WARNINGS.json; bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md §168 (L4488, L4490, L4493)",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Two minor operational observations for future C4-B execution planning: (1) independent full-file classification of 07_phase_a.stderr.log (9,526,048 B, 72,128 lines) confirms 100% consists of numpy.gradient RuntimeWarning pairs (36,064 warnings + 36,064 source lines; 0 tracebacks/other errors; WARNINGS.json n_total_sum=15,968,736 across 3 truncated keys) and stayed safely under the 50 MiB gate under U5(가), but larger C4-B workloads could approach the 50 MiB file gate if similar warning volume scales up; (2) §168 disclosures 1 (duplicate read-only x5/x1 calls to capture output) and 3 (extra post-g3 verification fetch/rev-parse) were zero-write and non-impacting, but capturing output cleanly on first invocation and formally listing any post-g3 verification command will keep C4-B execution transcripts strictly 1:1 with the fixed command table.",
+      "min_fix": "Consider stderr/warning volume sizing and clean single-pass output capture when drafting the future C4-B scope/request (zero change to C4-A records).",
+      "close_condition": "Accepted as non-blocking operational note for C4-B."
+    }
+  ],
+  "not_verified": [
+    "NOT_RUN: Reviewer execution or import of any supplied script, shell line, fixed command, outer/judge/end_writer draft, launcher_a, run-a, reil_c4a_env_gate.py, pytest, static check tool, or run_tools copy (expand.py, build_ledger167/168.py) — prohibited by static-review boundary.",
+    "NOT_EVALUATED (미확인 / 요청자 보고): Ephemeral host/session artifacts not stored in git — live background shell-tool completion notification for c2 (manual-only item E113_V2_N1), unredacted SP/c4a_run/expand.py (aa584ab2...), live SP/c4e1/data and SP/c4a_restore contents, live add_repo card interaction, and live host container/proxy state.",
+    "NOT_EVALUATED: Real-data file opening (LFP_Data.xlsx, util_LFP.py — absent from repo), scientific interpretation or acceptance of experimental optimization outcomes (explicitly out of scope per Q5), C4-B design/execution authorization, external release, and COMSOL calculations (paused)."
+  ]
+}
