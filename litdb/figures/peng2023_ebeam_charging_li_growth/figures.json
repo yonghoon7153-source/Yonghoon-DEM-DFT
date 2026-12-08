@@ -9,6 +9,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. In situ formation of Li metal from LLZO at room temperature. Schematic of the experimental process of Li metal growth on the surface of LLZO under (A) TEM and (B) SEM, respectively. (C) Sequential TEM images showing the Li growth and annihilation on the pure surface of LLZO at an electron dose rate of 50 e−/Å2 · s. (D) Sequential SEM images showing the lithium precipitation process from a clean surface of LLZO pellet.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    354.5,
+    297.0,
+    645.5
+   ],
+   "w": 1113,
+   "h": 1213,
+   "dpi": 300,
+   "src": "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.193,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -273,6 +294,35 @@
    "viewed_how": "2026-11-29 OpenAI API: input_image 첨부 (detail high · 긴 변 ≤ 2048 px) — 모델이 본 것은 digest 로만 확인"
   },
   {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9. XRD pattern of the LLZO pellet after polishing.",
+   "rotated_deg": 0,
+   "bbox": [
+    154.3,
+    144.1,
+    471.0,
+    338.3
+   ],
+   "w": 1321,
+   "h": 810,
+   "dpi": 300,
+   "src": "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+   "blank": 0.928,
+   "weak_gfx": {
+    "ink": 0.0584,
+    "thin": 13,
+    "dots": 0,
+    "items": 16,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS10",
    "kind": "figure",
    "label": "S10",
@@ -386,7 +436,8 @@
    "refs": [
     "p2",
     "p7"
-   ]
+   ],
+   "resolved": "gap_fill fig_1.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[f1].gap_fill"
   },
   {
    "key": "fS9",
@@ -397,7 +448,8 @@
    "near_miss": [],
    "refs": [
     "p10"
-   ]
+   ],
+   "resolved": "gap_fill fig_S9.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[fS9].gap_fill"
   }
  ],
  "table_caption_vote": [
@@ -412,6 +464,22 @@
    "above_adjacent": 0,
    "below_adjacent": 0,
    "caption_below": false
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1",
+    "fS9"
+   ],
+   "src": [
+    "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
+    "5a. Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

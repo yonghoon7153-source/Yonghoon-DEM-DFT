@@ -88,6 +88,27 @@
    "blank": 0.905
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 6,
+   "file": "fig_5.png",
+   "caption": "Fig. 5 Comparison of two approaches using two numerically generated 3D microstructures. Case A: microstructure with 2 µm particle size and ε = 35%. Case B: microstructure with 5 µm particle size and ε = 20%. For each case, a plot shows simulated EIS of eSCM along with the ﬁt using Eq. 4. The high-frequency intercepts with real axis in both cases are different to zero, which represent the ionic resistances from the separator layer. Each plot contains an inset showing the resulting electrode tortuosity factor τe and the corresponding symmetric cell conﬁguration. The cross-section and the tortuosity factor τ of these microstructures given by the eRDM are also presented. The pore networks separated into through-pores and dead-end pores are shown. Here, only open pores (connected pores) that possess less than 2% (arbitrary threshold value) of the total ﬂux density are considered as dead-end p",
+   "rotated_deg": 0,
+   "bbox": [
+    75.8,
+    71.9,
+    529.0,
+    373.7
+   ],
+   "w": 1890,
+   "h": 1259,
+   "dpi": 300,
+   "src": "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf",
+   "blank": 0.758,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f6",
    "kind": "figure",
    "label": "6",
@@ -180,7 +201,22 @@
      "page": 6,
      "text": "Figure 5 shows two speciﬁc cases where there is a good agreement in the tortuosity factor "
     }
-   ]
+   ],
+   "resolved": "gap_fill fig_5.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[f5].gap_fill"
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5"
+   ],
+   "src": [
+    "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

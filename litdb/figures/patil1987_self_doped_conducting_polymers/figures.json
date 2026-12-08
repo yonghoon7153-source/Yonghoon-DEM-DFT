@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 4,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Electronic (u.v.-visible) absorption spectra of cast films of P3-ETSNa (curve 1), of P3-ETSH (curve 2) and of the methyl ester of P3-ETS (curve 3).",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    56.8,
+    468.0,
+    306.8
+   ],
+   "w": 1950,
+   "h": 1043,
+   "dpi": 300,
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "blank": 0.971,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -26,6 +47,27 @@
    "dpi": 300,
    "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
    "blank": 0.985
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "Fig. 4. A series of spectra obtained from P3-ETSNa taken at different cell voltages in the relatively dilute doping regime; the cells consisted of a polymer film cast onto a trans- parent indium/tin oxide (ITO) glass electrode (anode), platinum counter electrode (cathode) and an Ag/Ag + reference electrode in acetonitrile with tetrabutylammonium perchlorate as electrolyte.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    324.0,
+    468.0,
+    571.1
+   ],
+   "w": 1950,
+   "h": 1031,
+   "dpi": 300,
+   "src": "8fd57b40-71._Selfdoped_conducting_polymers.pdf",
+   "blank": 0.942,
+   "gap_fill": "2026-12-09 --fill_gaps"
   },
   {
    "key": "f6",
@@ -54,6 +96,19 @@
    "tool": "tools/litdb/extract_figures.py --fill_gaps",
    "keys": [
     "f5"
+   ],
+   "src": [
+    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1",
+    "f4"
    ],
    "src": [
     "8fd57b40-71._Selfdoped_conducting_polymers.pdf"

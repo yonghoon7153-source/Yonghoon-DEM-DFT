@@ -419,6 +419,27 @@
    "blank": 0.883
   },
   {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 12,
+   "file": "fig_S16.png",
+   "caption": "Figure S16: Capacity required to induce short-circuit versus stack pressure for Li/Li6PS5Cl cells subject to single plating at 4 mA.cm-2 current density. The cells are different from those reported in Figure S14. Cells under 0.1 MPa (ambient pressure), 7 MPa, 10 MPa and 28 MPa short-circuited after plating 3.6 mAh.cm-2, 1.7 mAh.cm-2, 1.4 mAh.cm-2 and 0.9 mAh.cm-2 respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    30.0,
+    26.0,
+    576.0,
+    290.7
+   ],
+   "w": 2276,
+   "h": 1104,
+   "dpi": 300,
+   "src": "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
+   "blank": 0.987,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS17",
    "kind": "figure",
    "label": "S17",
@@ -590,7 +611,8 @@
    "refs": [
     "p5",
     "p12"
-   ]
+   ],
+   "resolved": "gap_fill fig_S16.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[fS16].gap_fill"
   }
  ],
  "duplicate_labels": [],
@@ -606,6 +628,20 @@
    "above_adjacent": 1,
    "below_adjacent": 2,
    "caption_below": false
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS16"
+   ],
+   "src": [
+    "3. Sup1) Dendrite initiation and propagation in lithium metal solid-state batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

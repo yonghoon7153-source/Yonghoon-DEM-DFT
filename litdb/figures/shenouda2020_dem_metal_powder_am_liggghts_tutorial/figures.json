@@ -8,6 +8,35 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 30,
+   "file": "fig_1.png",
+   "caption": "Figure 1: Inserting a cylinder for particle insertion",
+   "rotated_deg": 0,
+   "bbox": [
+    235.2,
+    523.1,
+    390.7,
+    654.1
+   ],
+   "w": 648,
+   "h": 547,
+   "dpi": 300,
+   "src": "20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf",
+   "blank": 0.979,
+   "weak_gfx": {
+    "ink": 0.0212,
+    "thin": 2,
+    "dots": 0,
+    "items": 7,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -481,6 +510,20 @@
    "dpi": 300,
    "src": "20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf",
    "blank": 0.055
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

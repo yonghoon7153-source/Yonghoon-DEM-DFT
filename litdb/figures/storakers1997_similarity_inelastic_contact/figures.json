@@ -65,6 +65,48 @@
    "blank": 0.837
   },
   {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 16,
+   "file": "fig_5.png",
+   "caption": "Fig. 5. Relative height c2-1 = -U3/h above the contour as function of llm+ lln at spherical indentation of vis co plastic materials. General viscoplasticity, present results, (0) m = n, (\\1) m > n, (,6.) m < n, (- m) plastic flow theory, Biwa and Storakers (1995), (- n) creep theory, Storakers and Larsson (1994), (- - -m) deformation theory of plasticity, Hill et al. (1989).",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    332.8,
+    524.4,
+    687.9
+   ],
+   "w": 2185,
+   "h": 1481,
+   "dpi": 300,
+   "src": "06. Similarity analysis of inelastic contact.pdf",
+   "blank": 0.977,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 18,
+   "file": "fig_7.png",
+   "caption": "Fig. 7. Reduced mean pressure £ as function of I/m+ I/n at spherical indentation of viscoplastic materials. General viscoplasticity, present results, (0) m = n, (\\7) m > n, (.6.) m < n, (x) plastic flow theory n --> r:J:.J, Biwa and Storakers (1995), (0) creep theory m --> r:J:.J, Storakers and Larsson (1994), (*) deformation theory of plasticity n --> r:J:.J, Hill et al. (1989), (-) present fit for general viscoplasticity (eqns (76, 78».",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    60.3,
+    524.4,
+    373.2
+   ],
+   "w": 2185,
+   "h": 1304,
+   "dpi": 300,
+   "src": "06. Similarity analysis of inelastic contact.pdf",
+   "blank": 0.988,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f8",
    "kind": "figure",
    "label": "8",
@@ -101,6 +143,21 @@
    "dpi": 300,
    "src": "06. Similarity analysis of inelastic contact.pdf",
    "blank": 0.978
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f5",
+    "f7"
+   ],
+   "src": [
+    "06. Similarity analysis of inelastic contact.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

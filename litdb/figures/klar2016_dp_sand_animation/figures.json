@@ -255,6 +255,35 @@
    "blank": 0.755
   },
   {
+   "key": "f17",
+   "kind": "figure",
+   "label": "17",
+   "page": 9,
+   "file": "fig_17.png",
+   "caption": "Figure 17: Sand is poured into a pile with APIC (left) and FLIP (right) transfers. FLIP tends to accumulate spurious velocities on particles. In some cases, FLIP leads to unstable behavior, as was the case in this simulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    318.0,
+    528.6,
+    558.0,
+    676.2
+   ],
+   "w": 1001,
+   "h": 616,
+   "dpi": 300,
+   "src": "13. Drucker-Prager Elastoplasticity for Sand Animation.pdf",
+   "blank": 0.891,
+   "weak_gfx": {
+    "ink": 0.0388,
+    "thin": 1,
+    "dots": 5876,
+    "items": 5877,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f18",
    "kind": "figure",
    "label": "18",
@@ -329,6 +358,20 @@
    "dpi": 300,
    "src": "13. Drucker-Prager Elastoplasticity for Sand Animation.pdf",
    "blank": 0.897
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f17"
+   ],
+   "src": [
+    "13. Drucker-Prager Elastoplasticity for Sand Animation.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

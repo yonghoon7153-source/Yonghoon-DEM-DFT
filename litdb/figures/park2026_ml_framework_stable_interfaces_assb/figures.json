@@ -29,6 +29,35 @@
    "blank": 0.959
   },
   {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Clustering analysis and stability evaluation. (a) Two-dimensional PCA projection of the reactivity-profile space. Gray points indicate noise identified via HDBSCAN, while colored points denote clusters determined by k-medoids. (b) Mean mutual reaction energies for each cluster against 10 oxide cathodes and 7 sulfide SEs. Error bars represent the 95% confidence interval.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.3,
+    594.5,
+    568.1,
+    678.6
+   ],
+   "w": 1970,
+   "h": 352,
+   "dpi": 300,
+   "src": "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
+   "blank": 0.937,
+   "weak_gfx": {
+    "ink": 0.0168,
+    "thin": 6,
+    "dots": 24,
+    "items": 33,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f3",
    "kind": "figure",
    "label": "3",
@@ -47,6 +76,27 @@
    "dpi": 300,
    "src": "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
    "blank": 0.849
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 5,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Predictive performance and feature-importance analysis. (a) In-sample parity plot for the XGB + HGBR ensemble retrained on the full labeled dataset (consistency check), comparing predicted and reference mutual reaction energies; the dashed line indicates perfect agreement. (b) Top 10 features ranked by out-of-fold permutation importance, quantified as the increase in MAE upon feature permutation across five-fold cross-validation (error bars show fold-to-fold variability).",
+   "rotated_deg": 0,
+   "bbox": [
+    47.6,
+    37.2,
+    568.1,
+    205.5
+   ],
+   "w": 2169,
+   "h": 703,
+   "dpi": 300,
+   "src": "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
+   "blank": 0.909,
+   "gap_fill": "2026-12-09 --fill_gaps"
   },
   {
    "key": "f5",
@@ -227,6 +277,21 @@
    "dpi": 300,
    "src": "125. Sup) AdvSci_2026_Park_ML_framework_stable_interfaces_SI.pdf",
    "blank": 0.593
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f2",
+    "f4"
+   ],
+   "src": [
+    "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

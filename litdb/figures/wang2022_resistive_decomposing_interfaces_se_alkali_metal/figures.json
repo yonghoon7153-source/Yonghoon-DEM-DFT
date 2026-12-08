@@ -289,6 +289,27 @@
    "blank": 0.811
   },
   {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 19,
+   "file": "fig_S10.png",
+   "caption": "Figure S10: The calculated interface formation energy Ef (in J m−2) of Li(100)||Li3P(001) and Li(110)||Li2S(110) interfaces using diﬀerent formula units of Li-metal slab (nLi)",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    187.8,
+    546.0,
+    550.9
+   ],
+   "w": 2001,
+   "h": 1514,
+   "dpi": 300,
+   "src": "3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf",
+   "blank": 0.965,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS11",
    "kind": "figure",
    "label": "S11",
@@ -527,6 +548,20 @@
    "dpi": 300,
    "src": "3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf",
    "blank": 0.903
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS10"
+   ],
+   "src": [
+    "3. Sup) JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

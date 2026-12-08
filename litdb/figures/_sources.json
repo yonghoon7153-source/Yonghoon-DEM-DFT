@@ -15,7 +15,7 @@
   ]
  },
  "adeli2019_halide_substitution_boosting_argyrodite": {
-  "figures": 18,
+  "figures": 19,
   "generated": "2026-08-05",
   "pdfs": [
    "DFT 먹인 논문/33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf",
@@ -902,7 +902,7 @@
   ]
  },
  "deklerk2018_diffusion_analysis_md_beta_li3ps4": {
-  "figures": 18,
+  "figures": 20,
   "generated": "2026-09-09",
   "pdfs": [
    "564a5b44-86._Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
@@ -1289,7 +1289,7 @@
   ]
  },
  "gao2024_cu_i_codoped_li2s_redox_kinetics": {
-  "figures": 36,
+  "figures": 37,
   "generated": "2026-12-08",
   "pdfs": [
    "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
@@ -1633,7 +1633,7 @@
   ]
  },
  "hong2026_high_valence_cation_lattice_expansion_li2s_cathode": {
-  "figures": 35,
+  "figures": 36,
   "generated": "2026-12-08",
   "pdfs": [
    "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
@@ -2291,7 +2291,7 @@
   ]
  },
  "kim2026_charge_engineered_cnf_binder": {
-  "figures": 44,
+  "figures": 48,
   "generated": "2026-08-05",
   "pdfs": [
    "이용민 교수님/04. Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
@@ -2377,7 +2377,7 @@
   ]
  },
  "klar2016_dp_sand_animation": {
-  "figures": 17,
+  "figures": 18,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/13. Drucker-Prager Elastoplasticity for Sand Animation.pdf"
@@ -2476,7 +2476,7 @@
   ]
  },
  "kurniawan2025_comparative_ensemble_uq_nnip": {
-  "figures": 13,
+  "figures": 15,
   "generated": "2026-09-09",
   "pdfs": [
    "3501d83b-80._Comparative_study_of_ensemblebased_uncertainty_quantification_methods_for_neural_network_interatomic_potentials.pdf"
@@ -2787,7 +2787,7 @@
   ]
  },
  "li2026_mci_vs_sei_na3ps4_na_mlip_md": {
-  "figures": 25,
+  "figures": 26,
   "generated": "2026-09-23",
   "pdfs": [
    "132. MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_Na3PS4_Na_MAIN.pdf",
@@ -3221,7 +3221,7 @@
   ]
  },
  "mazhnik2019_hardness_fracture_toughness_model": {
-  "figures": 9,
+  "figures": 10,
   "generated": "2026-12-07",
   "pdfs": [
    "12. A model of hardness and fracture toughness of solids.pdf"
@@ -3281,7 +3281,7 @@
   ]
  },
  "mesarovicfleck2000_dissimilar_elastoplastic_indentation": {
-  "figures": 8,
+  "figures": 9,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf"
@@ -3580,14 +3580,14 @@
   ]
  },
  "nguyen2020_electrode_tortuosity_factor": {
-  "figures": 8,
+  "figures": 9,
   "generated": "2026-10-02",
   "pdfs": [
    "6. The electrode tortuosity factor why the conventional tortuosity factor is not well suited for quantifying transport in porous Li-ion battery electrodes and what to use instead.pdf"
   ]
  },
  "ning2023_dendrite_initiation_propagation_li_ssb": {
-  "figures": 27,
+  "figures": 28,
   "generated": "2026-12-07",
   "pdfs": [
    "3. Dendrite initiation and propagation in lithium metal solid-state batteries.pdf",
@@ -3878,7 +3878,7 @@
   ]
  },
  "park2026_ml_framework_stable_interfaces_assb": {
-  "figures": 11,
+  "figures": 13,
   "generated": "2026-09-22",
   "pdfs": [
    "125. AdvSci_2026_Park_ML_framework_stable_interfaces_ASSLIB_MAIN.pdf",
@@ -3908,7 +3908,7 @@
   ]
  },
  "patil1987_self_doped_conducting_polymers": {
-  "figures": 2,
+  "figures": 4,
   "generated": "2026-09-03",
   "pdfs": [
    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
@@ -3944,7 +3944,7 @@
   ]
  },
  "peng2023_ebeam_charging_li_growth": {
-  "figures": 17,
+  "figures": 19,
   "generated": "2026-11-29",
   "pdfs": [
    "5a. Sup) Unraveling Li growth kinetics in solid electrolytes due to electron beam charging.pdf",
@@ -3974,7 +3974,7 @@
   ]
  },
  "petmad2026_lightweight_universal_interatomic_potential_mad": {
-  "figures": 27,
+  "figures": 28,
   "generated": "2026-08-19",
   "pdfs": [
    "34b02e87-63._PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
@@ -4132,7 +4132,7 @@
   ]
  },
  "roman2026_operando_void_formation_recovery_li_se_interface": {
-  "figures": 11,
+  "figures": 14,
   "generated": "2026-11-30",
   "pdfs": [
    "c2. Operando_visualization_of_void_formation_and_recovery_at_lithium-solid_electrolyte_interfaces.pdf",
@@ -4291,14 +4291,14 @@
   ]
  },
  "schreiner2020_dem_calendering_lib": {
-  "figures": 6,
+  "figures": 7,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf"
   ]
  },
  "schwietert2020_redox_activity_vs_electrochemical_stability": {
-  "figures": 20,
+  "figures": 21,
   "generated": "2026-09-22",
   "pdfs": [
    "6. NatMater_2020_Schwietert_Clarifying_redox_activity_vs_ESW_MAIN.pdf",
@@ -4391,7 +4391,7 @@
   ]
  },
  "shenouda2020_dem_metal_powder_am_liggghts_tutorial": {
-  "figures": 25,
+  "figures": 26,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/20. Discrete Element Method Analysis for Metal Powders Used in Additive Manufacturing, and DEM Simulation Tutorial Using LIGGGHTS-PUBLIC.pdf"
@@ -4622,7 +4622,7 @@
   ]
  },
  "storakers1997_similarity_inelastic_contact": {
-  "figures": 5,
+  "figures": 7,
   "generated": "2026-08-05",
   "pdfs": [
    "DEM 논문/06. Similarity analysis of inelastic contact.pdf"
@@ -5058,7 +5058,7 @@
   ]
  },
  "wang2022_resistive_decomposing_interfaces_se_alkali_metal": {
-  "figures": 26,
+  "figures": 27,
   "generated": "2026-09-22",
   "pdfs": [
    "3. JMaterChemA_2022_Wang_Canepa_Resistive_decomposing_interfaces_SE_alkali_metal_MAIN.pdf",
@@ -5173,7 +5173,7 @@
   ]
  },
  "wang2026_layered_li_organic_framework_electrolyte": {
-  "figures": 54,
+  "figures": 56,
   "generated": "2026-12-06",
   "pdfs": [
    "7. A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
@@ -5337,7 +5337,7 @@
   ]
  },
  "wu2026_ta_argyrodite_selfpassivating": {
-  "figures": 39,
+  "figures": 40,
   "generated": "2026-08-19",
   "pdfs": [
    "58. Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
@@ -5544,7 +5544,7 @@
   ]
  },
  "yu2026_pvdf_mos2_anion_solvent_confinement": {
-  "figures": 34,
+  "figures": 35,
   "generated": "2026-09-12",
   "pdfs": [
    "114. AdvEnergyMater_aenm71556_MAIN.pdf",
@@ -5582,7 +5582,7 @@
   ]
  },
  "zaby2026_reliable_conductivity_estimates_md": {
-  "figures": 48,
+  "figures": 49,
   "generated": "2026-09-09",
   "pdfs": [
    "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",

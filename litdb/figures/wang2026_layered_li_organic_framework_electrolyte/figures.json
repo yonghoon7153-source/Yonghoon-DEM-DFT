@@ -341,6 +341,27 @@
    "blank": 0.936
   },
   {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 29,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13. Arrhenius plot of lithium-ion transport in d-ADN-LiDFOB based on AIMD simulations. The dashed line is the Arrhenius fit used to extract the activation energy. Error bars indicate the statistical uncertainty of the lithium-ion conductivity, converted from the diffusivity uncertainty estimated using the method of He et al. (90). 5 The uncertainty in Ea is the standard error of the fitted slope, and not a 95% confidence interval. σ300 is obtained by extrapolating the fit to 300 K, beyond the simulated temperature range.",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    365.3
+   ],
+   "w": 2551,
+   "h": 1415,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.986,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS14",
    "kind": "figure",
    "label": "S14",
@@ -499,6 +520,35 @@
    "dpi": 300,
    "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
    "blank": 0.932
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 38,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22. Solid-state 6Li NMR spectra of ADN-LiDFOB and d-ADN-LiDFOB. Solid-state 6Li NMR spectroscopy revealed that the relatively sharp singlet resonance of ADN-LiDFOB at −0.95 ppm split into two broader peaks at −0.96 and −0.81 ppm after disordering. In general, a decrease in the coordination number of lithium ions leads 5 to a downfield shift in 6Li NMR due to reduced electron density around the lithium nucleus (94, 95). Accordingly, the emergence of the downfield-shifted resonance, together with the overall peak broadening, indicates a reduced lithium-ion coordination number and increased heterogeneity in the local Li-F environments, consistent with rotational disorder of the DFOB− anions. 10",
+   "rotated_deg": 0,
+   "bbox": [
+    0.0,
+    26.0,
+    612.1,
+    270.5
+   ],
+   "w": 2551,
+   "h": 1020,
+   "dpi": 300,
+   "src": "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf",
+   "blank": 0.981,
+   "weak_gfx": {
+    "ink": 0.0112,
+    "thin": 11,
+    "dots": 0,
+    "items": 14,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
   },
   {
    "key": "fS23",
@@ -1111,7 +1161,8 @@
    "near_miss": [],
    "refs": [
     "p29"
-   ]
+   ],
+   "resolved": "gap_fill fig_S13.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[fS13].gap_fill"
   },
   {
    "key": "fS22",
@@ -1122,7 +1173,8 @@
    "near_miss": [],
    "refs": [
     "p38"
-   ]
+   ],
+   "resolved": "gap_fill fig_S22.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[fS22].gap_fill"
   }
  ],
  "duplicate_labels": [],
@@ -1138,6 +1190,21 @@
    "above_adjacent": 0,
    "below_adjacent": 3,
    "caption_below": false
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS13",
+    "fS22"
+   ],
+   "src": [
+    "7. Sup) A layered crystalline lithium–organic-framework electrolyte for all- solid- state batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

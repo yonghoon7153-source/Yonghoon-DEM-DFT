@@ -214,6 +214,35 @@
    "blank": 0.968
   },
   {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 14,
+   "file": "fig_S5.png",
+   "caption": "Supplementary Figure 5 31P MAS NMR spectra of anodic mixture of Li6PS5Cl in the Li-",
+   "rotated_deg": 0,
+   "bbox": [
+    101.8,
+    77.1,
+    376.0,
+    323.5
+   ],
+   "w": 1143,
+   "h": 1028,
+   "dpi": 300,
+   "src": "6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf",
+   "blank": 0.966,
+   "weak_gfx": {
+    "ink": 0.0328,
+    "thin": 24,
+    "dots": 0,
+    "items": 26,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS6",
    "kind": "figure",
    "label": "S6",
@@ -415,5 +444,19 @@
    "note": "MANUAL 2026-09-22. This is **Supplementary Figure 2 of the SI**, NOT 'Fig. S2'. The label S2 is already taken by Extended Data Fig. 2 (main PDF) because extract_figures.py folds both series into one S-numbering; the SI's Supplementary Fig. 1 and 2 were dropped as 'duplicates'. Load-bearing for digest S7-4 (the authors' own 'Therm. equilibrium' curve ~2.32 V)."
   }
  ],
- "manual_additions": "fig_1, fig_3, fig_4, fig_6 manually cropped 2026-09-22 (extract_figures.py dropped them: Nature layout puts caption below a full-width vector figure)"
+ "manual_additions": "fig_1, fig_3, fig_4, fig_6 manually cropped 2026-09-22 (extract_figures.py dropped them: Nature layout puts caption below a full-width vector figure)",
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS5"
+   ],
+   "src": [
+    "6. Sup) NatMater_2020_Schwietert_Clarifying_redox_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  }
+ ]
 }

@@ -210,6 +210,35 @@
    "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Supplementary Figure 3 Effect of the DFT settings on the energies of isolated atoms. Absolute difference in energies of isolated atoms calculated with MAD dataset settings and recom- mend SSSP values of the plane waves basis set and charge density cutoffs.",
+   "rotated_deg": 0,
+   "bbox": [
+    118.6,
+    67.7,
+    501.2,
+    240.0
+   ],
+   "w": 1595,
+   "h": 719,
+   "dpi": 300,
+   "src": "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf",
+   "blank": 0.58,
+   "weak_gfx": {
+    "ink": 0.4705,
+    "thin": 186,
+    "dots": 0,
+    "items": 189,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS4",
    "kind": "figure",
    "label": "S4",
@@ -556,6 +585,18 @@
    "tool": "tools/litdb/extract_figures.py --fill_gaps",
    "keys": [
     "fS1"
+   ],
+   "src": [
+    "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS3"
    ],
    "src": [
     "c90694f1-63._Sup_PETMAD_as_a_lightweight_universal_interatomic_potential_for_advanced_materials_modeling.pdf"

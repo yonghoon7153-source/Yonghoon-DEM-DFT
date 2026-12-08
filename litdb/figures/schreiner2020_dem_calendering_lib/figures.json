@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Fig. 1. Method overview for simulation-based process design of calendering battery electrodes The concept for calendering process design encompasses three main modules: modeling of the electrode, parametrization of the electrode and identification of potential process parameters. First, the input and output product of the calendering process, the electrode, is defined and then modeled. Based on the particle size distribution, density and thickness of the electrode, the control volume is defined and filled with particles. Verification of the electrode density and the particle distribution within the electrode concludes the model of the electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    31.5,
+    69.5,
+    283.5,
+    281.2
+   ],
+   "w": 1051,
+   "h": 883,
+   "dpi": 300,
+   "src": "50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf",
+   "blank": 0.164,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -120,6 +141,20 @@
    "dpi": 283,
    "src": "50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf",
    "blank": 0.785
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "50. Modeling of the Calendering Process for Lithium-Ion Batteries.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

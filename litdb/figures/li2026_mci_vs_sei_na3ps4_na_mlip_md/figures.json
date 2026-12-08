@@ -229,6 +229,27 @@
    "blank": 0.938
   },
   {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 5,
+   "file": "fig_S6.png",
+   "caption": "Figure S6: Radial distribution function validation of MLIP-MD (dashed) against AIMD (solid) at 300 K for crystalline Na-P-S phases. Across all compositions, peak positions and intensities are well reproduced, conﬁrming the accuracy of the MLIP.",
+   "rotated_deg": 0,
+   "bbox": [
+    118.8,
+    143.2,
+    564.5,
+    650.5
+   ],
+   "w": 1858,
+   "h": 2115,
+   "dpi": 300,
+   "src": "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf",
+   "blank": 0.927,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS7",
    "kind": "figure",
    "label": "S7",
@@ -507,6 +528,20 @@
    "dpi": 300,
    "src": "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf",
    "blank": 0.929
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS6"
+   ],
+   "src": [
+    "132. Sup) MLST_2026_Li_Jeon_Persson_Distinguishing_mixed_conduction_interphase_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

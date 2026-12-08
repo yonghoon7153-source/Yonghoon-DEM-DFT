@@ -8,6 +8,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIG. 1. Correlation between experi- mental Vickers hardness H and shear modulus G on different scales. The dashed line denotes the theoretical coefﬁcient obtained in Ref. 5.",
+   "rotated_deg": 0,
+   "bbox": [
+    47.0,
+    96.0,
+    419.0,
+    238.0
+   ],
+   "w": 1551,
+   "h": 593,
+   "dpi": 300,
+   "src": "12. A model of hardness and fracture toughness of solids.pdf",
+   "blank": 0.937,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -201,7 +222,8 @@
    "refs": [
     "p2",
     "p3"
-   ]
+   ],
+   "resolved": "gap_fill fig_1.png (2026-12-09, extract_figures.py --fill_gaps) - see figures[f1].gap_fill"
   },
   {
    "key": "f3",
@@ -271,6 +293,20 @@
    "above_adjacent": 0,
    "below_adjacent": 8,
    "caption_below": false
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "12. A model of hardness and fracture toughness of solids.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

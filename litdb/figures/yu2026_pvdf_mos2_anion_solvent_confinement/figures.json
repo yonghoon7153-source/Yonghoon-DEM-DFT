@@ -489,6 +489,35 @@
    "blank": 0.903
   },
   {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 25,
+   "file": "fig_S19.png",
+   "caption": "Figure S19. LSV analysis of Li|PPE|SS and Li|R-CPE|SS at a scan rate of 0.1 mV s-1.",
+   "rotated_deg": 0,
+   "bbox": [
+    165.0,
+    26.0,
+    429.7,
+    311.2
+   ],
+   "w": 1104,
+   "h": 1189,
+   "dpi": 300,
+   "src": "114. Sup) AdvEnergyMater_aenm71556_SI.pdf",
+   "blank": 0.957,
+   "weak_gfx": {
+    "ink": 0.0278,
+    "thin": 100,
+    "dots": 0,
+    "items": 102,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS20",
    "kind": "figure",
    "label": "S20",
@@ -687,6 +716,20 @@
    "dpi": 300,
    "src": "114. Sup) AdvEnergyMater_aenm71556_SI.pdf",
    "blank": 0.911
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS19"
+   ],
+   "src": [
+    "114. Sup) AdvEnergyMater_aenm71556_SI.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

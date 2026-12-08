@@ -253,6 +253,35 @@
    "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 17,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Comparison of plateau identification methods applied to the average CACF’s integral as obtained from the LiFSI/DME simulations at a salt concentration of 1.0 M. The automated plateau search identifies a window of 18.75 ps to 26.25 ps, yielding a conductivity estimate of 2.95 S m−1. Treating instead the CACF integral tail from 50 ps to 75 ps as plateau window yields an estimate of 3.77 S m−1, significantly overestimating the reference value of 2.14 S m−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.9,
+    91.9,
+    453.1,
+    293.3
+   ],
+   "w": 1226,
+   "h": 841,
+   "dpi": 300,
+   "src": "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf",
+   "blank": 0.916,
+   "weak_gfx": {
+    "ink": 0.0658,
+    "thin": 40,
+    "dots": 0,
+    "items": 44,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS9",
    "kind": "figure",
    "label": "S9",
@@ -997,6 +1026,18 @@
    ],
    "src": [
     "5e9d5f12-85._Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS6"
+   ],
+   "src": [
+    "ea0a0cb8-85._Sup_Lessons_Learned_on_Obtaining_Reliable_Conductivity_Estimates_From_Molecular_Dynamics_Simulations.pdf"
    ],
    "dpi": 300,
    "maxpx": 3000

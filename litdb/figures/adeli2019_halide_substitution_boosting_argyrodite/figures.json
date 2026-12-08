@@ -9,6 +9,27 @@
  ],
  "figures": [
   {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "Figure 1. Rietveld fit of Li5.5PS4.5Cl1.5, refined against time-of-flight (TOF) neutron powder diffraction data collected at 298 K (GOF=3.37, Rwp=4.88%). The black circles denote the observed pattern, the red solid line indicates the calculated pattern, and the difference map is in blue. Calculated positions of the Bragg reflections are represented by the vertical tick marks in green, and the ticks for the minority LiCl phase (1.7 wt%) are shown in magenta.",
+   "rotated_deg": 0,
+   "bbox": [
+    46.4,
+    453.2,
+    294.7,
+    664.4
+   ],
+   "w": 1035,
+   "h": 881,
+   "dpi": 300,
+   "src": "33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf",
+   "blank": 0.903,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f2",
    "kind": "figure",
    "label": "2",
@@ -349,6 +370,20 @@
    "dpi": 300,
    "src": "33. Sup) Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf",
    "blank": 0.945
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f1"
+   ],
+   "src": [
+    "33. Boosting Solid-State Diffusivity and Conductivity in Lithium Superionic Argyrodites by Halide Substitution.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

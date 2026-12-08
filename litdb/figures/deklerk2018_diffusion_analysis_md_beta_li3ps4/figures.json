@@ -349,6 +349,48 @@
    "blank": 0.942
   },
   {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Figure S4: Activation energies over the simulated temperature range of the b-axis jumps: (a) 4b-4c and (b) 4c-4b, and the (c) interplane 8d-8d jump.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    152.2,
+    524.5,
+    557.6
+   ],
+   "w": 1911,
+   "h": 1690,
+   "dpi": 300,
+   "src": "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
+   "blank": 0.953,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5: Activation energies over the simulated temperature range of the c-axis jumps: (a) 4b-8d,(b) 4c-8d, (c) 8d-4b, and (d) 8d-4c.",
+   "rotated_deg": 0,
+   "bbox": [
+    87.4,
+    186.1,
+    524.5,
+    552.4
+   ],
+   "w": 1822,
+   "h": 1527,
+   "dpi": 300,
+   "src": "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
+   "blank": 0.932,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS6",
    "kind": "figure",
    "label": "S6",
@@ -367,6 +409,21 @@
    "dpi": 300,
    "src": "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf",
    "blank": 0.632
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS4",
+    "fS5"
+   ],
+   "src": [
+    "1109599e-86._Sup_Analysis_of_diffusion_in_solidstate_electrolytes_through_MD_simulations_improvement_of_the_Liion_conductivity_in__Li_PS__as_an_example.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

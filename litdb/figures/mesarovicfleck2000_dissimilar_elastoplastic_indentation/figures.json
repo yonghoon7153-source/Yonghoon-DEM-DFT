@@ -84,6 +84,27 @@
    "blank": 0.951
   },
   {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 14,
+   "file": "fig_6.png",
+   "caption": "Fig. 6. Initial and deformed con®guration for the contact of a deformable sphere and a deformable half-space, case (B): (a) elastic± ideally plastic solids, E\u0003=r0  5000, a=R0  0:6; (b) elastic-hardening solids, m  3, E\u0003=r0  5000, a=R0  0:5.",
+   "rotated_deg": 0,
+   "bbox": [
+    41.5,
+    488.8,
+    507.7,
+    641.1
+   ],
+   "w": 1944,
+   "h": 636,
+   "dpi": 300,
+   "src": "04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf",
+   "blank": 0.985,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "f7",
    "kind": "figure",
    "label": "7",
@@ -158,6 +179,20 @@
    "dpi": 300,
    "src": "04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf",
    "blank": 0.968
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "f6"
+   ],
+   "src": [
+    "04. Frictionless indentation of dissimilar elastic±plastic spheres.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }

@@ -144,6 +144,35 @@
    "gap_fill": "2026-12-02 --fill_gaps"
   },
   {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Supplementary Fig. 8 | Zeta potential analysis of binder dispersions with conductive additives.",
+   "rotated_deg": 0,
+   "bbox": [
+    162.4,
+    142.9,
+    407.2,
+    339.8
+   ],
+   "w": 1021,
+   "h": 821,
+   "dpi": 300,
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "blank": 0.914,
+   "weak_gfx": {
+    "ink": 0.0796,
+    "thin": 26,
+    "dots": 0,
+    "items": 30,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS9",
    "kind": "figure",
    "label": "S9",
@@ -199,6 +228,48 @@
    "dpi": 300,
    "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
    "blank": 0.956
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Supplementary Fig. 12 | Gravitational slumping behavior of electrode slurries. a, Frame",
+   "rotated_deg": 0,
+   "bbox": [
+    66.5,
+    117.4,
+    498.0,
+    301.7
+   ],
+   "w": 1799,
+   "h": 768,
+   "dpi": 300,
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "blank": 0.754,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Supplementary Fig. 13 | Cross-sectional FE-EPMA mapping images of electrodes. a, PVDF",
+   "rotated_deg": 0,
+   "bbox": [
+    48.0,
+    124.6,
+    550.3,
+    338.4
+   ],
+   "w": 2093,
+   "h": 891,
+   "dpi": 300,
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "blank": 0.437,
+   "gap_fill": "2026-12-09 --fill_gaps"
   },
   {
    "key": "fS14",
@@ -332,6 +403,35 @@
    "dpi": 300,
    "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
    "blank": 0.965
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 22,
+   "file": "fig_S21.png",
+   "caption": "Supplementary Fig. 21 | Adhesion strength measured by SAICAS. Interfacial adhesion between",
+   "rotated_deg": 0,
+   "bbox": [
+    182.0,
+    129.0,
+    396.7,
+    292.8
+   ],
+   "w": 895,
+   "h": 684,
+   "dpi": 300,
+   "src": "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf",
+   "blank": 0.899,
+   "weak_gfx": {
+    "ink": 0.0987,
+    "thin": 14,
+    "dots": 0,
+    "items": 16,
+    "side": "up",
+    "order": "up→down"
+   },
+   "gap_fill": "2026-12-09 --fill_gaps"
   },
   {
    "key": "fS22",
@@ -853,6 +953,21 @@
    "tool": "tools/litdb/extract_figures.py --fill_gaps",
    "keys": [
     "fS7"
+   ],
+   "src": [
+    "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
+  },
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS8",
+    "fS12",
+    "fS13",
+    "fS21"
    ],
    "src": [
     "04. Sup) Charge-engineered cellulose nanofibril binders for PFAS-free, high-loading lithium battery positive electrodes.pdf"

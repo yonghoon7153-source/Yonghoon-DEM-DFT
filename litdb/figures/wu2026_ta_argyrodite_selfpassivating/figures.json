@@ -389,6 +389,27 @@
    "blank": 0.843
   },
   {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 19,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Critical current density (CCD) of the Li/Li5.5P0.94Ta0.06S4.5Cl0.75Br0.75/Li cell. The charge/discharge time at each current density was set to 1h.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    733.6,
+    513.7,
+    815.0
+   ],
+   "w": 1791,
+   "h": 340,
+   "dpi": 300,
+   "src": "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
+   "blank": 0.429,
+   "gap_fill": "2026-12-09 --fill_gaps"
+  },
+  {
    "key": "fS17",
    "kind": "figure",
    "label": "S17",
@@ -748,6 +769,20 @@
    "dpi": 300,
    "src": "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf",
    "blank": 0.945
+  }
+ ],
+ "gap_fill_log": [
+  {
+   "date": "2026-12-09",
+   "tool": "tools/litdb/extract_figures.py --fill_gaps",
+   "keys": [
+    "fS15"
+   ],
+   "src": [
+    "58. Sup) Wu2026_High-Conductivity_Argyrodite_SelfPassivating.pdf"
+   ],
+   "dpi": 300,
+   "maxpx": 3000
   }
  ]
 }
