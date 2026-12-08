@@ -749,6 +749,18 @@ class TestJobDryRun(unittest.TestCase):
         self.assertEqual(sorted(st["arms_notrun"]), sorted(LANES[1]))
         self.assertEqual(res.returncode, 1)
 
+    def test_module_function_and_activate_with_unset_vars_do_not_kill_job(self):
+        # ibb's `module` is a shell function (eval of generated code) and activate is sourced: under the
+        # job's `set -u` an unbound variable there would end the whole batch script before any arm.
+        act = self.fake.home / "gpu-venv" / "bin" / "activate"
+        act.write_text(act.read_text() + 'W1E_PROBE_A="$W1E_UNSET_PROBE_VAR_A"\n')
+        res = self.fake.job("--confirm-first-author-go", extra_env={
+            "BASH_FUNC_module%%": '() {  W1E_PROBE_M="$W1E_UNSET_PROBE_VAR_M"; return 0\n}'})
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertEqual(sorted(c["name"] for c in _run_calls(self.fake)), sorted(REG))
+        env = json.loads((self.fake.run / OUT_DIR / "env_ibb_wave1e.json").read_text())
+        self.assertEqual(env["module_load_cuda_rc"], 0)
+
     def test_requires_first_author_go_flag(self):
         res = self.fake.job()
         self.assertEqual(res.returncode, 2)
@@ -811,9 +823,12 @@ class TestPresubmit(unittest.TestCase):
         self._td.cleanup()
 
     def _assert_stopped(self, res, needle):
+        """Stopped by exactly one failed check, the intended one (indented ⛔ line), and nothing submitted."""
         self.assertEqual(res.returncode, 1, res.stdout + res.stderr)
         self.assertIn("제출 안 함", res.stdout)
-        self.assertIn(needle, res.stdout)
+        bad = [ln for ln in res.stdout.splitlines() if ln.startswith("  ⛔ ")]
+        self.assertEqual(len(bad), 1, res.stdout)
+        self.assertIn(needle, bad[0])
         self.assertEqual(self.fake.calls("sbatch"), [])
 
     def test_check_all_pass_does_not_submit(self):
@@ -847,32 +862,32 @@ class TestPresubmit(unittest.TestCase):
 
     def test_stop_too_few_free_gpus_on_any_node(self):
         self.fake.set_nodes([_sinfo_line("nodeA", "mix", 20, 60, 2), _sinfo_line("nodeB", "mix", 20, 60, 3)])
-        self._assert_stopped(self.fake.tool("start"), "빈 RTX 3090")
+        self._assert_stopped(self.fake.tool("start"), "이 없음 — 기다렸다가")
 
     def test_stop_free_gpus_only_on_drained_node(self):
         self.fake.set_nodes([_sinfo_line("nodeA", "drain", 0, 80, 0), _sinfo_line("nodeB", "alloc", 80, 0, 4)])
-        self._assert_stopped(self.fake.tool("start"), "빈 RTX 3090")
+        self._assert_stopped(self.fake.tool("start"), "이 없음 — 기다렸다가")
 
     def test_stop_not_enough_idle_cpus_on_the_free_node(self):
         self.fake.set_nodes([_sinfo_line("nodeA", "mix", 40, 40, 1)])
-        self._assert_stopped(self.fake.tool("start"), "빈 RTX 3090")
+        self._assert_stopped(self.fake.tool("start"), "이 없음 — 기다렸다가")
 
     def test_stop_same_name_job(self):
-        self.fake.set_jobs([dict(id=333, name=JOB_NAME, state="PENDING", qos="rtx3090-5", cpus=60, gres="gres:gpu:rtx3090:3")])
-        self._assert_stopped(self.fake.tool("start"), "같은 이름 잡")
+        self.fake.set_jobs([dict(id=333, name=JOB_NAME, state="PENDING", qos="rtx3090-5", cpus=20, gres="gres:gpu:rtx3090:1")])
+        self._assert_stopped(self.fake.tool("start"), "같은 이름 잡 (w1e_full) 이 큐에 있음")
 
     def test_stop_account_gpu_room(self):
         self.fake.set_jobs([dict(id=444, name="w_ad", state="RUNNING", qos="rtx3090-5", cpus=20, gres="gres:gpu:rtx3090:3")])
-        self._assert_stopped(self.fake.tool("start"), "계정 GPU")
+        self._assert_stopped(self.fake.tool("start"), "계정 GPU 자리 없음")
 
     def test_stop_account_gpu_room_other_gres_spellings(self):
         for g in ("gpu:rtx3090:3", "gres/gpu:rtx3090=3", "gres:gpu:3"):
             self.fake.set_jobs([dict(id=445, name="w_ad", state="PENDING", qos="rtx3090-5", cpus=20, gres=g)])
-            self._assert_stopped(self.fake.tool("start"), "계정 GPU")
+            self._assert_stopped(self.fake.tool("start"), "계정 GPU 자리 없음")
 
     def test_stop_account_cpu_room(self):
         self.fake.set_jobs([dict(id=555, name="cpu_on_gpu_qos", state="RUNNING", qos="rtx3090-5", cpus=60, gres="N/A")])
-        self._assert_stopped(self.fake.tool("start"), "계정 CPU")
+        self._assert_stopped(self.fake.tool("start"), "계정 CPU 자리 없음")
 
     def test_stop_when_squeue_fails(self):
         self.fake.flag("squeue.fail")
@@ -885,18 +900,18 @@ class TestPresubmit(unittest.TestCase):
     def test_stop_code_sha_mismatch(self):
         p = self.fake.run / "code" / "scripts" / "suyoung_3d_stage4_dev.py"
         p.write_text(p.read_text(encoding="utf-8") + "\n")
-        self._assert_stopped(self.fake.tool("start"), "sha256 다름")
+        self._assert_stopped(self.fake.tool("start"), "생산자 코드 sha256 다름")
 
     def test_stop_code_missing(self):
         shutil.rmtree(self.fake.run / "code")
-        self._assert_stopped(self.fake.tool("start"), "코드 없음")
+        self._assert_stopped(self.fake.tool("start"), "코드 없음 — code/scripts/ 도")
 
     def test_stop_venv_version(self):
-        self._assert_stopped(self.fake.tool("start", extra_env={"FAKE_PYVERS": "3.10.20 2.1.0 1.7.3"}), "판 다름")
+        self._assert_stopped(self.fake.tool("start", extra_env={"FAKE_PYVERS": "3.10.20 2.1.0 1.7.3"}), "gpu-venv 판 다름")
 
     def test_stop_deadline(self):
         late = str(DEADLINE_KST_EPOCH - TIME_LIMIT_S + 60)
-        self._assert_stopped(self.fake.tool("start", extra_env={"FAKE_NOW": late}), "2027-01-02")
+        self._assert_stopped(self.fake.tool("start", extra_env={"FAKE_NOW": late}), "지금 + 19 h 가 2027-01-02")
         ok = str(DEADLINE_KST_EPOCH - TIME_LIMIT_S - 60)
         self.assertEqual(self.fake.tool("check", extra_env={"FAKE_NOW": ok}).returncode, 0)
 
@@ -910,7 +925,7 @@ class TestPresubmit(unittest.TestCase):
     def test_start_refuses_existing_outputs_resume_allows(self):
         (self.fake.run / OUT_DIR / "done").mkdir(parents=True)
         (self.fake.run / OUT_DIR / "done" / f"{BY_NO[2]}.done").write_text("rc=0\n")
-        self._assert_stopped(self.fake.tool("start"), "resume")
+        self._assert_stopped(self.fake.tool("start"), "출력이 이미 있음 (done 표지 1 · 영수증 0) — 이어 돌리려면 resume")
         res = self.fake.tool("resume")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
         self.assertEqual(len(self.fake.calls("sbatch")), 1)
@@ -949,6 +964,25 @@ class TestEndToEnd(unittest.TestCase):
         self.assertIn("붙여넣기가 깨짐", res.stdout)
         self.assertNotIn("점검", res.stdout)
         self.assertEqual(self.fake.calls("sinfo"), [])
+
+    def test_watch_running_lane_shows_arm_elapsed_and_estimate(self):
+        self.assertEqual(self._paste(BLOCK.read_text(encoding="utf-8")).returncode, 0)
+        (self.fake.run / "w1e_jobid.txt").write_text("555 2026-12-08T00:00:00Z start\n")
+        lanes = self.fake.run / OUT_DIR / "lanes"
+        lanes.mkdir(parents=True)
+        t = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 7200))
+        (lanes / "lane1.log").write_text(f"[{t}] [GPU1 dev=1][START] {BY_NO[3]} (no=3 model=full_mpm mu=0.25)\n")
+        self.fake.set_jobs([dict(id=555, name=JOB_NAME, state="RUNNING", time="2:00:00")])
+        w = self.fake.tool("watch")
+        self.assertEqual(w.returncode, 0, w.stdout + w.stderr)
+        line = next(ln for ln in w.stdout.splitlines() if ln.strip().startswith("GPU1"))
+        self.assertIn(BY_NO[3], line)
+        self.assertIn("③", line)
+        m = re.search(r"(\d+) 분째", line)
+        self.assertIsNotNone(m, line)
+        self.assertTrue(119 <= int(m.group(1)) <= 121, line)
+        self.assertEqual(w.stdout.count("(아직 기록 없음)"), 2)  # lanes 0 and 2
+        self.assertIn("done 표지 0/8", w.stdout)
 
     def test_full_chain_with_failure_watch_and_collect(self):
         self.assertEqual(self._paste(BLOCK.read_text(encoding="utf-8")).returncode, 0)

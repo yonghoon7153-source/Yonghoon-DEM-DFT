@@ -1,0 +1,485 @@
+{
+  "schema": "suyoung3d_wave1e_ibb_plan_v1",
+  "created": "2026-12-08",
+  "status": "블록 초안 — 결과 0 건 · 실행 0 · 제출은 1저자 발사 GO 뒤",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1E_M3_8C_LAB20261014",
+  "label_source": "등록 머리 '고정 범위 라벨 (제안)' 그대로 — Wave 1E 평가기 (따로) 가 같은 문자열을 쓴다",
+  "scope": {
+    "physics_result": false,
+    "stage3_go": false,
+    "three_dimensional_go": false,
+    "contact_area_role": "diagnostic_only",
+    "number_tag": "개발 자료 · GPU 첫 실행"
+  },
+  "contract": {
+    "preregistration": "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/preregistration.md",
+    "sections": [
+      "§2",
+      "§3",
+      "§4",
+      "§7"
+    ],
+    "author_decisions_20261208": [
+      "Q1 (나) 재접촉 규칙 = 평가기 쪽 (따로) · 이 블록 밖",
+      "Q4 생산자 무변경 (scripts/suyoung_3d_stage4_dev.py · Wave 1D 파일 손대지 않음)",
+      "팔 ①–⑧ (모두 Model 3 full_mpm · lab20261014 · Wave 1D 와 같은 설정) · ⑦ ⑧ = 보고 전용",
+      "잡 하나 · 한 노드 RTX 3090 × 3 · GPU0 = ② → ⑥ · GPU1 = ③ → ① · GPU2 = ⑧ → ⑤ → ④ → ⑦",
+      "--time=19:00:00 · 2027-01-02 전에 끝 · 어림 ≈ 8.3–9.3 h (추정)"
+    ],
+    "note": "1저자 결정은 본 세션이 등록 §10 으로 커밋한다 — 이 계획은 그 결정을 계약으로 삼는다"
+  },
+  "producer": {
+    "entry": "scripts/suyoung_3d_am_benchmark.py",
+    "subcommand": "RUN_3WAY",
+    "files": {
+      "scripts/suyoung_3d_am_benchmark.py": "3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107",
+      "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+      "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a"
+    },
+    "same_content_as_commit": "d84db02379e57733463318faac46684460e83693",
+    "note": "Wave 1D 를 돌린 생산자 커밋과 바이트 같음 (3/3 sha256) · ibb 에서는 code/scripts/ 로 받는다"
+  },
+  "run_dir": "~/suyoung3d_w1e_20261208",
+  "out_dir": "out_wave1e_d84db0237_ibb",
+  "job_script": "run_wave1e_ibb.sh",
+  "tool": "w1e_ibb.sh",
+  "block": "w1e_ibb_block.txt",
+  "code_bundle": "w1e_code_d84db0237.tgz",
+  "python_env": {
+    "venv": "~/gpu-venv",
+    "python": "3.10.x",
+    "numpy": "1.26.4",
+    "taichi": "1.7.3",
+    "module": "cuda/12.1",
+    "source": "docs/data/suyoung_3d_wave1d_ibb_20261207/env_ibb_wave1d.json (Wave 1D 판)"
+  },
+  "slurm": {
+    "job_name": "w1e_full",
+    "partition": "rtx3090",
+    "qos": "rtx3090-5",
+    "nodes": 1,
+    "gpus": 3,
+    "gres": "gpu:rtx3090:3",
+    "cpus_per_task": 60,
+    "time": "19:00:00",
+    "deadline_kst": "2027-01-02T00:00:00+09:00",
+    "sbatch_deadline": "2027-01-02T00:00:00",
+    "output": "logs/%x_%j.out",
+    "submit": "bash ~/suyoung3d_w1e_20261208/w1e_ibb.sh start  (= sbatch --parsable run_wave1e_ibb.sh --confirm-first-author-go)"
+  },
+  "common_args": [
+    "--am-model",
+    "full_mpm",
+    "--dens-gen",
+    "lab20261014",
+    "--damp-load-dev",
+    "0.0",
+    "--damp-unload",
+    "0.05",
+    "--voxel-downsample",
+    "1",
+    "--max-load-steps",
+    "480000",
+    "--label",
+    "DEVELOPMENT_DATA_ONLY / WAVE1E_M3_8C_LAB20261014",
+    "--arch",
+    "cuda"
+  ],
+  "per_arm_args": [
+    "--name",
+    "--mu-am-se",
+    "--platen-mach",
+    "--cells",
+    "--grid-origin-shift",
+    "--seed",
+    "--save-state <out_dir>/<name>.npz",
+    "--out <out_dir>/<name>.json"
+  ],
+  "producer_defaults_relied_on": {
+    "lx": 20.0,
+    "ly": 20.0,
+    "lz": 18.0,
+    "d_am": 6.0,
+    "d_se": 1.0,
+    "am_wt": 0.8,
+    "n_am": 16,
+    "target_gpa": 0.3,
+    "mu_se_se": 0.0,
+    "mu_am_am": 0.25,
+    "beta_pos": 0.15,
+    "hold_steps": 400,
+    "max_unload_steps": 16000,
+    "gpu_mem": 18.0,
+    "note": "Wave 1D 와 같다 — 시험이 생산자 파서로 실제 인자 → 값 을 대조"
+  },
+  "arms": [
+    {
+      "no": 1,
+      "symbol": "①",
+      "name": "w1e_m3_mu25_v0025_8c_s101",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 101,
+      "role": "primary_base",
+      "report_only": false,
+      "gpu_lane": 1,
+      "lane_order": 2,
+      "est_s": [
+        8454,
+        8454
+      ],
+      "est_source": "Wave 1D 같은 조건 실측 total_s 8,453.7 (w1d_m3_mu25_v0025_8c)",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 105628,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s101.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s101.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_8c_s101.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_8c_s101.done",
+      "bring_back_npz": true
+    },
+    {
+      "no": 2,
+      "symbol": "②",
+      "name": "w1e_m3_mu25_v00125_8c_s101",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.00125,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 101,
+      "role": "primary_qs_vhalf",
+      "report_only": false,
+      "gpu_lane": 0,
+      "lane_order": 1,
+      "est_s": [
+        19364,
+        25100
+      ],
+      "est_source": "등록 §3 — 6c 실측 반속 비 2.29 · 탈압이 상한까지 가면 25,100",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 211257,
+        "v_wall": 0.0076112201563814695
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v00125_8c_s101.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v00125_8c_s101.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v00125_8c_s101.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v00125_8c_s101.done",
+      "bring_back_npz": true
+    },
+    {
+      "no": 3,
+      "symbol": "③",
+      "name": "w1e_m3_mu25_v0025_10c_s101",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 10,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 101,
+      "role": "grid_refined_10c",
+      "report_only": false,
+      "gpu_lane": 1,
+      "lane_order": 1,
+      "est_s": [
+        19100,
+        21300
+      ],
+      "est_source": "등록 §3 — 6c→8c 실측 지수 3.68 (×2.27) 또는 걸음 ×1.25 · 점 ×1.95 (×2.51)",
+      "clock": {
+        "dt": 0.00013267659106448452,
+        "hold_steps": 825,
+        "detach_confirm_steps": 825,
+        "detach_stab_steps": 1032,
+        "max_unload_steps": 132035,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_10c_s101.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_10c_s101.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_10c_s101.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_10c_s101.done",
+      "bring_back_npz": true
+    },
+    {
+      "no": 4,
+      "symbol": "④",
+      "name": "w1e_m3_mu25_v0025_8c_sh05",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.5,
+      "seed": 101,
+      "role": "shift_8c",
+      "report_only": false,
+      "gpu_lane": 2,
+      "lane_order": 3,
+      "est_s": [
+        8815,
+        8815
+      ],
+      "est_source": "Wave 1D 실측 total_s 8,814.5 (w1d_m3_mu25_v0025_8c_sh05)",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 105628,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_sh05.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_sh05.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_8c_sh05.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_8c_sh05.done",
+      "bring_back_npz": true
+    },
+    {
+      "no": 5,
+      "symbol": "⑤",
+      "name": "w1e_m3_mu25_v0025_8c_s202",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 202,
+      "role": "seed_202",
+      "report_only": false,
+      "gpu_lane": 2,
+      "lane_order": 2,
+      "est_s": [
+        8843,
+        8843
+      ],
+      "est_source": "등록 §3 — 6c 실측 시드 비 ×1.046",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 105628,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s202.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s202.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_8c_s202.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_8c_s202.done",
+      "bring_back_npz": false
+    },
+    {
+      "no": 6,
+      "symbol": "⑥",
+      "name": "w1e_m3_mu25_v0025_8c_s303",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 303,
+      "role": "seed_303",
+      "report_only": false,
+      "gpu_lane": 0,
+      "lane_order": 2,
+      "est_s": [
+        8362,
+        8362
+      ],
+      "est_source": "등록 §3 — 6c 실측 시드 비 ×0.989",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 105628,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s303.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s303.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_8c_s303.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_8c_s303.done",
+      "bring_back_npz": false
+    },
+    {
+      "no": 7,
+      "symbol": "⑦",
+      "name": "w1e_m3_mu25_v0025_6c_s101",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.25,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 6,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 101,
+      "role": "report_only_6c",
+      "report_only": true,
+      "gpu_lane": 2,
+      "lane_order": 4,
+      "est_s": [
+        2930,
+        2930
+      ],
+      "est_source": "Wave 1D 실측 total_s 2,930.2 (w1d_m3_mu25_v0025_s101)",
+      "clock": {
+        "dt": 0.00022112765177414087,
+        "hold_steps": 495,
+        "detach_confirm_steps": 495,
+        "detach_stab_steps": 619,
+        "max_unload_steps": 79221,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_6c_s101.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_6c_s101.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu25_v0025_6c_s101.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu25_v0025_6c_s101.done",
+      "bring_back_npz": false
+    },
+    {
+      "no": 8,
+      "symbol": "⑧",
+      "name": "w1e_m3_mu00_v0025_8c_s101",
+      "am_model": "full_mpm",
+      "mu_am_se": 0.0,
+      "platen_mach": 0.0025,
+      "cells_per_d_se": 8,
+      "grid_origin_shift_dx": 0.0,
+      "seed": 101,
+      "role": "report_only_mu00",
+      "report_only": true,
+      "gpu_lane": 2,
+      "lane_order": 1,
+      "est_s": [
+        9100,
+        9100
+      ],
+      "est_source": "등록 §3 본문 — 8c μ=0 v0025 ≈ 9,100 (6c 실측 μ=0/μ=0.25 비 1.075)",
+      "clock": {
+        "dt": 0.00016584573883060566,
+        "hold_steps": 660,
+        "detach_confirm_steps": 660,
+        "detach_stab_steps": 825,
+        "max_unload_steps": 105628,
+        "v_wall": 0.015222440312762939
+      },
+      "receipt_json": "out_wave1e_d84db0237_ibb/w1e_m3_mu00_v0025_8c_s101.json",
+      "state_npz": "out_wave1e_d84db0237_ibb/w1e_m3_mu00_v0025_8c_s101.npz",
+      "arm_log": "out_wave1e_d84db0237_ibb/arm_logs/w1e_m3_mu00_v0025_8c_s101.log",
+      "done_marker": "out_wave1e_d84db0237_ibb/done/w1e_m3_mu00_v0025_8c_s101.done",
+      "bring_back_npz": false
+    }
+  ],
+  "lanes": [
+    {
+      "lane": 0,
+      "symbols": "②⑥",
+      "arms": [
+        "w1e_m3_mu25_v00125_8c_s101",
+        "w1e_m3_mu25_v0025_8c_s303"
+      ],
+      "est_s": [
+        27726,
+        33462
+      ]
+    },
+    {
+      "lane": 1,
+      "symbols": "③①",
+      "arms": [
+        "w1e_m3_mu25_v0025_10c_s101",
+        "w1e_m3_mu25_v0025_8c_s101"
+      ],
+      "est_s": [
+        27554,
+        29754
+      ]
+    },
+    {
+      "lane": 2,
+      "symbols": "⑧⑤④⑦",
+      "arms": [
+        "w1e_m3_mu00_v0025_8c_s101",
+        "w1e_m3_mu25_v0025_8c_s202",
+        "w1e_m3_mu25_v0025_8c_sh05",
+        "w1e_m3_mu25_v0025_6c_s101"
+      ],
+      "est_s": [
+        29688,
+        29688
+      ]
+    }
+  ],
+  "wall_estimate": {
+    "job_s": [
+      29688,
+      33462
+    ],
+    "job_h": "≈ 8.25–9.29 h (추정 · 1저자 표기 8.3–9.3 h)",
+    "time_limit_s": 68400,
+    "margin_vs_worst": 2.04,
+    "note": "장마다 팔 어림 합 · 잡 = 가장 긴 장 · U10 · 요약 · SHA256SUMS 몇 십 초는 뺌"
+  },
+  "presubmit_checks": [
+    "잡 파일 있음 · bash -n",
+    "생산자 코드 sha256 3/3 (code/scripts/ · 없으면 w1e_code_d84db0237.tgz 를 풂)",
+    "~/gpu-venv 판 = python 3.10.x · numpy 1.26.4 · taichi 1.7.3",
+    "지금 + 19 h ≤ 2027-01-02 00:00 KST",
+    "squeue 성공 (실패 = 멈춤) · 같은 이름 잡 (w1e_full) 없음",
+    "계정 GPU (%b 합) + 3 ≤ 5 · qos rtx3090-5 CPU (%C 합) + 60 ≤ 100",
+    "sinfo 성공 (실패 = 멈춤) · 한 노드에 빈 RTX 3090 ≥ 3 + 빈 CPU ≥ 60 · 상태 idle 또는 mix",
+    "start = 출력 폴더 비어 있음 (있으면 resume)"
+  ],
+  "end_criterion": [
+    "잡 끝 (큐에 없음) + JOB_FINISHED 에 이 잡 번호 + 로그 끝 줄 WAVE1E_RUNNER_RC",
+    "RC 0 = 8 팔 모두 영수증 + npz sha256 = 영수증 값 · RC 1 = 빠진 · 어긋난 영수증 (상태 JSON 의 목록) · RC 3 = 팔 전 관문 실패 (GATE_FAIL)",
+    "rc 1 + 영수증 (예: 재접촉 AM_3WAY_INCOMPLETE) = 기록된 결과 · 판정 = Wave 1E 평가기 (따로) · 자동 재실행 없음"
+  ],
+  "collect": {
+    "command": "bash ~/suyoung3d_w1e_20261208/w1e_ibb.sh collect",
+    "small_bundle": "w1e_ibb_jsons_<jobid>.tgz",
+    "small_bundle_contents": [
+      "receipts",
+      "run_status",
+      "env",
+      "u10",
+      "done_markers",
+      "notrun_markers",
+      "lane_logs",
+      "arm_logs",
+      "sha256sums",
+      "code_manifest",
+      "slurm_out",
+      "sacct",
+      "bring_back_list"
+    ],
+    "sanitised": "로그 · 표지 · 목록의 홈 경로 → ~ · 계정 → USER (영수증 JSON 은 바꾸지 않음)",
+    "npz_bring_back": [
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s101.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v00125_8c_s101.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_10c_s101.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_sh05.npz"
+    ],
+    "npz_keep_on_ibb": [
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s202.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_8c_s303.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu25_v0025_6c_s101.npz",
+      "out_wave1e_d84db0237_ibb/w1e_m3_mu00_v0025_8c_s101.npz"
+    ],
+    "npz_reason": "등록 §3 — 사후 ANALYZE_STATE (① ② ③ ④ × r_gb 0 · R_ASR 3e-6 @ σ_bulk 0.3 · 1.0 = 12 건)"
+  },
+  "watch_line": "watch -n 30 bash ~/suyoung3d_w1e_20261208/w1e_ibb.sh watch",
+  "after": [
+    "회수 → 본 세션 반입 (영수증 · 상태 · 표지 · 로그)",
+    "Wave 1E 평가기 (Q1 (나) · 따로 · 결과 전에 구현 · 시험 먼저) → VERIFY · EVAL 셋",
+    "ANALYZE_STATE 12 건 (① ② ③ ④ npz · 이 잡 밖)"
+  ]
+}
