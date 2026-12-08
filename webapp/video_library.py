@@ -822,7 +822,8 @@ def package_episode(ep_dir, ep_id, out_zip, *, internal=False, video=None, title
             raise BundleError(f'--video 가 mp4 일반 파일이 아니다 — {vp.name}')
         picked['video'] = [vp]
     for role, ps in picked.items():
-        if len(ps) > ROLES[role]['max']:
+        #  공개판에서 빠지는 역할 (제작 기록) 은 개수를 세지 않는다 — 꾸러미에 안 들어가 여럿이어도 된다 (hj01 교훈 행 16 · 12-08) · 내부판 = 그대로
+        if len(ps) > ROLES[role]['max'] and (internal or role in PUBLIC_ROLES):
             hint = ' — --video 로 하나를 고른다' if role == 'video' else ' — 하나만 남긴다'
             raise BundleError(f'{role} 역할 파일이 {len(ps)} 개 ({", ".join(x.name for x in ps)}){hint}')
     if 'video' not in picked:
@@ -842,6 +843,8 @@ def package_episode(ep_dir, ep_id, out_zip, *, internal=False, video=None, title
     # 글 파일 읽기 (UTF-8) · JSON 역할 파싱 — 역할마다 (이름, 바이트, 글, JSON)
     got = {}
     for role in ROLES:
+        if not internal and role not in PUBLIC_ROLES:
+            continue                                    # 공개판에서 빠지는 역할 = 읽지 않는다 (아래 excluded 에 이름 · 역할 · 사유만)
         for p in picked.get(role, []):
             arc = unicodedata.normalize('NFC', p.name)
             size = p.stat().st_size
@@ -900,10 +903,11 @@ def package_episode(ep_dir, ep_id, out_zip, *, internal=False, video=None, title
                 excluded.append(dict(name=g['name'], role='script',
                                      reason='장면 파일 (scenes.json) 이 없어 시청자 대본을 만들지 못했다 — 제작 대본은 공개판에 넣지 않는다'))
             continue
-        if g is None:
-            continue
         if not internal and role not in PUBLIC_ROLES:
-            excluded.append(dict(name=g['name'], role=role, reason=PUBLIC_EXCLUDE_REASON))
+            excluded += [dict(name=unicodedata.normalize('NFC', p.name), role=role, reason=PUBLIC_EXCLUDE_REASON)
+                         for p in picked.get(role, [])]
+            continue
+        if g is None:
             continue
         if 'raw' not in g:
             items.append(dict(name=g['name'], role=role, path=g['path']))
