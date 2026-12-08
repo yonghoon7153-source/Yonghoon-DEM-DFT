@@ -1,0 +1,400 @@
+{
+ "gate": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/env_gate/dev1_gate.py",
+ "gate_sha256": "610b89b117a0ef65563221ec6c1651e86bc5b838915a96925a24cb315fcd04ec",
+ "selftest_sha256": "afc02130d7994d989e8bccaad4023bee5b2895b36a6fa378f5327112d36eebb6",
+ "runner_sha256": "5eaa76f548e40b950ebba5179846698ac17c01fa2caaf66921f64d9207c30884",
+ "control": {
+  "rc": 0,
+  "failed_cases": [],
+  "ok": true
+ },
+ "mutants": 32,
+ "caught": 28,
+ "invalid": 1,
+ "rows": [
+  {
+   "mutant": "F:check_pins",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G08",
+    "G09",
+    "G10"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "ebeaf4c3d85d675c5eb9d9d243364d74c19b4aa05f784513f528bbb110f0450b"
+  },
+  {
+   "mutant": "F:check_interpreter",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G01",
+    "G02",
+    "G03"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "c8e85e6b85e5c5c32a59894961967d8c0f5e2c21a8db614fdf4ebd59279f37ef"
+  },
+  {
+   "mutant": "F:check_deb",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G04",
+    "G05",
+    "G06"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "ead02cfe733dde77fca5133491a32eac581cdaccf052108efa7eda77f3feb7f7"
+  },
+  {
+   "mutant": "F:check_libc",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G07"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "054bb5617225225e5f2438c68b0f0ce797363a9b54ac368b013a34e597c6dd55"
+  },
+  {
+   "mutant": "F:check_records",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16"
+   ],
+   "tail": "== 37 / 43 통과",
+   "mutant_sha256": "abf821b0b7e212aa7e4ec015493f4acbe4318318d25c57af9cbe637732db2c9e"
+  },
+  {
+   "mutant": "F:check_installed",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G17",
+    "G18",
+    "G19",
+    "G20",
+    "G21",
+    "G22",
+    "G23",
+    "G24",
+    "G25",
+    "G26",
+    "C06"
+   ],
+   "tail": "== 32 / 43 통과",
+   "mutant_sha256": "1416f6bc54c1517d1d6bc75d9d76a7e4b54c7e08b941002f739d9a01ddd60146"
+  },
+  {
+   "mutant": "F:check_unlisted",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G27",
+    "G28",
+    "G29"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "8e4eb4788afdb1cbb35e1cfffdeec267c9d754ffdce404261edfc2b565818b17"
+  },
+  {
+   "mutant": "F:check_seal",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G30",
+    "G31",
+    "G32",
+    "G33"
+   ],
+   "tail": "== 39 / 43 통과",
+   "mutant_sha256": "e72aa5ae4302ff72682e2004ca6dcc63ec3c8f67ef6e07333f954203ae7344e5"
+  },
+  {
+   "mutant": "F:require_runtime",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "37cde7b37a83dad0b0fd2e2bfdc0c66964b93570bfaeff598d887beea4501317"
+  },
+  {
+   "mutant": "M:interp-link",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G02"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "8830be1140fe1200c132e82fc5b585e6da41b6d3d1142ec10070b4950b14dadc"
+  },
+  {
+   "mutant": "M:interp-sha",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G01"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "fd5412d76b139bced9c520851d186532cc772b6627a7325ae0fdd218ba053d5f"
+  },
+  {
+   "mutant": "M:venv-python",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G03"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "f6954588a1bb61e118d145aa20c7e3f68583500b7807752d1fd2f07b7867e0a8"
+  },
+  {
+   "mutant": "M:deb",
+   "lines_changed": 2,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G04",
+    "G05",
+    "G06"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "88e9042a931b6a241ca069b823a7ea4d1854264451ca5291fba1468016382e99"
+  },
+  {
+   "mutant": "M:libc",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G07"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "9757552912d99bcb3b4052c8bbcb4466dd6a8eb8cc249c247a39a831b88143ad"
+  },
+  {
+   "mutant": "M:dup",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G14"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "a156f274233f58546722d55fb78ed82289c4a748f3a3442def5f5bb2c662bd6b"
+  },
+  {
+   "mutant": "M:recset",
+   "lines_changed": 1,
+   "valid": false,
+   "caught": false,
+   "failed_cases": [],
+   "tail": "컴파일 실패",
+   "mutant_sha256": "d592d5149c461b0a756a5ff373046fe0e037602d1c6607466910835d276fe822"
+  },
+  {
+   "mutant": "M:pres09a",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G15"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "441d864974f67f4c07e0237b3071e5e14ad28c3cefb475cf66464342f88492fc"
+  },
+  {
+   "mutant": "M:diskbytes",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G11",
+    "G16"
+   ],
+   "tail": "== 41 / 43 통과",
+   "mutant_sha256": "c5b18653b5b30f0daffa1f95fb8b22bbdc6d3a5dabf4960d29de05c9e9aea419"
+  },
+  {
+   "mutant": "M:collision",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "T00",
+    "C05"
+   ],
+   "tail": "== 41 / 43 통과",
+   "mutant_sha256": "ed1c40fd87000d5a97c23015014c7962d2548c46bd5ccc9f97942a6833c67a90"
+  },
+  {
+   "mutant": "M:hashless",
+   "lines_changed": 2,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G22",
+    "G23"
+   ],
+   "tail": "== 41 / 43 통과",
+   "mutant_sha256": "b5c71ba0c423f65759bea5537e9c9a7404c7140ddc117486bad76b064452b297"
+  },
+  {
+   "mutant": "M:outside",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G24"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "bd51811d9c0b8bbe9a64ae4709d8a3bfae8247f2a80a4a07f6c21ccad0854b10"
+  },
+  {
+   "mutant": "M:link",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G26"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "0bb4df62ab7578171f4b369b040a0a02931bb677a0ddf5d3847f3f80c9b473d3"
+  },
+  {
+   "mutant": "M:missing",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G18"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "4c65b029ae45b72f95028f64fb2c90fda8e88f23fc66e057b27a51f041c7e407"
+  },
+  {
+   "mutant": "M:hash",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G17",
+    "G19",
+    "G20",
+    "G21",
+    "C06"
+   ],
+   "tail": "== 38 / 43 통과",
+   "mutant_sha256": "a7ba215a6b5dff746649566a77a6976d63ec0e89cf5ff3c71d0dc866d7ccc462"
+  },
+  {
+   "mutant": "M:count",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G25"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "6977b380d7dec08ab0917bea52b5cf84206ff389d3fe1d68f8e4a286175bfa76"
+  },
+  {
+   "mutant": "M:unlisted-links",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": false,
+   "failed_cases": [],
+   "tail": "== 43 / 43 통과",
+   "mutant_sha256": "174b3ac2871d8a4ec0f446d785540a48e65c92725fd3685ee9207775254b6955"
+  },
+  {
+   "mutant": "M:unlisted",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G27",
+    "G28",
+    "G29"
+   ],
+   "tail": "== 40 / 43 통과",
+   "mutant_sha256": "d5da07a5cecfcd40167fc7e97cea2f4a71f99cb6fa236e2f1d8dbabcd7294b7d"
+  },
+  {
+   "mutant": "M:manifest",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G31"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "19645936eeee4979a912f5373f0e87eb2cef9a2649d8f282d0a03317886fbad5"
+  },
+  {
+   "mutant": "M:sealset",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G32",
+    "G33"
+   ],
+   "tail": "== 41 / 43 통과",
+   "mutant_sha256": "188feb67532b1e5f7665c52223602e0245beb8096fe5635b0e459c7b0343ba7a"
+  },
+  {
+   "mutant": "M:sealfile",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": true,
+   "failed_cases": [
+    "G30"
+   ],
+   "tail": "== 42 / 43 통과",
+   "mutant_sha256": "c65a85ef4c9303f93f802976b782664f44075807e56db503dd3d4d70a1e4b7eb"
+  },
+  {
+   "mutant": "M:xmode",
+   "lines_changed": 2,
+   "valid": true,
+   "caught": false,
+   "failed_cases": [],
+   "tail": "== 43 / 43 통과",
+   "mutant_sha256": "53978112519c9499c63e36a257285b9b645a675abdccc340e5fefb177ddc15f5"
+  },
+  {
+   "mutant": "M:xmode-open",
+   "lines_changed": 1,
+   "valid": true,
+   "caught": false,
+   "failed_cases": [],
+   "tail": "== 43 / 43 통과",
+   "mutant_sha256": "c1a6f1b370bcee073feb994cc79fb803cc1461f7a8e1ea5dd302711966e5f327"
+  }
+ ]
+}

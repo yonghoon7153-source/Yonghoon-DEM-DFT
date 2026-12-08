@@ -1,0 +1,4 @@
+사용 오류: -I 아님
+사용 오류: -B 아님
+사용 오류: interpreter 가 /usr/bin/python3.11 가 아님 (/usr/bin/python3)
+사용 오류: 출력 파일이 이미 있음 — /tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a_dev/tmp/c4a_gate_selftest_l8cu1zgh/C04/exists.json

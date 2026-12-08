@@ -1,0 +1,279 @@
+{
+ "gate": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_env_gate.py",
+ "gate_sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+ "selftest_sha256": "952eb565ff1454cc89b9ecca5549af3430aeb0a8c5cdc092450b898f431762ec",
+ "cases": 45,
+ "pass": 45,
+ "results": [
+  {
+   "id": "T00",
+   "desc": "그대로 (CRLF RECORD · 설명된 충돌 · target bin 포함)",
+   "pass": true,
+   "note": "ok"
+  },
+  {
+   "id": "G01",
+   "desc": "interpreter 바이트 변경",
+   "pass": true,
+   "note": "interpreter: ['INTERP_SHA']"
+  },
+  {
+   "id": "G02",
+   "desc": "interpreter 가 링크",
+   "pass": true,
+   "note": "interpreter: ['INTERP_LINK', 'VENV_PYTHON']"
+  },
+  {
+   "id": "G03",
+   "desc": "venv python 이 다른 파일",
+   "pass": true,
+   "note": "interpreter: ['VENV_PYTHON']"
+  },
+  {
+   "id": "G04",
+   "desc": "deb 판 다름",
+   "pass": true,
+   "note": "deb: ['DEB_VERSION']"
+  },
+  {
+   "id": "G05",
+   "desc": "deb 설치 상태 아님",
+   "pass": true,
+   "note": "deb: ['DEB_NOT_INSTALLED']"
+  },
+  {
+   "id": "G06",
+   "desc": "deb 꾸러미 없음",
+   "pass": true,
+   "note": "deb: ['DEB_NOT_INSTALLED']"
+  },
+  {
+   "id": "G07",
+   "desc": "libc 다름",
+   "pass": true,
+   "note": "libc: ['LIBC']"
+  },
+  {
+   "id": "G08",
+   "desc": "S0 기록 변조",
+   "pass": true,
+   "note": "pins: ['PIN_S0']"
+  },
+  {
+   "id": "G09",
+   "desc": "09a 변조",
+   "pass": true,
+   "note": "pins: ['PIN_09A']"
+  },
+  {
+   "id": "G10",
+   "desc": "대조기 sha 다름",
+   "pass": true,
+   "note": "pins: ['PIN_CHECKER']"
+  },
+  {
+   "id": "G11",
+   "desc": "디스크 RECORD 변경",
+   "pass": true,
+   "note": "records: ['REC_DISK_BYTES']"
+  },
+  {
+   "id": "G12",
+   "desc": "dist-info 사라짐",
+   "pass": true,
+   "note": "records: ['REC_SET']"
+  },
+  {
+   "id": "G13",
+   "desc": "dist-info 더해짐",
+   "pass": true,
+   "note": "records: ['REC_SET']"
+  },
+  {
+   "id": "G14",
+   "desc": "같은 식별의 dist-info 둘",
+   "pass": true,
+   "note": "records: ['REC_DUP']"
+  },
+  {
+   "id": "G15",
+   "desc": "보존 원문 변조 (09a 와 다름)",
+   "pass": true,
+   "note": "records: ['REC_DISK_BYTES', 'REC_PARSE', 'REC_PRESERVED_SHA']"
+  },
+  {
+   "id": "G16",
+   "desc": "시험 도구 RECORD 없음",
+   "pass": true,
+   "note": "records: ['REC_DISK_BYTES']"
+  },
+  {
+   "id": "G17",
+   "desc": "설치 파일 바이트 변경",
+   "pass": true,
+   "note": "installed: ['INST_HASH']"
+  },
+  {
+   "id": "G18",
+   "desc": "설치 파일 없음",
+   "pass": true,
+   "note": "installed: ['INST_MISSING']"
+  },
+  {
+   "id": "G19",
+   "desc": "설명된 충돌 파일이 주인 행과 다름",
+   "pass": true,
+   "note": "installed: ['INST_HASH']"
+  },
+  {
+   "id": "G20",
+   "desc": "target bin 변경 (../../bin 대응)",
+   "pass": true,
+   "note": "installed: ['INST_HASH']"
+  },
+  {
+   "id": "G21",
+   "desc": "venv bin wrapper 변경",
+   "pass": true,
+   "note": "installed: ['INST_HASH']"
+  },
+  {
+   "id": "G22",
+   "desc": "해시 없는 pyc 없음",
+   "pass": true,
+   "note": "installed: ['INST_HASHLESS_MISSING']"
+  },
+  {
+   "id": "G23",
+   "desc": "해시 없는 행이 pyc · RECORD 가 아님 (일관 변조)",
+   "pass": true,
+   "note": "installed: ['INST_HASHLESS_KIND']"
+  },
+  {
+   "id": "G24",
+   "desc": "뿌리 밖 행 (일관 변조)",
+   "pass": true,
+   "note": "installed: ['INST_OUTSIDE']"
+  },
+  {
+   "id": "G25",
+   "desc": "해시 행 수가 09a 와 다름 (일관 변조)",
+   "pass": true,
+   "note": "installed: ['INST_COUNT']"
+  },
+  {
+   "id": "G26",
+   "desc": "RECORD 에 있는 파일이 링크",
+   "pass": true,
+   "note": "installed: ['INST_LINK']"
+  },
+  {
+   "id": "G27",
+   "desc": "site-packages 에 RECORD 밖 파일",
+   "pass": true,
+   "note": "unlisted: ['UNLISTED']"
+  },
+  {
+   "id": "G28",
+   "desc": "pytest_t 에 RECORD 밖 파일",
+   "pass": true,
+   "note": "unlisted: ['UNLISTED']"
+  },
+  {
+   "id": "G29",
+   "desc": "site-packages 에 끊긴 링크",
+   "pass": true,
+   "note": "unlisted: ['UNLISTED']"
+  },
+  {
+   "id": "G30",
+   "desc": "봉인 파일 바이트 변경",
+   "pass": true,
+   "note": "seal: ['SEAL_FILE_SHA']"
+  },
+  {
+   "id": "G31",
+   "desc": "MANIFEST 변경",
+   "pass": true,
+   "note": "seal: ['SEAL_MANIFEST_SHA']"
+  },
+  {
+   "id": "G32",
+   "desc": "봉인 폴더에 더한 파일",
+   "pass": true,
+   "note": "seal: ['SEAL_SET']"
+  },
+  {
+   "id": "G33",
+   "desc": "봉인 파일 없음",
+   "pass": true,
+   "note": "seal: ['SEAL_FILE_SHA', 'SEAL_SET']"
+  },
+  {
+   "id": "G34",
+   "desc": "site-packages 에 디렉터리 링크 (dev1 변이 증명이 찾은 빈 곳)",
+   "pass": true,
+   "note": "unlisted: ['UNLISTED']"
+  },
+  {
+   "id": "C01",
+   "desc": "-I 없이 부르면 rc 2 · 출력 없음",
+   "pass": true,
+   "note": "rc 2 (기대 2) · 출력 그대로 · 계획 호출 0"
+  },
+  {
+   "id": "C02",
+   "desc": "-B 없이 부르면 rc 2 · 출력 없음",
+   "pass": true,
+   "note": "rc 2 (기대 2) · 출력 그대로 · 계획 호출 0"
+  },
+  {
+   "id": "C03",
+   "desc": "다른 interpreter 면 rc 2 · 출력 없음",
+   "pass": true,
+   "note": "rc 2 (기대 2) · 출력 그대로 · 계획 호출 0"
+  },
+  {
+   "id": "C04",
+   "desc": "출력 파일이 이미 있으면 rc 2 · 덮어쓰지 않음",
+   "pass": true,
+   "note": "rc 2 (기대 2) · 출력 그대로 · 계획 호출 0"
+  },
+  {
+   "id": "C05",
+   "desc": "합성 계획 · 사전 조건 통과 → rc 0 · 보고서 (x 모드 새 파일)",
+   "pass": true,
+   "note": "rc 0 · 보고서 있음 · ok=True"
+  },
+  {
+   "id": "C06",
+   "desc": "어긋남 → rc 1 · 보고서 ok false",
+   "pass": true,
+   "note": "rc 1 · ok=False"
+  },
+  {
+   "id": "C07",
+   "desc": "보고서 쓰기는 x 모드 — 있는 파일이면 FileExistsError · 그대로 (dev1 변이 증명이 찾은 빈 곳)",
+   "pass": true,
+   "note": "FileExistsError · 그대로"
+  },
+  {
+   "id": "P01",
+   "desc": "고정 sha 넷이 지금 저장소 기록과 같음",
+   "pass": true,
+   "note": "PINS = 기록 파일 sha"
+  },
+  {
+   "id": "P02",
+   "desc": "실제 계획의 경로 · 고정값 · libc 출처 · SP 문자열",
+   "pass": true,
+   "note": "다른 경로 {} · pins True · libc True · SP = 요청서 v3 §1-3 True"
+  },
+  {
+   "id": "P03",
+   "desc": "runtime_facts 는 이 프로세스의 실제 값",
+   "pass": true,
+   "note": "(1, True, '/usr/bin/python3.11')"
+  }
+ ]
+}

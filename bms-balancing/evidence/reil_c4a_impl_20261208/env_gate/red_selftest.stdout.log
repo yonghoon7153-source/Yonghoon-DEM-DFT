@@ -1,0 +1,44 @@
+FAIL T00 그대로 (CRLF RECORD · 설명된 충돌 · target bin 포함) — 예외 NotImplementedError: 
+FAIL G01 interpreter 바이트 변경 — 예외 NotImplementedError: 
+FAIL G02 interpreter 가 링크 — 예외 NotImplementedError: 
+FAIL G03 venv python 이 다른 파일 — 예외 NotImplementedError: 
+FAIL G04 deb 판 다름 — 예외 NotImplementedError: 
+FAIL G05 deb 설치 상태 아님 — 예외 NotImplementedError: 
+FAIL G06 deb 꾸러미 없음 — 예외 NotImplementedError: 
+FAIL G07 libc 다름 — 예외 NotImplementedError: 
+FAIL G08 S0 기록 변조 — 예외 NotImplementedError: 
+FAIL G09 09a 변조 — 예외 NotImplementedError: 
+FAIL G10 대조기 sha 다름 — 예외 NotImplementedError: 
+FAIL G11 디스크 RECORD 변경 — 예외 NotImplementedError: 
+FAIL G12 dist-info 사라짐 — 예외 NotImplementedError: 
+FAIL G13 dist-info 더해짐 — 예외 NotImplementedError: 
+FAIL G14 같은 식별의 dist-info 둘 — 예외 NotImplementedError: 
+FAIL G15 보존 원문 변조 (09a 와 다름) — 예외 NotImplementedError: 
+FAIL G16 시험 도구 RECORD 없음 — 예외 NotImplementedError: 
+FAIL G17 설치 파일 바이트 변경 — 예외 NotImplementedError: 
+FAIL G18 설치 파일 없음 — 예외 NotImplementedError: 
+FAIL G19 설명된 충돌 파일이 주인 행과 다름 — 예외 NotImplementedError: 
+FAIL G20 target bin 변경 (../../bin 대응) — 예외 NotImplementedError: 
+FAIL G21 venv bin wrapper 변경 — 예외 NotImplementedError: 
+FAIL G22 해시 없는 pyc 없음 — 예외 NotImplementedError: 
+FAIL G23 해시 없는 행이 pyc · RECORD 가 아님 (일관 변조) — 예외 NotImplementedError: 
+FAIL G24 뿌리 밖 행 (일관 변조) — 예외 NotImplementedError: 
+FAIL G25 해시 행 수가 09a 와 다름 (일관 변조) — 예외 NotImplementedError: 
+FAIL G26 RECORD 에 있는 파일이 링크 — 예외 NotImplementedError: 
+FAIL G27 site-packages 에 RECORD 밖 파일 — 예외 NotImplementedError: 
+FAIL G28 pytest_t 에 RECORD 밖 파일 — 예외 NotImplementedError: 
+FAIL G29 site-packages 에 끊긴 링크 — 예외 NotImplementedError: 
+FAIL G30 봉인 파일 바이트 변경 — 예외 NotImplementedError: 
+FAIL G31 MANIFEST 변경 — 예외 NotImplementedError: 
+FAIL G32 봉인 폴더에 더한 파일 — 예외 NotImplementedError: 
+FAIL G33 봉인 파일 없음 — 예외 NotImplementedError: 
+FAIL C01 -I 없이 부르면 rc 2 · 출력 없음 — 예외 NotImplementedError: 
+FAIL C02 -B 없이 부르면 rc 2 · 출력 없음 — 예외 NotImplementedError: 
+FAIL C03 다른 interpreter 면 rc 2 · 출력 없음 — 예외 NotImplementedError: 
+FAIL C04 출력 파일이 이미 있으면 rc 2 · 덮어쓰지 않음 — 예외 NotImplementedError: 
+FAIL C05 합성 계획 · 사전 조건 통과 → rc 0 · 보고서 (x 모드 새 파일) — 예외 NotImplementedError: 
+FAIL C06 어긋남 → rc 1 · 보고서 ok false — 예외 NotImplementedError: 
+FAIL P01 고정 sha 넷이 지금 저장소 기록과 같음 — PINS {} ≠ {'s0': 'c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c', 'r09a': '73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0', 'checker': 'b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787', 'manifest': '44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e'}
+FAIL P02 실제 계획의 경로 · 고정값 · libc 출처 · SP 문자열 — 예외 NotImplementedError: 
+FAIL P03 runtime_facts 는 이 프로세스의 실제 값 — 예외 NotImplementedError: 
+== 0 / 43 통과
