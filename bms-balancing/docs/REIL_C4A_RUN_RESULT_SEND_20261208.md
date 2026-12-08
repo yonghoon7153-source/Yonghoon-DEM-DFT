@@ -3,7 +3,7 @@
 > 루트 `CLAUDE.md` 작업 규율 8 은 같은 글을 두 창 (Codex · agy) 에 서로의 판정을 보지 않게 주라고 한다. 앞 세 회차 (재봉인 결과 · 구현 결과 · 실행 요청서) 는 Codex 창을 쓸 수 없어
 > 1저자 결정으로 agy 한 창에만 줬다. **이번 회차에 어느 창에 줄지는 1저자가 정한다** — 본문은 받는 쪽을 가리지 않게 썼다 (`<REVIEWER>` 자리만 창 이름으로 바꾼다).
 > 창에 운영 규칙 (지난 회차와 같은 판) 을 먼저 주고, 아래 `---` 사이를 그대로 붙인다. 커밋 SHA 는 붙여 넣기 본문에만 채운다 — 이 파일은 그 커밋 안에 있어 자기 커밋을 품을 수 없다.
-> 기록은 원장 §168.
+> 기록은 원장 §168 · §169 (실행 도구 사본 한 줄을 표에 더함).
 
 ---
 
@@ -24,6 +24,7 @@
 | 파일 (bms-balancing 기준) | 무엇 |
 |---|---|
 | `evidence/reil_c4a_20261208/` (50 파일 · 커밋 `cd650f0` 의 tree `a0e845ce621397e4a1073fa90a7c117325673942`) | 실행 기록 — b (복사본 셋 · 읽기 경로 · 복원 기록 · `00_overall` · `00_start` · RES-IF1 · 자료 연속성) · c (`07_phase_a.*` · `run/` 열둘 · 판정기 출력) · g (`06_end.json` · 사후 RES-IF1) · r (`08_g3_return_1.txt` · `09_postrun.json`) |
+| `evidence/reil_c4a_run_tools_20261208/` | 실행에 쓴 스크래치 도구의 사본 — 펼침 도구 `expand.py` (실행 원본 `aa584ab2…` 와 23 행만 다름 · `README.txt`) · 승인 § · 결과 § 작성기 · 커밋 목록 셋 (Q1 의 근거 · 실행하지 마세요) |
 | `docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md` (115,589 B · `cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce`) | 실행 요청서 v2 (명령 · 멈춤 조건 · 판정 · 기록 · 예산) |
 | `docs/REIL_PREREQUISITES_STATUS_20261004.md` §165–§168 | 원장 — 처분 규칙 · v1 검토 반입 · 승인 § (§167 · 원문 sha `995faa45…` — a 커밋 `12653e6` 의 바이트에서) · 결과 § (§168) |
 | `scripts/reil_c4a_launch.py` (`69f996ae…`) · `scripts/reil_c4a_run.py` (`90319a15…`) · `docs/REIL_C4A_{OUTER,JUDGE,END_WRITER}_DRAFT_v3_20261208.py.txt` (`609dbc46…` · `7ba6551e…` · `bfe8c3f3…`) · `scripts/reil_c4a_env_gate.py` (`ad0e38d5…`) | 실행한 코드 (바뀌지 않음 · `00_start.txt` 가 묶음) |

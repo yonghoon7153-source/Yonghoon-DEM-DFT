@@ -1,0 +1,1 @@
+status=read_available — public repository; anonymous git reads are served by the session git proxy; nothing was attached; the suggested clone command was not run
