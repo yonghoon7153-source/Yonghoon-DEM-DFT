@@ -1,0 +1,46 @@
+=== S1. REQ03B-XCHK-P1-01: m_lat vs E_eff Window Decoupling & Pre-Break Invariance ===
+E_eff_ref = 12.75 GPa | d_eps_20step = 2.66666667e-05 | idx_cap = 11 | eps(idx_cap) = 0.000293 | sig(idx_cap) = 3.7400 MPa
+Disjointness threshold: sig_first > sig(idx_cap)/0.30 = 12.4667 MPa -> |E_eff_window cap m_lat| = 0
+  sig_first~ 5.0 MPa (idx_first= 15, sig[idx_first-1]= 4.76): i_e_end=11, i_lat_end= 14, sig_cut= 2.00 MPa -> |E_win|=12, |m_lat|=  9, |E_win & m_lat|= 6 ( 50.0% E_win covered)
+  sig_first~10.0 MPa (idx_first= 30, sig[idx_first-1]= 9.86): i_e_end=11, i_lat_end= 29, sig_cut= 2.96 MPa -> |E_win|=12, |m_lat|= 21, |E_win & m_lat|= 3 ( 25.0% E_win covered)
+  sig_first~13.0 MPa (idx_first= 39, sig[idx_first-1]=12.92): i_e_end=11, i_lat_end= 38, sig_cut= 3.88 MPa -> |E_win|=12, |m_lat|= 27, |E_win & m_lat|= 0 (  0.0% E_win covered)
+  sig_first~20.0 MPa (idx_first= 59, sig[idx_first-1]=19.72): i_e_end=11, i_lat_end= 58, sig_cut= 5.92 MPa -> |E_win|=12, |m_lat|= 41, |E_win & m_lat|= 0 (  0.0% E_win covered)
+  sig_first~40.0 MPa (idx_first=118, sig[idx_first-1]=39.78): i_e_end=11, i_lat_end=117, sig_cut=11.93 MPa -> |E_win|=12, |m_lat|= 82, |E_win & m_lat|= 0 (  0.0% E_win covered)
+[OK] Pre-break elastic & mass invariance across 42 (W, r_s, law_form) configs: max_rel_diff = 0.0e+00
+[OK] Runner lines confirmed: L693 (last-row dedup), L750 (i_lat_end), L751 (sig_cut)
+
+=== S2. Q6 (REQ3-03): Ledger Tautology & Mixed-Mode Breaking Energy ===
+  [zero_GB_arbitrary_W    ] W_ext=100000.0 E_gb=    0.0 E_rem=   0.0 -> G_out=  1.0000 J/m2 ledger_res=0.000000000000
+  [half_GB_plus_rem       ] W_ext= 10000.0 E_gb= 3000.0 E_rem=2000.0 -> G_out=  0.0500 J/m2 ledger_res=0.000000000000
+  [exact_boundary         ] W_ext= 10000.0 E_gb= 8000.0 E_rem=2000.0 -> G_out=  0.0000 J/m2 ledger_res=0.000000000000
+  [negative_G_out_trigger ] W_ext= 10000.0 E_gb=11000.0 E_rem=1500.0 -> G_out= -0.0250 J/m2 ledger_res=0.250000000000
+  Mixed-mode break E_el/(W*A_b) [nu=0.356, ks/kr=0.783455, r_s=1.0]: pure_tens=1.000000, pure_shear=1.276398, 50/50=0.569099, min=0.560709 (@ x=0.560709)
+  Mixed-mode break E_el/(W*A_b) [nu=0.356, ks/kr=0.783455, r_s=0.5]: pure_tens=1.000000, pure_shear=0.319099, 50/50=0.329775, min=0.241907 (@ x=0.241907)
+  Mixed-mode break E_el/(W*A_b) [nu=0.356, ks/kr=0.783455, r_s=2.0]: pure_tens=1.000000, pure_shear=5.105590, 50/50=1.526398, min=0.836216 (@ x=0.836216)
+
+=== S3. Q7: adbeb7b8d <-> d94c55861 Diff Audit, vz_lin & Speed Ratios ===
+[OK] git diff adbeb7b8d..d94c55861 verified: 9/9 key hunks matched
+Speed ratio normal runs: (0.10/75k)/(0.06/120k) = 2.666667x (8/3)
+Speed ratio unload run (fixed unload_eps): 60k/35k = 1.714286x (12/7, NOT 2.67x)
+  L12_nom (10.715574): H_eff=9.7156 H_free=8.7156 H_eff/H_free=1.1147 (+11.47%) | vz_lin(z_top_cut)/vz=0.8971 (jump=10.29%)
+  L24_nom (21.106708): H_eff=20.1067 H_free=19.1067 H_eff/H_free=1.0523 (+5.23%) | vz_lin(z_top_cut)/vz=0.9503 (jump=4.97%)
+
+=== S4. Q9-Q10: sec5 Table v1 vs v2 Diff & Canonical litdb Card Presence ===
+[OK] CSV shape=11x28 | changed_cells=59 | dropped_v1_nums=0
+     per-row diffs: C1-01:7, C1-02:8, C1-03:7, C2-01:6, C2-02:5, C2-03:4, C2-04:7, C3-01:12, R1-01:1, R1-02:1, R1-03:1
+[OK] MD unique nums: v1=150 -> v2=252 | dropped_v1_nums=0
+[OK] Canonical litdb check (799 total cards): 12/12 required slugs present | yu2018/siegel cards = 0
+[OK] Card arithmetic verified: Var 1.64=[0.775, 0.832, 0.889], D'Amore 2g=[0.594, 0.688, 0.582], Song Gc=6.15/5.31, Jung=1.72x
+
+=== S5. Q11-Q13: DFT UBER Math, Q8 Linear-Brittle Identity & Song/Voigt Ratios ===
+Q11: delta_c99 / l = 6.638352068 (rounded 6.638) | delta_c99 / (l/e) = 18.044912 (1/18.0)
+Q12: UBER dual-input linear-brittle work / W = 1/(2*e^2) = 0.06766764 (~0.068 W; energy loss = 93.233%)
+[OK] Q12 (1st author Q8 rule: W only, K_n from crystal E): 0.5*T*delta_c == W across 6 W values, max_rel_err = 2.523e-16
+Q13: Pellet E_eff (12.56-12.75 GPa) / Song (4.7 GPa) = 2.672x - 2.713x (~2.7x)
+Q13: Prereg §3-5 Voigt upper bound ([9.31, 12.42, 15.52] GPa) / Song (4.7 GPa) = [1.981, 2.643, 3.302] (2.0-3.3x)
+
+=== S6. Q8 (REQ3-06): TemporaryDirectory / -log none / thermo 0 Audit ===
+  scripts/req03_trackb_pellet_runner.py: TemporaryDirectory=[207, 463, 592] | -log none=[249, 507, 687] | thermo 0=[502, 680]
+  scripts/req03_trackb_twosphere.py: TemporaryDirectory=[157, 358, 462, 567] | -log none=[47] | thermo 0=[139, 346, 564]
+
+=== ALL CHECKS COMPLETED DETERMINISTICALLY ===
