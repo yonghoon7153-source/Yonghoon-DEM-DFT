@@ -1,0 +1,53 @@
+============================================================
+PART A: hit2 K02 video-frame block (A1-A6)
+============================================================
+A1_CODE_FILES_COUNT=10 MATCH_WT=True MATCH_PIN_7b311b1e5=True
+A2_BLOCK_STATS md5=e703c9880cbdcafa45c95f6c3ee3218c sha256=13c1eeb44870d99403458d6dad9d620f63fea9f31f08a709b7838a907ccc081e bytes=46076 lines=912 CR=0 rebuilt_exact=True k02f_synced=True
+A2_BASH_N block_rc=0 k02f_rc=0
+A1_UNITTESTS_A_TO_D4 run=18 failures=0 errors=0 skipped=1 ok=True
+A3_CE_P2_01_NAN match=False abs_diff=nan rel_diff=nan write_json='ValueError: Out of range float values are not JSON compliant: nan' cli_rc=4
+A3_CE_P2_01_INF match=False abs_diff=inf rel_diff=inf write_json='ValueError: Out of range float values are not JSON compliant: inf' cli_rc=4
+A3_CE_P3_01_EXTRA_ROWS rows=2 match=True rows_new=3 rows_orig=2 compared=2
+A3_EDGE_CASES neg0_match=False neg0_kind=cell hdr_match=False hdr_kind=header nan_eq_nan=True NaN_eq_nan=False
+BASH_T1_EMPTY_HOME paste_rc=0 check_ok=NO out=NO pids=NO err_bytes=0
+BASH_T2_EMPTY_OMP chk_threads_BAD=0
+BASH_T3_VERIFY_NO_ORIG_CORRUPT rc=0 mentions_no_orig=2 prints_cached_exact=2
+BASH_T4_VERSION_CHECK py31440_BAD=1 np2550_BAD=1 exact_BAD=0
+BASH_T5_K02F_CODE_FALLBACK candidates=<H>/bad_code,<H>/other_repo,
+BASH_T6_VERIFY_DIFF rc=0 diff_lines=2
+A5_HYGIENE files=12 total_CR=0 real_hyg_hits=0
+A6_LABELS label=DEVELOPMENT_DATA_ONLY physics_result=False purpose=VIDEO_FIGURE_ONLY scope_note_has_noverdict=True
+
+============================================================
+PART B: W_ad request 1 answer & explainer (B1-B7)
+============================================================
+WADB_P1_01_PROOF:
+  stage2_L105: "bond_style bpm/rotational overlay/pair yes smooth no break yes",
+  stage5_L450: {s2.pair_coeff_block_custom(ptbl, binder_scale=binder_scale)}
+  ans_L37_has_signed_fr: True
+  exp_L122_has_signed_fr: True
+  req03_L433_repo_fact: - ⑩ **(RQ3BR-P201) frame average 는 압축으로도 끊는다** `[r2 · RQ3BR-P201]` — 파단 판정이 |F_r|/f_rc 를 더한다 (L482 · 문서 rst L99 와 다름) · 
+WADB_P3_01_LINES stage5_L441='special_bonds lj/coul 1.0 1.0 1.0' stage5_L550='variable sig_start equal "v_F_top / ({A_app:.4f} * 1000.0)"'
+B1_BED n_total=3063 n_cnf=120 n_cb=1797 n_ag=1146 V_agc=2.711458 fv_pvdf=8.879% fv_sbr=45.940% neck_rb_nm=29.26..36.62
+B1_JKR_TABLE:
+  CNF-CNF: R*=62.50nm E*=10.989GPa W=0.332 Fc=97.78nN a0=11.86nm d0=0.750nm dpull=0.298nm
+  CNF-CB : R*=44.87nm E*= 4.396GPa W=0.332 Fc=70.20nN a0=12.91nm d0=1.237nm dpull=0.491nm
+  CNF-Ag : R*=24.19nm E*=11.280GPa W=0.493 Fc=56.21nN a0= 7.12nm d0=0.699nm dpull=0.278nm
+  CB-CB : R*=35.00nm E*= 2.747GPa W=0.332 Fc=54.76nN a0=12.79nm d0=1.558nm dpull=0.618nm
+  CB-Ag : R*=21.00nm E*= 4.441GPa W=0.493 Fc=48.79nN a0= 8.85nm d0=1.242nm dpull=0.493nm
+  Ag-Ag : R*=15.00nm E*=11.586GPa W=0.332 Fc=23.47nN a0= 4.50nm d0=0.450nm dpull=0.179nm
+B1_CNF_BEAM kr=1.9635e+07 ks=7.5519e+06 kt=5.8999e+04 kb=7.6699e+04
+B1_B3_BINDER frc_sbr=31.81nN w_sbr=636.17aJ frc_pvdf=19.70nN w_pvdf=49.26aJ Ge=1154.5nN Zhang=2216.7nN Ngandjong=35.98nN OptD_eps=1.04% OptD_u=0.52nm OptD_kr=87683 OptD_frc=45.57nN OptD_W=11.84aJ
+B4_AG m_Ag=1.186391e-03pg I_Ag=4.271008e-07pg*um2
+  s=  1x: dt_gb(4/8)=1.07e-05/5.34e-06us dt_gb+r2gs(8/10)=5.00e-06/4.00e-06us v_Ag=9.11m/s
+  s=  3x: dt_gb(4/8)=6.16e-06/3.08e-06us dt_gb+r2gs(8/10)=2.89e-06/2.31e-06us v_Ag=15.78m/s
+  s= 10x: dt_gb(4/8)=3.38e-06/1.69e-06us dt_gb+r2gs(8/10)=1.58e-06/1.27e-06us v_Ag=28.81m/s
+  s= 30x: dt_gb(4/8)=1.95e-06/9.75e-07us dt_gb+r2gs(8/10)=9.13e-07/7.30e-07us v_Ag=49.91m/s
+  s=100x: dt_gb(4/8)=1.07e-06/5.34e-07us dt_gb+r2gs(8/10)=5.00e-07/4.00e-07us v_Ag=91.12m/s
+B4_VGCF_1200 sbr_x=37.72 pvdf_x=60.91 pull_speed_ratio=600.0x
+B1_STAGE5_ALLOWED bond_runs=10 pouch_inter=[25, 29, 37] mold_inter=[494, 596, 599] agc_range=6547..6888 mold_break_loc=['intralayer_AgC']
+B2_LITDB ref_sha=61d2bc408e77 total_cards=799 cited_present=15/15 real_45C_binder_hits=0 park2025_exists=True niu2019_exists=True
+B6_B7_ANSWER CR=0 email=0 ip=0 home=0 leak_hits=0
+B6_B7_EXPLAINER CR=0 email=0 ip=0 home=0 leak_hits=0
+
+VERIFY_HIT2F_WADB_DONE=OK
