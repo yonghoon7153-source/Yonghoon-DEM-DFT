@@ -9,24 +9,32 @@
 Groups
   S  static: block freshness, DEM1 paste rules (no bang, no tab, no CR, quoted heredocs, md5 gate), base64 payload =
      scripts/make_mixer_resume.py bytes, embedded constants = committed B2 receipts, no ibb address / home path in new files
-  U  unit: walltime rule, dump overlap diff (identical / differs / truncated), checkpoint parity
+  U  unit: walltime rule, dump overlap diff (identical / differs / truncated), checkpoint parity, progress rule
+     L = max(log, last complete dump), dump completeness, restart header reader = scripts/mixer_exact_frames.py
   D  dry run 1 (main): the block installs the tool and runs find; find stops; prepare; smoke (one FAIL, one retry);
      start only after all three smoke PASS; live monitors collect; resumed returns checked the way the operator's
      LOCAL step checks a return; overlap report; sbatch audit
   E  dry run 2: older-checkpoint choice, prepare refused while find has a problem, start --no-monitor,
      collect stops (fr_pair sha / API / bundle format), manual collect = RECOVERY_ONLY
+  R  dry run 3 = the 12-08 ibb find numbers: log.liggghts of all three arms ends at 6,830,000 (thermo lines buffered and
+     lost at the TIMEOUT kill) while the dumps go on to 214 / 222 / 210 frames; a/b sizes and times as find printed them,
+     dump times from the observed minutes per frame (24.79 / 12.86 / 8.69).  Progress L must come from the dumps
+     (CLAUDE.md resume checklist (1)); then prepare, smoke (copy folder with the stale log), start (--time), collect;
+     plus stops: checkpoint written after the last dump, forged restart header, restart time outside its dumps
   M  scripts/make_mixer_resume.py --selftest
 
 Nothing here talks to a real scheduler: sbatch / squeue / sacct / ldd / mpirun / lmp_mpi are fakes in a temp PATH.
 """
 import argparse
 import base64
+import calendar
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -152,10 +160,25 @@ def main():
         t = float(t0) + step * sps if t0 else time.time()
         os.utime(path, (t, t))
 
+    def header(step, atoms):
+        # LIGGGHTS-PUBLIC 3.x write_restart.cpp header(): (flag int32, value) from byte 0, little-endian
+        import struct
+
+        def fi(flag, v):
+            return struct.pack("<ii", flag, v)
+
+        def fs(flag, s):
+            b = s.encode() + b"\0"
+            return struct.pack("<ii", flag, len(b)) + b
+        grid = (4, 5, 1, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2)  # PROCGRID x3, NEWTON x2, PERIODIC x3, BOUNDARY x6
+        return (fs(0, "LIGGGHTS-PUBLIC 3.x (fake)") + fi(1, 4) + fi(2, 4) + fi(3, 8) + fs(4, "si")
+                + struct.pack("<iq", 5, step) + fi(6, 3) + fi(7, 20)
+                + b"".join(fi(8 + i, v) for i, v in enumerate(grid)) + fs(22, "granular") + struct.pack("<iq", 23, atoms))
+
     def write_restart(path, step):
-        with open(path, "w") as f:
-            json.dump({"fake_restart": 1, "step": step, "atoms": st["atoms"], "token": st["token"],
-                       "pad": "x" * 4096}, f)
+        body = json.dumps({"fake_restart": 1, "step": step, "atoms": st["atoms"], "token": st["token"], "pad": "x" * 4096})
+        with open(path, "wb") as f:
+            f.write(header(step, st["atoms"]) + b"\nFAKEJSON\n" + body.encode())
         touch(path, step)
 
     def write_dump(pattern, step):
@@ -221,7 +244,12 @@ def main():
             if not os.path.isfile(t[1]):
                 out("ERROR: cannot open restart file " + t[1])
                 sys.exit(1)
-            d = json.load(open(t[1]))
+            raw = open(t[1], "rb").read()
+            cut = raw.find(b"\nFAKEJSON\n")
+            if cut < 0:
+                out("ERROR: not a restart file " + t[1])
+                sys.exit(1)
+            d = json.JSONDecoder().raw_decode(raw[cut + 10:].decode("utf-8", "replace"))[0]
             st.update(step=d["step"], atoms=d["atoms"], token=d["token"] + ("+r" if diverge else ""), resume=d["step"])
         elif kw == "variable" and len(t) >= 4 and t[2] == "equal" and t[3] == "step":
             variables[t[1]] = 1
@@ -473,6 +501,36 @@ SEEDS = {2: (86028121, 86028157), 3: (104395301, 104395303)}
 WAVE_ARMS = {2: {"B2S3C": 1.0, "B2S3U": 0.1}, 3: {"B2S4C": 1.0, "B2S4U": 0.1}}
 
 
+def kst(text):
+    """'MM-DD HH:MM:SS' in 2026, Korea time (UTC+9) -> epoch seconds."""
+    day, clock = text.split()
+    mo, da = (int(x) for x in day.split("-"))
+    hh, mi, ss = (int(x) for x in clock.split(":"))
+    return calendar.timegm((2026, mo, da, hh, mi, ss, 0, 0, 0)) - 9 * 3600
+
+
+#: What find printed on ibb on 12-08 (coordinator relay, no paths): per arm the two restart files (the step each holds
+#: under the alternation rule, bytes, mtime in Korea time), the last thermo step of log.liggghts and the observed
+#: minutes per frame.  The B2S4 jobs and the B2S3U job were killed by the 48 h limit; the logs lost their buffered tail.
+IBB1208 = {
+    "B2S3U": dict(log_last=6830000, mpf=24.79, frames=214, last_dump=7056864,
+                  restart={"restart/a.bin": (7000000, 31442225, "12-05 19:21:51"),
+                           "restart/b.bin": (6800000, 30333521, "12-05 16:53:30")}),
+    "B2S4U": dict(log_last=6830000, mpf=12.86, frames=222, last_dump=7320672,
+                  restart={"restart/a.bin": (7000000, 31088785, "12-08 09:47:59"),
+                           "restart/b.bin": (7200000, 31263121, "12-08 11:09:52")}),
+    "B2S4C": dict(log_last=6830000, mpf=8.69, frames=210, last_dump=6924960,
+                  restart={"restart/a.bin": (6600000, 30825041, "12-08 10:41:55"),
+                           "restart/b.bin": (6800000, 30816977, "12-08 11:25:56")}),
+}
+
+
+def fake_restart_step(path):
+    raw = Path(path).read_bytes()
+    cut = raw.find(b"\nFAKEJSON\n")
+    return json.JSONDecoder().raw_decode(raw[cut + 10:].decode("utf-8", "replace"))[0]["step"]
+
+
 def fixture_deck(role, wave):
     raw = (PLANNED / ("PRECAL_R1_B2_" + role) / "in.mixer").read_text(encoding="utf-8")
     pairs = [("particles_in_region 842 ", "particles_in_region 8 "), ("particles_in_region 99158 ", "particles_in_region 42 "),
@@ -515,7 +573,7 @@ class Fixture:
         self.roots = {}
 
     def env(self, **extra):
-        e = {"HOME": str(self.home), "USER": "tester", "LOGNAME": "tester", "LANG": "C.UTF-8",
+        e = {"HOME": str(self.home), "USER": "tester", "LOGNAME": "tester", "LANG": "C.UTF-8", "TZ": "KST-9",
              "PATH": str(self.bin) + ":" + os.environ.get("PATH", "/usr/bin:/bin"),
              "FAKE_SLURM_STATE": str(self.slurm), "MB2R_PROFILE": str(self.profile_path), "MB2R_POLL": "0.3",
              "FAKE_LDD_LIB": str(self.prefix / "lib/libfake.so.1"), "TMPDIR": str(self.tmp / "t")}
@@ -589,6 +647,8 @@ class Fixture:
                 self.roots[arm] = root
         for arm, (wave, role, ratio, seed, job, stop, sps, rdir) in self.arms.items():
             self.build_arm(arm, wave, ratio, seed, job, stop, sps, rdir, runtime_ref, mpi, lmp, prof)
+            if self.variant == "ibb1208":
+                self.ibb_state(arm)
         decoy = self.home / "old_copy"
         (decoy / "arms/B2S3U/MIXER_B2_B2S3U").mkdir(parents=True)
         jdump(decoy / "release.json", {"pin": "f" * 40, "arms": {"B2S3U": 0.1}})
@@ -650,6 +710,40 @@ class Fixture:
                              "fr_pair": sha(root / "fr_pair.py"), "job": job, "state": "TIMEOUT", "frames": frames,
                              "return_dir": rdir, "report": hashes["b2_report.tar.gz"],
                              "full": hashes["b2_full_result.tar.gz"]}
+
+    def ibb_state(self, arm):
+        """Make the run folder look like what find saw on ibb on 12-08 (IBB1208): restart sizes and times, dump times
+        from the observed minutes per frame through the two checkpoint times, and a log.liggghts that stops at the last
+        thermo line that reached the file (6,830,000) plus the first bytes of the next one (a block-buffer cut)."""
+        spec = IBB1208[arm]
+        run = self.run_dir(arm)
+        anchors = []
+        for f, (step, size, when) in spec["restart"].items():
+            p = run / f
+            assert fake_restart_step(p) == step, (arm, f, fake_restart_step(p), step)
+            os.truncate(str(p), size)
+            t = kst(when)
+            os.utime(str(p), (t, t))
+            anchors.append((step, t))
+        (s_old, t_old), (s_new, t_new) = sorted(anchors)
+        sps = spec["mpf"] * 60.0 / DE
+
+        def at(s):
+            if s <= s_old:
+                return t_old + (s - s_old) * sps
+            if s >= s_new:
+                return t_new + (s - s_new) * sps
+            return t_old + (s - s_old) * (t_new - t_old) / float(s_new - s_old)
+        dumps = sorted((run / "post").glob("mix_*.liggghts"), key=lambda q: int(q.name[4:-9]))
+        assert len(dumps) == spec["frames"] and int(dumps[-1].name[4:-9]) == spec["last_dump"], (arm, len(dumps))
+        for q in dumps:
+            s = at(int(q.name[4:-9]))
+            os.utime(str(q), (s, s))
+        log = run / "log.liggghts"
+        text = log.read_text(encoding="utf-8")
+        m = re.search(r"^ +%d +\d+ .*\n" % spec["log_last"], text, re.M)
+        assert m and m.end() < len(text), arm
+        log.write_text(text[:m.end()] + text[m.end():m.end() + 6], encoding="utf-8")
 
     # ── tool calls ──
     def tool(self, *args, timeout=300, **extra):
@@ -882,6 +976,130 @@ def group_u(tmp):
         check("U4 빈 공간 검사: 작은 폴더 통과 · 빈 공간만큼 큰 (sparse) 폴더면 [disk] 로 멈춤", ok_small and e.codes == ("disk",), e.codes)
 
 
+def load_mmr():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("mmr_under_test", str(MMR))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def exact_frames_header_reader():
+    """restart_header from scripts/mixer_exact_frames.py, lifted out by AST (that module imports numpy / scipy / the readers)."""
+    import ast
+    src = (REPO / "scripts/mixer_exact_frames.py").read_text(encoding="utf-8")
+    tree = ast.parse(src)
+    parts = [ast.get_source_segment(src, n) for n in tree.body
+             if (isinstance(n, ast.FunctionDef) and n.name == "restart_header")
+             or (isinstance(n, ast.Assign) and any(getattr(x, "id", "") == "_HDR" for x in n.targets))]
+    ns = {"struct": struct}
+    exec("\n\n".join(parts), ns)
+    return ns["restart_header"]
+
+
+def restart_header_bytes(step, natoms=50, style="granular", flags=None, units="si", nprocs=20, tail=b"\x5a" * 64):
+    def fi(f, v):
+        return struct.pack("<ii", f, v)
+
+    def fs(f, s):
+        b = s.encode() + b"\0"
+        return struct.pack("<ii", f, len(b)) + b
+    fl = list(range(24)) if flags is None else flags
+    grid = (4, 5, 1, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2)
+    return (fs(fl[0], "LIGGGHTS-PUBLIC 3.x (test)") + fi(fl[1], 4) + fi(fl[2], 4) + fi(fl[3], 8) + fs(fl[4], units)
+            + struct.pack("<iq", fl[5], step) + fi(fl[6], 3) + fi(fl[7], nprocs)
+            + b"".join(fi(fl[8 + i], v) for i, v in enumerate(grid)) + fs(fl[22], style)
+            + struct.pack("<iq", fl[23], natoms) + tail)
+
+
+def group_u2(tmp):
+    print("── U 단위 2 (진행 step 규칙 · 덤프 온전성 · restart 머리) ──")
+    try:
+        m = load_mmr()
+    except Exception as e:  # noqa: BLE001
+        check("U5 make_mixer_resume 를 불러온다", False, repr(e))
+        return
+    ps = getattr(m, "progress_step", None)
+    check("U5 진행 L = max(로그 마지막 thermo, 끝까지 쓰인 마지막 덤프) · 출처 표지",
+          ps is not None and ps(6830000, 7056864) == (7056864, "dump") and ps(7060000, 7056864) == (7060000, "log")
+          and ps(None, 7056864) == (7056864, "dump") and ps(6830000, None) == (6830000, "log") and ps(None, None) == (None, None),
+          "progress_step 없음" if ps is None else [ps(6830000, 7056864), ps(7060000, 7056864)])
+    if ps is not None:
+        cc = m.choose_checkpoint
+        rot = 1121213
+        bad = []
+        for kill in range(rot + 200000, RUN_TOTAL, 977):
+            l_th, l_dp = (kill // 5000) * 5000, (kill // DE) * DE
+            if cc(ps(l_th, l_dp)[0], 200000, 5000, rot) != cc(l_th, 200000, 5000, rot):
+                bad.append(kill)
+        check("U5 로그가 끝까지 있으면 (끊긴 step 까지 thermo 줄이 다 있으면) 새 규칙 = 옛 규칙 — 끊긴 step %d 곳 전부"
+              % len(range(rot + 200000, RUN_TOTAL, 977)), not bad, bad[:5])
+        got = [cc(ps(6830000, x)[0], 200000, 5000, rot) for x in (7056864, 7320672, 6924960)]
+        check("U5 12-08 ibb 세 팔: 덤프 7,056,864 · 7,320,672 · 6,924,960 → 7,000,000 · 7,200,000 · 6,800,000 (최신)",
+              got == [(7000000, "newest"), (7200000, "newest"), (6800000, "newest")], got)
+    dc = getattr(m, "dump_complete", None)
+    lcd = getattr(m, "last_complete_dump", None)
+    if dc is None or lcd is None:
+        check("U6 덤프 온전성 함수 (dump_complete · last_complete_dump) 가 있다", False, "없음")
+    else:
+        d = tmp / "post"
+        d.mkdir()
+        rows = [[i, 1, 0.1 * i, 0.2, 0.3, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 0.5] for i in range(1, 6)]
+        for s in (32976, 65952, 98928):
+            write_dump(d / ("mix_%d.liggghts" % s), s, rows)
+        full = (d / "mix_98928.liggghts").read_text()
+        cases = {"끝까지": (full, (98928, 5)), "줄 중간에서 잘림": (full[:-7], None), "마지막 개행 없음": (full[:-1], None),
+                 "원자 줄 하나 모자람": (full[:full.rstrip("\n").rfind("\n") + 1], None),
+                 "원자 줄 하나 더": (full + "6 1 0 0 0 0 0 0 0 0 0 0.5\n", None),
+                 "파일 안 step 이 이름과 다름": (full.replace("\n98928\n", "\n98929\n", 1), None),
+                 "덤프가 아님": ("x", None), "빈 파일": ("", None)}
+        got = {}
+        for label, (text, want) in cases.items():
+            q = tmp / "c" / "mix_98928.liggghts"
+            q.parent.mkdir(exist_ok=True)
+            q.write_text(text)
+            got[label] = dc(str(q))
+        check("U6 덤프 온전성: 끝까지 쓰인 것만 (step, 원자 수) · 잘림 · 개행 없음 · 줄 수 · step 다름 · 덤프 아님 → None",
+              all(got[k] == cases[k][1] for k in cases), got)
+        (d / "mix_98928.liggghts").write_text(full[:len(full) // 2])
+        r = lcd([str(x) for x in d.glob("mix_*.liggghts")])
+        check("U6 마지막 덤프가 반쯤 쓰였으면 그 앞 장 (65,952) · 덜 쓰인 장 이름을 적는다",
+              r is not None and r.get("step") == 65952 and r.get("natoms") == 5 and r.get("incomplete") == ["mix_98928.liggghts"], r)
+    rh = getattr(m, "restart_header", None)
+    if rh is None:
+        check("U7 restart 머리 읽기 (restart_header) 가 있다", False, "없음")
+    else:
+        ref = exact_frames_header_reader()
+        q = tmp / "r.bin"
+        variants = {"정상": restart_header_bytes(7000000), "bigint step 큼": restart_header_bytes(123456789012),
+                    "플래그 순서 다름": restart_header_bytes(7000000, flags=[0, 1, 2, 3, 4, 6, 5, 7] + list(range(8, 24))),
+                    "매직 문자열로 시작 (새 LAMMPS)": b"LammpS RestartT\0" + restart_header_bytes(7000000),
+                    "짧다": restart_header_bytes(7000000)[:40], "units 길이 0": restart_header_bytes(7000000, units="")}
+        same, rows = True, {}
+        for label, data in variants.items():
+            q.write_bytes(data)
+            try:
+                a = rh(str(q))["step"]
+            except ValueError:
+                a = "ValueError"
+            try:
+                b = ref(str(q))["ntimestep"]
+            except ValueError:
+                b = "ValueError"
+            rows[label] = (a, b)
+            same = same and a == b
+        check("U7 restart 머리 step = scripts/mixer_exact_frames.py 의 읽기와 같다 (정상 · 이상 여섯 가지)",
+              same and rows["정상"] == (7000000, 7000000) and rows["플래그 순서 다름"][0] == "ValueError", rows)
+        q.write_bytes(restart_header_bytes(7000000, natoms=99876))
+        n1 = rh(str(q)).get("natoms")
+        q.write_bytes(restart_header_bytes(7000000, style="hybrid"))
+        n2 = rh(str(q)).get("natoms")
+        q.write_bytes(restart_header_bytes(7000000, flags=list(range(23)) + [99]))
+        n3 = rh(str(q)).get("natoms")
+        check("U7 머리 원자 수 = ATOM_STYLE 바로 뒤가 NATOMS 일 때만 (hybrid · 다른 플래그 → 모름 = None)",
+              (n1, n2, n3) == (99876, None, None), (n1, n2, n3))
+
+
 # ───────────────────────── D: dry run 1 ─────────────────────────
 def mutate_find(fx, label, code, change, restore, expect_rc=2, **extra):
     change()
@@ -974,11 +1192,21 @@ def group_d(py, keep):
                     lambda: os.rename(str(hidden), str(w2)))
         log = fx.run_dir("B2S3U") / "log.liggghts"
         keeplog = log.read_bytes()
+        post3, aside3 = fx.run_dir("B2S3U") / "post", tmp / "aside_post_b2s3u"
 
         def early_log():
             kept = [ln for ln in keeplog.decode().split("\n") if not re.match(r"^ +(\d+) +\d+ ", ln) or int(ln.split()[0]) <= 1000000]
             log.write_text("\n".join(kept) + "\n")
-        mutate_find(fx, "로그가 회전 시작 전에 끝남 (B2S3U)", "ckpt_rule", early_log, lambda: log.write_bytes(keeplog))
+            shutil.move(str(post3), str(aside3))
+            post3.mkdir()
+            for k in (1, 2, 30):
+                shutil.copy2(str(aside3 / ("mix_%d.liggghts" % (k * DE))), str(post3))
+
+        def late_log():
+            log.write_bytes(keeplog)
+            shutil.rmtree(str(post3))
+            shutil.move(str(aside3), str(post3))
+        mutate_find(fx, "로그 · 덤프가 회전 시작 전에 끝남 (B2S3U)", "ckpt_rule", early_log, late_log)
         r = fx.tool("find")
         check("D2 되돌린 뒤 find 다시 rc 0", r.returncode == 0 and "FIND_DONE ok=3" in r.stdout, r.stdout[-1500:])
         # ── refusals before prepare ──
@@ -1111,7 +1339,7 @@ def group_d(py, keep):
             shutil.rmtree(str(tmp), ignore_errors=True)
 
 
-def verify_return(fx, arm, ck, nf_o, nf_r, identical, live):
+def verify_return(fx, arm, ck, nf_o, nf_r, identical, live, tag="D12"):
     """The operator template's LOCAL check, applied to a resumed return + resume-specific checks."""
     ctx = fx.roots[arm] / "arms" / arm
     r = json.loads((fx.rs(arm) / "return.json").read_text())
@@ -1130,38 +1358,38 @@ def verify_return(fx, arm, ck, nf_o, nf_r, identical, live):
             members = t.getnames()
     ok = ok and embedded == {k: v for k, v in r.items() if k not in ("directory", "archive_hashes")}
     ok = ok and r["job_id"] == r["scheduler"]["job_id"]
-    check("D12 %s 회수 = 운영자 LOCAL 검사 통과 (SHA256SUMS · 묶음 안 영수증 = return.json · 잡 번호)" % arm, ok, r)
+    check(tag + " %s 회수 = 운영자 LOCAL 검사 통과 (SHA256SUMS · 묶음 안 영수증 = return.json · 잡 번호)" % arm, ok, r)
     tmpl = json.loads((ctx / "evidence" / (fx.arms[arm][7] + ".json")).read_text())
-    check("D12 %s 기록 열쇠 = 원 TIMEOUT 기록 열쇠 그대로 + resume 하나" % arm,
+    check(tag + " %s 기록 열쇠 = 원 TIMEOUT 기록 열쇠 그대로 + resume 하나" % arm,
           list(r) == list(tmpl) + ["resume", "directory", "archive_hashes"], list(r))
     want_w9 = "LIVE_TERMINAL_MATCH" if live else "RECOVERY_ONLY"
     want_disp = "COMPLETE" if live else "TECH_MISSING"
-    check("D12 %s COMPLETED 0:0 · runner_rc 0 · 234 장 정확 · W9 %s · %s" % (arm, want_w9, want_disp),
+    check(tag + " %s COMPLETED 0:0 · runner_rc 0 · 234 장 정확 · W9 %s · %s" % (arm, want_w9, want_disp),
           r["scheduler"]["state"] == "COMPLETED" and r["scheduler"]["exit_code"] == "0:0" and r["runner_rc"] == 0
           and r["frame_count"] == 234 and r["exact_frame_names"] is True and r["w9"] == want_w9
           and r["disposition"] == want_disp and r["return_ready"] is (want_disp == "COMPLETE")
           and r["job_end_id"] == r["job_id"], {k: r[k] for k in ("scheduler", "runner_rc", "frame_count", "w9", "disposition")})
     res = r.get("resume", {})
     ov = res.get("overlap", {})
-    check("D12 %s resume 표지: RESUMED_FROM_CHECKPOINT · 원 잡 · ckpt %d · 원 %d 장 + 재개 %d 장 · 원 회수 묶음 해시" % (arm, ck, nf_o, nf_r),
+    check(tag + " %s resume 표지: RESUMED_FROM_CHECKPOINT · 원 잡 · ckpt %d · 원 %d 장 + 재개 %d 장 · 원 회수 묶음 해시" % (arm, ck, nf_o, nf_r),
           res.get("label") == "RESUMED_FROM_CHECKPOINT" and res.get("original_job_id") == fx.arms[arm][4]
           and res.get("checkpoint_step") == ck and res.get("frames_from_original") == nf_o and res.get("frames_from_resume") == nf_r
           and res.get("original_return", {}).get("archive_hashes", {}).get("b2_report.tar.gz") ==
           json.loads((fx.profile_path).read_text())["arms"][arm]["report"], res)
     if identical:
-        check("D12 %s 겹침 대조: 보존한 덤프 = 다시 쓴 덤프 (cmp 같음 · 최대 차 0)" % arm,
+        check(tag + " %s 겹침 대조: 보존한 덤프 = 다시 쓴 덤프 (cmp 같음 · 최대 차 0)" % arm,
               ov.get("identical") == ov.get("frames") and ov.get("differs") == 0 and ov.get("frames", 0) > 0, ov)
     else:
-        check("D12 %s 겹침 대조: 다름을 보고 (실패 아님 · 최대 |Δx| · |Δv| · |Δf| > 0 · 접선력/토크 = 덤프에 없음)" % arm,
+        check(tag + " %s 겹침 대조: 다름을 보고 (실패 아님 · 최대 |Δx| · |Δv| · |Δf| > 0 · 접선력/토크 = 덤프에 없음)" % arm,
               ov.get("differs") == ov.get("frames") and ov.get("frames", 0) > 0 and ov.get("max_abs", {}).get("position", 0) > 0
               and ov.get("max_abs", {}).get("velocity", 0) > 0 and ov.get("tangential_force") == "not in dump"
               and r["disposition"] == want_disp, ov)
-    check("D12 %s 전체 묶음: 끝 장 · 보존 폴더 · 재개 로그 · 원 로그 그대로" % arm,
+    check(tag + " %s 전체 묶음: 끝 장 · 보존 폴더 · 재개 로그 · 원 로그 그대로" % arm,
           True if not ok else all(n in tarfile.open(str(out / "b2_full_result.tar.gz")).getnames() for n in (
               "MIXER_B2_%s/post/mix_7716384.liggghts" % arm, "MIXER_B2_%s/post_pre_resume_%d/%s" % (arm, ck, res.get("overlap", {}).get("items", [{}])[0].get("frame", "?")),
               "MIXER_B2_%s/log.resume.liggghts" % arm, "MIXER_B2_%s/log.liggghts" % arm, "MIXER_B2_%s/job_end.resume.json" % arm)))
     if ok:
-        check("D12 %s 보고 묶음: 원 증거 목록 + 재개 기록 (prepare · 시험 · start · 겹침)" % arm,
+        check(tag + " %s 보고 묶음: 원 증거 목록 + 재개 기록 (prepare · 시험 · start · 겹침)" % arm,
               any(m.endswith("resume_20261208/prepare.json") for m in members)
               and any(m.endswith("resume_20261208/start.json") for m in members)
               and any("/resume_20261208/overlap_" in m for m in members)
@@ -1247,6 +1475,215 @@ def group_e(py, keep):
             shutil.rmtree(str(tmp), ignore_errors=True)
 
 
+# ───────────────────────── R: dry run 3 (the 12-08 ibb numbers) ─────────────────────────
+R_EXPECT = {  # arm: (ckpt, file, frames kept from the original, frames re-written, preserved dumps, --time)
+    "B2S3U": (7000000, "restart/a.bin", 212, 22, [213, 214], "0-20:00:00"),
+    "B2S4U": (7200000, "restart/b.bin", 218, 16, [219, 220, 221, 222], "0-08:00:00"),
+    "B2S4C": (6800000, "restart/b.bin", 206, 28, [207, 208, 209, 210], "0-10:00:00"),
+}
+
+
+def mutate_r(fx, label, want, change, restore, absent=(), **extra):
+    change()
+    try:
+        r = fx.tool("find", **extra)
+    finally:
+        restore()
+    got = codes(r.stdout)
+    check("R2 find 멈춤 — %s → %s · 아무것도 안 씀 · sbatch 0" % (label, "+".join(sorted(want))),
+          r.returncode == 2 and set(want) <= got and not (set(absent) & got) and no_state(fx) and not fx.sbatch_calls(),
+          (r.returncode, sorted(got), r.stdout[-1500:]))
+    return r
+
+
+def group_r(py, keep):
+    print("── R 시험 운전 3 (12-08 ibb 숫자: 로그가 6,830,000 에서 끝남 · 덤프는 더 감) ──")
+    tmp = Path(tempfile.mkdtemp(prefix="mb2r_r_"))
+    try:
+        fx = Fixture(tmp, py, variant="ibb1208")
+        fx.build()
+        r = fx.run_block()
+        out = r.stdout
+        check("R1 블록 → find rc 0 · 세 팔 (12-08 ibb 그대로: 로그 끝 6,830,000 · 덤프 214 · 222 · 210 장)",
+              r.returncode == 0 and "FIND_DONE ok=3" in out, out[-3000:])
+        for arm, (ck, f, nf_o, nf_r, kept, wall) in R_EXPECT.items():
+            spec = IBB1208[arm]
+            pat = (r"FIND_OK arm=%s ckpt=%d file=%s which=newest log=6830000 dump=%d L=%d src=dump .*move=%d rewrite=%d "
+                   r".*mpf=%.2f time=%s " % (arm, ck, re.escape(f), spec["last_dump"], spec["last_dump"], len(kept), nf_r,
+                                            spec["mpf"], wall))
+            check("R1 %s 체크포인트 %s ← %s · 진행 L = 덤프 %s (로그 6,830,000) · 다시 쓸 장 %d (%d–234) · 보존 %d · --time %s"
+                  % (arm, format(ck, ","), f, format(spec["last_dump"], ","), nf_r, nf_o + 1, len(kept), wall),
+                  re.search(pat, out) is not None, [ln for ln in out.splitlines() if ln.startswith("FIND_OK arm=" + arm)])
+        check("R1 find 가 두 출처를 다 찍고 어느 쪽을 썼는지 적는다",
+              out.count("로그 마지막 thermo  6,830,000") == 3 and "마지막 온전한 덤프  7,056,864" in out
+              and "진행 L              7,320,672 ← 덤프" in out and "진행 L              6,924,960 ← 덤프" in out, out[-3000:])
+        check("R1 restart 줄 = 크기 · 시각 · 머리 step (find 가 찍은 그대로)",
+              "restart/a.bin       31,442,225 B · 12-05 19:21:51 · 머리 step 7,000,000" in out
+              and "restart/b.bin       30,333,521 B · 12-05 16:53:30 · 머리 step 6,800,000" in out
+              and "restart/b.bin       31,263,121 B · 12-08 11:09:52 · 머리 step 7,200,000" in out
+              and "restart/a.bin       30,825,041 B · 12-08 10:41:55 · 머리 step 6,600,000" in out, out[-3000:])
+        check("R1 원자 수 = 덤프 앞뒤 · 머리 (원 로그에 그 step 줄이 없어도)", out.count("atoms=50 ") == 3, out[-2000:])
+        check("R1 find 는 아무것도 안 바꿨다", no_state(fx) and not fx.sbatch_calls())
+        # ── stops on this state ──
+        run4 = fx.run_dir("B2S4U")
+        aside = tmp / "aside_b2s4u"
+        prof_keep = fx.profile_path.read_bytes()
+        ctx4 = fx.roots["B2S4U"] / "arms/B2S4U"
+        ret4, ev4 = ctx4 / "return.json", ctx4 / "evidence" / (fx.arms["B2S4U"][7] + ".json")
+        keep_ret, keep_ev = ret4.read_bytes(), ev4.read_bytes()
+
+        def window():
+            aside.mkdir()
+            for k in (219, 220, 221, 222):
+                shutil.move(str(run4 / "post" / ("mix_%d.liggghts" % (k * DE))), str(aside))
+            pj = json.loads(prof_keep)
+            pj["arms"]["B2S4U"]["frames"] = 218
+            fx.profile_path.write_text(json.dumps(pj))
+            for path, raw in ((ret4, keep_ret), (ev4, keep_ev)):
+                j = json.loads(raw)
+                j["frame_count"] = 218
+                path.write_text(json.dumps(j))
+
+        def unwindow():
+            for q in aside.iterdir():
+                shutil.move(str(q), str(run4 / "post"))
+            aside.rmdir()
+            fx.profile_path.write_bytes(prof_keep)
+            ret4.write_bytes(keep_ret)
+            ev4.write_bytes(keep_ev)
+        rr = mutate_r(fx, "체크포인트 7,200,000 이 마지막 덤프 (218) 뒤에 쓰임 (B2S4U · 로그도 늦음) — 짝수/홀수 · 머리가 어긋남",
+                      {"parity", "restart_header"}, window, unwindow)
+        check("R2 그 멈춤 문구가 원인을 짚는다 (마지막 덤프 뒤에 쓰인 체크포인트)", "마지막 덤프 뒤" in rr.stdout, rr.stdout[-1500:])
+        d14 = fx.run_dir("B2S3U") / "post/mix_7056864.liggghts"
+        keep14, st14 = d14.read_bytes(), d14.stat()
+
+        def half():
+            d14.write_bytes(keep14[:len(keep14) // 2])
+            os.utime(str(d14), (st14.st_atime, st14.st_mtime))
+
+        def unhalf():
+            d14.write_bytes(keep14)
+            os.utime(str(d14), (st14.st_atime, st14.st_mtime))
+        half()
+        try:
+            r = fx.tool("find")
+        finally:
+            unhalf()
+        check("R3 마지막 덤프 (214) 가 반쯤 쓰임 → 그 앞 장 7,023,888 로 L · 체크포인트 그대로 7,000,000 · 덜 쓰인 장을 적는다",
+              r.returncode == 0 and re.search(r"FIND_OK arm=B2S3U ckpt=7000000 file=restart/a\.bin which=newest log=6830000 "
+                                              r"dump=7023888 L=7023888 src=dump .*move=2 rewrite=22 ", r.stdout) is not None
+              and "덜 쓰인 덤프 1 장: mix_7056864.liggghts" in r.stdout and no_state(fx), r.stdout[-2500:])
+        a3 = fx.run_dir("B2S3U") / "restart/a.bin"
+        keep_a3, st_a3 = a3.read_bytes(), a3.stat()
+
+        def forge():
+            data = bytearray(keep_a3)
+            i = data.find(struct.pack("<iq", 5, 7000000))
+            data[i:i + 12] = struct.pack("<iq", 5, 7200000)
+            a3.write_bytes(bytes(data))
+            os.utime(str(a3), (st_a3.st_atime, st_a3.st_mtime))
+
+        def unforge():
+            a3.write_bytes(keep_a3)
+            os.utime(str(a3), (st_a3.st_atime, st_a3.st_mtime))
+        mutate_r(fx, "a.bin 머리 step 을 7,200,000 으로 바꿈 (B2S3U · 크기 · 시각 그대로)", {"restart_header"}, forge, unforge,
+                 absent={"parity"})
+        b4c = fx.run_dir("B2S4C") / "restart/b.bin"
+        st_b = b4c.stat()
+        t206 = (fx.run_dir("B2S4C") / ("post/mix_%d.liggghts" % (206 * DE))).stat().st_mtime
+        mutate_r(fx, "b.bin 시각이 그 앞 덤프 (206) 보다 이름 (B2S4C · a.bin 보다는 늦어 최신 그대로)", {"restart_mtime"},
+                 lambda: os.utime(str(b4c), (st_b.st_atime, t206 - 60)), lambda: os.utime(str(b4c), (st_b.st_atime, st_b.st_mtime)),
+                 absent={"parity", "restart_header"})
+        r = fx.tool("find")
+        check("R3 되돌린 뒤 find 다시 rc 0", r.returncode == 0 and "FIND_DONE ok=3" in r.stdout, r.stdout[-1500:])
+        # ── make_mixer_resume.py alone on a copy of each run folder (same rule) ──
+        for arm, (ck, f, nf_o, nf_r, kept, wall) in R_EXPECT.items():
+            cp = tmp / "mmr_copy" / arm
+            shutil.copytree(str(fx.run_dir(arm)), str(cp))
+            shutil.copy2(str(cp / "log.liggghts"), str(cp / "log.lmp"))
+            rr = subprocess.run([sys.executable, str(MMR), str(cp)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                universal_newlines=True, timeout=300)
+            rec = json.loads((cp / "resume_receipt.json").read_text()) if (cp / "resume_receipt.json").exists() else {}
+            check("R4 make_mixer_resume.py 만으로 (%s): ckpt %s ← %s · 진행 = 덤프 %s · 보존 %d 장"
+                  % (arm, format(ck, ","), f, format(IBB1208[arm]["last_dump"], ","), len(kept)),
+                  rr.returncode == 0 and rec.get("checkpoint_step") == ck and rec.get("checkpoint_file") == f
+                  and rec.get("checkpoint_choice") == "newest" and rec.get("progress_source") == "dump"
+                  and rec.get("progress_step") == IBB1208[arm]["last_dump"] and rec.get("last_logged_step") == 6830000
+                  and rec.get("dumps_moved") == ["mix_%d.liggghts" % (k * DE) for k in kept]
+                  and (rec.get("restart_header_steps") or {}).get(f) == ck, (rr.stdout[-800:], rec))
+            shutil.rmtree(str(cp))
+        # ── the chain ──
+        r = fx.tool("prepare")
+        check("R5 prepare rc 0 · 세 팔", r.returncode == 0 and r.stdout.count("PREPARE_OK ") == 3, r.stdout[-2000:])
+        for arm, (ck, f, nf_o, nf_r, kept, wall) in R_EXPECT.items():
+            run = fx.run_dir(arm)
+            rec = json.loads((run / "resume_receipt.json").read_text()) if (run / "resume_receipt.json").exists() else {}
+            pr = json.loads((fx.rs(arm) / "prepare.json").read_text()) if (fx.rs(arm) / "prepare.json").exists() else {}
+            names = ["mix_%d.liggghts" % (k * DE) for k in kept]
+            check("R5 %s prepare 기록: ckpt %s · %s · 진행 덤프 %s · 보존 %s" % (arm, format(ck, ","), f, format(IBB1208[arm]["last_dump"], ","),
+                                                                     ", ".join(str(k) for k in kept)),
+                  rec.get("checkpoint_step") == ck and rec.get("checkpoint_file") == f and rec.get("dumps_moved") == names
+                  and pr.get("progress", {}).get("source") == "dump" and pr.get("progress", {}).get("step") == IBB1208[arm]["last_dump"]
+                  and pr.get("progress", {}).get("log_step") == 6830000 and pr.get("original_atoms") == 50
+                  and sorted(os.listdir(str(run / ("post_pre_resume_%d" % ck)))) == sorted(names), (rec, pr.get("progress")))
+        r = fx.tool("find")
+        check("R5 prepare 뒤 find rc 0 (PREPARED · 같은 체크포인트)", r.returncode == 0 and r.stdout.count("phase=PREPARED") == 3
+              and all(("FIND_OK arm=%s ckpt=%d " % (a, R_EXPECT[a][0])) in r.stdout for a in R_EXPECT), r.stdout[-2000:])
+        r = fx.tool("smoke")
+        jids = re.findall(r"SMOKE_SUBMITTED arm=\S+ job=(\d+)", r.stdout)
+        check("R6 시험 제출 셋 (복사 폴더의 로그는 6,830,000 에서 끝난 그대로)", r.returncode == 0 and len(jids) == 3, r.stdout[-1500:])
+        fx.wait_jobs(jids)
+        r = fx.tool("smoke")
+        check("R6 시험 판정 셋 다 PASS", "SMOKE_ALL_PASS" in r.stdout, r.stdout[-2000:])
+        for arm, (ck, f, nf_o, nf_r, kept, wall) in R_EXPECT.items():
+            d = fx.rs(arm) / "smoke_1"
+            sr = json.loads((d / "smoke_receipt.json").read_text()) if (d / "smoke_receipt.json").exists() else {}
+            res = json.loads((fx.rs(arm) / "smoke_1_result.json").read_text()) if (fx.rs(arm) / "smoke_1_result.json").exists() else {}
+            check("R6 %s 시험: 진행 증거 = 보존한 마지막 덤프 (--progress-dump) · RESUME_STEP %s · 원자 50 · 덤프는 시험 폴더에 안 넣음"
+                  % (arm, format(ck, ",")),
+                  sr.get("checkpoint_step") == ck and str(sr.get("progress_dump", "")).endswith(
+                      "post_pre_resume_%d/mix_%d.liggghts" % (ck, IBB1208[arm]["last_dump"]))
+                  and res.get("result") == "PASS" and res.get("resume_step") == ck and res.get("atoms_original") == 50
+                  and not list((d / "post").glob("*")), (sr, res.get("gates_failed")))
+        r = fx.tool("start")
+        rs = calls_named(fx, "mxr")
+        times = {opt(c, "job-name"): opt(c, "time") for c in rs}
+        check("R7 start → --time = 남은 장 × 관측 분/장 (24.79 · 12.86 · 8.69) × 2 + 60 분 (올림) → 20 · 8 · 10 시간",
+              r.returncode == 0 and times == {"mxr" + a: R_EXPECT[a][5] for a in R_EXPECT}, (times, r.stdout[-1200:]))
+        t0 = time.time()
+        while time.time() - t0 < 180 and not all((fx.rs(a) / "return.json").exists() for a in fx.arms):
+            time.sleep(0.3)
+        for arm, (ck, f, nf_o, nf_r, kept, wall) in R_EXPECT.items():
+            if not (fx.rs(arm) / "return.json").exists():
+                check("R8 %s 감시자가 회수했다 (return.json)" % arm, False, "없음")
+                continue
+            verify_return(fx, arm, ck, nf_o, nf_r, True, live=True, tag="R8")
+            rj = json.loads((fx.rs(arm) / "return.json").read_text())
+            prog = (rj.get("resume") or {}).get("progress") or {}
+            check("R8 %s 회수 기록 resume.progress = 로그 6,830,000 · 덤프 %s → 덤프" % (arm, format(IBB1208[arm]["last_dump"], ",")),
+                  prog.get("log_step") == 6830000 and prog.get("step") == IBB1208[arm]["last_dump"] and prog.get("source") == "dump", prog)
+        for a in fx.arms:
+            mj = fx.rs(a) / "monitor.json"
+            if mj.exists():
+                pid = json.loads(mj.read_text())["pid"]
+                for _ in range(50):
+                    try:
+                        os.kill(pid, 0)
+                    except OSError:
+                        break
+                    time.sleep(0.1)
+                else:
+                    try:
+                        os.kill(pid, 15)
+                    except OSError:
+                        pass
+    finally:
+        if keep:
+            print("   (남김: " + str(tmp) + ")")
+        else:
+            shutil.rmtree(str(tmp), ignore_errors=True)
+
+
 def group_m():
     print("── M make_mixer_resume.py --selftest ──")
     r = subprocess.run([sys.executable, str(MMR), "--selftest"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -1259,7 +1696,7 @@ def main():
     ap.add_argument("--python", default=sys.executable, help="interpreter that runs the tool (python3 in the fake conda env)")
     ap.add_argument("--keep", action="store_true")
     ap.add_argument("--log", default="")
-    ap.add_argument("--only", default="SUDEM")
+    ap.add_argument("--only", default="SUDERM")
     a = ap.parse_args()
     py = str(Path(a.python).resolve())
     print("도구 인터프리터 = " + subprocess.run([py, "-c", "import sys; print(sys.version.split()[0])"],
@@ -1270,6 +1707,7 @@ def main():
     try:
         if "U" in a.only:
             group_u(tmp)
+            group_u2(tmp)
     finally:
         shutil.rmtree(str(tmp), ignore_errors=True)
     if "D" in a.only:
@@ -1282,6 +1720,11 @@ def main():
             group_e(py, a.keep)
         else:
             check("E 시험 운전 2 — 도구 · 블록이 있다", False, "없음")
+    if "R" in a.only:
+        if TOOL.is_file() and BLOCK.is_file():
+            group_r(py, a.keep)
+        else:
+            check("R 시험 운전 3 — 도구 · 블록이 있다", False, "없음")
     if "M" in a.only:
         group_m()
     if a.log:
