@@ -20121,7 +20121,7 @@
    "found_by": "Antigravity 좁은 재확인 REQ03B-R2-1207 (리뷰 핀 8f9430376 · 12-08 반입 11b1a0f6e) — Antigravity 표지 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03_trackB_r2_recheck_20261207.md",
    "title": "구현 전 필수 게이트 — 상류 BondBPMRotational::compute() 결합 비리얼 부호 반전 · T1 에 P_zz 부호 실측 · 내장 바로스탯 · 운동항 포함 compute pressure 금지",
-   "note": "agy 실무 구현 (adbeb7b8d BPM 묶음 · d94c55861 횡응력 제어) + 54 런 QC 54/54 (|σ_lat|/|σ_zz| 최대 0.954 %) = 충족 주장 · Claude 내용 확인 전 · 12-08 반입 · 12-08 다시 엶 (1저자 *\"권고대로\"*): 충족 근거로 든 \"54 런 QC 54/54 · |σ_lat|/|σ_zz| 최대 0.954 %\" 는 옆 응력을 빈 z 여유 6 µm 를 포함한 상자 부피 lx·ly·(Lz_bed+6) 로 나눈 값이라 틀림 — 침대 부피 기준 최대 1.489 % · 1 % 초과 35/54 (보존 자료로 다시 셈 · REQ3-02 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1) · 부호 반전 실측 (T1 P_zz) 쪽은 그대로",
+   "note": "agy 실무 구현 (adbeb7b8d BPM 묶음 · d94c55861 횡응력 제어) + 54 런 QC 54/54 (|σ_lat|/|σ_zz| 최대 0.954 %) = 충족 주장 · Claude 내용 확인 전 · 12-08 반입 · 12-08 다시 엶 (1저자 *\"권고대로\"*): 충족 근거로 든 \"54 런 QC 54/54 · |σ_lat|/|σ_zz| 최대 0.954 %\" 는 옆 응력을 빈 z 여유 6 µm 를 포함한 상자 부피 lx·ly·(Lz_bed+6) 로 나눈 값이라 틀림 — 침대 부피 기준 최대 1.489 % · 1 % 초과 35/54 (보존 자료로 다시 셈 · REQ3-02 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1) · 부호 반전 실측 (T1 P_zz) 쪽은 그대로 · 12-08 agy REQ03B-XCHK-1208 (RQ3BX-P101) = 침대 부피 기준 실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 · 통과 확인 0/54",
    "claimed_fixed_sha": "adbeb7b8d09e9b345e96e027fc0f9f03793d12a9",
    "evidence_tests": [
     "scripts/test_req03_trackb.py"
@@ -20230,7 +20230,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 [관찰]) → 12-08 다시 셈으로 확인 (본 세션 · agy ZIP AGY_REQ03B-TRACES-1208 의 QC 칸 · 둘이 따로 셈 · 같음 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 횡/종 응력비 QC 의 분자 (c_pvir) 를 빈 z 여유 6 µm 를 포함한 LAMMPS 상자 부피 lx·ly·(Lz_bed+6) 로 나눴다 (분모 σ_zz = 판 힘 / L0²) — 침대 부피로 다시 셈 (보고 × (Lz_bed+6)/Lz_bed · 배율 1.56 (L12) · 1.284 (L24)) = 최대 0.954 → 1.489 % · 1 % 넘는 런 0/54 → 35/54 · 러너 기록 lateral_control_unmet 0/54 와 RQ3B2-P201 메모 'QC 54/54 · 최대 0.954 %' 는 상자 기준이라 틀림",
-   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1 % 위 최소 1.099 % · 1 % 아래 최대 0.989 % = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1"
+   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1 % 위 최소 1.099 % · 1 % 아래 최대 0.989 % = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1 · ⛔ 12-08 agy 반박 교차검증 REQ03B-XCHK-1208 (Antigravity 판정 · HOLD · RQ3BX-P101) = '남는 19/54 · Song 대조 적격' 틀림 — 실행 창 m_lat 이 E_eff 맞춤 창 앞쪽을 버리고 첫 파단이 늦은 런일수록 오른쪽으로 밀린다 · 파단 전 동역학이 같은 부류로 묶으면 1 % 아래 19 런 가운데 13 런이 같은 궤적에서 1.258–1.278 % → 실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 (Box2x 2 · KnEd 2 · rateHalf 1 · unload 1) · 통과 확인 0/54 · 우리 트리 재현 · 독립 확인 (QC 칸 · 러너 입력 재구성) 같음 · 분모 고침 (침대 부피) 은 그대로 맞음 (agy Q1 · Q2 일치 · 대안 분모 H_eff 41/54 · H_free 47/54 · 고체 부피 47/54 = 결론이 더 세짐) · open 유지 · 수정 계획 docs/reviews/req03b_xchk_fix_plan_20261208.md"
   },
   {
    "id": "REQ3-03",
@@ -20240,7 +20240,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 · 코드 읽기 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 러너의 에너지 장부 잔차는 항등식 — G_out 을 나머지 (G_eff − G_GB − 남은 운동 · 위치 에너지) 로 정의해 G_out ≥ 0 이면 잔차가 늘 0 · G_eff 보고 조건 '장부 잔차 < 2 %' 가 G_out < 0 말고는 아무것도 거르지 않는다 (등록 §3-4 도 같은 정의)",
-   "note": "알려진 한계 (11-16 실행 우선) · 보고 때 '장부 잔차 통과' 를 품질 근거로 쓰지 않는다 · 고침 = 결합 감쇠 소산을 따로 적분해 G_out 과 대조 (다음 등록 · 결과 전 · 시험 먼저) · scripts/req03_trackb_pellet_runner.py L839–845 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-5"
+   "note": "알려진 한계 (11-16 실행 우선) · 보고 때 '장부 잔차 통과' 를 품질 근거로 쓰지 않는다 · 고침 = 결합 감쇠 소산을 따로 적분해 G_out 과 대조 (다음 등록 · 결과 전 · 시험 먼저) · scripts/req03_trackb_pellet_runner.py L839–845 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-5 · 12-08 agy REQ03B-XCHK-1208 Q6 (Antigravity 판정) = 항등식 판정 맞음 (러너 L842–844 · 등록 r2 §3-4 같은 꼴 · G_out ≥ 0 이면 늘 0 · 합성 반례 같음) · 고침안 ('감쇠 소산 따로 적분') 은 모자람 → RQ3BX-P203 (engpot 기반 E_gb · ΔKE · zeta_damp 0 보조 검증 또는 별도 감쇠 계측) · open 유지 · 고침 = 러너 고침 묶음 (docs/reviews/req03b_xchk_fix_plan_20261208.md)"
   },
   {
    "id": "REQ3-04",
@@ -20250,7 +20250,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 · 러너 diff 읽기 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 정의 다섯이 등록 (초안 r2 · 1저자 12-07 확인 포함) 뒤 등록 개정 없이 러너에서 바뀌었고 그 판으로 54 런이 돌았다 — 압축 파단 기록 100 → 400 걸음 · G_GB = 파단 순간 engpot → 입력 에너지 Σ W_sep·A_b · E_eff 창 ε 0 → 첫 파단 → ε ≤ 3e-4 (d94c55861) · 횡 점검 창 (adbeb7b8d · d94c55861) · 판독 시점 넷 → 둘 (adbeb7b8d)",
-   "note": "12-08 사후 덧붙임 = docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md (1저자 비준 · 표지 '사후 규칙 바꿈 (결과 뒤)' · 결과 = 봉인 전 개발 자료) · 다시 셈이 끝날 때까지 open · 횡 비 = 다시 셈 끝 (REQ3-02) · G_GB · 압축 파단 = 원 출력 없음 (REQ3-06) → 재실행 (결과 전 등록 · 1저자 GO) 전에는 N/A"
+   "note": "12-08 사후 덧붙임 = docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md (1저자 비준 · 표지 '사후 규칙 바꿈 (결과 뒤)' · 결과 = 봉인 전 개발 자료) · 다시 셈이 끝날 때까지 open · 횡 비 = 다시 셈 끝 (REQ3-02) · G_GB · 압축 파단 = 원 출력 없음 (REQ3-06) → 재실행 (결과 전 등록 · 1저자 GO) 전에는 N/A · 12-08 agy REQ03B-XCHK-1208 Q7 (Antigravity 판정) = §2 표 다섯 줄 (등록 · 실행 · 바뀐 커밋) 맞음 · 빠진 여섯째 = trace 마지막 줄 선택 (측정 정의 · RQ3BX-P201) · #4 줄에 m_lat 결함 (RQ3BX-P101) · 아핀 시작 분모 (RQ3BX-P202) · 제하 런 속도 배율 (RQ3BX-P301) · open 유지"
   },
   {
    "id": "REQ3-05",
@@ -20265,7 +20265,7 @@
     "docs/data/req03_sec5_fracture_properties_20261207/Li6PS5Cl_AgC_fracture_properties_req03_sec5_v2.md",
     "docs/data/req03_sec5_fracture_properties_20261207/Li6PS5Cl_AgC_fracture_properties_req03_sec5_v2.csv"
    ],
-   "note": "고침 = v2 (값 그대로 · 고친 칸 59 · v1 칸의 숫자가 v2 칸에서 빠진 곳 0 · v1 은 고치지 않음) · 모든 문헌 값 = litdb 정본 카드 대조 (정본 가지 61d2bc408) · 표가 안 쓴 정본 카드 다섯 (Ning 2023 · Perera 2024 · D'Amore 2022 · Jung 2026 · Papakyriakou 2021) = 참고 절 · Codex 교차검증 = 요청서 초안 docs/reviews/codex_req03_trackb_crosscheck_request_20261208.md Q9 · Q10 (발송 전)"
+   "note": "고침 = v2 (값 그대로 · 고친 칸 59 · v1 칸의 숫자가 v2 칸에서 빠진 곳 0 · v1 은 고치지 않음) · 모든 문헌 값 = litdb 정본 카드 대조 (정본 가지 61d2bc408) · 표가 안 쓴 정본 카드 다섯 (Ning 2023 · Perera 2024 · D'Amore 2022 · Jung 2026 · Papakyriakou 2021) = 참고 절 · Codex 교차검증 = 요청서 초안 docs/reviews/codex_req03_trackb_crosscheck_request_20261208.md Q9 · Q10 (발송 전) · 12-08 agy REQ03B-XCHK-1208 Q9 · Q10 (Antigravity 판정 · 독립성 한정 · Codex verified 아님) = v2 고친 칸 59 · v1 숫자 빠짐 0 (CSV · MD) · 정본 카드 12/12 · Yu & Siegel 독립 카드 0 · 다섯 카드 + C3-01 값 일치 · 새 지적 0 · 우리 트리 재현 (agy S4 · 정본 litdb 가지 799 장) 같음 · claimed_fixed 유지 (agy 표지만)"
   },
   {
    "id": "REQ3-06",
@@ -20275,7 +20275,7 @@
    "found_by": "본 세션 12-08 (agy ZIP AGY_REQ03B-TRACES-1208 METADATA · 러너 코드 읽기 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md",
    "title": "트랙 B 러너 둘 (두 입자 · 펠릿) 이 모든 LAMMPS 런을 tempfile.TemporaryDirectory 안에서 -log none · thermo 0 으로 돌리고 끝나면 지운다 — log.lammps · trace.txt · bond.dump · pos.dump · 입력 덱이 남지 않아 결과를 감사하거나 다시 셀 수 없다 (남은 것 = 기하 캐시 4 · 런별 JSON 54 · 집계 CSV · 요약 JSON · dt 점검 · 러너 stdout · 두 입자 18 결과 · 러너 사본)",
-   "note": "고침 = 원 출력 남김 (opt-in 남김 폴더 · 끄면 지금과 같은 JSON) · 시험 먼저 (켬 → trace · dump · log · 덱 남음 · 끔 → 출력 비트 같음) · G_GB (파단 순간 engpot) · 압축 파단 (100 걸음) 다시 셈의 전제 = 그 뒤 기록만 바꾼 재실행 (결과 전 등록 · 1저자 GO · 같은 기하 캐시 · 같은 LAMMPS 바이너리 sha256 228499ff…) · scripts/req03_trackb_pellet_runner.py L592 · L680 · L687 · scripts/req03_trackb_twosphere.py L47 · L157 · L358 · L462 · L567 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §1 · §4-5 · 실행 우선 = 알려진 한계"
+   "note": "고침 = 원 출력 남김 (opt-in 남김 폴더 · 끄면 지금과 같은 JSON) · 시험 먼저 (켬 → trace · dump · log · 덱 남음 · 끔 → 출력 비트 같음) · G_GB (파단 순간 engpot) · 압축 파단 (100 걸음) 다시 셈의 전제 = 그 뒤 기록만 바꾼 재실행 (결과 전 등록 · 1저자 GO · 같은 기하 캐시 · 같은 LAMMPS 바이너리 sha256 228499ff…) · scripts/req03_trackb_pellet_runner.py L592 · L680 · L687 · scripts/req03_trackb_twosphere.py L47 · L157 · L358 · L462 · L567 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §1 · §4-5 · 실행 우선 = 알려진 한계 · 12-08 agy REQ03B-XCHK-1208 Q8 (Antigravity 판정) = 뼈대 타당 · 구현 전 보완 다섯 → RQ3BX-P302 (-log none · thermo 0 해제 · trace 앞 · 뒤 두 줄 · 두 입자 러너 · generate_go_geometry · run_dt_energy_precheck 포함 · 디스크 · 압축 · SHA256SUMS · ctrl/bond.dump 간격 정렬 · 끔 회귀에서 elapsed_s 제외 + V_bed · m_lat = E_eff 창 회귀) · open 유지"
   },
   {
    "id": "WADB-01",
@@ -20407,6 +20407,72 @@
    "opened_in": "docs/reviews/agy_review_hit2frames_wadb_20261208.md",
    "title": "K02F_CODE 지정이 틀려도 $HOME 탐색으로 넘어감 (10 파일 sha 일치만 채택 · 오코드 복사 불가) · make_block --check 의 Windows CRLF · 시험의 Linux 로캘 전제 · 판 검사가 releaselevel 을 안 봄",
    "note": "알려진 한계"
+  },
+  {
+   "id": "RQ3BX-P101",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P1-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "트랙 B 펠릿 러너의 실행 횡 점검 창 m_lat (L750–757) 이 E_eff 맞춤 창 (ε ≤ 3×10⁻⁴ · L742–743) 앞쪽을 버린다 — 끝점 = 첫 파단 직전 · 하한 = max(2 MPa, 0.30 σ_zz(창 끝)) 이라 첫 파단이 늦은 런일수록 창이 오른쪽으로 밀린다 (σ_zz(첫 파단 직전) > 12.47 MPa 면 E_eff 창 점 0 개) · 파단 전 동역학이 같은 부류 (같은 기하 · E · K_n 규약 · 하중 속도 · 하중 꼴 — W · r_s · 사상 규약 · 배정은 파단 문턱만 바꾼다) 로 묶으면 덧붙임 §4-1 · §5-3 이 1 % 아래로 매긴 19 런 가운데 13 런이 같은 궤적에서 1.258–1.278 % (침대 부피) 를 겪었다 → '19/54 = lateral_control_unmet 아님 · Song 대조 적격' 틀림 (실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 · 통과 확인 0/54)",
+   "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 스크립트 출력 둘 (리포 단독 4,432 B · 원자료 ZIP QC 전용 7,902 B) 바이트 같음 · 우리 독립 확인 (조수 · Codex 아님 · QC 6 칸 + 기하 캐시만 · 강도 · 에너지 값 열람 0) = 러너 함수로 54 런의 LAMMPS 입력을 다시 만들어 (LAMMPS 실행 0) 비교 → 파단 전 동역학 부류 8 개 = agy 묶음과 같음 · 부류 안에서 원자 · 결합 순서 · 결합별 강성 · 감쇠 · 하중 · 제어 인자 같음 · 다른 것 = 파단 문턱 · 결합 형식 번호뿐 · 침대 부피 직접 초과 35/54 · 확정 48 · N/A 6 · 통과 0 같음 · 부류 안 값 계단 = 1/k 꼴 (k = 7–12 · v·k 산포 0.65 / 0.22 / 0.30 %) → 부류 최대 = 창 시작 tick 7 (E_eff 창 안 · 1 % 아래 런의 첫 파단보다 앞) [추론] · 한정 = 같은 궤적은 입력 같음 + 직렬 LAMMPS 결정성에서 나온 추론 (trace 없어 직접 대조 불가 · 입력이 똑같은 두 쌍 SENS_LEFM ↔ SENS_W2p0 의 sigma_lat_max_frac 같음 = 결정성과 맞음) · 등록 창의 ε ≈ 0 처리 규칙이 없으면 등록 판정 자체가 정해지지 않는다 (덧붙임 §4-5) · open · 정정 표지 = 덧붙임 §2 #4 · §4-1 · §5-3 · §7 · 상태 문서 §2 · 요청4 주문 어림 §2 · 한계 장부 L6 · L11 · 발송 후보 docs/data/wad_req4_send_20261209/ = 메인 세션이 고침 · 고침 = docs/reviews/req03b_xchk_fix_plan_20261208.md (러너 고침 묶음 · 시험 먼저 · 결과 전 등록)"
+  },
+  {
+   "id": "RQ3BX-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "덧붙임 §2-1 (70 행) 이 trace 의 같은 걸음 두 줄 가운데 마지막 줄 (change_box 뒤) 선택을 '정의 표 밖 · 동역학에 영향' 으로 분류 — 실제는 LAMMPS 가 끝난 뒤 파이썬 후처리 (러너 L691–694) 라 동역학 영향 0 인 측정 정의 바뀜 (§2 표 여섯째) · change_box 가 옆 응력을 줄인 직후 줄이라 보고 sigma_lat_max_frac 를 아래로 치우치게 할 수 있다 · W_lat 적분도 뒤–뒤 쌍 (L732 · 점프 일은 앞–뒤 쌍)",
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L676 · L682 · L691–694 · L726–732 읽기 (후처리 맞음) · 치우침 크기 = trace 없어 미정 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (앞 · 뒤 두 줄 모두 기록 · 위상 열 · 점프 일 앞–뒤 쌍) · docs/reviews/req03b_xchk_fix_plan_20261208.md"
+  },
+  {
+   "id": "RQ3BX-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "아핀 시작 속도 vz_lin (L651) 이 z 를 z_bot_cut (1 µm) 에서 재면서 분모는 H_eff = Lz_bed − 1 을 쓴다 → 윗 그립 경계 z_top_cut 에서 vz_lin/vz = (Lz_bed − 2)/(Lz_bed − 1) = 0.897 (L12) · 0.950 (L24) → t = 0 속도 불연속 10.3 % · 5.0 % (L650 주석 '계단 시작 충격 없앰' 과 다름) · 게이지 높이 H_eff ↔ H_free (Lz_bed − 2) 차 +11.5 % (L12) · +5.2 % (L24) = E_eff 정의 민감도 (Song 대비 2.7 → ≈ 2.4 배 · 결론 방향은 그대로)",
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L577–581 · L651–654 · L715 읽기 · 산술 같음 (agy S3 · S7 재현) · 고침 = 러너 고침 묶음 (vz_lin 분모 = z_top_cut − z_bot_cut · 게이지 높이 정의 결과 전 등록 · H_eff · H_free · H_c2c 셋 기록) · 이 고침은 동역학을 바꾼다 → '기록만 바꾼 재실행' 과 따로 둔다 (docs/reviews/req03b_xchk_fix_plan_20261208.md Q)"
+  },
+  {
+   "id": "RQ3BX-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "REQ3-03 다음 등록 고침안 ('결합 감쇠 소산을 따로 적분') 에 빠진 셋 — ① 혼합모드 파단 순간 결합 탄성 에너지 ≠ W·A_b (ν 0.356 · r_s 1: 순수 인장 1 · 순수 전단 1.276 · 50/50 0.569 · 포락선 최소 0.561 · r_s 0.5: 최소 0.242) → E_gb 는 파단 직전 engpot 로 ② bpm/rotational 은 결합별 감쇠 소산을 내지 않는다 → 별도 계측 또는 zeta_damp = 0 보조 런 ③ 아핀 시작으로 KE(0) > 0 인데 E_rem 이 KE(t) (L841 · ΔKE 아님) · W_lat 이 뒤–뒤 쌍 적분",
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 손 검산 같음 (k_s/k_r = 2(1−ν)/(2−ν) = 0.783455 · c = r_s²/(k_s/k_r) · E_el/(W A_b) = x² + c(1−x)² · 최소 c/(1+c)) · 러너 L834–845 읽기 · 고침 = 러너 고침 묶음 (engpot 기록 · ΔKE · zeta_damp 0 보조 검증 · 결과 전 등록) · docs/reviews/req03b_xchk_fix_plan_20261208.md"
+  },
+  {
+   "id": "RQ3BX-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "① L743 i_e_end = max(3, min(idx_first − 1, max(3, idx_cap))) — idx_first ≤ 3 인 아주 이른 파단이면 첫 파단 뒤 점이 E_eff 맞춤에 들어간다 (그때는 N/A 가 안전) ② 덧붙임 §2-1 (68 행) '판 속도 약 2.67 배' 는 일반 런만 (8/3) — 제하 런은 걸음 60,000 → 35,000 · 당김 변형 unload_eps 그대로라 1.71 배 (12/7) · 제하 런 판 속도 = 일반 런의 (unload_eps/0.10)·(75,000/35,000) 배인데 JSON rate_scale 은 1.0",
+   "note": "알려진 한계 · 우리 확인 = 러너 L585–587 · L743 · L963 읽기 · 산술 같음 · unload_eps 값은 열지 않음 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (i_e_end 가드 · 실제 판 속도 또는 변형률 속도 열) · docs/reviews/req03b_xchk_fix_plan_20261208.md"
+  },
+  {
+   "id": "RQ3BX-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-XCHK-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
+   "title": "REQ3-06 (원 출력 남김) 구현 전 보완 다섯 — ① 남김 켬이면 -log none · thermo 0 해제 (펠릿 L249 · L502 · L507 · L680 · L687 · 두 입자 L47 · L139 · L346 · L564) ② trace 의 change_box 앞 · 뒤 두 줄 모두 (또는 위상 열) ③ 두 입자 러너 · generate_go_geometry (L207) · run_dt_energy_precheck (L463) 도 대상 ④ 디스크 여유 사전 검사 · 선택 압축 · 런별 SHA256SUMS · ctrl_every 20 과 bond.dump 간격 (재실행 계획 100 걸음) 배수 정렬 검사 ⑤ 끔 모드 바이트 같은 JSON 회귀에서 elapsed_s 제외 규칙 · 같은 묶음에 V_bed 분모 · m_lat = E_eff 창 회귀 (P1-01)",
+   "note": "알려진 한계 (Antigravity 판정 · REQ3-06 뼈대는 타당) · 우리 확인 = agy S6 출력 재현 (TemporaryDirectory · -log none · thermo 0 줄 번호 같음) · 고침 = 러너 고침 묶음 (REQ3-06 과 한 묶음) · docs/reviews/req03b_xchk_fix_plan_20261208.md"
   }
  ]
 }

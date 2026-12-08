@@ -1,0 +1,25 @@
+ZIP ok: 4310632 B
+geometries: [(101, 12.0), (101, 24.0), (202, 12.0), (303, 12.0)]
+dynamics classes (identical pre-break LAMMPS input): 8
+QC: P_fab N/A all: True | basis 400: True | reported unmet: 0
+direct > 1 % (bed basis): 35 / 54
+  class geom=(101, 12.0) E=22.06 Kn=bpm_E_over_d run=('load', 1.0) bonds=10081 | n=2 direct>1%=0 | distinct break-threshold sets=2 | max=0.8318% | N/A
+  class geom=(101, 12.0) E=22.06 Kn=flat_punch run=('load', 0.5) bonds=10081 | n=1 direct>1%=0 | distinct break-threshold sets=1 | max=0.5561% | N/A
+  class geom=(101, 12.0) E=22.06 Kn=flat_punch run=('load', 1.0) bonds=10081 | n=22 direct>1%=14 | distinct break-threshold sets=20 | max=1.2776% | FAIL(same trajectory)
+      plateaus=[1.2776, 1.1155, 0.9885, 0.8885, 0.8082, 0.7413]
+      best 1/k fit: k = 7..12, v*k spread = 0.65 % (v*k = [8.943, 8.924, 8.896, 8.885, 8.89, 8.896])
+      <=1 % in this class (8): S101_Cbulk 0.8885%, S101_Cmean_A1 0.9885%, S101_Cmean_A3 0.8082%, SENS_LEFM_A1 0.8885%, SENS_LEFM_Cmean 0.7413%, SENS_W2p0_A1 0.8885%, SENS_W2p0_Cmean 0.7413%, SENS_rs2p0_Cmean 0.8885%
+  class geom=(101, 12.0) E=22.06 Kn=flat_punch run=('unload', 1.0) bonds=10081 | n=1 direct>1%=0 | distinct break-threshold sets=1 | max=0.0652% | N/A
+  class geom=(101, 12.0) E=27.4 Kn=flat_punch run=('load', 1.0) bonds=10081 | n=2 direct>1%=2 | distinct break-threshold sets=2 | max=1.4888% | FAIL(same trajectory)
+  class geom=(101, 24.0) E=22.06 Kn=flat_punch run=('load', 1.0) bonds=82092 | n=2 direct>1%=0 | distinct break-threshold sets=2 | max=0.8886% | N/A
+  class geom=(202, 12.0) E=22.06 Kn=flat_punch run=('load', 1.0) bonds=10104 | n=12 direct>1%=11 | distinct break-threshold sets=12 | max=1.2687% | FAIL(same trajectory)
+      plateaus=[1.2687, 1.1092, 0.9846]
+      best 1/k fit: k = 7..9, v*k spread = 0.22 % (v*k = [8.881, 8.874, 8.861])
+      <=1 % in this class (1): S202_Cmean_A3 0.9846%
+  class geom=(303, 12.0) E=22.06 Kn=flat_punch run=('load', 1.0) bonds=10081 | n=12 direct>1%=8 | distinct break-threshold sets=12 | max=1.2577% | FAIL(same trajectory)
+      plateaus=[1.2577, 1.0993, 0.9753]
+      best 1/k fit: k = 7..9, v*k spread = 0.30 % (v*k = [8.804, 8.794, 8.778])
+      <=1 % in this class (4): S303_A2minus_a1 0.9753%, S303_A2minus_a2 0.9753%, S303_Cbulk 0.9753%, S303_Cmean_A3 0.9753%
+RESULT: proven fail = 48/54 | N/A = 6/54 | confirmed pass = 0/54
+  identical full input (dynamics + break thresholds): ['SENS_LEFM_A1', 'SENS_W2p0_A1'] | sigma_lat_max_frac equal: True
+  identical full input (dynamics + break thresholds): ['SENS_LEFM_Cmean', 'SENS_W2p0_Cmean'] | sigma_lat_max_frac equal: True
