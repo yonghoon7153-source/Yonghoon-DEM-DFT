@@ -1,5 +1,7 @@
 # 수영 3D Wave 1E — HOLD 뒤 계획 v2 (agy W1E-HOLD-1208 반영 · 개발 자료 · 결과 0 건 · 실행 0 · 1저자 비준 전)
 
+> ✅ **1저자 12-08 밤 *"ㅇㅇ 권고대로"* = Q1–Q14 권고대로** — 단계 0 넓힘 먼저 (CPU · GPU 0) → 결과로 길 (i) / (ii) (바닥 창 몫 ≥ ½ 이면 (ii) · 결과 전 등록) · npz ①–④ 는 1저자 기계 · ⑤–⑧ 은 ibb cpu-60 또는 받아 옴 · Q7 지금 고정 · D-3 뺌 · 12c 바닥 고침 전 금지 · 잡 시간 30 h.  다음 = 단계 0 등록 초안 (결과 0 건) + 블록 (시험 먼저).
+
 - **작성일**: 2026-12-08 · **작성**: Claude 조수 (작업 트리 · Codex 아님 · agy 아님) · **지위**: 계획 초안 — **등록이 아니다**.  v1 (`docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/plan_after_hold_20261208.md`) 을 대신한다 (v1 은 정정 표지를 달아 기록으로 둔다).  비준 뒤 단계마다 따로 등록 초안 (결과 0 건) 을 쓴다.
 - **바탕**: agy 판정 `docs/reviews/agy_review_wave1e_hold_plan_20261208.md` (HOLD · 새 P1 2 · P2 4 · P3 2) · 우리 반입 확인 `docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/agy_w1e_hold_intake_check_20261208.md` ("확인 §n") · 진단 `docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/hold_diagnosis_20261208.md` · Wave 1E 등록 `docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/preregistration.md` · ibb 규칙 `docs/ibb_gpu_20261203/README.md` §12 · §13 · 원장 `W1EH-P101`–`P302`.
 - **표지**: [관찰] = 영수증 · 코드 · 실측 / [추정] = 가정이 든 어림 / [미확인] = 모름.  숫자 = 개발 자료 · 판정 아님 · `physics_result` · `stage3_go` · `three_dimensional_go` = false.
