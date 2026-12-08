@@ -1,18 +1,19 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 695
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 696
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 486건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 487건)
 - 2026-12-08 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-08 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …
 - 2026-12-08 · `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯) · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…
 - 2026-12-08 · `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분 · 처분 제안 — 카드 초안 개정 2 (비준 전) 후보 · 사용자 결정 …
+- 2026-12-08 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
+- 2026-12-08 · `kb/projects/dem_request03_trackA_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 카드 상태 · 12-07 회신 원문 · 항목 대조 · 문헌 근거 (12-08 회신 보낸 판) · 진행
 - 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 개정 1 (proposed · 12-08 권고대로…
-- 2026-12-07 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-07 · `kb/projects/handoff_2026_12_07_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-02 를 friendly 로 (2026-12-07 · litdb 두 세션 합침 · DEM 요청문 03) · 준비 끝 — 대피 세션이 friendly b176895bc 를 3be…
 - 2026-12-06 · `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…
 - 2026-12-06 · `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건) · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …
@@ -26,7 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 프롬프트 — ③ Li 사면체 자리 체류 분율 카드 + 도구 (tetra_site_occupancy.py) 반박 · 판독 규칙 세 칸 결과 전 — 보낸 곳 = agy 만 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…
 - 2026-12-01 · `kb/reviews/agy_EW_reply_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 회신 (agy · ⚑보조) — ③ Li 사면체 자리 체류 카드 + 도구 · GO (조건부 · P1 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 - 2026-12-01 · `kb/reviews/agy_EX_prompt_hj01_video_script_2026_12_01.md` — EX 프롬프트 — 혁주 편 설명 영상 (LZO 코팅 계면 계산 · 10 분) 대본 · 화면 · 출처 바깥 반박 (S4b) — 보낸 곳 = agy 만 · 보냄 · 회신 받음 2026-12-01 (agy 만 · GO 조건부 …
-- 2026-12-01 · `kb/reviews/agy_EX_reply_hj01_video_script_2026_12_01.md` — EX 회신 (agy · ⚑보조) — 혁주 편 설명 영상 (LZO 코팅 계면 · 10 분) 대본 · 화면 · 출처 · GO (조건부 · P1 하나 + P2 일곱) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -562,7 +562,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (80)
+## projects/ (81)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -578,7 +578,8 @@
 - `kb/projects/cei_reading_guide_2026_09_30.md` — CEI 페이지 읽기 지침서 — 1저자·처음 보는 대학원생용 (2026-09-30)  (2026-09-30 · 발송 대기 — 인계 묶음(zip)에 들어간다)
 - `kb/projects/collab_rietveld_request_2026_07.md` — 협업자 Rietveld 데이터 요청 문안 + stable phase 사용현황 정리 — 2026-07-28
 - `kb/projects/decision_registry_design_2026_08_20.md` — 결정 레지스트리 설계 v2.1 — codex 3차 P0 반영 (MVP core 4결정)  (2026-08-20 · 설계 v2.1 — codex 3차 P0 3건 닫음 (구현 착수 대상 …)
-- `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-07 · 진행)
+- `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-08 · 진행)
+- `kb/projects/dem_request03_trackA_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 카드 상태 · 12-07 회신 원문 · 항목 대조 · 문헌 근거 (12-08 회신 보낸 판)  (2026-12-08 · 진행)
 - `kb/projects/digital_twin_roadmap.md` — 디지털 트윈 + ML Screening 프로젝트 로드맵
 - `kb/projects/digital_twin_v2_roadmap.md` — Argyrodite Digital Twin Network — Long-term Vision (v2 roadmap)
 - `kb/projects/external_review_prompt_digital_twin_2026_05_18.md` — External Review Prompt — Digital Twin Platform Readiness (2026-05-18)
