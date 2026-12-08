@@ -4206,3 +4206,14 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   `<venv>/bin/python -B -m pytest --collect-only -q -p no:cacheprovider -p tests.c4a_callcount --rootdir <repo>/bms-balancing --c4a-mode collect --c4a-allow b0/ALLOW_COLLECT_A.json
   --c4a-allow-sha256 2433a8cd… --c4a-table b0/ALLOW_A_TABLE.json --c4a-table-sha256 dd58887f… --c4a-calls b1/calls` · 경로 = `tests/test_c4a_callcount.py` → 회귀 11 (이름 순) →
   `tests/test_reil_c4a.py` · 상한 120 s. 직전에 RES-IF1 확인 (`evidence/reil_c4a_impl_20261208/gates/pre_b1.json`) — 0 이 아니면 b1 에 들어가지 않는다.
+
+## §155 C4-A — 폰트 캐시 단계 rc 0 · b1 직전 RES-IF1 확인 rc 0 · b1 수집 1 회 rc 0 (352 · 계수기 COLLECT ok) · 다음 = b2 (2026-12-08 UTC · 덧붙임 — 위 §0–§154 는 그대로)
+
+- **기록 커밋 `097906e`** (`evidence/reil_c4a_impl_20261208/mpl_cache/` · `gates/pre_b1.*` · `b1/`).
+- **폰트 캐시 단계 (§154):** rc 0 · 5.748 s · `fontlist-v3.11.0.json` (73,482 B · `92b1f12d0221…`) 를 `SP/c4a_mplconfig_20261208` 에 만들었다 (ttf 190 · afm 69 · stderr 0 B).
+- **b1 직전 RES-IF1 확인:** rc 0 · 대상 8 모두 같음 · 9.515 s — 폰트 캐시 단계 뒤에도 venv 의 RECORD 밖 0 · 0. 부팅 2026-12-08T07:07:45.000+00:00 · `6.18.44-fc-v1362` (그사이 한 번 더 재시작).
+- **b1 (수집 1 회 · 고정 명령 §154):** rc 0 · 4.356 s (상한 120) · 352 수집 · 계수기 `COLLECT ok`.
+  - `B1_RECORD_A.json`: 문제 0 · 수집 오류 0 · 별칭 감사 0 · 매핑 불일치 0 · 건너뜀 = 허용된 runner 모듈 하나 · 수집 단계의 호출 0 · 입력 sha = BOOTSTRAP ⑦ · ⑤.
+  - `NODEIDS_A.txt` `fe85bd735f20…` (352 — 자체 검증 42 · 대상 91 · 회귀 219) · 실행용 표 `ALLOW_A.json` `414750f00fa600b13ad705849cc111463330f56597713486928e3e6699a95178` (b2 · c 의 인자).
+- **다음:** b2 직전 RES-IF1 확인 → b2 (RED 1 회 · 자체 검증 먼저 · 대상은 골격의 NotImplementedError · 상한 600 s). 명령은 §153 의 틀 (`--c4a-mode run` · `ALLOW_A.json` + 위 sha · `--c4a-table` 없음 ·
+  `-rA` · `-x` 없음 · 경로 = 자체 검증 파일 → 대상 파일).
