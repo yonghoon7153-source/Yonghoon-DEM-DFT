@@ -24,9 +24,9 @@ evidenceScope: single-source
 
 ## 1. 결론
 
-- 고유 18 편 (본문 10 + SI 10 − 중복 2: [58] = [S4] · [60] = [S8]) 모두 실재하고 서지가 맞다 (Crossref 17 · arXiv 1).
-- 뒷받침: 뒷받침 13 · 부분 4 ([19] · [42] · [43] · [58]) · 찾지 못함 0 · 미확인 1 ([56] · PDF 없음).
-- 먼저 고칠 것: SI Table S1 Source 칸 회귀 · ¶63 의 [42] · [43] 자리.
+- 고유 18 편 (본문 10 + SI 10 − 중복 2: [58] = [S4] · [60] = [S8]) 모두 실재하고 서지가 맞다 (Crossref 18 — [S3] 은 12-08 DEM 대조 때 NeurIPS 학회판 레코드를 찾았다 · §6).
+- 뒷받침: 뒷받침 11 · 부분 6 ([19] · [42] · [43] · [58] · [S5] · [S7]) · 찾지 못함 0 · 미확인 1 ([56] · PDF 없음). ⏩ 12-08 DEM 대조로 [S5] · [S7] 을 '뒷받침' 에서 '부분' 으로 고쳤다 (첫 판이 틀렸다 · §6).
+- 먼저 고칠 것: SI Table S1 Source 칸 회귀 · ¶63 의 [42] · [43] 자리 · SI Table S2 의 [S5] · [S7] 표지.
 - 판정 말: 뒷받침 = digest 인용 · 수치가 문장을 받침 / 부분 = 일부만 / 찾지 못함 = 근거 없음 / 미확인 = 원문 없음. 방법 이름 인용 (QE · PBE · D3 · LIGGGHTS · UMA) 은 정체 확인으로 뒷받침.
 
 ## 2. 항목별 표
@@ -47,11 +47,11 @@ evidenceScope: single-source
 | [60] = [S8] *J. Power Sources* 2026, 661, 238682 | ¶111 이온망 보정 표적 (복합양극 EIS) · SI Table S2 LPSCl σ_ion 7.41 × 10⁻⁴ "Calibrated (Ref. S8)" | ✅ 6 명 일치 (DOI 접미 2025 · 권 661 = 2026) | 뒷받침 | `litdb/papers/bazzoun2026_dem_fem_rnm_ionic.md:18` σ_eff,ion (exp) 0.137 / 0.101 / 0.065 mS/cm · f_CAM 70/75/80 wt% · 400 MPa · full-blocking EIS · `:13` Li₆PS₅Cl + NMC811 + CNF + PTFE · `:106` 70 wt% 0.123 / 0.135 / 0.153 → 0.137 · `:19` bulk LPSCl 1.02 mS/cm | 선택 (§4) |
 | [S1] *Phys. Rev. Lett.* 1996, 77, 3865 | SI Table S1 "Quantum ESPRESSO; PBE → Ref. S1" | ✅ 3 명 일치 | 뒷받침 (PBE 몫만) | PDF 없음 | QE 출처 빠짐 (§3-1) |
 | [S2] *J. Chem. Phys.* 2010, 132, 154104 | SI Table S1 "Grimme D3; 6.2 eV → Ref. S2" | ✅ 4 명 일치 | 뒷받침 (D3 몫만) | PDF 없음 | U 출처 빠짐 (§3-1) |
-| [S3] SI 표기 *Adv. Neural Inf. Process. Syst.* 2025, 38, 143528 | SI Table S1 배치 탐색 · UMA-s-1p1 | Crossref 대상 아님 · arXiv 2506.23971 실재 (v1 2025-06-30 · v2 2026-03-04) · 제목 · 18 명 일치 · 저자 순서 다름 · journal-ref 없음 → 게재처 미확인 | 뒷받침 (정체) | `litdb/papers/uma2026_family_of_universal_models_for_atoms.md:5` 저자 순 "… Taco Cohen, Abhishek Das, Ammar Rizvi, Sushree Jagriti Sahoo …" · `:26` UMA-S-1.1 (= uma-s-1p1) · `:49` 저널 게재본 아님 | §3-6 |
-| [S5] *J. Power Sources* 2026, 681, 240276 | SI Table S2 NCM811 E 140 GPa | ✅ 4 명 일치 | 뒷받침 (138 반올림 · SD 안) | `litdb/papers/sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile.md:23` 나노압입 29 회 · 138 GPa · SD 24 GPa · `:25` ν 0.32 가정 · `:27` 2차입자 단면 = 다결정 · `:28` lithiated NMC · `:74` 미세인장 평균 165 · SD 7 GPa (n = 3) | 선택 (§4) |
+| [S3] SI 표기 *Adv. Neural Inf. Process. Syst.* 2025, 38, 143528 | SI Table S1 배치 탐색 · UMA-s-1p1 | ✅ Crossref 학회판 (DOI 10.52202/085713-4310 · 38, 143528–143564) · 18 명 · 순서 = 원고 순서 (… Cohen, Das, Sahoo, Rizvi …) — arXiv v2 만 순서가 다르다 (⏩ 12-08 정정 · 첫 판은 'Crossref 없음 · 게재처 미확인' 이라 적었다) | 뒷받침 (정체) | `litdb/papers/uma2026_family_of_universal_models_for_atoms.md:5` 저자 순 "… Taco Cohen, Abhishek Das, Ammar Rizvi, Sushree Jagriti Sahoo …" · `:26` UMA-S-1.1 (= uma-s-1p1) · `:49` 저널 게재본 아님 | — (§3-6 철회) |
+| [S5] *J. Power Sources* 2026, 681, 240276 | SI Table S2 NCM811 E 140 GPa | ✅ 4 명 일치 | 부분 — 140 은 원문에 없다 (⏩ 12-08 정정 · 첫 판 '138 반올림 · 뒷받침' 은 틀렸다) | `litdb/papers/sedlatschek2026_nmc811_grain_boundary_strength_micro_tensile.md:23` 나노압입 29 회 · 138 GPa · SD 24 GPa · `:25` ν 0.32 가정 · `:27` 2차입자 단면 = 다결정 · `:28` lithiated NMC · `:74` 미세인장 평균 165 · SD 7 GPa (n = 3) · `:345` ⛔ *"140 GPa (Sedlatschek 2026)"* 로 쓰지 말 것 · `litdb/comparison_vs_ours.md:1503` 쓸 꼴 | §3-8 |
 | [S6] *J. Power Sources* 2018, 393, 75 | SI Table S2 NCM811 σ_e 4.1 × 10⁻³ S cm⁻¹ | ✅ 5 명 일치 | 뒷받침 (값 그대로) | `litdb/papers/wang2018_lco_nmc_electronic_ionic_conductivity_vs_ni.md:21` NMC811 20 °C ∼4.1 × 10⁻³ S cm⁻¹ · `:23` SPS 치밀 펠릿 · 충방전 이력 없음 · `:24` DC 분극 · `:33` 상대밀도 > 98 % | — |
-| [S7] *Nat. Commun.* 2026, 17, 3298 | SI Table S2 LPSCl ν (DEM contact) 0.3 | ✅ 19 명 일치 | 뒷받침 (값 있음 · 그쪽도 가정 입력) | `litdb/papers/cronk2026_lis_positive_electrode_geometry_fem.md:220` ν_SE 0.3 · `:15` 그 0.3 은 FEM 입력값 (출처 표기 없음) · `:309` 그들이 인용한 Deng 2016 은 ν = 0.37 | 선택 (§4) |
-| [S9] *ACS Nano* 2008, 2, 1230 | SI Table S2 VGCF E 100 GPa "Assumed (Ref. S9)" | ✅ 3 명 일치 | 뒷받침 (가정값이 측정 범위 안) | `litdb/papers/lawrence2008_single_vgcnf_elastic_modulus_morphology.md:27` 탄성률 6–207 GPa · `:28` 17 가닥 · `:32` 중앙값 55 · ≤ 100 GPa 14/17 (DERIVED) · `:33` D ≤ 200 nm 9 가닥 23–207 (중앙 81) · `:36` Pyrograf III · 등급 미기재 | — |
+| [S7] *Nat. Commun.* 2026, 17, 3298 | SI Table S2 LPSCl ν (DEM contact) 0.3 | ✅ 19 명 일치 | 부분 — 출처 없는 남의 FEM 입력을 출처 값처럼 (Source 칸 "Ref. S7" 만) (⏩ 12-08 정정) | `litdb/papers/cronk2026_lis_positive_electrode_geometry_fem.md:220` ν_SE 0.3 · `:15` 그 0.3 은 FEM 입력값 (출처 표기 없음) — 측정값으로 인용하지 않는다 · `:309` 그들이 인용한 Deng 2016 은 ν = 0.37 | §3-9 |
+| [S9] *ACS Nano* 2008, 2, 1230 | SI Table S2 VGCF E 100 GPa "Assumed (Ref. S9)" | ✅ 3 명 일치 | 뒷받침 (가정값이 측정 범위 안) | `litdb/papers/lawrence2008_single_vgcnf_elastic_modulus_morphology.md:27` 탄성률 6–207 GPa · `:28` 17 가닥 · `:32` 중앙값 55 · ≤ 100 GPa 14/17 (DERIVED) · `:33` D ≤ 200 nm 9 가닥 23–207 (중앙 81) · `:36` Pyrograf III · 등급 미기재 | 선택 (§4 · 범위 병기) |
 | [S10] *Carbon* 2001, 39, 1287 | SI Table S2 VGCF 단섬유 σ 1.0 × 10⁴ S cm⁻¹ | ✅ 7 명 일치 | 뒷받침 (흑연화 조건) | `litdb/papers/endo2001_vgcf_basic_properties_battery_applications.md:83` 흑연화 s-VGCF 1 × 10⁻⁴ Ω cm · `:24` 흑연화 = HTT 2800 °C · `:25` 탄화 (HTT 1200 °C) 1 × 10⁻³ Ω cm · `:26` four-point | 선택 (§4) |
 
 ## 3. 먼저 고칠 것 (우선순위 순)
@@ -60,19 +60,27 @@ evidenceScope: single-source
 2. **¶63 [42]** — DEM · MPM 이 없는 논문이다. (a) [42] 를 수송 모사 문장 (¶65 이온 전류 분포 · ¶111 "potential difference of 1 V") 으로 옮기거나 (b) 그 자리에 두려면 역할을 밝힌다 — 예 "…; microstructure-resolved transport simulations of this type have been applied to dry- and wet-processed sulfide cathodes.[42]". DEM 단계는 [57] 에 [60] 을 더한다 (같은 소재계 LIGGGHTS DEM 선례 · `litdb/papers/bazzoun2026_dem_fem_rnm_ionic.md:13` · `:27`). MPM 원전은 새로 (litdb 후보 `sulsky1994_mpm_particle_method_history_dependent_materials` · `nezamabadi2022_mpm_cd_plastic_particle_compaction` — 이 문장 뒷받침은 안 봄).
 3. **¶63 [43]** — 입자별 0.15 µm 껍질 세기가 없다. 가까운 것 = NMC–CBD 접촉분율 (2D 화소 4-이웃 · 수치 미보고) 과 CBD 최대 연결 클러스터. 고칠 꼴: 껍질 세기는 우리 정의로 인용 없이 두고, [43] 은 ¶111 CA coverage 정의 또는 ¶65 CA coverage 문장으로 옮긴다. [43] 은 액체 전해질 LIB · CBD 단일상이라 개념 인용 ("analogous to") 으로.
 4. **¶53 [19,28] 나누기** — [28] 은 "consistent with hydrogen-bond formation" 바로 뒤. [19] 는 PFP NNP · NMC622 · PAA-grafted Na-CMC 이고 PTFE dimer −0.09 eV 의 분산 포함 여부가 미상 → "dominated by van der Waals interactions" 을 못 받친다. 고칠 꼴: "vdW 지배" 는 우리 계산 근거로 말하거나 "weaker, non-specific interaction" 으로 낮추고, [19] 는 "PTFE 가 극성 · 이온성 기보다 약하게 붙는다" 대비 자리에만.
-5. **[58] / [S4] "≈ 10 % typical"** — SI 표 상대밀도 79–95 % (공극 5–21 %) · 6 랩 공극 13.3 ± 5.3 % (DERIVED) 안에 우리 ~10 % 가 들지만 "전형 ≈ 10 %" 문장은 SI 에 없고 본문은 못 읽었다. 고칠 꼴: "…approximately 10%, within the range reported for cold-pressed LPSCl pellets (relative densities of ~80–95%).[58]" · SI Table S2 캡션도 같게.
-6. **[S3]** — 저자 순서 "A. Das, S. J. Sahoo, A. Rizvi" → **"A. Das, A. Rizvi, S. J. Sahoo"** (arXiv 기준 · 게재본 순서는 못 봄). 게재처 "*Adv. Neural Inf. Process. Syst.* 2025, 38, 143528" 확인 — 안 되면 arXiv:2506.23971 로.
-7. **[56]** — Jain 2011 PDF 로 U 표의 Ni 6.2 eV 를 확인한다 (지금은 MP 세트 일치만). 없으면 Wang–Maxisch–Ceder 2006 쪽 (`kb/open_items.md:3239`).
+5. **[58] / [S4] "≈ 10 % typical"** — SI 표 상대밀도 79–95 % (공극 5–21 %) · 6 랩 공극 13.3 ± 5.3 % (DERIVED) 안에 우리 ~10 % 가 들지만 "전형 ≈ 10 %" 문장은 SI 에 없고 본문은 못 읽었다. 고칠 꼴 (⏩ 12-08 다듬음): "…reproduced a porosity of approximately 10%, within the range reported for Li₆PS₅Cl pellets cold-pressed at 275–441 MPa (relative densities of 81–95%).[58]" · SI Table S2 캡션도 같게. 10 % 는 모델이 맞춘 목표값 (¶107 · 캡션) 이라 숫자는 그대로 두고 'typical' 만 범위로 바꾼다 — DEM 안 '≈10–15 %' 는 목표값을 바꿔 적게 된다 (§6).
+6. ~~**[S3]** 저자 순서~~ — **철회 (12-08 DEM 대조)**: Crossref 학회판 (DOI 10.52202/085713-4310) 의 순서가 원고와 같다 (… Cohen, Das, Sahoo, Rizvi …) · arXiv v2 만 Rizvi 가 앞이다. 게재처 *Adv. Neural Inf. Process. Syst.* 2025, 38, 143528 도 맞다. 고칠 것 없음 (DOI 를 붙이는 건 선택).
+7. **[56]** — Jain 2011 PDF 로 U 표의 Ni 6.2 eV 를 확인한다 (지금은 MP 세트 일치만). 없으면 Wang–Maxisch–Ceder 2006 쪽 (`kb/open_items.md:3239`). ⏩ 12-08 단서: Han 2025 는 같은 Jain 2011 을 인용하며 Ni 6.0 · Co 3.4 · Mn 3.9 eV 를 썼다 (`litdb/papers/han2025_icep_binder_ultrahigh_loading_ncm811.md:199`) → 'Jain 2011 = Ni 6.2' 가 보장되지 않는다 · 6.2 = MP 관례 (`litdb/papers/park2026_mattergen_fluoride_ion_electrolyte.md:138`). MP 문서 · OpenAlex 는 이 세션 네트워크에서 막혔다 — 답은 PDF 의 U 표다.
+8. **[S5] NCM811 E "140 GPa — Ref. S5"** (12-08 DEM 대조 · 첫 판 정정) — 140 은 원문에 없고 카드 `:345` 가 그 꼴을 금지한다. 쓸 꼴은 장부에 이미 있다 (`litdb/comparison_vs_ours.md:1503`, 09-25): 값 **"140 (model input)"** · 근거 **"measured 138 ± 24 GPa (nanoindentation, n = 29), Ref. S5"**. 09-25 CL-90 결정 (140 유지 · 실재 출처) 과 부딪히지 않는다 — 같은 날 장부가 표기법을 정했다. v13 Table S2 에는 ν_AM 행이 없다 (옛 0.25 오귀속 문제는 v13 에 없음).
+9. **[S7] LPSCl ν (DEM contact) 0.3 "Ref. S7"** (12-08 DEM 대조 · 첫 판 정정) → **"Assumed (same value as the FEM input of Ref. S7)"**. Cronk 의 0.3 도 출처 없는 입력이다 (카드 `:15`). DFT ν 0.37 ([59]) 병기는 선택.
+10. **[18] 저자 넷 빠짐** (범위 밖 · DEM 발견 · Crossref 10.1039/D5EE03240G 로 확인) — 원고 16 명 · 원문 20 명: S.-K. Jung, M. De Volder, T.-H. Kim, G. Song 을 더한다 (뒤 둘 교신 · `litdb/papers/lee2025_dual_fibrous_ptfe_dry_electrode.md:55`).
+11. **SI Table S2 캡션 PTFE 기하** (DEM 발견) — 길이 분포 (평균 40 µm · CV 0.40 · 12–120 µm) 에 출처가 없다 → "assumed" 를 적는다. 지름 0.25 µm 은 [18] Fig S2c 의 rope 평균 0.248 µm 이 받친다 (`lee2025_dual_fibrous_ptfe_dry_electrode.md:20` · 두 섬유 집단 중 굵은 쪽) → "PTFE ropes" 로 한정해 인용.
+12. **MPM 원전 없음** (§3-2 보강) — Crossref 로 확인한 후보: Sulsky, Chen, Schreyer, *Comput. Methods Appl. Mech. Eng.* **1994**, *118*, 179 (DOI 10.1016/0045-7825(94)90112-0 · 카드에는 DOI 미확인으로 적혀 있다) + 우리 MPM 이 MLS-MPM 이면 Hu et al., *ACM Trans. Graph.* **2018**, *37*, 150 (DOI 10.1145/3197517.3201293 · 그래픽스 논문이라 방법 원전으로만 · `litdb/papers/hu2018_mls_mpm_cpic_two_way_rigid_coupling.md:5`). MLS-MPM 인지는 DEM 쪽 코드 기준 (이 가지엔 MPM 코드가 없다). `nezamabadi2022` 는 응용 선례 (선택).
+13. **본문 방법 인용** (DEM 발견) — ¶101 은 PBE · D3 · 기계학습 퍼텐셜을 이름만 쓰고 [55,56] 만 단다 · UMA 는 이름도 없다. 08-23 교수님 지시 (*"대표적인거 한두개만 앞부분에"* · `docs/manuscripts/sdcp_dft_methods_draft_2026_08_23.md:165–170`) 로 정한 것이라 바꿀지는 사용자 판단 — 최소안: [55] · [56] 자리를 나누고 MLIP 이름 (UMA) 을 적는다. SI Table S1 의 QE 는 SI 목록에 없다 (§3-1).
+14. **D3 감쇠형** (DEM 발견) — "Grimme D3" 만 적혀 있다. zero damping 은 두 단계 다 맞다 (이완: `db/inputs/sdcp_v2/slab_relax/relax.in:25` 에 dftd3 키 없음 → QE 기본 판 3 = zero damping · 단일점: `db/properties/sdcp_c12_v41_eads_ungated_2026_09_21.json:124` ZeroDampingParam(atm=False) 재현). 세 체 항 (ATM) 은 이완 단계만 켜짐 (`D-2026-09-23-qe-d3-threebody-labeling` active) → "D3 (zero damping)" 은 지금 적고, 단계별 세 체 항 문장은 코드 확정 (사용자가 뺀 1 번) 뒤에.
+15. **값 둘 (사용자)** — SDCP σ_e: SI Table S2 256.1 "Measured" (본문 ¶49: 248.2 Ω sq⁻¹ · 157.3 nm → 256.1 · 산수 맞음) ↔ 계산 입력 256.6 (DEM 기록: 206.2 Ω sq⁻¹ · 189 nm · 산수 맞음 · 기록 파일은 DEM 가지라 이 가지에서 못 봄) · 차 0.2 %. 캡션이 "used for the simulations" 라 표에는 계산이 쓴 값이 맞다. VGCF 지름 0.15 µm "Measured": 잰 기록이 없다 (DEM: 코드 주석 = 제조사 공칭).
 - 한 줄 (인용 위험 원장 · 인용 자리와 별개): `HZ-sdcp-sulfonate-mechanism` (CONDITIONAL) 의 처방은 *'기전 문장을 쓰지 않는다 · C-12 가 회수되면 그 DFT 로 판정한다'* 다. ¶53 의 H-bond (1.83 Å) · 'vdW 지배' 문장이 그 기전 문장이고, 1.83 Å 는 MLIP 기하다 (¶105 · DFT 는 고정 기하 단일점). C-12 는 09-30 에 닫혔고 E_ads 는 HOLD 라 그 조건은 아직 안 찼다. 값 (HOLD) 은 제외 범위 (사용자 12-08) 이고, 이 문장을 원고에 둘지는 사용자 판단이다.
 
 ## 4. 형식 · 선택 사항
 
 - 본문 Methods 에 PBE · D3 · UMA (MLIP 사전 탐색) 인용이 없다 — 2026-08-23 결정 (*"대표적인거 한두개만"*) 에 따른 선택. 선택: [55] 를 "Quantum ESPRESSO" 바로 뒤, [56] 을 "U = 6.2 eV" 뒤로 나누면 [55,56] 이 PBE · D3 까지 덮는 것처럼 안 읽힌다.
 - 방법 원전 없는 곳 (선택): MPM · Hookean 접촉 + 히스테리시스 · DFT+U 형식 (Dudarev) · LiNiO₂ (104) 를 표면 모형으로 고른 근거. SI Table S2 MPM continuum E 1.53 GPa · ν 0.49 는 "Assumed" 에 출처 없음.
-- [S7] "Ref. S7" → "Assumed (Ref. S7)" (VGCF E 칸과 같은 꼴). 참고 [59] ν 0.37 · [60] 물성표 ν_SE 0.37.
+- [S7] → §3-9 로 올렸다 (12-08 · '선택' 이 아니다 — 카드 `:15` 가 측정값 인용을 막는다). 참고 [59] ν 0.37 · [60] 물성표 ν_SE 0.37.
 - [S8] 칸 7.41 × 10⁻⁴ S cm⁻¹ 은 우리 맞춤값 (S8 에 없음 · S8 bulk 펠릿 1.02 mS cm⁻¹) → 각주에 표적 "0.137 mS cm⁻¹ (NMC811 70 wt%, EIS)". 조건 차: 그쪽 400 MPa · CNF:PTFE 2:0.3 / 우리 70:27:3 + 바인더 1.0 wt% · DEM 300 MPa.
 - [59] 본문에 "(≈ 22 GPa)" 를 넣으면 보정 접촉 탄성률 1.35 GPa (SI Table S2 "DEM contact") 와의 대비가 보인다.
-- [S5] 140 = 나노압입 138 ± 24 반올림 (다결정 2차입자 단면 · lithiated · ν 0.32 가정 · 미세인장 165 ± 7) — 한정어 선택. [S9] 선택 "(cf. 6–207 GPa)". [S10] 흑연화 섬유 값 (탄화는 10³ S cm⁻¹) — "graphitized" 선택.
+- [S5] → §3-8 로 올렸다 (12-08 정정 · 첫 판의 '138 반올림 · 한정어 선택' 은 틀렸다 — 카드 `:345` 가 '140 GPa (Sedlatschek)' 꼴을 금지한다). [S9] 선택 "Assumed (single VGCNF bending moduli 6–207 GPa, Ref. S9)" (DEM 안과 같음). [S10] 흑연화 섬유 값 (탄화는 10³ S cm⁻¹) — "graphitized" 선택.
 - [S3] "T. S. Cohen" — arXiv 는 "Taco Cohen".
 - 중복 [58] = [S4] · [60] = [S8] 는 정상 (SI 목록 따로). [59] 2015/2016 · [60] DOI 2025 / 권 2026 · [55] 성 비교 경고 (표기 차) — 문제 없음.
 
@@ -81,6 +89,28 @@ evidenceScope: single-source
 - 제외 (사용자 12-08): 흡착에너지 값 · QE 대 실제 계산 코드.
 - 안 본 것: ¶67 [41] · [7] · [44] · 같은 참고의 다른 자리 ([19] ¶37 · [28] ¶39 · ¶47).
 - 원문 없이 정체만: [55] · [56] · [57] · [S1] · [S2].
-- [58] 본문 (digest 가 SI 만) · [S3] 게재처 (OpenAlex 막힘 · Crossref NeurIPS 미색인 · arXiv journal-ref 없음).
+- [58] 본문 (digest 가 SI 만) · ~~[S3] 게재처~~ → 12-08 Crossref 학회판 확인 (§6).
+- MP 문서 (docs.materialsproject.org) · OpenAlex 는 이 세션 네트워크에서 막혔다 (12-08) — [56] 의 U 표는 PDF 로만 본다.
 - U 값 적합성 (U 민감도 4 대 6.2 미실시 · `kb/open_items.md:3241–3242`) — 인용 점검 밖.
 - [43] SI Fig 22 접촉분율 수치는 논문에 없다 · [19] PTFE −0.09 eV 의 분산 포함 여부는 논문이 안 밝혔다 · 우리 VGCF 흑연화 등급은 안 봤다.
+
+## 6. DEM 세션 교차 대조 (12-08)
+
+- 받은 것: DEM 세션의 같은 범위 검토 (md · csv · sha256 앞 16 자리 `5f096ed93bbbf2aa` · `cfca711e09866580` · 사용자 전달 12-08). DEM 세션은 그 파일을 저장소 밖에 둔다 — 여기엔 대조 결과만 적는다.
+- 범위: DEM 목록 2–10 (사용자가 1 번 = DFT 값의 코드 · 지위를 뺐다 · 12-08). 엇갈린 칸은 원문 카드 · Crossref · 우리 기록으로 다시 봤다.
+
+| DEM # | 항목 | DEM | 이 보고서 첫 판 | 다시 본 근거 | 처분 |
+|---|---|---|---|---|---|
+| 2 | [42] · MPM 원전 | 고칠 것 | 같음 | hong2026 `:115` · `:121–122` · 원고에 MPM 인용 0 · Sulsky 1994 · Hu 2018 Crossref ✓ | 일치 → §3-2 · §3-12 |
+| 3 | Ni U 6.2 출처 | 확인 못함 | 미확인 | han2025 `:199` (Jain 2011 인용 · Ni 6.0) · park2026 `:138` (6.2 = MP 관례) · MP 문서 막힘 | 일치 (미확인) → §3-7 · PDF 필요 |
+| 4 | [43] 셸 세기 | 고칠 것 | 같음 | zhang2026 `:893` · `:265` | 일치 → §3-3 |
+| 5 | [S5] 140 GPa | 고칠 것 | 뒷받침 (반올림) | sedlatschek `:345` 금지 · `litdb/comparison_vs_ours.md:1503` 쓸 꼴 | **DEM 맞음 · 첫 판 정정** → §3-8 |
+| 6 | [S7] ν 0.3 | 고칠 것 | 뒷받침 (선택) | cronk `:15` 측정값 인용 금지 · Table S2 Source 칸 "Ref. S7" 만 | **DEM 맞음 · 첫 판 정정** → §3-9 |
+| 7 | [58] / [S4] ~10 % | 고칠 것 · '≈10–15 %' | 고칠 것 · 10 % 유지 + 범위 | ohno `:170` (6 랩 81–95 % · 공극 13.3 ± 5.3 %) · ¶107 · 캡션의 10 % = 보정 목표값 | 고칠 것은 일치 · **꼴이 엇갈림** → 권고 = 10 % 유지 + DEM 의 정확한 범위 (§3-5) · 사용자 |
+| 8 | PTFE 길이 · [18] | 고칠 것 | 안 봄 (범위 밖) | Crossref [18] 20 명 ✓ · 원고 16 명 · lee2025 `:20` (rope 0.248 µm) | DEM 발견 확인 → §3-10 · §3-11 |
+| 9 | 방법 인용 · D3 감쇠 | 고칠 것 | §4 선택 (08-23 지시) | ¶101 · 08-23 지시 · `relax.in:25` · c12 v41 `:124` · `D-2026-09-23-qe-d3-threebody-labeling` | 사실은 일치 · 08-23 지시가 있어 사용자 판단 → §3-13 · §3-14 |
+| 10 | σ_e 256.1 / 256.6 · VGCF Ø | 사용자 | 안 봄 | 두 산수 다 맞음 · 기록 파일은 DEM 가지 | 사용자 → §3-15 |
+| (md 11) | [S9] 100 GPa | 고칠 것 (경미) | 뒷받침 · 없음 | lawrence `:27` · `:33` | 이미 "Assumed" 라 선택으로 둠 (§4) |
+| (md 12) | [19] | 고칠 것 | 같음 (§3-4) | kang2025 `:207` (PFP · DFT 아님) | 일치 |
+| (md 15) | σ_ion 유효값 각주 | 고칠 것 | §4 [S8] 각주 선택 | — | 선택 |
+| — | [S3] 저자 순서 | 맞음 | 고칠 것 (arXiv 순서) | Crossref 학회판 순서 = 원고 순서 | **첫 판 철회** (§3-6) |
