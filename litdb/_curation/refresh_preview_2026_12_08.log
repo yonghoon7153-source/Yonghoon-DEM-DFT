@@ -1,0 +1,75 @@
+~/.venvs/litdb/lib/python3.12/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+⚠ litdb/pdf_map.tsv 점검
+   아무 PDF 도 못 맞춘 패턴: jacksongreen2005_fem_elastoplastic_hemispherical_contact  ←  'a finite element study of elasto-plastic hemispheric'
+   아무 PDF 도 못 맞춘 패턴: mesarovicfleck2000_dissimilar_elastoplastic_indentation  ←  'frictionless indentation of dissimilar'
+   아무 PDF 도 못 맞춘 패턴: thorntonning1998_adhesive_elastoplastic_contact  ←  'stick bounce behaviour of adhesive'
+   아무 PDF 도 못 맞춘 패턴: pasha2014_linear_elastoplastic_adhesive_contact  ←  'a linear model of elasto-plastic and adhesive contac'
+   아무 PDF 도 못 맞춘 패턴: thakur2014_eepa_adhesive_elastoplastic_dem  ←  'micromechanical analysis of cohesive granular materi'
+   아무 PDF 도 못 맞춘 패턴: chen2011_percolation_micromodel_composite_electrode  ←  'percolation micro-model to predict the effective pro'
+   아무 PDF 도 못 맞춘 패턴: taufactor_tortuosity_factor_tomography_tool  ←  'taufactor an open-source application'
+   아무 PDF 도 못 맞춘 패턴: nisar2024_dem_effective_electrical_conductivity_sps  ←  'discrete element model for effective electrical cond'
+   아무 PDF 도 못 맞춘 패턴: minnmann2021_jes_charge_transport_bottlenecks  ←  'minnmann_2021_j._electrochem'
+   아무 PDF 도 못 맞춘 패턴: sangros2020_dem_electrical_conductive_paths_assb  ←  'sangrós giménez - modeling the electrical conductive'
+   … 외 300개 (이 폴더에 그 PDF 가 없으면 정상)
+
+훑는 중… PDF 가 있는 45편을 dry-run 으로 비교한다 (렌더링은 안 하지만 쪽 분석은 실제와 같아 몇 분 걸린다 · 편마다 자식 프로세스 · 한 편 1800 s 제한)
+
+   ⏱ lu2024_ligand_channel_ultrafast_li_conduction: 시간 초과 (1800 s 넘음) — 비교 못 함
+
+
+Current thread 0x000078b45d70a080 (most recent call first):
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/extra.py", line 185 in page_get_textpage
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/__init__.py", line 10547 in _get_textpage
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/__init__.py", line 12965 in get_textpage
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/pymupdf_util_base.py", line 465 in create_stext_page
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/pymupdf_util_base.py", line 542 in extract_base_elements
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/pymupdf_util.py", line 53 in create_input_data_from_page
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/onnx/BoxRFDGNN.py", line 928 in predict
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/MultiProcessWrapper.py", line 156 in predict
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/layout/__init__.py", line 20 in _get_layout
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/__init__.py", line 11385 in get_layout
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/table.py", line 3300 in find_tables
+  File "~/.venvs/litdb/lib/python3.12/site-packages/pymupdf/__init__.py", line 12059 in find_tables
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 2103 in extract
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 2783 in _dry_count
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 3514 in _child
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108 in run
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314 in _bootstrap
+  File "/usr/lib/python3.12/multiprocessing/popen_fork.py", line 71 in _launch
+  File "/usr/lib/python3.12/multiprocessing/popen_fork.py", line 19 in __init__
+  File "/usr/lib/python3.12/multiprocessing/context.py", line 282 in _Popen
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 121 in start
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 3528 in _timed
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 2825 in refresh
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 7875 in main
+  File "~/wt_litdb_gaps/tools/litdb/extract_figures.py", line 8026 in <module>
+
+Extension modules: pymupdf._extra, pymupdf._mupdf, numpy._core._multiarray_umath, numpy.linalg._umath_linalg, pymupdf._features, yaml._yaml (total: 6)
+
+   ⛔ yu2025_cng_host_suppress_argyrodite_oxidation_lis: RuntimeError: 자식이 값 없이 끝남 (종료 코드 -11 · SIGSEGV) — 비교 못 함
+
+                                                                    
+=== 재추출 대상: 17편 (PDF 가 있는 45편 중 · 비교 못 함 2)
+⚠ 비교 못 한 편 2 — 자식 프로세스에서 죽거나 시간을 넘었다 (아래 표에 없다 · --apply 도 안 건드린다 · 반환 5):
+   lu2024_ligand_channel_ultrafast_li_conduction            시간 초과 (1800 s 넘음)
+   yu2025_cng_host_suppress_argyrodite_oxidation_lis        RuntimeError: 자식이 값 없이 끝남 (종료 코드 -11 · SIGSEGV)
+   dahari2026_calendering_microstructure_rate_data_fused_im  12 →  11  (-1)  🔒 손작업 1 · 원본 빠짐 0
+   horst2025_am_morphology_ptfe_fibrillation_dry_electrode_  17 →   0  (-17)  🔒 손작업 9 · 원본 빠짐 12
+   jeio_tc3_me_065                                            9 →   0  (-9)  🔒 손작업 9 · 원본 빠짐 0
+   kim2025_si_sulfide_ssb_energy_density                     51 →  50  (-1)  🔒 손작업 1 · 원본 빠짐 0
+   kim2026_agc_anodeless_lowtemp_pouch                       21 →  20  (-1)  🔒 손작업 5 · 원본 빠짐 0
+   liu2025_bdts_phase_mediator_cpme_quasi_solid_sulfur_lis   40 →  46  (+6)  🔒 손작업 16 · 원본 빠짐 0
+   nam2026_particle_packing_theory_assb_composite_electrode  74 →  72  (-2)  🔒 손작업 5 · 원본 빠짐 0
+   nasa_jpl_d101146_energy_storage                           26 →  25  (-1)  🔒 손작업 26 · 원본 빠짐 0
+   nasa_jsc20793_revD                                         3 →   0  (-3)  🔒 손작업 3 · 원본 빠짐 0
+   peng2023_ebeam_charging_li_growth                         17 →  19  (+2)
+   peng2026_er_dn_solvent_screening_csa_methf_lis            80 →  81  (+1)
+   perseverance_ingenuity_battery                             9 →   0  (-9)  🔒 손작업 9 · 원본 빠짐 0
+   ttu_ices_lunar_night                                       8 →   7  (-1)  🔒 손작업 2 · 원본 빠짐 0
+   turyshev2026a_space_ai_dc_physics                         15 →  14  (-1)  🔒 손작업 5 · 원본 빠짐 0
+   vanberkel2026_interconnect_bottlenecks                     8 →  10  (+2)
+   zhang2023_cryotem_tm_interdiffusion_se_poisoning          12 →  11  (-1)  🔒 손작업 1 · 원본 빠짐 0
+   zhang2026_fpds_siloxane_dip_mediator_quasi_solid_lis      49 →  48  (-1)  🔒 손작업 7 · 원본 빠짐 0
+
+※ 표만 냈다. 실제로 덮어쓰려면 --apply 를 붙인다.
