@@ -20201,6 +20201,16 @@
     "scripts/check_review_findings.py"
    ],
    "note": "고침 7e5badfa0 = evidence_tests 를 경로 목록으로 · 설명은 note 로 옮김 · 앞으로 커밋 = 검사 줄을 && 로 잇는다 (SELF-226 과 같은 꼴의 실수)"
+  },
+  {
+   "id": "MXB2P-01",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "본 세션 12-08 (B2S4 회수 뒤 판독 규칙을 읽다가)",
+   "opened_in": "docs/data/mixer_b2s4_return_20261208/README.md",
+   "title": "믹서 B2 멀티시드 사전등록 파일의 한글이 첫 커밋 (91f8b0422 · 12-02) 부터 깨져 있다 (UTF-8 이 다른 인코딩으로 한 번 더 저장된 꼴 · 물음표 455 자 · 판정 문턱 줄 일부를 읽을 수 없음)",
+   "note": "판독 전에 읽을 수 있는 원문으로 되살려야 한다 — 문턱 원문 = docs/reviews/mixer_b2_prereg_20261124/ladder.md §3 · 등록 원본 = agy 쪽 · 되살린 판은 새 파일로 두고 깨진 파일은 고치지 않는다 (등록 이력) · 되살린 판이 ladder.md 와 숫자가 같은지 대조"
   }
  ]
 }
