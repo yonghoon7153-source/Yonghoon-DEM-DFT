@@ -331,3 +331,5 @@ evidence/reil_c4a_run_tools_20261208/** -text
 reviews/review_reil_c4a_run_result_20261208/** -text
 # 2026-12-08: REIL C4-B 범위안 v1 (원장 §171) 의 근거 · 셈 — 설계 메모 (DRAFT_NOTES) · 커밋된 증거를 센 stdlib 스크립트 넷 (검토자는 실행하지 않음) · 실행 0 · C4-B 승인 아님 — bytes 그대로
 evidence/reil_c4b_scope_20261208/** -text
+# 2026-12-08 반입 (1저자 발송 · 이번 회차 agy 한 창): REIL C4-B 범위안 v1 검토 회신 — agy (ACCEPT_IF · 조건 C4BS-IF1–IF3 · 비차단 C4BS-N1–N4 · [agy · 대조 중]) · 대상 커밋 e860fbd · C4-B 승인 아님 · ZIP 에 코드 없음 · agy/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
+reviews/review_reil_c4b_scope_20261208/** -text
