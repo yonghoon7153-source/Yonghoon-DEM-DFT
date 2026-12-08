@@ -181,6 +181,7 @@ TTS 시트 (`docs/avi/<편>/tts_sheet.tsv`) 칸: 번호 · 장면 · 화면 자�
 
   지금 우리 렌더 = Python (Pillow + numpy · `docs/avi/tools/avi_render.py`).  다른 도구를 처음 쓸 때는 편 하나의 장면 몇 개로 먼저 시험하고 — 라이선스 (Remotion 은 회사 라이선스 조건이 따로 있다 [확인 전]) · 이 환경에 설치되는지 · 위 화면 양식 (색 · 자막 · 장 카드) 을 맞출 수 있는지 — 확인한 뒤 바꾼다.  Motion Canvas · Remotion · Three.js = Node (TypeScript) · Blender = 따로 설치하는 프로그램.
 
+- **꾸밈 그림 (AI 생성)** = 두 모델 (GPT Image 2.6 · Nano Banana 2.1) 을 고품질로 같이 뽑아 장면마다 나은 쪽 (1저자 12-08) — 설정 · 값 · 고르는 기준 = MCP 스킬 "두 모델 같이 뽑아 고르기" · 화면 표지 '일러스트 (AI 생성)' · 데이터 그림은 우리 자료로만.
 ## 6. 단계별 세부 (정본 순서 = 맨 앞 '★ AVI 제작 전 과정' 절의 S0–S11 · ★ = 1저자 확인 없이는 다음 단계로 가지 않는다)
 
 1. **S0 목적** — §1 답을 `brief.md` 에.

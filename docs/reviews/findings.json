@@ -20187,6 +20187,20 @@
    "opened_in": "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/preregistration.md",
    "title": "Wave 1D 생산자의 max_recontact_substep_gpa 는 이름과 달리 재접촉을 처음 잡은 순간의 압력만 담아 늘 문턱 바로 위 값이 된다 — 저장 궤적상 6c s101 네 팔 가운데 셋은 첫 분리 뒤 문턱 넘는 표본 프레임 14 · 13 · 2 개 (약 3,900 · 3,600 서브스텝 · 최고 프레임 평균 0.00017 · 0.00014 · 0.00012 GPa = 문턱 +70 · +40 · +20 %) · 탈압 끝 윗판 압력도 열 팔 모두 문턱의 46–93 % (분리 = 낮은 압력이지 떨어짐이 아님)",
    "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정 (TECH_ERROR) 은 그대로 · Wave 1E 재접촉 규칙 Q1 · 생산자 기록 칸 보강 = 1저자 결정 · 윗판 0.1 MPa 아래일 때 아래판 1.8–4.6 MPa 의 뜻 = 미확인"
+  },
+  {
+   "id": "SELF-227",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "본 세션 12-08 (원장 검사기 IndexError)",
+   "opened_in": "docs/session_20260923_progress.md",
+   "title": "원장 항목 W1DE-P201 의 evidence_tests 를 경로 목록이 아니라 문장 문자열로 넣어 check_review_findings 가 글자 단위로 돌다 IndexError · 검사 줄을 ; 로 이어 검사가 실패했는데도 커밋 ecee29ab8 이 만들어져 백업 가지에 push 됨 (본 가지 영향 없음)",
+   "claimed_fixed_sha": "7e5badfa0",
+   "evidence_tests": [
+    "scripts/check_review_findings.py"
+   ],
+   "note": "고침 7e5badfa0 = evidence_tests 를 경로 목록으로 · 설명은 note 로 옮김 · 앞으로 커밋 = 검사 줄을 && 로 잇는다 (SELF-226 과 같은 꼴의 실수)"
   }
  ]
 }
