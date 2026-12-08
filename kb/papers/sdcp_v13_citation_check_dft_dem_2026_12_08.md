@@ -201,4 +201,10 @@ evidenceScope: single-source
       본문에는 팽창 (dilation) 규칙도 거리 숫자도 없다 — 이웃 규칙 · '입자마다 NMC · SSE · graphite 이웃 수' 문장은 SI Methods 쪽이다 (본문 p. 4340 SI 목록 'Graph construction …' · 'Graph-theoretic metrics' · arXiv 2512.16085v1 에서는 에이전트가 봤다 · 폭 숫자 없음).
       ⇒ **반만 맞음** — 'AM 입자마다 서로 다른 도전재 개체를 센다' 는 맞다 (객체마다 번호 · 이웃 = 맞닿은 개체 · 입자마다 이웃 수) · '0.15 µm 껍질' 규칙은 없다 · 지금 [43] (안 맞음) 보다 낫다 · [43] 은 원고에 한 번 → 목록만 바꾸면 번호 그대로 ·
       원고 양식: [43] Z. Li, S. Deng, Y. Liu, J.-M. Hu, *ACS Energy Lett.* **2026**, *11*, 4334. (1 쪽 'Cite This: ACS Energy Lett. 2026, 11, 4334−4342' · CC-BY 4.0)
+    · ✅ 사용자 12-08 SI PDF (sha256 040aa9141ba077e99dac19cd4a1d4915b0ad96594fb21b2b22058e3ed04d9e1c · 16 쪽 · 저장소에 안 둔다 · 글자 추출로 봤다) — 본문에 없던 이웃 규칙이 SI 에 있다:
+      SI 1 쪽 *'a spatial resolution corresponding to a pixel size of 20 nm'* · SI 3 쪽 Graph construction *'(they are 2D virtual slices, same thereafter)'* · *'a binary mask is dilated with a 7×7 square structuring element … which expands the object by up to three pixels in all directions under the Chebyshev distance'* ·
+      *'Two objects are considered adjacent if the dilated mask of one object overlaps with the binary mask of the other.'* · *'This pixel count reflects the extent of near-boundary contact rather than true geometric overlap'* ·
+      SI 4 쪽 *'we also count the number of neighbors of each type, i.e., the number of NMC, SSE, and graphite neighbors, around each NMC particle'* · *'edges denote physical contacts'*.
+      ⇒ **맞음** (위 '반만 맞음' 을 고친다) — ¶63 문장 *'counting the distinct conductive entities within a … shell surrounding each AM particle'* 이 그 방법 그대로다 (입자마다 · 경계에서 정한 폭 안 · 서로 다른 개체 · 접촉으로 부름) ·
+      폭만 다르다 — 그쪽은 최대 3 화소 = 60 nm (체비쇼프 · 2D 단면) · 0.15 µm 는 그 논문 값이 아니다 (방법 인용으로 맞음).
     [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
