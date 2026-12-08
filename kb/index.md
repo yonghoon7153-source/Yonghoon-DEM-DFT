@@ -7,7 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 483건)
-- 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 미확인) · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …
+- 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …
 - 2026-12-07 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-07 · `kb/projects/handoff_2026_12_07_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-02 를 friendly 로 (2026-12-07 · litdb 두 세션 합침 · DEM 요청문 03) · 준비 끝 — 대피 세션이 friendly b176895bc 를 3be…
 - 2026-12-06 · `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…
@@ -604,7 +604,7 @@
 - `kb/projects/handoff_cei_2026_09_30.md` — CEI (Nd 계면) 인계 카드 — 실험 쪽 1저자에게 작업 양도 (2026-09-30)  (2026-09-30 · 발송 대기 — 외부 리뷰 회신 CM(NO-GO) 이행판 · 사용자가 …)
 - `kb/projects/handoff_ndo_methods_2026_10_28.md` — NdO-LPSCl₁.₆ 원고 계산 부분 인계 — Methods 두 판 · Fig. 3h · Fig. 5e,f · Fig. SX (2026-10-28)  (2026-10-28 · 발송 대기 — 사용자가 Word 둘 · CSV 둘과 같이 전달한다)
 - `kb/projects/hyeokju_lzo_interface_2026_11_16.md` — [혁주] LZO 코팅 양극 계면 — 요청 요약과 계산 계획  (2026-11-26 · 진행 — 1 단계 · 2a active · MD-0 통과 (11-20…)
-- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 미확인)  (2026-12-08 · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …)
+- `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)  (2026-12-08 · 개설 · 카드 초안 (proposed) · 계산 0 건 · 문헌 셋 …)
 - `kb/projects/li2s_glass_bmeas_650k_letter_DA_send_2026_10_19.md` — li2s_glass_bmeas_650k_letter_DA_send_2026_10_19
 - `kb/projects/li2s_glass_control_cost_letter_CS_send_2026_10_05.md` — li2s_glass_control_cost_letter_CS_send_2026_10_05
 - `kb/projects/li2s_glass_control_readout_letter_CX_send_2026_10_14.md` — li2s_glass_control_readout_letter_CX_send_2026_10_14
