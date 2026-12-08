@@ -1114,6 +1114,7 @@ def mutate_find(fx, label, code, change, restore, expect_rc=2, **extra):
 
 def group_d(py, keep):
     print("── D 시험 운전 1 (가짜 Slurm · 가짜 LIGGGHTS) ──")
+    TRANSCRIPT.append("════════ D 시험 운전 1 — 로그가 끝까지 있는 원 런 (진행 L = 로그) ════════")
     tmp = Path(tempfile.mkdtemp(prefix="mb2r_d_"))
     try:
         fx = Fixture(tmp, py)
@@ -1399,6 +1400,7 @@ def verify_return(fx, arm, ck, nf_o, nf_r, identical, live, tag="D12"):
 # ───────────────────────── E: dry run 2 ─────────────────────────
 def group_e(py, keep):
     print("── E 시험 운전 2 (하나 앞 체크포인트 · 감시자 없이 · collect 멈춤 · 수동 회수) ──")
+    TRANSCRIPT.append("════════ E 시험 운전 2 — B2S4C 가 체크포인트 step 에서 끊김 (하나 앞) · 감시자 없이 · collect 멈춤 ════════")
     tmp = Path(tempfile.mkdtemp(prefix="mb2r_e_"))
     try:
         fx = Fixture(tmp, py, variant="older")
@@ -1498,6 +1500,7 @@ def mutate_r(fx, label, want, change, restore, absent=(), **extra):
 
 def group_r(py, keep):
     print("── R 시험 운전 3 (12-08 ibb 숫자: 로그가 6,830,000 에서 끝남 · 덤프는 더 감) ──")
+    TRANSCRIPT.append("════════ R 시험 운전 3 — 12-08 ibb find 숫자 그대로 (로그 끝 6,830,000 · restart 크기 · 시각 · 분/장 24.79 · 12.86 · 8.69) ════════")
     tmp = Path(tempfile.mkdtemp(prefix="mb2r_r_"))
     try:
         fx = Fixture(tmp, py, variant="ibb1208")
