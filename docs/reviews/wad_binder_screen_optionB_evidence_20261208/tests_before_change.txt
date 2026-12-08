@@ -1,0 +1,330 @@
+test_A1_t4_only_scaled (__main__.A_PerTypeMultipliers.test_A1_t4_only_scaled) ... ERROR
+test_A2_equal_scales_equal_uniform_text (__main__.A_PerTypeMultipliers.test_A2_equal_scales_equal_uniform_text) ... ERROR
+test_A3_rejects_bad_inputs (__main__.A_PerTypeMultipliers.test_A3_rejects_bad_inputs) ... ERROR
+test_A4_store_local_suffix_on_bond_style_line_only (__main__.A_PerTypeMultipliers.test_A4_store_local_suffix_on_bond_style_line_only) ... ERROR
+test_A5_one_x_constants (__main__.A_PerTypeMultipliers.test_A5_one_x_constants) ... ERROR
+test_B1_per_type_needs_explicit_step_mult (__main__.B_DeckOptIn.test_B1_per_type_needs_explicit_step_mult) ... FAIL
+test_B2_step_mult_and_scales_in_deck (__main__.B_DeckOptIn.test_B2_step_mult_and_scales_in_deck) ... FAIL
+test_B3_eq_cycles (__main__.B_DeckOptIn.test_B3_eq_cycles) ... FAIL
+test_B4_diag_blocks_placement (__main__.B_DeckOptIn.test_B4_diag_blocks_placement) ... FAIL
+test_B5_diag_cadence_validation (__main__.B_DeckOptIn.test_B5_diag_cadence_validation) ... FAIL
+test_B6_bond_eq_diag_equals_old_inline (__main__.B_DeckOptIn.test_B6_bond_eq_diag_equals_old_inline) ... ERROR
+test_C1_known_answers_agy_B4 (__main__.C_DtRule.test_C1_known_answers_agy_B4) ... FAIL
+test_C2_rule_on_small_bed (__main__.C_DtRule.test_C2_rule_on_small_bed) ... FAIL
+test_C3_read_data_atoms_bonds (__main__.C_DtRule.test_C3_read_data_atoms_bonds) ... FAIL
+test_D1_stale_and_duplicate_rows (__main__.D_Breaks.test_D1_stale_and_duplicate_rows) ... FAIL
+test_D2_classification (__main__.D_Breaks.test_D2_classification) ... FAIL
+test_D3_duplicates_across_phases_keep_eq (__main__.D_Breaks.test_D3_duplicates_across_phases_keep_eq) ... FAIL
+test_D4_skeleton_summary (__main__.D_Breaks.test_D4_skeleton_summary) ... FAIL
+test_D5_break_heights_and_grip (__main__.D_Breaks.test_D5_break_heights_and_grip) ... FAIL
+test_D6_grip_fraction (__main__.D_Breaks.test_D6_grip_fraction) ... FAIL
+test_E1_labels (__main__.E_Decision.test_E1_labels) ... FAIL
+test_E2_qualifiers_and_usability (__main__.E_Decision.test_E2_qualifiers_and_usability) ... FAIL
+test_E3_screen_summary (__main__.E_Decision.test_E3_screen_summary) ... FAIL
+test_F1_pst_verdict (__main__.F_PstAndTwoSphere.test_F1_pst_verdict) ... FAIL
+test_F2_twosphere_deck (__main__.F_PstAndTwoSphere.test_F2_twosphere_deck) ... FAIL
+test_F3_twosphere_verdict (__main__.F_PstAndTwoSphere.test_F3_twosphere_verdict) ... FAIL
+test_G1_existing_decks_unchanged (__main__.G_BitIdentity.test_G1_existing_decks_unchanged) ... ok
+test_H1_raw_outputs_kept_and_no_overwrite (__main__.H_RunnerAndReadout.test_H1_raw_outputs_kept_and_no_overwrite) ... FAIL
+test_H2_readout_end_to_end (__main__.H_RunnerAndReadout.test_H2_readout_end_to_end) ... FAIL
+test_H3_arm_specs (__main__.H_RunnerAndReadout.test_H3_arm_specs) ... FAIL
+test_I1_skeleton_reference_matches_stage6b_input (__main__.I_Sources.test_I1_skeleton_reference_matches_stage6b_input) ... FAIL
+test_I2_stage5_pairing_counts (__main__.I_Sources.test_I2_stage5_pairing_counts) ... FAIL
+
+======================================================================
+ERROR: test_A1_t4_only_scaled (__main__.A_PerTypeMultipliers.test_A1_t4_only_scaled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 164, in test_A1_t4_only_scaled
+    txt = s2.pair_coeff_block_custom(PTBL, 1.0, binder_scale_t3=1.0, binder_scale_t4=3.0)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: pair_coeff_block_custom() got an unexpected keyword argument 'binder_scale_t3'
+
+======================================================================
+ERROR: test_A2_equal_scales_equal_uniform_text (__main__.A_PerTypeMultipliers.test_A2_equal_scales_equal_uniform_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 180, in test_A2_equal_scales_equal_uniform_text
+    s2.pair_coeff_block_custom(PTBL, sc, binder_scale_t3=sc, binder_scale_t4=sc),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: pair_coeff_block_custom() got an unexpected keyword argument 'binder_scale_t3'
+
+======================================================================
+ERROR: test_A3_rejects_bad_inputs (__main__.A_PerTypeMultipliers.test_A3_rejects_bad_inputs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 185, in test_A3_rejects_bad_inputs
+    s2.pair_coeff_block_custom(PTBL, None, binder_scale_t4=3.0)
+TypeError: pair_coeff_block_custom() got an unexpected keyword argument 'binder_scale_t4'
+
+======================================================================
+ERROR: test_A4_store_local_suffix_on_bond_style_line_only (__main__.A_PerTypeMultipliers.test_A4_store_local_suffix_on_bond_style_line_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 197, in test_A4_store_local_suffix_on_bond_style_line_only
+    txt = s2.pair_coeff_block_custom(PTBL, 1.0, binder_scale_t4=3.0, bond_style_suffix=sfx)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: pair_coeff_block_custom() got an unexpected keyword argument 'binder_scale_t4'
+
+======================================================================
+ERROR: test_A5_one_x_constants (__main__.A_PerTypeMultipliers.test_A5_one_x_constants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 205, in test_A5_one_x_constants
+    c3, c4 = s2.BINDER_BOND_COEFF_1X[3], s2.BINDER_BOND_COEFF_1X[4]
+             ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'carbon_peel_stage2_run' has no attribute 'BINDER_BOND_COEFF_1X'
+
+======================================================================
+ERROR: test_B6_bond_eq_diag_equals_old_inline (__main__.B_DeckOptIn.test_B6_bond_eq_diag_equals_old_inline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 320, in test_B6_bond_eq_diag_equals_old_inline
+    got_diag, got_state = s5.bond_eq_diag(stdout, pe_path, PTBL)
+                          ^^^^^^^^^^^^^^^
+AttributeError: module 'carbon_peel_stage5_p1_closure_run' has no attribute 'bond_eq_diag'
+
+======================================================================
+FAIL: test_B1_per_type_needs_explicit_step_mult (__main__.B_DeckOptIn.test_B1_per_type_needs_explicit_step_mult)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 225, in test_B1_per_type_needs_explicit_step_mult
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_B2_step_mult_and_scales_in_deck (__main__.B_DeckOptIn.test_B2_step_mult_and_scales_in_deck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 235, in test_B2_step_mult_and_scales_in_deck
+    self.assertIn("timestep 5.55555556e-07", dk)
+AssertionError: 'timestep 5.55555556e-07' not found in 'units micro\ndimension 3\nboundary p p f\natom_style bpm/sphere\natom_modify map yes\nnewton on off\ncomm_modify vel yes cutoff 0.55\nspecial_bonds lj/coul 1.0 1.0 1.0\n\nread_data bonded.data extra/bond/per/atom 32 extra/special/per/atom 64\n\ngroup cnf_grp type 1\ngroup agc_grp type 2 3\ngroup bot_grip id 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24\ngroup free_all subtract all bot_grip\n\npair_style granular\npair_coeff 1 1 jkr 2.000000e+07 1.800000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 1 2 jkr 8.000000e+06 2.000000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 1 3 jkr 2.002764e+07 3.000000e+05 0.3350 246.5000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 2 2 jkr 5.000000e+06 2.000000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 2 3 jkr 7.885901e+06 3.000000e+05 0.3350 246.5000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 3 3 jkr 2.000000e+07 5.000000e+05 0.3700 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\nbond_style bpm/rotational overlay/pair yes smooth no break yes\nbond_coeff 1 1.9635e7 7.5519e6 5.8999e4 7.6699e4 1.0e7 1.0e7 1.0e6 1.0e6 180.0 110.0 0.80 0.90\nbond_coeff 2 2.0000e6 1.0000e6 5.0000e3 5.0000e3 1.0e6 1.0e6 1.0e5 1.0e5 60.0 40.0 0.20 0.25\nbond_coeff 3 7.952000e+02 2.783000e+02 2.000000e-01 3.000000e-01 3.181000e+01 1.909000e+01 1.000000e+02 1.000000e+02 2.000000e+00 1.000000e+00 1.000000e-02 1.000000e-02\nbond_coeff 4 3.941000e+03 1.458000e+03 1.000000e+00 1.500000e+00 1.970000e+01 1.182000e+01 1.000000e+02 1.000000e+02 3.000000e+00 1.500000e+00 2.000000e-02 2.000000e-02\n\nneighbor 0.15 bin\nneigh_modify delay 0 every 1 check yes\n\nfix wfloor all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane -0.05 NULL\n\ncompute nb_at all nbond/atom\ncompute nb_tot all reduce sum c_nb_at\nvariable nb_live equal "0.5 * c_nb_tot"\n\ntimestep 5.00000000e-06\nvelocity all set 0.0 0.0 0.0\nfix f_bot bot_grip move linear 0.0 0.0 0.0\n\nthermo 20000\nthermo_style custom step ke pe ebond v_nb_live\n\nrun 0\nvariable nb_pre_eq equal $(v_nb_live)\n\n# --- P1-1 FIX: Post-bond 0 MPa free-surface re-equilibration (up to 3 cycles) ---\nfix int_eq free_all nve/bpm/sphere\nvariable eq_cyc loop 3\nlabel eq_loop\n  fix fdrag_eq free_all viscous 0.15\n  run 35000\n  unfix fdrag_eq\n  run 25000\n  variable ke_now equal $(ke)\n  if "${ke_now} < 1.0e-6" then "jump SELF eq_done"\nnext eq_cyc\njump SELF eq_loop\nlabel eq_done\n\nvariable nb_post_eq equal $(v_nb_live)\nvariable ke_post_eq equal $(ke)\nvariable pe_post_eq equal $(pe)\nvariable ebond_post_eq equal $(ebond)\n\ncompute ploc_eq all property/local patom1 patom2 ptype1 ptype2\ncompute pdat_eq all pair/local dist force\ndump deq all local 1 pairs_eq.dump index c_ploc_eq[1] c_ploc_eq[2] c_ploc_eq[3] c_ploc_eq[4] c_pdat_eq[1] c_pdat_eq[2]\nrun 0\nundump deq\nuncompute ploc_eq\nuncompute pdat_eq\n\ncompute zmax_agc agc_grp reduce max z\ncompute zmax_cnf cnf_grp reduce max z\nrun 0\n\nvariable z_agc_top_eq equal $(c_zmax_agc)\nvariable z_cnf_top_eq equal $(c_zmax_cnf)\nvariable z_grip_cut equal "v_z_agc_top_eq - 0.25"\nvariable z_int_eq equal "v_z_cnf_top_eq - 0.10"\nvariable z_tb_lo equal "v_z_int_eq - 0.30"\nvariable z_tb_hi equal "v_z_int_eq + 0.45"\nvariable z_bb_lo equal "v_z_int_eq - 0.55"\nvariable z_bb_hi equal "v_z_int_eq + 0.35"\n\nregion r_top_grip block INF INF INF INF ${z_grip_cut} INF\ngroup tmp_tg region r_top_grip\ngroup top_grip intersect tmp_tg agc_grp\n\nregion r_top_band block INF INF INF INF ${z_tb_lo} ${z_tb_hi}\ngroup tmp_tb region r_top_band\ngroup tmp_tb2 intersect tmp_tb agc_grp\ngroup top_band subtract tmp_tb2 top_grip\n\nregion r_bot_band block INF INF INF INF ${z_bb_lo} ${z_bb_hi}\ngroup tmp_bb region r_bot_band\ngroup tmp_bb2 intersect tmp_bb cnf_grp\ngroup bot_band subtract tmp_bb2 bot_grip\n\ngroup grips union top_grip bot_grip\ngroup free_grp subtract all grips\n\nunfix int_eq\nreset_timestep 0\nvelocity all set 0.0 0.0 0.0\n\nfix int_free free_grp nve/bpm/sphere\nfix f_top top_grip move linear 0.0 0.0 0.10000000\n\ncompute fz_top top_grip reduce sum fz\ncompute fz_bot bot_grip reduce sum fz\ncompute z_tb top_band reduce ave z\ncompute z_bb bot_band reduce ave z\ncompute z_tg top_grip reduce ave z\n\nthermo_style custom step c_fz_top c_fz_bot c_z_tb c_z_bb c_z_tg ke\nrun 0\nvariable z_tb0 equal $(c_z_tb)\nvariable z_bb0 equal $(c_z_bb)\nvariable z_tg0 equal $(c_z_tg)\nvariable disp_band equal "(c_z_tb - c_z_bb) - (v_z_tb0 - v_z_bb0)"\nvariable disp_grip equal "c_z_tg - v_z_tg0"\nvariable F_top equal "-c_fz_top"\nvariable F_bot equal "c_fz_bot"\nvariable sig_start equal "v_F_top / (4.0000 * 1000.0)"\nvariable t_us equal "step * dt"\n\nprint "STATE_BOND_EQ nb_pre=${nb_pre_eq} nb_post=${nb_post_eq} ke=${ke_post_eq} pe=${pe_post_eq} ebond=${ebond_post_eq} sig_start=$(v_sig_start) z_agc_top=${z_agc_top_eq} z_cnf_top=${z_cnf_top_eq}"\n\nfix ftrace all print 200 "$(step) ${t_us} ${disp_band} ${disp_grip} ${F_top} ${F_bot} $(ke) ${nb_live}" file pull_trace.txt screen no title "step time_us disp_band_um disp_grip_um F_top_nN F_bot_nN ke nbonds"\n\ncompute ploc all property/local patom1 patom2 ptype1 ptype2\ncompute pdat all pair/local dist force\ndump dpair all local 2000 pairs.dump index c_ploc[1] c_ploc[2] c_ploc[3] c_ploc[4] c_pdat[1] c_pdat[2]\ndump datom all custom 20000 atoms_key.dump id type x y z\n\nthermo 20000\nthermo_style custom step v_disp_grip v_F_top v_nb_live ke\n\nvariable peak_seen equal 0\nvariable zero_streak equal 0\nvariable c loop 120\nlabel pull_loop\n  run 20000\n  variable dg_now equal $(v_disp_grip)\n  variable ft_now equal $(v_F_top)\n  variable abs_ft equal "abs(v_ft_now)"\n  if "${ft_now} > 200.0" then "variable peak_seen equal 1"\n  variable zs_next equal "v_zero_streak + 1"\n  variable zs_val equal $(v_zs_next)\n  if "${peak_seen} == 1 && ${dg_now} >= 0.25 && ${abs_ft} < 10.0" then &\n    "variable zero_streak equal ${zs_val}" &\n  else &\n    "variable zero_streak equal 0"\n  if "${zero_streak} >= 2" then "jump SELF pull_done"\nnext c\njump SELF pull_loop\nlabel pull_done\nprint "PULL_DONE final_step=$(step) final_disp_grip=$(v_disp_grip) final_disp_band=$(v_disp_band) final_F_top=$(v_F_top) final_nb=$(v_nb_live)"\n'
+
+======================================================================
+FAIL: test_B3_eq_cycles (__main__.B_DeckOptIn.test_B3_eq_cycles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 249, in test_B3_eq_cycles
+    self.assertIn("variable eq_cyc loop 1", dk)
+AssertionError: 'variable eq_cyc loop 1' not found in 'units micro\ndimension 3\nboundary p p f\natom_style bpm/sphere\natom_modify map yes\nnewton on off\ncomm_modify vel yes cutoff 0.55\nspecial_bonds lj/coul 1.0 1.0 1.0\n\nread_data bonded.data extra/bond/per/atom 32 extra/special/per/atom 64\n\ngroup cnf_grp type 1\ngroup agc_grp type 2 3\ngroup bot_grip id 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24\ngroup free_all subtract all bot_grip\n\npair_style granular\npair_coeff 1 1 jkr 2.000000e+07 1.800000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 1 2 jkr 8.000000e+06 2.000000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 1 3 jkr 2.002764e+07 3.000000e+05 0.3350 246.5000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 2 2 jkr 5.000000e+06 2.000000e+05 0.3000 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 2 3 jkr 7.885901e+06 3.000000e+05 0.3350 246.5000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\npair_coeff 3 3 jkr 2.000000e+07 5.000000e+05 0.3700 166.0000 tangential mindlin NULL 1.0 0.30 damping viscoelastic\nbond_style bpm/rotational overlay/pair yes smooth no break yes\nbond_coeff 1 1.9635e7 7.5519e6 5.8999e4 7.6699e4 1.0e7 1.0e7 1.0e6 1.0e6 180.0 110.0 0.80 0.90\nbond_coeff 2 2.0000e6 1.0000e6 5.0000e3 5.0000e3 1.0e6 1.0e6 1.0e5 1.0e5 60.0 40.0 0.20 0.25\nbond_coeff 3 7.952000e+02 2.783000e+02 2.000000e-01 3.000000e-01 3.181000e+01 1.909000e+01 1.000000e+02 1.000000e+02 2.000000e+00 1.000000e+00 1.000000e-02 1.000000e-02\nbond_coeff 4 3.941000e+03 1.458000e+03 1.000000e+00 1.500000e+00 1.970000e+01 1.182000e+01 1.000000e+02 1.000000e+02 3.000000e+00 1.500000e+00 2.000000e-02 2.000000e-02\n\nneighbor 0.15 bin\nneigh_modify delay 0 every 1 check yes\n\nfix wfloor all wall/gran granular hertz/material 2.0e7 2.0e5 0.30 tangential mindlin NULL 1.0 0.0 damping viscoelastic zplane -0.05 NULL\n\ncompute nb_at all nbond/atom\ncompute nb_tot all reduce sum c_nb_at\nvariable nb_live equal "0.5 * c_nb_tot"\n\ntimestep 5.00000000e-06\nvelocity all set 0.0 0.0 0.0\nfix f_bot bot_grip move linear 0.0 0.0 0.0\n\nthermo 20000\nthermo_style custom step ke pe ebond v_nb_live\n\nrun 0\nvariable nb_pre_eq equal $(v_nb_live)\n\n# --- P1-1 FIX: Post-bond 0 MPa free-surface re-equilibration (up to 3 cycles) ---\nfix int_eq free_all nve/bpm/sphere\nvariable eq_cyc loop 3\nlabel eq_loop\n  fix fdrag_eq free_all viscous 0.15\n  run 35000\n  unfix fdrag_eq\n  run 25000\n  variable ke_now equal $(ke)\n  if "${ke_now} < 1.0e-6" then "jump SELF eq_done"\nnext eq_cyc\njump SELF eq_loop\nlabel eq_done\n\nvariable nb_post_eq equal $(v_nb_live)\nvariable ke_post_eq equal $(ke)\nvariable pe_post_eq equal $(pe)\nvariable ebond_post_eq equal $(ebond)\n\ncompute ploc_eq all property/local patom1 patom2 ptype1 ptype2\ncompute pdat_eq all pair/local dist force\ndump deq all local 1 pairs_eq.dump index c_ploc_eq[1] c_ploc_eq[2] c_ploc_eq[3] c_ploc_eq[4] c_pdat_eq[1] c_pdat_eq[2]\nrun 0\nundump deq\nuncompute ploc_eq\nuncompute pdat_eq\n\ncompute zmax_agc agc_grp reduce max z\ncompute zmax_cnf cnf_grp reduce max z\nrun 0\n\nvariable z_agc_top_eq equal $(c_zmax_agc)\nvariable z_cnf_top_eq equal $(c_zmax_cnf)\nvariable z_grip_cut equal "v_z_agc_top_eq - 0.25"\nvariable z_int_eq equal "v_z_cnf_top_eq - 0.10"\nvariable z_tb_lo equal "v_z_int_eq - 0.30"\nvariable z_tb_hi equal "v_z_int_eq + 0.45"\nvariable z_bb_lo equal "v_z_int_eq - 0.55"\nvariable z_bb_hi equal "v_z_int_eq + 0.35"\n\nregion r_top_grip block INF INF INF INF ${z_grip_cut} INF\ngroup tmp_tg region r_top_grip\ngroup top_grip intersect tmp_tg agc_grp\n\nregion r_top_band block INF INF INF INF ${z_tb_lo} ${z_tb_hi}\ngroup tmp_tb region r_top_band\ngroup tmp_tb2 intersect tmp_tb agc_grp\ngroup top_band subtract tmp_tb2 top_grip\n\nregion r_bot_band block INF INF INF INF ${z_bb_lo} ${z_bb_hi}\ngroup tmp_bb region r_bot_band\ngroup tmp_bb2 intersect tmp_bb cnf_grp\ngroup bot_band subtract tmp_bb2 bot_grip\n\ngroup grips union top_grip bot_grip\ngroup free_grp subtract all grips\n\nunfix int_eq\nreset_timestep 0\nvelocity all set 0.0 0.0 0.0\n\nfix int_free free_grp nve/bpm/sphere\nfix f_top top_grip move linear 0.0 0.0 0.10000000\n\ncompute fz_top top_grip reduce sum fz\ncompute fz_bot bot_grip reduce sum fz\ncompute z_tb top_band reduce ave z\ncompute z_bb bot_band reduce ave z\ncompute z_tg top_grip reduce ave z\n\nthermo_style custom step c_fz_top c_fz_bot c_z_tb c_z_bb c_z_tg ke\nrun 0\nvariable z_tb0 equal $(c_z_tb)\nvariable z_bb0 equal $(c_z_bb)\nvariable z_tg0 equal $(c_z_tg)\nvariable disp_band equal "(c_z_tb - c_z_bb) - (v_z_tb0 - v_z_bb0)"\nvariable disp_grip equal "c_z_tg - v_z_tg0"\nvariable F_top equal "-c_fz_top"\nvariable F_bot equal "c_fz_bot"\nvariable sig_start equal "v_F_top / (4.0000 * 1000.0)"\nvariable t_us equal "step * dt"\n\nprint "STATE_BOND_EQ nb_pre=${nb_pre_eq} nb_post=${nb_post_eq} ke=${ke_post_eq} pe=${pe_post_eq} ebond=${ebond_post_eq} sig_start=$(v_sig_start) z_agc_top=${z_agc_top_eq} z_cnf_top=${z_cnf_top_eq}"\n'
+
+======================================================================
+FAIL: test_B4_diag_blocks_placement (__main__.B_DeckOptIn.test_B4_diag_blocks_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 264, in test_B4_diag_blocks_placement
+    self.assertTrue(style.endswith(f"store/local brkbond {2000 * m} id1 id2 time x y z"), style)
+AssertionError: False is not true : bond_style bpm/rotational overlay/pair yes smooth no break yes
+
+======================================================================
+FAIL: test_B5_diag_cadence_validation (__main__.B_DeckOptIn.test_B5_diag_cadence_validation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 302, in test_B5_diag_cadence_validation
+    with self.assertRaises(ValueError):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_C1_known_answers_agy_B4 (__main__.C_DtRule.test_C1_known_answers_agy_B4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 351, in test_C1_known_answers_agy_B4
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_C2_rule_on_small_bed (__main__.C_DtRule.test_C2_rule_on_small_bed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 365, in test_C2_rule_on_small_bed
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_C3_read_data_atoms_bonds (__main__.C_DtRule.test_C3_read_data_atoms_bonds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 393, in test_C3_read_data_atoms_bonds
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D1_stale_and_duplicate_rows (__main__.D_Breaks.test_D1_stale_and_duplicate_rows)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 418, in test_D1_stale_and_duplicate_rows
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D2_classification (__main__.D_Breaks.test_D2_classification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 434, in test_D2_classification
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D3_duplicates_across_phases_keep_eq (__main__.D_Breaks.test_D3_duplicates_across_phases_keep_eq)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 471, in test_D3_duplicates_across_phases_keep_eq
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D4_skeleton_summary (__main__.D_Breaks.test_D4_skeleton_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 485, in test_D4_skeleton_summary
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D5_break_heights_and_grip (__main__.D_Breaks.test_D5_break_heights_and_grip)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 512, in test_D5_break_heights_and_grip
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_D6_grip_fraction (__main__.D_Breaks.test_D6_grip_fraction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 528, in test_D6_grip_fraction
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_E1_labels (__main__.E_Decision.test_E1_labels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 555, in test_E1_labels
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_E2_qualifiers_and_usability (__main__.E_Decision.test_E2_qualifiers_and_usability)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 566, in test_E2_qualifiers_and_usability
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_E3_screen_summary (__main__.E_Decision.test_E3_screen_summary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 583, in test_E3_screen_summary
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_F1_pst_verdict (__main__.F_PstAndTwoSphere.test_F1_pst_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 617, in test_F1_pst_verdict
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_F2_twosphere_deck (__main__.F_PstAndTwoSphere.test_F2_twosphere_deck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 637, in test_F2_twosphere_deck
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_F3_twosphere_verdict (__main__.F_PstAndTwoSphere.test_F3_twosphere_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 682, in test_F3_twosphere_verdict
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_H1_raw_outputs_kept_and_no_overwrite (__main__.H_RunnerAndReadout.test_H1_raw_outputs_kept_and_no_overwrite)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 701, in test_H1_raw_outputs_kept_and_no_overwrite
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_H2_readout_end_to_end (__main__.H_RunnerAndReadout.test_H2_readout_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 768, in test_H2_readout_end_to_end
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_H3_arm_specs (__main__.H_RunnerAndReadout.test_H3_arm_specs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 790, in test_H3_arm_specs
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_I1_skeleton_reference_matches_stage6b_input (__main__.I_Sources.test_I1_skeleton_reference_matches_stage6b_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 809, in test_I1_skeleton_reference_matches_stage6b_input
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+======================================================================
+FAIL: test_I2_stage5_pairing_counts (__main__.I_Sources.test_I2_stage5_pairing_counts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 817, in test_I2_stage5_pairing_counts
+    _need_wbs(self)
+  File "<리포>/scripts/test_wad_binder_screen_optB.py", line 113, in _need_wbs
+    tc.fail("scripts/wad_binder_screen_optB.py is missing (option B not implemented)")
+AssertionError: scripts/wad_binder_screen_optB.py is missing (option B not implemented)
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.173s
+
+FAILED (failures=25, errors=6)
