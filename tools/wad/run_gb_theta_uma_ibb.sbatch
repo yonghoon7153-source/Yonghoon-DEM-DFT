@@ -1,0 +1,98 @@
+#!/bin/bash
+#SBATCH -p rtx3090
+#SBATCH --qos=rtx3090-5
+#SBATCH -N 1
+#SBATCH -n 1
+#SBATCH -c 4
+#SBATCH --gres=gpu:rtx3090:1
+#SBATCH -t 6-00:00:00
+#SBATCH -o %x_%j.log
+# run_gb_theta_uma_ibb.sbatch — θ UMA 카드 (DEM 요청 03 갈래 A) 잡 하나를 ibb RTX 3090 한 장에서: MODE=v1-run (V1 단일점) | sweep (§4 ⑥–⑫ · 면 하나).
+#   카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json · 드라이버 tools/wad/gb_theta_uma.py (uma-s-1p1 · omat · 보정 없음 · D3 사후).
+#   V1  : sbatch -J gbthv1  --export=ALL,MODE=v1-run,SRC=<1 단계 입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
+#   훑기: sbatch -J gbth111 --export=ALL,MODE=sweep,PLANE=111,SRC=<후보 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
+#   이어 돌리기 (훑기만): --export=ALL,MODE=sweep,PLANE=…,SRC=…,REPO=…,RUN_DIR=<옛 계산 폴더> — 같은 후보 sha256 일 때만 ·
+#     끝난 단일점 · 같은 시작 구조의 이완은 드라이버가 건너뛴다 · 새 잡 이름 폴더는 옛 폴더를 가리킨다.
+#   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> · in/ (입력 사본) · out/ (드라이버 출력 · progress.txt · 봉인) · run.log · preflight.log ·
+#     node.txt · gpumem.csv · chain.log · done.txt · STOPPED.txt (watch_gb_theta_uma_ibb.sh 가 이 이름으로 찾는다)
+#   UMA python = $HOME/apps/miniforge3/envs/uma/bin/python (PY 로 바꿀 수 있다) · HF_HUB_OFFLINE=1 (체크포인트는 기계에 있어야 한다).
+# 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (MODE · PLANE · 입력 없음 · GPU 수 · uma env · 드라이버 preflight · UMA 결박) ·
+#   3 = 입력 sha256 불일치 · 4 = 드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류) · 5 = 같은 출력 폴더로 도는 드라이버 있음 (그 폴더는 안 건드린다) ·
+#   7 = 수렴한 상태 없음 (봉인됨 · 고르지 못함) · 그 밖 = 비정상 종료. 6 = 후보 0 (봉인됨 · 멈춤 아님 · 끝).
+# 못 하는 것: 후보 파일을 만들지 않는다 (gb_csl_bicrystal.py build) · V1 을 판정하지 않는다 (v1-judge — 봉인 sha256 을 먼저 적은 뒤 손으로) ·
+#   W 를 화면 · 로그 요약에 내지 않는다 (봉인 JSON 안에만) · 체크포인트를 받지 않는다 · 다른 노드에서 같은 폴더로 도는 잡은 못 본다
+#   (pgrep 은 이 노드만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (훑기 · V1 은 새 잡으로 다시).
+set -u
+MODE=${MODE:-}; PLANE=${PLANE:-}
+SRC=${SRC:?SRC = 입력 폴더}; REPO=${REPO:?REPO = 저장소 worktree}
+PY=${PY:-$HOME/apps/miniforge3/envs/uma/bin/python}
+DRV=$REPO/tools/wad/gb_theta_uma.py
+JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
+T0=$(date +%s)
+if [ -n "${RUN_DIR:-}" ]; then
+  [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
+  mkdir -p "$HOME/work/ibb_jobs" && ln -sfn "$RUN_DIR" "$JOBDIR"; R=$RUN_DIR
+else
+  R=$JOBDIR; mkdir -p "$R"
+fi
+cd "$R" || exit 2
+R=$(pwd -P)
+# 중복 실행 가드 — 같은 출력 폴더 ($R/out) 를 '--out' 다음 토큰으로 가진 python 드라이버 (comm 으로 거른다 · pgrep 은 자기 셈을 센다)
+for x in $(pgrep -f "gb_theta_uma.py"); do
+  case "$(cat /proc/"$x"/comm 2>/dev/null)" in python*) ;; *) continue;; esac
+  if tr '\0' '\n' < /proc/"$x"/cmdline 2>/dev/null | grep -qxF -- "$R/out"; then
+    echo "STOP: 같은 출력 폴더로 도는 드라이버가 있다 (PID $x) — 그 폴더의 done.txt · STOPPED.txt 는 건드리지 않는다"; exit 5
+  fi
+done
+rm -f done.txt STOPPED.txt
+stop() { echo "STOP: $2" > STOPPED.txt; echo "RC=$1 WALL_S=$(( $(date +%s) - T0 ))" > done.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; exit "$1"; }
+case "$MODE" in v1-run|sweep) ;; *) stop 2 "MODE='$MODE' (v1-run | sweep 만)";; esac
+if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then stop 2 "V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로)"; fi
+[ -f "$DRV" ] || stop 2 "드라이버 없음 (REPO/tools/wad/gb_theta_uma.py)"
+mkdir -p in out
+if [ "$MODE" = v1-run ]; then
+  [ -f "$SRC/manifest.json" ] && [ -f "$SRC/SHA256SUMS" ] || stop 2 "SRC 에 manifest.json · SHA256SUMS 가 없다"
+  for f in "$SRC"/[0-9][0-9]_*.in "$SRC"/manifest.json "$SRC"/SHA256SUMS; do
+    [ -e "in/$(basename "$f")" ] || cp "$f" in/ || stop 2 "복사 실패 $(basename "$f")"
+  done
+  (cd in && sha256sum -c --quiet SHA256SUMS) > /dev/null 2>&1 || stop 3 "입력 sha256 불일치 (SHA256SUMS 와 사본이 다르다)"
+  ARGS=(v1-run --src "$R/in" --out "$R/out")
+else
+  case "$PLANE" in ''|*[!0-9a-z_]*) stop 2 "PLANE='$PLANE' (예 111 · 100 · 112 · 210)";; esac
+  CF=candidates_$PLANE.json
+  [ -f "$SRC/$CF" ] && [ -f "$SRC/SHA256SUMS" ] || stop 2 "SRC 에 $CF · SHA256SUMS 가 없다 (gb_csl_bicrystal.py build 가 만든다)"
+  HS=$(awk -v n="$CF" '($2 == n || $2 == "*" n) {print $1}' "$SRC/SHA256SUMS")
+  [ "$(printf '%s\n' "$HS" | grep -c .)" = 1 ] || stop 3 "SRC 의 SHA256SUMS 에 $CF 줄이 하나가 아니다"
+  for f in "$SRC/$CF" "$SRC/SHA256SUMS"; do
+    [ -e "in/$(basename "$f")" ] || cp "$f" in/ || stop 2 "복사 실패 $(basename "$f")"
+  done
+  H=$(awk -v n="$CF" '($2 == n || $2 == "*" n) {print $1}' in/SHA256SUMS)
+  [ "$H" = "$HS" ] || stop 3 "계산 폴더 사본의 $CF sha256 이 SRC 와 다르다 (이어 돌리기는 같은 후보로만)"
+  [ "$(sha256sum "in/$CF" | cut -d' ' -f1)" = "$H" ] || stop 3 "후보 파일 sha256 불일치 (SHA256SUMS 와 사본이 다르다)"
+  ARGS=(sweep --candidates "$R/in/$CF" --candidates_sha256 "$H" --out "$R/out")
+fi
+[ -x "$PY" ] || stop 2 "uma python 없음 (PY)"
+NV=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | grep -c .)
+[ "$NV" = 1 ] || stop 2 "보이는 GPU $NV 장 ≠ 1 (sbatch --gres=gpu:rtx3090:1)"
+export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
+"$PY" -c "import fairchem.core, torch, ase, numpy" > /dev/null 2>&1 || stop 2 "uma env 가져오기 실패 (fairchem · torch · ase · numpy)"
+{ hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
+  echo "MODE=$MODE PLANE=${PLANE:--} CPU=${SLURM_CPUS_PER_TASK:-?} HF_HUB_OFFLINE=$HF_HUB_OFFLINE"
+  "$PY" -c "import sys,torch,ase,numpy,importlib.metadata as m; print('python', sys.version.split()[0], '· torch', torch.__version__, '· fairchem-core', m.version('fairchem-core'), '· ase', ase.__version__, '· numpy', numpy.__version__)"
+  echo "commit $(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo 없음) · 드라이버 sha256 $(sha256sum "$DRV" | cut -d' ' -f1)"; } > node.txt 2>&1
+"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1 || stop 2 "드라이버 preflight 거부 (preflight.log)"
+# GPU 메모리 표본 — 한 번씩 불러 바로 쓴다 ('-l' 은 버퍼에 남은 채 끊겨 0 바이트 · k1 12-07)
+( while :; do nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null; sleep 5; done ) & SMI=$!
+trap 'kill $SMI 2>/dev/null' EXIT
+echo "[$(date '+%F %T')] 시작 $MODE ${PLANE}" >> chain.log
+"$PY" -u "$DRV" "${ARGS[@]}" --device cuda >> run.log 2>&1; rc=$?
+kill $SMI 2>/dev/null
+case $rc in
+  0) echo "[$(date '+%F %T')] 끝 (봉인)" >> chain.log;;
+  6) echo "[$(date '+%F %T')] 끝 (후보 0 · 봉인)" >> chain.log;;
+  *) case $rc in 2) why="거부 (입력 · UMA 결박)";; 3) why="판정 못 함";; 4) why="드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류)";;
+       7) why="수렴한 상태 없음 (봉인됨 · 고르지 못함)";; *) why="비정상 종료";; esac
+     echo "STOP rc=$rc · $why (run.log)" > STOPPED.txt; echo "[$(date '+%F %T')] 멈춤 rc=$rc · $why" >> chain.log;;
+esac
+echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt
+exit $rc
