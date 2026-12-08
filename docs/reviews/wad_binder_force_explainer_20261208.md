@@ -3,6 +3,7 @@
 - **날짜**: 2026-12-08 · **트랙**: W_ad (Ag–C / VGCF 이중층 접착 · 요청 질문 (2) 의 답)
 - **읽는 사람**: 전지 · 재료 교수님 (DEM 전문가가 아님)
 - **지위**: 설명 문서 · 새 계산 0 건 · 값은 우리 덱 · 코드에 적힌 그대로 (파일 · 줄 = §7) · `[우리 산술]` = 덱 값으로 이 문서가 한 계산 · 결합제 값은 **가정이고 실측이 아니다**
+- **1× 는 우리 가정**: 결합제 기준 1× (PVDF 꼴 8 MPa · 28 nm · 5 nm / SBR 꼴 5 MPa · 45 nm · 40 nm) 는 우리가 임의로 정한 값이다 — 등록서 표기 '45 °C 가정 [미확인] · 서지 미추정' (`docs/reviews/dft_carbon_peel_stage2_20261130/stage2_preregistration.md` L41 · 1저자 12-08 *"1× 은 우리 임의"*)
 - **짝 문서**: 결합제 세기 질문 (1) 의 답 = `docs/reviews/wad_binder_screen_answer_20261208.md`
 
 ---
@@ -37,7 +38,8 @@
 | Ag | 60 nm | 10.49 | 20 GPa · 0.37 | 1,146 |
 
 - 조성 · 밀도 · 압력 이력은 원고 값이다.  탄성률 · 마찰 · 결합제 값은 가정이다 (설계 메모 `docs/reviews/dft_carbon_peel_design_memo_20261130.md` §1 · §3).
-- Ag 탄성률 20 GPa 는 설계 메모가 '연화 · 가정 [미확인]' 이라 적은 값이다 (같은 메모 §3 · Ag 단입자 정본 카드 없음).
+- Ag 탄성률 20 GPa 는 설계 메모가 '연화 · 가정 [미확인]' 이라 적은 값이다 (같은 메모 §3 · Ag 단입자 **실측** 정본 카드 없음).
+  - 정본 카드에 있는 Ag 탄성률은 모형 입력 · 벌크 값이다 (정본 가지 12-08 fetch 끝 bc65a1f0c): `litdb/papers/park2025_li_kinetics_agc_porous_interlayer_reservoir_free.md` L143 = Ag–C 층 응력 모형 입력 (`Table 1` · refs 37–40) E_Ag 90 GPa (Ag 입경 50 nm) · 70 GPa (Ag 입경 200 nm) · ν_Ag 0.37 · `litdb/papers/niu2019_fracture_toughness_model_solids.md` L562 = 벌크 Ag 의 DFT 값 (PBE · VRH · 0 K) G 29.6 · B 103.8 GPa → E = 9BG/(3B+G) = 81.1 GPa `[우리 산술]`.  20 GPa 는 그 값들의 0.22–0.29 배다 `[우리 산술]`.
 
 ## 3. 공 둘 사이의 힘
 
@@ -119,7 +121,10 @@
 | 이 강성이 뜻하는 탄성률 `[우리 산술]` | 10 MPa | 80 MPa |
 | 끊길 때까지 쌓이는 일 ½ f_rc u_break `[우리 산술]` | 636 aJ | 49 aJ |
 
-- **끊김 규칙**: f_r/f_rc + |f_s|/f_sc + |τ_t|/τ_tc + |τ_b|/τ_bc ≥ 1 이면 그 다리는 영원히 끊긴다 (다시 붙지 않는다).  비틀기 · 굽히기 문턱 (100 nN·µm) 은 다리 힘 × 반지름 (≈0.6–1.4 nN·µm) 보다 두 자릿수 크다 `[우리 산술]`.  그래서 끊김은 사실상 **당김과 옆밀기**가 정한다 (등록서 표현 '인장 · 전단 파단 지배').
+- **끊김 규칙**: |f_r|/f_rc + |f_s|/f_sc + |τ_t|/τ_tc + |τ_b|/τ_bc ≥ 1 이면 그 다리는 영원히 끊긴다 (다시 붙지 않는다).
+  - **당길 때만이 아니라 눌릴 때도 끊긴다.**  Stage 2–5 결합제 런 (Stage 2 · 3 · 5) 은 LAMMPS 기본 `frame average` 로 돌았다 (덱이 `frame` 을 적지 않는다 · `scripts/carbon_peel_stage2_run.py` L105 · 바이너리 = 상류 stable_30Sep2026_update1 · 핀 098ffdefa525 · `docs/reviews/dft_carbon_peel_stage2_20261130/stage2_preregistration.md` L14).  이 규칙은 f_r 의 크기 (|f_r|) 를 세므로, 다리는 압축에서도 인장과 대칭으로 끊긴다 — 다른 성분이 0 이면 PVDF 꼴 5 nm · SBR 꼴 40 nm 를 늘든 줄든 끊긴다.  상류 LAMMPS 설명서의 식 (부호 있는 f_r · 압축은 안 끊김) 과 다르다.  Stage 5 는 압축 파단과 인장 파단을 따로 기록하지 않았다.
+  - 근거 (리포 기록): `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md` L327 · L350 · L433 (`RQ3BR-P201` · 상류 소스 판독) · `scripts/req03_trackb_twosphere.py` T1c (L115 · L152–208 · L656–658 · 두 공 순수 압축 시험) · 그 결과 `docs/data/req03_trackb_twosphere_20261207/req03_trackB_twosphere_results.json` (T1c PASS · `n_broken_compression` 1) · 기본값 = `docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/lammps_098ffdefa525_bpm_excerpt.json` (상류 bond_bpm_rotational.cpp L118 `frame_style = AVERAGE` · 판정식 L482 `fabs(Fr_elastic_mag)` · 설명서 L330 기본값).
+  - 비틀기 · 굽히기 문턱 (100 nN·µm) 은 다리 힘 × 반지름 (≈0.6–1.4 nN·µm) 보다 두 자릿수 크다 `[우리 산술]`.  그래서 끊김은 사실상 **법선 방향 (당김 · 누름) 과 옆밀기**가 정한다 (등록서 표현 '인장 · 전단 파단 지배' 에는 누름이 빠져 있다).
 - **다리와 JKR 는 같이 작동한다.**  다리가 걸린 쌍에도 반데르발스 힘이 그대로 있다.  다리가 끊기면 JKR 만 남는다.
 - **접점 하나로 견주면** `[우리 산술 · 1×]`: CB–CB 접점의 반데르발스 떼는 힘은 ≈55 nN 이고 PVDF 다리는 ≈20 nN (0.36 배) 이다 — **다리가 더 약하다.**  대신 다리는 5 nm (SBR 은 40 nm) 늘어나야 끊기고, 반데르발스 접촉은 0.6 nm 벌어지면 떨어진다.  다리는 '약하지만 멀리까지 붙잡는' 힘이다.
 - **세기 배수** (0.1× · 1× · 10×): 힘 · 강성을 함께 곱하고, 끊기는 늘음 (5 · 40 nm) 은 그대로 둔다.  감쇠는 √배수로 키운다.  그래서 10× 다리는 같은 접점 반데르발스 힘의 3.6–8.4 배다.
@@ -137,6 +142,7 @@
 9. **전극 전체** — 2 × 2 µm 상자의 계면 띠뿐이다 (실제 두께 Ag–C 8 µm + CNF 35 µm 가 아니다).
 10. **실험 조건** — 당김 0.10 m/s 는 실험보다 훨씬 빠르다 (문헌 박리 시험 예 0.01 m/min · `litdb/papers/zhang2026_xct_dem_cathode_calendering_peel_calibration.md` L158 — 우리 당김은 그 600 배 `[우리 산술]`).  온도 (45 °C 는 표지일 뿐) · Li · 전기화학이 없다.
 11. **결과의 뜻** — 이 상자의 '겉보기 최대 인장응력' 과 '분리 일' 이다.  실제 전극의 박리 강도 (N/m) 와 바로 같은 양이 아니다.
+12. **눌려도 끊기는 다리** — Stage 2–5 결합제 런은 LAMMPS 기본 `frame average` 를 써서 다리가 압축에서도 인장과 대칭으로 끊긴다 (|f_r| ≥ f_rc · 상류 설명서의 식과 다름 · §5 (3)).  다리 건 뒤 0 MPa 재정착이나 당김 중 옆으로 눌리는 쌍에서도 끊길 수 있다.  Stage 5 는 압축 파단과 인장 파단을 따로 기록하지 않았다 — 끊긴 다리 수에 눌려 끊긴 것이 섞여 있을 수 있다.
 
 ## 7. 근거 (파일 · 줄)
 
@@ -151,9 +157,21 @@
 | CNF 사슬 · 교차 결합 28 · 섬유 결합 값 | `scripts/carbon_peel_stage1_run.py` L130–210 · L346–348 |
 | 결합제 다리 값 (type 3 · 4 · 배수 · √배수 감쇠) | `scripts/carbon_peel_stage2_run.py` L99–114 · `docs/reviews/dft_carbon_peel_stage2_20261130/stage2_preregistration.md` §2 Block 2B |
 | 다리를 거는 곳 (닿은 쌍 · type 3 / 4 가르기) | `scripts/carbon_peel_stage2_run.py` L988–1055 (L1018–1027) · 닿은 쌍 목록 L118–196 (L165) |
-| 끊김 규칙 · overlay (JKR 와 같이) | `docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_prereg_predictions.md` §1 |
+| 끊김 규칙 (\|f_r\| · 기본 `frame average` = 압축에서도 끊김) | `scripts/carbon_peel_stage2_run.py` L105 (`frame` 없음) · `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md` L327 · L350 · L433 (`RQ3BR-P201`) · `scripts/req03_trackb_twosphere.py` L115 · L152–208 · L656–658 (T1c) · `docs/data/req03_trackb_twosphere_20261207/req03_trackB_twosphere_results.json` (T1c PASS) · `docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/lammps_098ffdefa525_bpm_excerpt.json` (상류 소스 L118 · L482 · 설명서 L330) — ⚠ `docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_prereg_predictions.md` §1 의 식은 상류 설명서를 옮겨 절댓값이 빠졌다 |
+| overlay (JKR 와 같이) | `docs/reviews/dft_carbon_peel_front_20261130/stepB3_lammps_bpm_prereg_predictions.md` §1 · `scripts/carbon_peel_stage2_run.py` L105 (`overlay/pair yes`) · `scripts/carbon_peel_stage5_p1_closure_run.py` L441 (`special_bonds lj/coul 1.0 1.0 1.0` = 다리가 걸린 쌍의 JKR 를 끄지 않음) |
 | 누름 · 풀기 (서보 · 벽 · 끌림 0.12) | `scripts/carbon_peel_stage2_run.py` L198–355 · L723–725 |
-| 다리 건 뒤 재정착 · 당김 · σ 정의 · 바닥 벽 | `scripts/carbon_peel_stage5_p1_closure_run.py` L441 · L455 · L472–483 · L504 · L531–548 |
+| 다리 건 뒤 재정착 · 당김 · σ 정의 · 바닥 벽 | `scripts/carbon_peel_stage5_p1_closure_run.py` L472–483 (재정착) · L504 (상부 그립 = Ag–C 맨 위 0.25 µm) · L532–549 (당김 · 힘 · 띠 벌어짐) · L550 · L188 · L209 (σ = F ÷ (A_app × 1,000) · 덱 · 후처리) · L455 (바닥 벽) |
 | 결합제 다리 부피 없음 (조성식 · 입자 부피에 PVDF · SBR 안 넣음) | `scripts/carbon_peel_stage1_run.py` L117–126 · L224 |
 | 당기는 동안 인공 끌림 없음 | `scripts/carbon_peel_stage1_run.py` L900 |
 | 상자 · 입자 수 · 압력 이력 · 45 °C 가정 표지 | `docs/reviews/dft_carbon_peel_stage2_20261130/stage2_preregistration.md` §1 · §2 · `docs/reviews/dft_carbon_peel_design_memo_20261130.md` §1–§3 |
+
+## 고친 곳 (12-08 · agy 반박 HIT2F-WADB-1208 반영)
+
+판정문 = `docs/reviews/agy_review_hit2frames_wadb_20261208.md` (Part B) · 1저자 12-08 *"권고대로"* · 글만 고쳤다 (새 계산 · 새 런 0 건).
+
+| 판정 ID | 자리 | 무엇을 |
+|---|---|---|
+| `WADB-P1-01` | §5 (3) 끊김 규칙 · §6 12 · §7 근거 표 | 옛 "f_r/f_rc + \|f_s\|/f_sc + …" → 새 "\|f_r\|/f_rc + \|f_s\|/f_sc + …" · 옛 "끊김은 사실상 당김과 옆밀기가 정한다" → 새 "법선 방향 (당김 · 누름) 과 옆밀기가 정한다" · 한 문장 더함 (§5 (3) · §6 12): Stage 2–5 결합제 런은 LAMMPS 기본 `frame average` 라 압축에서도 인장과 대칭으로 끊긴다 (상류 설명서 식과 다름 · Stage 5 는 압축 · 인장 파단을 따로 기록하지 않음) · 근거 = `RQ3BR-P201` · T1c |
+| `WADB-P3-01` | §7 근거 표 (재정착 · 당김 · σ · 바닥 벽 행) | 옛 "L441 · L455 · L472–483 · L504 · L531–548" (L441 = `special_bonds` · L531 = 빈 줄) → 새 "L472–483 · L504 · L532–549 · L550 · L188 · L209 · L455" · L441 은 overlay 행으로 옮김 |
+| `WADB-P3-04` | §2 Ag 탄성률 줄 | 옛 "Ag 단입자 정본 카드 없음" → 새 "Ag 단입자 **실측** 정본 카드 없음" + 모형 입력 · 벌크 값 카드 둘 (park2025 L143 · niu2019 L562) |
+| (1저자 12-08) | 머리 | 한 줄 더함: 1× 결합제 값은 우리 가정 (등록서 표기 '45 °C 가정 [미확인] · 서지 미추정') |
