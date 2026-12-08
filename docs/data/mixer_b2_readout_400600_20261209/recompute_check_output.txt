@@ -1,0 +1,16 @@
+B2S2 seed 15485863 (U fresh, C fresh)  SE cluster  C-U -1.791343 %p  exact -88813/4957900
+B2S2 seed 15485863 (U fresh, C fresh)  AM contact  C-U +4.046834 %p  exact 2333/57650
+B2S3 seed 86028121 (U resumed, C fresh)  SE cluster  C-U -1.685139 %p  exact -33419/1983160
+B2S3 seed 86028121 (U resumed, C fresh)  AM contact  C-U +4.131154 %p  exact 409637/9915800
+B2S4 seed 104395301 (U resumed, C resumed)  SE cluster  C-U -1.781682 %p  exact -44167/2478950
+B2S4 seed 104395301 (U resumed, C resumed)  AM contact  C-U +4.235110 %p  exact 83989/1983160
+
+n=3 SE cluster: mean -1.752721 sd 0.058727 CI95 [-1.898607, -1.606835] %p  rule upper <= -2.0 -> False  (tool category direction_only, max |diff| 6.9e-18)
+n=3 AM contact: mean +4.137699 sd 0.094308 CI95 [+3.903425, +4.371974] %p  rule lower >= +2.0 -> True  (tool category practical, max |diff| 8.9e-16)
+both directions (registered rule): False
+
+auxiliary n = 4 (development seed 32452843 + three seeds, t 3.18245):
+  SE cluster: seeds -1.8146, -1.7913, -1.6851, -1.7817  mean -1.7682 sd 0.0571 CI95 [-1.8590, -1.6774] %p
+  AM contact: seeds +4.0037, +4.0468, +4.1312, +4.2351  mean +4.1042 sd 0.1021 CI95 [+3.9418, +4.2666] %p
+
+PROBLEMS: none

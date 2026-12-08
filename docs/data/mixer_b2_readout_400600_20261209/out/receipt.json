@@ -1,0 +1,177 @@
+{
+  "arms": {
+    "B2S2C": {
+      "archives": {
+        "b2_full_result.tar.gz": "6460e73c11e337e77de04c4b94158fc8f1b9e86e728062e7b16561b60aa96001",
+        "b2_report.tar.gz": "327ba6f5c2b7e1f664034e99d209292410d169e3c968a2ce5d8aff00cc8fa990"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "native",
+      "manifest_sha256": "51ac00a76ed0b82376222d4fa8ab7c88387d2c75f4f517bc0d16aed9278866cd",
+      "original_timeout_bundle": null,
+      "pointer_sha256": "7bb5d55c4c9f05ffba65ec5a8d7c2f2bf6b28c12693a6a46ed3f23aa59a1cbf0",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78436,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "296dbaa1538c66d1c322a3ee4941f4b1a0c1c14a1129c786909e3a526e320652"
+      }
+    },
+    "B2S2U": {
+      "archives": {
+        "b2_full_result.tar.gz": "84c391199804241658d659dc52530e6ba32e2cd4165a999ec2206ed5d24b27bf",
+        "b2_report.tar.gz": "ead6ef3fead4ff7f9ef7170b6891b658eade60c774e3c46f6ec01a3101163dc1"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "native",
+      "manifest_sha256": "e99a0cf5d4488d1f15f86d744332fc425af2e86d206fb6f73fec475452fbb87a",
+      "original_timeout_bundle": null,
+      "pointer_sha256": "905d6c51256eaffe2e35bf5e43b44b0d3e5262cf1388653d36c4fc1e1426d159",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78436,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "296dbaa1538c66d1c322a3ee4941f4b1a0c1c14a1129c786909e3a526e320652"
+      }
+    },
+    "B2S3C": {
+      "archives": {
+        "b2_full_result.tar.gz": "87190ed2fb71c749be98bf2d81ef0ffcf7f2e80d8b6a9b368ca834f61251dc78",
+        "b2_report.tar.gz": "eae5ddb1b2c7e4e604345f3cbe75d073aa9773d42891f4cdcdd6f5db5510d7a1"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "native",
+      "manifest_sha256": "88d7b0763b30cd48a8a6d10e6b82953b7f22d18af56c2d2228b6d4c0821c6fdc",
+      "original_timeout_bundle": null,
+      "pointer_sha256": "3252ba401be9974548d5a5e0fd4b6c95c27fab7f0024b1506f1ee0c90f9413fe",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78445,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "8f4a07af6a57e8ffb438f7a4df9a67aa7777b10b65fc088143068fff4023a09f"
+      }
+    },
+    "B2S3U": {
+      "archives": {
+        "b2_full_result.tar.gz": "4bd487d9d3d3ef775a976630d523ef6aeb2247ebd00d2e002648cbe8e6d93e35",
+        "b2_report.tar.gz": "b4274f3c6393048a5d510fdf48d3c46115186dc9285dea48fea0158459d2f471"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "RLC-1",
+      "manifest_sha256": "74b6887db42575610e3a72260963ba4942c3a80e8cc75e49953a884f827aafe4",
+      "original_timeout_bundle": {
+        "present": true,
+        "sums_match": true
+      },
+      "pointer_sha256": "c02dfc7fac8a5b8393933ea7bae8a6bd196ff2fb323aeccc2b64f07e705dda2d",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78445,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "8f4a07af6a57e8ffb438f7a4df9a67aa7777b10b65fc088143068fff4023a09f"
+      }
+    },
+    "B2S4C": {
+      "archives": {
+        "b2_full_result.tar.gz": "22362c538335c0df2c5f69d05cd5aa071cbcfdeb68969d0b0926fac2caa5a7de",
+        "b2_report.tar.gz": "d4e892bd1f62efe20b0f56ee692a5d4b41a9015bb061c66a40d95bf04df69928"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "RLC-1",
+      "manifest_sha256": "502a378cfc9862d5d5dafc81f18cd0c8211fa7db5a331bb0f48f7d050db15828",
+      "original_timeout_bundle": {
+        "present": true,
+        "sums_match": true
+      },
+      "pointer_sha256": "488c7da1169576d084b9097b990f35233d0ba36712bb544e0bc3b4357c04db7e",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78442,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "e2968d31c27405b20d105de004c179cfb0a089e45c11737574a39d09c53204ff"
+      }
+    },
+    "B2S4U": {
+      "archives": {
+        "b2_full_result.tar.gz": "f090ac2603856dc2e31f632024108e0c7208423b6baf548d7da8b0616a734f23",
+        "b2_report.tar.gz": "b3a1b81ba21da6ef50ada1ab8d791cbff26476e2cbc0db5cd788680d4dbe1080"
+      },
+      "code": null,
+      "frames": 234,
+      "log_rule": "RLC-1",
+      "manifest_sha256": "c837f0e0f23d6df5333298327000c0fd3b3349ab4617da4921cf5c8bfdf9a21e",
+      "original_timeout_bundle": {
+        "present": true,
+        "sums_match": true
+      },
+      "pointer_sha256": "8a47095166fe195d4cbe4ca5102860ac07d2eaaa03c1a3b318b1f928e766c3ea",
+      "status": "OK",
+      "wave_source_tar": {
+        "bytes": 78442,
+        "present": true,
+        "release_member_equal": true,
+        "sha256": "e2968d31c27405b20d105de004c179cfb0a089e45c11737574a39d09c53204ff"
+      }
+    }
+  },
+  "attempt": 1,
+  "cpus": 6,
+  "finished_unix": 1796747075.4151213,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "limitations": [
+    "development data only; n = 3 seeds; frames are not added to the sample size",
+    "registered observer functions unchanged; case binding replaced for MIXER_B2_* names (PRECAL_R1_B2 geometry, arm seed, deck/meta = release assets)",
+    "resumed arms (B2S3U, B2S4U, B2S4C): the trajectory after the checkpoint comes from the resume job; it is not the same realization as an uninterrupted run (amendment section 3); RLC-1 replaces the fresh-run log contract",
+    "B2S3C read under the amendment section 5 choice given on the command line (recorded in receipt.json)",
+    "observed phase counts can differ from planned at NP 20 (insert/pack template distribution); recorded per arm",
+    "precision intervals are coordinate/radius rounding ranges of the observer, not seed uncertainty",
+    "mixing index M (E0 reference) not computed: not an estimand of this readout"
+  ],
+  "not_in_this_readout": [
+    "auxiliary n = 4 analysis with the development seed 32452843 (registration section 3.3) — separate report",
+    "flight-state classification (fr.md section 1, registration section 3.4) — separate reader",
+    "mixing index M on the three grids"
+  ],
+  "observer_sha256": {
+    "make_mixer_deck": "dc253bc8319077bc1e41635ae30ec588eb4a14c899db075e064192c4ef9cf6f7",
+    "make_mixer_resume": "b0930cd7704fa2298578c147ccdb5f4e38780c867193a221783affc2cd82279e",
+    "measure_bed_aspect": "b3ab8d59561f0a28d920f0e81cb590ca98391a3b81410ca619bf97f0e63d7880",
+    "measure_mixing_index": "4375ec56c39ac997b9eca4d0bf30feb8ded06456a722329550230c1e0867c31a",
+    "mixer_contact_reader": "6cba281e6c72ca8317117542a0e706d75ce8eea63ed9094e7e7292c2c1f6b6de",
+    "mixer_deck_diff": "3642fd8bec56c6d55fbb602950338be248792bb4ea5d25ab95b981bc2fe335b3",
+    "mixer_deck_readback": "791f72e96bd72d1ad118d347e5dbfdc5fd67e8b30e2ee602c6fbf7109f37091a",
+    "mixer_precal_observe": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710",
+    "mixer_precal_prepare": "6e2eb695b702f71c4bfb1bc32c6bf8643e7f0b0a93df59ec6f4310aeca5514c6"
+  },
+  "prints": "completion lines, status codes and sha256 only; values are in readout.json and arms/*.json",
+  "profile_label": "embedded",
+  "registered_observer": {
+    "name": "mixer_precal_observe.py",
+    "sha256": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710"
+  },
+  "rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "resumed_log": "rlc1"
+  },
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.10.20",
+    "scipy": "1.15.3"
+  },
+  "schema": "mixer_b2_readout_receipt/1",
+  "slurm_job_id": "400600",
+  "started_unix": 1796746852.5566306,
+  "tool": "mixer_b2_readout/1 (2026-12-08)",
+  "tool_sha256": "d7f1b04d29b56b043fd985a069c3231f8f440bc51273b52d4d50ea288b12d4f6"
+}

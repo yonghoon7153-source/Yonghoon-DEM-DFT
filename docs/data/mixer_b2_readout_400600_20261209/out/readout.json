@@ -1,0 +1,383 @@
+{
+  "aggregate": {
+    "both_practical_directions": false,
+    "cluster_upper_le_minus2": false,
+    "comparison": "0.10_to_1.00",
+    "contact_lower_ge_plus2": true,
+    "df": 2,
+    "metrics": {
+      "se_attached_any_frac": {
+        "boundary_within_1e9": false,
+        "category": "practical",
+        "ci95_exact_t_pp": [
+          3.9034250400346115,
+          4.371973818353012
+        ],
+        "ci95_pp": [
+          3.9034251886633617,
+          4.3719736697242615
+        ],
+        "seed_mean_pp": 4.137699429193812,
+        "seed_sd_pp": 0.09430813277941531,
+        "seed_values_pp": [
+          4.04683434518647,
+          4.131154319369088,
+          4.235109623025878
+        ],
+        "t_registered": 4.30265
+      },
+      "se_frac_in_clusters": {
+        "boundary_within_1e9": false,
+        "category": "direction_only",
+        "ci95_exact_t_pp": [
+          -1.8986073737900713,
+          -1.6068351186630505
+        ],
+        "ci95_pp": [
+          -1.89860728123675,
+          -1.6068352112163717
+        ],
+        "seed_mean_pp": -1.752721246226561,
+        "seed_sd_pp": 0.05872706930668769,
+        "seed_values_pp": [
+          -1.7913431089775913,
+          -1.6851388692793319,
+          -1.7816817604227597
+        ],
+        "t_registered": 4.30265
+      }
+    },
+    "rule": "ladder.md section 3: cluster interval upper <= -0.020 and AM-contact interval lower >= +0.020 simultaneously; a straddling interval is recorded as not resolved; opposite sign shown as is",
+    "status": "THREE_SEED_PAIRS",
+    "valid_pairs": 3
+  },
+  "arms": {
+    "B2S2C": {
+      "code": null,
+      "counts": {
+        "equal_registered": true,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "fresh",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S2U": {
+      "code": null,
+      "counts": {
+        "equal_registered": true,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "fresh",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S3C": {
+      "code": null,
+      "counts": {
+        "equal_registered": false,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 132,
+          "AM_S": 710,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "fresh",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S3U": {
+      "code": null,
+      "counts": {
+        "equal_registered": false,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 132,
+          "AM_S": 710,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "resumed",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S4C": {
+      "code": null,
+      "counts": {
+        "equal_registered": false,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 131,
+          "AM_S": 711,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "resumed",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 104395301,
+      "status": "OK"
+    },
+    "B2S4U": {
+      "code": null,
+      "counts": {
+        "equal_registered": false,
+        "initial_missing": 0,
+        "observed": {
+          "AM_P": 131,
+          "AM_S": 711,
+          "SE": 99158
+        },
+        "planned": {
+          "AM_P": 143,
+          "AM_S": 699,
+          "SE": 99158
+        },
+        "registered": {
+          "AM_P": 134,
+          "AM_S": 708,
+          "SE": 99158
+        },
+        "rule": "D13 initial missing <=10; IDs 1..N; subsequent ID/type/radius unchanged"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "kind": "resumed",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 104395301,
+      "status": "OK"
+    }
+  },
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "limitations": [
+    "development data only; n = 3 seeds; frames are not added to the sample size",
+    "registered observer functions unchanged; case binding replaced for MIXER_B2_* names (PRECAL_R1_B2 geometry, arm seed, deck/meta = release assets)",
+    "resumed arms (B2S3U, B2S4U, B2S4C): the trajectory after the checkpoint comes from the resume job; it is not the same realization as an uninterrupted run (amendment section 3); RLC-1 replaces the fresh-run log contract",
+    "B2S3C read under the amendment section 5 choice given on the command line (recorded in receipt.json)",
+    "observed phase counts can differ from planned at NP 20 (insert/pack template distribution); recorded per arm",
+    "precision intervals are coordinate/radius rounding ranges of the observer, not seed uncertainty",
+    "mixing index M (E0 reference) not computed: not an estimand of this readout"
+  ],
+  "not_in_this_readout": [
+    "auxiliary n = 4 analysis with the development seed 32452843 (registration section 3.3) — separate report",
+    "flight-state classification (fr.md section 1, registration section 3.4) — separate reader",
+    "mixing index M on the three grids"
+  ],
+  "pairs": {
+    "B2S2": {
+      "kinds": {
+        "C": "fresh",
+        "U": "fresh"
+      },
+      "metrics": {
+        "se_attached_any_frac": {
+          "C_minus_U_percentage_points": 4.04683434518647,
+          "C_percent": 14.617247221605922,
+          "U_percent": 10.570412876419452,
+          "exact_fraction_delta": "2333/57650",
+          "frame_sd_pp": 0.9163921386125087,
+          "precision_interval_pp": [
+            3.9549002601908065,
+            4.151364488997357
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "positive",
+          "sign": "positive"
+        },
+        "se_frac_in_clusters": {
+          "C_minus_U_percentage_points": -1.7913431089775913,
+          "C_percent": 72.19908630670244,
+          "U_percent": 73.99042941568003,
+          "exact_fraction_delta": "-88813/4957900",
+          "frame_sd_pp": 1.3425669925831174,
+          "precision_interval_pp": [
+            -1.832398797878134,
+            -1.7497730894128563
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "negative",
+          "sign": "negative"
+        }
+      },
+      "same_id_type_radius": true,
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S3": {
+      "kinds": {
+        "C": "fresh",
+        "U": "resumed"
+      },
+      "metrics": {
+        "se_attached_any_frac": {
+          "C_minus_U_percentage_points": 4.131154319369088,
+          "C_percent": 14.817826095726012,
+          "U_percent": 10.686671776356926,
+          "exact_fraction_delta": "409637/9915800",
+          "frame_sd_pp": 0.825138310095778,
+          "precision_interval_pp": [
+            4.039492527077996,
+            4.2346658867665745
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "positive",
+          "sign": "positive"
+        },
+        "se_frac_in_clusters": {
+          "C_minus_U_percentage_points": -1.6851388692793319,
+          "C_percent": 72.50321708787995,
+          "U_percent": 74.18835595715927,
+          "exact_fraction_delta": "-33419/1983160",
+          "frame_sd_pp": 1.0359701798766234,
+          "precision_interval_pp": [
+            -1.7267088888440671,
+            -1.643820972589201
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "negative",
+          "sign": "negative"
+        }
+      },
+      "same_id_type_radius": true,
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S4": {
+      "kinds": {
+        "C": "resumed",
+        "U": "resumed"
+      },
+      "metrics": {
+        "se_attached_any_frac": {
+          "C_minus_U_percentage_points": 4.235109623025878,
+          "C_percent": 14.807257104822606,
+          "U_percent": 10.572147481796728,
+          "exact_fraction_delta": "83989/1983160",
+          "frame_sd_pp": 0.853041402072092,
+          "precision_interval_pp": [
+            4.143982331228948,
+            4.337864821799553
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "positive",
+          "sign": "positive"
+        },
+        "se_frac_in_clusters": {
+          "C_minus_U_percentage_points": -1.7816817604227597,
+          "C_percent": 72.26419451784021,
+          "U_percent": 74.04587627826298,
+          "exact_fraction_delta": "-44167/2478950",
+          "frame_sd_pp": 1.1545984302430747,
+          "precision_interval_pp": [
+            -1.8226164303434922,
+            -1.7405353072873595
+          ],
+          "predicted_direction_observed": true,
+          "registered_direction": "negative",
+          "sign": "negative"
+        }
+      },
+      "same_id_type_radius": true,
+      "seed": 104395301,
+      "status": "OK"
+    }
+  },
+  "pairs_valid": 3,
+  "registration": {
+    "amendment": "docs/reviews/mixer_b2_multiseed_20261202/amendment_resume_draft_20261208.md",
+    "prereg": "docs/reviews/mixer_b2_multiseed_20261202/preregistration.md",
+    "readable_copy": "docs/reviews/mixer_b2_multiseed_20261202/preregistration_redecoded_20261208.md",
+    "rule_text": "docs/reviews/mixer_b2_prereg_20261124/ladder.md section 3"
+  },
+  "rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "resumed_log": "rlc1"
+  },
+  "schema": "mixer_b2_readout/1"
+}
