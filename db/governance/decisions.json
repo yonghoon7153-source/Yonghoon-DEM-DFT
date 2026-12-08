@@ -17050,7 +17050,7 @@
         ]
       },
       "title": "Li₂S 양극 bulk 도핑 거르기 (트랙 Li₂S 양극 도핑 · 1저자 = 재민) — 녹아 들어가는 에너지 · 공공 결합 · 공공 이동 장벽 (UMA → DFT) · 도핑 셀 띠틈 변화 (DFT) · 0 단계 = 문헌 도펀트 셋 UMA ↔ DFT 대조",
-      "statement": "카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json 이 내용이다 (초안 개정 1 · 12-08) — 설계 (격자 치환 · Li 공공 보상 · 3×3×3 묽은 극한 · 닫힌 껍질 도펀트만) · 보고량 E1–E4 (Se_S · Cu_Li 는 공공이 없어 E2 · E3 정의 안 됨 · E3 비교 기준 = 같은 셀 먼 경로 · E4 는 0 단계 기준 넷 + 2 단계) · 상태 집계 (배치마다 · 검색한 배치 중 최저) · 결과 전 게이트 G0 (UMA ↔ DFT: 힘 RMSE ≤ 0.15 eV/Å · 상대 에너지 MAE ≤ 15 meV/atom · 결합 부호 · 장벽 한 경로) · G1 (기준 도펀트 방향 — 도펀트마다 방향 시험 · 맞음 / 어긋남 / 판정 불가 · 크기 문턱은 논문에서 안 가져옴) · G2 (고용 · Se 양성 대조) · G3 (고정 셀 · 이온만) · G4 (4×4×4 탐침 재개 규칙) · 0 단계 상한 = 잡 수. 비준 전에 채울 칸: G0 · G1 · G2 문턱 (제안값 있음) · 2 단계 개수 · 기계 — agy 반박 FE 뒤.",
+      "statement": "카드 db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json 이 내용이다 (초안 개정 2 · 12-08 · agy 반박 FE 처분 + 사용자 결정 일곱 '다 권고대로') — 설계 (격자 치환 · Li 공공 보상 · 3×3×3 묶음 하나 = 묽은 극한 · 닫힌 껍질 도펀트만) · 보고량 E1 (같은 방법 껍질 LP · 원자 수지 · E1_raw / E1_corr = 부피 보정) · E2 (E(C*) − E(공공 하나 풀어낸 상태) · 검색 = 궤도 ≤ 2,000 전수 · 넘으면 첫 · 둘째 껍질 문법 · E2 > 0 '검색 불완전') · E3 (<100> 홉만 · 첫 껍질 안 · 탈출 · 먼 경로 · KRA / 탈출 / 포획 · 안장점 검사) · E4 (고정 점유 nscf 4×4×4 Γ 중심 · 금속 지킴) · k_V = 0 은 E2 · E3 정의 안 됨 · 결과 전 게이트 G0 (UMA ↔ DFT: 셀당 상대 에너지 0.10 eV · 힘 전역 0.15 · 국소 0.20 eV/Å · Zr 8c/4b 부호 · E2 0.10 + 부호 · E1 0.15 + 순서 · E3 두 경로 0.10 eV) · G1 (전자만 굳은 문: Zr · Cu/I 둘 다 넓어짐 → 닫음 · 이온은 기록 · 0 단계 끝에 판정) · G2 (0.261 eV/묶음 @ x 0.02 · 773 K · 세 층) · G3 (도핑 셀 고정 셀 · 이온만 · 기준상은 셀 + 이온 · DFT 기준상 vc-relax ≤ 6 = 사용자 허락 예외) · G4 (UMA 4×4×4 탐침 · E2 · E3 · 응력 표지) · 0 단계 상한 (단일점 ≤ 20 · NEB 2 · E4 이온 이완 4 + nscf 5 · 기준상 ≤ 6) · 1 단계 명단 27 · 순위 규칙 (E_eff · K = 5) 은 초안 표 (비준 때 같이 봄) · 기계는 사용자.",
       "rationale": "사용자 2026-12-08 이 트랙을 열고 'UMA로 스크리닝해서 우리 cascade 하는 느낌으로' 를 요청 — 계산 규율 (던지기 전 보고량 카드) 과 cascade 교훈 (도펀트 화학의 UMA ↔ DFT 대조를 먼저 · 결과 전 게이트 · 비용 상한) 에 따라 카드를 먼저 낸다. 무도핑 Li₂S 에는 운반체가 없어 cascade 식 D_rel 은 쓰지 않고 정적 양으로 간다.",
       "decision_state": "proposed",
       "record_kind": "estimand",
@@ -17061,7 +17061,8 @@
         "kb/projects/li2s_cathode_doping_track_2026_12_08.md",
         "db/properties/li2s_layer1_g1_prereg_2026_09_14.json",
         "db/properties/li2s_neb_cellconv_runlog_2026_10_09.json",
-        "db/properties/cascade_dissolution_energy_estimand_2026_10_14.json"
+        "db/properties/cascade_dissolution_energy_estimand_2026_10_14.json",
+        "kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md"
       ],
       "reopen_criteria": [
         "G0 이 떨어지면 문턱을 바꾸지 않는다 — DFT 로 직접 갈지 멈출지는 사용자가 정한다",
@@ -17105,9 +17106,15 @@
           "state": "proposed",
           "by": "claude",
           "note": "agy 반박 FE 회신 반입 · 처분표 kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md (코드 보류 P0 여섯 · 숫자 재현) · 카드 본문 · 게이트는 그대로 — 사용자 결정 일곱 → 초안 개정 2 → 비준"
+        },
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "사용자",
+          "note": "카드 초안 개정 2 — 사용자 *'다 권고대로 ㅇㅇ'* (2026-12-08 16:06 KST · 질문 *'일곱 개 다 권고대로 가도 될까? 그러면 3번의 기준상 DFT vc-relax 예외 (최대 6 잡) 도 같이 허락하는 거고, 바로 카드 초안 개정 2 를 쓸게. 코드는 개정 2 비준 뒤야.'*) · ③ 기준상 DFT vc-relax 예외 ≤ 6 잡 허락 포함 · 계산 0 건 · 비준은 따로"
         }
       ],
-      "_note": "proposed — 비준 대기 (카드 초안 개정 1 · 12-08 사용자 '권고대로' → agy 반박 FE 회신 받음 · 처분표 → 사용자 결정 일곱 → 초안 개정 2 → 비준 · 코드는 그 뒤)."
+      "_note": "proposed — 비준 대기 (카드 초안 개정 2 · 12-08 · 사용자 결정 일곱 '다 권고대로' → 개정 2 · 비준 때 같이 볼 것: 1 단계 명단 · 순위 규칙 초안 · K · E4 +U 값 · UMA NEB 설정 · 기계 · 코드는 비준 뒤)."
     },
     {
       "id": "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs",
