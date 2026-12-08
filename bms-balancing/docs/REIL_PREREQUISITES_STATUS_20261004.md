@@ -4193,3 +4193,16 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   계수기가 GREEN / RED 를 스스로 정한다 · 건너뛴 자체 검증은 세션을 멈추지 않는다 · 자체 검증의 `python -I` 자식은 `-IB` 가 더 안전하다.
 - **다음 (1저자 결정):** c 의 폰트 캐시 처분 ((가) · (나) · (다)). (가) 면 그 단계 → b1 직전 RES-IF1 확인 → b1. (나) 면 표를 고쳐 재봉인 → b1.
 - **하지 않은 것:** pytest · import · venv · 폰트 캐시 생성 · 수집 0.
+
+## §154 C4-A — 폰트 캐시 단계 승인 (1저자 "권고대로" = §153 의 (가)) · 그 뒤 b1 직전 RES-IF1 확인 → b1 (수집 1 회) (2026-12-08 UTC · 덧붙임 — 위 §0–§153 은 그대로)
+
+- **1저자 원문 (2026-12-08):** "권고대로" — §153 끝 "'권고대로' 라고 하시면 (가)로 진행합니다 — 폰트 캐시 단계 (기록) → b1 직전 RES-IF1 확인 → b1 (수집 1 회)" 에 대한 답이다.
+  이 원문이 승인하는 것: (가) 의 폰트 캐시 단계 1 회 (v4 §7 밖 · 자료 없음) 와, 그 뒤 v4 §7 의 b1 (수집 1 회 · §135 의 구현 · 무자료 시험 승인 범위). b2 · c 는 b1 결과를 보고 이어 간다
+  (§135 범위 · 단계마다 첫 예상 밖 결과에서 멈춤 · 재시도 0). 실자료 실행 승인은 0 이다.
+- **폰트 캐시 단계 (고정):** 폴더 `SP/c4a_mplconfig_20261208` (venv 밖 · 새로 만듦 · 있으면 하지 않음). 깨끗한 env (`HOME` · `PATH` · `MPLCONFIGDIR` 만) 에서 봉인 venv python `-I -B` 로
+  `import matplotlib.font_manager` 1 회 → matplotlib 이 `fc-list` 로 폰트 목록을 만들어 그 폴더에 캐시를 쓴다. 기록 `evidence/reil_c4a_impl_20261208/mpl_cache/` (명령 · env · stdout · stderr · rc ·
+  만들어진 파일의 크기 · sha). b1 · b2 · c 는 같은 `MPLCONFIGDIR` 로 돌린다.
+- **b1 (고정 · 정적 검토 §153 의 조건 넷):** cwd `bms-balancing` · env `PYTHONPATH=SP/reil_env18/pytest_t` · `PYTHONDONTWRITEBYTECODE=1` · `MPLCONFIGDIR` (위) ·
+  `<venv>/bin/python -B -m pytest --collect-only -q -p no:cacheprovider -p tests.c4a_callcount --rootdir <repo>/bms-balancing --c4a-mode collect --c4a-allow b0/ALLOW_COLLECT_A.json
+  --c4a-allow-sha256 2433a8cd… --c4a-table b0/ALLOW_A_TABLE.json --c4a-table-sha256 dd58887f… --c4a-calls b1/calls` · 경로 = `tests/test_c4a_callcount.py` → 회귀 11 (이름 순) →
+  `tests/test_reil_c4a.py` · 상한 120 s. 직전에 RES-IF1 확인 (`evidence/reil_c4a_impl_20261208/gates/pre_b1.json`) — 0 이 아니면 b1 에 들어가지 않는다.
