@@ -1,18 +1,19 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 698
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-08 · managed-files: 699
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 489건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 490건)
 - 2026-12-08 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-08 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …
 - 2026-12-08 · `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯) · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…
 - 2026-12-08 · `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분 · 처분 반영됨 — 사용자 결정 일곱 = 다 권고대로 (12-08) → …
 - 2026-12-08 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판) · 진행
+- 2026-12-08 · `kb/projects/dem_request03_theta_card_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ (UMA 길) 카드 초안 · 2 단계 개정 초안 (12-08 밤 회신 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_theta_cost_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ 계열 비용 · 일정 답 (12-08 회신 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_trackA_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 카드 상태 · 12-07 회신 원문 · 항목 대조 · 문헌 근거 (12-08 회신 보낸 판) · 진행
 - 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 초안 개정 2 (proposed · 12-08 · ag…
@@ -26,7 +27,6 @@
 - 2026-12-01 · `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수) · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…
 - 2026-12-01 · `kb/reviews/agy_EV_prompt_cascade_bundle3_space_card_2026_12_01.md` — EV 프롬프트 — cascade 묶음 3 (우주 판) 카드 §1–3 · 시나리오별 문 + 주축 · 새 축 ⑦ (산물 Li 수송 BVSE) 반박 — 보낸 곳 = agy 만 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…
 - 2026-12-01 · `kb/reviews/agy_EV_reply_cascade_bundle3_space_card_2026_12_01.md` — EV 회신 (agy · ⚑보조) — cascade 묶음 3 (우주 판) 카드 · NO-GO (P0 넷) · 받음 2026-12-01 (사용자 반입 · ⚑보조 — agy 한 곳 …
-- 2026-12-01 · `kb/reviews/agy_EW_prompt_li_tetra_site_occupancy_card_tool_2026_12_01.md` — EW 프롬프트 — ③ Li 사면체 자리 체류 분율 카드 + 도구 (tetra_site_occupancy.py) 반박 · 판독 규칙 세 칸 결과 전 — 보낸 곳 = agy 만 · 발송 2026-12-01 (사용자 · agy 만) · 회신 받음 12…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -562,7 +562,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (83)
+## projects/ (84)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -580,6 +580,7 @@
 - `kb/projects/decision_registry_design_2026_08_20.md` — 결정 레지스트리 설계 v2.1 — codex 3차 P0 반영 (MVP core 4결정)  (2026-08-20 · 설계 v2.1 — codex 3차 P0 3건 닫음 (구현 착수 대상 …)
 - `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판)  (2026-12-08 · 진행)
+- `kb/projects/dem_request03_theta_card_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ (UMA 길) 카드 초안 · 2 단계 개정 초안 (12-08 밤 회신 판)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_theta_cost_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ 계열 비용 · 일정 답 (12-08 회신 판)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_trackA_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 카드 상태 · 12-07 회신 원문 · 항목 대조 · 문헌 근거 (12-08 회신 보낸 판)  (2026-12-08 · 진행)
 - `kb/projects/digital_twin_roadmap.md` — 디지털 트윈 + ML Screening 프로젝트 로드맵

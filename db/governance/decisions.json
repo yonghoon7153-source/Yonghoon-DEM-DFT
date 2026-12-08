@@ -17184,6 +17184,133 @@
         "근거_발화": "사용자 2026-12-08 AskUserQuestion '비준 — 이대로 (Recommended)' (질문: 판독 도구 결과 전 개정 2 — 출력 칸만 · 점 CSV 에 dE_uber · resid · in_fit · 요약 CSV (dem_input 'yes' = W_sep_rigid 한 줄) · JSON 에 RMSE 둘 · 구조 메타 · δ_c 두 정의 · R² < 0.99 면 UBER 칸 비움 (D3 포함) · 보고량 · 게이트 · 판정 식 그대로 · 값 0 건)",
         "decision_digest": "sha256:6e97d08a3fd215a85fb3ee9ec5edf7b789b58479a94a12e615f6e3523aa2370e"
       }
+    },
+    {
+      "id": "D-2026-12-08-dem-req03-gb-theta-uma",
+      "schema_version": 2,
+      "kind": "estimand",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 고각 CSL 입계 셋 — Σ3 (111) [1-10] 70.53° · Σ3 (112) [1-10] 109.47° · Σ5 (210) [001] 53.13° (원시 면내 셀 · 우리가 만든다 · 회전 / 반사 쌍정)",
+          "V1 · V2 대조 기하 — Xie 2024 쌍정 010_0.25 · 110_0.47 · 111_0.45"
+        ],
+        "tasks": [
+          "gb_separation_work_by_misorientation",
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) · D3(BJ) 사후",
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry — V2 · V3 대조"
+        ],
+        "use_cases": [
+          "dem_fem_input (방위차 θ · 게이트를 넘을 때만)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 트랙 A θ (UMA 길) — 고각 CSL 셋의 이완 W_sep (UMA · D3 사후) · V1–V3 · 순서를 다 넘을 때만 결과 · 못 넘으면 'θ 없음' 으로 닫는다",
+      "statement": "카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json 이 내용이다 (초안 · DEM 12-08 밤 1저자 결정 4–6) — 만들기 (fcc 면 격자 원시 면내 셀 · 알갱이 ≥ 20 Å · Σ3 (111) 104 · Σ3 (112) 260 · Σ5 (210) 234 원자 · 회전 / 반사 쌍정 둘 다 · F-43m 은 반전이 없어 둘이 다르다) · 고르는 규칙 (화학량론 화학식 단위 · PS₄ 통째 · 원자 지우기 없음 · 종결 = PS₄ 를 안 자르는 틈 전부 · 이완 전 쌍극자 |p_z|/A ≤ 1e-3 e/Å · 두 입계 0.05 Å 안 같음 · 면내 이동 격자 ≤ 0.5 Å · 1.5 Å 미만 겹침 버림 · 법선 간격 −0.5…+1.5 Å 0.25 Å 걸음 · (변형 × 종결) 마다 위 10 → UMA 이완 → 위 3 에 c 훑기 ±0.25 · ±0.5 Å 5 점 2 차 맞춤 · σ 최저 · 0.01 J/m² 안의 상태는 범위로 · 열린 상태 c + 10 Å · Li · S/Cl 배치 승계 · 담금질 없음 · 두께 탐침 +5 Å |ΔW| ≤ 0.01 · 자가시험 = Xie 상태 재현 RMSD ≤ 0.4 Å + 음성 · 변이) · 게이트 (PBE 짝 · UMA 보정 없음 · V1 = 1 단계 17 구조 = 기하 15 에 UMA 단일점 · δ 10 강체 |ΔW| ≤ 0.05 J/m² · 15 점 RMSE ≤ 0.05 · V2 = 2 단계 쌍정마다 이완 W_sep |Δ| ≤ 0.05 · V3 = Σ3 (111) DFT 이완 W_sep |Δ| ≤ 0.05 · 순서 같음 (DFT 차 ≤ 0.10 쌍은 동률)) · DFT 쪽 게이트 R0–R5 · 닫는 규칙 (V 하나라도 못 넘으면 'θ 없음' · 보정 · 미세조정 · 다른 MLIP 없음 · Σ3 (111) DFT · 2 단계 · 게이트 표는 그대로 전달 · V1 이 걸리면 Σ3 (112) · Σ5 (210) 훑기 멈춤 · V3 는 계속) · 보고량 (W_sep (UMA · D3 사후) 만 · 표지 = MLIP · DFT 대조 결과 · 원자 척도 T · K 참고) · 게이트 전 UMA 값 = 개발 자료 (요청자에게 안 줌) · V1 과 1 단계 판독 (§9: 1 단계 판독이 θ 비준보다 먼저 와서 판독 전 커밋이 V1 기하 · 문턱 · UMA 설정을 고정 · UMA 는 비준 뒤) · 일정 · 장 (UMA 1 + V3 1) · 고를 거리 ①–④ 는 비준 때.",
+      "rationale": "DEM 12-08 밤 편지 (1저자 결정 4–6 · sha256 e052bbf6eab0767dd279b7b6fc6e39838fd9dad73ed3e16251d6fcd282927990): θ 를 닫기 전에 UMA 길을 먼저 · 고각 CSL 2–3 종 · 저각 없음 · V1–V3 를 넘을 때만 결과 · V3 = Σ3 (111) DFT · 카드 초안부터 (비준 뒤 실행). DFT 직접 θ 셋은 170–2,000 장-시간 (허브 §9) 이라 ibb 기간 안에 안 되고, UMA 는 입계 화학 (S · Cl 끊김) 에서 검증된 적이 없어 게이트를 결과 전에 숫자로 박아야 한다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand",
+      "results_seen": false,
+      "results_seen_note": "계산 0 건 · 도구 0 줄 · Xie 저장소 구조는 격자 · 좌표만 봤다 (에너지 키 안 읽음 · db/raw/dem_req03_gb_theta_checks_2026_12_08/) · 1 단계 (398866) 값은 이 결정을 올릴 때 아직 안 열었다",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+        "kb/projects/dem_request03_theta_cost_reply_2026_12_08.md",
+        "db/raw/dem_req03_gb_theta_checks_2026_12_08/README.md"
+      ],
+      "reopen_criteria": [
+        "V 하나라도 못 넘으면 'θ 없음' 으로 닫는다 — 문턱을 바꾸거나 UMA 를 보정 · 미세조정하거나 다른 MLIP 로 다시 여는 것은 재개 사유가 아니다 (새 질문은 새 카드)",
+        "'입계 상태를 하나 더 찾았다' 는 재개 사유가 아니다"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 계산 0 건 — DEM 12-08 밤 편지의 요청 (a · c · d) 에 맞춘 카드 초안 · 비준은 사용자에게 따로 묻는다 (편지는 비준이 아니다)"
+        }
+      ]
+    },
+    {
+      "id": "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_separation_amend3_stage2",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 · 110_0.47 · 111_0.45 (Xie 2024 저장소 · 111 은 156 원자 원시 셀)"
+        ],
+        "tasks": [
+          "relaxed_separation_work",
+          "rigid_separation_endpoints"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield",
+          "D3(BJ) 사후 (부 보고량)"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 분리 — 개정 3 (결과 전): 2 단계 = Σ1 쌍정 셋의 이완 W_sep · 110 · 111 은 강체 끝점 둘 · 111 원시 셀 156 원자 · 게이트 R0–R5 · 장 수 계획",
+      "statement": "카드 키 '⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)' 이 내용이다 (초안 · DEM 12-08 밤 1저자 결정 1–3) — 범위 (Σ1 쌍정 셋 010_0.25 · 111_0.45 · 110_0.47 의 이완 W_sep · 강체 17 점 곡선은 1 단계 010 하나 · 111 · 110 은 강체 끝점 둘 = 이완의 첫 SCF (δ 0 = Xie 구조 · δ 10 = 강체로 연 구조)) · DEM 입력 = W_sep 하나 (방위차별 K_n · T_n,max 는 약속에서 뺀다) · 범함수 문구 'PBE (vdW 없음) 주 · D3(BJ) 부' (D3 는 사후 · 다시 이완하지 않는다) · 111_0.45 는 면내 a/2 이동 대칭 (최악 0.026 Å) 으로 156 원자 원시 셀 (기저 a/2 · b − a · 7.111 × 10.104 Å · 71.85 Å²) · 이완 = 이온만 · 셀 고정 · 열린 상태 dipfield (110 열린 상태 형식 전하 쌍극자 +0.0140 e/Å) · 고원은 010 1 단계에서 빌림 · k = ceil(20 Å / |a_i|) (1 단계 탐침이 걸리면 30 Å) · 게이트 R0–R5 (θ 카드 §5 와 같다) + 설정 점검 |W^relax − Xie W_ad| ≤ 0.10 J/m² · 대조 잡 (010 첫 SCF ↔ 1 단계 δ 0 · 10 ≤ 2 meV/셀) · 장 수 계획 (가) 3 장 (권고) · (나) 2 장 · (다) θ 뒤 — 비준 때 정함 · 고를 거리 (δ 8 Å 점 · D3 사후만 · 장 수) 는 비준 때 · 1 단계 보고량 · 게이트 · 판정 식 · 개정 1 · 2 그대로.",
+      "rationale": "DEM 12-08 밤 편지 (1저자 결정 1–3 · sha256 e052bbf6eab0767dd279b7b6fc6e39838fd9dad73ed3e16251d6fcd282927990): 2 단계 약속을 Σ1 쌍정의 W_sep 로 줄이고 110 · 111 은 17 점 곡선 대신 이완 W_sep + 강체 끝점 둘 · 111 은 메모리 확인 뒤 — 구조 점검 (에너지 안 읽음) 으로 111 이 156 원자 원시 셀이 되어 010 과 같은 메모리 꼴이 됐다 · 2 단계 값을 보기 전에 셀 · k · 게이트 · 장 수 계획을 정해야 결과 전 규칙이 선다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "2 단계 계산 0 건 · 1 단계 (398866) 값은 이 개정을 올릴 때 아직 안 열었다 · Xie 저장소 구조는 격자 · 좌표만 봤다",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-07-dem-req03-gb-rigid-separation",
+        "D-2026-12-08-dem-req03-gb-sep-amend1-2gpu",
+        "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs"
+      ],
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/raw/dem_req03_gb_theta_checks_2026_12_08/README.md",
+        "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 2 단계 계산 0 건 — DEM 12-08 밤 편지의 요청 (b · c) 에 맞춘 개정 초안 · 비준은 사용자에게 따로 묻는다 (편지는 비준이 아니다)"
+        }
+      ]
     }
   ]
 }
