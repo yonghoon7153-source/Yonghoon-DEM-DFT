@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
 """장 카드 빌더 (스킬 §16 #10 '장 카드 · 빌더' · 레퍼런스 장 카드 = docs/video_reference/README.md · hj01 인계 교훈 행 17).
 
-build_scenes.py 에서:  import avi_card;  avi_card.apply_cards(EP, mode="full", music=True)   (scenes.json 을 쓰기 전에)
+build_scenes.py 에서 (scenes.json 을 쓰기 전에):
+    import avi_card
+    rep = avi_card.apply_cards(EP, mode="full", music=True)       # 또는 mode="overlay" (hj01 겹침 꼴)
+    for w in rep["warnings"]: print("⚠", w)
 
-(시험 먼저 판 — 구현 전.  아래 selftest 가 정한 것을 다음 커밋이 채운다.)
+두 꼴:
+  full    — 레퍼런스 장 카드 (docs/video_reference/README.md: 3.8–4.5 s · 점 줄 + 명사구 제목 · 그동안 자막 없이 음악만).
+            그 장 맨 앞에 카드 샷 (<장>_card · card='full') 을 넣고, 앞 장 끝 문장의 쉼 = 0.4 s (자막 숨김 뒤) + 카드 4.0 s +
+            그 장 첫 샷의 pre 로 늘린다.  그 장 첫 문장 card_before='full' → avi_audio 3 s 침묵 게이트가 이 자리를 빼고 따로 잰다.
+            ⚠ 음악 없이 쓰면 카드마다 4 s 넘는 침묵 (hj01 교훈 행 17: 기준 영상과 어긋나 겹침 꼴로 바꿨다) → music=False 면 알림.
+  overlay — hj01 겹침 꼴: 그 장 첫 샷 맨 앞에 카드 개체 (점 줄 + 제목 · 화면 위쪽) 를 얹고 제목 ≥ 1.5 s 뒤 사라진다.  쉼은 그대로
+            (앞 쉼 > 1.2 s 면 알림 — 고치지 않는다 · 대본 조수가 정한다) · card_before='overlay'.
+점 줄 = 카드 수만큼 · 지난 장 = 채운 동그라미 · 지금 장 = 빈 동그라미가 0.5 s 뒤 채워짐 · 다음 장 = 빈 동그라미 (1저자 · hj01).
+제목 = 장면 제목 (titles={장 id: 글} 로 바꿈 · 명사구로 — 낱말은 대본 조수 몫).  첫 장은 기본으로 카드 없음 (scenes= 로 고른다).
 """
-import copy
 import os
 import sys
 
@@ -14,19 +24,101 @@ sys.path.insert(0, HERE)
 
 import avi_timeline as T  # noqa: E402
 
-TODO = "시험 먼저 — 구현 전 (12-08)"
-CARD_FULL_S = 4.0
+CARD_FULL_S = 4.0                       # 레퍼런스 장 카드 3.8–4.5 s 의 가운데쯤
 CARD_REF_S = (3.8, 4.5)
-CARD_OVERLAY_TITLE_MIN_S = 1.5
+CARD_OVERLAY_TITLE_MIN_S = 1.5          # hj01 교훈 행 17: 겹침 꼴 = 제목 ≥ 1.5 s · 앞 침묵 ≤ 1.2 s
 CARD_OVERLAY_LEAD_MAX_S = 1.2
+CARD_LEAD_S = 0.4                       # 앞 말 끝 → 카드 (앞 장 끝 자막이 0.35 s 에 숨은 뒤)
+CARD_IN = 0.3                           # 카드 개체 = 샷 시작 0.3 s 뒤 (사라지는 앞 개체와 겹치지 않게 · 렌더러 기본 at 과 같음)
+CARD_FILL_S = 0.5                       # 지금 장 점이 채워지는 때 (카드 개체가 나온 뒤)
+W = 1920
+LAYOUT = {"full": dict(dots_y=480, title_y=570, size=60, r=11, gap=44),
+          "overlay": dict(dots_y=150, title_y=212, size=40, r=9, gap=36)}
 
 
-def card_elements(sid, k, n, title, at, fill_at=None, out=None):
-    raise NotImplementedError(TODO)
+def card_elements(sid, k, n, title, at, fill_at=None, out=None, mode="full"):
+    """장 카드 개체 — 점 n 개 (k = 지금 장 · 1 부터) + 제목.  id = <장>_card_dot<j> · <장>_card_fill<k> · <장>_card_title (전역 유일)."""
+    lay = LAYOUT[mode]
+    x0 = W / 2 - (n - 1) * lay["gap"] / 2
+    els = []
+    for j in range(1, n + 1):
+        x = round(x0 + (j - 1) * lay["gap"], 1)
+        if j < k:
+            els.append(dict(id=f"{sid}_card_dot{j}", type="circle", x=x, y=lay["dots_y"], r=lay["r"], fill="indigo", stroke=None,
+                            sw=3, at=at, anim="fade", card=mode))
+        else:
+            els.append(dict(id=f"{sid}_card_dot{j}", type="circle", x=x, y=lay["dots_y"], r=lay["r"], fill=None, stroke="indigo",
+                            sw=3, at=at, anim="fade", card=mode))
+        if j == k:
+            els.append(dict(id=f"{sid}_card_fill{j}", type="circle", x=x, y=lay["dots_y"], r=lay["r"], fill="indigo", stroke=None,
+                            sw=3, at=fill_at or at, anim="pop", card=mode))
+    els.append(dict(id=f"{sid}_card_title", type="text", x=W / 2, y=lay["title_y"], text=title, size=lay["size"], weight="bold",
+                    color="ink", align="center", at=at, anim="fade", card=mode))
+    if out:
+        for e in els:
+            e["out"] = out
+    return els
 
 
 def apply_cards(ep, mode="full", scenes=None, titles=None, full_s=CARD_FULL_S, music=False):
-    raise NotImplementedError(TODO)
+    """ep (scenes.json 꼴 dict) 에 장 카드를 넣는다 (제자리) → dict(mode, cards, warnings).  이미 카드가 있으면 ValueError."""
+    if mode not in LAYOUT:
+        raise ValueError(f"mode = full · overlay — {mode!r}")
+    scs = ep["scenes"]
+    if any(sh.get("card") or any(e.get("card") for e in sh.get("elements", [])) for sc in scs for sh in sc.get("shots", [])) or \
+            any(ln.get("card_before") for sc in scs for ln in sc["lines"]):
+        raise ValueError("이미 장 카드가 있다 — 두 번 붙이지 않는다 (build_scenes.py 를 다시 돌려 새로 만든다)")
+    ids = [sc["id"] for sc in scs]
+    targets = list(scenes) if scenes is not None else ids[1:]
+    unknown = [s for s in targets if s not in ids]
+    if unknown:
+        raise ValueError(f"없는 장면: {unknown}")
+    if mode == "full" and ids[0] in targets:
+        raise ValueError("첫 장에는 full 카드를 넣지 않는다 (앞 문장이 없다) — overlay 로")
+    rep = dict(mode=mode, cards=[], warnings=[])
+    n = len(targets)
+    for k, sid in enumerate(targets, 1):
+        i = ids.index(sid)
+        sc = scs[i]
+        if not sc["lines"] or not sc.get("shots"):
+            raise ValueError(f"{sid}: 문장 · 샷이 없는 장면에는 카드를 넣지 못한다")
+        first = sc["lines"][0]
+        prev = scs[i - 1]["lines"][-1] if i > 0 else None
+        title = (titles or {}).get(sid) or sc.get("title") or sid
+        pre0 = float(sc["shots"][0].get("pre", 0.35))
+        if mode == "full":
+            pre = round(full_s + pre0, 3)
+            els = card_elements(sid, k, n, title, at=f"shot+{CARD_IN:g}", fill_at=f"shot+{CARD_IN + CARD_FILL_S:g}", mode="full")
+            sc["shots"].insert(0, {"id": f"{sid}_card", "from": first["id"], "pre": pre, "card": "full", "elements": els})
+            prev["pause_after"] = round(CARD_LEAD_S + full_s + pre0, 3)
+            first["card_before"] = "full"
+            rep["cards"].append(dict(scene=sid, shot=f"{sid}_card", title=title, card_s=full_s, gap_s=prev["pause_after"]))
+            if not music:
+                rep["warnings"].append(f"{sid}: 음악 없는 장 카드 = {prev['pause_after']:.2f} s 침묵 (3 s 침묵 게이트는 이 자리를 빼고 따로 "
+                                       "재지만, 레퍼런스 카드는 그동안 음악을 깐다 · hj01 = 겹침 꼴로 바꿈) — 음악 · 꼴 = 1저자")
+        else:
+            sh0 = sc["shots"][0]
+            X = round(max(CARD_OVERLAY_TITLE_MIN_S - pre0 + CARD_IN, 0.8) + 0.2, 2)
+            els = card_elements(sid, k, n, title, at=f"shot+{CARD_IN:g}", fill_at=f"shot+{CARD_IN + CARD_FILL_S:g}",
+                                out=f"{first['id']}+{X:g}", mode="overlay")
+            sh0["elements"][0:0] = els
+            first["card_before"] = "overlay"
+            rep["cards"].append(dict(scene=sid, shot=sh0["id"], title=title, out=f"{first['id']}+{X:g}"))
+            if prev is not None and float(prev.get("pause_after", 0.45)) > CARD_OVERLAY_LEAD_MAX_S + 1e-9:
+                rep["warnings"].append(f"{sid}: 겹침 꼴 장 카드 앞 쉼 {float(prev['pause_after']):.2f} s > {CARD_OVERLAY_LEAD_MAX_S:g} s "
+                                       "(hj01: 앞 침묵 ≤ 1.2 s) — 쉼 값은 고치지 않았다 (대본 조수가 정한다)")
+    if mode == "overlay":                       # 말 빠르기 모형 시각으로 한 번 대 본다 (실제 음성 시각은 장면 점검 S8 이 다시)
+        tl = T.build(ep)
+        shots = {s["id"]: s for s in tl["shots"]}
+        for c in rep["cards"]:
+            sh = shots[c["shot"]]
+            t_in = sh["t_start"] + CARD_IN
+            t_out = T.resolve(c["out"], tl, sh)
+            if t_out >= sh["t_end"] - 0.05:
+                rep["warnings"].append(f"{c['scene']}: 카드 제목이 사라지기 전에 샷이 끝난다 (모형 시각 {sh['t_end'] - t_in:.2f} s) — 샷을 길게")
+            elif t_out - t_in < CARD_OVERLAY_TITLE_MIN_S:
+                rep["warnings"].append(f"{c['scene']}: 카드 제목 {t_out - t_in:.2f} s < {CARD_OVERLAY_TITLE_MIN_S:g} s")
+    return rep
 
 
 # ------------------------------------------------------------------ selftest
