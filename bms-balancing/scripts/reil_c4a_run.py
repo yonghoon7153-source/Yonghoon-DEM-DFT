@@ -1295,7 +1295,7 @@ class RunnerA:
         """{"calls" (runner_a 호출 수), "supervise_calls", "supervisor_lines" (SUPERVISOR_A.jsonl 의 줄 수 — 다시 읽어 센다), "persistent_stop"
         (str 또는 None), "post_checks" (모든 wave), "units" ({unit: {"p4_ok": bool, "p5": UNIT_VERDICTS 의 하나}}), "waves", "rules" (wave 마다
         StopRule_A.record()), "ok", "problems"}. ok = P1 · P2 · P3 · P4 · P6 실패 0 · P5 UNDETERMINED 0 · supervisor_lines == calls · supervise 예외
-        0 (EXCEEDED_900 은 실험상 중지 — ok 를 바꾸지 않는다). problems = ok 가 false 인 이유 (문자열).
+        0 · StopRule_A 내부 예외 0 (c 재검토 D2) (EXCEEDED_900 은 실험상 중지 — ok 를 바꾸지 않는다). problems = ok 가 false 인 이유 (문자열).
         (c 더함: "supervise_errors" · "line_errors" (모든 경로의 줄 쓰기 실패) · "wave_rules" (runner_a 호출마다 {"wave", "supervise_called",
         "stop_rule" (StopRule_A.record() 또는 None), "p4_failures" (그 wave 의 P4 항목), "p5_units" ({unit: {"verdict", "basis"}})} — RULE_A.json).)"""
         lines = self._count_lines()
@@ -1311,6 +1311,11 @@ class RunnerA:
             problems.append(f"SUPERVISOR_A 줄 쓰기 실패 {len(self._line_errors)} 회 — {self._line_errors[0]['error']}")
         if self._errors:
             problems.append(f"supervise 예외 {len(self._errors)} 회 — {self._errors[0]['error']}")
+        # c 재검토 D2 (fail-closed): StopRule_A 안의 예외는 사유로 바뀌어 중지되지만 (예외를 던지지 않는다) 그 wave 의 규칙 판정을 믿을 수 없다 →
+        # 실행 유효성 false (runner_a 이유). 규칙 기록 (wave 마다 StopRule_A.record()) 의 "errors" 를 센다.
+        rule_errs = [e for r in self._rules if isinstance(r, dict) for e in (r.get("errors") or [])]
+        if rule_errs:
+            problems.append(f"StopRule_A 내부 예외 {len(rule_errs)} 회 — {rule_errs[0]}"[:400])
         return {"calls": self._calls, "supervise_calls": self._supervise_calls, "supervisor_lines": lines, "persistent_stop": self._persistent,
                 "post_checks": copy.deepcopy(fails), "units": {u: dict(v) for u, v in self._units.items()},
                 "waves": copy.deepcopy(self._waves), "rules": copy.deepcopy(self._rules), "ok": not problems, "problems": problems,
