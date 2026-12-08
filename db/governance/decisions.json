@@ -17311,6 +17311,60 @@
           "note": "결과 전 · 2 단계 계산 0 건 — DEM 12-08 밤 편지의 요청 (b · c) 에 맞춘 개정 초안 · 비준은 사용자에게 따로 묻는다 (편지는 비준이 아니다)"
         }
       ]
+    },
+    {
+      "id": "D-2026-12-08-dem-req03-gb-sep-amend4-d3-path",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_rigid_separation_amend_d3_path",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 저장소 · 156 원자)"
+        ],
+        "tasks": [
+          "rigid_separation_curve"
+        ],
+        "methods": [
+          "D3(BJ) 사후 (부 보고량) · simple-dftd3 1.6.0 · 2 체"
+        ],
+        "use_cases": [
+          "dem_request03"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 강체 분리 곡선 — 개정 4 (결과 전): 판독 도구 D3 길 고침 (numpy 배열 · 실제 dftd3 호출 시험) · PBE 본 경로 그대로",
+      "statement": "카드 키 '⏩_개정_4_2026_12_08_결과_전 (판독 도구 D3 길 고침)' 이 내용이다 — tools/wad/gb_rigid_separation.py 의 d3_energies 만 고친다 (원자번호 · 좌표 · 격자 · 주기를 numpy 배열로 · simple-dftd3 1.6.0 은 리스트에 AttributeError) · selftest 에 실제 dftd3 호출 넷 (있을 때만) · D3 = D3(BJ) PBE 2 체 (method='pbe' 는 ATM 끔 · W_ad 헤드라인과 같은 꼴 · ATM 열 안 냄) · 도구 sha256 90dc2c1f10b7960745953e1faecb4a78fff7ca8250504e0062d8e9c6c3501bc8 → 552a83cde41fa5dc3c785301d050f145fe0c4743751eb7bee9e0a47d07e5b713 · PBE 본 판독은 봉인 판으로 · D3 부는 이 개정 비준 뒤 고친 판으로 · 두 판의 PBE 출력 대조 · 보고량 · 게이트 · 판정 식 · 개정 1 · 2 · 3 그대로.",
+      "rationale": "판독 준비 중 실제 simple-dftd3 1.6.0 호출에서 D3 길이 죽었다 (개정 2 의 selftest 는 가짜 D3 로 경로만 봤다) — DEM 결정 2 ('PBE 주 · D3(BJ) 부') 의 부 보고량을 내려면 값을 읽기 전에 고치고 sha256 을 다시 박아야 결과 전 규칙이 선다.",
+      "decision_state": "proposed",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "398866 끝 (12-08 22:20 KST 화면) · 값은 안 열었다 · D3 길 확인은 저장소 입력 기하 두 개 (값 안 찍음)",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-07-dem-req03-gb-rigid-separation",
+        "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 판독 0 건 — 실제 dftd3 호출에서 찾은 D3 길 결함 고침 · 비준은 사용자에게 따로 묻는다"
+        }
+      ]
     }
   ]
 }

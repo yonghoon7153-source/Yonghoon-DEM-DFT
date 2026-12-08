@@ -27,6 +27,7 @@
   · QE 숫자가 옳은지는 모른다 — 수렴 · 잔류 힘 · 고원 · 맞춤 품질 · 부호 게이트만 본다.
   · c 가 a·b 면에 수직이 아닌 셀은 거부한다 (δ 를 법선 방향으로 정의할 수 없다).
   · D3 는 simple-dftd3 (`dftd3`) 가 있을 때만 — 없으면 'D3 없음' 으로 적고 PBE 만.
+    D3 = 2 체 (RationalDampingParam(method='pbe') — simple-dftd3 1.6.0 은 이름으로 부르면 ATM 을 끈다 · W_ad 헤드라인 E_D3 2 체와 같은 꼴) · ATM 열은 안 낸다.
   · δ_c 두 정의는 맞춘 l 에서 나온 값이다 — 원자료 곡선에서 0.99 W 지점을 따로 찾지 않는다.
   · RMSE 는 맞춤 품질이지 오차막대가 아니다 (DFT 설정 · 구조 선택에서 오는 차이를 담지 않는다).
   · 구조 메타는 manifest 를 옮겨 적는다 — 원본 구조의 sha256 을 다시 재지 않는다 (prepare 때 잰 값) · 없는 키는 'missing' 에 이름으로 남긴다.
@@ -280,6 +281,7 @@ def uber_fit(ds, ys):
 
 def d3_energies(dirpath, pts):
     try:
+        import numpy as np  # dftd3 는 numpy 배열을 요구한다 — 리스트를 넘기면 1.6.0 이 AttributeError (12-08 판독 전 시험)
         from dftd3.interface import DispersionModel, RationalDampingParam
     except Exception as e:  # noqa: BLE001
         return None, f"D3 없음 ({type(e).__name__})"
@@ -292,7 +294,8 @@ def d3_energies(dirpath, pts):
         els = [ln.split()[0] for ln in body]
         pos = [[float(x) / 0.529177210903 for x in ln.split()[1:4]] for ln in body]
         lat = [[x / 0.529177210903 for x in v] for v in cell]
-        model = DispersionModel([num[e] for e in els], pos, lat, periodic=[True, True, True])
+        model = DispersionModel(np.asarray([num[e] for e in els], dtype=int), np.asarray(pos, dtype=float),
+                                np.asarray(lat, dtype=float), periodic=np.array([True, True, True]))
         out[p["tag"]] = model.get_dispersion(RationalDampingParam(method="pbe"), grad=False)["energy"] * 2.0  # Ha → Ry
     return out, "D3(BJ) · simple-dftd3 · PBE 매개변수 · 같은 기하에 더함 (사후)"
 
@@ -553,6 +556,40 @@ def selftest():
             and "W_J_m2" not in r3["uber_d3"] and r3["verdict"] == "게이트 통과")
     finally:
         globals()["d3_energies"] = real_d3
+    # D3 실제 호출 — simple-dftd3 가 있을 때만 (없으면 건너뛰고 셈에 안 넣는다). 가짜 D3 로는 못 잡는 길이다:
+    # 12-08 판독 전 시험에서 리스트를 넘겨 dftd3 1.6.0 이 죽었다. 기준 = 같은 기하 (selftest 구조 · δ 0) 를 직접 불러
+    # Bohr · Ha 로 셈한 값의 2 배 (Ry) · 열면 (δ 10) 분산 인력이 준다.
+    try:
+        import numpy as np
+        from dftd3.interface import DispersionModel, RationalDampingParam
+        have_d3 = True
+    except Exception:  # noqa: BLE001
+        have_d3 = False
+        print("  ℹ D3 실제 호출 — simple-dftd3 없음 · 건너뜀 (셈에 안 넣음)")
+    if have_d3:
+        p0, p10 = man["points"][0], man["points"][14]
+        try:
+            d3r, _ = d3_energies(run, [p0, p10])
+            err = None
+        except Exception as e:  # noqa: BLE001
+            d3r, err = None, f"{type(e).__name__}: {e}"
+        chk(f"D3 실제 호출 — 두 점 다 유한 실수 ({err or 'ok'})", d3r is not None
+            and all(isinstance(d3r.get(q["tag"]), float) and math.isfinite(d3r[q["tag"]]) for q in (p0, p10)))
+        bo = 0.529177210903
+        ref = DispersionModel(np.array([3, 16, 15, 17]), np.array([[1.0, 0.8, 1.0], [5.0, 4.0, 19.0], [3.0, 2.4, 10.0],
+                                                                  [7.0, 1.6, 0.4]]) / bo,
+                              np.array([[10.0, 0, 0], [0, 8.0, 0], [0, 0, 20.0]]) / bo, periodic=np.array([True, True, True]))
+        e_ref = ref.get_dispersion(RationalDampingParam(method="pbe"), grad=False)["energy"] * 2.0
+        chk("D3 실제 호출 — δ 0 = 같은 기하 직접 호출 (Bohr · Ha × 2 = Ry · 2 체 · method 이름이면 ATM 끔)", d3r is not None and abs(d3r[p0["tag"]] - e_ref) < 1e-10)
+        chk("D3 실제 호출 — 열면 분산 인력이 준다 (E_D3(δ 10) > E_D3(δ 0))", d3r is not None and d3r[p10["tag"]] > d3r[p0["tag"]])
+        try:
+            r3d = read(run, want_d3=True)
+            dd = r3d["d3_curve_J_m2"][-1] - r3d["points"][-1]["dE_per_A_J_m2"]
+            want = (d3r[p10["tag"]] - d3r[p0["tag"]]) * RY_EV / A * EV_A2_TO_J_M2
+        except Exception:  # noqa: BLE001
+            dd = want = None
+        chk("D3 실제 호출 — 부 곡선 = PBE + (E_D3(δ) − E_D3(0))/A · 열면 W 가 는다", dd is not None and want is not None
+            and dd > 0 and abs(dd - want) < 1e-9)
     # 음성 1: 한 점 미수렴 → 곡선 없음
     tg = man["points"][5]["tag"]
     good = open(os.path.join(run, tg + ".out")).read()
