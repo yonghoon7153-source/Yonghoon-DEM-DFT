@@ -1013,7 +1013,7 @@ def _md_gate(g, narr):
         L += ["", "| 시각 | 길이 s | 자리 | 문장 |", "|---|---|---|---|"]
         L += [f"| {_mmss(r['t0'])} | {r['dur']} | {r['where']} | {r['line'] or '—'} |" for r in g["runs"]]
     if g["cards"]:
-        L += ["", f"- 장 카드 자리: " + " · ".join(f"{_mmss(c['t0'])} {c['dur']} s{' (레퍼런스보다 김)' if c['long'] else ''}"
+        L += ["", "- 장 카드 자리: " + " · ".join(f"{_mmss(c['t0'])} {c['dur']} s{' (레퍼런스보다 김)' if c['long'] else ''}"
                                              for c in g["cards"])]
     return L
 
