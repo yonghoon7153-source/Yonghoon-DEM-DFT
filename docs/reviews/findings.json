@@ -20642,6 +20642,61 @@
    "opened_in": "docs/reviews/agy_review_wave1e_hold_plan_20261208.md",
    "title": "산술 스크립트 hold_diagnosis_arith_20261208.py L135 — p.relative_to(ROOT) 를 as_posix() 없이 찍어 Windows 에서 S0 줄만 역슬래시로 다름 · 진단 L152 '유지 끝 아래판/위판 = 1.17–1.25 (Mach 0.0025 · 8c)' 의 1.173 은 보고 전용 ⑧ μ0 · μ0.25 네 팔 (① ④ ⑤ ⑥) = 1.242–1.253",
    "note": "우리 확인 = L135 as_posix 없음 · ⑧ 1.1730 · 넷 1.2417–1.2528 · 진단에 정정 표지 (L152) · 스크립트는 그대로 (보관 출력과 짝 · 리눅스에서는 출력 차이 없음) · open"
+  },
+  {
+   "id": "MXB2R-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "MXB2-READ-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-READ-1208 · 리뷰 핀 d64a042f2 · 12-08 반입 = agy 커밋 e2c73d9e8 과 stable patch-id 421d43606ee7 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mixer_b2_readout_block_20261208.md",
+   "title": "판독 블록 mixer_b2_readout.py make_qualifier (L1209–1225) — 실제 MIXER_B2_* in.mixer 를 release 자산 sha256 · deck_meta seed 로만 결속하고, 동봉한 관측기의 rb.read_deck 물리 · CED 대조를 하지 않음 → release.json 의 B2S2C 자산 해시가 U 덱 (ratio 0.1 CED) 을 가리키면 C 역할로 통과 (합성 반례 · rb.read_deck 은 ced_tok 다름을 바로 잡음)",
+   "note": "알려진 한계 (agy · P2) · agy 판단 = 커밋된 release.json (release pin 489e0f0e) 이 in.mixer · deck_meta · STL 셋 해시를 고정하고 obs._frozen_plan · obs.qualify_arrays 가 실제 덱 · 덤프의 시간 격자 · 반지름 · 개수를 보므로 정상 자산에서 무영향 · 닫는 법 = make_qualifier 에 rb.read_deck 대조를 더함 (fr_pair.py 없이 됨) · 우리 확인 = bind (L1215–1225) 가 sha256 · meta seed 만 봄 (소스) · [V1] 출력 재현 (qualifier_accepted_U_deck_as_B2S2C=True · rb_read_deck_ced_match=False · 반례는 가짜 profile) · 확인 안 함 = 다중 시드 덱 재생성 (fr_pair.py 리포 밖) · 판정 GO (새 P1 0) 의 알려진 한계 · 판독 숫자 · 판정 · 자격 무영향 = agy 판단 · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 이 트리 둘 다 · 보관 출력 sha256 = 우리 출력) · 실행 플래그 = 판정 권고대로 --b2s3c na (12-08 밤 비준 그대로) --resumed-log rlc1 --count-rule observer — 1저자 확인 뒤 이 셋으로 start (두 플래그 = 확인 전) · open"
+  },
+  {
+   "id": "MXB2R-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "MXB2-READ-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-READ-1208 · 리뷰 핀 d64a042f2 · 12-08 반입 = agy 커밋 e2c73d9e8 과 stable patch-id 421d43606ee7 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mixer_b2_readout_block_20261208.md",
+   "title": "판독 블록 rlc1_contract (L1271–1327 · RLC-1) — 원 log.liggghts 의 개행 없는 끝줄을 내용 검사 없이 버림 (L1274–1276 · 개행 없는 'ERROR: Lost atoms' 48 B · 'Loop time of' 102 B · 쓰레기 10,000 B 도 수락) · 끝이 UTF-8 중간 절단이면 rlc1_log 가 아닌 UnicodeDecodeError (process) · 단독 호출 때 in.resume 물리 (CED 전부 0) · 넷째 표 마지막 행 = 회전 0 step (1121213) · 재개 Loop procs 1 · 중간 thermo 행 생략을 강제하지 않음",
+   "note": "알려진 한계 (agy · P2) · agy 판단 = 실제 실행 길은 check_controls L1947 이 in.resume sha256 을 재개 기록 (= 커밋된 return.json) 에 고정하고 LIGGGHTS error->all 은 개행 + fflush 를 함께 내며 넷째 표는 ASCII thermo 행이라 재개 세 팔 (B2S3U · B2S4U · B2S4C) 무영향 · 보강 권고 = 버리는 조각이 짧은 ASCII thermo 접두사인지 (ERROR · Loop time of 금지) · in.resume == transform(in.mixer) 대조 · 우리 확인 = L1274–1276 (개행 없으면 길이만 세고 버림) · L1947 sha256 고정 (소스) · [V3] 11 경우 출력 재현 (ACCEPTED 8 · REFUSED 3 · 합성 로그) · 거짓 거부 쪽 = 표 안 WARNING · INFO 줄은 거부 (agy · [V3] 는 WARNING 만 시험 · agy 는 정상 완주 로그에서 가능성 낮다고 봄) ·확인 안 함 = 실제 ibb 묶음 안 log.liggghts · log.resume.liggghts 실물 (agy 도 미확인) · --resumed-log rlc1 을 고르면 이 계약이 재개 세 팔에 쓰인다 · 판정 GO (새 P1 0) 의 알려진 한계 · 판독 숫자 · 판정 · 자격 무영향 = agy 판단 · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 이 트리 둘 다 · 보관 출력 sha256 = 우리 출력) · 실행 플래그 = 판정 권고대로 --b2s3c na (12-08 밤 비준 그대로) --resumed-log rlc1 --count-rule observer — 1저자 확인 뒤 이 셋으로 start (두 플래그 = 확인 전) · open"
+  },
+  {
+   "id": "MXB2R-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "MXB2-READ-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-READ-1208 · 리뷰 핀 d64a042f2 · 12-08 반입 = agy 커밋 e2c73d9e8 과 stable patch-id 421d43606ee7 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mixer_b2_readout_block_20261208.md",
+   "title": "판독 블록 put_x (L1136–1144) · scrub (L1104–1109) — $HOME (HOMES) 만 검사 · 치환하고 단독 사용자 이름 (USER) 은 보지 않음 → 예외 문구에 홈 경로 없이 사용자 이름만 실리면 (예: /scratch/<USER>/…) 위생 정지 없이 JSON 에 기록 (합성 반례)",
+   "note": "알려진 한계 (agy · P2) · agy 판단 = 정상 출력 (readout.json · receipt.json · arms/*.json · SHA256SUMS · out.tgz) 에는 경로 · 사용자 이름이 없음 (시험 G9 통과) · 비정상 예외 길에서만 잠재 노출 · 보강 = 비어 있지 않은 USER 도 치환 · 차단 · 우리 확인 = put_x L1140–1142 = HOMES 만 검사 · scrub L1106–1108 = 넘겨받은 stage 경로 + HOMES 만 치환 (소스) · [V7] 출력 재현 (put_x_wrote_standalone_USER=True · put_x_blocked_HOME=True · 합성 사용자) · 결과 반입 때 우리 위생 검사로 한 번 더 본다 (권고) · 판정 GO (새 P1 0) 의 알려진 한계 · 판독 숫자 · 판정 · 자격 무영향 = agy 판단 · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 이 트리 둘 다 · 보관 출력 sha256 = 우리 출력) · 실행 플래그 = 판정 권고대로 --b2s3c na (12-08 밤 비준 그대로) --resumed-log rlc1 --count-rule observer — 1저자 확인 뒤 이 셋으로 start (두 플래그 = 확인 전) · open"
+  },
+  {
+   "id": "MXB2R-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "MXB2-READ-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-READ-1208 · 리뷰 핀 d64a042f2 · 12-08 반입 = agy 커밋 e2c73d9e8 과 stable patch-id 421d43606ee7 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mixer_b2_readout_block_20261208.md",
+   "title": "판독 블록 aggregate() 보조 플래그 boundary_within_1e9 (L2229) — 두 지표 모두 min(|hi+2|, |lo−2|) < 1e-9 를 써 반대 부호 구간 (군집 CI [+2.0, +2.0] · opposite) 에서 거짓 양성 · 0.0 범주 경계 (접촉 CI [0.0, 0.0]) 는 놓침",
+   "note": "알려진 한계 (agy · P3) · 보조 진단 플래그뿐 — ci95_pp · ci95_exact_t_pp · category · both_practical_directions 산출에 쓰이지 않음 (agy) · 우리 확인 = L2229 식 · 이 키는 그 한 곳에서 쓰기만 하고 도구 안 다른 곳에서 읽지 않음 (grep) · [V6] 출력 재현 (clu_opposite_ci=[2.0, 2.0] boundary_flag=True · att_zero_ci=[0.0, 0.0] boundary_flag=False · 합성 프레임) · 판독 뒤 경계 여부는 category 와 구간 값으로 읽는다 (권고) · 판정 GO (새 P1 0) 의 알려진 한계 · 판독 숫자 · 판정 · 자격 무영향 = agy 판단 · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 이 트리 둘 다 · 보관 출력 sha256 = 우리 출력) · 실행 플래그 = 판정 권고대로 --b2s3c na (12-08 밤 비준 그대로) --resumed-log rlc1 --count-rule observer — 1저자 확인 뒤 이 셋으로 start (두 플래그 = 확인 전) · open"
+  },
+  {
+   "id": "MXB2R-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "MXB2-READ-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-READ-1208 · 리뷰 핀 d64a042f2 · 12-08 반입 = agy 커밋 e2c73d9e8 과 stable patch-id 421d43606ee7 같음) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mixer_b2_readout_block_20261208.md",
+   "title": "판독 블록 cmd_start · cmd_job 운영 경계 — (a) sbatch 실패 뒤 같은 초에 start 를 다시 부르면 run.mkdir() (L1701) 이 처리 안 된 FileExistsError (b) sbatch 타임아웃 24 h (L1715) (c) 팔 한도 ARM_TIMEOUT_S (5 h 15 m) 에서 p.kill() (SIGKILL · L2286–2287) 이 cmd_arm 의 TemporaryDirectory (L2009 · run/stage/) 정리를 건너뛰어 임시 파일이 남음 (agy 어림 2–3 GB · out.tgz 에는 없음)",
+   "note": "알려진 한계 (agy · P3) · 운영 편의 · 디스크 정리 — 판독 숫자 · 판정 · 자격 무영향 (agy) · 우리 확인 = L1701 · L1715 · L2009 · L2286–2287 (소스) · [V4] 는 같은 이름 mkdir 두 번의 FileExistsError 만 보임 (cmd_start 자체는 부르지 않음) · 실행 때 = start 가 FileExistsError 로 멈추면 1 초 뒤 다시 · 팔이 한도에 걸리면 run/stage/ 를 손으로 지움 (권고 · 1저자) · 판정 GO (새 P1 0) 의 알려진 한계 · 판독 숫자 · 판정 · 자격 무영향 = agy 판단 · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 이 트리 둘 다 · 보관 출력 sha256 = 우리 출력) · 실행 플래그 = 판정 권고대로 --b2s3c na (12-08 밤 비준 그대로) --resumed-log rlc1 --count-rule observer — 1저자 확인 뒤 이 셋으로 start (두 플래그 = 확인 전) · open"
   }
  ]
 }
