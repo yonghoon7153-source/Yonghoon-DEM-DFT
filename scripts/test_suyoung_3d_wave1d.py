@@ -149,7 +149,8 @@ def _make_synthetic_w1d_receipt(
         nonfinite_count=0,
         ke_am_over_wext_target=ke_am,
         ke_se_over_wext_target=ke_se,
-        voxel_downsample=1,
+        # W1DE-P201: mirror the real producer receipt — the voxel downsample factor lives ONLY at
+        # voxel_load.downsample_used (run_am_3way_benchmark writes no top-level voxel_downsample key).
         voxel_load=dict(
             am_vox_source="deformed_mpm_points",
             se_percolating=True,
@@ -158,6 +159,7 @@ def _make_synthetic_w1d_receipt(
             tau2_bulk_fv=tau2,
             a_real_over_a_am=0.35,
             vox_grid=[nx, nx, 68],
+            downsample_used=1,
         ),
         verdict=dict(u4_real_load_verified=True),
         status="AM_3WAY_PASS",
@@ -373,6 +375,100 @@ class TestWave1DDensityAndEvaluators(unittest.TestCase):
         self.assertAlmostEqual(tlog["geom_mean"], exp_gmean, places=3)
         self.assertAlmostEqual(tlog["ln_std"], exp_lstd, places=3)
         self.assertAlmostEqual(tlog["max_over_min"], 140.94 / 18.22, places=3)
+
+
+_W1D_ARCHIVE = _THIS_DIR.parent / "docs" / "data" / "suyoung_3d_wave1d_ibb_20261207"
+_RECONTACT_LINKED_TECH = ("_status_not_pass:'AM_3WAY_INCOMPLETE'", "_u4_real_load_verified_not_true")
+
+
+def _load_w1d_archive_arm(arm_name: str) -> dict:
+    return json.loads((_W1D_ARCHIVE / f"{arm_name}.json").read_text(encoding="utf-8"))
+
+
+class TestW1DEP201DownsampleField(unittest.TestCase):
+    """W1DE-P201 (12-08 ledger, agy label W1D-EVAL-P2): the producer writes the voxel downsample factor
+    ONLY at voxel_load.downsample_used; the Wave 1D evaluator read a top-level voxel_downsample key that
+    real receipts never carry, so every real arm got a spurious TECH_ERROR reason.  Fix = read the real
+    field, fail-closed (missing / bool / float / str / != 1 stays a technical error)."""
+
+    @staticmethod
+    def _qc_tech(arm: dict) -> list[str]:
+        tech: list[str] = []
+        w1d._check_w1d_arm_qc("arm", arm, tech, [], [])
+        return tech
+
+    def test_p201_real_field_only_is_accepted(self):
+        """Minimal record with the field only at voxel_load.downsample_used == 1 -> no downsample reason."""
+        arm = _make_synthetic_w1d_receipt("w1d_m3_mu25_v0025_s101")
+        self.assertNotIn("voxel_downsample", arm)
+        self.assertEqual(arm["voxel_load"]["downsample_used"], 1)
+        tech = self._qc_tech(arm)
+        self.assertEqual([r for r in tech if "downsample" in r], [], tech)
+
+    def test_p201_missing_field_stays_tech_error(self):
+        """Missing voxel_load.downsample_used stays a technical error (fail-closed) in QC and in the gate."""
+        arm = _make_synthetic_w1d_receipt("w1d_m3_mu25_v0025_s101")
+        del arm["voxel_load"]["downsample_used"]
+        tech = self._qc_tech(arm)
+        self.assertIn("missing:arm.voxel_load.downsample_used", tech)
+        a_vh = _make_synthetic_w1d_receipt("w1d_m3_mu25_v00125_s101", ke_am=0.0007, ke_se=0.00015)
+        res = w1d.evaluate_w1d_quasistatic_gate(arm, a_vh, pair_role="primary_mu25", require_exact_arm_names=True)
+        self.assertEqual(res["outcome_class"], "TECH_ERROR")
+        self.assertTrue(any("downsample" in r for r in res["technical_error_reasons"]))
+
+    def test_p201_downsample_not_1_still_rejected(self):
+        """downsample_used != 1 (or bool / float / str / negative / None) is rejected; a stale top-level
+        voxel_downsample=1 must not mask a bad real field (the pre-fix code read only the top-level key)."""
+        for bad in (2, 0, -1, True, 1.0, "1", None):
+            arm = _make_synthetic_w1d_receipt("w1d_m3_mu25_v0025_s101")
+            arm["voxel_load"]["downsample_used"] = bad
+            tech = self._qc_tech(arm)
+            self.assertTrue(any("downsample" in r for r in tech), f"downsample_used={bad!r} accepted: {tech}")
+        arm = _make_synthetic_w1d_receipt("w1d_m3_mu25_v0025_s101")
+        arm["voxel_downsample"] = 1
+        arm["voxel_load"]["downsample_used"] = 2
+        tech = self._qc_tech(arm)
+        self.assertTrue(any("downsample" in r for r in tech), f"stale top-level key masked downsample_used=2: {tech}")
+
+    def test_p201_archived_wave1d_receipts_schema(self):
+        """Schema contract on the 10 archived Wave 1D producer receipts: no top-level voxel_downsample key,
+        voxel_load.downsample_used == 1 on 10/10, and the fixed QC raises no downsample reason."""
+        names = sorted(w1d.WAVE1D_REGISTERED_ARMS)
+        self.assertEqual(len(names), 10)
+        for nm in names:
+            arm = _load_w1d_archive_arm(nm)
+            self.assertNotIn("voxel_downsample", arm, nm)
+            self.assertEqual(arm["voxel_load"].get("downsample_used"), 1, nm)
+            tech = self._qc_tech(arm)
+            self.assertEqual([r for r in tech if "downsample" in r], [], f"{nm}: {tech}")
+
+    def test_p201_fix_does_not_rejudge_wave1d(self):
+        """Guard (NOT a re-judgment): the 1st author recorded Wave 1D = TECH_ERROR from the archived evals/
+        outputs (12-08).  With the field fix the five registered evaluations on the archived receipts stay
+        TECH_ERROR, and the only technical reasons left are the recontact-linked ones (status
+        AM_3WAY_INCOMPLETE / u4_real_load_verified false).  A Wave 1E recontact rule must not leak here."""
+        a = {nm: _load_w1d_archive_arm(nm) for nm in w1d.WAVE1D_REGISTERED_ARMS}
+        results = {}
+        for role, (nv, nvh, _cls) in w1d.WAVE1D_QS_REGISTERED_PAIRS.items():
+            results[f"qs_{role}"] = w1d.evaluate_w1d_quasistatic_gate(
+                a[nv], a[nvh], pair_role=role, require_exact_arm_names=True
+            )
+        results["grid_shift"] = w1d.evaluate_w1d_grid_shift(
+            a["w1d_m3_mu25_v0025_s101"], a["w1d_m3_mu25_v0025_8c"], a["w1d_m3_mu25_v0025_6c_sh05"],
+            shifted_8c=a["w1d_m3_mu25_v0025_8c_sh05"], require_exact_arm_names=True,
+        )
+        results["seeds"] = w1d.evaluate_w1d_multiseed_summary(
+            [a["w1d_m3_mu25_v0025_s101"], a["w1d_m3_mu25_v0025_s202"], a["w1d_m3_mu25_v0025_s303"]],
+            require_exact_arm_names=True,
+        )
+        self.assertEqual(len(results), 5)
+        for key, res in results.items():
+            self.assertEqual(res["outcome_class"], "TECH_ERROR", key)
+            tech = res["technical_error_reasons"]
+            self.assertTrue(tech, key)
+            for r in tech:
+                self.assertTrue(r.endswith(_RECONTACT_LINKED_TECH), f"{key}: unexpected technical reason {r!r}")
+        self.assertEqual(results["grid_shift"]["diagnostic_8c_shift"]["tech_reasons"], [])
 
 
 if __name__ == "__main__":
