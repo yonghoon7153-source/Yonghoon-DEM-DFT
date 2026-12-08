@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "arm_name": "w1e_m3_mu25_v00125_8c_s101",
+  "completion_class": "PASS",
+  "unload_side_status": "REPORT_ONLY",
+  "recontact_only_incomplete": false,
+  "auto_rerun_on_recontact": false,
+  "dens_gen": "lab20261014",
+  "state_npz_sha256": "bec1b5da9c09e3ccc3475bad007090fe9e5df872b8580a1813ab784bb1c3e69c",
+  "fail_reasons": [],
+  "recontact_summary": {
+    "report_only": true,
+    "used_in_judgment": false,
+    "summary_status": "OK",
+    "first_detach_step": 349220,
+    "final_detach_step": 349220,
+    "recontact_interval_upper_bound_substeps": null,
+    "post_first_detach_rows_above_thr": 0,
+    "max_sampled_p_peak_after_first_detach_gpa": null,
+    "recorded_detection_p_peak_gpa": 0.0,
+    "p_top_unload_end_gpa": 7.1e-05,
+    "p_bot_unload_end_gpa": 0.001672,
+    "detach_confirm_steps_target": 660,
+    "trace_detach_rows": 1,
+    "trace_consistent_with_receipt": true,
+    "trace_stride_substeps": 300,
+    "trace_value_rounding_decimals": 5,
+    "detach_threshold_gpa": 0.0001,
+    "step_basis": "trace global step = load + hold + unload substeps (receipt detach_step is unload-local)",
+    "notes": []
+  }
+}

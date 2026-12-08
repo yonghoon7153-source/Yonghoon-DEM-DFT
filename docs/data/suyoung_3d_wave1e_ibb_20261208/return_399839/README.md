@@ -15,3 +15,8 @@
 | 보고 전용 6c (⑦) | RECONTACT_ONLY_INCOMPLETE (규칙 (나) 가 받는 꼴 · 탈압 쪽 UNLOAD_RECONTACT_HOLD) | 관문에 안 들어감 |
 
 - 표지: physics_result false · stage3_go false · three_dimensional_go false · "개발 자료 · GPU 첫 실행".
+
+## 팔별 VERIFY (JSON + npz · 12-08 밤)
+
+- npz ① ② ③ ④ 를 1저자가 올림 · sha256 = collect 화면과 넷 다 같음 (① 7b2191348798… · ② bec1b5da9c09… · ③ 30dfead2e1a7… · ④ f851e98c44df…) · npz 는 리포 밖 (266–521 MB).
+- `VERIFY_WAVE1E_ARM` 넷 = verified true · completion PASS · rc 0 (출력 = verify/ 폴더) → 기술 대조 통과 · 위 관문 결과 그대로.
