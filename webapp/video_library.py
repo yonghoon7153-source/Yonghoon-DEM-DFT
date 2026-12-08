@@ -509,6 +509,71 @@ def public_refs(script_md):
     return out
 
 
+#: 화면 출처 ⊂ 참고 문헌 (AVI 스킬 §16 #10 · hj01 인계 교훈 행 16 — 시청자 대본의 참고 문헌이 화면 출처를 따라가지 않았다).
+#: 화면 출처 줄 (장면 파일의 type 'source' 개체) 의 인용 = 연도 ('(2004' · '외 2009' · 'JKR 1971') 와 그 앞 (앞 연도 뒤부터) 의 영문 성 ·
+#: 대문자 약칭.  참고 문헌 줄 (public_refs) = 저자 칸 (첫 ', ' 앞) 의 영문 성 · 성 첫 글자 약칭 (Johnson · Kendall · Roberts = JKR) ·
+#: 괄호 안 연도 · '같은 저자' = 앞 줄의 저자.  인용 하나 = 같은 연도의 참고 문헌 줄에 성 · 약칭 하나가 맞으면 덮임.
+SOURCE_REFS = 'source_refs/1'
+_CITE_YEAR = re.compile(r'\(\s*((?:19|20)\d{2})(?!\d)|(?<=[외A-Za-z])\s+((?:19|20)\d{2})(?!\d)')
+_CITE_NAME = re.compile(r"[A-Z][a-z][A-Za-z'\-]*|(?<![A-Za-z])[A-Z]{2,5}(?![A-Za-z])")
+_REF_LEAD = re.compile(r'^\s*(?:\d{1,3}[.)]|[-*+])\s+')
+
+
+def _ref_entries(refs):
+    out, prev = [], set()
+    for ln in refs or []:
+        s = _REF_LEAD.sub('', ln).replace('*', '')
+        bib = s.split(' — ', 1)[0].split(' · doi', 1)[0]
+        years = {int(y) for y in re.findall(r'\(\s*((?:19|20)\d{2})(?!\d)', bib)}
+        authors = re.split(r',\s', bib, maxsplit=1)[0]
+        names = [n for n in re.findall(r"[A-Z][a-z][A-Za-z'\-]*", authors)]
+        if not names and '같은 저자' in authors:
+            names = list(prev)
+        prev = names
+        acro = ''.join(n[0] for n in names) if len(names) >= 2 else None
+        out.append(dict(years=years, names={n.lower() for n in names}, acro=acro))
+    return out
+
+
+def screen_citations(text):
+    """화면 출처 줄 하나 → [(연도, {이름}, 표시 글)]."""
+    out, last = [], 0
+    s = str(text or '')
+    for m in _CITE_YEAR.finditer(s):
+        y = int(m.group(1) or m.group(2))
+        names = set(_CITE_NAME.findall(s[last:m.start()]))
+        lab = next((n for n in _CITE_NAME.findall(s[last:m.start()])), '?')
+        out.append((y, names, f'{lab} {y}'))
+        last = m.end()
+    return out
+
+
+def source_refs_check(scenes, script_md):
+    """장면 파일 · 제작 대본 → dict(schema, ok, sources, citations, refs, missing [shot · cite], no_cite [shot]).
+    ok = 화면 출처 줄의 인용이 다 참고 문헌 목록 (public_refs — 시청자 대본에 들어가는 그 줄) 에 있다."""
+    refs = public_refs(script_md)
+    ents = _ref_entries(refs)
+    n_src = n_cite = 0
+    missing, no_cite = [], []
+    for sc in (scenes or {}).get('scenes') or [] if isinstance(scenes, dict) else []:
+        for sh in sc.get('shots') or [] if isinstance(sc, dict) else []:
+            for e in sh.get('elements') or [] if isinstance(sh, dict) else []:
+                if not isinstance(e, dict) or e.get('type') != 'source':
+                    continue
+                n_src += 1
+                cites = screen_citations(e.get('text'))
+                if not cites:
+                    no_cite.append(sh.get('id'))
+                for y, names, lab in cites:
+                    n_cite += 1
+                    low = {n.lower() for n in names}
+                    hit = any(y in r['years'] and (low & r['names'] or (r['acro'] and r['acro'] in names)) for r in ents)
+                    if not hit:
+                        missing.append(dict(shot=sh.get('id'), cite=lab))
+    return dict(schema=SOURCE_REFS, ok=not missing, sources=n_src, citations=n_cite, refs=len(refs), missing=missing,
+                no_cite=sorted({x for x in no_cite if isinstance(x, str)}))
+
+
 def viewer_script(scenes, script_md=None, *, title=None, subtitle=None, series=None):
     """장면 파일 (+ 제작 대본) → 시청자 대본 md 글 (공개판의 script.md · 1저자 11-25 Q2 (가)).
 
@@ -905,6 +970,10 @@ def package_episode(ep_dir, ep_id, out_zip, *, internal=False, video=None, title
         man['excluded'] = excluded
         if chapter_lead is not None:
             man['chapter_lead_s'] = chapter_lead
+    #  화면 출처 ⊂ 참고 문헌 (AVI 스킬 §16 #10 · hj01 교훈 행 16) — 장면 파일 = 원본 · 참고 문헌 = 제작 대본의 그 절 (시청자 대본에 들어가는 줄)
+    src_chk = source_refs_check(got['scenes']['obj'] if 'scenes' in got and isinstance(got['scenes']['obj'], dict) else {},
+                                got['script']['txt'] if 'script' in got else None)
+    man['source_check'] = src_chk
     pc = public_check(texts + [('episode.json', _head_text(man))], deny=deny, repo_root=repo_root)
     if pc.get('deny_list'):
         pc['deny_list']['lists'] = deny_meta
@@ -918,6 +987,12 @@ def package_episode(ep_dir, ep_id, out_zip, *, internal=False, video=None, title
         raise BundleError('공개판인데 판 대조를 다 재지 못했다 — ' + ' · '.join(bc['not_measured'])
                           + ' (공개판은 ffprobe 로 잰 MP4 길이 · 시간표 · 자막 · 장면 파일이 다 있어야 꾸린다 · '
                             '--no-probe 와 미측정 기록은 검토 후보 (--internal) 만)')
+    if not internal and not src_chk['ok']:
+        miss = src_chk['missing']
+        head = ('참고 문헌 목록이 없다 (제작 대본의 "## 참고 문헌" 절)' if not src_chk['refs'] else '화면 출처 줄의 인용이 참고 문헌 목록에 없다')
+        raise BundleError(f'{head} — 화면 출처 인용 {len(miss)} 곳: ' + ' · '.join(f"{x['shot']} {x['cite']}" for x in miss[:8])
+                          + (f' 외 {len(miss) - 8}' if len(miss) > 8 else '')
+                          + ' (시청자 대본의 참고 문헌이 화면 출처를 따라가게 · 제작 대본 참고 문헌 절에 그 서지를 넣는다)')
     check_manifest(man)
     out = Path(out_zip)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -1037,6 +1112,11 @@ def check_manifest(man):
     bc = man.get('build_check')
     if bc is not None and not (isinstance(bc, dict) and bc.get('ok') is True):
         raise BundleError('episode.json 의 build_check 꼴 (판 대조 기록이 통과가 아니다)')
+    sc_ = man.get('source_check')                       # 12-08 · 없으면 옛 꾸러미 (그대로 받는다) · 있으면 꼴 · 공개판 = 통과
+    if sc_ is not None and not (isinstance(sc_, dict) and isinstance(sc_.get('ok'), bool)):
+        raise BundleError('episode.json 의 source_check 꼴')
+    if sc_ is not None and man['visibility'] == 'public' and sc_.get('ok') is not True:
+        raise BundleError('공개판인데 화면 출처 ⊂ 참고 문헌 기록이 통과가 아니다')
     if isinstance(bc, dict) and 'not_measured' in bc and not (
             isinstance(bc['not_measured'], list) and len(bc['not_measured']) <= len(BUILD_CMP)
             and all(isinstance(x, str) and 0 < len(x) <= 80 for x in bc['not_measured'])):
