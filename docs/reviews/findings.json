@@ -20230,7 +20230,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 [관찰]) → 12-08 다시 셈으로 확인 (본 세션 · agy ZIP AGY_REQ03B-TRACES-1208 의 QC 칸 · 둘이 따로 셈 · 같음 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 횡/종 응력비 QC 의 분자 (c_pvir) 를 빈 z 여유 6 µm 를 포함한 LAMMPS 상자 부피 lx·ly·(Lz_bed+6) 로 나눴다 (분모 σ_zz = 판 힘 / L0²) — 침대 부피로 다시 셈 (보고 × (Lz_bed+6)/Lz_bed · 배율 1.56 (L12) · 1.284 (L24)) = 최대 0.954 → 1.489 % · 1 % 넘는 런 0/54 → 35/54 · 러너 기록 lateral_control_unmet 0/54 와 RQ3B2-P201 메모 'QC 54/54 · 최대 0.954 %' 는 상자 기준이라 틀림",
-   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1.00–1.01 % 사이 런 0 = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1"
+   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1 % 위 최소 1.099 % · 1 % 아래 최대 0.989 % = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1"
   },
   {
    "id": "REQ3-03",
