@@ -1038,7 +1038,7 @@ def _md_loud(lo):
     L = ["", "## 문장 세기", "",
          f"> 스킬 §7-2 ② · hj01 교훈 행 9 · 문장 LUFS (400 ms 블록 · K 가중 · 유효 블록 < {ru['min_blocks']} = 미측정) · 청취 후보 = 이웃 두 문장 "
          f"평균과의 차 ≥ {ru['listen_lu']:g} LU (잠정 · 일괄 평탄화 금지) · 창 규칙 = 앞뒤 {ru['window_n']} 문장 중앙값 ± {ru['window_lu']:g} LU 밖 → "
-         "이득 **제안만** (`audio/line_gain_proposal.json` · 그 판 sha256 · 적용 = 1저자 · 들어 본 뒤 `audio_in/line_gain.json` 으로)", "",
+         "이득 **제안만** (이 폴더의 `line_gain_proposal.json` · 그 판 sha256 · 적용 = 1저자 · 들어 본 뒤 audio_in 폴더의 `line_gain.json` 으로)", "",
          f"- 잰 문장 {s['line_lu_n']} · 문장 세기 표준편차 {s['line_lu_sd']} LU · 이웃 차 중앙 / p90 / 최대 {s['line_lu_nb_med']} / "
          f"{s['line_lu_nb_p90']} / {s['line_lu_nb_max']} LU (기준 ep01 v3.4 = 0.85 / 2.07 / 3.36 · hj01 인계 §5 · 잣대가 다를 수 있음) · "
          f"청취 후보 {s['line_lu_listen']} · 이득 제안 {s['line_lu_proposals']}"]
@@ -1055,7 +1055,7 @@ def _md_loud(lo):
 def _md_listen(li):
     L = ["", "## 듣기 목록", "",
          f"> hj01 교훈 행 12 · 스킬 §7-2 · {li['rules']['note']} · 줄 안 높이 폭 · 쉼표 없는 자리 쉼 (≥ {li['rules']['nocomma_pause_s']:g} s) = 상위 "
-         f"{li['top_n']} · 세기 튐 · 이득 · 저자 지적 ({li['marks']}) · 파일 `audio/listen_list.json`", ""]
+         f"{li['top_n']} · 세기 튐 · 이득 · 저자 지적 ({li['marks']}) · 파일 = 이 폴더의 `listen_list.json`", ""]
     L += [f"- 미측정: {x}" for x in li["not_measured"]]
     if li["items"]:
         L += ["", "| 시각 | 문장 | 왜 | 처분 |", "|---|---|---|---|"]
