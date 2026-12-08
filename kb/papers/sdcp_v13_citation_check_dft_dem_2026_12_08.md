@@ -182,4 +182,8 @@ evidenceScope: single-source
     · 사용자 12-08 *'이걸 reference로 해도 되긴 해?'* → 맞는 절반은 양의 정의뿐이다. 세는 규칙은 **반대**다: Pinson 은 실제로 닿은 것만 셌고 근접접촉은 뺐다 (digest p.3 *'the real contact results'* · 액교가 보이는 쌍을 다 세지 않는다).
       0.15 µm 껍질 세기는 닿지 않은 근접 개체까지 넣는다 ⇒ '방법 출처' 로 읽히면 안 맞고, 'AM 하나당 CA 접촉 수' 라는 양의 일반 정의로만 반만 맞는다.
     · 사용자 12-08 *'되면 ok이고'* → 양의 정의 출처로는 쓸 수 있다고 답했다 (반만 맞음 그대로) · 원고 목록을 실제로 바꾸는 것은 원고 쪽 몫이다.
+    · ✅ **사용자 PDF 로 확인** (12-08 · sha256 c9838396396b21ff620d27294d331e7d8076651fb2216dab9cbb3d5ab3a43798 · 7 쪽 = IOP 표지 1 + 본문 457–462 · 저장소에 안 둔다):
+      p. 457 §1 *'The coordination number, or number of contact points per particle'* (글자 추출) ·
+      p. 458 (페이지 그림으로 봤다) 왼쪽 *'distinguish near from real contacts'* · *'True contacts form a ring with a clear centre of steel visible while near contacts form a continuous filled circle of shellac'* · §3 첫 줄 *'The analysis will be focused on the real contact results.'* ·
+      오른쪽 *'large-to-large (C_ll), large-to-small (C_ls), small-to-large (C_sl), and small-to-small (C_ss) contacts'* · *'the so-called partial mean coordination number [22]'* ⇒ digest 인용과 같다 · 판정 그대로 (반만 맞음 · 근접접촉을 빼고 센다).
     [56] 은 원고에 한 번 ([55,56] · ¶101) → 목록의 [56] 만 바꾸면 번호 그대로 · 곁: OC22 (arXiv 2206.08917 Table 18 · 부록 표) 도 Ni 6.2 를 'MP 값' 으로 싣는다.
