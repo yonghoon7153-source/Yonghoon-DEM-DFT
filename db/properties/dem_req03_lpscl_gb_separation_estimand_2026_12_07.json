@@ -105,6 +105,18 @@
    "state": "amended (결과 전)",
    "by": "사용자 (AskUserQuestion '같은 입력 · 3090 두 장')",
    "note": "개정 1 — G0 갈래 · 기계만 두 장 · 398789 는 기록"
+  },
+  {
+   "at": "2026-12-08",
+   "state": "proposed (결과 전 개정 2)",
+   "by": "claude",
+   "note": "개정 2 — 판독 출력만 (ΔE_UBER · 잔차 · in_fit · RMSE 둘 · 구조 메타 · δ_c 두 정의 · 요약 CSV · G4 실패 시 UBER 칸 비움 · D3 포함) · 게이트 · 판정 식 그대로 · 판독 0 건 · 사용자 비준 대기"
+  },
+  {
+   "at": "2026-12-08",
+   "state": "amended (결과 전)",
+   "by": "사용자 (AskUserQuestion '비준 — 이대로')",
+   "note": "개정 2 비준 — 판독 출력만 · 게이트 · 판정 식 그대로 · 판독 0 건 · 결정 D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs active"
   }
  ],
  "⏩_제출_블록_2026_12_07 (비준 뒤 · 계산 0 건)": {
@@ -146,5 +158,22 @@
   "watch": "watch -n 30 'VERDICT=none bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh 398866'",
   "값": "아직 안 봄 (판독은 사용자가 부를 때)",
   "옛_잡": "398789 (한 장 · G0 멈춤) 폴더는 기록으로만"
+ },
+ "⏩_개정_2_2026_12_08_결과_전 (판독 출력 · DEM 12-08 답)": {
+  "상태": "proposed — 사용자 비준 대기 (비준되면 이 칸은 그대로 두고 status_history 에 줄을 더한다)",
+  "무엇이_있었나 (기록 · 값 판독 0 건)": "DEM 쪽 12-08 답 (DEM 1저자 = 사용자 · 사용자가 넘김) — §6 다섯 항: ① K_n 기준 = 결정 탄성 (E 22.06 GPa) · Song 2025 펠릿 E 4.7 GPa 는 검증 비교로만 · DEM 펠릿 E_eff 와의 약 2.7 배 차이는 모델 한계로 보고 ② DEM 입력은 W 하나 (T_n,max^int · K_n^int 는 넣지 않는다) ③ W_sep^rigid 는 트랙 B 가 훑은 W 범위 (0.11–1.02 J/m²) 안의 자리로 보고 · Xie 이완 0.28 의 자리도 · 강체 / 이완 중 어느 쪽인지는 2 단계 뒤 ④ δ_c 는 두 정의를 섞지 않는다 (카드 δ_c99 = 6.638 l ↔ DEM 선형-취성 δ_c = T_n,max / K_n) · 결과 표에 따로 ⑤ θ 의존은 못 낸다고 요청자에게 보고 — 그리고 '결과 (CSV · JSON) 는 판정 뒤 1저자를 거쳐 · ΔE_UBER 열 · RMSE · 구조 메타가 함께'. 원문 = 허브 kb/projects/dem_request03_lpscl_gb_2026_12_07.md §8. ibb 398866 은 도는 중 · 판독 0 건.",
+  "근거_요청 (비준 아님)": "DEM 12-08 답의 요청 ('말씀하신 ΔE_UBER 열 · RMSE · 구조 메타가 함께 들어가면 좋겠습니다' · '결과 표에 두 정의를 따로 적어 주시면 좋겠습니다' · 'DEM 입력은 W 하나만 받습니다') — 12-07 회신에서 낸 제안의 답이다. 이 개정의 비준은 사용자에게 따로 묻는다 (W_ad (DEM 협업) 트랙 1저자 = 사용자).",
+  "바뀌는_것 (판독 출력만)": {
+   "점_CSV (--csv)": "delta_A · dE_per_A_J_m2 · dE_uber_J_m2 · resid_J_m2 (= 원자료 − UBER) · in_fit (δ ≤ 6 Å 면 1 · 아니면 0) · T_num_GPa · T_uber_GPa — 옛 판 열 넷에 셋을 더했고 순서가 바뀌었다 · ASCII",
+   "요약_CSV (새 · --summary_csv)": "한 줄 한 양 — quantity · value · unit · definition · dem_input · dem_input 'yes' 는 W_sep_rigid 한 줄 (DEM 답 ②) · T_n_max_int · K_n_int 는 'no' (참고 값) · δ_c 는 delta_c99 (카드 정의 6.638 l) 와 delta_c_lin (DEM 선형-취성 T_n,max / K_n = l/e) 두 줄 (DEM 답 ④) · 열세 줄 · ASCII",
+   "JSON (--json)": "UBER 에 RMSE 둘 (맞춤 구간 δ ≤ 6 Å · 주 점 전체) · n_fit · delta_c_lin_A · G4 기록에 RMSE_fit · n_fit · fit_dmax_A · 구조 메타 (manifest 그대로: 이름 · 원본 파일 · 원본 sha256 · 공개 저장소 @ 커밋 · 원자 수 · 조성 · 넓이 · c0 · 여는 입계 + 쌍정형 · 없는 키는 'missing' 에 이름) · 계산 조건 (manifest settings) · k (주 · 탐침) · 정의표 (요약 CSV 와 같은 표 · 점 CSV 열 정의) · DEM 입력 표시 · report_schema · read_decision",
+   "카드_G4_문구에_맞춤 (도구가_어긋나_있었다)": "G4 를 못 넘으면 점마다 dE_uber · resid · T_uber 와 UBER 요약 줄을 비운다 — 옛 도구는 G4 실패에도 T_uber 를 점마다 냈다 (카드 '못 넘으면 UBER 칸은 맞춤 실패 · 원자료 표만' 과 어긋남) · in_fit 는 맞춤에 쓴 점 표시라 남긴다 · D3 부 곡선의 UBER 도 같은 R² 문턱으로 비운다 (옛 도구는 D3 맞춤을 문턱 없이 냈다)"
+  },
+  "안_바뀌는_것": "보고량 (§2 정의 · W_sep^rigid = ΔE(10 Å)/A) · 게이트 G0–G5 와 k 탐침 문턱 · 판정 식 (verdict 가 보는 게이트) · 맞춤 방법 (δ ≤ 6 Å 점 · l 격자 0.05–5 Å 를 0.0005 Å 간격) · 입력 17 개 · pseudo · 실행기 · 감시 · 개정 1 (기계). 개정 1 의 '안 바뀌는 것' 에 든 판독 도구는 이 개정이 출력 칸만 바꾼다.",
+  "§2_보고_꼴_읽는_법": "§2 '보고_꼴' · §6 원문은 봉인 그대로 둔다 — 이 개정이 비준되면 위 '바뀌는_것' 의 열 · 줄이 보고 꼴이다 (§6 'CSV + UBER 넷 + 메타' 의 CSV = 점 CSV + 요약 CSV).",
+  "도구": "tools/wad/gb_rigid_separation.py (sha256 90dc2c1f10b7960745953e1faecb4a78fff7ca8250504e0062d8e9c6c3501bc8) · selftest 52 (음성: 맞춤 구간 점 흔들기 → RMSE 맞춤 · 그 점 잔차 · 구간 밖 점 흔들기 → RMSE 전체만 · 맞춤 실패 → UBER 칸 비움 · 고원 실패 → 요약에 하한만 · 곡선 없음 → CSV 안 씀 · manifest 키 없음 → missing · D3 맞춤 실패 → D3 UBER 비움) · 변이 16 다 빨강",
+  "값": "판독 0 건 · W_sep 0 건 — 출력 칸만 정한 결과 전 개정이다 (게이트 · 판정 식을 안 건드리므로 값을 본 뒤라도 판정을 움직일 수 없다).",
+  "판독 (사용자가 부를 때)": "python3 tools/wad/gb_rigid_separation.py read --dir <계산 폴더> --json <결과.json> --csv <점.csv> --summary_csv <요약.csv> [--d3] — 그 판 도구로 읽는지는 sha256 으로 확인한다 (위 '도구').",
+  "못_하는_것": "δ_c 두 정의는 맞춘 l 에서 나온다 (원자료에서 0.99 W 지점을 따로 찾지 않는다) · RMSE 는 맞춤 품질이지 오차막대가 아니다 · 구조 메타는 manifest 를 옮긴다 (원본 sha256 을 다시 재지 않는다) · dem_input 표시는 DEM 답을 옮긴 것이다 (도구가 판단하지 않는다)."
  }
 }

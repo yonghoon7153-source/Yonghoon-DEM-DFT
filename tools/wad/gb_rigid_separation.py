@@ -4,8 +4,16 @@
 카드 = db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json (결과 전 규칙 · 게이트 G0–G5 · k 탐침).
 
   prepare --src <Xie JSON> --name 010_0.25 --out <dir> [--ref_wad 0.2817]   → NN_<tag>.in · manifest.json · SHA256SUMS · PSEUDO_SHA256
-  read    --dir <dir> [--json out.json] [--csv out.csv] [--d3]                 → 게이트 · W_sep^rigid · UBER (사용자가 판독을 부를 때만)
+  read    --dir <dir> [--json out.json] [--csv out.csv] [--summary_csv out.csv] [--d3]
+                                                                               → 게이트 · W_sep^rigid · UBER (사용자가 판독을 부를 때만)
   --selftest                                                                   → 양성 + 음성 경로
+
+판독 출력 (결과 전 개정 2 · 2026-12-08 · DEM 12-08 답 · D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs):
+  · --csv (점마다): delta_A · dE_per_A_J_m2 · dE_uber_J_m2 · resid_J_m2 (= 원자료 − UBER) · in_fit (δ ≤ 6 Å 면 1) · T_num_GPa · T_uber_GPa
+  · --summary_csv (한 줄 한 양): quantity · value · unit · definition · dem_input — dem_input 'yes' 는 W_sep_rigid 하나 (DEM 은 W 하나만 받는다)
+  · --json: 게이트 · W_sep^rigid · UBER (W · l · R² · RMSE 맞춤 구간 / 전체 · T_n,max^int · K_n^int · δ_c 두 정의) · 구조 메타 · 계산 조건 · k · 정의표
+  · G4 (R² ≥ 0.99) 를 못 넘으면 dE_uber · resid · T_uber 칸과 UBER 요약 줄을 비운다 — 원자료 표만 (in_fit 는 맞춤에 쓴 점 표시라 남긴다).
+    D3 부 곡선의 UBER 도 같은 문턱으로 비운다 (개정 2 전에는 D3 맞춤을 문턱 없이 냈다).
 
 정의 (카드 §2):
   · 셀 c → c + δ (데카르트 좌표 그대로) — 셀 경계 (z = 0 ≡ c) 의 입계 하나만 δ 만큼 벌어진다 · 셀 가운데 입계는 그대로.
@@ -19,8 +27,13 @@
   · QE 숫자가 옳은지는 모른다 — 수렴 · 잔류 힘 · 고원 · 맞춤 품질 · 부호 게이트만 본다.
   · c 가 a·b 면에 수직이 아닌 셀은 거부한다 (δ 를 법선 방향으로 정의할 수 없다).
   · D3 는 simple-dftd3 (`dftd3`) 가 있을 때만 — 없으면 'D3 없음' 으로 적고 PBE 만.
+  · δ_c 두 정의는 맞춘 l 에서 나온 값이다 — 원자료 곡선에서 0.99 W 지점을 따로 찾지 않는다.
+  · RMSE 는 맞춤 품질이지 오차막대가 아니다 (DFT 설정 · 구조 선택에서 오는 차이를 담지 않는다).
+  · 구조 메타는 manifest 를 옮겨 적는다 — 원본 구조의 sha256 을 다시 재지 않는다 (prepare 때 잰 값) · 없는 키는 'missing' 에 이름으로 남긴다.
+  · dem_input 표시는 DEM 12-08 답 (W 하나만) 을 옮긴 것이다 — 도구가 무엇을 DEM 에 넣을지 판단하지 않는다.
 """
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -47,6 +60,54 @@ SETTINGS = {"functional": "PBE (vdW 없음 · Xie 2024 와 같다)", "ecutwfc_Ry
 GATES = {"G0_mem_GB": 23.0, "G1_force_flag_eVA": 0.10, "G1_force_stop_eVA": 0.30, "G2_plateau_abs_J_m2": 0.005,
          "G2_plateau_rel": 0.02, "G4_fit_dmax_A": 6.0, "G4_R2_min": 0.99, "G5_tol_J_m2": 0.05, "kprobe_tol_J_m2": 0.01}
 UBER_C99 = 6.638
+
+# ── 판독 출력 (결과 전 개정 2) — CSV · JSON 이 같은 정의표를 쓴다 ──────────────────────
+READ_SCHEMA = "gb_rigid_separation.read v2 (결과 전 개정 2 · 2026-12-08)"
+READ_DECISION = "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs"
+BOUNDARY_KIND = "화학량론 쌍정 입계 (Xie 2024 공개 저장소 구조 · 이름 = 논문 셀 지수)"
+STRUCT_KEYS = ("name", "source", "source_sha256", "source_repo", "nat", "composition", "area_A2", "c0_A", "open_interface")
+POINT_CSV_COLS = ("delta_A", "dE_per_A_J_m2", "dE_uber_J_m2", "resid_J_m2", "in_fit", "T_num_GPa", "T_uber_GPa")
+_FD = GATES["G4_fit_dmax_A"]
+POINT_COLS_DEF = {  # CSV 는 ASCII 만 (Origin · 뷰어)
+    "delta_A": "opening of the cell-boundary interface (c -> c + delta), A",
+    "dE_per_A_J_m2": "[E(delta) - E(0)] / A, J/m^2",
+    "dE_uber_J_m2": "UBER curve W [1 - (1 + delta/l) exp(-delta/l)] at delta; blank when gate G4 fails",
+    "resid_J_m2": "dE_per_A_J_m2 - dE_uber_J_m2; blank when gate G4 fails",
+    "in_fit": f"1 if delta <= {_FD:g} A (point used in the UBER fit), else 0",
+    "T_num_GPa": "central difference of Delta E/A, 1 (J/m^2)/A = 10 GPa; blank at the two ends",
+    "T_uber_GPa": "UBER traction (W/l^2) delta exp(-delta/l); blank when gate G4 fails",
+}
+SUMMARY_COLS = ("quantity", "value", "unit", "definition", "dem_input")
+
+
+def _u(k):
+    return lambda r: r.get("uber", {}).get(k)
+
+
+SUMMARY_ROWS = (  # (양 · 단위 · 정의 (ASCII) · DEM 입력 · 값 꺼내기)
+    ("W_sep_rigid", "J/m^2", "Delta E/A at delta = 10 A (plateau); a value only when gate G2 passes", "yes",
+     lambda r: r.get("W_sep_rigid_J_m2")),
+    ("W_sep_rigid_lower_bound", "J/m^2", "Delta E/A at delta = 10 A when gate G2 fails; a lower bound only", "no",
+     lambda r: r.get("W_sep_rigid_lower_bound_J_m2")),
+    ("UBER_W", "J/m^2", f"UBER amplitude W fitted to the points with delta <= {_FD:g} A; blank when gate G4 fails", "no",
+     _u("W_J_m2")),
+    ("UBER_l", "A", "UBER length scale l", "no", _u("l_A")),
+    ("UBER_R2", "1", f"R^2 of the UBER fit (gate G4 needs >= {GATES['G4_R2_min']:g})", "no", _u("R2")),
+    ("UBER_RMSE_fit", "J/m^2", f"RMSE of (Delta E/A - UBER) over the fitted points (delta <= {_FD:g} A)", "no",
+     _u("RMSE_fit_J_m2")),
+    ("UBER_RMSE_all", "J/m^2", "RMSE of (Delta E/A - UBER) over all main points, including those beyond the fit range", "no",
+     _u("RMSE_all_J_m2")),
+    ("T_n_max_int", "GPa", "UBER peak normal traction W/(e l); reference only, not a DEM input", "no", _u("T_max_GPa")),
+    ("K_n_int", "GPa/A", "UBER initial normal stiffness W/l^2; reference only, not a DEM input", "no", _u("K_n_GPa_per_A")),
+    ("K_n_int_MPa_per_nm", "MPa/nm", "K_n_int in MPa/nm (1 GPa/A = 1e4 MPa/nm); not a DEM input", "no",
+     _u("K_n_MPa_per_nm")),
+    ("delta_c99", "A", "card definition: delta at which the UBER curve reaches 0.99 W (= 6.638 l)", "no",
+     _u("delta_c99_A")),
+    ("delta_c_lin", "A", "DEM linear-brittle definition: T_n,max / K_n (= l/e); do not mix with delta_c99", "no",
+     _u("delta_c_lin_A")),
+    ("kprobe_dW", "J/m^2", f"W at delta = 10 A from the denser k probe minus the main-k W (pass if |dW| <= "
+     f"{GATES['kprobe_tol_J_m2']:g})", "no", lambda r: r.get("gates", {}).get("kprobe", {}).get("dW_J_m2")),
+)
 
 
 def _vec(m):
@@ -188,6 +249,14 @@ def parse_out(path):
     return r
 
 
+def uber_curve(d, w, lv):
+    return w * (1.0 - (1.0 + d / lv) * math.exp(-d / lv))
+
+
+def rmse(ds, ys, w, lv):
+    return math.sqrt(sum((y - uber_curve(d, w, lv)) ** 2 for d, y in zip(ds, ys)) / len(ds))
+
+
 def uber_fit(ds, ys):
     best = None
     sst = sum((y - sum(ys) / len(ys)) ** 2 for y in ys) or 1e-30
@@ -200,11 +269,13 @@ def uber_fit(ds, ys):
             ssr = sum((y - w * x) ** 2 for y, x in zip(ys, f))
             r2 = 1.0 - ssr / sst
             if best is None or r2 > best[2]:
-                best = (w, lv, r2)
+                best = (w, lv, r2, ssr)
         lv = round(lv + 0.0005, 6)
-    w, lv, r2 = best
-    return {"W_J_m2": w, "l_A": lv, "R2": r2, "T_max_GPa": w / (math.e * lv) * 10.0, "K_n_GPa_per_A": w / lv ** 2 * 10.0,
-            "K_n_MPa_per_nm": w / lv ** 2 * 1e5, "delta_c99_A": UBER_C99 * lv}
+    w, lv, r2, ssr = best
+    # δ_c 두 정의 (DEM 12-08 답 4 · 섞지 않는다): 카드 δ_c99 = 6.638 l · DEM 선형-취성 δ_c = T_max / K_n = l/e
+    return {"W_J_m2": w, "l_A": lv, "R2": r2, "RMSE_fit_J_m2": math.sqrt(ssr / len(ds)), "n_fit": len(ds),
+            "T_max_GPa": w / (math.e * lv) * 10.0, "K_n_GPa_per_A": w / lv ** 2 * 10.0,
+            "K_n_MPa_per_nm": w / lv ** 2 * 1e5, "delta_c99_A": UBER_C99 * lv, "delta_c_lin_A": lv / math.e}
 
 
 def d3_energies(dirpath, pts):
@@ -226,13 +297,31 @@ def d3_energies(dirpath, pts):
     return out, "D3(BJ) · simple-dftd3 · PBE 매개변수 · 같은 기하에 더함 (사후)"
 
 
+def structure_meta(man):
+    """manifest 의 구조 메타를 옮긴다 — 없는 키는 값 None 과 함께 'missing' 에 이름으로 남긴다 (못 찾음 ≠ 없음)."""
+    meta = {k: man.get(k) for k in STRUCT_KEYS}
+    meta["boundary"] = BOUNDARY_KIND
+    miss = [k for k in STRUCT_KEYS if k not in man]
+    if miss:
+        meta["missing"] = miss
+    return meta
+
+
 def read(dirpath, want_d3=False):
     man = json.load(open(os.path.join(dirpath, "manifest.json"), encoding="utf-8"))
     A = man["area_A2"]
     pts = man["points"]
     res = {p["tag"]: parse_out(os.path.join(dirpath, p["tag"] + ".out")) for p in pts}
     main = [p for p in pts if p["kind"] == "main"]
-    rep = {"name": man["name"], "area_A2": A, "points": [], "gates": {}, "verdict": None}
+    kp = [p for p in pts if p["kind"] == "kprobe"]
+    rep = {"report_schema": READ_SCHEMA, "read_decision": READ_DECISION, "name": man["name"], "area_A2": A,
+           "card": man.get("card"), "decision": man.get("decision"), "structure": structure_meta(man),
+           "settings": man.get("settings"), "k": {"main": main[0]["k"] if main else None, "probe": kp[0]["k"] if kp else None},
+           "dem_input": {"quantities": ["W_sep_rigid"],
+                         "note": "DEM 12-08 답 2 — DEM 은 W 하나만 받는다 (W_sep^rigid) · T_n,max^int · K_n^int 는 DEM 입력이 "
+                                 "아니다 (참고 값) · δ_c 는 두 정의를 따로 적는다 (답 4)"},
+           "definitions": {q: {"unit": u, "definition": dfn, "dem_input": di} for q, u, dfn, di, _ in SUMMARY_ROWS},
+           "definitions_points_csv": dict(POINT_COLS_DEF), "points": [], "gates": {}, "verdict": None}
     bad = [p["tag"] for p in main if res[p["tag"]]["status"] != "끝" or "E_Ry" not in res[p["tag"]]]
     rams = [r["ram_GB"] for r in res.values() if "ram_GB" in r]
     rep["gates"]["G0_mem"] = {"ram_est_max_GB": max(rams) if rams else None,
@@ -261,35 +350,83 @@ def read(dirpath, want_d3=False):
     dpl = abs(ys[-1] - ys[-2])
     g2 = dpl <= GATES["G2_plateau_abs_J_m2"] and dpl <= GATES["G2_plateau_rel"] * abs(wr)
     rep["gates"]["G2_plateau"] = {"diff_last_two_J_m2": dpl, "pass": g2}
-    sel = [(d, y) for d, y in zip(ds, ys) if d <= GATES["G4_fit_dmax_A"]]
+    fd = GATES["G4_fit_dmax_A"]
+    sel = [(d, y) for d, y in zip(ds, ys) if d <= fd]
     fit = uber_fit([d for d, _ in sel], [y for _, y in sel])
-    rep["gates"]["G4_uber"] = {"R2": fit["R2"], "pass": fit["R2"] >= GATES["G4_R2_min"]}
+    g4 = fit["R2"] >= GATES["G4_R2_min"]
+    rep["gates"]["G4_uber"] = {"R2": fit["R2"], "RMSE_fit_J_m2": fit["RMSE_fit_J_m2"], "n_fit": fit["n_fit"],
+                               "fit_dmax_A": fd, "pass": g4}
     ref = man.get("ref_wad_xie_J_m2")
     g5 = wr > 0 and (ref is None or wr >= ref - GATES["G5_tol_J_m2"])
     rep["gates"]["G5_sanity"] = {"W_sep_rigid_positive": wr > 0, "ref_wad_xie_J_m2": ref, "pass": g5}
-    kp = [p for p in pts if p["kind"] == "kprobe"]
     if kp and all(res[p["tag"]]["status"] == "끝" and "E_Ry" in res[p["tag"]] for p in kp):
         wk = (res[kp[-1]["tag"]]["E_Ry"] - res[kp[0]["tag"]]["E_Ry"]) * RY_EV / A * EV_A2_TO_J_M2
         rep["gates"]["kprobe"] = {"dW_J_m2": wk - wr, "pass": abs(wk - wr) <= GATES["kprobe_tol_J_m2"], "k": kp[0]["k"]}
     else:
         rep["gates"]["kprobe"] = {"pass": None, "note": "탐침 점 없음 또는 미완"}
-    for d, y, t in zip(ds, ys, tnum):
-        rep["points"].append({"delta_A": d, "dE_per_A_J_m2": y, "T_num_GPa": t,
-                              "T_uber_GPa": fit["W_J_m2"] / fit["l_A"] ** 2 * d * math.exp(-d / fit["l_A"]) * 10.0})
+    wf, lf = fit["W_J_m2"], fit["l_A"]
+    for d, y, t in zip(ds, ys, tnum):  # G4 를 못 넘으면 UBER 칸은 비운다 (카드 G4 '원자료 표만')
+        yu = uber_curve(d, wf, lf) if g4 else None
+        rep["points"].append({"delta_A": d, "dE_per_A_J_m2": y, "dE_uber_J_m2": yu,
+                              "resid_J_m2": None if yu is None else y - yu, "in_fit": d <= fd, "T_num_GPa": t,
+                              "T_uber_GPa": wf / lf ** 2 * d * math.exp(-d / lf) * 10.0 if g4 else None})
     rep["W_sep_rigid_J_m2"] = wr if g2 else None
     rep["W_sep_rigid_lower_bound_J_m2"] = None if g2 else wr
-    rep["uber"] = fit if rep["gates"]["G4_uber"]["pass"] else {"state": "맞춤 실패 (G4) — 원자료 표만"}
+    if g4:
+        fit["RMSE_all_J_m2"] = rmse(ds, ys, wf, lf)
+        rep["uber"] = fit
+    else:
+        rep["uber"] = {"state": "맞춤 실패 (G4) — 원자료 표만"}
     if want_d3:
         d3, note = d3_energies(dirpath, main)
         rep["d3_note"] = note
         if d3:
             y3 = [y + (d3[p["tag"]] - d3[main[0]["tag"]]) * RY_EV / A * EV_A2_TO_J_M2 for y, p in zip(ys, main)]
             rep["d3_curve_J_m2"] = y3
-            sel3 = [(d, y) for d, y in zip(ds, y3) if d <= GATES["G4_fit_dmax_A"]]
-            rep["uber_d3"] = uber_fit([d for d, _ in sel3], [y for _, y in sel3])
+            sel3 = [(d, y) for d, y in zip(ds, y3) if d <= fd]
+            f3 = uber_fit([d for d, _ in sel3], [y for _, y in sel3])
+            if f3["R2"] >= GATES["G4_R2_min"]:
+                f3["RMSE_all_J_m2"] = rmse(ds, y3, f3["W_J_m2"], f3["l_A"])
+                rep["uber_d3"] = f3
+            else:
+                rep["uber_d3"] = {"state": "맞춤 실패 (G4 문턱 · D3 부 곡선) — D3 원자료 곡선만", "R2": f3["R2"],
+                                  "RMSE_fit_J_m2": f3["RMSE_fit_J_m2"]}
     stops = [k for k, v in rep["gates"].items() if v.get("pass") is False or v.get("state") == "멈춤"]
     rep["verdict"] = "게이트 통과" if not stops else "게이트 걸림: " + " · ".join(stops)
     return rep
+
+
+def _cell(x, f):
+    return "" if x is None else f % x
+
+
+def write_points_csv(rep, path):
+    """점마다 CSV (POINT_CSV_COLS 순서 · ASCII) — 곡선이 없으면 (G3) 쓰지 않고 False."""
+    if not rep.get("points"):
+        return False
+    with open(path, "w", encoding="ascii", newline="") as fh:
+        fh.write(",".join(POINT_CSV_COLS) + "\n")
+        for p in rep["points"]:
+            fh.write(",".join(["%s" % p["delta_A"], "%.6f" % p["dE_per_A_J_m2"], _cell(p["dE_uber_J_m2"], "%.6f"),
+                               _cell(p["resid_J_m2"], "%.6f"), "1" if p["in_fit"] else "0", _cell(p["T_num_GPa"], "%.5f"),
+                               _cell(p["T_uber_GPa"], "%.5f")]) + "\n")
+    return True
+
+
+def summary_rows(rep):
+    return [(q, get(rep), u, dfn, di) for q, u, dfn, di, get in SUMMARY_ROWS]
+
+
+def write_summary_csv(rep, path):
+    """한 줄 한 양 CSV (SUMMARY_COLS · ASCII) — dem_input 'yes' 는 W_sep_rigid 하나 · 곡선이 없으면 쓰지 않고 False."""
+    if not rep.get("points"):
+        return False
+    with open(path, "w", encoding="ascii", newline="") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(SUMMARY_COLS)
+        for q, v, u, dfn, di in summary_rows(rep):
+            w.writerow([q, _cell(v, "%.6g"), u, dfn, di])
+    return True
 
 
 # ── selftest ─────────────────────────────────────────────────────────────────
@@ -360,12 +497,71 @@ def selftest():
     chk("T_max = W/(e l) × 10", abs(rep["uber"]["T_max_GPa"] - W / (math.e * l) * 10) < 0.01)
     chk("고원 W_sep 강체", rep["W_sep_rigid_J_m2"] is not None and abs(rep["W_sep_rigid_J_m2"] - W * (1 - (1 + 12.5) * math.exp(-12.5))) < 1e-6)
     chk("k 탐침 통과", rep["gates"]["kprobe"]["pass"] is True)
+    # 개정 2 판독 출력 — 점마다 ΔE_UBER · 잔차 · in_fit · RMSE · 구조 메타 · δ_c 두 정의 · CSV 둘
+    pt = rep["points"]
+    fm = {p["delta_A"]: p["in_fit"] for p in pt}
+    chk("in_fit = δ ≤ 6 (6.0 포함 · 8 · 10 제외 · 13 점)", fm[6.0] is True and fm[8.0] is False and fm[10.0] is False
+        and sum(fm.values()) == 13)
+    chk("ΔE_UBER 채움 · 잔차 ≈ 0 (가짜 곡선 = UBER)", all(p["dE_uber_J_m2"] is not None for p in pt)
+        and max(abs(p["resid_J_m2"]) for p in pt) < 1e-6)
+    u = rep["uber"]
+    chk("RMSE 맞춤 · 전체 ≈ 0 · G4 기록에 RMSE · 점 수", u["RMSE_fit_J_m2"] < 1e-6 and u["RMSE_all_J_m2"] < 1e-6
+        and rep["gates"]["G4_uber"]["n_fit"] == 13 and rep["gates"]["G4_uber"]["RMSE_fit_J_m2"] == u["RMSE_fit_J_m2"])
+    chk("δ_c99 = 6.638 l", abs(u["delta_c99_A"] - UBER_C99 * u["l_A"]) < 1e-9)
+    chk("δ_c 선형 = T_max / K_n = l/e (δ_c99 와 다름)", abs(u["delta_c_lin_A"] - u["T_max_GPa"] / u["K_n_GPa_per_A"]) < 1e-9
+        and abs(u["delta_c_lin_A"] - u["l_A"] / math.e) < 1e-9 and u["delta_c_lin_A"] < u["delta_c99_A"] / 10)
+    s = rep["structure"]
+    chk("구조 메타 = manifest (sha256 · 저장소 · 원자 수 · 조성 · 넓이 · c)",
+        all(s.get(k) == man[k] for k in ("name", "source", "source_sha256", "source_repo", "nat", "composition", "area_A2",
+                                          "c0_A", "open_interface")) and "missing" not in s and s["boundary"] == BOUNDARY_KIND)
+    chk("계산 조건 · k 주/탐침", rep["settings"] == SETTINGS and rep["k"] == {"main": [2, 3, 1], "probe": [3, 4, 1]})
+    pc, sc = os.path.join(T, "pts.csv"), os.path.join(T, "sum.csv")
+    chk("점 CSV 씀", write_points_csv(rep, pc))
+    rows = list(csv.reader(open(pc)))
+    chk("점 CSV 머리 = 개정 2 순서 · 15 줄", rows[0] == ["delta_A", "dE_per_A_J_m2", "dE_uber_J_m2", "resid_J_m2", "in_fit",
+                                                   "T_num_GPa", "T_uber_GPa"] and len(rows) == 16)
+    chk("점 CSV in_fit 1/0 · UBER 칸 채움 · 양 끝 T_num 비움", [r[4] for r in rows[1:]] == ["1"] * 13 + ["0"] * 2
+        and all(r[2] and r[3] and r[6] for r in rows[1:]) and rows[1][5] == "" and rows[-1][5] == "")
+    chk("요약 CSV 씀", write_summary_csv(rep, sc))
+    srows = list(csv.DictReader(open(sc)))
+    sm = {r["quantity"]: r for r in srows}
+    chk("요약 CSV 열 · 줄 = 정의표", list(srows[0].keys()) == list(SUMMARY_COLS)
+        and [r["quantity"] for r in srows] == [q[0] for q in SUMMARY_ROWS])
+    chk("요약 CSV dem_input yes 는 W_sep_rigid 하나", [r["quantity"] for r in srows if r["dem_input"] == "yes"] == ["W_sep_rigid"]
+        and all(r["dem_input"] in ("yes", "no") for r in srows))
+    chk("요약 W_sep_rigid = 판독값 · 하한 칸 비움", abs(float(sm["W_sep_rigid"]["value"]) - rep["W_sep_rigid_J_m2"]) < 1e-6
+        and sm["W_sep_rigid_lower_bound"]["value"] == "")
+    chk("요약 δ_c 두 줄 따로 · T_n,max · K_n 은 값 있고 no",
+        abs(float(sm["delta_c99"]["value"]) - u["delta_c99_A"]) < 1e-4
+        and abs(float(sm["delta_c_lin"]["value"]) - u["delta_c_lin_A"]) < 1e-4
+        and sm["T_n_max_int"]["value"] != "" and sm["T_n_max_int"]["dem_input"] == "no" and sm["K_n_int"]["dem_input"] == "no")
+    chk("JSON 정의표 = 요약 CSV 줄 · DEM 입력 W 하나", set(rep["definitions"]) == set(sm)
+        and rep["dem_input"]["quantities"] == ["W_sep_rigid"] and set(rep["definitions_points_csv"]) == set(POINT_CSV_COLS))
+    chk("JSON 직렬화 (NaN 없음)", bool(json.dumps(rep, ensure_ascii=False, allow_nan=False)))
+    # D3 부 곡선 — 가짜 D3 에너지로 경로만 본다 (simple-dftd3 없이)
+    real_d3 = globals()["d3_energies"]
+    try:
+        globals()["d3_energies"] = lambda dp, ps: ({p["tag"]: 0.0 for p in ps}, "가짜 D3 (0)")
+        r3 = read(run, want_d3=True)
+        chk("D3 0 → D3 UBER = PBE UBER · RMSE 둘", "state" not in r3["uber_d3"] and abs(r3["uber_d3"]["W_J_m2"] - W) < 2e-3
+            and r3["uber_d3"]["RMSE_all_J_m2"] < 1e-6)
+        spike = 0.5 / EV_A2_TO_J_M2 * A / RY_EV
+        globals()["d3_energies"] = lambda dp, ps: ({p["tag"]: spike if p["delta_A"] == 1.0 else 0.0 for p in ps},
+                                                   "가짜 D3 (δ 1 에 +0.5)")
+        r3 = read(run, want_d3=True)
+        chk("음성 D3 맞춤 R² < 0.99 → D3 UBER 비움 · PBE 판정 그대로", r3["uber_d3"].get("state", "").startswith("맞춤 실패")
+            and "W_J_m2" not in r3["uber_d3"] and r3["verdict"] == "게이트 통과")
+    finally:
+        globals()["d3_energies"] = real_d3
     # 음성 1: 한 점 미수렴 → 곡선 없음
     tg = man["points"][5]["tag"]
     good = open(os.path.join(run, tg + ".out")).read()
     open(os.path.join(run, tg + ".out"), "w").write(good.replace("convergence has been achieved", "convergence NOT achieved"))
     rep = read(run)
     chk("음성 미수렴 → G3 걸림 · 곡선 없음", rep["gates"]["G3_converged"]["pass"] is False and not rep["points"])
+    pc2 = os.path.join(T, "none.csv")
+    chk("음성 곡선 없음 → CSV 둘 다 안 씀 · 구조 메타는 남음", not write_points_csv(rep, pc2) and not write_summary_csv(rep, pc2)
+        and not os.path.exists(pc2) and rep["structure"]["source_sha256"] == man["source_sha256"])
     open(os.path.join(run, tg + ".out"), "w").write(good)
     # 음성 2: JOB DONE 없음
     open(os.path.join(run, tg + ".out"), "w").write(good.replace("JOB DONE", "JOB"))
@@ -379,6 +575,11 @@ def selftest():
     rep = read(run)
     chk("음성 고원 실패 → G2 걸림 · 하한", rep["gates"]["G2_plateau"]["pass"] is False and rep["W_sep_rigid_J_m2"] is None
         and rep["W_sep_rigid_lower_bound_J_m2"] is not None)
+    write_summary_csv(rep, sc)
+    sm = {r["quantity"]: r for r in csv.DictReader(open(sc))}
+    chk("음성 고원 실패 → 요약 W_sep_rigid 비움 · 하한 줄에만 값 · yes 는 W_sep_rigid 그대로",
+        sm["W_sep_rigid"]["value"] == "" and sm["W_sep_rigid_lower_bound"]["value"] != ""
+        and sm["W_sep_rigid"]["dem_input"] == "yes" and sm["W_sep_rigid_lower_bound"]["dem_input"] == "no")
     open(os.path.join(run, last + ".out"), "w").write(lg)
     # 음성 4: δ=0 잔류 힘 0.5 eV/Å → 멈춤
     t0 = man["points"][0]["tag"]
@@ -403,6 +604,57 @@ def selftest():
     kg = open(os.path.join(run, kt + ".out")).read()
     open(os.path.join(run, kt + ".out"), "w").write(_fake_out(float(_E.findall(kg)[-1]) + 0.05 / EV_A2_TO_J_M2 * A / RY_EV))
     chk("음성 k 탐침 0.05 → 걸림", read(run)["gates"]["kprobe"]["pass"] is False)
+    open(os.path.join(run, kt + ".out"), "w").write(kg)
+    # 음성 8: 맞춤 구간 안 점 (δ 1) +0.01 J/m² → RMSE 맞춤이 오르고 그 점 잔차가 가장 크고 양수 (원자료 − UBER)
+    t4 = man["points"][4]["tag"]
+    g4o = open(os.path.join(run, t4 + ".out")).read()
+    open(os.path.join(run, t4 + ".out"), "w").write(_fake_out(float(_E.findall(g4o)[-1]) + 0.01 / EV_A2_TO_J_M2 * A / RY_EV))
+    rep = read(run)
+    g4p = rep["gates"]["G4_uber"]["pass"] is True
+    pt = rep["points"]
+    rr = [abs(p["resid_J_m2"]) for p in pt] if g4p else [0.0]
+    chk("음성 δ 1 +0.01 → RMSE 맞춤 오름 · 그 점 잔차 최대 · 양수", g4p and rep["uber"]["RMSE_fit_J_m2"] > 1e-3
+        and rr.index(max(rr)) == 4 and pt[4]["resid_J_m2"] > 0)
+    fp = [(p["delta_A"], p["dE_per_A_J_m2"]) for p in pt if p["in_fit"]]
+    chk("RMSE 맞춤 = 맞춤 점의 √(Σ잔차²/n)", g4p and abs(rep["uber"]["RMSE_fit_J_m2"] - rmse(
+        [d for d, _ in fp], [y for _, y in fp], rep["uber"]["W_J_m2"], rep["uber"]["l_A"])) < 1e-12)
+    open(os.path.join(run, t4 + ".out"), "w").write(g4o)
+    # 음성 9: 맞춤 구간 밖 점 (δ 8) +0.003 J/m² → RMSE 맞춤은 그대로 · RMSE 전체만 오른다 (= 0.003/√15)
+    t8 = man["points"][13]["tag"]
+    g8o = open(os.path.join(run, t8 + ".out")).read()
+    open(os.path.join(run, t8 + ".out"), "w").write(_fake_out(float(_E.findall(g8o)[-1]) + 0.003 / EV_A2_TO_J_M2 * A / RY_EV))
+    rep = read(run)
+    chk("음성 δ 8 +0.003 → RMSE 맞춤 그대로 · 전체 = 0.003/√15", rep["verdict"] == "게이트 통과"
+        and rep["uber"]["RMSE_fit_J_m2"] < 1e-6 and abs(rep["uber"]["RMSE_all_J_m2"] - 0.003 / math.sqrt(15)) < 1e-6)
+    open(os.path.join(run, t8 + ".out"), "w").write(g8o)
+    # 음성 10: δ 1 에 +0.5 J/m² (맞춤 실패) → G4 걸림 · UBER 칸 · 요약 UBER 줄 비움 · 원자료 · in_fit · W_sep 은 남음
+    open(os.path.join(run, t4 + ".out"), "w").write(_fake_out(float(_E.findall(g4o)[-1]) + 0.5 / EV_A2_TO_J_M2 * A / RY_EV))
+    rep = read(run)
+    pt = rep["points"]
+    chk("음성 맞춤 실패 → G4 걸림 · UBER 칸 비움 (dE_uber · resid · T_uber)", rep["gates"]["G4_uber"]["pass"] is False
+        and "G4_uber" in rep["verdict"] and "state" in rep["uber"] and len(pt) == 15
+        and all(p["dE_uber_J_m2"] is None and p["resid_J_m2"] is None and p["T_uber_GPa"] is None for p in pt)
+        and sum(p["in_fit"] for p in pt) == 13 and rep["W_sep_rigid_J_m2"] is not None)
+    write_points_csv(rep, pc)
+    rows = list(csv.reader(open(pc)))
+    chk("음성 맞춤 실패 → 점 CSV UBER 열 비움 · 원자료 열 채움",
+        len(rows) == 16 and all(r[2] == "" and r[3] == "" and r[6] == "" and r[1] != "" for r in rows[1:]))
+    write_summary_csv(rep, sc)
+    sm = {r["quantity"]: r for r in csv.DictReader(open(sc))}
+    chk("음성 맞춤 실패 → 요약 UBER 줄 비움 · W_sep_rigid 는 남음",
+        all(sm[q]["value"] == "" for q in ("UBER_W", "UBER_l", "UBER_R2", "UBER_RMSE_fit", "UBER_RMSE_all", "T_n_max_int",
+                                           "K_n_int", "K_n_int_MPa_per_nm", "delta_c99", "delta_c_lin"))
+        and sm["W_sep_rigid"]["value"] != "")
+    open(os.path.join(run, t4 + ".out"), "w").write(g4o)
+    # 음성 11: manifest 에 저장소 키 없음 → 구조 메타 'missing' 에 이름 (못 찾음 ≠ 없음)
+    man2 = json.load(open(os.path.join(run, "manifest.json")))
+    keep = man2.pop("source_repo")
+    json.dump(man2, open(os.path.join(run, "manifest.json"), "w"), ensure_ascii=False)
+    s = read(run)["structure"]
+    chk("음성 manifest 저장소 키 없음 → missing 에 이름 · 값 None", s.get("missing") == ["source_repo"] and s["source_repo"] is None)
+    man2["source_repo"] = keep
+    json.dump(man2, open(os.path.join(run, "manifest.json"), "w"), ensure_ascii=False)
+    chk("복원 뒤 다시 통과", read(run)["verdict"] == "게이트 통과")
     print(f"selftest {ok}/{ok + bad}")
     return bad == 0
 
@@ -417,6 +669,7 @@ def main():
     ap.add_argument("--dir")
     ap.add_argument("--json")
     ap.add_argument("--csv")
+    ap.add_argument("--summary_csv")
     ap.add_argument("--d3", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
@@ -433,12 +686,9 @@ def main():
         rep = read(a.dir, a.d3)
         if a.json:
             open(a.json, "w").write(json.dumps(rep, ensure_ascii=False, indent=1, allow_nan=False) + "\n")
-        if a.csv and rep["points"]:
-            with open(a.csv, "w") as f:
-                f.write("delta_A,dE_per_A_J_m2,T_num_GPa,T_uber_GPa\n")
-                for p in rep["points"]:
-                    tn = "" if p["T_num_GPa"] is None else "%.5f" % p["T_num_GPa"]
-                    f.write("%s,%.6f,%s,%.5f\n" % (p["delta_A"], p["dE_per_A_J_m2"], tn, p["T_uber_GPa"]))
+        for path, write, what in ((a.csv, write_points_csv, "점 CSV"), (a.summary_csv, write_summary_csv, "요약 CSV")):
+            if path and not write(rep, path):
+                print(f"{what} 안 씀 — 곡선이 없다 ({rep['verdict']})", file=sys.stderr)
         print(json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1))
     else:
         ap.print_help()

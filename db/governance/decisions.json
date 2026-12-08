@@ -17108,6 +17108,75 @@
         }
       ],
       "_note": "proposed — 비준 대기 (카드 초안 개정 1 · 12-08 사용자 '권고대로' → agy 반박 FE 회신 받음 · 처분표 → 사용자 결정 일곱 → 초안 개정 2 → 비준 · 코드는 그 뒤)."
+    },
+    {
+      "id": "D-2026-12-08-dem-req03-gb-sep-amend2-read-outputs",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_rigid_separation_amend_read_outputs",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (Xie 2024 저장소 · 156 원자)"
+        ],
+        "tasks": [
+          "rigid_separation_curve"
+        ],
+        "methods": [
+          "qe-7.4.1-gpu-pbe"
+        ],
+        "use_cases": [
+          "dem_request03"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 강체 분리 곡선 — 개정 2 (결과 전): 판독 출력 (ΔE_UBER · 잔차 · RMSE · 구조 메타 · δ_c 두 정의 · 요약 CSV) · DEM 12-08 답",
+      "statement": "카드 키 '⏩_개정_2_2026_12_08_결과_전 (판독 출력 · DEM 12-08 답)' 이 내용이다 — 판독 도구 tools/wad/gb_rigid_separation.py 의 출력 칸만 바꾼다: 점 CSV 에 dE_uber_J_m2 · resid_J_m2 · in_fit 를 더하고 · 요약 CSV (quantity · value · unit · definition · dem_input · 'yes' 는 W_sep_rigid 하나) 를 새로 내고 · JSON 에 RMSE 둘 (맞춤 구간 · 전체) · 구조 메타 · 계산 조건 · k · δ_c 두 정의 (delta_c99 = 6.638 l · delta_c_lin = T_n,max / K_n = l/e) 를 싣는다 · G4 를 못 넘으면 UBER 칸을 비운다 (D3 부 곡선 포함). 도구 sha256 90dc2c1f10b7960745953e1faecb4a78fff7ca8250504e0062d8e9c6c3501bc8. 보고량 · 게이트 G0–G5 · k 탐침 · 판정 식 · 맞춤 방법 · 입력 · 실행기 · 개정 1 그대로.",
+      "rationale": "DEM 쪽 12-08 답 (DEM 1저자 = 사용자): DEM 은 W 하나만 받는다 · δ_c 두 정의를 결과 표에 따로 · ΔE_UBER 열 · RMSE · 구조 메타를 결과와 함께 — 값을 읽기 전에 도구 · 카드에 넣어야 결과 전 규칙이 선다. 옛 도구가 G4 실패에도 T_uber 를 점마다 내던 것 (카드 G4 '원자료 표만' 과 어긋남) 과 D3 맞춤에 문턱이 없던 것도 같이 맞춘다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-07-dem-req03-gb-rigid-separation",
+        "D-2026-12-08-dem-req03-gb-sep-amend1-2gpu"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-08",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-08",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 판독 0 건 — DEM 12-08 답의 요청 ('ΔE_UBER 열 · RMSE · 구조 메타가 함께' · 'δ_c 두 정의를 따로' · 'W 하나만') 에 맞춘 출력 개정 · 비준은 사용자에게 따로 묻는다"
+        },
+        {
+          "at": "2026-12-08",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "결과 전 · 판독 0 건 — 사용자 2026-12-08 AskUserQuestion '비준 — 이대로 (Recommended)' (질문: 판독 도구 결과 전 개정 2 — 출력 칸만 · 점 CSV 에 dE_uber · resid · in_fit · 요약 CSV (dem_input 'yes' = W_sep_rigid 한 줄) · JSON 에 RMSE 둘 · 구조 메타 · δ_c 두 정의 · R² < 0.99 면 UBER 칸 비움 (D3 포함) · 보고량 · 게이트 · 판정 식 그대로 · 값 0 건)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-08T10:25:11Z",
+        "commit": "bc65a1f0c86c8685c5a9e097c4b0f79a21b3bc34",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-08 AskUserQuestion '비준 — 이대로 (Recommended)' (질문: 판독 도구 결과 전 개정 2 — 출력 칸만 · 점 CSV 에 dE_uber · resid · in_fit · 요약 CSV (dem_input 'yes' = W_sep_rigid 한 줄) · JSON 에 RMSE 둘 · 구조 메타 · δ_c 두 정의 · R² < 0.99 면 UBER 칸 비움 (D3 포함) · 보고량 · 게이트 · 판정 식 그대로 · 값 0 건)",
+        "decision_digest": "sha256:6e97d08a3fd215a85fb3ee9ec5edf7b789b58479a94a12e615f6e3523aa2370e"
+      }
     }
   ]
 }
