@@ -1,4 +1,5 @@
 # REQ03B-R2-1207 — Li₆PS₅Cl 1 µm Polycrystalline Pellet Track B DEM Suite (54/54 Runs)
+> 12-08 · 1저자: 실행 GO 기록 없음 → 결과 = 봉인 전 개발 자료 · 덧붙임 = `docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md`
 
 - **Date**: 2026-12-07 · **LAMMPS binary SHA-256**: `228499ff3f0e7efa6c12d0d0a7026bcd087cb0adb643d4549e89235969e6bb67` (B3 pin match)
 - **Scope**: Preliminary literature-range grain-boundary sensitivity (`W_sep = 0.11–1.02 J m⁻²`, `Xie 2024`) prior to post-seminar Track A misorientation-resolved DFT direct-separation curves.
