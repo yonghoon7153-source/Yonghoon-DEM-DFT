@@ -1270,6 +1270,12 @@
 > · 우리 쪽: LIGGGHTS 압축 침대 · 층상 침대 · 층상 복합 양극 계획의 절차 대조용 — 층상은 '아래층 침강 · 압축 → 윗층 삽입 · 침강 → 낮은 목표로 2 차 압축' 순서를 따르고 압력 · 판 변위 · 기공 정의를 같이 기록한다 (카드 §12) · Na 이온 · 액체 전해질 → 값 전이 0.
 > · ⛔ Journal Pre-proof · 본문 · SI · 표 사이 숫자 불일치 다수 (카드 §14 — 압축 목표 0.30–0.45 ↔ 다룬 기공 0.46 · 0.56 · 증가율 분모 혼용 · 검증 전극 라벨 등).
 
+> 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] (P. A. Patra · S. R. Sethi · S. Ganguly, *Phys. Chem. Chem. Phys.* Accepted Manuscript 2026-12-04 · DOI 10.1039/D6CP01084A · 리뷰 + 자체 SEM 임계값 비교 1 건) — **SEM 분할 기공률의 규약 퍼짐이 우리 모형 간 차이보다 한 자릿수 크다**
+> · 원문 [Table 4 · p.23 · 자체]: NiO / 탄소 / 니켈 폼 층상 전극 SEM 한 장 · MATLAB 임계값 16 종 → 기공률 5.79 % (Triangle) – 57.48 % (Minimum) · 원문은 RenyiEntropy · MaxEntropy · Yen · Triangle 을 (기준 없이) 빼고 *"40.8 to 57.13"* · Otsu 44.3 % = *"best estimate"* (p.22) — 실측 기공률 대조 없음 · 영상 메타 (윗면/단면 · 화소 크기 · 전처리) 없음.
+> · 우리 산술 [카드 §3-1]: 16 점이 기공률 = −0.10 + 0.3916·T (R² 0.99989 · 100/256 = 0.3906) — 히스토그램이 평평해 **임계값이 곧 기공률** · 12 방법 퍼짐 16.6 %p (표준편차 6.1 %p) · 원인 (전처리 등) [미확인].
+> · 우리 쪽: 관례 오프셋 MPM union 부기 ↔ ε_sphere = 1.251 %p (real_14 · 메인 리포 CLAUDE.md 2026-08-12 정정) · real_14 실험 앵커 15.6 % — 통제 없는 SEM 분할 기공률로는 이 크기를 가를 수 없다 → 실험 앵커 1 순위 = 같은 시료의 질량 · 두께 · 면적 기공률 · SEM 분할은 영상 종류 (단면) · 화소 크기 · 방법 · T · 경계 화소 규약 · 히스토그램 (쌍봉 여부) 을 함께 기록할 때만 2 순위 · DEM/MPM 단면과 SEM 단면은 같은 분할 규칙으로 이진화해 견준다.
+> · ⛔ NiO / 니켈 폼 · 2D 한 장 — 기공률 값 전이 0 · 옮기는 것은 퍼짐의 크기와 기록 규약뿐.
+
 ## B. 전달 삼중항 — σ_ionic은 교차검증, σ_e/σ_thermal은 우리만
 
 > ⭐ **2026-11-10 추가 — [Kato16] 후막 · 셀 수준 지표의 *정의 사례* 넷 (`papers/kato2016_high_power_assb_lsipscl_superionic.md` §3d · §3g · §3i · §7g — DFT 트랙 digest · LGPS 형 SE · 우리 DEM 기준값은 이 브랜치에 아직 없다).**
@@ -2495,6 +2501,11 @@
 > · 우리 쪽 [카드 추론]: 이 논문도 ≈140 Ω 을 화학 (계면상) 몫과 기하 (접촉 상실) 몫으로 나눠 배정하지 못했다 (몇 Ω 씩 [미확인]) → 우리 접촉망 (Holm 협착 간선 · 위 [Greenwood66] 줄) 에서 사이클 뒤 접촉 면적 감소만으로 '저항 증가 전부' 를 환산하는 문장을 쓰지 않는다 · 결과 전 대조 항목은 방향과 위치 (양극 쪽 · 첫 충전 · 남는다) 와 형상 흔적 (둘레 틈) 의 정성 · 기하 몫의 입력은 [Koerver18] 수축 (부분 몰 부피) 과 우리 `--dv-pct` (F 절 2026-11-12 줄).
 > · ⛔ 넘지 말 것: β-Li₃PS₄ (LPSCl 아님) · 무탄소 · Li–In · 한 조성 · EIS 는 누른 채 · XPS · SEM 은 해체 뒤 (같은 입자의 operando 면적 · 변형률 · 전류 아님) · 실접촉 면적 · 수축률 수치 없음 · EIS 증가분의 IR ≈25 mV ↔ 정전류 과전압 증가 ≈100 mV 가 서로 다르다 · '전기 접촉' = Li⁺ 교환이 되는 전기화학 접촉 (CAM–CAM 전자 경로 단절의 실측 아님).
 
+> 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] — **영상 복셀 수송 = 접촉 저항 없는 가지 (CONTACT_FREE)**
+> · 원문 [§5.3–5.4 · §6 · Table 6]: 분할 영상 위 Fick · Nernst–Planck · LBM (bounce-back) · 기공망 · TauFactor · PuMA 로 유효 확산 · tortuosity factor — 입자 간 접촉 · 계면 저항 항은 리뷰 어디에도 없다 (ASSB 수치도 없음).
+> · 우리 쪽: STEP3 복셀 FV 와 같은 가지 (면 조화평균 · 계면 항 0 · CL-81) · DEM 접촉망 (Kirchhoff · Holm 1/(2σa)) 은 그 몫을 낸다 — ps45 Hertz 망에서 수송 tortuosity 의 73–75 % 가 SE–SE 접촉 협착 (메인 리포 CLAUDE.md 10-13) ⇒ ASSB 문헌의 영상 기반 tortuosity factor 는 우리 tau2 의 하한 (σ 의 상한) 쪽으로 읽는다 · '실측 기하 + 접촉 법칙' 결합이 문헌 공백.
+> · ⛔ 정의 · 가지 대응이지 값 대조가 아니다.
+
 ## C. 역학 / morphology — MPM 고유 (문헌 DEM은 형상 못 바꿈)
 
 > ⚠ **2026-09-27 한정** — 결합구 사슬이면 문헌 DEM 도 섬유의 **굽힘 · 재배향은 창발**한다 ([Sankar26], §F).  못 바꾸는 것은 입자의 **형상 (소성)** 이다 —
@@ -3664,6 +3675,8 @@
 
 > 2026-11-12 추가 — `kawaguchi2018_dry_coating_model_se_particle_powtec` — AM–AM 접촉 수의 **2D 단면 실험 계수** 한 예 (모델 물질 Na₂SO₄ + NCM111 · 360 MPa 압분체 · Ar 이온 연마 단면 SEM · 1000 입자 · 접촉 판정 기준 미기재): 접촉 수 0…7 의 빈도 [판독 Fig. 10] → 평균 **3.17** (진동 혼합) · **1.04** (막자 혼합) · **0.57** (건식 코팅) [카드 산술] · 접촉 0 인 입자 1.6 · 31 · 59 % (원문 *"60% of NCM particles did not contact with other NCM particles"* p.587).  고체 중 NCM 부피 몫 0.565 · 0.565 · 0.687 [카드 산술].
 > · 우리 DEM `am_am_cn` (LHS-130 중앙 3.91 · 4.92 · 5.36 @ AM 70 · 80 · 85 wt% — 위 park2025 줄) 과 **같은 이름 · 다른 연산자** (2D 단면에서 보이는 접촉 ↔ 3D 구 겹침) 이고 재료 · 입도도 다르다 → 값 대조 아님.  쓸 것 = (a) 혼합 상태에 따른 **방향** (응집 > 부분 피복 > 코팅) (b) 실험이 셀 수 있는 관측량 정의 — 우리 침대를 평면으로 잘라 같은 단면 계수를 뽑으면 실험 대조가 선다 (미실행 · 제안).
+
+> 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] — 리뷰가 말로만 경고한 '복셀 해상도 · 부분부피' 불확실성 (p.40 · p.42) 을 우리는 합성 기하에서 수치로 쟀다: SDCP 표현부피/참부피 4.311 (vox 0.4) → 0.238 (vox 0.15) (CL-25 · 상별 부피 원장) · MPM `d_h/dx ≳ 3.5` 규칙 (잔여 의존 ≈4 %) · 복셀 원점 이동 8 팔 factorial — 리뷰의 '분할 · 재구성 전략별 신뢰구간' 권고 (p.41) 와 같은 방향 · 실영상 협업 때 보고 규약 (특징 크기/복셀 · 상별 표현부피/참부피 · 원점 앙상블) 으로 내놓을 수 있다.  ⚠ 검증할 '값' 은 없다 (리뷰가 정량을 내지 않음) — 방법 강점 서술.
 
 ## F. 우리가 아직 못 하는 것 / 흡수할 것 (정직 목록 → 향후)
 
@@ -4972,6 +4985,9 @@
 
 > 2026-11-25 추가 — `singer2022_partitioned_mpm_dem_coupling_kratos` [Singer22] 에서 흡수할 것 (후보 A 설계 · 값 전이 0): ① 후보 A 설계 문서에 **결합 꼴 비교표** (단일 격자 결합 ↔ 분할 결합 · 힘이 들어가는 자리 · 반복 유무 · 같은 Δt 가정) ② '큰 강체 = 합력 하나' 를 2D 단위 시험으로 (강체 원판 하나를 무른 연속체에 눌러 박고 접촉 노드 수 · 스밈 깊이를 지름당 칸 수로) [제안] ③ Kratos 를 쓰면 버전 · 응용 이름 · 입력을 먼저 고정 (논문은 Version 8.0 Zenodo 를 인용 · 응용 이름 미기재 · 이 카드는 저장소 미열람) ④ 경계 입자 방식은 처음 외곽만 따라간다 — 압밀 중 새로 생기는 SE–AM 면을 담는지 근거 없음 [추정].
 > · 우리에게 없는 것 (확인): 움직이는 강체 AM 과 SE 연속체의 결합 코드 (지금 AM = 얼린 장애물 · 하중 0 · MPM DO-NOT ②) · 암시 준정적 MPM.
+
+> 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] — **실영상 분할 경로가 통째로 없다**: 우리 기하는 전부 합성 (DEM 좌표 · MPM 상 격자 = 리뷰 Table 2 의 '물리 기반' 행).  리뷰가 정리한 획득 (XCT · FIB-SEM · SEM) → 분할 (임계값 · U-Net) → 3D 재구성 → 기술자 (EDT 입경 · Feret · 복셀 기공률) 를 우리 침대와 같은 규칙으로 돌릴 도구 · 자료가 없다 → 11-13 세미나 피드백의 단면 대조 · Ⓐ DEM 신뢰성의 SEM 단면 요청보다 '같은 분할 규칙을 DEM/MPM 단면에도 적용' 하는 규약이 먼저.  후속 읽을거리 (카드 없음): [110] Li, Deng, Liu, Hu 2026 (*ACS Energy Lett.* 11, 4334 — ASSB 양극 U-Net + GNN 그래프 = 우리 접촉망과 같은 표현) · [106] Hwang 2025 (*Small* 21, 2410016 — ASSB 복합양극 ML 분할).
+> · 리뷰의 DEM 서술 (*"force balance … to prevent overlaps"* · p.17) 은 우리 DEM (연화 E_eff 1.35 GPa 로 겹침을 소성 대리로 허용 · ε_sphere 관례) 에 해당하지 않는다 — 우리 DEM 설명에 이 리뷰를 인용하지 않는다.
 
 ## G. AM 입자 **내부**(sub-particle) 미세구조 — 우리 축 **아래 한 칸**, 접점은 방법론뿐 (2026-08-25 신설)
 
@@ -6337,6 +6353,8 @@ Faraday FutureCat; 2026-09-26 추가; 원장 **SELF-51** 뿌리 감사 — [Sedl
 
 > 2026-12-06 추가 — `vajja2027_image_based_tortuosity_bayesian_regression` [Vajja27] (J. V. R. Vajja · B. C. Chang · M. Sudarshan · A. L. Garner · V. Tomar, J. Energy Storage 187 (2027) 126092 · 영상 대리 모형 (Bayesian 선형 회귀) + TauFactor · 12-06 Claude API 묶음) — 원문 τ = Eq. (3) τ = εF_cv/F_p (D_eff/D = ε/τ) = 우리 **tau2** (수송 tortuosity · √ 아님) · 말 정의는 경로 비 (p.1 · p.2) 인데 계산은 factor — 둘에 같은 기호 τ · NMC532 **기공 상** (액체 전해액 · SE 상 아님) · 잠근 holdout 32 개 RMSE 0.1677 (Bayesian) ↔ 다공도만 쓰는 보정 Bruggeman 0.1648 · 실측 2 개 0.6026 ↔ 합성 30 개 0.0761 (Table 4 · 5) → **다공도 1 매개 기준선이 영상 ML 과 동률** = 우리 LHS ML 보고에 다공도-only 기준선을 같이 둘 근거 · ⚠ Eq. (8) τ = ε^−α 인데 Fig. 8 곡선 · RMSE 는 ε^−α/2 꼴 (카드 §14 · [판독]).
 > 2026-12-06 추가 — `dahari2026_calendering_microstructure_rate_data_fused_imaging` [Dahari26] (A. Dahari · N. E. Courtier · … · A. A. Franco · S. J. Cooper, ChemRxiv 10.26434/chemrxiv.15013086/v1 (2026-11-30 · 동료 심사 전) · PFIB-SEM + micro-XCT 데이터 융합 + TauFactor 2 + DFN (PyBaMM · PyBOP) · 12-06 Claude API 묶음) — 전해질 τ = TauFactor 2 유속 풀이의 tortuosity factor = 우리 **tau2** (CBD 아래-해상 기공을 10 % 전도상으로 포함) · NMC111 Cal0 → Cal30 (두께 90.9 → 61.2 µm) 에서 1.67 → 2.73 (Table 2 [인쇄]) · Bruggeman 보다 24–52 % 크고 압축할수록 차가 커진다 [카드 산술] · DFN 분리막 'τ_sep ≈ 4.1' (Table 1) 은 Bruggeman 지수 1.5 의 MacMullin 꼴 — 같은 기호를 섞지 않는다 · ⚠ 미세구조 값 묶음이 Table 2 ↔ Table 1 · Fig. 6 · 8 에서 어긋난다 (Cal0 σ_eff 6.60 ↔ 4.6008 S m⁻¹ · τ 1.67 ↔ 1.7011 · 카드 §14) · 우리 압축 침대 검증 표적 = 두께 · 3 상 분율 (Table 2) · AM 면적당 등가 두께 보존 34.3–35.0 µm [카드 산술] · 압력 미보고 → 변위 제어로 맞춘다.
+
+> 2026-12-08 추가 — `patra2026_imaging_segmentation_reconstruction_transport_review` [Patra26] — 원문 tortuosity = *"the ratio of the favored length of fluid paths to the straight-line distance"* (p.34 · 기하 정의 · 식 없음) 인데 같은 절에서 Vijayaraghavan [132] 의 유속 기반 거시 tortuosity, 다른 절에서 PuMA [121] · TauFactor [127] · [8] · [133] 의 'tortuosity factor' 를 같은 낱말로 쓴다 — τ / τ² 구분 없음 · 값 0 개 ⇒ 표에 넣을 양 없음 · 리뷰 경유 τ 는 원 논문 식에서 tau2 / τ_geo 를 가린다 (TauFactor = tau2 · `taufactor_tortuosity_factor_tomography_tool`).
 
 ## 🗨️ Q&A 로그
 <!-- "Q&A 작성해줘" 트리거 시 직전 질문/답 누적 -->

@@ -600,6 +600,14 @@
    "8. Sup) Two-step_growth_SEI_argyrodite_SI.pdf"
   ]
  },
+ "chang2026_li_percolation_interfacial_resistance_cathode_diagnostic": {
+  "figures": 31,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "6. Unraveling li-ion percolation and interfacial resistance in sulfide-based all-solid-state batteries A quantitative diagnostic tool for cathode composite analysis.pdf",
+   "6. Sup) Unraveling li-ion percolation and interfacial resistance in sulfide-based all-solid-state batteries A quantitative diagnostic tool for cathode composite analysis.pdf"
+  ]
+ },
  "chang2026_performance_based_mlip_selection_sse": {
   "figures": 16,
   "generated": "2026-09-09",
@@ -833,6 +841,13 @@
   "generated": "2026-11-12",
   "pdfs": [
    "58d437e1-39._An_implicit_particle-in-cell_method_for_granular_materials.pdf"
+  ]
+ },
+ "dahari2026_calendering_microstructure_rate_data_fused_imaging": {
+  "figures": 12,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "9. Can Electrode Microstructure Explain Rate Performance Linking Calendering to Cell Behaviour via Data-Fused 3D Imaging and Electrochemical Modelling.pdf"
   ]
  },
  "dalton2021_iss_liion": {
@@ -3452,6 +3467,14 @@
    "e0e497c9-78._Sup_Toward_practical_all-solid-state_lithium-ion_batteries_with_high_energy_density_and_safety_Comparative_study_for_electrodes_fabricated_by_dry-_and_slurry-mixing_processes.pdf"
   ]
  },
+ "nam2026_particle_packing_theory_assb_composite_electrode": {
+  "figures": 74,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "3. Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf",
+   "3. Sup) Diagnosing and overcoming performance limits of composite electrodes in all-solid-state batteries through particle-packing theory.pdf"
+  ]
+ },
  "nam2026_primer_layer_dry_electrode_collector": {
   "figures": 33,
   "generated": "2026-08-11",
@@ -3866,6 +3889,13 @@
   "generated": "2026-09-03",
   "pdfs": [
    "8fd57b40-71._Selfdoped_conducting_polymers.pdf"
+  ]
+ },
+ "patra2026_imaging_segmentation_reconstruction_transport_review": {
+  "figures": 15,
+  "generated": "2026-12-08",
+  "pdfs": [
+   "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf"
   ]
  },
  "paulick2015_particle_contact_stiffness_two_particle_method": {
@@ -4877,6 +4907,13 @@
    "64. Wood2026_UMA_A_Family_of_Universal_Models_for_Atoms.pdf"
   ]
  },
+ "vajja2027_image_based_tortuosity_bayesian_regression": {
+  "figures": 18,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "1. Image-based prediction of tortuosity in lithium-ion battery electrodes using Bayesian regression.pdf"
+  ]
+ },
  "vanberkel2026_interconnect_bottlenecks": {
   "figures": 8,
   "generated": "2026-11-29",
@@ -5126,6 +5163,14 @@
    "118. LiRichMn_Cathodes_HighEnergy_SolidState_REVIEW.pdf"
   ]
  },
+ "wang2026_sodium_gradient_electrode_dem_biobjective_optimization": {
+  "figures": 43,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "2. Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf",
+   "2. Sup) Heterogeneous model-driven structural design and bi-objective optimization of sodium-ion battery gradient electrodes.pdf"
+  ]
+ },
  "wang2026_umlff_review_softening_forgetting_longrange": {
   "figures": 14,
   "generated": "2026-10-27",
@@ -5305,6 +5350,14 @@
   "pdfs": [
    "1. Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf",
    "1. Sup) Effects of grain boundaries and surfaces on electronic and mechanical properties of solid electrolytes.pdf"
+  ]
+ },
+ "xie2024_grain_boundaries_surfaces_electronic_mechanical_solid_electrolytes": {
+  "figures": 20,
+  "generated": "2026-12-06",
+  "pdfs": [
+   "10. Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes.pdf",
+   "10. Sup) Effects of Grain Boundaries and Surfaces on Electronic and Mechanical Properties of Solid Electrolytes.pdf"
   ]
  },
  "xu2017_nmc532_nanoindentation_modulus_hardness_toughness": {

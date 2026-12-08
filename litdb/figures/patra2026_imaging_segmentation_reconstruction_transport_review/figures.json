@@ -1,0 +1,495 @@
+{
+ "slug": "patra2026_imaging_segmentation_reconstruction_transport_review",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-08",
+ "sources": [
+  "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 5,
+   "file": "fig_1.png",
+   "caption": "Figure 1 Wavelength vs. Transmitting depth for various imaging techniques.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    376,
+    418,
+    630
+   ],
+   "w": 1467,
+   "h": 1059,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.851,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기 크롭 위에 본문 줄 ('magnification, and reconstruction parameters [10].') 이 섞였다 → 그림 영역 (이미지 사각형 + 6 pt) 만 다시 잘랐다 · 캡션은 그림 밑 한 줄만 (추출기 캡션에 본문 4 줄이 붙어 있었다)",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 7,
+   "file": "fig_2.png",
+   "caption": "Figure 2 Schematic of image acquisition by (a) scanning electron microscope, and (b) focused-ion beam scanning electron microscope.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    115,
+    531.5,
+    439
+   ],
+   "w": 1940,
+   "h": 1351,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.812,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기 크롭 위에 앞 문단 끝 '[18].' 이 섞였다 → 그림 영역 (이미지 사각형 + 6 pt) 만 다시 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 8,
+   "file": "fig_3.png",
+   "caption": "Figure 3 Schematic description of image acquisition by X-ray computed tomography.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    136.1,
+    503.2,
+    298.8
+   ],
+   "w": 1822,
+   "h": 678,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.675,
+   "caption_fix": "2026-12-08 litdb-curator: 추출기 캡션에 붙은 본문 문장을 떼고 캡션 줄만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 10,
+   "file": "fig_4.png",
+   "caption": "Figure 4 Schematic of image acquisition by Atomic force microscopy.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    333.1,
+    212.1
+   ],
+   "w": 1113,
+   "h": 609,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.82,
+   "caption_fix": "2026-12-08 litdb-curator: 추출기 캡션에 붙은 본문 문장을 떼고 캡션 줄만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 23,
+   "file": "fig_5.png",
+   "caption": "Figure 5 Binary image obtained by different threshold-based image segmentation methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    565,
+    515,
+    773
+   ],
+   "w": 1813,
+   "h": 1887,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.751,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기가 못 잡음 (16 장 작은 이진 영상이 p.22 아래 · p.23 위 두 쪽에 걸침 · 캡션은 p.23) → 두 쪽 영역을 손으로 잘라 위아래로 이음 (쪽 경계가 2 행 영상과 그 이름 글자 사이에 걸려 회색 선을 넣지 않고 8 px 틈만) · 각 패널 밑 방법 이름 글자 포함 · 캡션 줄 제외",
+   "parts_bbox": [
+    [
+     80,
+     565,
+     515,
+     773
+    ],
+    [
+     80,
+     68,
+     515,
+     310.8
+    ]
+   ],
+   "pages": [
+    23,
+    24
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 25,
+   "file": "fig_6.png",
+   "caption": "Figure 6 Deep learning based image segmentation",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    66.0,
+    532.3,
+    231.0
+   ],
+   "w": 1943,
+   "h": 688,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.83,
+   "caption_fix": "2026-12-08 litdb-curator: 추출기 캡션에 붙은 본문 문장을 떼고 캡션 줄만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f7",
+   "kind": "figure",
+   "label": "7",
+   "page": 32,
+   "file": "fig_7.png",
+   "caption": "Figure 7 (a) Grayscale image of layered electrode, (b) Binary image of representative porous media, (c) Isolated pores in the media, (d) Evolution of analyte concentration",
+   "rotated_deg": 0,
+   "bbox": [
+    80,
+    115,
+    523,
+    536.6
+   ],
+   "w": 1847,
+   "h": 1757,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.491,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기가 못 잡음 (본문 'Figure 7 presents …' 문장을 캡션 후보로만 보고 넘김) → p.31 의 네 패널 (a)–(d) + 패널 글자를 손으로 잘랐다 · 캡션 줄 제외",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "f8",
+   "kind": "figure",
+   "label": "8",
+   "page": 39,
+   "file": "fig_8.png",
+   "caption": "Figure 8 Physical models applicable to porous media at different length and time scales.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.0,
+    322.4,
+    503.2,
+    635.8
+   ],
+   "w": 1822,
+   "h": 1307,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.682,
+   "caption_fix": "2026-12-08 litdb-curator: 추출기 캡션에 붙은 본문 문장을 떼고 캡션 줄만 남김",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 11,
+   "file": "tab_1.png",
+   "caption": "Table 1 Comparative summary of limitations of the image acquisition methods",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    67.5,
+    764.2,
+    508.9
+   ],
+   "w": 2906,
+   "h": 1840,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.907,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t2",
+   "kind": "table",
+   "label": "2",
+   "page": 17,
+   "file": "tab_2.png",
+   "caption": "Table 2 Comparison of the image synthesis models in the application of transport modeling.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    650,
+    531,
+    733
+   ],
+   "w": 1938,
+   "h": 1165,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.884,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기 크롭은 p.16 의 캡션 + 머리줄만 (행 3 개는 p.17) → 두 쪽을 손으로 잘라 위아래로 이음 (30 px 틈 + 회색 선)",
+   "parts_bbox": [
+    [
+     66,
+     650,
+     531,
+     733
+    ],
+    [
+     66,
+     68,
+     531,
+     257
+    ]
+   ],
+   "pages": [
+    17,
+    18
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t3",
+   "kind": "table",
+   "label": "3",
+   "page": 20,
+   "file": "tab_3.png",
+   "caption": "Table 3 Various methods used for threshold based segmentation of image.",
+   "rotated_deg": 0,
+   "bbox": [
+    66.9,
+    67.5,
+    771.7,
+    520
+   ],
+   "w": 2693,
+   "h": 2997,
+   "dpi": 275,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.899,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기 크롭은 p.19 (가로 쪽) 의 앞 9 행 (Haung–Mean) 뿐 · 뒤 7 행 (Minimum Error–Percentile) 은 p.20 → 두 쪽을 이음 (30 px 틈 + 회색 선)",
+   "parts_bbox": [
+    [
+     66.9,
+     67.5,
+     771.7,
+     520
+    ],
+    [
+     66.9,
+     67.5,
+     771.7,
+     391
+    ]
+   ],
+   "pages": [
+    20,
+    21
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t4",
+   "kind": "table",
+   "label": "4",
+   "page": 23,
+   "file": "tab_4.png",
+   "caption": "Table 4. Threshold value of intensity and resulting % porosity of a layered carbon-metal oxide electrode estimated by various image segmentation methods.",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    261.8,
+    528.2,
+    534.4
+   ],
+   "w": 1922,
+   "h": 1137,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.905,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t5",
+   "kind": "table",
+   "label": "5",
+   "page": 27,
+   "file": "tab_5.png",
+   "caption": "Table 5. Use of ML approaches for energy storage materials",
+   "rotated_deg": 0,
+   "bbox": [
+    67.0,
+    67.5,
+    774.8,
+    494.8
+   ],
+   "w": 2950,
+   "h": 1781,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.888,
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t6",
+   "kind": "table",
+   "label": "6",
+   "page": 30,
+   "file": "tab_6.png",
+   "caption": "Table 6 List of software used extensively for image processing.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    323,
+    531,
+    755
+   ],
+   "w": 1881,
+   "h": 2997,
+   "dpi": 291,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.917,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기가 못 잡음 (끝 번호 판정) · 표가 p.29–30 에 걸침 → 두 쪽을 이음 (30 px 틈 + 회색 선)",
+   "parts_bbox": [
+    [
+     66,
+     323,
+     531,
+     755
+    ],
+    [
+     66,
+     67.5,
+     531,
+     369
+    ]
+   ],
+   "pages": [
+    30,
+    31
+   ],
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  },
+  {
+   "key": "t7",
+   "kind": "table",
+   "label": "7",
+   "page": 36,
+   "file": "tab_7.png",
+   "caption": "Table 7 List of learning based models used for defect detection.",
+   "rotated_deg": 0,
+   "bbox": [
+    66,
+    365,
+    531,
+    687
+   ],
+   "w": 1938,
+   "h": 1343,
+   "dpi": 300,
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "blank": 0.898,
+   "manual_crop": "2026-12-08 litdb-curator: 추출기가 못 잡음 (끝 번호 판정) → p.35 의 캡션 + 표를 손으로 잘랐다",
+   "viewed": true,
+   "viewed_how": "2026-12-08 litdb-curator: Read 로 PNG 를 직접 열어 봄 (잘림 · 남의 글줄 · 빠진 패널 없음 확인)"
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "f5",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [],
+   "refs": [
+    "p22",
+    "p24"
+   ],
+   "resolved": "manual_crop fig_5.png (2026-12-08, litdb-curator) - see figures[f5].manual_crop"
+  },
+  {
+   "key": "f7",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 31,
+     "text": "Figure 7 presents the procedural steps to demonstrate how the pore connectivity and"
+    }
+   ],
+   "refs": [
+    "p31",
+    "p32"
+   ],
+   "resolved": "manual_crop fig_7.png (2026-12-08, litdb-curator) - see figures[f7].manual_crop"
+  },
+  {
+   "key": "t6",
+   "why": "끝 번호 — 본문이 Table 7 까지 가리키는데 추출 최대는 5 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 30,
+     "text": "Table 6 List of software used extensively for image processing."
+    }
+   ],
+   "refs": [
+    "p29",
+    "p30"
+   ],
+   "resolved": "manual_crop tab_6.png (2026-12-08, litdb-curator) - see figures[t6].manual_crop"
+  },
+  {
+   "key": "t7",
+   "why": "끝 번호 — 본문이 Table 7 까지 가리키는데 추출 최대는 5 (남의 논문 그림 참조일 수도 있다 · 확인)",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 36,
+     "text": "Table 7 List of learning based models used for defect detection."
+    }
+   ],
+   "refs": [
+    "p36"
+   ],
+   "resolved": "manual_crop tab_7.png (2026-12-08, litdb-curator) - see figures[t7].manual_crop"
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "1. Imaging and its application in analysis of electrochemical energy storage devices.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 4,
+   "caption_below": false
+  }
+ ],
+ "note": "RSC Accepted Manuscript (본문 안에 그림·표가 놓인 원고 꼴 · 표 캡션 위). 추출기가 그림 6 · 표 5 장을 잡았고, 그림 5 · 7 · 표 6 · 7 은 손으로 잘랐으며, 쪽에 걸친 표 2 · 3 · 6 과 그림 5 는 두 쪽 영역을 이어 붙였다 (표 = 30 px 틈 + 회색 선 · 그림 5 = 8 px 틈만). 그림 1 · 2 는 위에 본문 줄이 섞여 다시 잘랐다. 그림 8 장 · 표 7 장 = 논문의 그림 · 표 전부 (p.1 RSC 표지 · p.54 데이터 진술은 그림 아님)."
+}
