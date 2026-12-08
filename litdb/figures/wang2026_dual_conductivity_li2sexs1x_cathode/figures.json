@@ -1,0 +1,568 @@
+{
+ "slug": "wang2026_dual_conductivity_li2sexs1x_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-08",
+ "sources": [
+  "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+  "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 2,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Schematic illustration the evolution of the cathode microstructure during charging for (a) a conventional Li2S cathode and (b) the proposed Li2SexS1−x (x = 0.1–0.3) composite cathode.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.4,
+    555.8,
+    338.3
+   ],
+   "w": 2153,
+   "h": 1301,
+   "dpi": 300,
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.52
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 3,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 (a) XRD patterns of Li2SexS1−x (x = 0.1–0.3). (b) Rietveld refinement profile for Li2Se0.2S0.8. (c) SEM image and corresponding EDS elemental maps of Li2Se0.2S0.8. (d) XPS spectra of Li2Se0.2S0.8. (e) 7Li MAS NMR spectra of Li2Se0.2S0.8 and Li2S. (f) Ionic conductivity for Li2Se0.2S0.8 and Li2S. (g) Charge-discharge profiles of Li2SexS1−x (x = 0–0.3) cathodes at a current density of 200 mA g−1. (h) Fitted slope values of the reduction and oxidation peaks for Li2SexS1−x (x = 0–0.3) cathodes. (i) Average Li+ diffusion coefficients in Li2SexS1−x (x = 0–0.3) cathodes. fivefold enhancement in Li+ transport capability. These kinetic benefits lead to a more than twofold increase in discharge capacity utilization and a remarkable improvement in cycle life under high current, from 31.79% (1 A g−1 for 89 cycles) to 74.41% (1 A g−1 for 1000 cycles), demonstrating substantially enhanced ele",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.0,
+    555.8,
+    444.3
+   ],
+   "w": 2153,
+   "h": 1744,
+   "dpi": 300,
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.783
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 5,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 (a) Initial charge-discharge profile of the Li2Se0.2S0.8 cathode at 50 mA g−1. (b,c) Ex situ XPS analysis of the Li2Se0.2S0.8 cathode at different discharge-charge states. (d) Ex situ XRD patterns of the Li2Se0.2S0.8 cathode at different discharge-charge status. In situ electrochemical impedance spectroscopy analysis presented as Nyquist plots with corresponding distribution of relaxation times (DRT) curves during (e) the first charge and (f) first discharge.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.0,
+    555.8,
+    491.3
+   ],
+   "w": 2153,
+   "h": 1940,
+   "dpi": 300,
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.685
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 6,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 (a) Initial CV activation profiles of Li2S and Li2Se0.2S0.8 at a scan rate of 0.1 mV s−1. (b) Initial charge profiles and schematic illustration of Li2S and Li2Se0.2S0.8 cathodes. (c) Crystal structure and its Li+ migration pathway of Li2S. (d) Li+ migration energy barrier of Li2S and Li2Se0.2S0.8. (e) Crystal structure and its Li+ migration pathway of Li2Se0.2S0.8.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.0,
+    555.8,
+    312.3
+   ],
+   "w": 2153,
+   "h": 1194,
+   "dpi": 300,
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.803
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 7,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Electrochemical performance of Li2SexS1−x|Li6PS5Cl|Li cells. (a) Long-term cycling performance. (b) Actual and theoretical specific capacity. (c) High current density cycling performance. (d) Performance comparisons between this work and the reference works. (e) Rate performance. (f) Charge–discharge profiles of Li2Se0.2S0.8|Li6PS5Cl|Li cell at different current density. (g) Charge–discharge profiles of Li2Se0.2S0.8|Li6PS5Cl|Si cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.5,
+    555.8,
+    440.3
+   ],
+   "w": 2153,
+   "h": 1725,
+   "dpi": 300,
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.828
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 5,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. XRD patterns of mechanical mixtures of Li2S and Li2Se powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    169.9,
+    64.8,
+    425.4,
+    269.6
+   ],
+   "w": 1065,
+   "h": 854,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 5,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. The corresponding Rietveld refinement results of (a) Li2Se0.1S0.9 and (b) Li2Se0.3S0.7.",
+   "rotated_deg": 0,
+   "bbox": [
+    71.1,
+    306.6,
+    524.2,
+    480.3
+   ],
+   "w": 1889,
+   "h": 725,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.817
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 6,
+   "file": "fig_S3.png",
+   "caption": "Figure S3. XPS spectra of (a) Li2S, (b) Li2Se.",
+   "rotated_deg": 0,
+   "bbox": [
+    98.9,
+    64.8,
+    496.3,
+    237.6
+   ],
+   "w": 1656,
+   "h": 721,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.809
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. Raman spectra of the Li2Se0.2S0.8, Li2Se and Li2S powders.",
+   "rotated_deg": 0,
+   "bbox": [
+    167.1,
+    267.0,
+    428.2,
+    474.2
+   ],
+   "w": 1089,
+   "h": 865,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. (a-b) TEM, (c-d) HRTEM and (e) STEM-EDS images of Li2Se0.2S0.8.",
+   "rotated_deg": 0,
+   "bbox": [
+    85.2,
+    517.4,
+    510.1,
+    739.2
+   ],
+   "w": 1772,
+   "h": 924,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.118
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. Electronic conductivity for Li2Se0.2S0.8 and Li2S.",
+   "rotated_deg": 0,
+   "bbox": [
+    164.1,
+    64.9,
+    431.2,
+    285.4
+   ],
+   "w": 1114,
+   "h": 920,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.898
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Charge‑discharge profiles of Li2Se0.2S0.8 and Li2S cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    322.3,
+    533.5,
+    509.3
+   ],
+   "w": 1953,
+   "h": 780,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.871
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 8,
+   "file": "fig_S8.png",
+   "caption": "Figure S8. (a-d) Cyclic voltammogram curves. (e-h) The corresponding plots of peak current (mA) vs. square root of scan rate (mV s–1)0.5 for reduction/oxidation peaks of Li2SexS1–x (x = 0 ~ 0.3) cathodes at different scan rates from 0.1 mV s–1 to 0.5 mV s–1.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.9,
+    532.4,
+    267.8
+   ],
+   "w": 1949,
+   "h": 846,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.85
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9. GITT curves of Li2SexS1–x (x = 0 ~ 0.3) cathodes at 200 mA g–1, respectively.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    343.0,
+    530.5,
+    557.3
+   ],
+   "w": 1941,
+   "h": 894,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.864
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 9,
+   "file": "fig_S10.png",
+   "caption": "Figure S10. Nyquist plot obtained from in-situ EIS results during (a) the first charge and (b) first discharge. DRT curves obtained from in-situ EIS results during (c) the first charge and (d) first discharge.",
+   "rotated_deg": 0,
+   "bbox": [
+    103.1,
+    64.8,
+    492.1,
+    374.7
+   ],
+   "w": 1622,
+   "h": 1292,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.707
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11. Band structure of Li2S and Li2Se0.2S0.8 guided by the PBE.",
+   "rotated_deg": 0,
+   "bbox": [
+    99.4,
+    409.3,
+    495.9,
+    627.0
+   ],
+   "w": 1653,
+   "h": 908,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.829
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Figure S12. Volume changes of Li2S and Li2Se0.2S0.8 cathodes during deintercalation process.",
+   "rotated_deg": 0,
+   "bbox": [
+    179.1,
+    88.1,
+    415.8,
+    290.5
+   ],
+   "w": 987,
+   "h": 844,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 10,
+   "file": "fig_S13.png",
+   "caption": "Figure S13. Schematic of cell assembly for ASSLSBs.",
+   "rotated_deg": 0,
+   "bbox": [
+    150.6,
+    334.5,
+    441.7,
+    514.7
+   ],
+   "w": 1214,
+   "h": 752,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.783
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 10,
+   "file": "fig_S14.png",
+   "caption": "Figure S14. Capacity contribution analysis of Li6PS5Cl. a) Cycle performance of ASSLB with LPSC-AB cathode and b) initial charge-discharge profile.",
+   "rotated_deg": 0,
+   "bbox": [
+    65.5,
+    554.1,
+    532.6,
+    740.9
+   ],
+   "w": 1947,
+   "h": 780,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.885
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 11,
+   "file": "fig_S15.png",
+   "caption": "Figure S15. Electrochemical performance of Li2Se0.2S0.8|Li6PS5Cl|Li cell at high mass loading.",
+   "rotated_deg": 0,
+   "bbox": [
+    172.4,
+    88.1,
+    422.5,
+    272.9
+   ],
+   "w": 1043,
+   "h": 771,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.856
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 11,
+   "file": "fig_S16.png",
+   "caption": "Figure S16. Rate performance of Li2Se0.2S0.8|Li6PS5Cl|Li cell based on Li2Se0.2S0.8/Li6PS5Cl/AB = 60 : 35 : 5.",
+   "rotated_deg": 0,
+   "bbox": [
+    161.9,
+    292.3,
+    432.6,
+    557.7
+   ],
+   "w": 1129,
+   "h": 1107,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.914
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 12,
+   "file": "fig_S17.png",
+   "caption": "Figure S17. Charge-discharge profiles of pre-lithiated silicon electrode.",
+   "rotated_deg": 0,
+   "bbox": [
+    76.7,
+    90.0,
+    508.8,
+    451.3
+   ],
+   "w": 1801,
+   "h": 1506,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 12,
+   "file": "fig_S18.png",
+   "caption": "Figure S18. Cycling performance of Li2Se0.2S0.8|Li6PS5Cl|Si cell.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.9,
+    495.2,
+    436.0,
+    694.4
+   ],
+   "w": 1155,
+   "h": 831,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.9
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 5,
+   "file": "tab_S1.png",
+   "caption": "Table S1. The lattice constants and cell volumes of the corresponding Rietveld refinement results for Li2SexS1–x. Sample a (Å ) b (Å ) c (Å ) Volume (Å 3) Li2S 5.72 5.72 5.72 187.12 Li2Se0.1S0.9 5.74 5.74 5.74 188.96 Li2Se0.2S0.8 5.77 5.77 5.77 192.19 Li2Se0.3S0.7 5.79 5.79 5.79 194.06",
+   "rotated_deg": 0,
+   "bbox": [
+    76.3,
+    532.5,
+    521.9,
+    657.0
+   ],
+   "w": 1858,
+   "h": 520,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.937
+  },
+  {
+   "key": "tS2",
+   "kind": "table",
+   "label": "S2",
+   "page": 5,
+   "file": "tab_S2.png",
+   "caption": "Table S2. The Se, S content in the Li2SexS1–x samples based on elemental analysis. Sample Se (wt.%) S (wt.%) x in Li2SexS1-x Li2Se0.1S0.9 29.26 70.73 0.13 Li2Se0.2S0.8 42.06 57.94 0.22 Li2Se0.3S0.7 56.16 43.84 0.34",
+   "rotated_deg": 0,
+   "bbox": [
+    94.4,
+    676.9,
+    503.9,
+    768.6
+   ],
+   "w": 1707,
+   "h": 383,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.924
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 9,
+   "file": "tab_S3.png",
+   "caption": "Table S3. Corresponding energy gap of Li2S and Li2Se0.2S0.8. Sample Energy Gap (eV)",
+   "rotated_deg": 0,
+   "bbox": [
+    142.7,
+    672.6,
+    452.3,
+    776.9
+   ],
+   "w": 1291,
+   "h": 436,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.94
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 12,
+   "file": "tab_S4.png",
+   "caption": "Table S4. A comparison of high current density cycling performance with reported ASSLSBs. Current Density Cycle Capacity Specific Capacity after Li2S Content Sample (A g-1) cycling(mA h g-1) Number Retention(%) (%) This work 1 1000 97.5 545.7 32 CuSNC-Li2S 0.5 500 77 423.5 24 Li2S/LiVS2 0.5 1000 77 380 30 Li2S/NbSe2 0.19 200 85.1 329 21.4 Li2S/LiI 0.23 100 63 421.8 32.6 Li2S/V2S3/V2O3/ 0.025 300 97.4 418.8 35.3 LiI",
+   "rotated_deg": 0,
+   "bbox": [
+    66.3,
+    66.3,
+    532.0,
+    236.6
+   ],
+   "w": 1941,
+   "h": 711,
+   "dpi": 300,
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.931
+  }
+ ],
+ "missing_labels": [],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 3,
+   "caption_below": false
+  }
+ ]
+}

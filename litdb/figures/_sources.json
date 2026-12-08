@@ -1288,6 +1288,14 @@
    "efd3b507-2._Decoding_Multiscale_Degradation_of_Layered_Cathodes_in_All_Solid_State_Lithium_Batteries_An_Advanced_Diagnostics_Driven_Framework.pdf"
   ]
  },
+ "gao2024_cu_i_codoped_li2s_redox_kinetics": {
+  "figures": 36,
+  "generated": "2026-12-08",
+  "pdfs": [
+   "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf"
+  ]
+ },
  "gao2026_sib_electrolyte_ai_review": {
   "figures": 21,
   "generated": "2026-09-27",
@@ -1622,6 +1630,14 @@
   "generated": "2026-12-08",
   "pdfs": [
    "621b6af2-2._Anode-free_solid-state_batteries_Interfacial_engineering_across_solid_electrolyte_classes_toward_practical_implementation.pdf"
+  ]
+ },
+ "hong2026_high_valence_cation_lattice_expansion_li2s_cathode": {
+  "figures": 35,
+  "generated": "2026-12-08",
+  "pdfs": [
+   "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf"
   ]
  },
  "honrao2021_interpretable_ml_sse_anode_coatings": {
@@ -5131,6 +5147,14 @@
   "pdfs": [
    "5ed000af-58._Failure_mechanisms_of_dryprocessed_thick_cathodes_in_sulfide_solidstate_batteries_a_mechanistic_investigation.pdf",
    "a1c02008-58._Sup_Failure_mechanisms_of_dryprocessed_thick_cathodes_in_sulfide_solidstate_batteries_a_mechanistic_investigation.pdf"
+  ]
+ },
+ "wang2026_dual_conductivity_li2sexs1x_cathode": {
+  "figures": 27,
+  "generated": "2026-12-08",
+  "pdfs": [
+   "5777a1e0-1._Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "6b65fa90-1._Sup_Dual_Conductivity_Optimization_Toward_High_Rate_and_Ultralong_Life_All_Solid_State_Lithium_Sulfur_Batteries.pdf"
   ]
  },
  "wang2026_garnet_ssb_failure_characterization_review": {

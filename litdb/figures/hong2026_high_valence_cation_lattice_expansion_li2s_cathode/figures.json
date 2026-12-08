@@ -1,0 +1,744 @@
+{
+ "slug": "hong2026_high_valence_cation_lattice_expansion_li2s_cathode",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-08",
+ "sources": [
+  "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+  "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "FIGURE 1 Structural and electronic modulation of Li2S through Zr4+ substitution. (a) COMSOL simulations of the electronic/ionic conductivity influences within the active phase on the electrochemical reaction overpotential in all-solid-state lithium sulfide cathodes. (b) Schematic illustration showing the lattice and band structure evolution from pristine Li2S (left) to Zr4+ modified Li2S (right). In pristine Li2S, the wide bandgap and limited Li+ mobility result in poor electronic and ionic conductivities. Upon Zr4+ substitution for Li+, lattice expansion and the formation of abundant Li vacancies provide widened diffusion channels for Li+ transport. Simultaneously, Zr─S orbital hybridization introduces metal-induced gap states that narrow the bandgap and enhance electronic conduction. (c) Ionic radii of tetravalent metal cations across the fourth and fifth periods.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.3,
+    555.8,
+    298.3
+   ],
+   "w": 2153,
+   "h": 1134,
+   "dpi": 300,
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.747
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 4,
+   "file": "fig_2.png",
+   "caption": "FIGURE 2 Mixed ionic and electronic conductivity activation for Li2S. (a) Correlation between Li2S-M (M = Mo, Sn, Zr) ionic radii and their ionic conductivities. (b) Rietveld refinement of the XRD pattern for ZLS-0.2. (c) HRTEM result of ZLS-0.2. (d,e) EPR and longitudinal relaxation time plots of ZLS-n (n = 0, 0.1, 0.2). (f) Density of states calculation result of Zr-doping Li2S. (g) Electronic conductivities of ZLS-n (n = 0, 0.1, 0.2). (h) UV–vis spectra of ZLS-n (n = 0, 0.1, 0.2) and their corresponding bandgaps. (i) Raman spectra of ZrS2, ZLS-0 and ZLS-0.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.2,
+    555.8,
+    457.3
+   ],
+   "w": 2153,
+   "h": 1797,
+   "dpi": 300,
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.847
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "FIGURE 3 Simulation results of solid-state conversion behavior for mixed ion-electron conductive Li2S. (a–h) Electron (a,e) and ion (c,g) transport pathways in the solid-state cathodes obtained from COMSOL simulations, along with the corresponding current density distributions for electron (b,f) and ion (d,h). (i) Electron transport tortuosities and corresponding conductivities within the ZLS-n (n = 0, 0.1 and 0.2) cathodes. (j) Ion transport tortuosities and corresponding conductivities within the ZLS-n (n = 0, 0.1 and 0.2) cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    39.2,
+    26.1,
+    555.8,
+    370.3
+   ],
+   "w": 2153,
+   "h": 1435,
+   "dpi": 300,
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.693
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 7,
+   "file": "fig_4.png",
+   "caption": "FIGURE 4 Experimental verification of solid-state conversion behavior for mixed ion-electron conductive Li2S. (a) DRT analyses of ZLS-0 and ZLS-0.2 cathodes during charging process. (b,c) In situ XRD analyses of ZLS-0 and ZLS-0.2 cathodes during cycling. (d,e) XPS analyses of ZLS-0 and ZLS-0.2 cathodes during cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    57.8,
+    26.1,
+    537.3,
+    380.3
+   ],
+   "w": 1999,
+   "h": 1477,
+   "dpi": 300,
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.797
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 8,
+   "file": "fig_5.png",
+   "caption": "FIGURE 5 Electrochemical performance of ASSLSBs with mixed ion-electron conductive Li2S. (a) Cycling performance ASSLSBs at current density of 0.5 mA cm−2 with Li2S loading of 1 mg cm−2. (b) EPR analysis of ZLS-0 and ZLS-0.2 cathodes before and after 100 cycles. (c–f) DRT and XPS analyses of ZLS-0 and ZLS-0.2 cathodes across various cycle numbers. (g) Cycling performance of ASSLSBs with 65 wt.% Li2S cathodes. (h) Performance comparison between this work and previously reported ASSLSBs [3, 9, 11, 13–15, 28, 29].",
+   "rotated_deg": 0,
+   "bbox": [
+    57.8,
+    26.7,
+    537.3,
+    421.1
+   ],
+   "w": 1999,
+   "h": 1644,
+   "dpi": 300,
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.87
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Fig. S1 20 μm-thick solid cathode established by COMSOL simulation.",
+   "rotated_deg": 0,
+   "bbox": [
+    92.2,
+    29.4,
+    530.5,
+    303.5
+   ],
+   "w": 1828,
+   "h": 1143,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.408
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Fig. S2 Influence of conductivity within the active phase on the electrochemical reaction overpotential.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.9,
+    29.4,
+    533.2,
+    303.0
+   ],
+   "w": 1623,
+   "h": 1141,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.953
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 4,
+   "file": "fig_S3.png",
+   "caption": "Fig. S3 Energy-dispersive spectroscopy mappings of Li2S-M (n = Mo, Sn and Zr).",
+   "rotated_deg": 0,
+   "bbox": [
+    93.9,
+    29.4,
+    530.5,
+    389.8
+   ],
+   "w": 1820,
+   "h": 1503,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.244
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 5,
+   "file": "fig_S4.png",
+   "caption": "Fig. S4 XRD patterns of Li2S, Li2S-Mo, Li2S-Sn and Li2S-Zr.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    29.4,
+    530.5,
+    268.2
+   ],
+   "w": 1862,
+   "h": 996,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Fig. S5 DC polarization results of Li2S, Li2S-Mo, Li2S-Sn and Li2S-Zr on ionic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    489.7
+   ],
+   "w": 2081,
+   "h": 1919,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.947
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 7,
+   "file": "fig_S6.png",
+   "caption": "Fig. S6 Rietveld refinements of the XRD patterns for ZLS-n (n = 0, 0.1, 0.2, 0.5 and 1).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    530.5,
+    352.9
+   ],
+   "w": 1941,
+   "h": 1349,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 8,
+   "file": "fig_S7.png",
+   "caption": "Fig. S7 Formation energy of Zr-for-Li site-substitution doping strategy compared with interstitial doping.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    260.6
+   ],
+   "w": 2081,
+   "h": 964,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.821
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 9,
+   "file": "fig_S8.png",
+   "caption": "Fig. S8 HRTEM results of ZLS-0 and ZLS-0.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    64.8,
+    564.1,
+    502.7
+   ],
+   "w": 2081,
+   "h": 1825,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.4
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 10,
+   "file": "fig_S9.png",
+   "caption": "Fig. S9 DC polarization results of ZLS-n (n = 0, 0.1, 0.2, 0.5 and 1) on ionic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    351.0
+   ],
+   "w": 2081,
+   "h": 1341,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 11,
+   "file": "fig_S10.png",
+   "caption": "Fig. S10 DC polarization results of Li2S-Nb, Li2S-Hf and Li2S-Zr on ionic/electronic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    530.5,
+    343.6
+   ],
+   "w": 1941,
+   "h": 1310,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.951
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 12,
+   "file": "fig_S11.png",
+   "caption": "Fig. S11 Longitudinal relaxation time in NMR for ZLS-n-LPSC (n = 0, 0.1, 0.2).",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    363.3
+   ],
+   "w": 2081,
+   "h": 1392,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 13,
+   "file": "fig_S12.png",
+   "caption": "Fig. S12 Lithium-ion transference number of ZLS-0, ZLS-0.1 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.6,
+    29.4,
+    530.5,
+    302.4
+   ],
+   "w": 1613,
+   "h": 1139,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.932
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 14,
+   "file": "fig_S13.png",
+   "caption": "Fig. S13 CV at varying scan rates of ZLS-0, ZLS-0.1 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    222.2
+   ],
+   "w": 2081,
+   "h": 805,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.909
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 15,
+   "file": "fig_S14.png",
+   "caption": "Fig. S14 Lithium-ion diffusion coefficient of ZLS-0, ZLS-0.1 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    308.9
+   ],
+   "w": 2081,
+   "h": 1166,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.843
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 16,
+   "file": "fig_S15.png",
+   "caption": "Fig. S15 Density of states calculations near the Fermi level for Zr-doped Li2S.",
+   "rotated_deg": 0,
+   "bbox": [
+    83.9,
+    29.4,
+    530.5,
+    272.5
+   ],
+   "w": 1862,
+   "h": 1014,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.917
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 17,
+   "file": "fig_S16.png",
+   "caption": "Fig. S16 Band gap calculations near the Fermi level of Li2S and Li2S-Zr.",
+   "rotated_deg": 0,
+   "bbox": [
+    157.8,
+    29.4,
+    530.5,
+    299.6
+   ],
+   "w": 1554,
+   "h": 1127,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.809
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 18,
+   "file": "fig_S17.png",
+   "caption": "Fig. S17 DC polarization results of ZLS-0.1 and ZLS-0.2 on electronic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    309.5
+   ],
+   "w": 2081,
+   "h": 1168,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.953
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 19,
+   "file": "fig_S18.png",
+   "caption": "Fig. S18 UV-vis spectra of ZLS-n (n = 0, 0.1, 0.2) and their corresponding band gaps.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.9,
+    29.4,
+    530.5,
+    307.5
+   ],
+   "w": 1587,
+   "h": 1160,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.847
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 20,
+   "file": "fig_S19.png",
+   "caption": "Fig. S19 S 2p XPS spectra of ZLS-0 and ZLS-0.2.",
+   "rotated_deg": 0,
+   "bbox": [
+    158.6,
+    29.4,
+    530.5,
+    298.1
+   ],
+   "w": 1550,
+   "h": 1121,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.95
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 21,
+   "file": "fig_S20.png",
+   "caption": "Fig. S20 Overpotential of Li2S-M (M = Mo, Sn and Zr) cathodes at a current density of 0.1 mA cm−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    304.6
+   ],
+   "w": 2081,
+   "h": 1148,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.887
+  },
+  {
+   "key": "fS22",
+   "kind": "figure",
+   "label": "S22",
+   "page": 23,
+   "file": "fig_S22.png",
+   "caption": "Fig. S22 DC polarization results of ZLS-n (n = 0, 0.1, 0.2) cathodes on a-c. electronic and d-f. ionic conductivity.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    351.3
+   ],
+   "w": 2081,
+   "h": 1342,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.929
+  },
+  {
+   "key": "fS23",
+   "kind": "figure",
+   "label": "S23",
+   "page": 24,
+   "file": "fig_S23.png",
+   "caption": "Fig. S23 In situ DRT analyses of ZLS-0 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    290.0
+   ],
+   "w": 2081,
+   "h": 1087,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.748
+  },
+  {
+   "key": "fS24",
+   "kind": "figure",
+   "label": "S24",
+   "page": 25,
+   "file": "fig_S24.png",
+   "caption": "Fig. S24 a. D1 and b. D2 of ZLS-0 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    300.8
+   ],
+   "w": 2081,
+   "h": 1132,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.908
+  },
+  {
+   "key": "fS25",
+   "kind": "figure",
+   "label": "S25",
+   "page": 26,
+   "file": "fig_S25.png",
+   "caption": "Fig. S25 CV result of ZLS-0 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    148.4,
+    29.4,
+    530.5,
+    318.3
+   ],
+   "w": 1593,
+   "h": 1205,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.933
+  },
+  {
+   "key": "fS26",
+   "kind": "figure",
+   "label": "S26",
+   "page": 27,
+   "file": "fig_S26.png",
+   "caption": "Fig. S26 Cycling performance at 1 mA cm−2 for ZLS-0 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    564.1,
+    252.5
+   ],
+   "w": 2081,
+   "h": 931,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.862
+  },
+  {
+   "key": "fS27",
+   "kind": "figure",
+   "label": "S27",
+   "page": 28,
+   "file": "fig_S27.png",
+   "caption": "Fig. S27 Charge/discharge curves and their corresponding overpotential at varying cycle numbers for ZLS-0 and ZLS-0.2 cathodes.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    533.4,
+    275.1
+   ],
+   "w": 1953,
+   "h": 1025,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.881
+  },
+  {
+   "key": "fS28",
+   "kind": "figure",
+   "label": "S28",
+   "page": 29,
+   "file": "fig_S28.png",
+   "caption": "Fig. S28 Zr 3d XPS results of the ZLS-0.2-based solid-state cathodes after different numbers of cycling.",
+   "rotated_deg": 0,
+   "bbox": [
+    151.8,
+    29.4,
+    530.5,
+    477.5
+   ],
+   "w": 1579,
+   "h": 1868,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.864
+  },
+  {
+   "key": "fS29",
+   "kind": "figure",
+   "label": "S29",
+   "page": 30,
+   "file": "fig_S29.png",
+   "caption": "Fig. S29 S 2p XPS spectra of Li2S and Li2S-Zr under different humidity conditions and varying air exposure times.",
+   "rotated_deg": 0,
+   "bbox": [
+    95.2,
+    29.4,
+    530.5,
+    338.2
+   ],
+   "w": 1815,
+   "h": 1288,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.839
+  },
+  {
+   "key": "fS30",
+   "kind": "figure",
+   "label": "S30",
+   "page": 31,
+   "file": "fig_S30.png",
+   "caption": "Fig. S30 a. Schematic illustration of DC polarization method setup using electron-blocking electrodes for ionic conductivity measurements on powder samples. b. Schematic illustration of DC polarization method setup using Li-ion-blocking electrodes for electronic conductivity measurements on powder samples.",
+   "rotated_deg": 0,
+   "bbox": [
+    64.8,
+    29.4,
+    533.5,
+    308.8
+   ],
+   "w": 1953,
+   "h": 1165,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.855
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 32,
+   "file": "tab_S1.png",
+   "caption": "Table S1. Performance comparison between this work and previously reported ASSLSBs. Active Current Current Types of solid material Temperature Ref. density density electrolytes content (℃) (mA cm−2) (Wh kg−1) (wt%) This work LPSC 65 0.1 30 996 [14] LPSC 40 0.16 25 646 [14] LPSC 40 0.16 60 760 [9] LGPS 36 0.4 25 643 [11] LPSI 35 1 25 864 [3] LPSC 45 2 25 811 [13] LPSC 45 0.4 25 912 [15] LPSC 28 0.2 25 532 [28] LGPS 20 0.1 25 684 [29] LPSC 42 0.1 25 957",
+   "rotated_deg": 0,
+   "bbox": [
+    73.1,
+    66.3,
+    522.7,
+    381.4
+   ],
+   "w": 1874,
+   "h": 1314,
+   "dpi": 300,
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "blank": 0.953
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "fS21",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [],
+   "near_miss": [
+    {
+     "page": 22,
+     "text": "Fig. S21 a-b. CV results at varying temperatures of ZLS-0 and ZLS-0.2 cathodes. c. corresp"
+    }
+   ],
+   "refs": [
+    "p5",
+    "p22"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "b39e5ad3-2._High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 0,
+   "caption_below": false
+  },
+  {
+   "src": "3ce98b3f-2._Sup_High_Valence_Cation_Induced_Lattice_Expansion_for_Activating_Li2S_Cathode_in_All_Solid_State_Lithium_Sulfur_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  }
+ ]
+}

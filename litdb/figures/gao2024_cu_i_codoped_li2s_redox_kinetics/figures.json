@@ -1,0 +1,761 @@
+{
+ "slug": "gao2024_cu_i_codoped_li2s_redox_kinetics",
+ "dpi": 300,
+ "maxpx": 3000,
+ "generated": "2026-12-08",
+ "sources": [
+  "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+  "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf"
+ ],
+ "figures": [
+  {
+   "key": "f1",
+   "kind": "figure",
+   "label": "1",
+   "page": 3,
+   "file": "fig_1.png",
+   "caption": "Figure 1. The a) SEM image, b) TEM image, c) high-resolution TEM (HRTEM) image of the 85Li2S-15CuI materials. d) Fast Fourier transform for (c). e) TEM image and corresponding EDS mappings of S, I, and Cu for 85Li2S-15CuI. f) XRD patterns of (100-x)Li2S-xCuI (x = 5, 10, 15, 20, 25) materials, CuI, and identiﬁed phases for Li2S (PDF# 23–0369). g) Rietveld reﬁnement pattern for 85Li2S-15CuI material. h) The framework structure of Li2S-CuI. i) Raman spectra of (100-x)Li2S-xCuI (x = 0, 5, 10, 15, 20, 25) materials and CuI. j) XPS spectra of S 2p, Cu 2p, I 3d, and Li 1s for the 85Li2S-15CuI, Li2S and CuI material.",
+   "rotated_deg": 0,
+   "bbox": [
+    59.1,
+    71.0,
+    538.6,
+    573.8
+   ],
+   "w": 1999,
+   "h": 2096,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.482
+  },
+  {
+   "key": "f2",
+   "kind": "figure",
+   "label": "2",
+   "page": 5,
+   "file": "fig_2.png",
+   "caption": "Figure 2. a) Charge–discharge curves and b) rate capacity of the all-solid-state cells with (100-x)Li2S-xCuI (x = 5, 10, 15, 20). The charge–discharge curves of the all-solid-state cells with 85Li2S-15CuI c) at diﬀerent rates, and diﬀerent cycles at d) 0.2 C and f) 2 C. e) The cycling performance of the all-solid-state cells with 85Li2S-15CuI and 85Li2S-15LiI at 0.2 C. g) The cycling performance of the all-solid-state cells with 85Li2S-15CuI. h) Charge–discharge curves, and i) cycling performance of the all-solid-state cells with diﬀerent active material mass loading at the rate of 0.2 C. j) Comparison of electrochemical performance of the 85Li2S-15CuI cathode with the state-of-the-art ASSLSBs reported in kinds of literature. Cell conﬁgurations, testing conditions, and performance of the selected literature-reported ASSLSBs are listed in Table S7 (Supporting Information).",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    70.8,
+    552.9,
+    590.7
+   ],
+   "w": 2118,
+   "h": 2167,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.816
+  },
+  {
+   "key": "f3",
+   "kind": "figure",
+   "label": "3",
+   "page": 6,
+   "file": "fig_3.png",
+   "caption": "Figure 3. a) The charge–discharge curves of the all-solid-state cells with 85Li2S-15CuI at 0.05 C. b) Ex situ XRD patterns of 85Li2S-15CuI cathode at diﬀerent states of charge. c–e) XPS spectra of S 2p, Cu 2p, and I 3d for the 85Li2S-15CuI cathode at diﬀerent states of charge.",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    71.1,
+    550.0,
+    327.7
+   ],
+   "w": 2118,
+   "h": 1070,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.824
+  },
+  {
+   "key": "f4",
+   "kind": "figure",
+   "label": "4",
+   "page": 8,
+   "file": "fig_4.png",
+   "caption": "Figure 4. Cyclic voltammetry proﬁles of ASSLSBs with (100-x)Li2S-xCuI a) x = 0, b) x = 5, c) x = 10, d) x = 15, and e) x = 20 cathode materials cycled at 25 °C in the voltage range of 0.9–2.4 V versus Li─In under a scan rate of 0.1–1 mV s−1. f) The maximum anodic and cathodic peaks, Ip, as a function of the square root of scan rate in (a–e).",
+   "rotated_deg": 0,
+   "bbox": [
+    42.0,
+    70.9,
+    550.0,
+    346.7
+   ],
+   "w": 2118,
+   "h": 1150,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.837
+  },
+  {
+   "key": "f5",
+   "kind": "figure",
+   "label": "5",
+   "page": 9,
+   "file": "fig_5.png",
+   "caption": "Figure 5. a) Minimum energy path for the diﬀusion of Li+ in Li2S, Cu-doped Li2S, I-doped Li2S, Cu, I co-doped Li2S. b) The diagram of crystal structure and Li+ diﬀusion paths in Li2S, Cu-doped Li2S, I-doped Li2S, and Cu, I co-doped Li2S, respectively. The Li, S, Cu, and I atoms are shown in green, orange, turquoise, and purple. The diﬀusion path of Li+ is shown in blue.",
+   "rotated_deg": 0,
+   "bbox": [
+    112.8,
+    70.3,
+    484.8,
+    211.0
+   ],
+   "w": 1551,
+   "h": 587,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.734
+  },
+  {
+   "key": "f6",
+   "kind": "figure",
+   "label": "6",
+   "page": 9,
+   "file": "fig_6.png",
+   "caption": "Figure 6. a) Schematic of the 85Li2S-15CuI/Si─C all-solid-state full cell. Aluminum and copper foil were used as current collectors for the cathode and anode, respectively. b) Cross-sectional SEM image of the cell, and c) corresponding EDS mapping of Si, C, S, and I. d) Charge–discharge curves and e) rate performance of the 85Li2S-15CuI/Si─C full cell at diﬀerent current densities. f) Cycling performance of the cell at the rate of 0.5 C and 25 °C. g) The initial and second charge–discharge curves of a prototype pouch cell at 0.05 C and 25 °C. h) The safety test of the prototype pouch cell in charge state.",
+   "rotated_deg": 0,
+   "bbox": [
+    44.8,
+    269.7,
+    552.9,
+    649.9
+   ],
+   "w": 2118,
+   "h": 1585,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.57
+  },
+  {
+   "key": "fS1",
+   "kind": "figure",
+   "label": "S1",
+   "page": 2,
+   "file": "fig_S1.png",
+   "caption": "Figure S1. The SEM images of the (100-x)Li2S-xCuI. (a) x=0, (b) x=5, (c) x=10, (d) x=20, (e) x=25, (f) x=15. The corresponding EDS mappings of (g) S, (h) Cu, and (i) I for 85Li2S-15CuI.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    102.0,
+    514.4,
+    430.3
+   ],
+   "w": 1794,
+   "h": 1368,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.161
+  },
+  {
+   "key": "fS2",
+   "kind": "figure",
+   "label": "S2",
+   "page": 3,
+   "file": "fig_S2.png",
+   "caption": "Figure S2. Rietveld refinement pattern for (100-x)Li2S-xCuI (a) x=5, (b) x=10, (c) x=20",
+   "rotated_deg": 0,
+   "bbox": [
+    151.9,
+    69.9,
+    443.4,
+    695.5
+   ],
+   "w": 1216,
+   "h": 2608,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.892
+  },
+  {
+   "key": "fS3",
+   "kind": "figure",
+   "label": "S3",
+   "page": 5,
+   "file": "fig_S3.png",
+   "caption": "Figure S3 XRD patterns of identified Li2S, Li6PS5Cl electrolyte, and the composite cathode material with (100-x)Li2S-xCuI (x=5, 10, 15, 20, 25)",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    71.6,
+    494.1,
+    666.0
+   ],
+   "w": 1709,
+   "h": 2478,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.698
+  },
+  {
+   "key": "fS4",
+   "kind": "figure",
+   "label": "S4",
+   "page": 6,
+   "file": "fig_S4.png",
+   "caption": "Figure S4. (a, b) The SEM images and (c-h) the corresponding EDS mappings of P, S, Cl, Cu, I, and C of composite with 85Li2S-15CuI active material after ball-milled.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.3,
+    514.5,
+    227.4
+   ],
+   "w": 1794,
+   "h": 664,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.187
+  },
+  {
+   "key": "fS5",
+   "kind": "figure",
+   "label": "S5",
+   "page": 6,
+   "file": "fig_S5.png",
+   "caption": "Figure S5. (a, b) The surface SEM images and (c-h) the corresponding EDS mappings of P, S, Cl, Cu, and I of the composite cathode with 85Li2S-15CuI material after mechanical pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    260.4,
+    514.3,
+    461.5
+   ],
+   "w": 1794,
+   "h": 838,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.115
+  },
+  {
+   "key": "fS6",
+   "kind": "figure",
+   "label": "S6",
+   "page": 6,
+   "file": "fig_S6.png",
+   "caption": "Figure S6. (a) The cross-sectional SEM images and the corresponding EDS mappings of P, S, Cl, Cu, I, and C of the composite cathode with 85Li2S-15CuI material after mechanical pressing.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    521.4,
+    513.9,
+    679.9
+   ],
+   "w": 1792,
+   "h": 662,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.165
+  },
+  {
+   "key": "fS7",
+   "kind": "figure",
+   "label": "S7",
+   "page": 7,
+   "file": "fig_S7.png",
+   "caption": "Figure S7. Charge-discharge curves of the all-solid-state cells with (100-x)Li2S-xCuI (x=5, 10, 15, 20) at the rate of 0.02 C and 25 ℃.",
+   "rotated_deg": 0,
+   "bbox": [
+    143.1,
+    66.4,
+    451.6,
+    305.5
+   ],
+   "w": 1286,
+   "h": 997,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.869
+  },
+  {
+   "key": "fS8",
+   "kind": "figure",
+   "label": "S8",
+   "page": 7,
+   "file": "fig_S8.png",
+   "caption": "Figure S8 Charge-discharge curves of the all-solid-state cells with Li2S as the active material at different rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    151.1,
+    338.4,
+    444.2,
+    570.5
+   ],
+   "w": 1222,
+   "h": 968,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.868
+  },
+  {
+   "key": "fS9",
+   "kind": "figure",
+   "label": "S9",
+   "page": 8,
+   "file": "fig_S9.png",
+   "caption": "Figure S9 Charge-discharge curves of LPSCl-VGCF/LPSCl/Li-In cell at 25 ℃ and different rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    138.6,
+    70.8,
+    455.9,
+    321.1
+   ],
+   "w": 1323,
+   "h": 1043,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.864
+  },
+  {
+   "key": "fS10",
+   "kind": "figure",
+   "label": "S10",
+   "page": 8,
+   "file": "fig_S10.png",
+   "caption": "Figure S10 (a) The electrochemical impedance spectroscopy of the cell with 85Li2S- 15CuI cathode before cycle, after 1 cycle and after 500 cycles. The fitting equivalent circuit for the cell (b) before cycle and after 1 cycle, (c) after 500 cycles.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    338.4,
+    447.5,
+    679.8
+   ],
+   "w": 1515,
+   "h": 1424,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.928
+  },
+  {
+   "key": "fS11",
+   "kind": "figure",
+   "label": "S11",
+   "page": 9,
+   "file": "fig_S11.png",
+   "caption": "Figure S11 Charge-discharge curves of the all-solid-state cells with 85Li2S-15LiI as the active material at different rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    133.5,
+    116.0,
+    461.3,
+    518.7
+   ],
+   "w": 1366,
+   "h": 1679,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.85
+  },
+  {
+   "key": "fS12",
+   "kind": "figure",
+   "label": "S12",
+   "page": 10,
+   "file": "fig_S12.png",
+   "caption": "Figure S12 XRD patterns of the cathode discharge to 1.4 V vs. Li-In, and identified phases for Cu1.96S (PDF#12-0174).",
+   "rotated_deg": 0,
+   "bbox": [
+    166.9,
+    68.4,
+    428.3,
+    289.9
+   ],
+   "w": 1090,
+   "h": 923,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.882
+  },
+  {
+   "key": "fS13",
+   "kind": "figure",
+   "label": "S13",
+   "page": 13,
+   "file": "fig_S13.png",
+   "caption": "Figure S13 Charge-discharge curves of the all-solid-state cells with 92.5Li2S-7.5Cu2S at different rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    161.1,
+    72.4,
+    434.1,
+    289.5
+   ],
+   "w": 1138,
+   "h": 906,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.842
+  },
+  {
+   "key": "fS14",
+   "kind": "figure",
+   "label": "S14",
+   "page": 13,
+   "file": "fig_S14.png",
+   "caption": "Figure S14 Charge-discharge curves of the all-solid-state cells with 85Li2S-15CuS at different rates.",
+   "rotated_deg": 0,
+   "bbox": [
+    155.8,
+    307.3,
+    439.5,
+    543.4
+   ],
+   "w": 1183,
+   "h": 985,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.882
+  },
+  {
+   "key": "fS15",
+   "kind": "figure",
+   "label": "S15",
+   "page": 14,
+   "file": "fig_S15.png",
+   "caption": "Figure S15 Charge-discharge curves of the all-solid-state cells with (a) 85Li2S-15CuBr, and (b) 85Li2S-15CuCl at different rates. (c) The cycling performance of the all-solid- state cells with 85Li2S-15CuBr at 0.2 C.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    72.6,
+    501.7,
+    414.6
+   ],
+   "w": 1741,
+   "h": 1426,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.848
+  },
+  {
+   "key": "fS16",
+   "kind": "figure",
+   "label": "S16",
+   "page": 15,
+   "file": "fig_S16.png",
+   "caption": "Figure S16 (a, c, e) Cyclic voltammetry profiles of ASSLSBs with 85Li2S-15CuX cathode materials cycled at 25 ℃ in the voltage range of 0.9–2.4 V vs. Li-In under a scan rate of 0.1–1 mV·s−1. (b, d, f) The maximum anodic and cathodic peaks, Ip, as a function of the square root of scan rate in (a, b) X=Cl, (c, d) X=Br, (e, f) X=I.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    68.7,
+    514.4,
+    586.3
+   ],
+   "w": 1794,
+   "h": 2157,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.896
+  },
+  {
+   "key": "fS17",
+   "kind": "figure",
+   "label": "S17",
+   "page": 16,
+   "file": "fig_S17.png",
+   "caption": "Figure S17 Cyclic voltammetry profiles of ASSLSBs with (100-x)Li2S-xCuI (x=0, 15) cathode materials cycled at 30 ℃ in the voltage range of 0.9–2.4 V vs. Li-In under a scan rate of 0.1 mV·s−1.",
+   "rotated_deg": 0,
+   "bbox": [
+    149.9,
+    98.4,
+    444.9,
+    321.1
+   ],
+   "w": 1230,
+   "h": 928,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.851
+  },
+  {
+   "key": "fS18",
+   "kind": "figure",
+   "label": "S18",
+   "page": 16,
+   "file": "fig_S18.png",
+   "caption": "Figure S18 Transient charge-discharge voltage profiles obtained by GITT for 85Li2S- 15CuI and Li2S all-solid-state cells.",
+   "rotated_deg": 0,
+   "bbox": [
+    174.3,
+    369.6,
+    421.0,
+    574.2
+   ],
+   "w": 1029,
+   "h": 854,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.858
+  },
+  {
+   "key": "fS19",
+   "kind": "figure",
+   "label": "S19",
+   "page": 17,
+   "file": "fig_S19.png",
+   "caption": "Figure S19 (a-e) DC polarization curves of (100-x)Li2S-xCuI (x=0, 5, 10, 15, 20). (f) The electronic conductivities for (100-x)Li2S-xCuI (x=0, 5, 10, 15, 20) at room temperature.",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    73.4,
+    514.4,
+    304.5
+   ],
+   "w": 1794,
+   "h": 963,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.899
+  },
+  {
+   "key": "fS20",
+   "kind": "figure",
+   "label": "S20",
+   "page": 17,
+   "file": "fig_S20.png",
+   "caption": "Figure S20 The first three Charge-discharge curves of the Si-C anode.",
+   "rotated_deg": 0,
+   "bbox": [
+    175.0,
+    364.4,
+    420.2,
+    555.1
+   ],
+   "w": 1023,
+   "h": 795,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.89
+  },
+  {
+   "key": "fS21",
+   "kind": "figure",
+   "label": "S21",
+   "page": 18,
+   "file": "fig_S21.png",
+   "caption": "Figure S21 Cycling performance of the prototype pouch cell at 0.1 C and 25 ℃. Reference [1] T. Hakari, A. Hayashi, and M. Tatsumisago, Adv. Sustainable Syst., 1 2017, 1700017. [2] R. Xu, J. Yue, S. Liu, J. Tu, F. Han, P. Liu, and C. Wang, ACS Energy Lett., 4 2019, 1073-1079. [3] H. Yan, H. Wang, D. Wang, X. Li, Z. Gong, and Y. Yang, Nano Lett., 19 2019, 3280-3287. [4] H. Gamo, N. Huu Huy Phuc, M. Ikari, K. Hikima, H. Muto, and A. Matsuda, Electrochim. Acta, 431 2022, 141149. [5] T. Hakari, Y. Fujita, M. Deguchi, Y. Kawasaki, M. Otoyama, Y. Yoneda, A. Sakuda, M. Tatsumisago, and A. Hayashi, Adv. Funct. Mater., 32 2021, 2106174. [6] Z. Jiang, H.L. Peng, J.R. Li, Y. Liu, Y. Zhong, C.D. Gu, X.L. Wang, X.H. Xia, and J.P. Tu, J. Energy Chem., 74 2022, 309-316. [7] C.Y. Kwok, S.Q. Xu, I. Kochetkov, L.D. Zhou, and L.F. Nazar, Energy Environ. Sci., 16 2023, 610-618. [8] J. Peng, X. Zheng, Y. Wu, ",
+   "rotated_deg": 0,
+   "bbox": [
+    146.1,
+    72.2,
+    449.1,
+    289.9
+   ],
+   "w": 1264,
+   "h": 908,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.87
+  },
+  {
+   "key": "t1",
+   "kind": "table",
+   "label": "1",
+   "page": 8,
+   "file": "tab_1.png",
+   "caption": "Table 1. The lithium-ion diﬀusion coeﬃcient for each cathode with (100-x)Li2S-xCuI (x = 0, 5, 10, 15, 20). (100-x)Li2S-xCuI x = 0 x = 5 x = 10 x = 15 x = 20 anodic (cm2 s−1) 1.329 × 10−12 8.202 × 10−12 1.425 × 10−10 2.332 × 10−10 1.069 × 10−10 DLi cathodic (cm2 s−1) 2.941 × 10−12 1.135 × 10−11 2.028 × 10−10 4.584 × 10−10 1.608 × 10−10 DLi",
+   "rotated_deg": 0,
+   "bbox": [
+    43.0,
+    382.4,
+    532.4,
+    450.0
+   ],
+   "w": 2040,
+   "h": 282,
+   "dpi": 300,
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.921
+  },
+  {
+   "key": "tS1",
+   "kind": "table",
+   "label": "S1",
+   "page": 2,
+   "file": "tab_S1.png",
+   "caption": "Table S1 The specific area for (100-x)Li2S-xCuI (x=0, 5, 10, 15, 20) Sample x=0 x=5 x=10 x=15 x=20 Specific area/ m2g-1 2.3355 17.0474 19.1575 18.5035 16.3065",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    489.7,
+    478.3,
+    562.3
+   ],
+   "w": 1639,
+   "h": 303,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.697
+  },
+  {
+   "key": "tS3",
+   "kind": "table",
+   "label": "S3",
+   "page": 4,
+   "file": "tab_S3.png",
+   "caption": "Table S3 Wyckoff Positions, Atomic Coordinates, and Occupancies through Rietveld refinement for 90Li2S-10CuI. Atom Site x y z Occupancy S1 4 0 0 0 0.90 I1 4 0 0 0 0.10 Li1 8 0.25 0.25 0.25 0.796 Cu1 8 0.25 0.25 0.25 0.042 Li2 4 0.5 0.5 0.5 0.308 Cu2 4 0.5 0.5 0.5 0.016",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    211.8,
+    513.2,
+    361.9
+   ],
+   "w": 1785,
+   "h": 626,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.853
+  },
+  {
+   "key": "tS4",
+   "kind": "table",
+   "label": "S4",
+   "page": 4,
+   "file": "tab_S4.png",
+   "caption": "Table S4 Wyckoff Positions, Atomic Coordinates, and Occupancies through Rietveld refinement for 85Li2S-15CuI. Atom Site x y z Occupancy S1 4 0 0 0 0.85 I1 4 0 0 0 0.15 Li1 8 0.25 0.25 0.25 0.771 Cu1 8 0.25 0.25 0.25 0.067 Li2 4 0.5 0.5 0.5 0.298 Cu2 4 0.5 0.5 0.5 0.026",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    370.9,
+    513.2,
+    520.9
+   ],
+   "w": 1785,
+   "h": 626,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.854
+  },
+  {
+   "key": "tS5",
+   "kind": "table",
+   "label": "S5",
+   "page": 4,
+   "file": "tab_S5.png",
+   "caption": "Table S5 Wyckoff Positions, Atomic Coordinates, and Occupancies through Rietveld refinement for 80Li2S-20CuI. Atom Site x y z Occupancy Cu1 4 0 0 0 1 I1 16 0.25498 0.25498 0.25498 0.25 Atom Site x y z Occupancy S1 4 0 0 0 1 Li1 8 0.25 0.25 0.25 0.838 Li2 4 0.5 0.5 0.5 0.324",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    529.9,
+    513.2,
+    681.9
+   ],
+   "w": 1785,
+   "h": 635,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.757
+  },
+  {
+   "key": "tS6",
+   "kind": "table",
+   "label": "S6",
+   "page": 4,
+   "file": "tab_S6.png",
+   "caption": "Table S6 Rietveld refinement results for (100-x)Li2S-xCuI (x=5, 10, 15) Samples x=5 x=10 x=15 Radiation type Cu Kα, λ=1.54060 Å",
+   "rotated_deg": 0,
+   "bbox": [
+    84.8,
+    691.0,
+    493.1,
+    766.8
+   ],
+   "w": 1702,
+   "h": 316,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.283
+  },
+  {
+   "key": "tS7",
+   "kind": "table",
+   "label": "S7",
+   "page": 9,
+   "file": "tab_S7.png",
+   "caption": "Table S7 The values of fitting results of the 85Li2S-15CuI/LPSCl/Li-In cell before cycle, after 1 cycle, and after 500 cycles. Before cycle After 1 cycle After 500 cycles Re (Ω) 35.92 43.31 43.70 Rct (Ω) 22.57 16.80 15.52 Rinf (Ω) -- -- 19.21",
+   "rotated_deg": 0,
+   "bbox": [
+    84.0,
+    296.0,
+    514.4,
+    518.7
+   ],
+   "w": 1794,
+   "h": 929,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.911
+  },
+  {
+   "key": "tS8",
+   "kind": "table",
+   "label": "S8",
+   "page": 11,
+   "file": "tab_S8.png",
+   "caption": "Table S8. Detailed comparison of the electrochemical performance of the 85Li2S- 15CuI with the state-of-the-art ASSLSBs reported in the kinds of literature including cell performance and operating conditions. Initial specific Mass loadin Temperatu Areal capacity/ mAh·cm- Cycle life /Capacity Active material re; Current Capaci Referen g/ mg·cm ty/ mAh·g- retention ce 2 density (%) −2 1 Li2S−LiI 0.9-1.1 25 ℃; 2 C 970 0.873~1.0 67 2000/100 % [1] 2.54 25 ℃; 0.05 C 948 2.41 50/67% [2] 7.64 25 ℃; 0.05 C 912 6.97 20/43.86% Li2S−LiI 60 ℃; 2 mAcm-2 700 1.225 700/92% [3] 25 ℃; 0.25 C 800 1.4 100/87.5% Li2S@C 1.75 Li2S−CaI2 -- 30 ℃; 0.05 C 971 -- 30/88% [4] Li2S−Li3PO4 -Li2SO4 10 25 ℃; 0.05 C 900 9 100/100% [5] Li2S 1.7 50 ℃; 0.1C 997 1.695 100/86.4% [6] 2 25 ℃; 0.2 mAcm-2 550 1.1 1000/77% [7] 4 25 ℃; 1 mA cm-2 450 1.8 500/100% Li2S @LiVS2 92Li2S−8P2S 5-AB 12 60 ℃; 0.5 mA cm-2 880.3 10.6 80/93.5% [",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    68.4,
+    513.4,
+    773.2
+   ],
+   "w": 1786,
+   "h": 2937,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.923
+  },
+  {
+   "key": "tS9",
+   "kind": "table",
+   "label": "S9",
+   "page": 15,
+   "file": "tab_S9.png",
+   "caption": "Table S9 The lithium-ion diffusion coefficient for each cathode with 85Li2S-15CuX (X=Cl, Br, I). Samples DLianodic (cm2·s-1) DLicathodic (cm2·s-1) 85Li2S-15CuCl 2.665×10-11 3.891×10-11 85Li2S-15CuBr 4.302×10-11 1.094×10-10 85Li2S-15CuI 2.332×10-10 4.584×10-10",
+   "rotated_deg": 0,
+   "bbox": [
+    85.0,
+    649.6,
+    513.4,
+    763.7
+   ],
+   "w": 1786,
+   "h": 476,
+   "dpi": 300,
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "blank": 0.925
+  }
+ ],
+ "missing_labels": [
+  {
+   "key": "tS2",
+   "why": "번호 공백 — 이 번호가 추출되지 않았다",
+   "skipped": [
+    "p3 거의 백지(1.000)"
+   ],
+   "near_miss": [],
+   "refs": [
+    "p4",
+    "p3"
+   ]
+  }
+ ],
+ "duplicate_labels": [],
+ "table_caption_vote": [
+  {
+   "src": "9d45b6e1-3._Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 1,
+   "caption_below": false
+  },
+  {
+   "src": "fb433247-3._Sup2_Activating_Redox_Kinetics_of_Li2S_via_Cu___I__Co_Doping_Toward_High_Performance_All_Solid_State_Lithium_Sulfide_Based_Batteries.pdf",
+   "above_adjacent": 0,
+   "below_adjacent": 5,
+   "caption_below": false
+  }
+ ]
+}
