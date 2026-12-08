@@ -4303,3 +4303,33 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
 - **처리:** §159 의 "Codex 본문은 보관한다" 를 이 § 로 바꾼다 — Codex 판 붙여 넣기 본문 (scratchpad 의 `REIL_C4A_RESULT_SEND_codex.txt` · 저장소 밖) 을 지웠다.
   같은 본문은 저장소의 발송문 `docs/REIL_C4A_IMPL_RESULT_SEND_20261208.md` 의 `---` 사이에 그대로 있다 — Codex 토큰이 돌아와 보내기로 하면 그때 대상 커밋을 채워 다시 만든다
   (그 창이 agy 의 판정을 보지 않게 — 규율 8). 이번 회차의 발송 창은 §159 그대로 agy 한 창이다.
+
+## §161 C4-A 구현 결과 검토 (`REIL-C4A-IMPL-RESULT`) agy 회신 반입 · 대조 — [agy · 대조 중] `ACCEPT_IF` (구현 차단 0 · 조건 `IMR-IF1` 하나 = 우리 문서의 어긋남 · 재현됨) · 1저자 결정 대기 (2026-12-08 UTC · 덧붙임 — 위 §0–§160 은 그대로)
+
+- **반입:** ZIP `AGY_REIL-C4A-IMPL-RESULT_review.zip` (30,221 B · `04ca675458271eb88dfd8249dbf07684ddf9682bb3203dfb8f220ecdca824a0b` = 회신 본문의 값) · 5 파일 (일반 파일 ·
+  경로 안전 · 링크 0) · 비밀값 검사 0 · `PROMPT_RECEIVED.txt` = 보낸 붙여 넣기 본문 (바이트 같음). 보존 `reviews/review_reil_c4a_impl_result_20261208/agy/` (ZIP 원본 + `originals/` ·
+  보존 규칙 `ae1a9fd` 먼저 · 파일 `0768790`). ZIP 에 코드 없음.
+- **판정 [agy · 대조 중]:** `ACCEPT_IF` — 구현 차단 (`IMR-B*`) 0 · 조건 `IMR-IF1` 하나 (실행 요청 전 문서 정정 1 회 · P2) · 비차단 `IMR-N1`–`IMR-N3` (P3) · 재실행 0 (`NOT_RUN`) ·
+  독립성: 대상 커밋 `ede0168` · 선조 `204caea` · `1896b42` · 원장 §135 · §148–§158 만 (칸 일관성 확인으로 agy 자신의 앞 회차 VERDICT 하나). 수용 범위 = 구현 · 무자료 시험 결과 —
+  실행 요청서 · 실자료 실행 · C4-B · U2 / U4 / U5 의 승인이 아니다.
+- **대조표 (규율 8 · 한 창이라 '일치 · 엇갈림' 은 agy 와 우리 보고서 · 재현 사이):**
+
+| 항목 | agy | 우리 재현 (정적 · 읽기만) | 처분 (권고) |
+|---|---|---|---|
+| Q1 구현 ↔ v4 · 정정 기록 · §6 결정 넷 | 예 (단 FRAME 은 `IMR-IF1`) | 독립 검토 넷 · 차이 재검토와 같은 결론 | 받음 |
+| Q2 GREEN · sha 사슬 | 예 (기록 대조 · `NOT_RUN`) — 사슬 14 지점 · END_RECORD 참조 22 · ledger 131 · 인용 SHA 37 어긋남 0 | `c/judge.json` · `d/END_RECORD_A.json` 과 같음 | 받음 |
+| Q3 b2 판정 도구 결함 처분 | 예 (b0 AST 로 91/91 다시 대조) | 같음 (§156) | 받음 |
+| Q4 `rss_gap` · `disk_gap` · `MAX_CALLS["phase_a"]` | 조건부 예 — U2 가 v4 §8 의 28,800 s 안일 때 (`IMR-N2`) | 맞다 — U2 가 다른 안이면 `TIMES_S` · `ALLOW_S` · `TOTAL_S_A` · `MAX_CALLS` 를 함께 고치고 재봉인 | 받음 · 실행 요청서에 전제로 적음 |
+| Q5 봉인 목록 정본 · "FRAME 에 wrapper 를 더한다" | 앞은 조건부 예 · 뒤는 아니요 (`IMR-IF1`) | **재현됨** — launcher 77–78 · 230–232 · 832–839 · outer v3 82–83 · 237–238 · judge v3 94–95 · 312–315 가 FRAME 을 4 파일 정확 일치로 강제 · launcher 73 주석 "wrapper 는 파일이 없다 (E1 의 선례 = 띄우는 셸 줄) · 넷 그대로". 결과 보고서 §7 · §8 · §9 Q5 의 "FRAME 에 wrapper 를 더한다" 가 구현의 설계와 어긋난 **우리 문서의 결함**이다 | 안 A |
+| Q6 A7 · 폰트 캐시 · 사후 확인 | 예 | — | 받음 |
+| Q7 · Q8 | 구현 차단 0 · `ACCEPT_IF` | — | — |
+| `IMR-IF1` | 안 A (권고 · 코드 0 · 재시험 0) — FRAME 4 파일 `bf873b2d…` 정본 · 실행 요청서에 셸 줄 · `00_overall.json` · 복사본 절차 / 안 B — wrapper 파일 → 세 파일의 `FRAME_RELPATHS` 정정 + RED → GREEN 1 회 → 재봉인 | E1 승인 요청서 v3 (`docs/REIL_C4E_E1_1_3_APPROVAL_REQUEST_v3_20261104.md` 143 · 146 · 157 · 164 행): wrapper = 셸 줄 (b7 이 `set -C` · `printf` 로 `00_overall.json` · c1 / e1 / f1 이 `setsid nohup … 00_outer.py start …`). 외곽 v3 (14–15 · 195–202) 의 `00_overall.json` = kind `REIL_C4A_OVERALL` · section · T_a · T_end = T_a + 36,000 · R 1,800 · execution_request · sources_a · sources_a_frame ({절대 path, sha256}) — agy 의 기술과 같다 | **안 A 권고** (1저자 결정) |
+| `IMR-N1` 판정기 v3 의 방어 심화 | 비차단 | **재현됨** — `section_unchanged` 가 HEADER · IDENTITY 의 `section_sha256` 을 한 목록으로 모아 한쪽 키가 없어도 다른 쪽이 맞으면 통과 · `validity_separate` 는 형만 · handoff 는 `phase_a_complete` 를 참으로 둠 · T15 에 phase_a 양성 fixture 없음 (run-a + launcher 사슬은 fail-closed) | 비차단 기록 · 판정기 개정 때 보강 · 실자료 사후 검토에서 함께 확인 |
+| `IMR-N2` 실행 요청서의 운영 결합 셋 | 비차단 — U2 ↔ 시간 상수 · 실행 직전 RES-IF1 + `SP/c4e1/data` 연속성 · `t_a0 − S0 ≤ 300` 사후 교차 | 결과 보고서 §7 · §8 과 같은 방향 | 실행 요청서에 명시 |
+| `IMR-N3` 기타 경계 기록 | 비차단 | 결과 보고서 §7 과 같음 | 기록 보존 |
+
+- **안 A 를 고르면 할 일 (문서 정정 1 회 · 코드 · 재시험 · 재봉인 0):** 정정 기록 하나 — FRAME = 4 파일 `bf873b2d…` 를 정본으로 고정 · wrapper = 실행 요청서의 셸 줄 (E1 선례) ·
+  그 셸 줄이 쓸 `00_overall.json` 의 칸 (위) 과 복사본 (`00_outer.py` · `00_judge.py` · `00_end_writer.py`) 배치 · 실행 순서는 실행 요청서에서 고정 · 결과 보고서 §7 · §8 · §9 Q5 의
+  "FRAME 에 wrapper 를 더한다" 를 바로잡음 (보고서 바이트는 그대로 두고 정정 기록이 가리킨다). `IMR-N1`–`N3` 은 기록만.
+- **안 B 를 고르면:** 구현 정정 (세 파일 `FRAME_RELPATHS` · 시험) → v4 §7 의 RED → GREEN 1 회 → `seal-sources-a` 재봉인 → 결과 검토 다시.
+- **1저자가 정할 것:** ① `IMR-IF1` — 안 A (권고) / 안 B ② agy 한 창의 판정으로 구현 결과를 수용할지 (규율 8 · 앞 회차 §148–§149 와 같은 처리). 실자료 실행 승인 0 · COMSOL 보류 그대로.
