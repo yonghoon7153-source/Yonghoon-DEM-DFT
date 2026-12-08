@@ -1,0 +1,124 @@
+{
+ "allow_collect_sha256": "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41",
+ "allow_table_sha256": "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76",
+ "basis": {
+  "approval": "원장 §135 (C4-A 구현 · 무자료 시험)",
+  "binding_correction": {
+   "path": "docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md",
+   "sha256": "ecd18aeddb108f38aac22246bc7361f0c245a947e2640c54b28ebc12b8661f99"
+  },
+  "env_connection": "원장 §149",
+  "request_v4": {
+   "path": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md",
+   "sha256": "85e148b41840a0d3d98eb08ec0adae7e8b39f64bc5d3c44d2165723b9da74db2"
+  }
+ },
+ "expect_sha256": "c5c1ea8054817e7933f37991606143d821bfcc50e8183c289966ff92941b9a40",
+ "files": {
+  "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+   "bytes": 2009,
+   "item": "② I5 끝 기록 작성기 v3 초안",
+   "sha256": "77eef956c405992c3d916ca28fe0844eec791d486a40ef733b14aeccfd843153"
+  },
+  "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+   "bytes": 5926,
+   "item": "② I5 판정기 v3 초안",
+   "sha256": "d2b4963b3b7d2521ddeffd83a48d838b04740dbc416809845280c8e77b1aef9a"
+  },
+  "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+   "bytes": 4544,
+   "item": "② I5 외곽 v3 초안",
+   "sha256": "5ea706b1fa39d5d0371160902516001784063d376ad3d97cfc8764c9c425fd60"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/ALLOW_A_TABLE.json": {
+   "bytes": 111031,
+   "item": "⑤ 함수표",
+   "sha256": "dd58887ffcf2b434398a9edcc58ee54629e75027b3f53db20b9dd8ccadbf6e76"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/ALLOW_COLLECT_A.json": {
+   "bytes": 633,
+   "item": "⑦ 수집 전용 표",
+   "sha256": "2433a8cd19d2b31a6b730b2089f81f3b9d1e4ce6cd31d3088333a8a0a5a5bc41"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/EXPECT_A.json": {
+   "bytes": 72406,
+   "item": "⑥ 기대표",
+   "sha256": "c5c1ea8054817e7933f37991606143d821bfcc50e8183c289966ff92941b9a40"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/EXPECT_A_selfcheck.json": {
+   "bytes": 17449,
+   "item": "⑥ 기대표 자체 검증 쪽",
+   "sha256": "0885b3be8489cff2a8719dc5884a7393c715fbd7808749ee48023c0bb756e458"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/EXPECT_A_targets.json": {
+   "bytes": 56027,
+   "item": "⑥ 기대표 대상 쪽",
+   "sha256": "6016e53da9bf46de9293b5172459aeadabeb834df2fba61bbfbeb3aaedd6fdbc"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/derive_allow_a.py": {
+   "bytes": 39322,
+   "item": "⑤ ⑦ 을 만든 정적 읽기 스크립트",
+   "sha256": "c9da75c1ea3256b82681718d84f0cf7f272017bb876ff9d68ae398321625644f"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/notes/AGENT_A_NOTES.md": {
+   "bytes": 21733,
+   "item": "두 묶음의 작업 노트 (유도 근거 · 모호한 곳과 처리)",
+   "sha256": "0075606603cf4428c72f4a30f33ddd559007ffe8aa08ebfdd39485e72137cc75"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/notes/AGENT_B_NOTES.md": {
+   "bytes": 47208,
+   "item": "두 묶음의 작업 노트 (유도 근거 · 모호한 곳과 처리)",
+   "sha256": "5280d439fe48f90889495e86b8af05df4f267a60b0202c8321f139392d8631aa"
+  },
+  "evidence/reil_c4a_impl_20261208/b0/notes/expect_targets_map.tsv": {
+   "bytes": 8174,
+   "item": "두 묶음의 작업 노트 (유도 근거 · 모호한 곳과 처리)",
+   "sha256": "bff52b09d682198c65bf59a4832c8b7c7728c7daf276fc525204631c59f72bde"
+  },
+  "scripts/reil_c4_h.py": {
+   "bytes": 69234,
+   "item": "② I3 골격 (_WarnBox · N5 판정 함수 — 덧붙임만)",
+   "sha256": "fa4c12779f7f54cec9021fa8d3525b15195cbd74d4942d1882101403235d8e3d"
+  },
+  "scripts/reil_c4a_env_gate.py": {
+   "bytes": 21268,
+   "item": "RES-IF1 확인 도구 (§150 · b1 · b2 · c 직전마다)",
+   "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+  },
+  "scripts/reil_c4a_launch.py": {
+   "bytes": 18308,
+   "item": "② 골격 I5 launcher_a",
+   "sha256": "800af5eaf62b4f258334750a3369b32ef69029e06c256821e77b168f9b3dac7f"
+  },
+  "scripts/reil_c4a_run.py": {
+   "bytes": 35220,
+   "item": "② 골격 I1 · I2 · I4",
+   "sha256": "a304d8729462ec8548c8b65060f77dfbe2fffcf13494a7504ec9b0cecc276d48"
+  },
+  "tests/c4a_callcount.py": {
+   "bytes": 79493,
+   "item": "③ 계수기 완성본",
+   "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+  },
+  "tests/test_c4a_callcount.py": {
+   "bytes": 55035,
+   "item": "③ 자체 검증 T16a–j",
+   "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+  },
+  "tests/test_reil_c4_0b2.py": {
+   "bytes": 55375,
+   "item": "④ §6-3 정정",
+   "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984"
+  },
+  "tests/test_reil_c4a.py": {
+   "bytes": 99114,
+   "item": "① 대상 시험",
+   "sha256": "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d"
+  }
+ },
+ "kind": "C4A_BOOTSTRAP",
+ "meaning": "요청서 v4 §7 b0 의 파일별 sha — ⑤ 함수표 · ⑦ 수집 전용 표의 sha 는 이름을 붙여 따로 둔다 (b1 의 인자)",
+ "not_run": "b0 는 pytest · import · 실행 0 — 수집 · RED · GREEN 은 b1 · b2 · c",
+ "schema": "reil-c4a-bootstrap-v1",
+ "stage": "b0"
+}

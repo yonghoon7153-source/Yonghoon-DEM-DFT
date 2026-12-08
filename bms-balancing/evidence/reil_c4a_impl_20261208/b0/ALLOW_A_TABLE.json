@@ -1,0 +1,4210 @@
+{
+ "allowed_collect_skips": [
+  "tests/test_reil_c4e1_runner.py"
+ ],
+ "basis": {
+  "line_basis": "basis · rules · launcher_helpers 의 인용 줄은 pin 의 바이트 (v4 본문 그대로) — 행의 lines 와 call_sites 의 line 은 만든 때 디스크 파일 (sources 의 sha) 의 줄이다. test_reil_c4_0b2.py 는 §6-3 정정으로 205 행 아래가 밀리므로 그 파일 행의 basis 줄 (pin) 과 lines (디스크) 가 다르다",
+  "pin": "fa502acb68f6d103a880d9431bb2e3f1c4013588",
+  "request": {
+   "bytes": 105784,
+   "path": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md",
+   "sha256": "85e148b41840a0d3d98eb08ec0adae7e8b39f64bc5d3c44d2165723b9da74db2"
+  }
+ },
+ "buckets": {
+  "collect": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0,
+   "K5": 0,
+   "K6": 0,
+   "K7": 0
+  },
+  "session": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0,
+   "K5": 0,
+   "K6": 0,
+   "K7": 0
+  }
+ },
+ "environment": {
+  "green_only_env": {
+   "REIL_C4_FIX_EVIDENCE": "evidence/reil_c4a_impl_20261208/fix_outcome/",
+   "REIL_C4_FIX_STEP": "c4a_green",
+   "nodeid": "tests/test_reil_c4_0a_fix.py::test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence"
+  },
+  "v4_458": "봉인 venv (C4-ENV identity — 정정 기록 ecd18aed… · SP/reil_env18/venv · pytest_t) · cwd bms-balancing · tmp_path · 네트워크 불요 (Git 은 로컬만) · 실자료 경로 없음"
+ },
+ "generator": {
+  "bytes": 39322,
+  "file": "derive_allow_a.py",
+  "run": "python3 -I -B derive_allow_a.py <bms-balancing 경로> <출력 폴더> (import 0 · AST · 바이트 읽기만 · x 모드)",
+  "sha256": "c9da75c1ea3256b82681718d84f0cf7f272017bb876ff9d68ae398321625644f"
+ },
+ "kind": "C4A_ALLOW_TABLE",
+ "kind_meaning": {
+  "K1": "scipy.optimize.minimize (COBYQA 포함)",
+  "K2": "pymoo.optimize.minimize (util NSGA2)",
+  "K3": "subprocess.Popen 생성 (subprocess.run · git_run 도 Popen 을 지난다)",
+  "K4": "os.kill · os.killpg (multiprocessing 의 terminate / kill 도 os.kill)",
+  "K5": "multiprocessing Process.start — fork 문맥만 (spawn / forkserver 는 허용표와 무관하게 차단)",
+  "K6": "argv[0] 밑이름이 git 인 K3 — K6 ⊂ K3 (git 하나가 둘 다 쓴다)",
+  "K7": "xlsx 해석 (openpyxl.load_workbook · pandas.read_excel) — 모든 곳 0"
+ },
+ "kinds": [
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "K5",
+  "K6",
+  "K7"
+ ],
+ "launcher_helpers": {
+  "L.fetch_source_postcheck": {
+   "K3": 3,
+   "K6": 3,
+   "why": "R5 사후 fetch 3 (git 3) — launcher 478–504 (483–485)"
+  },
+  "L.git_run": {
+   "K3": 1,
+   "K6": 1,
+   "why": "R5 git_run 1 (git) — launcher 410–419 (415)"
+  },
+  "L.postcheck/identity": {
+   "K3": 0,
+   "K6": 0,
+   "why": "postcheck identity 단계 — fetch git 없음 (601–635 · 615 는 fetch 만)"
+  },
+  "_git": {
+   "K3": 1,
+   "K6": 1,
+   "why": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)"
+  },
+  "_launch/fetch": {
+   "K3": 11,
+   "K4": 3,
+   "K6": 9,
+   "why": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767"
+  },
+  "_launch/run": {
+   "K3": 6,
+   "K4": 3,
+   "K6": 4,
+   "why": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767"
+  },
+  "_pre/fetch": {
+   "K3": 3,
+   "K6": 2,
+   "why": "R5 _pre fetch 3 (git 2) — probe 556/361 + fetch_source_precheck 568 → 466–467"
+  },
+  "_pre/run": {
+   "K3": 1,
+   "K6": 0,
+   "why": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c)"
+  },
+  "_tree": {
+   "K3": 2,
+   "K6": 2,
+   "why": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0"
+  },
+  "git_body": {
+   "K3": 1,
+   "K6": 1,
+   "why": "R5 본문의 subprocess.run — argv[0] git"
+  },
+  "os.killpg": {
+   "K4": 1,
+   "why": "R4 시험 본문의 os.killpg 1"
+  }
+ },
+ "programs": {
+  "git": {
+   "class": "git",
+   "source": "argv[0] 밑이름 git (K6 ⊂ K3)"
+  },
+  "launcher_fake_run": {
+   "bytes": 2818,
+   "class": "python_script",
+   "sha256": "d77e3c98811e71d0e463ca938c03a6f83c23970d750353588a691d86a44f97c4",
+   "source": "tests/test_reil_c4e1_launch.py:60-110 FAKE_RUN 상수 (_tree 166 · 168 이 그 바이트를 tmp 의 scripts/reil_c4e_run.py 로 쓴다)"
+  },
+  "launcher_probe": {
+   "class": "python_c_suffix",
+   "head_fullmatch": "BMS = \"(?:[^\"\\\\\\n]|\\\\.)*\"\\nLEAVES = \\[\"reil_c4_e3a\", \"reil_c4_monitor\", \"reil_c5_pilot\"\\]\\n",
+   "note": "봉인 venv python (= pytest 를 돌리는 sys.executable 문자열) 의 -c · 앞 두 줄의 BMS 는 시험의 tmp 경로라 코드 전체 sha 는 고정되지 않는다 — 뒤 PROBE 바이트 sha · 길이 + 앞 두 줄의 꼴로 신원을 정한다",
+   "source": "scripts/reil_c4e1_launch.py:136-165 PROBE 상수 · 359 (code = BMS · LEAVES 두 줄 + PROBE) · 361 (interp + ['-c', code])",
+   "suffix_bytes": 1432,
+   "suffix_sha256": "ed181a727d407a007123ee4d63223d74b71fd3f953f74cdfeabc76ca293600d7"
+  },
+  "selfcheck_python_c_pass": {
+   "class": "python_c",
+   "code_sha256": "d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1",
+   "source": "tests/test_c4a_callcount.py — python -I -c pass"
+  },
+  "selfcheck_script_d": {
+   "bytes": 198,
+   "class": "python_script",
+   "sha256": "ae276e0e910b25b5ee31345da55ccfb67c5440ade6d06638cfd2a1dcae4d67af",
+   "source": "tests/test_c4a_callcount.py:36-41 SCRIPT_D 상수 (T16d 양성 · write_bytes)"
+  },
+  "subpytest": {
+   "class": "python_m",
+   "module": "pytest",
+   "require_args": [
+    "-p",
+    "tests.c4a_callcount"
+   ],
+   "source": "tests/test_c4a_callcount.py _sub — sys.executable -B -m pytest -p tests.c4a_callcount … (계수기를 켠 하위 pytest)"
+  }
+ },
+ "rows": [
+  {
+   "basis": "78 (작업자 2 · 마감 중지) · R3 · R4",
+   "file": "tests/test_reil_c4_0a.py",
+   "function": "test_02_a_slow_sample_past_the_deadline_stops_before_new_tasks_start",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    68,
+    83
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:426)"
+  },
+  {
+   "basis": "119 (늦은 표본 중지) · R3 · R4",
+   "file": "tests/test_reil_c4_0a.py",
+   "function": "test_02_a_late_rss_sample_inside_supervise_is_a_global_stop",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    109,
+    122
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:427)"
+  },
+  {
+   "basis": "126 (정상 경로 — kill 0 이 기대 · 상한은 R4)",
+   "file": "tests/test_reil_c4_0a.py",
+   "function": "test_02_all_tasks_complete_without_a_stop",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    125,
+    130
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:428)"
+  },
+  {
+   "basis": "351–354 · util 691 (NSGA2 1) · R2",
+   "file": "tests/test_reil_c4_0a.py",
+   "function": "test_07_the_preserved_util_copy_runs_one_nsga2_case_on_synthetic_curves",
+   "limits": {
+    "K1": 0,
+    "K2": 1,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    349,
+    364
+   ],
+   "programs": [],
+   "rules": [
+    "R2"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:429)"
+  },
+  {
+   "basis": "364 (작업자 1 · 구조 중지 · 가짜 util 324 — pymoo 없음)",
+   "file": "tests/test_reil_c4_0a_fix.py",
+   "function": "test_n4_b_the_partial_crosses_the_worker_boundary_and_the_task_stays_interrupted",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 2,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    360,
+    371
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:430)"
+  },
+  {
+   "basis": "393–396 · 환경 390–391 (아래) · R2",
+   "file": "tests/test_reil_c4_0a_fix.py",
+   "function": "test_out_the_synthetic_nsga2_outcome_is_kept_as_evidence",
+   "limits": {
+    "K1": 0,
+    "K2": 1,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    387,
+    405
+   ],
+   "programs": [],
+   "rules": [
+    "R2"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:431)"
+  },
+  {
+   "basis": "407 · 414 (spy 399–404 가 실제를 부른다) · R1",
+   "file": "tests/test_reil_c4_0b1.py",
+   "function": "test_08_a_run_records_reeval_residuals_class_termination_and_constraints",
+   "limits": {
+    "K1": 2,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    396,
+    415
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:432)"
+  },
+  {
+   "basis": "422 · 428 · R1",
+   "file": "tests/test_reil_c4_0b1.py",
+   "function": "test_08_a_util_error_is_solver_error_and_our_error_is_structural",
+   "limits": {
+    "K1": 2,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    418,
+    428
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:433)"
+  },
+  {
+   "basis": "434 · 438 (438 은 _check_task 730 에서 먼저 멈출 수 있다 — 상한은 진입 수) · R1",
+   "file": "tests/test_reil_c4_0b1.py",
+   "function": "test_08_rho_runs_use_the_phase_a_denominators_and_record_both_components",
+   "limits": {
+    "K1": 2,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    431,
+    438
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:434)"
+  },
+  {
+   "basis": "≤ 1 (fork 자식) · 80–83 · 103 (실제 COBYQA 1 · 구조 중지) · R1 · R3 · R4",
+   "file": "tests/test_reil_c4_0b1_fix.py",
+   "function": "test_n1_a_counts_and_the_stop_error_cross_the_worker_boundary",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 2,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    99,
+    110
+   ],
+   "programs": [],
+   "rules": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:435)"
+  },
+  {
+   "basis": "116–118 · R1",
+   "file": "tests/test_reil_c4_0b1_fix.py",
+   "function": "test_n1_b_an_unknown_option_stop_keeps_counts_and_warnings",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    113,
+    123
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:436)"
+  },
+  {
+   "basis": "≤ 1 (fork 자식) · 144 (정상 경로 — kill 0 이 기대) · R1 · R3 · R4",
+   "file": "tests/test_reil_c4_0b1_fix.py",
+   "function": "test_n1_d_the_same_path_without_an_error_completes",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 2,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    142,
+    147
+   ],
+   "programs": [],
+   "rules": [
+    "R1",
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:437)"
+  },
+  {
+   "basis": "K1 0 (가짜 186 — fork 전) · 187 · R3 · R4",
+   "file": "tests/test_reil_c4_0b1_fix.py",
+   "function": "test_n2_d_an_unclassified_return_is_a_global_stop_across_the_worker_boundary",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 2,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    184,
+    190
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:438)"
+  },
+  {
+   "basis": "K1 0 (가짜 100) · 101–102 (구조 중지) · R3 · R4",
+   "file": "tests/test_reil_c4_0b1_fix2.py",
+   "function": "test_r1_b_the_return_fields_cross_the_worker_boundary",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 2,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    97,
+    107
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:439)"
+  },
+  {
+   "basis": "136–138 · R1",
+   "file": "tests/test_reil_c4_0b1_fix2.py",
+   "function": "test_r1_e_the_real_scipy_warning_path_keeps_the_returned_point",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    133,
+    144
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:440)"
+  },
+  {
+   "basis": "(매개 3 — nodeid 마다) · 307 · 320 · R1",
+   "file": "tests/test_reil_c4_0b2.py",
+   "function": "test_p_2_elimination_rebuilds_the_full_point_and_moves_g_and_the_d_n_box",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    311,
+    325
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:441)"
+  },
+  {
+   "basis": "455 · R1",
+   "file": "tests/test_reil_c4_0b2.py",
+   "function": "test_s_3_the_simultaneous_problem_has_the_box_g_and_both_lii_faces",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    449,
+    459
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:442)"
+  },
+  {
+   "basis": "497 (refine 1 — 490) · R1",
+   "file": "tests/test_reil_c4_0b2.py",
+   "function": "test_n_2_the_lowest_grid_point_is_refined_once_and_the_smaller_valid_value_wins",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    492,
+    511
+   ],
+   "programs": [],
+   "rules": [
+    "R1"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:443)"
+  },
+  {
+   "basis": "K1 0 (가짜 772) · 774–776 (wave 1 + ρ wave · 작업자 1 · 정상 경로 — kill 0 이 기대) · R3 · R4",
+   "file": "tests/test_reil_c4_0b2.py",
+   "function": "test_c_8_end_to_end_one_cell_a0_through_supervise_and_phase_b",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    773,
+    786
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:444)"
+  },
+  {
+   "basis": "334–335 (작업자 2 · 규칙 중지) · R3 · R4",
+   "file": "tests/test_reil_c4e.py",
+   "function": "test_m_1_a_rule_reason_is_a_global_stop_with_three_states",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    323,
+    339
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:445)"
+  },
+  {
+   "basis": "519 · 531 (두 호출 × 작업자 1 · 둘 다 중지) · R3 · R4",
+   "file": "tests/test_reil_c4e.py",
+   "function": "test_r_6_call_cap_three_paths_fork_fork_and_pure_final_drain",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 4,
+    "K5": 2,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    508,
+    556
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:446)"
+  },
+  {
+   "basis": "960–969 (run 두 번 × N_WORKERS 4 — c4e_run 73 · 641 · 가짜 util 269) · R3 · R4",
+   "file": "tests/test_reil_c4e.py",
+   "function": "test_s_4_end_to_end_synthetic_run_complete_and_one_local_error_incomplete",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 16,
+    "K5": 8,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    956,
+    984
+   ],
+   "programs": [],
+   "rules": [
+    "R3",
+    "R4"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:447)"
+  },
+  {
+   "basis": "_git 762 · 768–772 (6) + fetch 776 (3 + 2) + 787 (0 — 680–682) + 792 (≤ 3 + 2) · R5",
+   "file": "tests/test_reil_c4e.py",
+   "function": "test_d_5_fetch_takes_only_two_paths_from_the_fixed_commit_of_a_local_repo",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 16,
+    "K4": 0,
+    "K5": 0,
+    "K6": 16,
+    "K7": 0
+   },
+   "lines": [
+    752,
+    792
+   ],
+   "programs": [
+    "git"
+   ],
+   "rules": [
+    "R5"
+   ],
+   "source": "요청서 v4 §6-2 표 (docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md:448)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l1_precheck_passes_only_with_fixed_list_exact_bytes_seal_binding_clean_interpreter_and_approved_specs",
+     "line": 227,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l1_precheck_passes_only_with_fixed_list_exact_bytes_seal_binding_clean_interpreter_and_approved_specs",
+     "line": 228,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l1_precheck_passes_only_with_fixed_list_exact_bytes_seal_binding_clean_interpreter_and_approved_specs",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 3,
+    "K4": 0,
+    "K5": 0,
+    "K6": 2,
+    "K7": 0
+   },
+   "lines": [
+    224,
+    240
+   ],
+   "programs": [
+    "git",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l2_list_sha_schema_path_set_entry_format_and_non_json_each_block",
+     "line": 245,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t, sources=p, sha=sha)",
+     "in": "test_l2_list_sha_schema_path_set_entry_format_and_non_json_each_block",
+     "line": 256,
+     "loops": [
+      "for@255×7"
+     ],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 7
+    },
+    {
+     "call": "_pre(t, sha='0' * 64)",
+     "in": "test_l2_list_sha_schema_path_set_entry_format_and_non_json_each_block",
+     "line": 258,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l2_list_sha_schema_path_set_entry_format_and_non_json_each_block",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 10,
+    "K4": 0,
+    "K5": 0,
+    "K6": 2,
+    "K7": 0
+   },
+   "lines": [
+    243,
+    259
+   ],
+   "programs": [
+    "git",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / kind)",
+     "in": "test_l3_changed_same_size_missing_symlinked_module_or_linked_parent_each_block",
+     "line": 265,
+     "loops": [
+      "for@264×5"
+     ],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 5
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l3_changed_same_size_missing_symlinked_module_or_linked_parent_each_block",
+     "line": 283,
+     "loops": [
+      "for@264×5"
+     ],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 5
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l3_changed_same_size_missing_symlinked_module_or_linked_parent_each_block",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 15,
+    "K4": 0,
+    "K5": 0,
+    "K6": 10,
+    "K7": 0
+   },
+   "lines": [
+    262,
+    284
+   ],
+   "programs": [
+    "git",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 't', git=False)",
+     "in": "test_l4_a_shadowing_scripts_package_module_zip_entry_or_our_init_blocks",
+     "line": 290,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "R5 _tree(git=False) 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l4_a_shadowing_scripts_package_module_zip_entry_or_our_init_blocks",
+     "line": 309,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l4_a_shadowing_scripts_package_module_zip_entry_or_our_init_blocks",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    287,
+    309
+   ],
+   "programs": [
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path, git=False)",
+     "in": "test_l5_interpreter_flags_fixed_argv_head_and_run_script_path_are_checked",
+     "line": 315,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "R5 _tree(git=False) 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t, argv=argv[:2] + argv[3:])",
+     "in": "test_l5_interpreter_flags_fixed_argv_head_and_run_script_path_are_checked",
+     "line": 326,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_pre(t, argv=other)",
+     "in": "test_l5_interpreter_flags_fixed_argv_head_and_run_script_path_are_checked",
+     "line": 329,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l5_interpreter_flags_fixed_argv_head_and_run_script_path_are_checked",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 2,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    312,
+    329
+   ],
+   "programs": [
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l6_stage_verdict_is_the_and_of_precheck_child_rc_timeout_and_postcheck",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    332,
+    339
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l7_child_result_reads_the_last_stdout_line_and_needs_final_complete_for_run",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    342,
+    351
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 't', git=False)",
+     "in": "test_l8_identity_link_binds_the_run_import_paths_to_the_checked_paths",
+     "line": 357,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "R5 _tree(git=False) 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l8_identity_link_binds_the_run_import_paths_to_the_checked_paths",
+     "line": 358,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l8_identity_link_binds_the_run_import_paths_to_the_checked_paths",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    354,
+    372
+   ],
+   "programs": [
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l9_a_failed_precheck_never_starts_the_child_and_records_launched_false",
+     "line": 378,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, sources_sha256='0' * 64)",
+     "in": "test_l9_a_failed_precheck_never_starts_the_child_and_records_launched_false",
+     "line": 379,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l9_a_failed_precheck_never_starts_the_child_and_records_launched_false",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 8,
+    "K4": 3,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    375,
+    383
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 'ok')",
+     "in": "test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds",
+     "line": 390,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, extra_env={'FAKE_TOKEN_X': 'not-a-real-value', 'GIT_CONFIG_COUNT': '1', 'GIT_DIR': '/elsewhere'})",
+     "in": "test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds",
+     "line": 391,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / mode)",
+     "in": "test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds",
+     "line": 400,
+     "loops": [
+      "for@399×2"
+     ],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 2
+    },
+    {
+     "call": "_launch(t2, mode=mode)",
+     "in": "test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds",
+     "line": 401,
+     "loops": [
+      "for@399×2"
+     ],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 2
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l10_a_passing_precheck_runs_the_fixed_child_and_completes_only_when_every_term_holds",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 24,
+    "K4": 9,
+    "K5": 0,
+    "K6": 18,
+    "K7": 0
+   },
+   "lines": [
+    386,
+    403
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l11_timeout_kills_the_whole_process_group_including_grandchildren",
+     "line": 409,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, mode='sleep', timeouts=dict(FAST, run=3.0))",
+     "in": "test_l11_timeout_kills_the_whole_process_group_including_grandchildren",
+     "line": 410,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l11_timeout_kills_the_whole_process_group_including_grandchildren",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 8,
+    "K4": 3,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    406,
+    419
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path, git=False)",
+     "in": "test_l12_refuses_to_overwrite_records_or_reuse_a_pycache_folder",
+     "line": 425,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "R5 _tree(git=False) 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l12_refuses_to_overwrite_records_or_reuse_a_pycache_folder",
+     "line": 433,
+     "loops": [
+      "for@427×2"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — 기존 기록 파일 (429 끊어진 링크 · 431 파일) → launch 준비 단계의 SystemExit (837–839) · 첫 Popen 자리 (탐침 556) 전",
+     "times": 2
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l12_refuses_to_overwrite_records_or_reuse_a_pycache_folder",
+     "line": 439,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — 기존 pycache 폴더 (437) → SystemExit (840–841) · 탐침 전",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l12_refuses_to_overwrite_records_or_reuse_a_pycache_folder",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    422,
+    440
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 'mutate')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 446,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, mode='mutate')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 447,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'baddata')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 450,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t2, step='fetch', mode='baddata', data=t2.tmp / 'fresh')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 451,
+     "loops": [],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'fetch_ok')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 455,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t3, step='fetch', data=t3.tmp / 'fresh')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 456,
+     "loops": [],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'exists')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 457,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t4, step='fetch')",
+     "in": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+     "line": 458,
+     "loops": [],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l13_postcheck_catches_a_module_changed_during_the_child_wrong_fetched_bytes_and_a_reused_data_folder",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 47,
+    "K4": 12,
+    "K5": 0,
+    "K6": 39,
+    "K7": 0
+   },
+   "lines": [
+    443,
+    458
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "L.main(['run', '--evidence', str(tmp_path), '--approval-section', '80'])",
+     "in": "test_l14_independence_fixed_commands_constants_and_main_rules",
+     "line": 509,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — main 의 승인 절 형식 검사 SystemExit (924–925) · launch 전",
+     "times": 1
+    },
+    {
+     "call": "L.main(['run', '--evidence', bad, '--approval-section', '§80'])",
+     "in": "test_l14_independence_fixed_commands_constants_and_main_rules",
+     "line": 512,
+     "loops": [
+      "for@510×3"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — main 의 증거 폴더 검사 SystemExit (926–928) · launch 전",
+     "times": 3
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l14_independence_fixed_commands_constants_and_main_rules",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    461,
+    512
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it",
+     "line": 518,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it",
+     "line": 522,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it",
+     "line": 526,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l15_a_leaf_package_beside_an_approved_module_blocks_without_executing_it",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 9,
+    "K4": 3,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    515,
+    527
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l16_a_leaf_extension_module_beside_an_approved_module_blocks",
+     "line": 533,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l16_a_leaf_extension_module_beside_an_approved_module_blocks",
+     "line": 536,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l16_a_leaf_extension_module_beside_an_approved_module_blocks",
+     "line": 539,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l16_a_leaf_extension_module_beside_an_approved_module_blocks",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 9,
+    "K4": 3,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    530,
+    539
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 'c6')",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 545,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 547,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'env')",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 548,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 550,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'lock')",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 551,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t)",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 554,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'manifest')",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 556,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t, man_sha='0' * 64)",
+     "in": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+     "line": 557,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l17_extra_executed_files_and_the_seal_lock_binding_each_block",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 12,
+    "K4": 0,
+    "K5": 0,
+    "K6": 8,
+    "K7": 0
+   },
+   "lines": [
+    542,
+    558
+   ],
+   "programs": [
+    "git",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l18_process_observation_errors_stay_unknown_and_only_vanished_pids_are_gone",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    561,
+    598
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited",
+     "line": 609,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, mode='sleep', timeouts=dict(FAST, run=2.0), killpg=no_kill, kill_wait=1.0, grace=0.5)",
+     "in": "test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited",
+     "line": 611,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run) · 규칙 S (가) — killpg 주입 → launcher K4 0 (R4 · v4 454 행의 l19)",
+     "times": 1
+    },
+    {
+     "call": "os.killpg(m['child']['pgid'], signal.SIGKILL)",
+     "in": "test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited",
+     "line": 622,
+     "loops": [],
+     "per_call": {
+      "K4": 1
+     },
+     "programs": [],
+     "rule": "R4 시험 본문의 os.killpg 1",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l19_a_failed_kill_with_a_running_child_ends_within_bounded_waits_and_records_unexited",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 8,
+    "K4": 1,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    601,
+    624
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 'pre')",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 630,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 637,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (가) — L.precheck = boom (633–636 monkeypatch) 이 탐침 전에 예외 → pre ok false (863) → 시작 기록 · 자식 없음 (866) · 정리 없음",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'start')",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 645,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, popen=no_start)",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 646,
+     "loops": [],
+     "per_call": {
+      "K3": 5,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run) · 규칙 S (가) — popen 주입 (자식 자리 786 은 Popen 아님 · K3 −1 · run_child 789 에서 돌아가 정리 없음 → K4 0)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'post')",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 649,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+     "line": 651,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l20_exceptions_in_precheck_start_and_postcheck_are_recorded_with_phase_and_launched_state",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 17,
+    "K4": 3,
+    "K5": 0,
+    "K6": 14,
+    "K7": 0
+   },
+   "lines": [
+    627,
+    653
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path, git=False)",
+     "in": "test_l21_a_failed_start_record_never_starts_the_child_and_is_not_treated_as_empty_normal_output",
+     "line": 659,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "R5 _tree(git=False) 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l21_a_failed_start_record_never_starts_the_child_and_is_not_treated_as_empty_normal_output",
+     "line": 660,
+     "loops": [],
+     "per_call": {
+      "K3": 6,
+      "K4": 3,
+      "K6": 4
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch run / identity 6 (git 4) — probe 556/361 · 시작 기록 867–868 · 자식 876→786 · 끝 기록 882 · 884 / R4 정리 746 · 758 · 767 (단계 run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l21_a_failed_start_record_never_starts_the_child_and_is_not_treated_as_empty_normal_output",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 6,
+    "K4": 3,
+    "K5": 0,
+    "K6": 4,
+    "K7": 0
+   },
+   "lines": [
+    656,
+    665
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l22_child_env_keeps_only_the_ca_among_git_variables_and_removes_secrets",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    668,
+    680
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / name)",
+     "in": "test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child",
+     "line": 695,
+     "loops": [
+      "for@694×3"
+     ],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 3
+    },
+    {
+     "call": "subprocess.run(['git', 'config', '--list', '--show-origin'], env=plain, cwd=t.tmp, capture_output=True, text=T",
+     "in": "test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child",
+     "line": 700,
+     "loops": [
+      "for@694×3"
+     ],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 3
+    },
+    {
+     "call": "_pre(t, 'fetch', data=t.tmp / 'fresh', env_extra={'HOME': str(home)})",
+     "in": "test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child",
+     "line": 702,
+     "loops": [
+      "for@694×3"
+     ],
+     "per_call": {
+      "K3": 3,
+      "K6": 2
+     },
+     "programs": [
+      "git",
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre fetch 3 (git 2) — probe 556/361 + fetch_source_precheck 568 → 466–467",
+     "times": 3
+    },
+    {
+     "call": "_launch(t, step='fetch', data=t.tmp / 'fresh', extra_env={'HOME': str(home)})",
+     "in": "test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child",
+     "line": 715,
+     "loops": [
+      "for@694×3"
+     ],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 3
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l23_user_level_rewrite_proxy_and_tls_off_settings_reach_neither_the_fetch_checks_nor_the_child",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 51,
+    "K4": 9,
+    "K5": 0,
+    "K6": 42,
+    "K7": 0
+   },
+   "lines": [
+    683,
+    717
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / mode)",
+     "in": "test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source",
+     "line": 724,
+     "loops": [
+      "for@723×3"
+     ],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 3
+    },
+    {
+     "call": "_launch(t, step='fetch', mode=mode, data=t.tmp / 'fresh')",
+     "in": "test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source",
+     "line": 725,
+     "loops": [
+      "for@723×3"
+     ],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 3
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l24_fetch_postcheck_binds_the_received_repository_to_the_fixed_source",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 39,
+    "K4": 9,
+    "K5": 0,
+    "K6": 33,
+    "K7": 0
+   },
+   "lines": [
+    720,
+    728
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_git('init', '-q', '--template=', str(other))",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 737,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(other), *GITID, 'commit', '-q', '--allow-empty', '-m', 'other')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 738,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(other), 'rev-parse', 'HEAD')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 739,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 't')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 747,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(t.repo), 'rev-parse', 'HEAD')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 748,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, step='fetch', data=t.tmp / 'fresh')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 749,
+     "loops": [],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(other), 'rev-parse', 'HEAD')",
+     "in": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+     "line": 757,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l25_inherited_git_location_and_trace_variables_reach_neither_fixture_nor_launcher_git",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 18,
+    "K4": 3,
+    "K5": 0,
+    "K6": 16,
+    "K7": 0
+   },
+   "lines": [
+    731,
+    758
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path / 'work_file')",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 765,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 767,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — work 가 파일 (766) → entry_exists(prefix) 의 NotADirectoryError (840) → phase prepare (890) · 탐침 전",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'disk')",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 775,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 778,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (가) — shutil.disk_usage 주입 OSError (772–777) → 855 에서 phase prepare (890) · 탐침 전",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / 'meta')",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 789,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_launch(t)",
+     "in": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+     "line": 794,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "규칙 S (나) — work 가 파일 (790) → entry_exists(prefix) 의 NotADirectoryError (840) → phase prepare · 탐침 전 (write_new 주입은 meta 만)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l26_preparation_failures_are_recorded_as_phase_prepare_and_never_start_the_child",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 6,
+    "K4": 0,
+    "K5": 0,
+    "K6": 6,
+    "K7": 0
+   },
+   "lines": [
+    761,
+    797
+   ],
+   "programs": [
+    "git"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_git('init', '-q', '--template=', str(repo))",
+     "in": "test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped",
+     "line": 829,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(repo), 'hash-object', '-w', '--no-filters', str(tmp_path / 'blob.bin'))",
+     "in": "test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped",
+     "line": 832,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "subprocess.run(['git', '-C', str(repo), 'cat-file', 'blob', sha], env=_git_env(), capture_output=True, timeout",
+     "in": "test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped",
+     "line": 833,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 1
+    },
+    {
+     "call": "L.git_run(['-C', repo, 'cat-file', 'blob', sha], env=_git_env())",
+     "in": "test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped",
+     "line": 839,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 git_run 1 (git) — launcher 410–419 (415)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l27_decode_failures_in_proc_reads_and_git_output_are_recorded_not_escaped",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 4,
+    "K4": 0,
+    "K5": 0,
+    "K6": 4,
+    "K7": 0
+   },
+   "lines": [
+    800,
+    840
+   ],
+   "programs": [
+    "git"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l28_fetch_env_drops_every_inherited_config_source_and_adds_only_the_fixed_list",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    898,
+    913
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+     "line": 921,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "subprocess.run(argv, env=plain, capture_output=True, text=True, timeout=60)",
+     "in": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+     "line": 932,
+     "loops": [
+      "for@931×2"
+     ],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 2
+    },
+    {
+     "call": "subprocess.run(['git', '-C', str(demo), 'ls-remote', '--get-url', 'origin'], env=plain, capture_output=True, t",
+     "in": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+     "line": 934,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 1
+    },
+    {
+     "call": "subprocess.run(['git', 'ls-remote', '--get-url', URL], env=plain, cwd=t.work, capture_output=True, text=True, ",
+     "in": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+     "line": 935,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 1
+    },
+    {
+     "call": "_launch(t, step='fetch', data=t.tmp / 'fresh', extra_env={'HOME': str(home)})",
+     "in": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+     "line": 938,
+     "loops": [],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l29_a_conditional_config_matching_only_the_fetch_folder_reaches_neither_the_checks_nor_the_child",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 17,
+    "K4": 3,
+    "K5": 0,
+    "K6": 15,
+    "K7": 0
+   },
+   "lines": [
+    916,
+    954
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_git('init', '-q', '--template=', str(up))",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 963,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(up), 'add', '-A')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 965,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(up), *GITID, 'commit', '-q', '-m', 'fixture')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 966,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(up), 'rev-parse', 'HEAD')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 967,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(up), 'config', 'uploadpack.allowFilter', 'true')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 968,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "_git('-C', str(up), 'config', 'uploadpack.allowAnySHA1InWant', 'true')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 969,
+     "loops": [],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _git 1 (git) — 시험 파일 125–128 (126 subprocess.run)",
+     "times": 1
+    },
+    {
+     "call": "subprocess.run(['git', *argv], env=fenv, capture_output=True, text=True, timeout=60)",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 975,
+     "loops": [
+      "for@973×3"
+     ],
+     "per_call": {
+      "K3": 1,
+      "K6": 1
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 본문의 subprocess.run — argv[0] git",
+     "times": 3
+    },
+    {
+     "call": "L.fetch_source_postcheck(env, data, url=str(up), commit=sha)",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 978,
+     "loops": [],
+     "per_call": {
+      "K3": 3,
+      "K6": 3
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 사후 fetch 3 (git 3) — launcher 478–504 (483–485)",
+     "times": 1
+    },
+    {
+     "call": "_tree(tmp_path / mode)",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 981,
+     "loops": [
+      "for@980×2"
+     ],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 2
+    },
+    {
+     "call": "_launch(t, step='fetch', mode=mode, data=t.tmp / 'fresh')",
+     "in": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+     "line": 982,
+     "loops": [
+      "for@980×2"
+     ],
+     "per_call": {
+      "K3": 11,
+      "K4": 3,
+      "K6": 9
+     },
+     "programs": [
+      "git",
+      "launcher_fake_run",
+      "launcher_probe"
+     ],
+     "rule": "R5 _launch fetch 11 (git 9) — 위 6 + 사전 fetch 568 → 466–467 (2) + 사후 fetch 616 → 483–485 (3) / R4 정리 746 · 758 · 767 (단계 fetch)",
+     "times": 2
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l30_the_received_repository_may_hold_only_the_local_keys_that_init_remote_and_partial_fetch_write",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 38,
+    "K4": 6,
+    "K5": 0,
+    "K6": 34,
+    "K7": 0
+   },
+   "lines": [
+    957,
+    995
+   ],
+   "programs": [
+    "git",
+    "launcher_fake_run",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "cleanup_group(p, timed_out, deadline=t0 + deadline_after, clock=clk, sleep=clk.sleep, killpg=lambda pg, sig: k",
+     "in": "case",
+     "line": 1011,
+     "loops": [
+      "case()@1015"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "cleanup_group 에 killpg 주입 (가짜 /proc · 시계) → K4 0 · Popen 0",
+     "times": 1
+    },
+    {
+     "call": "cleanup_group(p, timed_out, deadline=t0 + deadline_after, clock=clk, sleep=clk.sleep, killpg=lambda pg, sig: k",
+     "in": "case",
+     "line": 1011,
+     "loops": [
+      "case()@1020"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "cleanup_group 에 killpg 주입 (가짜 /proc · 시계) → K4 0 · Popen 0",
+     "times": 1
+    },
+    {
+     "call": "cleanup_group(p, timed_out, deadline=t0 + deadline_after, clock=clk, sleep=clk.sleep, killpg=lambda pg, sig: k",
+     "in": "case",
+     "line": 1011,
+     "loops": [
+      "case()@1022"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "cleanup_group 에 killpg 주입 (가짜 /proc · 시계) → K4 0 · Popen 0",
+     "times": 1
+    },
+    {
+     "call": "cleanup_group(p, timed_out, deadline=t0 + deadline_after, clock=clk, sleep=clk.sleep, killpg=lambda pg, sig: k",
+     "in": "case",
+     "line": 1011,
+     "loops": [
+      "case()@1025"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "cleanup_group 에 killpg 주입 (가짜 /proc · 시계) → K4 0 · Popen 0",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l31_cleanup_starts_observations_only_before_one_common_deadline_and_reports_unverified_when_it_cannot_look",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    998,
+    1027
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "cleanup_group(_P(4242, clk), True, deadline=t0 + 20.0, clock=clk, sleep=sleep, killpg=lambda pg, sig: kills.ap",
+     "in": "test_l32_an_exception_inside_cleanup_is_caught_and_only_an_emergency_kill_and_observation_follow_under_the_same_deadline",
+     "line": 1046,
+     "loops": [],
+     "per_call": {},
+     "programs": [],
+     "rule": "cleanup_group 에 killpg 주입 (가짜 /proc · 시계) → K4 0 · Popen 0",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l32_an_exception_inside_cleanup_is_caught_and_only_an_emergency_kill_and_observation_follow_under_the_same_deadline",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    1030,
+    1050
+   ],
+   "programs": [],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "basis": "K1 · K2 · K5 · K7 = 0 (docstring 17 — optimizer · 네트워크 · 실행 모듈 없음 · v4 453 행)",
+   "call_sites": [
+    {
+     "call": "_tree(tmp_path)",
+     "in": "test_l33_postcheck_fails_the_stage_for_a_cleanup_that_reached_its_deadline_or_did_not_end_empty",
+     "line": 1058,
+     "loops": [],
+     "per_call": {
+      "K3": 2,
+      "K6": 2
+     },
+     "programs": [
+      "git"
+     ],
+     "rule": "R5 _tree(git=True) 2 (git 2) — 158–188 의 185–186 · git=False 면 0",
+     "times": 1
+    },
+    {
+     "call": "_pre(t, 'identity')",
+     "in": "test_l33_postcheck_fails_the_stage_for_a_cleanup_that_reached_its_deadline_or_did_not_end_empty",
+     "line": 1059,
+     "loops": [],
+     "per_call": {
+      "K3": 1
+     },
+     "programs": [
+      "launcher_probe"
+     ],
+     "rule": "R5 _pre run / identity 1 — precheck 556 → probe 361 (python -c) (단계 identity)",
+     "times": 1
+    },
+    {
+     "call": "L.postcheck('identity', t.ev, pre, prefix, {**base, **child}, env=env, repo=t.repo, records=records, extra=t.e",
+     "in": "post",
+     "line": 1067,
+     "loops": [
+      "post()@1070"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "postcheck identity 단계 — fetch git 없음 (601–635 · 615 는 fetch 만)",
+     "times": 1
+    },
+    {
+     "call": "L.postcheck('identity', t.ev, pre, prefix, {**base, **child}, env=env, repo=t.repo, records=records, extra=t.e",
+     "in": "post",
+     "line": 1067,
+     "loops": [
+      "post()@1071"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "postcheck identity 단계 — fetch git 없음 (601–635 · 615 는 fetch 만)",
+     "times": 1
+    },
+    {
+     "call": "L.postcheck('identity', t.ev, pre, prefix, {**base, **child}, env=env, repo=t.repo, records=records, extra=t.e",
+     "in": "post",
+     "line": 1067,
+     "loops": [
+      "for@1073×3",
+      "post()@1074"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "postcheck identity 단계 — fetch git 없음 (601–635 · 615 는 fetch 만)",
+     "times": 3
+    },
+    {
+     "call": "L.postcheck('identity', t.ev, pre, prefix, {**base, **child}, env=env, repo=t.repo, records=records, extra=t.e",
+     "in": "post",
+     "line": 1067,
+     "loops": [
+      "post()@1075"
+     ],
+     "per_call": {},
+     "programs": [],
+     "rule": "postcheck identity 단계 — fetch git 없음 (601–635 · 615 는 fetch 만)",
+     "times": 1
+    }
+   ],
+   "file": "tests/test_reil_c4e1_launch.py",
+   "function": "test_l33_postcheck_fails_the_stage_for_a_cleanup_that_reached_its_deadline_or_did_not_end_empty",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 3,
+    "K4": 0,
+    "K5": 0,
+    "K6": 2,
+    "K7": 0
+   },
+   "lines": [
+    1053,
+    1075
+   ],
+   "programs": [
+    "git",
+    "launcher_probe"
+   ],
+   "rules": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "source": "b0 정적 읽기 (AST · import 0) — R4 · R5 · 규칙 S (rule_s)"
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table",
+   "id": "T16",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 0,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    555,
+    573
+   ],
+   "params": null,
+   "programs": [],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16a_parent_paths_count_exactly",
+   "id": "T16a",
+   "limits": {
+    "K1": 1,
+    "K2": 1,
+    "K3": 2,
+    "K4": 1,
+    "K5": 1,
+    "K6": 1,
+    "K7": 0
+   },
+   "lines": [
+    577,
+    610
+   ],
+   "params": null,
+   "programs": [
+    "git",
+    "selfcheck_python_c_pass"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession",
+   "id": "T16a",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    613,
+    626
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers",
+   "id": "T16b",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 1,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    630,
+    645
+   ],
+   "params": null,
+   "programs": [
+    "selfcheck_python_c_pass"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test",
+   "id": "T16b",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    648,
+    659
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid",
+   "id": "T16c",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    663,
+    678
+   ],
+   "params": null,
+   "programs": [
+    "selfcheck_python_c_pass"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run",
+   "id": "T16c",
+   "limits": {
+    "K1": 1,
+    "K2": 0,
+    "K3": 0,
+    "K4": 1,
+    "K5": 1,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    681,
+    695
+   ],
+   "params": null,
+   "programs": [],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {
+    "K1": 1
+   }
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid",
+   "id": "T16c",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    698,
+    709
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid",
+   "id": "T16c",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    712,
+    720
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group",
+   "id": "T16d",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    724,
+    740
+   ],
+   "params": null,
+   "programs": [
+    "selfcheck_script_d"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16d_a_program_outside_the_allowed_set_is_blocked",
+   "id": "T16d",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    743,
+    756
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid",
+   "id": "T16d",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    759,
+    774
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16e_setup_call_teardown_and_module_fixture_attribution",
+   "id": "T16e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    778,
+    790
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test",
+   "id": "T16e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    793,
+    802
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket",
+   "id": "T16e",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    805,
+    815
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs",
+   "id": "T16f",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    819,
+    836
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked",
+   "id": "T16g",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    840,
+    856
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16g_git_without_k6_is_blocked_even_with_k3_left",
+   "id": "T16g",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    859,
+    870
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16h_spawn_and_forkserver_starts_are_blocked",
+   "id": "T16h",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    874,
+    885
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session",
+   "id": "T16i",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    889,
+    898
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table",
+   "id": "T16j",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 2,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    902,
+    936
+   ],
+   "params": null,
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  },
+  {
+   "file": "tests/test_c4a_callcount.py",
+   "function": "test_t16j_bindings_tables_and_ledgers_fail_closed",
+   "id": "T16j",
+   "limits": {
+    "K1": 0,
+    "K2": 0,
+    "K3": 1,
+    "K4": 0,
+    "K5": 0,
+    "K6": 0,
+    "K7": 0
+   },
+   "lines": [
+    966,
+    1074
+   ],
+   "params": [
+    "no_mode",
+    "allow_sha_mismatch",
+    "collect_with_run_table",
+    "run_with_collect_table",
+    "run_with_table_arg",
+    "table_slot_wrong_kind",
+    "collect_table_nonzero",
+    "collect_table_rows",
+    "table_sha_mismatch",
+    "nodeids_sha_mismatch",
+    "collect_without_collect_only",
+    "nodeid_swap",
+    "nodeid_order",
+    "run_selfcheck_not_first",
+    "unmatched_row",
+    "collect_selfcheck_order",
+    "disallowed_skip",
+    "selfcheck_failure_stops",
+    "corrupt_line",
+    "end_without_reserve",
+    "session_end_gap"
+   ],
+   "programs": [
+    "subpytest"
+   ],
+   "source": "SELF_EXPECT (tests/test_c4a_callcount.py:54-82) — 그 시험이 일부러 내는 호출 수 그대로 (v4 §6-2 451 행 · b0)",
+   "unfinished": {}
+  }
+ ],
+ "rule_s": "b0 의 launcher 회귀 수치 규칙 (R4 · R5 를 함수에 적용하는 방식): helper 호출마다 R5 의 helper 값 (그 helper 안 경로 중 최대) 을 그대로 쓰고, 줄이는 것은 정적으로 확정되는 둘뿐이다 — (가) 주입한 가짜가 Popen / killpg 자리를 대신함 (launch(popen=…) → 자식 자리 786 은 Popen 이 아니라 K3 −1 · 그 뒤 정리에 닿지 않아 K4 0 (789) · launch(killpg=…) → launcher K4 0 · monkeypatch 로 바꾼 L.precheck 가 탐침 전에 예외) (나) helper 의 첫 Popen 자리 (탐침 556) 전에 끝나는 인자 · 상태 거부 (launch 준비 단계의 SystemExit 836–841 · 준비 예외 840 · 855 · main 의 인자 검사 924–928). precheck 의 통과 여부 · Git 기록 성공 여부처럼 Popen 자리 뒤에 갈리는 분기는 줄이지 않는다 (경로 중 최대 — 기대 횟수가 아니다). K4 는 실제 killpg 로 가는 launch 마다 3 (746 · 758 · 767) 을 위와 같은 기준으로 센다.",
+ "rules": {
+  "R1": "K1 ≤ 시험 경로의 run_local → _run_local (h.py 881 · 807) 진입 수 — minimize 를 가짜로 바꾼 진입은 빼고, minimize 전에 멈출 수 있는 진입 (예: 812 의 _check_task) 은 셈에 넣는다. 진입마다 840 의 호출 1 회 · fork 자식 안이면 자식에서 센다.",
+  "R2": "K2 ≤ util run_optimization (util 사본 682–697) 진입 수 × 그 분기의 minimize 수 (NSGA2 · NSGA3 = 1).",
+  "R3": "K5 ≤ Σ 실제 mon.supervise 호출의 n_workers (monitor 273–279 — 마감 전이면 작업자 전부 시작 · 지나면 0) · fork 문맥만.",
+  "R4": "K4 ≤ Σ 실제 supervise 호출의 2 × n_workers (중지 경로 344–356 — 작업자마다 terminate 1 · kill 1 · 정상 경로 357–359 는 0 이지만 상한은 경로 중 최대) + Σ 실제 killpg 로 가는 launch 마다 3 (cleanup_group 746 · 758 · 767) + 시험 본문의 os.kill / os.killpg 호출 수.",
+  "R5": "K3 · K6 = 시험 경로의 Popen 생성 자리 셈 (반복문은 반복 수를 곱한다): 본문의 subprocess.run / Popen · _git 1 (git) · launch 시험의 _tree(git=True) 2 (git 2 — 158–188 의 185–186) · launcher probe 1 (python -c — 556 · 361) · git_run / git_out 1 (git) · run_child 1 (python — 786) · _launch 한 번 = run / identity 단계 6 (git 4) · fetch 단계 11 (git 9) (probe 1 + 사전 fetch 2 (568 · 466–467) + 시작 기록 2 (867–868) + 자식 1 + 끝 기록 2 (882 · 884) + 사후 fetch 3 (616 · 483–485)) · _pre 한 번 = run / identity 1 · fetch 3 (git 2) · c4e fetch 한 번 = 3 + 받은 파일 수 (668–669 · 705–710 · git 전 거부는 0 — 680–687). K6 ⊂ K3 — git 하나가 둘 다 쓴다.",
+  "R6": "K7 = 모든 nodeid · 모든 단계 0 (차단).",
+  "R7": "수집 단계 · 세션 단계 (어느 nodeid 에도 속하지 않는 호출) = 모든 K 0."
+ },
+ "schema": "c4a-allow-v1",
+ "selfcheck_file": "tests/test_c4a_callcount.py",
+ "sources": {
+  "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md": {
+   "bytes": 105784,
+   "path": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md",
+   "sha256": "85e148b41840a0d3d98eb08ec0adae7e8b39f64bc5d3c44d2165723b9da74db2"
+  },
+  "scripts/reil_c4e1_launch.py": {
+   "bytes": 62639,
+   "path": "scripts/reil_c4e1_launch.py",
+   "sha256": "2c70712381aec657f81c8e72c85e8c06e654364aefe9e38e5254ecfece9e4ebf"
+  },
+  "tests/c4a_callcount.py": {
+   "bytes": 79493,
+   "path": "tests/c4a_callcount.py",
+   "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+  },
+  "tests/test_c4a_callcount.py": {
+   "bytes": 55035,
+   "path": "tests/test_c4a_callcount.py",
+   "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+  },
+  "tests/test_reil_c4_0a.py": {
+   "bytes": 20404,
+   "path": "tests/test_reil_c4_0a.py",
+   "sha256": "6b2635d4a97e296a4d2d8749209b66461d3bbfd9009465aaeac3d80a57197e17"
+  },
+  "tests/test_reil_c4_0a_fix.py": {
+   "bytes": 19183,
+   "path": "tests/test_reil_c4_0a_fix.py",
+   "sha256": "b2137e1119049f4f2b87c096fbb77a3de26304ea355adac98da85d796728004c"
+  },
+  "tests/test_reil_c4_0b1.py": {
+   "bytes": 32038,
+   "path": "tests/test_reil_c4_0b1.py",
+   "sha256": "1040e531aa4a6696bb1f37ac1075f23db361ff99d0d3f7b6008afb590c346b2c"
+  },
+  "tests/test_reil_c4_0b1_fix.py": {
+   "bytes": 17404,
+   "path": "tests/test_reil_c4_0b1_fix.py",
+   "sha256": "7133c550628c819c2eadca1d2e4e468ce9373d0907ccd9dc098a4c471f4e1297"
+  },
+  "tests/test_reil_c4_0b1_fix2.py": {
+   "bytes": 8440,
+   "path": "tests/test_reil_c4_0b1_fix2.py",
+   "sha256": "b861f16b7fe651b5c68ad57ed77d9079f918bf4ec59d2028cc5b82101f847602"
+  },
+  "tests/test_reil_c4_0b2.py": {
+   "bytes": 55375,
+   "path": "tests/test_reil_c4_0b2.py",
+   "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984"
+  },
+  "tests/test_reil_c4_0b2_fix.py": {
+   "bytes": 18087,
+   "path": "tests/test_reil_c4_0b2_fix.py",
+   "sha256": "169c9ebb1621ee8ee3b05049daec33c6822ebf48b4fac79d883d5c18b99d10f6"
+  },
+  "tests/test_reil_c4e.py": {
+   "bytes": 57482,
+   "path": "tests/test_reil_c4e.py",
+   "sha256": "687de63c3a7614834fa9063d26f29122b9876c381de9f3d43f759ec5e204d38e"
+  },
+  "tests/test_reil_c4e1_launch.py": {
+   "bytes": 74542,
+   "path": "tests/test_reil_c4e1_launch.py",
+   "sha256": "49d3fa36b5928b92584da158a3ac234ddf83bbc79c7d3c349fd96bc5c1bf9001"
+  },
+  "tests/test_reil_c4e1_runner.py": {
+   "bytes": 37003,
+   "path": "tests/test_reil_c4e1_runner.py",
+   "sha256": "b34fb9a98eb6e852d4c30038ee988adee57d03c2b138e767ca742ea327a45e13"
+  },
+  "tests/test_reil_c4e_fix.py": {
+   "bytes": 19506,
+   "path": "tests/test_reil_c4e_fix.py",
+   "sha256": "7a09d4386a740e9eba9145372e59ed7e1385ce5523fd7ce38dc095d5e4053bd2"
+  }
+ },
+ "static_crosscheck": {
+  "counter_files_outside_scope": {
+   "files": [
+    {
+     "bytes": 79493,
+     "get_context": [],
+     "out_of_k_hits": [],
+     "path": "tests/c4a_callcount.py",
+     "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+    },
+    {
+     "bytes": 55035,
+     "get_context": [
+      [
+       601,
+       "multiprocessing.get_context('fork')"
+      ],
+      [
+       666,
+       "multiprocessing.get_context('fork')"
+      ],
+      [
+       685,
+       "multiprocessing.get_context('fork')"
+      ]
+     ],
+     "out_of_k_hits": [],
+     "path": "tests/test_c4a_callcount.py",
+     "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+    }
+   ],
+   "note": "계수기 · 자체 검증 파일은 이름 범위 밖 — spawn / forkserver 문맥 · os.kill · subprocess 를 일부러 쓴다 (T16h 등) · 참고로만 남긴다"
+  },
+  "files": [
+   {
+    "bytes": 32311,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_e3a.py",
+    "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+   },
+   {
+    "bytes": 17605,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_env_compare.py",
+    "sha256": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0"
+   },
+   {
+    "bytes": 35438,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_env_reseal_check.py",
+    "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+   },
+   {
+    "bytes": 10391,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_env_reseal_harness.py",
+    "sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb"
+   },
+   {
+    "bytes": 48398,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_env_reseal_run.py",
+    "sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08"
+   },
+   {
+    "bytes": 69234,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_h.py",
+    "sha256": "fa4c12779f7f54cec9021fa8d3525b15195cbd74d4942d1882101403235d8e3d"
+   },
+   {
+    "bytes": 85307,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_hb.py",
+    "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+   },
+   {
+    "bytes": 21546,
+    "get_context": [
+     [
+      242,
+      "mp.get_context('fork')"
+     ]
+    ],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4_monitor.py",
+    "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+   },
+   {
+    "bytes": 21268,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4a_env_gate.py",
+    "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+   },
+   {
+    "bytes": 18308,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4a_launch.py",
+    "sha256": "800af5eaf62b4f258334750a3369b32ef69029e06c256821e77b168f9b3dac7f"
+   },
+   {
+    "bytes": 35220,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4a_run.py",
+    "sha256": "a304d8729462ec8548c8b65060f77dfbe2fffcf13494a7504ec9b0cecc276d48"
+   },
+   {
+    "bytes": 62639,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4e1_launch.py",
+    "sha256": "2c70712381aec657f81c8e72c85e8c06e654364aefe9e38e5254ecfece9e4ebf"
+   },
+   {
+    "bytes": 53853,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c4e_run.py",
+    "sha256": "a94f535fd8ab5718b0ed47e0322a067300f808ef42c530cd95668aa77f0a53a9"
+   },
+   {
+    "bytes": 47164,
+    "get_context": [
+     [
+      422,
+      "mp.get_context('fork')"
+     ]
+    ],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_c5_pilot.py",
+    "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+   },
+   {
+    "bytes": 23941,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "scripts/reil_p0.py",
+    "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+   },
+   {
+    "bytes": 6170,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/conftest.py",
+    "sha256": "6ecf97fbdeeb4919bb467a88558d09bfc9c7d4c317816e5c92a693858f360bc7"
+   },
+   {
+    "bytes": 20404,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0a.py",
+    "sha256": "6b2635d4a97e296a4d2d8749209b66461d3bbfd9009465aaeac3d80a57197e17"
+   },
+   {
+    "bytes": 19183,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0a_fix.py",
+    "sha256": "b2137e1119049f4f2b87c096fbb77a3de26304ea355adac98da85d796728004c"
+   },
+   {
+    "bytes": 32038,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0b1.py",
+    "sha256": "1040e531aa4a6696bb1f37ac1075f23db361ff99d0d3f7b6008afb590c346b2c"
+   },
+   {
+    "bytes": 17404,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0b1_fix.py",
+    "sha256": "7133c550628c819c2eadca1d2e4e468ce9373d0907ccd9dc098a4c471f4e1297"
+   },
+   {
+    "bytes": 8440,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0b1_fix2.py",
+    "sha256": "b861f16b7fe651b5c68ad57ed77d9079f918bf4ec59d2028cc5b82101f847602"
+   },
+   {
+    "bytes": 55375,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0b2.py",
+    "sha256": "5bee843fb5925608f2e943ae2d9b4228d05884f746af11f66f317e03b2d6c984"
+   },
+   {
+    "bytes": 18087,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4_0b2_fix.py",
+    "sha256": "169c9ebb1621ee8ee3b05049daec33c6822ebf48b4fac79d883d5c18b99d10f6"
+   },
+   {
+    "bytes": 99114,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4a.py",
+    "sha256": "1612e0bd81895a1dd1bfca0560d2c6df3125ecb9a31fa79fb6fee0d91db9079d"
+   },
+   {
+    "bytes": 57482,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4e.py",
+    "sha256": "687de63c3a7614834fa9063d26f29122b9876c381de9f3d43f759ec5e204d38e"
+   },
+   {
+    "bytes": 74542,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4e1_launch.py",
+    "sha256": "49d3fa36b5928b92584da158a3ac234ddf83bbc79c7d3c349fd96bc5c1bf9001"
+   },
+   {
+    "bytes": 37003,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4e1_runner.py",
+    "sha256": "b34fb9a98eb6e852d4c30038ee988adee57d03c2b138e767ca742ea327a45e13"
+   },
+   {
+    "bytes": 19506,
+    "get_context": [],
+    "out_of_k_hits": [],
+    "path": "tests/test_reil_c4e_fix.py",
+    "sha256": "7a09d4386a740e9eba9145372e59ed7e1385ce5523fd7ce38dc095d5e4053bd2"
+   }
+  ],
+  "get_context_calls": [
+   [
+    "scripts/reil_c4_monitor.py",
+    242,
+    "mp.get_context('fork')"
+   ],
+   [
+    "scripts/reil_c5_pilot.py",
+    422,
+    "mp.get_context('fork')"
+   ]
+  ],
+  "missing_expected_new_files": [],
+  "out_of_k_total": 0,
+  "rule": "요청서 v4 §3 I7 265–268 — K1–K7 밖의 프로세스 생성 경로 (os.fork 직접 · os.system · os.popen · os.spawn* · os.posix_spawn* · os.exec* · pty.spawn · asyncio 하위 프로세스 · multiprocessing Pool / Manager / resource_tracker) 를 이름 범위에서 AST 로 찾는다 · multiprocessing 문맥 (get_context) 목록 · 보존 util 사본의 이름 대조. 0 이 아니면 b0 를 멈춘다",
+  "scope": "이름으로 scripts/reil_c4*.py · scripts/reil_c5_pilot.py · scripts/reil_p0.py · tests/test_reil_c4*.py · tests/conftest.py (만든 때의 glob)",
+  "util_copy": {
+   "bytes": 32909,
+   "names": {
+    "Pool": 0,
+    "multiprocessing": 0,
+    "subprocess": 0
+   },
+   "path": "reviews/prereview_pybamm_reil_20261003/external/util_LFP.py.txt",
+   "sha256": "bdf78273d50f40ce3154d01a3ef8d36f0f5ea5ec1b04539584809d7b19b46f9c"
+  },
+  "verdict": "0 — 멈추지 않는다",
+  "zero": true
+ },
+ "title": "REIL C4-A 함수 단위 합성 실제 호출 허용표 (요청서 v4 §6-2 · §7 b0 ⑤) — b1 의 수집 모드가 수집 끝에 nodeid 로 펼친다",
+ "zero_default": {
+  "files_all_zero_v4_450": [
+   "tests/test_reil_c4a.py",
+   "tests/test_reil_c4_0b2_fix.py",
+   "tests/test_reil_c4e_fix.py"
+  ],
+  "rule": "표에 없는 함수 = 모든 K 0 · 매개변수 nodeid 는 함수 행을 물려받는다 · 대응 없는 표 행 = b1 멈춤",
+  "skipped_module": "tests/test_reil_c4e1_runner.py (REIL_C4E1_RUNNER_UNDER_TEST 없음 — 36–38 · 허용된 건너뜀은 이것뿐)"
+ }
+}

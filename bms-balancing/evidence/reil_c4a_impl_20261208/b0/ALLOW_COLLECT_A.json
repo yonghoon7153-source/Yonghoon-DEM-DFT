@@ -1,0 +1,35 @@
+{
+ "buckets": {
+  "collect": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0,
+   "K5": 0,
+   "K6": 0,
+   "K7": 0
+  },
+  "session": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0,
+   "K5": 0,
+   "K6": 0,
+   "K7": 0
+  }
+ },
+ "kind": "C4A_ALLOW_COLLECT",
+ "kinds": [
+  "K1",
+  "K2",
+  "K3",
+  "K4",
+  "K5",
+  "K6",
+  "K7"
+ ],
+ "note": "b1 수집 모드의 수집 중 계수 상한 — collect · session 버킷의 K1–K7 = 0 · nodeid 행 없음 (요청서 v4 §7 b0 ⑦ · R7). 함수표 (ALLOW_A_TABLE.json · kind C4A_ALLOW_TABLE) 는 따로 봉인하고 수집 끝 매핑에만 쓴다",
+ "rows": [],
+ "schema": "c4a-allow-v1"
+}

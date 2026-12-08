@@ -1,0 +1,908 @@
+{
+ "file": {
+  "bytes": 55035,
+  "path": "tests/test_c4a_callcount.py",
+  "sha256": "22dc3fd9cde56c5fb29b153b39f449c6251cbe0f3c1a2af834f8a3a59e262433"
+ },
+ "generator": {
+  "bytes": 39322,
+  "file": "derive_allow_a.py",
+  "run": "python3 -I -B derive_allow_a.py <bms-balancing 경로> <출력 폴더> (import 0 · AST · 바이트 읽기만 · x 모드)",
+  "sha256": "c9da75c1ea3256b82681718d84f0cf7f272017bb876ff9d68ae398321625644f"
+ },
+ "half": "selfcheck (자체 검증 T16a–j) — 대상 반 EXPECT_A_targets.json 과 합쳐 EXPECT_A.json",
+ "kind": "C4A_EXPECT_SELFCHECK",
+ "n_nodeids": 42,
+ "patterns": [
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16_0_the_counter_is_active_in_run_mode_and_this_row_matches_the_table",
+   "programs": []
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 1,
+     "K2": 1,
+     "K3": 2,
+     "K4": 1,
+     "K5": 1,
+     "K6": 1,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16a",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16a_parent_paths_count_exactly",
+   "programs": [
+    "git",
+    "selfcheck_python_c_pass"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16a",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16a_xlsx_parsers_are_blocked_in_a_counted_subsession",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 1,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16b",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16b_late_imported_defaults_and_from_imports_point_to_the_wrappers",
+   "programs": [
+    "selfcheck_python_c_pass"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16b",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16b_an_alias_to_an_original_object_stops_the_subsession_before_any_test",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 1,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16c",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16c_fork_child_calls_go_to_the_parent_ledger_under_the_same_nodeid",
+   "programs": [
+    "selfcheck_python_c_pass"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 1,
+     "K2": 0,
+     "K3": 0,
+     "K4": 1,
+     "K5": 1,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 1,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16c",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16c_a_sigkilled_child_reservation_without_an_end_counts_as_run",
+   "programs": []
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16c",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16c_a_child_without_a_start_record_fails_the_subsession_nodeid",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16c",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16c_a_child_alive_at_teardown_fails_the_subsession_nodeid",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16d",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16d_an_isolated_child_is_counted_by_creation_program_end_and_empty_group",
+   "programs": [
+    "selfcheck_script_d"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16d",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16d_a_program_outside_the_allowed_set_is_blocked",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16d",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16d_a_group_member_left_alive_fails_the_subsession_nodeid",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16e",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16e_setup_call_teardown_and_module_fixture_attribution",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16e",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16e_a_call_during_collection_is_blocked_and_stops_before_any_test",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16e",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16e_a_call_outside_any_nodeid_is_blocked_in_the_session_bucket",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16f",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16f_a_disallowed_kind_is_blocked_before_the_original_runs",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16g",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16g_the_second_call_over_a_limit_and_git_without_k3_are_blocked",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16g",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16g_git_without_k6_is_blocked_even_with_k3_left",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16h",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16h_spawn_and_forkserver_starts_are_blocked",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16i",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16i_a_swallowed_block_still_fails_the_nodeid_and_stops_the_session",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 2,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16j",
+   "match": "exact",
+   "pattern": "tests/test_c4a_callcount.py::test_t16j_a_collect_then_run_chain_writes_and_accepts_the_run_table",
+   "programs": [
+    "subpytest"
+   ]
+  },
+  {
+   "counts_each": {
+    "blocked": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "reserved": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 1,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    },
+    "unfinished": {
+     "K1": 0,
+     "K2": 0,
+     "K3": 0,
+     "K4": 0,
+     "K5": 0,
+     "K6": 0,
+     "K7": 0
+    }
+   },
+   "expect": "passed",
+   "id": "T16j",
+   "match": "param",
+   "nodeids": [
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[no_mode]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[allow_sha_mismatch]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_with_run_table]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_collect_table]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_with_table_arg]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_slot_wrong_kind]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_nonzero]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_table_rows]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[table_sha_mismatch]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeids_sha_mismatch]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_without_collect_only]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_swap]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[nodeid_order]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[run_selfcheck_not_first]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[unmatched_row]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[collect_selfcheck_order]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[disallowed_skip]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[selfcheck_failure_stops]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[corrupt_line]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[end_without_reserve]",
+    "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[session_end_gap]"
+   ],
+   "params": [
+    "no_mode",
+    "allow_sha_mismatch",
+    "collect_with_run_table",
+    "run_with_collect_table",
+    "run_with_table_arg",
+    "table_slot_wrong_kind",
+    "collect_table_nonzero",
+    "collect_table_rows",
+    "table_sha_mismatch",
+    "nodeids_sha_mismatch",
+    "collect_without_collect_only",
+    "nodeid_swap",
+    "nodeid_order",
+    "run_selfcheck_not_first",
+    "unmatched_row",
+    "collect_selfcheck_order",
+    "disallowed_skip",
+    "selfcheck_failure_stops",
+    "corrupt_line",
+    "end_without_reserve",
+    "session_end_gap"
+   ],
+   "pattern": "tests/test_c4a_callcount.py::test_t16j_bindings_tables_and_ledgers_fail_closed[*]",
+   "programs": [
+    "subpytest"
+   ]
+  }
+ ],
+ "plugin": {
+  "bytes": 79493,
+  "path": "tests/c4a_callcount.py",
+  "sha256": "d89160914b03fd4db6f875cba38253cc60495ab75c1d6669dc8dd5efa290c90a"
+ },
+ "rules": {
+  "b2 (RED)": "자체 검증 nodeid 를 먼저 (b1 인자에 이 파일을 먼저 둔다) · 전부 passed · 계수 = counts (예약 · 차단 0 · 미종료) · 하나라도 실패하면 계수기가 대상 nodeid 전에 세션을 멈춘다",
+  "c (GREEN)": "같음 (NODEIDS_A 전체 · 같은 순서)",
+  "counts": "CALLS_<단계>_A.json 의 buckets[nodeid].kinds[K] — reserved · blocked · unfinished (호출이 없던 nodeid 는 버킷이 없고 모두 0)"
+ },
+ "schema": "c4a-expect-v1"
+}

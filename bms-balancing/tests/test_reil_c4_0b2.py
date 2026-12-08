@@ -205,7 +205,8 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
     want = {**BASE, "n_eval": 2, "n_nonfinite": 0, "warnings": [], **RET, "value": float(np.sqrt(1e-6)), "components": None,
             "reeval_error": None, "witness": "valid", "feasibility_class": "exact_feasible",
             "residuals": {"box": "0", "box_by_coord": ["0", "0", "0", "0"], "g": "0"}, "active": {"bounds": [], "g": False},
-            "n_out_PE": 0, "n_out_NE": 0, "state": "COMPLETED"}
+            "n_out_PE": 0, "n_out_NE": 0, "state": "COMPLETED",
+            "warnings_n_total": 0, "warnings_n_distinct": 0, "warnings_distinct_exact": True, "warnings_n_overflow": 0, "warnings_n_truncated": 0}
     assert {k: v for k, v in row.items() if k not in TIMES} == want
     fake.mod.MODE["kind"] = "value_error"
     row = h.run_phase_a(_a_task(), fake.ctx)
@@ -216,7 +217,8 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
                            "feasibility_class", "active", "n_out_PE", "n_out_NE"))
     assert {k: v for k, v in row.items() if k not in TIMES} == {**BASE, "n_eval": 1, "n_nonfinite": 0, "warnings": [], **nulls,
                                                                  "termination": "solver_error", "witness": "invalid:SOLVER_ERROR",
-                                                                 "state": "COMPLETED"}
+                                                                 "state": "COMPLETED", "warnings_n_total": 0, "warnings_n_distinct": 0,
+                                                                 "warnings_distinct_exact": True, "warnings_n_overflow": 0, "warnings_n_truncated": 0}
     fake.mod.MODE["kind"] = "ok"
     _fake_minimize(monkeypatch, warn=True, n_calls=2)
     with pytest.raises(mon.Structural) as ei:
@@ -225,7 +227,8 @@ def test_b0_1_phase_a_rows_are_unchanged_by_the_generalization(fake, monkeypatch
     stop = {"kind": "structural", "origin": "optimizer", "stage": "optimize", "type": "OptimizeWarning",
             "message": "알 수 없는 옵션 경고 — fail-closed (부속 A §3-1)", "traceback": [msg]}
     part = {k: v for k, v in ei.value.partial.items() if k != "t_start"}
-    assert part == {**BASE, "n_eval": 2, "n_nonfinite": 0, "warnings": [msg], **RET, "stop_error": stop}
+    assert part == {**BASE, "n_eval": 2, "n_nonfinite": 0, "warnings": [msg], **RET, "stop_error": stop,
+                    "warnings_n_total": 1, "warnings_n_distinct": 1, "warnings_distinct_exact": True, "warnings_n_overflow": 0, "warnings_n_truncated": 0}
 
 
 @pytest.mark.parametrize("stage", ["profile", "simultaneous", "nominal"])
