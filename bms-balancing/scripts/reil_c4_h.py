@@ -1009,6 +1009,70 @@ def common_update(records, pre=None) -> dict:
     return {"final": final, "pre": dict(pre or {}), "combined_lower": combined_lower, "rho_hat": rho_hat}
 
 
+# ---------------------------------------------------------------- C4-A b0 골격 (요청서 v4 §3 I3 · I4 · §7 b0 ② · §9 의 1) — 이름 · 서명만
+# 이 절은 덧붙임뿐이다 — 위 · 아래의 기존 함수 (`_run_local` · `_partial` 포함) 는 바꾸지 않았다. 몸통은 구현 단계 c 에서 채우고, 그때
+# `_run_local` 의 경고 포착 (836–848) · 모르는 옵션 판정 (856–859) · `_partial` 이 이 기록기를 쓰도록 바꾼다 (요청서 v4 §3 I3).
+#: I3 (N3) — 경고 기록기의 상한 · 표지 (요청서 v4 §3 I3): 키 = 원문의 UTF-8 240 바이트 · 저장 키 20 · 모르는 옵션 문구
+WARN_KEY_BYTES = 240
+WARN_MAX_KEYS = 20
+WARN_UNKNOWN_OPTION = "Unknown solver options"
+#: 행 필드 여섯 (정상 · solver_error · partial 공통 · 이름 · 개수는 v2 그대로) — `warnings` 는 기존 필드와 같은 이름 · 같은 형식
+WARN_FIELDS = ("warnings", "warnings_n_total", "warnings_n_distinct", "warnings_distinct_exact", "warnings_n_overflow",
+               "warnings_n_truncated")
+#: I4 (N5) — 비용 적격 표본의 H termination
+COST_TERMINATIONS = ("converged", "budget")
+
+
+class _WarnBox:
+    """상한 있는 경고 기록기 (요청서 v4 §3 I3 · N3 · N2). `_run_local` 의 `warnings.catch_warnings(record=True)` (836) 를
+    `warnings.catch_warnings()` + `simplefilter("always")` + `warnings.showwarning = box.show` 로 바꿔 쓴다 (블록을 나가면 원래 갈고리로
+    돌아간다 — 연결은 c 에서).
+
+    경고 하나마다 (`show`):
+    - `n_total += 1` (정확한 정수 · 상한 없음).
+    - 원문 `text = f"{category.__name__}: {message}"` 에 `WARN_UNKNOWN_OPTION` 이 있으면 `unknown_option = True` — 키 저장 여부와 무관한 별도
+      표지 (키 상한 뒤에 와도 구조 중지는 그대로).
+    - 키 = text 를 UTF-8 `WARN_KEY_BYTES` 바이트로 자른 것 (잘리면 `n_truncated += 1` · 자른 자리에서 끊긴 다중 바이트 문자는 버린다 — 키는
+      언제나 text 의 앞부분이고 UTF-8 ≤ 240 B). 이미 있는 키면 그 계수 + 1 · 없고 저장 키가 `WARN_MAX_KEYS` 개 미만이면 새 키 (계수 1) ·
+      아니면 `n_overflow += 1`.
+
+    보관 (요청서 v4 §3 I3 보관량 — 주장은 둘뿐): (가) 키 payload ≤ 20 × 240 = 4,800 B (UTF-8) (나) 보관 객체 = `__slots__` 다섯 — `counts`
+    (키 → 계수 · 키 ≤ 20 · 키별 계수 ≤ 20) · 스칼라 계수 셋 (`n_total` · `n_overflow` · `n_truncated`) · 표지 하나 (`unknown_option`). 정수
+    값에는 상한이 없다 — 기록기 전체의 메모리 바이트 상한은 주장하지 않는다 (U4 미채택)."""
+
+    __slots__ = ("counts", "n_total", "n_overflow", "n_truncated", "unknown_option")
+
+    def __init__(self):
+        """빈 기록기 — `counts` {} · 세 계수 0 (int) · `unknown_option` False."""
+        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.__init__")
+
+    def show(self, message, category, filename, lineno, file=None, line=None):
+        """`warnings.showwarning` 과 같은 서명 — 경고 하나를 위 규칙으로 센다. 아무것도 출력하지 않고 None 을 돌려준다."""
+        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.show")
+
+    def fields(self) -> dict:
+        """행 필드 여섯 (`WARN_FIELDS` · 그 시점 값 — 0 으로 채우지 않는다): `warnings` = 저장 키 정렬 목록 (≤ 20) · `warnings_n_total` ·
+        `warnings_n_distinct` = len(counts) + int(n_overflow > 0) · `warnings_distinct_exact` = (n_overflow == 0 and n_truncated == 0) ·
+        `warnings_n_overflow` · `warnings_n_truncated`. exact 가 false 면 n_distinct 는 원문 고유 수의 하한이다 (상한은 n_total)."""
+        raise NotImplementedError("scripts/reil_c4_h.py:_WarnBox.fields")
+
+
+def cost_sample_judgment(done) -> dict:
+    """N5 판정 함수 하나 (요청서 v4 §3 I4 '판정 함수 하나' · §3 I1 P4) — 적격 · 형식 오류 · solver_error 제외의 판정을 여기 한 곳에 둔다.
+    `StopRule_A` (감시 루프 안 · `rule_snapshot` 의 done 항목) 와 runner_a 의 P4 (루프 뒤 · 최종 drain 행 포함) 가 같은 이 함수를 부른다 —
+    같은 규칙을 두 벌 두지 않는다. 입력 (dict) 에서 termination · wall · n_eval 만 본다.
+
+    반환 {"class", "c", "reason", "format_ok"}:
+    - "eligible" — termination ∈ `COST_TERMINATIONS` · wall 이 유한한 비음수 (bool 아닌 int · float) · n_eval 이 bool 아닌 양의 int →
+      c = wall / n_eval · reason None · format_ok True.
+    - "format_error" — termination ∈ `COST_TERMINATIONS` 인데 wall 이 비유한 · 음수 · 수가 아님 (bool · None 포함) 이거나 n_eval 이 0 · 음수 ·
+      bool · 비정수 (float 포함) — 또는 termination 이 셋 (converged · budget · solver_error) 밖 → c None · format_ok False ·
+      reason = "비용 표본 형식 오류 — …" (문자열 · 예외를 던지지 않는다 — `mon.apply_rule` 의 구조 오류 분류와 섞이지 않게).
+    - "excluded_solver_error" — termination == "solver_error" (목적함수 첫 호출 전 지역 오류의 0 평가 포함) — 표본에서 뺀다 · 원기록 그대로 ·
+      c None. format_ok = n_eval 이 bool 아닌 int ≥ 0 (P4 의 solver_error 형식 — StopRule_A 는 format_ok 와 무관하게 표본에서 뺀다)."""
+    raise NotImplementedError("scripts/reil_c4_h.py:cost_sample_judgment")
+
+
 # ---------------------------------------------------------------- 건조 (계획 · seed · 봉인만 읽음 — C4 v2 §4-5 · 승인 경계 C4-0B1-A1)
 def dryrun(out, *, venv, seal, manifest_sha256, arrays_dir, h_arrays_dir, h_manifest_sha256, util_copy, p0_result,
            env_identity=None, n_workers=4) -> dict:
