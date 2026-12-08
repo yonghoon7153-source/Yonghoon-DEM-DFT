@@ -1,0 +1,823 @@
+$ bash block.txt   (rc 0)
+[mb2r 12-08 05:20:56] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+FIND_OK arm=B2S3U ckpt=7000000 file=restart/a.bin which=newest last=7070000 frames=214 move=2 rewrite=22 steps=716595 mpf=13.50 time=0-11:00:00 phase=FRESH
+FIND_OK arm=B2S4U ckpt=7200000 file=restart/b.bin which=newest last=7330000 frames=222 move=4 rewrite=16 steps=516595 mpf=12.97 time=0-08:00:00 phase=FRESH
+FIND_OK arm=B2S4C ckpt=6800000 file=restart/b.bin which=newest last=6930000 frames=210 move=4 rewrite=28 steps=916595 mpf=13.71 time=0-14:00:00 phase=FRESH
+FIND_DONE ok=3
+아무것도 바꾸지 않았다.  다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh prepare
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:20:56] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           f940790443363ee0…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [deck_sha] B2S4U: 런 폴더의 in.mixer sha256 이 릴리스 기록 (6a4846fbc626…) 과 다르다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=deck_sha
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:20:57] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [return_hash] B2S3U: 회수 영수증의 묶음 해시가 기록과 다르다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=return_hash
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:20:57] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  ?   
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [orig_state] B2S4C: 원 잡 393710 의 sacct 상태가 TIMEOUT 가 아니다 (끝나지 않음)
+⛔ [orig_active] B2S4C: 원 잡 393710 가 아직 큐에 있다
+⛔ 문제 2 건 — 아무것도 바꾸지 않았다
+STOP codes=orig_state,orig_active
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:20:57] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ squeue 가 세 번 실패했다 — 큐가 비었다고 보지 않는다 (slurm_load_jobs error: Socket timed out on send/recv operation)
+STOP codes=squeue
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:03] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        209 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [frames] B2S4C: post/ 덤프가 회수 영수증의 210 장과 다르다 (지금 209 · 빠짐 ['mix_6924960.liggghts'] · 더 있음 [])
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=frames
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:03] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       10 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [restart_size] B2S4U: a/b 크기가 20 % 넘게 다르다 (4173 vs 10) — 쓰다 잘린 파일일 수 있다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=restart_size
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:03] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 15:44:46
+  restart/b.bin       4,173 B · 12-07 17:06:39
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [parity] B2S3U: 시각으로 고른 체크포인트 restart/b.bin 와 짝수/홀수 규칙 (첫 쓰기 = restart/a.bin) 의 restart/a.bin 가 다르다 — 파일이 손댄 것일 수 있다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=parity
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:04] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ ⛔ [ambiguous] B2S4U: 같은 설치가 둘 이상이다 — ~/backup/mixer-b2-w3-copy/arms/B2S4U/MIXER_B2_B2S4U · ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+⛔ [ambiguous] B2S4C: 같은 설치가 둘 이상이다 — ~/backup/mixer-b2-w3-copy/arms/B2S4C/MIXER_B2_B2S4C · ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+STOP codes=ambiguous,ambiguous
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:04] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [binary_sha] B2S3U: lmp_mpi 가 원 잡 승인 기록 (sha256) 과 다르다 — 같은 바이너리로만 잇는다
+⛔ [binary_sha] B2S4U: lmp_mpi 가 원 잡 승인 기록 (sha256) 과 다르다 — 같은 바이너리로만 잇는다
+⛔ [binary_sha] B2S4C: lmp_mpi 가 원 잡 승인 기록 (sha256) 과 다르다 — 같은 바이너리로만 잇는다
+⛔ 문제 3 건 — 아무것도 바꾸지 않았다
+STOP codes=binary_sha
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:04] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ ⛔ [missing] B2S3U: 런 폴더를 못 찾았다 (~ 아래 깊이 6 · arms/B2S3U/MIXER_B2_B2S3U · 릴리스 pin · 원 잡 384761)
+STOP codes=missing
+
+$ mb2r.sh find   (rc 2)
+[mb2r 12-08 05:21:04] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  로그 마지막 thermo  1,000,000 (log.liggghts)
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+⛔ [ckpt_rule] B2S3U: ⛔ 체크포인트 step 800,000 가 회전 시작 1,121,213 보다 앞이다 — 정착 중 죽은 런은 이 도구로 잇지 않는다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=ckpt_rule
+
+$ mb2r.sh find   (rc 0)
+[mb2r 12-08 05:21:04] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        210 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+FIND_OK arm=B2S3U ckpt=7000000 file=restart/a.bin which=newest last=7070000 frames=214 move=2 rewrite=22 steps=716595 mpf=13.50 time=0-11:00:00 phase=FRESH
+FIND_OK arm=B2S4U ckpt=7200000 file=restart/b.bin which=newest last=7330000 frames=222 move=4 rewrite=16 steps=516595 mpf=12.97 time=0-08:00:00 phase=FRESH
+FIND_OK arm=B2S4C ckpt=6800000 file=restart/b.bin which=newest last=6930000 frames=210 move=4 rewrite=28 steps=916595 mpf=13.71 time=0-14:00:00 phase=FRESH
+FIND_DONE ok=3
+아무것도 바꾸지 않았다.  다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh prepare
+
+$ mb2r.sh start   (rc 2)
+[mb2r 12-08 05:21:04] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ [not_prepared] prepare 먼저: B2S3U, B2S4U, B2S4C
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=not_prepared
+
+$ mb2r.sh smoke   (rc 2)
+[mb2r 12-08 05:21:05] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ [not_prepared] prepare 먼저: B2S3U, B2S4U, B2S4C
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=not_prepared
+
+$ mb2r.sh prepare   (rc 0)
+[mb2r 12-08 05:21:05] prepare — make_mixer_resume.py 로 재개 덱 · 영수증 (띄우지 않는다)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+PREPARE_OK arm=B2S3U ckpt=7000000 file=restart/a.bin moved=2 receipt=42e30fc855a1
+PREPARE_OK arm=B2S4U ckpt=7200000 file=restart/b.bin moved=4 receipt=7fdaa09668b6
+PREPARE_OK arm=B2S4C ckpt=6800000 file=restart/b.bin moved=4 receipt=a5538bb186bd
+PREPARE_DONE
+다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh smoke   (잡을 낸다 — 시험 셋, 각 20 코어 · 30 분 한도)
+
+$ mb2r.sh prepare   (rc 0)
+[mb2r 12-08 05:21:05] prepare — make_mixer_resume.py 로 재개 덱 · 영수증 (띄우지 않는다)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+PREPARE_SKIP arm=B2S3U phase=PREPARED (이미 준비됨 — 그대로)
+PREPARE_SKIP arm=B2S4U phase=PREPARED (이미 준비됨 — 그대로)
+PREPARE_SKIP arm=B2S4C phase=PREPARED (이미 준비됨 — 그대로)
+PREPARE_DONE
+다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh smoke   (잡을 낸다 — 시험 셋, 각 20 코어 · 30 분 한도)
+
+$ mb2r.sh find   (rc 0)
+[mb2r 12-08 05:21:05] 프로필 TEST:33314b1da913 · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                PREPARED
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:39
+  restart/b.bin       4,173 B · 12-07 15:44:46
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        212 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                PREPARED
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:09
+  restart/b.bin       4,173 B · 12-07 16:32:48
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        218 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                PREPARED
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 210 장
+  restart/a.bin       4,173 B · 12-07 15:04:56
+  restart/b.bin       4,173 B · 12-07 16:28:05
+  로그 마지막 thermo  6,930,000 (log.liggghts)
+  체크포인트          6,800,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        206 장 · 체크포인트 뒤 4 장 → post_pre_resume_6800000/ (보존) · mix_6826032.liggghts, mix_6859008.liggghts, mix_6891984.liggghts, mix_6924960.liggghts
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          28 장 (207–234) · 남은 step 916,595 · 예상 --time 0-14:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+FIND_OK arm=B2S3U ckpt=7000000 file=restart/a.bin which=newest last=7070000 frames=212 move=2 rewrite=22 steps=716595 mpf=13.50 time=0-11:00:00 phase=PREPARED
+FIND_OK arm=B2S4U ckpt=7200000 file=restart/b.bin which=newest last=7330000 frames=218 move=4 rewrite=16 steps=516595 mpf=12.97 time=0-08:00:00 phase=PREPARED
+FIND_OK arm=B2S4C ckpt=6800000 file=restart/b.bin which=newest last=6930000 frames=206 move=4 rewrite=28 steps=916595 mpf=13.71 time=0-14:00:00 phase=PREPARED
+FIND_DONE ok=3
+아무것도 바꾸지 않았다.  다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh prepare
+
+$ mb2r.sh start   (rc 2)
+[mb2r 12-08 05:21:05] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ [smoke_not_passed] 세 팔 시험이 모두 통과해야 start: B2S3U 시험 없음/판정 전 · B2S4U 시험 없음/판정 전 · B2S4C 시험 없음/판정 전
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=smoke_not_passed
+
+$ mb2r.sh smoke   (rc 2)
+[mb2r 12-08 05:21:06] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ cpu-60 에 이미 20 코어 — 60 를 더하면 80 > 60 · 비면 다시
+STOP codes=capacity
+
+$ mb2r.sh smoke   (rc 2)
+[mb2r 12-08 05:21:06] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ 같은 이름 잡이 큐에 있다: mxsB2S3U (779) — 끝난 뒤 다시
+STOP codes=same_name
+
+$ mb2r.sh smoke   (rc 0)
+[mb2r 12-08 05:21:06] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_SUBMITTED arm=B2S3U job=500001 attempt=1
+SMOKE_SUBMITTED arm=B2S4U job=500002 attempt=1
+SMOKE_SUBMITTED arm=B2S4C job=500003 attempt=1
+판정 = 몇 분 뒤 같은 명령 (bash ~/mixer_b2_resume_20261208/mb2r.sh smoke).  자동 재시도 없음.
+
+$ mb2r.sh smoke   (rc 0)
+[mb2r 12-08 05:21:07] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_PASS arm=B2S3U job=500001 attempt=1 RESUME_STEP=7000000 atoms=50 first=7000000 50 1.8131429e-06 1.100588e-07 2.4e-08
+SMOKE_FAIL arm=B2S4U job=500002 attempt=1 gates=G3 (G1 RESUME_STEP · G2 원자 수 · G3 thermo 유한)
+SMOKE_PASS arm=B2S4C job=500003 attempt=1 RESUME_STEP=6800000 atoms=50 first=6800000 50 2.2332518e-06 4.3599144e-07 2.4e-08
+
+$ mb2r.sh start   (rc 2)
+[mb2r 12-08 05:21:07] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ [smoke_not_passed] 세 팔 시험이 모두 통과해야 start: B2S4U 시험 실패
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=smoke_not_passed
+
+$ mb2r.sh smoke --retry B2S3U   (rc 2)
+[mb2r 12-08 05:21:07] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ B2S3U: 마지막 시험이 실패가 아니다 (통과했거나 아직 판정 전) — --retry 안 함
+STOP codes=retry_not_allowed
+
+$ mb2r.sh smoke --retry B2S4U   (rc 0)
+[mb2r 12-08 05:21:07] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_SUBMITTED arm=B2S4U job=500004 attempt=2
+판정 = 몇 분 뒤 같은 명령 (bash ~/mixer_b2_resume_20261208/mb2r.sh smoke).  자동 재시도 없음.
+
+$ mb2r.sh smoke   (rc 0)
+[mb2r 12-08 05:21:08] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_PASS arm=B2S3U job=500001 attempt=1 RESUME_STEP=7000000 atoms=50 first=7000000 50 1.8131429e-06 1.100588e-07 2.4e-08
+SMOKE_PASS arm=B2S4U job=500004 attempt=2 RESUME_STEP=7200000 atoms=50 first=7200000 50 5.0612133e-07 3.2209542e-07 2.4e-08
+SMOKE_PASS arm=B2S4C job=500003 attempt=1 RESUME_STEP=6800000 atoms=50 first=6800000 50 2.2332518e-06 4.3599144e-07 2.4e-08
+SMOKE_ALL_PASS
+다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh start   (재개 잡 셋 · 20 코어씩 = 60)
+
+$ mb2r.sh start   (rc 2)
+[mb2r 12-08 05:21:08] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ 같은 이름 잡이 큐에 있다: mxsB2S4C (881) — 끝난 뒤 다시
+STOP codes=same_name
+
+$ mb2r.sh start   (rc 0)
+[mb2r 12-08 05:21:09] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+START_SUBMITTED arm=B2S3U job=500005 time=0-11:00:00 monitor=20626
+START_SUBMITTED arm=B2S4U job=500006 time=0-08:00:00 monitor=20629
+START_SUBMITTED arm=B2S4C job=500007 time=0-14:00:00 monitor=20633
+감시 = watch -n 30 bash ~/mixer_b2_resume_20261208/mb2r.sh watch   ·   끝나면 감시자가 바로 회수 (collect 는 확인용)
+
+$ mb2r.sh collect   (rc 0)
+[mb2r 12-08 05:21:10] collect — 원 B2 회수 꼴 (b2_report · b2_full_result · SHA256SUMS · collection json) + resume 표지 + 겹침 대조
+RETURN arm=B2S3U job=500005 state=COMPLETED w9=LIVE_TERMINAL_MATCH disposition=COMPLETE frames=234 overlap=identical:2,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 2 장 · 같음 2 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w2-1203/arms/B2S3U/collection_resume_lao3sqbl/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w2-1203/arms/B2S3U/resume_20261208/return.json
+RETURN arm=B2S4U job=500006 state=COMPLETED w9=LIVE_TERMINAL_MATCH disposition=COMPLETE frames=234 overlap=identical:4,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 4 장 · 같음 4 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w3-1206/arms/B2S4U/collection_resume_wbnidj0y/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w3-1206/arms/B2S4U/resume_20261208/return.json
+RETURN arm=B2S4C job=500007 state=COMPLETED w9=LIVE_TERMINAL_MATCH disposition=COMPLETE frames=234 overlap=identical:0,differs:4
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 4 장 · 같음 0 · 다름 4 · 최대 |Δx| 3e-05 · |Δv| 6e-05 · |Δf| 9e-05 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w3-1206/arms/B2S4C/collection_resume_p8ktvnbr/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w3-1206/arms/B2S4C/resume_20261208/return.json
+
+$ mb2r.sh status   (rc 0)
+[mb2r status 12-08 05:21:10] 프로필 TEST:33314b1da913
+STATUS arm=B2S3U phase=COLLECTED ckpt=7000000 (restart/a.bin) moved=2 smoke1=500001:PASS resume=500005 (0-11:00:00) return=COMPLETE/LIVE_TERMINAL_MATCH frames=234 overlap=2 same,0 differ
+  ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+STATUS arm=B2S4U phase=COLLECTED ckpt=7200000 (restart/b.bin) moved=4 smoke1=500002:FAIL smoke2=500004:PASS resume=500006 (0-08:00:00) return=COMPLETE/LIVE_TERMINAL_MATCH frames=234 overlap=4 same,0 differ
+  ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+STATUS arm=B2S4C phase=COLLECTED ckpt=6800000 (restart/b.bin) moved=4 smoke1=500003:PASS resume=500007 (0-14:00:00) return=COMPLETE/LIVE_TERMINAL_MATCH frames=234 overlap=0 same,4 differ
+  ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+
+$ mb2r.sh watch   (rc 0)
+[mb2r watch 12-08 05:21:10] 이 잡 셋만 (재개 mxr<팔> · 시험 mxs<팔>)
+팔      단계               잡         큐           경과         남음         다시 쓴 장    마지막 step    감시자            회수
+B2S3U  COLLECTED        r 500005  큐에 없음       -          -          22/22     7,716,595   살아 있음 (20626)  COMPLETE · LIVE_TERMINAL_MATCH
+B2S4U  COLLECTED        r 500006  큐에 없음       -          -          16/16     7,716,595   살아 있음 (20629)  COMPLETE · LIVE_TERMINAL_MATCH
+B2S4C  COLLECTED        r 500007  큐에 없음       -          -          28/28     7,716,595   살아 있음 (20633)  COMPLETE · LIVE_TERMINAL_MATCH
+
+$ mb2r.sh start   (rc 0)
+[mb2r 12-08 05:21:10] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+START_SKIP arm=B2S3U phase=COLLECTED (이미 제출 — 다시 내지 않는다)
+START_SKIP arm=B2S4U phase=COLLECTED (이미 제출 — 다시 내지 않는다)
+START_SKIP arm=B2S4C phase=COLLECTED (이미 제출 — 다시 내지 않는다)
+
+$ bash block.txt   (rc 0)
+[mb2r 12-08 05:21:12] 프로필 TEST:e4dffa953f9e · 찾기 ~ (깊이 6) · 읽기만
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+── B2S3U (wave 2 · seed 86028121 · ratio 0.1) ── ~/mixer-b2-w2-1203/arms/B2S3U/MIXER_B2_B2S3U
+  단계                FRESH
+  덱 sha256           75c63d70f52c5966…  (릴리스 기록 75c63d70f52c5966…)
+  원 잡               384761  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_57dsc2ir · TECH_MISSING_TIMEOUT · 214 장
+  restart/a.bin       4,173 B · 12-07 17:06:55
+  restart/b.bin       4,173 B · 12-07 15:45:02
+  로그 마지막 thermo  7,070,000 (log.liggghts)
+  체크포인트          7,000,000 ← restart/a.bin (newest · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        214 장 · 체크포인트 뒤 2 장 → post_pre_resume_7000000/ (보존) · mix_7023888.liggghts, mix_7056864.liggghts
+  장당 시간           13.50 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          22 장 (213–234) · 남은 step 716,595 · 예상 --time 0-11:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4U (wave 3 · seed 104395301 · ratio 0.1) ── ~/mixer-b2-w3-1206/arms/B2S4U/MIXER_B2_B2S4U
+  단계                FRESH
+  덱 sha256           6a4846fbc6267fc4…  (릴리스 기록 6a4846fbc6267fc4…)
+  원 잡               393709  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_p_rbtdpq · TECH_MISSING_TIMEOUT · 222 장
+  restart/a.bin       4,173 B · 12-07 15:14:24
+  restart/b.bin       4,173 B · 12-07 16:33:04
+  로그 마지막 thermo  7,330,000 (log.liggghts)
+  체크포인트          7,200,000 ← restart/b.bin (newest · 짝수/홀수 규칙 restart/b.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        222 장 · 체크포인트 뒤 4 장 → post_pre_resume_7200000/ (보존) · mix_7221744.liggghts, mix_7254720.liggghts, mix_7287696.liggghts, mix_7320672.liggghts
+  장당 시간           12.97 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          16 장 (219–234) · 남은 step 516,595 · 예상 --time 0-08:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+── B2S4C (wave 3 · seed 104395301 · ratio 1.0) ── ~/mixer-b2-w3-1206/arms/B2S4C/MIXER_B2_B2S4C
+  단계                FRESH
+  덱 sha256           7a49e14f024e0c3e…  (릴리스 기록 7a49e14f024e0c3e…)
+  원 잡               393710  TIMEOUT 0:0  2-00:00:09
+  원 회수 영수증      collection_h_ut6s8u · TECH_MISSING_TIMEOUT · 206 장
+  restart/a.bin       4,173 B · 12-07 15:05:11
+  restart/b.bin       4,173 B · 12-07 16:28:20
+  로그 마지막 thermo  6,800,000 (log.liggghts)
+  체크포인트          6,600,000 ← restart/a.bin (older · 짝수/홀수 규칙 restart/a.bin)
+  원자 수 (원 로그)   50
+  덤프 (post/)        206 장 · 체크포인트 뒤 6 장 → post_pre_resume_6600000/ (보존) · mix_6628176.liggghts, mix_6661152.liggghts, mix_6694128.liggghts, mix_6727104.liggghts …
+  장당 시간           13.71 분 (덤프 시각 (마지막 20 간격 중앙값))
+  다시 쓸 장          34 장 (201–234) · 남은 step 1,116,595 · 예상 --time 0-17:00:00
+  환경                CONDA_PREFIX ~/miniconda3/envs/myenv · mpirun 원 잡과 같음
+FIND_OK arm=B2S3U ckpt=7000000 file=restart/a.bin which=newest last=7070000 frames=214 move=2 rewrite=22 steps=716595 mpf=13.50 time=0-11:00:00 phase=FRESH
+FIND_OK arm=B2S4U ckpt=7200000 file=restart/b.bin which=newest last=7330000 frames=222 move=4 rewrite=16 steps=516595 mpf=12.97 time=0-08:00:00 phase=FRESH
+FIND_OK arm=B2S4C ckpt=6600000 file=restart/a.bin which=older last=6800000 frames=206 move=6 rewrite=34 steps=1116595 mpf=13.71 time=0-17:00:00 phase=FRESH
+FIND_DONE ok=3
+아무것도 바꾸지 않았다.  다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh prepare
+
+$ mb2r.sh prepare   (rc 2)
+[mb2r 12-08 05:21:12] prepare — make_mixer_resume.py 로 재개 덱 · 영수증 (띄우지 않는다)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+⛔ [deck_sha] B2S3U: 런 폴더의 in.mixer sha256 이 릴리스 기록 (75c63d70f52c…) 과 다르다
+⛔ 문제 1 건 — 아무것도 바꾸지 않았다
+STOP codes=deck_sha
+
+$ mb2r.sh prepare   (rc 0)
+[mb2r 12-08 05:21:12] prepare — make_mixer_resume.py 로 재개 덱 · 영수증 (띄우지 않는다)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+PREPARE_OK arm=B2S3U ckpt=7000000 file=restart/a.bin moved=2 receipt=b6c85663f46a
+PREPARE_OK arm=B2S4U ckpt=7200000 file=restart/b.bin moved=4 receipt=4dd2c6faf407
+PREPARE_OK arm=B2S4C ckpt=6600000 file=restart/a.bin moved=6 receipt=4c5ba6ae0168
+PREPARE_DONE
+다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh smoke   (잡을 낸다 — 시험 셋, 각 20 코어 · 30 분 한도)
+
+$ mb2r.sh smoke   (rc 0)
+[mb2r 12-08 05:21:12] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_SUBMITTED arm=B2S3U job=500001 attempt=1
+SMOKE_SUBMITTED arm=B2S4U job=500002 attempt=1
+SMOKE_SUBMITTED arm=B2S4C job=500003 attempt=1
+판정 = 몇 분 뒤 같은 명령 (bash ~/mixer_b2_resume_20261208/mb2r.sh smoke).  자동 재시도 없음.
+
+$ mb2r.sh smoke   (rc 0)
+[mb2r 12-08 05:21:13] smoke — 시험 잡 (체크포인트 + 5000 스텝 · NP 20 · 원 lmp_mpi · mpirun)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+SMOKE_PASS arm=B2S3U job=500001 attempt=1 RESUME_STEP=7000000 atoms=50 first=7000000 50 1.8131429e-06 1.100588e-07 2.4e-08
+SMOKE_PASS arm=B2S4U job=500002 attempt=1 RESUME_STEP=7200000 atoms=50 first=7200000 50 5.0612133e-07 3.2209542e-07 2.4e-08
+SMOKE_PASS arm=B2S4C job=500003 attempt=1 RESUME_STEP=6600000 atoms=50 first=6600000 50 5.7657626e-07 3.7675639e-07 2.4e-08
+SMOKE_ALL_PASS
+다음 = bash ~/mixer_b2_resume_20261208/mb2r.sh start   (재개 잡 셋 · 20 코어씩 = 60)
+
+$ mb2r.sh start --no-monitor   (rc 0)
+[mb2r 12-08 05:21:14] start — 재개 잡 (세 팔 시험이 모두 통과한 뒤에만)
+  무시: ~/old_copy/arms/B2S3U/MIXER_B2_B2S3U (릴리스 pin 다름 · 원 잡 번호 다름)
+START_SUBMITTED arm=B2S3U job=500004 time=0-11:00:00 monitor=none
+START_SUBMITTED arm=B2S4U job=500005 time=0-08:00:00 monitor=none
+START_SUBMITTED arm=B2S4C job=500006 time=0-17:00:00 monitor=none
+감시 = watch -n 30 bash ~/mixer_b2_resume_20261208/mb2r.sh watch   ·   끝나면 감시자가 바로 회수 (collect 는 확인용)
+
+$ mb2r.sh collect   (rc 2)
+[mb2r 12-08 05:21:14] collect — 원 B2 회수 꼴 (b2_report · b2_full_result · SHA256SUMS · collection json) + resume 표지 + 겹침 대조
+RETURN arm=B2S3U job=500004 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:2,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 2 장 · 같음 2 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w2-1203/arms/B2S3U/collection_resume_tj5wxjru/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w2-1203/arms/B2S3U/resume_20261208/return.json
+⛔ B2S4U: fr_pair.py sha256 이 릴리스와 다르다 (8ba9862f0aea…)
+STOP codes=fr_pair_sha
+
+$ mb2r.sh collect   (rc 2)
+[mb2r 12-08 05:21:15] collect — 원 B2 회수 꼴 (b2_report · b2_full_result · SHA256SUMS · collection json) + resume 표지 + 겹침 대조
+RETURN arm=B2S3U job=500004 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:2,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 2 장 · 같음 2 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w2-1203/arms/B2S3U/collection_resume_tj5wxjru/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w2-1203/arms/B2S3U/resume_20261208/return.json
+⛔ B2S4U: fr_pair.py 에 원 회수 함수가 없거나 다르다: classify 없음 — 원 묶음 꼴을 재현할 수 없어 멈춘다
+STOP codes=fr_pair_api
+
+$ mb2r.sh collect   (rc 2)
+[mb2r 12-08 05:21:15] collect — 원 B2 회수 꼴 (b2_report · b2_full_result · SHA256SUMS · collection json) + resume 표지 + 겹침 대조
+RETURN arm=B2S3U job=500004 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:2,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 2 장 · 같음 2 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w2-1203/arms/B2S3U/collection_resume_tj5wxjru/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w2-1203/arms/B2S3U/resume_20261208/return.json
+⛔ B2S4U: fr_pair.py 의 회수 묶음 구성이 기준 (11-24 ladder.py collect) 과 다르다 — 같은 꼴을 재현할 수 없어 멈춘다.  fr_pair.py 에 없는 줄: evidence.extend(p for p in sorted((ctx/"evidence").rglob("*")) if p.is_file())
+STOP codes=fr_pair_format
+
+$ mb2r.sh collect   (rc 0)
+[mb2r 12-08 05:21:15] collect — 원 B2 회수 꼴 (b2_report · b2_full_result · SHA256SUMS · collection json) + resume 표지 + 겹침 대조
+RETURN arm=B2S3U job=500004 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:2,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 2 장 · 같음 2 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w2-1203/arms/B2S3U/collection_resume_tj5wxjru/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w2-1203/arms/B2S3U/resume_20261208/return.json
+RETURN arm=B2S4U job=500005 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:4,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 4 장 · 같음 4 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w3-1206/arms/B2S4U/collection_resume_ourhi24c/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w3-1206/arms/B2S4U/resume_20261208/return.json
+RETURN arm=B2S4C job=500006 state=COMPLETED w9=RECOVERY_ONLY disposition=TECH_MISSING frames=234 overlap=identical:6,differs:0
+  겹침 대조 (보존한 재개 전 덤프 ↔ 다시 쓴 같은 step 덤프 · 판정 아님): 6 장 · 같음 6 · 다름 0 · 최대 |Δx| 0 · |Δv| 0 · |Δf| 0 · 접선력 · 토크 = 원자 덤프에 없음
+  묶음 = ~/mixer-b2-w3-1206/arms/B2S4C/collection_resume_dgzaf7do/ (SHA256SUMS · b2_report.tar.gz · b2_full_result.tar.gz) · 포인터 = ~/mixer-b2-w3-1206/arms/B2S4C/resume_20261208/return.json
+
