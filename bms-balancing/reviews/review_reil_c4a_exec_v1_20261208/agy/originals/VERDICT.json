@@ -1,0 +1,104 @@
+{
+  "request_id": "REIL-C4A-EXEC-v1",
+  "reviewer": "AGY",
+  "target_commit": "d911240a4ad7f973838e96f4e94a12731c15a355",
+  "verdict": "ACCEPT_IF",
+  "independence_note": "Independent adversarial static pre-review at XHigh reasoning strength on branch claude/14-gate-code-review-9qkx05 solely on target commit d911240a4ad7f973838e96f4e94a12731c15a355 (and git diff-tree against prior-round commit ede0168ec15e74263f500a6406f3073be8eda32d to confirm zero changes to sealed implementation, tests, seals, or prior evidence), exported read-only via git archive from the local repository without any git fetch/clone or network access. Also read AGY's own prior-round VERDICT.json (AGY_REIL-C4A-IMPL-RESULT_review/VERDICT.json) solely to preserve consistent JSON schema conventions. Inspected zero commits after d911240a4ad7f973838e96f4e94a12731c15a355, zero Codex verdicts, and zero Claude synthesis drafts for this round. Executed or imported zero supplied scripts, tools, request shell lines, fixed commands, pytest, call-counter, env_gate, or draft programs; performed zero git fetch/clone or other network access, zero venv/pip/install, zero real-data opening, zero COMSOL execution, and zero repository edits/commits/branches/PRs.",
+  "answers": [
+    {
+      "qid": "Q1",
+      "answer": "YES (원자료 대조) — independent AST extraction and exact _canon / type verification confirm all 10 keys of the single c4a-binding block (canon sha256 8bf55cad1d1bde11671df388e3d48377e4313f196736ac463abbfad8d272a651) match both scripts/reil_c4a_run.py (prepare_a 1714-1725) and scripts/reil_c4a_launch.py (precheck 952-961) down to exact Python types: approval_scope exact match; sources_a (a2f7169e...) and sources_a_frame (bf873b2d...) exact canonical absolute POSIX paths and SHAs; all 13 inputs match (11 in-repo files re-hashed from d911240a including exact 8 files in evidence/reil_c4e1_20261106/run/; LFP_Data.xlsx 10841377 B fd50e095... and util_LFP.py 33754 B 3c19e45e... verified identical across all 5 sealed files: reil_c4a_launch.py, JUDGE_DRAFT_v3, reil_p0.py+reil_c4a_run.py, OUTER_DRAFT_v3, reil_c4e_run.py); limits_a (grace/rss_gap/disk_gap float; rss/disk_new/disk_free int); times_s (all 7 floats including child_wait 28500.0); n_workers int 4; tick_s float 1.0; disk_every_s float 5.0; paths.{work,data,evidence} canonical absolute POSIX paths without trailing slashes."
+    },
+    {
+      "qid": "Q2",
+      "answer": "YES (원자료 대조 · 정적 추론) — fixing <E> to reil_c4a_20261208 as the v1 request-date label (not execution date) is sound and necessary because paths.evidence is cryptographically bound inside c4a-binding prior to a0. All 4 sealed programs (reil_c4a_launch.py:150, OUTER_v3:50, JUDGE_v3:85, END_WRITER_v3:29) check only ^reil_c4a_20[0-9]{6}$ format without date equality, 0 entries matching that regex exist in evidence/ at d911240a, and T_a in 00_overall.json and approval §NN provides the canonical timestamp (E1 §120 label precedent). Keep reil_c4a_20261208 if v2 is issued on the same date (avoiding c4a-binding churn); only if v2 is issued on a later date or the 1st author prefers a different label, update paths.evidence, .gitattributes, b1, and b6 together."
+    },
+    {
+      "qid": "Q3",
+      "answer": "PARTIAL NO — EXR-IF1 required in Request v2 (원자료 대조 · 정적 추론). Source URL, commit 1188c371e5836df4a7e5f5acf336a34ffd4027e6, two paths, 5 git steps (init/remote add/fetch --depth 1 --filter=blob:none/show x2), 240 s timeout, and byte/SHA-256 checks match E1-2 (reil_c4e_run.py:57-62,665-716), separating <R>/git and <R>/blobs from SP/c4e1/data (copying only after r10 verification) is safer than E1-2, and no external network occurs outside r1 and r5-r9 (only authoring-repo sync in g3). HOWEVER, <무자격 git> (v1 L549) does NOT match E1-2's actual fetch environment rule: E1-2 (scripts/reil_c4e1_launch.py:116,398-406,846-847, FUTURE-01) wrapped child_env with fetch_env setting GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, and GIT_CONFIG_COUNT=1 (http.proxyAuthMethod=basic) plus pre-fetch git config --list --show-scope --show-origin and ls-remote --get-url checks (462-475). v1 omits all of these, leaving /etc/gitconfig (lfs filters per DRAFT_NOTES:140), /root/.gitconfig, and $XDG_CONFIG_HOME/git/config (any credential.helper, http.extraHeader, url.*.insteadOf, http.proxy, http.sslVerify, includeIf) active and unverified during r5-r9. Fix in v2 per EXR-IF1."
+    },
+    {
+      "qid": "Q4",
+      "answer": "YES (원자료 대조 · 정적 추론) — placing r0-r3 (add_repo read path) after the 1st author's explicit chat approval and before a0 (outside the 5,400 s launch window) matches E1 Resume v2 R1 and §120 precedent (preventing interactive card wait from expiring the launch window as in E1 §116-§117) and remains consistent with 'network only after approval': r1 executes only after chat approval plus the 1st author's app card confirmation, executes zero git clone/fetch, is logged into SP/c4a_read_path.json and approval §NN, and actual git network retrieval (r5-r9) executes strictly after the approval §NN commit (a2)."
+    },
+    {
+      "qid": "Q5",
+      "answer": "YES (원자료 대조) — wrapper shell lines b2-b4, b6, and c1 match OUTER_DRAFT_v3 (14-15, 85-86, 194-208, 273-354) and REIL_C4A_IMPL_RESULT_CORRECTION_20261208.md §2 verbatim: b2-b4 copy the exact 3 FRAME_COPIES files; b6 (set -C exclusive) produces valid JSON matching K_OVERALL_A ('REIL_C4A_OVERALL'), section, integer T_a, T_end = T_a + 36000, R = 1800, and the three {path, sha256} objects matching c4a-binding (sources_a, sources_a_frame) and c4a-approval (execution_request); c1 verifies absence of launch_epoch.txt and wrapper_output.txt, writes launch_epoch exclusively, and detaches 00_outer.py start phase_a <E> §NN via setsid nohup < /dev/null &. Note: when issuing Request v2 for EXR-IF1, update v1 -> v2 in b1, b6, b7, §1-4, §1-5, and §5-4 (EXR-N3)."
+    },
+    {
+      "qid": "Q6",
+      "answer": "YES (원자료 대조) — b9 runs /usr/bin/python3.11 -I -B BMS/scripts/reil_c4a_env_gate.py --out <E>/02_gate.json with set -C exclusive logs and fail-closed test \"$r\" -eq 0 (matching reil_c4a_env_gate.py:420-446), and b10 runs <자료 검사> SP/c4e1/data <E>/02_data_launch.json (independent of r12) immediately before commit b and c1, verifying non-symlink dir, exact 2 regular files via lstat, and exact bytes/SHA-256. Placing both before commit b and immediately before c1 closes IMR-N2 (b) without violating launcher_a's HEAD-immutability requirement during c."
+    },
+    {
+      "qid": "Q7",
+      "answer": "YES with minor non-blocking edge cases EXR-N1 (원자료 대조 · 정적 추론) — h1 (09_postrun.json) closes all three IMR-N1 items (END_RECORD.validity.valid, BOTH HEADER.approval.section_sha256 and IDENTITY.section_sha256 keys present and equal to precheck/judge.now/live ledger slice, and STORE_A.json sha + last phase_a_complete event per handoff unit verified against reil_c4_hb.py:1002,1114,1172) and IMR-N2 (c) (t_a0 - S0). Confirmed reil_c4a_run.py:207 _utc() has millisecond precision so ub = start_utc + 0.001 - S0 is a valid upper bound under non-backward host wall clock (basis='upper_bound'), and est = start_utc - prepare_elapsed_s with + 1.0 <= 300.0 (basis='estimate') properly separates proof from assumption. Keeping h1 non-mutating on failure (recording false items in Result § and withholding the §8 arithmetic claim when item ④ is false) is appropriate. Non-blocking EXR-N1: if END_RECORD.json exists with store_publish.ok=False (no STORE_A.json written), h1 raises FileNotFoundError before writing 09_postrun.json; also ub/d have no lower-bound guard against backward wall-clock jump."
+    },
+    {
+      "qid": "Q8",
+      "answer": "YES, NOT BLOCKING (원자료 대조) — independently verified on actual REIL_PREREQUISITES_STATUS_20261004.md bytes at d911240a (ends with '.\\n', no trailing blank line): appending '\\n## §165 ...' adds a trailing '\\n' to the last section slice and alters section_sha256, whereas appending without a blank line preserves it. Thus JUDGE_DRAFT_v3:681 docstring conflicts with the ledger's blank-line append convention, and keeping ledger bytes frozen from a through h1 (with post-run re-slicing against a-commit bytes) is the exact right non-code mitigation. Not blocking: preserves GREEN-tested JUDGE_DRAFT_v3 bytes with zero bypass or fail-open."
+    },
+    {
+      "qid": "Q9",
+      "answer": "YES with minor non-blocking hardening notes EXR-N2 (원자료 대조 · 정적 추론) — commit gate x1-x6 faithfully matches E1 v3 PRE_06 and OUTER_DRAFT_v3:674-716 (0 hits across 31 independently scanned repo/draft/evidence files for all 10 <비밀 검사> regexes and URL_ACCOUNT), <비밀 검사> covers 10 secret patterns plus >=8-char env values without printing secret values, and §7-6's size-risk disposition (stop unstaged and ask 1st author if >50 MiB file or >100 MiB commit; zero unapproved splitting/compression/limit raising) is properly fail-closed. Non-blocking EXR-N2: <비밀 검사> env-name regex omits API_KEY and a1 doc commits (including Result § if r stops and pastes tool output) run <비밀 검사> without x1's URL_ACCOUNT regex; also g3 exits shell rc 0 even on git push failure (must verify push_rc=0) and r4/b1/c1 test ! -e follows symlinks (caught downstream by mkdir/lstat)."
+    },
+    {
+      "qid": "Q10",
+      "answer": "YES with pre-execution reminder EXR-N3 (원자료 대조 · 정적 추론) — budget arithmetic (5,400 + 28,800 + 1,800 = 36,000; 300 + 900 + 25,800 + 600 + 900 + 300 = 28,800; 28,800 - 300 = 28,500; 6,600 x 5 = 33,000 >= 28,860) matches U2 = v4 §8 and all sealed constants, launch-window ordering (a2 -> r4-r12 -> b -> c1) properly places network fetch after approval commit and pre-launch checks before c1, and 5 watch calls + R 1,800 s are consistent. Pre-execution verification of session permission-card settings is sufficient as a procedural safeguard (document text cannot override host harness UI), provided the 1st author verifies non-prompting shell permission state BEFORE a0 because a2 -> c1 runs ~20 sequential tool calls inside the 5,400 s window (EXR-N3)."
+    },
+    {
+      "qid": "Q11",
+      "answer": "ONLY §10-3 requires a pre-execution fix (EXR-IF1, resolvable in Request v2 under ACCEPT_IF); none of the other 17 disclosures in §10 is blocking (원자료 대조 · 정적 추론). Specifically, §10-3 claims <무자격 git> matches E1-2's environment rule, but omits E1-2 fetch_env (FUTURE-01: GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, http.proxyAuthMethod=basic) and pre-fetch git config/URL verification. The other 17 items (§10-1,2,4-18) are accepted campaign boundaries/decisions (F2 8 h lifetime, SP volatility, util_LFP.py execution, conservative failures, U4/U5, IMR-N1/IMR-N3, JUDGE_v3:681 docstring, commit size risk, HEAD lock) properly mitigated or disclosed."
+    },
+    {
+      "qid": "Q12",
+      "answer": "YES — verdict is ACCEPT_IF with 0 blocking code/seal defects (EXR-B* = 0), 1 pre-execution Request v2 document condition (EXR-IF1: align <무자격 git> with E1-2 fetch_env FUTURE-01 isolation and add a read-only zero-network pre-fetch git config/URL check before r7, plus sync v1 -> v2 self-references across §1-4, §1-5, b1, b6, b7, §5-4 and re-verify static checks), and 3 non-blocking observations (EXR-N1..EXR-N3). Zero edits to sealed code, tests, or seals are needed. This ACCEPT_IF review is NOT execution approval; real-data execution requires separate 1st-author approval after v2 closes EXR-IF1."
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXR-IF1",
+      "ref": "Q3, Q11, Q12; docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md §4 r5-r9 (L274-278), §8 <무자격 git> (L549, L559-562), §10-3 (L596-598); scripts/reil_c4e1_launch.py:115-130,398-406,462-475,846-847; docs/REIL_PREREQUISITES_STATUS_20261004.md §87 (L2332,2346-2347,2359-2360); evidence/reil_c4a_exec_request_20261208/DRAFT_NOTES.md:139-140",
+      "blocking": false,
+      "severity": "P2",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "[ACCEPT_IF 실행 전 요청서 v2 문서 정정 조건] Request v1 §8 L559-560 and §10-3 L596-597 state that <무자격 git> uses E1-2's exact fetch environment rule (child_env + GIT_ALLOW_PROTOCOL=https + GIT_TERMINAL_PROMPT=0). However, source inspection of scripts/reil_c4e1_launch.py:846-847 shows E1-2 actually wrapped child_env with fetch_env(env) (FUTURE-01, ledger §87, reil_c4e1_launch.py:116,398-406), explicitly setting GIT_CONFIG_NOSYSTEM=1 and GIT_CONFIG_GLOBAL=/dev/null to disable /etc/gitconfig, /root/.gitconfig, and $XDG_CONFIG_HOME/git/config while injecting only the audited command-line config FETCH_GIT_CONFIG=(('http.proxyAuthMethod','basic'),), and ran fetch_source_precheck (462-475) verifying git config --list --show-scope --show-origin and git ls-remote --get-url before any network contact. Because <무자격 git> (v1 L549) omits GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null, FETCH_GIT_CONFIG, and pre-fetch config/URL verification, system/global/XDG git config files (including /etc/gitconfig filter.lfs.* noted in DRAFT_NOTES.md:140, and any /root/.gitconfig or XDG credential.helper, http.extraHeader, url.*.insteadOf, http.proxy, http.sslVerify, or includeIf) remain active and unverified during r5-r9 — weakening credential/source isolation (criteria (c)/(d)) and diverging from E1-2's verified fetch behavior.",
+      "min_fix": "Issue docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md (0 edits to sealed code/tests/seals) with: (1) update <무자격 git> (§8 L549) after stripping GIT_* (except GIT_SSL_CAINFO) to set GIT_CONFIG_NOSYSTEM='1', GIT_CONFIG_GLOBAL=os.devnull, and E1-2's audited FETCH_GIT_CONFIG (GIT_CONFIG_COUNT='1', GIT_CONFIG_KEY_0='http.proxyAuthMethod', GIT_CONFIG_VALUE_0='basic' — matching E1-2 §121 MATCH; or GIT_CONFIG_COUNT='0' only if confirmed unnecessary via read-only inspection of /root/.gitconfig), logging those fixed entries in env_set; (2) add a read-only zero-network pre-fetch check before r7 (in r6 or new step r6b logged to <R>/02_git.txt) running under <무자격 git> to verify git -C <R>/git config --list --show-scope --show-origin contains zero system/global/worktree entries and zero denied keys (url.*.insteadOf, http*.proxy, core.gitproxy, core.sshCommand, credential*.helper, http*.extraHeader, http*.sslVerify=false, include/includeIf — only audited command + init/remote local keys) and git -C <R>/git ls-remote --get-url origin equals the exact fixed REIL-UConn HTTPS URL (fail-closed rc != 0 before r7); (3) correct §8 L559-562 and §10-3 L596-598 to accurately cite reil_c4e1_launch.py fetch_env (116, 398-406, 846-847) and the pre-fetch check (noting fetch_source_postcheck shallow/alternates is intentionally replaced by commit-pinned show + r10/r12/b10 byte/SHA-256 verification); (4) synchronize all v1 -> v2 request path references across §1-4, §1-5, b1, b6, b7, and §5-4, and re-run static binding/syntax checks.",
+      "close_condition": "Committed docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md containing: (a) updated <무자격 git> setting GIT_CONFIG_NOSYSTEM=1, GIT_CONFIG_GLOBAL=/dev/null (os.devnull), and audited GIT_CONFIG_COUNT/KEY/VALUE (matching E1-2 fetch_env), (b) read-only pre-fetch config & ls-remote --get-url gate before r7 failing closed on unexpected config scope/keys or rewritten URL, (c) corrected §8/§10-3 text and synchronized v2 filename references in §1-4/§1-5/b1/b6/b7/§5-4, and (d) passing static binding + bash -n + AST + updated synthetic <무자격 git> checks (with zero changes to sealed code/seals)."
+    },
+    {
+      "id": "EXR-N1",
+      "ref": "Q7; docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md §4 h1 (L302), §5-6 (L405-414), §10-10 (L613), §10-17 (L630-632)",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Two non-blocking edge cases in post-run audit one-liner h1 (L302): (1) §4 L325 invokes h1 whenever <E>/run/END_RECORD.json exists, but h1 executes (E / 'run/STORE_A.json').read_bytes() unconditionally; on an invalid run where D_rec was exceeded so store_publish.ok is False and STORE_A.json was not published (§10-10 L613), h1 raises unhandled FileNotFoundError before writing 09_postrun.json; (2) the timing check ub <= 300.0 / d + 1.0 <= 300.0 has no lower-bound guard against a backward host wall-clock jump (ub < 0 or d < -1.0 would still set t_ok=True, though raw S0/start_utc/diff_s/upper_bound_s are logged). Neither affects execution validity or handoff since h1 is post-run record-only.",
+      "min_fix": "Optional hardening when issuing Request v2: read STORE_A.json conditionally (sb = (E / 'run/STORE_A.json').read_bytes() if (E / 'run/STORE_A.json').is_file() else None) so h1 still writes 09_postrun.json with st_ok=False when STORE_A.json is absent, and add a non-negativity guard (0.0 <= ub <= 300.0 and -1.0 <= d + 1.0 <= 300.0, or explicit clock_backwards flag) to detect backward wall-clock jumps.",
+      "close_condition": "Accepted as non-blocking note (or optionally polished in Request v2)."
+    },
+    {
+      "id": "EXR-N2",
+      "ref": "Q9; docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md §4 r4/b1/c1/g3 (L273,282,292,301), §7-3 (L506-512), §8 <비밀 검사> (L548, L556-558)",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Three minor non-blocking shell/scanning boundary notes: (1) <비밀 검사> (L548) env-name regex (TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE) omits API_KEY (covered only by prefix patterns in P for sk-/sk-ant-/AIza), and a1 doc commits (approval § and Result §, including pasted tool outputs if r stops per §3 L249) run only <비밀 검사> without x1's URL_ACCOUNT (://user:pass@) regex; (2) g3 (L301) returns shell exit code 0 even when git push fails because the trailing printf recording 08_g3_return_<i>.txt succeeds — executor must inspect push_rc=0 in stdout/file (same as E1 v3 g3); (3) r4/b1/c1 use test ! -e which returns true on broken symlinks (still fails closed downstream at mkdir or launcher_a lstat).",
+      "min_fix": "Optional hardening in Request v2: add URL_ACCOUNT pattern ('url_account': rb'[A-Za-z][A-Za-z0-9+.-]*://[^/\\s\"@]+@') to <비밀 검사> P and API_KEY to E's env-name regex (verified 0 hits across repo/evidence), and keep explicit operational attention on g3's push_rc=0 field.",
+      "close_condition": "Accepted as non-blocking hardening note (or optionally folded into Request v2)."
+    },
+    {
+      "id": "EXR-N3",
+      "ref": "Q2, Q5, Q10; docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md §1-4 (L126), §1-5 (L151), §4 b1/b6/b7 (L282,287,288), §5-4 (L363), §9 (L582-584)",
+      "blocking": false,
+      "severity": "P3",
+      "evidence": "원자료 대조 · 정적 추론",
+      "claim": "Two pre-execution operational reminders: (1) issuing docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md to close EXR-IF1 requires updating all 6 v1 filename self-references (§1-4 approval example, §1-5 prerequisites, b1 sha check, b6 00_overall.json execution_request.path, b7 00_start.txt sha256sum, §5-4 argv description) — missing any one of b1/b6/b7 would cause immediate pre-launch mismatch/refusal; (2) the a2 -> r4-r12 -> b -> c1 sequence executes ~20 sequential tool calls inside the 5,400 s launch window, so confirming non-prompting shell/edit permission state BEFORE a0 (not mid-window) is essential to avoid burning the launch window.",
+      "min_fix": "Verify all 6 v1 -> v2 filename references via grep + static checks when creating Request v2, and confirm session tool-permission settings before executing a0.",
+      "close_condition": "Accepted as non-blocking operational checklist item."
+    }
+  ],
+  "not_verified": [
+    "NOT_RUN: Reviewer execution or import of any supplied script, tool, command line, or test — evidence/reil_c4a_exec_request_20261208/tools/{consts,binding,mutate_binding,check_request}.py, Request v1 §4/§7-3 43 shell lines, §8 4 fixed commands, bash -n on target host, pytest, c4a_callcount, reil_c4a_env_gate.py, reil_c4a_{run,launch}.py, OUTER/JUDGE/END_WRITER v3 drafts (prohibited by static-review boundary). Submitter static check logs (39/39, binding OK, 12/12 mutations) are treated strictly as submitted records ('요청자 보고'), not reviewer execution PASS.",
+    "NOT_EVALUATED (미확인): Live host container state — /tmp/claude-0/.../scratchpad (SP/reil_env18/{venv,pytest_t}, absence of SP/c4e1, SP/c4a, SP/c4a_restore, SP/c4a_read_path.json, SP/c4a_commit_*), live /etc/gitconfig, /root/.gitconfig, $XDG_CONFIG_HOME/git/config, live environment variables, proxy authentication behavior, disk free space, session tool-permission cards, and 8-hour container/session lifetime.",
+    "NOT_EVALUATED: Live network access, add_repo card flow, GitHub/REIL-UConn reachability or commit 1188c371e5836df4a7e5f5acf336a34ffd4027e6 availability, real-data restoration/opening (LFP_Data.xlsx, util_LFP.py), live phase_a runtime execution, and C4-B or COMSOL calculations (COMSOL remains paused)."
+  ]
+}

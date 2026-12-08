@@ -4409,3 +4409,31 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
 - **실행 중 알아 둘 것 (요청서 §6-5 · §8 · §10):** 약 8–10 h · 그동안 이 저장소 커밋 0 (stop hook 의 요구도 거절) · 다른 세션이 이 브랜치에 push 하면 끝의 g3 가
   `merge-base` 에서 멈춰 묻는다 · 세션 · 컨테이너가 끊기면 멈춤 · 재시도 없음.
 - **지금 상태:** 실행 0 · 승인 § 없음 · 발송 본문 = 스크래치패드 `review_rules/REIL_C4A_EXEC_SEND_agy.txt` (대상 커밋 `d911240`). C4-B 0. COMSOL 보류 그대로.
+
+## §166 C4-A 실행 요청서 v1 검토 (`REIL-C4A-EXEC-v1`) — agy 회신 반입 · 대조 ([agy · 대조 중] `ACCEPT_IF` · 조건 `EXR-IF1` 재현됨 = 우리 문서의 틀림) · 요청서 v2 작성 · §165 규칙 1 의 셋째 → 1저자 결정 대기 · 실행 0
+
+- **회신 (1저자가 올림 · 2026-12-08):** `AGY_REIL-C4A-EXEC-v1_review.zip` (30,562 B · sha256 `3591dc18f2ab1be59911d54ba37b56684f7faf7dbf2e99b1eb65fd742497cccb` = 회신 본문의 값) ·
+  5 파일 (REVIEW.md · VERDICT.json · PROMPT_RECEIVED.txt · evidence/ 둘) · testzip 통과 · 경로 넘김 · 링크 · 코드 0 · 비밀 검사 hits 0 · `PROMPT_RECEIVED.txt` = 우리 붙여 넣기 본문과
+  바이트가 같다. 보존 `reviews/review_reil_c4a_exec_v1_20261208/agy/` (ZIP + originals/ · 보존 규칙 커밋 `5ab4bec` 먼저).
+- **판정 (VERDICT.json):** `ACCEPT_IF` · 대상 `d911240a…` · 하드 차단 0 · 지적 넷 모두 `blocking: false` — `EXR-IF1` (실행 전 v2 정정 조건 · P2) · `EXR-N1`–`N3` (P3). Q1 결속 블록 = 두
+  프로그램 소비값 (canon `8bf55cad…` — 우리 값과 같음) · Q2 · Q4–Q8 · Q10 예 · Q3 부분 아니오 (`EXR-IF1`) · Q9 예 (`EXR-N2`) · Q11 §10 의 3 만 · Q12 `ACCEPT_IF`.
+- **대조표 (한 창 · 규율 8 의 꼴):**
+
+  | 지적 | agy | 우리 재현 | 처분 |
+  |---|---|---|---|
+  | `EXR-IF1` | `<무자격 git>` 이 E1-2 의 `fetch_env` (FUTURE-01) 와 받기 전 설정 · 출처 확인을 빠뜨림 — 시스템 · 사용자 · XDG 설정이 그대로 | **재현됨** — `scripts/reil_c4e1_launch.py` 116 (`FETCH_GIT_CONFIG` = `http.proxyAuthMethod=basic`) · 398–406 (`fetch_env` — `GIT_CONFIG*` 빼고 `NOSYSTEM=1` · `GLOBAL=/dev/null`) · 462–475 (`fetch_source_precheck`) · 846–847 (fetch 단계 전체에 적용). v1 의 "E1-2 그대로" 는 틀렸다 (초안 · 주 세션 검토 모두 놓침). 지금 사용자 설정의 `http.proxyauthmethod` 값 = `basic` (E1 의 고정값과 같음) | v2 에 반영 — `<무자격 git>` + `fetch_env` · 새 `<git 사전 확인>` (r7 의 받기 직전 · 원격 접속 0) · §8 · §10 의 3 · §5-2 |
+  | `EXR-N1` | h1 이 `STORE_A.json` 없으면 예외 · 시계 역행 하한 없음 | 재현됨 (정적 — `read_bytes` · `ub ≤ 300` 만 봄) | v2 반영 (`present` · `order_ok`) |
+  | `EXR-N2` | `<비밀 검사>` 의 URL 계정 · `API_KEY` · g3 반환 · 끊어진 링크 | 재현됨 (무늬 · 이름 없음 · g3 의 묶음 반환 = 마지막 `printf`) · 링크는 하류에서 막힘을 확인 | 무늬 · 이름 · g3 반영 · 링크는 그대로 |
+  | `EXR-N3` | v2 의 경로 여섯 · a0 전 권한 확인 | 해당 | 여섯 곳 v2 · §1-5 사람에 확인 줄 |
+
+  - 사소한 어긋남 (판정에 영향 없음): agy 의 `TARGET_IDENTITIES.json` 이 구현 증거 폴더의 tree 를 `2f6ba6d9e961098d77eb5fe5…` (39 자 — 한 자 빠짐) 로 적었다. 실제 `2f6ba6d9e961098d977eb5fe53005caac1f001ff`
+    이고, d911240 과 ede0168 에서 같다 (agy 의 "변경 0" 판정과 맞음).
+- **요청서 v2:** `docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md` (115,589 B · sha256 `cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce`) — 바뀐 곳 = §13 표 · diff
+  `evidence/reil_c4a_exec_request_20261208/v2/REVIEW_DIFF_v1_v2.txt`. 결속 블록 바이트 · 단계 · 예산 · 멈춤 조건 · 기록 · 커밋 관문 · 증거 폴더 이름표는 v1 그대로.
+  정적 검사 (v2 바이트에서): 57 / 57 (`v2/check_run.txt` — 합성 git 저장소에서 `<git 사전 확인>` 이 사용자 · XDG 설정의 insteadOf · 자격 도우미 · 프록시 · include 를 끄고 통과 · local
+  어긋남 여섯을 잡음 · v2 무늬의 `<비밀 검사>` 가 335 파일에서 hits 0) · `binding.py check` OK · 변이 12 / 12. 검사 도구의 v1 판 절단 시험이 §163 을 마지막 § 로 고정해 §164 · §165 뒤에
+  거짓이 되던 것을 v2 판에서 고쳤다 (도구 결함 · 요청서와 무관).
+- **§165 규칙에 따른 다음:** 조건이 명령 줄 (`<무자격 git>` · 새 고정 명령 · r7) 을 바꿨으므로 규칙 1 의 셋째 — **1저자가 §13 표와 diff 를 보고 재검토 없이 v2 로 실행할지 정한다.**
+  주 세션의 권고: 재검토 없이 실행 — 바뀐 것은 agy 가 적은 최소 정정 그대로이고 E1-2 (§121 MATCH) 의 받기 환경으로 되돌리는 것이며, 새 `<git 사전 확인>` 은 받기 전에 멈추는 쪽으로만
+  작동한다 (오작동해도 원격 접속 전 r7 에서 멈춤). 1저자가 "다시 보내" 라고 하면 v2 를 agy 에 보낸다.
+- **지금 상태:** 실행 0 · 승인 § 없음 · C4-B 0 · COMSOL 보류 그대로.

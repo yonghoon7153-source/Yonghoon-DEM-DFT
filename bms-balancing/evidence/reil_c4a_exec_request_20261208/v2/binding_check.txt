@@ -1,0 +1,13 @@
+c4a-binding 블록 1 · 여는 줄 1
+sources_a        launcher = · run-a =
+sources_a_frame  launcher = · run-a =
+inputs           launcher = · run-a =
+limits_a         launcher = · run-a =
+times_s          launcher = · run-a =
+n_workers        launcher = · run-a =
+tick_s           launcher = · run-a =
+disk_every_s     launcher = · run-a =
+paths            launcher = · run-a =
+요청서 안의 다른 블록 여는 줄: {'c4a-approval': 1}
+요청서 sha256: cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce · bytes: 115589
+결과: OK

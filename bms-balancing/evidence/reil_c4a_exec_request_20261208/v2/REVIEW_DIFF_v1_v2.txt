@@ -1,0 +1,289 @@
+--- /home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md	2026-12-08 11:35:03.372009698 +0000
++++ /home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md	2026-12-08 12:26:07.000471634 +0000
+@@ -1,6 +1,10 @@
+-# REIL C4-A 실행 요청서 v1 — H Phase A 실자료 실행 1 회 (`run-a` · launcher_a · 외곽 · 판정기 · 끝 기록 작성기 v3) · 자료 복원 (U3) · 결속 블록 · 2026-12-08
++# REIL C4-A 실행 요청서 v2 — H Phase A 실자료 실행 1 회 (`run-a` · launcher_a · 외곽 · 판정기 · 끝 기록 작성기 v3) · 자료 복원 (U3) · 결속 블록 · 2026-12-08
+ 
+-> **실행 요청서 다 (이 문서를 쓰는 동안 실행 0).** 요청 ID `REIL-C4A-EXEC-v1`. 근거: 원장 `docs/REIL_PREREQUISITES_STATUS_20261004.md` §150–§163 ·
++> **v2 = v1 (`docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md` · `825171b2…`) 의 검토 (`REIL-C4A-EXEC-v1` · agy `[agy · 대조 중]` `ACCEPT_IF` · 원장 §166) 의 조건
++> `EXR-IF1` 과 비차단 셋 (`EXR-N1`–`N3`) 을 반영한 판.** 바뀐 곳은 §13 과 `evidence/reil_c4a_exec_request_20261208/v2/REVIEW_DIFF_v1_v2.txt` 뿐이고, 결속 블록 · 단계 ·
++> 예산 · 멈춤 조건은 v1 그대로다. 처분 규칙은 원장 §165 (1저자 "ㅇㅇ ㄱㄱ" · "만약에 문제가 없다면").
++>
++> **실행 요청서 다 (이 문서를 쓰는 동안 실행 0).** 요청 ID `REIL-C4A-EXEC-v2`. 근거: 원장 `docs/REIL_PREREQUISITES_STATUS_20261004.md` §150–§166 ·
+ > 결과 보고서 `docs/REIL_C4A_IMPL_RESULT_20261208.md` (`193a4cba…`) · 정정 기록 `docs/REIL_C4A_IMPL_RESULT_CORRECTION_20261208.md` (`96ff0efa…` — `IMR-IF1` 안 A) ·
+ > agy 회신 `reviews/review_reil_c4a_impl_result_20261208/agy/originals/REVIEW.md` (`[agy · 대조 중]` `ACCEPT_IF`) · 구현 요청서 v4 `docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md`
+ > (`85e148b4…`) · 환경 결속 정정 `docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md` (`ecd18aed…` · RES-IF1 덧붙임) · 꼴의 선례 E1 승인 요청서 v3
+@@ -116,14 +120,14 @@
+   `tick_s` 1.0 · `disk_every_s` 5.0 (run-a 54–56 = launcher_a 127–129) · `paths` = launcher_a `WORK` 47 · `DATA` 48 · 이 요청서가 고정하는 `<E>` (run-a 는 `--work` ·
+   `--xlsx` 의 부모 · `--evidence` — launcher_a `build_argv` 784–797 이 같은 문자열을 준다).
+ - **증거 폴더 `<E>` = `BMS/evidence/reil_c4a_20261208` (고정):** `paths.evidence` 가 결속되므로 E1 처럼 T_a 의 날짜로 정할 수 없다. 이름 규칙 `^reil_c4a_20[0-9]{6}$`
+-  (launcher_a 150 · 외곽 v3 50 · 판정기 v3 85 · 끝 기록 작성기 v3 29) 은 꼴만 보고 날짜를 대조하지 않는다. `20261208` 은 **이 요청서 v1 의 날짜 이름표** 이고 실행 날짜가 아니다
++  (launcher_a 150 · 외곽 v3 50 · 판정기 v3 85 · 끝 기록 작성기 v3 29) 은 꼴만 보고 날짜를 대조하지 않는다. `20261208` 은 **이 요청서 (v1 · v2 — 같은 날) 의 날짜 이름표** 이고 실행 날짜가 아니다
+   (E1 재개의 선례 §120 — "날짜가 아닌 재개 순번 이름표") — 시각의 정본은 T_a (`00_overall.json` · 승인 §). 지금 `evidence/` 에 이 규칙의 이름은 0 이고 (`reil_c4a_impl_20261208` 은
+   규칙 밖), b1 이 다시 확인한다. 이 이름은 한 번만 쓸 수 있다 — 다시 하려면 새 이름표의 새 요청서다.
+ 
+ ### 1-4. 승인 블록 꼴 (승인 § 에 정확히 하나 — 이 요청서의 sha 는 승인 때 채운다 · 요청서는 자기 sha 를 담을 수 없다)
+ 
+ ```c4a-approval
+-{"kind": "C4A_EXECUTION", "decision": "APPROVED", "scope": "C4-A phase_a 실자료 실행 1 회", "execution_request": {"path": "docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md", "sha256": "<요청서 sha>"}, "user_text": "<1저자 원문>"}
++{"kind": "C4A_EXECUTION", "decision": "APPROVED", "scope": "C4-A phase_a 실자료 실행 1 회", "execution_request": {"path": "docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md", "sha256": "<요청서 sha>"}, "user_text": "<1저자 원문>"}
+ ```
+ 
+ - **키 = `APPROVAL_KEYS`** (run-a 108 = launcher_a 121 = 판정기 v3 102) 정확히 다섯 · `kind` `C4A_EXECUTION` · `decision` `APPROVED` · `scope` = `APPROVAL_SCOPE` · `execution_request`
+@@ -132,7 +136,7 @@
+ - **승인 § 의 자르기:** 원장에서 `## §NN ` (끝 공백 포함) 로 시작하는 줄이 정확히 하나 · 그 줄부터 다음 `## §` 로 시작하는 줄 전까지 (없으면 파일 끝까지) 의 바이트 (run-a
+   605–624 · launcher_a 842–854 · 판정기 v3 659–676 — 줄 = `\n` 로 끝나는 바이트). 그 안에서 ```` ```c4a-approval ```` 로 시작하는 줄이 정확히 하나여야 한다. `§NN` 은
+   `^§[0-9]{2,3}$`.
+-- **승인 § 의 내용 (E1 §115 · §120 의 꼴):** 제목 줄 `## §NN C4-A phase_a 실자료 실행 승인 — 1저자 원문 "…" · 실행 요청서 v1 (`<요청서 sha 앞 8>…`) · T_a <T_a> (… · 덧붙임 —
++- **승인 § 의 내용 (E1 §115 · §120 의 꼴):** 제목 줄 `## §NN C4-A phase_a 실자료 실행 승인 — 1저자 원문 "…" · 실행 요청서 v2 (`<요청서 sha 앞 8>…`) · T_a <T_a> (… · 덧붙임 —
+   위 §0–§(NN−1) 은 그대로)` · 1저자 원문 · 승인 범위 (§4 의 r0 → g3 · h1 · §7-3 · 결과 § · 결과 검토 발송문 · 첫 예상 밖 결과에서 멈춤 · 재시도 0) · 읽기 경로 결과 (r0–r3 ·
+   a0 앞) · 시각 (T_a · T_end = T_a + 36,000 · T_end − R · 착수 상한 T_a + 5,400) · 자리표시자 값 (`§NN` · `<요청서 sha>` · `<E>` · `<R>`) · 보존 규칙 · 실행 방식 (§4 머리) ·
+   위 블록 하나.
+@@ -148,12 +152,14 @@
+   이 확인). SP 가 지워졌거나 venv 가 바뀌었으면 멈춘다 — 이 요청서 안에서 재설치 · 재봉인 · 고치기는 하지 않는다 (정정 기록 덧붙임의 중지 규칙 · 새 C4-ENV 승인 필요).
+ - **없어야 하는 것:** `evidence/` 아래 이름 규칙 `^reil_c4a_20[0-9]{6}$` 의 항목 0 · `<E>` · `SP/c4a` (launcher_a 의 작업 폴더 — pycache `SP/c4a/pycache/07_phase_a` 는 새 빈
+   폴더여야 · 1069–1071) · `SP/c4e1` · `<R>` = `SP/c4a_restore` · `SP/c4a_read_path.json` · `SP/c4a_commit_*`.
+-- **있어야 하는 것:** `SP/reil_env18/venv/bin/python` · `SP/reil_env18/pytest_t` · 이 요청서 파일 (`BMS/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md` · sha = 승인 블록) ·
++- **있어야 하는 것:** `SP/reil_env18/venv/bin/python` · `SP/reil_env18/pytest_t` · 이 요청서 파일 (`BMS/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md` · sha = 승인 블록) ·
+   §1-1 의 바이트 · `/usr/bin/{timeout, setsid, nohup, sha256sum, git}`.
+ - **Git:** 작업 트리 변경 0 · HEAD = origin 의 브랜치 (a 전). **c1 → launcher_a 반환까지 이 저장소에 커밋 0** — launcher_a 는 단계 시작 · 끝의 HEAD 가 같아야 한다
+   (`_record_problems` 412–413 · 판정기 `meta.head_unchanged`). stop hook 이 커밋 · push 를 요구해도 하지 않는다 (E1 §121 의 밝힘 3).
+ - **디스크 여유** ≥ 5 GiB (`LIMITS_A` `disk_free`) + 새 산출 ≤ 1 GiB (`disk_new`) — 지금 25,028,505,600 B (b7 의 `00_start.txt` 에 기록).
+-- **사람:** r1 의 `add_repo` 카드를 1저자가 앱에서 승인해야 한다 (a0 앞). c 동안 (약 8 h) 세션이 살아 있어야 한다 (§10 의 1).
++- **사람:** r1 의 `add_repo` 카드를 1저자가 앱에서 승인해야 한다 (a0 앞). c 동안 (약 8 h) 세션이 살아 있어야 한다 (§10 의 1). **r0 전에 1저자가 이 세션의 권한
++  상태를 확인한다** — 셸 · 편집 도구의 호출에 승인 카드가 뜨지 않아야 한다 (a0 뒤 a2 → r4–r12 → b → c1 의 순차 호출 약 20 회가 카드를 기다리면 착수 창 5,400 s 를 잃는다 ·
++  `EXR-N3`). 확인하지 못하면 r0 을 하지 않는다.
+ 
+ ### 1-6. launcher_a 의 사전 조건 ↔ 이 실행 (읽은 근거 · 줄 번호는 grep 으로 대조)
+ 
+@@ -199,17 +205,22 @@
+   대조 — 아홉 키 모두 같음 (launcher 쪽 · run-a 쪽 모두). 상수는 AST 로만 읽었다 (대상 코드 import · 실행 0). 저장소 입력 열하나는 sha256 · 크기를 쟀고 run-a 의 신뢰
+   기대값과 같다. 자료 고정값은 다섯 파일 (launcher_a · 판정기 · run-a 의 p0 · 외곽 · E 의 run) 에서 같다.
+ - **명령 줄의 물리 줄 검사:** §4 · §7-3 의 코드 블록은 줄마다 이름표 하나로 시작하는 한 완전한 명령이다 — 줄 연속 (`\`) · here-document · 명령을 잇는 `→` 없음. 조건 ·
+-  순서는 코드 블록 밖의 글로만 적는다. **결과:** 명령 줄 43 (§4 37 · §7-3 6) · §8 고정 명령 넷 · 이름표 중복 0 · python `-c` 본문 7 개 (펼치기 전 — §4 셋 · 고정 넷) 와 펼친 줄
++  순서는 코드 블록 밖의 글로만 적는다. **결과 (v2):** 명령 줄 43 (§4 37 · §7-3 6 — v1 과 같은 이름표) · §8 고정 명령 다섯 · 이름표 중복 0 · python `-c` 본문 8 개 (펼치기 전 — §4 셋 · 고정 다섯) 와 펼친 줄
+   안의 본문 모두 AST 파싱 통과 · 자리표시자를 시험 값으로 펼친 42 줄 (r1 은 세션 도구) 모두 `bash -n` 통과 · 남은 자리표시자 0 · `<확인>` = E1 v3 §8 의 글자 · r3 = E1 d3 의 글자.
+   결속 블록 검사의 변이 시험 열둘 (float ↔ int · `child_wait` 뺌 · 측정 몫 · 경로 끝 `/` · sha · bytes · FRAME sha · 입력 하나 뺌 · scope 글자 · 중복 키 · 블록 둘) 을 모두 잡았다.
+ - **고정 명령의 합성 시험 (스크래치 폴더에서만 · 저장소 · SP 의 실제 대상 0):** `<자료 검사>` — 합성 폴더 (이름 다름 · 크기 다름 · 링크) 에서 rc 1 과 기록 · 기대값만 바꾼 사본으로
+   rc 0. `<비밀 검사>` — 원장 · `.gitattributes` · 이 요청서 · E1 증거의 기록 다섯에서 hits 0 · 합성 토큰을 넣은 파일에서 hit (값은 출력하지 않음). `<무자격 git>` — git 을
+   부르지 않는 사본 (exec 대신 이름 출력) 으로 뺀 이름 = E1-2 의 규칙 (E1 launcher v6 `child_env` 389–395 = launcher_a `_child_env` 373–379) 의 결과. b6 의 `printf` — 시험 T_a 로
+   펼쳐 합성 폴더에 쓴 JSON 이 외곽 v3 `overall` 194–208 의 규칙 (다시 구현) 을 통과하고 세 `{path, sha256}` 이 결속 블록 · 요청서 경로와 같다. h1 — 합성 기록 묶음에서 통과 (`basis` `upper_bound`) · 준비가 길어 상한이 300 s 를 넘는 묶음에서 추정으로 통과 (`basis` `estimate`) ·
+-  어긋남 넷 (키 하나 없음 · STORE_A sha · 사건 · 시각) 을 각각 잡음.
++  어긋남 넷 (키 하나 없음 · STORE_A sha · 사건 · 시각) 을 각각 잡음 · (v2) `STORE_A.json` 없음 → 예외 없이 기록 · 시계 역행 → `order_ok` false. **v2 의 합성 시험:** `<무자격 git>` —
++  남는 `GIT_*` = `GIT_SSL_CAINFO` + 둔 설정 일곱 (값까지 고정값) · stderr 의 `env_set` 일곱 · `<git 사전 확인>` 과 env 조각이 글자까지 같음. `<git 사전 확인>` — 스크래치 폴더의 합성 저장소
++  (`<무자격 git>` 으로 `init` · `remote add` — 진짜 git · 원격 접속 0) 에서 rc 0 (원천 = command + local · 유효 출처 = 고정 URL) · 사용자 · XDG 설정에 `insteadOf` · 자격 도우미 · 프록시 ·
++  `include` 를 둔 HOME 에서도 rc 0 (설정이 꺼짐) · local 어긋남 여섯 (`insteadOf` · `include.path` · `http.sslVerify=false` · `credential.helper` · `http.extraHeader` · 다른 URL) 을 각각
++  rc 1 로 잡음 · 저장소 없음 rc 1 · 출력에 비밀 값 0. `<비밀 검사>` — URL 계정 꼴 hit (값 출력 0) · 계정 없는 URL 넷 hits 0 · `*API_KEY` 값 hit · v2 무늬로 넓은 집합 335 파일 (E1 증거 ·
++  C4-A 구현 증거 · 이 요청서의 증거 · 초안 셋 · launcher_a · run-a · RES-IF1 도구 · 원장 · v1 · 이 요청서) hits 0. 결과 57 / 57 (`v2/check_run.txt`).
+ - **파일 집합 대조:** 판정기 `RUN_FILES_A` = run-a `STORE_A_NAME` · `SUPERVISOR_NAME` · `RECORD_FILES_A` (열둘) · launcher_a `RECORD_FILES` = 외곽 `LAUNCHER_FILES` · §7-1 의 c 목록 =
+   외곽 `names()` 의 정상 집합 (임시 · 오류 · 묘비 제외) + 감시 + 잔류 1 + 판정 + `run/` · 판정기 `ABSENT` ⊂ 외곽이 쓰는 이름 · 복사본 셋 = 외곽 `FRAME_COPIES` = 판정기
+-  `FRAME_COPIES` = 작성기 `COPIES_A` · 상수 (§1-2 의 결합) 일치 · 판정기 항목 57 (AST). 검사 도구 · 결과는 `evidence/reil_c4a_exec_request_20261208/` 에 보존한다 (`tools/` 의 `consts.py` ·
++  `FRAME_COPIES` = 작성기 `COPIES_A` · 상수 (§1-2 의 결합) 일치 · 판정기 항목 57 (AST). 검사 도구 · 결과는 `evidence/reil_c4a_exec_request_20261208/` 에 보존한다 (v2 판 = `v2/` 아래 — `check_request_v2.py` · 결과 · `REVIEW_DIFF_v1_v2.txt` · v1 판 = 그 위의 `tools/` 의 `consts.py` ·
+   `binding.py` · `mutate_binding.py` · `check_request.py` · 결과 `check_run.txt` · `check_results.json` · `binding_check.txt` · `mutate_binding.txt` · 설계 메모 `DRAFT_NOTES.md` ·
+   초안 → 이 판의 차이 `REVIEW_DIFF.txt` — 만든 곳 `SP/c4a_exec/` · 합성 시험 파일 `fixture/` 는 보존하지 않는다).
+   정적 검사 통과는 동작 보장이 아니다.
+@@ -232,6 +243,10 @@
+ | E1 §120 (이름표 · 날짜 아님) | `<E>` = `reil_c4a_20261208` (§1-3 끝) |
+ | 템플릿 §7-3 의 비밀 검사 도구 `SP/c4_0a/lint/secret_scan.py` 가 없음 (지금 SP 에 `c4_0a` 없음) | `<비밀 검사>` (§8 · 새 · 검토 대상) |
+ | E1 §121 의 밝힘 (run 중 커밋은 HEAD 대조를 깨뜨린다) | §1-5 · §6-5 |
++| **v1 검토 `EXR-IF1`** (agy `ACCEPT_IF` 의 조건 · 원장 §166) — `<무자격 git>` 이 E1-2 `fetch_env` 와 받기 전 확인을 빠뜨림 | §8 `<무자격 git>` · `<git 사전 확인>` · §4 r7 · §5-2 · §10 의 3 · §13 |
++| v1 검토 `EXR-N1` (h1 — `STORE_A.json` 없음 · 시계 역행) | §4 h1 · §5-6 · §13 |
++| v1 검토 `EXR-N2` (`<비밀 검사>` URL 계정 · `API_KEY` · g3 반환) | §8 `<비밀 검사>` · §4 g3 · §4 g 의 글 · §13 |
++| v1 검토 `EXR-N3` (v1 → v2 경로 여섯 · a0 전 권한 확인) | §1-4 · §1-5 · b1 · b6 · b7 · §5-4 · §1-5 사람 · §13 |
+ 
+ ## 3. 단계 · 배정
+ 
+@@ -255,7 +270,7 @@
+ ## 4. 정확한 명령
+ 
+ `BMS` = `/home/user/Yonghoon-DEM-DFT/bms-balancing` · `SP` = §1-5 의 스크래치패드 · `<E>` = `BMS/evidence/reil_c4a_20261208` (고정) · `<R>` = `SP/c4a_restore` · `<T_a>` = a0
+-의 출력 (숫자) · `§NN` = 1저자 승인을 기록한 원장 절 · `<요청서 sha>` = 이 요청서 파일의 sha256 (승인 블록의 값) · `<확인>` · `<비밀 검사>` · `<무자격 git>` · `<자료 검사>` = §8
++의 출력 (숫자) · `§NN` = 1저자 승인을 기록한 원장 절 · `<요청서 sha>` = 이 요청서 파일의 sha256 (승인 블록의 값) · `<확인>` · `<비밀 검사>` · `<무자격 git>` · `<git 사전 확인>` · `<자료 검사>` = §8
+ 의 고정 명령 · `<브랜치>` = CLAUDE.md 하드 룰 1 의 본진 (지금 `claude/14-gate-code-review-9qkx05` — 실행 때 세션 하네스가 다른 이름을 지정하면 하네스가 우선) · `<i>` = g3 의
+ 시도 번호 (1 부터) · `<x>` · `<목록 x>` = §7-3. 실제 명령은 절대 경로 · 숫자로 풀어 쓰고, 그 밖의 글자는 바꾸지 않는다 (A2_PROC_01). 줄마다 셸 도구의 새 호출 하나이고 cwd 는
+ 저장소 루트 (`/home/user/Yonghoon-DEM-DFT`) 다 — 이 요청서의 줄은 `cd` 를 쓰지 않는다. **실행 방식 (E1 §115 · §120 의 꼴):** 실행 때 SP 에 쓰는 stdlib 펼침 도구가 이 요청서
+@@ -273,19 +288,19 @@
+ r4  test ! -e SP/c4e1 && test ! -e <R> && mkdir <R> && mkdir <R>/blobs
+ r5  set -C; { printf '== r5 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <무자격 git> init -q <R>/git; r=$?; printf '== r5 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
+ r6  set -C; { printf '== r6 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <무자격 git> -C <R>/git remote add origin https://github.com/REIL-UConn/Multi-Objective-Optimization-for-Lithium-Ion-Battery-Degradation-Diagnostics.git; r=$?; printf '== r6 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
+-r7  set -C; { printf '== r7 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <무자격 git> -C <R>/git fetch --depth 1 --filter=blob:none origin 1188c371e5836df4a7e5f5acf336a34ffd4027e6; r=$?; printf '== r7 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
++r7  set -C; { printf '== r7 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <git 사전 확인> <R>/git && timeout 240 <무자격 git> -C <R>/git fetch --depth 1 --filter=blob:none origin 1188c371e5836df4a7e5f5acf336a34ffd4027e6; r=$?; printf '== r7 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
+ r8  set -C; { printf '== r8 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <무자격 git> -C <R>/git show 1188c371e5836df4a7e5f5acf336a34ffd4027e6:LFP_Data.xlsx > <R>/blobs/LFP_Data.xlsx; r=$?; printf '== r8 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
+ r9  set -C; { printf '== r9 begin %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; timeout 240 <무자격 git> -C <R>/git show 1188c371e5836df4a7e5f5acf336a34ffd4027e6:util_LFP.py > <R>/blobs/util_LFP.py; r=$?; printf '== r9 end rc=%s %s\n' "$r" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"; } >> <R>/02_git.txt 2>&1; test "$r" -eq 0
+ r10  <자료 검사> <R>/blobs <R>/02_blobs.json
+ r11  mkdir SP/c4e1 && mkdir SP/c4e1/data && cp <R>/blobs/LFP_Data.xlsx <R>/blobs/util_LFP.py SP/c4e1/data/
+ r12  <자료 검사> SP/c4e1/data <R>/02_data.json
+-b1  /usr/bin/python3.11 -I -c 'import os, re, sys; e = sorted(n for n in os.listdir("BMS/evidence") if re.fullmatch(r"reil_c4a_20[0-9]{6}", n)); print(e); sys.exit(1 if e else 0)' && test ! -e <E> && test ! -e SP/c4a && ! compgen -G 'SP/c4a_commit_*' > /dev/null && test -x SP/reil_env18/venv/bin/python && test -d SP/reil_env18/pytest_t && test "$(sha256sum BMS/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md | cut -c1-64)" = "<요청서 sha>" && mkdir <E>
++b1  /usr/bin/python3.11 -I -c 'import os, re, sys; e = sorted(n for n in os.listdir("BMS/evidence") if re.fullmatch(r"reil_c4a_20[0-9]{6}", n)); print(e); sys.exit(1 if e else 0)' && test ! -e <E> && test ! -e SP/c4a && ! compgen -G 'SP/c4a_commit_*' > /dev/null && test -x SP/reil_env18/venv/bin/python && test -d SP/reil_env18/pytest_t && test "$(sha256sum BMS/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md | cut -c1-64)" = "<요청서 sha>" && mkdir <E>
+ b2  cp BMS/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt <E>/00_outer.py
+ b3  cp BMS/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt <E>/00_judge.py
+ b4  cp BMS/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt <E>/00_end_writer.py
+ b5  cp SP/c4a_read_path.json <E>/03_read_path.json && mkdir <E>/02_restore && cp <R>/02_git.txt <R>/02_blobs.json <R>/02_data.json <E>/02_restore/ && cmp SP/c4a_read_path.json <E>/03_read_path.json && cmp <R>/02_git.txt <E>/02_restore/02_git.txt && cmp <R>/02_blobs.json <E>/02_restore/02_blobs.json && cmp <R>/02_data.json <E>/02_restore/02_data.json
+-b6  set -C; printf '{"kind": "REIL_C4A_OVERALL", "section": "§NN", "T_a": %d, "T_end": %d, "R": 1800, "execution_request": {"path": "BMS/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md", "sha256": "<요청서 sha>"}, "sources_a": {"path": "BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json", "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"}, "sources_a_frame": {"path": "BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json", "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"}}\n' <T_a> $((<T_a> + 36000)) > <E>/00_overall.json
+-b7  set -C; { date -u +%Y-%m-%dT%H:%M:%SZ; df -B1 --output=avail /home/user/Yonghoon-DEM-DFT; sha256sum BMS/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt BMS/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt BMS/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt <E>/00_outer.py <E>/00_judge.py <E>/00_end_writer.py BMS/scripts/reil_c4a_launch.py BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json BMS/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md BMS/docs/REIL_PREREQUISITES_STATUS_20261004.md BMS/scripts/reil_c4a_env_gate.py; } > <E>/00_start.txt
++b6  set -C; printf '{"kind": "REIL_C4A_OVERALL", "section": "§NN", "T_a": %d, "T_end": %d, "R": 1800, "execution_request": {"path": "BMS/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md", "sha256": "<요청서 sha>"}, "sources_a": {"path": "BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json", "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"}, "sources_a_frame": {"path": "BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json", "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"}}\n' <T_a> $((<T_a> + 36000)) > <E>/00_overall.json
++b7  set -C; { date -u +%Y-%m-%dT%H:%M:%SZ; df -B1 --output=avail /home/user/Yonghoon-DEM-DFT; sha256sum BMS/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt BMS/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt BMS/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt <E>/00_outer.py <E>/00_judge.py <E>/00_end_writer.py BMS/scripts/reil_c4a_launch.py BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json BMS/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json BMS/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md BMS/docs/REIL_PREREQUISITES_STATUS_20261004.md BMS/scripts/reil_c4a_env_gate.py; } > <E>/00_start.txt
+ b8  test "$(grep -cE '^[0-9a-f]{64}  /' <E>/00_start.txt)" -eq 12 && test "$(wc -l < <E>/00_start.txt)" -eq 15
+ b9  set -C; /usr/bin/python3.11 -I -B BMS/scripts/reil_c4a_env_gate.py --out <E>/02_gate.json > <E>/02_gate.stdout.txt 2> <E>/02_gate.stderr.txt; r=$?; printf '%s\n' "$r" > <E>/02_gate.rc.txt; test "$r" -eq 0
+ b10  <자료 검사> SP/c4e1/data <E>/02_data_launch.json
+@@ -298,8 +313,8 @@
+ c7  /usr/bin/python3.11 -I <E>/00_judge.py <E> phase_a §NN
+ g0  set -C; /usr/bin/python3.11 -I -B BMS/scripts/reil_c4a_env_gate.py --out <E>/08_gate_post.json > <E>/08_gate_post.stdout.txt 2> <E>/08_gate_post.stderr.txt; printf '%s\n' "$?" > <E>/08_gate_post.rc.txt
+ g1  chk=$(<확인>) && /usr/bin/python3.11 -I <E>/00_end_writer.py <E> "$chk"
+-g3  <확인> && git fetch -q origin <브랜치> && git merge-base --is-ancestor origin/<브랜치> HEAD && <확인> && { git push -u origin <브랜치>; r=$?; t=$(date -u +%s); printf 'attempt=<i> push_rc=%s return_epoch=%s\n' "$r" "$t"; set -C; printf 'attempt=<i> push_rc=%s return_epoch=%s\n' "$r" "$t" > <E>/08_g3_return_<i>.txt; }
+-h1  /usr/bin/python3.11 -I -c 'import hashlib, json, sys, time; from datetime import datetime; from pathlib import Path; E, S, L, O = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), sys.argv[4]; j = lambda p: json.loads((E / p).read_bytes()); er, hd, idn, pc, st, jd, me = j("run/END_RECORD.json"), j("run/HEADER.json"), j("run/IDENTITY.json"), j("07_phase_a.precheck.json"), j("07_phase_a.outer_start.json"), j("07_phase_a.judge.json"), j("07_phase_a.meta.json"); lb = L.read_bytes(); pt = lb.split(b"\n"); ln = [x + b"\n" for x in pt[:-1]] + ([pt[-1]] if pt[-1] else []); hh = ("## " + S + " ").encode(); at = [i for i, x in enumerate(ln) if x.startswith(hh)]; k = next((q for q in range(at[0] + 1, len(ln)) if ln[q].startswith("## §".encode())), len(ln)) if len(at) == 1 else None; sec = hashlib.sha256(b"".join(ln[at[0]:k])).hexdigest() if k is not None else None; su = next((i.get("observed") for i in jd.get("items", []) if i.get("id") == "phase_a.section_unchanged"), None) or {}; ha = hd.get("approval") or {}; sv = {"HEADER.approval.section_sha256": ha.get("section_sha256"), "IDENTITY.section_sha256": idn.get("section_sha256"), "precheck.approval.section_sha256": (pc.get("approval") or {}).get("section_sha256"), "judge.now": su.get("now"), "ledger_slice": sec}; both = "section_sha256" in ha and "section_sha256" in idn; s_ok = both and sec is not None and len(set(sv.values())) == 1; sp = er.get("store_publish") or {}; sb = (E / "run/STORE_A.json").read_bytes(); last = {}; [last.__setitem__(x.get("key"), x.get("kind")) for x in (json.loads(sb).get("events") or []) if x.get("kind") in ("phase_a_complete", "phase_a_incomplete")]; ho = (er.get("handoff") or {}).get("units") or []; sha_eq = sp.get("sha256") == hashlib.sha256(sb).hexdigest(); nc = sorted(u for u in ho if last.get(u) != "phase_a_complete"); st_ok = sp.get("ok") is True and sha_eq and not nc; ts = datetime.fromisoformat(hd["start_utc"].replace("Z", "+00:00")).timestamp(); est = ts - hd["prepare_elapsed_s"]; s0 = st["epoch"]; d = est - s0; ub = ts + 0.001 - s0; basis = "upper_bound" if ub <= 300.0 else ("estimate" if d + 1.0 <= 300.0 else None); t_ok = basis is not None; v = er.get("validity") or {}; ok = v.get("valid") is True and s_ok and st_ok and t_ok; rec = {"kind": "REIL_C4A_POSTRUN_CHECK", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ledger": {"path": str(L), "sha256": hashlib.sha256(lb).hexdigest()}, "validity": {"valid": v.get("valid"), "reasons": v.get("reasons")}, "section": {"values": sv, "both_keys": both, "ok": s_ok}, "store_a": {"publish_ok": sp.get("ok"), "sha256_equal": sha_eq, "handoff_units": ho, "not_complete": nc, "ok": st_ok}, "t_a0_minus_S0": {"S0": s0, "launch_epoch": st.get("launch_epoch"), "header_start_utc": hd["start_utc"], "prepare_elapsed_s": hd["prepare_elapsed_s"], "t_a0_estimate": est, "diff_s": d, "upper_bound_s": ub, "basis": basis, "margin_s": 1.0, "bound_s": 300.0, "meta_start_utc": me.get("start_utc"), "child_start_utc": (me.get("child") or {}).get("start_utc"), "ok": t_ok}, "ok": ok}; open(O, "x", encoding="utf-8").write(json.dumps(rec, ensure_ascii=False, indent=1, sort_keys=True) + "\n"); print(json.dumps({"validity": v.get("valid"), "section": s_ok, "store_a": st_ok, "t_a0_minus_S0": round(d, 3), "upper_bound_s": round(ub, 3), "basis": basis, "ok": ok}, ensure_ascii=False)); sys.exit(0 if ok else 1)' <E> §NN BMS/docs/REIL_PREREQUISITES_STATUS_20261004.md <E>/09_postrun.json
++g3  <확인> && git fetch -q origin <브랜치> && git merge-base --is-ancestor origin/<브랜치> HEAD && <확인> && { git push -u origin <브랜치>; r=$?; t=$(date -u +%s); printf 'attempt=<i> push_rc=%s return_epoch=%s\n' "$r" "$t"; set -C; printf 'attempt=<i> push_rc=%s return_epoch=%s\n' "$r" "$t" > <E>/08_g3_return_<i>.txt; test "$r" -eq 0; }
++h1  /usr/bin/python3.11 -I -c 'import hashlib, json, sys, time; from datetime import datetime; from pathlib import Path; E, S, L, O = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3]), sys.argv[4]; j = lambda p: json.loads((E / p).read_bytes()); er, hd, idn, pc, st, jd, me = j("run/END_RECORD.json"), j("run/HEADER.json"), j("run/IDENTITY.json"), j("07_phase_a.precheck.json"), j("07_phase_a.outer_start.json"), j("07_phase_a.judge.json"), j("07_phase_a.meta.json"); lb = L.read_bytes(); pt = lb.split(b"\n"); ln = [x + b"\n" for x in pt[:-1]] + ([pt[-1]] if pt[-1] else []); hh = ("## " + S + " ").encode(); at = [i for i, x in enumerate(ln) if x.startswith(hh)]; k = next((q for q in range(at[0] + 1, len(ln)) if ln[q].startswith("## §".encode())), len(ln)) if len(at) == 1 else None; sec = hashlib.sha256(b"".join(ln[at[0]:k])).hexdigest() if k is not None else None; su = next((i.get("observed") for i in jd.get("items", []) if i.get("id") == "phase_a.section_unchanged"), None) or {}; ha = hd.get("approval") or {}; sv = {"HEADER.approval.section_sha256": ha.get("section_sha256"), "IDENTITY.section_sha256": idn.get("section_sha256"), "precheck.approval.section_sha256": (pc.get("approval") or {}).get("section_sha256"), "judge.now": su.get("now"), "ledger_slice": sec}; both = "section_sha256" in ha and "section_sha256" in idn; s_ok = both and sec is not None and len(set(sv.values())) == 1; sp = er.get("store_publish") or {}; spth = E / "run/STORE_A.json"; sb = spth.read_bytes() if spth.is_file() else None; last = {}; [last.__setitem__(x.get("key"), x.get("kind")) for x in ((json.loads(sb).get("events") or []) if sb is not None else []) if x.get("kind") in ("phase_a_complete", "phase_a_incomplete")]; ho = (er.get("handoff") or {}).get("units") or []; sha_eq = sb is not None and sp.get("sha256") == hashlib.sha256(sb).hexdigest(); nc = sorted(u for u in ho if last.get(u) != "phase_a_complete"); st_ok = sp.get("ok") is True and sha_eq and not nc; ts = datetime.fromisoformat(hd["start_utc"].replace("Z", "+00:00")).timestamp(); est = ts - hd["prepare_elapsed_s"]; s0 = st["epoch"]; d = est - s0; ub = ts + 0.001 - s0; order_ok = ub >= 0.0 and d >= -1.0; basis = None if not order_ok else ("upper_bound" if ub <= 300.0 else ("estimate" if d + 1.0 <= 300.0 else None)); t_ok = basis is not None; v = er.get("validity") or {}; ok = v.get("valid") is True and s_ok and st_ok and t_ok; rec = {"kind": "REIL_C4A_POSTRUN_CHECK", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ledger": {"path": str(L), "sha256": hashlib.sha256(lb).hexdigest()}, "validity": {"valid": v.get("valid"), "reasons": v.get("reasons")}, "section": {"values": sv, "both_keys": both, "ok": s_ok}, "store_a": {"present": sb is not None, "publish_ok": sp.get("ok"), "sha256_equal": sha_eq, "handoff_units": ho, "not_complete": nc, "ok": st_ok}, "t_a0_minus_S0": {"S0": s0, "launch_epoch": st.get("launch_epoch"), "header_start_utc": hd["start_utc"], "prepare_elapsed_s": hd["prepare_elapsed_s"], "t_a0_estimate": est, "diff_s": d, "upper_bound_s": ub, "order_ok": order_ok, "basis": basis, "margin_s": 1.0, "bound_s": 300.0, "meta_start_utc": me.get("start_utc"), "child_start_utc": (me.get("child") or {}).get("start_utc"), "ok": t_ok}, "ok": ok}; open(O, "x", encoding="utf-8").write(json.dumps(rec, ensure_ascii=False, indent=1, sort_keys=True) + "\n"); print(json.dumps({"validity": v.get("valid"), "section": s_ok, "store_a": st_ok, "t_a0_minus_S0": round(d, 3), "upper_bound_s": round(ub, 3), "basis": basis, "ok": ok}, ensure_ascii=False)); sys.exit(0 if ok else 1)' <E> §NN BMS/docs/REIL_PREREQUISITES_STATUS_20261004.md <E>/09_postrun.json
+ ```
+ 
+ - **r (앞 · a0 전):** r0 → r1 → r2 → r3. r1 은 셸 명령이 아니라 세션 도구 호출이다 (펼침 도구가 실행하지 않는다). r1 은 사람의 카드 승인을 기다리므로 시계 밖이다 (E1 §116–§117 ·
+@@ -309,7 +324,9 @@
+ - **a:** a0 의 출력이 T_a 다. 그 뒤 승인 기록 § (§1-4) 와 보존 규칙 한 줄 (`evidence/reil_c4a_20261208/** -text` — `<E>` 의 바이트보다 먼저) 을 쓴다. a1 의 hits 0 일 때만 a2.
+   a2 뒤 곧바로 r4 (착수 창이 흐르고 있다).
+ - **r (뒤):** r4 → r5 → … → r12 순서 · 하나라도 반환 ≠ 0 이면 멈춘다 (`<E>` 를 만들지 않는다). r5–r9 는 셸 도구 timeout 600,000 ms 로 부른다 (git 단계는 `timeout 240` —
+-  E1-2 `FETCH_TIMEOUT_S` 62). r5–r9 의 기록은 `<R>/02_git.txt` 하나에 차례로 붙는다 (단계마다 begin · `<무자격 git>` 의 뺀 이름 · argv 한 줄 · git 의 출력 · end · rc). r8 · r9 는
++  E1-2 `FETCH_TIMEOUT_S` 62). r5–r9 의 기록은 `<R>/02_git.txt` 하나에 차례로 붙는다 (단계마다 begin · `<무자격 git>` 의 뺀 이름 · 둔 설정 · argv 한 줄 · git 의 출력 · end · rc).
++  **r7 은 받기 전에 `<git 사전 확인>` 을 먼저 부른다** (원격 접속 0 — 설정 원천 · 금지 키 · 유효 출처 · `EXR-IF1`) — 그 JSON 한 줄이 `02_git.txt` 에 남고, 반환 ≠ 0 이면 받기를 하지 않고
++  r7 의 rc 가 그 값이 된다 (멈춤). r8 · r9 는
+   git 의 stdout 이 곧 파일 바이트다 (`set -C` 배타 생성 · stderr 는 기록으로). r10 이 ok 일 때만 r11 — 대조한 바이트만 자료 폴더에 둔다. r12 = 복원 뒤 연속성 확인 1.
+ - **b:** b1 → b2 → … → b10 순서 · 하나라도 반환 ≠ 0 이면 멈춘다. b5 는 복사한 기록 넷을 `cmp` 로 대조한다 (E1 재개 d4 의 꼴 — 그 sha 는 `00_start.txt` 밖). b8 은 sha 행 정확히
+   열둘 · 전체 열다섯 (시각 1 · `df` 2 · sha 12) 을 본다. b8 뒤 `00_start.txt` 의 sha 를 §1-1 과
+@@ -321,7 +338,7 @@
+   없음 · 형식) 면 멈춘다. **c2 의 도구 반환을 확인하지 못하면** (끊음 · 돌아오지 않음) 끊긴 시점과 무관하게 수동 실패 종결이다 — c2 를 다시 띄우지 않고 §6-1 의 마지막 행대로 한다.
+   c2 사이 (조각과 조각 사이) 와 c 동안 저장소에 커밋 · 원장 변경 · 소스 · 자료 · venv 의 변경을 하지 않는다 (§6-5).
+ - **g:** g0 은 기록이다 — 반환과 무관하게 g1 로 간다 (반환 ≠ 0 은 §5-6 · §10 의 2). g1 의 반환 0 · `06_end.json` 있음일 때만 커밋 관문 (x = g) → g3. g1 의 반환 5 · 그 밖이면
+-  §6-4. g3 은 §8 · §7-5.
++  §6-4. g3 은 §8 · §7-5. g3 줄의 반환 = push 의 반환이다 (v2 — 줄 끝의 `test "$r" -eq 0` · `EXR-N2`) — 그래도 판단은 출력의 `push_rc=` 값과 반환 기록 파일로 한다.
+ - **h:** h1 은 g3 뒤 · 결과 § 를 쓰기 전 (원장이 a 커밋 그대로일 때) 에 한 번 — `<E>/run/END_RECORD.json` 이 있을 때만 부른다 (없으면 부르지 않고 그 사실을 결과 §에). 반환 ≠ 0 은
+   판정 · 실행 유효성의 기록을 바꾸지 않는다 (§5-6). 그 뒤 커밋 관문 (x = r · `<목록 r>` = `08_g3_return_<i>.txt` 들 · `09_postrun.json`) → 결과 § · 결과 검토 발송문 (a1 · a2
+   꼴의 문서 커밋) → push (예산 밖 · g3 과 같은 확인 · 반환 기록 없음) → 멈춤.
+@@ -336,7 +353,8 @@
+ ### 5-2. 자료 복원 (r4–r12 · 수동 판정)
+ 
+ - **성공 (모두):** r4–r12 반환 0 · `<R>/02_git.txt` 에 r5–r9 의 end 줄 다섯이 차례로 `rc=0` · 단계마다 `<무자격 git>` 의 JSON 줄 (뺀 이름에 `GIT_ASKPASS` · `GIT_CONFIG_*` ·
+-  `*TOKEN*` 등 · argv = §4 의 글자) · `<R>/02_blobs.json` · `<R>/02_data.json` 의 `ok` true (이름 = 정확히 `LFP_Data.xlsx` · `util_LFP.py` · 일반 파일 · bytes · sha256 = §1-1 ·
++  `*TOKEN*` 등 · 둔 설정 = §8 의 일곱 · argv = §4 의 글자) · r7 의 `<git 사전 확인>` JSON 의 `ok` true (command 원천 = `http.proxyauthmethod=basic` 하나 · 그 밖은 local 허용 키뿐 ·
++  금지 키 · TLS 검증 끔 0 · 유효 출처 = 고정 URL · `problems` []) · `<R>/02_blobs.json` · `<R>/02_data.json` 의 `ok` true (이름 = 정확히 `LFP_Data.xlsx` · `util_LFP.py` · 일반 파일 · bytes · sha256 = §1-1 ·
+   폴더가 링크 아님).
+ - **실패 (그 밖 모두):** 원천의 커밋 · 경로가 없음 · 접근 거부 (403 · 407) · 시간 초과 (rc 124) · 바이트 불일치 · 자료 폴더가 이미 있음 → 멈춘다. 다른 원천 · 다른 커밋 · 옛 사본 ·
+   다른 전송 (`curl` · raw URL · 전체 clone) 으로 대체하지 않는다. 남은 `<R>` 는 지우지 않는다.
+@@ -360,7 +378,7 @@
+   `bf873b2d…` · schema · 경로 넷 · 항목 = 저장소 바이트 = 복사본 셋.
+ - **기산점 · 시작 기록 (`launch.epoch` · `outer.start_*` 여덟):** `07_phase_a.launch_epoch.txt` = `^[0-9]{10}\n$` · `T_a ≤ launch_epoch` · kind `REIL_E113_OUTER_START` (묘비 아님) ·
+   step `phase_a` · name `07_phase_a` · `section` · argv (경로는 양쪽 `norm_path`) = `[/usr/bin/python3.11, -I, BMS/scripts/reil_c4a_launch.py, phase_a, --evidence, <E>,
+-  --approval-section, §NN, --execution-request, BMS/docs/REIL_C4A_EXEC_REQUEST_v1_20261208.md, --execution-request-sha256, <요청서 sha>, --sources, <SOURCES_A>, --sources-sha256,
++  --approval-section, §NN, --execution-request, BMS/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md, --execution-request-sha256, <요청서 sha>, --sources, <SOURCES_A>, --sources-sha256,
+   a2f7…, --frame-sources, <FRAME>, --frame-sources-sha256, bf87…]` · launcher sha = FRAME 항목 `69f996ae…` · `pid = sid = pgid` · `allow_s` 28,800 · `deadline_epoch` = `epoch` +
+   28,800 · `0 ≤ epoch − launch_epoch ≤ 60` · `deadline_epoch ≤ T_end − R` · `T_end` · `R` · `overall_sha256` = `00_overall.json`.
+ - **끝 기록 · 반환 (`outer.rc` · `outer.end` · `outer.absent.*` 일곱 · `outer.empty.*` 둘 · `outer.stdout_summary`):** `outer_end.json` 의 `start_sha256` = 시작 기록의 sha · `rc` 0 ·
+@@ -402,7 +420,8 @@
+ 
+ ### 5-6. 사후 교차 확인 (g0 · h1 · 판정 밖 — 결과 § · 결과 검토의 입력)
+ 
+-- **h1 (`09_postrun.json` · `IMR-N1` · `IMR-N2` (c)):** ① `run/END_RECORD.json` `validity.valid` 와 `reasons` (값 그대로) ② `section_sha256` — `run/HEADER.json` 의 `approval.section_sha256`
++- **h1 (`09_postrun.json` · `IMR-N1` · `IMR-N2` (c) · v2 보강 `EXR-N1`):** `run/STORE_A.json` 이 없어도 (게시 실패 · 무효 실행) 기록을 남긴다 (`store_a.present` false → ③ 거짓) ·
++  시계 순서 `order_ok` (상한 ≥ 0 · 추정 ≥ −1 s — 같은 호스트 실시계가 S0 와 `start_utc` 사이에 뒤로 뛰지 않았음) 가 거짓이면 ④ 는 `basis` null (거짓). ① `run/END_RECORD.json` `validity.valid` 와 `reasons` (값 그대로) ② `section_sha256` — `run/HEADER.json` 의 `approval.section_sha256`
+   과 `run/IDENTITY.json` 의 `section_sha256` 이 **둘 다 있고** (`IMR-N1` — 판정기 581–586 은 한 목록으로 모아 한쪽이 없어도 통과) launcher precheck 의 `approval.section_sha256` · 판정기의
+   `now` · 지금 원장 (a 커밋 그대로) 에서 같은 규칙으로 자른 §NN 원문의 sha 와 모두 같음 ③ STORE_A — END_RECORD `store_publish.ok` · sha = 파일 바이트 · 인계 unit 마다 STORE_A
+   `events` 의 마지막 완료 사건 = `phase_a_complete` (`IMR-N1` — 판정기 600 은 `phase_a_complete` 를 참으로 둔다) ④ **`t_a0 − S0`** — S0 = `07_phase_a.outer_start.json` 의 `epoch`. run-a 의 t_a0 는 monotonic 이라 직접 비교할 수 없어 둘을 적는다 (HEADER 1787 · 1798):
+@@ -539,14 +558,15 @@
+   1,458 B · 최대 1,979 B · C5 pilot 128 행 평균 1,233 B) + 경고 여섯 필드 → 9,856 행이면 `ROWS_A.json` · `STORE_A.json` 이 각각 약 15–25 MB · c 커밋 합 약 35–60 MB.
+ - x1 이 크기로 거부하면 그 커밋을 하지 않고 (파일은 그대로 · staged 0) 멈춰 1저자에게 묻는다 — 이 요청서 안에서 상한을 바꾸거나 파일을 나누거나 압축하지 않는다.
+ 
+-## 8. 절차 Git · 고정 명령 넷
++## 8. 절차 Git · 고정 명령 다섯
+ 
+ - **고정 명령 (글자 그대로 · 출력 · 반환의 뜻은 아래):**
+ 
+   ```
+   <확인>  /usr/bin/python3.11 -I -c 'import json, os, re, sys; n = sorted(k for k in os.environ if k.startswith("GIT_")); bad = [k for k in n if not re.fullmatch(r"GIT_(ASKPASS|CONFIG_COUNT|CONFIG_(KEY|VALUE)_[0-9]+|EDITOR|SSL_CAINFO|TERMINAL_PROMPT)", k)]; print(json.dumps({"git_env_names": n, "outside_allowlist": bad})); sys.exit(1 if bad else 0)'
+-  <비밀 검사>  /usr/bin/python3.11 -I -c 'import os, re, sys; F = sys.argv[1:]; P = {"gh_token": rb"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}", "gh_pat": rb"github_pat_[A-Za-z0-9_]{20,}", "openai_like": rb"\bsk-[A-Za-z0-9_-]{20,}", "anthropic_key": rb"sk-ant-[A-Za-z0-9_-]{10,}", "aws_akid": rb"\bAKIA[0-9A-Z]{16}\b", "private_key": rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", "slack": rb"\bxox[abprs]-[A-Za-z0-9-]{10,}", "google_api": rb"\bAIza[0-9A-Za-z_-]{35}\b", "password_assign": rb"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*[\x22\x27]?[^\s\x22\x27]{6,}", "bearer": rb"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}"}; E = {k: v.encode() for k, v in os.environ.items() if re.search(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE", k, re.I) and len(v) >= 8}; B = {f: open(f, "rb").read() for f in F}; H = [(k, f, len(re.findall(p, b))) for f, b in B.items() for k, p in P.items()] + [("env:" + k, f, b.count(v)) for f, b in B.items() for k, v in E.items()]; H = [h for h in H if h[2]]; [print("hit", k, "·", f, "·", n) for k, f, n in H]; print("files", len(F), "patterns", len(P), "env_names", len(E), "hits", sum(n for _, _, n in H)); sys.exit(1 if H or not F else 0)'
+-  <무자격 git>  /usr/bin/python3.11 -I -c 'import json, os, re, sys; s = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I); rm = sorted(k for k in os.environ if s.search(k) or k == "SSH_ASKPASS" or (k.startswith("GIT_") and k != "GIT_SSL_CAINFO")); e = {k: v for k, v in os.environ.items() if k not in rm}; e.update(GIT_ALLOW_PROTOCOL="https", GIT_TERMINAL_PROMPT="0"); sys.stderr.write(json.dumps({"env_removed_names": rm, "env_set": ["GIT_ALLOW_PROTOCOL=https", "GIT_TERMINAL_PROMPT=0"], "argv": ["git", *sys.argv[1:]]}, ensure_ascii=False) + "\n"); sys.stderr.flush(); os.execvpe("git", ["git", *sys.argv[1:]], e)'
++  <비밀 검사>  /usr/bin/python3.11 -I -c 'import os, re, sys; F = sys.argv[1:]; P = {"gh_token": rb"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}", "gh_pat": rb"github_pat_[A-Za-z0-9_]{20,}", "openai_like": rb"\bsk-[A-Za-z0-9_-]{20,}", "anthropic_key": rb"sk-ant-[A-Za-z0-9_-]{10,}", "aws_akid": rb"\bAKIA[0-9A-Z]{16}\b", "private_key": rb"-----BEGIN [A-Z ]*PRIVATE KEY-----", "slack": rb"\bxox[abprs]-[A-Za-z0-9-]{10,}", "google_api": rb"\bAIza[0-9A-Za-z_-]{35}\b", "password_assign": rb"(?i)\b(?:password|passwd|pwd)\s*[:=]\s*[\x22\x27]?[^\s\x22\x27]{6,}", "bearer": rb"(?i)\bbearer\s+[A-Za-z0-9._-]{20,}", "url_account": rb"[A-Za-z][A-Za-z0-9+.-]*://[^\s/@:]+:[^\s/@]+@"}; E = {k: v.encode() for k, v in os.environ.items() if re.search(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|API_?KEY", k, re.I) and len(v) >= 8}; B = {f: open(f, "rb").read() for f in F}; H = [(k, f, len(re.findall(p, b))) for f, b in B.items() for k, p in P.items()] + [("env:" + k, f, b.count(v)) for f, b in B.items() for k, v in E.items()]; H = [h for h in H if h[2]]; [print("hit", k, "·", f, "·", n) for k, f, n in H]; print("files", len(F), "patterns", len(P), "env_names", len(E), "hits", sum(n for _, _, n in H)); sys.exit(1 if H or not F else 0)'
++  <무자격 git>  /usr/bin/python3.11 -I -c 'import json, os, re, sys; s = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I); rm = sorted(k for k in os.environ if s.search(k) or k == "SSH_ASKPASS" or (k.startswith("GIT_") and k != "GIT_SSL_CAINFO")); e = {k: v for k, v in os.environ.items() if k not in rm}; S = {"GIT_ALLOW_PROTOCOL": "https", "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.proxyAuthMethod", "GIT_CONFIG_VALUE_0": "basic"}; e.update(S); sys.stderr.write(json.dumps({"env_removed_names": rm, "env_set": sorted("%s=%s" % kv for kv in S.items()), "argv": ["git", *sys.argv[1:]]}, ensure_ascii=False) + "\n"); sys.stderr.flush(); os.execvpe("git", ["git", *sys.argv[1:]], e)'
++  <git 사전 확인>  /usr/bin/python3.11 -I -c 'import json, os, re, subprocess, sys; s = re.compile(r"TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|^GIT_CONFIG_", re.I); rm = sorted(k for k in os.environ if s.search(k) or k == "SSH_ASKPASS" or (k.startswith("GIT_") and k != "GIT_SSL_CAINFO")); e = {k: v for k, v in os.environ.items() if k not in rm}; S = {"GIT_ALLOW_PROTOCOL": "https", "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.proxyAuthMethod", "GIT_CONFIG_VALUE_0": "basic"}; e.update(S); d = sys.argv[1]; U = "https://github.com/REIL-UConn/Multi-Objective-Optimization-for-Lithium-Ion-Battery-Degradation-Diagnostics.git"; L = {"core.repositoryformatversion", "core.filemode", "core.bare", "core.logallrefupdates", "remote.origin.url", "remote.origin.fetch", "remote.origin.promisor", "remote.origin.partialclonefilter", "extensions.partialclone"}; deny = re.compile(r"^(url\..+\.(insteadof|pushinsteadof)|https?\.proxy|https?\..+\.proxy|core\.gitproxy|core\.sshcommand|credential\.helper|credential\..+\.helper)$"); sv = re.compile(r"^https?\.(.+\.)?sslverify$"); c = subprocess.run(["git", "-C", d, "config", "--list", "--show-scope", "--show-origin"], env=e, capture_output=True, text=True, timeout=60); g = subprocess.run(["git", "-C", d, "ls-remote", "--get-url", "origin"], env=e, capture_output=True, text=True, timeout=60); ent = [((p[0], p[1], p[2].partition("=")[0].strip().lower(), p[2].partition("=")[2]) if len(p) == 3 else ("?", ln, "", "")) for ln in c.stdout.splitlines() for p in [ln.split("\t", 2)]]; P = [] if c.returncode == 0 else ["config rc %s" % c.returncode]; P += [] if sorted((k, v) for a, _, k, v in ent if a == "command") == [("http.proxyauthmethod", "basic")] else ["command 원천이 고정 한 쌍과 다르다"]; P += ["허용 밖 원천 · 키 %s %s" % (a, k) for a, _, k, _ in ent if a != "command" and not (a == "local" and k in L)]; P += ["금지 키 %s %s" % (a, k) for a, _, k, _ in ent if deny.match(k)]; P += ["TLS 검증 끔 %s %s" % (a, k) for a, _, k, v in ent if sv.match(k) and v.strip().lower() in ("false", "no", "off", "0", "")]; P += [] if g.returncode == 0 and g.stdout.strip() == U else ["유효 출처 %r (rc %s) ≠ 고정 URL" % (g.stdout.strip(), g.returncode)]; print(json.dumps({"kind": "REIL_C4A_GIT_PRECHECK", "dir": d, "env_removed_names": rm, "env_set": sorted("%s=%s" % kv for kv in S.items()), "config": [[a, b, k] for a, b, k, _ in ent], "get_url": g.stdout.strip(), "problems": P, "ok": not P}, ensure_ascii=False)); sys.exit(0 if not P else 1)'
+   <자료 검사>  /usr/bin/python3.11 -I -c 'import hashlib, json, os, stat, sys, time; d, out = sys.argv[1], sys.argv[2]; W = {"LFP_Data.xlsx": [10841377, "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"], "util_LFP.py": [33754, "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"]}; link = os.path.islink(d); names = sorted(os.listdir(d)); st = {n: os.lstat(os.path.join(d, n)) for n in names}; rows = {n: {"path": os.path.join(d, n), "regular": stat.S_ISREG(st[n].st_mode), "bytes": st[n].st_size, "sha256": hashlib.sha256(open(os.path.join(d, n), "rb").read()).hexdigest() if stat.S_ISREG(st[n].st_mode) else None} for n in names}; ok = not link and names == sorted(W) and all(rows[n]["regular"] and rows[n]["bytes"] == W[n][0] and rows[n]["sha256"] == W[n][1] for n in W); open(out, "x", encoding="utf-8").write(json.dumps({"kind": "REIL_C4A_DATA_CHECK", "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "dir": d, "dir_is_link": link, "names": names, "files": rows, "expected": W, "ok": ok}, ensure_ascii=False, indent=1, sort_keys=True) + "\n"); print(json.dumps({"dir": d, "names": names, "ok": ok})); sys.exit(0 if ok else 1)'
+   ```
+ 
+@@ -554,12 +574,25 @@
+   읽기 둘 (`diff --cached --name-only -z` · `ls-files -s -z --full-name`) 만 한다. 매번 같은 셸 명령 줄에서 `<확인>` 을 앞에 둔다 (`<확인> && git …` · g1 은 `chk=$(<확인>)`). 시점 기록:
+   a 는 승인 §에, g 는 `06_end.json` 에 이름만.
+ - **`<비밀 검사>` (새 · 검토 대상):** 템플릿의 `SP/c4_0a/lint/secret_scan.py` 는 지금 SP 에 없다 (`c4_0a` 폴더 없음) — 그 무늬를 알 수 없어 이 줄로 고정한다. 무늬 열 (스크래치 반입
+-  도구 `SP/handoff_tools/scan.py` 의 비밀 무늬 열과 같은 식) + 환경의 비밀 형태 이름 (`TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE`) 의 값 (8 자 이상) 이 파일 바이트에 나타나는지.
++  도구 `SP/handoff_tools/scan.py` 의 비밀 무늬 열과 같은 식) + URL 계정 꼴 (`url_account` — `<scheme>://<이름>:<비밀>@` · v2 · `EXR-N2`) + 환경의 비밀 형태 이름 (`TOKEN|SECRET|PASSW|ACCESS_KEY|CREDENTIAL|COOKIE|API_?KEY` — `API_KEY` 는
++  v2 · `EXR-N2`) 의 값 (8 자 이상) 이 파일 바이트에 나타나는지. a1 · 결과 § 의 문서 커밋은 x1 (외곽 `check` 의 URL 계정 검사) 을 거치지 않으므로 이 줄이 그 몫도 맡는다.
+   출력 = 무늬 이름 또는 `env:<변수 이름>` · 파일 · 개수 · 합계 — **값은 출력하지 않는다.** 반환 1 = 하나라도 있음 또는 파일 없음 · 파일을 읽지 못하면 예외 (반환 1) — 모두 멈춤.
+-- **`<무자격 git>` (새 · r5–r9 에서만):** E1-2 의 받기가 쓴 환경 규칙 그대로다 — E1 launcher v6 `child_env` 389–395 (SECRET 123 · `GIT_KEEP` 124 · `DROP` 125) = launcher_a `_child_env`
+-  373–379 (144–146) 의 뺄 이름 + E1-2 `fetch` 690 의 `GIT_ALLOW_PROTOCOL=https` · `GIT_TERMINAL_PROMPT=0`. 다른 것: MPL · TMP · BLAS 의 여섯 설정 (git 과 무관) 을 두지 않는다 · 뺀 이름 ·
+-  argv 를 stderr 에 한 줄 남긴다 (`<R>/02_git.txt` · 값 없음) · 그 뒤 `os.execvpe` 로 git 이 같은 프로세스가 된다 (`timeout 240` 의 신호가 git 에 간다). 이 셸 줄이 git 에 자격증명을
+-  주지 않는다 (`GIT_CONFIG_*` · `GIT_ASKPASS` · 토큰 형태 이름을 뺀다) — 프록시 쪽의 동작은 이 요청서가 보증하지 않는다.
++- **`<무자격 git>` (새 · r5–r9 에서만 · v2 고침 `EXR-IF1`):** E1-2 의 받기가 실제로 쓴 환경 = 세 겹이다 — ① E1 launcher (`scripts/reil_c4e1_launch.py`) `child_env` 389–395
++  (`SECRET` 123 · `GIT_KEEP` 124 · `DROP` 125 — launcher_a `_child_env` 373–379 와 같은 규칙) 의 뺄 이름 ② 그 위에 fetch 단계 전체가 쓴 `fetch_env` 398–406 (FUTURE-01 · 846–847) —
++  `GIT_CONFIG*` 를 모두 빼고 `GIT_CONFIG_NOSYSTEM=1` · `GIT_CONFIG_GLOBAL=/dev/null` 로 시스템 · 사용자 · XDG 설정 (그 안의 `include` · `includeIf` 포함) 을 끈 뒤 command line 고정 목록
++  `FETCH_GIT_CONFIG` 116 (`http.proxyAuthMethod=basic` — E1 이 사용자 설정에서 한 번 읽은 값 · 2026-12-08 에 사용자 설정의 값이 같은 `basic` 임을 이름 · 값으로 다시 읽음) 만
++  `GIT_CONFIG_COUNT` / `KEY_0` / `VALUE_0` 로 넣는다 ③ run 모듈 `fetch` 690 의 `GIT_ALLOW_PROTOCOL=https` · `GIT_TERMINAL_PROMPT=0`. **v1 은 ② 를 빠뜨린 채 "그대로" 라고 적었다**
++  (agy `EXR-IF1` · 원장 §166 — 재현됨). 다른 것: MPL · TMP · BLAS 의 여섯 설정 (git 과 무관) 을 두지 않는다 · 뺀 이름 · 둔 설정 일곱 · argv 를 stderr 에 한 줄 남긴다 (`<R>/02_git.txt` ·
++  비밀 값 없음) · 그 뒤 `os.execvpe` 로 git 이 같은 프로세스가 된다 (`timeout 240` 의 신호가 git 에 간다). 이 셸 줄이 git 에 자격증명을 주지 않는다 (`GIT_CONFIG_*` · `GIT_ASKPASS` · 토큰
++  형태 이름을 빼고 사용자 · 시스템 설정을 끈다) — 프록시 쪽의 동작은 이 요청서가 보증하지 않는다.
++- **`<git 사전 확인>` (새 · r7 의 받기 직전에만 · 원격 접속 0 · v2 `EXR-IF1`):** `<무자격 git>` 과 **글자까지 같은** env 조각 (뺄 이름 · 둔 설정 일곱 — 정적 검사가 두 줄의 조각을 대조)
++  으로 `git -C <R>/git config --list --show-scope --show-origin` 과 `git -C <R>/git ls-remote --get-url origin` (rewrite 를 적용한 URL 만 내고 원격에 접속하지 않는다) 을 부른다. 통과 =
++  command 원천이 고정 한 쌍 (`http.proxyauthmethod=basic`) 정확히 · 그 밖의 줄은 모두 local 원천의 허용 키 (E1 `FETCH_LOCAL_KEYS` 118–119 — `init` · `remote add` · 부분 받기의 키뿐 ·
++  `include` · `includeIf` · `extraheader` 등은 허용 밖) · 금지 키 (E1 `GIT_CONFIG_DENY` 128–129 — URL 바꿈 · 프록시 · 자격 도우미) 0 · TLS 검증 끔 (E1 `GIT_SSLVERIFY` 130) 0 ·
++  형식이 다른 줄 0 · 유효 출처 = 고정 URL (§4 r6 의 글자). = E1 `fetch_source_precheck` 462–475 의 규칙 (원천 · 금지 키 · `--get-url`) 에 local 허용 키 (E1 `fetch_source_postcheck` 478–504 의
++  `config_source_problems(…, local_keys)`) 를 더한 것 — E1 은 `init` 전에, 이 요청서는 `remote add` 뒤에 본다. 출력 = stdout JSON 한 줄 (뺀 이름 · 둔 설정 · 원천 · 출처 파일 · 키 이름 ·
++  유효 출처 · 문제 — 설정 값은 적지 않는다) · 반환 0 / 1 (git 을 못 부르면 예외 → 1). **두지 않는 것:** E1 의 사후 확인 (`.git/shallow` = 고정 커밋 · alternates 없음 — 478–504) —
++  고정 커밋 경로의 `show` (r8 · r9) 와 r10 · r12 · b10 의 바이트 sha256 · 크기 대조가 그 몫을 맡는다 (agy `EXR-IF1` 의 최소 정정 3).
+ - **`<자료 검사>` (새):** 폴더 하나의 이름 집합 = 정확히 `LFP_Data.xlsx` · `util_LFP.py` · 둘 다 일반 파일 (lstat) · bytes · sha256 = §1-1 · 폴더가 링크 아님 → 기록 (`x` 배타 · sha ·
+   bytes · 이름만 — 자료 바이트는 쓰지 않는다) 과 stdout 한 줄 · 반환 0 / 1. 자료를 해석하지 않는다 (sha 를 위한 바이트 읽기뿐 — 자료 개봉 아님).
+ - 작성 저장소의 fetch · push 는 g 의 끝 기록 뒤에만 한다 (g3). 기록에는 **"작성 저장소 동기화 fetch"** (이 저장소 `origin` 의 이 브랜치) 로 적어 r7 의 받기 (REIL 저장소의 자료) 와 나눈다.
+@@ -593,8 +626,10 @@
+    (E1 p · 150 s) 은 다시 돌리지 않는다 — 떨어짐 자체는 E1 에서 두 번 확인됐고, 탐침은 8 h 를 보증하지 못한다.
+ 2. **SP 의 휘발성:** SP 는 세 프로그램의 상수다 (§1-5). `SP/c4e1/data` · 옛 venv 가 이미 한 번 사라졌다 (§163 — 원인 미확정). 실행 전에 SP 가 지워지면 RES-IF1 (b9) 이 멈추고, 실행 뒤
+    지워지면 원자료 · 작업 폴더 (커밋하지 않는 것) 만 잃는다. g0 의 반환 ≠ 0 은 다음 실행 전 새 C4-ENV 판단이 필요하다는 뜻이다 (이 실행의 판정은 그대로).
+-3. **자료 복원 = 새 네트워크 접근 (U3):** 원천 · 커밋 · 경로 · 받는 git 단계 (`init` · `remote add origin` · `fetch --depth 1 --filter=blob:none` · `show <커밋>:<경로>`) · 환경 규칙 ·
+-   단계 시간 상한 · sha / bytes 대조는 E1-2 (`reil_c4e_run.py` 57–62 · 665–716 · §121 MATCH) 와 같다. **새것 (검토 대상):** launcher · run 모듈 밖의 셸 줄과 `<무자격 git>` · git 폴더를
++3. **자료 복원 = 새 네트워크 접근 (U3):** 원천 · 커밋 · 경로 · 받는 git 단계 (`init` · `remote add origin` · `fetch --depth 1 --filter=blob:none` · `show <커밋>:<경로>`) · 환경 규칙
++   (E1 launcher `child_env` + `fetch_env` + run 모듈 `fetch` 의 두 설정 — §8) · 받기 직전의 설정 원천 · 유효 출처 확인 (E1 `fetch_source_precheck` 의 규칙) · 단계 시간 상한 · sha / bytes
++   대조는 E1-2 (`reil_c4e_run.py` 57–62 · 665–716 · `reil_c4e1_launch.py` 116 · 398–406 · 462–475 · 846–847 · §121 MATCH) 와 같다. v1 은 `fetch_env` 와 사전 확인을 빠뜨린 채 "같다" 고
++   적었다 (agy `EXR-IF1` — v2 에서 고침). **새것 (검토 대상):** launcher · run 모듈 밖의 셸 줄과 `<무자격 git>` · `<git 사전 확인>` · E1 의 사후 확인 대신 바이트 대조 · git 폴더를
+    자료 폴더 밖 (`<R>/git` — E1-2 는 `dest/git`) 에 · 받은 바이트를 대조한 뒤에만 자료 폴더에 복사 (E1-2 는 바로 `dest/<이름>`) · 읽기 경로를 a0 앞에 · 기록 꼴 (`02_git.txt` ·
+    `02_blobs.json` · `02_data.json` — E1-2 는 launcher 의 meta · stdout). 원천 저장소가 그 커밋을 지웠거나 접근이 막히면 멈춘다 (대체 원천 없음). 받은 git 객체 (원자료 포함) 는 `<R>` 에
+    남고 커밋하지 않는다.
+@@ -622,7 +657,8 @@
+ 12. **§ 절단의 덧붙임 민감성:** 판정기 v3 681 의 docstring ("뒤에 새 § 를 붙여도 §N 원문은 같다") 은 원장의 덧붙임 관행 (`\n## §…` — 앞에 빈 줄) 에서는 거짓이다 — 마지막 § 의 원문
+     끝에 빈 줄이 더해진다. 그래서 a → h1 동안 원장을 바꾸지 않고, 실행 뒤의 재절단은 a 커밋의 원장 바이트에서 한다 (§1-4). 코드는 고치지 않는다 (판정기 개정 때 함께).
+ 13. **커밋 크기:** §7-6 — 관문의 상한이 run 산출 상한보다 작다.
+-14. **비밀 검사 도구의 교체:** §8 — 템플릿의 도구가 사라져 무늬가 같은지 알 수 없다. 새 줄은 무늬 열과 환경의 비밀 값 대조를 한다 (값 출력 0). 환경 값 대조는 이름이 비밀 꼴인
++14. **비밀 검사 도구의 교체:** §8 — 템플릿의 도구가 사라져 무늬가 같은지 알 수 없다. 새 줄은 무늬 열 (v2 에서 URL 계정 꼴 추가) 과 환경의 비밀 값 대조 (v2 에서 `API_KEY` 이름 추가) 를
++    한다 (값 출력 0). 환경 값 대조는 이름이 비밀 꼴인
+     변수의 값 (8 자 이상) 을 모두 보므로 값이 경로인 변수 (예: 이름에 `TOKEN_FILE`) 도 들어간다 — 그 경로가 기록에 나타나면 거짓 양성으로 멈춘다 (보수적 · 이 요청서를 쓸 때 E1 증거 ·
+     C4-A 구현 증거 · 초안 셋 · launcher_a · run-a · RES-IF1 도구 309 파일에서 hits 0).
+ 15. **증거 폴더 이름표:** `reil_c4a_20261208` 은 요청서 v1 의 날짜이고 실행 날짜가 아니다 (§1-3 · E1 §120).
+@@ -639,7 +675,7 @@
+ 설치 · 환경 재구축 · 재봉인 · 실패 뒤 재시도 (g3 의 push 만 §8) · 이름을 바꾼 재착수 · 다른 자료 원천 · 옛 자료의 재사용 · 원자료 (`SP/c4e1/data` · `<R>`) 의 커밋 · SP 폴더의 정리 ·
+ 결과의 외부 발송 · c 동안의 커밋.
+ 
+-## 12. 검토 질문 (요청 ID `REIL-C4A-EXEC-v1` — 답할 때 이 ID 를 쓰고, 새 지적은 새 ID 로)
++## 12. 검토 질문 (요청 ID `REIL-C4A-EXEC-v1` — v1 에 보낸 질문 그대로 · 답 = agy 회신 · 원장 §166 · 처분 = §13)
+ 
+ Q1. §1-3 의 결속 블록 값이 run-a (`prepare_a` 1714–1725) 와 launcher_a (`precheck` 952–961) 가 실제로 소비할 값과 **형까지** 같습니까? 특히 자료 둘의 고정값 · `E3A_` 여덟 (폴더의 정확한
+     항목) · `times_s` 안의 `child_wait` · float / int · 경로 문자열의 정규형.
+@@ -657,3 +693,18 @@
+     잃을 수 있다는 점 (§9) 은 실행 전 확인으로 충분합니까?
+ Q11. §10 의 밝힐 것 가운데 실행 전에 고쳐야 할 것 (차단) 이 있습니까?
+ Q12. **남는 지적이 작은 것뿐이라면, 차단 대신 조건부 수용 (`ACCEPT_IF` — 고칠 것 · 확인 방법) 으로 답해 주실 수 있습니까?** 그 조건은 실행 전에 이 요청서의 v2 (문서 정정) 로 반영하겠습니다.
++
++## 13. v1 → v2 (검토 `REIL-C4A-EXEC-v1` 의 처분 · 원장 §165 · §166)
++
++| 지적 | v1 | v2 | 확인 (정적 · 합성 · 실행 0) |
++|---|---|---|---|
++| **`EXR-IF1`** (조건 · P2 · 재현됨) | `<무자격 git>` = E1 `child_env` 의 뺄 이름 + 두 설정 · "E1-2 의 환경 규칙 그대로" (틀림 — E1-2 는 그 위에 `fetch_env` 와 받기 전 확인을 썼다) | E1 `fetch_env` (FUTURE-01 — `GIT_CONFIG_NOSYSTEM=1` · `GIT_CONFIG_GLOBAL=/dev/null` · command line `http.proxyAuthMethod=basic`) 를 더함 · 새 `<git 사전 확인>` (r7 의 받기 직전 · 원격 접속 0 · 원천 · 금지 키 · TLS · 유효 출처) · §8 · §10 의 3 · §5-2 의 문장 · E1 의 사후 확인 대신 바이트 대조를 밝힘 | env 조각 일치 · 둔 설정 일곱의 값 · 사용자 · XDG 설정 격리 · 어긋남 여섯을 잡음 · 저장소 없음 · 비밀 값 0 (§1-7) |
++| `EXR-N1` (P3) | h1 이 `STORE_A.json` 이 없으면 예외로 끝남 · 시계 역행의 하한 없음 | 없으면 `store_a.present` false 로 기록 · `order_ok` (상한 ≥ 0 · 추정 ≥ −1 s) 가 거짓이면 ④ 거짓 | 합성 시험 둘 |
++| `EXR-N2` (P3) | `<비밀 검사>` 에 URL 계정 꼴 · `API_KEY` 이름 없음 · g3 줄의 반환 = 마지막 `printf` | `url_account` 무늬 · `API_?KEY` · g3 줄 끝 `test "$r" -eq 0` (판단은 여전히 `push_rc=` · 반환 기록 파일) | 합성 시험 셋 · 넓은 집합 335 파일 hits 0 |
++| `EXR-N2` 의 끊어진 링크 | `test ! -e` | **그대로** — 하류 (`mkdir` 의 EEXIST · `set -C` 배타 쓰기 · launcher_a 의 lstat) 에서 막힌다 (agy 의 판단과 같음) | — |
++| `EXR-N3` (P3) | 요청서 파일명 v1 (여섯 곳) · 권한 카드는 §9 의 글뿐 | 여섯 곳 v2 (§1-4 승인 블록 · §1-5 · b1 · b6 · b7 · §5-4) · §1-5 사람에 "r0 전 1저자의 권한 상태 확인 · 못 하면 r0 하지 않음" | b6 합성 → 요청서 경로 = v2 · 남은 v1 파일명 0 (이력 언급 밖) |
++| 그대로 | 결속 블록 (바이트 같음) · 단계 · 예산 (U2 = v4 §8) · 멈춤 조건 · 기록 · 커밋 관문 · 증거 폴더 이름표 · 승인 블록의 꼴 (경로만 v2) | — | `binding.py check` OK · 변이 12 / 12 (v2 바이트에서 다시) |
++
++- **이 판의 실행 여부:** 원장 §165 규칙 1 의 셋째 — 조건이 명령 줄 (`<무자격 git>` · 새 고정 명령 · r7) 을 바꿨으므로, 1저자가 이 표와 `REVIEW_DIFF_v1_v2.txt` 를 보고 재검토 없이 실행할지
++  정한다 (원장 §166 · 결정 대기). 실행하면 승인 블록은 이 v2 의 바이트를 가리킨다.
++- v1 의 검토 질문 (§12) 은 그대로 두었다 — 답은 agy 회신 (`reviews/review_reil_c4a_exec_v1_20261208/agy/`) 과 원장 §166 이다.
