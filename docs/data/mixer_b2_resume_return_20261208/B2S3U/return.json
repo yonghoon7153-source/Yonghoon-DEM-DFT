@@ -1,0 +1,158 @@
+{
+  "case": "MIXER_B2_B2S3U",
+  "role": "B2S3U",
+  "ratio": 0.1,
+  "fr": 0.0827,
+  "seed": 86028121,
+  "release_pin": "489e0f0e62c3b70df66b335038cb26726f3a2e24",
+  "job_id": "400131",
+  "job_end_id": "400131",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "scheduler": {
+    "job_id": "400131",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "raw": [
+      "400131",
+      "COMPLETED",
+      "0:0",
+      "04:48:48",
+      "2026-12-08T16:24:06",
+      "2026-12-08T21:12:54"
+    ]
+  },
+  "runner_rc": 0,
+  "frame_count": 234,
+  "exact_frame_names": true,
+  "post_runtime_matches": true,
+  "w9": "LIVE_TERMINAL_MATCH",
+  "post_runtime_error": null,
+  "post_start_unix": 1796731999.508522,
+  "post_finished_unix": 1796732033.8049197,
+  "job_end_unix": 1796731974.063662,
+  "disposition": "COMPLETE",
+  "return_ready": true,
+  "resume": {
+    "label": "RESUMED_FROM_CHECKPOINT",
+    "tool": "mixer_b2_resume/2 (2026-12-08)",
+    "tool_sha256": "3908a4c9d6321ebc476766694e7d65fc5293c15ab28a174416fa8818307a727d",
+    "make_mixer_resume_sha256": "0505c5035f080b438bfc912a7853a23735304cdb9d36368125f3a6bcd67022bf",
+    "original_job_id": "384761",
+    "original_return": {
+      "directory": "collection_57dsc2ir",
+      "archive_hashes": {
+        "b2_report.tar.gz": "b45dc48a514816abd6370e74bc77da45172d0c1b6e6541ca04db18d1377a7eb0",
+        "b2_full_result.tar.gz": "09fe5ea513621d80aa5b88ba3b1f4d9ba4d11b4cbd989d1392527d182c86f0bf"
+      },
+      "disposition": "TECH_MISSING_TIMEOUT",
+      "frame_count": 214
+    },
+    "checkpoint_step": 7000000,
+    "checkpoint_file": "restart/a.bin",
+    "checkpoint_choice": "newest",
+    "progress": {
+      "log_step": 6830000,
+      "dump_step": 7056864,
+      "dump_file": "mix_7056864.liggghts",
+      "dump_incomplete": [],
+      "step": 7056864,
+      "source": "dump"
+    },
+    "checkpoint_sha256": "3fde6299883a7a431391d12beabea27cd9c3f6947200150e2d2a2886ea472939",
+    "resume_receipt_sha256": "f3c051877980ff911b7f97a9e7b7480ead3b3da96c2b1b90869f3cb35e0d257e",
+    "in_resume_sha256": "512616bf8344373846d7967edd1fce57c64256229561e4d7d96de6c6c38d664b",
+    "frames_from_original": 212,
+    "frames_from_resume": 22,
+    "smoke": {
+      "attempt": 1,
+      "job_id": "400123",
+      "result": "PASS"
+    },
+    "walltime": "0-20:00:00",
+    "live_monitor": true,
+    "overlap": {
+      "frames": 2,
+      "identical": 0,
+      "differs": 2,
+      "missing": 0,
+      "error": 0,
+      "max_abs": {
+        "position": 0.002638760609388476,
+        "velocity": 0.42202532509404794,
+        "force_total": 0.004407952217650086
+      },
+      "tangential_force": "not in dump",
+      "torque": "not in dump",
+      "items": [
+        {
+          "frame": "mix_7023888.liggghts",
+          "step": 7023888,
+          "cmp": "differs",
+          "first_difference": {
+            "byte": 203,
+            "line": 10
+          },
+          "numeric": {
+            "step_a": 7023888,
+            "step_b": 7023888,
+            "atoms_a": 100000,
+            "atoms_b": 100000,
+            "columns_same": true,
+            "ids_same": true,
+            "max_abs": {
+              "position": 0.0009396801469401992,
+              "velocity": 0.3429326933253227,
+              "force_total": 0.004407952217650086
+            },
+            "n_atoms_differ": {
+              "position": 99429,
+              "velocity": 99429,
+              "force_total": 86805
+            },
+            "tangential_force": "not in dump",
+            "torque": "not in dump",
+            "type_differ": 0,
+            "radius_differ": 0
+          }
+        },
+        {
+          "frame": "mix_7056864.liggghts",
+          "step": 7056864,
+          "cmp": "differs",
+          "first_difference": {
+            "byte": 203,
+            "line": 10
+          },
+          "numeric": {
+            "step_a": 7056864,
+            "step_b": 7056864,
+            "atoms_a": 100000,
+            "atoms_b": 100000,
+            "columns_same": true,
+            "ids_same": true,
+            "max_abs": {
+              "position": 0.002638760609388476,
+              "velocity": 0.42202532509404794,
+              "force_total": 0.0017052604565207102
+            },
+            "n_atoms_differ": {
+              "position": 99918,
+              "velocity": 99918,
+              "force_total": 88394
+            },
+            "tangential_force": "not in dump",
+            "torque": "not in dump",
+            "type_differ": 0,
+            "radius_differ": 0
+          }
+        }
+      ]
+    },
+    "note": "trajectory after the checkpoint comes from the resume job; it may differ from an uninterrupted run (periodic restart contact history is one step older). Pre-resume dumps of the overlap frames are kept in post_pre_resume_7000000/."
+  },
+  "directory": "collection_resume_kkt33_ut",
+  "archive_hashes": {
+    "b2_report.tar.gz": "b4274f3c6393048a5d510fdf48d3c46115186dc9285dea48fea0158459d2f471",
+    "b2_full_result.tar.gz": "4bd487d9d3d3ef775a976630d523ef6aeb2247ebd00d2e002648cbe8e6d93e35"
+  }
+}
