@@ -327,3 +327,5 @@ reviews/review_reil_c4a_exec_v1_20261208/** -text
 evidence/reil_c4a_20261208/** -text
 # 2026-12-08: REIL C4-A phase_a 실행에 쓴 스크래치 도구의 사본 (펼침 도구 · 승인 § · 결과 § 작성기 · 커밋 목록 — 원장 §168 의 밝힐 것 7 · §169) — 펼침 도구는 모델 이름이 든 한 줄만 가린 사본 (원본 sha 는 README) — bytes 그대로
 evidence/reil_c4a_run_tools_20261208/** -text
+# 2026-12-08 반입 (1저자 §169 "agy 회신오고 요청서는 ㄱㄱ하자" · 이번 회차 agy 한 창): REIL C4-A phase_a 실행 결과 검토 회신 — agy (ACCEPT · 조건 0 · 비차단 RUN-N1–N3 (P3) · [agy · 대조 중]) · 대상 커밋 e17047d · C4-B 승인 아님 · ZIP 에 코드 없음 · agy/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
+reviews/review_reil_c4a_run_result_20261208/** -text
