@@ -1,0 +1,933 @@
+{
+ "approval": {
+  "approval": {
+   "decision": "APPROVED",
+   "execution_request": {
+    "path": "docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+    "sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce"
+   },
+   "kind": "C4A_EXECUTION",
+   "scope": "C4-A phase_a 실자료 실행 1 회",
+   "user_text": "ㄱㄱ"
+  },
+  "binding": {
+   "approval_scope": "C4-A phase_a 실자료 실행 1 회",
+   "disk_every_s": 5.0,
+   "inputs": {
+    "ARRAYS_MANIFEST.json": {
+     "bytes": 495,
+     "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+    },
+    "C6_MANIFEST.json": {
+     "bytes": 954,
+     "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    },
+    "E3A_AGGREGATE.json": {
+     "bytes": 291,
+     "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+    },
+    "E3A_END_RECORD.json": {
+     "bytes": 639,
+     "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+    },
+    "E3A_HEADER.json": {
+     "bytes": 11965,
+     "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+    },
+    "E3A_IDENTITY.json": {
+     "bytes": 6997,
+     "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+    },
+    "E3A_OPERATION.json": {
+     "bytes": 615,
+     "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+    },
+    "E3A_RESOURCES.json": {
+     "bytes": 172480,
+     "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+    },
+    "E3A_ROWS.json": {
+     "bytes": 791178,
+     "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+    },
+    "E3A_RULE.json": {
+     "bytes": 8904,
+     "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+    },
+    "LFP_Data.xlsx": {
+     "bytes": 10841377,
+     "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+    },
+    "P0_RESULT.json": {
+     "bytes": 127971,
+     "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+    },
+    "util_LFP.py": {
+     "bytes": 33754,
+     "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+    }
+   },
+   "limits_a": {
+    "disk_free": 5368709120,
+    "disk_gap": 15.0,
+    "disk_new": 1073741824,
+    "grace": 20.0,
+    "rss": 4294967296,
+    "rss_gap": 5.0
+   },
+   "n_workers": 4,
+   "paths": {
+    "data": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data",
+    "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+    "work": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a"
+   },
+   "sources_a": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+    "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+   },
+   "sources_a_frame": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+    "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+   },
+   "tick_s": 1.0,
+   "times_s": {
+    "child_wait": 28500.0,
+    "clean": 600.0,
+    "measure": 25800.0,
+    "prep": 900.0,
+    "record": 900.0,
+    "remaining_min": 60.0,
+    "unit": 900.0
+   }
+  },
+  "ledger_sha256": "15c698c9f79cc04b34b8dc496b92e48f38e3971875524c9c3d30af46cfdaef31",
+  "request_sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+  "section_sha256": "995faa4590fbfccde3afc5b2703f7e9cc5fa3b7fd08fdf3663d3cec607f13d54"
+ },
+ "approval_section": "§167",
+ "argv": [
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py",
+  "run-a",
+  "--venv",
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv",
+  "--seal",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124",
+  "--seal-manifest-sha256",
+  "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+  "--arrays",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c4_arrays_20261013",
+  "--xlsx",
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/LFP_Data.xlsx",
+  "--util",
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/util_LFP.py",
+  "--sources",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+  "--sources-sha256",
+  "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e",
+  "--execution-request",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+  "--execution-request-sha256",
+  "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+  "--approval-section",
+  "§167",
+  "--work",
+  "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a",
+  "--evidence",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+  "--out",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/run"
+ ],
+ "arrays": {
+  "arrays_dir": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c4_arrays_20261013",
+  "arrays_json_c6_manifest_sha256": "4f12094897b53463097e78dafc0bfe5f37c1d76bb1a6266c0a907d755fb2ebdc",
+  "arrays_json_c6_note": "ARRAYS.json 의 c6_manifest_sha256 은 배열을 봉인한 때의 C6 세대 값 — 기록만 (② 의 직접 대조가 결속)",
+  "c6_direct_match": {
+   "sobol_A0_their_box_seed0.npy": true,
+   "sobol_A0_their_box_seed1.npy": true,
+   "sobol_A1_A2_wide_box_seed0.npy": true,
+   "sobol_A1_A2_wide_box_seed1.npy": true
+  },
+  "c6_manifest_sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+  "manifest_sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+ },
+ "blas_env": {
+  "MKL_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "OPENBLAS_NUM_THREADS": "1"
+ },
+ "consumed": {
+  "halfcell": "efde3c0ca736fae105dd277adeb4e7a0d8b663c95b08fa18bb5e265c4c5a36f1",
+  "models": {
+   "0": "1db7381386b2a1c979786f3c4729a2340aa7578880dd37fc85e0562f5582917f",
+   "1": "210a47c7cabc18ea80280b7af2c91c8a35fe5e605bdb2d088716b0cdd3fa8693",
+   "10": "90a1f69c4a2cf408cc4384db659a56187aae5a7871cb14e18b2a51eceb541fd8",
+   "2": "0256f2fdad55e33cad9cb476e4cb597c7f2cd6e9c6eeb8134482528b580b38d2",
+   "3": "1b1db312a1001241d0e99c4a7443e9690b1d4b8304db7e715f1fdadbacfd4867",
+   "4": "1052e1c343221ea582c73506dc413b7641164df3dc92a9e0b145ff0a9225008b",
+   "5": "e92d510e5f1118cb3f0ede7642157e0b82d5ad9a787e262219e6997b9b64517d",
+   "6": "3865950417fac528d089d2f3348b9db435b3eba00028d12e2d409b38c67a6ab0",
+   "7": "145b9ec93086b5d76c98e1c3dcd72c99cb676a990ea72699704e40a3793bdaf9",
+   "8": "e1cf4bd71fdb197981845d73f33e0aaa36a5fd2a20247c87299d8add5d059cca",
+   "9": "fbbbb6e39cbc7fdf9c5ce3a69037d369784fe5578a5834dd6911bfa94e264327"
+  }
+ },
+ "consumed_binding": {
+  "approval_scope": "C4-A phase_a 실자료 실행 1 회",
+  "disk_every_s": 5.0,
+  "inputs": {
+   "ARRAYS_MANIFEST.json": {
+    "bytes": 495,
+    "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+   },
+   "C6_MANIFEST.json": {
+    "bytes": 954,
+    "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+   },
+   "E3A_AGGREGATE.json": {
+    "bytes": 291,
+    "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+   },
+   "E3A_END_RECORD.json": {
+    "bytes": 639,
+    "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+   },
+   "E3A_HEADER.json": {
+    "bytes": 11965,
+    "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+   },
+   "E3A_IDENTITY.json": {
+    "bytes": 6997,
+    "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+   },
+   "E3A_OPERATION.json": {
+    "bytes": 615,
+    "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+   },
+   "E3A_RESOURCES.json": {
+    "bytes": 172480,
+    "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+   },
+   "E3A_ROWS.json": {
+    "bytes": 791178,
+    "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+   },
+   "E3A_RULE.json": {
+    "bytes": 8904,
+    "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+   },
+   "LFP_Data.xlsx": {
+    "bytes": 10841377,
+    "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+   },
+   "P0_RESULT.json": {
+    "bytes": 127971,
+    "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+   },
+   "util_LFP.py": {
+    "bytes": 33754,
+    "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+   }
+  },
+  "limits_a": {
+   "disk_free": 5368709120,
+   "disk_gap": 15.0,
+   "disk_new": 1073741824,
+   "grace": 20.0,
+   "rss": 4294967296,
+   "rss_gap": 5.0
+  },
+  "n_workers": 4,
+  "paths": {
+   "data": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data",
+   "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+   "work": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a"
+  },
+  "sources_a": {
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+   "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+  },
+  "sources_a_frame": {
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+   "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+  },
+  "tick_s": 1.0,
+  "times_s": {
+   "child_wait": 28500.0,
+   "clean": 600.0,
+   "measure": 25800.0,
+   "prep": 900.0,
+   "record": 900.0,
+   "remaining_min": 60.0,
+   "unit": 900.0
+  }
+ },
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "deadlines": {
+  "D_clean": 26932.013733093,
+  "D_meas": 26332.013733093,
+  "D_prep": 1417.162160588,
+  "D_rec": 27832.013733093,
+  "t_a0": 517.162160588,
+  "t_rec0": 1556.971791713,
+  "t_run0": 532.013733093
+ },
+ "disk_every_s": 5.0,
+ "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+ "execution_request": {
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+  "sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce"
+ },
+ "gates": {
+  "0": {
+   "V_first": 2.3365,
+   "V_last": 3.5525,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.3365,
+   "dev_last": 0.047499999999999785,
+   "nu": 0.01
+  },
+  "1": {
+   "V_first": 2.3464,
+   "V_last": 3.5604,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.34640000000000004,
+   "dev_last": 0.03959999999999999,
+   "nu": 0.01
+  },
+  "10": {
+   "V_first": 2.3619,
+   "V_last": 3.5547,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.3618999999999999,
+   "dev_last": 0.04530000000000003,
+   "nu": 0.01
+  },
+  "2": {
+   "V_first": 2.3411,
+   "V_last": 3.5527,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.34109999999999996,
+   "dev_last": 0.04729999999999981,
+   "nu": 0.01
+  },
+  "3": {
+   "V_first": 2.5859,
+   "V_last": 3.5869,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.5859000000000001,
+   "dev_last": 0.013100000000000023,
+   "nu": 0.01
+  },
+  "4": {
+   "V_first": 2.3521,
+   "V_last": 3.5961,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.3521000000000001,
+   "dev_last": 0.0039000000000001477,
+   "nu": 0.01
+  },
+  "5": {
+   "V_first": 2.4247,
+   "V_last": 3.5848,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.4247000000000001,
+   "dev_last": 0.015200000000000014,
+   "nu": 0.01
+  },
+  "6": {
+   "V_first": 2.6097,
+   "V_last": 3.5934,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.6097000000000001,
+   "dev_last": 0.006600000000000073,
+   "nu": 0.01
+  },
+  "7": {
+   "V_first": 2.363,
+   "V_last": 3.5995,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.363,
+   "dev_last": 0.0005000000000000782,
+   "nu": 0.01
+  },
+  "8": {
+   "V_first": 2.3713,
+   "V_last": 3.5958,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.3713000000000002,
+   "dev_last": 0.004199999999999893,
+   "nu": 0.01
+  },
+  "9": {
+   "V_first": 2.3535,
+   "V_last": 3.5601,
+   "accepted": false,
+   "c_a": 2.0,
+   "c_b": 3.6,
+   "dev_first": 0.3534999999999999,
+   "dev_last": 0.03990000000000018,
+   "nu": 0.01
+  }
+ },
+ "h_arrays": "소비 안 함 (C4-B 입력)",
+ "identity": {
+  "full_c6_check": "CREDITED — C4-ENV 의 C6 check 1 회 (상태 문서 §38) · 여기서는 부르지 않음",
+  "manifest_sha256_actual": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+  "manifest_sha256_expected": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+  "note": "계산 없는 식별 — 'C6 전체 기능 PASS' 가 아니다 (부록 A1)",
+  "ok": true,
+  "problems": [],
+  "record": {
+   "executable": "/usr/bin/python3.11",
+   "lock_sha256_now": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59",
+   "prefix": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv",
+   "profile_sha256_now": "4fd9d29e5ec6a3f600b5506ac3a0b374c78f94478b5ce74cc1555f79aca08f52",
+   "seal_manifest_sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+   "venv": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv",
+   "version": "3.11.18 (main, Oct 26 2026, 15:28:55) [GCC 13.3.0]"
+  },
+  "seal_path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124"
+ },
+ "implementation_basis": {
+  "note": "구현 기준 — 실행 승인으로 받지 않는다 (§4-2)",
+  "path": "docs/REIL_C4A_IMPL_REQUEST_v4_20261124.md"
+ },
+ "inputs_start": {
+  "ARRAYS_MANIFEST.json": {
+   "bytes": 495,
+   "expected": {
+    "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c4_arrays_20261013/MANIFEST.json",
+   "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+  },
+  "C6_MANIFEST.json": {
+   "bytes": 954,
+   "expected": {
+    "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/reil_c6_rebuild_20261124/MANIFEST.json",
+   "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+  },
+  "E3A_AGGREGATE.json": {
+   "bytes": 291,
+   "expected": {
+    "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/AGGREGATE.json",
+   "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+  },
+  "E3A_END_RECORD.json": {
+   "bytes": 639,
+   "expected": {
+    "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/END_RECORD.json",
+   "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+  },
+  "E3A_HEADER.json": {
+   "bytes": 11965,
+   "expected": {
+    "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/HEADER.json",
+   "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+  },
+  "E3A_IDENTITY.json": {
+   "bytes": 6997,
+   "expected": {
+    "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/IDENTITY.json",
+   "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+  },
+  "E3A_OPERATION.json": {
+   "bytes": 615,
+   "expected": {
+    "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/OPERATION.json",
+   "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+  },
+  "E3A_RESOURCES.json": {
+   "bytes": 172480,
+   "expected": {
+    "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/RESOURCES.json",
+   "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+  },
+  "E3A_ROWS.json": {
+   "bytes": 791178,
+   "expected": {
+    "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/ROWS.json",
+   "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+  },
+  "E3A_RULE.json": {
+   "bytes": 8904,
+   "expected": {
+    "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4e1_20261106/run/RULE.json",
+   "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+  },
+  "LFP_Data.xlsx": {
+   "bytes": 10841377,
+   "expected": {
+    "bytes": 10841377,
+    "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+   },
+   "ok": true,
+   "path": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/LFP_Data.xlsx",
+   "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+  },
+  "P0_RESULT.json": {
+   "bytes": 127971,
+   "expected": {
+    "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_p0_20261006/P0_RESULT.json",
+   "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+  },
+  "scripts/reil_c4_e3a.py": {
+   "bytes": 32311,
+   "expected": {
+    "bytes": 32311,
+    "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_e3a.py",
+   "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+  },
+  "scripts/reil_c4_h.py": {
+   "bytes": 72864,
+   "expected": {
+    "bytes": 72864,
+    "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py",
+   "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+  },
+  "scripts/reil_c4_hb.py": {
+   "bytes": 85307,
+   "expected": {
+    "bytes": 85307,
+    "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_hb.py",
+   "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+  },
+  "scripts/reil_c4_monitor.py": {
+   "bytes": 21546,
+   "expected": {
+    "bytes": 21546,
+    "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_monitor.py",
+   "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+  },
+  "scripts/reil_c4a_run.py": {
+   "bytes": 137867,
+   "expected": {
+    "bytes": 137867,
+    "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py",
+   "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+  },
+  "scripts/reil_c5_pilot.py": {
+   "bytes": 47164,
+   "expected": {
+    "bytes": 47164,
+    "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c5_pilot.py",
+   "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+  },
+  "scripts/reil_p0.py": {
+   "bytes": 23941,
+   "expected": {
+    "bytes": 23941,
+    "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_p0.py",
+   "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+  },
+  "util_LFP.py": {
+   "bytes": 33754,
+   "expected": {
+    "bytes": 33754,
+    "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+   },
+   "ok": true,
+   "path": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/util_LFP.py",
+   "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+  }
+ },
+ "kind": "REIL C4-A run-a HEADER (사전 기록)",
+ "ledger": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md",
+ "limits_a": {
+  "disk_free": 5368709120,
+  "disk_gap": 15.0,
+  "disk_new": 1073741824,
+  "grace": 20.0,
+  "rss": 4294967296,
+  "rss_gap": 5.0
+ },
+ "maxfev": 2000,
+ "n_workers": 4,
+ "options": {
+  "maxfev": 2000,
+  "passed": {
+   "disp": "False",
+   "f_target": "-inf",
+   "feasibility_tol": "1e-12",
+   "final_tr_radius": "1e-06",
+   "initial_tr_radius": "1.0",
+   "maxfev": "2000",
+   "maxiter": "4000",
+   "scale": "True"
+  },
+  "sealed_sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+ },
+ "out": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/run",
+ "p0_binding": {
+  "NE": {
+   "q_NE_hc_max_record_only": 3.6685628130367562
+  },
+  "PE": {
+   "max_q": 3.149013767655145,
+   "n_q_PE_hc": 1313
+  },
+  "equal": true,
+  "references": [
+   {
+    "Q_first": 0.0,
+    "Q_last": 2.3867,
+    "V_first": 2.7573,
+    "V_last": 3.9538,
+    "cell_idx": 1,
+    "kind": "reference",
+    "n_points": 1314,
+    "sheet": "12-LFP C_20 Updated",
+    "step_idx": 6
+   },
+   {
+    "Q_first": 0.0,
+    "Q_last": 2.11,
+    "V_first": 1.0711,
+    "V_last": 0.0146,
+    "cell_idx": 1,
+    "kind": "reference",
+    "n_points": 212,
+    "sheet": "12-Graphite Half-cell @ C_20",
+    "step_idx": 6
+   }
+  ],
+  "rows": [
+   {
+    "Q_exp_max": 3.0805,
+    "Q_first": 0.0,
+    "V_first": 2.3365,
+    "V_last": 3.5525,
+    "cell_idx": 1,
+    "n_points": 1084,
+    "row": 0,
+    "sheet": "15-LFP 16-Gr Full-cell @ C_20",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 2.972,
+    "Q_first": 0.0,
+    "V_first": 2.3464,
+    "V_last": 3.5604,
+    "cell_idx": 0,
+    "n_points": 1046,
+    "row": 1,
+    "sheet": "15-LFP 16-Gr SOC-10",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 2.627,
+    "Q_first": 0.0,
+    "V_first": 2.3411,
+    "V_last": 3.5527,
+    "cell_idx": 0,
+    "n_points": 927,
+    "row": 2,
+    "sheet": "15-LFP 16-Gr SOC-20",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 2.4011,
+    "Q_first": 0.0,
+    "V_first": 2.5859,
+    "V_last": 3.5869,
+    "cell_idx": 0,
+    "n_points": 1318,
+    "row": 3,
+    "sheet": "12-LFP 16-Gr SOC-100",
+    "step_idx": 7
+   },
+   {
+    "Q_exp_max": 2.8257,
+    "Q_first": 0.0,
+    "V_first": 2.3521,
+    "V_last": 3.5961,
+    "cell_idx": 0,
+    "n_points": 1572,
+    "row": 4,
+    "sheet": "15-LFP 12-Gr Full-cell @ C_20",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 1.95,
+    "Q_first": 0.002,
+    "V_first": 2.4247,
+    "V_last": 3.5848,
+    "cell_idx": 0,
+    "n_points": 1077,
+    "row": 5,
+    "sheet": "Full cell after FM SOC 0",
+    "step_idx": 0
+   },
+   {
+    "Q_exp_max": 1.8584,
+    "Q_first": 0.0018,
+    "V_first": 2.6097,
+    "V_last": 3.5934,
+    "cell_idx": 1,
+    "n_points": 1021,
+    "row": 6,
+    "sheet": "Full cell after FM SOC 10",
+    "step_idx": 0
+   },
+   {
+    "Q_exp_max": 2.7969,
+    "Q_first": 0.0,
+    "V_first": 2.363,
+    "V_last": 3.5995,
+    "cell_idx": 1,
+    "n_points": 1528,
+    "row": 7,
+    "sheet": "15-LFP 12-Gr SOC-10",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 2.6591,
+    "Q_first": 0.0,
+    "V_first": 2.3713,
+    "V_last": 3.5958,
+    "cell_idx": 1,
+    "n_points": 1463,
+    "row": 8,
+    "sheet": "15-LFP 12-Gr SOC-20",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 1.7915,
+    "Q_first": 0.0,
+    "V_first": 2.3535,
+    "V_last": 3.5601,
+    "cell_idx": 0,
+    "n_points": 986,
+    "row": 9,
+    "sheet": "12-LFP 12-Gr SOC-10",
+    "step_idx": 6
+   },
+   {
+    "Q_exp_max": 1.542,
+    "Q_first": 0.0,
+    "V_first": 2.3619,
+    "V_last": 3.5547,
+    "cell_idx": 0,
+    "n_points": 847,
+    "row": 10,
+    "sheet": "12-LFP 12-Gr SOC-20",
+    "step_idx": 6
+   }
+  ]
+ },
+ "prepare_elapsed_s": 14.851316237999981,
+ "record_files": [
+  "STORE_A.json",
+  "SUPERVISOR_A.jsonl",
+  "HEADER.json",
+  "IDENTITY.json",
+  "ROWS_A.json",
+  "COUNTS.json",
+  "ROW_INTEGRITY_A.json",
+  "WARNINGS.json",
+  "RULE_A.json",
+  "RESOURCES.json",
+  "OPERATION.json",
+  "END_RECORD.json"
+ ],
+ "sources": {
+  "files": {
+   "scripts/reil_c4_e3a.py": {
+    "bytes": 32311,
+    "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+   },
+   "scripts/reil_c4_h.py": {
+    "bytes": 72864,
+    "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+   },
+   "scripts/reil_c4_hb.py": {
+    "bytes": 85307,
+    "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+   },
+   "scripts/reil_c4_monitor.py": {
+    "bytes": 21546,
+    "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+   },
+   "scripts/reil_c4a_run.py": {
+    "bytes": 137867,
+    "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+   },
+   "scripts/reil_c5_pilot.py": {
+    "bytes": 47164,
+    "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+   },
+   "scripts/reil_p0.py": {
+    "bytes": 23941,
+    "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+   }
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+  "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+ },
+ "start_utc": "2026-12-08T12:52:50.011Z",
+ "t_a0": 517.162160588,
+ "tick_s": 1.0,
+ "times_s": {
+  "child_wait": 28500.0,
+  "clean": 600.0,
+  "measure": 25800.0,
+  "prep": 900.0,
+  "record": 900.0,
+  "remaining_min": 60.0,
+  "unit": 900.0
+ },
+ "units": [
+  "J_V|A0|0",
+  "J_V|A1|0",
+  "J_V|A2|0",
+  "J_D|A0|0",
+  "rho|A0|0",
+  "J_Vs|A0|0",
+  "J_Vs|A1|0",
+  "J_V|A0|1",
+  "J_V|A1|1",
+  "J_V|A2|1",
+  "J_D|A0|1",
+  "rho|A0|1",
+  "J_Vs|A0|1",
+  "J_Vs|A1|1",
+  "J_V|A0|2",
+  "J_V|A1|2",
+  "J_V|A2|2",
+  "J_D|A0|2",
+  "rho|A0|2",
+  "J_Vs|A0|2",
+  "J_Vs|A1|2",
+  "J_V|A0|3",
+  "J_V|A1|3",
+  "J_V|A2|3",
+  "J_D|A0|3",
+  "rho|A0|3",
+  "J_Vs|A0|3",
+  "J_Vs|A1|3",
+  "J_V|A0|4",
+  "J_V|A1|4",
+  "J_V|A2|4",
+  "J_D|A0|4",
+  "rho|A0|4",
+  "J_Vs|A0|4",
+  "J_Vs|A1|4",
+  "J_V|A0|5",
+  "J_V|A1|5",
+  "J_V|A2|5",
+  "J_D|A0|5",
+  "rho|A0|5",
+  "J_Vs|A0|5",
+  "J_Vs|A1|5",
+  "J_V|A0|6",
+  "J_V|A1|6",
+  "J_V|A2|6",
+  "J_D|A0|6",
+  "rho|A0|6",
+  "J_Vs|A0|6",
+  "J_Vs|A1|6",
+  "J_V|A0|7",
+  "J_V|A1|7",
+  "J_V|A2|7",
+  "J_D|A0|7",
+  "rho|A0|7",
+  "J_Vs|A0|7",
+  "J_Vs|A1|7",
+  "J_V|A0|8",
+  "J_V|A1|8",
+  "J_V|A2|8",
+  "J_D|A0|8",
+  "rho|A0|8",
+  "J_Vs|A0|8",
+  "J_Vs|A1|8",
+  "J_V|A0|9",
+  "J_V|A1|9",
+  "J_V|A2|9",
+  "J_D|A0|9",
+  "rho|A0|9",
+  "J_Vs|A0|9",
+  "J_Vs|A1|9",
+  "J_V|A0|10",
+  "J_V|A1|10",
+  "J_V|A2|10",
+  "J_D|A0|10",
+  "rho|A0|10",
+  "J_Vs|A0|10",
+  "J_Vs|A1|10"
+ ],
+ "util_file": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/util_LFP.py",
+ "work": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a",
+ "xlsx": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/LFP_Data.xlsx"
+}

@@ -1,0 +1,618 @@
+{
+ "deadlines": {
+  "D_clean": 26932.013733093,
+  "D_meas": 26332.013733093,
+  "D_prep": 1417.162160588,
+  "D_rec": 27832.013733093,
+  "t_a0": 517.162160588,
+  "t_rec0": 1556.971791713,
+  "t_run0": 532.013733093
+ },
+ "line_errors": [],
+ "prep_exceeded": false,
+ "runner": {
+  "calls": 12,
+  "ok": true,
+  "persistent_stop": null,
+  "problems": [],
+  "supervise_calls": 12,
+  "supervisor_lines": 12
+ },
+ "stage_a": {
+  "called": true,
+  "error": null,
+  "result": {
+   "planned": [
+    "J_V|A0|0",
+    "J_V|A1|0",
+    "J_V|A2|0",
+    "J_D|A0|0",
+    "rho|A0|0",
+    "J_Vs|A0|0",
+    "J_Vs|A1|0",
+    "J_V|A0|1",
+    "J_V|A1|1",
+    "J_V|A2|1",
+    "J_D|A0|1",
+    "rho|A0|1",
+    "J_Vs|A0|1",
+    "J_Vs|A1|1",
+    "J_V|A0|2",
+    "J_V|A1|2",
+    "J_V|A2|2",
+    "J_D|A0|2",
+    "rho|A0|2",
+    "J_Vs|A0|2",
+    "J_Vs|A1|2",
+    "J_V|A0|3",
+    "J_V|A1|3",
+    "J_V|A2|3",
+    "J_D|A0|3",
+    "rho|A0|3",
+    "J_Vs|A0|3",
+    "J_Vs|A1|3",
+    "J_V|A0|4",
+    "J_V|A1|4",
+    "J_V|A2|4",
+    "J_D|A0|4",
+    "rho|A0|4",
+    "J_Vs|A0|4",
+    "J_Vs|A1|4",
+    "J_V|A0|5",
+    "J_V|A1|5",
+    "J_V|A2|5",
+    "J_D|A0|5",
+    "rho|A0|5",
+    "J_Vs|A0|5",
+    "J_Vs|A1|5",
+    "J_V|A0|6",
+    "J_V|A1|6",
+    "J_V|A2|6",
+    "J_D|A0|6",
+    "rho|A0|6",
+    "J_Vs|A0|6",
+    "J_Vs|A1|6",
+    "J_V|A0|7",
+    "J_V|A1|7",
+    "J_V|A2|7",
+    "J_D|A0|7",
+    "rho|A0|7",
+    "J_Vs|A0|7",
+    "J_Vs|A1|7",
+    "J_V|A0|8",
+    "J_V|A1|8",
+    "J_V|A2|8",
+    "J_D|A0|8",
+    "rho|A0|8",
+    "J_Vs|A0|8",
+    "J_Vs|A1|8",
+    "J_V|A0|9",
+    "J_V|A1|9",
+    "J_V|A2|9",
+    "J_D|A0|9",
+    "rho|A0|9",
+    "J_Vs|A0|9",
+    "J_Vs|A1|9",
+    "J_V|A0|10",
+    "J_V|A1|10",
+    "J_V|A2|10",
+    "J_D|A0|10",
+    "rho|A0|10",
+    "J_Vs|A0|10",
+    "J_Vs|A1|10"
+   ],
+   "rho": [
+    {
+     "complete": true,
+     "denominators": [
+      0.007361234051041796,
+      0.009931550701110079
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.010115008594038695,
+      0.012713267335106342
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.011868570993284405,
+      0.014931891898299262
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.04227544688191665,
+      0.01813773515223322
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.018613064194135838,
+      0.04708450912827439
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.011420655632474045,
+      0.04513384922723009
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.012331169328363336,
+      0.043822083107927984
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.018752709216253036,
+      0.04175824675215626
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.015050346061256038,
+      0.05420896612755099
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.009120065050356042,
+      0.020954850119202964
+     ],
+     "status": "DONE"
+    },
+    {
+     "complete": true,
+     "denominators": [
+      0.006835030235804225,
+      0.029740529417673738
+     ],
+     "status": "DONE"
+    }
+   ],
+   "wave1": [
+    "J_V|A0|0",
+    "J_V|A1|0",
+    "J_V|A2|0",
+    "J_D|A0|0",
+    "J_V|A0|1",
+    "J_V|A1|1",
+    "J_V|A2|1",
+    "J_D|A0|1",
+    "J_V|A0|2",
+    "J_V|A1|2",
+    "J_V|A2|2",
+    "J_D|A0|2",
+    "J_V|A0|3",
+    "J_V|A1|3",
+    "J_V|A2|3",
+    "J_D|A0|3",
+    "J_V|A0|4",
+    "J_V|A1|4",
+    "J_V|A2|4",
+    "J_D|A0|4",
+    "J_V|A0|5",
+    "J_V|A1|5",
+    "J_V|A2|5",
+    "J_D|A0|5",
+    "J_V|A0|6",
+    "J_V|A1|6",
+    "J_V|A2|6",
+    "J_D|A0|6",
+    "J_V|A0|7",
+    "J_V|A1|7",
+    "J_V|A2|7",
+    "J_D|A0|7",
+    "J_V|A0|8",
+    "J_V|A1|8",
+    "J_V|A2|8",
+    "J_D|A0|8",
+    "J_V|A0|9",
+    "J_V|A1|9",
+    "J_V|A2|9",
+    "J_D|A0|9",
+    "J_V|A0|10",
+    "J_V|A1|10",
+    "J_V|A2|10",
+    "J_D|A0|10"
+   ]
+  },
+  "stop": null
+ },
+ "supervise_errors": [],
+ "waves": [
+  {
+   "first_unit": "J_V|A0|0",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 5632,
+   "reason": null,
+   "remaining": 25799.885856287,
+   "resources": {
+    "disk_free_min": 24975687680,
+    "disk_new_max": 7058011,
+    "disk_samples": 156,
+    "p6": {
+     "free": 24975683584,
+     "new": 7061709
+    },
+    "rss_max": 971522048,
+    "rss_samples": 15017
+   },
+   "supervise_called": true,
+   "t0": 532.127876806,
+   "t0_utc": "2026-12-08T12:52:50.129Z",
+   "t_return": 1324.893693527,
+   "task_ids": [
+    0,
+    5631
+   ],
+   "wave": 1
+  },
+  {
+   "first_unit": "rho|A0|0",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 25006.80940425,
+   "resources": {
+    "disk_free_min": 24972140544,
+    "disk_new_max": 10607828,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24972140544,
+     "new": 10607828
+    },
+    "rss_max": 1262718976,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1325.204328843,
+   "t0_utc": "2026-12-08T13:06:03.202Z",
+   "t_return": 1340.699565616,
+   "task_ids": [
+    5632,
+    5759
+   ],
+   "wave": 2
+  },
+  {
+   "first_unit": "rho|A0|1",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24991.299754027,
+   "resources": {
+    "disk_free_min": 24971812864,
+    "disk_new_max": 10931577,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971812864,
+     "new": 10931577
+    },
+    "rss_max": 1257459712,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1340.713979066,
+   "t0_utc": "2026-12-08T13:06:18.712Z",
+   "t_return": 1356.265055201,
+   "task_ids": [
+    5760,
+    5887
+   ],
+   "wave": 3
+  },
+  {
+   "first_unit": "rho|A0|2",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24975.737033066,
+   "resources": {
+    "disk_free_min": 24971505664,
+    "disk_new_max": 11240502,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971489280,
+     "new": 11255294
+    },
+    "rss_max": 1257459712,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1356.276700027,
+   "t0_utc": "2026-12-08T13:06:34.275Z",
+   "t_return": 1373.22888693,
+   "task_ids": [
+    5888,
+    6015
+   ],
+   "wave": 4
+  },
+  {
+   "first_unit": "rho|A0|3",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24958.77406459,
+   "resources": {
+    "disk_free_min": 24971214848,
+    "disk_new_max": 11530949,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971165696,
+     "new": 11579023
+    },
+    "rss_max": 1267982336,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1373.239668503,
+   "t0_utc": "2026-12-08T13:06:51.238Z",
+   "t_return": 1393.371848029,
+   "task_ids": [
+    6016,
+    6143
+   ],
+   "wave": 5
+  },
+  {
+   "first_unit": "rho|A0|4",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24938.624687238,
+   "resources": {
+    "disk_free_min": 24970919936,
+    "disk_new_max": 11825081,
+    "disk_samples": 3,
+    "p6": {
+     "free": 24970842112,
+     "new": 11902739
+    },
+    "rss_max": 1257443328,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1393.389045855,
+   "t0_utc": "2026-12-08T13:07:11.387Z",
+   "t_return": 1408.532977089,
+   "task_ids": [
+    6144,
+    6271
+   ],
+   "wave": 6
+  },
+  {
+   "first_unit": "rho|A0|5",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24923.464355276003,
+   "resources": {
+    "disk_free_min": 24970518528,
+    "disk_new_max": 12226248,
+    "disk_samples": 6,
+    "p6": {
+     "free": 24970518528,
+     "new": 12226248
+    },
+    "rss_max": 1257635840,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1408.549377817,
+   "t0_utc": "2026-12-08T13:07:26.547Z",
+   "t_return": 1434.530665337,
+   "task_ids": [
+    6272,
+    6399
+   ],
+   "wave": 7
+  },
+  {
+   "first_unit": "rho|A0|6",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24897.467022834,
+   "resources": {
+    "disk_free_min": 24970199040,
+    "disk_new_max": 12542925,
+    "disk_samples": 6,
+    "p6": {
+     "free": 24970190848,
+     "new": 12550321
+    },
+    "rss_max": 1257385984,
+    "rss_samples": 395
+   },
+   "supervise_called": true,
+   "t0": 1434.546710259,
+   "t0_utc": "2026-12-08T13:07:52.545Z",
+   "t_return": 1462.972182509,
+   "task_ids": [
+    6400,
+    6527
+   ],
+   "wave": 8
+  },
+  {
+   "first_unit": "rho|A0|7",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24869.032363679,
+   "resources": {
+    "disk_free_min": 24969883648,
+    "disk_new_max": 12858234,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24969867264,
+     "new": 12874875
+    },
+    "rss_max": 1257664512,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1462.981369414,
+   "t0_utc": "2026-12-08T13:08:20.979Z",
+   "t_return": 1481.7475948,
+   "task_ids": [
+    6528,
+    6655
+   ],
+   "wave": 9
+  },
+  {
+   "first_unit": "rho|A0|8",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24850.25601488,
+   "resources": {
+    "disk_free_min": 24969523200,
+    "disk_new_max": 13198645,
+    "disk_samples": 7,
+    "p6": {
+     "free": 24969523200,
+     "new": 13198645
+    },
+    "rss_max": 1257562112,
+    "rss_samples": 394
+   },
+   "supervise_called": true,
+   "t0": 1481.757718213,
+   "t0_utc": "2026-12-08T13:08:39.756Z",
+   "t_return": 1512.550008684,
+   "task_ids": [
+    6656,
+    6783
+   ],
+   "wave": 10
+  },
+  {
+   "first_unit": "rho|A0|9",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24819.450526644003,
+   "resources": {
+    "disk_free_min": 24969203712,
+    "disk_new_max": 13515852,
+    "disk_samples": 5,
+    "p6": {
+     "free": 24969199616,
+     "new": 13523248
+    },
+    "rss_max": 1258876928,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1512.563206449,
+   "t0_utc": "2026-12-08T13:09:10.561Z",
+   "t_return": 1535.845101948,
+   "task_ids": [
+    6784,
+    6911
+   ],
+   "wave": 11
+  },
+  {
+   "first_unit": "rho|A0|10",
+   "global_stop_returned": null,
+   "global_stop_supervise": null,
+   "line_error": null,
+   "line_ok": true,
+   "n_post_checks": 0,
+   "n_tasks": 128,
+   "reason": null,
+   "remaining": 24796.159401959,
+   "resources": {
+    "disk_free_min": 24968871936,
+    "disk_new_max": 13847158,
+    "disk_samples": 5,
+    "p6": {
+     "free": 24968871936,
+     "new": 13847158
+    },
+    "rss_max": 1262936064,
+    "rss_samples": 392
+   },
+   "supervise_called": true,
+   "t0": 1535.854331134,
+   "t0_utc": "2026-12-08T13:09:33.852Z",
+   "t_return": 1556.961691427,
+   "task_ids": [
+    6912,
+    7039
+   ],
+   "wave": 12
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "R": 1800,
+ "T_a": 1796734170,
+ "T_end": 1796770170,
+ "allow_s": 28800.0,
+ "argv": [
+  "/usr/bin/python3.11",
+  "-I",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+  "phase_a",
+  "--evidence",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+  "--approval-section",
+  "§167",
+  "--execution-request",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+  "--execution-request-sha256",
+  "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+  "--sources",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+  "--sources-sha256",
+  "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e",
+  "--frame-sources",
+  "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+  "--frame-sources-sha256",
+  "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+ ],
+ "cwd": "/home/user/Yonghoon-DEM-DFT/bms-balancing",
+ "deadline_epoch": 1796763154.283499,
+ "epoch": 1796734354.283499,
+ "kind": "REIL_E113_OUTER_START",
+ "launch_epoch": 1796734354,
+ "launcher": {
+  "expected": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d",
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+  "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+ },
+ "name": "07_phase_a",
+ "outer": {
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/00_outer.py",
+  "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+ },
+ "overall_sha256": "02f5f85eb3bdb1d5401d0160a4514ad12dd79240cae2a0b2ff77400ceaa5c2f7",
+ "pgid": 739,
+ "pid": 739,
+ "ppid": 1,
+ "python": "3.11.18 (main, Oct 26 2026, 15:28:55) [GCC 13.3.0]",
+ "section": "§167",
+ "sid": 739,
+ "step": "phase_a",
+ "utc": "2026-12-08T12:52:34.283Z"
+}

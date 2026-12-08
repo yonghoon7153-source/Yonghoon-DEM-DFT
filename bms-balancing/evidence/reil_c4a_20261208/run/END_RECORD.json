@@ -1,0 +1,542 @@
+{
+ "counts_for_validity": {
+  "plan_units_missing_from_store": [],
+  "row_count_mismatch": 0,
+  "unaccounted_runs": 0,
+  "unaccounted_units": []
+ },
+ "deadlines": {
+  "D_clean": 26932.013733093,
+  "D_meas": 26332.013733093,
+  "D_prep": 1417.162160588,
+  "D_rec": 27832.013733093,
+  "t_a0": 517.162160588,
+  "t_rec0": 1556.971791713,
+  "t_run0": 532.013733093
+ },
+ "experiment": {
+  "executed_runs": 7040,
+  "global_stops": [],
+  "not_run": {
+   "J_Vs|A0|0": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|1": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|10": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|2": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|3": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|4": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|5": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|6": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|7": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|8": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A0|9": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|0": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|1": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|10": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|2": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|3": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|4": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|5": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|6": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|7": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|8": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   },
+   "J_Vs|A1|9": {
+    "category": "NOT_RUN:ENDPOINT_GATE",
+    "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+   }
+  },
+  "note": "실험 결과 — 실행 유효성과 따로 (§5-1) · EXCEEDED_900 은 실험상 중지",
+  "persistent_stop": null,
+  "post_checks": 0,
+  "run_states": {
+   "COMPLETED": 7040
+  },
+  "stage_a": {
+   "called": true,
+   "error": null,
+   "result": {
+    "planned": [
+     "J_V|A0|0",
+     "J_V|A1|0",
+     "J_V|A2|0",
+     "J_D|A0|0",
+     "rho|A0|0",
+     "J_Vs|A0|0",
+     "J_Vs|A1|0",
+     "J_V|A0|1",
+     "J_V|A1|1",
+     "J_V|A2|1",
+     "J_D|A0|1",
+     "rho|A0|1",
+     "J_Vs|A0|1",
+     "J_Vs|A1|1",
+     "J_V|A0|2",
+     "J_V|A1|2",
+     "J_V|A2|2",
+     "J_D|A0|2",
+     "rho|A0|2",
+     "J_Vs|A0|2",
+     "J_Vs|A1|2",
+     "J_V|A0|3",
+     "J_V|A1|3",
+     "J_V|A2|3",
+     "J_D|A0|3",
+     "rho|A0|3",
+     "J_Vs|A0|3",
+     "J_Vs|A1|3",
+     "J_V|A0|4",
+     "J_V|A1|4",
+     "J_V|A2|4",
+     "J_D|A0|4",
+     "rho|A0|4",
+     "J_Vs|A0|4",
+     "J_Vs|A1|4",
+     "J_V|A0|5",
+     "J_V|A1|5",
+     "J_V|A2|5",
+     "J_D|A0|5",
+     "rho|A0|5",
+     "J_Vs|A0|5",
+     "J_Vs|A1|5",
+     "J_V|A0|6",
+     "J_V|A1|6",
+     "J_V|A2|6",
+     "J_D|A0|6",
+     "rho|A0|6",
+     "J_Vs|A0|6",
+     "J_Vs|A1|6",
+     "J_V|A0|7",
+     "J_V|A1|7",
+     "J_V|A2|7",
+     "J_D|A0|7",
+     "rho|A0|7",
+     "J_Vs|A0|7",
+     "J_Vs|A1|7",
+     "J_V|A0|8",
+     "J_V|A1|8",
+     "J_V|A2|8",
+     "J_D|A0|8",
+     "rho|A0|8",
+     "J_Vs|A0|8",
+     "J_Vs|A1|8",
+     "J_V|A0|9",
+     "J_V|A1|9",
+     "J_V|A2|9",
+     "J_D|A0|9",
+     "rho|A0|9",
+     "J_Vs|A0|9",
+     "J_Vs|A1|9",
+     "J_V|A0|10",
+     "J_V|A1|10",
+     "J_V|A2|10",
+     "J_D|A0|10",
+     "rho|A0|10",
+     "J_Vs|A0|10",
+     "J_Vs|A1|10"
+    ],
+    "rho": [
+     {
+      "complete": true,
+      "denominators": [
+       0.007361234051041796,
+       0.009931550701110079
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.010115008594038695,
+       0.012713267335106342
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.011868570993284405,
+       0.014931891898299262
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.04227544688191665,
+       0.01813773515223322
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.018613064194135838,
+       0.04708450912827439
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.011420655632474045,
+       0.04513384922723009
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.012331169328363336,
+       0.043822083107927984
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.018752709216253036,
+       0.04175824675215626
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.015050346061256038,
+       0.05420896612755099
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.009120065050356042,
+       0.020954850119202964
+      ],
+      "status": "DONE"
+     },
+     {
+      "complete": true,
+      "denominators": [
+       0.006835030235804225,
+       0.029740529417673738
+      ],
+      "status": "DONE"
+     }
+    ],
+    "wave1": [
+     "J_V|A0|0",
+     "J_V|A1|0",
+     "J_V|A2|0",
+     "J_D|A0|0",
+     "J_V|A0|1",
+     "J_V|A1|1",
+     "J_V|A2|1",
+     "J_D|A0|1",
+     "J_V|A0|2",
+     "J_V|A1|2",
+     "J_V|A2|2",
+     "J_D|A0|2",
+     "J_V|A0|3",
+     "J_V|A1|3",
+     "J_V|A2|3",
+     "J_D|A0|3",
+     "J_V|A0|4",
+     "J_V|A1|4",
+     "J_V|A2|4",
+     "J_D|A0|4",
+     "J_V|A0|5",
+     "J_V|A1|5",
+     "J_V|A2|5",
+     "J_D|A0|5",
+     "J_V|A0|6",
+     "J_V|A1|6",
+     "J_V|A2|6",
+     "J_D|A0|6",
+     "J_V|A0|7",
+     "J_V|A1|7",
+     "J_V|A2|7",
+     "J_D|A0|7",
+     "J_V|A0|8",
+     "J_V|A1|8",
+     "J_V|A2|8",
+     "J_D|A0|8",
+     "J_V|A0|9",
+     "J_V|A1|9",
+     "J_V|A2|9",
+     "J_D|A0|9",
+     "J_V|A0|10",
+     "J_V|A1|10",
+     "J_V|A2|10",
+     "J_D|A0|10"
+    ]
+   },
+   "stop": null
+  },
+  "unfit_units": 0,
+  "unit_classes": {
+   "미완 (기타)": 0,
+   "미착수": 0,
+   "완료": 55,
+   "착수 뒤 중단": 0
+  },
+  "unit_verdicts": {
+   "J_D|A0|0": "WITHIN_900",
+   "J_D|A0|1": "WITHIN_900",
+   "J_D|A0|10": "WITHIN_900",
+   "J_D|A0|2": "WITHIN_900",
+   "J_D|A0|3": "WITHIN_900",
+   "J_D|A0|4": "WITHIN_900",
+   "J_D|A0|5": "WITHIN_900",
+   "J_D|A0|6": "WITHIN_900",
+   "J_D|A0|7": "WITHIN_900",
+   "J_D|A0|8": "WITHIN_900",
+   "J_D|A0|9": "WITHIN_900",
+   "J_V|A0|0": "WITHIN_900",
+   "J_V|A0|1": "WITHIN_900",
+   "J_V|A0|10": "WITHIN_900",
+   "J_V|A0|2": "WITHIN_900",
+   "J_V|A0|3": "WITHIN_900",
+   "J_V|A0|4": "WITHIN_900",
+   "J_V|A0|5": "WITHIN_900",
+   "J_V|A0|6": "WITHIN_900",
+   "J_V|A0|7": "WITHIN_900",
+   "J_V|A0|8": "WITHIN_900",
+   "J_V|A0|9": "WITHIN_900",
+   "J_V|A1|0": "WITHIN_900",
+   "J_V|A1|1": "WITHIN_900",
+   "J_V|A1|10": "WITHIN_900",
+   "J_V|A1|2": "WITHIN_900",
+   "J_V|A1|3": "WITHIN_900",
+   "J_V|A1|4": "WITHIN_900",
+   "J_V|A1|5": "WITHIN_900",
+   "J_V|A1|6": "WITHIN_900",
+   "J_V|A1|7": "WITHIN_900",
+   "J_V|A1|8": "WITHIN_900",
+   "J_V|A1|9": "WITHIN_900",
+   "J_V|A2|0": "WITHIN_900",
+   "J_V|A2|1": "WITHIN_900",
+   "J_V|A2|10": "WITHIN_900",
+   "J_V|A2|2": "WITHIN_900",
+   "J_V|A2|3": "WITHIN_900",
+   "J_V|A2|4": "WITHIN_900",
+   "J_V|A2|5": "WITHIN_900",
+   "J_V|A2|6": "WITHIN_900",
+   "J_V|A2|7": "WITHIN_900",
+   "J_V|A2|8": "WITHIN_900",
+   "J_V|A2|9": "WITHIN_900",
+   "rho|A0|0": "WITHIN_900",
+   "rho|A0|1": "WITHIN_900",
+   "rho|A0|10": "WITHIN_900",
+   "rho|A0|2": "WITHIN_900",
+   "rho|A0|3": "WITHIN_900",
+   "rho|A0|4": "WITHIN_900",
+   "rho|A0|5": "WITHIN_900",
+   "rho|A0|6": "WITHIN_900",
+   "rho|A0|7": "WITHIN_900",
+   "rho|A0|8": "WITHIN_900",
+   "rho|A0|9": "WITHIN_900"
+  }
+ },
+ "handoff": {
+  "excluded": {},
+  "units": [
+   "J_D|A0|0",
+   "J_D|A0|1",
+   "J_D|A0|10",
+   "J_D|A0|2",
+   "J_D|A0|3",
+   "J_D|A0|4",
+   "J_D|A0|5",
+   "J_D|A0|6",
+   "J_D|A0|7",
+   "J_D|A0|8",
+   "J_D|A0|9",
+   "J_V|A0|0",
+   "J_V|A0|1",
+   "J_V|A0|10",
+   "J_V|A0|2",
+   "J_V|A0|3",
+   "J_V|A0|4",
+   "J_V|A0|5",
+   "J_V|A0|6",
+   "J_V|A0|7",
+   "J_V|A0|8",
+   "J_V|A0|9",
+   "J_V|A1|0",
+   "J_V|A1|1",
+   "J_V|A1|10",
+   "J_V|A1|2",
+   "J_V|A1|3",
+   "J_V|A1|4",
+   "J_V|A1|5",
+   "J_V|A1|6",
+   "J_V|A1|7",
+   "J_V|A1|8",
+   "J_V|A1|9",
+   "J_V|A2|0",
+   "J_V|A2|1",
+   "J_V|A2|10",
+   "J_V|A2|2",
+   "J_V|A2|3",
+   "J_V|A2|4",
+   "J_V|A2|5",
+   "J_V|A2|6",
+   "J_V|A2|7",
+   "J_V|A2|8",
+   "J_V|A2|9",
+   "rho|A0|0",
+   "rho|A0|1",
+   "rho|A0|10",
+   "rho|A0|2",
+   "rho|A0|3",
+   "rho|A0|4",
+   "rho|A0|5",
+   "rho|A0|6",
+   "rho|A0|7",
+   "rho|A0|8",
+   "rho|A0|9"
+  ]
+ },
+ "kind": "REIL C4-A run-a END_RECORD (단계 안의 마지막 쓰기)",
+ "pre": {
+  "ok": true,
+  "problems": []
+ },
+ "prep_exceeded": false,
+ "records_before_end": {
+  "expected": [
+   "COUNTS.json",
+   "END_RECORD.json",
+   "HEADER.json",
+   "IDENTITY.json",
+   "OPERATION.json",
+   "RESOURCES.json",
+   "ROWS_A.json",
+   "ROW_INTEGRITY_A.json",
+   "RULE_A.json",
+   "STORE_A.json",
+   "SUPERVISOR_A.jsonl",
+   "WARNINGS.json"
+  ],
+  "file_set_ok": true,
+  "files": {
+   "COUNTS.json": "c76f224ddc3bd1e1378a266b1ceec383bf5b9ad15dc1b95799bf9078e1c5384a",
+   "HEADER.json": "2b5f2dde7c44d4da7036555d57cdd76d85f3073edd4792a37d9079aaad987cc2",
+   "IDENTITY.json": "ede801e554f9ca1aa3e9585b64e95621ae9dada24c0a4ff1f643bab0545ab23c",
+   "OPERATION.json": "a46a2255b0eb831604adfe9498648ef4fea436c767d24ddd719c58f03e57783b",
+   "RESOURCES.json": "e772410892a01e6531f2513bbb73cab65408d7daa61a2d61a5547002dc5da6b4",
+   "ROWS_A.json": "c84a6be7f95116b218ca1125f4f7c8ea941104ef701562c93a0c993cad30212d",
+   "ROW_INTEGRITY_A.json": "583c23b8f9065e1eb549b61e802d331d9da3920e8b41a8d84888f48f27d24b81",
+   "RULE_A.json": "e065518add7f5c23849024bbc77763b597fe7bf6f5fb3acd56861cb5d7b9967a",
+   "STORE_A.json": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d",
+   "WARNINGS.json": "de246991c75468163415654508e7732cd649d5c3ff3754ca1528aec936001541"
+  },
+  "names": [
+   "COUNTS.json",
+   "HEADER.json",
+   "IDENTITY.json",
+   "OPERATION.json",
+   "RESOURCES.json",
+   "ROWS_A.json",
+   "ROW_INTEGRITY_A.json",
+   "RULE_A.json",
+   "STORE_A.json",
+   "SUPERVISOR_A.jsonl",
+   "WARNINGS.json"
+  ],
+  "record_state": "COMPLETE"
+ },
+ "row_integrity_ok": true,
+ "runner": {
+  "calls": 12,
+  "line_errors": [],
+  "ok": true,
+  "persistent_stop": null,
+  "problems": [],
+  "supervise_calls": 12,
+  "supervise_errors": [],
+  "supervisor_lines": 12
+ },
+ "schema": "reil-c4a-end-record-v1",
+ "stderr_bytes_at_end": {
+  "bytes": 9526048,
+  "note": "run-a 끝 기록 시점 (최종 아님) — 최종 크기는 launcher_a meta (확인 ④)",
+  "regular_file": true
+ },
+ "store_publish": {
+  "bytes": 13224168,
+  "error": null,
+  "ok": true,
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208/run/STORE_A.json",
+  "sha256": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d"
+ },
+ "validity": {
+  "reasons": [],
+  "valid": true
+ },
+ "validity_scope": "끝 기록 직전 판정 — END_RECORD 자신의 쓰기 · 그 뒤 같은 루트 재측정 (확인 ③) 은 run-a 반환 (stdout) 의 최종 판정에 · 확인 ④ · ⑤ 는 launcher_a · 판정기",
+ "waves": 12
+}

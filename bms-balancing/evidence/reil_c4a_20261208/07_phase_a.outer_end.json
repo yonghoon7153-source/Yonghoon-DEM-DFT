@@ -1,0 +1,13 @@
+{
+ "end_snapshot_epoch": 1796735398.297152,
+ "kind": "REIL_E113_OUTER_END",
+ "launcher_exit_epoch": 1796735398.2970858,
+ "launcher_pid": 741,
+ "name": "07_phase_a",
+ "note": "end_snapshot_epoch 는 이 파일을 쓰기 직전의 값이다 — 그 뒤 이 파일 · outer_rc 의 게시 완료를 증명하지 않는다",
+ "rc": 0,
+ "returncode": 0,
+ "start_sha256": "5065b411d335cc163c8b0ca81e59272ded73c4c401e5f6b65d1201805ecf23a8",
+ "step": "phase_a",
+ "utc": "2026-12-08T13:09:58.297Z"
+}

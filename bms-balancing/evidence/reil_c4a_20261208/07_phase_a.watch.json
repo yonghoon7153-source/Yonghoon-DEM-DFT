@@ -1,0 +1,17 @@
+{
+ "begin_sha256": "e695ff583a2e6e87a251e1f48c457739b34a57895dec79c8c9085ae1eaccc472",
+ "deadline_epoch": 1796763154.283499,
+ "end_sha256": "f2539106d80527a9857af75427a21ce54d316f151e676499b279496487c77e19",
+ "end_snapshot_epoch": 1796735398.297152,
+ "k": 1,
+ "kind": "REIL_E113_WATCH",
+ "launcher_exit_epoch": 1796735398.2970858,
+ "name": "07_phase_a",
+ "observed_epoch": 1796735401.992685,
+ "rc": 0,
+ "start_sha256": "5065b411d335cc163c8b0ca81e59272ded73c4c401e5f6b65d1201805ecf23a8",
+ "state": "published",
+ "step": "phase_a",
+ "utc": "2026-12-08T13:10:01.992Z",
+ "wrapper_pid": 739
+}

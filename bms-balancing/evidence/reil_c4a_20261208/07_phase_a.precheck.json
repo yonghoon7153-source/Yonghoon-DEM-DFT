@@ -1,0 +1,528 @@
+{
+ "approval": {
+  "approval": {
+   "decision": "APPROVED",
+   "execution_request": {
+    "path": "docs/REIL_C4A_EXEC_REQUEST_v2_20261208.md",
+    "sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce"
+   },
+   "kind": "C4A_EXECUTION",
+   "scope": "C4-A phase_a 실자료 실행 1 회",
+   "user_text": "ㄱㄱ"
+  },
+  "binding": {
+   "approval_scope": "C4-A phase_a 실자료 실행 1 회",
+   "disk_every_s": 5.0,
+   "inputs": {
+    "ARRAYS_MANIFEST.json": {
+     "bytes": 495,
+     "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+    },
+    "C6_MANIFEST.json": {
+     "bytes": 954,
+     "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    },
+    "E3A_AGGREGATE.json": {
+     "bytes": 291,
+     "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+    },
+    "E3A_END_RECORD.json": {
+     "bytes": 639,
+     "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+    },
+    "E3A_HEADER.json": {
+     "bytes": 11965,
+     "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+    },
+    "E3A_IDENTITY.json": {
+     "bytes": 6997,
+     "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+    },
+    "E3A_OPERATION.json": {
+     "bytes": 615,
+     "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+    },
+    "E3A_RESOURCES.json": {
+     "bytes": 172480,
+     "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+    },
+    "E3A_ROWS.json": {
+     "bytes": 791178,
+     "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+    },
+    "E3A_RULE.json": {
+     "bytes": 8904,
+     "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+    },
+    "LFP_Data.xlsx": {
+     "bytes": 10841377,
+     "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+    },
+    "P0_RESULT.json": {
+     "bytes": 127971,
+     "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+    },
+    "util_LFP.py": {
+     "bytes": 33754,
+     "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+    }
+   },
+   "limits_a": {
+    "disk_free": 5368709120,
+    "disk_gap": 15.0,
+    "disk_new": 1073741824,
+    "grace": 20.0,
+    "rss": 4294967296,
+    "rss_gap": 5.0
+   },
+   "n_workers": 4,
+   "paths": {
+    "data": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data",
+    "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+    "work": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a"
+   },
+   "sources_a": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+    "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+   },
+   "sources_a_frame": {
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+    "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+   },
+   "tick_s": 1.0,
+   "times_s": {
+    "child_wait": 28500.0,
+    "clean": 600.0,
+    "measure": 25800.0,
+    "prep": 900.0,
+    "record": 900.0,
+    "remaining_min": 60.0,
+    "unit": 900.0
+   }
+  },
+  "ledger_sha256": "15c698c9f79cc04b34b8dc496b92e48f38e3971875524c9c3d30af46cfdaef31",
+  "request_sha256": "cb13b1e589a4da33e5220d300d1e51eb5a28bb9dcd1cacbe2e7014dbce216fce",
+  "section_sha256": "995faa4590fbfccde3afc5b2703f7e9cc5fa3b7fd08fdf3663d3cec607f13d54"
+ },
+ "approval_problems": [],
+ "consumed": {
+  "disk_every_s": 5.0,
+  "inputs": {
+   "ARRAYS_MANIFEST.json": {
+    "bytes": 495,
+    "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+   },
+   "C6_MANIFEST.json": {
+    "bytes": 954,
+    "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+   },
+   "E3A_AGGREGATE.json": {
+    "bytes": 291,
+    "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+   },
+   "E3A_END_RECORD.json": {
+    "bytes": 639,
+    "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+   },
+   "E3A_HEADER.json": {
+    "bytes": 11965,
+    "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+   },
+   "E3A_IDENTITY.json": {
+    "bytes": 6997,
+    "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+   },
+   "E3A_OPERATION.json": {
+    "bytes": 615,
+    "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+   },
+   "E3A_RESOURCES.json": {
+    "bytes": 172480,
+    "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+   },
+   "E3A_ROWS.json": {
+    "bytes": 791178,
+    "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+   },
+   "E3A_RULE.json": {
+    "bytes": 8904,
+    "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+   },
+   "LFP_Data.xlsx": {
+    "bytes": 10841377,
+    "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+   },
+   "P0_RESULT.json": {
+    "bytes": 127971,
+    "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+   },
+   "util_LFP.py": {
+    "bytes": 33754,
+    "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+   }
+  },
+  "limits_a": {
+   "disk_free": 5368709120,
+   "disk_gap": 15.0,
+   "disk_new": 1073741824,
+   "grace": 20.0,
+   "rss": 4294967296,
+   "rss_gap": 5.0
+  },
+  "n_workers": 4,
+  "paths": {
+   "data": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data",
+   "evidence": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_20261208",
+   "work": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a"
+  },
+  "sources_a": {
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+   "sha256": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+  },
+  "sources_a_frame": {
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+   "sha256": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+  },
+  "tick_s": 1.0,
+  "times_s": {
+   "child_wait": 28500.0,
+   "clean": 600.0,
+   "measure": 25800.0,
+   "prep": 900.0,
+   "record": 900.0,
+   "remaining_min": 60.0,
+   "unit": 900.0
+  }
+ },
+ "data": {
+  "LFP_Data.xlsx": {
+   "bytes": 10841377,
+   "expected": {
+    "bytes": 10841377,
+    "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+   },
+   "ok": true,
+   "path": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/LFP_Data.xlsx",
+   "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+  },
+  "util_LFP.py": {
+   "bytes": 33754,
+   "expected": {
+    "bytes": 33754,
+    "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+   },
+   "ok": true,
+   "path": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4e1/data/util_LFP.py",
+   "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+  }
+ },
+ "extra_executed": {
+  "bms-balancing/scripts/reil_c6_profile.py": {
+   "bytes": 15915,
+   "expected": {
+    "bytes": 15915,
+    "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c6_profile.py",
+   "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+  },
+  "degradation-degeneracy/tools/env_profile.py": {
+   "bytes": 22333,
+   "expected": {
+    "bytes": 22333,
+    "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/degradation-degeneracy/tools/env_profile.py",
+   "sha256": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563"
+  }
+ },
+ "frame": {
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A_FRAME.json",
+  "rows": {
+   "docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt": {
+    "bytes": 11793,
+    "expected": {
+     "bytes": 11793,
+     "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+    },
+    "ok": true,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_END_WRITER_DRAFT_v3_20261208.py.txt",
+    "sha256": "bfe8c3f3448c029bd02293a8f01388a5861c13b8145d432b3de8793ef1dfc2cd"
+   },
+   "docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt": {
+    "bytes": 46813,
+    "expected": {
+     "bytes": 46813,
+     "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+    },
+    "ok": true,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt",
+    "sha256": "7ba6551e58ca0e8a29a8388bf939fe9e1972b1ef2733fad7f0d9ea4f57841564"
+   },
+   "docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt": {
+    "bytes": 42583,
+    "expected": {
+     "bytes": 42583,
+     "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+    },
+    "ok": true,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt",
+    "sha256": "609dbc4683e05dcdaae1fa48dc34443a492e16d44c558699d4cfe8f5f6405b4c"
+   },
+   "scripts/reil_c4a_launch.py": {
+    "bytes": 74614,
+    "expected": {
+     "bytes": 74614,
+     "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+    },
+    "ok": true,
+    "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_launch.py",
+    "sha256": "69f996ae81fb1f469e1f7e1739e7a5f6f298f7c3f3ec62bb6cdd46a95c5c442d"
+   }
+  },
+  "sha256_arg": "bf873b2d158de2fa224fe4b06bb9734ae54ea16c42db027e5e02999082404278"
+ },
+ "git": "/usr/bin/git",
+ "inputs": {
+  "ARRAYS_MANIFEST.json": {
+   "bytes": 495,
+   "sha256": "861c33aceb40befd3f707f2aa0b53fe159031f75766e91fff765666254d8b06c"
+  },
+  "C6_MANIFEST.json": {
+   "bytes": 954,
+   "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+  },
+  "E3A_AGGREGATE.json": {
+   "bytes": 291,
+   "sha256": "f18f4bd3a571c82dc874f7f2457721b27e55666ebc01bcdffbdacef24da88142"
+  },
+  "E3A_END_RECORD.json": {
+   "bytes": 639,
+   "sha256": "2cc15f15a85633b63c34ab8765fc04328e9a830b9014e80eb0c499dd53ed9c42"
+  },
+  "E3A_HEADER.json": {
+   "bytes": 11965,
+   "sha256": "da282ecc6c5f015094024b8faafd7613cf5b8ea97f97e91c812db758575306ec"
+  },
+  "E3A_IDENTITY.json": {
+   "bytes": 6997,
+   "sha256": "ebc34350575a35f31032a7d3651d487a0ed6f108e8be17847cfd34487b7a205e"
+  },
+  "E3A_OPERATION.json": {
+   "bytes": 615,
+   "sha256": "8f5194a72b6204ce1b5f4b1ad421800bf8b9646d945dc418ddd1452736c8116c"
+  },
+  "E3A_RESOURCES.json": {
+   "bytes": 172480,
+   "sha256": "f6c4e10cb67cb202f9c459530a834646f444d95389f79b56abf8d0a4ee37db37"
+  },
+  "E3A_ROWS.json": {
+   "bytes": 791178,
+   "sha256": "2a8e53c981993841ae19aeb8feab4938c52aa53600b891a40b1f61c8a6452aa6"
+  },
+  "E3A_RULE.json": {
+   "bytes": 8904,
+   "sha256": "ae802272ee99d6fac7ee2fa63b27c0376c9851b076e226bed99e394114aef02c"
+  },
+  "LFP_Data.xlsx": {
+   "bytes": 10841377,
+   "sha256": "fd50e09542be7adb2270963d65a6e7b5ccae1473a512f68462c2dd419d620ee1"
+  },
+  "P0_RESULT.json": {
+   "bytes": 127971,
+   "sha256": "3875e65092b38c9b08c907926bd8d1f4ee25674c97c28b5ada935e9027d12a90"
+  },
+  "util_LFP.py": {
+   "bytes": 33754,
+   "sha256": "3c19e45ef8a64ce67cda1f623551e758d4c0f67086bbae02b978428d78de1c76"
+  }
+ },
+ "modules": {
+  "scripts/reil_c4_e3a.py": {
+   "bytes": 32311,
+   "expected": {
+    "bytes": 32311,
+    "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_e3a.py",
+   "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+  },
+  "scripts/reil_c4_h.py": {
+   "bytes": 72864,
+   "expected": {
+    "bytes": 72864,
+    "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py",
+   "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+  },
+  "scripts/reil_c4_hb.py": {
+   "bytes": 85307,
+   "expected": {
+    "bytes": 85307,
+    "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_hb.py",
+   "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+  },
+  "scripts/reil_c4_monitor.py": {
+   "bytes": 21546,
+   "expected": {
+    "bytes": 21546,
+    "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_monitor.py",
+   "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+  },
+  "scripts/reil_c4a_run.py": {
+   "bytes": 137867,
+   "expected": {
+    "bytes": 137867,
+    "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4a_run.py",
+   "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+  },
+  "scripts/reil_c5_pilot.py": {
+   "bytes": 47164,
+   "expected": {
+    "bytes": 47164,
+    "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c5_pilot.py",
+   "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+  },
+  "scripts/reil_p0.py": {
+   "bytes": 23941,
+   "expected": {
+    "bytes": 23941,
+    "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+   },
+   "ok": true,
+   "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_p0.py",
+   "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+  }
+ },
+ "ok": true,
+ "probe": {
+  "dont_write_bytecode": 1,
+  "executable": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/bin/python",
+  "ignore_environment": 1,
+  "isolated": 1,
+  "meta_path": [
+   "_distutils_hack.DistutilsMetaFinder",
+   "_frozen_importlib.BuiltinImporter",
+   "_frozen_importlib.FrozenImporter",
+   "_frozen_importlib_external.PathFinder"
+  ],
+  "no_user_site": 1,
+  "path": [
+   "/usr/lib/python311.zip",
+   "/usr/lib/python3.11",
+   "/usr/lib/python3.11/lib-dynload",
+   "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv/lib/python3.11/site-packages"
+  ],
+  "prefix": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/reil_env18/venv",
+  "pycache_prefix": "/tmp/claude-0/-home-user-Yonghoon-DEM-DFT/b881d255-9513-5adc-9b14-3c0be18d7ad6/scratchpad/c4a/pycache/07_phase_a",
+  "safe_path": true,
+  "sitecustomize": "/usr/lib/python3.11/sitecustomize.py",
+  "specs": {
+   "scripts": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": null,
+    "locations": [
+     "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts"
+    ],
+    "origin": null
+   },
+   "scripts.reil_c4_e3a": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": "_frozen_importlib_external.SourceFileLoader",
+    "locations": null,
+    "origin": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_e3a.py"
+   },
+   "scripts.reil_c4_h": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": "_frozen_importlib_external.SourceFileLoader",
+    "locations": null,
+    "origin": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_h.py"
+   },
+   "scripts.reil_c4_hb": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": "_frozen_importlib_external.SourceFileLoader",
+    "locations": null,
+    "origin": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_hb.py"
+   },
+   "scripts.reil_c4_monitor": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": "_frozen_importlib_external.SourceFileLoader",
+    "locations": null,
+    "origin": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c4_monitor.py"
+   },
+   "scripts.reil_c5_pilot": {
+    "finder": "_frozen_importlib_external.PathFinder",
+    "found": true,
+    "loader": "_frozen_importlib_external.SourceFileLoader",
+    "locations": null,
+    "origin": "/home/user/Yonghoon-DEM-DFT/bms-balancing/scripts/reil_c5_pilot.py"
+   }
+  },
+  "version": "3.11.18 (main, Oct 26 2026, 15:28:55) [GCC 13.3.0]"
+ },
+ "problems": [],
+ "seal_lock": {
+  "lock_first_line": "# REIL C6 lock — 버리는 venv 의 site-packages 만 (degradation-degeneracy/tools/env_profile.py measure() · 그 파일 sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563)",
+  "lock_sha256": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59",
+  "manifest_lock_entry": "d550457a0bfb782e278200b957f39e6ef9daac8fd48680e2e1888b4caff7de59",
+  "manifest_sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+ },
+ "sources": {
+  "entries": {
+   "scripts/reil_c4_e3a.py": {
+    "bytes": 32311,
+    "sha256": "33b855378fb76634eb314f8cfb0428151ce1ec8b9045bc8447d8e17354a41ac3"
+   },
+   "scripts/reil_c4_h.py": {
+    "bytes": 72864,
+    "sha256": "7c614cd1a5d2e8e1720339385b63f235c4fa328a7b25a53e094c689a82e9209a"
+   },
+   "scripts/reil_c4_hb.py": {
+    "bytes": 85307,
+    "sha256": "8b8477238290cb35491c060b231031b79b277098bae1c0e7e48621d720a5aa9d"
+   },
+   "scripts/reil_c4_monitor.py": {
+    "bytes": 21546,
+    "sha256": "e6ef8ff617342393a9d3a45c98751b563a3f1e9871c6fa3b540b47f4bfbc071b"
+   },
+   "scripts/reil_c4a_run.py": {
+    "bytes": 137867,
+    "sha256": "90319a15ad36d1ea90f884d23b6d06a6e4cc024f3a1cf0e9e35039e9a0851d4d"
+   },
+   "scripts/reil_c5_pilot.py": {
+    "bytes": 47164,
+    "sha256": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6"
+   },
+   "scripts/reil_p0.py": {
+    "bytes": 23941,
+    "sha256": "793b326ebf86a6db3b855d828aff4d6b6dddc824bed8d00f4161537b1cc06e3a"
+   }
+  },
+  "path": "/home/user/Yonghoon-DEM-DFT/bms-balancing/evidence/reil_c4a_impl_20261208/d/sources/SOURCES_A.json",
+  "sha256_arg": "a2f7169e5b3eb789d20b8b9878bd776826d87f83fa1b45c512f70ce3d3c5953e"
+ },
+ "step": "phase_a",
+ "utc": "2026-12-08T12:52:34.542Z"
+}

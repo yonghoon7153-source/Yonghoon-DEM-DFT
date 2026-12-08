@@ -1,0 +1,18 @@
+{
+ "distinct_truncated_keys": {
+  "label": "잘린 키 (≤ 240 B) 기준 고유 수",
+  "value": 3
+ },
+ "keys": {
+  "RuntimeWarning: divide by zero encountered in divide": 7040,
+  "RuntimeWarning: invalid value encountered in add": 7040,
+  "RuntimeWarning: invalid value encountered in divide": 7040
+ },
+ "keys_overflow": 0,
+ "max_keys": 50,
+ "n_total_sum": 15968736,
+ "n_truncated_sum": 0,
+ "reeval_warnings": "미집계 (stderr)",
+ "rows_inexact": 0,
+ "scope": "행마다 저장된 키 (≤ 20) 에서 관측한 키 — 재평가 경고 · 잘려 합쳐진 원문은 모른다 · 원문 고유 수나 전체 경고의 유형별 수가 아니다"
+}

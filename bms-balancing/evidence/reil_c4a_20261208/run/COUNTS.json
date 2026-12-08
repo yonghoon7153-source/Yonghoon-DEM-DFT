@@ -1,0 +1,134 @@
+{
+ "identities": {
+  "runs": true,
+  "units": true
+ },
+ "not_run": {
+  "J_Vs|A0|0": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|1": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|10": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|2": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|3": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|4": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|5": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|6": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|7": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|8": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A0|9": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|0": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|1": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|10": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|2": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|3": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|4": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|5": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|6": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|7": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|8": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  },
+  "J_Vs|A1|9": {
+   "category": "NOT_RUN:ENDPOINT_GATE",
+   "reason": "P0 끝점 수용 아님 → 그 셀 H4 UNFIT (부속 A §4-3) — 적용 가능성 실패이지 반증이 아니다"
+  }
+ },
+ "plan_counts": {
+  "not_run_b_units": {},
+  "phase_a": {
+   "executed_runs": 7040,
+   "global_stops": [],
+   "identity": {
+    "runs": "planned_runs = Σ run_states + row_count_mismatch + not_run_runs + unaccounted_runs",
+    "units": "planned_units = run_units + Σ not_run + |unaccounted_units| · run_units = Σ unit_classes"
+   },
+   "not_run": {
+    "NOT_RUN:ENDPOINT_GATE": 22
+   },
+   "not_run_runs": 2816,
+   "note": "이 기록이 본 단위의 계획 · 실행 · 미실행이다. 건조의 끝점 게이트만 반영한 계획 수 (7,040) 는 실행 가능 수 · 완료 수가 아니며, J_D 마스크 · ρ 선행 · UNFIT 은 여기서 따로 센다. run_units 는 작업을 만든 단위다 (완료와 같은 뜻이 아니다 — unit_classes 로 나눈다)",
+   "planned_runs": 9856,
+   "planned_units": 77,
+   "row_count_mismatch": 0,
+   "run_states": {
+    "COMPLETED": 7040
+   },
+   "run_units": 55,
+   "unaccounted_runs": 0,
+   "unaccounted_units": [],
+   "unfit_units": 0,
+   "unit_classes": {
+    "미완 (기타)": 0,
+    "미착수": 0,
+    "완료": 55,
+    "착수 뒤 중단": 0
+   }
+  },
+  "phase_b": {},
+  "unresolved": {
+   "NOT_FOUND": 0,
+   "실패": 0,
+   "초과": 0
+  }
+ }
+}

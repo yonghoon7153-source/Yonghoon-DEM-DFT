@@ -1,0 +1,181 @@
+{
+ "limits_a": {
+  "disk_free": 5368709120,
+  "disk_gap": 15.0,
+  "disk_new": 1073741824,
+  "grace": 20.0,
+  "rss": 4294967296,
+  "rss_gap": 5.0
+ },
+ "note": "표본 원문은 SUPERVISOR_A.jsonl 의 samples · 끝 재측정 (확인 ③) 은 run-a 반환의 record.output_bytes_after",
+ "waves": [
+  {
+   "resources": {
+    "disk_free_min": 24975687680,
+    "disk_new_max": 7058011,
+    "disk_samples": 156,
+    "p6": {
+     "free": 24975683584,
+     "new": 7061709
+    },
+    "rss_max": 971522048,
+    "rss_samples": 15017
+   },
+   "wave": 1
+  },
+  {
+   "resources": {
+    "disk_free_min": 24972140544,
+    "disk_new_max": 10607828,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24972140544,
+     "new": 10607828
+    },
+    "rss_max": 1262718976,
+    "rss_samples": 392
+   },
+   "wave": 2
+  },
+  {
+   "resources": {
+    "disk_free_min": 24971812864,
+    "disk_new_max": 10931577,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971812864,
+     "new": 10931577
+    },
+    "rss_max": 1257459712,
+    "rss_samples": 392
+   },
+   "wave": 3
+  },
+  {
+   "resources": {
+    "disk_free_min": 24971505664,
+    "disk_new_max": 11240502,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971489280,
+     "new": 11255294
+    },
+    "rss_max": 1257459712,
+    "rss_samples": 392
+   },
+   "wave": 4
+  },
+  {
+   "resources": {
+    "disk_free_min": 24971214848,
+    "disk_new_max": 11530949,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24971165696,
+     "new": 11579023
+    },
+    "rss_max": 1267982336,
+    "rss_samples": 392
+   },
+   "wave": 5
+  },
+  {
+   "resources": {
+    "disk_free_min": 24970919936,
+    "disk_new_max": 11825081,
+    "disk_samples": 3,
+    "p6": {
+     "free": 24970842112,
+     "new": 11902739
+    },
+    "rss_max": 1257443328,
+    "rss_samples": 392
+   },
+   "wave": 6
+  },
+  {
+   "resources": {
+    "disk_free_min": 24970518528,
+    "disk_new_max": 12226248,
+    "disk_samples": 6,
+    "p6": {
+     "free": 24970518528,
+     "new": 12226248
+    },
+    "rss_max": 1257635840,
+    "rss_samples": 392
+   },
+   "wave": 7
+  },
+  {
+   "resources": {
+    "disk_free_min": 24970199040,
+    "disk_new_max": 12542925,
+    "disk_samples": 6,
+    "p6": {
+     "free": 24970190848,
+     "new": 12550321
+    },
+    "rss_max": 1257385984,
+    "rss_samples": 395
+   },
+   "wave": 8
+  },
+  {
+   "resources": {
+    "disk_free_min": 24969883648,
+    "disk_new_max": 12858234,
+    "disk_samples": 4,
+    "p6": {
+     "free": 24969867264,
+     "new": 12874875
+    },
+    "rss_max": 1257664512,
+    "rss_samples": 392
+   },
+   "wave": 9
+  },
+  {
+   "resources": {
+    "disk_free_min": 24969523200,
+    "disk_new_max": 13198645,
+    "disk_samples": 7,
+    "p6": {
+     "free": 24969523200,
+     "new": 13198645
+    },
+    "rss_max": 1257562112,
+    "rss_samples": 394
+   },
+   "wave": 10
+  },
+  {
+   "resources": {
+    "disk_free_min": 24969203712,
+    "disk_new_max": 13515852,
+    "disk_samples": 5,
+    "p6": {
+     "free": 24969199616,
+     "new": 13523248
+    },
+    "rss_max": 1258876928,
+    "rss_samples": 392
+   },
+   "wave": 11
+  },
+  {
+   "resources": {
+    "disk_free_min": 24968871936,
+    "disk_new_max": 13847158,
+    "disk_samples": 5,
+    "p6": {
+     "free": 24968871936,
+     "new": 13847158
+    },
+    "rss_max": 1262936064,
+    "rss_samples": 392
+   },
+   "wave": 12
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "epoch": 1796734361.9322243,
+ "k": 1,
+ "kind": "REIL_E113_WATCH_BEGIN",
+ "launch_epoch": 1796734354,
+ "name": "07_phase_a",
+ "pid": 773,
+ "prev_sha256": null,
+ "slice_s": 6600.0,
+ "step": "phase_a",
+ "utc": "2026-12-08T12:52:41.932Z"
+}
