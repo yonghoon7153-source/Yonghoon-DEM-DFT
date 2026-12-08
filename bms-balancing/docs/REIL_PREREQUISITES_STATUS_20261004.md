@@ -4168,3 +4168,28 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
 - **처분 2 — b1 전 독립 정적 검토:** b0 코드 (계수기 · 자체 검증 · 대상 시험 · 골격 · 허용표) 를 새 에이전트가 읽기만 하며 검토한다 (pytest · import · 실행 0). 목적은 b1 (수집) · b2 (자체 검증 먼저 ·
   대상은 골격의 NotImplementedError) 를 예상 밖으로 멈출 결함을 미리 찾는 것이다. 찾은 것은 재현 근거와 함께 고치고 b0 를 다시 봉인한 뒤 (BOOTSTRAP_A 새 판) b1 로 간다.
 - **하지 않은 것:** pytest · import · venv · 수집 · RED · GREEN 0.
+
+## §153 C4-A b1 전 독립 정적 검토 결과 — b0 코드 결함 0 · b1 · b2 를 띄우는 방법의 조건 넷 · c 의 앞선 위험 하나 (matplotlib 폰트 캐시 → fc-list 차단) · 1저자 결정 대기 (2026-12-08 UTC · 덧붙임 — 위 §0–§152 는 그대로)
+
+- **검토:** 새 에이전트가 읽기만 했다 (pytest · import · 실행 0 · 저장소 · 봉인 환경 그대로). 보고서 `evidence/reil_c4a_impl_20261208/b0/review/STATIC_REVIEW.md` (27,656 B · `ad5655dee18e…`).
+  - **b0 코드에서 b1 · b2 를 멈출 결함: 0.** pytest 9.1.1 · pluggy 1.6.0 의 훅 이름 · 서명이 맞다. 봉인 표 (행 78 · 프로그램 6) 가 계수기의 사전 확인을 통과한다. 자체 검증 42 의 기대 계수 · 종료 코드가
+    코드와 맞는다. 대상 91 이 `pytest.raises` 전에 골격에 닿는다 · EXPECT_A 와 시험이 맞는다 (91 / 91). 수집 때 세어질 호출 0 · 별칭 감사 오탐 0.
+- **b1 · b2 를 띄우는 방법의 조건 (지키지 않으면 멈춤 · 코드 변경 없이 명령으로 지킨다 → b0 봉인 그대로):**
+  1. **`-B` 필수** — 봉인 venv 의 `platformdirs` 4.12.3 이 pytest 플러그인으로 등록돼 있어 (`[pytest11]` · 내가 확인), `-B` 없이 돌리면 pytest 가 다시 쓴 pyc 를 venv
+     site-packages 에 남긴다 → b2 직전 RES-IF1 확인의 "RECORD 밖 0 · 0" 이 깨져 b2 를 시작할 수 없다. 정정 기록 덧붙임의 "주의" 와 같은 조건이다.
+  2. **부르는 꼴** — `<venv>/bin/python -B -m pytest` · cwd `bms-balancing` · `PYTHONPATH=<SP>/reil_env18/pytest_t`. `-p tests.c4a_callcount` 은 conftest 가 경로를 더하기 전에 적재되므로 이 꼴이어야 한다
+     (`pytest_t/bin/pytest` · PATH 의 다른 pytest 는 안 됨). 하위 pytest 37 도 물려받은 PYTHONPATH 에 기댄다.
+  3. **rootdir 고정** — `--c4a-*` 경로 값이 rootdir 결정에 섞일 수 있어, `--rootdir <repo>/bms-balancing` 를 주고 기록 폴더는 `bms-balancing/evidence/reil_c4a_impl_20261208/` 아래에 미리 만들지 않고 둔다.
+  4. **b2 명령** — `-x` · `--maxfail` 없음 (대상의 RED 실패가 정상) · 판정에 쓸 예외 메시지가 남게 `--tb` · `-rA` · 경로 순서 = 자체 검증 파일 먼저 · sha 짝을 바꾸지 않는다
+     (`allow_collect_sha256` → `--c4a-allow-sha256` · `allow_table_sha256` → `--c4a-table-sha256`).
+- **c 의 앞선 위험 (b1 · b2 는 영향 없음 · 내가 확인):** matplotlib 폰트 캐시가 없다 (`~/.cache/matplotlib` 없음 · `MPLCONFIGDIR` 미설정). 보존 util 은 `matplotlib.pyplot` 을 import 하고
+  (util 9 행), matplotlib 은 import 때 캐시가 없으면 `fc-list` 를 부른다 (font_manager 257 · 261 · 1852 행). c 의 첫 util 적재에서 그 하위 프로세스가 허용 밖 프로그램으로 차단되어 c 가 멈춘다
+  (`test_reil_c4_0a.py::test_07_…` · `test_reil_c4_0a_fix.py::test_out_…` · util fixture 를 쓰는 0b1 시험).
+  - (가) **권고:** b1 전에 따로 기록하는 한 단계로 폰트 캐시를 만든다 — `MPLCONFIGDIR=<SP>/c4a/mplconfig` (venv 밖) 로 봉인 venv python `-B` 에서 `import matplotlib.font_manager` 1 회
+    (자료 없음 · fc-list 는 계수기 밖에서 1 회) → b1 · b2 · c 를 같은 `MPLCONFIGDIR` 로 돌린다. 허용표는 그대로 (b0 봉인 그대로) · RES-IF1 은 venv 밖이라 영향 없음. v4 §7 밖의 실행 한 번이라 승인이 필요하다.
+  - (나) 허용표에서 그 행들에 `fc-list` 를 허용 — v4 457 의 프로그램 목록 밖이 하나 더 · b1 전에 b0 재봉인.
+  - (다) 그대로 두고 c 에서 멈추면 기록하고 고친다 — 재시도 0 이라 c 한 번을 잃는다.
+- **결과 검토에 넘길 것 (멈춤 아님):** EXPECT_A 판정은 정확한 메시지 · 함수 이름을 보지만 CALLS_RED_A 는 예외 형 · `경로:줄:이름` 만 적는다 → b2 의 stdout 을 판정에 쓴다 ·
+  계수기가 GREEN / RED 를 스스로 정한다 · 건너뛴 자체 검증은 세션을 멈추지 않는다 · 자체 검증의 `python -I` 자식은 `-IB` 가 더 안전하다.
+- **다음 (1저자 결정):** c 의 폰트 캐시 처분 ((가) · (나) · (다)). (가) 면 그 단계 → b1 직전 RES-IF1 확인 → b1. (나) 면 표를 고쳐 재봉인 → b1.
+- **하지 않은 것:** pytest · import · venv · 폰트 캐시 생성 · 수집 0.
