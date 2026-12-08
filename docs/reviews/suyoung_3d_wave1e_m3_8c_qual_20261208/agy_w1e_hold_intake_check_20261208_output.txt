@@ -1,0 +1,168 @@
+====================================================================================================
+agy W1E-HOLD-1208 intake check — P1-01 floor BC · P1-02 lid BC (receipts + code text only · report only)
+====================================================================================================
+
+[K0] inputs: producer scripts/suyoung_3d_am_benchmark.py sha256 3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107 · receipts W1C 9 · W1D 10 · W1E 8
+
+[K1] producer lines (code text)
+  floor value                       : 1 hit(s) at L3232
+  floor base cells                  : 1 hit(s) at L3231
+  kernel signature                  : 1 hit(s) at L4014
+  default fp                        : 1 hit(s) at L3867
+  node height                       : 3 hit(s) at L4104, L4124, L4350
+  floor BC                          : 2 hit(s) at L4125, L4351
+  lid BC                            : 2 hit(s) at L4135, L4361
+  plate-stopped call (warm-up, hold): 2 hit(s) at L4483, L4591
+  grid damping in hold/unload       : 1 hit(s) at L4114
+  porosity per frame                : 1 hit(s) at L4527
+  voxel origin                      : 1 hit(s) at L1069
+  voxel layer count                 : 1 hit(s) at L1070
+  voxel call at load                : 1 hit(s) at L4611
+  shift CLI                         : 1 hit(s) at L4984
+  scalar shift -> x,y,z             : 1 hit(s) at L3161
+    floor BC L4125 sits under kernel comment: '# 3. Pre-contact unilateral wall BC'
+    floor BC L4351 sits under kernel comment: '# 7. Final unilateral wall BC on MPM grid'
+
+[K2] pinned floor plane k_max (largest k with float32(k*dx) <= float32(z_floor_box)) · three evaluation paths
+     A = numpy float32 · B = stdlib exact product + one float32 rounding · C = reassociated k <= zf/dx
+   6c nx=120 z_base=3: f32(z_base)*f32(dx) -> 0.0250000022 · f32(z_floor) = 0.0250000004 · passes = False
+      sz 0.00: k=2 (-1.00 dx, same) | sz 0.25: k=3 (-0.25 dx, same) | sz 0.50: k=3 (-0.50 dx, same) | sz 0.75: k=3 (-0.75 dx, same)
+   8c nx=160 z_base=4: f32(z_base)*f32(dx) -> 0.0250000004 · f32(z_floor) = 0.0250000004 · passes = True
+      sz 0.00: k=4 (+0.00 dx, same) | sz 0.25: k=4 (-0.25 dx, same) | sz 0.50: k=4 (-0.50 dx, same) | sz 0.75: k=4 (-0.75 dx, same)
+  10c nx=200 z_base=5: f32(z_base)*f32(dx) -> 0.0249999985 · f32(z_floor) = 0.0250000004 · passes = True
+      sz 0.00: k=5 (+0.00 dx, same) | sz 0.25: k=5 (-0.25 dx, same) | sz 0.50: k=5 (-0.50 dx, same) | sz 0.75: k=5 (-0.75 dx, same)
+  12c nx=240 z_base=6: f32(z_base)*f32(dx) -> 0.0250000022 · f32(z_floor) = 0.0250000004 · passes = False
+      sz 0.00: k=5 (-1.00 dx, same) | sz 0.25: k=6 (-0.25 dx, same) | sz 0.50: k=6 (-0.50 dx, same) | sz 0.75: k=6 (-0.75 dx, same)
+
+[K3] every receipt: nominal floor z_floor_box/dx, pinned plane k_max (float32), offset = k_max - nominal [dx]
+     z_floor_box rebuilt as (z_base + sz)*dx like the producer (the receipt keeps it rounded to 6 decimals)
+  W1C w1c_m3_mu00_v0025_s101             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu00_v005_s101              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu25_v0025_s101             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu25_v005_6c_sh05           cells  6 shift [0.5, 0.5, 0.5] z_floor/dx 3.5000 k_max 3 offset -0.50
+  W1C w1c_m3_mu25_v005_8c                cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1C w1c_m3_mu25_v005_s101              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu25_v005_s202              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu25_v005_s303              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1C w1c_m3_mu25_v010_s101              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu00_v00125_s101            cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu00_v0025_s101             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu00_v005_s101              cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu25_v00125_s101            cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu25_v0025_6c_sh05          cells  6 shift [0.5, 0.5, 0.5] z_floor/dx 3.5000 k_max 3 offset -0.50
+  W1D w1d_m3_mu25_v0025_8c               cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1D w1d_m3_mu25_v0025_8c_sh05          cells  8 shift [0.5, 0.5, 0.5] z_floor/dx 4.5000 k_max 4 offset -0.50
+  W1D w1d_m3_mu25_v0025_s101             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu25_v0025_s202             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1D w1d_m3_mu25_v0025_s303             cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1E w1e_m3_mu00_v0025_8c_s101          cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1E w1e_m3_mu25_v00125_8c_s101         cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1E w1e_m3_mu25_v0025_10c_s101         cells 10 shift [0.0, 0.0, 0.0] z_floor/dx 5.0000 k_max 5 offset +0.00
+  W1E w1e_m3_mu25_v0025_6c_s101          cells  6 shift [0.0, 0.0, 0.0] z_floor/dx 3.0000 k_max 2 offset -1.00
+  W1E w1e_m3_mu25_v0025_8c_s101          cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1E w1e_m3_mu25_v0025_8c_s202          cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1E w1e_m3_mu25_v0025_8c_s303          cells  8 shift [0.0, 0.0, 0.0] z_floor/dx 4.0000 k_max 4 offset +0.00
+  W1E w1e_m3_mu25_v0025_8c_sh05          cells  8 shift [0.5, 0.5, 0.5] z_floor/dx 4.5000 k_max 4 offset -0.50
+  offset -1.00 dx: 15 arms
+  offset -0.50 dx: 4 arms
+  offset +0.00 dx: 8 arms
+
+[K4] shift pairs (sh05 vs base): observed absolute moves vs three floor models [dx]
+     M0 floor follows nominal z_floor_box (+0.50) · M1 integer planes, exact arithmetic · M2 integer planes, float32
+  W1E 8c: lid -0.0656 · mean AM centre -0.0261 · models M0 +0.50 M1 +0 M2 +0 -> closest M1 = M2 (|residual| 0.046) · M0 residual 0.546
+  W1D 8c: lid -0.0816 · mean AM centre -0.0424 · models M0 +0.50 M1 +0 M2 +0 -> closest M1 = M2 (|residual| 0.062) · M0 residual 0.562
+  W1D 6c: lid +1.0008 · mean AM centre +1.0055 · models M0 +0.50 M1 +0 M2 +1 -> closest M2 (|residual| 0.003) · M0 residual 0.503
+  W1C 6c: lid +0.9802 · mean AM centre +0.9738 · models M0 +0.50 M1 +0 M2 +1 -> closest M2 (|residual| 0.023) · M0 residual 0.477
+
+[K5] W1E 8c base vs sh05 (receipt fields)
+  d(h)/dx from z_after_load_box - z_floor_box = -0.5656 · from z_lid_load_target_um = -0.5655
+  base: eps_z first/last bin 0.3692 / 0.3808 · voxel window [4.00, 90.00] dx (nz_bed 86) · pinned plane 4 · window bottom - pinned +0.00 · window top - lid -0.314 · phi_se_voxel 0.30237 · tau2 7.3205
+  sh05: eps_z first/last bin 0.3474 / 0.4097 · voxel window [4.50, 90.50] dx (nz_bed 86) · pinned plane 4 · window bottom - pinned +0.50 · window top - lid +0.251 · phi_se_voxel 0.30237 · tau2 6.8834
+  voxel window of every W1E arm (window = [z_floor_box, z_floor_box + nz_bed*dx], nz_bed = round(h/dx)):
+    w1e_m3_mu00_v0025_8c_s101      window bottom - pinned plane +0.00 dx · window top - lid +0.027 dx
+    w1e_m3_mu25_v00125_8c_s101     window bottom - pinned plane +0.00 dx · window top - lid +0.017 dx
+    w1e_m3_mu25_v0025_10c_s101     window bottom - pinned plane +0.00 dx · window top - lid +0.151 dx
+    w1e_m3_mu25_v0025_6c_s101      window bottom - pinned plane +1.00 dx · window top - lid +0.083 dx
+    w1e_m3_mu25_v0025_8c_s101      window bottom - pinned plane +0.00 dx · window top - lid -0.314 dx
+    w1e_m3_mu25_v0025_8c_s202      window bottom - pinned plane +0.00 dx · window top - lid +0.139 dx
+    w1e_m3_mu25_v0025_8c_s303      window bottom - pinned plane +0.00 dx · window top - lid +0.123 dx
+    w1e_m3_mu25_v0025_8c_sh05      window bottom - pinned plane +0.50 dx · window top - lid +0.251 dx
+  shift |d phi|: recorded 0.00481 (0.962 of 0.005) · floor at pinned plane 0.00055 (0.111) · floor at pinned - 0.5 dx 0.00055 (0.110) · from absolute lid move 0.00055
+  scalar shift 0.25 on 8c (floor stays at k=4, same bed): recorded phi would read +0.00212 high (0.424 of the 0.005 line)
+  scalar shift 0.50 on 8c (floor stays at k=4, same bed): recorded phi would read +0.00425 high (0.850 of the 0.005 line)
+  scalar shift 0.75 on 8c (floor stays at k=4, same bed): recorded phi would read +0.00639 high (1.278 of the 0.005 line)
+  6c -> 8c -> 10c phi (recorded): 0.71621 0.72928 0.73640 · 6c-8c 0.01307 · 8c-10c 0.00712 · R(phi) 1.8357
+  6c -> 8c -> 10c phi (floor at pinned plane): 0.70551 0.72928 0.73640 · 6c-8c 0.02377 · 8c-10c 0.00712 · R(phi) 3.3389
+  6c -> 8c -> 10c phi (floor at pinned - 0.5 dx): 0.70027 0.72508 0.73297 · 6c-8c 0.02481 · 8c-10c 0.00789 · R(phi) 3.1438
+  past pair readings with the floor at the pinned plane (reading only · recorded numbers and verdicts unchanged):
+    W1C 6c shift (Mach 0.005)    |d phi| recorded 0.00505 -> floor at pinned plane 0.00021
+    W1D 6c shift                 |d phi| recorded 0.00540 -> floor at pinned plane 0.00001
+    W1D 8c shift (report-only)   |d phi| recorded 0.00495 -> floor at pinned plane 0.00069
+    W1E 8c shift (gate)          |d phi| recorded 0.00481 -> floor at pinned plane 0.00055
+    W1C 6c -> 8c (Mach 0.005)    |d phi| recorded 0.01281 -> floor at pinned plane 0.02325
+    W1D 6c -> 8c                 |d phi| recorded 0.01300 -> floor at pinned plane 0.02370
+    W1E 6c -> 8c                 |d phi| recorded 0.01307 -> floor at pinned plane 0.02377
+    W1E 8c -> 10c (gate)         |d phi| recorded 0.00712 -> floor at pinned plane 0.00712
+
+[K6] lid crossings vs top-pressure jumps (>= 12 MPa between rows) · last 80 load rows
+     d_after = (plane just above the lid) - lid  [dx] = how far the lid is past the last plane it crossed
+      jump step 122100->122400 lid 99.0064->98.8856 dx p_top 0.06704->0.08812 · crossed in this interval True · d_after 0.114
+      jump step 124500->124800 lid 98.0376->97.9160 dx p_top 0.07760->0.09030 · crossed in this interval True · d_after 0.084
+      jump step 132000->132300 lid 95.0080->94.8864 dx p_top 0.12373->0.14780 · crossed in this interval True · d_after 0.114
+      jump step 134400->134700 lid 94.0384->93.9176 dx p_top 0.14869->0.16551 · crossed in this interval True · d_after 0.082
+      jump step 134700->135000 lid 93.9176->93.7960 dx p_top 0.16551->0.18144 · crossed in this interval False · d_after 0.204
+      jump step 136800->137100 lid 93.0688->92.9480 dx p_top 0.17703->0.19071 · crossed in this interval True · d_after 0.052
+      jump step 137100->137400 lid 92.9480->92.8264 dx p_top 0.19071->0.21195 · crossed in this interval False · d_after 0.174
+      jump step 139200->139500 lid 92.0992->91.9784 dx p_top 0.21627->0.23085 · crossed in this interval True · d_after 0.022
+      jump step 139500->139800 lid 91.9784->91.8568 dx p_top 0.23085->0.25252 · crossed in this interval False · d_after 0.143
+      jump step 141900->142200 lid 91.0088->90.8880 dx p_top 0.25304->0.28912 · crossed in this interval True · d_after 0.112
+  w1e_m3_mu25_v0025_8c_s101: lid travel 0.1208 dx/row (8.28 rows per cell) · crossings 9 · jumps 10 · jumps by d_after quarter [10, 0, 0, 0] · all rows by quarter [19, 20, 21, 19]
+  w1e_m3_mu00_v0025_8c_s101      travel 0.1208 · crossings  9 · jumps 12 · jumps by quarter [12, 0, 0, 0] · rows by quarter [18, 19, 22, 20]
+  w1e_m3_mu25_v00125_8c_s101     travel 0.0608 · crossings  4 · jumps  2 · jumps by quarter [2, 0, 0, 0] · rows by quarter [17, 20, 22, 20]
+  w1e_m3_mu25_v0025_10c_s101     travel 0.1210 · crossings 10 · jumps 15 · jumps by quarter [15, 0, 0, 0] · rows by quarter [22, 18, 19, 20]
+  w1e_m3_mu25_v0025_6c_s101      travel 0.1212 · crossings 10 · jumps 11 · jumps by quarter [11, 0, 0, 0] · rows by quarter [19, 20, 20, 20]
+  w1e_m3_mu25_v0025_8c_s101      travel 0.1208 · crossings  9 · jumps 10 · jumps by quarter [10, 0, 0, 0] · rows by quarter [19, 20, 21, 19]
+  w1e_m3_mu25_v0025_8c_s202      travel 0.1208 · crossings 10 · jumps 10 · jumps by quarter [10, 0, 0, 0] · rows by quarter [19, 18, 22, 20]
+  w1e_m3_mu25_v0025_8c_s303      travel 0.1208 · crossings 10 · jumps 14 · jumps by quarter [14, 0, 0, 0] · rows by quarter [19, 18, 20, 22]
+  w1e_m3_mu25_v0025_8c_sh05      travel 0.1208 · crossings  9 · jumps 10 · jumps by quarter [10, 0, 0, 0] · rows by quarter [20, 21, 20, 18]
+  W1D Mach >  0.0025: jumps within 0.25 dx after a crossing 11/20
+  W1D Mach <= 0.0025: jumps within 0.25 dx after a crossing 77/78
+  W1E Mach <= 0.0025: jumps within 0.25 dx after a crossing 84/84
+
+[K7] target moment: lid position past the last crossed plane (d_after = 1 - frac) · W1E eight arms
+  w1e_m3_mu00_v0025_8c_s101      frac 0.973 · d_after 0.027 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.00613 GPa
+  w1e_m3_mu25_v00125_8c_s101     frac 0.983 · d_after 0.017 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.00528 GPa
+  w1e_m3_mu25_v0025_10c_s101     frac 0.849 · d_after 0.151 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.01515 GPa
+  w1e_m3_mu25_v0025_6c_s101      frac 0.917 · d_after 0.083 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.02726 GPa
+  w1e_m3_mu25_v0025_8c_s101      frac 0.314 · d_after 0.686 · within 0.25 dx after a crossing False · p_bot-p_top at target +0.01102 GPa
+  w1e_m3_mu25_v0025_8c_s202      frac 0.861 · d_after 0.139 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.03100 GPa
+  w1e_m3_mu25_v0025_8c_s303      frac 0.877 · d_after 0.123 · within 0.25 dx after a crossing True · p_bot-p_top at target -0.03125 GPa
+  w1e_m3_mu25_v0025_8c_sh05      frac 0.249 · d_after 0.751 · within 0.25 dx after a crossing False · p_bot-p_top at target +0.00936 GPa
+  6/8 arms reached the target within 0.25 dx after a crossing · chance if the phase were uniform = P(X >= 6), X ~ Bin(8, 0.25) = 0.00423
+  w1e_m3_mu25_v0025_8c_s101: last crossing in rows 141900->142200 (plane 91) · p_top 0.25304->0.28912 · peak within 2 rows 0.29854 · target step 143620 = 1420 steps after that row
+  w1e_m3_mu25_v0025_8c_s202: last crossing in rows 146700->147000 (plane 89) · p_top 0.25949->0.29881 · peak within 2 rows 0.29881 · target step 147080 = 80 steps after that row
+  w1e_m3_mu25_v0025_8c_s303: last crossing in rows 144300->144600 (plane 90) · p_top 0.24986->0.29207 · peak within 2 rows 0.29207 · target step 144700 = 100 steps after that row
+
+[K8] hold end: p_bot/p_top correlations (27 receipts) · hold damping arithmetic
+  corr(ratio, Mach) +0.9661 · corr(ratio, f_am_bot) +0.0862 · Mach 0.0025 only (n 16) corr(ratio, f_am_bot) -0.2695
+    Mach 0.00125: n 3 · ratio mean 1.107 · range 1.083-1.120
+    Mach 0.0025: n 16 · ratio mean 1.211 · range 1.092-1.256
+    Mach 0.005: n 7 · ratio mean 1.471 · range 1.358-1.550
+    Mach 0.01: n 1 · ratio mean 1.954 · range 1.954-1.954
+  8c: c_p = v_wall/Mach = 6.08898 box/time · c_p^2 = 37.0756 vs E(1-nu)/((1+nu)(1-2nu)) = 37.0756 GPa · c_m*dt = 1.7585e-04 per step · velocity factor over 660 hold steps = 0.8904
+    w1e_m3_mu00_v0025_8c_s101      hold drop of p_top / (M*Mach) = 0.584 · p_bot/p_top at hold end 1.173
+    w1e_m3_mu25_v00125_8c_s101     hold drop of p_top / (M*Mach) = 0.634 · p_bot/p_top at hold end 1.083
+    w1e_m3_mu25_v0025_10c_s101     hold drop of p_top / (M*Mach) = 0.701 · p_bot/p_top at hold end 1.227
+    w1e_m3_mu25_v0025_6c_s101      hold drop of p_top / (M*Mach) = 0.781 · p_bot/p_top at hold end 1.214
+    w1e_m3_mu25_v0025_8c_s101      hold drop of p_top / (M*Mach) = 0.583 · p_bot/p_top at hold end 1.250
+    w1e_m3_mu25_v0025_8c_s202      hold drop of p_top / (M*Mach) = 0.874 · p_bot/p_top at hold end 1.242
+    w1e_m3_mu25_v0025_8c_s303      hold drop of p_top / (M*Mach) = 0.853 · p_bot/p_top at hold end 1.247
+    w1e_m3_mu25_v0025_8c_sh05      hold drop of p_top / (M*Mach) = 0.577 · p_bot/p_top at hold end 1.253
+
+[K9] spot checks (P2-03 · P3-01 · P3-02)
+  SHA256SUMS entries 46 · of which .npz 8
+  arithmetic script prints relative_to(ROOT) at L[135] · as_posix used there: False
+  8c Mach 0.0025 hold-end p_bot/p_top: w1e_m3_mu00_v0025_8c_s101 mu 0.0 1.1730 · w1e_m3_mu25_v0025_8c_s202 mu 0.25 1.2417 · w1e_m3_mu25_v0025_8c_s303 mu 0.25 1.2465 · w1e_m3_mu25_v0025_8c_s101 mu 0.25 1.2498 · w1e_m3_mu25_v0025_8c_sh05 mu 0.25 1.2528
+  slowest 8c arm: w1e_m3_mu25_v0025_8c_s303 19.4 steps/s · fastest w1e_m3_mu25_v00125_8c_s101 20.71
+
+end · exit 0

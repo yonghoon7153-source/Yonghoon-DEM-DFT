@@ -14,6 +14,7 @@
 | 보고 전용 μ 0 ↔ μ 0.25 (⑧ ↔ ①) | 보고만 | dφ +0.0115 · dF_AM −0.0391 · τ² 5.99 ↔ 7.32 (−18 %) |
 | 보고 전용 6c (⑦) | RECONTACT_ONLY_INCOMPLETE (규칙 (나) 가 받는 꼴 · 탈압 쪽 UNLOAD_RECONTACT_HOLD) | 관문에 안 들어감 |
 
+- **[정정 12-08 · W1E-HOLD-P1-01]** 위 표의 숫자 · 관문 결과는 평가기 출력 그대로다 (공식 기록 그대로 · 세 관문 SCIENTIFIC_HOLD).  다만 GRID_SHIFT 행의 두 읽기가 바뀐다 — (가) 보고 전용 6c → 8c → 10c φ 증분 (R 1.84): ⑦ 6c 는 바닥 BC 의 float32 누락으로 실제 고정면이 명목 바닥보다 1 dx 낮아 φ 가 약 +0.0107 높게 기록됐다 → 세 수준이 같은 바닥 정의가 아니다 (고정면 기준 R 3.34 · 고정면 −0.5 dx 기준 3.14 · 6c 는 복셀 창도 1 dx 더 위에서 시작해 τ² 쪽 비 4.40 도 같은 정의가 아님).  (나) 이동 짝 ④: 명목 바닥 · 복셀 창만 +0.5 dx 옮겨지고 실제 고정면 (k = 4) 은 그대로였다 → 이동 φ 차는 바닥을 고정면으로 하면 0.00055 · shift_rel_tau2 0.05971 에는 창 오프셋 몫이 들어 있다 (크기 미상 · 단계 0 에서 가름).  근거 = agy `W1E-HOLD-1208` (`docs/reviews/agy_review_wave1e_hold_plan_20261208.md`) · 반입 확인 `docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/agy_w1e_hold_intake_check_20261208.md` · 원장 `W1EH-P101`.
 - 표지: physics_result false · stage3_go false · three_dimensional_go false · "개발 자료 · GPU 첫 실행".
 
 ## 팔별 VERIFY (JSON + npz · 12-08 밤)
