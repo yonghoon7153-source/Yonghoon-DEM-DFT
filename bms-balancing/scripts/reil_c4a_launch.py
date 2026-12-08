@@ -766,8 +766,9 @@ def measure_inputs(*, data, p0_result, seal, arrays, e3a_run) -> dict:
     """§4-3 입력의 시작 바이트 → {이름: {"sha256", "bytes"}} (일반 파일만 · 결속 블록 `inputs` 와 같은 꼴). 대상: 자료 둘 (`data/LFP_Data.xlsx` ·
     `data/util_LFP.py`) · P0 (`p0_result`) · C6 봉인 `seal/MANIFEST.json` · 배열 `arrays/MANIFEST.json` · E3a 완료 근거 (`e3a_run` 폴더의 파일
     전부 — 정확한 파일 집합). 읽지 못한 입력은 행에 사유를 남긴다 (대신 채우지 않는다 — sha256 · bytes 는 None · "why").
-    이름 규칙 (c 고정 · run-a 와 같아야 한다): `LFP_Data.xlsx` · `util_LFP.py` · `P0_RESULT.json` · `C6_MANIFEST.json` · `ARRAYS_MANIFEST.json` ·
-    `E3A_RUN/<e3a_run 안의 상대 경로 (posix)>` (폴더를 읽지 못하거나 파일이 0 이면 `E3A_RUN/` 한 행에 사유)."""
+    이름 규칙 (c 고정 · run-a 의 `_input_files` 와 같다): `LFP_Data.xlsx` · `util_LFP.py` · `P0_RESULT.json` · `C6_MANIFEST.json` ·
+    `ARRAYS_MANIFEST.json` · `E3A_<e3a_run 의 항목 이름>` (그 폴더의 iterdir — 정렬 · 일반 파일이 아니면 사유) · 폴더를 읽지 못하거나 항목이 0 이면
+    `E3A_` 한 행에 사유."""
     out = {}
 
     def take(name, path):
@@ -781,16 +782,14 @@ def measure_inputs(*, data, p0_result, seal, arrays, e3a_run) -> dict:
     take(INPUT_ARRAYS, Path(arrays) / "MANIFEST.json")
     root = Path(e3a_run)
     try:
-        if root.is_symlink() or not root.is_dir():
-            raise NotADirectoryError(f"{root} 가 폴더가 아니다 (링크 · 없음 포함)")
-        found = sorted(p for p in root.rglob("*") if p.is_symlink() or not p.is_dir())
+        names = sorted(p.name for p in root.iterdir())
     except OSError as e:
-        out[INPUT_E3A] = {"sha256": None, "bytes": None, "why": f"E3a 폴더를 읽지 못했다 ({e.__class__.__name__}: {e})"}
+        out[INPUT_E3A] = {"sha256": None, "bytes": None, "why": f"E3a 완료 근거 폴더를 읽지 못했다 ({e.__class__.__name__}: {e})"}
         return out
-    if not found:
-        out[INPUT_E3A] = {"sha256": None, "bytes": None, "why": "E3a 폴더에 파일이 없다"}
-    for p in found:
-        take(INPUT_E3A + p.relative_to(root).as_posix(), p)
+    if not names:
+        out[INPUT_E3A] = {"sha256": None, "bytes": None, "why": "E3a 완료 근거 폴더가 비어 있다"}
+    for n in names:
+        take(INPUT_E3A + n, root / n)
     return out
 
 
@@ -825,44 +824,54 @@ def approval_problems(*, ledger, section, request, request_sha256, consumed, bms
     kind = `APPROVAL_KIND` · decision = `APPROVAL_DECISION` · scope = `APPROVAL_SCOPE` · execution_request {"path" (bms 기준) = request ·
     "sha256" = 인자} · user_text 있음) · 요청서의 `c4a-binding` 블록 정확히 하나 (키 = `BINDING_KEYS` · approval_scope = `APPROVAL_SCOPE` · 나머지
     값마다 = consumed). 문제가 없으면 [].
-    c 의 세부: 블록 = 줄 머리의 ```` ```c4a-approval ```` · ```` ```c4a-binding ```` 줄부터 다음 ```` ``` ```` 줄 전까지 (JSON 객체) · path 는 상대 경로이고
-    `bms/path` 와 request 가 resolve 로 같은 파일 · user_text 는 공백만이 아닌 문자열 · 값은 `==` 로 비교한다. 문제가 있어도 끝까지 본다."""
+    c 의 세부 (run-a 의 `check_approval_a` 와 같은 규칙 · 그쪽은 첫 문제에서 C4AStop · 여기는 끝까지 보고 목록): 절 인자 §NN · §NNN · 요청서 sha 인자
+    소문자 16 진 64 · consumed 는 dict · 원장 · 요청서는 바이트 그대로 읽고 §N 원문 · 요청서는 UTF-8 · 블록 = 앞뒤 공백을 뺀 줄이 ```` ```<tag> ```` 인 줄부터
+    ```` ``` ```` 줄 전까지 (여는 줄 하나 · 닫힘 · JSON 객체 · 중복 키 거부) · path 는 `..` 없는 상대 경로이고 `bms/path` 와 request 가 resolve 로 같은
+    파일 · user_text 는 공백만이 아닌 문자열 · 결속 값은 `_canon` (형까지) 으로 비교."""
     rec = {"ledger_sha256": None, "section_sha256": None, "request_sha256": None, "approval": None, "binding": None}
     probs = []
-    rb, why = _read_regular(request)
+    if not isinstance(section, str) or not SECTION.match(section):
+        probs.append(f"승인 절 인자 {section!r} 가 §NN · §NNN 꼴이 아니다")
+    if not _is_sha256(request_sha256):
+        probs.append(f"실행 요청서 sha256 인자가 소문자 16 진 64 자가 아니다: {request_sha256!r}")
+    if not isinstance(consumed, dict):
+        probs.append("소비값 (consumed) 이 dict 가 아니다")
+    rb, why = _read_plain(request)
     if rb is None:
-        probs.append(f"실행 요청서 {request}: {why}")
+        probs.append(f"실행 요청서 {request} 를 읽지 못한다: {why}")
     else:
         rec["request_sha256"] = _sha256(rb)
         if rec["request_sha256"] != request_sha256:
-            probs.append(f"실행 요청서 sha256 {rec['request_sha256']} ≠ 인자 {request_sha256}")
-    lb, why = _read_regular(ledger)
+            probs.append(f"실행 요청서 바이트 sha256 {rec['request_sha256']} ≠ 인자 {request_sha256} (요청서 sha · 본문 불일치)")
+    lb, why = _read_plain(ledger)
     if lb is None:
-        probs.append(f"원장 {ledger}: {why}")
+        probs.append(f"원장 {ledger} 를 읽지 못한다: {why}")
     else:
         rec["ledger_sha256"] = _sha256(lb)
-        text = section_text(lb, section)
-        if text is None:
-            probs.append(f"원장에 {section} 원문이 없다 (제목 줄 `## {section} ` 이 정확히 하나가 아니다)")
+        sec = section_text(lb, section)
+        if sec is None:
+            probs.append(f"원장에 '## {section} ' 제목 줄이 정확히 하나가 아니다 — 실행 승인 없음")
         else:
-            rec["section_sha256"] = _sha256(text)
-            blocks, p = _fenced(text, "c4a-approval")
-            probs += [f"{section} 의 {x}" for x in p]
-            if len(blocks) != 1:
-                probs.append(f"{section} 의 c4a-approval 블록 {len(blocks)} 개 — 정확히 하나여야 한다")
-            else:
-                doc, p = _block_doc(blocks[0], "c4a-approval")
+            rec["section_sha256"] = _sha256(sec)
+            try:
+                stext = sec.decode("utf-8")
+            except UnicodeDecodeError as e:
+                stext = None
+                probs.append(f"원장 {section} 원문이 UTF-8 이 아니다: {e}")
+            if stext is not None:
+                doc, p = _one_block(stext, "c4a-approval", f"원장 {section}")
                 probs += p
                 rec["approval"] = doc
                 if doc is not None:
                     probs += _approval_doc_problems(doc, request, request_sha256, bms)
     if rb is not None:
-        blocks, p = _fenced(rb, "c4a-binding")
-        probs += [f"실행 요청서의 {x}" for x in p]
-        if len(blocks) != 1:
-            probs.append(f"실행 요청서의 c4a-binding 블록 {len(blocks)} 개 — 정확히 하나여야 한다")
-        else:
-            doc, p = _block_doc(blocks[0], "c4a-binding")
+        try:
+            rtext = rb.decode("utf-8")
+        except UnicodeDecodeError as e:
+            rtext = None
+            probs.append(f"실행 요청서가 UTF-8 이 아니다: {e}")
+        if rtext is not None:
+            doc, p = _one_block(rtext, "c4a-binding", "실행 요청서")
             probs += p
             rec["binding"] = doc
             if doc is not None:
