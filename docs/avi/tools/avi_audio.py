@@ -13,7 +13,10 @@ prep():  EP_DIR/audio_in/<ep>_<line id>.wav (one file per sentence, e.g. ep01_s0
 qc():    per sentence rate, pauses, F0 range and final movement, clipping, loudness;
          flags for 'mechanical' signatures measured on the reference video;
          S7 강약 · 이어지는 말 · 숨 (avi_prosody · 대리 지표 · 듣기 확인 = 1저자);
-         stops when the audio was made from another script version (timing.json ids · ledger text vs scenes.json).
+         stops when the audio was made from another script version (timing.json ids · ledger text vs scenes.json);
+         12-08 (hj01 인계 교훈 · 스킬 §16 #10): 이음매 종류 (장 경계 · 물음→답 · 제목 = 뜀으로 세지 않음) · 3 s 침묵 게이트
+         (silence_gate · 끝 5 s · 장 카드 자리 빼고) · 숨 줄이기 확인 (breath_check · 문장마다) · 문장 세기 창 (loudness ·
+         청취 후보 + 이득 제안 파일만) · 듣기 목록 (listen · audio/listen_list.json).
 selftest(): synthetic voiced-syllable signals with known boundaries.
 """
 import glob
@@ -429,17 +432,37 @@ JOIN_JUMP_ST = 2.5
 _CONT_END = re.compile(r"(도요|는데요|인데요|고요|지만요|면요|서요|니까요|거든요|데요)[.]?$")
 
 
-def joins(rows, lid, ledger=None, t_end=None):
+#: 이음매 종류 (1저자 12-02 · hj01 교훈 · 스킬 §7-1 4) — 장 경계 · 물음 → 답 · 제목 앞뒤 이음매는 높이 차가 커도 뜀으로 세지 않는다 (기준
+#: ep01 에도 큰 높이 차 이음매가 적지 않다) · 다시 찍을 후보 = '이어짐' 짝만.  제목 = 대본 줄의 role 'title' (장 카드 제목을 읽는 줄 등).
+JOIN_KINDS = ("이어짐", "장 경계", "제목", "물음→답")
+
+
+def join_kind(a_id, b_id, lid, scene_of=None):
+    la, lb = lid.get(a_id) or {}, lid.get(b_id) or {}
+    sa = (scene_of or {}).get(a_id, la.get("_scene"))
+    sb = (scene_of or {}).get(b_id, lb.get("_scene"))
+    if sa is not None and sb is not None and sa != sb:
+        return "장 경계"
+    if la.get("role") == "title" or lb.get("role") == "title":
+        return "제목"
+    if (la.get("say") or la.get("text") or "").rstrip().endswith("?"):
+        return "물음→답"
+    return "이어짐"
+
+
+def joins(rows, lid, ledger=None, t_end=None, scene_of=None):
     """이웃 문장 이음매마다: 목소리 높이 (F0 중앙) 차 · 원장의 톤 / 빠르기 / 방식 바뀜 · '…요.' 로 이어지는 말이 끊긴 자리.
-    rows = qc 문장 행 (id · f0_med · pause_after) · lid = id → 대본 줄 (say) · ledger = id → typecast 원장 줄 · t_end = id → 끝 시각."""
+    rows = qc 문장 행 (id · f0_med · pause_after) · lid = id → 대본 줄 (say) · ledger = id → typecast 원장 줄 · t_end = id → 끝 시각 ·
+    scene_of = id → 장면 id (없으면 lid 줄의 _scene).  kind = JOIN_KINDS · big = 높이 차 ≥ JOIN_JUMP_ST · jump = big 이고 '이어짐' (12-02)."""
     ledger, t_end = ledger or {}, t_end or {}
     out = []
     for a, b in zip(rows, rows[1:]):
         why, d = [], None
+        kind = join_kind(a["id"], b["id"], lid, scene_of)
         if a.get("f0_med") and b.get("f0_med"):
             d = round(12 * math.log2(b["f0_med"] / a["f0_med"]), 2)
             if abs(d) >= JOIN_JUMP_ST:
-                why.append(f"높이 {d:+.1f} 반음")
+                why.append(f"높이 {d:+.1f} 반음" + ("" if kind == "이어짐" else f" ({kind} — 뜀으로 세지 않음)"))
         la, lb = ledger.get(a["id"]), ledger.get(b["id"])
         if la and lb:
             if la.get("mode") != lb.get("mode"):
@@ -451,9 +474,301 @@ def joins(rows, lid, ledger=None, t_end=None):
         say = ((lid.get(a["id"]) or {}).get("say") or "").strip()
         if _CONT_END.search(say) and (a.get("pause_after") or 0.0) < 0.6:
             why.append("이어지는 말 끊김 (앞 문장이 '…요.' 로 뒤에 이어짐)")
-        out.append(dict(a=a["id"], b=b["id"], t=t_end.get(a["id"]), d_st=d,
-                        jump=bool(d is not None and abs(d) >= JOIN_JUMP_ST), why=why))
+        big = bool(d is not None and abs(d) >= JOIN_JUMP_ST)
+        out.append(dict(a=a["id"], b=b["id"], t=t_end.get(a["id"]), d_st=d, kind=kind, big=big,
+                        jump=big and kind == "이어짐", why=why))
     return out
+
+
+# ------------------------------------------------------------------ 12-08 (hj01 교훈 · 스킬 §16 #10) — 게이트 · 숨 줄이기 확인 · 문장 세기 · 듣기 목록
+#: 3 s 침묵 게이트 (스킬 §7 쉼 행 · 1저자 12-02 Q3) — 소리에서 말 레벨보다 낮은 구간 (silences() 와 같은 문턱) 이 끝 5 s 를 뺀 창 안에서
+#: 3 s 를 넘으면 걸림.  기준 = ep01 v3.4 최종 MP4 의 3 s 넘는 침묵 0 (hj01 인계 §5 · 끝 5 s 빼고).
+SILENCE_GATE_S = 3.0
+SILENCE_TAIL_EXCL_S = 5.0
+#: 장 카드 자리 (다음 장 첫 문장의 card_before = 'full' · avi_card) 의 침묵은 게이트에서 빼고 따로 적는다 — 레퍼런스 장 카드 3.8–4.5 s
+#: (docs/video_reference/README.md · 그동안 음악만) · 카드 구간 앞뒤 여유 0.3 s (문장 파일 앞뒤 패드 · 경계 프레임).
+CARD_GAP_REF_S = (3.8, 4.5)
+CARD_GAP_SLACK_S = 0.3
+
+
+def silence_gate(x, sr=SR, limit_s=SILENCE_GATE_S, tail_s=SILENCE_TAIL_EXCL_S, cards=(), lines=None):
+    """3 s 침묵 게이트 → dict(ok, limit_s, tail_s, max_s, runs, cards, why).  ok = True (걸림 0) · False (걸림) · None (말 없음 = 판정 못 함).
+    cards = 장 카드 자리 [(g0, g1)] — 그 안에 든 침묵은 runs 가 아니라 cards 에 (길이 · 레퍼런스 3.8–4.5 s 넘음 표지).
+    lines = 이어 붙인 음성의 문장 [dict(id, t0, t1)] — 걸린 침묵이 어느 문장 안 / 뒤인지 적는다."""
+    total = len(x) / sr
+    res = dict(ok=None, limit_s=limit_s, tail_s=tail_s, max_s=None, runs=[], cards=[], why="")
+    lev, hop = frames_db(x, sr)
+    if total <= 0 or len(lev) == 0 or float(np.percentile(lev, 90)) < -60.0:
+        res["why"] = "말 없음 — 판정 못 함"
+        return res
+    sil, _ = silences(x, sr, min_dur=0.3)
+    end_w = total - tail_s
+    mx = 0.0
+    for a, b in sil:
+        if a >= end_w:
+            continue
+        card = next(((g0, g1) for g0, g1 in cards if a >= g0 - CARD_GAP_SLACK_S and b <= g1 + CARD_GAP_SLACK_S), None)
+        if card is not None:
+            res["cards"].append(dict(t0=round(a, 2), t1=round(b, 2), dur=round(b - a, 2),
+                                     long=bool(b - a > CARD_GAP_REF_S[1] + 1e-9)))
+            continue
+        dur = min(b, end_w) - a
+        mx = max(mx, dur)
+        if dur > limit_s:
+            rec = dict(t0=round(a, 2), t1=round(min(b, end_w), 2), dur=round(dur, 2), where="문장 사이", line=None)
+            for ln in lines or []:
+                if ln["t0"] < a and b < ln["t1"]:
+                    rec.update(where="문장 안", line=ln["id"])
+                    break
+            else:
+                prev = [ln for ln in lines or [] if ln["t1"] <= a + 0.15]
+                if prev:
+                    rec["line"] = prev[-1]["id"]
+            res["runs"].append(rec)
+    res.update(ok=not res["runs"], max_s=round(mx, 2))
+    return res
+
+
+def _lv10(seg):
+    """10 ms 프레임 레벨 (dB) — soften_breaths 와 같은 꼴."""
+    hop = int(0.01 * SR)
+    n = len(seg) // hop
+    if n < 1:
+        return np.zeros(0)
+    return 20 * np.log10(np.sqrt(np.mean(seg[:n * hop].reshape(n, hop) ** 2, axis=1)) + 1e-12)
+
+
+def _speech_med(lv):
+    sp = lv[lv > -60]
+    return float(np.median(sp)) if len(sp) else None
+
+
+def _rms_db(seg):
+    return float(20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-12)) if len(seg) else None
+
+
+#: 숨 줄이기 확인 (hj01 교훈 행 8) — 잰 감쇠가 voice_model.breath_db 와 이만큼 안이면 '확인'.  잰 값 = 원본 문장 파일 ↔ 이어 붙인 음성에서
+#: 같은 숨 자리 (soften_breaths 와 같은 규칙으로 찾은 곳 · 램프 · 여유 안쪽) 의 말 중앙 대비 세기 차 (문장 이득 · 정규화는 상쇄).
+BREATH_TOL_DB = 3.0
+
+
+def breath_check(ep, ep_dir, tj, x):
+    """문장마다 숨 줄이기가 실제로 돌았나 → dict(on, breath_db, min_s, rows, n_candidates, n_softened, n_confirmed, n_mismatch, n_no_record).
+    status: 꺼짐 (breath_db 없음 · 0) · 줄일 곳 없음 · 확인 · 기록과 소리가 다름 · 기록 없음 (옛 timing.json) · 미측정 (원본 없음)."""
+    vm = ep.get("voice_model", {}) or {}
+    bdb = float(vm.get("breath_db", 0.0) or 0.0)
+    bmin = float(vm.get("breath_min_s", 0.18))
+    on = bdb < 0
+    in_dir = os.path.join(ep_dir, "audio_in")
+    cache, rows = {}, []
+    for d in tj.get("lines", []):
+        rec = dict(id=d["id"], softened=d.get("breaths_softened"), candidates=None, measured_db=None, status="")
+        src = os.path.join(in_dir, d.get("src") or "")
+        if not (d.get("src") and os.path.isfile(src) and "src_t0" in d and "src_t1" in d):
+            rec["status"] = "미측정 (원본 문장 파일 없음)"
+            rows.append(rec)
+            continue
+        if src not in cache:
+            cache[src] = decode(src)
+        y = cache[src]
+        seg = y[int(d["src_t0"] * SR):int(d["src_t1"] * SR)]
+        _, found = soften_breaths(seg, -1.0, min_s=bmin)          # 찾기만 (prep 와 같은 규칙)
+        rec["candidates"] = len(found)
+        nseg = x[int(d["t0"] * SR):int(d["t0"] * SR) + len(seg)]
+        drops = []
+        ms, mn = _speech_med(_lv10(seg)), _speech_med(_lv10(nseg))
+        for r0, r1, _ in found:
+            i0, i1 = int((r0 + 0.04) * SR), int((r1 - 0.04) * SR)
+            if i1 - i0 < int(0.04 * SR) or ms is None or mn is None or i1 > len(nseg):
+                continue
+            drops.append((_rms_db(nseg[i0:i1]) - mn) - (_rms_db(seg[i0:i1]) - ms))
+        rec["measured_db"] = round(float(np.median(drops)), 1) if drops else None
+        sf = rec["softened"]
+        if not on:
+            rec["status"] = "꺼짐"
+        elif sf is None:
+            rec["status"] = "기록 없음"
+        elif not found and not sf:
+            rec["status"] = "줄일 곳 없음"
+        elif rec["measured_db"] is None:
+            rec["status"] = "미측정 (숨 자리가 너무 짧음)"
+        elif sf == len(found) and abs(rec["measured_db"] - bdb) <= BREATH_TOL_DB:
+            rec["status"] = "확인"
+        else:
+            rec["status"] = "기록과 소리가 다름"
+        rows.append(rec)
+    cnt = {k: sum(1 for r in rows if r["status"] == k) for k in ("확인", "기록과 소리가 다름", "기록 없음")}
+    return dict(on=on, breath_db=bdb, min_s=bmin, tol_db=BREATH_TOL_DB, rows=rows,
+                n_candidates=sum(r["candidates"] or 0 for r in rows), n_softened=sum(r["softened"] or 0 for r in rows),
+                n_confirmed=cnt["확인"], n_mismatch=cnt["기록과 소리가 다름"], n_no_record=cnt["기록 없음"])
+
+
+#: 문장 세기 (스킬 §7-2 ② · hj01 교훈 행 9) — 문장 LUFS = BS.1770-4 블록 (400 ms · 100 ms 걸음 · K 가중 · 절대 −70 · 상대 −10 게이트).
+#: 유효 블록이 LINE_LU_MIN_BLOCKS 보다 적으면 미측정 (잠정).  청취 후보 = 이웃 두 문장 평균과의 차 절댓값 ≥ LINE_LU_LISTEN (판정문 Q4 잠정 ·
+#: 일괄 평탄화 금지).  창 규칙 (hj01 · ±1.5 LU) = 앞뒤 LINE_LU_WINDOW_N 문장 세기의 중앙값 ± LINE_LU_WINDOW 밖이면 그 끝까지 오는
+#: 이득을 **제안만** (audio/line_gain_proposal.json · 그 판 sha256 에 묶음) — audio_in/line_gain.json 자동 적용은 1저자 결정 ('자동 허용').
+LINE_LU_MIN_BLOCKS = 3
+LINE_LU_LISTEN = 2.5
+LINE_LU_WINDOW = 1.5
+LINE_LU_WINDOW_N = 3
+
+
+def line_lufs(x, sr=SR, channels=2):
+    """한 문장 → (LUFS 또는 None, 유효 블록 수)."""
+    if sr != SR:
+        raise ValueError("line_lufs() expects 48 kHz")
+    z = lfilter(_K2_B, _K2_A, lfilter(_K1_B, _K1_A, x)) ** 2
+    blk, hop = int(0.4 * sr), int(0.1 * sr)
+    if len(z) < blk:
+        return None, 0
+    c = np.cumsum(np.concatenate([[0.0], z]))
+    starts = np.arange(0, len(z) - blk + 1, hop)
+    ms = (c[starts + blk] - c[starts]) / blk * channels
+    lk = -0.691 + 10 * np.log10(ms + 1e-30)
+    g1 = ms[lk > -70]
+    if len(g1) == 0:
+        return None, 0
+    rel = -0.691 + 10 * np.log10(g1.mean()) - 10
+    g2 = ms[(lk > -70) & (lk > rel)]
+    if len(g2) < LINE_LU_MIN_BLOCKS:
+        return None, int(len(g2))
+    return float(-0.691 + 10 * np.log10(g2.mean())), int(len(g2))
+
+
+def loudness(ep, ep_dir, tj, x, lid, scene_of, write=True):
+    """문장 세기 창 → dict(rows, summary 칸, proposals).  write = audio/line_gain_proposal.json 을 쓴다 (판마다 새로 · 제안만)."""
+    import hashlib
+    lines = tj.get("lines", [])
+    n_src = {}
+    for d in lines:
+        n_src[d.get("src")] = n_src.get(d.get("src"), 0) + 1
+    vals = [line_lufs(x[int(d["t0"] * SR):int(d["t1"] * SR)]) for d in lines]
+    L = [v[0] for v in vals]
+    rows, prop = [], {}
+    for k, d in enumerate(lines):
+        ln = lid.get(d["id"]) or {}
+        nb = [L[j] for j in (k - 1, k + 1) if 0 <= j < len(lines) and L[j] is not None]
+        d_nb = round(L[k] - float(np.mean(nb)), 2) if (L[k] is not None and nb) else None
+        step = round(L[k] - L[k - 1], 2) if (k > 0 and L[k] is not None and L[k - 1] is not None) else None
+        win = [L[j] for j in range(max(0, k - LINE_LU_WINDOW_N), min(len(lines), k + LINE_LU_WINDOW_N + 1))
+               if j != k and L[j] is not None]
+        ref = float(np.median(win)) if win else None
+        d_win = round(L[k] - ref, 2) if (L[k] is not None and ref is not None) else None
+        sc = (scene_of or {}).get(d["id"])
+        boundary = any(0 <= j < len(lines) and (scene_of or {}).get(lines[j]["id"]) != sc for j in (k - 1, k + 1))
+        emphasis = bool(ln.get("emotion") == "강조" or ln.get("loud"))
+        r = dict(id=d["id"], t=round(d["t0"], 2), lufs=round(L[k], 2) if L[k] is not None else None, blocks=vals[k][1],
+                 d_nb=d_nb, step=step, d_win=d_win, listen=bool(d_nb is not None and abs(d_nb) >= LINE_LU_LISTEN),
+                 boundary=bool(boundary), emphasis=emphasis, proposal_db=None, note="")
+        if d_win is not None and abs(d_win) > LINE_LU_WINDOW:
+            if emphasis:
+                r["note"] = "의도한 강조 — 이득 제안 안 함 (귀로)"
+            elif n_src.get(d.get("src")) != 1:
+                r["note"] = "장면 · 전체 파일 — 문장 이득을 못 붙임"
+            else:
+                delta = -(d_win - math.copysign(LINE_LU_WINDOW, d_win))
+                src = os.path.join(ep_dir, "audio_in", d.get("src") or "")
+                if os.path.isfile(src):
+                    total = round(float(d.get("gain_db") or 0.0) + delta, 1)
+                    r["proposal_db"] = total
+                    prop[d["id"]] = dict(db=total, sha256=hashlib.sha256(open(src, "rb").read()).hexdigest(),
+                                         why=f"창 규칙 ±{LINE_LU_WINDOW:g} LU (앞뒤 {LINE_LU_WINDOW_N} 문장 중앙값과 {d_win:+.1f} LU) — "
+                                             "제안 · 수치 개선 · 청취 대기 (적용 = 1저자)")
+        rows.append(r)
+    if write:
+        os.makedirs(os.path.join(ep_dir, "audio"), exist_ok=True)
+        with open(os.path.join(ep_dir, "audio", "line_gain_proposal.json"), "w", encoding="utf-8") as f:
+            json.dump(prop, f, ensure_ascii=False, indent=1)
+    meas = [r["lufs"] for r in rows if r["lufs"] is not None]
+    absnb = np.array([abs(r["d_nb"]) for r in rows if r["d_nb"] is not None])
+    summ = dict(line_lu_n=len(meas), line_lu_sd=round(float(np.std(meas)), 2) if meas else None,
+                line_lu_nb_med=round(float(np.median(absnb)), 2) if len(absnb) else None,
+                line_lu_nb_p90=round(float(np.percentile(absnb, 90)), 2) if len(absnb) else None,
+                line_lu_nb_max=round(float(absnb.max()), 2) if len(absnb) else None,
+                line_lu_listen=sum(1 for r in rows if r["listen"]), line_lu_proposals=len(prop))
+    return dict(rows=rows, summary=summ, proposals=prop, rules=dict(min_blocks=LINE_LU_MIN_BLOCKS, listen_lu=LINE_LU_LISTEN,
+                                                                     window_lu=LINE_LU_WINDOW, window_n=LINE_LU_WINDOW_N))
+
+
+#: 듣기 목록 (hj01 교훈 행 12 · 스킬 §7-2) — 들을 곳 고르기 (게이트 아님).  줄 안 높이 폭 (F0 p90/p10 반음) 상위 N · 쉼표 없는 자리의 가장 긴
+#: 쉼 상위 N (NOCOMMA_PAUSE_S 이상만 · 된소리 닫힘 ≈ 0.1 s 보다 길게) · 문장 세기 청취 후보 · 적용된 문장 이득 · 저자 지적 (listen_marks.json ·
+#: 늘).  N = LISTEN_TOP_N (잠정 — hj01 사후 셈: 1저자가 짚은 두 줄이 높이 폭 3 위 / 143 · 안 쉼 수 4–18 위).
+LISTEN_TOP_N = 10
+NOCOMMA_PAUSE_S = 0.15
+LISTEN_NOT_MEASURED = ("① 문장 끝 기계음 (끝 0.35 s 비주기 · 끝 레벨 변동) = 미측정 — 리포 도구 없음 (스킬 §16 #2 · ep01 v3.1 편별 도구는 리포 밖)",)
+
+
+def _marks(ep_dir, lines):
+    p = os.path.join(ep_dir, "listen_marks.json")
+    if not os.path.exists(p):
+        return [], "listen_marks.json 없음 (저자 지적 0)"
+    try:
+        raw = json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError) as ex:
+        return [], f"listen_marks.json 을 못 읽음 ({type(ex).__name__})"
+    out = []
+    for m in raw if isinstance(raw, list) else []:
+        if not isinstance(m, dict):
+            continue
+        lid_ = m.get("line")
+        if lid_ is None and isinstance(m.get("t"), (int, float)):
+            for d in lines:
+                if d["t0"] - 0.3 <= m["t"] < d["t1"] + float(d.get("pause_after") or 0.0):
+                    lid_ = d["id"]
+                    break
+        if lid_:
+            out.append((lid_, str(m.get("what") or "")))
+    return out, f"listen_marks.json {len(out)} 곳"
+
+
+def listen(ep, ep_dir, lines, rows, lid, lev, hop, loud=None, top_n=LISTEN_TOP_N, write=True):
+    """듣기 목록 → dict(items, top_n, marks, not_measured).  items = 문장 차례 · 칸 = id · t · why · 잰 값 · disposition."""
+    import avi_prosody as P
+    by = {r["id"]: r for r in rows}
+    nocomma = {}
+    for d in lines:
+        ln = lid.get(d["id"]) or {}
+        say = (ln.get("say") or ln.get("text") or "").strip()
+        gaps = P.internal_gaps(lev, hop, None, d["t0"], d["t1"])
+        nc = [g for g in P.nocomma_gaps(say, gaps, d["t0"], d["t1"]) if g["dur"] >= NOCOMMA_PAUSE_S]
+        if nc:
+            nocomma[d["id"]] = max(g["dur"] for g in nc)
+    why = {d["id"]: [] for d in lines}
+    rng = sorted((r for r in rows if r.get("range_st") is not None), key=lambda r: -r["range_st"])[:top_n]
+    for r in rng:
+        why[r["id"]].append(f"줄 안 높이 폭 {r['range_st']} 반음 (상위 {top_n})")
+    for i, v in sorted(nocomma.items(), key=lambda kv: -kv[1])[:top_n]:
+        why[i].append(f"쉼표 없는 자리 쉼 {v:.2f} s (상위 {top_n})")
+    disp = {}
+    for r in (loud or {}).get("rows", []):
+        if r["listen"]:
+            why[r["id"]].append(f"세기 튐 — 이웃 두 문장 평균과 {r['d_nb']:+.1f} LU" + (" · 의도한 강조" if r["emphasis"] else "")
+                                + (" · 장 경계" if r["boundary"] else ""))
+        if r.get("proposal_db") is not None:
+            why[r["id"]].append(f"창 규칙 이득 제안 {r['proposal_db']:+.1f} dB (line_gain_proposal.json · 적용 전)")
+    for d in lines:
+        if d.get("gain_db") and not d.get("gain_skipped"):
+            why[d["id"]].append(f"이득 적용 {d['gain_db']:+.1f} dB (line_gain.json)")
+            disp[d["id"]] = "수치 개선 · 청취 대기"
+    marks, mark_note = _marks(ep_dir, lines)
+    for lid_, w in marks:
+        if lid_ in why:
+            why[lid_].append("저자 지적" + (f" — {w}" if w else ""))
+    items = []
+    for d in lines:
+        if why[d["id"]]:
+            lr = next((x for x in (loud or {}).get("rows", []) if x["id"] == d["id"]), {})
+            items.append(dict(id=d["id"], t=round(d["t0"], 2), why=why[d["id"]], range_st=by.get(d["id"], {}).get("range_st"),
+                              nocomma_pause_s=nocomma.get(d["id"]), d_nb=lr.get("d_nb"),
+                              disposition=disp.get(d["id"], "미판정")))
+    res = dict(schema="avi-listen/1", items=items, top_n=top_n, marks=mark_note, not_measured=list(LISTEN_NOT_MEASURED),
+               rules=dict(nocomma_pause_s=NOCOMMA_PAUSE_S, comma_tol_syl=P.COMMA_TOL_SYL, comma_tol_frac=P.COMMA_TOL_FRAC,
+                          note="들을 곳 고르기 · 게이트 아님 · 귀 확인 전 처분 = 미판정 / 수치 개선 · 청취 대기 (1저자 귀)"))
+    if write:
+        os.makedirs(os.path.join(ep_dir, "audio"), exist_ok=True)
+        with open(os.path.join(ep_dir, "audio", "listen_list.json"), "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, indent=1)
+    return res
 
 
 def _norm_say(t):
@@ -494,7 +809,7 @@ def _same_version(ep, ep_dir, tj):
                          f"{' …' if len(bad) > 6 else ''}) — 그 문장 파일은 다른 글로 만든 판이다")
 
 
-def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
+def qc(ep, ep_dir, wav=None, text_lines=None, report=None, listen_top_n=LISTEN_TOP_N):
     out_dir = os.path.join(ep_dir, "audio")
     path = wav or os.path.join(out_dir, "narration.wav")
     x = decode(path)
@@ -558,8 +873,10 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
                                                                             and os.path.exists(led_path)) else {}
     except (OSError, ValueError):
         led = {}
-    js = joins(rows, lid, led, {d["id"]: d["t1"] for d in lines})
+    scene_of = {ln["id"]: sc["id"] for sc in ep["scenes"] for ln in sc["lines"]}
+    js = joins(rows, lid, led, {d["id"]: d["t1"] for d in lines}, scene_of=scene_of)
     jumps = [j for j in js if j["jump"]]
+    big_other = [j for j in js if j["big"] and not j["jump"]]
     # S7 강약 · 이어지는 말 · 숨 (11-25 · 대리 지표 · 듣기 확인 = 1저자) — avi_prosody
     import avi_prosody as P
     thr_q, _, _ = _quiet_threshold(lev)
@@ -570,6 +887,18 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
         lid_p.setdefault(k_, v_)
     pro = P.analyze(lines, lid_p, rows, tf, f0, voiced, lev, hop, thr_q)
     dsts = np.array([abs(j["d_st"]) for j in js if j["d_st"] is not None])
+    # 12-08 (hj01 교훈 · 스킬 §16 #10): 3 s 침묵 게이트 · 숨 줄이기 확인 · 문장 세기 창 · 듣기 목록 — 이어 붙인 음성 (narration) 일 때 전부 ·
+    # 따로 잰 파일 (오디션 등) 은 게이트만 참고로
+    narr = tj is not None and wav is None
+    cards = []
+    if narr:
+        for k_, d in enumerate(lines):
+            if k_ > 0 and (lid.get(d["id"]) or {}).get("card_before") == "full":
+                cards.append((lines[k_ - 1]["t1"], d["t0"]))
+    gate = silence_gate(x, cards=cards, lines=[dict(id=d["id"], t0=d["t0"], t1=d["t1"]) for d in lines])
+    bchk = breath_check(ep, ep_dir, tj, x) if narr else None
+    loud = loudness(ep, ep_dir, tj, x, lid, scene_of) if narr else None
+    lis = listen(ep, ep_dir, lines, rows, lid, lev, hop, loud=loud, top_n=listen_top_n) if narr else None
     # summary + flags
     rates = np.array([r["rate"] for r in rows if r["rate"]])
     pauses = np.array([r["pause_after"] for r in rows[:-1]]) if len(rows) > 1 else np.array([0.0])
@@ -590,14 +919,31 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
         flags.append(f"물음 끝 억양이 평서와 비슷하다 (물음 {qf.mean():.1f} vs 평서 {sf.mean():.1f} 반음)")
     flags += P.flags(pro)                                   # 강조 낱말 · 이어지는 말 쉼 · 긴 문장 숨 (옛 '40 음절' 알림 대신)
     if jumps:
-        flags.append(f"이웃 문장보다 목소리 높이가 {JOIN_JUMP_ST} 반음 넘게 뛴 이음매 {len(jumps)} 곳 (최대 {dsts.max():.1f}) — "
-                     "'## 이음매' 시각을 귀로 확인 · 그 문장을 앞뒤 문맥 (smart) 으로 다시 만든다")
+        flags.append(f"이웃 문장보다 목소리 높이가 {JOIN_JUMP_ST} 반음 넘게 뛴 이음매 {len(jumps)} 곳 (이어짐 · 최대 "
+                     f"{max(abs(j['d_st']) for j in jumps):.1f}) — '## 이음매' 시각을 귀로 확인 · 그 문장을 앞뒤 문맥 (smart) 으로 다시 만든다")
     if clip:
         flags.append(f"클리핑 표본 {clip} 개")
     if abs(L - (-14.0)) > 1.0 and tj is not None:
         flags.append(f"음량 {L:.1f} LUFS (목표 −14 ± 1)")
     if tp > -1.0:
         flags.append(f"참 최고점 {tp:.1f} dBTP (목표 ≤ −1)")
+    if gate["ok"] is False:
+        flags.append(f"⛔ {SILENCE_GATE_S:g} s 넘는 침묵 {len(gate['runs'])} 곳 (게이트 · 끝 {SILENCE_TAIL_EXCL_S:g} s 빼고 · 장 카드 자리 빼고 · "
+                     f"최대 {gate['max_s']} s){'' if narr else ' — 따로 잰 파일이라 참고'} — '## 3 s 침묵 게이트'")
+    if any(c["long"] for c in gate["cards"]):
+        flags.append(f"장 카드 자리 침묵이 레퍼런스 ({CARD_GAP_REF_S[0]:g}–{CARD_GAP_REF_S[1]:g} s) 보다 긴 곳 "
+                     f"{sum(1 for c in gate['cards'] if c['long'])} — '## 3 s 침묵 게이트'")
+    if bchk is not None:
+        if not bchk["on"] and bchk["n_candidates"]:
+            flags.append(f"숨 줄이기 꺼짐 (voice_model.breath_db 없음 · 0) — 문장 안 숨 후보 {bchk['n_candidates']} 곳 · 값 = 1저자 "
+                         "(ep01 −10 dB · 0.18 s ↔ hj01 −15 dB · 0.12 s) — '## 숨 줄이기'")
+        if bchk["n_mismatch"]:
+            flags.append(f"숨 줄이기 기록과 소리가 다른 문장 {bchk['n_mismatch']} — '## 숨 줄이기'")
+        if bchk["on"] and bchk["n_no_record"]:
+            flags.append(f"숨 줄이기 기록 없음 {bchk['n_no_record']} 문장 (옛 timing.json) — audio-prep 을 다시")
+    if loud is not None and loud["summary"]["line_lu_listen"]:
+        flags.append(f"한 문장 세기 튐 (이웃 두 문장 평균과 ≥ {LINE_LU_LISTEN:g} LU) {loud['summary']['line_lu_listen']} 곳 — 청취 후보 · "
+                     f"창 규칙 이득 제안 {loud['summary']['line_lu_proposals']} (적용 = 1저자) — '## 문장 세기'")
     summ = dict(file=os.path.basename(path), lines=len(rows), lufs=round(L, 2), true_peak_dbtp=round(tp, 2),
                 rate_median=round(float(np.median(rates)), 2) if len(rates) else None,
                 rate_cv=round(float(rates.std() / rates.mean()), 3) if len(rates) else None,
@@ -605,10 +951,15 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
                 pause_hist=np.histogram(pauses, [0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.5, 3.0])[0].tolist(),
                 final_st_median=round(float(np.median(fins)), 2) if len(fins) else None,
                 final_st_sd=round(float(fins.std()), 2) if len(fins) else None,
-                clipping=clip, join_n=len(js), join_jumps=len(jumps),
+                clipping=clip, join_n=len(js), join_jumps=len(jumps), join_big_other=len(big_other),
                 join_max_st=round(float(dsts.max()), 2) if len(dsts) else None,
                 join_p95_st=round(float(np.percentile(dsts, 95)), 2) if len(dsts) else None, flags=flags,
-                **pro["summary"])
+                silence_gate_ok=gate["ok"], silence_runs=len(gate["runs"]), silence_max_s=gate["max_s"],
+                silence_card_gaps=len(gate["cards"]),
+                breath_on=bchk["on"] if bchk else None, breath_confirmed=bchk["n_confirmed"] if bchk else None,
+                breath_mismatch=bchk["n_mismatch"] if bchk else None,
+                listen_n=len(lis["items"]) if lis else None,
+                **(loud["summary"] if loud else {}), **pro["summary"])
     md = [f"# 음성 QC — {summ['file']}", "",
           f"- 음량 {summ['lufs']} LUFS (스테레오 L=R 기준) · 참 최고점 {summ['true_peak_dbtp']} dBTP · 클리핑 {clip}",
           f"- 빠르기 중앙 {summ['rate_median']} 음절/s (변동계수 {summ['rate_cv']}) · 레퍼런스 8.37 (0.15)",
@@ -617,13 +968,20 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
           f"- 문장 끝 억양 중앙 {summ['final_st_median']} 반음 (표준편차 {summ['final_st_sd']}) · 레퍼런스 −4.1 반음",
           "", "## 알림", ""] + ([f"- ⚠ {f}" for f in flags] or ["- 없음"]) + [
           "", "## 이음매", "",
-          f"- 이음매 {summ['join_n']} · 높이 뜀 (≥ {JOIN_JUMP_ST} 반음) {summ['join_jumps']} · 이웃 높이 차 최대 {summ['join_max_st']} · "
+          f"- 이음매 {summ['join_n']} · 높이 뜀 (≥ {JOIN_JUMP_ST} 반음 · 이어짐) {summ['join_jumps']} · 높이 차는 크지만 뜀으로 세지 않음 "
+          f"(장 경계 · 물음→답 · 제목 앞뒤 · 1저자 12-02) {summ['join_big_other']} · 이웃 높이 차 최대 {summ['join_max_st']} · "
           f"95 % {summ['join_p95_st']} 반음 · 표 = 뜀 또는 까닭이 있는 이음매 (높이 차 큰 순 · 40 개까지)", "",
-          "| 시각 (앞 문장 끝) | 앞 → 뒤 | 높이 차 반음 | 까닭 |", "|---|---|---|---|"]
+          "| 시각 (앞 문장 끝) | 앞 → 뒤 | 종류 | 높이 차 반음 | 까닭 |", "|---|---|---|---|---|"]
     for j in sorted([j for j in js if j["jump"] or j["why"]], key=lambda j: -abs(j["d_st"] or 0))[:40]:
         tt = j["t"]
-        md.append(f"| {int(tt // 60)}:{tt % 60:04.1f} | {j['a']} → {j['b']} | {j['d_st']} | {' · '.join(j['why']) or '—'} |"
-                  if tt is not None else f"| — | {j['a']} → {j['b']} | {j['d_st']} | {' · '.join(j['why']) or '—'} |")
+        md.append(f"| {_mmss(tt)} | {j['a']} → {j['b']} | {j['kind']} | {j['d_st']} | {' · '.join(j['why']) or '—'} |")
+    md += _md_gate(gate, narr)
+    if bchk is not None:
+        md += _md_breath(bchk)
+    if loud is not None:
+        md += _md_loud(loud)
+    if lis is not None:
+        md += _md_listen(lis)
     md += P.md(pro)
     md += ["", "## 문장별", "", "| 문장 | 음절 | 길이 s | 음절/s | 뒤 쉼 s | F0 중앙 Hz | 범위 반음 | 끝 반음 | 안 쉼 | 물음 |",
           "|---|---|---|---|---|---|---|---|---|---|"]
@@ -635,8 +993,76 @@ def qc(ep, ep_dir, wav=None, text_lines=None, report=None):
     with open(rep_md, "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     with open(rep_md[:-3] + ".json", "w", encoding="utf-8") as f:
-        json.dump(dict(summary=summ, rows=rows, joins=js, prosody=pro), f, ensure_ascii=False, indent=1)
+        json.dump(dict(summary=summ, rows=rows, joins=js, prosody=pro, silence_gate=gate, breath_check=bchk, loudness=loud,
+                       listen=lis), f, ensure_ascii=False, indent=1)
     return rep_md
+
+
+def _mmss(t):
+    return f"{int(t // 60)}:{t % 60:04.1f}" if isinstance(t, (int, float)) else "—"
+
+
+def _md_gate(g, narr):
+    L = ["", "## 3 s 침묵 게이트", "",
+         f"> 스킬 §7 쉼 행 (1저자 12-02) · 게이트 = {g['limit_s']:g} s 넘는 침묵 0 · 끝 {g['tail_s']:g} s 빼고 · 장 카드 자리 (card_before='full') 빼고 "
+         f"따로 · 침묵 = 말 레벨보다 낮은 구간 (문장 경계 찾기와 같은 문턱){'' if narr else ' · 따로 잰 파일 = 참고'}", ""]
+    if g["ok"] is None:
+        return L + [f"- 판정 못 함 — {g['why']}"]
+    L.append(f"- {'통과' if g['ok'] else '**걸림**'} · 걸린 곳 {len(g['runs'])} · 가장 긴 침묵 (카드 밖) {g['max_s']} s · 장 카드 자리 {len(g['cards'])}")
+    if g["runs"]:
+        L += ["", "| 시각 | 길이 s | 자리 | 문장 |", "|---|---|---|---|"]
+        L += [f"| {_mmss(r['t0'])} | {r['dur']} | {r['where']} | {r['line'] or '—'} |" for r in g["runs"]]
+    if g["cards"]:
+        L += ["", f"- 장 카드 자리: " + " · ".join(f"{_mmss(c['t0'])} {c['dur']} s{' (레퍼런스보다 김)' if c['long'] else ''}"
+                                             for c in g["cards"])]
+    return L
+
+
+def _md_breath(b):
+    L = ["", "## 숨 줄이기", "",
+         f"> hj01 교훈 행 8 · 문장마다 원본 파일 ↔ 이어 붙인 음성의 숨 자리 세기 차 (soften_breaths 와 같은 규칙으로 찾은 곳) · "
+         f"'확인' = 기록 수 = 찾은 수 · 잰 감쇠가 설정 ± {b['tol_db']:g} dB 안", "",
+         f"- {'켜짐' if b['on'] else '**꺼짐**'} (voice_model.breath_db {b['breath_db']:g} dB · 최소 {b['min_s']:g} s) · 숨 후보 {b['n_candidates']} · "
+         f"줄인 기록 {b['n_softened']} · 확인 {b['n_confirmed']} · 기록과 소리가 다름 {b['n_mismatch']} · 기록 없음 {b['n_no_record']}"]
+    show = [r for r in b["rows"] if r["status"] not in ("줄일 곳 없음",)]
+    if show:
+        L += ["", "| 문장 | 숨 후보 | 줄인 기록 | 잰 감쇠 dB | 판정 |", "|---|---|---|---|---|"]
+        L += [f"| {r['id']} | {r['candidates'] if r['candidates'] is not None else '—'} | "
+              f"{r['softened'] if r['softened'] is not None else '—'} | {r['measured_db'] if r['measured_db'] is not None else '—'} | "
+              f"{r['status']} |" for r in show[:80]]
+    return L
+
+
+def _md_loud(lo):
+    s, ru = lo["summary"], lo["rules"]
+    L = ["", "## 문장 세기", "",
+         f"> 스킬 §7-2 ② · hj01 교훈 행 9 · 문장 LUFS (400 ms 블록 · K 가중 · 유효 블록 < {ru['min_blocks']} = 미측정) · 청취 후보 = 이웃 두 문장 "
+         f"평균과의 차 ≥ {ru['listen_lu']:g} LU (잠정 · 일괄 평탄화 금지) · 창 규칙 = 앞뒤 {ru['window_n']} 문장 중앙값 ± {ru['window_lu']:g} LU 밖 → "
+         "이득 **제안만** (`audio/line_gain_proposal.json` · 그 판 sha256 · 적용 = 1저자 · 들어 본 뒤 `audio_in/line_gain.json` 으로)", "",
+         f"- 잰 문장 {s['line_lu_n']} · 문장 세기 표준편차 {s['line_lu_sd']} LU · 이웃 차 중앙 / p90 / 최대 {s['line_lu_nb_med']} / "
+         f"{s['line_lu_nb_p90']} / {s['line_lu_nb_max']} LU (기준 ep01 v3.4 = 0.85 / 2.07 / 3.36 · hj01 인계 §5 · 잣대가 다를 수 있음) · "
+         f"청취 후보 {s['line_lu_listen']} · 이득 제안 {s['line_lu_proposals']}"]
+    show = [r for r in lo["rows"] if r["listen"] or r["proposal_db"] is not None or r["note"]]
+    if show:
+        L += ["", "| 시각 | 문장 | LUFS | 이웃 평균과 | 바로 앞과 | 창 중앙값과 | 청취 | 제안 dB | 메모 |", "|---|---|---|---|---|---|---|---|---|"]
+        L += [f"| {_mmss(r['t'])} | {r['id']} | {r['lufs']} | {r['d_nb']} | {r['step']} | {r['d_win']} | {'예' if r['listen'] else ''} | "
+              f"{r['proposal_db'] if r['proposal_db'] is not None else ''} | "
+              f"{' · '.join(x for x in (r['note'], '장 경계' if r['boundary'] else '', '의도한 강조' if r['emphasis'] else '') if x)} |"
+              for r in show[:80]]
+    return L
+
+
+def _md_listen(li):
+    L = ["", "## 듣기 목록", "",
+         f"> hj01 교훈 행 12 · 스킬 §7-2 · {li['rules']['note']} · 줄 안 높이 폭 · 쉼표 없는 자리 쉼 (≥ {li['rules']['nocomma_pause_s']:g} s) = 상위 "
+         f"{li['top_n']} · 세기 튐 · 이득 · 저자 지적 ({li['marks']}) · 파일 `audio/listen_list.json`", ""]
+    L += [f"- 미측정: {x}" for x in li["not_measured"]]
+    if li["items"]:
+        L += ["", "| 시각 | 문장 | 왜 | 처분 |", "|---|---|---|---|"]
+        L += [f"| {_mmss(x['t'])} | {x['id']} | {' · '.join(x['why'])} | {x['disposition']} |" for x in li["items"]]
+    else:
+        L.append("- 목록 없음")
+    return L
 
 
 # ------------------------------------------------------------------ synthetic test voice

@@ -32,6 +32,10 @@ import urllib.error
 import urllib.request
 import wave
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)            # take_metrics 가 같은 폴더의 avi_audio · avi_prosody 를 늦게 부른다 (python3 -I 로 바로 돌릴 때도)
+
 URL = "https://api.typecast.ai/v1/text-to-speech"
 VOICE_ID = "tc_68f9c6a72f0f04a417bb136f"       # 문정 (Moonjung) · ssfm-v31 emotions: normal happy sad angry tonedown toneup whisper
 MODEL = "ssfm-v31"
@@ -334,13 +338,95 @@ def retake_rounds(led, i):
     return retake_counts(led, i)[0]
 
 
-def retake(ep_dir, ep, ids, takes=2, base_tempo=BASE_TEMPO, mode=MODE, caller=_call, measure=None, sleep=time.sleep):
-    """Make `takes` more takes of each sentence in ids (same text · context · tempo) and keep the one whose F0 median is
-    closest (semitones) to the geometric mean of its neighbours' F0 medians.  The first file is kept as takes/<id>_t0.wav,
-    new takes continue the numbering · the ledger line follows the kept file (sha256 · take) · chars are counted per call."""
+#: 다시 찍은 판 고르기 관문 (12-08 · hj01 인계 교훈 행 11 · 스킬 §7-1 4 · 1저자 12-02 Q3) — 판을 받기 전에 정한 규칙: 쉼표 없는 자리 쉼 0 ·
+#: 잘림 0 · 끝 꼬리 ≤ 편 p90 · 빠르기 ≥ 편 p10 → 통과한 판 (지금 판 포함) 중에서 이웃 높이에 가장 가까운 판.  hj01: 높이만 보고 고른 판에
+#: 새 문장 안 쉼 0.32 s 가 들어 있어 고치려던 결함이 되살아날 뻔했다.  편 기준 (p90 · p10) = 이 회에 다시 찍지 않는 문장들의 지금 판 ·
+#: TAKE_MIN_REF 개 아래면 그 기준 = 미측정 (막지 않음).  쉼표 없는 자리 쉼 문턱 = avi_audio.NOCOMMA_PAUSE_S 와 같은 값.
+TAKE_NOCOMMA_PAUSE_S = 0.15
+TAKE_CUT_S = 0.02                # 말 끝 ↔ 파일 끝이 이보다 가까우면 잘림 (말이 파일 끝까지)
+TAKE_STRONG_DB = 10.0            # '센 말' = 말 레벨 p90 − 10 dB 위 · 끝 꼬리 = 마지막 센 프레임 → 말 끝 (조용한 문턱 위의 약한 소리)
+TAKE_TAIL_PCT, TAKE_RATE_PCT, TAKE_MIN_REF = 90, 10, 3
+_UNK = dict(nocomma_pause_s=None, cut=None, tail_s=None, trail_s=None, rate=None, speech_s=None)
+
+
+def take_metrics(path, text):
+    """판 하나 → dict(nocomma_pause_s (쉼표 없는 자리의 가장 긴 쉼 · 없으면 0) · cut · tail_s (끝 꼬리) · trail_s (말 뒤 무음) · rate
+    (음절/s · 안 쉼 뺌) · speech_s · why).  못 재면 그 칸 = None (판정에서 '미측정')."""
+    import numpy as np
+    import avi_audio as A
+    import avi_prosody as P
+    from korean_text import syllables
+    try:
+        x = A.decode(path)
+    except Exception as ex:                                       # noqa: BLE001 — unreadable take = unknown, not a crash
+        return dict(_UNK, why=f"못 읽음 ({type(ex).__name__})")
+    if len(x) < int(0.1 * A.SR):
+        return dict(_UNK, why="너무 짧음")
+    lev, hop = A.frames_db(x)
+    if float(np.percentile(lev, 90)) < -60.0:
+        return dict(_UNK, why="말 없음")
+    thr, ref, _ = A._quiet_threshold(lev)
+    idx = np.where(lev >= thr)[0]
+    if len(idx) == 0:
+        return dict(_UNK, why="말 없음")
+    win = 0.03
+    s0, s1 = float(idx[0] * hop), float(idx[-1] * hop + win)
+    trail = max(0.0, len(x) / A.SR - s1)
+    strong = np.where(lev >= ref - TAKE_STRONG_DB)[0]
+    tail = max(0.0, float((idx[-1] - strong[-1]) * hop)) if len(strong) else None
+    gaps = P.internal_gaps(lev, hop, None, s0, s1)
+    nc = P.nocomma_gaps(text or "", gaps, s0, s1)
+    speech = (s1 - s0) - sum(g1 - g0 for g0, g1 in gaps)
+    syl = syllables(text or "")
+    return dict(nocomma_pause_s=round(float(max((g["dur"] for g in nc), default=0.0)), 3), cut=bool(trail < TAKE_CUT_S),
+                tail_s=round(tail, 3) if tail is not None else None, trail_s=round(float(trail), 3),
+                rate=round(float(syl / speech), 2) if (syl and speech > 0.1) else None, speech_s=round(s1 - s0, 3), why="")
+
+
+def take_ref(ms):
+    """편 기준 → dict(tail_p90, rate_p10, n) — 값이 TAKE_MIN_REF 개 아래면 그 기준 = None (미측정)."""
+    import numpy as np
+    tails = [m["tail_s"] for m in ms if m.get("tail_s") is not None]
+    rates = [m["rate"] for m in ms if m.get("rate") is not None]
+    return dict(tail_p90=float(np.percentile(tails, TAKE_TAIL_PCT)) if len(tails) >= TAKE_MIN_REF else None,
+                rate_p10=float(np.percentile(rates, TAKE_RATE_PCT)) if len(rates) >= TAKE_MIN_REF else None,
+                n=max(len(tails), len(rates)))
+
+
+def take_verdict(m, ref):
+    """(통과?, [까닭 · '미측정: …'])."""
+    why, unk = [], []
+    nc, cut, t, r = m.get("nocomma_pause_s"), m.get("cut"), m.get("tail_s"), m.get("rate")
+    p90, p10 = (ref or {}).get("tail_p90"), (ref or {}).get("rate_p10")
+    if nc is None:
+        unk.append("쉼표 없는 자리 쉼")
+    elif nc >= TAKE_NOCOMMA_PAUSE_S:
+        why.append(f"쉼표 없는 자리 쉼 {nc:.2f} s")
+    if cut is None:
+        unk.append("잘림")
+    elif cut:
+        why.append("끝이 잘림 (말이 파일 끝까지)")
+    if t is None or p90 is None:
+        unk.append("끝 꼬리")
+    elif t > p90:
+        why.append(f"끝 꼬리 {t:.2f} s > 편 p{TAKE_TAIL_PCT} {p90:.2f} s")
+    if r is None or p10 is None:
+        unk.append("빠르기")
+    elif r < p10:
+        why.append(f"빠르기 {r:.2f} < 편 p{TAKE_RATE_PCT} {p10:.2f} 음절/s")
+    return (not why), why + ([f"미측정: {' · '.join(unk)}"] if unk else [])
+
+
+def retake(ep_dir, ep, ids, takes=2, base_tempo=BASE_TEMPO, mode=MODE, caller=_call, measure=None, sleep=time.sleep, check=None):
+    """Make `takes` more takes of each sentence in ids (same text · context · tempo) and keep — among the takes that pass the
+    take gate (take_verdict: no pause where the script has no comma · not cut · tail ≤ episode p90 · rate ≥ episode p10, the
+    current file included) — the one whose F0 median is closest (semitones) to the geometric mean of its neighbours' F0 medians.
+    No take passes = the current file stays.  The first file is kept as takes/<id>_t0.wav, new takes continue the numbering ·
+    the ledger line follows the kept file (sha256 · take · take_check) · chars are counted per call."""
     import shutil
     guard(ep_dir, ep)
     measure = measure or _measure_f0
+    check = check or take_metrics
     rows = plan(ep_dir, ep, base_tempo, mode)
     by = {r["id"]: (k, r) for k, r in enumerate(rows)}
     unknown = [i for i in ids if i not in by]
@@ -355,6 +441,8 @@ def retake(ep_dir, ep, ids, takes=2, base_tempo=BASE_TEMPO, mode=MODE, caller=_c
 
     def path(i):
         return os.path.join(in_dir, f"{name}_{i}.wav")
+    # 편 기준 (끝 꼬리 p90 · 빠르기 p10) = 이 회에 다시 찍지 않는 문장들의 지금 판
+    tref = take_ref([check(path(r_["id"]), r_["text"]) for r_ in rows if r_["id"] not in ids and os.path.exists(path(r_["id"]))])
     res = []
     for i in ids:
         k, r = by[i]
@@ -398,21 +486,38 @@ def retake(ep_dir, ep, ids, takes=2, base_tempo=BASE_TEMPO, mode=MODE, caller=_c
                 fh.write(data)
             os.replace(tp + ".part", tp)
             cands.append((t, tp, measure(tp)))
-        best = min(cands, key=lambda c: abs(_st(c[2], ref)) if c[2] else float("inf"))
+        # 판 고르기 관문 (12-08) — 통과한 판 (지금 판 포함) 중에서 높이 · 통과한 판이 없으면 지금 판 그대로
+        verd = []
+        for c in cands:
+            m_ = check(c[1], r["text"])
+            v_ok, v_why = take_verdict(m_, tref)
+            verd.append(dict(take=c[0], hz=round(c[2], 1) if c[2] else None, ok=v_ok, why=v_why, metrics=m_))
+        passing = [c for c, v in zip(cands, verd) if v["ok"]]
+        note = ""
+        if passing:
+            best = min(passing, key=lambda c: abs(_st(c[2], ref)) if c[2] else float("inf"))
+            if len(cands) > 1 and not any(c[0] != "cur" for c in passing):
+                note = "새 판 중 통과한 판 없음 — 지금 판 유지"
+        else:
+            best = cands[0]
+            note = "통과한 판 없음 (지금 판도 관문에 걸림) — 지금 판 유지 · 1저자 귀"
         if best[0] != "cur":
             shutil.copy2(best[1], main + ".part")
             os.replace(main + ".part", main)
         e = led["lines"].setdefault(i, {})
         n_new = len(cands) - 1
+        vb = verd[cands.index(best)]
         e.update(sha256=_sha(main), take=(e.get("take", 0) if best[0] == "cur" else best[0]), f0_hz=best[2],
                  f0_neighbours_hz=round(ref, 1), retaken=time.strftime("%Y-%m-%d %H:%M:%S"),
-                 retake_rounds=rounds0 + (1 if n_new else 0), retake_takes=takes0 + n_new)
+                 retake_rounds=rounds0 + (1 if n_new else 0), retake_takes=takes0 + n_new,
+                 take_check=dict(ok=vb["ok"], why=vb["why"], metrics=vb["metrics"], ref=tref))
         with open(led_path, "w", encoding="utf-8") as fh:
             json.dump(led, fh, ensure_ascii=False, indent=1)
         res.append(dict(id=i, chosen=(e["take"] if best[0] == "cur" else best[0]), kept_current=best[0] == "cur",
                         ref_hz=round(ref, 1), dev_before_st=round(_st(cands[0][2], ref), 2) if cands[0][2] else None,
                         dev_after_st=round(_st(best[2], ref), 2) if best[2] else None,
-                        takes_hz=[round(c[2], 1) if c[2] else None for c in cands], error=err))
+                        takes_hz=[round(c[2], 1) if c[2] else None for c in cands], error=err,
+                        checks=[{k_: v_ for k_, v_ in v.items() if k_ != "metrics"} for v in verd], note=note, take_ref=tref))
     return res
 
 

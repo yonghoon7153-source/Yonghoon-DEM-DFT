@@ -148,9 +148,12 @@ def _rules(st):
         voice="목소리 · 모델 = 원장과 같아야 한다 (바뀌면 1저자)",
         budget=f"글자 예산 = 대본 {st['chars_all']} × {st['budget_x']:g} = {st['budget']} (에피소드 원장 전체 · 보내기 전에 확인)",
         jump=f"뜀 = 이웃 문장 높이 (F0 중앙) 차 ≥ {A.JOIN_JUMP_ST:g} 반음 (ep01 경험값)",
-        target="뜀 이음매마다 이웃 기하평균에서 더 먼 문장 하나 (pick_targets)",
+        target="뜀 이음매마다 이웃 기하평균에서 더 먼 문장 하나 (pick_targets · '이어짐' 짝만 · 장 경계 · 물음→답 · 제목 = 뜀 아님 · 12-02)",
         cap=f"같은 판 (글 · 앞뒤) 에서 다시 찍기 {st['rounds']} 회까지 — 다 쓰면 끝말 고침 후보",
-        pick="지금 판 + 새 판 중 이웃 기하평균 높이에 가장 가까운 판 (retake)",
+        pick=(f"지금 판 + 새 판 중 판 고르기 관문 (쉼표 없는 자리 쉼 < {T.TAKE_NOCOMMA_PAUSE_S:g} s · 안 잘림 · 끝 꼬리 ≤ 편 "
+              f"p{T.TAKE_TAIL_PCT} · 빠르기 ≥ 편 p{T.TAKE_RATE_PCT} · 12-08) 을 통과한 판에서 이웃 기하평균 높이에 가장 가까운 판 (retake) · "
+              "통과한 판이 없으면 지금 판"),
+        breath="S6 시작 때 voice_model.breath_db (숨 줄이기) 가 켜졌는지 본다 — 꺼져 있으면 알림 (값 = 1저자 · hj01 교훈 행 8)",
         hand="원장에 없는 문장 파일 = 손으로 넣은 판 — 덮어쓰지도 다시 찍지도 않는다 (1저자)",
         stop="실패 · 예산 · 목소리 바뀜 = 멈추고 1저자에게")
 
@@ -268,8 +271,9 @@ def _qc_real(ep_dir, ep):
 
 
 def voice_auto(ep_dir, ep, rounds=ROUNDS, takes=TAKES, budget_x=BUDGET_X, run=False, caller=None, measure=None,
-               prep_fn=None, qc_fn=None, sleep=time.sleep, bgm=None, bgm_lufs=-28.0, now=None):
-    """Returns the state dict (stop · ask · decisions · rounds_done · remaining · candidates · chars · report_md …)."""
+               prep_fn=None, qc_fn=None, sleep=time.sleep, bgm=None, bgm_lufs=-28.0, now=None, check=None):
+    """Returns the state dict (stop · ask · decisions · rounds_done · remaining · candidates · chars · report_md …).
+    check = 판 지표 함수 (기본 avi_typecast.take_metrics — 시험은 가짜를 넣는다)."""
     T.guard(ep_dir, ep)                                     # internal (공개 금지) = SystemExit before anything else
     if rounds < 0 or takes < 1 or not (isinstance(budget_x, (int, float)) and math.isfinite(budget_x) and budget_x > 0):
         raise SystemExit(f"--rounds ≥ 0 · --takes ≥ 1 · --budget-x = 유한한 양수 (지금 {rounds} · {takes} · {budget_x})")
@@ -288,8 +292,21 @@ def voice_auto(ep_dir, ep, rounds=ROUNDS, takes=TAKES, budget_x=BUDGET_X, run=Fa
     st = dict(episode=ep["episode"], when=now or _kst(), run=bool(run), rounds=rounds, takes=takes, budget_x=budget_x,
               chars_all=chars_all, budget=int(chars_all * budget_x), spent0=_spent(led), spent1=None, sent_now=0, left=None,
               decisions=[], ask=[], notes=[], stop=None, rounds_done=0, to_make=0, made=[], q_first=None, q_last=None,
-              remaining=[], candidates=[], other_joins=[], hand=[], report_path=None)
+              remaining=[], candidates=[], other_joins=[], not_jumps=[], hand=[], report_path=None, breath=None)
     rules = st["rules"] = _rules(st)
+    # S6 시작 — 숨 줄이기 켜짐 확인 (12-08 · hj01 교훈 행 8: 꺼진 채 만든 편에서 1저자가 '기계 숨소리' 를 짚었다)
+    vm = ep.get("voice_model") or {}
+    try:
+        bdb = float(vm.get("breath_db", 0.0) or 0.0)
+    except (TypeError, ValueError):
+        bdb = 0.0
+    st["breath"] = bdb if bdb < 0 else None
+    if bdb < 0:
+        _dec(st, f"숨 줄이기 켜짐 (voice_model.breath_db {bdb:g} dB · 최소 {float(vm.get('breath_min_s', 0.18)):g} s)", rules["breath"])
+    else:
+        _dec(st, "숨 줄이기 꺼짐 (voice_model.breath_db 없음 · 0)", rules["breath"])
+        st["notes"].append("숨 줄이기 꺼짐 (voice_model.breath_db 없음 · 0) — 문장 안 숨이 그대로 간다 · 값 = 1저자 "
+                           "(ep01 −10 dB · 0.18 s ↔ hj01 −15 dB · 0.12 s) · audio-qc '## 숨 줄이기' 가 문장마다 숨 후보 수를 센다")
     # voice / model as in the ledger (a voice change is not this command's decision)
     bad = [(r["id"], e.get("voice_id"), e.get("model")) for r in rows for e in [led["lines"].get(r["id"])]
            if e and e.get("status") == "ok" and os.path.exists(path(r["id"]))
@@ -369,17 +386,20 @@ def voice_auto(ep_dir, ep, rounds=ROUNDS, takes=TAKES, budget_x=BUDGET_X, run=Fa
             break
         _dec(st, f"다시 찍기 {k} 회: {' · '.join(go)} (판 {takes} 개씩)", rules["target"], f"글자 {need}")
         res = T.retake(ep_dir, ep, go, takes=takes, base_tempo=T.BASE_TEMPO, mode=T.MODE, caller=guard, measure=measure,
-                       sleep=gsleep)
+                       sleep=gsleep, check=check)
         st["rounds_done"] = k
         for x in res:
             if x.get("chosen") is None:
                 _dec(st, f"{x['id']}: 다시 찍지 못함 — {x.get('error')}", rules["pick"])
                 continue
-            pick = "지금 판 그대로 (새 판이 더 멂)" if x.get("kept_current") else f"판 t{x['chosen']} 고름"
+            pick = (f"지금 판 그대로 ({x['note']})" if x.get("note") else "지금 판 그대로 (새 판이 더 멂)") if x.get("kept_current") \
+                else f"판 t{x['chosen']} 고름"
             hz = " · ".join(f"{h:g}" for h in (x.get("takes_hz") or []) if h)
+            out_ = [f"{'지금 판' if c_['take'] == 'cur' else 't' + str(c_['take'])} 제외 ({' · '.join(w for w in c_['why'] if not w.startswith('미측정'))})"
+                    for c_ in x.get("checks") or [] if not c_["ok"]]
             _dec(st, f"{x['id']}: {pick}" + (f" (일부 실패: {x['error']})" if x.get("error") else ""), rules["pick"],
                  f"이웃과 차 {_sg(x.get('dev_before_st'))} → {_sg(x.get('dev_after_st'))} 반음 "
-                 f"(지금 판 · 새 판 {hz} Hz · 이웃 {x.get('ref_hz')} Hz)")
+                 f"(지금 판 · 새 판 {hz} Hz · 이웃 {x.get('ref_hz')} Hz)" + (" · 판 고르기 관문: " + " / ".join(out_) if out_ else ""))
         prep_fn(ep_dir, ep)
         q2 = qc_fn(ep_dir, ep)
         a_, b_ = _qs(q), _qs(q2)
@@ -428,7 +448,14 @@ def _finish(st, ep_dir, rows, led_path, q=None, guard=None, bgm=None, write=True
         st["remaining"] = _remaining(q, led, st["hand"])
         st["candidates"] = _candidates(st["remaining"], q, led, rows, st["rounds"])
         st["other_joins"] = [dict(a=j["a"], b=j["b"], t=j.get("t"), why=j.get("why"))
-                             for j in q.get("joins", []) if not j.get("jump") and j.get("why")]
+                             for j in q.get("joins", []) if not j.get("jump") and j.get("why") and not j.get("big")]
+        st["not_jumps"] = [dict(a=j["a"], b=j["b"], t=j.get("t"), d_st=j.get("d_st"), kind=j.get("kind"))
+                           for j in q.get("joins", []) if j.get("big") and not j.get("jump")]
+        g_ok = (q.get("summary") or {}).get("silence_gate_ok")
+        if g_ok is False:
+            s_ = q["summary"]
+            st["notes"].append(f"⛔ 3 s 침묵 게이트 걸림 {s_.get('silence_runs')} 곳 (최대 {s_.get('silence_max_s')} s · 끝 5 s · 장 카드 자리 빼고) — "
+                               "audio/audio_qc.md '## 3 s 침묵 게이트' · 다시 찍기로는 못 고친다 (쉼 값 · 문장 안 쉼)")
     total = _spent(led)
     if guard is not None:
         st["sent_now"] = guard.sent
@@ -461,8 +488,10 @@ def _decisions_line(st):
     jumps = (f"높이 뜀 {qf['jumps']} → {ql['jumps']} (최대 {qf['max']} → {ql['max']} 반음)" if qf and ql else "이음매 안 잼")
     cands = " · ".join(c["id"] for c in st["candidates"]) or "없음"
     ask = (" · ⚠ 1저자에게 묻기: " + " / ".join(st["ask"])) if st["ask"] else ""
+    breath = f"숨 줄이기 켜짐 ({st['breath']:g} dB)" if st.get("breath") is not None else "⚠ 숨 줄이기 꺼짐 (값 = 1저자)"
+    gate = " · ⛔ 3 s 침묵 게이트 걸림" if any(n.startswith("⛔ 3 s") for n in st["notes"]) else ""
     return (f"- {st['when']} voice-auto (자동 · 문정 smart 1.0): ① 다시 만듦 {len(st['made'])} · 다시 찍기 {st['rounds_done']} 회 · "
-            f"{jumps} · 글자 +{st['sent_now']} (원장 {st['spent1']} / 예산 {st['budget']}) · 끝말 고침 후보 {cands} · "
+            f"{jumps} · 글자 +{st['sent_now']} (원장 {st['spent1']} / 예산 {st['budget']}) · 끝말 고침 후보 {cands} · {breath}{gate} · "
             f"멈춤 = {STOP[st['stop']].format(rounds=st['rounds']).split(' — ')[0]} · 보고 `audio/{REPORT_MD}`{ask}")
 
 
@@ -507,6 +536,11 @@ def _report_md(st):
                  "`avi.py tts` → `avi.py plan` → voice-auto 한 번 더 (그 문장 + 앞뒤가 원장과 안 맞게 되어 다시 만든다 · 다시 찍기 횟수는 0 부터)")
     else:
         L.append("- 없음")
+    nj = st.get("not_jumps") or []
+    if nj:
+        L += ["", f"## 뜀으로 세지 않은 이음매 ({len(nj)}) — 높이 차 ≥ {jst} 반음이지만 장 경계 · 물음→답 · 제목 앞뒤 (1저자 12-02 · "
+                  "다시 찍을 후보 = 이어짐 짝만)", ""]
+        L += [f"- {_tfmt(j['t'])} {j['a']} → {j['b']}: {j['kind']} · {_sg(j['d_st'])} 반음" for j in nj]
     oth = st["other_joins"]
     if oth:
         L += ["", f"## 그 밖의 이음매 알림 ({len(oth)}) — 다시 찍기로는 못 고친다 (글 · 쉼)", ""]

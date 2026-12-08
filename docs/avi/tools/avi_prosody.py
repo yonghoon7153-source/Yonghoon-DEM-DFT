@@ -73,6 +73,37 @@ def _speech_time(a, b, gaps):
     return (b - a) - sum(g1 - g0 for g0, g1 in gaps)
 
 
+#: 쉼표 없는 자리의 쉼 (12-08 · hj01 교훈 행 11 · 12) — 문장 안 쉼마다 음절 자리를 어림해 (쉼 앞의 말 시간 ÷ 말 시간 × 음절 수) 가장 가까운
+#: 쉼표 하나와 짝짓는다 (쉼표마다 쉼 하나 · 가까운 짝부터).  짝 = 허용폭 max(COMMA_TOL_SYL, COMMA_TOL_FRAC × 음절 수) 안 · 남은 쉼 =
+#: 쉼표 없는 자리의 쉼.  어림 오차 = 낱말 자리와 같은 ±0.3–0.5 s (≈ 2–4 음절) 라 허용폭이 그만큼 넓다 — 쉼표 가까이의 엉뚱한 쉼은 놓칠 수 있다.
+COMMA_TOL_SYL = 2.5
+COMMA_TOL_FRAC = 0.12
+
+
+def nocomma_gaps(say, gaps, a, b, tol_syl=COMMA_TOL_SYL, tol_frac=COMMA_TOL_FRAC):
+    """[dict(t0, t1, dur, pos_syl)] — gaps (문장 [a, b] 안의 쉼) 중 쉼표 자리가 아닌 것."""
+    gs = sorted(gaps)
+    if not gs:
+        return []
+    commas = [syllables(say[:m.start()]) for m in re.finditer(",", say)]
+    n = max(1, syllables(say))
+    sp = _speech_time(a, b, gs)
+    pos, t, acc = [], a, 0.0
+    for g0, g1 in gs:
+        acc += g0 - t
+        pos.append(n * acc / sp if sp > 0 else 0.0)
+        t = g1
+    tol = max(tol_syl, tol_frac * n)
+    pairs = sorted((abs(p - c), gi, ci) for gi, p in enumerate(pos) for ci, c in enumerate(commas) if abs(p - c) <= tol)
+    used_g, used_c = set(), set()
+    for _, gi, ci in pairs:
+        if gi in used_g or ci in used_c:
+            continue
+        used_g.add(gi)
+        used_c.add(ci)
+    return [dict(t0=g0, t1=g1, dur=round(g1 - g0, 3), pos_syl=round(pos[gi], 1)) for gi, (g0, g1) in enumerate(gs) if gi not in used_g]
+
+
 def _at(a, b, gaps, frac):
     """Absolute time at fraction `frac` of the speech time in [a, b] (gaps skipped)."""
     target = max(0.0, min(1.0, frac)) * _speech_time(a, b, gaps)
