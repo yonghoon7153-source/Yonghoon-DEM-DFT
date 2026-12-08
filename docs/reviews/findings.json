@@ -20167,12 +20167,24 @@
   {
    "id": "W1DE-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "agy 실무 (practice_6 · Antigravity 보고 · 12-08 · Codex 아님)",
    "opened_in": "docs/collab/agy_to_claude/20261208-0155_wave1d-ibb-398632-results-and-bitproof.md",
    "title": "Wave 1D 평가기 scripts/suyoung_3d_wave1d.py:273 이 arm.get('voxel_downsample') 를 읽는다 — 실제 칸은 voxel_load.downsample_used (10 팔 모두 1) 라 그 검사 칸이 늘 없음으로 읽힌다 · 원 출력은 소급 수정 없이 적재 (agy 보고 · agy 표기 W1D-EVAL-P2)",
-   "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정에 주는 영향 = 1저자 판정 때 확인 (아직 확인 전) · 고침 = Wave 1E (시험 먼저) · 12-08 확인 (본 세션 · 평가 JSON 다섯 대조) = 평가 다섯 모두 outcome_class TECH_ERROR · 기술 사유 둘 = ① 이 칸 이름 결함 (팔마다 voxel_downsample_not_1:None) ② 탈압 재접촉으로 AM_3WAY_INCOMPLETE 인 팔 (+ u4_real_load_verified 아님) 이 평가마다 하나 이상 → 평가기 규칙 (기술 사유가 하나라도 있으면 TECH_ERROR) 상 ① 만 고쳐도 다섯 다 TECH_ERROR 그대로 [관찰] · wave1d_run_status.json 의 eval_tech_fail 0 은 평가 파일과 어긋남 · agy 의 SCIENTIFIC_HOLD = agy 읽기 · 공식 = 1저자 판정 대기"
+   "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정에 주는 영향 = 1저자 판정 때 확인 (아직 확인 전) · 고침 = Wave 1E (시험 먼저) · 12-08 확인 (본 세션 · 평가 JSON 다섯 대조) = 평가 다섯 모두 outcome_class TECH_ERROR · 기술 사유 둘 = ① 이 칸 이름 결함 (팔마다 voxel_downsample_not_1:None) ② 탈압 재접촉으로 AM_3WAY_INCOMPLETE 인 팔 (+ u4_real_load_verified 아님) 이 평가마다 하나 이상 → 평가기 규칙 (기술 사유가 하나라도 있으면 TECH_ERROR) 상 ① 만 고쳐도 다섯 다 TECH_ERROR 그대로 [관찰] · wave1d_run_status.json 의 eval_tech_fail 0 은 평가 파일과 어긋남 · agy 의 SCIENTIFIC_HOLD = agy 읽기 · 공식 = 1저자 판정 대기 · 12-08 고침 = Wave 1E 준비 (작업 트리 조수 · Codex 아님 · 반입 cherry-pick -x) · Wave 1D 재판정에 쓰지 않음",
+   "claimed_fixed_sha": "37a5b9fc6",
+   "evidence_tests": "scripts/test_suyoung_3d_wave1d.py — 시험 먼저 aea6b2062 (13 중 8 실패 = 이 칸) → 고침 37a5b9fc6 (13/13) · 고친 코드로 Wave 1D 저장 기록 10 개를 다시 평가해도 다섯 다 TECH_ERROR (재접촉 사유만 남음) = 새 시험 하나"
+  },
+  {
+   "id": "W1DE-P202",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Wave 1E 초안 조수 (12-08 · 본 세션 작업 트리 · Codex 아님)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/preregistration.md",
+   "title": "Wave 1D 생산자의 max_recontact_substep_gpa 는 이름과 달리 재접촉을 처음 잡은 순간의 압력만 담아 늘 문턱 바로 위 값이 된다 — 저장 궤적상 6c s101 네 팔 가운데 셋은 첫 분리 뒤 문턱 넘는 표본 프레임 14 · 13 · 2 개 (약 3,900 · 3,600 서브스텝 · 최고 프레임 평균 0.00017 · 0.00014 · 0.00012 GPa = 문턱 +70 · +40 · +20 %) · 탈압 끝 윗판 압력도 열 팔 모두 문턱의 46–93 % (분리 = 낮은 압력이지 떨어짐이 아님)",
+   "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정 (TECH_ERROR) 은 그대로 · Wave 1E 재접촉 규칙 Q1 · 생산자 기록 칸 보강 = 1저자 결정 · 윗판 0.1 MPa 아래일 때 아래판 1.8–4.6 MPa 의 뜻 = 미확인"
   }
  ]
 }
