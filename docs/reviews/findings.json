@@ -20172,7 +20172,7 @@
    "found_by": "agy 실무 (practice_6 · Antigravity 보고 · 12-08 · Codex 아님)",
    "opened_in": "docs/collab/agy_to_claude/20261208-0155_wave1d-ibb-398632-results-and-bitproof.md",
    "title": "Wave 1D 평가기 scripts/suyoung_3d_wave1d.py:273 이 arm.get('voxel_downsample') 를 읽는다 — 실제 칸은 voxel_load.downsample_used (10 팔 모두 1) 라 그 검사 칸이 늘 없음으로 읽힌다 · 원 출력은 소급 수정 없이 적재 (agy 보고 · agy 표기 W1D-EVAL-P2)",
-   "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정에 주는 영향 = 1저자 판정 때 확인 (아직 확인 전) · 고침 = Wave 1E (시험 먼저)"
+   "note": "알려진 한계 (11-16 실행 우선) · Wave 1D 판정에 주는 영향 = 1저자 판정 때 확인 (아직 확인 전) · 고침 = Wave 1E (시험 먼저) · 12-08 확인 (본 세션 · 평가 JSON 다섯 대조) = 평가 다섯 모두 outcome_class TECH_ERROR · 기술 사유 둘 = ① 이 칸 이름 결함 (팔마다 voxel_downsample_not_1:None) ② 탈압 재접촉으로 AM_3WAY_INCOMPLETE 인 팔 (+ u4_real_load_verified 아님) 이 평가마다 하나 이상 → 평가기 규칙 (기술 사유가 하나라도 있으면 TECH_ERROR) 상 ① 만 고쳐도 다섯 다 TECH_ERROR 그대로 [관찰] · wave1d_run_status.json 의 eval_tech_fail 0 은 평가 파일과 어긋남 · agy 의 SCIENTIFIC_HOLD = agy 읽기 · 공식 = 1저자 판정 대기"
   }
  ]
 }
