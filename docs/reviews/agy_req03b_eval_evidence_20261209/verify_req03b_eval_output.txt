@@ -1,0 +1,58 @@
+=== E1. INTEGRITY, SHA256SUMS, HYGIENE & TECHNICAL RECEIPTS ===
+sha256sums=268/268 bad=[] unlisted=[] out_files=266
+hygiene: cr=0 bom=0 priv_hits=[] at_non_bibtex=[]
+RERUN_DONE_sha_match=True runner_sha_match=True legacy_csv_sha_match=True
+JOB_FINISHED='wsl_q1 rc=0'
+fixture: status=technical_failure engpot=pbc_corrupt step0_max=1.352878e+09 sum=9.470149e+10 trace_pe0=0.0 more_rows=0
+fixture_no_engpot: status=ok engpot=missing eeff=ok lat=ok
+dt_pin_recomp_max_err=0.00e+00
+raw_dirs=56 sha_bind_bad=[] det_diffs=[]
+
+=== E2. LEGACY COMPARE (--compare-legacy-csv & DIRECT 54x66 CSV) ===
+runner_compare_rc=0 stdout='LEGACY COMPARE runs=54 missing=0 runs_with_diff=0 fields_with_diff=0'
+direct_csv: runs=54 cols=66 cells=3564 diffs=0 json_all_same=True regen_lcc_equal=True
+
+=== E3. LATERAL_REG & 5 SENSITIVITY AXES (INDEPENDENT FROM lateral_rows.csv) ===
+lateral_rows_recomp_56: lat_bad=0 sens1_bad=0 max_rb_err=0.00e+00 chk_bad=0 sens_min1_vs_min3_diffs=[('SENS_Box2x_A1', 'post_rows_only'), ('SENS_Box2x_A1', 'pre_rows_only'), ('SENS_Box2x_A1', 'box_basis')]
+main54: unmet=50 met=3 (['SENS_KnEd_A1', 'SENS_KnEd_Cmean', 'SENS_unload_Cmean']) na=1 (['SENS_Box2x_A1'])
+unmet50: min=0.011853 max=0.025575 med=0.021433 all_pre=True
+aux AUX_zeta0_S101_A1_a1: unmet=True max_ratio=0.022581 step=120 phase=pre steps=6
+aux AUX_zeta0_S101_Cmean_A1: unmet=True max_ratio=0.022581 step=120 phase=pre steps=6
+sens floor_1MPa      : unmet=53 met=1 na=0
+sens floor_3MPa      : unmet=49 met=2 na=3
+sens post_rows_only  : unmet=48 met=6 na=0
+sens pre_rows_only   : unmet=51 met=3 na=0
+sens box_basis       : unmet=50 met=4 na=0
+
+=== E4. E_eff, COMPRESSION, SEPARATION, AUX_zeta0 LEDGER & READOUTS ===
+E_eff_height_identity_max_err=1.78e-15
+E_eff_GPa_H_free  : std36=[11.2692, 11.4367] med=11.4130 | all54=[9.6457, 14.0926] med=11.4130
+E_eff_GPa_H_eff   : std36=[12.5623, 12.7469] med=12.7180 | all54=[10.7524, 15.7096] med=12.6866
+E_eff_GPa_H_c2c   : std36=[12.2804, 12.4480] med=12.3911 | all54=[10.5112, 15.3571] med=12.3813
+E_eff_invariance_seed101_rel_spread=0.000000e+00
+compression: fbc=0/54 aux=0/2 reapp=0 frac54=[0.006369, 0.198381] med=0.079624 aux=[0.178444, 0.189474]
+AUX AUX_zeta0_S101_A1_a1: step=28700 W_ext=64736.71 dKE=12599.00 dPE=10936.63 E_rel=41201.09 G_rel=0.3858 E_free=11.1914 sig_peak=27.5932
+AUX AUX_zeta0_S101_Cmean_A1: step=8000 W_ext=88274.50 dKE=16376.23 dPE=14361.20 E_rel=57537.08 G_rel=0.5387 E_free=11.1914 sig_peak=39.4328
+separation: ok=32 na=22 ggb_pbc=54/54 G_rel32=[0.3844, 1.7084] med=0.7546 ledger_err_max=6.45e-07
+nonsep_22_ledger_reasons=['upstream_single_pbc_bug']
+readouts sigma_init  : {'none': 49, 'qualified': 5, 'pure_bond_network': 0, 'N/A': 0}
+readouts sigma_peak  : {'none': 19, 'qualified': 27, 'pure_bond_network': 8, 'N/A': 0}
+readouts separation  : {'none': 0, 'qualified': 0, 'pure_bond_network': 32, 'N/A': 22}
+readouts unload_end  : {'none': 1, 'qualified': 0, 'pure_bond_network': 0, 'N/A': 53}
+
+=== E5. SIGMA_PEAK GROUPS & PROTOCOL COMPLIANCE ===
+std36_all        (n=36): [23.9180, 49.8283] med=36.9108
+std36_A1_a1      (n= 3): [27.9756, 29.0033] med=28.6036
+std36_A1_all     (n= 9): [27.9756, 29.0033] med=28.2931
+std36_Cmean_A1   (n= 3): [38.9026, 41.3487] med=39.9558
+std36_Cmean_A3   (n= 3): [47.2509, 49.8283] med=48.9734
+std36_Cbulk      (n= 3): [44.8335, 47.5215] med=46.6458
+std36_A3         (n= 6): [36.3720, 37.3973] med=36.9108
+std36_A2minus    (n= 6): [40.0820, 41.7230] med=40.4309
+std36_A2plus     (n= 6): [23.9180, 25.1658] med=24.3706
+all54            (n=54): [20.0765, 56.2343] med=36.8064
+special SENS_KnEd_A1      : sigma_peak=25.0551 E_free=9.6457
+special SENS_KnEd_Cmean   : sigma_peak=36.3640 E_free=9.6457
+special SENS_unload_Cmean : sigma_peak=33.7070 E_free=11.3527
+special SENS_Box2x_A1     : sigma_peak=27.4121 E_free=12.3397
+protocol_flags: dev_only=True ggb_na=True requester_deferred=True
