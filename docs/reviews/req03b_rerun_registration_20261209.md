@@ -3,9 +3,9 @@
 > **상태** = 초안 · **결과 0 건** · 1저자 GO 전 · 런 0 · 서버 접속 0.  결과는 나와도 **봉인 전 개발 자료**다.
 > **근거** = 수정 계획 `docs/reviews/req03b_xchk_fix_plan_20261208.md` (1저자 12-08 *"권고대로하고"* = Q1–Q10 권고대로) · agy 판정 `docs/reviews/agy_review_req03b_xchk_20261208.md` (Antigravity 판정 · Codex verified 아님) · 덧붙임 `docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md` §4-5 · 등록 초안 r2 `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md`.
 > **순서 (수정 계획 §3)** = 러너 고침 (시험 먼저) → **이 등록** → 1저자 GO → 실행.  이 문서 = 둘째 칸.
-> **러너** = `scripts/req03_trackb_pellet_runner.py` 고친 판 (커밋 `bb05dad6e` · 시험 먼저 `0e8f9b6ea` · `6c4be25de`) · 시험 = `scripts/test_req03b_rerun_runner.py` (고치기 전 32 중 29 실패 → 고친 뒤 32/32 · 가짜 LAMMPS).
+> **러너** = `scripts/req03_trackb_pellet_runner.py` 고친 판 (커밋 `b080d1049` · 시험 먼저 `af8d55e77` · `caa35ec51`) · 시험 = `scripts/test_req03b_rerun_runner.py` (고치기 전 32 중 29 실패 → 고친 뒤 32/32 · 가짜 LAMMPS).
 > **이 문서를 쓰며 열지 않은 것** = 54 런 팔별 강도 · 에너지 값 · CSV (sha256 만 셈) · 요약 JSON · dt 점검 JSON 의 값 (sha256 · 칸 이름 · 꼴만 확인 · 값 출력 0) · 원자료 ZIP.  ⚠ 이탈 하나: 결과 README 머리 1–11 행을 열었다 (7 · 11 행에 집계 E_eff · 속도 절반 차가 있다) — 이 문서 · 코드 · 시험 어디에도 쓰지 않았다.
-> `[정정 12-09]` 첫 판 (커밋 `f0019e809`) 의 dt 핀 sha256 은 손으로 옮기다 한 글자가 빠진 63 자였다.  이 판에서 고쳤다 — 블록 · 시험은 그 값을 파일에서 계산하므로 영향 없음.  손으로 적은 고정값 넷 (dt 핀 · 옛 CSV · ZIP · 바이너리) 을 원천 (파일 · agy 증거 스크립트 · B3 결과 문서) 과 기계로 다시 대조 = 4/4 같음.
+> `[정정 12-09]` 첫 판 (커밋 `c3afb4483`) 의 dt 핀 sha256 은 손으로 옮기다 한 글자가 빠진 63 자였다.  이 판에서 고쳤다 — 블록 · 시험은 그 값을 파일에서 계산하므로 영향 없음.  손으로 적은 고정값 넷 (dt 핀 · 옛 CSV · ZIP · 바이너리) 을 원천 (파일 · agy 증거 스크립트 · B3 결과 문서) 과 기계로 다시 대조 = 4/4 같음.
 
 ---
 
