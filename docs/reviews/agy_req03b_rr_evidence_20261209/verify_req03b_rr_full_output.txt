@@ -1,0 +1,75 @@
+=== S1. FILE SHA256 & DIFF STATS ===
+  scripts/req03_trackb_pellet_runner.py: size=103468 (match=True) sha256_match=True
+  scripts/req03_trackb_bpm_mapping.py: size=14355 (match=True) sha256_match=True
+  docs/reviews/req03b_rerun_20261209/ibb_block.txt: size=171547 (match=True) sha256_match=True
+  docs/data/req03_trackb_pellet_20261207/dt_energy_precheck.json: size=1542 (match=True) sha256_match=True
+  docs/data/req03_trackb_pellet_20261207/req03_trackB_pellet.csv: size=39855 (match=True) sha256_match=True
+  diff_numstat_mapping=0 0
+  diff_numstat_runner=987+11-
+
+=== S2. PURE ARITHMETIC: Q5 (2 MPa FLOOR & MIN 3 STEPS) & Q8(c) FIXTURE dt ===
+  min_E_Heff_3steps_std_GPa=8.333333
+  min_E_Heff_3steps_rateHalf_GPa=7.500000
+  Song_4.7          : std_steps= 0 rateHalf_steps= 0
+  Song_hi_5.8       : std_steps= 0 rateHalf_steps= 0
+  Voigt_Ed_Z6_8.79  : std_steps= 3 rateHalf_steps= 5
+  Voigt_FP_Z6_9.31  : std_steps= 3 rateHalf_steps= 6
+  Voigt_FP_Z8_12.42 : std_steps= 5 rateHalf_steps=10
+  Voigt_FP_Z10_15.52: std_steps= 7 rateHalf_steps=13
+  sig_at_15.52GPa_k5_MPa=2.069333 (steps_k5..11=7, registration_text_3_6_off_by_1)
+  fixture_a_max_um=0.217945 T_b_min_ns=1.754619 ratio_to_real=1.123783 Tb_over_dt=224.757
+  fixture_periodic_step0_engpot_analytic_fJ=676439224.20610 (70_bonds_sum=4.735075e+10)
+
+=== S3. Q4(b) 1-ULP eps_cap BOUNDARY & Q4(e) EARLY-IN-CAP COUNTEREXAMPLE ===
+  fixture_eps_tick3=3.000000000000000279e-04 diff_from_3e-4=+5.421e-20 idx_cap=2 status=N/A n_points=3
+  EARLY_IN_CAP  : i_end=8 steps_checked=4 status=ok unmet=False max_ratio=0.003000
+  LATE_AFTER_CAP: i_end=11 steps_checked=7 status=ok unmet=True max_ratio=0.015000
+  NA_SENS_E5GPa : status=N/A steps_checked=0 lateral_sensitivity_keys=[]
+
+=== S4. Q10(a) MIXED-ENGPOT RESUME & Q11(f) PATH LEAKAGE & SELF-230 ===
+  mixed_engpot_resume: rc=0 RERUN_DONE.engpot_recorded=False statuses={'S101_Cmean_A1': 'ok', 'S101_Cbulk': 'missing', 'S101_A1_a1': 'missing'}
+  failed_fixture_leaks_abs_in_path=True contains_in_pellet=True
+  self230_bundle: rc=0 fixture_no_engpot_on_disk=True fixture_no_engpot_in_tgz=False fixture_raw_in_tgz=True
+
+=== S5. Q1 CLI GUARD & Q13 COMMIT SHA AUDIT ===
+  default_mode_rejects_rerun_flags=True
+  git_commit_reg_runner(b080d1049): exists=True
+  git_commit_reg_test1(af8d55e77): exists=True
+  git_commit_reg_test2(caa35ec51): exists=True
+  git_commit_ledger_runner(bb05dad6e): exists=False
+  git_commit_ledger_test1(0e8f9b6ea): exists=False
+  git_commit_ledger_test2(6c4be25de): exists=False
+
+=== S6. Q12 PRE-FIX TEST FAIL COUNT & M6 SURVIVAL CHECK ===
+  d94c55861_vs_32tests: rc=1 summary=Ran 32 tests | FAILED (failures=29)
+  mutation_M6_all_zero_fixture: rc=0 summary=Ran 32 tests | OK
+
+=== S7. ZIP-BACKED CHECKS (Q1 54/54, Q2(a) 54/54, Q3 PERIODIC CENSUS, Q8(a) BITWISE dt, Q9(a) & Q9(d)) ===
+  zip_size=4310632 (match=True) zip_sha256_match=True
+  q8a_flat_punch: Tb_eq=True dt_bitwise_eq=True
+  q8a_bpm_E_over_d: Tb_eq=True dt_bitwise_eq=True
+  q1_54runs: deck_eq=54/54 data_eq=54/54 argv_eq=54/54
+  q2a_54runs: data_eq=54/54 exact5_engpot=54/54 exact5_noengpot=54/54 argv_ok=54/54
+  q9d_det_pair(SENS_LEFM_A1,SENS_W2p0_A1): deck_eq=True data_eq=True
+  q9d_det_pair(SENS_LEFM_Cmean,SENS_W2p0_Cmean): deck_eq=True data_eq=True
+  q3_geom(go_s101_L12): N_p=2112 N_b=10081 periodic=840 (8.33%) corrupt_fJ_med=1.447e+09 corrupt_fJ_max=4.785e+09 ratio_WAb_range=[1.43e+07,9.59e+08]
+  q3_geom(go_s101_L24): N_p=16897 N_b=82092 periodic=3494 (4.26%) corrupt_fJ_med=6.177e+09 corrupt_fJ_max=2.100e+10 ratio_WAb_range=[5.84e+07,8.10e+09]
+  q3_geom(go_s202_L12): N_p=2112 N_b=10104 periodic=875 (8.66%) corrupt_fJ_med=1.415e+09 corrupt_fJ_max=4.192e+09 ratio_WAb_range=[1.41e+07,4.90e+08]
+  q3_geom(go_s303_L12): N_p=2112 N_b=10081 periodic=845 (8.38%) corrupt_fJ_med=1.395e+09 corrupt_fJ_max=5.016e+09 ratio_WAb_range=[1.38e+07,3.27e+08]
+  q9a_legacy_compare: extracted=54 rc=0 all_same=True n_runs=54 missing=0 runs_with_diff=0 fields_with_diff=[]
+
+=== S8. PINNED REAL lmp_serial CHECKS (Q2(d) FIXTURE, Q3 P1-01 COUNTEREXAMPLE, Q6(a) W_lat) ===
+  lmp_sha256_match=True
+  fixture_result: status=ok engpot_status=ok two_rows=39 more_rows=0 eeff_status=N/A lat_status=N/A
+  fixture_b100(step=  0): ncol=4 trace_pe=0.000000 sum_int=0.000000 sum_per=4.735075e+10
+  fixture_b100(step=100): ncol=4 trace_pe=114.781908 sum_int=114.781908 sum_per=4.735075e+10
+  fixture_b100(step=400): ncol=4 trace_pe=1748.356030 sum_int=1748.356030 sum_per=4.735075e+10
+  fixture_b100(step=800): ncol=4 trace_pe=16.075081 sum_int=16.075081 sum_per=4.735075e+10
+  q2d_byte_eq(trace.txt): equal=True bytes=11356
+  q2d_byte_eq(bond.dump): equal=True bytes=27407
+  q2d_byte_eq(pos.dump ): equal=True bytes=4531
+  p1_4atom(step=  0): trace_pe=0.000000 bond12_int=0.000000 bond34_per=775929005.200377
+  p1_4atom(step=800): trace_pe=155.621934 bond12_int=77.810967 bond34_per=774479600.455582
+  p1_4atom(step=900): trace_pe=0.000000 bond12_int=None bond34_per=None
+  q6a_wlat_step(0->1): W_lat=+10.251389 dPE=+10.230927 rel_err=+2.000e-03
+  q6a_wlat_step(1->2): W_lat=-7.680858 dPE=-7.683416 rel_err=+3.329e-04

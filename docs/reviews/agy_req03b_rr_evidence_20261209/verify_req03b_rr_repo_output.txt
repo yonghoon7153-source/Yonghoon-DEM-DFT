@@ -1,0 +1,45 @@
+=== S1. FILE SHA256 & DIFF STATS ===
+  scripts/req03_trackb_pellet_runner.py: size=103468 (match=True) sha256_match=True
+  scripts/req03_trackb_bpm_mapping.py: size=14355 (match=True) sha256_match=True
+  docs/reviews/req03b_rerun_20261209/ibb_block.txt: size=171547 (match=True) sha256_match=True
+  docs/data/req03_trackb_pellet_20261207/dt_energy_precheck.json: size=1542 (match=True) sha256_match=True
+  docs/data/req03_trackb_pellet_20261207/req03_trackB_pellet.csv: size=39855 (match=True) sha256_match=True
+  diff_numstat_mapping=0 0
+  diff_numstat_runner=987+11-
+
+=== S2. PURE ARITHMETIC: Q5 (2 MPa FLOOR & MIN 3 STEPS) & Q8(c) FIXTURE dt ===
+  min_E_Heff_3steps_std_GPa=8.333333
+  min_E_Heff_3steps_rateHalf_GPa=7.500000
+  Song_4.7          : std_steps= 0 rateHalf_steps= 0
+  Song_hi_5.8       : std_steps= 0 rateHalf_steps= 0
+  Voigt_Ed_Z6_8.79  : std_steps= 3 rateHalf_steps= 5
+  Voigt_FP_Z6_9.31  : std_steps= 3 rateHalf_steps= 6
+  Voigt_FP_Z8_12.42 : std_steps= 5 rateHalf_steps=10
+  Voigt_FP_Z10_15.52: std_steps= 7 rateHalf_steps=13
+  sig_at_15.52GPa_k5_MPa=2.069333 (steps_k5..11=7, registration_text_3_6_off_by_1)
+  fixture_a_max_um=0.217945 T_b_min_ns=1.754619 ratio_to_real=1.123783 Tb_over_dt=224.757
+  fixture_periodic_step0_engpot_analytic_fJ=676439224.20610 (70_bonds_sum=4.735075e+10)
+
+=== S3. Q4(b) 1-ULP eps_cap BOUNDARY & Q4(e) EARLY-IN-CAP COUNTEREXAMPLE ===
+  fixture_eps_tick3=3.000000000000000279e-04 diff_from_3e-4=+5.421e-20 idx_cap=2 status=N/A n_points=3
+  EARLY_IN_CAP  : i_end=8 steps_checked=4 status=ok unmet=False max_ratio=0.003000
+  LATE_AFTER_CAP: i_end=11 steps_checked=7 status=ok unmet=True max_ratio=0.015000
+  NA_SENS_E5GPa : status=N/A steps_checked=0 lateral_sensitivity_keys=[]
+
+=== S4. Q10(a) MIXED-ENGPOT RESUME & Q11(f) PATH LEAKAGE & SELF-230 ===
+  mixed_engpot_resume: rc=0 RERUN_DONE.engpot_recorded=False statuses={'S101_Cmean_A1': 'ok', 'S101_Cbulk': 'missing', 'S101_A1_a1': 'missing'}
+  failed_fixture_leaks_abs_in_path=True contains_in_pellet=True
+  self230_bundle: rc=0 fixture_no_engpot_on_disk=True fixture_no_engpot_in_tgz=False fixture_raw_in_tgz=True
+
+=== S5. Q1 CLI GUARD & Q13 COMMIT SHA AUDIT ===
+  default_mode_rejects_rerun_flags=True
+  git_commit_reg_runner(b080d1049): exists=True
+  git_commit_reg_test1(af8d55e77): exists=True
+  git_commit_reg_test2(caa35ec51): exists=True
+  git_commit_ledger_runner(bb05dad6e): exists=False
+  git_commit_ledger_test1(0e8f9b6ea): exists=False
+  git_commit_ledger_test2(6c4be25de): exists=False
+
+=== S6. Q12 PRE-FIX TEST FAIL COUNT & M6 SURVIVAL CHECK ===
+  d94c55861_vs_32tests: rc=1 summary=Ran 32 tests | FAILED (failures=29)
+  mutation_M6_all_zero_fixture: rc=0 summary=Ran 32 tests | OK
