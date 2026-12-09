@@ -1,0 +1,104 @@
+MXB2-RES-1209 INDEPENDENT VERIFICATION
+========================================================================
+
+[V1] INTEGRITY, IDENTITY, HYGIENE
+out.tgz bytes=50140 (expected 50140, match=True)
+out.tgz sha256=3ad2134667f52bc19fe9254ec8ccc1c7b63f123fffa2ea3b577c02ee6ccdf9c8 (match=True)
+out/SHA256SUMS entries=8 ok=8/8
+out.tgz members=9 (out/ files=9) unsafe=0 nonreg=0 byte_eq=9/9 det_mode0600_mtime0=9/9
+out.tgz member_list=['out/SHA256SUMS', 'out/arms/B2S2C.json', 'out/arms/B2S2U.json', 'out/arms/B2S3C.json', 'out/arms/B2S3U.json', 'out/arms/B2S4C.json', 'out/arms/B2S4U.json', 'out/readout.json', 'out/receipt.json']
+tool_sha256 match=True (d7f1b04d29b56b043fd985a069c3231f8f440bc51273b52d4d50ea288b12d4f6)
+observer 9 modules match E0 approved B=9/9 (exact_dict=True)
+registered_observer sha256 match scripts/mixer_precal_observe.py=True
+block.txt md5=d144084150882a598088c1cce9048e97 (match=True)
+receipt slurm_job_id=400600 attempt=1 cpus=6 elapsed_s=222.858491 (round=223) rules={'b2s3c': 'na', 'count_rule': 'observer', 'resumed_log': 'rlc1'} runtime={'numpy': '2.2.6', 'python': '3.10.20', 'scipy': '1.15.3'}
+out/ hygiene scan files=9 CR=0 HYGIENE_HITS=0
+
+[V2] INDEPENDENT PER-ARM & PER-SEED C - U RECOMPUTATION
+  B2S2U: status=OK kind=fresh rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=134 AM_S=708 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.779502Z .. 2026-12-08T16:24:33.973137Z]
+  B2S2C: status=OK kind=fresh rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=134 AM_S=708 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.779401Z .. 2026-12-08T16:24:22.238966Z]
+  B2S3U: status=OK kind=resumed rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=132 AM_S=710 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.813449Z .. 2026-12-08T16:24:20.121979Z]
+  B2S3C: status=OK kind=fresh rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=132 AM_S=710 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.862130Z .. 2026-12-08T16:24:31.099207Z]
+  B2S4U: status=OK kind=resumed rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=131 AM_S=711 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.866882Z .. 2026-12-08T16:23:21.069334Z]
+  B2S4C: status=OK kind=resumed rows=100 steps_ok=True denom=99158 bounds_ok=True totals_ok=True SE=99158 AM_P=131 AM_S=711 AM_sum=842 init_miss=0 ctrl_ok=True arch_ok=True t=[2026-12-08T16:20:53.911693Z .. 2026-12-08T16:24:35.166447Z]
+
+  Pair B2S2 (seed=15485863, kinds=fresh/fresh, same_steps=True, same_itr=True):
+    se_frac_in_clusters: U=73.990429415680% C=72.199086306702% C-U=-1.791343108978%p exact=-88813/4957900 (eq=True) frame_sd=1.342566992583%p prec=[-1.832398797878, -1.749773089413] max_diff=0.000e+00
+    se_attached_any_frac: U=10.570412876419% C=14.617247221606% C-U=+4.046834345186%p exact=2333/57650 (eq=True) frame_sd=0.916392138613%p prec=[+3.954900260191, +4.151364488997] max_diff=0.000e+00
+
+  Pair B2S3 (seed=86028121, kinds=resumed/fresh, same_steps=True, same_itr=True):
+    se_frac_in_clusters: U=74.188355957159% C=72.503217087880% C-U=-1.685138869279%p exact=-33419/1983160 (eq=True) frame_sd=1.035970179877%p prec=[-1.726708888844, -1.643820972589] max_diff=0.000e+00
+    se_attached_any_frac: U=10.686671776357% C=14.817826095726% C-U=+4.131154319369%p exact=409637/9915800 (eq=True) frame_sd=0.825138310096%p prec=[+4.039492527078, +4.234665886767] max_diff=0.000e+00
+
+  Pair B2S4 (seed=104395301, kinds=resumed/resumed, same_steps=True, same_itr=True):
+    se_frac_in_clusters: U=74.045876278263% C=72.264194517840% C-U=-1.781681760423%p exact=-44167/2478950 (eq=True) frame_sd=1.154598430243%p prec=[-1.822616430343, -1.740535307287] max_diff=0.000e+00
+    se_attached_any_frac: U=10.572147481797% C=14.807257104823% C-U=+4.235109623026%p exact=83989/1983160 (eq=True) frame_sd=0.853041402072%p prec=[+4.143982331229, +4.337864821800] max_diff=0.000e+00
+
+  SUMMARY_PAIRS: exact_frac_matches=6/6 max_float_diff=0.000e+00 frame_sd_range=[0.825138, 1.342567]%p
+
+[V3] INDEPENDENT n = 3 AGGREGATE & CATEGORY LOGIC
+  t_reg=4.30265  t_closed=sqrt(722/39)=4.3026527297494637  t_scipy=4.3026527297494619
+  se_frac_in_clusters:
+    mean=-1.752721246226561 (diff=0.000e+00)  sd=0.058727069306688 (diff=0.000e+00)
+    ci95_reg   =[-1.898607281236750, -1.606835211216372] (diff=0.000e+00)
+    ci95_closed=[-1.898607373791879, -1.606835118661243] (vs_ro_exact=1.808e-12, vs_reg=9.256e-08, eq_6dec=True)
+    cat_reg=direction_only cat_closed=direction_only ro_cat=direction_only ro_b1e9=False
+    margins: dist_lo_to_thresh=0.101393%p dist_hi_to_thresh=0.393165%p dist_to_0=1.606835%p
+  se_attached_any_frac:
+    mean=+4.137699429193812 (diff=0.000e+00)  sd=0.094308132779415 (diff=0.000e+00)
+    ci95_reg   =[+3.903425188663362, +4.371973669724261] (diff=0.000e+00)
+    ci95_closed=[+3.903425040031709, +4.371973818355915] (vs_ro_exact=2.903e-12, vs_reg=1.486e-07, eq_6dec=True)
+    cat_reg=practical cat_closed=practical ro_cat=practical ro_b1e9=False
+    margins: dist_lo_to_thresh=1.903425%p dist_hi_to_thresh=2.371974%p dist_to_0=3.903425%p
+  SUMMARY_AGG: max_diff_reg=0.000e+00 both_practical_directions=False (ro=False)
+
+[V4] INDEPENDENT AUXILIARY n = 4 (df = 3, t = 3.18245)
+  dev_seed=32452843 bins=index 134..233 inclusive (100 native frames) t_reg=3.18245 t_scipy=3.1824463052837078
+  se_frac_in_clusters:
+    seeds_pp=[-1.814589, -1.791343, -1.685139, -1.781682]
+    mean=-1.768188144174 (-1.768)  sd=0.057062645470
+    ci95_reg  =[-1.858987652212, -1.677388636136] (round3=[-1.859, -1.677])
+    ci95_exact=[-1.858987546797, -1.677388741551] (max_diff_vs_reg=1.054e-07)
+    category=direction_only
+  se_attached_any_frac:
+    seeds_pp=[4.003661, 4.046834, 4.131154, 4.23511]
+    mean=+4.104189777930 (+4.104)  sd=0.102082986748
+    ci95_reg  =[+3.941752777341, +4.266626778519] (round3=[+3.942, +4.267])
+    ci95_exact=[+3.941752965925, +4.266626589935] (max_diff_vs_reg=1.886e-07)
+    category=practical
+
+[V5] RESUMED ARMS & B2S3C PROVENANCE
+  B2S3U: ckpt=7000000 (restart/a.bin) orig=212 res=22 eval_resumed=21 t0_in_orig=True cl_rule=RLC-1 cl_status=MATCH_RLC1 cut_last=6825000 cut_rows=1142 partial=20 r_rows=145 r_steps=716595 r_procs=20 atoms=100000 ptr_eq_repo_return=True
+  B2S4U: ckpt=7200000 (restart/b.bin) orig=218 res=16 eval_resumed=15 t0_in_orig=True cl_rule=RLC-1 cl_status=MATCH_RLC1 cut_last=6825000 cut_rows=1142 partial=20 r_rows=105 r_steps=516595 r_procs=20 atoms=100000 ptr_eq_repo_return=True
+  B2S4C: ckpt=6800000 (restart/b.bin) orig=206 res=28 eval_resumed=27 t0_in_orig=True cl_rule=RLC-1 cl_status=MATCH_RLC1 cut_last=6825000 cut_rows=1142 partial=20 r_rows=185 r_steps=916595 r_procs=20 atoms=100000 ptr_eq_repo_return=True
+  B2S3C: w9_in_arm_json=False receipt_profile_label=embedded emb_w9=RECOVERY_ONLY emb_post_runtime_matches=True emb_disposition=TECH_MISSING supp_canon_eq_emb=True [INDEPENDENCE_LIMITATION: B2S3C_sanitized came from agy supp ZIP]
+
+[V6] COUNTERFACTUAL ELIGIBILITY CHECK (registered3 & b2s3c=ga)
+  actual(observer,na): valid_pairs=3 agg=THREE_SEED_PAIRS excluded={}
+  counterfactual(registered3,na): valid_pairs=1 agg=NEED_THREE_VALID_SEEDS excluded={'B2S3U': ('OK', False, 'count_rule'), 'B2S3C': ('OK', False, 'count_rule'), 'B2S4U': ('OK', False, 'count_rule'), 'B2S4C': ('OK', False, 'count_rule')}
+  counterfactual(observer,ga): valid_pairs=2 agg=NEED_THREE_VALID_SEEDS excluded={'B2S3C': ('OK', False, 'w9_recovery_only_rule_ga')}
+
+[V7] PRE-RESULT TIMELINE
+  commit 49a86671b (B2S3C=(na)): author=2026-12-08T14:54:48Z committer=2026-12-08T14:54:48Z
+  commit 77814b2fa (amendment_ratified): author=2026-12-08T14:56:27Z committer=2026-12-08T14:56:27Z
+  commit 1960d687a (agy_MXB2-READ-1208_GO): author=2026-12-09T01:10:15+09:00 committer=2026-12-08T16:48:47Z
+  commit ec759fc3d (job_400600_start_record): author=2026-12-08T16:21:29Z committer=2026-12-08T16:21:29Z
+  commit 360b5ea3c (MXB2-READ-1208_intake): author=2026-12-08T16:48:47Z committer=2026-12-08T16:48:47Z
+  commit c17f4bf30 (job_400600_result_intake): author=2026-12-08T16:50:18Z committer=2026-12-08T16:50:18Z
+  receipt started_unix =2026-12-08T16:20:52.556631Z (1796746852.556631)
+  arms finished range  =[2026-12-08T16:23:21.069334Z .. 2026-12-08T16:24:35.166447Z]
+  receipt finished_unix=2026-12-08T16:24:35.415121Z (1796747075.415121)
+
+[V8] CO-INTERVENTION PHYSICS (PRECAL_R1_B2 C / U)
+  AM_P–AM_P : F0_ratio= 10.000000  CED_ratio=  2.154435
+  AM_P–AM_S : F0_ratio= 10.000000  CED_ratio=  2.154435
+  AM_P–SE   : F0_ratio=  3.162278  CED_ratio=  1.467799
+  AM_P–WALL : F0_ratio=  3.162278  CED_ratio=  1.467799
+  AM_S–AM_S : F0_ratio= 10.000000  CED_ratio=  2.154435
+  AM_S–SE   : F0_ratio=  3.162278  CED_ratio=  1.467799
+  AM_S–WALL : F0_ratio=  3.162278  CED_ratio=  1.467799
+  SE–SE     : F0_ratio=  1.000000  CED_ratio=  1.000000
+  SE–WALL   : F0_ratio=  1.000000  CED_ratio=  1.000000
+  WALL–WALL : F0_ratio=N/A         CED_ratio=0.0
+
+ALL_CHECKS_DONE
