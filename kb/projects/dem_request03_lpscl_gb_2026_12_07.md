@@ -340,3 +340,27 @@ d. V1 과 1 단계 판독의 관계 — V1 이 1 단계 DFT 값을 열어야 하
   ⑤ V3b 셋 = 끝면마다 최저 하나의 낮은 셋 (0.001 J/m² 안 같은 끝면은 하나) ⑥ H_TIE 0.01 Å ⑦ A ③⑤⑦⑧⑨ 그대로 (V3b R1 = 2 단계 R1 경로) ⑧ 반박 FF (2 단계 · B 뒤 바로) / FG (θ 개정 2 도구) 로 나눔 · θ 잡은 FG 뒤.
   ⏭ θ 도구 = 새 에이전트 C (이 대피 브랜치 · A 의 파일만 · B 의 파일은 안 건드림) → 메인 리뷰 · 시험 → FG 요청서 · FF 요청서 범위는 2 단계로 줄임.
 - **에이전트 B 스냅숏 (사용자 12-09 *'재시작돼도 휘발되지 않게 잘 bundle같은걸로 저장해놔'*)** — B 작업 폴더의 커밋 전 변경 (`git diff --binary` · 새 파일 포함) + scratch (venv 뺌) 를 `kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` 에 10 분마다 (바뀌었을 때만) 커밋 · push (첫 `d69dc8273` · 되살리기 시험 = 대피 끝 판에 적용 → 작업 폴더와 바이트 같음) · 13:33 부터 에이전트 C 도 같이 (`agentC_wip_snapshot/` · 스크립트 `kb/projects/handoff_2026_12_09/wip_snapshot.sh`).
+
+## 16. ibb R0 탐침 블록 (FF 전 · 사용자 12-09 '나머지는 권고대로' · 결과를 안 남기는 메모리 · 대칭 검사)
+
+- 잡 넷 (θ 카드 개정 1 B · 분리 개정 5): `r0p010` (010_0.25 · 3 장) · `r0p111` (111_0.45 · 3 장) · `r0p110a` (110_0.47 · 3 장) · `r0p110b` (110_0.47 · 4 장) — `PROBE=1` (단계마다 ≤ 6 분 · .out 은 머리 + 오류 줄만 · 에너지 안 남김) · GPU 마다 CPU 4 · 한 노드 · 2 시간 한도 · qos 5 장이라 차례로 돈다 (DEM 이 3 장을 쓰면 기다린다).
+- 문턱 넷 (다 넘을 때만 sbatch): ① 판 받기 (worktree `~/work/wt_gbsep`) ② 세 폴더 SHA256SUMS 의 sha256 = 검수본 · 입력 sha256 · pseudo sha256 ③ 같은 이름 잡 없음 ④ sbatch 가 하나라도 실패하면 그 뒤는 안 낸다.
+- ⚠ 아래 검수본 해시는 **에이전트 B 가 입력을 다시 만들기 전 판** — B 결과 커밋 뒤 다시 채운다 (채우기 전에는 내지 않는다 · 시험 `tools/wad/test_r0probe_block.sh` 가 저장소 해시와 대조한다).
+- 끝나면 (잡 넷 '끝'): 사용자가 잡 폴더 넷의 작은 파일 (r0_probe.txt · SHA256SUMS · *.probe.out · chain.log · gpumem.csv · node.txt) 을 회수 → `db/raw/dem_req03_gb_relax_r0probe_<날짜>/` → R0 채움 (B 의 도구 · 거부 조건 셋) → 다시 봉인 → 커밋 → 2 단계 제출 (FF 처분 뒤 · agy 인계 §3-3).
+
+```bash
+set +H
+B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo
+( echo "== ① 판 받기 — worktree ~/work/wt_gbsep 를 $B 끝으로 (없으면 새로 · 메인 저장소는 안 바꾼다)" \
+ && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && git -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
+ && echo "== ② 봉인 = 검수본 (세 폴더 SHA256SUMS) · 입력 sha256 · pseudo sha256" \
+ && ( cd "$I" && printf '%s\n' "1537633ceaa033fa3c40f84ee0162f8bb10cbf9fe7bba382dadcc7b89f48c18d  010_0.25/SHA256SUMS" "d9236a5edc569854a64f001f7e7982775e402149576a370d0f10c9a26ae27555  111_0.45/SHA256SUMS" "0bc3d31b7ccbf8b5a4083c5acf9e12353bd411a73c1f5b2f5081ab92a550a977  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && for t in 010_0.25 111_0.45 110_0.47; do { ( cd "$I/$t" && sha256sum -c --quiet SHA256SUMS ) && ( cd "$P" && sha256sum -c --quiet "$I/$t/PSEUDO_SHA256" ); } || { echo "⛔ $t 입력 또는 pseudo 해시가 다르다"; exit 1; }; done && echo "  ✓ 봉인 셋 · 입력 · pseudo" \
+ && echo "== ③ 같은 이름 잡 없음 (r0p010 · r0p111 · r0p110a · r0p110b)" \
+ && { ! squeue -u "$USER" -h -o "%j" | grep -qxE 'r0p(010|111|110a|110b)' || { echo "⛔ 같은 이름 잡이 큐에 있다"; false; }; } && echo "  ✓" \
+ && echo "== ④ 탐침 잡 넷 (PROBE=1 · 단계마다 ≤ 6 분 · 에너지 안 남김 · GPU 마다 CPU 4 · 2 시간 한도 · 차례로 돈다)" \
+ && for x in "r0p010 010_0.25 3" "r0p111 111_0.45 3" "r0p110a 110_0.47 3" "r0p110b 110_0.47 4"; do set -- $x; J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J $1 -t 02:00:00 --gres=gpu:rtx3090:$3 -c $((4*$3)) --export=ALL,NGPU=$3,SRC="$I/$2",REPO="$W",PROBE=1 "$W/tools/wad/run_gb_relax_ibb.sbatch") || { echo "⛔ sbatch 실패 ($1) — 앞서 낸 잡: ${JS:-없음}"; exit 1; }; JS="${JS:+$JS }$J"; echo "  JOBID $1 $J"; done \
+ && echo "✅ 냈다 ($JS) — 감시: watch -n 30 'for j in $JS; do bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh \$j | head -22; done'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (그 뒤 잡은 안 냄)"
+```

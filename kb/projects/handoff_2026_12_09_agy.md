@@ -48,7 +48,7 @@ evidenceScope: multi-source-primary
 ■3 지킬 것 (요약 — CLAUDE.md 가 이긴다)
 - 원격에 직접 접속하지 않는다. 붙여넣기 블록을 만들어 사용자에게 주고 출력을 받는다 · 블록 맨 앞 set +H ·
   인증을 묻는 명령 (git push 등) 뒤에는 다른 줄을 두지 않는다 · ibb 의 주소 · 포트 · 계정은 저장소 · 쪽지에 쓰지 않는다.
-- 새 블록은 내기 전에 가짜 HOME 으로 돌려 본다 (틀: tools/space/test_k1g8_block.sh · R0 탐침 블록 시험 (§3-1)) — 양성 + 음성 · 시험 대상을 일부러 깨서 빨간불 확인.
+- 새 블록은 내기 전에 가짜 HOME 으로 돌려 본다 (틀: tools/space/test_k1g8_block.sh · tools/wad/test_r0probe_block.sh) — 양성 + 음성 · 시험 대상을 일부러 깨서 빨간불 확인.
 - QE 계산 (run) 은 GPU 로만 · CPU 는 검사만 (CPU 블록은 첫 줄에 '검사용 · run 아님').
 - 값 규율: 분리 · 점착 W 값은 결과 기록 (db/properties/…result…json · csv) 에만 — 허브 · open_items · 편지 산문에는 위치만 · DFT 에너지와 실험 G_c · K_IC 를 같은 줄에 두지 않는다.
 - 결과 전 규칙: 카드 · 판정 기준은 결과 전에 · 결정은 proposed → 사용자 비준 (decision_digest = webapp/canonical.py::decision_digest · decisions.json 은 indent 2) ·
@@ -98,7 +98,7 @@ evidenceScope: multi-source-primary
 - 조건: FF 처분 (대조표) 에 P0 · P1 이 없거나 다 고쳐 다시 시험했고 · R0.txt 세 폴더에 장 수 줄이 채워졌고 (§3-1) · 사용자가 '내자' 라고 했을 때. DEM 12-08 조건 *'2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저'* — 블록 첫 줄에 그대로 적는다 (1저자 = 사용자).
 - 잡 셋 (한 번에 하나 · qos rtx3090-5 = 5 장인데 잡마다 3–4 장 · DEM 도 같은 계정): `gbrlx010` (010_0.25) → `gbrlx111` (111_0.45) → `gbrlx110` (110_0.47).
   실행기 사용법 (실행기 머리말 그대로): `sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=ALL,NGPU=<N>,SRC=<입력 폴더>,REPO=<worktree> tools/wad/run_gb_relax_ibb.sbatch` · N = 그 폴더 R0.txt 의 'NGPU=<N> PER_CARD_GB=…' 줄 (넘음이면 실행기가 RC 5 로 안 띄운다 → 장 수를 사용자에게).
-- 블록 꼴 = §3-1 R0 탐침 블록과 같다 (받을 브랜치 = agy/evac-2026-12-09 · 봉인 파일 셋 sha256 = r0-fill 뒤 커밋의 값 · 입력 sha256 · pseudo sha256 · 같은 이름 잡 없음 → sbatch). 가짜 HOME 시험 = R0 탐침 블록 시험 (§3-1 · ⏳ 서브 Claude 가 만든다) 를 본떠 새 시험 (양성 · 음성 · 변이).
+- 블록 꼴 = §3-1 R0 탐침 블록과 같다 (받을 브랜치 = agy/evac-2026-12-09 · 봉인 파일 셋 sha256 = r0-fill 뒤 커밋의 값 · 입력 sha256 · pseudo sha256 · 같은 이름 잡 없음 → sbatch). 가짜 HOME 시험 = `tools/wad/test_r0probe_block.sh` 를 본떠 새 시험 (양성 · 음성 · 변이).
 - 판정 기준은 이미 결과 전에 서 있다 (분리 카드 개정 3–5 · θ 카드 개정 1 B R0–R5 · 대조 쌍 ⑨) — JOBID · 시각 · 블록 판을 open_items DEM 03 줄 '⏩' 와 §6 에 적는다.
 - 감시: `watch -n 30 'bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh <JOBID>'` (서버매니저 ⑤ 화면 · 이완 줄 · R0 · 쌍극자) — 시간 한도 · 멈춤 뒤 이어 돌리기는 같은 블록에 `RUN_DIR=<옛 폴더>` (실행기 머리말).
 
