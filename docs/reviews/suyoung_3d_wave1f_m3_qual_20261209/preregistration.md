@@ -73,8 +73,8 @@
 
 ### 1-3. 생산자 · 도구 핀 격리 (Q10 · Q12)
 
-- **현재 v1 기준 파일 SHA-256 (`w1f_route_ii_bc_v2` 뚜껑 `(b)` 구현 후 `suyoung_3d_am_benchmark.py` 갱신 · `stage4_dev` · `additives` 무변경)**:
-  - `scripts/suyoung_3d_am_benchmark.py`: 452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a *(뚜껑 `(b)` 구현 시 갱신 대상)*
+- **확정 `w1f_route_ii_bc_v2` 생산자 파일 SHA-256 (`two_stage_servo` + `W1E-RII-P2-01/02` 구현 및 1 스레드 CPU 비트 증명 완료 · `stage4_dev` · `additives` 무변경)**:
+  - `scripts/suyoung_3d_am_benchmark.py`: 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de *(v1 기준 452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a 대비 `legacy` 및 `v1` 600걸음 1 스레드 CPU 영수증·`.npz` 바이트 완전 일치 확인 · 근거 `w1f_v2_lid_servo_cpu_check_20261209.json`)*
   - `scripts/suyoung_3d_stage4_dev.py`: 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
   - `scripts/additives.py`: e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
 - **Wave 1E 도구 무변경 (Q10)**: `scripts/suyoung_3d_wave1e.py` · `scripts/suyoung_3d_wave1e_stage0.py` · `scripts/make_suyoung_3d_wave1e_stage0_blocks.py` 와 그 시험은 Wave 1E 세대(`66c2349de`) 기록 보존을 위해 손대지 않는다. Wave 1F 실행기 · 평가기 · 16오프셋 후처리기 · ibb 블록 생성기는 **새 파일(`scripts/suyoung_3d_wave1f.py` 등)** 로 작성해 Wave 1F 최종 생산자 SHA-256 에 핀한다 (시험 먼저).
