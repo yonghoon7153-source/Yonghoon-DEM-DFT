@@ -521,6 +521,7 @@ sys.exit(0 if ok else 1)' "$R" "$D" "$M" ) \
   - 탐침 `PWSCF WALL` 합 = **4.53 GPU-h** (10/10 점 · 점당 평균 **27.2 분**) → 본 런 추가 **30 점** (전체 40 점 · 어림 ≈ **13.6 h** · 누적 예상 ≈ 71.4 / 450 GPU-h).
 - **하는 일:** ① `tmux k1_q · k1g8` 없음 · GPU ≤ 8,000 MiB · 탐침 10점 완료 · 문제 0 · `g8_table.json` 확인 → ② 봉인 worktree `2b87799e` · 지문 다섯 · `plan check` · PP 해시 넷 · `M = 20` 재확인 → ③ `g8-inputs --M 20` (CPU 몇 초 · 기존 탐침 10점 `scf.in` / `scf.out` sha256 무변경 검증 · 40점 = 253.15K 20 + 333.15K 20 확인) → ④ `DRY_RUN=1` (`GPU 빌드` · `랭크 1` · `유사포텐셜` · `40점 균일` · `완료(건너뜀) 10` · `대기 30`) → ⑤ `tmux k1g8` 띄움 (`MIN_FREE_MIB=12000` · `LOCK=$R/g8_dft.lock` · 로그 `$R/logs/g8_dft_m20.log`) · 30 초 뒤 첫 화면 · 물러남 없음 확인.
 - **가짜 HOME 시험 (`tools/space/test_k1g8_m20_block.sh`):** 구조 + 양성 1 (실제 `g8-inputs --M 20` → 탐침 10점 무변경 · 40점 생성 · DRY_RUN 10 건너뜀 / 30 대기 · tmux 시작) + 음성 14 (`k1_q` · `k1g8` · GPU > 8,000 · 탐침 9점 · 문제 1 · worktree 다른 커밋 · 더러움 · `plan check` 깨짐 · PP 해시 불일치 · `choose_M` = 40 · 기존 탐침 덮어쓰기/불일치 · 실행기 설정 불균일 · GPU pw.x 없음 · 실행 때 VRAM 여유 부족) + `--mutate` 전수 빨강.
+- **12-09 19:38 KST 띄움 실측 (사용자):** ①–⑤ 통과 (GPU `3967 / 24576 MiB` · `plan check` `9e32fdda…` · `M=20` · 40점 생성 · 기존 10점 sha256 무변경 · `DRY_RUN` `설정 균일성 ✓ (40점 동일 · key 070d5476)` · 건너뜀 10 · 대기 30 · `tmux k1g8` 시작 · 첫 새 점 `k1g8_T253.15_s102500` · `완료 10 / 40 · 진행 1 · 문제 0` · 예상 완료 ≈ 12-10 09:15 KST).
 - **끝나면 (`완료 40 / 40 · 문제 0`):** `g8-table` (40 행) → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 (`tmux k1_q`) 재개 블록 (C3 · G7 확인 뒤).
 
 ```bash
