@@ -1,0 +1,33 @@
+Lid (a′) ramp arguments — short CPU bit check (README §11-0)
+DEVELOPMENT_DATA_ONLY · 개발 자료 · 판정 아님 · physics_result / stage3_go / three_dimensional_go = false
+
+new code : this worktree · producer sha256 452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a
+old code : git show 66c2349de (Wave 1E producer 3b0b47e4…) · git show 662634c3d (route (ii) fix 00940ca1…)
+           · stage-4 3556aa8f… and additives e2278250… the same in all three
+env      : this container · python 3.11.18 · numpy 2.4.6 · taichi 1.7.3 (llvm 15.0.4, CPU backend) · each run its own
+           process · TI_CPU_MAX_NUM_THREADS=1 · OMP_NUM_THREADS=1 · two processes at a time · no GPU · no server
+bed      : bitproof_bcfix.py BED (tiny bed, 600 load steps = lid 1.45 cells, short hold and unload) · 8c · sz 0
+command  : <venv-python> docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_bitcheck.py
+           --out <scratch>/lidramp_bitcheck_summary.json --work <scratch> --jobs 2
+           (summary copied to lidramp_bitcheck_20261209.json)
+
+cases    : D0 old@66c2349de both off vs new both off -> IDENTICAL (receipt after volatile keys + npz file bytes)
+           D1 old@662634c3d k_floor + linear vs new k_floor + linear -> IDENTICAL (receipt + npz file bytes)
+           D2 new k_floor + linear vs new k_floor + linear + --lid-ramp-cells 1 linear -> IDENTICAL_EXCEPT_RAMP_KEYS
+              (receipt diff keys 0 after the two ramp keys · npz common members byte-identical · extra members =
+              lid_ramp_cells, lid_ramp_shape)
+result   : all three as expected (all_pass True) · N3 (negative control, ramp W 2) not run (bitproof N2 already showed
+           the comparison separates a lid change)
+
+screen:
+LIDRAMP run new_floor_bc-k_floor_lid_bc-linear done wall 90.2 s
+LIDRAMP run new_floor_bc-k_floor_lid_bc-linear_lid_ramp_cells-1.0_lid_ramp_shape-linear done wall 92.0 s
+LIDRAMP run old_662634c3d_floor_bc-k_floor_lid_bc-linear done wall 48.3 s
+LIDRAMP run new_off done wall 84.1 s
+LIDRAMP run old_66c2349de_off done wall 81.4 s
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+LIDRAMP D0 expect IDENTICAL got IDENTICAL PASS receipt_diff_keys=0 npz_diff_members=0 only_b=[] steps [600, 99, 330] / [600, 99, 330]
+LIDRAMP D1 expect IDENTICAL got IDENTICAL PASS receipt_diff_keys=0 npz_diff_members=0 only_b=[] steps [600, 99, 330] / [600, 99, 330]
+LIDRAMP D2 expect IDENTICAL_EXCEPT_RAMP_KEYS got IDENTICAL_EXCEPT_RAMP_KEYS PASS receipt_diff_keys=0 npz_diff_members=0 only_b=['lid_ramp_cells', 'lid_ramp_shape'] steps [600, 99, 330] / [600, 99, 330]
+LIDRAMP end all_pass=True out=lidramp_bitcheck_summary.json
+rc=0

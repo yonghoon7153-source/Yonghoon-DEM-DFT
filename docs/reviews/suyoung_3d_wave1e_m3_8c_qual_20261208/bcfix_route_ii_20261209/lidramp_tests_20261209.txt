@@ -1,0 +1,266 @@
+Route (ii) lid (a′) ramp arguments — tests first, then the fix (default off)
+DEVELOPMENT_DATA_ONLY · 개발 자료 · 판정 아님 · physics_result / stage3_go / three_dimensional_go = false
+
+code under test : producer scripts/suyoung_3d_am_benchmark.py
+                  sha256 before 00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0 (route (ii) fix, commit 662634c3d)
+                  sha256 after  452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a (+ --lid-ramp-cells / --lid-ramp-shape)
+                  scripts/suyoung_3d_stage4_dev.py unchanged (sha256 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22)
+test file       : scripts/test_suyoung_3d_lid_ramp.py (9 tests · layer A only: NumPy + a CLI subprocess refused before taichi)
+machines        : this container only · system python 3.11.18 · numpy 2.4.6 · no taichi needed · no GPU · no server
+before          : the final test file run against a copy of the producer at sha256 00940ca1… (<before-tree>: producer from
+                  git show HEAD before the change + the unchanged stage-4 / additives modules)
+note            : one assertion of r2 was loosened after the first run of the new code — the exact ramp ends
+                  (k -/+ w/2) dx gave 0.9999999999999982 for w = 2 (float rounding of (k - 1) dx / dx); r2 now uses
+                  places=12 at the ramp ends and keeps exact 0 / 1 one cell beyond them.  Before-run below = final file.
+
+counts:
+  before (producer 00940ca1…)  : 9 tests · 8 errors (no new names / arguments) · 1 failure (r8: argparse
+                                 'unrecognized arguments', not the 'refused' of the new validator)
+  after  (producer 452af29b…)  : 9 tests · OK
+  scripts/test_suyoung_3d_bc_fix.py layer A, new producer: fixed 10 tests OK (skipped 4 = layer B) ·
+                                 legacy 10 tests · failures 3 (a1 a2 a3) · skipped 6  (= the recorded counts)
+  scripts/test_suyoung_3d_am_benchmark.py, new producer: 22 tests OK · scripts/test_suyoung_3d_wave1d.py: 13 tests OK
+  Wave 1E tool tests, new producer: failures 1 · 27 (skipped 1) · 13 + 1 error = the recorded counts (producer pin)
+  short CPU bit check (lidramp_bitcheck.py, taichi 1.7.3, 1 thread): see lidramp_bitcheck_log_20261209.txt
+
+====================================================================================================
+## before · producer 00940ca1… · python3 scripts/test_suyoung_3d_lid_ramp.py -v
+====================================================================================================
+test_r0_api_defaults_and_unchanged_modes (__main__.LidRampLayerA.test_r0_api_defaults_and_unchanged_modes)
+New names exist · the lid modes stay ('legacy', 'linear') · defaults = no ramp. ... ERROR
+test_r1_validate_lid_ramp_accepts_and_refuses (__main__.LidRampLayerA.test_r1_validate_lid_ramp_accepts_and_refuses)
+Ramp needs lid_bc 'linear' · width finite in (0, 8] cells · shape in the list · no silent no-op args. ... ERROR
+test_r2_reference_weight_matches_and_is_bounded (__main__.LidRampLayerA.test_r2_reference_weight_matches_and_is_bounded)
+W = 1 linear = the (a) weight · 0 / 1 outside the ramp · 1/2 at the lid · monotone in k. ... ERROR
+test_r3_mean_clamping_equals_the_legacy_step (__main__.LidRampLayerA.test_r3_mean_clamping_equals_the_legacy_step)
+Over lid positions spread evenly around a node, every ramp clamps on average as much as the legacy step. ... ERROR
+test_r4_clamped_total_changes_continuously (__main__.LidRampLayerA.test_r4_clamped_total_changes_continuously)
+sum_k c_k(z_lid) changes by at most 1.5 x the lid travel per lid step (no whole-layer step). ... ERROR
+test_r5_bc_fix_meta_keys_and_order (__main__.LidRampLayerA.test_r5_bc_fix_meta_keys_and_order)
+Receipt keys: unchanged for legacy / k_floor / linear · the two ramp keys appended only with a ramp. ... ERROR
+test_r6_npz_members_only_with_a_ramp (__main__.LidRampLayerA.test_r6_npz_members_only_with_a_ramp)
+State npz: the two ramp members are written only for a ramp run; the (a) members stay as they were. ... ERROR
+test_r7_refused_before_packing_or_taichi (__main__.LidRampLayerA.test_r7_refused_before_packing_or_taichi)
+A bad ramp argument is refused inside run_am_3way_benchmark before any packing or taichi work. ... ERROR
+test_r8_cli_refusals_and_help (__main__.LidRampLayerA.test_r8_cli_refusals_and_help)
+CLI: a ramp without --lid-bc linear and a bad width are refused with rc 2 before any work; help lists both. ... FAIL
+
+======================================================================
+ERROR: test_r0_api_defaults_and_unchanged_modes (__main__.LidRampLayerA.test_r0_api_defaults_and_unchanged_modes)
+New names exist · the lid modes stay ('legacy', 'linear') · defaults = no ramp.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 55, in test_r0_api_defaults_and_unchanged_modes
+    self.assertEqual(bm.LID_RAMP_SHAPES, ("linear", "smoothstep"))
+                     ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'LID_RAMP_SHAPES'
+
+======================================================================
+ERROR: test_r1_validate_lid_ramp_accepts_and_refuses (__main__.LidRampLayerA.test_r1_validate_lid_ramp_accepts_and_refuses)
+Ramp needs lid_bc 'linear' · width finite in (0, 8] cells · shape in the list · no silent no-op args.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 64, in test_r1_validate_lid_ramp_accepts_and_refuses
+    v = bm.validate_lid_ramp
+        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'validate_lid_ramp'
+
+======================================================================
+ERROR: test_r2_reference_weight_matches_and_is_bounded (__main__.LidRampLayerA.test_r2_reference_weight_matches_and_is_bounded)
+W = 1 linear = the (a) weight · 0 / 1 outside the ramp · 1/2 at the lid · monotone in k.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 96, in test_r2_reference_weight_matches_and_is_bounded
+    self.assertEqual(bm.lid_ramp_fraction(k, z, dx, 1.0, "linear"), bm.lid_cover_fraction(k, z, dx))
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_ramp_fraction'
+
+======================================================================
+ERROR: test_r3_mean_clamping_equals_the_legacy_step (__main__.LidRampLayerA.test_r3_mean_clamping_equals_the_legacy_step)
+Over lid positions spread evenly around a node, every ramp clamps on average as much as the legacy step.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 125, in test_r3_mean_clamping_equals_the_legacy_step
+    ramp = np.mean([bm.lid_ramp_fraction(k, z, dx, w, shape) for z in zs])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 125, in <listcomp>
+    ramp = np.mean([bm.lid_ramp_fraction(k, z, dx, w, shape) for z in zs])
+                    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_ramp_fraction'
+
+======================================================================
+ERROR: test_r4_clamped_total_changes_continuously (__main__.LidRampLayerA.test_r4_clamped_total_changes_continuously)
+sum_k c_k(z_lid) changes by at most 1.5 x the lid travel per lid step (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 136, in test_r4_clamped_total_changes_continuously
+    tot = np.array([sum(bm.lid_ramp_fraction(k, zc * dx, dx, w, shape) for k in range(0, 40))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 136, in <listcomp>
+    tot = np.array([sum(bm.lid_ramp_fraction(k, zc * dx, dx, w, shape) for k in range(0, 40))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 136, in <genexpr>
+    tot = np.array([sum(bm.lid_ramp_fraction(k, zc * dx, dx, w, shape) for k in range(0, 40))
+                        ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_ramp_fraction'
+
+======================================================================
+ERROR: test_r5_bc_fix_meta_keys_and_order (__main__.LidRampLayerA.test_r5_bc_fix_meta_keys_and_order)
+Receipt keys: unchanged for legacy / k_floor / linear · the two ramp keys appended only with a ramp.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 144, in test_r5_bc_fix_meta_keys_and_order
+    self.assertIsNone(bm.make_bc_fix_meta("legacy", "legacy", -1, dx6))
+                      ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'make_bc_fix_meta'
+
+======================================================================
+ERROR: test_r6_npz_members_only_with_a_ramp (__main__.LidRampLayerA.test_r6_npz_members_only_with_a_ramp)
+State npz: the two ramp members are written only for a ramp run; the (a) members stay as they were.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 166, in test_r6_npz_members_only_with_a_ramp
+    lin = bm.make_bc_fix_meta("k_floor", "linear", 4, 0.05)
+          ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'make_bc_fix_meta'
+
+======================================================================
+ERROR: test_r7_refused_before_packing_or_taichi (__main__.LidRampLayerA.test_r7_refused_before_packing_or_taichi)
+A bad ramp argument is refused inside run_am_3way_benchmark before any packing or taichi work.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 195, in test_r7_refused_before_packing_or_taichi
+    bm.run_am_3way_benchmark(name="x", am_model="full_mpm", arch="cpu", **kw)
+TypeError: run_am_3way_benchmark() got an unexpected keyword argument 'lid_ramp_cells'
+
+======================================================================
+FAIL: test_r8_cli_refusals_and_help (__main__.LidRampLayerA.test_r8_cli_refusals_and_help)
+CLI: a ramp without --lid-bc linear and a bad width are refused with rc 2 before any work; help lists both.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<before-tree>/scripts/test_suyoung_3d_lid_ramp.py", line 213, in test_r8_cli_refusals_and_help
+    self.assertIn(why, r.stderr, (extra, r.stderr[-600:]))
+AssertionError: 'refused' not found in 'usage: suyoung_3d_am_benchmark.py [-h]\n                                  {U10_UNIT,RUN_3WAY,SELECT_3WAY,ANALYZE_STATE,EVAL_M3_QS,EVAL_M3_SEEDS,EVAL_GRID_SHIFT,VERIFY_WAVE1C_ARM,VERIFY_WAVE1C_EVAL}\n                                  ...\nsuyoung_3d_am_benchmark.py: error: unrecognized arguments: --lid-ramp-cells 2\n' : (['--lid-bc', 'legacy', '--lid-ramp-cells', '2'], 'usage: suyoung_3d_am_benchmark.py [-h]\n                                  {U10_UNIT,RUN_3WAY,SELECT_3WAY,ANALYZE_STATE,EVAL_M3_QS,EVAL_M3_SEEDS,EVAL_GRID_SHIFT,VERIFY_WAVE1C_ARM,VERIFY_WAVE1C_EVAL}\n                                  ...\nsuyoung_3d_am_benchmark.py: error: unrecognized arguments: --lid-ramp-cells 2\n')
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.138s
+
+FAILED (failures=1, errors=8)
+
+====================================================================================================
+## after · producer 452af29b… · python3 scripts/test_suyoung_3d_lid_ramp.py -v
+====================================================================================================
+test_r0_api_defaults_and_unchanged_modes (__main__.LidRampLayerA.test_r0_api_defaults_and_unchanged_modes)
+New names exist · the lid modes stay ('legacy', 'linear') · defaults = no ramp. ... ok
+test_r1_validate_lid_ramp_accepts_and_refuses (__main__.LidRampLayerA.test_r1_validate_lid_ramp_accepts_and_refuses)
+Ramp needs lid_bc 'linear' · width finite in (0, 8] cells · shape in the list · no silent no-op args. ... ok
+test_r2_reference_weight_matches_and_is_bounded (__main__.LidRampLayerA.test_r2_reference_weight_matches_and_is_bounded)
+W = 1 linear = the (a) weight · 0 / 1 outside the ramp · 1/2 at the lid · monotone in k. ... ok
+test_r3_mean_clamping_equals_the_legacy_step (__main__.LidRampLayerA.test_r3_mean_clamping_equals_the_legacy_step)
+Over lid positions spread evenly around a node, every ramp clamps on average as much as the legacy step. ... ok
+test_r4_clamped_total_changes_continuously (__main__.LidRampLayerA.test_r4_clamped_total_changes_continuously)
+sum_k c_k(z_lid) changes by at most 1.5 x the lid travel per lid step (no whole-layer step). ... ok
+test_r5_bc_fix_meta_keys_and_order (__main__.LidRampLayerA.test_r5_bc_fix_meta_keys_and_order)
+Receipt keys: unchanged for legacy / k_floor / linear · the two ramp keys appended only with a ramp. ... ok
+test_r6_npz_members_only_with_a_ramp (__main__.LidRampLayerA.test_r6_npz_members_only_with_a_ramp)
+State npz: the two ramp members are written only for a ramp run; the (a) members stay as they were. ... ok
+test_r7_refused_before_packing_or_taichi (__main__.LidRampLayerA.test_r7_refused_before_packing_or_taichi)
+A bad ramp argument is refused inside run_am_3way_benchmark before any packing or taichi work. ... ok
+test_r8_cli_refusals_and_help (__main__.LidRampLayerA.test_r8_cli_refusals_and_help)
+CLI: a ramp without --lid-bc linear and a bad width are refused with rc 2 before any work; help lists both. ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.241s
+
+OK
+
+====================================================================================================
+## after · BCFIX_MODE=fixed python3 scripts/test_suyoung_3d_bc_fix.py (layer A)
+====================================================================================================
+......ssss
+----------------------------------------------------------------------
+Ran 10 tests in 0.402s
+
+OK (skipped=4)
+
+====================================================================================================
+## after · BCFIX_MODE=legacy python3 scripts/test_suyoung_3d_bc_fix.py (layer A)
+====================================================================================================
+.FFFssssss
+======================================================================
+FAIL: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 219, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    self.assertEqual(bad, [], "fixed floor plane != nominal floor (window origin / porosity floor): " + "; ".join(bad))
+AssertionError: Lists differ: ['6c sz 0: fixed plane 2 vs nominal 3', '1[72 chars]l 7'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'6c sz 0: fixed plane 2 vs nominal 3'
+
++ []
+- ['6c sz 0: fixed plane 2 vs nominal 3',
+-  '12c sz 0: fixed plane 5 vs nominal 6',
+-  '12c sz 1: fixed plane 6 vs nominal 7'] : fixed floor plane != nominal floor (window origin / porosity floor): 6c sz 0: fixed plane 2 vs nominal 3; 12c sz 0: fixed plane 5 vs nominal 6; 12c sz 1: fixed plane 6 vs nominal 7
+
+======================================================================
+FAIL: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 236, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    self.assertEqual(bad, [], "; ".join(bad))
+AssertionError: Lists differ: ['8c sz 0.25: fixed plane 4 stays, nominal[144 chars]ved'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved'
+
++ []
+- ['8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved',
+-  '8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved',
+-  '8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved'] : 8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved; 8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved; 8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved
+
+======================================================================
+FAIL: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 246, in test_a3_lid_clamp_changes_continuously
+    self.assertLessEqual(worst, step + 1e-9, f"clamped layers jump by {worst:g} for a lid move of {step:g} dx")
+AssertionError: 1.0 not less than or equal to 0.015625001 : clamped layers jump by 1 for a lid move of 0.015625 dx
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.022s
+
+FAILED (failures=3, skipped=6)
+
+====================================================================================================
+## after · OMP_NUM_THREADS=2 python3 scripts/test_suyoung_3d_am_benchmark.py (tail)
+====================================================================================================
+Ran 22 tests in 62.671s
+
+OK
+rc=0
+
+====================================================================================================
+## after · OMP_NUM_THREADS=2 python3 scripts/test_suyoung_3d_wave1d.py (tail)
+====================================================================================================
+Ran 13 tests in 6.761s
+
+OK
+rc=0
+
+====================================================================================================
+## after · OMP_NUM_THREADS=1 python3 scripts/<Wave 1E tool tests> (tails · the pin refuses the new producer, by design)
+====================================================================================================
+scripts/test_suyoung_3d_wave1e.py : Ran 60 tests in 0.202s · FAILED (failures=1) · rc=1
+scripts/test_suyoung_3d_wave1e_ibb_block.py : Ran 51 tests in 8.214s · FAILED (failures=27, skipped=1) · rc=1
+scripts/test_suyoung_3d_wave1e_stage0.py : Ran 40 tests in 13.814s · FAILED (failures=13, errors=1) · rc=1
+(the same counts as the recorded ones in after_tests_20261209.txt for the producer 00940ca1… — every failure is
+ the Wave 1E producer sha256 pin: e.g. test_suyoung_3d_wave1e.py AssertionError '452af29b…' != '3b0b47e4…';
+ the ibb block check prints '생산자 코드 sha256 다름' and refuses; the stage-0 tool refuses the producer)
+
+end

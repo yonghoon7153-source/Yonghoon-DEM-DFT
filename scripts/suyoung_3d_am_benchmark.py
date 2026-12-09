@@ -77,8 +77,16 @@ SID_SE = 6
 #   lid_bc 'linear':    the lid BC acts on grid node k with the covered fraction of its cell [(k - 1/2) dx, (k + 1/2) dx]
 #                       above the lid, c_k = clamp(k + 1/2 - z_lid / dx, 0, 1) (c_k = 1 is the legacy clamp), so the
 #                       number of clamped layers changes continuously instead of by one whole layer at each plane.
+#   lid (a′) ramp       (first author 12-09 "다 권고대로" = compare a wider / smoother lid ramp on the small CPU bed
+#                       before (b)) — a sub-option of lid_bc 'linear': lid_ramp_cells W (ramp width in cells, centred on
+#                       the lid) and lid_ramp_shape 'linear' | 'smoothstep':
+#                         t_k = clamp((k + W/2 - z_lid / dx) / W, 0, 1),  c_k = t_k  or  t_k^2 (3 - 2 t_k).
+#                       W = 1 linear is the (a) weight.  Default lid_ramp_cells=None = the (a) kernel and its receipts
+#                       unchanged; the ramp adds the receipt / npz keys lid_ramp_cells, lid_ramp_shape only when on.
 FLOOR_BC_MODES = ("legacy", "k_floor")
 LID_BC_MODES = ("legacy", "linear")
+LID_RAMP_SHAPES = ("linear", "smoothstep")
+LID_RAMP_CELLS_MAX = 8.0
 BC_FIX_GENERATION = "w1f_route_ii_bc_v1"
 
 
@@ -123,6 +131,63 @@ def lid_cover_fraction(k, z_lid, dx):
     Reference for the lid_bc='linear' kernel (the kernel evaluates k + 0.5 - z_lid * nx in float32).
     """
     return min(max((float(k) + 0.5) - float(z_lid) / float(dx), 0.0), 1.0)
+
+
+def validate_lid_ramp(lid_bc="legacy", lid_ramp_cells=None, lid_ramp_shape="linear"):
+    """Fail-closed check of the lid (a′) ramp arguments, before any packing or Taichi work.
+
+    The ramp is a sub-option of lid_bc='linear' only.  A ramp argument that would be ignored (ramp width with the legacy
+    lid, a shape without a width) is refused, not silently dropped.  Returns (width or None, shape).
+    """
+    if lid_ramp_shape not in LID_RAMP_SHAPES:
+        raise ValueError(f"lid_ramp_shape must be one of {LID_RAMP_SHAPES}, got {lid_ramp_shape!r}")
+    if lid_ramp_cells is None:
+        if lid_ramp_shape != "linear":
+            raise ValueError(f"lid_ramp_shape={lid_ramp_shape!r} needs lid_ramp_cells (the ramp width in cells)")
+        return None, "linear"
+    if lid_bc != "linear":
+        raise ValueError(f"lid_ramp_cells needs lid_bc='linear' (the (a) lid), got lid_bc={lid_bc!r}")
+    if isinstance(lid_ramp_cells, bool) or not isinstance(lid_ramp_cells, (int, float, np.integer, np.floating)):
+        raise ValueError(f"lid_ramp_cells must be a number of cells, got {lid_ramp_cells!r}")
+    w = float(lid_ramp_cells)
+    if (not math.isfinite(w)) or w <= 0.0 or w > LID_RAMP_CELLS_MAX:
+        raise ValueError(f"lid_ramp_cells must be finite and in (0, {LID_RAMP_CELLS_MAX:g}] cells, got {lid_ramp_cells!r}")
+    return w, lid_ramp_shape
+
+
+def lid_ramp_fraction(k, z_lid, dx, w=1.0, shape="linear"):
+    """Lid (a′) weight of grid node k: t = clamp((k + w/2 - z_lid/dx) / w, 0, 1), c = t or t^2 (3 - 2 t).
+
+    Reference for the lid ramp kernel (float32 there).  w = 1 linear equals lid_cover_fraction (the (a) weight).
+    """
+    w = float(w)
+    if (not math.isfinite(w)) or w <= 0.0:
+        raise ValueError(f"ramp width must be finite and > 0, got {w!r}")
+    if shape not in LID_RAMP_SHAPES:
+        raise ValueError(f"shape must be one of {LID_RAMP_SHAPES}, got {shape!r}")
+    t = min(max((float(k) + 0.5 * w - float(z_lid) / float(dx)) / w, 0.0), 1.0)
+    return t if shape == "linear" else t * t * (3.0 - 2.0 * t)
+
+
+def make_bc_fix_meta(floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells=None, lid_ramp_shape="linear"):
+    """Receipt / npz keys of the route (ii) wall-BC fix — None when no fix is on (legacy receipts stay byte-identical).
+
+    Key order is fixed (receipt bytes): the five (a) / k_floor keys, then the two (a′) ramp keys only with a ramp.
+    """
+    floor_k_on = (floor_bc == "k_floor")
+    if not (floor_k_on or lid_bc == "linear"):
+        return None
+    meta = dict(
+        bc_fix_generation=BC_FIX_GENERATION,
+        floor_bc=floor_bc,
+        lid_bc=lid_bc,
+        floor_plane_k=(int(k_floor_pin) if floor_k_on else None),
+        floor_plane_box=(round(float(k_floor_pin) * dx, 6) if floor_k_on else None),
+    )
+    if lid_ramp_cells is not None:
+        meta["lid_ramp_cells"] = float(lid_ramp_cells)
+        meta["lid_ramp_shape"] = str(lid_ramp_shape)
+    return meta
 
 
 def mic_delta_xy(delta, lx, ly):
@@ -3527,6 +3592,10 @@ def save_benchmark_state_npz(
         payload["lid_bc"] = np.array(str(bc_fix_meta["lid_bc"]))
         fk = bc_fix_meta.get("floor_plane_k")
         payload["floor_plane_k"] = np.array([-1 if fk is None else int(fk)], dtype=np.int32)
+        if bc_fix_meta.get("lid_ramp_cells") is not None:
+            # lid (a′) ramp members only with a ramp: (a) / k_floor states keep the same members
+            payload["lid_ramp_cells"] = np.array([float(bc_fix_meta["lid_ramp_cells"])], dtype=np.float64)
+            payload["lid_ramp_shape"] = np.array(str(bc_fix_meta["lid_ramp_shape"]))
     np.savez_compressed(sp, **payload)
     return sp
 
@@ -3815,12 +3884,16 @@ def run_am_3way_benchmark(
     dens_gen=None,
     floor_bc="legacy",
     lid_bc="legacy",
+    lid_ramp_cells=None,
+    lid_ramp_shape="linear",
 ):
     """Run Model 1 (hard_rigid), Model 2 (hertz_rigid), or Model 3 (full_mpm) on identical 3D packing.
 
     floor_bc / lid_bc = route (ii) wall-BC fix (see FLOOR_BC_MODES / LID_BC_MODES); 'legacy' keeps the old kernel.
+    lid_ramp_cells / lid_ramp_shape = lid (a′) ramp, only with lid_bc='linear' (None = the (a) kernel unchanged).
     """
     floor_bc, lid_bc = validate_bc_modes(floor_bc, lid_bc, grid_origin_shift_dx)
+    lid_ramp_cells, lid_ramp_shape = validate_lid_ramp(lid_bc, lid_ramp_cells, lid_ramp_shape)
     import taichi as ti
 
     if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
@@ -3884,6 +3957,11 @@ def run_am_3way_benchmark(
     # Route (ii) wall BC: host-side integer floor plane (kernel compares integers) and linear lid flag.
     floor_k_on = (floor_bc == "k_floor")
     lid_linear = (lid_bc == "linear")
+    # lid (a′) ramp (sub-option of 'linear'): kernel constants half-width and 1/width (W = 1 -> 0.5 and 1.0 exactly)
+    lid_ramp_on = (lid_ramp_cells is not None)
+    lid_ramp_smooth = (lid_ramp_shape == "smoothstep")
+    lid_ramp_half = 0.5 * float(lid_ramp_cells) if lid_ramp_on else 0.5
+    lid_ramp_inv = 1.0 / float(lid_ramp_cells) if lid_ramp_on else 1.0
     k_floor_pin = -1
     if floor_k_on:
         k_floor_pin = resolve_k_floor(init_st["z_floor_base_cells"], shift_xyz[2])
@@ -3891,16 +3969,8 @@ def run_am_3way_benchmark(
             raise RuntimeError(
                 f"k_floor plane {k_floor_pin} * dx != z_floor_box {z_floor_box!r}: fixed plane and nominal floor differ"
             )
-    bc_fix_meta = None
-    if floor_k_on or lid_linear:
-        # Receipt / npz keys only when a fix is on: legacy receipts and states stay byte-identical.
-        bc_fix_meta = dict(
-            bc_fix_generation=BC_FIX_GENERATION,
-            floor_bc=floor_bc,
-            lid_bc=lid_bc,
-            floor_plane_k=(int(k_floor_pin) if floor_k_on else None),
-            floor_plane_box=(round(float(k_floor_pin) * dx, 6) if floor_k_on else None),
-        )
+    # Receipt / npz keys only when a fix is on: legacy receipts and states stay byte-identical.
+    bc_fix_meta = make_bc_fix_meta(floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells, lid_ramp_shape)
 
     # Elastic wave speeds & CFL (identical physical v_wall & resolution-/model-independent physical hold/unload/detach clock, R1-06/W1C-02!)
     sub_n = max(1, int(substeps_per_frame))
@@ -4235,7 +4305,16 @@ def run_am_3way_benchmark(
                     else:
                         ti.atomic_add(bot_imp_se[None], imp_b)
                     gv[2] = 0.0
-                if ti.static(lid_linear):
+                if ti.static(lid_ramp_on):
+                    # lid (a′): ramp of width W cells centred on the lid (W = 1 linear = the (a) weight)
+                    t_lid = ti.min(ti.max((ti.cast(k, ti.f32) + lid_ramp_half - z_lid * inv_dx) * lid_ramp_inv, 0.0), 1.0)
+                    c_lid = t_lid
+                    if ti.static(lid_ramp_smooth):
+                        c_lid = t_lid * t_lid * (3.0 - 2.0 * t_lid)
+                    if c_lid > 0.0 and gv[2] > v_plate_z:
+                        add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
+                        gv[2] = v_plate_z + (1.0 - c_lid) * (gv[2] - v_plate_z)
+                elif ti.static(lid_linear):
                     c_lid = ti.min(ti.max(ti.cast(k, ti.f32) + 0.5 - z_lid * inv_dx, 0.0), 1.0)
                     if c_lid > 0.0 and gv[2] > v_plate_z:
                         add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
@@ -4470,7 +4549,16 @@ def run_am_3way_benchmark(
                     else:
                         ti.atomic_add(bot_imp_se[None], imp_b)
                     gv[2] = 0.0
-                if ti.static(lid_linear):
+                if ti.static(lid_ramp_on):
+                    # lid (a′): ramp of width W cells centred on the lid (W = 1 linear = the (a) weight)
+                    t_lid = ti.min(ti.max((ti.cast(k, ti.f32) + lid_ramp_half - z_lid * inv_dx) * lid_ramp_inv, 0.0), 1.0)
+                    c_lid = t_lid
+                    if ti.static(lid_ramp_smooth):
+                        c_lid = t_lid * t_lid * (3.0 - 2.0 * t_lid)
+                    if c_lid > 0.0 and gv[2] > v_plate_z:
+                        add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
+                        gv[2] = v_plate_z + (1.0 - c_lid) * (gv[2] - v_plate_z)
+                elif ti.static(lid_linear):
                     c_lid = ti.min(ti.max(ti.cast(k, ti.f32) + 0.5 - z_lid * inv_dx, 0.0), 1.0)
                     if c_lid > 0.0 and gv[2] > v_plate_z:
                         add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
@@ -5117,6 +5205,14 @@ def main(argv=None):
         "--lid-bc", default="legacy", choices=LID_BC_MODES,
         help="Lid BC: legacy (whole node layer at z_node >= z_lid) or linear (covered cell fraction per node layer)",
     )
+    run.add_argument(
+        "--lid-ramp-cells", type=float, default=None,
+        help="Lid (a') ramp width in cells, centred on the lid; only with --lid-bc linear (omit = the (a) lid unchanged)",
+    )
+    run.add_argument(
+        "--lid-ramp-shape", default="linear", choices=LID_RAMP_SHAPES,
+        help="Lid (a') ramp shape (needs --lid-ramp-cells): linear or smoothstep",
+    )
     run.add_argument("--label", default=None)
     run.add_argument("--out", type=Path)
 
@@ -5177,6 +5273,7 @@ def main(argv=None):
         shift_dx = parse_grid_origin_shift_dx(args.grid_origin_shift)
         try:
             validate_bc_modes(args.floor_bc, args.lid_bc, shift_dx)
+            validate_lid_ramp(args.lid_bc, args.lid_ramp_cells, args.lid_ramp_shape)
         except ValueError as exc:
             print(f"RUN_3WAY refused before any work: {exc}", file=sys.stderr)
             return 2
@@ -5191,6 +5288,7 @@ def main(argv=None):
             save_state_path=args.save_state, grid_origin_shift_dx=shift_dx, seed=args.seed,
             arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label, dens_gen=args.dens_gen,
             floor_bc=args.floor_bc, lid_bc=args.lid_bc,
+            lid_ramp_cells=args.lid_ramp_cells, lid_ramp_shape=args.lid_ramp_shape,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
