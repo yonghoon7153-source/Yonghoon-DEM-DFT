@@ -138,9 +138,12 @@
 - 언제 = 끝 기준 (§8) 뒤 · 값을 열기 전 (§9).
 - 도구 = `python3 scripts/req03_trackb_pellet_runner.py --out-dir <가져온 out> --compare-legacy-csv docs/data/req03_trackb_pellet_20261207/req03_trackB_pellet.csv --legacy-csv-sha256 00ab25854b859acd03fe20667df0b185f9cd28028fbdf8643d2f58c359c93e1e`.
 - 방법 = 새 주 JSON 을 옛 CSV 와 같은 글쓰기 (csv.DictWriter) 로 칸마다 글자 대조 · `elapsed_s` 만 뺀다 · 출력 = 칸마다 같음 · 다름 · 빠짐 **수만** (값 출력 0 · 시험 `test_compare_legacy_csv_counts_only`).
+- 칸 갈래 (결과 전 등록): **맞춤 칸** = `E_eff_GPa` · `nu_eff` · `sigma_secant1pct_MPa` · `n_broken_at_secant1pct` (numpy polyfit 기울기를 거친다 · python · numpy 판이 다르면 끝자리가 바뀔 수 있다 [추정]) · **직접 칸** = 나머지 (trace · dump 에서 같은 코드의 산술로 온다).
 - 해석 (등록):
   - **54 런 × 모든 칸 같음** → "같은 궤적 확인" → 등록 정의 값 = 12-07 런의 **다시 셈** (표지: 다시 셈 · 봉인 전 개발 자료).
-  - **하나라도 다름** → 새 결과 (표지: 새 런 · 옛 54 와 다른 궤적) · 옛 값을 대체하지 않는다 · 다른 칸 이름과 수를 보고 · 원인 = 1저자 · 다음 (Q7).
+  - **직접 칸은 다 같고 다름이 맞춤 칸에만** → "같은 궤적 · 맞춤 칸 환경 차 [추정]" (다시 셈 표지 유지 · 맞춤 칸은 새 값으로 보고).  단 SENS_unload_Cmean 은 S101_Cmean_A1 의 맞춤 칸 (E_eff_GPa) 으로 당김 변형을 정하므로, 그 한 런의 직접 칸 차는 '의존 차' 로 따로 적는다.
+  - **직접 칸이 하나라도 다름** (위 의존 차 말고) → 새 결과 (표지: 새 런 · 옛 54 와 다른 궤적) · 옛 값을 대체하지 않는다 · 다른 칸 이름과 수를 보고 · 원인 = 1저자 · 다음 (Q7).
+  - [관찰] 도구는 칸마다 수를 낸다 (`fields_with_diff` 목록) · 이 갈래 나눔은 그 목록으로 사람이 한다 (도구가 나누지는 않는다).
 - [추정] 기록 줄 (compute bond/local · dump) 은 동역학을 바꾸지 않는다 — 이 대조와 §5 결정성 쌍이 확인한다.
 
 ## 5. 결정성 대조 (SENS_LEFM ↔ SENS_W2p0 · 수정 계획 Q6 (가))
