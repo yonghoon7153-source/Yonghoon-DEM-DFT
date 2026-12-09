@@ -233,3 +233,4 @@ scripts/rint_t41_census.py	--selftest	fast	none	claude	초록 0.5s (실측 10-13
 scripts/carbon_peel_stage67_ingest_and_viewer.py	--self-test	fast	none	claude	초록 0.1 s (실측 2026-12-02 · agy Wad 인입 · 뷰어 스크립트 · 08c1282ad 반입 · 등재 빠짐 = 12-02 밤 게이트)
 scripts/check_fingerprint_pins.py	--selftest	fast	none	claude	초록 12 PASS · 9.1 s (실측 2026-12-02 · 빠른 점검 넷 가운데 하나 · 48eeaf989 · 등재 빠짐 = 12-02 밤 게이트)
 scripts/req04_area_ratio.py	--selftest	fast	none	claude	초록 0.7 s (실측 2026-12-09 · W_ad 요청4 면적 비 도구 · 65fd8a3d5 · 등재 빠짐 = 12-09 밤 게이트)
+scripts/test_req03b_rerun_runner.py	--selftest	broken	none	claude	시험 먼저 (2026-12-09 · W_ad 요청3 트랙 B 재실행 러너 고침 · 수정 계획 docs/reviews/req03b_xchk_fix_plan_20261208.md) — 고치기 전 러너에서 27 중 24 실패 · 3 통과 (기본 모드 = d94c55861 바이트 같음 · 옛 횡 창 뜻 고정 · 재실행 모드 주 JSON = 옛 JSON) · 실패 = 등록 횡 QC (E_eff 창 잠금 · 침대 부피 · 앞 뒤 두 줄 · 고정 2 MPa · 같은 궤적 같은 판정) · 원 출력 남김 · 100 걸음 engpot · 동역학 켜기 옵션 · 보조 도구 없음 · 가짜 LAMMPS (시험 안 파이썬) 만 · 다음 커밋 (러너 고침) 에서 fast 로
