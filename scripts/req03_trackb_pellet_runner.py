@@ -13,8 +13,10 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import contextlib
 import csv
 import hashlib
+import io
 import json
 import math
 import os
@@ -457,10 +459,13 @@ def _write_pellet_data_and_coeffs(
     return data_path, coeff_lines, meta
 
 
-def run_dt_energy_precheck(lmp_bin: str, geom: dict, Kn_law: str = "flat_punch") -> dict:
-    """§3-6 aggregate energy conservation check (zero damping, zero loading, 10k steps, rel fluct <= 1e-3)."""
+def run_dt_energy_precheck(lmp_bin: str, geom: dict, Kn_law: str = "flat_punch", keep_dir: Optional[Path] = None) -> dict:
+    """§3-6 aggregate energy conservation check (zero damping, zero loading, 10k steps, rel fluct <= 1e-3).
+
+    keep_dir (REQ03B rerun): run in that folder with log files kept; None = temporary folder (d94c55861 behaviour).
+    """
     fids, ws = _assign_bond_formats(geom["pairs"], "C-mean_A1", 1)
-    with tempfile.TemporaryDirectory(prefix=f"req03_dt_{Kn_law}_") as td_s:
+    with (_KeepDir(keep_dir) if keep_dir is not None else tempfile.TemporaryDirectory(prefix=f"req03_dt_{Kn_law}_")) as td_s:
         td = Path(td_s)
         _, coeff_lines, meta = _write_pellet_data_and_coeffs(
             td, geom, fids, ws, E_GPa=22.06, nu=0.356, r_s=1.0,
@@ -504,7 +509,10 @@ run 10000
 """
             in_p = td / f"in_dt_{div}.lmp"
             in_p.write_text(deck, encoding="utf-8", newline="\n")
-            proc = subprocess.run([lmp_bin, "-log", "none", "-in", str(in_p)], cwd=td, capture_output=True, text=True)
+            proc = subprocess.run([lmp_bin, "-log", (f"log_dt_{div}.lammps" if keep_dir is not None else "none"),
+                                   "-in", str(in_p)], cwd=td, capture_output=True, text=True)
+            if keep_dir is not None:
+                (td / f"stdout_dt_{div}.txt").write_text(proc.stdout, encoding="utf-8", newline="\n")
             if proc.returncode != 0:
                 trials.append({"div": div, "dt_ps": dt_us * 1e6, "rc": proc.returncode, "fluct": None})
                 continue
@@ -521,6 +529,264 @@ run 10000
             dt_us = Tb_min_us / 400.0
             chosen = {"div": div, "dt_us": dt_us, "dt_ps": dt_us * 1e6, "fluct": trials[-1]["fluct"], "dt_basis": "energy_check_Tbmin_over_400_fallback"}
         return {"Kn_law": Kn_law, "T_b_min_ns": meta["T_b_min_ns"], "trials": trials, "chosen": chosen}
+
+
+# ---------------------------------------------------------------------------
+# REQ03B rerun (2026-12-09) — registered definitions · raw retention · opt-in dynamics
+#   fix plan     docs/reviews/req03b_xchk_fix_plan_20261208.md (first author 12-08: Q1-Q10 as recommended)
+#   registration docs/reviews/req03b_rerun_registration_20261209.md (draft · result 0)
+#   tests        scripts/test_req03b_rerun_runner.py
+# A spec WITHOUT a "rerun" key and without the dynamics keys (vz_lin_height · ctrl_volume · zeta_damp) runs the
+# d94c55861 deck and writes the d94c55861 JSON, byte for byte (only elapsed_s differs).  spec["rerun"] = record
+# mode: the same dynamics lines + recording lines only, the LAMMPS folder is kept (raw/<run_id>/), the main JSON
+# keeps the executed (legacy) definitions, and the registered definitions go to registered/<run_id>.json.
+# ---------------------------------------------------------------------------
+REG_DEFS = {
+    "version": "req03b_rerun_reg_v1",
+    "registration": "docs/reviews/req03b_rerun_registration_20261209.md",
+    "eps_cap_runner_strain": 3.0e-4,   # E_eff window cap on the runner strain dz / H_eff (= the executed window rows)
+    "min_eeff_points": 4,              # fewer points before the first break -> E_eff and lateral QC = N/A (no clamp)
+    "sig_floor_MPa": 2.0,              # fixed small-strain exclusion for the lateral ratio (all runs · all rows)
+    "lat_tol": 0.01,                   # |sigma_xx|, |sigma_yy| <= 1 % |sigma_zz| (registration r2 §3-1)
+    "min_lat_steps": 3,                # fewer checked steps -> lateral verdict N/A (never pass)
+    "sens_floors_MPa": [1.0, 3.0],     # reported only (not judged)
+    "bond_rec_every": 100,             # registered compression-break and engpot record (registration r2 §3-4)
+    "pos_rec_every": 200,              # readout frames: sigma_init · sigma_peak · separation · unload end
+    "gauge_primary": "H_free",         # E_eff primary gauge height (fix plan Q5)
+    "lateral_denominator": "bed_volume",
+}
+DETERMINISM_PAIRS = (("SENS_LEFM_A1", "SENS_W2p0_A1"), ("SENS_LEFM_Cmean", "SENS_W2p0_Cmean"))
+DETERMINISM_FILES = ("in.pellet", "pellet.data", "trace.txt", "bond.dump", "bond100.dump", "pos.dump", "posfine.dump")
+RAW_GZIP = ("bond.dump", "bond100.dump", "pos.dump", "posfine.dump")
+_VZ_LIN_HEIGHTS = ("H_eff", "H_free")
+_CTRL_VOLUMES = ("box", "bed")
+
+
+class _KeepDir:
+    """Context manager: a fresh persistent folder (raw/<run_id>/) used instead of a TemporaryDirectory."""
+
+    def __init__(self, path: Path):
+        self.path = Path(path)
+
+    def __enter__(self) -> str:
+        if self.path.exists():
+            shutil.rmtree(self.path)
+        self.path.mkdir(parents=True)
+        return str(self.path)
+
+    def __exit__(self, *exc) -> bool:
+        return False
+
+
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _gzip_deterministic(src: Path) -> Path:
+    """src -> src.gz (gzip header without file name and with mtime 0, so equal content gives equal bytes)."""
+    import gzip
+
+    dst = src.with_name(src.name + ".gz")
+    with src.open("rb") as fi, dst.open("wb") as fo:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=fo, compresslevel=6, mtime=0) as gz:
+            for chunk in iter(lambda: fi.read(1 << 20), b""):
+                gz.write(chunk)
+    src.unlink()
+    return dst
+
+
+def _write_sha256sums(folder: Path) -> str:
+    lines = [f"{_sha256_file(p)}  {p.name}" for p in sorted(folder.iterdir(), key=lambda q: q.name)
+             if p.is_file() and p.name != "SHA256SUMS"]
+    (folder / "SHA256SUMS").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return _sha256_file(folder / "SHA256SUMS")
+
+
+def group_trace_rows(raw_rows: list) -> list[dict]:
+    """trace.txt rows in file order -> one group per step (adjacent rows of the same step).
+
+    With `run N every 20 "change_box ..."` the same step is printed twice: at the end of a chunk (before
+    change_box = 'pre') and at the setup of the next chunk (after change_box = 'post').  One row = 'single'.
+    """
+    groups: list[dict] = []
+    for r in raw_rows:
+        st = int(round(r[0]))
+        if groups and groups[-1]["step"] == st:
+            groups[-1]["rows"].append(r)
+        else:
+            groups.append({"step": st, "rows": [r]})
+    for a, b in zip(groups, groups[1:]):
+        if b["step"] <= a["step"]:
+            raise ValueError(f"trace steps not increasing ({a['step']} -> {b['step']})")
+    return groups
+
+
+def _phased(rows: list) -> list[tuple[str, list]]:
+    if len(rows) == 1:
+        return [("single", rows[0])]
+    out = [("pre", rows[0])]
+    out += [("mid", r) for r in rows[1:-1]]
+    out.append(("post", rows[-1]))
+    return out
+
+
+def eeff_window_registered(eps: list, nbk: list, eps_cap: float = REG_DEFS["eps_cap_runner_strain"],
+                           min_points: int = REG_DEFS["min_eeff_points"]) -> dict:
+    """Registered E_eff window on the post-row series: rows 0..min(first break - 1, cap) — N/A below min_points.
+
+    Differs from the executed window (L743) only where that one clamps to 4 points across the first break.
+    """
+    import bisect
+
+    n = len(eps)
+    idx_first = next((i for i in range(n) if nbk[i] >= 1), None)
+    idx_cap = bisect.bisect_right(list(eps), eps_cap) - 1
+    end = idx_cap if idx_first is None else min(idx_first - 1, idx_cap)
+    out = {"idx_first": idx_first, "idx_cap": idx_cap, "eps_cap_runner_strain": eps_cap, "min_points": min_points}
+    if end + 1 < min_points or end < 0 or not (eps[end] > 1e-8):
+        out.update(status="N/A", reason="fewer_points_than_registered_before_first_break_or_cap",
+                   i_end=None, n_points=max(0, end + 1))
+        return out
+    out.update(status="ok", reason="", i_end=end, n_points=end + 1)
+    return out
+
+
+def registered_lateral_qc(groups_load: list[dict], i_cap: int, i_end: Optional[int], *, A0: float, Lz_bed: float,
+                          dz_fn, sig_floor: float = REG_DEFS["sig_floor_MPa"], tol: float = REG_DEFS["lat_tol"],
+                          min_steps: int = REG_DEFS["min_lat_steps"],
+                          sens_floors=tuple(REG_DEFS["sens_floors_MPa"])) -> tuple[dict, dict, list[dict]]:
+    """Registered lateral check: E_eff window rows (both change_box phases) with sigma_zz >= a fixed floor,
+    lateral stress on the bed volume lx*ly*H_bed(t) (H_bed = Lz_bed + plate displacement), ratio per row.
+
+    Returns (verdict, sensitivity, rows) — rows cover the cap window (index 0..i_cap) for the per-row CSV.
+    """
+    Lz_box = Lz_bed + 6.0
+    rows: list[dict] = []
+    for gi, g in enumerate(groups_load[: max(-1, i_cap) + 1]):
+        st = g["step"]
+        hb = Lz_bed + dz_fn(st)
+        fac = Lz_box / hb
+        in_win = i_end is not None and gi <= i_end
+        for ph, r in _phased(g["rows"]):
+            sig = 0.5 * (r[3] + r[4]) / A0 * 1e-3
+            sxb = r[5] * 1e-3 * fac
+            syb = r[6] * 1e-3 * fac
+            if sig != 0.0:
+                ratio = max(abs(sxb), abs(syb)) / abs(sig)
+                ratio_box = max(abs(r[5]), abs(r[6])) * 1e-3 / abs(sig)
+            else:
+                ratio = ratio_box = float("inf")
+            rows.append({"step": st, "phase": ph, "sigma_zz_MPa": sig, "sigma_xx_bed_MPa": sxb, "sigma_yy_bed_MPa": syb,
+                         "H_bed_um": hb, "ratio_bed": ratio, "ratio_box": ratio_box, "in_window": int(in_win),
+                         "checked": int(in_win and sig >= sig_floor)})
+    verdict = {"status": "N/A", "reason": "", "basis": "bed_volume", "sig_floor_MPa": sig_floor, "tol": tol,
+               "min_steps": min_steps, "rows_in_window": sum(r["in_window"] for r in rows), "rows_checked": 0,
+               "steps_checked": 0, "max_ratio": None, "max_at_step": None, "max_at_phase": None,
+               "n_rows_over_tol": None, "lateral_control_unmet_reg": None}
+    if i_end is None:
+        verdict["reason"] = "eeff_window_na"
+        return verdict, {}, rows
+    chk = [r for r in rows if r["checked"]]
+    verdict["rows_checked"] = len(chk)
+    verdict["steps_checked"] = len({r["step"] for r in chk})
+    if verdict["steps_checked"] < min_steps:
+        verdict["reason"] = "fewer_checked_steps_than_registered"
+        return verdict, {}, rows
+    if not all(math.isfinite(r["ratio_bed"]) for r in chk):
+        verdict["reason"] = "nonfinite_ratio"
+        return verdict, {}, rows
+    best = max(chk, key=lambda r: r["ratio_bed"])   # first maximal row in file order
+    verdict.update(status="ok", max_ratio=best["ratio_bed"], max_at_step=best["step"], max_at_phase=best["phase"],
+                   n_rows_over_tol=sum(1 for r in chk if r["ratio_bed"] > tol),
+                   lateral_control_unmet_reg=bool(best["ratio_bed"] > tol))
+
+    def _mx(sel):
+        v = [r["ratio_bed"] for r in sel]
+        return max(v) if v else None
+
+    win = [r for r in rows if r["in_window"]]
+    sens = {f"floor_{fl:g}MPa": _mx([r for r in win if r["sigma_zz_MPa"] >= fl]) for fl in sens_floors}
+    sens["post_rows_only"] = _mx([r for r in chk if r["phase"] in ("post", "single")])
+    sens["pre_rows_only"] = _mx([r for r in chk if r["phase"] == "pre"])
+    sens["box_basis"] = max(r["ratio_box"] for r in chk)
+    return verdict, sens, rows
+
+
+def registered_work(rows_in_order: list, Lz_bed: float, dz_fn) -> tuple[list, list]:
+    """Cumulative W_z and W_lat (fJ) over consecutive trace rows in file order.
+
+    The box only changes at change_box, so the lateral term only collects the pre -> post pair of each step
+    (agy P2-01); the z term only collects the continuous chunks (post(k-1) -> pre(k)).
+    """
+    Lz_box = Lz_bed + 6.0
+    wz, wl = [0.0], [0.0]
+    for a, b in zip(rows_in_order, rows_in_order[1:]):
+        dza, dzb = dz_fn(int(round(a[0]))), dz_fn(int(round(b[0])))
+        va, vb = a[1] * a[2] * Lz_box, b[1] * b[2] * Lz_box
+        wz.append(wz[-1] + 0.5 * (a[3] + b[3]) * (dzb - dza))
+        wl.append(wl[-1] + 0.5 * (a[5] * va + b[5] * vb) * (b[1] - a[1]) / a[1]
+                  + 0.5 * (a[6] * va + b[6] * vb) * (b[2] - a[2]) / a[2])
+    return wz, wl
+
+
+def iter_local_dump(path: Path):
+    """Yield (step, {pair: (dist, engpot or None)}, n_columns) per frame of a LAMMPS dump local file."""
+    with Path(path).open("r", encoding="utf-8") as fh:
+        while True:
+            ln = fh.readline()
+            if not ln:
+                return
+            if not ln.startswith("ITEM: TIMESTEP"):
+                continue
+            step = int(fh.readline().strip())
+            fh.readline()
+            nent = int(fh.readline().strip())
+            for _ in range(5):
+                fh.readline()
+            cur: dict = {}
+            ncol = 0
+            for _ in range(nent):
+                sp = fh.readline().split()
+                ncol = len(sp)
+                a1, a2 = int(sp[0]), int(sp[1])
+                cur[(a1, a2) if a1 < a2 else (a2, a1)] = (float(sp[2]), float(sp[3]) if len(sp) > 3 else None)
+            yield step, cur, ncol
+
+
+def iter_pos_dump(path: Path, wanted: set):
+    """Yield (step, {id: (x, y, z)}, lx, ly) for the frames whose step is in `wanted` (others are skipped)."""
+    with Path(path).open("r", encoding="utf-8") as fh:
+        while True:
+            ln = fh.readline()
+            if not ln:
+                return
+            if not ln.startswith("ITEM: TIMESTEP"):
+                continue
+            step = int(fh.readline().strip())
+            fh.readline()
+            nat = int(fh.readline().strip())
+            fh.readline()
+            bx = fh.readline().split()
+            by = fh.readline().split()
+            fh.readline()
+            fh.readline()
+            if step not in wanted:
+                for _ in range(nat):
+                    fh.readline()
+                continue
+            pdict = {}
+            for _ in range(nat):
+                sp = fh.readline().split()
+                pdict[int(sp[0])] = (float(sp[1]), float(sp[2]), float(sp[3]))
+            yield step, pdict, float(bx[1]) - float(bx[0]), float(by[1]) - float(by[0])
+
+
+def _nearest_frame(target: int, every: int, last_step: int) -> int:
+    lo = (target // every) * every
+    hi = lo + every
+    if hi > last_step:
+        return min(lo, (last_step // every) * every)
+    return lo if (target - lo) <= (hi - target) else hi
 
 
 def _has_z_spanning_path(n_particles: int, active_bonds: set[tuple[int, int]], bot_ids: set[int], top_ids: set[int]) -> bool:
@@ -562,6 +828,15 @@ def run_single_pellet_arm(
     rate_scale = spec.get("rate_scale", 1.0)
     assign_seed = spec.get("assign_seed", 1)
     unload_eps = spec.get("unload_eps", None)
+    # REQ03B rerun: record mode + opt-in dynamics (absent keys = d94c55861 deck)
+    rr = spec.get("rerun")
+    zeta_damp = spec.get("zeta_damp", 0.08)
+    vz_lin_height = spec.get("vz_lin_height", "H_eff")
+    ctrl_volume = spec.get("ctrl_volume", "box")
+    if vz_lin_height not in _VZ_LIN_HEIGHTS or ctrl_volume not in _CTRL_VOLUMES:
+        raise ValueError(f"{run_id}: vz_lin_height {vz_lin_height!r} / ctrl_volume {ctrl_volume!r} not registered")
+    if rr is not None and (not isinstance(rr, dict) or rr.get("mode") != "record_v1"):
+        raise ValueError(f"{run_id}: unknown rerun mode {rr!r}")
 
     # Rescale dt slightly if E=27.4 (stiffer -> shorter T_b)
     if E_GPa > 23.0:
@@ -589,11 +864,12 @@ def run_single_pellet_arm(
     dump_every = 2000
     bl_every = 400  # record bond distances every 400 steps for compression-break & exact GB energy accounting
 
-    with tempfile.TemporaryDirectory(prefix=f"req03_{run_id}_") as td_s:
+    raw_dir = (out_dir / "raw" / run_id) if rr is not None else None
+    with (_KeepDir(raw_dir) if rr is not None else tempfile.TemporaryDirectory(prefix=f"req03_{run_id}_")) as td_s:
         td = Path(td_s)
         _, coeff_lines, meta = _write_pellet_data_and_coeffs(
             td, geom, fids, ws, E_GPa=E_GPa, nu=nu, r_s=r_s,
-            law_form=law_form, Kn_law=Kn_law, zeta_damp=0.08,
+            law_form=law_form, Kn_law=Kn_law, zeta_damp=zeta_damp,
         )
         bond_records = meta["bond_records"]
         n_bonds_0 = len(bond_records)
@@ -610,6 +886,28 @@ def run_single_pellet_arm(
 velocity gtop set NULL NULL {-vz:.15e}
 run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale ${{sy}} remap"
 """
+
+        # REQ03B rerun opt-ins — defaults reproduce the d94c55861 lines character for character
+        vz_lin_den = H_eff if vz_lin_height == "H_eff" else (z_top_cut - z_bot_cut)
+        if ctrl_volume == "box":
+            ctrl_block = (f"variable sx_raw equal 1.0-0.55*v_sxx/{K_lat_est:.6e}\n"
+                          f"variable sy_raw equal 1.0-0.55*v_syy/{K_lat_est:.6e}")
+        else:
+            zc_top0 = float(np.mean([pos[i - 1][2] for i in sorted(top_ids)]))
+            ctrl_block = (f"variable vratio equal {Lz_bed + 6.0:.8f}/({Lz_bed:.8f}+xcm(gtop,z)-{zc_top0:.8f})\n"
+                          f"variable sx_raw equal 1.0-0.55*v_sxx*v_vratio/{K_lat_est:.6e}\n"
+                          f"variable sy_raw equal 1.0-0.55*v_syy*v_vratio/{K_lat_est:.6e}")
+        rec_block = ""
+        if rr is not None:
+            if REG_DEFS["bond_rec_every"] % ctrl_every or REG_DEFS["pos_rec_every"] % ctrl_every or bl_every % ctrl_every:
+                raise ValueError("record intervals must be multiples of ctrl_every (dump steps = chunk ends)")
+            with_e = bool(rr.get("engpot", True))
+            rec_block = (f"\ncompute bl2 all bond/local dist{' engpot' if with_e else ''}"
+                         f"\ndump dbon100 all local {REG_DEFS['bond_rec_every']} bond100.dump "
+                         f"c_bprop[1] c_bprop[2] {'c_bl2[1] c_bl2[2]' if with_e else 'c_bl2'}"
+                         f"\ndump_modify dbon100 format float %.15g"
+                         f"\ndump dposf all custom {REG_DEFS['pos_rec_every']} posfine.dump id x y z"
+                         f"\ndump_modify dposf sort id format float %.15g")
 
         deck = f"""units micro
 dimension 3
@@ -648,7 +946,7 @@ timestep {dt_run:.15e}
 run 0
 
 # P2-02: affine initial z-velocity removes step-function startup elastic shock; free x/y & rotation
-variable vz_lin atom {vz:.15e}*(z-{z_bot_cut:.8f})/{H_eff:.8f}
+variable vz_lin atom {vz:.15e}*(z-{z_bot_cut:.8f})/{vz_lin_den:.8f}
 velocity all set 0.0 0.0 v_vz_lin
 velocity gbot set NULL NULL 0.0
 velocity gtop set NULL NULL {vz:.15e}
@@ -659,8 +957,7 @@ fix ftop gtop setforce NULL NULL 0.0
 variable sxx equal c_pvir[1]
 variable syy equal c_pvir[2]
 variable szz_v equal c_pvir[3]
-variable sx_raw equal 1.0-0.55*v_sxx/{K_lat_est:.6e}
-variable sy_raw equal 1.0-0.55*v_syy/{K_lat_est:.6e}
+{ctrl_block}
 variable sx equal (v_sx_raw<0.999)*0.999+(v_sx_raw>1.001)*1.001+(v_sx_raw>=0.999)*(v_sx_raw<=1.001)*v_sx_raw
 variable sy equal (v_sy_raw<0.999)*0.999+(v_sy_raw>1.001)*1.001+(v_sy_raw>=0.999)*(v_sy_raw<=1.001)*v_sy_raw
 
@@ -676,7 +973,7 @@ variable v_pe equal c_pe
 fix out all print {ctrl_every} "${{st}} ${{clx}} ${{cly}} ${{fz_top}} ${{fz_bot}} ${{sxx}} ${{syy}} ${{szz_v}} ${{nb_cur}} ${{v_ke}} ${{v_pe}}" file trace.txt screen no title "step lx ly fz_top fz_bot sxx syy szz_v nb ke pe"
 dump dpos all custom {dump_every} pos.dump id x y z
 dump_modify dpos sort id
-dump dbon all local {bl_every} bond.dump c_bprop[1] c_bprop[2] c_bl
+dump dbon all local {bl_every} bond.dump c_bprop[1] c_bprop[2] c_bl{rec_block}
 thermo 0
 
 run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale ${{sy}} remap"
@@ -684,7 +981,11 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
 """
         in_p = td / "in.pellet"
         in_p.write_text(deck, encoding="utf-8", newline="\n")
-        proc = subprocess.run([lmp_bin, "-log", "none", "-in", str(in_p)], cwd=td, capture_output=True, text=True)
+        lmp_argv = [lmp_bin, "-log", ("log.lammps" if rr is not None else "none"), "-in", str(in_p)]
+        proc = subprocess.run(lmp_argv, cwd=td, capture_output=True, text=True)
+        if rr is not None:
+            (td / "stdout.txt").write_text(proc.stdout, encoding="utf-8", newline="\n")
+            (td / "stderr.txt").write_text(proc.stderr, encoding="utf-8", newline="\n")
         if proc.returncode != 0:
             raise RuntimeError(f"Pellet run {run_id} failed (rc={proc.returncode}):\n{proc.stdout[-800:]}\n{proc.stderr[-800:]}")
 
@@ -965,10 +1266,234 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
         "level": "pellet_effective",
         "elapsed_s": round(time.time() - t0, 2),
     }
+    if rr is not None:
+        _registered_post(
+            run_id=run_id, rr=rr, raw_dir=raw_dir, out_dir=out_dir, geom=geom, bot_ids=bot_ids, top_ids=top_ids,
+            n_steps=n_steps, dt_run=dt_run, vz=vz, eps_max=eps_max, rate_scale=rate_scale,
+            unload=unload_eps is not None, H_eff=H_eff, z_bot_cut=z_bot_cut, z_top_cut=z_top_cut, A0=A_proj_0,
+            n_bonds_0=n_bonds_0, init_bonds_map=init_bonds_map, n_init_thr=n_init_thr, st_init=st_init,
+            st_pk=st_pk, sig_pk=sig_pk, E_GPa=E_GPa, nu=nu, f_rc_med=meta["f_rc_med_micro"],
+            dyn={"vz_lin_height": vz_lin_height, "ctrl_volume": ctrl_volume, "zeta_damp": zeta_damp},
+            lmp_argv=[Path(lmp_argv[0]).name] + lmp_argv[1:3] + ["-in", "in.pellet"],
+        )
     rec_path = out_dir / f"{run_id}.json"
     rec_path.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    if rr is not None:   # value-free progress line in rerun mode (results stay closed until the registered comparison)
+        print(f"[DONE] {run_id:30s} rerun_record ({row['elapsed_s']}s)", flush=True)
+        return row
     print(f"[DONE] {run_id:30s} E={row['E_eff_GPa']:.3f}GPa lat={row['sigma_lat_max_frac']*100:.2f}% sig_init={row['sigma_init_MPa']:.2f} sig_pk={row['sigma_peak_MPa']:.2f}MPa sep={row['complete_separation']} G_eff={row['G_eff_Jm2']} G_GB={row['G_GB_Jm2']} rho_pk={row['rho_omitted_max_peak']:.3f}({row['omitted_repulsion_class_peak']}) comp={row['n_broken_compression']} ({row['elapsed_s']}s)", flush=True)
     return row
+
+
+def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geom: dict, bot_ids: set, top_ids: set,
+                     n_steps: int, dt_run: float, vz: float, eps_max: float, rate_scale: float, unload: bool,
+                     H_eff: float, z_bot_cut: float, z_top_cut: float, A0: float, n_bonds_0: int,
+                     init_bonds_map: dict, n_init_thr: int, st_init: int, st_pk: int, sig_pk: float,
+                     E_GPa: float, nu: float, f_rc_med: float, dyn: dict, lmp_argv: list) -> dict:
+    """Registered definitions (REG_DEFS) from the kept raw folder -> registered/<run_id>.json · raw SHA256SUMS."""
+    Lz_bed = float(geom["lz_bed_um"])
+    pos = geom["positions"]
+    H_free = z_top_cut - z_bot_cut
+    zt = [pos[i - 1][2] for i in sorted(top_ids)]
+    zb = [pos[i - 1][2] for i in sorted(bot_ids)]
+    H_c2c = (sum(zt) / len(zt)) - (sum(zb) / len(zb)) if zt and zb else float("nan")
+
+    def dz_fn(step: int) -> float:
+        return step * dt_run * vz if step <= n_steps else (2 * n_steps - step) * dt_run * vz
+
+    rec: dict = {
+        "run_id": run_id,
+        "definitions": dict(REG_DEFS),
+        "role": rr.get("role", "main"),
+        "label": "development data (REQ03B rerun · registered definitions · before the first author opens values)",
+        "dynamics": dict(dyn),
+        "lmp_argv": list(lmp_argv),
+        "dt_us": dt_run,
+        "n_steps_load": n_steps,
+        "eps_max_load": eps_max,
+        "rate_scale": rate_scale,
+        "plate_speed_um_per_us": vz,
+        "plate_speed_m_per_s": vz,
+        "strain_rate_per_s_H_eff": vz / H_eff * 1e6,
+        "strain_rate_per_s_H_free": vz / H_free * 1e6,
+        "Lz_bed_um": Lz_bed,
+        "Lz_box_um": Lz_bed + 6.0,
+        "H_eff_um": H_eff,
+        "H_free_um": H_free,
+        "H_c2c_um": H_c2c,
+        "raw_dir": f"raw/{run_id}",
+    }
+    raw_rows = [list(map(float, ln.split())) for ln in (raw_dir / "trace.txt").read_text().splitlines()[1:] if ln.strip()]
+    try:
+        groups = group_trace_rows(raw_rows)
+        rec["trace_status"] = "ok"
+    except ValueError as exc:
+        groups = None
+        rec["trace_status"] = f"bad_order: {exc}"
+    rec["trace_rows"] = len(raw_rows)
+    rec["trace_steps_with_two_rows"] = sum(1 for g in (groups or []) if len(g["rows"]) == 2)
+    rec["trace_steps_with_more_rows"] = sum(1 for g in (groups or []) if len(g["rows"]) > 2)
+
+    lat_rows: list[dict] = []
+    events: list[dict] = []
+    sep_reg = None
+    rec["eeff_window"] = {"status": "N/A", "reason": "trace_unusable"}
+    rec["E_eff_GPa_H_eff"] = rec["E_eff_GPa_H_free"] = rec["E_eff_GPa_H_c2c"] = None
+    rec["E_eff_gauge_primary"] = REG_DEFS["gauge_primary"]
+    rec["lateral_reg"] = {"status": "N/A", "reason": "trace_unusable", "lateral_control_unmet_reg": None}
+    rec["lateral_sensitivity"] = {}
+    if groups:
+        g_load = [g for g in groups if g["step"] <= n_steps]
+        steps_p = [g["step"] for g in g_load]
+        eps_p = [dz_fn(st) / H_eff for st in steps_p]
+        sig_p = [0.5 * (g["rows"][-1][3] + g["rows"][-1][4]) / A0 * 1e-3 for g in g_load]
+        nbk_p = [n_bonds_0 - g["rows"][-1][8] for g in g_load]
+        win = eeff_window_registered(eps_p, nbk_p)
+        rec["eeff_window"] = dict(win, step_end=(steps_p[win["i_end"]] if win["i_end"] is not None else None))
+        if win["i_end"] is not None:
+            ie = win["i_end"]
+            e_h = float(np.polyfit(np.asarray(eps_p[: ie + 1]), np.asarray(sig_p[: ie + 1]), 1)[0]) * 1e-3
+            rec["E_eff_GPa_H_eff"] = e_h
+            rec["E_eff_GPa_H_free"] = e_h * (H_free / H_eff)
+            rec["E_eff_GPa_H_c2c"] = e_h * (H_c2c / H_eff)
+        verdict, sens, lat_rows = registered_lateral_qc(g_load, win["idx_cap"], win["i_end"], A0=A0, Lz_bed=Lz_bed,
+                                                        dz_fn=dz_fn)
+        rec["lateral_reg"] = verdict
+        rec["lateral_sensitivity"] = sens
+
+        wz, wl = registered_work(raw_rows, Lz_bed, dz_fn)
+        rec["work_reg"] = {"pairing": "consecutive rows in file order (jump work = pre/post pair)",
+                           "W_z_fJ_end": wz[-1], "W_lat_fJ_end": wl[-1], "W_lat_Jm2_end": wl[-1] / A0 * 1e-3}
+
+        # 100-step bond record: breaks (compression) · engpot · registered separation
+        sig_pre = {g["step"]: 0.5 * (g["rows"][0][3] + g["rows"][0][4]) / A0 * 1e-3 for g in groups}
+        ncols, prev, reappear = set(), None, 0
+        e_nonzero, e_nonfinite, frames = False, False, 0
+        for step, cur, ncol in iter_local_dump(raw_dir / "bond100.dump"):
+            frames += 1
+            ncols.add(ncol)
+            for _d, e in cur.values():
+                if e is not None:
+                    if not math.isfinite(e):
+                        e_nonfinite = True
+                    elif e != 0.0:
+                        e_nonzero = True
+            if prev is not None:
+                for pr, (d_prev, e_prev) in prev.items():
+                    if pr not in cur:
+                        events.append({"pair": pr, "step": step, "dist_prev": d_prev, "engpot_prev": e_prev,
+                                       "is_comp": d_prev < init_bonds_map[pr][0]})
+                reappear += sum(1 for pr in cur if pr not in prev)
+            if (sep_reg is None and step >= st_pk and step in sig_pre and sig_pre[step] < 0.01 * sig_pk
+                    and not _has_z_spanning_path(len(pos), set(cur.keys()), bot_ids, top_ids)):
+                sep_reg = step
+            prev = cur
+        if not ncols or max(ncols) < 4:
+            e_status = "missing"
+        elif e_nonfinite:
+            e_status = "nonfinite"
+        elif not e_nonzero:
+            e_status = "all_zero"
+        else:
+            e_status = "ok"
+        rec["engpot_status"] = e_status
+        rec["bond100_frames"] = frames
+        n_comp = sum(1 for ev in events if ev["is_comp"])
+        tens = sorted(ev["step"] for ev in events if not ev["is_comp"])
+        sit = None
+        if len(tens) >= n_init_thr:
+            st_t = tens[n_init_thr - 1]
+            sit = sig_p[int(np.argmin(np.abs(np.asarray(steps_p) - st_t)))]
+        rec["compression_reg"] = {
+            "basis": f"last_record_every_{REG_DEFS['bond_rec_every']}_steps",
+            "n_broken": len(events), "n_broken_compression": n_comp,
+            "frac_broken_compression": n_comp / max(1, len(events)),
+            "first_break_compression": bool(events[0]["is_comp"]) if events else False,
+            "reappearing_bonds": reappear,
+            "sigma_init_tension_only_reg_MPa": sit,
+        }
+        rec["separation_reg"] = {"status": "ok" if sep_reg is not None else "N/A", "step": sep_reg,
+                                 "rule": "first 100-step record at or after the peak with no z-spanning bond path and "
+                                         "sigma_zz(pre row) < 1 % sigma_peak"}
+        e_gb = None
+        if e_status == "ok" and sep_reg is not None:
+            e_gb = sum(ev["engpot_prev"] for ev in events if ev["step"] <= sep_reg)
+        rec["G_GB_reg_Jm2"] = (e_gb / A0 * 1e-3) if e_gb is not None else None
+        rec["G_GB_reg_reason"] = "" if e_gb is not None else (
+            f"engpot_{e_status}" if e_status != "ok" else "separation_na")
+        led = {"status": "N/A", "reason": rec["G_GB_reg_reason"]}
+        if e_gb is not None:
+            i_sep = next(i for i, r in enumerate(raw_rows) if int(round(r[0])) == sep_reg)
+            w_ext = wz[i_sep] + wl[i_sep]
+            dke = raw_rows[i_sep][9] - raw_rows[0][9]
+            dpe = raw_rows[i_sep][10] - raw_rows[0][10]
+            res = w_ext - e_gb - dke - dpe
+            led = {"status": "ok", "reason": "", "at_step": sep_reg, "W_ext_fJ": w_ext, "W_z_fJ": wz[i_sep],
+                   "W_lat_fJ": wl[i_sep], "E_gb_fJ": e_gb, "dKE_fJ": dke, "dPE_fJ": dpe, "residual_fJ": res,
+                   "residual_frac": (res / w_ext) if w_ext != 0.0 else None,
+                   "meaning": "damped runs: residual = damping loss + integration error (reported, not a gate)"}
+        rec["ledger_reg"] = led
+
+        # four registered readouts on the 200-step position record
+        broken_at = {ev["pair"]: ev["step"] for ev in events}
+        last_step = groups[-1]["step"]
+        targets = {"sigma_init": st_init, "sigma_peak": st_pk, "separation": sep_reg,
+                   "unload_end": last_step if unload else None}
+        frame_of = {k: (_nearest_frame(int(t), REG_DEFS["pos_rec_every"], last_step) if t is not None else None)
+                    for k, t in targets.items()}
+        got: dict = {}
+        for step, pdict, lx, ly in iter_pos_dump(raw_dir / "posfine.dump", {f for f in frame_of.values() if f is not None}):
+            got[step] = (pdict, lx, ly)
+        ro: dict = {}
+        for k, t in targets.items():
+            f = frame_of[k]
+            if t is None:
+                ro[k] = {"status": "N/A", "reason": "no_target"}
+                continue
+            if f not in got:
+                ro[k] = {"status": "N/A", "reason": "frame_missing", "target_step": int(t)}
+                continue
+            pdict, lx, ly = got[f]
+            act = {pr for pr in init_bonds_map if pr not in broken_at or broken_at[pr] > f}
+            d = analyze_nonbonded_and_closure(pdict, init_bonds_map, act, 0.5, E_GPa, nu, f_rc_med, box_xy=(lx, ly))
+            ro[k] = {"status": "ok", "target_step": int(t), "dump_step": f, "offset_steps": f - int(t),
+                     "n_nb_overlap_never": d["n_nb_overlap_never"], "n_nb_overlap_broken": d["n_nb_overlap_broken"],
+                     "max_nb_pen_never_nm": d["max_nb_pen_never_nm"], "max_closure_over_dc": d["max_closure_over_dc"],
+                     "rho_omitted_max": d["rho_omitted_max"], "omitted_repulsion_class": d["omitted_repulsion_class"]}
+        rec["readouts_reg"] = ro
+
+    cols = ["step", "phase", "sigma_zz_MPa", "sigma_xx_bed_MPa", "sigma_yy_bed_MPa", "H_bed_um", "ratio_bed",
+            "ratio_box", "in_window", "checked"]
+    with (raw_dir / "lateral_rows.csv").open("w", encoding="utf-8", newline="\n") as fh:
+        w = csv.DictWriter(fh, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        for r in lat_rows:
+            w.writerow({c: (repr(r[c]) if isinstance(r[c], float) else r[c]) for c in cols})
+
+    content = {}
+    for name in DETERMINISM_FILES + ("log.lammps", "stdout.txt", "stderr.txt", "lateral_rows.csv"):
+        p = raw_dir / name
+        if p.is_file():
+            content[name] = _sha256_file(p)
+    rec["raw_content_sha256"] = content
+    if rr.get("gzip", True):
+        for name in RAW_GZIP:
+            if (raw_dir / name).is_file():
+                _gzip_deterministic(raw_dir / name)
+    rec["raw_sha256sums_sha256"] = _write_sha256sums(raw_dir)
+    reg_dir = out_dir / "registered"
+    reg_dir.mkdir(parents=True, exist_ok=True)
+    (reg_dir / f"{run_id}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n",
+                                            encoding="utf-8", newline="\n")
+    return rec
+
+
+def build_aux_specs() -> list[dict]:
+    """Two zeta_damp = 0 auxiliary runs (energy-ledger check · fix plan P2-03) — not part of the 54-run matrix."""
+    return [
+        {"run_id": "AUX_zeta0_S101_Cmean_A1", "geom_seed": 101, "arm": "C-mean_A1", "assign_seed": 1, "zeta_damp": 0.0},
+        {"run_id": "AUX_zeta0_S101_A1_a1", "geom_seed": 101, "arm": "A1", "assign_seed": 1, "zeta_damp": 0.0},
+    ]
 
 
 def build_54_matrix(smoke_only: bool = False) -> list[dict]:
@@ -1019,6 +1544,424 @@ def build_54_matrix(smoke_only: bool = False) -> list[dict]:
     return specs
 
 
+# ---------------------------------------------------------------------------
+# REQ03B rerun — driver helpers (registration docs/reviews/req03b_rerun_registration_20261209.md)
+# ---------------------------------------------------------------------------
+GEOM_MEMBERS = {(101, 12.0): "pellet_54/geometries/go_s101_L12.json",
+                (202, 12.0): "pellet_54/geometries/go_s202_L12.json",
+                (303, 12.0): "pellet_54/geometries/go_s303_L12.json",
+                (101, 24.0): "pellet_54/geometries/go_s101_L24.json"}
+
+
+def extract_geometry_from_zip(zip_path: Path, zip_sha256: str, geom_dir: Path, needed=None, dry_run: bool = False) -> list:
+    """Copy the geometry caches out of the agy raw-output ZIP after checking the ZIP sha256 and each member against
+    the ZIP's own SHA256SUMS.txt.  Only geometry members are read.  Any mismatch -> SystemExit (nothing written)."""
+    import zipfile
+
+    zip_path = Path(zip_path)
+    if not zip_path.is_file():
+        raise SystemExit(f"geom_zip_missing: {zip_path.name}")
+    if _sha256_file(zip_path) != zip_sha256:
+        raise SystemExit("geom_zip_sha256_mismatch")
+    keys = sorted(needed) if needed is not None else sorted(GEOM_MEMBERS)
+    blobs = {}
+    with zipfile.ZipFile(zip_path) as z:
+        sums = {}
+        for ln in z.read("SHA256SUMS.txt").decode("utf-8").splitlines():
+            if ln.strip():
+                h, rel = ln.split(None, 1)
+                sums[rel.strip().lstrip("*")] = h
+        for key in keys:
+            name = GEOM_MEMBERS.get((int(key[0]), float(key[1])))
+            if name is None or name not in sums:
+                raise SystemExit(f"geom_member_not_listed: {key}")
+            data = z.read(name)
+            if _sha256_bytes(data) != sums[name]:
+                raise SystemExit(f"geom_member_sha256_mismatch: {Path(name).name}")
+            blobs[Path(name).name] = data
+    if dry_run:
+        return sorted(blobs)
+    geom_dir = Path(geom_dir)
+    geom_dir.mkdir(parents=True, exist_ok=True)
+    for name, data in blobs.items():
+        dst = geom_dir / name
+        if dst.is_file() and dst.read_bytes() != data:
+            raise SystemExit(f"geometry_cache_differs: {name}")
+    out = []
+    for name, data in sorted(blobs.items()):
+        dst = geom_dir / name
+        if not dst.is_file():
+            dst.write_bytes(data)
+        out.append(dst)
+    return out
+
+
+def load_dt_pin(path: Path, sha256: str) -> dict:
+    """The executed dt (old dt_energy_precheck.json) pinned by sha256 -> {"flat_punch": chosen, "bpm_E_over_d": chosen|None}."""
+    path = Path(path)
+    if not path.is_file():
+        raise SystemExit(f"dt_pin_missing: {path.name}")
+    if _sha256_file(path) != sha256:
+        raise SystemExit("dt_pin_sha256_mismatch")
+    d = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for kn in ("flat_punch", "bpm_E_over_d"):
+        blk = d.get(kn)
+        if blk is None:
+            if kn == "flat_punch":
+                raise SystemExit("dt_pin_without_flat_punch")
+            out[kn] = None
+            continue
+        ch = blk.get("chosen") if isinstance(blk, dict) else None
+        if not isinstance(ch, dict) or not all(k in ch for k in ("div", "dt_us", "dt_basis")):
+            raise SystemExit(f"dt_pin_bad_structure: {kn}")
+        if not (isinstance(ch["dt_us"], float) and math.isfinite(ch["dt_us"]) and ch["dt_us"] > 0.0):
+            raise SystemExit(f"dt_pin_bad_dt: {kn}")
+        out[kn] = dict(ch, T_b_min_ns=blk.get("T_b_min_ns"))
+    return out
+
+
+def determinism_check(reg_dir: Path, pairs=DETERMINISM_PAIRS) -> dict:
+    """Same-input pairs (fix plan §2-1 (가) · Q6) must give byte-identical raw outputs (log/stdout/stderr excluded)."""
+    res = []
+    for a, b in pairs:
+        pa, pb = Path(reg_dir) / f"{a}.json", Path(reg_dir) / f"{b}.json"
+        if not (pa.is_file() and pb.is_file()):
+            res.append({"a": a, "b": b, "status": "missing", "differing": []})
+            continue
+        ca = json.loads(pa.read_text(encoding="utf-8")).get("raw_content_sha256", {})
+        cb = json.loads(pb.read_text(encoding="utf-8")).get("raw_content_sha256", {})
+        diff = [n for n in DETERMINISM_FILES if ca.get(n) is None or ca.get(n) != cb.get(n)]
+        same_in = ca.get("in.pellet") == cb.get("in.pellet") and ca.get("pellet.data") == cb.get("pellet.data")
+        status = "identical" if not diff else ("outputs_differ" if same_in else "inputs_differ")
+        res.append({"a": a, "b": b, "status": status, "differing": diff})
+    return {"pairs": res, "all_identical": all(r["status"] == "identical" for r in res),
+            "compared_files": list(DETERMINISM_FILES)}
+
+
+def compare_legacy_csv(out_dir: Path, csv_path: Path, exclude=("elapsed_s",)) -> dict:
+    """New main JSONs vs the executed 12-07 CSV, cell by cell as the CSV writer renders them — counts only."""
+    out_dir = Path(out_dir)
+    with Path(csv_path).open("r", encoding="utf-8", newline="") as fh:
+        rd = csv.DictReader(fh)
+        cols = list(rd.fieldnames or [])
+        old_rows = list(rd)
+    fields = {c: {"same": 0, "diff": 0, "missing": 0} for c in cols if c not in exclude}
+    runs_missing = runs_with_diff = 0
+    for orow in old_rows:
+        p = out_dir / f"{orow['run_id']}.json"
+        if not p.is_file():
+            runs_missing += 1
+            for c in fields:
+                fields[c]["missing"] += 1
+            continue
+        new = json.loads(p.read_text(encoding="utf-8"))
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=cols, lineterminator="\n", restval="", extrasaction="ignore")
+        w.writerow({c: new[c] for c in cols if c in new})
+        cells = dict(zip(cols, next(csv.reader(io.StringIO(buf.getvalue())))))
+        nd = 0
+        for c in fields:
+            if c not in new:
+                fields[c]["missing"] += 1
+                nd += 1
+            elif cells[c] == orow[c]:
+                fields[c]["same"] += 1
+            else:
+                fields[c]["diff"] += 1
+                nd += 1
+        runs_with_diff += 1 if nd else 0
+    res = {"n_runs": len(old_rows), "runs_missing": runs_missing, "runs_with_diff": runs_with_diff,
+           "fields": fields, "fields_with_diff": sorted(c for c, v in fields.items() if v["diff"] or v["missing"]),
+           "all_same": runs_missing == 0 and runs_with_diff == 0, "excluded": list(exclude)}
+    print(f"LEGACY COMPARE runs={res['n_runs']} missing={runs_missing} runs_with_diff={runs_with_diff} "
+          f"fields_with_diff={len(res['fields_with_diff'])}")
+    return res
+
+
+def _fixture_geometry() -> dict:
+    """7 x 7 x 5 simple cubic lattice (R 0.5 um · spacing 0.9 um · box 6.3 um > 2 x comm cutoff) for the grammar fixture."""
+    nx = ny = 7
+    nz, s, R = 5, 0.9, 0.5
+    pos, idx = [], {}
+    for k in range(nz):
+        for j in range(ny):
+            for i in range(nx):
+                idx[(i, j, k)] = len(pos) + 1
+                pos.append([i * s + 0.25, j * s + 0.25, R + k * s])
+    a = math.sqrt(R * R - 0.25 * s * s)
+    pairs = []
+    for k in range(nz):
+        for j in range(ny):
+            for i in range(nx):
+                me = idx[(i, j, k)]
+                for (di, dj, dk) in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
+                    if dk and k + 1 >= nz:
+                        continue
+                    other = idx[((i + di) % nx, (j + dj) % ny, k + dk)]
+                    nzc = (1.0 if dk else 0.0) * (1.0 if other > me else -1.0)
+                    pairs.append([min(me, other), max(me, other), s, a, nzc])
+    return {"geom_seed": 0, "L0_um": 6.3, "lambda_expand": 1.0, "radius_rescale_factor": 1.0, "box_final_um": nx * s,
+            "lz_bed_um": R + (nz - 1) * s + R, "porosity_pct": 47.6, "porosity_definition": "fixture_lattice",
+            "n_particles": len(pos), "n_bonds": len(pairs), "coord_Z_mean": 2.0 * len(pairs) / len(pos),
+            "a_mean_um": a, "a_max_um": a, "a_min_um": a, "gen_elapsed_s": 0.0, "positions": pos, "pairs": pairs}
+
+
+def run_grammar_fixture(lmp_bin: str, out_dir: Path, dt_us: float, dt_basis: str, with_engpot: bool = True) -> dict:
+    """One short record-mode run on a 245-sphere lattice (load to 0.002 then unload · 800 steps) with the real
+    binary: the record lines, the unload block, the dumps and the parsers must work before the 54 runs start."""
+    fx_dir = Path(out_dir) / ("fixture" if with_engpot else "fixture_no_engpot")
+    fx_dir.mkdir(parents=True, exist_ok=True)
+    spec = {"run_id": "FIXTURE_grammar", "geom_seed": 0, "arm": "C-mean_A1", "assign_seed": 1, "unload_eps": 0.002,
+            "rate_scale": 87.5, "rerun": {"mode": "record_v1", "role": "fixture", "engpot": with_engpot}}
+    res = {"status": "technical_failure", "reason": "", "engpot_status": None, "with_engpot": with_engpot}
+    try:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            run_single_pellet_arm(lmp_bin, spec, _fixture_geometry(), dt_us, dt_basis, fx_dir)
+        reg = json.loads((fx_dir / "registered" / "FIXTURE_grammar.json").read_text(encoding="utf-8"))
+        content = reg.get("raw_content_sha256", {})
+        need = [n for n in DETERMINISM_FILES + ("log.lammps",) if n not in content]
+        res["engpot_status"] = reg.get("engpot_status")
+        res["trace_steps_with_two_rows"] = reg.get("trace_steps_with_two_rows")
+        res["trace_steps_with_more_rows"] = reg.get("trace_steps_with_more_rows")
+        if need:
+            res["reason"] = "missing_raw:" + ",".join(need)
+        elif reg.get("trace_status") != "ok":
+            res["reason"] = "trace_unusable"
+        elif with_engpot and res["engpot_status"] in ("missing", "nonfinite"):
+            res["reason"] = f"engpot_{res['engpot_status']}"
+        else:
+            res["status"] = "ok"
+    except Exception as exc:   # noqa: BLE001 — any failure here stops the job before the 54 runs
+        res["reason"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    (fx_dir / "grammar_fixture_result.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return res
+
+
+def _rerun_role(run_id: str) -> str:
+    for a, b in DETERMINISM_PAIRS:
+        if run_id == a:
+            return f"determinism_pair_of:{b}"
+        if run_id == b:
+            return f"determinism_pair_of:{a}"
+    return "aux_zeta0" if run_id.startswith("AUX_zeta0_") else "main"
+
+
+def _rerun_checks(args, lmp_bin: str, out_dir: Path, run_help: bool) -> list[str]:
+    """Shared by --preflight and the rerun driver: nothing is written, LAMMPS runs only for `-h` (optional)."""
+    probs = []
+    if not args.lmp_sha256:
+        probs.append("lmp_sha256_not_given")
+    elif not Path(lmp_bin).is_file():
+        probs.append("lmp_missing")
+    elif _sha256_file(Path(lmp_bin)) != args.lmp_sha256:
+        probs.append("lmp_sha256_mismatch")
+    elif run_help:
+        try:
+            hp = subprocess.run([lmp_bin, "-h"], capture_output=True, text=True, timeout=120)
+            if "BPM" not in hp.stdout:
+                probs.append("lmp_without_BPM_package")
+        except Exception:   # noqa: BLE001
+            probs.append("lmp_help_failed")
+    if not (args.dt_pin and args.dt_pin_sha256):
+        probs.append("dt_pin_not_given")
+    else:
+        try:
+            load_dt_pin(Path(args.dt_pin), args.dt_pin_sha256)
+        except SystemExit as exc:
+            probs.append(str(exc))
+    if args.geom_zip:
+        try:
+            extract_geometry_from_zip(Path(args.geom_zip), args.geom_zip_sha256 or "", out_dir / "geometries", dry_run=True)
+        except SystemExit as exc:
+            probs.append(str(exc))
+    if args.min_free_gb > 0:
+        probe = out_dir
+        while not probe.exists() and probe != probe.parent:
+            probe = probe.parent
+        free_gb = shutil.disk_usage(probe).free / 1e9
+        if free_gb < args.min_free_gb:
+            probs.append(f"disk_free_below_{args.min_free_gb:g}GB")
+    if (out_dir / "registered" / "RERUN_DONE.json").is_file():
+        probs.append("rerun_already_done")
+    return probs
+
+
+def _main_rerun(args) -> int:
+    lmp_bin = shutil.which(args.lmp) or args.lmp
+    out_dir = Path(args.out_dir)
+    print(f"RERUN python {sys.version.split()[0]} numpy {np.__version__}", flush=True)
+    probs = _rerun_checks(args, lmp_bin, out_dir, run_help=args.preflight)
+    if args.preflight:
+        for p in probs:
+            print(f"PREFLIGHT STOP code={p}")
+        print("PREFLIGHT OK" if not probs else f"PREFLIGHT FAIL {len(probs)}")
+        return 0 if not probs else 2
+    if probs:
+        for p in probs:
+            print(f"RERUN STOP code={p}")
+        return 2
+    out_dir.mkdir(parents=True, exist_ok=True)
+    reg_dir = out_dir / "registered"
+    reg_dir.mkdir(exist_ok=True)
+    geom_dir = out_dir / "geometries"
+    geom_dir.mkdir(exist_ok=True)
+
+    specs = build_54_matrix(smoke_only=args.smoke_test)
+    aux = build_aux_specs() if args.aux_zeta0 else []
+    allspecs = specs + aux
+    needed = sorted({(s["geom_seed"], float(s.get("L0_um", 12.0))) for s in allspecs})
+    if args.geom_zip:
+        extract_geometry_from_zip(Path(args.geom_zip), args.geom_zip_sha256, geom_dir, needed)
+    geoms = {}
+    for gs, L0 in needed:
+        gp = geom_dir / f"go_s{gs}_L{int(L0)}.json"
+        if not gp.is_file():   # the rerun never regenerates a packing (a new packing = a different bed)
+            print(f"RERUN STOP code=geometry_cache_missing name={gp.name}")
+            return 2
+        geoms[(gs, L0)] = json.loads(gp.read_text(encoding="utf-8"))
+
+    pin = load_dt_pin(Path(args.dt_pin), args.dt_pin_sha256)
+    kns = ["flat_punch"] + (["bpm_E_over_d"] if any(s.get("Kn_law") == "bpm_E_over_d" for s in allspecs) else [])
+    dt_check = {}
+    for kn in kns:
+        p = pin.get(kn)
+        if p is None:
+            print(f"RERUN STOP code=dt_pin_without_{kn}")
+            return 3
+        chk = run_dt_energy_precheck(lmp_bin, geoms[(101, 12.0)], Kn_law=kn, keep_dir=out_dir / "raw" / f"_dt_precheck_{kn}")
+        trial = next((t for t in chk["trials"] if t["div"] == p["div"]), None)
+        dt_same = (chk["T_b_min_ns"] * 1e-3) / float(p["div"]) == p["dt_us"]
+        ok = bool(trial is not None and trial.get("rc") == 0 and trial.get("pass")) and dt_same
+        dt_check[kn] = {"pinned": p, "rerun": chk, "pinned_div_passes_here": bool(trial and trial.get("pass")),
+                        "dt_us_bitwise_equal_for_pinned_div": dt_same, "ok": ok}
+        print(f"RERUN dt pin {kn}: {'ok' if ok else 'STOP'}", flush=True)
+    (reg_dir / "dt_pin_check.json").write_text(json.dumps(dt_check, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if not all(v["ok"] for v in dt_check.values()):
+        print("RERUN STOP code=dt_pin_not_reproduced")
+        return 3
+    dtc = {kn: {"dt_us": pin[kn]["dt_us"], "dt_basis": pin[kn]["dt_basis"]} for kn in kns}
+
+    with_engpot = True
+    if args.grammar_fixture:
+        fx = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"])
+        print(f"RERUN fixture {fx['status']} engpot={fx['engpot_status']}", flush=True)
+        if fx["status"] != "ok":
+            fx2 = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"],
+                                      with_engpot=False)
+            print(f"RERUN fixture without engpot {fx2['status']}", flush=True)
+            if fx2["status"] != "ok":
+                print("RERUN STOP code=grammar_fixture_failed")
+                return 3
+            with_engpot = False   # registered fallback: G_GB_reg = N/A (engpot_missing) for every run
+
+    for s in allspecs:
+        s["rerun"] = {"mode": "record_v1", "role": _rerun_role(s["run_id"]), "engpot": with_engpot}
+        if args.vz_lin_height != "H_eff":
+            s["vz_lin_height"] = args.vz_lin_height
+        if args.ctrl_volume != "box":
+            s["ctrl_volume"] = args.ctrl_volume
+
+    results: dict = {}
+    failed: dict = {}
+
+    def _done(rid: str) -> bool:
+        return ((out_dir / f"{rid}.json").is_file() and (reg_dir / f"{rid}.json").is_file()
+                and (out_dir / "raw" / rid / "SHA256SUMS").is_file())
+
+    def _run_one(s: dict):
+        rid = s["run_id"]
+        if _done(rid):
+            return json.loads((out_dir / f"{rid}.json").read_text(encoding="utf-8"))
+        g = geoms[(s["geom_seed"], float(s.get("L0_um", 12.0)))]
+        d = dtc["bpm_E_over_d"] if s.get("Kn_law") == "bpm_E_over_d" else dtc["flat_punch"]
+        try:
+            r = run_single_pellet_arm(lmp_bin, s, g, d["dt_us"], d["dt_basis"], out_dir)
+        except Exception as exc:   # noqa: BLE001 — recorded as a technical failure, the other runs continue
+            failed[rid] = f"{type(exc).__name__}: {str(exc)[:300]}"
+            (reg_dir / f"{rid}.failed.json").write_text(json.dumps({"run_id": rid, "error": failed[rid]}, indent=2) + "\n",
+                                                       encoding="utf-8", newline="\n")
+            print(f"[FAIL] {rid} technical failure", flush=True)
+            return None
+        (reg_dir / f"{rid}.failed.json").unlink(missing_ok=True)
+        return r
+
+    need_first = any(s.get("unload_eps") == "AUTO" for s in allspecs)
+    first = [s for s in allspecs if need_first and s["run_id"] == "S101_Cmean_A1"]
+    rest = [s for s in allspecs if not (need_first and s["run_id"] == "S101_Cmean_A1")]
+    for s in first:
+        results[s["run_id"]] = _run_one(s)
+    for s in rest:
+        if s.get("unload_eps") == "AUTO":
+            base_r = results.get("S101_Cmean_A1")
+            if base_r is None:
+                failed[s["run_id"]] = "dependency: S101_Cmean_A1 failed"
+                continue
+            eps_init_est = (base_r["sigma_init_MPa"] / (base_r["E_eff_GPa"] * 1000.0)) if base_r["E_eff_GPa"] > 0 else 0.5 * base_r["eps_peak"]
+            s["unload_eps"] = round(0.5 * (eps_init_est + base_r["eps_peak"]), 6)
+    rest = [s for s in rest if s["run_id"] not in failed]
+    rest.sort(key=lambda s: (float(s.get("L0_um", 12.0)) ** 3) / float(s.get("rate_scale", 1.0)), reverse=True)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = {ex.submit(_run_one, s): s["run_id"] for s in rest}
+        for fut in concurrent.futures.as_completed(futs):
+            results[futs[fut]] = fut.result()
+
+    ok54 = [s for s in specs if results.get(s["run_id"]) is not None]
+    if len(ok54) == len(specs):   # the executed-definition CSV and summary keep the d94c55861 format
+        ordered = [results[s["run_id"]] for s in specs]
+        cols = list(ordered[0].keys())
+        with (out_dir / "req03_trackB_pellet.csv").open("w", encoding="utf-8", newline="\n") as f:
+            w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+            w.writeheader()
+            for r in ordered:
+                w.writerow(r)
+        e_ids = [rid for rid in ("S101_Cmean_A1", "S101_Cbulk", "S101_A1_a1", "S101_A2plus_a1", "S101_A2minus_a1", "S101_A3_a1") if rid in results]
+        e_vals = [results[rid]["E_eff_GPa"] for rid in e_ids]
+        spread = (max(e_vals) - min(e_vals)) / min(e_vals) if e_vals and min(e_vals) > 0 else float("nan")
+        summary = {"suite": "REQ03B-R2-1207_pellet_suite", "smoke_only": args.smoke_test,
+                   "lmp_sha256": _sha256_file(Path(lmp_bin)), "n_runs_completed": len(ordered),
+                   "E_eff_invariance_seed101_ids": e_ids, "E_eff_invariance_seed101_rel_spread": spread,
+                   "E_eff_invariance_pass_le_0p5pct": bool(spread <= 0.005),
+                   "dt_precheck": {"flat_punch": dt_check["flat_punch"]["rerun"],
+                                   "bpm_E_over_d": dt_check.get("bpm_E_over_d", {}).get("rerun")}}
+        (out_dir / "req03_trackB_pellet_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if aux:
+        rows_aux = [results[s["run_id"]] for s in aux if results.get(s["run_id"]) is not None]
+        if rows_aux:
+            with (reg_dir / "req03b_aux_zeta0.csv").open("w", encoding="utf-8", newline="\n") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows_aux[0].keys()), lineterminator="\n")
+                w.writeheader()
+                for r in rows_aux:
+                    w.writerow(r)
+
+    det = determinism_check(reg_dir)
+    (reg_dir / "determinism_check.json").write_text(json.dumps(det, indent=2) + "\n", encoding="utf-8", newline="\n")
+    lat = {"unmet": 0, "met": 0, "na": 0}
+    for s in specs:
+        p = reg_dir / f"{s['run_id']}.json"
+        if p.is_file():
+            v = json.loads(p.read_text(encoding="utf-8"))["lateral_reg"].get("lateral_control_unmet_reg")
+            lat["na" if v is None else ("unmet" if v else "met")] += 1
+    marker = {"version": REG_DEFS["version"], "registration": REG_DEFS["registration"],
+              "n_main_specs": len(specs), "n_main_done": len(ok54), "n_aux_specs": len(aux),
+              "n_aux_done": sum(1 for s in aux if results.get(s["run_id"]) is not None),
+              "failed": sorted(failed), "determinism_all_identical": det["all_identical"],
+              "lateral_reg_counts": lat, "python": sys.version.split()[0], "numpy": np.__version__,
+              "lmp_sha256": _sha256_file(Path(lmp_bin)), "dt_pin_ok": True, "engpot_recorded": with_engpot,
+              "dynamics": {"vz_lin_height": args.vz_lin_height, "ctrl_volume": args.ctrl_volume}}
+    done = not failed and len(ok54) == len(specs) and marker["n_aux_done"] == len(aux)
+    (reg_dir / ("RERUN_DONE.json" if done else "RERUN_PARTIAL.json")).write_text(
+        json.dumps(marker, indent=2) + "\n", encoding="utf-8", newline="\n")
+    if done:
+        (reg_dir / "RERUN_PARTIAL.json").unlink(missing_ok=True)
+    n_det = sum(1 for r in det["pairs"] if r["status"] == "identical")
+    print(f"=== RERUN {'COMPLETE' if done else 'PARTIAL'} main {len(ok54)}/{len(specs)} aux {marker['n_aux_done']}/{len(aux)} "
+          f"failed {len(failed)} determinism {n_det}/{len(det['pairs'])} lateral unmet/met/na "
+          f"{lat['unmet']}/{lat['met']}/{lat['na']} ===", flush=True)
+    return 0 if done else 4
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lmp", default=str(Path.home() / "src/lammps/src/lmp_serial"))
@@ -1026,7 +1969,40 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--smoke-test", action="store_true")
     ap.add_argument("--skip-box2x", action="store_true", help="Defer L0=24 um (16,897-particle) pair if running quick pass")
+    rg = ap.add_argument_group("REQ03B rerun (registration docs/reviews/req03b_rerun_registration_20261209.md)")
+    rg.add_argument("--rerun-record", action="store_true",
+                    help="record mode: same dynamics, raw outputs kept, registered definitions in registered/")
+    rg.add_argument("--preflight", action="store_true", help="rerun checks only (no LAMMPS run, nothing written)")
+    rg.add_argument("--lmp-sha256", default="", help="pinned sha256 of the LAMMPS binary")
+    rg.add_argument("--geom-zip", default="", help="agy raw-output ZIP holding the four geometry caches")
+    rg.add_argument("--geom-zip-sha256", default="")
+    rg.add_argument("--dt-pin", default="", help="executed dt_energy_precheck.json (dt is pinned to it)")
+    rg.add_argument("--dt-pin-sha256", default="")
+    rg.add_argument("--min-free-gb", type=float, default=0.0)
+    rg.add_argument("--aux-zeta0", action="store_true", help="add the two zeta_damp = 0 auxiliary runs")
+    rg.add_argument("--grammar-fixture", action="store_true", help="short real-binary record run before the 54 runs")
+    rg.add_argument("--vz-lin-height", choices=list(_VZ_LIN_HEIGHTS), default="H_eff",
+                    help="dynamics opt-in (stage 2 only): affine start denominator")
+    rg.add_argument("--ctrl-volume", choices=list(_CTRL_VOLUMES), default="box",
+                    help="dynamics opt-in (stage 2 only): lateral controller volume")
+    rg.add_argument("--compare-legacy-csv", default="", help="count same/different cells vs the executed CSV and exit")
+    rg.add_argument("--legacy-csv-sha256", default="")
     args = ap.parse_args()
+
+    if args.compare_legacy_csv:
+        if args.legacy_csv_sha256 and _sha256_file(Path(args.compare_legacy_csv)) != args.legacy_csv_sha256:
+            raise SystemExit("legacy_csv_sha256_mismatch")
+        res = compare_legacy_csv(Path(args.out_dir), Path(args.compare_legacy_csv))
+        rd = Path(args.out_dir) / "registered"
+        rd.mkdir(parents=True, exist_ok=True)
+        (rd / "legacy_compare_counts.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
+        return
+    if args.rerun_record or args.preflight:
+        sys.exit(_main_rerun(args))
+    if (args.vz_lin_height != "H_eff" or args.ctrl_volume != "box" or args.aux_zeta0 or args.grammar_fixture
+            or args.lmp_sha256 or args.geom_zip or args.geom_zip_sha256 or args.dt_pin or args.dt_pin_sha256
+            or args.min_free_gb or args.legacy_csv_sha256):
+        raise SystemExit("rerun options need --rerun-record (legacy mode = the d94c55861 suite, unchanged)")
 
     lmp_bin = shutil.which(args.lmp) or args.lmp
     out_dir = Path(args.out_dir)
