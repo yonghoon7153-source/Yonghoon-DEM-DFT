@@ -8,7 +8,7 @@
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 495건)
 - 2026-12-09 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
-- 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 초안 (12-09 다시 씀 · 범위 = 2 단계만 — θ 개정 2 ⑧…
+- 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …
 - 2026-12-09 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_agy.md` — agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_evacuation.md` — 대피 인계 — 2026-12-09 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · θ 결정 다시 묻기 · K1 G8 유사포텐셜 고친 블록 · 에이전트 B 다시) · 진행
@@ -239,7 +239,7 @@
 - `kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` — FD 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 반박 · GO (조건부 · P1 하나 + P2 넷)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-08 · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …)
 - `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯)  (2026-12-08 · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
-- `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-09 · 초안 (12-09 다시 씀 · 범위 = 2 단계만 — θ 개정 2 ⑧…)
+- `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-09 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)

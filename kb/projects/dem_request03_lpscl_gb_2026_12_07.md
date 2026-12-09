@@ -365,3 +365,6 @@ B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
  && echo "✅ 냈다 ($JS) — 감시: watch -n 30 'for j in $JS; do bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh \$j | head -22; done'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (그 뒤 잡은 안 냄)"
 ```
+
+- **에이전트 B 결과 (12-09 · 커밋 `4b3000fb1`)** — 분리 개정 5 · θ 개정 1 B 구현 · 입력 세 폴더 다시 만듦 · 메인 재실행 selftest 52/52 · 156/156 · 146/146 · 실행기 126/126 · 감시 116/116 · 1 단계 봉인 36/36 · 변이 전수 875/892 (에이전트) · FF 요청서 §4 · §5 채움 (발송 준비 끝).
+  B 가 남긴 결정 거리 아홉 (⑧ 111 대칭 점검 · 다시 돌리기 규칙 셋 · 010 W^rigid 정의 · R4 표지 때 DEM 에 줄 W · 잡 차례 · stress 메모리 N = 4 · r0-fill 운용 · stress/c 점 R1 · 봉인 밖 옛 입력) = agy 인계 `kb/projects/handoff_2026_12_09_agy.md` §2-1 (권고 붙임) · 사용자 결정 대기.

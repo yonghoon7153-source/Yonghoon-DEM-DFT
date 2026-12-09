@@ -77,7 +77,26 @@ evidenceScope: multi-source-primary
 
 ## 2. 에이전트 결과 (서브 Claude 가 리뷰 · 시험 · 커밋)
 
-⏳ 에이전트 B (2 단계 도구) · C (θ 개정 2 도구) 가 끝나면 서브 Claude 가 여기에 채운다 — 바뀐 파일 · 커밋 · 시험 수 · 변이 수 · 에이전트가 남긴 질문 (사용자 결정 거리).
+### 2-1. 에이전트 B — 2 단계 도구 (끝 · 커밋 `4b3000fb1`)
+
+- 바뀐 것: `tools/wad/gb_rigid_separation.py` (이완 입력 · R2 성분 기준 · 대조 쌍 ⑨ · `prepare --rerun` / `--stress` / `--cscan` · `read --stress_dir` / `--cscan_dir` · `r0-fill` · 010 Xie 0.28) · `tools/wad/gb_relax_mutations.py` (새 함수 깨기 · 옛 깨짐 — 손 변이 넷이 두 곳에 걸림 — 고침) ·
+  입력 세 폴더 다시 만듦 (`db/inputs/dem_req03_gb_relax_2026_12_08/` — 010 = 01 입계 · 02 열린 이완 / 111 · 110 = 01 강체 δ8 · 02 강체 δ10 (dipfield 없음) · 03 입계 · 04 열린 이완 · R0.txt 장 수 넷 다 none · PSEUDO_SHA256 그대로).
+- 시험 (메인 재실행 = B 보고와 같음): selftest 52/52 · relax 156/156 · relax5 146/146 (D3 판 56 · 158 · 146 — numpy · simple-dftd3 있는 python) · 변이 도구 36/36 · 실행기 126/126 · 감시 116/116 · 1 단계 봉인 36/36 · θ 회귀 147/147 · 110/110 · 변이 전수 875/892 (에이전트 · 남은 17 = 같은 뜻 12 · 도달 못 함 5 · 독스트링에 판정).
+- 쓰는 법 (B 보고): `r0-fill --probe <탐침 폴더> --dir <입력 폴더> --ngpu N` (거부면 rc 2 · '멈춤' 줄) · `prepare --rerun --from <끝난 잡 원자료> --tag <상태> --out <새 폴더>` · `prepare --stress --from …` · `prepare --cscan --from … --stress_dir …` · `read --relax --dir … [--stress_dir …] [--cscan_dir …] [--json …] [--summary_csv …] [--d3]`.
+- **B 가 남긴 결정 거리 (사용자 · 1저자) — 권고는 B 의 권고** (허브 §16 · FF §6 질문 11 에도):
+  1. ⑧ 111 대칭 점검 — 156 원자 셀은 a/2 이동이 격자 벡터라 QE 가 연산을 못 찾는 게 정상 ('기대 = No symmetry found') → '의도한 대칭을 못 찾음' 이 이 입력에선 일어날 수 없다. 권고: 지금 꼴 (연산 수 대조) 유지.
+  2. 다시 돌리기 규칙 — '한 번' 은 폴더 (입계 사슬) 마다 · 첫 SCF 에서 멈춘 relax 는 원 좌표로 · 깨진 (유한하지 않은 · F 꼴 아닌 · 잘린) 좌표 블록은 건너뛰고 앞 블록 (건너뛴 수 기록). 권고: 셋 다 유지.
+  3. 010 W^rigid = 1 단계 δ10 − δ0 (다른 안: 1 단계 δ10 − 2 단계 입계 첫 SCF). 권고: 지금 꼴 (대조 쌍이 두 δ0 차를 2 meV 로 묶는다).
+  4. R4 표지일 때 DEM 에 줄 W — 지금은 보정 안 한 W_sep_relax (보정값은 옆 칸). 권고: 표지면 c 두 점 값을 DEM 에 (정하면 칸을 옮긴다 · c 최저가 ±1 % 밖이면 외삽 → 못 본 게이트).
+  5. 실제 잡 차례 = [강체 →] 입계 → 열린 → (새 폴더) stress (실행기가 좌표를 못 이어 붙여서 · 개정 5 원문은 입계 → stress → 열린). 권고: 이 차례.
+  6. stress SCF 가 메모리로 죽으면 'N = 4 로 한 번' — 그 폴더를 4 장으로 탐침 · r0-fill 한 뒤에만 돈다. 권고: 죽을 때만 이 길.
+  7. r0-fill 은 저장소에서 (탐침 폴더의 SHA256SUMS · r0_probe.txt 두 파일만 받아서) → 커밋 → ibb 는 fetch · none 이거나 문턱 넘은 끝 줄도 그대로 옮김 (실행기가 안 띄움) · 같은 장 수 줄을 다시 채우면 새 줄로. 권고: 그대로.
+  8. stress · c 두 점이 R1 을 못 넘을 때 다시 돌리기 길 없음 (`--rerun` 은 relax 만). 권고: 일어나면 그때 정하기.
+  9. `prepare --relax` 가 봉인 밖 옛 NN_*.in 을 안 지움 (실행기는 거부) — 권고: 다음 판에서 prepare 도 거부하게.
+
+### 2-2. 에이전트 C — θ 개정 2 도구
+
+⏳ C 가 끝나면 서브 Claude 가 채운다 (바뀐 파일 · 커밋 · 시험 · 변이 · 새 후보 수 · 남긴 질문).
 
 **⚠ 서브 Claude 가 여기를 못 채우고 끝났으면 (⏳ 가 남아 있으면) agy 가 이어받는다** — 에이전트 작업은 10 분마다 저장소에 꾸러미로 올라가 있다:
 `kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` (2 단계 도구) · `agentC_wip_snapshot/` (θ 개정 2 도구) — 각 `worktree.patch` (커밋 전 변경 · 새 파일 포함) · `scratch.tar.gz` · `MANIFEST.json` (기준 커밋 · 찍은 시각 · 되살리는 법).
@@ -89,10 +108,22 @@ evidenceScope: multi-source-primary
 
 ## 3. DEM 03 — agy 가 바로 할 일 (순서)
 
-⏳ 3-1 블록 · 3-2 요청서 §4–§5 는 B 가 끝난 뒤 서브 Claude 가 채운다.
+### 3-1. ibb R0 탐침 (FF 전 · 사용자 승인 12-09) — 블록 준비 끝
 
-### 3-1. ibb R0 탐침 (FF 전 · 사용자 승인 12-09)
+- 블록 = DEM 03 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` **§16** (그대로 사용자에게 · 받을 브랜치 = `claude/evac-2026-12-09` · 검수본 해시 = B 입력 `4b3000fb1`) · 가짜 HOME 시험 `bash tools/wad/test_r0probe_block.sh` 15/15 · `--mutate` 5/5.
+- 잡 넷: r0p010 (3 장) · r0p111 (3) · r0p110a (3) · r0p110b (4) · PROBE=1 · 단계마다 ≤ 360 s (010 둘 · 111 · 110 넷) · qos 5 장이라 차례로 · DEM 이 3 장을 쓰면 기다린다. JOBID 넷과 시각을 §6 · open_items DEM 03 줄에 적는다.
+- 감시: 블록 끝 줄이 JOBID 넷을 넣은 `watch -n 30 '…watch_qe_chain_ibb.sh …'` 를 찍는다.
+- 끝나면 회수 (사용자 · ibb → lab): 잡 폴더 `~/work/ibb_jobs/r0p*_<JOBID>/` 의 `r0_probe.txt` · `SHA256SUMS` · `*.probe.out` · `chain.log` · `gpumem.csv` · `node.txt` → 저장소 `db/raw/dem_req03_gb_relax_r0probe_<날짜>/<잡이름>/` (홈 경로는 가림 · SHA256SUMS 다시).
+- R0 채움 (agy · lab 저장소 · CPU 검사): `python3 tools/wad/gb_rigid_separation.py r0-fill --probe db/raw/…/r0p010 --dir db/inputs/dem_req03_gb_relax_2026_12_08/010_0.25 --ngpu 3` (111 · 110a = 3 · 110b = 4 · 110 은 3 장 · 4 장 둘 다 채움) → 끝 줄 PER_CARD_GB 가 23 GB 넘으면 그 장 수는 못 씀 (110 이 3 장에서 넘으면 4 장 · 4 에서도 넘으면 멈추고 사용자에게) ·
+  111 대칭 줄은 '기대 = No symmetry found' (B 결정 거리 1) → 거부되면 멈추고 사용자에게 → 커밋 (agy 브랜치) · 허브 · §6 에 장 수 · 장마다 GB 를 적는다 (메모리 값은 값 규율 밖 — 적어도 된다).
+
 ### 3-2. FF 반박 — 2 단계 (agy 지금 · Codex 는 사용자가 말할 때)
+
+- 요청서 `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — **발송 준비 끝** (§4 · §5 = B 결과 · 질문 11 = B 의 결정 거리). 보내는 글 = '---' 아래 영어 부분 (‘이 아래는 보내지 않는다’ 앞까지).
+- agy 반박창 (이 실무 세션과 **다른 새 창**) 에 그 영어 글 + 필요하면 파일 (저장소 경로를 주거나 ZIP) → 회신 원문을 `kb/reviews/agy_FF_reply_dem03_gb_stage2_tools_2026_12_<일>.md` 로 (머리에 `요청: kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` · 판정은 ⚑보조).
+- 대조표 `kb/reviews/claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_<일>.md` — agy 가 쓰면 머리에 '⚑ agy 정리 — 일요일 Claude 재검' · 항목마다 일치 / 우리 재현 / 처분 · P0 · P1 은 고칠 때까지 2 단계 잡을 안 낸다 · 엇갈리거나 설계를 바꾸는 칸은 사용자에게 (권고 한 줄).
+- Codex: 사용자가 '하라' 고 하면 같은 영어 글 그대로 → `codex_FF_reply_…` → 대조표를 두 곳판으로 다시.
+- 생성 파일: `python3 tools/kb_wiki.py reviews --write` · `index` · lint 0.
 ### 3-3. 2 단계 제출 (FF 처분 뒤 · 010 → 111 → 110)
 
 - 조건: FF 처분 (대조표) 에 P0 · P1 이 없거나 다 고쳐 다시 시험했고 · R0.txt 세 폴더에 장 수 줄이 채워졌고 (§3-1) · 사용자가 '내자' 라고 했을 때. DEM 12-08 조건 *'2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저'* — 블록 첫 줄에 그대로 적는다 (1저자 = 사용자).
