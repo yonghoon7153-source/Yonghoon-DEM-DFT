@@ -17764,6 +17764,85 @@
         "근거_발화": "사용자 2026-12-09 '권고대로 ㄱㄱ' (12-09 02:49 KST 세션 마무리 커밋 7044ddf6 의 허브 §13 '사용자 결정 대기' — θ 빈칸 8 · R0 3 장 식 · 이완 길 애매 ②–⑩ — 바로 뒤 · 권고가 없던 칸은 이 개정에 적은 권고로 정함)",
         "decision_digest": "sha256:bdbb105c9a852eec2230e214d06fd65b404352aa739b9f21dc49ed830e7962a8"
       }
+    },
+    {
+      "id": "D-2026-12-09-dem-req03-gb-theta-uma-amend2",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma_amend2",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 고각 CSL 입계 셋 — Σ3 (111) [1-10] 70.53° · Σ3 (112) [1-10] 109.47° · Σ5 (210) [001] 53.13° (원시 면내 셀 · 우리가 만든다 · 회전 / 반사 쌍정)",
+          "V1 · V2 대조 기하 — Xie 2024 쌍정 010_0.25 · 110_0.47 · 111_0.45"
+        ],
+        "tasks": [
+          "gb_separation_work_by_misorientation",
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) · D3(BJ) 사후",
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry — V2 · V3 대조"
+        ],
+        "use_cases": [
+          "dem_fem_input (방위차 θ · 게이트를 넘을 때만)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ 카드 — 개정 2 (결과 전 · (나)-ⓐ): 두 입계 평균 σ̄ (④ 기록만 · ref 꼴만) · V3 두 입계 다 엶 · 섞이는 끝면은 여는 계산에서 뺌 · V3b 셋 = 끝면마다 최저 · H_TIE 0.01 Å · 반박 FF (2 단계) / FG (θ) 로 나눔",
+      "statement": "카드 키 '⏩_개정_2_2026_12_09_결과_전 ((나)-ⓐ 두 입계 평균 · 권고대로)' 이 내용이다 — 개정 1 '후보_0' 뒤 1저자 (나): ⓐ 원자를 옮기지 않고 σ̄ = ΔE/(2A) (두 입계 평균 · 표지) · ④ 는 게이트에서 빼고 어긋남 기록 · rot 은 ③ 그대로 → ref 만 · V3 는 두 입계를 다 열어 W① · W② 를 따로 싣는다 (평균 · 작은 값으로 안 줄임 · c/2 옮긴 사본으로 셀 경계 열기 길 재사용) · 섞이는 끝면은 σ̄ 순위 · V3b 에만 (표지) · 여는 계산에 넘기는 상태는 입계마다 갈리는 상태 중 σ̄ 최저 · V3b 셋 = 끝면마다 최저 하나의 낮은 셋 (0.001 J/m² 안 같은 끝면은 하나) · H_TIE 0.01 Å · A ③⑤⑦⑧⑨ 그대로 (V3b R1 은 2 단계 R1 경로) · 반박 FF = 2 단계 먼저 · FG = θ 개정 2 도구 · θ 잡은 FG 뒤 · 게이트 · 문턱 · 닫는 규칙 · DEM 약속 그대로.",
+      "rationale": "comp1 V0 의 극성 끝면으로는 '쌍극자 0' 과 '두 입계 같음' 을 한 셀에서 같이 못 맞춘다 (rot = ③ 0.099–0.372 e/Å · ref = ④ 0.5 Å 안에도 등거리 변환 없음 · 다섯 면 다 후보 0) · 1저자가 닫기 대신 결과 전 개정을 골랐다 · ⓐ 는 원자를 안 옮겨 새 고르는 규칙이 안 생기고 ref 꼴이 ④ 에서만 걸려 후보가 바로 생긴다 (Σ3 (111) 481 · Σ3 (112) 62 · Σ5 (210) 12 · 구조만) · 대가는 σ̄ 의 뜻 (두 입계 평균 · θ 와 끝면이 섞임) 과 W 가 둘이 되는 것 — 표지 · 금지 서술로 막는다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "θ UMA 0 건 · V3 · V3b DFT 0 건 · 2 단계 DFT 0 건 — 구조 점검 (후보 수 · 쌍극자 · 두 입계를 잇는 등거리 변환 · 겹침) 만 봤다 · 에너지 0",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-08-dem-req03-gb-theta-uma",
+        "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
+      ],
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/raw/dem_req03_gb_theta_checks_2026_12_09/counts.csv",
+        "db/raw/dem_req03_gb_theta_checks_2026_12_09/equal_gb_0p5A"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-09",
+          "session": "서브 세션 claude/evac-2026-12-09"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-09",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 계산 0 건 — 1저자 (나) 뒤 서브 세션 답의 고를 거리 1–8 (권고 붙임)"
+        },
+        {
+          "at": "2026-12-09",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-09 '권고대로' — 서브 세션 답 (58a74254 push 뒤) 의 θ 개정 2 고를 거리 1–8 권고 그대로"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-09T04:30:00Z",
+        "commit": "58a742541aa43e65e2cb7b2d9d0282589bf3bde9",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-09 '권고대로' — 서브 세션 답 (58a74254 push 뒤) 의 θ 개정 2 고를 거리 1–8 권고 그대로 (앞선 결정: '그래도 해보는게 낫지 않을까? 나로 가자')",
+        "decision_digest": "sha256:9ba8844f5eb0f7b811733241d74dcff6a583e8230b8eb56ddab8b2b805db86d0"
+      }
     }
   ]
 }
