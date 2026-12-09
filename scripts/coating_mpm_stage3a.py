@@ -340,12 +340,12 @@ def _bilinear_traction_only(
     t_n = np.zeros_like(delta_p, dtype=float)
     w_val = float(w_ad)
     sc_val = float(sigma_c)
-    if w_val < 0.0:
-        raise ValueError(f"w_ad must be >= 0, got {w_val}")
+    if (not math.isfinite(w_val)) or w_val < 0.0:
+        raise ValueError(f"w_ad must be finite and >= 0, got {w_val}")
     if w_val == 0.0:
         return t_n
-    if sc_val <= 0.0:
-        raise ValueError(f"sigma_c must be > 0 when w_ad > 0, got {sc_val}")
+    if (not math.isfinite(sc_val)) or sc_val <= 0.0:
+        raise ValueError(f"sigma_c must be finite and > 0 when w_ad > 0, got {sc_val}")
     delta_c = 2.0 * w_val / sc_val
     delta_0 = ALPHA_B_COH * delta_c
     k_coh = sc_val / delta_0
@@ -371,12 +371,12 @@ def eval_bilinear_cohesive_step(
     t_n = np.zeros(len(delta_p), dtype=float)
     w_val = float(w_ad)
     sc_val = float(sigma_c)
-    if w_val < 0.0:
-        raise ValueError(f"w_ad must be >= 0, got {w_val}")
+    if (not math.isfinite(w_val)) or w_val < 0.0:
+        raise ValueError(f"w_ad must be finite and >= 0, got {w_val}")
     if w_val == 0.0:
         return t_n, 0.0, 0.0, d_max_new, dmg_new
-    if sc_val <= 0.0:
-        raise ValueError(f"sigma_c must be > 0 when w_ad > 0, got {sc_val}")
+    if (not math.isfinite(sc_val)) or sc_val <= 0.0:
+        raise ValueError(f"sigma_c must be finite and > 0 when w_ad > 0, got {sc_val}")
     delta_c = 2.0 * w_val / sc_val
     delta_0 = ALPHA_B_COH * delta_c
     k_coh = sc_val / delta_0
@@ -2751,23 +2751,54 @@ def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
     }
     bad_status = [aid for aid in req_ids if arm_results[aid].get("status") not in valid_statuses]
 
-    # G1-NEG (W*=0 negative control)
+    # COAT3A1-IMPL2-P2-02: fail-closed spec <-> receipt verification across all 11 arms
+    bad_spec_arms: dict[str, list[str]] = {}
+    for aid in req_ids:
+        r = arm_results[aid]
+        sp = spec_by_id[aid]
+        errs: list[str] = []
+        if r.get("cells") is None or int(r["cells"]) != int(sp["cells"]):
+            errs.append(f"cells:{r.get('cells')}!={sp['cells']}")
+        if r.get("mu") is None or not math.isfinite(float(r["mu"])) or abs(float(r["mu"]) - float(sp["mu"])) > 1e-12:
+            errs.append(f"mu:{r.get('mu')}!={sp['mu']}")
+        if r.get("w_ad") is None or not math.isfinite(float(r["w_ad"])) or abs(float(r["w_ad"]) - float(sp["w_ad"])) > 1e-15 * max(1.0, abs(float(sp["w_ad"]))):
+            errs.append(f"w_ad:{r.get('w_ad')}!={sp['w_ad']}")
+        if r.get("sigma_c") is None or not math.isfinite(float(r["sigma_c"])) or abs(float(r["sigma_c"]) - float(sp["sigma_c"])) > 1e-15 * max(1.0, abs(float(sp["sigma_c"]))):
+            errs.append(f"sigma_c:{r.get('sigma_c')}!={sp['sigma_c']}")
+        if str(r.get("contact_mode")) != str(sp["contact_mode"]):
+            errs.append(f"contact_mode:{r.get('contact_mode')}!={sp['contact_mode']}")
+        adh = r.get("adhesion") if isinstance(r.get("adhesion"), dict) else {}
+        if adh.get("n_sub") is None or int(adh["n_sub"]) != int(sp["n_sub"]):
+            errs.append(f"n_sub:{adh.get('n_sub')}!={sp['n_sub']}")
+        if r.get("dt_eff") is None or not math.isfinite(float(r["dt_eff"])) or abs(float(r["dt_eff"]) - float(sp["dt_eff"])) > 1e-15 * max(1.0, abs(float(sp["dt_eff"]))):
+            errs.append(f"dt_eff:{r.get('dt_eff')}!={sp['dt_eff']}")
+        if errs:
+            bad_spec_arms[aid] = errs
+
+    # G1-NEG (W*=0 negative control; COAT3A1-IMPL2-P2-01 JSON-safe guard for missing/None)
     r_w0 = arm_results["S3A1_C36_MU50_W0_SC05"]
     w0_cat = r_w0.get("separation", {}).get("outcome_category")
     w0_gth = bool(r_w0.get("gate_Gtheta", {}).get("pass", False))
-    w0_th = float(r_w0.get("theta_react_hold_free_end_deg", {}).get("eps", math.inf))
-    g1_neg_ok = bool((w0_cat in ("SEPARATED", "DOMAIN_EXIT")) and w0_gth and (w0_th == 0.0))
+    w0_th_dict = r_w0.get("theta_react_hold_free_end_deg")
+    w0_th_raw = w0_th_dict.get("eps") if isinstance(w0_th_dict, dict) else None
+    try:
+        w0_th_val = float(w0_th_raw) if w0_th_raw is not None else math.inf
+    except (TypeError, ValueError):
+        w0_th_val = math.inf
+    w0_th_json: float | None = w0_th_val if math.isfinite(w0_th_val) else None
+    g1_neg_ok = bool((w0_cat in ("SEPARATED", "DOMAIN_EXIT")) and w0_gth and (w0_th_json == 0.0))
 
-    # G1-LEDGER (all 11 arms: extended G-L + blade adhesion 0)
+    # G1-LEDGER (all 11 arms: extended G-L + blade adhesion 0 + spec match)
     gl_per_arm = {}
-    g1_ledger_ok = not bad_status
+    g1_ledger_ok = (not bad_status) and (not bad_spec_arms)
     for aid in req_ids:
         r = arm_results[aid]
         ls = r.get("ledger_summary")
         gl = evaluate_gate_gl(ls, is_arm_b=False) if isinstance(ls, dict) else {"pass": False, "reason": "MISSING_LEDGER"}
         jbn_ok = float(r.get("min_j_bn", -1.0)) >= 0.0
-        arm_ok = bool(gl.get("pass") and jbn_ok)
-        gl_per_arm[aid] = {"pass": arm_ok, "gate_GL": gl, "min_j_bn_ok": jbn_ok}
+        spec_ok = aid not in bad_spec_arms
+        arm_ok = bool(gl.get("pass") and jbn_ok and spec_ok)
+        gl_per_arm[aid] = {"pass": arm_ok, "gate_GL": gl, "min_j_bn_ok": jbn_ok, "spec_ok": spec_ok}
         g1_ledger_ok = g1_ledger_ok and arm_ok
 
     # G1-SIGMA (2x sigma_c pairs at W*=1e-3, 3e-3; anti-forgery check on actual sigma_c)
@@ -2832,7 +2863,16 @@ def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
             mono_widths[wk] = all(fvals[i + 1] >= fvals[i] - 1.0 for i in range(len(fvals) - 1))
     prim_cats = [arm_results[aid].get("separation", {}).get("outcome_category") for aid in prim_ids]
     transition_obs = (prim_cats[0] in ("SEPARATED", "DOMAIN_EXIT")) and any(c == "ATTACHED" for c in prim_cats[1:])
-    g1_mono_ok = bool(all(mono_widths.values()) and transition_obs)
+    # COAT3A1-IMPL2-P3-01: once ATTACHED appears along ascending W*, later higher W* may not revert
+    seen_attached = False
+    cat_mono = True
+    for c_cat in prim_cats:
+        if c_cat == "ATTACHED":
+            seen_attached = True
+        elif seen_attached:
+            cat_mono = False
+            break
+    g1_mono_ok = bool(all(mono_widths.values()) and transition_obs and cat_mono)
 
     # Dual Lambda_jn / Lambda_theta reporting per C3R1-P302 / GC-1(2b)
     lambda_table = {}
@@ -2859,7 +2899,7 @@ def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
     }
     if all(gates.values()):
         verdict = "3A1_PASS"
-    elif (not transition_obs) and all(gates[k] for k in ("G1-NEG", "G1-LEDGER", "G1-SIGMA", "G1-H")) and all(mono_widths.values()):
+    elif (not transition_obs) and cat_mono and all(gates[k] for k in ("G1-NEG", "G1-LEDGER", "G1-SIGMA", "G1-H")) and all(mono_widths.values()):
         verdict = "3A1_EXTEND_UPPER_SWEEP_NEEDED"
     else:
         verdict = "3A1_HOLD"
@@ -2873,9 +2913,10 @@ def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
         "three_dimensional_go": False,
         "verdict": verdict,
         "bad_status_arms": bad_status,
+        "bad_spec_arms": bad_spec_arms,
         "gates": gates,
         "details": {
-            "G1-NEG": {"outcome_category": w0_cat, "gate_Gtheta_pass": w0_gth, "theta_react_eps_deg": w0_th},
+            "G1-NEG": {"outcome_category": w0_cat, "gate_Gtheta_pass": w0_gth, "theta_react_eps_deg": w0_th_json},
             "G1-LEDGER": gl_per_arm,
             "G1-SIGMA": sigma_pairs,
             "G1-H": {"cat_24c": c24, "cat_36c": c36, "delta_theta_deg": None if not math.isfinite(dh) else dh},
@@ -2883,6 +2924,7 @@ def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
                 "monotonic_by_width": mono_widths,
                 "primary_categories": dict(zip(prim_ids, prim_cats)),
                 "transition_observed": transition_obs,
+                "category_monotonic": cat_mono,
             },
             "lambda_dual": lambda_table,
         },
@@ -3052,8 +3094,23 @@ def _run_one_worker(task: tuple[dict[str, Any], str]) -> tuple[str, dict[str, An
             want_w = float(spec.get("w_ad", 0.0))
             want_sc = float(spec.get("sigma_c", SIGMA_C_DEFAULT))
             want_cm = str(spec.get("contact_mode", "legacy_node"))
+            want_cells = int(spec["cells"])
+            want_mu = float(spec["mu"])
             same_params = (
-                abs(float(cached.get("w_ad", 0.0)) - want_w) <= 1e-15 * max(1.0, abs(want_w))
+                cached.get("cells") is not None
+                and int(cached["cells"]) == want_cells
+                and cached.get("mu") is not None
+                and math.isfinite(float(cached["mu"]))
+                and abs(float(cached["mu"]) - want_mu) <= 1e-12
+                and (
+                    ("dt_eff" not in spec)
+                    or (
+                        cached.get("dt_eff") is not None
+                        and math.isfinite(float(cached["dt_eff"]))
+                        and abs(float(cached["dt_eff"]) - float(spec["dt_eff"])) <= 1e-15 * max(1.0, abs(float(spec["dt_eff"])))
+                    )
+                )
+                and abs(float(cached.get("w_ad", 0.0)) - want_w) <= 1e-15 * max(1.0, abs(want_w))
                 and abs(float(cached.get("sigma_c", SIGMA_C_DEFAULT)) - want_sc) <= 1e-15 * max(1.0, abs(want_sc))
                 and str(cached.get("contact_mode", "legacy_node")) == want_cm
                 and (("n_sub" not in spec) or int(cached.get("adhesion", {}).get("n_sub", -1)) == int(spec["n_sub"]))

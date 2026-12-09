@@ -7,7 +7,7 @@
 
 - **작성일**: 2026-12-09 (v1 초안 → **v2 개정**) · **작성**: agy 실무 (`agy/handoff-1209`, 바탕 핀 afd05b631) · **근거**: `docs/reviews/coating_stage3a0_disposition_20261209.md` · `docs/reviews/agy_review_coat3a1_20261209.md` (`COAT3A1-1209` · Antigravity 표지 · Codex verified 아님) · `docs/reviews/coating_stage3a0_prereg_draft_20261206.md` (r3).
 - **표지 (모든 산출물 공통)**: `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `study_scope: STAGE3A1_SINGLE_DISK_WAD_SWEEP_V2_GS1_1B`.
-- **실행 상태**: 새 생산 시뮬레이션 **0 건** · `hit2` 접속 **0 건** · `W_ad > 0` 점착 물리 커널(`C3-07`, `T_AD1..T_AD7`) 및 `COAT3A1-IMPL-1209` (HOLD · P1=3, P2=3, P3=2) 처분 반영 완료 (`COAT3A1-IMPL2-1209` 좁은 재확인 대기 · 발사 전 1저자 GO 및 DFT 알림 필수) · 공유 기록 3 종 (`CLAUDE.md`, `docs/reviews/findings.json`, `docs/session_20260923_progress.md`) 무변경.
+- **실행 상태**: 새 생산 시뮬레이션 **0 건** · `hit2` 접속 **0 건** · `W_ad > 0` 점착 물리 커널(`C3-07`, `T_AD1..T_AD7`) 및 `COAT3A1-IMPL2-1209` (**GO** · P1=0, P2=3, P3=3) 후속 보강(`P2-01..02`, `P3-01..02`) 완료 · 11팔 `hit2` 실행 블록 준비 완료 (최종 발사 GO 및 DFT 사전 알림은 1저자 몫) · 공유 기록 3 종 (`CLAUDE.md`, `docs/reviews/findings.json`, `docs/session_20260923_progress.md`) 무변경.
 - **원 규칙 (r3) 판정 영구 보존**: Stage 3A-0 r3 공식 판정 **`3A0_HOLD (G-E0, G-C, G-S)`** 는 **`NOT_MET`** 으로 영구 보존하며 소급 변경하지 않는다. Part 0 의 문턱·정의 개정은 모두 **`POST_HOC_AMENDMENT`** 표지를 단다.
 - **값 표지**: [관찰] = 적재된 Stage 3A-0 40팔 영수증 직접 계산 / [코드] = `scripts/coating_mpm_stage3a.py` · 단위 시험 직접 확인 / [추론] = 지배식·수치 해석 / [추정] = 시간·비용 어림 / [미확인] = 미실측.
 
@@ -15,7 +15,7 @@
 
 ## Part 0. Stage 3A-0 r3 사후 개정 (`E0-1`, `GS-1`, `GC-1` · `P2-01/02/04` 보강 완료)
 
-- **구현**: `scripts/coating_mpm_stage3a.py` (sha256 e2783fb8578b0b7f8d096feb18d7e49aa915eb513ddb3bdbe4078e1241900a38) · **시험 먼저**: `scripts/test_coating_stage3a0_amendment_and_contact.py` (sha256 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c, 고치기 전 4 실패/오류 → 고친 뒤 **11/11 OK**) + `scripts/test_coating_stage3a1_adhesion.py` (sha256 cc57f25eacb5b0b36e5bf1510ebbfa65f23bf168fe4de9b6125c0d92a591399a, **13/13 OK**) + 기존 r3 `test_coating_mpm_stage3a.py` T1–T19 **18/18 OK** (전원 경고 0).
+- **구현**: `scripts/coating_mpm_stage3a.py` (sha256 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2) · **시험 먼저**: `scripts/test_coating_stage3a0_amendment_and_contact.py` (sha256 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c, 고치기 전 4 실패/오류 → 고친 뒤 **11/11 OK**) + `scripts/test_coating_stage3a1_adhesion.py` (sha256 939bcc3bb66a977d61d580ed65a8b3f3a3d285b3388bc12f73c1cf7d67b3cb72, **14/14 OK**) + 기존 r3 `test_coating_mpm_stage3a.py` T1–T19 **18/18 OK** (전원 `43/43 OK`, 경고 0).
 - **v2 보강 항목 (`COAT3A1-P2-01` · `P2-02` · `P2-04`)**:
   - `GC-1` (`evaluate_gc_ladder_posthoc`): `ord_ok` 시 1단계 도약 `|d₁|/|x₃| ≤ 15%` 상한 추가(`(0.000, 0.955, 1.000)` 거부), 포화 전용 통과(`sat_only_no_order_proof`) 및 `R < 1` 진단(`r_below_one_diag`) 필드를 명시해 "`sat = 2.0%` 통과는 점근 수렴 차수 증명이 아니라 2% 유계 편차 수용" 임을 기록.
   - `E0-1` (`evaluate_ge0_posthoc_e01`): `E0` 4팔 `max_Pi/E0 ≤ 3.0%`, 전 7팔 `max_identity_rel_residual ≤ 1e-12`, `E0t` 4배 축소 실질 감쇠비 `max_Pi(DT10)/max_Pi(DT025) ≥ 2.5` (실측 `4.434`) 를 필수 검사로 추가.
@@ -94,7 +94,7 @@
   - `G1-LEDGER` (`G-L` 확장): `E_kin + E_el + E_coh + D_pl + D_xfer + D_coh + D_c − W_b − E(0) − R_t = 0` 항등식 잔차 `≤ 1e-12`, `D_coh ≥ 0` (`d_coh_sign_ok == True`), 인위 에너지 생성 `Π ≤ 0.01 max W_b`, `min_j_bn ≥ 0`.
   - `G1-SIGMA` (`σ_c` 둔감): 동일 `W*` 에서 `σ_c` `2×` 변경 시(영수증 `sigma_c` 실측 일치 검증 포함) `ATTACHED`/`SEPARATED` 범주 일치 및 `|Δθ_react_hold_free_end_deg["eps"]| ≤ 2°`.
   - `G1-H` (`h` 독립성): `W* = 3e-3` 에서 `24c ↔ 36c` 범주 일치 및 `|Δθ_react_hold_free_end_deg["eps"]| ≤ 3°` · `δ_c` 의 `h` 독립 확인.
-  - `G1-MONO` (`W*` 단조성): `W*` 증가에 따라 `theta_react_hold_free_end_deg` (`ε/2, ε, 2ε`) 비감소(오차 1° 이내) 및 분리 → 부착 전이 관측.
+  - `G1-MONO` (`W*` 단조성): `W*` 증가에 따라 `theta_react_hold_free_end_deg` (`ε/2, ε, 2ε`) 비감소(오차 1° 이내 · 발사 전 문턱 잠금 유지), 범주 단조성(`ATTACHED` 이후 `SEPARATED`/`DOMAIN_EXIT` 역전 금지, `COAT3A1-IMPL2-P3-01`), 및 분리 → 부착 전이 관측. *(사전 리스크 고지 `COAT3A1-IMPL2-P2-03`: 12c 전주기에서 상단 `W* = 1e-2` 는 `K_coh ∝ 1/W_ad` 연화로 압축 격자 헤일로가 꺼지며 `comp_only` 가 하락할 수 있으므로, 36c 회수 뒤 `theta_react_hold_free_end_comp_only_deg` · `theta_gap_hold_free_end_deg` · `adhesion.cum_D_coh` 로 원인을 구분 판독하되 문턱 `1.0°` 는 사전에 완화하지 않는다.)*
 - **구현 전 시험 먼저 (`T_AD1..T_AD7` · `COAT3A1-P1-02` · `P2-03` 반영)**:
   - `T_AD1`: `W_ad = 0` 무동작 (`legacy_node` 기존 `W_ad = 0` 600걸음 활성 접촉 상태 해시 비트 일치).
   - `T_AD2`: 단일 경계 입자 심플렉틱 오일러 동적 풀오프 정확 KE-일/사다리꼴 적분 `Σ T_n(d_k)·½(v_k + v_{k+1}) dt_eff == W_ad` (상대 오차 `≤ 1%` · `COAT3A1-R2-P2-01` 명시, 단순 좌끝점 적분 미사용) 및 `δ_p ≥ δ_c` 영구 파단 — **최악 끝단 `(W* = 1e-4, σ_c/σ_y ∈ {0.5, 1.0})` 에서 `dt_eff = dt_CFL / n_sub ≤ T_coh / 20` 단언 및 `n_sub = 1` 미분할 시 KE-일 오차 > 1% 실패 반례 확인 포함**.

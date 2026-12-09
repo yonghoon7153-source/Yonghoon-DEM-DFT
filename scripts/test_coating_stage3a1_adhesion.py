@@ -254,7 +254,7 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         d = json.loads(p.stdout)
         self.assertEqual(d.get("particle_am_status"), "QUARANTINED_COAT3A1_P1_01")
 
-        # Missing key in evaluate_contact_cal_6arms -> CONTACT_CAL_HOLD instead of KeyErro
+        # Missing key in evaluate_contact_cal_6arms -> CONTACT_CAL_HOLD instead of KeyError
         ev_miss = s3a.evaluate_contact_cal_6arms({})
         self.assertEqual(ev_miss["verdict"], "CONTACT_CAL_HOLD")
         self.assertEqual(len(ev_miss["missing_arms"]), 6)
@@ -442,7 +442,7 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, cum_D_coh=-1.0), is_arm_b=False)["pass"])
         self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, max_identity_rel_residual=1e-9), is_arm_b=False)["pass"])
 
-        # Missing arms -> fail-closed 3A1_HOLD without KeyErro
+        # Missing arms -> fail-closed 3A1_HOLD without KeyError
         ev_empty = s3a.evaluate_stage3a1_suite({})
         self.assertEqual(ev_empty["verdict"], "3A1_HOLD")
         self.assertEqual(len(ev_empty["missing_arms"]), 11)
