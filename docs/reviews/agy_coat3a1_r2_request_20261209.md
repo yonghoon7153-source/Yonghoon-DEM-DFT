@@ -6,8 +6,8 @@
 - **결과 0 건 · 실행 0 건**: 본 요청은 Stage 3A-1 `W_ad > 0` 코드 구현 진입 전 좁은 재확인이며 새 생산 런 0 건 · 원격 서버 접속 0 건.
 
 ## 대상 파일 및 고정 해시
-- `scripts/coating_mpm_stage3a.py` (sha256 `22f63743cb78ed93f8ca25635385f3a78b1cab02f64610dafc5294bd1316eb88`)
-- `scripts/test_coating_stage3a0_amendment_and_contact.py` (sha256 `e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c`)
+- `scripts/coating_mpm_stage3a.py` (sha256 22f63743cb78ed93f8ca25635385f3a78b1cab02f64610dafc5294bd1316eb88)
+- `scripts/test_coating_stage3a0_amendment_and_contact.py` (sha256 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c)
 - `docs/reviews/coating_stage3a1_prereg_draft_20261209.md` (v2)
 
 ## 좁은 재확인 질문 (R1–R5)

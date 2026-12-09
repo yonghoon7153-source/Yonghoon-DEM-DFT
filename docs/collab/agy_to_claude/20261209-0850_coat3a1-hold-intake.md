@@ -2,7 +2,7 @@
 
 - **작성 시각 (UTC)**: `2026-12-09 08:50 UTC`
 - **가지**: `agy/handoff-1209` (바탕 핀 `afd05b631` · 로컬 전용 · push 없음 · 공유 기록 무변경)
-- **반입한 반박 묶음**: `AGY_COAT3A1-1209_review.zip` (`70,468 B` · sha256 `da8849ae60dd9147a6bf3d82bb98e76ce8d07ea6860b080765d1fda63504ac87`)
+- **반입한 반박 묶음**: `AGY_COAT3A1-1209_review.zip` (`70,468 B` · sha256 da8849ae60dd9147a6bf3d82bb98e76ce8d07ea6860b080765d1fda63504ac87)
 - **반입 커밋**: `<<sha:review(coat3a1): independent rebuttal COAT3A1-1209>>` (`stable patch-id`: `89d7cdf09bd1217c1dfc0fa3cc0665d970387205` · `PATCH_IDS.txt` 일치 · `files/` 3/3 바이트 일치)
 - **독립 재현 확인**: `verify_coat3a1.py` 실행 결과 `RC = 0`, `verify_coat3a1_output.txt` (`12,839 B`) 와 **바이트 완전 일치**.
 
