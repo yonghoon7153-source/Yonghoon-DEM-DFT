@@ -17608,6 +17608,162 @@
         "근거_발화": "사용자 2026-12-08 'ㅇㅇ 권고대로' — 직전 질문 'D01–D16 을 다 권고대로 정할까요, 아니면 바꿀 번호가 있나요?' (표: 번호 · 정할 것 · 권고 · 다른 쪽 · 도구 OPEN_DECISIONS 와 같은 권고)",
         "decision_digest": "sha256:2814393d30d06d2a9d60185a7ff69972e574158b11cc4ff0ebca1ca9bcb14618"
       }
+    },
+    {
+      "id": "D-2026-12-09-dem-req03-gb-theta-uma-amend1",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma_amend1",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 고각 CSL 입계 셋 — Σ3 (111) [1-10] 70.53° · Σ3 (112) [1-10] 109.47° · Σ5 (210) [001] 53.13° (원시 면내 셀 · 우리가 만든다 · 회전 / 반사 쌍정)",
+          "V1 · V2 대조 기하 — Xie 2024 쌍정 010_0.25 · 110_0.47 · 111_0.45"
+        ],
+        "tasks": [
+          "gb_separation_work_by_misorientation",
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) · D3(BJ) 사후",
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry — V2 · V3 대조"
+        ],
+        "use_cases": [
+          "dem_fem_input (방위차 θ · 게이트를 넘을 때만)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ 카드 — 개정 1 (결과 전): 빈칸 8 (벌크 comp1 V0 · PS₄ 를 P 로 배정하는 평면 아닌 자르기 · Xie ③④ 기록만 · ⑤–⑧ 도구 읽기) · DFT 쪽 게이트 R0 식 (탐침 E_pw + 1.7 GB) · R1 다시 돌리기 · R2 성분 기준 · R4 길 · V3b 길",
+      "statement": "카드 키 '⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)' 이 내용이다 — A (θ 빈칸): ① 벌크 = comp1 V0 (db/structures/comp1_V0_k444.xyz · 그 격자 그대로 · §1b 의 Xie 정렬 · 격자 문구를 바꾼다) ② 끝면 = 높이 h 에서 z 로 나누되 PS₄ 는 P 의 z 로 통째 · h = 배정 높이 이웃 사이 가운데 전부 · 틈 폭 문턱 없음 ③④ Xie 세 구조에는 기록만 · 우리 쌍결정에는 게이트 ⑤–⑧ 도구 0b9f7ec3 의 읽기 · 후보 0 은 0 으로 적고 Σ3 (111) 이 0 이면 묻는다. B (DFT 쪽 게이트): R0 M(N) = E_pw(N) + 1.7 GB (E_pw = 그 입력 · 그 장 수의 pw.x 견적 · 398866 보정 · 문턱 23 GB · R0 탐침으로 얻음 · 탐침 고원 + 1.1 GB 가 크면 큰 쪽 · 3 에서 넘으면 4 · 4 에서도 넘으면 묻는다) · R1 = verified-carry + β 0.1 한 번 · R2 = QE 성분 기준 0.026 eV/Å (크기는 기록) · R4 = 이완 뒤 stress SCF 로 σ_zz · 넘으면 c × (1 ± 0.01) 두 점 이완 + 2 차 맞춤 · R3 · R5 그대로 · V3b = Σ3 (111) 최저 셋 DFT SCF.",
+      "rationale": "도구 둘이 카드 빈칸에서 멈췄다 (시험 벌크로 후보 0 · R0 3–4 장 식 없음 → RC 5) · 398866 메모리 표본을 점마다 나눠 보니 N = 2 SCF 고원이 N = 1 보다 커서 1/N 어림이 안 선다 → 그 장 수의 pw.x 견적을 짧은 탐침으로 잰다 · 결과 전에 정해야 결과 전 규칙이 선다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "θ UMA 0 건 · 2 단계 DFT 0 건 · 1 단계 (398866) 는 판독 끝 (값은 이 개정의 내용에 안 쓴다 — 메모리 표본 gpumem.csv · pw.x 메모리 견적 줄 · 입력의 dipfield 유무만 봤다)",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-08-dem-req03-gb-theta-uma"
+      ],
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/raw/dem_req03_gb_sep_010_398866/gpumem.csv",
+        "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-09",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-09",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 계산 0 건 — 허브 §13 결정 대기 목록의 권고를 카드 개정으로 적음"
+        },
+        {
+          "at": "2026-12-09",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-09 '권고대로 ㄱㄱ' (12-09 02:49 KST 세션 마무리 커밋 7044ddf6 의 허브 §13 '사용자 결정 대기' — θ 빈칸 8 · R0 3 장 식 · 이완 길 애매 ②–⑩ — 바로 뒤 · 권고가 없던 칸은 이 개정에 적은 권고로 정함)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-09T00:30:00Z",
+        "commit": "7044ddf6c21c4e837367140c94f171f0fe680fa9",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-09 '권고대로 ㄱㄱ' (12-09 02:49 KST 세션 마무리 커밋 7044ddf6 의 허브 §13 '사용자 결정 대기' — θ 빈칸 8 · R0 3 장 식 · 이완 길 애매 ②–⑩ — 바로 뒤 · 권고가 없던 칸은 이 개정에 적은 권고로 정함)",
+        "decision_digest": "sha256:62743594051ff9d2ed7a6b3688bc6d7e03da79ea1701e5a8e851798dfb7444b7"
+      }
+    },
+    {
+      "id": "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_separation_amend5_relax_path",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 · 110_0.47 · 111_0.45 (Xie 2024 저장소 · 111 은 156 원자 원시 셀)"
+        ],
+        "tasks": [
+          "relaxed_separation_work",
+          "rigid_separation_endpoints"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield",
+          "D3(BJ) 사후 (부 보고량)"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 분리 — 개정 5 (결과 전): 2 단계 이완 길 — R0–R4 는 θ 개정 1 · 111 · 110 δ 8 · δ 10 강체는 dipfield 없이 · 대조 잡 · tstress 는 이완 뒤 SCF · nstep 200 · 111 짝 평균 · Xie 기준 0.28",
+      "statement": "카드 키 '⏩_개정_5_2026_12_09_결과_전 (2 단계 이완 길 · 권고대로)' 이 내용이다 — R0–R4 는 θ 카드 개정 1 B 그대로 · 111 · 110 은 δ 8 Å 강체 + δ 10 Å 강체 (둘 다 dipfield 없음 · 1 단계와 같은 꼴) 로 G2 고원 · W^rigid · 대조 잡 = 총에너지끼리 (010 은 1 단계 δ 0 · δ 10 · 111 · 110 은 같은 계 δ 10 강체 ↔ 열린 이완 첫 SCF · |ΔE| ≤ 2 meV/셀) · dipfield 보정은 R5 칸 · 이완 입력에서 tstress 를 뺀다 · nstep 200 · 111 짝 평균 대칭 (탐침에서 QE 대칭 수 확인) · 010 Xie 기준 0.28 (manifest 0.2817 기록) · 잡 순서 010 → 111 → 110.",
+      "rationale": "에이전트가 원문과 대조해 남긴 애매 ②–⑩ 를 2 단계 값을 보기 전에 정해야 한다 · δ 8 에 dipfield 를 걸면 틈 < 4 Å · 1 단계 곡선은 dipfield 없이 돌았다 (입력 확인) · 이완 중 tstress 는 스텝마다 비용 · 메모리가 든다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "θ UMA 0 건 · 2 단계 DFT 0 건 · 1 단계 (398866) 는 판독 끝 (값은 이 개정의 내용에 안 쓴다 — 메모리 표본 gpumem.csv · pw.x 메모리 견적 줄 · 입력의 dipfield 유무만 봤다)",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-08-dem-req03-gb-sep-amend3-stage2",
+        "D-2026-12-08-dem-req03-gb-sep-amend4-d3-path"
+      ],
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "db/inputs/dem_req03_gb_relax_2026_12_08/",
+        "db/raw/dem_req03_gb_sep_010_398866/"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-09",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-09",
+          "state": "proposed",
+          "by": "claude",
+          "note": "결과 전 · 계산 0 건 — 허브 §13 결정 대기 목록의 권고를 카드 개정으로 적음"
+        },
+        {
+          "at": "2026-12-09",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-09 '권고대로 ㄱㄱ' (12-09 02:49 KST 세션 마무리 커밋 7044ddf6 의 허브 §13 '사용자 결정 대기' — θ 빈칸 8 · R0 3 장 식 · 이완 길 애매 ②–⑩ — 바로 뒤 · 권고가 없던 칸은 이 개정에 적은 권고로 정함)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-09T00:30:00Z",
+        "commit": "7044ddf6c21c4e837367140c94f171f0fe680fa9",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-09 '권고대로 ㄱㄱ' (12-09 02:49 KST 세션 마무리 커밋 7044ddf6 의 허브 §13 '사용자 결정 대기' — θ 빈칸 8 · R0 3 장 식 · 이완 길 애매 ②–⑩ — 바로 뒤 · 권고가 없던 칸은 이 개정에 적은 권고로 정함)",
+        "decision_digest": "sha256:bdbb105c9a852eec2230e214d06fd65b404352aa739b9f21dc49ed830e7962a8"
+      }
     }
   ]
 }
