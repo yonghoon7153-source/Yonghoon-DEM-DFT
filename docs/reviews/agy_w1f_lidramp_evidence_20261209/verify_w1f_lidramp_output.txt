@@ -1,0 +1,87 @@
+=== [V1] FILE SHA-256, PRODUCER PIN, & lidramp_compare.py --selftest ===
+  FILE lidramp_stage1_20261209.json                 bytes= 18736 sha256=ba82185b06f0185aa94320934f79f4d007943ca8adc068d49982e64ea9b695b7 MATCH
+  FILE lidramp_stage1_screen_20261209.txt           bytes=  3592 sha256=4f64179a2ffd5bf0f09ce45cb2bf51ee37e6712f6407c04eafeebbf18a9b1247 MATCH
+  FILE lidramp_local_bitcheck_20261209.json         bytes=  5346 sha256=c117a2e9c3dda42792cb5fbb142a69c1dc69deaf571a54f92e946df2dd597cb8 MATCH
+  FILE lidramp_stage1_report_20261209.md            bytes= 17546 sha256=630c92a290e1aa28bd0d4eaa8b6b78cec4d357d1715f85d2eb01a121daf60bd1 MATCH
+  FILE preregistration.md                           bytes= 28952 sha256=588a103ca88bcc633b2c38748321fad8b6d8b52673ff3b2ce0e22c7bda757017 MATCH
+  FILE 20261209-0625_wave1f-lidramp-and-prereg.md   bytes=  6071 sha256=2fe9da744a4613282dcd3076263e6b735e2e9dc438f0be54c50d85aab45dfff0 MATCH
+  CODE suyoung_3d_am_benchmark.py                   sha256=452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a MATCH
+  CODE suyoung_3d_stage4_dev.py                     sha256=3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22 MATCH
+  CODE additives.py                                 sha256=e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a MATCH
+  SELFTEST lidramp_compare.py --selftest rc=0 out='LIDRAMP_COMPARE selftest OK (0 problems)'
+
+=== [V2] Q1: INDEPENDENT STAGE-1 RECOMPUTATION & REPORT/SCREEN CROSS-CHECK ===
+  ARM L0   steps=[3140, 660, 1525] phi=0.47734 p_tb=0.33966/0.15993 M1=82.61 | >=4:29[28, 1, 0, 0](1.221e-15) >=8:21[21, 0, 0, 0](9.095e-13) >=12:17[17, 0, 0, 0] >=20:10 | R=0.926574 ph=0.0997 p=9.999e-05 lock=True tgt=(0.2752,Q2) qm=[15.83, -4.21, -3.17, -0.86]
+  ARM A1   steps=[4400, 660, 2105] phi=0.58396 p_tb=0.30916/0.32401 M1=14.19 | >=4:40[5, 0, 18, 17](1.861e-02) >=8:9[0, 0, 8, 1](4.272e-04) >=12:4[0, 0, 4, 0] >=20:0 | R=0.498594 ph=0.7536 p=9.999e-05 lock=True tgt=(0.3288,Q2) qm=[0.66, -1.39, 3.85, 2.51]
+  ARM R1L  steps=[4400, 660, 2105] phi=0.58396 p_tb=0.30916/0.32401 M1=14.19 | >=4:40[5, 0, 18, 17](1.861e-02) >=8:9[0, 0, 8, 1](4.272e-04) >=12:4[0, 0, 4, 0] >=20:0 | R=0.498594 ph=0.7536 p=9.999e-05 lock=True tgt=(0.3288,Q2) qm=[0.66, -1.39, 3.85, 2.51]
+  ARM R15L steps=[4420, 660, 2085] phi=0.58604 p_tb=0.33787/0.34280 M1=18.49 | >=4:31[2, 25, 4, 0](5.037e-10) >=8:14[0, 14, 0, 0](1.490e-08) >=12:5[0, 5, 0, 0] >=20:0 | R=0.589818 ph=0.4012 p=9.999e-05 lock=True tgt=(0.3768,Q2) qm=[0.15, 4.94, 0.88, 0.07]
+  ARM R2L  steps=[4340, 660, 1905] phi=0.57782 p_tb=0.33051/0.32757 M1=14.28 | >=4:30[26, 4, 0, 0](8.096e-12) >=8:16[15, 1, 0, 0](4.563e-08) >=12:2[2, 0, 0, 0] >=20:0 | R=0.589326 ph=0.1545 p=9.999e-05 lock=True tgt=(0.1832,Q1) qm=[4.46, 1.01, 0.22, 0.13]
+  ARM R1S  steps=[4360, 660, 2065] phi=0.57985 p_tb=0.31738/0.29288 M1=15.69 | >=4:51[18, 0, 8, 25](7.338e-04) >=8:31[8, 0, 2, 21](2.666e-06) >=12:14[2, 0, 1, 11] >=20:0 | R=0.670289 ph=0.9088 p=9.999e-05 lock=True tgt=(0.2320,Q1) qm=[2.69, -3.76, 0.28, 6.1]
+  ARM R2S  steps=[4380, 660, 2045] phi=0.58190 p_tb=0.32218/0.33007 M1=9.06 | >=4:24[10, 12, 2, 0](2.880e-02) >=8:2[1, 1, 0, 0](1.000e+00) >=12:0[0, 0, 0, 0] >=20:0 | R=0.224857 ph=0.2693 p=0.0002 lock=True tgt=(0.2800,Q2) qm=[1.81, 2.06, 1.02, 0.88]
+  GATE G1 (L0) ok=False max_rise_diff=-0.01 MPa other_fields_exact=True
+  GATE G2 (A1) ok=False max_rise_diff=+0.01 MPa other_fields_exact=True
+  GATE G3 ok=True diff_keys=[] diff_npz=[] only_r1l=['lid_ramp_cells', 'lid_ramp_shape']
+  OFFICIAL_DECISION {'status': 'TECH_HOLD', 'reasons': ['G1', 'G2'], 'candidates': []}
+  COND_RULE R15L removed=False smaller_than_a1=False M1=18.49 dom4=Q2 pred=Q2 onset_held=True perm_p=9.999e-05
+  COND_RULE R2L  removed=False smaller_than_a1=False M1=14.28 dom4=Q1 pred=Q1 onset_held=True perm_p=9.999e-05
+  COND_RULE R1S  removed=False smaller_than_a1=False M1=15.69 dom4=Q4 pred=Q3 onset_held=False perm_p=9.999e-05
+  COND_RULE R2S  removed=False smaller_than_a1=True M1=9.06 dom4=Q2 pred=Q1 onset_held=False perm_p=0.0002
+  COND_DECISION status=A_PRIME_NO_REMOVAL candidates=[] recompute_mismatches=0 max_tail_err=1.110e-16
+  CROSS_CHECK screen_arms=7/7 report_table_arms=7/7 report_M5_arms=7/7 ERROR=0
+  P3-01_RAW_TRACE_TOKENS_IN_STAGE1_JSON present=[] (0/8 in committed JSON)
+
+=== [V3] Q2: BITCHECK CROSS-HOST COMPARISON & lidramp_compare.py AST BUG AUDIT ===
+  D0: cont=IDENTICAL(5b4531558b029496) | loc=IDENTICAL(a4a0478b0c5f7183) | same_host_ok=True cross_host_npz_equal=False
+  D1: cont=IDENTICAL(b09e68806a360c24) | loc=IDENTICAL(33265754c137f529) | same_host_ok=True cross_host_npz_equal=False
+  D2: cont=IDENTICAL_EXCEPT_RAMP_KEYS(b09e68806a360c24) | loc=IDENTICAL_EXCEPT_RAMP_KEYS(33265754c137f529) | same_host_ok=True cross_host_npz_equal=False
+  AST_AUDIT decide_TECH_HOLD line=206 keys=['candidates', 'reasons', 'status'] | write_text line=376 < decision['next'] line=387 (JSON complete before KeyError)
+
+=== [V4] Q3/Q4: R2S M4-VS-M6, n=4 IMPOSSIBILITY, & DOUBLE-CLAMPING Mach^(1/3) SHARPENING ===
+  R2S >=4 [10,12,2,0]: 4*binom_tail(12,24,0.25)=0.028799 >= 0.01 (M4 pass) vs M6 perm_p=0.0002 < 0.01 (lock)
+  P2-03_N4_IMPOSSIBILITY: n=4 b3=0.003906 (<0.01 True) | 4*binom_tail(4,4)=0.015625 (<0.01 False) | 4*binom_tail(5,5)=0.003906 (<0.01 True)
+  CLOCK_M0.015 dz_per_substep=0.002424 dx (per cell=412.6 steps) | M0.0025 dz=0.000404 dx (2475.7 steps)
+  DOUBLE_CLAMP A1   (W=1.0 linear    ) d_on=0.50 | M0.015 pk=0.0339 s90=0.0727 pred=0.5339 obs=0.7536 lag=+0.2197 | M0.0025 pk=0.0141 s90=0.0303 s90_ratio=2.400x
+  DOUBLE_CLAMP R15L (W=1.5 linear    ) d_on=0.25 | M0.015 pk=0.0436 s90=0.0897 pred=0.2936 obs=0.4012 lag=+0.1076 | M0.0025 pk=0.0174 s90=0.0372 s90_ratio=2.413x
+  DOUBLE_CLAMP R2L  (W=2.0 linear    ) d_on=0.00 | M0.015 pk=0.0485 s90=0.1042 pred=0.0485 obs=0.1545 lag=+0.1060 | M0.0025 pk=0.0202 s90=0.0428 s90_ratio=2.434x
+  DOUBLE_CLAMP R1S  (W=1.0 smoothstep) d_on=0.50 | M0.015 pk=0.0945 s90=0.1430 pred=0.5945 obs=0.9088 lag=+0.3143 | M0.0025 pk=0.0517 s90=0.0784 s90_ratio=1.825x
+  DOUBLE_CLAMP R2S  (W=2.0 smoothstep) d_on=0.00 | M0.015 pk=0.1503 s90=0.2278 pred=0.1503 obs=0.2693 lag=+0.1190 | M0.0025 pk=0.0816 s90=0.1240 s90_ratio=1.837x
+  P2-03_R2S_SHARPENING M0.015->M0.0025 s90 shrinks by 1.837x (theory 6^(1/3)=1.817x)
+
+=== [V5] Q4: 16-OFFSET ALGEBRA, n_se=2555, k_floor<2 COUNTEREXAMPLE (P2-02), & 7:6 RAMP META ===
+  OFFSET16 (O+0.5)==O -> True | (O+0.125)&O == empty -> True
+  PACKING seed=101 n_am=16 n_se=2555 pack_sha256=60db4631a7c5ad7d...
+  PACKING seed=202 n_am=16 n_se=2555 pack_sha256=99f8d3601eb82bd3...
+  PACKING seed=303 n_am=16 n_se=2555 pack_sha256=55ca334789c39801...
+  FLOOR_EXACT  6c z_base=3 k_floor=3 exact_mul_eq=True
+  FLOOR_EXACT  8c z_base=4 k_floor=4 exact_mul_eq=True
+  FLOOR_EXACT 10c z_base=5 k_floor=5 exact_mul_eq=True
+  FLOOR_EXACT 12c z_base=6 k_floor=6 exact_mul_eq=True
+  P2-02_CLI nonint_sz      -> RESULT rc=2 exc=None events=[]
+  P2-02_CLI kfloor_lt2_4c  -> RESULT rc=UNCAUGHT exc=ValueError:k_floor=1 < 2: the floor would leave less than 2 grid planes below the bed events=['IMPORT_TAICHI', 'ENTER_PACKING']
+  BC_META kfloor+linear(a)  receipt_keys=5 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'floor_plane_box'] | npz_members=4 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k'] floor_plane_k_npz=4
+  BC_META kfloor+R2S(B)     receipt_keys=7 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'floor_plane_box', 'lid_ramp_cells', 'lid_ramp_shape'] | npz_members=6 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'lid_ramp_cells', 'lid_ramp_shape'] floor_plane_k_npz=4
+  BC_META legacy+linear     receipt_keys=5 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'floor_plane_box'] | npz_members=4 ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k'] floor_plane_k_npz=-1
+
+=== [V6] Q6: P2-01 LAYER-2 .npz PAYLOAD VS SEED REGENERATION, DTYPE, & T13 AUDIT ===
+  NPZ_COUNT=30 has_init_key=False has_se_grain_id_key=False
+  NPZ_DTYPE se_gids=int32 vox_se_gid_load=int32 (doc claims se_grain_id int64)
+  MISSING_SEED_REGEN_KEYS_IN_NPZ=['d_se_um', 'am_wt_frac', 'n_am_target', 'd_am_um', 'am_clear_um', 'se_clear_um']
+  PREPARE_INIT_PARAMS=['am_model', 'lx_um', 'ly_um', 'lz_um', 'd_am_um', 'd_se_um', 'am_wt_frac', 'n_am_target', 'cells_per_d_se', 'seed', 'grid_origin_shift_dx', 'z_floor_base_um', 'dens_gen']
+  PREREG_L183_TESTS=['T1', 'T4', 'T5', 'T7', 'T12', 'T14'] T13_present=False T2_present=False T8_present=False
+
+=== [V7] Q5 (W1ES0-P201/P301) & Q8 PUBLIC-REPO HYGIENE SWEEP ===
+  Q5_CONTRACT P201_#1_TEST_ONLY          present=True
+  Q5_CONTRACT P201_#2_tool_sha256        present=True
+  Q5_CONTRACT P201_#3_case_plan          present=True
+  Q5_CONTRACT P201_#4_producer_3files    present=True
+  Q5_CONTRACT P201_#5_inputs_after       present=True
+  Q5_CONTRACT P201_#6_derived_recompute  present=True
+  Q5_CONTRACT P301_LF                    present=True
+  HYGIENE lidramp_stage1_report_20261209.md            CR=0 HITS=0 AGY_SHA=0 OK
+  HYGIENE lidramp_stage1_screen_20261209.txt           CR=0 HITS=0 AGY_SHA=0 OK
+  HYGIENE lidramp_stage1_20261209.json                 CR=0 HITS=0 AGY_SHA=0 OK
+  HYGIENE lidramp_local_bitcheck_20261209.json         CR=0 HITS=0 AGY_SHA=0 OK
+  HYGIENE preregistration.md                           CR=0 HITS=0 AGY_SHA=0 OK
+  HYGIENE 20261209-0625_wave1f-lidramp-and-prereg.md   CR=0 HITS=0 AGY_SHA=0 OK
+
+ALL_CHECKS_DONE status=OK
