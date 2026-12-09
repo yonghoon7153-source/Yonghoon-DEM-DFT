@@ -446,3 +446,36 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
  && git -C "$W" log -1 --stat --oneline
 ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함)"; false; }; } && git -C "$W" push origin HEAD:refs/heads/$B
 ```
+
+## 19. ibb R0 채움 완료 (`401922–401925`) · 2단계 첫 잡 제출 블록 (`gbrlx010`)
+
+- **회수 및 `r0-fill` 완료 (12-09 19:51 KST · ibb 원자료 커밋 `0f4b7b197` · `db/raw/dem_req03_gb_relax_r0probe_2026_12_09/` · `RAW_SHA256SUMS` 4/4 통과):**
+  - `010_0.25` (`r0p010_401922` · **NGPU=3**): **통과 `16.94 GB/장`** ≤ 23 GB (2/2 단계 · 실측 최대 16,224 MiB) · 새 `SHA256SUMS` sha256 `efee2118…`.
+  - `111_0.45` (`r0p111_401923` · **NGPU=3**): **통과 `16.62 GB/장`** ≤ 23 GB (4/4 단계 · 실측 최대 15,728 MiB · **111 대칭 점검 4/4 통과** `expected 1 == found 1` `No symmetry found`) · 새 `SHA256SUMS` sha256 `42f4aa1e…`.
+  - `110_0.47` (`r0p110a_401924` · NGPU=3): **넘음 `25.78 GB/장`** > 23 GB (3장 거부 기록) / **`r0p110b_401925` · NGPU=4**: **통과 `19.76 GB/장`** ≤ 23 GB (4/4 단계 · 실측 최대 17,186 MiB) · 새 `SHA256SUMS` sha256 `8a90c717…`.
+  - **세 면 모두 23 GB/장 안에 통과** (`010` 3장 · `111` 3장 · `110` 4장) · 2단계 도구 회귀 확인 (`selftest 56/56 · 158/158 · 152/152` · 실행기 시험 통과).
+- **2단계 제출 순서 (인계 §3-3 · 한 번에 하나 · DEM 12-08 조건 '2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저' — 1저자 = 사용자 · 개정 6 비준 완료):** `gbrlx010` (`010_0.25` · 3장 · 2단계 `01_gb_relax → 02_open_relax`) → `gbrlx111` (`111_0.45` · 3장 · 4단계) → `gbrlx110` (`110_0.47` · 4장 · 4단계).
+- **가짜 HOME 시험 (`tools/wad/test_stage2_gbrlx010_block.sh`):** 구조 + 양성 2 (worktree 새로 · 기존 깨끗함) + 음성 9 (worktree 더러움 · 브랜치 없음 · origin 입력 변경 · `R0.txt` 불일치 · pseudo 변경 · 실행기 변경 · `gbrlx*` 큐 잔존 · `sbatch` 실패 · 빈 JOBID) + `--mutate` 전수 빨강.
+
+```bash
+set +H
+# DEM 12-08 조건: 2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions)
+B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo
+( echo "== ① 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소는 안 바꾼다)" \
+ && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
+ && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
+ && echo "== ② 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 010_0.25 입력 · R0 통과 (NGPU=3 16.94 GB) · pseudo · 실행기 sha256" \
+ && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && ( cd "$I/010_0.25" && sha256sum -c --quiet SHA256SUMS ) \
+ && { grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' "$I/010_0.25/R0.txt" || { echo "⛔ 010_0.25 R0.txt 에 NGPU=3 16.94 줄이 없다"; false; }; } \
+ && ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" ) \
+ && ( cd "$W" && printf '%s\n' "f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · pseudo · 실행기" \
+ && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
+ && { ! squeue -u "$USER" -h -o "%j" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
+ && echo "== ④ 2단계 첫 잡 제출 — gbrlx010 (010_0.25 · RTX 3090 3장 · CPU 12 · 01_gb_relax → 02_open_relax · PROBE=0 · 6일 한도)" \
+ && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=ALL,NGPU=3,SRC="$I/010_0.25",REPO="$W" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && [ -n "$J" ] && echo "  JOBID gbrlx010 $J" \
+ && echo "✅ 냈다 (gbrlx010 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"
+```

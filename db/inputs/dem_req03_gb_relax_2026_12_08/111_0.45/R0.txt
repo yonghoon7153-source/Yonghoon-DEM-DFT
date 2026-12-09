@@ -4,5 +4,5 @@ N=156
 LIMIT_GB=23
 NGPU=1 PER_CARD_GB=none BASIS=R0 탐침이 채운다 (run_gb_relax_ibb.sbatch PROBE=1 → gb_rigid_separation.py r0-fill · 장마다 max(E_pw + 1.7, 탐침 실측 최대 + 1.1) GB · θ 개정 1 B)
 NGPU=2 PER_CARD_GB=none BASIS=R0 탐침이 채운다 (run_gb_relax_ibb.sbatch PROBE=1 → gb_rigid_separation.py r0-fill · 장마다 max(E_pw + 1.7, 탐침 실측 최대 + 1.1) GB · θ 개정 1 B)
-NGPU=3 PER_CARD_GB=none BASIS=R0 탐침이 채운다 (run_gb_relax_ibb.sbatch PROBE=1 → gb_rigid_separation.py r0-fill · 장마다 max(E_pw + 1.7, 탐침 실측 최대 + 1.1) GB · θ 개정 1 B)
+NGPU=3 PER_CARD_GB=16.62 BASIS=탐침 잡 401923 — 장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB · 4 단계 중 최대 · 다 통과 (θ 개정 1 B R0) · r0-fill: r0_probe.txt sha256 5338eb276936
 NGPU=4 PER_CARD_GB=none BASIS=R0 탐침이 채운다 (run_gb_relax_ibb.sbatch PROBE=1 → gb_rigid_separation.py r0-fill · 장마다 max(E_pw + 1.7, 탐침 실측 최대 + 1.1) GB · θ 개정 1 B)

@@ -211,7 +211,11 @@ evidenceScope: multi-source-primary
   - **DEM 03 ibb (`401925`):** §18 회수 블록 ① 가드가 `401925` 큐 잔존을 정상 차단 (push 안 함 · `401925` 완료 뒤 재실행 대기). 커밋 `3a5e6c812`.
 - **12-09 19:38 KST (K1 G8 `M=20` 본 런 띄움 · ibb 큐 빔 확인)**:
   - **K1 G8 (`kgy` · 19:38 KST):** `M=20` 본 런 블록 ①–⑤ 전부 통과 (`GPU 3,967 / 24,576 MiB` · 40점 생성 · 기존 10점 무변경 · `DRY_RUN` `key 070d5476` 건너뜀 10 / 대기 30 · `tmux k1g8` 시작 · `k1g8_T253.15_s102500` 진행 · `완료 10 / 40 · 진행 1 · 문제 0` · 예상 완료 ≈ 12-10 09:15 KST).
-  - **DEM 03 (`ibb` · 19:38:25 KST):** `squeue` 완전 빔 (`401925` 포함 R0 탐침 4잡 큐 종료 · DEM `w1e_stage0` `400644` COMPLETED). §18 4잡 회수 블록 즉시 실행 안내.
+  - **DEM 03 (`ibb` · 19:38:25 KST):** `squeue` 완전 빔 (`401925` 포함 R0 탐침 4잡 큐 종료 · DEM `w1e_stage0` `400644` COMPLETED). §18 4잡 회수 블록 즉시 실행 안내. 커밋 `8d6073cfa`.
+- **12-09 19:51 KST (DEM 03 R0 탐침 4잡 회수 반입 `0f4b7b197` · `r0-fill` 4/4 · 2단계 첫 잡 `gbrlx010` 블록 시험)**:
+  - ibb 회수 커밋 `0f4b7b197` pull (`db/raw/dem_req03_gb_relax_r0probe_2026_12_09/` · 46 파일 · `RAW_SHA256SUMS` 4/4 일치).
+  - `gb_rigid_separation.py r0-fill` 4/4 완료 (`010_0.25` 3장 **16.94 GB/장** 통과 · `111_0.45` 3장 **16.62 GB/장** 통과 + **111 대칭 점검 4/4 통과** `expected 1 == found 1` · `110_0.47` 3장 25.78 GB 넘음 기록 / **4장 19.76 GB/장 통과** · 새 봉인 `SHA256SUMS` sha256 `efee2118…` / `42f4aa1e…` / `8a90c717…`). 회귀 `gb_rigid_separation --selftest` 56/158/152 · `test_run_gb_relax_ibb.sh` 126/126.
+  - 2단계 첫 잡 제출 블록 (`gbrlx010` · `010_0.25` · 3장 · CPU 12 · `PROBE=0` · 6일 한도 · DEM 12-08 1저자 통지 조건 명시) 을 허브 §19 에 추가하고 가짜 HOME 시험 `tools/wad/test_stage2_gbrlx010_block.sh` (**20/20 · 변이 7/7 빨강**) 통과.
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
