@@ -63,11 +63,14 @@ THREAD_ENV_KEYS = (
 CODE_FILES_TO_HASH = (
     "scripts/coating_mpm_stage3a.py",
     "scripts/test_coating_mpm_stage3a.py",
+    "scripts/test_coating_stage3a0_amendment_and_contact.py",
+    "scripts/test_coating_stage3a1_adhesion.py",
     "scripts/coating_mpm_cluster_stage2c.py",
     "scripts/coating_mpm_cluster_stage2b.py",
     "scripts/coating_mpm_cluster_pilot.py",
     "scripts/coating_mpm_impact_pilot.py",
     "docs/reviews/coating_stage3a0_prereg_draft_20261206.md",
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md",
 )
 
 _MAT = u6.load_material()
@@ -335,11 +338,17 @@ def _bilinear_traction_only(
 ) -> np.ndarray:
     """Evaluate bilinear cohesive normal traction T_n(delta_p, D_p) without mutating history."""
     t_n = np.zeros_like(delta_p, dtype=float)
-    if w_ad <= 0.0:
+    w_val = float(w_ad)
+    sc_val = float(sigma_c)
+    if w_val < 0.0:
+        raise ValueError(f"w_ad must be >= 0, got {w_val}")
+    if w_val == 0.0:
         return t_n
-    delta_c = 2.0 * float(w_ad) / float(sigma_c)
+    if sc_val <= 0.0:
+        raise ValueError(f"sigma_c must be > 0 when w_ad > 0, got {sc_val}")
+    delta_c = 2.0 * w_val / sc_val
     delta_0 = ALPHA_B_COH * delta_c
-    k_coh = float(sigma_c) / delta_0
+    k_coh = sc_val / delta_0
     active = contacted & (delta_p > 0.0) & (dmg < 1.0)
     if np.any(active):
         t_n[active] = (1.0 - dmg[active]) * k_coh * delta_p[active]
@@ -360,11 +369,14 @@ def eval_bilinear_cohesive_step(
     d_max_new = np.asarray(d_max, dtype=float).copy()
     dmg_new = np.asarray(dmg, dtype=float).copy()
     t_n = np.zeros(len(delta_p), dtype=float)
-    if w_ad <= 0.0:
-        return t_n, 0.0, 0.0, d_max_new, dmg_new
-
     w_val = float(w_ad)
     sc_val = float(sigma_c)
+    if w_val < 0.0:
+        raise ValueError(f"w_ad must be >= 0, got {w_val}")
+    if w_val == 0.0:
+        return t_n, 0.0, 0.0, d_max_new, dmg_new
+    if sc_val <= 0.0:
+        raise ValueError(f"sigma_c must be > 0 when w_ad > 0, got {sc_val}")
     delta_c = 2.0 * w_val / sc_val
     delta_0 = ALPHA_B_COH * delta_c
     k_coh = sc_val / delta_0
@@ -865,13 +877,21 @@ def classify_separation_from_history(
     else:
         cat = "ATTACHED"
 
-    # Find first post-DWELL step after which am_jn_sum == 0 until the end of the run
+    # Find first post-DWELL step after which BOTH compressive AM impulse and cohesive bonding are 0 until end
+    # (COAT3A1-IMPL-P2-01: pure-tension cohesive attachment must NOT be misclassified as SEPARATED)
     sep_row: dict[str, Any] | None = None
     if post_dwell_steps:
         n = len(post_dwell_steps)
         zero_from = n
         for i in range(n - 1, -1, -1):
-            if float(post_dwell_steps[i].get("am_jn_sum", 0.0)) == 0.0:
+            row_i = post_dwell_steps[i]
+            no_comp = float(row_i.get("am_jn_sum", 0.0)) == 0.0
+            no_coh = (
+                int(row_i.get("active_coh_particles", 0)) == 0
+                and float(row_i.get("e_coh", 0.0)) == 0.0
+                and int(row_i.get("intact_bonded_particles", 0)) == 0
+            )
+            if no_comp and no_coh:
                 zero_from = i
             else:
                 break
@@ -974,7 +994,7 @@ def evaluate_gl_subprojections(
 
 
 def evaluate_gate_gl(ledger_summary: dict[str, Any], *, is_arm_b: bool) -> dict[str, Any]:
-    """Full G-L gate: (ga) Pi(t), (na) W_st1/W_blade/W_st2 separately, (da) D_P2G/D_G2P sign, (ra) D_pl sign."""
+    """Full G-L / G1-LEDGER gate: (ga) Pi(t), (na) subprojections, (da) D_xfer sign, (ra) D_pl sign, (ma) D_coh >= 0, (ba) id_res <= 1e-12."""
     max_wb = float(ledger_summary["max_w_b"])
     tol_pi = (1e-12 * U_REF) if is_arm_b else (0.01 * max_wb)
     tol_proj = (1e-12 * U_REF) if is_arm_b else (1e-9 * max_wb)
@@ -982,16 +1002,24 @@ def evaluate_gate_gl(ledger_summary: dict[str, Any], *, is_arm_b: bool) -> dict[
     na = float(ledger_summary["sum_pos_subproj"]) <= tol_proj
     da = bool(ledger_summary["d_xfer_sign_ok"])
     ra = bool(ledger_summary["d_pl_sign_ok"])
+    d_coh_val = float(ledger_summary.get("cum_D_coh", 0.0))
+    ma = bool(ledger_summary.get("d_coh_sign_ok", True)) and (d_coh_val >= -1e-12 * max(U_REF, max_wb))
+    id_res_val = float(ledger_summary.get("max_identity_rel_residual", 0.0))
+    ba = id_res_val <= 1e-12
     return {
-        "pass": bool(ga and na and da and ra),
+        "pass": bool(ga and na and da and ra and ma and ba),
         "ga_pi_ok": ga,
         "na_subproj_ok": na,
         "da_xfer_sign_ok": da,
         "ra_dpl_sign_ok": ra,
+        "ma_dcoh_sign_ok": ma,
+        "ba_id_res_ok": ba,
         "max_Pi": float(ledger_summary["max_Pi"]),
         "tol_pi": tol_pi,
         "sum_pos_subproj": float(ledger_summary["sum_pos_subproj"]),
         "tol_proj": tol_proj,
+        "cum_D_coh": d_coh_val,
+        "max_identity_rel_residual": id_res_val,
     }
 
 
@@ -1572,6 +1600,8 @@ def run_single_disk_steps(
     n_steps_override: int | None = None,
     limit_s: float = DEFAULT_ARM_LIMIT_S,
     contact_mode: str = "legacy_node",
+    registration: str | None = None,
+    study_scope: str | None = None,
 ) -> dict[str, Any]:
     """Run a single-disk Stage 3A-0/3A-1 arm with exact r3 physics & optional C3-07 bilinear adhesion (W_ad > 0)."""
     if contact_mode not in VALID_CONTACT_MODES:
@@ -1711,6 +1741,15 @@ def run_single_disk_steps(
     dwell_part_sum_js2 = 0.0
     theta_react_dwell_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
     theta_gap_dwell_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
+    theta_react_hold_free_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
+    theta_gap_hold_free_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
+    theta_react_hold_free_end_comp_only_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
+    lc_theta_hold_free_end = 0.0
+    lc_jn_hold_free_end = 0.0
+    hf_tail_theta_react: dict[str, list[float]] = {"eps_half": [], "eps": [], "eps_double": []}
+    hf_tail_theta_gap: dict[str, list[float]] = {"eps_half": [], "eps": [], "eps_double": []}
+    hf_tail_lc_theta: list[float] = []
+    hf_tail_lc_jn: list[float] = []
 
     peak_p_blade = 0.0
     ke_release_start = 0.0
@@ -1736,6 +1775,10 @@ def run_single_disk_steps(
             e_tot_release_start = kp_cur + el_cur
         if pname == "HOLD_FREE":
             dt_hold_free_actual = dt_ph
+            n_tail_hf = int(math.ceil(5.0 * T1_BESSEL / float(dt_ph)))
+            hf_tail_start = max(1, n_ph - n_tail_hf + 1)
+        else:
+            hf_tail_start = n_ph + 1
         dwell_half_start = (n_ph // 2) + 1
 
         for ph_step in range(1, n_ph + 1):
@@ -1885,15 +1928,21 @@ def run_single_disk_steps(
                 delta_c_next = r_n - R_AM - 0.25 * h
                 coh_contacted |= (coh_bmask & (delta_c_next <= 0.0))
                 contacted_particles_max = max(contacted_particles_max, int(np.sum(coh_contacted)))
-                _, e_coh_next, d_coh_step, coh_d_max, coh_dmg = eval_bilinear_cohesive_step(
+                t_n_next, e_coh_next, d_coh_step, coh_d_max, coh_dmg = eval_bilinear_cohesive_step(
                     delta_c_next, coh_ap, coh_contacted, coh_d_max, coh_dmg, w_ad=w_ad_val, sigma_c=sigma_c_val
                 )
                 act_coh_n = coh_contacted & (coh_ap > 0.0) & (delta_c_next > 0.0) & (coh_dmg < 1.0)
-                active_coh_particles_max = max(active_coh_particles_max, int(np.sum(act_coh_n)))
+                act_coh_cnt_n = int(np.sum(act_coh_n))
+                intact_bonded_cnt_n = int(np.sum(coh_contacted & (coh_ap > 0.0) & (coh_dmg < 1.0)))
+                active_coh_particles_max = max(active_coh_particles_max, act_coh_cnt_n)
                 max_e_coh = max(max_e_coh, e_coh_next)
                 if d_coh_step < -1e-12 * max(U_REF, w_ad_val * 2.0 * math.pi * R_SE):
                     d_coh_sign_ok = False
             else:
+                t_n_next = None
+                act_coh_n = None
+                act_coh_cnt_n = 0
+                intact_bonded_cnt_n = 0
                 e_coh_next = 0.0
                 d_coh_step = 0.0
 
@@ -2024,13 +2073,16 @@ def run_single_disk_steps(
                     "phase": pname,
                     "time": sim_time,
                     "am_jn_sum": am_jn_tot,
+                    "active_coh_particles": act_coh_cnt_n,
+                    "e_coh": float(e_coh_next),
+                    "intact_bonded_particles": intact_bonded_cnt_n,
                     "com_v": [float(com_v[0]), float(com_v[1])],
                     "ke": kp_cur,
                 })
                 if pname == "RELEASE" and ph_step == n_ph:
                     ke_release_end = kp_cur
                 if pname == "HOLD_FREE":
-                    act_cnt = int(st_am_p["active_particles"]) if use_part_am else (int(st1["active_nodes"]) + int(st2["active_nodes"]))
+                    act_cnt = (int(st_am_p["active_particles"]) if use_part_am else (int(st1["active_nodes"]) + int(st2["active_nodes"]))) + act_coh_cnt_n
                     hold_free_active_nodes.append(act_cnt)
                     # theta_gap(eps) for diagnostic trend
                     dx_h = x[:, 0] - float(am.x[0])
@@ -2042,6 +2094,45 @@ def run_single_disk_steps(
                         hold_free_theta_gap_deg.append(math.degrees(float(np.max(ang_h) - np.min(ang_h))))
                     else:
                         hold_free_theta_gap_deg.append(0.0)
+
+                    # COAT3A1-IMPL-P1-03: HOLD_FREE tail-window & end theta_react(eps/2, eps, 2*eps)
+                    # Reactive support = compressive AM nodes (jn > 0) union active tensile cohesive particles (T_n > 0)
+                    if ph_step >= hf_tail_start or ph_step == n_ph:
+                        if use_part_am and jn_part is not None:
+                            comp_xy = x
+                            comp_w = jn_part
+                        else:
+                            comp_xy = xy
+                            comp_w = (jn1 if jn1 is not None else np.zeros(len(mass))) + (jn2 if jn2 is not None else np.zeros(len(mass)))
+                        nz_c = np.flatnonzero(comp_w > 0.0)
+                        r_xys = [comp_xy[nz_c]] if len(nz_c) else []
+                        r_ws = [comp_w[nz_c]] if len(nz_c) else []
+                        if use_coh and has_am and act_coh_n is not None and t_n_next is not None and np.any(act_coh_n):
+                            coh_w = coh_ap[act_coh_n] * t_n_next[act_coh_n] * dt_ph
+                            nz_coh = coh_w > 0.0
+                            if np.any(nz_coh):
+                                r_xys.append(x[act_coh_n][nz_coh])
+                                r_ws.append(coh_w[nz_coh])
+                        if r_xys:
+                            react_xy = np.vstack(r_xys)
+                            react_w = np.concatenate(r_ws)
+                        else:
+                            react_xy = np.empty((0, 2), dtype=float)
+                            react_w = np.empty(0, dtype=float)
+                        cov_hf = compute_coverage_angles(x, am.x, R_AM, h, react_xy, react_w)
+                        lc_jn_hf = compute_lc_jn(react_xy, react_w, am.x, R_AM) if len(react_w) else 0.0
+                        for wk in ("eps_half", "eps", "eps_double"):
+                            hf_tail_theta_react[wk].append(float(cov_hf["theta_react_deg"][wk]))
+                            hf_tail_theta_gap[wk].append(float(cov_hf["theta_gap_deg"][wk]))
+                        hf_tail_lc_theta.append(float(cov_hf["lc_theta"]))
+                        hf_tail_lc_jn.append(float(lc_jn_hf))
+                        if ph_step == n_ph:
+                            theta_react_hold_free_end_deg = dict(cov_hf["theta_react_deg"])
+                            theta_gap_hold_free_end_deg = dict(cov_hf["theta_gap_deg"])
+                            cov_hf_comp = compute_coverage_angles(x, am.x, R_AM, h, comp_xy, comp_w)
+                            theta_react_hold_free_end_comp_only_deg = dict(cov_hf_comp["theta_react_deg"])
+                            lc_theta_hold_free_end = float(cov_hf["lc_theta"])
+                            lc_jn_hold_free_end = float(lc_jn_hf)
 
     elapsed_s = time.monotonic() - t0
     final_shape = pilot.compute_shape_metrics(x, vol, D_SE)
@@ -2119,7 +2210,7 @@ def run_single_disk_steps(
         "n_sub": int(ts_coh["n_sub"]),
         "dt_eff": float(dt_run),
         "T_coh": None if not math.isfinite(float(ts_coh["T_coh"])) else float(ts_coh["T_coh"]),
-        "T_coh_over_dt_eff": float(ts_coh["T_coh_over_dt_eff"]),
+        "T_coh_over_dt_eff": None if not math.isfinite(float(ts_coh["T_coh_over_dt_eff"])) else float(ts_coh["T_coh_over_dt_eff"]),
         "contacted_particles_max": int(contacted_particles_max),
         "active_coh_particles_max": int(active_coh_particles_max),
         "ruptured_particles_end": int(np.sum(coh_dmg >= 1.0)) if (use_coh and coh_dmg is not None) else 0,
@@ -2127,10 +2218,24 @@ def run_single_disk_steps(
         "cum_D_coh": float(cum_d_coh),
     }
 
+    theta_react_hf_tail_med = {
+        wk: (float(np.median(hf_tail_theta_react[wk])) if hf_tail_theta_react[wk] else 0.0)
+        for wk in ("eps_half", "eps", "eps_double")
+    }
+    theta_gap_hf_tail_med = {
+        wk: (float(np.median(hf_tail_theta_gap[wk])) if hf_tail_theta_gap[wk] else 0.0)
+        for wk in ("eps_half", "eps", "eps_double")
+    }
+    lc_theta_hf_tail_med = float(np.median(hf_tail_lc_theta)) if hf_tail_lc_theta else 0.0
+    lc_jn_hf_tail_med = float(np.median(hf_tail_lc_jn)) if hf_tail_lc_jn else 0.0
+
+    reg_val = str(registration) if registration is not None else (STAGE3A1_REGISTRATION if use_coh else REGISTRATION)
+    scope_val = str(study_scope) if study_scope is not None else (STAGE3A1_STUDY_SCOPE if use_coh else STUDY_SCOPE)
+
     res: dict[str, Any] = {
-        "registration": REGISTRATION,
+        "registration": reg_val,
         "label": LABEL,
-        "study_scope": STUDY_SCOPE,
+        "study_scope": scope_val,
         "physics_result": False,
         "stage3_go": False,
         "three_dimensional_go": False,
@@ -2181,6 +2286,16 @@ def run_single_disk_steps(
         },
         "theta_react_dwell_end_deg": theta_react_dwell_end_deg,
         "theta_gap_dwell_end_deg": theta_gap_dwell_end_deg,
+        "theta_react_hold_free_end_deg": theta_react_hold_free_end_deg,
+        "theta_gap_hold_free_end_deg": theta_gap_hold_free_end_deg,
+        "theta_react_hold_free_end_comp_only_deg": theta_react_hold_free_end_comp_only_deg,
+        "theta_react_hold_free_tail_median_deg": theta_react_hf_tail_med,
+        "theta_gap_hold_free_tail_median_deg": theta_gap_hf_tail_med,
+        "L_c_theta_hold_free_end": lc_theta_hold_free_end,
+        "L_c_jn_hold_free_end": lc_jn_hold_free_end,
+        "L_c_theta_hold_free_tail_median": lc_theta_hf_tail_med,
+        "L_c_jn_hold_free_tail_median": lc_jn_hf_tail_med,
+        "theta_react_hold_free_definition": "compressive_am_nodes_union_active_cohesive_particles",
         "final_shape": {k: float(val) for k, val in final_shape.items()},
         "separation": classify_separation_from_history(post_dwell_history, status=arm_status, domain_exit_info=domain_exit_info),
         "domain_exit_info": domain_exit_info,
@@ -2561,6 +2676,8 @@ def build_stage3a1_specs(limit_s: float = DEFAULT_ARM_LIMIT_S) -> list[dict[str,
             "group": group,
             "arm_kind": "A",
             "contact_mode": "legacy_node",
+            "registration": STAGE3A1_REGISTRATION,
+            "study_scope": STAGE3A1_STUDY_SCOPE,
             "cells": int(cells),
             "dt_nominal": float(dt_base),
             "dt_eff": float(ts["dt_eff"]),
@@ -2596,6 +2713,180 @@ def build_stage3a1_specs(limit_s: float = DEFAULT_ARM_LIMIT_S) -> list[dict[str,
 
     assert len(specs) == 11, f"expected 11 Stage 3A-1 runs, got {len(specs)}"
     return specs
+
+
+def evaluate_stage3a1_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Evaluate all 5 preregistered Stage 3A-1 gates (G1-NEG, G1-LEDGER, G1-SIGMA, G1-H, G1-MONO) fail-closed."""
+    specs = build_stage3a1_specs()
+    spec_by_id = {sp["arm_id"]: sp for sp in specs}
+    req_ids = [sp["arm_id"] for sp in specs]
+    missing = [aid for aid in req_ids if aid not in arm_results]
+    if missing:
+        return {
+            "registration": STAGE3A1_REGISTRATION,
+            "label": LABEL,
+            "study_scope": STAGE3A1_STUDY_SCOPE,
+            "physics_result": False,
+            "stage3_go": False,
+            "three_dimensional_go": False,
+            "verdict": "3A1_HOLD",
+            "reason": "MISSING_ARMS",
+            "missing_arms": missing,
+            "gates": {
+                "G1-NEG": False,
+                "G1-LEDGER": False,
+                "G1-SIGMA": False,
+                "G1-H": False,
+                "G1-MONO": False,
+            },
+        }
+
+    # Check statuses and spec consistency
+    valid_statuses = {
+        "COMPLETE",
+        "DOMAIN_EXIT_PINCH",
+        "DOMAIN_EXIT_DWELL",
+        "DOMAIN_EXIT_RELEASE",
+        "DOMAIN_EXIT_HOLD_FREE",
+    }
+    bad_status = [aid for aid in req_ids if arm_results[aid].get("status") not in valid_statuses]
+
+    # G1-NEG (W*=0 negative control)
+    r_w0 = arm_results["S3A1_C36_MU50_W0_SC05"]
+    w0_cat = r_w0.get("separation", {}).get("outcome_category")
+    w0_gth = bool(r_w0.get("gate_Gtheta", {}).get("pass", False))
+    w0_th = float(r_w0.get("theta_react_hold_free_end_deg", {}).get("eps", math.inf))
+    g1_neg_ok = bool((w0_cat in ("SEPARATED", "DOMAIN_EXIT")) and w0_gth and (w0_th == 0.0))
+
+    # G1-LEDGER (all 11 arms: extended G-L + blade adhesion 0)
+    gl_per_arm = {}
+    g1_ledger_ok = not bad_status
+    for aid in req_ids:
+        r = arm_results[aid]
+        ls = r.get("ledger_summary")
+        gl = evaluate_gate_gl(ls, is_arm_b=False) if isinstance(ls, dict) else {"pass": False, "reason": "MISSING_LEDGER"}
+        jbn_ok = float(r.get("min_j_bn", -1.0)) >= 0.0
+        arm_ok = bool(gl.get("pass") and jbn_ok)
+        gl_per_arm[aid] = {"pass": arm_ok, "gate_GL": gl, "min_j_bn_ok": jbn_ok}
+        g1_ledger_ok = g1_ledger_ok and arm_ok
+
+    # G1-SIGMA (2x sigma_c pairs at W*=1e-3, 3e-3; anti-forgery check on actual sigma_c)
+    sigma_pairs = {}
+    g1_sigma_ok = True
+    for tag in ("W1e3", "W3e3"):
+        id05 = f"S3A1_C36_MU50_{tag}_SC05"
+        id10 = f"S3A1_C36_MU50_{tag}_SC10"
+        r05, r10 = arm_results[id05], arm_results[id10]
+        sc05_ok = abs(float(r05.get("sigma_c", -1.0)) - spec_by_id[id05]["sigma_c"]) <= 1e-12
+        sc10_ok = abs(float(r10.get("sigma_c", -1.0)) - spec_by_id[id10]["sigma_c"]) <= 1e-12
+        cat05 = r05.get("separation", {}).get("outcome_category")
+        cat10 = r10.get("separation", {}).get("outcome_category")
+        th05 = r05.get("theta_react_hold_free_end_deg", {}).get("eps")
+        th10 = r10.get("theta_react_hold_free_end_deg", {}).get("eps")
+        if th05 is None or th10 is None:
+            dth = math.inf
+            th_ok = False
+        else:
+            dth = abs(float(th10) - float(th05))
+            th_ok = dth <= 2.0
+        ok_p = bool(sc05_ok and sc10_ok and (cat05 == cat10) and th_ok)
+        sigma_pairs[tag] = {
+            "pass": ok_p,
+            "sigma_c_verified": bool(sc05_ok and sc10_ok),
+            "cat_sc05": cat05,
+            "cat_sc10": cat10,
+            "delta_theta_deg": None if not math.isfinite(dth) else dth,
+        }
+        g1_sigma_ok = g1_sigma_ok and ok_p
+
+    # G1-H (24c vs 36c at W*=3e-3, SC05)
+    r24 = arm_results["S3A1_C24_MU50_W3e3_SC05"]
+    r36 = arm_results["S3A1_C36_MU50_W3e3_SC05"]
+    c24 = r24.get("separation", {}).get("outcome_category")
+    c36 = r36.get("separation", {}).get("outcome_category")
+    th24 = r24.get("theta_react_hold_free_end_deg", {}).get("eps")
+    th36 = r36.get("theta_react_hold_free_end_deg", {}).get("eps")
+    if th24 is None or th36 is None:
+        dh = math.inf
+        g1_h_ok = False
+    else:
+        dh = abs(float(th36) - float(th24))
+        g1_h_ok = bool((c24 == c36) and (dh <= 3.0))
+
+    # G1-MONO (primary 6 arms W* ascending; all 3 widths non-decreasing within 1 deg + transition observed)
+    prim_ids = [
+        "S3A1_C36_MU50_W0_SC05",
+        "S3A1_C36_MU50_W1e4_SC05",
+        "S3A1_C36_MU50_W3e4_SC05",
+        "S3A1_C36_MU50_W1e3_SC05",
+        "S3A1_C36_MU50_W3e3_SC05",
+        "S3A1_C36_MU50_W1e2_SC05",
+    ]
+    mono_widths: dict[str, bool] = {}
+    for wk in ("eps_half", "eps", "eps_double"):
+        vals = [arm_results[aid].get("theta_react_hold_free_end_deg", {}).get(wk) for aid in prim_ids]
+        if any(v is None for v in vals):
+            mono_widths[wk] = False
+        else:
+            fvals = [float(v) for v in vals]
+            mono_widths[wk] = all(fvals[i + 1] >= fvals[i] - 1.0 for i in range(len(fvals) - 1))
+    prim_cats = [arm_results[aid].get("separation", {}).get("outcome_category") for aid in prim_ids]
+    transition_obs = (prim_cats[0] in ("SEPARATED", "DOMAIN_EXIT")) and any(c == "ATTACHED" for c in prim_cats[1:])
+    g1_mono_ok = bool(all(mono_widths.values()) and transition_obs)
+
+    # Dual Lambda_jn / Lambda_theta reporting per C3R1-P302 / GC-1(2b)
+    lambda_table = {}
+    for aid in req_ids:
+        r = arm_results[aid]
+        w_ad_a = float(r.get("w_ad", 0.0))
+        u_el = float(r.get("e_tot_release_start", 0.0))
+        lc_jn_a = float(r.get("L_c_jn", 0.0))
+        lc_th_a = float(r.get("L_c_theta", 0.0))
+        lambda_table[aid] = {
+            "outcome_category": r.get("separation", {}).get("outcome_category"),
+            "Lambda_jn": (w_ad_a * lc_jn_a / u_el) if u_el > 0.0 else None,
+            "Lambda_theta": (w_ad_a * lc_th_a / u_el) if u_el > 0.0 else None,
+            "L_c_theta_over_L_c_jn": (lc_th_a / lc_jn_a) if lc_jn_a > 0.0 else None,
+            "theta_react_hold_free_end_deg": r.get("theta_react_hold_free_end_deg"),
+        }
+
+    gates = {
+        "G1-NEG": g1_neg_ok,
+        "G1-LEDGER": g1_ledger_ok,
+        "G1-SIGMA": g1_sigma_ok,
+        "G1-H": g1_h_ok,
+        "G1-MONO": g1_mono_ok,
+    }
+    if all(gates.values()):
+        verdict = "3A1_PASS"
+    elif (not transition_obs) and all(gates[k] for k in ("G1-NEG", "G1-LEDGER", "G1-SIGMA", "G1-H")) and all(mono_widths.values()):
+        verdict = "3A1_EXTEND_UPPER_SWEEP_NEEDED"
+    else:
+        verdict = "3A1_HOLD"
+
+    return {
+        "registration": STAGE3A1_REGISTRATION,
+        "label": LABEL,
+        "study_scope": STAGE3A1_STUDY_SCOPE,
+        "physics_result": False,
+        "stage3_go": False,
+        "three_dimensional_go": False,
+        "verdict": verdict,
+        "bad_status_arms": bad_status,
+        "gates": gates,
+        "details": {
+            "G1-NEG": {"outcome_category": w0_cat, "gate_Gtheta_pass": w0_gth, "theta_react_eps_deg": w0_th},
+            "G1-LEDGER": gl_per_arm,
+            "G1-SIGMA": sigma_pairs,
+            "G1-H": {"cat_24c": c24, "cat_36c": c36, "delta_theta_deg": None if not math.isfinite(dh) else dh},
+            "G1-MONO": {
+                "monotonic_by_width": mono_widths,
+                "primary_categories": dict(zip(prim_ids, prim_cats)),
+                "transition_observed": transition_obs,
+            },
+            "lambda_dual": lambda_table,
+        },
+    }
 
 
 def evaluate_stage3a0_suite(arm_results: dict[str, dict[str, Any]], out_root: Path) -> dict[str, Any]:
@@ -2755,10 +3046,19 @@ def _run_one_worker(task: tuple[dict[str, Any], str]) -> tuple[str, dict[str, An
     arm_id = spec["arm_id"]
     arm_dir = out_root / arm_id
     rec_path = arm_dir / "arm_receipt.json"
-    if rec_path.is_file():
+    if rec_path.is_file() and spec.get("n_steps_override") is None:
         try:
             cached = json.loads(rec_path.read_text(encoding="utf-8"))
-            if cached.get("arm_id") == arm_id and cached.get("status") in ("COMPLETE", "DOMAIN_EXIT_PINCH", "DOMAIN_EXIT_DWELL", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_HOLD_FREE"):
+            want_w = float(spec.get("w_ad", 0.0))
+            want_sc = float(spec.get("sigma_c", SIGMA_C_DEFAULT))
+            want_cm = str(spec.get("contact_mode", "legacy_node"))
+            same_params = (
+                abs(float(cached.get("w_ad", 0.0)) - want_w) <= 1e-15 * max(1.0, abs(want_w))
+                and abs(float(cached.get("sigma_c", SIGMA_C_DEFAULT)) - want_sc) <= 1e-15 * max(1.0, abs(want_sc))
+                and str(cached.get("contact_mode", "legacy_node")) == want_cm
+                and (("n_sub" not in spec) or int(cached.get("adhesion", {}).get("n_sub", -1)) == int(spec["n_sub"]))
+            )
+            if same_params and cached.get("arm_id") == arm_id and cached.get("status") in ("COMPLETE", "DOMAIN_EXIT_PINCH", "DOMAIN_EXIT_DWELL", "DOMAIN_EXIT_SHEAR", "DOMAIN_EXIT_RELEASE", "DOMAIN_EXIT_HOLD_FREE"):
                 print(f"[SKIP-VERIFIED] {arm_id} status={cached['status']}", flush=True)
                 return arm_id, cached
         except Exception:
@@ -2799,24 +3099,42 @@ def _run_one_worker(task: tuple[dict[str, Any], str]) -> tuple[str, dict[str, An
             out=arm_dir,
         )
     else:
+        want_w_ad = float(spec.get("w_ad", 0.0))
+        want_sigma_c = float(spec.get("sigma_c", SIGMA_C_DEFAULT))
+        want_cm = str(spec.get("contact_mode", "legacy_node"))
         res = run_single_disk_steps(
             engine,
             arm_kind=spec["arm_kind"],
             cells=int(spec["cells"]),
             dt_nominal=float(spec["dt_nominal"]),
             mu=float(spec["mu"]),
-            w_ad=float(spec.get("w_ad", 0.0)),
+            w_ad=want_w_ad,
+            sigma_c=want_sigma_c,
             enable_ledger=True,
+            n_steps_override=spec.get("n_steps_override"),
             limit_s=float(spec["limit_s"]),
-            contact_mode=str(spec.get("contact_mode", "legacy_node")),
+            contact_mode=want_cm,
+            registration=spec.get("registration"),
+            study_scope=spec.get("study_scope"),
         )
+        # COAT3A1-IMPL-P1-02: fail-closed spec <-> receipt consistency guard
+        if abs(float(res["w_ad"]) - want_w_ad) > 1e-15 * max(1.0, abs(want_w_ad)):
+            raise RuntimeError(f"Spec/receipt w_ad mismatch for {arm_id}: {res['w_ad']} != {want_w_ad}")
+        if abs(float(res["sigma_c"]) - want_sigma_c) > 1e-15 * max(1.0, abs(want_sigma_c)):
+            raise RuntimeError(f"Spec/receipt sigma_c mismatch for {arm_id}: {res['sigma_c']} != {want_sigma_c}")
+        if str(res["contact_mode"]) != want_cm:
+            raise RuntimeError(f"Spec/receipt contact_mode mismatch for {arm_id}: {res['contact_mode']} != {want_cm}")
+        if "n_sub" in spec and int(res["adhesion"]["n_sub"]) != int(spec["n_sub"]):
+            raise RuntimeError(f"Spec/receipt n_sub mismatch for {arm_id}: {res['adhesion']['n_sub']} != {spec['n_sub']}")
+        if "dt_eff" in spec and abs(float(res["dt_eff"]) - float(spec["dt_eff"])) > 1e-15 * max(1.0, abs(float(spec["dt_eff"]))):
+            raise RuntimeError(f"Spec/receipt dt_eff mismatch for {arm_id}: {res['dt_eff']} != {spec['dt_eff']}")
         res["arm_id"] = arm_id
         arm_dir.mkdir(parents=True, exist_ok=True)
     # Strip large arrays from JSON receipt (keep B1/B2 summary stats already in res, keep ke_series for B2 check)
     if spec["arm_kind"] not in ("B1", "B2"):
         res.pop("ke_series", None)
     tmp_p = arm_dir / f".arm_receipt.{os.getpid()}.tmp"
-    tmp_p.write_text(json.dumps(res, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+    tmp_p.write_text(json.dumps(res, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
     tmp_p.replace(rec_path)
     print(f"[DONE] {arm_id} status={res['status']} steps={res.get('steps_done')} elapsed={res.get('elapsed_s', 0.0):.1f}s", flush=True)
     return arm_id, res
@@ -2873,10 +3191,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-stage3a1", action="store_true", help="Verify 11-arm Stage 3A-1 GS-1(1b) W_ad sweep specs & T_coh/dt_eff >= 20 (0 MPM steps)")
     ap.add_argument("--dry-run-30", action="store_true", help="Run 30-step timing check across 12/18/24/36c")
     ap.add_argument("--run-all", action="store_true", help="Execute all 40 Stage 3A-0 runs and evaluate gates")
+    ap.add_argument("--run-stage3a1", action="store_true", help="Execute all 11 Stage 3A-1 GS-1(1b) W_ad sweep runs and evaluate G1-* gates")
     ap.add_argument("--run-contact-cal", action="store_true", help="Execute 6-arm GS-1(1a) particle-AM contact calibration check (QUARANTINED by COAT3A1-P1-01)")
     ap.add_argument("--allow-quarantined-particle-am", action="store_true", help="Explicit diagnostic override for quarantined particle_am contact calibration")
     ap.add_argument("--evaluate-only", action="store_true", help="Evaluate all 8 gates from existing arm receipts")
     ap.add_argument("--evaluate-posthoc", action="store_true", help="Evaluate post-hoc amendments (E0-1, GS-1, GC-1) preserving r3 HOLD")
+    ap.add_argument("--evaluate-stage3a1", action="store_true", help="Evaluate all 5 Stage 3A-1 gates (G1-NEG/LEDGER/SIGMA/H/MONO) from existing receipts")
     ap.add_argument("--adopt-gs1-1b-fallback", action="store_true", help="Apply ratified GS-1(1b) fallback (legacy_node, MU50 36c only, particle_am quarantined)")
     ap.add_argument("--out", type=str, default=None, help="Output directory outside repository")
     ap.add_argument("--workers", type=int, default=10, help="Parallel worker count (default 10 physical cores)")
@@ -2960,21 +3280,22 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if not args.out:
-        print("[STOP] --out <dir> is required for --run-all / --run-contact-cal / --evaluate-only / --evaluate-posthoc", file=sys.stderr)
+        print("[STOP] --out <dir> is required for --run-all / --run-stage3a1 / --run-contact-cal / --evaluate-only / --evaluate-posthoc / --evaluate-stage3a1", file=sys.stderr)
         return 2
     out_root = Path(args.out).resolve()
 
-    if args.evaluate_only or args.evaluate_posthoc:
+    if args.evaluate_only or args.evaluate_posthoc or args.evaluate_stage3a1:
         arm_results = {}
         for rec in sorted(out_root.glob("*/arm_receipt.json")):
             d = json.loads(rec.read_text(encoding="utf-8"))
             arm_results[d["arm_id"]] = d
-        ev = (
-            evaluate_stage3a0_posthoc_amendment(arm_results, out_root, adopt_gs1_1b_fallback=bool(args.adopt_gs1_1b_fallback))
-            if args.evaluate_posthoc
-            else evaluate_stage3a0_suite(arm_results, out_root)
-        )
-        print(json.dumps(ev, indent=2, ensure_ascii=False))
+        if args.evaluate_stage3a1:
+            ev = evaluate_stage3a1_suite(arm_results)
+        elif args.evaluate_posthoc:
+            ev = evaluate_stage3a0_posthoc_amendment(arm_results, out_root, adopt_gs1_1b_fallback=bool(args.adopt_gs1_1b_fallback))
+        else:
+            ev = evaluate_stage3a0_suite(arm_results, out_root)
+        print(json.dumps(ev, indent=2, ensure_ascii=False, allow_nan=False))
         return 0
 
     if REPO in out_root.parents or out_root == REPO:
@@ -3010,6 +3331,30 @@ def main(argv: list[str] | None = None) -> int:
         summ_p = out_root / "contact_cal_summary.json"
         summ_p.write_text(json.dumps(ev_cc, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
         print(f"[CONTACT-CAL] DONE verdict={ev_cc['verdict']} wall_s={ev_cc['wall_s']}", flush=True)
+        return 0
+
+    if args.run_stage3a1:
+        prov = collect_provenance(REPO, allow_no_git=args.allow_no_git)
+        out_root.mkdir(parents=True, exist_ok=True)
+        specs = build_stage3a1_specs(limit_s=args.limit_s)
+        t_start = time.monotonic()
+        print(f"[STAGE3A1] START {STAGE3A1_REGISTRATION} | n_arms={len(specs)} workers={args.workers} limit_s={args.limit_s}", flush=True)
+        arm_results_3a1: dict[str, dict[str, Any]] = {}
+        if args.workers <= 1:
+            for sp in specs:
+                aid, r = _run_one_worker((sp, str(out_root)))
+                arm_results_3a1[aid] = r
+        else:
+            with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
+                for aid, r in ex.map(_run_one_worker, [(sp, str(out_root)) for sp in specs]):
+                    arm_results_3a1[aid] = r
+        ev_3a1 = evaluate_stage3a1_suite(arm_results_3a1)
+        ev_3a1["wall_s"] = round(time.monotonic() - t_start, 2)
+        ev_3a1["provenance"] = prov
+        ev_3a1["arm_statuses"] = {k: arm_results_3a1[k]["status"] for k in sorted(arm_results_3a1)}
+        summ_p = out_root / "stage3a1_summary.json"
+        summ_p.write_text(json.dumps(ev_3a1, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"[STAGE3A1] DONE verdict={ev_3a1['verdict']} wall_s={ev_3a1['wall_s']} summary={summ_p.name}", flush=True)
         return 0
 
     if args.run_all:
