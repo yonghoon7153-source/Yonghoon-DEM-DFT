@@ -14,6 +14,14 @@
 #   이어 돌리기: --export=ALL,…,RUN_DIR=<옛 계산 폴더> (새 잡 이름 폴더는 옛 폴더를 가리킨다)
 #   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> (watch_qe_chain_ibb.sh 가 이 이름으로 찾는다) ·
 #     done.txt · STOPPED.txt · chain.log ('시작 <tag> (gpumem 줄 N)' = read 가 상태마다 GPU 메모리를 가르는 표) · gpumem.csv · node.txt · r0_gate.txt · running.txt
+#   탐침 (PROBE=1 · θ 개정 1 B 의 R0 식 · D-2026-12-09-dem-req03-gb-theta-uma-amend1): --export=ALL,NGPU=<N>,SRC=…,REPO=…,PROBE=1[,PROBE_S=360]
+#     R0 문턱 대신 단계마다 PROBE_S 초 (기본 360 · 1–900) 만 돌리고 끊는다 (timeout TERM → PROBE_KILL_S 초 (기본 30 · 1–120) 뒤 KILL ·
+#     그래도 남은 pw.x 는 이 폴더를 cwd 로 쓰는 PID 로만 끝낸다 · 이름으로 안 잡는다) · GPU 표본 2 초 · 단계 사이 PROBE_REST_S 초 (기본 5 · 0–60) 쉼 (메모리가 풀릴 틈)
+#     r0_probe.txt = 단계마다 'STEP=<tag> NGPU EST_GB TOTAL_GB SMI_MAX_MIB ITER R0_GB LIMIT_GB RESULT (통과|넘음|멈춤|못읽음) END (시간끝|스스로끝|rc=N) WALL_S [ERR=있음] SYM=<줄>'
+#     + 끝 줄 'NGPU=<N> PER_CARD_GB=<값|none> BASIS=…' (R0.txt 꼴 — 그대로 옮겨 붙인다 · 못읽음 · 멈춤 단계가 있으면 none) ·
+#     장마다 R0 = max(E_pw + 1.7, 실측 최대 + 1.1) GB (E_pw = 'Estimated max dynamical RAM per process' · 실측 = 그 단계 gpumem 줄 최대 ÷ 1024) ·
+#     .out 은 머리 (SCF 앞) + 오류 줄만 <tag>.probe.out 으로 남기고 지운다 (에너지 · 정확도 줄을 안 남긴다) · 한 단계가 죽어도 다음 단계를 돈다 ·
+#     RUN_DIR 와 같이 못 쓴다 (RC 2 · 폴더를 만들기 전) · 본 런은 탐침 폴더 (r0_probe.txt) 를 이어 돌리지 않는다 (RC 2 · 폴더는 안 건드림)
 # 시작 전 문턱 — 하나라도 걸리면 pw.x 를 띄우지 않는다:
 #   ⑥ 중복 실행 가드 (맨 먼저 · 폴더에 아무것도 안 쓴다): 이 노드에서 이 폴더를 cwd 로 쓰는 pw.x (pgrep -x · /proc/<pid>/cwd) ·
 #      running.txt 의 잡이 squeue 에서 아직 RUNNING (다른 노드) → RC 6
@@ -32,11 +40,23 @@
 #   R2 (힘 크기 대 성분 · 정의 갈림) 로 멈추지 않는다 (BFGS 수렴이 성분 ≤ forc_conv_thr 을 이미 건다 · 크기는 read 가 본다) ·
 #   실행 중 메모리로 멈추지 않는다 (R0 는 시작 전 어림 · 실측 장마다 최대는 read 가 gpumem.csv 로 본다) ·
 #   PENDING 인 옛 잡 · 다른 노드의 squeue 없는 실행은 못 막는다 (이어 돌리기 전 옛 잡을 큐에서 뺀다) ·
-#   pseudo 지문은 제출 블록이 본다 (여기서는 ESPRESSO_PSEUDO 를 걸기만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (그 단계는 처음부터).
+#   pseudo 지문은 제출 블록이 본다 (여기서는 ESPRESSO_PSEUDO 를 걸기만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (그 단계는 처음부터) ·
+#   탐침: 잡이 단계 중간에 취소되면 그 단계 .out 에 에너지 줄이 남는다 (자르기는 단계가 끝날 때) · 탐침 R0 는 힘 할당 전까지만 잰다
+#   (+1.7 · +1.1 이 힘 몫 — 398866 두 장 실측으로 맞춘 여유 · 장 수가 바뀌면 힘 몫도 바뀔 수 있다) · KILL 로도 안 끝나는 pw.x 는 RC 8 로 멈춘다.
 set -u
 SRC=${SRC:?SRC = 입력 폴더}; REPO=${REPO:?REPO = 저장소 worktree}
 PW=${PW:-$HOME/apps/qe-7.4.1-gpu/bin/pw.x}
 NGPU=${NGPU:-1}
+PROBE=${PROBE:-0}; PROBE_S=${PROBE_S:-360}; PROBE_KILL_S=${PROBE_KILL_S:-30}; PROBE_REST_S=${PROBE_REST_S:-5}
+intin() { case "$2" in ''|*[!0-9]*) return 1;; esac; [ "$2" -ge "$3" ] && [ "$2" -le "$4" ]; }   # $1 이름 · $2 값 · $3–$4 범위 (정수)
+case "$PROBE" in 0|1) ;; *) echo "STOP: PROBE=$PROBE (0 · 1 만 · 폴더는 안 만듦)"; exit 2;; esac
+if [ "$PROBE" = 1 ]; then   # 탐침 인자 — 폴더를 만들기 전에 본다
+  [ -z "${RUN_DIR:-}" ] || { echo "STOP: PROBE 와 RUN_DIR 는 같이 못 쓴다 (탐침은 새 폴더에서만 · 옛 폴더는 안 건드림)"; exit 2; }
+  intin PROBE_S "$PROBE_S" 1 900 || { echo "STOP: PROBE_S=$PROBE_S (초 · 정수 1–900)"; exit 2; }
+  intin PROBE_KILL_S "$PROBE_KILL_S" 1 120 || { echo "STOP: PROBE_KILL_S=$PROBE_KILL_S (초 · 정수 1–120)"; exit 2; }
+  intin PROBE_REST_S "$PROBE_REST_S" 0 60 || { echo "STOP: PROBE_REST_S=$PROBE_REST_S (초 · 정수 0–60)"; exit 2; }
+  command -v timeout >/dev/null 2>&1 || { echo "STOP: timeout 이 없다 (coreutils · 탐침은 시간 끊기가 있어야 한다)"; exit 2; }
+fi
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbrlx}_${SLURM_JOB_ID:-0}
 if [ -n "${RUN_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
@@ -56,6 +76,7 @@ if [ -s running.txt ]; then
     echo "STOP: 잡 $OJ 가 이 폴더로 아직 돈다 (running.txt · squeue RUNNING · 폴더는 안 건드림)"; exit 6
   fi
 fi
+if [ "$PROBE" != 1 ] && [ -e r0_probe.txt ]; then echo "STOP: 탐침 폴더 (r0_probe.txt) — 본 런의 이어 돌리기에 못 쓴다 (본 런은 새 폴더 · 폴더는 안 건드림)"; exit 2; fi
 stop() { echo "$2" > STOPPED.txt; echo "RC=$1 WALL_S=0" > done.txt; echo "$2"; exit "$1"; }
 rm -f done.txt STOPPED.txt
 echo "${SLURM_JOB_ID:-0} $(hostname) $$" > running.txt
@@ -86,6 +107,10 @@ fi
 LIM=$(sed -nE 's/^LIMIT_GB=([0-9]+(\.[0-9]+)?)$/\1/p' R0.txt | head -1)
 LINE=$(grep -E "^NGPU=$NGPU PER_CARD_GB=" R0.txt | head -1)
 EST=$(echo "$LINE" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([0-9]+(\.[0-9]+)?|none)( .*)?$/\1/p')
+if [ "$PROBE" = 1 ]; then   # 탐침은 문턱을 걸지 않는다 — 문턱 값만 판정에 쓴다 (r0_probe.txt)
+  [ -n "$LIM" ] || stop 5 "STOP: 탐침 — R0.txt 에 LIMIT_GB 가 없다 (판정 문턱)"
+  echo "NGPU=$NGPU PER_CARD_GB=none LIMIT_GB=$LIM RESULT=탐침 BASIS=탐침 모드 — R0 문턱을 걸지 않고 단계마다 $PROBE_S 초만 돈다 (r0_probe.txt)" > r0_gate.txt
+else
 if [ -z "$LIM" ] || [ -z "$EST" ]; then RES=못읽음; WHY="R0.txt 에 'NGPU=$NGPU PER_CARD_GB=' 줄 또는 LIMIT_GB 가 없다"
 elif [ "$EST" = none ]; then RES=식없음; WHY="NGPU=$NGPU 장마다 어림이 없다 (R0.txt — 이 장 수의 식을 1저자가 정한다)"
 elif awk -v e="$EST" -v l="$LIM" 'BEGIN{exit !(e <= l)}'; then RES=통과; WHY=""
@@ -93,6 +118,7 @@ else RES=넘음; WHY="NGPU=$NGPU 장마다 $EST GB > 문턱 $LIM GB"; fi
 B=""; case $LINE in *BASIS=*) B=${LINE#*BASIS=};; esac
 echo "NGPU=$NGPU PER_CARD_GB=${EST:-none} LIMIT_GB=${LIM:-?} RESULT=$RES BASIS=$B" > r0_gate.txt   # RESULT 는 빈칸 없는 낱말 (감시 화면이 칸으로 자른다)
 [ "$RES" = 통과 ] || stop 5 "STOP: R0 $RES — $WHY · 카드: 넘으면 멈추고 장 수를 묻는다 (r0_gate.txt)"
+fi
 # ② 런타임 — qe_gpu_require 는 exit 2 로 끝나 STOPPED.txt 를 못 남긴다 → setup 을 부르고 여기서 멈춘다
 type module >/dev/null 2>&1 && module load gnu12/12.2.0 2>/dev/null
 # shellcheck disable=SC1091
@@ -100,9 +126,9 @@ type module >/dev/null 2>&1 && module load gnu12/12.2.0 2>/dev/null
 qe_gpu_setup "$PW" || stop 2 "STOP: QE GPU 런타임 (ldd) — 바이너리 링크에서 유도 못 함 · 시작하지 않는다"
 export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo
 { hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
-  echo "NGPU=$NGPU (mpirun -np $NGPU · pw.x -nk 1 · 평면파 나눔) · CPU ${SLURM_CPUS_PER_TASK:-?} · R0 $(cut -d' ' -f1-5 r0_gate.txt)"; } > node.txt 2>&1
+  echo "NGPU=$NGPU (mpirun -np $NGPU · pw.x -nk 1 · 평면파 나눔) · CPU ${SLURM_CPUS_PER_TASK:-?} · R0 $(cut -d' ' -f1-5 r0_gate.txt)$([ "$PROBE" = 1 ] && echo " · 탐침 $PROBE_S 초/단계")"; } > node.txt 2>&1
 touch gpumem.csv
-nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l 5 >> gpumem.csv 2>/dev/null & SMI=$!
+nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
 ok_out() {  # $1 = 출력 · $2 = calculation — 카드 R1 (r1_check 와 같은 규칙)
@@ -122,6 +148,57 @@ why_bad() {  # $1 = 출력 · $2 = calculation → 못 넘은 까닭 (한 줄)
   echo "${w# · }"
 }
 finished() { grep -aqE "JOB DONE|convergence NOT achieved|maximum number of steps has been reached" "$1"; }   # 끝까지 돈 출력 (성공이든 실패든)
+mine() { for p in $(pgrep -x pw.x 2>/dev/null); do [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null)" = "$RR" ] && echo "$p"; done; }   # 이 폴더를 cwd 로 쓰는 pw.x PID
+ram_gb() { awk -v k="$1" 'index($0, k) { v = $(NF-1); u = $NF } END { if (v != "") { if (u == "MB") v /= 1024; else if (u == "KB" || u == "kB") v /= 1048576; printf "%.2f", v } }' "$2"; }   # QE 어림 줄 → GB
+
+# 탐침 (PROBE=1) — 단계마다 PROBE_S 초만 · 끊고 · 남은 pw.x 를 끝내고 · 머리만 남기고 · 다음 단계 (한 단계가 죽어도 간다)
+if [ "$PROBE" = 1 ]; then
+  : > r0_probe.txt; T0=$(date +%s); rc=0; worst=0; miss=""; over=""; nst=0
+  for f in $STEPS; do
+    n=${f%.in}; nst=$((nst+1)); a=$(wc -l < gpumem.csv); t1=$(date +%s); err=""
+    echo "[$(date '+%F %T')] 탐침 시작 $n (gpumem 줄 $a · $PROBE_S 초)" >> chain.log
+    timeout --signal=TERM --kill-after="$PROBE_KILL_S" "$PROBE_S" "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f" > "$n.out" 2> "$n.err"; prc=$?
+    el=$(( $(date +%s) - t1 ))
+    left=$(mine); k=0   # timeout 의 프로세스 묶음 밖으로 나간 랭크 — TERM → PROBE_KILL_S 초 뒤 KILL (PID 로만)
+    while [ -n "$left" ] && [ $k -lt $((PROBE_KILL_S + 10)) ]; do
+      if [ $k = 0 ]; then kill -TERM $left 2>/dev/null; elif [ $k -ge "$PROBE_KILL_S" ]; then kill -KILL $left 2>/dev/null; fi
+      sleep 1; k=$((k+1)); left=$(mine)
+    done
+    if [ -n "$left" ]; then
+      rc=8; echo "STOP 탐침 $n — pw.x 가 안 끝난다 (PID $(echo $left)) · 뒤 단계는 안 돌린다" > STOPPED.txt
+      echo "[$(date '+%F %T')] 멈춤 $n (pw.x 남음)" >> chain.log; break
+    fi
+    b=$(wc -l < gpumem.csv)
+    smx=$(awk -F, -v a="$a" -v b="$b" 'NR > a && NR <= b { v = $2 + 0; if (v > m) m = v } END { print m + 0 }' gpumem.csv)
+    est=$(ram_gb "Estimated max dynamical RAM per process" "$n.out"); tot=$(ram_gb "Estimated total dynamical RAM" "$n.out")
+    sym=$(grep -aE "Sym\. Ops\.|No symmetry found" "$n.out" | head -1 | sed -E 's/^ +//; s/ +/ /g')
+    it=$(grep -ac "iteration #" "$n.out")   # 반복 수만 센다 (에너지는 안 읽는다)
+    grep -aqiE "Error in routine|cannot allocate|out of memory|CUDA error|cudaError" "$n.out" "$n.err" 2>/dev/null && err=있음
+    if [ "$el" -ge "$PROBE_S" ]; then end=시간끝; elif [ "$prc" = 0 ]; then end=스스로끝; else end="rc=$prc"; fi
+    if [ -z "$est" ]; then res=못읽음; r0=none; miss="$miss $n"
+    else
+      r0=$(awk -v e="$est" -v m="$smx" 'BEGIN { x = e + 1.7; y = m / 1024 + 1.1; printf "%.2f", (x > y ? x : y) }')
+      if [ -n "$err" ] || { [ "$end" != 시간끝 ] && [ "$end" != 스스로끝 ]; }; then res=멈춤; miss="$miss $n"
+      elif awk -v r="$r0" -v l="$LIM" 'BEGIN { exit !(r <= l) }'; then res=통과
+      else res=넘음; over="$over $n"; fi
+      awk -v r="$r0" -v w="$worst" 'BEGIN { exit !(r > w) }' && worst=$r0
+    fi
+    echo "STEP=$n NGPU=$NGPU EST_GB=${est:-none} TOTAL_GB=${tot:-none} SMI_MAX_MIB=$smx ITER=$it R0_GB=$r0 LIMIT_GB=$LIM RESULT=$res END=$end WALL_S=$el${err:+ ERR=$err} SYM=${sym:-—}" >> r0_probe.txt
+    # 머리 (SCF 앞) + 오류 줄만 남긴다 — 에너지 · 정확도 줄은 남기지 않는다 (결과 전 · 탐침은 메모리만 본다)
+    awk '/iteration #|Self-consistent Calculation|total energy|estimated scf accuracy|^ *!/ { cut = 1 }
+         !cut { print; next }
+         /Error|error|%%%%|cannot allocate|out of memory|CUDA|cudaError/ && !/energy|accuracy|^ *!/ { print }' "$n.out" > "$n.probe.out" && rm -f "$n.out"
+    rm -rf "./tmp_$n"
+    echo "[$(date '+%F %T')] 탐침 끝 $n (gpumem 줄 $b · $end · $res)" >> chain.log
+    sleep "$PROBE_REST_S"
+  done
+  if [ $rc -ne 0 ]; then per=none; why="끊김 (rc $rc)"
+  elif [ -n "$miss" ]; then per=none; why="못읽음 · 멈춤:$miss"
+  else per=$worst; why=$([ -n "$over" ] && echo "넘음:$over" || echo "다 통과"); fi
+  echo "NGPU=$NGPU PER_CARD_GB=$per BASIS=탐침 잡 ${SLURM_JOB_ID:-0} — 장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB · $nst 단계 중 최대 · $why (θ 개정 1 B R0)" >> r0_probe.txt
+  echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt
+  exit $rc
+fi
 
 T0=$(date +%s); rc=0
 for f in $STEPS; do

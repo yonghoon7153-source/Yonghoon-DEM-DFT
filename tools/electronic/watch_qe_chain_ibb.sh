@@ -10,6 +10,9 @@
 # 보는 것: Slurm 상태 · 단계 표 · 이완 (BFGS 스텝 · SCF 수 · 에너지 · 힘 최대 (크기 · 성분 · eV/Å · 마지막 온전한 블록) 와 입력 forc_conv_thr 문턱 ·
 #          압력 · σzz · 부피 (vc-relax 만)) · 쌍극자 (dipfield 입력만 · 마지막 Dipole · 장 보정) · scf (반복 · 정확도) · nscf (k 점) · R0 (r0_gate.txt)
 #          · GPU 메모리 (장 수 · 지금 / 최대 — 장마다 · R0 문턱을 넘으면 ⚠) · 경고 (QE 오류 · 미수렴 · 최대 스텝 · JOB DONE 인데 bfgs 수렴 없음 · 메모리) · 끝나면 판정.
+#   R0 탐침 (실행기 PROBE=1 · r0_gate RESULT=탐침 또는 r0_probe.txt): watch -n 30 'KIND="R0 탐침" bash $HOME/work/ibb_jobs/watch_qe_chain_ibb.sh <JOBID>'
+#          단계 [대기|탐침|끝|멈춤] · 지금 단계의 어림 · 대칭 줄 · SCF 반복 수 · 경과 / PROBE_S (에너지 · 정확도 줄은 안 보인다) · 단계마다 R0 줄 ·
+#          판정 = r0_probe.txt 끝 줄 (R0.txt 꼴) 대 문턱 (통과 → 그 줄을 R0.txt 에 · 넘음 → 다음 장 수 · 식없음 → 장 수를 다시 정한다).
 # 못 하는 것: 계산이 옳은지는 판정하지 않는다 (정해 둔 기준과 대조만) · ETA 없음 · 0N_*.in · scf.in 밖의 입력은 못 본다
 #            · 큐를 떠난 잡은 sacct 한 줄만 · 경고 문자열 목록에 없는 고장은 못 잡는다 · nscf 가 k 점 줄을 안 찍으면 0 으로 보인다
 #            · 이완의 '끝' 은 BFGS 만 안다 (damp · fire 는 'bfgs converged' 를 안 찍어 미수렴으로 보인다) · 힘은 원자 줄 수 = 'number of atoms/cell' 인 블록만
@@ -49,6 +52,25 @@ stress_last() {  # 마지막 stress 블록 → 'P <p> kbar · σzz <zz> kbar' (�
        s && NR <= s + 3 { if (NF != 6) good = 0; if (NR == s + 3) z = $6 }
        END { if (s) printf "P %s kbar · σzz %s", p, (good && z != "") ? z " kbar" : "—" }' "$1"
 }
+probe_view() {  # 탐침 잡 (실행기 PROBE=1 · r0_gate RESULT=탐침) — 단계 · 어림 · 대칭 줄 · SCF 반복 수만 · 에너지 · 정확도 줄은 안 보인다 (결과 전 · 탐침은 메모리만)
+  local alive=$1 f n m line="" cur="" ntot=0 nd=0 ps t0 el est sym it
+  for f in $(ls [0-9][0-9]_*.in 2>/dev/null); do
+    n=${f%.in}; ntot=$((ntot+1))
+    if grep -q "^STEP=$n " r0_probe.txt 2>/dev/null; then m="끝"; nd=$((nd+1))
+    elif [ -s "$n.out" ]; then cur=$n; if [ "$alive" = 1 ]; then m="탐침"; else m="멈춤"; fi
+    else m="대기"; fi
+    line="$line  $n[$m]"
+  done
+  if [ $ntot -gt 8 ]; then echo "단계   탐침 $ntot 개 · 끝 $nd · 지금 ${cur:--}"; else echo "단계 $line"; fi
+  [ -n "$cur" ] || return 0
+  ps=$(sed -nE "s/.*탐침 시작 $cur \(gpumem 줄 [0-9]+ · ([0-9]+) 초\).*/\1/p" chain.log 2>/dev/null | tail -1)
+  t0=$(sed -nE "s/^\[([0-9-]+ [0-9:]+)\] 탐침 시작 $cur .*/\1/p" chain.log 2>/dev/null | tail -1)
+  el=""; [ -n "$t0" ] && el=$(( $(date +%s) - $(date -d "$t0" +%s 2>/dev/null || date +%s) ))
+  est=$(grep -a "Estimated max dynamical RAM per process" "$cur.out" | tail -1 | awk '{print $(NF-1), $NF}')
+  sym=$(grep -aE "Sym\. Ops\.|No symmetry found" "$cur.out" | head -1 | sed -E 's/^ +//; s/ +/ /g')
+  it=$(grep -ac "iteration #" "$cur.out")
+  echo "탐침   $cur · 경과 ${el:-—} / ${ps:-—} 초 · 어림 ${est:-—} (장마다) · SCF 반복 $it · 대칭 ${sym:-—} (에너지는 안 본다)"
+}
 
 main() {
   local J=$1 q alive R f n m line="" cur="" o calc
@@ -62,7 +84,9 @@ main() {
   [ -d "$R" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다"; return 0; }
   case $R in "$HOME"/*) echo "폴더   ~${R#$HOME}";; *) echo "폴더   $R";; esac
   cd "$R" || return 0
-  local ntot=0 nd=0 nw=0 nbad=0 run_n="" bad_n="" nobfgs=""
+  local ntot=0 nd=0 nw=0 nbad=0 run_n="" bad_n="" nobfgs="" probe=0
+  { [ -e r0_probe.txt ] || grep -q "RESULT=탐침" r0_gate.txt 2>/dev/null; } && probe=1
+  if [ $probe = 1 ]; then probe_view "$alive"; else   # 탐침이 아닌 사슬 — 단계 표 · 지금 단계 자세히 (아래 fi 까지)
   for f in $(ls [0-9][0-9]_*.in scf.in 2>/dev/null); do
     n=${f%.in}; ntot=$((ntot+1))
     if [ ! -s "$n.out" ]; then m="대기"; nw=$((nw+1))
@@ -100,10 +124,15 @@ main() {
       *) echo "계산   ${calc:-?} · 줄 $(wc -l < "$o")";;
     esac
   fi
+  fi   # 탐침이 아닌 사슬 끝
   local r0lim=""
   if [ -s r0_gate.txt ]; then
-    echo "R0     $(cut -d' ' -f1-4 r0_gate.txt) (실행기 · 시작 전 어림 · 힘 할당까지 · 장마다)"
     r0lim=$(sed -nE 's/.*LIMIT_GB=([0-9]+(\.[0-9]+)?).*/\1/p' r0_gate.txt | head -1)
+    if [ $probe = 1 ]; then
+      echo "R0     탐침 모드 — 문턱을 걸지 않고 단계마다 짧게 돈다 · 장마다 max(E_pw + 1.7, 실측 + 1.1) GB · 문턱 ${r0lim:-?} GB"
+      [ -s r0_probe.txt ] && awk '/^STEP=/ { for (i = 1; i <= NF; i++) { j = index($i, "="); if (j) v[substr($i, 1, j - 1)] = substr($i, j + 1) }
+          printf "R0     %s · E %s + 1.7 · 실측 %.1f + 1.1 → %s GB · %s · %s\n", v["STEP"], v["EST_GB"], v["SMI_MAX_MIB"] / 1024, v["R0_GB"], v["RESULT"], v["END"] }' r0_probe.txt
+    else echo "R0     $(cut -d' ' -f1-4 r0_gate.txt) (실행기 · 시작 전 어림 · 힘 할당까지 · 장마다)"; fi
   fi
   if [ -s gpumem.csv ]; then
     local ng mx; ng=$(awk -F, '{print $1}' gpumem.csv | sort -u | wc -l)
@@ -117,13 +146,22 @@ main() {
   for n in $nobfgs; do grep -aq "maximum number of steps has been reached" "$n.out" || echo "⚠ 경고 $n: JOB DONE 인데 'bfgs converged' 없음 (이완 미수렴 · 카드 R1)"; done
   # 정상 종료에도 stderr 에 찍히는 줄은 거른다: IEEE 예외 알림 · NVHPC 의 'FORTRAN STOP' (코드 없는 것만)
   local BENIGN='IEEE|ieee_|floating-point|^ *FORTRAN STOP *$|^ *$'
+  [ $probe = 1 ] && BENIGN="$BENIGN|signal 15|Forwarding signal|Terminated|mpirun noticed that|^-+$"   # 탐침은 끊는 게 정상 — 끊김 알림은 거른다
   for f in [0-9][0-9]_*.err scf.err; do [ -s "$f" ] && grep -avqE "$BENIGN" "$f" && echo "err    $f: $(grep -avE "$BENIGN" "$f" | tail -1 | cutu 90)"; done
   [ -s volume.txt ] && echo "부피   $(cat volume.txt)"
   [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cutu 160)"
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv e w
-    if [ "${VERDICT:-}" = none ]; then
+    if [ $probe = 1 ]; then   # 탐침 판정 = 끝 줄 (R0.txt 꼴) 의 장마다 값 대 문턱 — 결과 전에 정한 θ 개정 1 B R0 (넘으면 다음 장 수 · 4 장도 넘으면 멈추고 묻는다)
+      local sl per kp kt2 j
+      sl=$(grep -a '^NGPU=' r0_probe.txt 2>/dev/null | tail -1); per=$(echo "$sl" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([^ ]+).*/\1/p')
+      kp=$(grep -c '^STEP=.* RESULT=통과 ' r0_probe.txt 2>/dev/null); kt2=$(grep -c '^STEP=' r0_probe.txt 2>/dev/null)
+      if [ -z "$per" ] || [ "$per" = none ]; then j="식없음 (못읽음 · 멈춤 단계가 있다 — 장 수를 다시 정한다)"
+      elif awk -v p="$per" -v l="${r0lim:-23}" 'BEGIN { exit !(p <= l) }'; then j="통과 (문턱 ${r0lim:-23} GB · 이 줄을 R0.txt 에)"
+      else j="넘음 (문턱 ${r0lim:-23} GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"; fi
+      echo "판정   탐침 통과 ${kp:-0}/${kt2:-0} 단계 · $(echo "$sl" | cut -d' ' -f1-2) → $j · 값 (에너지) 은 안 본다"
+    elif [ "${VERDICT:-}" = none ]; then
       echo "판정   없음 — 이 사슬의 값은 판독 도구로 본다 (사용자가 판독을 부를 때)"
     elif [ "${VERDICT:-}" = gates ]; then
       local k=0 kt=0 badl="" nol=""
@@ -253,6 +291,27 @@ selftest() {
     x=$(echo "가나다라" | cut -c1-4); if echo "$x" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1; then bad=$((bad+1)); echo "FAIL [U] 음성 — cut -c 가 반쪽 글자를 안 만든다 (시험이 헛것)"; else ok=$((ok+1)); fi
     x=$(echo "$out" | grep -a "^⚠ 멈춤"); [ -n "$x" ] && echo "$x" | iconv -f UTF-8 -t UTF-8 >/dev/null 2>&1 && ok=$((ok+1)) || { bad=$((bad+1)); echo "FAIL [U] 멈춤 줄이 UTF-8 이 아니다"; }
   fi
+  # W 탐침 (실행기 PROBE=1) — 진행: 어림 · 대칭 · SCF 반복 수만 · 에너지 · 정확도 줄은 안 보인다 / 끝: 단계마다 R0 · 판정 = 끝 줄 (R0.txt 꼴) 대 문턱 (양성 · 음성)
+  mkdir -p "$T/W"; for s in 01_gb_relax 02_open_relax; do echo "    calculation = 'relax'" > "$T/W/$s.in"; done
+  echo "NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침 BASIS=탐침 모드" > "$T/W/r0_gate.txt"; printf '0, 9000\n1, 9100\n2, 8900\n' > "$T/W/gpumem.csv"
+  echo "[$(date '+%F %T')] 탐침 시작 01_gb_relax (gpumem 줄 0 · 360 초)" > "$T/W/chain.log"
+  printf '     48 Sym. Ops., with inversion, found\n     Estimated max dynamical RAM per process >      18.66 GB\n     Self-consistent Calculation\n     iteration #  1     ecut=    60.00 Ry\n     total energy              =   -5000.12345678 Ry\n     estimated scf accuracy    <       1.23456789 Ry\n' > "$T/W/01_gb_relax.out"
+  out=$(FAKE_Q="gbprb RUNNING · 경과 0:03:00 / 한도 1:00:00 · gpu02" KIND="R0 탐침" RUN=$T/W main 1)
+  chk W "══ R0 탐침 · 잡 1"; chk W "01_gb_relax\[탐침\]  02_open_relax\[대기\]"
+  chk W "탐침   01_gb_relax · 경과 [0-9]* / 360 초 · 어림 18.66 GB (장마다) · SCF 반복 1 · 대칭 48 Sym. Ops., with inversion, found (에너지는 안 본다)"
+  chk W "R0     탐침 모드"; chk W "GPU    3 장 · 지금 8.9 GB · 최대 8.9 GB / 24 (장마다) · R0 문턱 23 GB"
+  nchk W "5000"; nchk W "정확도"; nchk W "이완   "; nchk W "판정"; nchk W "RESULT=탐침"
+  rm -f "$T/W/01_gb_relax.out"; printf '     48 Sym. Ops., with inversion, found\n' > "$T/W/01_gb_relax.probe.out"; echo "RC=0 WALL_S=760" > "$T/W/done.txt"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=48 Sym. Ops., with inversion, found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 시험"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" KIND="R0 탐침" RUN=$T/W main 1)
+  chk W2 "01_gb_relax\[끝\]  02_open_relax\[끝\]"; chk W2 "R0     01_gb_relax · E 18.66 + 1.7 · 실측 8.9 + 1.1 → 20.36 GB · 통과 · 시간끝"
+  chk W2 "판정   탐침 통과 2/2 단계 · NGPU=3 PER_CARD_GB=20.80 → 통과 (문턱 23 GB · 이 줄을 R0.txt 에)"; nchk W2 "탐침   "; nchk W2 "⚠"
+  sed -i 's/^NGPU=3 PER_CARD_GB=20.80/NGPU=3 PER_CARD_GB=23.56/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1)
+  chk W3 "→ 넘음 (문턱 23 GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"; nchk W3 "→ 통과"
+  sed -i 's/^NGPU=3 PER_CARD_GB=23.56/NGPU=3 PER_CARD_GB=23.00/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1); chk W4 "→ 통과 (문턱 23 GB"   # 문턱 그 자리는 통과
+  sed -i 's/^NGPU=3 PER_CARD_GB=23.00/NGPU=3 PER_CARD_GB=none/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1); chk W5 "→ 식없음"; nchk W5 "→ 통과"; nchk W5 "→ 넘음"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]
@@ -260,6 +319,6 @@ selftest() {
 
 case ${1:-} in
   --selftest) selftest;;
-  ''|-h|--help) sed -n '2,12p' "$0";;
+  ''|-h|--help) sed -n '2,15p' "$0";;
   *) main "$1";;
 esac

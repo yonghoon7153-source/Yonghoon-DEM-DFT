@@ -7,6 +7,7 @@
 #   ⑤ pw.x 0 아닌 끝 ⑥ 이어 돌리기 (끝난 단계 건너뜀 · 덜 끝난 단계는 옮기고 처음부터 · 끝까지 돌고 실패한 단계는 다시 안 돎)
 #   ⑦ 중복 실행 가드 (이 폴더의 pw.x · running.txt 의 RUNNING 잡 → 폴더를 안 건드림 · 끝난 잡 · 자기 잡은 통과) ⑧ 런타임 거부 · GPU 수 · CPU 수 · NGPU 값 (음성)
 #   ⑨ 강체 scf 단계 (bfgs 없이 scf 규칙) ⑩ 러너 파일에 주소 · 계정 · 홈 경로 없음
+#   ⑪ 탐침 (PROBE=1 · r0_probe.txt · 머리만 남김 · 시간 끊기 셋 · 한 단계가 죽어도 다음 · 인자 · RUN_DIR · 탐침 폴더 거부 · 끝 줄 → R0.txt → 게이트 · 감시 판정)
 # 못 하는 것: 진짜 QE · Slurm · GPU · 다른 노드를 시험하지 않는다 (흐름 · 멈춤 규칙 · 기록 꼴만) · 가짜 출력에 없는 QE 줄 꼴은 모른다.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); RUNNER=$HERE/run_gb_relax_ibb.sbatch; LIB=$HERE/../lib/qe_gpu_runtime.sh; WATCH=$HERE/../electronic/watch_qe_chain_ibb.sh
@@ -36,6 +37,17 @@ with open(os.path.join(out, "verdict.txt"), "w") as fh:
         for calc in ("relax", "scf"):
             fh.write(f"{k} {calc} {int(g.r1_check(r, calc)[0])}\n")
 PY
+mkp() {  # 탐침 꼴 가짜 출력: $1 이름 · $2 어림 (장마다 · 빈칸이면 줄 없음) · $3 총량 · $4 대칭 줄 — .head (SCF 첫 반복까지 · 에너지 줄 있음) · .tail (둘째 반복)
+  { printf '     Program PWSCF v.7.4.1 starts on  9Dec2026\n     Parallel version (MPI & OpenMP), running on       3 processor cores\n     R & G space division:  proc/nbgrp/npool/nimage =       3\n     %s\n' "$4"
+    [ -n "$2" ] && printf '     Estimated static dynamical RAM per process >       0.10 GB\n     Estimated max dynamical RAM per process > %s\n     Estimated total dynamical RAM > %s\n' "$2" "$3"
+    printf '     Starting wfcs are  600 randomized atomic wfcs\n     Self-consistent Calculation\n     iteration #  1     ecut=    60.00 Ry     beta= 0.20\n     total energy              =   -5000.12345678 Ry\n     estimated scf accuracy    <       1.23456789 Ry\n'; } > "$T/outs/$1.head"
+  printf '     iteration #  2     ecut=    60.00 Ry     beta= 0.20\n     total energy              =   -5000.22345678 Ry\n     estimated scf accuracy    <       0.23456789 Ry\n' > "$T/outs/$1.tail"
+}
+mkp probe "     18.66 GB" "     55.98 GB" "No symmetry found"; mkp probesym "     18.66 GB" "     55.98 GB" "48 Sym. Ops., with inversion, found"
+mkp probebig "     21.50 GB" "     64.50 GB" "No symmetry found"; mkp probemb "    512.00 MB" "   1536.00 MB" "No symmetry found"; mkp probenoest "" "" "No symmetry found"
+mkp probeoom "     18.66 GB" "     55.98 GB" "No symmetry found"
+mkp probeedge "     21.30 GB" "     63.90 GB" "No symmetry found"   # 21.30 + 1.7 = 23.00 = 문턱 그 자리
+printf ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n     Error in routine cdiaghg (1):\n     cannot allocate\n %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n' > "$T/outs/probeoom.tail"
 mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 어림 (기본 12.00) · KEEP_HOME=1 이면 옛 계산 폴더를 남긴다
   [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
   mkdir -p "$T/home/work/pseudo" "$T/src" "$T/repo/tools/lib" "$T/bin" "$T/mpi/lib" "$T/mpi/bin"
@@ -48,11 +60,18 @@ mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 
 #!/bin/bash
 f=\$4; n=\$(basename "\$f" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$T/ran.txt"
 cp running.txt "$T/running_seen.txt" 2>/dev/null; echo "\$ESPRESSO_PSEUDO \$OMP_NUM_THREADS" > "$T/env_seen.txt"; echo "\$1 \$2" >> "$T/nk.txt"
-case \$n in 01_*) echo "0, 2000" >> gpumem.csv;; 02_*) echo "0, 3000" >> gpumem.csv;; esac
+m=\$(eval "echo \\\${FAKE_MEM_\$n:-}")
+if [ -n "\$m" ]; then echo "\$m" >> gpumem.csv; else case \$n in 01_*) echo "0, 2000" >> gpumem.csv;; 02_*) echo "0, 3000" >> gpumem.csv;; esac; fi
 v=\$(eval "echo \\\${MODE_\$n:-}"); [ -n "\$v" ] || { grep -q "'scf'" "\$f" && v=scfgood || v=good; }
-cat "$T/outs/\$v.out"; exit "\$(eval "echo \\\${FAKE_RC_\$n:-0}")"
+if [ -e "$T/outs/\$v.head" ]; then   # 탐침 꼴: 머리 (SCF 첫 반복까지) → 잠 (FAKE_SLEEP_<tag>) · TERM 무시 (FAKE_TRAP=1) → 꼬리
+  cat "$T/outs/\$v.head"
+  if [ "\${FAKE_TRAP:-0}" = 1 ]; then trap '' TERM; while :; do sleep 1; done; fi
+  s=\$(eval "echo \\\${FAKE_SLEEP_\$n:-0}"); [ "\$s" = 0 ] || sleep "\$s"
+  cat "$T/outs/\$v.tail"
+else cat "$T/outs/\$v.out"; fi
+exit "\$(eval "echo \\\${FAKE_RC_\$n:-0}")"
 EOF
-  printf '#!/bin/bash\necho "$2 $3" >> "%s/mpi.txt"\nshift 3; exec "$@"\n' "$T" > "$T/mpi/bin/mpirun"   # --oversubscribe -np N 를 적고 버린 뒤 pw.x
+  printf '#!/bin/bash\necho "$2 $3" >> "%s/mpi.txt"\nshift 3\nif [ "${FAKE_MPI_SETSID:-0}" = 1 ]; then setsid "$@" & wait $!; exit $?; fi\nexec "$@"\n' "$T" > "$T/mpi/bin/mpirun"   # --oversubscribe -np N 를 적고 버린 뒤 pw.x (FAKE_MPI_SETSID=1 이면 랭크가 timeout 묶음 밖)
   : > "$T/mpi/lib/libmpi.so.40"
   printf '#!/bin/bash\nif [ "${FAKE_LDD_FAIL:-0}" = 1 ]; then echo "	libc.so.6 => /lib/libc.so.6 (0x2)"; else echo "	libmpi.so.40 => %s/mpi/lib/libmpi.so.40 (0x1)"; fi\n' "$T" > "$T/bin/ldd"
   cat > "$T/bin/nvidia-smi" <<'EOF'
@@ -162,6 +181,56 @@ mkfake; rc=$(run 806 SLURM_CPUS_PER_TASK=4); chk 8 '[ "$rc" = 0 ]'
 for v in abc 0 5; do mkfake; rc=$(run 807 NGPU=$v FAKE_NGPU=1); chk "8 NGPU=$v" "[ \"$rc\" = 2 ] && [ ! -s \"$T/ran.txt\" ] && grep -q \"NGPU=$v (1–4 만\" \"$(J 807)/STOPPED.txt\""; done   # 장 수 검사에서 (GPU 수 검사까지 안 간다)
 # ⑨ 강체 scf 단계 — bfgs 줄 없이 scf 규칙으로 성공 · 차례 01 → 02 → 03
 WITH_SCF=1 mkfake; rc=$(run 901); chk 9 '[ "$rc" = 0 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax 03_rigid_d08p00 " ] && grep -q "끝 03_rigid_d08p00 (scf" "$(J 901)/chain.log"'
+# ⑪ 탐침 (PROBE=1) — R0 문턱 대신 단계마다 짧게 · r0_probe.txt (단계 줄 + R0.txt 꼴 끝 줄) · .out 은 머리만 (에너지 없음) · 한 단계가 죽어도 다음 단계 ·
+#    시간 끊기 (TERM · TERM 무시 → timeout KILL · 묶음 밖 랭크 → PID KILL) · RUN_DIR 거부 · 인자 거부 · 탐침 폴더는 본 런이 못 잇는다 · 끝 줄을 R0.txt 에 옮기면 게이트가 그대로 읽는다
+wscr() { env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" RUN="$(J "$1")" KIND="R0 탐침" bash "$WATCH" "$1" 2>&1; }
+left_in() { local d; d=$(readlink -f "$1"); for p in $(pgrep -x pw.x); do [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null)" = "$d" ] && echo "$p"; done; }
+PR="PROBE=1 PROBE_S=30 PROBE_REST_S=0"
+mkfake; rc=$(run 1101 $PR NGPU=3 FAKE_NGPU=3 SLURM_CPUS_PER_TASK=12 MODE_01_gb_relax=probe MODE_02_open_relax=probesym); R=$(J 1101)
+chk 11 '[ "$rc" = 0 ] && grep -q "^RC=0 " "$R/done.txt" && [ ! -e "$R/STOPPED.txt" ] && [ ! -e "$R/running.txt" ]'
+chk 11 'grep -q "^NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침 BASIS=탐침 모드" "$R/r0_gate.txt"'   # R0.txt 의 'NGPU=3 none' 줄이 탐침을 막지 않는다
+chk 11 'grep -qE "^STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=2000 ITER=2 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=스스로끝 WALL_S=[0-9]+ SYM=No symmetry found$" "$R/r0_probe.txt"'
+chk 11 'grep -qE "^STEP=02_open_relax NGPU=3 .* SMI_MAX_MIB=3000 .*R0_GB=20.36 .*RESULT=통과 .*SYM=48 Sym. Ops., with inversion, found$" "$R/r0_probe.txt"'
+chk 11 '[ "$(tail -1 "$R/r0_probe.txt" | cut -d" " -f1-5)" = "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1101" ] && grep -q "다 통과" "$R/r0_probe.txt"'
+chk 11 '[ ! -e "$R/01_gb_relax.out" ] && [ ! -e "$R/02_open_relax.out" ] && grep -q "Estimated max dynamical RAM per process" "$R/01_gb_relax.probe.out" && grep -q "48 Sym. Ops." "$R/02_open_relax.probe.out"'
+chk 11 '! grep -qE "total energy|accuracy|iteration #|5000" "$R"/0*.probe.out'
+chk 11 '[ ! -d "$R/tmp_01_gb_relax" ] && [ ! -d "$R/tmp_02_open_relax" ] && [ "$(grep -c "^-np 3$" "$T/mpi.txt")" = 2 ] && grep -q "탐침 30 초/단계" "$R/node.txt"'
+chk 11 'grep -q "탐침 시작 01_gb_relax (gpumem 줄 0 · 30 초)" "$R/chain.log" && grep -q "탐침 끝 02_open_relax (gpumem 줄 2 · 스스로끝 · 통과)" "$R/chain.log"'
+chk "11 감시" '[ "$(wscr 1101 | grep "^판정")" = "판정   탐침 통과 2/2 단계 · NGPU=3 PER_CARD_GB=20.36 → 통과 (문턱 23 GB · 이 줄을 R0.txt 에) · 값 (에너지) 은 안 본다" ]'
+chk "11 감시" '! wscr 1101 | grep -q 5000 && wscr 1101 | grep -q "^R0     02_open_relax · E 18.66 + 1.7 · 실측 2.9 + 1.1 → 20.36 GB · 통과 · 스스로끝$"'
+L=$(grep "^NGPU=3 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=3 PER_CARD_GB=none.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+rc=$(run 1102 NGPU=3 FAKE_NGPU=3 SLURM_CPUS_PER_TASK=12); chk 11 '[ "$rc" = 0 ] && grep -q "^NGPU=3 PER_CARD_GB=20.36 LIMIT_GB=23 RESULT=통과 BASIS=탐침 잡 1101" "$(J 1102)/r0_gate.txt"'   # 끝 줄 = R0.txt 꼴
+mkfake; rc=$(run 1103 $PR MODE_01_gb_relax=probebig MODE_02_open_relax=probe); R=$(J 1103)
+chk 11 '[ "$rc" = 0 ] && grep -q "^STEP=01_gb_relax .* R0_GB=23.20 LIMIT_GB=23 RESULT=넘음 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=23.20 .*넘음: 01_gb_relax" "$R/r0_probe.txt"'
+chk "11 감시" '[ "$(wscr 1103 | grep -c "^판정   탐침 통과 1/2 단계 · NGPU=1 PER_CARD_GB=23.20 → 넘음")" = 1 ]'
+L=$(grep "^NGPU=1 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=1 PER_CARD_GB=10.00.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+rc=$(run 1104); chk 11 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "RESULT=넘음" "$(J 1104)/r0_gate.txt"'   # 넘는 끝 줄을 옮기면 본 런 게이트가 막는다
+mkfake; rc=$(run 1105 $PR "FAKE_MEM_01_gb_relax=0, 23000" MODE_01_gb_relax=probe MODE_02_open_relax=probemb); R=$(J 1105)
+chk 11 'grep -q "^STEP=01_gb_relax .* SMI_MAX_MIB=23000 ITER=2 R0_GB=23.56 LIMIT_GB=23 RESULT=넘음 " "$R/r0_probe.txt"'   # 실측 + 1.1 이 어림 + 1.7 보다 크면 그쪽
+chk 11 'grep -q "^STEP=02_open_relax NGPU=1 EST_GB=0.50 TOTAL_GB=1.50 SMI_MAX_MIB=3000 ITER=2 R0_GB=4.03 LIMIT_GB=23 RESULT=통과 " "$R/r0_probe.txt"'   # MB 어림 · 실측이 큰 쪽
+mkfake; rc=$(run 1115 $PR MODE_01_gb_relax=probeedge MODE_02_open_relax=probe); R=$(J 1115)
+chk 11 'grep -q "^STEP=01_gb_relax .* R0_GB=23.00 LIMIT_GB=23 RESULT=통과 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=23.00 .*다 통과" "$R/r0_probe.txt"'   # 문턱 그 자리는 통과 (넘음만 걸린다)
+mkfake; rc=$(run 1106 $PR MODE_01_gb_relax=probenoest MODE_02_open_relax=probeoom FAKE_RC_02_open_relax=1); R=$(J 1106)
+chk 11 '[ "$rc" = 0 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax " ]'   # 첫 단계가 못읽음이어도 다음 단계를 돈다
+chk 11 'grep -q "^STEP=01_gb_relax NGPU=1 EST_GB=none TOTAL_GB=none SMI_MAX_MIB=2000 ITER=2 R0_GB=none LIMIT_GB=23 RESULT=못읽음 END=스스로끝 " "$R/r0_probe.txt"'
+chk 11 'grep -q "^STEP=02_open_relax .* RESULT=멈춤 END=rc=1 WALL_S=[0-9]* ERR=있음 SYM=No symmetry found$" "$R/r0_probe.txt" && grep -q "Error in routine cdiaghg" "$R/02_open_relax.probe.out" && ! grep -q "total energy" "$R/02_open_relax.probe.out"'
+chk 11 'grep -q "^NGPU=1 PER_CARD_GB=none BASIS=.*못읽음 · 멈춤: 01_gb_relax 02_open_relax" "$R/r0_probe.txt"'
+chk "11 감시" '[ "$(wscr 1106 | grep -c "^판정   탐침 통과 0/2 단계 · NGPU=1 PER_CARD_GB=none → 식없음")" = 1 ]'
+mkfake; t=$(date +%s); rc=$(run 1107 PROBE=1 PROBE_S=2 PROBE_REST_S=0 FAKE_SLEEP_01_gb_relax=30 MODE_01_gb_relax=probe MODE_02_open_relax=probe); t=$(( $(date +%s) - t )); R=$(J 1107)
+chk 11 '[ "$rc" = 0 ] && [ "$t" -lt 20 ] && grep -qE "^STEP=01_gb_relax .* ITER=1 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=[23] " "$R/r0_probe.txt"'   # 끊김 · 머리는 이미 찍혔다
+chk 11 '[ -s "$R/01_gb_relax.probe.out" ] && ! grep -qE "total energy|5000" "$R/01_gb_relax.probe.out" && [ -z "$(left_in "$R")" ] && grep -q "END=스스로끝" "$R/r0_probe.txt"'
+mkfake; t=$(date +%s); rc=$(run 1108 PROBE=1 PROBE_S=1 PROBE_KILL_S=1 PROBE_REST_S=0 FAKE_TRAP=1 MODE_01_gb_relax=probe MODE_02_open_relax=probe); t=$(( $(date +%s) - t )); R=$(J 1108)
+chk 11 '[ "$rc" = 0 ] && [ "$t" -lt 20 ] && [ "$(grep -c "END=시간끝" "$R/r0_probe.txt")" = 2 ] && [ -z "$(left_in "$R")" ]'   # TERM 무시 → timeout 의 KILL
+mkfake; rc=$(run 1109 PROBE=1 PROBE_S=1 PROBE_KILL_S=1 PROBE_REST_S=0 FAKE_TRAP=1 FAKE_MPI_SETSID=1 MODE_01_gb_relax=probe MODE_02_open_relax=probe); R=$(J 1109)
+chk 11 '[ "$rc" = 0 ] && [ "$(grep -c "END=시간끝" "$R/r0_probe.txt")" = 2 ] && [ -z "$(left_in "$R")" ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax " ]'   # 묶음 밖 랭크 → PID 로 KILL
+mkfake; rc=$(run 1110); OLD=$(J 1110); cp "$OLD/done.txt" "$T/done_before"; KEEP_HOME=1 mkfake; rc=$(run 1111 PROBE=1 RUN_DIR="$OLD")
+chk 11 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/done.txt" "$T/done_before" && [ ! -e "$OLD/r0_probe.txt" ] && grep -q "PROBE 와 RUN_DIR" "$T/log_1111.txt"'
+for kv in PROBE=2 "PROBE=1 PROBE_S=0" "PROBE=1 PROBE_S=901" "PROBE=1 PROBE_S=abc" "PROBE=1 PROBE_KILL_S=0" "PROBE=1 PROBE_REST_S=61"; do
+  mkfake; rc=$(run 1112 $kv); chk "11 $kv" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && [ ! -e "$(J 1112)" ]'   # 폴더를 만들기 전에 멈춘다
+done
+mkfake; rc=$(run 1113 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe); P=$(J 1113); cp "$P/r0_probe.txt" "$T/probe_before"
+KEEP_HOME=1 mkfake; rc=$(run 1114 RUN_DIR="$P"); chk 11 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$P/r0_probe.txt" "$T/probe_before" && [ ! -e "$P/STOPPED.txt" ] && grep -q "탐침 폴더" "$T/log_1114.txt"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
+for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)
 rm -rf "$T"; echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]
