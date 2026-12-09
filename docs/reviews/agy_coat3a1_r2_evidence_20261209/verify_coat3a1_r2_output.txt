@@ -1,0 +1,62 @@
+[0] TARGET FILE SHA-256
+  scripts/coating_mpm_stage3a.py: bytes=112015 sha256=22f63743cb78ed93f8ca25635385f3a78b1cab02f64610dafc5294bd1316eb88
+  scripts/test_coating_stage3a0_amendment_and_contact.py: bytes=17012 sha256=e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c
+  scripts/test_coating_mpm_stage3a.py: bytes=29991 sha256=38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22
+  docs/reviews/coating_stage3a1_prereg_draft_20261209.md: bytes=19034 sha256=9f1f01698db54189ad11ddbb726128814811434942f7e883f67eb3c43a31929c
+  docs/reviews/agy_coat3a1_r2_request_20261209.md: bytes=2626 sha256=e4bd44ec24460a315c7f0b18375ee9cdab6a87294821151166ecaa7fa713db23
+
+[1] R1: QUARANTINE, GS-1(1b) FALLBACK & LEGACY_NODE ACTIVE-CONTACT INVARIANCE
+  cli_run_contact_cal: rc=2 has_refusal_tag=True
+  cli_posthoc_fallback: rc=0 r3_preserved=True r3_gates_preserved=True overall=READY_STAGE3A1_MU50_36C_GS1_1B contact_mode=legacy_node part_am=QUARANTINED_COAT3A1_P1_01 mu00_excluded=True
+  cli_posthoc_default : rc=0 r3_preserved=True overall=REQUIRES_CONTACT_CALIBRATION_CHECK
+  active_600st MU00: W_b=5.1083e-06 I_pinch=0.12082 bit_exact_sha=True dI=0.000e+00
+  active_600st MU50: W_b=5.4080e-06 I_pinch=0.12791 bit_exact_sha=True dI=0.000e+00
+
+[2] R2: COAT3A1-P2-01 / P2-02 / P2-04 CLOSURE & EDGE CASES
+  GC-1 C3-13 CE1         : pass=False d1=26.38% d2= 2.12% ord=False sat_only=False r<1=False
+  GC-1 C3-13 CE2         : pass=False d1=10.16% d2= 4.12% ord=False sat_only=False r<1=False
+  GC-1 95.5% 1st jump    : pass=False d1=95.50% d2= 4.50% ord=False sat_only=False r<1=False
+  GC-1 15.1% 1st jump    : pass=False d1=15.10% d2= 4.00% ord=False sat_only=False r<1=False
+  GC-1 14.9% 1st jump    : pass=True  d1=14.90% d2= 4.00% ord=True  sat_only=False r<1=False
+  GC-1 dt MU00 I_pinch   : pass=True  d1= 1.47% d2= 1.78% ord=False sat_only=True  r<1=True 
+  GC-1 grid MU50 I_pinch : pass=True  d1= 2.48% d2= 0.26% ord=True  sat_only=False r<1=False
+  E0-1 real: pass=True e0_max_pi_ok=True id_res_ok=True decay_ok=True mod_ratio=4.433847 indep_ratio=4.433847 diff=0.000e+00
+  E0-1 neg: C36_3.1%_pass=False C36_id1e-2_pass=False stagnant_E0t_pass=False
+  routing: MU00_FAIL_def=HOLD_POSTHOC MU00_FAIL_fb=READY_STAGE3A1_MU50_36C_GS1_1B MU50_FAIL_fb=HOLD_POSTHOC
+  contact_cal status=None                 : all_complete=True verdict=CONTACT_CAL_PASS
+  contact_cal status=TIME_LIMIT           : all_complete=False verdict=CONTACT_CAL_HOLD
+  contact_cal status=DOMAIN_EXIT_HOLD_FREE: all_complete=False verdict=CONTACT_CAL_HOLD
+
+[3] R3: COAT3A1-P1-02 CLOSURE & COAT3A1-R2-P2-01 QUADRATURE/MISQUOTE CHECK
+  dOmega_0 c=18: N_4nbr=100 A_p=1.884956e-03 sum_Ap_rel_err=0.000e+00
+  dOmega_0 c=24: N_4nbr=132 A_p=1.427997e-03 sum_Ap_rel_err=0.000e+00
+  dOmega_0 c=36: N_4nbr=200 A_p=9.424778e-04 sum_Ap_rel_err=0.000e+00
+  36c sc/sy=0.5 W*=1.0e-04: n_sub=3 T/dt_eff=26.50 w*dt_eff=0.237 | n1(left=+18.50%,ke= +2.77%) | dt_eff(left= +5.31%,ke=+0.12%,trap=+0.12%) | dt/50(left=+0.31%,ke=+0.00%)
+  36c sc/sy=0.5 W*=3.0e-04: n_sub=2 T/dt_eff=30.60 w*dt_eff=0.205 | n1(left=+10.17%,ke= +0.92%) | dt_eff(left= +4.64%,ke=+0.03%,trap=+0.03%) | dt/50(left=+0.19%,ke=+0.00%)
+  36c sc/sy=0.5 W*=1.0e-03: n_sub=1 T/dt_eff=27.94 w*dt_eff=0.225 | n1(left= +4.78%,ke= +0.10%) | dt_eff(left= +4.78%,ke=+0.10%,trap=+0.10%) | dt/50(left=+0.09%,ke=+0.00%)
+  36c sc/sy=0.5 W*=3.0e-03: n_sub=1 T/dt_eff=48.39 w*dt_eff=0.130 | n1(left= +2.14%,ke= +0.03%) | dt_eff(left= +2.14%,ke=+0.03%,trap=+0.03%) | dt/50(left=+0.04%,ke=+0.00%)
+  36c sc/sy=0.5 W*=1.0e-02: n_sub=1 T/dt_eff=88.34 w*dt_eff=0.071 | n1(left= +0.24%,ke= +0.00%) | dt_eff(left= +0.24%,ke=+0.00%,trap=+0.00%) | dt/50(left=+0.00%,ke=+0.00%)
+  36c sc/sy=1.0 W*=1.0e-04: n_sub=5 T/dt_eff=22.09 w*dt_eff=0.284 | n1(left=+41.70%,ke=+10.33%) | dt_eff(left= +6.37%,ke=+0.42%,trap=+0.42%) | dt/50(left=+0.60%,ke=+0.00%)
+  36c sc/sy=1.0 W*=1.0e-03: n_sub=2 T/dt_eff=27.94 w*dt_eff=0.225 | n1(left=+10.58%,ke= +1.07%) | dt_eff(left= +4.93%,ke=+0.19%,trap=+0.19%) | dt/50(left=+0.19%,ke=+0.00%)
+  36c sc/sy=1.0 W*=3.0e-03: n_sub=1 T/dt_eff=24.19 w*dt_eff=0.260 | n1(left= +5.58%,ke= +0.32%) | dt_eff(left= +5.58%,ke=+0.32%,trap=+0.32%) | dt/50(left=+0.11%,ke=+0.00%)
+  18c dt_CFL(18) sc/sy=0.5 W*=3.0e-03: n_sub=1 T/dt_eff=34.13 left= +3.80% ke=+0.13%
+  18c dt_CFL(36) sc/sy=0.5 W*=3.0e-03: n_sub=1 T/dt_eff=68.26 left= +1.86% ke=+0.03%
+  18c dt_CFL(18) sc/sy=0.5 W*=1.0e-04: n_sub=4 T/dt_eff=24.93 left= +5.94% ke=+0.28%
+  18c dt_CFL(36) sc/sy=0.5 W*=1.0e-04: n_sub=2 T/dt_eff=24.93 left= +5.94% ke=+0.28%
+  18c dt_CFL(18) sc/sy=1.0 W*=1.0e-04: n_sub=7 T/dt_eff=21.81 left= +6.31% ke=+0.22%
+  18c dt_CFL(36) sc/sy=1.0 W*=1.0e-04: n_sub=4 T/dt_eff=24.93 left= +5.54% ke=+0.21%
+  24c dt_CFL(24) sc/sy=0.5 W*=3.0e-03: n_sub=1 T/dt_eff=39.31 left= +2.96% ke=+0.09%
+  24c dt_CFL(36) sc/sy=0.5 W*=3.0e-03: n_sub=1 T/dt_eff=58.97 left= +1.94% ke=+0.02%
+  24c dt_CFL(24) sc/sy=0.5 W*=1.0e-04: n_sub=3 T/dt_eff=21.53 left= +6.94% ke=+0.49%
+  24c dt_CFL(36) sc/sy=0.5 W*=1.0e-04: n_sub=2 T/dt_eff=21.53 left= +6.94% ke=+0.49%
+  24c dt_CFL(24) sc/sy=1.0 W*=1.0e-04: n_sub=6 T/dt_eff=21.53 left= +6.61% ke=+0.46%
+  24c dt_CFL(36) sc/sy=1.0 W*=1.0e-04: n_sub=4 T/dt_eff=21.53 left= +6.61% ke=+0.46%
+
+[4] R4: DRAFT V2 COMPLETENESS, PLACEHOLDERS & HYGIENE
+  draft_v2_checks: {'has_stretch_833_1238': True, 'has_T_AD1_to_T_AD7': True, 'has_active_coh_assert': True, 'has_contacted_p_false': True, 'has_n_sub_formula': True, 'has_N4_100_132_200': True, 'zero_sha_placeholder': True}
+  hygiene scripts/coating_mpm_stage3a.py: {}
+  hygiene scripts/test_coating_stage3a0_amendment_and_contact.py: {}
+  hygiene docs/reviews/coating_stage3a1_prereg_draft_20261209.md: {}
+  hygiene docs/reviews/agy_coat3a1_r2_request_20261209.md: {'sha_placeholder': 1}
+
+ALL_R2_CHECKS_DONE
