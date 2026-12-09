@@ -7,6 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 494건)
+- 2026-12-09 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_evacuation.md` — 대피 인계 — 2026-12-09 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · θ 결정 다시 묻기 · K1 G8 유사포텐셜 고친 블록 · 에이전트 B 다시) · 진행
 - 2026-12-09 · `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` — 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건) · 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 …
 - 2026-12-08 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
@@ -14,7 +15,6 @@
 - 2026-12-08 · `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯) · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…
 - 2026-12-08 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 트랙 A: θ 도구 (CSL 쌍결정 · UMA 몰이) · 2 단계 DFT 이완 도구 · ibb 잡 블록 반박 — 보낼 곳 = agy · 초안 — §4 (도구) · §5 (잡 블록) 를 도구 검토 뒤 채워 …
 - 2026-12-08 · `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분 · 처분 반영됨 — 사용자 결정 일곱 = 다 권고대로 (12-08) → …
-- 2026-12-08 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_stage1_result_letter_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 1 단계 결과 (010_0.25 강체 분리 곡선 · 12-08 밤 전달 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_theta_card_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ (UMA 길) 카드 · 2 단계 개정 3 (12-08 밤 회신 판 · 비준 반영 고친 판) · 진행
@@ -579,7 +579,7 @@
 - `kb/projects/cei_reading_guide_2026_09_30.md` — CEI 페이지 읽기 지침서 — 1저자·처음 보는 대학원생용 (2026-09-30)  (2026-09-30 · 발송 대기 — 인계 묶음(zip)에 들어간다)
 - `kb/projects/collab_rietveld_request_2026_07.md` — 협업자 Rietveld 데이터 요청 문안 + stable phase 사용현황 정리 — 2026-07-28
 - `kb/projects/decision_registry_design_2026_08_20.md` — 결정 레지스트리 설계 v2.1 — codex 3차 P0 반영 (MVP core 4결정)  (2026-08-20 · 설계 v2.1 — codex 3차 P0 3건 닫음 (구현 착수 대상 …)
-- `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-08 · 진행)
+- `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-09 · 진행)
 - `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_stage1_result_letter_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 1 단계 결과 (010_0.25 강체 분리 곡선 · 12-08 밤 전달 판)  (2026-12-08 · 진행)
 - `kb/projects/dem_request03_theta_card_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ (UMA 길) 카드 · 2 단계 개정 3 (12-08 밤 회신 판 · 비준 반영 고친 판)  (2026-12-08 · 진행)

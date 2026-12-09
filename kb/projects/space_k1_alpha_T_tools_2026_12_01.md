@@ -398,6 +398,10 @@ W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PY=/
   가짜 = HOME · nvidia-smi · ldd · pw.x · mpirun · scp · sleep (3 초 상한) / 진짜 = bash · git (봉인 커밋 shared clone) · tmux (전용 서버) · 봉인 판 실행기 · 감시. li · s 는 진짜 UPF 와 진짜 기준 해시, P · Cl 은 저장소에 그 UPF 가 없어 가짜 파일로 기준 해시 둘만 바꿨다.
   못 본 것: 진짜 QE · GPU · kgy 파일 시스템 · gabia 접속 · 터미널 붙여넣기 줄 나눔 · kgy 의 coreutils 판.
 - 끝나면 (감시 '완료 10 / 10 · 문제 0'): 위 절 '끝나면' 그대로 — `g8-table` → `g8 --choose_M` → `g8-inputs --M 20 또는 40` → 같은 실행기 (끝난 점은 건너뜀) → `g8-table` → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 다시.
+- **사용자 출력 12-09 12:56 KST — ✅ 띄움** (아래 블록 그대로): ① GPU 3,953 / 24,576 MiB · 입력 10 · frame.json 10 · scf.out 0 · 입력 지문 `f4290f2fae9df163` ·
+  ② ✓ `2b87799e` · 지문 넷 · ③ `pseudo_dir = ~/work/pseudo` · PP 넷 다 `~/work/pseudo_wadu` 의 점 표기 사본에서 (해시 맞음 · 'non-portable' 경고 없음) · 넷 다 sha256 = manifest 기준값 ·
+  ④ GPU 빌드 → 랭크 1 · MPI = `~/apps/openmpi-4.1.6/lib/libmpi.so.40` · 설정 균일 ✓ (10 점 · key 070d5476) · 대기 10 · ⑤ tmux `k1g8` · 30 초 뒤 '완료 0 / 10 · 진행 1 · 문제 0' (첫 점 `k1g8_T253.15_s12500`).
+  점 이름 = `k1g8_T{253.15,333.15}_s{12500,32500,52500,72500,92500}` · 어림 10 점 ≈ 1.5 h (점마다 ≈ 8–10 분) → 감시 '완료 10 / 10 · 문제 0' 을 받으면 위 '끝나면' 순서.
 
 ```bash
 set +H

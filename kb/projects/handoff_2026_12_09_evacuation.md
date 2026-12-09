@@ -204,3 +204,9 @@ rot = ③ 쌍극자 (알갱이 |p|/A ≥ 0.099 e/Å · 문턱 0.001) · ref = �
   - **K1 G8 고친 블록 (12-09 · 서브)** — K1 문서 `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` '## kgy G8 DFT 탐침 블록 — 고친 판' 절 · 시험 `tools/space/test_k1g8_block.sh` (블록을 문서에서 그대로 읽음) **87/87** · 변이 **17/17 빨강** · 사용자 실행 대기 · 12:44 KST 감시 (사용자 붙임) = k1_q 없음 · G8 DFT [멈춤] · GPU 3.9 / 24 GB · 누적 53.29 / 450 GPU-h (원격 마지막 실측 = 이 줄).
   - **θ 결정** — 서브 첫 답 (용훈 포메이션 · 사용자 12-09 *'하고서 용훈 포메이션'* · θ 보고에 *'이거에 대해서도 설명해줘'*) 에서 설명 + (가)/(나) 다시 물음 · 답 대기 · 결정 원장 안 건드림.
   - 원격 잡: 서브가 낸 잡 0 (ibb · gabia · kgy 에 아무것도 안 냄 · K1 고친 블록은 사용자가 돌린다).
+  - 커밋 `0ea9488fb` (K1 고친 블록 · `tools/space/test_k1g8_block.sh` · 이 절 · open_items) → `claude/evac-2026-12-09` 첫 push (새 원격 브랜치). 미추적 `.claude/worktrees/` (B 의 worktree) 는 커밋하지 않고 `.git/info/exclude` 에만 넣음 (저장소 안 바뀜).
+  - **원격 잡 (kgy) — K1 G8 DFT 탐침 12-09 12:56 KST 띄움 (사용자)**: 고친 블록 ①–⑤ 통과 · PP 넷 ← `~/work/pseudo_wadu` · tmux `k1g8` · 10 점 ≈ 1.5 h · 입력 지문 `f4290f2fae9df163` · 감시 `watch -n 30 'bash $HOME/work/k1_wt/tools/doping/watch_force_check.sh $HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; …'` (K1 문서 '고친 판' 절). 끝나면 `ledger-add --run_id g8_dft` · 큐 다시 (사용자 블록).
+  - **결정 (사용자 12-09 *'나머지는 권고대로'*)**: ibb R0 탐침은 agy FF 반박 **전에** 낸다 (B 리뷰 · 커밋 뒤) — 허브 §15. 결정 원장 항목은 안 만듦 (§12 의 '반박 뒤' 규칙도 허브 · open_items 에만 있다).
+  - 컨테이너 재시작 (12-09) → 에이전트 B 멈춤 → 같은 worktree (`.claude/worktrees/agent-…` · 변경 `gb_rigid_separation.py` +35/−16 · scratch 그대로) 에서 이어 돌림.
+  - θ: 사용자 *'(나)를 하면 손해가 있어?'* → 답 (비용 · 위험 · (가) 가 내려놓는 것) 하고 다시 물음 · 답 대기.
+  - 원격 마지막 실측 = **kgy 12-09 13:01 KST** (사용자 붙임): K1 G8 첫 점 `k1g8_T253.15_s12500` SCF 반복 3 회 (시작 12:56) · 나머지 9 대기 · 문제 0 · GPU 11,664 / 24,576 MiB (우리 pw.x ≈ 7.7 GB · 남의 것 3.95 GB 포함).
