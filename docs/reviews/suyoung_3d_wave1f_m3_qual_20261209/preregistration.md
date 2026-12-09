@@ -68,8 +68,8 @@
        - `w_ext_load` 에는 유지 구간 부호 있는 일 `p_top_frame * box_area * (-v_servo * dt * n_sub_h)` 를 합산해 `KE / W_ext` 에너지 일관성을 유지한다.
      - **유지 끝 측정 · 수렴 관문**: 유지 마지막 25% 프레임 평균 `p_top_hold_last25`, `p_bot_hold_last25`, `hold_pressure_rel_err_end = |p_top_hold_last25 - target_gpa| / target_gpa` 및 유지 끝 뚜껑 높이 `z_after_load = z_lid` (`z_bed_load_um` · `vox_load` · `.npz` 는 유지 끝 `z_after_load` 기준!) 를 영수증에 기록한다. 목표 압력 편차 `< 15%` 및 짝 압력 동등성 `< 10%` 문턱은 Wave 1E 그대로 적용한다.
      - **참고 (규약 변화 표지)**: 유지 규약이 고정 높이 → 압력 제어 유지로 바뀌므로 `τ²` 측정 상태가 Wave 1E 와 다르며, Wave 1E 숫자와 섞지 않는다.
-  4. **구현 · 검증 관문 (GPU 발사 전 필수)**:
-     - 시험 먼저 (실패 재현 → 구현 → 통과: `k_floor < 2` 사전 `rc=2` 거부 · `.npz` `floor_plane_box` 1:1 정렬 · `two_stage_servo` 단방향 래치/서보 속도 상한/유지 물리시간 일치 · 기본 끔 1 스레드 CPU 비트 증명 `legacy == 66c2349de` · `v1 == 452af29b`) → 작은 CPU 침대(`2.5 × 2.5 × 3.0 µm` · 8c · `Mach 0.015` 및 `Mach 0.0025`)에서 `M1/M4/M6` 및 `p_top/p_bot` 수렴 확인 → `agy 반박 창` 검증 → 최종 생산자 SHA-256 기입 후 1저자 GPU GO.
+  4. **구현 · 검증 관문 (GPU 발사 전 필수 · `W1FV2-P2-04` 실측 정합)**:
+     - 시험 먼저 (실패 재현 → 구현 → 통과: `k_floor < 2` 사전 `rc=2` 거부 · `.npz` `floor_plane_box` 1:1 정렬 · `two_stage_servo` 단방향 래치/서보 속도 상한/유지 물리시간 일치 · 기본 끔 1 스레드 CPU 비트 증명 `legacy == 66c2349de` · `v1 == 452af29b`) → 작은 CPU 침대(`2.5 × 2.5 × 3.0 µm` · 8c) 검증 완료: 실무 `Mach 0.015 / 0.0075` (`w1f_v2_lid_servo_cpu_check_20261209.json`) + 독립 반박 `W1F-V2-1209` 생산 속도 프로브 `Mach 0.0025` (`B3_m0025`: `FB = 0.00%`, `hold_err = 7.68% < 15%`, `KE_AM/W_ext = 3.8e-5`, `lid_spikes >= 8 MPa = 0` · `taichi_cpu_repro_summary.txt`) → `M6` (`R` · 순열 `p`) 및 Stage 1 / Stage 2 (과도·정상) 분리 진단은 `scripts/suyoung_3d_wave1f.py` 사후 Q2 진단 모듈에서 산출 (`W1FV2-P2-04`).
 
 ### 1-3. 생산자 · 도구 핀 격리 (Q10 · Q12)
 
@@ -119,7 +119,15 @@
 
 ## 3. 관문 · 문턱 · `τ²` 주 추정량 · 재접촉 규칙 (Q5 · Q6)
 
-### 3-1. 관문 문턱 (Wave 1D §5 = Wave 1E §4 그대로 · 변경 0 건 · 정확 십진 엄격 `<`)
+### 3-1. 관문 문턱 (Wave 1D §5 = Wave 1E §4 그대로 · 변경 0 건 · 정확 십진 엄격 `<` · `W1FV2-P2-02` 열·분모 1:1 잠금)
+
+- **`W1FV2-P2-02` 결과 전 1:1 잠금 (평가기 `scripts/suyoung_3d_wave1f.py` 고정)**:
+  - **주 관문 `Φ` 열**: **`phi_deformed_j_load`** (`voxel_load` · `τ²_geom16` 과 유지 끝 시점 일치 · 보조 열 `phi_at_target` 는 보고 전용으로 항상 병기).
+  - **주 관문 `f_AM` 열**: **`f_am_top_hold_end`** (보조 열 `f_am_top_at_target` 는 보고 전용으로 항상 병기).
+  - **목표 압력 편차 `< 15%` 적용 대상**: **`at_target` (`p_top_at_target_gpa`, `p_bot_at_target_gpa`) 및 `hold_last25` (`p_top_hold_last25_gpa`, `p_bot_hold_last25_gpa`) 양쪽 모두** `|p − target_gpa| / target_gpa < 0.15`.
+  - **짝 압력 동등성 `< 10%` 분모**: **`target_gpa` (`0.30 GPa`) 로 단일 고정** (`|p_A − p_B| / target_gpa < 0.10`, 개별 팔 압력 분모 사용 금지).
+  - **높이 교차검증 분리 (`W1FV2-P2-01`)**: `suyoung_3d_wave1f.py` 는 레거시 `_extract_load_target_height_interval_um` 을 호출하지 않고 목표 도달(`[trace[load_target], z_at_target_box]`)과 유지 끝(`[trace[hold_servo][-1], z_after_load_box, z_lid_load_target_um, voxel_load.z_bed_um, npz.z_after_load]`) 높이를 분리 검증한다.
+  - **서보 인자 엄격 핀 (`W1FV2-P2-03`)**: 본 팔 ①–⑧ 전부 `lid_control == "two_stage_servo"`, `lid_servo_kp == 0.5`, `lid_slow_trigger_frac == 0.75`, `lid_slow_factor == 0.25`, `floor_bc == "k_floor"`, `lid_bc == "linear"`, `lid_ramp_cells is None`, `w_ext_load > 0` 을 강제하고 `W_ext(hold_servo) / W_ext(load)` · `hold_servo_max_abs_v_over_vslow` 를 진단 QC 로 보고한다.
 
 1. **`EVAL_W1F_QS` (① ↔ ②)**: `|ΔΦ| < 0.01` · `|Δf_AM| < 0.05` · `rel_tau2 < 0.05` · 속도비 `[0.49, 0.51]` (Stage 1 `v_wall` · Stage 2 `v_slow` 모두) · 같은 충전 · 물리 유지 시간 `|t_hold_phys(①) − t_hold_phys(②)| / t_hold_phys(①) <= 0.5%` (§1-2.3 잠금) · KE 감소비 및 속도 지수 보고 (`< 3.0` 시 미끄러짐 섞임 표지).
 2. **`EVAL_W1F_GRID_SHIFT`**:
@@ -154,7 +162,7 @@
 | `.npz` BC 표지 정합 (`v2` 정정 `W1E-RII-P2-02` / `W1F-LRP-P2-02`) | 상태 `.npz` 에 동일 BC 표지 멤버 존재. 세대별 정밀 매핑: `v1` `(a)` (`k_floor+linear`) = 영수증 **5키** vs `.npz` **4멤버** (`floor_plane_box` 는 영수증 전용) · `v1` `(a′)` (`R2S` 등 경사 켬) = 영수증 **7키** vs `.npz` **6멤버** (`+ lid_ramp_cells, lid_ramp_shape`) · `legacy+linear` = 영수증 `floor_plane_k = None` vs `.npz` `floor_plane_k = -1` (`int32` sentinel). **`v2` (`w1f_route_ii_bc_v2` · `two_stage_servo`) 구현 시 `.npz` 에 `floor_plane_box` 및 `lid_control` 키도 함께 저장해 영수증과 1:1 일치시킨다** (`legacy` 및 `v1` 멤버는 무변경). |
 | 바닥 투과 금지 | 누름 뒤 최저 물질점 `z_min >= z_floor_box - 0.6 * dx` (`.npz` 입자 좌표로 사후 검증 · 바닥 누락 방지). |
 | Wave 1E 공통 기술 검증 | Wave 1F 라벨 · `physics_result/stage3_go/three_dimensional_go == false` · `dens_gen == "lab20261014"` · `n_se == 2555` · `voxel_load.downsample_used == 1` (`W1DE-P201` 고침) · `state_npz_sha256` 일치 · `v_wall` `<= 0.01%` · `0 <= KE` · `nonfinite_count == 0` · `fv_converged` · `se_grain_ids_valid` · 등록 역할 1:1. |
-| **Q2 사후 표지 뚜껑 위상 진단 (`v2` 정정 `W1E-RII-P2-03` / `W1F-LRP-P2-03` · 보고 전용)** | 각 팔의 가압 trace 에 대해 등록 b3(첫 ¼ 몰림 · 단측 `n ≥ 4`, `binom_tail < 0.01`) 외에 **어느 ¼ 칸이든 몰림 (`4 × binom_tail < 0.01`, 실효 최소 건수 `n ≥ 5` — `n = 4` 는 최악 `[4,0,0,0]` 도 `4 × 0.25^4 = 0.015625 > 0.01` 로 수학적 도달 불가, 4 · 8 MPa)** 과 **M6 위상 벡터 `R` · 순열 `p`** 를 사후 진단 보고 열로 함께 기록한다 (판정 문턱 아님 · 사후 표지). |
+| **Q2 사후 표지 뚜껑 위상 진단 (`v2` 정정 `W1E-RII-P2-03` / `W1F-LRP-P2-03` / `W1FV2-P2-04` · 보고 전용)** | `suyoung_3d_wave1f.py` 가 가압 trace 를 **`Stage 1` · `Stage 2 (래치 직후 과도 창)` · `Stage 2 (정상 구간)`** 으로 분리 집계해(`W1FV2-P2-04` 래치 4× 감속 반동과 격자면 통과 분리), 등록 b3(첫 ¼ 몰림 · 단측 `n ≥ 4`, `binom_tail < 0.01`), 어느 ¼ 칸이든 몰림(`4 × binom_tail < 0.01`, 실효 최소 건수 `n ≥ 5`), 및 **M6 위상 벡터 `R` · 순열 `p`** 를 사후 진단 보고 열로 함께 기록한다 (판정 문턱 아님 · 사후 표지). |
 
 ### 4-2. 새 Wave 1F 도구 필수 무결성 계약 (`W1ES0-P201` 6종 거부 + `W1ES0-P301` LF 고정)
 
@@ -229,7 +237,7 @@
 ## 8. 실행 순서 (v2 비준 뒤 · 결과 0 건 유지)
 
 1. ✅ 1저자 `W1F-Q1`–`W1F-Q5` 결정 + `W1E-RII-1209` · `W1F-LRP-1209` 반박 판정 반입 및 v2 등록 반영 완료.
-2. **다음 실무 (`practice_03`)**: 생산자 `w1f_route_ii_bc_v2` 구현 (`--lid-control two_stage_servo` + `k_floor < 2` 사전 `rc=2` 거부 + `.npz` `floor_plane_box` 1:1 정렬 · **시험 먼저** → CPU 1 스레드 비트 증명 `legacy == 66c2349de` / `v1 == 452af29b` → 작은 CPU 침대 `Mach 0.015` / `0.0025` 검증 → `agy 반박 창` 확인 → 본 등록 최종 생산자 SHA-256 기입).
-3. Wave 1F 새 도구 (`scripts/suyoung_3d_wave1f.py` · 16오프셋 + 계층 2 피복/계면 사후 모듈 · ibb 블록 생성기) 구현 — **시험 먼저** (`W1ES0-P201` 6종 변조 반례 거부 · `W1ES0-P301` LF 고정 · 피복/계면 `T1/T2/T4/T5/T7/T8/T12/T13/T14` · Slurm 흉내 건식 시험).
+2. ✅ **생산자 고정 (`practice_03` + `W1F-V2-1209` 조건부 GO)**: `w1f_route_ii_bc_v2` (sha256 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de) 구현 · CPU 1 스레드 비트 증명(`legacy == 66c2349de`, `v1 == 452af29b`) · 소형 침대 검증(실무 `Mach 0.015 / 0.0075` + 반박 `Mach 0.0025` `B3_m0025`) 완료.
+3. ✅ **Wave 1F 새 도구 (`practice_04`)**: `scripts/suyoung_3d_wave1f.py` · `scripts/make_suyoung_3d_wave1f_ibb_block.py` · `w1f_ibb_block.txt` (`W1ES0-P201` 6종 변조 거부 · `W1ES0-P301` LF · `W1FV2-P2-01..04` · 16오프셋 · 계층 2 피복/계면 `T1..T14`) 시험 먼저 구현 완료 → `agy 반박 창` (`W1F-TOOLS-1209`) 검증 대기.
 4. 1저자 발사 GO (본 등록 끝에 날짜 · 말씀 한 줄 추가 — 문턱 · 규칙 변경 없음).
 5. `ibb` RTX 3090 제출 (`sinfo` · `squeue` 확인 · 0번 GPU 확인 + 본 8팔) → 회수 · 평가 · `agy 반박 창` 숫자 교차검증 → 1저자 판정.
