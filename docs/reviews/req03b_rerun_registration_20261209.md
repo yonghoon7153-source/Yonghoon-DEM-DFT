@@ -260,3 +260,9 @@
 | `REQ03B-RR-P3-02` | P3 | `separation_reg` 에 `step <= n_steps` 가드 + 등록 §3-2 전칭 범위 한정 · §4 L147 오기 정정 · `first_break_compression` 동시 구간 한계 명시 | 시험 `test_separation_reg_ignores_unload_phase` |
 | `REQ03B-RR-P3-03` | P3 | `dt_pin_check.json` 에 `fluct_diff` · `fluct_bitwise_equal` (보고 전용) 추가 + 등록 §12 미확인 3 항목 보강 (`findings.json` 죽은 해시 정정은 일요일 Claude 원장 반입 몫) | 시험 `test_dt_pin_check_reports_fluct_diff` |
 | `REQ03B-RR-P3-04` | P3 | `test_req03b_rerun_runner.py` (39 시험 · 열린 파일 2 건 닫아 `ResourceWarning` 0) · `test_req03b_rerun_ibb_block.py` (11 시험) 보강 | `-W default` 39/39 + 11/11 + 6/6 OK (경고 0) |
+
+---
+
+## 15. 1저자 발사 GO 봉인 (`REQ03B-RR2-1209` GO 뒤)
+
+- **1저자 발사 GO**: `2026-12-09` · `"권고대로"` (좁은 재확인 `REQ03B-RR2-1209` GO — `docs/reviews/agy_review_req03b_rr2_20261209.md`, P1=0 · P2=0 · P3=3 · Antigravity 표지 · Codex verified 아님 — 반입 뒤, 러너 sha256 `e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4` · 블록 `docs/reviews/req03b_rerun_20261209/ibb_block.txt` md5 `f58564667b79148cee689900247f5b54` 무변경 그대로 1 단계 `ibb cpu-60` 54+2 재실행 `start` 승인 · 위 §1–§14 문턱 · 규칙 변경 없음).
