@@ -224,7 +224,10 @@ def pellet(text, scen, cwd):
                 i, j = bonds[bi]
                 cols = [str(i), str(j), f15(dist(bi, step))]
                 if with_e:
-                    cols.append(f15(0.0 if (step == 0 or scen.get("engpot_zero")) else epot))
+                    if step == 0 and scen.get("pbc_engpot_bug") and bi == 0:
+                        cols.append(f15(6.76439224e8))
+                    else:
+                        cols.append(f15(0.0 if (step == 0 or scen.get("engpot_zero")) else epot))
                 out.append(" ".join(cols))
         Path(cwd, fname).write_text("\n".join(out) + "\n")
 
@@ -551,7 +554,8 @@ class TestRegisteredLateralQC(unittest.TestCase):
         self.assertEqual(src, "registered", "no registered record (per-row lateral ratios not kept)")
         rows_csv = out / "raw" / "B5" / "lateral_rows.csv"
         self.assertTrue(rows_csv.is_file())
-        rows = list(csv.DictReader(rows_csv.open(encoding="utf-8")))
+        with rows_csv.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
         steps = sorted({int(r["step"]) for r in rows})
         self.assertEqual(steps, [20 * k for k in range(0, 12)])   # E_eff window = ticks 0..11
         checked = [r for r in rows if r["checked"] == "1"]
@@ -592,6 +596,19 @@ class TestRegisteredLateralQC(unittest.TestCase):
         self.assertEqual(src, "registered", f"legacy verdict = {unmet} ({mx})")
         self.assertEqual(status, "N/A")
         self.assertIsNone(unmet)
+
+    def test_na_lateral_still_populates_sensitivity(self):
+        # REQ03B-RR-P2-04: E_eff = 5 GPa -> sigma_zz reaches ~1.47 MPa (< 2 MPa -> N/A),
+        # but floor_1MPa sensitivity must still be populated (not empty {}).
+        self.env.scenario(default_scenario(self.geom, E_MPa=5000.0, lat_bed=0.004))
+        out = self.env.out("b6c")
+        run_arm(R, self.env, rerun_spec("B6c"), self.geom, out)
+        _src, reg, _m = reg_or_legacy(out, "B6c")
+        self.assertEqual(reg["lateral_reg"]["status"], "N/A")
+        sens = reg["lateral_sensitivity"]
+        self.assertIn("floor_1MPa", sens)
+        self.assertIsNotNone(sens["floor_1MPa"])
+        self.assertAlmostEqual(sens["floor_1MPa"], 0.004, places=6)
 
 
 class TestRegisteredOther(unittest.TestCase):
@@ -704,6 +721,28 @@ class TestRegisteredOther(unittest.TestCase):
         _out, reg, _main = self._reg("GB0", engpot_zero=True)
         self.assertEqual(reg["engpot_status"], "all_zero")
         self.assertIsNone(reg["G_GB_reg_Jm2"])
+        self.assertEqual(reg["ledger_reg"]["status"], "pe_release_only")
+        self.assertIn("E_release_from_pe_fJ", reg["ledger_reg"])
+
+    def test_p1_pbc_engpot_corrupt_detected_in_post(self):
+        # REQ03B-RR-P1-01: step-0 periodic-bond engpot explosion vs trace_pe=0 must fail closed
+        _out, reg, _main = self._reg("GBPBC", pbc_engpot_bug=True)
+        self.assertEqual(reg["engpot_status"], "pbc_corrupt")
+        self.assertGreater(reg["engpot_step0_max_fJ"], 1e6)
+        self.assertIsNone(reg["G_GB_reg_Jm2"])
+        self.assertEqual(reg["G_GB_reg_reason"], "engpot_pbc_corrupt")
+        self.assertEqual(reg["ledger_reg"]["status"], "pe_release_only")
+        led = reg["ledger_reg"]
+        self.assertAlmostEqual(led["E_release_from_pe_fJ"], led["W_ext_fJ"] - led["dKE_fJ"] - led["dPE_fJ"], places=9)
+
+    def test_separation_reg_restricted_to_load_phase(self):
+        # REQ03B-RR-P3-02: unload run breaking during unload (step > n_steps) must NOT set separation_reg
+        sc = default_scenario(self.geom, peak_tick=40, zero_tick=250)
+        # break all bonds only at unload tick 1800 (step 36000 > n_steps=35000)
+        sc["breaks"] = [[1800, bi] for bi in range(len(self.geom["pairs"]))]
+        _out, reg, _main = self._reg("UNLSEP", spec=rerun_spec("UNLSEP", unload_eps=0.004), **sc)
+        self.assertEqual(reg["separation_reg"]["status"], "N/A")
+        self.assertIsNone(reg["separation_reg"]["step"])
 
     def test_energy_ledger_uses_delta_ke(self):
         _out, reg, _main = self._reg("LED", ke0=5.0, ke1=0.0)
@@ -1009,7 +1048,8 @@ class TestRerunDriver(unittest.TestCase):
         self.assertEqual(sum(done["lateral_reg_counts"].values()), 54)
         det = json.loads((out / "registered" / "determinism_check.json").read_text())
         self.assertEqual([p["status"] for p in det["pairs"]], ["identical", "identical"])
-        rows = list(csv.DictReader((out / "req03_trackB_pellet.csv").open(encoding="utf-8")))
+        with (out / "req03_trackB_pellet.csv").open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
         self.assertEqual(len(rows), 54)
         self.assertNotIn("AUX_zeta0_S101_A1_a1", {x["run_id"] for x in rows})
         self.assertTrue((out / "registered" / "req03b_aux_zeta0.csv").is_file())
@@ -1067,6 +1107,76 @@ class TestRerunDriver(unittest.TestCase):
         reg = json.loads((out / "registered" / "S101_Cmean_A1.json").read_text())
         self.assertEqual(reg["engpot_status"], "missing")
         self.assertIsNone(reg["G_GB_reg_Jm2"])
+
+    def test_fixture_rejects_pbc_corrupt_and_all_zero_and_exercises_eeff(self):
+        # REQ03B-RR-P1-01 + SELF-229 + REQ03B-RR-P2-01 (M6 + 1-ULP fixture window)
+        out_pbc = self.env.tmp / "fx_pbc"
+        sc_pbc = default_scenario(make_lattice_geom(), pbc_engpot_bug=True)
+        r = self._run(self._argv(out_pbc, "--rerun-record", "--smoke-test", "--aux-zeta0", "--grammar-fixture"), scen=sc_pbc)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+        fx1 = json.loads((out_pbc / "fixture" / "grammar_fixture_result.json").read_text())
+        self.assertEqual(fx1["status"], "technical_failure")
+        self.assertEqual(fx1["engpot_status"], "pbc_corrupt")
+        self.assertEqual(fx1["reason"], "engpot_pbc_corrupt")
+        fx2 = json.loads((out_pbc / "fixture_no_engpot" / "grammar_fixture_result.json").read_text())
+        self.assertEqual(fx2["status"], "ok")
+        self.assertEqual(fx2["eeff_window_status"], "ok")
+        self.assertEqual(fx2["lateral_reg_status"], "ok")
+        done = json.loads((out_pbc / "registered" / "RERUN_DONE.json").read_text())
+        self.assertFalse(done["engpot_recorded"])
+        self.assertEqual(done["engpot_omitted_reason"], "upstream_single_pbc_bug")
+        reg = json.loads((out_pbc / "registered" / "S101_Cmean_A1.json").read_text())
+        self.assertEqual(reg["G_GB_reg_reason"], "upstream_single_pbc_bug")
+        self.assertEqual(reg["ledger_reg"]["status"], "pe_release_only")
+        self.assertIn("G_release_from_pe_Jm2", reg["ledger_reg"])
+        # SELF-229 / M6: all_zero must also fail grammar fixture and trigger fallback
+        out_z = self.env.tmp / "fx_zero"
+        sc_z = default_scenario(make_lattice_geom(), engpot_zero=True)
+        rz = self._run(self._argv(out_z, "--rerun-record", "--smoke-test", "--grammar-fixture"), scen=sc_z)
+        self.assertEqual(rz.returncode, 0, rz.stdout[-2000:] + rz.stderr[-2000:])
+        fxz = json.loads((out_z / "fixture" / "grammar_fixture_result.json").read_text())
+        self.assertEqual(fxz["status"], "technical_failure")
+        self.assertEqual(fxz["reason"], "engpot_all_zero")
+        done_z = json.loads((out_z / "registered" / "RERUN_DONE.json").read_text())
+        self.assertFalse(done_z["engpot_recorded"])
+
+    def test_failed_fixture_and_run_sanitize_abs_paths(self):
+        # REQ03B-RR-P2-02: relative -in in rerun mode + path masking in error JSON
+        out = self.env.tmp / "leak_chk"
+        sc = default_scenario(make_lattice_geom(), rc=1)
+        r = self._run(self._argv(out, "--rerun-record", "--smoke-test", "--grammar-fixture"), scen=sc)
+        self.assertNotEqual(r.returncode, 0)
+        for p in (out / "fixture" / "grammar_fixture_result.json", out / "fixture_no_engpot" / "grammar_fixture_result.json"):
+            self.assertTrue(p.is_file(), str(p))
+            txt = p.read_text(encoding="utf-8")
+            self.assertNotIn(str(self.env.tmp), txt, "must not leak absolute temp path")
+
+    def test_mixed_engpot_resume_refused_and_truncated_json_reruns(self):
+        # REQ03B-RR-P2-03: mixing engpot modes on resume must fail closed (rc=2)
+        out = self.env.tmp / "mix_res"
+        r1 = self._run(self._argv(out, "--rerun-record", "--smoke-test"))
+        self.assertEqual(r1.returncode, 0, r1.stdout[-2000:] + r1.stderr[-2000:])
+        # Simulate partial run: remove RERUN_DONE.json and one arm so resume runs with different engpot mode
+        (out / "registered" / "RERUN_DONE.json").unlink()
+        (out / "S101_Cbulk.json").unlink()
+        r2 = self._run(self._argv(out, "--rerun-record", "--smoke-test", "--no-engpot"))
+        self.assertEqual(r2.returncode, 2, r2.stdout + r2.stderr)
+        self.assertIn("RERUN STOP code=resume_mode_mismatch", r2.stdout)
+        # Truncated main JSON on same mode must NOT crash resume — must rerun that arm cleanly
+        (out / "S101_Cmean_A1.json").write_text("{truncated", encoding="utf-8")
+        r3 = self._run(self._argv(out, "--rerun-record", "--smoke-test"))
+        self.assertEqual(r3.returncode, 0, r3.stdout[-2000:] + r3.stderr[-2000:])
+        done = json.loads((out / "registered" / "RERUN_DONE.json").read_text())
+        self.assertEqual(done["n_main_done"], 5)
+
+    def test_dt_pin_check_records_fluct_comparison(self):
+        # REQ03B-RR Q8(b): dt_pin_check records fluct_diff & fluct_bitwise_equal (report-only)
+        out = self.env.tmp / "dt_fluct"
+        r = self._run(self._argv(out, "--rerun-record", "--smoke-test"))
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+        dtc = json.loads((out / "registered" / "dt_pin_check.json").read_text())
+        self.assertIn("fluct_diff", dtc["flat_punch"])
+        self.assertIn("fluct_bitwise_equal", dtc["flat_punch"])
 
 
 if __name__ == "__main__":

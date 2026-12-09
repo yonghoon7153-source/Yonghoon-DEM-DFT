@@ -55,7 +55,8 @@ class TestBlockStatic(unittest.TestCase):
             self.assertIsNone(re.search(pat, plain, re.I), pat)
         job = mkb.extract_job_script(txt)
         for need in ("#SBATCH --partition=cpu", "#SBATCH --qos=cpu-60", "#SBATCH --job-name=rr_req03b", "#SBATCH -N 1",
-                     "QOS_CPU_MAX=60", "squeue -h -u", "--rerun-record", "--aux-zeta0", "--grammar-fixture",
+                     "QOS_CPU_MAX=60", "squeue -h -u", "sinfo -p cpu", "watch -n 30", "fixture_no_engpot",
+                     "--rerun-record", "--aux-zeta0", "--grammar-fixture",
                      f"LMP_SHA={mkb.LMP_SHA}", f"ZIP_SHA={mkb.ZIP_SHA}", "MIN_FREE_GB=60"):
             self.assertIn(need, job, need)
         m = re.search(r"#SBATCH --cpus-per-task=(\d+)", job)
@@ -76,10 +77,11 @@ class TestBlockStatic(unittest.TestCase):
         self.assertNotIn("start", gate)
 
 
-def _fake_bin(folder: Path, *, squeue_out: str = "", squeue_rc: int = 0) -> Path:
+def _fake_bin(folder: Path, *, squeue_out: str = "", squeue_rc: int = 0, sinfo_rc: int = 0) -> Path:
     folder.mkdir(parents=True, exist_ok=True)
     scripts = {
         "squeue": f"#{BANG}/bin/bash\nprintf '%s\\n' '{squeue_out}'\nexit {squeue_rc}\n",
+        "sinfo": f"#{BANG}/bin/bash\necho 'cpu up 7-00:00:00 2 idle 0/64/0/64'\nexit {sinfo_rc}\n",
         "sbatch": (f"#{BANG}/bin/bash\n"
                    "echo \"$@\" >> \"$HOME/sbatch_calls.txt\"\n"
                    "script=\"\"; for a in \"$@\"; do case \"$a\" in --*) ;; *) if [ -z \"$script\" ]; then script=$a; fi;; esac; done\n"
@@ -190,8 +192,40 @@ class TestBlockFakeSlurm(unittest.TestCase):
         r5 = self._tool("status", env)
         self.assertIn("끝 표지 RERUN_DONE.json sha256", r5.stdout)
         self.assertIn("완료 주 5/5 · 보조 2/2 · 실패 0", r5.stdout)
+        self.assertIn("dt_pin_check", r5.stdout)
+        self.assertIn("grammar_fixture", r5.stdout)
+        self.assertIn("SHA256SUMS", r5.stdout)
+        self.assertIn("watch -n 30", r5.stdout)
         self.assertIn("<PORT>", r5.stdout)
         self.assertIsNone(re.search(r"\d\.\d{4,}", r5.stdout), "status must not print measured values")
+
+    def test_bundle_includes_fixture_no_engpot_and_excludes_raw_logs(self):
+        # SELF-230 + REQ03B-RR-P2-02 + REQ03B-RR-P1-01 fallback end-to-end through ibb block
+        import json
+        self.scen.write_text(json.dumps(T.default_scenario(T.make_lattice_geom(), pbc_engpot_bug=True)))
+        env = self._env()
+        r = self._paste(self._test_block(), env)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        r2 = self._tool("start", env)
+        self.assertEqual(r2.returncode, 0, r2.stdout + r2.stderr)
+        self.assertIn("watch -n 30", r2.stdout)
+        r4 = self._tool("bundle", env)
+        self.assertEqual(r4.returncode, 0, r4.stdout + r4.stderr)
+        tgz = self.home / RUNDIR / "rr_receipt.tgz"
+        with tarfile.open(tgz) as tf:
+            names = tf.getnames()
+        self.assertTrue(any(n.endswith("fixture/grammar_fixture_result.json") for n in names), names)
+        self.assertTrue(any(n.endswith("fixture_no_engpot/grammar_fixture_result.json") for n in names), names)
+        self.assertFalse(any("fixture" in n and (n.endswith(".dump.gz") or n.endswith("stdout.txt") or n.endswith("in.pellet"))
+                             for n in names), "must not bundle raw fixture logs/dumps")
+        self.assertTrue(any(n.endswith("registered/node_env.json") for n in names), names)
+
+    def test_sinfo_failure_blocks_submission(self):
+        env = self._env(sinfo_rc=1)
+        r = self._paste(self._test_block(), env)
+        self.assertIn("sinfo 실패", r.stdout)
+        self.assertNotEqual(self._tool("start", env).returncode, 0)
+        self.assertEqual(self._calls(), 0)
 
     def test_same_name_job_blocks_submission(self):
         env = self._env(squeue_out="1|rr_req03b|RUNNING|cpu-60|16")
