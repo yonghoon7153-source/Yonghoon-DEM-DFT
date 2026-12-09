@@ -10,10 +10,10 @@ the nominal floor), z-shift pair 8c (absolute lid / mean AM centre change) and t
 from __future__ import annotations
 
 import hashlib
-import json
-import os
 from pathlib import Path
 import sys
+
+import numpy as np
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
@@ -45,7 +45,27 @@ def main():
         lk = T.lid_spike_lock(rec0)
         print(f"s8_0 lid: jumps >= {J * 1000:.0f} MPa: n={lk['n_jumps']} by quarter after crossing {lk['quarters']} "
               f"tail={lk['tail']:.3e} locked={lk['locked']} (rows {lk['n_rows']})")
+        # post hoc (added after the fixed-mode result, report only, not a test): the most crowded quarter, any phase
+        q = lk["quarters"]
+        if lk["n_jumps"]:
+            qi = max(range(4), key=lambda i: q[i])
+            t_any = min(1.0, 4.0 * T.binom_tail(q[qi], lk["n_jumps"]))
+            print(f"      post hoc any-quarter: most crowded quarter Q{qi + 1} {q[qi]}/{lk['n_jumps']} · "
+                  f"4 x binomial tail = {t_any:.3e}")
     T.JUMP_GPA = 0.012
+    # post hoc: mean / max p_top rise per quarter over every load row (no threshold)
+    nx = int(rec0["grid"][0])
+    lx = float(rec0["box_um"][0])
+    rows = [r for r in rec0["trace"] if r["phase"] == "load"]
+    z = np.array([(float(rec0["z_floor_box"]) + float(r["z_lid_um"]) / lx) * nx for r in rows])
+    dp = np.diff(np.array([float(r["p_top_gpa"]) for r in rows]))
+    qa = np.minimum((np.ceil(z[1:]) - z[1:]) * 4.0, 3.999999).astype(int)
+    parts = []
+    for i in range(4):
+        sel = dp[qa == i]
+        parts.append(f"Q{i + 1} n {sel.size} mean {1000 * sel.mean():+.2f} max {1000 * sel.max():+.2f}" if sel.size else f"Q{i + 1} n 0")
+    print("s8_0 lid post hoc: p_top rise per load row by quarter after crossing [MPa]: " + " · ".join(parts)
+          + f" · largest rise {1000 * dp.max():.2f} MPa")
     print("end")
     return 0
 

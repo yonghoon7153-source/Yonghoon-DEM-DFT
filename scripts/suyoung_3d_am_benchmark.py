@@ -67,10 +67,63 @@ SID_AM_S = 1
 SID_AM_P = 2
 SID_SE = 6
 
+# Route (ii) wall-BC fix (first author 12-09 · agy W1E-HOLD-P1-01 / P1-02 = ledger W1EH-P101 / W1EH-P102).
+# New arguments, default 'legacy' = the Wave 1C/1D/1E kernel unchanged.  A run with either fix on is a NEW code
+# generation (BC_FIX_GENERATION in its receipt) and is never mixed with Wave 1C/1D/1E numbers.
+#   floor_bc 'k_floor': the floor BC fixes the integer grid planes k <= k_floor with k_floor = z_floor_base_cells + sz
+#                       computed on the host (no float32 product in the kernel predicate), so the fixed plane IS the
+#                       nominal floor z_floor_box = k_floor * dx used by the voxel window, the porosity denominator and
+#                       the z_bed / AM-height reports.  Only an integer sz is accepted (z alignment is out of scope).
+#   lid_bc 'linear':    the lid BC acts on grid node k with the covered fraction of its cell [(k - 1/2) dx, (k + 1/2) dx]
+#                       above the lid, c_k = clamp(k + 1/2 - z_lid / dx, 0, 1) (c_k = 1 is the legacy clamp), so the
+#                       number of clamped layers changes continuously instead of by one whole layer at each plane.
+FLOOR_BC_MODES = ("legacy", "k_floor")
+LID_BC_MODES = ("legacy", "linear")
+BC_FIX_GENERATION = "w1f_route_ii_bc_v1"
+
 
 # ---------------------------------------------------------------------------
 # 1. Pure-NumPy Host Helpers (100% unit-testable on CPU without Taichi)
 # ---------------------------------------------------------------------------
+
+def validate_bc_modes(floor_bc="legacy", lid_bc="legacy", grid_origin_shift_dx=0.0):
+    """Fail-closed check of the route (ii) wall-BC arguments, before any packing or Taichi work.
+
+    floor_bc='k_floor' refuses a non-integer z origin shift: the integer-plane floor cannot sit at a sub-cell height,
+    so a run with sz = 0.25 / 0.5 / 0.75 would again move only the nominal floor (W1EH-P101).  z alignment is out of
+    scope of this fix.
+    """
+    if floor_bc not in FLOOR_BC_MODES:
+        raise ValueError(f"floor_bc must be one of {FLOOR_BC_MODES}, got {floor_bc!r}")
+    if lid_bc not in LID_BC_MODES:
+        raise ValueError(f"lid_bc must be one of {LID_BC_MODES}, got {lid_bc!r}")
+    sz = parse_grid_origin_shift_dx(grid_origin_shift_dx)[2]
+    if floor_bc == "k_floor" and sz != math.floor(sz):
+        raise ValueError(
+            f"floor_bc='k_floor' accepts only an integer z origin shift (got sz={sz!r} dx): a sub-cell floor is not "
+            "implemented, z alignment is out of scope (route (ii), W1EH-P101)"
+        )
+    return floor_bc, lid_bc
+
+
+def resolve_k_floor(z_floor_base_cells, sz):
+    """Integer floor plane fixed by floor_bc='k_floor': k_floor = z_floor_base_cells + sz (sz must be integral, >= 2)."""
+    s = float(sz)
+    if (not math.isfinite(s)) or s != math.floor(s):
+        raise ValueError(f"k_floor needs an integer z shift, got sz={sz!r}")
+    k = int(z_floor_base_cells) + int(s)
+    if k < 2:
+        raise ValueError(f"k_floor={k} < 2: the floor would leave less than 2 grid planes below the bed")
+    return k
+
+
+def lid_cover_fraction(k, z_lid, dx):
+    """Covered fraction of grid node k's cell [(k - 1/2) dx, (k + 1/2) dx] that lies at or above the lid z_lid.
+
+    Reference for the lid_bc='linear' kernel (the kernel evaluates k + 0.5 - z_lid * nx in float32).
+    """
+    return min(max((float(k) + 0.5) - float(z_lid) / float(dx), 0.0), 1.0)
+
 
 def mic_delta_xy(delta, lx, ly):
     """Apply periodic Minimum Image Convention on x and y (z is non-periodic)."""
@@ -3402,8 +3455,12 @@ def save_benchmark_state_npz(
     platen_mach=None,
     cells_per_d_se=None,
     dens_meta=None,
+    bc_fix_meta=None,
 ):
-    """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and full role binding metadata (R1-01/R1-03/R1-07/W1C-R2-A)."""
+    """Canonical production NPZ state serializer preserving SE unique grain IDs, phase geometry, and full role binding metadata (R1-01/R1-03/R1-07/W1C-R2-A).
+
+    bc_fix_meta (route (ii) wall-BC fix) adds its keys only when given: legacy states keep the same members.
+    """
     sp = Path(save_path)
     sp.parent.mkdir(parents=True, exist_ok=True)
     se_g64 = _validate_nonneg_int64_grain_ids(se_gids, context="save_benchmark_state_npz.se_gids")
@@ -3464,6 +3521,12 @@ def save_benchmark_state_npz(
         payload["rho_am_rel"] = np.array([float(dens_meta["rho_am_rel"])], dtype=np.float64)
         payload["se_vol_frac_target"] = np.array([float(dens_meta["se_vol_frac_target"])], dtype=np.float64)
         payload["se_vol_frac_realized"] = np.array([float(dens_meta["se_vol_frac_realized"])], dtype=np.float64)
+    if bc_fix_meta is not None:
+        payload["bc_fix_generation"] = np.array(str(bc_fix_meta["bc_fix_generation"]))
+        payload["floor_bc"] = np.array(str(bc_fix_meta["floor_bc"]))
+        payload["lid_bc"] = np.array(str(bc_fix_meta["lid_bc"]))
+        fk = bc_fix_meta.get("floor_plane_k")
+        payload["floor_plane_k"] = np.array([-1 if fk is None else int(fk)], dtype=np.int32)
     np.savez_compressed(sp, **payload)
     return sp
 
@@ -3750,8 +3813,14 @@ def run_am_3way_benchmark(
     gpu_mem_gb=18.0,
     label=None,
     dens_gen=None,
+    floor_bc="legacy",
+    lid_bc="legacy",
 ):
-    """Run Model 1 (hard_rigid), Model 2 (hertz_rigid), or Model 3 (full_mpm) on identical 3D packing."""
+    """Run Model 1 (hard_rigid), Model 2 (hertz_rigid), or Model 3 (full_mpm) on identical 3D packing.
+
+    floor_bc / lid_bc = route (ii) wall-BC fix (see FLOOR_BC_MODES / LID_BC_MODES); 'legacy' keeps the old kernel.
+    """
+    floor_bc, lid_bc = validate_bc_modes(floor_bc, lid_bc, grid_origin_shift_dx)
     import taichi as ti
 
     if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
@@ -3811,6 +3880,27 @@ def run_am_3way_benchmark(
     fids_all = init_st["fids_all"]
     phase_all = init_st["phase_all"]
     gid_all = init_st["gid_all"]
+
+    # Route (ii) wall BC: host-side integer floor plane (kernel compares integers) and linear lid flag.
+    floor_k_on = (floor_bc == "k_floor")
+    lid_linear = (lid_bc == "linear")
+    k_floor_pin = -1
+    if floor_k_on:
+        k_floor_pin = resolve_k_floor(init_st["z_floor_base_cells"], shift_xyz[2])
+        if float(k_floor_pin) * dx != float(z_floor_box):
+            raise RuntimeError(
+                f"k_floor plane {k_floor_pin} * dx != z_floor_box {z_floor_box!r}: fixed plane and nominal floor differ"
+            )
+    bc_fix_meta = None
+    if floor_k_on or lid_linear:
+        # Receipt / npz keys only when a fix is on: legacy receipts and states stay byte-identical.
+        bc_fix_meta = dict(
+            bc_fix_generation=BC_FIX_GENERATION,
+            floor_bc=floor_bc,
+            lid_bc=lid_bc,
+            floor_plane_k=(int(k_floor_pin) if floor_k_on else None),
+            floor_plane_box=(round(float(k_floor_pin) * dx, 6) if floor_k_on else None),
+        )
 
     # Elastic wave speeds & CFL (identical physical v_wall & resolution-/model-independent physical hold/unload/detach clock, R1-06/W1C-02!)
     sub_n = max(1, int(substeps_per_frame))
@@ -4003,6 +4093,16 @@ def run_am_3way_benchmark(
                                         grid_v[a, i, j, k] = va - j_vec / ma
                                         grid_v[b, i, j, k] = vb + j_vec / mb
 
+    @ti.func
+    def add_top_impulse(f, imp_t):
+        if ti.static(is_full_mpm):
+            if f < k_am:
+                ti.atomic_add(top_imp_am[None], imp_t)
+            else:
+                ti.atomic_add(top_imp_se[None], imp_t)
+        else:
+            ti.atomic_add(top_imp_se[None], imp_t)
+
     @ti.kernel
     def init_F():
         for p in range(n_pts):
@@ -4122,7 +4222,10 @@ def run_am_3way_benchmark(
             if m > m_cut_grid:
                 gv = grid_v[f, i, j, k]
                 z_node = ti.cast(k, ti.f32) * dx
-                if z_node <= z_floor_box and gv[2] < 0.0:
+                pin_floor = z_node <= z_floor_box
+                if ti.static(floor_k_on):
+                    pin_floor = k <= k_floor_pin
+                if pin_floor and gv[2] < 0.0:
                     imp_b = -m * gv[2]
                     if ti.static(is_full_mpm):
                         if f < k_am:
@@ -4132,16 +4235,22 @@ def run_am_3way_benchmark(
                     else:
                         ti.atomic_add(bot_imp_se[None], imp_b)
                     gv[2] = 0.0
-                if z_node >= z_lid and gv[2] > v_plate_z:
-                    imp_t = m * (gv[2] - v_plate_z)
-                    if ti.static(is_full_mpm):
-                        if f < k_am:
-                            ti.atomic_add(top_imp_am[None], imp_t)
+                if ti.static(lid_linear):
+                    c_lid = ti.min(ti.max(ti.cast(k, ti.f32) + 0.5 - z_lid * inv_dx, 0.0), 1.0)
+                    if c_lid > 0.0 and gv[2] > v_plate_z:
+                        add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
+                        gv[2] = v_plate_z + (1.0 - c_lid) * (gv[2] - v_plate_z)
+                else:
+                    if z_node >= z_lid and gv[2] > v_plate_z:
+                        imp_t = m * (gv[2] - v_plate_z)
+                        if ti.static(is_full_mpm):
+                            if f < k_am:
+                                ti.atomic_add(top_imp_am[None], imp_t)
+                            else:
+                                ti.atomic_add(top_imp_se[None], imp_t)
                         else:
                             ti.atomic_add(top_imp_se[None], imp_t)
-                    else:
-                        ti.atomic_add(top_imp_se[None], imp_t)
-                    gv[2] = v_plate_z
+                        gv[2] = v_plate_z
                 grid_v[f, i, j, k] = gv
 
         # 4. Multi-field nodal contact (SE-SE; plus AM-SE & AM-AM in Model 3)
@@ -4348,7 +4457,10 @@ def run_am_3way_benchmark(
             if m > m_cut_grid:
                 gv = grid_v[f, i, j, k]
                 z_node = ti.cast(k, ti.f32) * dx
-                if z_node <= z_floor_box and gv[2] < 0.0:
+                pin_floor = z_node <= z_floor_box
+                if ti.static(floor_k_on):
+                    pin_floor = k <= k_floor_pin
+                if pin_floor and gv[2] < 0.0:
                     imp_b = -m * gv[2]
                     if ti.static(is_full_mpm):
                         if f < k_am:
@@ -4358,16 +4470,22 @@ def run_am_3way_benchmark(
                     else:
                         ti.atomic_add(bot_imp_se[None], imp_b)
                     gv[2] = 0.0
-                if z_node >= z_lid and gv[2] > v_plate_z:
-                    imp_t = m * (gv[2] - v_plate_z)
-                    if ti.static(is_full_mpm):
-                        if f < k_am:
-                            ti.atomic_add(top_imp_am[None], imp_t)
+                if ti.static(lid_linear):
+                    c_lid = ti.min(ti.max(ti.cast(k, ti.f32) + 0.5 - z_lid * inv_dx, 0.0), 1.0)
+                    if c_lid > 0.0 and gv[2] > v_plate_z:
+                        add_top_impulse(f, m * c_lid * (gv[2] - v_plate_z))
+                        gv[2] = v_plate_z + (1.0 - c_lid) * (gv[2] - v_plate_z)
+                else:
+                    if z_node >= z_lid and gv[2] > v_plate_z:
+                        imp_t = m * (gv[2] - v_plate_z)
+                        if ti.static(is_full_mpm):
+                            if f < k_am:
+                                ti.atomic_add(top_imp_am[None], imp_t)
+                            else:
+                                ti.atomic_add(top_imp_se[None], imp_t)
                         else:
                             ti.atomic_add(top_imp_se[None], imp_t)
-                    else:
-                        ti.atomic_add(top_imp_se[None], imp_t)
-                    gv[2] = v_plate_z
+                        gv[2] = v_plate_z
                 grid_v[f, i, j, k] = gv
 
         # 8. G2P + advection
@@ -4780,6 +4898,7 @@ def run_am_3way_benchmark(
             platen_mach=float(platen_mach),
             cells_per_d_se=int(cells_per_d_se),
             dens_meta=dens_meta,
+            bc_fix_meta=bc_fix_meta,
         )
         state_npz_sha256 = _sha256_file_hex(saved_npz_p)
 
@@ -4944,6 +5063,8 @@ def run_am_3way_benchmark(
         receipt["dens_carried_from_gen1"] = dens_meta["dens_carried_from_gen1"]
         receipt["se_vol_frac_target"] = dens_meta["se_vol_frac_target"]
         receipt["se_vol_frac_realized"] = dens_meta["se_vol_frac_realized"]
+    if bc_fix_meta is not None:
+        receipt.update(bc_fix_meta)
     return receipt
 
 
@@ -4988,6 +5109,14 @@ def main(argv=None):
     run.add_argument("--arch", default="cuda", choices=("cpu", "cuda"))
     run.add_argument("--gpu-mem", type=float, default=18.0)
     run.add_argument("--dens-gen", default=None, help="Optional density generation from scripts/additives.py (e.g. lab20261014); omit for legacy 4.77/1.87")
+    run.add_argument(
+        "--floor-bc", default="legacy", choices=FLOOR_BC_MODES,
+        help="Floor BC: legacy (float32 node-height test, Wave 1C/1D/1E) or k_floor (host integer plane = nominal floor; integer z shift only)",
+    )
+    run.add_argument(
+        "--lid-bc", default="legacy", choices=LID_BC_MODES,
+        help="Lid BC: legacy (whole node layer at z_node >= z_lid) or linear (covered cell fraction per node layer)",
+    )
     run.add_argument("--label", default=None)
     run.add_argument("--out", type=Path)
 
@@ -5046,6 +5175,11 @@ def main(argv=None):
         return 0 if res["status"] == "U10_AM_3WAY_PASS" else 1
     if args.cmd == "RUN_3WAY":
         shift_dx = parse_grid_origin_shift_dx(args.grid_origin_shift)
+        try:
+            validate_bc_modes(args.floor_bc, args.lid_bc, shift_dx)
+        except ValueError as exc:
+            print(f"RUN_3WAY refused before any work: {exc}", file=sys.stderr)
+            return 2
         res = run_am_3way_benchmark(
             name=args.name, am_model=args.am_model, lx_um=args.lx, ly_um=args.ly, lz_um=args.lz,
             d_am_um=args.d_am, d_se_um=args.d_se, am_wt_frac=args.am_wt, n_am_target=args.n_am,
@@ -5056,6 +5190,7 @@ def main(argv=None):
             max_unload_steps=args.max_unload_steps, voxel_downsample=args.voxel_downsample,
             save_state_path=args.save_state, grid_origin_shift_dx=shift_dx, seed=args.seed,
             arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label, dens_gen=args.dens_gen,
+            floor_bc=args.floor_bc, lid_bc=args.lid_bc,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
