@@ -4,7 +4,8 @@
 > **근거** = 수정 계획 `docs/reviews/req03b_xchk_fix_plan_20261208.md` (1저자 12-08 *"권고대로하고"* = Q1–Q10 권고대로) · agy 판정 `docs/reviews/agy_review_req03b_xchk_20261208.md` (Antigravity 판정 · Codex verified 아님) · 덧붙임 `docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md` §4-5 · 등록 초안 r2 `docs/reviews/w_ad_req03_trackB_prereg_draft_20261206.md`.
 > **순서 (수정 계획 §3)** = 러너 고침 (시험 먼저) → **이 등록** → 1저자 GO → 실행.  이 문서 = 둘째 칸.
 > **러너** = `scripts/req03_trackb_pellet_runner.py` 고친 판 (커밋 `bb05dad6e` · 시험 먼저 `0e8f9b6ea` · `6c4be25de`) · 시험 = `scripts/test_req03b_rerun_runner.py` (고치기 전 32 중 29 실패 → 고친 뒤 32/32 · 가짜 LAMMPS).
-> **이 문서를 쓰며 열지 않은 것** = 54 런 팔별 강도 · 에너지 값 · CSV · 요약 JSON · dt 점검 JSON 내용 (sha256 만 셈) · 원자료 ZIP.  ⚠ 이탈 하나: 결과 README 머리 1–11 행을 열었다 (7 · 11 행에 집계 E_eff · 속도 절반 차가 있다) — 이 문서 · 코드 · 시험 어디에도 쓰지 않았다.
+> **이 문서를 쓰며 열지 않은 것** = 54 런 팔별 강도 · 에너지 값 · CSV (sha256 만 셈) · 요약 JSON · dt 점검 JSON 의 값 (sha256 · 칸 이름 · 꼴만 확인 · 값 출력 0) · 원자료 ZIP.  ⚠ 이탈 하나: 결과 README 머리 1–11 행을 열었다 (7 · 11 행에 집계 E_eff · 속도 절반 차가 있다) — 이 문서 · 코드 · 시험 어디에도 쓰지 않았다.
+> `[정정 12-09]` 첫 판 (커밋 `f0019e809`) 의 dt 핀 sha256 은 손으로 옮기다 한 글자가 빠진 63 자였다.  이 판에서 고쳤다 — 블록 · 시험은 그 값을 파일에서 계산하므로 영향 없음.  손으로 적은 고정값 넷 (dt 핀 · 옛 CSV · ZIP · 바이너리) 을 원천 (파일 · agy 증거 스크립트 · B3 결과 문서) 과 기계로 다시 대조 = 4/4 같음.
 
 ---
 
@@ -29,7 +30,7 @@
   - 런 표 = `build_54_matrix()` 그대로 (기하 3 × 12 + 민감도 16 + 속도 절반 1 + 부하–제하 1 = 54).
   - 기하 = agy 원자료 ZIP AGY_REQ03B-TRACES-1208 안의 캐시 4 (go_s101_L12 · go_s202_L12 · go_s303_L12 · go_s101_L24).  ZIP sha256 = 0d66f1cc509561d263e165d12f8be0ebbbb78b8a6aa7c0d263d9f218c9a065d7 · 캐시마다 ZIP 안 SHA256SUMS.txt 로 대조.  ZIP 에서 기하 말고 다른 파일은 읽지 않는다.  **새 충전을 만들지 않는다** (캐시가 없으면 멈춤).
   - LAMMPS 바이너리 = lmp_serial sha256 228499ff3f0e7efa6c12d0d0a7026bcd087cb0adb643d4549e89235969e6bb67 (B3 · 12-07 54 런과 같은 판 [agy METADATA 기록]).
-  - dt = 옛 점검 파일 `docs/data/req03_trackb_pellet_20261207/dt_energy_precheck.json` (sha256 0cac32cc1d34dbd47643ad6615f20ae03d74a2529372ea939085acaa8bff221) 의 chosen 값을 **그대로** 쓴다.  같은 점검을 이 바이너리에서 다시 돌려 (§3-8) 같지 않으면 멈춘다.
+  - dt = 옛 점검 파일 `docs/data/req03_trackb_pellet_20261207/dt_energy_precheck.json` (sha256 0cac32cce1d34dbd47643ad6615f20ae03d74a2529372ea939085acaa8bff221) 의 chosen 값을 **그대로** 쓴다.  같은 점검을 이 바이너리에서 다시 돌려 (§3-8) 같지 않으면 멈춘다.
   - 부하–제하 런의 당김 변형 = 옛과 같은 규칙 (S101_Cmean_A1 의 결과로 AUTO).
 - **더하는 런** (54 와 섞지 않는다):
   - 문법 점검 1 런 (245 구 격자 · 0.002 당긴 뒤 제하 · 800 걸음) — 이 바이너리에서 기록 줄 · 제하 블록 · 파서가 도는지만 본다.  결과 아님.
@@ -98,7 +99,7 @@
 ### 3-4. 100 걸음 결합 기록 · 압축 파단 · engpot · 분리 · 장부 (등록 r2 §3-4 · P2-03 · REQ3-03)
 
 - 파단 = 앞 기록에 있고 이번 기록에 없는 결합 · 파단 걸음 = 이번 기록 걸음 · **압축 = 앞 기록의 dist < r0**.  옛 400 걸음 dump 는 그대로 (옛 칸).
-- 칸: `n_broken` · `n_broken_compression` · `frac_broken_compression` · `first_break_compression` · `reappearing_bonds` (BPM 결합은 다시 생기지 않는다 → 0 이어야 한다) · `sigma_init_tension_only_reg_MPa`.
+- 칸: `n_broken` · `n_broken_compression` · `frac_broken_compression` · `first_break_compression` · `reappearing_bonds` (BPM 결합은 다시 생기지 않는다 → 0 이 기대 · 0 이 아니면 기술 표지 · 보고 · 러너가 막지는 않는다) · `sigma_init_tension_only_reg_MPa`.
 - engpot 상태 = missing (열 없음) · nonfinite · all_zero · ok.
 - **분리 (등록)** = 정점 뒤 첫 100 걸음 기록에서 위 ↔ 아래 결합 경로 0 ∧ σ_zz(그 걸음 pre 줄) < 1 % σ_peak.  (실행 정의는 런 끝 결합으로 경로를 봤다.)
 - **G_GB_reg** = Σ (분리까지 파단한 결합의 앞 기록 engpot) / A_proj · engpot ok ∧ 분리 ok 일 때만 · 아니면 N/A (사유 칸).  실행 정의 G_GB (Σ W_sep · A_b = 입력 에너지의 메아리) 는 "G_GB" 라 부르지 않는다 (덧붙임 §4-2).
@@ -156,7 +157,7 @@
 |---|---|
 | 런 하나의 LAMMPS rc ≠ 0 · trace 파싱 실패 · 원 출력 빠짐 · 러너 예외 | `<out>/registered/<run_id>.failed.json` (사유만) · 다른 런은 계속 · 끝 표지 = RERUN_PARTIAL.json |
 | 다시 제출 (`start`) | 끝난 런은 건너뛴다 (주 JSON + registered + SHA256SUMS 셋 다 있을 때만 끝) · 실패 런만 다시 |
-| 같은 런이 두 번 실패 | 그 런은 멈춤 · 보고 (1저자) |
+| 같은 런이 두 번 실패 (두 번째 `start` 뒤) | 더 제출하지 않는다 · 보고 (1저자) — [관찰] 러너는 실패 횟수를 세지 않는다 · 이 규칙은 절차다 |
 | 문법 점검 실패 | engpot 을 빼고 한 번 다시 (Q3) → 통과면 54 런을 engpot 없이 (G_GB_reg = N/A · `engpot_recorded` 거짓) · 또 실패면 멈춤 |
 | 결정성 쌍 다름 | 런은 끝까지 · §5 처리 |
 | 부하–제하 런의 바탕 런 (S101_Cmean_A1) 실패 | 부하–제하 런 = 의존 실패로 적고 돌리지 않음 |
@@ -174,6 +175,7 @@
 - `<out>/registered/RERUN_DONE.json` (주 54/54 · 보조 2/2 · 실패 0) · `<out>/registered/determinism_check.json` · `<out>/registered/dt_pin_check.json` · `<out>/fixture/grammar_fixture_result.json` · 런마다 `<out>/raw/<run_id>/SHA256SUMS`.
 - `bundle` 로 만든 작은 묶음 (rr_receipt.tgz · 원 덤프 제외) 의 sha256 을 기록 → 리포 반입 (자리 = 1저자 · Q10).
 - 원 덤프는 ibb 에 둔다 (보관 기간 = 1저자).
+- 등록 r2 §3-5 구현 확인 (같은 기하 · 배치만 다른 팔의 E_eff 차 ≤ 0.5 %) = 원 요약 칸 `E_eff_invariance_pass_le_0p5pct` 그대로 셈 · 넘으면 구현 결함 표지 (보고 · 1저자 · 값은 §9 순서대로 연다).
 
 ## 9. 값 여는 순서
 
