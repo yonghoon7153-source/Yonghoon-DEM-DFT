@@ -20724,46 +20724,66 @@
   {
    "id": "MB2RS-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-RES-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-RES-1209 · 리뷰 핀 d295f1465 · 12-09 반입 5fae3b134 = agy 커밋 39b9a4c64 와 stable patch-id d60d4013cbf2 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_res_20261209.md",
    "title": "판독 README (docs/data/mixer_b2_readout_400600_20261209/README.md) §3 L50 · L52 — '(경계 걸침)' · 손실 복원 (▯) 을 묵시 생략하고, 두 방향 동시 조건용 문장 '실질' / '설계 실질 변화를 뒷받침한다' 를 단일 지표에 적용",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구 고침 (등록 문장 셋 = 실질 · 경계 걸침 · 0 포함 에 맞춤 · 요청서 §4 (나) · (다) 의 답) · 1저자 12-09 *\"다 권고대로\"* 뒤 조수 작업"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구 고침 (등록 문장 셋 = 실질 · 경계 걸침 · 0 포함 에 맞춤 · 요청서 §4 (나) · (다) 의 답) · 1저자 12-09 *\"다 권고대로\"* 뒤 조수 작업 · 12-09 고침 (1저자 \"다 권고대로\" · README 문구만 · 숫자 · 판정 그대로 · 조수 커밋 = 같은 SHA 로 작업 가지에 올림) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "67878c1fe",
+   "evidence_tests": [
+    "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "docs/reviews/agy_mxb2_res_evidence_20261209/verify_mxb2_res.py"
+   ]
   },
   {
    "id": "MB2RS-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-RES-P2-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-RES-1209 · 리뷰 핀 d295f1465 · 12-09 반입 5fae3b134 = agy 커밋 39b9a4c64 와 stable patch-id d60d4013cbf2 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_res_20261209.md",
    "title": "판독 README §6 (옮길 때 떼지 않는다) 의 필수 한정 넷 누락 — NP 1 / NP 20 회전 메시 위상 · 겹침 대조 출처, 좌표 · 반경 정밀도 범위 ≠ 시드 불확실성, --count-rule observer 의존 + SELF-70, B2S3C '회수 시점 이탈' 표기",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README §6 에 한정 넷 추가"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README §6 에 한정 넷 추가 · 12-09 고침 (1저자 \"다 권고대로\" · README 문구만 · 숫자 · 판정 그대로 · 조수 커밋 = 같은 SHA 로 작업 가지에 올림) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "67878c1fe",
+   "evidence_tests": [
+    "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "docs/reviews/agy_mxb2_res_evidence_20261209/verify_mxb2_res.py"
+   ]
   },
   {
    "id": "MB2RS-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-RES-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-RES-1209 · 리뷰 핀 d295f1465 · 12-09 반입 5fae3b134 = agy 커밋 39b9a4c64 와 stable patch-id d60d4013cbf2 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_res_20261209.md",
    "title": "판독 README §1 L13 '일반 파일 8 개' ↔ 실제 out.tgz / out/ 9 개 (out/SHA256SUMS 포함)",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = 숫자 고침"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = 숫자 고침 · 12-09 고침 (1저자 \"다 권고대로\" · README 문구만 · 숫자 · 판정 그대로 · 조수 커밋 = 같은 SHA 로 작업 가지에 올림) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "67878c1fe",
+   "evidence_tests": [
+    "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "docs/reviews/agy_mxb2_res_evidence_20261209/verify_mxb2_res.py"
+   ]
   },
   {
    "id": "MB2RS-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-RES-P3-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-RES-1209 · 리뷰 핀 d295f1465 · 12-09 반입 5fae3b134 = agy 커밋 39b9a4c64 와 stable patch-id d60d4013cbf2 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_res_20261209.md",
    "title": "판독 README §2 L30 — --count-rule registered3 이면 'TECH 로 빠져' 는 부정확 (실제 status=OK · eligible=false · eligibility_code=count_rule → 짝 MISSING · NEED_THREE_VALID_SEEDS)",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = 문구 고침"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = 문구 고침 · 12-09 고침 (1저자 \"다 권고대로\" · README 문구만 · 숫자 · 판정 그대로 · 조수 커밋 = 같은 SHA 로 작업 가지에 올림) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "67878c1fe",
+   "evidence_tests": [
+    "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "docs/reviews/agy_mxb2_res_evidence_20261209/verify_mxb2_res.py"
+   ]
   },
   {
    "id": "MB2RS-P303",
@@ -20790,13 +20810,18 @@
   {
    "id": "W1ES0-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1E-S0-P2-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1E-S0-1209 · 리뷰 핀 d295f1465 · 12-09 반입 35b075492 = agy 커밋 76034707a 와 stable patch-id f37d41353c19 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1e_s0_20261209.md",
    "title": "단계 0 README L43–46 — (x, y) 복셀화 몫 +0.0722 를 무조건 '반대 부호' · 창 몫 0.477 로 적음 · ④ 역순 분해 (T4x = 6.9506) 에서는 (x, y) 몫 −0.0672 (같은 부호) · 창 몫 0.158 · ④ 창×xy 상호작용 −0.1394 = 나누는 순서에 기댐 (동역학 몫 −0.3008 우세 · 행 4 는 모든 순서에서 불변)",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구를 순서 의존 한정으로 고침 (요청서 (나) 의 답 · 위상 먼저 나누면 16 % 와 같은 결)"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구를 순서 의존 한정으로 고침 (요청서 (나) 의 답 · 위상 먼저 나누면 16 % 와 같은 결) · 12-09 고침 (1저자 \"다 권고대로\" · 단계 0 README 문구만 · 도구 · 숫자 그대로 · 조수 커밋을 cherry-pick -x) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "6b843c51b",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1e_stage0_20261209/README.md",
+    "docs/reviews/agy_w1e_s0_evidence_20261209/verify_w1e_s0.py"
+   ]
   },
   {
    "id": "W1ES0-P301",
@@ -20812,13 +20837,38 @@
   {
    "id": "W1ES0-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1E-S0-P3-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1E-S0-1209 · 리뷰 핀 d295f1465 · 12-09 반입 35b075492 = agy 커밋 76034707a 와 stable patch-id f37d41353c19 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1e_s0_20261209.md",
    "title": "단계 0 README 표기 정밀화 셋 — '창 몫 < ½' → '|창 몫| / |Δ_total| < ½' · 'RSS 7.8 GB' → self 7.84 GB / child 7.86 GB · 'C0 ↔ C4 rgb0' → ANZ_EXTRA_KEYS 4 키 제외 일치",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구 고침"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = README 문구 고침 · 12-09 고침 (1저자 \"다 권고대로\" · 단계 0 README 문구만 · 도구 · 숫자 그대로 · 조수 커밋을 cherry-pick -x) — Antigravity 판정의 지적 · Codex verified 아님 · 닫힘 확인 = 다음 agy 반박 때.",
+   "claimed_fixed_sha": "6b843c51b",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1e_stage0_20261209/README.md",
+    "docs/reviews/agy_w1e_s0_evidence_20261209/verify_w1e_s0.py"
+   ]
+  },
+  {
+   "id": "SELF-229",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "claude (조수 · 12-09 W_ad 트랙 B 반박 요청서를 쓰며 등록과 러너를 대조)",
+   "opened_in": "docs/reviews/agy_req03b_rerun_request_20261209.md",
+   "title": "트랙 B 재실행 러너의 문법 점검 (run_grammar_fixture) 이 engpot 열이 모두 0 (all_zero) 이어도 통과로 둔다 — 등록 §3-4 '문법 점검 런이 열 존재 · 유한 · 0 아님을 먼저 본다' · §6 'engpot_recorded 거짓' 과 어긋남 (G_GB_reg 가 N/A 로 끝나는 것은 같음)",
+   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 3 으로 넣음 · bpm 결합의 single() 이 0 을 돌려줄 수 있다는 것은 [추정 · 기억 · 대조 필요] · 처분 = agy 반박 판정 뒤 agy 실무가 시험 먼저로 (등록 문장 또는 러너 중 하나를 맞춤 · 결과 전) · 1저자 GO 전에 닫는다."
+  },
+  {
+   "id": "SELF-230",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "claude (조수 · 12-09 W_ad 트랙 B 반박 요청서를 쓰며 블록을 읽음)",
+   "opened_in": "docs/reviews/agy_req03b_rerun_request_20261209.md",
+   "title": "트랙 B 재실행 ibb 블록에 sinfo 확인 줄과 watch 감시 줄이 없다 (ibb 규칙 docs/ibb_gpu_20261203/README.md §13 의 3 · 5) · bundle 이 fixture_no_engpot/ 를 넣지 않는다 (engpot 없이 간 경우 결과가 묶음에 없음)",
+   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 11 (나) · (바) 로 넣음 · 처분 = agy 반박 판정 뒤 agy 실무가 블록 생성기 고침 (시험 먼저 · --check · 새 md5) · 1저자 GO 전에 닫는다."
   }
  ]
 }

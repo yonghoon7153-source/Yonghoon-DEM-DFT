@@ -1,11 +1,12 @@
 # [agy 반박 리뷰 요청] W1E-RII-1209 — 수영 3D Wave 1E 길 (ii) 생산자 벽 BC 고침 (바닥 `k_floor` · 뚜껑 (a) `linear`) (2026-12-09)
 
 - 요청 ID = `W1E-RII-1209` · 받는 쪽 = agy 반박 창 (독립) · 반박 리뷰 (diff · 시험 · 네가 만든 작은 반례) + 숫자 교차검증.
-- 리뷰 핀 = `<PIN>` (이 요청서가 든 커밋 · 메인이 작업 가지에 올린 뒤 채운다) · 가지 `claude/sdcp-dem-manuscript-si-pqwtv8` (서브 세션 작업 가지 · 인계 `docs/handoff_to_subsession_20261209.md`) · 동결 가지 `claude/stoic-knuth-NObVQ` = `17bf4b330`.  핀 뒤에 바뀐 파일은 보지 않는다.
+- 리뷰 핀 = 가지 `claude/sdcp-dem-manuscript-si-pqwtv8` (서브 세션 작업 가지 · 인계 `docs/handoff_to_subsession_20261209.md` → 12-09 오후 agy 실무 인계 `docs/handoff_subsession_to_agy_20261209.md`) 의 커밋 — 이 요청서와 리뷰 대상이 모두 들어 있는 커밋 · SHA 는 1저자가 붙여 넣는 첫 프롬프트에 적는다 (아래 명령의 `<PIN>` = 그 SHA) · 동결 가지 `claude/stoic-knuth-NObVQ` = `17bf4b330`.  핀 뒤에 바뀐 파일은 보지 않는다.
 - 지위 = 개발 자료 · 판정 아님 (`physics_result` · `stage3_go` · `three_dimensional_go` = false).  고침은 새 인자 뒤 (기본 끔) 이고, 고침을 켠 런 = 새 코드 세대 (영수증 `bc_fix_generation`) 다.  Wave 1C · 1D · 1E 기록 · 판정 · 숫자는 그대로다.
 - 1저자 12-09: 길 (ii) (커밋 `66c2349de` · 바닥 + 뚜껑 (a) 먼저 · 시험 먼저) → 고침 반입 (`692d896d0`) → *"다 권고대로"* = 뚜껑은 (a′) (넓거나 매끈한 경사) 를 같은 작은 CPU 침대에서 먼저 견주고 (b) (두 단 속도 + 압력 유지) 는 그 뒤 · Wave 1F 의 나머지 질문은 등록 초안 때 (보고 README §10-1).  리뷰는 그 결정을 바꿀 만한 것이 있으면 적는다 — 결정은 1저자 몫이다.
 - **리뷰 대상 diff = `66c2349de..662634c3d` 의 생산자** (`scripts/suyoung_3d_am_benchmark.py` · +155 / −20 줄 · 생산자 sha256 3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107 → 00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0).  ⚠ 핀의 생산자는 그 뒤 (a′) 경사 인자 (`--lid-ramp-cells` · `--lid-ramp-shape` · 기본 끔 · 이 요청서와 같은 묶음) 까지 더한 판이다 — 핀의 생산자 sha256 = 452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a.  (a′) 자체 (물리 · 비교 계획 README §11) 는 이 요청 범위 밖이고, 그 추가가 legacy · (a) 경로를 바꾸지 않았는지만 보조로 본다 (Q9).
 - HOLD = 보고 숫자나 주장 (바닥 고침이 옳다 · 기본 끔 = 옛 바이트 · 뚜껑 (a) = 작아지고 옮겨졌을 뿐 · 대가) 이 바뀌는 새 P1 만.  P2 · P3 = 알려진 한계.
+- **Codex 반박 창 = 지금은 보내지 않는다** (1저자 12-09 오후 *"codex는 지금 토큰이 안열려서 내가 나중에 하라고 할때 하라고"*) — 1저자가 하라고 할 때만 같은 요청서를 보낸다 (그때 판정문 · 증거 · 가지 · ZIP 이름의 `agy` 자리 = `codex` · 서로의 판정문은 열지 않는다).
 - ⚠ **독립성 한정 (짧게)**: 고침 · 시험 · 비트 증명 · README = Claude 조수 (Codex 아님 · agy 아님).  고침의 계기는 agy W1E-HOLD-1208 의 지적 (원장 `W1EH-P101` 바닥 · `W1EH-P102` 뚜껑 · 판정문 `docs/reviews/agy_review_wave1e_hold_plan_20261208.md`) 이다 — 같은 앱의 앞선 판정이 찾은 결함을 고친 것을 같은 앱이 다시 본다.  판정문 첫머리에 이 한정을 적어 달라.  원장에는 agy 표지로 적는다 (Codex verified 아님).
 - **열지 말 것** = Rint σ (verdict_results.json) · 다른 리뷰어의 판정문.
 
