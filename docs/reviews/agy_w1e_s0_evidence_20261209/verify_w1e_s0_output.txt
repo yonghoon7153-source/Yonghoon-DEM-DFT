@@ -1,0 +1,101 @@
+W1E-S0-1209 INDEPENDENT VERIFICATION
+========================================================================
+
+[V1] INTEGRITY, REPORT REPRODUCTION, CASES, HYGIENE
+  sha256 labpc_receipt : match=True (294b6350d2f32ac71daf71721a2da3537132de1047a5c58af0f36ceece8aa114)
+  sha256 ibb_receipt   : match=True (bc335b87f5c6764e5b847e094072fece40fc8362ca14e4d9bd65d26c9107dfeb)
+  sha256 stage0_report : match=True (a0a7a84a0dc57891adfc6d8bb303ba85a2ff7b11f9a071b82758ca8120e4d16e)
+  sha256 tool          : match=True (9fecfb2efcfcd1b4d91f362e285b402861cd53c56fd5b57397d58435da930924)
+  sha256 bm            : match=True (3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107)
+  sha256 s3d           : match=True (3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22)
+  evidence stage0_report.json byte_equal_committed=True
+  REPORT cli rerun: rc=0 lf_norm_byte_equal=True
+  _write_json_atomic newline_lf_explicit=False (tmp.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False) + "\n", encoding="utf-8"))
+  CASES labpc: n_cases=80 n_anz=12 case_plan_eq=True registry_eq=True
+  CASES ibb  : n_cases=13 n_anz=0 case_plan_eq=True registry_eq=True
+  stage0_dir hygiene scan: files=4 CR=0 HYGIENE_HITS=0
+
+[V2] INDEPENDENT ARMS RECONSTRUCTION & C0 REPRODUCTION (8/8)
+  ① w1e_m3_mu25_v0025_8c_s101: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=4 nz=(rec:86,floor:86,real:86)
+  ② w1e_m3_mu25_v00125_8c_s101: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=4 nz=(rec:86,floor:85,real:86)
+  ③ w1e_m3_mu25_v0025_10c_s101: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=5 nz=(rec:107,floor:106,real:107)
+  ④ w1e_m3_mu25_v0025_8c_sh05: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=4 nz=(rec:86,floor:85,real:86)
+  ⑤ w1e_m3_mu25_v0025_8c_s202: exact13=True tau_d=0.000 sig_d=0.000000 full_canon=True k_f32=4 nz=(rec:85,floor:84,real:85)
+  ⑥ w1e_m3_mu25_v0025_8c_s303: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=4 nz=(rec:86,floor:85,real:86)
+  ⑦ w1e_m3_mu25_v0025_6c_s101: exact13=True tau_d=0.0000 sig_d=0.000000 full_canon=True k_f32=2 nz=(rec:66,floor:65,real:67)
+  ⑧ w1e_m3_mu00_v0025_8c_s101: exact13=True tau_d=0.0000 sig_d=0.00000 full_canon=True k_f32=4 nz=(rec:85,floor:84,real:85)
+  reconstructed ARMS canon_sha256 == registered registry_sha256: True (95551af220120dea2613294a4439d6a83f4208f2df3f5a4febb7e4f343a5c058)
+  C0 8/8 direct match against return_399839/out/*.json: True
+
+[V3] TECHNICAL GATES (C1R, C0<->C4, INPUTS, CASES, C4 12/12)
+  C1R: arm=w1e_m3_mu25_v0025_8c_s101 shift=[1, 1] n_cells=2201600 n_mismatch=0 tau_d=0.0 sig_d=0.0 status=EXACT
+  labpc: status=DONE rc=0 stop=0 flags=0 reg_overridden=False prod_ok=True inputs_4_4_ok=True computed=72 same_as=8 fv_conv=72/72 errs=0 time=[2026-12-08T17:25:01Z..2026-12-08T22:14:39Z] sec=17378.4 rss_mb=(self:7838.7,child:7856.8)
+  ibb  : status=DONE rc=0 stop=0 flags=0 reg_overridden=False prod_ok=True inputs_4_4_ok=True computed=9 same_as=4 fv_conv=9/9 errs=0 time=[2026-12-08T17:20:45Z..2026-12-08T17:31:54Z] sec=668.9 rss_mb=(self:4043.5,child:49.4)
+  C4 C4__w1e_m3_mu25_v0025_8c_s101__rgb0: rc=0 fv_conv=True iters=1024 rel_res=9.9e-07 flux_imb=5.3e-05 tau2=7.3205 r_gb=0.0
+  C4 C4__w1e_m3_mu25_v0025_8c_s101__rasr3e6_sig03: rc=0 fv_conv=True iters=1769 rel_res=9.6e-07 flux_imb=7.6e-05 tau2=21.8485 r_gb=7.2
+  C4 C4__w1e_m3_mu25_v0025_8c_s101__rasr3e6_sig10: rc=0 fv_conv=True iters=2538 rel_res=9.7e-07 flux_imb=0.000138 tau2=54.7399 r_gb=24.0
+  C4 C4__w1e_m3_mu25_v00125_8c_s101__rgb0: rc=0 fv_conv=True iters=967 rel_res=1e-06 flux_imb=3.9e-05 tau2=6.8309 r_gb=0.0
+  C4 C4__w1e_m3_mu25_v00125_8c_s101__rasr3e6_sig03: rc=0 fv_conv=True iters=1591 rel_res=1e-06 flux_imb=8.3e-05 tau2=20.191 r_gb=7.2
+  C4 C4__w1e_m3_mu25_v00125_8c_s101__rasr3e6_sig10: rc=0 fv_conv=True iters=2215 rel_res=1e-06 flux_imb=3.7e-05 tau2=50.3693 r_gb=24.0
+  C4 C4__w1e_m3_mu25_v0025_10c_s101__rgb0: rc=0 fv_conv=True iters=1379 rel_res=9.7e-07 flux_imb=1.3e-05 tau2=6.6821 r_gb=0.0
+  C4 C4__w1e_m3_mu25_v0025_10c_s101__rasr3e6_sig03: rc=0 fv_conv=True iters=2359 rel_res=9.4e-07 flux_imb=2.8e-05 tau2=21.2436 r_gb=9.0
+  C4 C4__w1e_m3_mu25_v0025_10c_s101__rasr3e6_sig10: rc=0 fv_conv=True iters=3396 rel_res=9.9e-07 flux_imb=0.00049 tau2=53.9401 r_gb=30.0
+  C4 C4__w1e_m3_mu25_v0025_8c_sh05__rgb0: rc=0 fv_conv=True iters=963 rel_res=9.6e-07 flux_imb=2.5e-05 tau2=6.8834 r_gb=0.0
+  C4 C4__w1e_m3_mu25_v0025_8c_sh05__rasr3e6_sig03: rc=0 fv_conv=True iters=1723 rel_res=9.9e-07 flux_imb=5.8e-05 tau2=20.6092 r_gb=7.2
+  C4 C4__w1e_m3_mu25_v0025_8c_sh05__rasr3e6_sig10: rc=0 fv_conv=True iters=2524 rel_res=9.9e-07 flux_imb=3e-06 tau2=51.7603 r_gb=24.0
+  C4 summary: rc0_conv=12/12 c0_vs_rgb0_eq=4/4 max_iters=3396(<5000) max_rel_res=1e-06
+
+[V4] INDEPENDENT SHARES, ROUTE RULE, ORDER SENSITIVITY
+  T1  : tau2=7.3205 z0=4.0 nz=86 top=90.0 shift=['0', '0']
+  T4  : tau2=6.8834 z0=4.5 nz=86 top=90.5 shift=['0', '0']
+  T4w : tau2=7.0919 z0=4.0 nz=86 top=90.0 shift=['0', '0']
+  T4wx: tau2=7.0197 z0=4.0 nz=86 top=90.0 shift=['-0.5', '-0.5']
+  T1w : tau2=7.3111 z0=4.5 nz=86 top=90.5 shift=['0', '0']
+  T1x : tau2=7.421 z0=4.0 nz=86 top=90.0 shift=['0.5', '0.5']
+  T4x : tau2=6.9506 z0=4.5 nz=86 top=90.5 shift=['0.5', '0.5']
+  Order A (registered: win->xy on A4): dtot=-0.4371 win=-0.2085 (0.477008) xy=0.0722 dyn=-0.3008 sum_eq=True route=ROUTE_I_OR_II_FIRST_AUTHOR matches_report=True
+    checks: win_chk=-0.0094 xy_chk=0.1005 int_win=-0.1991 int_xy=-0.0283
+    threshold margin: |win_A| - 0.5|dtot| = -0.01005 tau2 (0.5|dtot|=0.21855)
+  Order B (reverse xy->win on A4; assumes 1-cell roll on A4): win=-0.0691 (0.158087) xy=-0.0672 dyn=-0.3008 sum_eq=True route=ROUTE_I_OR_II_FIRST_AUTHOR
+  Pure A4 (window x xy) interaction: win_A - win_B = -0.1394, xy_A - xy_B = 0.1394
+  Shapley on A4 (assumes 1-cell roll on A4): win=-0.1388 (0.317547) xy=0.0025 dyn=-0.3008 sum_eq=True route=ROUTE_I_OR_II_FIRST_AUTHOR
+
+[V5] INDEPENDENT DERIVED TABLES & EVALUATOR DIRECT MATCH
+  tau2_by_rule exact_eq: labpc=True ibb=True
+  ibb_tbl ⑤ w1e_m3_mu25_v0025_8c_s202: rec=5.738 top_floor=5.7554 (+0.30%) real_floor=5.738 (+0.00%)
+  ibb_tbl ⑥ w1e_m3_mu25_v0025_8c_s303: rec=5.8096 top_floor=5.8376 (+0.48%) real_floor=5.8096 (+0.00%)
+  ibb_tbl ⑦ w1e_m3_mu25_v0025_6c_s101: rec=10.1295 top_floor=10.1765 (+0.46%) real_floor=10.0664 (-0.62%)
+  ibb_tbl ⑧ w1e_m3_mu00_v0025_8c_s101: rec=5.9897 top_floor=6.032 (+0.71%) real_floor=5.9897 (+0.00%)
+  pairs exact_eq (labpc & report): True
+  C1 w1e_m3_mu25_v0025_8c_s101: min=7.1911 max=7.5884 range=0.3973 cv=1.2708%
+  C1 w1e_m3_mu25_v0025_8c_sh05: min=6.8834 max=7.1521 range=0.2687 cv=1.0172%
+  C1 w1e_m3_mu25_v00125_8c_s101: min=6.7452 max=7.0471 range=0.3019 cv=1.2017%
+  C1 w1e_m3_mu25_v0025_10c_s101: min=6.5355 max=6.7951 range=0.2596 cv=1.0691%
+  c1 exact_eq (labpc & report): True
+  seeds 4-rules exact_eq=True  mu00 4-rules exact_eq=True
+  3level[receipt]: d68=-2.8090 d810=-0.6384 R=4.400063 rel68=0.383717 rel810=0.095539 exact_eq=True
+  3level[real_floor]: d68=-2.7459 d810=-0.6384 R=4.301222 rel68=0.375097 rel810=0.095539 exact_eq=True
+  direct match vs eval_all_399839.json: all_true=True {'qs': True, 'refine': True, 'shift': True, 'three_R': True, 'three_68': True, 'three_810': True, 'seeds_stats': True, 'seeds_log': True, 'mu00': True}
+
+[V6] ADVERSARIAL REFUSAL TESTS ON REPORT CLI
+  TEST_ONLY_registry_overridden_same_sha    : rc=0 status=OK refusal=[]
+  both_tool_sha_tampered_equally            : rc=0 status=OK refusal=[]
+  case_plan_sha256_tampered                 : rc=0 status=OK refusal=[]
+  producer_sha256_tampered_ok_true          : rc=0 status=OK refusal=[]
+  inputs_sha256_after_tampered              : rc=0 status=OK refusal=[]
+  derived_shares_tampered_results_intact    : rc=0 status=OK refusal=[]
+
+[V7] PRE-RESULT TIMELINE & DIFF CHECK
+  tool diff 046fddd79..d295f1465: EMPTY
+  reg  diff 046fddd79..d295f1465 (numstat): 3	0	docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/stage0_registration_20261208.md
+  commit 2429786d1 (tests_first         ): author=2026-12-08T16:31:04Z committer=2026-12-08T16:51:28Z
+  commit 046fddd79 (reg_tool_blocks     ): author=2026-12-08T16:51:28Z committer=2026-12-08T17:05:03Z
+  commit 8defa7c5c (intake_record       ): author=2026-12-08T17:13:18Z committer=2026-12-08T17:13:18Z
+  commit 6e34606d0 (K1_K5_decision_start): author=2026-12-08T17:29:26Z committer=2026-12-08T17:29:26Z
+  commit 9a5a9a0bf (ibb_receipt_intake  ): author=2026-12-08T17:42:06Z committer=2026-12-08T17:42:06Z
+  commit 082ed2d4e (hit2_receipt_report ): author=2026-12-09T00:11:06Z committer=2026-12-09T00:11:06Z
+  commit 66c2349de (route_ii_decision   ): author=2026-12-09T00:14:03Z committer=2026-12-09T00:14:03Z
+  ibb  run_utc=[2026-12-08T17:20:45Z .. 2026-12-08T17:31:54Z]
+  hit2 run_utc=[2026-12-08T17:25:01Z .. 2026-12-08T22:14:39Z]
+
+ALL_CHECKS_DONE
