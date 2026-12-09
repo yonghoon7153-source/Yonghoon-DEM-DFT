@@ -254,7 +254,7 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         d = json.loads(p.stdout)
         self.assertEqual(d.get("particle_am_status"), "QUARANTINED_COAT3A1_P1_01")
 
-        # Missing key in evaluate_contact_cal_6arms -> CONTACT_CAL_HOLD instead of KeyError
+        # Missing key in evaluate_contact_cal_6arms -> CONTACT_CAL_HOLD instead of KeyErro
         ev_miss = s3a.evaluate_contact_cal_6arms({})
         self.assertEqual(ev_miss["verdict"], "CONTACT_CAL_HOLD")
         self.assertEqual(len(ev_miss["missing_arms"]), 6)
@@ -442,7 +442,7 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, cum_D_coh=-1.0), is_arm_b=False)["pass"])
         self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, max_identity_rel_residual=1e-9), is_arm_b=False)["pass"])
 
-        # Missing arms -> fail-closed 3A1_HOLD without KeyError
+        # Missing arms -> fail-closed 3A1_HOLD without KeyErro
         ev_empty = s3a.evaluate_stage3a1_suite({})
         self.assertEqual(ev_empty["verdict"], "3A1_HOLD")
         self.assertEqual(len(ev_empty["missing_arms"]), 11)
@@ -458,6 +458,9 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
             fake[sp["arm_id"]] = {
                 "arm_id": sp["arm_id"],
                 "status": "COMPLETE",
+                "cells": sp["cells"],
+                "mu": sp["mu"],
+                "dt_eff": sp["dt_eff"],
                 "w_ad": sp["w_ad"],
                 "sigma_c": sp["sigma_c"],
                 "contact_mode": sp["contact_mode"],
@@ -506,6 +509,151 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         prereg_txt = (REPO / "docs/reviews/coating_stage3a1_prereg_draft_20261209.md").read_text(encoding="utf-8")
         self.assertNotIn("미구현 (`COAT3A1-R2-1209`", prereg_txt)
         self.assertNotIn("22f63743cb78ed93f8ca25635385f3a78b1cab02f64610dafc5294bd1316eb88", prereg_txt)
+
+    def test_IMPL2_hardening_P2_01_P2_02_P3_01_P3_02(self) -> None:
+        """COAT3A1-IMPL2 P2-01..02 & P3-01..02: W0 missing/None JSON safety, 11-arm spec & cache checks, cat mono, NaN guards."""
+        base_ledger = {
+            "max_w_b": 1e-5,
+            "max_Pi": 0.0,
+            "sum_pos_subproj": 0.0,
+            "d_xfer_sign_ok": True,
+            "d_pl_sign_ok": True,
+            "d_coh_sign_ok": True,
+            "cum_D_coh": 1e-8,
+            "max_identity_rel_residual": 1e-15,
+        }
+        specs = s3a.build_stage3a1_specs()
+        theta_by_w = {0.0: 0.0, 1e-4: 0.0, 3e-4: 6.0, 1e-3: 10.0, 3e-3: 14.0, 1e-2: 18.0}
+
+        def make_valid_fake() -> dict[str, dict]:
+            out: dict[str, dict] = {}
+            for sp in specs:
+                w_s = sp["w_star"]
+                th = theta_by_w[w_s]
+                cat = "SEPARATED" if w_s <= 1e-4 else "ATTACHED"
+                out[sp["arm_id"]] = {
+                    "arm_id": sp["arm_id"],
+                    "status": "COMPLETE",
+                    "cells": sp["cells"],
+                    "mu": sp["mu"],
+                    "dt_eff": sp["dt_eff"],
+                    "w_ad": sp["w_ad"],
+                    "sigma_c": sp["sigma_c"],
+                    "contact_mode": sp["contact_mode"],
+                    "min_j_bn": 0.0,
+                    "e_tot_release_start": 2.5e-6,
+                    "L_c_jn": 0.05,
+                    "L_c_theta": 0.055,
+                    "adhesion": {"n_sub": sp["n_sub"], "sigma_c_over_sigma_y": sp["sigma_c_over_sigma_y"]},
+                    "separation": {"outcome_category": cat},
+                    "gate_Gtheta": {"pass": (w_s == 0.0)},
+                    "ledger_summary": dict(base_ledger),
+                    "theta_react_hold_free_end_deg": {"eps_half": th * 0.9, "eps": th, "eps_double": th * 1.1},
+                    "theta_react_hold_free_tail_median_deg": {"eps_half": th * 0.9, "eps": th, "eps_double": th * 1.1},
+                }
+            return out
+
+        # P2-01 (a): missing theta_react_hold_free_end_deg on W0 -> 3A1_HOLD + valid allow_nan=False JSON
+        f_miss = make_valid_fake()
+        f_miss["S3A1_C36_MU50_W0_SC05"].pop("theta_react_hold_free_end_deg")
+        ev_miss = s3a.evaluate_stage3a1_suite(f_miss)
+        self.assertEqual(ev_miss["verdict"], "3A1_HOLD")
+        self.assertFalse(ev_miss["gates"]["G1-NEG"])
+        self.assertIsNone(ev_miss["details"]["G1-NEG"]["theta_react_eps_deg"])
+        json.dumps(ev_miss, allow_nan=False)
+
+        # P2-01 (b): explicit None on W0 theta_react_hold_free_end_deg["eps"] -> no TypeError, valid JSON
+        f_none = make_valid_fake()
+        f_none["S3A1_C36_MU50_W0_SC05"]["theta_react_hold_free_end_deg"] = {"eps_half": None, "eps": None, "eps_double": None}
+        ev_none = s3a.evaluate_stage3a1_suite(f_none)
+        self.assertEqual(ev_none["verdict"], "3A1_HOLD")
+        self.assertFalse(ev_none["gates"]["G1-NEG"])
+        self.assertIsNone(ev_none["details"]["G1-NEG"]["theta_react_eps_deg"])
+        json.dumps(ev_none, allow_nan=False)
+
+        # P2-02 (a): forged receipts across all 11 arms (cells, contact_mode, w_ad, mu, n_sub, dt_eff) -> 3A1_HOLD
+        f_forge = make_valid_fake()
+        f_forge["S3A1_C24_MU50_W3e3_SC05"]["cells"] = 36
+        f_forge["S3A1_C24_MU50_W3e3_SC05"]["contact_mode"] = "particle_am"
+        f_forge["S3A1_C36_MU50_W1e2_SC05"]["w_ad"] = 0.0
+        f_forge["S3A1_C36_MU50_W1e2_SC05"]["mu"] = 0.0
+        f_forge["S3A1_C36_MU50_W1e4_SC05"]["adhesion"]["n_sub"] = 1
+        ev_forge = s3a.evaluate_stage3a1_suite(f_forge)
+        self.assertEqual(ev_forge["verdict"], "3A1_HOLD")
+        self.assertFalse(all(ev_forge["gates"].values()))
+        self.assertIn("S3A1_C24_MU50_W3e3_SC05", ev_forge.get("bad_spec_arms", {}))
+        self.assertIn("S3A1_C36_MU50_W1e2_SC05", ev_forge.get("bad_spec_arms", {}))
+        self.assertIn("S3A1_C36_MU50_W1e4_SC05", ev_forge.get("bad_spec_arms", {}))
+
+        # P2-02 (b): _run_one_worker cache skip must reject changed cells / mu / dt_eff
+        with tempfile.TemporaryDirectory() as td:
+            arm_dir = Path(td) / "CACHE_GUARD_TEST"
+            arm_dir.mkdir(parents=True, exist_ok=True)
+            cached = {
+                "arm_id": "CACHE_GUARD_TEST",
+                "status": "COMPLETE",
+                "cells": 12,
+                "mu": 0.5,
+                "dt_eff": s3a.dt_cfl(12),
+                "w_ad": 0.0,
+                "sigma_c": 0.5 * s3a.SIGMA_Y,
+                "contact_mode": "legacy_node",
+                "adhesion": {"n_sub": 1},
+            }
+            (arm_dir / "arm_receipt.json").write_text(json.dumps(cached), encoding="utf-8")
+            base_sp = {
+                "arm_id": "CACHE_GUARD_TEST",
+                "arm_kind": "A",
+                "group": "TEST",
+                "cells": 12,
+                "mu": 0.5,
+                "dt_nominal": s3a.dt_cfl(12),
+                "dt_eff": s3a.dt_cfl(12),
+                "w_ad": 0.0,
+                "sigma_c": 0.5 * s3a.SIGMA_Y,
+                "contact_mode": "legacy_node",
+                "n_sub": 1,
+                "limit_s": 0.001,
+            }
+            # Exact match skips immediately without hitting limit_s=0.001
+            _, r_hit = s3a._run_one_worker((dict(base_sp), td))
+            self.assertEqual(r_hit["status"], "COMPLETE")
+            # Changing mu must NOT skip (re-executes and hits limit_s=0.001 -> TIMEOUT)
+            sp_mu = dict(base_sp, mu=0.0)
+            _, r_mu = s3a._run_one_worker((sp_mu, td))
+            self.assertNotEqual(r_mu["status"], "COMPLETE")
+            # Restore cached receipt and test cells mismatch
+            (arm_dir / "arm_receipt.json").write_text(json.dumps(cached), encoding="utf-8")
+            sp_c = dict(base_sp, cells=18, dt_nominal=s3a.dt_cfl(18), dt_eff=s3a.dt_cfl(18))
+            _, r_c = s3a._run_one_worker((sp_c, td))
+            self.assertNotEqual(r_c["status"], "COMPLETE")
+
+        # P3-01: category flip ATTACHED -> SEPARATED -> ATTACHED fails G1-MONO
+        f_flip = make_valid_fake()
+        f_flip["S3A1_C36_MU50_W1e4_SC05"]["separation"]["outcome_category"] = "ATTACHED"
+        f_flip["S3A1_C36_MU50_W1e4_SC05"]["theta_react_hold_free_end_deg"] = {"eps_half": 0.5, "eps": 0.5, "eps_double": 0.5}
+        f_flip["S3A1_C36_MU50_W3e4_SC05"]["separation"]["outcome_category"] = "SEPARATED"
+        f_flip["S3A1_C36_MU50_W3e4_SC05"]["theta_react_hold_free_end_deg"] = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
+        ev_flip = s3a.evaluate_stage3a1_suite(f_flip)
+        self.assertEqual(ev_flip["verdict"], "3A1_HOLD")
+        self.assertFalse(ev_flip["gates"]["G1-MONO"])
+        self.assertFalse(ev_flip["details"]["G1-MONO"]["category_monotonic"])
+
+        # P3-02: NaN / inf w_ad or sigma_c raises explicit ValueErro
+        arr = np.array([1e-4], dtype=float)
+        ap = np.array([1e-3], dtype=float)
+        c = np.array([True], dtype=bool)
+        z = np.array([0.0], dtype=float)
+        for bad_w, bad_sc in [
+            (float("nan"), 0.02),
+            (float("inf"), 0.02),
+            (1e-4, float("nan")),
+            (1e-4, float("inf")),
+        ]:
+            with self.assertRaises(ValueError):
+                s3a.eval_bilinear_cohesive_step(arr, ap, c, z, z, w_ad=bad_w, sigma_c=bad_sc)
+            with self.assertRaises(ValueError):
+                s3a._bilinear_traction_only(arr, c, z, w_ad=bad_w, sigma_c=bad_sc)
 
 
 if __name__ == "__main__":
