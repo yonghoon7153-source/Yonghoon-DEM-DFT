@@ -94,11 +94,12 @@ c03() { mk_case c03; echo "r0p111" > "$CUR/mock/queue"; run_block "${1:-}"
 c04() { mk_case c04; echo "tampered" >> "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"; run_block "${1:-}"
   chk "c04 음성 (pseudo 다름) — ② 에서 멈춤 · sbatch 0" eval 'stopped_at "②" && [ "$(nsb)" = 0 ] && has "입력 또는 pseudo 해시가 다르다"'; }
 c05() { mk_case c05
-  local S=$T/c05src; git clone -q "$CUR/origin.git" "$S" && echo "# changed" >> "$S/$INP/111_0.45/01_gb_relax.in" \
-    && ( cd "$S/$INP/111_0.45" && sha256sum 01_gb_relax.in 02_open_relax.in manifest.json R0.txt > SHA256SUMS ) \
+  local S=$T/c05src F; git clone -q "$CUR/origin.git" "$S" && F=$(ls "$S/$INP/111_0.45/" | grep -E '^[0-9][0-9]_.*\.in$' | head -1) && [ -n "$F" ] \
+    && echo "# changed" >> "$S/$INP/111_0.45/$F" \
+    && ( cd "$S/$INP/111_0.45" && L=$(awk '{print $2}' SHA256SUMS) && sha256sum $L > SHA256SUMS.new && mv SHA256SUMS.new SHA256SUMS && sha256sum -c --quiet SHA256SUMS ) \
     && git -C "$S" -c user.name=t -c user.email=t@t commit -qam "inputs changed" && git -C "$S" push -q origin "$BR"
   run_block "${1:-}"
-  chk "c05 음성 (origin 입력이 바뀜 · SHA256SUMS 도 같이) — ② 검수본 해시에서 멈춤 · sbatch 0" eval 'stopped_at "②" && [ "$(nsb)" = 0 ]'; }
+  chk "c05 음성 (origin 입력이 바뀜 · SHA256SUMS 도 같이 다시 씀) — ② 검수본 해시에서 멈춤 · sbatch 0" eval '[ "$(git -C "$CUR/origin.git" log --oneline | wc -l)" = 2 ] && stopped_at "②" && [ "$(nsb)" = 0 ]'; }
 c06() { mk_case c06 wt; echo "# local edit" >> "$(W_of)/$INP/010_0.25/R0.txt"; run_block "${1:-}"
   chk "c06 음성 (worktree 의 R0.txt 를 손으로 고침) — 멈춤 · sbatch 0" eval 'has "⛔ 멈췄다" && [ "$(nsb)" = 0 ]'; }
 c07() { mk_case c07; git -C "$CUR/origin.git" branch -q -m "$BR" other-branch; run_block "${1:-}"

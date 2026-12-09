@@ -345,7 +345,8 @@ d. V1 과 1 단계 판독의 관계 — V1 이 1 단계 DFT 값을 열어야 하
 
 - 잡 넷 (θ 카드 개정 1 B · 분리 개정 5): `r0p010` (010_0.25 · 3 장) · `r0p111` (111_0.45 · 3 장) · `r0p110a` (110_0.47 · 3 장) · `r0p110b` (110_0.47 · 4 장) — `PROBE=1` (단계마다 ≤ 6 분 · .out 은 머리 + 오류 줄만 · 에너지 안 남김) · GPU 마다 CPU 4 · 한 노드 · 2 시간 한도 · qos 5 장이라 차례로 돈다 (DEM 이 3 장을 쓰면 기다린다).
 - 문턱 넷 (다 넘을 때만 sbatch): ① 판 받기 (worktree `~/work/wt_gbsep`) ② 세 폴더 SHA256SUMS 의 sha256 = 검수본 · 입력 sha256 · pseudo sha256 ③ 같은 이름 잡 없음 ④ sbatch 가 하나라도 실패하면 그 뒤는 안 낸다.
-- ⚠ 아래 검수본 해시는 **에이전트 B 가 입력을 다시 만들기 전 판** — B 결과 커밋 뒤 다시 채운다 (채우기 전에는 내지 않는다 · 시험 `tools/wad/test_r0probe_block.sh` 가 저장소 해시와 대조한다).
+- 검수본 해시 = **에이전트 B 결과 커밋 `4b3000fb1` 의 입력** (세 폴더 SHA256SUMS · R0.txt 는 장 수 넷 다 none · 'R0 탐침이 채운다') · 시험 `tools/wad/test_r0probe_block.sh` 가 저장소 해시와 대조한다.
+- 탐침 단계 수 (B 보고): 010 둘 (입계 · 열린 이완) · 111 넷 · 110 넷 (강체 δ8 · δ10 → 입계 · 열린 이완) · 단계마다 PROBE_S 360 s → 잡마다 ≈ 15–30 분.
 - 끝나면 (잡 넷 '끝'): 사용자가 잡 폴더 넷의 작은 파일 (r0_probe.txt · SHA256SUMS · *.probe.out · chain.log · gpumem.csv · node.txt) 을 회수 → `db/raw/dem_req03_gb_relax_r0probe_<날짜>/` → R0 채움 (B 의 도구 · 거부 조건 셋) → 다시 봉인 → 커밋 → 2 단계 제출 (FF 처분 뒤 · agy 인계 §3-3).
 
 ```bash
@@ -355,7 +356,7 @@ B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
  && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
  && git -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
  && echo "== ② 봉인 = 검수본 (세 폴더 SHA256SUMS) · 입력 sha256 · pseudo sha256" \
- && ( cd "$I" && printf '%s\n' "1537633ceaa033fa3c40f84ee0162f8bb10cbf9fe7bba382dadcc7b89f48c18d  010_0.25/SHA256SUMS" "d9236a5edc569854a64f001f7e7982775e402149576a370d0f10c9a26ae27555  111_0.45/SHA256SUMS" "0bc3d31b7ccbf8b5a4083c5acf9e12353bd411a73c1f5b2f5081ab92a550a977  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && ( cd "$I" && printf '%s\n' "fe758b1e3f98b063c476b03d00992ffb9b252fee22bc734a821034caf780df4e  010_0.25/SHA256SUMS" "52204be31d76b225ddaadfbb2998e187a2dcf2e3a18cb059e2467f5f05b708de  111_0.45/SHA256SUMS" "752389e1dc39b684e920fd1dda3805f2f7c29eee97c044ad98ccbe51298dc65e  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
  && for t in 010_0.25 111_0.45 110_0.47; do { ( cd "$I/$t" && sha256sum -c --quiet SHA256SUMS ) && ( cd "$P" && sha256sum -c --quiet "$I/$t/PSEUDO_SHA256" ); } || { echo "⛔ $t 입력 또는 pseudo 해시가 다르다"; exit 1; }; done && echo "  ✓ 봉인 셋 · 입력 · pseudo" \
  && echo "== ③ 같은 이름 잡 없음 (r0p010 · r0p111 · r0p110a · r0p110b)" \
  && { ! squeue -u "$USER" -h -o "%j" | grep -qxE 'r0p(010|111|110a|110b)' || { echo "⛔ 같은 이름 잡이 큐에 있다"; false; }; } && echo "  ✓" \
