@@ -10,6 +10,7 @@ import math
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -52,11 +53,19 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
             contact_mode="legacy_node",
         )
         self.assertGreater(r_def["I_pinch"], 0.0, "600 steps at 12c must have active contact")
+        # COAT3A1-IMPL-P2-03: pin upstream afd05b631 final_state_sha256 directly (non-circular)
+        self.assertEqual(
+            r_def["final_state_sha256"],
+            "d786174641f064e41834d12bc2b2d3920d3fd570bc2404d079bc38b7bc716f57",
+        )
         self.assertEqual(r_def["final_state_sha256"], r_exp["final_state_sha256"])
         self.assertEqual(r_def["I_pinch"], r_exp["I_pinch"])
         self.assertEqual(r_exp["ledger_summary"]["cum_D_coh"], 0.0)
         self.assertEqual(r_exp["ledger_summary"]["e_coh_end"], 0.0)
         self.assertEqual(r_exp["adhesion"]["active_coh_particles_max"], 0)
+        # COAT3A1-IMPL-P1-01: non-finite T_coh / T_coh_over_dt_eff must be serialized as None
+        self.assertIsNone(r_def["adhesion"]["T_coh"])
+        self.assertIsNone(r_def["adhesion"]["T_coh_over_dt_eff"])
 
     def test_T_AD2_1dof_pulloff_nsub_and_counterexample(self) -> None:
         """T_AD2 + COAT3A1-R2-P2-01: symplectic Euler KE-work/trapezoidal <= 1% at dt_eff, > 1% at n_sub=1 worst cases."""
@@ -271,6 +280,232 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         self.assertEqual(d2["status"], "CHECK_STAGE3A1_OK")
         self.assertEqual(d2["n_arms"], 11)
         self.assertEqual(d2["contact_mode"], "legacy_node")
+
+    def test_P1_01_and_P1_02_worker_wad0_json_and_sigma_c_forwarding(self) -> None:
+        """COAT3A1-IMPL-P1-01 & P1-02: _run_one_worker writes valid JSON for w_ad=0 and forwards sigma_c accurately."""
+        specs = s3a.build_stage3a1_specs()
+        sp_by_id = {sp["arm_id"]: sp for sp in specs}
+        self.assertEqual(sp_by_id["S3A1_C36_MU50_W1e3_SC10"]["sigma_c"], 1.0 * s3a.SIGMA_Y)
+        self.assertEqual(sp_by_id["S3A1_C36_MU50_W1e3_SC10"]["n_sub"], 2)
+        self.assertEqual(sp_by_id["S3A1_C36_MU50_W0_SC05"].get("registration"), s3a.STAGE3A1_REGISTRATION)
+        self.assertEqual(sp_by_id["S3A1_C36_MU50_W0_SC05"].get("study_scope"), s3a.STAGE3A1_STUDY_SCOPE)
+
+        with tempfile.TemporaryDirectory() as td:
+            # P1-01: w_ad=0.0 through _run_one_worker must not crash allow_nan=False
+            sp_w0 = dict(sp_by_id["S3A1_C36_MU50_W0_SC05"])
+            sp_w0.update({
+                "arm_id": "TEST_W0_12C",
+                "cells": 12,
+                "dt_nominal": s3a.dt_cfl(12),
+                "dt_eff": s3a.dt_cfl(12),
+                "n_sub": 1,
+                "n_steps_override": 20,
+            })
+            aid0, res0 = s3a._run_one_worker((sp_w0, td))
+            self.assertEqual(aid0, "TEST_W0_12C")
+            rec0 = json.loads((Path(td) / "TEST_W0_12C" / "arm_receipt.json").read_text(encoding="utf-8"))
+            self.assertIsNone(rec0["adhesion"]["T_coh"])
+            self.assertIsNone(rec0["adhesion"]["T_coh_over_dt_eff"])
+            self.assertEqual(rec0["registration"], s3a.STAGE3A1_REGISTRATION)
+            self.assertEqual(rec0["study_scope"], s3a.STAGE3A1_STUDY_SCOPE)
+
+            # P1-02: SC10 spec through _run_one_worker must forward sigma_c=1.0*SIGMA_Y and compute 12c n_sub=3
+            w_ad_1e3 = 1e-3 * s3a.SIGMA_Y * s3a.D_SE
+            ts_12_sc10 = s3a.compute_cohesive_timestep(12, w_ad=w_ad_1e3, sigma_c=1.0 * s3a.SIGMA_Y)
+            self.assertEqual(ts_12_sc10["n_sub"], 3)
+            sp_sc10 = dict(sp_by_id["S3A1_C36_MU50_W1e3_SC10"])
+            sp_sc10.update({
+                "arm_id": "TEST_SC10_12C",
+                "cells": 12,
+                "dt_nominal": s3a.dt_cfl(12),
+                "dt_eff": ts_12_sc10["dt_eff"],
+                "n_sub": ts_12_sc10["n_sub"],
+                "n_steps_override": 20,
+            })
+            aid1, res1 = s3a._run_one_worker((sp_sc10, td))
+            self.assertEqual(aid1, "TEST_SC10_12C")
+            rec1 = json.loads((Path(td) / "TEST_SC10_12C" / "arm_receipt.json").read_text(encoding="utf-8"))
+            self.assertAlmostEqual(rec1["sigma_c"], 1.0 * s3a.SIGMA_Y, places=15)
+            self.assertAlmostEqual(rec1["adhesion"]["sigma_c_over_sigma_y"], 1.0, places=15)
+            self.assertEqual(rec1["adhesion"]["n_sub"], 3)
+            self.assertAlmostEqual(rec1["dt_eff"], ts_12_sc10["dt_eff"], places=15)
+            self.assertEqual(rec1["registration"], s3a.STAGE3A1_REGISTRATION)
+            self.assertEqual(rec1["study_scope"], s3a.STAGE3A1_STUDY_SCOPE)
+
+    def test_P1_03_and_P2_03_full_cycle_12c_hold_free_theta_react_and_release_blade(self) -> None:
+        """COAT3A1-IMPL-P1-03 & P2-03: full-cycle 12c (PINCH->DWELL->RELEASE->HOLD_FREE) records HOLD_FREE theta_react and min_j_bn>=0."""
+        w_ad = 3e-3 * s3a.SIGMA_Y * s3a.D_SE
+        res_att = s3a.run_single_disk_steps(
+            self.engine,
+            arm_kind="A",
+            cells=12,
+            dt_nominal=s3a.dt_cfl(12),
+            mu=0.5,
+            w_ad=w_ad,
+            sigma_c=0.5 * s3a.SIGMA_Y,
+            contact_mode="legacy_node",
+        )
+        self.assertEqual(res_att["status"], "COMPLETE")
+        self.assertGreaterEqual(res_att["min_j_bn"], 0.0)
+        self.assertEqual(res_att["separation"]["outcome_category"], "ATTACHED")
+        self.assertLessEqual(res_att["ledger_summary"]["max_identity_rel_residual"], 1e-12)
+        self.assertTrue(res_att["ledger_summary"]["d_coh_sign_ok"])
+        self.assertTrue(res_att["gate_GL"]["pass"])
+        self.assertEqual(res_att["registration"], s3a.STAGE3A1_REGISTRATION)
+        self.assertEqual(res_att["study_scope"], s3a.STAGE3A1_STUDY_SCOPE)
+        self.assertEqual(
+            res_att["theta_react_hold_free_definition"],
+            "compressive_am_nodes_union_active_cohesive_particles",
+        )
+        for key in (
+            "theta_react_hold_free_end_deg",
+            "theta_gap_hold_free_end_deg",
+            "theta_react_hold_free_end_comp_only_deg",
+            "theta_react_hold_free_tail_median_deg",
+            "theta_gap_hold_free_tail_median_deg",
+        ):
+            self.assertIn(key, res_att)
+            self.assertEqual(set(res_att[key].keys()), {"eps_half", "eps", "eps_double"})
+        self.assertGreater(res_att["theta_react_hold_free_end_deg"]["eps"], 0.0)
+        self.assertGreater(res_att["theta_react_hold_free_tail_median_deg"]["eps"], 0.0)
+        self.assertGreaterEqual(
+            res_att["theta_gap_hold_free_end_deg"]["eps"],
+            res_att["theta_react_hold_free_end_deg"]["eps"] - 1e-12,
+        )
+        self.assertGreater(res_att["L_c_theta_hold_free_end"], 0.0)
+        self.assertGreater(res_att["L_c_theta_hold_free_tail_median"], 0.0)
+        self.assertGreaterEqual(res_att["L_c_jn_hold_free_end"], 0.0)
+        self.assertGreaterEqual(res_att["L_c_jn_hold_free_tail_median"], 0.0)
+
+        # Negative control full-cycle 12c W_ad = 0.0 -> SEPARATED with 0 HOLD_FREE theta_react
+        res_w0 = s3a.run_single_disk_steps(
+            self.engine,
+            arm_kind="A",
+            cells=12,
+            dt_nominal=s3a.dt_cfl(12),
+            mu=0.5,
+            w_ad=0.0,
+            contact_mode="legacy_node",
+        )
+        self.assertEqual(res_w0["status"], "COMPLETE")
+        self.assertEqual(res_w0["separation"]["outcome_category"], "SEPARATED")
+        self.assertTrue(res_w0["gate_Gtheta"]["pass"])
+        for wkey in ("eps_half", "eps", "eps_double"):
+            self.assertEqual(res_w0["theta_react_hold_free_end_deg"][wkey], 0.0)
+            self.assertEqual(res_w0["theta_react_hold_free_tail_median_deg"][wkey], 0.0)
+        self.assertIsNone(res_w0["adhesion"]["T_coh_over_dt_eff"])
+        self.assertEqual(res_w0["registration"], s3a.REGISTRATION)
+        self.assertEqual(res_w0["study_scope"], s3a.STUDY_SCOPE)
+
+    def test_P2_01_pure_tension_attached_not_separated(self) -> None:
+        """COAT3A1-IMPL-P2-01: pure-tension cohesive attachment (am_jn_sum==0, active_coh_particles>0) must stay ATTACHED."""
+        hist_tens = [
+            {"step": 1, "phase": "RELEASE", "time": 1.0, "am_jn_sum": 1e-4, "active_coh_particles": 0, "e_coh": 0.0, "intact_bonded_particles": 4, "com_v": [0.0, 0.0], "ke": 1e-8},
+            {"step": 2, "phase": "HOLD_FREE", "time": 1.1, "am_jn_sum": 0.0, "active_coh_particles": 3, "e_coh": 1e-9, "intact_bonded_particles": 4, "com_v": [0.0, 1e-4], "ke": 1e-8},
+        ]
+        s1 = s3a.classify_separation_from_history(hist_tens, status="COMPLETE", domain_exit_info=None)
+        self.assertEqual(s1["outcome_category"], "ATTACHED")
+        self.assertIsNone(s1["separation_step"])
+
+        # Zero-crossing single step with intact unruptured cohesive bonds still ATTACHED
+        hist_cross = [
+            {"step": 1, "phase": "RELEASE", "time": 1.0, "am_jn_sum": 1e-4, "active_coh_particles": 0, "e_coh": 0.0, "intact_bonded_particles": 2, "com_v": [0.0, 0.0], "ke": 1e-8},
+            {"step": 2, "phase": "HOLD_FREE", "time": 1.1, "am_jn_sum": 0.0, "active_coh_particles": 0, "e_coh": 0.0, "intact_bonded_particles": 2, "com_v": [0.0, 1e-4], "ke": 1e-8},
+        ]
+        s2 = s3a.classify_separation_from_history(hist_cross, status="COMPLETE", domain_exit_info=None)
+        self.assertEqual(s2["outcome_category"], "ATTACHED")
+        self.assertIsNone(s2["separation_step"])
+
+        # All bonds ruptured & zero compressive impulse -> SEPARATED
+        hist_sep = [
+            {"step": 1, "phase": "RELEASE", "time": 1.0, "am_jn_sum": 1e-4, "active_coh_particles": 2, "e_coh": 1e-9, "intact_bonded_particles": 2, "com_v": [0.0, 0.0], "ke": 1e-8},
+            {"step": 2, "phase": "HOLD_FREE", "time": 1.1, "am_jn_sum": 0.0, "active_coh_particles": 0, "e_coh": 0.0, "intact_bonded_particles": 0, "com_v": [0.0, 1e-3], "ke": 1e-8},
+        ]
+        s3 = s3a.classify_separation_from_history(hist_sep, status="COMPLETE", domain_exit_info=None)
+        self.assertEqual(s3["outcome_category"], "SEPARATED")
+        self.assertEqual(s3["separation_step"], 2)
+
+    def test_P2_02_gate_gl_adhesion_and_stage3a1_suite_evaluator(self) -> None:
+        """COAT3A1-IMPL-P2-02: evaluate_gate_gl enforces d_coh_sign_ok/id_res; evaluate_stage3a1_suite evaluates all 5 gates."""
+        base_ledger = {
+            "max_w_b": 1e-5,
+            "max_Pi": 0.0,
+            "sum_pos_subproj": 0.0,
+            "d_xfer_sign_ok": True,
+            "d_pl_sign_ok": True,
+            "d_coh_sign_ok": True,
+            "cum_D_coh": 1e-8,
+            "max_identity_rel_residual": 1e-15,
+        }
+        self.assertTrue(s3a.evaluate_gate_gl(base_ledger, is_arm_b=False)["pass"])
+        self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, d_coh_sign_ok=False), is_arm_b=False)["pass"])
+        self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, cum_D_coh=-1.0), is_arm_b=False)["pass"])
+        self.assertFalse(s3a.evaluate_gate_gl(dict(base_ledger, max_identity_rel_residual=1e-9), is_arm_b=False)["pass"])
+
+        # Missing arms -> fail-closed 3A1_HOLD without KeyError
+        ev_empty = s3a.evaluate_stage3a1_suite({})
+        self.assertEqual(ev_empty["verdict"], "3A1_HOLD")
+        self.assertEqual(len(ev_empty["missing_arms"]), 11)
+
+        # Synthetic 11-arm passing suite
+        specs = s3a.build_stage3a1_specs()
+        fake: dict[str, dict] = {}
+        theta_by_w = {0.0: 0.0, 1e-4: 0.0, 3e-4: 6.0, 1e-3: 10.0, 3e-3: 14.0, 1e-2: 18.0}
+        for sp in specs:
+            w_s = sp["w_star"]
+            th = theta_by_w[w_s]
+            cat = "SEPARATED" if w_s <= 1e-4 else "ATTACHED"
+            fake[sp["arm_id"]] = {
+                "arm_id": sp["arm_id"],
+                "status": "COMPLETE",
+                "w_ad": sp["w_ad"],
+                "sigma_c": sp["sigma_c"],
+                "contact_mode": sp["contact_mode"],
+                "min_j_bn": 0.0,
+                "e_tot_release_start": 2.5e-6,
+                "L_c_jn": 0.05,
+                "L_c_theta": 0.055,
+                "adhesion": {"n_sub": sp["n_sub"], "sigma_c_over_sigma_y": sp["sigma_c_over_sigma_y"]},
+                "separation": {"outcome_category": cat},
+                "gate_Gtheta": {"pass": (w_s == 0.0)},
+                "ledger_summary": dict(base_ledger),
+                "theta_react_hold_free_end_deg": {"eps_half": th * 0.9, "eps": th, "eps_double": th * 1.1},
+                "theta_react_hold_free_tail_median_deg": {"eps_half": th * 0.9, "eps": th, "eps_double": th * 1.1},
+            }
+        ev_ok = s3a.evaluate_stage3a1_suite(fake)
+        self.assertEqual(ev_ok["verdict"], "3A1_PASS")
+        self.assertTrue(all(ev_ok["gates"].values()))
+
+        # Anti-forgery guard: if SC10 receipt actually recorded sigma_c = 0.5*SIGMA_Y (P1-02 bug), G1-SIGMA must FAIL!
+        fake_bad = {k: dict(v) for k, v in fake.items()}
+        fake_bad["S3A1_C36_MU50_W1e3_SC10"] = dict(fake["S3A1_C36_MU50_W1e3_SC10"], sigma_c=0.5 * s3a.SIGMA_Y)
+        ev_bad = s3a.evaluate_stage3a1_suite(fake_bad)
+        self.assertEqual(ev_bad["verdict"], "3A1_HOLD")
+        self.assertFalse(ev_bad["gates"]["G1-SIGMA"])
+
+    def test_P3_01_and_P3_02_input_guards_and_provenance_hashes(self) -> None:
+        """COAT3A1-IMPL-P3-01 & P3-02: explicit ValueError on invalid sigma_c/w_ad and updated CODE_FILES_TO_HASH/prereg."""
+        arr = np.array([1e-4], dtype=float)
+        ap = np.array([1e-3], dtype=float)
+        c = np.array([True], dtype=bool)
+        z = np.array([0.0], dtype=float)
+        with self.assertRaises(ValueError):
+            s3a.eval_bilinear_cohesive_step(arr, ap, c, z, z, w_ad=1e-4, sigma_c=0.0)
+        with self.assertRaises(ValueError):
+            s3a.eval_bilinear_cohesive_step(arr, ap, c, z, z, w_ad=-1e-4, sigma_c=0.02)
+        with self.assertRaises(ValueError):
+            s3a._bilinear_traction_only(arr, c, z, w_ad=1e-4, sigma_c=0.0)
+
+        for rel in (
+            "scripts/test_coating_stage3a0_amendment_and_contact.py",
+            "scripts/test_coating_stage3a1_adhesion.py",
+            "docs/reviews/coating_stage3a1_prereg_draft_20261209.md",
+        ):
+            self.assertIn(rel, s3a.CODE_FILES_TO_HASH)
+
+        prereg_txt = (REPO / "docs/reviews/coating_stage3a1_prereg_draft_20261209.md").read_text(encoding="utf-8")
+        self.assertNotIn("미구현 (`COAT3A1-R2-1209`", prereg_txt)
+        self.assertNotIn("22f63743cb78ed93f8ca25635385f3a78b1cab02f64610dafc5294bd1316eb88", prereg_txt)
 
 
 if __name__ == "__main__":
