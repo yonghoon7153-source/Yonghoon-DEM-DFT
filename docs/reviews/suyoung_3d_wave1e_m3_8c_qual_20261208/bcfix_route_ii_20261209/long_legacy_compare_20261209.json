@@ -1,0 +1,151 @@
+{
+ "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_BCFIX_LONG_LEGACY",
+ "old_producer_sha256": "3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107",
+ "new_producer_sha256": "00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0",
+ "runs": {
+  "f6": {
+   "cfg": {
+    "am_model": "full_mpm",
+    "arch": "cpu",
+    "cells_per_d_se": 6,
+    "d_am_um": 1.2,
+    "dens_gen": "lab20261014",
+    "grid_origin_shift_dx": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lx_um": 2.5,
+    "ly_um": 2.5,
+    "lz_um": 3.0,
+    "max_load_steps": 20000,
+    "mu_am_se": 0.25,
+    "n_am_target": 4,
+    "name": "bcfix_f6",
+    "platen_mach": 0.015,
+    "seed": 101,
+    "target_gpa": 1.0
+   },
+   "steps": [
+    4340,
+    495,
+    2654
+   ],
+   "old_receipt_sha256": "1f864b201a436477f78231b57c2b83c69e41c517d769f359f8933999367d0ffd",
+   "new_receipt_sha256": "08312627f0d1542fe840541a87f253ba656c283bd36caf98f6536519af7f4a90",
+   "old_state_npz_sha256": "fd1bf5ba9dc1b333f3109ed93b44135ece9b839f916b6514fed7da9b86df9b0c",
+   "new_state_npz_sha256": "fd1bf5ba9dc1b333f3109ed93b44135ece9b839f916b6514fed7da9b86df9b0c",
+   "compare": {
+    "receipt_same_except_volatile": true,
+    "receipt_diff_keys": [],
+    "n_receipt_diff_keys": 0,
+    "state_npz_sha256_same": true,
+    "npz_file_bytes_same": true,
+    "npz_common_members_same": true,
+    "npz_diff_members": [],
+    "npz_members_only_in_a": [],
+    "npz_members_only_in_b": [],
+    "new_keys_a": {},
+    "new_keys_b": {},
+    "verdict": "IDENTICAL"
+   }
+  },
+  "s8_0": {
+   "cfg": {
+    "am_model": "full_mpm",
+    "arch": "cpu",
+    "cells_per_d_se": 8,
+    "d_am_um": 1.2,
+    "dens_gen": "lab20261014",
+    "grid_origin_shift_dx": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "lx_um": 2.5,
+    "ly_um": 2.5,
+    "lz_um": 3.0,
+    "max_load_steps": 20000,
+    "mu_am_se": 0.25,
+    "n_am_target": 4,
+    "name": "bcfix_s8",
+    "platen_mach": 0.015,
+    "seed": 101,
+    "target_gpa": 0.3,
+    "trace_every_frames": 1
+   },
+   "steps": [
+    3140,
+    660,
+    1525
+   ],
+   "old_receipt_sha256": "f75b1fa5a1a48c732ea520c243d900e67c57b1739b7904411a5f4b28c3a83be4",
+   "new_receipt_sha256": "b15c2cfd907982cb2cca9d1a0c6067ca595c872635f0619c833f3cfb58e22765",
+   "old_state_npz_sha256": "d4b926f04491a56034b423d45485f1117662514e53e1625e5896e40f207f6f63",
+   "new_state_npz_sha256": "d4b926f04491a56034b423d45485f1117662514e53e1625e5896e40f207f6f63",
+   "compare": {
+    "receipt_same_except_volatile": true,
+    "receipt_diff_keys": [],
+    "n_receipt_diff_keys": 0,
+    "state_npz_sha256_same": true,
+    "npz_file_bytes_same": true,
+    "npz_common_members_same": true,
+    "npz_diff_members": [],
+    "npz_members_only_in_a": [],
+    "npz_members_only_in_b": [],
+    "new_keys_a": {},
+    "new_keys_b": {},
+    "verdict": "IDENTICAL"
+   }
+  },
+  "s8_h": {
+   "cfg": {
+    "am_model": "full_mpm",
+    "arch": "cpu",
+    "cells_per_d_se": 8,
+    "d_am_um": 1.2,
+    "dens_gen": "lab20261014",
+    "grid_origin_shift_dx": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "lx_um": 2.5,
+    "ly_um": 2.5,
+    "lz_um": 3.0,
+    "max_load_steps": 20000,
+    "mu_am_se": 0.25,
+    "n_am_target": 4,
+    "name": "bcfix_s8",
+    "platen_mach": 0.015,
+    "seed": 101,
+    "target_gpa": 0.3,
+    "trace_every_frames": 1
+   },
+   "steps": [
+    3320,
+    660,
+    1985
+   ],
+   "old_receipt_sha256": "3467338cc1d778bffa9bb1c22d7e87e2d1288dd9445fa25027efeeff793bc8a2",
+   "new_receipt_sha256": "0cfe6642e50f6f552193634e4a282ffe503de52c510ead2ad5c1b27552c14f37",
+   "old_state_npz_sha256": "e0c5ee21914ea3399d40cdc0860b737a023c0d9f167a0327f9ae4954209426f1",
+   "new_state_npz_sha256": "e0c5ee21914ea3399d40cdc0860b737a023c0d9f167a0327f9ae4954209426f1",
+   "compare": {
+    "receipt_same_except_volatile": true,
+    "receipt_diff_keys": [],
+    "n_receipt_diff_keys": 0,
+    "state_npz_sha256_same": true,
+    "npz_file_bytes_same": true,
+    "npz_common_members_same": true,
+    "npz_diff_members": [],
+    "npz_members_only_in_a": [],
+    "npz_members_only_in_b": [],
+    "new_keys_a": {},
+    "new_keys_b": {},
+    "verdict": "IDENTICAL"
+   }
+  }
+ },
+ "all_identical": true
+}

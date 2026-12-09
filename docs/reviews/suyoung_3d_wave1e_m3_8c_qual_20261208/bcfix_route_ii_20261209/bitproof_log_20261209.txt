@@ -1,0 +1,180 @@
+Route (ii) wall-BC fix — CPU single-thread bit proof (plan_after_hold_v2 §5-2 step 3)
+DEVELOPMENT_DATA_ONLY · 개발 자료 · 판정 아님 · physics_result / stage3_go / three_dimensional_go = false
+
+old code : commit 66c2349de — scripts/suyoung_3d_am_benchmark.py sha256 3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107
+           · scripts/suyoung_3d_stage4_dev.py 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+           · scripts/additives.py e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a (materialised with git show)
+new code : this worktree after the fix commit — producer sha256 00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0
+           · stage-4 and additives unchanged (same sha256)
+env      : this container · python 3.11.18 · numpy 2.4.6 · taichi 1.7.3 (llvm 15.0.4, CPU backend) · each run its own
+           process · TI_CPU_MAX_NUM_THREADS=1 · two processes at a time (case subsets) · no GPU · no server
+
+A. short runs (bitproof_bcfix.py) — tiny bed, 600 load steps (lid 1.45 cells), short hold and unload, state saved
+   <venv-python> docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/bitproof_bcfix.py --out <scratch>/bp_a/summary_a.json --work <scratch>/bp_a --cases C0,P1,P3,N2
+   <venv-python> docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/bitproof_bcfix.py --out <scratch>/bp_b/summary_b.json --work <scratch>/bp_b --cases P2,P4,N1
+   python3 docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/merge_bitproof_summaries.py <scratch>/bp_a/summary_a.json <scratch>/bp_b/summary_b.json docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/bitproof_summary_20261209.json
+   (merging twice gives the same bytes)
+
+B. long runs (compare_long_legacy_runs.py) — the legacy-mode layer-B runs of the tests (f6 = 6c to 1 GPa · s8_0 /
+   s8_h = 8c sz 0 / 0.5 · full load + hold + unload + both voxel metrics), old code (made before the fix) vs new code
+   with both new arguments off:
+   BCFIX_MODE=legacy BCFIX_RUN_DIR=<scratch>/cache TI_CPU_MAX_NUM_THREADS=1 <venv-python> scripts/test_suyoung_3d_bc_fix.py --run f6   (also s8_0, s8_h)
+   <venv-python> docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/compare_long_legacy_runs.py <scratch>/cache 3b0b47e4… 00940ca1… --out docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/long_legacy_compare_20261209.json
+
+result   : A all 7 cases as expected (C0 P1 P2 P3 P4 IDENTICAL · N1 N2 DIFFERENT) · B 3/3 IDENTICAL (receipt and state
+           npz file bytes) · legacy-mode tests on the new code = the same 6 failures as on the old code
+
+====================================================================================================
+## A · screens of the two bit-proof processes
+====================================================================================================
+BITPROOF C0 8c expect IDENTICAL got IDENTICAL PASS
+BITPROOF P1 8c expect IDENTICAL got IDENTICAL PASS
+BITPROOF P3 8c expect IDENTICAL got IDENTICAL PASS
+BITPROOF N2 8c expect DIFFERENT got DIFFERENT PASS
+BITPROOF end all_pass=True out=summary_a.json
+BITPROOF P2 10c expect IDENTICAL got IDENTICAL PASS
+BITPROOF P4 6c expect IDENTICAL got IDENTICAL PASS
+BITPROOF N1 6c expect DIFFERENT got DIFFERENT PASS
+BITPROOF end all_pass=True out=summary_b.json
+
+====================================================================================================
+## A · merged table (merge_bitproof_summaries.py)
+====================================================================================================
+code {"old_producer": "3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107", "old_stage4": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "old_additives": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a", "new_producer": "00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0", "new_stage4": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22", "new_additives": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a"}
+env {"python": "3.11.18", "numpy": "2.4.6", "taichi": "1.7.3", "cpu_threads": 1, "arch": "cpu"}
+C0 8c 8c_old_off_r1 vs 8c_old_off_r2 expect IDENTICAL got IDENTICAL pass=True receipt_same=True n_diff_keys=0 npz_file_same=True npz_common_same=True n_diff_members=0 only_b=[] steps [600, 99, 330] / [600, 99, 330] wall 113.8/105.6 s
+P1 8c 8c_old_off_r1 vs 8c_new_floor_bc-k_floor_r1 expect IDENTICAL got IDENTICAL pass=True receipt_same=True n_diff_keys=0 npz_file_same=False npz_common_same=True n_diff_members=0 only_b=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] steps [600, 99, 330] / [600, 99, 330] wall 113.8/126.8 s
+P2 10c 10c_old_off_r1 vs 10c_new_floor_bc-k_floor_r1 expect IDENTICAL got IDENTICAL pass=True receipt_same=True n_diff_keys=0 npz_file_same=False npz_common_same=True n_diff_members=0 only_b=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] steps [600, 124, 413] / [600, 124, 413] wall 275.2/205.2 s
+P3 8c 8c_old_off_r1 vs 8c_new_off_r1 expect IDENTICAL got IDENTICAL pass=True receipt_same=True n_diff_keys=0 npz_file_same=True npz_common_same=True n_diff_members=0 only_b=[] steps [600, 99, 330] / [600, 99, 330] wall 113.8/120.2 s
+P4 6c 6c_old_off_r1 vs 6c_new_off_r1 expect IDENTICAL got IDENTICAL pass=True receipt_same=True n_diff_keys=0 npz_file_same=True npz_common_same=True n_diff_members=0 only_b=[] steps [600, 74, 300] / [600, 74, 300] wall 53.9/145.0 s
+N1 6c 6c_old_off_r1 vs 6c_new_floor_bc-k_floor_r1 expect DIFFERENT got DIFFERENT pass=True receipt_same=False n_diff_keys=24 npz_file_same=False npz_common_same=False n_diff_members=11 only_b=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] steps [600, 74, 300] / [600, 74, 300] wall 53.9/76.2 s
+   first diff keys: ['am_centers_load_um', 'am_centers_unload_um', 'ke_am_over_wext_unload_end', 'ke_decomp_load', 'ke_decomp_unload', 'ke_se_over_wext_unload_end', 'max_vam_over_vw_load', 'p_bot_hold_end_gpa', 'p_bot_unload_end_gpa', 'p_top_hold_end_gpa', 'phi_after_unload_bed', 'phi_deformed_j_load']
+N2 8c 8c_old_off_r1 vs 8c_new_lid_bc-linear_r1 expect DIFFERENT got DIFFERENT pass=True receipt_same=False n_diff_keys=24 npz_file_same=False npz_common_same=False n_diff_members=12 only_b=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] steps [600, 99, 330] / [600, 99, 330] wall 113.8/211.5 s
+   first diff keys: ['am_centers_load_um', 'am_centers_unload_um', 'ke_am_over_wext_unload_end', 'ke_decomp_load', 'ke_decomp_unload', 'ke_se_over_wext_unload_end', 'max_vam_over_vw_load', 'p_bot_hold_end_gpa', 'p_bot_unload_end_gpa', 'p_top_hold_end_gpa', 'phi_after_unload_bed', 'phi_deformed_j_load']
+all_pass True
+
+====================================================================================================
+## B · long legacy runs old vs new code
+====================================================================================================
+LONG f6 steps [4340, 495, 2654] verdict IDENTICAL receipt_same=True npz_file_same=True
+LONG s8_0 steps [3140, 660, 1525] verdict IDENTICAL receipt_same=True npz_file_same=True
+LONG s8_h steps [3320, 660, 1985] verdict IDENTICAL receipt_same=True npz_file_same=True
+LONG end all_identical=True
+
+====================================================================================================
+## B · measured values of the new-code legacy runs (bcfix_measure.py · same as before_tests)
+====================================================================================================
+BCFIX measure mode=legacy producer_sha256=00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0
+f6  6c: reached=True steps=4340/495/2654 phi_at_target=0.76199 p_top/p_bot_at_target=1.44298/1.13361 min z vs nominal floor=-0.9074 dx (bound for a floor fixed at z_base: -0.5) floor_plane_k=None lid_bc=None
+s8  8c: sz 0 vs sz 0.5: lid 20.7250 -> 20.7888 (+0.0637 dx) · mean AM centre 12.5135 -> 12.5567 (+0.0433 dx) · reached True/True steps_load 3140/3320 phi_at_target 0.47734/0.49012
+s8_0 lid: jumps >= 4 MPa: n=29 by quarter after crossing [28, 1, 0, 0] tail=3.053e-16 locked=True (rows 157)
+      post hoc any-quarter: most crowded quarter Q1 28/29 · 4 x binomial tail = 1.221e-15
+s8_0 lid: jumps >= 8 MPa: n=21 by quarter after crossing [21, 0, 0, 0] tail=2.274e-13 locked=True (rows 157)
+      post hoc any-quarter: most crowded quarter Q1 21/21 · 4 x binomial tail = 9.095e-13
+s8_0 lid: jumps >= 12 MPa: n=17 by quarter after crossing [17, 0, 0, 0] tail=5.821e-11 locked=True (rows 157)
+      post hoc any-quarter: most crowded quarter Q1 17/17 · 4 x binomial tail = 2.328e-10
+s8_0 lid: jumps >= 20 MPa: n=10 by quarter after crossing [10, 0, 0, 0] tail=9.537e-07 locked=True (rows 157)
+      post hoc any-quarter: most crowded quarter Q1 10/10 · 4 x binomial tail = 3.815e-06
+s8_0 lid post hoc: p_top rise per load row by quarter after crossing [MPa]: Q1 n 41 mean +15.83 max +82.62 · Q2 n 38 mean -4.21 max +5.72 · Q3 n 36 mean -3.17 max -0.64 · Q4 n 41 mean -0.86 max +0.07 · largest rise 82.62 MPa
+end
+
+====================================================================================================
+## B · legacy-mode tests (layer A + B) on the new code
+====================================================================================================
+test_a0_tiny_beds_keep_the_production_float32_floor (__main__.LayerA.test_a0_tiny_beds_keep_the_production_float32_floor)
+The CPU test beds (lx 2.5 um) reproduce the legacy float32 floor of the production grids (lx 20 um). ... ok
+test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly. ... FAIL
+test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused. ... FAIL
+test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step). ... FAIL
+test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step. ... skipped 'new helper (fixed mode)'
+test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2. ... skipped 'new arguments (fixed mode)'
+test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than ... FAIL
+test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused). ... FAIL
+test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx). ... FAIL
+test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes. ... ok
+
+======================================================================
+FAIL: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 219, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    self.assertEqual(bad, [], "fixed floor plane != nominal floor (window origin / porosity floor): " + "; ".join(bad))
+AssertionError: Lists differ: ['6c sz 0: fixed plane 2 vs nominal 3', '1[72 chars]l 7'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'6c sz 0: fixed plane 2 vs nominal 3'
+
++ []
+- ['6c sz 0: fixed plane 2 vs nominal 3',
+-  '12c sz 0: fixed plane 5 vs nominal 6',
+-  '12c sz 1: fixed plane 6 vs nominal 7'] : fixed floor plane != nominal floor (window origin / porosity floor): 6c sz 0: fixed plane 2 vs nominal 3; 12c sz 0: fixed plane 5 vs nominal 6; 12c sz 1: fixed plane 6 vs nominal 7
+
+======================================================================
+FAIL: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 236, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    self.assertEqual(bad, [], "; ".join(bad))
+AssertionError: Lists differ: ['8c sz 0.25: fixed plane 4 stays, nominal[144 chars]ved'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved'
+
++ []
+- ['8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved',
+-  '8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved',
+-  '8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved'] : 8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved; 8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved; 8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved
+
+======================================================================
+FAIL: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 246, in test_a3_lid_clamp_changes_continuously
+    self.assertLessEqual(worst, step + 1e-9, f"clamped layers jump by {worst:g} for a lid move of {step:g} dx")
+AssertionError: 1.0 not less than or equal to 0.015625001 : clamped layers jump by 1 for a lid move of 0.015625 dx
+
+======================================================================
+FAIL: test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 319, in test_b1_floor_run_6c_material_stays_above_the_nominal_floor
+    self.assertGreaterEqual(mz, -0.5 - FLOOR_TOL_DX,
+AssertionError: -0.9073651134967806 not greater than or equal to -0.6 : lowest material point -0.9074 dx below the nominal floor (fixed plane below it)
+
+======================================================================
+FAIL: test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 342, in test_b2_subcell_z_shift_run_8c_moves_the_bed
+    self.assertLessEqual(abs((lid1 - lid0) - s), SHIFT_TOL_DX, msg)
+AssertionError: 0.4362599999999972 not less than or equal to 0.25 : z shift 0.5 dx: lid moved +0.0637 dx, mean AM centre moved +0.0433 dx
+
+======================================================================
+FAIL: test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 350, in test_b3_no_lid_plane_crossing_spike_lock_8c
+    self.assertFalse(lk["locked"], f"spike lock: {lk['n_jumps']} jumps by quarter after crossing {lk['quarters']} "
+AssertionError: True is not false : spike lock: 17 jumps by quarter after crossing [17, 0, 0, 0] (binomial tail 5.82e-11 < 0.01)
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.030s
+
+FAILED (failures=6, skipped=2)
