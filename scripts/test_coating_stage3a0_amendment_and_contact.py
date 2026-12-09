@@ -150,11 +150,12 @@ class TestParticleAMContactCalibration(unittest.TestCase):
         g = s3a.grid_of(18)
         h = 1.0 / g
         dt = s3a.dt_cfl(36)
-        # Place particles just above AM crown moving downward + sideways
+        # Place particles radially just outside analytic surface r_surf = R_AM + 0.25*h + 1e-6
+        r_surf = s3a.R_AM + 0.25 * h + 1e-6
         x = np.array([
-            [0.50, s3a.AM_CENTER[1] + s3a.R_AM + 0.25 * h + 1e-6],
-            [0.51, s3a.AM_CENTER[1] + math.sqrt(s3a.R_AM ** 2 - 0.01 ** 2) + 0.25 * h + 1e-6],
-            [0.50, s3a.AM_CENTER[1] + s3a.R_AM + 0.25 * h + 0.01],  # far -> untouched
+            [0.50, s3a.AM_CENTER[1] + r_surf],
+            [0.51, s3a.AM_CENTER[1] + math.sqrt(r_surf ** 2 - 0.01 ** 2)],
+            [0.50, s3a.AM_CENTER[1] + r_surf + 0.01],  # far -> untouched
         ], dtype=float)
         vol = np.full(len(x), 1e-6, dtype=float)
         for mu in (0.0, 0.5):
