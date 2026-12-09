@@ -1,9 +1,156 @@
+diff --git a/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/README.md b/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/README.md
+new file mode 100644
+index 000000000..69a600d73
+--- /dev/null
++++ b/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/README.md
+@@ -0,0 +1,140 @@
++# DEM 03 θ · 개정 2 — comp1 V0 쌍결정 후보 수 다시 세기 (구조만 · 2026-12-09)
++
++> **Σ3 (111) 후보 425 (ref · ④ 기록만)** — 열 수 있는 후보 (만든 그대로 δ 0): 입계 ① 381 · 입계 ② 381 (섞이는 끝면 7 중 3 · 그 후보 44 는 σ̄ 순위 · V3b 에만).
++> Σ3 (112) 62 · Σ5 (210) 12 — 끝면이 다 섞인다 → 열 수 있는 후보 0 (σ̄ 만 · W 없음 · 개정 2 ④ 의 '사실상' 그대로). (110) 300 · (100) 608. rot 는 다섯 면 다 ③ 에서 0.
++
++기록용 원자료다 (판정 아님 · 에너지 0 건 · UMA · QE 계산 0 건). θ 카드 개정 2
++(`db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json` '⏩_개정_2_2026_12_09_결과_전 ((나)-ⓐ 두 입계 평균 · 권고대로)' ·
++`D-2026-12-09-dem-req03-gb-theta-uma-amend2`) ⑥ — *"후보 수는 이 규칙으로 다시 센다 (구조만)"*. 12-09 셈 (`db/raw/dem_req03_gb_theta_checks_2026_12_09/` · 개정 1 규칙) 은 그대로 둔다.
++
++## 명령 (저장소 뿌리에서 · CPU 한 스레드 약 3–4 분)
++
++    python3 tools/wad/gb_csl_bicrystal.py counts --out db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2
++    # 그 뒤 이 README 를 쓰고 SHA256SUMS 에 README 줄을 더했다 (counts 는 네 파일 줄만 쓴다)
++    (cd db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2 && sha256sum -c SHA256SUMS)
++
++기본 면 다섯 (111 · 112 · 210 · 110 · 100) · 꼴 rot · ref. 아래 sha256 이 `counts.json` 의 `tool_sha256` 과 같아야 같은 도구다.
++
++| | 경로 | sha256 |
++|---|---|---|
++| 벌크 (개정 1 ①) | `db/structures/comp1_V0_k444.xyz` — 52 원자 Li₂₄P₄S₂₀Cl₄ · 입방 a 10.055096 Å · 파일 격자 그대로 | `9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332` |
++| 도구 | `tools/wad/gb_csl_bicrystal.py` (개정 2 구현 · 커밋 전 작업본) | `e7c6dd510cb0fbc9730e0113a96db446ecd3ed1f95e9f34e39d0ea1d25923b5b` |
++| 도구가 가져옴 (형식 전하) | `tools/wad/se_sym_slab.py` | `bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d` |
++| V3 입력 점검이 부름 | `tools/wad/gb_rigid_separation.py` (기준 커밋 `9e66a6939` 판 · 2 단계 도구는 다른 에이전트가 고치는 중 — 그 판이 바뀌면 V3 점검 두 열만 달라질 수 있다) | `3d3157a1920dc6268b17aaec62dc576edf60a06073a18582a1240fd96662ae2e` |
++
++## 개정 2 규칙 (12-09 셈과 다른 곳만)
++
++- **④ 두 입계 같음 = 기록만** (개정 2 ②) — 게이트에서 뺐다. 후보마다 두 입계를 잇는 등거리 변환의 **최소 어긋남 (Å)** 을 적는다 (`equal_gb(full=True)` ·
++  시도한 연산 = 면내 격자 점군 × ±z · τ 면내 = 기준 원소 (Cl) 원자 잇기 · τ z = 그 잇기 (입계 면 교환 1 Å 안일 때) 또는 입계 면을 정확히 맞바꾸는 이동 ·
++  원자마다 최대 어긋남의 최솟값 · τ 를 맞춤으로 다듬지 않으니 **위쪽 경계**).
++- **ref 꼴만 보고** — rot 는 ③ 쌍극자에서 그대로 걸린다 (세고 적는다 · 다섯 면 다 0).
++- **H_TIE 0.01 Å** (개정 2 ⑥) — 배정 높이 차 ≤ 0.01 Å 는 같은 높이 (그 사이를 안 자른다). 합친 높이 묶음 폭은 최대 0.0030 Å ((111)) · 0.0023 Å ((100)) 라
++  '이웃 차로 잇기' 와 '묶음 폭 0.01' 이 갈리지 않는다.
++- **섞임은 입계마다** (개정 2 ④ · 3_4) — ① = 셀 가운데 (z = c/2 · 알갱이 1 위 끝면 + 그 거울상) · ② = 셀 경계 (z 0 ≡ c · 아래 끝면 + 그 거울상).
++  그 입계의 z 틈 (알갱이 표지로 펼친 z) ≤ 0.05 Å 면 섞임 = 그 입계를 여는 계산 (UMA W ⑩ · V3) 에 못 쓴다 · σ̄ 순위 · V3b 에는 표지만.
++  **'열 수 있는 후보' = 만든 그대로 δ 0 에서 그 입계가 갈리는 후보** (이 폴더 · 구조만). 훑기 (`gb_theta_uma.py sweep`) 는 UMA 이완 상태에서 다시 재고
++  끝면 · 상태가 둘 다 갈릴 때만 연다.
++- **V3 입력 점검 (기록만)** — 후보마다 입계마다 그 입계를 셀 경계에 놓은 사본 (② = 셀 그대로 · ① = c/2 옮긴 사본 · `to_boundary`) 에
++  `gb_rigid_separation` 의 구조 점검 (geometry · ps_bonds_check = P 마다 S 넷 · 셀 경계를 가로지르는 P–S 0 · dip_region) 을 건다. 섞인 입계는 '-' (안 엶).
++
++## 결과 (면 × 꼴 · ref 줄 · rot 는 다섯 면 다 ③ 에서 0)
++
++| 면 | Σ | 끝면 | ①③ 통과 끝면 | ⑤ 겹침 (δ 0) | **후보** | ④ 0.05 Å 안 (기록) | ④ 최소 어긋남 (Å · 후보 범위) | 섞이는 끝면 ① / ② | **열 수 있는 후보** ① / ② (= W① · W② 를 열 수 있는 상태 · 만든 그대로 δ 0) | V3 입력 점검 통과 ① / ② | rot 후보 |
++|---|---|---|---|---|---|---|---|---|---|---|---|
++| **111** | 3 | 7 | 7 | 1150 | **425** | 0 | 3.29–5.55 | 3 / 3 | **381 / 381** | 359 / 359 | 0 (③ 통과 끝면 0) |
++| 112 | 3 | 9 | 9 | 4663 | **62** | 0 | 3.37–3.89 | 9 / 9 | **0 / 0** | 0 / 0 | 0 (③ 통과 끝면 0) |
++| 210 | 5 | 9 | 9 | 4713 | **12** | 0 | 2.44–2.75 | 9 / 9 | **0 / 0** | 0 / 0 | 0 (③ 통과 끝면 0) |
++| 110 | 1 | 9 | 9 | 2535 | **300** | 0 | 1.91–4.73 | 7 / 7 | **122 / 122** | 102 / 102 | 0 (③ 통과 끝면 0) |
++| 100 | 1 | 5 | 5 | 517 | **608** | 0 | 1.88–5.03 | 2 / 2 | **416 / 416** | 332 / 332 | 0 (③ 통과 끝면 0) |
++
++끝면마다 (`counts.csv`) — ref:
++
++| 면 | 끝면 | z0 (Å) | z 틈 δ 0 ① / ② (Å) | 섞임 ① / ② | 겹침 | 후보 | ④ 최소 어긋남 (Å) | V3 점검 통과 ① / ② |
++|---|---|---|---|---|---|---|---|---|
++| 111 | 0 | 2.4498 | +0.151 / +0.151 | 갈림 / 갈림 | 203 | 22 | 3.98–4.21 | 0 / 0 |
++| 111 | 1 | 3.1675 | -1.585 / -1.585 | 섞임 / 섞임 | 223 | 2 | 3.96–3.96 | 0 / 0 |
++| 111 | 2 | 3.7443 | -0.878 / -0.878 | 섞임 / 섞임 | 223 | 2 | 4.09–4.09 | 0 / 0 |
++| 111 | 3 | 4.1325 | -0.806 / -0.806 | 섞임 / 섞임 | 185 | 40 | 4.16–4.16 | 0 / 0 |
++| 111 | 4 | 4.7816 | +0.420 / +0.420 | 갈림 / 갈림 | 187 | 38 | 5.38–5.38 | 38 / 38 |
++| 111 | 5 | 5.5236 | +0.258 / +0.258 | 갈림 / 갈림 | 129 | 96 | 5.55–5.55 | 96 / 96 |
++| 111 | 6 | 0.9006 | +2.106 / +2.106 | 갈림 / 갈림 | 0 | 225 | 3.29–4.02 | 225 / 225 |
++| 112 | 0 | 0.1134 | -1.776 / -1.776 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 112 | 1 | 0.3230 | -1.523 / -1.523 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 112 | 2 | 0.6234 | -1.175 / -1.175 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 112 | 3 | 1.1452 | -0.992 / -0.992 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 112 | 4 | 1.6277 | -0.992 / -0.992 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 112 | 5 | 1.8005 | -0.992 / -0.992 | 섞임 / 섞임 | 509 | 16 | 3.40–3.78 | 0 / 0 |
++| 112 | 6 | 1.8801 | -0.992 / -0.992 | 섞임 / 섞임 | 495 | 30 | 3.37–3.89 | 0 / 0 |
++| 112 | 7 | 1.9754 | -0.992 / -0.992 | 섞임 / 섞임 | 509 | 16 | 3.45–3.87 | 0 / 0 |
++| 112 | 8 | 0.0037 | -1.049 / -1.049 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 0 | 0.1057 | -1.398 / -1.398 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 1 | 0.2607 | -1.165 / -1.165 | 섞임 / 섞임 | 523 | 2 | 2.44–2.44 | 0 / 0 |
++| 210 | 2 | 0.6069 | -0.869 / -0.869 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 3 | 0.8677 | -0.869 / -0.869 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 4 | 1.0749 | -0.869 / -0.869 | 섞임 / 섞임 | 521 | 4 | 2.68–2.75 | 0 / 0 |
++| 210 | 5 | 1.3829 | -0.869 / -0.869 | 섞임 / 섞임 | 519 | 6 | 2.48–2.75 | 0 / 0 |
++| 210 | 6 | 1.5633 | -0.869 / -0.869 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 7 | 1.6707 | -0.939 / -0.939 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 210 | 8 | 2.0223 | -1.056 / -1.056 | 섞임 / 섞임 | 525 | 0 | — | 0 / 0 |
++| 110 | 0 | 0.2328 | -1.246 / -1.246 | 섞임 / 섞임 | 291 | 24 | 2.61–2.88 | 0 / 0 |
++| 110 | 1 | 0.8416 | -0.388 / -0.388 | 섞임 / 섞임 | 267 | 48 | 1.92–2.88 | 0 / 0 |
++| 110 | 2 | 1.5352 | +0.141 / +0.141 | 갈림 / 갈림 | 243 | 72 | 1.95–2.68 | 58 / 58 |
++| 110 | 3 | 1.9836 | +0.082 / +0.082 | 갈림 / 갈림 | 265 | 50 | 1.91–2.84 | 44 / 44 |
++| 110 | 4 | 2.3758 | -0.285 / -0.285 | 섞임 / 섞임 | 249 | 66 | 2.22–3.04 | 0 / 0 |
++| 110 | 5 | 2.8182 | -0.702 / -0.702 | 섞임 / 섞임 | 295 | 20 | 2.69–3.10 | 0 / 0 |
++| 110 | 6 | 3.1900 | -1.170 / -1.170 | 섞임 / 섞임 | 297 | 18 | 3.56–4.73 | 0 / 0 |
++| 110 | 7 | 3.4397 | -1.446 / -1.446 | 섞임 / 섞임 | 313 | 2 | 3.56–3.56 | 0 / 0 |
++| 110 | 8 | 0.0247 | -1.670 / -1.670 | 섞임 / 섞임 | 315 | 0 | — | 0 / 0 |
++| 100 | 0 | 0.1435 | -0.891 / -0.891 | 섞임 / 섞임 | 127 | 98 | 3.86–3.86 | 0 / 0 |
++| 100 | 1 | 1.2023 | +1.090 / +1.090 | 갈림 / 갈림 | 29 | 196 | 1.88–1.97 | 146 / 146 |
++| 100 | 2 | 2.4978 | +0.610 / +0.610 | 갈림 / 갈림 | 141 | 84 | 2.47–2.78 | 84 / 84 |
++| 100 | 3 | 3.5608 | +1.067 / +1.067 | 갈림 / 갈림 | 89 | 136 | 3.07–3.07 | 102 / 102 |
++| 100 | 4 | 4.7094 | -0.444 / -0.444 | 섞임 / 섞임 | 131 | 94 | 5.03–5.03 | 0 / 0 |
++
++## 12-09 셈과 어떻게 다른가
++
++| 면 | 12-09 (개정 1) | 이번 (개정 2) | 차이의 까닭 |
++|---|---|---|---|
++| 111 | 끝면 9 · 후보 0 (겹침 1544 · ④ 다름 481 · '④ 를 빼면' 481) | 끝면 7 · 후보 425 (겹침 1150) | ④ 기록만 · H_TIE 로 끝면 9 → 7 (빠진 두 끝면의 겹침 없는 이동 8 + 48) |
++| 112 | 끝면 9 · 후보 0 (겹침 4663 · ④ 다름 62 · '④ 를 빼면' 62) | 끝면 9 · 후보 62 (겹침 4663) | ④ 기록만 (끝면 9 그대로) |
++| 210 | 끝면 9 · 후보 0 (겹침 4713 · ④ 다름 12 · '④ 를 빼면' 12) | 끝면 9 · 후보 12 (겹침 4713) | ④ 기록만 (끝면 9 그대로) |
++| 110 | 끝면 9 · 후보 0 (겹침 2535 · ④ 다름 300 · '④ 를 빼면' 300) | 끝면 9 · 후보 300 (겹침 2535) | ④ 기록만 (끝면 9 그대로) |
++| 100 | 끝면 9 · 후보 0 (겹침 1231 · ④ 다름 794 · '④ 를 빼면' 794) | 끝면 5 · 후보 608 (겹침 517) | ④ 기록만 · H_TIE 로 끝면 9 → 5 (빠진 네 끝면의 겹침 없는 이동 52 + 36 + 84 + 14) |
++
++- 12-09 는 ref 가 ④ 에서 다 걸려 **후보 0** 이었다 — 이번에는 ④ 가 기록만이라 ref 후보 = ⑤ 겹침 (δ 0) 을 넘은 이동 전부다
++  (12-09 서브 세션의 '④ 를 빼면' 셈 481 · 62 · 12 · 300 · 794 는 H_TIE 1e-6 의 끝면 아홉으로 센 수).
++- H_TIE 1e-6 → 0.01 Å: (111) 끝면 9 → 7 (높이 차 0.0030 · 0.00037 Å 사이를 자르던 두 끝면이 빠짐 — 그 두 끝면의 겹침 없는 이동 8 + 48) ·
++  (100) 9 → 5 (3.7e-5 · 6.4e-5 · 7.9e-5 · 0.0021 Å) · (112) · (210) · (110) 은 그대로 9 (0.01 Å 안 높이 차는 0 뿐).
++  남은 끝면은 12-09 의 끝면과 z0 · 나눔이 같다 (빠진 끝면만 없다) — 남은 끝면의 겹침 수 · 겹침 없는 이동 수는 12-09 와 같다 (끝면마다 맞대 봄).
++- '섞이는 끝면' 은 12-09 가 입계 1 (셀 경계 = 이번 ②) 하나로만 적었다 — 이번은 입계마다. **ref 꼴은 만든 그대로면 두 입계의 z 틈이 같다**
++  (알갱이 2 = 알갱이 1 의 거울 · 끝면마다 ① 틈 = ② 틈) — 그래서 ① · ② 수가 같다. 두 입계는 UMA 이완 뒤에 달라질 수 있다.
++- ④ 최소 어긋남 (후보마다 · 기록): 다섯 면 다 0.05 Å 안 · 1:1 인 연산이 없다 (`eq4_fail` = 후보 수) · 최솟값 1.88 Å · 최대 5.55 Å (면 · 후보마다 `counts_candidates.csv`)
++  — 12-09 진단 '0.5 Å 안에도 연산 없음' 과 맞는다 (이번은 거르기 없이 다 시도한 최솟값).
++
++## 읽는 법 (구조만)
++
++- `δ 최대에서 갈림` (`candidates_sep_delta_max_*`) 은 기록이다 — 간격 δ = +1.5 Å 로 만들면 (112) 62/62 · (210) 12/12 도 z 로 갈린다.
++  여는 판단은 개정 2 의 'δ 0 에서' 를 따라 만든 그대로 δ 0 (끝면) 과 이완 상태 둘 다로 한다 (`gb_theta_uma` · 해석 — 질문으로 올림).
++- V3 입력 점검을 못 넘은 '열 수 있는 후보' ((111) 끝면 0 의 22 · (110) 끝면 2 · 3 의 20 · (100) 끝면 1 · 3 의 84) 는 이완 전 구조에서 다른 알갱이의
++  S 가 P 2.6 Å 안에 든다 — 그 접촉이 여는 입계 (셀 경계) 에 있으면 '경계를 가로지르는 P–S', 다른 입계에 있으면 'S 가 넷이 아닌 P' 로 걸린다
++  (`gb_rigid_separation.ps_bonds_check` 는 셀 전체를 본다 — 한 입계의 접촉이 다른 입계를 여는 V3 입력도 막는다 · (111) 끝면 0 은 ① 사본이 'S 넷 아님' ·
++  ② 사본이 '가로지름' 22 개씩). UMA 이완 상태에서 다시 본다 (훑기는 대표가 이 점검을 못 넘으면 표지만 단다 · 대표를 안 바꾼다).
++
++## 파일
++
++- `counts.json` (`gb_csl_counts/v2`) — 머리 (카드 · 개정 2 · 결정 · 도구 sha256 셋 · 벌크 · 규칙 · σ̄ 표지 '두 입계 다름 (평균)') · 면마다 끝면 ·
++  (꼴 × 끝면) 기록 (입계마다 z 틈 · 갈림 (δ 0 · δ 최대) · ④ 최소 어긋남 범위 · V3 점검 통과 수) · 셈 · `sigma3_111`.
++- `counts.csv` — (면 × 꼴 × 끝면) 한 줄 · ASCII · 열 = `gb_csl_bicrystal.COUNT_CSV_COLS` (z_gap_gb1_mid_delta0_A · z_gap_gb2_edge_delta0_A ·
++  sep_gb1_mid_delta0 · sep_gb2_edge_delta0 · eq4_fail · eq4_mismatch_min_A / max · v3check_ok_gb1_mid / gb2_edge · sigma_bar_label …).
++- `counts_summary.csv` — (면 × 꼴) 한 줄 · ASCII · 위 결과 표와 같은 셈.
++- `counts_candidates.csv` — 후보마다 한 줄 · ASCII (i · j · 이동 · 겹침 최소 거리 · ④ 최소 어긋남 · 연산 꼴 · 입계마다 갈림 · V3 점검 1 / 0 / '-' (섞임 · 안 엶)).
++- σ̄ 표지 — CSV 는 ASCII 라 `two GBs differ (mean)` (= '두 입계 다름 (평균)') 을 보고량이 σ̄ 인 줄 (ref · 후보 있음) 에 적는다.
++- `SHA256SUMS` — 위 넷 + README.
++
++## 못 하는 것
++
++- 에너지 · 판정 없음 — 후보 수 · 구조 기록만이다 (σ̄ · W 는 `gb_theta_uma.py sweep` 이 UMA 로 낸다 · 봉인 파일에만).
++- '열 수 있는 후보' 는 만든 그대로 δ 0 의 z 틈이다 — UMA 가 고를 δ · 이완 뒤 섞임은 여기서 모른다.
++- V3 입력 점검은 `gb_rigid_separation` (기준 커밋 판) 의 구조 점검일 뿐이다 — P–S 만 보는 점검이라 z 섞임을 다 못 잡는다 (섞인 끝면의 ② 사본이 통과하는 예 ·
++  selftest N16) · 그 판이 바뀌면 다시 센다.
++- 대칭으로 같은 두 나눔을 하나로 줄이지 않는다 (σ̄ 가 0.001 J/m² 안으로 같은 끝면을 하나로 치는 것은 V3b 셋 고르기 · 훑기 뒤).
 diff --git a/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/SHA256SUMS b/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/SHA256SUMS
 new file mode 100644
-index 000000000..0c8b07649
+index 000000000..bd7bc287d
 --- /dev/null
 +++ b/db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/SHA256SUMS
-@@ -0,0 +1,4 @@
+@@ -0,0 +1,5 @@
++15c75a7d10925e4268d7b954cf6ff9bc32eebfd9939b0a9d32d6956d995fa481  README.md
 +50f897f570a4017d81a873bc8acc3548ac97ac275528d866110eb1e9e6fa20e6  counts.csv
 +04ec6e9295d686415323c851f61a0956f17c34f050aeaec2583516ab927d31ef  counts.json
 +b8896e8f11e101685af0f0cf6d55deae86412e5a6a07bd831fe328cac664aa92  counts_candidates.csv
@@ -6466,7 +6613,7 @@ index 7dcf56e97..7596c8897 100644
  
  if __name__ == "__main__":
 diff --git a/tools/wad/gb_theta_uma.py b/tools/wad/gb_theta_uma.py
-index 30b9be970..3a9df734f 100644
+index 30b9be970..f093f7710 100644
 --- a/tools/wad/gb_theta_uma.py
 +++ b/tools/wad/gb_theta_uma.py
 @@ -1,8 +1,10 @@
@@ -6800,7 +6947,7 @@ index 30b9be970..3a9df734f 100644
          for tr in rec["translations"]:
              g = f"{rec['variant']}_t{rec['term']}"
              out.append({"cid": f"{g}_i{tr['i']}_j{tr['j']}", "set": si, "group": g, "variant": rec["variant"], "term": rec["term"],
-@@ -789,14 +885,18 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
+@@ -789,20 +885,24 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
      if os.path.exists(mp) and json.load(open(mp, encoding="utf-8")).get("candidates_sha256") != csha:
          raise Refuse("이 폴더는 다른 후보 파일로 시작했다 (sweep_meta.json) — 이어 돌리지 않는다")
      _dump(mp, {"candidates_sha256": csha, "plane": plane, "card": CARD})
@@ -6824,6 +6971,13 @@ index 30b9be970..3a9df734f 100644
             "⛔": SEAL_NOTE}
      if not cands:
          prog.set(verdict="후보 0", sealed_sha256="")
+         for k, _ in STAGES:
+             prog.stage(k, "멈춤" if k == "s6" else "대기")
+-        rec.update({"verdict": "후보 0 — 만들기 규칙 ①–⑤ · ④ 를 넘은 후보가 없다 (gb_csl_bicrystal build 의 counts)", "counts": C.get("counts")})
++        rec.update({"verdict": "후보 0 — 만들기 규칙 (① ② ③ ⑤ · ④ 는 기록만 · 개정 2) 을 넘은 후보가 없다 (gb_csl_bicrystal build 의 counts)", "counts": C.get("counts")})
+         h = _seal(sealed, rec)
+         print(f"후보 0 — 훑을 것 없음 · 봉인 → {sealed} · sha256 {h}", flush=True)
+         return 6, h
 @@ -855,24 +955,23 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
          flags.append(f"⑥ 모든 δ 가 겹쳐 뺀 후보 {len(nodelta)}")
      prog.stage("s6", "끝")
@@ -7117,7 +7271,7 @@ index 30b9be970..3a9df734f 100644
 +        if rep is None:
 +            v3_inputs[k] = {"status": OPEN_NO, "file": None, "why": W[k]["why"]}
 +            continue
-+        ex = {"gb": k, "gb_pair": B.GB_PAIR[k], "open_plane": f"셀 경계 (z 0 ≡ c) = 입계 {k} — gb_rigid_separation prepare --relax 가 연다",
++        ex = {"gb": k, "gb_pair": B.GB_PAIR[k], "open_gb_note": f"셀 경계 (z 0 ≡ c) = 입계 {k} — gb_rigid_separation prepare --relax 가 연다 (write_state 의 open_plane 은 공통 글)",
 +              "boundary_centre_A": opened[k][rep]["boundary_centre_A"], "separable": sep[rep]}
 +        a_b, fin, lab = open_atoms[(k, rep)]
 +        files.update(write_state(a_b, lab, os.path.join(sd, f"{plane}_W{nk}_thin_bound"),
@@ -7616,7 +7770,7 @@ index 30b9be970..3a9df734f 100644
             (R.get("bulk"), R["v3b"], R["choice"]["ranked"]))
          pwb = write_toy_candidates(os.path.join(T, "wrong_bulk"), bulk_sha="0" * 64)
          ck("N7 후보 파일 벌크 sha256 ≠ comp1 → 벌크 거부 (preflight 앞 · 폴더 안 만듦)",
-@@ -1769,18 +2084,58 @@ def _selftest():
+@@ -1769,18 +2084,80 @@ def _selftest():
                               "--preflight"], capture_output=True, text=True, timeout=600)
          ck("N7 명령줄 sweep · 벌크 다름 → 종료 8 (실행기가 RC 8 로 옮긴다)", r8.returncode == 8 and "벌크" in r8.stdout, (r8.returncode, r8.stdout[-200:], r8.stderr[-200:]))
  
@@ -7676,10 +7830,32 @@ index 30b9be970..3a9df734f 100644
 +           and j1["gb"] == B.GB_MID and j2["gb"] == B.GB_EDGE and all(st2[s]["group"] not in ("ref_t0", "ref_t3") for s in w1_["near"])
 +           and set(R2w["open"][B.GB_MID]) == set(w1_["near"]) and set(R2w["open"][B.GB_EDGE]) == set(w2_["near"])
 +           and any("섞이는 상태" in f for f in R2w["flags"]), (j1.get("sid"), j2.get("sid"), w1_["near"]))
++
++        # ⑫ 걸림 (시험 고리: 두께 문턱을 음수로) → 입계마다 두꺼운 셀이 주 셀 · W = 두꺼운 셀 W (얇은 셀 W 는 W_thin) · V3 입력 = 두꺼운 셀
++        tt0 = THICK_TOL
++        globals()["THICK_TOL"] = -1.0
++        try:
++            rct, _ = sweep(cpath, os.path.join(T, "thick_out"), calc_kind="lj", device="cpu", quiet=True)
++        finally:
++            globals()["THICK_TOL"] = tt0
++        Rt = json.load(open(os.path.join(T, "thick_out", "sweep_toy.json"), encoding="utf-8"))
++        sdt = os.path.join(T, "thick_out", "states")
++        okt = rct == 0
++        for k in B.GBS:
++            wk, pk = Rt["W"][k], Rt["thickness"][Rt["W"][k]["sid"]]["per_gb"][k]
++            mbt = os.path.join(sdt, f"toy_W{GB_NUM[k]}_main_bound.json")
++            okt = (okt and wk["main_cell"] == Rt["main_cell"][k] == Rt["v3_inputs"][k]["main_cell"] == "thick" and wk["thick_pass"] is False
++                   and wk["W_sep_uma_J_m2"] == pk["open"]["W_sep_uma_J_m2"] and wk["W_thin_J_m2"] == Rt["open"][k][wk["sid"]]["W_sep_uma_J_m2"]
++                   and open(mbt, encoding="utf-8").read() == open(os.path.join(sdt, f"toy_W{GB_NUM[k]}_thick_bound.json"), encoding="utf-8").read()
++                   and Rt["v3_inputs"][k]["sha256"] == _sha(mbt) and len(json.load(open(mbt, encoding="utf-8"))["relaxed_structures"]["sites"]) == 28)
++        pgt = dict(x.split("=", 1) for x in open(os.path.join(T, "thick_out", "progress.txt"), encoding="utf-8").read().splitlines())
++        ck("P8 ⑫ 걸림 → 입계마다 두꺼운 셀이 주 셀 · W = 두꺼운 셀 W (얇은 셀 W 는 W_thin) · V3 입력 = 두꺼운 셀 (28 원자) · progress 걸림 · thick",
++           okt and pgt.get("thick_W1") == pgt.get("thick_W2") == "걸림" and pgt.get("main_cell_W1") == "thick",
++           {k: Rt["W"][k].get("main_cell") for k in B.GBS})
  
          sealed_ = os.path.join(o1, "sweep_toy.json")
          ck("N7 시험 봉인 (lj · toy) → V3b 거부 (allow_mock 없이)", raises(lambda: v3b_states(sealed_, hsw)))
-@@ -1792,6 +2147,9 @@ def _selftest():
+@@ -1792,6 +2169,9 @@ def _selftest():
          ck("P7 V3b 입력 셋 (01 · 02 · 03) · manifest · R0 · SHA256SUMS · PSEUDO_SHA256",
             vtags == ["01_v3b_1", "02_v3b_2", "03_v3b_3"] and all(os.path.isfile(os.path.join(vd, f_)) for f_ in need)
             and [r_["sid"] for r_ in man["states"]] == R["v3b"] and man["chosen_tag"] == "01_v3b_1" and man["mock"] is True, vtags)
@@ -7689,7 +7865,7 @@ index 30b9be970..3a9df734f 100644
          rs_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=vd, capture_output=True, text=True)
          ck("P7 sha256sum -c 통과 (실행기와 같은 대조) · PSEUDO_SHA256 = 2 단계 꼴",
             rs_.returncode == 0 and open(os.path.join(vd, "PSEUDO_SHA256"), encoding="utf-8").read()
-@@ -1913,6 +2271,11 @@ def _selftest():
+@@ -1913,6 +2293,11 @@ def _selftest():
          def sid_swap(J):
              J["meta"]["sid"] = rk[2]
  
@@ -7701,7 +7877,7 @@ index 30b9be970..3a9df734f 100644
          negs = (("calc", {"calc": "lj"}, Refuse, "계산기 lj"),
                  ("plane", {"plane": "toy"}, Refuse, "면 toy (111 아님)"),
                  ("schema", {"mod": lambda R2: R2.update(schema="x")}, Refuse, "봉인 꼴"),
-@@ -1922,7 +2285,12 @@ def _selftest():
+@@ -1922,7 +2307,12 @@ def _selftest():
                  ("two", {"mod": lambda R2: R2.update(v3b=rk[:2])}, Refuse, "V3b 둘"),
                  ("order", {"mod": lambda R2: R2.update(v3b=[rk[0], rk[2], rk[1]])}, Refuse, "V3b 순서 ≠ 순위"),
                  ("chosen", {"mod": lambda R2: R2["choice"].update(chosen=rk[1])}, Refuse, "고른 상태 ≠ 순위 1"),
@@ -7715,7 +7891,7 @@ index 30b9be970..3a9df734f 100644
                  ("sid", {"fmod": edit_site(2, sid_swap)}, Refuse, "상태 파일 meta sid ≠ 순위"),
                  ("comp", {"fmod": edit_site(2, site_el(None))}, Refuse, "상태 조성 ≠ 순위 1"),
                  ("cell", {"fmod": edit_site(3, stretch_a)}, Refuse, "면내 셀 ≠ 순위 1"),
-@@ -1971,8 +2339,10 @@ def _selftest():
+@@ -1971,8 +2361,10 @@ def _selftest():
          gj = open(os.path.join(T, "v3b_gate.json"), encoding="utf-8").read()
          ck("P7 판정: 고른 = DFT 최저 → 통과 · 화면 = 'V3b 통과' 한 줄 (숫자 없음 · 경로만)", tb["V3b_pass"] and tb["chosen_is_dft_min"]
             and buf.getvalue().startswith("V3b 통과") and not re.search(r"\d\.\d", buf.getvalue()), buf.getvalue())
@@ -7727,7 +7903,7 @@ index 30b9be970..3a9df734f 100644
          tb = v3b_judge(mk_job("edge", [base + dE(0.02), base, base + dE(0.3)]), quiet=True)
          ck("P7 판정: σ 차 = 0.02 (문턱 그대로) → 통과 · 고른 ≠ 최저 기록", tb["V3b_pass"] and not tb["chosen_is_dft_min"]
             and abs(tb["gates"]["V3b"]["value_J_m2"] - 0.02) < 1e-12 and tb["dft_order"][0] == "02_v3b_2", tb["gates"])
-@@ -1987,6 +2357,15 @@ def _selftest():
+@@ -1987,6 +2379,15 @@ def _selftest():
                                 ("fin", {"final": True}, "Final energy 줄 (이완 출력)"), ("nat", {"nat": 15}, "원자 수 ≠ manifest")):
              ck(f"N7 판정: 출력 {what} → 판정 못 함 (종료 3)", raises(lambda: v3b_judge(mk_job(tag_, e3_, **kw), quiet=True), CannotJudge))
          ck("N7 판정: 출력 하나 없음 → 판정 못 함", raises(lambda: v3b_judge(mk_job("miss", [base, None, base]), quiet=True), CannotJudge))
@@ -7743,7 +7919,7 @@ index 30b9be970..3a9df734f 100644
          jx = mk_job("sum", e3_)
          open(os.path.join(jx, "02_v3b_2.in"), "a", encoding="utf-8").write(" ")
          ck("N7 판정: 입력이 봉인과 다름 (SHA256SUMS) → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
-@@ -2007,13 +2386,13 @@ def _selftest():
+@@ -2007,13 +2408,13 @@ def _selftest():
          sl = [ln for ln in open(os.path.join(jx, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n") if not ln.endswith("03_v3b_3.in")]
          open(os.path.join(jx, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl) + "\n")
          ck("N7 판정: 봉인 목록에 V3b 입력 하나 빠짐 → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
@@ -7759,7 +7935,7 @@ index 30b9be970..3a9df734f 100644
          shutil.rmtree(T, ignore_errors=True)
      print(f"selftest {ok}/{ok + bad} · 양성 {npn['P']} · 음성 {npn['N']} · {time.time() - t0:.0f} s")
      return 0 if bad == 0 else 1
-@@ -2140,7 +2519,7 @@ MUTANTS = (
+@@ -2140,7 +2541,7 @@ MUTANTS = (
      ("m19 D3 차 부호", '(e3["o"] - e3["b"])', '(e3["b"] - e3["o"])'),
      ("m20 입계 1 가르기 검사 끔", "return gap1 > MARGIN_MIN", "return True"),
      ("m21 1 단계 G3 검사 끔", 'if g3 != "통과":', "if False:"),
@@ -7768,7 +7944,7 @@ index 30b9be970..3a9df734f 100644
      ("m23 ⑥ 겹침 건너뛰기 끔", "if ov < B.OVERLAP_MIN:", "if False:"),
      ("m24 이어 돌리기 해시 무시", 'if I.get("init_sha256") == h and', "if True and"),
      ("m25 ⑨ 미수렴 뺌 끔", 'ok = sorted([s for s in states if s["converged"]]', "ok = sorted([s for s in states]"),
-@@ -2157,14 +2536,14 @@ MUTANTS = (
+@@ -2157,14 +2558,14 @@ MUTANTS = (
      ('m36 ① --bulk_sha256 카드 결박 끔', 'if want_bulk_sha != B.COMP1_SHA256:', 'if False:'),
      ('m37 ① 훑기가 벌크 게이트를 안 부름', 'bulk = bulk_gate(C, want_bulk_sha)', 'bulk = C.get("bulk")'),
      ('m38 ① 벌크 거부 종료 8 → 2', 'return 8', 'return 2'),
@@ -7785,7 +7961,7 @@ index 30b9be970..3a9df734f 100644
      ('m47 V3b 고른 = 순위 1 점검 끔', 'if ch.get("chosen") != v3b[0]:', 'if False:'),
      ('m48 V3b 상태 미수렴 점검 끔', 'if st is None or not st.get("converged"):', 'if st is None:'),
      ('m49 V3b 상태 파일 sha256 대조 끔', 'if not os.path.exists(p) or files.get(name) is None or _sha(p) != files[name]:', 'if not os.path.exists(p):'),
-@@ -2192,6 +2571,25 @@ MUTANTS = (
+@@ -2192,6 +2593,27 @@ MUTANTS = (
      ('m71 V3b σ 차 = ΔE/A (입계 둘 빠짐)', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / A * JM2'),
      ('m72 V3b 최저 대신 최고와 맞댐', 'order = sorted(tags, key=lambda t: (E[t], t))', 'order = sorted(tags, key=lambda t: (-E[t], t))'),
      ('m73 v3b-judge 종료 못 넘음도 0', 'return 0 if t["V3b_pass"] else 1', 'return 0'),
@@ -7808,6 +7984,8 @@ index 30b9be970..3a9df734f 100644
 +    ('m89 근접 = 순위 1 기준 (대표 아님)', 'r0 = srel[ok[0]]', 'r0 = srel[ranked[0]]'),
 +    ('m90 ⑦ ④ 기록 안 함', '        recs.append({"cid": cid, **r})\n', ''),
 +    ('m91 열기 · V3 입력을 대표 아닌 σ̄ 최저로', 'jobs = [(k, s) for k in B.GBS for s in po[k]["near"]]', 'jobs = [(k, s) for k in B.GBS for s in ch["near"]]'),
++    ('m92 ⑫ 걸림이어도 W 를 얇은 셀로', '            if main[k] == "thick":', '            if False:'),
++    ('m93 ⑫ 주 셀 파일을 늘 얇은 셀로', 'srcf = os.path.join(sd, f"{plane}_W{nk}_{mt}_{suf}{ext}")', 'srcf = os.path.join(sd, f"{plane}_W{nk}_thin_{suf}{ext}")'),
  )
  
  if __name__ == "__main__":
@@ -7909,7 +8087,7 @@ index da0e17ef3..7bff17e25 100644
  B='(^|[[:space:]"=(:])'; PAT="${B}/ho""me/[a-z]|${B}/ro""ot/|([0-9]{1,3}\.){3}[0-9]{1,3}"
  leak() { grep -nE "$PAT" "$1" | head -1 | cut -c1-80; }
 diff --git a/tools/wad/watch_gb_theta_uma_ibb.sh b/tools/wad/watch_gb_theta_uma_ibb.sh
-index 63010e38a..806b4a465 100644
+index 63010e38a..54fc86b89 100644
 --- a/tools/wad/watch_gb_theta_uma_ibb.sh
 +++ b/tools/wad/watch_gb_theta_uma_ibb.sh
 @@ -3,10 +3,12 @@
@@ -7944,9 +8122,12 @@ index 63010e38a..806b4a465 100644
      else
        echo "개수   탐침 $(kv probes) = 주 점 기하 (좌표 대조 · 단일점 안 함)"
      fi
-@@ -101,9 +104,20 @@ main() {
+@@ -99,11 +102,22 @@ main() {
+     sj=out/sweep_${plane}.json; ver=$(kv verdict)
+     if sealed_ok "$sj"; then
        case $ver in
-         "후보 0") echo "판정   후보 0 (봉인 ✓) — 만들기 규칙 ①–⑤ · ④ 를 넘은 후보가 없다 (실패 아님 · 다음은 카드 결정)";;
+-        "후보 0") echo "판정   후보 0 (봉인 ✓) — 만들기 규칙 ①–⑤ · ④ 를 넘은 후보가 없다 (실패 아님 · 다음은 카드 결정)";;
++        "후보 0") echo "판정   후보 0 (봉인 ✓) — 만들기 규칙 (① ② ③ ⑤ · ④ 는 기록만 · θ 개정 2) 을 넘은 후보가 없다 (실패 아님 · 다음은 카드 결정)";;
          "봉인 끝")
 -          local th; th=$(kv thick)
 -          case $th in 걸림) th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)";; 통과) th="두께 통과";; *) th="두께 ${th:-?}";; esac
