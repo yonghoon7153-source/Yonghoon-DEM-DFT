@@ -1,14 +1,15 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-09 · managed-files: 704
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-09 · managed-files: 705
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 495건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 496건)
 - 2026-12-09 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …
+- 2026-12-09 · `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · 발송 준비 끝 (12-09 · 에이전트 C 결과 01a67b2f2 ·…
 - 2026-12-09 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_agy.md` — agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_evacuation.md` — 대피 인계 — 2026-12-09 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · θ 결정 다시 묻기 · K1 G8 유사포텐셜 고친 블록 · 에이전트 B 다시) · 진행
@@ -26,7 +27,6 @@
 - 2026-12-07 · `kb/projects/handoff_2026_12_07_return_to_origin.md` — 복귀 카드 — 대피 브랜치 claude/evac-2026-12-02 를 friendly 로 (2026-12-07 · litdb 두 세션 합침 · DEM 요청문 03) · 준비 끝 — 대피 세션이 friendly b176895bc 를 3be…
 - 2026-12-06 · `kb/projects/li_tetra_site_kgy_block0_2026_12_01.md` — ③ Li 사면체 자리 체류 — kgy 블록 0 (점검만 · 계산 없음) — 도구 판 · selftest · 분석 env · uma env · 옛 modelc 궤적 기록 계보 · ⏹ 마감 2026-12-06 — 모든 온도 '못 함' (G5 · mo…
 - 2026-12-02 · `kb/projects/avi_hj01_handoff_2026_12_01.md` — AVI hj01 인계 ZIP — 담을 것 목록 (DEM 브랜치 AVI · MCP 스킬 개발용) · ✅ 최종 인계 ZIP 보냄 12-02 (sha256 a25b7682……
-- 2026-12-02 · `kb/projects/handoff_2026_12_02_evacuation.md` — 대피 인계 — 2026-12-02 (friendly 세션 토큰 소진 · 서브 브랜치 · 머지 때 충돌 0 · W_ad U 단계 gabia 진행 · litdb 빠진 그림 진단 끝) · 진행
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (333)
+## reviews/ (334)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-09 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -240,6 +240,7 @@
 - `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-08 · 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 …)
 - `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯)  (2026-12-08 · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-09 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …)
+- `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글)  (2026-12-09 · 발송 준비 끝 (12-09 · 에이전트 C 결과 01a67b2f2 ·…)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
 - `kb/reviews/claude_EV_reconcile_cascade_bundle3_space_card_2026_12_01.md` — EV 처분표 — cascade 묶음 3 (우주 판) 카드 · agy 한 곳 회신 (⚑보조 · NO-GO) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 사용자 12-01 'C 하나로 다시 짜기' → 새 카드 …)

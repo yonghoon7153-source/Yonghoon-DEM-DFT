@@ -180,7 +180,14 @@ evidenceScope: multi-source-primary
 
 ## 6. agy 기록 (agy 가 덧붙인다 — 커밋 · 결정 · 원격 잡 · 시각)
 
-- (비어 있음)
+- **12-09 15:00–16:25 KST (agy 세션 시작 · 에이전트 C 재실행 · counts 재검 · FG 작성)**:
+  - worktree `~/wt_agy_1209` 생성 (`agy/evac-2026-12-09` ← `origin/claude/evac-2026-12-09` 끝 `01a67b2f2` · 로컬 `friendly` 체크아웃 무변경).
+  - 시작 점검: `kb_wiki.py lint` 0 errors · `validate_canonical.py` 결정 245 · 판정 8 · 그래프 ✅ · `convention_check.py` 0 위반.
+  - 임시 venv (`/tmp/venv_agy_theta` · Python 3.12 · numpy 2.5.5 · ase 3.30.0 · dftd3 1.7.0) 에서 에이전트 C θ 시험 넷 + B 2 단계 D3 합동 재실행:
+    `gb_csl_bicrystal --selftest` **138/138** · `gb_theta_uma --selftest` **184/184** · `test_run_gb_theta_uma_ibb.sh` **93/93** · `watch_gb_theta_uma_ibb.sh --selftest` **68/68** ·
+    `gb_rigid_separation --selftest` (D3 포함) **56/56 · 158/158 · 146/146** · `gb_relax_mutations` **36/36** · `test_run_gb_relax_ibb.sh` **126/126** · `watch_qe_chain_ibb.sh` **116/116** · `test_run_gb_sep_ibb.sh` **36/36** · `test_r0probe_block.sh` **15/15**.
+  - `gb_csl_bicrystal.py counts` 를 B 판 `gb_rigid_separation.py` (`15b24a97…`) 기준으로 재실행 → `db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/` 와 `counts_summary.csv` · `counts.csv` · `counts_candidates.csv` **바이트 일치** (`counts.json` 도 `made_at` · `tool_sha256` 빼고 100 % 동일 · Σ3 (111) 425 / 381 / 359 불변).
+  - FG 반박 요청서 `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` 작성 (발송 준비 끝 · agy 반박창 지금 · Codex 는 사용자가 말할 때 같은 글) · 생성 파일 (`kb/reviews/INDEX.md` · `kb/index.md`) 갱신 · B 결정 거리 1–9 + C 질문 Q1–Q8 권고와 함께 사용자 질문 대기 · §3-1 R0 탐침 블록 전달 준비 끝.
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
