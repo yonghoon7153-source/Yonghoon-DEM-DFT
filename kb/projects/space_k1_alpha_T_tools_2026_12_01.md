@@ -1,7 +1,7 @@
 ---
 title: 우주 K1 α(T) 결과 전 도구 — 드라이버 NPT 경로 · 계획 · 환경 지문 · 판독 · 게이트 (계산 0 건)
 date: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [우주배터리, space-battery, K1, thermal-expansion, npt, mtk, uma, results-before, tools]
 status: 도구 결과 전 커밋 (카드 §8 2 단계) · 개정 3 (열린 선택 일곱 + Q23 · Q14 규칙 · 두 번 다 떨어지면 캠페인 멈춤) · 개정 4 (FD 반영 — 과도 판정 W 30 ps · 기준 구간 10 ps 고정 블록 · Student-t · 파일럿 20 + 120 ps · 봉인 전 합성 문 · G-mode 293.15 K NVT · 남은 15 결정) 반영 · 실제 MD 0 건 · 0 단계 전 · 미정 0
 confidence: medium
@@ -363,6 +363,82 @@ W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PY=/
  && N=$(ls $D/k1g8_*/scf.in 2>/dev/null | wc -l) && echo "  점 $N (10 이어야)" && [ "$N" = 10 ] \
  && echo "== ④ SCF 실행기 점검 (DRY_RUN · 계산 안 함) — GPU 빌드 · 랭크 1 · 유사포텐셜 · 설정 균일" \
  && { DRY_RUN=1 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_dry.log 2>&1; rc=$?; grep -a "GPU 빌드\|MPI 를\|유사\|균일\|DRY_RUN\|⛔" $R/logs/g8_dft_dry.log | sed 's/^/  /'; [ $rc = 0 ] && grep -aq "DRY_RUN — 계산은 하지 않았다" $R/logs/g8_dft_dry.log; } \
+ && echo "== ⑤ 띄움 — tmux k1g8 (GPU pw.x · 점 하나씩 · 점마다 ≈ 10 분 · 점 앞마다 VRAM 여유 12,000 MiB 아래면 물러남)" \
+ && tmux new -d -s k1g8 "MIN_FREE_MIB=12000 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_probe.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && bash $WF $D \
+ && { ! grep -aq "물러난다\|이미 도는 인스턴스" $R/logs/g8_dft_probe.log || { echo "⛔ 실행기가 시작하지 않았다:"; grep -a "물러난다\|이미 도는" $R/logs/g8_dft_probe.log | tail -2; false; }; } \
+ && echo "✅ 띄움 — 감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/doping/watch_force_check.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
+
+## kgy G8 DFT 탐침 블록 — 고친 판 (12-09 · 서브 · 유사포텐셜 밑줄 이름 · ④ 에서 멈춘 뒤)
+
+- **위 블록의 사용자 출력 (12-09 12:09 KST)**: ① ✓ (GPU 3,995 / 24,576 MiB) · ② ✓ `2b87799e` · 지문 넷 · ③ 입력 10 점 생성 (`g8_dft/k1g8_*/scf.in`) ·
+  ④ DRY_RUN — GPU 빌드 → 랭크 1 · MPI = `~/apps/openmpi-4.1.6` · **⛔ 유사포텐셜 없음 넷** (`~/work/pseudo/{cl_pbe_v1_4_uspp_F,li_pbe_v1_4_uspp_F,P_pbe-n-rrkjus_psl_1_0_0,s_pbe_v1_4_uspp_F}.UPF`) → 시작 안 함 · tmux k1g8 안 띄움 · **계산 0**.
+- **원인**: DFT 틀 `runs/static_ab/a/scf.in` 이 `pseudo_dir = ~/work/pseudo` (kgy 절대경로) 와 **밑줄 표기** 이름을 쓴다 (`k1_alpha.py g8-inputs` 는 틀을 그대로 승계 · pseudo 를 안 건드린다).
+  `runs/static_ab/manifest.json` `pp_sha256_reference` 는 *"기준은 내용 해시 · 파일명은 기계에서 맞춘다 — scf.in 은 고치지 않는다"* 인데, kgy 에 그 밑줄 이름 파일을 만든 적이 없다.
+  점 표기 사본은 kgy `~/work/pseudo_wadu` (12-01 S0 블록 · sha256 대조) · `~/work/pseudo_b2o3s9` (11-23 · md5) · 원본 gabia `/data/work/pseudo` 에 있다.
+  실행기 (`run_force_check_scf.sh:318`) 는 파일이 **있는지만** 본다 (내용 해시 안 봄) → 해시는 블록이 본다.
+- **고친 것 (① · ③ · ④ 의 로그 이름만 · ② ⑤ 는 위 블록 그대로)**:
+  ① '새 폴더' 대신 **있는 입력 10 점 · 한 번도 안 돎** — `$D` 에 `k1g8_*/scf.in` 10 · `frame.json` 10 · `scf.out` 0 · `.fc_run_started` 없음 (입력 지문 = 열 scf.in 을 이어 붙인 sha256 앞 16 자를 찍는다).
+  ③ `g8-inputs` 대신 **유사포텐셜 넷 (검사용 · CPU 몇 초 · 복사 · 해시만 · run 아님)** — scf.in 의 `pseudo_dir` 가 `$HOME/work/pseudo` 하나이고 ATOMIC_SPECIES 가 밑줄 넷 그대로인지 본 뒤 이름마다:
+    밑줄 파일이 **있으면** 해시만 본다 — 다르면 **덮지 않고 멈춘다** (공유 폴더 · 남의 잡일 수 있다) /
+    **없으면** 점 표기 사본을 `pseudo_wadu` → `pseudo_b2o3s9` 순으로 보고 **해시가 맞는 첫 사본**을 `cp -n` (해시 다른 사본은 '안 쓴다' 한 줄) →
+    둘 다 없거나 다르면 gabia 에서 임시 이름 (`.<이름>.part`) 으로 받아 해시가 맞을 때만 `mv -n` → 그래도 없으면 멈춘다 (해시 틀린 파일은 공유 폴더에 남기지 않는다) ·
+    끝에 넷 다 `sha256sum -c` (`pp_sha256_reference.files` 값 그대로 · 아래 시험이 manifest 와 대조) · 새 coreutils 의 `cp -n` 경고 ('non-portable') 한 줄은 걸러 낸다 (복사 결과는 바로 뒤 해시 검사가 본다).
+  ④ 로그를 `g8_dft_dry2.log` 로 (12:09 의 `g8_dft_dry.log` 를 덮지 않는다) · 대기 점이 10 인지 센다.
+- 비용 어림 그대로: 점마다 ≈ 8 분 (52 원자 · k 36 · 견적 10.28 GB) → 탐침 10 점 ≈ 1.5 h.
+- **시험 (가짜 HOME · 12-09 서브 · `bash tools/space/test_k1g8_block.sh` — 이 절의 블록을 문서에서 그대로 읽어 돌린다)**: **87/87** —
+  구조 7 (첫 줄 `set +H` · `bash -n` · PP 해시 넷 = 봉인 커밋의 `runs/static_ab/manifest.json` · 지문 넷 = 봉인 커밋 파일의 sha256 · li · s 진짜 UPF = 기준 해시 · P · Cl 기준 해시가 두 번씩 · 봉인 clone 깨끗함) ·
+  양성 5 (pseudo_wadu 넷 → 띄움 · 실행기가 10 점 다 돎 '완료 10 · 건너뜀 0 · 실패 0' · 섞임 = wadu 의 P 해시 다름 → '안 쓴다' 뒤 b2o3s9 · gabia 넷 (`.part` 안 남음) · 밑줄 파일이 이미 있음 (scp 안 부름) · ③ 에서 멈춘 뒤 사본을 채워 다시 붙임 → 앞서 복사한 li 는 '있던 것') ·
+  음성 20 (k1_q 살아 있음 · k1g8 있음 · GPU 9,000 MiB · `$D` 없음 · scf.in 9 · frame.json 9 · scf.out 있음 · `.fc_run_started` 있음 · worktree 더러움 (지문 밖 파일) · 커밋 다름 ·
+  pseudo_dir 다름 · 점마다 다름 · ATOMIC_SPECIES 에 O 하나 더 · 사본 해시 다름 · 밑줄 파일 해시 다름 (덮지 않음 · 해시 불변) · gabia 사본 해시 다름 · 띄울 때 VRAM 여유 5,000 < 12,000 · GPU pw.x 없음 · 한 점 설정 다름 ·
+  `$D` 에 k1g8 아닌 점 폴더 → 실행기 대기 11) — 다 그 단계 (①–⑤) 에서 멈추고, 공유 폴더에 해시 틀린 파일 · `.part` 를 남기지 않는다.
+  변이 (`--mutate` · 블록의 검사 한 줄씩 끔) **17/17 빨강** — 처음 돌렸을 때 둘이 초록으로 남아 고쳤다: worktree 깨끗함 검사는 더럽힌 파일이 지문 파일이라 지문 검사가 먼저 잡았다 (→ 지문 밖 파일로) · '대기 10' 은 겨눌 경우가 없었다 (→ k1g8 아닌 점 폴더 경우를 새로).
+  가짜 = HOME · nvidia-smi · ldd · pw.x · mpirun · scp · sleep (3 초 상한) / 진짜 = bash · git (봉인 커밋 shared clone) · tmux (전용 서버) · 봉인 판 실행기 · 감시. li · s 는 진짜 UPF 와 진짜 기준 해시, P · Cl 은 저장소에 그 UPF 가 없어 가짜 파일로 기준 해시 둘만 바꿨다.
+  못 본 것: 진짜 QE · GPU · kgy 파일 시스템 · gabia 접속 · 터미널 붙여넣기 줄 나눔 · kgy 의 coreutils 판.
+- 끝나면 (감시 '완료 10 / 10 · 문제 0'): 위 절 '끝나면' 그대로 — `g8-table` → `g8 --choose_M` → `g8-inputs --M 20 또는 40` → 같은 실행기 (끝난 점은 건너뜀) → `g8-table` → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 다시.
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; FC=$W/tools/doping/run_force_check_scf.sh; WF=$W/tools/doping/watch_force_check.sh; G=root@121.78.116.27
+( echo "== ① kgy 지금 — K1 큐 (tmux k1_q) 멈춤 · tmux k1g8 없음 · GPU 메모리 8,000 MiB 이하 · G8 DFT 입력 10 점 그대로 (12-09 블록 ③ 이 만든 것 · 한 번도 안 돎)" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다 — 큐가 멈춘 뒤에 낸다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 이미 있다"; false; }; } \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=${GQ%%,*} && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { [ -d $D ] || { echo "⛔ $D 가 없다 — 12-09 블록 ③ 이 만든 입력이 있어야 한다"; false; }; } \
+ && NI=$(ls $D/k1g8_*/scf.in 2>/dev/null | wc -l) && NJ=$(ls $D/k1g8_*/frame.json 2>/dev/null | wc -l) && NO=$(ls $D/*/scf.out 2>/dev/null | wc -l) \
+ && echo "  입력 $NI · frame.json $NJ (둘 다 10 이어야) · scf.out $NO (0 이어야) · 입력 지문 $(cat $D/k1g8_*/scf.in 2>/dev/null | sha256sum | cut -c1-16)" && [ "$NI" = 10 ] && [ "$NJ" = 10 ] && [ "$NO" = 0 ] \
+ && { [ ! -e $D/.fc_run_started ] || { echo "⛔ $D/.fc_run_started 가 있다 — 실행기가 이미 돈 적이 있다"; false; }; } && echo "  ✓" \
+ && echo "== ② 코드 = 봉인한 worktree 그대로 (2b87799e · 바꾸지 않는다) · 지문 넷 (k1_alpha · SCF 실행기 · 감시 · DFT 틀)" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db runs/static_ab)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" \
+      "ccd77252444a910c2b2c48ab6b1953ef93d6c928a01205ed4418fcf336371d68  tools/doping/watch_force_check.sh" \
+      "bfcc640cbe4de4b46c10223025ff02522f7e56e532118bbb8757aa5ed7fcc141  runs/static_ab/a/scf.in" | sha256sum -c --quiet - ) && echo "  ✓ 2b87799e · 지문 넷" \
+ && echo "== ③ 유사포텐셜 넷 — 검사용 (CPU 몇 초 · 복사 · 해시만 · run 아님) · 밑줄 이름이 없으면 해시 맞는 점 표기 사본을 cp -n (pseudo_wadu → pseudo_b2o3s9 → gabia) · 있던 파일은 덮지 않는다" \
+ && PD=$(grep -ah "pseudo_dir" $D/k1g8_*/scf.in | sed "s/.*=\s*'\([^']*\)'.*/\1/" | sort -u) && echo "  pseudo_dir = ${PD/#$HOME/\~}" \
+ && { [ "$PD" = "$HOME/work/pseudo" ] || { echo "⛔ scf.in 의 pseudo_dir 가 \$HOME/work/pseudo 하나가 아니다"; false; }; } \
+ && SP=$(awk 'FNR==1{c=0} /^ATOMIC_SPECIES/{c=1; next} /^(CELL_PARAMETERS|ATOMIC_POSITIONS|K_POINTS)/{c=0} c && NF==3 {print $3}' $D/k1g8_*/scf.in | LC_ALL=C sort -u | tr '\n' ' ') \
+ && { [ "$SP" = "P_pbe-n-rrkjus_psl_1_0_0.UPF cl_pbe_v1_4_uspp_F.UPF li_pbe_v1_4_uspp_F.UPF s_pbe_v1_4_uspp_F.UPF " ] || { echo "⛔ ATOMIC_SPECIES 가 밑줄 넷이 아니다: $SP"; false; }; } \
+ && mkdir -p $PD && for e in "li_pbe_v1_4_uspp_F.UPF li_pbe_v1.4.uspp.F.UPF 02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5" \
+      "P_pbe-n-rrkjus_psl_1_0_0.UPF P.pbe-n-rrkjus_psl.1.0.0.UPF 2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c" \
+      "s_pbe_v1_4_uspp_F.UPF s_pbe_v1.4.uspp.F.UPF 84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df" \
+      "cl_pbe_v1_4_uspp_F.UPF cl_pbe_v1.4.uspp.F.UPF 5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655"; do
+      set -- $e; t=$PD/$1; s=""
+      if [ -e $t ]; then [ "$(sha256sum < $t | cut -c1-64)" = $3 ] || { echo "⛔ ${t/#$HOME/\~} 가 이미 있는데 해시가 다르다 — 덮지 않는다 (공유 폴더 · 남의 잡일 수 있다)"; exit 1; }; echo "  ✓ $1 (있던 것 · 해시 맞음)"; continue; fi
+      for c in $HOME/work/pseudo_wadu/$2 $HOME/work/pseudo_b2o3s9/$2; do [ -f $c ] || continue; [ "$(sha256sum < $c | cut -c1-64)" = $3 ] && { s=$c; break; }; echo "  ⚠ ${c/#$HOME/\~} 해시가 다르다 — 안 쓴다"; done
+      if [ -n "$s" ]; then cp -n $s $t 2>&1 | grep -av "non-portable"; else scp -q -o BatchMode=yes $G:/data/work/pseudo/$2 $PD/.$1.part && [ "$(sha256sum < $PD/.$1.part | cut -c1-64)" = $3 ] && mv -n $PD/.$1.part $t && s=gabia; rm -f $PD/.$1.part; fi
+      [ -n "$s" ] && [ "$(sha256sum < $t | cut -c1-64)" = $3 ] || { echo "⛔ $1 — 해시 맞는 사본을 못 구했다 (pseudo_wadu · pseudo_b2o3s9 · gabia /data/work/pseudo)"; exit 1; }
+      echo "  ✓ $1 ← ${s/#$HOME/\~}"
+    done \
+ && ( cd $PD && printf '%s\n' "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5  li_pbe_v1_4_uspp_F.UPF" \
+      "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c  P_pbe-n-rrkjus_psl_1_0_0.UPF" \
+      "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df  s_pbe_v1_4_uspp_F.UPF" \
+      "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655  cl_pbe_v1_4_uspp_F.UPF" | sha256sum -c --quiet - ) && echo "  ✓ 넷 다 sha256 = runs/static_ab/manifest.json 기준값" \
+ && echo "== ④ SCF 실행기 점검 (DRY_RUN · 계산 안 함) — GPU 빌드 · 랭크 1 · 유사포텐셜 · 설정 균일 · 대기 10" \
+ && mkdir -p $R/logs && { DRY_RUN=1 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_dry2.log 2>&1; rc=$?; grep -a "GPU 빌드\|MPI 를\|유사\|균일\|DRY_RUN\|⛔" $R/logs/g8_dft_dry2.log | sed 's/^/  /'; NW=$(grep -ac " 대기$" $R/logs/g8_dft_dry2.log); echo "  대기 점 $NW (10 이어야)"; [ $rc = 0 ] && grep -aq "DRY_RUN — 계산은 하지 않았다" $R/logs/g8_dft_dry2.log && [ "$NW" = 10 ]; } \
  && echo "== ⑤ 띄움 — tmux k1g8 (GPU pw.x · 점 하나씩 · 점마다 ≈ 10 분 · 점 앞마다 VRAM 여유 12,000 MiB 아래면 물러남)" \
  && tmux new -d -s k1g8 "MIN_FREE_MIB=12000 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_probe.log 2>&1" \
  && echo "  30 초 뒤 첫 화면" && sleep 30 && bash $WF $D \
