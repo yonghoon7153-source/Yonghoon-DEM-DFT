@@ -1,0 +1,44 @@
+W1F-TOOLS-1209 SUPPLEMENTAL INDEPENDENT PROBE SUMMARY (SANITIZED, NO TIMINGS / NO HOST PATHS)
+Scope: Local CPU static/unit/counterexample checks only (0 GPU runs, 0 remote calls).
+Review pin base: afd05b6315a028ad68cbb7a9ecd34b26ff18227c + AGY_HANDOFF-1209_practice_04.zip (35 verified patches) -> b608b7df16127075f5aecdb6e16e5bdd2dc10cf1
+
+=== 1. TESTS-FIRST COMMIT HISTORY CHECK ===
+- Tests-first commit (test_suyoung_3d_wave1f.py added before implementation):
+  Clean sparse clone checkout -> Ran 7 tests -> FAILED (errors=7).
+- Implementation commit + review pin HEAD (-W default, 6 thread env vars = 1):
+  * scripts/test_suyoung_3d_wave1f.py: 7/7 OK (0 warnings)
+  * scripts/test_suyoung_3d_lid_servo_v2.py: 6/6 OK (0 warnings)
+  * scripts/test_suyoung_3d_lid_ramp.py: 9/9 OK (0 warnings)
+  * scripts/test_suyoung_3d_bc_fix.py: 10 ran, 4 skipped, 6 passed OK (0 warnings)
+  * make_suyoung_3d_wave1f_ibb_block.py --check: rc=0 (70,071 B, md5 23823ed861d0e2f221dc94bc356de303)
+  * bash -n w1f_ibb_block.txt: rc=0 (0 bang, 0 TAB, 0 CR)
+
+=== 2. REAL PRODUCER (scripts/suyoung_3d_am_benchmark.py, sha256 76d0cf3a...) VS suyoung_3d_wave1f.py SCHEMA AUDIT ===
+1) CLI flags (build_arm_cli_args L186-191 vs bm main L5366-5373):
+   - Tool emits: --lx-um, --ly-um, --lz-um, --cells-per-d-se
+   - Producer accepts: --lx, --ly, --lz, --cells
+   - Direct subprocess result on all 9 arms (0..8): rc=2, "unrecognized arguments: --lx-um 20.0 --ly-um 20.0 --lz-um 18.0 --cells-per-d-se <c>"
+
+2) Receipt height & nested schema (check_two_stage_servo_heights L322-359 & validate_w1f_arm_receipt L390 vs bm L1472/4921/4977/5207/5216/5221):
+   - Producer trace[load_target].z_lid_um = round((z_at_target - z_floor_box) * lx_um, 4)  [above floor]
+   - Producer trace[hold_servo][-1].z_lid_um = round((z_after_load - z_floor_box) * lx_um, 4)  [above floor]
+   - Producer z_lid_load_target_um = round((z_after_load - z_floor_box) * lx_um, 6)  [above floor]
+   - Tool compares all three to z_at_target_box * lx and z_after_load_box * lx (off by +z_floor_um = +0.500000 um @ 8c 20um -> 5000x tol_um=1e-4!).
+   - Producer stores se_grain_ids_valid inside receipt["voxel_load"] (L1472); tool checks top-level receipt.get("se_grain_ids_valid") -> 100% false "se_grain_ids_invalid".
+   - Producer stores box_um=[lx,ly,lz] and dx_um (NOT top-level lx_um or dx); no voxel_load["z_bed_um"] (has vox_grid[2]*dx_um & top-level z_bed_load_um); no w_ext_hold_servo (dead QC always None).
+
+3) 16-offset tau2_geom16 key (aggregate_tau2_geom16 L686/L702 vs bm L1496):
+   - Producer compute_voxel_metrics_and_tau2 returns "sigma_se_rel_fv" (NOT "sigma_rel").
+   - Tool reads r.get("sigma_rel", 0.0) -> 0.0 on 100% of real percolating outputs -> n_percolating=0, status="SCIENTIFIC_HOLD", tau2_geom16=None.
+
+4) Layer 2 phase codes & periodic_xy=False & T7 coarea (_extract_am_and_se_faces L757-817, L858-861 vs bm L65-68):
+   - Producer SID codes: SID_VOID=0, SID_AM_S=1, SID_AM_P=2, SID_SE=6.
+   - Tool hardcodes SE == 1 (actually SID_AM_S!) -> on real full_mpm sid_vox_load (AM=2, SE=6), has_se=False, am_se_face_count=0, C_end_0=0.0, se_se_pair_count=None.
+   - periodic_xy=False else-branch (L780-798) hardcodes axis 2 slicing ([:, :, :-1] / [:, :, 1:]) for axis=0, 1, 2 -> drops all x/y faces (0 vs 1) and triple-counts z faces (3 vs 1).
+   - area_coarea (L861) ignores directional vector (fx, fy, fz) and applies flat (2/3)*area_raw -> flat (0,0,1) slab gives 42.6667 vs exact 64.0000 (-33.3%).
+
+5) ibb RTX 3090 paste block (w1f_ibb_block.txt vs run_wave1e_ibb.sh / w1e_ibb.sh / preregistration.md L115):
+   - Fresh-HOME bash paste simulation: rc=1, CHECK_STOP failures=4 (STOP: producer or tool sha256 mismatch because 3 producer files are neither embedded nor unpacked).
+   - Missing --qos=rtx3090-5; uses --gres=gpu:1 --cpus-per-task=4 --time=12:00:00 sequentially for 9 arms (~25.8-30.9 GPU-h fixed-hold, ~30-38+ GPU-h with two_stage_servo [est], vs prereg L115 3-GPU LPT).
+   - do_job uses subprocess.run(..., check=True) -> aborts all remaining arms when arm 2 hits expected unload recontact (rc=1, AM_3WAY_INCOMPLETE under rule (na)).
+   - do_start runs sbatch "$RUN/w1f_job.sh" without cd "$RUN" while #SBATCH --output=logs/%x_%j.out is relative; W1F_DONE.json is never written; U10_UNIT / done-marker / partial quarantine / cuda module / venv version pins / SHA256SUMS / log redaction absent.

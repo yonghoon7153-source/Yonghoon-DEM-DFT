@@ -1,0 +1,45 @@
+W1F-TOOLS-1209 INDEPENDENT DETERMINISTIC VERIFICATION
+
+=== 1. TARGET SHA-256 PINS, HYGIENE & ISOLATION ===
+PIN scripts/suyoung_3d_wave1f.py                                         ok=True bytes=  41267 CR=0 bt64=0 sha256=b5392fdf25817546
+PIN scripts/make_suyoung_3d_wave1f_ibb_block.py                          ok=True bytes=  10224 CR=0 bt64=0 sha256=79d549f8df6a8c72
+PIN scripts/test_suyoung_3d_wave1f.py                                    ok=True bytes=  22207 CR=0 bt64=0 sha256=2aae1e7d900d73c7
+PIN docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb_block.txt    ok=True bytes=  70071 CR=0 bt64=0 sha256=e33d1e40af977f3f
+PIN docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md   ok=True bytes=  38200 CR=0 bt64=0 sha256=b4216342294c1607
+PIN docs/reviews/agy_w1f_tools_request_20261209.md                       ok=True bytes=   4014 CR=0 bt64=0 sha256=1b69edd67f8151e0
+PIN scripts/suyoung_3d_am_benchmark.py                                   ok=True bytes= 275790 CR=0 bt64=0 sha256=76d0cf3a794732de
+PIN scripts/suyoung_3d_stage4_dev.py                                     ok=True bytes=  90037 CR=0 bt64=0 sha256=3556aa8f3ecc807a
+PIN scripts/additives.py                                                 ok=True bytes= 104659 CR=0 bt64=0 sha256=e22782501ddb0d2b
+IBB_BLOCK_MD5 bytes=70071 md5=23823ed861d0e2f221dc94bc356de303 match=True
+UNCHANGED_VS_AFD05B631 changed=''
+
+=== 2. UNIT TEST SUITES (-W DEFAULT, 0 WARNINGS) & BLOCK LINT ===
+UNITTEST scripts/test_suyoung_3d_wave1f.py            ran=7 skipped=0 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_suyoung_3d_lid_servo_v2.py      ran=6 skipped=0 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_suyoung_3d_lid_ramp.py          ran=9 skipped=0 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_suyoung_3d_bc_fix.py            ran=10 skipped=4 failed=0 warnings=0 ok=True
+BLOCK_LINT check_rc=0 bash_n_rc=0 bang=0 tab=0 cr=0 has_watch=True has_servo=True has_shift0125=True
+
+=== 3. Q1 INTEGRITY, Q3/Q4/Q5 MATH & PREREG V2 ALIGNMENT ===
+Q1_W1ES0_P201 refusals=9/9 P2_04_nonhex_no_recomp_rc=0
+Q5_MATH T1_cap_diff=3.73e-17 C1R=EXACT/WITHIN_TOL/TECH_ERROR n_offsets=16
+Q4_PREREG_V2_TOKENS matched=5/5
+
+=== 4. DIRECT COUNTEREXAMPLES FOR P1-01..P1-05 ===
+P1_01_CLI_UNRECOGNIZED_ARGS failed_arms=9/9 sample=suyoung_3d_am_benchmark.py: error: unrecognized arguments: --lx-um 20.0 --ly-um 20.0 --lz-um 18.0 --cells-per-d-se 8
+P1_02_REAL_RECEIPT_REJECTED n_errs=4 w_ext_hold_over_load=None
+  P1_02_ERR: se_grain_ids_invalid
+  P1_02_ERR: target_height_mismatch: trace=10.700000 vs box*lx=11.200000
+  P1_02_ERR: hold_end_z_lid_mismatch: z_lid_load_target_um=10.620000 vs z_after_load_box*lx=11.120000
+  P1_02_ERR: hold_end_trace_mismatch: trace=10.620000 vs box*lx=11.120000
+P1_03_TAU2_KEY_MISMATCH status=SCIENTIFIC_HOLD n_conv=16 n_perc=0 tau2=None
+P1_04A_SID_SE_CODE_MISMATCH producer_SID_SE=6 am_se_cnt=0 C_end_0=0.0 se_se_pairs=None
+P1_04B_NOPER_AXIS_BUG x_contact_cnt=0 z_contact_cnt=3 z_dir=[1, 1, 1] slab_raw=64.0 slab_coarea=42.6667
+P1_05_IBB_BLOCK has_qos=False single_gpu_12h=True check_true_abort=True rel_out_no_cd=True stages_producer=False writes_done_json=False
+
+=== 5. DIRECT COUNTEREXAMPLES FOR P2-01..P2-03 ===
+P2_01_UNBOUND_PARAMS_EMPTY_TRACE errs=[]
+P2_02_MISSING_EVALUATORS grid_shift=False seeds=False npz_tau16=False
+P2_03_SPIKE_BOUNDARY_DROP all_ge12=3 sum_segments=1
+
+ALL_CHECKS_PASSED
