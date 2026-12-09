@@ -8,7 +8,7 @@
 ## 대상 파일 및 고정 해시
 - `scripts/suyoung_3d_wave1f.py` (`85,319 B`): sha256 a50e76c02e39f9ae17c9d45de0e7dc3d007eec1700456db5889f0dee6b44215a
 - `scripts/make_suyoung_3d_wave1f_ibb_block.py` (`6,099 B`): sha256 94d8224c417a4ddfd9e70f4236fb69767d5603d1acea129f09bfafe26a45fae5
-- `scripts/test_suyoung_3d_wave1f.py` (`41,464 B`): sha256 1974b337120fbc20da1787e97a446e1a2e9cfbac071d648b2e29964e0ecd8a07 (시험 먼저: 구현 전 8건 중 7 실패 + 1 오류 → 구현 후 `8/8 OK` · 생산자 시험 `6/6 + 9/9 + 6/6 OK`, `-W default` 경고 0)
+- `scripts/test_suyoung_3d_wave1f.py` (`41,563 B`): sha256 66c4d79be7f001b7bb18789aa0310dd7082091cba91d2fc84c2c6fd37a18b97b (시험 먼저: 구현 전 8건 중 7 실패 + 1 오류 → 구현 후 `8/8 OK` · 생산자 시험 `6/6 + 9/9 + 6/6 OK`, `-W default` 경고 0)
 - `docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/run_wave1f_ibb.sh` (`15,556 B`, md5 `a7e3276237f7594f2ea55a81e6e4210a`): sha256 6e4415e0fbb6b94436043849b43d33149bc1c823ff889620b08babf43dfde71b
 - `docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb.sh` (`14,541 B`, md5 `2da3aa43b355fc9acf338293044a4f0e`): sha256 b4cffe2662b96e1d1d2aef9f2e7ab3ddb78f80175f8f35c304f676f9b991b1f8
 - `docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb_block.txt` (`30,858 B`, md5 `d5dd44b755354b139f69eb3742d51d6e`): sha256 1560bb35cce2113fb81f7cfe69274c74c6d1311fd6710b20f2b4ab47e2d3d8ef (`--check` OK · `bash -n` OK · `!`/TAB/CR 0건)

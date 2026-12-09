@@ -743,13 +743,16 @@ os.execv({py!r}, [{py!r}] + argv)
 
             # Verify EVERY argv recorded from real run_wave1f_ibb.sh parses cleanly through real suyoung_3d_am_benchmark.py!
             orig_run = bm.run_am_3way_benchmark
+            orig_cwd = os.getcwd()
             bm.run_am_3way_benchmark = lambda **kw: {"status": "AM_3WAY_PASS", "verdict": {"u4_real_load_verified": True}, "trace": []}
             try:
+                os.chdir(td)
                 for row in rec_lines:
                     with contextlib.redirect_stdout(io.StringIO()):
                         rc_m = bm.main(["RUN_3WAY"] + row["argv"])
                     self.assertEqual(rc_m, 0, f"Recorded argv failed real producer parser for {row['name']}: {row['argv']}")
             finally:
+                os.chdir(orig_cwd)
                 bm.run_am_3way_benchmark = orig_run
 
             # 4) Second start must refuse (outputs already exist), while resume succeeds and skips all 9 done arms!
