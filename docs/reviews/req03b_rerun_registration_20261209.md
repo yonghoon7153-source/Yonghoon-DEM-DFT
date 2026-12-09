@@ -196,8 +196,10 @@
 
 ## 11. 실행 블록 (ibb cpu-60)
 
-- 생성기 = scripts/make_req03b_rerun_ibb_block.py (`--check` = 커밋된 블록이 소스와 다르면 rc 1) · 블록 = docs/reviews/req03b_rerun_20261209/ibb_block.txt · 시험 = scripts/test_req03b_rerun_ibb_block.py (가짜 Slurm) — 다음 커밋.
-- 블록 = 집 꼴: 첫 줄 `set +H` · `!` 없음 · 파일 넷 (잡 스크립트 · 러너 · 매핑 · dt 핀) 을 쓰고 **md5 넷이 맞을 때만 `check`** (제출 없음) · 제출 = `start` 한 줄 따로.
+- 생성기 = `scripts/make_req03b_rerun_ibb_block.py` (`--check` = 커밋된 블록이 소스와 다르거나 lint 가 깨지면 rc 1) · 블록 = `docs/reviews/req03b_rerun_20261209/ibb_block.txt` · 시험 = `scripts/test_req03b_rerun_ibb_block.py` (가짜 HOME · 가짜 squeue / sbatch / sacct · 가짜 LAMMPS · 9/9).
+- 블록 = 집 꼴: 첫 줄 `set +H` · 느낌표 문자 없음 · 파일 넷 (잡 스크립트 · 러너 · 매핑 · dt 핀) 을 쓰고 **md5 넷이 맞을 때만 `check`** (제출 없음) · 제출 = `start` 한 줄 따로.
+- 잡 하위 명령 = `check` · `start` · `status` (완료 수 · 끝 표지 sha256 · 가져올 줄의 자리 표시) · `bundle` (원 덤프 뺀 작은 묶음 rr_receipt.tgz · sha256).
+- [관찰] 커밋된 블록 (진짜 고정값) 은 가짜 입력을 거부한다 · 시험 빌드 (가짜 고정값 · `--smoke-test`) 는 check 통과 → start 한 번 제출 → 잡 → 끝 표지 → 두 번째 start 거부 · 같은 이름 잡 · squeue 실패 · cpu-60 몫 초과 · 깨진 붙여넣기 = 제출 0.
 - `check` = 코드 sha256 3 · python · numpy 판 · 러너 preflight (바이너리 · ZIP · dt 핀 · 디스크 · `-h` BPM) · 같은 이름 잡 · cpu-60 몫 · 끝 표지.
 - 잡 = partition cpu · qos cpu-60 · `-N 1 -n 1 --cpus-per-task=16` · 48 GB · 24 h · 러너 `--rerun-record --aux-zeta0 --grammar-fixture --min-free-gb 60`.
 - 1저자가 놓을 것 = 바이너리 (`bin/lmp_serial`) · ZIP (`in/AGY_REQ03B-TRACES-1208.zip`) — 주소 · 포트 · 계정은 리포에 쓰지 않는다.

@@ -1956,9 +1956,9 @@ def _main_rerun(args) -> int:
     if done:
         (reg_dir / "RERUN_PARTIAL.json").unlink(missing_ok=True)
     n_det = sum(1 for r in det["pairs"] if r["status"] == "identical")
+    # completion counts only — the lateral verdict counts stay in RERUN_DONE.json (registration §9: opened later)
     print(f"=== RERUN {'COMPLETE' if done else 'PARTIAL'} main {len(ok54)}/{len(specs)} aux {marker['n_aux_done']}/{len(aux)} "
-          f"failed {len(failed)} determinism {n_det}/{len(det['pairs'])} lateral unmet/met/na "
-          f"{lat['unmet']}/{lat['met']}/{lat['na']} ===", flush=True)
+          f"failed {len(failed)} determinism {n_det}/{len(det['pairs'])} ===", flush=True)
     return 0 if done else 4
 
 
