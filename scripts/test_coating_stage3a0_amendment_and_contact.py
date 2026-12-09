@@ -227,6 +227,94 @@ class TestParticleAMContactCalibration(unittest.TestCase):
         # LPT order: 36c first
         self.assertEqual(specs[0]["cells"], 36)
 
+    def test_A08_p2_01_gc1_rejects_huge_first_step_jump_and_flags_sat_only(self):
+        # COAT3A1-P2-01: 95.5% 1st-step jump (0.000, 0.955, 1.000) MUST NOT pass ord_ok
+        r_jump = s3a.evaluate_gc_ladder_posthoc(0.000, 0.955, 1.000, sat=0.020, ladder="grid")
+        self.assertFalse(r_jump["ord_ok"])
+        self.assertFalse(r_jump["pass"])
+        self.assertGreater(r_jump["d1_rel"], 0.15)
+        # Fixed-h dt ladder passing only via sat=2.0% with R < 1 must expose explicit diagnostics
+        r_dt = s3a.evaluate_gc_ladder_posthoc(0.725032, 0.736032, 0.749363, sat=0.020, ladder="dt")
+        self.assertTrue(r_dt["pass"])
+        self.assertTrue(r_dt["sat_only_no_order_proof"])
+        self.assertTrue(r_dt["r_below_one_diag"])
+
+    def test_A09_p2_02_ge0_e01_checks_e0_max_pi_id_res_and_odt_decay(self):
+        receipts = _load_stage3a0_receipts()
+        r_ok = s3a.evaluate_ge0_posthoc_e01(receipts)
+        self.assertTrue(r_ok["pass"])
+        self.assertTrue(r_ok["e0_max_pi_ok"])
+        self.assertTrue(r_ok["id_res_all_ok"])
+        self.assertTrue(r_ok["e0t_decay_ratio_ok"])
+        self.assertGreaterEqual(r_ok["e0t_decay_ratio"], 2.5)
+        # Inject 50% max_Pi/E0 on E0_C36_DT36 -> MUST FAIL
+        b1 = json.loads(json.dumps(receipts))
+        b1["E0_C36_DT36"]["ledger_summary"]["max_Pi"] = 0.50 * b1["E0_C36_DT36"]["ledger_summary"]["e0_init"]
+        r1 = s3a.evaluate_ge0_posthoc_e01(b1)
+        self.assertFalse(r1["pass"])
+        self.assertFalse(r1["e0_max_pi_ok"])
+        # Inject 1e-2 identity residual on E0_C36_DT36 -> MUST FAIL
+        b2 = json.loads(json.dumps(receipts))
+        b2["E0_C36_DT36"]["ledger_summary"]["max_identity_rel_residual"] = 1e-2
+        r2 = s3a.evaluate_ge0_posthoc_e01(b2)
+        self.assertFalse(r2["pass"])
+        self.assertFalse(r2["id_res_all_ok"])
+        # Inject stagnant non-O(dt) E0t series (1.02% -> 1.01% -> 0.99%) -> MUST FAIL
+        b3 = json.loads(json.dumps(receipts))
+        for aid, frac in (("E0t_C24_DT10", 0.0102), ("E0t_C24_DT05", 0.0101), ("E0t_C24_DT025", 0.0099)):
+            b3[aid]["ledger_summary"]["max_Pi"] = frac * b3[aid]["ledger_summary"]["e0_init"]
+        r3 = s3a.evaluate_ge0_posthoc_e01(b3)
+        self.assertFalse(r3["pass"])
+        self.assertFalse(r3["e0t_decay_ratio_ok"])
+
+    def test_A10_p2_04_mu00_fail_routes_to_hold_and_gs1_1b_fallback_verdict(self):
+        receipts = _load_stage3a0_receipts()
+        # Corrupt MU00 18c delta_eq so MU00 status becomes FAIL (not O(h)_OFFSET) -> MUST route to HOLD_POSTHOC
+        bad = json.loads(json.dumps(receipts))
+        bad["A_C18_MU00_DT36"]["delta_eq"] = -1.2 * (1.0 / 300.0)
+        ev_bad = s3a.evaluate_stage3a0_posthoc_amendment(bad, STAGE3A0_DATA)
+        self.assertEqual(ev_bad["posthoc_gates"]["G-S"]["MU00"], "FAIL")
+        self.assertEqual(ev_bad["overall_posthoc_status"], "HOLD_POSTHOC")
+        # Ratified Path A (GS-1(1b) fallback: legacy_node MU50 36c only, particle_am quarantined)
+        ev_fb = s3a.evaluate_stage3a0_posthoc_amendment(receipts, STAGE3A0_DATA, adopt_gs1_1b_fallback=True)
+        self.assertEqual(ev_fb["r3_official_verdict"], "3A0_HOLD (G-E0, G-C, G-S)")
+        self.assertEqual(ev_fb["overall_posthoc_status"], "READY_STAGE3A1_MU50_36C_GS1_1B")
+        self.assertEqual(ev_fb["contact_mode_selected"], "legacy_node")
+        self.assertEqual(ev_fb["particle_am_status"], "QUARANTINED_COAT3A1_P1_01")
+        self.assertTrue(ev_fb["mu00_excluded"])
+
+    def test_A11_p2_04_contact_cal_requires_all_complete_and_cli_quarantine_refusal(self):
+        import subprocess
+        # Helper must reject incomplete arm (TIME_LIMIT) even if gates look True
+        hs = (1.0 / 300.0, 1.0 / 400.0, 1.0 / 600.0)
+        fake = {}
+        for mtag in ("MU00", "MU50"):
+            for idx, c in enumerate((18, 24, 36)):
+                aid = f"CC_A_C{c}_{mtag}_DT36"
+                fake[aid] = {
+                    "arm_id": aid,
+                    "status": "TIME_LIMIT" if aid == "CC_A_C36_MU00_DT36" else "COMPLETE",
+                    "delta_eq": -0.02 * hs[idx],
+                    "theta_react_dwell_end_deg": {"eps_half": 18.0, "eps": 18.0, "eps_double": 18.0},
+                    "I_pinch": 0.75, "P_bar_W": 0.90, "P_dwell": 0.80, "L_c_jn": 0.050,
+                    "gate_GL": {"pass": True}, "gate_GA": {"pass": True}, "gate_Gtheta": {"pass": True},
+                }
+        ev_inc = s3a.evaluate_contact_cal_6arms(fake)
+        self.assertFalse(ev_inc["gates"]["all_complete"])
+        self.assertEqual(ev_inc["verdict"], "CONTACT_CAL_HOLD")
+        # All COMPLETE -> PASS
+        fake["CC_A_C36_MU00_DT36"]["status"] = "COMPLETE"
+        ev_ok = s3a.evaluate_contact_cal_6arms(fake)
+        self.assertTrue(ev_ok["gates"]["all_complete"])
+        self.assertEqual(ev_ok["verdict"], "CONTACT_CAL_PASS")
+        # CLI --run-contact-cal without override MUST fail-closed (rc=2) due to COAT3A1-P1-01 quarantine
+        res = subprocess.run(
+            [sys.executable, str(SCRIPTS / "coating_mpm_stage3a.py"), "--run-contact-cal", "--out", "/tmp/unused_coat_cc"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(res.returncode, 2)
+        self.assertIn("COAT3A1-P1-01", res.stderr)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
