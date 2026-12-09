@@ -1,0 +1,157 @@
+---
+title: "agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비)"
+date: 2026-12-09
+updated: 2026-12-09
+tags: [handoff, agy, dem, grain-boundary, theta, k1, ibb, kgy, review, evacuation]
+status: 진행
+confidence: medium
+verificationStatus: unverified
+explored: false
+authoredBy: agent
+effort: high
+claimType: prescriptive
+evidenceScope: multi-source-primary
+---
+
+# agy 인계 — 2026-12-09 → 일요일 12-13
+
+> 왜: 사용자 12-09 *"여기 에이전트 다 돌아가면 여기 토큰이 없어서 agy로가서 실무보다가 일요일날다시 올거야. 에이전트 결과랑 요청할거 잘 정리해서 agy 인계문 써주고 agy, codex 반박도 받을 수 있게 해줘 · 그리고 일요일날 여기 다시와서 잘 반입하고 나중에 원래 브랜치로 다시 잘 인계해서 반입될 수 있게 준비해줘 · 특히 특히 DEM-DFT 건 관련해서는 agy에서도 바로바로 진행될 수 있게 해줘요"* ·
+> *"codex는 지금 토큰이 안열려서 내가 나중에 하라고 할때 하라고 agy한테도 전해줘"*.
+> 이 문서 = agy 실무 세션의 정본 인계 (§0 프롬프트 · §1 상태 · §2 에이전트 결과 · §3 DEM 03 · §4 K1 · §5 그 밖 · §6 agy 기록 · §7 일요일 반입 · §8 friendly 복귀 준비).
+> 브랜치 사슬: `claude/friendly-meitner-lldvar` (본 · 12-09 대피 전 끝 `1d3deda75`) → `claude/evac-2026-12-09` (서브 Claude · 이 문서) → `agy/evac-2026-12-09` (agy · 12-09 – 12-13) → 일요일 서브 Claude 가 반입 → friendly 복귀.
+
+## 0. agy 에 붙여 넣을 프롬프트
+
+```text
+[agy 실무 인계 — 2026-12-09 · Yonghoon-DEM-DFT · 일요일 12-13 까지]
+
+너는 Yonghoon-DEM-DFT 캠페인 (전고체전지 황화물 SE 계산) 의 실무 세션이다. Claude 서브 세션이 토큰이 없어
+일요일 (12-13) 까지 비운다. 그동안 특히 DEM 03 (DEM-DFT 입계 분리 일) 을 바로바로 진행한다.
+사용자와는 한국어 존댓말 (해요체) 로 짧고 구체적으로 말한다.
+
+■1 저장소 · 브랜치 (제일 먼저)
+- lab 의 로컬 체크아웃 "$DFT_REPO" 는 사용자 웹앱이 friendly 로 쓰니 그대로 둔다. 새 worktree 를 만든다:
+    git -C "$DFT_REPO" fetch origin claude/evac-2026-12-09 && git -C "$DFT_REPO" worktree add -b agy/evac-2026-12-09 "$HOME/wt_agy_1209" FETCH_HEAD
+  (이미 있으면 새로 만들지 말고: git -C "$HOME/wt_agy_1209" status · log -3 을 보고 이어 쓴다)
+- 커밋 · push 는 agy/evac-2026-12-09 에만 (git -C "$HOME/wt_agy_1209" push -u origin agy/evac-2026-12-09).
+  ⛔ claude/friendly-meitner-lldvar · claude/evac-2026-12-09 · main 에는 push 하지 않는다 — 일요일에 Claude 가 반입하고 friendly 로 되돌린다.
+- force-push 금지 · 커밋 메시지에 모델 ID 를 넣지 않는다 · PR 을 만들지 않는다.
+- 원격 (ibb · kgy · gabia) 붙여넣기 블록에서 저장소를 받을 때는 agy/evac-2026-12-09 를 쓴다 (첫 R0 탐침 블록만 claude/evac-2026-12-09 — §3-1).
+
+■2 먼저 읽을 것 (큰 파일은 grep · 부분 읽기)
+- CLAUDE.md — 규칙 전부 (소통 · 데이터 규율 · 계산 자원 · 반박 두 곳 규칙 · 마감 규율 · 코드 규율 · kb 위키 규율)
+- kb/projects/handoff_2026_12_09_agy.md — 이 인계 (§1–§8 통째로)
+- kb/projects/dem_request03_lpscl_gb_2026_12_07.md §12–§16 (DEM 03 허브) · kb/projects/space_k1_alpha_T_tools_2026_12_01.md 끝 두 절 (K1)
+- kb/projects/handoff_2026_12_09_evacuation.md §6 (서브 세션 기록) · kb/open_items.md 머리 ('지금 상태 — 2026-12-09') · 🔔 줄 (grep -n "🔔 용훈 포메이션" kb/open_items.md)
+- 값 · 판정은 원장이 이긴다: db/governance/decisions.json · db/properties/canonical_registry.json · db/properties/citation_hazards.json
+
+■3 지킬 것 (요약 — CLAUDE.md 가 이긴다)
+- 원격에 직접 접속하지 않는다. 붙여넣기 블록을 만들어 사용자에게 주고 출력을 받는다 · 블록 맨 앞 set +H ·
+  인증을 묻는 명령 (git push 등) 뒤에는 다른 줄을 두지 않는다 · ibb 의 주소 · 포트 · 계정은 저장소 · 쪽지에 쓰지 않는다.
+- 새 블록은 내기 전에 가짜 HOME 으로 돌려 본다 (틀: tools/space/test_k1g8_block.sh · R0 탐침 블록 시험 (§3-1)) — 양성 + 음성 · 시험 대상을 일부러 깨서 빨간불 확인.
+- QE 계산 (run) 은 GPU 로만 · CPU 는 검사만 (CPU 블록은 첫 줄에 '검사용 · run 아님').
+- 값 규율: 분리 · 점착 W 값은 결과 기록 (db/properties/…result…json · csv) 에만 — 허브 · open_items · 편지 산문에는 위치만 · DFT 에너지와 실험 G_c · K_IC 를 같은 줄에 두지 않는다.
+- 결과 전 규칙: 카드 · 판정 기준은 결과 전에 · 결정은 proposed → 사용자 비준 (decision_digest = webapp/canonical.py::decision_digest · decisions.json 은 indent 2) ·
+  비준된 결정 · 카드 원문은 안 고친다 (새 키 '⏩_…' · 새 결정) · 카드 JSON 은 원래 indent · ensure_ascii=False.
+- 생성 파일은 도구로만: kb/index.md = python3 tools/kb_wiki.py index · kb/reviews/INDEX.md = python3 tools/kb_wiki.py reviews --write ·
+  끝낼 때 python3 tools/kb_wiki.py lint (0 errors) · python3 tools/db/validate_canonical.py (✅) · python3 tools/convention_check.py (0 위반).
+- ⛔ 손대지 않는다: db/file_comments.json · db/file_highlights.json · db/note_images/ (사용자 로컬 웹앱이 friendly 에 쓴다) · litdb 공유 표는 행을 덧붙이기만.
+- 반박 (반박 두 곳 규칙): 요청서 하나 · 같은 글을 Codex 반박창과 agy 반박창에. ⛔ 지금 Codex 는 토큰이 안 열렸다 —
+  사용자가 '하라' 고 할 때만 Codex 에 보낸다. 그 전까지는 agy 반박창 (이 실무 세션과 다른 새 창 · 서로의 판정문을 안 보게) 에만 보낸다 · agy 판정은 ⚑보조.
+- 1저자: DEM 03 · 우주배터리 (K1) 는 1저자 = 사용자 (결정이 그 자리에서 난다) · 다른 트랙은 CLAUDE.md '1저자' 절.
+
+■4 할 일 = 인계 §3 (DEM 03) → §4 (K1) 순서. 하는 일마다 인계 §6 'agy 기록' 에 한 줄씩 (커밋 · 결정 · 원격 잡 JOBID · 시각) 덧붙이고 커밋 · push.
+■5 일요일 (12-13) Claude 가 돌아오면 사용자가 'agy 브랜치 반입' 을 말한다 — 그 전까지 커밋 · push 를 끝내 두고, 끝나지 않은 일은 §6 에 '진행 중 · 다음 할 일' 로 적는다.
+```
+
+## 1. 지금 상태 (12-09 · agy 로 넘길 때)
+
+| 트랙 | 상태 | 근거 | agy 다음 |
+|---|---|---|---|
+| DEM 03 1 단계 (Σ1 010 강체) | 닫힘 · DEM 이 받음 확인 | `db/properties/dem_req03_gb_separation_010_result_2026_12_08.json` (값은 거기에만) | — |
+| DEM 03 2 단계 (Σ1 010 · 111 · 110 이완) | 도구 = 에이전트 B (분리 개정 5 · 입력 다시 만들기 · r0-fill) — 결과 §2 | 카드 `db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json` `⏩_개정_5` · θ 카드 개정 1 B (R0–R4) | §3-1 R0 탐침 → §3-2 FF → §3-3 제출 |
+| DEM 03 θ (CSL 쌍결정 · UMA 길) | 후보 0 → 사용자 (나) → **개정 2 비준** (`D-2026-12-09-dem-req03-gb-theta-uma-amend2` · ⓐ 두 입계 평균) · 도구 = 에이전트 C — 결과 §2 | θ 카드 `db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json` `⏩_개정_2_2026_12_09_결과_전` · 허브 §15 | §3-5 FG → θ 잡 |
+| ibb R0 탐침 순서 | 사용자 12-09 *'나머지는 권고대로'* → **agy FF 반박 전에 낸다** (결과를 안 남기는 메모리 · 대칭 검사) · 2 단계 이완 잡 (결과 잡) 은 FF 뒤 | 허브 §15 | §3-1 |
+| K1 G8 DFT 탐침 (우주배터리) | kgy tmux `k1g8` 12-09 12:56 띄움 · 13:01 첫 점 SCF 3 회 · 10 점 ≈ 1.5–2.5 h | K1 문서 '고친 판' 절 | §4 |
+| 원격 그 밖 (12-09 브리핑) | gabia b2o3 자리 DFT r2 BFGS 59 진행 · b2o3_bo 사슬 대기 · wad_agc_li_u 12-02 가드 ③ 멈춤 그대로 · ibb GPU 5 장 · DEM 이 3 장 (Wave 1E) | 대피 카드 §5 | 사용자가 말할 때만 |
+
+## 2. 에이전트 결과 (서브 Claude 가 리뷰 · 시험 · 커밋)
+
+⏳ 에이전트 B (2 단계 도구) · C (θ 개정 2 도구) 가 끝나면 서브 Claude 가 여기에 채운다 — 바뀐 파일 · 커밋 · 시험 수 · 변이 수 · 에이전트가 남긴 질문 (사용자 결정 거리).
+
+## 3. DEM 03 — agy 가 바로 할 일 (순서)
+
+⏳ 3-1 블록 · 3-2 요청서 §4–§5 는 B 가 끝난 뒤 서브 Claude 가 채운다.
+
+### 3-1. ibb R0 탐침 (FF 전 · 사용자 승인 12-09)
+### 3-2. FF 반박 — 2 단계 (agy 지금 · Codex 는 사용자가 말할 때)
+### 3-3. 2 단계 제출 (FF 처분 뒤 · 010 → 111 → 110)
+
+- 조건: FF 처분 (대조표) 에 P0 · P1 이 없거나 다 고쳐 다시 시험했고 · R0.txt 세 폴더에 장 수 줄이 채워졌고 (§3-1) · 사용자가 '내자' 라고 했을 때. DEM 12-08 조건 *'2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저'* — 블록 첫 줄에 그대로 적는다 (1저자 = 사용자).
+- 잡 셋 (한 번에 하나 · qos rtx3090-5 = 5 장인데 잡마다 3–4 장 · DEM 도 같은 계정): `gbrlx010` (010_0.25) → `gbrlx111` (111_0.45) → `gbrlx110` (110_0.47).
+  실행기 사용법 (실행기 머리말 그대로): `sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=ALL,NGPU=<N>,SRC=<입력 폴더>,REPO=<worktree> tools/wad/run_gb_relax_ibb.sbatch` · N = 그 폴더 R0.txt 의 'NGPU=<N> PER_CARD_GB=…' 줄 (넘음이면 실행기가 RC 5 로 안 띄운다 → 장 수를 사용자에게).
+- 블록 꼴 = §3-1 R0 탐침 블록과 같다 (받을 브랜치 = agy/evac-2026-12-09 · 봉인 파일 셋 sha256 = r0-fill 뒤 커밋의 값 · 입력 sha256 · pseudo sha256 · 같은 이름 잡 없음 → sbatch). 가짜 HOME 시험 = R0 탐침 블록 시험 (§3-1 · ⏳ 서브 Claude 가 만든다) 를 본떠 새 시험 (양성 · 음성 · 변이).
+- 판정 기준은 이미 결과 전에 서 있다 (분리 카드 개정 3–5 · θ 카드 개정 1 B R0–R5 · 대조 쌍 ⑨) — JOBID · 시각 · 블록 판을 open_items DEM 03 줄 '⏩' 와 §6 에 적는다.
+- 감시: `watch -n 30 'bash $HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh <JOBID>'` (서버매니저 ⑤ 화면 · 이완 줄 · R0 · 쌍극자) — 시간 한도 · 멈춤 뒤 이어 돌리기는 같은 블록에 `RUN_DIR=<옛 폴더>` (실행기 머리말).
+
+### 3-4. 감시 · 회수 · 판독 · DEM 전달
+
+- 끝나면 (감시 '끝' · RC 0) 사용자가 계산 폴더를 회수한다 (tmp_* · *.save 빼고 · 홈 경로 가림 · SHA256SUMS) → `db/raw/dem_req03_gb_relax_<tag>_<JOBID>/` (선례 1 단계 회수 58b53a1c · 58 파일).
+- 판독: `python3 tools/wad/gb_rigid_separation.py read --relax …` (B 판 · §2 의 정확한 인자) → 게이트 (R1–R5 · 대조 쌍 ⑨ · R0) → 결과 기록 `db/properties/dem_req03_gb_relax_<tag>_result_<날짜>.json` + CSV (**W 값은 여기에만**) → 허브 새 절 (위치만) → DEM 전달 글 초안 `kb/projects/dem_request03_stage2_result_letter_<날짜>.md` (값은 그 글 안 · 보낼지는 사용자).
+- 게이트에 걸리면: R1 은 B 의 다시 돌리기 경로 한 번 (β 0.1 · verified-carry) · R4 넘으면 c 두 점 · 그 밖은 '멈추고 설정 점검' — 카드에 없는 길을 새로 만들지 않는다 (필요하면 결과 전 개정을 사용자에게).
+- 판독 도구를 고치면 1 단계 마감을 같은 도구로 다시 재현한다 (CLAUDE.md 코드 규율 '대조 잡').
+
+### 3-5. FG 반박 — θ 개정 2 도구 → θ 잡
+
+- 요청서 FG (⏳ 서브 Claude 가 C 결과 뒤 kb/reviews 에 만든다) → agy 반박창 (Codex 는 사용자가 말할 때 같은 글) → 회신 `kb/reviews/agy_FG_reply_…` (원문 · `요청:` 역링크) → 대조표 `kb/reviews/claude_FG_reconcile_…` (agy 가 쓰면 머리에 '⚑ agy 정리 — 일요일 Claude 재검' ) → 처분.
+- θ 잡 순서 (FG 처분 뒤 · ibb 는 2 단계가 먼저 · 장이 빌 때): V1 UMA 단일점 (1 단계 15 기하 · 몇 분) → Σ3 (111) · Σ3 (112) · Σ5 (210) UMA 훑기 (UMA 1 장 · `tools/wad/run_gb_theta_uma_ibb.sbatch`) → V3b DFT SCF 셋 (R0 탐침 → `v3b-prepare --r0_from` → 제출) → V3 DFT 이완 (두 입계 W① · W② · c/2 옮긴 사본) → V2 (2 단계 값이 나온 뒤) → θ 판정 (게이트 다 넘으면 결과 · 아니면 카드 §6 'θ 없음' 마감).
+- σ̄ 는 '두 입계 평균' 표지 · W① · W② 는 따로 · 평균 · 작은 값 하나로 안 줄인다 (개정 2 금지 서술).
+
+### 3-6. DEM 에서 글이 오면
+
+- 원문을 허브 새 절에 그대로 (W 값이 있으면 결과 글 파일 끝 절에만 · 허브는 위치만) · 질문이면 회신 초안 → 사용자 승인 뒤 보냄 (보낼지 · 언제는 사용자).
+- DEM 트랙 1저자 = 사용자 · DEM 쪽 결정 ('DEM 1저자 결정') 은 허브 §10 처럼 원문 + 우리 처리 한 줄.
+
+## 4. K1 G8 (우주배터리 · 1저자 = 사용자)
+
+- 지금: kgy tmux `k1g8` (12-09 12:56 · 10 점 · 점마다 ≈ 8–15 분) · 감시 `watch -n 30 'bash $HOME/work/k1_wt/tools/doping/watch_force_check.sh $HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'`.
+- 사용자가 '완료 10 / 10 · 문제 0' 을 붙이면: K1 문서 `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` 의 '끝나면' 순서 — `g8-table` → `g8 --choose_M` → `g8-inputs --M 20 또는 40` → 같은 실행기 (끝난 점은 건너뜀) → `g8-table` → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 (tmux `k1_q`) 다시.
+  블록은 kgy · 봉인 worktree `~/work/k1_wt` (`2b87799e` · 새 코드를 받지 않는다 · 지문 넷) · PY = `/home/kgy/apps/miniforge3/envs/uma/bin/python` · 가짜 HOME 시험 (`tools/space/test_k1g8_block.sh` 틀) · 큐 다시 띄우는 줄은 K1 문서 'kgy 봉인 · 첫 잡 블록' 절의 tmux k1_q 줄을 그대로.
+- '문제' (미수렴 · ☠) 가 있으면 멈추고 사용자에게 (빼고 판정하지 않는다 · 실행기 · 카드 §8).
+- C3 · G7 은 카드에서 어디 쓰이는지 다시 본 뒤 사용자 결정 (대피 카드 §2).
+
+## 5. 그 밖 트랙 — 사용자가 말할 때만
+
+- Li₂S 양극 도핑 (1저자 = 재민): 개정 1 결정 16 권고대로 · 매니페스트 봉인 전 · 기계 칸 30 남음 → gabia 가 12-18 무렵까지 바쁘다 (허브 `kb/projects/li2s_cathode_doping_track_2026_12_08.md`).
+- b2o3 (외부 1저자): gabia `bsite_s2` → `b2o3_chain` 이 스스로 이어 간다 · 사용자가 화면을 붙이면 런로그에 적는다.
+- W_ad Ag–C|Li U 단계: 12-02 가드 ③ 멈춤 — gabia 가 빈 뒤 그 한 잡만 혼자 (사용자 12-02 '나중에 혼자').
+- litdb: lab 블록 (두 편 새 판 크롭 렌더 · 다시 자르기 셋 · 맞는 SI PDF) — 사용자.
+- 🔔 우주 사이트 첫 판 장면별 점수 (사용자가 줄 때) · 🔔 lab 옮기기 브랜치 지우기 (사용자 '권고대로' · 원격에 아직 있음): lab 에서 `git -C "$DFT_REPO" push origin --delete transfer/mixer-intro-2026-12-01` (인증 줄 — 뒤에 다른 줄 없이).
+- SDCP (닫힘 · 새 판이 오면) · [혁주] (영상 최종 · 올리기는 사용자) · hit GPU (카드 문의 중) — 할 일 없음.
+
+## 6. agy 기록 (agy 가 덧붙인다 — 커밋 · 결정 · 원격 잡 · 시각)
+
+- (비어 있음)
+
+## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
+
+1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.
+2. 가상 머지로 충돌을 잰다: `git merge-tree --write-tree origin/claude/evac-2026-12-09 origin/agy/evac-2026-12-09` (서브 브랜치는 agy 분기 뒤에도 스냅숏 · 기록 커밋이 있을 수 있다).
+3. 리뷰 (agy 가 바꾼 것만): 도구 = selftest · 실행기 시험 · watch selftest · (P0 · P1 이면) 변이 다시 · 원장 = 결정 digest · 카드는 새 키만 · indent · 값 규율 grep (허브 · open_items · 편지에 W 숫자 없음) · 블록은 가짜 HOME 시험이 저장소에 있는지 · 반박 회신 원문 · 대조표 (agy 처분은 ⚑보조 · 엇갈린 칸은 사용자에게).
+4. 서브 브랜치에서 `git merge --no-ff origin/agy/evac-2026-12-09` → 생성 파일은 도구로 다시 (kb/index.md · reviews INDEX) → lint 0 · validate ✅ · convention 0 → push → 대피 카드 §6 · 허브 · open_items 에 '반입' 한 줄.
+5. Codex 반박이 그 사이 열렸으면 같은 요청서 (FF · FG) 를 Codex 에 보내고 받은 뒤 대조표를 두 곳판으로 다시 쓴다 (반박 두 곳 규칙).
+6. lab worktree 정리는 반입 뒤 사용자: `git -C "$DFT_REPO" worktree remove "$HOME/wt_agy_1209"` · 원격 agy 브랜치는 friendly 복귀 뒤 지워도 된다.
+
+## 8. friendly 복귀 준비
+
+- 순서 = 대피 카드 `kb/projects/handoff_2026_12_09_evacuation.md` ■6 그대로: 복귀 카드 `kb/projects/handoff_<날짜>_return_to_origin.md` (선례 `handoff_2026_12_07_return_to_origin.md` · §0 friendly 세션 프롬프트 · 원격 상태 (마지막 실측 시각) · 바뀐 원장 목록) →
+  가상 머지 `git merge-tree --write-tree origin/claude/friendly-meitner-lldvar origin/claude/evac-2026-12-09` → friendly 가 `1d3deda75` 에서 안 움직였으면 friendly 쪽 `git merge --ff-only origin/claude/evac-2026-12-09` 한 줄 ·
+  움직였으면 (사용자 웹앱 메모 등) 서브 브랜치에서 먼저 `git merge --no-ff origin/claude/friendly-meitner-lldvar` → 생성 파일 도구로 · litdb 표 · open_items 는 양쪽 행 → 점검 → push → 그 다음 friendly 쪽 ff-only (friendly 에서 rebase · force 금지).
+- 복귀 전에: 에이전트 결과가 커밋된 뒤 `kb/projects/handoff_2026_12_09/{agentB,agentC}_wip_snapshot/` 을 지운다 (기록은 git 에 남는다 · 스냅숏 되풀이는 먼저 멈춘다) · agy 반입 (§7) 이 먼저.
+- 지금까지 서브에서 바뀐 원장 · 파일 (12-09 · 복귀 카드 목록의 씨앗):
+  · `db/governance/decisions.json` +1 — `D-2026-12-09-dem-req03-gb-theta-uma-amend2` (active · 결정 245)
+  · θ 카드 새 키 둘 — `⏩_사용자_결정_2026_12_09_후보_0_뒤 ((나) 개정 2 로 · 초안 전)` · `⏩_개정_2_2026_12_09_결과_전 ((나)-ⓐ 두 입계 평균 · 권고대로)`
+  · DEM 03 허브 §15 (+ §16 R0 탐침 블록 예정) · K1 문서 '고친 판' 절 (+ 12:56 띄움 기록) · `tools/space/test_k1g8_block.sh` (새)
+  · `kb/open_items.md` (머리 · DEM 03 줄 · K1 줄 · 지난 갱신 기록 맨 위 하나) · 대피 카드 §6 · 이 문서 · `kb/projects/handoff_2026_12_09/` (스냅숏 · `wip_snapshot.sh`)
+  · ⏳ 에이전트 B · C 결과 커밋 (§2) · agy 반입분 (§6 · §7)
+- 원격 상태 마지막 실측 (복귀 카드에 옮길 것): kgy 12-09 13:01 (K1 G8 첫 점 SCF 3 · GPU 11,664 / 24,576 MiB) · 그 밖은 12-09 오전 브리핑 (대피 카드 §5).
