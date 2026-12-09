@@ -1,21 +1,41 @@
 {
  "what": "에이전트 B (DEM 03 2 단계 도구) 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 13:08:33 KST",
+ "taken_at": "2026-12-09 13:18:50 KST",
  "base_commit": "1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",
  "worktree": ".claude/worktrees/agent-aa9b9a87e9f276db1 (로컬 · 저장소 밖)",
  "files": {
   "worktree.patch": {
-   "sha256": "317960a36af87f76bf53a2c90d75ca1fe54d5736571d55fa4b9edc534597a1d7",
+   "sha256": "6ca253a73cb4092fb5596216de62c9e30ffc61a7c440bdf70388858def7fed64",
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "9469c9cd0dbb2a1e4d2e39e8799d8098d68fe7e1834e6b92362536c57295e8d4",
+   "sha256": "b95daa7a57e7de01e3d5a03fdcdf491fb04f6987e0707a00f40059a1145bfffe",
    "what": "B 의 scratch (venv · __pycache__ 뺌)"
   }
  },
  "diff_stat_tail": [
-  " tools/wad/gb_rigid_separation.py | 1459 +++++++++++++++++++++++++++++++-------",
-  " 1 file changed, 1218 insertions(+), 241 deletions(-)"
+  " .../010_0.25/01_gb_relax.in                        |    2 +-",
+  " .../010_0.25/02_open_relax.in                      |    2 +-",
+  " .../dem_req03_gb_relax_2026_12_08/010_0.25/R0.txt  |   12 +-",
+  " .../010_0.25/SHA256SUMS                            |    8 +-",
+  " .../010_0.25/manifest.json                         |   80 +-",
+  " .../110_0.47/01_rigid_d08p00.in                    |  244 +++",
+  " .../110_0.47/02_rigid_d10p00.in                    |  244 +++",
+  " .../110_0.47/{01_gb_relax.in => 03_gb_relax.in}    |    6 +-",
+  " .../{02_open_relax.in => 04_open_relax.in}         |    6 +-",
+  " .../dem_req03_gb_relax_2026_12_08/110_0.47/R0.txt  |   12 +-",
+  " .../110_0.47/SHA256SUMS                            |   10 +-",
+  " .../110_0.47/manifest.json                         |  113 +-",
+  " .../111_0.45/01_rigid_d08p00.in                    |  192 ++",
+  " .../111_0.45/02_rigid_d10p00.in                    |  192 ++",
+  " .../111_0.45/{01_gb_relax.in => 03_gb_relax.in}    |    6 +-",
+  " .../{02_open_relax.in => 04_open_relax.in}         |    6 +-",
+  " .../dem_req03_gb_relax_2026_12_08/111_0.45/R0.txt  |   12 +-",
+  " .../111_0.45/SHA256SUMS                            |   10 +-",
+  " .../111_0.45/manifest.json                         |  282 ++-",
+  " tools/wad/gb_relax_mutations.py                    |   10 +-",
+  " tools/wad/gb_rigid_separation.py                   | 2044 +++++++++++++++++---",
+  " 21 files changed, 3151 insertions(+), 342 deletions(-)"
  ],
  "restore": [
   "git worktree add --detach <새 폴더> 1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",
