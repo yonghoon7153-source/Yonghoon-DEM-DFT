@@ -88,29 +88,55 @@ LID_BC_MODES = ("legacy", "linear")
 LID_RAMP_SHAPES = ("linear", "smoothstep")
 LID_RAMP_CELLS_MAX = 8.0
 BC_FIX_GENERATION = "w1f_route_ii_bc_v1"
+BC_FIX_GENERATION_V2 = "w1f_route_ii_bc_v2"
+LID_CONTROL_MODES = ("constant_v_fixed_hold", "two_stage_servo")
+LID_SLOW_TRIGGER_FRAC_DEFAULT = 0.75
+LID_SLOW_FACTOR_DEFAULT = 0.25
+LID_SERVO_KP_DEFAULT = 0.5
 
 
 # ---------------------------------------------------------------------------
 # 1. Pure-NumPy Host Helpers (100% unit-testable on CPU without Taichi)
 # ---------------------------------------------------------------------------
 
-def validate_bc_modes(floor_bc="legacy", lid_bc="legacy", grid_origin_shift_dx=0.0):
+def compute_z_floor_base_cells(lx_um, cells_per_d_se, z_floor_base_um=0.50):
+    """Exact nominal integer base floor plane cells matching prepare_shifted_3way_initial_state."""
+    nx = int(round(float(lx_um) * int(cells_per_d_se)))
+    dx_um = float(lx_um) / float(nx)
+    return max(2, int(round(float(z_floor_base_um) / dx_um)))
+
+
+def validate_bc_modes(
+    floor_bc="legacy",
+    lid_bc="legacy",
+    grid_origin_shift_dx=0.0,
+    *,
+    cells_per_d_se=None,
+    lx_um=None,
+    z_floor_base_cells=None,
+    z_floor_base_um=0.50,
+):
     """Fail-closed check of the route (ii) wall-BC arguments, before any packing or Taichi work.
 
-    floor_bc='k_floor' refuses a non-integer z origin shift: the integer-plane floor cannot sit at a sub-cell height,
-    so a run with sz = 0.25 / 0.5 / 0.75 would again move only the nominal floor (W1EH-P101).  z alignment is out of
-    scope of this fix.
+    floor_bc='k_floor' refuses a non-integer z origin shift and (when grid info is supplied) refuses
+    k_floor = z_floor_base_cells + sz < 2 before packing or Taichi import (W1E-RII-P2-01 / W1F-LRP-P2-02).
     """
     if floor_bc not in FLOOR_BC_MODES:
         raise ValueError(f"floor_bc must be one of {FLOOR_BC_MODES}, got {floor_bc!r}")
     if lid_bc not in LID_BC_MODES:
         raise ValueError(f"lid_bc must be one of {LID_BC_MODES}, got {lid_bc!r}")
     sz = parse_grid_origin_shift_dx(grid_origin_shift_dx)[2]
-    if floor_bc == "k_floor" and sz != math.floor(sz):
-        raise ValueError(
-            f"floor_bc='k_floor' accepts only an integer z origin shift (got sz={sz!r} dx): a sub-cell floor is not "
-            "implemented, z alignment is out of scope (route (ii), W1EH-P101)"
-        )
+    if floor_bc == "k_floor":
+        if sz != math.floor(sz):
+            raise ValueError(
+                f"floor_bc='k_floor' accepts only an integer z origin shift (got sz={sz!r} dx): a sub-cell floor is not "
+                "implemented, z alignment is out of scope (route (ii), W1EH-P101)"
+            )
+        if z_floor_base_cells is not None:
+            resolve_k_floor(int(z_floor_base_cells), sz)
+        elif cells_per_d_se is not None and lx_um is not None:
+            z_base = compute_z_floor_base_cells(lx_um, cells_per_d_se, z_floor_base_um=z_floor_base_um)
+            resolve_k_floor(z_base, sz)
     return floor_bc, lid_bc
 
 
@@ -169,16 +195,86 @@ def lid_ramp_fraction(k, z_lid, dx, w=1.0, shape="linear"):
     return t if shape == "linear" else t * t * (3.0 - 2.0 * t)
 
 
-def make_bc_fix_meta(floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells=None, lid_ramp_shape="linear"):
+def validate_lid_control(
+    lid_control="constant_v_fixed_hold",
+    lid_slow_trigger_frac=LID_SLOW_TRIGGER_FRAC_DEFAULT,
+    lid_slow_factor=LID_SLOW_FACTOR_DEFAULT,
+    lid_servo_kp=LID_SERVO_KP_DEFAULT,
+):
+    """Fail-closed validation of Wave 1F v2 lid (b) temporal control arguments (prereg v2 §1-2)."""
+    if lid_control not in LID_CONTROL_MODES:
+        raise ValueError(f"lid_control must be one of {LID_CONTROL_MODES}, got {lid_control!r}")
+    for nm, val in (
+        ("lid_slow_trigger_frac", lid_slow_trigger_frac),
+        ("lid_slow_factor", lid_slow_factor),
+        ("lid_servo_kp", lid_servo_kp),
+    ):
+        if isinstance(val, bool) or not isinstance(val, (int, float, np.integer, np.floating)):
+            raise ValueError(f"{nm} must be a finite number, got {val!r}")
+        if not math.isfinite(float(val)):
+            raise ValueError(f"{nm} must be finite, got {val!r}")
+    trig = float(lid_slow_trigger_frac)
+    fac = float(lid_slow_factor)
+    kp = float(lid_servo_kp)
+    if lid_control == "constant_v_fixed_hold":
+        if (
+            trig != LID_SLOW_TRIGGER_FRAC_DEFAULT
+            or fac != LID_SLOW_FACTOR_DEFAULT
+            or kp != LID_SERVO_KP_DEFAULT
+        ):
+            raise ValueError(
+                "non-default lid_slow_trigger_frac/lid_slow_factor/lid_servo_kp require lid_control='two_stage_servo'"
+            )
+        return lid_control, trig, fac, kp
+    if not (0.0 < trig < 1.0):
+        raise ValueError(f"lid_slow_trigger_frac must be in (0, 1), got {trig!r}")
+    if not (0.0 < fac <= 1.0):
+        raise ValueError(f"lid_slow_factor must be in (0, 1], got {fac!r}")
+    if not (0.0 <= kp <= 5.0):
+        raise ValueError(f"lid_servo_kp must be in [0, 5], got {kp!r}")
+    return lid_control, trig, fac, kp
+
+
+def compute_two_stage_servo_velocity(p_top_prev, target_gpa, v_slow, lid_servo_kp=LID_SERVO_KP_DEFAULT):
+    """Deterministic host-side proportional servo lid velocity for Wave 1F v2 Stage 3 hold (prereg v2 §1-2.3).
+
+    Negative velocity moves the lid downward (compressing to raise pressure when p_top_prev < target_gpa);
+    positive velocity moves the lid upward (relieving pressure when p_top_prev > target_gpa).
+    Strictly clipped to [-v_slow, +v_slow] and linearly proportional to v_slow for QS invariance.
+    """
+    tg = float(target_gpa)
+    if tg <= 0.0:
+        raise ValueError(f"target_gpa must be > 0, got {target_gpa!r}")
+    vs = float(v_slow)
+    err = (tg - float(p_top_prev)) / tg
+    v_cmd = -float(lid_servo_kp) * err * vs
+    return float(max(-vs, min(vs, v_cmd)))
+
+
+def make_bc_fix_meta(
+    floor_bc,
+    lid_bc,
+    k_floor_pin,
+    dx,
+    lid_ramp_cells=None,
+    lid_ramp_shape="linear",
+    *,
+    lid_control="constant_v_fixed_hold",
+    lid_slow_trigger_frac=LID_SLOW_TRIGGER_FRAC_DEFAULT,
+    lid_slow_factor=LID_SLOW_FACTOR_DEFAULT,
+    lid_servo_kp=LID_SERVO_KP_DEFAULT,
+):
     """Receipt / npz keys of the route (ii) wall-BC fix — None when no fix is on (legacy receipts stay byte-identical).
 
-    Key order is fixed (receipt bytes): the five (a) / k_floor keys, then the two (a′) ramp keys only with a ramp.
+    When lid_control=='constant_v_fixed_hold', produces exact v1 keys (bc_fix_generation='w1f_route_ii_bc_v1').
+    When lid_control=='two_stage_servo', produces v2 keys (bc_fix_generation='w1f_route_ii_bc_v2') synced 1:1 with .npz.
     """
     floor_k_on = (floor_bc == "k_floor")
-    if not (floor_k_on or lid_bc == "linear"):
+    servo_on = (lid_control == "two_stage_servo")
+    if not (floor_k_on or lid_bc == "linear" or servo_on):
         return None
     meta = dict(
-        bc_fix_generation=BC_FIX_GENERATION,
+        bc_fix_generation=(BC_FIX_GENERATION_V2 if servo_on else BC_FIX_GENERATION),
         floor_bc=floor_bc,
         lid_bc=lid_bc,
         floor_plane_k=(int(k_floor_pin) if floor_k_on else None),
@@ -187,6 +283,11 @@ def make_bc_fix_meta(floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells=None, lid
     if lid_ramp_cells is not None:
         meta["lid_ramp_cells"] = float(lid_ramp_cells)
         meta["lid_ramp_shape"] = str(lid_ramp_shape)
+    if servo_on:
+        meta["lid_control"] = str(lid_control)
+        meta["lid_slow_trigger_frac"] = float(lid_slow_trigger_frac)
+        meta["lid_slow_factor"] = float(lid_slow_factor)
+        meta["lid_servo_kp"] = float(lid_servo_kp)
     return meta
 
 
@@ -3596,6 +3697,14 @@ def save_benchmark_state_npz(
             # lid (a′) ramp members only with a ramp: (a) / k_floor states keep the same members
             payload["lid_ramp_cells"] = np.array([float(bc_fix_meta["lid_ramp_cells"])], dtype=np.float64)
             payload["lid_ramp_shape"] = np.array(str(bc_fix_meta["lid_ramp_shape"]))
+        if bc_fix_meta.get("lid_control") == "two_stage_servo":
+            # w1f_route_ii_bc_v2 (W1E-RII-P2-02 / W1F-LRP-P2-02): 1:1 receipt <-> .npz alignment incl. floor_plane_box
+            fpb = bc_fix_meta.get("floor_plane_box")
+            payload["floor_plane_box"] = np.array([float("nan") if fpb is None else float(fpb)], dtype=np.float64)
+            payload["lid_control"] = np.array(str(bc_fix_meta["lid_control"]))
+            payload["lid_slow_trigger_frac"] = np.array([float(bc_fix_meta["lid_slow_trigger_frac"])], dtype=np.float64)
+            payload["lid_slow_factor"] = np.array([float(bc_fix_meta["lid_slow_factor"])], dtype=np.float64)
+            payload["lid_servo_kp"] = np.array([float(bc_fix_meta["lid_servo_kp"])], dtype=np.float64)
     np.savez_compressed(sp, **payload)
     return sp
 
@@ -3886,14 +3995,24 @@ def run_am_3way_benchmark(
     lid_bc="legacy",
     lid_ramp_cells=None,
     lid_ramp_shape="linear",
+    lid_control="constant_v_fixed_hold",
+    lid_slow_trigger_frac=LID_SLOW_TRIGGER_FRAC_DEFAULT,
+    lid_slow_factor=LID_SLOW_FACTOR_DEFAULT,
+    lid_servo_kp=LID_SERVO_KP_DEFAULT,
 ):
     """Run Model 1 (hard_rigid), Model 2 (hertz_rigid), or Model 3 (full_mpm) on identical 3D packing.
 
     floor_bc / lid_bc = route (ii) wall-BC fix (see FLOOR_BC_MODES / LID_BC_MODES); 'legacy' keeps the old kernel.
     lid_ramp_cells / lid_ramp_shape = lid (a′) ramp, only with lid_bc='linear' (None = the (a) kernel unchanged).
+    lid_control = Wave 1F v2 lid (b) temporal control ('constant_v_fixed_hold' keeps v1/legacy byte-identical).
     """
-    floor_bc, lid_bc = validate_bc_modes(floor_bc, lid_bc, grid_origin_shift_dx)
+    floor_bc, lid_bc = validate_bc_modes(
+        floor_bc, lid_bc, grid_origin_shift_dx, cells_per_d_se=cells_per_d_se, lx_um=lx_um
+    )
     lid_ramp_cells, lid_ramp_shape = validate_lid_ramp(lid_bc, lid_ramp_cells, lid_ramp_shape)
+    lid_control, lid_slow_trigger_frac, lid_slow_factor, lid_servo_kp = validate_lid_control(
+        lid_control, lid_slow_trigger_frac, lid_slow_factor, lid_servo_kp
+    )
     import taichi as ti
 
     if am_model not in ("hard_rigid", "hertz_rigid", "full_mpm"):
@@ -3970,7 +4089,13 @@ def run_am_3way_benchmark(
                 f"k_floor plane {k_floor_pin} * dx != z_floor_box {z_floor_box!r}: fixed plane and nominal floor differ"
             )
     # Receipt / npz keys only when a fix is on: legacy receipts and states stay byte-identical.
-    bc_fix_meta = make_bc_fix_meta(floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells, lid_ramp_shape)
+    bc_fix_meta = make_bc_fix_meta(
+        floor_bc, lid_bc, k_floor_pin, dx, lid_ramp_cells, lid_ramp_shape,
+        lid_control=lid_control,
+        lid_slow_trigger_frac=lid_slow_trigger_frac,
+        lid_slow_factor=lid_slow_factor,
+        lid_servo_kp=lid_servo_kp,
+    )
 
     # Elastic wave speeds & CFL (identical physical v_wall & resolution-/model-independent physical hold/unload/detach clock, R1-06/W1C-02!)
     sub_n = max(1, int(substeps_per_frame))
@@ -4710,25 +4835,40 @@ def run_am_3way_benchmark(
     rms_vam_over_vw_load_peak = 0.0
     rms_wamr_over_vw_load_peak = 0.0
 
+    two_stage_on = (lid_control == "two_stage_servo")
+    v_slow = lid_slow_factor * v_wall
+    stage2_latched = False
+    stage2_latch_step = None
+    steps_load_stage1 = 0
+    steps_load_stage2 = 0
+    last_load_pt_fr = 0.0
+
     for fr in range(1, max_load_frames + 1):
         frame_ptop_se_sum[None] = 0.0
         frame_ptop_am_sum[None] = 0.0
         frame_pbot_se_sum[None] = 0.0
         frame_pbot_am_sum[None] = 0.0
         frame_ptop_max_sub[None] = 0.0
+        v_cur = v_slow if (two_stage_on and stage2_latched) else v_wall
         for _ in range(sub_n):
-            z_lid = max(z_floor_box + 3.0 * dx, z_lid - v_wall * dt)
-            substep_kernel(z_lid, -v_wall, 0)
+            z_lid = max(z_floor_box + 3.0 * dx, z_lid - v_cur * dt)
+            substep_kernel(z_lid, -v_cur, 0)
             steps_load_done += 1
+        if two_stage_on:
+            if stage2_latched:
+                steps_load_stage2 += sub_n
+            else:
+                steps_load_stage1 += sub_n
         pt_se = float(frame_ptop_se_sum[None]) / sub_n
         pt_am = float(frame_ptop_am_sum[None]) / sub_n
         pb_se = float(frame_pbot_se_sum[None]) / sub_n
         pb_am = float(frame_pbot_am_sum[None]) / sub_n
         pt_fr = pt_se + pt_am
         pb_fr = pb_se + pb_am
+        last_load_pt_fr = pt_fr
         f_am_t = pt_am / max(pt_fr, 1e-12)
         f_am_b = pb_am / max(pb_fr, 1e-12)
-        w_ext_load += pt_fr * box_area * (v_wall * dt * sub_n)
+        w_ext_load += pt_fr * box_area * (v_cur * dt * sub_n)
         max_ptop_frame = max(max_ptop_frame, pt_fr)
         por_fr = 1.0 - solid_vol_box / (box_area * max(z_lid - z_floor_box, dx))
         ke_am_now = float(ke_am_step[None])
@@ -4749,13 +4889,20 @@ def run_am_3way_benchmark(
             max_vam_over_vw_load = max(max_vam_over_vw_load, mv_r)
             rms_vam_over_vw_load_peak = max(rms_vam_over_vw_load_peak, rv_r)
             rms_wamr_over_vw_load_peak = max(rms_wamr_over_vw_load_peak, rw_r)
-            trace.append(dict(
+            tr_row = dict(
                 phase="load", step=steps_load_done, z_lid_um=round((z_lid - z_floor_box) * lx_um, 4),
                 porosity=round(por_fr, 5), p_top_gpa=round(pt_fr, 5), p_bot_gpa=round(pb_fr, 5),
                 f_am_top=round(f_am_t, 4), f_am_bot=round(f_am_b, 4),
                 max_vam_over_vw=round(mv_r, 4), rms_vam_over_vw=round(rv_r, 4), rms_wamr_over_vw=round(rw_r, 4),
                 ke_am=round(ke_am_now, 8), ke_se=round(ke_se_now, 8),
-            ))
+            )
+            if two_stage_on:
+                tr_row["lid_stage"] = 2 if stage2_latched else 1
+            trace.append(tr_row)
+
+        if two_stage_on and (not stage2_latched) and (por_fr <= por0 - 0.05) and (pt_fr >= lid_slow_trigger_frac * float(target_gpa)):
+            stage2_latched = True
+            stage2_latch_step = steps_load_done
 
         if por_fr <= por0 - 0.05 and pt_fr >= float(target_gpa):
             consec_above += 1
@@ -4778,6 +4925,7 @@ def run_am_3way_benchmark(
             ))
             break
 
+    z_at_target = z_lid
     z_after_load = z_lid
 
     # Hold phase (R1-06 fix: exact final partial frame -> exact hold_steps_eff matching physical hold time!)
@@ -4785,25 +4933,56 @@ def run_am_3way_benchmark(
     p_top_hold = 0.0
     p_bot_hold = 0.0
     f_am_top_hold = 0.0
+    hold_servo_ptop_hist = []
+    hold_servo_pbot_hist = []
+    hold_servo_max_abs_v_ratio = 0.0
     if not aborted_nonfinite:
+        p_top_prev = last_load_pt_fr
+        hold_fr_idx = 0
         while steps_hold_done < hold_steps_eff:
+            hold_fr_idx += 1
             n_sub_h = min(sub_n, hold_steps_eff - steps_hold_done)
             frame_ptop_se_sum[None] = 0.0
             frame_ptop_am_sum[None] = 0.0
             frame_pbot_se_sum[None] = 0.0
             frame_pbot_am_sum[None] = 0.0
             frame_ptop_max_sub[None] = 0.0
-            for _ in range(n_sub_h):
-                substep_kernel(z_lid, 0.0, 2)
-                steps_hold_done += 1
+            if two_stage_on:
+                v_servo = compute_two_stage_servo_velocity(p_top_prev, target_gpa, v_slow, lid_servo_kp)
+                hold_servo_max_abs_v_ratio = max(hold_servo_max_abs_v_ratio, abs(v_servo) / max(v_slow, 1e-18))
+                z_before_h = z_lid
+                for _ in range(n_sub_h):
+                    z_next = max(z_floor_box + 3.0 * dx, min(z_lid_init, z_lid + v_servo * dt))
+                    v_eff = (z_next - z_lid) / dt
+                    z_lid = z_next
+                    substep_kernel(z_lid, v_eff, 2)
+                    steps_hold_done += 1
+            else:
+                for _ in range(n_sub_h):
+                    substep_kernel(z_lid, 0.0, 2)
+                    steps_hold_done += 1
             pt_se = float(frame_ptop_se_sum[None]) / float(n_sub_h)
             pt_am = float(frame_ptop_am_sum[None]) / float(n_sub_h)
             p_top_hold = pt_se + pt_am
             p_bot_hold = (float(frame_pbot_se_sum[None]) + float(frame_pbot_am_sum[None])) / float(n_sub_h)
             f_am_top_hold = pt_am / max(p_top_hold, 1e-12)
+            if two_stage_on:
+                p_top_prev = p_top_hold
+                w_ext_load += p_top_hold * box_area * (z_before_h - z_lid)
+                hold_servo_ptop_hist.append(p_top_hold)
+                hold_servo_pbot_hist.append(p_bot_hold)
+                if hold_fr_idx == 1 or hold_fr_idx % int(trace_every_frames) == 0 or steps_hold_done >= hold_steps_eff:
+                    trace.append(dict(
+                        phase="hold_servo", step=steps_load_done + steps_hold_done,
+                        z_lid_um=round((z_lid - z_floor_box) * lx_um, 4),
+                        p_top_gpa=round(p_top_hold, 5), p_bot_gpa=round(p_bot_hold, 5),
+                        f_am_top=round(f_am_top_hold, 4), v_servo_over_vslow=round(v_servo / max(v_slow, 1e-18), 4),
+                    ))
             if int(nonfin_cnt[None]) > 0:
                 aborted_nonfinite = True
                 break
+    if two_stage_on:
+        z_after_load = z_lid
 
     ti.sync()
     am_c_load_box, am_v_load, am_w_load, se_pts_load, am_pts_load, ke_dec_load = extract_am_kinematics()
@@ -5153,6 +5332,23 @@ def run_am_3way_benchmark(
         receipt["se_vol_frac_realized"] = dens_meta["se_vol_frac_realized"]
     if bc_fix_meta is not None:
         receipt.update(bc_fix_meta)
+    if two_stage_on:
+        n_hf = len(hold_servo_ptop_hist)
+        k25 = max(1, int(math.ceil(0.25 * n_hf))) if n_hf > 0 else 0
+        pt_l25 = float(np.mean(hold_servo_ptop_hist[-k25:])) if k25 > 0 else 0.0
+        pb_l25 = float(np.mean(hold_servo_pbot_hist[-k25:])) if k25 > 0 else 0.0
+        receipt["lid_v_slow"] = v_slow
+        receipt["lid_stage2_latched"] = bool(stage2_latched)
+        receipt["lid_stage2_latch_step"] = stage2_latch_step
+        receipt["steps_load_stage1"] = int(steps_load_stage1)
+        receipt["steps_load_stage2"] = int(steps_load_stage2)
+        receipt["z_at_target_box"] = round(float(z_at_target), 6)
+        receipt["z_hold_servo_delta_dx"] = round(float((z_after_load - z_at_target) / dx), 5)
+        receipt["hold_servo_frames"] = int(n_hf)
+        receipt["hold_servo_max_abs_v_over_vslow"] = round(float(hold_servo_max_abs_v_ratio), 6)
+        receipt["p_top_hold_last25_gpa"] = round(pt_l25, 5)
+        receipt["p_bot_hold_last25_gpa"] = round(pb_l25, 5)
+        receipt["hold_pressure_rel_err_end"] = round(abs(pt_l25 - float(target_gpa)) / max(float(target_gpa), 1e-12), 5)
     return receipt
 
 
@@ -5213,6 +5409,13 @@ def main(argv=None):
         "--lid-ramp-shape", default="linear", choices=LID_RAMP_SHAPES,
         help="Lid (a') ramp shape (needs --lid-ramp-cells): linear or smoothstep",
     )
+    run.add_argument(
+        "--lid-control", default="constant_v_fixed_hold", choices=LID_CONTROL_MODES,
+        help="Wave 1F v2 lid (b) temporal control: constant_v_fixed_hold (legacy/v1) or two_stage_servo",
+    )
+    run.add_argument("--lid-slow-trigger-frac", type=float, default=LID_SLOW_TRIGGER_FRAC_DEFAULT)
+    run.add_argument("--lid-slow-factor", type=float, default=LID_SLOW_FACTOR_DEFAULT)
+    run.add_argument("--lid-servo-kp", type=float, default=LID_SERVO_KP_DEFAULT)
     run.add_argument("--label", default=None)
     run.add_argument("--out", type=Path)
 
@@ -5272,8 +5475,9 @@ def main(argv=None):
     if args.cmd == "RUN_3WAY":
         shift_dx = parse_grid_origin_shift_dx(args.grid_origin_shift)
         try:
-            validate_bc_modes(args.floor_bc, args.lid_bc, shift_dx)
+            validate_bc_modes(args.floor_bc, args.lid_bc, shift_dx, cells_per_d_se=args.cells, lx_um=args.lx)
             validate_lid_ramp(args.lid_bc, args.lid_ramp_cells, args.lid_ramp_shape)
+            validate_lid_control(args.lid_control, args.lid_slow_trigger_frac, args.lid_slow_factor, args.lid_servo_kp)
         except ValueError as exc:
             print(f"RUN_3WAY refused before any work: {exc}", file=sys.stderr)
             return 2
@@ -5289,6 +5493,8 @@ def main(argv=None):
             arch=args.arch, gpu_mem_gb=args.gpu_mem, label=args.label, dens_gen=args.dens_gen,
             floor_bc=args.floor_bc, lid_bc=args.lid_bc,
             lid_ramp_cells=args.lid_ramp_cells, lid_ramp_shape=args.lid_ramp_shape,
+            lid_control=args.lid_control, lid_slow_trigger_frac=args.lid_slow_trigger_frac,
+            lid_slow_factor=args.lid_slow_factor, lid_servo_kp=args.lid_servo_kp,
         )
         txt = json.dumps(res, indent=2)
         if args.out:
