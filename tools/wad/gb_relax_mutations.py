@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""gb_relax_mutations.py — 입계 2 단계 이완 길 (DEM 요청 03 갈래 A · 개정 3) 의 깨기 (변이) 시험 — 검사 한 줄씩 끄거나 뒤집고 시험이 빨개지는지 본다.
+"""gb_relax_mutations.py — 입계 2 단계 이완 길 (DEM 요청 03 갈래 A · 개정 3 · 개정 5 · θ 개정 1 B) 의 깨기 (변이) 시험 — 검사 한 줄씩 끄거나 뒤집고 시험이 빨개지는지 본다.
 
   대상 셋:
-    py     tools/wad/gb_rigid_separation.py 의 이완 길 (prepare --relax · read --relax · 입력 꼴 load_structure · 새 상수 · CLI)
+    py     tools/wad/gb_rigid_separation.py 의 이완 길 (prepare --relax · read --relax · 입력 꼴 load_structure · 새 상수 · CLI) +
+           개정 5 · θ 개정 1 B 새 길 (강체 점 δ 8 · 10 · QE 대칭 기대 · verified-carry · 다시 돌리기 · stress SCF · c 두 점 · r0-fill · 판독 R2 · R4 · 대조 쌍)
     runner tools/wad/run_gb_relax_ibb.sbatch (가드 · 봉인 · 장 수 · R0 · 런타임 · 단계 고리 · 이어 돌리기)
     watch  tools/electronic/watch_qe_chain_ibb.sh 의 이완 줄 (힘 · stress · 쌍극자 · R0 · VERDICT=gates · 줄 자르기)
 
@@ -14,8 +15,10 @@
 
 변이마다 임시 나무 (TMPDIR 아래) 에 다섯 파일 (대상 셋 · test_run_gb_relax_ibb.sh · tools/lib/qe_gpu_runtime.sh) 을 옮기고 db 는 저장소 db 로
 링크한 뒤 대상 하나만 바꿔 그 대상의 시험을 차례로 돌리고 처음 빨강에서 멈춘다:
-  py     → gb_rigid_separation.py --selftest (이 python) → 봉인 입력 재현 (db/inputs/dem_req03_gb_relax_2026_12_08 세 폴더 · 바이트 대조 ·
-           명령 인자는 각 폴더 manifest 에서) → test_run_gb_relax_ibb.sh → --py2 를 주면 그 python 으로 --selftest (simple-dftd3 실제 호출)
+  py     → gb_rigid_separation.py --selftest (이 python · 'selftest · selftest_relax · selftest_relax5' 세 줄이 다 N/N) → 봉인 입력 재현
+           (db/inputs/dem_req03_gb_relax_2026_12_08 세 폴더 · 바이트 대조 · 명령 인자는 각 폴더 manifest 에서 · r0-fill 이 채운 R0.txt 의 NGPU 줄
+           (표지 'r0-fill:') 은 장 수 · 'PER_CARD_GB=' 머리만 보고 SHA256SUMS 의 R0.txt 줄은 건너뛴다 — 다른 줄 · 파일은 바이트로)
+           → test_run_gb_relax_ibb.sh → --py2 를 주면 그 python 으로 --selftest (simple-dftd3 실제 호출)
   runner → test_run_gb_relax_ibb.sh
   watch  → watch_qe_chain_ibb.sh --selftest → test_run_gb_relax_ibb.sh (실행기 ↔ 감시 R1 맞대기)
 빨강 = 시험 하나라도 'N/N' 이 아님 · 끝 코드 ≠ 0 · 시간 초과 (crash 포함). 줄마다 어느 시험이 빨갛게 했는지와 처음 실패 줄을 찍는다.
@@ -36,14 +39,19 @@
   · 변이 번호 · 줄 번호는 대상 파일이 바뀌면 바뀐다 (--only 는 같은 판에서만 쓴다).
   · --py2 를 안 주면 simple-dftd3 실제 호출 시험은 빠진다 (저장소 기본 python 에는 dftd3 가 없을 수 있다 — 빠졌다고 찍는다).
 
-알려진 초록 (2026-12-08 판 · 502 개 중 12 · 사람이 본 판정) — 새 초록이 나오면 이 목록과 이름으로 대조한다 (번호는 판마다 바뀐다):
-  같은 뜻 (7) — thr load_structure occu 1e-9 · thr _frac_inplane det 1e-12 (엡실론 자체 · 실제 입력은 1 · 0 아니면 뚜렷이 다르다) ·
-    bool _force_blocks 'started or ln.strip()' · bool _positions_after 'not rows and not ln.strip()' (QE 줄 꼴 — 원자 줄 뒤 빈 줄 다음엔
-    머리 줄 · 'End final coordinates' 가 온다) · minmax dip_region min(clear) (가운데 배치라 두 틈 차 ≤ 1.5e-5·c — 문턱 ± 그 띠 밖에선 같다) ·
-    last read_relax g2m["tags"][-1] (prepare 가 δ 8 꼬리표를 하나만 쓴다) · abs reduce_by_translation |Δz| (짝이 서로라 두 방향을 다 본다)
+알려진 초록 (2026-12-09 판 · 892 개 중 17 · 875 빨강 · 판정은 만든 쪽 (Claude) 것 — 사람이 다시 본다) — 새 초록이 나오면 이 목록과 이름으로
+대조한다 (번호는 판마다 바뀐다):
+  같은 뜻 (12) — thr load_structure occu 1e-9 · thr _frac_inplane det 1e-12 · thr _inv3 det 1e-12 (엡실론 자체 · 실제 입력은 1 · 0 이거나
+    행렬식 ~10³ Å³ 로 뚜렷이 다르다) · thr prepare_cscan 면내 · c 기울기 1e-9 넷 (a_z · b_z · c_x · c_y — 입력은 소수 10 자리라 0 이거나
+    1e-8 보다 뚜렷이 크다 · 음수 기울기 시험이 abs 넷을 잡는다) · bool _force_blocks 'started or ln.strip()' · bool _positions_after
+    'not rows and not ln.strip()' (QE 줄 꼴 — 원자 줄 뒤 빈 줄 다음엔 머리 줄 · 'End final coordinates' 가 온다) · minmax dip_region
+    min(clear) (가운데 배치라 두 틈 차 ≤ 1.5e-5·c — 문턱 ± 그 띠 밖에선 같다) · abs reduce_by_translation |Δz| (짝이 서로라 두 방향을 다 본다) ·
+    bool prepare_relax '0.0 in s1 and OPEN_DELTA_A in s1' (1 단계 기준에서 δ 0 · δ 10 은 같이 들어간다 — 하나가 없으면 앞에서 거부)
   도달 못 함 · 지킴 줄 (5) — reduce_by_translation: '두 번 옮겨 제자리' (2t ≡ 0 이라 거리표가 대칭 → 1:1 최근접 짝은 동률에서
     낮은 번호를 고르므로 길이 3 이상 순환이 없다 · 부동소수 끝자리 동률만 예외) · 'best is None' (자기 자신이 늘 후보) ·
     '새 넓이 반' guard · abs (기저 식이 반을 만든다) · minmax dip_region '구간 안 핵' (틈 검사가 먼저 잡는다)
+  (2026-12-08 판의 'last read_relax g2m["tags"][-1]' 은 없어졌다 — G2 가 두 꼬리표를 풀어 쓴다 · 자기 대조 · 지킴 줄 (prepare_relax ·
+   prepare_rerun · prepare_cscan · prepare_stress) 은 시험이 함수를 잠시 바꿔 끼우거나 manifest 를 손으로 고쳐 실제로 막는지 본다)
 """
 from __future__ import annotations
 
@@ -70,8 +78,16 @@ TIMEOUT = 600
 NEW_FUNCS = ("load_structure", "_frac_inplane", "_min_image", "reduce_by_translation", "ps_bonds_check", "dip_region",
              "write_relax_input", "strip_to_rigid", "_rel", "r0_lines", "prepare_relax", "_force_blocks", "_positions_after",
              "parse_relax_out", "_input_geom", "d3_geoms", "_rmsd", "_check_sums", "_gpumem_peaks", "_r0_state", "r1_check",
-             "_jm2", "read_relax", "write_relax_summary_csv")
+             "_jm2", "read_relax", "write_relax_summary_csv",
+             # 개정 5 · θ 개정 1 B (2026-12-09) — QE 대칭 기대 · verified-carry · 다시 돌리기 · stress · c 두 점 · r0-fill · 판독 새 길
+             "_rot48", "_inv3", "_qe_frac_ok", "qe_symmetry", "_pos_line", "_pos_blocks", "_input_cell", "_input_rows", "_out_header",
+             "verified_carry", "_replace_positions", "_set_line", "_retag", "_outside", "_empty_out", "_sums", "_write_sealed",
+             "_pseudo_text", "_state_files", "_carried_ok", "_load_finished", "prepare_rerun", "_gb_source", "_derived_manifest",
+             "prepare_stress", "prepare_cscan", "_parse_probe", "_sym_count", "r0_fill", "_stage1_energy", "_ngpu_of", "_derived_dir",
+             "_read_stress", "_read_cscan", "_rmsd_of")
+FILL_MARK = "r0-fill:"   # gb_rigid_separation.R0_FILL_MARK — r0-fill 이 채운 NGPU 줄 (봉인 재현 대조가 그 줄만 건너뛴다)
 SKIP_CALLS = {"print", "ValueError", "RuntimeError", "SystemExit", "KeyError", "TypeError"}
+PY_PATS = ("selftest", "selftest_relax", "selftest_relax5")   # gb_rigid_separation.py --selftest 의 'N/M' 줄 셋
 
 M_PY = [
     # ── 상수 (카드 값 — 재현 대조가 manifest · 입력에서 본다 · 시험이 경계로도 본다) ──
@@ -83,35 +99,93 @@ M_PY = [
     ("R5 알림 0.005 → 0.05", '"R5_flag_J_m2": 0.005,', '"R5_flag_J_m2": 0.05,'),
     ("설정 허용 0.10 → 1.0", '"setting_tol_J_m2": 0.10,', '"setting_tol_J_m2": 1.0,'),
     ("대조 잡 허용 2 → 20 meV", '"control_tol_meV": 2.0,', '"control_tol_meV": 20.0,'),
+    ("R1 다시 돌리기 β 0.1 → 0.2", '"R1_rerun_beta": 0.1,', '"R1_rerun_beta": 0.2,'),
+    ("R1 다시 돌리기 한 번 → 두 번", '"R1_rerun_max": 1,', '"R1_rerun_max": 2,'),
+    ("R4 c 두 점 ± 0.01 → 0.02", '"R4_dc_frac": 0.01,', '"R4_dc_frac": 0.02,'),
+    ("R4 메모리 다시 N = 4 → 3", '"R4_retry_ngpu": 4}', '"R4_retry_ngpu": 3}'),
+    ("nstep 200 → 50 (QE 기본)", "RELAX_NSTEP = 200", "RELAX_NSTEP = 50"),
     ("열린 상태 δ 10 → 8 Å", "OPEN_DELTA_A = 10.0", "OPEN_DELTA_A = 8.0"),
     ("쌍극자 핵까지 4 → 3 Å", "DIP_WIDTH_A, DIP_MIN_CLEAR_A = 1.0, 4.0", "DIP_WIDTH_A, DIP_MIN_CLEAR_A = 1.0, 3.0"),
     ("쌍극자 폭 1 → 2 Å", "DIP_WIDTH_A, DIP_MIN_CLEAR_A = 1.0, 4.0", "DIP_WIDTH_A, DIP_MIN_CLEAR_A = 2.0, 4.0"),
-    ("R0 한 장 기준 27.4 → 24 GB", "R0_BASES = {1: (27.4,", "R0_BASES = {1: (24.0,"),
-    ("R0 두 장 MiB → GB (1024 → 1000)", "2: (23922 / 1024.0,", "2: (23922 / 1000.0,"),
     ("반 이동 허용 0.05 → 0.5 Å", "REDUCE_TOL_A = 0.05", "REDUCE_TOL_A = 0.5"),
     ("P–S 결합 2.6 → 2.0 Å", "PS_BOND_A = 2.6", "PS_BOND_A = 2.0"),
     ("반 이동 a2 → (0.5, 0.5)", '"a2": (0.5, 0.0, 0.0)', '"a2": (0.5, 0.5, 0.0)'),
-    # ── 이완 입력 (카드: 셀 고정 · forc_conv_thr 1.0d-3 · tstress · dipfield 는 열린 상태만) ──
-    ("입력: forc_conv_thr 1.0d-3 → 1.0d-2", '"    tstress     = .true.", "    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5"]',
-     '"    tstress     = .true.", "    forc_conv_thr = 1.0d-2", "    etot_conv_thr = 1.0d-5"]'),
-    ("입력: tstress 빼기", '                out += ["    tstress     = .true.", "    forc_conv_thr',
-     '                out += ["    forc_conv_thr'),
+    ("QE 대칭 문턱 1e-5 → 1e-1 (분율)", "SYM_ACCEP = 1.0e-5", "SYM_ACCEP = 1.0e-1"),
+    ("QE 분율 이동 1/5 도 받음", "SYM_FRAC_N = (2, 3, 4, 6)", "SYM_FRAC_N = (2, 3, 4, 5, 6)"),
+    ("verified-carry 셀 여유 2e-3 → 1 Å", "CARRY_CELL_TOL_A = 2e-3", "CARRY_CELL_TOL_A = 1.0"),
+    ("r0-fill 표지 글 바꾸기", 'R0_FILL_MARK = "r0-fill:"', 'R0_FILL_MARK = "r0fill"'),
+    # ── 이완 입력 (카드: 셀 고정 · forc_conv_thr 1.0d-3 · nstep 200 · tstress 없음 (개정 5) · dipfield 는 열린 상태만) ──
+    ("입력: forc_conv_thr 1.0d-3 → 1.0d-2", 'out += ["    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5", f"    nstep       = {nstep}"]',
+     'out += ["    forc_conv_thr = 1.0d-2", "    etot_conv_thr = 1.0d-5", f"    nstep       = {nstep}"]'),
+    ("입력: nstep 줄 빼기", 'out += ["    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5", f"    nstep       = {nstep}"]',
+     'out += ["    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5"]'),
+    ("입력: tstress 를 이완에 다시 (개정 5 이전)", "            if tstress:\n                out.append(\"    tstress     = .true.\")",
+     "            if tstress or calc == \"relax\":\n                out.append(\"    tstress     = .true.\")"),
     ("입력: vc-relax (셀 풀기)", '            out.append("    calculation = \'relax\'")', '            out.append("    calculation = \'vc-relax\'")'),
     ("입력: dipfield 줄 빼기 (tefield 만)", 'out += ["    tefield     = .true.", "    dipfield    = .true."]', 'out += ["    tefield     = .true."]'),
     ("입력: emaxpos 소수 5 → 3 자리", "f\"    emaxpos     = {dip['emaxpos']:.5f}\"", "f\"    emaxpos     = {dip['emaxpos']:.3f}\""),
-    # ── W 식 · 어느 에너지 · 어느 기하 (1 단계 판독과 같은 넓이 · 에너지 정의 · D3 는 마지막 PBE 기하) ──
+    ("강체 점에 dipfield (개정 5 ② 이전 open_rule 꼴)", '(f"{i:02d}_rigid_d{d:05.2f}".replace(".", "p"), "rigid", d, "scf", None)',
+     '(f"{i:02d}_rigid_d{d:05.2f}".replace(".", "p"), "rigid", d, "scf", dip_region(zs, c0 + d))'),
+    ("강체 점 δ 10 없이도 받음", "or rd[-1] != OPEN_DELTA_A or len(rd) < 2)", "or len(rd) < 2)"),
+    # ── W 식 · 어느 에너지 · 어느 기하 (개정 5 ② W^rigid = ΔE(10, dipfield 없음)/A · D3 는 마지막 PBE 기하) ──
     ("W 식: E1 − E0 뒤집기", "return (e1 - e0) * RY_EV / A * EV_A2_TO_J_M2", "return (e0 - e1) * RY_EV / A * EV_A2_TO_J_M2"),
     ("W 식: 넓이 2A", "return (e1 - e0) * RY_EV / A * EV_A2_TO_J_M2", "return (e1 - e0) * RY_EV / (2 * A) * EV_A2_TO_J_M2"),
-    ("강체 W: 입계 쪽을 마지막 에너지로", 'wr = _jm2(E[(op, "first")], E[(gb, "first")], A)', 'wr = _jm2(E[(op, "first")], E[(gb, "final")], A)'),
+    ("W^rigid (강체 점): δ 10 강체 대신 열린 이완 첫 SCF (dipfield)",
+     'e10, e0_ = E.get((wrm["delta10_tag"], "final")), (first.get(wrm["delta0_tag"]) or {}).get("E")',
+     'e10, e0_ = (first.get(op) or {}).get("E"), (first.get(wrm["delta0_tag"]) or {}).get("E")'),
+    ("W^rigid (1 단계): δ 0 을 입계 이완 첫 SCF 로", '(e10, w1), (e0_, w0) = _stage1_energy(wrm["d10"]), _stage1_energy(wrm["d0"])',
+     '(e10, w1), (e0_, w0) = _stage1_energy(wrm["d10"]), ((first.get(gb) or {}).get("E"), None)'),
     ("이완 W: 열린 쪽을 처음 에너지로", 'wx = _jm2(E[(op, "final")], E[(gb, "final")], A)', 'wx = _jm2(E[(op, "first")], E[(gb, "final")], A)'),
     ("D3 이완: 열린 쪽을 시작 기하로", 'wx + _jm2(e3[(op, "final")], e3[(gb, "final")], A)', 'wx + _jm2(e3[(op, "start")], e3[(gb, "final")], A)'),
     ("D3 강체: 입계 쪽을 마지막 기하로", 'wr + _jm2(e3[(op, "start")], e3[(gb, "start")], A)', 'wr + _jm2(e3[(op, "start")], e3[(gb, "final")], A)'),
+    ("RMSD 시작: 원 입력 대신 이어 붙인 입력", '        ip = os.path.join(_repo_root(), si["in"]) if si else files[t]["in"]',
+     '        ip = files[t]["in"]'),
+    # ── R2 (θ 개정 1 B: QE 성분 기준 · 크기는 기록) ──
+    ("R2: 성분 → 크기 (옛 정의)", '            ok2 = c2 is not None and c2 <= G["R2_force_eVA"]\n            g2 = {',
+     '            ok2 = f2 is not None and f2 <= G["R2_force_eVA"]\n            g2 = {'),
+    ("R2 c 두 점: 성분 → 크기", '        c2 = r.get("Fmax_comp_last_eVA")\n        ok2 =', '        c2 = r.get("Fmax_norm_last_eVA")\n        ok2 ='),
+    # ── 대조 잡 (개정 5 ⑨ — 총에너지끼리 · dipfield 보정은 R5 칸에 따로 · 빼지 않는다) · G2 (δ 8 · δ 10) ──
+    ("대조 쌍: dipfield 보정을 뺀다", 'row["dE_meV"] = (fi["E"] - eref) * RY_EV * 1000.0',
+     'row["dE_meV"] = (fi["E"] - (fi.get("efield") or 0.0) - eref) * RY_EV * 1000.0'),
+    ("대조 쌍: 1 단계 기준 출력 수렴 확인 끔", '    if o.get("status") != "끝" or "E_Ry" not in o:', '    if "E_Ry" not in o:'),
+    ("G2 강체 점: δ 8 대신 δ 10 자신", "dpl = abs(_jm2(e10, e8, A))", "dpl = abs(_jm2(e10, e10, A))"),
+    # ── R4 (이완 뒤 stress SCF · c 두 점) ──
+    ("R4: σ_zz 대신 P", '    sz = r["sigma_zz_kbar"]\n    if sz is None:\n        return dict(base,', '    sz = r["P_kbar"]\n    if sz is None:\n        return dict(base,'),
+    ("R4: c 대신 열린 셀 c + 10", 'corr = (sz / 10.0) ** 2 * man["c0_A"] / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²',
+     'corr = (sz / 10.0) ** 2 * (man["c0_A"] + OPEN_DELTA_A) / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²'),
+    ("stress 입력: tstress 줄 안 넣음", '            out_l.append("    tstress     = .true.")', "            pass"),
+    ("stress 입력: 끝 좌표 대신 입력 좌표", '    tag = "01_stress_scf"\n    txt = _replace_positions(in_txt, rows)', '    tag = "01_stress_scf"\n    txt = in_txt'),
+    ("c 두 점: x 도 늘림", "rows_f = [(e, [p[0], p[1], p[2] * f]) for e, p in rows]", "rows_f = [(e, [p[0] * f, p[1], p[2] * f]) for e, p in rows]"),
+    ("c 두 점: 셀 c 줄 그대로", '        Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2] * f))',
+     '        Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2]))'),
+    ("c 두 점 맞춤: 최저 식 부호", "    emin = E0 - b * b / (4.0 * a)", "    emin = E0 + b * b / (4.0 * a)"),
+    ("c 두 점 맞춤: 보정 뒤 W 가 E_min 대신 가운데", '"W_after_J_m2": None if E_open is None else _jm2(E_open, emin, A)',
+     '"W_after_J_m2": None if E_open is None else _jm2(E_open, E0, A)'),
+    ("c 두 점: stress 표지 없이도 만든다", '    if st.get("state") != "표지":', '    if st.get("state") not in ("표지", "통과"):'),
+    # ── R1 다시 돌리기 (θ 개정 1 B) · verified-carry ──
+    ("다시 돌리기: 첫 SCF 를 다시 돌린 출력에서 (원 출력 아님)", "            if rows:   # 이어 붙인 이완의 첫 SCF", "            if False:   # 이어 붙인 이완의 첫 SCF"),
+    ("다시 돌리기: 앞 상태를 옮겨 오지 않음 (그 폴더에서 다시)", '        if j < i0 and s.get("run", "here") == "here":', '        if False and j < i0:'),
+    ("verified-carry: 출력 머리 alat 단위 (Bohr → Å 빼기)", "            al = float(ma.group(1)) * BOHR_A", "            al = float(ma.group(1))"),
+    ("verified-carry: 좌표 토큰 앞부분만 읽기", "not all(_NUMF.fullmatch(x) for x in t[1:])", "not all(_NUMF.match(x) for x in t[1:])"),
+    ("verified-carry: CELL_PARAMETERS 블록 허용", '    if "CELL_PARAMETERS" in out_txt:\n        raise', '    if False:\n        raise'),
+    # ── R0.txt 채우기 (r0-fill) ──
+    ("r0-fill: 표지 · 탐침 sha256 빼기", 'new = lines[idx[0]], f"{final} · {R0_FILL_MARK} r0_probe.txt sha256 {sha256_text(pt)[:12]}"',
+     'new = lines[idx[0]], final'),
+    ("r0-fill: 봉인 다시 안 함", '    sl[ir[0]] = f"{sha256_text(r0n)}  R0.txt"', "    sl[ir[0]] = sl[ir[0]]"),
+    ("r0-fill: .in 줄 대신 R0.txt 줄 대조", 'ins_in = {f: h for f, h in s_in.items() if _IN_RE.match(f)}', 'ins_in = {f: h for f, h in s_in.items() if f == "R0.txt"}'),
+    ("r0-fill: 대칭 점검 끔 (개정 5 ⑧)", '    if man.get("symmetry_check"):   # 개정 5 ⑧', "    if False:   # 개정 5 ⑧"),
+    ("r0-fill: 짓기 대칭 기대 manifest 에 안 적음", '        sym = {tag: qe_symmetry([list(m[0]), list(m[1]), [x * (c0 + d) / c0 for x in m[2]]], cart) for tag, _, d, *_ in states}',
+     '        sym = {tag: qe_symmetry([list(m[0]), list(m[1]), list(m[2])], cart) for tag, _, d, *_ in states}'),
     # ── CLI (봉인 입력은 CLI 로 만든다 · 판독도 CLI 로 부른다) ──
     ("CLI read --relax → 강체 판독", 'if a.cmd == "read" and a.relax:', 'if a.cmd == "read" and a.relax and False:'),
+    ("CLI read --relax 가 --stress_dir 를 버린다", "rep = read_relax(a.dir, a.d3, stress_dir=a.stress_dir, cscan_dir=a.cscan_dir)",
+     "rep = read_relax(a.dir, a.d3, stress_dir=None, cscan_dir=a.cscan_dir)"),
     ("CLI prepare --relax 가 --reduce 를 버린다", "ref_wad=a.ref_wad, reduce=a.reduce,", "ref_wad=a.ref_wad, reduce=None,"),
     ("CLI prepare --relax 가 대조 기준을 버린다", "control_ref=a.control_ref, g2_borrow=a.g2_borrow,", "control_ref=None, g2_borrow=a.g2_borrow,"),
     ("CLI prepare --relax 가 G2 빌림을 버린다", "control_ref=a.control_ref, g2_borrow=a.g2_borrow,", "control_ref=a.control_ref, g2_borrow=None,"),
-    ("CLI prepare --relax 가 --gb_type 을 버린다", "gb_type=a.gb_type, nstep=a.nstep)", "gb_type=None, nstep=a.nstep)"),
+    ("CLI prepare --relax 가 --rigid_deltas 를 버린다", "rigid_deltas=tuple(a.rigid_deltas), gb_type=a.gb_type)", "rigid_deltas=(), gb_type=a.gb_type)"),
+    ("CLI prepare --relax 가 --gb_type 을 버린다", "rigid_deltas=tuple(a.rigid_deltas), gb_type=a.gb_type)", "rigid_deltas=tuple(a.rigid_deltas), gb_type=None)"),
+    ("CLI r0-fill 이 --ngpu 를 무시 (3 고정)", "rep = r0_fill(a.probe, a.dir, a.ngpu)", "rep = r0_fill(a.probe, a.dir, 3)"),
 ]
 
 M_RUNNER = [
@@ -161,8 +235,10 @@ M_RUNNER = [
     ("런타임: ldd 유도 실패 통과", 'qe_gpu_setup "$PW" || stop 2', 'qe_gpu_setup "$PW" || true'),
     ("환경: OMP_NUM_THREADS 빼기", "export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo", "export ESPRESSO_PSEUDO=$HOME/work/pseudo"),
     ("환경: pseudo 경로 바꾸기", "export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo", "export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/pseudo"),
-    ("pw.x: -nk 1 → 2", '"$PW" -nk 1 -in "$f"', '"$PW" -nk 2 -in "$f"'),
-    ("mpirun: -np NGPU → 1", '--oversubscribe -np "$NGPU" "$PW"', '--oversubscribe -np 1 "$PW"'),
+    # 본 런 자리 (탐침 모드 74c1bb9c 가 같은 글을 탐침 줄에 하나 더 써서 '정확히 한 번' 이 깨졌다 — 줄 머리까지 넣어 본 런 줄만 가리킨다)
+    ("pw.x: -nk 1 → 2 (본 런)", '\n  "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f"',
+     '\n  "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 2 -in "$f"'),
+    ("mpirun: -np NGPU → 1 (본 런)", '\n  "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW"', '\n  "$QE_GPU_MPIRUN" --oversubscribe -np 1 "$PW"'),
     # 단계 고리 · 이어 돌리기 (카드 R1 · 한 상태라도 못 넘으면 멈춘다)
     ("이어: 성공 단계 건너뛰기 끄기", 'if ok_out "$n.out" "$c"; then echo "[$(date \'+%F %T\')] 건너뜀', 'if false; then echo "[$(date \'+%F %T\')] 건너뜀'),
     ("이어: 끝난 실패 거부 끄기", 'if finished "$n.out"; then', "if false; then"),
@@ -176,8 +252,8 @@ M_RUNNER = [
     ("R1 무시 (끝 코드만)", 'if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then', "if [ $prc -ne 0 ]; then"),
     ("실패 rc 0 → 4 끄기", "rc=$prc; [ $rc -eq 0 ] && rc=4", "rc=$prc"),
     ("실패 뒤 다음 단계로", 'echo "[$(date \'+%F %T\')] 멈춤 $n rc=$rc" >> chain.log; break', 'echo "[$(date \'+%F %T\')] 멈춤 $n rc=$rc" >> chain.log; continue'),
-    ("성공 뒤 tmp_ 안 지움", 'rm -rf "./tmp_$n"', ":"),
-    ("done.txt RC 0 고정", 'echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt', 'echo "RC=0 WALL_S=$(( $(date +%s) - T0 ))" > done.txt'),
+    ("성공 뒤 tmp_ 안 지움 (본 런)", '\n  rm -rf "./tmp_$n"\n', "\n  :\n"),
+    ("done.txt RC 0 고정 (본 런)", '\necho "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt', '\necho "RC=0 WALL_S=$(( $(date +%s) - T0 ))" > done.txt'),
     ("끝 코드 0 고정", "\nexit $rc", "\nexit 0"),
     # ok_out (카드 R1 · 파이썬 r1_check 와 같은 규칙)
     ("R1: NOT achieved 안 봄", '"$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1',
@@ -387,8 +463,9 @@ def gold_commands(gold=GOLD) -> list:
         if not mf.is_file():
             continue
         m = json.loads(mf.read_text(encoding="utf-8"))
-        if any(s["calc"] != "relax" for s in m["states"]) or not m["settings"]["nstep"].startswith("카드에 없음"):
-            raise ValueError(f"{d.name}: 강체 점 · nstep 이 든 봉인 — 재현 명령을 모른다 (이 도구에 인자를 더한다)")
+        if (any(s["calc"] not in ("relax", "scf") or s.get("run", "here") != "here" for s in m["states"])
+                or m["settings"].get("nstep") != g.RELAX_NSTEP or (m.get("rerun") or {}).get("count")):
+            raise ValueError(f"{d.name}: 모르는 상태 · nstep · 다시 돌리기 폴더 — 재현 명령을 모른다 (이 도구에 인자를 더한다)")
         a = ["--src", m["source_path"], "--name", m["name"], "--source_repo", m["source_repo"], "--boundary", m["boundary"]]
         if m.get("gb_type") is not None:
             a += ["--gb_type", m["gb_type"]]
@@ -399,7 +476,10 @@ def gold_commands(gold=GOLD) -> list:
             if len(key) != 1:
                 raise ValueError(f"{d.name}: 반 이동 {m['reduction']['translation_frac']} 의 키를 모른다")
             a += ["--reduce", key[0]]
-        if m.get("control"):
+        rig = [s["delta_A"] for s in m["states"] if s["state"] == "rigid"]
+        if rig:
+            a += ["--rigid_deltas", *[repr(x) for x in rig]]
+        if (m.get("control") or {}).get("ref_dir"):
             a += ["--control_ref", m["control"]["ref_dir"]]
         if (m.get("g2") or {}).get("path"):
             a += ["--g2_borrow", m["g2"]["path"]]
@@ -409,12 +489,39 @@ def gold_commands(gold=GOLD) -> list:
     return cmds
 
 
+def _r0_filled_same(ta: str, tb: str) -> bool:
+    """봉인 R0.txt (r0-fill 로 채운 NGPU 줄 = FILL_MARK 가 든 줄) 대 다시 만든 R0.txt — 채운 줄은 같은 'NGPU=<N> ' 머리만 보고 나머지 줄은 글자까지."""
+    la, lb = ta.split("\n"), tb.split("\n")
+    if len(la) != len(lb):
+        return False
+    for x, y in zip(la, lb):
+        if FILL_MARK in x and x.startswith("NGPU="):
+            if y.split(" ", 1)[0] != x.split(" ", 1)[0] or not y.startswith(x.split(" ", 1)[0] + " PER_CARD_GB="):
+                return False
+        elif x != y:
+            return False
+    return True
+
+
 def same_tree(a: Path, b: Path) -> list:
-    """두 폴더의 파일 이름 · 바이트 대조 → 다른 것 목록 (빈 목록 = 같음)."""
+    """두 폴더의 파일 이름 · 바이트 대조 → 다른 것 목록 (빈 목록 = 같음). a = 봉인 · b = 다시 만든 것.
+    r0-fill 이 봉인의 R0.txt 를 채웠으면 (FILL_MARK) 그 NGPU 줄과 SHA256SUMS 의 R0.txt 줄만 건너뛴다 — 다른 줄 · 파일은 바이트로."""
     fa = {p.name for p in a.iterdir() if p.is_file()}
     fb = {p.name for p in b.iterdir() if p.is_file()} if b.is_dir() else set()
     diff = [f"없음 {x}" for x in sorted(fa - fb)] + [f"더 있음 {x}" for x in sorted(fb - fa)]
-    diff += [f"바이트 {x}" for x in sorted(fa & fb) if (a / x).read_bytes() != (b / x).read_bytes()]
+    filled = "R0.txt" in fa and FILL_MARK in (a / "R0.txt").read_text(encoding="utf-8")
+
+    def drop_r0(t):
+        return [ln for ln in t.split("\n") if not ln.endswith("  R0.txt")]
+    for x in sorted(fa & fb):
+        ba, bb = (a / x).read_bytes(), (b / x).read_bytes()
+        if ba == bb:
+            continue
+        if filled and x == "R0.txt" and _r0_filled_same(ba.decode("utf-8"), bb.decode("utf-8")):
+            continue
+        if filled and x == "SHA256SUMS" and drop_r0(ba.decode("utf-8")) == drop_r0(bb.decode("utf-8")):
+            continue
+        diff.append(f"바이트 {x}")
     return diff
 
 
@@ -473,13 +580,13 @@ def run_cmd(argv, cwd, pats, env=None) -> tuple:
 def tests_for(target: str, py2=None) -> list:
     """대상마다 시험 차례 — [(이름, 함수(나무) → (통과, 글))]."""
     env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
-    pyt = ("파이썬 selftest", lambda t: run_cmd([sys.executable, str(t / FILES["py"]), "--selftest"], t, ("selftest", "selftest_relax"), env))
+    pyt = ("파이썬 selftest", lambda t: run_cmd([sys.executable, str(t / FILES["py"]), "--selftest"], t, PY_PATS, env))
     gold = ("봉인 재현", lambda t: t_golden(t))
     rt = ("실행기 시험", lambda t: run_cmd(["bash", str(t / "tools/wad/test_run_gb_relax_ibb.sh")], t, ("시험",), env))
     wt = ("감시 selftest", lambda t: run_cmd(["bash", str(t / FILES["watch"]), "--selftest"], t, ("selftest",), env))
     seq = {"py": [pyt, gold, rt], "runner": [rt], "watch": [wt, rt]}[target]
     if target == "py" and py2:
-        seq.append(("파이썬 selftest (--py2 · D3)", lambda t: run_cmd([py2, str(t / FILES["py"]), "--selftest"], t, ("selftest", "selftest_relax"), env)))
+        seq.append(("파이썬 selftest (--py2 · D3)", lambda t: run_cmd([py2, str(t / FILES["py"]), "--selftest"], t, PY_PATS, env)))
     return seq
 
 
@@ -565,6 +672,29 @@ def _selftest() -> int:
         bad = [(n, [x if x != "0.28" else "0.29" for x in a]) for n, a in cm]
         chk(t_golden(t, cmds=bad)[0] is False, "[음성] 인자 하나 (ref_wad) 가 다르면 재현 빨강")
         chk(any("--reduce" in a for _, a in cm) and any("--control_ref" in a for _, a in cm), "[양성] 재현 명령이 --reduce · --control_ref 를 manifest 에서 되찾는다")
+        cmd = {n: a for n, a in cm}
+        chk(all(cmd[n][cmd[n].index("--rigid_deltas") + 1:cmd[n].index("--rigid_deltas") + 3] == ["8.0", "10.0"] for n in ("111_0.45", "110_0.47"))
+            and "--rigid_deltas" not in cmd["010_0.25"] and "--control_ref" not in cmd["111_0.45"],
+            "[양성] 재현 명령 — 111 · 110 은 --rigid_deltas 8 10 (개정 5 ②) · 010 은 강체 점 없이 --control_ref")
+        # r0-fill 이 봉인 R0.txt 를 채운 뒤에도 재현 대조가 서는가 (채운 줄 · 그 봉인 줄만 건너뜀) — 다른 바이트는 여전히 잡는가
+        ga, gb_ = t / "_fa", t / "_fb"
+        for d_ in (ga, gb_):
+            shutil.copytree(ROOT / GOLD / gd.name, d_)
+        r0a = (ga / "R0.txt").read_text(encoding="utf-8")
+        fl = [ln for ln in r0a.split("\n") if ln.startswith("NGPU=3 ")][0]
+        (ga / "R0.txt").write_text(r0a.replace(fl, "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 · " + FILL_MARK + " r0_probe.txt sha256 abc"), encoding="utf-8")
+        sa = (ga / "SHA256SUMS").read_text(encoding="utf-8").split("\n")
+        (ga / "SHA256SUMS").write_text("\n".join(("0" * 64 + "  R0.txt") if ln.endswith("  R0.txt") else ln for ln in sa), encoding="utf-8")
+        chk(same_tree(ga, gb_) == [], "[양성] 봉인 R0.txt 를 r0-fill 이 채웠어도 (표지) 다시 만든 폴더와 같다고 본다 (채운 줄 · R0 봉인 줄만 건너뜀)")
+        (gb_ / "R0.txt").write_text((gb_ / "R0.txt").read_text(encoding="utf-8").replace("LIMIT_GB=23", "LIMIT_GB=24"), encoding="utf-8")
+        chk(same_tree(ga, gb_) == ["바이트 R0.txt"], "[음성] 채운 봉인이어도 R0.txt 의 다른 줄 (LIMIT_GB) 이 다르면 잡는다")
+        shutil.copy(ROOT / GOLD / gd.name / "R0.txt", gb_ / "R0.txt")
+        sb = (gb_ / "SHA256SUMS").read_text(encoding="utf-8")
+        (gb_ / "SHA256SUMS").write_text(sb.replace(sb.split("\n")[0][:64], "f" * 64, 1), encoding="utf-8")
+        chk(same_tree(ga, gb_) == ["바이트 SHA256SUMS"], "[음성] 채운 봉인이어도 SHA256SUMS 의 입력 줄이 다르면 잡는다")
+        (ga / "R0.txt").write_text(r0a.replace(fl, "NGPU=3 PER_CARD_GB=20.36 BASIS=표지 없는 손 고침"), encoding="utf-8")
+        shutil.copy(ROOT / GOLD / gd.name / "SHA256SUMS", gb_ / "SHA256SUMS")
+        chk("바이트 R0.txt" in same_tree(ga, gb_), "[음성] 표지 (r0-fill:) 없이 고친 NGPU 줄은 건너뛰지 않는다")
     finally:
         shutil.rmtree(t, ignore_errors=True)
     print(f"selftest {ok[1]}/{ok[0]}")

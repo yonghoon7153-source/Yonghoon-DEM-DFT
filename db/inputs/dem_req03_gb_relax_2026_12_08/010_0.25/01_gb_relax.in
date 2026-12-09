@@ -3,9 +3,9 @@
     prefix      = '01_gb_relax'
     outdir      = './tmp_01_gb_relax'
     tprnfor     = .true.
-    tstress     = .true.
     forc_conv_thr = 1.0d-3
     etot_conv_thr = 1.0d-5
+    nstep       = 200
     disk_io     = 'low'
 /
 &SYSTEM

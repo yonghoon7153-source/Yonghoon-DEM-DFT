@@ -1,11 +1,11 @@
 &CONTROL
     calculation = 'relax'
-    prefix      = '02_open_relax'
-    outdir      = './tmp_02_open_relax'
+    prefix      = '04_open_relax'
+    outdir      = './tmp_04_open_relax'
     tprnfor     = .true.
-    tstress     = .true.
     forc_conv_thr = 1.0d-3
     etot_conv_thr = 1.0d-5
+    nstep       = 200
     tefield     = .true.
     dipfield    = .true.
     disk_io     = 'low'
