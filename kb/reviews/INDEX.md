@@ -1,13 +1,13 @@
 ---
 title: "리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)"
-date: 2026-12-08
-updated: 2026-12-08
+date: 2026-12-09
+updated: 2026-12-09
 tags: [index, review, codex]
 status: 자동생성
 kind: index
 confidence: high
 verificationStatus: verified
-verifiedAt: 2026-12-08
+verifiedAt: 2026-12-09
 verifiedBy: tools/kb_wiki.py reviews --write (산출물에서 재구성)
 explored: false
 authoredBy: agent
@@ -187,7 +187,7 @@ evidenceScope: multi-source-primary
 | FC | 2026-12-01 | `agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FC_reply_wad_agc_li_b8a_addendum2_2026_12_01.md` · 대조표 `claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FC_reconcile_wad_agc_li_b8a_addendum2_2026_12_01.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 | FD | 2026-12-01 | `agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` · 대조표 `claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 | FE | 2026-12-08 | `agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` | ⚑보조 (확인됨 아님) `agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` · 대조표 `claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` | 보냄 · 회신 받음 2026-12-08 (agy · ⚑보조 · 코드 보류 — P0 여섯) · 처분표 claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
-| FF | 2026-12-08 | `agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` | — | 초안 — §4 (도구) · §5 (잡 블록) 를 도구 검토 뒤 채워 발송 · 보낼 곳 = agy (사용자 12-08 밤) · Codex 는 사용자가 원하면 같은 글 | — |
+| FF | 2026-12-08 | `agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` | — | 초안 (12-09 다시 씀 · 범위 = 2 단계만 — θ 개정 2 ⑧ 로 FG 에 나눔) — §4 (도구) · §5 (잡 블록) 를 에이전트 B 결과 리뷰 뒤 채워 발송 · 보낼 곳 = agy 반박창 (지금) · Codex 는 토큰이 열려 사용자가 말할 때 같은 글 | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
