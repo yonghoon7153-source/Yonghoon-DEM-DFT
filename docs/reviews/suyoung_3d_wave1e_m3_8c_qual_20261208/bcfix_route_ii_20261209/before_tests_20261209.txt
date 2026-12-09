@@ -1,0 +1,460 @@
+Route (ii) wall-BC fix — tests first: BEFORE the fix (current producer)
+DEVELOPMENT_DATA_ONLY · 개발 자료 · 판정 아님 · physics_result / stage3_go / three_dimensional_go = false
+
+code under test : commit 66c2349de (stoic tip, 2026-12-09) · producer scripts/suyoung_3d_am_benchmark.py
+                  sha256 3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107 (= Wave 1E pin) ·
+                  scripts/suyoung_3d_stage4_dev.py sha256 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+test file       : scripts/test_suyoung_3d_bc_fix.py (this commit)
+machines        : this container only · CPU · taichi CPU backend · TI_CPU_MAX_NUM_THREADS=1 · no GPU · no server
+python          : layer A = system python 3.11.18 / numpy 2.4.6 (no taichi -> layer B skipped)
+                  layer A + B = venv python 3.11.18 / numpy 2.4.6 / taichi 1.7.3 (llvm 15.0.4) with BCFIX_CPU_RUNS=1
+runs (layer B)  : tiny bed lx = ly = 2.5 um, lz = 3 um, 4 AM of 1.2 um, seed 101, lab20261014, mu_am_se 0.25,
+                  Mach 0.015 · f6 = 6c target 1.0 GPa · s8_0 / s8_h = 8c target 0.30 GPa, trace every frame,
+                  sz 0 / 0.5 · wall ≈ 3.6 min (f6) · 5 min (s8_0) · 6 min (s8_h), one thread each
+
+commands (from the repository root):
+  BCFIX_MODE=legacy python3 scripts/test_suyoung_3d_bc_fix.py -v
+  BCFIX_MODE=fixed  python3 scripts/test_suyoung_3d_bc_fix.py -v
+  BCFIX_MODE=legacy BCFIX_RUN_DIR=<scratch>/cache TI_CPU_MAX_NUM_THREADS=1 <venv-python> scripts/test_suyoung_3d_bc_fix.py --run f6   (also s8_0, s8_h)
+  BCFIX_MODE=legacy BCFIX_CPU_RUNS=1 BCFIX_RUN_DIR=<scratch>/cache TI_CPU_MAX_NUM_THREADS=1 <venv-python> scripts/test_suyoung_3d_bc_fix.py -v
+  BCFIX_MODE=fixed  BCFIX_CPU_RUNS=1 BCFIX_RUN_DIR=<scratch>/cache TI_CPU_MAX_NUM_THREADS=1 <venv-python> scripts/test_suyoung_3d_bc_fix.py -v
+  BCFIX_MODE=legacy BCFIX_RUN_DIR=<scratch>/cache TI_CPU_MAX_NUM_THREADS=1 <venv-python> docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/bcfix_measure.py
+
+counts (before):
+  legacy mode, layer A (system python)  : 10 tests · 3 failures (a1 가 · a2 나 · a3 다) · 6 skipped (a4 a5 = fixed only · B = no taichi) · a0 ok
+  legacy mode, layer A + B (venv)       : 10 tests · 6 failures (a1 a2 a3 · b1 가 · b2 나 · b3 다) · 2 skipped (a4 a5) · a0 b4 ok
+  fixed mode, layer A (system python)   : 10 tests · 5 errors (no new API: resolve_k_floor · validate_bc_modes · lid_cover_fraction · FLOOR_BC_MODES) · 4 skipped · a0 ok
+  fixed mode, layer A + B (venv)        : 10 tests · 9 errors (A as above · B: run_am_3way_benchmark() got an unexpected keyword argument 'floor_bc') · a0 ok
+  -> the six [repro] tests fail for the reasons the agy P1 name (floor plane 2 / 5 / 6 instead of 3 / 6 / 7 · sub-cell
+     z shift leaves the floor at k = 4 · lid clamp steps by a whole layer · 6c material 0.907 dx below the nominal floor ·
+     8c sz 0.5 moves the bed +0.064 / +0.043 dx instead of +0.5 · 17/17 jumps >= 12 MPa in the first quarter dx after
+     a plane crossing).
+
+====================================================================================================
+## legacy mode · layer A (system python)
+====================================================================================================
+test_a0_tiny_beds_keep_the_production_float32_floor (__main__.LayerA.test_a0_tiny_beds_keep_the_production_float32_floor)
+The CPU test beds (lx 2.5 um) reproduce the legacy float32 floor of the production grids (lx 20 um). ... ok
+test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly. ... FAIL
+test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused. ... FAIL
+test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step). ... FAIL
+test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step. ... skipped 'new helper (fixed mode)'
+test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2. ... skipped 'new arguments (fixed mode)'
+test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused). ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx). ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes. ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+
+======================================================================
+FAIL: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 219, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    self.assertEqual(bad, [], "fixed floor plane != nominal floor (window origin / porosity floor): " + "; ".join(bad))
+AssertionError: Lists differ: ['6c sz 0: fixed plane 2 vs nominal 3', '1[72 chars]l 7'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'6c sz 0: fixed plane 2 vs nominal 3'
+
++ []
+- ['6c sz 0: fixed plane 2 vs nominal 3',
+-  '12c sz 0: fixed plane 5 vs nominal 6',
+-  '12c sz 1: fixed plane 6 vs nominal 7'] : fixed floor plane != nominal floor (window origin / porosity floor): 6c sz 0: fixed plane 2 vs nominal 3; 12c sz 0: fixed plane 5 vs nominal 6; 12c sz 1: fixed plane 6 vs nominal 7
+
+======================================================================
+FAIL: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 236, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    self.assertEqual(bad, [], "; ".join(bad))
+AssertionError: Lists differ: ['8c sz 0.25: fixed plane 4 stays, nominal[144 chars]ved'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved'
+
++ []
+- ['8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved',
+-  '8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved',
+-  '8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved'] : 8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved; 8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved; 8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved
+
+======================================================================
+FAIL: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 246, in test_a3_lid_clamp_changes_continuously
+    self.assertLessEqual(worst, step + 1e-9, f"clamped layers jump by {worst:g} for a lid move of {step:g} dx")
+AssertionError: 1.0 not less than or equal to 0.015625001 : clamped layers jump by 1 for a lid move of 0.015625 dx
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.025s
+
+FAILED (failures=3, skipped=6)
+
+====================================================================================================
+## fixed mode · layer A (system python)
+====================================================================================================
+test_a0_tiny_beds_keep_the_production_float32_floor (__main__.LayerA.test_a0_tiny_beds_keep_the_production_float32_floor)
+The CPU test beds (lx 2.5 um) reproduce the legacy float32 floor of the production grids (lx 20 um). ... ok
+test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly. ... ERROR
+test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused. ... ERROR
+test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step). ... ERROR
+test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step. ... ERROR
+test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2. ... ERROR
+test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused). ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx). ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes. ... skipped 'needs taichi and BCFIX_CPU_RUNS=1 (small producer runs on CPU, minutes each)'
+
+======================================================================
+ERROR: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 216, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    k = fixed_floor_plane(cells, sz)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 79, in fixed_floor_plane
+    return bm.resolve_k_floor(z_base, sz)
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'resolve_k_floor'
+
+======================================================================
+ERROR: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 226, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    bm.validate_bc_modes("k_floor", "legacy", (0.0, 0.0, sz))
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'validate_bc_modes'
+
+======================================================================
+ERROR: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in test_a3_lid_clamp_changes_continuously
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in <listcomp>
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in <genexpr>
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 86, in lid_weight
+    return bm.lid_cover_fraction(k, z_lid, dx)
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_cover_fraction'
+
+======================================================================
+ERROR: test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 254, in test_a4_lid_cover_fraction_reference
+    self.assertEqual(bm.lid_cover_fraction(k, (k - 0.5) * dx, dx), 1.0)
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_cover_fraction'
+
+======================================================================
+ERROR: test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 268, in test_a5_bc_modes_defaults_refusals_and_cli
+    self.assertEqual(bm.FLOOR_BC_MODES, ("legacy", "k_floor"))
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'FLOOR_BC_MODES'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (errors=5, skipped=4)
+
+====================================================================================================
+## legacy mode · layer A + B (venv · CPU runs)
+====================================================================================================
+test_a0_tiny_beds_keep_the_production_float32_floor (__main__.LayerA.test_a0_tiny_beds_keep_the_production_float32_floor)
+The CPU test beds (lx 2.5 um) reproduce the legacy float32 floor of the production grids (lx 20 um). ... ok
+test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly. ... FAIL
+test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused. ... FAIL
+test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step). ... FAIL
+test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step. ... skipped 'new helper (fixed mode)'
+test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2. ... skipped 'new arguments (fixed mode)'
+test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than ... FAIL
+test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused). ... FAIL
+test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx). ... FAIL
+test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes. ... ok
+
+======================================================================
+FAIL: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 219, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    self.assertEqual(bad, [], "fixed floor plane != nominal floor (window origin / porosity floor): " + "; ".join(bad))
+AssertionError: Lists differ: ['6c sz 0: fixed plane 2 vs nominal 3', '1[72 chars]l 7'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'6c sz 0: fixed plane 2 vs nominal 3'
+
++ []
+- ['6c sz 0: fixed plane 2 vs nominal 3',
+-  '12c sz 0: fixed plane 5 vs nominal 6',
+-  '12c sz 1: fixed plane 6 vs nominal 7'] : fixed floor plane != nominal floor (window origin / porosity floor): 6c sz 0: fixed plane 2 vs nominal 3; 12c sz 0: fixed plane 5 vs nominal 6; 12c sz 1: fixed plane 6 vs nominal 7
+
+======================================================================
+FAIL: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 236, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    self.assertEqual(bad, [], "; ".join(bad))
+AssertionError: Lists differ: ['8c sz 0.25: fixed plane 4 stays, nominal[144 chars]ved'] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+'8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved'
+
++ []
+- ['8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved',
+-  '8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved',
+-  '8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved'] : 8c sz 0.25: fixed plane 4 stays, nominal floor 4.25 dx moved; 8c sz 0.5: fixed plane 4 stays, nominal floor 4.50 dx moved; 8c sz 0.75: fixed plane 4 stays, nominal floor 4.75 dx moved
+
+======================================================================
+FAIL: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 246, in test_a3_lid_clamp_changes_continuously
+    self.assertLessEqual(worst, step + 1e-9, f"clamped layers jump by {worst:g} for a lid move of {step:g} dx")
+AssertionError: 1.0 not less than or equal to 0.015625001 : clamped layers jump by 1 for a lid move of 0.015625 dx
+
+======================================================================
+FAIL: test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 319, in test_b1_floor_run_6c_material_stays_above_the_nominal_floor
+    self.assertGreaterEqual(mz, -0.5 - FLOOR_TOL_DX,
+AssertionError: -0.9073651134967806 not greater than or equal to -0.6 : lowest material point -0.9074 dx below the nominal floor (fixed plane below it)
+
+======================================================================
+FAIL: test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 342, in test_b2_subcell_z_shift_run_8c_moves_the_bed
+    self.assertLessEqual(abs((lid1 - lid0) - s), SHIFT_TOL_DX, msg)
+AssertionError: 0.4362599999999972 not less than or equal to 0.25 : z shift 0.5 dx: lid moved +0.0637 dx, mean AM centre moved +0.0433 dx
+
+======================================================================
+FAIL: test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 350, in test_b3_no_lid_plane_crossing_spike_lock_8c
+    self.assertFalse(lk["locked"], f"spike lock: {lk['n_jumps']} jumps by quarter after crossing {lk['quarters']} "
+AssertionError: True is not false : spike lock: 17 jumps by quarter after crossing [17, 0, 0, 0] (binomial tail 5.82e-11 < 0.01)
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.058s
+
+FAILED (failures=6, skipped=2)
+
+====================================================================================================
+## fixed mode · layer A + B (venv · CPU runs)
+====================================================================================================
+test_a0_tiny_beds_keep_the_production_float32_floor (__main__.LayerA.test_a0_tiny_beds_keep_the_production_float32_floor)
+The CPU test beds (lx 2.5 um) reproduce the legacy float32 floor of the production grids (lx 20 um). ... ok
+test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly. ... ERROR
+test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused. ... ERROR
+test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step). ... ERROR
+test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step. ... ERROR
+test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2. ... ERROR
+test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than ... ERROR
+test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused). ... ERROR
+test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx). ... ERROR
+test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes. ... ERROR
+
+======================================================================
+ERROR: test_a1_floor_plane_is_the_nominal_floor_production_grids (__main__.LayerA.test_a1_floor_plane_is_the_nominal_floor_production_grids)
+[repro 가] The fixed floor plane must be z_floor_base_cells + sz and equal z_floor_box exactly.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 216, in test_a1_floor_plane_is_the_nominal_floor_production_grids
+    k = fixed_floor_plane(cells, sz)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 79, in fixed_floor_plane
+    return bm.resolve_k_floor(z_base, sz)
+           ^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'resolve_k_floor'
+
+======================================================================
+ERROR: test_a2_subcell_z_shift_moves_the_floor_or_is_refused (__main__.LayerA.test_a2_subcell_z_shift_moves_the_floor_or_is_refused)
+[repro 나] A sub-cell z shift must move the fixed floor with the nominal floor, or be refused.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 226, in test_a2_subcell_z_shift_moves_the_floor_or_is_refused
+    bm.validate_bc_modes("k_floor", "legacy", (0.0, 0.0, sz))
+    ^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'validate_bc_modes'
+
+======================================================================
+ERROR: test_a3_lid_clamp_changes_continuously (__main__.LayerA.test_a3_lid_clamp_changes_continuously)
+[repro 다] The clamped amount sum_k w_k(z_lid) must change by at most the lid travel (no whole-layer step).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in test_a3_lid_clamp_changes_continuously
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in <listcomp>
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 244, in <genexpr>
+    tot = np.array([sum(lid_weight(k, zc * dx, dx) for k in range(0, 40)) for zc in z_cells])
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 86, in lid_weight
+    return bm.lid_cover_fraction(k, z_lid, dx)
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_cover_fraction'
+
+======================================================================
+ERROR: test_a4_lid_cover_fraction_reference (__main__.LayerA.test_a4_lid_cover_fraction_reference)
+[fixed] c_k = 1 below (k - 1/2) dx, 0 above (k + 1/2) dx, 1/2 at the plane; mean clamping = legacy step.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 254, in test_a4_lid_cover_fraction_reference
+    self.assertEqual(bm.lid_cover_fraction(k, (k - 0.5) * dx, dx), 1.0)
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'lid_cover_fraction'
+
+======================================================================
+ERROR: test_a5_bc_modes_defaults_refusals_and_cli (__main__.LayerA.test_a5_bc_modes_defaults_refusals_and_cli)
+[fixed] defaults stay legacy · bad modes and k_floor < 2 refused · CLI refuses a sub-cell z with rc 2.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 268, in test_a5_bc_modes_defaults_refusals_and_cli
+    self.assertEqual(bm.FLOOR_BC_MODES, ("legacy", "k_floor"))
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'suyoung_3d_am_benchmark' has no attribute 'FLOOR_BC_MODES'
+
+======================================================================
+ERROR: test_b1_floor_run_6c_material_stays_above_the_nominal_floor (__main__.LayerB.test_b1_floor_run_6c_material_stays_above_the_nominal_floor)
+[repro 가] 6c (legacy fixes k = 2 < z_base 3): after a 1 GPa press no material point may sit lower than
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 316, in test_b1_floor_run_6c_material_stays_above_the_nominal_floor
+    rec, npz = ensure_run("f6")
+               ^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 160, in ensure_run
+    raise RuntimeError(f"producer run {run_id} ({MODE}) failed rc={r.returncode}: {r.stderr[-1500:]}")
+RuntimeError: producer run f6 (fixed) failed rc=1: Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+TypeError: run_am_3way_benchmark() got an unexpected keyword argument 'floor_bc'
+
+
+======================================================================
+ERROR: test_b2_subcell_z_shift_run_8c_moves_the_bed (__main__.LayerB.test_b2_subcell_z_shift_run_8c_moves_the_bed)
+[repro 나] 8c: a z shift of s dx must move the absolute bed height by s dx (or be refused).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 330, in test_b2_subcell_z_shift_run_8c_moves_the_bed
+    rec0, _ = ensure_run("s8_0")
+              ^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 160, in ensure_run
+    raise RuntimeError(f"producer run {run_id} ({MODE}) failed rc={r.returncode}: {r.stderr[-1500:]}")
+RuntimeError: producer run s8_0 (fixed) failed rc=1: Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+TypeError: run_am_3way_benchmark() got an unexpected keyword argument 'floor_bc'
+
+
+======================================================================
+ERROR: test_b3_no_lid_plane_crossing_spike_lock_8c (__main__.LayerB.test_b3_no_lid_plane_crossing_spike_lock_8c)
+[repro 다] p_top jumps >= 12 MPa must not pile up right after a lid plane crossing (first quarter dx).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 347, in test_b3_no_lid_plane_crossing_spike_lock_8c
+    rec, _ = ensure_run("s8_0")
+             ^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 160, in ensure_run
+    raise RuntimeError(f"producer run {run_id} ({MODE}) failed rc={r.returncode}: {r.stderr[-1500:]}")
+RuntimeError: producer run s8_0 (fixed) failed rc=1: Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+TypeError: run_am_3way_benchmark() got an unexpected keyword argument 'floor_bc'
+
+
+======================================================================
+ERROR: test_b4_receipt_and_state_keys_only_when_a_fix_is_on (__main__.LayerB.test_b4_receipt_and_state_keys_only_when_a_fix_is_on)
+Legacy receipts / states carry no new keys; fixed ones record the generation and both modes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "scripts/test_suyoung_3d_bc_fix.py", line 355, in test_b4_receipt_and_state_keys_only_when_a_fix_is_on
+    rec, npz = ensure_run("s8_0")
+               ^^^^^^^^^^^^^^^^^^
+  File "scripts/test_suyoung_3d_bc_fix.py", line 160, in ensure_run
+    raise RuntimeError(f"producer run {run_id} ({MODE}) failed rc={r.returncode}: {r.stderr[-1500:]}")
+RuntimeError: producer run s8_0 (fixed) failed rc=1: Traceback (most recent call last):
+  File "<string>", line 7, in <module>
+TypeError: run_am_3way_benchmark() got an unexpected keyword argument 'floor_bc'
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.769s
+
+FAILED (errors=9)
+
+====================================================================================================
+## measured values · legacy runs (bcfix_measure.py)
+====================================================================================================
+BCFIX measure mode=legacy producer_sha256=3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107
+f6  6c: reached=True steps=4340/495/2654 phi_at_target=0.76199 p_top/p_bot_at_target=1.44298/1.13361 min z vs nominal floor=-0.9074 dx (bound for a floor fixed at z_base: -0.5) floor_plane_k=None lid_bc=None
+s8  8c: sz 0 vs sz 0.5: lid 20.7250 -> 20.7888 (+0.0637 dx) · mean AM centre 12.5135 -> 12.5567 (+0.0433 dx) · reached True/True steps_load 3140/3320 phi_at_target 0.47734/0.49012
+s8_0 lid: jumps >= 4 MPa: n=29 by quarter after crossing [28, 1, 0, 0] tail=3.053e-16 locked=True (rows 157)
+s8_0 lid: jumps >= 8 MPa: n=21 by quarter after crossing [21, 0, 0, 0] tail=2.274e-13 locked=True (rows 157)
+s8_0 lid: jumps >= 12 MPa: n=17 by quarter after crossing [17, 0, 0, 0] tail=5.821e-11 locked=True (rows 157)
+s8_0 lid: jumps >= 20 MPa: n=10 by quarter after crossing [10, 0, 0, 0] tail=9.537e-07 locked=True (rows 157)
+end
