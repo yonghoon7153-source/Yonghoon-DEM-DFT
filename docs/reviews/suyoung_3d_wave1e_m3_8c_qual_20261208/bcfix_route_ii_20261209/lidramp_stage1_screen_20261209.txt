@@ -1,0 +1,29 @@
+# Lid (a') Stage 1 screen output (lidramp_compare.py, 2026-12-09, lab PC CPU, TI_CPU_MAX_NUM_THREADS=1)
+# Note: the absolute host path before docs/ in the Python Traceback line was redacted to <repo>/ for public-repo hygiene.
+# Exit code of lidramp_compare.py = 1 (KeyError: 'next' on line 387 after TECH_HOLD because decide() omits 'next' in TECH_HOLD; lidramp_stage1.json was already written on line 376).
+LIDRAMP_COMPARE run L0 done 189.7 s
+LIDRAMP_COMPARE run R15L done 248.3 s
+LIDRAMP_COMPARE run R1L done 249.5 s
+LIDRAMP_COMPARE run A1 done 250.0 s
+LIDRAMP_COMPARE run R2L done 239.6 s
+LIDRAMP_COMPARE run R1S done 245.6 s
+LIDRAMP_COMPARE run R2S done 244.6 s
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.11.18
+ARM L0        steps [3140, 660, 1525] phi 0.47734 max_rise 82.61 MPa · >=4 29 [28, 1, 0, 0] · >=8 21 [21, 0, 0, 0] · >=12 17 [17, 0, 0, 0] · R 0.926574 phase 0.0997 p 9.999e-05 · lock_any True · target {'d_after': 0.2752, 'quarter': 2}
+ARM A1        steps [4400, 660, 2105] phi 0.58396 max_rise 14.19 MPa · >=4 40 [5, 0, 18, 17] · >=8 9 [0, 0, 8, 1] · >=12 4 [0, 0, 4, 0] · R 0.498594 phase 0.7536 p 9.999e-05 · lock_any True · target {'d_after': 0.3288, 'quarter': 2}
+ARM R1L       steps [4400, 660, 2105] phi 0.58396 max_rise 14.19 MPa · >=4 40 [5, 0, 18, 17] · >=8 9 [0, 0, 8, 1] · >=12 4 [0, 0, 4, 0] · R 0.498594 phase 0.7536 p 9.999e-05 · lock_any True · target {'d_after': 0.3288, 'quarter': 2}
+ARM R15L      steps [4420, 660, 2085] phi 0.58604 max_rise 18.49 MPa · >=4 31 [2, 25, 4, 0] · >=8 14 [0, 14, 0, 0] · >=12 5 [0, 5, 0, 0] · R 0.589818 phase 0.4012 p 9.999e-05 · lock_any True · target {'d_after': 0.3768, 'quarter': 2}
+ARM R2L       steps [4340, 660, 1905] phi 0.57782 max_rise 14.28 MPa · >=4 30 [26, 4, 0, 0] · >=8 16 [15, 1, 0, 0] · >=12 2 [2, 0, 0, 0] · R 0.589326 phase 0.1545 p 9.999e-05 · lock_any True · target {'d_after': 0.1832, 'quarter': 1}
+ARM R1S       steps [4360, 660, 2065] phi 0.57985 max_rise 15.69 MPa · >=4 51 [18, 0, 8, 25] · >=8 31 [8, 0, 2, 21] · >=12 14 [2, 0, 1, 11] · R 0.670289 phase 0.9088 p 9.999e-05 · lock_any True · target {'d_after': 0.232, 'quarter': 1}
+ARM R2S       steps [4380, 660, 2045] phi 0.5819 max_rise 9.06 MPa · >=4 24 [10, 12, 2, 0] · >=8 2 [1, 1, 0, 0] · >=12 0 [0, 0, 0, 0] · R 0.224857 phase 0.2693 p 0.0002 · lock_any True · target {'d_after': 0.28, 'quarter': 2}
+GATE G1 FAIL {"want": {"steps_load": 3140, "phi_at_target": 0.47734, "max_rise_mpa": 82.62, "q12": [17, 0, 0, 0]}, "got": {"steps_load": 3140, "phi_at_target": 0.47734, "max_rise_mpa": 82.61, "q12": [17, 0, 0, 0]}}
+GATE G2 FAIL {"want": {"steps_load": 4400, "phi_at_target": 0.58396, "max_rise_mpa": 14.18, "q12": [0, 0, 4, 0]}, "got": {"steps_load": 4400, "phi_at_target": 0.58396, "max_rise_mpa": 14.19, "q12": [0, 0, 4, 0]}}
+GATE G3 OK {"receipt_diff_keys": [], "npz_diff_members": [], "npz_only_in_r1l": ["lid_ramp_cells", "lid_ramp_shape"]}
+Traceback (most recent call last):
+  File "<repo>/docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_compare.py", line 393, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<repo>/docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_compare.py", line 387, in main
+    print(f"DECISION (development, not a verdict) {decision['status']} candidates={decision['candidates']} -> {decision['next']}")
+                                                                                                               ~~~~~~~~^^^^^^^^
+KeyError: 'next'
