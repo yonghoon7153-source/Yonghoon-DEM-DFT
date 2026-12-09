@@ -212,6 +212,7 @@ rot = ③ 쌍극자 (알갱이 |p|/A ≥ 0.099 e/Å · 문턱 0.001) · ref = �
   - 원격 마지막 실측 = **kgy 12-09 13:01 KST** (사용자 붙임): K1 G8 첫 점 `k1g8_T253.15_s12500` SCF 반복 3 회 (시작 12:56) · 나머지 9 대기 · 문제 0 · GPU 11,664 / 24,576 MiB (우리 pw.x ≈ 7.7 GB · 남의 것 3.95 GB 포함).
   - **결정 θ = (나)** (사용자 12-09 *'그래도 해보는게 낫지 않을까? 나로 가자'*) — 개정 2 초안의 고를 거리를 권고와 함께 물음 · θ 카드 키 `⏩_사용자_결정_2026_12_09_후보_0_뒤` · 허브 §15. 결정 원장 항목은 개정 2 비준 때 (proposed → active).
   - **결정 θ 개정 2 비준 (사용자 12-09 '권고대로')** — θ 카드 키 `⏩_개정_2_2026_12_09_결과_전` · `D-2026-12-09-dem-req03-gb-theta-uma-amend2` (active · 결정 245 · digest 9ba8844f…) · 허브 §15 · 다음 = 에이전트 C (θ 도구) · 반박 FF / FG 로 나눔.
-  - **B 스냅숏 (사용자 '재시작돼도 휘발되지 않게 bundle 같은 걸로')** — `kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` (worktree.patch · scratch.tar.gz · MANIFEST.json · snapshot.sh) · 10 분마다 바뀌었을 때만 커밋 · push (백그라운드 되풀이 · 최대 2 h 뒤 다시 건다) · 첫 `d69dc8273` 13:08 KST · 되살리기 시험 통과.
+  - **에이전트 스냅숏 (사용자 '재시작돼도 휘발되지 않게 bundle 같은 걸로')** — `kb/projects/handoff_2026_12_09/{agentB,agentC}_wip_snapshot/` (worktree.patch · scratch.tar.gz · MANIFEST.json) · 스크립트 `kb/projects/handoff_2026_12_09/wip_snapshot.sh` (대상 = B · C) · 10 분마다 바뀌었을 때만 한 커밋 · push (백그라운드 되풀이 · 최대 2 h 뒤 다시 건다) · 첫 B `d69dc8273` 13:08 · B + C `262f35775` 13:33 KST · 되살리기 시험 (B) 통과.
+  - **에이전트 C 냄 (12-09 · 서브)** — θ 개정 2 도구 (gb_csl_bicrystal · gb_theta_uma · θ 실행기 · 감시 · 시험 · 새 원자료 폴더 `db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/`) · 기준 `9e66a6939` · worktree 격리 · 백그라운드 · B 의 파일은 안 건드림 · 답 대기.
     복귀 · 새 컨테이너에서 B 를 되살릴 때: `git worktree add --detach <폴더> 1d3deda75 && git -C <폴더> apply --binary worktree.patch` · scratch 는 `tar -xzf`. B 의 진짜 커밋이 들어가면 이 폴더는 지운다 (기록은 git 에).
     ⚠ 메인 커밋은 `flock .git/wip_snapshot.lock` 으로 스냅숏과 줄 세운다.
