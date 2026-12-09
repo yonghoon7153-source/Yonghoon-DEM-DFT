@@ -114,8 +114,9 @@ def pellet(text, scen, cwd):
     n, M = int(run.group(1)), int(run.group(2))
     D = int(re.search(r"^dump dpos all custom (\d+) pos\.dump", text, re.M).group(1))
     B = int(re.search(r"^dump dbon all local (\d+) bond\.dump", text, re.M).group(1))
-    m = re.search(r"^dump dbon100 all local (\d+) bond100\.dump", text, re.M)
+    m = re.search(r"^dump dbon100 all local (\d+) bond100\.dump(.*)$", text, re.M)
     B2 = int(m.group(1)) if m else 0
+    B2_with_e = bool(m) and "c_bl2[2]" in m.group(2)
     m = re.search(r"^dump dposf all custom (\d+) posfine\.dump", text, re.M)
     P2 = int(m.group(1)) if m else 0
     atoms, bonds, box = read_data(Path(cwd) / re.search(r"^read_data (\S+)", text, re.M).group(1))
@@ -241,7 +242,7 @@ def pellet(text, scen, cwd):
     local_dump("bond.dump", B, False)
     pos_dump("pos.dump", D)
     if B2:
-        local_dump("bond100.dump", B2, True)
+        local_dump("bond100.dump", B2, B2_with_e)
     if P2:
         pos_dump("posfine.dump", P2)
     return int(scen.get("rc", 0))
@@ -267,6 +268,9 @@ def main():
     if log and log != "none":
         Path(cwd, log).write_text("LAMMPS (fake)\n" + text)
     print("LAMMPS (fake) ok")
+    if scen.get("fail_if_engpot") and "bond/local dist engpot" in text:
+        print("ERROR: fake LAMMPS rejects engpot")
+        return 1
     if "file echeck_" in text:
         return dt_precheck(text, scen, cwd)
     if "fix out all print" in text:
@@ -910,6 +914,159 @@ class TestRerunHelpers(unittest.TestCase):
         self.assertTrue(all(a["zeta_damp"] == 0.0 for a in aux))
         ids54 = {s["run_id"] for s in R.build_54_matrix()}
         self.assertFalse(ids54 & {a["run_id"] for a in aux})
+
+
+# ---------------------------------------------------------------------------
+# D  rerun driver end to end (fake LAMMPS · subprocess · synthetic ZIP and dt pin)
+# ---------------------------------------------------------------------------
+def make_rerun_inputs(folder: Path, *, nx: int = 4) -> dict:
+    """Synthetic agy-like ZIP (four lattice geometry caches + SHA256SUMS + an unrelated member) and a dt pin JSON
+    whose chosen dt matches what the runner recomputes for the synthetic bed (div 200)."""
+    folder.mkdir(parents=True, exist_ok=True)
+    members = {}
+    for gs, L in ((101, 12), (202, 12), (303, 12), (101, 24)):
+        members[f"pellet_54/geometries/go_s{gs}_L{L}.json"] = json.dumps(
+            make_lattice_geom(nx=nx, ny=nx, geom_seed=gs, L0_um=float(L))).encode()
+    members["pellet_54/per_run_json/S101_Cmean_A1.json"] = b'{"not": "read"}'
+    zp = folder / "traces.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("SHA256SUMS.txt", "".join(f"{hashlib.sha256(v).hexdigest()}  {k}\n" for k, v in members.items()))
+        for k, v in members.items():
+            z.writestr(k, v)
+    geom = make_lattice_geom(nx=nx, ny=nx)
+    pin = {}
+    for kn in ("flat_punch", "bpm_E_over_d"):
+        fids, ws = R._assign_bond_formats(geom["pairs"], "C-mean_A1", 1)
+        with tempfile.TemporaryDirectory() as td:
+            _d, _c, meta = R._write_pellet_data_and_coeffs(Path(td), geom, fids, ws, E_GPa=22.06, nu=0.356, r_s=1.0,
+                                                           law_form="linear_brittle_energy_equivalent", Kn_law=kn,
+                                                           zeta_damp=0.0)
+        tb = meta["T_b_min_ns"]
+        dt = tb * 1e-3 / 200.0
+        pin[kn] = {"Kn_law": kn, "T_b_min_ns": tb, "trials": [],
+                   "chosen": {"div": 200, "dt_us": dt, "dt_ps": dt * 1e6, "fluct": 5e-4,
+                              "dt_basis": "energy_check_Tbmin_over_200" + ("_own_kr" if kn == "bpm_E_over_d" else "")}}
+    dp = folder / "dt_energy_precheck.json"
+    dp.write_text(json.dumps(pin, indent=2) + "\n", encoding="utf-8")
+    return {"zip": zp, "zip_sha": hashlib.sha256(zp.read_bytes()).hexdigest(), "dt": dp,
+            "dt_sha": hashlib.sha256(dp.read_bytes()).hexdigest()}
+
+
+class TestRerunDriver(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.env = FakeEnv()
+        cls.inp = make_rerun_inputs(cls.env.tmp / "inputs")
+        cls.lmp_sha = hashlib.sha256(cls.env.lmp.read_bytes()).hexdigest()
+        cls.env.scenario(default_scenario(make_lattice_geom()))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.env.close()
+
+    def _argv(self, out: Path, *extra, lmp_sha=None, zip_sha=None, dt_sha=None) -> list:
+        return [sys.executable, "-B", str(_THIS_DIR / "req03_trackb_pellet_runner.py"), "--lmp", str(self.env.lmp),
+                "--out-dir", str(out), "--workers", "4", "--lmp-sha256", lmp_sha or self.lmp_sha,
+                "--geom-zip", str(self.inp["zip"]), "--geom-zip-sha256", zip_sha or self.inp["zip_sha"],
+                "--dt-pin", str(self.inp["dt"]), "--dt-pin-sha256", dt_sha or self.inp["dt_sha"], *extra]
+
+    def _run(self, argv, scen=None):
+        env = dict(os.environ)
+        if scen is not None:
+            sp = self.env.tmp / f"scen_{len(list(self.env.tmp.glob('scen_*')))}.json"
+            sp.write_text(json.dumps(scen))
+            env["FAKE_LMP_SCENARIO"] = str(sp)
+        return subprocess.run(argv, capture_output=True, text=True, env=env, timeout=900)
+
+    def test_preflight_ok_writes_nothing(self):
+        out = self.env.tmp / "pf_out"
+        r = self._run(self._argv(out, "--preflight", "--min-free-gb", "0.001"))
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("PREFLIGHT OK", r.stdout)
+        self.assertFalse(out.exists(), "preflight must not create the output folder")
+
+    def test_preflight_stops(self):
+        out = self.env.tmp / "pf_bad"
+        for kw, code in ((dict(lmp_sha="0" * 64), "lmp_sha256_mismatch"), (dict(zip_sha="1" * 64), "geom_zip_sha256_mismatch"),
+                         (dict(dt_sha="2" * 64), "dt_pin_sha256_mismatch")):
+            r = self._run(self._argv(out, "--preflight", **kw))
+            self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+            self.assertIn(f"PREFLIGHT STOP code={code}", r.stdout)
+        r = self._run(self._argv(out, "--preflight", "--min-free-gb", "1e9"))
+        self.assertIn("PREFLIGHT STOP code=disk_free_below", r.stdout)
+        r = self._run(self._argv(out, "--rerun-record", lmp_sha="0" * 64))
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("RERUN STOP code=lmp_sha256_mismatch", r.stdout)
+
+    def test_full_rerun_end_to_end(self):
+        out = self.env.tmp / "full"
+        r = self._run(self._argv(out, "--rerun-record", "--aux-zeta0", "--grammar-fixture", "--min-free-gb", "0.001"))
+        self.assertEqual(r.returncode, 0, r.stdout[-3000:] + r.stderr[-3000:])
+        done = json.loads((out / "registered" / "RERUN_DONE.json").read_text())
+        self.assertEqual((done["n_main_done"], done["n_aux_done"], done["failed"]), (54, 2, []))
+        self.assertTrue(done["determinism_all_identical"])
+        self.assertTrue(done["engpot_recorded"])
+        self.assertEqual(sum(done["lateral_reg_counts"].values()), 54)
+        det = json.loads((out / "registered" / "determinism_check.json").read_text())
+        self.assertEqual([p["status"] for p in det["pairs"]], ["identical", "identical"])
+        rows = list(csv.DictReader((out / "req03_trackB_pellet.csv").open(encoding="utf-8")))
+        self.assertEqual(len(rows), 54)
+        self.assertNotIn("AUX_zeta0_S101_A1_a1", {x["run_id"] for x in rows})
+        self.assertTrue((out / "registered" / "req03b_aux_zeta0.csv").is_file())
+        dtc = json.loads((out / "registered" / "dt_pin_check.json").read_text())
+        self.assertTrue(dtc["flat_punch"]["ok"] and dtc["bpm_E_over_d"]["ok"])
+        fx = json.loads((out / "fixture" / "grammar_fixture_result.json").read_text())
+        self.assertEqual(fx["status"], "ok")
+        for rid in ("S101_Cmean_A1", "SENS_unload_Cmean", "SENS_Box2x_A1", "AUX_zeta0_S101_Cmean_A1"):
+            reg = json.loads((out / "registered" / f"{rid}.json").read_text())
+            self.assertTrue((out / "raw" / rid / "SHA256SUMS").is_file(), rid)
+            self.assertEqual(reg["lateral_reg"]["basis"], "bed_volume")
+        aux = json.loads((out / "registered" / "AUX_zeta0_S101_Cmean_A1.json").read_text())
+        self.assertEqual(aux["dynamics"]["zeta_damp"], 0.0)
+        self.assertEqual(aux["role"], "aux_zeta0")
+        self.assertNotIn(" E=", r.stdout, "rerun mode must not print measured values")
+        self.assertIn("=== RERUN COMPLETE main 54/54 aux 2/2 failed 0 determinism 2/2", r.stdout)
+        cmp_run = subprocess.run([sys.executable, "-B", str(_THIS_DIR / "req03_trackb_pellet_runner.py"), "--out-dir",
+                                  str(out), "--compare-legacy-csv", str(out / "req03_trackB_pellet.csv")],
+                                 capture_output=True, text=True, timeout=300)
+        self.assertEqual(cmp_run.returncode, 0, cmp_run.stderr)
+        cnt = json.loads((out / "registered" / "legacy_compare_counts.json").read_text())
+        self.assertTrue(cnt["all_same"])
+        r2 = self._run(self._argv(out, "--rerun-record", "--aux-zeta0"))
+        self.assertEqual(r2.returncode, 2)
+        self.assertIn("RERUN STOP code=rerun_already_done", r2.stdout)
+
+    def test_missing_geometry_member_and_no_regeneration(self):
+        out = self.env.tmp / "nogeo"
+        zp = self.env.tmp / "nogeo.zip"
+        with zipfile.ZipFile(self.inp["zip"]) as zi, zipfile.ZipFile(zp, "w") as zo:
+            for n in zi.namelist():
+                if n.endswith("go_s303_L12.json"):
+                    continue
+                data = zi.read(n)
+                if n == "SHA256SUMS.txt":
+                    data = b"".join(ln + b"\n" for ln in data.splitlines() if b"go_s303_L12" not in ln)
+                zo.writestr(n, data)
+        sha = hashlib.sha256(zp.read_bytes()).hexdigest()
+        argv = self._argv(out, "--rerun-record")
+        argv[argv.index(str(self.inp["zip"]))] = str(zp)
+        argv[argv.index(self.inp["zip_sha"])] = sha
+        r = self._run(argv)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn("geom_member_not_listed", r.stdout)
+
+    def test_fixture_fallback_without_engpot(self):
+        out = self.env.tmp / "noeng"
+        sc = default_scenario(make_lattice_geom(), fail_if_engpot=True)
+        r = self._run(self._argv(out, "--rerun-record", "--smoke-test", "--grammar-fixture"), scen=sc)
+        self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-2000:])
+        self.assertIn("RERUN fixture technical_failure", r.stdout)
+        self.assertIn("RERUN fixture without engpot ok", r.stdout)
+        done = json.loads((out / "registered" / "RERUN_DONE.json").read_text())
+        self.assertFalse(done["engpot_recorded"])
+        reg = json.loads((out / "registered" / "S101_Cmean_A1.json").read_text())
+        self.assertEqual(reg["engpot_status"], "missing")
+        self.assertIsNone(reg["G_GB_reg_Jm2"])
 
 
 if __name__ == "__main__":
