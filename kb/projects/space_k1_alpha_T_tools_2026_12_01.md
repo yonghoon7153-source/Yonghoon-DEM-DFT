@@ -510,3 +510,65 @@ sys.exit(0 if ok else 1)' "$R" "$D" "$M" ) \
  && echo "✅ 확인 끝 (M=$M) — 위 출력을 그대로 붙여 주시면 다음 블록 (g8-inputs --M $M + GPU 실행) 을 드립니다" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
+
+
+## kgy G8 DFT 본 런 블록 (M = 20 · 추가 30점 · 전체 40점 · 12-09)
+
+- **탐침 10 점 표 · `M` 결정 실측 (12-09 17:45 KST · 사용자 실행):**
+  - `plan check`: 봉인 해시 · 카드 해시 맞음 (`9e32fdda404b64e5…` · 결정 5 건).
+  - `g8-table`: 10 행 (`253.15 K` 5 · `333.15 K` 5 · 템플릿 균일 · 좌표 1e-6 Å · 수렴 · JOB DONE 통과).
+  - **`g8 --choose_M`: `M = 20 (개정 2 Q3)`** (`T=253.15 K` `tau_V=0.052 ps` · `T=333.15 K` `tau_V=0.067 ps` · 간격 5.0 ps · 격자 `20/20` · `enough=True` · 탐침 겹침 `5/5`).
+  - 탐침 `PWSCF WALL` 합 = **4.53 GPU-h** (10/10 점 · 점당 평균 **27.2 분**) → 본 런 추가 **30 점** (전체 40 점 · 어림 ≈ **13.6 h** · 누적 예상 ≈ 71.4 / 450 GPU-h).
+- **하는 일:** ① `tmux k1_q · k1g8` 없음 · GPU ≤ 8,000 MiB · 탐침 10점 완료 · 문제 0 · `g8_table.json` 확인 → ② 봉인 worktree `2b87799e` · 지문 다섯 · `plan check` · PP 해시 넷 · `M = 20` 재확인 → ③ `g8-inputs --M 20` (CPU 몇 초 · 기존 탐침 10점 `scf.in` / `scf.out` sha256 무변경 검증 · 40점 = 253.15K 20 + 333.15K 20 확인) → ④ `DRY_RUN=1` (`GPU 빌드` · `랭크 1` · `유사포텐셜` · `40점 균일` · `완료(건너뜀) 10` · `대기 30`) → ⑤ `tmux k1g8` 띄움 (`MIN_FREE_MIB=12000` · `LOCK=$R/g8_dft.lock` · 로그 `$R/logs/g8_dft_m20.log`) · 30 초 뒤 첫 화면 · 물러남 없음 확인.
+- **가짜 HOME 시험 (`tools/space/test_k1g8_m20_block.sh`):** 구조 + 양성 1 (실제 `g8-inputs --M 20` → 탐침 10점 무변경 · 40점 생성 · DRY_RUN 10 건너뜀 / 30 대기 · tmux 시작) + 음성 14 (`k1_q` · `k1g8` · GPU > 8,000 · 탐침 9점 · 문제 1 · worktree 다른 커밋 · 더러움 · `plan check` 깨짐 · PP 해시 불일치 · `choose_M` = 40 · 기존 탐침 덮어쓰기/불일치 · 실행기 설정 불균일 · GPU pw.x 없음 · 실행 때 VRAM 여유 부족) + `--mutate` 전수 빨강.
+- **끝나면 (`완료 40 / 40 · 문제 0`):** `g8-table` (40 행) → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 (`tmux k1_q`) 재개 블록 (C3 · G7 확인 뒤).
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PD=$HOME/work/pseudo; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; FC=$W/tools/doping/run_force_check_scf.sh; WF=$W/tools/doping/watch_force_check.sh
+( echo "== ① kgy 지금 — tmux k1_q · k1g8 없음 · GPU ≤ 8,000 MiB · 탐침 10점 완료 · g8_table.json 있음" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 이미 있다"; false; }; } \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=${GQ%%,*} && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { [ -d $D ] && [ -s $R/g8_table.json ] || { echo "⛔ $D 또는 g8_table.json 이 없다"; false; }; } \
+ && NI=$(find $D -maxdepth 2 -mindepth 2 -name scf.in | wc -l) && NF=$(find $D -maxdepth 2 -mindepth 2 -name frame.json | wc -l) \
+ && NO=$(find $D -maxdepth 2 -mindepth 2 -name scf.out | wc -l) && ND=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_*' | wc -l) \
+ && NA=$(find $D -maxdepth 1 -mindepth 1 -type d | wc -l) \
+ && { [ "$NI" = 10 ] && [ "$NF" = 10 ] && [ "$NO" = 10 ] && [ "$ND" = 10 ] && [ "$NA" = 10 ] || { echo "⛔ 탐침 상태가 10/10/10/10/10 이 아니다 (NI=$NI NF=$NF NO=$NO ND=$ND NA=$NA)"; false; }; } \
+ && WO=$(bash $WF $D) && { grep -aq "완료 10 / 10 · 진행 0 · 문제 0" <<< "$WO" || { echo "⛔ 탐침 10점 완료 · 문제 0 이 아니다"; false; }; } && echo "  ✓ 탐침 10/10 완료 · 문제 0" \
+ && echo "== ② 봉인 worktree (2b87799e · 바꾸지 않는다) · 지문 다섯 · plan check · PP 해시 넷 · M=20 재확인" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db runs/static_ab)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" \
+      "ccd77252444a910c2b2c48ab6b1953ef93d6c928a01205ed4418fcf336371d68  tools/doping/watch_force_check.sh" \
+      "758e05ca4191448c99626e6f1356f1a987ce76b4b3a80a7e8c0d7b53a770ce83  tools/doping/generate_dft_inputs.py" \
+      "bfcc640cbe4de4b46c10223025ff02522f7e56e532118bbb8757aa5ed7fcc141  runs/static_ab/a/scf.in" | sha256sum -c --quiet - ) \
+ && ( cd $W && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && ( cd $PD && printf '%s\n' "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5  li_pbe_v1_4_uspp_F.UPF" \
+      "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c  P_pbe-n-rrkjus_psl_1_0_0.UPF" \
+      "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df  s_pbe_v1_4_uspp_F.UPF" \
+      "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655  cl_pbe_v1_4_uspp_F.UPF" | sha256sum -c --quiet - ) \
+ && MOUT=$(cd $W && $PY tools/space/k1_alpha.py g8 --root $R --choose_M) && echo "  $MOUT" \
+ && { grep -qx "M = 20 (개정 2 Q3)" <<< "$MOUT" || { echo "⛔ choose_M 결과가 M = 20 이 아니다"; false; }; } && echo "  ✓ 지문 · plan · PP 넷 · M=20" \
+ && echo "== ③ 본 런 입력 생성 (g8-inputs --M 20 · CPU 몇 초) — 40점 확인 · 탐침 10점 scf.in/scf.out 무변경 검증" \
+ && PRE=$(mktemp) && trap 'rm -f "$PRE"' EXIT \
+ && ( cd $D && find . -maxdepth 2 -mindepth 2 \( -name scf.in -o -name scf.out \) | LC_ALL=C sort | xargs sha256sum > "$PRE" ) \
+ && ( cd $W && $PY tools/space/k1_alpha.py g8-inputs --root $R --dft_root $D --M 20 ) \
+ && { ( cd $D && sha256sum -c --quiet "$PRE" ) || { echo "⛔ 기존 탐침 10점의 scf.in 또는 scf.out 이 바뀌었다"; false; }; } \
+ && NI=$(find $D -maxdepth 2 -mindepth 2 -name scf.in | wc -l) && NF=$(find $D -maxdepth 2 -mindepth 2 -name frame.json | wc -l) \
+ && NO=$(find $D -maxdepth 2 -mindepth 2 -name scf.out | wc -l) && ND=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_*' | wc -l) \
+ && NA=$(find $D -maxdepth 1 -mindepth 1 -type d | wc -l) \
+ && N253=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_T253.15_*' | wc -l) \
+ && N333=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_T333.15_*' | wc -l) \
+ && echo "  전체 폴더 $NA (253.15K=$N253 · 333.15K=$N333) · scf.in=$NI · frame.json=$NF · 기존 scf.out=$NO" \
+ && { [ "$NI" = 40 ] && [ "$NF" = 40 ] && [ "$NO" = 10 ] && [ "$ND" = 40 ] && [ "$NA" = 40 ] && [ "$N253" = 20 ] && [ "$N333" = 20 ] || { echo "⛔ 40점 입력 수가 기대값과 다르다"; false; }; } \
+ && echo "== ④ SCF 실행기 점검 (DRY_RUN · 계산 안 함) — GPU 빌드 · 랭크 1 · 유사포텐셜 · 40점 균일 · 건너뜀 10 · 대기 30" \
+ && mkdir -p $R/logs && { DRY_RUN=1 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_m20_dry.log 2>&1; rc=$?; grep -a "GPU 빌드\|MPI 를\|유사\|균일\|DRY_RUN\|⛔" $R/logs/g8_dft_m20_dry.log | sed 's/^/  /'; NS=$(grep -ac " 완료(건너뜀)$" $R/logs/g8_dft_m20_dry.log); NW=$(grep -ac " 대기$" $R/logs/g8_dft_m20_dry.log); echo "  완료(건너뜀) $NS (10 이어야) · 대기 $NW (30 이어야)"; [ $rc = 0 ] && grep -aq "DRY_RUN — 계산은 하지 않았다" $R/logs/g8_dft_m20_dry.log && grep -aq "설정 균일성 ✓ (40점 동일" $R/logs/g8_dft_m20_dry.log && [ "$NS" = 10 ] && [ "$NW" = 30 ]; } \
+ && echo "== ⑤ 띄움 — tmux k1g8 (GPU pw.x · 추가 30점 직렬 · 약 13.6 h · 점 앞마다 VRAM 여유 12,000 MiB 아래면 물러남)" \
+ && tmux new -d -s k1g8 "MIN_FREE_MIB=12000 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_m20.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && bash $WF $D \
+ && { ! grep -aq "물러난다\|이미 도는 인스턴스" $R/logs/g8_dft_m20.log || { echo "⛔ 실행기가 시작하지 않았다:"; grep -a "물러난다\|이미 도는" $R/logs/g8_dft_m20.log | tail -2; false; }; } \
+ && echo "✅ 띄움 (M=20 · 완료 10 건너뜀 + 추가 30점 시작) — 감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/doping/watch_force_check.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
