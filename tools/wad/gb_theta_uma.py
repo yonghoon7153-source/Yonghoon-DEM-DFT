@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""gb_theta_uma.py — θ UMA 카드의 UMA 쪽: V1 강체 단일점 (봉인) · V1 판정 · Σ 훑기 (§4 ⑥–⑫) · V3b DFT SCF 입력 · 판정 (개정 1). 화면은 진행만 · 값은 봉인 파일에만.
+"""gb_theta_uma.py — θ UMA 카드의 UMA 쪽: V1 강체 단일점 (봉인) · V1 판정 · Σ 훑기 (§4 ⑥–⑫) · V3b DFT SCF 입력 · 판정 (개정 1 · 2). 화면은 진행만 · 값은 봉인 파일에만.
 
 카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로 · §1b · §2 · §4–§6 · §9 · §10) ·
-  개정 1 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · ① 벌크 comp1 V0 · ⑤–⑧ · B DFT 쪽 게이트 R0–R4 · V3b 만드는 길).
+  개정 1 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · ① 벌크 comp1 V0 · ⑤–⑧ · B DFT 쪽 게이트 R0–R4 · V3b 만드는 길) ·
+  개정 2 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend2 · (나)-ⓐ 두 입계 평균 σ̄ · ④ 기록만 · ref 꼴만 · V3 두 입계 다 엶 · 섞이는 끝면은
+  여는 계산에서 뺌 · V3b 셋 = 끝면마다 최저 · H_TIE 0.01 Å) — 아래 '개정 2'.
     python3 tools/wad/gb_theta_uma.py v1-run   --src <1 단계 원자료 폴더> --out <폴더> [--device cuda] [--preflight]
     python3 tools/wad/gb_theta_uma.py v1-judge --sealed <폴더>/v1_uma_energies.json --sha256 <64 자> [--dft_csv …] [--dft_result …] [--json <출력>]
     python3 tools/wad/gb_theta_uma.py sweep    --candidates <candidates_<면>.json> --out <폴더> [--candidates_sha256 <64 자>] [--bulk_sha256 <64 자>]
@@ -15,7 +17,8 @@
   ibb 잡 = tools/wad/run_gb_theta_uma_ibb.sbatch (MODE=v1-run | sweep · 가짜 홈 시험 tools/wad/test_run_gb_theta_uma_ibb.sh) ·
   감시 = watch -n 30 'bash …/tools/wad/watch_gb_theta_uma_ibb.sh <JOBID>' — <out>/progress.txt (key=value · 값 없음) 를 읽는다:
     mode · stage_order (<열쇠>:<이름>,… — V1 은 단일점 · 봉인 둘) · stage.<열쇠> = 대기|진행|끝|멈춤 · done/total · current ·
-    current_dir (<out> 기준 · 그 잡의 progress.json = 스텝 · 벽시계) · 개수 (겹침 · ④ 로 뺌 · 미수렴 · 표지) · verdict · sealed_sha256.
+    current_dir (<out> 기준 · 그 잡의 progress.json = 스텝 · 벽시계) · 개수 (겹침 · ④ 기록 n_eq4 · n_eq4_fail · 미수렴 · 섞임 n_mixing · 표지) ·
+    verdict · sealed_sha256 · 개정 2: sigma_bar (σ̄ 표지) · 입계마다 W1 · W2 (엶 | 못 엶) · n_near_W* · thick_W* · main_cell_W* (값 없음).
 
 UMA = relax_uma_d3.make_calc("uma", device, "none") — uma-s-1p1 · omat · default 모드 · 보정 없음 (옮기기 · 배율 · 맞춤 금지 · 카드 §5 공통).
   make_calc 의 'D3 없음 (시험용)' 표지는 이 카드 문장 (D3_NOTE) 으로 바꿔 적는다 · 체크포인트 sha256 을 못 재면 시작하지 않는다 (카드 §1b 결박).
@@ -30,49 +33,69 @@ v1-judge: 봉인 sha256 = --sha256 (+ .sha256 옆 파일) 일 때만 · ΔE(δ)/
   ① |W_UMA^rigid(δ 10) − W_DFT^rigid(δ 10)| ≤ 0.05 J/m² (DFT 주 k) ② 15 점 ΔE(δ)/A RMSE ≤ 0.05 J/m² ·
   1 단계 G3 '통과' · CSV sha256 = 1 단계 결과 기록 · 넓이 = 1 단계 결과 기록 · δ0 의 DFT 값 = 0 일 때만 판정 (아니면 거부 · G3 면 '판정 못 함') ·
   화면 = 통과 / 못 넘음만 · --json = 게이트 표 (|Δ| · RMSE · 문턱 · 입력 sha256) — W 값은 어디에도 안 쓴다 (봉인 파일에만 있다) · 가짜 계산기 봉인은 판정 안 함.
-sweep (카드 §4 ⑥–⑫ · 입력 = gb_csl_bicrystal.py build 의 candidates_<면>.json):
+sweep (카드 §4 ⑥–⑫ · 입력 = gb_csl_bicrystal.py build 의 candidates_<면>.json · gb_csl_candidates/v2 · 개정 2 — v1 (개정 1 후보) 은 거부):
   ① 벌크 게이트 (개정 1 ①): 후보 파일의 bulk.sha256 = 카드 벌크 comp1 V0 (gb_csl_bicrystal.COMP1_SHA256) 이고 --bulk_sha256 도 그 값일 때만 —
      아니면 preflight 앞에서 종료 8 (파일 안 씀) · 봉인 기록에 벌크를 옮겨 적는다.
   ⑥ (꼴 × 종결 × 이동) 마다 간격 GAPS 9 점 강체 단일점 (다른 알갱이 쌍 < 1.5 Å 인 δ 는 건너뛰고 적는다) → 그 후보의 최저 δ
-  ⑦ (꼴 × 종결) 묶음마다 최저 10 — 그 δ 에서 ④ 를 다시 보고 걸리면 빼고 (적고) 다음 후보
+  ⑦ (꼴 × 종결) 묶음마다 최저 10 — 그 δ 에서 ④ 를 다시 재어 기록만 (개정 2 ② · 걸려도 안 뺀다 · eq4) · ref 꼴 후보만 받는다 (rot 후보가 있으면 거부)
   ⑧ 10 개 이완 → 묶음의 수렴한 최저 3 은 c 를 −0.5 · −0.25 · +0.25 · +0.5 Å (알갱이 2 를 Δc/2 · 두 입계에 같게) 로 다시 이완 →
      5 점 2 차 맞춤의 훑기 구간 안 최저 c 에서 한 번 더 이완
-  ⑨ 수렴한 상태 중 이완 E 최저 = 고른 상태 · Δσ = ΔE / (2A) ≤ 0.01 J/m² 인 상태는 다 열어 범위를 적는다 · 진 꼴의 최저는 기록만
-  ⑩ 입계 1 가운데를 z 0 ≡ c 에 다시 놓고 (알갱이 표지로 펼쳐서 · 접어도 안 섞이게) 셀 경계 입계를 c + 10 Å (데카르트 그대로) → 이완 → W_sep ·
-     D3 2 체 사후 · ATM 기록 (그 입계 상태 기하는 그대로 V3 입력 — gb_rigid_separation prepare --relax 가 같은 방식으로 연다)
-  ⑫ 고른 상태를 알갱이마다 +ceil(5 Å / d) 층 → 같은 꼴 · 종결 · 이동 · 입계 간격 (δ + Δc/2) 으로 다시 만들어 이완 · 열기 → |ΔW| ≤ 0.01 J/m² 면 통과 ·
-     넘으면 두꺼운 셀이 주 셀 (V3 도 그 셀 · 메모리 다시 봄)
-  봉인: sweep_<면>.json (+ .sha256) · 구조 (load_structure 꼴 JSON + xyz + vasp): 주 셀 입계 · 주 셀 열린 상태 · V3b 최저 셋 · 두께 탐침 · 얇은 셀.
-     V3b 셋 = 고르기 순위 (choice.ranked) 앞 셋 · 입계 1 이 z 면 하나로 안 갈리는 상태도 쓴다 (표지 · V3b 는 입계 상태 SCF 라 열지 않는다 —
-     0b9f7ec3 은 그런 상태를 뺐다 · 그러면 순위와 셋이 어긋난다).
+  ⑨ 수렴한 상태 → σ̄ 순위 (σ̄ = ΔE / (2A) · 표지 '두 입계 다름 (평균)' · 개정 2 ②) · 고른 상태 = σ̄ 최저 (V3b '고른 상태') · 섞이는 상태도 순위에
+     든다 (표지 · 개정 2 ④) · 진 꼴의 최저는 기록만 (ref 만이라 없다)
+  ⑩ 입계마다 연다 (개정 2 ③ · 3_4): W① = 입계 ① (셀 가운데) 을 열 수 있는 상태 중 σ̄ 최저 · W② = 입계 ② (셀 경계) … · 같은 상태면 하나 ·
+     없으면 '못 엶' (그 입계 V3 판정 못 함) · 열 수 있음 = 끝면 (후보 파일 · 만든 그대로 δ 0) 과 그 상태 (이완 끝) 가 둘 다 그 입계에서 갈린다.
+     그 입계 틈 가운데를 z 0 ≡ c 에 놓은 사본 (gb_csl_bicrystal.to_boundary · ② = 셀 그대로 · ① = c/2 옮긴 사본) 의 셀 경계를 c + 10 Å
+     (데카르트 그대로) → 이완 → W_UMA① · W_UMA② (V3 와 같은 꼴 · 평균 · 작은 값 하나로 줄이지 않는다) · D3 2 체 사후 · ATM 기록 ·
+     근접 (입계마다 · 대표에서 σ̄ 0.01 J/m² 안 · 열 수 있는 상태) 도 열어 범위를 적는다 · V3 입력 점검 (gb_rigid_separation 구조 점검) 은 기록만.
+  ⑫ 대표 상태마다 (W① · W② 가 같은 상태면 하나) 알갱이마다 +ceil(5 Å / d) 층 → 같은 꼴 · 종결 · 이동 · 입계 간격 (δ + Δc/2) 으로 다시 만들어
+     이완 · 그 상태가 맡은 입계마다 열기 → |ΔW| ≤ 0.01 J/m² 면 통과 · 넘으면 그 입계는 두꺼운 셀이 주 셀 (V3 도 그 셀 · 메모리 다시 봄)
+  봉인: sweep_<면>.json (+ .sha256) · 구조 (load_structure 꼴 JSON + xyz + vasp): 입계마다 <면>_W1_main_bound (V3 입력 · 입계 ① 이 셀 경계) ·
+     <면>_W2_main_bound (입계 ② 가 셀 경계) · 열린 상태 · 얇은 / 두꺼운 셀 · V3b 셋 (<면>_v3b_N · 입계 ② 를 셀 경계에).
+     V3b 셋 (개정 2 ⑤) = 끝면 (꼴 × 끝면 묶음) 마다 σ̄ 최저 상태 하나 → 그중 σ̄ 낮은 셋 · σ̄ 가 0.001 J/m² 안으로 같은 끝면은 하나로 친다 ·
+     섞이는 상태도 쓴다 (표지 · V3b 는 입계 상태 SCF 라 열지 않는다).
   개정 1 ⑤–⑧ (⑤ 묶음마다 최저 셋 · 끝점 맞춤은 표지만 · ⑥ Δσ = ΔE/(2A) · 미수렴 빼고 기록 · 진 꼴 근접이면 범위 둘 · ⑦ 1.5 Å 겹침은 δ 0 만 버림 ·
      ⑧ ⑫ 뒤 c 를 다시 안 훑음) 은 0b9f7ec3 의 읽기 그대로 정했다 — 이 판과 차이 없음 (2026-12-09 맞대 봄 · 위 ⑥–⑫ 절과 아래 '못 하는 것').
-v3b-prepare (개정 1 'V3b_만드는_길' · B R0): 봉인 훑기 (면 111 · uma · '봉인 끝' · 벌크 comp1 V0 · v3b = 순위 앞 셋 · 상태 파일 sha256) →
+v3b-prepare (개정 1 'V3b_만드는_길' · B R0 · 개정 2 ⑤): 봉인 훑기 (gb_theta_uma_sweep/v2 · 개정 2 · 면 111 · uma · '봉인 끝' · 벌크 comp1 V0 ·
+  v3b = 개정 2 ⑤ 셋 (봉인 기록에서 다시 센다) · 상태 파일 sha256) →
   NN_v3b_N.in 셋 = gb_rigid_separation.write_input (2 단계 줄 · δ 0 · 진공 없음 · k = ceil(20 Å / |a_i|)) 에서 tprnfor 한 줄만 뺀 SCF
   (tstress · dipfield · relax · pseudo_dir 없음 — 있으면 거부) · manifest.json (에너지 없음) · R0.txt · SHA256SUMS · PSEUDO_SHA256 — run_gb_relax_ibb.sbatch 가 돈다.
   R0.txt 는 탐침 전 장 수 넷 다 none (본 런 RC 5 · PROBE=1 탐침만 돈다) → 탐침 잡 폴더를 --r0_from 으로 주면 탐침이 돈 입력 sha256 = 이 입력 ·
   STEP 줄 = 꼬리표 셋 · 끝 줄 ('NGPU=<1–4> PER_CARD_GB=<값|none> BASIS=…') 하나일 때만 그 줄을 새 폴더 R0.txt 에 옮긴다 (출력 폴더는 늘 새 폴더).
 v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 · SHA256SUMS · manifest 꼴 · 시험 봉인을 거부하고 출력마다 R1 (SCF 미수렴 · JOB DONE) ·
-  SCF 한 점 ('!' 한 줄 · Final energy · bfgs 없음) · 원자 수를 본 뒤 σ 차 = [E(고른 = 순위 1) − min E(셋)] × 13.6057 / (2A) × 16.0217663 ≤ 0.02 J/m² 면 통과
-  (고른 상태가 DFT 최저면 0) · D3 는 게이트 밖 기록만 · 화면 = 통과 / 못 넘음만 · --json = σ 차 · 순서 (에너지 칸 없음).
+  SCF 한 점 ('!' 한 줄 · Final energy · bfgs 없음) · 원자 수를 본 뒤 σ̄ 차 = [E(고른 = 순위 1) − min E(셋)] × 13.6057 / (2A) × 16.0217663 ≤ 0.02 J/m² 면 통과
+  (고른 상태가 DFT 최저면 0 · σ̄ 표지 '두 입계 다름 (평균)') · D3 는 게이트 밖 기록만 · 화면 = 통과 / 못 넘음만 · --json = σ̄ 차 · 순서 (에너지 칸 없음) ·
+  R1 에 걸리면 종료 3 — 다시 돌리기는 2 단계 R1 다시 돌리기 경로 (gb_rigid_separation · 에이전트 B 구현) 를 같이 쓴다 (개정 2 A⑧ · θ 쪽에 따로 없음).
   이어 돌리기: 같은 --out 이면 끝난 단일점 (rigid.jsonl) · 이완 (폴더마다 init.json 의 시작 구조 해시 = 새 시작 구조) 을 다시 안 돌린다.
+
+개정 2 (결과 전 · (나)-ⓐ · 원자를 옮기지 않는다 · D-2026-12-09-dem-req03-gb-theta-uma-amend2):
+  · 보고량 σ̄ = ΔE / (2A) — 셀에 든 두 입계의 평균 · 표지 '두 입계 다름 (평균)' (SIGMA_BAR_LABEL) 을 σ̄ 가 적히는 곳마다 (봉인 · V3b manifest ·
+    게이트 표 · 화면) · 입계 하나의 값처럼 쓰지 않는다 · ref 꼴만 (rot 는 ③ 에서 걸린다 — rot 후보가 든 후보 파일은 거부).
+  · 입계 이름: ① = 셀 가운데 (z = c/2) · ② = 셀 경계 (z 0 ≡ c) — 옛 글 '입계 1' = ② (gb_gaps 의 첫 값 · recentre 의 기본).
+  · W① · W② 는 입계마다 따로 싣는다 (어느 끝면 쌍인지 pair 표지) — 평균 · 작은 값 하나로 줄이지 않는다.
 
 ⛔ 못 하는 것:
   · V2 (2 단계 쌍정 UMA) · 판독 · 보고 CSV (카드 §2 보고_꼴) 는 없다 — 판독은 1저자가 부를 때 (V1 은 v1-judge 만).
-  · 후보를 만들지 않는다 (gb_csl_bicrystal.py) · ①–⑤ 를 다시 보지 않는다 (④ 는 ⑦ 의 최저 δ 에서만 다시 본다 · ③ 은 안 본다).
+  · 후보를 만들지 않는다 (gb_csl_bicrystal.py) · ①–⑤ 를 다시 보지 않는다 (④ 는 ⑦ 의 최저 δ 에서 다시 재어 기록만 · ③ 은 안 본다).
+  · 개정 2 해석 (질문 · 카드에 없음): 열 수 있음 = 끝면 (만든 그대로 δ 0) 과 상태 (이완 끝) 가 둘 다 갈림 (둘 중 하나만 보면 결과가 다를 수 있다) ·
+    근접 (⑨) = 입계마다 대표에서 σ̄ 0.01 J/m² 안 (열 수 있는 상태만) · ⑫ 두께 = 대표 상태마다 · 그 상태가 맡은 입계마다 판정 (주 셀도 입계마다) ·
+    V3b 같은 끝면 묶기 = σ̄ 오름으로 앞에서부터 남긴 끝면과 맞댄다 (사슬로 잇지 않는다) · 끝면이 셋보다 적으면 V3b 를 안 만든다 (사람에게).
+  · c/2 사본은 정확히 c/2 가 아니라 입계 ① 틈 가운데로 옮긴다 (gb_csl_bicrystal.to_boundary · 만든 그대로면 c/2 · 이완 뒤 차이는 boundary_centre_A) ·
+    V3 입력 점검 (gb_rigid_separation geometry · ps_bonds_check · dip_region) 은 기록 · 표지만 — 못 넘어도 대표를 바꾸지 않는다 (사람이 본다) ·
+    P–S 만 보는 점검이라 z 섞임은 못 잡는다 (그래서 여는 판단은 z 틈).
   · ⑧ c 다듬기는 (꼴 × 종결) 묶음마다 최저 3 이다 — 카드 '그 10 개 … 최저 3 개' 를 묶음 안으로 읽었다 (전체 3 이 아니다 · 해석) ·
     맞춤 이차식의 최저가 훑기 구간 끝 (±0.5 Å) 이면 표지만 한다 (구간을 넓히지 않는다 · 카드에 없는 규칙) · 점이 3 보다 적으면 다듬지 않는다.
-  · ⑨ 미수렴 이완 (3,000 스텝 안에 fmax 0.02 eV/Å 못 감) 은 고르기에서 빼고 적는다 (카드에 없는 규칙) · Δσ = ΔE / (2A) (입계 둘 — 해석) ·
+  · ⑨ 미수렴 이완 (3,000 스텝 안에 fmax 0.02 eV/Å 못 감) 은 고르기에서 빼고 적는다 (카드에 없는 규칙) · σ̄ = ΔE / (2A) (개정 2 · 두 입계 평균) ·
     다듬은 상태는 다듬기 전 상태를 대신한다 (c 훑기 점은 기록만 · 다듬은 이완이 미수렴이면 대신하지 않고 표지) · 진 꼴 상태가 근접 (Δσ ≤ 0.01) 안이면 W 범위를 전체 · 고른 꼴만 둘 다 적고
     표지한다 (카드 ⑨ '근접은 다 낸다' 와 '진 꼴 최저는 기록만' 이 겹친다 — 고르지 않는다).
   · ⑫ 두꺼운 셀은 c 를 다시 훑지 않는다 (같은 입계 간격) · V3b 셋은 얇은 셀 고르기에서 나온다 · 열린 상태가 미수렴이면 W 칸을 비운다.
   · 이완 경로 · 궤적을 남기지 않는다 · UMA 가 옳은지는 모른다 (게이트 V1–V3 가 본다) · GPU 공유 감시 없음 (ibb 장은 잡 몫) ·
     D3 · ATM 은 simple-dftd3 가 있을 때만 (없으면 '없음' 으로 적고 W_UMA 만).
   · 벌크 게이트는 sha256 만 본다 — 후보 파일이 그 벌크에서 바르게 만들어졌는지는 gb_csl_bicrystal 이 본다 (여기선 다시 안 짓는다).
-  · V3b: 셋 = 순위 앞 셋 (전체) — 개정 1 '(꼴 × 끝면) 최저 셋' 이 묶음마다 하나인지는 정하지 않았다 (사용자 질문) · Σ3 (111) 후보가 0 이면
-    V3b 를 못 만든다 ('봉인 끝' 훑기가 없다 · 개정 1 후보_0 → 사용자에게 묻는다) · R1 다시 돌리기 (SCF 점은 처음부터 β 0.1 로 한 번) 입력은
-    아직 안 만든다 — v3b-judge 가 종료 3 으로 멈춘다 · R0 값을 정하지 않는다 (탐침 끝 줄을 옮길 뿐 · 넘으면 장 수를 바꾸는 건 사람) ·
-    V3 (2 단계 DFT 이완 · W 비교) 는 gb_rigid_separation 쪽이다 · DFT 에너지를 화면 · 게이트 표 어디에도 안 쓴다 (출력 파일에만).
+  · V3b: 셋 = 개정 2 ⑤ (끝면마다 σ̄ 최저 → 낮은 셋 · 0.001 J/m² 안 같은 끝면은 하나) · Σ3 (111) 후보가 0 이면 V3b 를 못 만든다 ('봉인 끝' 훑기가
+    없다 → 사용자에게) · R1 다시 돌리기 입력은 여기서 안 만든다 — v3b-judge 가 종료 3 으로 멈추고 2 단계 R1 경로 (gb_rigid_separation) 를 가리킨다 ·
+    R0 값을 정하지 않는다 (탐침 끝 줄을 옮길 뿐 · 넘으면 장 수를 바꾸는 건 사람) ·
+    V3 (2 단계 DFT 이완 · W 비교) 는 gb_rigid_separation 쪽이다 (이 도구는 입계마다 셀 경계에 놓은 구조만 낸다) · DFT 에너지를 화면 · 게이트 표
+    어디에도 안 쓴다 (출력 파일에만).
 """
 import argparse
 import csv
@@ -103,7 +126,14 @@ DFT_CSV_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08_p
 DFT_RESULT_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08.json"
 SEALED_V1 = "v1_uma_energies.json"
 V1_SCHEMA = "gb_theta_uma_v1/v1"
-SWEEP_SCHEMA = "gb_theta_uma_sweep/v1"
+SWEEP_SCHEMA = "gb_theta_uma_sweep/v2"     # 개정 2 (v1 = 개정 1 봉인 — V3b 가 안 받는다)
+CAND_SCHEMA = "gb_csl_candidates/v2"       # 개정 2 후보 파일 (gb_csl_bicrystal build) — v1 (④ 게이트 · H_TIE 1e-6) 은 거부
+SIGMA_BAR_LABEL = B.SIGMA_BAR_LABEL         # '두 입계 다름 (평균)' — σ̄ 가 적히는 곳마다
+GB_NUM = {B.GB_MID: 1, B.GB_EDGE: 2}       # 파일 · 진행 열쇠 (W1 = 입계 ① · W2 = 입계 ②)
+OPEN_YES, OPEN_NO = "엶", "못 엶"
+OPEN_RULE = ("개정 2 ④ · 3_4 — 입계마다 열 수 있음 = 끝면 (후보 파일 · 만든 그대로 δ 0 · separable_delta0) 과 그 상태 (이완 끝 입계 상태) 가 둘 다 "
+             "그 입계에서 z 면 하나로 갈린다 (z 틈 > 0.05 Å) · W① = 입계 ① 을 열 수 있는 상태 중 σ̄ 최저 · W② = 입계 ② … · 같은 상태면 하나 · "
+             "없으면 '못 엶' (그 입계 V3 판정 못 함) · 섞이는 상태는 σ̄ 순위 · V3b 에만 (표지)")
 V1_TOL = 0.05                      # J/m² · V1 ① (카드 §5 · 비준 ①)
 V1_RMSE_MAX = 0.05                 # J/m² · V1 ②
 PROBE_TOL = 1e-6                   # Å · 탐침 = 주 점 기하
@@ -127,20 +157,25 @@ STAGES = (("s6", "⑥ 강체"), ("s7", "⑦ 거르기"), ("s8", "⑧ 이완"), (
           ("s12", "⑫ 두께"), ("seal", "봉인"))
 V1_STAGES = (("s6", "V1 단일점"), ("seal", "봉인"))
 D3_IMPL = None                     # 시험이 갈아 끼운다 (None = G.d3_geoms)
+EQ4_IMPL = None                    # 시험이 갈아 끼운다 (None = gb_csl_bicrystal.equal_gb full · ④ 기록)
 ATM_IMPL = None                    # 시험이 갈아 끼운다 (None = U.atm_term)
 JM2 = G.EV_A2_TO_J_M2
 # V3b (개정 1 'V3b_만드는_길' · 12-08 비준 '넣음') — Σ3 (111) UMA 최저 셋의 UMA 이완 구조로 DFT SCF · 고른 상태가 DFT 셋 중 최저이거나 σ 차 ≤ 0.02 J/m²
-V3B_SCHEMA = "gb_theta_uma_v3b/v1"
-V3B_GATES_SCHEMA = "gb_theta_uma_v3b_gates/v1"
+V3B_SCHEMA = "gb_theta_uma_v3b/v2"           # 개정 2 (v1 = 개정 1 · 순위 앞 셋)
+V3B_GATES_SCHEMA = "gb_theta_uma_v3b_gates/v2"
 V3B_N = 3                          # 최저 셋
 V3B_PLANE = "111"                  # Σ3 (111) 만
-V3B_TOL = 0.02                     # J/m² · σ 차 (주기 셀 입계 둘 · ΔE / (2A))
+V3B_TOL = 0.02                     # J/m² · σ̄ 차 (주기 셀 입계 둘 · ΔE / (2A) · 두 입계 다름 (평균))
+V3B_TERM_TIE = 0.001               # J/m² · 개정 2 ⑤ — σ̄ 가 이 안으로 같은 끝면은 하나로 친다 (대칭으로 같은 나눔)
 V3B_DROP = "    tprnfor     = .true."   # 2 단계와 같은 설정 (G.write_input) 에서 이 줄만 뺀다 — tprnfor · tstress 없음
 V3B_FORBID = ("tprnfor", "tstress", "tefield", "dipfield", "'relax'", "pseudo_dir", "nstep")
-V3B_SELECT = ("봉인 훑기의 고르기 순위 (choice.ranked · 수렴한 이완 · 다듬은 상태 · UMA E 오름) 의 앞 셋 = sweep 의 v3b (0b9f7ec3 읽기) — "
-              "개정 1 '(꼴 × 끝면) 최저 셋' 이 묶음마다 하나인지는 정하지 않았다 (사용자 질문)")
-V3B_GATE_RULE = ("V3b 통과 = 고른 상태 (UMA 최저 = 순위 1) 가 DFT 셋 중 최저이거나 σ 차 [E_DFT(고른) − min E_DFT] / (2A) ≤ 0.02 J/m² · "
-                 "DFT = 2 단계와 같은 설정의 SCF 한 점 (진공 · dipfield · tprnfor · tstress 없음) · D3 는 게이트 밖 (기록만)")
+V3B_SELECT = ("개정 2 ⑤ — 봉인 훑기의 σ̄ 순위 (choice.ranked · 수렴한 이완 · 다듬은 상태 · UMA E 오름) 에서 끝면 (꼴 × 끝면 묶음) 마다 σ̄ 최저 상태 하나 → "
+              "그중 σ̄ 낮은 셋 (순위 전체 앞 셋이 아님) · σ̄ 가 0.001 J/m² 안으로 같은 끝면은 하나로 친다 (낮은 쪽부터 남긴 끝면과 맞댄다 · 대칭으로 같은 나눔) · "
+              "섞이는 끝면도 넣는다 (표지)")
+V3B_GATE_RULE = ("V3b 통과 = 고른 상태 (UMA σ̄ 최저 = 순위 1) 가 DFT 셋 중 최저이거나 σ̄ 차 [E_DFT(고른) − min E_DFT] / (2A) ≤ 0.02 J/m² "
+                 "(두 입계 다름 (평균)) · DFT = 2 단계와 같은 설정의 SCF 한 점 (진공 · dipfield · tprnfor · tstress 없음) · D3 는 게이트 밖 (기록만)")
+V3B_R1_NOTE = ("다시 돌리기는 2 단계 R1 다시 돌리기 경로 (gb_rigid_separation · 에이전트 B 구현) 를 같이 쓴다 — θ 쪽에 따로 만들지 않는다 (개정 2 A⑧) · "
+               "개정 1 R1: SCF 점은 처음부터 β 0.1 로 한 번 (새 입력 · 새 폴더)")
 R0_PENDING = ("탐침 전 — θ 개정 1 B R0: V3b 입력이 생기면 run_gb_relax_ibb.sbatch PROBE=1 로 잰 뒤 v3b-prepare --r0_from <탐침 잡 폴더> 로 "
               "새 폴더 (장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB)")
 R0_PROBE_RE = re.compile(r"^NGPU=([1-4]) PER_CARD_GB=([0-9]+(?:\.[0-9]+)?|none) BASIS=(.+)$")
@@ -495,23 +530,38 @@ def rank_groups(cands, best):
     return {k: [cid for _, cid in sorted(v)] for k, v in sorted(g.items())}
 
 
-def pick_top(ids, ok_fn, k=TOP_K):
-    """⑦ 순서대로 ④ 를 다시 보고 통과한 것만 k 개 → (고른 것, 뺀 것 [{cid, best}])."""
-    acc, drop = [], []
+def pick_top(ids, rec_fn, k=TOP_K):
+    """⑦ 순서대로 앞 k 개 — 개정 2 ②: ④ 는 rec_fn 으로 다시 재어 기록만 (걸려도 빼지 않는다) → (고른 것, 기록 [{cid, ok, dev_min_A, …}])."""
+    acc, recs = [], []
     for cid in ids:
         if len(acc) >= k:
             break
-        good, why = ok_fn(cid)
-        if good:
-            acc.append(cid)
-        else:
-            drop.append({"cid": cid, "best": why})
-    return acc, drop
+        r = rec_fn(cid)
+        recs.append({"cid": cid, **r})
+        acc.append(cid)
+    return acc, recs
 
 
 def separable(gap1):
-    """입계 1 이 z 면 하나로 갈리는가 (접어도 알갱이가 안 섞인다) — V3 입력 · 열기의 전제."""
+    """입계 하나가 z 면 하나로 갈리는가 (접어도 알갱이가 안 섞인다) — V3 입력 · 열기의 전제 (입계마다 · 개정 2 ④)."""
     return gap1 > MARGIN_MIN
+
+
+def separable_gb(at, lab):
+    """입계마다 (① 셀 가운데 · ② 셀 경계) z 틈 (gb_csl_bicrystal.gb_gap_pair · 알갱이 표지로 펼친 z) 과 갈림 — 옛 '입계 1' 하나만이 아니다.
+    반환 ({gb: 갈림}, {gb: 틈 Å})."""
+    g = B.gb_gap_pair(at, lab)
+    return {k: separable(v) for k, v in g.items()}, g
+
+
+def openable_of(st, at, lab, cset):
+    """개정 2 ④ · 3_4 — 상태 st (이완 끝 입계 상태 at · 알갱이 표지 lab) 의 입계마다 열 수 있는가 = 끝면 (후보 파일 묶음 cset · 만든 그대로 δ 0) 이
+    그 입계에서 갈리고 그리고 그 상태 (이완 끝) 도 그 입계에서 갈린다 (둘 다 — 해석 · 질문). 반환 {gap_A, state_separable, term_separable_delta0,
+    openable, mixing (못 여는 입계 목록)}."""
+    ssep, gaps = separable_gb(at, lab)
+    tsep = {k: bool((cset.get("separable_delta0") or {}).get(k)) for k in B.GBS}
+    op = {k: bool(tsep[k] and ssep[k]) for k in B.GBS}
+    return {"gap_A": gaps, "state_separable": ssep, "term_separable_delta0": tsep, "openable": op, "mixing": [k for k in B.GBS if not op[k]]}
 
 
 def fit_c(pts, lo=min(C_SCAN), hi=max(C_SCAN)):
@@ -534,17 +584,61 @@ def fit_c(pts, lo=min(C_SCAN), hi=max(C_SCAN)):
 
 
 def choose(states, A):
-    """⑨ 수렴한 상태 → 고른 상태 · 근접 (Δσ = ΔE/(2A) ≤ 0.01 J/m²) · 진 꼴의 최저 · 미수렴 뺌. 상태 = {sid, variant, E_eV, converged}."""
+    """⑨ 수렴한 상태 → σ̄ 순위 (개정 2 ② · σ̄ = ΔE/(2A) · 표지 '두 입계 다름 (평균)') · 고른 상태 = σ̄ 최저 (V3b '고른 상태') ·
+    근접 (σ̄ 차 ≤ 0.01 J/m² · 기록) · 진 꼴의 최저 · 미수렴 뺌. 상태 = {sid, variant, E_eV, converged}. 섞이는 상태도 순위에 든다 (표지는 sweep)."""
     ok = sorted([s for s in states if s["converged"]], key=lambda s: (s["E_eV"], s["sid"]))
     dropped = [s["sid"] for s in states if not s["converged"]]
+    lab = {"sigma_bar_label": SIGMA_BAR_LABEL, "sigma_bar_def": B.SIGMA_BAR}
     if not ok:
-        return {"chosen": None, "near": [], "lost_variant_min": None, "dsigma_J_m2": {}, "ranked": [], "dropped_unconverged": dropped}
+        return {"chosen": None, "near": [], "lost_variant_min": None, "sigma_bar_rel_J_m2": {}, **lab, "ranked": [], "dropped_unconverged": dropped}
     e0 = ok[0]["E_eV"]
     ds = {s["sid"]: (s["E_eV"] - e0) / (2.0 * A) * JM2 for s in ok}
     near = [s["sid"] for s in ok if ds[s["sid"]] <= SIGMA_NEAR + EPS]
     lose = [s for s in ok if s["variant"] != ok[0]["variant"]]
     return {"chosen": ok[0]["sid"], "near": near, "lost_variant_min": lose[0]["sid"] if lose else None,
-            "dsigma_J_m2": ds, "ranked": [s["sid"] for s in ok], "dropped_unconverged": dropped}
+            "sigma_bar_rel_J_m2": ds, **lab, "ranked": [s["sid"] for s in ok], "dropped_unconverged": dropped}
+
+
+def v3b_set(ranked, states, A, n=V3B_N, tie=V3B_TERM_TIE):
+    """개정 2 ⑤ — V3b 셋: σ̄ 순위 (ranked · 수렴 상태 sid · E 오름) 에서 끝면 (꼴 × 끝면 묶음 = group) 마다 첫 상태 (= 그 끝면의 σ̄ 최저) →
+    σ̄ 오름으로 앞에서부터 — 이미 남긴 끝면과 σ̄ 차 ≤ tie (0.001 J/m²) 면 같은 끝면 (대칭으로 같은 나눔) 으로 쳐서 빼고 (적고) · n 개까지.
+    순위 전체의 앞 n 이 아니다 (개정 1 읽기와 다르다). 반환 (sid 목록, {per_term, same_as, tie_J_m2, rule, sigma_bar_label})."""
+    info = {"per_term": [], "same_as": [], "tie_J_m2": tie, "rule": V3B_SELECT, "sigma_bar_label": SIGMA_BAR_LABEL}
+    if not ranked:
+        return [], info
+    e0 = states[ranked[0]]["E_eV"]
+    sb = {s: (states[s]["E_eV"] - e0) / (2.0 * A) * JM2 for s in ranked}
+    first = {}
+    for s in ranked:
+        first.setdefault(states[s]["group"], s)
+    mins = [s for s in ranked if first.get(states[s]["group"]) == s]
+    kept = []
+    for s in mins:
+        if len(kept) >= n:
+            break
+        hit = next((k for k in kept if abs(sb[s] - sb[k]) <= tie + EPS), None)
+        if hit is not None:
+            info["same_as"].append({"sid": s, "group": states[s]["group"], "same_as": hit, "dsigma_bar_J_m2": abs(sb[s] - sb[hit])})
+            continue
+        kept.append(s)
+    info["per_term"] = [{"group": states[s]["group"], "sid": s, "sigma_bar_rel_J_m2": sb[s]} for s in mins]
+    return kept, info
+
+
+def pick_open(ranked, openable, srel):
+    """개정 2 3_4 — 입계마다 (① 셀 가운데 · ② 셀 경계) 그 입계를 열 수 있는 상태 중 σ̄ 최저 = 대표 (W① · W②) · 없으면 '못 엶' (그 입계 V3 판정 못 함) ·
+    같은 상태면 하나 (same_state) · 근접 = 그 입계를 열 수 있는 상태 중 대표에서 σ̄ 0.01 J/m² 안 (카드 ⑨ 근접을 입계마다 · 대표 포함 · 해석).
+    openable[sid][gb] = 열 수 있음 (openable_of) · srel[sid] = σ̄ − σ̄_min (J/m²)."""
+    out = {}
+    for k in B.GBS:
+        ok = [s for s in ranked if openable[s][k]]
+        if not ok:
+            out[k] = {"sid": None, "status": OPEN_NO, "near": []}
+            continue
+        r0 = srel[ok[0]]
+        out[k] = {"sid": ok[0], "status": OPEN_YES, "near": [s for s in ok if srel[s] - r0 <= SIGMA_NEAR + EPS]}
+    out["same_state"] = out[B.GB_MID]["sid"] is not None and out[B.GB_MID]["sid"] == out[B.GB_EDGE]["sid"]
+    return out
 
 
 def near_summary(near, w_of, variant_of, chosen_variant):
@@ -608,17 +702,11 @@ def shift_c(at, lab, dc):
     return a
 
 
-def recentre(at, lab):
-    """입계 1 가운데를 z 0 ≡ c 로 · z ∈ [0, c) 로 접는다 → (구조, 입계 1 틈). 틈 ≤ MARGIN_MIN 이면 접을 때 알갱이가 섞일 수 있다 (부르는 쪽이 본다)."""
-    a = at.copy()
-    z = unwrap_grains(a, lab)
-    c = float(a.cell.array[2, 2])
-    zt, zb = float(z[lab == 1].max()), float(z[lab == 0].min()) + c
-    gap1 = zb - zt
-    p = a.positions.copy()
-    p[:, 2] = np.mod(z - 0.5 * (zt + zb), c)
-    a.positions = p
-    return a, gap1
+def recentre(at, lab, gb=B.GB_EDGE):
+    """입계 gb 틈 가운데를 z 0 ≡ c 로 · z ∈ [0, c) 로 접는다 → (구조, 그 입계 틈). 기본 = ② 셀 경계 입계 (옛 '입계 1') · ① = c/2 옮긴 사본 —
+    gb_csl_bicrystal.to_boundary (개정 2 ③). 틈 ≤ MARGIN_MIN 이면 접을 때 알갱이가 섞일 수 있다 (부르는 쪽이 본다)."""
+    a, info = B.to_boundary(at, lab, gb)
+    return a, info["gap_A"]
 
 
 def open_cell(at):
@@ -670,11 +758,15 @@ def load_candidates(path, want_sha=None):
     if want_sha and h != want_sha:
         raise Refuse(f"후보 파일 sha256 불일치 ({h[:16]} ≠ {want_sha[:16]})")
     C = json.load(open(path, encoding="utf-8"))
-    if C.get("schema") != "gb_csl_candidates/v1":
-        raise Refuse(f"후보 파일 꼴 {C.get('schema')} ≠ gb_csl_candidates/v1")
+    if C.get("schema") != CAND_SCHEMA or C.get("amendment") != B.AMEND2:
+        raise Refuse(f"후보 파일 꼴 {C.get('schema')} ≠ {CAND_SCHEMA} (개정 2) — 개정 1 후보 파일 (④ 게이트 · H_TIE 1e-6) 은 안 받는다 · "
+                     "gb_csl_bicrystal.py build 로 다시 만든다")
     miss = [k for k in NEED if k not in C]
     if miss:
         raise Refuse(f"후보 파일에 {miss} 가 없다 (gb_csl_bicrystal.py build 가 만든 파일이 아니다)")
+    bad = [i for i, r in enumerate(C["sets"]) if not isinstance(r.get("separable_delta0"), dict) or set(r["separable_delta0"]) != set(B.GBS)]
+    if bad:
+        raise Refuse(f"후보 파일 묶음 {bad[:5]} 에 입계마다 갈림 (separable_delta0 · ① · ②) 이 없다 (개정 2 ④)")
     if tuple(round(float(x), 6) for x in C["gaps_A"]) != tuple(GAPS):
         raise Refuse(f"⑥ 간격 격자 {C['gaps_A']} ≠ 카드 {list(GAPS)}")
     if abs(C["nd_A"] - C["n_layers"] * C["d_A"]) > 1e-6:
@@ -683,8 +775,12 @@ def load_candidates(path, want_sha=None):
 
 
 def cand_list(C):
+    """후보 목록 — 개정 2 ②: ref 꼴만 받는다 (rot 후보가 있으면 ③ 이 rot 을 통과시켰다는 뜻 — 거부 · 벌크 · 도구를 본다)."""
     out = []
     for si, rec in enumerate(C["sets"]):
+        if rec["variant"] not in B.REPORT_VARIANTS and rec["translations"]:
+            raise Refuse(f"{rec['variant']} 꼴 후보 {len(rec['translations'])} (끝면 {rec['term']}) — 개정 2 ② 보고량은 ref 꼴만 "
+                         "(rot 는 ③ 에서 걸려야 한다 · 벌크 · 도구를 본다)")
         for tr in rec["translations"]:
             g = f"{rec['variant']}_t{rec['term']}"
             out.append({"cid": f"{g}_i{tr['i']}_j{tr['j']}", "set": si, "group": g, "variant": rec["variant"], "term": rec["term"],
@@ -789,20 +885,24 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     if os.path.exists(mp) and json.load(open(mp, encoding="utf-8")).get("candidates_sha256") != csha:
         raise Refuse("이 폴더는 다른 후보 파일로 시작했다 (sweep_meta.json) — 이어 돌리지 않는다")
     _dump(mp, {"candidates_sha256": csha, "plane": plane, "card": CARD})
-    prog = Progress(out, "sweep", plane=plane, done=0, total=len(cands), n_unconv=0, n_skip_overlap=0, n_drop_eq=0)
+    prog = Progress(out, "sweep", plane=plane, done=0, total=len(cands), n_unconv=0, n_skip_overlap=0, n_eq4=0, n_eq4_fail=0, n_mixing=0,
+                    sigma_bar=SIGMA_BAR_LABEL)
     flags, cnt = [], {"이어": 0, "새로": 0}
-    rec = {"schema": SWEEP_SCHEMA, "card": CARD, "tool": "tools/wad/gb_theta_uma.py sweep", "plane": plane,
-           "csl": C.get("csl"), "candidates": {"path": _relpath(cand_path), "sha256": csha, "n": len(cands)}, "bulk": bulk,
+    rec = {"schema": SWEEP_SCHEMA, "card": CARD, "amendment": B.AMEND2, "decision": B.AMEND2_DECISION, "tool": "tools/wad/gb_theta_uma.py sweep",
+           "plane": plane, "csl": C.get("csl"), "candidates": {"path": _relpath(cand_path), "sha256": csha, "n": len(cands), "schema": C.get("schema")},
+           "bulk": bulk,
            "settings": {"fmax_eV_A": FMAX, "steps": STEPS, "optimizer": OPT, "cell": "고정 · 이온만", "gaps_A": list(GAPS), "top_k": TOP_K,
                         "c_scan_A": list(C_SCAN), "n_refine": N_REFINE, "sigma_near_J_m2": SIGMA_NEAR, "open_delta_A": OPEN_DELTA,
-                        "thick_add_A": THICK_ADD_A, "thick_tol_J_m2": THICK_TOL, "area_A2": A, "dsigma": "ΔE / (2A) (입계 둘)",
-                        "corrections": "없음"},
+                        "thick_add_A": THICK_ADD_A, "thick_tol_J_m2": THICK_TOL, "area_A2": A, "sigma_bar": B.SIGMA_BAR,
+                        "sigma_bar_label": SIGMA_BAR_LABEL, "eq4": B.EQ4_RULE, "open_rule": OPEN_RULE, "v3b_rule": V3B_SELECT,
+                        "v3b_term_tie_J_m2": V3B_TERM_TIE, "report_variants": list(B.REPORT_VARIANTS),
+                        "gb_names": {B.GB_MID: "셀 가운데 (z = c/2)", B.GB_EDGE: "셀 경계 (z 0 ≡ c)"}, "corrections": "없음"},
            "⛔": SEAL_NOTE}
     if not cands:
         prog.set(verdict="후보 0", sealed_sha256="")
         for k, _ in STAGES:
             prog.stage(k, "멈춤" if k == "s6" else "대기")
-        rec.update({"verdict": "후보 0 — 만들기 규칙 ①–⑤ · ④ 를 넘은 후보가 없다 (gb_csl_bicrystal build 의 counts)", "counts": C.get("counts")})
+        rec.update({"verdict": "후보 0 — 만들기 규칙 (① ② ③ ⑤ · ④ 는 기록만 · 개정 2) 을 넘은 후보가 없다 (gb_csl_bicrystal build 의 counts)", "counts": C.get("counts")})
         h = _seal(sealed, rec)
         print(f"후보 0 — 훑을 것 없음 · 봉인 → {sealed} · sha256 {h}", flush=True)
         return 6, h
@@ -855,24 +955,23 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         flags.append(f"⑥ 모든 δ 가 겹쳐 뺀 후보 {len(nodelta)}")
     prog.stage("s6", "끝")
 
-    # ⑦ 묶음마다 최저 10 · 그 δ 에서 ④ 다시 보기
+    # ⑦ 묶음마다 최저 10 · 그 δ 에서 ④ 를 다시 재어 기록만 (개정 2 ② — 걸려도 빼지 않는다)
     prog.stage("s7", "진행")
     ranked = rank_groups(cands, best)
     byid = {c["cid"]: c for c in cands}
-    top, drop_eq = {}, []
+    top, eq4 = {}, []
 
-    def eq_ok(cid):
+    def eq_rec(cid):
         at, _ = build(C, byid[cid], best[cid]["delta_A"])
-        eq = B.equal_gb(at)
-        return eq["ok"], (eq.get("op") if eq["ok"] else eq.get("best"))
+        return EQ4_IMPL(at) if EQ4_IMPL else B.eq4_record(B.equal_gb(at, full=True))
     for g, ids in ranked.items():
-        top[g], dr = pick_top(ids, eq_ok)
-        drop_eq += dr
-    prog.set(n_drop_eq=len(drop_eq))
-    if drop_eq:
-        flags.append(f"⑦ 최저 δ 에서 ④ 가 걸려 뺀 후보 {len(drop_eq)}")
+        top[g], rr = pick_top(ids, eq_rec)
+        eq4 += rr
+    n_eq4_fail = sum(1 for r in eq4 if not r["ok"])
+    prog.set(n_eq4=len(eq4), n_eq4_fail=n_eq4_fail)
     prog.stage("s7", "끝")
-    prog.say(f"⑦ 묶음 {len(top)} · 고른 후보 {sum(len(v) for v in top.values())} · ④ 로 뺌 {len(drop_eq)}", every=0, quiet=quiet)
+    prog.say(f"⑦ 묶음 {len(top)} · 고른 후보 {sum(len(v) for v in top.values())} · ④ 기록 {len(eq4)} (0.05 Å 넘음 {n_eq4_fail} · 게이트 아님)",
+             every=0, quiet=quiet)
 
     # ⑧ 이완 (10 개)
     prog.stage("s8", "진행")
@@ -939,7 +1038,7 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         prog.say(f"⑧ c 다듬기 {k + 1}/{len(todo_c)}", every=0 if k + 1 == len(todo_c) else 60, quiet=quiet)
     prog.stage("s8c", "끝")
 
-    # ⑨ 고르기
+    # ⑨ 고르기 — σ̄ 순위 (개정 2 ② · '두 입계 다름 (평균)') · 섞이는 상태도 순위에 든다 (표지 · 개정 2 ④)
     prog.stage("s9", "진행")
     pool = [s for s in states.values() if s["kind"] in ("이완", "다듬음")]
     ch = choose(pool, A)
@@ -951,102 +1050,150 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         h = _seal(sealed, rec)
         print(f"⚠ 수렴한 상태 없음 · 봉인 → {sealed} · sha256 {h}", flush=True)
         return 7, h
-    if ch["lost_variant_min"] is None:
-        flags.append("⑨ 진 꼴의 상태 없음 (한 꼴만 남았다)")
+    sep = {}
+    for sid in ch["ranked"]:
+        st = states[sid]
+        at, lab = atoms_of[sid]
+        sep[sid] = openable_of(st, at, lab, C["sets"][st["set"]])
+        st["separable"] = sep[sid]
+    mixing = [sid for sid in ch["ranked"] if sep[sid]["mixing"]]
+    if mixing:
+        flags.append(f"⑨ 섞이는 상태 {len(mixing)} (입계 하나 이상) — σ̄ 순위 · V3b 에는 표지 달고 쓴다 · 그 입계는 여는 계산 (⑩ · V3) 에 못 쓴다 (개정 2 ④)")
+    prog.set(n_mixing=len(mixing))
     prog.stage("s9", "끝")
-    prog.say(f"⑨ 고름 · 근접 (Δσ ≤ {SIGMA_NEAR}) {len(ch['near'])} · 미수렴 뺌 {len(ch['dropped_unconverged'])}", every=0, quiet=quiet)
+    prog.say(f"⑨ 고름 (σ̄ · {SIGMA_BAR_LABEL}) · 순위 {len(ch['ranked'])} · 섞임 표지 {len(mixing)} · 미수렴 뺌 {len(ch['dropped_unconverged'])}",
+             every=0, quiet=quiet)
 
-    # ⑩ 열기 (고른 상태 + 근접)
+    # ⑩ 입계마다 열기 (개정 2 ③ · 3_4) — W① = 입계 ① 을 열 수 있는 상태 중 σ̄ 최저 (c/2 옮긴 사본의 셀 경계에서) · W② = 입계 ② … (셀 그대로) ·
+    #    없으면 '못 엶' · 근접 (입계마다 · 대표에서 σ̄ 0.01 안) 도 연다 · W 는 입계마다 따로 (평균 · 작은 값으로 안 줄인다)
     prog.stage("s10", "진행")
-    opened = {}
-    prog.set(done=0, total=len(ch["near"]))
+    po = pick_open(ch["ranked"], {s: sep[s]["openable"] for s in ch["ranked"]}, ch["sigma_bar_rel_J_m2"])
+    jobs = [(k, s) for k in B.GBS for s in po[k]["near"]]
+    prog.set(done=0, total=len(jobs))
+    opened = {k: {} for k in B.GBS}
 
-    def open_one(sid, at, lab, tag):
-        a_c, gap1 = recentre(at, lab)
-        r = {"sid": sid, "gap1_A": gap1, "W_sep_uma_J_m2": None, "W_sep_uma_d3_J_m2": None, "ATM_J_m2": None, "flags": []}
-        if not separable(gap1):
-            r["flags"].append("입계 1 이 z 면 하나로 안 갈린다 — 열기 · V3 입력으로 못 씀")
-            return r, a_c, None
+    def open_one(sid, at, lab, tag, gb):
+        a_b, info_b = B.to_boundary(at, lab, gb)
+        r = {"sid": sid, "gb": gb, "pair": B.GB_PAIR[gb], "gap_A": info_b["gap_A"], "boundary_centre_A": info_b["centre_A"],
+             "W_sep_uma_J_m2": None, "W_sep_uma_d3_J_m2": None, "ATM_J_m2": None, "flags": []}
+        if not separable(info_b["gap_A"]):
+            r["flags"].append(f"입계 {gb} 가 z 면 하나로 안 갈린다 — 열기 · V3 입력으로 못 씀")
+            return r, a_b, None
+        r["v3_check"] = B.v3_input_check(a_b)
+        if r["v3_check"]["ok"] is False:
+            r["flags"].append("V3 입력 점검 (gb_rigid_separation 구조 점검) 못 넘음 — 까닭은 봉인 v3_check (기록만 · 대표는 안 바꾼다)")
         d = os.path.join(out, "s10", tag)
-        e_b = _sp(a_c, calc, os.path.join(d, "bound_sp"), f"{tag}_bound")
+        e_b = _sp(a_b, calc, os.path.join(d, "bound_sp"), f"{tag}_bound")
         s = states.get(sid)
         if s is not None and abs(e_b - s["E_eV"]) > TI_TOL_EV:
-            r["flags"].append("다시 놓은 입계 상태 단일점이 이완 끝과 다르다 (평행 이동 불변 점검)")
-        a_o = open_cell(a_c)
-        raw, fin = relax_job(a_o, calc, os.path.join(d, "open"), f"{tag}_open", {"stage": "⑩", "sid": sid}, quiet=quiet, count=cnt)
+            r["flags"].append("셀 경계로 옮긴 입계 상태 단일점이 이완 끝과 다르다 (평행 이동 불변 점검 — 같은 결정이 아니다)")
+        a_o = open_cell(a_b)
+        raw, fin = relax_job(a_o, calc, os.path.join(d, "open"), f"{tag}_open", {"stage": "⑩", "sid": sid, "gb": gb}, quiet=quiet, count=cnt)
         r.update({"E_bound_eV": e_b, "E_open_eV": raw["E_final_eV"], "open_converged": bool(raw["converged_fmax"]), "open_steps": raw["steps_taken"],
                   "open_dir": os.path.relpath(os.path.join(d, "open"), out)})
         if raw["converged_fmax"]:
             r["W_sep_uma_J_m2"] = w_sep(raw["E_final_eV"], e_b, A)
         else:
             r["flags"].append("열린 상태 이완 미수렴 — W 칸 비움")
-        e3, note = _d3({"b": (a_c.get_chemical_symbols(), a_c.positions.tolist(), a_c.cell.array.tolist()),
+        e3, note = _d3({"b": (a_b.get_chemical_symbols(), a_b.positions.tolist(), a_b.cell.array.tolist()),
                         "o": (fin.get_chemical_symbols(), fin.positions.tolist(), fin.cell.array.tolist())})
-        r["d3_note"] = f"{note} — 이 도구: UMA 기하 (입계 = 다시 놓은 입계 상태 · 열린 = 열린 상태 UMA 이완 끝)"
+        r["d3_note"] = f"{note} — 이 도구: UMA 기하 (입계 = 셀 경계로 옮긴 입계 상태 · 열린 = 열린 상태 UMA 이완 끝)"
         if e3 and r["W_sep_uma_J_m2"] is not None:
             r["D3_J_m2"] = (e3["o"] - e3["b"]) * G.RY_EV / A * JM2
             r["W_sep_uma_d3_J_m2"] = r["W_sep_uma_J_m2"] + r["D3_J_m2"]
-        ab, ao = _atm(a_c), _atm(fin)
+        ab, ao = _atm(a_b), _atm(fin)
         if ab is not None and ao is not None:
             r["ATM_J_m2"] = (ao - ab) / A * JM2
-        return r, a_c, fin
+        return r, a_b, fin
 
     open_atoms = {}
-    for k, sid in enumerate(ch["near"]):
+    for n_, (k, sid) in enumerate(jobs):
         at, lab = atoms_of[sid]
-        prog.set(current=sid, current_dir=os.path.join("s10", sid, "open"))
-        r, a_c, fin = open_one(sid, at, lab, sid)
-        opened[sid] = r
-        open_atoms[sid] = (a_c, fin, lab)
+        tag = f"{sid}_W{GB_NUM[k]}"
+        prog.set(current=f"{sid} W{GB_NUM[k]}", current_dir=os.path.join("s10", tag, "open"))
+        r, a_b, fin = open_one(sid, at, lab, tag, k)
+        opened[k][sid] = r
+        open_atoms[(k, sid)] = (a_b, fin, lab)
         for f in r["flags"]:
-            flags.append(f"⑩ {sid}: {f}")
-        prog.set(done=k + 1)
-        prog.say(f"⑩ 열기 {k + 1}/{len(ch['near'])}", every=0, quiet=quiet)
-    cv = states[ch["chosen"]]["variant"]
-    near_w = near_summary(ch["near"], {s: opened[s]["W_sep_uma_J_m2"] for s in ch["near"]}, {s: states[s]["variant"] for s in ch["near"]}, cv)
-    for s_ in near_w["lost_variant_near"]:
-        opened[s_]["flags"].append("진 꼴 상태가 근접 (Δσ ≤ 0.01) 안 — 카드 ⑨ '근접은 다 낸다' 와 '진 꼴 최저는 기록만' 이 겹친다 · 범위는 둘 다 적는다")
-        flags.append(f"⑨ 진 꼴 근접 {s_} — W 범위를 전체 · 고른 꼴만 둘 다 적었다 (카드 결정 대기)")
+            flags.append(f"⑩ W{GB_NUM[k]} {sid}: {f}")
+        prog.set(done=n_ + 1)
+        prog.say(f"⑩ 열기 {n_ + 1}/{len(jobs)}", every=0, quiet=quiet)
+    W = {}
+    for k in B.GBS:
+        rep = po[k]["sid"]
+        if rep is None:
+            W[k] = {"sid": None, "status": OPEN_NO, "pair": B.GB_PAIR[k],
+                    "why": f"입계 {k} 를 열 수 있는 상태가 없다 (끝면 · 이완 상태가 그 입계에서 섞임) — 그 입계 V3 판정 못 함 (개정 2 3_4)"}
+            flags.append(f"⑩ W{GB_NUM[k]} 못 엶 — {W[k]['why']}")
+            continue
+        nw = near_summary(po[k]["near"], {s: opened[k][s]["W_sep_uma_J_m2"] for s in po[k]["near"]},
+                          {s: states[s]["variant"] for s in po[k]["near"]}, states[rep]["variant"])
+        W[k] = {"sid": rep, "status": OPEN_YES, "pair": B.GB_PAIR[k], "variant": states[rep]["variant"], "term": states[rep]["term"],
+                "cid": states[rep]["cid"], "sigma_bar_rel_J_m2": ch["sigma_bar_rel_J_m2"][rep], "sigma_bar_label": SIGMA_BAR_LABEL,
+                "W_sep_uma_J_m2": opened[k][rep]["W_sep_uma_J_m2"], "W_sep_uma_d3_J_m2": opened[k][rep]["W_sep_uma_d3_J_m2"],
+                "near": po[k]["near"], "near_W": nw}
     prog.stage("s10", "끝")
 
-    # ⑫ 두께 탐침 (고른 상태)
+    # ⑫ 두께 탐침 — 대표 상태마다 (W① · W② 가 같은 상태면 하나 · 그 상태가 맡은 입계마다 ΔW · 주 셀도 입계마다 · 해석)
     prog.stage("s12", "진행")
-    s = states[ch["chosen"]]
-    thick = {"sid": s["sid"], "k_layers": thick_layers(float(C["d_A"]))}
-    th_atoms = None
-    if not sets_ok[s["set"]]:
-        thick.update({"pass": None, "main": "thin", "why": "후보 파일 알갱이가 다시 만든 알갱이와 다르다 — 두께 탐침 못 함 · 얇은 셀 그대로 · 표지"})
-        flags.append("⑫ 두께 탐침 못 함 (알갱이 다시 만들기 불일치)")
-    else:
-        pc, ob = _pc_ob(C)
-        n2 = int(C["n_layers"]) + thick["k_layers"]
-        rset = C["sets"][s["set"]]
-        g2 = B.make_grain(ob, pc, n2, rset["z0_A"])
-        de = s["delta_A"] + s["dc_A"] / 2.0
-        at2, lab2 = build(C, byid[s["cid"]], de, grain=g2, nd=n2 * float(C["d_A"]))
-        thick.update({"n_layers": n2, "n_atoms": len(at2), "delta_eff_A": de, "overlap_min_A": round(B.overlap_min(at2, lab2), 3)})
-        d = os.path.join(out, "s12")
-        prog.set(current=f"{s['sid']} 두께", current_dir=os.path.join("s12", "bound"))
-        raw, fin = relax_job(at2, calc, os.path.join(d, "bound"), f"{s['sid']}_thick", {"stage": "⑫", "sid": s["sid"], "n_layers": n2},
-                             quiet=quiet, count=cnt)
-        thick.update({"E_eV": raw["E_final_eV"], "converged": bool(raw["converged_fmax"]), "steps": raw["steps_taken"]})
-        if not raw["converged_fmax"]:
-            thick.update({"pass": None, "main": "thin", "why": "두꺼운 셀 입계 상태 미수렴 — 판정 못 함 · 얇은 셀 그대로 · 표지"})
-            flags.append("⑫ 두꺼운 셀 이완 미수렴")
+    reps = {}
+    for k in B.GBS:
+        if po[k]["sid"] is not None:
+            reps.setdefault(po[k]["sid"], []).append(k)
+    thick, th_atoms = {}, {}
+    for sid, gbs in reps.items():
+        s = states[sid]
+        t_ = {"sid": sid, "gbs": gbs, "k_layers": thick_layers(float(C["d_A"])), "per_gb": {}}
+        if not sets_ok[s["set"]]:
+            t_["per_gb"] = {k: {"pass": None, "main": "thin", "why": "후보 파일 알갱이가 다시 만든 알갱이와 다르다 — 두께 탐침 못 함 · 얇은 셀 그대로 · 표지"}
+                            for k in gbs}
+            flags.append(f"⑫ {sid}: 두께 탐침 못 함 (알갱이 다시 만들기 불일치)")
         else:
-            states[f"{s['sid']}_thick"] = {**{k: s[k] for k in ("cid", "group", "variant", "term", "set")}, "sid": f"{s['sid']}_thick", "delta_A": de,
-                                           "dc_A": 0.0, "c_A": float(at2.cell.array[2, 2]), "E_eV": raw["E_final_eV"], "converged": True,
-                                           "steps": raw["steps_taken"], "dir": os.path.relpath(os.path.join(d, "bound"), out),
-                                           "kind": "두께 탐침 (⑫ · 고르기 밖)", "relaxed_sha256": raw["relaxed_sha256"], "n_layers": n2}
-            prog.set(current_dir=os.path.join("s10", f"{s['sid']}_thick", "open"))
-            r2, a_c2, fin2 = open_one(f"{s['sid']}_thick", fin, lab2, f"{s['sid']}_thick")
-            thick["open"] = r2
-            th_atoms = (a_c2, fin2, lab2)
-            thick.update(thick_decision(opened[s["sid"]]["W_sep_uma_J_m2"], r2["W_sep_uma_J_m2"]))
-            if thick["pass"] is None:
-                flags.append("⑫ W 가 없어 두께 판정 못 함")
+            pc, ob = _pc_ob(C)
+            n2 = int(C["n_layers"]) + t_["k_layers"]
+            rset = C["sets"][s["set"]]
+            g2 = B.make_grain(ob, pc, n2, rset["z0_A"])
+            de = s["delta_A"] + s["dc_A"] / 2.0
+            at2, lab2 = build(C, byid[s["cid"]], de, grain=g2, nd=n2 * float(C["d_A"]))
+            t_.update({"n_layers": n2, "n_atoms": len(at2), "delta_eff_A": de, "overlap_min_A": round(B.overlap_min(at2, lab2), 3)})
+            d = os.path.join(out, "s12", sid)
+            prog.set(current=f"{sid} 두께", current_dir=os.path.join("s12", sid, "bound"))
+            raw, fin = relax_job(at2, calc, os.path.join(d, "bound"), f"{sid}_thick", {"stage": "⑫", "sid": sid, "n_layers": n2},
+                                 quiet=quiet, count=cnt)
+            t_.update({"E_eV": raw["E_final_eV"], "converged": bool(raw["converged_fmax"]), "steps": raw["steps_taken"]})
+            if not raw["converged_fmax"]:
+                t_["per_gb"] = {k: {"pass": None, "main": "thin", "why": "두꺼운 셀 입계 상태 미수렴 — 판정 못 함 · 얇은 셀 그대로 · 표지"} for k in gbs}
+                flags.append(f"⑫ {sid}: 두꺼운 셀 이완 미수렴")
+            else:
+                tid = f"{sid}_thick"
+                states[tid] = {**{x: s[x] for x in ("cid", "group", "variant", "term", "set")}, "sid": tid, "delta_A": de,
+                               "dc_A": 0.0, "c_A": float(at2.cell.array[2, 2]), "E_eV": raw["E_final_eV"], "converged": True,
+                               "steps": raw["steps_taken"], "dir": os.path.relpath(os.path.join(d, "bound"), out),
+                               "kind": "두께 탐침 (⑫ · 고르기 밖)", "relaxed_sha256": raw["relaxed_sha256"], "n_layers": n2}
+                for k in gbs:
+                    tag = f"{tid}_W{GB_NUM[k]}"
+                    prog.set(current_dir=os.path.join("s10", tag, "open"))
+                    r2, a_c2, fin2 = open_one(tid, fin, lab2, tag, k)
+                    th_atoms[(k, sid)] = (a_c2, fin2, lab2)
+                    dec = thick_decision(opened[k][sid]["W_sep_uma_J_m2"], r2["W_sep_uma_J_m2"])
+                    t_["per_gb"][k] = {**dec, "open": r2}
+                    for f in r2["flags"]:
+                        flags.append(f"⑫ W{GB_NUM[k]} {tid}: {f}")
+                    if dec["pass"] is None:
+                        flags.append(f"⑫ W{GB_NUM[k]} {sid}: W 가 없어 두께 판정 못 함")
+        thick[sid] = t_
+    main = {k: (thick[po[k]["sid"]]["per_gb"][k]["main"] if po[k]["sid"] is not None else None) for k in B.GBS}
+    for k in B.GBS:
+        if W[k]["status"] == OPEN_YES:
+            pk = thick[W[k]["sid"]]["per_gb"][k]
+            W[k].update({"thick_pass": pk.get("pass"), "main_cell": main[k]})
+            if main[k] == "thick":
+                W[k].update({"W_thin_J_m2": W[k]["W_sep_uma_J_m2"], "W_sep_uma_J_m2": pk["open"]["W_sep_uma_J_m2"],
+                             "W_sep_uma_d3_J_m2": pk["open"]["W_sep_uma_d3_J_m2"]})
+    th_word = {True: "통과", False: "걸림", None: "판정 못 함"}
     prog.stage("s12", "끝")
-    prog.say(f"⑫ 두께 탐침 {({True: '통과', False: '걸림', None: '판정 못 함'})[thick.get('pass')]} → 주 셀 {thick['main']}", every=0, quiet=quiet)
+    prog.say("⑫ 두께 탐침 " + " · ".join(f"W{GB_NUM[k]} " + (f"{th_word[W[k]['thick_pass']]} → 주 셀 {main[k]}" if W[k]["status"] == OPEN_YES else OPEN_NO)
+                                     for k in B.GBS), every=0, quiet=quiet)
 
     # 봉인 — 구조 먼저 (sha256 을 봉인 JSON 에)
     prog.stage("seal", "진행")
@@ -1060,56 +1207,80 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         st = states.get(sid, {})
         return {**pmeta, **{k: st.get(k) for k in ("cid", "variant", "term", "delta_A", "dc_A", "c_A")}, "sid": sid,
                 "t_A": byid[st["cid"]]["t"] if st.get("cid") in byid else None, **extra}
-    a_c, fin, lab = open_atoms[ch["chosen"]]
-    files.update(write_state(a_c, lab, os.path.join(sd, f"{plane}_thin_bound"), meta_of(ch["chosen"], {"state": "입계 · UMA 이완 끝 · 얇은 셀"})))
-    if fin is not None:
-        files.update(write_state(fin, lab, os.path.join(sd, f"{plane}_thin_open"), meta_of(ch["chosen"], {"state": "열린 · UMA 이완 끝 · 얇은 셀"})))
-    if th_atoms is not None:
-        files.update(write_state(th_atoms[0], th_atoms[2], os.path.join(sd, f"{plane}_thick_bound"),
-                                 meta_of(ch["chosen"], {"state": "입계 · UMA 이완 끝 · 두꺼운 셀 (⑫)", "n_layers": thick.get("n_layers")})))
-        if th_atoms[1] is not None:
-            files.update(write_state(th_atoms[1], th_atoms[2], os.path.join(sd, f"{plane}_thick_open"),
-                                     meta_of(ch["chosen"], {"state": "열린 · UMA 이완 끝 · 두꺼운 셀 (⑫)"})))
-    main_tag = "thick" if thick.get("main") == "thick" else "thin"
-    for suf in ("bound", "open"):
-        for ext in (".json", ".xyz", ".vasp"):
-            srcf = os.path.join(sd, f"{plane}_{main_tag}_{suf}{ext}")
-            if os.path.exists(srcf):
-                shutil.copyfile(srcf, os.path.join(sd, f"{plane}_main_{suf}{ext}"))
-                files[f"{plane}_main_{suf}{ext}"] = _sha(srcf)
-    v3b = []
-    for i, sid in enumerate(ch["ranked"][:V3B_N], start=1):
+    v3_inputs = {}
+    for k in B.GBS:          # 입계마다 V3 입력 (개정 2 ③) — 그 입계를 셀 경계에 놓은 대표 상태 (W① = c/2 옮긴 사본 · W② = 셀 그대로)
+        nk, rep = GB_NUM[k], po[k]["sid"]
+        if rep is None:
+            v3_inputs[k] = {"status": OPEN_NO, "file": None, "why": W[k]["why"]}
+            continue
+        ex = {"gb": k, "gb_pair": B.GB_PAIR[k], "open_gb_note": f"셀 경계 (z 0 ≡ c) = 입계 {k} — gb_rigid_separation prepare --relax 가 연다 (write_state 의 open_plane 은 공통 글)",
+              "boundary_centre_A": opened[k][rep]["boundary_centre_A"], "separable": sep[rep]}
+        a_b, fin, lab = open_atoms[(k, rep)]
+        files.update(write_state(a_b, lab, os.path.join(sd, f"{plane}_W{nk}_thin_bound"),
+                                 meta_of(rep, {"state": f"입계 · UMA 이완 끝 · 얇은 셀 · 입계 {k} 를 셀 경계에", **ex})))
+        if fin is not None:
+            files.update(write_state(fin, lab, os.path.join(sd, f"{plane}_W{nk}_thin_open"),
+                                     meta_of(rep, {"state": f"열린 (입계 {k}) · UMA 이완 끝 · 얇은 셀", **ex})))
+        if (k, rep) in th_atoms:
+            a2b, f2, l2 = th_atoms[(k, rep)]
+            files.update(write_state(a2b, l2, os.path.join(sd, f"{plane}_W{nk}_thick_bound"),
+                                     meta_of(rep, {"state": f"입계 · UMA 이완 끝 · 두꺼운 셀 (⑫) · 입계 {k} 를 셀 경계에", "n_layers": thick[rep].get("n_layers"),
+                                                   **ex})))
+            if f2 is not None:
+                files.update(write_state(f2, l2, os.path.join(sd, f"{plane}_W{nk}_thick_open"),
+                                         meta_of(rep, {"state": f"열린 (입계 {k}) · UMA 이완 끝 · 두꺼운 셀 (⑫)", **ex})))
+        mt = main[k]
+        for suf in ("bound", "open"):
+            for ext in (".json", ".xyz", ".vasp"):
+                srcf = os.path.join(sd, f"{plane}_W{nk}_{mt}_{suf}{ext}")
+                if os.path.exists(srcf):
+                    shutil.copyfile(srcf, os.path.join(sd, f"{plane}_W{nk}_main_{suf}{ext}"))
+                    files[f"{plane}_W{nk}_main_{suf}{ext}"] = _sha(srcf)
+        mb = f"{plane}_W{nk}_main_bound.json"
+        v3_inputs[k] = {"status": OPEN_YES, "sid": rep, "gb": k, "pair": B.GB_PAIR[k], "main_cell": mt, "file": f"states/{mb}",
+                        "sha256": files.get(mb), "v3_check": (opened[k][rep] if mt == "thin" else thick[rep]["per_gb"][k]["open"]).get("v3_check"),
+                        "prepare": f"python3 tools/wad/gb_rigid_separation.py prepare --relax --src states/{mb} --name {plane}_W{nk} … (셀 경계 = 입계 {k})"}
+    v3b, vinfo = v3b_set(ch["ranked"], states, A)
+    for i, sid in enumerate(v3b, start=1):
         at, lab = atoms_of[sid]
-        a_c, gap1 = recentre(at, lab)
-        if not separable(gap1):    # 개정 1 V3b = 입계 상태 SCF (주기 셀 · 접어도 같은 구조) — 셋 다 쓴다 (0b9f7ec3 은 뺐다)
-            flags.append(f"V3b {sid}: 입계 1 이 z 면 하나로 안 갈린다 — V3b (입계 상태 SCF) 에는 쓴다 · 열기 (⑩ · V3) 에는 못 씀")
-        files.update(write_state(a_c, lab, os.path.join(sd, f"{plane}_v3b_{i}"), meta_of(sid, {"state": f"입계 · UMA 이완 끝 · V3b {i} 번째 낮은 상태"})))
-        v3b.append(sid)
+        a_c, _ = recentre(at, lab)
+        if sep[sid]["mixing"]:    # 개정 2 ④ — V3b = 입계 상태 SCF (주기 셀 · 열지 않는다) 라 섞이는 상태도 쓴다 · 표지만
+            flags.append(f"V3b {sid}: 섞이는 상태 (입계 {' · '.join(sep[sid]['mixing'])}) — V3b (입계 상태 SCF) 에는 쓴다 · 열기 (⑩ · V3) 에는 못 씀")
+        files.update(write_state(a_c, lab, os.path.join(sd, f"{plane}_v3b_{i}"),
+                                 meta_of(sid, {"state": f"입계 · UMA 이완 끝 · V3b {i} 번째 (끝면마다 σ̄ 최저 · 개정 2 ⑤)", "separable": sep[sid]})))
+    if len(v3b) < V3B_N:
+        flags.append(f"V3b 셋이 {len(v3b)} — 끝면 (σ̄ 0.001 J/m² 안 같은 끝면은 하나) 이 셋보다 적다 · v3b-prepare 가 거부한다 → 사용자에게")
     files["rigid.jsonl"] = _sha(rp)
+    s0 = states[ch["chosen"]]
     rec.update({"calc": info, "flags": flags, "relax_count": cnt,
                 "rigid": {"file": "rigid.jsonl", "n_rows": len(done), "n_skip_overlap": sum(1 for r in done.values() if "skip" in r),
                           "best": best, "no_delta": nodelta},
-                "top": top, "drop_eq": drop_eq, "states": list(states.values()), "cscan": cscan, "cfit": cfit, "choice": ch,
-                "open": opened, "near_W": near_w, "thickness": thick, "main_cell": main_tag, "v3b": v3b, "v3b_rule": V3B_SELECT,
-                "chosen": {"sid": ch["chosen"], "variant": s["variant"], "term": s["term"], "cid": s["cid"],
-                           "W_sep_uma_J_m2": (thick["open"]["W_sep_uma_J_m2"] if main_tag == "thick" else opened[ch["chosen"]]["W_sep_uma_J_m2"]),
-                           "W_sep_uma_d3_J_m2": (thick["open"]["W_sep_uma_d3_J_m2"] if main_tag == "thick" else opened[ch["chosen"]]["W_sep_uma_d3_J_m2"])},
+                "top": top, "eq4": eq4, "eq4_rule": B.EQ4_RULE, "states": list(states.values()), "cscan": cscan, "cfit": cfit, "choice": ch,
+                "separable": sep, "open_rule": OPEN_RULE, "open_pick": po, "open": opened, "W": W, "thickness": thick, "main_cell": main,
+                "v3_inputs": v3_inputs, "v3b": v3b, "v3b_rule": V3B_SELECT, "v3b_terms": vinfo,
+                "chosen": {"sid": ch["chosen"], "variant": s0["variant"], "term": s0["term"], "cid": s0["cid"], "separable": sep[ch["chosen"]],
+                           "sigma_bar_label": SIGMA_BAR_LABEL,
+                           "note": "고른 상태 = σ̄ 최저 (V3b '고른 상태') — W 는 입계마다 따로 (W · 평균 · 작은 값 하나로 안 줄인다 · 개정 2 ③)"},
                 "lost_variant_min": ch["lost_variant_min"], "files_sha256": files, "verdict": "봉인 끝"})
     h = _seal(sealed, rec)
-    prog.set(sealed_sha256=h, verdict="봉인 끝", n_near=len(ch["near"]), thick=({True: "통과", False: "걸림", None: "판정 못 함"})[thick.get("pass")],
-             main_cell=main_tag, n_flags=len(flags))
+    prog.set(sealed_sha256=h, verdict="봉인 끝", sigma_bar=SIGMA_BAR_LABEL, n_flags=len(flags), n_mixing=len(mixing), n_v3b=len(v3b),
+             **{f"W{GB_NUM[k]}": W[k]["status"] for k in B.GBS}, **{f"n_near_W{GB_NUM[k]}": len(po[k]["near"]) for k in B.GBS},
+             **{f"thick_W{GB_NUM[k]}": (th_word[W[k].get("thick_pass")] if W[k]["status"] == OPEN_YES else "—") for k in B.GBS},
+             **{f"main_cell_W{GB_NUM[k]}": (main[k] or "—") for k in B.GBS})
     prog.stage("seal", "끝")
     if not quiet:
         for f in flags:
             print(f"⚠ {f}", flush=True)
-        print(f"봉인 → {sealed} · sha256 {h} · 이완 새로 {cnt['새로']} · 이어 {cnt['이어']}", flush=True)
+        print(f"봉인 → {sealed} · sha256 {h} · 이완 새로 {cnt['새로']} · 이어 {cnt['이어']} · σ̄ = {SIGMA_BAR_LABEL} · "
+              f"W① {W[B.GB_MID]['status']} · W② {W[B.GB_EDGE]['status']}", flush=True)
     return 0, h
 
 
 # ─────────────────────────────── V3b (개정 1 · DFT SCF 입력 · 판정) ───────────────────────────────
 def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
     """V3b 출발 — 봉인 훑기 (sweep_<면>.json) 의 sha256 (+ .sha256 옆 파일) · 꼴 · '봉인 끝' · 계산기 uma · 면 111 · 벌크 comp1 V0 ·
-    v3b = 고르기 순위 앞 셋 · 고른 상태 = 순위 1 · 상태 파일 sha256 = 봉인 기록 · meta sid 를 본다 (allow_mock = 시험 · 계산기 · 면만 푼다).
+    개정 2 · v3b = 개정 2 ⑤ 셋 (봉인 기록의 순위 · 상태 · 넓이로 v3b_set 을 다시 센 것과 같아야) · 고른 상태 = 순위 1 · 상태 파일 sha256 = 봉인 기록 ·
+    meta sid 를 본다 (allow_mock = 시험 · 계산기 · 면만 푼다).
     반환 (봉인 기록, 봉인 sha256, [(순위, sid, 상태 기록, 구조 파일)])."""
     got = _sha(sealed)
     if sha != got:
@@ -1120,7 +1291,9 @@ def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
         raise Refuse("V3b: 봉인 옆 파일 (.sha256) 과 봉인 sha256 이 다르다")
     R = json.load(open(sealed, encoding="utf-8"))
     if R.get("schema") != SWEEP_SCHEMA:
-        raise Refuse(f"봉인 꼴 {R.get('schema')} ≠ {SWEEP_SCHEMA}")
+        raise Refuse(f"봉인 꼴 {R.get('schema')} ≠ {SWEEP_SCHEMA} (개정 2 — 개정 1 봉인은 V3b 를 못 만든다)")
+    if R.get("amendment") != B.AMEND2:
+        raise Refuse(f"봉인 개정 {str(R.get('amendment'))[:24]} ≠ 개정 2 — V3b 셋 규칙이 다르다")
     if R.get("verdict") != "봉인 끝":
         raise Refuse(f"봉인 판정 '{R.get('verdict')}' — '봉인 끝' 인 훑기만 (후보 0 · 수렴 상태 없음 봉인은 V3b 를 못 만든다)")
     if not allow_mock and (R.get("calc") or {}).get("calc") != "uma":
@@ -1132,11 +1305,15 @@ def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
         raise BulkRefuse(f"봉인 훑기 벌크 sha256 {str(bsha)[:16]}… ≠ 카드 벌크 comp1 V0 {B.COMP1_SHA256[:16]}… (개정 1 ①)")
     ch = R.get("choice") or {}
     v3b, ranked = list(R.get("v3b") or []), list(ch.get("ranked") or [])
-    if len(v3b) != V3B_N or v3b != ranked[:V3B_N]:
-        raise Refuse(f"V3b 셋 {v3b} ≠ 고르기 순위 앞 {V3B_N} {ranked[:V3B_N]} — 셋이 다 있어야 만든다")
+    states = {st["sid"]: st for st in R.get("states") or []}
+    try:
+        want, _ = v3b_set(ranked, states, float((R.get("settings") or {})["area_A2"]))
+    except (KeyError, TypeError, ValueError) as e:
+        raise Refuse(f"V3b 셋을 봉인 기록에서 다시 못 센다 ({type(e).__name__}) — 순위 · 상태 · 넓이가 다 있어야") from e
+    if len(v3b) != V3B_N or v3b != want:
+        raise Refuse(f"V3b 셋 {v3b} ≠ 개정 2 ⑤ 셋 {want} (끝면마다 σ̄ 최저 · 0.001 J/m² 안 같은 끝면은 하나 · {V3B_N} 개) — 셋이 다 있어야 만든다 (적으면 사용자에게)")
     if ch.get("chosen") != v3b[0]:
         raise Refuse(f"고른 상태 {ch.get('chosen')} ≠ V3b 순위 1 {v3b[0]}")
-    states = {st["sid"]: st for st in R.get("states") or []}
     files = R.get("files_sha256") or {}
     sd = os.path.join(os.path.dirname(os.path.abspath(sealed)), "states")
     out = []
@@ -1221,22 +1398,24 @@ def v3b_prepare(sealed, sha, out, r0_from=None, allow_mock=False, want_bulk_sha=
             raise Refuse(f"V3b 입력에 {bad or 'calculation scf 없음'} — 2 단계와 같은 설정 · tprnfor · tstress · dipfield 없는 SCF 여야 (개정 1)")
         texts[tag] = txt
         rows.append({"tag": tag, "rank": i, "sid": sid, "cid": st.get("cid"), "variant": st.get("variant"), "term": st.get("term"),
-                     "kind": st.get("kind"), "state": os.path.basename(p), "state_sha256": _sha(p), "c_A": round(c0, 6), "k": k})
+                     "kind": st.get("kind"), "state": os.path.basename(p), "state_sha256": _sha(p), "c_A": round(c0, 6), "k": k,
+                     "mixing": (st.get("separable") or {}).get("mixing")})
     nat = len(ref[1])
     r0t, r0info = v3b_r0(nat, texts, r0_from)
     mock = (R.get("calc") or {}).get("calc") != "uma" or R.get("plane") != V3B_PLANE
-    man = {"schema": V3B_SCHEMA, "mode": "v3b-scf", "tool": "tools/wad/gb_theta_uma.py v3b-prepare", "card": CARD, "amendment": B.AMEND1,
-           "decision": B.AMEND1_DECISION, "rule": V3B_GATE_RULE, "selection": V3B_SELECT,
+    man = {"schema": V3B_SCHEMA, "mode": "v3b-scf", "tool": "tools/wad/gb_theta_uma.py v3b-prepare", "card": CARD, "amendment": B.AMEND2,
+           "decision": B.AMEND2_DECISION, "amendment_r0": B.AMEND1, "rule": V3B_GATE_RULE, "selection": V3B_SELECT, "sigma_bar_label": SIGMA_BAR_LABEL,
+           "v3b_terms": R.get("v3b_terms"),
            "sweep": {"path": _relpath(sealed), "sha256": got, "plane": R.get("plane"), "calc": (R.get("calc") or {}).get("calc"),
                      "candidates_sha256": (R.get("candidates") or {}).get("sha256")},
            "bulk": R.get("bulk"), "mock": mock, "states": rows, "chosen_tag": rows[0]["tag"], "nat": nat, "area_A2": round(ref[2], 6),
            "composition": {e: ref[1].count(e) for e in sorted(set(ref[1]))},
            "settings": dict(G.SETTINGS, calc="scf (δ 0 · 진공 없음 · dipfield 없음 · tprnfor · tstress 없음 · gb_rigid_separation.write_input 에서 tprnfor 한 줄만 뺌)"),
-           "gate": {"metric": "σ 차 = [E_DFT(고른 = 순위 1) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m²", "threshold_J_m2": V3B_TOL,
-                    "pass": "고른 상태가 DFT 셋 중 최저이거나 σ 차 ≤ 0.02 J/m²"},
+           "gate": {"metric": "σ̄ 차 = [E_DFT(고른 = 순위 1) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (" + SIGMA_BAR_LABEL + ")",
+                    "threshold_J_m2": V3B_TOL, "pass": "고른 상태가 DFT 셋 중 최저이거나 σ̄ 차 ≤ 0.02 J/m²", "sigma_bar_label": SIGMA_BAR_LABEL},
            "d3": "게이트 밖 · 기록만 (gb_rigid_separation.d3_geoms · 입력 기하)",
            "r0": r0info,
-           "r1": "SCF 점이 R1 (미수렴 · JOB DONE 없음) 에 걸리면 처음부터 β 0.1 로 한 번 (개정 1 R1) — 이 도구는 그 입력을 아직 안 만든다 (v3b-judge 가 멈춘다 · 종료 3)",
+           "r1": "SCF 점이 R1 (미수렴 · JOB DONE 없음) 에 걸리면 v3b-judge 가 멈춘다 (종료 3) — " + V3B_R1_NOTE,
            "chain": "01 → 02 → 03 · run_gb_relax_ibb.sbatch (한 점이라도 R1 을 못 넘으면 뒤 점은 안 돈다)"}
     os.makedirs(out, exist_ok=True)
     sums = []
@@ -1295,7 +1474,7 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
             E[tag] = r["E_last_Ry"]
     if why:
         raise CannotJudge("V3b 출력이 R1 · SCF 한 점 점검을 못 넘었다 — " + "; ".join(f"{t}: {' · '.join(v)}" for t, v in why.items())
-                          + " · 개정 1 R1: SCF 점은 처음부터 β 0.1 로 한 번 (새 입력 · 새 폴더 · 이 도구는 그 입력을 아직 안 만든다)")
+                          + " · " + V3B_R1_NOTE)
     ch = man["chosen_tag"]
     order = sorted(tags, key=lambda t: (E[t], t))
     gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2
@@ -1306,11 +1485,13 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
         o3 = sorted(tags, key=lambda t: (E[t] + e3[t], t))
         g3 = (E[ch] + e3[ch] - E[o3[0]] - e3[o3[0]]) * G.RY_EV / (2.0 * A) * JM2
         d3rec.update({"order_with_d3": o3, "value_with_d3_J_m2": g3, "pass_with_d3": g3 <= V3B_TOL + EPS})
-    tab = {"schema": V3B_GATES_SCHEMA, "card": CARD, "amendment": B.AMEND1, "tool": "tools/wad/gb_theta_uma.py v3b-judge",
+    tab = {"schema": V3B_GATES_SCHEMA, "card": CARD, "amendment": B.AMEND2, "tool": "tools/wad/gb_theta_uma.py v3b-judge",
            "inputs_sha256": {"manifest": _sha(mp), "sweep": (man.get("sweep") or {}).get("sha256"),
                              "outputs": {t: _sha(os.path.join(d, t + ".out")) for t in tags}},
-           "definition": "σ 차 = [E_DFT(고른) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (A = manifest 넓이 · 주기 셀 입계 둘) · 보정 없음",
-           "gates": {"V3b": {"metric": "σ 차 (고른 상태 − DFT 셋 최저)", "value_J_m2": gap, "threshold_J_m2": V3B_TOL, "pass": ok}},
+           "definition": ("σ̄ 차 = [E_DFT(고른) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (A = manifest 넓이 · 주기 셀 입계 둘 · "
+                          + SIGMA_BAR_LABEL + ") · 보정 없음"),
+           "sigma_bar_label": SIGMA_BAR_LABEL,
+           "gates": {"V3b": {"metric": "σ̄ 차 (고른 상태 − DFT 셋 최저 · " + SIGMA_BAR_LABEL + ")", "value_J_m2": gap, "threshold_J_m2": V3B_TOL, "pass": ok}},
            "V3b_pass": ok, "chosen_tag": ch, "chosen_is_dft_min": order[0] == ch, "dft_order": order, "uma_order": tags, "d3_record": d3rec,
            "rule": V3B_GATE_RULE, "⛔": "게이트 표만 (σ 차 · 순서) — 에너지는 출력 파일에만 · 화면에는 통과 / 못 넘음만"}
     if out_json:
@@ -1321,8 +1502,10 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
 
 
 # ─────────────────────────────── 시험 고정물 ───────────────────────────────
-def toy_candidates():
-    """시험용 후보 파일 (fcc (100) 판 · 층마다 Li 하나 · S 하나 · LJ 평형 근처 · 4 층) — ref 알갱이만 아래층 하나를 Cl 로 바꿔 ④ 가 걸리게 · rot 는 2₁ 나사로 통과.
+def toy_candidates(with_rot=False):
+    """시험용 후보 파일 (gb_csl_candidates/v2 · 개정 2) — fcc (100) 판 (층마다 Li 하나 · S 하나 · LJ 평형 근처 · 4 층) · ref 꼴만 ·
+    '끝면' 넷 (같은 알갱이 · 면내 이동만 다름: 0 = 오목 + 다리 · 1 = 다리 · 2 = 꼭대기 · 3 = 오목 — 3 은 0 과 같은 구조라 V3b 같은 끝면 묶기 시험) ·
+    두 입계 다 갈림 (separable_delta0). with_rot = rot 꼴 후보 묶음을 하나 더 (음성 — 개정 2 ② ref 만).
     물리 아님 (LJ 가 원소를 안 가른다) · 흐름 · 고르기 · 기하 · 봉인 · 이어 돌리기 시험만."""
     from ase import Atoms
     a = 3.62
@@ -1332,26 +1515,35 @@ def toy_candidates():
     pc = {"u1": u1, "u2": u2, "s": s, "d": d}
     n, z0 = 4, d / 2.0
     syms, pos = B.make_grain(ob, pc, n, z0)
-    tr = [{"i": 0, "j": 0, "t_A": [0.0, 0.0, 0.0]}, {"i": 1, "j": 1, "t_A": [b / 2, b / 2, 0.0]}, {"i": 1, "j": 0, "t_A": [b / 4, 0.0, 0.0]}]
-    s_ref = list(syms)
-    s_ref[int(np.lexsort((pos[:, 0], pos[:, 2]))[0])] = "Cl"     # ref 알갱이만 아래층 하나를 Cl → 입계 1 에 Cl 둘 · 입계 2 에 없음 (④ 걸림)
-    sets = [{"variant": v, "term": 0, "z0_A": z0, "gap_width_A": d, "stoich_ok": True, "ps4_ok": True, "dipole_e_per_A": 0.0, "dipole_ok": True,
-             "grain1": {"symbols": sy, "positions": np.round(pos, 6).tolist()}, "translations": [dict(t) for t in tr],
-             "n_overlap": 0, "n_unequal": 0, "ops": {}} for v, sy in (("rot", list(syms)), ("ref", s_ref))]
-    return {"schema": "gb_csl_candidates/v1", "plane": "toy", "csl": None, "u1": u1.tolist(), "u2": u2.tolist(), "d_A": d,
-            "area_A2": float(np.linalg.norm(np.cross(u1, u2))), "n_layers": n, "nd_A": n * d, "n_atoms": 2 * n * 2, "t_grid": [2, 2],
-            "gaps_A": list(GAPS), "terminations": [{"id": 0, "z0": z0, "width_A": d}], "sets": sets, "s": s.tolist(),
-            "oriented_bulk": {"symbols": ob.get_chemical_symbols(), "positions": ob.positions.tolist(), "cell": ob.cell.array.tolist()},
-            "counts": {"rot": {"candidates": 3}, "ref": {"candidates": 3}},
+    hollow, bridge, top = (1, 1, [b / 2, b / 2, 0.0]), (1, 0, [b / 2, 0.0, 0.0]), (0, 0, [0.0, 0.0, 0.0])
+    sep = {B.GB_MID: True, B.GB_EDGE: True}
+
+    def one(v, term, trs):
+        return {"variant": v, "term": term, "z0_A": z0, "h_step_A": d, "n_ps4_straddle": 0, "stoich_ok": True, "ps4_ok": True,
+                "dipole_e_per_A": 0.0, "dipole_ok": True, "z_gap_delta0_A": {B.GB_MID: d, B.GB_EDGE: d}, "separable_delta0": dict(sep),
+                "separable_delta_max": dict(sep), "grain1": {"symbols": list(syms), "positions": np.round(pos, 6).tolist()},
+                "translations": [{"i": i, "j": j, "t_A": list(t)} for i, j, t in trs], "n_overlap": 0, "n_eq4_fail": 0, "ops": {}}
+    sets = [one("ref", k, trs) for k, trs in ((0, [hollow, bridge]), (1, [bridge]), (2, [top]), (3, [hollow]))]
+    if with_rot:
+        sets.append(one("rot", 0, [hollow]))
+    return {"schema": CAND_SCHEMA, "amendment": B.AMEND2, "decision": B.AMEND2_DECISION, "plane": "toy", "csl": None, "u1": u1.tolist(),
+            "u2": u2.tolist(), "d_A": d, "area_A2": float(np.linalg.norm(np.cross(u1, u2))), "n_layers": n, "nd_A": n * d, "n_atoms": 2 * n * 2,
+            "t_grid": [2, 2], "gaps_A": list(GAPS), "terminations": [{"id": k, "z0": z0, "h_step_A": d} for k in range(4)], "sets": sets,
+            "s": s.tolist(), "oriented_bulk": {"symbols": ob.get_chemical_symbols(), "positions": ob.positions.tolist(), "cell": ob.cell.array.tolist()},
+            "counts": {"ref": {"candidates": 5}},
             "bulk": {"path": "시험 고정물 (벌크 아님 — 벌크 sha256 칸만 카드 값 · 개정 1 ① 게이트 시험용)", "sha256": B.COMP1_SHA256}}
 
 
-def write_toy_candidates(dirpath, empty=False, bulk_sha=None):
-    """시험 고정물 → <dir>/candidates_toy.json · SHA256SUMS (실행기 시험이 부른다). empty = 후보 0 판 · bulk_sha = 벌크 sha256 칸 (음성 시험 · 없으면 카드 값)."""
+def write_toy_candidates(dirpath, empty=False, bulk_sha=None, with_rot=False, old=False):
+    """시험 고정물 → <dir>/candidates_toy.json · SHA256SUMS (실행기 시험이 부른다). empty = 후보 0 판 · bulk_sha = 벌크 sha256 칸 (음성 시험 · 없으면 카드 값) ·
+    with_rot = rot 후보 묶음 (음성 · 개정 2 ref 만) · old = 개정 1 꼴 (gb_csl_candidates/v1 · 개정 표지 없음 · 음성)."""
     os.makedirs(dirpath, exist_ok=True)
-    C = toy_candidates()
+    C = toy_candidates(with_rot=with_rot)
     if bulk_sha is not None:
         C["bulk"]["sha256"] = bulk_sha
+    if old:
+        C["schema"] = "gb_csl_candidates/v1"
+        C.pop("amendment", None)
     if empty:
         for r in C["sets"]:
             r["translations"] = []
@@ -1368,7 +1560,7 @@ def _selftest():
     import io
     import tempfile
     from ase import Atoms
-    global D3_IMPL, ATM_IMPL
+    global D3_IMPL, ATM_IMPL, EQ4_IMPL
     ok = bad = 0
     npn = {"P": 0, "N": 0}         # 양성 (P…) · 음성 (N…) 시험 수 — 이름 첫 글자
     t0 = time.time()
@@ -1408,8 +1600,9 @@ def _selftest():
         ck("P1 ⑥ 최저 δ (겹침 · NaN 건너뜀)", best_gap(rows) == {"delta_A": 0.25, "E_eV": 0.5}, best_gap(rows))
         ck("N1 ⑥ 다 겹치면 None", best_gap([{"delta_A": 0.0, "skip": "겹침"}]) is None)
         ids = [f"c{i:02d}" for i in range(12)]
-        acc, drop = pick_top(ids, lambda c: (c != "c01", "x"))
-        ck("P1 ⑦ ④ 통과만 10 개 (뺀 것 적음)", acc == ["c00"] + ids[2:11] and drop == [{"cid": "c01", "best": "x"}], (acc, drop))
+        acc, recs = pick_top(ids, lambda c: {"ok": c != "c01", "dev_min_A": 0.7})
+        ck("P1 ⑦ 앞 10 개 · ④ 는 기록만 — 걸린 c01 도 남는다 (개정 2 ②) · 기록 10", acc == ids[:10] and len(recs) == 10
+           and recs[1] == {"cid": "c01", "ok": False, "dev_min_A": 0.7} and all(r["ok"] for r in recs if r["cid"] != "c01"), (acc, recs[:2]))
         rg = rank_groups([{"cid": "a", "group": "g"}, {"cid": "b", "group": "g"}, {"cid": "c", "group": "h"}, {"cid": "d", "group": "g"}],
                          {"a": {"E_eV": 2.0}, "b": {"E_eV": 1.0}, "c": {"E_eV": 0.0}, "d": None})
         ck("P1 ⑦ 묶음마다 E 순서 · 최저 δ 없는 후보 빠짐", rg == {"g": ["b", "a"], "h": ["c"]}, rg)
@@ -1431,6 +1624,40 @@ def _selftest():
         ck("P1 ⑨ 근접 = Δσ = ΔE/(2A) ≤ 0.01 (0.008 안 · 0.012 밖)", ch["near"] == ["s1", "s2"], ch["near"])
         ck("P1 ⑨ 진 꼴의 최저 기록", ch["lost_variant_min"] == "s5", ch["lost_variant_min"])
         ck("N1 ⑨ 수렴한 상태 없음 → 못 고름", choose([dict(st[3])], A)["chosen"] is None)
+        ck("P1 ⑨ σ̄ 표지 '두 입계 다름 (평균)' · σ̄ 차 = ΔE/(2A) (개정 2 ②) · 표지 없는 옛 칸 (dsigma) 없음",
+           ch["sigma_bar_label"] == SIGMA_BAR_LABEL == "두 입계 다름 (평균)" and abs(ch["sigma_bar_rel_J_m2"]["s2"] - 0.008) < 1e-12
+           and "dsigma_J_m2" not in ch and B.SIGMA_BAR in ch["sigma_bar_def"], ch.get("sigma_bar_label"))
+        # 개정 2 ⑤ V3b 셋 — 끝면마다 최저 · 0.001 J/m² 안 같은 끝면 하나 (순수 함수)
+        A5 = 50.0
+        e5 = lambda ds: ds * 2.0 * A5 / JM2  # noqa: E731
+        sv = {"a1": ("ga", 0.0), "a2": ("ga", 0.0002), "b1": ("gb", 0.0006), "c1": ("gc", 0.003), "a3": ("ga", 0.004), "d1": ("gd", 0.02),
+              "e1": ("ge", 0.03)}
+        st5 = {k_: {"sid": k_, "group": g_, "E_eV": e5(x_)} for k_, (g_, x_) in sv.items()}
+        rk5 = sorted(st5, key=lambda k_: (st5[k_]["E_eV"], k_))
+        vs, vi = v3b_set(rk5, st5, A5)
+        ck("P1 V3b 셋 = 끝면마다 최저 → 낮은 셋 · 0.0006 J/m² 차 끝면 (gb) 은 ga 와 하나 · 순위 앞 셋 아님 (개정 2 ⑤)", vs == ["a1", "c1", "d1"]
+           and [x_["same_as"] for x_ in vi["same_as"]] == ["a1"] and vs != rk5[:3] and vi["tie_J_m2"] == 0.001, (vs, vi["same_as"]))
+        ck("N1 V3b 대조: 묶기 끄면 (tie 0) gb 가 들어온다 · 같은 끝면 둘째 (a2 · a3) 는 어느 쪽이든 안 들어온다", v3b_set(rk5, st5, A5, tie=0.0)[0]
+           == ["a1", "b1", "c1"], v3b_set(rk5, st5, A5, tie=0.0)[0])
+        st6 = {k_: dict(v_) for k_, v_ in st5.items()}
+        st6["c1"]["E_eV"] = e5(0.0012)         # gb 0.0006 (ga 와 하나) · gc 0.0012 (남긴 ga 와 0.0012 > 0.001 — 남김 · 뺀 gb 와는 0.0006)
+        rk6 = sorted(st6, key=lambda k_: (st6[k_]["E_eV"], k_))
+        ck("P1 V3b 같은 끝면 맞대기는 남긴 끝면과만 (사슬로 안 잇는다 · 해석)", v3b_set(rk6, st6, A5)[0] == ["a1", "c1", "d1"], v3b_set(rk6, st6, A5)[0])
+        ck("N1 V3b 끝면이 셋보다 적으면 셋이 안 된다 (sweep 표지 · v3b-prepare 거부)", v3b_set(["a1", "a2"], st5, A5)[0] == ["a1"])
+        # 개정 2 3_4 — 입계마다 대표 (그 입계를 열 수 있는 상태 중 σ̄ 최저) · '못 엶' · 근접 (대표에서 0.01 안)
+        rkp = ["s1", "s2", "s3", "s4", "s5"]
+        sr = {"s1": 0.0, "s2": 0.004, "s3": 0.009, "s4": 0.012, "s5": 0.02}
+        opn = {"s1": {B.GB_MID: False, B.GB_EDGE: False}, "s2": {B.GB_MID: True, B.GB_EDGE: False}, "s3": {B.GB_MID: False, B.GB_EDGE: True},
+               "s4": {B.GB_MID: True, B.GB_EDGE: True}, "s5": {B.GB_MID: True, B.GB_EDGE: True}}
+        po_ = pick_open(rkp, opn, sr)
+        ck("P1 W① = ① 을 열 수 있는 상태 중 σ̄ 최저 (s2) · W② = ② … (s3) · σ̄ 최저 s1 (두 입계 섞임) 은 안 연다 · 근접 = 대표에서 0.01 안",
+           po_[B.GB_MID]["sid"] == "s2" and po_[B.GB_EDGE]["sid"] == "s3" and not po_["same_state"]
+           and po_[B.GB_MID]["near"] == ["s2", "s4"] and po_[B.GB_EDGE]["near"] == ["s3", "s4"], po_)
+        po2 = pick_open(rkp, {k_: {B.GB_MID: k_ == "s4", B.GB_EDGE: k_ in ("s4", "s5")} for k_ in rkp}, sr)
+        ck("P1 같은 상태면 하나 (s4 가 W① · W② 둘 다)", po2[B.GB_MID]["sid"] == po2[B.GB_EDGE]["sid"] == "s4" and po2["same_state"], po2)
+        po3 = pick_open(rkp, {k_: {B.GB_MID: False, B.GB_EDGE: k_ == "s5"} for k_ in rkp}, sr)
+        ck("N1 ① 을 열 수 있는 상태가 없으면 W① '못 엶' (대표 · 근접 없음) · W② 는 따로", po3[B.GB_MID] == {"sid": None, "status": "못 엶", "near": []}
+           and po3[B.GB_EDGE]["sid"] == "s5" and po3[B.GB_EDGE]["status"] == "엶" and not po3["same_state"], po3)
         ck("P1 ⑫ 층 수 = ceil(5/d)", [thick_layers(x) for x in (5.82, 2.06, 2.25, 1.81, 5.0)] == [1, 3, 3, 3, 1],
            [thick_layers(x) for x in (5.82, 2.06, 2.25, 1.81, 5.0)])
         ck("P1 ⑫ |ΔW| 0.009 → 통과 (얇은 셀)", thick_decision(0.300, 0.309)["main"] == "thin")
@@ -1474,6 +1701,9 @@ def _selftest():
         ck("P2 접힌 알갱이 1 원자 → 다시 놓으면 아래 (알갱이 1 쪽)", zc[k1] < cc / 2 and (zc[lab == 0] < cc / 2).all() and (zc[lab == 1] > cc / 2).all(),
            (zc[k1], cc))
         ck("P2 다시 놓은 뒤 입계 1 가운데 = 셀 경계", abs(zc[lab == 0].min() - (cc - zc[lab == 1].max())) < 1e-9 and separable(gap))
+        gg_, gp_ = gb_gaps(w, lab), B.gb_gap_pair(w, lab)
+        ck("P2 훑기 쪽 펼치기 (gb_gaps · shift_c) = gb_csl_bicrystal 펼치기 (gb_gap_pair · to_boundary) — 셀 경계로 접힌 알갱이 1 원자도",
+           abs(gg_[0] - gp_[B.GB_EDGE]) < 1e-12 and abs(gg_[1] - gp_[B.GB_MID]) < 1e-12, (gg_, gp_))
         o = open_cell(rc_)
         ck("P2 ⑩ 열기 = c + 10 · 데카르트 그대로", abs(o.cell.array[2, 2] - cc - 10.0) < 1e-12 and np.abs(o.positions - rc_.positions).max() == 0.0)
         bad_ = at0.copy()
@@ -1482,7 +1712,26 @@ def _selftest():
         p[k2, 2] += 2.0                              # 알갱이 2 원자가 입계 1 을 넘어 알갱이 1 안으로
         bad_.positions = p
         ck("N2 입계 1 이 z 면으로 안 갈리면 separable 거짓", not separable(recentre(bad_, lab)[1]), recentre(bad_, lab)[1])
-        ck("P2 후보 파일 알갱이 = 다시 만든 알갱이 (rot) · ref 는 Cl 로 바꿔 다름", grain_consistent(C, 0) and not grain_consistent(C, 1))
+        Cx = toy_candidates()
+        Cx["sets"][1]["grain1"]["symbols"][0] = "Cl"
+        ck("P2 후보 파일 알갱이 = 다시 만든 알갱이 (끝면 넷) · 원소 하나 바꾸면 다름", all(grain_consistent(C, i) for i in range(4))
+           and not grain_consistent(Cx, 1))
+        # 개정 2 ④ — 입계마다 열 수 있음 = 끝면 (만든 그대로 δ 0) · 상태 (이완 끝) 둘 다 갈림
+        ss = {"separable_delta0": {B.GB_MID: True, B.GB_EDGE: True}}
+        o1_ = openable_of({}, at0, lab, ss)
+        ck("P2 열 수 있음 = 끝면 · 상태 둘 다 갈림 (시험 고정물 · 두 입계)", o1_["openable"] == {B.GB_MID: True, B.GB_EDGE: True} and o1_["mixing"] == [], o1_)
+        o2_ = openable_of({}, at0, lab, {"separable_delta0": {B.GB_MID: False, B.GB_EDGE: True}})
+        ck("N2 끝면이 ① 에서 섞이면 (만든 그대로 δ 0) 상태가 갈려도 ① 은 못 연다 (개정 2 ④)", o2_["openable"] == {B.GB_MID: False, B.GB_EDGE: True}
+           and o2_["mixing"] == [B.GB_MID] and o2_["state_separable"][B.GB_MID], o2_)
+        b2_ = at0.copy()
+        zu2 = unwrap_grains(b2_, lab)
+        kb_ = int(np.where(lab == 0)[0][np.argmin(zu2[lab == 0])])          # 알갱이 1 바닥 원자 (입계 ② 쪽)
+        p = b2_.positions.copy()
+        p[kb_, 2] -= gb_gaps(at0, lab)[0] + 0.3
+        b2_.positions = p
+        o3_ = openable_of({}, b2_, lab, ss)
+        ck("N2 상태 (이완 끝) 가 ② 에서 섞이면 끝면이 갈려도 ② 못 연다 · ① 은 연다 (입계마다 따로)", o3_["openable"] == {B.GB_MID: True, B.GB_EDGE: False}
+           and not o3_["state_separable"][B.GB_EDGE] and o3_["gap_A"][B.GB_EDGE] < 0 < o3_["gap_A"][B.GB_MID], o3_)
 
         # ── P3 UMA 결박 (make_calc 를 가짜로 — fairchem 없이 결박 규칙만)
         orig = U.make_calc
@@ -1660,6 +1909,16 @@ def _selftest():
         pn_ = os.path.join(T, "cand_nd.json")
         _dump(pn_, Cn)
         ck("N6 nd ≠ 층 수 × d → 거부", raises(lambda: load_candidates(pn_)))
+        p_old = write_toy_candidates(os.path.join(T, "old_in"), old=True)
+        ck("N6 개정 1 후보 파일 (gb_csl_candidates/v1 · ④ 게이트 · H_TIE 1e-6) → 거부 (개정 2)", raises(lambda: load_candidates(p_old)))
+        Cs = toy_candidates()
+        del Cs["sets"][2]["separable_delta0"]
+        ps_ = os.path.join(T, "cand_nosep.json")
+        _dump(ps_, Cs)
+        ck("N6 묶음에 입계마다 갈림 (separable_delta0) 이 없다 → 거부", raises(lambda: load_candidates(ps_)))
+        p_rot = write_toy_candidates(os.path.join(T, "rot_in"), with_rot=True)
+        ck("N6 rot 꼴 후보가 든 후보 파일 → 거부 (개정 2 ② ref 꼴만 · preflight 앞)", raises(lambda: sweep(p_rot, os.path.join(T, "rot_out"), calc_kind="lj",
+           device="cpu", preflight=True, quiet=True)) and not os.path.exists(os.path.join(T, "rot_out")))
         ck("P6 preflight (계산 0)", sweep(cpath, os.path.join(T, "pf"), calc_kind="lj", device="cpu", preflight=True, quiet=True) == (0, None)
            and not os.path.exists(os.path.join(T, "pf")))
         o1 = os.path.join(sw, "out")
@@ -1669,7 +1928,7 @@ def _selftest():
         finally:
             os.environ.pop("GB_THETA_TEST_STOP", None)
         Cm = toy_candidates()
-        Cm["sets"][0]["translations"][2]["t_A"] = [0.5, 0.0, 0.0]
+        Cm["sets"][0]["translations"][1]["t_A"] = [0.5, 0.0, 0.0]
         pm_ = os.path.join(T, "cand_other.json")
         _dump(pm_, Cm)
         ck("N6 같은 폴더에 다른 후보 파일 → 거부 (이어 돌리지 않는다)", raises(lambda: sweep(pm_, o1, calc_kind="lj", device="cpu", quiet=True)))
@@ -1679,35 +1938,88 @@ def _selftest():
         R = json.load(open(os.path.join(o1, "sweep_toy.json"), encoding="utf-8"))
         ck("P6 훑기 봉인 · .sha256", rc == 0 and hsw == _sha(os.path.join(o1, "sweep_toy.json"))
            and open(os.path.join(o1, "sweep_toy.json.sha256")).read().split()[0] == hsw and R["verdict"] == "봉인 끝", (rc, R.get("verdict")))
-        ck("P6 이어 돌리기 — ⑧ 이완 셋은 다시 안 돌림", R["relax_count"]["이어"] >= 3, R["relax_count"])
+        ck("P6 이어 돌리기 — ⑧ 이완 다섯은 다시 안 돌림", R["relax_count"]["이어"] >= 5, R["relax_count"])
         ck("P6 화면 = 진행만 (소수 셋째 자리 숫자 없음)", not re.search(r"-?\d+\.\d{3,}", buf.getvalue()), re.findall(r"-?\d+\.\d{3,}", buf.getvalue())[:3])
-        ck("P6 ⑥ 단일점 줄 6 × 9 · 겹침 건너뜀 3 (δ −0.5)", R["rigid"]["n_rows"] == 54 and R["rigid"]["n_skip_overlap"] == 3, R["rigid"]["n_skip_overlap"])
-        ck("P6 ⑦ ref 후보는 ④ 다시 보기에서 다 빠짐 · rot 3", sorted(x["cid"] for x in R["drop_eq"]) == sorted(c["cid"] for c in cands if c["variant"] == "ref")
-           and len(R["top"]["rot_t0"]) == 3 and R["top"]["ref_t0"] == [], (R["top"], len(R["drop_eq"])))
+        ck("P6 화면 σ̄ 표지 '두 입계 다름 (평균)' (⑨ 줄 · 봉인 줄) · W① · W② 엶", buf.getvalue().count(SIGMA_BAR_LABEL) >= 2
+           and "W① 엶 · W② 엶" in buf.getvalue(), buf.getvalue()[-300:])
+        ck("P6 ⑥ 단일점 줄 5 × 9 · 겹침 건너뜀 1 (꼭대기 · δ −0.5)", R["rigid"]["n_rows"] == 45 and R["rigid"]["n_skip_overlap"] == 1, R["rigid"]["n_skip_overlap"])
+        ck("P6 ⑦ ④ 기록만 — 후보 다섯 다 top (묶음 넷) · ④ 기록 다섯 (최소 어긋남 · 게이트 아님)",
+           sorted(sum(R["top"].values(), [])) == sorted(c["cid"] for c in cands) and len(R["top"]) == 4 and len(R["eq4"]) == 5
+           and all(r_["dev_min_A"] is not None and r_["n_tried"] > 0 for r_ in R["eq4"]), (R["top"], R["eq4"][:1]))
         kinds = [s["kind"] for s in R["states"]]
-        ck("P6 ⑧ 다듬음 3 · 다듬기 전 3 · c 훑기 12", kinds.count("다듬음") == 3 and kinds.count("다듬기 전 (기록만)") == 3 and len(R["cscan"]) == 12, kinds)
-        ck("P6 ⑨ 고른 상태 = 다듬은 상태 중 최저 · 진 꼴 없음 기록", R["chosen"]["variant"] == "rot" and R["lost_variant_min"] is None
-           and R["choice"]["chosen"] == min((s for s in R["states"] if s["kind"] in ("이완", "다듬음") and s["converged"]), key=lambda s: s["E_eV"])["sid"])
-        oc = R["open"][R["choice"]["chosen"]]
-        ck("P6 ⑩ W · D3 (사후 · 같은 기하) · ATM 기록", oc["W_sep_uma_J_m2"] is not None
-           and abs(oc["W_sep_uma_d3_J_m2"] - oc["W_sep_uma_J_m2"] - 1e-3 * G.RY_EV / R["settings"]["area_A2"] * JM2) < 1e-9
-           and abs(oc["ATM_J_m2"] - 1e-3 / R["settings"]["area_A2"] * JM2) < 1e-9, oc)
-        th = R["thickness"]
-        ck("P6 ⑫ 두께 탐침 (+3 층 · 28 원자 · 판정 · 주 셀)", th["k_layers"] == 3 and th["n_layers"] == 7 and th["n_atoms"] == 28
-           and th["pass"] in (True, False) and R["main_cell"] == ("thin" if th["pass"] else "thick"), {k: th.get(k) for k in ("k_layers", "n_layers", "pass")})
+        ck("P6 ⑧ 다듬음 5 · 다듬기 전 5 · c 훑기 20", kinds.count("다듬음") == 5 and kinds.count("다듬기 전 (기록만)") == 5 and len(R["cscan"]) == 20, kinds)
+        ck("P6 ⑨ 고른 상태 = 다듬은 상태 중 σ̄ 최저 (ref · 오목 t0) · 진 꼴 없음 기록", R["chosen"]["variant"] == "ref" and R["lost_variant_min"] is None
+           and R["choice"]["chosen"] == min((s for s in R["states"] if s["kind"] in ("이완", "다듬음") and s["converged"]), key=lambda s: (s["E_eV"], s["sid"]))["sid"]
+           and {s["sid"]: s for s in R["states"]}[R["chosen"]["sid"]]["group"] == "ref_t0")
+        ck("P6 봉인 = 개정 2 · σ̄ 표지 (settings · choice · W) · ④ 규칙 · 열기 규칙", R["amendment"] == B.AMEND2 and R["schema"] == SWEEP_SCHEMA
+           and R["settings"]["sigma_bar_label"] == R["choice"]["sigma_bar_label"] == R["chosen"]["sigma_bar_label"] == SIGMA_BAR_LABEL
+           and all(R["W"][k]["sigma_bar_label"] == SIGMA_BAR_LABEL for k in B.GBS) and R["eq4_rule"] == B.EQ4_RULE and R["open_rule"] == OPEN_RULE)
+        oc = {k: R["open"][k][R["W"][k]["sid"]] for k in B.GBS}
+        ck("P6 ⑩ 입계마다 W (① · ② 엶 · 같은 상태 = σ̄ 최저) · D3 (사후 · 같은 기하) · ATM 기록",
+           all(R["W"][k]["status"] == "엶" and R["W"][k]["sid"] == R["choice"]["chosen"] for k in B.GBS) and R["open_pick"]["same_state"]
+           and all(oc[k]["W_sep_uma_J_m2"] is not None and abs(oc[k]["W_sep_uma_d3_J_m2"] - oc[k]["W_sep_uma_J_m2"] - 1e-3 * G.RY_EV / R["settings"]["area_A2"] * JM2) < 1e-9
+                   and abs(oc[k]["ATM_J_m2"] - 1e-3 / R["settings"]["area_A2"] * JM2) < 1e-9 and oc[k]["gb"] == k for k in B.GBS), oc)
+        ck("P6 ⑩ 근접 = 입계마다 대표에서 σ̄ 0.01 안 (같은 구조 t3 오목 포함) · 연 것 = 근접", all(R["choice"]["chosen"] in R["W"][k]["near"]
+           and len(R["W"][k]["near"]) >= 2 and set(R["open"][k]) == set(R["W"][k]["near"]) for k in B.GBS), {k: R["W"][k]["near"] for k in B.GBS})
+        th = R["thickness"][R["choice"]["chosen"]]
+        ck("P6 ⑫ 두께 탐침 하나 (대표 같은 상태 · +3 층 · 28 원자 · 입계마다 판정 · 주 셀)", len(R["thickness"]) == 1 and th["k_layers"] == 3
+           and th["n_layers"] == 7 and th["n_atoms"] == 28 and all(th["per_gb"][k]["pass"] in (True, False) for k in B.GBS)
+           and R["main_cell"] == {k: ("thin" if th["per_gb"][k]["pass"] else "thick") for k in B.GBS}, {k: th["per_gb"][k].get("pass") for k in B.GBS})
         sd = os.path.join(o1, "states")
-        names = ("toy_main_bound.json", "toy_main_bound.xyz", "toy_main_bound.vasp", "toy_main_open.json", "toy_thin_bound.json", "toy_thick_bound.json",
-                 "toy_v3b_1.json", "rigid.jsonl")
-        ck("P6 봉인 파일 sha256 = 실제 파일", all(R["files_sha256"].get(n) == _sha(os.path.join(sd if n != "rigid.jsonl" else o1, n)) for n in names),
-           [n for n in names if R["files_sha256"].get(n) is None])
-        m_, sites = G.load_structure(os.path.join(sd, "toy_main_bound.json"))
-        area, c0, cart = G.geometry(m_, [(e_ if e_ in G.SPECIES else "Li", f_) for e_, f_ in sites])
-        lab_ = np.array(json.load(open(os.path.join(sd, "toy_main_bound.json"), encoding="utf-8"))["meta"]["grain_labels"])
-        zz = np.array([q[2] for _, q in cart])
-        ck("P6 주 셀 입계 상태 = load_structure 로 접어도 알갱이 1 아래 · 2 위 (V3 열기와 같은 꼴)", (zz[lab_ == 0] < c0 / 2).all() and (zz[lab_ == 1] > c0 / 2).all())
+        names = ("toy_W1_main_bound.json", "toy_W1_main_bound.xyz", "toy_W1_main_bound.vasp", "toy_W1_main_open.json", "toy_W2_main_bound.json",
+                 "toy_W2_main_open.json", "toy_W1_thin_bound.json", "toy_W2_thin_bound.json", "toy_W1_thick_bound.json", "toy_v3b_1.json", "rigid.jsonl")
+        ck("P6 봉인 파일 sha256 = 실제 파일 (입계마다 V3 입력 W1 · W2)", all(R["files_sha256"].get(n) == _sha(os.path.join(sd if n != "rigid.jsonl" else o1, n))
+                                                                    for n in names), [n for n in names if R["files_sha256"].get(n) is None])
+        ck("P6 V3 입력 = 입계마다 (파일 · sha256 · 대표 · 주 셀 · 셀 경계 입계)", all(R["v3_inputs"][k]["status"] == "엶"
+           and R["v3_inputs"][k]["file"] == f"states/toy_W{GB_NUM[k]}_main_bound.json" and R["v3_inputs"][k]["sha256"] == R["files_sha256"][f"toy_W{GB_NUM[k]}_main_bound.json"]
+           and R["v3_inputs"][k]["gb"] == k and R["v3_inputs"][k]["main_cell"] == R["main_cell"][k] for k in B.GBS))
+        for k in B.GBS:
+            m_, sites = G.load_structure(os.path.join(sd, f"toy_W{GB_NUM[k]}_main_bound.json"))
+            area, c0, cart = G.geometry(m_, [(e_ if e_ in G.SPECIES else "Li", f_) for e_, f_ in sites])
+            lab_ = np.array(json.load(open(os.path.join(sd, f"toy_W{GB_NUM[k]}_main_bound.json"), encoding="utf-8"))["meta"]["grain_labels"])
+            zz = np.array([q[2] for _, q in cart])
+            lo_, hi_ = (0, 1) if k == B.GB_EDGE else (1, 0)
+            ck(f"P6 W{GB_NUM[k]} 주 셀 입계 상태 = load_structure 로 접어도 알갱이 {lo_ + 1} 아래 · {hi_ + 1} 위 (셀 경계 = 입계 {k} · V3 열기와 같은 꼴)",
+               (zz[lab_ == lo_] < c0 / 2).all() and (zz[lab_ == hi_] > c0 / 2).all())
         pg = dict(x.split("=", 1) for x in open(os.path.join(o1, "progress.txt"), encoding="utf-8").read().splitlines())
-        ck("P6 progress (단계 끝 · 봉인 sha256 · 단계 순서 8)", pg.get("stage.seal") == "끝" and pg.get("sealed_sha256") == hsw and pg.get("stage.s12") == "끝"
-           and len(pg.get("stage_order", "").split(",")) == 8 and not re.search(r"\d\.\d{3,}", "".join(pg.values())), pg)
+        ck("P6 progress (단계 끝 · 봉인 sha256 · 단계 순서 8 · σ̄ 표지 · W1 · W2 엶 · 근접 · 두께 · 주 셀)", pg.get("stage.seal") == "끝"
+           and pg.get("sealed_sha256") == hsw and pg.get("stage.s12") == "끝" and len(pg.get("stage_order", "").split(",")) == 8
+           and pg.get("sigma_bar") == SIGMA_BAR_LABEL and pg.get("W1") == pg.get("W2") == "엶" and pg.get("n_near_W1", "").isdigit()
+           and pg.get("thick_W1") in ("통과", "걸림") and pg.get("main_cell_W2") in ("thin", "thick") and pg.get("n_eq4") == "5"
+           and not re.search(r"\d\.\d{3,}", "".join(pg.values())), pg)
+        # 개정 2 ③ — W① 사본 (c/2 옮김) = W② 사본 (셀 그대로) 을 z 로만 옮긴 같은 결정 · 같은 가짜 에너지 · 여는 입계 = 셀 경계
+        def load_state(p_):
+            J_ = json.load(open(p_, encoding="utf-8"))
+            mm_, ss_ = G.load_structure(p_)
+            return J_["meta"], Atoms([e_ for e_, _ in ss_], scaled_positions=[f_ for _, f_ in ss_], cell=mm_, pbc=True)
+        m1_, x1_ = load_state(os.path.join(sd, "toy_W1_thin_bound.json"))
+        m2_, x2_ = load_state(os.path.join(sd, "toy_W2_thin_bound.json"))
+        lb9 = np.array(m1_["grain_labels"])
+        c9 = float(x1_.cell.array[2, 2])
+        sh9 = (m2_["boundary_centre_A"] - m1_["boundary_centre_A"]) % c9
+        dz9 = np.mod(x1_.positions[:, 2] - x2_.positions[:, 2] - sh9 + c9 / 2, c9) - c9 / 2
+        ck("P9 W① 사본 = W② 사본을 z 로만 옮긴 같은 결정 (같은 상태 · 원소 · 순서 · 셀 · x y 같음 · z 차 하나 ≈ c/2)", m1_["sid"] == m2_["sid"]
+           and x1_.get_chemical_symbols() == x2_.get_chemical_symbols() and np.allclose(x1_.cell.array, x2_.cell.array)
+           and np.abs(x1_.positions[:, :2] - x2_.positions[:, :2]).max() < 1e-6 and np.abs(dz9).max() < 1e-6 and abs(sh9 - c9 / 2) < 0.5
+           and m1_["gb"] == B.GB_MID and m2_["gb"] == B.GB_EDGE, (sh9, c9 / 2))
+        calc9, _ = U.make_calc("lj", "cpu", "none")
+        e9 = []
+        for x_ in (x1_, x2_):
+            x_.calc = calc9
+            e9.append(float(x_.get_potential_energy()))
+        est9 = {s["sid"]: s for s in R["states"]}[m1_["sid"]]["E_eV"]
+        ck("P9 같은 가짜 에너지 (LJ · W① · W② 사본 · 이완 끝과 1e-5 eV 안) · 평행 이동 점검 표지 없음", abs(e9[0] - e9[1]) < 1e-6 and abs(e9[0] - est9) < 1e-5
+           and not any("평행 이동" in f for f in R["flags"]), (e9, est9))
+
+        def ends(z_, mask, low):
+            v_ = z_[mask].min() if low else z_[mask].max()
+            return {int(i_) for i_ in np.where(mask & (np.abs(z_ - v_) < 0.05))[0]}
+        allm = np.ones(len(lb9), bool)
+        ck("P9 여는 입계 = 셀 경계 — W① 사본: 경계 위 = 알갱이 2 바닥 · 아래 = 알갱이 1 꼭대기 (= W② 사본의 c/2 입계 ① 원자) · W② 사본: 경계 위 = 알갱이 1 바닥",
+           ends(x1_.positions[:, 2], allm, True) == ends(x2_.positions[:, 2], lb9 == 1, True)
+           and ends(x1_.positions[:, 2], allm, False) == ends(x2_.positions[:, 2], lb9 == 0, False)
+           and ends(x2_.positions[:, 2], allm, True) == ends(x2_.positions[:, 2], lb9 == 0, True)
+           and (x1_.positions[lb9 == 1, 2] < c9 / 2).all() and (x1_.positions[lb9 == 0, 2] > c9 / 2).all())
         ck("N6 봉인 뒤 다시 → 거부", raises(lambda: sweep(cpath, o1, calc_kind="lj", device="cpu", quiet=True)))
         calc, _ = U.make_calc("lj", "cpu", "none")
         cnt = {"이어": 0, "새로": 0}
@@ -1740,16 +2052,19 @@ def _selftest():
             globals()["relax_job"] = rj0
         Ru = json.load(open(os.path.join(T, "unconv_out", "sweep_toy.json"), encoding="utf-8"))
         ku = [s["kind"] for s in Ru["states"]]
-        ck("N6 ⑧ 다듬음 미수렴 → 다듬기 전 상태를 고르기에 둠 · 표지 3", rcu == 0 and ku.count("다듬기 전 (기록만)") == 0
+        ck("N6 ⑧ 다듬음 미수렴 → 다듬기 전 상태를 고르기에 둠 · 표지 5", rcu == 0 and ku.count("다듬기 전 (기록만)") == 0
            and (Ru.get("choice") or {}).get("chosen") in {s["refines"] for s in Ru["states"] if s.get("refines")}
-           and sum("다듬은 뒤 미수렴" in f for f in Ru["flags"]) == 3, (rcu, ku.count("다듬기 전 (기록만)"), (Ru.get("choice") or {}).get("chosen")))
+           and sum("다듬은 뒤 미수렴" in f for f in Ru["flags"]) == 5, (rcu, ku.count("다듬기 전 (기록만)"), (Ru.get("choice") or {}).get("chosen")))
         pe = write_toy_candidates(os.path.join(T, "empty_in"), empty=True)
         rc0, h0 = sweep(pe, os.path.join(T, "empty_out"), calc_kind="lj", device="cpu", quiet=True)
         R0 = json.load(open(os.path.join(T, "empty_out", "sweep_toy.json"), encoding="utf-8"))
         ck("N6 후보 0 → 종료 6 · '후보 0' 봉인", rc0 == 6 and R0["verdict"].startswith("후보 0") and h0 == _sha(os.path.join(T, "empty_out", "sweep_toy.json")))
         # ── P7 개정 1 ① 벌크 게이트 (훑기) · V3b (봉인 훑기 → DFT SCF 입력 셋 · R0 · 판정) — 시험 봉인 (lj · toy) 은 allow_mock 으로만
-        ck("P7 훑기 기록 = 벌크 comp1 V0 sha256 · v3b = 고르기 순위 앞 셋 · 고른 = 순위 1",
-           R["bulk"]["sha256"] == B.COMP1_SHA256 and len(R["v3b"]) == 3 and R["v3b"] == R["choice"]["ranked"][:3] and R["v3b"][0] == R["choice"]["chosen"],
+        stR = {s["sid"]: s for s in R["states"]}
+        ck("P7 훑기 기록 = 벌크 comp1 V0 sha256 · v3b = 개정 2 ⑤ 셋 (끝면 셋 · t3 오목은 t0 와 하나 · 순위 앞 셋 아님) · 고른 = 순위 1",
+           R["bulk"]["sha256"] == B.COMP1_SHA256 and len(R["v3b"]) == 3 and R["v3b"] == v3b_set(R["choice"]["ranked"], stR, R["settings"]["area_A2"])[0]
+           and R["v3b"] != R["choice"]["ranked"][:3] and [stR[s]["group"] for s in R["v3b"]] == ["ref_t0", "ref_t1", "ref_t2"]
+           and [x_["group"] for x_ in R["v3b_terms"]["same_as"]] == ["ref_t3"] and R["v3b"][0] == R["choice"]["chosen"],
            (R.get("bulk"), R["v3b"], R["choice"]["ranked"]))
         pwb = write_toy_candidates(os.path.join(T, "wrong_bulk"), bulk_sha="0" * 64)
         ck("N7 후보 파일 벌크 sha256 ≠ comp1 → 벌크 거부 (preflight 앞 · 폴더 안 만듦)",
@@ -1769,18 +2084,80 @@ def _selftest():
                              "--preflight"], capture_output=True, text=True, timeout=600)
         ck("N7 명령줄 sweep · 벌크 다름 → 종료 8 (실행기가 RC 8 로 옮긴다)", r8.returncode == 8 and "벌크" in r8.stdout, (r8.returncode, r8.stdout[-200:], r8.stderr[-200:]))
 
-        # 훑기 V3b: 입계 1 이 안 갈려도 셋 다 쓴다 (V3b = 입계 상태 SCF · 열기만 못 함) — 시험 고리 (separable 을 늘 거짓)
+        # 훑기: 두 입계 다 섞이는 상태도 σ̄ 순위 · V3b 셋에 쓴다 (표지) · W① · W② 는 '못 엶' · ④ 가 다 걸려도 후보를 안 뺀다 —
+        #   시험 고리 (separable 을 늘 거짓 · ④ 기록을 늘 '걸림')
         sep0 = separable
         globals()["separable"] = lambda gap1: False
+        EQ4_IMPL = lambda at_: {"ok": False, "dev_min_A": 0.9, "op": "시험", "bijective": True, "n_tried": 1}  # noqa: E731
         try:
             rcs, _ = sweep(cpath, os.path.join(T, "nosep_out"), calc_kind="lj", device="cpu", quiet=True)
         finally:
             globals()["separable"] = sep0
+            EQ4_IMPL = None
         Rs = json.load(open(os.path.join(T, "nosep_out", "sweep_toy.json"), encoding="utf-8"))
-        ck("P7 입계 1 이 안 갈리는 상태도 V3b 셋 다 씀 · 표지 3 · 열기 W 없음",
-           rcs == 0 and len(Rs["v3b"]) == 3 and Rs["v3b"] == Rs["choice"]["ranked"][:3] and sum(f.startswith("V3b ") and "안 갈린다" in f for f in Rs["flags"]) == 3
+        ck("P7 섞이는 상태도 σ̄ 순위 · V3b 셋 다 씀 · V3b 섞임 표지 3 · W① · W② 못 엶 · V3 입력 · 두께 탐침 없음",
+           rcs == 0 and len(Rs["v3b"]) == 3 and Rs["v3b"] == v3b_set(Rs["choice"]["ranked"], {s["sid"]: s for s in Rs["states"]}, Rs["settings"]["area_A2"])[0]
+           and sum(f.startswith("V3b ") and "섞이는 상태" in f for f in Rs["flags"]) == 3
            and all(os.path.isfile(os.path.join(T, "nosep_out", "states", f"toy_v3b_{i}.json")) for i in (1, 2, 3))
-           and Rs["open"][Rs["choice"]["chosen"]]["W_sep_uma_J_m2"] is None, (rcs, Rs["v3b"], [f for f in Rs["flags"] if f.startswith("V3b")]))
+           and all(Rs["W"][k]["status"] == "못 엶" and Rs["v3_inputs"][k]["file"] is None for k in B.GBS) and Rs["thickness"] == {}
+           and not os.path.exists(os.path.join(T, "nosep_out", "states", "toy_W1_main_bound.json"))
+           and len(Rs["separable"]) == len(Rs["choice"]["ranked"]) and all(v_["mixing"] == list(B.GBS) for v_ in Rs["separable"].values()),
+           (rcs, Rs["v3b"], [f for f in Rs["flags"] if f.startswith("V3b")]))
+        ck("P7 ④ 가 다 걸려도 (기록 '걸림') 후보를 안 뺀다 — top = 후보 다섯 다 · eq4 기록 다섯 다 걸림 (개정 2 ②)",
+           sorted(sum(Rs["top"].values(), [])) == sorted(c["cid"] for c in cands) and len(Rs["eq4"]) == 5 and not any(r_["ok"] for r_ in Rs["eq4"]), Rs["top"])
+        pgs = dict(x.split("=", 1) for x in open(os.path.join(T, "nosep_out", "progress.txt"), encoding="utf-8").read().splitlines())
+        ck("P7 progress W1 · W2 = 못 엶 · 두께 — · 주 셀 — · ④ 0.05 넘음 5", pgs.get("W1") == pgs.get("W2") == "못 엶" and pgs.get("thick_W1") == "—"
+           and pgs.get("main_cell_W2") == "—" and pgs.get("n_eq4_fail") == "5", pgs)
+        # 대표가 둘 (W① ≠ W②) — 시험 고리: 오목 끝면 (t0 · t3) 은 입계 ① 을 못 연다 (끝면이 ① 에서 섞인 것처럼)
+        oo0 = openable_of
+
+        def oo_two(st_, at_, lab__, cset_):
+            r_ = oo0(st_, at_, lab__, cset_)
+            if st_.get("group") in ("ref_t0", "ref_t3"):
+                r_["openable"][B.GB_MID] = False
+                r_["mixing"] = [k_ for k_ in B.GBS if not r_["openable"][k_]]
+            return r_
+        globals()["openable_of"] = oo_two
+        try:
+            rc2, _ = sweep(cpath, os.path.join(T, "two_out"), calc_kind="lj", device="cpu", quiet=True)
+        finally:
+            globals()["openable_of"] = oo0
+        R2w = json.load(open(os.path.join(T, "two_out", "sweep_toy.json"), encoding="utf-8"))
+        st2 = {s["sid"]: s for s in R2w["states"]}
+        w1_, w2_ = R2w["W"][B.GB_MID], R2w["W"][B.GB_EDGE]
+        ck("P8 대표 둘 — W② = σ̄ 최저 (오목 t0) · W① = ① 을 열 수 있는 상태 중 σ̄ 최저 (다리 t1) · 두께 탐침 둘 (대표마다)",
+           rc2 == 0 and w2_["sid"] == R2w["choice"]["chosen"] and st2[w1_["sid"]]["group"] == "ref_t1" and w1_["status"] == w2_["status"] == "엶"
+           and set(R2w["thickness"]) == {w1_["sid"], w2_["sid"]} and not R2w["open_pick"]["same_state"]
+           and R2w["thickness"][w1_["sid"]]["gbs"] == [B.GB_MID] and R2w["thickness"][w2_["sid"]]["gbs"] == [B.GB_EDGE], (rc2, w1_.get("sid"), w2_.get("sid")))
+        j1 = json.load(open(os.path.join(T, "two_out", "states", "toy_W1_main_bound.json"), encoding="utf-8"))["meta"]
+        j2 = json.load(open(os.path.join(T, "two_out", "states", "toy_W2_main_bound.json"), encoding="utf-8"))["meta"]
+        ck("P8 V3 입력 둘 — W1 (대표 t1 · 입계 ① 이 셀 경계) · W2 (대표 t0 · 입계 ② 가 셀 경계) · 근접에 ① 못 여는 상태 없음 · 섞임 표지",
+           R2w["v3_inputs"][B.GB_MID]["sid"] == j1["sid"] == w1_["sid"] and R2w["v3_inputs"][B.GB_EDGE]["sid"] == j2["sid"] == w2_["sid"]
+           and j1["gb"] == B.GB_MID and j2["gb"] == B.GB_EDGE and all(st2[s]["group"] not in ("ref_t0", "ref_t3") for s in w1_["near"])
+           and set(R2w["open"][B.GB_MID]) == set(w1_["near"]) and set(R2w["open"][B.GB_EDGE]) == set(w2_["near"])
+           and any("섞이는 상태" in f for f in R2w["flags"]), (j1.get("sid"), j2.get("sid"), w1_["near"]))
+
+        # ⑫ 걸림 (시험 고리: 두께 문턱을 음수로) → 입계마다 두꺼운 셀이 주 셀 · W = 두꺼운 셀 W (얇은 셀 W 는 W_thin) · V3 입력 = 두꺼운 셀
+        tt0 = THICK_TOL
+        globals()["THICK_TOL"] = -1.0
+        try:
+            rct, _ = sweep(cpath, os.path.join(T, "thick_out"), calc_kind="lj", device="cpu", quiet=True)
+        finally:
+            globals()["THICK_TOL"] = tt0
+        Rt = json.load(open(os.path.join(T, "thick_out", "sweep_toy.json"), encoding="utf-8"))
+        sdt = os.path.join(T, "thick_out", "states")
+        okt = rct == 0
+        for k in B.GBS:
+            wk, pk = Rt["W"][k], Rt["thickness"][Rt["W"][k]["sid"]]["per_gb"][k]
+            mbt = os.path.join(sdt, f"toy_W{GB_NUM[k]}_main_bound.json")
+            okt = (okt and wk["main_cell"] == Rt["main_cell"][k] == Rt["v3_inputs"][k]["main_cell"] == "thick" and wk["thick_pass"] is False
+                   and wk["W_sep_uma_J_m2"] == pk["open"]["W_sep_uma_J_m2"] and wk["W_thin_J_m2"] == Rt["open"][k][wk["sid"]]["W_sep_uma_J_m2"]
+                   and open(mbt, encoding="utf-8").read() == open(os.path.join(sdt, f"toy_W{GB_NUM[k]}_thick_bound.json"), encoding="utf-8").read()
+                   and Rt["v3_inputs"][k]["sha256"] == _sha(mbt) and len(json.load(open(mbt, encoding="utf-8"))["relaxed_structures"]["sites"]) == 28)
+        pgt = dict(x.split("=", 1) for x in open(os.path.join(T, "thick_out", "progress.txt"), encoding="utf-8").read().splitlines())
+        ck("P8 ⑫ 걸림 → 입계마다 두꺼운 셀이 주 셀 · W = 두꺼운 셀 W (얇은 셀 W 는 W_thin) · V3 입력 = 두꺼운 셀 (28 원자) · progress 걸림 · thick",
+           okt and pgt.get("thick_W1") == pgt.get("thick_W2") == "걸림" and pgt.get("main_cell_W1") == "thick",
+           {k: Rt["W"][k].get("main_cell") for k in B.GBS})
 
         sealed_ = os.path.join(o1, "sweep_toy.json")
         ck("N7 시험 봉인 (lj · toy) → V3b 거부 (allow_mock 없이)", raises(lambda: v3b_states(sealed_, hsw)))
@@ -1792,6 +2169,9 @@ def _selftest():
         ck("P7 V3b 입력 셋 (01 · 02 · 03) · manifest · R0 · SHA256SUMS · PSEUDO_SHA256",
            vtags == ["01_v3b_1", "02_v3b_2", "03_v3b_3"] and all(os.path.isfile(os.path.join(vd, f_)) for f_ in need)
            and [r_["sid"] for r_ in man["states"]] == R["v3b"] and man["chosen_tag"] == "01_v3b_1" and man["mock"] is True, vtags)
+        ck("P7 V3b manifest = 개정 2 · 셋 규칙 · σ̄ 표지 (게이트 · 머리) · 상태마다 섞임 칸 · R1 = 2 단계 경로", man["amendment"] == B.AMEND2
+           and man["selection"] == V3B_SELECT and man["sigma_bar_label"] == SIGMA_BAR_LABEL and SIGMA_BAR_LABEL in man["gate"]["metric"]
+           and all("mixing" in r_ for r_ in man["states"]) and "gb_rigid_separation" in man["r1"] and man["v3b_terms"] == R["v3b_terms"], man.get("amendment"))
         rs_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=vd, capture_output=True, text=True)
         ck("P7 sha256sum -c 통과 (실행기와 같은 대조) · PSEUDO_SHA256 = 2 단계 꼴",
            rs_.returncode == 0 and open(os.path.join(vd, "PSEUDO_SHA256"), encoding="utf-8").read()
@@ -1913,6 +2293,11 @@ def _selftest():
         def sid_swap(J):
             J["meta"]["sid"] = rk[2]
 
+        def sids_rank3(i_, path):      # 상태 파일 meta sid 를 순위 앞 셋에 맞춘다 (V3b 셋 점검만 걸리게)
+            J = json.load(open(path, encoding="utf-8"))
+            J["meta"]["sid"] = rk[i_ - 1]
+            _dump(path, J)
+
         negs = (("calc", {"calc": "lj"}, Refuse, "계산기 lj"),
                 ("plane", {"plane": "toy"}, Refuse, "면 toy (111 아님)"),
                 ("schema", {"mod": lambda R2: R2.update(schema="x")}, Refuse, "봉인 꼴"),
@@ -1922,7 +2307,12 @@ def _selftest():
                 ("two", {"mod": lambda R2: R2.update(v3b=rk[:2])}, Refuse, "V3b 둘"),
                 ("order", {"mod": lambda R2: R2.update(v3b=[rk[0], rk[2], rk[1]])}, Refuse, "V3b 순서 ≠ 순위"),
                 ("chosen", {"mod": lambda R2: R2["choice"].update(chosen=rk[1])}, Refuse, "고른 상태 ≠ 순위 1"),
-                ("unconv", {"mod": lambda R2: [s_.update(converged=False) for s_ in R2["states"] if s_["sid"] == rk[1]]}, Refuse, "V3b 상태 미수렴"),
+                ("unconv", {"mod": lambda R2: [s_.update(converged=False) for s_ in R2["states"] if s_["sid"] == R["v3b"][1]]}, Refuse, "V3b 상태 미수렴"),
+                ("rank3", {"mod": lambda R2: R2.update(v3b=rk[:3])}, Refuse, "V3b = 순위 앞 셋 (개정 1 꼴)"),
+                ("rank3m", {"mod": lambda R2: R2.update(v3b=rk[:3]), "fmod": sids_rank3}, Refuse, "V3b = 순위 앞 셋 (개정 1 꼴 · 상태 파일 sid 도 맞춤)"),
+                ("amend", {"mod": lambda R2: R2.update(amendment=B.AMEND1)}, Refuse, "봉인 개정 1"),
+                ("schema1", {"mod": lambda R2: R2.update(schema="gb_theta_uma_sweep/v1")}, Refuse, "봉인 꼴 v1 (개정 1)"),
+                ("noarea", {"mod": lambda R2: R2["settings"].pop("area_A2")}, Refuse, "봉인 넓이 없음 (V3b 셋을 다시 못 셈)"),
                 ("sid", {"fmod": edit_site(2, sid_swap)}, Refuse, "상태 파일 meta sid ≠ 순위"),
                 ("comp", {"fmod": edit_site(2, site_el(None))}, Refuse, "상태 조성 ≠ 순위 1"),
                 ("cell", {"fmod": edit_site(3, stretch_a)}, Refuse, "면내 셀 ≠ 순위 1"),
@@ -1971,8 +2361,10 @@ def _selftest():
         gj = open(os.path.join(T, "v3b_gate.json"), encoding="utf-8").read()
         ck("P7 판정: 고른 = DFT 최저 → 통과 · 화면 = 'V3b 통과' 한 줄 (숫자 없음 · 경로만)", tb["V3b_pass"] and tb["chosen_is_dft_min"]
            and buf.getvalue().startswith("V3b 통과") and not re.search(r"\d\.\d", buf.getvalue()), buf.getvalue())
-        ck("P7 게이트 표 = σ 차 · 순서 · D3 기록 (게이트 밖) · 에너지 칸 없음", not re.search(r'"E_|Ry"', gj) and tb["gates"]["V3b"]["threshold_J_m2"] == 0.02
+        ck("P7 게이트 표 = σ̄ 차 · 순서 · D3 기록 (게이트 밖) · 에너지 칸 없음", not re.search(r'"E_|Ry"', gj) and tb["gates"]["V3b"]["threshold_J_m2"] == 0.02
            and tb["dft_order"] == vtags and tb["d3_record"]["in_gate"] is False and "order_with_d3" in tb["d3_record"], gj[:200])
+        ck("P7 게이트 표 σ̄ 표지 '두 입계 다름 (평균)' (정의 · 게이트 · 머리) · 개정 2", tb["sigma_bar_label"] == SIGMA_BAR_LABEL and SIGMA_BAR_LABEL in tb["definition"]
+           and SIGMA_BAR_LABEL in tb["gates"]["V3b"]["metric"] and tb["amendment"] == B.AMEND2, tb.get("sigma_bar_label"))
         tb = v3b_judge(mk_job("edge", [base + dE(0.02), base, base + dE(0.3)]), quiet=True)
         ck("P7 판정: σ 차 = 0.02 (문턱 그대로) → 통과 · 고른 ≠ 최저 기록", tb["V3b_pass"] and not tb["chosen_is_dft_min"]
            and abs(tb["gates"]["V3b"]["value_J_m2"] - 0.02) < 1e-12 and tb["dft_order"][0] == "02_v3b_2", tb["gates"])
@@ -1987,6 +2379,15 @@ def _selftest():
                                ("fin", {"final": True}, "Final energy 줄 (이완 출력)"), ("nat", {"nat": 15}, "원자 수 ≠ manifest")):
             ck(f"N7 판정: 출력 {what} → 판정 못 함 (종료 3)", raises(lambda: v3b_judge(mk_job(tag_, e3_, **kw), quiet=True), CannotJudge))
         ck("N7 판정: 출력 하나 없음 → 판정 못 함", raises(lambda: v3b_judge(mk_job("miss", [base, None, base]), quiet=True), CannotJudge))
+        try:
+            v3b_judge(mk_job("nc2", e3_, conv=False), quiet=True)
+            msg_ = ""
+        except CannotJudge as e_:
+            msg_ = str(e_)
+        ck("N7 판정 못 함 (R1) 안내 = 2 단계 R1 다시 돌리기 경로 (gb_rigid_separation · θ 쪽에 따로 없음 · 개정 2 A⑧)", "gb_rigid_separation" in msg_
+           and "2 단계 R1" in msg_ and "θ 쪽에 따로 만들지 않는다" in msg_, msg_[-240:])
+        rj3 = subprocess.run([sys.executable, "-I", me, "v3b-judge", "--dir", os.path.join(T, "job_nc2")], capture_output=True, text=True, timeout=600)
+        ck("N7 명령줄 v3b-judge · R1 → 종료 3 · 화면에 2 단계 R1 경로", rj3.returncode == 3 and "gb_rigid_separation" in rj3.stdout, (rj3.returncode, rj3.stdout[-200:]))
         jx = mk_job("sum", e3_)
         open(os.path.join(jx, "02_v3b_2.in"), "a", encoding="utf-8").write(" ")
         ck("N7 판정: 입력이 봉인과 다름 (SHA256SUMS) → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
@@ -2007,13 +2408,13 @@ def _selftest():
         sl = [ln for ln in open(os.path.join(jx, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n") if not ln.endswith("03_v3b_3.in")]
         open(os.path.join(jx, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl) + "\n")
         ck("N7 판정: 봉인 목록에 V3b 입력 하나 빠짐 → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
-        D3_IMPL = ATM_IMPL = None
+        D3_IMPL = ATM_IMPL = EQ4_IMPL = None
         import importlib.util
         e3, note = _d3({"b": (["Li"], [[0.0, 0.0, 0.0]], [[5.0, 0, 0], [0, 5.0, 0], [0, 0, 5.0]])})
         ck("P6 D3 길 = gb_rigid_separation.d3_geoms (dftd3 없으면 '없음')", (e3 is None and "없음" in note) if importlib.util.find_spec("dftd3") is None
            else isinstance(e3, dict), note)
     finally:
-        D3_IMPL = ATM_IMPL = None
+        D3_IMPL = ATM_IMPL = EQ4_IMPL = None
         shutil.rmtree(T, ignore_errors=True)
     print(f"selftest {ok}/{ok + bad} · 양성 {npn['P']} · 음성 {npn['N']} · {time.time() - t0:.0f} s")
     return 0 if bad == 0 else 1
@@ -2140,7 +2541,7 @@ MUTANTS = (
     ("m19 D3 차 부호", '(e3["o"] - e3["b"])', '(e3["b"] - e3["o"])'),
     ("m20 입계 1 가르기 검사 끔", "return gap1 > MARGIN_MIN", "return True"),
     ("m21 1 단계 G3 검사 끔", 'if g3 != "통과":', "if False:"),
-    ("m22 ⑦ ④ 다시 보기 끔", 'return eq["ok"], ', "return True, "),
+    ("m22 ⑦ ④ 걸리면 뺌 (개정 1 꼴)", "        acc.append(cid)\n    return acc, recs", "        if r.get(\"ok\"):\n            acc.append(cid)\n    return acc, recs"),
     ("m23 ⑥ 겹침 건너뛰기 끔", "if ov < B.OVERLAP_MIN:", "if False:"),
     ("m24 이어 돌리기 해시 무시", 'if I.get("init_sha256") == h and', "if True and"),
     ("m25 ⑨ 미수렴 뺌 끔", 'ok = sorted([s for s in states if s["converged"]]', "ok = sorted([s for s in states]"),
@@ -2157,14 +2558,14 @@ MUTANTS = (
     ('m36 ① --bulk_sha256 카드 결박 끔', 'if want_bulk_sha != B.COMP1_SHA256:', 'if False:'),
     ('m37 ① 훑기가 벌크 게이트를 안 부름', 'bulk = bulk_gate(C, want_bulk_sha)', 'bulk = C.get("bulk")'),
     ('m38 ① 벌크 거부 종료 8 → 2', 'return 8', 'return 2'),
-    ('m39 V3b 안 갈리는 상태 뺌 (0b9f7ec3 꼴)', '            flags.append(f"V3b {sid}: 입계 1 이', '            continue\n            flags.append(f"V3b {sid}: 입계 1 이'),
+    ('m39 V3b 섞이는 상태 뺌 (0b9f7ec3 꼴)', '            flags.append(f"V3b {sid}: 섞이는 상태', '            continue\n            flags.append(f"V3b {sid}: 섞이는 상태'),
     ('m40 V3b 봉인 sha256 대조 끔', 'if sha != got:', 'if False:'),
     ('m41 V3b 옆 파일 대조 끔', 'if side_h != got:', 'if False:'),
     ('m42 V3b \'봉인 끝\' 점검 끔', 'if R.get("verdict") != "봉인 끝":', 'if False:'),
     ('m43 V3b 계산기 uma 점검 끔', 'if not allow_mock and (R.get("calc") or {}).get("calc") != "uma":', 'if False:'),
     ('m44 V3b 면 111 점검 끔', 'if R.get("plane") != V3B_PLANE and not allow_mock:', 'if False:'),
     ('m45 V3b 봉인 벌크 점검 끔', 'if bsha != want_bulk_sha or want_bulk_sha != B.COMP1_SHA256:', 'if False:'),
-    ('m46 V3b 셋 = 순위 앞 셋 점검 끔', 'if len(v3b) != V3B_N or v3b != ranked[:V3B_N]:', 'if False:'),
+    ('m46 V3b 셋 = 개정 2 ⑤ 셋 점검 끔', 'if len(v3b) != V3B_N or v3b != want:', 'if False:'),
     ('m47 V3b 고른 = 순위 1 점검 끔', 'if ch.get("chosen") != v3b[0]:', 'if False:'),
     ('m48 V3b 상태 미수렴 점검 끔', 'if st is None or not st.get("converged"):', 'if st is None:'),
     ('m49 V3b 상태 파일 sha256 대조 끔', 'if not os.path.exists(p) or files.get(name) is None or _sha(p) != files[name]:', 'if not os.path.exists(p):'),
@@ -2192,6 +2593,27 @@ MUTANTS = (
     ('m71 V3b σ 차 = ΔE/A (입계 둘 빠짐)', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / A * JM2'),
     ('m72 V3b 최저 대신 최고와 맞댐', 'order = sorted(tags, key=lambda t: (E[t], t))', 'order = sorted(tags, key=lambda t: (-E[t], t))'),
     ('m73 v3b-judge 종료 못 넘음도 0', 'return 0 if t["V3b_pass"] else 1', 'return 0'),
+    ('m74 σ̄ 표지 빠짐 (⑨ choose)', 'lab = {"sigma_bar_label": SIGMA_BAR_LABEL, "sigma_bar_def": B.SIGMA_BAR}', 'lab = {}'),
+    ('m75 W 대표 = σ̄ 최저 (입계 갈림 안 봄)', 'ok = [s for s in ranked if openable[s][k]]', 'ok = list(ranked)'),
+    ('m76 W② 를 ① 갈림으로 고름', 'ok = [s for s in ranked if openable[s][k]]', 'ok = [s for s in ranked if openable[s][B.GB_MID]]'),
+    ('m77 못 엶 대신 순위 1', 'out[k] = {"sid": None, "status": OPEN_NO, "near": []}', 'out[k] = {"sid": ranked[0], "status": OPEN_YES, "near": [ranked[0]]}'),
+    ('m78 열 수 있음 = 상태만 (끝면 섞임 무시)', 'op = {k: bool(tsep[k] and ssep[k]) for k in B.GBS}', 'op = {k: bool(ssep[k]) for k in B.GBS}'),
+    ('m79 열 수 있음 = 끝면만 (이완 상태 섞임 무시)', 'op = {k: bool(tsep[k] and ssep[k]) for k in B.GBS}', 'op = {k: bool(tsep[k]) for k in B.GBS}'),
+    ('m80 ① 도 셀 그대로 (c/2 안 옮김)', 'a_b, info_b = B.to_boundary(at, lab, gb)', 'a_b, info_b = B.to_boundary(at, lab, B.GB_EDGE)'),
+    ('m81 V3b 셋 = 순위 앞 셋 (끝면 묶음 안 함)', 'first.setdefault(states[s]["group"], s)', 'first.setdefault(s, s)'),
+    ('m82 V3b 같은 끝면 0.001 안 묶음', 'hit = next((k for k in kept if abs(sb[s] - sb[k]) <= tie + EPS), None)', 'hit = None'),
+    ('m83 V3b 같은 끝면 문턱 0.001 → 0.1', 'V3B_TERM_TIE = 0.001 ', 'V3B_TERM_TIE = 0.1 '),
+    ('m84 V3b 봉인 셋 점검이 개정 1 꼴 (순위 앞 셋)', 'if len(v3b) != V3B_N or v3b != want:', 'if len(v3b) != V3B_N or v3b != ranked[:V3B_N]:'),
+    ('m85 후보 파일 개정 2 점검 끔', 'if C.get("schema") != CAND_SCHEMA or C.get("amendment") != B.AMEND2:', 'if False:'),
+    ('m86 rot 후보도 받음', 'if rec["variant"] not in B.REPORT_VARIANTS and rec["translations"]:', 'if False:'),
+    ('m87 V3b R1 안내에서 2 단계 경로 빠짐', 'V3B_R1_NOTE = ("다시 돌리기는 2 단계 R1 다시 돌리기 경로 (gb_rigid_separation · 에이전트 B 구현) 를 같이 쓴다 — θ 쪽에 따로 만들지 않는다 (개정 2 A⑧) · "',
+     'V3B_R1_NOTE = ("다시 돌리기는 이 도구가 아직 안 만든다 · "'),
+    ('m88 봉인 개정 2 점검 끔 (V3b)', 'if R.get("amendment") != B.AMEND2:', 'if False:'),
+    ('m89 근접 = 순위 1 기준 (대표 아님)', 'r0 = srel[ok[0]]', 'r0 = srel[ranked[0]]'),
+    ('m90 ⑦ ④ 기록 안 함', '        recs.append({"cid": cid, **r})\n', ''),
+    ('m91 열기 · V3 입력을 대표 아닌 σ̄ 최저로', 'jobs = [(k, s) for k in B.GBS for s in po[k]["near"]]', 'jobs = [(k, s) for k in B.GBS for s in ch["near"]]'),
+    ('m92 ⑫ 걸림이어도 W 를 얇은 셀로', '            if main[k] == "thick":', '            if False:'),
+    ('m93 ⑫ 주 셀 파일을 늘 얇은 셀로', 'srcf = os.path.join(sd, f"{plane}_W{nk}_{mt}_{suf}{ext}")', 'srcf = os.path.join(sd, f"{plane}_W{nk}_thin_{suf}{ext}")'),
 )
 
 if __name__ == "__main__":

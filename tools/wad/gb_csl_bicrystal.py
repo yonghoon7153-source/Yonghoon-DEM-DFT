@@ -2,13 +2,15 @@
 """gb_csl_bicrystal.py — Li₆PS₅Cl (F-43m) CSL 쌍결정 만들기 · 후보 · 점검 (θ UMA 카드 §4 ①–⑦ · ⑬).
 
 카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로) 의 만들기 규칙을 그대로 옮긴다 ·
-결과 전 개정 1 ('⏩_개정_1_2026_12_09_결과_전' · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · active) 의 ① 벌크 · ② 끝면 · ③④_Xie · 후보_0 을 따른다.
+결과 전 개정 1 ('⏩_개정_1_2026_12_09_결과_전' · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · active) 의 ① 벌크 · ② 끝면 · ③④_Xie · 후보_0 과
+결과 전 개정 2 ('⏩_개정_2_2026_12_09_결과_전' · D-2026-12-09-dem-req03-gb-theta-uma-amend2 · active · (나)-ⓐ 두 입계 평균) 를 따른다 (아래 '개정 2').
     python3 tools/wad/gb_csl_bicrystal.py csl                                  # Σ · 각 · 넓이 · 층 간격 · 원자 수 검산 (카드 a 10.08 Å · comp1 a 10.0551 Å)
     python3 tools/wad/gb_csl_bicrystal.py check <쌍결정.json|cif|vasp> [...]   # ① 화학량론 · PS₄ (게이트) · ③ 쌍극자 · ④ 두 입계 같음 (기록만 — Xie 셋 등)
     python3 tools/wad/gb_csl_bicrystal.py bulk-info <벌크>                      # fcc 주기 · 화학식 단위 · Li 정렬이 주기인지
-    python3 tools/wad/gb_csl_bicrystal.py build --plane 111 --out <폴더>        # 후보 (①–⑤ + ④) → candidates_<면>.json + SHA256SUMS 줄 (벌크 = comp1 V0)
-    python3 tools/wad/gb_csl_bicrystal.py counts --out <폴더> [--planes 111,…]  # 면 · 꼴 · 끝면마다 후보 수 → counts.json · counts.csv · counts_summary.csv (구조만)
-    python3 tools/wad/gb_csl_bicrystal.py --selftest                           # 양성 (Xie 재현 · Σ 검산 · comp1 자르기) + 음성 (⑬ 목록 · 벌크 · PS₄ 가르기 · 후보 0)
+    python3 tools/wad/gb_csl_bicrystal.py build --plane 111 --out <폴더>        # 후보 (① ② ③ ⑤ · ④ 기록만) → candidates_<면>.json (gb_csl_candidates/v2) + SHA256SUMS 줄 (벌크 = comp1 V0)
+    python3 tools/wad/gb_csl_bicrystal.py counts --out <폴더> [--planes 111,…]  # 면 · 꼴 · 끝면마다 후보 수 · 입계마다 섞임 · ④ 어긋남 · V3 입력 점검 (구조만)
+                                                                               #   → counts.json · counts.csv · counts_summary.csv · counts_candidates.csv · SHA256SUMS
+    python3 tools/wad/gb_csl_bicrystal.py --selftest                           # 양성 (Xie 재현 · Σ 검산 · comp1 자르기 · 개정 2) + 음성 (⑬ 목록 · 벌크 · PS₄ 가르기 · H_TIE · 입계마다 섞임 · c/2 사본)
     python3 tools/wad/gb_csl_bicrystal.py --mutants                            # 점검 함수마다 한 자리를 바꿔 selftest 가 빨간불인지
 
 벌크 (개정 1 ①): comp1 V0 = db/structures/comp1_V0_k444.xyz (sha256 COMP1_SHA256 · 52 원자 Li₂₄P₄S₂₀Cl₄ · 입방 a 10.0551 Å · 격자는 파일의 extxyz
@@ -16,16 +18,17 @@
   옛 시험 벌크 (lpscl_F43m_24G_canonical.cif · Li 24g 이상 모형) 는 selftest 고정물로만 (카드 a 10.08 Å 넓이 · 층 간격 검산).
 만드는 꼴 (카드 §1b): 알갱이 1 = 벌크를 (hkl) 로 세운 슬랩 (화학식 층 n = ceil(20 Å / d)) · 알갱이 2 =
   rot = 법선 둘레 180° (x, y, z) → (−x, −y, z) · ref = 입계면 반사 (x, y, z) → (x, y, −z) — 그다음 면내 이동 t · 법선 간격 δ.
-  c = 2 (n d + δ) · 두 입계 틈 = 벌크 틈 + δ (두 입계에 같게) · 셀 경계 (z = 0 ≡ c) = 입계 1 (여는 입계) · z = c/2 = 입계 2.
+  c = 2 (n d + δ) · 두 입계 틈 = 벌크 틈 + δ (두 입계에 같게) · 셀 경계 (z = 0 ≡ c) = 입계 ② (옛 글 '입계 1' · 여는 입계) · z = c/2 = 입계 ① (옛 '입계 2').
   셀 = (u1, u2, c ẑ) — u1 ∥ x · u2 는 xy 면 · c ⟂ ab (gb_rigid_separation.load_structure · geometry 가 읽는 꼴).
 점검 (카드 §4 · 개정 1):
   ① 알갱이마다 화학식 단위째 (Li₆PS₅Cl × n · 두 알갱이 n 같음) · P 와 S 넷은 같은 알갱이 · S 는 P 하나에만
   ② 끝면 = 평면 아닌 자르기 (개정 1 ②) — 배정 높이 h (PS₄ 는 P 의 z 로 통째 · 나머지는 제 z) 로 원자를 나눈다 (알갱이 = h 가 [z0, z0 + n d) 인 벌크 상) ·
-     z0 후보 = 한 주기 [0, d) 로 접은 배정 높이를 정렬해 이웃 사이 가운데 전부 (주기 끝 → 처음 포함) · 같은 높이 (차 ≤ H_TIE 1e-6 Å · 수치 동일) 사이는
+     z0 후보 = 한 주기 [0, d) 로 접은 배정 높이를 정렬해 이웃 사이 가운데 전부 (주기 끝 → 처음 포함) · 같은 높이 (차 ≤ H_TIE 0.01 Å · 개정 2 ⑥) 사이는
      안 자른다 → 나눔이 다 다르다 ('같은 나눔은 하나') · 틈 폭 문턱 없음 (겹침은 ⑤ 1.5 Å 가 거른다)
   ③ 열린 상태 (셀 경계 입계를 연 판) 의 형식 전하 쌍극자 |p_z| / A ≤ 1e-3 e/Å (se_sym_slab.FORMAL) — z 는 알갱이 표지로 펼친다
      (알갱이 1 ∈ [−c/4, 3c/4) · 2 ∈ [c/4, 5c/4) · 평면 아닌 자르기로 두 알갱이가 z 로 섞여도 판이 이어진다) → rot = 알갱이 쌍극자 × 2 · ref = 0 (상쇄)
-  ④ 두 입계 같음 = 입계 1 의 면을 입계 2 의 면으로 보내는 등거리 변환 (W | τ) 이 원자마다 0.05 Å 안에서 구조를 자기 자신으로 —
+  ④ 두 입계 같음 = 입계 ② (셀 경계) 의 면을 입계 ① (c/2) 의 면으로 보내는 등거리 변환 (W | τ) 이 원자마다 0.05 Å 안에서 구조를 자기 자신으로 —
+     (개정 2 ②: 우리가 짓는 쌍결정에서는 게이트가 아니다 — 후보마다 최소 어긋남을 적는다 · equal_gb(full=True))
      W = W∥ ⊕ (±1) · W∥ = 면내 격자의 점군 전부 · τ = 원소가 가장 적은 원자를 같은 원소마다 잇는 이동 (자리를 가정하지 않고 찾는다).
      찾은 연산의 꼴을 적는다: 2₁ 나사 (법선) · 미끄럼 거울 · 이동 · 입계면 거울 + 이동 · 면내 2 회축 · 반전 · 회전반전.
      (조정 에이전트 12-08: 카드 문구 '면내 2 회축 또는 입계면 거울 + 이동' 은 z → −z 쪽 연산뿐이다 — rot 쌍정은 z → z + c/2 인
@@ -33,7 +36,18 @@
   ⑤ 면내 이동 = 면내 원시 셀 격자 (N_k = ceil(|u_k| / 0.5)) · 다른 알갱이 원자쌍 < 1.5 Å 면 버린다 (δ = 0 에서만 · 개정 1 ⑦)
   ⑥ 법선 간격 격자 −0.5 … +1.5 Å (0.25) — 단일점은 gb_theta_uma.py sweep 이 한다 (여기서는 격자 · assemble 만)
   ⑬ selftest = Xie 010_0.25 · 111_0.45 · 110_0.47 (db/inputs/dem_req03_gb_sep_2026_12_07/source/) 와 Σ 검산 · 음성 목록.
-  주어진 쌍결정 (check · Xie 세 구조 = 외부 이완 구조): ① 화학량론 · PS₄ 만 게이트 · ③ · ④ 는 기록만 (개정 1 ③④_Xie) — 우리가 짓는 쌍결정은 ①–④ 다 게이트.
+  주어진 쌍결정 (check · Xie 세 구조 = 외부 이완 구조): ① 화학량론 · PS₄ 만 게이트 · ③ · ④ 는 기록만 (개정 1 ③④_Xie) — 우리가 짓는 쌍결정은
+  ① · ③ · ⑤ 가 게이트 · ④ 는 기록만 (개정 2 ② · 아래).
+개정 2 (결과 전 · (나)-ⓐ · 원자를 옮기지 않는다 · D-2026-12-09-dem-req03-gb-theta-uma-amend2):
+  · 보고량 σ̄ = ΔE / (2A) — 셀에 든 두 입계 (위 끝면 + 그 거울상 · 아래 끝면 + 그 거울상) 의 평균 · 표지 '두 입계 다름 (평균)' (SIGMA_BAR_LABEL ·
+    CSV 는 ASCII 'two GBs differ (mean)') · 입계 하나의 값처럼 쓰지 않는다. ref 꼴만 보고한다 — rot 는 ③ 에서 그대로 걸린다 (세고 적는다).
+  · ④ 는 게이트에서 뺀다 — 후보마다 equal_gb(full=True) 로 두 입계를 잇는 등거리 변환의 최소 어긋남 (Å) 을 적는다 (eq4 · 기록만).
+  · 입계 이름: ① = 셀 가운데 (z = c/2) 입계 = 알갱이 1 위 끝면 + 그 거울상 (ref) · ② = 셀 경계 (z 0 ≡ c) 입계 = 아래 끝면 + 그 거울상.
+  · 섞임 (④ 섞이는 끝면): 입계마다 따로 — 그 입계의 z 틈 (gb_gap_pair · 알갱이 표지로 펼친 z) ≤ SEP_MIN 이면 z 면 하나로 못 가른다 (섞임) ·
+    끝면 기록 = 만든 그대로 δ 0 (separable_delta0 {①, ②}) · σ̄ 순위 · V3b 에는 표지 · 여는 계산 (UMA W ⑩ · V3) 에는 못 쓴다 (gb_theta_uma 가 거른다).
+  · 셀 경계로 옮기기 (to_boundary · 개정 2 ③): ② = 셀 그대로 (틈 가운데로 다시 놓기만) · ① = c/2 옮긴 사본 (입계 ① 틈 가운데를 z 0 ≡ c) —
+    gb_rigid_separation prepare --relax 의 '셀 경계에서 연다' 길을 입계마다 그대로 쓴다 (그 도구는 안 고친다) · v3_input_check = 그 길의 구조 점검 (기록만).
+  · H_TIE 0.01 Å (⑥) — 배정 높이 차 ≤ 0.01 Å 는 같은 높이 (사실상 한 평면 원자를 두 알갱이로 나누는 자르기를 없앤다) · 틈 폭 문턱은 여전히 없다.
 
 ⛔ 못 하는 것:
   · 벌크를 고르지 않는다 — comp1 V0 (개정 1 ①) 만 받는다 (sha256 대조 · 다른 벌크 · 격자를 바꾼 벌크는 거부). 격자 차 (Xie 10.08 대 10.0551 Å) 는 기록만.
@@ -42,12 +56,20 @@
   · 에너지를 셈하지 않는다 (⑥–⑫ = gb_theta_uma.py) · 이완 구조의 입계 위치는 화학량론 절단 찾기로만 정한다 (틈 가운데) ·
     면내 격자가 비틀린 벌크 (Xie 격자) 에서는 격자 점군이 ±1 로 줄어든다 (그 밖의 연산은 0.05 Å 안에서 성립할 수 없다) ·
     쌍극자는 형식 전하 (이온 전하 아님) · 겹침 1.5 Å 은 δ = 0 에서만 버리고 ⑥ 의 다른 δ 는 sweep 이 건너뛰며 적는다 (개정 1 ⑦).
-  · 평면 아닌 자르기는 두 알갱이를 z 로 섞을 수 있다 (PS₄ 의 S 가 자르기 높이 밖으로 나온다 · z_gap_delta0_A < 0 = 입계 1 을 z 면 하나로 못 가른다) —
-    이 도구는 그런 끝면을 빼지 않는다 (개정 1 ② 에 없는 규칙) · 기록만 한다. 그런 상태는 gb_theta_uma ⑩ 열기 · gb_rigid_separation V3 (셀 경계에서
-    z 로 접어 연다) 에 못 쓴다 — 입계 상태 SCF (V3b) 에는 쓴다.
-  · 높이 차 ≤ H_TIE (1e-6 Å) 는 같은 높이로 본다 (그 사이는 안 자른다) — 수치 동일 판정이지 틈 폭 문턱이 아니다 (comp1 의 거의 같은 높이 — (100) 3.7e-5 Å · (111) 3.7e-4 Å — 는 자른다 · counts.json h_step_A).
-    대칭으로 같은 두 나눔 (다른 z0 · 같은 구조) 을 하나로 줄이지 않는다 (높이가 다르면 다른 나눔 · 개정 1 '같은 나눔' = 같은 원자 배정).
-  · 후보 0 을 고치지 않는다 — 규칙대로 0 이면 0 으로 적는다 (counts · 대체 규칙 없음). Σ3 (111) 이 0 이면 V3 · V3b 를 판정 못 한다 → 사용자에게 묻는다 (개정 1 후보_0).
+  · 평면 아닌 자르기는 두 알갱이를 z 로 섞을 수 있다 (PS₄ 의 S 가 자르기 높이 밖으로 나온다 · z 틈 < 0) — 이 도구는 그런 끝면을 빼지 않는다 (개정 2 ④ ·
+    σ̄ 순위 · V3b 에는 쓴다) · 입계마다 섞임을 적을 뿐 — 여는 계산에서 거르는 것은 gb_theta_uma (⑩ · V3 입력) 다.
+    만든 그대로 (δ 0) 의 섞임만 센다 — UMA 이완 상태의 섞임은 gb_theta_uma 가 다시 잰다 · ref 는 만든 그대로면 두 입계 z 틈이 같다 (거울 · 끝면마다).
+  · 높이 차 ≤ H_TIE (0.01 Å · 개정 2 ⑥) 는 같은 높이로 본다 — 이웃 차로 잇는다 (이웃 차가 다 0.01 안인 높이 사슬은 폭이 0.01 을 넘어도 한 높이 ·
+    comp1 다섯 면에서는 합친 높이 묶음의 폭이 0.0031 Å 이하 ((111) 0.0030 · (100) 0.0023) 라 상관없다 · selftest P14) · 틈 폭 문턱이 아니다 (겹침은 ⑤ 1.5 Å).
+    대칭으로 같은 두 나눔 (다른 z0 · 같은 구조) 을 하나로 줄이지 않는다 (높이가 다르면 다른 나눔 · 개정 1 '같은 나눔' = 같은 원자 배정 ·
+    σ̄ 가 0.001 J/m² 안으로 같은 끝면을 하나로 치는 것은 V3b 셋 고르기 — gb_theta_uma · 개정 2 ⑤).
+  · ④ 최소 어긋남 (eq4 · full) = 시도한 연산 (면내 격자 점군 × ±z · τ = 기준 원소 원자 잇기 · 입계 면 교환 1 Å 안) 중 원자마다 최대 어긋남의 최솟값 —
+    τ 를 맞춤으로 다듬지 않으니 참 최솟값의 위쪽 경계 · 시도한 연산이 없으면 None · 1:1 이 아닌 짝도 최솟값에 든다 (bijective 를 같이 적는다).
+  · to_boundary ① 은 정확히 c/2 가 아니라 입계 ① 틈 가운데로 옮긴다 (만든 그대로면 꼭 c/2 · 이완 뒤면 두 틈 가운데 차만큼 다르다 — 정확히 c/2 면
+    여는 면이 틈 밖에 놓일 수 있다) · 틈 ≤ SEP_MIN 인 입계는 옮겨도 열 수 없다 (감을 때 알갱이가 섞인다).
+  · v3_input_check 는 gb_rigid_separation 의 구조 점검 (geometry · ps_bonds_check · dip_region) 을 부를 뿐이다 — 이완 · 에너지 · R0 · 다시 돌리기를 안 본다 ·
+    counts 의 것은 이완 전 (만든 그대로 δ 0) 구조라 UMA 이완 상태의 V3 입력과 다를 수 있다 (기록만 · 고르기에 안 쓴다).
+  · 후보 수를 고치지 않는다 — 규칙대로 0 이면 0 으로 적는다 (counts · 대체 규칙 없음 · 개정 1 후보_0). 개정 2 뒤 Σ3 (111) 후보가 0 이면 다시 사용자에게.
 """
 import argparse
 import csv
@@ -74,12 +96,14 @@ SlabError = S.SlabError
 CARD = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
 AMEND1 = "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)"
 AMEND1_DECISION = "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
+AMEND2 = "⏩_개정_2_2026_12_09_결과_전 ((나)-ⓐ 두 입계 평균 · 권고대로)"
+AMEND2_DECISION = "D-2026-12-09-dem-req03-gb-theta-uma-amend2"
 XIE_DIR = os.path.join(REPO, "db", "inputs", "dem_req03_gb_sep_2026_12_07", "source")
 TEST_BULK = os.path.join(REPO, "db", "structures", "lpscl_F43m_24G_canonical.cif")   # 시험 고정물만 (Li 24g 이상 모형) — 카드 벌크 아님
 COMP1_BULK = os.path.join(REPO, "db", "structures", "comp1_V0_k444.xyz")             # 개정 1 ① 카드 벌크 (comp1 V0 · DFT k444 이완 V₀ · 음이온 정렬)
 COMP1_SHA256 = "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332"
-H_TIE = 1e-6                       # ② 배정 높이 차가 이 안이면 같은 높이 (수치 동일 · 틈 폭 문턱 아님 — 개정 1 '틈 폭 문턱 없음')
-SEP_MIN = 0.05                     # 기록 — 입계 1 이 z 면 하나로 갈린다 (gb_theta_uma.MARGIN_MIN 과 같은 값 · 게이트 아님)
+H_TIE = 0.01                       # ② 배정 높이 차 ≤ 0.01 Å 는 같은 높이 (개정 2 ⑥ · 옛 1e-6 · 틈 폭 문턱 아님 — 개정 1 '틈 폭 문턱 없음' 그대로)
+SEP_MIN = 0.05                     # 입계마다 z 면 하나로 갈린다 (gb_theta_uma.MARGIN_MIN 과 같은 값 · 여기선 기록 · 여는 계산에서 거르는 건 gb_theta_uma)
 FU = {"Li": 6, "P": 1, "S": 5, "Cl": 1}
 FORMAL = S.FORMAL
 A_REF = 10.08                      # 카드 §1b 셈 격자 (Å)
@@ -101,6 +125,19 @@ PLANES = {
     "100": {"hkl": (1, 0, 0), "sigma": 1, "axis": None, "angle_deg": None, "area_A2": 50.8, "n_atoms": 104, "d_A": 5.040},
 }
 VARIANTS = ("rot", "ref")
+REPORT_VARIANTS = ("ref",)         # 개정 2 ② — 보고량은 ref 꼴만 (rot 는 ③ 에서 걸린다 · counts 는 둘 다 세어 적는다 · gb_theta_uma 는 ref 후보만 받는다)
+GB_MID, GB_EDGE = "①", "②"        # 개정 2 ③ — ① = 셀 가운데 (z = c/2) 입계 · ② = 셀 경계 (z 0 ≡ c) 입계 (옛 글 '입계 1' = ② · '입계 2' = ①)
+GBS = (GB_MID, GB_EDGE)
+GB_ASCII = {GB_MID: "gb1_mid", GB_EDGE: "gb2_edge"}
+GB_PAIR = {GB_MID: "위 끝면 + 그 거울상 (셀 가운데 입계 ① · ref)", GB_EDGE: "아래 끝면 + 그 거울상 (셀 경계 입계 ② · ref)"}
+SIGMA_BAR_LABEL = "두 입계 다름 (평균)"            # 개정 2 ② — σ̄ 가 적히는 곳마다 (JSON · 화면)
+SIGMA_BAR_LABEL_ASCII = "two GBs differ (mean)"   # CSV (ASCII 만)
+SIGMA_BAR = ("σ̄ = ΔE / (2A) — 셀에 든 두 입계 (위 끝면 + 그 거울상 · 아래 끝면 + 그 거울상) 의 평균 · 표지 '" + SIGMA_BAR_LABEL
+             + "' · 입계 하나의 값처럼 쓰지 않는다 (개정 2 ②)")
+EQ4_RULE = ("④ 두 입계 같음 = 기록만 (개정 2 ② · 게이트 아님) — 후보마다 두 입계를 잇는 등거리 변환의 최소 어긋남 (Å · equal_gb full · "
+            "시도한 연산 중 원자마다 최대 어긋남의 최솟값 · τ = 기준 원자 잇기라 위쪽 경계) · 0.05 Å 안 · 1:1 이면 ok (기록)")
+SEP_RULE = ("입계마다 (① 셀 가운데 · ② 셀 경계) z 틈 (알갱이 표지로 펼친 z) > SEP_MIN 0.05 Å 면 z 면 하나로 갈린다 · 아니면 섞임 — "
+            "섞인 입계는 여는 계산 (UMA W ⑩ · V3) 에 못 쓴다 · σ̄ 순위 · V3b 에는 표지만 (개정 2 ④)")
 
 
 def _sha(p):
@@ -416,14 +453,10 @@ def partition_of(h, z0, d):
     return [int(math.ceil((lo - float(x)) / d)) for x in h]
 
 
-def terminations(ob, d, tie=H_TIE, h=None):
-    """② 평면 아닌 자르기 (개정 1 ②) — 배정 높이 h 를 한 주기 [0, d) 로 접어 정렬 → 이웃 사이 가운데 전부 (끝 → 처음 + d 포함) ·
-    이웃 차 ≤ tie (수치 동일) 사이는 안 자른다 (같은 나눔) → 나눔이 다 다르다 · 틈 폭 문턱 없음.
-    반환 [{id, z0, h_step_A (이웃 배정 높이 차 · 틈 폭 아님 · 기록), h_pair_A, n_ps4_straddle (그 z0 평면이 자를 PS₄ 수 · 기록만), k0 (나눔 표지)}]."""
-    if h is None:
-        h, _ = assign_heights(ob)
+def height_cuts(h, d, tie=H_TIE):
+    """② 높이 틈 (개정 2 ⑥) — 배정 높이 h 를 한 주기 [0, d) 로 접어 정렬 → 이웃 (끝 → 처음 + d 포함) 차가 tie 보다 큰 곳 [(lo, hi)] ·
+    차 ≤ tie (0.01 Å) 는 같은 높이라 그 사이를 안 자른다 · 이웃 차로 잇는다 (사슬 — 묶음 폭은 tie 를 넘을 수 있다 · height_groups 로 잰다)."""
     hs = np.sort(np.mod(np.asarray(h, float), d))
-    spans = _ps4_spans(ob)
     out = []
     N = len(hs)
     for k in range(N):
@@ -431,6 +464,29 @@ def terminations(ob, d, tie=H_TIE, h=None):
         hi = float(hs[k + 1]) if k + 1 < N else float(hs[0]) + d
         if hi - lo <= tie:
             continue
+        out.append((lo, hi))
+    return out
+
+
+def height_groups(h, d, tie=H_TIE):
+    """기록 — height_cuts 가 안 자른 이웃 높이를 이어 만든 '같은 높이' 묶음의 폭 (Å) 목록 (주기 끝 → 처음 포함 · 원자 하나 묶음은 0)."""
+    hs = np.sort(np.mod(np.asarray(h, float), d))
+    cuts = height_cuts(h, d, tie)
+    if not cuts:
+        return [float(hs[-1] - hs[0])]
+    his = [hi for _, hi in cuts]
+    los = [lo for lo, _ in cuts[1:]] + [cuts[0][0] + d]
+    return [float(b - a) for a, b in zip(his, los)]
+
+
+def terminations(ob, d, tie=H_TIE, h=None):
+    """② 평면 아닌 자르기 (개정 1 ② · 개정 2 ⑥) — height_cuts 의 높이 틈마다 가운데 z0 하나 → 나눔이 다 다르다 · 틈 폭 문턱 없음.
+    반환 [{id, z0, h_step_A (이웃 배정 높이 차 · 틈 폭 아님 · 기록), h_pair_A, n_ps4_straddle (그 z0 평면이 자를 PS₄ 수 · 기록만), k0 (나눔 표지)}]."""
+    if h is None:
+        h, _ = assign_heights(ob)
+    spans = _ps4_spans(ob)
+    out = []
+    for lo, hi in height_cuts(h, d, tie):
         z0 = (0.5 * (lo + hi)) % d
         nstr = sum(1 for a, b in spans if any(a < z0 + m * d < b for m in (-2, -1, 0, 1, 2)))
         out.append({"id": len(out), "z0": float(z0), "h_step_A": float(hi - lo), "h_pair_A": [lo, hi], "n_ps4_straddle": int(nstr),
@@ -569,7 +625,7 @@ def grain_ok(syms, pos, u1, u2):
 
 
 def unwrap_grains(atoms, labels):
-    """알갱이 표지로 z 를 펼친다 — 알갱이 1 ∈ [−c/4, 3c/4) · 알갱이 2 ∈ [c/4, 5c/4) (입계 1 = 셀 경계 · 입계 2 = c/2 ·
+    """알갱이 표지로 z 를 펼친다 — 알갱이 1 ∈ [−c/4, 3c/4) · 알갱이 2 ∈ [c/4, 5c/4) (입계 ② = 셀 경계 · 입계 ① = c/2 ·
     gb_theta_uma.unwrap_grains 와 같은 식)."""
     c = float(atoms.cell.array[2, 2])
     z = atoms.positions[:, 2].astype(float).copy()
@@ -578,6 +634,57 @@ def unwrap_grains(atoms, labels):
     z[m1] = np.mod(z[m1] - c / 4 + c / 2, c) - c / 2 + c / 4
     z[m2] = np.mod(z[m2] - 3 * c / 4 + c / 2, c) - c / 2 + 3 * c / 4
     return z
+
+
+def gb_gap_pair(atoms, labels):
+    """개정 2 ④ — 입계마다 z 틈 (Å · 알갱이 표지로 펼친 z): ① 셀 가운데 = 알갱이 2 바닥 − 알갱이 1 꼭대기 · ② 셀 경계 = 알갱이 1 바닥 + c − 알갱이 2 꼭대기.
+    음수 (≤ SEP_MIN) = 그 입계에서 두 알갱이가 z 로 섞인다 (z 면 하나로 못 가름). 두 입계를 따로 잰다 (옛 '입계 1' 만이 아니다)."""
+    lab = np.asarray(labels)
+    z = unwrap_grains(atoms, lab)
+    c = float(atoms.cell.array[2, 2])
+    return {GB_MID: float(z[lab == 1].min() - z[lab == 0].max()),
+            GB_EDGE: float(z[lab == 0].min() + c - z[lab == 1].max())}
+
+
+def to_boundary(atoms, labels, gb):
+    """개정 2 ③ — 입계 gb 를 셀 경계 (z 0 ≡ c) 로: 그 입계 틈 가운데를 z 0 에 놓고 z 를 [0, c) 로 감은 사본 (z 로만 옮긴다 · 같은 결정 · 원자 순서 그대로).
+    ② (셀 경계 입계) = 셀 그대로 (틈 가운데로 다시 놓기만 · 옛 recentre) · ① (셀 가운데 입계) = 그 사본을 c/2 (+ 두 틈 가운데 차) 옮긴 것.
+    반환 (사본, {gb, gap_A (그 입계 z 틈), centre_A (펼친 z 의 틈 가운데 · 이만큼 뺐다)}). 틈 ≤ SEP_MIN 이면 감을 때 알갱이가 섞인다 (부르는 쪽이 본다)."""
+    if gb not in GBS:
+        raise SlabError(f"모르는 입계 {gb!r} (① · ② 만)")
+    lab = np.asarray(labels)
+    z = unwrap_grains(atoms, lab)
+    c = float(atoms.cell.array[2, 2])
+    if gb == GB_EDGE:
+        lo, hi = float(z[lab == 1].max()), float(z[lab == 0].min()) + c
+    else:
+        lo, hi = float(z[lab == 0].max()), float(z[lab == 1].min())
+    centre = 0.5 * (lo + hi)
+    a = atoms.copy()
+    p = a.positions.copy()
+    p[:, 2] = np.mod(z - centre, c)
+    a.positions = p
+    return a, {"gb": gb, "gap_A": hi - lo, "centre_A": centre}
+
+
+def v3_input_check(atoms):
+    """V3 입력 점검 (기록만) — 셀 경계 입계를 여는 2 단계 길 (gb_rigid_separation prepare --relax) 이 구조에 거는 점검을 그대로 부른다:
+    load_structure 꼴 (structure_dict · abc 를 mod 1) → geometry (c ⟂ ab) · ps_bonds_check (P 마다 S 넷 · 셀 경계를 가로지르는 P–S 0) ·
+    dip_region (열린 셀 c + OPEN_DELTA_A 의 쌍극자 구간). 반환 {ok, why}. gb_rigid_separation 을 못 부르면 ok None (점검 없음)."""
+    try:
+        import gb_rigid_separation as G
+    except ImportError:
+        return {"ok": None, "why": "gb_rigid_separation 을 못 부른다 — 점검 없음"}
+    st = structure_dict(atoms)
+    m = st["lattice"]["matrix"]
+    sites = [(s["species"][0]["element"], [float(x) % 1.0 for x in s["abc"]]) for s in st["sites"]]
+    try:
+        _, c0, cart = G.geometry(m, sites)
+        G.ps_bonds_check(m, cart)
+        G.dip_region([p[2] for _, p in cart], c0 + float(getattr(G, "OPEN_DELTA_A", 10.0)))
+    except ValueError as e:
+        return {"ok": False, "why": str(e)[:200]}
+    return {"ok": True, "why": None}
 
 
 def dipole_open(atoms, labels=None):
@@ -636,10 +743,13 @@ def op_class(W2, wz):
     return "회전반전 (법선)"
 
 
-def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE):
-    """④ 입계 1 면 (z1) → 입계 2 면 (z2) 으로 보내고 원자마다 tol 안에서 구조를 자기 자신으로 보내는 (W | τ) 를 찾는다.
+def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE, full=False):
+    """④ 입계 ② 면 (z1 · 셀 경계) → 입계 ① 면 (z2 · c/2) 으로 보내고 원자마다 tol 안에서 구조를 자기 자신으로 보내는 (W | τ) 를 찾는다.
     W = W∥ ⊕ (±1) (면내 격자 점군 전부) · τ = 가장 드문 원소의 첫 원자를 같은 원소 원자마다 잇는다 (자리 가정 없음).
-    반환 {ok, op (꼴), W, tau, dev_A (성립한 연산의 최대 어긋남), best (안 되면 가장 가까운 것), n_tried}."""
+    반환 {ok, op (꼴), W, tau, dev_A (성립한 연산의 최대 어긋남), best (안 되면 가장 가까운 것), n_tried}.
+    full = True (개정 2 ② · 기록): 기준 원소 0.5 Å 거르기 · 첫 성립에서 멈추기 없이 시도한 연산을 다 보고 dev_min_A (원자마다 최대 어긋남의 최솟값 ·
+    best = 그 연산) 를 더한다 · τ 는 (기준 원자 잇기 그대로 — 입계 면 교환 1 Å 안일 때) 와 (면내 = 기준 원자 잇기 · z = 입계 면을 정확히 맞바꾸는 이동) 둘 ·
+    ok · op · dev_A = 0.05 Å 안 · 1:1 인 연산 가운데 가장 작은 것 (없으면 ok 거짓)."""
     cell = atoms.cell.array
     c = cell[2, 2]
     z2 = c / 2.0 if z2 is None else z2
@@ -658,7 +768,7 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE):
         nn = r.argmin(axis=1)
         return float(r.min(axis=1).max()), len(set(nn.tolist())) == len(idx)
 
-    best = None
+    best, good = None, None
     tried = 0
     for W2 in _plane_ops(cell[0], cell[1]):
         for wz in (1.0, -1.0):
@@ -667,25 +777,47 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE):
             W[2, 2] = wz
             Y = X @ W.T
             for q in groups[anc_el]:
-                tau = X[q] - Y[a0]
-                img = (wz * z1 + tau[2] - z2) % c
-                if min(img, c - img) > tol_plane:
-                    continue
-                tried += 1
-                dv, bij = dev_of(Y[groups[anc_el]] + tau, groups[anc_el])
-                if dv > max(tol, 0.5):
-                    continue
-                worst, allbij = 0.0, True
-                for e, idx in groups.items():
-                    dv, bij = dev_of(Y[idx] + tau, idx)
-                    worst = max(worst, dv)
-                    allbij = allbij and bij
-                rec = {"op": op_class(W2, wz), "W": W.round(6).tolist(), "tau": tau.round(4).tolist(), "dev_A": round(worst, 4), "bijective": allbij}
-                if best is None or worst < best["dev_A"]:
-                    best = rec
-                if worst <= tol and allbij:
-                    return {"ok": True, **rec, "n_tried": tried}
+                tau0 = X[q] - Y[a0]
+                img = (wz * z1 + tau0[2] - z2) % c
+                taus = [] if min(img, c - img) > tol_plane else [tau0]
+                if full:                                         # 개정 2 기록 — 입계 면을 정확히 맞바꾸는 z 이동도 (면내 = 기준 원자 잇기 · 시도가 늘 있다)
+                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))
+                for tau in taus:
+                    tried += 1
+                    if not full:                                 # 기준 원소로 먼저 거른다 (게이트 쓰임 · 빠르게) — full 은 다 본다 (최소 어긋남 기록)
+                        dv, bij = dev_of(Y[groups[anc_el]] + tau, groups[anc_el])
+                        if dv > max(tol, 0.5):
+                            continue
+                    worst, allbij = 0.0, True
+                    for e, idx in groups.items():
+                        dv, bij = dev_of(Y[idx] + tau, idx)
+                        worst = max(worst, dv)
+                        allbij = allbij and bij
+                    better, hit = best is None or worst < best["dev_A"], worst <= tol and allbij
+                    if not (better or hit):
+                        continue                                 # 기록을 안 바꾸는 시도는 꼴 · 행렬을 안 적는다 (full 은 시도가 많다)
+                    rec = {"op": op_class(W2, wz), "W": W.round(6).tolist(), "tau": np.asarray(tau).round(4).tolist(), "dev_A": round(worst, 4),
+                           "bijective": allbij}
+                    if better:
+                        best = rec
+                    if hit:
+                        if not full:
+                            return {"ok": True, **rec, "n_tried": tried}
+                        if good is None or worst < good["dev_A"]:
+                            good = rec
+    if full:
+        return {"ok": good is not None, "op": (good or {}).get("op"), "dev_A": (good or {}).get("dev_A"), "best": best,
+                "dev_min_A": None if best is None else best["dev_A"], "n_tried": tried, "full": True}
     return {"ok": False, "op": None, "dev_A": None, "best": best, "n_tried": tried}
+
+
+def eq4_record(eq):
+    """개정 2 ② — equal_gb(full=True) 결과 → 후보 기록 (게이트 아님): ok (0.05 Å 안 · 1:1 연산 있음) · dev_min_A (최소 어긋남 Å · 시도한 연산이
+    없으면 None) · op · bijective (그 최소 연산) · n_tried · op_ok · dev_ok_A (ok 일 때 그 연산)."""
+    b = eq.get("best") or {}
+    ok = bool(eq.get("ok"))
+    return {"ok": ok, "dev_min_A": eq.get("dev_min_A"), "op": b.get("op"), "bijective": b.get("bijective"), "n_tried": eq.get("n_tried"),
+            "op_ok": eq.get("op") if ok else None, "dev_ok_A": eq.get("dev_A") if ok else None}
 
 
 def rmsd_match(A, B, cell2):
@@ -777,26 +909,39 @@ def t_grid(u1, u2, step=T_STEP_MAX):
 
 
 CUT_RULE = ("평면 아닌 자르기 (개정 1 ②) — 배정 높이 (PS₄ = P 의 z 로 통째 · 나머지 = 제 z) 로 나눈다 · z0 후보 = 한 주기 안 정렬한 배정 높이의 "
-            f"이웃 사이 가운데 전부 (차 ≤ {H_TIE:g} Å 는 같은 높이 · 같은 나눔은 하나) · 틈 폭 문턱 없음 (겹침은 ⑤ 1.5 Å) · ① · ③ · ④ 를 넘는 것만 후보")
+            f"이웃 사이 가운데 전부 (차 ≤ {H_TIE:g} Å 는 같은 높이 · 개정 2 ⑥ · 같은 나눔은 하나) · 틈 폭 문턱 없음 (겹침은 ⑤ 1.5 Å) · "
+            "① · ③ · ⑤ 를 넘는 것만 후보 (④ 는 기록만 · 개정 2 ②)")
+V3_NOT_OPENED = "섞임 (δ 0 에서 이 입계를 z 면 하나로 못 가름) — 안 엶 (개정 2 ④)"
 
 
 def count_summary(sets, variant, n_terms, n_grid):
-    """(꼴) 의 개수 — 끝면 · 게이트별 통과 · 버린 까닭 · 후보 · 후보가 있는 끝면 · z 로 갈리는 후보 (δ 0 · δ 최대 · 기록만)."""
+    """(꼴) 의 개수 (개정 2) — 끝면 · 게이트별 통과 · 겹침 · 후보 · 후보가 있는 끝면 · ④ 기록 (0.05 Å 안 · 1:1 연산이 없는 후보 · 게이트 아님) ·
+    입계마다 (① · ②) 섞이는 끝면 · 그 입계를 열 수 있는 후보 (δ 0 · 만든 그대로) · δ 최대에서 갈리는 후보 (기록) · V3 입력 점검 통과 (counts 만)."""
     rs = [r for r in sets if r["variant"] == variant]
-    return {"terms": n_terms, "t_grid_n": n_grid,
-            "pass_stoich": sum(1 for r in rs if r["stoich_ok"]),
-            "pass_stoich_ps4": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"]),
-            "pass_stoich_ps4_dipole": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]),
-            "n_overlap": sum(r["n_overlap"] for r in rs), "n_unequal": sum(r["n_unequal"] for r in rs),
-            "candidates": sum(len(r["translations"]) for r in rs),
-            "terms_with_candidates": sum(1 for r in rs if r["translations"]),
-            "terms_interpenetrating_delta0": sum(1 for r in rs if not r["separable_delta0"]),
-            "candidates_separable_delta0": sum(len(r["translations"]) for r in rs if r["separable_delta0"]),
-            "candidates_separable_delta_max": sum(len(r["translations"]) for r in rs if r["separable_delta_max"])}
+    ncand = lambda pred: sum(len(r["translations"]) for r in rs if pred(r))   # noqa: E731
+    v3 = any("v3_check" in t for r in rs for t in r["translations"])
+    out = {"terms": n_terms, "t_grid_n": n_grid,
+           "pass_stoich": sum(1 for r in rs if r["stoich_ok"]),
+           "pass_stoich_ps4": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"]),
+           "pass_stoich_ps4_dipole": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]),
+           "n_overlap": sum(r["n_overlap"] for r in rs), "eq4_fail": sum(r["n_eq4_fail"] for r in rs),
+           "candidates": ncand(lambda r: True),
+           "terms_with_candidates": sum(1 for r in rs if r["translations"])}
+    for k in GBS:
+        a = GB_ASCII[k]
+        out[f"terms_mixing_{a}"] = sum(1 for r in rs if not r["separable_delta0"][k])
+        out[f"candidates_open_{a}"] = ncand(lambda r, k=k: r["separable_delta0"][k])
+        out[f"candidates_sep_delta_max_{a}"] = ncand(lambda r, k=k: r["separable_delta_max"][k])
+        out[f"candidates_v3check_{a}"] = (sum(1 for r in rs for t in r["translations"] if (t.get("v3_check") or {}).get(k, {}).get("ok"))
+                                          if v3 else None)
+    out["candidates_open_both"] = ncand(lambda r: all(r["separable_delta0"][k] for k in GBS))
+    return out
 
 
-def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN_A, progress=None):
-    """벌크 · 면 → 꼴 × 끝면 × 이동 후보 (① ② ③ ④ ⑤ 를 넘은 것 · 버린 까닭을 센다 · 0 이면 0). 에너지 없음."""
+def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN_A, progress=None, v3_check=False):
+    """벌크 · 면 → 꼴 × 끝면 × 이동 후보 (개정 2: ① ② ③ ⑤ 를 넘은 것 · ④ 는 기록만 · 0 이면 0). 에너지 없음.
+    끝면마다 입계마다 (① 셀 가운데 · ② 셀 경계) z 틈 · 갈림 (δ 0 · δ 최대 · 만든 그대로 · 이동과 무관) · 후보마다 ④ 최소 어긋남 (eq4) ·
+    v3_check = 후보마다 입계마다 V3 입력 점검 (to_boundary → v3_input_check · 섞인 입계는 '안 엶' · 기록만 · counts 가 켠다)."""
     bc = bulk_cells(bulk_atoms)
     p = PLANES[key]
     pc = plane_cell(bc["prim"], bc["conv"], p["hkl"])
@@ -809,6 +954,8 @@ def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN
     out = {"plane": key, "csl": csl_check(key), "bulk_fcc": bc["fcc"], "bulk_n_fu_cell": bc["n_fu"], "fcc_dev_A": bc["fcc_dev_A"],
            "u1": pc["u1"].tolist(), "u2": pc["u2"].tolist(), "d_A": pc["d"], "area_A2": pc["area"], "n_layers": n, "nd_A": nd,
            "n_atoms": 2 * n * len(bc["basis"]), "t_grid": [n1, n2], "gaps_A": list(GAPS), "cut_rule": CUT_RULE, "h_tie_A": H_TIE,
+           "height_group_width_max_A": round(max(height_groups(h, pc["d"])), 8), "sigma_bar": SIGMA_BAR, "eq4_rule": EQ4_RULE, "sep_rule": SEP_RULE,
+           "gb_pair": GB_PAIR, "report_variants": list(REPORT_VARIANTS),
            "assign_heights_A": np.round(h, 8).tolist(), "terminations": terms, "sets": [],
            "s": pc["s"].tolist(), "oriented_bulk": {"symbols": ob.get_chemical_symbols(), "positions": ob.positions.round(8).tolist(),
                                                     "cell": ob.cell.array.round(10).tolist()}}
@@ -818,12 +965,14 @@ def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN
             gk = grain_ok(syms, pos, pc["u1"], pc["u2"])
             at0, lab = assemble(syms, pos, pc["u1"], pc["u2"], nd, v, (0.0, 0.0, 0.0), 0.0)
             dp = dipole_open(at0, lab)                     # 꼴 · 끝면만으로 정해진다 (t · δ 와 무관 — 두 알갱이가 다 중성)
-            g0 = float(pos[:, 2].min()) + nd - float(pos[:, 2].max())    # 두 입계의 z 틈 (δ 0 · 두 입계에 같다 · 음수 = 두 알갱이가 z 로 섞인다)
+            g0 = gb_gap_pair(at0, lab)                     # 입계마다 z 틈 (δ 0 · 이동 무관 · 음수 = 그 입계에서 두 알갱이가 z 로 섞인다)
+            gx = gb_gap_pair(*assemble(syms, pos, pc["u1"], pc["u2"], nd, v, (0.0, 0.0, 0.0), max(GAPS)))    # δ 최대 (기록)
             rec = {"variant": v, "term": tm["id"], "z0_A": tm["z0"], "h_step_A": tm["h_step_A"], "n_ps4_straddle": tm["n_ps4_straddle"],
                    "stoich_ok": gk["stoich_ok"], "ps4_ok": gk["ps4_ok"], "dipole_e_per_A": round(dp["pz_per_A_e_A"], 6), "dipole_ok": dp["ok"],
-                   "z_gap_delta0_A": round(g0, 6), "separable_delta0": g0 > SEP_MIN, "separable_delta_max": g0 + max(GAPS) > SEP_MIN,
+                   "z_gap_delta0_A": {k: round(g0[k], 6) for k in GBS}, "separable_delta0": {k: g0[k] > SEP_MIN for k in GBS},
+                   "separable_delta_max": {k: gx[k] > SEP_MIN for k in GBS},
                    "grain1": {"symbols": syms, "positions": np.round(pos, 6).tolist()},
-                   "translations": [], "n_overlap": 0, "n_unequal": 0, "ops": {}}
+                   "translations": [], "n_overlap": 0, "n_eq4_fail": 0, "ops": {}}
             if gk["ok"] and dp["ok"]:
                 for i, j, t in grid:
                     at, lab = assemble(syms, pos, pc["u1"], pc["u2"], nd, v, t, 0.0)
@@ -831,13 +980,16 @@ def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN
                     if ov < OVERLAP_MIN:
                         rec["n_overlap"] += 1
                         continue
-                    eq = equal_gb(at)
-                    if not eq["ok"]:
-                        rec["n_unequal"] += 1
-                        continue
-                    rec["ops"][eq["op"]] = rec["ops"].get(eq["op"], 0) + 1
-                    rec["translations"].append({"i": i, "j": j, "t_A": np.round(t, 6).tolist(), "overlap_min_A": round(ov, 3),
-                                                "equal_op": eq["op"], "equal_dev_A": eq["dev_A"]})
+                    eq = eq4_record(equal_gb(at, full=True))        # ④ 기록만 (개정 2 ②) — 걸려도 후보에 남긴다
+                    if eq["ok"]:
+                        rec["ops"][eq["op_ok"]] = rec["ops"].get(eq["op_ok"], 0) + 1
+                    else:
+                        rec["n_eq4_fail"] += 1
+                    tr = {"i": i, "j": j, "t_A": np.round(t, 6).tolist(), "overlap_min_A": round(ov, 3), "eq4": eq}
+                    if v3_check:
+                        tr["v3_check"] = {k: (v3_input_check(to_boundary(at, lab, k)[0]) if rec["separable_delta0"][k]
+                                              else {"ok": False, "why": V3_NOT_OPENED}) for k in GBS}
+                    rec["translations"].append(tr)
             if progress:
                 progress(v, tm["id"], len(rec["translations"]))
             out["sets"].append(rec)
@@ -1054,6 +1206,13 @@ def _selftest():
         except BulkRefuse:
             return True
         return False
+
+    def _raises_slab(f):
+        try:
+            f()
+        except SlabError:
+            return True
+        return False
     with tempfile.TemporaryDirectory() as T:
         L = open(COMP1_BULK, encoding="utf-8").read().split("\n")
         m = re.search(r"\d(?=\s)", L[2])
@@ -1097,6 +1256,7 @@ def _selftest():
                         hit[gi] += 1
         return len(z0s) == len(gaps_) and all(x == 1 for x in hit)
     cpcs = {}
+    N_TERMS_COMP1 = {"111": 7, "112": 9, "210": 9, "110": 9, "100": 5}     # H_TIE 0.01 (개정 2 ⑥) — 옛 1e-6 은 다섯 면 다 9
     for k in PLANES:
         pc = plane_cell(cbc["prim"], cbc["conv"], PLANES[k]["hkl"])
         ob = oriented_bulk(cbc["basis"], pc)
@@ -1107,6 +1267,9 @@ def _selftest():
         ck(f"P11 {k} 배정 높이 = PS₄ 의 S 는 붙은 P 상의 z · 나머지는 제 z (상 전수 훑기와 같다)", hb is not None and np.allclose(h, hb, atol=1e-9))
         terms = terminations(ob, pc["d"], h=h)
         ck(f"P11 {k} 끝면 z0 = 높이 틈마다 하나 · 틈 가운데 (따로 셈)", _cuts_ok(h, pc["d"], [t["z0"] for t in terms]), len(terms))
+        ck(f"P14 {k} 끝면 {N_TERMS_COMP1[k]} (H_TIE 0.01 · 옛 1e-6 이면 9) · 합친 높이 묶음 폭 ≤ 0.0031 Å (사슬이 0.01 을 안 넘는다)",
+           len(terms) == N_TERMS_COMP1[k] and len(terminations(ob, pc["d"], tie=1e-6, h=h)) == 9 and max(height_groups(h, pc["d"])) <= 0.0031,
+           (len(terms), max(height_groups(h, pc["d"]))))
         ck(f"P11 {k} 나눔 표지가 다 다르다 (같은 나눔은 하나)", len({tuple(t["k0"]) for t in terms}) == len(terms))
         good = len(terms) >= 1
         for tm in terms:
@@ -1131,7 +1294,7 @@ def _selftest():
     for k in PLANES:
         pc, ob, h, n = cpcs[k]
         nd = n * pc["d"]
-        okd = True
+        okd = rotfail = True
         for tm in terminations(ob, pc["d"], h=h):
             syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
             q = np.array([FORMAL[e] for e in syms], float)
@@ -1139,15 +1302,18 @@ def _selftest():
             ar, lr = assemble(syms, pos, pc["u1"], pc["u2"], nd, "rot", (0.0, 0.0, 0.0), 0.0)
             af, lf = assemble(syms, pos, pc["u1"], pc["u2"], nd, "ref", (0.0, 0.0, 0.0), 0.0)
             okd = okd and abs(dipole_open(ar, lr)["pz_per_A_e_A"] - 2.0 * pg) < 1e-8 and abs(dipole_open(af, lf)["pz_per_A_e_A"]) < 1e-8
+            rotfail = rotfail and abs(2.0 * pg) > DIPOLE_MAX and not dipole_open(ar, lr)["ok"]
             zu = unwrap_grains(af, lf)
-            gap_ref[(k, tm["id"])] = float(zu[lf == 0].min() + af.cell.array[2, 2] - zu[lf == 1].max())
+            gap_ref[(k, tm["id"])] = {GB_EDGE: float(zu[lf == 0].min() + af.cell.array[2, 2] - zu[lf == 1].max()),
+                                      GB_MID: float(zu[lf == 1].min() - zu[lf == 0].max())}
             dip_ref[(k, tm["id"])] = 2.0 * pg
             mixed = mixed or abs(dipole_open(ar)["pz_per_A_e_A"] - 2.0 * pg) > 1e-6
             refsame = refsame and abs(dipole_open(af)["pz_per_A_e_A"]) < 1e-8
         ck(f"P12 {k} ③ rot = 알갱이 쌍극자 × 2 · ref = 0 (모든 끝면 · 표지로 펼친 z)", okd)
+        ck(f"P12 {k} rot ③ 걸림 — 모든 끝면 |p|/A > 1e-3 e/Å (개정 2 ② 'rot 는 ③ 에서 그대로' → ref 만)", rotfail)
     ck("P12 셀 경계로 감은 z 는 섞인 끝면에서 rot 값이 달라진다 — 표지로 펼치는 까닭이 comp1 에 있다", mixed)
     ck("P12 ref 는 감은 z 로도 0 (입계 1 을 가로지르는 원자가 거울 짝 · 기록)", refsame)
-    ck("P12 (111) 에 두 알갱이가 z 로 섞인 끝면이 있다 (입계 1 z 틈 < 0 · 기록만)", any(g < 0 for (k, _), g in gap_ref.items() if k == "111"))
+    ck("P12 (111) 에 두 알갱이가 z 로 섞인 끝면이 있다 (입계 ② z 틈 < 0 · 기록만)", any(g[GB_EDGE] < 0 for (k, _), g in gap_ref.items() if k == "111"))
     # comp1 rot ④ = 2₁ 나사 (평면 아닌 끝면에서도) · (111) ref ④ 안 됨 (극성 면)
     for k in ("111", "100"):
         pc, ob, h, n = cpcs[k]
@@ -1162,27 +1328,139 @@ def _selftest():
             a, lb = assemble(syms, pos, pc["u1"], pc["u2"], n * pc["d"], "ref", grid[len(grid) // 3][2], 0.5)
             ck("P5 111 comp1 ref ④ 안 됨 (극성 면)", not equal_gb(a)["ok"])
 
-    # ── 개정 1 후보_0 — comp1 (111) 개수 기록 (구조만) · 0 이면 0 으로 · Σ3 (111) 0 = 판정 못 함 (사용자에게)
+    # ── 개정 2 — H_TIE · 입계마다 섞임 · c/2 사본 · V3 입력 점검 (comp1 (111) · 구조만)
+    hs_ = [0.0, 0.005, 1.0, 1.05, 2.0]
+    cu_ = [(round(a_, 6), round(b_, 6)) for a_, b_ in height_cuts(hs_, 3.0)]
+    ck("P14 H_TIE 0.01 — 0.005 Å 차는 같은 높이 (안 자름) · 0.05 Å 차는 자름 · 주기 끝 → 처음 틈 포함", H_TIE == 0.01
+       and cu_ == [(0.005, 1.0), (1.0, 1.05), (1.05, 2.0), (2.0, 3.0)], cu_)
+    ck("N14 대조: 문턱 1e-6 (옛 규칙) 이면 0.005 Å 차도 자른다 · 문턱 0.06 이면 0.05 Å 차도 안 자른다",
+       len(height_cuts(hs_, 3.0, tie=1e-6)) == 5 and len(height_cuts(hs_, 3.0, tie=0.06)) == 3)
+    ck("P14 같은 높이 묶음 폭 = 이웃 차 사슬 (0.005 · 0 · 0 · 0)", [round(x, 9) for x in height_groups(hs_, 3.0)] == [0.0, 0.0, 0.0, 0.005],
+       height_groups(hs_, 3.0))
+    pc, ob, h, n = cpcs["111"]
+    nd = n * pc["d"]
+    t111 = terminations(ob, pc["d"], h=h)
+    n1, n2, grid = t_grid(pc["u1"], pc["u2"])
+
+    def first_free(tm, variant="ref", want_v3=None):
+        syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
+        for i, j, t in grid:
+            a_, l_ = assemble(syms, pos, pc["u1"], pc["u2"], nd, variant, t, 0.0)
+            if overlap_min(a_, l_) < OVERLAP_MIN:
+                continue
+            if want_v3 is None or all(v3_input_check(to_boundary(a_, l_, k_)[0])["ok"] for k_ in GBS):
+                return a_, l_
+        return None, None
+    gsep = {tm["id"]: gb_gap_pair(*assemble(*make_grain(ob, pc, n, tm["z0"], h=h), pc["u1"], pc["u2"], nd, "ref", (0.0, 0.0, 0.0), 0.0)) for tm in t111}
+    ck("P15 (111) ref 만든 그대로 — 두 입계 z 틈이 같다 (거울 · 끝면마다) · 갈리는 끝면 4 · 섞이는 끝면 3",
+       all(abs(g_[GB_MID] - g_[GB_EDGE]) < 1e-9 for g_ in gsep.values()) and sum(g_[GB_EDGE] > SEP_MIN for g_ in gsep.values()) == 4, gsep)
+    tsep = max(t111, key=lambda tm: gsep[tm["id"]][GB_EDGE])          # 가장 넓게 갈리는 끝면 (만든 그대로)
+    tmix = min(t111, key=lambda tm: gsep[tm["id"]][GB_EDGE])          # 가장 깊게 섞이는 끝면
+    at_, lb_ = first_free(tsep, want_v3=True)
+    g_ = gb_gap_pair(at_, lb_)
+    zu_ = unwrap_grains(at_, lb_)
+    k_top1 = int(np.where(lb_ == 0)[0][np.argmax(zu_[lb_ == 0])])       # 알갱이 1 꼭대기 원자 (입계 ① 쪽)
+    k_bot1 = int(np.where(lb_ == 0)[0][np.argmin(zu_[lb_ == 0])])       # 알갱이 1 바닥 원자 (입계 ② 쪽)
+    a_m = at_.copy()
+    pp = a_m.positions.copy()
+    pp[k_top1, 2] += g_[GB_MID] + 0.3
+    a_m.positions = pp
+    g_m = gb_gap_pair(a_m, lb_)
+    ck("P15 입계마다 따로 — 알갱이 1 꼭대기 원자를 입계 ① 너머로 → ① 만 섞임 · ② 그대로", g_m[GB_MID] < 0 < SEP_MIN < g_m[GB_EDGE]
+       and abs(g_m[GB_EDGE] - g_[GB_EDGE]) < 1e-9, (g_, g_m))
+    a_e = at_.copy()
+    pp = a_e.positions.copy()
+    pp[k_bot1, 2] -= g_[GB_EDGE] + 0.3
+    a_e.positions = pp
+    g_e = gb_gap_pair(a_e, lb_)
+    ck("N15 알갱이 1 바닥 원자를 입계 ② 너머로 → ② 만 섞임 · ① 그대로 (옛 '입계 1' 하나만 보면 ① 의 섞임을 못 본다)",
+       g_e[GB_EDGE] < 0 < SEP_MIN < g_e[GB_MID] and abs(g_e[GB_MID] - g_[GB_MID]) < 1e-9, (g_, g_e))
+    a2_, i2_ = to_boundary(at_, lb_, GB_EDGE)
+    a1_, i1_ = to_boundary(at_, lb_, GB_MID)
+    c_ = float(at_.cell.array[2, 2])
+    sh_ = (i2_["centre_A"] - i1_["centre_A"]) % c_
+    dz_ = np.mod(a1_.positions[:, 2] - a2_.positions[:, 2] - sh_ + c_ / 2, c_) - c_ / 2
+    ck("P16 ① 사본 = ② 사본을 z 로만 옮긴 같은 결정 (원소 · 순서 · 셀 · x y 같음 · z 차 하나 · 만든 그대로면 꼭 c/2)",
+       a1_.get_chemical_symbols() == a2_.get_chemical_symbols() == at_.get_chemical_symbols() and np.allclose(a1_.cell.array, a2_.cell.array)
+       and np.abs(a1_.positions[:, :2] - a2_.positions[:, :2]).max() < 1e-12 and np.abs(dz_).max() < 1e-9 and abs(sh_ - c_ / 2) < 1e-9, (sh_, c_ / 2))
+    from ase.calculators.lj import LennardJones
+    es_ = []
+    for a_ in (at_, a2_, a1_):
+        b_ = a_.copy()
+        b_.calc = LennardJones(sigma=2.3, epsilon=0.02, rc=6.0, smooth=True)       # relax_uma_d3 make_calc('lj') 와 같은 가짜 계산기
+        es_.append(float(b_.get_potential_energy()))
+    ck("P16 같은 가짜 에너지 (LJ · 원본 · ② · ① 사본 · 1e-6 eV 안)", max(es_) - min(es_) < 1e-6, es_)
+    z1s, z2s = a1_.positions[:, 2], a2_.positions[:, 2]
+    lo1 = int(np.where(lb_ == 1)[0][np.argmin(z2s[lb_ == 1])])          # ② 사본에서 알갱이 2 바닥 (입계 ① 쪽) 원자
+    hi0 = int(np.where(lb_ == 0)[0][np.argmax(z2s[lb_ == 0])])          # ② 사본에서 알갱이 1 꼭대기 (입계 ① 쪽) 원자
+    ck("P16 ① 사본의 셀 경계 = 입계 ① (경계 바로 위 = 알갱이 2 바닥 · 바로 아래 = 알갱이 1 꼭대기 · 알갱이 2 아래 반 · 1 위 반)",
+       int(np.argmin(z1s)) == lo1 and int(np.argmax(z1s)) == hi0 and (z1s[lb_ == 1] < c_ / 2).all() and (z1s[lb_ == 0] > c_ / 2).all())
+    ck("N16 ② 사본의 셀 경계 = 입계 ② (경계 바로 위 = 알갱이 1 바닥 · ① 사본과 다르다)", int(np.argmin(z2s)) == k_bot1 != lo1
+       and (z2s[lb_ == 0] < c_ / 2).all() and (z2s[lb_ == 1] > c_ / 2).all())
+    v1c, v2c = v3_input_check(a1_), v3_input_check(a2_)
+    ck("P16 V3 입력 점검 (gb_rigid_separation geometry · ps_bonds_check · dip_region) — 갈리는 끝면의 ① · ② 사본 통과", v1c["ok"] and v2c["ok"], (v1c, v2c))
+    am_, lm_ = first_free(tmix)
+    xm1, xm2 = to_boundary(am_, lm_, GB_MID)[0], to_boundary(am_, lm_, GB_EDGE)[0]
+    zm1, zm2, cm_ = xm1.positions[:, 2], xm2.positions[:, 2], float(am_.cell.array[2, 2])
+    ck("N16 섞이는 끝면은 셀 경계로 옮겨도 두 알갱이가 경계를 넘나든다 (z 틈 < 0 · ① · ② 사본 다) — 그래서 z 틈으로 '안 엶'",
+       gb_gap_pair(am_, lm_)[GB_MID] < 0 and gb_gap_pair(am_, lm_)[GB_EDGE] < 0
+       and not ((zm1[lm_ == 1] < cm_ / 2).all() and (zm1[lm_ == 0] > cm_ / 2).all())
+       and not ((zm2[lm_ == 0] < cm_ / 2).all() and (zm2[lm_ == 1] > cm_ / 2).all()))
+    vm1, vm2 = v3_input_check(xm1), v3_input_check(xm2)
+    ck("N16 그 ① 사본은 V3 입력 점검 (gb_rigid_separation ps_bonds_check) 에도 걸린다 (셀 경계를 가로지르는 P–S) · ② 사본은 P–S 가 안 갈려 통과 — "
+       "P–S 점검만으로는 섞임을 다 못 잡는다 (기록 · 그래서 여는 판단은 z 틈)", vm1["ok"] is False and "가로지르는" in str(vm1["why"]) and vm2["ok"] is True,
+       (vm1, vm2))
+    ck("N16 모르는 입계 이름 → SlabError", _raises_slab(lambda: to_boundary(at_, lb_, "1")))
+
+    # ── 개정 2 — comp1 (111) 개수 (구조만) · ④ 기록만 · ref 만 후보 · 입계마다 섞임 · V3 입력 점검 · σ̄ 표지
     with tempfile.TemporaryDirectory() as T:
         crec = counts_run(T, ("111",))
         s3 = crec.get("sigma3_111") or {}
         n111 = s3.get("candidates")
-        ck("P13 Σ3 (111) 후보 0 을 0 으로 적는다 · '판정 못 함 → 사용자' 표지 (개정 1 후보_0)", n111 == 0 and "판정 못 함" in s3.get("note", ""), s3)
-        sets = crec["planes"]["111"]["sets"]
-        ck("P13 (111) 18 묶음 (2 꼴 × 9 끝면) · rot ③ 다 걸림 · ref ③ 다 통과 (|p| < 1e-9)", len(sets) == 18
+        pl = crec["planes"]["111"]
+        sets = pl["sets"]
+        cr, cro = pl["counts"]["ref"], pl["counts"]["rot"]
+        ck("P13 (111) 14 묶음 (2 꼴 × 7 끝면) · rot ③ 다 걸림 · ref ③ 다 통과 (|p| < 1e-9)", len(sets) == 14
            and all(not r["dipole_ok"] for r in sets if r["variant"] == "rot")
            and all(r["dipole_ok"] and abs(r["dipole_e_per_A"]) < 1e-9 for r in sets if r["variant"] == "ref"), len(sets))
-        cr = crec["planes"]["111"]["counts"]["ref"]
-        ck("P13 (111) ref 버린 까닭 합 = 끝면 × t 격자 (겹침 + 다름 + 후보 = 9 × 225)",
-           cr["n_overlap"] + cr["n_unequal"] + cr["candidates"] == cr["terms"] * cr["t_grid_n"] == 9 * 225, cr)
-        ck("P13 (111) 기록한 z 틈 (δ 0) = 펼친 입계 1 틈 (끝면마다)", all(abs(r["z_gap_delta0_A"] - gap_ref[("111", r["term"])]) < 2e-6 for r in sets))
+        ck("P13 (111) ref 겹침 + 후보 = 끝면 × t 격자 (④ 는 버린 까닭이 아니다 · 개정 2 ②)",
+           cr["n_overlap"] + cr["candidates"] == cr["terms"] * cr["t_grid_n"] == 7 * 225, cr)
+        ck("P13 Σ3 (111) 후보 = ref 425 · rot 0 (12-09 겹침 없는 481 − 합쳐진 두 끝면의 8 + 48) · '후보 있음' 표지", n111 == 425
+           and cr["candidates"] == 425 and cro["candidates"] == 0 and "후보 있음" in s3.get("note", ""), (n111, cr["candidates"], cro["candidates"], s3))
+        rows_c = list(csv.DictReader(open(os.path.join(T, "counts_candidates.csv"), encoding="ascii")))
+        mm = [float(r["eq4_mismatch_min_A"]) for r in rows_c if r["eq4_mismatch_min_A"]]
+        ck("P13 (111) ④ 기록만 — 후보마다 최소 어긋남 (0.5 Å 거르기 없는 전수) · 0.05 Å 를 넘은 후보도 남는다 (다 넘음 · 최소 > 0.5 Å · 12-09 진단과 같다)",
+           len(rows_c) == 425 and len(mm) == 425 and cr["eq4_fail"] == 425 and min(mm) > 0.5 and all(r["eq4_ok"] == "0" for r in rows_c),
+           (len(rows_c), len(mm), min(mm) if mm else None, cr["eq4_fail"]))
+        ck("P13 (111) 입계마다 — 섞이는 끝면 ① 3 · ② 3 · 열 수 있는 후보 ① 381 · ② 381 · 둘 다 381 (만든 그대로 δ 0)",
+           cr["terms_mixing_gb1_mid"] == cr["terms_mixing_gb2_edge"] == 3 and cr["candidates_open_gb1_mid"] == cr["candidates_open_gb2_edge"]
+           == cr["candidates_open_both"] == 381 and s3.get("open") == {GB_MID: 381, GB_EDGE: 381}, (cr, s3.get("open")))
+        mixrows = [r for r in rows_c if r["sep_gb1_mid_delta0"] == "0"]
+        ck("P13 (111) V3 입력 점검 — 섞인 입계는 '-' (안 엶) · 연 입계는 0 / 1 · 통과 수 = counts", len(mixrows) == 44
+           and all(r["v3check_gb1_mid"] == "-" and r["v3check_gb2_edge"] == "-" for r in mixrows)
+           and all(r["v3check_gb1_mid"] in ("0", "1") and r["v3check_gb2_edge"] in ("0", "1") for r in rows_c if r["sep_gb1_mid_delta0"] == "1")
+           and cr["candidates_v3check_gb1_mid"] == sum(r["v3check_gb1_mid"] == "1" for r in rows_c)
+           and cr["candidates_v3check_gb2_edge"] == sum(r["v3check_gb2_edge"] == "1" for r in rows_c), (len(mixrows), cr))
+        ck("P13 (111) 기록한 입계마다 z 틈 (δ 0) = 펼친 z 따로 셈 (끝면마다 ① · ②)",
+           all(abs(r["z_gap_delta0_A"][g] - gap_ref[("111", r["term"])][g]) < 2e-6 for r in sets for g in GBS))
         ck("P13 (111) 기록한 rot 쌍극자 = 알갱이 쌍극자 × 2 (표지로 펼친 z · 끝면마다)",
            all(abs(r["dipole_e_per_A"] - dip_ref[("111", r["term"])]) < 2e-6 for r in sets if r["variant"] == "rot"))
-        hdr = open(os.path.join(T, "counts.csv"), encoding="ascii").read().splitlines()
-        ck("P13 counts.csv ASCII · 머리 = COUNT_CSV_COLS · 18 줄", hdr[0].split(",") == list(COUNT_CSV_COLS) and len(hdr) == 19, len(hdr))
+        L3 = {nm: open(os.path.join(T, nm), encoding="ascii").read().splitlines() for nm in ("counts.csv", "counts_summary.csv", "counts_candidates.csv")}
+        lab_rows = [r["sigma_bar_label"] for r in csv.DictReader(open(os.path.join(T, "counts.csv"), encoding="ascii"))]
+        ck("P13 CSV 셋 ASCII · 머리 = *_CSV_COLS · counts.csv 14 줄 · σ̄ 표지 'two GBs differ (mean)' = ref 후보 있는 끝면 줄만",
+           L3["counts.csv"][0].split(",") == list(COUNT_CSV_COLS) and len(L3["counts.csv"]) == 15
+           and L3["counts_summary.csv"][0].split(",") == list(SUMMARY_CSV_COLS) and L3["counts_candidates.csv"][0].split(",") == list(CAND_CSV_COLS)
+           and sum(x == SIGMA_BAR_LABEL_ASCII for x in lab_rows) == 7 and sum(x == "" for x in lab_rows) == 7
+           and all(r["sigma_bar_label"] == SIGMA_BAR_LABEL_ASCII for r in rows_c), (len(L3["counts.csv"]), lab_rows))
         js = json.load(open(os.path.join(T, "counts.json"), encoding="utf-8"))
-        ck("P13 counts.json = 벌크 sha256 · 개정 1 · 도구 sha256 둘 · 에너지 칸 없음", js["bulk"]["sha256"] == COMP1_SHA256 and js["amendment"] == AMEND1
-           and len(js["tool_sha256"]) == 2 and "energy" not in json.dumps(js).lower(), js["bulk"])
+        ck("P13 counts.json = 벌크 sha256 · 개정 2 · 도구 sha256 셋 (V3 점검이 부르는 gb_rigid_separation 포함) · 에너지 칸 없음 · σ̄ 표지 '두 입계 다름 (평균)' · H_TIE 0.01 · ④ 기록만",
+           js["bulk"]["sha256"] == COMP1_SHA256 and js["amendment"] == AMEND2 and js["decision"] == AMEND2_DECISION and len(js["tool_sha256"]) == 3
+           and js["tool_sha256"]["tools/wad/gb_rigid_separation.py"] == _sha(os.path.join(HERE, "gb_rigid_separation.py"))
+           and "energy" not in json.dumps(js).lower() and js["rules"]["sigma_bar_label"] == SIGMA_BAR_LABEL and js["rules"]["h_tie_A"] == 0.01
+           and js["rules"]["eq4"] == EQ4_RULE and js["schema"] == "gb_csl_counts/v2", js["bulk"])
+        sm_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=T, capture_output=True, text=True)
+        ck("P13 SHA256SUMS = 네 파일 (counts.json · CSV 셋) · sha256sum -c 통과", sm_.returncode == 0
+           and len(open(os.path.join(T, "SHA256SUMS"), encoding="utf-8").read().splitlines()) == 4, sm_.stdout + sm_.stderr)
     ck("P6 ⑥ 간격 격자 −0.5 … +1.5 (0.25 · 9 점)", GAPS == (-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5))
     with tempfile.TemporaryDirectory() as T:   # SHA256SUMS 줄 — 실행기가 이 줄로 후보 파일을 대조한다
         for nm, tx in (("candidates_111.json", "a"), ("candidates_100.json", "b"), ("candidates_111.json", "c")):
@@ -1199,7 +1477,7 @@ def _selftest():
         r = xie[nm]
         print(f"  Xie {nm}: ④ {(r.get('equal_gb') or {}).get('op')} · 어긋남 {(r.get('equal_gb') or {}).get('dev_A')} Å · "
               f"③ p_z/A {r['dipole_open_cell_boundary']['pz_per_A_e_A']:+.4f} e/Å · 재현 RMSD {rec[nm].get('rmsd_A')} Å")
-    print(f"  comp1 V0 Σ3 (111) 후보 {n111} — 0 이면 V3 · V3b 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0)")
+    print(f"  comp1 V0 Σ3 (111) 후보 {n111} (개정 2 · ref · ④ 기록만) — 0 이면 V3 · V3b 판정 못 함 → 사용자에게")
     return 0 if bad == 0 else 1
 
 
@@ -1247,60 +1525,118 @@ def _update_sums(dirpath, name, sha):
 
 
 def _provenance(binfo):
-    """기록 머리 — 카드 · 개정 · 결정 · 도구 (sha256) · 벌크 · 규칙 (홈 경로 없음)."""
-    return {"card": CARD, "amendment": AMEND1, "decision": AMEND1_DECISION, "tool": "tools/wad/gb_csl_bicrystal.py",
+    """기록 머리 — 카드 · 개정 (2 · 앞선 1) · 결정 · 도구 (sha256) · 벌크 · 규칙 (홈 경로 없음)."""
+    return {"card": CARD, "amendment": AMEND2, "decision": AMEND2_DECISION, "amendment_prev": AMEND1, "decision_prev": AMEND1_DECISION,
+            "tool": "tools/wad/gb_csl_bicrystal.py",
             "tool_sha256": {"tools/wad/gb_csl_bicrystal.py": _sha(os.path.abspath(__file__)),
-                            "tools/wad/se_sym_slab.py": _sha(os.path.join(HERE, "se_sym_slab.py"))},
+                            "tools/wad/se_sym_slab.py": _sha(os.path.join(HERE, "se_sym_slab.py")),
+                            "tools/wad/gb_rigid_separation.py": _sha(os.path.join(HERE, "gb_rigid_separation.py"))},   # v3_input_check 가 부른다 (V3 점검 열)
             "bulk": binfo,
             "rules": {"cut": CUT_RULE, "h_tie_A": H_TIE, "dipole_max_e_A": DIPOLE_MAX, "dipole_z": "알갱이 표지로 펼친 z (unwrap_grains)",
-                      "tol_equal_A": TOL_EQ, "tol_plane_A": TOL_PLANE, "t_step_max_A": T_STEP_MAX, "overlap_min_A": OVERLAP_MIN,
-                      "overlap_at": "δ 0 에서만 (개정 1 ⑦)", "grain_min_A": GRAIN_MIN_A, "top_k": TOP_K, "sep_min_A_record_only": SEP_MIN}}
+                      "tol_equal_A": TOL_EQ, "tol_plane_A": TOL_PLANE, "eq4": EQ4_RULE, "t_step_max_A": T_STEP_MAX, "overlap_min_A": OVERLAP_MIN,
+                      "overlap_at": "δ 0 에서만 (개정 1 ⑦)", "grain_min_A": GRAIN_MIN_A, "top_k": TOP_K, "sep_min_A": SEP_MIN, "separable": SEP_RULE,
+                      "gb_names": {GB_MID: "셀 가운데 (z = c/2)", GB_EDGE: "셀 경계 (z 0 ≡ c)"}, "gb_pair": GB_PAIR,
+                      "report_variants": list(REPORT_VARIANTS), "sigma_bar": SIGMA_BAR, "sigma_bar_label": SIGMA_BAR_LABEL,
+                      "v3_check": "to_boundary (입계마다 셀 경계로) → gb_rigid_separation geometry · ps_bonds_check · dip_region (기록만 · 이완 전 구조)"}}
 
 
 COUNT_CSV_COLS = ("plane", "sigma", "variant", "term", "z0_A", "h_step_A", "n_ps4_straddle", "stoich_ok", "ps4_ok", "dipole_e_per_A",
-                  "dipole_ok", "z_gap_delta0_A", "separable_delta0", "n_translations", "n_overlap", "n_unequal", "candidates", "equal_ops")
-SUMMARY_CSV_COLS = ("plane", "sigma", "variant", "terms", "pass_stoich_ps4", "pass_stoich_ps4_dipole", "n_overlap", "n_unequal", "candidates",
-                    "terms_with_candidates", "terms_interpenetrating_delta0", "candidates_separable_delta0", "candidates_separable_delta_max")
+                  "dipole_ok", "z_gap_gb1_mid_delta0_A", "z_gap_gb2_edge_delta0_A", "sep_gb1_mid_delta0", "sep_gb2_edge_delta0",
+                  "n_translations", "n_overlap", "candidates", "eq4_fail", "eq4_mismatch_min_A", "eq4_mismatch_max_A",
+                  "v3check_ok_gb1_mid", "v3check_ok_gb2_edge", "equal_ops", "sigma_bar_label")
+SUMMARY_CSV_COLS = ("plane", "sigma", "variant", "terms", "pass_stoich_ps4", "pass_stoich_ps4_dipole", "n_overlap", "candidates",
+                    "terms_with_candidates", "eq4_fail", "terms_mixing_gb1_mid", "terms_mixing_gb2_edge", "candidates_open_gb1_mid",
+                    "candidates_open_gb2_edge", "candidates_open_both", "candidates_v3check_gb1_mid", "candidates_v3check_gb2_edge",
+                    "candidates_sep_delta_max_gb1_mid", "candidates_sep_delta_max_gb2_edge", "sigma_bar_label")
+CAND_CSV_COLS = ("plane", "sigma", "variant", "term", "i", "j", "t_x_A", "t_y_A", "overlap_min_A", "eq4_ok", "eq4_mismatch_min_A",
+                 "eq4_op", "eq4_bijective", "eq4_n_tried", "sep_gb1_mid_delta0", "sep_gb2_edge_delta0", "v3check_gb1_mid",
+                 "v3check_gb2_edge", "sigma_bar_label")
+
+
+def _csv_label(variant, n_candidates):
+    """CSV 의 σ̄ 표지 (ASCII) — 보고량이 σ̄ 인 줄 (ref · 후보 있음) 에만 'two GBs differ (mean)' · 나머지 빈칸."""
+    return SIGMA_BAR_LABEL_ASCII if (variant in REPORT_VARIANTS and n_candidates) else ""
+
+
+def _v3_cell(t, k):
+    """counts_candidates.csv 의 V3 입력 점검 칸 — 1 통과 · 0 걸림 · '-' 섞인 입계 (안 엶) · '' 점검 없음."""
+    v = (t.get("v3_check") or {}).get(k)
+    if v is None or v.get("ok") is None:
+        return ""
+    if v.get("why") == V3_NOT_OPENED:
+        return "-"
+    return "1" if v["ok"] else "0"
 
 
 def counts_run(out_dir, planes=tuple(PLANES), bulk_path=COMP1_BULK, want_sha=COMP1_SHA256, progress=None):
-    """개정 1 후보_0 — comp1 벌크로 면 · 꼴 · 끝면마다 후보 수 (구조만 · 에너지 0 건) → counts.json · counts.csv · counts_summary.csv.
+    """개정 2 — comp1 벌크로 면 · 꼴 · 끝면마다 후보 수 (구조만 · 에너지 0 건) · 입계마다 섞임 · 열 수 있는 후보 · ④ 최소 어긋남 · V3 입력 점검 →
+    counts.json · counts.csv (끝면마다) · counts_summary.csv (꼴마다) · counts_candidates.csv (후보마다) · SHA256SUMS (그 넷 줄 · 다른 줄은 둔다).
     0 이면 0 으로 적는다 (대체 규칙 없음). 반환 기록 (dict)."""
     bulk, binfo = read_bulk(bulk_path, want_sha)
     os.makedirs(out_dir, exist_ok=True)
-    rec = {"schema": "gb_csl_counts/v1", **_provenance(binfo), "planes": {}, "made_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-           "note": "구조만 (에너지 0 건) · 후보 = ① 화학량론 · PS₄ · ③ 쌍극자 · ⑤ 겹침 (δ 0) · ④ 두 입계 같음을 다 넘은 (꼴 × 끝면 × 이동)"}
-    rows, srows = [], []
+    rec = {"schema": "gb_csl_counts/v2", **_provenance(binfo), "planes": {}, "made_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+           "note": ("구조만 (에너지 0 건) · 후보 = ① 화학량론 · PS₄ · ③ 쌍극자 · ⑤ 겹침 (δ 0) 을 넘은 (꼴 × 끝면 × 이동) · ④ 두 입계 같음은 기록만 (개정 2 ②) · "
+                    "입계마다 섞임 · 열 수 있는 후보 = 만든 그대로 δ 0 · V3 입력 점검은 이완 전 구조 (기록만) · 보고량 σ̄ 표지 '" + SIGMA_BAR_LABEL + "'")}
+    rows, srows, crows = [], [], []
     for key in planes:
-        res = enumerate_candidates(bulk, key, progress=(lambda v, t, n, key=key: progress(key, v, t, n)) if progress else None)
+        res = enumerate_candidates(bulk, key, progress=(lambda v, t, n, key=key: progress(key, v, t, n)) if progress else None, v3_check=True)
         sg = PLANES[key]["sigma"]
+
+        def eqs(r):
+            return [t["eq4"]["dev_min_A"] for t in r["translations"] if t["eq4"]["dev_min_A"] is not None]
         rec["planes"][key] = {"sigma": sg, **{k: res[k] for k in ("csl", "bulk_fcc", "fcc_dev_A", "d_A", "area_A2", "n_layers", "nd_A", "n_atoms",
-                                                                   "t_grid", "terminations", "counts")},
-                              "sets": [{k: v for k, v in r.items() if k not in ("grain1", "translations")} | {"n_candidates": len(r["translations"])}
+                                                                   "t_grid", "terminations", "counts", "height_group_width_max_A")},
+                              "sets": [{k: v for k, v in r.items() if k not in ("grain1", "translations")}
+                                       | {"n_candidates": len(r["translations"]), "eq4_mismatch_min_A": min(eqs(r), default=None),
+                                          "eq4_mismatch_max_A": max(eqs(r), default=None),
+                                          "eq4_no_op": sum(1 for t in r["translations"] if t["eq4"]["dev_min_A"] is None),
+                                          "v3check_ok": {k: sum(1 for t in r["translations"] if t["v3_check"][k]["ok"]) for k in GBS}}
                                        for r in res["sets"]]}
         for r in res["sets"]:
+            e = eqs(r)
+            nc = len(r["translations"])
             rows.append({"plane": key, "sigma": sg, "variant": r["variant"], "term": r["term"], "z0_A": round(r["z0_A"], 6),
                          "h_step_A": round(r["h_step_A"], 6), "n_ps4_straddle": r["n_ps4_straddle"], "stoich_ok": int(r["stoich_ok"]),
                          "ps4_ok": int(r["ps4_ok"]), "dipole_e_per_A": r["dipole_e_per_A"], "dipole_ok": int(r["dipole_ok"]),
-                         "z_gap_delta0_A": r["z_gap_delta0_A"], "separable_delta0": int(r["separable_delta0"]),
+                         "z_gap_gb1_mid_delta0_A": r["z_gap_delta0_A"][GB_MID], "z_gap_gb2_edge_delta0_A": r["z_gap_delta0_A"][GB_EDGE],
+                         "sep_gb1_mid_delta0": int(r["separable_delta0"][GB_MID]), "sep_gb2_edge_delta0": int(r["separable_delta0"][GB_EDGE]),
                          "n_translations": (res["t_grid"][0] * res["t_grid"][1]) if (r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]) else 0,
-                         "n_overlap": r["n_overlap"], "n_unequal": r["n_unequal"], "candidates": len(r["translations"]),
-                         "equal_ops": ";".join(f"{_ascii_op(k)}:{v}" for k, v in sorted(r["ops"].items()))})
+                         "n_overlap": r["n_overlap"], "candidates": nc, "eq4_fail": r["n_eq4_fail"],
+                         "eq4_mismatch_min_A": min(e) if e else "", "eq4_mismatch_max_A": max(e) if e else "",
+                         "v3check_ok_gb1_mid": sum(1 for t in r["translations"] if t["v3_check"][GB_MID]["ok"]),
+                         "v3check_ok_gb2_edge": sum(1 for t in r["translations"] if t["v3_check"][GB_EDGE]["ok"]),
+                         "equal_ops": ";".join(f"{_ascii_op(k)}:{v}" for k, v in sorted(r["ops"].items())),
+                         "sigma_bar_label": _csv_label(r["variant"], nc)})
+            for t in r["translations"]:
+                q = t["eq4"]
+                crows.append({"plane": key, "sigma": sg, "variant": r["variant"], "term": r["term"], "i": t["i"], "j": t["j"],
+                              "t_x_A": t["t_A"][0], "t_y_A": t["t_A"][1], "overlap_min_A": t["overlap_min_A"], "eq4_ok": int(q["ok"]),
+                              "eq4_mismatch_min_A": "" if q["dev_min_A"] is None else q["dev_min_A"], "eq4_op": _ascii_op(q["op"]) if q["op"] else "",
+                              "eq4_bijective": "" if q["bijective"] is None else int(q["bijective"]), "eq4_n_tried": q["n_tried"],
+                              "sep_gb1_mid_delta0": int(r["separable_delta0"][GB_MID]), "sep_gb2_edge_delta0": int(r["separable_delta0"][GB_EDGE]),
+                              "v3check_gb1_mid": _v3_cell(t, GB_MID), "v3check_gb2_edge": _v3_cell(t, GB_EDGE),
+                              "sigma_bar_label": _csv_label(r["variant"], 1)})
         for v, c in res["counts"].items():
-            srows.append({"plane": key, "sigma": sg, "variant": v, **{k: c[k] for k in SUMMARY_CSV_COLS[3:]}})
+            srows.append({"plane": key, "sigma": sg, "variant": v, **{k: c[k] for k in SUMMARY_CSV_COLS[3:-1]},
+                          "sigma_bar_label": _csv_label(v, c["candidates"])})
     s111 = rec["planes"].get("111")
     if s111 is not None:
-        n111 = sum(c["candidates"] for c in s111["counts"].values())
-        rec["sigma3_111"] = {"candidates": n111, "by_variant": {v: c["candidates"] for v, c in s111["counts"].items()},
-                             "note": ("Σ3 (111) 후보 0 — V3 · V3b 를 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0 · 대체 규칙 없음)" if n111 == 0
-                                      else "Σ3 (111) 후보 있음")}
+        c3 = s111["counts"]
+        n111 = sum(c["candidates"] for c in c3.values())
+        rec["sigma3_111"] = {"candidates": n111, "by_variant": {v: c["candidates"] for v, c in c3.items()},
+                             "open": {k: sum(c[f"candidates_open_{GB_ASCII[k]}"] for c in c3.values()) for k in GBS},
+                             "note": ("Σ3 (111) 후보 0 — V3 · V3b 를 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0 · 개정 2 뒤에도 0 · 대체 규칙 없음)" if n111 == 0
+                                      else "Σ3 (111) 후보 있음 (개정 2 · ref · ④ 기록만) — 열 수 있는 후보는 입계마다 'open' (만든 그대로 δ 0)")}
     with open(os.path.join(out_dir, "counts.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, ensure_ascii=False, indent=1, default=float)
-    for name, cols, data in (("counts.csv", COUNT_CSV_COLS, rows), ("counts_summary.csv", SUMMARY_CSV_COLS, srows)):
+    for name, cols, data in (("counts.csv", COUNT_CSV_COLS, rows), ("counts_summary.csv", SUMMARY_CSV_COLS, srows),
+                             ("counts_candidates.csv", CAND_CSV_COLS, crows)):
         with open(os.path.join(out_dir, name), "w", encoding="ascii", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)
             w.writeheader()
             w.writerows(data)
+    for name in ("counts.json", "counts.csv", "counts_summary.csv", "counts_candidates.csv"):
+        _update_sums(out_dir, name, _sha(os.path.join(out_dir, name)))
     return rec
 
 
@@ -1370,11 +1706,14 @@ def main():
                                  progress=lambda k, v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {k} {v} 끝면 {t} · 후보 {n}", flush=True))
                 for k, pr in rec["planes"].items():
                     for v, c in pr["counts"].items():
-                        print(f"{k} {v}: 끝면 {c['terms']} · ①③ 통과 {c['pass_stoich_ps4_dipole']} · 후보 {c['candidates']}")
+                        print(f"{k} {v}: 끝면 {c['terms']} · ①③ 통과 {c['pass_stoich_ps4_dipole']} · 후보 {c['candidates']} · "
+                              f"섞이는 끝면 ① {c['terms_mixing_gb1_mid']} ② {c['terms_mixing_gb2_edge']} · "
+                              f"열 수 있는 후보 ① {c['candidates_open_gb1_mid']} ② {c['candidates_open_gb2_edge']} · "
+                              f"V3 입력 점검 통과 ① {c['candidates_v3check_gb1_mid']} ② {c['candidates_v3check_gb2_edge']} · ④ 0.05 Å 넘음 {c['eq4_fail']} (기록)")
                 if "sigma3_111" in rec:
                     s3 = rec["sigma3_111"]
-                    print(f"⚠ {s3['note']}" if s3["candidates"] == 0 else f"Σ3 (111) 후보 {s3['candidates']} ({s3['by_variant']})")
-                print(f"→ {os.path.join(a.out, 'counts.json')} · counts.csv · counts_summary.csv")
+                    print(f"⚠ {s3['note']}" if s3["candidates"] == 0 else f"Σ3 (111) 후보 {s3['candidates']} ({s3['by_variant']}) · σ̄ = {SIGMA_BAR_LABEL}")
+                print(f"→ {os.path.join(a.out, 'counts.json')} · counts.csv · counts_summary.csv · counts_candidates.csv · SHA256SUMS")
                 return 0
             bulk, binfo = read_bulk(a.bulk)
         except BulkRefuse as e:
@@ -1383,12 +1722,13 @@ def main():
         os.makedirs(a.out, exist_ok=True)
         res = enumerate_candidates(bulk, a.plane, tuple(a.variants.split(",")),
                                    progress=lambda v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {a.plane} {v} 끝면 {t} · 후보 {n}", flush=True))
-        res.update({"schema": "gb_csl_candidates/v1", **_provenance(binfo), "made_at": time.strftime("%Y-%m-%d %H:%M:%S")})
+        res.update({"schema": "gb_csl_candidates/v2", **_provenance(binfo), "made_at": time.strftime("%Y-%m-%d %H:%M:%S")})
         p = os.path.join(a.out, f"candidates_{a.plane}.json")
         json.dump(res, open(p, "w", encoding="utf-8"), ensure_ascii=False, default=float)
         _update_sums(a.out, os.path.basename(p), _sha(p))
         for v, cnt in res["counts"].items():
-            print(f"{a.plane} {v}: 끝면 {cnt['terms']} · ①③ 통과 끝면 {cnt['pass_stoich_ps4_dipole']} · 후보 (⑤ ④ 통과) {cnt['candidates']}")
+            print(f"{a.plane} {v}: 끝면 {cnt['terms']} · ①③ 통과 끝면 {cnt['pass_stoich_ps4_dipole']} · 후보 (⑤ 통과 · ④ 기록만) {cnt['candidates']} · "
+                  f"열 수 있는 후보 ① {cnt['candidates_open_gb1_mid']} ② {cnt['candidates_open_gb2_edge']}")
         print(f"→ {p} · sha256 {_sha(p)}")
         return 0
     ap.print_help()
@@ -1400,7 +1740,7 @@ MUTANTS = (
     ("m02 ① PS₄ 알갱이 표지 무시", "if labels[j] != labels[p]:", "if False:"),
     ("m03 ③ 쌍극자 문턱 ×100", "DIPOLE_MAX = 1e-3 ", "DIPOLE_MAX = 1e-1 "),
     ("m04 ④ 허용 0.05 → 0.5", "TOL_EQ = 0.05 ", "TOL_EQ = 0.5 "),
-    ("m05 ④ 입계 면 교환 조건 뺌", "if min(img, c - img) > tol_plane:", "if False:"),
+    ("m05 ④ 입계 면 교환 조건 뺌", "taus = [] if min(img, c - img) > tol_plane else [tau0]", "taus = [tau0]"),
     ("m06 ⑤ 겹침 1.5 → 0.5", "OVERLAP_MIN = 1.5 ", "OVERLAP_MIN = 0.5 "),
     ("m07 Σ = |n|² (분모 아님)", "    return den\n", "    return nn\n"),
     ("m08 각 검사 끔", "ang_ok = any(", "ang_ok = True or any("),
@@ -1421,7 +1761,19 @@ MUTANTS = (
     ("m23 ③④_Xie 게이트에 ③ 넣음", 'rec["gate"] = {"ok": bool(rec["stoich_ps4"]["ok"]),',
      'rec["gate"] = {"ok": bool(rec["stoich_ps4"]["ok"]) and rec["dipole_open_cell_boundary"]["ok"],'),
     ("m24 ① 카드 벌크 sha256 한 자 바꿈", 'COMP1_SHA256 = "9754', 'COMP1_SHA256 = "8754'),
-    ("m25 z 틈 기록에서 nd 빠짐", "g0 = float(pos[:, 2].min()) + nd - float(pos[:, 2].max())", "g0 = float(pos[:, 2].min()) - float(pos[:, 2].max())"),
+    ("m25 ② 셀 경계 z 틈에서 c 빠짐", "GB_EDGE: float(z[lab == 0].min() + c - z[lab == 1].max())}", "GB_EDGE: float(z[lab == 0].min() - z[lab == 1].max())}"),
+    ("m26 H_TIE 0.01 → 1e-6 (개정 2 ⑥ 전)", "H_TIE = 0.01 ", "H_TIE = 1e-6 "),
+    ("m27 ④ 다시 게이트 (개정 1 꼴)", "                        rec[\"n_eq4_fail\"] += 1\n", "                        rec[\"n_eq4_fail\"] += 1\n                        continue\n"),
+    ("m28 ④ full 도 기준 원소 0.5 Å 거르기", "if not full:                                 # 기준 원소로", "if True:                                 # 기준 원소로"),
+    ("m29 ① 틈 = ② 틈 (옛 '입계 1' 하나만)", "return {GB_MID: float(z[lab == 1].min() - z[lab == 0].max()),", "return {GB_MID: float(z[lab == 0].min() + c - z[lab == 1].max()),"),
+    ("m30 ① 사본 = ② 사본 (c/2 안 옮김)", "        lo, hi = float(z[lab == 0].max()), float(z[lab == 1].min())\n", "        lo, hi = float(z[lab == 1].max()), float(z[lab == 0].min()) + c\n"),
+    ("m31 V3 입력 점검에서 P–S 점검 뺌", "        G.ps_bonds_check(m, cart)\n", ""),
+    ("m32 rot 도 ③ 없이 후보", "            if gk[\"ok\"] and dp[\"ok\"]:", "            if gk[\"ok\"] and (dp[\"ok\"] or v == \"rot\"):"),
+    ("m33 σ̄ 표지 CSV 에서 빠짐", "return SIGMA_BAR_LABEL_ASCII if", "return \"\" if"),
+    ("m34 섞임 기록이 δ 최대 틈", "\"separable_delta0\": {k: g0[k] > SEP_MIN for k in GBS}", "\"separable_delta0\": {k: gx[k] > SEP_MIN for k in GBS}"),
+    ("m35 V3 점검이 섞인 입계도 엶", "v3_input_check(to_boundary(at, lab, k)[0]) if rec[\"separable_delta0\"][k]", "v3_input_check(to_boundary(at, lab, k)[0]) if True"),
+    ("m36 같은 높이 사이도 자름 (tie 0)", "def height_cuts(h, d, tie=H_TIE):", "def height_cuts(h, d, tie=0.0):"),
+    ("m37 ④ full 에서 정확한 면 교환 τ 뺌 (시도 없는 후보)", "                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))\n", ""),
 )
 
 if __name__ == "__main__":

@@ -3,10 +3,12 @@
 #   watch -n 30 'bash $HOME/<worktree>/tools/wad/watch_gb_theta_uma_ibb.sh <JOBID>'
 #   계산 폴더 = RUN (주면 그것) · 아니면 ~/work/ibb_jobs/*_<JOBID>. 머리 = '══ θ UMA <V1 단일점 | 훑기 면> · 잡 <JOBID> · <시각> ══'
 # 보는 것: Slurm · 폴더 · 단계 표 [대기|진행|끝|멈춤] (드라이버 progress.txt 의 stage_order 대로) · 진행 (단계 · 개수 지금/전체 · 지금 잡 ·
-#   FIRE 스텝 또는 단일점 수 (그 잡 폴더의 progress.json) · 벽시계) · 개수 (겹침 건너뜀 · ④ 로 뺌 · 미수렴 · 표지) · GPU 메모리 지금/최대 (24 GB) ·
+#   FIRE 스텝 또는 단일점 수 (그 잡 폴더의 progress.json) · 벽시계) · 개수 (겹침 건너뜀 · ④ 기록 (게이트 아님 · θ 개정 2) · 미수렴 · 섞임 표지 · 표지) ·
+#   GPU 메모리 지금/최대 (24 GB) ·
 #   경고 (멈춤 · 단계 멈춤 · 미수렴 · 진행 파일이 10 분 넘게 그대로 · 큐에 없는데 done.txt 없음 · 로그의 ⛔ · 예외 줄) · 끝 · 판정.
 #   판정 = 봉인 ✓/✗ (봉인 JSON 의 sha256 = 옆 .sha256) · V1 은 게이트 표 (v1_gates.json) 가 있으면 ① · ② 통과 / 못 넘음만 ·
-#   훑기는 근접 개수 · 두께 통과 / 걸림 (걸림 = 두꺼운 셀이 주 셀 · 실패 아님) · 주 셀 · 표지 개수 · 후보 0 · 수렴한 상태 없음.
+#   훑기는 σ̄ 표지 ('두 입계 다름 (평균)' · 개정 2) · 입계마다 W① · W② 한 줄씩 — 엶 (근접 개수 · 두께 통과 / 걸림 (걸림 = 두꺼운 셀이 주 셀 · 실패 아님) ·
+#   주 셀) 또는 못 엶 (그 입계 V3 판정 못 함 · 실패 아님) · 표지 개수 · 후보 0 · 수렴한 상태 없음.
 # 못 하는 것: 봉인 JSON 을 열지 않는다 (sha256 만) — W · 에너지를 판독하지 않는다 (v1-judge · 판독은 1저자가 부를 때) · 잡을 내거나 멈추지 않는다 ·
 #   ETA 없음 · 다른 기계의 폴더는 못 본다 · 경로는 ~ 로 줄이고 주소 · 계정은 찍지 않는다.
 #   bash watch_gb_theta_uma_ibb.sh --selftest   # 가짜 squeue · sacct · 계산 폴더로 화면 길 확인 (음성 포함)
@@ -26,6 +28,7 @@ main() {
   R=${RUN:-$(ls -d "$HOME"/work/ibb_jobs/*_"$J" 2>/dev/null | head -1)}
   P=$R/out/progress.txt
   kv() { [ -f "$P" ] && grep -a "^$1=" "$P" | tail -1 | cut -d= -f2-; }
+  kd() { local v; v=$(kv "$1"); echo "${v:-${2:-—}}"; }   # 값이 없으면 (열쇠 없는 옛 progress 포함) 대신 — 또는 $2
   mode=$(kv mode); plane=$(kv plane)
   case $mode in v1-run) kind="V1 단일점";; sweep) kind="훑기 ${plane:-?}";; *) kind="잡";; esac
   echo "══ θ UMA $kind · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
@@ -61,7 +64,7 @@ main() {
       echo "진행   $(kv stage) · $(kv done)/$(kv total) · 지금 $(kv current | cutu 40) · ${sl:-—} · 벽시계 $(hms "$(kv wall_s)")"
     fi
     if [ "$mode" = sweep ]; then
-      echo "개수   겹침 건너뜀 $(kv n_skip_overlap) · ④ 로 뺌 $(kv n_drop_eq) · 미수렴 $(kv n_unconv) · 표지 $(kv n_flags | sed 's/^$/—/')"
+      echo "개수   겹침 건너뜀 $(kv n_skip_overlap) · ④ 기록 $(kd n_eq4) (0.05 Å 넘음 $(kd n_eq4_fail) · 게이트 아님) · 미수렴 $(kv n_unconv) · 섞임 표지 $(kd n_mixing) · 표지 $(kv n_flags | sed 's/^$/—/')"
     else
       echo "개수   탐침 $(kv probes) = 주 점 기하 (좌표 대조 · 단일점 안 함)"
     fi
@@ -99,11 +102,22 @@ main() {
     sj=out/sweep_${plane}.json; ver=$(kv verdict)
     if sealed_ok "$sj"; then
       case $ver in
-        "후보 0") echo "판정   후보 0 (봉인 ✓) — 만들기 규칙 ①–⑤ · ④ 를 넘은 후보가 없다 (실패 아님 · 다음은 카드 결정)";;
+        "후보 0") echo "판정   후보 0 (봉인 ✓) — 만들기 규칙 (① ② ③ ⑤ · ④ 는 기록만 · θ 개정 2) 을 넘은 후보가 없다 (실패 아님 · 다음은 카드 결정)";;
         "봉인 끝")
-          local th; th=$(kv thick)
-          case $th in 걸림) th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)";; 통과) th="두께 통과";; *) th="두께 ${th:-?}";; esac
-          echo "판정   봉인 ✓ · sha256 $(cut -c1-16 "$sj.sha256")… · 근접 (Δσ ≤ 0.01) $(kv n_near) · $th · 주 셀 $(kv main_cell) · 표지 $(kv n_flags) — 값은 봉인 파일에만";;
+          wst() { local s; s=$(kv "W$1"); echo "${s:-?}"; }
+          wline() {  # $1 = 1 · 2 (입계 ① 셀 가운데 · ② 셀 경계 · θ 개정 2 ③) — 엶: 근접 · 두께 · 주 셀 / 못 엶 (그 입계 V3 판정 못 함 · 실패 아님)
+            local st th; st=$(kv "W$1")
+            case $st in
+              엶) th=$(kv "thick_W$1")
+                  case $th in 걸림) th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)";; 통과) th="두께 통과";; *) th="두께 ${th:-?}";; esac
+                  echo "근접 (σ̄ 차 ≤ 0.01) $(kv "n_near_W$1") · $th · 주 셀 $(kv "main_cell_W$1")";;
+              "못 엶") echo "못 엶 (그 입계 V3 판정 못 함 · 실패 아님)";;
+              *) echo "${st:-?}";;
+            esac
+          }
+          echo "판정   봉인 ✓ · sha256 $(cut -c1-16 "$sj.sha256")… · σ̄ 표지 $(kd sigma_bar ?) · W① $(wst 1) · W② $(wst 2) · 표지 $(kv n_flags) — 값은 봉인 파일에만"
+          echo "입계   W① $(wline 1)"
+          echo "       W② $(wline 2)";;
         *) echo "판정   ${ver:-?} (봉인 ✓) — 고르지 못함";;
       esac
     elif [ -s "$sj" ]; then echo "판정   ⚠ 봉인 ✗ — sweep_${plane}.json sha256 이 옆 .sha256 과 다르다 (쓰지 않는다)"
@@ -124,7 +138,8 @@ selftest() {
   pg() {  # $1 폴더 · 나머지 = key=value 줄 (훑기 기본 위에 덮는다)
     local d=$1; shift; mkdir -p "$d/out"
     { echo "mode=sweep"; echo "stage_order=$SO"; for s in s6 s7 s8 s8c s9 s10 s12 seal; do echo "stage.$s=대기"; done
-      echo "plane=111"; echo "done=0"; echo "total=10"; echo "n_unconv=0"; echo "n_skip_overlap=3"; echo "n_drop_eq=2"; echo "wall_s=5025"
+      echo "plane=111"; echo "done=0"; echo "total=10"; echo "n_unconv=0"; echo "n_skip_overlap=3"; echo "n_eq4=7"; echo "n_eq4_fail=7"; echo "n_mixing=1"
+      echo "sigma_bar=두 입계 다름 (평균)"; echo "wall_s=5025"
       for x in "$@"; do echo "$x"; done; } > "$d/out/progress.txt"
   }
   seal() { echo '{"W_sep_uma_J_m2": 0.4123456, "E_eV": -1234.567891}' > "$1"; (cd "$(dirname "$1")" && sha256sum "$(basename "$1")" > "$(basename "$1").sha256"); }
@@ -134,15 +149,21 @@ selftest() {
   printf '0, 3000\n0, 3482\n0, 3174\n' > "$T/A/gpumem.csv"
   out=$(FAKE_Q="gbth111 RUNNING · 경과 1:23:45 / 한도 6-00:00:00 · gpu02" RUN=$T/A main 7); chk A "══ θ UMA 훑기 111 · 잡 7 · "
   chk A "⑥ 강체\[끝\] ⑦ 거르기\[끝\] ⑧ 이완\[진행\] ⑧ c 다듬기\[대기\]"; chk A "⑨ 고르기\[대기\] ⑩ 열기\[대기\] ⑫ 두께\[대기\] 봉인\[대기\]"
-  chk A "진행   ⑧ 이완 · 4/10 · 지금 rot_t0_i0_j1 · FIRE 스텝 123 (이 잡 0:00:45) · 벽시계 1:23:45"; chk A "겹침 건너뜀 3 · ④ 로 뺌 2 · 미수렴 0"
+  chk A "진행   ⑧ 이완 · 4/10 · 지금 rot_t0_i0_j1 · FIRE 스텝 123 (이 잡 0:00:45) · 벽시계 1:23:45"
+  chk A "겹침 건너뜀 3 · ④ 기록 7 (0.05 Å 넘음 7 · 게이트 아님) · 미수렴 0 · 섞임 표지 1"; nchk A "④ 로 뺌"
   chk A "GPU    지금 3.1 GB · 최대 3.4 GB / 24"; nchk A "판정"; nchk A "⚠"
   # B 훑기 끝 · 봉인 ✓ · 두께 통과 — 봉인 JSON 의 값은 화면에 없다 (음성: 그 값이 보이면 안 됨)
-  pg "$T/B" stage.s6=끝 stage.s7=끝 stage.s8=끝 stage.s8c=끝 stage.s9=끝 stage.s10=끝 stage.s12=끝 stage.seal=끝 "verdict=봉인 끝" n_near=2 thick=통과 main_cell=thin n_flags=5
+  pg "$T/B" stage.s6=끝 stage.s7=끝 stage.s8=끝 stage.s8c=끝 stage.s9=끝 stage.s10=끝 stage.s12=끝 stage.seal=끝 "verdict=봉인 끝" W1=엶 W2=엶 n_near_W1=2 n_near_W2=1 \
+     thick_W1=통과 thick_W2=걸림 main_cell_W1=thin main_cell_W2=thick n_flags=5
   seal "$T/B/out/sweep_111.json"; echo "RC=0 WALL_S=9000" > "$T/B/done.txt"; printf '0, 3000\n' > "$T/B/gpumem.csv"
-  out=$(FAKE_Q="" RUN=$T/B main 8); chk B "판정   봉인 ✓ · sha256 "; chk B "근접 (Δσ ≤ 0.01) 2 · 두께 통과 · 주 셀 thin · 표지 5"; chk B "GPU    최대 2.9 GB"
-  nchk B "지금 2.9"; nchk B "0.4123"; nchk B "1234.56"; nchk B "진행   "; nchk B "⚠"
-  # B2 두께 걸림 → 두꺼운 셀 (실패 아님)
-  pg "$T/B" stage.seal=끝 "verdict=봉인 끝" n_near=1 thick=걸림 main_cell=thick n_flags=0; out=$(FAKE_Q="" RUN=$T/B main 8); chk B2 "두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님) · 주 셀 thick"
+  out=$(FAKE_Q="" RUN=$T/B main 8); chk B "판정   봉인 ✓ · sha256 "; chk B "σ̄ 표지 두 입계 다름 (평균) · W① 엶 · W② 엶 · 표지 5"; chk B "GPU    최대 2.9 GB"
+  chk B "입계   W① 근접 (σ̄ 차 ≤ 0.01) 2 · 두께 통과 · 주 셀 thin"; chk B "       W② 근접 (σ̄ 차 ≤ 0.01) 1 · 두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님) · 주 셀 thick"
+  nchk B "지금 2.9"; nchk B "0.4123"; nchk B "1234.56"; nchk B "진행   "; nchk B "⚠"; nchk B "못 엶"
+  # B2 W① 못 엶 (그 입계 V3 판정 못 함 · 실패 아님) · W② 는 따로 / B3 옛 progress (σ̄ 표지 없음) → '?'
+  pg "$T/B" stage.seal=끝 "verdict=봉인 끝" W1="못 엶" W2=엶 n_near_W2=1 thick_W2=통과 main_cell_W2=thin n_flags=0; out=$(FAKE_Q="" RUN=$T/B main 8)
+  chk B2 "W① 못 엶 · W② 엶 · 표지 0"; chk B2 "입계   W① 못 엶 (그 입계 V3 판정 못 함 · 실패 아님)"; chk B2 "       W② 근접 (σ̄ 차 ≤ 0.01) 1 · 두께 통과 · 주 셀 thin"
+  nchk B2 "W① 근접"; nchk B2 "⚠"
+  grep -v '^sigma_bar=' "$T/B/out/progress.txt" > "$T/B/p3" && mv "$T/B/p3" "$T/B/out/progress.txt"; out=$(FAKE_Q="" RUN=$T/B main 8); chk B3 "σ̄ 표지 ? · W① 못 엶"
   # D 봉인 JSON 이 .sha256 과 다름 → 봉인 ✗ (음성)
   echo " " >> "$T/B/out/sweep_111.json"; out=$(FAKE_Q="" RUN=$T/B main 8); chk D "⚠ 봉인 ✗"; nchk D "봉인 ✓"
   # C V1 끝 · 봉인 ✓ · 게이트 표 없음 → v1-judge 안내 / C2 게이트 표 ① 못 넘음 · ② 통과 / C3 다 통과
@@ -208,6 +229,10 @@ w03 미수렴 경고 끔	[ "$nu" != 0 ] && echo	[ "$nu" = x ] && echo
 w04 진행 파일 10 분 → 1000 분	-gt 600 ]; then	-gt 60000 ]; then
 w05 GPU 최대 = 마지막 줄	if (v > m) m = v	m = v
 w06 두께 걸림을 통과로	걸림) th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)";;	걸림) th="두께 통과";;
+w13 못 엶을 근접 줄로	"못 엶") echo "못 엶 (그 입계 V3 판정 못 함 · 실패 아님)";;	"못 엶") echo "근접 ?";;
+w14 σ̄ 표지 빠짐	 · σ̄ 표지 $(kd sigma_bar ?)
+w15 ④ 기록을 뺌으로	· ④ 기록 $(kd n_eq4	· ④ 로 뺌 $(kd n_eq4
+w16 W② 줄이 W1 열쇠	echo "       W② $(wline 2)"	echo "       W② $(wline 1)"
 w07 V1 게이트 통과 판독 느슨하게	grep -q '"pass": *true' && echo 통과	grep -q '"pass"' && echo 통과
 w08 홈 경로를 그대로	echo "폴더   ~${R#$HOME}"	echo "폴더   $R"
 w09 큐에 없는데 done.txt 없음 경고 끔	[ $alive = 0 ] && [ -z "$q" ]	false

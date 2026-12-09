@@ -9,19 +9,23 @@
 #SBATCH -o %x_%j.log
 # run_gb_theta_uma_ibb.sbatch — θ UMA 카드 (DEM 요청 03 갈래 A) 잡 하나를 ibb RTX 3090 한 장에서: MODE=v1-run (V1 단일점) | sweep (§4 ⑥–⑫ · 면 하나).
 #   카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json · 드라이버 tools/wad/gb_theta_uma.py (uma-s-1p1 · omat · 보정 없음 · D3 사후).
+#   θ 개정 2 (D-2026-12-09-dem-req03-gb-theta-uma-amend2): 후보 파일 = gb_csl_candidates/v2 (ref 꼴만 · ④ 기록만) — 개정 1 후보 파일 · rot 후보는
+#     드라이버 preflight 가 거부 (RC 2) · 봉인 = gb_theta_uma_sweep/v2 (σ̄ '두 입계 다름 (평균)' · 입계마다 W① · W② · 입계마다 V3 입력).
 #   V1  : sbatch -J gbthv1  --export=ALL,MODE=v1-run,SRC=<1 단계 입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
 #   훑기: sbatch -J gbth111 --export=ALL,MODE=sweep,PLANE=111,SRC=<후보 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
 #   이어 돌리기 (훑기만): --export=ALL,MODE=sweep,PLANE=…,SRC=…,REPO=…,RUN_DIR=<옛 계산 폴더> — 같은 후보 sha256 일 때만 ·
 #     끝난 단일점 · 같은 시작 구조의 이완은 드라이버가 건너뛴다 · 새 잡 이름 폴더는 옛 폴더를 가리킨다.
-#   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> · in/ (입력 사본) · out/ (드라이버 출력 · progress.txt · 봉인) · run.log · preflight.log ·
+#   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> · in/ (입력 사본) · out/ (드라이버 출력 · progress.txt · 봉인 · states/<면>_W1_main_bound · _W2_main_bound
+#     = 입계마다 V3 입력 (그 입계가 셀 경계)) · run.log · preflight.log ·
 #     node.txt · gpumem.csv · chain.log · done.txt · STOPPED.txt (watch_gb_theta_uma_ibb.sh 가 이 이름으로 찾는다)
 #   UMA python = $HOME/apps/miniforge3/envs/uma/bin/python (PY 로 바꿀 수 있다) · HF_HUB_OFFLINE=1 (체크포인트는 기계에 있어야 한다).
-# 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (MODE · PLANE · 입력 없음 · GPU 수 · uma env · 드라이버 preflight · UMA 결박) ·
+# 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (MODE · PLANE · 입력 없음 · GPU 수 · uma env · 드라이버 preflight (개정 1 후보 파일 · rot 후보 포함) · UMA 결박) ·
 #   3 = 입력 sha256 불일치 · 4 = 드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류) · 5 = 같은 출력 폴더로 도는 드라이버 있음 (그 폴더는 안 건드린다) ·
 #   7 = 수렴한 상태 없음 (봉인됨 · 고르지 못함) · 8 = 벌크 거부 (훑기 · 후보 파일 bulk.sha256 ≠ 카드 벌크 comp1 V0 · θ 개정 1 ① ·
 #   preflight 에서 · 계산 0) · 그 밖 = 비정상 종료. 6 = 후보 0 (봉인됨 · 멈춤 아님 · 끝).
 # 못 하는 것: 후보 파일을 만들지 않는다 (gb_csl_bicrystal.py build) · V1 을 판정하지 않는다 (v1-judge — 봉인 sha256 을 먼저 적은 뒤 손으로) ·
-#   W 를 화면 · 로그 요약에 내지 않는다 (봉인 JSON 안에만) · 체크포인트를 받지 않는다 · 다른 노드에서 같은 폴더로 도는 잡은 못 본다
+#   W 를 화면 · 로그 요약에 내지 않는다 (봉인 JSON 안에만) · 체크포인트를 받지 않는다 · 다른 노드에서 같은 폴더로 도는 잡은 못 본다 ·
+#   개정 2 규칙 (④ 기록만 · σ̄ 표지 · 입계마다 열기 · V3b 셋) 을 스스로 보지 않는다 (드라이버 몫 · 이 실행기는 sha256 · 벌크 · preflight RC 만)
 #   (pgrep 은 이 노드만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (훑기 · V1 은 새 잡으로 다시).
 set -u
 MODE=${MODE:-}; PLANE=${PLANE:-}

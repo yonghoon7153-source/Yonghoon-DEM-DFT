@@ -10,7 +10,9 @@
 #   ⑫ 이어 돌리기에 다른 후보 → RC 3 (음성) ⑬ 후보 0 → RC 6 · 멈춤 아님 ⑭ 드라이버 rc 4 · 7 · 8 → STOPPED 뜻 · rc 6 → 멈춤 없음
 #   ⑮ 새 파일에 홈 경로 · 주소 없음 ⑯ 실행 로그 · progress 에 소수 셋째 자리 숫자 없음 (값이 화면에 안 나온다)
 #   ⑰ 후보 파일 벌크 sha256 ≠ 카드 벌크 comp1 V0 (θ 개정 1 ①) → 드라이버 preflight 종료 8 → RC 8 · 본 실행 안 함 (음성) ·
-#     ⑨ 는 실행기가 --bulk_sha256 <카드 값> 을 넘기는지도 본다
+#     ⑨ 는 실행기가 --bulk_sha256 <카드 값> 을 넘기는지 · 입계마다 V3 입력 (W1 · W2) 이 봉인 폴더에 있는지도 본다
+#   ⑱ 개정 1 후보 파일 (gb_csl_candidates/v1) → 드라이버 preflight 거부 → RC 2 · 본 실행 안 함 (음성 · θ 개정 2)
+#   ⑲ rot 꼴 후보가 든 후보 파일 → 드라이버 preflight 거부 → RC 2 (음성 · 개정 2 ② ref 꼴만)
 # 못 하는 것: 진짜 UMA · GPU · Slurm (--gres · 시간 한도) 을 시험하지 않는다 (흐름 · 멈춤 규칙만) · 다른 노드의 중복 실행은 못 본다.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd)
@@ -54,6 +56,7 @@ r15 카드 벌크 sha256 값 바꿈	BULK_SHA256=9754324c	BULK_SHA256=8754324c
 r16 --bulk_sha256 안 넘김	--out "$R/out" --bulk_sha256 "$BULK_SHA256")	--out "$R/out")
 r17 벌크 거부를 RC 2 로	  8) stop 8 "벌크	  8) stop 2 "벌크
 r18 본 실행 rc 8 뜻 지움	8) why="벌크 거부 (θ 개정 1 ①)";;	8x) why="벌크 거부 (θ 개정 1 ①)";;
+r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (preflight.log)";;	  *) stop 8 "드라이버 preflight 거부 (preflight.log)";;
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -74,8 +77,8 @@ EOF
 chmod +x "$T/bin/"*
 fresh() { [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; mkdir -p "$T/home"; : > "$T/py_args.txt"; }
 mkv1() { rm -rf "$T/src_v1"; mkdir -p "$T/src_v1"; cp "$V1SRC"/[0-9][0-9]_*.in "$V1SRC/manifest.json" "$V1SRC/SHA256SUMS" "$T/src_v1/"; }
-mktoy() {  # $1 폴더 · $2 = empty 면 후보 0 판 · $3 = 벌크 sha256 칸 (없으면 카드 값)
-  rm -rf "$1"; "$PY3" -I -c "import sys; sys.path.insert(0, sys.argv[1]); import gb_theta_uma as G; G.write_toy_candidates(sys.argv[2], empty=sys.argv[3] == 'empty', bulk_sha=sys.argv[4] or None)" "$HERE" "$1" "${2:-}" "${3:-}"
+mktoy() {  # $1 폴더 · $2 = empty (후보 0 판) | old (개정 1 꼴 v1) | rot (rot 후보 묶음) | 빈칸 · $3 = 벌크 sha256 칸 (없으면 카드 값)
+  rm -rf "$1"; "$PY3" -I -c "import sys; sys.path.insert(0, sys.argv[1]); import gb_theta_uma as G; G.write_toy_candidates(sys.argv[2], empty=sys.argv[3] == 'empty', bulk_sha=sys.argv[4] or None, old=sys.argv[3] == 'old', with_rot=sys.argv[3] == 'rot')" "$HERE" "$1" "${2:-}" "${3:-}"
 }
 run() {  # $1 잡 id · 나머지 = 추가 export
   local id=$1; shift
@@ -117,7 +120,8 @@ chk 6 '[ "$rc" = 2 ]'; chk 6 'grep -q "preflight" "$R/STOPPED.txt"'; chk 6 'grep
 # ⑨ 훑기 끝 (시험 고정물)
 fresh; mktoy "$T/src_toy"; H=$(cut -d" " -f1 "$T/src_toy/SHA256SUMS"); rc=$(run 109 MODE=sweep PLANE=toy SRC="$T/src_toy"); R9=$J/gbth_109
 chk 9 '[ "$rc" = 0 ]'; chk 9 'grep -q "^RC=0 " "$R9/done.txt"'; chk 9 '[ ! -e "$R9/STOPPED.txt" ]'; chk 9 '[ -s "$R9/out/sweep_toy.json.sha256" ]'
-chk 9 '[ -s "$R9/out/states/toy_main_bound.json" ] && [ -s "$R9/out/states/toy_main_open.vasp" ]'; chk 9 'grep -q "^verdict=봉인 끝" "$R9/out/progress.txt"'
+chk 9 '[ -s "$R9/out/states/toy_W1_main_bound.json" ] && [ -s "$R9/out/states/toy_W2_main_bound.json" ] && [ -s "$R9/out/states/toy_W1_main_open.vasp" ]'
+chk 9 'grep -q "^verdict=봉인 끝" "$R9/out/progress.txt"'; chk 9 'grep -q "^W1=엶" "$R9/out/progress.txt" && grep -q "^sigma_bar=두 입계 다름 (평균)" "$R9/out/progress.txt"'
 chk 9 'grep -q -- "sweep --candidates $R9/in/candidates_toy.json --candidates_sha256 $H --out $R9/out --bulk_sha256 $BULK --device cuda" "$T/py_args.txt"'
 chk 16 'novals "$R9/run.log" "$R9/out/progress.txt" "$R9/chain.log"'
 # ⑦ 같은 출력 폴더로 도는 드라이버 → RC 5 · 그 폴더 안 건드림 / 다른 폴더의 드라이버는 안 막음
@@ -139,7 +143,7 @@ fresh; rc=$(run 110 MODE=sweep PLANE=toy SRC="$T/src_toy" GB_THETA_TEST_STOP=s8)
 chk 10 '[ "$rc" = 9 ]'; chk 10 'grep -q "비정상 종료" "$R10/STOPPED.txt"'; chk 10 '[ ! -e "$R10/out/sweep_toy.json" ]'
 KEEP_HOME=1 fresh; rc=$(run 111 MODE=sweep PLANE=toy SRC="$T/src_toy" RUN_DIR="$R10")
 chk 10 '[ "$rc" = 0 ]'; chk 10 '[ -L "$J/gbth_111" ]'; chk 10 '[ ! -e "$R10/STOPPED.txt" ]'; chk 10 'grep -q "^RC=0 " "$R10/done.txt"'
-chk 10 'grep -q "이어 3" "$R10/run.log"'; chk 10 '[ -s "$R10/out/sweep_toy.json.sha256" ]'; chk 16 'novals "$R10/run.log" "$R10/out/progress.txt" "$R10/chain.log"'
+chk 10 'grep -q "이어 5" "$R10/run.log"'; chk 10 '[ -s "$R10/out/sweep_toy.json.sha256" ]'; chk 16 'novals "$R10/run.log" "$R10/out/progress.txt" "$R10/chain.log"'
 # ⑪ 후보 sha256 불일치 → RC 3
 KEEP_HOME=1 fresh; mktoy "$T/src_bad"; echo " " >> "$T/src_bad/candidates_toy.json"; rc=$(run 112 MODE=sweep PLANE=toy SRC="$T/src_bad")
 chk 11 '[ "$rc" = 3 ] && grep -q "sha256 불일치" "$J/gbth_112/STOPPED.txt"'; chk 11 '[ ! -s "$T/py_args.txt" ]'
@@ -159,6 +163,12 @@ done
 fresh; mktoy "$T/src_wb" "" 0000000000000000000000000000000000000000000000000000000000000000; rc=$(run 119 MODE=sweep PLANE=toy SRC="$T/src_wb"); R=$J/gbth_119
 chk 17 '[ "$rc" = 8 ]'; chk 17 'grep -q "벌크 sha256 ≠ 카드 벌크 comp1 V0" "$R/STOPPED.txt"'; chk 17 'grep -q "^RC=8 " "$R/done.txt"'
 chk 17 'grep -q "벌크 거부" "$R/preflight.log"'; chk 17 '! grep -q -- "--device cuda" "$T/py_args.txt"'; chk 17 '[ ! -e "$R/out/sweep_toy.json" ]'
+# ⑱ 개정 1 후보 파일 (gb_csl_candidates/v1) → 드라이버 preflight 거부 → RC 2 · 본 실행 안 함
+fresh; mktoy "$T/src_old" old; rc=$(run 120 MODE=sweep PLANE=toy SRC="$T/src_old"); R=$J/gbth_120
+chk 18 '[ "$rc" = 2 ]'; chk 18 'grep -q "preflight" "$R/STOPPED.txt"'; chk 18 'grep -q "개정 2" "$R/preflight.log"'; chk 18 '! grep -q -- "--device cuda" "$T/py_args.txt"'
+# ⑲ rot 꼴 후보가 든 후보 파일 → 드라이버 preflight 거부 → RC 2 (개정 2 ② ref 꼴만)
+fresh; mktoy "$T/src_rot" rot; rc=$(run 121 MODE=sweep PLANE=toy SRC="$T/src_rot"); R=$J/gbth_121
+chk 19 '[ "$rc" = 2 ]'; chk 19 'grep -q "ref 꼴만" "$R/preflight.log"'; chk 19 '! grep -q -- "--device cuda" "$T/py_args.txt"'; chk 19 '[ ! -e "$R/out/sweep_toy.json" ]'
 # ⑮ 새 파일에 홈 경로 · 주소 없음 (패턴은 조각으로 — 이 파일이 자기 자신에 걸리지 않게)
 B='(^|[[:space:]"=(:])'; PAT="${B}/ho""me/[a-z]|${B}/ro""ot/|([0-9]{1,3}\.){3}[0-9]{1,3}"
 leak() { grep -nE "$PAT" "$1" | head -1 | cut -c1-80; }

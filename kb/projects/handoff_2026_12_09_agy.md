@@ -100,7 +100,13 @@ evidenceScope: multi-source-primary
 
 ### 2-2. 에이전트 C — θ 개정 2 도구
 
-⏳ C 가 끝나면 서브 Claude 가 채운다 (바뀐 파일 · 커밋 · 시험 · 변이 · 새 후보 수 · 남긴 질문).
+- 끝 (12-09 · 이 커밋에 들임 · **메인 재실행 안 함 — 토큰 끝**). 바뀐 것: gb_csl_bicrystal.py · gb_theta_uma.py · θ 실행기 (주석) · 실행기 시험 · watch + 새 원자료 `db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/` (SHA256SUMS).
+- C 보고 시험 (C 작업 폴더 · base 9e66a6939): csl 138/138 · θ 184/184 · 실행기 93/93 · watch 68/68 · 변이 전수 37/37 · 93/93 · 19/19 · 16/16.
+- 다시 센 후보 (구조만 · ref): Σ3 (111) 425 (끝면 7 · 열 수 있음 W①/W② 381 · V3 입력 점검 통과 359) · Σ3 (112) 62 · Σ5 (210) 12 (둘 다 섞임 9/9 → 열 수 있음 0) · (110) 300 · (100) 608.
+- **agy 할 일 (먼저)**: ① numpy · ase · dftd3 있는 python 으로 θ 시험 넷 + 2 단계 시험 다시 (B 판 gb_rigid_separation 과 같이) ② `python3 tools/wad/gb_csl_bicrystal.py counts --out <새 폴더>` 다시 — C 는 B 전 gb_rigid_separation (3d3157a1) 로 V3 점검 수를 셌다 (geometry · ps_bonds_check · dip_region · OPEN_DELTA_A 를 B 가 바꿨으면 수가 바뀐다) ③ 그 뒤 FG 요청서 (θ 개정 2 도구 · FF 와 같은 꼴 · agy 지금 · Codex 는 사용자가 말할 때).
+- **C 의 질문 (사용자에게 · 권고는 agy 가 근거와 함께)**: Q1 '열 수 있음' = 끝면 (δ0) 과 이완 상태가 둘 다 그 입계에서 갈림 (→ (112) · (210) 0 · δ+1.5 에서는 다 갈림) · Q2 ⑨ 근접 = 입계마다 대표에서 σ̄ 0.01 안 · 열 수 있는 상태만 · Q3 ⑫ 두께 탐침 = 대표마다 한 번 · 주 셀은 입계마다 ·
+  Q4 V3b '같은 끝면' 은 남긴 끝면하고만 비교 · 끝면 셋 미만이면 거부 · Q5 ① 사본 = ① 틈 가운데로 옮김 (c/2 아님 · `boundary_centre_A` 기록) · Q6 ④ 어긋남 = 시도한 연산 중 최소 (위쪽 경계 · bijective 기록) · Q7 V3 입력 점검이 셀 전체라 한 입계 PS₄ 문제가 둘 다 막음 ((111) t0 22 개) — 다음 상태로 넘어갈지 · 입계별 점검 (B 도구) 으로 바꿀지 · Q8 rot 든 후보 파일 = 거부 (RC 2).
+  확인 요청: 옛 도구 · 허브 글의 '입계 1 (경계) / 2 (가운데)' 는 개정 2 의 ① (가운데) / ② (경계) 와 번호가 반대 — 코드는 개정 번호 (W1 = ①) 로 통일.
 
 **⚠ 서브 Claude 가 여기를 못 채우고 끝났으면 (⏳ 가 남아 있으면) agy 가 이어받는다** — 에이전트 작업은 10 분마다 저장소에 꾸러미로 올라가 있다:
 `kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` (2 단계 도구) · `agentC_wip_snapshot/` (θ 개정 2 도구) — 각 `worktree.patch` (커밋 전 변경 · 새 파일 포함) · `scratch.tar.gz` · `MANIFEST.json` (기준 커밋 · 찍은 시각 · 되살리는 법).

@@ -1,0 +1,11 @@
+plane,sigma,variant,terms,pass_stoich_ps4,pass_stoich_ps4_dipole,n_overlap,candidates,terms_with_candidates,eq4_fail,terms_mixing_gb1_mid,terms_mixing_gb2_edge,candidates_open_gb1_mid,candidates_open_gb2_edge,candidates_open_both,candidates_v3check_gb1_mid,candidates_v3check_gb2_edge,candidates_sep_delta_max_gb1_mid,candidates_sep_delta_max_gb2_edge,sigma_bar_label
+111,3,rot,7,7,0,0,0,0,0,3,3,0,0,0,,,0,0,
+111,3,ref,7,7,7,1150,425,7,425,3,3,381,381,381,359,359,423,423,two GBs differ (mean)
+112,3,rot,9,9,0,0,0,0,0,9,9,0,0,0,,,0,0,
+112,3,ref,9,9,9,4663,62,3,62,9,9,0,0,0,0,0,62,62,two GBs differ (mean)
+210,5,rot,9,9,0,0,0,0,0,9,9,0,0,0,,,0,0,
+210,5,ref,9,9,9,4713,12,3,12,9,9,0,0,0,0,0,12,12,two GBs differ (mean)
+110,1,rot,9,9,0,0,0,0,0,7,7,0,0,0,,,0,0,
+110,1,ref,9,9,9,2535,300,8,300,7,7,122,122,122,102,102,300,300,two GBs differ (mean)
+100,1,rot,5,5,0,0,0,0,0,2,2,0,0,0,,,0,0,
+100,1,ref,5,5,5,517,608,5,608,2,2,416,416,416,332,332,608,608,two GBs differ (mean)
