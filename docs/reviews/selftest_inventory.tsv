@@ -232,3 +232,4 @@ scripts/ps45_sigmae_factor_off_variant.py	--selftest	fast	none	claude	초록 58/
 scripts/rint_t41_census.py	--selftest	fast	none	claude	초록 0.5s (실측 10-13 · Rint ①′ T4-1 census 기구 시험 — 보고 전용 · 예외 법칙 판정 없음 · 봉인 32 밖)
 scripts/carbon_peel_stage67_ingest_and_viewer.py	--self-test	fast	none	claude	초록 0.1 s (실측 2026-12-02 · agy Wad 인입 · 뷰어 스크립트 · 08c1282ad 반입 · 등재 빠짐 = 12-02 밤 게이트)
 scripts/check_fingerprint_pins.py	--selftest	fast	none	claude	초록 12 PASS · 9.1 s (실측 2026-12-02 · 빠른 점검 넷 가운데 하나 · 48eeaf989 · 등재 빠짐 = 12-02 밤 게이트)
+scripts/req04_area_ratio.py	--selftest	fast	none	claude	초록 0.7 s (실측 2026-12-09 · W_ad 요청4 면적 비 도구 · 65fd8a3d5 · 등재 빠짐 = 12-09 밤 게이트)
