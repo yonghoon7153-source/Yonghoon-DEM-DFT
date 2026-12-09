@@ -1,0 +1,160 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [113, 225],
+      "text": "선배! 나스닥\n+0.84%래요!\n오늘 분위기 좋겠죠?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.84,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [327, 228],
+      "text": "글쎄… 저기 TV 속보\n먼저 보고 말해.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.84,
+      "height_ratio": 0.80,
+      "dy": -1
+    },
+    {
+      "seed": [520, 226],
+      "text": "어?! 나스닥은 올랐는데\n코스피가 왜 -1.53%예요?!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [113, 572],
+      "text": "미국 반도체지수가\n빠졌네요!\nFOMC 때문인가요?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.84,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [323, 568],
+      "text": "FOMC·CPI에\n엔비디아까지,\n'운명의 18시간'이래.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.84,
+      "height_ratio": 0.80,
+      "dy": -1
+    },
+    {
+      "seed": [613, 563],
+      "text": "각오 끝! 새벽 FOMC부터\n18시간 생중계 버팁니다!",
+      "font_size": 18,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [119, 924],
+      "text": "체력 대비 끝!\n내일 오전 반차\n올렸거든요.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.84,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [338, 909],
+      "text": "……잠깐,\n내일 목요일 9시\n일정 확인했어?",
+      "font_size": 13,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.82,
+      "height_ratio": 0.80,
+      "dy": -1
+    },
+    {
+      "seed": [514, 924],
+      "text": "헉… 내일 9시 주간보고\n제가 발표 차례였네요…!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.86,
+      "height_ratio": 0.80,
+      "dy": 0
+    },
+    {
+      "seed": [732, 909],
+      "text": "FOMC보다\n내일 팀장님이\n더 매파적일걸?",
+      "font_size": 13,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.82,
+      "height_ratio": 0.80,
+      "dy": -1
+    }
+  ],
+  "screens": [
+    {
+      "seed": [725, 412],
+      "bg_rgba": [253, 253, 251, 255],
+      "pad_x": 7,
+      "pad_y": 7,
+      "gap": 5,
+      "badge": {
+        "text": "속보 · 09:07 장중",
+        "size": 10,
+        "px": 7,
+        "py": 3,
+        "radius": 5,
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255]
+      },
+      "title": {
+        "text": "코스피 5,246.78",
+        "size": 13,
+        "fill": [28, 25, 23, 255]
+      },
+      "value": {
+        "text": "전일 대비\n-1.53%",
+        "size": 15,
+        "fill": [185, 62, 48, 255]
+      },
+      "chart": {
+        "type": "line",
+        "height": 34,
+        "color": [50, 98, 152, 255],
+        "points": [0.84, 0.76, 0.56, 0.34, 0.16],
+        "arrow": true
+      }
+    },
+    {
+      "seed": [538, 1146],
+      "bg_rgba": [255, 255, 255, 255],
+      "pad_x": 8,
+      "pad_y": 6,
+      "gap": 5,
+      "title": {
+        "text": "목 09:00 주간보고",
+        "size": 14,
+        "fill": [28, 25, 23, 255]
+      },
+      "subtitle": {
+        "text": "발표자: 민수 · 필참",
+        "size": 12,
+        "fill": [185, 62, 48, 255]
+      }
+    }
+  ],
+  "footer": "2026-12-09 09:07 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13,
+  "footer_rgba": [76, 82, 92, 255]
+}
