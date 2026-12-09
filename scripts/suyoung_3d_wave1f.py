@@ -821,13 +821,40 @@ def _tau2_pair_rel(rec_a: dict[str, Any], rec_b: dict[str, Any], tol: Decimal, *
     return tech, trans, float(rel)
 
 
-def evaluate_w1f_qs(arm1: dict[str, Any], arm2: dict[str, Any]) -> dict[str, Any]:
-    """EVAL_W1F_QS (arm 1 vs arm 2) enforcing locked keys, KE reduction/exponent, p_mean, and rule (na)."""
-    tech = validate_w1f_arm_receipt(arm1) + validate_w1f_arm_receipt(arm2)
+def _npz_floor_check_kwargs(npz_path: Path | None) -> dict[str, Any]:
+    """Extract z_after_load and min(se_pts_load[:, 2]) from a state .npz for CLI floor-penetration validation (W1F-TOOLS2-P3-01)."""
+    if npz_path is None:
+        return {}
+    p = Path(npz_path)
+    if not p.is_file():
+        return {"npz_path": p}
+    with np.load(p, allow_pickle=False) as z:
+        z_after = float(z["z_after_load"][0]) if "z_after_load" in z.files else None
+        z_min = float(np.min(z["se_pts_load"][:, 2])) if ("se_pts_load" in z.files and z["se_pts_load"].size > 0) else None
+    return {"npz_z_after_load": z_after, "npz_z_min_box": z_min, "npz_path": p}
+
+
+def evaluate_w1f_qs(
+    arm1: dict[str, Any],
+    arm2: dict[str, Any],
+    *,
+    arm1_npz: Path | None = None,
+    arm2_npz: Path | None = None,
+) -> dict[str, Any]:
+    """EVAL_W1F_QS (arm 1 vs arm 2) enforcing locked keys, role names, KE reduction ratio (<3.0), p_mean, and rule (na)."""
+    tech = (
+        validate_w1f_arm_receipt(arm1, **_npz_floor_check_kwargs(arm1_npz))
+        + validate_w1f_arm_receipt(arm2, **_npz_floor_check_kwargs(arm2_npz))
+    )
     mech: list[str] = []
     trans: list[str] = []
     c1 = classify_w1f_arm_completion("arm1", arm1)
     c2 = classify_w1f_arm_completion("arm2", arm2)
+
+    if arm1.get("name") != "w1f_m3_mu25_v0025_8c_s101":
+        tech.append(f"qs_arm1_name_mismatch:{arm1.get('name')}")
+    if arm2.get("name") != "w1f_m3_mu25_v00125_8c_s101":
+        tech.append(f"qs_arm2_name_mismatch:{arm2.get('name')}")
 
     if arm1.get("pack_sha256") != arm2.get("pack_sha256"):
         tech.append("qs_pack_sha256_mismatch")
@@ -882,7 +909,7 @@ def evaluate_w1f_qs(arm1: dict[str, Any], arm2: dict[str, Any]) -> dict[str, Any
     else:
         tech.append(f"missing_{fk}")
 
-    # KE reduction ratio & speed exponent (prereg §3-1: flag sliding_mixed if < 3.0)
+    # KE reduction ratio & speed exponent (Wave 1E L128/L827 & prereg §3-1: flag sliding_mixed if ratio < 3.0; W1F-TOOLS2-P1-02)
     ke_am_ratio = ke_se_ratio = ke_am_exp = ke_se_exp = None
     if _is_finite_num(arm1.get("ke_am_over_wext_target")) and _is_finite_num(arm2.get("ke_am_over_wext_target")) and float(arm2["ke_am_over_wext_target"]) > 0.0:
         ke_am_ratio = float(arm1["ke_am_over_wext_target"]) / float(arm2["ke_am_over_wext_target"])
@@ -890,7 +917,7 @@ def evaluate_w1f_qs(arm1: dict[str, Any], arm2: dict[str, Any]) -> dict[str, Any
     if _is_finite_num(arm1.get("ke_se_over_wext_target")) and _is_finite_num(arm2.get("ke_se_over_wext_target")) and float(arm2["ke_se_over_wext_target"]) > 0.0:
         ke_se_ratio = float(arm1["ke_se_over_wext_target"]) / float(arm2["ke_se_over_wext_target"])
         ke_se_exp = math.log2(ke_se_ratio) if ke_se_ratio > 0.0 else None
-    sliding_flag = bool((ke_am_exp is not None and ke_am_exp < 3.0) or (ke_se_exp is not None and ke_se_exp < 3.0))
+    sliding_flag = bool((ke_am_ratio is not None and ke_am_ratio < 3.0) or (ke_se_ratio is not None and ke_se_ratio < 3.0))
 
     t_tech, t_trans, rel_t2 = _tau2_pair_rel(arm1, arm2, WAVE1F_THRESHOLDS["qs_rel_tau2"])
     tech.extend(t_tech)
@@ -940,11 +967,30 @@ def evaluate_w1f_grid_shift(
     arm4_shxy: dict[str, Any],
     *,
     arm7_6c: dict[str, Any] | None = None,
+    arm1_npz: Path | None = None,
+    arm3_npz: Path | None = None,
+    arm4_npz: Path | None = None,
+    arm7_npz: Path | None = None,
 ) -> dict[str, Any]:
     """EVAL_W1F_GRID_SHIFT: 8c->10c refinement (1 vs 3), 0.125 xy shift (1 vs 4), and optional report-only 6c R (7)."""
-    tech = validate_w1f_arm_receipt(arm1_8c) + validate_w1f_arm_receipt(arm3_10c) + validate_w1f_arm_receipt(arm4_shxy)
+    tech = (
+        validate_w1f_arm_receipt(arm1_8c, **_npz_floor_check_kwargs(arm1_npz))
+        + validate_w1f_arm_receipt(arm3_10c, **_npz_floor_check_kwargs(arm3_npz))
+        + validate_w1f_arm_receipt(arm4_shxy, **_npz_floor_check_kwargs(arm4_npz))
+    )
     mech: list[str] = []
     trans: list[str] = []
+
+    if arm1_8c.get("name") != "w1f_m3_mu25_v0025_8c_s101":
+        tech.append(f"grid_shift_arm1_name_mismatch:{arm1_8c.get('name')}")
+    if arm3_10c.get("name") != "w1f_m3_mu25_v0025_10c_s101":
+        tech.append(f"grid_shift_arm3_name_mismatch:{arm3_10c.get('name')}")
+    if arm4_shxy.get("name") != "w1f_m3_mu25_v0025_8c_shxy":
+        tech.append(f"grid_shift_arm4_name_mismatch:{arm4_shxy.get('name')}")
+    if arm7_6c is not None:
+        if arm7_6c.get("name") != "w1f_m3_mu25_v0025_6c_s101":
+            tech.append(f"grid_shift_arm7_name_mismatch:{arm7_6c.get('name')}")
+        tech.extend([f"arm7:{e}" for e in validate_w1f_arm_receipt(arm7_6c, **_npz_floor_check_kwargs(arm7_npz))])
 
     if arm1_8c.get("pack_sha256") != arm3_10c.get("pack_sha256"):
         tech.append("ref_pack_sha256_mismatch")
@@ -1040,14 +1086,23 @@ def evaluate_w1f_grid_shift(
     }
 
 
-def evaluate_w1f_seeds(arm1_s101: dict[str, Any], arm5_s202: dict[str, Any], arm6_s303: dict[str, Any]) -> dict[str, Any]:
-    """EVAL_W1F_SEEDS (arms 1, 5, 6): 3 distinct seeds & packs, pairwise pressure parity (<10% target_gpa), mean/SD/CV%/log-tau2."""
+def evaluate_w1f_seeds(
+    arm1_s101: dict[str, Any],
+    arm5_s202: dict[str, Any],
+    arm6_s303: dict[str, Any],
+    *,
+    arm_npzs: tuple[Path | None, Path | None, Path | None] = (None, None, None),
+) -> dict[str, Any]:
+    """EVAL_W1F_SEEDS (arms 1, 5, 6): 3 distinct seeds & packs, role-name binding, pairwise pressure parity (<10% target_gpa), mean/SD/CV%/log-tau2."""
     arms = (arm1_s101, arm5_s202, arm6_s303)
+    expected_names = ("w1f_m3_mu25_v0025_8c_s101", "w1f_m3_mu25_v0025_8c_s202", "w1f_m3_mu25_v0025_8c_s303")
     tech: list[str] = []
     mech: list[str] = []
     trans: list[str] = []
-    for idx, r in enumerate(arms, 1):
-        tech.extend([f"s{idx}:{e}" for e in validate_w1f_arm_receipt(r)])
+    for idx, (r, exp_nm, npz_p) in enumerate(zip(arms, expected_names, arm_npzs), 1):
+        if r.get("name") != exp_nm:
+            tech.append(f"s{idx}:seed_arm_name_mismatch:{r.get('name')}!={exp_nm}")
+        tech.extend([f"s{idx}:{e}" for e in validate_w1f_arm_receipt(r, **_npz_floor_check_kwargs(npz_p))])
         mf, _ = _check_arm_mechanical(r)
         mech.extend([f"s{idx}:{e}" for e in mf])
 
@@ -1397,8 +1452,10 @@ def run_tau2_geom16_from_npz(
                 float(rows[0]["phi_se_voxel"]),
                 float(r_roll["phi_se_voxel"]),
             )
+        elif not rows[0].get("se_percolating") or not r_roll.get("se_percolating"):
+            agg["c1r_roll"] = {"status": "SCIENTIFIC_HOLD_NON_PERCOLATING", "reason": "c1r_non_percolating"}
         else:
-            agg["c1r_roll"] = {"status": "TECH_ERROR", "reason": "c1r_non_percolating_or_unconverged"}
+            agg["c1r_roll"] = {"status": "TECH_ERROR", "reason": "c1r_fv_unconverged"}
     return agg
 
 
@@ -1651,31 +1708,58 @@ def _rasterize_am_gids_to_vox(
     z_floor_box: float,
     dx: float,
     am_code: int = SID_AM_P,
+    periodic_xy: bool = True,
+    am_centers_box: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Rasterize particle-level am_pts_load + am_gids onto sid_vox_load grid (fills missing AM voxels by nearest center)."""
+    """Rasterize particle-level am_pts_load + am_gids onto sid_vox_load grid.
+
+    Uses periodic circular mean & minimum-image xy distance (W1F-TOOLS2-P1-01b) when periodic_xy=True
+    so AM spheres wrapping across x=0/lx_box or y=0/ly_box assign missing voxels to their true grain ID.
+    """
     nx, ny, nz = vox_phase.shape
+    lx_box = float(nx) * float(dx)
+    ly_box = float(ny) * float(dx)
     out = np.full((nx, ny, nz), -1, dtype=np.int32)
     pts = np.asarray(am_pts_box, dtype=np.float64)
     gids = np.asarray(am_gids, dtype=np.int32)
     if pts.size == 0 or gids.size == 0:
         return out
-    ix = np.floor(pts[:, 0] / dx).astype(np.int64) % nx
-    iy = np.floor(pts[:, 1] / dx).astype(np.int64) % ny
+    ix = np.floor(pts[:, 0] / dx).astype(np.int64) % nx if periodic_xy else np.floor(pts[:, 0] / dx).astype(np.int64)
+    iy = np.floor(pts[:, 1] / dx).astype(np.int64) % ny if periodic_xy else np.floor(pts[:, 1] / dx).astype(np.int64)
     iz = np.floor((pts[:, 2] - z_floor_box) / dx).astype(np.int64)
-    valid = (iz >= 0) & (iz < nz)
+    valid = (ix >= 0) & (ix < nx) & (iy >= 0) & (iy < ny) & (iz >= 0) & (iz < nz)
     if np.any(valid):
         out[ix[valid], iy[valid], iz[valid]] = gids[valid]
     out[vox_phase != am_code] = -1
-    # Fill any AM voxel without a direct point hit by nearest AM particle
+    # Fill any AM voxel without a direct point hit by nearest AM grain center (periodic xy minimum-image)
     missing = (vox_phase == am_code) & (out < 0)
     if np.any(missing):
         m_ijk = np.argwhere(missing)
         m_xyz = np.column_stack(((m_ijk[:, 0] + 0.5) * dx, (m_ijk[:, 1] + 0.5) * dx, z_floor_box + (m_ijk[:, 2] + 0.5) * dx))
-        # Use unique grain centers for fast nearest-grain assignment
         ug = np.unique(gids)
-        ctrs = np.array([np.mean(pts[gids == g], axis=0) for g in ug], dtype=np.float64)
+        ctrs_list = []
+        c_arr = np.asarray(am_centers_box, dtype=np.float64) if am_centers_box is not None else None
+        for g in ug:
+            if c_arr is not None and 0 <= int(g) < len(c_arr):
+                ctrs_list.append(c_arr[int(g)])
+            else:
+                pg = pts[gids == g]
+                if periodic_xy:
+                    ang_x = 2.0 * math.pi * (pg[:, 0] / lx_box)
+                    ang_y = 2.0 * math.pi * (pg[:, 1] / ly_box)
+                    cx = (math.atan2(float(np.mean(np.sin(ang_x))), float(np.mean(np.cos(ang_x)))) % (2.0 * math.pi)) * (lx_box / (2.0 * math.pi))
+                    cy = (math.atan2(float(np.mean(np.sin(ang_y))), float(np.mean(np.cos(ang_y)))) % (2.0 * math.pi)) * (ly_box / (2.0 * math.pi))
+                    cz = float(np.mean(pg[:, 2]))
+                    ctrs_list.append([cx, cy, cz])
+                else:
+                    ctrs_list.append(np.mean(pg, axis=0))
+        ctrs = np.asarray(ctrs_list, dtype=np.float64)
         for row_idx, ijk in enumerate(m_ijk):
-            d2 = np.sum((ctrs - m_xyz[row_idx]) ** 2, axis=1)
+            diff = ctrs - m_xyz[row_idx]
+            if periodic_xy:
+                diff[:, 0] -= lx_box * np.round(diff[:, 0] / lx_box)
+                diff[:, 1] -= ly_box * np.round(diff[:, 1] / ly_box)
+            d2 = np.sum(diff ** 2, axis=1)
             out[ijk[0], ijk[1], ijk[2]] = int(ug[int(np.argmin(d2))])
     return out
 
@@ -1687,13 +1771,14 @@ def compute_layer2_from_npz(
     periodic_xy: bool = True,
     exclude_am_am: bool = True,
 ) -> dict[str, Any]:
-    """Real .npz + receipt JSON Layer 2 pipeline with T13 seed regeneration guard (W1F-LRP-P2-01 + P2-02)."""
+    """Real .npz + receipt JSON Layer 2 pipeline with T13 seed regeneration guard (W1F-LRP-P2-01 + W1F-TOOLS2-P1-01)."""
     bm = _import_producer()
     rec = json.loads(Path(receipt_path).read_text(encoding="utf-8"))
     with np.load(Path(npz_path), allow_pickle=False) as z:
         sid_load = np.asarray(z["sid_vox_load"], dtype=np.int32)
         vox_se_gid = np.asarray(z["vox_se_gid_load"], dtype=np.int32)
         am_pts_load = np.asarray(z["am_pts_load"], dtype=np.float64)
+        am_c_load = np.asarray(z["am_centers_load_box"], dtype=np.float64) if "am_centers_load_box" in z.files else None
         am_gids = np.asarray(z["am_gids"], dtype=np.int32)
         se_gids = np.asarray(z["se_gids"], dtype=np.int64)
         z_floor = float(z["z_floor_box"][0])
@@ -1724,8 +1809,17 @@ def compute_layer2_from_npz(
         seed=seed,
         dens_gen=rec.get("dens_gen", WAVE1F_DENS_GEN),
     )
+    # Canonical producer keys from bm.prepare_shifted_3way_initial_state() (W1F-TOOLS2-P1-01a)
+    init_se_gids = np.asarray(init_st["se_gid_pts"], dtype=np.int64)
+    init_am_gids = np.asarray(init_st["am_gid_pts"], dtype=np.int32)
+    init_n_pts_am = int(init_st["n_pts_am"])
+    init_am_pts_box = np.asarray(init_st["pts_all"][:init_n_pts_am], dtype=np.float64) if init_n_pts_am > 0 else np.zeros((0, 3), dtype=np.float64)
+    init_am_c_um = np.asarray(init_st["pack"]["am_centers_um"], dtype=np.float64)
+    init_am_c_box = np.asarray(init_st["am_c_box_init"], dtype=np.float64)
+    init_am_r_box = np.asarray(init_st["am_r_box"], dtype=np.float64)
+
     se_gids_sha_exp = hashlib.sha256(np.ascontiguousarray(se_gids, dtype=np.int64).tobytes()).hexdigest()
-    se_gids_sha_reg = hashlib.sha256(np.ascontiguousarray(init_st["se_gids"], dtype=np.int64).tobytes()).hexdigest()
+    se_gids_sha_reg = hashlib.sha256(np.ascontiguousarray(init_se_gids, dtype=np.int64).tobytes()).hexdigest()
     exp_meta = {
         "pack_sha256": pack_sha,
         "n_pts_se": int(len(se_gids)),
@@ -1736,23 +1830,25 @@ def compute_layer2_from_npz(
     }
     reg_meta = {
         "pack_sha256": str(init_st["pack"]["pack_sha256"]),
-        "n_pts_se": int(len(init_st["se_gids"])),
-        "n_pts_am": int(len(init_st["am_gids"])) if init_st.get("am_gids") is not None else 0,
+        "n_pts_se": int(len(init_se_gids)),
+        "n_pts_am": int(len(init_am_gids)),
         "se_gids_sha256": se_gids_sha_reg,
         "z_floor_box": float(init_st["z_floor_box"]),
-        "am_centers_init_um": np.round(init_st["am_centers_init_um"], 5).tolist(),
+        "am_centers_init_um": np.round(init_am_c_um, 5).tolist(),
     }
     guard = verify_layer2_seed_guard(exp_meta, reg_meta, tol=1e-4)
     if guard["rc"] != 0:
         return {"rc": 2, "status": "REFUSED", "reasons": guard["reasons"], "contact_area_role": "diagnostic_only", "contact_area_gated": False}
 
-    # Rasterize end AM grain IDs and regenerated seed state
-    vox_am_gid_load = _rasterize_am_gids_to_vox(am_pts_load, am_gids, sid_load, z_floor_box=z_floor, dx=dx)
-    z_top_seed = float(init_st["z_floor_box"] + init_st["h_bed_init_um"] / lx_um)
+    # Rasterize end AM grain IDs and regenerated seed state (periodic xy minimum-image)
+    vox_am_gid_load = _rasterize_am_gids_to_vox(
+        am_pts_load, am_gids, sid_load, z_floor_box=z_floor, dx=dx, periodic_xy=periodic_xy, am_centers_box=am_c_load
+    )
+    z_top_seed = float(init_st["z_lid_init"])
     vox_seed_res = bm.compute_voxel_metrics_and_tau2(
         se_pts_box=init_st["se_pts_box"],
-        am_centers_box=init_st["am_centers_box"],
-        am_radii_box=init_st["am_radii_box"],
+        am_centers_box=init_am_c_box,
+        am_radii_box=init_am_r_box,
         nx=nx,
         ny=ny,
         z_floor_box=z_floor,
@@ -1760,16 +1856,18 @@ def compute_layer2_from_npz(
         lx_um=lx_um,
         ly_um=ly_um,
         downsample=1,
-        am_pts_box=init_st.get("am_pts_box"),
-        am_gids=init_st.get("am_gids"),
+        am_pts_box=init_am_pts_box if init_n_pts_am > 0 else None,
+        am_gids=init_am_gids if init_n_pts_am > 0 else None,
         r_gb=0.0,
-        se_grain_ids_pts=init_st["se_gids"],
+        se_grain_ids_pts=init_se_gids.astype(np.int32),
         return_vox=True,
         pvol_se_box=pvol_se,
         pvol_am_box=pvol_am,
     )
     sid_seed = vox_seed_res["_vox"]
-    vox_am_gid_seed = _rasterize_am_gids_to_vox(init_st["am_pts_box"], init_st["am_gids"], sid_seed, z_floor_box=z_floor, dx=dx)
+    vox_am_gid_seed = _rasterize_am_gids_to_vox(
+        init_am_pts_box, init_am_gids, sid_seed, z_floor_box=z_floor, dx=dx, periodic_xy=periodic_xy, am_centers_box=init_am_c_box
+    )
 
     # Analytic C_rigid(0) on initial rigid spheres (periodic xy minimum image)
     am_c0 = np.asarray(init_st["pack"]["am_centers_um"], dtype=np.float64)
@@ -1816,6 +1914,8 @@ def main(argv: list[str] | None = None) -> int:
     p_qs = sub.add_parser("EVAL_W1F_QS", help="Evaluate Wave 1F QS gate (arm 1 vs arm 2)")
     p_qs.add_argument("--arm1", type=Path, required=True)
     p_qs.add_argument("--arm2", type=Path, required=True)
+    p_qs.add_argument("--arm1-npz", type=Path, default=None)
+    p_qs.add_argument("--arm2-npz", type=Path, default=None)
     p_qs.add_argument("--out", type=Path, default=None)
 
     p_gs = sub.add_parser("EVAL_W1F_GRID_SHIFT", help="Evaluate Wave 1F refinement (1 vs 3) & shift (1 vs 4)")
@@ -1823,10 +1923,15 @@ def main(argv: list[str] | None = None) -> int:
     p_gs.add_argument("--refined", type=Path, required=True)
     p_gs.add_argument("--shifted", type=Path, required=True)
     p_gs.add_argument("--arm6c", type=Path, default=None)
+    p_gs.add_argument("--base-npz", type=Path, default=None)
+    p_gs.add_argument("--refined-npz", type=Path, default=None)
+    p_gs.add_argument("--shifted-npz", type=Path, default=None)
+    p_gs.add_argument("--arm6c-npz", type=Path, default=None)
     p_gs.add_argument("--out", type=Path, default=None)
 
     p_sd = sub.add_parser("EVAL_W1F_SEEDS", help="Evaluate Wave 1F 3-seed dispersion (arms 1, 5, 6)")
     p_sd.add_argument("--arms", type=Path, nargs=3, required=True)
+    p_sd.add_argument("--arm-npzs", type=Path, nargs=3, default=None)
     p_sd.add_argument("--out", type=Path, default=None)
 
     p_t2 = sub.add_parser("COMPUTE_TAU2_16", help="Compute 16-offset tau2_geom16 & optional C1R from state .npz")
@@ -1857,7 +1962,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.cmd == "EVAL_W1F_QS":
-        res = evaluate_w1f_qs(json.loads(args.arm1.read_text(encoding="utf-8")), json.loads(args.arm2.read_text(encoding="utf-8")))
+        res = evaluate_w1f_qs(
+            json.loads(args.arm1.read_text(encoding="utf-8")),
+            json.loads(args.arm2.read_text(encoding="utf-8")),
+            arm1_npz=args.arm1_npz,
+            arm2_npz=args.arm2_npz,
+        )
         if args.out:
             write_json_atomic(args.out, res)
         print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -1870,6 +1980,10 @@ def main(argv: list[str] | None = None) -> int:
             json.loads(args.refined.read_text(encoding="utf-8")),
             json.loads(args.shifted.read_text(encoding="utf-8")),
             arm7_6c=a7,
+            arm1_npz=args.base_npz,
+            arm3_npz=args.refined_npz,
+            arm4_npz=args.shifted_npz,
+            arm7_npz=args.arm6c_npz,
         )
         if args.out:
             write_json_atomic(args.out, res)
@@ -1878,7 +1992,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "EVAL_W1F_SEEDS":
         d = [json.loads(p.read_text(encoding="utf-8")) for p in args.arms]
-        res = evaluate_w1f_seeds(d[0], d[1], d[2])
+        npzs = tuple(args.arm_npzs) if args.arm_npzs else (None, None, None)
+        res = evaluate_w1f_seeds(d[0], d[1], d[2], arm_npzs=npzs)
         if args.out:
             write_json_atomic(args.out, res)
         print(json.dumps(res, indent=2, ensure_ascii=False))
