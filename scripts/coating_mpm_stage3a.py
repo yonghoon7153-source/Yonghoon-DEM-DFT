@@ -859,14 +859,28 @@ def evaluate_ge0_posthoc_e01(arm_results: dict[str, dict[str, Any]]) -> dict[str
         float(arm_results[a]["ledger_summary"]["max_Pi"]) / float(arm_results[a]["ledger_summary"]["e0_init"])
         for a in e0t_ids
     ]
+    e0_pi_ratios = {
+        a: float(arm_results[a]["ledger_summary"]["max_Pi"]) / float(arm_results[a]["ledger_summary"]["e0_init"])
+        for a in e0_ids
+    }
+    id_res_all = {
+        a: float(arm_results[a]["ledger_summary"]["max_identity_rel_residual"])
+        for a in all_ids
+    }
     da_e0t = [float(arm_results[a]["gate_GE0"]["da_windows"]["max_rel_err"]) for a in e0t_ids]
     da_all = {a: float(arm_results[a]["gate_GE0"]["da_windows"]["max_rel_err"]) for a in all_ids}
+
+    e0_max_pi_ok = all(v <= 0.030 for v in e0_pi_ratios.values())
+    id_res_all_ok = all(v <= 1e-12 for v in id_res_all.values())
+    e0t_decay_ratio = (pi_ratios[0] / pi_ratios[2]) if pi_ratios[2] > 0.0 else math.inf
+    e0t_decay_ratio_ok = bool(e0t_decay_ratio >= 2.5)
 
     dt_monotone_max_pi = (pi_ratios[0] > pi_ratios[1] > pi_ratios[2]) and (pi_ratios[2] <= 0.010)
     dt_monotone_da_win = da_e0t[0] > da_e0t[1] > da_e0t[2]
     da_upper_bound = all(v <= 0.030 for v in da_all.values()) and (da_all["E0_C36_DT36"] <= 0.015)
     passed = bool(
         no_plastic_all and xfer_sign_all and period_fft_all
+        and e0_max_pi_ok and id_res_all_ok and e0t_decay_ratio_ok
         and dt_monotone_max_pi and dt_monotone_da_win and da_upper_bound
     )
     return {
@@ -877,9 +891,15 @@ def evaluate_ge0_posthoc_e01(arm_results: dict[str, dict[str, Any]]) -> dict[str
         "no_plastic_all": no_plastic_all,
         "xfer_sign_all": xfer_sign_all,
         "period_fft_all": period_fft_all,
+        "e0_max_pi_ok": e0_max_pi_ok,
+        "id_res_all_ok": id_res_all_ok,
+        "e0t_decay_ratio": e0t_decay_ratio,
+        "e0t_decay_ratio_ok": e0t_decay_ratio_ok,
         "dt_monotone_max_pi": dt_monotone_max_pi,
         "dt_monotone_da_win": dt_monotone_da_win,
         "da_upper_bound": da_upper_bound,
+        "e0_max_pi_over_e0": e0_pi_ratios,
+        "id_res_all": id_res_all,
         "e0t_max_pi_over_e0": pi_ratios,
         "dt025_max_pi_over_e0": pi_ratios[2],
         "e0t_da_windows": da_e0t,
@@ -935,15 +955,20 @@ def evaluate_gc_ladder_posthoc(
     x1, x2, x3 = float(x1), float(x2), float(x3)
     d1, d2 = x2 - x1, x3 - x2
     ax3 = abs(x3)
+    d1_rel = (abs(d1) / ax3) if ax3 > 0.0 else math.inf
+    d2_rel = (abs(d2) / ax3) if ax3 > 0.0 else math.inf
     ga = abs(d2) <= 0.05 * ax3
     sat_ok = (abs(d1) <= sat * ax3) and (abs(d2) <= sat * ax3)
     r_val = (abs(d1) / abs(d2)) if abs(d2) > 1e-30 else (math.inf if abs(d1) > 0.0 else 0.0)
+    # COAT3A1-P2-01: cap 1st-step relative jump at <= 15% when accepting via ord_ok
     if ladder == "grid":
-        ord_ok = (d1 * d2 > 0.0) and (r_val >= GC_R_GRID[0])
+        ord_ok = (d1 * d2 > 0.0) and (r_val >= GC_R_GRID[0]) and (d1_rel <= 0.15)
     else:
         lo, hi = GC_R_DT
-        ord_ok = (d1 * d2 > 0.0) and (lo <= r_val <= hi)
+        ord_ok = (d1 * d2 > 0.0) and (lo <= r_val <= hi) and (d1_rel <= 0.15)
     passed = bool(ga and (sat_ok or ord_ok))
+    sat_only_no_order_proof = bool(passed and sat_ok and not ord_ok)
+    r_below_one_diag = bool(math.isfinite(r_val) and r_val < 1.0)
     return {
         "pass": passed,
         "posthoc_amendment": True,
@@ -951,19 +976,63 @@ def evaluate_gc_ladder_posthoc(
         "x": [x1, x2, x3],
         "d1": d1,
         "d2": d2,
-        "d2_rel": (abs(d2) / ax3) if ax3 > 0.0 else math.inf,
+        "d1_rel": d1_rel,
+        "d2_rel": d2_rel,
         "R": r_val,
         "ga_ok": ga,
         "sat_ok": sat_ok,
         "ord_ok": ord_ok,
+        "sat_only_no_order_proof": sat_only_no_order_proof,
+        "r_below_one_diag": r_below_one_diag,
         "sat": float(sat),
         "ladder": ladder,
+    }
+
+
+def evaluate_contact_cal_6arms(arm_results_cc: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Evaluate 6-arm GS-1(1a) contact calibration results (COAT3A1-P2-04: requires all 6 arms status == COMPLETE)."""
+    gs_cc, gc_cc = {}, {}
+    for mtag in ("MU00", "MU50"):
+        ids = (f"CC_A_C18_{mtag}_DT36", f"CC_A_C24_{mtag}_DT36", f"CC_A_C36_{mtag}_DT36")
+        gs_cc[mtag] = evaluate_gate_gs_posthoc(*(arm_results_cc[i] for i in ids))
+        gc_cc[mtag] = {
+            m: evaluate_gc_ladder_posthoc(*(arm_results_cc[i][m] for i in ids), sat=GC_SAT_INTEGRAL_POSTHOC, ladder="grid")
+            for m in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn")
+        }
+    all_complete = len(arm_results_cc) == 6 and all(arm_results_cc[a].get("status") == "COMPLETE" for a in arm_results_cc)
+    gl_cc = all(bool(arm_results_cc[a]["gate_GL"]["pass"]) for a in arm_results_cc)
+    ga_cc = all(bool(arm_results_cc[a]["gate_GA"]["pass"]) for a in arm_results_cc)
+    gth_cc = all(bool(arm_results_cc[a]["gate_Gtheta"]["pass"]) for a in arm_results_cc)
+    gs_ok_cc = all(gs_cc[m]["status"] in ("PASS", "PASS_OH_CONVERGENT") for m in ("MU00", "MU50"))
+    gc_ok_cc = all(gc_cc[m][k]["pass"] for m in ("MU00", "MU50") for k in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn"))
+    verdict = "CONTACT_CAL_PASS" if (all_complete and gl_cc and ga_cc and gth_cc and gs_ok_cc and gc_ok_cc) else "CONTACT_CAL_HOLD"
+    return {
+        "registration": "coating_stage3a1_precheck_contact_cal_20261209",
+        "label": LABEL,
+        "study_scope": "STAGE3A1_PRECHECK_CONTACT_CALIBRATION_WAD0",
+        "contact_mode": "particle_am",
+        "physics_result": False,
+        "stage3_go": False,
+        "three_dimensional_go": False,
+        "verdict": verdict,
+        "gates": {
+            "all_complete": all_complete,
+            "G-L": gl_cc,
+            "G-A": ga_cc,
+            "G-theta": gth_cc,
+            "G-S_both": gs_ok_cc,
+            "G-C_grid_all": gc_ok_cc,
+        },
+        "details": {"G-S": gs_cc, "G-C": gc_cc},
+        "arm_statuses": {k: arm_results_cc[k].get("status") for k in sorted(arm_results_cc)},
     }
 
 
 def evaluate_stage3a0_posthoc_amendment(
     arm_results: dict[str, dict[str, Any]],
     out_root: Path,
+    *,
+    adopt_gs1_1b_fallback: bool = False,
 ) -> dict[str, Any]:
     """Evaluate Stage 3A-0 post-hoc amendments (E0-1, GS-1, GC-1) while permanently preserving official r3 HOLD."""
     r3 = evaluate_stage3a0_suite(arm_results, out_root)
@@ -1016,10 +1085,14 @@ def evaluate_stage3a0_posthoc_amendment(
     base_r3_ok = all(bool(r3["gates"][g]) for g in ("G-R", "G-L", "G-A", "G-B", "G-theta"))
     mu50_gs_ok = gs_ph["MU50"]["status"] in ("PASS", "PASS_OH_CONVERGENT")
     mu00_gs_ok = gs_ph["MU00"]["status"] in ("PASS", "PASS_OH_CONVERGENT")
-    if base_r3_ok and ge0_ph["pass"] and integral_all_ok and lc_jn_grid_ok and lc_jn_dt_ok and mu50_gs_ok and mu00_gs_ok:
+    mu00_st = gs_ph["MU00"]["status"]
+    if adopt_gs1_1b_fallback and base_r3_ok and ge0_ph["pass"] and integral_all_ok and lc_jn_dt_ok and mu50_gs_ok:
+        overall = "READY_STAGE3A1_MU50_36C_GS1_1B"
+    elif base_r3_ok and ge0_ph["pass"] and integral_all_ok and lc_jn_grid_ok and lc_jn_dt_ok and mu50_gs_ok and mu00_gs_ok:
         overall = "PASS_POSTHOC_ALL"
     elif base_r3_ok and ge0_ph["pass"] and integral_all_ok and lc_jn_dt_ok and mu50_gs_ok and (
-        gs_ph["MU00"]["status"] == "O(h)_OFFSET" or not lc_jn_grid_ok
+        mu00_st in ("PASS", "PASS_OH_CONVERGENT", "O(h)_OFFSET")
+        and (mu00_st == "O(h)_OFFSET" or not lc_jn_grid_ok)
     ):
         overall = "REQUIRES_CONTACT_CALIBRATION_CHECK"
     else:
@@ -1037,6 +1110,10 @@ def evaluate_stage3a0_posthoc_amendment(
         "r3_official_verdict": r3["verdict"],
         "r3_official_gates": r3["gates"],
         "overall_posthoc_status": overall,
+        "adopt_gs1_1b_fallback": bool(adopt_gs1_1b_fallback),
+        "contact_mode_selected": "legacy_node" if adopt_gs1_1b_fallback else "pending_contact_cal_or_fallback",
+        "mu00_excluded": bool(adopt_gs1_1b_fallback),
+        "particle_am_status": "QUARANTINED_COAT3A1_P1_01",
         "posthoc_gates": {
             "G-R": r3["gates"]["G-R"],
             "G-L": r3["gates"]["G-L"],
@@ -2338,9 +2415,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--check-contact-cal", action="store_true", help="Verify 6-arm GS-1(1a) particle-AM contact calibration specs (0 MPM steps)")
     ap.add_argument("--dry-run-30", action="store_true", help="Run 30-step timing check across 12/18/24/36c")
     ap.add_argument("--run-all", action="store_true", help="Execute all 40 Stage 3A-0 runs and evaluate gates")
-    ap.add_argument("--run-contact-cal", action="store_true", help="Execute 6-arm GS-1(1a) particle-AM contact calibration check (ONLY after 1st-author GO + DFT notice)")
+    ap.add_argument("--run-contact-cal", action="store_true", help="Execute 6-arm GS-1(1a) particle-AM contact calibration check (QUARANTINED by COAT3A1-P1-01)")
+    ap.add_argument("--allow-quarantined-particle-am", action="store_true", help="Explicit diagnostic override for quarantined particle_am contact calibration")
     ap.add_argument("--evaluate-only", action="store_true", help="Evaluate all 8 gates from existing arm receipts")
     ap.add_argument("--evaluate-posthoc", action="store_true", help="Evaluate post-hoc amendments (E0-1, GS-1, GC-1) preserving r3 HOLD")
+    ap.add_argument("--adopt-gs1-1b-fallback", action="store_true", help="Apply ratified GS-1(1b) fallback (legacy_node, MU50 36c only, particle_am quarantined)")
     ap.add_argument("--out", type=str, default=None, help="Output directory outside repository")
     ap.add_argument("--workers", type=int, default=10, help="Parallel worker count (default 10 physical cores)")
     ap.add_argument("--limit-s", type=float, default=DEFAULT_ARM_LIMIT_S, help="Per-arm wall limit in seconds (default 18000)")
@@ -2403,7 +2482,7 @@ def main(argv: list[str] | None = None) -> int:
             d = json.loads(rec.read_text(encoding="utf-8"))
             arm_results[d["arm_id"]] = d
         ev = (
-            evaluate_stage3a0_posthoc_amendment(arm_results, out_root)
+            evaluate_stage3a0_posthoc_amendment(arm_results, out_root, adopt_gs1_1b_fallback=bool(args.adopt_gs1_1b_fallback))
             if args.evaluate_posthoc
             else evaluate_stage3a0_suite(arm_results, out_root)
         )
@@ -2415,6 +2494,14 @@ def main(argv: list[str] | None = None) -> int:
         return 2
 
     if args.run_contact_cal:
+        if not args.allow_quarantined_particle_am:
+            print(
+                "[STOP] REFUSED_QUARANTINED_PARTICLE_AM_COAT3A1_P1_01: particle_am is quarantined due to "
+                "unprojected-affine stress leak (COAT3A1-P1-01). Use ratified GS-1(1b) fallback (legacy_node, MU50 36c) "
+                "or pass --allow-quarantined-particle-am only for diagnostic ablation.",
+                file=sys.stderr,
+            )
+            return 2
         prov = collect_provenance(REPO, allow_no_git=args.allow_no_git)
         out_root.mkdir(parents=True, exist_ok=True)
         specs = build_contact_cal_6arm_specs(limit_s=args.limit_s)
@@ -2429,35 +2516,9 @@ def main(argv: list[str] | None = None) -> int:
             with concurrent.futures.ProcessPoolExecutor(max_workers=args.workers) as ex:
                 for aid, r in ex.map(_run_one_worker, [(sp, str(out_root)) for sp in specs]):
                     arm_results_cc[aid] = r
-        # Evaluate G-S (r3 + posthoc) and G-C (r3 + posthoc, incl. L_c_jn) + G-L / G-A / G-theta on the 6 arms
-        gs_cc, gc_cc = {}, {}
-        for mtag in ("MU00", "MU50"):
-            ids = (f"CC_A_C18_{mtag}_DT36", f"CC_A_C24_{mtag}_DT36", f"CC_A_C36_{mtag}_DT36")
-            gs_cc[mtag] = evaluate_gate_gs_posthoc(*(arm_results_cc[i] for i in ids))
-            gc_cc[mtag] = {
-                m: evaluate_gc_ladder_posthoc(*(arm_results_cc[i][m] for i in ids), sat=GC_SAT_INTEGRAL_POSTHOC, ladder="grid")
-                for m in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn")
-            }
-        gl_cc = all(bool(arm_results_cc[a]["gate_GL"]["pass"]) for a in arm_results_cc)
-        ga_cc = all(bool(arm_results_cc[a]["gate_GA"]["pass"]) for a in arm_results_cc)
-        gth_cc = all(bool(arm_results_cc[a]["gate_Gtheta"]["pass"]) for a in arm_results_cc)
-        gs_ok_cc = all(gs_cc[m]["status"] in ("PASS", "PASS_OH_CONVERGENT") for m in ("MU00", "MU50"))
-        gc_ok_cc = all(gc_cc[m][k]["pass"] for m in ("MU00", "MU50") for k in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn"))
-        ev_cc = {
-            "registration": "coating_stage3a1_precheck_contact_cal_20261209",
-            "label": LABEL,
-            "study_scope": "STAGE3A1_PRECHECK_CONTACT_CALIBRATION_WAD0",
-            "contact_mode": "particle_am",
-            "physics_result": False,
-            "stage3_go": False,
-            "three_dimensional_go": False,
-            "verdict": "CONTACT_CAL_PASS" if (gl_cc and ga_cc and gth_cc and gs_ok_cc and gc_ok_cc) else "CONTACT_CAL_HOLD",
-            "gates": {"G-L": gl_cc, "G-A": ga_cc, "G-theta": gth_cc, "G-S_both": gs_ok_cc, "G-C_grid_all": gc_ok_cc},
-            "details": {"G-S": gs_cc, "G-C": gc_cc},
-            "arm_statuses": {k: arm_results_cc[k]["status"] for k in sorted(arm_results_cc)},
-            "wall_s": round(time.monotonic() - t_start, 2),
-            "provenance": prov,
-        }
+        ev_cc = evaluate_contact_cal_6arms(arm_results_cc)
+        ev_cc["wall_s"] = round(time.monotonic() - t_start, 2)
+        ev_cc["provenance"] = prov
         summ_p = out_root / "contact_cal_summary.json"
         summ_p.write_text(json.dumps(ev_cc, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
         print(f"[CONTACT-CAL] DONE verdict={ev_cc['verdict']} wall_s={ev_cc['wall_s']}", flush=True)
