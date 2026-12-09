@@ -1,0 +1,37 @@
+W1F-V2-1209 INDEPENDENT TAICHI CPU REPRODUCTION SUMMARY (SANITIZED, LF-ONLY)
+env: python=3.11.18 numpy=2.4.6 taichi=1.7.3 arch=cpu (TI_CPU_MAX_NUM_THREADS=1; B3_m0025=4)
+
+=== 1. Q2 1-THREAD 600-STEP BIT-EXACT CHECKS ===
+legacy_vs_66c2349de: receipt_diffs=[] npz_byte_identical=True npz_sha256=f11accbf55e90827a76ad05b5a1c84e93c1a85f83e13370bdb360506700cff78
+v1_vs_afd05b631: receipt_diffs=[] npz_byte_identical=True npz_sha256=6b32dc9135e90c6bdf99634d5536a2f662903453e19374c901ec206a2e901199
+
+=== 2. SMALL-BED REPRODUCTION VS w1f_v2_lid_servo_cpu_check_20261209.json & B3_m0025 ===
+A1_v1_m015: field_mismatches=0/27 steps=(4400,660,2105) FB=0.048 hold_err=None ke_am/w=0.026032 max_dpt_mpa=14.19 ge12=(n=4,q=[0, 0, 4, 0],S1=0,S2=0)
+B1_v2_m015: field_mismatches=0/27 steps=(5940,660,2665) FB=0.0037 hold_err=0.13095 ke_am/w=0.001376 max_dpt_mpa=20.51 ge12=(n=10,q=[0, 0, 9, 1],S1=4,S2=6)
+B2_v2_m0075: field_mismatches=0/27 steps=(12920,660,3245) FB=0.0012 hold_err=0.10406 ke_am/w=0.000401 max_dpt_mpa=21.39 ge12=(n=7,q=[0, 7, 0, 0],S1=0,S2=7)
+B3_m0025 (prod Mach 0.0025 probe, 4t): reached_target=True steps_load=38120 (S1=25040,S2=13080,latch=25040) p_tgt=(0.30046,0.30047) FB=0.0 p_hold_last25=(0.27697,0.27682) hold_err=0.07675 dz_hold=-0.00187dx phi_tgt=0.61889 phi_def=0.61525 ke_am/w=3.8e-05 ke_se/w=1.4e-05 max_dpt_mpa=7.43 ge4=(n=6,q=[0, 0, 0, 6],S1=0,S2=6) ge8=0 ge12=0
+
+=== 3. STAGE 1->2 LATCH STEP-DOWN RINGING PROOF ===
+B1_v2: latch_step=4080 p_top(latch)=0.22696 -> p_top(latch+20)=0.10382 (drop=-123.14 MPa)
+B2_v2: latch_step=7960 p_top(latch)=0.22549 -> p_top(latch+20)=0.14049 (drop=-85.00 MPa)
+B3_m0025: latch_step=25040 p_top(latch)=0.22551 -> p_top(latch+20)=0.19051 (drop=-35.00 MPa)
+
+=== 4. LIVE _extract_load_target_height_interval_um & w_ext_load SPLIT ===
+A1_v1     : legacy_height_reasons=[] w_ext_total=0.05132627 w_hold_est=-0.00000011 (-0.00%)
+B1_v2     : legacy_height_reasons=['load_target_height_conflict:B1_v2:trace=[1.664950,1.665050],box=[1.661695,1.661700],top=[1.661698,1.661698]'] w_ext_total=0.05489470 w_hold_est=+0.00033648 (+0.62%)
+B2_v2     : legacy_height_reasons=['load_target_height_conflict:B2_v2:trace=[1.648250,1.648350],box=[1.647170,1.647175],top=[1.647172,1.647174]'] w_ext_total=0.04910643 w_hold_est=+0.00012399 (+0.25%)
+B3_m0025  : legacy_height_reasons=['load_target_height_conflict:B3_m0025:trace=[1.612450,1.612550],box=[1.612235,1.612240],top=[1.612237,1.612238]'] w_ext_total=0.04699919 w_hold_est=+0.00002623 (+0.06%)
+B_negwork : legacy_height_reasons=['load_target_height_conflict:B_negwork:trace=[2.295550,2.295650],box=[2.281115,2.281120],top=[2.281116,2.281118]'] w_ext_total=0.00665704 w_hold_est=+0.00057912 (+9.53%)
+
+=== 5. LIVE B_negwork (Mach=0.04, target=0.05, kp=2.0) NYQUIST LIMIT CYCLE ===
+B_negwork: hold_frames=33 upward_frames=15 z_hold_delta_dx=-0.11622 last4_p_top=[0.06865, 0.02155, 0.06916, 0.02138] last4_v_over_vs=[-1.0, 0.746, -1.0, 0.7663]
+
+=== 6. WAVE 1E PRODUCTION 0.225 GPa CROSSING HEADROOM (docs/data) ===
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu00_v0025_8c_s101.json: w1e=146940 cross_0.225=142200 est_2stage=161160 (1.097x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v00125_8c_s101.json: w1e=288880 cross_0.225=279300 est_2stage=317620 (1.099x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_10c_s101.json: w1e=181800 cross_0.225=177000 est_2stage=196200 (1.079x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_6c_s101.json: w1e=105100 cross_0.225=102600 est_2stage=112600 (1.071x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s101.json: w1e=143620 cross_0.225=139500 est_2stage=155980 (1.086x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s202.json: w1e=147080 cross_0.225=134700 est_2stage=184220 (1.253x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_s303.json: w1e=144700 cross_0.225=132300 est_2stage=181900 (1.257x) le_480k=True
+docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/w1e_m3_mu25_v0025_8c_sh05.json: w1e=145020 cross_0.225=141000 est_2stage=157080 (1.083x) le_480k=True

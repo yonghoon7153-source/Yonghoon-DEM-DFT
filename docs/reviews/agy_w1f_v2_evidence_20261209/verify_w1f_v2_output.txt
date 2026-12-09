@@ -1,0 +1,87 @@
+W1F-V2-1209 INDEPENDENT DETERMINISTIC VERIFICATION
+
+=== 1. TARGET SHA-256 PINS & HYGIENE ===
+PIN OK scripts/suyoung_3d_am_benchmark.py bytes=275790 sha256=76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de
+PIN OK scripts/suyoung_3d_stage4_dev.py bytes=90037 sha256=3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+PIN OK scripts/additives.py bytes=104659 sha256=e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+PIN OK scripts/test_suyoung_3d_lid_servo_v2.py bytes=10918 sha256=43a498271a9bf0f5e70e80de198a69c63a3aba61d3ff9234fb666a372b2cf6e9
+PIN OK docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_v2_lid_servo_cpu_check_20261209.json bytes=6901 sha256=c8d107b0d434eda3b67deba248909d732eff7fda18c37ee1ca09ebd99200e09f
+PIN OK docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md bytes=36183 sha256=e56dd6d735efeac3da6b6c23cc61e17b89595672ca70d6f531483884f98698b8
+DIFF_VS_UPSTREAM scripts/suyoung_3d_stage4_dev.py unchanged=True
+DIFF_VS_UPSTREAM scripts/additives.py unchanged=True
+DIFF_VS_UPSTREAM scripts/mpm3d_compaction.py unchanged=True
+DIFF_VS_UPSTREAM scripts/suyoung_3d_wave1e.py unchanged=True
+HYGIENE scripts/suyoung_3d_am_benchmark.py CR=0 bt_sha64=0 priv_hits=0
+HYGIENE scripts/suyoung_3d_stage4_dev.py CR=0 bt_sha64=0 priv_hits=0
+HYGIENE scripts/additives.py CR=0 bt_sha64=0 priv_hits=0
+HYGIENE scripts/test_suyoung_3d_lid_servo_v2.py CR=0 bt_sha64=0 priv_hits=0
+HYGIENE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_v2_lid_servo_cpu_check_20261209.json CR=0 bt_sha64=0 priv_hits=0
+HYGIENE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md CR=0 bt_sha64=0 priv_hits=0
+HYGIENE docs/reviews/agy_w1f_v2_request_20261209.md CR=0 bt_sha64=0 priv_hits=0
+HYGIENE docs/collab/agy_to_claude/20261209-0920_practice03-w1f-v2-coat-r2-wad-go.md CR=0 bt_sha64=0 priv_hits=0
+
+=== 2. UNIT TEST SUITES (PURE-NUMPY, -W DEFAULT) ===
+UNITTEST scripts/test_suyoung_3d_lid_servo_v2.py ran=6 skipped=0 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_suyoung_3d_lid_ramp.py ran=9 skipped=0 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_suyoung_3d_bc_fix.py ran=10 skipped=4 failed=0 warnings=0 ok=True
+
+=== 3. Q1 PRE-TAICHI REFUSALS & EDGE CASES ===
+Z_FLOOR_BASE_CELLS_PARITY 4c/6c/8c/10c/12c (20um & 2.5um): PASS (2,3,4,5,6)
+VALIDATE_BC_MODES_4C_SZ_M1 refused=True
+P3_01_VALIDATE_NO_GRID_KWARGS returned=('k_floor', 'linear')
+PRE_TAICHI_REFUSAL 4c_sz_m1 ValueError=True msg_prefix='k_floor=1 < 2: the floor would leave less than 2 grid p'
+PRE_TAICHI_REFUSAL bad_ctrl ValueError=True msg_prefix="lid_control must be one of ('constant_v_fixed_hold', 't"
+PRE_TAICHI_REFUSAL nondef_kp_const ValueError=True msg_prefix='non-default lid_slow_trigger_frac/lid_slow_factor/lid_s'
+CLI_RUN_3WAY 4c_sz_m1                 rc=2 exp=2 match=True
+CLI_RUN_3WAY bad_lid_ctrl             rc=2 exp=2 match=True
+CLI_RUN_3WAY nondef_kp_const          rc=2 exp=2 match=True
+CLI_RUN_3WAY kp_neg                   rc=2 exp=2 match=True
+CLI_RUN_3WAY kp_gt5                   rc=2 exp=2 match=True
+CLI_RUN_3WAY trig_0                   rc=2 exp=2 match=True
+CLI_RUN_3WAY trig_1                   rc=2 exp=2 match=True
+CLI_RUN_3WAY fac_0                    rc=2 exp=2 match=True
+CLI_RUN_3WAY fac_gt1                  rc=2 exp=2 match=True
+CLI_RUN_3WAY P3_01_sz_m2_outside_try  rc=1 exp=1 match=True
+
+=== 4. Q2 .NPZ 1:1 METADATA ROUND-TRIP (LEGACY / V1 / V2 / COMBO) ===
+NPZ_META legacy               meta_n=0 npz_n=0 exact_1to1=True floor_plane_box_nan=False
+NPZ_META v1_a                 meta_n=5 npz_n=4 exact_1to1=False floor_plane_box_nan=False
+NPZ_META v1_ap                meta_n=7 npz_n=6 exact_1to1=False floor_plane_box_nan=False
+NPZ_META v2_servo             meta_n=9 npz_n=9 exact_1to1=True floor_plane_box_nan=False
+NPZ_META P3_02_legacy_servo   meta_n=9 npz_n=9 exact_1to1=True floor_plane_box_nan=True
+NPZ_META P3_02_ramp_servo     meta_n=11 npz_n=11 exact_1to1=True floor_plane_box_nan=False
+
+=== 5. Q3/Q4 INDEPENDENT NUMERICAL CROSS-CHECK & CLOCK SCALING ===
+ARM A1_v1_m015   FB json=0.0480 recomp=0.0480 diff=0.000000
+  SPIKES ge_4mpa  n=40 q=[5, 0, 18, 17] q0_tail=0.983958 any_q_bonf=0.018606 MATCH
+  SPIKES ge_8mpa  n= 9 q=[0, 0, 8, 1] q0_tail=1.000000 any_q_bonf=0.000427 MATCH
+  SPIKES ge_12mpa n= 4 q=[0, 0, 4, 0] q0_tail=1.000000 any_q_bonf=0.015625 MATCH
+ARM B1_v2_m015   FB json=0.0037 recomp=0.0037 diff=0.000000
+  SERVO v_slow_diff=0.0e+00 hold_rel_err json=0.13095 from_5dp=0.13093 diff=0.000017
+  SPIKES ge_4mpa  n=41 q=[0, 0, 24, 17] q0_tail=1.000000 any_q_bonf=0.000021 MATCH
+  SPIKES ge_8mpa  n=18 q=[0, 0, 15, 3] q0_tail=1.000000 any_q_bonf=0.000001 MATCH
+  SPIKES ge_12mpa n=10 q=[0, 0, 9, 1] q0_tail=1.000000 any_q_bonf=0.000118 MATCH
+ARM B2_v2_m0075  FB json=0.0012 recomp=0.0012 diff=0.000000
+  SERVO v_slow_diff=0.0e+00 hold_rel_err json=0.10406 from_5dp=0.10407 diff=0.000007
+  SPIKES ge_4mpa  n=20 q=[0, 13, 7, 0] q0_tail=1.000000 any_q_bonf=0.000735 MATCH
+  SPIKES ge_8mpa  n= 7 q=[0, 7, 0, 0] q0_tail=1.000000 any_q_bonf=0.000244 MATCH
+  SPIKES ge_12mpa n= 7 q=[0, 7, 0, 0] q0_tail=1.000000 any_q_bonf=0.000244 MATCH
+QS_PAIR v_wall_ratio=0.500000 (json=0.5)
+QS_PAIR v_slow_ratio=0.500000 (json=0.5)
+QS_PAIR t_hold_rel=0.000000 (json=0.0)
+QS_PAIR d_phi_def_load=0.00519 (json=0.00519) vs d_phi_at_target=0.00606 gap=0.00087
+QS_PAIR rel_p_hold_last25 json=0.03091 /B1=0.03091 /target_0.30=0.02687
+CLOCK_PROD_8C mach=0.015   hold_steps=660 t_hold=0.109458 v_slow=2.283366e-02 dz_max=0.39989 dx
+CLOCK_PROD_8C mach=0.0075  hold_steps=660 t_hold=0.109458 v_slow=1.141683e-02 dz_max=0.19995 dx
+CLOCK_PROD_8C mach=0.0025  hold_steps=660 t_hold=0.109458 v_slow=3.805610e-03 dz_max=0.06665 dx
+CLOCK_PROD_8C mach=0.00125 hold_steps=660 t_hold=0.109458 v_slow=1.902805e-03 dz_max=0.03332 dx
+
+=== 6. Q5 DETERMINISTIC COUNTEREXAMPLES (P2-01 / P2-02 / P2-03) ===
+P2_01_HEIGHT_CONFLICT B1_v2_m015   legacy_h=(None,None) conflict=True split_tgt_diff=0.000017um split_hold_diff=0.000002um
+P2_01_HEIGHT_CONFLICT B2_v2_m0075  legacy_h=(None,None) conflict=True split_tgt_diff=0.000020um split_hold_diff=0.000027um
+P2_01_HEIGHT_CONFLICT B3_v2_m0025  legacy_h=(None,None) conflict=True split_tgt_diff=0.000028um split_hold_diff=0.000038um
+P2_03_NEG_HOLD_WORK v_servo=+0.002283 dw_hold=-0.000660 ke/w_load=0.009667(<0.01) ke/(w_load+dw_hold)=0.010861(>=0.01? True)
+P2_03_NEG_WORK_CLAMP w_net=-0.000160 ke/max(w,1e-12)=5.800e+07
+P2_03_NYQUIST_GAIN G_high_kp_counterexample=3.231(>2 unstable) G_prod_kp0.5_M0.0025=0.00105(<<2 stable)
+
+ALL_CHECKS_PASSED
