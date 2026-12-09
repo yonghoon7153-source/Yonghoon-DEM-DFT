@@ -1,0 +1,49 @@
+=== 1. LOCKED ARTIFACT FINGERPRINTS (R5) ===
+  docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb_block.txt: size=30858 md5=d5dd44b755354b139f69eb3742d51d6e sha256=1560bb35cce2113f
+  docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb.sh: size=14541 md5=2da3aa43b355fc9acf338293044a4f0e sha256=b4cffe2662b96e1d
+  docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/run_wave1f_ibb.sh: size=15556 md5=a7e3276237f7594f2ea55a81e6e4210a sha256=6e4415e0fbb6b944
+  scripts/make_suyoung_3d_wave1f_ibb_block.py: size=6099 md5=397d37a804217bf871df25da854b8570 sha256=94d8224c417a4ddf
+  docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md: size=38862 md5=de9d40e0af86e1fde2be11d3b02afa24 sha256=9c51490a970973bb
+  scripts/suyoung_3d_am_benchmark.py: size=275790 md5=2b5a6639f9967451734dc67d64c80ff5 sha256=76d0cf3a794732de
+  scripts/suyoung_3d_stage4_dev.py: size=90037 md5=9c34465e552c3f3ca4b5af2210f7a7e0 sha256=3556aa8f3ecc807a
+  scripts/additives.py: size=104659 md5=674dad08f6f4bf8d01c3960b1131deea sha256=e22782501ddb0d2b
+  scripts/suyoung_3d_wave1f.py: size=91257 md5=436a2a1b865dc9ecce5e0af9da898a54 sha256=5f69e3a26345e9e5
+  scripts/test_suyoung_3d_wave1f.py: size=52586 md5=af6411506e4b025cae16e055b93d54a1 sha256=2d3964b33f41c966
+
+=== 2. ALL 4 UNIT TEST SUITES (-W default, 6 thread vars = 1) ===
+  test_suyoung_3d_wave1f.py: rc=0 warnings=0 ran=['Ran 13 tests'] status=['OK']
+  test_suyoung_3d_lid_servo_v2.py: rc=0 warnings=0 ran=['Ran 6 tests'] status=['OK']
+  test_suyoung_3d_lid_ramp.py: rc=0 warnings=0 ran=['Ran 9 tests'] status=['OK']
+  test_suyoung_3d_bc_fix.py: rc=0 warnings=0 ran=['Ran 10 tests'] status=['OK (skipped=4)']
+
+=== 3. R1 PROBE: REAL PRODUCER NPZ -> compute_layer2_from_npz (UNSHIFTED & SHXY) ===
+  R1_unshifted: rc=0 status=OK C_end_0=0.000000 C_seed_0=0.000000 diff=0.00e+00 cli_rc=0 tamper_rc=2 tamper_status=REFUSED tamper_reasons=['seed_guard_mismatch:am_centers_init_um']
+  R1_shxy_0125: rc=0 status=OK C_end_0=0.000000 C_seed_0=0.000000 diff=0.00e+00 cli_rc=0 tamper_rc=2 tamper_status=REFUSED tamper_reasons=['seed_guard_mismatch:am_centers_init_um']
+
+=== 4. R2 PROBE: PERIODIC AM WRAP RASTERIZATION (1D X-WRAP & 2D CORNER-WRAP) ===
+  R2_1D_xwrap (19,10,5): periodic_xy=True->0 periodic_xy=False->1
+  R2_2D_corner (19,0,5): periodic_xy=True->0 periodic_xy=False->1
+
+=== 5. R3 PROBE: EVAL_W1F_QS ke_sliding_mixed_flag BOUNDARY SWEEP ===
+  R3_ideal_4.0_4.0   : ratio_am=4.0000 exp_am=2.0000 ratio_se=4.0000 flag=False mech=GO
+  R3_boundary_3.0_3.0: ratio_am=3.0000 exp_am=1.5850 ratio_se=3.0000 flag=False mech=GO
+  R3_below_am_2.999  : ratio_am=2.9990 exp_am=1.5845 ratio_se=4.0000 flag=True mech=GO
+  R3_below_se_2.999  : ratio_am=4.0000 exp_am=2.0000 ratio_se=2.9990 flag=True mech=GO
+  R3_slide_2.5_4.0   : ratio_am=2.5000 exp_am=1.3219 ratio_se=4.0000 flag=True mech=GO
+
+=== 6. R4 PROBE: ROLE BINDING, ARM7 VALIDATION, C1R SPLIT & CLI FLOOR PENETRATION ===
+  R4_role_qs_a8: TECH_ERROR ['qs_arm1_name_mismatch:w1f_m3_mu00_v0025_8c_s101']
+  R4_role_gs_dup: TECH_ERROR ['grid_shift_arm3_name_mismatch:w1f_m3_mu25_v0025_8c_s101', 'grid_shift_arm4_name_mismatch:w1f_m3_mu25_v0025_8c_s101']
+  R4_arm7_tamper: TECH_ERROR ['arm7:label_mismatch']
+  R4_role_seeds_a8: TECH_ERROR ['s1:seed_arm_name_mismatch:w1f_m3_mu00_v0025_8c_s101!=w1f_m3_mu25_v0025_8c_s101']
+  R4_missing_npz: TECH_ERROR ['state_npz_sha256_file_mismatch']
+  R4_valid_npz: GO []
+  R4_se_pen_matched_sha: TECH_ERROR ['floor_penetration: z_min=0.005000 < z_floor-0.6dx=0.021250']
+  R4_am_only_pen_P3: GO []
+  R4_arm7_se_pen: TECH_ERROR ['arm7:floor_penetration: z_min=0.005000 < z_floor-0.6dx=0.020000']
+  R4_s2_se_pen: TECH_ERROR ['s2:floor_penetration: z_min=0.005000 < z_floor-0.6dx=0.021250']
+  R4_c1r_nonperc: SCIENTIFIC_HOLD {'status': 'SCIENTIFIC_HOLD_NON_PERCOLATING', 'reason': 'c1r_non_percolating'}
+  R4_c1r_unconv: SCIENTIFIC_HOLD {'status': 'TECH_ERROR', 'reason': 'c1r_fv_unconverged'}
+
+=== 7. REQUEST DOC PLACEHOLDER CHECK (P3-02) ===
+  request_placeholders=['<<sha:test(wave1f): add tests-first for W1F-TOOLS2>>', '<<sha:fix(wave1f): close W1F-TOOLS2-P1-01/02>>']

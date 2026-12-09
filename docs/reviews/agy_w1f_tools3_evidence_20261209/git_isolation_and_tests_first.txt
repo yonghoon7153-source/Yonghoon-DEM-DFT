@@ -1,0 +1,21 @@
+=== 1. GIT ISOLATION AUDIT (59512c2cf..b9d08a574 & 59512c2cf..ede572174) ===
+changed_59512c2cf..b9d08a574=['docs/reviews/agy_w1f_tools3_request_20261209.md', 'scripts/suyoung_3d_wave1f.py', 'scripts/test_suyoung_3d_wave1f.py']
+  PartA_ibb_5 (5 files): diff_empty=True
+  Locked_Producer_3 (3 files): diff_empty=True
+  Shared_Docs_3 (3 files): diff_empty=True
+  Wave1E_all (107 files): diff_empty=True
+
+=== 2. TESTS-FIRST AT COMMIT d920bdea1 ===
+  rc=1
+  ERROR: test_12_p1_01a_real_npz_compute_layer2_from_npz (test_suyoung_3d_wave1f.TestSuyoung3DWave1F.test_12_p1_01a_real_npz_compute_layer2_from_npz)
+  KeyError: 'se_gids'
+  FAIL: test_09_p1_02_qs_ke_sliding_flag (test_suyoung_3d_wave1f.TestSuyoung3DWave1F.test_09_p1_02_qs_ke_sliding_flag)
+  AssertionError: True is not false : Ideal KE~v^2 (ratio=4.0) falsely flagged as sliding_mixed!
+  FAIL: test_10_p2_01_role_binding_and_arm7_validation (test_suyoung_3d_wave1f.TestSuyoung3DWave1F.test_10_p2_01_role_binding_and_arm7_validation)
+  AssertionError: 'GO' != 'TECH_ERROR'
+  FAIL: test_11_p1_01b_periodic_am_wrap_rasterize (test_suyoung_3d_wave1f.TestSuyoung3DWave1F.test_11_p1_01b_periodic_am_wrap_rasterize)
+  AssertionError: 1 != 0 : Periodic wrapped AM voxel misassigned: got 1
+  FAIL: test_13_p3_01_nonperc_c1r_and_cli_npz (test_suyoung_3d_wave1f.TestSuyoung3DWave1F.test_13_p3_01_nonperc_c1r_and_cli_npz)
+  AssertionError: 'TECH_ERROR' != 'SCIENTIFIC_HOLD_NON_PERCOLATING'
+  Ran 13 tests
+  FAILED (failures=4, errors=1)
