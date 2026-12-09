@@ -1,0 +1,26 @@
+{
+  "pairs": [
+    {
+      "a": "SENS_LEFM_A1",
+      "b": "SENS_W2p0_A1",
+      "status": "identical",
+      "differing": []
+    },
+    {
+      "a": "SENS_LEFM_Cmean",
+      "b": "SENS_W2p0_Cmean",
+      "status": "identical",
+      "differing": []
+    }
+  ],
+  "all_identical": true,
+  "compared_files": [
+    "in.pellet",
+    "pellet.data",
+    "trace.txt",
+    "bond.dump",
+    "bond100.dump",
+    "pos.dump",
+    "posfine.dump"
+  ]
+}

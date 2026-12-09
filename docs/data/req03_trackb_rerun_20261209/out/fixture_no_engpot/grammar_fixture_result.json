@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "reason": "",
+  "engpot_status": "missing",
+  "with_engpot": false,
+  "eeff_window_status": "ok",
+  "lateral_reg_status": "ok",
+  "engpot_step0_max_fJ": null,
+  "engpot_step0_sum_fJ": null,
+  "trace_pe_step0_fJ": 0.0,
+  "trace_steps_with_two_rows": 99,
+  "trace_steps_with_more_rows": 0
+}

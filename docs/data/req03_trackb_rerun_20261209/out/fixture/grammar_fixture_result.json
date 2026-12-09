@@ -1,0 +1,13 @@
+{
+  "status": "technical_failure",
+  "reason": "engpot_pbc_corrupt",
+  "engpot_status": "pbc_corrupt",
+  "with_engpot": true,
+  "eeff_window_status": "ok",
+  "lateral_reg_status": "ok",
+  "engpot_step0_max_fJ": 1352878448.45088,
+  "engpot_step0_sum_fJ": 94701491391.5617,
+  "trace_pe_step0_fJ": 0.0,
+  "trace_steps_with_two_rows": 99,
+  "trace_steps_with_more_rows": 0
+}

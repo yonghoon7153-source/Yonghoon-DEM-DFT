@@ -1,0 +1,342 @@
+{
+  "n_runs": 54,
+  "runs_missing": 0,
+  "runs_with_diff": 0,
+  "fields": {
+    "run_id": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "engine": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "geometry_source": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "geom_seed": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "assign_seed": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "arm": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "W_scale": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "E_GPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "nu": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "r_s": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "law_form": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "Kn_law": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "ks_law": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "pair_style": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "bond_frame": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "smooth": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "lateral_bc": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "L0_um": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "box_final_um": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "porosity_pct": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "porosity_definition": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "radius_rescale_factor": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "P_fab_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_particles": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_bonds": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "a_mean_um": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "a_max_um": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "A_proj_um2": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "dt_ps": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "dt_basis": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "E_eff_GPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "nu_eff": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_lat_max_frac": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "lateral_control_unmet": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "W_lateral_Jm2": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_init_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_init_tension_only_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_first_break_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_secant1pct_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_broken_at_secant1pct": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "sigma_peak_MPa": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "eps_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "complete_separation": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "G_eff_Jm2": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "G_GB_Jm2": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "G_out_Jm2": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "ledger_residual_frac": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "broken_selectivity_json": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_broken_total": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_broken_compression": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "frac_broken_compression": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "first_break_compression": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "compression_basis": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_nb_overlap_never_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "n_nb_overlap_broken_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "max_nb_pen_never_peak_nm": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "max_closure_over_dc_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "rho_omitted_max_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "omitted_repulsion_class_peak": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "rho_omitted_max_end": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "omitted_repulsion_class_end": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "yield_strength": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "unload_residual_strain": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "rate_scale": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "afm_comparable": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    },
+    "level": {
+      "same": 54,
+      "diff": 0,
+      "missing": 0
+    }
+  },
+  "fields_with_diff": [],
+  "all_same": true,
+  "excluded": [
+    "elapsed_s"
+  ]
+}

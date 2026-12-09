@@ -1,0 +1,25 @@
+{
+  "version": "req03b_rerun_reg_v1",
+  "registration": "docs/reviews/req03b_rerun_registration_20261209.md",
+  "n_main_specs": 54,
+  "n_main_done": 54,
+  "n_aux_specs": 2,
+  "n_aux_done": 2,
+  "failed": [],
+  "determinism_all_identical": true,
+  "lateral_reg_counts": {
+    "unmet": 50,
+    "met": 3,
+    "na": 1
+  },
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "lmp_sha256": "228499ff3f0e7efa6c12d0d0a7026bcd087cb0adb643d4549e89235969e6bb67",
+  "dt_pin_ok": true,
+  "engpot_recorded": false,
+  "engpot_omitted_reason": "upstream_single_pbc_bug",
+  "dynamics": {
+    "vz_lin_height": "H_eff",
+    "ctrl_volume": "box"
+  }
+}

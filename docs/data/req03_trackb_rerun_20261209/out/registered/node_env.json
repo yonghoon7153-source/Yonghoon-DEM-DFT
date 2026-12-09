@@ -1,0 +1,14 @@
+{
+  "host_kind": "original_wsl_q1",
+  "arch": "x86_64",
+  "python": "3.11.18",
+  "cpu_model": "Intel(R) Core(TM) i7-14700KF",
+  "ldd_sonames": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libgcc_s.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "linux-vdso.so.1"
+  ]
+}

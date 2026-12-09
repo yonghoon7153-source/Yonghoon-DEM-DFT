@@ -1,0 +1,170 @@
+{
+  "run_id": "S202_A3_a1",
+  "definitions": {
+    "version": "req03b_rerun_reg_v1",
+    "registration": "docs/reviews/req03b_rerun_registration_20261209.md",
+    "eps_cap_runner_strain": 0.0003,
+    "min_eeff_points": 4,
+    "sig_floor_MPa": 2.0,
+    "lat_tol": 0.01,
+    "min_lat_steps": 3,
+    "sens_floors_MPa": [
+      1.0,
+      3.0
+    ],
+    "bond_rec_every": 100,
+    "pos_rec_every": 200,
+    "gauge_primary": "H_free",
+    "lateral_denominator": "bed_volume"
+  },
+  "role": "main",
+  "label": "development data (REQ03B rerun · registered definitions · before the first author opens values)",
+  "dynamics": {
+    "vz_lin_height": "H_eff",
+    "ctrl_volume": "box",
+    "zeta_damp": 0.08
+  },
+  "lmp_argv": [
+    "lmp_serial",
+    "-log",
+    "log.lammps",
+    "-in",
+    "in.pellet"
+  ],
+  "dt_us": 7.806751234702161e-06,
+  "n_steps_load": 75000,
+  "eps_max_load": 0.1,
+  "rate_scale": 1.0,
+  "plate_speed_um_per_us": 1.6644618352873402,
+  "plate_speed_m_per_s": 1.6644618352873402,
+  "strain_rate_per_s_H_eff": 170792.34283865354,
+  "strain_rate_per_s_H_free": 190321.44517339798,
+  "Lz_bed_um": 10.745529615808051,
+  "Lz_box_um": 16.745529615808053,
+  "H_eff_um": 9.745529615808051,
+  "H_free_um": 8.745529615808051,
+  "H_c2c_um": 9.495021047881576,
+  "raw_dir": "raw/S202_A3_a1",
+  "trace_status": "ok",
+  "trace_rows": 7500,
+  "trace_steps_with_two_rows": 3749,
+  "trace_steps_with_more_rows": 0,
+  "eeff_window": {
+    "idx_first": 20,
+    "idx_cap": 11,
+    "eps_cap_runner_strain": 0.0003,
+    "min_points": 4,
+    "status": "ok",
+    "reason": "",
+    "i_end": 11,
+    "n_points": 12,
+    "step_end": 220
+  },
+  "E_eff_GPa_H_eff": 12.717997224350258,
+  "E_eff_GPa_H_free": 11.412988905077325,
+  "E_eff_GPa_H_c2c": 12.391081459157059,
+  "E_eff_gauge_primary": "H_free",
+  "lateral_reg": {
+    "status": "ok",
+    "reason": "",
+    "basis": "bed_volume",
+    "sig_floor_MPa": 2.0,
+    "tol": 0.01,
+    "min_steps": 3,
+    "rows_in_window": 23,
+    "rows_checked": 12,
+    "steps_checked": 6,
+    "max_ratio": 0.021432534130530183,
+    "max_at_step": 120,
+    "max_at_phase": "pre",
+    "n_rows_over_tol": 8,
+    "lateral_control_unmet_reg": true
+  },
+  "lateral_sensitivity": {
+    "floor_1MPa": 0.03100584796101927,
+    "floor_3MPa": 0.015242996478112007,
+    "post_rows_only": 0.012685224238989509,
+    "pre_rows_only": 0.021432534130530183,
+    "box_basis": 0.013755154656163547
+  },
+  "work_reg": {
+    "pairing": "consecutive rows in file order (jump work = pre/post pair)",
+    "W_z_fJ_end": 139217.86874973783,
+    "W_lat_fJ_end": -505.57826090592107,
+    "W_lat_Jm2_end": -0.004731678913773742
+  },
+  "engpot_status": "missing",
+  "engpot_requested": false,
+  "engpot_step0_max_fJ": null,
+  "engpot_step0_sum_fJ": null,
+  "trace_pe_step0_fJ": 8.51424990690078e-07,
+  "bond100_frames": 751,
+  "compression_reg": {
+    "basis": "last_record_every_100_steps",
+    "n_broken": 1539,
+    "n_broken_compression": 128,
+    "frac_broken_compression": 0.08317089018843404,
+    "first_break_compression": false,
+    "reappearing_bonds": 0,
+    "sigma_init_tension_only_reg_MPa": 25.608597075686607
+  },
+  "separation_reg": {
+    "status": "N/A",
+    "step": null,
+    "rule": "first 100-step record during load (step <= n_steps) at or after the peak with no z-spanning bond path and sigma_zz(pre row) < 1 % sigma_peak"
+  },
+  "G_GB_reg_Jm2": null,
+  "G_GB_reg_reason": "upstream_single_pbc_bug",
+  "ledger_reg": {
+    "status": "N/A",
+    "reason": "upstream_single_pbc_bug"
+  },
+  "readouts_reg": {
+    "sigma_init": {
+      "status": "ok",
+      "target_step": 1420,
+      "dump_step": 1400,
+      "offset_steps": -20,
+      "n_nb_overlap_never": 1,
+      "n_nb_overlap_broken": 41,
+      "max_nb_pen_never_nm": 0.06373803712844683,
+      "max_closure_over_dc": 0.0,
+      "rho_omitted_max": 0.0001349762354408567,
+      "omitted_repulsion_class": "none"
+    },
+    "sigma_peak": {
+      "status": "ok",
+      "target_step": 2580,
+      "dump_step": 2600,
+      "offset_steps": 20,
+      "n_nb_overlap_never": 2,
+      "n_nb_overlap_broken": 510,
+      "max_nb_pen_never_nm": 0.10221806825794211,
+      "max_closure_over_dc": 0.33780822666688703,
+      "rho_omitted_max": 0.33780822666688703,
+      "omitted_repulsion_class": "qualified"
+    },
+    "separation": {
+      "status": "N/A",
+      "reason": "no_target"
+    },
+    "unload_end": {
+      "status": "N/A",
+      "reason": "no_target"
+    }
+  },
+  "raw_content_sha256": {
+    "in.pellet": "57774d9c60bafe366806fb44cf7374108e2ebc5a451318cb0f48f02df0b902e2",
+    "pellet.data": "3f1d9c85cd280790db44d67184e44968de5bfa9fd4b95660e198435438cee1e6",
+    "trace.txt": "4b8c50b301f1ea1a364fdc0f212f017e8c87e5d41309822646b97b219954ab7c",
+    "bond.dump": "7daf3a8c61e24e6ff9ef832d9370ede23910bfc3a977bcbf410830e38ed8045a",
+    "bond100.dump": "573b33b5b826468fe2c1be0b494df58d9946bc1dcd5be323b337b7e3af94d13a",
+    "pos.dump": "eabf8019096ca12377aa701c258f587559989c9ad564507bb52d6d676f6483e2",
+    "posfine.dump": "2921180223d7900b71bcb7a0d5c6edb0d8a8481ebd468a645a9dbe100758b904",
+    "log.lammps": "1c6d6a7e8cdd537abd1e41280058f9b019ff94b75c9964b3a908676fd85d185b",
+    "stdout.txt": "a06a5283dcf48d697a0b43628ba4970aef50ce2c0aa79421be030b5a05ed2a8a",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lateral_rows.csv": "cc638fc10c1b386d9d618d611b969cdaf9f5fd7d6e014cabc6d7b9a53a32ce0f"
+  },
+  "raw_sha256sums_sha256": "159fd5fa1067166a4d3454bfa35b0ae253dfa73f83e3ae53cd164a416b2bdde5"
+}
