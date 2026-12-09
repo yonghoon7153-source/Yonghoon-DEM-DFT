@@ -768,6 +768,228 @@ os.execv({py!r}, [{py!r}] + argv)
             self.assertEqual(r_col.returncode, 0, r_col.stdout + r_col.stderr)
             self.assertTrue((run_dir / "w1f_ibb_jsons_77701.tgz").is_file())
 
+    def test_09_p1_02_qs_ke_sliding_flag(self) -> None:
+        """W1F-TOOLS2-P1-02: ideal KE ~ v^2 (ratio=4.0, exp=2.0) must NOT set ke_sliding_mixed_flag; ratio=2.5 (<3.0) MUST set True."""
+        a1 = _make_real_schema_receipt("w1f_m3_mu25_v0025_8c_s101", phi_def=0.7800, f_am_hold=0.620, tau2_val=2.50)
+        a2 = _make_real_schema_receipt("w1f_m3_mu25_v00125_8c_s101", phi_def=0.7820, f_am_hold=0.625, tau2_val=2.55)
+        ev_ideal = w1f.evaluate_w1f_qs(a1, a2)
+        self.assertEqual(ev_ideal["mechanical_verdict"], "GO")
+        self.assertAlmostEqual(ev_ideal["primary"]["ke_am_reduction_ratio"], 4.0, places=6)
+        self.assertAlmostEqual(ev_ideal["primary"]["ke_am_speed_exponent"], 2.0, places=6)
+        self.assertFalse(ev_ideal["primary"]["ke_sliding_mixed_flag"], "Ideal KE~v^2 (ratio=4.0) falsely flagged as sliding_mixed!")
+
+        a2_slide = json.loads(json.dumps(a2))
+        a2_slide["ke_am_over_wext_target"] = float(a1["ke_am_over_wext_target"]) / 2.5
+        ev_slide = w1f.evaluate_w1f_qs(a1, a2_slide)
+        self.assertTrue(ev_slide["primary"]["ke_sliding_mixed_flag"], "KE ratio=2.5 (<3.0) must set ke_sliding_mixed_flag=True!")
+
+    def test_10_p2_01_role_binding_and_arm7_validation(self) -> None:
+        """W1F-TOOLS2-P2-01: role-name mismatch and unvalidated arm7_6c must return TECH_ERROR."""
+        a1 = _make_real_schema_receipt("w1f_m3_mu25_v0025_8c_s101", phi_def=0.7800, f_am_hold=0.620, tau2_val=2.50)
+        a2 = _make_real_schema_receipt("w1f_m3_mu25_v00125_8c_s101", phi_def=0.7820, f_am_hold=0.625, tau2_val=2.55)
+        a3 = _make_real_schema_receipt("w1f_m3_mu25_v0025_10c_s101", phi_def=0.7840, f_am_hold=0.630, tau2_val=2.60)
+        a4 = _make_real_schema_receipt("w1f_m3_mu25_v0025_8c_shxy", phi_def=0.7810, f_am_hold=0.622, tau2_val=2.52)
+        a6 = _make_real_schema_receipt("w1f_m3_mu25_v0025_8c_s303", phi_def=0.7815, f_am_hold=0.623, tau2_val=2.53)
+        a8 = _make_real_schema_receipt("w1f_m3_mu00_v0025_8c_s101", phi_def=0.7800, f_am_hold=0.620, tau2_val=2.50)
+        a7_bad = _make_real_schema_receipt("w1f_m3_mu25_v0025_6c_s101", phi_def=0.7720, f_am_hold=0.605, tau2_val=2.30)
+        a7_bad["label"] = "TEST_ONLY_FAKE"
+
+        self.assertEqual(w1f.evaluate_w1f_grid_shift(a1, a1, a1)["mechanical_verdict"], "TECH_ERROR")
+        self.assertEqual(w1f.evaluate_w1f_qs(a8, a2)["mechanical_verdict"], "TECH_ERROR")
+        self.assertEqual(w1f.evaluate_w1f_grid_shift(a1, a3, a4, arm7_6c=a7_bad)["mechanical_verdict"], "TECH_ERROR")
+        self.assertEqual(w1f.evaluate_w1f_seeds(a8, a1, a6)["mechanical_verdict"], "TECH_ERROR")
+
+    def test_11_p1_01b_periodic_am_wrap_rasterize(self) -> None:
+        """W1F-TOOLS2-P1-01b: periodic-wrapping AM sphere voxel (19, 10, 5) must get gid=0 (not 1)."""
+        nx, ny, nz, dx = 20, 20, 10, 0.05
+        vox_phase = np.zeros((nx, ny, nz), dtype=np.int32)
+        vox_phase[0, 10, 5] = w1f.SID_AM_P
+        vox_phase[18, 10, 5] = w1f.SID_AM_P
+        vox_phase[19, 10, 5] = w1f.SID_AM_P
+        vox_phase[10, 10, 5] = w1f.SID_AM_P
+        am_pts = np.array([
+            [0.025, 0.525, 0.275],
+            [0.925, 0.525, 0.275],
+            [0.525, 0.525, 0.275],
+        ], dtype=np.float64)
+        am_gids = np.array([0, 0, 1], dtype=np.int32)
+        out_gids = w1f._rasterize_am_gids_to_vox(am_pts, am_gids, vox_phase, z_floor_box=0.0, dx=dx)
+        self.assertEqual(int(out_gids[19, 10, 5]), 0, f"Periodic wrapped AM voxel misassigned: got {out_gids[19, 10, 5]}")
+
+    def test_12_p1_01a_real_npz_compute_layer2_from_npz(self) -> None:
+        """W1F-TOOLS2-P1-01a: real producer prepare_shifted_3way_initial_state + save_benchmark_state_npz -> compute_layer2_from_npz."""
+        st = bm.prepare_shifted_3way_initial_state(
+            am_model="full_mpm",
+            lx_um=10.0,
+            ly_um=10.0,
+            lz_um=10.0,
+            d_am_um=3.0,
+            d_se_um=1.0,
+            am_wt_frac=0.80,
+            n_am_target=2,
+            cells_per_d_se=4,
+            grid_origin_shift_dx=[0.0, 0.0, 0.0],
+            seed=101,
+            dens_gen=w1f.WAVE1F_DENS_GEN,
+        )
+        am_pts_init = st["pts_all"][:st["n_pts_am"]]
+        z_top = float(st["z_lid_init"])
+        z_bed_um = (z_top - float(st["z_floor_box"])) * 10.0
+        vr = bm.compute_voxel_metrics_and_tau2(
+            se_pts_box=st["se_pts_box"],
+            am_centers_box=st["am_c_box_init"],
+            am_radii_box=st["am_r_box"],
+            nx=int(st["nx"]),
+            ny=int(st["ny"]),
+            z_floor_box=float(st["z_floor_box"]),
+            z_top_box=z_top,
+            lx_um=10.0,
+            ly_um=10.0,
+            downsample=1,
+            am_pts_box=am_pts_init,
+            am_gids=st["am_gid_pts"],
+            r_gb=0.0,
+            se_grain_ids_pts=st["se_gid_pts"],
+            return_vox=True,
+            pvol_se_box=float(st["pvol_se"]),
+            pvol_am_box=float(st["pvol_am"]),
+        )
+        bc_meta = {
+            "bc_fix_generation": w1f.WAVE1F_BC_GENERATION,
+            "floor_bc": "k_floor",
+            "lid_bc": "linear",
+            "lid_ramp_cells": None,
+            "floor_plane_k": int(round(float(st["z_floor_box"]) / float(st["dx"]))),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            npz_p = Path(td) / "real_state.npz"
+            rec_p = Path(td) / "real_rec.json"
+            bm.save_benchmark_state_npz(
+                npz_p,
+                se_pts_load=st["se_pts_box"],
+                se_pts_ul=st["se_pts_box"],
+                se_gids=st["se_gid_pts"],
+                se_fids=st["se_fids_local"],
+                am_centers_load_box=st["am_c_box_init"],
+                am_centers_ul_box=st["am_c_box_init"],
+                am_radii_box=st["am_r_box"],
+                z_after_load=z_top,
+                z_bed_ul_um=z_bed_um,
+                z_bed_load_um=z_bed_um,
+                z_floor_box=float(st["z_floor_box"]),
+                dx=float(st["dx"]),
+                lx_um=10.0,
+                ly_um=10.0,
+                lz_um=10.0,
+                nx=int(st["nx"]),
+                ny=int(st["ny"]),
+                grid_origin_shift_dx=[0.0, 0.0, 0.0],
+                seed=101,
+                pack_sha256=str(st["pack"]["pack_sha256"]),
+                pvol_se_box=float(st["pvol_se"]),
+                pvol_am_box=float(st["pvol_am"]),
+                am_pts_load=am_pts_init,
+                am_pts_ul=am_pts_init,
+                am_gids=st["am_gid_pts"],
+                sid_vox_load=vr["_vox"],
+                vox_se_gid_load=vr["_vox_se_gid"],
+                bc_fix_meta=bc_meta,
+            )
+            rec_payload = {
+                "am_model": "full_mpm",
+                "d_am_um": 3.0,
+                "d_se_um": 1.0,
+                "n_am": 2,
+                "cells_per_d_se": 4,
+                "dens_gen": w1f.WAVE1F_DENS_GEN,
+                "am_centers_init_um": np.round(st["pack"]["am_centers_um"], 5).tolist(),
+            }
+            rec_p.write_text(json.dumps(rec_payload), encoding="utf-8")
+            l2_res = w1f.compute_layer2_from_npz(npz_p, rec_p)
+            self.assertEqual(l2_res["rc"], 0, f"compute_layer2_from_npz failed: {l2_res}")
+            self.assertEqual(l2_res["status"], "OK")
+            self.assertTrue(0.0 <= float(l2_res["C_end_0"]) <= 1.0)
+            self.assertAlmostEqual(float(l2_res["C_end_0"]), float(l2_res["C_seed_0"]), places=6)
+
+    def test_13_p3_01_nonperc_c1r_and_cli_npz(self) -> None:
+        """W1F-TOOLS2-P3-01: non-percolating C1R status distinguished from TECH_ERROR and CLI EVAL_W1F_QS --arm1-npz penetration check."""
+        a1 = _make_real_schema_receipt("w1f_m3_mu25_v0025_8c_s101", phi_def=0.7800, f_am_hold=0.620, tau2_val=2.50)
+        a2 = _make_real_schema_receipt("w1f_m3_mu25_v00125_8c_s101", phi_def=0.7820, f_am_hold=0.625, tau2_val=2.55)
+        st = bm.prepare_shifted_3way_initial_state(
+            am_model="full_mpm",
+            lx_um=10.0,
+            ly_um=10.0,
+            lz_um=10.0,
+            d_am_um=3.0,
+            d_se_um=1.0,
+            am_wt_frac=0.80,
+            n_am_target=2,
+            cells_per_d_se=4,
+            grid_origin_shift_dx=[0.0, 0.0, 0.0],
+            seed=101,
+            dens_gen=w1f.WAVE1F_DENS_GEN,
+        )
+        am_pts_init = st["pts_all"][:st["n_pts_am"]]
+        z_top = float(st["z_lid_init"])
+        z_bed_um = (z_top - float(st["z_floor_box"])) * 10.0
+        bc_meta = {
+            "bc_fix_generation": w1f.WAVE1F_BC_GENERATION,
+            "floor_bc": "k_floor",
+            "lid_bc": "linear",
+            "lid_ramp_cells": None,
+            "floor_plane_k": int(round(float(st["z_floor_box"]) / float(st["dx"]))),
+        }
+        with tempfile.TemporaryDirectory() as td:
+            npz_np = Path(td) / "nonperc.npz"
+            se_low = st["se_pts_box"].copy()
+            se_low[:, 2] = float(st["z_floor_box"]) + 0.5 * float(st["dx"])
+            bm.save_benchmark_state_npz(
+                npz_np,
+                se_pts_load=se_low,
+                se_pts_ul=se_low,
+                se_gids=st["se_gid_pts"],
+                se_fids=st["se_fids_local"],
+                am_centers_load_box=st["am_c_box_init"],
+                am_centers_ul_box=st["am_c_box_init"],
+                am_radii_box=st["am_r_box"],
+                z_after_load=z_top,
+                z_bed_ul_um=z_bed_um,
+                z_bed_load_um=z_bed_um,
+                z_floor_box=float(st["z_floor_box"]),
+                dx=float(st["dx"]),
+                lx_um=10.0,
+                ly_um=10.0,
+                lz_um=10.0,
+                nx=int(st["nx"]),
+                ny=int(st["ny"]),
+                grid_origin_shift_dx=[0.0, 0.0, 0.0],
+                seed=101,
+                pack_sha256=str(st["pack"]["pack_sha256"]),
+                pvol_se_box=float(st["pvol_se"]),
+                pvol_am_box=float(st["pvol_am"]),
+                am_pts_load=am_pts_init,
+                am_pts_ul=am_pts_init,
+                am_gids=st["am_gid_pts"],
+                bc_fix_meta=bc_meta,
+            )
+            t2_np = w1f.run_tau2_geom16_from_npz(npz_np, run_c1r=True)
+            self.assertEqual(t2_np["status"], "SCIENTIFIC_HOLD")
+            self.assertEqual(t2_np["c1r_roll"]["status"], "SCIENTIFIC_HOLD_NON_PERCOLATING")
+
+            a1_p = Path(td) / "a1.json"
+            a2_p = Path(td) / "a2.json"
+            npz_pen = Path(td) / "a1_pen.npz"
+            a1_p.write_text(json.dumps(a1), encoding="utf-8")
+            a2_p.write_text(json.dumps(a2), encoding="utf-8")
+            np.savez(
+                npz_pen,
+                z_after_load=np.array([0.556000]),
+                se_pts_load=np.array([[0.1, 0.1, float(a1["z_floor_box"]) - 0.02]]),
+            )
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc_cli = w1f.main(["EVAL_W1F_QS", "--arm1", str(a1_p), "--arm2", str(a2_p), "--arm1-npz", str(npz_pen)])
+            self.assertEqual(rc_cli, 2, "CLI EVAL_W1F_QS --arm1-npz failed to reject floor penetration!")
+
 
 if __name__ == "__main__":
     unittest.main()
