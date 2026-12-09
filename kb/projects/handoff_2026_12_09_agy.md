@@ -215,7 +215,9 @@ evidenceScope: multi-source-primary
 - **12-09 19:51 KST (DEM 03 R0 탐침 4잡 회수 반입 `0f4b7b197` · `r0-fill` 4/4 · 2단계 첫 잡 `gbrlx010` 블록 시험)**:
   - ibb 회수 커밋 `0f4b7b197` pull (`db/raw/dem_req03_gb_relax_r0probe_2026_12_09/` · 46 파일 · `RAW_SHA256SUMS` 4/4 일치).
   - `gb_rigid_separation.py r0-fill` 4/4 완료 (`010_0.25` 3장 **16.94 GB/장** 통과 · `111_0.45` 3장 **16.62 GB/장** 통과 + **111 대칭 점검 4/4 통과** `expected 1 == found 1` · `110_0.47` 3장 25.78 GB 넘음 기록 / **4장 19.76 GB/장 통과** · 새 봉인 `SHA256SUMS` sha256 `efee2118…` / `42f4aa1e…` / `8a90c717…`). 회귀 `gb_rigid_separation --selftest` 56/158/152 · `test_run_gb_relax_ibb.sh` 126/126.
-  - 2단계 첫 잡 제출 블록 (`gbrlx010` · `010_0.25` · 3장 · CPU 12 · `PROBE=0` · 6일 한도 · DEM 12-08 1저자 통지 조건 명시) 을 허브 §19 에 추가하고 가짜 HOME 시험 `tools/wad/test_stage2_gbrlx010_block.sh` (**20/20 · 변이 7/7 빨강**) 통과.
+  - 2단계 첫 잡 제출 블록 (`gbrlx010` · `010_0.25` · 3장 · CPU 12 · `PROBE=0` · 6일 한도 · DEM 12-08 1저자 통지 조건 명시) 을 허브 §19 에 추가하고 가짜 HOME 시험 `tools/wad/test_stage2_gbrlx010_block.sh` (**20/20 · 변이 7/7 빨강**) 통과. 커밋 `719df9dfb`.
+- **12-09 19:55 KST (원격 잡 · DEM 03 2단계 첫 잡 `gbrlx010` RUNNING 확인 — 사용자 watch)**:
+  - `gbrlx010` **JOBID `402147`** (`010_0.25` · RTX 3090 3장 · `gpu03` · `RUNNING` 0:04 / 6-00:00:00 · 폴더 `~/work/ibb_jobs/gbrlx010_402147` · `R0 NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과` · `01_gb_relax → 02_open_relax`).
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 

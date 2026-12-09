@@ -455,6 +455,7 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
   - `110_0.47` (`r0p110a_401924` · NGPU=3): **넘음 `25.78 GB/장`** > 23 GB (3장 거부 기록) / **`r0p110b_401925` · NGPU=4**: **통과 `19.76 GB/장`** ≤ 23 GB (4/4 단계 · 실측 최대 17,186 MiB) · 새 `SHA256SUMS` sha256 `8a90c717…`.
   - **세 면 모두 23 GB/장 안에 통과** (`010` 3장 · `111` 3장 · `110` 4장) · 2단계 도구 회귀 확인 (`selftest 56/56 · 158/158 · 152/152` · 실행기 시험 통과).
 - **2단계 제출 순서 (인계 §3-3 · 한 번에 하나 · DEM 12-08 조건 '2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저' — 1저자 = 사용자 · 개정 6 비준 완료):** `gbrlx010` (`010_0.25` · 3장 · 2단계 `01_gb_relax → 02_open_relax`) → `gbrlx111` (`111_0.45` · 3장 · 4단계) → `gbrlx110` (`110_0.47` · 4장 · 4단계).
+- **12-09 19:55:22 KST 제출 · RUNNING 실측 (사용자 watch):** `gbrlx010` **JOBID `402147`** (`gpu03` · 3장 · 경과 0:04 / 한도 6-00:00:00 · 폴더 `~/work/ibb_jobs/gbrlx010_402147` · `R0 NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과` · `01_gb_relax[대기] · 02_open_relax[대기]`).
 - **가짜 HOME 시험 (`tools/wad/test_stage2_gbrlx010_block.sh`):** 구조 + 양성 2 (worktree 새로 · 기존 깨끗함) + 음성 9 (worktree 더러움 · 브랜치 없음 · origin 입력 변경 · `R0.txt` 불일치 · pseudo 변경 · 실행기 변경 · `gbrlx*` 큐 잔존 · `sbatch` 실패 · 빈 JOBID) + `--mutate` 전수 빨강.
 
 ```bash
