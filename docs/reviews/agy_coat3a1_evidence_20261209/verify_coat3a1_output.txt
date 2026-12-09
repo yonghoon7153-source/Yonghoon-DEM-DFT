@@ -1,0 +1,142 @@
+[0] TARGET FILE SHA-256 & CONSTANTS
+  scripts/coating_mpm_stage3a.py: bytes=108897 sha256=31d9fd6484ffda646ea4373e8117d0da176c170ed480dc5d4ca5dc4e053c3e61
+  scripts/test_coating_stage3a0_amendment_and_contact.py: bytes=11781 sha256=0ca6d30989c0930853317c046d30c09580d7c2384d3c23487e61a33c11f51e6a
+  scripts/test_coating_mpm_stage3a.py: bytes=29991 sha256=38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22
+  docs/reviews/coating_stage3a0_disposition_20261209.md: bytes=22281 sha256=73be5bb007020e1e2fc27aeafdb99787b0274c1c7c3372c8369a2ff40b3d823d
+  docs/reviews/coating_stage3a1_prereg_draft_20261209.md: bytes=18607 sha256=27eb8c1aec0bbb297912756d87727ca052e8315cc61f5f520e94aaef12c0cc8c
+  docs/reviews/agy_coat3a1_request_20261209.md: bytes=7183 sha256=2ede0bb01f43560e1633fbace84542f958cb181b51004ed0e5747aa5764e6bce
+  docs/collab/agy_to_claude/20261209-0750_coat3a0-amendment-and-3a1-draft.md: bytes=4036 sha256=d2eb9a84bc8f7d1edea140af85726d6da5c249fac1123cef24fe2e104db12156
+  constants: E=1 NU=0.45 RHO=1 SIGMA_Y=0.04 C_P=1.94758914 C_S=0.58722022 V_B=0.01761661 R_AM=0.18 R_SE=0.03 D_SE=0.06
+  lattice c=12: grid=200 h=0.00500000 dt_cfl=8.98546807e-04 N_p=448 V_p=6.31123524e-06
+  lattice c=18: grid=300 h=0.00333333 dt_cfl=5.99031204e-04 N_p=1020 V_p=2.77199352e-06
+  lattice c=24: grid=400 h=0.00250000 dt_cfl=4.49273403e-04 N_p=1804 V_p=1.56731341e-06
+  lattice c=36: grid=600 h=0.00166667 dt_cfl=2.99515602e-04 N_p=4060 V_p=6.96412165e-07
+
+[1] Q1: INDEPENDENT 40-ARM RECOMPUTATION (RAW RECEIPTS ONLY)
+  n_receipts=40 suite_verdict=3A0_HOLD (G-E0, G-C, G-S)
+  posthoc_r3_preserved=True r3_gates_preserved=True overall_posthoc=REQUIRES_CONTACT_CALIBRATION_CHECK
+  E0-1 indep_pass=True module_pass=True max_diff_pi=0.000e+00 e0t_pi_pct=[3.5492, 1.6929, 0.8005] e0t_da_pct=[2.5145, 1.939, 1.3872] c36_da_pct=1.1955
+  GS-1 MU00: indep_r3=O(h)_OFFSET indep_gs1=O(h)_OFFSET module_gs1=O(h)_OFFSET rats=[-0.363215, -0.431598, -0.31276] mean_r=-0.369191 max_dev=16.90% max_diff_r=0.000e+00
+  GS-1 MU50: indep_r3=FAIL indep_gs1=PASS_OH_CONVERGENT module_gs1=PASS_OH_CONVERGENT rats=[-0.214623, -0.147046, -0.052121] mean_r=-0.137930 max_dev=62.21% max_diff_r=0.000e+00
+  GC-1 grid MU00 I_pinch: d1= -1.84% d2= +0.73% R= 2.534 pass=True  (sat=True , ord=False)
+  GC-1 grid MU00 P_bar_W: d1= +2.86% d2= +1.33% R= 2.152 pass=True  (sat=False, ord=True )
+  GC-1 grid MU00 P_dwell: d1= +1.04% d2= -0.69% R= 1.520 pass=True  (sat=True , ord=False)
+  GC-1 grid MU00 L_c_jn : d1= -2.62% d2= -9.12% R= 0.288 pass=False (sat=False, ord=False)
+  GC-1 grid MU50 I_pinch: d1= -2.48% d2= -0.26% R= 9.652 pass=True  (sat=False, ord=True )
+  GC-1 grid MU50 P_bar_W: d1= -1.01% d2= +0.80% R= 1.253 pass=True  (sat=True , ord=False)
+  GC-1 grid MU50 P_dwell: d1= -3.00% d2= -2.23% R= 1.349 pass=True  (sat=False, ord=True )
+  GC-1 grid MU50 L_c_jn : d1= -5.68% d2=-12.10% R= 0.470 pass=False (sat=False, ord=False)
+  GC-1 dt   MU00 I_pinch: d1= +1.47% d2= +1.78% R= 0.825 pass=True  (sat=True , ord=False)
+  GC-1 dt   MU00 P_bar_W: d1= +0.83% d2= +0.95% R= 0.872 pass=True  (sat=True , ord=False)
+  GC-1 dt   MU00 P_dwell: d1= +0.88% d2= +0.45% R= 1.967 pass=True  (sat=True , ord=True )
+  GC-1 dt   MU00 L_c_jn : d1= +0.45% d2= +0.68% R= 0.660 pass=True  (sat=True , ord=False)
+  GC-1 dt   MU50 I_pinch: d1= +1.00% d2= +1.39% R= 0.721 pass=True  (sat=True , ord=False)
+  GC-1 dt   MU50 P_bar_W: d1= +0.45% d2= +0.53% R= 0.849 pass=True  (sat=True , ord=False)
+  GC-1 dt   MU50 P_dwell: d1= +0.85% d2= +0.52% R= 1.658 pass=True  (sat=True , ord=True )
+  GC-1 dt   MU50 L_c_jn : d1= -0.20% d2= -0.50% R= 0.393 pass=True  (sat=True , ord=False)
+  GC-1 indep_vs_module: mismatches=0 max_diff_R=0.000e+00
+
+[2] Q2: GC-1 C3-13 PRESERVATION & NON-CONVERGENT COUNTEREXAMPLES
+  C3-13 CE1 (P_bar_W)         : r3=False GC1=False (ga=True, sat=False, ord=False, R=12.437, d2_rel=2.12%)
+  C3-13 CE2 (I_pinch)         : r3=False GC1=False (ga=True, sat=False, ord=False, R=2.469, d2_rel=4.12%)
+  Diverging <2% (R=0.667)     : r3=False GC1=True  (ga=True, sat=True, ord=False, R=0.667, d2_rel=1.18%)
+  Oscillating <2% (d1*d2<0)   : r3=False GC1=True  (ga=True, sat=True, ord=False, R=1.000, d2_rel=1.90%)
+  Grid 95.5% 1st jump (R=21.2): r3=False GC1=True  (ga=True, sat=False, ord=True, R=21.222, d2_rel=4.50%)
+  dt Diverging <2% (R=0.721)  : r3=False GC1=True  (ga=True, sat=True, ord=False, R=0.721, d2_rel=1.39%)
+
+[3] Q3: E0-1 SCALING & LOOPHOLE AUDIT
+  E0t max_Pi/E0 halving ratios: DT10/DT05=2.0965, DT05/DT025=2.1149
+  E0t da_win    halving ratios: DT10/DT05=1.2968, DT05/DT025=1.3978
+  Loophole1 (C36 max_Pi=50%, id_res=1e-2): E0-1 pass=True
+  Loophole2 (sublinear E0t 1.02->1.01->0.99%): E0-1 pass=True
+  RouterEdge (MU00=FAIL, lc_grid=False): overall=REQUIRES_CONTACT_CALIBRATION_CHECK
+
+[4] Q4: particle_am CONTACT AUDIT & P1-01 AFFINE STRESS-LEAKAGE REPRO
+  test_A06_60st mu=0.0: same_sha=True W_b=0.000e+00 D_c=0.000e+00
+  test_A06_60st mu=0.5: same_sha=True W_b=0.000e+00 D_c=0.000e+00
+  standalone_edge: active=2 jn=[1e-08, 0.0, 1e-08] ke_noninc=True
+  12c_PD MU00 legacy_node: GL=True I_pinch=0.73561 P_bar_W=0.88906 P_dwell=0.79308 L_c_jn=0.05227 deq/h=-0.5358 D_pl/Wb=0.8448 D_xfer/Wb=0.0658 (D_c-R_t)/Wb=0.0150 sum_pos=1.70e-24 id_res=1.07e-16
+  12c_PD MU00 particle_am: GL=True I_pinch=0.64776 P_bar_W=0.80193 P_dwell=0.13909 L_c_jn=0.03731 deq/h=+0.0000 D_pl/Wb=0.4692 D_xfer/Wb=0.1442 (D_c-R_t)/Wb=0.3623 sum_pos=0.00e+00 id_res=1.09e-16
+  12c_PD MU00 P_dwell_rel_change=-82.46%
+  12c_PD MU50 legacy_node: GL=True I_pinch=0.76884 P_bar_W=0.93629 P_dwell=0.83425 L_c_jn=0.05205 deq/h=-0.1650 D_pl/Wb=0.8177 D_xfer/Wb=0.0521 (D_c-R_t)/Wb=0.0237 sum_pos=0.00e+00 id_res=1.05e-16
+  12c_PD MU50 particle_am: GL=True I_pinch=0.66455 P_bar_W=0.83018 P_dwell=0.18485 L_c_jn=0.03927 deq/h=-0.0000 D_pl/Wb=0.4389 D_xfer/Wb=0.1347 (D_c-R_t)/Wb=0.3783 sum_pos=0.00e+00 id_res=1.03e-16
+  12c_PD MU50 P_dwell_rel_change=-77.84%
+  12c_DWELL_quintiles MU50 legacy_node: P_blade=[0.8068, 0.8339, 0.8358, 0.8337, 0.8347] U_el=[3.884e-06, 3.467e-06, 3.464e-06, 3.464e-06, 3.464e-06]
+  12c_DWELL_quintiles MU50 particle_am: P_blade=[0.5577, 0.3724, 0.2599, 0.1934, 0.1491] U_el=[3.288e-06, 2.012e-06, 1.598e-06, 1.431e-06, 1.351e-06]
+  ablation_12c legacy_node           : U_el(T)/U_el(0)=0.1342 F_blade_tail=0.1898 min_dp/h=-1.838e-01
+  ablation_12c particle_am           : U_el(T)/U_el(0)=0.0099 F_blade_tail=0.0542 min_dp/h=-5.334e-15
+  ablation_12c particle_am_zeroC_act : U_el(T)/U_el(0)=0.0301 F_blade_tail=0.0549 min_dp/h=-5.334e-15
+  ablation_12c particle_am_reproj_gv : U_el(T)/U_el(0)=0.1209 F_blade_tail=0.2497 min_dp/h=-5.334e-15
+  ablation_12c grid_shifted_025h     : U_el(T)/U_el(0)=0.2915 F_blade_tail=0.4222 min_dp/h=+8.964e-05
+  scaling_T020 c=12 (dt/h^2=12.0): legacy(U=0.1482,Fb=0.2506) vs part_am(U=0.0503,Fb=0.2173)
+  scaling_T020 c=18 (dt/h^2=27.0): legacy(U=0.1147,Fb=0.1606) vs part_am(U=0.0227,Fb=0.0915)
+
+[5] Q5: L_c^jn STREAMING MOMENTS & bins_delta_eq_r3 EDGE CASE
+  crown_0deg: lc_stream=0.064244588230589 lc_exact=0.064244588230589 diff=0.000e+00
+  rot_10deg : lc_stream=0.064855277378588 lc_exact=0.064855277378588 diff=6.939e-17
+  bins_sparse_interior: defined=False reason=HALF_EMPTY kept_empty=8/10
+
+[6] Q6: legacy_node BIT-EXACT INVARIANCE VS BASE PIN DURING ACTIVE CONTACT
+  12c_600st MU00: W_b=5.1083e-06 I_pinch=0.12082 bit_exact_sha=True dI=0.000e+00
+  12c_600st MU50: W_b=5.4080e-06 I_pinch=0.12791 bit_exact_sha=True dI=0.000e+00
+
+[7] Q7: STAGE 3A-1 C3-07 COHESIVE LAW STABILITY, AREA AMBIGUITY & STRETCH
+  area c=18: s_p=1.663196e-03 | N4=100 Ap4=1.884956e-03 (vs s_p +13.3%) | Nh=108 Aph=1.745329e-03 | N8=140 Ap8=1.346397e-03
+  area c=24: s_p=1.253851e-03 | N4=132 Ap4=1.427997e-03 (vs s_p +13.9%) | Nh=140 Aph=1.346397e-03 | N8=188 Ap8=1.002636e-03
+  area c=36: s_p=8.356946e-04 | N4=200 Ap4=9.424778e-04 (vs s_p +12.8%) | Nh=208 Aph=9.062287e-04 | N8=284 Ap8=6.637168e-04
+  stab c=18 sc/sy=0.5 W*=1.0e-04: d0/h=0.0014 Ap4(T/dt=  6.23,w*dt=1.008) sp(T/dt=  6.63,w*dt=0.947)
+  stab c=18 sc/sy=0.5 W*=3.0e-04: d0/h=0.0043 Ap4(T/dt= 10.79,w*dt=0.582) sp(T/dt= 11.49,w*dt=0.547)
+  stab c=18 sc/sy=0.5 W*=1.0e-03: d0/h=0.0144 Ap4(T/dt= 19.71,w*dt=0.319) sp(T/dt= 20.98,w*dt=0.300)
+  stab c=18 sc/sy=0.5 W*=3.0e-03: d0/h=0.0432 Ap4(T/dt= 34.13,w*dt=0.184) sp(T/dt= 36.33,w*dt=0.173)
+  stab c=18 sc/sy=0.5 W*=1.0e-02: d0/h=0.1440 Ap4(T/dt= 62.31,w*dt=0.101) sp(T/dt= 66.34,w*dt=0.095)
+  stab c=18 sc/sy=1.0 W*=1.0e-04: d0/h=0.0007 Ap4(T/dt=  3.12,w*dt=2.017) sp(T/dt=  3.32,w*dt=1.894)
+  stab c=18 sc/sy=1.0 W*=3.0e-04: d0/h=0.0022 Ap4(T/dt=  5.40,w*dt=1.164) sp(T/dt=  5.75,w*dt=1.094)
+  stab c=18 sc/sy=1.0 W*=1.0e-03: d0/h=0.0072 Ap4(T/dt=  9.85,w*dt=0.638) sp(T/dt= 10.49,w*dt=0.599)
+  stab c=18 sc/sy=1.0 W*=3.0e-03: d0/h=0.0216 Ap4(T/dt= 17.07,w*dt=0.368) sp(T/dt= 18.17,w*dt=0.346)
+  stab c=18 sc/sy=1.0 W*=1.0e-02: d0/h=0.0720 Ap4(T/dt= 31.16,w*dt=0.202) sp(T/dt= 33.17,w*dt=0.189)
+  stab c=24 sc/sy=0.5 W*=1.0e-04: d0/h=0.0019 Ap4(T/dt=  7.18,w*dt=0.875) sp(T/dt=  7.66,w*dt=0.820)
+  stab c=24 sc/sy=0.5 W*=3.0e-04: d0/h=0.0058 Ap4(T/dt= 12.43,w*dt=0.505) sp(T/dt= 13.27,w*dt=0.474)
+  stab c=24 sc/sy=0.5 W*=1.0e-03: d0/h=0.0192 Ap4(T/dt= 22.70,w*dt=0.277) sp(T/dt= 24.22,w*dt=0.259)
+  stab c=24 sc/sy=0.5 W*=3.0e-03: d0/h=0.0576 Ap4(T/dt= 39.31,w*dt=0.160) sp(T/dt= 41.96,w*dt=0.150)
+  stab c=24 sc/sy=0.5 W*=1.0e-02: d0/h=0.1920 Ap4(T/dt= 71.78,w*dt=0.088) sp(T/dt= 76.60,w*dt=0.082)
+  stab c=24 sc/sy=1.0 W*=1.0e-04: d0/h=0.0010 Ap4(T/dt=  3.59,w*dt=1.751) sp(T/dt=  3.83,w*dt=1.641)
+  stab c=24 sc/sy=1.0 W*=3.0e-04: d0/h=0.0029 Ap4(T/dt=  6.22,w*dt=1.011) sp(T/dt=  6.63,w*dt=0.947)
+  stab c=24 sc/sy=1.0 W*=1.0e-03: d0/h=0.0096 Ap4(T/dt= 11.35,w*dt=0.554) sp(T/dt= 12.11,w*dt=0.519)
+  stab c=24 sc/sy=1.0 W*=3.0e-03: d0/h=0.0288 Ap4(T/dt= 19.66,w*dt=0.320) sp(T/dt= 20.98,w*dt=0.300)
+  stab c=24 sc/sy=1.0 W*=1.0e-02: d0/h=0.0960 Ap4(T/dt= 35.89,w*dt=0.175) sp(T/dt= 38.30,w*dt=0.164)
+  stab c=36 sc/sy=0.5 W*=1.0e-04: d0/h=0.0029 Ap4(T/dt=  8.83,w*dt=0.711) sp(T/dt=  9.38,w*dt=0.670)
+  stab c=36 sc/sy=0.5 W*=3.0e-04: d0/h=0.0086 Ap4(T/dt= 15.30,w*dt=0.411) sp(T/dt= 16.25,w*dt=0.387)
+  stab c=36 sc/sy=0.5 W*=1.0e-03: d0/h=0.0288 Ap4(T/dt= 27.94,w*dt=0.225) sp(T/dt= 29.67,w*dt=0.212)
+  stab c=36 sc/sy=0.5 W*=3.0e-03: d0/h=0.0864 Ap4(T/dt= 48.39,w*dt=0.130) sp(T/dt= 51.38,w*dt=0.122)
+  stab c=36 sc/sy=0.5 W*=1.0e-02: d0/h=0.2880 Ap4(T/dt= 88.34,w*dt=0.071) sp(T/dt= 93.82,w*dt=0.067)
+  stab c=36 sc/sy=1.0 W*=1.0e-04: d0/h=0.0014 Ap4(T/dt=  4.42,w*dt=1.422) sp(T/dt=  4.69,w*dt=1.339)
+  stab c=36 sc/sy=1.0 W*=3.0e-04: d0/h=0.0043 Ap4(T/dt=  7.65,w*dt=0.821) sp(T/dt=  8.12,w*dt=0.773)
+  stab c=36 sc/sy=1.0 W*=1.0e-03: d0/h=0.0144 Ap4(T/dt= 13.97,w*dt=0.450) sp(T/dt= 14.83,w*dt=0.424)
+  stab c=36 sc/sy=1.0 W*=3.0e-03: d0/h=0.0432 Ap4(T/dt= 24.19,w*dt=0.260) sp(T/dt= 25.69,w*dt=0.245)
+  stab c=36 sc/sy=1.0 W*=1.0e-02: d0/h=0.1440 Ap4(T/dt= 44.17,w*dt=0.142) sp(T/dt= 46.91,w*dt=0.134)
+  pulloff_36c sc/sy=0.5 W*=1.0e-04: W_num/W_ad=1.1850 (ref=1.0031) err=+18.50% steps_d0(V_B)=0.91 subcyc=3 sc_max/sy=0.221
+  pulloff_36c sc/sy=0.5 W*=3.0e-04: W_num/W_ad=1.1017 (ref=1.0019) err=+10.17% steps_d0(V_B)=2.73 subcyc=2 sc_max/sy=0.383
+  pulloff_36c sc/sy=0.5 W*=1.0e-03: W_num/W_ad=1.0478 (ref=1.0009) err= +4.78% steps_d0(V_B)=9.10 subcyc=1 sc_max/sy=0.698
+  pulloff_36c sc/sy=0.5 W*=1.0e-02: W_num/W_ad=1.0024 (ref=1.0000) err= +0.24% steps_d0(V_B)=90.97 subcyc=1 sc_max/sy=2.209
+  pulloff_36c sc/sy=1.0 W*=1.0e-04: W_num/W_ad=1.4170 (ref=1.0060) err=+41.70% steps_d0(V_B)=0.45 subcyc=5 sc_max/sy=0.221
+  pulloff_36c sc/sy=1.0 W*=3.0e-04: W_num/W_ad=1.2014 (ref=1.0035) err=+20.14% steps_d0(V_B)=1.36 subcyc=3 sc_max/sy=0.383
+  pulloff_36c sc/sy=1.0 W*=1.0e-03: W_num/W_ad=1.1058 (ref=1.0019) err=+10.58% steps_d0(V_B)=4.55 subcyc=2 sc_max/sy=0.698
+  pulloff_36c sc/sy=1.0 W*=1.0e-02: W_num/W_ad=1.0215 (ref=1.0004) err= +2.15% steps_d0(V_B)=45.49 subcyc=1 sc_max/sy=2.209
+  perimeter_stretch: P0=0.188496 stadium=0.204204 (+8.33%) ellipse=0.211828 (+12.38%)
+
+[8] Q8-Q9: LAMBDA TABLE & PUBLIC-REPO HYGIENE SWEEP
+  A_C36_MU50_DT36: U_el_rel=2.498194e-06 L_c_jn=0.049197 Lambda/W*=47.2629
+    W*=1.0e-04: Lambda=0.00473
+    W*=3.0e-04: Lambda=0.01418
+    W*=1.0e-03: Lambda=0.04726
+    W*=3.0e-03: Lambda=0.14179
+    W*=1.0e-02: Lambda=0.47263
+  hygiene scripts/coating_mpm_stage3a.py: {}
+  hygiene scripts/test_coating_stage3a0_amendment_and_contact.py: {}
+  hygiene docs/reviews/coating_stage3a0_disposition_20261209.md: {}
+  hygiene docs/reviews/coating_stage3a1_prereg_draft_20261209.md: {'sha_placeholder': 2}
+  hygiene docs/reviews/agy_coat3a1_request_20261209.md: {}
+  hygiene docs/collab/agy_to_claude/20261209-0610_coat3a0-disposition.md: {'sha_placeholder': 1}
+  hygiene docs/collab/agy_to_claude/20261209-0750_coat3a0-amendment-and-3a1-draft.md: {'sha_placeholder': 6}
+
+ALL_CHECKS_DONE
