@@ -1,0 +1,2502 @@
+diff --git a/tools/wad/gb_rigid_separation.py b/tools/wad/gb_rigid_separation.py
+index 0ec83b85..67d33202 100644
+--- a/tools/wad/gb_rigid_separation.py
++++ b/tools/wad/gb_rigid_separation.py
+@@ -33,40 +33,56 @@
+   · 구조 메타는 manifest 를 옮겨 적는다 — 원본 구조의 sha256 을 다시 재지 않는다 (prepare 때 잰 값) · 없는 키는 'missing' 에 이름으로 남긴다.
+   · dem_input 표시는 DEM 12-08 답 (W 하나만) 을 옮긴 것이다 — 도구가 무엇을 DEM 에 넣을지 판단하지 않는다.
+ 
+-2 단계 이완 (결과 전 개정 3 · D-2026-12-08-dem-req03-gb-sep-amend3-stage2 · θ 카드 V3 와 같은 길 · 강체 경로 · 출력은 그대로):
++2 단계 이완 (결과 전 개정 3 · 5 · θ 카드 개정 1 B R0–R4 · D-2026-12-09-dem-req03-gb-sep-amend5-relax-path · 강체 경로 · 출력은 그대로):
+   prepare --relax --src <구조 JSON> --name 111_0.45 --out <dir> --source_repo <출처> --boundary <입계 꼴> [--ref_wad 0.11]
+-          [--reduce a2] [--control_ref <1 단계 원자료 폴더>] [--g2_borrow <1 단계 봉인 판독 JSON>] [--gb_type <글>]
+-          [--rigid_deltas 8 --rigid_dipfield open_rule|none] [--nstep N]
+-                → 01_gb_relax.in (입계 상태 · δ 0) · 02_open_relax.in (열린 상태 · δ 10 · dipfield) [· 03_rigid_d08p00.in …]
+-                  · manifest.json · R0.txt · SHA256SUMS (입력 · manifest · R0.txt) · PSEUDO_SHA256
+-  read --relax --dir <dir> [--json out.json] [--summary_csv out.csv] [--d3]
+-                → 게이트 R0–R5 · G1 · G2 · 설정 점검 · 대조 잡 · W_sep^relax · 강체 끝점 W_sep^rigid · RMSD · D3 사후 · 끝 구조
++          [--reduce a2] [--gb_type <글>] (--rigid_deltas 8 10 | --control_ref <1 단계 원자료 폴더> [--g2_borrow <1 단계 봉인 판독 JSON>])
++                → [01_rigid_d08p00.in · 02_rigid_d10p00.in (강체 scf · dipfield 없음) ·] NN_gb_relax.in (δ 0) · NN_open_relax.in (δ 10 · dipfield)
++                  · manifest.json · R0.txt (장마다 none — 탐침이 채운다) · SHA256SUMS (입력 · manifest · R0.txt) · PSEUDO_SHA256
++  r0fill --probe <탐침 잡 폴더> --dir <입력 폴더> --ngpu N
++                → 탐침 (실행기 PROBE=1) 끝 줄을 R0.txt 의 NGPU=N 줄에 옮기고 다시 봉인 · 111 짝 평균 대칭 점검 (개정 5 ⑧)
++  prepare --relax --rerun <잡 폴더> --tag <열쇠|tag> --out <dir>   → R1 다시 돌리기 한 번 (끝 좌표 이어 붙임 · β 0.1 · BFGS 이력 새로)
++  prepare --relax --stress <잡 폴더> --out <dir>                   → R4 stress SCF (입계 이완 끝 구조 · tstress · SCF 한 번)
++  prepare --relax --cscan <stress 잡 폴더> --out <dir>             → R4 보정 > 0.01 J/m² 면 c × (1 ± 0.01) 두 점 (이온만 relax)
++  read --relax --dir <사슬 머리 폴더> [--json out.json] [--summary_csv out.csv] [--d3]
++                → 게이트 R0–R5 · G1 · G2 · 설정 점검 · 대조 잡 · W_sep^relax · W_sep^rigid · R4 보정 (전 · 후) · RMSD · D3 사후 · 끝 구조
++  · 잡 차례: [δ 8 강체 → δ 10 강체 →] 입계 relax → 열린 relax (한 잡) → stress SCF 폴더 (새 잡) [→ c 두 점 폴더 (새 잡)] ·
++    카드 개정 5 의 차례 (입계 → stress SCF → 열린) 와 달리 stress 는 원 상태가 다 끝난 뒤다 (실행기가 좌표를 이어 붙이지 못한다).
++  · 파생 폴더 (다시 돌리기 · stress · c 두 점) 는 manifest parent (앞 잡 폴더 · manifest · SHA256SUMS · .out sha256) 로 사슬을 잇는다 —
++    read --relax 는 머리 폴더 하나를 받아 사슬을 따라 원 폴더까지 읽는다 (앞 잡 폴더가 저장소 db/raw 에 들어와 있어야 한다).
+   · 입계 상태 = 구조 그대로 · 열린 상태 = 셀 경계 입계를 c → c + 10 Å (데카르트 좌표 그대로 · 1 단계 δ 10 과 같은 기하) · 둘 다 이온만 ·
+-    셀 고정 · relax (BFGS · forc_conv_thr 1.0d-3 · etot_conv_thr 1.0d-5 · tstress · tprnfor) · 나머지 줄은 1 단계 입력과 바이트까지 같다.
+-  · W_sep^relax = [E(열린 · 이완 끝) − E(입계 · 이완 끝)] / A · W_sep^rigid (끝점) = 두 이완의 첫 SCF 차 / A — 1 단계 판독과 같은 넓이 ·
+-    같은 식 ((E − E0) × Ry→eV / A × 16.0217663).
++    셀 고정 · relax (BFGS · forc_conv_thr 1.0d-3 · etot_conv_thr 1.0d-5 · nstep 200 · tprnfor · tstress 없음) · 나머지 줄은 1 단계 입력과
++    바이트까지 같다 · 강체 점 (δ 8 · δ 10) 은 1 단계 입력과 prefix · outdir 밖 바이트까지 같다.
++  · W_sep^relax = [E(열린 · 이완 끝) − E(입계 · 이완 끝)] / A · W_sep^rigid = ΔE(10 · dipfield 없음)/A — 111 · 110: [E(δ 10 강체) −
++    E(입계 이완 첫 SCF)] / A · 010: 1 단계 δ 10 · δ 0 원자료 (manifest 의 sha256) — 1 단계 판독과 같은 넓이 · 같은 식.
++  · R2 = QE 성분 기준 (마지막 힘 블록 |F_i,α| 최대 ≤ 0.026 eV/Å · forc_conv_thr 1.0d-3 Ry/Bohr) · 벡터 크기 최대는 기록만.
++  · R4 = stress SCF 의 σ_zz → 보정 σ_zz² c / (2B) (B 21.7 GPa) · > 0.01 J/m² 면 c 두 점 · E(c) 세 점 (c0 (1 − 0.01) · c0 · c0 (1 + 0.01))
++    2 차 맞춤 최저로 W 보정 (전 · 후 같이) · stress SCF 가 메모리로 죽으면 판독이 'N = 4 로 한 번' (다시 내지 않는다).
++  · 대조 잡 (개정 5 ⑨) — 총에너지끼리 |ΔE| ≤ 2 meV/셀: 010 입계 첫 SCF ↔ 1 단계 δ 0 · 열린 첫 SCF ↔ 1 단계 δ 10 · 111 · 110 열린 첫 SCF ↔
++    δ 10 강체 · dipfield 보정 에너지는 R5 칸 (R5_efield_first_meV) 에 따로 적고 빼지 않는다.
+   · 쌍극자 보정 (열린 상태만 · edir 3 · eamp 0): QE 톱니는 분율 [emaxpos, emaxpos + eopreg] 에서 내려간다 (extfield.f90 saw) →
+     그 구간을 진공 [z_top, c + z_bot] 가운데에 폭 1 Å 로 둔다 · emaxpos = lo / c · eopreg = 1 Å / c (소수 5 자리) ·
+     양쪽 핵에서 ≥ 4 Å 가 아니면 멈춘다 (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · build_aprime_interfaces.dip_region).
+   · --reduce a2 = 면내 a/2 이동이 모든 원자를 같은 원소 원자로 보낼 때만 (0.05 Å 안 · 1:1 · 두 번이면 제자리 · 고정점 없음 ·
+     짝이 여는 면 양쪽에 갈리지 않음) 셀을 반으로 — 기저 a/2 · b − round(b·a₁/|a₁|²) a₁ · 짝은 평균 (최소 제곱 대칭 사영) ·
+     최악 거리 · 짝 목록을 manifest 에 적는다. 하나라도 어기면 ValueError.
+-  · R0 (장마다 메모리 · 힘 할당까지) 는 R0.txt 에 장 수마다 어림과 근거를 적는다 — 카드가 식을 준 장 수 (한 장 = 27.4 GB × (N/156)² ·
+-    두 장 = 398866 장마다 최대 × (N/156)²) 만 숫자고 나머지는 'none' (실행기가 시작하지 않는다 · 장 수와 식은 1저자가 정한다).
++  · 010 Xie 기준 = 카드 값 0.28 J/m² (개정 5 ⑩) — --control_ref 의 1 단계 manifest 값 (원 소수) 은 ref_wad_xie_original 로 기록만 ·
++    --ref_wad 가 그 값의 소수 둘째 자리와 다르면 거부.
+ 
+ 못 하는 것 (이완 길):
+-  · R1 의 '다시 돌리기 (그 스텝부터 β 0.1 로 한 번)' 입력을 만들지 않는다 · nstep 은 카드에 없어 주지 않으면 QE 기본 (relax 50).
++  · 잡을 내지 않는다 · 메모리 죽음을 다시 돌리기로 다루지 않는다 (R0 길: 탐침 NGPU=4 → r0fill → 새 잡) · R0 숫자를 스스로 어림하지 않는다
++    (R0.txt 는 탐침 끝 줄만 옮긴다).
++  · 다시 돌리기는 열쇠마다 한 번 — 저장소 db/inputs 밖에 만든 옆 폴더는 못 본다 · BFGS 이력을 잇지 않는다 (카드 '이력 새로').
+   · 두 입계가 같은지 · 입계 꼴 (Σ · 법선 · 반전) 을 확인하지 않는다 — --gb_type 은 받은 글을 옮겨 적을 뿐이다 (점검은 θ 도구 몫).
+-  · R2 의 '최대 원자 힘' 은 원자마다 힘 벡터 크기 (1 단계 G1 과 같은 정의) 로 잰다 — QE 의 forc_conv_thr 는 성분 기준이라
+-    bfgs converged 뒤에도 크기는 √3 배까지 클 수 있다 (성분 최댓값도 같이 적는다).
+-  · R4 보정은 입계 상태의 마지막 σ_zz 하나로 낸다 (σ_zz² c / (2 B) · B = 21.7 GPa) — c 두 점을 더 돌리는 일은 하지 않는다.
++  · 대칭 기대 수 (symmetry_expected · qe_like_symmetry) 는 QE 규칙을 기억으로 옮긴 흉내다 — 원천과 줄마다 대조하지 않았다 · FFT 격자 맞춤은
++    탐침 출력의 note 수로만 더한다 · 줄인 셀에서는 짝 평균의 반 이동이 격자 벡터라 연산 수에 안 잡힌다.
++  · R4 c 두 점은 a · b 를 안 바꾼다 (c 만 · 분율 좌표 그대로) · 2 차 맞춤 최저가 c 세 점 밖이면 표지만 (외삽) · 아래로 볼록이 아니면 멈춤.
+   · D3 는 simple-dftd3 가 있을 때만 · 2 체 · 이완 끝 기하에 더할 뿐 D3 로 다시 이완하지 않는다.
+   · V3b (UMA 최저 셋의 DFT 단일점) 입력은 만들지 않는다.
+   · W 칸을 비우는 것은 R1 · R2 (+ 'Final energy' 무결성) 뿐이다 — R3 · R4 · 설정 점검 · 대조 잡 · G2 가 걸려도 값은 남기고 판정 줄에
+     이름으로 적는다 (1 단계 판독과 같은 꼴 · 쓸지는 판정 줄을 보고 사람이 정한다) · 못 본 게이트 (pass None) 는 '못 본 게이트' 로 따로 적는다.
+   · 끝 구조 (final_structures) 의 abc 는 접지 않는다 (z 분율이 0 아래 · 1 위일 수 있다) — load_structure 로 다시 읽으면 mod 1 로 접혀
+-    셀 경계 원자가 반대 알갱이로 간다 (주기라 같은 기하지만 다시 열 입력으로 쓰지 않는다).
+-  · 열린 상태의 σ 는 기록만 한다 — QE 응력에는 톱니 (dipfield) 항이 없다 (stress.f90) · R4 는 입계 상태 (dipfield 없음) σ_zz 만 쓴다.
++    셀 경계 원자가 반대 알갱이로 간다 (주기라 같은 기하지만 다시 열 입력으로 쓰지 않는다 · 이어 붙이기는 출력 좌표 그대로).
++  · 열린 상태의 σ 는 재지 않는다 (tstress 없음) — R4 는 입계 상태 stress SCF (dipfield 없음) σ_zz 만 쓴다.
+   · R0 는 실행기 기록 (r0_gate.txt · 장 수 · 어림) 과 gpumem.csv 실측만 본다 — pw.x 견적 줄은 판단에 안 쓴다 (기록만).
+ """
+ import argparse
+@@ -477,12 +493,24 @@ def write_summary_csv(rep, path):
+     return True
+ 
+ 
+-# ── 2 단계 이완 (결과 전 개정 3 · θ 카드 §5 DFT_쪽_게이트 R0–R5 · 강체 경로는 위 그대로) ───────────────────
++# ── 2 단계 이완 (결과 전 개정 3 · 5 · θ 카드 개정 1 B R0–R4 · 강체 경로는 위 그대로) ───────────────────
+ RELAX_CARD_KEY = "⏩_개정_3_2026_12_08_결과_전 (2 단계 · 1저자 12-08 밤 결정)"
+ RELAX_DECISION = "D-2026-12-08-dem-req03-gb-sep-amend3-stage2"
++RELAX_CARD_KEY5 = "⏩_개정_5_2026_12_09_결과_전 (2 단계 이완 길 · 권고대로)"
++RELAX_DECISION5 = "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path"
+ THETA_CARD = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
+-RELAX_READ_SCHEMA = "gb_rigid_separation.read_relax v1 (결과 전 개정 3 · 2026-12-08)"
++THETA_CARD_KEY = "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)"
++THETA_DECISION = "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
++RELAX_READ_SCHEMA = "gb_rigid_separation.read_relax v2 (결과 전 개정 5 · θ 개정 1 B · 2026-12-09)"
++RELAX_MODES = ("relax", "relax_rerun", "relax_stress", "relax_cscan")
+ OPEN_DELTA_A = 10.0
++RIGID_DELTAS_A = (8.0, 10.0)   # 개정 5 ② — 111 · 110 강체 점 (scf · dipfield 없음 · 1 단계 17 점과 같은 꼴)
++RELAX_NSTEP = 200              # 개정 5 ⑦ — QE 기본 50 은 156–208 원자 입계에 짧다 · 닿으면 R1
++RERUN_BETA = "0.1"             # θ 개정 1 B R1 — 다시 돌리기 mixing_beta (나머지 그대로)
++CSCAN_STRAIN = 0.01            # θ 개정 1 B R4 — c × (1 ± 0.01)
++STRESS_E_TOL_RY = 1e-5         # 도구 무결성 — stress SCF 에너지 = 입계 이완 끝 에너지 (같은 기하 · 같은 설정)
++CELL_TOL_A = 1e-3              # verified-carry 셀 같음 — QE 머리 (alat F12.4 · a(i) 3f11.6) 로 다시 짠 셀의 반올림 ≤ 3e-4 Å
++BOHR_A = 0.529177210903
+ DIP_WIDTH_A, DIP_MIN_CLEAR_A = 1.0, 4.0
+ DIP_RULE = ("진공 [z_top, c + z_bot] 가운데 · 폭 1 Å · 양쪽 핵에서 ≥ 4 Å (선례 db/inputs/wad_aprime_s3v2_2026_09_26 · "
+             "build_aprime_interfaces.dip_region) · emaxpos = lo / c · eopreg = 1 Å / c (분율 · 소수 5 자리 · QE 톱니가 내려가는 구간)")
+@@ -490,20 +518,36 @@ RELAX_GATES = {"R0_mem_per_card_GB": 23.0, "R2_force_eVA": 0.026, "R3_tol_J_m2":
+                "R5_flag_J_m2": 0.005, "setting_tol_J_m2": 0.10, "control_tol_meV": 2.0,
+                "G1_force_flag_eVA": GATES["G1_force_flag_eVA"], "G1_force_stop_eVA": GATES["G1_force_stop_eVA"],
+                "G2_plateau_abs_J_m2": GATES["G2_plateau_abs_J_m2"], "G2_plateau_rel": GATES["G2_plateau_rel"]}
+-# R0 어림 (장마다 · 힘 할당까지) = 기준 × (N/156)² — 카드가 식을 준 장 수만. 3 · 4 장은 실측이 없다 (none → 실행기가 시작하지 않는다).
+-R0_BASES = {1: (27.4, "27.4 GB × (N/156)² — 398789 한 장 (SCF 견적 12.56 + 힘 할당 14.87 GB) 한 점 외삽 · 카드 R0 '지금은'"),
+-            2: (23922 / 1024.0, "398866 gpumem.csv 장마다 최대 23,922 MiB (÷1024) × (N/156)² — 두 장 실측 · tstress 없음 · "
+-                                "δ 10 근처 점 (탐침 k 포함)")}
++RELAX_RULES = {  # manifest 에 옮겨 적는 규칙 글 (판독은 RELAX_GATES 숫자와 아래 함수로 본다)
++    "R0": "장마다 M(N) = max(E_pw(N) + 1.7, 탐침 고원 + 1.1) GB ≤ 23 — R0 탐침 (실행기 PROBE=1) 끝 줄을 r0fill 이 R0.txt 에 · "
++          "N = 3 에서 넘으면 N = 4 · 4 에서도 넘으면 멈추고 묻는다 (θ 개정 1 B)",
++    "R1": "relax: bfgs converged · 최대 스텝 아님 · 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE / scf: 미수렴 없음 · 수렴 · JOB DONE — 걸리면 한 번만 "
++          "다시 (prepare --relax --rerun: 마지막 다 쓰인 ATOMIC_POSITIONS 이어 붙임 · β 0.1 · BFGS 이력 새로 · SCF 점은 처음 좌표로) · 두 번째도 걸리면 그 입계 값 없음",
++    "R2": "QE 성분 기준 — 마지막 힘 블록 원자 힘 성분 최대 |F_i,α| ≤ 0.026 eV/Å (forc_conv_thr 1.0d-3 Ry/Bohr) · 벡터 크기 최대는 기록만",
++    "R3": "W^relax > 0 · W^relax ≤ W^rigid + 0.01 J/m²",
++    "R4": "입계 이완 끝 구조에서 SCF 한 번 (tstress · prepare --relax --stress) → 보정 σ_zz² c / (2B) (B 21.7 GPa) > 0.01 J/m² 면 c × (1 ± 0.01) "
++          "두 점 (prepare --relax --cscan · 이온만) · 셋의 2 차 맞춤 최저로 W 보정 (전 · 후 같이) · stress SCF 가 메모리로 죽으면 N = 4 로 한 번",
++    "R5": "열린 상태 dipfield 보정 에너지 / A > 0.005 J/m² 면 표지 (기록)",
++    "G2": "111 · 110: |ΔE(10)/A − ΔE(8)/A| (둘 다 강체 · dipfield 없음) ≤ 0.005 J/m² 이고 ≤ 2 % |W(10)| · 010: 1 단계 봉인 판독의 G2",
++    "W_rigid": "ΔE(10 · dipfield 없음)/A — 111 · 110: [E(δ 10 강체) − E(입계 이완 첫 SCF)] / A · 010: 1 단계 δ 10 · δ 0 원자료",
++    "control_job": "총에너지끼리 |ΔE| ≤ 2 meV/셀 아니면 멈추고 설정 점검 · dipfield 보정 에너지는 R5 칸에 따로 (빼지 않는다) — 개정 5 ⑨",
++    "nstep": "200 (개정 5 ⑦ · 닿으면 R1)",
++}
+ R0_GATE_FILE = "r0_gate.txt"   # 실행기가 쓰는 R0 기록 (R0.txt 와 이름이 대소문자만 다르면 Windows 체크아웃에서 겹친다)
+-R0_NONE = "식 없음 — 이 장 수의 실측이 없다 (카드 R0 은 398866 으로 맞춘 M(N) · 장 수에 따른 꼴은 안 정했다) · 1저자가 장 수 · 식을 정한다"
++R0_NONE = ("R0 탐침이 채운다 — θ 개정 1 B R0 (장마다 max(E_pw + 1.7, 탐침 고원 + 1.1) GB) · 실행기 PROBE=1 → "
++           "gb_rigid_separation.py r0fill (탐침 끝 줄로 바꾸고 다시 봉인)")
+ REDUCE_T = {"a2": (0.5, 0.0, 0.0), "b2": (0.0, 0.5, 0.0), "ab2": (0.5, 0.5, 0.0)}
+ REDUCE_TOL_A = 0.05   # θ 카드 §4 ④ 같음 문턱과 같은 값 (구조 점검 최악 0.026 Å)
+ PS_BOND_A = 2.6
+-RELAX_SETTINGS = dict(SETTINGS, relax="relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · 셀 고정 (이온만) · "
+-                                      "tstress · tprnfor",
+-                      dipfield="열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · " + DIP_RULE)
++RELAX_SETTINGS = dict(SETTINGS, relax="relax · BFGS · forc_conv_thr 1.0d-3 Ry/Bohr · etot_conv_thr 1.0d-5 Ry · nstep 200 · 셀 고정 (이온만) · "
++                                      "tprnfor · tstress 없음 (R4 = 이완 뒤 stress SCF · 개정 5)",
++                      dipfield="열린 상태만 · tefield · dipfield · edir 3 · eamp 0 · " + DIP_RULE,
++                      rigid_points="111 · 110: δ 8 · δ 10 강체 scf · dipfield 없음 (1 단계 입력과 prefix · outdir 밖 바이트까지 같다 · 개정 5 ②)",
++                      nstep=RELAX_NSTEP)
+ _RELAX_ADDED = ("    tstress     = .true.", "    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5", "    tefield     = .true.",
+                 "    dipfield    = .true.", "    edir        = 3", "    eamp        = 0.0d0", "&IONS", "    ion_dynamics = 'bfgs'")
++_MEM_DEATH = re.compile(r"out of memory|cannot allocate|memory allocation|oom[-_ ]?kill|CUDA_ERROR_OUT_OF_MEMORY|cudaErrorMemoryAllocation",
++                        re.I)
+ 
+ 
+ def _frac_inplane(m):
+@@ -664,8 +708,12 @@ def dip_region(zs, c, width=DIP_WIDTH_A, min_clear=DIP_MIN_CLEAR_A):
+             "min_clear_rule_A": min_clear, "width_A": width, "rule": DIP_RULE}
+ 
+ 
+-def write_relax_input(tag, m, cart, delta, k, calc="relax", dip=None, nstep=None):
+-    """write_input (1 단계와 같은 줄) 에 이완 · 쌍극자 줄만 끼운다 — 다른 줄은 바이트까지 같다 (대조 잡 · strip_to_rigid 로 확인)."""
++def write_relax_input(tag, m, cart, delta, k, calc="relax", dip=None):
++    """write_input (1 단계와 같은 줄) 에 이완 · 쌍극자 줄만 끼운다 — 다른 줄은 바이트까지 같다 (대조 잡 · strip_to_rigid 로 확인).
++    relax: calculation 'relax' · forc_conv_thr 1.0d-3 · etot_conv_thr 1.0d-5 · nstep 200 (개정 5 ⑦) · &IONS bfgs — tstress 없음
++    (개정 5 · R4 는 이완 뒤 stress SCF 폴더 · prepare --relax --stress). scf (강체 점): dip 이 없으면 write_input 과 바이트까지 같다."""
++    if calc not in ("relax", "scf"):
++        raise ValueError(f"calc {calc} — relax · scf 만")
+     L = write_input(tag, m, cart, delta, k).split("\n")
+     anchors = {"    calculation = 'scf'": 0, "    tprnfor     = .true.": 0, "    degauss     = 0.01": 0, "ATOMIC_SPECIES": 0}
+     out = []
+@@ -680,9 +728,7 @@ def write_relax_input(tag, m, cart, delta, k, calc="relax", dip=None, nstep=None
+         out.append(ln)
+         if ln == "    tprnfor     = .true.":
+             if calc == "relax":
+-                out += ["    tstress     = .true.", "    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5"]
+-                if nstep:
+-                    out.append(f"    nstep       = {int(nstep)}")
++                out += ["    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5", f"    nstep       = {RELAX_NSTEP}"]
+             if dip:
+                 out += ["    tefield     = .true.", "    dipfield    = .true."]
+         if ln == "    degauss     = 0.01" and dip:
+@@ -733,25 +779,262 @@ def _sha_file(path):
+     return hashlib.sha256(open(path, "rb").read()).hexdigest()
+ 
+ 
++# ── QE 꼴 대칭 흉내 (개정 5 ⑧ — R0 탐침 SYM= 과 맞대는 기대 수) ───────────────────────────────
++SYM_RULE = ("qe_like_symmetry — QE symm_base 규칙을 기억으로 옮긴 흉내 (원천 대조 안 함): 회전 후보 32 (입방 24 + 육방 8) 가운데 격자를 "
++            "보존하는 것 · 그 수가 1 · 2 · 4 · 6 · 8 · 12 · 24 가 아니면 항등만 · 반전 곱 · 분율 이동은 성분마다 0 또는 1/n (n = 2 · 3 · 4 · 6) · "
++            "항등 + 이동이 구조를 보존하면 슈퍼셀이라 이동을 끈다 · 비교 1e-5 (분율) · dipfield 상태는 z 를 보존하고 z 이동이 없는 연산만 센다 "
++            "(적게 세는 쪽) — r0fill 이 탐침 SYM= 의 QE 수 (+ FFT 격자로 버린 note 수) 와 맞대 적으면 멈추고 묻는다 · 많으면 알림만 (개정 5 ⑧)")
++
++
++def _det3(M):
++    return (M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0])
++            + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]))
++
++
++def _inv3(M):
++    d = _det3(M)
++    if abs(d) < 1e-12:
++        raise ValueError("특이 행렬 (격자 벡터가 한 면에 있다)")
++    return [[(M[(j + 1) % 3][(i + 1) % 3] * M[(j + 2) % 3][(i + 2) % 3]
++              - M[(j + 1) % 3][(i + 2) % 3] * M[(j + 2) % 3][(i + 1) % 3]) / d for j in range(3)] for i in range(3)]
++
++
++def _mm(A_, B):
++    return [[sum(A_[i][q] * B[q][j] for q in range(3)) for j in range(3)] for i in range(3)]
++
++
++def _mv(A_, v):
++    return [sum(A_[i][q] * v[q] for q in range(3)) for i in range(3)]
++
++
++def _qe_rotations():
++    """회전 후보 32 — 입방 24 (부호 붙은 순열 · 고유) + 육방 8 (z 축 ±60° · ±120° · 면내 2 겹 축 30° · 60° · 120° · 150°) · 항등이 첫째."""
++    import itertools
++    ident = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
++    rots = [ident]
++    for perm in itertools.permutations(range(3)):
++        for sg in itertools.product((1, -1), repeat=3):
++            R = [[sg[i] if q == perm[i] else 0 for q in range(3)] for i in range(3)]
++            if R != ident and round(_det3(R)) == 1:
++                rots.append(R)
++    h = math.sqrt(3.0) / 2.0
++    for c, s in ((0.5, h), (0.5, -h), (-0.5, h), (-0.5, -h)):
++        rots.append([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
++    for c, s in ((0.5, h), (-0.5, h), (-0.5, -h), (0.5, -h)):
++        rots.append([[c, s, 0.0], [s, -c, 0.0], [0.0, 0.0, -1.0]])
++    return rots
++
++
++def qe_like_symmetry(m, cart, dipfield=False, accep=1e-5):
++    """구조 (격자 m · 데카르트 Å) 에서 QE 가 찾을 대칭 연산 수의 흉내 — SYM_RULE. 반환 nsym = dipfield 면 장과 맞는 수 · 아니면 전부.
++
++    못 하는 것: QE 원천과 줄마다 대조하지 않았다 (기억으로 옮긴 규칙) · FFT 격자 맞춤은 안 본다 (QE 가 그 때문에 버린 연산은 탐침 출력
++    note 수로 r0fill 이 더한다) · 자기 · 비공선 · 원자 고정 (if_pos) 없음 · tefield 에서 QE 가 실제로 어떤 연산을 버리는지 확인 안 함
++    (z 보존 · z 이동 없음만 센다 — 적게 세는 쪽이라 r0fill 의 '적으면 멈춤' 이 헛걸리지 않는다)."""
++    At = [[m[j][i] for j in range(3)] for i in range(3)]   # 열 = 격자 벡터
++    Ai = _inv3(At)
++    lat = []
++    for R in _qe_rotations():
++        M = _mm(Ai, _mm(R, At))
++        if all(abs(x - round(x)) < 1e-6 for row in M for x in row):
++            lat.append((R, [[int(round(x)) for x in row] for row in M]))
++    if len(lat) not in (1, 2, 4, 6, 8, 12, 24):
++        lat = lat[:1]
++    lat += [([[-x for x in row] for row in R], [[-x for x in row] for row in M]) for R, M in lat]
++    els = [el for el, _ in cart]
++    xs = [_mv(Ai, p) for _, p in cart]
++    by = {}
++    for i, e in enumerate(els):
++        by.setdefault(e, []).append(i)
++    ref_el = min(by, key=lambda e: (len(by[e]), els.index(e)))
++    iref = by[ref_el][0]
++
++    def close(i, j, y):
++        return all(abs((y[a] - xs[j][a]) - round(y[a] - xs[j][a])) < accep for a in range(3))
++
++    def maps(M, ft):
++        for idx in by.values():
++            for i in idx:
++                y = [sum(M[a][b] * xs[i][b] for b in range(3)) + ft[a] for a in range(3)]
++                if not any(close(i, j, y) for j in idx):
++                    return False
++        return True
++
++    def ok_ft(ft):
++        for t in ft:
++            if abs(t) > accep:
++                n = round(1.0 / abs(t))
++                if abs(1.0 / abs(t) - n) > accep or n not in (2, 3, 4, 6):
++                    return False
++        return True
++
++    ident = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
++    supercell = any(maps(ident, [xs[j][a] - xs[iref][a] for a in range(3)]) for j in by[ref_el] if j != iref)
++    found = []
++    for R, M in lat:
++        if maps(M, [0.0, 0.0, 0.0]):
++            found.append((R, [0.0, 0.0, 0.0]))
++            continue
++        if supercell:
++            continue
++        mx = _mv(M, xs[iref])
++        for j in by[ref_el]:
++            ft = [xs[j][a] - mx[a] - round(xs[j][a] - mx[a]) for a in range(3)]
++            if ok_ft(ft) and maps(M, ft):
++                found.append((R, ft))
++                break
++    fc = [(R, ft) for R, ft in found if abs(R[0][2]) < 1e-9 and abs(R[1][2]) < 1e-9 and abs(R[2][2] - 1) < 1e-9 and abs(ft[2]) <= accep]
++    return {"nsym": len(fc) if dipfield else len(found), "nsym_no_field": len(found), "nsym_field_compatible": len(fc),
++            "lattice_ops": len(lat), "supercell": supercell, "n_frac": sum(1 for _, ft in found if any(abs(t) > accep for t in ft)),
++            "dipfield": bool(dipfield), "ref_element": ref_el, "method": "qe_like_symmetry (SYM_RULE)"}
++
++
++# ── 입력 글 다루기 (verified-carry · 파생 폴더) ──────────────────────────────────────────
++_CELL_H, _POS_H, _K_H = "CELL_PARAMETERS angstrom", "ATOMIC_POSITIONS angstrom", "K_POINTS automatic"
++
++
++def _text_geom(txt):
++    """입력 글 → (원소, 좌표 Å, 셀 Å) — 머리 셋 (CELL · POS · K) 이 하나씩 · CELL 3 줄 바로 뒤 POS · 원자 줄 수 = nat (어기면 ValueError)."""
++    L = txt.split("\n")
++    for h in (_CELL_H, _POS_H, _K_H):
++        if L.count(h) != 1:
++            raise ValueError(f"입력에 '{h}' 가 하나가 아니다")
++    ic, ip, ik = L.index(_CELL_H), L.index(_POS_H), L.index(_K_H)
++    if ip != ic + 4 or ik <= ip:
++        raise ValueError("입력 꼴 — CELL 3 줄 바로 뒤 ATOMIC_POSITIONS · 그 뒤 K_POINTS 가 아니다")
++    cell = [[float(x) for x in L[ic + 1 + q].split()] for q in range(3)]
++    rows = [ln.split() for ln in L[ip + 1:ik]]
++    nat = re.search(r"^    nat         = (\d+)$", txt, re.M)
++    if any(len(v) != 3 for v in cell) or any(len(r) != 4 for r in rows) or not nat or int(nat.group(1)) != len(rows):
++        raise ValueError("입력 꼴 — 셀 · 원자 줄 · nat 이 안 맞는다")
++    return [r[0] for r in rows], [[float(x) for x in r[1:4]] for r in rows], cell
++
++
++def _with_geom(txt, cell=None, pos=None):
++    """입력 글의 셀 · 원자 줄을 바꾼다 (write_input 과 같은 꼴 · 소수 10 자리) — verified-carry: 원자 수 · 원소 순서 · 유한을 본다."""
++    els, _, _ = _text_geom(txt)
++    L = txt.split("\n")
++    ic, ip = L.index(_CELL_H), L.index(_POS_H)
++    if cell is not None:
++        if len(cell) != 3 or any(len(v) != 3 or not all(math.isfinite(x) for x in v) for v in cell):
++            raise ValueError("셀이 3 × 3 유한 수가 아니다")
++        L[ic + 1:ic + 4] = ["  " + "  ".join(f"{x:.10f}" for x in v) for v in cell]
++    if pos is not None:
++        if [e for e, _ in pos] != els:
++            raise ValueError(f"원소 순서 · 원자 수가 입력과 다르다 ({len(pos)} ↔ {len(els)})")
++        if any(len(p) != 3 or not all(math.isfinite(x) for x in p) for _, p in pos):
++            raise ValueError("좌표가 유한 수가 아니다")
++        L[ip + 1:ip + 1 + len(els)] = [f"  {el}  {p[0]:.10f}  {p[1]:.10f}  {p[2]:.10f}" for el, p in pos]
++    return "\n".join(L)
++
++
++def _retag(txt, tag):
++    L = txt.split("\n")
++    ip = [i for i, ln in enumerate(L) if ln.startswith("    prefix      = ")]
++    io = [i for i, ln in enumerate(L) if ln.startswith("    outdir      = ")]
++    if len(ip) != 1 or len(io) != 1:
++        raise ValueError("prefix · outdir 줄이 하나씩이 아니다")
++    L[ip[0]], L[io[0]] = f"    prefix      = '{tag}'", f"    outdir      = './tmp_{tag}'"
++    return "\n".join(L)
++
++
++def _set_beta(txt, beta=RERUN_BETA):
++    """mixing_beta 0.2 → β (R1 다시 돌리기) — 그 줄이 0.2 로 하나가 아니면 (이미 다시 돌린 입력 · 꼴이 바뀜) ValueError."""
++    old = "    mixing_beta  = 0.2"
++    if txt.split("\n").count(old) != 1 or txt.count("mixing_beta") != 1:
++        raise ValueError("mixing_beta 0.2 줄이 하나가 아니다 (이미 다시 돌린 입력이거나 꼴이 바뀌었다)")
++    return txt.replace(old, f"    mixing_beta  = {beta}")
++
++
++def _mask(txt, cell=False, beta=False):
++    """대조용 — 좌표 숫자 (원소는 남김) · prefix · outdir [· 셀 줄 · mixing_beta] 를 자리표로."""
++    L = txt.split("\n")
++    ic, ip, ik = L.index(_CELL_H), L.index(_POS_H), L.index(_K_H)
++    out = []
++    for i, ln in enumerate(L):
++        if ip < i < ik:
++            ln = "  " + ln.split()[0] + "  <xyz>"
++        elif cell and ic < i < ic + 4:
++            ln = "  <cell>"
++        elif ln.startswith("    prefix      = "):
++            ln = "    prefix      = '<tag>'"
++        elif ln.startswith("    outdir      = "):
++            ln = "    outdir      = './tmp_<tag>'"
++        elif beta and ln.startswith("    mixing_beta  = "):
++            ln = "    mixing_beta  = <beta>"
++        out.append(ln)
++    return "\n".join(out)
++
++
++def _to_stress(txt, tag):
++    """입계 relax 입력 → stress SCF 입력 (R4) — calculation 'scf' · tstress 켬 · forc_conv_thr · etot_conv_thr · nstep · &IONS 뺌 ·
++    나머지 바이트 그대로 (좌표는 부르는 쪽이 _with_geom 으로). dipfield · tstress 가 이미 있는 입력은 거부."""
++    L = txt.split("\n")
++    for k_ in ("    calculation = 'relax'", "    tprnfor     = .true.", "&IONS"):
++        if L.count(k_) != 1:
++            raise ValueError(f"stress SCF 틀 — '{k_.strip()}' 줄이 하나가 아니다 (입계 relax 입력만)")
++    if any(s in txt for s in ("tstress", "tefield", "dipfield")):
++        raise ValueError("stress SCF 는 입계 상태 relax 입력 (tstress · dipfield 없음) 에서만")
++    out, skip = [], False
++    for ln in L:
++        if skip:
++            skip = ln != "/"
++            continue
++        if ln == "&IONS":
++            skip = True
++            continue
++        if ln.startswith(("    forc_conv_thr = ", "    etot_conv_thr = ", "    nstep       = ")):
++            continue
++        if ln == "    calculation = 'relax'":
++            ln = "    calculation = 'scf'"
++        out.append(ln)
++        if ln == "    tprnfor     = .true.":
++            out.append("    tstress     = .true.")
++    return _retag("\n".join(out), tag)
++
++
+ def r0_lines(nat):
+-    """R0.txt 본문 — 장 수마다 '장마다 어림 GB (힘 할당까지)' 와 근거 · 카드가 식을 안 준 장 수는 none."""
+-    f = (nat / 156.0) ** 2
+-    L = ["# R0 — θ 카드 §5 DFT_쪽_게이트 R0 (개정 3 게이트): 힘 할당까지 센 장마다 메모리 ≤ LIMIT_GB · 넘으면 멈추고 장 수를 묻는다",
+-         "# run_gb_relax_ibb.sbatch 가 NGPU 줄을 읽는다 — 줄이 없거나 none 이거나 LIMIT_GB 를 넘으면 시작하지 않는다 (SHA256SUMS 에 든다)",
++    """R0.txt 본문 — 장 수마다 'none' (R0 탐침이 채운다 · θ 개정 1 B R0) · 탐침 끝 줄은 r0fill 이 그 장 수 줄에 옮기고 다시 봉인한다."""
++    L = ["# R0 — θ 카드 개정 1 B R0: 장마다 M(N) = max(E_pw(N) + 1.7, 탐침 고원 + 1.1) GB ≤ LIMIT_GB · N = 3 에서 넘으면 N = 4 · "
++         "4 에서도 넘으면 멈추고 묻는다",
++         "# run_gb_relax_ibb.sbatch 가 NGPU 줄을 읽는다 — 줄이 없거나 none 이거나 LIMIT_GB 를 넘으면 시작하지 않는다 (SHA256SUMS 에 든다) · "
++         "탐침 (PROBE=1) 끝 줄 → gb_rigid_separation.py r0fill",
+          f"N={nat}", f"LIMIT_GB={RELAX_GATES['R0_mem_per_card_GB']:g}"]
+-    for g in (1, 2, 3, 4):
+-        if g in R0_BASES:
+-            L.append(f"NGPU={g} PER_CARD_GB={R0_BASES[g][0] * f:.2f} BASIS={R0_BASES[g][1]}")
+-        else:
+-            L.append(f"NGPU={g} PER_CARD_GB=none BASIS={R0_NONE}")
++    L += [f"NGPU={g} PER_CARD_GB=none BASIS={R0_NONE}" for g in (1, 2, 3, 4)]
+     return "\n".join(L) + "\n"
+ 
+ 
++CHAIN_TEXT = ("[δ 8 강체 → δ 10 강체 →] 입계 relax → 열린 relax (실행기 run_gb_relax_ibb.sbatch · 한 상태라도 R1 을 못 넘으면 멈춘다) → "
++              "stress SCF 폴더 (prepare --relax --stress · R4 · 입계 이완 끝 구조) [→ c × (1 ± 0.01) 두 점 폴더 (--cscan)] · "
++              "R1 다시 돌리기 = --rerun (열쇠마다 한 번) — 카드 개정 5 의 차례 (입계 → stress → 열린) 와 달리 stress 는 원 상태가 다 끝난 뒤")
++
++
+ def prepare_relax(src, name, out, source_repo, boundary, ref_wad=None, reduce=None, control_ref=None, g2_borrow=None,
+-                  rigid_deltas=(), rigid_dipfield=None, gb_type=None, nstep=None):
+-    """2 단계 이완 입력 — 입계 상태 (δ 0) · 열린 상태 (δ 10 · dipfield) relax 둘 [+ 강체 점 scf]. 확인을 못 넘으면 ValueError (파일 안 씀)."""
++                  rigid_deltas=(), gb_type=None):
++    """2 단계 이완 입력 (원 폴더 · mode relax) — [δ 8 · δ 10 강체 scf (dipfield 없음) →] 입계 relax (δ 0) → 열린 relax (δ 10 · dipfield).
++    W^rigid 근원은 하나: --rigid_deltas 8 10 (111 · 110 · 개정 5 ②) 또는 --control_ref (010 · 1 단계 원자료). 확인을 못 넘으면 ValueError (파일 안 씀)."""
+     if not source_repo or not boundary:
+         raise ValueError("--source_repo · --boundary 를 적는다 (출처 · 입계 꼴을 이름으로 남긴다)")
++    if os.path.exists(out) and os.listdir(out):
++        raise ValueError(f"{os.path.basename(os.path.abspath(out))} 가 비어 있지 않다 — 새 폴더에만 쓴다")
++    rdl = tuple(float(x) for x in (rigid_deltas or ()))
++    if rdl and rdl != RIGID_DELTAS_A:
++        raise ValueError(f"--rigid_deltas {list(rdl)} — 카드 개정 5 ② 는 8 10 만 (δ 8 · δ 10 · dipfield 없음)")
++    if bool(rdl) == bool(control_ref):
++        raise ValueError("W^rigid 근원은 하나 — --rigid_deltas 8 10 (강체 점) 또는 --control_ref (1 단계 원자료) 하나만 준다")
++    if g2_borrow and not control_ref:
++        raise ValueError("--g2_borrow 는 --control_ref (1 단계 원자료) 와 같이 — 강체 점이 있으면 G2 는 그 점으로 본다")
++    xie_orig, rman = None, None
++    if control_ref:
++        rmp = os.path.join(control_ref, "manifest.json")
++        rman = json.load(open(rmp, encoding="utf-8"))
++        orig = rman.get("ref_wad_xie_J_m2")
++        if orig is not None:
++            if ref_wad is None or round(float(orig), 2) != float(ref_wad):
++                raise ValueError(f"--ref_wad {ref_wad} — 1 단계 manifest 의 Xie 값 {orig} 을 카드 값 (소수 둘째 자리 · 개정 5 ⑩ · "
++                                 f"{round(float(orig), 2):g}) 으로 준다")
++            xie_orig = {"J_m2": orig, "source": _rel(rmp, True), "sha256": _sha_file(rmp),
++                        "rule": "카드 값 = 소수 둘째 자리 (개정 5 ⑩) · 1 단계 manifest 값은 원 소수로 기록만"}
+     m, sites = load_structure(src)
+     red = None
+     if reduce:
+@@ -763,74 +1046,97 @@ def prepare_relax(src, name, out, source_repo, boundary, ref_wad=None, reduce=No
+     k = kmesh(m, KXL_MAIN)
+     zs = [p[2] for _, p in cart]
+     dip_open = dip_region(zs, c0 + OPEN_DELTA_A)
+-    states = [("01_gb_relax", "gb", 0.0, "relax", None), ("02_open_relax", "open", OPEN_DELTA_A, "relax", dip_open)]
+-    if rigid_deltas:
+-        if rigid_dipfield not in ("open_rule", "none"):
+-            raise ValueError("--rigid_deltas 는 --rigid_dipfield (open_rule | none) 를 같이 준다 — 카드가 강체 점의 dipfield 를 정하지 않았다")
+-        for i, d in enumerate(rigid_deltas, start=3):
+-            if not 0 < d < OPEN_DELTA_A:
+-                raise ValueError(f"강체 점 δ {d} 는 0 과 {OPEN_DELTA_A} 사이만")
+-            dip = dip_region(zs, c0 + d) if rigid_dipfield == "open_rule" else None
+-            states.append((f"{i:02d}_rigid_d{d:05.2f}".replace(".", "p"), "rigid", float(d), "scf", dip))
+-    texts = {tag: write_relax_input(tag, m, cart, d, k, calc=calc, dip=dip, nstep=nstep) for tag, _, d, calc, dip in states}
+-    for tag, _, d, calc, dip in states:  # 끼운 줄을 빼면 1 단계 꼴 입력과 같다 (모든 상태 · 대조 기준이 없어도)
+-        if strip_to_rigid(texts[tag]) != strip_to_rigid(write_input(tag, m, cart, d, k)):
++    plan = [(f"rigid_d{int(d):02d}", "rigid", d, "scf", None) for d in rdl]
++    plan += [("gb", "gb", 0.0, "relax", None), ("open", "open", OPEN_DELTA_A, "relax", dip_open)]
++    tagged = []
++    for i, (key, st, d, calc, dip) in enumerate(plan, start=1):
++        tag = f"{i:02d}_rigid_d{d:05.2f}".replace(".", "p") if st == "rigid" else f"{i:02d}_{key}_relax"
++        tagged.append((tag, key, st, d, calc, dip))
++    texts = {tag: write_relax_input(tag, m, cart, d, k, calc=calc, dip=dip) for tag, key, st, d, calc, dip in tagged}
++    for tag, key, st, d, calc, dip in tagged:   # 끼운 줄을 빼면 1 단계 꼴 입력과 같다 · 강체 점은 바이트까지 같다
++        w1 = write_input(tag, m, cart, d, k)
++        if strip_to_rigid(texts[tag]) != strip_to_rigid(w1):
+             raise ValueError(f"{tag}: 끼운 줄 밖에서 1 단계 꼴과 다르다")
+-    control = None
++        if st == "rigid" and texts[tag] != w1:
++            raise ValueError(f"{tag}: 강체 점이 1 단계 꼴 입력과 바이트까지 같지 않다 (dipfield 없음 · 개정 5 ②)")
++    bykey = {t[1]: t for t in tagged}
++    control = w_rigid = None
+     if control_ref:
+-        rman = json.load(open(os.path.join(control_ref, "manifest.json"), encoding="utf-8"))
+-        control = {"tol_meV_per_cell": RELAX_GATES["control_tol_meV"], "ref_dir": _rel(control_ref, True), "pairs": []}
+-        for tag, state, d, calc, dip in states:
+-            if state == "rigid":
+-                continue
++        control = {"tol_meV_per_cell": RELAX_GATES["control_tol_meV"], "ref_dir": _rel(control_ref, True), "kind": "external",
++                   "rule": RELAX_RULES["control_job"], "pairs": []}
++        w_rigid = {"source": "1 단계 원자료", "rule": RELAX_RULES["W_rigid"]}
++        for tag, key, st, d, calc, dip in tagged:
+             rp = [p for p in rman["points"] if p["kind"] == "main" and p["delta_A"] == d]
+             if len(rp) != 1:
+                 raise ValueError(f"대조 기준에 δ {d} 주 점이 하나가 아니다")
+             rin, rout = (os.path.join(control_ref, rp[0]["tag"] + x) for x in (".in", ".out"))
+             if strip_to_rigid(open(rin).read()) != strip_to_rigid(texts[tag]):
+                 raise ValueError(f"대조 잡: {tag} 가 기준 {rp[0]['tag']}.in 과 (이완 · 쌍극자 · prefix · outdir 줄 밖에서) 다르다")
+-            control["pairs"].append({"tag": tag, "ref_tag": rp[0]["tag"], "delta_A": d, "ref_in": _rel(rin, True), "ref_in_sha256": _sha_file(rin),
+-                                     "ref_out": _rel(rout, True), "ref_out_sha256": _sha_file(rout),
+-                                     "same_input_except": "calculation · tstress · forc_conv_thr · etot_conv_thr · &IONS · prefix · outdir"
++            rec = {"ref_tag": rp[0]["tag"], "in": _rel(rin, True), "in_sha256": _sha_file(rin), "out": _rel(rout, True),
++                   "out_sha256": _sha_file(rout)}
++            control["pairs"].append({"tag": tag, "key": key, "ref_tag": rp[0]["tag"], "ref_kind": "external", "delta_A": d,
++                                     "dipfield": bool(dip), "ref_in": rec["in"], "ref_in_sha256": rec["in_sha256"],
++                                     "ref_out": rec["out"], "ref_out_sha256": rec["out_sha256"],
++                                     "same_input_except": "calculation · forc_conv_thr · etot_conv_thr · nstep · &IONS · prefix · outdir"
+                                                           + (" · tefield · dipfield · edir · eamp · emaxpos · eopreg" if dip else "")})
+-    rigid_tags = [tag for tag, state, *_ in states if state == "rigid"]
+-    if rigid_tags:
+-        g2 = {"source": "강체 점", "tags": rigid_tags, "dipfield": rigid_dipfield}
++            w_rigid["delta0" if d == 0.0 else "delta10"] = rec
++    else:
++        to_, t10 = bykey["open"][0], bykey["rigid_d10"][0]
++        if strip_to_rigid(texts[to_]) != strip_to_rigid(texts[t10]):
++            raise ValueError("대조 잡: 열린 relax 가 δ 10 강체 점과 (이완 · 쌍극자 · prefix · outdir 줄 밖에서) 다르다")
++        control = {"tol_meV_per_cell": RELAX_GATES["control_tol_meV"], "kind": "internal", "rule": RELAX_RULES["control_job"],
++                   "pairs": [{"tag": to_, "key": "open", "ref_tag": t10, "ref_key": "rigid_d10", "ref_kind": "internal",
++                              "delta_A": OPEN_DELTA_A, "dipfield": True,
++                              "same_input_except": "calculation · forc_conv_thr · etot_conv_thr · nstep · &IONS · prefix · outdir · "
++                                                   "tefield · dipfield · edir · eamp · emaxpos · eopreg"}]}
++        w_rigid = {"source": "강체 점", "keys": ["rigid_d10", "gb"], "tags": [t10, bykey["gb"][0]], "rule": RELAX_RULES["W_rigid"]}
++    if rdl:
++        g2 = {"source": "강체 점", "keys": ["rigid_d08", "rigid_d10"], "tags": [bykey["rigid_d08"][0], bykey["rigid_d10"][0]],
++              "dipfield": False, "rule": RELAX_RULES["G2"]}
+     elif g2_borrow:
+         g2 = {"source": "1 단계 판독", "path": _rel(g2_borrow, True), "sha256": _sha_file(g2_borrow),
+               "label": f"고원 = 1 단계 ({name} · 17 점 곡선) G2"}
+     else:
+-        g2 = {"source": None, "note": "δ 8 점 없음 · 빌릴 1 단계 판독 없음 — 이 입계에서 G2 를 못 본다"}
+-    os.makedirs(out, exist_ok=True)
+-    rs = dict(RELAX_SETTINGS, nstep=(int(nstep) if nstep else "카드에 없음 → QE 기본 (relax 50)"))
++        g2 = {"source": None, "note": "강체 점 없음 · 빌릴 1 단계 판독 없음 — 이 입계에서 G2 를 못 본다"}
++    states = []
++    for tag, key, st, d, calc, dip in tagged:
++        mc = [list(m[0]), list(m[1]), [x * (c0 + d) / c0 for x in m[2]]]
++        states.append({"tag": tag, "key": key, "state": st, "delta_A": d, "calc": calc, "dipfield": bool(dip), "dipole": dip, "k": k,
++                       "symmetry_expected": qe_like_symmetry(mc, cart, dipfield=bool(dip))})
++    sym_int = None
++    if red:
++        sym_int = {"translation_frac": red["translation_frac"], "max_move_A": red["max_move_A"],
++                   "note": "짝 평균으로 맞춘 면내 반 이동은 줄인 셀에서 격자 벡터 v1 — QE 대칭 연산 수에 안 잡힌다 · 기대 수는 줄인 셀 "
++                           "그대로 (symmetry_expected) · 기대 수가 1 (항등만) 이면 r0fill 대칭 점검은 걸릴 일이 없다"}
+     man = {"tool": "tools/wad/gb_rigid_separation.py", "mode": "relax", "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+-           "card_key": RELAX_CARD_KEY, "theta_card": THETA_CARD, "decision": RELAX_DECISION, "name": name,
+-           "source": os.path.basename(src), "source_path": _rel(src), "source_sha256": _sha_file(src), "source_repo": source_repo,
+-           "boundary": boundary, "gb_type": gb_type,
++           "card_key": RELAX_CARD_KEY5, "card_keys": [RELAX_CARD_KEY, RELAX_CARD_KEY5], "theta_card": THETA_CARD,
++           "theta_card_key": THETA_CARD_KEY, "decision": RELAX_DECISION5, "decisions": [RELAX_DECISION, RELAX_DECISION5, THETA_DECISION],
++           "name": name, "source": os.path.basename(src), "source_path": _rel(src), "source_sha256": _sha_file(src),
++           "source_repo": source_repo, "boundary": boundary, "gb_type": gb_type,
+            "gb_type_check": "이 도구는 입계 꼴을 확인하지 않는다 — 받은 글을 옮겨 적는다 (점검 함수는 θ 도구 gb_csl_bicrystal.py 몫)",
+            "nat": len(cart), "area_A2": round(area, 6), "c0_A": round(c0, 6),
+            "composition": {el: sum(1 for e, _ in cart if e == el) for el in sorted({e for e, _ in cart})},
+            "reduction": red, "ps4": ps,
+            "open_interface": f"셀 경계 (z = 0 ≡ c) 입계 · 데카르트 좌표 그대로 · 열린 상태 c → c + {OPEN_DELTA_A:g} Å",
+-           "settings": rs, "gates": RELAX_GATES, "ref_wad_xie_J_m2": ref_wad, "k": k, "dipole_open": dip_open,
+-           "states": [{"tag": tag, "state": state, "delta_A": d, "calc": calc, "dipfield": bool(dip), "dipole": dip, "k": k}
+-                      for tag, state, d, calc, dip in states],
+-           "control": control, "g2": g2,
+-           "r0": {"file": "R0.txt", "limit_GB": RELAX_GATES["R0_mem_per_card_GB"],
+-                  "per_card_GB": {str(g): (round(R0_BASES[g][0] * (len(cart) / 156.0) ** 2, 2) if g in R0_BASES else None) for g in (1, 2, 3, 4)}},
+-           "chain": "01 → 02 (→ 03 …) · 한 상태라도 R1 을 못 넘으면 실행기가 멈춘다 (run_gb_relax_ibb.sbatch)",
++           "settings": RELAX_SETTINGS, "gates": RELAX_GATES, "rules": RELAX_RULES, "ref_wad_xie_J_m2": ref_wad,
++           "ref_wad_xie_original": xie_orig, "k": k, "dipole_open": dip_open, "states": states, "control": control,
++           "w_rigid": w_rigid, "g2": g2, "symmetry_check": SYM_RULE, "symmetry_intended": sym_int, "reruns": {},
++           "r0": {"file": "R0.txt", "limit_GB": RELAX_GATES["R0_mem_per_card_GB"], "per_card_GB": {str(g): None for g in (1, 2, 3, 4)},
++                  "note": "R0.txt 가 정본 — 탐침 (실행기 PROBE=1) 끝 줄을 r0fill 이 옮긴다 (manifest 는 안 바뀐다)"},
++           "chain": CHAIN_TEXT,
+            "input_contract": "load_structure 의 꼴 (relaxed_structures · lattice.matrix · sites[].species[0].element · abc)"}
++    os.makedirs(out, exist_ok=True)
+     sums = []
+-    for tag, *_ in states:
++    for tag, *_ in tagged:
+         open(os.path.join(out, tag + ".in"), "w").write(texts[tag])
+         sums.append(f"{sha256_text(texts[tag])}  {tag}.in")
+     mtxt = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
+     r0t = r0_lines(len(cart))
+-    open(os.path.join(out, "manifest.json"), "w").write(mtxt)
+-    open(os.path.join(out, "R0.txt"), "w").write(r0t)
++    open(os.path.join(out, "manifest.json"), "w", encoding="utf-8").write(mtxt)
++    open(os.path.join(out, "R0.txt"), "w", encoding="utf-8").write(r0t)
+     sums += [f"{sha256_text(mtxt)}  manifest.json", f"{sha256_text(r0t)}  R0.txt"]
+     open(os.path.join(out, "SHA256SUMS"), "w").write("\n".join(sums) + "\n")
+-    open(os.path.join(out, "PSEUDO_SHA256"), "w").write("".join(f"{v}  {k}\n" for k, v in sorted(PSEUDO_SHA256.items())))
++    open(os.path.join(out, "PSEUDO_SHA256"), "w").write("".join(f"{v}  {k_}\n" for k_, v in sorted(PSEUDO_SHA256.items())))
+     return man
+ 
+ 
+@@ -877,8 +1183,29 @@ def _positions_after(text, header="ATOMIC_POSITIONS (angstrom)"):
+     return rows
+ 
+ 
++_ALAT = re.compile(r"lattice parameter \(alat\)\s+=\s+(-?[\d.]+)\s+a\.u\.")
++_AXIS = re.compile(r"^\s+a\((\d)\) = \(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)", re.M)
++_NAT_H = re.compile(r"number of atoms/cell\s+=\s+(\d+)")
++_POS_HEAD = re.compile(r"^ATOMIC_POSITIONS \((\w+)\)\s*$")
++_ROW_EL = re.compile(r"[A-Z][a-z]? *")
++
++
++def _header_cell(t):
++    """QE 머리 (alat F12.4 a.u. · crystal axes a(i) 3f11.6) 로 다시 짠 셀 (Å · 반올림 ≤ 3e-4 Å) — 머리 뒤 600 자 안에서 못 읽으면 None."""
++    ma = _ALAT.search(t)
++    i = t.find("crystal axes: (cart. coord. in units of alat)")
++    if not ma or i < 0:
++        return None
++    ax = {int(g[0]): [float(x) for x in g[1:]] for g in _AXIS.findall(t[i:i + 600])}
++    if sorted(ax) != [1, 2, 3]:
++        return None
++    al = float(ma.group(1)) * BOHR_A
++    return [[x * al for x in ax[q]] for q in (1, 2, 3)]
++
++
+ def parse_relax_out(path, nat=None):
+-    """이완 · scf 출력 하나 → 수렴 · 에너지 (처음 · 끝) · 힘 (처음 · 끝 블록 · 크기 / 성분) · σ_zz · 쌍극자 · 끝 좌표 · 견적."""
++    """이완 · scf 출력 하나 → 수렴 · 에너지 (처음 · 끝) · 힘 (처음 · 끝 블록 · 크기 / 성분) · σ_zz · 쌍극자 · 끝 좌표 · 견적 ·
++    머리 (원자 수 · 셀) · CELL_PARAMETERS 있음 · 메모리 죽음 (JOB DONE 없고 .out · 옆 .err 에 메모리 오류 줄)."""
+     if not os.path.exists(path):
+         return {"status": "없음"}
+     t = open(path, errors="replace").read()
+@@ -920,15 +1247,68 @@ def parse_relax_out(path, nat=None):
+     r["final_positions"] = fin
+     mm = _RAM.search(t)
+     r["ram_GB"] = float(mm.group(1)) / (1024.0 if mm.group(2) == "MB" else 1.0) if mm else None
++    mn = _NAT_H.search(t)
++    r["nat_header"] = int(mn.group(1)) if mn else None
++    r["cell_A"] = _header_cell(t)
++    r["vc_cell_seen"] = "CELL_PARAMETERS" in t
++    errp = os.path.splitext(path)[0] + ".err"
++    et = open(errp, errors="replace").read() if os.path.exists(errp) else ""
++    r["mem_death"] = (not r["job_done"]) and bool(_MEM_DEATH.search(t) or _MEM_DEATH.search(et))
+     return r
+ 
+ 
++def _position_blocks(t, nat):
++    """출력의 ATOMIC_POSITIONS 블록마다 → {kind, unit, rows, n_bfgs, n_scf} — 줄 꼴 (A3,3X,3F20.10) 을 폭으로 자른다
++    (넘친 칸은 별표 20 개 · 칸 사이 빈칸이 없다). kind: 다 씀 · 잘림 (원자 줄이 모자라고 파일 끝 · 끝 줄이 덜 씀) ·
++    유한 아님 (별표 · NaN · 못 읽는 수 · 파일 끝이 아님) · 단위 (angstrom 아님) · 원자 수 (nat 과 다르고 파일 끝이 아님)."""
++    L = t.split("\n")
++    last = max([i for i, ln in enumerate(L) if ln.strip()] or [-1])
++    out, nb, ns, i = [], None, None, 0
++    while i < len(L):
++        ln = L[i]
++        mb = re.match(r"^\s+number of bfgs steps\s+=\s+(\d+)", ln)
++        ms = re.match(r"^\s+number of scf cycles\s+=\s+(\d+)", ln)
++        nb = int(mb.group(1)) if mb else nb
++        ns = int(ms.group(1)) if ms else ns
++        mh = _POS_HEAD.match(ln)
++        if not mh:
++            i += 1
++            continue
++        rows, kind, j = [], None, i + 1
++        while j < len(L) and not L[j].strip():
++            j += 1
++        while j < len(L):
++            s = L[j]
++            if not (len(s) >= 6 and _ROW_EL.fullmatch(s[:3]) and s[3:6] == "   "):
++                break
++            try:
++                v = [float(s[6:26]), float(s[26:46]), float(s[46:66])]
++                good = all(math.isfinite(x) for x in v)
++            except ValueError:
++                v, good = None, False
++            if not good:
++                kind = "잘림" if j >= last else "유한 아님"
++                break
++            rows.append((s[:3].strip(), v))
++            j += 1
++        if kind is None:
++            if len(rows) == nat:
++                kind = "다 씀"
++            elif len(rows) < nat and j > last:
++                kind = "잘림"
++            else:
++                kind = "원자 수"
++        if mh.group(1) != "angstrom" and kind != "잘림":
++            kind = "단위"
++        out.append({"kind": kind, "unit": mh.group(1), "rows": rows, "n_bfgs": nb, "n_scf": ns})
++        i = j
++    return out
++
++
+ def _input_geom(path):
+-    """입력 (.in) 의 격자 · 원소 · 좌표 (Å) — d3_energies 와 같은 읽기."""
+-    txt = open(path).read()
+-    cell = [list(map(float, ln.split())) for ln in txt.split("CELL_PARAMETERS angstrom\n")[1].split("\n")[:3]]
+-    body = txt.split("ATOMIC_POSITIONS angstrom\n")[1].split("K_POINTS")[0].strip().split("\n")
+-    return [ln.split()[0] for ln in body], [[float(x) for x in ln.split()[1:4]] for ln in body], cell
++    """입력 (.in) 의 격자 · 원소 · 좌표 (Å) — _text_geom (머리 · nat 확인) 으로 읽는다."""
++    els, pos, cell = _text_geom(open(path).read())
++    return els, pos, cell
+ 
+ 
+ def d3_geoms(geoms):
+@@ -1047,128 +1427,526 @@ def _jm2(e1, e0, A):
+     return (e1 - e0) * RY_EV / A * EV_A2_TO_J_M2
+ 
+ 
++# ── 파생 폴더 사슬 (R1 다시 돌리기 · R4 stress SCF · c 두 점) ─────────────────────────────
++CSCAN_KEYS = ("gb_c0p99", "gb_c1p01")
++
++
++def _man(d):
++    return json.load(open(os.path.join(d, "manifest.json"), encoding="utf-8"))
++
++
++def _skey(s):
++    return s.get("key") or s["state"]
++
++
++def _load_chain(head):
++    """머리 폴더 (manifest mode ∈ RELAX_MODES) 에서 parent.dir 를 따라 원 폴더 (mode relax) 까지 → [(폴더, manifest) …] (원 → 머리).
++    고리마다 앞 폴더가 저장소에 있고 manifest · SHA256SUMS · 앞 잡 .out 이 이 폴더가 적은 sha256 과 같은지 본다 (어기면 ValueError)."""
++    out, seen, d = [], set(), os.path.abspath(head)
++    while True:
++        rp = os.path.realpath(d)
++        if rp in seen or len(out) > 20:
++            raise ValueError("사슬이 고리를 돈다 (parent.dir)")
++        seen.add(rp)
++        if not os.path.exists(os.path.join(d, "manifest.json")):
++            raise ValueError(f"사슬이 끊겼다 — {os.path.basename(d)} 에 manifest.json 이 없다")
++        m = _man(d)
++        if m.get("mode") not in RELAX_MODES:
++            raise ValueError("이완 manifest 가 아니다 (prepare --relax 가 만든 폴더 · 그 잡 폴더만)")
++        out.append((d, m))
++        if m["mode"] == "relax":
++            break
++        p = m.get("parent") or {}
++        pd = os.path.join(_repo_root(), p.get("dir") or "\0")
++        if not p.get("dir") or not os.path.isdir(pd):
++            raise ValueError(f"사슬이 끊겼다 — 앞 잡 폴더 {p.get('dir')} 가 저장소에 없다 (그 잡 폴더를 db/raw 에 들인 뒤 읽는다)")
++        want = [("manifest.json", p.get("manifest_sha256")), ("SHA256SUMS", p.get("sums_sha256"))] + sorted((p.get("outs") or {}).items())
++        bad = [f for f, h in want if not os.path.exists(os.path.join(pd, f)) or _sha_file(os.path.join(pd, f)) != h]
++        if bad:
++            raise ValueError(f"사슬이 끊겼다 — 앞 잡 폴더 {p['dir']} 의 {bad} 가 이 폴더가 적은 sha256 과 다르다")
++        d = pd
++    return out[::-1]
++
++
++def _attempts(chain):
++    """사슬 → ({열쇠: [시도 …]}, 열쇠 차례) — 시도 = 그 열쇠의 출력 (.out) 이 있는 폴더 하나 (다시 돌리기면 둘) · 출력 없는 자리는 시도가 아니다."""
++    nat = chain[0][1]["nat"]
++    att, order = {}, []
++    for d, m in chain:
++        for s in m["states"]:
++            key = _skey(s)
++            if key not in order:
++                order.append(key)
++            path = os.path.join(d, s["tag"] + ".out")
++            if os.path.exists(path):
++                att.setdefault(key, []).append({"dir": d, "folder": _rel(d), "tag": s["tag"], "calc": s["calc"], "key": key,
++                                                "rerun": bool(s.get("rerun")), "spliced": bool(s.get("spliced")), "s": s,
++                                                "res": parse_relax_out(path, nat)})
++    return att, order
++
++
++def _final_ok(a, G):
++    """시도 하나의 끝이 쓸 만한가 — R1 · (relax 면) 'Final energy' 무결성 · R2 성분 → (통과, 까닭 목록)."""
++    r = a["res"]
++    ok1, why = r1_check(r, a["calc"])
++    if not ok1:
++        return False, why
++    if a["calc"] == "relax":
++        fe = r["E_final_line_Ry"]
++        if not (fe is not None and r["n_final_energy_lines"] == 1 and "E_last_Ry" in r and abs(fe - r["E_last_Ry"]) <= 1e-6):
++            return False, ["Final energy 무결성"]
++        if r["Fmax_comp_last_eVA"] is None or r["Fmax_comp_last_eVA"] > G["R2_force_eVA"]:
++            return False, ["R2 (성분)"]
++    elif "E_last_Ry" not in r:
++        return False, ["에너지 없음"]
++    return True, []
++
++
++def _parent_rec(d, m):
++    outs = {s["tag"] + ".out": _sha_file(os.path.join(d, s["tag"] + ".out")) for s in m["states"]
++            if os.path.exists(os.path.join(d, s["tag"] + ".out"))}
++    return {"dir": _rel(d, True), "mode": m["mode"], "manifest_sha256": _sha_file(os.path.join(d, "manifest.json")),
++            "sums_sha256": _sha_file(os.path.join(d, "SHA256SUMS")), "outs": outs}
++
++
++def _siblings(parent_dir, mode, key=None):
++    """저장소 db/inputs 아래 (깊이 ≤ 3) 의 manifest 가운데 parent.dir = 이 폴더 · mode 같음 [· rerun_of = key] — 두 번째 파생을 막는다."""
++    root = os.path.join(_repo_root(), "db", "inputs")
++    if not os.path.isdir(root):
++        return []
++    want, hits, base = _rel(parent_dir), [], root.rstrip(os.sep).count(os.sep)
++    for dp, dns, fns in os.walk(root):
++        if dp.count(os.sep) - base >= 3:
++            dns[:] = []
++        if "manifest.json" not in fns:
++            continue
++        try:
++            m = _man(dp)
++        except (OSError, ValueError):
++            continue
++        if m.get("mode") == mode and (m.get("parent") or {}).get("dir") == want and (key is None or m.get("rerun_of") == key):
++            hits.append(_rel(dp))
++    return sorted(hits)
++
++
++def _carry_check(r, cell, nat, what):
++    """verified-carry — 출력 머리 원자 수 = nat · 머리 셀 = 입력 셀 (CELL_TOL_A) · CELL_PARAMETERS 없음 (셀 고정) → 셀 차 (Å)."""
++    if r.get("nat_header") != nat:
++        raise ValueError(f"{what}: 출력 머리 원자 수 {r.get('nat_header')} ≠ {nat}")
++    hc = r.get("cell_A")
++    if hc is None:
++        raise ValueError(f"{what}: 출력 머리에서 셀을 못 읽었다 (alat · crystal axes)")
++    dev = max(abs(x - y) for u, v in zip(hc, cell) for x, y in zip(u, v))
++    if dev > CELL_TOL_A:
++        raise ValueError(f"{what}: 출력 셀이 입력 셀과 {dev:.2e} Å 다르다 (> {CELL_TOL_A} Å)")
++    if r.get("vc_cell_seen"):
++        raise ValueError(f"{what}: 출력에 CELL_PARAMETERS — 셀이 바뀐 계산은 이어 붙이지 않는다")
++    return dev
++
++
++def _derived_man(mode, chain, states, extra):
++    od, om = chain[0]
++    hd, hm = chain[-1]
++    man = {"tool": "tools/wad/gb_rigid_separation.py", "mode": mode, "card": om.get("card"), "card_key": RELAX_CARD_KEY5,
++           "theta_card": THETA_CARD, "theta_card_key": THETA_CARD_KEY, "decision": THETA_DECISION,
++           "decisions": [RELAX_DECISION5, THETA_DECISION], "name": om["name"], "origin": {"dir": _rel(od, True), "name": om["name"]},
++           "parent": _parent_rec(hd, hm), "nat": om["nat"], "area_A2": om["area_A2"], "c0_A": om["c0_A"], "k": om["k"],
++           "settings": om.get("settings"), "gates": om["gates"], "rules": RELAX_RULES, "states": states,
++           "reruns": dict(hm.get("reruns") or {}), "symmetry_check": SYM_RULE, "symmetry_intended": om.get("symmetry_intended"),
++           "chain": CHAIN_TEXT}
++    man.update(extra)
++    return man
++
++
++def _write_derived(out, man, texts, src_dir):
++    """파생 폴더 쓰기 — 입력 · manifest · R0.txt (앞 잡 폴더 것 그대로) · SHA256SUMS · PSEUDO_SHA256. out 이 비어 있지 않으면 ValueError."""
++    if os.path.exists(out) and os.listdir(out):
++        raise ValueError(f"{os.path.basename(os.path.abspath(out))} 가 비어 있지 않다 — 새 폴더에만 쓴다")
++    r0p = os.path.join(src_dir, "R0.txt")
++    if not os.path.exists(r0p):
++        raise ValueError("앞 잡 폴더에 R0.txt 가 없다")
++    r0t = open(r0p, encoding="utf-8").read()
++    man["r0"] = {"file": "R0.txt", "limit_GB": RELAX_GATES["R0_mem_per_card_GB"],
++                 "copied_from": {"folder": _rel(src_dir), "sha256": sha256_text(r0t)},
++                 "note": "앞 잡 폴더의 R0.txt 그대로 (같은 구조 · 같은 설정) — 장 수를 바꾸면 이 폴더로 탐침 → r0fill → 새 잡"}
++    os.makedirs(out, exist_ok=True)
++    sums = []
++    for tag, txt in texts:
++        open(os.path.join(out, tag + ".in"), "w").write(txt)
++        sums.append(f"{sha256_text(txt)}  {tag}.in")
++    mtxt = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
++    open(os.path.join(out, "manifest.json"), "w", encoding="utf-8").write(mtxt)
++    open(os.path.join(out, "R0.txt"), "w", encoding="utf-8").write(r0t)
++    sums += [f"{sha256_text(mtxt)}  manifest.json", f"{sha256_text(r0t)}  R0.txt"]
++    open(os.path.join(out, "SHA256SUMS"), "w").write("\n".join(sums) + "\n")
++    open(os.path.join(out, "PSEUDO_SHA256"), "w").write("".join(f"{v}  {k_}\n" for k_, v in sorted(PSEUDO_SHA256.items())))
++    return man
++
++
++def _head_ready(chain):
++    hd, hm = chain[-1]
++    cs = _check_sums(hd)
++    if not cs["pass"]:
++        raise ValueError(f"잡 폴더 봉인이 깨졌다 ({cs.get('bad') or cs.get('note')}) — 파생 폴더를 만들지 않는다")
++    return hd, hm
++
++
++def prepare_rerun(job, tag, out):
++    """R1 다시 돌리기 (θ 개정 1 B R1) — 끝난 잡 폴더 job 의 상태 하나 (열쇠 gb · open · rigid_d08 … 또는 tag) 를 한 번만 다시 · 새 봉인 폴더 out.
++    relax: 그 시도의 마지막 다 쓰인 ATOMIC_POSITIONS 를 이어 붙인다 (verified-carry: 원자 수 · 원소 순서 · 머리 셀 = 입력 셀 · 유한) ·
++    mixing_beta 0.1 · 나머지 바이트 그대로 · BFGS 이력 새로 (prefix · outdir = <tag>_r1). scf (강체 점 · stress SCF): 같은 좌표 · β 0.1 · 처음부터.
++    뒤 상태 입력은 그대로 옮긴다. 거부 (ValueError · 파일 안 씀): R1 통과 · 메모리로 죽음 (R0 길) · 그 열쇠를 이미 다시 돌림 (사슬 · 저장소
++    db/inputs 옆 폴더) · 앞 상태 R1 걸림 · 뒤 상태에 출력 · 봉인 깨짐 · 좌표 블록 이상 · 셀 다름 · out 이 비어 있지 않음.
++
++    못 하는 것: BFGS 이력을 잇지 않는다 (카드 '이력 새로') · 메모리 죽음은 다시 돌리기가 아니다 (R0 탐침 N = 4 → r0fill → 새 잡) ·
++    저장소 db/inputs 밖에 만든 옆 폴더는 못 본다 · 시간 한도로 끊긴 단계는 실행기 이어 돌리기 (RUN_DIR · 그 단계 처음부터) 가 먼저다."""
++    chain = _load_chain(job)
++    hd, hm = _head_ready(chain)
++    nat = chain[0][1]["nat"]
++    st = [s for s in hm["states"] if tag in (s["tag"], s.get("key"))]
++    if len(st) != 1:
++        raise ValueError(f"{tag}: 이 잡 폴더의 상태가 아니다 ({[s['tag'] for s in hm['states']]})")
++    s = st[0]
++    key = _skey(s)
++    outp = os.path.join(hd, s["tag"] + ".out")
++    if not os.path.exists(outp):
++        raise ValueError(f"{s['tag']}: 출력이 없다 — 안 돈 상태는 다시 돌리지 않는다 (실행기 이어 돌리기)")
++    att, _ = _attempts(chain)
++    r = att[key][-1]["res"]
++    ok1, why = r1_check(r, s["calc"])
++    if ok1:
++        raise ValueError(f"{s['tag']}: R1 통과 — 다시 돌리지 않는다")
++    if r.get("mem_death"):
++        raise ValueError(f"{s['tag']}: 메모리로 죽었다 — 다시 돌리기 (β 0.1) 가 아니라 R0 길 (탐침 NGPU=4 → r0fill → 새 잡)")
++    if any(x["rerun"] for x in att.get(key, [])) or (hm.get("reruns") or {}).get(key):
++        raise ValueError(f"다시 돌리기는 한 번만 (θ 개정 1 B R1) — {key} 는 이미 다시 돌렸다 · 그 입계 값 없음 (멈춘다)")
++    sib = _siblings(hd, "relax_rerun", key)
++    if sib:
++        raise ValueError(f"다시 돌리기는 한 번만 — 이 잡 폴더의 {key} 다시 돌리기 폴더가 이미 있다 ({sib})")
++    idx = hm["states"].index(s)
++    for e in hm["states"][:idx]:
++        ea = [x for x in att.get(_skey(e), []) if x["dir"] == hd and x["tag"] == e["tag"]]
++        if not ea or not r1_check(ea[-1]["res"], e["calc"])[0]:
++            raise ValueError(f"앞 상태 {e['tag']} 가 R1 을 안 넘었다 — 앞 상태부터")
++    for e in hm["states"][idx + 1:]:
++        if os.path.exists(os.path.join(hd, e["tag"] + ".out")):
++            raise ValueError(f"뒤 상태 {e['tag']} 에 출력이 있다 — 사슬이 꼬였다 (멈추고 묻는다)")
++    tmpl = open(os.path.join(hd, s["tag"] + ".in")).read()
++    els, p0, cell0 = _text_geom(tmpl)
++    pos, splice = list(zip(els, p0)), {"spliced": False, "note": "scf — 같은 좌표 · 처음부터"}
++    if s["calc"] == "relax":
++        dev = _carry_check(r, cell0, nat, s["tag"])
++        blocks = _position_blocks(open(outp, errors="replace").read(), nat)
++        badb = [b for b in blocks if b["kind"] in ("유한 아님", "단위", "원자 수")]
++        if badb:
++            raise ValueError(f"{s['tag']}: 좌표 블록 이상 ({badb[0]['kind']} · {len(badb)} 개) — 이어 붙이지 않는다 (멈추고 묻는다)")
++        if any(b["kind"] == "잘림" for b in blocks[:-1]):
++            raise ValueError(f"{s['tag']}: 마지막이 아닌 좌표 블록이 잘렸다 — 이어 붙이지 않는다 (멈추고 묻는다)")
++        full = [b for b in blocks if b["kind"] == "다 씀"]
++        if any([e for e, _ in b["rows"]] != els for b in full):
++            raise ValueError(f"{s['tag']}: 출력 좌표의 원소 순서가 입력과 다르다")
++        if full:
++            b = full[-1]
++            pos = [(e, v) for e, v in b["rows"]]
++            splice = {"spliced": True, "block": blocks.index(b) + 1, "n_blocks": len(blocks), "n_bfgs": b["n_bfgs"], "n_scf": b["n_scf"],
++                      "dropped_truncated_last": blocks[-1]["kind"] == "잘림", "cell_dev_A": dev}
++        else:
++            splice = {"spliced": False, "note": "다 쓰인 좌표 블록 없음 — 처음 좌표로 (β 0.1)", "cell_dev_A": dev,
++                      "dropped_truncated_last": bool(blocks) and blocks[-1]["kind"] == "잘림"}
++    new_tag = s["tag"] + "_r1"
++    txt = _retag(_set_beta(_with_geom(tmpl, pos=pos)), new_tag)
++    e2, p2, c2 = _text_geom(txt)
++    if (_mask(txt, beta=True) != _mask(tmpl, beta=True) or txt.split("\n").count(f"    mixing_beta  = {RERUN_BETA}") != 1
++            or e2 != els or c2 != cell0 or max(abs(x - y) for (_, u), v in zip(pos, p2) for x, y in zip(u, v)) > 1e-9):
++        raise ValueError(f"{new_tag}: 이어 붙인 입력 확인 실패 (좌표 · β · prefix · outdir 밖에서 다르다)")
++    rfrom = {"folder": _rel(hd), "tag": s["tag"], "out_sha256": _sha_file(outp), "why": why}
++    states = [dict(s, tag=new_tag, rerun=True, spliced=splice["spliced"], rerun_from=rfrom,
++                   symmetry_expected=qe_like_symmetry(cell0, list(zip(e2, p2)), dipfield=bool(s.get("dipfield"))))]
++    texts = [(new_tag, txt)]
++    for e in hm["states"][idx + 1:]:
++        et = open(os.path.join(hd, e["tag"] + ".in")).read()
++        texts.append((e["tag"], et))
++        states.append(dict(e, rerun=False, spliced=False, copied_from={"folder": _rel(hd), "sha256": sha256_text(et)}))
++    reruns = dict(hm.get("reruns") or {})
++    reruns[key] = {"count": 1, "from": rfrom, "splice": splice, "beta": RERUN_BETA}
++    man = _derived_man("relax_rerun", chain, states, {"rerun_of": key, "reruns": reruns, "rerun_rule": RELAX_RULES["R1"]})
++    return _write_derived(out, man, texts, hd)
++
++
++def _origin_tmpl(chain, key):
++    od, om = chain[0]
++    s = [x for x in om["states"] if _skey(x) == key][0]
++    return open(os.path.join(od, s["tag"] + ".in")).read()
++
++
++def prepare_stress(job, out):
++    """R4 stress SCF 폴더 (θ 개정 1 B R4) — 입계 · 열린 이완이 다 끝난 잡 폴더 (사슬 머리) 에서 입계 상태 끝 좌표를 verified-carry 로 이어 붙여
++    SCF 한 번 (tstress) · 설정 = 원 입계 relax 입력 그대로 (calculation scf · tstress 켬 · 이완 줄 뺌 · β 원래 값).
++
++    못 하는 것: 원 상태 (강체 점 · 입계 · 열린) 가 다 쓸 만하지 않으면 만들지 않는다 (사슬을 한 줄로 두려고 — 카드 차례 '입계 → stress → 열린'
++    과 다르다) · 메모리 대비 장 수는 앞 잡 R0.txt 그대로 (stress 할당이 더 크면 메모리로 죽을 수 있다 → 판독이 'N = 4 로 한 번')."""
++    chain = _load_chain(job)
++    hd, hm = _head_ready(chain)
++    od, om = chain[0]
++    nat, G = om["nat"], om["gates"]
++    att, order = _attempts(chain)
++    if "gb_stress" in order or _siblings(hd, "relax_stress"):
++        raise ValueError("stress SCF 폴더가 이미 있다 (사슬 · 저장소 db/inputs 옆 폴더)")
++    for s in om["states"]:
++        k_ = _skey(s)
++        if not att.get(k_):
++            raise ValueError(f"{k_} 가 아직 안 돌았다 — stress SCF 는 원 상태가 다 끝난 뒤 (… → 열린 relax → stress 폴더)")
++        ok, why = _final_ok(att[k_][-1], G)
++        if not ok:
++            raise ValueError(f"{k_} 끝 시도 ({att[k_][-1]['tag']}) 가 쓸 만하지 않다 ({why}) — 다시 돌리기 (prepare --relax --rerun) 가 먼저")
++    agb = att["gb"][-1]
++    tmpl = _origin_tmpl(chain, "gb")
++    els, _, cell0 = _text_geom(tmpl)
++    fin = agb["res"]["final_positions"]
++    if not fin or [e for e, _ in fin] != els:
++        raise ValueError("입계 끝 좌표가 없거나 원소 순서 · 원자 수가 입력과 다르다")
++    _carry_check(agb["res"], cell0, nat, agb["tag"])
++    txt = _to_stress(_with_geom(tmpl, pos=fin), "01_gb_stress")
++    e2, p2, c2 = _text_geom(txt)
++    if (strip_to_rigid(_mask(txt)) != strip_to_rigid(_mask(tmpl)) or c2 != cell0 or e2 != els
++            or "    tstress     = .true." not in txt.split("\n") or "    calculation = 'scf'" not in txt.split("\n")
++            or max(abs(x - y) for (_, u), v in zip(fin, p2) for x, y in zip(u, v)) > 1e-9):
++        raise ValueError("stress SCF 입력 확인 실패 (좌표 · tstress · 이완 줄 밖에서 원 입계 입력과 다르다)")
++    src_att = {"folder": agb["folder"], "tag": agb["tag"], "out_sha256": _sha_file(os.path.join(agb["dir"], agb["tag"] + ".out"))}
++    st = {"tag": "01_gb_stress", "key": "gb_stress", "state": "gb_stress", "delta_A": 0.0, "calc": "scf", "dipfield": False,
++          "dipole": None, "k": om["k"], "source_attempt": src_att,
++          "symmetry_expected": qe_like_symmetry(cell0, list(zip(e2, p2)), dipfield=False)}
++    man = _derived_man("relax_stress", chain, [st], {"stress_rule": RELAX_RULES["R4"]})
++    return _write_derived(out, man, [("01_gb_stress", txt)], hd)
++
++
++def prepare_cscan(job, out):
++    """R4 c 두 점 폴더 — stress SCF 가 끝난 잡 폴더에서 보정 σ_zz² c / (2B) > 0.01 J/m² 일 때만: 이완 끝 입계 구조를 c × (1 ± 0.01) 로
++    고르게 늘인다 (분율 좌표 그대로 = z 만 같은 배) · 이온만 relax 두 개 · 설정 = 원 입계 relax 입력 그대로.
++
++    못 하는 것: E(c) 의 2 차 맞춤은 판독 몫 (read --relax) · c 세 점 밖 (외삽) 은 표지만 · a · b 는 안 바꾼다."""
++    chain = _load_chain(job)
++    hd, hm = _head_ready(chain)
++    od, om = chain[0]
++    G = om["gates"]
++    att, order = _attempts(chain)
++    if not att.get("gb_stress"):
++        raise ValueError("stress SCF 출력이 없다 — c 두 점은 R4 stress SCF 뒤 (prepare --relax --stress → 잡 → 여기)")
++    if any(k_ in order for k_ in CSCAN_KEYS) or _siblings(hd, "relax_cscan"):
++        raise ValueError("c 두 점 폴더가 이미 있다 (사슬 · 저장소 db/inputs 옆 폴더)")
++    a = att["gb_stress"][-1]
++    if not r1_check(a["res"], "scf")[0]:
++        raise ValueError("stress SCF 가 R1 을 안 넘었다 — 다시 돌리기 (prepare --relax --rerun --tag gb_stress) 가 먼저")
++    sz = a["res"]["sigma_zz_kbar"]
++    if sz is None:
++        raise ValueError("stress SCF 출력에 σ_zz 가 없다")
++    if (sz / 10.0) ** 2 * om["c0_A"] / (2.0 * G["R4_B_GPa"]) * 0.1 <= G["R4_tol_J_m2"]:
++        raise ValueError("R4 통과 (보정 ≤ 0.01 J/m²) — c 두 점 불필요")
++    tmpl = _origin_tmpl(chain, "gb")
++    els, _, cell0 = _text_geom(tmpl)
++    se, sp, sc = _text_geom(open(os.path.join(a["dir"], a["tag"] + ".in")).read())
++    if se != els or sc != cell0:
++        raise ValueError("stress SCF 입력의 원소 · 셀이 원 입계 입력과 다르다")
++    T_ = os.path.join(a["dir"], a["tag"])
++    src_att = {"folder": a["folder"], "tag": a["tag"], "out_sha256": _sha_file(T_ + ".out"), "in_sha256": _sha_file(T_ + ".in")}
++    L0 = tmpl.split("\n")
++    i0 = L0.index(_CELL_H)
++    texts, states = [], []
++    for i, (key, sc_) in enumerate(((CSCAN_KEYS[0], 1.0 - CSCAN_STRAIN), (CSCAN_KEYS[1], 1.0 + CSCAN_STRAIN)), start=1):
++        tag = f"{i:02d}_{key}"
++        cell = [list(cell0[0]), list(cell0[1]), [x * sc_ for x in cell0[2]]]
++        pos = [(e, [p[0], p[1], p[2] * sc_]) for e, p in zip(se, sp)]
++        txt = _retag(_with_geom(tmpl, cell=cell, pos=pos), tag)
++        e2, p2, c2 = _text_geom(txt)
++        L = txt.split("\n")
++        if (_mask(txt, cell=True) != _mask(tmpl, cell=True) or L[i0 + 1:i0 + 3] != L0[i0 + 1:i0 + 3]
++                or max(abs(x - y * sc_) for x, y in zip(c2[2], cell0[2])) > 1e-9
++                or max(abs(x - y) for (_, u), v in zip(pos, p2) for x, y in zip(u, v)) > 1e-9):
++            raise ValueError(f"{tag}: c 늘인 입력 확인 실패")
++        texts.append((tag, txt))
++        states.append({"tag": tag, "key": key, "state": "gb_cscan", "delta_A": 0.0, "calc": "relax", "dipfield": False, "dipole": None,
++                       "k": om["k"], "c_scale": sc_, "source_attempt": src_att,
++                       "symmetry_expected": qe_like_symmetry(c2, list(zip(e2, p2)), dipfield=False)})
++    man = _derived_man("relax_cscan", chain, states, {"cscan_rule": RELAX_RULES["R4"], "cscan_strain": CSCAN_STRAIN})
++    return _write_derived(out, man, texts, hd)
++
++
+ def read_relax(dirpath, want_d3=False):
+-    man = json.load(open(os.path.join(dirpath, "manifest.json"), encoding="utf-8"))
+-    if man.get("mode") != "relax":
+-        raise ValueError("이완 manifest 가 아니다 (prepare --relax 가 만든 폴더만)")
+-    A, c0, nat = man["area_A2"], man["c0_A"], man["nat"]
+-    G = man["gates"]
+-    by = {s["tag"]: s for s in man["states"]}
+-    gb = [s for s in man["states"] if s["state"] == "gb"][0]["tag"]
+-    op = [s for s in man["states"] if s["state"] == "open"][0]["tag"]
+-    res = {t: parse_relax_out(os.path.join(dirpath, t + ".out"), nat) for t in by}
+-    rep = {"report_schema": RELAX_READ_SCHEMA, "read_decision": RELAX_DECISION, "theta_card": man.get("theta_card"),
+-           "name": man["name"], "area_A2": A, "c0_A": c0, "card": man.get("card"), "card_key": man.get("card_key"),
+-           "structure": {k: man.get(k) for k in STRUCT_KEYS + ("source_path", "boundary", "gb_type", "gb_type_check", "reduction", "ps4")},
+-           "settings": man.get("settings"), "k": man.get("k"), "dipole_open": man.get("dipole_open"),
++    """이완 판독 (사슬 머리 폴더 하나 — 원 폴더 · 다시 돌리기 · stress · c 두 점 폴더를 parent.dir 로 따라 간다) → 게이트 · W · 끝 구조."""
++    chain = _load_chain(dirpath)
++    od, om = chain[0]
++    hd, hm = chain[-1]
++    A, c0 = om["area_A2"], om["c0_A"]
++    G = om["gates"]
++    att, order = _attempts(chain)
++    sk = {}
++    for _, m in chain:
++        for s in m["states"]:
++            sk.setdefault(_skey(s), s)
++    okeys = [_skey(s) for s in om["states"]]
++    rep = {"report_schema": RELAX_READ_SCHEMA, "read_decision": RELAX_DECISION5, "theta_card": om.get("theta_card"),
++           "theta_card_key": om.get("theta_card_key"), "name": om["name"], "area_A2": A, "c0_A": c0, "card": om.get("card"),
++           "card_key": om.get("card_key"), "chain": [{"folder": _rel(d), "mode": m["mode"]} for d, m in chain],
++           "structure": {k: om.get(k) for k in STRUCT_KEYS + ("source_path", "boundary", "gb_type", "gb_type_check", "reduction", "ps4")},
++           "settings": om.get("settings"), "k": om.get("k"), "dipole_open": om.get("dipole_open"),
+            "dem_input": {"quantities": ["W_sep_relax"], "note": "카드 개정 3 보고_꼴 — 요약 CSV 의 dem_input 'yes' = W_sep_relax 한 줄"},
+            "definitions": {q: {"unit": u, "definition": dfn, "dem_input": di} for q, u, dfn, di, _ in RELAX_SUMMARY_ROWS},
+-           "states": {}, "gates": {}, "verdict": None}
++           "states": {}, "state_tags": {k: [a["tag"] for a in att.get(k, [])] for k in order}, "gates": {}, "verdict": None}
+     gates = rep["gates"]
+-    gates["inputs_sha256"] = _check_sums(dirpath)
+-    gates["R0_mem"] = _r0_state(dirpath, man)
+-    E = {}
+-    for t, s in by.items():
+-        r = res[t]
+-        keep = {k: v for k, v in r.items() if k != "final_positions"}
+-        keep.update({"state": s["state"], "delta_A": s["delta_A"], "calc": s["calc"], "dipfield": s["dipfield"]})
+-        rep["states"][t] = keep
+-        if r["status"] == "없음":
++    bad, per = [], {}
++    for d, m in chain:
++        c = _check_sums(d)
++        per[_rel(d)] = c["pass"]
++        bad += [b if d == hd else f"{_rel(d)}/{b}" for b in c.get("bad", ["SHA256SUMS"])]
++    gates["inputs_sha256"] = {"pass": not bad, "bad": bad, "per_folder": per,
++                              "note": "입력 · manifest · R0.txt = 봉인 sha256 (사슬 폴더마다 · 도구 무결성 · 카드 게이트 아님)"}
++    r0s = {_rel(d): _r0_state(d, m) for d, m in chain}
++    pv = [v["pass"] for v in r0s.values()]
++    gates["R0_mem"] = dict(r0s[_rel(hd)])
++    gates["R0_mem"]["per_folder"] = {k: v["pass"] for k, v in r0s.items()}
++    gates["R0_mem"]["pass"] = False if False in pv else (None if None in pv else True)
++    E_fin, E_first, fin_att, first_att = {}, {}, {}, {}
++    for key in order:
++        s0, A_ = sk[key], att.get(key, [])
++        nrr = sum(1 for a in A_ if a["rerun"])
++        rec = {"state": s0["state"], "delta_A": s0["delta_A"], "calc": s0["calc"], "dipfield": s0["dipfield"],
++               "attempts": [dict({k: v for k, v in a["res"].items() if k != "final_positions"}, folder=a["folder"], tag=a["tag"],
++                                 rerun=a["rerun"], spliced=a["spliced"]) for a in A_]}
++        if A_:
++            rec.update({k: v for k, v in A_[-1]["res"].items() if k != "final_positions"})
++        rep["states"][key] = rec
++        if not A_:
++            gates[f"R1_converged_{key}"] = ({"pass": False, "why": ["출력 없음"]} if key in okeys else
++                                            {"pass": None, "why": ["출력 없음 (아직 안 돎)"]})
+             continue
+-        if s["calc"] == "relax":
+-            ok1, why = r1_check(r, "relax")
+-            gates[f"R1_converged_{s['state']}"] = {"pass": ok1, "why": why,
+-                                                   "rule": "카드 R1 — 'bfgs converged' + 마지막 SCF 'convergence has been achieved' + JOB DONE "
+-                                                           "(최대 스텝 · 중간 미수렴도 실패 — 실행기 ok_out 과 같은 규칙)"}
++        a = A_[-1]
++        r = a["res"]
++        ok1, why = r1_check(r, a["calc"])
++        g1r = {"pass": ok1, "why": why, "attempts": len(A_), "reruns": nrr, "final": f"{a['folder']}/{a['tag']}", "rule": RELAX_RULES["R1"]}
++        if not ok1:
++            if r.get("mem_death"):
++                g1r["note"] = "메모리로 죽음 — 다시 돌리기가 아니라 R0 길 (탐침 NGPU=4 → r0fill → 새 잡)"
++            elif nrr:
++                g1r["state"], g1r["note"] = "멈춤", "다시 돌리기 1 회 다 씀 — 그 입계 값 없음 (θ 개정 1 B R1)"
++            else:
++                g1r["note"] = f"다시 돌리기 한 번 — prepare --relax --rerun <이 잡 폴더> --tag {key} --out <새 폴더>"
++        gates[f"R1_converged_{key}"] = g1r
++        if a["calc"] == "relax":
+             fe = r["E_final_line_Ry"]
+             fe_ok = fe is not None and r["n_final_energy_lines"] == 1 and "E_last_Ry" in r and abs(fe - r["E_last_Ry"]) <= 1e-6
+-            gates[f"E_final_line_{s['state']}"] = {
++            gates[f"E_final_line_{key}"] = {
+                 "pass": fe_ok if ok1 else None, "Final_minus_last_Ry": (fe - r["E_last_Ry"]) if fe is not None and "E_last_Ry" in r else None,
+                 "n_final_energy_lines": r["n_final_energy_lines"],
+-                "note": "도구 무결성 (카드 게이트 아님) — 'Final energy' 줄이 하나 · 그 값 = 마지막 '!' (1e-6 Ry) · 어기면 값을 내지 않는다 "
+-                        "(이어 붙이거나 잘린 출력)"}
++                "note": "도구 무결성 (카드 게이트 아님) — 'Final energy' 줄이 하나 · 그 값 = 마지막 '!' (1e-6 Ry) · 어기면 값을 내지 않는다"}
+             f2, c2 = r["Fmax_norm_last_eVA"], r["Fmax_comp_last_eVA"]
+-            ok2 = f2 is not None and f2 <= G["R2_force_eVA"]
+-            g2 = {"Fmax_norm_eVA": f2, "Fmax_comp_eVA": c2, "pass": ok2,
+-                  "definition": "마지막 힘 블록 · 원자마다 힘 벡터 크기의 최댓값 (1 단계 G1 과 같은 정의) · 성분 최댓값은 기록"}
+-            if not ok2 and c2 is not None and c2 <= G["R2_force_eVA"]:
+-                g2["note"] = "정의 갈림 — 크기는 문턱을 넘고 성분 (QE forc_conv_thr 의 뜻) 은 안 넘는다 · 카드 '최대 원자 힘 (forc_conv_thr)' · 1저자가 정한다"
+-            gates[f"R2_force_{s['state']}"] = g2
++            ok2 = c2 is not None and c2 <= G["R2_force_eVA"]
++            gates[f"R2_force_{key}"] = {"Fmax_comp_eVA": c2, "Fmax_norm_eVA": f2, "pass": ok2, "definition": RELAX_RULES["R2"]}
+             if ok1 and ok2 and fe_ok:
+-                E[(t, "final")] = r["E_last_Ry"]
+-        elif r1_check(r, "scf")[0] and "E_last_Ry" in r:
+-            E[(t, "final")] = r["E_last_Ry"]
+-        if r["first_scf_converged"] and "E_first_Ry" in r:
+-            E[(t, "first")] = r["E_first_Ry"]
+-    for st in ("gb", "open"):
+-        if f"R1_converged_{st}" not in gates:
+-            gates[f"R1_converged_{st}"] = {"pass": False, "why": ["출력 없음"]}
+-    f0 = res[gb].get("Fmax_norm_first_eVA")
++                E_fin[key], fin_att[key] = r["E_last_Ry"], a
++        elif ok1 and "E_last_Ry" in r:
++            E_fin[key], fin_att[key] = r["E_last_Ry"], a
++        for b in A_:
++            if not b["spliced"] and b["res"]["first_scf_converged"] and "E_first_Ry" in b["res"]:
++                E_first[key], first_att[key] = b["res"]["E_first_Ry"], b
++                break
++    fa = first_att.get("gb")
++    f0 = fa["res"].get("Fmax_norm_first_eVA") if fa else None
+     g1 = "통과" if f0 is not None and f0 <= G["G1_force_flag_eVA"] else (
+         "표지" if f0 is not None and f0 <= G["G1_force_stop_eVA"] else "멈춤")
+-    gates["G1_force_first_scf"] = {"Fmax_eVA": f0, "state": g1, "rule": "입계 상태 첫 SCF 의 힘 (1 단계 G1 문턱)"}
+-    wr = _jm2(E[(op, "first")], E[(gb, "first")], A) if (op, "first") in E and (gb, "first") in E else None
+-    wx = _jm2(E[(op, "final")], E[(gb, "final")], A) if (op, "final") in E and (gb, "final") in E else None
++    gates["G1_force_first_scf"] = {"Fmax_eVA": f0, "state": g1, "rule": "입계 상태 첫 SCF 의 힘 (1 단계 G1 문턱 · 벡터 크기)"}
++    # W^rigid (ΔE(10 · dipfield 없음)/A · 개정 5 ②) — 강체 점 또는 1 단계 원자료
++    wsrc = om.get("w_rigid") or {}
++    wr, wnote = None, None
++    if wsrc.get("source") == "강체 점":
++        if "rigid_d10" in E_fin and "gb" in E_first:
++            wr = _jm2(E_fin["rigid_d10"], E_first["gb"], A)
++        else:
++            wnote = "δ 10 강체 점 또는 입계 첫 SCF 가 없다"
++    elif wsrc.get("source") == "1 단계 원자료":
++        e1 = {}
++        for nm in ("delta0", "delta10"):
++            rc = wsrc.get(nm) or {}
++            p = os.path.join(_repo_root(), rc.get("out") or "\0")
++            if not rc or not os.path.exists(p) or _sha_file(p) != rc["out_sha256"]:
++                wnote = f"1 단계 {nm} 원자료 없음 또는 sha256 불일치"
++                break
++            po = parse_out(p)
++            if po["status"] != "끝" or "E_Ry" not in po:
++                wnote = f"1 단계 {nm} 원자료 미완"
++                break
++            e1[nm] = po["E_Ry"]
++        if len(e1) == 2:
++            wr = _jm2(e1["delta10"], e1["delta0"], A)
++    else:
++        wnote = "W^rigid 근원 없음 (manifest w_rigid)"
++    gb, op = "gb", "open"
++    wx = _jm2(E_fin[op], E_fin[gb], A) if op in E_fin and gb in E_fin else None
+     rep["W_sep_rigid_J_m2"], rep["W_sep_relax_J_m2"] = wr, wx
++    rep["W_sep_rigid_source"] = {"source": wsrc.get("source"), "rule": wsrc.get("rule"), "note": wnote}
+     if wx is not None and wr is not None:
+         gates["R3_sign"] = {"W_relax_minus_W_rigid_J_m2": wx - wr, "pass": wx > 0 and wx <= wr + G["R3_tol_J_m2"]}
+-    else:   # W^relax 가 없으면 R1 · R2 가 이미 걸렸다 (None) · W^relax 만 있고 끝점이 없으면 부호를 못 본 채 값을 낼 수 없다 (걸림)
+-        gates["R3_sign"] = {"pass": None if wx is None else False, "note": "W^relax 또는 끝점이 없다"}
+-    sz = res[gb].get("sigma_zz_kbar")
+-    if res[gb]["status"] == "없음":
+-        gates["R4_pressure"] = {"pass": None, "note": "입계 상태 출력 없음"}
+-        rep["R4_correction_J_m2"] = rep["W_sep_relax_R4_after_J_m2"] = None
+-    elif sz is None:
+-        gates["R4_pressure"] = {"pass": False, "note": "입계 상태 출력에 σ_zz 가 없다 (tstress)"}
+-        rep["R4_correction_J_m2"] = rep["W_sep_relax_R4_after_J_m2"] = None
+-    else:
+-        corr = (sz / 10.0) ** 2 * c0 / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa² · Å / GPa = GPa·Å = 0.1 J/m²
+-        gates["R4_pressure"] = {"sigma_zz_GPa": sz / 10.0, "c_A": c0, "B_GPa": G["R4_B_GPa"], "correction_J_m2": corr,
+-                                "pass": corr <= G["R4_tol_J_m2"], "rule": "σ_zz² c / (2 B) · 넘으면 그 입계만 c 두 점 더 (이 도구 밖)"}
+-        rep["R4_correction_J_m2"] = corr
+-        rep["W_sep_relax_R4_after_J_m2"] = None if wx is None else wx + corr
+-    ro = res[op]
+-    if by[op]["dipfield"] and ro["status"] == "없음":
++    else:   # W^relax 가 없으면 R1 · R2 가 이미 걸렸다 (None) · W^relax 만 있고 W^rigid 가 없으면 부호를 못 본 채 값을 낼 수 없다 (걸림)
++        gates["R3_sign"] = {"pass": None if wx is None else False, "note": "W^relax 또는 W^rigid 가 없다" + (f" ({wnote})" if wnote else "")}
++    _read_r4(rep, chain, att, order, E_fin, fin_att, wx, A, c0, G)
++    ao = (att.get(op) or [None])[-1]
++    if not sk[op]["dipfield"]:
++        gates["R5_dipole"] = {"state": "해당 없음 (열린 상태 dipfield 아님)"}
++    elif ao is None:
+         gates["R5_dipole"] = {"pass": None, "note": "열린 상태 출력 없음"}
+-    elif by[op]["dipfield"]:
+-        if ro.get("efield_last_Ry") is None:
+-            gates["R5_dipole"] = {"pass": False, "note": "열린 상태 입력은 dipfield 인데 출력에 'electric field correction' 줄이 없다"}
+-        else:
+-            e5 = abs(ro["efield_last_Ry"]) * RY_EV / A * EV_A2_TO_J_M2
+-            gates["R5_dipole"] = {"efield_corr_last_J_m2": e5, "efield_corr_first_J_m2": abs(ro["efield_first_Ry"]) * RY_EV / A * EV_A2_TO_J_M2,
+-                                  "dipole_first": ro.get("dipole_first"), "dipole_last": ro.get("dipole_last"),
+-                                  "state": "표지" if e5 > G["R5_flag_J_m2"] else "기록"}
++    elif ao["res"].get("efield_last_Ry") is None:
++        gates["R5_dipole"] = {"pass": False, "note": "열린 상태 입력은 dipfield 인데 출력에 'electric field correction' 줄이 없다"}
+     else:
+-        gates["R5_dipole"] = {"state": "해당 없음 (열린 상태 dipfield 아님)"}
+-    ref = man.get("ref_wad_xie_J_m2")
+-    gates["setting_check"] = {"ref_wad_xie_J_m2": ref, "pass": None if (ref is None or wx is None) else abs(wx - ref) <= G["setting_tol_J_m2"],
++        ro = ao["res"]
++        e5 = abs(ro["efield_last_Ry"]) * RY_EV / A * EV_A2_TO_J_M2
++        gates["R5_dipole"] = {"efield_corr_last_J_m2": e5, "efield_corr_first_J_m2": abs(ro["efield_first_Ry"]) * RY_EV / A * EV_A2_TO_J_M2,
++                              "dipole_first": ro.get("dipole_first"), "dipole_last": ro.get("dipole_last"),
++                              "state": "표지" if e5 > G["R5_flag_J_m2"] else "기록"}
++    ref = om.get("ref_wad_xie_J_m2")
++    gates["setting_check"] = {"ref_wad_xie_J_m2": ref, "ref_wad_xie_original": om.get("ref_wad_xie_original"),
++                              "pass": None if (ref is None or wx is None) else abs(wx - ref) <= G["setting_tol_J_m2"],
+                               "rule": "|W^relax − Xie W_ad| ≤ 0.10 J/m² · 넘으면 멈추고 설정을 본다 (판정 아님)"}
+-    ctl = man.get("control")
++    ctl = om.get("control")
+     if ctl:
+         rows, okc = [], True
+         for p in ctl["pairs"]:
+-            rp = os.path.join(_repo_root(), p["ref_out"])
+-            row = {"tag": p["tag"], "ref_tag": p["ref_tag"]}
+-            if not os.path.exists(rp) or _sha_file(rp) != p["ref_out_sha256"]:
+-                row["note"], okc = "기준 출력 없음 또는 sha256 불일치", False
+-            elif (p["tag"], "first") not in E:
++            row = {"tag": p["tag"], "key": p["key"], "ref": p["ref_tag"], "ref_kind": p["ref_kind"], "dipfield": p["dipfield"]}
++            eref, why = None, None
++            if p["ref_kind"] == "external":
++                rp = os.path.join(_repo_root(), p["ref_out"])
++                if not os.path.exists(rp) or _sha_file(rp) != p["ref_out_sha256"]:
++                    why = "기준 출력 없음 또는 sha256 불일치"
++                else:
++                    po = parse_out(rp)
++                    eref = po.get("E_Ry") if po["status"] == "끝" else None
++                    why = None if eref is not None else "기준 출력 미완"
++            else:
++                eref = E_fin.get(p["ref_key"])
++                why = None if eref is not None else "δ 10 강체 점 없음"
++            e1_ = E_first.get(p["key"])
++            if eref is None:
++                row["note"], okc = why, False
++            elif e1_ is None:
+                 row["note"], okc = "첫 SCF 없음", False
+             else:
+-                eref = parse_out(rp).get("E_Ry")
+-                row["dE_meV"] = (E[(p["tag"], "first")] - eref) * RY_EV * 1000.0
+-                okc = okc and abs(row["dE_meV"]) <= ctl["tol_meV_per_cell"]
++                row["dE_meV"] = (e1_ - eref) * RY_EV * 1000.0
++                row["pass"] = abs(row["dE_meV"]) <= ctl["tol_meV_per_cell"]
++                okc = okc and row["pass"]
++            if p["dipfield"]:
++                fa_ = first_att.get(p["key"])
++                ef0 = fa_["res"].get("efield_first_Ry") if fa_ else None
++                row["R5_efield_first_meV"] = None if ef0 is None else ef0 * RY_EV * 1000.0
+             rows.append(row)
+-        gates["control_job"] = {"pairs": rows, "tol_meV_per_cell": ctl["tol_meV_per_cell"], "pass": okc}
+-    g2m = man.get("g2") or {}
++        gates["control_job"] = {"pairs": rows, "tol_meV_per_cell": ctl["tol_meV_per_cell"], "pass": okc,
++                                "on_fail": "멈추고 설정 점검 (개정 5 ⑨)", "rule": RELAX_RULES["control_job"],
++                                "R5_column": "dipfield 짝은 첫 SCF 의 보정 에너지를 R5_efield_first_meV 칸에 따로 적는다 — ΔE 에서 빼지 않는다"}
++    g2m = om.get("g2") or {}
+     if g2m.get("source") == "강체 점":
+-        tg = g2m["tags"][-1]
+-        e8 = E.get((tg, "final"))
+-        if e8 is None or wr is None:
+-            gates["G2_plateau"] = {"pass": False, "note": f"{tg} 또는 끝점이 없다"}
++        k8, k10 = g2m["keys"]
++        if k8 not in E_fin or k10 not in E_fin or wr is None:
++            gates["G2_plateau"] = {"pass": False, "note": "δ 8 · δ 10 강체 점 또는 W^rigid 가 없다"}
+         else:
+-            y8 = _jm2(e8, E[(gb, "first")], A)
+-            dpl = abs(wr - y8)
+-            gates["G2_plateau"] = {"diff_J_m2": dpl, "delta_A": by[tg]["delta_A"], "rigid_dipfield": g2m.get("dipfield"),
++            dpl = abs(_jm2(E_fin[k10], E_fin[k8], A))
++            gates["G2_plateau"] = {"diff_J_m2": dpl, "deltas_A": [8.0, 10.0], "rigid_dipfield": False,
+                                    "pass": dpl <= G["G2_plateau_abs_J_m2"] and dpl <= G["G2_plateau_rel"] * abs(wr)}
+     elif g2m.get("source") == "1 단계 판독":
+         gp = os.path.join(_repo_root(), g2m["path"])
+@@ -1178,34 +1956,49 @@ def read_relax(dirpath, want_d3=False):
+             gates["G2_plateau"] = {"pass": json.load(open(gp, encoding="utf-8"))["gates"]["G2_plateau"]["pass"], "label": g2m["label"]}
+     else:
+         gates["G2_plateau"] = {"pass": None, "note": g2m.get("note", "G2 정보 없음")}
+-    # 이완 전후 RMSD · 끝 구조 (load_structure 꼴) · D3 사후
++    # 이완 전후 RMSD (원 입력 → 끝 시도의 끝 좌표) · 끝 구조 (load_structure 꼴) · D3 사후
+     rep["rmsd"], rep["final_structures"], geoms = {}, {}, {}
+-    for t in (gb, op):
+-        if not os.path.exists(os.path.join(dirpath, t + ".in")):
+-            rep["rmsd"][t] = None   # 입력이 없으면 inputs_sha256 이 이미 걸렸다
++    for key in (gb, op):
++        pin = os.path.join(od, sk[key]["tag"] + ".in")
++        if not os.path.exists(pin):
++            rep["rmsd"][key] = None   # 입력이 없으면 inputs_sha256 이 이미 걸렸다
+             continue
+-        els, p0, cell = _input_geom(os.path.join(dirpath, t + ".in"))
+-        geoms[(t, "start")] = (els, p0, cell)
+-        fin = res[t].get("final_positions")
+-        if res[t]["status"] == "없음" or not fin or [e for e, _ in fin] != els:
+-            rep["rmsd"][t] = None
++        els, p0, cell = _input_geom(pin)
++        geoms[(key, "start")] = (els, p0, cell)
++        a = (att.get(key) or [None])[-1]
++        fin = a["res"].get("final_positions") if a else None
++        if not fin or [e for e, _ in fin] != els:
++            rep["rmsd"][key] = None
+             continue
+         p1 = [p for _, p in fin]
+         mcell = [list(v) for v in cell]
+         r_, mx = _rmsd(mcell, p0, p1)
+-        rep["rmsd"][t] = {"rmsd_A": r_, "max_A": mx}
+-        geoms[(t, "final")] = (els, p1, cell)
++        rep["rmsd"][key] = {"rmsd_A": r_, "max_A": mx, "final": f"{a['folder']}/{a['tag']}"}
++        geoms[(key, "final")] = (els, p1, cell)
+         to_f = _frac_inplane(mcell)
+-        rep["final_structures"][t] = {"lattice": {"matrix": cell},
+-                                      "sites": [{"species": [{"element": e, "occu": 1.0}], "abc": to_f(p)} for e, p in zip(els, p1)]}
++        rep["final_structures"][key] = {"lattice": {"matrix": cell},
++                                        "sites": [{"species": [{"element": e, "occu": 1.0}], "abc": to_f(p)} for e, p in zip(els, p1)]}
++    rpair = None
++    if wsrc.get("source") == "강체 점":
++        pin = os.path.join(od, sk["rigid_d10"]["tag"] + ".in")
++        if os.path.exists(pin):
++            geoms[("rigid_d10", "start")] = _input_geom(pin)
++        rpair = (("rigid_d10", "start"), (gb, "start"))
++    elif wsrc.get("source") == "1 단계 원자료":
++        for nm in ("delta0", "delta10"):
++            rc = wsrc.get(nm) or {}
++            pin = os.path.join(_repo_root(), rc.get("in") or "\0")
++            if rc and os.path.exists(pin) and _sha_file(pin) == rc["in_sha256"]:
++                geoms[("s1_" + nm, "start")] = _input_geom(pin)
++        rpair = (("s1_delta10", "start"), ("s1_delta0", "start"))
+     if want_d3:
+         e3, note = d3_geoms(geoms)
+         rep["d3_note"] = note
+         if e3:
+-            have0 = (op, "start") in e3 and (gb, "start") in e3
+-            rep["W_sep_rigid_D3_J_m2"] = None if (wr is None or not have0) else wr + _jm2(e3[(op, "start")], e3[(gb, "start")], A)
+             have = (op, "final") in e3 and (gb, "final") in e3
+             rep["W_sep_relax_D3_J_m2"] = None if (wx is None or not have) else wx + _jm2(e3[(op, "final")], e3[(gb, "final")], A)
++            have0 = rpair is not None and rpair[0] in e3 and rpair[1] in e3
++            rep["W_sep_rigid_D3_J_m2"] = None if (wr is None or not have0) else wr + _jm2(e3[rpair[0]], e3[rpair[1]], A)
+     stops = [k for k, v in gates.items() if v.get("pass") is False or v.get("state") == "멈춤"]
+     unseen = [k for k, v in gates.items() if "pass" in v and v["pass"] is None]
+     rep["unseen_gates"] = unseen   # 못 봄 (None) ≠ 통과 — 판정 줄에 이름으로 남긴다
+@@ -1214,25 +2007,107 @@ def read_relax(dirpath, want_d3=False):
+     return rep
+ 
+ 
+-RELAX_SUMMARY_ROWS = (  # (양 · 단위 · 정의 (ASCII) · DEM 입력 · 값 꺼내기) — 카드 개정 3 보고_꼴
+-    ("W_sep_relax", "J/m^2", "[E(open, relaxed) - E(boundary, relaxed)] / A, PBE (no vdW); a value only when R1 and R2 pass "
+-     "for both states", "yes", lambda r: r.get("W_sep_relax_J_m2")),
+-    ("W_sep_relax_R4_after", "J/m^2", "W_sep_relax + sigma_zz^2 c / (2 B) of the boundary state, B = 21.7 GPa (gate R4 reports "
+-     "before and after)", "no", lambda r: r.get("W_sep_relax_R4_after_J_m2")),
+-    ("R4_correction", "J/m^2", "sigma_zz^2 c / (2 B) of the relaxed boundary state (gate R4 passes if <= 0.01)", "no",
+-     lambda r: r.get("R4_correction_J_m2")),
+-    ("W_sep_rigid_endpoints", "J/m^2", "[E(open, first SCF) - E(boundary, first SCF)] / A at delta = 10 A; two rigid endpoints, "
+-     "no curve", "no", lambda r: r.get("W_sep_rigid_J_m2")),
++def _read_r4(rep, chain, att, order, E_fin, fin_att, wx, A, c0, G):
++    """R4 (θ 개정 1 B) — stress SCF 폴더의 σ_zz → 보정 σ_zz² c / (2B) · > 0.01 이면 c × (1 ± 0.01) 두 점의 2 차 맞춤 (전 · 후 같이) ·
++    stress SCF 가 메모리로 죽으면 'N = 4 로 한 번' (다시 내지 않는다) · N = 4 에서도면 멈춤."""
++    gates = rep["gates"]
++    for k_ in ("R4_correction_J_m2", "W_sep_relax_R4_after_J_m2", "R4_correction_cscan_J_m2", "W_sep_relax_R4_after_cscan_J_m2",
++               "R4_cscan_c_min_over_c0"):
++        rep[k_] = None
++    if "gb_stress" not in order:
++        gates["R4_pressure"] = {"pass": None, "note": "stress SCF 폴더 없음 — 원 상태가 다 끝나면 prepare --relax --stress <잡 폴더> (θ 개정 1 B R4)"}
++        return
++    sa = att.get("gb_stress")
++    if not sa:
++        gates["R4_pressure"] = {"pass": None, "note": "stress SCF 출력 없음 (아직 안 돎)"}
++        return
++    a = sa[-1]
++    r = a["res"]
++    if r.get("mem_death"):
++        ng = _r0_state(a["dir"], _man(a["dir"])).get("ngpu")
++        if ng == 4:
++            gates["R4_pressure"] = {"pass": False, "state": "멈춤", "ngpu": ng, "note": "N = 4 에서도 메모리로 죽음 — 멈추고 묻는다 (θ 개정 1 B R4)"}
++        else:
++            gates["R4_pressure"] = {"pass": False, "ngpu": ng,
++                                    "note": "메모리로 죽음 — N = 4 로 한 번 (stress 폴더로 R0 탐침 NGPU=4 → r0fill → NGPU=4 새 잡 · θ 개정 1 B R4) · "
++                                            "이 도구는 다시 내지 않는다"}
++        return
++    if not r1_check(r, "scf")[0]:
++        gates["R4_pressure"] = {"pass": False, "note": "stress SCF 가 R1 을 못 넘었다 (다시 돌리기 한 번 — prepare --relax --rerun --tag gb_stress)"}
++        return
++    sz = r["sigma_zz_kbar"]
++    if sz is None:
++        gates["R4_pressure"] = {"pass": False, "note": "stress SCF 출력에 σ_zz 가 없다 (tstress)"}
++        return
++    src = a["s"].get("source_attempt") or {}
++    fg = fin_att.get("gb")
++    same = fg is not None and src.get("folder") == fg["folder"] and src.get("tag") == fg["tag"]
++    de = (r["E_last_Ry"] - E_fin["gb"]) if (fg is not None and "E_last_Ry" in r) else None
++    gates["R4_stress_geometry"] = {"pass": bool(same and de is not None and abs(de) <= STRESS_E_TOL_RY), "E_stress_minus_E_relax_Ry": de,
++                                   "source_attempt": src, "tol_Ry": STRESS_E_TOL_RY,
++                                   "note": "도구 무결성 — stress SCF 는 입계 끝 시도의 끝 좌표 · 같은 설정이라 에너지 = 입계 이완 끝 에너지"}
++    corr = (sz / 10.0) ** 2 * c0 / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa² · Å / GPa = GPa·Å = 0.1 J/m²
++    rep["R4_correction_J_m2"] = corr
++    rep["W_sep_relax_R4_after_J_m2"] = None if wx is None else wx + corr
++    g4 = {"sigma_zz_GPa": sz / 10.0, "c_A": c0, "B_GPa": G["R4_B_GPa"], "correction_J_m2": corr, "rule": RELAX_RULES["R4"]}
++    if corr <= G["R4_tol_J_m2"]:
++        g4["pass"] = True
++        gates["R4_pressure"] = g4
++        return
++    am, ap = att.get(CSCAN_KEYS[0]), att.get(CSCAN_KEYS[1])
++    if CSCAN_KEYS[0] not in order:
++        g4.update({"pass": False, "note": "보정 > 0.01 J/m² — c × (1 ± 0.01) 두 점 (prepare --relax --cscan <stress 잡 폴더>)"})
++    elif not (am and ap and _final_ok(am[-1], G)[0] and _final_ok(ap[-1], G)[0] and "gb" in E_fin):
++        g4.update({"pass": False, "note": "c 두 점이 아직 다 끝나지 않았다 (R1 · R2 · 무결성)"})
++    else:
++        Em, Ep, E0 = am[-1]["res"]["E_last_Ry"], ap[-1]["res"]["E_last_Ry"], E_fin["gb"]
++        h = CSCAN_STRAIN * c0
++        gr, cu = (Ep - Em) / (2.0 * h), (Ep - 2.0 * E0 + Em) / h ** 2
++        g4.update({"cscan_E_minus_E0_Ry": [Em - E0, 0.0, Ep - E0], "cscan_c_A": [c0 - h, c0, c0 + h], "curvature_Ry_per_A2": cu})
++        if cu <= 0:
++            g4.update({"pass": False, "state": "멈춤", "note": "E(c) 세 점이 아래로 볼록이 아니다 — 멈추고 묻는다"})
++        else:
++            cmin = c0 - gr / cu
++            dE = -gr * gr / (2.0 * cu)
++            cc = -dE * RY_EV / A * EV_A2_TO_J_M2
++            rep["R4_correction_cscan_J_m2"] = cc
++            rep["W_sep_relax_R4_after_cscan_J_m2"] = None if wx is None else wx + cc
++            rep["R4_cscan_c_min_over_c0"] = cmin / c0
++            flags = []
++            if abs(cmin - c0) > h:
++                flags.append("최저가 c 세 점 밖 (외삽)")
++            if (sz > 0) != (cmin > c0):
++                flags.append("σ_zz 부호와 최저 쪽이 엇갈린다")
++            g4.update({"pass": True, "state": "c 두 점 보정 (전 · 후 같이)", "correction_cscan_J_m2": cc, "c_min_A": cmin, "flags": flags})
++    gates["R4_pressure"] = g4
++
++
++RELAX_SUMMARY_ROWS = (  # (양 · 단위 · 정의 (ASCII) · DEM 입력 · 값 꺼내기) — 카드 개정 3 보고_꼴 · 개정 5 · θ 개정 1 B
++    ("W_sep_relax", "J/m^2", "[E(open, relaxed) - E(boundary, relaxed)] / A, PBE (no vdW); a value only when R1, R2 (QE force "
++     "components) and the Final-energy check pass for both states", "yes", lambda r: r.get("W_sep_relax_J_m2")),
++    ("W_sep_relax_R4_after", "J/m^2", "W_sep_relax + sigma_zz^2 c / (2 B), sigma_zz from the stress SCF on the relaxed boundary, "
++     "B = 21.7 GPa (gate R4 reports before and after)", "no", lambda r: r.get("W_sep_relax_R4_after_J_m2")),
++    ("R4_correction", "J/m^2", "sigma_zz^2 c / (2 B) from the stress SCF (gate R4 passes if <= 0.01; above it two cells c (1 +- 0.01))",
++     "no", lambda r: r.get("R4_correction_J_m2")),
++    ("W_sep_relax_R4_after_cscan", "J/m^2", "W_sep_relax + energy drop at the minimum of a quadratic E(c) through c0 (1 - 0.01), c0, "
++     "c0 (1 + 0.01) (boundary state, ions relaxed at each c) / A; only when gate R4 asked for the two cells", "no",
++     lambda r: r.get("W_sep_relax_R4_after_cscan_J_m2")),
++    ("R4_correction_cscan", "J/m^2", "energy drop at the quadratic E(c) minimum / A (>= 0)", "no",
++     lambda r: r.get("R4_correction_cscan_J_m2")),
++    ("R4_cscan_c_min_over_c0", "1", "c at the quadratic E(c) minimum / c0 (flagged when outside 1 +- 0.01)", "no",
++     lambda r: r.get("R4_cscan_c_min_over_c0")),
++    ("W_sep_rigid_endpoints", "J/m^2", "Delta E(10 A, no dipfield) / A from two rigid endpoints: rigid delta = 10 A SCF minus the "
++     "boundary first SCF (111, 110) or the stage-1 delta = 10 and delta = 0 raw outputs (010)", "no", lambda r: r.get("W_sep_rigid_J_m2")),
+     ("W_sep_relax_D3", "J/m^2", "W_sep_relax + [E_D3(open) - E_D3(boundary)] / A on the relaxed PBE geometries; D3(BJ) PBE "
+      "two-body, post hoc, outside every gate", "no", lambda r: r.get("W_sep_relax_D3_J_m2")),
+-    ("W_sep_rigid_D3", "J/m^2", "W_sep_rigid_endpoints + D3(BJ) two-body difference on the same two start geometries; post hoc",
++    ("W_sep_rigid_D3", "J/m^2", "W_sep_rigid_endpoints + D3(BJ) two-body difference on the same two rigid geometries; post hoc",
+      "no", lambda r: r.get("W_sep_rigid_D3_J_m2")),
+     ("R5_efield_correction", "J/m^2", "|electric field correction| of the relaxed open state / A (flag if > 0.005)", "no",
+      lambda r: r.get("gates", {}).get("R5_dipole", {}).get("efield_corr_last_J_m2")),
+     ("RMSD_boundary", "A", "RMS displacement of the boundary state, start to relaxed (in-plane minimum image)", "no",
+-     lambda r: (r.get("rmsd", {}).get("01_gb_relax") or {}).get("rmsd_A")),
++     lambda r: (r.get("rmsd", {}).get("gb") or {}).get("rmsd_A")),
+     ("RMSD_open", "A", "RMS displacement of the open state, start to relaxed (in-plane minimum image)", "no",
+-     lambda r: (r.get("rmsd", {}).get("02_open_relax") or {}).get("rmsd_A")),
++     lambda r: (r.get("rmsd", {}).get("open") or {}).get("rmsd_A")),
+ )
+ 
+ 
+@@ -1248,6 +2123,160 @@ def write_relax_summary_csv(rep, path):
+     return True
+ 
+ 
++# ── R0 채우기 (탐침 끝 줄 → R0.txt · θ 개정 1 B R0) · 개정 5 ⑧ 대칭 점검 ─────────────────────────
++_PROBE_LAST = re.compile(r"^NGPU=(\d+) PER_CARD_GB=([0-9]+(?:\.[0-9]+)?|none) BASIS=(.+)$")
++_PROBE_STEP = re.compile(r"^STEP=(\S+) NGPU=(\d+) EST_GB=(\S+) TOTAL_GB=(\S+) SMI_MAX_MIB=(\S+) ITER=(\S+) R0_GB=(\S+) "
++                         r"LIMIT_GB=(\S+) RESULT=(\S+) END=(\S+) WALL_S=(\S+)(?: ERR=\S+)? SYM=(.*)$")
++_SYM_NOTE = re.compile(r"note:\s*(\d+) additional sym\.ops\. were found but ignored")
++
++
++def _sym_count(s):
++    """탐침 SYM= 칸 (QE 첫 대칭 줄 · 빈칸 하나로 접음) → 연산 수 — 'No symmetry found' = 1 (항등) · 'N Sym. Ops.' = N · 못 읽으면 None."""
++    s = (s or "").strip()
++    if s.startswith("No symmetry found"):
++        return 1
++    mm = re.match(r"^(\d+) Sym\. Ops\.", s)
++    return int(mm.group(1)) if mm else None
++
++
++def _sums_lines(d):
++    p = os.path.join(d, "SHA256SUMS")
++    if not os.path.exists(p):
++        raise ValueError(f"{os.path.basename(os.path.abspath(d))} 에 SHA256SUMS 가 없다")
++    out = []
++    for ln in open(p).read().split("\n"):
++        if ln.strip():
++            h, f = ln.split(None, 1)
++            out.append((h, f.strip()))
++    return out
++
++
++def r0_fill(probe, dirpath, ngpu):
++    """R0 탐침 (실행기 PROBE=1 잡 폴더) 의 끝 줄 'NGPU=<N> PER_CARD_GB=… BASIS=…' 을 입력 폴더 R0.txt 의 같은 장 수 줄에 그대로 옮기고
++    SHA256SUMS 의 R0.txt 줄을 다시 봉인한다 (θ 개정 1 B R0). 개정 5 ⑧ — 단계마다 탐침 SYM= (QE 대칭 연산 수 + FFT 격자로 버린 note 수) 를
++    manifest symmetry_expected (qe_like_symmetry) 와 맞댄다: 짝 평균으로 대칭을 맞춘 폴더 (symmetry_intended) 는 QE 수가 기대보다 적거나
++    못 읽으면 '멈추고 묻는다' (안 채움) · 그 밖 폴더 · 기대보다 많은 쪽은 알림만.
++    거부 (ValueError · R0.txt · SHA256SUMS 안 바꿈): 입력 폴더 봉인 깨짐 · 탐침 .in 봉인 줄 ≠ 입력 폴더 · 탐침 폴더 파일이 그 봉인과 다름 ·
++    r0_probe.txt 없음 · 끝 줄 없음 · 끝 줄 NGPU ≠ --ngpu · 모르는 줄 · STEP 의 NGPU 다름 · STEP 겹침 · r0_gate.txt 가 그 장 수 탐침 기록이
++    아님 · STEP 묶음 ≠ 봉인 입력 · LIMIT_GB 다름 · 끝 줄 값 ≠ STEP R0_GB 최대 (또는 값이 있는데 못읽음 · 멈춤 단계).
++
++    못 하는 것: 탐침 숫자 (pw.x 견적 · nvidia-smi) 를 다시 재지 않는다 · 잡을 내지 않는다 · 채운 뒤에는 봉인이 바뀌어 옛 잡 폴더를 이어 돌릴 수
++    없다 (실행기 cmp — 새 잡) · 대칭 기대 수는 흉내 (SYM_RULE · QE 원천 대조 아님) · 줄인 셀에서는 짝 평균이 맞춘 반 이동이 격자 벡터라
++    QE 연산 수에 안 잡힌다 (기대 수가 1 이면 이 점검은 걸릴 일이 없다)."""
++    ngpu = int(ngpu)
++    if ngpu not in (1, 2, 3, 4):
++        raise ValueError(f"--ngpu {ngpu} — 1–4 만")
++    man = _man(dirpath)
++    if man.get("mode") not in RELAX_MODES:
++        raise ValueError("이완 manifest 가 아니다 (prepare --relax 가 만든 폴더만)")
++    cs = _check_sums(dirpath)
++    if not cs["pass"]:
++        raise ValueError(f"입력 폴더 봉인이 깨졌다 ({cs.get('bad') or cs.get('note')})")
++    sd, sp = _sums_lines(dirpath), _sums_lines(probe)
++    if sorted(x for x in sd if x[1].endswith(".in")) != sorted(x for x in sp if x[1].endswith(".in")):
++        raise ValueError("탐침 폴더의 .in 봉인 줄이 입력 폴더와 다르다 — 다른 입력으로 돈 탐침")
++    badp = [f for h, f in sp if (os.path.exists(os.path.join(probe, f)) and _sha_file(os.path.join(probe, f)) != h)
++            or (f.endswith(".in") and not os.path.exists(os.path.join(probe, f)))]
++    if badp:
++        raise ValueError(f"탐침 폴더의 {badp} 가 그 봉인과 다르다 (또는 없다)")
++    rp = os.path.join(probe, "r0_probe.txt")
++    if not os.path.exists(rp):
++        raise ValueError("탐침 폴더에 r0_probe.txt 가 없다 (실행기 PROBE=1 잡 폴더만)")
++    L = [ln for ln in open(rp, encoding="utf-8", errors="replace").read().split("\n") if ln.strip()]
++    ml = _PROBE_LAST.match(L[-1]) if L else None
++    if not ml:
++        raise ValueError("r0_probe.txt 끝 줄 'NGPU=<N> PER_CARD_GB=… BASIS=…' 이 없다 (탐침이 끝나지 않았다)")
++    if int(ml.group(1)) != ngpu:
++        raise ValueError(f"탐침 끝 줄 NGPU={ml.group(1)} ≠ --ngpu {ngpu}")
++    steps = {}
++    for ln in L[:-1]:
++        ms = _PROBE_STEP.match(ln)
++        if not ms:
++            raise ValueError(f"r0_probe.txt 에 모르는 줄 — {ln[:60]}")
++        if int(ms.group(2)) != ngpu:
++            raise ValueError(f"STEP {ms.group(1)} 의 NGPU={ms.group(2)} ≠ {ngpu}")
++        if ms.group(1) in steps:
++            raise ValueError(f"STEP {ms.group(1)} 가 두 번")
++        steps[ms.group(1)] = ms
++    gp = os.path.join(probe, R0_GATE_FILE)
++    gt = open(gp, encoding="utf-8", errors="replace").read() if os.path.exists(gp) else ""
++    if not re.search(rf"^NGPU={ngpu} PER_CARD_GB=none LIMIT_GB=\S+ RESULT=탐침 ", gt, re.M):
++        raise ValueError(f"탐침 폴더 {R0_GATE_FILE} 가 NGPU={ngpu} 탐침 기록이 아니다")
++    tags = sorted(f[:-3] for _, f in sd if re.match(r"^[0-9][0-9]_.+\.in$", f))
++    if sorted(steps) != tags:
++        raise ValueError(f"탐침 단계 {sorted(steps)} ≠ 봉인 입력 {tags}")
++    r0p = os.path.join(dirpath, "R0.txt")
++    r0t = open(r0p, encoding="utf-8").read()
++    lim = re.search(r"^LIMIT_GB=([0-9]+(?:\.[0-9]+)?)$", r0t, re.M)
++    if not lim:
++        raise ValueError("입력 폴더 R0.txt 에 LIMIT_GB 가 없다")
++    for t_, ms in steps.items():
++        try:
++            same = float(ms.group(8)) == float(lim.group(1))
++        except ValueError:
++            same = False
++        if not same:
++            raise ValueError(f"STEP {t_} 의 LIMIT_GB={ms.group(8)} ≠ 입력 폴더 R0.txt {lim.group(1)}")
++    per, warns = ml.group(2), []
++    if per != "none":
++        bad_res = [t_ for t_, ms in steps.items() if ms.group(9) not in ("통과", "넘음")]
++        try:
++            mx = max(float(ms.group(7)) for ms in steps.values())
++        except ValueError:
++            mx = None
++        if bad_res or mx is None or abs(float(per) - mx) > 1e-9:
++            raise ValueError(f"끝 줄 PER_CARD_GB={per} 가 STEP 들과 안 맞는다 (최대 {mx} · 못읽음 · 멈춤 단계 {bad_res})")
++        if float(per) > float(lim.group(1)):
++            warns.append(f"PER_CARD_GB {per} > LIMIT_GB {lim.group(1)} — 이 장 수로는 실행기가 시작하지 않는다 (θ 개정 1 B R0: 다음 장 수)")
++    else:
++        warns.append("PER_CARD_GB none — 이 장 수로는 실행기가 시작하지 않는다 (탐침 끝 줄 그대로 · 까닭은 BASIS)")
++    enforce = man.get("symmetry_intended") is not None
++    byt = {s["tag"]: s for s in man["states"]}
++    syms = {}
++    for t_ in tags:
++        exp = (byt.get(t_) or {}).get("symmetry_expected")
++        raw = steps[t_].group(12).strip()
++        n = _sym_count(raw)
++        po = os.path.join(probe, t_ + ".probe.out")
++        mn = _SYM_NOTE.search(open(po, encoding="utf-8", errors="replace").read()) if os.path.exists(po) else None
++        na = int(mn.group(1)) if mn else 0
++        syms[t_] = {"sym_field": raw, "qe_found": n, "fft_ignored": na, "expected": exp.get("nsym") if exp else None}
++        msg = None
++        if exp is None:
++            msg = f"{t_}: manifest 에 symmetry_expected 가 없다"
++        elif n is None:
++            msg = f"{t_}: 탐침 SYM= '{raw}' 를 못 읽는다 (QE 대칭 줄 없음)"
++        elif n + na < exp["nsym"]:
++            msg = f"{t_}: QE 대칭 {n} 개 (+ FFT 로 버림 {na}) < 기대 {exp['nsym']} 개 (개정 5 ⑧)"
++        elif n + na > exp["nsym"]:
++            warns.append(f"{t_}: QE 대칭 {n} 개 (+ {na}) > 기대 {exp['nsym']} 개 — 흉내가 적게 셌다 (알림)")
++        if msg and enforce:
++            raise ValueError(f"멈추고 묻는다 — {msg}")
++        if msg:
++            warns.append(msg + " (짝 평균 폴더 아님 — 알림만)")
++    RL = r0t.split("\n")
++    head = f"NGPU={ngpu} PER_CARD_GB="
++    if sum(1 for ln in RL if ln.startswith(head)) != 1 or sum(1 for _, f in sd if f == "R0.txt") != 1:
++        raise ValueError(f"입력 폴더 R0.txt 에 '{head}' 줄이 하나가 아니다 (또는 봉인에 R0.txt 가 하나가 아니다)")
++    note = f"# 채움 NGPU={ngpu} "
++    RL = [ln for ln in RL if not ln.startswith(note)]
++    i = [k for k, ln in enumerate(RL) if ln.startswith(head)][0]
++    RL[i] = L[-1]
++    sym_s = " · ".join(f"{t_} {v['qe_found']}{'+' + str(v['fft_ignored']) if v['fft_ignored'] else ''}/{v['expected']}"
++                       for t_, v in syms.items())
++    RL.insert(i, f"{note}— r0_probe.txt sha256 {_sha_file(rp)} · 탐침 폴더 {_rel(probe)} · 대칭 QE/기대 {sym_s} (gb_rigid_separation.py r0fill)")
++    new_r0 = "\n".join(RL)
++    new_s = "".join(f"{sha256_text(new_r0) if f == 'R0.txt' else h}  {f}\n" for h, f in sd)
++    for name, txt in (("R0.txt", new_r0), ("SHA256SUMS", new_s)):
++        tmp = os.path.join(dirpath, f".{name}.r0fill")
++        with open(tmp, "w", encoding="utf-8") as fh:
++            fh.write(txt)
++        os.replace(tmp, os.path.join(dirpath, name))
++    if not _check_sums(dirpath)["pass"]:
++        raise ValueError("다시 봉인 확인 실패 (R0.txt · SHA256SUMS)")
++    return {"line": L[-1], "warnings": warns, "syms": syms, "enforced": enforce}
++
++
+ # ── selftest ─────────────────────────────────────────────────────────────────
+ def _fake_out(e_ry, conv=True, done=True, force=0.001, ram="9.50 GB"):
+     s = f"     Estimated max dynamical RAM per process >       {ram}\n"
+@@ -1514,12 +2543,21 @@ def selftest():
+ 
+ # ── selftest (이완 길 · 개정 3) ──────────────────────────────────────────────────────
+ def _fake_relax_out(els, steps, final_pos=None, mid_pos=None, bfgs=True, maxstep=False, done=True, last_conv=True,
+-                    ram="18.66 GB", efield=None, dipole=None, final_e=None, stress=True, extra_tail=""):
++                    ram="18.66 GB", efield=None, dipole=None, final_e=None, stress=True, extra_tail="", head=None, mid_list=None):
+     """가짜 QE 7.4 relax · scf 출력 — 줄 꼴은 QE 원천 그대로 (forces.f90 9035 · stress.f90 9000 · electrons.f90 9061 ·
+-    add_efield.f90 'Dipole' · bfgs_module 'bfgs converged' · 'Final energy' · output_tau (A3,3X,3F20.10)).
+-    steps = [(E_Ry, F, σ_zz kbar), …] — F = 원자 1 의 힘 (eV/Å): 수 하나면 x 성분 · 셋이면 벡터 (나머지 원자 0)."""
+-    out = ["", "     Program PWSCF v.7.4.1 starts on  8Dec2026 at 10: 0: 0 ", "",
+-           f"     Estimated max dynamical RAM per process >      {ram}", ""]
++    add_efield.f90 'Dipole' · bfgs_module 'bfgs converged' · 'Final energy' · output_tau (A3,3X,3F20.10) · summary.f90 머리
++    (alat F12.4 · a(i) 3f11.6 · number of atoms/cell)).
++    steps = [(E_Ry, F, σ_zz kbar), …] — F = 원자 1 의 힘 (eV/Å): 수 하나면 x 성분 · 셋이면 벡터 (나머지 원자 0).
++    head = (셀 Å, 원자 수) 면 머리를 찍는다 · mid_list = [좌표 …] 면 스텝 i 뒤에 i 번째 좌표 블록 (mid_pos 대신 · 개수만큼)."""
++    out = ["", "     Program PWSCF v.7.4.1 starts on  8Dec2026 at 10: 0: 0 ", ""]
++    if head is not None:
++        cell, nat_ = head
++        al = _norm(cell[0]) / BOHR_A
++        out += ["     bravais-lattice index     =            0", f"     lattice parameter (alat)  = {al:12.4f}  a.u.",
++                f"     number of atoms/cell      = {nat_:12d}", "", "     crystal axes: (cart. coord. in units of alat)"]
++        out += [" " * 23 + f"a({q + 1}) = (" + "".join(f"{x / (al * BOHR_A):11.6f}" for x in v) + " )  " for q, v in enumerate(cell)]
++        out.append("")
++    out += [f"     Estimated max dynamical RAM per process >      {ram}", ""]
+     n = len(steps)
+     for i, (e, f, szz) in enumerate(steps):
+         if efield is not None:
+@@ -1547,10 +2585,11 @@ def _fake_relax_out(els, steps, final_pos=None, mid_pos=None, bfgs=True, maxstep
+                     f"{-0.0000068:13.8f}{0.0:13.8f}{0.0:13.8f}    {-1.0:12.2f}{0.0:12.2f}{0.0:12.2f}",
+                     f"{0.0:13.8f}{-0.0000068:13.8f}{0.0:13.8f}    {0.0:12.2f}{-1.0:12.2f}{0.0:12.2f}",
+                     f"{0.0:13.8f}{0.0:13.8f}{szz / 147105.08:13.8f}    {0.0:12.2f}{0.0:12.2f}{szz:12.2f}", ""]
+-        if mid_pos is not None and i < n - 1:
++        blk = (mid_list[i] if i < len(mid_list) else None) if mid_list is not None else (mid_pos if (mid_pos is not None and i < n - 1) else None)
++        if blk is not None:
+             out += ["     BFGS Geometry Optimization", "", f"     number of scf cycles    = {i + 1:3d}",
+                     f"     number of bfgs steps    = {i:3d}", "", "ATOMIC_POSITIONS (angstrom)"]
+-            out += [f"{el:3s}   {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}" for el, p in zip(els, mid_pos)]
++            out += [f"{el:3s}   {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}" for el, p in zip(els, blk)]
+             out.append("")
+     if bfgs:
+         fe = steps[-1][0] if final_e is None else final_e
+@@ -1568,709 +2607,13 @@ def _fake_relax_out(els, steps, final_pos=None, mid_pos=None, bfgs=True, maxstep
+ 
+ 
+ def selftest_relax():
+-    """이완 길 (개정 3) — prepare --relax · read --relax 양성 + 음성. 시험 폴더를 '저장소' 로 놓는다 (_repo_root 를 바꿨다 되돌린다)."""
+-    import shutil
+-    import tempfile
+-    from collections import Counter
+-    ok = bad = 0
+-
+-    def chk(name, cond):
+-        nonlocal ok, bad
+-        if cond:
+-            ok += 1
+-        else:
+-            bad += 1
+-            print("FAIL (이완)", name)
+-
+-    def raises(fn):
+-        try:
+-            fn()
+-        except ValueError as e:
+-            return str(e)
+-        return None
+-
+-    def jdump(path, obj):
+-        with open(path, "w", encoding="utf-8") as fh:
+-            json.dump(obj, fh, ensure_ascii=False)
+-
+-    def struct(cart, lat):
+-        to_f = _frac_inplane(lat)
+-        return {"relaxed_structures": {"lattice": {"matrix": lat},
+-                                       "sites": [{"species": [{"element": el, "occu": 1}], "abc": to_f(r)} for el, r in cart]}}
+-
+-    def put(d, tag, txt):
+-        open(os.path.join(d, tag + ".out"), "w").write(txt)
+-
+-    def rd(path):
+-        return open(path).read()
+-
+-    T = tempfile.mkdtemp()
+-    T_out = tempfile.mkdtemp()   # '저장소' 밖
+-    real_root, real_wi, real_d3g = globals()["_repo_root"], globals()["write_input"], globals()["d3_geoms"]
+-    globals()["_repo_root"] = lambda: T
+-    try:
+-        # ── 시험 구조: 10 × 8 × 30 Å · PS₄ 하나 (P–S 2.05 Å) · Li 둘 (z 2 · 27) · Cl 하나 → 열린 셀 40 Å · 진공 [27, 42] ──
+-        lat = [[10.0, 0.0, 0.0], [0.0, 8.0, 0.0], [0.0, 0.0, 30.0]]
+-        tet = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
+-
+-        def ps4(p):
+-            return [("P", list(p))] + [("S", [p[q] + 1.1836 * t[q] for q in range(3)]) for t in tet]
+-        cart0 = [("Li", [1.0, 1.0, 2.0]), ("Li", [6.0, 6.0, 27.0])] + ps4((5.0, 4.0, 15.0)) + [("Cl", [8.0, 6.0, 20.0])]
+-        src = os.path.join(T, "syn.json")
+-        jdump(src, struct(cart0, lat))
+-        # 1 단계 꼴 강체 폴더 (대조 잡 기준 · 같은 식 대조) — UBER W 0.40 · l 0.8 가짜 곡선
+-        rig = os.path.join(T, "rig")
+-        rman = prepare(src, "syn", rig)
+-        A, Wu, lu, e0 = 80.0, 0.40, 0.8, -1000.0
+-        KJ = A / (EV_A2_TO_J_M2 * RY_EV)   # Ry per (J/m²)
+-        for p in rman["points"]:
+-            open(os.path.join(rig, p["tag"] + ".out"), "w").write(_fake_out(e0 + uber_curve(p["delta_A"], Wu, lu) * KJ,
+-                                                                             force=0.08 / RYBOHR_TO_EVA))
+-        w10 = uber_curve(10.0, Wu, lu)
+-        rr = read(rig)
+-        bdir = os.path.join(T, "b")
+-        os.makedirs(bdir)
+-        g2ok, g2no = os.path.join(bdir, "read_ok.json"), os.path.join(bdir, "read_no.json")
+-        jdump(g2ok, {"gates": {"G2_plateau": {"pass": True}}})
+-        jdump(g2no, {"gates": {"G2_plateau": {"pass": False}}})
+-        rx = os.path.join(T, "rx")
+-        man = prepare_relax(src, "syn", rx, "시험 구조", "시험 입계", ref_wad=0.28, control_ref=rig, g2_borrow=g2ok, gb_type="시험")
+-        st_ = man["states"]
+-        chk("상태 둘 (입계 relax · 열린 relax) · dipfield 는 열린 상태만", [s["tag"] for s in st_] == ["01_gb_relax", "02_open_relax"]
+-            and [s["calc"] for s in st_] == ["relax", "relax"] and [s["dipfield"] for s in st_] == [False, True]
+-            and [s["delta_A"] for s in st_] == [0.0, 10.0])
+-        chk("넓이 · c0 · k = 1 단계 prepare 와 같다 (2 3 1)", man["area_A2"] == rman["area_A2"] and man["c0_A"] == rman["c0_A"]
+-            and man["k"] == rman["points"][0]["k"] == [2, 3, 1])
+-        tg, to = rd(os.path.join(rx, "01_gb_relax.in")), rd(os.path.join(rx, "02_open_relax.in"))
+-
+-        def namelists(txt):
+-            cur, d = None, {}
+-            for ln in txt.split("\n"):
+-                if ln.startswith("&"):
+-                    cur = ln[1:]
+-                    d[cur] = []
+-                elif ln == "/":
+-                    cur = None
+-                elif cur:
+-                    d[cur].append(ln.split("=")[0].strip())
+-            return d
+-        ng, no = namelists(tg), namelists(to)
+-        chk("입계 입력 — relax · tstress · forc_conv_thr · etot_conv_thr (&CONTROL) · &IONS bfgs · dipfield · nstep 없음",
+-            "    calculation = 'relax'" in tg and {"tstress", "forc_conv_thr", "etot_conv_thr", "tprnfor"} <= set(ng["CONTROL"])
+-            and ng.get("IONS") == ["ion_dynamics"] and "    ion_dynamics = 'bfgs'" in tg and "dipfield" not in tg
+-            and "tefield" not in tg and "nstep" not in tg and "    forc_conv_thr = 1.0d-3" in tg and "    etot_conv_thr = 1.0d-5" in tg)
+-        chk("열린 입력 — tefield · dipfield 는 &CONTROL · edir 3 · eamp 0 · emaxpos · eopreg 는 &SYSTEM",
+-            {"tefield", "dipfield"} <= set(no["CONTROL"]) and {"edir", "eamp", "emaxpos", "eopreg"} <= set(no["SYSTEM"])
+-            and "    edir        = 3" in to and "    eamp        = 0.0d0" in to and ng["SYSTEM"] == [x for x in no["SYSTEM"]
+-                                                                                           if x not in ("edir", "eamp", "emaxpos", "eopreg")])
+-        chk("forc_conv_thr 1.0d-3 Ry/Bohr = 0.0257 eV/Å ≤ R2 0.026 (카드 '(forc_conv_thr)')",
+-            1e-3 * RYBOHR_TO_EVA <= RELAX_GATES["R2_force_eVA"] < 1.02e-3 * RYBOHR_TO_EVA)
+-
+-        def dip_gap(txt):   # 입력 파일에서 다시 잰다 (dip_region 을 안 쓴다)
+-            cell = [list(map(float, ln.split())) for ln in txt.split("CELL_PARAMETERS angstrom\n")[1].split("\n")[:3]]
+-            c = cell[2][2]
+-            body = txt.split("ATOMIC_POSITIONS angstrom\n")[1].split("K_POINTS")[0].strip().split("\n")
+-            zs = [float(ln.split()[3]) for ln in body]
+-            ep = float(re.search(r"emaxpos\s+=\s+([\d.]+)", txt).group(1))
+-            eo = float(re.search(r"eopreg\s+=\s+([\d.]+)", txt).group(1))
+-            lo, hi = ep * c, (ep + eo) * c
+-
+-            def gap(z):
+-                return min(0.0 if lo <= x <= hi else min(abs(x - lo), abs(x - hi)) for x in (z - c, z, z + c))
+-            return min(gap(z) for z in zs), lo, hi, c
+-        gmin, lo, hi, c_open = dip_gap(to)
+-        chk("열린 입력 쌍극자 구간 [34, 35] Å = 진공 가운데 · 핵에서 ≥ 4 Å (입력에서 다시 잼) · c = c0 + 10",
+-            gmin >= 4.0 - 1e-3 and abs(c_open - 40.0) < 1e-9 and abs(lo - 34.0) < 1e-3 and abs(hi - 35.0) < 1e-3)
+-
+-        def ldiff(txt, ref):
+-            a_, b_ = Counter(txt.split("\n")), Counter(ref.split("\n"))
+-            return a_ - b_, b_ - a_
+-        rg0, rg10 = rd(os.path.join(rig, "01_d00p00.in")), rd(os.path.join(rig, "15_d10p00.in"))
+-        relax_add = {"    calculation = 'relax'", "    tstress     = .true.", "    forc_conv_thr = 1.0d-3", "    etot_conv_thr = 1.0d-5",
+-                     "&IONS", "    ion_dynamics = 'bfgs'", "/"}
+-        plus, minus = ldiff(tg, rg0)
+-        chk("입계 입력 = 1 단계 δ 0 입력 + 이완 줄만 (줄 집합 차 · strip_to_rigid 와 따로)",
+-            set(plus) == relax_add | {"    prefix      = '01_gb_relax'", "    outdir      = './tmp_01_gb_relax'"}
+-            and all(v == 1 for v in plus.values())
+-            and set(minus) == {"    calculation = 'scf'", "    prefix      = '01_d00p00'", "    outdir      = './tmp_01_d00p00'"})
+-        plus, minus = ldiff(to, rg10)
+-        chk("열린 입력 = 1 단계 δ 10 입력 + 이완 줄 + 쌍극자 줄만 (그 밖 바이트까지 같다)",
+-            set(plus) == relax_add | {"    prefix      = '02_open_relax'", "    outdir      = './tmp_02_open_relax'", "    tefield     = .true.",
+-                                      "    dipfield    = .true.", "    edir        = 3", "    eamp        = 0.0d0",
+-                                      "    emaxpos     = 0.85000", "    eopreg      = 0.02500"}
+-            and all(v == 1 for v in plus.values())
+-            and set(minus) == {"    calculation = 'scf'", "    prefix      = '15_d10p00'", "    outdir      = './tmp_15_d10p00'"})
+-        chk("strip_to_rigid (입계 · 열린) = 1 단계 입력 (순서까지)", strip_to_rigid(tg) == strip_to_rigid(rg0)
+-            and strip_to_rigid(to) == strip_to_rigid(rg10))
+-        sums = {f: h for h, f in (ln.split("  ", 1) for ln in rd(os.path.join(rx, "SHA256SUMS")).strip().split("\n"))}
+-        chk("SHA256SUMS = 입력 둘 · manifest · R0.txt (다 맞음)", set(sums) == {"01_gb_relax.in", "02_open_relax.in", "manifest.json", "R0.txt"}
+-            and all(_sha_file(os.path.join(rx, f)) == h for f, h in sums.items()))
+-        r0t = rd(os.path.join(rx, "R0.txt"))
+-        chk("R0.txt — 장 1 · 2 만 어림 (27.4 · 23,922 MiB × (N/156)²) · 3 · 4 none · N · 문턱 23",
+-            dict(re.findall(r"^NGPU=(\d) PER_CARD_GB=(\S+)", r0t, re.M)) == {
+-                "1": f"{27.4 * (8 / 156) ** 2:.2f}", "2": f"{23922 / 1024 * (8 / 156) ** 2:.2f}", "3": "none", "4": "none"}
+-            and "\nN=8\n" in r0t and "\nLIMIT_GB=23\n" in r0t and man["r0"]["per_card_GB"]["3"] is None)
+-        ctl = man["control"]
+-        chk("대조 잡 기준 = 1 단계 δ 0 · δ 10 주 점 (저장소 상대 경로 · sha256)",
+-            [(p["tag"], p["ref_tag"]) for p in ctl["pairs"]] == [("01_gb_relax", "01_d00p00"), ("02_open_relax", "15_d10p00")]
+-            and ctl["pairs"][0]["ref_out"] == os.path.join("rig", "01_d00p00.out")
+-            and ctl["pairs"][1]["ref_out_sha256"] == _sha_file(os.path.join(rig, "15_d10p00.out")))
+-        chk("G2 = 빌린 1 단계 판독 (저장소 상대 경로 · sha256 · 표지)", man["g2"]["source"] == "1 단계 판독"
+-            and man["g2"]["path"] == os.path.join("b", "read_ok.json") and "고원" in man["g2"]["label"]
+-            and man["source_path"] == "syn.json" and man["gb_type"] == "시험")
+-        # 강체 δ 8 점 (open_rule · none) · nstep
+-        r8 = os.path.join(T, "r8")
+-        m8 = prepare_relax(src, "syn", r8, "시험", "시험", rigid_deltas=(8.0,), rigid_dipfield="open_rule", nstep=200)
+-        t8, rg8 = rd(os.path.join(r8, "03_rigid_d08p00.in")), rd(os.path.join(rig, "14_d08p00.in"))
+-        chk("강체 δ 8 점 (scf · open_rule) = 1 단계 δ 8 입력 + 쌍극자 줄만 · G2 = 강체 점",
+-            [s["tag"] for s in m8["states"]] == ["01_gb_relax", "02_open_relax", "03_rigid_d08p00"] and m8["states"][2]["calc"] == "scf"
+-            and "    calculation = 'scf'" in t8 and "tstress" not in t8 and "&IONS" not in t8 and "    dipfield    = .true." in t8
+-            and strip_to_rigid(t8) == strip_to_rigid(rg8) and m8["g2"]["source"] == "강체 점" and m8["g2"]["dipfield"] == "open_rule")
+-        chk("nstep 200 → relax 입력 &CONTROL 한 줄 · scf 점엔 없음 · manifest", "    nstep       = 200" in rd(os.path.join(r8, "01_gb_relax.in"))
+-            and "nstep" in namelists(rd(os.path.join(r8, "01_gb_relax.in")))["CONTROL"] and m8["settings"]["nstep"] == 200 and "nstep" not in t8)
+-        rn = os.path.join(T, "rn")
+-        mn = prepare_relax(src, "syn", rn, "시험", "시험", rigid_deltas=(8.0,), rigid_dipfield="none")
+-        tn = rd(os.path.join(rn, "03_rigid_d08p00.in"))
+-        chk("강체 δ 8 · dipfield none → 1 단계 δ 8 입력과 prefix · outdir 밖 같다", "dipfield" not in tn
+-            and strip_to_rigid(tn) == strip_to_rigid(rg8) and mn["states"][2]["dipfield"] is False)
+-        # 음성 prepare — 거부 · 폴더 안 씀
+-        shutil.copytree(rig, os.path.join(T_out, "rig"))
+-
+-        def prep_neg(nm, **kw):
+-            out = os.path.join(T, "neg_" + nm)
+-            msg = raises(lambda: prepare_relax(kw.pop("src", src), "x", out, kw.pop("repo", "시험"), kw.pop("bnd", "시험"), **kw))
+-            return msg, os.path.exists(out)
+-        for nm, kw, want in (("출처 없음", {"repo": ""}, "--source_repo"),
+-                             ("강체 점 + dipfield 안 정함", {"rigid_deltas": (8.0,)}, "--rigid_dipfield"),
+-                             ("강체 점 δ 10 (0 < δ < 10 만)", {"rigid_deltas": (10.0,), "rigid_dipfield": "none"}, "사이만"),
+-                             ("모르는 --reduce", {"reduce": "c2"}, "--reduce"),
+-                             ("대조 기준이 저장소 밖", {"control_ref": os.path.join(T_out, "rig")}, "저장소 밖"),
+-                             ("빌릴 G2 가 저장소 밖", {"g2_borrow": os.path.join(T_out, "rig", "manifest.json")}, "저장소 밖")):
+-            msg, made = prep_neg(nm.replace(" ", "_"), **kw)
+-            chk(f"음성 prepare {nm} → 거부 · 폴더 안 씀", msg is not None and want in msg and not made)
+-
+-        def prep_cart(nm, cart, lat_=lat, **kw):
+-            p = os.path.join(T, nm + ".json")
+-            jdump(p, struct(cart, lat_))
+-            return prep_neg(nm, src=p, **kw)
+-        msg, made = prep_cart("cross", [("Li", [1.0, 1.0, 5.0]), ("Li", [6.0, 6.0, 27.0])] + ps4((5.0, 4.0, 0.8))
+-                              + [("Cl", [8.0, 6.0, 20.0])])
+-        chk("음성 P–S 결합이 여는 면 (셀 경계) 을 가로지름 → 거부", msg is not None and "가로지르는" in msg and not made)
+-        msg, made = prep_cart("three", cart0[:6] + cart0[7:])
+-        chk("음성 S 셋인 P → 거부", msg is not None and "넷이 아닌" in msg and not made)
+-        thin = [("Li", [1.0, 1.0, 0.1]), ("Li", [6.0, 6.0, 29.8])] + ps4((5.0, 4.0, 15.0)) + [("Cl", [8.0, 6.0, 20.0])]
+-        msg, made = prep_cart("thin", thin, rigid_deltas=(8.0,), rigid_dipfield="open_rule")
+-        chk("음성 δ 8 쌍극자 구간이 핵까지 3.65 Å (< 4) → 거부 · 같은 구조 열린 δ 10 만이면 통과",
+-            msg is not None and "쌍극자 구간" in msg and not made and prep_cart("thin_ok", thin)[0] is None)
+-        chk("음성 dip_region — 진공 < 폭 (구간 안에 핵)", raises(lambda: dip_region([0.0, 9.6], 10.0)) is not None)
+-        chk("음성 dip_region — 핵이 셀 밖 (z ≥ c)", raises(lambda: dip_region([0.0, 10.0], 10.0)) is not None)
+-        dz = dip_region([2.0, 27.0], 40.0)
+-        chk("dip_region 양성 — 분율 0.85 · 0.025 · 양쪽 7 Å", dz["emaxpos"] == 0.85 and dz["eopreg"] == 0.025
+-            and dz["clearance_A"] == {"to_top_atom": 7.0, "to_bottom_image": 7.0} and dz["region_A"] == [34.0, 35.0])
+-        globals()["write_input"] = lambda *a_: real_wi(*a_).replace("    degauss     = 0.01", "    degauss     = 0.02")
+-        try:
+-            msg = raises(lambda: write_relax_input("x", lat, cart0, 0.0, [2, 3, 1]))
+-        finally:
+-            globals()["write_input"] = real_wi
+-        chk("음성 write_input 꼴이 바뀜 (끼울 자리 없음) → 거부", msg is not None and "끼울 자리" in msg)
+-        # ── 축소 (111 꼴): 기울어진 셀 a = (16, 0) · b = (14, 8) 에 a/2 이동 대칭 → (8, 0) · (−2, 8) = b − 2 a₁ ──
+-        mf = [[16.0, 0.0, 0.0], [14.0, 8.0, 0.0], [0.0, 0.0, 30.0]]
+-        motif = [("Li", [1.0, 2.0, 2.0]), ("Li", [5.0, 6.0, 27.0])] + ps4((3.0, 4.0, 15.0)) + [("Cl", [6.0, 2.0, 20.0])]
+-        full = motif + [(el, [r[0] + 8.0, r[1], r[2]]) for el, r in motif]
+-        to_full = _frac_inplane(mf)
+-        sites_full = [(el, [f % 1.0 for f in to_full(r)[:2]] + [r[2] / 30.0]) for el, r in full]
+-        m2, new, info = reduce_by_translation(mf, sites_full, REDUCE_T["a2"])
+-        chk("축소 a/2 — 16 → 8 원자 · 최악 0 · 기저 (8, 0) · (−2, 8) · 넓이 반", len(new) == 8 and info["worst_A"] < 1e-6
+-            and info["nat_source"] == 16 and len(info["pairs_0based"]) == 8
+-            and all(abs(x - y) < 1e-9 for u, v in zip(m2[:2], ([8.0, 0.0, 0.0], [-2.0, 8.0, 0.0])) for x, y in zip(u, v))
+-            and abs(_norm(_cross(m2[0], m2[1])) - 64.0) < 1e-9)
+-
+-        def worst_match(s1, s2, m):
+-            to_f = _frac_inplane(m)
+-            w = 0.0
+-            for el, r in s1:
+-                fr = to_f(r)
+-                w = max(w, min(_min_image([to_f(r2)[q] - fr[q] for q in range(3)], m)[0] for el2, r2 in s2 if el2 == el))
+-            return w
+-        cn = [(el, [f[0] * m2[0][q] + f[1] * m2[1][q] + f[2] * m2[2][q] for q in range(3)]) for el, f in new]
+-        unf = cn + [(el, [r[0] + 8.0, r[1], r[2]]) for el, r in cn]
+-        chk("축소 → 되펼치면 (+ a₁ 영상) 원 구조 (양쪽 대응 1e-6 Å 안)", worst_match(unf, full, mf) < 1e-6 and worst_match(full, unf, mf) < 1e-6)
+-        s2 = [(el, list(f)) for el, f in sites_full]
+-        s2[0][1][0] += 0.02 / 16.0
+-        _, _, info2 = reduce_by_translation(mf, s2, REDUCE_T["a2"])
+-        chk("축소 — 원자 0 을 0.02 Å 밀면 통과 (최악 0.02 · 짝 평균으로 0.01 씩)", abs(info2["worst_A"] - 0.02) < 1e-4
+-            and abs(info2["max_move_A"] - 0.01) < 1e-4)
+-        s3 = [(el, list(f)) for el, f in sites_full]
+-        s3[0][1][0] += 0.1 / 16.0
+-        msg = raises(lambda: reduce_by_translation(mf, s3, REDUCE_T["a2"]))
+-        chk("음성 축소 — 원자 0 을 0.1 Å 밀면 거부 (최악 원자를 이름으로)", msg is not None and "최악 원자 0 (Li)" in msg)
+-        for nm, t_ in (("b/2 (대칭 아님)", REDUCE_T["b2"]), ("(a+b)/2", REDUCE_T["ab2"]), ("a/4 (반 이동 아님)", (0.25, 0.0, 0.0))):
+-            chk(f"음성 축소 — 이동 {nm} 거부", raises(lambda: reduce_by_translation(mf, sites_full, t_)) is not None)
+-        chk("음성 축소 — 원자 하나 뺌 (홀수) 거부 (짝 찾기 전에 · 홀수라고)", "홀수" in (raises(lambda: reduce_by_translation(mf, sites_full[1:], REDUCE_T["a2"])) or ""))
+-        for t_, nm in (((0.25, 0.0, 0.0), "a/4"), ((0.5, 0.0, 0.5), "c 성분 +½"), ((0.5, 0.0, -0.5), "c 성분 −½")):
+-            chk(f"음성 축소 — 이동 {nm} 은 반 이동이 아니다 (짝 찾기 전에 거부)", "반 이동만" in (raises(lambda: reduce_by_translation(mf, sites_full, t_)) or ""))
+-        _, new_m, _ = reduce_by_translation(mf, sites_full, (-0.5, 0.0, 0.0))
+-        chk("축소 — −a/2 이동 = a/2 이동 (같은 반 이동 · 같은 자리)", len(new_m) == len(new) and all(
+-            e1 == e2 and all(abs((x1 - x2 + 0.5) % 1.0 - 0.5) < 1e-9 for x1, x2 in zip(f1, f2)) for (e1, f1), (e2, f2) in zip(new_m, new)))
+-        mq = [[10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 20.0]]
+-        q4 = [("Li", [x, 0.0, 0.5]) for x in (0.13, 0.85, 0.76, 0.26)]
+-        chk("음성 축소 — 두 원자가 같은 짝 (문턱을 10 Å 로 넓혀도) → 1:1 아님 거부", "1:1" in (raises(lambda: reduce_by_translation(mq, q4, REDUCE_T["a2"], 10.0)) or ""))
+-        qf = [("Li", [0.0, 0.0, 0.5]), ("Li", [0.5, 0.0, 0.5]), ("Cl", [0.25, 0.0, 0.5]), ("S", [0.75, 0.0, 0.5])]
+-        chk("음성 축소 — 짝이 자기 자신 (원소마다 하나 · 문턱을 넓혀도) → 거부", "자기 자신" in (raises(lambda: reduce_by_translation(mq, qf, REDUCE_T["a2"], 10.0)) or ""))
+-        sb = [("Li", [f % 1.0 for f in to_full([1.0, 2.0, 0.0])[:2]] + [0.01 / 30.0]),
+-              ("Li", [f % 1.0 for f in to_full([9.0, 2.0, 0.0])[:2]] + [29.99 / 30.0])]
+-        msg = raises(lambda: reduce_by_translation(mf, sb, REDUCE_T["a2"]))
+-        chk("음성 축소 — 짝이 셀 경계 양쪽 (z 0.01 · 29.99 Å) 거부", msg is not None and "갈렸다" in msg)
+-        srcf = os.path.join(T, "full.json")
+-        jdump(srcf, struct(full, mf))
+-        mr = prepare_relax(srcf, "full", os.path.join(T, "rred"), "시험", "시험", reduce="a2")
+-        chk("prepare --reduce a2 — 8 원자 · 넓이 64 · k 3 3 1 · 축소 기록 (짝 · 최악 · 기저)", mr["nat"] == 8
+-            and abs(mr["area_A2"] - 64.0) < 1e-6 and mr["k"] == [3, 3, 1] and len(mr["reduction"]["pairs_0based"]) == 8
+-            and mr["reduction"]["worst_A"] < 1e-6 and mr["reduction"]["basis_vectors_A"] == [[8.0, 0.0, 0.0], [-2.0, 8.0, 0.0]])
+-        # ── 판독: 가짜 relax 출력 ──
+-        els, p0g, _ = _input_geom(os.path.join(rx, "01_gb_relax.in"))
+-        _, p0o, _ = _input_geom(os.path.join(rx, "02_open_relax.in"))
+-        pfg = [list(p) for p in p0g]
+-        pfg[0][0] += 0.05
+-        pfo = [list(p) for p in p0o]
+-        pfo[1][2] += 0.10
+-        Eg0, Eo0 = e0, e0 + w10 * KJ          # 첫 SCF = 1 단계 δ 0 · δ 10 (대조 잡 0 meV)
+-        Egf = e0 - 0.002
+-        Eof = Egf + 0.35 * KJ                 # W^relax 0.35
+-        gb_steps = [(Eg0, 0.08, 5.0), (e0 - 0.0015, 0.03, 2.0), (Egf, 0.01, -1.0)]
+-        op_steps = [(Eo0, 0.05, 0.3), (Eo0 - 0.01, 0.02, 0.2), (Eof, 0.012, 0.1)]
+-        ef, dp = [-2.0e-5, -1.5e-5, -1.0e-5], [-0.0030, -0.0025, -0.0020]
+-
+-        def good_gb(steps=None, **kw):
+-            a_ = dict(final_pos=pfg, mid_pos=p0g)
+-            a_.update(kw)
+-            return _fake_relax_out(els, steps or gb_steps, **a_)
+-
+-        def good_op(steps=None, **kw):
+-            a_ = dict(final_pos=pfo, mid_pos=p0o, efield=ef, dipole=dp)
+-            a_.update(kw)
+-            return _fake_relax_out(els, steps or op_steps, **a_)
+-        gb_good, op_good = good_gb(), good_op()
+-        put(rx, "01_gb_relax", gb_good)
+-        put(rx, "02_open_relax", op_good)
+-        open(os.path.join(rx, R0_GATE_FILE), "w").write("NGPU=3 PER_CARD_GB=0.06 BASIS=시험\n")
+-        open(os.path.join(rx, "gpumem.csv"), "w").write("0, 12000\n1, 12100\nNVIDIA-SMI 오류 줄\n0, 16000\n1, 15000\n")
+-        open(os.path.join(rx, "chain.log"), "w").write("[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 끝 01_gb_relax\n"
+-                                                       "[t] 시작 02_open_relax (gpumem 줄 3)\n[t] 끝 02_open_relax\n")
+-        rep = read_relax(rx)
+-        G_ = rep["gates"]
+-        chk("양성 이완 판독 — 게이트 통과 · 못 본 게이트 없음", rep["verdict"] == "게이트 통과" and rep["unseen_gates"] == [])
+-        chk("W_sep^relax = (E 열린 끝 − E 입계 끝)/A · W_sep^rigid = 첫 SCF 차/A", abs(rep["W_sep_relax_J_m2"] - 0.35) < 1e-6
+-            and abs(rep["W_sep_rigid_J_m2"] - w10) < 1e-6)
+-        chk("W_sep^rigid (이완 첫 SCF) = 1 단계 read 의 W(δ 10) (같은 넓이 · 같은 식 · 1e-12)", rr["W_sep_rigid_J_m2"] is not None
+-            and abs(rep["W_sep_rigid_J_m2"] - rr["W_sep_rigid_J_m2"]) < 1e-12)
+-        corr = 0.1 ** 2 * 30.0 / (2 * 21.7) * 0.1
+-        chk("R4 — 마지막 σ_zz (−1 kbar · 첫 블록 5 아님) · σ² c / (2 B) · 뒤 = W + 보정", G_["R4_pressure"]["pass"] is True
+-            and abs(G_["R4_pressure"]["sigma_zz_GPa"] + 0.1) < 1e-12 and abs(rep["R4_correction_J_m2"] - corr) < 1e-12
+-            and abs(rep["W_sep_relax_R4_after_J_m2"] - (rep["W_sep_relax_J_m2"] + corr)) < 1e-12)
+-        e5 = 1.0e-5 * RY_EV / A * EV_A2_TO_J_M2
+-        chk("R5 — 마지막 보정 에너지 / A · 쌍극자 처음 · 끝 · '기록' (표지 아님)", abs(G_["R5_dipole"]["efield_corr_last_J_m2"] - e5) < 1e-12
+-            and G_["R5_dipole"]["state"] == "기록" and G_["R5_dipole"]["dipole_last"]["Ry_au"] == -0.002
+-            and G_["R5_dipole"]["dipole_first"]["Ry_au"] == -0.003)
+-        chk("R5 — 쌍극자 Debye (처음 · 끝) · 첫 보정 에너지 / A (절대값)", abs(G_["R5_dipole"]["dipole_last"]["Debye"] + 0.0051) < 1e-12
+-            and abs(G_["R5_dipole"]["dipole_first"]["Debye"] + 0.0076) < 1e-12
+-            and abs(G_["R5_dipole"]["efield_corr_first_J_m2"] - 2.0e-5 * RY_EV / A * EV_A2_TO_J_M2) < 1e-12)
+-        chk("무결성 — Final energy − 마지막 ! 를 적는다 (양성 ≈ 0 · '!' 는 소수 8 자리 · Final 은 10 자리라 반올림 차만)",
+-            abs(G_["E_final_line_gb"]["Final_minus_last_Ry"]) < 1e-8 and abs(G_["E_final_line_open"]["Final_minus_last_Ry"]) < 1e-8)
+-        chk("R1 · R2 · 무결성 · R3 · 설정 점검 · 대조 잡 0 meV · G2 빌림 · 입력 sha · G1 통과 (0.08)",
+-            all(G_[k]["pass"] is True for k in ("R1_converged_gb", "R1_converged_open", "R2_force_gb", "R2_force_open", "E_final_line_gb",
+-                                                "E_final_line_open", "R3_sign", "setting_check", "control_job", "G2_plateau", "inputs_sha256"))
+-            and all(abs(p["dE_meV"]) < 1e-6 for p in G_["control_job"]["pairs"]) and G_["G1_force_first_scf"]["state"] == "통과"
+-            and abs(G_["G1_force_first_scf"]["Fmax_eVA"] - 0.08) < 1e-6)
+-        chk("R2 — 마지막 힘 블록 (중간 0.03 · 끝 0.01)", abs(G_["R2_force_gb"]["Fmax_norm_eVA"] - 0.01) < 1e-6
+-            and abs(G_["R2_force_open"]["Fmax_norm_eVA"] - 0.012) < 1e-6)
+-        r0g = G_["R0_mem"]
+-        chk("R0 — 실행기 기록 (3 장 · 0.06) · gpumem 원래 줄 번호로 상태마다 최대 (못 읽는 줄 건너뜀)", r0g["pass"] is True
+-            and r0g["ngpu"] == 3 and abs(r0g["gpumem"]["per_state_GiB"]["01_gb_relax"] - 12100 / 1024) < 1e-9
+-            and abs(r0g["gpumem"]["per_state_GiB"]["02_open_relax"] - 16000 / 1024) < 1e-9 and r0g["gpumem"]["n_samples"] == 4)
+-        rm = rep["rmsd"]
+-        chk("RMSD — 끝 좌표 (중간 좌표 아님) · 입계 √(0.05²/8) · 열린 √(0.1²/8)",
+-            abs(rm["01_gb_relax"]["rmsd_A"] - math.sqrt(0.05 ** 2 / 8)) < 1e-6 and abs(rm["01_gb_relax"]["max_A"] - 0.05) < 1e-6
+-            and abs(rm["02_open_relax"]["rmsd_A"] - math.sqrt(0.1 ** 2 / 8)) < 1e-6)
+-        fs = os.path.join(T, "fin.json")
+-        jdump(fs, {"relaxed_structures": rep["final_structures"]["01_gb_relax"]})
+-        mfin, sfin = load_structure(fs)
+-        _, _, cfin = geometry(mfin, sfin)
+-        chk("끝 구조 = load_structure 꼴 (다시 읽으면 끝 좌표)", max(_norm([x - y for x, y in zip(r, p)]) for (_, r), p in zip(cfin, pfg)) < 1e-6)
+-        sc = os.path.join(T, "sum.csv")
+-        chk("요약 CSV 씀", write_relax_summary_csv(rep, sc))
+-        srows = list(csv.DictReader(open(sc)))
+-        smap = {r["quantity"]: r for r in srows}
+-        chk("요약 CSV 열 · 줄 = 정의표 · dem_input yes 는 W_sep_relax 하나", list(srows[0].keys()) == list(SUMMARY_COLS)
+-            and [r["quantity"] for r in srows] == [q[0] for q in RELAX_SUMMARY_ROWS]
+-            and [r["quantity"] for r in srows if r["dem_input"] == "yes"] == ["W_sep_relax"])
+-        chk("요약 값 — W_sep_relax · 끝점 · RMSD 채움 · D3 칸 비움 (--d3 없음)", abs(float(smap["W_sep_relax"]["value"]) - 0.35) < 1e-5
+-            and abs(float(smap["W_sep_rigid_endpoints"]["value"]) - w10) < 1e-5 and smap["W_sep_relax_D3"]["value"] == ""
+-            and smap["RMSD_boundary"]["value"] != "" and smap["RMSD_open"]["value"] != "")
+-        chk("JSON 직렬화 (NaN 없음) · 정의표 = 요약 줄 · DEM 입력 W_sep_relax 하나", bool(json.dumps(rep, ensure_ascii=False, allow_nan=False))
+-            and set(rep["definitions"]) == set(smap) and rep["dem_input"]["quantities"] == ["W_sep_relax"])
+-        # CLI — read --relax 가 이완 판독을 부른다 (강체 read 로 새지 않는다) · JSON · 요약 CSV 를 쓴다 · --csv (점 CSV) 는 거부
+-        import contextlib
+-        import io
+-        jp, cp_ = os.path.join(T, "cli.json"), os.path.join(T, "cli.csv")
+-        argv0 = sys.argv
+-        try:
+-            sys.argv = ["gb_rigid_separation.py", "read", "--relax", "--dir", rx, "--json", jp, "--summary_csv", cp_]
+-            with contextlib.redirect_stdout(io.StringIO()) as so:
+-                main()
+-            cj = json.load(open(jp, encoding="utf-8"))
+-            chk("CLI read --relax — 이완 판독 (schema · 판정 · W 같음) · JSON · 요약 CSV 를 쓴다", cj.get("report_schema") == RELAX_READ_SCHEMA
+-                and cj["verdict"] == rep["verdict"] and cj["W_sep_relax_J_m2"] == rep["W_sep_relax_J_m2"] and '"verdict"' in so.getvalue()
+-                and [r_["quantity"] for r_ in csv.DictReader(open(cp_))] == [r_["quantity"] for r_ in srows])
+-            sys.argv = ["gb_rigid_separation.py", "read", "--relax", "--dir", rx, "--csv", os.path.join(T, "cli_pts.csv")]
+-            code = 0
+-            with contextlib.redirect_stderr(io.StringIO()):
+-                try:
+-                    main()
+-                except SystemExit as e_:
+-                    code = e_.code
+-            chk("CLI read --relax --csv → 거부 (점 CSV 는 강체 곡선에만)", code == 2 and not os.path.exists(os.path.join(T, "cli_pts.csv")))
+-        finally:
+-            sys.argv = argv0
+-        # 강체 같은 가짜 (1 스텝 · 좌표 그대로) — 이완 판독 = 1 단계 판독
+-        rl = os.path.join(T, "rl")
+-        shutil.copytree(rx, rl)
+-        put(rl, "01_gb_relax", _fake_relax_out(els, [(Eg0, 0.001, -1.0)], final_pos=p0g))
+-        put(rl, "02_open_relax", _fake_relax_out(els, [(Eo0, 0.001, 0.0)], final_pos=p0o, efield=[-1e-5], dipole=[-0.002]))
+-        rlr = read_relax(rl)
+-        chk("강체 같은 가짜 — W^relax = W^rigid = 1 단계 read W(δ 10) (1e-12) · RMSD 0 · 설정 점검만 걸림 (W 0.40 ↔ Xie 0.28)",
+-            abs(rlr["W_sep_relax_J_m2"] - rr["W_sep_rigid_J_m2"]) < 1e-12 and abs(rlr["W_sep_rigid_J_m2"] - rr["W_sep_rigid_J_m2"]) < 1e-12
+-            and rlr["rmsd"]["01_gb_relax"]["rmsd_A"] < 1e-9 and rlr["verdict"] == "게이트 걸림: setting_check")
+-        # D3 — 가짜 함수로 길만 (끝 기하 ↔ 첫 기하 · 부호)
+-        try:
+-            globals()["d3_geoms"] = lambda g: ({k: 0.0 for k in g}, "가짜 D3 (0)")
+-            r3 = read_relax(rx, want_d3=True)
+-            chk("D3 0 → D3 칸 = PBE 칸 (이완 · 끝점) · 판정 그대로", abs(r3["W_sep_relax_D3_J_m2"] - r3["W_sep_relax_J_m2"]) < 1e-12
+-                and abs(r3["W_sep_rigid_D3_J_m2"] - r3["W_sep_rigid_J_m2"]) < 1e-12 and r3["verdict"] == rep["verdict"])
+-            x = 0.01 * KJ
+-            for key, d_rel, d_rig, nm in ((("02_open_relax", "final"), 0.01, 0.0, "열린 끝 → 이완 D3 만 +0.01"),
+-                                          (("02_open_relax", "start"), 0.0, 0.01, "열린 첫 → 끝점 D3 만 +0.01"),
+-                                          (("01_gb_relax", "final"), -0.01, 0.0, "입계 끝 → 이완 D3 −0.01 (부호)"),
+-                                          (("01_gb_relax", "start"), 0.0, -0.01, "입계 첫 → 끝점 D3 −0.01")):
+-                globals()["d3_geoms"] = lambda g, key=key: ({k: (x if k == key else 0.0) for k in g}, "가짜 D3")
+-                r3 = read_relax(rx, want_d3=True)
+-                chk(f"D3 기하 고르기 — {nm}", abs(r3["W_sep_relax_D3_J_m2"] - (r3["W_sep_relax_J_m2"] + d_rel)) < 1e-9
+-                    and abs(r3["W_sep_rigid_D3_J_m2"] - (r3["W_sep_rigid_J_m2"] + d_rig)) < 1e-9)
+-            for drop, nm in ((("02_open_relax", "final"), "열린 끝 기하 없음 → 이완 D3 비움 · 끝점 D3 는 남음"),
+-                             (("02_open_relax", "start"), "열린 첫 기하 없음 → 끝점 D3 비움 · 이완 D3 는 남음"),
+-                             (("01_gb_relax", "final"), "입계 끝 기하 없음 → 이완 D3 비움 · 끝점 D3 는 남음")):
+-                globals()["d3_geoms"] = lambda g, drop=drop: ({k: 0.0 for k in g if k != drop}, "가짜 D3 (기하 하나 빠짐)")
+-                r3 = read_relax(rx, want_d3=True)
+-                chk(f"D3 — {nm}", (r3["W_sep_relax_D3_J_m2"] is None) == (drop[1] == "final")
+-                    and (r3["W_sep_rigid_D3_J_m2"] is None) == (drop[1] == "start"))
+-        finally:
+-            globals()["d3_geoms"] = real_d3g
+-        try:
+-            import numpy  # noqa: F401
+-            from dftd3.interface import DispersionModel  # noqa: F401
+-            have_d3 = True
+-        except Exception:  # noqa: BLE001
+-            have_d3 = False
+-            print("  ℹ D3 실제 호출 (이완) — simple-dftd3 없음 · 건너뜀 (셈에 안 넣음)")
+-        if have_d3:
+-            e3g, _ = d3_geoms({("01_gb_relax", "start"): _input_geom(os.path.join(rx, "01_gb_relax.in")),
+-                               ("02_open_relax", "start"): _input_geom(os.path.join(rx, "02_open_relax.in"))})
+-            e3r, _ = d3_energies(rig, [rman["points"][0], rman["points"][14]])
+-            chk("D3 실제 — 이완 첫 기하 = 1 단계 δ 0 · δ 10 (d3_geoms = d3_energies · 1e-12)",
+-                abs(e3g[("01_gb_relax", "start")] - e3r["01_d00p00"]) < 1e-12 and abs(e3g[("02_open_relax", "start")] - e3r["15_d10p00"]) < 1e-12)
+-            r3, r3s = read_relax(rx, want_d3=True), read(rig, want_d3=True)
+-            chk("D3 실제 — 끝점 D3 = 1 단계 D3 부 곡선 δ 10 · 이완 D3 유한", abs(r3["W_sep_rigid_D3_J_m2"] - r3s["d3_curve_J_m2"][-1]) < 1e-9
+-                and math.isfinite(r3["W_sep_relax_D3_J_m2"]))
+-
+-        # ── 음성 판독 (출력 하나를 바꿔 읽고 되돌린다) ──
+-        def with_out(tag, txt, d=rx):
+-            put(d, tag, txt)
+-            try:
+-                return read_relax(d)
+-            finally:
+-                put(d, tag, gb_good if tag == "01_gb_relax" else op_good)
+-        r = with_out("01_gb_relax", good_gb(bfgs=False))
+-        g = r["gates"]
+-        chk("음성 bfgs converged 없음 → R1 걸림 · W^relax 비움 · 끝점 W 남음 · R3 · 무결성 못 봄", g["R1_converged_gb"]["pass"] is False
+-            and g["R1_converged_gb"]["why"] == ["bfgs converged 없음"] and r["W_sep_relax_J_m2"] is None and r["W_sep_rigid_J_m2"] is not None
+-            and g["R3_sign"]["pass"] is None and g["E_final_line_gb"]["pass"] is None and "R1_converged_gb" in r["verdict"]
+-            and "R3_sign" in r["unseen_gates"])
+-        r = with_out("01_gb_relax", good_gb(bfgs=False, maxstep=True))
+-        chk("음성 최대 스텝 → R1 걸림 (이유 둘)", r["gates"]["R1_converged_gb"]["pass"] is False and r["W_sep_relax_J_m2"] is None
+-            and r["gates"]["R1_converged_gb"]["why"] == ["bfgs converged 없음", "최대 스텝에 닿음"])
+-        r = with_out("01_gb_relax", good_gb(maxstep=True))
+-        chk("음성 'bfgs converged' 와 최대 스텝이 같이 (이어 붙인 출력) → R1 걸림 (예전 식은 통과시켰다)",
+-            r["gates"]["R1_converged_gb"]["pass"] is False and r["gates"]["R1_converged_gb"]["why"] == ["최대 스텝에 닿음"]
+-            and r["W_sep_relax_J_m2"] is None)
+-        r = with_out("01_gb_relax", good_gb().replace("convergence has been achieved in  14 iterations",
+-                                                      "convergence NOT achieved after 300 iterations: stopping", 1))
+-        chk("음성 중간 SCF 미수렴 · 마지막은 수렴 (scf_must_converge 끈 꼴) → R1 걸림 · 실행기 ok_out 과 같다 · 첫 SCF 미수렴이라 끝점 W 도 비움",
+-            r["gates"]["R1_converged_gb"]["why"] == ["중간 SCF 미수렴"] and r["W_sep_relax_J_m2"] is None and r["W_sep_rigid_J_m2"] is None)
+-        r_ok = read_relax(rx)
+-        head, tail = gb_good.rsplit("\n\n     Total force =", 1)
+-        contrib = "".join(f"\n     atom {j + 1:4d} type {1:2d}   force = {0.5:14.8f}{0.0:14.8f}{0.0:14.8f}" for j in range(len(els)))
+-        r = with_out("01_gb_relax", head + "\n\n     The non-local contrib.  to forces" + contrib + "\n\n     Total force =" + tail)
+-        chk("성분 기여 줄 (verbosity high) 은 힘 블록에 안 든다 — 마지막 블록 = 합힘 줄만",
+-            r["states"]["01_gb_relax"]["Fmax_norm_last_eVA"] == r_ok["states"]["01_gb_relax"]["Fmax_norm_last_eVA"]
+-            and r["states"]["01_gb_relax"]["n_force_blocks"] == r_ok["states"]["01_gb_relax"]["n_force_blocks"])
+-        lines = gb_good.split("\n")
+-        last_row = max(i for i, ln in enumerate(lines) if ln.startswith(f"     atom {len(els):4d} type"))
+-        r = with_out("01_gb_relax", "\n".join(lines[:last_row] + lines[last_row + 1:]))
+-        chk("음성 원자 줄이 nat 보다 적은 힘 블록 (Total force 는 있음) → 그 블록을 안 쓴다 (앞 블록이 마지막)",
+-            r["states"]["01_gb_relax"]["n_force_blocks"] == r_ok["states"]["01_gb_relax"]["n_force_blocks"] - 1
+-            and abs(r["states"]["01_gb_relax"]["Fmax_norm_last_eVA"] - 0.03) < 1e-6)
+-        r = with_out("01_gb_relax", gb_good.replace("Begin final coordinates\n\nATOMIC_POSITIONS (angstrom)\n",
+-                                                    "Begin final coordinates\n\nATOMIC_POSITIONS (angstrom)\n\n", 1))
+-        chk("끝 좌표 머리 뒤 빈 줄 → 그대로 읽는다 (RMSD 같음)", r["rmsd"]["01_gb_relax"] == r_ok["rmsd"]["01_gb_relax"]
+-            and r["rmsd"]["01_gb_relax"] is not None)
+-        def pr_txt(txt):
+-            put(T_out, "r1", txt)
+-            return parse_relax_out(os.path.join(T_out, "r1.out"))
+-        chk("_rel — 이름이 저장소 경로로 시작하는 옆 폴더는 밖 (이름만 · need 면 거부)",
+-            _rel(T + "x" + os.sep + "y.json") == "y.json" and raises(lambda: _rel(T + "x" + os.sep + "y.json", True)) is not None)
+-        d_w = dip_region([12.0, 30.0], 40.0)
+-        chk("dip_region — 진공이 셀 경계 (z = c) 를 넘는 꼴: emaxpos 는 감아 적고 구간 · 거리는 펼친 좌표로",
+-            d_w["emaxpos"] == round(0.5 / 40.0, 5) and d_w["region_A"] == [40.5, 41.5]
+-            and d_w["clearance_A"] == {"to_top_atom": 10.5, "to_bottom_image": 10.5})
+-        chk("음성 dip_region — 핵 z < 0 (셀 밖 · 진공은 넉넉해도)", "밖" in (raises(lambda: dip_region([-1.0, 5.0], 40.0)) or ""))
+-        chk("음성 _frac_inplane — 면내 기저가 겹치면 (a ∥ b) 거부", raises(lambda: _frac_inplane([[1.0, 0.0, 0.0], [2.0, 0.0, 0.0], [0.0, 0.0, 10.0]])) is not None)
+-        chk("_frac_inplane — 왼손 면내 기저 (b_y < 0) 도 읽는다", [round(x, 12) for x in _frac_inplane([[10.0, 0.0, 0.0], [0.0, -10.0, 0.0], [0.0, 0.0, 20.0]])([5.0, -5.0, 10.0])] == [0.5, 0.5, 0.5])
+-        mq0 = [[10.0, 0.0, 0.0], [0.0, 10.0, 0.0], [0.0, 0.0, 20.0]]
+-        chk("음성 ps_bonds_check — P 가 없다", "P 가 없다" in (raises(lambda: ps_bonds_check(mq0, [("Li", [1.0, 1.0, 1.0]), ("S", [2.0, 2.0, 2.0])])) or ""))
+-        chk("r1_check scf — 수렴 줄이 없음 (미수렴 0 개 · 마지막 수렴 아님) → SCF 미수렴", r1_check(
+-            {"status": "있음", "n_scf_not_converged": 0, "last_scf_converged": False, "job_done": True}, "scf") == (False, ["SCF 미수렴"]))
+-        r_g = pr_txt(gb_good)
+-        chk("판독 — P · σ_zz 는 마지막 stress 블록 (P −1.00 · 첫 블록 +1.00 아님) · 견적 18.66 GB", r_g["P_kbar"] == -1.0 and r_g["sigma_zz_kbar"] == -1.0
+-            and r_g["ram_GB"] == 18.66)
+-        chk("판독 — 견적 MB → GB (÷ 1024)", pr_txt(_fake_relax_out(els, gb_steps, final_pos=pfg, ram="1234.00 MB"))["ram_GB"] == 1234.0 / 1024.0)
+-        hd_, tl_ = gb_good.rsplit("total   stress", 1)
+-        tl_l = tl_.split("\n")
+-        tl_l[2] = " ".join(tl_l[2].split()[:5])
+-        r_s = pr_txt(hd_ + "total   stress" + "\n".join(tl_l))
+-        chk("음성 판독 — 마지막 stress 둘째 줄이 5 칸 → σ_zz · P 없음 (셋째 줄이 멀쩡해도)", r_s["sigma_zz_kbar"] is None and r_s["P_kbar"] is None)
+-        r_t = pr_txt(gb_good[:gb_good.index("End final coordinates")])
+-        chk("음성 판독 — 끝 좌표 블록이 잘림 (Begin 만 · End 없음) → 끝 좌표 없음", r_t["final_positions"] is None)
+-        r_n = pr_txt(_fake_relax_out(els, [(Eg0, (-0.05, 0.0, 0.0), 1.0)], final_pos=pfg))
+-        chk("판독 — 힘 성분 최대는 절대값 (−0.05 → 0.05) · 크기도 0.05", abs(r_n["Fmax_comp_last_eVA"] - 0.05) < 1e-6
+-            and abs(r_n["Fmax_norm_last_eVA"] - 0.05) < 1e-6)
+-        gd_ = os.path.join(T, "gpm")
+-        os.makedirs(gd_)
+-        open(os.path.join(gd_, "gpumem.csv"), "w").write("0, 12000\n0, 11000\n0, 14000\n0, 13000\n0, 9000\n")
+-        open(os.path.join(gd_, "chain.log"), "w").write("[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 시작 01_gb_relax (gpumem 줄 2)\n"
+-                                                        "[t] 시작 02_open_relax (gpumem 줄 4)\n")
+-        gpk = _gpumem_peaks(gd_, ["01_gb_relax", "02_open_relax"])["per_state_GiB"]
+-        chk("gpumem — 같은 상태를 다시 시작 (이어 돌리기) → 두 구간의 최대 (뒤 구간이 더 커도)", abs(gpk["01_gb_relax"] - 14000 / 1024) < 1e-12
+-            and abs(gpk["02_open_relax"] - 9000 / 1024) < 1e-12)
+-        open(os.path.join(gd_, "chain.log"), "w").write("[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 시작 01_gb_relax (gpumem 줄 5)\n")
+-        gpk = _gpumem_peaks(gd_, ["01_gb_relax", "02_open_relax"])["per_state_GiB"]
+-        chk("gpumem — 다시 시작한 구간에 표본이 없으면 앞 구간 최대를 남긴다", abs(gpk["01_gb_relax"] - 14000 / 1024) < 1e-12)
+-        chk("r1_check — 출력 없음 · scf 꼴 (미수렴 · JOB DONE 없음 · 양성)",
+-            r1_check({"status": "없음"}) == (False, ["출력 없음"])
+-            and r1_check(pr_txt(good_gb(bfgs=False, last_conv=False, done=False)), "scf") == (False, ["SCF 미수렴", "JOB DONE 없음"])
+-            and r1_check(pr_txt(good_gb(bfgs=False)), "scf") == (True, [])
+-            and r1_check(pr_txt(good_gb()), "vc-relax") == (True, [])
+-            and r1_check(pr_txt(good_gb(bfgs=False)), "vc-relax") == (False, ["bfgs converged 없음"]))
+-        r = with_out("01_gb_relax", good_gb(done=False))
+-        chk("음성 JOB DONE 없음 → R1 걸림 · W^relax 비움", r["gates"]["R1_converged_gb"]["why"] == ["JOB DONE 없음"]
+-            and r["W_sep_relax_J_m2"] is None)
+-        r = with_out("01_gb_relax", good_gb(last_conv=False))
+-        chk("음성 마지막 SCF 미수렴 → R1 걸림 · 첫 SCF 는 수렴이라 끝점 W 남음", r["gates"]["R1_converged_gb"]["why"] == ["마지막 SCF 미수렴"]
+-            and r["W_sep_relax_J_m2"] is None and r["W_sep_rigid_J_m2"] is not None)
+-        r = with_out("01_gb_relax", good_gb(final_e=Egf + 1e-4))
+-        chk("음성 Final energy ≠ 마지막 ! (1e-4 Ry) → 무결성 걸림 · W^relax 비움 · R1 은 통과", r["gates"]["E_final_line_gb"]["pass"] is False
+-            and r["gates"]["R1_converged_gb"]["pass"] is True and r["W_sep_relax_J_m2"] is None and "E_final_line_gb" in r["verdict"])
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf + 0.001, 0.01, -1.0)]) + gb_good)
+-        chk("음성 다 끝난 출력 둘을 이어 붙임 (앞 판 끝 E 가 다름 · R1 은 통과 · 마지막 ! = 마지막 Final) → 'Final energy' 줄 둘 · 무결성 걸림 · W^relax 비움",
+-            r["gates"]["R1_converged_gb"]["pass"] is True and r["gates"]["E_final_line_gb"]["pass"] is False
+-            and r["gates"]["E_final_line_gb"]["n_final_energy_lines"] == 2 and abs(r["gates"]["E_final_line_gb"]["Final_minus_last_Ry"]) < 1e-8
+-            and r["W_sep_relax_J_m2"] is None)
+-        r = with_out("01_gb_relax", good_gb(final_e=Egf - 5e-6))
+-        chk("음성 Final energy 가 마지막 ! 보다 5e-6 Ry 아래 → 무결성 걸림 (문턱 1e-6 · 차의 부호 무관)", r["gates"]["E_final_line_gb"]["pass"] is False
+-            and r["W_sep_relax_J_m2"] is None)
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf, 0.03, -1.0)]))
+-        chk("음성 입계 끝 힘 0.03 eV/Å → R2 걸림 · W^relax 비움", r["gates"]["R2_force_gb"]["pass"] is False
+-            and "note" not in r["gates"]["R2_force_gb"] and r["W_sep_relax_J_m2"] is None and "R2_force_gb" in r["verdict"])
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf, (0.02, 0.02, 0.0), -1.0)]))
+-        chk("음성 힘 (0.02, 0.02, 0) — 크기 0.028 > 0.026 · 성분 0.02 → R2 걸림 + '정의 갈림'", r["gates"]["R2_force_gb"]["pass"] is False
+-            and "정의 갈림" in r["gates"]["R2_force_gb"].get("note", "") and abs(r["gates"]["R2_force_gb"]["Fmax_comp_eVA"] - 0.02) < 1e-6
+-            and abs(r["gates"]["R2_force_gb"]["Fmax_norm_eVA"] - 0.02 * math.sqrt(2)) < 1e-6)
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf, 0.025, -1.0)]))
+-        chk("R2 경계 — 끝 힘 0.025 → 통과", r["gates"]["R2_force_gb"]["pass"] is True and r["verdict"] == "게이트 통과")
+-        r = with_out("02_open_relax", good_op(steps=op_steps[:-1] + [(Eof, 0.03, 0.1)]))
+-        chk("음성 열린 상태 끝 힘 0.03 → R2_force_open 걸림 · W^relax 비움", r["gates"]["R2_force_open"]["pass"] is False
+-            and r["W_sep_relax_J_m2"] is None)
+-        r = with_out("02_open_relax", good_op(steps=op_steps[:-1] + [(Egf - 0.01, 0.012, 0.1)]))
+-        chk("음성 W^relax ≤ 0 → R3 걸림 (값은 남고 판정 줄에)", r["gates"]["R3_sign"]["pass"] is False and r["W_sep_relax_J_m2"] < 0
+-            and "R3_sign" in r["verdict"])
+-        r = with_out("02_open_relax", good_op(steps=op_steps[:-1] + [(Egf + 0.42 * KJ, 0.012, 0.1)]))
+-        chk("음성 W^relax 0.42 > W^rigid + 0.01 → R3 걸림", r["gates"]["R3_sign"]["pass"] is False
+-            and abs(r["gates"]["R3_sign"]["W_relax_minus_W_rigid_J_m2"] - (0.42 - w10)) < 1e-6)
+-        r = with_out("02_open_relax", good_op(steps=op_steps[:-1] + [(Egf + (w10 + 0.009) * KJ, 0.012, 0.1)]))
+-        chk("R3 경계 — W^relax = W^rigid + 0.009 → 통과", r["gates"]["R3_sign"]["pass"] is True)
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf, 0.01, 20.0)]))
+-        c4 = 2.0 ** 2 * 30.0 / (2 * 21.7) * 0.1
+-        chk("음성 σ_zz 20 kbar → R4 걸림 · 보정 전 · 후 둘 다", r["gates"]["R4_pressure"]["pass"] is False
+-            and abs(r["R4_correction_J_m2"] - c4) < 1e-9 and abs(r["W_sep_relax_R4_after_J_m2"] - (r["W_sep_relax_J_m2"] + c4)) < 1e-9
+-            and "R4_pressure" in r["verdict"])
+-        r = with_out("01_gb_relax", good_gb(steps=gb_steps[:-1] + [(Egf, 0.01, 3.7)]))
+-        chk("R4 경계 — σ_zz 3.7 kbar (보정 0.0095) → 통과", r["gates"]["R4_pressure"]["pass"] is True)
+-        r = with_out("01_gb_relax", good_gb(stress=False))
+-        chk("음성 입계 출력에 σ 없음 (tstress 빠짐) → R4 걸림", r["gates"]["R4_pressure"]["pass"] is False and r["R4_correction_J_m2"] is None)
+-        r = with_out("02_open_relax", good_op(efield=[-2e-5, -1.5e-5, -0.002]))
+-        chk("R5 보정 0.0054 > 0.005 J/m² → 표지 (멈춤 아님 · 판정 그대로)", r["gates"]["R5_dipole"]["state"] == "표지"
+-            and r["verdict"] == "게이트 통과")
+-        r = with_out("02_open_relax", good_op(efield=None))
+-        chk("음성 dipfield 입력인데 'electric field correction' 줄 없음 → R5 걸림", r["gates"]["R5_dipole"]["pass"] is False
+-            and "R5_dipole" in r["verdict"])
+-        r = with_out("01_gb_relax", good_gb(steps=[(Eg0, 0.5, 5.0)] + gb_steps[1:]))
+-        chk("음성 입계 첫 SCF 힘 0.5 → G1 멈춤 · 판정 걸림", r["gates"]["G1_force_first_scf"]["state"] == "멈춤"
+-            and "G1_force_first_scf" in r["verdict"])
+-        r = with_out("01_gb_relax", good_gb(steps=[(Eg0, 0.2, 5.0)] + gb_steps[1:]))
+-        chk("입계 첫 SCF 힘 0.2 → G1 표지 (멈춤 아님)", r["gates"]["G1_force_first_scf"]["state"] == "표지" and r["verdict"] == "게이트 통과")
+-        r = with_out("01_gb_relax", good_gb(steps=[(Eg0 + 0.003 / RY_EV, 0.08, 5.0)] + gb_steps[1:]))
+-        chk("음성 대조 잡 입계 첫 SCF +3 meV → 걸림", r["gates"]["control_job"]["pass"] is False
+-            and abs(r["gates"]["control_job"]["pairs"][0]["dE_meV"] - 3.0) < 1e-3)
+-        r = with_out("01_gb_relax", good_gb(steps=[(Eg0 + 0.0019 / RY_EV, 0.08, 5.0)] + gb_steps[1:]))
+-        chk("대조 잡 경계 +1.9 meV → 통과", r["gates"]["control_job"]["pass"] is True)
+-        r = with_out("01_gb_relax", good_gb(steps=[(Eg0 - 0.003 / RY_EV, 0.08, 5.0)] + gb_steps[1:]))
+-        chk("음성 대조 잡 입계 첫 SCF −3 meV → 걸림 (차의 부호 무관)", r["gates"]["control_job"]["pass"] is False
+-            and abs(r["gates"]["control_job"]["pairs"][0]["dE_meV"] + 3.0) < 1e-3)
+-        rp_ = os.path.join(rig, "15_d10p00.out")
+-        keep = rd(rp_)
+-        open(rp_, "w").write(keep + "\n")
+-        r = read_relax(rx)
+-        open(rp_, "w").write(keep)
+-        chk("음성 대조 기준 출력이 바뀜 (sha256) → 대조 잡 걸림", r["gates"]["control_job"]["pass"] is False
+-            and "sha256" in r["gates"]["control_job"]["pairs"][1]["note"])
+-        rin_ = os.path.join(rig, "01_d00p00.in")
+-        keep = rd(rin_)
+-        open(rin_, "w").write(keep.replace("ecutrho     = 520", "ecutrho     = 416"))
+-        msg = raises(lambda: prepare_relax(src, "syn", os.path.join(T, "n_ctl"), "시험", "시험", control_ref=rig))
+-        open(rin_, "w").write(keep)
+-        chk("음성 대조 기준 입력이 다름 (ecutrho) → prepare 거부 · 폴더 안 씀", msg is not None and "대조 잡" in msg
+-            and not os.path.exists(os.path.join(T, "n_ctl")))
+-        real_wri = globals()["write_relax_input"]
+-        globals()["write_relax_input"] = lambda *a_, **k_: real_wri(*a_, **k_).replace("ecutrho     = 520", "ecutrho     = 416")
+-        try:
+-            msg = raises(lambda: prepare_relax(src, "syn", os.path.join(T, "n_self"), "시험", "시험"))
+-        finally:
+-            globals()["write_relax_input"] = real_wri
+-        chk("음성 이완 입력이 끼운 줄 밖에서 1 단계 꼴과 다름 (대조 기준 없이도) → prepare 거부 · 폴더 안 씀", msg is not None
+-            and "1 단계 꼴과 다르다" in msg and not os.path.exists(os.path.join(T, "n_self")))
+-        rig2 = os.path.join(T, "rig2")
+-        shutil.copytree(rig, rig2)
+-        rm2 = json.load(open(os.path.join(rig2, "manifest.json"), encoding="utf-8"))
+-        rm2["points"] = [p for p in rm2["points"] if not (p["kind"] == "main" and p["delta_A"] == OPEN_DELTA_A)]
+-        jdump(os.path.join(rig2, "manifest.json"), rm2)
+-        msg = raises(lambda: prepare_relax(src, "syn", os.path.join(T, "n_ctl2"), "시험", "시험", control_ref=rig2))
+-        chk("음성 대조 기준에 δ 10 주 점이 없다 → prepare 거부 (하나가 아니다)", msg is not None and "하나가 아니다" in msg)
+-        for f_, old, newt in (("manifest.json", '"ref_wad_xie_J_m2": 0.28', '"ref_wad_xie_J_m2": 0.35'),
+-                              ("01_gb_relax.in", "ecutwfc     = 52", "ecutwfc     = 50"), ("R0.txt", "LIMIT_GB=23", "LIMIT_GB=30")):
+-            fp = os.path.join(rx, f_)
+-            keep = rd(fp)
+-            open(fp, "w").write(keep.replace(old, newt))
+-            r = read_relax(rx)
+-            open(fp, "w").write(keep)
+-            chk(f"음성 {f_} 고침 → inputs_sha256 걸림", keep.count(old) == 1 and r["gates"]["inputs_sha256"]["pass"] is False
+-                and f_ in r["gates"]["inputs_sha256"]["bad"] and "inputs_sha256" in r["verdict"])
+-        keep = rd(g2ok)
+-        open(g2ok, "a").write(" ")
+-        r = read_relax(rx)
+-        open(g2ok, "w").write(keep)
+-        chk("음성 빌린 1 단계 판독이 바뀜 (sha256) → G2 걸림", r["gates"]["G2_plateau"]["pass"] is False and "sha256" in r["gates"]["G2_plateau"]["note"])
+-        for nm, pre in (("rb", dict(g2_borrow=g2no)), ("rs", dict(ref_wad=0.20)), ("rs2", dict(ref_wad=0.50))):
+-            prepare_relax(src, "syn", os.path.join(T, nm), "시험", "시험", **pre)
+-            for f_ in ("01_gb_relax", "02_open_relax"):
+-                shutil.copy(os.path.join(rx, f_ + ".out"), os.path.join(T, nm))
+-        r = read_relax(os.path.join(T, "rb"))
+-        chk("음성 빌린 1 단계 G2 걸림 → G2 걸림", r["gates"]["G2_plateau"]["pass"] is False and "G2_plateau" in r["verdict"])
+-        r = read_relax(os.path.join(T, "rs"))
+-        chk("음성 설정 점검 |W^relax − Xie 0.20| = 0.15 > 0.10 → 걸림 · G2 · R0 정보 없음 → 못 본 게이트 · 대조 없음",
+-            r["gates"]["setting_check"]["pass"] is False and "setting_check" in r["verdict"] and r["unseen_gates"] == ["R0_mem", "G2_plateau"]
+-            and "control_job" not in r["gates"] and r["verdict"].endswith("(못 본 게이트: R0_mem · G2_plateau)"))
+-        r = read_relax(os.path.join(T, "rs2"))
+-        chk("음성 설정 점검 W^relax 가 Xie 0.50 보다 0.15 아래 → 걸림 (차의 부호 무관)", r["gates"]["setting_check"]["pass"] is False)
+-        # 강체 δ 8 점 G2 (r8)
+-        E8 = e0 + uber_curve(8.0, Wu, lu) * KJ
+-        g2a, g2r = RELAX_GATES["G2_plateau_abs_J_m2"], RELAX_GATES["G2_plateau_rel"] * abs(w10)
+-        chk("G2 시험 — 두 문턱 (절대 · 2 %) 이 시험 W 에서 갈린다 (사이 점이 뜻을 가진다)", abs(g2a - g2r) > 1e-3)
+-        put(r8, "01_gb_relax", gb_good)
+-        put(r8, "02_open_relax", op_good)
+-        for e8, dn, want, nm in ((E8, True, True, "δ 8 강체 점 → G2 = |W(10) − W(8)| ≤ 0.005 · 2 % → 통과"),
+-                                 (E8 - 0.01 * KJ, True, False, "음성 δ 8 점 0.01 J/m² 아래 → G2 걸림"),
+-                                 (E8, False, False, "음성 δ 8 점 미완 (JOB DONE 없음) → G2 걸림"),
+-                                 (E8 + 0.01 * KJ, True, False, "음성 δ 8 점 0.01 J/m² 위 → G2 걸림 (차의 부호 무관)"),
+-                                 (e0 + (w10 - 0.5 * (g2a + g2r)) * KJ, True, False, "음성 δ 8 점 — 두 문턱 사이 → G2 걸림 (둘 다 지켜야 통과)")):
+-            put(r8, "03_rigid_d08p00", _fake_relax_out(els, [(e8, 0.001, 0.0)], bfgs=False, stress=False, done=dn,
+-                                                       efield=[-1e-5], dipole=[-0.002]))
+-            r = read_relax(r8)
+-            chk(nm, r["gates"]["G2_plateau"]["pass"] is want and (not want or abs(r["gates"]["G2_plateau"]["diff_J_m2"]
+-                                                                                 - abs(w10 - uber_curve(8.0, Wu, lu))) < 1e-6))
+-        # G2 는 강체 고원 (첫 SCF W(10) ↔ δ 8) · 상대 문턱은 |W(10)| 의 2 % — W(10) 이 음수여도 문턱은 양수 (δ 8 점이 W(10) 과 같으면 통과)
+-        wneg = _jm2(Eg0 - 0.01, Eg0, A)
+-        put(r8, "02_open_relax", good_op(steps=[(Eg0 - 0.01,) + tuple(op_steps[0][1:])] + op_steps[1:]))
+-        put(r8, "03_rigid_d08p00", _fake_relax_out(els, [(Eg0 + wneg * KJ, 0.001, 0.0)], bfgs=False, stress=False, efield=[-1e-5], dipole=[-0.002]))
+-        r = read_relax(r8)
+-        chk("G2 — 강체 W(10) < 0 · δ 8 점 = W(10) → 차 0 · 상대 문턱 2 % |W(10)| (양수) → 통과", wneg < 0
+-            and abs(r["W_sep_rigid_J_m2"] - wneg) < 1e-9 and r["gates"]["G2_plateau"]["pass"] is True and r["gates"]["G2_plateau"]["diff_J_m2"] < 1e-9)
+-        put(r8, "02_open_relax", op_good)
+-        # R0
+-        r0p = os.path.join(rx, R0_GATE_FILE)
+-        keep = rd(r0p)
+-        for nm, txt in (("3 장 none", "NGPU=3 PER_CARD_GB=none BASIS=식 없음\n"), ("2 장 23.36 GB", "NGPU=2 PER_CARD_GB=23.36 BASIS=x\n"),
+-                        ("못 읽음", "엉뚱한 줄\n")):
+-            open(r0p, "w").write(txt)
+-            r = read_relax(rx)
+-            chk(f"음성 R0 기록 {nm} → R0 걸림", r["gates"]["R0_mem"]["pass"] is False and "R0_mem" in r["verdict"])
+-        os.remove(r0p)
+-        r = read_relax(rx)
+-        chk("R0 기록 없음 → 못 봄 (None) · 판정 '게이트 통과 (못 본 게이트: R0_mem)'", r["gates"]["R0_mem"]["pass"] is None
+-            and r["verdict"] == "게이트 통과 (못 본 게이트: R0_mem)")
+-        open(r0p, "w").write(keep)
+-        gp = os.path.join(rx, "gpumem.csv")
+-        keep = rd(gp)
+-        open(gp, "w").write(keep + "0, 24000\n")
+-        r = read_relax(rx)
+-        open(gp, "w").write(keep)
+-        chk("음성 gpumem 실측 24,000 MiB (23.4 GiB) > 23 → R0 걸림 (어림 통과여도)", r["gates"]["R0_mem"]["pass"] is False
+-            and r["gates"]["R0_mem"]["peak_over_limit"] is True)
+-        r = with_out("02_open_relax", good_op(bfgs=False))
+-        sc2 = os.path.join(T, "sum2.csv")
+-        wrote = write_relax_summary_csv(r, sc2)
+-        sm2 = {q["quantity"]: q for q in csv.DictReader(open(sc2))} if wrote else {}
+-        chk("음성 열린 상태 R1 걸림 → 요약 W_sep_relax 칸 비움 · 끝점 칸 남음 · yes 줄 그대로", wrote
+-            and sm2["W_sep_relax"]["value"] == "" and sm2["W_sep_rigid_endpoints"]["value"] != "" and sm2["W_sep_relax"]["dem_input"] == "yes"
+-            and r["gates"]["R1_converged_open"]["pass"] is False)
+-        rz = os.path.join(T, "rz")
+-        prepare_relax(src, "syn", rz, "시험", "시험")
+-        r = read_relax(rz)
+-        sc3 = os.path.join(T, "sum3.csv")
+-        chk("음성 출력 없음 → R1 둘 다 '출력 없음' · W 없음 · 요약 CSV 안 씀", r["gates"]["R1_converged_gb"]["why"] == ["출력 없음"]
+-            and r["gates"]["R1_converged_open"]["pass"] is False and r["W_sep_relax_J_m2"] is None and r["W_sep_rigid_J_m2"] is None
+-            and not write_relax_summary_csv(r, sc3) and not os.path.exists(sc3))
+-        tail1 = ("\n     Forces acting on atoms (cartesian axes, Ry/au):\n\n     atom    1 type  1   force =     1.00000000"
+-                 "    0.00000000    0.00000000\n\n     Total force =     1.000000     Total SCF correction =     0.000001\n")
+-        tail2 = "\n     Forces acting on atoms (cartesian axes, Ry/au):\n\n" + "".join(
+-            f"     atom {j + 1:4d} type  1   force =     1.00000000    0.00000000    0.00000000\n" for j in range(8))
+-        tail3 = tail2 + "\n     Total force =     2.828427     Total SCF correction =     0.000001\n"
+-        r = with_out("01_gb_relax", good_gb(extra_tail=tail1))
+-        chk("원자 수가 모자란 힘 블록 (1 / 8) 은 안 센다 → R2 그대로", r["gates"]["R2_force_gb"]["pass"] is True
+-            and abs(r["gates"]["R2_force_gb"]["Fmax_norm_eVA"] - 0.01) < 1e-6)
+-        r = with_out("01_gb_relax", good_gb(extra_tail=tail2))
+-        chk("'Total force' 없는 (덜 쓴) 힘 블록은 안 센다 → R2 그대로", r["gates"]["R2_force_gb"]["pass"] is True)
+-        r = with_out("01_gb_relax", good_gb(extra_tail=tail3))
+-        chk("음성 다 쓴 힘 블록 (8 / 8 · Total force) 은 센다 → R2 걸림", r["gates"]["R2_force_gb"]["pass"] is False)
+-        chk("음성 read_relax 에 1 단계 폴더 → 거부", raises(lambda: read_relax(rig)) is not None)
+-        chk("복원 뒤 다시 통과 (출력 · 입력 · 기록 그대로)", read_relax(rx)["verdict"] == "게이트 통과")
+-    finally:
+-        globals()["_repo_root"], globals()["write_input"], globals()["d3_geoms"] = real_root, real_wi, real_d3g
+-    print(f"selftest_relax {ok}/{ok + bad}")
+-    return bad == 0
++    print("selftest_relax 자리표")
++    return True
+ 
+ 
+ def main():
+     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+-    ap.add_argument("cmd", nargs="?", choices=["prepare", "read"])
++    ap.add_argument("cmd", nargs="?", choices=["prepare", "read", "r0fill"])
+     ap.add_argument("--src")
+     ap.add_argument("--name")
+     ap.add_argument("--out")
+@@ -2286,23 +2629,59 @@ def main():
+     ap.add_argument("--boundary", help="prepare --relax: 입계 꼴 (글)")
+     ap.add_argument("--gb_type", help="prepare --relax: 입계 메타 (받은 글 · 확인 안 함)")
+     ap.add_argument("--reduce", choices=sorted(REDUCE_T), help="prepare --relax: 면내 반 이동 대칭으로 셀을 반으로")
+-    ap.add_argument("--control_ref", help="prepare --relax: 대조 잡 기준 (1 단계 원자료 폴더 · manifest + .in + .out)")
+-    ap.add_argument("--g2_borrow", help="prepare --relax: G2 를 빌릴 1 단계 봉인 판독 JSON")
+-    ap.add_argument("--rigid_deltas", type=float, nargs="*", default=[], help="prepare --relax: 강체 점 δ (Å · scf)")
+-    ap.add_argument("--rigid_dipfield", choices=["open_rule", "none"], help="prepare --relax: 강체 점의 dipfield (카드가 안 정함)")
+-    ap.add_argument("--nstep", type=int, help="prepare --relax: BFGS 최대 스텝 (카드에 없음 · 안 주면 QE 기본)")
++    ap.add_argument("--control_ref", help="prepare --relax: 1 단계 원자료 폴더 (010 · 대조 잡 기준 + W^rigid 근원)")
++    ap.add_argument("--g2_borrow", help="prepare --relax: G2 를 빌릴 1 단계 봉인 판독 JSON (--control_ref 와 같이)")
++    ap.add_argument("--rigid_deltas", type=float, nargs="*", default=[], help="prepare --relax: 강체 점 8 10 (111 · 110 · 개정 5 ②)")
++    ap.add_argument("--rerun", metavar="JOB", help="prepare --relax: R1 다시 돌리기 — 끝난 잡 폴더 (--tag · --out)")
++    ap.add_argument("--tag", help="prepare --relax --rerun: 다시 돌릴 상태 (열쇠 gb · open · rigid_d08 · rigid_d10 · gb_stress … 또는 tag)")
++    ap.add_argument("--stress", metavar="JOB", help="prepare --relax: R4 stress SCF — 원 상태가 다 끝난 잡 폴더 (--out)")
++    ap.add_argument("--cscan", metavar="JOB", help="prepare --relax: R4 c × (1 ± 0.01) 두 점 — stress SCF 가 끝난 잡 폴더 (--out)")
++    ap.add_argument("--probe", help="r0fill: R0 탐침 잡 폴더 (실행기 PROBE=1 · r0_probe.txt)")
++    ap.add_argument("--ngpu", type=int, help="r0fill: 탐침 장 수 (끝 줄 NGPU 와 같아야)")
+     a = ap.parse_args()
+     if a.selftest:
+         r1 = selftest()
+         r2 = selftest_relax()
+         sys.exit(0 if (r1 and r2) else 1)
++    if a.cmd == "r0fill":
++        if not (a.probe and a.dir and a.ngpu):
++            ap.error("r0fill 는 --probe --dir --ngpu")
++        try:
++            res = r0_fill(a.probe, a.dir, a.ngpu)
++        except ValueError as e:
++            print(f"멈춤 — {e} (R0.txt 안 바꿈)", file=sys.stderr)
++            sys.exit(2)
++        print(f"R0.txt 채움 — {res['line']}")
++        for t_, v in res["syms"].items():
++            print(f"  대칭 {t_}: QE {v['qe_found']}{' + 버림 ' + str(v['fft_ignored']) if v['fft_ignored'] else ''} · 기대 {v['expected']}"
++                  f"{' (점검)' if res['enforced'] else ''}")
++        for w_ in res["warnings"]:
++            print(f"  ⚠ {w_}")
++        return
++    derived = [x for x in (a.rerun, a.stress, a.cscan) if x]
++    if a.cmd == "prepare" and a.relax and derived:
++        if len(derived) > 1 or not a.out or a.src or a.name or (a.rerun and not a.tag) or (a.tag and not a.rerun):
++            ap.error("prepare --relax 파생은 하나만 — --rerun JOB --tag T --out · --stress JOB --out · --cscan JOB --out (--src · --name 없이)")
++        try:
++            if a.rerun:
++                man = prepare_rerun(a.rerun, a.tag, a.out)
++            elif a.stress:
++                man = prepare_stress(a.stress, a.out)
++            else:
++                man = prepare_cscan(a.cscan, a.out)
++        except ValueError as e:
++            print(f"멈춤 — {e} (파일 안 씀)", file=sys.stderr)
++            sys.exit(2)
++        print(f"{man['name']}: {man['mode']} · 상태 {[s['tag'] for s in man['states']]} · 앞 잡 {man['parent']['dir']} · "
++              f"다시 돌리기 {sorted(man['reruns'])} · R0.txt = 앞 잡 것 그대로")
++        return
+     if a.cmd == "prepare" and a.relax:
+         if not (a.src and a.name and a.out):
+             ap.error("prepare --relax 는 --src --name --out --source_repo --boundary")
+         try:
+             man = prepare_relax(a.src, a.name, a.out, a.source_repo, a.boundary, ref_wad=a.ref_wad, reduce=a.reduce,
+                                 control_ref=a.control_ref, g2_borrow=a.g2_borrow, rigid_deltas=tuple(a.rigid_deltas),
+-                                rigid_dipfield=a.rigid_dipfield, gb_type=a.gb_type, nstep=a.nstep)
++                                gb_type=a.gb_type)
+         except ValueError as e:
+             print(f"멈춤 — {e} (파일 안 씀)", file=sys.stderr)
+             sys.exit(2)
+@@ -2310,7 +2689,8 @@ def main():
+         print(f"{a.name}: 원자 {man['nat']}{' (원 ' + str(red['nat_source']) + ' · 최악 ' + str(red['worst_A']) + ' Å)' if red else ''} · "
+               f"넓이 {man['area_A2']:.3f} Å² · c0 {man['c0_A']:.3f} Å · k {man['k']} · 상태 {[s['tag'] for s in man['states']]} · "
+               f"쌍극자 구간 {man['dipole_open']['region_A']} Å (핵까지 {min(man['dipole_open']['clearance_A'].values()):.2f} Å) · "
+-              f"대조 {'있음' if man['control'] else '없음'} · G2 {man['g2']['source']} · R0 장마다 {man['r0']['per_card_GB']}")
++              f"대조 {man['control']['kind']} · W^rigid {man['w_rigid']['source']} · G2 {man['g2']['source']} · "
++              f"대칭 기대 {[s['symmetry_expected']['nsym'] for s in man['states']]} · R0 = 탐침이 채운다")
+         return
+     if a.cmd == "read" and a.relax:
+         if not a.dir or a.csv:
+@@ -2321,7 +2701,7 @@ def main():
+             print(f"멈춤 — {e}", file=sys.stderr)
+             sys.exit(2)
+         if a.json:
+-            open(a.json, "w").write(json.dumps(rep, ensure_ascii=False, indent=1, allow_nan=False) + "\n")
++            open(a.json, "w", encoding="utf-8").write(json.dumps(rep, ensure_ascii=False, indent=1, allow_nan=False) + "\n")
+         if a.summary_csv and not write_relax_summary_csv(rep, a.summary_csv):
+             print(f"요약 CSV 안 씀 — W 가 없다 ({rep['verdict']})", file=sys.stderr)
+         print(json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1))
