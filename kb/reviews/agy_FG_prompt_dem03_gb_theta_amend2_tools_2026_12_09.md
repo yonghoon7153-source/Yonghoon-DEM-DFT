@@ -7,7 +7,7 @@ letter: FG
 track: wad
 channel: agy
 kind: prompt
-status: Codex 발송 대기 누적 (12-09 사용자 지시 — 원래 agy 반박창에서 실무 진행 중이라 agy 반박 생략 · Codex 토큰이 열려 사용자가 말할 때 발송 · 에이전트 C 01a67b2f2 · B 판 gb_rigid_separation 15b24a97 합동 재실행 · counts 0 차 확인)
+status: Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 생략 · Codex 토큰이 열려 사용자가 말할 때 발송 · θ 개정 3 Q7 반영 b9a07dce · B 판 개정 6 24c53715 합동 재실행 · 187/187 · 변이 96/96)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -83,15 +83,15 @@ All files are at commit `01a67b2f2` (branch `agy/evac-2026-12-09`, alongside sta
 | File | sha256 | Role |
 |---|---|---|
 | tools/wad/gb_csl_bicrystal.py | e7c6dd510cb0fbc9 | CSL bicrystal builder, checks `①–⑤`, `to_boundary`, `v3_input_check`, `counts` |
-| tools/wad/gb_theta_uma.py | 77312041a9c815c6 | UMA driver: `v1-run`, `v1-judge`, `sweep` (`⑥–⑫`), `v3b-prepare`, `v3b-judge` |
+| tools/wad/gb_theta_uma.py | b9a07dce75318022 | UMA driver: `v1-run`, `v1-judge`, `sweep` (`⑥–⑫`, Amendment-3 Q7 `v3_input_check` skip), `v3b-prepare`, `v3b-judge` |
 | tools/wad/run_gb_theta_uma_ibb.sbatch | 0f00ed7e1c39973b | Single-GPU Slurm runner (`MODE=v1-run \| sweep`, preflight, bulk SHA lock, resume) |
 | tools/wad/test_run_gb_theta_uma_ibb.sh | eefe719dae0db635 | Fake-GPU / fake-UMA runner test (positive, negative, resume, bulk/v1/rot refusals) |
 | tools/wad/watch_gb_theta_uma_ibb.sh | 93238d7d048e9dc1 | Monitor screen reading `progress.txt` (stage status, counts, W①/W② status, no values) |
-| tools/wad/gb_rigid_separation.py | 15b24a97b44b9c0d | Stage-2 shared functions (`OPEN_DELTA_A`, `d3_geoms`, `write_input`, `ps_bonds_check`, `dip_region`) |
+| tools/wad/gb_rigid_separation.py | 24c5371540d3f298 | Stage-2 shared functions (`OPEN_DELTA_A`, `d3_geoms`, `write_input`, `ps_bonds_check`, `dip_region`) |
 
-- **Tests re-run by us at `01a67b2f2` (Python 3.12 + `numpy 2.5.5` + `ase 3.30.0` + `dftd3 1.7.0`, integrated with stage-2 `gb_rigid_separation.py` `15b24a97`):** `gb_csl_bicrystal --selftest` **138/138** (109 pos, 29 neg) · `gb_theta_uma --selftest` **184/184** (86 pos, 98 neg) · `test_run_gb_theta_uma_ibb.sh` **93/93** · `watch_gb_theta_uma_ibb.sh --selftest` **68/68** · stage-2 regression with D3 **56/56 · 158/158 · 146/146 · 36/36 · 126/126 · 116/116 · 36/36 · 15/15**.
-- **Counts re-run against stage-2 `gb_rigid_separation.py` (`15b24a97`):** `counts_summary.csv`, `counts.csv`, and `counts_candidates.csv` are byte-for-byte identical to the sealed `amend2` counts (`counts.json` identical ignoring timestamp and `gb_rigid_separation.py` SHA-256).
-- **Mutation tests (full set run by the tool author on the amendment-2 code, not re-run post-integration):** `gb_csl_bicrystal` 37/37 · `gb_theta_uma` 93/93 · runner 19/19 · monitor 16/16 (all red).
+- **Tests re-run by us after Amendment-3 Q7 (Python 3.12 + `numpy 2.5.5` + `ase 3.30.0` + `dftd3 1.7.0`, integrated with stage-2 `gb_rigid_separation.py` `24c53715`):** `gb_csl_bicrystal --selftest` **138/138** (109 pos, 29 neg) · `gb_theta_uma --selftest` **187/187** (88 pos, 99 neg) · `gb_theta_uma --mutants` **96/96 red** · `test_run_gb_theta_uma_ibb.sh` **93/93** · `watch_gb_theta_uma_ibb.sh --selftest` **68/68** · stage-2 regression with D3 **56/56 · 158/158 · 152/152 · 36/36 · 126/126 · 116/116 · 36/36 · 15/15** · stage-2 py mutations **778/795 red** (same 17 documented equivalent/unreachable survivors).
+- **Counts re-run against stage-2 `gb_rigid_separation.py`:** `counts_summary.csv`, `counts.csv`, and `counts_candidates.csv` are byte-for-byte identical to the sealed `amend2` counts (`counts.json` identical ignoring timestamp and `gb_rigid_separation.py` SHA-256).
+- **Other mutation suites (run by the tool author on the amendment-2 code, unchanged since `01a67b2f2`):** `gb_csl_bicrystal` 37/37 · runner 19/19 · monitor 16/16 (all red).
 - **What the tools cannot do (from their docstrings):** `V2` comparison and final report CSV are not in `gb_theta_uma.py` yet. `V3` DFT relaxation inputs are created by `gb_rigid_separation.py prepare --relax` from the sealed `states/<plane>_W{1,2}_main_bound.json` files (not by `gb_theta_uma.py`). `v3_input_check` is structure-only and recorded as a flag (does not replace the selected representative). `equal_gb(full=True)` does not continuously optimise `τ`. Thick cells do not re-scan `c`. `v3b-judge` does not build R1 rerun inputs (exits 3 pointing to stage-2 R1).
 
 ## 5. Job runner and execution order

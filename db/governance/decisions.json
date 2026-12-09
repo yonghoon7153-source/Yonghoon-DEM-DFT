@@ -17843,6 +17843,161 @@
         "근거_발화": "사용자 2026-12-09 '권고대로' — 서브 세션 답 (58a74254 push 뒤) 의 θ 개정 2 고를 거리 1–8 권고 그대로 (앞선 결정: '그래도 해보는게 낫지 않을까? 나로 가자')",
         "decision_digest": "sha256:9ba8844f5eb0f7b811733241d74dcff6a583e8230b8eb56ddab8b2b805db86d0"
       }
+    },
+    {
+      "id": "D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_lpscl_gb_separation_amend6_b_decisions",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 · 110_0.47 · 111_0.45 (Xie 2024 저장소 · 111 은 156 원자 원시 셀)"
+        ],
+        "tasks": [
+          "relaxed_separation_work",
+          "rigid_separation_endpoints"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield",
+          "D3(BJ) 사후 (부 보고량)"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 입계 분리 — 개정 6 (결과 전): B 결정 거리 1–9 권고대로 (R4 표지 시 DEM 칸 = c 두 점 값 · prepare 비어 있지 않은 폴더 거부) · FF/FG Codex 대기 누적 중 R0 탐침·r0-fill 뒤 2 단계 본 잡 바로 제출",
+      "statement": "카드 키 '⏩_개정_6_2026_12_09_결과_전 (B 결정 거리 1–9 · FF/FG Codex 대기 누적 · 권고대로)' 이 내용이다 — ① ⑧ 111 대칭 점검 연산 수 대조 유지 ② R1 다시 돌리기 규칙 셋 (폴더마다 한 번 · 첫 SCF 멈춤은 원 좌표 · 깨진 좌표 블록 건너뜀) 유지 ③ 010 W^rigid = 1 단계 δ 10 − δ 0 유지 ④ R4 표지 (보정 > 0.01 J/m²) 면 DEM 입력 칸 (dem_input 'yes') 을 c 두 점 보정값 (W_sep_relax_cscan) 으로 옮기고 c 최저가 ± 1 % 밖이면 외삽 (못 본 게이트 R4_pressure) ⑤ 잡 차례 [강체 →] 입계 → 열린 → stress 폴더 유지 ⑥ stress SCF 메모리 실패 시만 N = 4 탐침·r0-fill 뒤 한 번 ⑦ r0-fill 저장소 2 파일 운용 유지 ⑧ stress · c 두 점 R1 실패 시 그때 결정 ⑨ prepare --relax 가 비어 있지 않은 폴더 (봉인 밖 옛 NN_*.in 포함) 를 거부. FF · FG 반박은 agy 반박창 생략 · Codex 대기 누적, 2 단계 본 잡 (gbrlx010 → 111 → 110) 은 R0 탐침 (401922–401925) 회수 · r0-fill 뒤 바로 제출한다.",
+      "rationale": "에이전트 B 구현 (4b3000fb1) 이 남긴 아홉 결정 거리 (허브 §16 · agy 인계 §2-1) 를 2 단계 에너지가 나오기 전에 닫고, 원래 반박 창에서 실무를 진행 중인 상황에 맞춰 FF · FG 는 Codex 대기에 누적하되 검증이 끝난 2 단계 본 잡은 R0 실측 직후 제출해 일요일 전 일정을 진행한다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "2 단계 DFT 에너지 0 건 · R0 탐침 401922–401925 는 에너지를 남기지 않는 메모리 · 대칭 검사 · 1 단계 값은 이 개정에 안 쓴다",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "amends": [
+        "D-2026-12-09-dem-req03-gb-sep-amend5-relax-path"
+      ],
+      "evidence": [
+        "kb/projects/handoff_2026_12_09_agy.md",
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "tools/wad/gb_rigid_separation.py"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "agy",
+          "date": "2026-12-09",
+          "session": "실무 세션 agy/evac-2026-12-09"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-09",
+          "state": "proposed",
+          "by": "agy",
+          "note": "결과 전 · 계산 0 건 — agy 인계 §2-1 B 결정 거리 1–9 권고안 + FF/FG Codex 누적 중 2 단계 제출 순서 제시"
+        },
+        {
+          "at": "2026-12-09",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-09 16:32 KST '위에 권고안은 다 권고대로'"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-09T07:32:10Z",
+        "commit": "6e8571e5fdb22b9a06baad67bef15b3014d3cbf8",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-09 16:32 KST '위에 권고안은 다 권고대로' — B 결정 거리 1–9 + FF/FG Codex 대기 누적 중 R0 탐침·r0-fill 뒤 2 단계 본 잡 바로 제출",
+        "decision_digest": "sha256:c0325541189bf95c5fb9f69979e190479527b28a7b50a27950df579a75548dcf"
+      }
+    },
+    {
+      "id": "D-2026-12-09-dem-req03-gb-theta-uma-amend3-c-decisions",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma_amend3_c_decisions",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 고각 CSL 입계 셋 — Σ3 (111) [1-10] 70.53° · Σ3 (112) [1-10] 109.47° · Σ5 (210) [001] 53.13° (원시 면내 셀 · 우리가 만든다 · 반사 쌍정)",
+          "V1 · V2 대조 기하 — Xie 2024 쌍정 010_0.25 · 110_0.47 · 111_0.45"
+        ],
+        "tasks": [
+          "gb_separation_work_by_misorientation",
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) · D3(BJ) 사후",
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry — V2 · V3 · V3b 대조"
+        ],
+        "use_cases": [
+          "dem_fem_input (방위차 θ · 게이트를 넘을 때만)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ 카드 — 개정 3 (결과 전): C 질문 Q1–Q8 권고대로 (Q7: 이완 끝 대표가 V3 입력 점검 걸리면 통과하는 다음 σ̄ 최저 상태로 넘김 · 나머지 현 구현 유지) · 입계 번호 ① 가운데 / ② 경계 통일",
+      "statement": "카드 키 '⏩_개정_3_2026_12_09_결과_전 (C 질문 Q1–Q8 · 입계 번호 통일 · 권고대로)' 이 내용이다 — Q1 (열 수 있음 = δ 0 끝면과 이완 상태 둘 다 갈림) · Q2 (⑨ 근접 = 입계마다 대표에서 σ̄ 0.01 안 · 열 수 있는 상태만) · Q3 (⑫ 두께 탐침 = 대표마다 1 번 · 주 셀은 입계마다) · Q4 (V3b 같은 끝면 = 남긴 끝면하고만 0.001 비교 · 3 미만 거부) · Q5 (① 사본 = ① 틈 가운데로 옮김 · boundary_centre_A 기록) · Q6 (④ 어긋남 = 시도 연산 최소 · 위쪽 경계 · bijective 기록) · Q8 (rot 든 후보 파일 RC 2 거부) 와 입계 번호 ① 가운데 (W1) / ② 경계 (W2) 통일은 에이전트 C 구현 (01a67b2f2) 그대로 유지한다. Q7 은 B 도구의 셀 전체 ps_bonds_check 는 뜯지 않고, gb_theta_uma sweep 에서 UMA 이완 끝 후보 중 입계 사본이 v3_input_check 에 걸리면 skipped_v3_check · 표지를 남기고 통과하는 다음 σ̄ 최저 상태로 대표를 넘기며, 통과 상태가 없으면 그 입계는 '못 엶' 으로 한다.",
+      "rationale": "에이전트 C 도구 (01a67b2f2) 의 해석 여덟 건과 입계 번호 관례를 θ UMA 계산 전에 봉인한다. Q7 에서 이완 끝 대표가 gb_rigid_separation 구조 점검에 걸린 채 남으면 V3 입력 생성 (prepare --relax) 에서 멈추므로, 결과 전 규칙으로 통과하는 다음 σ̄ 최저 상태로 넘기도록 고정한다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "θ UMA 0 건 · V3 · V3b DFT 0 건 — 구조 후보 수 (counts · B 판 합동 재현 0 차) 와 코드 시험만 확인",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-09-dem-req03-gb-theta-uma-amend2"
+      ],
+      "evidence": [
+        "kb/projects/handoff_2026_12_09_agy.md",
+        "db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/README.md",
+        "tools/wad/gb_theta_uma.py"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "agy",
+          "date": "2026-12-09",
+          "session": "실무 세션 agy/evac-2026-12-09"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-09",
+          "state": "proposed",
+          "by": "agy",
+          "note": "결과 전 · 계산 0 건 — 에이전트 C 질문 Q1–Q8 코드 대조 기반 권고안 + 입계 번호 통일 확인 제시"
+        },
+        {
+          "at": "2026-12-09",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-09 16:32 KST '위에 권고안은 다 권고대로'"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-09T07:32:10Z",
+        "commit": "6e8571e5fdb22b9a06baad67bef15b3014d3cbf8",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-09 16:32 KST '위에 권고안은 다 권고대로' — C 질문 Q1–Q8 (Q7: V3 입력 점검 걸리면 통과하는 다음 σ̄ 최저 상태로 넘김) + 입계 번호 ① 가운데 / ② 경계 통일",
+        "decision_digest": "sha256:1cdc329f1b440e89868235c20bd9afca8843b26dc035d9b95cbea144fd3483ca"
+      }
     }
   ]
 }

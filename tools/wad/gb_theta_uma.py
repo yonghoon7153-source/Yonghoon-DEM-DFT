@@ -80,8 +80,9 @@ v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 �
     근접 (⑨) = 입계마다 대표에서 σ̄ 0.01 J/m² 안 (열 수 있는 상태만) · ⑫ 두께 = 대표 상태마다 · 그 상태가 맡은 입계마다 판정 (주 셀도 입계마다) ·
     V3b 같은 끝면 묶기 = σ̄ 오름으로 앞에서부터 남긴 끝면과 맞댄다 (사슬로 잇지 않는다) · 끝면이 셋보다 적으면 V3b 를 안 만든다 (사람에게).
   · c/2 사본은 정확히 c/2 가 아니라 입계 ① 틈 가운데로 옮긴다 (gb_csl_bicrystal.to_boundary · 만든 그대로면 c/2 · 이완 뒤 차이는 boundary_centre_A) ·
-    V3 입력 점검 (gb_rigid_separation geometry · ps_bonds_check · dip_region) 은 기록 · 표지만 — 못 넘어도 대표를 바꾸지 않는다 (사람이 본다) ·
-    P–S 만 보는 점검이라 z 섞임은 못 잡는다 (그래서 여는 판단은 z 틈).
+    V3 입력 점검 (gb_rigid_separation geometry · ps_bonds_check · dip_region · 개정 3 Q7) — 실 벌크 (Li·P·S·Cl) 이완 끝 후보 중 입계 k 사본이
+    v3_input_check (ok is False) 에 걸리면 skipped_v3_check · 표지를 남기고 통과하는 다음 σ̄ 최저 상태로 대표를 넘긴다 (다 걸리면 '못 엶') ·
+    P–S 만 보는 점검이라 z 섞임은 못 잡는다 (그래서 여는 판단은 z 틈과 함께 본다).
   · ⑧ c 다듬기는 (꼴 × 종결) 묶음마다 최저 3 이다 — 카드 '그 10 개 … 최저 3 개' 를 묶음 안으로 읽었다 (전체 3 이 아니다 · 해석) ·
     맞춤 이차식의 최저가 훑기 구간 끝 (±0.5 Å) 이면 표지만 한다 (구간을 넓히지 않는다 · 카드에 없는 규칙) · 점이 3 보다 적으면 다듬지 않는다.
   · ⑨ 미수렴 이완 (3,000 스텝 안에 fmax 0.02 eV/Å 못 감) 은 고르기에서 빼고 적는다 (카드에 없는 규칙) · σ̄ = ΔE / (2A) (개정 2 · 두 입계 평균) ·
@@ -159,6 +160,7 @@ V1_STAGES = (("s6", "V1 단일점"), ("seal", "봉인"))
 D3_IMPL = None                     # 시험이 갈아 끼운다 (None = G.d3_geoms)
 EQ4_IMPL = None                    # 시험이 갈아 끼운다 (None = gb_csl_bicrystal.equal_gb full · ④ 기록)
 ATM_IMPL = None                    # 시험이 갈아 끼운다 (None = U.atm_term)
+V3_CHECK_IMPL = None               # 시험이 갈아 끼운다 (None = gb_csl_bicrystal.v3_input_check · 개정 3 Q7)
 JM2 = G.EV_A2_TO_J_M2
 # V3b (개정 1 'V3b_만드는_길' · 12-08 비준 '넣음') — Σ3 (111) UMA 최저 셋의 UMA 이완 구조로 DFT SCF · 고른 상태가 DFT 셋 중 최저이거나 σ 차 ≤ 0.02 J/m²
 V3B_SCHEMA = "gb_theta_uma_v3b/v2"           # 개정 2 (v1 = 개정 1 · 순위 앞 셋)
@@ -625,18 +627,26 @@ def v3b_set(ranked, states, A, n=V3B_N, tie=V3B_TERM_TIE):
     return kept, info
 
 
-def pick_open(ranked, openable, srel):
-    """개정 2 3_4 — 입계마다 (① 셀 가운데 · ② 셀 경계) 그 입계를 열 수 있는 상태 중 σ̄ 최저 = 대표 (W① · W②) · 없으면 '못 엶' (그 입계 V3 판정 못 함) ·
-    같은 상태면 하나 (same_state) · 근접 = 그 입계를 열 수 있는 상태 중 대표에서 σ̄ 0.01 J/m² 안 (카드 ⑨ 근접을 입계마다 · 대표 포함 · 해석).
-    openable[sid][gb] = 열 수 있음 (openable_of) · srel[sid] = σ̄ − σ̄_min (J/m²)."""
+def pick_open(ranked, openable, srel, v3_ok=None):
+    """개정 2 3_4 · 개정 3 Q7 — 입계마다 (① 셀 가운데 · ② 셀 경계) 그 입계를 열 수 있고 v3_input_check 를 통과한 (ok is not False) 상태 중 σ̄ 최저 = 대표 (W① · W②) ·
+    없으면 '못 엶' (그 입계 V3 판정 못 함) · 같은 상태면 하나 (same_state) · 근접 = 조건을 넘은 상태 중 대표에서 σ̄ 0.01 J/m² 안.
+    openable[sid][gb] = 열 수 있음 (openable_of) · srel[sid] = σ̄ − σ̄_min (J/m²) · v3_ok[sid][gb] = bool|None (선택 · False 면 건너뛰고 skipped_v3_check 기록)."""
     out = {}
     for k in B.GBS:
         ok = [s for s in ranked if openable[s][k]]
+        skipped = []
+        if v3_ok is not None:
+            skipped = [s for s in ok if (v3_ok.get(s) or {}).get(k) is False]
+            ok = [s for s in ok if (v3_ok.get(s) or {}).get(k) is not False]
         if not ok:
             out[k] = {"sid": None, "status": OPEN_NO, "near": []}
+            if skipped:
+                out[k]["skipped_v3_check"] = skipped
             continue
         r0 = srel[ok[0]]
         out[k] = {"sid": ok[0], "status": OPEN_YES, "near": [s for s in ok if srel[s] - r0 <= SIGMA_NEAR + EPS]}
+        if skipped:
+            out[k]["skipped_v3_check"] = skipped
     out["same_state"] = out[B.GB_MID]["sid"] is not None and out[B.GB_MID]["sid"] == out[B.GB_EDGE]["sid"]
     return out
 
@@ -735,6 +745,10 @@ def _d3(geoms):
 
 def _atm(at):
     return (ATM_IMPL or U.atm_term)(at)
+
+
+def _v3_check(at):
+    return (V3_CHECK_IMPL or B.v3_input_check)(at)
 
 
 # ─────────────────────────────── 훑기 — 후보 파일 · 이완 ───────────────────────────────
@@ -1064,10 +1078,25 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     prog.say(f"⑨ 고름 (σ̄ · {SIGMA_BAR_LABEL}) · 순위 {len(ch['ranked'])} · 섞임 표지 {len(mixing)} · 미수렴 뺌 {len(ch['dropped_unconverged'])}",
              every=0, quiet=quiet)
 
-    # ⑩ 입계마다 열기 (개정 2 ③ · 3_4) — W① = 입계 ① 을 열 수 있는 상태 중 σ̄ 최저 (c/2 옮긴 사본의 셀 경계에서) · W② = 입계 ② … (셀 그대로) ·
+    # ⑩ 입계마다 열기 (개정 2 ③ · 3_4 · 개정 3 Q7) — W① = 입계 ① 을 열 수 있고 V3 입력 점검을 넘은 상태 중 σ̄ 최저 · W② = 입계 ② … ·
     #    없으면 '못 엶' · 근접 (입계마다 · 대표에서 σ̄ 0.01 안) 도 연다 · W 는 입계마다 따로 (평균 · 작은 값으로 안 줄인다)
     prog.stage("s10", "진행")
-    po = pick_open(ch["ranked"], {s: sep[s]["openable"] for s in ch["ranked"]}, ch["sigma_bar_rel_J_m2"])
+    enforce_v3 = (V3_CHECK_IMPL is not None) or (set((C.get("oriented_bulk") or {}).get("symbols") or ()) >= {"Li", "P", "S", "Cl"})
+    v3_pre = {}
+    if enforce_v3:
+        for sid in ch["ranked"]:
+            at_, lab_ = atoms_of[sid]
+            v3_pre[sid] = {}
+            for k in B.GBS:
+                if sep[sid]["openable"][k]:
+                    a_b_, _ = B.to_boundary(at_, lab_, k)
+                    v3_pre[sid][k] = _v3_check(a_b_)
+    v3_ok_map = {s: {k: v3_pre[s][k]["ok"] for k in v3_pre[s]} for s in v3_pre} if enforce_v3 else None
+    po = pick_open(ch["ranked"], {s: sep[s]["openable"] for s in ch["ranked"]}, ch["sigma_bar_rel_J_m2"], v3_ok=v3_ok_map)
+    for k in B.GBS:
+        sk = po[k].get("skipped_v3_check") or []
+        if sk:
+            flags.append(f"⑩ W{GB_NUM[k]} V3 입력 점검 걸림으로 건너뜀 ({len(sk)} 개: {', '.join(sk[:4])}) — 통과하는 다음 σ̄ 최저 상태로 넘김 (개정 3 Q7)")
     jobs = [(k, s) for k in B.GBS for s in po[k]["near"]]
     prog.set(done=0, total=len(jobs))
     opened = {k: {} for k in B.GBS}
@@ -1079,9 +1108,9 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         if not separable(info_b["gap_A"]):
             r["flags"].append(f"입계 {gb} 가 z 면 하나로 안 갈린다 — 열기 · V3 입력으로 못 씀")
             return r, a_b, None
-        r["v3_check"] = B.v3_input_check(a_b)
+        r["v3_check"] = (v3_pre.get(sid) or {}).get(gb) or _v3_check(a_b)
         if r["v3_check"]["ok"] is False:
-            r["flags"].append("V3 입력 점검 (gb_rigid_separation 구조 점검) 못 넘음 — 까닭은 봉인 v3_check (기록만 · 대표는 안 바꾼다)")
+            r["flags"].append("V3 입력 점검 (gb_rigid_separation 구조 점검) 못 넘음 — 까닭은 봉인 v3_check")
         d = os.path.join(out, "s10", tag)
         e_b = _sp(a_b, calc, os.path.join(d, "bound_sp"), f"{tag}_bound")
         s = states.get(sid)
@@ -1122,8 +1151,10 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     for k in B.GBS:
         rep = po[k]["sid"]
         if rep is None:
-            W[k] = {"sid": None, "status": OPEN_NO, "pair": B.GB_PAIR[k],
-                    "why": f"입계 {k} 를 열 수 있는 상태가 없다 (끝면 · 이완 상태가 그 입계에서 섞임) — 그 입계 V3 판정 못 함 (개정 2 3_4)"}
+            sk = po[k].get("skipped_v3_check") or []
+            why_no = (f"입계 {k} 를 열 수 있는 상태 ({len(sk)} 개) 가 모두 V3 입력 점검에 걸림 — 그 입계 V3 판정 못 함 (개정 3 Q7)" if sk
+                      else f"입계 {k} 를 열 수 있는 상태가 없다 (끝면 · 이완 상태가 그 입계에서 섞임) — 그 입계 V3 판정 못 함 (개정 2 3_4)")
+            W[k] = {"sid": None, "status": OPEN_NO, "pair": B.GB_PAIR[k], "why": why_no, **({"skipped_v3_check": sk} if sk else {})}
             flags.append(f"⑩ W{GB_NUM[k]} 못 엶 — {W[k]['why']}")
             continue
         nw = near_summary(po[k]["near"], {s: opened[k][s]["W_sep_uma_J_m2"] for s in po[k]["near"]},
@@ -1658,6 +1689,17 @@ def _selftest():
         po3 = pick_open(rkp, {k_: {B.GB_MID: False, B.GB_EDGE: k_ == "s5"} for k_ in rkp}, sr)
         ck("N1 ① 을 열 수 있는 상태가 없으면 W① '못 엶' (대표 · 근접 없음) · W② 는 따로", po3[B.GB_MID] == {"sid": None, "status": "못 엶", "near": []}
            and po3[B.GB_EDGE]["sid"] == "s5" and po3[B.GB_EDGE]["status"] == "엶" and not po3["same_state"], po3)
+        # 개정 3 Q7 — V3 입력 점검 걸림 시 다음 통과 σ̄ 최저 상태로 넘김 (다 걸리면 '못 엶')
+        v3m = {"s2": {B.GB_MID: False, B.GB_EDGE: True}, "s3": {B.GB_MID: True, B.GB_EDGE: True},
+               "s4": {B.GB_MID: True, B.GB_EDGE: True}, "s5": {B.GB_MID: True, B.GB_EDGE: True}}
+        po4 = pick_open(rkp, opn, sr, v3_ok=v3m)
+        ck("P1 개정 3 Q7 — W① 순위 1 (s2) 이 V3 점검 걸림 → 통과하는 다음 상태 s4 로 넘김 · skipped_v3_check 기록 · W② (s3) 그대로",
+           po4[B.GB_MID]["sid"] == "s4" and po4[B.GB_MID].get("skipped_v3_check") == ["s2"]
+           and po4[B.GB_MID]["near"] == ["s4", "s5"] and po4[B.GB_EDGE]["sid"] == "s3", po4)
+        po5 = pick_open(rkp, opn, sr, v3_ok={k_: {B.GB_MID: False, B.GB_EDGE: True} for k_ in rkp})
+        ck("N1 개정 3 Q7 — W① 열 수 있는 상태가 다 V3 점검 걸림 → '못 엶' · skipped_v3_check 기록",
+           po5[B.GB_MID]["sid"] is None and po5[B.GB_MID]["status"] == "못 엶"
+           and po5[B.GB_MID].get("skipped_v3_check") == ["s2", "s4", "s5"] and po5[B.GB_EDGE]["sid"] == "s3", po5)
         ck("P1 ⑫ 층 수 = ceil(5/d)", [thick_layers(x) for x in (5.82, 2.06, 2.25, 1.81, 5.0)] == [1, 3, 3, 3, 1],
            [thick_layers(x) for x in (5.82, 2.06, 2.25, 1.81, 5.0)])
         ck("P1 ⑫ |ΔW| 0.009 → 통과 (얇은 셀)", thick_decision(0.300, 0.309)["main"] == "thin")
@@ -2021,6 +2063,32 @@ def _selftest():
            and ends(x2_.positions[:, 2], allm, True) == ends(x2_.positions[:, 2], lb9 == 0, True)
            and (x1_.positions[lb9 == 1, 2] < c9 / 2).all() and (x1_.positions[lb9 == 0, 2] > c9 / 2).all())
         ck("N6 봉인 뒤 다시 → 거부", raises(lambda: sweep(cpath, o1, calc_kind="lj", device="cpu", quiet=True)))
+        # 개정 3 Q7 — sweep 종단 시험: V3_CHECK_IMPL 로 최고 순위 상태의 ① 사본만 거절 → W① 이 다음 통과 상태로 넘어가고 W② 는 유지
+        global V3_CHECK_IMPL
+        old_v3 = V3_CHECK_IMPL
+        top_w1 = atoms_of_top = None
+        m1_top = json.load(open(os.path.join(sd, "toy_W1_thin_bound.json"), encoding="utf-8"))
+        top_sid = m1_top["meta"]["sid"]
+        top_c_a = float(x1_.cell.array[2, 2])
+        def _reject_top_w1(at_):
+            # toy_W1_thin_bound 과 같은 셀 높이 + 같은 z 좌표 분포면 거절 (x,y 주기 감김 무관 · W② 와 z 가 c/2 다름)
+            if abs(float(at_.cell.array[2, 2]) - top_c_a) < 1e-4 and np.allclose(at_.positions[:, 2], x1_.positions[:, 2], atol=1e-2):
+                return {"ok": False, "why": "시험: Q7 V3 입력 점검 거절 (1 순위 W①)"}
+            return {"ok": True, "why": None}
+        V3_CHECK_IMPL = _reject_top_w1
+        try:
+            o_q7 = os.path.join(T, "sw_q7")
+            rc_q7, _ = sweep(cpath, o_q7, calc_kind="lj", device="cpu", quiet=True)
+            Rq7 = json.load(open(os.path.join(o_q7, "sweep_toy.json"), encoding="utf-8"))
+            ck("P9 개정 3 Q7 sweep — 1 순위 W① V3 점검 걸림 → W① 다음 통과 상태로 넘김 · skipped_v3_check · 표지 · W② 1 순위 유지",
+               rc_q7 == 0 and Rq7["W"][B.GB_MID]["status"] == "엶" and Rq7["W"][B.GB_MID]["sid"] != top_sid
+               and top_sid in (Rq7["open_pick"][B.GB_MID].get("skipped_v3_check") or [])
+               and Rq7["W"][B.GB_EDGE]["sid"] == top_sid
+               and any("개정 3 Q7" in f for f in Rq7["flags"])
+               and Rq7["v3_inputs"][B.GB_MID]["sid"] == Rq7["W"][B.GB_MID]["sid"],
+               (top_sid, Rq7["W"][B.GB_MID].get("sid"), Rq7["open_pick"][B.GB_MID].get("skipped_v3_check")))
+        finally:
+            V3_CHECK_IMPL = old_v3
         calc, _ = U.make_calc("lj", "cpu", "none")
         cnt = {"이어": 0, "새로": 0}
         rd = os.path.join(T, "rj")
@@ -2614,6 +2682,10 @@ MUTANTS = (
     ('m91 열기 · V3 입력을 대표 아닌 σ̄ 최저로', 'jobs = [(k, s) for k in B.GBS for s in po[k]["near"]]', 'jobs = [(k, s) for k in B.GBS for s in ch["near"]]'),
     ('m92 ⑫ 걸림이어도 W 를 얇은 셀로', '            if main[k] == "thick":', '            if False:'),
     ('m93 ⑫ 주 셀 파일을 늘 얇은 셀로', 'srcf = os.path.join(sd, f"{plane}_W{nk}_{mt}_{suf}{ext}")', 'srcf = os.path.join(sd, f"{plane}_W{nk}_thin_{suf}{ext}")'),
+    ('m94 개정 3 Q7 V3 점검 건너뛰기 끔 (pick_open)', 'ok = [s for s in ok if (v3_ok.get(s) or {}).get(k) is not False]', 'ok = list(ok)'),
+    ('m95 개정 3 Q7 sweep 에 v3_ok 안 넘김', 'po = pick_open(ch["ranked"], {s: sep[s]["openable"] for s in ch["ranked"]}, ch["sigma_bar_rel_J_m2"], v3_ok=v3_ok_map)',
+     'po = pick_open(ch["ranked"], {s: sep[s]["openable"] for s in ch["ranked"]}, ch["sigma_bar_rel_J_m2"], v3_ok=None)'),
+    ('m96 개정 3 Q7 enforce_v3 끔', 'if enforce_v3:', 'if False:'),
 )
 
 if __name__ == "__main__":

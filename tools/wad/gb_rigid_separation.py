@@ -96,9 +96,10 @@ D-2026-12-09-dem-req03-gb-theta-uma-amend1 · 강체 경로 · 출력은 그대�
     않거나 F 꼴이 아닌 블록 · 파일 끝에서 잘린 블록은 건너뛰고 그 앞 블록을 쓴다 (건너뛴 수를 manifest 에 적는다) · R0.txt 는 원 폴더 것을 그대로
     옮긴다 (다시 탐침하지 않는다) · 옮겨 온 상태의 원자료는 저장소 경로에 있어야 판독이 sha256 을 대조한다.
   · stress · c 두 점: 입계 이완이 R1 을 넘었는지만 본다 (R2 는 판독 몫) · R0.txt 는 원 폴더 것 그대로 (stress 몫 메모리는 탐침 밖) · c 두 점 맞춤은 세
-    점을 정확히 지나는 2 차라 오차막대가 없다 · 최저가 c ± 1 % 밖이면 외삽 (못 본 게이트 · 값은 적음) · 어느 W 를 DEM 에 줄지는 정하지 않는다
-    (요약 CSV 의 dem_input 'yes' 는 W_sep_relax 그대로) · stress SCF · c 두 점이 R1 을 못 넘으면 이 도구에 다시 돌리기 길이 없다 (--rerun 은
-    이완 폴더 (mode relax) 만 받는다) · 'N = 4 로 한 번' 은 그 폴더 R0.txt 의 NGPU=4 줄이 채워져야 실행기가 돈다 (그 폴더를 4 장으로 탐침 → r0-fill).
+    점을 정확히 지나는 2 차라 오차막대가 없다 · 최저가 c ± 1 % 밖이면 외삽 (못 본 게이트 · 값은 적음) · 개정 6 (B 결정 4): R4 표지면
+    요약 CSV 의 dem_input 'yes' 를 W_sep_relax_cscan 으로 옮긴다 (보정 전 W_sep_relax 는 옆 칸 'no') · stress SCF · c 두 점이 R1 을 못 넘으면
+    이 도구에 다시 돌리기 길이 없다 (--rerun 은 이완 폴더 (mode relax) 만 받는다) · 'N = 4 로 한 번' 은 그 폴더 R0.txt 의 NGPU=4 줄이
+    채워져야 실행기가 돈다 (그 폴더를 4 장으로 탐침 → r0-fill) · 개정 6 (B 결정 9): prepare --relax 도 비어 있지 않은 폴더 (옛 NN_*.in 포함) 를 거부한다.
   · 열린 상태의 σ 는 판독하지 않는다 — QE 응력에는 톱니 (dipfield) 항이 없다 (stress.f90) · R4 는 입계 상태 (dipfield 없음) 만.
 """
 import argparse
@@ -1201,6 +1202,7 @@ def prepare_relax(src, name, out, source_repo, boundary, ref_wad=None, reduce=No
                           "이 차례 뒤 stress 폴더로 돈다"),
                 "rerun": {"count": 0, "max": RELAX_GATES["R1_rerun_max"]},
                 "input_contract": "load_structure 의 꼴 (relaxed_structures · lattice.matrix · sites[].species[0].element · abc)"})
+    _empty_out(out)   # 개정 6 (B 결정 9) — 비어 있지 않은 폴더 (봉인 밖 옛 NN_*.in 포함) 거부
     _write_sealed(out, [(tag, texts[tag]) for tag in order], man, r0_lines(len(cart)), _pseudo_text())
     return man
 
@@ -1982,11 +1984,13 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None):
     rep["R4_sigma_zz_GPa"] = rep["R4_correction_J_m2"] = rep["W_sep_relax_R4_after_J_m2"] = rep["W_sep_relax_cscan_J_m2"] = None
     r4rule = ("θ 개정 1 B R4 — 입계 이완 끝 구조에서 stress SCF 한 번 · σ_zz² c / (2 B) (B 21.7 GPa) ≤ 0.01 J/m² 면 그대로 · 넘으면 그 입계만 "
               "c × (1 ± 0.01) 두 점 (이온만 이완 · 2 차 맞춤) · 보정 전 · 후 같이 · stress SCF 가 메모리로 죽으면 N = 4 로 한 번")
+    r4_flagged = False
     if stress_dir is None:
         gates["R4_pressure"] = {"pass": None, "state": "stress 없음", "rule": r4rule,
                                 "note": "stress SCF 폴더를 안 줬다 — 입계 이완이 끝나면 prepare --stress → 돌린 뒤 read --relax --stress_dir"}
     else:
         st = _read_stress(stress_dir, gb_out_sha, man)
+        r4_flagged = st.get("state") == "표지"
         g4 = dict(st, rule=r4rule)
         if "correction_J_m2" in st:
             rep["R4_sigma_zz_GPa"], rep["R4_correction_J_m2"] = st["sigma_zz_GPa"], st["correction_J_m2"]
@@ -1998,6 +2002,16 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None):
             if st.get("state") == "표지":
                 g4["pass"], g4["state"] = cs_["pass"], cs_["state"]
         gates["R4_pressure"] = g4
+    if r4_flagged:   # 개정 6 (B 결정 4) — R4 표지 시 DEM 입력 칸을 c 두 점 보정값 (W_sep_relax_cscan) 으로 옮긴다
+        rep["dem_input"] = {
+            "quantities": ["W_sep_relax_cscan"],
+            "note": "개정 6 (B 결정 4) — R4 표지 (> 0.01 J/m²) 라 요약 CSV 의 dem_input 'yes' 를 W_sep_relax_cscan 으로 옮긴다 "
+                    "(보정 전 W_sep_relax 는 옆 칸 · c 최저가 ± 1 % 밖이면 외삽 → 못 본 게이트 R4_pressure)",
+        }
+        rep["definitions"] = {
+            q: {"unit": u, "definition": dfn, "dem_input": "yes" if q == "W_sep_relax_cscan" else "no"}
+            for q, u, dfn, _, _ in RELAX_SUMMARY_ROWS
+        }
     ro, f_op = res[op], first.get(op) or {}
     if by[op]["dipfield"] and ro["status"] == "없음":
         gates["R5_dipole"] = {"pass": None, "note": "열린 상태 출력 없음"}
@@ -2130,14 +2144,15 @@ RELAX_SUMMARY_ROWS = (  # (양 · 단위 · 정의 (ASCII) · DEM 입력 · 값 
 
 
 def write_relax_summary_csv(rep, path):
-    """한 줄 한 양 CSV (SUMMARY_COLS · ASCII) — dem_input 'yes' 는 W_sep_relax 하나 · W 가 하나도 없으면 쓰지 않고 False."""
+    """한 줄 한 양 CSV (SUMMARY_COLS · ASCII) — dem_input 'yes' 는 기본 W_sep_relax · R4 표지 시 W_sep_relax_cscan (개정 6) · W 가 하나도 없으면 False."""
     if rep.get("W_sep_relax_J_m2") is None and rep.get("W_sep_rigid_J_m2") is None:
         return False
+    dem_qs = set((rep.get("dem_input") or {}).get("quantities") or ("W_sep_relax",))
     with open(path, "w", encoding="ascii", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(SUMMARY_COLS)
-        for q, u, dfn, di, get in RELAX_SUMMARY_ROWS:
-            w.writerow([q, _cell(get(rep), "%.6g"), u, dfn, di])
+        for q, u, dfn, _, get in RELAX_SUMMARY_ROWS:
+            w.writerow([q, _cell(get(rep), "%.6g"), u, dfn, "yes" if q in dem_qs else "no"])
     return True
 
 
@@ -3765,6 +3780,56 @@ def selftest_relax5():
             and "c 두 점" in r["gates"]["R4_pressure"]["cscan"]["note"])
         put_cs(0.004)
         chk("음성 c 두 점 자리에 stress 폴더 → R4 걸림", r4(cscan=sx)["gates"]["R4_pressure"]["pass"] is False)
+        # ── 개정 6 (B 결정 4 · 9): R4 표지 시 DEM 입력 칸 = W_sep_relax_cscan · prepare --relax 비어 있지 않은 폴더 거부 ──
+        def _sum_map(rp_):
+            sp_ = os.path.join(T, "r4_sum.csv")
+            ok_ = write_relax_summary_csv(rp_, sp_)
+            return ok_, ({x["quantity"]: x for x in csv.DictReader(open(sp_, encoding="ascii"))} if ok_ else {})
+        put_cs(0.004)
+        rc_ok = r4(cscan=cs)
+        ok_s, sm_c = _sum_map(rc_ok)
+        chk("개정 6 B4 — R4 표지 + c 두 점 통과 → dem_input yes = W_sep_relax_cscan 하나 · W_sep_relax 는 no (값은 옆 칸에 유지)",
+            ok_s and rc_ok["dem_input"]["quantities"] == ["W_sep_relax_cscan"]
+            and rc_ok["definitions"]["W_sep_relax_cscan"]["dem_input"] == "yes"
+            and rc_ok["definitions"]["W_sep_relax"]["dem_input"] == "no"
+            and [q for q, x in sm_c.items() if x["dem_input"] == "yes"] == ["W_sep_relax_cscan"]
+            and sm_c["W_sep_relax_cscan"]["value"] != "" and sm_c["W_sep_relax"]["value"] != "")
+        rc_no = r4(cscan=None)
+        ok_s2, sm_no = _sum_map(rc_no)
+        chk("개정 6 B4 — R4 표지 + c 두 점 없음 → dem_input yes = W_sep_relax_cscan (값 비움) · R4 못 본 게이트 · W_sep_relax 는 no",
+            ok_s2 and rc_no["dem_input"]["quantities"] == ["W_sep_relax_cscan"]
+            and [q for q, x in sm_no.items() if x["dem_input"] == "yes"] == ["W_sep_relax_cscan"]
+            and sm_no["W_sep_relax_cscan"]["value"] == "" and "R4_pressure" in rc_no["unseen_gates"])
+        put_cs(0.02)
+        rc_ex = r4(cscan=cs)
+        ok_s3, sm_ex = _sum_map(rc_ex)
+        chk("개정 6 B4 — R4 표지 + c 두 점 외삽 (±1 % 밖) → dem_input yes = W_sep_relax_cscan · R4 못 본 게이트",
+            ok_s3 and rc_ex["dem_input"]["quantities"] == ["W_sep_relax_cscan"]
+            and [q for q, x in sm_ex.items() if x["dem_input"] == "yes"] == ["W_sep_relax_cscan"]
+            and "R4_pressure" in rc_ex["unseen_gates"])
+        put_cs(0.004, bad_r1=True)
+        rc_bd = r4(cscan=cs)
+        ok_s4, sm_bd = _sum_map(rc_bd)
+        chk("개정 6 B4 — R4 표지 + c 두 점 R1 실패 → dem_input yes = W_sep_relax_cscan (값 비움) · R4 걸림",
+            ok_s4 and rc_bd["dem_input"]["quantities"] == ["W_sep_relax_cscan"]
+            and sm_bd["W_sep_relax_cscan"]["value"] == "" and "R4_pressure" in rc_bd["verdict"])
+        put(sx, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, 2.0)], bfgs=False, cell=cg))
+        rc_pass = r4(cscan=None)
+        ok_s5, sm_p = _sum_map(rc_pass)
+        chk("개정 6 B4 대조 — R4 통과 (≤ 0.01) → dem_input yes = W_sep_relax 그대로 · W_sep_relax_cscan 은 no",
+            ok_s5 and rc_pass["gates"]["R4_pressure"]["state"] == "통과"
+            and rc_pass["dem_input"]["quantities"] == ["W_sep_relax"]
+            and [q for q, x in sm_p.items() if x["dem_input"] == "yes"] == ["W_sep_relax"])
+        put(sx, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, 20.0)], bfgs=False, cell=cg))
+        put_cs(0.004)
+        stale_d = os.path.join(T, "stale_relax_out")
+        os.makedirs(stale_d, exist_ok=True)
+        open(os.path.join(stale_d, "99_old.in"), "w").write("stale\n")
+        msg_st = raises(lambda: prepare_relax(src, "syn", stale_d, "시험", "시험", rigid_deltas=(8.0, 10.0)))
+        chk("음성 개정 6 B9 — prepare --relax 비어 있지 않은 폴더 (옛 99_old.in) → 거부 · 옛 파일 유지 · manifest 안 씀",
+            msg_st is not None and "비어 있지 않은 폴더" in msg_st
+            and rd(os.path.join(stale_d, "99_old.in")) == "stale\n"
+            and not os.path.exists(os.path.join(stale_d, "manifest.json")))
         # ── 열린 이완만 다시 돌린 폴더 (입계 이완은 옮겨 옴) — 꼬리표 · 원 폴더 기록 (PSEUDO_SHA256 · settings) · 옮겨 온 입계 이완 sha256 ──
         put(fin3, "03_gb_relax", gb_ok())
         fin4 = os.path.join(T, "fin4")

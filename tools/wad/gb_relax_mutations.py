@@ -162,6 +162,8 @@ M_PY = [
     ("c 두 점 맞춤: 보정 뒤 W 가 E_min 대신 가운데", '"W_after_J_m2": None if E_open is None else _jm2(E_open, emin, A)',
      '"W_after_J_m2": None if E_open is None else _jm2(E_open, E0, A)'),
     ("c 두 점: stress 표지 없이도 만든다", '    if st.get("state") != "표지":', '    if st.get("state") not in ("표지", "통과"):'),
+    ("개정 6 B4: R4 표지여도 DEM 입력 칸을 W_sep_relax 그대로", "    if r4_flagged:   # 개정 6 (B 결정 4)", "    if False:   # 개정 6 (B 결정 4)"),
+    ("개정 6 B9: prepare_relax 비어 있지 않은 폴더 허용", "    _empty_out(out)   # 개정 6 (B 결정 9)", "    pass   # 개정 6 (B 결정 9)"),
     # ── R1 다시 돌리기 (θ 개정 1 B) · verified-carry ──
     ("다시 돌리기: 첫 SCF 를 다시 돌린 출력에서 (원 출력 아님)", "            if rows:   # 이어 붙인 이완의 첫 SCF", "            if False:   # 이어 붙인 이완의 첫 SCF"),
     ("다시 돌리기: 앞 상태를 옮겨 오지 않음 (그 폴더에서 다시)", '        if j < i0 and s.get("run", "here") == "here":', '        if False and j < i0:'),

@@ -368,3 +368,16 @@ B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
 
 - **에이전트 B 결과 (12-09 · 커밋 `4b3000fb1`)** — 분리 개정 5 · θ 개정 1 B 구현 · 입력 세 폴더 다시 만듦 · 메인 재실행 selftest 52/52 · 156/156 · 146/146 · 실행기 126/126 · 감시 116/116 · 1 단계 봉인 36/36 · 변이 전수 875/892 (에이전트) · FF 요청서 §4 · §5 채움 (발송 준비 끝).
   B 가 남긴 결정 거리 아홉 (⑧ 111 대칭 점검 · 다시 돌리기 규칙 셋 · 010 W^rigid 정의 · R4 표지 때 DEM 에 줄 W · 잡 차례 · stress 메모리 N = 4 · r0-fill 운용 · stress/c 점 R1 · 봉인 밖 옛 입력) = agy 인계 `kb/projects/handoff_2026_12_09_agy.md` §2-1 (권고 붙임) · 사용자 결정 대기.
+
+## 17. agy 실무 (12-09 · `agy/evac-2026-12-09`) — C 재검 · R0 탐침 제출 · B 1–9 (분리 개정 6) · C Q1–Q8 (θ 개정 3) 비준 및 코드 반영
+
+- **에이전트 C 재검 · `counts` 대조 (`3d3d2b169`):** B 판 `gb_rigid_separation.py` 와 합동 재실행 (θ selftest 138 · 184 · 실행기 93 · 감시 68 · 2 단계 D3 56 · 158 · 146 전부 통과) · `counts` 재계산이 `db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/` 와 CSV 바이트 일치 (`Σ3 (111)` 후보 425 · 열 수 있음 381 · V3 점검 통과 359 불변) · FG 요청서 `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` 작성.
+- **반박 운용 (사용자 12-09 16:31 · `6e8571e5f`):** 원래 agy 반박 창에서 실무를 진행 중이므로 FF · FG 는 agy 반박창 생략 · **Codex 반박 대기에 누적** (기존 FE 포함 · 사용자가 Codex 를 열 때 발송).
+- **ibb R0 탐침 넷 제출 (12-09 16:30 KST 실측 · `6e8571e5f`):** `r0p010` **JOBID `401922`** (3 장 · RUNNING · `01_gb_relax` 어림 12.44 · 실측 13.0 / 24 GB/장 · `No symmetry found`) · `r0p111` **`401923`** (3 장 · PENDING) · `r0p110a` **`401924`** (3 장 · PENDING) · `r0p110b` **`401925`** (4 장 · PENDING).
+- **사용자 비준 (12-09 16:32 KST *'위에 권고안은 다 권고대로'* · 1저자 = 사용자 · 결과 전 · 2 단계 / θ 에너지 0 건):**
+  - **분리 카드 개정 6 (`D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions` active):** B 결정 거리 1–9 전부 권고대로 확정 (④ R4 표지 시 DEM 입력 칸 `dem_input 'yes'` 를 `W_sep_relax_cscan` 으로 이동 · c 최저 `±1 %` 밖이면 외삽 `R4_pressure` 못 본 게이트 · ⑨ `prepare --relax` 비어 있지 않은 폴더 거부 · 나머지 현 구현 유지) + R0 탐침·`r0-fill` 완료 뒤 2 단계 본 잡 (`gbrlx010 → 111 → 110`) 바로 제출 (Codex FF 는 열리는 대로 대조).
+  - **θ 카드 개정 3 (`D-2026-12-09-dem-req03-gb-theta-uma-amend3-c-decisions` active):** C 질문 Q1–Q8 + 입계 번호 통일 (`① 가운데 W1 / ② 경계 W2`) 전부 권고대로 확정 (Q7: B 도구의 셀 전체 `ps_bonds_check` 는 뜯지 않고 `gb_theta_uma sweep` 에서 UMA 이완 끝 후보가 `v3_input_check` 걸리면 `skipped_v3_check`·표지 기록 뒤 통과하는 다음 `σ̄` 최저 상태로 대표를 넘김 · 다 걸리면 `'못 엶'` · 나머지 현 구현 유지).
+- **코드 반영 · 시험 · 대조 잡 (12-09):**
+  - `tools/wad/gb_rigid_separation.py` (`24c53715…`) · `tools/wad/gb_relax_mutations.py` (`5339e9d7…`): selftest **56/56 · 158/158 · 152/152** · 변이 도구 **36/36** · **전수 변이 py 778/795 빨강** (새 변이 11 건 전원 빨강 · 초록 17 건은 기존 알려진 같은 뜻 12 / 도달 못 함 5 그대로) · **1 단계 마감 재현 (대조 잡)** `db/raw/dem_req03_gb_sep_010_398866/` 점 CSV · 요약 CSV **바이트 0 차** · `db/inputs/dem_req03_gb_relax_2026_12_08/` 세 폴더 봉인 해시 불변 (진행 중인 R0 탐침 `401922–401925` 호환 유지).
+  - `tools/wad/gb_theta_uma.py` (`b9a07dce…`): selftest **187/187** · **변이 전수 96/96 빨강** (`m94–m96` 포함) · 실행기 **93/93** · 감시 **68/68** · `gb_csl_bicrystal` **138/138**.
+- 다음: R0 탐침 `401922–401925` 완료 → 회수 → `r0-fill` → 2 단계 본 잡 제출 (`gbrlx010 → 111 → 110`).

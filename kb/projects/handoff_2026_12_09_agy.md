@@ -193,7 +193,15 @@ evidenceScope: multi-source-primary
 - **12-09 16:30 KST (원격 잡 · ibb R0 탐침 넷 제출 확인 — 사용자 watch 출력)**:
   - `r0p010` **JOBID `401922`** (3 장 · `gpu03` · `RUNNING` 1:04 · `01_gb_relax[탐침]` 60/360 s · E_pw 12.44 GB/장 · 실측 13.0 / 24 GB/장 · SCF 반복 1 · `No symmetry found` · `02_open_relax[대기]`)
   - `r0p111` **JOBID `401923`** (3 장 · `PENDING QOSMaxGRESPerUser`) · `r0p110a` **JOBID `401924`** (3 장 · `PENDING`) · `r0p110b` **JOBID `401925`** (4 장 · `PENDING`).
-  - `kb/open_items.md` DEM 03 줄에 JOBID 넷 · 시각 기록.
+  - `kb/open_items.md` DEM 03 줄에 JOBID 넷 · 시각 기록. 커밋 `6e8571e5f`.
+- **12-09 16:32–16:46 KST (사용자 비준 *'위에 권고안은 다 권고대로'* — 분리 개정 6 · θ 개정 3 · 코드 반영 · 전수 변이 · 1 단계 대조 잡)**:
+  - 결정 원장 `db/governance/decisions.json` +2 (거버넌스 결정 247 · `validate_canonical` ✅):
+    · `D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions` (active · 분리 카드 키 `⏩_개정_6_2026_12_09_결과_전` · B 1–9 권고대로 + FF/FG Codex 대기 누적 중 R0·`r0-fill` 뒤 2 단계 본 잡 바로 제출)
+    · `D-2026-12-09-dem-req03-gb-theta-uma-amend3-c-decisions` (active · θ 카드 키 `⏩_개정_3_2026_12_09_결과_전` · C Q1–Q8 + 입계 번호 ① 가운데 / ② 경계 통일 · Q7 `v3_input_check` 걸림 시 다음 통과 상태로 넘김)
+  - 코드 반영 및 검증:
+    · `tools/wad/gb_rigid_separation.py` (`24c53715…`) · `tools/wad/gb_relax_mutations.py` (`5339e9d7…`): B #4 (`r4_flagged` → `dem_input` = `W_sep_relax_cscan`) · B #9 (`prepare_relax` `_empty_out(out)` 거부) 구현 · selftest **56/56 · 158/158 · 152/152** · 변이 도구 **36/36** · **전수 변이 py 778/795 빨강** (신규 변이 11 건 전원 빨강 · 기존 초록 17 건 불변) · **1 단계 마감 재현 (대조 잡)** `db/raw/dem_req03_gb_sep_010_398866/` 점/요약 CSV **바이트 0 차** · `db/inputs/dem_req03_gb_relax_2026_12_08/` 봉인 해시 3 폴더 전부 불변.
+    · `tools/wad/gb_theta_uma.py` (`b9a07dce…`): C Q7 (`pick_open` + `sweep` `v3_input_check` 건너뛰기 · `skipped_v3_check` 기록) 구현 · selftest **187/187** · **전수 변이 96/96 빨강** (`m94–m96` 포함).
+  - 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §17 · `kb/open_items.md` DEM 03 줄 · FG 요청서 도구 해시 갱신 완료. 다음 = R0 탐침 `401922–401925` 회수 → `r0-fill` → 2 단계 본 잡 제출.
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
