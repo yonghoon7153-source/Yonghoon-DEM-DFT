@@ -20,10 +20,12 @@ import io
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from collections import Counter, deque
 from pathlib import Path
@@ -509,8 +511,9 @@ run 10000
 """
             in_p = td / f"in_dt_{div}.lmp"
             in_p.write_text(deck, encoding="utf-8", newline="\n")
+            in_arg = in_p.name if keep_dir is not None else str(in_p)
             proc = subprocess.run([lmp_bin, "-log", (f"log_dt_{div}.lammps" if keep_dir is not None else "none"),
-                                   "-in", str(in_p)], cwd=td, capture_output=True, text=True)
+                                   "-in", in_arg], cwd=td, capture_output=True, text=True)
             if keep_dir is not None:
                 (td / f"stdout_dt_{div}.txt").write_text(proc.stdout, encoding="utf-8", newline="\n")
             if proc.returncode != 0:
@@ -602,6 +605,28 @@ def _write_sha256sums(folder: Path) -> str:
     return _sha256_file(folder / "SHA256SUMS")
 
 
+def _write_json_atomic(path: Path, obj: dict) -> None:
+    """Atomic UTF-8 LF JSON writer (temp file + os.replace) so a mid-write SIGKILL never leaves partial JSON."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp.{os.getpid()}.{threading.get_ident()}")
+    try:
+        tmp.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def _sanitize_error(msg: str, extra_roots: tuple = ()) -> str:
+    """Scrub absolute filesystem paths before writing failure metadata destined for public receipt bundles."""
+    s = str(msg)
+    for root in (*extra_roots, str(Path.home())):
+        if root:
+            s = s.replace(str(root), "<PATH>")
+    s = re.sub(r"(?:[A-Za-z]:\\[^\s'\":]+|/(?:[^\s/'\":]+/){2,}[^\s'\":]*)", "<PATH>", s)
+    return s[:300]
+
+
 def group_trace_rows(raw_rows: list) -> list[dict]:
     """trace.txt rows in file order -> one group per step (adjacent rows of the same step).
 
@@ -686,29 +711,29 @@ def registered_lateral_qc(groups_load: list[dict], i_cap: int, i_end: Optional[i
     if i_end is None:
         verdict["reason"] = "eeff_window_na"
         return verdict, {}, rows
-    chk = [r for r in rows if r["checked"]]
-    verdict["rows_checked"] = len(chk)
-    verdict["steps_checked"] = len({r["step"] for r in chk})
-    if verdict["steps_checked"] < min_steps:
-        verdict["reason"] = "fewer_checked_steps_than_registered"
-        return verdict, {}, rows
-    if not all(math.isfinite(r["ratio_bed"]) for r in chk):
-        verdict["reason"] = "nonfinite_ratio"
-        return verdict, {}, rows
-    best = max(chk, key=lambda r: r["ratio_bed"])   # first maximal row in file order
-    verdict.update(status="ok", max_ratio=best["ratio_bed"], max_at_step=best["step"], max_at_phase=best["phase"],
-                   n_rows_over_tol=sum(1 for r in chk if r["ratio_bed"] > tol),
-                   lateral_control_unmet_reg=bool(best["ratio_bed"] > tol))
 
     def _mx(sel):
         v = [r["ratio_bed"] for r in sel]
         return max(v) if v else None
 
     win = [r for r in rows if r["in_window"]]
+    chk = [r for r in rows if r["checked"]]
     sens = {f"floor_{fl:g}MPa": _mx([r for r in win if r["sigma_zz_MPa"] >= fl]) for fl in sens_floors}
     sens["post_rows_only"] = _mx([r for r in chk if r["phase"] in ("post", "single")])
     sens["pre_rows_only"] = _mx([r for r in chk if r["phase"] == "pre"])
-    sens["box_basis"] = max(r["ratio_box"] for r in chk)
+    sens["box_basis"] = max(r["ratio_box"] for r in chk) if chk else None
+    verdict["rows_checked"] = len(chk)
+    verdict["steps_checked"] = len({r["step"] for r in chk})
+    if verdict["steps_checked"] < min_steps:
+        verdict["reason"] = "fewer_checked_steps_than_registered"
+        return verdict, sens, rows
+    if not all(math.isfinite(r["ratio_bed"]) for r in chk):
+        verdict["reason"] = "nonfinite_ratio"
+        return verdict, sens, rows
+    best = max(chk, key=lambda r: r["ratio_bed"])   # first maximal row in file order
+    verdict.update(status="ok", max_ratio=best["ratio_bed"], max_at_step=best["step"], max_at_phase=best["phase"],
+                   n_rows_over_tol=sum(1 for r in chk if r["ratio_bed"] > tol),
+                   lateral_control_unmet_reg=bool(best["ratio_bed"] > tol))
     return verdict, sens, rows
 
 
@@ -981,7 +1006,8 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
 """
         in_p = td / "in.pellet"
         in_p.write_text(deck, encoding="utf-8", newline="\n")
-        lmp_argv = [lmp_bin, "-log", ("log.lammps" if rr is not None else "none"), "-in", str(in_p)]
+        lmp_argv = [lmp_bin, "-log", ("log.lammps" if rr is not None else "none"),
+                    "-in", (in_p.name if rr is not None else str(in_p))]
         proc = subprocess.run(lmp_argv, cwd=td, capture_output=True, text=True)
         if rr is not None:
             (td / "stdout.txt").write_text(proc.stdout, encoding="utf-8", newline="\n")
@@ -1277,7 +1303,7 @@ run {n_steps} post no every {ctrl_every} "change_box all x scale ${{sx}} y scale
             lmp_argv=[Path(lmp_argv[0]).name] + lmp_argv[1:3] + ["-in", "in.pellet"],
         )
     rec_path = out_dir / f"{run_id}.json"
-    rec_path.write_text(json.dumps(row, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    _write_json_atomic(rec_path, row)
     if rr is not None:   # value-free progress line in rerun mode (results stay closed until the registered comparison)
         print(f"[DONE] {run_id:30s} rerun_record ({row['elapsed_s']}s)", flush=True)
         return row
@@ -1365,10 +1391,12 @@ def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geo
         rec["work_reg"] = {"pairing": "consecutive rows in file order (jump work = pre/post pair)",
                            "W_z_fJ_end": wz[-1], "W_lat_fJ_end": wl[-1], "W_lat_Jm2_end": wl[-1] / A0 * 1e-3}
 
-        # 100-step bond record: breaks (compression) · engpot · registered separation
+        # 100-step bond record: breaks (compression) · engpot (incl. step-0 PBC sanity check) · registered separation
         sig_pre = {g["step"]: 0.5 * (g["rows"][0][3] + g["rows"][0][4]) / A0 * 1e-3 for g in groups}
+        trace_pe_step0 = float(raw_rows[0][10]) if (raw_rows and int(round(raw_rows[0][0])) == 0) else None
         ncols, prev, reappear = set(), None, 0
-        e_nonzero, e_nonfinite, frames = False, False, 0
+        e_nonzero, e_nonfinite, e_pbc_corrupt, frames = False, False, False, 0
+        step0_max_engpot, step0_sum_engpot = None, None
         for step, cur, ncol in iter_local_dump(raw_dir / "bond100.dump"):
             frames += 1
             ncols.add(ncol)
@@ -1378,13 +1406,24 @@ def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geo
                         e_nonfinite = True
                     elif e != 0.0:
                         e_nonzero = True
+            if step == 0 and ncol >= 4 and cur:
+                ev0 = [e for _d, e in cur.values() if e is not None]
+                if ev0 and all(math.isfinite(v) for v in ev0):
+                    step0_max_engpot = max(abs(v) for v in ev0)
+                    step0_sum_engpot = sum(ev0)
+                    pe_tol = max(1e-6, 1e-3 * abs(trace_pe_step0)) if trace_pe_step0 is not None else 1e-6
+                    if step0_max_engpot > 1e-9 or (
+                        trace_pe_step0 is not None and abs(step0_sum_engpot - trace_pe_step0) > pe_tol
+                    ):
+                        e_pbc_corrupt = True
             if prev is not None:
                 for pr, (d_prev, e_prev) in prev.items():
                     if pr not in cur:
                         events.append({"pair": pr, "step": step, "dist_prev": d_prev, "engpot_prev": e_prev,
                                        "is_comp": d_prev < init_bonds_map[pr][0]})
                 reappear += sum(1 for pr in cur if pr not in prev)
-            if (sep_reg is None and step >= st_pk and step in sig_pre and sig_pre[step] < 0.01 * sig_pk
+            if (sep_reg is None and step <= n_steps and step >= st_pk and step in sig_pre
+                    and sig_pre[step] < 0.01 * sig_pk
                     and not _has_z_spanning_path(len(pos), set(cur.keys()), bot_ids, top_ids)):
                 sep_reg = step
             prev = cur
@@ -1392,11 +1431,17 @@ def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geo
             e_status = "missing"
         elif e_nonfinite:
             e_status = "nonfinite"
+        elif e_pbc_corrupt:
+            e_status = "pbc_corrupt"
         elif not e_nonzero:
             e_status = "all_zero"
         else:
             e_status = "ok"
         rec["engpot_status"] = e_status
+        rec["engpot_requested"] = bool(rr.get("engpot", True))
+        rec["engpot_step0_max_fJ"] = step0_max_engpot
+        rec["engpot_step0_sum_fJ"] = step0_sum_engpot
+        rec["trace_pe_step0_fJ"] = trace_pe_step0
         rec["bond100_frames"] = frames
         n_comp = sum(1 for ev in events if ev["is_comp"])
         tens = sorted(ev["step"] for ev in events if not ev["is_comp"])
@@ -1413,25 +1458,39 @@ def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geo
             "sigma_init_tension_only_reg_MPa": sit,
         }
         rec["separation_reg"] = {"status": "ok" if sep_reg is not None else "N/A", "step": sep_reg,
-                                 "rule": "first 100-step record at or after the peak with no z-spanning bond path and "
-                                         "sigma_zz(pre row) < 1 % sigma_peak"}
+                                 "rule": "first 100-step record during load (step <= n_steps) at or after the peak "
+                                         "with no z-spanning bond path and sigma_zz(pre row) < 1 % sigma_peak"}
         e_gb = None
         if e_status == "ok" and sep_reg is not None:
             e_gb = sum(ev["engpot_prev"] for ev in events if ev["step"] <= sep_reg)
+        omitted_reason = str(rr.get("engpot_omitted_reason") or "")
         rec["G_GB_reg_Jm2"] = (e_gb / A0 * 1e-3) if e_gb is not None else None
         rec["G_GB_reg_reason"] = "" if e_gb is not None else (
-            f"engpot_{e_status}" if e_status != "ok" else "separation_na")
+            omitted_reason if (e_status == "missing" and omitted_reason) else (
+                f"engpot_{e_status}" if e_status != "ok" else "separation_na"))
         led = {"status": "N/A", "reason": rec["G_GB_reg_reason"]}
-        if e_gb is not None:
+        if sep_reg is not None:
             i_sep = next(i for i, r in enumerate(raw_rows) if int(round(r[0])) == sep_reg)
             w_ext = wz[i_sep] + wl[i_sep]
             dke = raw_rows[i_sep][9] - raw_rows[0][9]
             dpe = raw_rows[i_sep][10] - raw_rows[0][10]
-            res = w_ext - e_gb - dke - dpe
-            led = {"status": "ok", "reason": "", "at_step": sep_reg, "W_ext_fJ": w_ext, "W_z_fJ": wz[i_sep],
-                   "W_lat_fJ": wl[i_sep], "E_gb_fJ": e_gb, "dKE_fJ": dke, "dPE_fJ": dpe, "residual_fJ": res,
-                   "residual_frac": (res / w_ext) if w_ext != 0.0 else None,
-                   "meaning": "damped runs: residual = damping loss + integration error (reported, not a gate)"}
+            e_rel_pe = w_ext - dke - dpe
+            g_rel_pe = e_rel_pe / A0 * 1e-3
+            if e_gb is not None:
+                res = w_ext - e_gb - dke - dpe
+                led = {"status": "ok", "reason": "", "at_step": sep_reg, "W_ext_fJ": w_ext, "W_z_fJ": wz[i_sep],
+                       "W_lat_fJ": wl[i_sep], "E_gb_fJ": e_gb, "dKE_fJ": dke, "dPE_fJ": dpe,
+                       "E_release_from_pe_fJ": e_rel_pe, "G_release_from_pe_Jm2": g_rel_pe,
+                       "residual_fJ": res, "residual_frac": (res / w_ext) if w_ext != 0.0 else None,
+                       "meaning": "damped runs: residual = damping loss + integration error (reported, not a gate)"}
+            else:
+                led = {"status": "pe_release_only", "reason": rec["G_GB_reg_reason"], "at_step": sep_reg,
+                       "W_ext_fJ": w_ext, "W_z_fJ": wz[i_sep], "W_lat_fJ": wl[i_sep],
+                       "E_gb_fJ": None, "dKE_fJ": dke, "dPE_fJ": dpe,
+                       "E_release_from_pe_fJ": e_rel_pe, "G_release_from_pe_Jm2": g_rel_pe,
+                       "residual_fJ": None, "residual_frac": None,
+                       "meaning": "engpot omitted/invalid: E_release_from_pe = W_ext - dKE - dPE from ghost-image "
+                                  "compute pe (zeta=0: direct total fracture release energy; damped: includes damping loss)"}
         rec["ledger_reg"] = led
 
         # four registered readouts on the 200-step position record
@@ -1483,8 +1542,7 @@ def _registered_post(*, run_id: str, rr: dict, raw_dir: Path, out_dir: Path, geo
     rec["raw_sha256sums_sha256"] = _write_sha256sums(raw_dir)
     reg_dir = out_dir / "registered"
     reg_dir.mkdir(parents=True, exist_ok=True)
-    (reg_dir / f"{run_id}.json").write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n",
-                                            encoding="utf-8", newline="\n")
+    _write_json_atomic(reg_dir / f"{run_id}.json", rec)
     return rec
 
 
@@ -1708,13 +1766,17 @@ def _fixture_geometry() -> dict:
 
 
 def run_grammar_fixture(lmp_bin: str, out_dir: Path, dt_us: float, dt_basis: str, with_engpot: bool = True) -> dict:
-    """One short record-mode run on a 245-sphere lattice (load to 0.002 then unload · 800 steps) with the real
-    binary: the record lines, the unload block, the dumps and the parsers must work before the 54 runs start."""
+    """One short record-mode run on a 245-sphere lattice (load to 0.002 then unload · 2,000 steps; rate_scale 35 ->
+    50 load ticks of 4e-5 strain, 8 points <= 3e-4; E_GPa 44.12 -> real E_eff ~12.2 GPa so sigma_zz >= 2 MPa on >=3
+    ticks <= 3e-4 and both eeff_window & lateral_reg are genuinely exercised) with the real binary."""
     fx_dir = Path(out_dir) / ("fixture" if with_engpot else "fixture_no_engpot")
     fx_dir.mkdir(parents=True, exist_ok=True)
     spec = {"run_id": "FIXTURE_grammar", "geom_seed": 0, "arm": "C-mean_A1", "assign_seed": 1, "unload_eps": 0.002,
-            "rate_scale": 87.5, "rerun": {"mode": "record_v1", "role": "fixture", "engpot": with_engpot}}
-    res = {"status": "technical_failure", "reason": "", "engpot_status": None, "with_engpot": with_engpot}
+            "rate_scale": 35.0, "E_GPa": 44.12,
+            "rerun": {"mode": "record_v1", "role": "fixture", "engpot": with_engpot}}
+    res = {"status": "technical_failure", "reason": "", "engpot_status": None, "with_engpot": with_engpot,
+           "eeff_window_status": None, "lateral_reg_status": None,
+           "engpot_step0_max_fJ": None, "engpot_step0_sum_fJ": None, "trace_pe_step0_fJ": None}
     try:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
@@ -1723,19 +1785,28 @@ def run_grammar_fixture(lmp_bin: str, out_dir: Path, dt_us: float, dt_basis: str
         content = reg.get("raw_content_sha256", {})
         need = [n for n in DETERMINISM_FILES + ("log.lammps",) if n not in content]
         res["engpot_status"] = reg.get("engpot_status")
+        res["engpot_step0_max_fJ"] = reg.get("engpot_step0_max_fJ")
+        res["engpot_step0_sum_fJ"] = reg.get("engpot_step0_sum_fJ")
+        res["trace_pe_step0_fJ"] = reg.get("trace_pe_step0_fJ")
+        res["eeff_window_status"] = reg.get("eeff_window", {}).get("status")
+        res["lateral_reg_status"] = reg.get("lateral_reg", {}).get("status")
         res["trace_steps_with_two_rows"] = reg.get("trace_steps_with_two_rows")
         res["trace_steps_with_more_rows"] = reg.get("trace_steps_with_more_rows")
         if need:
             res["reason"] = "missing_raw:" + ",".join(need)
         elif reg.get("trace_status") != "ok":
             res["reason"] = "trace_unusable"
-        elif with_engpot and res["engpot_status"] in ("missing", "nonfinite"):
+        elif with_engpot and res["engpot_status"] != "ok":
             res["reason"] = f"engpot_{res['engpot_status']}"
+        elif res["eeff_window_status"] != "ok":
+            res["reason"] = f"eeff_window_{res['eeff_window_status']}"
+        elif res["lateral_reg_status"] != "ok":
+            res["reason"] = f"lateral_reg_{res['lateral_reg_status']}"
         else:
             res["status"] = "ok"
     except Exception as exc:   # noqa: BLE001 — any failure here stops the job before the 54 runs
-        res["reason"] = f"{type(exc).__name__}: {str(exc)[:300]}"
-    (fx_dir / "grammar_fixture_result.json").write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8", newline="\n")
+        res["reason"] = _sanitize_error(f"{type(exc).__name__}: {exc}", (out_dir, fx_dir))
+    _write_json_atomic(fx_dir / "grammar_fixture_result.json", res)
     return res
 
 
@@ -1833,42 +1904,89 @@ def _main_rerun(args) -> int:
         chk = run_dt_energy_precheck(lmp_bin, geoms[(101, 12.0)], Kn_law=kn, keep_dir=out_dir / "raw" / f"_dt_precheck_{kn}")
         trial = next((t for t in chk["trials"] if t["div"] == p["div"]), None)
         dt_same = (chk["T_b_min_ns"] * 1e-3) / float(p["div"]) == p["dt_us"]
+        fl_pin = p.get("fluct")
+        fl_run = trial.get("fluct") if trial else None
+        fl_diff = (fl_run - fl_pin) if (fl_pin is not None and fl_run is not None) else None
+        fl_same = bool(fl_pin is not None and fl_run is not None and fl_run == fl_pin)
         ok = bool(trial is not None and trial.get("rc") == 0 and trial.get("pass")) and dt_same
         dt_check[kn] = {"pinned": p, "rerun": chk, "pinned_div_passes_here": bool(trial and trial.get("pass")),
-                        "dt_us_bitwise_equal_for_pinned_div": dt_same, "ok": ok}
+                        "dt_us_bitwise_equal_for_pinned_div": dt_same, "fluct_diff": fl_diff,
+                        "fluct_bitwise_equal": fl_same, "ok": ok}
         print(f"RERUN dt pin {kn}: {'ok' if ok else 'STOP'}", flush=True)
-    (reg_dir / "dt_pin_check.json").write_text(json.dumps(dt_check, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _write_json_atomic(reg_dir / "dt_pin_check.json", dt_check)
     if not all(v["ok"] for v in dt_check.values()):
         print("RERUN STOP code=dt_pin_not_reproduced")
         return 3
     dtc = {kn: {"dt_us": pin[kn]["dt_us"], "dt_basis": pin[kn]["dt_basis"]} for kn in kns}
 
-    with_engpot = True
+    with_engpot = not bool(args.no_engpot)
+    engpot_omitted_reason = "cli_no_engpot" if args.no_engpot else ""
     if args.grammar_fixture:
-        fx = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"])
-        print(f"RERUN fixture {fx['status']} engpot={fx['engpot_status']}", flush=True)
-        if fx["status"] != "ok":
+        if with_engpot:
+            fx = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"])
+            print(f"RERUN fixture {fx['status']} engpot={fx['engpot_status']}", flush=True)
+            if fx["status"] != "ok":
+                fx2 = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"],
+                                          with_engpot=False)
+                print(f"RERUN fixture without engpot {fx2['status']}", flush=True)
+                if fx2["status"] != "ok":
+                    print("RERUN STOP code=grammar_fixture_failed")
+                    return 3
+                with_engpot = False
+                engpot_omitted_reason = (
+                    "upstream_single_pbc_bug" if fx.get("engpot_status") == "pbc_corrupt"
+                    else (fx.get("reason") or "fixture_engpot_failed")
+                )
+        else:
             fx2 = run_grammar_fixture(lmp_bin, out_dir, dtc["flat_punch"]["dt_us"], dtc["flat_punch"]["dt_basis"],
                                       with_engpot=False)
             print(f"RERUN fixture without engpot {fx2['status']}", flush=True)
             if fx2["status"] != "ok":
                 print("RERUN STOP code=grammar_fixture_failed")
                 return 3
-            with_engpot = False   # registered fallback: G_GB_reg = N/A (engpot_missing) for every run
 
     for s in allspecs:
-        s["rerun"] = {"mode": "record_v1", "role": _rerun_role(s["run_id"]), "engpot": with_engpot}
+        rr_spec = {"mode": "record_v1", "role": _rerun_role(s["run_id"]), "engpot": with_engpot}
+        if not with_engpot and engpot_omitted_reason:
+            rr_spec["engpot_omitted_reason"] = engpot_omitted_reason
+        s["rerun"] = rr_spec
         if args.vz_lin_height != "H_eff":
             s["vz_lin_height"] = args.vz_lin_height
         if args.ctrl_volume != "box":
             s["ctrl_volume"] = args.ctrl_volume
 
+    # REQ03B-RR-P2-03: fail closed if an existing partial output directory used a different engpot or dynamics mode
+    for s in allspecs:
+        rp = reg_dir / f"{s['run_id']}.json"
+        if not rp.is_file():
+            continue
+        try:
+            prev_reg = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:   # noqa: BLE001 — truncated/corrupt file will be re-run by _done()
+            continue
+        if not isinstance(prev_reg, dict):
+            continue
+        prev_eng = bool(prev_reg.get("engpot_requested", prev_reg.get("engpot_status") != "missing"))
+        prev_dyn = prev_reg.get("dynamics") or {}
+        if (prev_eng != with_engpot
+                or prev_dyn.get("vz_lin_height", "H_eff") != args.vz_lin_height
+                or prev_dyn.get("ctrl_volume", "box") != args.ctrl_volume):
+            print(f"RERUN STOP code=resume_mode_mismatch run_id={s['run_id']}")
+            return 2
+
     results: dict = {}
     failed: dict = {}
 
     def _done(rid: str) -> bool:
-        return ((out_dir / f"{rid}.json").is_file() and (reg_dir / f"{rid}.json").is_file()
-                and (out_dir / "raw" / rid / "SHA256SUMS").is_file())
+        mp, rp, sp = out_dir / f"{rid}.json", reg_dir / f"{rid}.json", out_dir / "raw" / rid / "SHA256SUMS"
+        if not (mp.is_file() and rp.is_file() and sp.is_file()):
+            return False
+        try:
+            mobj = json.loads(mp.read_text(encoding="utf-8"))
+            robj = json.loads(rp.read_text(encoding="utf-8"))
+        except Exception:   # noqa: BLE001 — truncated JSON from SIGKILL/TIMEOUT is re-run cleanly
+            return False
+        return isinstance(mobj, dict) and isinstance(robj, dict)
 
     def _run_one(s: dict):
         rid = s["run_id"]
@@ -1879,9 +1997,8 @@ def _main_rerun(args) -> int:
         try:
             r = run_single_pellet_arm(lmp_bin, s, g, d["dt_us"], d["dt_basis"], out_dir)
         except Exception as exc:   # noqa: BLE001 — recorded as a technical failure, the other runs continue
-            failed[rid] = f"{type(exc).__name__}: {str(exc)[:300]}"
-            (reg_dir / f"{rid}.failed.json").write_text(json.dumps({"run_id": rid, "error": failed[rid]}, indent=2) + "\n",
-                                                       encoding="utf-8", newline="\n")
+            failed[rid] = _sanitize_error(f"{type(exc).__name__}: {exc}", (out_dir,))
+            _write_json_atomic(reg_dir / f"{rid}.failed.json", {"run_id": rid, "error": failed[rid]})
             print(f"[FAIL] {rid} technical failure", flush=True)
             return None
         (reg_dir / f"{rid}.failed.json").unlink(missing_ok=True)
@@ -1936,7 +2053,7 @@ def _main_rerun(args) -> int:
                     w.writerow(r)
 
     det = determinism_check(reg_dir)
-    (reg_dir / "determinism_check.json").write_text(json.dumps(det, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _write_json_atomic(reg_dir / "determinism_check.json", det)
     lat = {"unmet": 0, "met": 0, "na": 0}
     for s in specs:
         p = reg_dir / f"{s['run_id']}.json"
@@ -1949,10 +2066,10 @@ def _main_rerun(args) -> int:
               "failed": sorted(failed), "determinism_all_identical": det["all_identical"],
               "lateral_reg_counts": lat, "python": sys.version.split()[0], "numpy": np.__version__,
               "lmp_sha256": _sha256_file(Path(lmp_bin)), "dt_pin_ok": True, "engpot_recorded": with_engpot,
+              "engpot_omitted_reason": engpot_omitted_reason,
               "dynamics": {"vz_lin_height": args.vz_lin_height, "ctrl_volume": args.ctrl_volume}}
     done = not failed and len(ok54) == len(specs) and marker["n_aux_done"] == len(aux)
-    (reg_dir / ("RERUN_DONE.json" if done else "RERUN_PARTIAL.json")).write_text(
-        json.dumps(marker, indent=2) + "\n", encoding="utf-8", newline="\n")
+    _write_json_atomic(reg_dir / ("RERUN_DONE.json" if done else "RERUN_PARTIAL.json"), marker)
     if done:
         (reg_dir / "RERUN_PARTIAL.json").unlink(missing_ok=True)
     n_det = sum(1 for r in det["pairs"] if r["status"] == "identical")
@@ -1981,6 +2098,7 @@ def main() -> None:
     rg.add_argument("--min-free-gb", type=float, default=0.0)
     rg.add_argument("--aux-zeta0", action="store_true", help="add the two zeta_damp = 0 auxiliary runs")
     rg.add_argument("--grammar-fixture", action="store_true", help="short real-binary record run before the 54 runs")
+    rg.add_argument("--no-engpot", action="store_true", help="omit compute bond/local engpot (REQ03B-RR-P1-01 Option A)")
     rg.add_argument("--vz-lin-height", choices=list(_VZ_LIN_HEIGHTS), default="H_eff",
                     help="dynamics opt-in (stage 2 only): affine start denominator")
     rg.add_argument("--ctrl-volume", choices=list(_CTRL_VOLUMES), default="box",
@@ -2000,8 +2118,8 @@ def main() -> None:
     if args.rerun_record or args.preflight:
         sys.exit(_main_rerun(args))
     if (args.vz_lin_height != "H_eff" or args.ctrl_volume != "box" or args.aux_zeta0 or args.grammar_fixture
-            or args.lmp_sha256 or args.geom_zip or args.geom_zip_sha256 or args.dt_pin or args.dt_pin_sha256
-            or args.min_free_gb or args.legacy_csv_sha256):
+            or args.no_engpot or args.lmp_sha256 or args.geom_zip or args.geom_zip_sha256 or args.dt_pin
+            or args.dt_pin_sha256 or args.min_free_gb or args.legacy_csv_sha256):
         raise SystemExit("rerun options need --rerun-record (legacy mode = the d94c55861 suite, unchanged)")
 
     lmp_bin = shutil.which(args.lmp) or args.lmp

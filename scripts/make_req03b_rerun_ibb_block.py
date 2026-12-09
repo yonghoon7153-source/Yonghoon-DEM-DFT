@@ -123,8 +123,15 @@ chk_venv(){{
   fi
 }}
 
-chk_queue(){{  # 같은 이름 잡 · qos cpu-60 의 CPU — squeue 실패 = 빈 큐가 아니다
-  local Q rc UC
+chk_queue(){{  # 파티션 sinfo · 같은 이름 잡 · qos cpu-60 의 CPU — 실패 = 빈 큐가 아니다
+  local SI Q rc UC
+  SI=$(sinfo -p cpu -h -o '%P|%a|%l|%D|%t|%C' 2> /dev/null)
+  rc=$?
+  if [ "$rc" = 0 ] && [ -n "$SI" ]; then
+    ok "sinfo (cpu): $(printf '%s\\n' "$SI" | head -1)"
+  else
+    bad "sinfo 실패 (rc $rc) — 파티션 상태를 빈 것으로 읽지 않음"
+  fi
   Q=$(squeue -h -u "$USER" -o '%i|%j|%T|%q|%C' 2> /dev/null)
   rc=$?
   if [ "$rc" = 0 ]; then :; else bad "squeue 실패 (rc $rc) — 큐를 빈 것으로 읽지 않음"; return; fi
@@ -187,6 +194,7 @@ do_start(){{
   if [ -n "$J" ]; then
     echo "$J" > "$RUN/jobid.txt"
     echo "✅ 제출됨 · 잡 번호 $J · 상태 = bash ~/req03b_rerun_20261209/rr_job.sh status"
+    echo "감시 (30초 간격) = watch -n 30 'squeue -u \"\\$USER\"; bash ~/req03b_rerun_20261209/rr_job.sh status'"
   else
     echo "⛔ sbatch 가 잡 번호를 주지 않음"
     exit 1
@@ -197,7 +205,33 @@ do_job(){{
   local rc
   if [ -n "${{SLURM_JOB_ID:-}}" ]; then :; else echo "⛔ job 은 Slurm 안에서만 (start 로 제출)"; exit 2; fi
   export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-  mkdir -p "$OUT"
+  mkdir -p "$OUT/registered"
+  BAD=0
+  chk_code
+  if [ "$BAD" = 0 ]; then :; else echo "⛔ 계산 노드 코드 sha256 불일치 — 중단"; exit 2; fi
+  if "$LMP" -h 2> /dev/null | grep -q 'BPM'; then :; else echo "⛔ 계산 노드 LAMMPS BPM 확인 실패 — 중단"; exit 2; fi
+  "$PY" -c 'import json, os, platform, subprocess, sys
+lmp, outp = sys.argv[1], sys.argv[2]
+libs = []
+try:
+  p = subprocess.run(["ldd", lmp], capture_output=True, text=True, timeout=30)
+  for ln in p.stdout.splitlines():
+    tok = ln.strip().split()
+    if tok: libs.append(os.path.basename(tok[0]))
+except Exception:
+  pass
+cpu = ""
+try:
+  with open("/proc/cpuinfo", encoding="utf-8", errors="ignore") as fh:
+    for ln in fh:
+      if ln.lower().startswith("model name"):
+        cpu = ln.split(":", 1)[1].strip(); break
+except Exception:
+  pass
+with open(outp, "w", encoding="utf-8", newline="\\n") as fh:
+  json.dump({{"arch": platform.machine(), "python": sys.version.split()[0], "cpu_model": cpu, "ldd_sonames": sorted(set(libs))}}, fh, indent=2)
+  fh.write("\\n")
+' "$LMP" "$OUT/registered/node_env.json"
   # shellcheck disable=SC2086
   "$PY" -B "$RUNNER" "${{ARGS[@]}}" --rerun-record --workers "$NEED_CPU" --aux-zeta0 --grammar-fixture $EXTRA
   rc=$?
@@ -207,11 +241,11 @@ do_job(){{
 }}
 
 marker_counts(){{  # 끝 표지에서 완료 수만 (측정값 없음)
-  "$PY" -c 'import json, sys; m = json.load(open(sys.argv[1])); print("완료 주 %d/%d · 보조 %d/%d · 실패 %d · 결정성 %s · engpot %s" % (m["n_main_done"], m["n_main_specs"], m["n_aux_done"], m["n_aux_specs"], len(m["failed"]), m["determinism_all_identical"], m["engpot_recorded"]))' "$1"
+  "$PY" -c 'import json, sys; m = json.load(open(sys.argv[1])); print("완료 주 %d/%d · 보조 %d/%d · 실패 %d · 결정성 %s · engpot %s (%s)" % (m["n_main_done"], m["n_main_specs"], m["n_aux_done"], m["n_aux_specs"], len(m["failed"]), m["determinism_all_identical"], m["engpot_recorded"], m.get("engpot_omitted_reason", "") or "ok"))' "$1"
 }}
 
 do_status(){{
-  local J M
+  local J M NSHA
   if [ -s "$RUN/jobid.txt" ]; then
     J=$(cat "$RUN/jobid.txt")
     sacct -j "$J" -X -n -P -o JobID,State,ExitCode,Elapsed 2> /dev/null | head -3
@@ -224,6 +258,22 @@ do_status(){{
       marker_counts "$OUT/registered/$M"
     fi
   done
+  if [ -s "$OUT/registered/dt_pin_check.json" ]; then
+    "$PY" -c 'import json, sys; d = json.load(open(sys.argv[1])); print("dt_pin_check: " + " · ".join("%s ok=%s" % (k, v.get("ok")) for k, v in sorted(d.items())))' "$OUT/registered/dt_pin_check.json"
+  fi
+  for M in fixture fixture_no_engpot; do
+    if [ -s "$OUT/$M/grammar_fixture_result.json" ]; then
+      "$PY" -c 'import json, sys; d = json.load(open(sys.argv[1])); print("grammar_fixture(%s): status=%s engpot=%s eeff=%s lat=%s" % (sys.argv[2], d.get("status"), d.get("engpot_status"), d.get("eeff_window_status"), d.get("lateral_reg_status")))' "$OUT/$M/grammar_fixture_result.json" "$M"
+    fi
+  done
+  if [ -d "$OUT/raw" ]; then
+    NSHA=$(find "$OUT/raw" -mindepth 2 -maxdepth 2 -type f -name SHA256SUMS 2> /dev/null | wc -l)
+    echo "런별 SHA256SUMS 파일 수: $NSHA"
+  fi
+  if [ -s "$OUT/registered/legacy_compare_counts.json" ]; then
+    "$PY" -c 'import json, sys; d = json.load(open(sys.argv[1])); print("legacy_compare_counts: all_same=%s runs=%s diff_runs=%s" % (d.get("all_same"), d.get("n_runs"), d.get("runs_with_diff")))' "$OUT/registered/legacy_compare_counts.json"
+  fi
+  echo "감시 (30초 간격) = watch -n 30 'squeue -u \"\\$USER\"; bash ~/req03b_rerun_20261209/rr_job.sh status'"
   if [ -s "$RUN/rr_receipt.tgz" ]; then
     echo "묶음 rr_receipt.tgz sha256 $(sha256sum < "$RUN/rr_receipt.tgz" | cut -c1-64)"
     echo "연구실 PC (WSL) 에서 — <PORT> · <USER> · <IBB_HOST> · <DL> 는 1저자가 채운다 (리포 · 쪽지에 쓰지 않는다):"
@@ -231,12 +281,15 @@ do_status(){{
   fi
 }}
 
-do_bundle(){{  # 주 JSON · CSV · registered · fixture · 런별 SHA256SUMS · lateral_rows.csv · dt 점검 (원 덤프 제외)
+do_bundle(){{  # 주 JSON · CSV · registered · fixture / fixture_no_engpot 요약만 · 런별 SHA256SUMS · lateral_rows.csv · dt 점검 (원 덤프·로그 제외)
   if [ -s "$OUT/registered/RERUN_DONE.json" ] || [ -s "$OUT/registered/RERUN_PARTIAL.json" ]; then :; else
     echo "⛔ 끝 표지 없음 — 묶지 않음"; exit 1
   fi
   (cd "$OUT" && {{ find . -maxdepth 1 -type f \\( -name '*.json' -o -name '*.csv' -o -name JOB_FINISHED \\) ; \\
-      find registered fixture -type f 2> /dev/null ; \\
+      find registered -type f 2> /dev/null ; \\
+      find fixture fixture_no_engpot -maxdepth 1 -type f -name 'grammar_fixture_result.json' 2> /dev/null ; \\
+      find fixture/registered fixture_no_engpot/registered -type f -name '*.json' 2> /dev/null ; \\
+      find fixture/raw fixture_no_engpot/raw -mindepth 2 -maxdepth 2 -type f \\( -name SHA256SUMS -o -name lateral_rows.csv \\) 2> /dev/null ; \\
       find raw -mindepth 2 -maxdepth 2 -type f \\( -name SHA256SUMS -o -name lateral_rows.csv \\) ; \\
       find raw -mindepth 1 -maxdepth 1 -type d -name '_dt_precheck_*' ; }} > "$RUN/bundle_list.txt")
   (cd "$OUT" && tar -czf "$RUN/rr_receipt.tgz" -T "$RUN/bundle_list.txt") || {{ echo "⛔ tar 실패"; exit 1; }}
@@ -351,15 +404,9 @@ def lint(name: str, text: str, *, shebang: bool, delims=()) -> list:
             errs.append(f"{name}: private-looking text /{pat}/")
     bash = shutil.which("bash")
     if bash:
-        with tempfile.NamedTemporaryFile("w", suffix=".sh", delete=False, encoding="utf-8") as tf:
-            tf.write(text)
-            tmp = tf.name
-        try:
-            r = subprocess.run([bash, "-n", tmp], capture_output=True, text=True)
-            if r.returncode:
-                errs.append(f"{name}: bash -n failed: {r.stderr.strip()}")
-        finally:
-            Path(tmp).unlink(missing_ok=True)
+        r = subprocess.run([bash, "-n", "-s"], input=text.encode("utf-8"), capture_output=True)
+        if r.returncode:
+            errs.append(f"{name}: bash -n failed: {r.stderr.decode('utf-8', 'replace').strip()}")
     return errs
 
 
@@ -401,7 +448,7 @@ def main(argv=None) -> int:
         print("OK block in sync")
         return 0
     BLOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
-    BLOCK_PATH.write_text(block, encoding="utf-8")
+    BLOCK_PATH.write_text(block, encoding="utf-8", newline="\n")
     print("WROTE", BLOCK_PATH.relative_to(ROOT))
     return 0
 
