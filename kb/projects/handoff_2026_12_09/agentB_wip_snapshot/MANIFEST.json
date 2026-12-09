@@ -1,15 +1,15 @@
 {
  "what": "agentB 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 13:33:55 KST",
+ "taken_at": "2026-12-09 13:44:00 KST",
  "base_commit": "1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",
  "worktree": ".claude/worktrees/agent-aa9b9a87e9f276db1 (로컬 · 저장소 밖)",
  "files": {
   "worktree.patch": {
-   "sha256": "0cffb00a0cc9acb24c3450ee9a7f75696c94b4a81d34969728e302a478650c0e",
+   "sha256": "5d1cfd3a84144b073f6c5b355794b4a447f063b5395831ad2dd72c4e52660def",
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "9ddc19fd7c0f671374b059027fff0e9ff3f2af44719e05547b6fb08c70e8a004",
+   "sha256": "43d366d5a9a693c1f5c0dbbaf62d0749d44072597a39870e1a63b6fe7c5bbcc8",
    "what": "scratch (venv · __pycache__ 뺌)"
   }
  },
@@ -33,9 +33,9 @@
   " .../dem_req03_gb_relax_2026_12_08/111_0.45/R0.txt  |   12 +-",
   " .../111_0.45/SHA256SUMS                            |   10 +-",
   " .../111_0.45/manifest.json                         |  282 ++-",
-  " tools/wad/gb_relax_mutations.py                    |  166 +-",
-  " tools/wad/gb_rigid_separation.py                   | 2164 +++++++++++++++++---",
-  " 21 files changed, 3388 insertions(+), 381 deletions(-)"
+  " tools/wad/gb_relax_mutations.py                    |  177 +-",
+  " tools/wad/gb_rigid_separation.py                   | 2304 +++++++++++++++++---",
+  " 21 files changed, 3535 insertions(+), 385 deletions(-)"
  ],
  "restore": [
   "git worktree add --detach <새 폴더> 1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",

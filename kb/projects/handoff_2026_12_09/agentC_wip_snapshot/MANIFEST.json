@@ -1,7 +1,7 @@
 {
  "what": "agentC 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 13:33:46 KST",
- "base_commit": "bf0dd1a32ce3096a7bb67cb462a96f920c6dfab7",
+ "taken_at": "2026-12-09 13:44:00 KST",
+ "base_commit": "9e66a6939ecdd4f072ddf09c0827f7415c84723d",
  "worktree": ".claude/worktrees/agent-abfdf96ccf00298de (로컬 · 저장소 밖)",
  "files": {
   "worktree.patch": {
@@ -9,13 +9,13 @@
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "b33f03efc0e460493968b9050153e1b8be7753f7d74defb13ac6f956ba99479a",
+   "sha256": "c5adf28da0226743289d46f2b732345158de1b2c8bf4a0a51c9087cb91313345",
    "what": "scratch (venv · __pycache__ 뺌)"
   }
  },
  "diff_stat_tail": [],
  "restore": [
-  "git worktree add --detach <새 폴더> bf0dd1a32ce3096a7bb67cb462a96f920c6dfab7",
+  "git worktree add --detach <새 폴더> 9e66a6939ecdd4f072ddf09c0827f7415c84723d",
   "git -C <새 폴더> apply --binary worktree.patch",
   "tar -xzf scratch.tar.gz -C <scratch 상위 폴더>"
  ],
