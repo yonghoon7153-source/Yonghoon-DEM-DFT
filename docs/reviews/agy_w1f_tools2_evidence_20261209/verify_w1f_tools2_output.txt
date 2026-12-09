@@ -1,0 +1,57 @@
+=== SECTION 1: TARGET FILES, LOCKED PRODUCER & PREREG ALIGNMENT ===
+FILE scripts/suyoung_3d_wave1f.py: bytes=85319(True) md5_ok=True sha_ok=True cr=0
+FILE scripts/make_suyoung_3d_wave1f_ibb_block.py: bytes=6099(True) md5_ok=True sha_ok=True cr=0
+FILE scripts/test_suyoung_3d_wave1f.py: bytes=41563(True) md5_ok=True sha_ok=True cr=0
+FILE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/run_wave1f_ibb.sh: bytes=15556(True) md5_ok=True sha_ok=True cr=0
+FILE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb.sh: bytes=14541(True) md5_ok=True sha_ok=True cr=0
+FILE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/w1f_ibb_block.txt: bytes=30858(True) md5_ok=True sha_ok=True cr=0
+FILE docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md: bytes=38862(True) md5_ok=True sha_ok=True cr=0
+FILE docs/reviews/agy_w1f_tools2_request_20261209.md: bytes=5710(True) md5_ok=True sha_ok=True cr=0
+FILE scripts/suyoung_3d_am_benchmark.py: bytes=275790(True) md5_ok=True sha_ok=True cr=0
+FILE scripts/suyoung_3d_stage4_dev.py: bytes=90037(True) md5_ok=True sha_ok=True cr=0
+FILE scripts/additives.py: bytes=104659(True) md5_ok=True sha_ok=True cr=0
+PREREG_ALIGN: l3_status=True l115_3gpu=True l129_floor_sub=True l241_practice06=True
+
+=== SECTION 2: R1 & R5 PRODUCER ARGPARSE 9/9 PARITY & FAKE-SLURM IBB BLOCK ===
+CLI_9ARM w1f_gpu_bitcheck_legacy_8c_s101  : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_8c_s101        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v00125_8c_s101       : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_10c_s101       : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_8c_shxy        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_8c_s202        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_8c_s303        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu25_v0025_6c_s101        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM w1f_m3_mu00_v0025_8c_s101        : rc_sh=0 rc_py=0 kw_diffs=0
+CLI_9ARM_ALL_EXACT=True
+IBB_BLOCK_LINT: check_rc=0 bash_n_rc=0 bang=0 tab=0 cr=0
+FAKE_SLURM: paste_no_tgz_rc=1 check_rc=0 gpu_quota_rc=1 cpu_quota_rc=1 start_rc=0 calls=9 status=ALL_RECEIPTS rc0=8 nz=1 sha_rc=0 resume_rc=0 extra_calls=1 partial_dirs=1 collect_rc=0 leaks=0
+FAKE_SLURM_LANE_0: ['w1f_m3_mu25_v00125_8c_s101', 'w1f_m3_mu25_v0025_8c_s303', 'w1f_m3_mu25_v0025_6c_s101']
+FAKE_SLURM_LANE_1: ['w1f_m3_mu25_v0025_10c_s101', 'w1f_m3_mu25_v0025_8c_s101', 'w1f_gpu_bitcheck_legacy_8c_s101']
+FAKE_SLURM_LANE_2: ['w1f_m3_mu00_v0025_8c_s101', 'w1f_m3_mu25_v0025_8c_s202', 'w1f_m3_mu25_v0025_8c_shxy']
+W1E_ARM2_STEP_BUDGET: w1e_sl=288880 p0225_step=279300 est_2stage=317620 cap=480000 headroom=162380
+
+=== SECTION 3: R2 & R6 RECEIPT VALIDATION, EVALUATORS & P1-02 / P2-01 COUNTEREXAMPLES ===
+REAL_W1E_AS_ARM0_VALIDATE: errs=[]
+R2_VALIDATE: a1_errs=[] a2_recontact_errs=[] w_ext_hold_over_load=0.026844
+P1_02_KE_SLIDING_FLAG_BUG: mech=GO trans=GO unload_a2=UNLOAD_RECONTACT_HOLD ke_am_ratio=4.0000 ke_am_exp=2.0000 ke_sliding_mixed_flag=True
+STRICT_LT_DPHI_001: mech=SCIENTIFIC_HOLD reasons=['d_phi_def_load=0.010000>=0.01']
+P2_01_ROLE_BINDING: gs_dup_a1=GO qs_mu00_as_a1=GO gs_test_only_a7=GO
+R6_SPIKES_BOUNDARY: all=3 parts=(1,1,1)
+R6_W1ES0_P201_HARDENING: no_cb_rc=2 nonhex_rc=2
+
+=== SECTION 4: R3 REAL PRODUCER TAU2_GEOM16 & C1R ===
+R3_TAU2_REAL: has_key=True agg_st=OK n_perc=16 diff=0.00e+00 npz_st=OK c1r=EXACT
+
+=== SECTION 5: R4 LAYER 2, T7/T2 COAREA & P1-01 COUNTEREXAMPLES ===
+SID_MATCH: am_p=True(2) se=True(6)
+NOPER_AXES: x_dir=[1, 0, 0] x_C=0.166667 x_se_pairs=1 z_dir=[0, 0, 1]
+T7_COAREA: (001)=64.000000(rel=+0.0000%) (110)=143.542677(rel=-3.3333%) (111)=219.104427(rel=-0.1972%)
+T2_SPHERE_P2_02: N=12 got=125.4327 true=113.0973 rel=+10.9068%
+T2_SPHERE_P2_02: N=24 got=119.0820 true=113.0973 rel=+5.2916%
+T2_SPHERE_P2_02: N=36 got=120.4690 true=113.0973 rel=+6.5180%
+R4_SEED_GUARD_NONE: rc=2 status=REFUSED
+P1_01A_LAYER2_FROM_NPZ_CRASH: err=KeyError:'se_gids' missing_6_keys=['se_gids', 'am_gids', 'am_centers_init_um', 'am_centers_box', 'am_radii_box', 'am_pts_box']
+P1_01B_RASTERIZE_WRAP_BUG: voxel_19_10_5_expected=0 actual=1
+PACK_SEED_101: n_am=16 n_se=2555 wrap_x=5 wrap_y=4 sha=60db4631a7c5
+PACK_SEED_202: n_am=16 n_se=2555 wrap_x=5 wrap_y=5 sha=99f8d3601eb8
+PACK_SEED_303: n_am=16 n_se=2555 wrap_x=5 wrap_y=3 sha=55ca334789c3

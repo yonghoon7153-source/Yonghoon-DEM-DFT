@@ -1,0 +1,38 @@
+=== W1F-TOOLS2-1209 UNIT TESTS, TESTS-FIRST & ISOLATION RECORD ===
+(Deterministic text record of direct local CPU reproductions; wall-clock durations omitted.)
+
+1. ALL 4 TEST SUITES AT REVIEW PIN (34fca4f6a3ce9563042b47417a6bbc9982bdd95d, -W default, 6 thread env vars = 1):
+- scripts/test_suyoung_3d_wave1f.py: rc=0, Ran 8 tests -> OK, warnings=0
+- scripts/test_suyoung_3d_lid_servo_v2.py: rc=0, Ran 6 tests -> OK, warnings=0
+- scripts/test_suyoung_3d_lid_ramp.py: rc=0, Ran 9 tests -> OK, warnings=0
+- scripts/test_suyoung_3d_bc_fix.py: rc=0, Ran 10 tests -> OK (skipped=4; 6 CPU-fast tests OK, 4 Taichi BCFIX_CPU_RUNS=1 skipped), warnings=0
+- Total executed: 8 + 6 + 9 + 6 = 29/29 OK (4 skipped), warnings=0
+
+2. TESTS-FIRST COMMIT VERIFICATION (87b47c14d, prior to f62c74750/34fca4f6a fixes, -W default):
+- Command: python -W default -m unittest -v scripts/test_suyoung_3d_wave1f.py
+- Result: rc=1, Ran 8 tests -> FAILED (failures=7, errors=1)
+  - FAIL: test_01_w1es0_p201_six_tamper_refusals_and_p301_lf
+  - FAIL: test_02_p1_01_real_producer_argparse_all_9_arms
+  - FAIL: test_03_p1_02_p2_01_real_producer_receipt_schema_and_recontact_rule
+  - FAIL: test_04_p2_02_evaluators_qs_grid_shift_and_seeds
+  - FAIL: test_05_p2_03_split_lid_spikes_boundary_conservation_and_m6
+  - FAIL: test_06_p1_03_real_compute_voxel_metrics_and_tau2_geom16_and_c1r
+  - ERROR: test_07_p1_04_p3_01_layer2_sid_se_6_noper_axes_t7_coarea_t2_and_seed_guard
+  - FAIL: test_08_p1_05_p2_04_ibb_block_lint_and_fake_slurm_check_start_resume_rc1
+
+3. ISOLATION CHECK (ZERO LINES CHANGED):
+- Locked producer 3 files (since da01d9da4 and practice_03 pin):
+  - scripts/suyoung_3d_am_benchmark.py (275,790 B, sha256 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de): 0 lines changed
+  - scripts/suyoung_3d_stage4_dev.py (90,037 B, sha256 3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22): 0 lines changed
+  - scripts/additives.py (104,659 B, sha256 e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a): 0 lines changed
+- Wave 1E 7 files (since afd05b631): suyoung_3d_stage4_dev.py, additives.py, mpm3d_compaction.py, suyoung_3d_wave1e.py, suyoung_3d_wave1e_stage0.py, make_suyoung_3d_wave1e_stage0_blocks.py, make_suyoung_3d_wave1e_ibb_block.py -> 0 lines changed
+- Shared records 3 files (CLAUDE.md, docs/reviews/findings.json, docs/session_20260923_progress.md) -> 0 lines changed
+
+4. WAVE 1E 20x20x18 ACTUAL STEPS_LOAD VS 480,000 CAP (docs/data/suyoung_3d_wave1e_ibb_20261208/return_399839/out/):
+- w1e_m3_mu25_v0025_8c_s101 : sl=143620, p>=0.225@139500 (tail= 4120) -> est_2st=155980 (headroom=+324020)
+- w1e_m3_mu25_v00125_8c_s101: sl=288880, p>=0.225@279300 (tail= 9580) -> est_2st=317620 (headroom=+162380)
+- w1e_m3_mu25_v0025_10c_s101: sl=181800, p>=0.225@177000 (tail= 4800) -> est_2st=196200 (headroom=+283800)
+- w1e_m3_mu25_v0025_8c_s202 : sl=147080, p>=0.225@134700 (tail=12380) -> est_2st=184220 (headroom=+295780)
+- w1e_m3_mu25_v0025_8c_s303 : sl=144700, p>=0.225@132300 (tail=12400) -> est_2st=181900 (headroom=+298100)
+- w1e_m3_mu25_v0025_6c_s101 : sl=105100, p>=0.225@102600 (tail= 2500) -> est_2st=112600 (headroom=+367400)
+- w1e_m3_mu00_v0025_8c_s101 : sl=146940, p>=0.225@142200 (tail= 4740) -> est_2st=161160 (headroom=+318840)
