@@ -381,3 +381,68 @@ B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
   - `tools/wad/gb_rigid_separation.py` (`24c53715…`) · `tools/wad/gb_relax_mutations.py` (`5339e9d7…`): selftest **56/56 · 158/158 · 152/152** · 변이 도구 **36/36** · **전수 변이 py 778/795 빨강** (새 변이 11 건 전원 빨강 · 초록 17 건은 기존 알려진 같은 뜻 12 / 도달 못 함 5 그대로) · **1 단계 마감 재현 (대조 잡)** `db/raw/dem_req03_gb_sep_010_398866/` 점 CSV · 요약 CSV **바이트 0 차** · `db/inputs/dem_req03_gb_relax_2026_12_08/` 세 폴더 봉인 해시 불변 (진행 중인 R0 탐침 `401922–401925` 호환 유지).
   - `tools/wad/gb_theta_uma.py` (`b9a07dce…`): selftest **187/187** · **변이 전수 96/96 빨강** (`m94–m96` 포함) · 실행기 **93/93** · 감시 **68/68** · `gb_csl_bicrystal` **138/138**.
 - 다음: R0 탐침 `401922–401925` 완료 → 회수 → `r0-fill` → 2 단계 본 잡 제출 (`gbrlx010 → 111 → 110`).
+
+## 18. ibb R0 탐침 17:31 실측 · 4잡 회수 블록 (`401922–401925`)
+
+- **12-09 17:31:16–17 KST 실측 (사용자 화면):**
+  - `r0p010` (`401922` · `010_0.25` · 3 장): **COMPLETED (`RC=0` · 732 s · 2/2 통과)** — `01_gb_relax` 14.20 GB · `02_open_relax` **16.94 GB/장** ≤ 23 GB (실측 최대 15.8 GB) → **3 장 통과**.
+  - `r0p111` (`401923` · `111_0.45` · 3 장): **COMPLETED (`RC=0` · 1,464 s · 4/4 통과)** — `01_rigid_d08p00` 16.07 · `02_rigid_d10p00` 16.62 · `03_gb_relax` 13.83 · `04_open_relax` **16.62 GB/장** ≤ 23 GB (실측 최대 15.4 GB) → **3 장 통과** (111 대칭 `SYM=` 은 회수 뒤 `r0-fill` 이 자동 검증).
+  - `r0p110a` (`401924` · `110_0.47` · 3 장): **COMPLETED (`RC=0` · 1,465 s · 1/4 통과)** — `01_rigid_d08p00` 24.80 · `02_rigid_d10p00` **25.78 GB/장** · `03_gb_relax` 20.92 · `04_open_relax` **25.78 GB/장** > 23 GB (실측 최대 22.1 GB) → **3 장 넘음 (거부 · 4 장 `401925` 결과를 본다)**.
+  - `r0p110b` (`401925` · `110_0.47` · 4 장): **PENDING `(Resources)`** (4 장 노드 대기 중).
+- **회수 블록 (ibb · `401925` 완료 뒤 붙여넣기 · 검사용/회수 · run 아님):**
+  - 하는 일: ① 4 잡 모두 큐에 없음 · `STOPPED.txt` 없음 · `done.txt` `RC=0` · `r0_probe.txt` 끝 줄 `NGPU=<N> PER_CARD_GB=` 확인 · 미절단 `NN_*.out` 없음 → ② worktree `~/work/wt_gbsep` 깨끗함 확인 뒤 `agy/evac-2026-12-09` 끝으로 갱신 · 봉인 세 폴더 `SHA256SUMS` 일치 확인 · 잡 폴더 `SHA256SUMS` 바이트 일치 (`cmp -s`) → ③ 임시 스테이징에서 작은 파일 (`SHA256SUMS` 원본 · `r0_probe.txt` · `*.probe.out` · `chain.log` · `gpumem.csv` · `node.txt` · `done.txt` · `r0_gate.txt`) 복사 · `$HOME` → `~` 가림 · `$HOME` · `$USER` · `! total energy` 누출 0 확인 · `RAW_SHA256SUMS` 생성 및 검증 → ④ `db/raw/dem_req03_gb_relax_r0probe_2026_12_09/` 로 옮겨 `agy/evac-2026-12-09` 에 커밋 → 마지막 줄 `git push` (인증 줄 뒤에 다른 줄 없음).
+  - 가짜 HOME 시험 (`tools/wad/test_r0probe_fetch_block.sh`): 구조 + 양성 (회수 → push → 실제 `gb_rigid_separation.py r0-fill` 호환 확인) + 음성 11 (큐에 있음 · `STOPPED.txt` · `RC!=0` · 끝 줄 미완 · 미절단 `.out` · worktree 더러움 · `SHA256SUMS` 불일치 · `.probe.out` 빠짐 · `$USER` 누출 · 에너지 줄 누출 · 목적 폴더 이미 존재) + `--mutate` 전수 빨강.
+
+```bash
+set +H
+# 검사용 · run 아님 (ibb R0 탐침 4잡 회수 → 홈 경로 가림 → agy/evac-2026-12-09 커밋 · push)
+B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; DST=db/raw/dem_req03_gb_relax_r0probe_2026_12_09
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+{ ( echo "== ① ibb R0 탐침 4잡 완료 확인 (401922 · 401923 · 401924 · 401925 · 검사용 · run 아님)" \
+ && { ! squeue -u "$USER" -h -o "%i" | grep -qxE '401922|401923|401924|401925' || { echo "⛔ 아직 큐에 남은 탐침 잡이 있다 (401925 완료 뒤 다시 실행)"; false; }; } \
+ && for x in "r0p010 010_0.25 3 401922" "r0p111 111_0.45 3 401923" "r0p110a 110_0.47 3 401924" "r0p110b 110_0.47 4 401925"; do
+      set -- $x; JD=$HOME/work/ibb_jobs/${1}_${4}
+      [ -d "$JD" ] || { echo "⛔ 잡 폴더 없음: ${JD/#$HOME/\~}"; exit 1; }
+      [ ! -e "$JD/STOPPED.txt" ] || { echo "⛔ STOPPED.txt 있음: ${1}_${4}"; exit 1; }
+      [ -s "$JD/done.txt" ] && grep -q '^RC=0 ' "$JD/done.txt" || { echo "⛔ RC=0 아님: ${1}_${4}"; exit 1; }
+      [ -s "$JD/r0_probe.txt" ] && grep -qE "^NGPU=$3 PER_CARD_GB=" "$JD/r0_probe.txt" || { echo "⛔ r0_probe.txt 끝 줄 (NGPU=$3) 없음: ${1}_${4}"; exit 1; }
+      [ -z "$(find "$JD" -maxdepth 1 -type f -name '[0-9][0-9]_*.out' ! -name '*.probe.out')" ] || { echo "⛔ 미절단 .out 남음: ${1}_${4}"; exit 1; }
+      echo "  ✓ ${1}_${4} (RC=0 · NGPU=$3)"
+    done \
+ && echo "== ② worktree ~/work/wt_gbsep 깨끗함 · $B 끝으로 갱신 · 입력 SHA256SUMS 대조" \
+ && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
+ && git -C "$MAIN" fetch -q origin "$B" \
+ && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && I=$W/db/inputs/dem_req03_gb_relax_2026_12_08 \
+ && ( cd "$I" && printf '%s\n' "fe758b1e3f98b063c476b03d00992ffb9b252fee22bc734a821034caf780df4e  010_0.25/SHA256SUMS" "52204be31d76b225ddaadfbb2998e187a2dcf2e3a18cb059e2467f5f05b708de  111_0.45/SHA256SUMS" "752389e1dc39b684e920fd1dda3805f2f7c29eee97c044ad98ccbe51298dc65e  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && { [ ! -e "$W/$DST" ] || { echo "⛔ $DST 가 이미 있다 — 덮지 않는다"; false; }; } \
+ && for x in "r0p010 010_0.25 3 401922" "r0p111 111_0.45 3 401923" "r0p110a 110_0.47 3 401924" "r0p110b 110_0.47 4 401925"; do
+      set -- $x; JD=$HOME/work/ibb_jobs/${1}_${4}
+      cmp -s "$JD/SHA256SUMS" "$I/$2/SHA256SUMS" || { echo "⛔ SHA256SUMS 불일치: ${1}_${4} vs $2"; exit 1; }
+    done && echo "  ✓ 봉인 SHA256SUMS 4/4 일치" \
+ && echo "== ③ 작은 파일 복사 · 홈 경로 가림 · 누출/에너지 검사 · RAW_SHA256SUMS" \
+ && for x in "r0p010 010_0.25 3 401922" "r0p111 111_0.45 3 401923" "r0p110a 110_0.47 3 401924" "r0p110b 110_0.47 4 401925"; do
+      set -- $x; JD=$HOME/work/ibb_jobs/${1}_${4}; OD=$TMP/${1}_${4}; mkdir -p "$OD"
+      cp "$JD/SHA256SUMS" "$OD/SHA256SUMS"
+      for f in r0_probe.txt chain.log gpumem.csv node.txt done.txt r0_gate.txt; do
+        [ -f "$JD/$f" ] || { echo "⛔ 파일 없음: ${1}_${4}/$f"; exit 1; }
+        sed "s|$HOME|~|g" "$JD/$f" > "$OD/$f"
+      done
+      for inp in $(awk '{print $2}' "$JD/SHA256SUMS" | grep -E '^[0-9][0-9]_.+\.in$' | sort); do
+        pf=${inp%.in}.probe.out
+        [ -f "$JD/$pf" ] || { echo "⛔ 탐침 출력 없음: ${1}_${4}/$pf"; exit 1; }
+        sed "s|$HOME|~|g" "$JD/$pf" > "$OD/$pf"
+      done
+      ( cd "$OD" && find . -maxdepth 1 -type f ! -name RAW_SHA256SUMS -printf '%f\n' | LC_ALL=C sort | xargs sha256sum > RAW_SHA256SUMS && sha256sum -c --quiet RAW_SHA256SUMS )
+    done \
+ && { ! grep -rnF "$HOME" "$TMP" >/dev/null || { echo "⛔ 홈 경로 남음"; false; }; } \
+ && { ! grep -rnwF "$USER" "$TMP" >/dev/null || { echo "⛔ 계정 이름 남음"; false; }; } \
+ && { ! grep -rnE '^! *total energy' "$TMP" >/dev/null || { echo "⛔ 에너지 줄이 탐침 출력에 남았다"; false; }; } \
+ && echo "  ✓ 4잡 복사 · 가림 · 누출 0 · RAW_SHA256SUMS 통과" \
+ && echo "== ④ 커밋 ($B) — 아래 git push (인증을 물으면 입력 · 이 줄 뒤엔 아무 줄도 없음)" \
+ && mkdir -p "$W/$DST" && cp -r "$TMP/." "$W/$DST/" \
+ && git -C "$W" add "$DST" \
+ && git -C "$W" -c user.name=ibb -c user.email=ibb@localhost commit -q -m "DEM 03 stage 2: R0 probe raw outputs (401922-401925, home path redacted)" \
+ && git -C "$W" log -1 --stat --oneline
+) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (push 안 함)"; false; }; } && git -C "$W" push origin HEAD:refs/heads/$B
+```

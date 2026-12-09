@@ -450,3 +450,63 @@ W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; FC=$
  && echo "✅ 띄움 — 감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/doping/watch_force_check.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
+
+
+## kgy G8 DFT 탐침 10점 완료 · 표 만들기 · M 고르기 블록 (12-09 · 검사용 · run 아님)
+
+- **탐침 10 점 완료 실측 (12-09 17:31:12 KST · 사용자 화면):** `완료 10 / 10 · 진행 0 · 문제 0` · 10 점 모두 16–18 회 SCF 수렴 · `점당 평균 31분 (10점 기준 · 직렬 연속차)` · `tmux k1g8 끝남` · GPU `3903 / 24576 MiB`.
+- **하는 일 (CPU 몇 초 · 검사용 · run 아님):** ① `tmux k1_q · k1g8` 없음 · `$D` 안 `k1g8_*` 10 폴더 (다른 폴더 0 · `scf.in` · `frame.json` · `scf.out` 각 10) · `watch_force_check.sh` `'완료 10 / 10 · 진행 0 · 문제 0'` 확인 → ② 봉인 worktree `~/work/k1_wt` (`2b87799e`) · 지문 다섯 (`k1_alpha.py` · `run_force_check_scf.sh` · `watch_force_check.sh` · `generate_dft_inputs.py` · `runs/static_ab/a/scf.in`) · `plan check` → ③ `g8-table` (템플릿 균일 · 좌표 1e-6 Å 일치 · 수렴 · JOB DONE 검증 · `$R/g8_table.json` 10 행 = 253.15 K 5 · 333.15 K 5) → ④ `g8 --choose_M` (`M = 20` 또는 `40`) · 두 온도 `g8_grid` `enough=True` · 탐침 5/5 겹침 · `PWSCF WALL` GPU-h 합계 · 본 런 추가 점 수 (`2M − 10`) · 어림 시간 출력 (원시 압력 · 에너지 값은 화면에 안 찍음).
+- **가짜 HOME 시험 (`tools/space/test_k1g8_choose_block.sh`):** 구조 + 양성 2 (`M = 20` · `M = 40`) + 음성 12 (`k1_q` 살아 있음 · `k1g8` 살아 있음 · `$D` 없음 · 9 점 · 여분 폴더 · 미수렴/오류 점 · worktree 다른 커밋 · worktree 더러움 · `plan check` 깨짐 · `scf.in` 설정 다름 · 좌표 어긋남 · `prod_ps` 격자 부족) + `--mutate` 전수 빨강.
+- **다음:** 출력의 `M` (20 = 추가 30 점 ≈ 15.5 h / 40 = 추가 70 점 ≈ 36 h) 을 받아 `g8-inputs --M <M>` + 같은 SCF 실행기 (끝난 10 점은 자동 건너뜀) 블록을 시험 뒤 낸다.
+
+```bash
+set +H
+# 검사용 · run 아님 (kgy CPU 몇 초 · K1 G8 탐침 10점 표 만들기 + M=20/40 고르기 · GPU 안 씀)
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; WF=$W/tools/doping/watch_force_check.sh
+( echo "== ① kgy 지금 (검사용 · run 아님) — tmux k1_q · k1g8 없음 · 탐침 10점 완료 · 문제 0" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 아직 살아 있다"; false; }; } \
+ && { [ -d $D ] || { echo "⛔ $D 폴더가 없다"; false; }; } \
+ && NI=$(find $D -maxdepth 2 -mindepth 2 -name scf.in | wc -l) && NF=$(find $D -maxdepth 2 -mindepth 2 -name frame.json | wc -l) \
+ && NO=$(find $D -maxdepth 2 -mindepth 2 -name scf.out | wc -l) && ND=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_*' | wc -l) \
+ && NA=$(find $D -maxdepth 1 -mindepth 1 -type d | wc -l) \
+ && echo "  탐침 폴더 k1g8_*=$ND (전체 폴더 $NA) · scf.in=$NI · frame.json=$NF · scf.out=$NO" \
+ && { [ "$NI" = 10 ] && [ "$NF" = 10 ] && [ "$NO" = 10 ] && [ "$ND" = 10 ] && [ "$NA" = 10 ] || { echo "⛔ 탐침 점 수가 10/10/10/10/10 이 아니다"; false; }; } \
+ && WO=$(bash $WF $D) && echo "$WO" | grep -a "완료 \|문제 " | sed 's/^/  /' \
+ && { grep -aq "완료 10 / 10 · 진행 0 · 문제 0" <<< "$WO" || { echo "⛔ 미완 또는 문제 점이 있다 — 빼고 판정하지 않는다"; false; }; } \
+ && echo "== ② 봉인 worktree (2b87799e · 바꾸지 않는다) · 지문 다섯 · plan check" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db runs/static_ab)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" \
+      "ccd77252444a910c2b2c48ab6b1953ef93d6c928a01205ed4418fcf336371d68  tools/doping/watch_force_check.sh" \
+      "758e05ca4191448c99626e6f1356f1a987ce76b4b3a80a7e8c0d7b53a770ce83  tools/doping/generate_dft_inputs.py" \
+      "bfcc640cbe4de4b46c10223025ff02522f7e56e532118bbb8757aa5ed7fcc141  runs/static_ab/a/scf.in" | sha256sum -c --quiet - ) \
+ && ( cd $W && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && echo "== ③ G8 탐침 표 만들기 (g8-table · 템플릿 균일 · 좌표 1e-6 Å · 수렴 · JOB DONE 검증)" \
+ && ( cd $W && $PY tools/space/k1_alpha.py g8-table --root $R --dft_root $D ) \
+ && $PY -c 'import json,sys; d=json.load(open(sys.argv[1])); c={}; [c.__setitem__(round(float(r["T_K"]),2),c.get(round(float(r["T_K"]),2),0)+1) for r in d["rows"]]; print("  표 행수", d["n"], "· 온도별", sorted(c.items())); sys.exit(0 if d["n"]==10 and c=={253.15:5,333.15:5} else 1)' "$R/g8_table.json" \
+ && echo "== ④ M 고르기 (g8 --choose_M) · 격자 enough 확인 · 탐침 GPU 시간 집계 (원시 값은 안 찍는다)" \
+ && MOUT=$(cd $W && $PY tools/space/k1_alpha.py g8 --root $R --choose_M) && echo "  $MOUT" \
+ && M=$(awk '{print $3}' <<< "$MOUT") && { [ "$M" = 20 ] || [ "$M" = 40 ] || { echo "⛔ M=$M (20 또는 40 이어야)"; false; }; } \
+ && ( cd $W && $PY -c 'import re,sys,pathlib; sys.path.insert(0,"tools/space"); import k1_alpha as k
+R,D,M=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2]),int(sys.argv[3]); ok=True
+for T,(d,summ,rec) in sorted(k._g8_runs(R).items()):
+  sp=rec["spec"]; g=k.g8_grid(sp["eq_ps"],sp["prod_ps"],summ["tau_V_ps"],M)
+  ov=len(set(g["probe_times_ps"])&set(g["times_ps"]))
+  tv,sp_,nt,en=summ["tau_V_ps"],g["spacing_ps"],len(g["times_ps"]),g["enough"]
+  print(f"  T={T:.2f} K · tau_V={tv:.3f} ps · 간격={sp_} ps · 격자={nt}/{M} · enough={en} · 탐침겹침={ov}/5")
+  ok = ok and bool(g["enough"]) and ov == 5
+def wall_s(txt):
+  m=re.findall(r"PWSCF\s*:.*?CPU\s+([^\n]+?)\s+WALL",txt)
+  if not m: return None
+  u={"d":86400,"h":3600,"m":60,"s":1}
+  toks=re.findall(r"([\d.]+)\s*([dhms])",m[-1])
+  return sum(float(v)*u[k_] for v,k_ in toks) if toks else None
+ws=[wall_s(p.read_text(errors="replace")) for p in sorted(D.glob("k1g8_*/scf.out"))]
+tot_h=sum(x for x in ws if x is not None)/3600.0; n_ok=sum(x is not None for x in ws)
+add=2*M-10; avg_m=(tot_h*60/n_ok) if n_ok else 0.0
+print(f"  탐침 PWSCF WALL 합 = {tot_h:.2f} GPU-h ({n_ok}/10 점 · 점당 평균 {avg_m:.1f} 분) · 본 런 추가 {add} 점 (전체 {2*M} 점 · 어림 ≈ {add*avg_m/60:.1f} h)")
+sys.exit(0 if ok else 1)' "$R" "$D" "$M" ) \
+ && echo "✅ 확인 끝 (M=$M) — 위 출력을 그대로 붙여 주시면 다음 블록 (g8-inputs --M $M + GPU 실행) 을 드립니다" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```

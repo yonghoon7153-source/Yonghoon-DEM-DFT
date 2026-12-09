@@ -201,7 +201,11 @@ evidenceScope: multi-source-primary
   - 코드 반영 및 검증:
     · `tools/wad/gb_rigid_separation.py` (`24c53715…`) · `tools/wad/gb_relax_mutations.py` (`5339e9d7…`): B #4 (`r4_flagged` → `dem_input` = `W_sep_relax_cscan`) · B #9 (`prepare_relax` `_empty_out(out)` 거부) 구현 · selftest **56/56 · 158/158 · 152/152** · 변이 도구 **36/36** · **전수 변이 py 778/795 빨강** (신규 변이 11 건 전원 빨강 · 기존 초록 17 건 불변) · **1 단계 마감 재현 (대조 잡)** `db/raw/dem_req03_gb_sep_010_398866/` 점/요약 CSV **바이트 0 차** · `db/inputs/dem_req03_gb_relax_2026_12_08/` 봉인 해시 3 폴더 전부 불변.
     · `tools/wad/gb_theta_uma.py` (`b9a07dce…`): C Q7 (`pick_open` + `sweep` `v3_input_check` 건너뛰기 · `skipped_v3_check` 기록) 구현 · selftest **187/187** · **전수 변이 96/96 빨강** (`m94–m96` 포함).
-  - 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §17 · `kb/open_items.md` DEM 03 줄 · FG 요청서 도구 해시 갱신 완료. 다음 = R0 탐침 `401922–401925` 회수 → `r0-fill` → 2 단계 본 잡 제출.
+  - 허브 `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` §17 · `kb/open_items.md` DEM 03 줄 · FG 요청서 도구 해시 갱신 완료. 다음 = R0 탐침 `401922–401925` 회수 → `r0-fill` → 2 단계 본 잡 제출. 커밋 `7491dc21d`.
+- **12-09 17:31 KST (원격 실측 둘 · K1 G8 표/M 고르기 블록 + DEM 03 R0 탐침 4잡 회수 블록 시험)**:
+  - **K1 G8 (`kgy` · 17:31:12 KST):** 탐침 10/10 완료 (`진행 0 · 문제 0` · 16–18 SCF 반복 · 점당 평균 31분 · `tmux k1g8` 끝남 · GPU 3,903 / 24,576 MiB). CPU 검사 블록 (`g8-table` → `g8 --choose_M` · `g8_grid` `enough` · 탐침 `PWSCF WALL` GPU-h 합계 · 원시 값 미노출) 을 K1 문서 끝 절에 추가하고 가짜 HOME 시험 `tools/space/test_k1g8_choose_block.sh` (**28/28 · 변이 11/11 빨강**) 통과.
+  - **DEM 03 ibb R0 탐침 (`401922–401925` · 17:31:16–17 KST):** `401922` (`010_0.25` 3장 · **통과 16.94 GB/장** · 732 s) · `401923` (`111_0.45` 3장 · **통과 16.62 GB/장** · 1,464 s) · `401924` (`110_0.47` 3장 · **넘음 25.78 GB/장** · 1,465 s · 3장 거부) · `401925` (`110_0.47` 4장 · `PENDING Resources`). 4잡 회수 블록 (`agy/evac-2026-12-09` · 홈 경로 가림 · 누출/에너지 0 · `RAW_SHA256SUMS` · 마지막 줄 `git push`) 을 허브 §18 에 추가하고 가짜 HOME 시험 `tools/wad/test_r0probe_fetch_block.sh` (**23/23 · 실제 `r0-fill` 4/4 호환 포함 · 변이 11/11 빨강**) 통과.
+  - 다음: ① 사용자가 kgy 에서 K1 `g8-table` · `g8 --choose_M` 블록 실행 → `M` (20/40) 회신 시 본 런 블록 전달 ② ibb `401925` 완료 시 §18 회수 블록 실행 → fetch → `r0-fill` → 2 단계 본 잡 (`gbrlx010 → 111 → 110`) 제출.
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
