@@ -1,0 +1,52 @@
+=== [S1] PINNED FILE SHA-256, MD5, --check, & -W default UNIT TESTS ===
+  FILE scripts/req03_trackb_pellet_runner.py              sha256=e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4 MATCH
+  FILE scripts/make_req03b_rerun_ibb_block.py             sha256=804f74828b7dfbac0ac40b046fdc06c45d67e0db4aced9796ea54efc168a1100 MATCH
+  FILE docs/reviews/req03b_rerun_20261209/ibb_block.txt   sha256=14f0d3ccb2ae56f9042cc8e68d6da2f6887b3e7bba117597c2294f31d8141d0f MATCH
+  FILE scripts/req03_trackb_bpm_mapping.py                sha256=7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8 MATCH
+  BLOCK ibb_block.txt bytes=183444 md5=f58564667b79148cee689900247f5b54 MATCH
+  BLOCK_CHECK rc=0 out='OK block in sync' warnings=0
+  TEST test_req03b_rerun_runner.py      ran=39/39 rc=0 warnings=0 OK
+  TEST test_req03b_rerun_ibb_block.py   ran=11/11 rc=0 warnings=0 OK
+  TEST test_req03_trackb.py             ran=6/6 rc=0 warnings=0 OK
+
+=== [S2] R2: ALL 6 FIXTURE REFUSAL MODES & MUTATION M6 ===
+  FIXTURE_REFUSE all_zero         status=technical_failure reason=engpot_all_zero OK
+  FIXTURE_REFUSE pbc_corrupt      status=technical_failure reason=engpot_pbc_corrupt OK
+  FIXTURE_REFUSE nonfinite        status=technical_failure reason=engpot_nonfinite OK
+  FIXTURE_REFUSE missing          status=technical_failure reason=engpot_missing OK
+  FIXTURE_REFUSE eeff_window_na   status=technical_failure reason=eeff_window_N/A OK
+  FIXTURE_REFUSE lateral_reg_na   status=technical_failure reason=lateral_reg_N/A OK
+  MUTATION_M6 rc=1 failures=1 CAUGHT
+
+=== [S3] R3 & R4: PATH SANITIZATION, 3-AXIS RESUME MISMATCH, & TRUNCATED JSON RESUME ===
+  SANITIZE home_scrubbed=True scratch_3seg_scrubbed=True p3_03_twoseg_outside_home_remains=True
+  RESUME_MISMATCH engpot         rc=2 code=resume_mode_mismatch OK
+  RESUME_MISMATCH vz_lin_height  rc=2 code=resume_mode_mismatch OK
+  RESUME_MISMATCH ctrl_volume    rc=2 code=resume_mode_mismatch OK
+  TRUNCATED_JSON_RESUME main+registered rc=0 n_main_done=5 tmp_leftovers=0 OK
+
+=== [S4] R5: LATERAL SENSITIVITY ON N/A & SEPARATION_REG LOAD-PHASE GUARD ===
+  LAT_SENS fewer_steps=['box_basis', 'floor_1MPa', 'floor_3MPa', 'post_rows_only', 'pre_rows_only'] nonfinite=['box_basis', 'floor_1MPa', 'floor_3MPa', 'post_rows_only', 'pre_rows_only'] eeff_na=[] OK
+
+=== [S5] R6: ibb_block.txt OPERATIONAL FEATURES & P3-03 WATCH QUOTE CHECK ===
+  IBB_BLOCK sinfo_fail_closed                      ok=True
+  IBB_BLOCK watch_30s                              ok=True
+  IBB_BLOCK do_job_chk_code_and_bpm                ok=True
+  IBB_BLOCK do_job_node_env                        ok=True
+  IBB_BLOCK do_status_summary                      ok=True
+  IBB_BLOCK do_bundle_excludes_fixture_raw_logs    ok=True
+  P3-03_WATCH_ECHO rendered="감시 (30초 간격) = watch -n 30 'squeue -u $USER; bash ~/req03b_rerun_20261209/rr_job.sh status'"
+
+=== [S6] R8: DOC-VS-CODE pbc_corrupt THRESHOLDS, TEST-NAME AUDIT, & HYGIENE SWEEP ===
+  P3-01_THRESHOLD_MISMATCH code=(1e-9, max(1e-6, 1e-3*|pe|)) vs doc=(1e-6, max(1e-3, 0.05*|pe|)) CONFIRMED
+  P3-02_DOC_TEST_REFS total=12 missing=7 ['test_dt_pin_check_reports_fluct_diff', 'test_failed_fixture_and_run_do_not_leak_abs_paths', 'test_fixture_rejects_all_zero_and_pbc_corrupt', 'test_lateral_sensitivity_populated_even_on_na', 'test_resume_mode_mismatch_stops_closed', 'test_separation_reg_ignores_unload_phase', 'test_truncated_json_is_not_done_and_reruns']
+  HYGIENE req03_trackb_pellet_runner.py                        CR=0 HITS=0 OK
+  HYGIENE make_req03b_rerun_ibb_block.py                       CR=0 HITS=0 OK
+  HYGIENE ibb_block.txt                                        CR=0 HITS=0 OK
+  HYGIENE test_req03b_rerun_runner.py                          CR=0 HITS=0 OK
+  HYGIENE test_req03b_rerun_ibb_block.py                       CR=0 HITS=0 OK
+  HYGIENE req03b_rerun_registration_20261209.md                CR=0 HITS=0 OK
+  HYGIENE 20261209-0730_req03b-rr-p1-fix-and-v2-block.md       CR=0 HITS=0 OK
+  HYGIENE 20261209-0712_intake-req03b-rr-and-w1e-rii.md        CR=0 HITS=0 OK
+
+ALL_CHECKS_DONE status=OK
