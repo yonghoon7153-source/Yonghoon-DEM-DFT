@@ -1,0 +1,170 @@
+{
+  "arms": {
+    "B2S2C": {
+      "archives": {
+        "b2_full_result.tar.gz": "6460e73c11e337e77de04c4b94158fc8f1b9e86e728062e7b16561b60aa96001",
+        "b2_report.tar.gz": "327ba6f5c2b7e1f664034e99d209292410d169e3c968a2ce5d8aff00cc8fa990"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "native",
+      "manifest_sha256": "51ac00a76ed0b82376222d4fa8ab7c88387d2c75f4f517bc0d16aed9278866cd",
+      "pointer_sha256": "7bb5d55c4c9f05ffba65ec5a8d7c2f2bf6b28c12693a6a46ed3f23aa59a1cbf0",
+      "status": "OK"
+    },
+    "B2S2U": {
+      "archives": {
+        "b2_full_result.tar.gz": "84c391199804241658d659dc52530e6ba32e2cd4165a999ec2206ed5d24b27bf",
+        "b2_report.tar.gz": "ead6ef3fead4ff7f9ef7170b6891b658eade60c774e3c46f6ec01a3101163dc1"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "native",
+      "manifest_sha256": "e99a0cf5d4488d1f15f86d744332fc425af2e86d206fb6f73fec475452fbb87a",
+      "pointer_sha256": "905d6c51256eaffe2e35bf5e43b44b0d3e5262cf1388653d36c4fc1e1426d159",
+      "status": "OK"
+    },
+    "B2S3C": {
+      "archives": {
+        "b2_full_result.tar.gz": "87190ed2fb71c749be98bf2d81ef0ffcf7f2e80d8b6a9b368ca834f61251dc78",
+        "b2_report.tar.gz": "eae5ddb1b2c7e4e604345f3cbe75d073aa9773d42891f4cdcdd6f5db5510d7a1"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "native",
+      "manifest_sha256": "88d7b0763b30cd48a8a6d10e6b82953b7f22d18af56c2d2228b6d4c0821c6fdc",
+      "pointer_sha256": "3252ba401be9974548d5a5e0fd4b6c95c27fab7f0024b1506f1ee0c90f9413fe",
+      "status": "OK"
+    },
+    "B2S3U": {
+      "archives": {
+        "b2_full_result.tar.gz": "4bd487d9d3d3ef775a976630d523ef6aeb2247ebd00d2e002648cbe8e6d93e35",
+        "b2_report.tar.gz": "b4274f3c6393048a5d510fdf48d3c46115186dc9285dea48fea0158459d2f471"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "RLC-1",
+      "manifest_sha256": "74b6887db42575610e3a72260963ba4942c3a80e8cc75e49953a884f827aafe4",
+      "pointer_sha256": "c02dfc7fac8a5b8393933ea7bae8a6bd196ff2fb323aeccc2b64f07e705dda2d",
+      "status": "OK"
+    },
+    "B2S4C": {
+      "archives": {
+        "b2_full_result.tar.gz": "22362c538335c0df2c5f69d05cd5aa071cbcfdeb68969d0b0926fac2caa5a7de",
+        "b2_report.tar.gz": "d4e892bd1f62efe20b0f56ee692a5d4b41a9015bb061c66a40d95bf04df69928"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "RLC-1",
+      "manifest_sha256": "502a378cfc9862d5d5dafc81f18cd0c8211fa7db5a331bb0f48f7d050db15828",
+      "pointer_sha256": "488c7da1169576d084b9097b990f35233d0ba36712bb544e0bc3b4357c04db7e",
+      "status": "OK"
+    },
+    "B2S4U": {
+      "archives": {
+        "b2_full_result.tar.gz": "f090ac2603856dc2e31f632024108e0c7208423b6baf548d7da8b0616a734f23",
+        "b2_report.tar.gz": "b3a1b81ba21da6ef50ada1ab8d791cbff26476e2cbc0db5cd788680d4dbe1080"
+      },
+      "code": null,
+      "e0_seed_rule": "exempt",
+      "log_rule": "RLC-1",
+      "manifest_sha256": "c837f0e0f23d6df5333298327000c0fd3b3349ab4617da4921cf5c8bfdf9a21e",
+      "pointer_sha256": "8a47095166fe195d4cbe4ca5102860ac07d2eaaa03c1a3b318b1f928e766c3ea",
+      "status": "OK"
+    }
+  },
+  "attempt": 2,
+  "cpus": 6,
+  "decided_match": true,
+  "decided_note": "first author 2026-12-09 'all as recommended' (mixing_block README section 2), decided before any M value was computed or opened: Q1 e0-seed exempt with the qualifier (not a same-seed E0; the basis of the seed-field exemption goes with every M result sentence), Q2 seed-summary paired (per-seed C-U, mean and sd only; no interval, no category, no threshold for this auxiliary quantity), Q3 b2s3c na, resumed-log rlc1, count-rule observer (the rules of the 12-09 readout, job 400600)",
+  "decided_rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "e0_seed": "exempt",
+    "resumed_log": "rlc1",
+    "seed_summary": "paired"
+  },
+  "e0": {
+    "archive_sha256": null,
+    "case": "PRECAL_E0",
+    "code": null,
+    "files": {
+      "deck_meta.json": "498b941c898ea963ae50d931dc1fb71e164f6b5082436f661d1a474ea8ae80d3",
+      "in.mixer": "8b588b24117ab77bf72d93662237268b401f714df8515d62ef7b964d01c6e718",
+      "log.liggghts": "26ec53c72a7c647de6769845962481161554cc7b98e9c853b3c5f205e34d956c",
+      "post/mix_1121000.liggghts": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea"
+    },
+    "job": "366423",
+    "source": "folder",
+    "status": "OK"
+  },
+  "finished_unix": 1796815027.2137878,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "limitations": [
+    "development data only; n = 3 seeds; frames are not added to the sample size",
+    "registered auxiliary quantity (ladder.md section 2): no threshold, no predicted direction and no category for M",
+    "M = (S0 - S)/(S0 - SR) per frame from the registered observer (mixing_summary): no clipping, not the theoretical Lacey denominator; S0 = the run's own t0 (frame 34); SR = the t0 of the existing E0 reference (PRECAL_E0, job 366423, seed 32452843, t0 step 1121000)",
+    "the E0 reference is not a same-seed E0: the existing E0 (job 366423) has seed 32452843 and the arms have other seeds; the registered observer requires the same seed (qualify_reference); the rule given at start is recorded (--e0-seed, or --decided = exempt); with exempt only the seed field was aligned, every other reference field was still checked by the registered function; basis of exempting the seed field: the registration names the existing E0 reference (ladder.md section 2) and that is the only existing E0; no same-seed E0 was run (first author's decision 2026-12-09)",
+    "the E0 observed phase counts (AM_P 136, AM_S 693, SE 99171) differ from the arms; SR is that E0 bed's value",
+    "a shared E0 for U and C does not make the E0 effect cancel (M depends on S0 and SR together)",
+    "M above 1 can occur (finite sample; SR comes from one reference bed); it is not an error",
+    "M absolute values are not compared across the three grids",
+    "frame SD is within-run variation, not seed uncertainty",
+    "qc (volume kept in the used cells) is reported per grid; a failing qc means a selected-cell M (whole-bed conclusion limited); qc is not a representativeness guarantee",
+    "resumed arms (B2S3U, B2S4U, B2S4C): the trajectory after the checkpoint comes from the resume job (amendment section 3); RLC-1 replaces the fresh-run log contract when --resumed-log rlc1",
+    "B2S3C read under the amendment section 5 choice given on the command line",
+    "gamma_AM/gamma_SE changes SE-AM, AM-AM and AM-wall adhesion together; not a coating effect"
+  ],
+  "not_in_this_report": [
+    "the two registered contact fractions and their n = 3 verdict (12-09 readout, job 400600)",
+    "auxiliary n = 4 analysis with the development seed 32452843 (registration section 3.3)",
+    "flight-state classification (fr.md section 1, registration section 3.4) — separate reader"
+  ],
+  "observer_sha256": {
+    "make_mixer_deck": "dc253bc8319077bc1e41635ae30ec588eb4a14c899db075e064192c4ef9cf6f7",
+    "make_mixer_resume": "b0930cd7704fa2298578c147ccdb5f4e38780c867193a221783affc2cd82279e",
+    "measure_bed_aspect": "b3ab8d59561f0a28d920f0e81cb590ca98391a3b81410ca619bf97f0e63d7880",
+    "measure_mixing_index": "4375ec56c39ac997b9eca4d0bf30feb8ded06456a722329550230c1e0867c31a",
+    "mixer_contact_reader": "6cba281e6c72ca8317117542a0e706d75ce8eea63ed9094e7e7292c2c1f6b6de",
+    "mixer_deck_diff": "3642fd8bec56c6d55fbb602950338be248792bb4ea5d25ab95b981bc2fe335b3",
+    "mixer_deck_readback": "791f72e96bd72d1ad118d347e5dbfdc5fd67e8b30e2ee602c6fbf7109f37091a",
+    "mixer_precal_observe": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710",
+    "mixer_precal_prepare": "6e2eb695b702f71c4bfb1bc32c6bf8643e7f0b0a93df59ec6f4310aeca5514c6"
+  },
+  "prints": "completion lines, status codes and sha256 only; values are in mixing.json, e0.json and arms/*.json",
+  "profile_label": "embedded",
+  "readout_1209": {
+    "out_tgz_sha256": "3ad2134667f52bc19fe9254ec8ccc1c7b63f123fffa2ea3b577c02ee6ccdf9c8",
+    "record": "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "rules": {
+      "b2s3c": "na",
+      "count_rule": "observer",
+      "resumed_log": "rlc1"
+    },
+    "slurm_job_id": "400600",
+    "tool_sha256": "d7f1b04d29b56b043fd985a069c3231f8f440bc51273b52d4d50ea288b12d4f6"
+  },
+  "readout_tool_sha256": "d7f1b04d29b56b043fd985a069c3231f8f440bc51273b52d4d50ea288b12d4f6",
+  "registered_observer": {
+    "name": "mixer_precal_observe.py",
+    "sha256": "bb2f322987fa6eb2e49159e6cc1447f5264036fc9cd84b3f4d59a60ffbc63710"
+  },
+  "rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "e0_seed": "exempt",
+    "resumed_log": "rlc1",
+    "seed_summary": "paired"
+  },
+  "rules_source": "decided-2026-12-09",
+  "runtime": {
+    "numpy": "2.2.6",
+    "python": "3.10.20",
+    "scipy": "1.15.3"
+  },
+  "schema": "mixer_b2_mixing_receipt/1",
+  "slurm_job_id": "402170",
+  "started_unix": 1796814735.0371575,
+  "tool": "mixer_b2_mixing/2 (2026-12-09 · decided rules)",
+  "tool_sha256": "df6a741b4a8c6f84ff54e0b4c8e2bbff9edc90898d718ab6040e10f994f2b5c0"
+}

@@ -1,0 +1,528 @@
+{
+  "arms": {
+    "B2S2C": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 15485863,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.9023548915973579,
+          "M_sd": 0.09617290661268271,
+          "S0": 0.18155359041997635,
+          "S0_over_SR": 3.476175909330071,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8100989734658797,
+          "M_sd": 0.11230525458792506,
+          "S0": 0.15114121526931745,
+          "S0_over_SR": 2.4235595574926734,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8156350922562282,
+          "M_sd": 0.07991421582408259,
+          "S0": 0.18956066358073817,
+          "S0_over_SR": 13.699335662895594,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "fresh",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S2U": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 15485863,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.9184420328355272,
+          "M_sd": 0.07496081667191942,
+          "S0": 0.18868177684760906,
+          "S0_over_SR": 3.612658090043937,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8532262301496472,
+          "M_sd": 0.08055017137845007,
+          "S0": 0.16868234710770433,
+          "S0_over_SR": 2.704832786905377,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8315886303194462,
+          "M_sd": 0.07965322056162791,
+          "S0": 0.1889346686056441,
+          "S0_over_SR": 13.654095711076964,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "fresh",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S3C": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 86028121,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.8934578288048171,
+          "M_sd": 0.08289932521295283,
+          "S0": 0.1769197082533534,
+          "S0_over_SR": 3.3874517507109716,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8071195085122924,
+          "M_sd": 0.10999986545031228,
+          "S0": 0.15044906363613128,
+          "S0_over_SR": 2.4124608594780157,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8192758643553628,
+          "M_sd": 0.08121109627967246,
+          "S0": 0.18363725668164146,
+          "S0_over_SR": 13.271257717578235,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "fresh",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S3U": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 86028121,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.9140168667370817,
+          "M_sd": 0.08248458864176812,
+          "S0": 0.1948571916567688,
+          "S0_over_SR": 3.730897713617689,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8640642812246712,
+          "M_sd": 0.09796967603661283,
+          "S0": 0.16790124492168312,
+          "S0_over_SR": 2.6923077607903165,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8368829986072833,
+          "M_sd": 0.07632845349293783,
+          "S0": 0.18413113762711142,
+          "S0_over_SR": 13.306949937270321,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "resumed",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S4C": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 104395301,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.9036702806390632,
+          "M_sd": 0.0810649561247516,
+          "S0": 0.17745553692237054,
+          "S0_over_SR": 3.3977111716701334,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8328903970340856,
+          "M_sd": 0.0983073713562139,
+          "S0": 0.1537007951860929,
+          "S0_over_SR": 2.4646025936983422,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8304139962413618,
+          "M_sd": 0.0853473771082502,
+          "S0": 0.18562583374066813,
+          "S0_over_SR": 13.41496994198463,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "resumed",
+      "ratio": 1.0,
+      "role": "C",
+      "seed": 104395301,
+      "status": "OK"
+    },
+    "B2S4U": {
+      "code": null,
+      "e0_binding": {
+        "arm_seed": 104395301,
+        "e0_case": "PRECAL_E0",
+        "e0_seed": 32452843,
+        "e0_t0_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+        "qualify": "registered_with_seed_aligned",
+        "seed_equal": false,
+        "seed_rule": "exempt"
+      },
+      "eligibility_code": "yes",
+      "eligible": true,
+      "grids": {
+        "12x12x3": {
+          "M_mean": 0.9303356599222745,
+          "M_sd": 0.07392642761277529,
+          "S0": 0.19009873395357946,
+          "S0_over_SR": 3.6397883282558845,
+          "SR": 0.052227964048852,
+          "qc_pass": true
+        },
+        "16x16x4": {
+          "M_mean": 0.8662096544163264,
+          "M_sd": 0.10446297986080717,
+          "S0": 0.16117972982524878,
+          "S0_over_SR": 2.584527813912374,
+          "SR": 0.062363317956040935,
+          "qc_pass": true
+        },
+        "8x8x2": {
+          "M_mean": 0.8489109416724802,
+          "M_sd": 0.08336513085520333,
+          "S0": 0.189821160829915,
+          "S0_over_SR": 13.718161505706668,
+          "SR": 0.013837215777854094,
+          "qc_pass": true
+        }
+      },
+      "kind": "resumed",
+      "ratio": 0.1,
+      "role": "U",
+      "seed": 104395301,
+      "status": "OK"
+    }
+  },
+  "decided_match": true,
+  "decided_note": "first author 2026-12-09 'all as recommended' (mixing_block README section 2), decided before any M value was computed or opened: Q1 e0-seed exempt with the qualifier (not a same-seed E0; the basis of the seed-field exemption goes with every M result sentence), Q2 seed-summary paired (per-seed C-U, mean and sd only; no interval, no category, no threshold for this auxiliary quantity), Q3 b2s3c na, resumed-log rlc1, count-rule observer (the rules of the 12-09 readout, job 400600)",
+  "decided_rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "e0_seed": "exempt",
+    "resumed_log": "rlc1",
+    "seed_summary": "paired"
+  },
+  "e0": {
+    "case": "PRECAL_E0",
+    "code": null,
+    "job": "366423",
+    "seed": 32452843,
+    "source": "folder",
+    "sr": {
+      "12x12x3": 0.052227964048852,
+      "16x16x4": 0.062363317956040935,
+      "8x8x2": 0.013837215777854094
+    },
+    "sr_receipt_match": true,
+    "status": "OK"
+  },
+  "grids": [
+    "16x16x4",
+    "12x12x3",
+    "8x8x2"
+  ],
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "limitations": [
+    "development data only; n = 3 seeds; frames are not added to the sample size",
+    "registered auxiliary quantity (ladder.md section 2): no threshold, no predicted direction and no category for M",
+    "M = (S0 - S)/(S0 - SR) per frame from the registered observer (mixing_summary): no clipping, not the theoretical Lacey denominator; S0 = the run's own t0 (frame 34); SR = the t0 of the existing E0 reference (PRECAL_E0, job 366423, seed 32452843, t0 step 1121000)",
+    "the E0 reference is not a same-seed E0: the existing E0 (job 366423) has seed 32452843 and the arms have other seeds; the registered observer requires the same seed (qualify_reference); the rule given at start is recorded (--e0-seed, or --decided = exempt); with exempt only the seed field was aligned, every other reference field was still checked by the registered function; basis of exempting the seed field: the registration names the existing E0 reference (ladder.md section 2) and that is the only existing E0; no same-seed E0 was run (first author's decision 2026-12-09)",
+    "the E0 observed phase counts (AM_P 136, AM_S 693, SE 99171) differ from the arms; SR is that E0 bed's value",
+    "a shared E0 for U and C does not make the E0 effect cancel (M depends on S0 and SR together)",
+    "M above 1 can occur (finite sample; SR comes from one reference bed); it is not an error",
+    "M absolute values are not compared across the three grids",
+    "frame SD is within-run variation, not seed uncertainty",
+    "qc (volume kept in the used cells) is reported per grid; a failing qc means a selected-cell M (whole-bed conclusion limited); qc is not a representativeness guarantee",
+    "resumed arms (B2S3U, B2S4U, B2S4C): the trajectory after the checkpoint comes from the resume job (amendment section 3); RLC-1 replaces the fresh-run log contract when --resumed-log rlc1",
+    "B2S3C read under the amendment section 5 choice given on the command line",
+    "gamma_AM/gamma_SE changes SE-AM, AM-AM and AM-wall adhesion together; not a coating effect"
+  ],
+  "not_in_this_report": [
+    "the two registered contact fractions and their n = 3 verdict (12-09 readout, job 400600)",
+    "auxiliary n = 4 analysis with the development seed 32452843 (registration section 3.3)",
+    "flight-state classification (fr.md section 1, registration section 3.4) — separate reader"
+  ],
+  "pairs": {
+    "B2S2": {
+      "grids": {
+        "12x12x3": {
+          "C_M_mean": 0.9023548915973579,
+          "C_S0": 0.18155359041997635,
+          "C_minus_U": -0.016087141238169234,
+          "C_qc_pass": true,
+          "SR": 0.052227964048852,
+          "U_M_mean": 0.9184420328355272,
+          "U_S0": 0.18868177684760906,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.053944000659533135,
+          "frame_mean_of_differences": -0.01608714123816927,
+          "sign": "negative"
+        },
+        "16x16x4": {
+          "C_M_mean": 0.8100989734658797,
+          "C_S0": 0.15114121526931745,
+          "C_minus_U": -0.04312725668376749,
+          "C_qc_pass": true,
+          "SR": 0.062363317956040935,
+          "U_M_mean": 0.8532262301496472,
+          "U_S0": 0.16868234710770433,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.056045689211721164,
+          "frame_mean_of_differences": -0.043127256683767524,
+          "sign": "negative"
+        },
+        "8x8x2": {
+          "C_M_mean": 0.8156350922562282,
+          "C_S0": 0.18956066358073817,
+          "C_minus_U": -0.015953538063217976,
+          "C_qc_pass": true,
+          "SR": 0.013837215777854094,
+          "U_M_mean": 0.8315886303194462,
+          "U_S0": 0.1889346686056441,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.054939951654717566,
+          "frame_mean_of_differences": -0.015953538063217854,
+          "sign": "negative"
+        }
+      },
+      "kinds": {
+        "C": "fresh",
+        "U": "fresh"
+      },
+      "same_id_type_radius": true,
+      "seed": 15485863,
+      "status": "OK"
+    },
+    "B2S3": {
+      "grids": {
+        "12x12x3": {
+          "C_M_mean": 0.8934578288048171,
+          "C_S0": 0.1769197082533534,
+          "C_minus_U": -0.020559037932264657,
+          "C_qc_pass": true,
+          "SR": 0.052227964048852,
+          "U_M_mean": 0.9140168667370817,
+          "U_S0": 0.1948571916567688,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.042951667779363864,
+          "frame_mean_of_differences": -0.020559037932264816,
+          "sign": "negative"
+        },
+        "16x16x4": {
+          "C_M_mean": 0.8071195085122924,
+          "C_S0": 0.15044906363613128,
+          "C_minus_U": -0.056944772712378744,
+          "C_qc_pass": true,
+          "SR": 0.062363317956040935,
+          "U_M_mean": 0.8640642812246712,
+          "U_S0": 0.16790124492168312,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.042450999211622195,
+          "frame_mean_of_differences": -0.05694477271237892,
+          "sign": "negative"
+        },
+        "8x8x2": {
+          "C_M_mean": 0.8192758643553628,
+          "C_S0": 0.18363725668164146,
+          "C_minus_U": -0.01760713425192051,
+          "C_qc_pass": true,
+          "SR": 0.013837215777854094,
+          "U_M_mean": 0.8368829986072833,
+          "U_S0": 0.18413113762711142,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.06320841618933891,
+          "frame_mean_of_differences": -0.01760713425192036,
+          "sign": "negative"
+        }
+      },
+      "kinds": {
+        "C": "fresh",
+        "U": "resumed"
+      },
+      "same_id_type_radius": true,
+      "seed": 86028121,
+      "status": "OK"
+    },
+    "B2S4": {
+      "grids": {
+        "12x12x3": {
+          "C_M_mean": 0.9036702806390632,
+          "C_S0": 0.17745553692237054,
+          "C_minus_U": -0.026665379283211332,
+          "C_qc_pass": true,
+          "SR": 0.052227964048852,
+          "U_M_mean": 0.9303356599222745,
+          "U_S0": 0.19009873395357946,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.042765138299224945,
+          "frame_mean_of_differences": -0.026665379283211544,
+          "sign": "negative"
+        },
+        "16x16x4": {
+          "C_M_mean": 0.8328903970340856,
+          "C_S0": 0.1537007951860929,
+          "C_minus_U": -0.03331925738224073,
+          "C_qc_pass": true,
+          "SR": 0.062363317956040935,
+          "U_M_mean": 0.8662096544163264,
+          "U_S0": 0.16117972982524878,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.04568364317932877,
+          "frame_mean_of_differences": -0.0333192573822408,
+          "sign": "negative"
+        },
+        "8x8x2": {
+          "C_M_mean": 0.8304139962413618,
+          "C_S0": 0.18562583374066813,
+          "C_minus_U": -0.01849694543111835,
+          "C_qc_pass": true,
+          "SR": 0.013837215777854094,
+          "U_M_mean": 0.8489109416724802,
+          "U_S0": 0.189821160829915,
+          "U_qc_pass": true,
+          "frame_diff_sd": 0.06089017303866426,
+          "frame_mean_of_differences": -0.01849694543111833,
+          "sign": "negative"
+        }
+      },
+      "kinds": {
+        "C": "resumed",
+        "U": "resumed"
+      },
+      "same_id_type_radius": true,
+      "seed": 104395301,
+      "status": "OK"
+    }
+  },
+  "pairs_valid": 3,
+  "registration": {
+    "amendment": "docs/reviews/mixer_b2_multiseed_20261202/amendment_resume_draft_20261208.md",
+    "prereg": "docs/reviews/mixer_b2_multiseed_20261202/preregistration.md",
+    "readable_copy": "docs/reviews/mixer_b2_multiseed_20261202/preregistration_redecoded_20261208.md",
+    "readout": "docs/data/mixer_b2_readout_400600_20261209/README.md",
+    "reference_variance": "docs/reviews/mixer_b2_prereg_20261124/registration.md (E0 gives the per-grid reference variance of M)",
+    "rule_text": "docs/reviews/mixer_b2_prereg_20261124/ladder.md section 2 (row: mixing index M)"
+  },
+  "rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "e0_seed": "exempt",
+    "resumed_log": "rlc1",
+    "seed_summary": "paired"
+  },
+  "rules_source": "decided-2026-12-09",
+  "schema": "mixer_b2_mixing/1",
+  "seed_summary": {
+    "comparison": "0.10_to_1.00",
+    "metrics": {
+      "12x12x3": {
+        "seed_mean": -0.02110385281788174,
+        "seed_sd": 0.00531012217176653,
+        "seed_values": [
+          -0.016087141238169234,
+          -0.020559037932264657,
+          -0.026665379283211332
+        ]
+      },
+      "16x16x4": {
+        "seed_mean": -0.044463762259462324,
+        "seed_sd": 0.011869327235317261,
+        "seed_values": [
+          -0.04312725668376749,
+          -0.056944772712378744,
+          -0.03331925738224073
+        ]
+      },
+      "8x8x2": {
+        "seed_mean": -0.01735253924875228,
+        "seed_sd": 0.0012906758777869645,
+        "seed_values": [
+          -0.015953538063217976,
+          -0.01760713425192051,
+          -0.01849694543111835
+        ]
+      }
+    },
+    "note": "auxiliary quantity: no threshold, no predicted direction and no category; C-U is M(C) - M(U) of the same seed (unitless)",
+    "status": "THREE_SEED_PAIRS",
+    "valid_pairs": 3
+  }
+}

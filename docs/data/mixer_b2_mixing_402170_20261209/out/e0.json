@@ -1,0 +1,86 @@
+{
+  "archive_sha256": null,
+  "axis": "x",
+  "case": "PRECAL_E0",
+  "code": null,
+  "completion_log": {
+    "deck_comment_echo_error_lines": 1,
+    "insertion_reports": [
+      {
+        "fix": "ins",
+        "inserted": 100000,
+        "step": 1
+      }
+    ],
+    "last_thermo_step": 1121213,
+    "limitation": "completion log conditions only; not exitcode, MPI rank, host or same-execution certification; line forms are those of same-build logs, not yet of an actual first8 log",
+    "loop_procs": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "loop_steps": [
+      1,
+      560606,
+      560606,
+      0
+    ],
+    "rule": "native",
+    "status": "MATCH",
+    "thermo_endpoints": [
+      1,
+      560607,
+      1121213,
+      1121213
+    ],
+    "total_wall_time_banner": false
+  },
+  "counts": {
+    "initial_missing": 0,
+    "observed": {
+      "AM_P": 136,
+      "AM_S": 693,
+      "SE": 99171
+    },
+    "planned": {
+      "AM_P": 143,
+      "AM_S": 699,
+      "SE": 99158
+    }
+  },
+  "files": {
+    "deck_meta.json": "498b941c898ea963ae50d931dc1fb71e164f6b5082436f661d1a474ea8ae80d3",
+    "in.mixer": "8b588b24117ab77bf72d93662237268b401f714df8515d62ef7b964d01c6e718",
+    "log.liggghts": "26ec53c72a7c647de6769845962481161554cc7b98e9c853b3c5f205e34d956c",
+    "post/mix_1121000.liggghts": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea"
+  },
+  "folders_found": 1,
+  "job": "366423",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "n_min": 20,
+  "reasons": [],
+  "role": "E0",
+  "schema": "mixer_b2_mixing_e0/1",
+  "seed": 32452843,
+  "source": "folder",
+  "sr": {
+    "12x12x3": 0.052227964048852,
+    "16x16x4": 0.062363317956040935,
+    "8x8x2": 0.013837215777854094
+  },
+  "sr_receipt": {
+    "12x12x3": 0.052227964048852,
+    "16x16x4": 0.062363317956040935,
+    "8x8x2": 0.013837215777854094
+  },
+  "sr_receipt_match": true,
+  "sr_receipt_rel_diff": {
+    "12x12x3": 0.0,
+    "16x16x4": 0.0,
+    "8x8x2": 0.0
+  },
+  "status": "OK",
+  "t0_frame_sha256": "e30390648d2f2d6add0d972e0efe6d880d1341cd807ba99af0b506149c4d3cea",
+  "t0_step": 1121000
+}

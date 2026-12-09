@@ -1,0 +1,8 @@
+[1] SHA256SUMS: 9/9 OK
+[2] E0 job=366423 status=OK grids=3 max_sr_diff=0.000e+00
+[3] Arms 6/6 OK (readout_1209 bound 6/6, qc_pass 18/18): max_frame_diff=0.000e+00 max_mean_diff=2.220e-16 max_sd_diff=1.388e-17
+    grid=16x16x4 C-U=[-0.043127, -0.056945, -0.033319] mean=-0.044464 sd=0.011869
+    grid=12x12x3 C-U=[-0.016087, -0.020559, -0.026665] mean=-0.021104 sd=0.005310
+    grid=8x8x2   C-U=[-0.015954, -0.017607, -0.018497] mean=-0.017353 sd=0.001291
+[4] Seed summary 3/3 grids OK: max_cu_diff=2.220e-16 max_seed_mean_diff=1.110e-16 max_seed_sd_diff=1.102e-16
+ALL_CHECKS_PASSED
