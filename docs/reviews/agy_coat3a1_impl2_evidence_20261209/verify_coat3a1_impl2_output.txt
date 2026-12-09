@@ -1,0 +1,76 @@
+=== SECTION 1: TARGET FILES, HASHES & PREREG ALIGNMENT ===
+FILE scripts/coating_mpm_stage3a.py: bytes=150232 sz_ok=True sha256=e2783fb8578b0b7f8d096feb18d7e49aa915eb513ddb3bdbe4078e1241900a38 sha_ok=True
+FILE scripts/test_coating_stage3a1_adhesion.py: bytes=26187 sz_ok=True sha256=cc57f25eacb5b0b36e5bf1510ebbfa65f23bf168fe4de9b6125c0d92a591399a sha_ok=True
+FILE scripts/test_coating_stage3a0_amendment_and_contact.py: bytes=17012 sz_ok=True sha256=e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c sha_ok=True
+FILE docs/reviews/coating_stage3a1_prereg_draft_20261209.md: bytes=21095 sz_ok=True sha256=05a8f4679a208ae9e4f7aa46533daef9c4e4b609918778c42b5753285a3a5b54 sha_ok=True
+FILE docs/reviews/agy_coat3a1_impl2_request_20261209.md: bytes=4716 sz_ok=True sha256=a0158f054eefed138cd9cad81121c2eabb5daa8f1880d585d2964d7974379a90 sha_ok=True
+CODE_FILES_TO_HASH_COUNT=10
+CODE_HASH_LIST_HAS scripts/test_coating_stage3a0_amendment_and_contact.py: True
+CODE_HASH_LIST_HAS scripts/test_coating_stage3a1_adhesion.py: True
+CODE_HASH_LIST_HAS docs/reviews/coating_stage3a1_prereg_draft_20261209.md: True
+PREREG_V2_ALIGNMENT: has_impl2_status=True has_union_def=True has_new_driver_sha=True has_new_test_sha=True
+
+=== SECTION 2: R1 & R2 INDEPENDENT 11-ARM SPEC MATH, WORKER & CACHE-SKIP ===
+STAGE3A1_SPEC_COUNT=11
+SPEC S3A1_C36_MU50_W0_SC05        c=36 w*= 0e+00 sc/sy=0.5 n_sub=1(True) T_coh/dt=inf(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W1e4_SC05      c=36 w*= 1e-04 sc/sy=0.5 n_sub=3(True) T_coh/dt=26.502382(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W3e4_SC05      c=36 w*= 3e-04 sc/sy=0.5 n_sub=2(True) T_coh/dt=30.602314(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W1e3_SC05      c=36 w*= 1e-03 sc/sy=0.5 n_sub=1(True) T_coh/dt=27.935963(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W3e3_SC05      c=36 w*= 3e-03 sc/sy=0.5 n_sub=1(True) T_coh/dt=48.386508(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W1e2_SC05      c=36 w*= 1e-02 sc/sy=0.5 n_sub=1(True) T_coh/dt=88.341272(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W1e3_SC10      c=36 w*= 1e-03 sc/sy=1.0 n_sub=2(True) T_coh/dt=27.935963(True) dt_diff=0.00e+00
+SPEC S3A1_C36_MU50_W3e3_SC10      c=36 w*= 3e-03 sc/sy=1.0 n_sub=1(True) T_coh/dt=24.193254(True) dt_diff=0.00e+00
+SPEC S3A1_C18_MU50_W3e3_SC05      c=18 w*= 3e-03 sc/sy=0.5 n_sub=1(True) T_coh/dt=68.260931(True) dt_diff=0.00e+00
+SPEC S3A1_C24_MU50_W3e3_SC05      c=24 w*= 3e-03 sc/sy=0.5 n_sub=1(True) T_coh/dt=58.971340(True) dt_diff=0.00e+00
+SPEC S3A1_C24_MU50_W3e3_SC05_DT2  c=24 w*= 3e-03 sc/sy=0.5 n_sub=1(True) T_coh/dt=117.942680(True) dt_diff=0.00e+00
+R1_WORKER_3A1_W0: status=COMPLETE T_coh=None T_coh_over_dt_eff=None reg=coating_stage3a1_wad_sweep_v2_gs1_1b_20261209 scope=STAGE3A1_SINGLE_DISK_WAD_SWEEP_V2_GS1_1B
+R1_WORKER_3A0_W0: status=COMPLETE T_coh=None T_coh_over_dt_eff=None reg=coating_stage3a0_r3_20261207 scope=STAGE3A0_SINGLE_DISK_WAD0_BASELINE
+R2_WORKER_SC10_12C: sigma_c=0.040000 sc/sy=1.000 n_sub=3 dt_diff=0.00e+00 reg=coating_stage3a1_wad_sweep_v2_gs1_1b_20261209 scope=STAGE3A1_SINGLE_DISK_WAD_SWEEP_V2_GS1_1B
+R2_FAIL_CLOSED_NSUB: RuntimeError=True receipt_written=False msg=Spec/receipt n_sub mismatch for V_BAD_NSUB: 3 != 1
+R2_CACHE_EXACT_HIT: skipped=True
+R2_CACHE_MISMATCH sigma_c     : rejected=True false_skip=False
+R2_CACHE_MISMATCH w_ad        : rejected=True false_skip=False
+R2_CACHE_MISMATCH contact_mode: rejected=True false_skip=False
+R2_CACHE_MISMATCH n_sub       : rejected=True false_skip=False
+R2_CACHE_MISMATCH cells       : rejected=False false_skip=True
+R2_CACHE_MISMATCH mu          : rejected=False false_skip=True
+CLI_CHECK_STAGE3A1: rc=0 status=CHECK_STAGE3A1_OK n_arms=11 n_code_hashes=10 has_inf_nan=False w0_ratio=None min_ratio=24.193254
+
+=== SECTION 3: R3 FULL-CYCLE 12c HOLD_FREE READOUT & SEPARATION CLASSIFIER ===
+FULL12C W0_SC05  : st=COMPLETE cat=SEPARATED def=compressive_am_nodes_union_active_cohesive_particles end=(0.0000,0.0000,0.0000) med=(0.0000,0.0000,0.0000) comp_eps=0.0000 gap_eps=10.3911 Lc_th_diff=0.00e+00 Lc_jn_hf=0.000000 GL=True Gth=True id_res=1.06e-16 Dcoh=0.0000e+00 jbn=0.00e+00 reg=coating_stage3a0_r3_20261207
+FULL12C W3e3_SC05: st=COMPLETE cat=ATTACHED  def=compressive_am_nodes_union_active_cohesive_particles end=(14.9110,14.9110,16.2085) med=(14.9111,14.9111,16.2086) comp_eps=14.9110 gap_eps=17.8793 Lc_th_diff=0.00e+00 Lc_jn_hf=0.042357 GL=True Gth=False id_res=1.85e-16 Dcoh=6.6664e-09 jbn=0.00e+00 reg=coating_stage3a1_wad_sweep_v2_gs1_1b_20261209
+FULL12C W3e3_SC10: st=COMPLETE cat=ATTACHED  def=compressive_am_nodes_union_active_cohesive_particles end=(14.9479,14.9479,16.1144) med=(14.9480,14.9480,16.1147) comp_eps=14.9479 gap_eps=17.9524 Lc_th_diff=0.00e+00 Lc_jn_hf=0.060656 GL=True Gth=False id_res=1.97e-16 Dcoh=9.3171e-10 jbn=0.00e+00 reg=coating_stage3a1_wad_sweep_v2_gs1_1b_20261209
+FULL12C W1e2_SC05: st=COMPLETE cat=ATTACHED  def=compressive_am_nodes_union_active_cohesive_particles end=(12.9690,12.9690,12.9690) med=(12.9691,12.9691,12.9691) comp_eps=3.1622 gap_eps=17.8617 Lc_th_diff=6.94e-18 Lc_jn_hf=0.035958 GL=True Gth=False id_res=1.71e-16 Dcoh=0.0000e+00 jbn=0.00e+00 reg=coating_stage3a1_wad_sweep_v2_gs1_1b_20261209
+SEP_CASE pure_tension            : cat=ATTACHED sep_step=None exit_step=None
+SEP_CASE zero_cross_intact       : cat=ATTACHED sep_step=None exit_step=None
+SEP_CASE all_ruptured            : cat=SEPARATED sep_step=2 exit_step=None
+SEP_CASE legacy_3a0_no_coh_keys  : cat=SEPARATED sep_step=2 exit_step=None
+SEP_CASE domain_exit_hf          : cat=DOMAIN_EXIT sep_step=1 exit_step=2
+
+=== SECTION 4: R4 GATE_GL, STAGE3A1 SUITE EVALUATOR & COUNTEREXAMPLES ===
+GATE_GL ok                : pass=True ma=True ba=True
+GATE_GL d_coh_sign_false  : pass=False ma=False ba=True
+GATE_GL cum_D_coh_neg     : pass=False ma=False ba=True
+GATE_GL id_res_gt_1e12    : pass=False ma=True ba=False
+GATE_GL id_res_nan        : pass=False ma=True ba=False
+SUITE_EMPTY: verdict=3A1_HOLD missing=11
+SUITE_PASS: verdict=3A1_PASS all_gates=True
+LAMBDA_DUAL_W3E3: L_jn=0.14400000 diff=0.00e+00 L_th=0.15840000 diff=0.00e+00 ratio=1.100000
+SUITE_SC10_FORGERY: verdict=3A1_HOLD G1-SIGMA=False
+SUITE_ALL_SEPARATED: verdict=3A1_EXTEND_UPPER_SWEEP_NEEDED G1-MONO=False
+P2_01_W0_MISSING_THETA: allow_nan_crash=True w0_th=inf
+P2_01_W0_NONE_THETA: exc=TypeError
+P2_02_FORGED_RECEIPTS: verdict=3A1_PASS all_gates=True
+P3_01_CAT_FLIP_MONO: verdict=3A1_PASS G1-MONO=True
+CLI_EVALUATE_STAGE3A1_EMPTY: rc=0 verdict=3A1_HOLD missing=11
+P3_03_3A0_36C_BASE: ke/etot=8.234887e-04 Lam_jn_per_Wstar_etot=47.2239 Lam_jn_per_Wstar_el=47.2629
+
+=== SECTION 5: R5 INPUT GUARDS & BIT-EXACT W_ad=0 NON-REGRESSION ===
+GUARD step_wad_neg  : raised ValueError
+GUARD step_sc_zero  : raised ValueError
+GUARD step_sc_neg   : raised ValueError
+GUARD trac_wad_neg  : raised ValueError
+GUARD trac_sc_zero  : raised ValueError
+GUARD step_wad_nan  : NO_ERROR t_n=nan e_coh=nan d_coh=nan
+GUARD step_sc_nan   : NO_ERROR t_n=nan e_coh=nan d_coh=nan
+NONREG_12C_600: sha256=d786174641f064e41834d12bc2b2d3920d3fd570bc2404d079bc38b7bc716f57 match_afd05b631=True I_pinch=0.1279093560967886

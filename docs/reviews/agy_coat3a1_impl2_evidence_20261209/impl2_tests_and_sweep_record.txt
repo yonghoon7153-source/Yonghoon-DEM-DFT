@@ -1,0 +1,41 @@
+=== COAT3A1-IMPL2-1209 UNIT TESTS, TESTS-FIRST & 8-ARM 12c SWEEP RECORD ===
+(Deterministic text record of direct local CPU reproductions; wall-clock durations omitted.)
+
+1. ALL 3 TEST SUITES AT REVIEW PIN (66408c2a8a56de13b5d78bf757a73a40fe98f832, -W default, 6 thread env vars = 1):
+- scripts/test_coating_stage3a1_adhesion.py: rc=0, Ran 13 tests -> OK, warnings=0
+- scripts/test_coating_stage3a0_amendment_and_contact.py: rc=0, Ran 11 tests -> OK, warnings=0
+- scripts/test_coating_mpm_stage3a.py: rc=0, Ran 18 tests -> OK, warnings=0
+- Total: 42/42 OK, warnings=0
+
+2. TESTS-FIRST COMMIT VERIFICATION (16dc27da0, prior to 66408c2a8 fixes, -W default):
+- Command: python -W default -m unittest -v scripts/test_coating_stage3a1_adhesion.py
+- Result: rc=1, Ran 13 tests -> FAILED (failures=5, errors=1)
+  - FAIL: test_P1_01_and_P1_02_worker_wad0_json_and_sigma_c_forwarding
+  - FAIL: test_P1_03_and_P2_03_full_cycle_12c_hold_free_theta_react_and_release_blade
+  - FAIL: test_P2_01_pure_tension_attached_not_separated
+  - FAIL: test_P2_02_gate_gl_adhesion_and_stage3a1_suite_evaluator
+  - FAIL: test_T_AD1_wad_zero_bit_exact_active_contact
+  - ERROR: test_P3_01_and_P3_02_input_guards_and_provenance_hashes
+
+3. UPSTREAM BASELINE BIT-EXACT CHECK (afd05b6315a028ad68cbb7a9ecd34b26ff18227c vs HEAD):
+- Config: Arm A, cells=12, dt_nominal=dt_cfl(12), mu=0.5, w_ad=0.0, n_steps_override=600, contact_mode=legacy_node
+- UPSTREAM_AFD05B631: final_state_sha256=d786174641f064e41834d12bc2b2d3920d3fd570bc2404d079bc38b7bc716f57 I_pinch=0.1279093560967886
+- HEAD_66408C2A8    : final_state_sha256=d786174641f064e41834d12bc2b2d3920d3fd570bc2404d079bc38b7bc716f57 I_pinch=0.1279093560967886
+- Bit-exact match: True
+
+4. FULL-CYCLE 12c 8-ARM DIAGNOSTIC SWEEP (Arm A, cells=12, dt_nominal=dt_cfl(12), mu=0.5, legacy_node):
+arm        status    cat       nsub  th_end(h/e/d)_deg        th_med(h/e/d)_deg        comp_eps  gap_eps  Lc_th_hf   gate_GL  id_res    cum_D_coh    min_j_bn
+W0_SC05    COMPLETE  SEPARATED    1  ( 0.00,  0.00,  0.00)    ( 0.00,  0.00,  0.00)       0.00    10.39   0.00000    True     1.06e-16  0.000e+00    0.00e+00
+W1e4_SC05  COMPLETE  SEPARATED    4  ( 0.00,  0.00,  0.00)    ( 0.00,  0.00,  0.00)       0.00     0.00   0.00000    True     1.29e-16  8.482e-09    0.00e+00
+W3e4_SC05  COMPLETE  ATTACHED     3  (14.86, 14.86, 16.21)    (14.86, 14.86, 16.21)      14.86    16.45   0.04668    True     1.60e-16  2.146e-08    0.00e+00
+W1e3_SC05  COMPLETE  ATTACHED     2  (14.90, 14.90, 16.24)    (14.90, 14.90, 16.24)      14.90    17.90   0.04682    True     1.75e-16  3.121e-08    0.00e+00
+W1e3_SC10  COMPLETE  ATTACHED     3  (14.96, 14.96, 16.16)    (14.96, 14.96, 16.16)      14.96    17.99   0.04700    True     1.82e-16  1.414e-08    0.00e+00
+W3e3_SC05  COMPLETE  ATTACHED     1  (14.91, 14.91, 16.21)    (14.91, 14.91, 16.21)      14.91    17.88   0.04684    True     1.85e-16  6.666e-09    0.00e+00
+W3e3_SC10  COMPLETE  ATTACHED     2  (14.95, 14.95, 16.11)    (14.95, 14.95, 16.11)      14.95    17.95   0.04696    True     1.97e-16  9.317e-10    0.00e+00
+W1e2_SC05  COMPLETE  ATTACHED     1  (12.97, 12.97, 12.97)    (12.97, 12.97, 12.97)       3.16    17.86   0.04074    True     1.71e-16  0.000e+00    0.00e+00
+
+- 12c SC05 vs SC10 sensitivity:
+  - W1e3: cat=(ATTACHED, ATTACHED), |d_end|=0.059 deg, |d_med|=0.059 deg (<= 2.0 deg)
+  - W3e3: cat=(ATTACHED, ATTACHED), |d_end|=0.037 deg, |d_med|=0.037 deg (<= 2.0 deg)
+- 12c W* monotonicity diagnostic (P2-03 pre-run risk):
+  - W3e3 -> W1e2 step: -1.94 deg (eps_half, eps), -3.24 deg (eps_double), driven by K_coh = 2.5*sigma_c^2/W_ad softening lifting rim off legacy_node compressive grid halo (comp_eps: 14.91 -> 3.16 deg) onto narrower dOmega_0 particle support (12.97 deg), while theta_gap_end remains unchanged (17.88 vs 17.86 deg) and cum_D_coh == 0.0.
