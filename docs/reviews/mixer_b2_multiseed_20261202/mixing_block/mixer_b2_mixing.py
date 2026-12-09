@@ -1,6 +1,7 @@
 # mixer_b2_mixing.py — 믹서 B2 다중 시드 · 따로 등록된 보고 "혼합지수 M (세 격자)" (ibb · partition cpu · qos cpu-60 · 개발 자료)
 #   bash ~/mixer_b2_mixing_20261209/mb2mix.sh check        읽기만 — 여섯 팔 · E0 기준 · 관측기 아홉 파일 · 판독 도구 · 환경 · 큐 · 공간
-#   bash ~/mixer_b2_mixing_20261209/mb2mix.sh start --e0-seed exempt --seed-summary paired --b2s3c na --resumed-log rlc1 --count-rule observer
+#   bash ~/mixer_b2_mixing_20261209/mb2mix.sh start --decided    1저자 12-09 "다 권고대로" = exempt · paired · na · rlc1 · observer (GO 뒤에만)
+#        (같은 규칙의 긴 꼴: start --e0-seed exempt --seed-summary paired --b2s3c na --resumed-log rlc1 --count-rule observer)
 #   bash ~/mixer_b2_mixing_20261209/mb2mix.sh status       잡 상태 · 끝난 팔 수 (값 없음)
 #   bash ~/mixer_b2_mixing_20261209/mb2mix.sh show         끝난 뒤 — 완료 줄 · 출력 sha256 · out.tgz (값 없음)
 #   bash ~/mixer_b2_mixing_20261209/mb2mix.sh selfcheck    데이터 없이 — 판독 도구 · 관측기 · PRECAL_R1_B2 / PRECAL_E0 결속 · 시드 규칙
@@ -25,6 +26,12 @@ unchanged (_load, qualify_reference, _metrics).  Two things are new:
      is still checked by the registered function.
   2. the M read is bound to the 12-09 readout (job 400600): the same frame manifest, the same 101 frames, the same
      control files, ids/types/radii, phase counts and the same contact means.
+The five rules (--e0-seed, --seed-summary, --b2s3c, --resumed-log, --count-rule) have no default.  The first author
+decided them on 2026-12-09, before any M value was computed or opened ("all as recommended": exempt, paired, na, rlc1,
+observer — the last three are the rules of the 12-09 readout).  `start --decided` takes exactly that decision; an
+explicit rule flag next to --decided must say the same (else rules_conflict); without --decided the five flags stay
+required.  plan.json, start.json, receipt.json and mixing.json record where the rules came from (rules_source) and
+whether they equal the decision (decided_match).
 Screens only show completion lines, status codes and sha256 — never a value.  Outputs carry no server path.
 No automatic retry, no job cancel.
 """
@@ -50,7 +57,7 @@ import time
 import types
 import zlib
 
-TOOL = "mixer_b2_mixing/1 (2026-12-09)"
+TOOL = "mixer_b2_mixing/2 (2026-12-09 · decided rules)"
 HERE = Path(__file__).resolve().parent
 TOOL_PATH = Path(__file__).resolve()
 OBS_DIR = HERE / "observer"
@@ -78,6 +85,16 @@ N_MIN = 20
 RULES = (("e0_seed", ("refuse", "exempt")), ("seed_summary", ("values", "paired", "paired-t")),
          ("b2s3c", ("ga", "na")), ("resumed_log", ("none", "rlc1")), ("count_rule", ("observer", "registered3")))
 READOUT_RULES = ("b2s3c", "resumed_log", "count_rule")
+#  1저자 12-09 "다 권고대로" (mixing_block README §2): Q1 e0-seed exempt (+ 한정어) · Q2 seed-summary paired · Q3 b2s3c na ·
+#  resumed-log rlc1 · count-rule observer (= the 12-09 readout rules).  `start --decided` = exactly these; never a default.
+DECIDED = (("e0_seed", "exempt"), ("seed_summary", "paired"), ("b2s3c", "na"), ("resumed_log", "rlc1"),
+           ("count_rule", "observer"))
+DECIDED_SOURCE = "decided-2026-12-09"
+DECIDED_NOTE = ("first author 2026-12-09 'all as recommended' (mixing_block README section 2), decided before any M value "
+                "was computed or opened: Q1 e0-seed exempt with the qualifier (not a same-seed E0; the basis of the "
+                "seed-field exemption goes with every M result sentence), Q2 seed-summary paired (per-seed C-U, mean and "
+                "sd only; no interval, no category, no threshold for this auxiliary quantity), Q3 b2s3c na, resumed-log "
+                "rlc1, count-rule observer (the rules of the 12-09 readout, job 400600)")
 SR_REL_TOL = 1e-12
 LIMITATIONS = [
     "development data only; n = 3 seeds; frames are not added to the sample size",
@@ -85,9 +102,11 @@ LIMITATIONS = [
     "M = (S0 - S)/(S0 - SR) per frame from the registered observer (mixing_summary): no clipping, not the theoretical "
     "Lacey denominator; S0 = the run's own t0 (frame 34); SR = the t0 of the existing E0 reference (PRECAL_E0, job 366423, "
     "seed 32452843, t0 step 1121000)",
-    "the E0 reference has another seed than the arms; the registered observer requires the same seed; the rule given on "
-    "the command line is recorded (--e0-seed); with exempt only the seed field was aligned, every other reference field was "
-    "still checked by the registered function",
+    "the E0 reference is not a same-seed E0: the existing E0 (job 366423) has seed 32452843 and the arms have other seeds; "
+    "the registered observer requires the same seed (qualify_reference); the rule given at start is recorded (--e0-seed, "
+    "or --decided = exempt); with exempt only the seed field was aligned, every other reference field was still checked "
+    "by the registered function; basis of exempting the seed field: the registration names the existing E0 reference "
+    "(ladder.md section 2) and that is the only existing E0; no same-seed E0 was run (first author's decision 2026-12-09)",
     "the E0 observed phase counts (AM_P 136, AM_S 693, SE 99171) differ from the arms; SR is that E0 bed's value",
     "a shared E0 for U and C does not make the E0 effect cancel (M depends on S0 and SR together)",
     "M above 1 can occur (finite sample; SR comes from one reference bed); it is not an error",
@@ -737,7 +756,7 @@ def run_check(prof, search_root, e0_root, quiet=False):
         say("CHECK_DISK free_gb=%d need_gb=%d" % (free // 1024 ** 3, max(need_b // 1024 ** 3, 1)))
         say("CHECK_RULES e0-seed: refuse = registered observer rule (E0 seed must equal the arm seed, the six arms stop) "
             "· exempt = existing E0 with only the seed field aligned · seed-summary: values | paired | paired-t · "
-            "b2s3c, resumed-log, count-rule = the 12-08 readout rules")
+            "b2s3c, resumed-log, count-rule = the 12-08 readout rules · --decided = the first author's 2026-12-09 rules")
     return facts, problems, env, queue, obs, e0
 
 
@@ -751,6 +770,33 @@ def rules_hint():
     return " ".join("--%s <%s>" % (k.replace("_", "-"), "|".join(v)) for k, v in RULES)
 
 
+def decided_flags():
+    return " ".join("--%s %s" % (k.replace("_", "-"), v) for k, v in DECIDED)
+
+
+def rules_provenance(rules, source):
+    """Where the five rules of an attempt came from (--decided or the command line) and whether they equal the first
+    author's 2026-12-09 decision — recorded in plan.json, start.json, receipt.json and mixing.json."""
+    return dict(rules_source=source, decided_match=dict(rules) == dict(DECIDED), decided_rules=dict(DECIDED),
+                decided_note=DECIDED_NOTE)
+
+
+def decided_rules(given, prof):
+    """start --decided: the decided five; an explicit flag next to it must say the same; the three readout rules must be
+    the rules of the 12-09 readout this report is bound to (profile readout_receipt)."""
+    dec = dict(DECIDED)
+    bad = ["--%s %s (decided %s)" % (k.replace("_", "-"), v, dec[k]) for k, v in given.items()
+           if v is not None and not v == dec[k]]
+    if bad:
+        raise MixStop("--decided fixes the first author's 2026-12-09 rules; the command line also gives " + ", ".join(bad)
+                      + " — drop --decided or the other flag", "rules_conflict")
+    rr = (prof.get("readout_receipt") or {}).get("rules")
+    if not rr == {k: dec[k] for k in READOUT_RULES}:
+        raise MixStop("the decided b2s3c / resumed-log / count-rule are not the rules of the 12-09 readout in this profile "
+                      "— the decision is bound to that readout", "rules_decided")
+    return dec
+
+
 def cmd_check(args):
     prof = PROF
     say("[mb2mix] check — %s · profile %s (reads only)" % (TOOL, prof["_label"]))
@@ -762,7 +808,8 @@ def cmd_check(args):
         stop_lines(problems)
         return 2
     say("CHECK_OK arms=%d e0=%s" % (len(facts), e0["source"]))
-    say("next = bash ~/%s/mb2mix.sh start %s" % (HERE.name, rules_hint()))
+    say("next (only after the first author's GO; rules decided 2026-12-09) = bash ~/%s/mb2mix.sh start --decided" % HERE.name)
+    say("  --decided = %s   (the same rules written out; flags without --decided: %s)" % (decided_flags(), rules_hint()))
     return 0
 
 
@@ -802,6 +849,14 @@ def cmd_start(args):
     prof = PROF
     say("[mb2mix] start — %s · profile %s" % (TOOL, prof["_label"]))
     rules = {k: getattr(args, k) for k, _ in RULES}
+    source = "command_line"
+    if args.decided:
+        try:
+            rules = decided_rules(rules, prof)
+        except MixStop as exc:
+            stop_lines([(exc.code, str(exc))])
+            return 2
+        source = DECIDED_SOURCE
     miss = [k for k, v in rules.items() if v is None]
     if miss:
         stop_lines([("rules_missing", "decide before the report opens any value: --%s" % " --".join(
@@ -833,7 +888,7 @@ def cmd_start(args):
     run.mkdir()
     plan = dict(schema="mixer_b2_mixing_plan/1", tool=TOOL, tool_sha256=sha_file(TOOL_PATH), readout_tool_sha256=RB_SHA256,
                 profile_label=prof["_label"], rules=rules, attempt=attempt, created_unix=time.time(),
-                python=sys.executable, cpus=CPUS,
+                python=sys.executable, cpus=CPUS, **rules_provenance(rules, source),
                 arms={a: dict(run=str(facts[a]["run"]), ctx=str(facts[a]["ctx"]), coll=str(facts[a]["coll"]),
                               pointer_sha256=facts[a]["pointer_sha256"], source=facts[a]["source"],
                               original_bundle=facts[a]["original_bundle"]) for a in ORDER},
@@ -859,10 +914,12 @@ def cmd_start(args):
     jid = m.group(1)
     shape = [a for a in argv if a.startswith("--") and not a.startswith(("--chdir", "--output", "--error"))]
     (run / "start.json").write_text(json.dumps(dict(tool=TOOL, job_id=jid, rules=rules, attempt=attempt,
-                                                    previous_attempts=prev, argv_shape=shape,
-                                                    submitted_unix=time.time()), indent=2, sort_keys=True) + "\n",
+                                                    previous_attempts=prev, argv_shape=shape, submitted_unix=time.time(),
+                                                    **rules_provenance(rules, source)), indent=2, sort_keys=True) + "\n",
                                     encoding="utf-8")
-    say("START_OK job=%s run=%s rules=%s" % (jid, R.show(run), ",".join("%s:%s" % (k, rules[k]) for k, _ in RULES)))
+    say("START_OK job=%s run=%s rules=%s source=%s decided=%s" % (
+        jid, R.show(run), ",".join("%s:%s" % (k, rules[k]) for k, _ in RULES), source,
+        "yes" if rules == dict(DECIDED) else "no"))
     say("next = bash ~/%s/mb2mix.sh status   ·   after it ends: bash ~/%s/mb2mix.sh show" % (HERE.name, HERE.name))
     return 0
 
@@ -957,6 +1014,12 @@ def cmd_selfcheck(args):
         e0["case"], e0["job"], RR["seed"], e0["t0_step"], e0["dump_every"]))
     say("SELFCHECK_E0_SEED registered=refuses %d/%d arm-seed bindings · exempt=passes %d/%d (the rule --e0-seed decides)" % (
         refused, 2 * len(seeds), passed, 2 * len(seeds)))
+    allowed = dict(RULES)
+    need(sorted(k for k, _ in DECIDED) == sorted(allowed) and all(v in allowed[k] for k, v in DECIDED),
+         "the decided rules are not one allowed value per rule", "rules_decided")
+    decided_rules({k: None for k in allowed}, prof)
+    say("SELFCHECK_DECIDED source=%s rules=%s readout_rules_1209=same" % (
+        DECIDED_SOURCE, ",".join("%s:%s" % (k, v) for k, v in DECIDED)))
     say("SELFCHECK_OK")
     return 0
 
@@ -1133,7 +1196,7 @@ def pair_m(uj, cj):
     return out
 
 
-def aggregate_m(prof, arm_jsons, e0j, rules):
+def aggregate_m(prof, arm_jsons, e0j, rules, provenance=None):
     R = RB
     rrules = {k: rules[k] for k in READOUT_RULES}
     arms = {}
@@ -1148,7 +1211,7 @@ def aggregate_m(prof, arm_jsons, e0j, rules):
                        eligibility_code=why, kind=prof["arms"][a]["kind"], role=prof["arms"][a]["role"],
                        seed=prof["arms"][a]["seed"], ratio=prof["arms"][a]["ratio"], grids=grids,
                        e0_binding=(aj or {}).get("e0_binding"))
-    out = dict(schema="mixer_b2_mixing/1", label="DEVELOPMENT_DATA_ONLY", rules=rules,
+    out = dict(schema="mixer_b2_mixing/1", label="DEVELOPMENT_DATA_ONLY", rules=rules, **(provenance or {}),
                e0=dict(status=e0j.get("status"), code=e0j.get("code"), source=e0j.get("source"), case=e0j.get("case"),
                        seed=e0j.get("seed"), job=prof["e0"]["job"], sr=e0j.get("sr"),
                        sr_receipt_match=e0j.get("sr_receipt_match")),
@@ -1285,11 +1348,12 @@ def cmd_job(args):
                 aj = read_json(outp)
                 say("MIX_ARM_DONE %s status=%s code=%s" % (a, aj["status"], aj.get("code") or "-"))
     arm_jsons = {a: read_json(run / "out" / "arms" / (a + ".json")) for a in ORDER}
-    put_m(R, run / "out" / "mixing.json", aggregate_m(prof, arm_jsons, e0j, plan["rules"]))
+    prov = rules_provenance(plan["rules"], plan.get("rules_source", "command_line"))
+    put_m(R, run / "out" / "mixing.json", aggregate_m(prof, arm_jsons, e0j, plan["rules"], prov))
     reg = prof["registered_observer"]
     receipt = dict(schema="mixer_b2_mixing_receipt/1", label="DEVELOPMENT_DATA_ONLY", tool=TOOL,
                    tool_sha256=sha_file(TOOL_PATH), readout_tool_sha256=sha_file(RB_PATH), profile_label=prof["_label"],
-                   rules=plan["rules"], attempt=plan["attempt"], slurm_job_id=jid, cpus=cpus, started_unix=t_start,
+                   rules=plan["rules"], **prov, attempt=plan["attempt"], slurm_job_id=jid, cpus=cpus, started_unix=t_start,
                    finished_unix=time.time(), runtime=R.env_versions(), observer_sha256=dict(obs._BOUND_DIGESTS),
                    registered_observer=dict(name=reg + ".py", sha256=prof["observer"][reg]),
                    e0=dict(status=e0j["status"], code=e0j.get("code"), source=e0j.get("source"), case=prof["e0"]["case"],
@@ -1329,6 +1393,9 @@ def main(argv=None):
     s = sub.add_parser("start")
     for k, _ in RULES:
         s.add_argument("--" + k.replace("_", "-"))
+    s.add_argument("--decided", action="store_true",
+                   help="the first author's 2026-12-09 rules: " + " ".join("--%s %s" % (k.replace("_", "-"), v)
+                                                                       for k, v in DECIDED))
     s.add_argument("--again", action="store_true")
     s.add_argument("--search-root")
     s.add_argument("--e0-root")

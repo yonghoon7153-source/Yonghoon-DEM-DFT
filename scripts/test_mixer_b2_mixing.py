@@ -26,7 +26,14 @@ Groups:
   U  an arm whose t0 is already uniform (S0 below SR) = UNDEFINED, its pair missing
   O  a changed observer module or readout tool: check and start stop
   Q  scheduler: same-name job, cpu-60 capacity, squeue failure, sbatch line, second start needs --again
-  X  real-mode selfcheck (no data): readout tool, observer, PRECAL_E0 recipe = committed E0 deck, seed rule
+  D  decided rules (first author 2026-12-09 "all as recommended" = exempt, paired, na, rlc1, observer): check names
+     `start --decided`; no flag at all is still rules_missing (the decision is not a default); --decided next to a
+     different explicit rule = rules_conflict; start --decided runs with exactly the decided five (paired = C-U per
+     seed, mean, sd, no interval) and records its source; an explicit flag that says the same is accepted; explicit
+     flags record decided_match; the tool's decided readout rules = the committed 12-09 receipt; a profile whose 12-09
+     readout rules differ refuses --decided (rules_decided)
+  X  real-mode selfcheck (no data): readout tool, observer, PRECAL_E0 recipe = committed E0 deck, seed rule,
+     decided rules
   K  embedded constants = committed records (E0 inventory and receipt, 12-09 readout arm files, readout tool sha)
   H  hygiene helpers: user name and home path scrubbed from reasons; an output carrying the home path is refused
 """
@@ -99,6 +106,11 @@ RESUME_CONTROL = ("in.resume", "resume_receipt.json", "log.resume.liggghts", "jo
 GOOD = ["--e0-seed", "exempt", "--seed-summary", "paired-t", "--b2s3c", "na", "--resumed-log", "rlc1",
         "--count-rule", "observer"]
 T_REG = 4.30265
+#  the first author's 2026-12-09 decision (mixing_block README section 2) — `start --decided` must mean exactly this
+DECIDED = ["--e0-seed", "exempt", "--seed-summary", "paired", "--b2s3c", "na", "--resumed-log", "rlc1",
+           "--count-rule", "observer"]
+DECIDED_RULES = dict(e0_seed="exempt", seed_summary="paired", b2s3c="na", resumed_log="rlc1", count_rule="observer")
+DECIDED_SOURCE = "decided-2026-12-09"
 
 RESULTS = []
 
@@ -660,6 +672,109 @@ def run_rules(R, tmp, block):
         and arms["B2S2U"]["status"] == "OK", None if mix is None else {a: arms[a]["code"] for a in ORDER})
 
 
+def newest_plan(fx):
+    """plan.json of the newest attempt folder (also an attempt whose sbatch was refused: it has no start.json)."""
+    runs = sorted(d for d in (fx.mtool / "runs").glob("*") if (d / "plan.json").is_file()) \
+        if (fx.mtool / "runs").is_dir() else []
+    return json.loads((runs[-1] / "plan.json").read_bytes()) if runs else {}
+
+
+def run_decided(R, tmp, block):
+    fx = scenario(tmp, "decided")
+    ins = R.install(fx, block)
+    check("D1 the check screen names the decided start line (start --decided = exempt, paired, na, rlc1, observer)",
+          "CHECK_OK arms=6 e0=folder" in ins.stdout and "mb2mix.sh start --decided" in ins.stdout
+          and " ".join(DECIDED) in ins.stdout, ins.stdout[-900:])
+    r = R.tool(fx, "start")
+    check("D2 no rule flag and no --decided: still refused (rules_missing) - the decision is not a default",
+          r.returncode == 2 and "STOP codes=rules_missing" in r.stdout and not sbatch_calls(fx), r.stdout[-400:])
+    r = R.tool(fx, "start", "--decided", "--seed-summary", "paired-t", "--count-rule", "registered3")
+    check("D3 --decided next to a different explicit rule: refused (rules_conflict) naming both flags; no sbatch, no "
+          "attempt folder", r.returncode == 2 and "STOP codes=rules_conflict" in r.stdout and "--seed-summary" in r.stdout
+          and "--count-rule" in r.stdout and not sbatch_calls(fx) and not (fx.mtool / "runs").exists(),
+          r.stdout[-500:] + r.stderr[-300:])
+    r = R.tool(fx, "start", "--decided")
+    run0 = latest_run(fx)
+    st = json.loads((run0 / "start.json").read_bytes()) if run0 is not None else {}
+    check("D4 start --decided submits once; start.json = the decided five, source decided-2026-12-09, decided_match",
+          r.returncode == 0 and "START_OK job=" in r.stdout and ("source=" + DECIDED_SOURCE) in r.stdout
+          and len(sbatch_calls(fx)) == 1 and st.get("rules") == DECIDED_RULES
+          and st.get("rules_source") == DECIDED_SOURCE and st.get("decided_match") is True,
+          r.stdout[-800:] + r.stderr[-800:])
+    mix, arms, e0j, run = load_out(fx)
+    ok = mix is not None and mix["rules"] == DECIDED_RULES and mix.get("rules_source") == DECIDED_SOURCE \
+        and mix.get("decided_match") is True and mix["seed_summary"]["status"] == "THREE_SEED_PAIRS" \
+        and e0j["status"] == "OK" and all(arms[a]["status"] == "OK" for a in ORDER)
+    if ok:
+        exp = {a: fx.expected_m(a) for a in ORDER}
+        for key in GRID_KEYS:
+            vals = [exp[f + "C"][key]["M_mean"] - exp[f + "U"][key]["M_mean"] for f in FAMILIES]
+            mean = math.fsum(vals) / 3
+            sd = math.sqrt(math.fsum((v - mean) ** 2 for v in vals) / 2)
+            m = mix["seed_summary"]["metrics"][key]
+            ok &= all(close(mix["pairs"][f]["grids"][key]["C_minus_U"], v) for f, v in zip(FAMILIES, vals))
+            ok &= close(m["seed_mean"], mean) and close(m["seed_sd"], sd)
+            ok &= not any(k in m for k in ("ci95", "ci95_exact_t", "t_registered", "df", "category"))
+        ok &= all(m_matches(fx, a, arms[a]) for a in ORDER)
+        ok &= all(arms[a]["e0_binding"]["seed_rule"] == "exempt" and arms[a]["e0_binding"]["seed_equal"] is False
+                  for a in ORDER)
+    check("D5 decided run: per-seed C-U, mean and sd (ddof 1) = recomputed here; no interval, no t, no category; "
+          "E0 seed exempt on every arm", ok, None if mix is None else mix["seed_summary"])
+    rec = json.loads((run / "out" / "receipt.json").read_bytes()) if run is not None and (
+        run / "out" / "receipt.json").is_file() else {}
+    lim = " ".join(mix["limitations"]) if mix is not None else ""
+    check("D6 receipt carries the decided rules and their source; the limitations carry the seed-exemption basis "
+          "(not a same-seed E0; the registration names the existing E0)", rec.get("rules") == DECIDED_RULES
+          and rec.get("rules_source") == DECIDED_SOURCE and rec.get("decided_match") is True
+          and "not a same-seed E0" in lim and "names the existing E0" in lim, (rec.get("rules"), lim[-600:]))
+    sh = R.tool(fx, "show")
+    stt = R.tool(fx, "status")
+    slurm_out = (run / "slurm.out").read_text(encoding="utf-8") if run is not None and (run / "slurm.out").is_file() \
+        else ""
+    screens = ins.stdout + r.stdout + slurm_out + sh.stdout + stt.stdout
+    leaks = numeric_leak(screens)
+    words = [w for w in VALUE_WORDS if w in screens]
+    check("D7 decided run: no decimal number and no value field name on any screen; show names summary=paired",
+          bool(slurm_out) and not leaks and not words
+          and "MIX_PAIRS valid=3 of=3 summary=paired aggregate=THREE_SEED_PAIRS" in sh.stdout,
+          (leaks[:5], words, sh.stdout[-400:]))
+    n0 = len(sbatch_calls(fx))
+    r = R.tool(fx, "start", "--again", "--decided", "--e0-seed", "exempt", FAKE_SBATCH_FAIL="1")
+    pl = newest_plan(fx)
+    check("D8 --decided next to an explicit flag that says the same is accepted (reaches sbatch; plan = the decided "
+          "five, source decided)", "rules_conflict" not in r.stdout and len(sbatch_calls(fx)) == n0 + 1
+          and pl.get("rules") == DECIDED_RULES and pl.get("rules_source") == DECIDED_SOURCE, r.stdout[-500:])
+    R.tool(fx, "start", "--again", *DECIDED, FAKE_SBATCH_FAIL="1")
+    pl = newest_plan(fx)
+    R.tool(fx, "start", "--again", *GOOD, FAKE_SBATCH_FAIL="1")
+    pl2 = newest_plan(fx)
+    check("D9 explicit flags: source command_line; decided_match true for the decided five, false for paired-t",
+          pl.get("rules") == DECIDED_RULES and pl.get("rules_source") == "command_line" and pl.get("decided_match") is True
+          and pl2.get("rules", {}).get("seed_summary") == "paired-t" and pl2.get("rules_source") == "command_line"
+          and pl2.get("decided_match") is False, (pl.get("rules_source"), pl.get("decided_match"),
+                                                  pl2.get("rules_source"), pl2.get("decided_match")))
+    spec = importlib.util.spec_from_file_location("mb2mix_tool_d", str(TOOL_SRC))
+    T = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(T)
+    dec = dict(getattr(T, "DECIDED", ()))
+    allowed = dict(T.RULES)
+    rr = json.loads((REPO / "docs/data/mixer_b2_readout_400600_20261209/out/receipt.json").read_bytes())
+    check("D10 the tool's decided rules = exempt, paired, na, rlc1, observer (each an allowed value); its three readout "
+          "rules = the embedded 12-09 readout receipt = the committed receipt of job 400600",
+          dec == DECIDED_RULES and all(v in allowed[k] for k, v in dec.items())
+          and {k: dec[k] for k in T.READOUT_RULES} == T.M_EMBEDDED["readout_receipt"]["rules"] == rr["rules"]
+          and getattr(T, "DECIDED_SOURCE", None) == DECIDED_SOURCE, dec)
+
+    def other_readout_rules(prof):
+        prof["readout_receipt"]["rules"] = dict(prof["readout_receipt"]["rules"], count_rule="registered3")
+    fx = scenario(tmp, "decided_rr", {"mprofile_hooks": [other_readout_rules]})
+    R.install(fx, block)
+    r = R.tool(fx, "start", "--decided")
+    check("D11 a profile whose 12-09 readout rules differ from the decided ones: start --decided refuses "
+          "(rules_decided), no sbatch", r.returncode == 2 and "STOP codes=rules_decided" in r.stdout
+          and not sbatch_calls(fx), r.stdout[-400:] + r.stderr[-300:])
+
+
 def run_e0(R, tmp, block):
     fx = scenario(tmp, "e0none", {"e0_folder": False})
     R.install(fx, block)
@@ -827,6 +942,9 @@ def run_selfcheck(R, tmp):
           "registered=refuses 6/6" in r.stdout and "exempt=passes 6/6" in r.stdout)
     check("X4 grids = the observer grids (16x16x4, 12x12x3, 8x8x2 · n_min 20 · axis x)",
           "SELFCHECK_GRIDS grids=16x16x4,12x12x3,8x8x2 n_min=20 axis=x observer=same" in r.stdout)
+    check("X5 selfcheck names the decided rules (source decided-2026-12-09) and finds their three readout rules equal "
+          "to the embedded 12-09 readout receipt", "SELFCHECK_DECIDED source=decided-2026-12-09 rules=e0_seed:exempt,"
+          "seed_summary:paired,b2s3c:na,resumed_log:rlc1,count_rule:observer readout_rules_1209=same" in r.stdout)
 
 
 def run_embedded():
@@ -915,7 +1033,7 @@ def run_hygiene(tmp):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--python", default=sys.executable, help="interpreter for the tool under test")
-    ap.add_argument("--only", default="", help="comma list of groups (B,G,R,E,F,U,O,Q,X,K,H)")
+    ap.add_argument("--only", default="", help="comma list of groups (B,G,R,D,E,F,U,O,Q,X,K,H)")
     a = ap.parse_args()
     only = set(x for x in a.only.split(",") if x)
     R = Runner(a.python)
@@ -931,7 +1049,8 @@ def main():
             b = R.build_block(block)
             check("T1 block generator writes a block", b.returncode == 0 and block.is_file(), b.stdout + b.stderr)
         groups = [("B", lambda: run_block(R, tmp, block)), ("G", lambda: run_good(R, tmp, block)),
-                  ("R", lambda: run_rules(R, tmp, block)), ("E", lambda: run_e0(R, tmp, block)),
+                  ("R", lambda: run_rules(R, tmp, block)), ("D", lambda: run_decided(R, tmp, block)),
+                  ("E", lambda: run_e0(R, tmp, block)),
                   ("F", lambda: run_binding(R, tmp, block)), ("U", lambda: run_undefined(R, tmp, block)),
                   ("O", lambda: run_observer(R, tmp, block)), ("Q", lambda: run_sched(R, tmp, block)),
                   ("X", lambda: run_selfcheck(R, tmp)), ("K", run_embedded), ("H", lambda: run_hygiene(tmp))]
