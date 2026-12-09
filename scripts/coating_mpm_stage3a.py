@@ -218,6 +218,275 @@ def rotate_points_about(pts: np.ndarray, origin: tuple[float, float] | np.ndarra
     return np.column_stack((rx, ry))
 
 
+ALPHA_B_COH = 0.2
+SIGMA_C_DEFAULT = 0.5 * SIGMA_Y
+SIGMA_C_ALT = 1.0 * SIGMA_Y
+COH_MIN_STEPS_PER_PERIOD = 20.0
+STAGE3A1_REGISTRATION = "coating_stage3a1_wad_sweep_v2_gs1_1b_20261209"
+STAGE3A1_STUDY_SCOPE = "STAGE3A1_SINGLE_DISK_WAD_SWEEP_V2_GS1_1B"
+
+
+def compute_boundary_set_and_area(cells: int) -> tuple[np.ndarray, np.ndarray]:
+    """Exact 4-neighbor integer-defect outer layer dOmega_0 of seed_single_disk_r3 (COAT3A1-P1-02, T_AD5).
+
+    Returns (boundary_mask, A_p) where sum(A_p) == 2*pi*R_SE and interior particles have A_p == 0.0.
+    Counts: 18c -> 100, 24c -> 132, 36c -> 200.
+    """
+    validate_lattice_cells(int(cells), require_common_100=False)
+    c = int(cells)
+    limit = 4 * c * c
+    coords = [
+        (j, l)
+        for j in range(-c, c)
+        for l in range(-c, c)
+        if (2 * j + 1) * (2 * j + 1) + (2 * l + 1) * (2 * l + 1) < limit
+    ]
+    coord_set = set(coords)
+    bmask = np.array(
+        [
+            any((j + dj, l + dl) not in coord_set for dj, dl in ((-1, 0), (1, 0), (0, -1), (0, 1)))
+            for (j, l) in coords
+        ],
+        dtype=bool,
+    )
+    n_b = int(np.sum(bmask))
+    if n_b <= 0:
+        raise ValueError(f"Empty boundary set for cells={cells}")
+    ap = np.zeros(len(coords), dtype=float)
+    ap[bmask] = (2.0 * math.pi * R_SE) / float(n_b)
+    return bmask, ap
+
+
+def compute_cohesive_timestep(
+    cells: int,
+    *,
+    w_ad: float,
+    sigma_c: float = SIGMA_C_DEFAULT,
+    dt_base: float | None = None,
+) -> dict[str, Any]:
+    """Compute global subdivided dt_eff = dt_base / n_sub ensuring T_coh / dt_eff >= 20 (COAT3A1-P1-02, R2-P3-02)."""
+    w_val = float(w_ad)
+    sc_val = float(sigma_c)
+    if w_val < 0.0:
+        raise ValueError(f"w_ad must be >= 0, got {w_val}")
+    dt_c = float(dt_base) if dt_base is not None else dt_cfl(int(cells))
+    if dt_c <= 0.0:
+        raise ValueError(f"dt_base must be > 0, got {dt_c}")
+    bmask, ap = compute_boundary_set_and_area(int(cells))
+    n_p = int(len(bmask))
+    n_b = int(np.sum(bmask))
+    m_p = math.pi * (R_SE * R_SE) / float(n_p)
+    a_p = (2.0 * math.pi * R_SE) / float(n_b)
+    if w_val == 0.0:
+        return {
+            "cells": int(cells),
+            "n_particles": n_p,
+            "n_boundary": n_b,
+            "m_p": m_p,
+            "A_p": a_p,
+            "w_ad": 0.0,
+            "sigma_c": sc_val,
+            "delta_c": None,
+            "delta_0": None,
+            "K_coh": 0.0,
+            "T_coh": math.inf,
+            "dt_base": dt_c,
+            "n_sub": 1,
+            "dt_eff": dt_c,
+            "T_coh_over_dt_eff": math.inf,
+        }
+    if sc_val <= 0.0:
+        raise ValueError(f"sigma_c must be > 0 when w_ad > 0, got {sc_val}")
+    delta_c = 2.0 * w_val / sc_val
+    delta_0 = ALPHA_B_COH * delta_c
+    k_coh = sc_val / delta_0  # = 2.5 * sigma_c^2 / w_ad
+    t_coh = 2.0 * math.pi * math.sqrt(m_p / (a_p * k_coh))
+    n_sub = max(1, int(math.ceil(COH_MIN_STEPS_PER_PERIOD * dt_c / t_coh)))
+    dt_eff = dt_c / float(n_sub)
+    ratio = t_coh / dt_eff
+    if ratio < COH_MIN_STEPS_PER_PERIOD - 1e-12:
+        raise ValueError(f"Cohesive stability violated: T_coh/dt_eff={ratio:.4f} < {COH_MIN_STEPS_PER_PERIOD}")
+    return {
+        "cells": int(cells),
+        "n_particles": n_p,
+        "n_boundary": n_b,
+        "m_p": m_p,
+        "A_p": a_p,
+        "w_ad": w_val,
+        "sigma_c": sc_val,
+        "delta_c": delta_c,
+        "delta_0": delta_0,
+        "K_coh": k_coh,
+        "T_coh": t_coh,
+        "dt_base": dt_c,
+        "n_sub": n_sub,
+        "dt_eff": dt_eff,
+        "T_coh_over_dt_eff": ratio,
+    }
+
+
+def _bilinear_traction_only(
+    delta_p: np.ndarray,
+    contacted: np.ndarray,
+    dmg: np.ndarray,
+    *,
+    w_ad: float,
+    sigma_c: float,
+) -> np.ndarray:
+    """Evaluate bilinear cohesive normal traction T_n(delta_p, D_p) without mutating history."""
+    t_n = np.zeros_like(delta_p, dtype=float)
+    if w_ad <= 0.0:
+        return t_n
+    delta_c = 2.0 * float(w_ad) / float(sigma_c)
+    delta_0 = ALPHA_B_COH * delta_c
+    k_coh = float(sigma_c) / delta_0
+    active = contacted & (delta_p > 0.0) & (dmg < 1.0)
+    if np.any(active):
+        t_n[active] = (1.0 - dmg[active]) * k_coh * delta_p[active]
+    return t_n
+
+
+def eval_bilinear_cohesive_step(
+    delta_p: np.ndarray,
+    ap: np.ndarray,
+    contacted: np.ndarray,
+    d_max: np.ndarray,
+    dmg: np.ndarray,
+    *,
+    w_ad: float,
+    sigma_c: float,
+) -> tuple[np.ndarray, float, float, np.ndarray, np.ndarray]:
+    """Update bilinear irreversible cohesive state (d_max, D_p) and compute T_n, E_coh, Delta D_coh >= 0 (C3-07)."""
+    d_max_new = np.asarray(d_max, dtype=float).copy()
+    dmg_new = np.asarray(dmg, dtype=float).copy()
+    t_n = np.zeros(len(delta_p), dtype=float)
+    if w_ad <= 0.0:
+        return t_n, 0.0, 0.0, d_max_new, dmg_new
+
+    w_val = float(w_ad)
+    sc_val = float(sigma_c)
+    delta_c = 2.0 * w_val / sc_val
+    delta_0 = ALPHA_B_COH * delta_c
+    k_coh = sc_val / delta_0
+
+    elig = contacted & (ap > 0.0) & (delta_p > 0.0)
+    d_coh_step = 0.0
+    if np.any(elig):
+        d_old = d_max_new[elig]
+        d_cur = delta_p[elig]
+        d_upd = np.maximum(d_old, d_cur)
+        d_max_new[elig] = d_upd
+
+        # Exact irreversible dissipation increment for origin-directed bilinear softening:
+        # Delta D_coh = A_p * (W_ad / (delta_c - delta_0)) * max(0, min(d_upd, delta_c) - max(d_old, delta_0))
+        lo = np.maximum(d_old, delta_0)
+        hi = np.minimum(d_upd, delta_c)
+        inc = np.maximum(0.0, hi - lo)
+        d_coh_step = float(np.sum(ap[elig] * (w_val / (delta_c - delta_0)) * inc))
+
+        # Exact secant damage D_p in [0, 1] (monotonically non-decreasing, permanent rupture at d_upd >= delta_c)
+        dmg_elig = dmg_new[elig].copy()
+        soft = (d_upd > delta_0) & (d_upd < delta_c)
+        if np.any(soft):
+            dmg_calc = (delta_c * (d_upd[soft] - delta_0)) / (d_upd[soft] * (delta_c - delta_0))
+            dmg_elig[soft] = np.maximum(dmg_elig[soft], np.clip(dmg_calc, 0.0, 1.0))
+        rup = d_upd >= delta_c
+        if np.any(rup):
+            dmg_elig[rup] = 1.0
+        dmg_new[elig] = dmg_elig
+
+    active = contacted & (ap > 0.0) & (delta_p > 0.0) & (dmg_new < 1.0)
+    e_coh = 0.0
+    if np.any(active):
+        stiff_eff = (1.0 - dmg_new[active]) * k_coh
+        t_n[active] = stiff_eff * delta_p[active]
+        e_coh = float(np.sum(ap[active] * 0.5 * stiff_eff * (delta_p[active] ** 2)))
+    return t_n, e_coh, d_coh_step, d_max_new, dmg_new
+
+
+def run_1dof_cohesive_pulloff(
+    *,
+    cells: int,
+    w_ad: float,
+    sigma_c: float,
+    dt_step: float,
+    v_pull: float = V_B,
+) -> dict[str, Any]:
+    """1-DOF coupled SE-spring boundary-particle symplectic Euler pull-off test (T_AD2, COAT3A1-R2-P2-01)."""
+    ts = compute_cohesive_timestep(int(cells), w_ad=float(w_ad), sigma_c=float(sigma_c), dt_base=float(dt_step))
+    m_p = float(ts["m_p"])
+    a_p = float(ts["A_p"])
+    w_val = float(w_ad)
+    sc_val = float(sigma_c)
+    dt = float(dt_step)
+    delta_c = 2.0 * w_val / sc_val
+    e_ps = E_MOD / (1.0 - NU * NU)
+    k_se = e_ps * a_p / R_SE
+    max_t = 2.0 * (delta_c + sc_val * R_SE / e_ps) / float(v_pull) + 0.05
+    n_max = int(math.ceil(max_t / dt))
+
+    d_cur = 0.0
+    v_cur = 0.0
+    t_cur = 0.0
+    d_max = np.array([0.0], dtype=float)
+    dmg = np.array([0.0], dtype=float)
+    ap_arr = np.array([a_p], dtype=float)
+    contacted = np.array([True], dtype=bool)
+    ke_work_per_area = 0.0
+    trap_per_area = 0.0
+    left_per_area = 0.0
+    cum_dcoh = 0.0
+    steps = 0
+
+    for _ in range(n_max):
+        t_cur += dt
+        y_p = float(v_pull) * t_cur
+        t_k_arr, _, _, d_max, dmg = eval_bilinear_cohesive_step(
+            np.array([d_cur], dtype=float), ap_arr, contacted, d_max, dmg, w_ad=w_val, sigma_c=sc_val
+        )
+        t_k = float(t_k_arr[0])
+        v_next = v_cur + ((k_se * (y_p - d_cur) - a_p * t_k) / m_p) * dt
+        d_next = d_cur + v_next * dt
+        if d_next < 0.0:
+            d_next = 0.0
+            v_next = 0.0
+        t_next_arr, _, dcoh_s, d_max, dmg = eval_bilinear_cohesive_step(
+            np.array([d_next], dtype=float), ap_arr, contacted, d_max, dmg, w_ad=w_val, sigma_c=sc_val
+        )
+        t_next = float(t_next_arr[0])
+        ke_work_per_area += t_k * 0.5 * (v_cur + v_next) * dt
+        trap_per_area += 0.5 * (t_k + t_next) * (d_next - d_cur)
+        left_per_area += t_k * (d_next - d_cur)
+        cum_dcoh += dcoh_s
+        d_cur = d_next
+        v_cur = v_next
+        steps += 1
+        if d_cur >= delta_c:
+            break
+
+    t_post_arr, _, _, d_max, dmg = eval_bilinear_cohesive_step(
+        np.array([delta_c * 1.1], dtype=float), ap_arr, contacted, d_max, dmg, w_ad=w_val, sigma_c=sc_val
+    )
+    return {
+        "cells": int(cells),
+        "w_ad": w_val,
+        "sigma_c": sc_val,
+        "dt_step": dt,
+        "T_coh_over_dt": float(ts["T_coh"]) / dt,
+        "steps": steps,
+        "ruptured": bool(d_cur >= delta_c and float(dmg[0]) == 1.0),
+        "D_end": float(dmg[0]),
+        "T_n_post_rupture": float(t_post_arr[0]),
+        "ke_work_per_area": ke_work_per_area,
+        "trap_work_per_area": trap_per_area,
+        "left_work_per_area": left_per_area,
+        "rel_err_ke_work": (ke_work_per_area - w_val) / w_val,
+        "rel_err_trap_quad": (trap_per_area - w_val) / w_val,
+        "rel_err_left": (left_per_area - w_val) / w_val,
+        "D_coh_per_area": cum_dcoh / a_p,
+    }
+
+
 def apply_adhesion_hook(
     xy: np.ndarray,
     mass: np.ndarray,
@@ -990,7 +1259,36 @@ def evaluate_gc_ladder_posthoc(
 
 
 def evaluate_contact_cal_6arms(arm_results_cc: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Evaluate 6-arm GS-1(1a) contact calibration results (COAT3A1-P2-04: requires all 6 arms status == COMPLETE)."""
+    """Evaluate 6-arm GS-1(1a) contact calibration results (COAT3A1-P2-04 & R2-P3-02: missing-key HOLD guard)."""
+    required_ids = [
+        f"CC_A_C{c:02d}_{mtag}_DT36"
+        for c in (18, 24, 36)
+        for mtag in ("MU00", "MU50")
+    ]
+    missing_arms = [aid for aid in required_ids if aid not in arm_results_cc]
+    if missing_arms:
+        return {
+            "registration": "coating_stage3a1_precheck_contact_cal_20261209",
+            "label": LABEL,
+            "study_scope": "STAGE3A1_PRECHECK_CONTACT_CALIBRATION_WAD0",
+            "contact_mode": "particle_am",
+            "particle_am_status": "QUARANTINED_COAT3A1_P1_01",
+            "physics_result": False,
+            "stage3_go": False,
+            "three_dimensional_go": False,
+            "verdict": "CONTACT_CAL_HOLD",
+            "missing_arms": missing_arms,
+            "gates": {
+                "all_complete": False,
+                "G-L": False,
+                "G-A": False,
+                "G-theta": False,
+                "G-S_both": False,
+                "G-C_grid_all": False,
+            },
+            "details": {"G-S": {}, "G-C": {}},
+            "arm_statuses": {k: arm_results_cc[k].get("status") for k in sorted(arm_results_cc)},
+        }
     gs_cc, gc_cc = {}, {}
     for mtag in ("MU00", "MU50"):
         ids = (f"CC_A_C18_{mtag}_DT36", f"CC_A_C24_{mtag}_DT36", f"CC_A_C36_{mtag}_DT36")
@@ -999,10 +1297,10 @@ def evaluate_contact_cal_6arms(arm_results_cc: dict[str, dict[str, Any]]) -> dic
             m: evaluate_gc_ladder_posthoc(*(arm_results_cc[i][m] for i in ids), sat=GC_SAT_INTEGRAL_POSTHOC, ladder="grid")
             for m in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn")
         }
-    all_complete = len(arm_results_cc) == 6 and all(arm_results_cc[a].get("status") == "COMPLETE" for a in arm_results_cc)
-    gl_cc = all(bool(arm_results_cc[a]["gate_GL"]["pass"]) for a in arm_results_cc)
-    ga_cc = all(bool(arm_results_cc[a]["gate_GA"]["pass"]) for a in arm_results_cc)
-    gth_cc = all(bool(arm_results_cc[a]["gate_Gtheta"]["pass"]) for a in arm_results_cc)
+    all_complete = len(arm_results_cc) == 6 and all(arm_results_cc[a].get("status") == "COMPLETE" for a in required_ids)
+    gl_cc = all(bool(arm_results_cc[a]["gate_GL"]["pass"]) for a in required_ids)
+    ga_cc = all(bool(arm_results_cc[a]["gate_GA"]["pass"]) for a in required_ids)
+    gth_cc = all(bool(arm_results_cc[a]["gate_Gtheta"]["pass"]) for a in required_ids)
     gs_ok_cc = all(gs_cc[m]["status"] in ("PASS", "PASS_OH_CONVERGENT") for m in ("MU00", "MU50"))
     gc_ok_cc = all(gc_cc[m][k]["pass"] for m in ("MU00", "MU50") for k in ("I_pinch", "P_bar_W", "P_dwell", "L_c_jn"))
     verdict = "CONTACT_CAL_PASS" if (all_complete and gl_cc and ga_cc and gth_cc and gs_ok_cc and gc_ok_cc) else "CONTACT_CAL_HOLD"
@@ -1011,10 +1309,12 @@ def evaluate_contact_cal_6arms(arm_results_cc: dict[str, dict[str, Any]]) -> dic
         "label": LABEL,
         "study_scope": "STAGE3A1_PRECHECK_CONTACT_CALIBRATION_WAD0",
         "contact_mode": "particle_am",
+        "particle_am_status": "QUARANTINED_COAT3A1_P1_01",
         "physics_result": False,
         "stage3_go": False,
         "three_dimensional_go": False,
         "verdict": verdict,
+        "missing_arms": [],
         "gates": {
             "all_complete": all_complete,
             "G-L": gl_cc,
@@ -1267,15 +1567,25 @@ def run_single_disk_steps(
     dt_nominal: float,
     mu: float = 0.5,
     w_ad: float = 0.0,
+    sigma_c: float = SIGMA_C_DEFAULT,
     enable_ledger: bool = True,
     n_steps_override: int | None = None,
     limit_s: float = DEFAULT_ARM_LIMIT_S,
     contact_mode: str = "legacy_node",
 ) -> dict[str, Any]:
-    """Run a single-disk Stage 3A-0 arm (E0/E0t/A/At/A25/B1/B2/D1/D2/FREE_TRANS) with exact r3 physics & ledger."""
+    """Run a single-disk Stage 3A-0/3A-1 arm with exact r3 physics & optional C3-07 bilinear adhesion (W_ad > 0)."""
     if contact_mode not in VALID_CONTACT_MODES:
         raise ValueError(f"Unknown contact_mode={contact_mode!r}; expected one of {VALID_CONTACT_MODES}")
+    w_ad_val = float(w_ad)
+    sigma_c_val = float(sigma_c)
+    if w_ad_val < 0.0:
+        raise ValueError(f"w_ad must be >= 0, got {w_ad_val}")
+    if w_ad_val > 0.0 and contact_mode != "legacy_node":
+        raise ValueError("Stage 3A-1 W_ad > 0 requires ratified GS-1(1b) contact_mode='legacy_node' (particle_am quarantined)")
     use_part_am = (contact_mode == "particle_am")
+    use_coh = (w_ad_val > 0.0)
+    ts_coh = compute_cohesive_timestep(int(cells), w_ad=w_ad_val, sigma_c=sigma_c_val, dt_base=float(dt_nominal))
+    dt_run = float(ts_coh["dt_eff"]) if use_coh else float(dt_nominal)
     t0 = time.monotonic()
     mat = engine.solver.model
     g = validate_lattice_cells(int(cells), require_common_100=True)
@@ -1315,7 +1625,7 @@ def run_single_disk_steps(
 
     am = pilot.RigidDisk(x=am_c.copy(), v=np.zeros(2), theta=0.0, omega=0.0, radius=R_AM, mass=math.inf, inertia=math.inf)
 
-    phases, y_b_end = _build_single_disk_phases(arm_kind, dt_nominal)
+    phases, y_b_end = _build_single_disk_phases(arm_kind, dt_run)
     if n_steps_override is not None:
         # Run first `n_steps_override` steps sequentially across phases (preserving exact dt_ph!)
         rem = int(n_steps_override)
@@ -1351,7 +1661,25 @@ def run_single_disk_steps(
     cum_d_xfer = 0.0
     cum_d_pl = 0.0
     cum_d_c = 0.0
+    cum_d_coh = 0.0
     cum_r_t = 0.0
+    e_coh_cur = 0.0
+    max_e_coh = 0.0
+    d_coh_sign_ok = True
+    contacted_particles_max = 0
+    active_coh_particles_max = 0
+    min_j_bn = math.inf
+    if use_coh:
+        coh_bmask, coh_ap = compute_boundary_set_and_area(int(cells))
+        coh_contacted = np.zeros(len(x), dtype=bool)
+        coh_d_max = np.zeros(len(x), dtype=float)
+        coh_dmg = np.zeros(len(x), dtype=float)
+    else:
+        coh_bmask = None
+        coh_ap = None
+        coh_contacted = None
+        coh_d_max = None
+        coh_dmg = None
     max_pi = -math.inf
     max_abs_r = 0.0
     sum_pos_st1 = 0.0
@@ -1472,9 +1800,9 @@ def run_single_disk_steps(
 
             k_gf = grid_ke(mass, gv) if enable_ledger else 0.0
 
-            # Adhesion hook (W_ad = 0 strict no-op)
-            if has_am:
-                apply_adhesion_hook(xy, mass, gv, am, dt_ph, g, w_ad=w_ad)
+            # Adhesion hook (W_ad = 0 strict no-op; W_ad > 0 uses particle-level C3-07 bilinear law post-G2P)
+            if has_am and not use_coh:
+                apply_adhesion_hook(xy, mass, gv, am, dt_ph, g, w_ad=w_ad_val)
 
             # Subprojection 1: AM (grid node in legacy_node mode; deferred to post-G2P particle projection in particle_am)
             if has_am and not use_part_am:
@@ -1494,6 +1822,7 @@ def run_single_disk_steps(
                 j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt_ph, g, mu=mu)
             else:
                 j_bn, j_bt = 0.0, 0.0
+            min_j_bn = min(min_j_bn, float(j_bn))
             k_gb = grid_ke(mass, gv) if enable_ledger else 0.0
             w_b_step = blade_work_step(j_bn, j_bt, vxb, vyb)
 
@@ -1511,6 +1840,8 @@ def run_single_disk_steps(
 
             # G2P & constitutive update
             v, affine = g2p_step(gv, slots, weights, offset, g)
+            kp_before_coh = 0.0
+            w_coh_ke = 0.0
             if use_part_am:
                 kp_g2p = apic_ke(vol, v, affine, h) if enable_ledger else 0.0
                 if has_am:
@@ -1518,6 +1849,24 @@ def run_single_disk_steps(
                 else:
                     st_am_p = {"jn_sum": 0.0, "active_nodes": 0, "active_particles": 0}
                     jn_part = np.zeros(len(vol), dtype=float)
+            elif use_coh and has_am:
+                kp_g2p = 0.0
+                st_am_p = {"jn_sum": 0.0, "active_nodes": 0, "active_particles": 0}
+                jn_part = None
+                kp_before_coh = apic_ke(vol, v, affine, h) if enable_ledger else 0.0
+                dx_c = x - am.x[None, :]
+                r_c = np.hypot(dx_c[:, 0], dx_c[:, 1])
+                delta_c_cur = r_c - R_AM - 0.25 * h
+                # COAT3A1-R2-P3-01: legacy_node single activation rule delta_p <= 0 on dOmega_0
+                coh_contacted |= (coh_bmask & (delta_c_cur <= 0.0))
+                contacted_particles_max = max(contacted_particles_max, int(np.sum(coh_contacted)))
+                t_n_cur = _bilinear_traction_only(delta_c_cur, coh_contacted, coh_dmg, w_ad=w_ad_val, sigma_c=sigma_c_val)
+                act_coh = coh_contacted & (coh_ap > 0.0) & (delta_c_cur > 0.0) & (coh_dmg < 1.0)
+                active_coh_particles_max = max(active_coh_particles_max, int(np.sum(act_coh)))
+                if np.any(act_coh):
+                    n_c = np.divide(dx_c, r_c[:, None], out=np.zeros_like(dx_c), where=r_c[:, None] > 0.0)
+                    dv_coh = -((coh_ap * t_n_cur * dt_ph) / vol)[:, None] * n_c
+                    v = v + dv_coh
             else:
                 kp_g2p = 0.0
                 st_am_p = {"jn_sum": 0.0, "active_nodes": 0, "active_particles": 0}
@@ -1528,6 +1877,25 @@ def run_single_disk_steps(
 
             if not np.isfinite(x).all():
                 raise ArithmeticError(f"nonfinite state in {arm_kind} c={cells} step={steps_done}")
+
+            # Update cohesive state at x_{k+1} (symplectic Euler)
+            if use_coh and has_am:
+                dx_n = x - am.x[None, :]
+                r_n = np.hypot(dx_n[:, 0], dx_n[:, 1])
+                delta_c_next = r_n - R_AM - 0.25 * h
+                coh_contacted |= (coh_bmask & (delta_c_next <= 0.0))
+                contacted_particles_max = max(contacted_particles_max, int(np.sum(coh_contacted)))
+                _, e_coh_next, d_coh_step, coh_d_max, coh_dmg = eval_bilinear_cohesive_step(
+                    delta_c_next, coh_ap, coh_contacted, coh_d_max, coh_dmg, w_ad=w_ad_val, sigma_c=sigma_c_val
+                )
+                act_coh_n = coh_contacted & (coh_ap > 0.0) & (delta_c_next > 0.0) & (coh_dmg < 1.0)
+                active_coh_particles_max = max(active_coh_particles_max, int(np.sum(act_coh_n)))
+                max_e_coh = max(max_e_coh, e_coh_next)
+                if d_coh_step < -1e-12 * max(U_REF, w_ad_val * 2.0 * math.pi * R_SE):
+                    d_coh_sign_ok = False
+            else:
+                e_coh_next = 0.0
+                d_coh_step = 0.0
 
             # Ledger update (read-only)
             kp_next = apic_ke(vol, v, affine, h)
@@ -1541,7 +1909,13 @@ def run_single_disk_steps(
                 if dev_n >= DEV_STRAIN_YIELD_LIMIT or d_pl_step > 1e-14 * max(u_trial, U_REF):
                     plastic_step_count += 1
                 d_p2g_step = kp_cur - k_g0
-                d_g2p_step = (k_gc - kp_g2p) if use_part_am else (k_gc - kp_next)
+                if use_part_am:
+                    d_g2p_step = k_gc - kp_g2p
+                elif use_coh and has_am:
+                    d_g2p_step = k_gc - kp_before_coh
+                    w_coh_ke = kp_next - kp_before_coh
+                else:
+                    d_g2p_step = k_gc - kp_next
                 w_st1 = k_ga - k_gf
                 w_blade = (k_gb - k_ga) - w_b_step
                 w_st2 = k_gc - k_gb
@@ -1549,13 +1923,15 @@ def run_single_disk_steps(
                 w_proj = w_st1 + w_blade + w_st2 + w_am_part
                 w_el = k_gf - k_g0
                 du_tr = u_trial - el_cur
-                r_t_step = w_el + du_tr
+                r_t_coh = (w_coh_ke + (e_coh_next - e_coh_cur) + d_coh_step) if (use_coh and has_am) else 0.0
+                r_t_step = w_el + du_tr + r_t_coh
 
-                lhs = (kp_next + el_next) - (kp_cur + el_cur)
-                rhs = w_b_step + w_proj - d_p2g_step - d_g2p_step - d_pl_step + r_t_step
+                lhs = (kp_next + el_next + e_coh_next) - (kp_cur + el_cur + e_coh_cur)
+                rhs = w_b_step + w_proj - d_p2g_step - d_g2p_step - d_pl_step - d_coh_step + r_t_step
                 scale_id = (
-                    abs(kp_next) + abs(el_next) + abs(kp_cur) + abs(el_cur)
-                    + abs(w_b_step) + abs(w_proj) + abs(d_p2g_step) + abs(d_g2p_step) + abs(d_pl_step) + abs(r_t_step)
+                    abs(kp_next) + abs(el_next) + abs(e_coh_next) + abs(kp_cur) + abs(el_cur) + abs(e_coh_cur)
+                    + abs(w_b_step) + abs(w_proj) + abs(d_p2g_step) + abs(d_g2p_step) + abs(d_pl_step)
+                    + abs(d_coh_step) + abs(r_t_step)
                 )
                 if scale_id > 0.0:
                     max_id_rel_res = max(max_id_rel_res, abs(lhs - rhs) / scale_id)
@@ -1573,6 +1949,7 @@ def run_single_disk_steps(
                 cum_d_g2p += d_g2p_step
                 cum_d_xfer += d_p2g_step + d_g2p_step
                 cum_d_pl += d_pl_step
+                cum_d_coh += d_coh_step
                 cum_d_c += -w_proj
                 cum_r_t += r_t_step
                 sum_pos_st1 += max(w_st1, 0.0)
@@ -1580,19 +1957,21 @@ def run_single_disk_steps(
                 sum_pos_st2 += max(w_st2, 0.0)
                 sum_pos_am_part += max(w_am_part, 0.0)
 
-                pi_now = kp_next + el_next + cum_d_pl + cum_d_xfer - cum_w_b - e0_init
-                r_now = kp_next + el_next + cum_d_pl + cum_d_c - cum_w_b - e0_init
+                pi_now = kp_next + el_next + e_coh_next + cum_d_pl + cum_d_xfer + cum_d_coh - cum_w_b - e0_init
+                r_now = kp_next + el_next + e_coh_next + cum_d_pl + cum_d_coh + cum_d_c - cum_w_b - e0_init
                 max_pi = max(max_pi, pi_now)
                 max_abs_r = max(max_abs_r, abs(r_now))
 
                 kp_cur = kp_next
                 el_cur = el_next
+                e_coh_cur = e_coh_next
                 if arm_kind in ("E0", "E0t"):
                     es_plus_dxfer_series.append(kp_cur + el_cur + cum_d_xfer)
                     e_total_series.append(kp_cur + el_cur)
                     b_moment_series.append(float(np.sum(vol * np.sum((x - se_c[None, :]) * v, axis=1))))
             else:
                 kp_cur = kp_next
+                e_coh_cur = e_coh_next
 
             if arm_kind in ("B1", "B2", "FREE_TRANS") or n_steps_override is not None:
                 ke_series.append(kp_cur)
@@ -1707,6 +2086,8 @@ def run_single_disk_steps(
         "cum_d_g2p": cum_d_g2p,
         "cum_D_xfer": cum_d_xfer,
         "cum_D_pl": cum_d_pl,
+        "cum_D_coh": cum_d_coh,
+        "e_coh_end": e_coh_cur,
         "cum_D_c": cum_d_c,
         "cum_R_t": cum_r_t,
         "max_Pi": max_pi if max_pi > -math.inf else 0.0,
@@ -1720,9 +2101,30 @@ def run_single_disk_steps(
         "min_D_G2P": min_d_g2p if min_d_g2p < math.inf else 0.0,
         "d_xfer_sign_ok": d_xfer_sign_ok,
         "d_pl_sign_ok": d_pl_sign_ok,
+        "d_coh_sign_ok": d_coh_sign_ok,
         "max_identity_rel_residual": max_id_rel_res,
         "plastic_step_count": plastic_step_count,
         "max_dev_log_strain": max_dev_log_strain,
+    }
+
+    adhesion_summary = {
+        "enabled": bool(use_coh and has_am),
+        "w_ad": w_ad_val,
+        "w_star": w_ad_val / (SIGMA_Y * D_SE),
+        "sigma_c": sigma_c_val,
+        "sigma_c_over_sigma_y": sigma_c_val / SIGMA_Y,
+        "alpha_b": ALPHA_B_COH,
+        "n_boundary": int(ts_coh["n_boundary"]),
+        "A_p": float(ts_coh["A_p"]),
+        "n_sub": int(ts_coh["n_sub"]),
+        "dt_eff": float(dt_run),
+        "T_coh": None if not math.isfinite(float(ts_coh["T_coh"])) else float(ts_coh["T_coh"]),
+        "T_coh_over_dt_eff": float(ts_coh["T_coh_over_dt_eff"]),
+        "contacted_particles_max": int(contacted_particles_max),
+        "active_coh_particles_max": int(active_coh_particles_max),
+        "ruptured_particles_end": int(np.sum(coh_dmg >= 1.0)) if (use_coh and coh_dmg is not None) else 0,
+        "max_E_coh": float(max_e_coh),
+        "cum_D_coh": float(cum_d_coh),
     }
 
     res: dict[str, Any] = {
@@ -1740,8 +2142,12 @@ def run_single_disk_steps(
         "h": h,
         "n_particles": int(len(x)),
         "dt_nominal": float(dt_nominal),
+        "dt_eff": float(dt_run),
         "mu": float(mu),
-        "w_ad": float(w_ad),
+        "w_ad": w_ad_val,
+        "sigma_c": sigma_c_val,
+        "min_j_bn": 0.0 if min_j_bn == math.inf else float(min_j_bn),
+        "adhesion": adhesion_summary,
         "status": arm_status,
         "steps_done": steps_done,
         "sim_time": sim_time,
@@ -2141,6 +2547,57 @@ def build_contact_cal_6arm_specs(limit_s: float = DEFAULT_ARM_LIMIT_S) -> list[d
     return specs
 
 
+def build_stage3a1_specs(limit_s: float = DEFAULT_ARM_LIMIT_S) -> list[dict[str, Any]]:
+    """Ratified Stage 3A-1 11-arm W_ad sweep matrix (GS-1(1b) legacy_node, MU50 only, dt_eff <= T_coh/20)."""
+    dt36 = dt_cfl(36)
+    specs: list[dict[str, Any]] = []
+
+    def _add(arm_id: str, group: str, cells: int, dt_base: float, w_star: float, sc_ratio: float) -> None:
+        w_ad = float(w_star) * SIGMA_Y * D_SE
+        sigma_c = float(sc_ratio) * SIGMA_Y
+        ts = compute_cohesive_timestep(cells, w_ad=w_ad, sigma_c=sigma_c, dt_base=dt_base)
+        specs.append({
+            "arm_id": arm_id,
+            "group": group,
+            "arm_kind": "A",
+            "contact_mode": "legacy_node",
+            "cells": int(cells),
+            "dt_nominal": float(dt_base),
+            "dt_eff": float(ts["dt_eff"]),
+            "n_sub": int(ts["n_sub"]),
+            "T_coh_over_dt_eff": float(ts["T_coh_over_dt_eff"]),
+            "mu": 0.5,
+            "w_star": float(w_star),
+            "w_ad": w_ad,
+            "sigma_c_over_sigma_y": float(sc_ratio),
+            "sigma_c": sigma_c,
+            "limit_s": float(limit_s),
+        })
+
+    # 1) Primary W* sweep (6 arms @ 36c, MU50, sigma_c = 0.5*sigma_y)
+    for w_star, tag in (
+        (0.0, "W0"),
+        (1e-4, "W1e4"),
+        (3e-4, "W3e4"),
+        (1e-3, "W1e3"),
+        (3e-3, "W3e3"),
+        (1e-2, "W1e2"),
+    ):
+        _add(f"S3A1_C36_MU50_{tag}_SC05", "PRIMARY_SWEEP", 36, dt36, w_star, 0.5)
+
+    # 2) Strength-insensitivity 2x sigma_c pairs (2 arms @ 36c, MU50, sigma_c = 1.0*sigma_y)
+    for w_star, tag in ((1e-3, "W1e3"), (3e-3, "W3e3")):
+        _add(f"S3A1_C36_MU50_{tag}_SC10", "SIGMA_C_PAIR", 36, dt36, w_star, 1.0)
+
+    # 3) Grid & dt convergence check at representative transition point W*=3e-3 (3 arms)
+    _add("S3A1_C18_MU50_W3e3_SC05", "GRID_DT_CHECK", 18, dt36, 3e-3, 0.5)
+    _add("S3A1_C24_MU50_W3e3_SC05", "GRID_DT_CHECK", 24, dt36, 3e-3, 0.5)
+    _add("S3A1_C24_MU50_W3e3_SC05_DT2", "GRID_DT_CHECK", 24, 0.5 * dt36, 3e-3, 0.5)
+
+    assert len(specs) == 11, f"expected 11 Stage 3A-1 runs, got {len(specs)}"
+    return specs
+
+
 def evaluate_stage3a0_suite(arm_results: dict[str, dict[str, Any]], out_root: Path) -> dict[str, Any]:
     """Evaluate all 8 preregistered Stage 3A-0 gates and overall verdict (§4-4)."""
     # G-R
@@ -2413,6 +2870,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Coating 2D MPM Stage 3A-0 (r3) single-disk W_ad=0 baseline runner")
     ap.add_argument("--check-only", action="store_true", help="Verify pins, lattice, blade faces, and 40-run specs (0 MPM steps)")
     ap.add_argument("--check-contact-cal", action="store_true", help="Verify 6-arm GS-1(1a) particle-AM contact calibration specs (0 MPM steps)")
+    ap.add_argument("--check-stage3a1", action="store_true", help="Verify 11-arm Stage 3A-1 GS-1(1b) W_ad sweep specs & T_coh/dt_eff >= 20 (0 MPM steps)")
     ap.add_argument("--dry-run-30", action="store_true", help="Run 30-step timing check across 12/18/24/36c")
     ap.add_argument("--run-all", action="store_true", help="Execute all 40 Stage 3A-0 runs and evaluate gates")
     ap.add_argument("--run-contact-cal", action="store_true", help="Execute 6-arm GS-1(1a) particle-AM contact calibration check (QUARANTINED by COAT3A1-P1-01)")
@@ -2459,8 +2917,38 @@ def main(argv: list[str] | None = None) -> int:
             "status": "CHECK_CONTACT_CAL_OK",
             "registration": "coating_stage3a1_precheck_contact_cal_20261209",
             "contact_mode": "particle_am",
+            "particle_am_status": "QUARANTINED_COAT3A1_P1_01",
             "n_arms": len(specs),
             "arm_ids": [s["arm_id"] for s in specs],
+            "provenance": prov,
+        }
+        print(json.dumps(summary, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.check_stage3a1:
+        prov = collect_provenance(REPO, allow_no_git=args.allow_no_git)
+        specs = build_stage3a1_specs(limit_s=args.limit_s)
+        summary = {
+            "status": "CHECK_STAGE3A1_OK",
+            "registration": STAGE3A1_REGISTRATION,
+            "study_scope": STAGE3A1_STUDY_SCOPE,
+            "contact_mode": "legacy_node",
+            "particle_am_status": "QUARANTINED_COAT3A1_P1_01",
+            "n_arms": len(specs),
+            "min_T_coh_over_dt_eff": min(s["T_coh_over_dt_eff"] for s in specs if s["w_ad"] > 0.0),
+            "arms": [
+                {
+                    "arm_id": s["arm_id"],
+                    "group": s["group"],
+                    "cells": s["cells"],
+                    "w_star": s["w_star"],
+                    "sigma_c_over_sigma_y": s["sigma_c_over_sigma_y"],
+                    "n_sub": s["n_sub"],
+                    "dt_eff": s["dt_eff"],
+                    "T_coh_over_dt_eff": None if not math.isfinite(s["T_coh_over_dt_eff"]) else round(s["T_coh_over_dt_eff"], 3),
+                }
+                for s in specs
+            ],
             "provenance": prov,
         }
         print(json.dumps(summary, indent=2, ensure_ascii=False))

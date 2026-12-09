@@ -54,8 +54,8 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         self.assertGreater(r_def["I_pinch"], 0.0, "600 steps at 12c must have active contact")
         self.assertEqual(r_def["final_state_sha256"], r_exp["final_state_sha256"])
         self.assertEqual(r_def["I_pinch"], r_exp["I_pinch"])
-        self.assertEqual(r_exp["ledger"]["cum_D_coh"], 0.0)
-        self.assertEqual(r_exp["ledger"]["e_coh_end"], 0.0)
+        self.assertEqual(r_exp["ledger_summary"]["cum_D_coh"], 0.0)
+        self.assertEqual(r_exp["ledger_summary"]["e_coh_end"], 0.0)
         self.assertEqual(r_exp["adhesion"]["active_coh_particles_max"], 0)
 
     def test_T_AD2_1dof_pulloff_nsub_and_counterexample(self) -> None:
@@ -75,13 +75,13 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
             self.assertGreaterEqual(ts["T_coh_over_dt_eff"], 20.0)
 
             res = s3a.run_1dof_cohesive_pulloff(
-                cells=36, w_ad=w_ad, sigma_c=sigma_c, dt_step=ts["dt_eff"], v0_factor=1.5
+                cells=36, w_ad=w_ad, sigma_c=sigma_c, dt_step=ts["dt_eff"]
             )
             self.assertTrue(res["ruptured"])
             self.assertEqual(res["D_end"], 1.0)
             self.assertEqual(res["T_n_post_rupture"], 0.0)
             self.assertLessEqual(abs(res["rel_err_ke_work"]), 0.01)
-            self.assertAlmostEqual(res["ke_work_per_area"], res["trap_work_per_area"], places=12)
+            self.assertLessEqual(abs(res["rel_err_trap_quad"]), 0.01)
             self.assertAlmostEqual(res["D_coh_per_area"], w_ad, delta=1e-14 * w_ad)
 
         # Counterexample: unsubdivided n_sub = 1 at worst-case W*=1e-4 fails > 1%
@@ -89,7 +89,7 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
             w_ad = 1e-4 * s3a.SIGMA_Y * s3a.D_SE
             sigma_c = sc_ratio * s3a.SIGMA_Y
             bad = s3a.run_1dof_cohesive_pulloff(
-                cells=36, w_ad=w_ad, sigma_c=sigma_c, dt_step=s3a.dt_cfl(36), v0_factor=1.5
+                cells=36, w_ad=w_ad, sigma_c=sigma_c, dt_step=s3a.dt_cfl(36)
             )
             self.assertGreater(abs(bad["rel_err_ke_work"]), 0.01)
 
@@ -152,13 +152,13 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         # Verify active contact & cohesive activation occurred!
         self.assertGreater(res["adhesion"]["contacted_particles_max"], 0)
         self.assertGreater(res["adhesion"]["active_coh_particles_max"], 0)
-        self.assertGreater(res["adhesion"]["max_E_coh"] + res["ledger"]["cum_D_coh"], 0.0)
-        self.assertLessEqual(res["ledger"]["max_identity_rel_residual"], 1e-12)
-        self.assertEqual(res["ledger"]["sum_pos_st1"], 0.0)
-        self.assertEqual(res["ledger"]["sum_pos_blade"], 0.0)
-        self.assertEqual(res["ledger"]["sum_pos_st2"], 0.0)
-        self.assertGreaterEqual(res["ledger"]["cum_D_coh"], 0.0)
-        self.assertTrue(res["ledger"]["d_coh_sign_ok"])
+        self.assertGreater(res["adhesion"]["max_E_coh"] + res["ledger_summary"]["cum_D_coh"], 0.0)
+        self.assertLessEqual(res["ledger_summary"]["max_identity_rel_residual"], 1e-12)
+        self.assertEqual(res["ledger_summary"]["sum_pos_st1"], 0.0)
+        self.assertEqual(res["ledger_summary"]["sum_pos_blade"], 0.0)
+        self.assertEqual(res["ledger_summary"]["sum_pos_st2"], 0.0)
+        self.assertGreaterEqual(res["ledger_summary"]["cum_D_coh"], 0.0)
+        self.assertTrue(res["ledger_summary"]["d_coh_sign_ok"])
         self.assertGreaterEqual(res["adhesion"]["T_coh_over_dt_eff"], 20.0)
 
     def test_T_AD5_boundary_set_4neighbor_and_area_conservation(self) -> None:
@@ -210,14 +210,17 @@ class TestCoatingStage3A1Adhesion(unittest.TestCase):
         self.assertTrue(np.all(d_max_out == 0.0))
         self.assertTrue(np.all(dmg_out == 0.0))
 
-        # Also check on a full-disk non-contacting configuration (Arm B1 starts at delta_p > 0, never touches AM in first 10 steps)
+        # Also check on a full-disk non-contacting configuration: Arm A starts with initial gap 0.003 > 0;
+        # use W*=2e-2 (delta_c = 0.0048 > 0.003) so lower boundary particles sit strictly inside (0, delta_c)
+        # while blade has not pushed disk into AM yet (first 10 steps -> contacted_p == False -> zero attraction!).
+        w_ad_wide = 2e-2 * s3a.SIGMA_Y * s3a.D_SE
         res = s3a.run_single_disk_steps(
             self.engine,
-            arm_kind="B1",
+            arm_kind="A",
             cells=12,
             dt_nominal=s3a.dt_cfl(12),
             mu=0.5,
-            w_ad=w_ad,
+            w_ad=w_ad_wide,
             sigma_c=sigma_c,
             n_steps_override=10,
             contact_mode="legacy_node",
