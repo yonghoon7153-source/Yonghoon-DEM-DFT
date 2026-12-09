@@ -1,6 +1,6 @@
 {
  "what": "agentC 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 13:54:04 KST",
+ "taken_at": "2026-12-09 14:04:08 KST",
  "base_commit": "9e66a6939ecdd4f072ddf09c0827f7415c84723d",
  "worktree": ".claude/worktrees/agent-abfdf96ccf00298de (로컬 · 저장소 밖)",
  "files": {
@@ -9,7 +9,7 @@
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "7c60fb1c019e4d1de77eb7e5114f09704eb697d83d0394d9ccbadb9b832fa03b",
+   "sha256": "d5381478b545d25c612f718d8817a8931f75dc9ce437768899b1e45dde396de4",
    "what": "scratch (venv · __pycache__ 뺌)"
   }
  },
