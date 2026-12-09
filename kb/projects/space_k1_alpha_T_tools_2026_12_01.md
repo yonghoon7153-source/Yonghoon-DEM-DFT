@@ -333,3 +333,40 @@ W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; MAIN=$HOME/lldvar
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
 
+
+## kgy G8 DFT 탐침 블록 (12-09 · 큐가 G8 DFT 앞에서 멈춘 뒤)
+
+- 큐 (tmux `k1_q`) 는 G8 UMA 둘 뒤 밖 잡 `g8_dft` 앞에서 스스로 멈췄다 (12-07 · 감시 화면 'G8 DFT [멈춤]') — 이 블록이 그 밖 잡의 첫 반 (탐침 10 점) 이다.
+- 코드는 봉인한 worktree `~/work/k1_wt` 그대로 (`2b87799e` · 지문 넷: `k1_alpha.py` 699ae43f… · `run_force_check_scf.sh` e2d6f728… · `watch_force_check.sh` ccd77252… · DFT 틀 `runs/static_ab/a/scf.in` bfcc640c… — 넷 다 지금 브랜치와 같다).
+- 하는 일: ① 큐 멈춤 · GPU ≤ 8,000 MiB · 새 폴더 → ② 판 · 지문 → ③ `g8-inputs --probe` (CPU 몇 초 · 입력만) · 점 10 인지 → ④ 실행기 DRY_RUN (GPU 빌드 · 랭크 1 · 유사포텐셜 · 설정 균일) → ⑤ tmux `k1g8` (GPU pw.x · 점 하나씩 · 점 앞마다 VRAM 여유 12,000 MiB · 락은 이 잡 전용 `g8_dft.lock`) → 30 초 뒤 첫 화면 · 실행기가 물러났으면 멈춤.
+- 비용 어림: 틀 SCF 기록 = 점마다 ≈ 8 분 (52 원자 · k 36 · 견적 10.28 GB) → 탐침 10 점 ≈ 1.5 h.
+- 이 세션 시험 (가짜 HOME · 가짜 pw.x · ldd · nvidia-smi · 전용 tmux 소켓 · 커밋 해시와 python 경로만 바꿈): 양성 1 (10 점 만들고 다 돎) · 음성 9 (k1_q 살아 있음 · k1g8 있음 · GPU 9,000 MiB · 폴더 있음 · worktree 더러움 · 커밋 다름 · G8 UMA 못 씀 · 유사포텐셜 빠짐 · 실행 때 VRAM 여유 부족) — 다 그 단계에서 멈춤.
+- 끝나면 (감시 '완료 10 / 10 · 문제 0'): `g8-table` → `g8 --choose_M` → `g8-inputs --M 20 또는 40` → 같은 실행기 (끝난 점은 건너뜀) → `g8-table` → `ledger-add --run_id g8_dft --gpu_h <합> --status done` → 큐 다시. 그 블록은 탐침이 끝난 뒤 낸다 (M 에 따라 갈린다).
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; FC=$W/tools/doping/run_force_check_scf.sh; WF=$W/tools/doping/watch_force_check.sh
+( echo "== ① kgy 지금 — K1 큐 (tmux k1_q) 멈춤 · tmux k1g8 없음 · GPU 메모리 8,000 MiB 이하 · G8 DFT 폴더 없음 (새로)" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다 — 큐가 멈춘 뒤에 낸다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 이미 있다"; false; }; } \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=${GQ%%,*} && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { [ ! -e $D ] || { echo "⛔ $D 가 이미 있다 — 새 폴더가 아니다"; false; }; } && echo "  ✓" \
+ && echo "== ② 코드 = 봉인한 worktree 그대로 (2b87799e · 바꾸지 않는다) · 지문 넷 (k1_alpha · SCF 실행기 · 감시 · DFT 틀)" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db runs/static_ab)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" \
+      "ccd77252444a910c2b2c48ab6b1953ef93d6c928a01205ed4418fcf336371d68  tools/doping/watch_force_check.sh" \
+      "bfcc640cbe4de4b46c10223025ff02522f7e56e532118bbb8757aa5ed7fcc141  runs/static_ab/a/scf.in" | sha256sum -c --quiet - ) && echo "  ✓ 2b87799e · 지문 넷" \
+ && echo "== ③ G8 DFT 입력 — 탐침 5 장 × 253.15 · 333.15 K (검사용 · CPU 몇 초 · 입력 만들기만 · run 아님)" \
+ && ( cd $W && $PY tools/space/k1_alpha.py g8-inputs --probe --root $R --dft_root $D ) \
+ && N=$(ls $D/k1g8_*/scf.in 2>/dev/null | wc -l) && echo "  점 $N (10 이어야)" && [ "$N" = 10 ] \
+ && echo "== ④ SCF 실행기 점검 (DRY_RUN · 계산 안 함) — GPU 빌드 · 랭크 1 · 유사포텐셜 · 설정 균일" \
+ && { DRY_RUN=1 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_dry.log 2>&1; rc=$?; grep -a "GPU 빌드\|MPI 를\|유사\|균일\|DRY_RUN\|⛔" $R/logs/g8_dft_dry.log | sed 's/^/  /'; [ $rc = 0 ] && grep -aq "DRY_RUN — 계산은 하지 않았다" $R/logs/g8_dft_dry.log; } \
+ && echo "== ⑤ 띄움 — tmux k1g8 (GPU pw.x · 점 하나씩 · 점마다 ≈ 10 분 · 점 앞마다 VRAM 여유 12,000 MiB 아래면 물러남)" \
+ && tmux new -d -s k1g8 "MIN_FREE_MIB=12000 LOCK=$R/g8_dft.lock bash $FC $D > $R/logs/g8_dft_probe.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && bash $WF $D \
+ && { ! grep -aq "물러난다\|이미 도는 인스턴스" $R/logs/g8_dft_probe.log || { echo "⛔ 실행기가 시작하지 않았다:"; grep -a "물러난다\|이미 도는" $R/logs/g8_dft_probe.log | tail -2; false; }; } \
+ && echo "✅ 띄움 — 감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/doping/watch_force_check.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
