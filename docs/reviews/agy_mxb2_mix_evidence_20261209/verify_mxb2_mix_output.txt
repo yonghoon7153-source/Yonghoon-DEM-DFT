@@ -1,0 +1,26 @@
+MXB2-MIX-1209 CLEAN-ROOM INDEPENDENT VERIFICATION
+
+=== 1. SHA256SUMS (9/9) & PUBLIC-REPO HYGIENE (13 FILES) ===
+SHA256SUMS ok=9/9 exact_file_set=True
+HYGIENE scanned=13 CR=0 BOM=0 bt64=0 priv=0
+
+=== 2. PINS, E0 TRUE SR, & 400600 READOUT CROSS-BINDING ===
+PINS tool=True ro_tool=True block_md5_ok=True obs_400=True obs_e0=True b_pin_resume=True wall_s=292.18
+E0_TRUE_SR 16x16x4 e0=0.062363317956041 pilot=0.062363317956041 diff=0.000e+00
+E0_TRUE_SR 12x12x3 e0=0.052227964048852 pilot=0.052227964048852 diff=0.000e+00
+E0_TRUE_SR 8x8x2   e0=0.013837215777854 pilot=0.013837215777854 diff=0.000e+00
+READOUT_400600_BINDING arms=6/6 exact_101_frames=True
+
+=== 3. CLEAN-ROOM RECOMPUTATION (6 ARMS x 3 GRIDS x 100 FRAMES = 1800 FRAMES) ===
+ARM_RECOMP frames=1800 max_frame_M=0.000e+00 max_mean=2.220e-16 max_sd=1.388e-17 max_S0_over_SR=0.000e+00
+QC_RECOMP pass=18/18 min_vol_global=0.863636 max_am=2.220e-16 max_se=2.220e-16 max_min_type=0.000e+00 frames_M_gt_1=87
+GRID 16x16x4 C-U=[-0.043127, -0.056945, -0.033319] seed_mean=-0.044464 seed_sd=0.011869
+GRID 12x12x3 C-U=[-0.016087, -0.020559, -0.026665] seed_mean=-0.021104 seed_sd=0.005310
+GRID 8x8x2   C-U=[-0.015954, -0.017607, -0.018497] seed_mean=-0.017353 seed_sd=0.001291
+SEED_RECOMP max_cu=2.220e-16 max_fmd=0.000e+00 max_fdsd=0.000e+00 max_smean=1.110e-16 max_ssd=1.102e-16
+
+=== 4. README ROUNDING, WORDING RULES, & P2-01 COUNTEREXAMPLE ===
+README_CHECK numeric_tokens_matched=84 wording_guards_ok=True
+P2_01_VACUOUS_E0_SR_CHECK recompute_uses_reference_variances=True pilot_receipt_has_key=False
+
+ALL_CHECKS_PASSED
