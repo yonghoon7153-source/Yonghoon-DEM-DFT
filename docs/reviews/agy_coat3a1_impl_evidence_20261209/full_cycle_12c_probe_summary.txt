@@ -1,0 +1,60 @@
+COAT3A1-IMPL-1209 SUPPLEMENTAL INDEPENDENT PROBE SUMMARY (SANITIZED, NO TIMINGS / NO HOST PATHS)
+Scope: Local CPU diagnostic probes only (0 hit2 production runs, 0 remote calls).
+Review pin base: afd05b6315a028ad68cbb7a9ecd34b26ff18227c + AGY_HANDOFF-1209_practice_04.zip (35 verified patches) -> b608b7df16127075f5aecdb6e16e5bdd2dc10cf1
+
+=== 1. TESTS-FIRST COMMIT HISTORY CHECK ===
+- Tests-first commit (test_coating_stage3a1_adhesion.py added before C3-07 implementation):
+  Clean sparse clone checkout -> Ran 8 tests -> FAILED (failures=1, errors=7).
+- Implementation commit + review pin HEAD:
+  * scripts/test_coating_stage3a1_adhesion.py: 8/8 OK (-W default, 0 warnings)
+  * scripts/test_coating_stage3a0_amendment_and_contact.py: 11/11 OK (-W default, 0 warnings)
+  * scripts/test_coating_mpm_stage3a.py: 18/18 OK (-W default, 0 warnings)
+
+=== 2. FULL-CYCLE 12c ARM A (PINCH -> DWELL -> RELEASE -> HOLD_FREE, legacy_node, mu=0.5) ===
+Boundary set @ 12c: N_dOmega0 = 64, A_p = 2.9452431127e-03, sum(A_p) == 2*pi*R_SE (exact).
+Note: 12c full-cycle probe tests DWELL -> RELEASE -> HOLD_FREE transition and ledger stability;
+it is NOT a 36c production run.
+
+case                  n_sub  steps  status    sep        GL    Pi/Wb   id_res    cont  act  rup  E_coh_max   E_coh_end   D_coh       min_jbn
+W*=0.0,    sc=0.5     1      7000   COMPLETE  SEPARATED  True  0.000%  1.06e-16  0     0    0    0.000e+00   0.000e+00   0.000e+00   0.0e+00
+W*=1e-4,   sc=0.5     4      28000  COMPLETE  SEPARATED  True  0.000%  1.29e-16  12    2    12   4.42e-10    0.000e+00   8.48e-09    0.0e+00
+W*=3e-4,   sc=0.5     3      21000  COMPLETE  ATTACHED   True  0.000%  1.60e-16  12    4    10   1.33e-09    4.39e-13    2.15e-08    0.0e+00
+W*=1e-3,   sc=0.5     2      14000  COMPLETE  ATTACHED   True  0.000%  1.75e-16  12    4    4    7.31e-09    5.24e-13    3.12e-08    0.0e+00
+W*=3e-3,   sc=0.5     1      7000   COMPLETE  ATTACHED   True  0.000%  1.85e-16  12    8    0    1.602e-08   1.28e-13    6.666e-09   0.0e+00
+W*=1e-2,   sc=0.5     1      7000   COMPLETE  ATTACHED   True  0.000%  1.71e-16  12    8    0    2.54e-08    9.27e-13    0.000e+00   0.0e+00
+W*=3e-3,   sc=1.0     2      14000  COMPLETE  ATTACHED   True  0.000%  1.97e-16  12    6    0    1.22e-08    3.46e-13    9.32e-10    0.0e+00
+
+Notes:
+- At W*=1e-4, all 12 contacted boundary particles ruptured completely and
+  D_coh = 8.48e-09 matches exact analytical 12 * A_p * W_ad = 8.482300e-09.
+- Across all 7 full cycles, sum_pos_st1 == sum_pos_blade == sum_pos_st2 == 0.0,
+  d_coh_sign_ok == True, max_Pi / max_w_b == 0.000%, id_res <= 1.97e-16, min_j_bn == 0.0.
+- 18c 1200-step active-contact check (W*=3e-3, sc=0.5):
+  n_b=100, contacted=12, Pi/Wb=-0.000%, id_res=1.05e-16, sum_pos=0.0, min_j_bn=0.0.
+
+=== 3. LIVE _run_one_worker COUNTEREXAMPLE OUTPUTS (P1-01 & P1-02) ===
+- P1-01 (w_ad=0.0 spec S3A1_C36_MU50_W0_SC05 at 12c, 20 steps -> _run_one_worker L2819):
+  ValueError: 'Out of range float values are not JSON compliant: inf'
+  Cause: run_single_disk_steps L2122 stores raw float('inf') in adhesion.T_coh_over_dt_eff
+  while _run_one_worker L2819 writes JSON with allow_nan=False.
+- P1-02 (SC10 spec S3A1_C36_MU50_W1e3_SC10 at 12c, 20 steps -> _run_one_worker L2802-2812):
+  spec.sigma_c = 0.04 (1.0*SIGMA_Y) -> arm_receipt.json records sigma_c = 0.02 (0.5*SIGMA_Y),
+  sigma_c_over_sigma_y = 0.5, n_sub = 2 instead of expected 12c n_sub = 3 (and at 36c: n_sub = 1
+  instead of expected 36c n_sub = 2, duplicating S3A1_C36_MU50_W1e3_SC05).
+
+=== 4. --check-stage3a1 11-ARM SPECIFICATION TABLE ===
+status = CHECK_STAGE3A1_OK, registration = coating_stage3a1_wad_sweep_v2_gs1_1b_20261209
+contact_mode = legacy_node, particle_am_status = QUARANTINED_COAT3A1_P1_01, n_arms = 11
+min_T_coh_over_dt_eff = 24.193253783521627 (>= 20.0)
+arms:
+  1. S3A1_C36_MU50_W0_SC05       PRIMARY_SWEEP  36c  W*=0       sc=0.5  n_sub=1  T/dt=null
+  2. S3A1_C36_MU50_W1e4_SC05     PRIMARY_SWEEP  36c  W*=1e-4    sc=0.5  n_sub=3  T/dt=26.502
+  3. S3A1_C36_MU50_W3e4_SC05     PRIMARY_SWEEP  36c  W*=3e-4    sc=0.5  n_sub=2  T/dt=30.602
+  4. S3A1_C36_MU50_W1e3_SC05     PRIMARY_SWEEP  36c  W*=1e-3    sc=0.5  n_sub=1  T/dt=27.936
+  5. S3A1_C36_MU50_W3e3_SC05     PRIMARY_SWEEP  36c  W*=3e-3    sc=0.5  n_sub=1  T/dt=48.387
+  6. S3A1_C36_MU50_W1e2_SC05     PRIMARY_SWEEP  36c  W*=1e-2    sc=0.5  n_sub=1  T/dt=88.341
+  7. S3A1_C36_MU50_W1e3_SC10     SIGMA_C_PAIR   36c  W*=1e-3    sc=1.0  n_sub=2  T/dt=27.936
+  8. S3A1_C36_MU50_W3e3_SC10     SIGMA_C_PAIR   36c  W*=3e-3    sc=1.0  n_sub=1  T/dt=24.193
+  9. S3A1_C18_MU50_W3e3_SC05     GRID_DT_CHECK  18c  W*=3e-3    sc=0.5  n_sub=1  T/dt=68.261
+ 10. S3A1_C24_MU50_W3e3_SC05     GRID_DT_CHECK  24c  W*=3e-3    sc=0.5  n_sub=1  T/dt=58.971
+ 11. S3A1_C24_MU50_W3e3_SC05_DT2 GRID_DT_CHECK  24c  W*=3e-3    sc=0.5  n_sub=1  T/dt=117.943

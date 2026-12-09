@@ -1,0 +1,58 @@
+COAT3A1-IMPL-1209 INDEPENDENT DETERMINISTIC VERIFICATION
+
+=== 1. TARGET SHA-256 PINS & HYGIENE ===
+PIN_HYGIENE OK scripts/coating_mpm_stage3a.py bytes=131696 CR=0 bt64=0 sha256=499d701443a429587ae5838135eb608ea52eb5224e5785f5037ca449029a77c5
+PIN_HYGIENE OK scripts/test_coating_stage3a1_adhesion.py bytes=12835 CR=0 bt64=0 sha256=2f7314b208b873f0bd646a2b33717e6f26ecba998a5b0b6ce55790afd37e80e2
+PIN_HYGIENE OK docs/reviews/coating_stage3a1_prereg_draft_20261209.md bytes=19706 CR=0 bt64=0 sha256=4f5a071bbb6633ae701549058ba15ea2aa1cbda36b064a600832f5e751ce4979
+PIN_HYGIENE OK docs/reviews/agy_coat3a1_impl_request_20261209.md bytes=3547 CR=0 bt64=0 sha256=d1b8e34436f1675db094f3a13dc7be72b6d7bb8c76122a1a8f8e1e0d258759ed
+
+=== 2. UNIT TEST SUITES (-W DEFAULT, 0 WARNINGS) ===
+UNITTEST scripts/test_coating_stage3a1_adhesion.py ran=8 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_coating_stage3a0_amendment_and_contact.py ran=11 failed=0 warnings=0 ok=True
+UNITTEST scripts/test_coating_mpm_stage3a.py ran=18 failed=0 warnings=0 ok=True
+
+=== 3. Q1 COAT3A1-R2-P2-01 & R2-P3-01..02 CLOSURE ===
+PREREG_V2_TOKEN '+0.12%' present=True
+PREREG_V2_TOKEN '+0.03%' present=True
+PREREG_V2_TOKEN '+0.19%' present=True
+PREREG_V2_TOKEN '+0.42%' present=True
+PREREG_V2_TOKEN 'Σ T_n(d_k)·½(v_k + v_{k+1}) dt_eff' present=True
+PREREG_V2_TOKEN 'δ_p ≤ 0' present=True
+PREREG_V2_TOKEN '전역 단축' present=True
+R2_P3_02 check_contact_cal_status=QUARANTINED_COAT3A1_P1_01 missing_key_verdict=CONTACT_CAL_HOLD missing_n=6
+P3_02_STALE_PREREG_TEXT unimpl_note=True old_sha_present=True
+
+=== 4. Q2 BIT-EXACT VS UPSTREAM afd05b631 (12c MU50 600 STEPS) & T_AD5 BOUNDARY ===
+T_AD1_VS_AFD05B631 exact_match=True sha=d786174641f064e41834d12bc2b2d3920d3fd570bc2404d079bc38b7bc716f57 I_pinch=0.127909356097 cum_w_b=5.407989131890e-06
+T_AD5 c=18 n_pts=1020 n_b=100 want_n=100 A_p=1.8849555922e-03 perim_rel_err=0.00e+00
+T_AD5 c=24 n_pts=1804 n_b=132 want_n=132 A_p=1.4279966607e-03 perim_rel_err=0.00e+00
+T_AD5 c=36 n_pts=4060 n_b=200 want_n=200 A_p=9.4247779608e-04 perim_rel_err=0.00e+00
+
+=== 5. Q3 1-DOF PULL-OFF (T_AD2), PARTIAL DAMAGE (T_AD3), UNCONTACTED (T_AD7) ===
+T_AD2 W*=0.0001 sc=0.5 n_sub=3 T/dt=26.50 ke_eff= +0.12% trap_eff= +0.12% ke_n1= +2.77% dcoh_rel=0.00e+00
+T_AD2 W*=0.0003 sc=0.5 n_sub=2 T/dt=30.60 ke_eff= +0.03% trap_eff= +0.03% ke_n1= +0.92% dcoh_rel=0.00e+00
+T_AD2 W*=0.001  sc=0.5 n_sub=1 T/dt=27.94 ke_eff= +0.10% trap_eff= +0.10% ke_n1= +0.10% dcoh_rel=0.00e+00
+T_AD2 W*=0.003  sc=0.5 n_sub=1 T/dt=48.39 ke_eff= +0.03% trap_eff= +0.03% ke_n1= +0.03% dcoh_rel=1.18e-16
+T_AD2 W*=0.01   sc=0.5 n_sub=1 T/dt=88.34 ke_eff= +0.00% trap_eff= +0.00% ke_n1= +0.00% dcoh_rel=2.82e-16
+T_AD2 W*=0.001  sc=1.0 n_sub=2 T/dt=27.94 ke_eff= +0.19% trap_eff= +0.19% ke_n1= +1.07% dcoh_rel=1.76e-16
+T_AD2 W*=0.003  sc=1.0 n_sub=1 T/dt=24.19 ke_eff= +0.32% trap_eff= +0.32% ke_n1= +0.32% dcoh_rel=1.18e-16
+T_AD2 W*=0.0001 sc=1.0 n_sub=5 T/dt=22.09 ke_eff= +0.42% trap_eff= +0.42% ke_n1=+10.33% dcoh_rel=2.21e-16
+T_AD3 unload_reload_dcoh_rel_err=1.72e-16 final_D=1.0 post_Tn=0.0
+T_AD7 uncontacted max_Tn=0.0 E_coh=0.0 D_coh=0.0
+
+=== 6. Q4 ACTIVE-CONTACT MPM (T_AD4/T_AD6) & FULL-CYCLE 12c TRANSITION ===
+FULL_12C W0_NEG       steps=7000 status=COMPLETE sep=SEPARATED GL=True Pi/Wb=0.000% id_res=1.06e-16 cont=0 act=0 rup=0 E_coh_max=0.000e+00 D_coh=0.000e+00 sum_pos=0.0e+00 min_jbn=0.0e+00
+FULL_12C W3e3_ATTACH  steps=7000 status=COMPLETE sep=ATTACHED GL=True Pi/Wb=0.000% id_res=1.85e-16 cont=12 act=8 rup=0 E_coh_max=1.602e-08 D_coh=6.666e-09 sum_pos=0.0e+00 min_jbn=0.0e+00
+
+=== 7. Q5 STAGE 3A-1 SPECS & DIRECT COUNTEREXAMPLES (P1-01..03, P2-01..02, P3-01) ===
+STAGE3A1_SPECS n=11 all_legacy=True all_mu50=True min_T_over_dt=24.193
+P1_01_WAD0_INF_CRASH T_coh_over_dt_eff=inf allow_nan_false_ValueError=True
+[START] S3A1_C36_MU50_W1e3_SC10 (SIGMA_C_PAIR c=36 mu=0.5)
+[DONE] S3A1_C36_MU50_W1e3_SC10 status=COMPLETE steps=0 elapsed=0.0s
+P1_02_WORKER_DROPS_SIGMA_C in_source=False spec_sigma_c=0.04 forwarded=False want_nsub=2 actual_bug_nsub=1
+P1_03_MISSING_HOLD_FREE_THETA_REACT receipt_keys=['L_c_theta', 'theta_gap_dwell_end_deg', 'theta_react_dwell_end_deg'] has_hold_free_theta_react=False
+P2_01_PURE_TENSION_SEPARATED_FALSE_POS outcome=SEPARATED sep_step=3
+P2_02_GL_AND_SCOPE bad_coh_gl_pass=True wad_pos_reg='coating_stage3a0_r3_20261207' wad_pos_scope='STAGE3A0_SINGLE_DISK_WAD0_BASELINE'
+P3_01_SIGMA_C_ZERO exc=ZeroDivisionError
+
+ALL_CHECKS_PASSED
