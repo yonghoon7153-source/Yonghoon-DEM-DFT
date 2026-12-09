@@ -2035,7 +2035,7 @@ index f69c7ad88..b1a493833 100644
          shutil.rmtree(t, ignore_errors=True)
      print(f"selftest {ok[1]}/{ok[0]}")
 diff --git a/tools/wad/gb_rigid_separation.py b/tools/wad/gb_rigid_separation.py
-index 0ec83b853..a098f5376 100644
+index 0ec83b853..12617bb7d 100644
 --- a/tools/wad/gb_rigid_separation.py
 +++ b/tools/wad/gb_rigid_separation.py
 @@ -33,45 +33,75 @@
@@ -3883,7 +3883,7 @@ index 0ec83b853..a098f5376 100644
              and r["gates"]["R1_converged_open"]["pass"] is False)
          rz = os.path.join(T, "rz")
          prepare_relax(src, "syn", rz, "시험", "시험")
-@@ -2261,16 +3228,611 @@ def selftest_relax():
+@@ -2261,16 +3228,641 @@ def selftest_relax():
          r = with_out("01_gb_relax", good_gb(extra_tail=tail3))
          chk("음성 다 쓴 힘 블록 (8 / 8 · Total force) 은 센다 → R2 걸림", r["gates"]["R2_force_gb"]["pass"] is False)
          chk("음성 read_relax 에 1 단계 폴더 → 거부", raises(lambda: read_relax(rig)) is not None)
@@ -3953,6 +3953,10 @@ index 0ec83b853..a098f5376 100644
 +        chk("_inv3 — A · A⁻¹ = I (빗각 · c 기울어짐)", max(abs(sum(Mx[i][k] * Ix[k][j] for k in range(3)) - (1.0 if i == j else 0.0))
 +                                                       for i in range(3) for j in range(3)) < 1e-12)
 +        chk("음성 _inv3 — 행렬식 0 거부", raises(lambda: _inv3([[1.0, 0, 0], [2.0, 0, 0], [0, 0, 1.0]])) is not None)
++        Lh = [[7.1, 0.0, 0.0], [0.0, 10.1, 0.0], [0.3, 0.2, -43.4]]   # 왼손 기저 (행렬식 < 0)
++        Il = None if raises(lambda: _inv3(Lh)) is not None else _inv3(Lh)
++        chk("_inv3 — 왼손 기저 (행렬식 < 0) 도 뒤집는다 (0 판정은 |det|)", Il is not None and max(
++            abs(sum(Lh[i][k] * Il[k][j] for k in range(3)) - (1.0 if i == j else 0.0)) for i in range(3) for j in range(3)) < 1e-12)
 +        chk("_rot48 — 48 개 · 겹치지 않음 · 항등 · 반전 있음", len(_rot48()) == 48 and len({R for _, R in _rot48()}) == 48
 +            and {"E", "I", "C2z", "σz"} <= {n for n, _ in _rot48()})
 +        lo = [[10.0, 0.0, 0.0], [0.0, 8.0, 0.0], [0.0, 0.0, 20.0]]
@@ -3983,6 +3987,12 @@ index 0ec83b853..a098f5376 100644
 +        chk("_qe_frac_ok — 0 · ±1/2 · 1/3 · 1/4 · 1/6 받음 · 0.3 · 2/5 · 1/5 안 받음",
 +            all(_qe_frac_ok(f) for f in ([0, 0, 0], [0.5, -0.5, 0], [1 / 3, 0.25, -1 / 6])) and not any(
 +                _qe_frac_ok(f) for f in ([0.3, 0, 0], [0, 0.4, 0], [0, 0, 0.2])))
++        chk("_qe_frac_ok — 음수 성분도 본다 (−0.3 안 받음) · 1/x 가 위로 반올림되는 수 (1/2.6 → 2.6 ≠ 3) 안 받음 · |x| ≤ 1e-5 는 0",
++            not any(_qe_frac_ok(f) for f in ([-0.3, 0, 0], [0, 1 / 2.6, 0], [0, 0, -1 / 2.6])) and _qe_frac_ok([1e-6, 0, -0.25]))
++        q8 = qe_symmetry([[10.0, 0.0, 0.0], [0.0, 10.00005, 0.0], [0.0, 0.0, 20.0]], [("Li", [0.0, 0.0, 0.0])])
++        q16 = qe_symmetry([[10.0, 0.0, 0.0], [0.0, 10.000005, 0.0], [0.0, 0.0, 20.0]], [("Li", [0.0, 0.0, 0.0])])
++        chk("qe_symmetry — 격자 연산 문턱 = QE set_sym_bl eps1 1e-6 (b/a − 1 = 5e-6 → x↔y 연산 빠짐 · 8 개 · 5e-7 → 16 개)",
++            len(q8["lattice_ops"]) == 8 and len(q16["lattice_ops"]) == 16 and q8["n_ops"] == 8 and q16["n_ops"] == 16)
 +        # ── 시험 구조 · 1 단계 꼴 강체 폴더 (대조 기준 · Xie 원 소수 0.2817) ──
 +        lat = [[10.0, 0.0, 0.0], [0.0, 8.0, 0.0], [0.0, 0.0, 30.0]]
 +        tet = ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))
@@ -4098,6 +4108,26 @@ index 0ec83b853..a098f5376 100644
 +            chk(f"음성 verified_carry — {nm} → 거부", want in (raises(lambda: verified_carry(txt, g_in)) or ""))
 +        chk("음성 verified_carry final_only — 'Begin final coordinates' 없음 (최대 스텝 출력) → 거부",
 +            "끝 구조 없음" in (raises(lambda: verified_carry(gb_max, g_in, final_only=True)) or ""))
++        hdr = "ATOMIC_POSITIONS (angstrom)"
++        cut_h = gb_max[:gb_max.rindex(hdr + "\n" + blk_b) + len(hdr)]
++        r_h = verified_carry(cut_h, g_in)[1]
++        chk("verified_carry — 파일 끝이 좌표 머리 줄에서 잘림 (줄바꿈 없음 · 원자 0) → 앞 다 쓰인 블록 (pA) · 건너뜀 1",
++            r_h["carried_block"] == 1 and r_h["skipped_incomplete_after"] == 1 and r_h["n_blocks"] == 2)
++        for nm, txt, want in (("머리에 alat 줄 없음", re.sub(r"     lattice parameter \(alat\)[^\n]*\n", "", gb_max), "출력 머리의 셀"),
++                              ("머리에 crystal axes 없음", gb_max.replace("crystal axes:", "crystal axis"), "출력 머리의 셀")):
++            chk(f"음성 verified_carry — {nm} → 셀을 못 짠다 → 거부", want in (raises(lambda: verified_carry(txt, g_in)) or ""))
++        go = gb_ok()
++        blk_f = "".join(f"{el:3s}   {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}\n" for el, p in zip(els, pF))
++        rf_, if_ = verified_carry(go, g_in, final_only=True)
++        chk("verified_carry final_only — 'Begin final coordinates' 블록 (pF) 을 넘긴다 · 블록 번호는 안 적는다",
++            if_["carried_block"] is None and if_["source"] == "Begin final coordinates" and [e for e, _ in rf_] == els
++            and max(abs(a_ - b_) for (_, p), q_ in zip(rf_, pF) for a_, b_ in zip(p, q_)) < 1e-9)
++        for nm, txt, want in (("끝 좌표 구간에 블록 둘", go.replace("End final coordinates", hdr + "\n" + blk_f + "End final coordinates"), "블록 2 개"),
++                              ("끝 좌표 구간에 블록 없음", go.replace(hdr + "\n" + blk_f + "End final coordinates", "End final coordinates"), "블록 0 개"),
++                              ("끝 좌표 블록 원자 하나 빠짐", go.replace(blk_f + "End final coordinates",
++                                                               blk_f[:blk_f.rstrip("\n").rindex("\n") + 1] + "End final coordinates"), "다 안 쓰였다"),
++                              ("'End final coordinates' 없음 (끝 좌표를 쓰다 잘림)", go.replace("End final coordinates\n", ""), "하나가 아니다")):
++            chk(f"음성 verified_carry final_only — {nm} → 거부", want in (raises(lambda: verified_carry(txt, g_in, final_only=True)) or ""))
 +        chk("verified_carry — 다 쓰인 블록이 없다 (첫 SCF 에서 멈춤) → None · 블록 0 기록",
 +            verified_carry(_fake_relax_out(els, [(Eg0, 0.08, 0.0)], bfgs=False, done=False, stress=False, cell=cg), g_in)[0] is None)
 +        # ── R1 다시 돌리기 (θ 개정 1 B · 한 번만) ──
@@ -4497,7 +4527,7 @@ index 0ec83b853..a098f5376 100644
      ap.add_argument("--src")
      ap.add_argument("--name")
      ap.add_argument("--out")
-@@ -2282,41 +3844,85 @@ def main():
+@@ -2282,41 +3874,85 @@ def main():
      ap.add_argument("--d3", action="store_true")
      ap.add_argument("--selftest", action="store_true")
      ap.add_argument("--relax", action="store_true", help="2 단계 이완 길 (prepare · read)")

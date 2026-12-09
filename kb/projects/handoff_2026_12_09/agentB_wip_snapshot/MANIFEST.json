@@ -1,16 +1,16 @@
 {
- "what": "에이전트 B (DEM 03 2 단계 도구) 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 13:28:53 KST",
+ "what": "agentB 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
+ "taken_at": "2026-12-09 13:33:46 KST",
  "base_commit": "1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",
  "worktree": ".claude/worktrees/agent-aa9b9a87e9f276db1 (로컬 · 저장소 밖)",
  "files": {
   "worktree.patch": {
-   "sha256": "529d42fd873552deb0497e7b9849e6f7c36a422fc53b3b73d0d5821626bb15a1",
+   "sha256": "0cffb00a0cc9acb24c3450ee9a7f75696c94b4a81d34969728e302a478650c0e",
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "eacd2905594594faa643ce8fa7902423e0396f17adebfb672d90bfb963200b80",
-   "what": "B 의 scratch (venv · __pycache__ 뺌)"
+   "sha256": "ed71668776ba0edbe6f8bb8f5511c97e635b9c603817d960377029f7171e129b",
+   "what": "scratch (venv · __pycache__ 뺌)"
   }
  },
  "diff_stat_tail": [
@@ -34,8 +34,8 @@
   " .../111_0.45/SHA256SUMS                            |   10 +-",
   " .../111_0.45/manifest.json                         |  282 ++-",
   " tools/wad/gb_relax_mutations.py                    |  166 +-",
-  " tools/wad/gb_rigid_separation.py                   | 2134 +++++++++++++++++---",
-  " 21 files changed, 3358 insertions(+), 381 deletions(-)"
+  " tools/wad/gb_rigid_separation.py                   | 2164 +++++++++++++++++---",
+  " 21 files changed, 3388 insertions(+), 381 deletions(-)"
  ],
  "restore": [
   "git worktree add --detach <새 폴더> 1d3deda7530e4f23c8bad7a4f4ff548ac3c9827d",
