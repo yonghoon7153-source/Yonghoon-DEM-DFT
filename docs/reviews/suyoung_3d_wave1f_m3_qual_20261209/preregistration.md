@@ -1,6 +1,6 @@
 # Suyoung 3D Wave 1F — 길 `(ii)` 생산자 벽 BC 고침 뒤 `Model 3 (full_mpm)` 8c 기준 재자격 검증 사전등록 v2 (`lab20261014` · `Mach 0.0025`)
 
-- **작성일**: 2026-12-09 (v1 초안 → **v2 1저자 12-09 *"권고대로"* 비준 + `W1E-RII-1209` / `W1F-LRP-1209` 조건부 GO P2·P3 전수 반영**) · **작성**: agy 실무 창 (`agy/handoff-1209` · 바탕 `afd05b631`) · **지위**: **v2 결과 전 등록 — 결과 0 건 · GPU 투입 0 · 서버 실행 0 · 뚜껑 `(b)` 구현 및 발사 GO 전**
+- **작성일**: 2026-12-09 (v1 초안 → **v2 1저자 12-09 *"권고대로"* 비준 + `W1E-RII-1209` / `W1F-LRP-1209` / `W1F-V2-1209` / `W1F-TOOLS-1209` 처분 반영**) · **작성**: agy 실무 창 (`agy/handoff-1209` · 바탕 `afd05b631`) · **지위**: **v2 결과 전 등록 — 결과 0 건 · GPU 투입 0 · 서버 실행 0 · 생산자(`w1f_route_ii_bc_v2`) 잠금 · 도구/ibb 블록 `W1F-TOOLS2-1209` 재확인 대기 · 발사 GO 전**
 - **비준된 1저자 결정 (`W1F-Q1`–`W1F-Q5` = 모두 *"권고대로"*)**:
   - `W1F-Q1 = (A)` **뚜껑 `(b)` 두 단 속도 + 압력 제어 유지 (`--lid-control two_stage_servo`, 세대 `w1f_route_ii_bc_v2`, 기본 끔)** — `W1E-RII-P2-03` 및 `W1F-LRP-P2-03` 의 이중 클램핑 `Mach^{1/3}` (`1.837×`) 재집중 이론이 `(A)` 선택을 더 강하게 지지.
   - `W1F-Q2 = (가)` ④ 이동 팔 오프셋 **`0.125 0.125 0.0`** (`z = 0.0` · `"z 정렬 시험 안 함"`).
@@ -112,7 +112,7 @@
   - 16 오프셋 격자 `{0, 0.25, 0.5, 0.75}² dx` 위에서 `(0.5, 0.5)` 이동은 16 오프셋 격자 자기 자신으로 매핑되므로(주기 이동 불변), 복셀 위상 불변성까지 어긋나게 시험하려면 `plan_after_hold_v2_20261208.md` §4 Q7(가) 의 **`0.125 0.125 0.0`** 이 수학적으로 정합하다.
   - **권고 (`W1F-Q2`)**: Q5 (16 오프셋 기하평균) 를 주 추정량으로 쓰므로 ④ 이동 인자를 **`0.125 0.125 0.0`** 으로 맞춘다 (`z = 0.0` 고정 · `"z 정렬 시험 안 함"` · 정수 `sz = 1` 팔 제외 = Q4 그대로).
 - **12c 제외 (Q9)**: 바닥 고침으로 12c 가 가능해졌으나 한 팔 ≈ 12.6 h [추정] 비용으로 이번 등록에는 넣지 않고 다음 등록 후보로 둔다.
-- **기계 · 시간 어림 (`v2` 보완 `W1F-LRP-P3-03`)**: `ibb` RTX 3090 (제출 시점 `sinfo` · `squeue` 확인 필수 · 3장 기준 본 8팔 고정 높이 기준 ≈ 23.5–28 GPU-h · 벽시계 ≈ 8.5–10 h + ⓪번 팔 ≈ 2.3–2.9 GPU-h [추정]). 최종 Slurm `--time` 한도 및 LPT 3장 카드 배치는 뚜껑 `(b)` (`two_stage_servo`) 구현 뒤 작은 침대 2단 속도 구간 걸음 비율 실측을 반영해 ibb 블록 생성기에서 잠근다.
+- **기계 · 시간 어림 (`v2` 보완 `W1F-LRP-P3-03` · `W1F-TOOLS-P1-05` · `P3-02` 확정 잠금)**: `ibb` RTX 3090 (`--qos=rtx3090-5`, `--gres=gpu:rtx3090:3`, `--cpus-per-task=60`, `--time=24:00:00`, 1노드 3장 · 제출 시점 `sinfo` · `squeue` 확인 필수). 고정 높이 기준 본 8팔 ≈ 23.5–28 GPU-h + ⓪번 팔 ≈ 2.3–2.9 GPU-h (2단 서보 `1.07–1.26×` 최악 반영 시 총 ≈ 30–38+ GPU-h [추정]). 3-GPU LPT 레인 배치(`run_wave1f_ibb.sh` · `w1f_ibb.sh` 잠금): **GPU0 = ②→⑥→⑦** (최악 ≈ 12.7 h), **GPU1 = ③→①→⓪** (최악 ≈ 12.8 h), **GPU2 = ⑧→⑤→④** (최악 ≈ 9.4 h) — `--time=24:00:00` 으로 ≈ 2× 여유 확보.
 - **사후 `ANALYZE_STATE` (입계 면저항 · 보고 전용)**: ① ② ③ ④ `.npz` × `{r_gb = 0, R_ASR = 3e-6 Ω·m² @ σ_bulk 0.3, 1.0 S/m}` = 12건 (Wave 1E §3 그대로).
 
 ---
@@ -126,7 +126,7 @@
   - **주 관문 `f_AM` 열**: **`f_am_top_hold_end`** (보조 열 `f_am_top_at_target` 는 보고 전용으로 항상 병기).
   - **목표 압력 편차 `< 15%` 적용 대상**: **`at_target` (`p_top_at_target_gpa`, `p_bot_at_target_gpa`) 및 `hold_last25` (`p_top_hold_last25_gpa`, `p_bot_hold_last25_gpa`) 양쪽 모두** `|p − target_gpa| / target_gpa < 0.15`.
   - **짝 압력 동등성 `< 10%` 분모**: **`target_gpa` (`0.30 GPa`) 로 단일 고정** (`|p_A − p_B| / target_gpa < 0.10`, 개별 팔 압력 분모 사용 금지).
-  - **높이 교차검증 분리 (`W1FV2-P2-01`)**: `suyoung_3d_wave1f.py` 는 레거시 `_extract_load_target_height_interval_um` 을 호출하지 않고 목표 도달(`[trace[load_target], z_at_target_box]`)과 유지 끝(`[trace[hold_servo][-1], z_after_load_box, z_lid_load_target_um, voxel_load.z_bed_um, npz.z_after_load]`) 높이를 분리 검증한다.
+  - **높이 교차검증 분리 (`W1FV2-P2-01` · `W1F-TOOLS-P1-02`)**: `suyoung_3d_wave1f.py` 는 레거시 `_extract_load_target_height_interval_um` 을 호출하지 않고 바닥면 차감 높이 기준 목표 도달(`[trace[load_target][-1].z_lid_um, (z_at_target_box - z_floor_box) * lx_um]`)과 유지 끝(`[trace[hold_servo][-1].z_lid_um, (z_after_load_box - z_floor_box) * lx_um, z_lid_load_target_um, voxel_load.vox_grid[2] * dx_um, npz.z_after_load]`) 높이를 분리 검증한다.
   - **서보 인자 엄격 핀 (`W1FV2-P2-03`)**: 본 팔 ①–⑧ 전부 `lid_control == "two_stage_servo"`, `lid_servo_kp == 0.5`, `lid_slow_trigger_frac == 0.75`, `lid_slow_factor == 0.25`, `floor_bc == "k_floor"`, `lid_bc == "linear"`, `lid_ramp_cells is None`, `w_ext_load > 0` 을 강제하고 `W_ext(hold_servo) / W_ext(load)` · `hold_servo_max_abs_v_over_vslow` 를 진단 QC 로 보고한다.
 
 1. **`EVAL_W1F_QS` (① ↔ ②)**: `|ΔΦ| < 0.01` · `|Δf_AM| < 0.05` · `rel_tau2 < 0.05` · 속도비 `[0.49, 0.51]` (Stage 1 `v_wall` · Stage 2 `v_slow` 모두) · 같은 충전 · 물리 유지 시간 `|t_hold_phys(①) − t_hold_phys(②)| / t_hold_phys(①) <= 0.5%` (§1-2.3 잠금) · KE 감소비 및 속도 지수 보고 (`< 3.0` 시 미끄러짐 섞임 표지).
@@ -238,6 +238,6 @@
 
 1. ✅ 1저자 `W1F-Q1`–`W1F-Q5` 결정 + `W1E-RII-1209` · `W1F-LRP-1209` 반박 판정 반입 및 v2 등록 반영 완료.
 2. ✅ **생산자 고정 (`practice_03` + `W1F-V2-1209` 조건부 GO)**: `w1f_route_ii_bc_v2` (sha256 76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de) 구현 · CPU 1 스레드 비트 증명(`legacy == 66c2349de`, `v1 == 452af29b`) · 소형 침대 검증(실무 `Mach 0.015 / 0.0075` + 반박 `Mach 0.0025` `B3_m0025`) 완료.
-3. ✅ **Wave 1F 새 도구 (`practice_04`)**: `scripts/suyoung_3d_wave1f.py` · `scripts/make_suyoung_3d_wave1f_ibb_block.py` · `w1f_ibb_block.txt` (`W1ES0-P201` 6종 변조 거부 · `W1ES0-P301` LF · `W1FV2-P2-01..04` · 16오프셋 · 계층 2 피복/계면 `T1..T14`) 시험 먼저 구현 완료 → `agy 반박 창` (`W1F-TOOLS-1209`) 검증 대기.
+3. ✅ **Wave 1F 새 도구 (`practice_04` → `W1F-TOOLS-1209` HOLD 처분 `practice_06`)**: `scripts/suyoung_3d_wave1f.py` · `run_wave1f_ibb.sh` · `w1f_ibb.sh` · `scripts/make_suyoung_3d_wave1f_ibb_block.py` · `w1f_ibb_block.txt` (실제 잠긴 생산자 `76d0cf3a...` `argparse` 9/9 · 바닥 차감 영수증 스키마 · `sigma_se_rel_fv` 16오프셋 · 계층 2 `SID_SE=6` 및 `T1/T2/T4/T5/T7/T8/T12/T13/T14` · `EVAL_W1F_QS`/`GRID_SHIFT`/`SEEDS` · 3-GPU LPT `ibb` 블록 fake-Slurm 검증 완료) → `agy 반박 창` (`W1F-TOOLS2-1209`) 재확인 대기.
 4. 1저자 발사 GO (본 등록 끝에 날짜 · 말씀 한 줄 추가 — 문턱 · 규칙 변경 없음).
 5. `ibb` RTX 3090 제출 (`sinfo` · `squeue` 확인 · 0번 GPU 확인 + 본 8팔) → 회수 · 평가 · `agy 반박 창` 숫자 교차검증 → 1저자 판정.

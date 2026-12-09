@@ -7,7 +7,9 @@ fake-Slurm execution of run_wave1f_ibb.sh / w1f_ibb.sh / w1f_ibb_block.txt (0 GP
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import math
 import os
@@ -296,7 +298,8 @@ class TestSuyoung3DWave1F(unittest.TestCase):
                     self.assertIn("--cells", argv)
                     captured.clear()
                     # Exercise the real producer argparse + validate_bc_modes/validate_lid_control inside bm.main!
-                    rc_m = bm.main(argv)
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rc_m = bm.main(argv)
                     self.assertEqual(rc_m, 0, f"arm {arm_name} failed bm.main with rc={rc_m}")
                     self.assertEqual(len(captured), 1, f"arm {arm_name} did not reach run_am_3way_benchmark")
                     kw = captured[0]
@@ -526,14 +529,15 @@ class TestSuyoung3DWave1F(unittest.TestCase):
         self.assertAlmostEqual(r_110["am_se_area_coarea_um2"], true_110, delta=0.05 * true_110)
         self.assertGreater(r_110["am_se_area_raw_um2"], 1.3 * r_110["am_se_area_coarea_um2"])
 
-        # (3) (1,1,1) non-periodic plane i+j+k <= 18 in 14x14x14: check Q1 coarea strictly corrects sqrt(3) staircase inflation
+        # (3) (1,1,1) central hexagon plane i+j+k <= 19 in 14x14x14 (dual box L=13 -> exact hexagon area (3*sqrt(3)/4)*13^2)
         ii3, jj3, kk3 = np.indices((14, 14, 14))
-        ph_111 = np.where(ii3 + jj3 + kk3 <= 18, bm.SID_AM_P, bm.SID_SE).astype(np.int32)
+        ph_111 = np.where(ii3 + jj3 + kk3 <= 19, bm.SID_AM_P, bm.SID_SE).astype(np.int32)
         amg_111 = np.where(ph_111 == bm.SID_AM_P, 0, -1).astype(np.int32)
         seg_111 = np.where(ph_111 == bm.SID_SE, 0, -1).astype(np.int32)
         r_111 = w1f.compute_layer2_coverage_interface(ph_111, amg_111, seg_111, dx_um=1.0, periodic_xy=False)
-        ratio_raw_to_coarea = r_111["am_se_area_raw_um2"] / r_111["am_se_area_coarea_um2"]
-        self.assertAlmostEqual(ratio_raw_to_coarea, math.sqrt(3.0), delta=0.18)
+        true_111 = 0.75 * math.sqrt(3.0) * (13.0 ** 2)
+        self.assertAlmostEqual(r_111["am_se_area_coarea_um2"], true_111, delta=0.01 * true_111)
+        self.assertGreater(r_111["am_se_area_raw_um2"], 1.6 * r_111["am_se_area_coarea_um2"])
 
         # T1 + T2 (h-ladder discretization bias shrinks as grid refines!)
         c_exact = w1f.analytic_sphere_cap_coverage(3.0, 0.5, 3.2)
@@ -742,7 +746,8 @@ os.execv({py!r}, [{py!r}] + argv)
             bm.run_am_3way_benchmark = lambda **kw: {"status": "AM_3WAY_PASS", "verdict": {"u4_real_load_verified": True}, "trace": []}
             try:
                 for row in rec_lines:
-                    rc_m = bm.main(["RUN_3WAY"] + row["argv"])
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        rc_m = bm.main(["RUN_3WAY"] + row["argv"])
                     self.assertEqual(rc_m, 0, f"Recorded argv failed real producer parser for {row['name']}: {row['argv']}")
             finally:
                 bm.run_am_3way_benchmark = orig_run
