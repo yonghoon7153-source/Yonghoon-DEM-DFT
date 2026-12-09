@@ -210,3 +210,7 @@ rot = ③ 쌍극자 (알갱이 |p|/A ≥ 0.099 e/Å · 문턱 0.001) · ref = �
   - 컨테이너 재시작 (12-09) → 에이전트 B 멈춤 → 같은 worktree (`.claude/worktrees/agent-…` · 변경 `gb_rigid_separation.py` +35/−16 · scratch 그대로) 에서 이어 돌림.
   - θ: 사용자 *'(나)를 하면 손해가 있어?'* → 답 (비용 · 위험 · (가) 가 내려놓는 것) 하고 다시 물음 · 답 대기.
   - 원격 마지막 실측 = **kgy 12-09 13:01 KST** (사용자 붙임): K1 G8 첫 점 `k1g8_T253.15_s12500` SCF 반복 3 회 (시작 12:56) · 나머지 9 대기 · 문제 0 · GPU 11,664 / 24,576 MiB (우리 pw.x ≈ 7.7 GB · 남의 것 3.95 GB 포함).
+  - **결정 θ = (나)** (사용자 12-09 *'그래도 해보는게 낫지 않을까? 나로 가자'*) — 개정 2 초안의 고를 거리를 권고와 함께 물음 · θ 카드 키 `⏩_사용자_결정_2026_12_09_후보_0_뒤` · 허브 §15. 결정 원장 항목은 개정 2 비준 때 (proposed → active).
+  - **B 스냅숏 (사용자 '재시작돼도 휘발되지 않게 bundle 같은 걸로')** — `kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` (worktree.patch · scratch.tar.gz · MANIFEST.json · snapshot.sh) · 10 분마다 바뀌었을 때만 커밋 · push (백그라운드 되풀이 · 최대 2 h 뒤 다시 건다) · 첫 `d69dc8273` 13:08 KST · 되살리기 시험 통과.
+    복귀 · 새 컨테이너에서 B 를 되살릴 때: `git worktree add --detach <폴더> 1d3deda75 && git -C <폴더> apply --binary worktree.patch` · scratch 는 `tar -xzf`. B 의 진짜 커밋이 들어가면 이 폴더는 지운다 (기록은 git 에).
+    ⚠ 메인 커밋은 `flock .git/wip_snapshot.lock` 으로 스냅숏과 줄 세운다.
