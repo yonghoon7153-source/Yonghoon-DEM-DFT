@@ -1,0 +1,79 @@
+W1E-RII-1209 INDEPENDENT DETERMINISTIC VERIFICATION
+DEVELOPMENT_DATA_ONLY | pure Python + NumPy | deterministic output
+
+=== [E1] PRODUCER PINS, REVISION HASHES & GATE WIRING ===
+  HEAD scripts/suyoung_3d_am_benchmark.py : bytes=265670 sha256=452af29b167ca9c5a64759c18519d91b115749c3469ca3ab4f8dbac9524e0e3a
+  HEAD scripts/suyoung_3d_stage4_dev.py   : bytes=90037 sha256=3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22
+  HEAD scripts/additives.py               : bytes=104659 sha256=e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a
+  git:66c2349de (old_W1E     )             : bytes=252302 sha256=3b0b47e4f43c6e4ee92d045eb506896c163aba6cd3edd92d7d1e07526c726107
+  git:662634c3d (route_ii_fix)             : bytes=259436 sha256=00940ca190cc92649baba9dbc4398e34dfa25b3fac94ef2cd5beb45c8a7427a0
+  gate_hits scripts/check_all.sh              : 0
+  gate_hits .github/workflows/discipline.yml  : 0
+
+=== [E2] Q1: FLOOR FIX EXACTNESS, z_floor_box & B-SPLINE BARRIER ===
+  valid integer (lx,cells,sz) pairs: 28 | f64_exact=28/28 | round6_exact=28/28
+  subcell sz refused by validate_bc_modes: 30/30 | k_floor<2 refused by resolve_k_floor: 2/2
+  legacy float32 mismatches (6): lx=20 6c sz=0: legacy=2 fix=3; lx=20 12c sz=0: legacy=5 fix=6; lx=20 12c sz=1: legacy=6 fix=7; lx=2.5 6c sz=0: legacy=2 fix=3; lx=2.5 12c sz=0: legacy=5 fix=6; lx=2.5 12c sz=1: legacy=6 fix=7
+  bspline z-z_floor=-0.6000 dx: ks=[1, 2, 3] w_unpinned=0.00000000
+  bspline z-z_floor=-0.5001 dx: ks=[1, 2, 3] w_unpinned=0.00000000
+  bspline z-z_floor=-0.5000 dx: ks=[2, 3, 4] w_unpinned=0.00000000
+  bspline z-z_floor=-0.4999 dx: ks=[2, 3, 4] w_unpinned=0.00000000
+  bspline z-z_floor=-0.4000 dx: ks=[2, 3, 4] w_unpinned=0.00500000
+  bspline z-z_floor=-0.2500 dx: ks=[2, 3, 4] w_unpinned=0.03125000
+  bspline z-z_floor=+0.0000 dx: ks=[2, 3, 4] w_unpinned=0.12500000
+
+=== [E3] Q1(다) & Q2: ADVERSARIAL COUNTEREXAMPLES ===
+  P2-01 validate_bc_modes('k_floor','legacy',(0,0,-1)) -> ACCEPTED ('k_floor', 'legacy')
+  P2-01 CLI 8c_sz0.5: rc=2 refused_before_work_msg=True
+  P2-01 CLI 4c_sz-1 : rc=1 refused_before_work_msg=False
+  P2-02 make_bc_fix_meta(k_floor,linear) keys (5): ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'floor_plane_box']
+  P2-02 make_bc_fix_meta(legacy,linear)  vals     : floor_plane_k=None floor_plane_box=None
+  Q9    make_bc_fix_meta(with ramp)      keys (7): ['bc_fix_generation', 'floor_bc', 'lid_bc', 'floor_plane_k', 'floor_plane_box', 'lid_ramp_cells', 'lid_ramp_shape']
+  P2-02 npz(legacy_none   ): bc_members(0)=[] floor_plane_k=None
+  P2-02 npz(k_floor_linear): bc_members(4)=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] floor_plane_k=3
+  P2-02 npz(legacy_linear ): bc_members(4)=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc'] floor_plane_k=-1
+  P2-02 npz(with_ramp     ): bc_members(6)=['bc_fix_generation', 'floor_bc', 'floor_plane_k', 'lid_bc', 'lid_ramp_cells', 'lid_ramp_shape'] floor_plane_k=4
+  Q2    legacy generator 2nd parse_grid_origin_shift_dx: ValueError_exhausted
+
+=== [E4] Q3: LID (a) IMPULSE LEDGER & DOUBLE-CLAMPING MACH SCALING ===
+  f32 impulse==m*(v-v_new): n_active=4088 max_rel_err=1.081e-04 p99=3.883e-06
+  Q9 max |lid_ramp_fraction(W=1,linear) - lid_cover_fraction| = 0.000e+00
+  tiny_8c_M0.015  : dz/step=0.002424 dx dz/20=0.04847 dx rows/cell= 20.63 600s=1.4542 dx | (a) pk=0.0339 s90=0.0727 | (ref smW2) pk=0.1503 s90=0.2278
+  tiny_6c_M0.015  : dz/step=0.002424 dx dz/20=0.04847 dx rows/cell= 20.63 600s=1.4542 dx | (a) pk=0.0339 s90=0.0727 | (ref smW2) pk=0.1503 s90=0.2278
+  prod_8c_M0.0025 : dz/step=0.000404 dx dz/20=0.00808 dx rows/cell=123.78 600s=0.2424 dx | (a) pk=0.0141 s90=0.0303 | (ref smW2) pk=0.0816 s90=0.1240
+  prod_8c_M0.00125: dz/step=0.000202 dx dz/20=0.00404 dx rows/cell=247.57 600s=0.1212 dx | (a) pk=0.0101 s90=0.0214 | (ref smW2) pk=0.0648 s90=0.0984
+
+=== [E5] Q4 & Q5: BINOMIAL TAILS, CROSSING RATES & Q2 n=4 BLIND SPOT ===
+  s8_0 z_lid_init=28.3351 dx | leg_end=20.7250 dx (trav=7.6101 dx, crossings=8) | fix_end=17.6713 dx (trav=10.6638 dx, crossings=11) | len_ratio=1.4013
+  >= 4 MPa: leg n=29 (3.625/cross) Q1=3.053e-16 4*max=1.221e-15 | fix n=40 (3.636/cross) Q1=9.840e-01 4*max=1.861e-02
+  >= 8 MPa: leg n=21 (2.625/cross) Q1=2.274e-13 4*max=9.095e-13 | fix n= 9 (0.818/cross) Q1=1.000e+00 4*max=4.272e-04
+  >=12 MPa: leg n=17 (2.125/cross) Q1=5.821e-11 4*max=2.328e-10 | fix n= 4 (0.364/cross) Q1=1.000e+00 4*max=1.562e-02
+  >=20 MPa: leg n=10 (1.250/cross) Q1=9.537e-07 4*max=3.815e-06 | fix n= 0 (0.000/cross) Q1=1.000e+00 4*max=1.000e+00
+  max_rise_ratio 82.62/14.18 = 5.8265 (inv=0.1716 vs 1/6=0.1667)
+  Q2 any-quarter min 4*binom_tail: n=4 (4/4) -> 0.015625 (>0.01, CANNOT trigger); n=5 (5/5) -> 0.003906 (<0.01)
+
+=== [E6] Q6 & Q9: BITPROOF, LONG-LEGACY & LID-RAMP ARTIFACT AUDIT ===
+  bitproof all_pass=True cases=7 verdicts=[('C0', 'IDENTICAL', True), ('P1', 'IDENTICAL', True), ('P2', 'IDENTICAL', True), ('P3', 'IDENTICAL', True), ('P4', 'IDENTICAL', True), ('N1', 'DIFFERENT', True), ('N2', 'DIFFERENT', True)]
+  long_leg all_identical=True runs=[('f6', 'IDENTICAL', True), ('s8_0', 'IDENTICAL', True), ('s8_h', 'IDENTICAL', True)]
+  lidramp  all_pass=True cases=[('D0', 'IDENTICAL', True), ('D1', 'IDENTICAL', True), ('D2', 'IDENTICAL_EXCEPT_RAMP_KEYS', True)]
+  bitproof P1 new_keys_b == make_bc_fix_meta: True
+  bitproof P2 new_keys_b == make_bc_fix_meta: True
+  bitproof N1 new_keys_b == make_bc_fix_meta: True
+  bitproof N2 new_keys_b == make_bc_fix_meta: True
+
+=== [E7] Q7 & Q9: LAYER-A TESTS & MUTATION DISCRIMINATION ===
+  test_suyoung_3d_bc_fix.py (legacy): rc=1 ran=10 status=FAILED (failures=3, skipped=6)
+  test_suyoung_3d_bc_fix.py (fixed ): rc=0 ran=10 status=OK (skipped=4)
+  test_suyoung_3d_lid_ramp.py       : rc=0 ran=9 status=OK
+  mutation baseline   : (6, [], [])
+  mutation k_floor-1  : (6, ['test_a1_floor_plane_is_the_nominal_floor_production_grids', 'test_a5_bc_modes_defaults_refusals_and_cli'], [])
+  mutation k-0.5_sign : (6, ['test_a4_lid_cover_fraction_reference'], [])
+  mutation drop_sz_chk: (6, ['test_a2_subcell_z_shift_moves_the_floor_or_is_refused'], ['test_a5_bc_modes_defaults_refusals_and_cli'])
+  mutation legacy_step: (6, ['test_a3_lid_clamp_changes_continuously', 'test_a4_lid_cover_fraction_reference'], [])
+
+=== [E8] Q8: WAVE 1E PIN CHECK & LEDGER STATUS ===
+  test_suyoung_3d_wave1e.py on HEAD: rc=1 status=FAILED (failures=1) fails=['test_producer_files_equal_plan_pins_and_wave1d_module_unchanged']
+  ledger W1EH-P101: severity=P1 status=claimed_fixed claimed_fixed_sha=662634c3d has_partial_note=False
+  ledger W1EH-P102: severity=P1 status=open claimed_fixed_sha=None has_partial_note=True
+
+ALL_CHECKS_COMPLETED
