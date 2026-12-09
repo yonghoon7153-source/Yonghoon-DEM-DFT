@@ -1,19 +1,31 @@
 {
  "what": "agentC 작업 폴더의 커밋 전 변경 스냅숏 — 컨테이너 재시작 · 회수 대비 (사용자 12-09 '재시작돼도 휘발되지 않게')",
- "taken_at": "2026-12-09 14:24:17 KST",
+ "taken_at": "2026-12-09 14:34:21 KST",
  "base_commit": "9e66a6939ecdd4f072ddf09c0827f7415c84723d",
  "worktree": ".claude/worktrees/agent-abfdf96ccf00298de (로컬 · 저장소 밖)",
  "files": {
   "worktree.patch": {
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "sha256": "c4f5a8365ce0612277495f04de099fcaad750dd3a41dfcaf2ef0592c1c2e9406",
    "what": "git diff --binary HEAD (추적 + 새 파일 · .gitignore 존중)"
   },
   "scratch.tar.gz": {
-   "sha256": "60cdda7dad66567da58269087b4f72c8b74f7c4dc30b768c2b744be07d199e0f",
+   "sha256": "525179ceb811440a4d39f8897f286c79a47d5ca5ac17ebe04b8a5ac50d03a5bc",
    "what": "scratch (venv · __pycache__ 뺌)"
   }
  },
- "diff_stat_tail": [],
+ "diff_stat_tail": [
+  " .../SHA256SUMS                                     |    4 +",
+  " .../counts.csv                                     |   79 +",
+  " .../counts.json                                    | 4059 ++++++++++++++++++++",
+  " .../counts_candidates.csv                          | 1408 +++++++",
+  " .../counts_summary.csv                             |   11 +",
+  " tools/wad/gb_csl_bicrystal.py                      |  590 ++-",
+  " tools/wad/gb_theta_uma.py                          |  898 +++--",
+  " tools/wad/run_gb_theta_uma_ibb.sbatch              |   10 +-",
+  " tools/wad/test_run_gb_theta_uma_ibb.sh             |   20 +-",
+  " tools/wad/watch_gb_theta_uma_ibb.sh                |   51 +-",
+  " 10 files changed, 6740 insertions(+), 390 deletions(-)"
+ ],
  "restore": [
   "git worktree add --detach <새 폴더> 9e66a6939ecdd4f072ddf09c0827f7415c84723d",
   "git -C <새 폴더> apply --binary worktree.patch",
