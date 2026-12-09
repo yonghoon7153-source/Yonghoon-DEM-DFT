@@ -1,0 +1,1 @@
+NGPU=4 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침 BASIS=탐침 모드 — R0 문턱을 걸지 않고 단계마다 360 초만 돈다 (r0_probe.txt)

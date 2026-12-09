@@ -1,0 +1,5 @@
+gpu03
+0, NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB
+1, NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB
+2, NVIDIA GeForce RTX 3090, 570.124.06, 24576 MiB
+NGPU=3 (mpirun -np 3 · pw.x -nk 1 · 평면파 나눔) · CPU 12 · R0 NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침 BASIS=탐침 · 탐침 360 초/단계
