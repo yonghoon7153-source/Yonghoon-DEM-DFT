@@ -79,6 +79,14 @@ evidenceScope: multi-source-primary
 
 ⏳ 에이전트 B (2 단계 도구) · C (θ 개정 2 도구) 가 끝나면 서브 Claude 가 여기에 채운다 — 바뀐 파일 · 커밋 · 시험 수 · 변이 수 · 에이전트가 남긴 질문 (사용자 결정 거리).
 
+**⚠ 서브 Claude 가 여기를 못 채우고 끝났으면 (⏳ 가 남아 있으면) agy 가 이어받는다** — 에이전트 작업은 10 분마다 저장소에 꾸러미로 올라가 있다:
+`kb/projects/handoff_2026_12_09/agentB_wip_snapshot/` (2 단계 도구) · `agentC_wip_snapshot/` (θ 개정 2 도구) — 각 `worktree.patch` (커밋 전 변경 · 새 파일 포함) · `scratch.tar.gz` · `MANIFEST.json` (기준 커밋 · 찍은 시각 · 되살리는 법).
+1. 마지막 꾸러미를 그 기준 커밋 위에 적용: `git -C "$HOME/wt_agy_1209" apply --check --binary kb/projects/handoff_2026_12_09/agentB_wip_snapshot/worktree.patch` → 되면 `apply --binary` (B 는 기준 `1d3deda75` · C 는 `9e66a6939` 위에서 만든 패치 — 그 뒤 커밋이 같은 파일을 안 건드렸으면 그대로 붙는다 · 안 붙으면 멈추고 사용자에게).
+2. 브리프를 다시 읽고 (B = `kb/projects/handoff_2026_12_09/agentB_brief.txt` · C = 허브 §15 의 θ 개정 2 + θ 카드 키 `⏩_개정_2_2026_12_09_결과_전`) 빠진 일을 끝낸다 — 꾸러미는 **미완성일 수 있다** (MANIFEST 의 시각 · diff 요약을 본다).
+3. 시험: B = `python3 tools/wad/gb_rigid_separation.py --selftest` · `python3 tools/wad/gb_relax_mutations.py --selftest` (기준선 30/31 — 실행기 손 변이 셋이 두 곳에 걸리는 옛 깨짐) · `bash tools/wad/test_run_gb_relax_ibb.sh` · `bash tools/electronic/watch_qe_chain_ibb.sh --selftest` · `bash tools/wad/test_run_gb_sep_ibb.sh` (1 단계 봉인 36/36) /
+   C = `python3 tools/wad/gb_csl_bicrystal.py --selftest` · `python3 tools/wad/gb_theta_uma.py --selftest` · `bash tools/wad/test_run_gb_theta_uma_ibb.sh` · `bash tools/wad/watch_gb_theta_uma_ibb.sh --selftest` · 각 `--mutants` (P0 · P1 이라 전수).
+4. 통과하면 agy 브랜치에 커밋 (메시지에 '에이전트 B/C 작업 이어받음 · 꾸러미 <시각>') · 이 문서 §6 에 기록 · 일요일 Claude 가 다시 본다.
+
 ## 3. DEM 03 — agy 가 바로 할 일 (순서)
 
 ⏳ 3-1 블록 · 3-2 요청서 §4–§5 는 B 가 끝난 뒤 서브 Claude 가 채운다.
