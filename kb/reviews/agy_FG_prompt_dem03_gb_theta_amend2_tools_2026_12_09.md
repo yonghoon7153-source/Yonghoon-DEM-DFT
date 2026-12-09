@@ -7,7 +7,7 @@ letter: FG
 track: wad
 channel: agy
 kind: prompt
-status: 발송 준비 끝 (12-09 · 에이전트 C 결과 01a67b2f2 · B 판 gb_rigid_separation 15b24a97 과 합동 재실행 · counts 0 차 확인) · 보낼 곳 = agy 반박창 (지금) · Codex 는 토큰이 열려 사용자가 말할 때 같은 글
+status: Codex 발송 대기 누적 (12-09 사용자 지시 — 원래 agy 반박창에서 실무 진행 중이라 agy 반박 생략 · Codex 토큰이 열려 사용자가 말할 때 발송 · 에이전트 C 01a67b2f2 · B 판 gb_rigid_separation 15b24a97 합동 재실행 · counts 0 차 확인)
 confidence: medium
 verificationStatus: unverified
 explored: false

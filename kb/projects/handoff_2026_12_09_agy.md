@@ -187,7 +187,13 @@ evidenceScope: multi-source-primary
     `gb_csl_bicrystal --selftest` **138/138** · `gb_theta_uma --selftest` **184/184** · `test_run_gb_theta_uma_ibb.sh` **93/93** · `watch_gb_theta_uma_ibb.sh --selftest` **68/68** ·
     `gb_rigid_separation --selftest` (D3 포함) **56/56 · 158/158 · 146/146** · `gb_relax_mutations` **36/36** · `test_run_gb_relax_ibb.sh` **126/126** · `watch_qe_chain_ibb.sh` **116/116** · `test_run_gb_sep_ibb.sh` **36/36** · `test_r0probe_block.sh` **15/15**.
   - `gb_csl_bicrystal.py counts` 를 B 판 `gb_rigid_separation.py` (`15b24a97…`) 기준으로 재실행 → `db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/` 와 `counts_summary.csv` · `counts.csv` · `counts_candidates.csv` **바이트 일치** (`counts.json` 도 `made_at` · `tool_sha256` 빼고 100 % 동일 · Σ3 (111) 425 / 381 / 359 불변).
-  - FG 반박 요청서 `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` 작성 (발송 준비 끝 · agy 반박창 지금 · Codex 는 사용자가 말할 때 같은 글) · 생성 파일 (`kb/reviews/INDEX.md` · `kb/index.md`) 갱신 · B 결정 거리 1–9 + C 질문 Q1–Q8 권고와 함께 사용자 질문 대기 · §3-1 R0 탐침 블록 전달 준비 끝.
+  - FG 반박 요청서 `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` 작성 (발송 준비 끝 · agy 반박창 지금 · Codex 는 사용자가 말할 때 같은 글) · 생성 파일 (`kb/reviews/INDEX.md` · `kb/index.md`) 갱신 · B 결정 거리 1–9 + C 질문 Q1–Q8 권고와 함께 사용자 질문 대기 · §3-1 R0 탐침 블록 전달 준비 끝. 커밋 `3d3d2b169`.
+- **12-09 16:31 KST (사용자 지시 — FF · FG 반박은 agy 반박창 생략 · Codex 대기 누적)**:
+  - 원래 agy 반박 창에서 실무를 진행 중이므로, FF (`kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md`) · FG (`kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md`) 는 agy 반박창에 보내지 않고 **Codex 반박 대기 목록에 누적**해 두었다가 사용자가 Codex 를 열 때 보낸다 (기존 FE `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` 도 Codex 대기 누적). 매 답 끝 꼬리에 Codex 반박 누적 목록 + 일요일 Claude 반입 / 인계 ZIP 누적 목록을 함께 유지한다.
+- **12-09 16:30 KST (원격 잡 · ibb R0 탐침 넷 제출 확인 — 사용자 watch 출력)**:
+  - `r0p010` **JOBID `401922`** (3 장 · `gpu03` · `RUNNING` 1:04 · `01_gb_relax[탐침]` 60/360 s · E_pw 12.44 GB/장 · 실측 13.0 / 24 GB/장 · SCF 반복 1 · `No symmetry found` · `02_open_relax[대기]`)
+  - `r0p111` **JOBID `401923`** (3 장 · `PENDING QOSMaxGRESPerUser`) · `r0p110a` **JOBID `401924`** (3 장 · `PENDING`) · `r0p110b` **JOBID `401925`** (4 장 · `PENDING`).
+  - `kb/open_items.md` DEM 03 줄에 JOBID 넷 · 시각 기록.
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
