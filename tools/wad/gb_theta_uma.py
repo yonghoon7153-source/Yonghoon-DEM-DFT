@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""gb_theta_uma.py — θ UMA 카드의 UMA 쪽: V1 강체 단일점 (봉인) · V1 판정 · Σ 훑기 (§4 ⑥–⑫). 화면은 진행만 · 값은 봉인 파일에만.
+"""gb_theta_uma.py — θ UMA 카드의 UMA 쪽: V1 강체 단일점 (봉인) · V1 판정 · Σ 훑기 (§4 ⑥–⑫) · V3b DFT SCF 입력 · 판정 (개정 1). 화면은 진행만 · 값은 봉인 파일에만.
 
-카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로 · §1b · §2 · §4–§6 · §9 · §10).
+카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로 · §1b · §2 · §4–§6 · §9 · §10) ·
+  개정 1 (결과 전 · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · ① 벌크 comp1 V0 · ⑤–⑧ · B DFT 쪽 게이트 R0–R4 · V3b 만드는 길).
     python3 tools/wad/gb_theta_uma.py v1-run   --src <1 단계 원자료 폴더> --out <폴더> [--device cuda] [--preflight]
     python3 tools/wad/gb_theta_uma.py v1-judge --sealed <폴더>/v1_uma_energies.json --sha256 <64 자> [--dft_csv …] [--dft_result …] [--json <출력>]
-    python3 tools/wad/gb_theta_uma.py sweep    --candidates <candidates_<면>.json> --out <폴더> [--candidates_sha256 <64 자>] [--device cuda] [--preflight]
+    python3 tools/wad/gb_theta_uma.py sweep    --candidates <candidates_<면>.json> --out <폴더> [--candidates_sha256 <64 자>] [--bulk_sha256 <64 자>]
+                                               [--device cuda] [--preflight]      # --bulk_sha256 기본 = 카드 벌크 comp1 V0 (다른 값은 종료 8)
+    python3 tools/wad/gb_theta_uma.py v3b-prepare --sweep <폴더>/sweep_111.json --sha256 <64 자> --out <새 폴더> [--r0_from <R0 탐침 잡 폴더>]
+    python3 tools/wad/gb_theta_uma.py v3b-judge   --dir <V3b 본 런 잡 폴더> [--json <게이트 표>]
     python3 tools/wad/gb_theta_uma.py --selftest     # 가짜 계산기 (ase LJ) · 양성 + 음성 (V1 은 1 단계 입력 17 개 사본에서)
-    python3 tools/wad/gb_theta_uma.py --mutants      # 판정 · 고르기 · 기하 함수마다 한 자리를 바꿔 selftest 가 빨간불인지
+    python3 tools/wad/gb_theta_uma.py --mutants      # 판정 · 고르기 · 기하 · 벌크 · V3b 함수마다 한 자리를 바꿔 selftest 가 빨간불인지
+  종료: 0 끝 · 1 못 넘음 (v1-judge · v3b-judge) · 2 거부 · 3 판정 못 함 · 4 기하 · 6 후보 0 · 7 수렴 상태 없음 · 8 벌크 거부 (개정 1 ①) · 9 시험 멈춤.
   ibb 잡 = tools/wad/run_gb_theta_uma_ibb.sbatch (MODE=v1-run | sweep · 가짜 홈 시험 tools/wad/test_run_gb_theta_uma_ibb.sh) ·
   감시 = watch -n 30 'bash …/tools/wad/watch_gb_theta_uma_ibb.sh <JOBID>' — <out>/progress.txt (key=value · 값 없음) 를 읽는다:
     mode · stage_order (<열쇠>:<이름>,… — V1 은 단일점 · 봉인 둘) · stage.<열쇠> = 대기|진행|끝|멈춤 · done/total · current ·
@@ -26,6 +31,8 @@ v1-judge: 봉인 sha256 = --sha256 (+ .sha256 옆 파일) 일 때만 · ΔE(δ)/
   1 단계 G3 '통과' · CSV sha256 = 1 단계 결과 기록 · 넓이 = 1 단계 결과 기록 · δ0 의 DFT 값 = 0 일 때만 판정 (아니면 거부 · G3 면 '판정 못 함') ·
   화면 = 통과 / 못 넘음만 · --json = 게이트 표 (|Δ| · RMSE · 문턱 · 입력 sha256) — W 값은 어디에도 안 쓴다 (봉인 파일에만 있다) · 가짜 계산기 봉인은 판정 안 함.
 sweep (카드 §4 ⑥–⑫ · 입력 = gb_csl_bicrystal.py build 의 candidates_<면>.json):
+  ① 벌크 게이트 (개정 1 ①): 후보 파일의 bulk.sha256 = 카드 벌크 comp1 V0 (gb_csl_bicrystal.COMP1_SHA256) 이고 --bulk_sha256 도 그 값일 때만 —
+     아니면 preflight 앞에서 종료 8 (파일 안 씀) · 봉인 기록에 벌크를 옮겨 적는다.
   ⑥ (꼴 × 종결 × 이동) 마다 간격 GAPS 9 점 강체 단일점 (다른 알갱이 쌍 < 1.5 Å 인 δ 는 건너뛰고 적는다) → 그 후보의 최저 δ
   ⑦ (꼴 × 종결) 묶음마다 최저 10 — 그 δ 에서 ④ 를 다시 보고 걸리면 빼고 (적고) 다음 후보
   ⑧ 10 개 이완 → 묶음의 수렴한 최저 3 은 c 를 −0.5 · −0.25 · +0.25 · +0.5 Å (알갱이 2 를 Δc/2 · 두 입계에 같게) 로 다시 이완 →
@@ -36,6 +43,18 @@ sweep (카드 §4 ⑥–⑫ · 입력 = gb_csl_bicrystal.py build 의 candidates
   ⑫ 고른 상태를 알갱이마다 +ceil(5 Å / d) 층 → 같은 꼴 · 종결 · 이동 · 입계 간격 (δ + Δc/2) 으로 다시 만들어 이완 · 열기 → |ΔW| ≤ 0.01 J/m² 면 통과 ·
      넘으면 두꺼운 셀이 주 셀 (V3 도 그 셀 · 메모리 다시 봄)
   봉인: sweep_<면>.json (+ .sha256) · 구조 (load_structure 꼴 JSON + xyz + vasp): 주 셀 입계 · 주 셀 열린 상태 · V3b 최저 셋 · 두께 탐침 · 얇은 셀.
+     V3b 셋 = 고르기 순위 (choice.ranked) 앞 셋 · 입계 1 이 z 면 하나로 안 갈리는 상태도 쓴다 (표지 · V3b 는 입계 상태 SCF 라 열지 않는다 —
+     0b9f7ec3 은 그런 상태를 뺐다 · 그러면 순위와 셋이 어긋난다).
+  개정 1 ⑤–⑧ (⑤ 묶음마다 최저 셋 · 끝점 맞춤은 표지만 · ⑥ Δσ = ΔE/(2A) · 미수렴 빼고 기록 · 진 꼴 근접이면 범위 둘 · ⑦ 1.5 Å 겹침은 δ 0 만 버림 ·
+     ⑧ ⑫ 뒤 c 를 다시 안 훑음) 은 0b9f7ec3 의 읽기 그대로 정했다 — 이 판과 차이 없음 (2026-12-09 맞대 봄 · 위 ⑥–⑫ 절과 아래 '못 하는 것').
+v3b-prepare (개정 1 'V3b_만드는_길' · B R0): 봉인 훑기 (면 111 · uma · '봉인 끝' · 벌크 comp1 V0 · v3b = 순위 앞 셋 · 상태 파일 sha256) →
+  NN_v3b_N.in 셋 = gb_rigid_separation.write_input (2 단계 줄 · δ 0 · 진공 없음 · k = ceil(20 Å / |a_i|)) 에서 tprnfor 한 줄만 뺀 SCF
+  (tstress · dipfield · relax · pseudo_dir 없음 — 있으면 거부) · manifest.json (에너지 없음) · R0.txt · SHA256SUMS · PSEUDO_SHA256 — run_gb_relax_ibb.sbatch 가 돈다.
+  R0.txt 는 탐침 전 장 수 넷 다 none (본 런 RC 5 · PROBE=1 탐침만 돈다) → 탐침 잡 폴더를 --r0_from 으로 주면 탐침이 돈 입력 sha256 = 이 입력 ·
+  STEP 줄 = 꼬리표 셋 · 끝 줄 ('NGPU=<1–4> PER_CARD_GB=<값|none> BASIS=…') 하나일 때만 그 줄을 새 폴더 R0.txt 에 옮긴다 (출력 폴더는 늘 새 폴더).
+v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 · SHA256SUMS · manifest 꼴 · 시험 봉인을 거부하고 출력마다 R1 (SCF 미수렴 · JOB DONE) ·
+  SCF 한 점 ('!' 한 줄 · Final energy · bfgs 없음) · 원자 수를 본 뒤 σ 차 = [E(고른 = 순위 1) − min E(셋)] × 13.6057 / (2A) × 16.0217663 ≤ 0.02 J/m² 면 통과
+  (고른 상태가 DFT 최저면 0) · D3 는 게이트 밖 기록만 · 화면 = 통과 / 못 넘음만 · --json = σ 차 · 순서 (에너지 칸 없음).
   이어 돌리기: 같은 --out 이면 끝난 단일점 (rigid.jsonl) · 이완 (폴더마다 init.json 의 시작 구조 해시 = 새 시작 구조) 을 다시 안 돌린다.
 
 ⛔ 못 하는 것:
@@ -49,6 +68,11 @@ sweep (카드 §4 ⑥–⑫ · 입력 = gb_csl_bicrystal.py build 의 candidates
   · ⑫ 두꺼운 셀은 c 를 다시 훑지 않는다 (같은 입계 간격) · V3b 셋은 얇은 셀 고르기에서 나온다 · 열린 상태가 미수렴이면 W 칸을 비운다.
   · 이완 경로 · 궤적을 남기지 않는다 · UMA 가 옳은지는 모른다 (게이트 V1–V3 가 본다) · GPU 공유 감시 없음 (ibb 장은 잡 몫) ·
     D3 · ATM 은 simple-dftd3 가 있을 때만 (없으면 '없음' 으로 적고 W_UMA 만).
+  · 벌크 게이트는 sha256 만 본다 — 후보 파일이 그 벌크에서 바르게 만들어졌는지는 gb_csl_bicrystal 이 본다 (여기선 다시 안 짓는다).
+  · V3b: 셋 = 순위 앞 셋 (전체) — 개정 1 '(꼴 × 끝면) 최저 셋' 이 묶음마다 하나인지는 정하지 않았다 (사용자 질문) · Σ3 (111) 후보가 0 이면
+    V3b 를 못 만든다 ('봉인 끝' 훑기가 없다 · 개정 1 후보_0 → 사용자에게 묻는다) · R1 다시 돌리기 (SCF 점은 처음부터 β 0.1 로 한 번) 입력은
+    아직 안 만든다 — v3b-judge 가 종료 3 으로 멈춘다 · R0 값을 정하지 않는다 (탐침 끝 줄을 옮길 뿐 · 넘으면 장 수를 바꾸는 건 사람) ·
+    V3 (2 단계 DFT 이완 · W 비교) 는 gb_rigid_separation 쪽이다 · DFT 에너지를 화면 · 게이트 표 어디에도 안 쓴다 (출력 파일에만).
 """
 import argparse
 import csv
@@ -105,6 +129,21 @@ V1_STAGES = (("s6", "V1 단일점"), ("seal", "봉인"))
 D3_IMPL = None                     # 시험이 갈아 끼운다 (None = G.d3_geoms)
 ATM_IMPL = None                    # 시험이 갈아 끼운다 (None = U.atm_term)
 JM2 = G.EV_A2_TO_J_M2
+# V3b (개정 1 'V3b_만드는_길' · 12-08 비준 '넣음') — Σ3 (111) UMA 최저 셋의 UMA 이완 구조로 DFT SCF · 고른 상태가 DFT 셋 중 최저이거나 σ 차 ≤ 0.02 J/m²
+V3B_SCHEMA = "gb_theta_uma_v3b/v1"
+V3B_GATES_SCHEMA = "gb_theta_uma_v3b_gates/v1"
+V3B_N = 3                          # 최저 셋
+V3B_PLANE = "111"                  # Σ3 (111) 만
+V3B_TOL = 0.02                     # J/m² · σ 차 (주기 셀 입계 둘 · ΔE / (2A))
+V3B_DROP = "    tprnfor     = .true."   # 2 단계와 같은 설정 (G.write_input) 에서 이 줄만 뺀다 — tprnfor · tstress 없음
+V3B_FORBID = ("tprnfor", "tstress", "tefield", "dipfield", "'relax'", "pseudo_dir", "nstep")
+V3B_SELECT = ("봉인 훑기의 고르기 순위 (choice.ranked · 수렴한 이완 · 다듬은 상태 · UMA E 오름) 의 앞 셋 = sweep 의 v3b (0b9f7ec3 읽기) — "
+              "개정 1 '(꼴 × 끝면) 최저 셋' 이 묶음마다 하나인지는 정하지 않았다 (사용자 질문)")
+V3B_GATE_RULE = ("V3b 통과 = 고른 상태 (UMA 최저 = 순위 1) 가 DFT 셋 중 최저이거나 σ 차 [E_DFT(고른) − min E_DFT] / (2A) ≤ 0.02 J/m² · "
+                 "DFT = 2 단계와 같은 설정의 SCF 한 점 (진공 · dipfield · tprnfor · tstress 없음) · D3 는 게이트 밖 (기록만)")
+R0_PENDING = ("탐침 전 — θ 개정 1 B R0: V3b 입력이 생기면 run_gb_relax_ibb.sbatch PROBE=1 로 잰 뒤 v3b-prepare --r0_from <탐침 잡 폴더> 로 "
+              "새 폴더 (장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB)")
+R0_PROBE_RE = re.compile(r"^NGPU=([1-4]) PER_CARD_GB=([0-9]+(?:\.[0-9]+)?|none) BASIS=(.+)$")
 
 
 class Refuse(Exception):
@@ -113,6 +152,10 @@ class Refuse(Exception):
 
 class CannotJudge(Exception):
     """판정 못 함 (종료 3) — DFT 쪽에 값이 없다 (1 단계 G3 등)."""
+
+
+class BulkRefuse(Refuse):
+    """벌크 거부 (종료 8) — 후보 파일 · 봉인 훑기의 벌크 sha256 이 카드 벌크 comp1 V0 가 아니다 (개정 1 ①)."""
 
 
 # ─────────────────────────────── 작은 도구 ───────────────────────────────
@@ -607,6 +650,18 @@ def _atm(at):
 
 
 # ─────────────────────────────── 훑기 — 후보 파일 · 이완 ───────────────────────────────
+def bulk_gate(C, want_bulk_sha=B.COMP1_SHA256):
+    """개정 1 ① — 후보 파일 (gb_csl_bicrystal build) 의 벌크 sha256 = 카드 벌크 comp1 V0 일 때만 (아니면 BulkRefuse · 종료 8).
+    want_bulk_sha (실행기 BULK_SHA256 · --bulk_sha256) 도 카드 값이어야 한다 (두 곳 결박). 반환 후보 파일의 벌크 기록."""
+    if want_bulk_sha != B.COMP1_SHA256:
+        raise BulkRefuse(f"--bulk_sha256 {str(want_bulk_sha)[:16]}… ≠ 카드 벌크 comp1 V0 {B.COMP1_SHA256[:16]}… (개정 1 ① — 다른 벌크는 안 받는다)")
+    got = (C.get("bulk") or {}).get("sha256")
+    if got != want_bulk_sha:
+        raise BulkRefuse(f"후보 파일 벌크 sha256 {str(got)[:16]}… ≠ 카드 벌크 comp1 V0 {want_bulk_sha[:16]}… — "
+                         "후보 파일을 comp1 로 다시 만든다 (gb_csl_bicrystal.py build · 개정 1 ①)")
+    return C["bulk"]
+
+
 NEED = ("plane", "u1", "u2", "d_A", "area_A2", "n_layers", "nd_A", "gaps_A", "sets", "s", "oriented_bulk")
 
 
@@ -713,9 +768,10 @@ def _relpath(p):
     return os.path.relpath(ap, REPO) if ap.startswith(REPO + os.sep) else _home_scrub(ap)
 
 
-def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflight=False, quiet=False):
-    """§4 ⑥–⑫ → 봉인. 반환 (종료 코드, sha256 | None). 6 = 후보 0."""
+def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflight=False, quiet=False, want_bulk_sha=B.COMP1_SHA256):
+    """§4 ⑥–⑫ → 봉인. 반환 (종료 코드, sha256 | None). 6 = 후보 0 · 벌크가 comp1 V0 가 아니면 BulkRefuse (preflight 전 · 종료 8)."""
     C, csha = load_candidates(cand_path, want_sha)
+    bulk = bulk_gate(C, want_bulk_sha)
     cands = cand_list(C)
     plane = C["plane"]
     A = float(C["area_A2"])
@@ -723,7 +779,7 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     n_sp = len(cands) * len(GAPS)
     if preflight:
         print(f"preflight ✓ · {plane} · 후보 {len(cands)} · 묶음 {len({c['group'] for c in cands})} · 강체 단일점 ≤ {n_sp} · "
-              f"알갱이 다시 만들기 일치 {sum(sets_ok.values())}/{len(sets_ok)} · 원자 {C.get('n_atoms')}")
+              f"알갱이 다시 만들기 일치 {sum(sets_ok.values())}/{len(sets_ok)} · 원자 {C.get('n_atoms')} · 벌크 sha256 {bulk['sha256'][:16]}… (comp1 V0)")
         return 0, None
     sealed = os.path.join(out, f"sweep_{plane}.json")
     if os.path.exists(sealed):
@@ -736,7 +792,7 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     prog = Progress(out, "sweep", plane=plane, done=0, total=len(cands), n_unconv=0, n_skip_overlap=0, n_drop_eq=0)
     flags, cnt = [], {"이어": 0, "새로": 0}
     rec = {"schema": SWEEP_SCHEMA, "card": CARD, "tool": "tools/wad/gb_theta_uma.py sweep", "plane": plane,
-           "csl": C.get("csl"), "candidates": {"path": _relpath(cand_path), "sha256": csha, "n": len(cands)},
+           "csl": C.get("csl"), "candidates": {"path": _relpath(cand_path), "sha256": csha, "n": len(cands)}, "bulk": bulk,
            "settings": {"fmax_eV_A": FMAX, "steps": STEPS, "optimizer": OPT, "cell": "고정 · 이온만", "gaps_A": list(GAPS), "top_k": TOP_K,
                         "c_scan_A": list(C_SCAN), "n_refine": N_REFINE, "sigma_near_J_m2": SIGMA_NEAR, "open_delta_A": OPEN_DELTA,
                         "thick_add_A": THICK_ADD_A, "thick_tol_J_m2": THICK_TOL, "area_A2": A, "dsigma": "ΔE / (2A) (입계 둘)",
@@ -1022,12 +1078,11 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
                 shutil.copyfile(srcf, os.path.join(sd, f"{plane}_main_{suf}{ext}"))
                 files[f"{plane}_main_{suf}{ext}"] = _sha(srcf)
     v3b = []
-    for i, sid in enumerate(ch["ranked"][:3], start=1):
+    for i, sid in enumerate(ch["ranked"][:V3B_N], start=1):
         at, lab = atoms_of[sid]
         a_c, gap1 = recentre(at, lab)
-        if not separable(gap1):
-            flags.append(f"V3b {sid}: 입계 1 이 z 면 하나로 안 갈린다 — 구조를 안 쓴다")
-            continue
+        if not separable(gap1):    # 개정 1 V3b = 입계 상태 SCF (주기 셀 · 접어도 같은 구조) — 셋 다 쓴다 (0b9f7ec3 은 뺐다)
+            flags.append(f"V3b {sid}: 입계 1 이 z 면 하나로 안 갈린다 — V3b (입계 상태 SCF) 에는 쓴다 · 열기 (⑩ · V3) 에는 못 씀")
         files.update(write_state(a_c, lab, os.path.join(sd, f"{plane}_v3b_{i}"), meta_of(sid, {"state": f"입계 · UMA 이완 끝 · V3b {i} 번째 낮은 상태"})))
         v3b.append(sid)
     files["rigid.jsonl"] = _sha(rp)
@@ -1035,7 +1090,7 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
                 "rigid": {"file": "rigid.jsonl", "n_rows": len(done), "n_skip_overlap": sum(1 for r in done.values() if "skip" in r),
                           "best": best, "no_delta": nodelta},
                 "top": top, "drop_eq": drop_eq, "states": list(states.values()), "cscan": cscan, "cfit": cfit, "choice": ch,
-                "open": opened, "near_W": near_w, "thickness": thick, "main_cell": main_tag, "v3b": v3b,
+                "open": opened, "near_W": near_w, "thickness": thick, "main_cell": main_tag, "v3b": v3b, "v3b_rule": V3B_SELECT,
                 "chosen": {"sid": ch["chosen"], "variant": s["variant"], "term": s["term"], "cid": s["cid"],
                            "W_sep_uma_J_m2": (thick["open"]["W_sep_uma_J_m2"] if main_tag == "thick" else opened[ch["chosen"]]["W_sep_uma_J_m2"]),
                            "W_sep_uma_d3_J_m2": (thick["open"]["W_sep_uma_d3_J_m2"] if main_tag == "thick" else opened[ch["chosen"]]["W_sep_uma_d3_J_m2"])},
@@ -1049,6 +1104,220 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
             print(f"⚠ {f}", flush=True)
         print(f"봉인 → {sealed} · sha256 {h} · 이완 새로 {cnt['새로']} · 이어 {cnt['이어']}", flush=True)
     return 0, h
+
+
+# ─────────────────────────────── V3b (개정 1 · DFT SCF 입력 · 판정) ───────────────────────────────
+def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
+    """V3b 출발 — 봉인 훑기 (sweep_<면>.json) 의 sha256 (+ .sha256 옆 파일) · 꼴 · '봉인 끝' · 계산기 uma · 면 111 · 벌크 comp1 V0 ·
+    v3b = 고르기 순위 앞 셋 · 고른 상태 = 순위 1 · 상태 파일 sha256 = 봉인 기록 · meta sid 를 본다 (allow_mock = 시험 · 계산기 · 면만 푼다).
+    반환 (봉인 기록, 봉인 sha256, [(순위, sid, 상태 기록, 구조 파일)])."""
+    got = _sha(sealed)
+    if sha != got:
+        raise Refuse(f"봉인 훑기 sha256 불일치 ({got[:16]} ≠ {str(sha)[:16]}) — V3b 입력을 만들지 않는다")
+    side = sealed + ".sha256"
+    side_h = open(side, encoding="utf-8").read().split()[0] if os.path.exists(side) else got
+    if side_h != got:
+        raise Refuse("V3b: 봉인 옆 파일 (.sha256) 과 봉인 sha256 이 다르다")
+    R = json.load(open(sealed, encoding="utf-8"))
+    if R.get("schema") != SWEEP_SCHEMA:
+        raise Refuse(f"봉인 꼴 {R.get('schema')} ≠ {SWEEP_SCHEMA}")
+    if R.get("verdict") != "봉인 끝":
+        raise Refuse(f"봉인 판정 '{R.get('verdict')}' — '봉인 끝' 인 훑기만 (후보 0 · 수렴 상태 없음 봉인은 V3b 를 못 만든다)")
+    if not allow_mock and (R.get("calc") or {}).get("calc") != "uma":
+        raise Refuse(f"봉인 계산기 = {(R.get('calc') or {}).get('calc')} — UMA 훑기만 (가짜 계산기는 시험용)")
+    if R.get("plane") != V3B_PLANE and not allow_mock:
+        raise Refuse(f"면 {R.get('plane')} — V3b 는 Σ3 (111) 만 (개정 1)")
+    bsha = (R.get("bulk") or {}).get("sha256")
+    if bsha != want_bulk_sha or want_bulk_sha != B.COMP1_SHA256:
+        raise BulkRefuse(f"봉인 훑기 벌크 sha256 {str(bsha)[:16]}… ≠ 카드 벌크 comp1 V0 {B.COMP1_SHA256[:16]}… (개정 1 ①)")
+    ch = R.get("choice") or {}
+    v3b, ranked = list(R.get("v3b") or []), list(ch.get("ranked") or [])
+    if len(v3b) != V3B_N or v3b != ranked[:V3B_N]:
+        raise Refuse(f"V3b 셋 {v3b} ≠ 고르기 순위 앞 {V3B_N} {ranked[:V3B_N]} — 셋이 다 있어야 만든다")
+    if ch.get("chosen") != v3b[0]:
+        raise Refuse(f"고른 상태 {ch.get('chosen')} ≠ V3b 순위 1 {v3b[0]}")
+    states = {st["sid"]: st for st in R.get("states") or []}
+    files = R.get("files_sha256") or {}
+    sd = os.path.join(os.path.dirname(os.path.abspath(sealed)), "states")
+    out = []
+    for i, sid in enumerate(v3b, start=1):
+        st = states.get(sid)
+        if st is None or not st.get("converged"):
+            raise Refuse(f"V3b {sid}: 봉인 상태 기록이 없거나 미수렴")
+        name = f"{R['plane']}_v3b_{i}.json"
+        p = os.path.join(sd, name)
+        if not os.path.exists(p) or files.get(name) is None or _sha(p) != files[name]:
+            raise Refuse(f"V3b 구조 {name}: 없거나 sha256 ≠ 봉인 기록")
+        if (json.load(open(p, encoding="utf-8")).get("meta") or {}).get("sid") != sid:
+            raise Refuse(f"V3b 구조 {name}: meta sid ≠ {sid}")
+        out.append((i, sid, st, p))
+    return R, got, out
+
+
+def v3b_r0(nat, texts, r0_from=None):
+    """R0.txt 본문 + 기록 — 탐침 전 = 장 수마다 none (본 런은 RC 5 · 탐침 PROBE=1 은 LIMIT_GB 만 읽는다) ·
+    r0_from = 탐침 잡 폴더 (r0_probe.txt · SHA256SUMS): 탐침이 돈 입력 sha256 = 이 입력 · STEP 줄 = V3b 꼬리표 · 끝 줄 하나일 때만 그 끝 줄을 옮긴다."""
+    lim = G.RELAX_GATES["R0_mem_per_card_GB"]
+    head = ["# R0 — θ 카드 개정 1 B R0 식 (V3b): 장마다 M(N) = E_pw(N) + 1.7 GB · 탐침 실측 최대 + 1.1 GB 가 크면 그쪽 · ≤ LIMIT_GB ·"
+            " 넘으면 N 4 · 4 도 넘으면 멈추고 묻는다",
+            "# run_gb_relax_ibb.sbatch 가 NGPU 줄을 읽는다 — none 이면 본 런을 시작하지 않는다 (탐침 PROBE=1 은 LIMIT_GB 만) · SHA256SUMS 에 든다",
+            f"N={nat}", f"LIMIT_GB={lim:g}"]
+    lines = {g: f"NGPU={g} PER_CARD_GB=none BASIS={R0_PENDING}" for g in (1, 2, 3, 4)}
+    info = {"file": "R0.txt", "limit_GB": lim, "formula": "M(N) = max(E_pw(N) + 1.7, 탐침 실측 최대 + 1.1) GB (θ 개정 1 B R0 식 · 교차)", "probe": None}
+    if r0_from:
+        pf, sf = os.path.join(r0_from, "r0_probe.txt"), os.path.join(r0_from, "SHA256SUMS")
+        if not (os.path.isfile(pf) and os.path.isfile(sf)):
+            raise Refuse("--r0_from 에 r0_probe.txt · SHA256SUMS 가 없다 (run_gb_relax_ibb.sbatch PROBE=1 잡 폴더를 준다)")
+        sums = {}
+        for ln in open(sf, encoding="utf-8"):
+            t = ln.split()
+            if len(t) == 2:
+                sums[t[1].lstrip("*")] = t[0]
+        bad = [tag for tag, txt in texts.items() if sums.get(tag + ".in") != G.sha256_text(txt)]
+        if bad:
+            raise Refuse(f"탐침이 돈 입력 sha256 ≠ 이 V3b 입력 ({bad}) — 같은 입력의 탐침만 옮긴다")
+        L = open(pf, encoding="utf-8").read().splitlines()
+        steps = [ln.split()[0][len("STEP="):] for ln in L if ln.startswith("STEP=")]
+        if sorted(steps) != sorted(texts):
+            raise Refuse(f"탐침 STEP 줄 {steps} ≠ V3b 꼬리표 {sorted(texts)} (덜 돈 탐침)")
+        fins = [ln.strip() for ln in L if ln.startswith("NGPU=")]
+        m = R0_PROBE_RE.match(fins[0]) if len(fins) == 1 else None
+        if m is None:
+            raise Refuse(f"탐침 끝 줄 'NGPU=<1–4> PER_CARD_GB=<값|none> BASIS=…' 이 하나가 아니다 ({len(fins)} 줄)")
+        g, per, basis = m.groups()
+        lines[int(g)] = f"NGPU={g} PER_CARD_GB={per} BASIS={basis}"
+        info["probe"] = {"from": _relpath(r0_from), "r0_probe_sha256": _sha(pf), "sha256sums_sha256": _sha(sf), "ngpu": int(g),
+                         "per_card_GB": None if per == "none" else float(per), "steps": sorted(steps)}
+    return "\n".join(head + [lines[g] for g in (1, 2, 3, 4)]) + "\n", info
+
+
+def v3b_prepare(sealed, sha, out, r0_from=None, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
+    """V3b DFT SCF 입력 (01_v3b_1 · 02_v3b_2 · 03_v3b_3 .in · manifest.json · R0.txt · SHA256SUMS · PSEUDO_SHA256) — run_gb_relax_ibb.sbatch 가 돈다.
+    입력 = gb_rigid_separation.write_input (2 단계 · 1 단계와 같은 줄 · k = ceil(20 Å / |a_i|)) 에서 tprnfor 한 줄만 뺀 SCF (δ 0 · 진공 없음).
+    출력 폴더는 비어 있어야 (새 입력 = 새 폴더). 반환 manifest (에너지 없음)."""
+    R, got, sts = v3b_states(sealed, sha, allow_mock, want_bulk_sha)
+    if os.path.exists(out) and os.listdir(out):
+        raise Refuse(f"출력 폴더가 비어 있지 않다 ({_relpath(out)}) — 새 입력은 새 폴더로")
+    texts, rows, ref = {}, [], None
+    for i, sid, st, p in sts:
+        try:
+            m, sites = G.load_structure(p)
+            area, c0, cart = G.geometry(m, sites)
+        except ValueError as e:
+            raise Refuse(f"V3b 구조 {os.path.basename(p)}: {e}") from e
+        els = [e for e, _ in cart]
+        if ref is None:
+            ref = (m, els, area)
+        elif max(abs(m[r][q] - ref[0][r][q]) for r in range(2) for q in range(3)) > 1e-6 or sorted(els) != sorted(ref[1]):
+            raise Refuse(f"V3b {sid}: 면내 셀 · 조성이 순위 1 과 다르다 (같은 후보 파일의 상태여야 · 같은 원자로 에너지를 맞댄다)")
+        tag = f"{i:02d}_v3b_{i}"
+        k = G.kmesh(m, G.KXL_MAIN)
+        txt = G.write_input(tag, m, cart, 0.0, k)
+        if txt.split("\n").count(V3B_DROP) != 1:
+            raise Refuse("gb_rigid_separation.write_input 꼴이 바뀌었다 — tprnfor 줄이 하나가 아니다 (V3b 는 그 줄만 뺀다)")
+        txt = "\n".join(ln for ln in txt.split("\n") if ln != V3B_DROP)
+        bad = [w for w in V3B_FORBID if w in txt]
+        if bad or "    calculation = 'scf'" not in txt.split("\n"):
+            raise Refuse(f"V3b 입력에 {bad or 'calculation scf 없음'} — 2 단계와 같은 설정 · tprnfor · tstress · dipfield 없는 SCF 여야 (개정 1)")
+        texts[tag] = txt
+        rows.append({"tag": tag, "rank": i, "sid": sid, "cid": st.get("cid"), "variant": st.get("variant"), "term": st.get("term"),
+                     "kind": st.get("kind"), "state": os.path.basename(p), "state_sha256": _sha(p), "c_A": round(c0, 6), "k": k})
+    nat = len(ref[1])
+    r0t, r0info = v3b_r0(nat, texts, r0_from)
+    mock = (R.get("calc") or {}).get("calc") != "uma" or R.get("plane") != V3B_PLANE
+    man = {"schema": V3B_SCHEMA, "mode": "v3b-scf", "tool": "tools/wad/gb_theta_uma.py v3b-prepare", "card": CARD, "amendment": B.AMEND1,
+           "decision": B.AMEND1_DECISION, "rule": V3B_GATE_RULE, "selection": V3B_SELECT,
+           "sweep": {"path": _relpath(sealed), "sha256": got, "plane": R.get("plane"), "calc": (R.get("calc") or {}).get("calc"),
+                     "candidates_sha256": (R.get("candidates") or {}).get("sha256")},
+           "bulk": R.get("bulk"), "mock": mock, "states": rows, "chosen_tag": rows[0]["tag"], "nat": nat, "area_A2": round(ref[2], 6),
+           "composition": {e: ref[1].count(e) for e in sorted(set(ref[1]))},
+           "settings": dict(G.SETTINGS, calc="scf (δ 0 · 진공 없음 · dipfield 없음 · tprnfor · tstress 없음 · gb_rigid_separation.write_input 에서 tprnfor 한 줄만 뺌)"),
+           "gate": {"metric": "σ 차 = [E_DFT(고른 = 순위 1) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m²", "threshold_J_m2": V3B_TOL,
+                    "pass": "고른 상태가 DFT 셋 중 최저이거나 σ 차 ≤ 0.02 J/m²"},
+           "d3": "게이트 밖 · 기록만 (gb_rigid_separation.d3_geoms · 입력 기하)",
+           "r0": r0info,
+           "r1": "SCF 점이 R1 (미수렴 · JOB DONE 없음) 에 걸리면 처음부터 β 0.1 로 한 번 (개정 1 R1) — 이 도구는 그 입력을 아직 안 만든다 (v3b-judge 가 멈춘다 · 종료 3)",
+           "chain": "01 → 02 → 03 · run_gb_relax_ibb.sbatch (한 점이라도 R1 을 못 넘으면 뒤 점은 안 돈다)"}
+    os.makedirs(out, exist_ok=True)
+    sums = []
+    for tag, txt in texts.items():
+        open(os.path.join(out, tag + ".in"), "w", encoding="utf-8").write(txt)
+        sums.append(f"{G.sha256_text(txt)}  {tag}.in")
+    mtxt = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
+    open(os.path.join(out, "manifest.json"), "w", encoding="utf-8").write(mtxt)
+    open(os.path.join(out, "R0.txt"), "w", encoding="utf-8").write(r0t)
+    sums += [f"{G.sha256_text(mtxt)}  manifest.json", f"{G.sha256_text(r0t)}  R0.txt"]
+    open(os.path.join(out, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sums) + "\n")
+    open(os.path.join(out, "PSEUDO_SHA256"), "w", encoding="utf-8").write("".join(f"{v}  {k}\n" for k, v in sorted(G.PSEUDO_SHA256.items())))
+    return man
+
+
+_NAT = re.compile(r"number of atoms/cell\s*=\s*(\d+)")
+
+
+def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
+    """V3b 판정 — 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더: 봉인 사본 + NN_v3b_*.out) → 게이트 표. 화면 = 통과 / 못 넘음만 · 에너지는 어디에도 안 쓴다.
+    거부: 탐침 폴더 (r0_probe.txt) · 봉인 sha256 (SHA256SUMS) · manifest 꼴 · 시험 봉인 (mock) · 봉인에 V3b 입력이 빠짐.
+    판정 못 함 (종료 3): 출력이 R1 (미수렴 · JOB DONE 없음 · 없음) · SCF 한 점 (! 한 줄 · Final energy · bfgs 없음) · 원자 수 점검을 못 넘음."""
+    if os.path.exists(os.path.join(d, "r0_probe.txt")):
+        raise Refuse("탐침 폴더 (r0_probe.txt) — 출력이 잘렸다 · 판정하지 않는다 (본 런 폴더를 준다)")
+    cs = G._check_sums(d)
+    if not cs["pass"]:
+        raise Refuse(f"입력 봉인 불일치 ({cs.get('bad') or cs.get('note')}) — 판정하지 않는다")
+    mp = os.path.join(d, "manifest.json")
+    man = json.load(open(mp, encoding="utf-8"))
+    if man.get("schema") != V3B_SCHEMA or man.get("mode") != "v3b-scf":
+        raise Refuse(f"V3b manifest 가 아니다 ({man.get('schema')} · {man.get('mode')})")
+    if man.get("mock") and not allow_mock:
+        raise Refuse("시험 봉인 (가짜 계산기 · 시험 면) 의 V3b — 판정하지 않는다")
+    tags = [r["tag"] for r in man["states"]]
+    listed = {ln.split()[1].lstrip("*") for ln in open(os.path.join(d, "SHA256SUMS"), encoding="utf-8") if len(ln.split()) == 2}
+    if len(tags) != V3B_N or any(t + ".in" not in listed for t in tags) or "manifest.json" not in listed or man.get("chosen_tag") != tags[0]:
+        raise Refuse("봉인 (SHA256SUMS) 에 V3b 입력 셋 · manifest 가 다 없거나 고른 상태 ≠ 순위 1")
+    nat, A = int(man["nat"]), float(man["area_A2"])
+    E, why = {}, {}
+    for tag in tags:
+        op = os.path.join(d, tag + ".out")
+        r = G.parse_relax_out(op, nat)
+        good, w = G.r1_check(r, "scf")
+        w = list(w)
+        if r.get("status") != "없음":
+            mm = _NAT.search(open(op, errors="replace").read())
+            if mm is None or int(mm.group(1)) != nat:
+                w.append(f"원자 수 {mm.group(1) if mm else '없음'} ≠ manifest {nat}")
+            if r["n_scf"] != 1:
+                w.append(f"'!' 총에너지 줄 {r['n_scf']} 개 (SCF 한 점이어야)")
+            if r["n_final_energy_lines"] or r["bfgs_converged"]:
+                w.append("이완 출력 (Final energy · bfgs) — SCF 한 점이 아니다")
+        if w:
+            why[tag] = w
+        else:
+            E[tag] = r["E_last_Ry"]
+    if why:
+        raise CannotJudge("V3b 출력이 R1 · SCF 한 점 점검을 못 넘었다 — " + "; ".join(f"{t}: {' · '.join(v)}" for t, v in why.items())
+                          + " · 개정 1 R1: SCF 점은 처음부터 β 0.1 로 한 번 (새 입력 · 새 폴더 · 이 도구는 그 입력을 아직 안 만든다)")
+    ch = man["chosen_tag"]
+    order = sorted(tags, key=lambda t: (E[t], t))
+    gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2
+    ok = gap <= V3B_TOL + EPS
+    e3, note = _d3({t: G._input_geom(os.path.join(d, t + ".in")) for t in tags})
+    d3rec = {"note": note, "in_gate": False}
+    if e3:
+        o3 = sorted(tags, key=lambda t: (E[t] + e3[t], t))
+        g3 = (E[ch] + e3[ch] - E[o3[0]] - e3[o3[0]]) * G.RY_EV / (2.0 * A) * JM2
+        d3rec.update({"order_with_d3": o3, "value_with_d3_J_m2": g3, "pass_with_d3": g3 <= V3B_TOL + EPS})
+    tab = {"schema": V3B_GATES_SCHEMA, "card": CARD, "amendment": B.AMEND1, "tool": "tools/wad/gb_theta_uma.py v3b-judge",
+           "inputs_sha256": {"manifest": _sha(mp), "sweep": (man.get("sweep") or {}).get("sha256"),
+                             "outputs": {t: _sha(os.path.join(d, t + ".out")) for t in tags}},
+           "definition": "σ 차 = [E_DFT(고른) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (A = manifest 넓이 · 주기 셀 입계 둘) · 보정 없음",
+           "gates": {"V3b": {"metric": "σ 차 (고른 상태 − DFT 셋 최저)", "value_J_m2": gap, "threshold_J_m2": V3B_TOL, "pass": ok}},
+           "V3b_pass": ok, "chosen_tag": ch, "chosen_is_dft_min": order[0] == ch, "dft_order": order, "uma_order": tags, "d3_record": d3rec,
+           "rule": V3B_GATE_RULE, "⛔": "게이트 표만 (σ 차 · 순서) — 에너지는 출력 파일에만 · 화면에는 통과 / 못 넘음만"}
+    if out_json:
+        _dump(out_json, tab)
+    if not quiet:
+        print(f"V3b {({True: '통과', False: '못 넘음'})[ok]}" + (f" · 게이트 표 → {out_json}" if out_json else ""), flush=True)
+    return tab
 
 
 # ─────────────────────────────── 시험 고정물 ───────────────────────────────
@@ -1073,13 +1342,16 @@ def toy_candidates():
             "area_A2": float(np.linalg.norm(np.cross(u1, u2))), "n_layers": n, "nd_A": n * d, "n_atoms": 2 * n * 2, "t_grid": [2, 2],
             "gaps_A": list(GAPS), "terminations": [{"id": 0, "z0": z0, "width_A": d}], "sets": sets, "s": s.tolist(),
             "oriented_bulk": {"symbols": ob.get_chemical_symbols(), "positions": ob.positions.tolist(), "cell": ob.cell.array.tolist()},
-            "counts": {"rot": {"candidates": 3}, "ref": {"candidates": 3}}}
+            "counts": {"rot": {"candidates": 3}, "ref": {"candidates": 3}},
+            "bulk": {"path": "시험 고정물 (벌크 아님 — 벌크 sha256 칸만 카드 값 · 개정 1 ① 게이트 시험용)", "sha256": B.COMP1_SHA256}}
 
 
-def write_toy_candidates(dirpath, empty=False):
-    """시험 고정물 → <dir>/candidates_toy.json · SHA256SUMS (실행기 시험이 부른다). empty = 후보 0 판."""
+def write_toy_candidates(dirpath, empty=False, bulk_sha=None):
+    """시험 고정물 → <dir>/candidates_toy.json · SHA256SUMS (실행기 시험이 부른다). empty = 후보 0 판 · bulk_sha = 벌크 sha256 칸 (음성 시험 · 없으면 카드 값)."""
     os.makedirs(dirpath, exist_ok=True)
     C = toy_candidates()
+    if bulk_sha is not None:
+        C["bulk"]["sha256"] = bulk_sha
     if empty:
         for r in C["sets"]:
             r["translations"] = []
@@ -1475,6 +1747,266 @@ def _selftest():
         rc0, h0 = sweep(pe, os.path.join(T, "empty_out"), calc_kind="lj", device="cpu", quiet=True)
         R0 = json.load(open(os.path.join(T, "empty_out", "sweep_toy.json"), encoding="utf-8"))
         ck("N6 후보 0 → 종료 6 · '후보 0' 봉인", rc0 == 6 and R0["verdict"].startswith("후보 0") and h0 == _sha(os.path.join(T, "empty_out", "sweep_toy.json")))
+        # ── P7 개정 1 ① 벌크 게이트 (훑기) · V3b (봉인 훑기 → DFT SCF 입력 셋 · R0 · 판정) — 시험 봉인 (lj · toy) 은 allow_mock 으로만
+        ck("P7 훑기 기록 = 벌크 comp1 V0 sha256 · v3b = 고르기 순위 앞 셋 · 고른 = 순위 1",
+           R["bulk"]["sha256"] == B.COMP1_SHA256 and len(R["v3b"]) == 3 and R["v3b"] == R["choice"]["ranked"][:3] and R["v3b"][0] == R["choice"]["chosen"],
+           (R.get("bulk"), R["v3b"], R["choice"]["ranked"]))
+        pwb = write_toy_candidates(os.path.join(T, "wrong_bulk"), bulk_sha="0" * 64)
+        ck("N7 후보 파일 벌크 sha256 ≠ comp1 → 벌크 거부 (preflight 앞 · 폴더 안 만듦)",
+           raises(lambda: sweep(pwb, os.path.join(T, "wb_out"), calc_kind="lj", device="cpu", preflight=True, quiet=True), BulkRefuse)
+           and not os.path.exists(os.path.join(T, "wb_out")))
+        ck("N7 같은 틀린 sha256 을 --bulk_sha256 으로 줘도 → 벌크 거부 (카드 값에 결박)",
+           raises(lambda: sweep(pwb, os.path.join(T, "wb_out"), calc_kind="lj", device="cpu", preflight=True, quiet=True, want_bulk_sha="0" * 64), BulkRefuse))
+        ck("N7 --bulk_sha256 ≠ comp1 (후보 파일은 comp1) → 벌크 거부",
+           raises(lambda: sweep(cpath, os.path.join(T, "wb_out"), calc_kind="lj", device="cpu", preflight=True, quiet=True, want_bulk_sha="0" * 64), BulkRefuse))
+        Cb = toy_candidates()
+        del Cb["bulk"]
+        pnb = os.path.join(T, "cand_nobulk.json")
+        _dump(pnb, Cb)
+        ck("N7 후보 파일에 벌크 기록 없음 → 벌크 거부", raises(lambda: sweep(pnb, os.path.join(T, "wb_out"), calc_kind="lj", device="cpu", preflight=True, quiet=True), BulkRefuse))
+        me = os.path.join(HERE, "gb_theta_uma.py")
+        r8 = subprocess.run([sys.executable, "-I", me, "sweep", "--candidates", pwb, "--out", os.path.join(T, "cli8"), "--calc", "lj", "--device", "cpu",
+                             "--preflight"], capture_output=True, text=True, timeout=600)
+        ck("N7 명령줄 sweep · 벌크 다름 → 종료 8 (실행기가 RC 8 로 옮긴다)", r8.returncode == 8 and "벌크" in r8.stdout, (r8.returncode, r8.stdout[-200:], r8.stderr[-200:]))
+
+        # 훑기 V3b: 입계 1 이 안 갈려도 셋 다 쓴다 (V3b = 입계 상태 SCF · 열기만 못 함) — 시험 고리 (separable 을 늘 거짓)
+        sep0 = separable
+        globals()["separable"] = lambda gap1: False
+        try:
+            rcs, _ = sweep(cpath, os.path.join(T, "nosep_out"), calc_kind="lj", device="cpu", quiet=True)
+        finally:
+            globals()["separable"] = sep0
+        Rs = json.load(open(os.path.join(T, "nosep_out", "sweep_toy.json"), encoding="utf-8"))
+        ck("P7 입계 1 이 안 갈리는 상태도 V3b 셋 다 씀 · 표지 3 · 열기 W 없음",
+           rcs == 0 and len(Rs["v3b"]) == 3 and Rs["v3b"] == Rs["choice"]["ranked"][:3] and sum(f.startswith("V3b ") and "안 갈린다" in f for f in Rs["flags"]) == 3
+           and all(os.path.isfile(os.path.join(T, "nosep_out", "states", f"toy_v3b_{i}.json")) for i in (1, 2, 3))
+           and Rs["open"][Rs["choice"]["chosen"]]["W_sep_uma_J_m2"] is None, (rcs, Rs["v3b"], [f for f in Rs["flags"] if f.startswith("V3b")]))
+
+        sealed_ = os.path.join(o1, "sweep_toy.json")
+        ck("N7 시험 봉인 (lj · toy) → V3b 거부 (allow_mock 없이)", raises(lambda: v3b_states(sealed_, hsw)))
+        ck("N7 봉인 sha256 다름 → V3b 거부", raises(lambda: v3b_states(sealed_, "0" * 64, allow_mock=True)))
+        vd = os.path.join(T, "v3b_a")
+        man = v3b_prepare(sealed_, hsw, vd, allow_mock=True)
+        vtags = [r_["tag"] for r_ in man["states"]]
+        need = [t_ + ".in" for t_ in vtags] + ["manifest.json", "R0.txt", "SHA256SUMS", "PSEUDO_SHA256"]
+        ck("P7 V3b 입력 셋 (01 · 02 · 03) · manifest · R0 · SHA256SUMS · PSEUDO_SHA256",
+           vtags == ["01_v3b_1", "02_v3b_2", "03_v3b_3"] and all(os.path.isfile(os.path.join(vd, f_)) for f_ in need)
+           and [r_["sid"] for r_ in man["states"]] == R["v3b"] and man["chosen_tag"] == "01_v3b_1" and man["mock"] is True, vtags)
+        rs_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=vd, capture_output=True, text=True)
+        ck("P7 sha256sum -c 통과 (실행기와 같은 대조) · PSEUDO_SHA256 = 2 단계 꼴",
+           rs_.returncode == 0 and open(os.path.join(vd, "PSEUDO_SHA256"), encoding="utf-8").read()
+           == "".join(f"{v}  {k}\n" for k, v in sorted(G.PSEUDO_SHA256.items())), rs_.stdout + rs_.stderr)
+        same = []
+        for r_ in man["states"]:
+            m7, s7 = G.load_structure(os.path.join(o1, "states", r_["state"]))
+            _, _, c7 = G.geometry(m7, s7)
+            w7 = "\n".join(ln for ln in G.write_input(r_["tag"], m7, c7, 0.0, G.kmesh(m7, G.KXL_MAIN)).split("\n") if ln != V3B_DROP)
+            same.append(open(os.path.join(vd, r_["tag"] + ".in"), encoding="utf-8").read() == w7)
+        ck("P7 입력 = 2 단계 줄 (write_input · δ 0 · k = ceil(20 Å / |a|)) 에서 tprnfor 한 줄만 뺌", same == [True] * 3, same)
+        tall = "".join(open(os.path.join(vd, t_ + ".in"), encoding="utf-8").read() for t_ in vtags)
+        ck("P7 금지 낱말 없음 (tprnfor · tstress · tefield · dipfield · relax · pseudo_dir · nstep) · scf 셋",
+           not [w_ for w_ in V3B_FORBID if w_ in tall] and tall.count("    calculation = 'scf'\n") == 3, [w_ for w_ in V3B_FORBID if w_ in tall])
+        mt_ = open(os.path.join(vd, "manifest.json"), encoding="utf-8").read()
+        ck("P7 manifest = 에너지 칸 없음 · 벌크 · 훑기 sha256 · 넓이 · 원자 수",
+           not re.search(r'"E_(eV|Ry)|E_final|energies', mt_) and man["bulk"]["sha256"] == B.COMP1_SHA256 and man["sweep"]["sha256"] == hsw
+           and man["nat"] == 16 and abs(man["area_A2"] - R["settings"]["area_A2"]) < 1e-5, (man["nat"], man["area_A2"]))
+        r0a = open(os.path.join(vd, "R0.txt"), encoding="utf-8").read()
+        ck("P7 R0 = 탐침 전 (장 수 넷 다 none · LIMIT_GB 23 · N)", "LIMIT_GB=23\n" in r0a and "N=16\n" in r0a
+           and all(f"NGPU={g} PER_CARD_GB=none BASIS=" in r0a for g in (1, 2, 3, 4)) and man["r0"]["probe"] is None, r0a[-300:])
+        # 실행기 줄 그대로 (run_gb_relax_ibb.sbatch 의 STEPS · LIM · LINE · EST — 고치지 않고 꺼내 bash 로 돌린다)
+        rsrc = open(os.path.join(HERE, "run_gb_relax_ibb.sbatch"), encoding="utf-8").read().split("\n")
+        keys = ("STEPS=$(", "LIM=$(", "LINE=$(", "EST=$(")
+        grab = [[ln for ln in rsrc if ln.startswith(k_)] for k_ in keys]
+
+        def runner_view(dir_):
+            if any(len(g_) != 1 for g_ in grab):
+                return None
+            sh = "\n".join([grab[0][0], 'echo "STEPS=$(echo $STEPS)"', "for NGPU in 1 2 3 4; do", grab[1][0], grab[2][0], grab[3][0],
+                            'echo "NGPU=$NGPU LIM=$LIM EST=$EST"', "done"])
+            out_ = subprocess.run(["bash", "-c", sh], cwd=dir_, capture_output=True, text=True, timeout=60).stdout
+            return out_.strip().split("\n")
+
+        rv = runner_view(vd)
+        ck("P7 실행기 줄로 읽으면: 단계 = 입력 셋 · LIMIT 23 · 장 수 넷 다 none (본 런 RC 5 · 탐침만)",
+           rv == ["STEPS=01_v3b_1.in 02_v3b_2.in 03_v3b_3.in"] + [f"NGPU={g} LIM=23 EST=none" for g in (1, 2, 3, 4)], rv)
+
+        # R0 탐침 끝 줄 옮기기 (--r0_from)
+        def mk_probe(tag_, steps=None, fins=None, sums_edit=None, no_probe=False):
+            pd_ = os.path.join(T, f"probe_{tag_}")
+            os.makedirs(pd_)
+            sm = open(os.path.join(vd, "SHA256SUMS"), encoding="utf-8").read()
+            if sums_edit:
+                sm = sm.replace(sums_edit, "0" * 64)
+            open(os.path.join(pd_, "SHA256SUMS"), "w", encoding="utf-8").write(sm)
+            if not no_probe:
+                L = [f"STEP={t_} NGPU=3 EST_GB=none TOTAL_GB=none SMI_MAX_MIB=0 ITER=0 R0_GB=17.25 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=—"
+                     for t_ in (vtags if steps is None else steps)]
+                L += fins if fins is not None else ["NGPU=3 PER_CARD_GB=17.25 BASIS=탐침 잡 0 — 장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB · 3 단계 중 최대 · 다 통과 (θ 개정 1 B R0)"]
+                open(os.path.join(pd_, "r0_probe.txt"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+            return pd_
+
+        vb = os.path.join(T, "v3b_b")
+        manb = v3b_prepare(sealed_, hsw, vb, r0_from=mk_probe("ok"), allow_mock=True)
+        rvb = runner_view(vb)
+        ck("P7 --r0_from: 탐침 끝 줄 → NGPU 3 만 값 (17.25) · 나머지 none · 입력은 그대로",
+           rvb == ["STEPS=01_v3b_1.in 02_v3b_2.in 03_v3b_3.in", "NGPU=1 LIM=23 EST=none", "NGPU=2 LIM=23 EST=none", "NGPU=3 LIM=23 EST=17.25",
+                   "NGPU=4 LIM=23 EST=none"] and manb["r0"]["probe"]["ngpu"] == 3
+           and all(open(os.path.join(vb, t_ + ".in"), encoding="utf-8").read() == open(os.path.join(vd, t_ + ".in"), encoding="utf-8").read() for t_ in vtags), rvb)
+        h01 = [ln.split()[0] for ln in open(os.path.join(vd, "SHA256SUMS"), encoding="utf-8") if ln.split()[1] == "01_v3b_1.in"][0]
+        for tag_, kw, what in (("st", {"steps": vtags[:2]}, "STEP 줄 하나 빠짐 (덜 돈 탐침)"),
+                               ("sh", {"sums_edit": h01}, "탐침이 돈 입력 sha256 ≠ 이 입력"),
+                               ("f2", {"fins": ["NGPU=3 PER_CARD_GB=17.25 BASIS=a", "NGPU=4 PER_CARD_GB=12.5 BASIS=b"]}, "끝 줄 둘"),
+                               ("fx", {"fins": ["NGPU=5 PER_CARD_GB=17.25 BASIS=a"]}, "끝 줄 꼴이 틀림 (NGPU 5)"),
+                               ("np", {"no_probe": True}, "r0_probe.txt 없음")):
+            ck(f"N7 --r0_from {what} → 거부", raises(lambda: v3b_prepare(sealed_, hsw, os.path.join(T, f"v3b_n{tag_}"), r0_from=mk_probe(tag_, **kw), allow_mock=True)))
+        ck("N7 출력 폴더가 비어 있지 않음 → 거부 (새 입력 = 새 폴더)", raises(lambda: v3b_prepare(sealed_, hsw, vd, allow_mock=True)))
+        w0 = G.write_input
+        try:
+            G.write_input = lambda *a_, **k_: w0(*a_, **k_).replace(V3B_DROP + "\n", "")
+            ck("N7 write_input 꼴이 바뀜 (tprnfor 줄 없음) → 거부", raises(lambda: v3b_prepare(sealed_, hsw, os.path.join(T, "v3b_w1"), allow_mock=True)))
+            G.write_input = lambda *a_, **k_: w0(*a_, **k_).replace(V3B_DROP + "\n", V3B_DROP + "\n    tstress     = .true.\n")
+            ck("N7 금지 낱말 (tstress) 이 들어감 → 거부", raises(lambda: v3b_prepare(sealed_, hsw, os.path.join(T, "v3b_w2"), allow_mock=True)))
+        finally:
+            G.write_input = w0
+
+        # 봉인 사본 (상태 파일을 면 이름으로 · 기록을 고치고 · 다시 봉인) — 음성마다 하나
+        def reseal(tag_, mod=None, plane="111", calc="uma", fmod=None):
+            d_ = os.path.join(T, f"rs_{tag_}")
+            os.makedirs(os.path.join(d_, "states"))
+            R2 = json.load(open(sealed_, encoding="utf-8"))
+            R2["plane"], R2["calc"] = plane, {**R2["calc"], "calc": calc}
+            for i_ in (1, 2, 3):
+                dst = os.path.join(d_, "states", f"{plane}_v3b_{i_}.json")
+                shutil.copyfile(os.path.join(o1, "states", f"toy_v3b_{i_}.json"), dst)
+                if fmod:
+                    fmod(i_, dst)
+                R2["files_sha256"][f"{plane}_v3b_{i_}.json"] = _sha(dst)
+            if mod:
+                mod(R2)
+            p_ = os.path.join(d_, f"sweep_{plane}.json")
+            return p_, _seal(p_, R2)
+
+        pr, hr = reseal("ok")
+        vr = os.path.join(T, "v3b_r")
+        manr = v3b_prepare(pr, hr, vr)
+        ck("P7 면 111 · uma 봉인 → allow_mock 없이 입력 셋 (mock 거짓)", manr["mock"] is False and manr["sweep"]["plane"] == "111" and len(manr["states"]) == 3)
+        rk = R["choice"]["ranked"]
+
+        def edit_site(i_want, fn):
+            def f_(i_, path):
+                if i_ == i_want:
+                    J = json.load(open(path, encoding="utf-8"))
+                    fn(J)
+                    _dump(path, J)
+            return f_
+
+        def site_el(el):
+            def fn(J):
+                e_ = J.get("relaxed_structures", J)["sites"][0]["species"][0]
+                e_["element"] = el if el else ("S" if e_["element"] == "Li" else "Li")   # None = Li ↔ S 맞바꿈 (조성이 바뀐다)
+            return fn
+
+        def stretch_a(J):
+            st_ = J.get("relaxed_structures", J)
+            st_["lattice"]["matrix"][0] = [x * 1.01 for x in st_["lattice"]["matrix"][0]]
+
+        def sid_swap(J):
+            J["meta"]["sid"] = rk[2]
+
+        negs = (("calc", {"calc": "lj"}, Refuse, "계산기 lj"),
+                ("plane", {"plane": "toy"}, Refuse, "면 toy (111 아님)"),
+                ("schema", {"mod": lambda R2: R2.update(schema="x")}, Refuse, "봉인 꼴"),
+                ("verdict", {"mod": lambda R2: R2.update(verdict="후보 0 — 훑을 것 없음")}, Refuse, "봉인 판정 '후보 0'"),
+                ("bulk", {"mod": lambda R2: R2["bulk"].update(sha256="0" * 64)}, BulkRefuse, "봉인 벌크 sha256 ≠ comp1"),
+                ("nobulk", {"mod": lambda R2: R2.pop("bulk")}, BulkRefuse, "봉인에 벌크 기록 없음"),
+                ("two", {"mod": lambda R2: R2.update(v3b=rk[:2])}, Refuse, "V3b 둘"),
+                ("order", {"mod": lambda R2: R2.update(v3b=[rk[0], rk[2], rk[1]])}, Refuse, "V3b 순서 ≠ 순위"),
+                ("chosen", {"mod": lambda R2: R2["choice"].update(chosen=rk[1])}, Refuse, "고른 상태 ≠ 순위 1"),
+                ("unconv", {"mod": lambda R2: [s_.update(converged=False) for s_ in R2["states"] if s_["sid"] == rk[1]]}, Refuse, "V3b 상태 미수렴"),
+                ("sid", {"fmod": edit_site(2, sid_swap)}, Refuse, "상태 파일 meta sid ≠ 순위"),
+                ("comp", {"fmod": edit_site(2, site_el(None))}, Refuse, "상태 조성 ≠ 순위 1"),
+                ("cell", {"fmod": edit_site(3, stretch_a)}, Refuse, "면내 셀 ≠ 순위 1"),
+                ("elem", {"fmod": edit_site(3, site_el("Na"))}, Refuse, "모르는 원소 (load_structure ValueError → 거부)"))
+        for tag_, kw, exc, what in negs:
+            p_, h_ = reseal(tag_, **kw)
+            ck(f"N7 V3b 봉인 {what} → {'벌크 ' if exc is BulkRefuse else ''}거부", raises(lambda: v3b_prepare(p_, h_, os.path.join(T, f"v3b_{tag_}")), exc))
+        ck("N7 --bulk_sha256 ≠ comp1 → V3b 벌크 거부", raises(lambda: v3b_states(pr, hr, want_bulk_sha="0" * 64), BulkRefuse))
+        p_, h_ = reseal("fedit")
+        open(os.path.join(os.path.dirname(p_), "states", "111_v3b_2.json"), "a", encoding="utf-8").write(" ")
+        ck("N7 봉인 뒤 상태 파일 고침 → 거부", raises(lambda: v3b_states(p_, h_)))
+        p_, h_ = reseal("side")
+        open(p_ + ".sha256", "w", encoding="utf-8").write("f" * 64 + "  sweep_111.json\n")
+        ck("N7 봉인 옆 파일 (.sha256) 다름 → 거부", raises(lambda: v3b_states(p_, h_)))
+        r8b = subprocess.run([sys.executable, "-I", me, "v3b-prepare", "--sweep", pr, "--sha256", hr, "--out", os.path.join(T, "cli8b"),
+                              "--bulk_sha256", "0" * 64], capture_output=True, text=True, timeout=600)
+        ck("N7 명령줄 v3b-prepare · --bulk_sha256 다름 → 종료 8", r8b.returncode == 8, (r8b.returncode, r8b.stdout[-200:]))
+
+        # V3b 판정 — 가짜 출력 (SCF 한 점 · 화면 = 통과 / 못 넘음만)
+        A7 = float(manr["area_A2"])
+        dE = lambda ds: ds * (2.0 * A7) / JM2 / G.RY_EV  # noqa: E731  σ 차 (J/m²) → ΔE (Ry)
+
+        def fake_out(path, e_ry, nat=16, conv=True, done=True, n_bang=1, final=False):
+            L = ["     Program PWSCF v.7.4.1 starts on  9Dec2026 at  0: 0: 0 ", f"     number of atoms/cell      = {nat:12d}", "     Self-consistent Calculation"]
+            L += [f"!    total energy              = {e_ry!r} Ry"] * n_bang
+            L.append("     convergence has been achieved in  12 iterations" if conv else "     convergence NOT achieved after 300 iterations: stopping")
+            if final:
+                L.append(f"     Final energy              = {e_ry!r} Ry")
+            if done:
+                L.append("     JOB DONE.")
+            open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
+
+        def mk_job(tag_, es, src=None, **kw):
+            jd = os.path.join(T, f"job_{tag_}")
+            shutil.copytree(src or vr, jd)
+            for i_, t_ in enumerate(vtags):
+                if es[i_] is not None:
+                    fake_out(os.path.join(jd, t_ + ".out"), es[i_], **(kw if i_ == 1 else {}))
+            return jd
+
+        base = -1.0
+        jp = mk_job("pass0", [base, base + dE(0.3), base + dE(0.5)])
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            tb = v3b_judge(jp, out_json=os.path.join(T, "v3b_gate.json"))
+        gj = open(os.path.join(T, "v3b_gate.json"), encoding="utf-8").read()
+        ck("P7 판정: 고른 = DFT 최저 → 통과 · 화면 = 'V3b 통과' 한 줄 (숫자 없음 · 경로만)", tb["V3b_pass"] and tb["chosen_is_dft_min"]
+           and buf.getvalue().startswith("V3b 통과") and not re.search(r"\d\.\d", buf.getvalue()), buf.getvalue())
+        ck("P7 게이트 표 = σ 차 · 순서 · D3 기록 (게이트 밖) · 에너지 칸 없음", not re.search(r'"E_|Ry"', gj) and tb["gates"]["V3b"]["threshold_J_m2"] == 0.02
+           and tb["dft_order"] == vtags and tb["d3_record"]["in_gate"] is False and "order_with_d3" in tb["d3_record"], gj[:200])
+        tb = v3b_judge(mk_job("edge", [base + dE(0.02), base, base + dE(0.3)]), quiet=True)
+        ck("P7 판정: σ 차 = 0.02 (문턱 그대로) → 통과 · 고른 ≠ 최저 기록", tb["V3b_pass"] and not tb["chosen_is_dft_min"]
+           and abs(tb["gates"]["V3b"]["value_J_m2"] - 0.02) < 1e-12 and tb["dft_order"][0] == "02_v3b_2", tb["gates"])
+        tb = v3b_judge(mk_job("fail", [base + dE(0.021), base, base + dE(0.3)]), quiet=True)
+        ck("N7 판정: σ 차 0.021 → 못 넘음", tb["V3b_pass"] is False and abs(tb["gates"]["V3b"]["value_J_m2"] - 0.021) < 1e-12, tb["gates"])
+        rj = subprocess.run([sys.executable, "-I", me, "v3b-judge", "--dir", os.path.join(T, "job_fail")], capture_output=True, text=True, timeout=600)
+        rjp = subprocess.run([sys.executable, "-I", me, "v3b-judge", "--dir", jp], capture_output=True, text=True, timeout=600)
+        ck("P7 명령줄 v3b-judge 종료 = 통과 0 · 못 넘음 1 (화면 한 줄 · 숫자 없음)", rjp.returncode == 0 and rj.returncode == 1
+           and rj.stdout.strip() == "V3b 못 넘음" and rjp.stdout.strip() == "V3b 통과", (rjp.returncode, rj.returncode, rj.stdout, rj.stderr[-300:]))
+        e3_ = [base, base + dE(0.3), base + dE(0.5)]
+        for tag_, kw, what in (("nc", {"conv": False}, "SCF 미수렴"), ("nd", {"done": False}, "JOB DONE 없음"), ("bang2", {"n_bang": 2}, "'!' 줄 둘"),
+                               ("fin", {"final": True}, "Final energy 줄 (이완 출력)"), ("nat", {"nat": 15}, "원자 수 ≠ manifest")):
+            ck(f"N7 판정: 출력 {what} → 판정 못 함 (종료 3)", raises(lambda: v3b_judge(mk_job(tag_, e3_, **kw), quiet=True), CannotJudge))
+        ck("N7 판정: 출력 하나 없음 → 판정 못 함", raises(lambda: v3b_judge(mk_job("miss", [base, None, base]), quiet=True), CannotJudge))
+        jx = mk_job("sum", e3_)
+        open(os.path.join(jx, "02_v3b_2.in"), "a", encoding="utf-8").write(" ")
+        ck("N7 판정: 입력이 봉인과 다름 (SHA256SUMS) → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
+        jx = mk_job("probe", e3_)
+        open(os.path.join(jx, "r0_probe.txt"), "w", encoding="utf-8").write("STEP=01_v3b_1\n")
+        ck("N7 판정: 탐침 폴더 (r0_probe.txt) → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
+        ck("N7 판정: 시험 봉인 (mock) 의 V3b → 거부 (allow_mock 없이)", raises(lambda: v3b_judge(mk_job("mock", e3_, src=vd), quiet=True)))
+        jx = mk_job("schema", e3_)
+        mj = json.load(open(os.path.join(jx, "manifest.json"), encoding="utf-8"))
+        mj["schema"] = "x"
+        mtx = json.dumps(mj, ensure_ascii=False, indent=1) + "\n"
+        open(os.path.join(jx, "manifest.json"), "w", encoding="utf-8").write(mtx)
+        sl = [ln if not ln.rstrip().endswith("manifest.json") else f"{G.sha256_text(mtx)}  manifest.json"
+              for ln in open(os.path.join(jx, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n")]
+        open(os.path.join(jx, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl) + "\n")
+        ck("N7 판정: manifest 꼴이 V3b 아님 (봉인은 맞춤) → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
+        jx = mk_job("list", e3_)
+        sl = [ln for ln in open(os.path.join(jx, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n") if not ln.endswith("03_v3b_3.in")]
+        open(os.path.join(jx, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl) + "\n")
+        ck("N7 판정: 봉인 목록에 V3b 입력 하나 빠짐 → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
         D3_IMPL = ATM_IMPL = None
         import importlib.util
         e3, note = _d3({"b": (["Li"], [[0.0, 0.0, 0.0]], [[5.0, 0, 0], [0, 5.0, 0], [0, 0, 5.0]])})
@@ -1518,7 +2050,7 @@ def _mutants(names=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", nargs="?", choices=("v1-run", "v1-judge", "sweep"))
+    ap.add_argument("cmd", nargs="?", choices=("v1-run", "v1-judge", "sweep", "v3b-prepare", "v3b-judge"))
     ap.add_argument("--src", help="v1-run: 1 단계 원자료 폴더 (NN_*.in · manifest.json · SHA256SUMS)")
     ap.add_argument("--out", help="v1-run · sweep: 출력 폴더")
     ap.add_argument("--device", default="cuda")
@@ -1531,6 +2063,10 @@ def main():
     ap.add_argument("--json", help="v1-judge: 게이트 표 JSON")
     ap.add_argument("--candidates")
     ap.add_argument("--candidates_sha256")
+    ap.add_argument("--bulk_sha256", default=B.COMP1_SHA256, help="sweep · v3b-prepare: 카드 벌크 comp1 V0 sha256 (개정 1 ① · 다르면 종료 8)")
+    ap.add_argument("--sweep", help="v3b-prepare: 봉인 훑기 sweep_111.json (--sha256 = 그 봉인 sha256)")
+    ap.add_argument("--r0_from", help="v3b-prepare: R0 탐침 잡 폴더 (r0_probe.txt · SHA256SUMS) — 끝 줄을 새 폴더 R0.txt 에 옮긴다")
+    ap.add_argument("--dir", help="v3b-judge: V3b 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더 · NN_v3b_*.out)")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--mutants", nargs="*", metavar="접두어")
     a = ap.parse_args()
@@ -1552,8 +2088,23 @@ def main():
         if a.cmd == "sweep":
             if not (a.candidates and (a.out or a.preflight)):
                 ap.error("sweep 에는 --candidates · --out 이 필요하다")
-            rc, _ = sweep(a.candidates, a.out, calc_kind=a.calc, device=a.device, want_sha=a.candidates_sha256, preflight=a.preflight)
+            rc, _ = sweep(a.candidates, a.out, calc_kind=a.calc, device=a.device, want_sha=a.candidates_sha256, preflight=a.preflight,
+                          want_bulk_sha=a.bulk_sha256)
             return rc
+        if a.cmd == "v3b-prepare":
+            if not (a.sweep and a.sha256 and a.out):
+                ap.error("v3b-prepare 에는 --sweep · --sha256 · --out 이 필요하다")
+            man = v3b_prepare(a.sweep, a.sha256, a.out, r0_from=a.r0_from, want_bulk_sha=a.bulk_sha256)
+            print(f"V3b 입력 {len(man['states'])} → {a.out} · R0 {'탐침 끝 줄 옮김' if man['r0']['probe'] else '탐침 전 (none · 본 런 RC 5)'}", flush=True)
+            return 0
+        if a.cmd == "v3b-judge":
+            if not a.dir:
+                ap.error("v3b-judge 에는 --dir 이 필요하다")
+            t = v3b_judge(a.dir, out_json=a.json)
+            return 0 if t["V3b_pass"] else 1
+    except BulkRefuse as e:
+        print(f"⛔ 벌크 거부: {e}", flush=True)
+        return 8
     except Refuse as e:
         print(f"⛔ 거부: {e}", flush=True)
         return 2
@@ -1602,6 +2153,45 @@ MUTANTS = (
     ("m32 이어 돌리기 끝 구조 sha256 무시", 'and R.get("relaxed_sha256") == _sha(xp):', ":"),
     ("m33 ⑨ 고른 꼴만 범위에 진 꼴 섞음", 'and variant_of.get(s) == chosen_variant]', "]"),
     ("m34 ⑧ 다듬음 미수렴이어도 다듬기 전 상태를 뺌", '        if raw["converged_fmax"]:\n            s0["kind"]', '        if True:\n            s0["kind"]'),
+    ('m35 ① 벌크 게이트 끔 (후보 파일 sha256)', 'if got != want_bulk_sha:', 'if False:'),
+    ('m36 ① --bulk_sha256 카드 결박 끔', 'if want_bulk_sha != B.COMP1_SHA256:', 'if False:'),
+    ('m37 ① 훑기가 벌크 게이트를 안 부름', 'bulk = bulk_gate(C, want_bulk_sha)', 'bulk = C.get("bulk")'),
+    ('m38 ① 벌크 거부 종료 8 → 2', 'return 8', 'return 2'),
+    ('m39 V3b 안 갈리는 상태 뺌 (0b9f7ec3 꼴)', '            flags.append(f"V3b {sid}: 입계 1 이', '            continue\n            flags.append(f"V3b {sid}: 입계 1 이'),
+    ('m40 V3b 봉인 sha256 대조 끔', 'if sha != got:', 'if False:'),
+    ('m41 V3b 옆 파일 대조 끔', 'if side_h != got:', 'if False:'),
+    ('m42 V3b \'봉인 끝\' 점검 끔', 'if R.get("verdict") != "봉인 끝":', 'if False:'),
+    ('m43 V3b 계산기 uma 점검 끔', 'if not allow_mock and (R.get("calc") or {}).get("calc") != "uma":', 'if False:'),
+    ('m44 V3b 면 111 점검 끔', 'if R.get("plane") != V3B_PLANE and not allow_mock:', 'if False:'),
+    ('m45 V3b 봉인 벌크 점검 끔', 'if bsha != want_bulk_sha or want_bulk_sha != B.COMP1_SHA256:', 'if False:'),
+    ('m46 V3b 셋 = 순위 앞 셋 점검 끔', 'if len(v3b) != V3B_N or v3b != ranked[:V3B_N]:', 'if False:'),
+    ('m47 V3b 고른 = 순위 1 점검 끔', 'if ch.get("chosen") != v3b[0]:', 'if False:'),
+    ('m48 V3b 상태 미수렴 점검 끔', 'if st is None or not st.get("converged"):', 'if st is None:'),
+    ('m49 V3b 상태 파일 sha256 대조 끔', 'if not os.path.exists(p) or files.get(name) is None or _sha(p) != files[name]:', 'if not os.path.exists(p):'),
+    ('m50 V3b meta sid 대조 끔', 'if (json.load(open(p, encoding="utf-8")).get("meta") or {}).get("sid") != sid:', 'if False:'),
+    ('m51 V3b 출력 폴더 비어 있음 점검 끔', 'if os.path.exists(out) and os.listdir(out):', 'if False:'),
+    ('m52 V3b 면내 셀 · 조성 대조 끔', 'elif max(abs(m[r][q] - ref[0][r][q]) for r in range(2) for q in range(3)) > 1e-6 or sorted(els) != sorted(ref[1]):', 'elif False:'),
+    ('m53 V3b k 격자 = 탐침 k', 'k = G.kmesh(m, G.KXL_MAIN)', 'k = G.kmesh(m, G.KXL_PROBE)'),
+    ('m54 V3b δ 0 → 10 (열린 셀)', 'txt = G.write_input(tag, m, cart, 0.0, k)', 'txt = G.write_input(tag, m, cart, 10.0, k)'),
+    ('m55 V3b tprnfor 줄 수 점검 끔', 'if txt.split("\\n").count(V3B_DROP) != 1:', 'if False:'),
+    ('m56 V3b 금지 낱말 점검 끔', 'bad = [w for w in V3B_FORBID if w in txt]', 'bad = []'),
+    ('m57 R0 탐침 입력 sha256 대조 끔', 'bad = [tag for tag, txt in texts.items() if sums.get(tag + ".in") != G.sha256_text(txt)]', 'bad = []'),
+    ('m58 R0 탐침 STEP 대조 끔', 'if sorted(steps) != sorted(texts):', 'if False:'),
+    ('m59 R0 탐침 끝 줄 하나 → 마지막 줄', 'm = R0_PROBE_RE.match(fins[0]) if len(fins) == 1 else None', 'm = R0_PROBE_RE.match(fins[-1]) if fins else None'),
+    ('m60 R0 끝 줄을 장 수 1 자리에', 'lines[int(g)] = f"NGPU={g} PER_CARD_GB={per} BASIS={basis}"', 'lines[1] = f"NGPU={g} PER_CARD_GB={per} BASIS={basis}"'),
+    ('m61 V3b 판정 탐침 폴더 거부 끔', 'if os.path.exists(os.path.join(d, "r0_probe.txt")):', 'if False:'),
+    ('m62 V3b 판정 봉인 대조 끔', 'if not cs["pass"]:', 'if False:'),
+    ('m63 V3b 판정 manifest 꼴 점검 끔', 'if man.get("schema") != V3B_SCHEMA or man.get("mode") != "v3b-scf":', 'if False:'),
+    ('m64 V3b 시험 봉인 판정 허용', 'if man.get("mock") and not allow_mock:', 'if False:'),
+    ('m65 V3b 판정 봉인 목록 점검 끔', 'if len(tags) != V3B_N or any(t + ".in" not in listed for t in tags) or "manifest.json" not in listed or man.get("chosen_tag") != tags[0]:', 'if False:'),
+    ('m66 V3b R1 점검 끔', 'good, w = G.r1_check(r, "scf")', 'good, w = True, []'),
+    ('m67 V3b 원자 수 점검 끔', 'if mm is None or int(mm.group(1)) != nat:', 'if False:'),
+    ("m68 V3b SCF 한 점 ('!' 하나) 점검 끔", 'if r["n_scf"] != 1:', 'if False:'),
+    ('m69 V3b 이완 출력 점검 끔', 'if r["n_final_energy_lines"] or r["bfgs_converged"]:', 'if False:'),
+    ('m70 V3b 문턱 0.02 → 0.2', 'V3B_TOL = 0.02 ', 'V3B_TOL = 0.2 '),
+    ('m71 V3b σ 차 = ΔE/A (입계 둘 빠짐)', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2', 'gap = (E[ch] - E[order[0]]) * G.RY_EV / A * JM2'),
+    ('m72 V3b 최저 대신 최고와 맞댐', 'order = sorted(tags, key=lambda t: (E[t], t))', 'order = sorted(tags, key=lambda t: (-E[t], t))'),
+    ('m73 v3b-judge 종료 못 넘음도 0', 'return 0 if t["V3b_pass"] else 1', 'return 0'),
 )
 
 if __name__ == "__main__":

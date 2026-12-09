@@ -18,7 +18,8 @@
 #   UMA python = $HOME/apps/miniforge3/envs/uma/bin/python (PY 로 바꿀 수 있다) · HF_HUB_OFFLINE=1 (체크포인트는 기계에 있어야 한다).
 # 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (MODE · PLANE · 입력 없음 · GPU 수 · uma env · 드라이버 preflight · UMA 결박) ·
 #   3 = 입력 sha256 불일치 · 4 = 드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류) · 5 = 같은 출력 폴더로 도는 드라이버 있음 (그 폴더는 안 건드린다) ·
-#   7 = 수렴한 상태 없음 (봉인됨 · 고르지 못함) · 그 밖 = 비정상 종료. 6 = 후보 0 (봉인됨 · 멈춤 아님 · 끝).
+#   7 = 수렴한 상태 없음 (봉인됨 · 고르지 못함) · 8 = 벌크 거부 (훑기 · 후보 파일 bulk.sha256 ≠ 카드 벌크 comp1 V0 · θ 개정 1 ① ·
+#   preflight 에서 · 계산 0) · 그 밖 = 비정상 종료. 6 = 후보 0 (봉인됨 · 멈춤 아님 · 끝).
 # 못 하는 것: 후보 파일을 만들지 않는다 (gb_csl_bicrystal.py build) · V1 을 판정하지 않는다 (v1-judge — 봉인 sha256 을 먼저 적은 뒤 손으로) ·
 #   W 를 화면 · 로그 요약에 내지 않는다 (봉인 JSON 안에만) · 체크포인트를 받지 않는다 · 다른 노드에서 같은 폴더로 도는 잡은 못 본다
 #   (pgrep 은 이 노드만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (훑기 · V1 은 새 잡으로 다시).
@@ -27,6 +28,7 @@ MODE=${MODE:-}; PLANE=${PLANE:-}
 SRC=${SRC:?SRC = 입력 폴더}; REPO=${REPO:?REPO = 저장소 worktree}
 PY=${PY:-$HOME/apps/miniforge3/envs/uma/bin/python}
 DRV=$REPO/tools/wad/gb_theta_uma.py
+BULK_SHA256=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 (db/structures/comp1_V0_k444.xyz) — 드라이버가 후보 파일의 bulk.sha256 과 맞댄다
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
 T0=$(date +%s)
 if [ -n "${RUN_DIR:-}" ]; then
@@ -69,7 +71,7 @@ else
   H=$(awk -v n="$CF" '($2 == n || $2 == "*" n) {print $1}' in/SHA256SUMS)
   [ "$H" = "$HS" ] || stop 3 "계산 폴더 사본의 $CF sha256 이 SRC 와 다르다 (이어 돌리기는 같은 후보로만)"
   [ "$(sha256sum "in/$CF" | cut -d' ' -f1)" = "$H" ] || stop 3 "후보 파일 sha256 불일치 (SHA256SUMS 와 사본이 다르다)"
-  ARGS=(sweep --candidates "$R/in/$CF" --candidates_sha256 "$H" --out "$R/out")
+  ARGS=(sweep --candidates "$R/in/$CF" --candidates_sha256 "$H" --out "$R/out" --bulk_sha256 "$BULK_SHA256")
 fi
 [ -x "$PY" ] || stop 2 "uma python 없음 (PY)"
 NV=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | grep -c .)
@@ -80,7 +82,12 @@ export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=${SLURM_CPUS_PER_TASK:-4}
   echo "MODE=$MODE PLANE=${PLANE:--} CPU=${SLURM_CPUS_PER_TASK:-?} HF_HUB_OFFLINE=$HF_HUB_OFFLINE"
   "$PY" -c "import sys,torch,ase,numpy,importlib.metadata as m; print('python', sys.version.split()[0], '· torch', torch.__version__, '· fairchem-core', m.version('fairchem-core'), '· ase', ase.__version__, '· numpy', numpy.__version__)"
   echo "commit $(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo 없음) · 드라이버 sha256 $(sha256sum "$DRV" | cut -d' ' -f1)"; } > node.txt 2>&1
-"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1 || stop 2 "드라이버 preflight 거부 (preflight.log)"
+"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1; prc=$?
+case $prc in
+  0) ;;
+  8) stop 8 "벌크 sha256 ≠ 카드 벌크 comp1 V0 (θ 개정 1 ①) — 후보 파일을 comp1 로 다시 만든다 (gb_csl_bicrystal.py build · preflight.log)";;
+  *) stop 2 "드라이버 preflight 거부 (preflight.log)";;
+esac
 # GPU 메모리 표본 — 한 번씩 불러 바로 쓴다 ('-l' 은 버퍼에 남은 채 끊겨 0 바이트 · k1 12-07)
 ( while :; do nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null; sleep 5; done ) & SMI=$!
 trap 'kill $SMI 2>/dev/null' EXIT
@@ -91,7 +98,7 @@ case $rc in
   0) echo "[$(date '+%F %T')] 끝 (봉인)" >> chain.log;;
   6) echo "[$(date '+%F %T')] 끝 (후보 0 · 봉인)" >> chain.log;;
   *) case $rc in 2) why="거부 (입력 · UMA 결박)";; 3) why="판정 못 함";; 4) why="드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류)";;
-       7) why="수렴한 상태 없음 (봉인됨 · 고르지 못함)";; *) why="비정상 종료";; esac
+       7) why="수렴한 상태 없음 (봉인됨 · 고르지 못함)";; 8) why="벌크 거부 (θ 개정 1 ①)";; *) why="비정상 종료";; esac
      echo "STOP rc=$rc · $why (run.log)" > STOPPED.txt; echo "[$(date '+%F %T')] 멈춤 rc=$rc · $why" >> chain.log;;
 esac
 echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt

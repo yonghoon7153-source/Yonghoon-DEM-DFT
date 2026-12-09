@@ -1,49 +1,61 @@
 #!/usr/bin/env python3
 """gb_csl_bicrystal.py — Li₆PS₅Cl (F-43m) CSL 쌍결정 만들기 · 후보 · 점검 (θ UMA 카드 §4 ①–⑦ · ⑬).
 
-카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로) 의 만들기 규칙을 그대로 옮긴다.
-    python3 tools/wad/gb_csl_bicrystal.py csl                                  # Σ · 각 · 넓이 · 층 간격 · 원자 수 검산 (a 10.08 Å)
-    python3 tools/wad/gb_csl_bicrystal.py check <쌍결정.json|cif|vasp> [...]   # ① 화학량론 · PS₄ · ③ 쌍극자 · ④ 두 입계 같음 (Xie 셋 등)
+카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json (비준 12-08 · 권고대로) 의 만들기 규칙을 그대로 옮긴다 ·
+결과 전 개정 1 ('⏩_개정_1_2026_12_09_결과_전' · D-2026-12-09-dem-req03-gb-theta-uma-amend1 · active) 의 ① 벌크 · ② 끝면 · ③④_Xie · 후보_0 을 따른다.
+    python3 tools/wad/gb_csl_bicrystal.py csl                                  # Σ · 각 · 넓이 · 층 간격 · 원자 수 검산 (카드 a 10.08 Å · comp1 a 10.0551 Å)
+    python3 tools/wad/gb_csl_bicrystal.py check <쌍결정.json|cif|vasp> [...]   # ① 화학량론 · PS₄ (게이트) · ③ 쌍극자 · ④ 두 입계 같음 (기록만 — Xie 셋 등)
     python3 tools/wad/gb_csl_bicrystal.py bulk-info <벌크>                      # fcc 주기 · 화학식 단위 · Li 정렬이 주기인지
-    python3 tools/wad/gb_csl_bicrystal.py build --bulk <벌크> --plane 111 --out <폴더>   # 후보 (①–⑤ + ④) → candidates_<면>.json + SHA256SUMS 줄
-    python3 tools/wad/gb_csl_bicrystal.py --selftest                           # 양성 (Xie 재현 · Σ 검산) + 음성 (⑬ 목록)
+    python3 tools/wad/gb_csl_bicrystal.py build --plane 111 --out <폴더>        # 후보 (①–⑤ + ④) → candidates_<면>.json + SHA256SUMS 줄 (벌크 = comp1 V0)
+    python3 tools/wad/gb_csl_bicrystal.py counts --out <폴더> [--planes 111,…]  # 면 · 꼴 · 끝면마다 후보 수 → counts.json · counts.csv · counts_summary.csv (구조만)
+    python3 tools/wad/gb_csl_bicrystal.py --selftest                           # 양성 (Xie 재현 · Σ 검산 · comp1 자르기) + 음성 (⑬ 목록 · 벌크 · PS₄ 가르기 · 후보 0)
     python3 tools/wad/gb_csl_bicrystal.py --mutants                            # 점검 함수마다 한 자리를 바꿔 selftest 가 빨간불인지
 
+벌크 (개정 1 ①): comp1 V0 = db/structures/comp1_V0_k444.xyz (sha256 COMP1_SHA256 · 52 원자 Li₂₄P₄S₂₀Cl₄ · 입방 a 10.0551 Å · 격자는 파일의 extxyz
+  Lattice) — build · counts 는 이 sha256 이 아니면 거부 (종료 2) · 격자가 파일에 없으면 거부 (어림 · 기본값 없음) · 격자를 늘리거나 줄이지 않는다 (UMA · V3 · V3b 가 그 격자 그대로).
+  옛 시험 벌크 (lpscl_F43m_24G_canonical.cif · Li 24g 이상 모형) 는 selftest 고정물로만 (카드 a 10.08 Å 넓이 · 층 간격 검산).
 만드는 꼴 (카드 §1b): 알갱이 1 = 벌크를 (hkl) 로 세운 슬랩 (화학식 층 n = ceil(20 Å / d)) · 알갱이 2 =
   rot = 법선 둘레 180° (x, y, z) → (−x, −y, z) · ref = 입계면 반사 (x, y, z) → (x, y, −z) — 그다음 면내 이동 t · 법선 간격 δ.
   c = 2 (n d + δ) · 두 입계 틈 = 벌크 틈 + δ (두 입계에 같게) · 셀 경계 (z = 0 ≡ c) = 입계 1 (여는 입계) · z = c/2 = 입계 2.
   셀 = (u1, u2, c ẑ) — u1 ∥ x · u2 는 xy 면 · c ⟂ ab (gb_rigid_separation.load_structure · geometry 가 읽는 꼴).
-점검 (카드 §4):
+점검 (카드 §4 · 개정 1):
   ① 알갱이마다 화학식 단위째 (Li₆PS₅Cl × n · 두 알갱이 n 같음) · P 와 S 넷은 같은 알갱이 · S 는 P 하나에만
-  ② 종결 = 벌크 한 주기 (d) 안 '층 사이 틈' (폭 ≥ se_sym_slab.MIN_GAP 0.25 Å) 가운데 PS₄ 가 걸치지 않는 틈 전부
-  ③ 열린 상태 (셀 경계 입계 · 데카르트 z 그대로 · z ∈ [0, c)) 의 형식 전하 쌍극자 |p_z| / A ≤ 1e-3 e/Å (se_sym_slab.FORMAL)
+  ② 끝면 = 평면 아닌 자르기 (개정 1 ②) — 배정 높이 h (PS₄ 는 P 의 z 로 통째 · 나머지는 제 z) 로 원자를 나눈다 (알갱이 = h 가 [z0, z0 + n d) 인 벌크 상) ·
+     z0 후보 = 한 주기 [0, d) 로 접은 배정 높이를 정렬해 이웃 사이 가운데 전부 (주기 끝 → 처음 포함) · 같은 높이 (차 ≤ H_TIE 1e-6 Å · 수치 동일) 사이는
+     안 자른다 → 나눔이 다 다르다 ('같은 나눔은 하나') · 틈 폭 문턱 없음 (겹침은 ⑤ 1.5 Å 가 거른다)
+  ③ 열린 상태 (셀 경계 입계를 연 판) 의 형식 전하 쌍극자 |p_z| / A ≤ 1e-3 e/Å (se_sym_slab.FORMAL) — z 는 알갱이 표지로 펼친다
+     (알갱이 1 ∈ [−c/4, 3c/4) · 2 ∈ [c/4, 5c/4) · 평면 아닌 자르기로 두 알갱이가 z 로 섞여도 판이 이어진다) → rot = 알갱이 쌍극자 × 2 · ref = 0 (상쇄)
   ④ 두 입계 같음 = 입계 1 의 면을 입계 2 의 면으로 보내는 등거리 변환 (W | τ) 이 원자마다 0.05 Å 안에서 구조를 자기 자신으로 —
      W = W∥ ⊕ (±1) · W∥ = 면내 격자의 점군 전부 · τ = 원소가 가장 적은 원자를 같은 원소마다 잇는 이동 (자리를 가정하지 않고 찾는다).
      찾은 연산의 꼴을 적는다: 2₁ 나사 (법선) · 미끄럼 거울 · 이동 · 입계면 거울 + 이동 · 면내 2 회축 · 반전 · 회전반전.
      (조정 에이전트 12-08: 카드 문구 '면내 2 회축 또는 입계면 거울 + 이동' 은 z → −z 쪽 연산뿐이다 — rot 쌍정은 z → z + c/2 인
       2₁ 나사로 어떤 t 에서도 성립한다 · 그래서 둘 다 찾는다. 극성 면 (111) · (112) 의 ref 쌍정은 어느 쪽도 안 된다.)
-  ⑤ 면내 이동 = 면내 원시 셀 격자 (N_k = ceil(|u_k| / 0.5)) · 다른 알갱이 원자쌍 < 1.5 Å 면 버린다 (δ = 0 에서)
+  ⑤ 면내 이동 = 면내 원시 셀 격자 (N_k = ceil(|u_k| / 0.5)) · 다른 알갱이 원자쌍 < 1.5 Å 면 버린다 (δ = 0 에서만 · 개정 1 ⑦)
   ⑥ 법선 간격 격자 −0.5 … +1.5 Å (0.25) — 단일점은 gb_theta_uma.py sweep 이 한다 (여기서는 격자 · assemble 만)
   ⑬ selftest = Xie 010_0.25 · 111_0.45 · 110_0.47 (db/inputs/dem_req03_gb_sep_2026_12_07/source/) 와 Σ 검산 · 음성 목록.
+  주어진 쌍결정 (check · Xie 세 구조 = 외부 이완 구조): ① 화학량론 · PS₄ 만 게이트 · ③ · ④ 는 기록만 (개정 1 ③④_Xie) — 우리가 짓는 쌍결정은 ①–④ 다 게이트.
 
 ⛔ 못 하는 것:
-  · 벌크를 정하지 않는다 — `--bulk` 는 사용자가 정한 파일만 받는다 (기본값 없음). Xie 저장소 (1497dd208fdd) 에 벌크 파일이 없고,
-    Xie 010_0.25 알갱이의 Li 는 층마다 정렬이 달라 (1 · 2 · … 5 층 이동으로 Li 4–5 개만 겹친다) 주기 관용 셀로 뽑을 수 없다 — 카드 §1b 결정 대기.
-  · ⑬ 양성 Xie 재현은 Xie 아래 알갱이를 슬랩으로 써서 회전 · 이동 · 간격 · 대응을 본다 — '벌크 → 슬랩' 고리는 벌크가 정해질 때까지 시험되지 않는다.
+  · 벌크를 고르지 않는다 — comp1 V0 (개정 1 ①) 만 받는다 (sha256 대조 · 다른 벌크 · 격자를 바꾼 벌크는 거부). 격자 차 (Xie 10.08 대 10.0551 Å) 는 기록만.
+  · ⑬ 양성 Xie 재현은 Xie 아래 알갱이를 슬랩으로 써서 회전 · 이동 · 간격 · 대응을 본다 — comp1 '벌크 → 슬랩' 고리는 화학량론 · PS₄ · 쌍극자 · ④ 규칙으로만 시험한다
+    (comp1 쌍결정이 Xie 구조와 같은지는 안 본다 · 벌크가 다르다).
   · 에너지를 셈하지 않는다 (⑥–⑫ = gb_theta_uma.py) · 이완 구조의 입계 위치는 화학량론 절단 찾기로만 정한다 (틈 가운데) ·
     면내 격자가 비틀린 벌크 (Xie 격자) 에서는 격자 점군이 ±1 로 줄어든다 (그 밖의 연산은 0.05 Å 안에서 성립할 수 없다) ·
-    쌍극자는 형식 전하 (이온 전하 아님) · 겹침 1.5 Å 은 δ = 0 에서만 버리고 ⑥ 의 다른 δ 는 sweep 이 건너뛰며 적는다 (카드에 없는 해석).
-  · 후보 0 을 고치지 않는다 — 규칙대로 0 이면 0 으로 적는다 (counts). 12-08 시험 벌크 (Li 24g 이상 모형 · 카드 벌크 아님) 로 본 것:
-    ② (112) · (210) 은 종결 0 (PS₄ 의 법선 폭 2.90 · 3.18 Å > d 2.058 · 2.254 Å — 한 주기 안에 PS₄ 가 안 걸치는 틈이 없다) ·
-    (110) 은 틈 문턱 0.25 Å 에서 종결 0 (카드에 틈 폭 정의 없음) · (111) · (100) 은 후보 0 (rot = ③ 이 종결마다 걸림 ·
-    ref = ③ 통과 · ④ 가 이동마다 걸림 — 알갱이 두 면이 다른 층이라 알갱이 쌍극자 ≠ 0 인 꼴: (111) 은 Td 극성 방향이라 늘 그렇고 ·
-    (100) 은 극성 방향이 아닌데 ② 를 넘는 종결 2 개가 다 그렇다). 어느 면을 빼거나 규칙을 바꿀지는 카드 결정이다 (여기서 정하지 않는다).
+    쌍극자는 형식 전하 (이온 전하 아님) · 겹침 1.5 Å 은 δ = 0 에서만 버리고 ⑥ 의 다른 δ 는 sweep 이 건너뛰며 적는다 (개정 1 ⑦).
+  · 평면 아닌 자르기는 두 알갱이를 z 로 섞을 수 있다 (PS₄ 의 S 가 자르기 높이 밖으로 나온다 · z_gap_delta0_A < 0 = 입계 1 을 z 면 하나로 못 가른다) —
+    이 도구는 그런 끝면을 빼지 않는다 (개정 1 ② 에 없는 규칙) · 기록만 한다. 그런 상태는 gb_theta_uma ⑩ 열기 · gb_rigid_separation V3 (셀 경계에서
+    z 로 접어 연다) 에 못 쓴다 — 입계 상태 SCF (V3b) 에는 쓴다.
+  · 높이 차 ≤ H_TIE (1e-6 Å) 는 같은 높이로 본다 (그 사이는 안 자른다) — 수치 동일 판정이지 틈 폭 문턱이 아니다 (comp1 의 거의 같은 높이 — (100) 3.7e-5 Å · (111) 3.7e-4 Å — 는 자른다 · counts.json h_step_A).
+    대칭으로 같은 두 나눔 (다른 z0 · 같은 구조) 을 하나로 줄이지 않는다 (높이가 다르면 다른 나눔 · 개정 1 '같은 나눔' = 같은 원자 배정).
+  · 후보 0 을 고치지 않는다 — 규칙대로 0 이면 0 으로 적는다 (counts · 대체 규칙 없음). Σ3 (111) 이 0 이면 V3 · V3b 를 판정 못 한다 → 사용자에게 묻는다 (개정 1 후보_0).
 """
 import argparse
+import csv
 import hashlib
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -60,13 +72,18 @@ import se_sym_slab as S  # noqa: E402
 
 SlabError = S.SlabError
 CARD = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
+AMEND1 = "⏩_개정_1_2026_12_09_결과_전 (빈칸 8 · DFT 쪽 게이트 R0–R4 · 권고대로)"
+AMEND1_DECISION = "D-2026-12-09-dem-req03-gb-theta-uma-amend1"
 XIE_DIR = os.path.join(REPO, "db", "inputs", "dem_req03_gb_sep_2026_12_07", "source")
 TEST_BULK = os.path.join(REPO, "db", "structures", "lpscl_F43m_24G_canonical.cif")   # 시험 고정물만 (Li 24g 이상 모형) — 카드 벌크 아님
+COMP1_BULK = os.path.join(REPO, "db", "structures", "comp1_V0_k444.xyz")             # 개정 1 ① 카드 벌크 (comp1 V0 · DFT k444 이완 V₀ · 음이온 정렬)
+COMP1_SHA256 = "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332"
+H_TIE = 1e-6                       # ② 배정 높이 차가 이 안이면 같은 높이 (수치 동일 · 틈 폭 문턱 아님 — 개정 1 '틈 폭 문턱 없음')
+SEP_MIN = 0.05                     # 기록 — 입계 1 이 z 면 하나로 갈린다 (gb_theta_uma.MARGIN_MIN 과 같은 값 · 게이트 아님)
 FU = {"Li": 6, "P": 1, "S": 5, "Cl": 1}
 FORMAL = S.FORMAL
 A_REF = 10.08                      # 카드 §1b 셈 격자 (Å)
 GRAIN_MIN_A = 20.0                 # 알갱이 두께 ≥ 20 Å (화학식 층째)
-LAYER_TOL = S.MIN_GAP              # ② 이보다 좁은 틈에서는 자르지 않는다 (0.25 Å · se_sym_slab 관례)
 DIPOLE_MAX = 1e-3                  # ③ e/Å
 TOL_EQ = 0.05                      # ④ Å
 TOL_PLANE = 1.0                    # ④ 입계 1 면의 상이 입계 2 면에서 이 안 (Å · 입계 1 → 입계 1 인 연산을 빼려고)
@@ -90,7 +107,45 @@ def _sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest()
 
 
+def _rel(p):
+    """저장소 안이면 저장소 상대 경로 · 밖이면 이름만 (홈 · 기계 경로를 기록에 남기지 않는다)."""
+    ap = os.path.abspath(p)
+    return os.path.relpath(ap, REPO) if ap.startswith(REPO + os.sep) else os.path.basename(ap)
+
+
+class BulkRefuse(SlabError):
+    """벌크 거부 (개정 1 ①) — sha256 이 comp1 V0 가 아님 · 격자가 파일에 없음 · 못 읽음 (build · counts 종료 2)."""
+
+
 # ─────────────────────────────── 읽기 · 쓰기 ───────────────────────────────
+def read_bulk(path=COMP1_BULK, want_sha=COMP1_SHA256):
+    """개정 1 ① 벌크 = comp1 V0 — 파일 sha256 = want_sha 일 때만 (None = 시험만) · 격자는 파일 것 그대로 (늘이거나 줄이지 않는다).
+    격자가 파일에 없거나 (extxyz Lattice 없음 → 0 격자) 유한하지 않으면 거부 — 격자를 어림하지 않는다 (기본값 없음).
+    파일의 에너지 · 출처 칸은 읽어도 쓰지 않는다 (계산기를 떼어 낸다). 반환 (Atoms, 기록 {path · sha256 · 원자 수 · 조성 · a · cellpar})."""
+    if not os.path.isfile(path):
+        raise BulkRefuse(f"벌크 파일이 없다 ({os.path.basename(path)})")
+    h = _sha(path)
+    if want_sha is not None and h != want_sha:
+        raise BulkRefuse(f"벌크 sha256 {h[:16]}… ≠ 카드 벌크 comp1 V0 {want_sha[:16]}… (개정 1 ① — 다른 벌크 · 고친 벌크는 안 받는다)")
+    from ase.io import read
+    try:
+        a = read(path)
+    except Exception as e:  # noqa: BLE001
+        raise BulkRefuse(f"벌크를 못 읽는다 ({type(e).__name__})") from e
+    a.calc = None
+    C = np.asarray(a.cell.array, float)
+    if not np.isfinite(C).all() or abs(float(np.linalg.det(C))) < 1e-6:
+        raise BulkRefuse("벌크 파일에 격자가 없다 (extxyz Lattice 없음 · 0 격자) — 격자를 어림하지 않는다 (개정 1 ①)")
+    if not np.isfinite(a.positions).all():
+        raise BulkRefuse("벌크 좌표가 유한하지 않다")
+    a.set_pbc(True)
+    el = a.get_chemical_symbols()
+    info = {"path": _rel(path), "sha256": h, "sha256_pinned": want_sha is not None, "n_atoms": len(a),
+            "composition": {e: el.count(e) for e in sorted(set(el))}, "a_A": round(float(np.cbrt(abs(np.linalg.det(C)))), 6),
+            "cellpar": [round(float(x), 6) for x in a.cell.cellpar()], "lattice": "파일의 격자 그대로 (늘이거나 줄이지 않는다 · 개정 1 ①)"}
+    return a, info
+
+
 def read_structure(path):
     """JSON (relaxed_structures 꼴 · pymatgen 사전) 또는 ase 가 읽는 파일 → Atoms (pbc 3 축). 에너지 · sigma 키는 읽지 않는다."""
     from ase import Atoms
@@ -338,44 +393,76 @@ def _ps4_spans(ob):
     return spans
 
 
-def terminations(ob, d, layer_tol=LAYER_TOL):
-    """② 한 주기 d 안의 '층 사이 틈' (폭 ≥ layer_tol) 가운데 PS₄ 가 걸치지 않는 틈 → [{id, z0 (틈 가운데), width}]."""
-    z = np.sort(ob.positions[:, 2] % d)
-    layers = [[z[0], z[0]]]
-    for x in z[1:]:
-        if x - layers[-1][1] < layer_tol:
-            layers[-1][1] = x
-        else:
-            layers.append([x, x])
-    if len(layers) > 1 and (layers[0][0] + d) - layers[-1][1] < layer_tol:   # 주기로 이어진 층은 합친다
-        layers[0] = [layers[-1][0] - d, layers[0][1]]
-        layers.pop()
+def assign_heights(ob):
+    """② 배정 높이 (개정 1 ②) — P = 제 z · PS₄ 의 S = 그 S 가 붙은 P 상의 z (z_P − (셀이동 · 셀)_z · se_sym_slab.ps4_units 의 셀이동 =
+    S 상 pos[S] + 셀이동 · 셀 이 P 에 붙는다) · 나머지 (Li · Cl · 자유 S) = 제 z. 벌크 3 축 주기 · S 가 P 둘 (또는 같은 P 에 상 둘) 에 붙으면 SlabError.
+    반환 (h (원자마다 · Å), PS₄ 목록)."""
+    units, _ = S.ps4_units(ob)
+    pos, cell = ob.positions, ob.cell.array
+    h = pos[:, 2].astype(float).copy()
+    owner = {}
+    for p, lst in units.items():
+        for j, sh, _ in lst:
+            if j in owner:
+                raise SlabError(f"S{j} 가 P{owner[j]} · P{p} 에 겹쳐 붙는다 — PS₄ 배정이 정의 안 됨")
+            owner[j] = p
+            h[j] = pos[p, 2] - float((np.asarray(sh) @ cell)[2])
+    return h, units
+
+
+def partition_of(h, z0, d):
+    """나눔 표지 — 원자 i 의 알갱이 첫 상 k0_i = (h_i + k d ≥ z0 인 가장 작은 k) · 표지가 같으면 같은 나눔 (원자 배정이 같다)."""
+    lo = z0 - 1e-9
+    return [int(math.ceil((lo - float(x)) / d)) for x in h]
+
+
+def terminations(ob, d, tie=H_TIE, h=None):
+    """② 평면 아닌 자르기 (개정 1 ②) — 배정 높이 h 를 한 주기 [0, d) 로 접어 정렬 → 이웃 사이 가운데 전부 (끝 → 처음 + d 포함) ·
+    이웃 차 ≤ tie (수치 동일) 사이는 안 자른다 (같은 나눔) → 나눔이 다 다르다 · 틈 폭 문턱 없음.
+    반환 [{id, z0, h_step_A (이웃 배정 높이 차 · 틈 폭 아님 · 기록), h_pair_A, n_ps4_straddle (그 z0 평면이 자를 PS₄ 수 · 기록만), k0 (나눔 표지)}]."""
+    if h is None:
+        h, _ = assign_heights(ob)
+    hs = np.sort(np.mod(np.asarray(h, float), d))
     spans = _ps4_spans(ob)
     out = []
-    for i in range(len(layers)):
-        lo = layers[i][1]
-        hi = layers[(i + 1) % len(layers)][0] + (d if i + 1 == len(layers) else 0.0)
-        zc = 0.5 * (lo + hi)
-        cut = any(a < zc + k * d < b for a, b in spans for k in (-2, -1, 0, 1, 2))
-        if not cut:
-            out.append({"id": len(out), "z0": float(zc % d), "width_A": float(hi - lo)})
+    N = len(hs)
+    for k in range(N):
+        lo = float(hs[k])
+        hi = float(hs[k + 1]) if k + 1 < N else float(hs[0]) + d
+        if hi - lo <= tie:
+            continue
+        z0 = (0.5 * (lo + hi)) % d
+        nstr = sum(1 for a, b in spans if any(a < z0 + m * d < b for m in (-2, -1, 0, 1, 2)))
+        out.append({"id": len(out), "z0": float(z0), "h_step_A": float(hi - lo), "h_pair_A": [lo, hi], "n_ps4_straddle": int(nstr),
+                    "k0": partition_of(h, z0, d)})
     return out
 
 
-def make_grain(ob, pc, n, z0):
-    """알갱이 = 벌크 n 주기 [z0, z0 + n d) → z 를 0 부터 · 면내 감기. 반환 (기호, 위치)."""
+def make_grain(ob, pc, n, z0, h=None):
+    """알갱이 = 배정 높이가 [z0, z0 + n d) 인 벌크 상 (원자마다 꼭 n 개 · PS₄ 는 제 P 와 같은 상 — 개정 1 ②) → z 를 z0 만큼 내리고 면내 감기.
+    h = None 이면 assign_heights (PS₄ 통째) · h = 제 z 를 주면 평면 자르기 (시험의 음성 대조만). 원자 순서 = (상 k 오름 · 원자 번호 오름).
+    반환 (기호, 위치) — 위치 z 는 PS₄ 의 S 만큼 [0, n d) 밖으로 나올 수 있다 (두 알갱이가 z 로 섞일 수 있다 · z_gap_delta0_A 로 적는다)."""
     d = pc["d"]
     u1, u2, s = pc["u1"], pc["u2"], pc["s"]
-    syms, pos = [], []
     base = ob.positions
     el = ob.get_chemical_symbols()
+    if h is None:
+        h, _ = assign_heights(ob)
+    h = np.asarray(h, float)
+    sz = float(s[2])
     lo = z0 - 1e-9
-    for k in range(-2, n + 3):
-        P = base + k * s
-        m = (P[:, 2] >= lo) & (P[:, 2] < lo + n * d)
+    kmin = int(math.floor((lo - float(h.max())) / sz)) - 1
+    kmax = int(math.ceil((lo + n * d - float(h.min())) / sz)) + 1
+    syms, pos, cnt = [], [], np.zeros(len(el), int)
+    for k in range(kmin, kmax + 1):
+        hk = h + k * sz
+        m = (hk >= lo) & (hk < lo + n * d)
         for i in np.where(m)[0]:
             syms.append(el[i])
-            pos.append(P[i] - np.array([0.0, 0.0, z0]))
+            pos.append(base[i] + k * s - np.array([0.0, 0.0, z0]))
+            cnt[i] += 1
+    if (cnt != n).any():
+        raise SlabError(f"알갱이에 원자마다 상 {n} 개가 아니다 (상 수 {sorted(set(cnt.tolist()))}) — 쌓기 벡터 z ≠ d")
     pos = _wrap2d(np.array(pos), u1, u2)
     return syms, pos
 
@@ -455,13 +542,17 @@ def check_ps4(atoms, labels, units=None):
 
 
 def grain_ok(syms, pos, u1, u2):
-    """① 알갱이 하나만 (진공 20 Å · pbc T,T,F) — 화학식 단위째 · P 마다 S 넷 · S 는 P 하나에만. 맞붙은 다른 알갱이의 S 를 세지 않는다."""
+    """① 알갱이 하나만 (위아래 진공 10 Å · pbc T,T,F) — 화학식 단위째 (stoich_ok) · P 마다 S 넷 · S 는 P 하나에만 (ps4_ok).
+    맞붙은 다른 알갱이의 S 를 세지 않는다 · 평면 아닌 자르기의 S 가 0 아래로 나와도 되게 z 를 옮겨 센다 (진공 방향 주기 없음 · 옮겨도 같다)."""
     from ase import Atoms
-    p = np.asarray(pos, float)
-    g = Atoms(list(syms), positions=p, cell=[u1, u2, [0.0, 0.0, float(p[:, 2].max()) + 20.0]], pbc=(True, True, False))
+    p = np.asarray(pos, float).copy()
+    p[:, 2] += 10.0 - float(p[:, 2].min())
+    g = Atoms(list(syms), positions=p, cell=[u1, u2, [0.0, 0.0, float(p[:, 2].max()) + 10.0]], pbc=(True, True, False))
     cnt = {e: list(syms).count(e) for e in FU}
     n = cnt["P"]
-    flags = [] if all(cnt[e] == n * FU[e] for e in FU) and len(syms) == n * sum(FU.values()) else [f"조성 {cnt} ≠ Li₆PS₅Cl × {n}"]
+    sto = all(cnt[e] == n * FU[e] for e in FU) and len(syms) == n * sum(FU.values())
+    flags = [] if sto else [f"조성 {cnt} ≠ Li₆PS₅Cl × {n}"]
+    ps4 = True
     try:
         units, _ = S.ps4_units(g)
         seen = {}
@@ -469,17 +560,33 @@ def grain_ok(syms, pos, u1, u2):
             for j, _, _ in lst:
                 if j in seen:
                     flags.append(f"S{j} 가 P{seen[j]} · P{pp} 둘에 걸린다")
+                    ps4 = False
                 seen[j] = pp
     except SlabError as e:
         flags.append(str(e))
-    return {"ok": not flags, "n_fu": n, "flags": flags[:4]}
+        ps4 = False
+    return {"ok": sto and ps4, "stoich_ok": sto, "ps4_ok": ps4, "n_fu": n, "flags": flags[:4]}
 
 
-def dipole_open(atoms):
-    """③ 열린 상태 (셀 경계 입계 · z ∈ [0, c) 데카르트 그대로) 의 형식 전하 쌍극자 p_z / A (e/Å) · 전하 합."""
+def unwrap_grains(atoms, labels):
+    """알갱이 표지로 z 를 펼친다 — 알갱이 1 ∈ [−c/4, 3c/4) · 알갱이 2 ∈ [c/4, 5c/4) (입계 1 = 셀 경계 · 입계 2 = c/2 ·
+    gb_theta_uma.unwrap_grains 와 같은 식)."""
+    c = float(atoms.cell.array[2, 2])
+    z = atoms.positions[:, 2].astype(float).copy()
+    lab = np.asarray(labels)
+    m1, m2 = lab == 0, lab == 1
+    z[m1] = np.mod(z[m1] - c / 4 + c / 2, c) - c / 2 + c / 4
+    z[m2] = np.mod(z[m2] - 3 * c / 4 + c / 2, c) - c / 2 + 3 * c / 4
+    return z
+
+
+def dipole_open(atoms, labels=None):
+    """③ 열린 상태 (셀 경계 입계를 연 판) 의 형식 전하 쌍극자 p_z / A (e/Å) · 전하 합.
+    labels (알갱이 표지) 를 주면 z 를 unwrap_grains 로 펼친다 — 우리가 짓는 쌍결정 (평면 아닌 자르기의 S 가 셀 경계를 넘어도 제 알갱이 쪽 ·
+    rot = 알갱이 쌍극자 × 2 · ref = 0) · 없으면 z ∈ [0, c) 데카르트 그대로 (주어진 쌍결정 · Xie — 셀 경계가 깨끗한 틈일 때만 펼친 값과 같다)."""
     q = np.array([FORMAL[e] for e in atoms.get_chemical_symbols()], float)
     c = atoms.cell.array[2, 2]
-    z = (atoms.get_scaled_positions(wrap=False)[:, 2] % 1.0) * c
+    z = (atoms.get_scaled_positions(wrap=False)[:, 2] % 1.0) * c if labels is None else unwrap_grains(atoms, labels)
     A = float(np.linalg.norm(np.cross(atoms.cell.array[0], atoms.cell.array[1])))
     return {"pz_per_A_e_A": float((q * z).sum() / A), "charge": float(q.sum()),
             "ok": abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX}
@@ -539,7 +646,7 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE):
     X = atoms.positions.copy()
     el = np.array(atoms.get_chemical_symbols())
     inv = np.linalg.inv(cell)
-    groups = {e: np.where(el == e)[0] for e in set(el)}
+    groups = {e: np.where(el == e)[0] for e in sorted(set(el))}     # 이름 순 — 수가 같은 원소 (P · Cl) 의 기준 원소가 실행마다 안 바뀐다 (문자열 해시 순서 무관)
     anc_el = min(groups, key=lambda e: len(groups[e]))
     a0 = groups[anc_el][0]
 
@@ -637,22 +744,28 @@ def find_cuts(atoms, win=4.0):
     return out
 
 
+GIVEN_GATE_RULE = ("주어진 쌍결정 (Xie 셋 · 외부 이완 구조 · V1 · V2 · ⑬ 양성 기준) — ① 화학량론 · PS₄ 만 게이트 · ③ 쌍극자 · ④ 두 입계 같음은 기록만 "
+                   "(개정 1 ③④_Xie) · 우리가 짓는 θ 쌍결정은 ①–④ 다 게이트 (enumerate_candidates)")
+
+
 def check_given(path):
-    """주어진 쌍결정 (Xie 셋 · 우리가 만든 것) 의 ① · ③ · ④ — 셀 경계 = 여는 입계 (gb_rigid_separation 관례)."""
+    """주어진 쌍결정 (Xie 셋 등) 의 ① · ③ · ④ — 셀 경계 = 여는 입계 (gb_rigid_separation 관례) · gate = ① 만 (③ · ④ 는 기록 · 개정 1 ③④_Xie)."""
     at = read_structure(path)
     cuts = find_cuts(at)
-    rec = {"path": os.path.relpath(path, REPO) if path.startswith(REPO) else os.path.basename(path), "sha256": _sha(path),
+    rec = {"path": _rel(path), "sha256": _sha(path),
            "n_atoms": len(at), "area_A2": round(float(np.linalg.norm(np.cross(at.cell.array[0], at.cell.array[1]))), 3),
            "c_A": round(float(at.cell.array[2, 2]), 3), "n_cut_pairs": len(cuts)}
     rec["dipole_open_cell_boundary"] = dipole_open(at)
     if not cuts:
         rec.update({"stoich_ps4": {"ok": False, "flags": ["z≈0 · c/2 둘레에 화학량론 · PS₄ 온전한 절단 쌍이 없다"]}, "equal_gb": None})
-        return rec
-    cu = cuts[0]
-    rec["cuts"] = {"z1": round(cu["z1"], 3), "z2": round(cu["z2"], 3), "gap1_A": round(cu["w1"], 3), "gap2_A": round(cu["w2"], 3),
-                   "n_fu": check_stoich(at, cu["labels"])["n_fu"]}
-    rec["stoich_ps4"] = {"ok": True}
-    rec["equal_gb"] = equal_gb(at, cu["z1"], cu["z2"])
+    else:
+        cu = cuts[0]
+        rec["cuts"] = {"z1": round(cu["z1"], 3), "z2": round(cu["z2"], 3), "gap1_A": round(cu["w1"], 3), "gap2_A": round(cu["w2"], 3),
+                       "n_fu": check_stoich(at, cu["labels"])["n_fu"]}
+        rec["stoich_ps4"] = {"ok": True}
+        rec["equal_gb"] = equal_gb(at, cu["z1"], cu["z2"])
+    rec["gate"] = {"ok": bool(rec["stoich_ps4"]["ok"]), "rule": GIVEN_GATE_RULE, "gated": ["stoich_ps4"],
+                   "record_only": ["dipole_open_cell_boundary", "equal_gb"]}
     return rec
 
 
@@ -663,29 +776,53 @@ def t_grid(u1, u2, step=T_STEP_MAX):
     return n1, n2, [(i, j, (i / n1) * np.asarray(u1) + (j / n2) * np.asarray(u2)) for i in range(n1) for j in range(n2)]
 
 
+CUT_RULE = ("평면 아닌 자르기 (개정 1 ②) — 배정 높이 (PS₄ = P 의 z 로 통째 · 나머지 = 제 z) 로 나눈다 · z0 후보 = 한 주기 안 정렬한 배정 높이의 "
+            f"이웃 사이 가운데 전부 (차 ≤ {H_TIE:g} Å 는 같은 높이 · 같은 나눔은 하나) · 틈 폭 문턱 없음 (겹침은 ⑤ 1.5 Å) · ① · ③ · ④ 를 넘는 것만 후보")
+
+
+def count_summary(sets, variant, n_terms, n_grid):
+    """(꼴) 의 개수 — 끝면 · 게이트별 통과 · 버린 까닭 · 후보 · 후보가 있는 끝면 · z 로 갈리는 후보 (δ 0 · δ 최대 · 기록만)."""
+    rs = [r for r in sets if r["variant"] == variant]
+    return {"terms": n_terms, "t_grid_n": n_grid,
+            "pass_stoich": sum(1 for r in rs if r["stoich_ok"]),
+            "pass_stoich_ps4": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"]),
+            "pass_stoich_ps4_dipole": sum(1 for r in rs if r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]),
+            "n_overlap": sum(r["n_overlap"] for r in rs), "n_unequal": sum(r["n_unequal"] for r in rs),
+            "candidates": sum(len(r["translations"]) for r in rs),
+            "terms_with_candidates": sum(1 for r in rs if r["translations"]),
+            "terms_interpenetrating_delta0": sum(1 for r in rs if not r["separable_delta0"]),
+            "candidates_separable_delta0": sum(len(r["translations"]) for r in rs if r["separable_delta0"]),
+            "candidates_separable_delta_max": sum(len(r["translations"]) for r in rs if r["separable_delta_max"])}
+
+
 def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN_A, progress=None):
-    """벌크 · 면 → 꼴 × 종결 × 이동 후보 (① ② ③ ④ ⑤ 를 넘은 것 · 버린 까닭을 센다). 에너지 없음."""
+    """벌크 · 면 → 꼴 × 끝면 × 이동 후보 (① ② ③ ④ ⑤ 를 넘은 것 · 버린 까닭을 센다 · 0 이면 0). 에너지 없음."""
     bc = bulk_cells(bulk_atoms)
     p = PLANES[key]
     pc = plane_cell(bc["prim"], bc["conv"], p["hkl"])
     ob = oriented_bulk(bc["basis"], pc)
     n = n_layers_for(pc["d"], grain_min)
     nd = n * pc["d"]
-    terms = terminations(ob, pc["d"])
+    h, _ = assign_heights(ob)
+    terms = terminations(ob, pc["d"], h=h)
     n1, n2, grid = t_grid(pc["u1"], pc["u2"])
     out = {"plane": key, "csl": csl_check(key), "bulk_fcc": bc["fcc"], "bulk_n_fu_cell": bc["n_fu"], "fcc_dev_A": bc["fcc_dev_A"],
            "u1": pc["u1"].tolist(), "u2": pc["u2"].tolist(), "d_A": pc["d"], "area_A2": pc["area"], "n_layers": n, "nd_A": nd,
-           "n_atoms": 2 * n * len(bc["basis"]), "t_grid": [n1, n2], "gaps_A": list(GAPS), "terminations": terms, "sets": [],
+           "n_atoms": 2 * n * len(bc["basis"]), "t_grid": [n1, n2], "gaps_A": list(GAPS), "cut_rule": CUT_RULE, "h_tie_A": H_TIE,
+           "assign_heights_A": np.round(h, 8).tolist(), "terminations": terms, "sets": [],
            "s": pc["s"].tolist(), "oriented_bulk": {"symbols": ob.get_chemical_symbols(), "positions": ob.positions.round(8).tolist(),
                                                     "cell": ob.cell.array.round(10).tolist()}}
     for v in variants:
         for tm in terms:
-            syms, pos = make_grain(ob, pc, n, tm["z0"])
+            syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
             gk = grain_ok(syms, pos, pc["u1"], pc["u2"])
             at0, lab = assemble(syms, pos, pc["u1"], pc["u2"], nd, v, (0.0, 0.0, 0.0), 0.0)
-            dp = dipole_open(at0)                          # 꼴 · 종결만으로 정해진다 (t · δ 와 무관 — 두 알갱이가 다 중성)
-            rec = {"variant": v, "term": tm["id"], "z0_A": tm["z0"], "gap_width_A": tm["width_A"], "stoich_ok": gk["ok"], "ps4_ok": gk["ok"],
-                   "dipole_e_per_A": round(dp["pz_per_A_e_A"], 6), "dipole_ok": dp["ok"], "grain1": {"symbols": syms, "positions": np.round(pos, 6).tolist()},
+            dp = dipole_open(at0, lab)                     # 꼴 · 끝면만으로 정해진다 (t · δ 와 무관 — 두 알갱이가 다 중성)
+            g0 = float(pos[:, 2].min()) + nd - float(pos[:, 2].max())    # 두 입계의 z 틈 (δ 0 · 두 입계에 같다 · 음수 = 두 알갱이가 z 로 섞인다)
+            rec = {"variant": v, "term": tm["id"], "z0_A": tm["z0"], "h_step_A": tm["h_step_A"], "n_ps4_straddle": tm["n_ps4_straddle"],
+                   "stoich_ok": gk["stoich_ok"], "ps4_ok": gk["ps4_ok"], "dipole_e_per_A": round(dp["pz_per_A_e_A"], 6), "dipole_ok": dp["ok"],
+                   "z_gap_delta0_A": round(g0, 6), "separable_delta0": g0 > SEP_MIN, "separable_delta_max": g0 + max(GAPS) > SEP_MIN,
+                   "grain1": {"symbols": syms, "positions": np.round(pos, 6).tolist()},
                    "translations": [], "n_overlap": 0, "n_unequal": 0, "ops": {}}
             if gk["ok"] and dp["ok"]:
                 for i, j, t in grid:
@@ -701,12 +838,10 @@ def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN
                     rec["ops"][eq["op"]] = rec["ops"].get(eq["op"], 0) + 1
                     rec["translations"].append({"i": i, "j": j, "t_A": np.round(t, 6).tolist(), "overlap_min_A": round(ov, 3),
                                                 "equal_op": eq["op"], "equal_dev_A": eq["dev_A"]})
-                if progress:
-                    progress(v, tm["id"], len(rec["translations"]))
+            if progress:
+                progress(v, tm["id"], len(rec["translations"]))
             out["sets"].append(rec)
-    out["counts"] = {v: {"terms": len(terms),
-                         "pass_stoich_ps4_dipole": sum(1 for r in out["sets"] if r["variant"] == v and r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]),
-                         "candidates": sum(len(r["translations"]) for r in out["sets"] if r["variant"] == v)} for v in variants}
+    out["counts"] = {v: count_summary(out["sets"], v, len(terms), n1 * n2) for v in variants}
     return out
 
 
@@ -773,6 +908,7 @@ def _xie_reconstruct(name, variant="rot"):
 
 
 def _selftest():
+    import tempfile
     ok = bad = 0
     npn = {"P": 0, "N": 0}         # 양성 (P…) · 음성 (N…) 시험 수 — 이름 첫 글자
     t0 = time.time()
@@ -825,6 +961,12 @@ def _selftest():
     for nm in ("010_0.25", "111_0.45"):
         ck(f"P2 Xie {nm} ③ 쌍극자 통과", xie[nm]["dipole_open_cell_boundary"]["ok"], xie[nm]["dipole_open_cell_boundary"])
     ck("P2 Xie 110_0.47 ③ 쌍극자 걸림 (+0.014 e/Å · 보고)", not xie["110_0.47"]["dipole_open_cell_boundary"]["ok"])
+    for nm in ("010_0.25", "111_0.45", "110_0.47"):           # 개정 1 ③④_Xie — 주어진 쌍결정은 ① 화학량론 · PS₄ 만 게이트 · ③ · ④ 는 기록만
+        g = xie[nm]["gate"]
+        ck(f"P2 Xie {nm} 게이트 = ① 만 (통과) · ③ · ④ 는 기록만", g["ok"] and g["gated"] == ["stoich_ps4"]
+           and set(g["record_only"]) == {"dipole_open_cell_boundary", "equal_gb"}, g)
+    ck("P2 Xie 110_0.47 ③ · ④ 가 걸려도 게이트 통과 (기록만 · 개정 1 ③④_Xie)", xie["110_0.47"]["gate"]["ok"]
+       and not xie["110_0.47"]["equal_gb"]["ok"] and not xie["110_0.47"]["dipole_open_cell_boundary"]["ok"])
     # ── 양성 P3: Xie 재현 — 같은 만들기 (rot · t 격자 ≤ 0.5 Å · δ 격자 0.25 Å) 의 가장 가까운 후보 RMSD ≤ 0.4 Å
     rec = {}
     for nm in ("010_0.25", "111_0.45", "110_0.47"):
@@ -844,6 +986,11 @@ def _selftest():
     del a1[li]
     ck("N1 원자 하나 뺀 셀 → ① 걸림", not check_stoich(a1, np.delete(lab, li))["ok"])
     ck("N1 원자 하나 뺀 셀 → 절단 쌍 없음", not find_cuts(a1))
+    with tempfile.TemporaryDirectory() as T:
+        pj = os.path.join(T, "xie010_minus_li.json")
+        json.dump({"relaxed_structures": structure_dict(a1)}, open(pj, "w", encoding="utf-8"))
+        rg = check_given(pj)
+        ck("N1 원자 하나 뺀 Xie 010 → 주어진 쌍결정 게이트 (①) 걸림", not rg["gate"]["ok"], rg["gate"])
     units, _ = S.ps4_units(at)
     p0 = next(iter(units))
     lab2 = lab.copy()
@@ -892,49 +1039,151 @@ def _selftest():
     a5c.wrap()
     r5c = equal_gb(a5c, cu11["z1"], cu11["z2"])
     ck("P4 알갱이 2 면내 임의 이동 → ④ 그대로 (2₁ 나사)", r5c["ok"] and r5c["op"] == "2₁ 나사 (법선)", r5c)
-    # ── 시험 벌크 (Li 24g · Td) 로 만들기 길: ② 종결 · 알갱이 화학량론 · PS₄ · rot ④ = 나사 · 극성 면 ref ④ 0
-    for k in ("111", "100"):
-        pc = plane_cell(bc["prim"], bc["conv"], PLANES[k]["hkl"])
-        ob = oriented_bulk(bc["basis"], pc)
-        terms = terminations(ob, pc["d"])
-        ck(f"P5 {k} 종결 ≥ 1", len(terms) >= 1, len(terms))
+    # ── 개정 1 ① 벌크 = comp1 V0 — 읽기 (파일 sha256 · 격자 그대로) · 거부 (sha256 다름 · 격자 없음 · 없는 파일 · 옛 시험 벌크)
+    cb, cinfo = read_bulk()
+    ck("P10 comp1 V0 읽기 = sha256 · 52 원자 · Li₂₄P₄S₂₀Cl₄ · 입방 a 10.0551 Å (파일 격자 그대로)", cinfo["sha256"] == COMP1_SHA256
+       and cinfo["n_atoms"] == 52 and cinfo["composition"] == {"Cl": 4, "Li": 24, "P": 4, "S": 20} and abs(cinfo["a_A"] - 10.055096) < 1e-4
+       and all(abs(x - 90.0) < 1e-6 for x in cinfo["cellpar"][3:]) and max(cinfo["cellpar"][:3]) - min(cinfo["cellpar"][:3]) < 1e-6, cinfo)
+    cbc = bulk_cells(cb)
+    ck("P10 comp1 fcc 주기 · 원시 화학식 1 · 바탕 13 원자", cbc["fcc"] and cbc["n_fu"] == 1 and len(cbc["basis"]) == 13,
+       (cbc["fcc"], cbc["n_fu"], cbc["fcc_dev_A"]))
+
+    def _refused(f):
+        try:
+            f()
+        except BulkRefuse:
+            return True
+        return False
+    with tempfile.TemporaryDirectory() as T:
+        L = open(COMP1_BULK, encoding="utf-8").read().split("\n")
+        m = re.search(r"\d(?=\s)", L[2])
+        p_edit = os.path.join(T, "comp1_edit.xyz")
+        open(p_edit, "w", encoding="utf-8").write("\n".join(L[:2] + [L[2][:m.start()] + str((int(m.group()) + 1) % 10) + L[2][m.end():]] + L[3:]))
+        ck("N10 숫자 하나 고친 comp1 → 거부 (sha256)", _refused(lambda: read_bulk(p_edit)))
+        ck("N10 대조: 같은 파일 · sha 대조 끔 (want_sha None · 시험만) → 읽힘", not _refused(lambda: read_bulk(p_edit, None)))
+        p_nolat = os.path.join(T, "comp1_nolat.xyz")
+        open(p_nolat, "w", encoding="utf-8").write("\n".join([L[0], re.sub(r'pbc="[^"]*"\s*', "", re.sub(r'Lattice="[^"]*"\s*', "", L[1]))] + L[2:]))
+        ck("N10 격자 지운 comp1 (sha 대조 끔) → 거부 (격자를 어림하지 않는다)", _refused(lambda: read_bulk(p_nolat, None)))
+        ck("N10 없는 파일 → 거부", _refused(lambda: read_bulk(os.path.join(T, "none.xyz"))))
+    ck("N10 옛 시험 벌크 (cif · Li 24g 이상 모형) → 거부 (카드 벌크 아님)", _refused(lambda: read_bulk(TEST_BULK)))
+
+    # ── 개정 1 ② 평면 아닌 자르기 (comp1 · 다섯 면) — 배정 높이 · 끝면 · 나눔 · 알갱이 ①
+    def _heights_brute(ob):
+        """배정 높이를 따로 셈 — S 마다 (−3…3)³ 상의 P 를 다 훑어 R_PS 안 P 상 하나 → 그 z · 둘 이상이면 None · 없으면 (자유 S) 제 z."""
+        el = np.array(ob.get_chemical_symbols())
+        pos, cell = ob.positions, ob.cell.array
+        hb = pos[:, 2].astype(float).copy()
+        shifts = np.array(list(product(range(-3, 4), repeat=3)), float) @ cell
+        for j in np.where(el == "S")[0]:
+            hits = [pos[p] + s for p in np.where(el == "P")[0] for s in shifts if np.linalg.norm(pos[p] + s - pos[j]) < S.R_PS]
+            if len(hits) > 1:
+                return None
+            if hits:
+                hb[j] = float(hits[0][2])
+        return hb
+
+    def _cuts_ok(h, d, z0s):
+        """높이 틈 (이웃 배정 높이 차 > H_TIE · 주기 끝 → 처음 포함) 마다 z0 가 꼭 하나 · 그 틈의 가운데 (terminations 와 따로 셈)."""
+        v = np.sort(np.mod(np.asarray(h, float), d))
+        gaps_ = [(float(v[i]), float(v[i + 1]) if i + 1 < len(v) else float(v[0]) + d) for i in range(len(v))]
+        gaps_ = [(a_, b_) for a_, b_ in gaps_ if b_ - a_ > H_TIE]
+        hit = [0] * len(gaps_)
+        for z in z0s:
+            for gi, (a_, b_) in enumerate(gaps_):
+                for zc in (float(z) % d, float(z) % d + d):
+                    if a_ < zc < b_:
+                        if abs(zc - 0.5 * (a_ + b_)) > 1e-9:
+                            return False
+                        hit[gi] += 1
+        return len(z0s) == len(gaps_) and all(x == 1 for x in hit)
+    cpcs = {}
+    for k in PLANES:
+        pc = plane_cell(cbc["prim"], cbc["conv"], PLANES[k]["hkl"])
+        ob = oriented_bulk(cbc["basis"], pc)
         n = n_layers_for(pc["d"])
-        allgood = True
+        h, _ = assign_heights(ob)
+        cpcs[k] = (pc, ob, h, n)
+        hb = _heights_brute(ob)
+        ck(f"P11 {k} 배정 높이 = PS₄ 의 S 는 붙은 P 상의 z · 나머지는 제 z (상 전수 훑기와 같다)", hb is not None and np.allclose(h, hb, atol=1e-9))
+        terms = terminations(ob, pc["d"], h=h)
+        ck(f"P11 {k} 끝면 z0 = 높이 틈마다 하나 · 틈 가운데 (따로 셈)", _cuts_ok(h, pc["d"], [t["z0"] for t in terms]), len(terms))
+        ck(f"P11 {k} 나눔 표지가 다 다르다 (같은 나눔은 하나)", len({tuple(t["k0"]) for t in terms}) == len(terms))
+        good = len(terms) >= 1
         for tm in terms:
-            syms, pos = make_grain(ob, pc, n, tm["z0"])
-            allgood = allgood and grain_ok(syms, pos, pc["u1"], pc["u2"])["ok"] and len(syms) == n * len(bc["basis"])
-        ck(f"P5 {k} 모든 종결이 ① 통과 (PS₄ 를 안 깬다)", allgood)
-        # 음성: PS₄ 범위 안의 높이로 자르면 걸려야 한다
-        sp = _ps4_spans(ob)
-        zbad = 0.5 * (sp[0][0] + sp[0][1])
-        syms, pos = make_grain(ob, pc, n, zbad)
-        ck(f"N2 {k} PS₄ 가운데 절단 → ① 걸림", not grain_ok(syms, pos, pc["u1"], pc["u2"])["ok"])
-        tm = terms[0]
-        syms, pos = make_grain(ob, pc, n, tm["z0"])
+            syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
+            g = grain_ok(syms, pos, pc["u1"], pc["u2"])
+            good = good and g["stoich_ok"] and g["ps4_ok"] and len(syms) == n * len(ob)
+        ck(f"P11 {k} 끝면 ≥ 1 · 모두 알갱이 ① 통과 (화학식째 · PS₄ 통째 · 옛 평면 자르기는 112 · 210 에서 0)", good, len(terms))
+    # 음성 N11: 평면 자르기 (h = 제 z) 로 PS₄ 하나의 P 와 맨 위 S 사이를 자르면 PS₄ 가 갈린다 · 같은 z0 를 배정 높이로 자르면 통째
+    pc, ob, h, n = cpcs["111"]
+    units, _ = S.ps4_units(ob)
+    p0 = next(iter(units))
+    zbad = 0.5 * (ob.positions[p0, 2] + max(ob.positions[j, 2] + float((np.asarray(sh) @ ob.cell.array)[2]) for j, sh, _ in units[p0]))
+    syms, pos = make_grain(ob, pc, n, zbad, h=ob.positions[:, 2])
+    gbad = grain_ok(syms, pos, pc["u1"], pc["u2"])
+    ck("N11 평면 자르기 (h = 제 z) 가 PS₄ 를 가르면 → ① PS₄ 걸림 (화학량론은 맞음)", gbad["stoich_ok"] and not gbad["ps4_ok"], gbad)
+    syms, pos = make_grain(ob, pc, n, zbad, h=h)
+    ck("N11 대조: 같은 z0 를 배정 높이로 자르면 → ① 통과 (PS₄ 통째)", grain_ok(syms, pos, pc["u1"], pc["u2"])["ok"])
+
+    # ── ③ 쌍극자 = 알갱이 표지로 펼친 z (rot = 알갱이 쌍극자 × 2 · ref = 0) · 입계 1 z 틈 (펼친 z) — 다섯 면 · 모든 끝면
+    #    (셀 경계로 감은 z 는 ref 에서는 거울 짝이라 같고 · rot 에서는 섞인 끝면에서 값이 달라진다 — comp1 에서 rot 은 어느 쪽이든 ③ 이 걸린다)
+    gap_ref, dip_ref, mixed, refsame = {}, {}, False, True
+    for k in PLANES:
+        pc, ob, h, n = cpcs[k]
+        nd = n * pc["d"]
+        okd = True
+        for tm in terminations(ob, pc["d"], h=h):
+            syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
+            q = np.array([FORMAL[e] for e in syms], float)
+            pg = float((q * pos[:, 2]).sum() / pc["area"])                 # 알갱이 하나의 쌍극자 (자른 z 그대로 · 중성이라 원점 무관)
+            ar, lr = assemble(syms, pos, pc["u1"], pc["u2"], nd, "rot", (0.0, 0.0, 0.0), 0.0)
+            af, lf = assemble(syms, pos, pc["u1"], pc["u2"], nd, "ref", (0.0, 0.0, 0.0), 0.0)
+            okd = okd and abs(dipole_open(ar, lr)["pz_per_A_e_A"] - 2.0 * pg) < 1e-8 and abs(dipole_open(af, lf)["pz_per_A_e_A"]) < 1e-8
+            zu = unwrap_grains(af, lf)
+            gap_ref[(k, tm["id"])] = float(zu[lf == 0].min() + af.cell.array[2, 2] - zu[lf == 1].max())
+            dip_ref[(k, tm["id"])] = 2.0 * pg
+            mixed = mixed or abs(dipole_open(ar)["pz_per_A_e_A"] - 2.0 * pg) > 1e-6
+            refsame = refsame and abs(dipole_open(af)["pz_per_A_e_A"]) < 1e-8
+        ck(f"P12 {k} ③ rot = 알갱이 쌍극자 × 2 · ref = 0 (모든 끝면 · 표지로 펼친 z)", okd)
+    ck("P12 셀 경계로 감은 z 는 섞인 끝면에서 rot 값이 달라진다 — 표지로 펼치는 까닭이 comp1 에 있다", mixed)
+    ck("P12 ref 는 감은 z 로도 0 (입계 1 을 가로지르는 원자가 거울 짝 · 기록)", refsame)
+    ck("P12 (111) 에 두 알갱이가 z 로 섞인 끝면이 있다 (입계 1 z 틈 < 0 · 기록만)", any(g < 0 for (k, _), g in gap_ref.items() if k == "111"))
+    # comp1 rot ④ = 2₁ 나사 (평면 아닌 끝면에서도) · (111) ref ④ 안 됨 (극성 면)
+    for k in ("111", "100"):
+        pc, ob, h, n = cpcs[k]
+        tm = terminations(ob, pc["d"], h=h)[0]
+        syms, pos = make_grain(ob, pc, n, tm["z0"], h=h)
         n1, n2, grid = t_grid(pc["u1"], pc["u2"])
-        ck(f"P5 {k} t 격자 간격 ≤ 0.5 Å", np.linalg.norm(pc["u1"]) / n1 <= T_STEP_MAX + 1e-9 and np.linalg.norm(pc["u2"]) / n2 <= T_STEP_MAX + 1e-9)
+        ck(f"P5 {k} comp1 t 격자 간격 ≤ 0.5 Å", np.linalg.norm(pc["u1"]) / n1 <= T_STEP_MAX + 1e-9 and np.linalg.norm(pc["u2"]) / n2 <= T_STEP_MAX + 1e-9)
         a, lb = assemble(syms, pos, pc["u1"], pc["u2"], n * pc["d"], "rot", grid[len(grid) // 3][2], 0.5)
         e = equal_gb(a)
-        ck(f"P5 {k} rot ④ = 2₁ 나사", e["ok"] and e["op"] == "2₁ 나사 (법선)", e)
-        a, lb = assemble(syms, pos, pc["u1"], pc["u2"], n * pc["d"], "ref", grid[len(grid) // 3][2], 0.5)
-        ck(f"P5 {k} ref 쌍극자 0 (머리–머리 · 꼬리–꼬리 상쇄)", abs(dipole_open(a)["pz_per_A_e_A"]) < 1e-9, dipole_open(a))
-        e = equal_gb(a)
+        ck(f"P5 {k} comp1 rot ④ = 2₁ 나사 (평면 아닌 끝면)", e["ok"] and e["op"] == "2₁ 나사 (법선)", e)
         if k == "111":
-            ck("P5 111 ref ④ 안 됨 (극성 면)", not e["ok"], e)
-    # ── 기록 P7: (112) · (210) 은 평면 절단 종결이 0 (PS₄ 의 법선 방향 폭 > 화학식 한 층 d · 벌크 정렬과 무관) — 카드 ② 와 어긋남 (보고)
-    for k in ("112", "210"):
-        pc = plane_cell(bc["prim"], bc["conv"], PLANES[k]["hkl"])
-        ob = oriented_bulk(bc["basis"], pc)
-        sp = _ps4_spans(ob)
-        ck(f"P7 {k} PS₄ 법선 폭 > d · 종결 0", max(b - a for a, b in sp) > pc["d"] and len(terminations(ob, pc["d"])) == 0,
-           (round(max(b - a for a, b in sp), 3), round(pc["d"], 3)))
-    # ── 기록 P8: 시험 벌크 (111) — rot 은 ③ 이 다 걸리고 ref 는 ④ 가 다 걸린다 → 후보 0 (조정 에이전트 예상과 같음 · 보고)
-    res = enumerate_candidates(bulk, "111")
-    ck("P8 111 rot ③ 모두 걸림 · ref ③ 모두 통과 (상쇄)", all(not r["dipole_ok"] for r in res["sets"] if r["variant"] == "rot")
-       and all(r["dipole_ok"] for r in res["sets"] if r["variant"] == "ref"))
-    ck("P8 111 후보 0 (rot · ref)", res["counts"]["rot"]["candidates"] == 0 and res["counts"]["ref"]["candidates"] == 0, res["counts"])
+            a, lb = assemble(syms, pos, pc["u1"], pc["u2"], n * pc["d"], "ref", grid[len(grid) // 3][2], 0.5)
+            ck("P5 111 comp1 ref ④ 안 됨 (극성 면)", not equal_gb(a)["ok"])
+
+    # ── 개정 1 후보_0 — comp1 (111) 개수 기록 (구조만) · 0 이면 0 으로 · Σ3 (111) 0 = 판정 못 함 (사용자에게)
+    with tempfile.TemporaryDirectory() as T:
+        crec = counts_run(T, ("111",))
+        s3 = crec.get("sigma3_111") or {}
+        n111 = s3.get("candidates")
+        ck("P13 Σ3 (111) 후보 0 을 0 으로 적는다 · '판정 못 함 → 사용자' 표지 (개정 1 후보_0)", n111 == 0 and "판정 못 함" in s3.get("note", ""), s3)
+        sets = crec["planes"]["111"]["sets"]
+        ck("P13 (111) 18 묶음 (2 꼴 × 9 끝면) · rot ③ 다 걸림 · ref ③ 다 통과 (|p| < 1e-9)", len(sets) == 18
+           and all(not r["dipole_ok"] for r in sets if r["variant"] == "rot")
+           and all(r["dipole_ok"] and abs(r["dipole_e_per_A"]) < 1e-9 for r in sets if r["variant"] == "ref"), len(sets))
+        cr = crec["planes"]["111"]["counts"]["ref"]
+        ck("P13 (111) ref 버린 까닭 합 = 끝면 × t 격자 (겹침 + 다름 + 후보 = 9 × 225)",
+           cr["n_overlap"] + cr["n_unequal"] + cr["candidates"] == cr["terms"] * cr["t_grid_n"] == 9 * 225, cr)
+        ck("P13 (111) 기록한 z 틈 (δ 0) = 펼친 입계 1 틈 (끝면마다)", all(abs(r["z_gap_delta0_A"] - gap_ref[("111", r["term"])]) < 2e-6 for r in sets))
+        ck("P13 (111) 기록한 rot 쌍극자 = 알갱이 쌍극자 × 2 (표지로 펼친 z · 끝면마다)",
+           all(abs(r["dipole_e_per_A"] - dip_ref[("111", r["term"])]) < 2e-6 for r in sets if r["variant"] == "rot"))
+        hdr = open(os.path.join(T, "counts.csv"), encoding="ascii").read().splitlines()
+        ck("P13 counts.csv ASCII · 머리 = COUNT_CSV_COLS · 18 줄", hdr[0].split(",") == list(COUNT_CSV_COLS) and len(hdr) == 19, len(hdr))
+        js = json.load(open(os.path.join(T, "counts.json"), encoding="utf-8"))
+        ck("P13 counts.json = 벌크 sha256 · 개정 1 · 도구 sha256 둘 · 에너지 칸 없음", js["bulk"]["sha256"] == COMP1_SHA256 and js["amendment"] == AMEND1
+           and len(js["tool_sha256"]) == 2 and "energy" not in json.dumps(js).lower(), js["bulk"])
     ck("P6 ⑥ 간격 격자 −0.5 … +1.5 (0.25 · 9 점)", GAPS == (-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5))
-    import tempfile
     with tempfile.TemporaryDirectory() as T:   # SHA256SUMS 줄 — 실행기가 이 줄로 후보 파일을 대조한다
         for nm, tx in (("candidates_111.json", "a"), ("candidates_100.json", "b"), ("candidates_111.json", "c")):
             open(os.path.join(T, nm), "w").write(tx)
@@ -950,6 +1199,7 @@ def _selftest():
         r = xie[nm]
         print(f"  Xie {nm}: ④ {(r.get('equal_gb') or {}).get('op')} · 어긋남 {(r.get('equal_gb') or {}).get('dev_A')} Å · "
               f"③ p_z/A {r['dipole_open_cell_boundary']['pz_per_A_e_A']:+.4f} e/Å · 재현 RMSD {rec[nm].get('rmsd_A')} Å")
+    print(f"  comp1 V0 Σ3 (111) 후보 {n111} — 0 이면 V3 · V3b 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0)")
     return 0 if bad == 0 else 1
 
 
@@ -996,12 +1246,83 @@ def _update_sums(dirpath, name, sha):
     os.replace(sp + ".tmp", sp)
 
 
+def _provenance(binfo):
+    """기록 머리 — 카드 · 개정 · 결정 · 도구 (sha256) · 벌크 · 규칙 (홈 경로 없음)."""
+    return {"card": CARD, "amendment": AMEND1, "decision": AMEND1_DECISION, "tool": "tools/wad/gb_csl_bicrystal.py",
+            "tool_sha256": {"tools/wad/gb_csl_bicrystal.py": _sha(os.path.abspath(__file__)),
+                            "tools/wad/se_sym_slab.py": _sha(os.path.join(HERE, "se_sym_slab.py"))},
+            "bulk": binfo,
+            "rules": {"cut": CUT_RULE, "h_tie_A": H_TIE, "dipole_max_e_A": DIPOLE_MAX, "dipole_z": "알갱이 표지로 펼친 z (unwrap_grains)",
+                      "tol_equal_A": TOL_EQ, "tol_plane_A": TOL_PLANE, "t_step_max_A": T_STEP_MAX, "overlap_min_A": OVERLAP_MIN,
+                      "overlap_at": "δ 0 에서만 (개정 1 ⑦)", "grain_min_A": GRAIN_MIN_A, "top_k": TOP_K, "sep_min_A_record_only": SEP_MIN}}
+
+
+COUNT_CSV_COLS = ("plane", "sigma", "variant", "term", "z0_A", "h_step_A", "n_ps4_straddle", "stoich_ok", "ps4_ok", "dipole_e_per_A",
+                  "dipole_ok", "z_gap_delta0_A", "separable_delta0", "n_translations", "n_overlap", "n_unequal", "candidates", "equal_ops")
+SUMMARY_CSV_COLS = ("plane", "sigma", "variant", "terms", "pass_stoich_ps4", "pass_stoich_ps4_dipole", "n_overlap", "n_unequal", "candidates",
+                    "terms_with_candidates", "terms_interpenetrating_delta0", "candidates_separable_delta0", "candidates_separable_delta_max")
+
+
+def counts_run(out_dir, planes=tuple(PLANES), bulk_path=COMP1_BULK, want_sha=COMP1_SHA256, progress=None):
+    """개정 1 후보_0 — comp1 벌크로 면 · 꼴 · 끝면마다 후보 수 (구조만 · 에너지 0 건) → counts.json · counts.csv · counts_summary.csv.
+    0 이면 0 으로 적는다 (대체 규칙 없음). 반환 기록 (dict)."""
+    bulk, binfo = read_bulk(bulk_path, want_sha)
+    os.makedirs(out_dir, exist_ok=True)
+    rec = {"schema": "gb_csl_counts/v1", **_provenance(binfo), "planes": {}, "made_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+           "note": "구조만 (에너지 0 건) · 후보 = ① 화학량론 · PS₄ · ③ 쌍극자 · ⑤ 겹침 (δ 0) · ④ 두 입계 같음을 다 넘은 (꼴 × 끝면 × 이동)"}
+    rows, srows = [], []
+    for key in planes:
+        res = enumerate_candidates(bulk, key, progress=(lambda v, t, n, key=key: progress(key, v, t, n)) if progress else None)
+        sg = PLANES[key]["sigma"]
+        rec["planes"][key] = {"sigma": sg, **{k: res[k] for k in ("csl", "bulk_fcc", "fcc_dev_A", "d_A", "area_A2", "n_layers", "nd_A", "n_atoms",
+                                                                   "t_grid", "terminations", "counts")},
+                              "sets": [{k: v for k, v in r.items() if k not in ("grain1", "translations")} | {"n_candidates": len(r["translations"])}
+                                       for r in res["sets"]]}
+        for r in res["sets"]:
+            rows.append({"plane": key, "sigma": sg, "variant": r["variant"], "term": r["term"], "z0_A": round(r["z0_A"], 6),
+                         "h_step_A": round(r["h_step_A"], 6), "n_ps4_straddle": r["n_ps4_straddle"], "stoich_ok": int(r["stoich_ok"]),
+                         "ps4_ok": int(r["ps4_ok"]), "dipole_e_per_A": r["dipole_e_per_A"], "dipole_ok": int(r["dipole_ok"]),
+                         "z_gap_delta0_A": r["z_gap_delta0_A"], "separable_delta0": int(r["separable_delta0"]),
+                         "n_translations": (res["t_grid"][0] * res["t_grid"][1]) if (r["stoich_ok"] and r["ps4_ok"] and r["dipole_ok"]) else 0,
+                         "n_overlap": r["n_overlap"], "n_unequal": r["n_unequal"], "candidates": len(r["translations"]),
+                         "equal_ops": ";".join(f"{_ascii_op(k)}:{v}" for k, v in sorted(r["ops"].items()))})
+        for v, c in res["counts"].items():
+            srows.append({"plane": key, "sigma": sg, "variant": v, **{k: c[k] for k in SUMMARY_CSV_COLS[3:]}})
+    s111 = rec["planes"].get("111")
+    if s111 is not None:
+        n111 = sum(c["candidates"] for c in s111["counts"].values())
+        rec["sigma3_111"] = {"candidates": n111, "by_variant": {v: c["candidates"] for v, c in s111["counts"].items()},
+                             "note": ("Σ3 (111) 후보 0 — V3 · V3b 를 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0 · 대체 규칙 없음)" if n111 == 0
+                                      else "Σ3 (111) 후보 있음")}
+    with open(os.path.join(out_dir, "counts.json"), "w", encoding="utf-8") as fh:
+        json.dump(rec, fh, ensure_ascii=False, indent=1, default=float)
+    for name, cols, data in (("counts.csv", COUNT_CSV_COLS, rows), ("counts_summary.csv", SUMMARY_CSV_COLS, srows)):
+        with open(os.path.join(out_dir, name), "w", encoding="ascii", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=cols)
+            w.writeheader()
+            w.writerows(data)
+    return rec
+
+
+_OP_ASCII = {"2₁ 나사 (법선)": "screw_2_1_normal", "이동 (c/2 + 면내)": "translation", "미끄럼 거울 (법선을 품은 면)": "glide_normal",
+             "입계면 거울 + 이동": "mirror_gb_plane", "반전 + 이동": "inversion", "면내 2 회축 + 이동": "inplane_2fold", "회전반전 (법선)": "rotoinversion_normal"}
+
+
+def _ascii_op(op):
+    """CSV 는 ASCII 만 — ④ 연산 이름 (op_class) → ASCII 표지 (n 회 나사 = screw_n_normal)."""
+    if op in _OP_ASCII:
+        return _OP_ASCII[op]
+    m = re.match(r"(\d+) 회 나사", op or "")
+    return f"screw_{m.group(1)}_normal" if m else "other"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", nargs="?", choices=("csl", "check", "bulk-info", "build"))
+    ap.add_argument("cmd", nargs="?", choices=("csl", "check", "bulk-info", "build", "counts"))
     ap.add_argument("paths", nargs="*")
-    ap.add_argument("--bulk")
+    ap.add_argument("--bulk", default=COMP1_BULK, help="개정 1 ① comp1 V0 만 (sha256 대조 · 다른 파일은 sha256 이 같을 때만)")
     ap.add_argument("--plane", choices=tuple(PLANES))
+    ap.add_argument("--planes", default=",".join(PLANES), help="counts: 쉼표로 (기본 다섯 면)")
     ap.add_argument("--variants", default="rot,ref")
     ap.add_argument("--out")
     ap.add_argument("--selftest", action="store_true")
@@ -1012,22 +1333,23 @@ def main():
     if a.mutants is not None:
         return _mutants(a.mutants)
     if a.cmd == "csl":
-        bc = bulk_cells(scaled_cubic(read_structure(TEST_BULK), A_REF))
-        for k, p in PLANES.items():
-            r = csl_check(k)
-            pc = plane_cell(bc["prim"], bc["conv"], p["hkl"])
-            n = n_layers_for(pc["d"])
-            print(f"{k}: Σ {r['sigma_calc']} (카드 {r['sigma_card']}) · 축·각 {'맞음' if r['angle_ok'] else '안 맞음'} · "
-                  f"|u1| {np.linalg.norm(pc['u1']):.3f} · |u2| {np.linalg.norm(pc['u2']):.3f} Å · 넓이 {pc['area']:.2f} Å² · d {pc['d']:.3f} Å · "
-                  f"층 {n} · 원자 {2 * n * 13} (a {A_REF} Å · 화학식 1 원시 벌크)")
+        for lab_, at in (("카드 a 10.08 Å · 시험 고정물", scaled_cubic(read_structure(TEST_BULK), A_REF)), ("comp1 V0 (개정 1 ①)", read_bulk()[0])):
+            bc = bulk_cells(at)
+            for k, p in PLANES.items():
+                r = csl_check(k)
+                pc = plane_cell(bc["prim"], bc["conv"], p["hkl"])
+                n = n_layers_for(pc["d"])
+                print(f"{k}: Σ {r['sigma_calc']} (카드 {r['sigma_card']}) · 축·각 {'맞음' if r['angle_ok'] else '안 맞음'} · "
+                      f"|u1| {np.linalg.norm(pc['u1']):.3f} · |u2| {np.linalg.norm(pc['u2']):.3f} Å · 넓이 {pc['area']:.2f} Å² · d {pc['d']:.3f} Å · "
+                      f"층 {n} · 원자 {2 * n * len(bc['basis'])} ({lab_} · 화학식 1 원시 벌크)")
         return 0
     if a.cmd == "check":
         for p in a.paths:
             r = check_given(p)
             e = r.get("equal_gb") or {}
-            print(f"{r['path']}: 원자 {r['n_atoms']} · 절단 쌍 {r['n_cut_pairs']} · ①PS₄ {'통과' if r['stoich_ps4']['ok'] else '걸림'} · "
-                  f"③ p_z/A {r['dipole_open_cell_boundary']['pz_per_A_e_A']:+.4f} e/Å ({'통과' if r['dipole_open_cell_boundary']['ok'] else '걸림'}) · "
-                  f"④ {'통과 · ' + str(e.get('op')) + ' · ' + str(e.get('dev_A')) + ' Å' if e.get('ok') else '걸림 · 가장 가까운 ' + str((e.get('best') or {}).get('op')) + ' ' + str((e.get('best') or {}).get('dev_A'))}")
+            print(f"{r['path']}: 원자 {r['n_atoms']} · 절단 쌍 {r['n_cut_pairs']} · 게이트 (① 만) {'통과' if r['gate']['ok'] else '걸림'} · "
+                  f"③ p_z/A {r['dipole_open_cell_boundary']['pz_per_A_e_A']:+.4f} e/Å ({'통과' if r['dipole_open_cell_boundary']['ok'] else '걸림'} · 기록만) · "
+                  f"④ {'통과 · ' + str(e.get('op')) + ' · ' + str(e.get('dev_A')) + ' Å' if e.get('ok') else '걸림 · 가장 가까운 ' + str((e.get('best') or {}).get('op')) + ' ' + str((e.get('best') or {}).get('dev_A'))} (기록만)")
         return 0
     if a.cmd == "bulk-info":
         for p in a.paths:
@@ -1035,23 +1357,38 @@ def main():
             bc = bulk_cells(at)
             print(f"{os.path.basename(p)}: 원자 {len(at)} · fcc 주기 {'예' if bc['fcc'] else '아니오'} (어긋남 {bc['fcc_dev_A']} Å) · 원시 화학식 {bc['n_fu']}")
         return 0
-    if a.cmd == "build":
-        if not (a.bulk and a.plane and a.out):
-            ap.error("build 에는 --bulk · --plane · --out 이 다 필요하다 (벌크 기본값 없음 — 카드 §1b 결정)")
+    if a.cmd in ("build", "counts"):
+        if not a.out or (a.cmd == "build" and not a.plane):
+            ap.error("build 에는 --plane · --out · counts 에는 --out 이 필요하다 (벌크 = comp1 V0 · 개정 1 ①)")
+        try:
+            if a.cmd == "counts":
+                planes = tuple(x for x in a.planes.split(",") if x)
+                bad = [x for x in planes if x not in PLANES]
+                if bad:
+                    ap.error(f"모르는 면 {bad}")
+                rec = counts_run(a.out, planes, a.bulk,
+                                 progress=lambda k, v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {k} {v} 끝면 {t} · 후보 {n}", flush=True))
+                for k, pr in rec["planes"].items():
+                    for v, c in pr["counts"].items():
+                        print(f"{k} {v}: 끝면 {c['terms']} · ①③ 통과 {c['pass_stoich_ps4_dipole']} · 후보 {c['candidates']}")
+                if "sigma3_111" in rec:
+                    s3 = rec["sigma3_111"]
+                    print(f"⚠ {s3['note']}" if s3["candidates"] == 0 else f"Σ3 (111) 후보 {s3['candidates']} ({s3['by_variant']})")
+                print(f"→ {os.path.join(a.out, 'counts.json')} · counts.csv · counts_summary.csv")
+                return 0
+            bulk, binfo = read_bulk(a.bulk)
+        except BulkRefuse as e:
+            print(f"⛔ 거부: {e}", flush=True)
+            return 2
         os.makedirs(a.out, exist_ok=True)
-        bulk = read_structure(a.bulk)
         res = enumerate_candidates(bulk, a.plane, tuple(a.variants.split(",")),
-                                   progress=lambda v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {a.plane} {v} 종결 {t} · 후보 {n}", flush=True))
-        res.update({"schema": "gb_csl_candidates/v1", "card": CARD, "tool": "tools/wad/gb_csl_bicrystal.py",
-                    "bulk": {"path": os.path.relpath(os.path.abspath(a.bulk), REPO), "sha256": _sha(a.bulk), "n_atoms": len(bulk)},
-                    "rules": {"layer_tol_A": LAYER_TOL, "dipole_max_e_A": DIPOLE_MAX, "tol_equal_A": TOL_EQ, "tol_plane_A": TOL_PLANE,
-                              "t_step_max_A": T_STEP_MAX, "overlap_min_A": OVERLAP_MIN, "grain_min_A": GRAIN_MIN_A, "top_k": TOP_K},
-                    "made_at": time.strftime("%Y-%m-%d %H:%M:%S")})
+                                   progress=lambda v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {a.plane} {v} 끝면 {t} · 후보 {n}", flush=True))
+        res.update({"schema": "gb_csl_candidates/v1", **_provenance(binfo), "made_at": time.strftime("%Y-%m-%d %H:%M:%S")})
         p = os.path.join(a.out, f"candidates_{a.plane}.json")
         json.dump(res, open(p, "w", encoding="utf-8"), ensure_ascii=False, default=float)
         _update_sums(a.out, os.path.basename(p), _sha(p))
         for v, cnt in res["counts"].items():
-            print(f"{a.plane} {v}: 종결 {cnt['terms']} · ①③ 통과 종결 {cnt['pass_stoich_ps4_dipole']} · 후보 (⑤ ④ 통과) {cnt['candidates']}")
+            print(f"{a.plane} {v}: 끝면 {cnt['terms']} · ①③ 통과 끝면 {cnt['pass_stoich_ps4_dipole']} · 후보 (⑤ ④ 통과) {cnt['candidates']}")
         print(f"→ {p} · sha256 {_sha(p)}")
         return 0
     ap.print_help()
@@ -1068,11 +1405,23 @@ MUTANTS = (
     ("m07 Σ = |n|² (분모 아님)", "    return den\n", "    return nn\n"),
     ("m08 각 검사 끔", "ang_ok = any(", "ang_ok = True or any("),
     ("m09 ⑬ RMSD 0.4 → 4.0", "RMSD_MAX = 0.4 ", "RMSD_MAX = 4.0 "),
-    ("m10 ② PS₄ 걸침 검사 끔", "cut = any(a < zc + k * d < b", "cut = False and any(a < zc + k * d < b"),
+    ("m10 ② S 배정 높이 = 제 z (PS₄ 를 P 로 안 묶음)", "h[j] = pos[p, 2] - float((np.asarray(sh) @ cell)[2])", "h[j] = pos[j, 2]"),
     ("m11 ⑤ t 격자 0.5 → 1.0", "def t_grid(u1, u2, step=T_STEP_MAX):", "def t_grid(u1, u2, step=1.0):"),
     ("m12 rot 를 이동으로 (부호)", "p2[:, :2] = -p1[:, :2] + t[:2]", "p2[:, :2] = p1[:, :2] + t[:2]"),
     ("m13 ⑥ 간격 격자 0.5 간격", "GAPS = tuple(round(-0.5 + 0.25 * k, 2) for k in range(9))", "GAPS = tuple(round(-0.5 + 0.5 * k, 2) for k in range(5))"),
     ("m14 SHA256SUMS 옛 줄 지움", "                rows[t[1].lstrip(\"*\")] = t[0]\n", "                pass\n"),
+    ("m15 ② z0 = 아래 높이 (틈 가운데 아님)", "z0 = (0.5 * (lo + hi)) % d", "z0 = lo % d"),
+    ("m16 ② 같은 높이 사이도 자름 (같은 나눔 둘)", "if hi - lo <= tie:", "if hi - lo < 0:"),
+    ("m17 ② 주기 끝 → 처음 틈 안 자름", "    N = len(hs)\n    for k in range(N):", "    N = len(hs)\n    for k in range(N - 1):"),
+    ("m18 ③ z 를 알갱이 표지로 안 펼침", "else unwrap_grains(atoms, labels)", "else (atoms.get_scaled_positions(wrap=False)[:, 2] % 1.0) * c"),
+    ("m19 ③ 후보 쌍극자에 표지 안 줌", "dp = dipole_open(at0, lab)", "dp = dipole_open(at0)"),
+    ("m20 ① 벌크 sha256 대조 끔", "if want_sha is not None and h != want_sha:", "if False:"),
+    ("m21 ① 벌크 격자 없음 검사 끔", "if not np.isfinite(C).all() or abs(float(np.linalg.det(C))) < 1e-6:", "if False:"),
+    ("m22 ② 알갱이를 제 z 로 자름 (배정 높이 무시)", "hk = h + k * sz", "hk = base[:, 2] + k * sz"),
+    ("m23 ③④_Xie 게이트에 ③ 넣음", 'rec["gate"] = {"ok": bool(rec["stoich_ps4"]["ok"]),',
+     'rec["gate"] = {"ok": bool(rec["stoich_ps4"]["ok"]) and rec["dipole_open_cell_boundary"]["ok"],'),
+    ("m24 ① 카드 벌크 sha256 한 자 바꿈", 'COMP1_SHA256 = "9754', 'COMP1_SHA256 = "8754'),
+    ("m25 z 틈 기록에서 nd 빠짐", "g0 = float(pos[:, 2].min()) + nd - float(pos[:, 2].max())", "g0 = float(pos[:, 2].min()) - float(pos[:, 2].max())"),
 )
 
 if __name__ == "__main__":

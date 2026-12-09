@@ -1,0 +1,11 @@
+plane,sigma,variant,terms,pass_stoich_ps4,pass_stoich_ps4_dipole,n_overlap,n_unequal,candidates,terms_with_candidates,terms_interpenetrating_delta0,candidates_separable_delta0,candidates_separable_delta_max
+111,3,rot,9,9,0,0,0,0,0,5,0,0
+111,3,ref,9,9,9,1544,481,0,0,5,0,0
+112,3,rot,9,9,0,0,0,0,0,9,0,0
+112,3,ref,9,9,9,4663,62,0,0,9,0,0
+210,5,rot,9,9,0,0,0,0,0,9,0,0
+210,5,ref,9,9,9,4713,12,0,0,9,0,0
+110,1,rot,9,9,0,0,0,0,0,7,0,0
+110,1,ref,9,9,9,2535,300,0,0,7,0,0
+100,1,rot,9,9,0,0,0,0,0,6,0,0
+100,1,ref,9,9,9,1231,794,0,0,6,0,0

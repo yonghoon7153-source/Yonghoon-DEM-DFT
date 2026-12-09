@@ -7,14 +7,17 @@
 #   ⑥ 탐침 기하 바뀜 (sha256 은 맞춤) → 드라이버 preflight 거부 RC 2 (음성) ⑦ 같은 출력 폴더로 도는 드라이버 → RC 5 · 그 폴더 안 건드림 (음성) ·
 #   다른 폴더의 드라이버는 안 막음 ⑧ MODE · PLANE · 후보 파일 없음 → RC 2 (음성) ⑨ 훑기 끝 (gb_theta_uma 시험 고정물 · 후보 sha256 을 넘김)
 #   ⑩ ⑧ 뒤 멈춤 → 비정상 종료 · STOPPED → 이어 돌리기 (이완 이어 3 · 새 잡 폴더 = 옛 폴더 링크) ⑪ 후보 sha256 불일치 → RC 3 (음성)
-#   ⑫ 이어 돌리기에 다른 후보 → RC 3 (음성) ⑬ 후보 0 → RC 6 · 멈춤 아님 ⑭ 드라이버 rc 4 · 7 → STOPPED 뜻 · rc 6 → 멈춤 없음
+#   ⑫ 이어 돌리기에 다른 후보 → RC 3 (음성) ⑬ 후보 0 → RC 6 · 멈춤 아님 ⑭ 드라이버 rc 4 · 7 · 8 → STOPPED 뜻 · rc 6 → 멈춤 없음
 #   ⑮ 새 파일에 홈 경로 · 주소 없음 ⑯ 실행 로그 · progress 에 소수 셋째 자리 숫자 없음 (값이 화면에 안 나온다)
+#   ⑰ 후보 파일 벌크 sha256 ≠ 카드 벌크 comp1 V0 (θ 개정 1 ①) → 드라이버 preflight 종료 8 → RC 8 · 본 실행 안 함 (음성) ·
+#     ⑨ 는 실행기가 --bulk_sha256 <카드 값> 을 넘기는지도 본다
 # 못 하는 것: 진짜 UMA · GPU · Slurm (--gres · 시간 한도) 을 시험하지 않는다 (흐름 · 멈춤 규칙만) · 다른 노드의 중복 실행은 못 본다.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); REPO=$(cd "$HERE/../.." && pwd)
 RUNNER=${RUNNER:-$HERE/run_gb_theta_uma_ibb.sbatch}
 PY3=$(command -v python3)
 V1SRC=$REPO/db/raw/dem_req03_gb_sep_010_398866
+BULK=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 sha256 (실행기 BULK_SHA256 · gb_csl_bicrystal.COMP1_SHA256 와 같아야)
 
 if [ "${1:-}" = --mutants ]; then   # 실행기 돌연변이 — 이름 · 옛 문자열 · 새 문자열 (옛 문자열은 실행기에 꼭 한 번)
   M=$(mktemp -d); caught=0; tot=0
@@ -39,7 +42,7 @@ r03 중복 실행 가드 끔	| grep -qxF -- "$R/out"; then	| false; then
 r04 V1 이어 돌리기 허용	if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then stop 2	if false; then stop 2
 r05 이어 돌리기 후보 대조 끔	[ "$H" = "$HS" ] || stop 3	true || stop 3
 r06 uma env 검사 끔	"$PY" -c "import fairchem.core, torch, ase, numpy" > /dev/null 2>&1 || stop 2	true || stop 2
-r07 preflight 끔	"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1 || stop 2	true || stop 2
+r07 preflight 끔	"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1; prc=$?	prc=0
 r08 후보 0 을 멈춤으로	  6) echo "[$(date '+%F %T')] 끝 (후보 0 · 봉인)" >> chain.log;;	  6x) ;;
 r09 HF_HUB_OFFLINE 끔	export HF_HUB_OFFLINE=1 	export HF_HUB_OFFLINE=0
 r10 GPU 아닌 CPU 로	--device cuda >> run.log	--device cpu >> run.log
@@ -47,6 +50,10 @@ r11 후보 sha256 안 넘김	--candidates_sha256 "$H" --out	--out
 r12 PLANE 글자 검사 끔	''|*[!0-9a-z_]*) stop 2	'') stop 2
 r13 후보 파일 sha256 대조 끔	[ "$(sha256sum "in/$CF" | cut -d' ' -f1)" = "$H" ] || stop 3	true || stop 3
 r14 멈춤 때 done.txt 안 씀	echo "STOP: $2" > STOPPED.txt; echo "RC=$1 WALL_S	echo "STOP: $2" > STOPPED.txt; echo "X=$1 WALL_S
+r15 카드 벌크 sha256 값 바꿈	BULK_SHA256=9754324c	BULK_SHA256=8754324c
+r16 --bulk_sha256 안 넘김	--out "$R/out" --bulk_sha256 "$BULK_SHA256")	--out "$R/out")
+r17 벌크 거부를 RC 2 로	  8) stop 8 "벌크	  8) stop 2 "벌크
+r18 본 실행 rc 8 뜻 지움	8) why="벌크 거부 (θ 개정 1 ①)";;	8x) why="벌크 거부 (θ 개정 1 ①)";;
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -67,8 +74,8 @@ EOF
 chmod +x "$T/bin/"*
 fresh() { [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; mkdir -p "$T/home"; : > "$T/py_args.txt"; }
 mkv1() { rm -rf "$T/src_v1"; mkdir -p "$T/src_v1"; cp "$V1SRC"/[0-9][0-9]_*.in "$V1SRC/manifest.json" "$V1SRC/SHA256SUMS" "$T/src_v1/"; }
-mktoy() {  # $1 폴더 · $2 = empty 면 후보 0 판
-  rm -rf "$1"; "$PY3" -I -c "import sys; sys.path.insert(0, sys.argv[1]); import gb_theta_uma as G; G.write_toy_candidates(sys.argv[2], empty=sys.argv[3] == 'empty')" "$HERE" "$1" "${2:-}"
+mktoy() {  # $1 폴더 · $2 = empty 면 후보 0 판 · $3 = 벌크 sha256 칸 (없으면 카드 값)
+  rm -rf "$1"; "$PY3" -I -c "import sys; sys.path.insert(0, sys.argv[1]); import gb_theta_uma as G; G.write_toy_candidates(sys.argv[2], empty=sys.argv[3] == 'empty', bulk_sha=sys.argv[4] or None)" "$HERE" "$1" "${2:-}" "${3:-}"
 }
 run() {  # $1 잡 id · 나머지 = 추가 export
   local id=$1; shift
@@ -111,7 +118,7 @@ chk 6 '[ "$rc" = 2 ]'; chk 6 'grep -q "preflight" "$R/STOPPED.txt"'; chk 6 'grep
 fresh; mktoy "$T/src_toy"; H=$(cut -d" " -f1 "$T/src_toy/SHA256SUMS"); rc=$(run 109 MODE=sweep PLANE=toy SRC="$T/src_toy"); R9=$J/gbth_109
 chk 9 '[ "$rc" = 0 ]'; chk 9 'grep -q "^RC=0 " "$R9/done.txt"'; chk 9 '[ ! -e "$R9/STOPPED.txt" ]'; chk 9 '[ -s "$R9/out/sweep_toy.json.sha256" ]'
 chk 9 '[ -s "$R9/out/states/toy_main_bound.json" ] && [ -s "$R9/out/states/toy_main_open.vasp" ]'; chk 9 'grep -q "^verdict=봉인 끝" "$R9/out/progress.txt"'
-chk 9 'grep -q -- "sweep --candidates $R9/in/candidates_toy.json --candidates_sha256 $H --out $R9/out --device cuda" "$T/py_args.txt"'
+chk 9 'grep -q -- "sweep --candidates $R9/in/candidates_toy.json --candidates_sha256 $H --out $R9/out --bulk_sha256 $BULK --device cuda" "$T/py_args.txt"'
 chk 16 'novals "$R9/run.log" "$R9/out/progress.txt" "$R9/chain.log"'
 # ⑦ 같은 출력 폴더로 도는 드라이버 → RC 5 · 그 폴더 안 건드림 / 다른 폴더의 드라이버는 안 막음
 KEEP_HOME=1 fresh; d0=$(cat "$R9/done.txt")
@@ -143,11 +150,15 @@ rc=$(run 113 MODE=sweep PLANE=toy SRC="$T/src_other" RUN_DIR="$R10"); chk 12 '[ 
 fresh; mktoy "$T/src_empty" empty; rc=$(run 114 MODE=sweep PLANE=toy SRC="$T/src_empty"); R=$J/gbth_114
 chk 13 '[ "$rc" = 6 ]'; chk 13 '[ ! -e "$R/STOPPED.txt" ]'; chk 13 'grep -q "후보 0" "$R/chain.log"'; chk 13 'grep -q "^RC=6 " "$R/done.txt"'; chk 13 '[ -s "$R/out/sweep_toy.json.sha256" ]'
 # ⑭ 드라이버 rc → STOPPED 뜻
-for c in 4:드라이버 7:수렴한 6:없음; do
+for c in 4:드라이버 7:수렴한 8:벌크 6:없음; do
   fresh; rc=$(run 115 MODE=sweep PLANE=toy SRC="$T/src_toy" FAKE_MAIN_RC=${c%%:*}); R=$J/gbth_115
   if [ "${c%%:*}" = 6 ]; then chk 14 '[ "$rc" = 6 ] && [ ! -e "$R/STOPPED.txt" ]'
   else chk 14 "[ \"\$rc\" = ${c%%:*} ] && grep -q \"${c#*:}\" \"\$R/STOPPED.txt\" && grep -q \"^RC=${c%%:*} \" \"\$R/done.txt\""; fi
 done
+# ⑰ 후보 파일 벌크 ≠ 카드 comp1 V0 → preflight 종료 8 → RC 8 · 본 실행 안 함
+fresh; mktoy "$T/src_wb" "" 0000000000000000000000000000000000000000000000000000000000000000; rc=$(run 119 MODE=sweep PLANE=toy SRC="$T/src_wb"); R=$J/gbth_119
+chk 17 '[ "$rc" = 8 ]'; chk 17 'grep -q "벌크 sha256 ≠ 카드 벌크 comp1 V0" "$R/STOPPED.txt"'; chk 17 'grep -q "^RC=8 " "$R/done.txt"'
+chk 17 'grep -q "벌크 거부" "$R/preflight.log"'; chk 17 '! grep -q -- "--device cuda" "$T/py_args.txt"'; chk 17 '[ ! -e "$R/out/sweep_toy.json" ]'
 # ⑮ 새 파일에 홈 경로 · 주소 없음 (패턴은 조각으로 — 이 파일이 자기 자신에 걸리지 않게)
 B='(^|[[:space:]"=(:])'; PAT="${B}/ho""me/[a-z]|${B}/ro""ot/|([0-9]{1,3}\.){3}[0-9]{1,3}"
 leak() { grep -nE "$PAT" "$1" | head -1 | cut -c1-80; }
