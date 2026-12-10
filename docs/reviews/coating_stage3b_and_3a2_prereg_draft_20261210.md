@@ -1,7 +1,7 @@
-# 코팅 2D MPM Stage 3A-2 (선택) / Stage 3B 진입 (7원판 클러스터 · `W_ad = 0` 기준선 → `W*` 스윕) 사전등록 초안 v2.1 (2026-12-10 · 결과 0 건)
+# 코팅 2D MPM Stage 3A-2 (선택) / Stage 3B 진입 (7원판 클러스터 · `W_ad = 0` 기준선 → `W*` 스윕) 사전등록 초안 v2.2 (2026-12-10 · 결과 0 건)
 
-> **`DEVELOPMENT_DATA_ONLY`** · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `study_scope: STAGE3B_7DISK_CLUSTER_BASELINE_AND_WAD_SWEEP_V2_1`
-> **작성일**: 2026-12-10 (v2.1 — Codex 독립 반박 `COAT3A1-SUPP-RES-3BV2-1210` 지적 `V2-B01` [P1 · `C3-07 §3-6` SE–SE 마찰 법선 검증 복원], `V2-B02` [P2 · 단계별 올림 정수 걸음 수 및 접촉 구간 건식], `V2-B03` [P2 · AM 반력/날 반력 구분 · 아핀 이중계산 금지 · `n_attached` 시점 · `3B0_PASS ⇔ L ∧ NEG ∧ C` · 원형 이음매], `V2-A02` [P3 · 신규 장비 별칭 비식별화] 전원 해소 · Codex 종결 재확인 `COAT3A1-3BV21-1210` **`GO`** [`5/5 CLOSED`]) · **비준 및 실행 상태**: **1저자 `3B-Q1..Q5` 비준 완료 (`2026-12-10 · "비준 · 권고대로"`) · 신규 7원판 생산 실행 0 건 (`T_3B1..T_3B7` 시험 먼저 구현 단계)**
+> **`DEVELOPMENT_DATA_ONLY`** · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `study_scope: STAGE3B_7DISK_CLUSTER_BASELINE_AND_WAD_SWEEP_V2_2`
+> **작성일**: 2026-12-10 (v2.2 — Codex 구현 독립 반박 `COAT3B-IMPL-1210` [`3B-0 HOLD / 3B-1 HOLD` · `IM-01..IM-11`] 1저자 `"권고대로"` 승인 반영: `IM-01` 무변경 `GapProjector` 쌍 중심선 법선 `se_se_normal_mode = "com_centerline"` 채택 [`T_3B1` Stage 2C 호환은 원 `grad` 보존], `IM-02..IM-11` 평가·장부·블록·위생 전항목 명시 · 앞서 `COAT3A1-3BV21-1210` `GO` [`5/5 CLOSED`] 및 1저자 `3B-Q1..Q5` 비준 유지) · **실행 상태**: **신규 7원판 생산 실행 0 건 (`IM-01..IM-11` 시험 먼저 수정 → Codex `COAT3B-IMPL2-1210` 종결 확인 단계)**
 > **근거**:
 > - 공식 Stage 3 로드맵: `docs/reviews/agy_master_handoff_20261206/claude_reviews_1206/coating_stage3_REVIEW.md` §3 (`C3-01..C3-19`, 특히 §3-5 인장 안정 L209–211 · §3-6 법선 L213–215 · §3-7 `C3-08` L217–220) · §4 (`3A-0 → 3A-1 → 3A-2 (선택 · 2원판 SE–SE 응집) → 3B (7원판 W_ad = 0 기준선 수렴 + 이탈 기록 → W* 스윕)`).
 > - Stage 3A-0 r3 봉인 (`docs/data/coating_stage3a0_20261207/`): 원 공식 판정 **`3A0_HOLD (G-E0, G-C, G-S)`** 는 **`NOT_MET`** 으로 영구 보존(소급 변경 금지).
@@ -32,7 +32,7 @@
 1. **표지 & 격리**: 모든 산출물은 `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `"S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정"` 표지를 단다. 고정 핀 7소스, Stage 2C, Stage 3A-0 (`3A0_HOLD` 영구 보존), Stage 3A-1 (`3A1_PASS` 봉인), Stage 3A-1 보강 (`3A1_SUPP_HOLD` 봉인), 잠긴 `scripts/coating_mpm_stage3a.py` (`4a06dcd7...`) 및 공유 기록 3종은 1줄도 수정하지 않는다.
 2. **배경 접촉 & 마찰 (`GS-1(1b)` 계승 · `V2-B01` 반영)**:
    - SE–AM 배경 접촉 = `contact_mode = "legacy_node"`, 마찰계수 **`μ = 0.50` (`MU50`)** 한정 (`MU00` 은 `O(h)_OFFSET` 한계로 제외).
-   - `SE–SE` 접촉 = Stage 2C `F` 다중장 일방 마찰 **`μ = 0.50`** (`SE–SE` 응집 `= 0`, `S` 대조군 금지 `C3-16`). **`SE–SE` 마찰을 사용하므로 `C3-07 §3-6` (질량 기울기 법선 오차 `≤ 5°` · `μ = 0` 접선 이동 `0` · 원/평면 해석 법선) 을 `T_3B3` 필수 관문으로 유지한다** (`V2-B01`).
+   - `SE–SE` 접촉 = Stage 2C `F` 다중장 일방 마찰 **`μ = 0.50`** (`SE–SE` 응집 `= 0`, `S` 대조군 금지 `C3-16`). **`IM-01` 해소 (v2.2 개정 · 상류 7핀 0바이트 무변경)**: `COAT3B-IMPL-1210` 에서 원 질량 기울기(`grad`)가 사선 `22.5° / 30°` 개별 절점 `> 5°` (최대 `37.9°`) · `μ = 0` 접선 이동 `4.25%` (`1.13e-8`) · 양의 간극 조기 충격을 유발함을 확인했으므로, Stage 3B 본선(`3B-0 / 3B-1`, 순수 수직 압입·무전단)은 무변경 `GapProjector` 에 `grad = 0` 을 전달해 내장 **원판 쌍 중심선 법선(`se_se_normal_mode = "com_centerline"`, `centers[b] − centers[a]`)** 을 사용한다(`T_3B1` Stage 2C 호환 회귀는 기존 `raw_mass_gradient` 유지; 향후 대변형 전단 `3B-S` 에서는 중심선 근사 한계를 별도 점검한다). **`C3-07 §3-6`** (합력 및 개별 절점 법선 오차 `≤ 5°` · 사선 포함 `μ = 0` 실제 상대 접선 이동 `0` · 양의 간극 조기 충격 `0` · 원/평면 해석 법선) 을 허용폭 완화 없이 `T_3B3` 필수 관문으로 유지한다.
    - 날–SE 점착 = **`0` 고정 (`C3-17`)** · 측면 구속 = **없음 (`C3-15`, 구속 없는 자유 기준 팔 고정)**.
 3. **`COAT3A1-RES-P2-01` 반영 (Stage 3B 필수 조건)**:
    - `3B-1` (`W*` 스윕) 의 생산 기준 격자는 **`36c` 고정**.
@@ -96,7 +96,7 @@ Stage 2C 의 비마디 `pinch_frac = 0.40` (`φ_b ≠ 0`) 을 **폐기**하고, 
    - 진단 병기(판정 기준 아님): 단일 최종 프레임 `θ_react_total_end(ε)`, 원판별 개별 각 합 `Σ_{d=0..6} θ_react,d`, `comp_only` 버전, 및 기하 간극 점유각 `θ_gap_total(ε)`.
 4. **7원판 `Λ_jn` · `Λ_θ` 정의 (`C3-12` / `C3R1-P302`)**:
    - 분자 호 길이 (`DWELL` 끝 기준):
-     - **`L_c^jn_total = Σ_{d=0..6} L_c^jn,d`** (노드별 AM 반력 `am_jn_node` 가중 원판별 AM 호 길이 합),
+     - **`L_c^jn_total = Σ_{d=0..6} L_c^jn,d`** (**`DWELL` 최종 걸음** 의 노드별 AM 반력 `am_jn_node` 가중 원판별 AM 호 길이 합 — `IM-04`; `DWELL` 후반부 누적값은 별도 진단 키 `L_c_jn_dwell_half_diag` 로만 병기),
      - **`L_c^θ_total = R_AM · θ_react_total_dwell_end(ε) · (π / 180)`** (빈 호 제외 AM 점유 호 길이).
    - 분모 에너지 (`RELEASE` 시작 시점 클러스터 전체):
      - **`E_tot_release_start_cluster = U_el_total + KE_apic_total`** (클러스터 7원판 총 탄성 + APIC 총 운동 에너지; 분모 `≤ 0` 이면 `None`/미정의로 기록, `KE_release_start / E_tot_release_start` 및 원판별 `U_el,d` 함께 기록).
@@ -108,9 +108,10 @@ Stage 2C 의 비마디 `pinch_frac = 0.40` (`φ_b ≠ 0`) 을 **폐기**하고, 
 2. **`RELEASE` 또는 `HOLD_FREE` 중 부분 이탈 (`개별 원판 격리` · `DOMAIN_EXIT_DISK`)**:
    - 원판 `d` 의 임의 입자가 `[0.5h, 1 − 0.5h)` 경계 밖으로 나가는 순간, **원판 `d` 전체를 단 1회 개별 격리(`exited[d] = True`, freeze & remove)** 하고 `exit_step`, `exit_phase`, `com_v`, `ke_trans_d`, `ke_affine_d`, `u_el_d`, `e_coh_d` 를 영수증에 기록한다(`C3-14`, 범주 = `DOMAIN_EXIT`).
    - **아핀 운동 에너지 이중계산 금지 (`V2-B03`)**: Stage 3A 의 `apic_ke` 가 이미 병진(`KE_trans,d`) + APIC 아핀(`KE_affine,d`) 운동 에너지를 모두 포함하므로, 이관 에너지는 **`ΔE_exit,d = KE_apic,d + U_el,d + E_coh,d`** (`KE_apic,d = KE_trans,d + KE_affine,d` 1회 합산, 아핀 항 별도 중복 가산 금지) 로 정확히 1회만 `cum_E_exit` 에 더하고, 영수증에는 `ke_trans_d` 와 `ke_affine_d` 를 분리 진단 기록한다. 이후 스텝의 P2G · G2P · 접촉 · 점착 루프에서 원판 `d` 를 제외한다.
-   - **확장 에너지 보존 항등식 (부분 이탈 포함)**:
+   - **확장 에너지 보존 항등식 (부분 이탈 포함 · `IM-03` 분모 명시)**:
      - **`ΔE_active + cum_E_exit = W_b − D_xfer − D_pl − D_coh − D_c + R_t`**,
-     - **`id_res = |ΔE_active + cum_E_exit − (W_b − D_xfer − D_pl − D_coh − D_c + R_t)| / max(|W_b|, E_scale) ≤ 1e-12`**.
+     - **`E_scale = max(e0_init, 7 · U_ref)`** (`7 · U_ref = 3.166725e-5`), **`id_res_registered = |ΔE_active + cum_E_exit − (W_b − D_xfer − D_pl − D_coh − D_c + R_t)| / max(|W_b|, E_scale) ≤ 1e-12`** (단위 스텝 및 누적 잔차 모두 `≤ 1e-12`, **`sum_pos_subproj == 0.0`** 엄격 0).
+   - **이탈 격리 시점 (`IM-10`)**: `HOLD_FREE` 꼬리 창에서는 매 걸음 경계 이탈 검사 및 격리를 꼬리 표본 수집 **전**에 수행해 이탈 걸음의 잔여 기여를 차단한다. 또한 정상 분리(`SEPARATED`) 원판에 대해서도 분리 시각·단계·중심 속도·KE(`per_disk_separation`)를 기록한다(`IM-02`).
    - 잔여 활성 원판(`not exited[d]`)은 `HOLD_FREE` 끝까지 정상 적분해 `G3B0-NEG` 및 `G3B1-*` (`n_attached`, `bar_θ_react_total`) 을 완주 계측한다(7원판 전원 이탈 시에도 `status = COMPLETE_ALL_EXITED`, 7원판 범주 집계 및 장부 검증 유지).
 
 ---
@@ -132,7 +133,7 @@ Stage 2C 의 비마디 `pinch_frac = 0.40` (`φ_b ≠ 0`) 을 **폐기**하고, 
 - **3B-0 관문 (`evaluate_stage3b0_suite`)**:
   - **`G3B0-L` (확장 에너지 장부 + `E_exit` · 7/7)**: 전 팔 `PINCH+DWELL` 무이탈 완주, `max_identity_rel_residual ≤ 1e-12` (`cum_E_exit` 포함), `max_Pi ≤ 0.01 max W_b`, `sum_pos_subproj == 0`, `d_xfer_sign_ok`, `d_pl_sign_ok`, `min_j_bn ≥ 0` (날–SE 일방 접촉), `min_am_jn_node ≥ 0` (AM–SE 일방 접촉).
   - **`G3B0-NEG` (`W_ad = 0` 음성 대조 · `36c s202` & `s101`)**: 두 `36c W* = 0` 팔 모두 `HOLD_FREE` 꼬리 창(`5 T_1`)에서 7원판 개별 **`am_jn_tot_d == 0`** (`n_attached == 0 / 7`) 및 **`bar_θ_react_total(ε) == 0.0°`**, 그리고 7원판별 `SEPARATED / DOMAIN_EXIT` 시각·속도·KE 전수 기록(`C3-06`, `C3-14`).
-  - **`G3B0-C` (격자 `18→24→36c` & `dt` 수렴 · `C3-02/03/09` + 사후 개정 `GC-1` · 분모 고정 `V2-B03`)**: 적분 하중 3종(`I_pinch`, `P_bar_W`, `P_dwell`) 에 대해 ① `36c` vs `36c DT2` 상대 차 **`|x_DT2 − x_base| / |x_DT2| ≤ 0.05`** (더 세밀한 `DT2` 기준 분모 · `|x_DT2| == 0` 은 FAIL), ② `24c DT24` vs `DT24H` 상대 차 **`|x_DT24H − x_DT24| / |x_DT24H| ≤ 0.05`**, ③ 격자 사다리 `18→24→36c` `GC-1` 기준(`|d₂|/|x₃| ≤ 5%`, 포화 바닥 `2.0%`, `ord_ok` 시 `R ≥ 0.843` 및 `|d₁|/|x₃| ≤ 15%`) 통과 + **`C3-09` 창 폭 `W/2, 2W` 민감도(`P_bar_W_half`, `P_bar_W_double`) 전 팔 보고**. `L_c^jn_total` 은 `O(h)` 알려진 한계로 기록하고 `L_c^θ_total / L_c^jn_total` 병기.
+  - **`G3B0-C` (격자 `18→24→36c` & `dt` 수렴 · `C3-02/03/09` + 사후 개정 `GC-1` · 분모 고정 `V2-B03` · 닫힌 경계 `IM-04`)**: 적분 하중 3종(`I_pinch`, `P_bar_W`, `P_dwell`) 에 대해 ① `36c` vs `36c DT2` 상대 차 **`|x_DT2 − x_base| / |x_DT2| ≤ 0.05 + 1e-12`** (더 세밀한 `DT2` 기준 분모 · `|x_DT2| == 0` 은 FAIL · Stage 2C `S2C-05` 닫힌 십진 경계 계승), ② `24c DT24` vs `DT24H` 상대 차 **`|x_DT24H − x_DT24| / |x_DT24H| ≤ 0.05 + 1e-12`**, ③ 격자 사다리 `18→24→36c` `GC-1` 기준(`|d₂|/|x₃| ≤ 5%`, 포화 바닥 `2.0%`, `ord_ok` 시 `R ≥ 0.843` 및 `|d₁|/|x₃| ≤ 15%`) 통과 + **`C3-09` 창 폭 `W/2, W, 2W` 민감도(`P_bar_W_half`, `P_bar_W`, `P_bar_W_double`) 전 7팔 유한·비결측 보고 필수**. `L_c^jn_total` 은 `O(h)` 알려진 한계로 기록하고 `L_c^θ_total / L_c^jn_total` 병기.
   - **`G3B0-FAIL` 진입 분기 (`V2-B03` 명시)**: `3B-0` 공식 판정은 **`3B0_PASS ⇔ G3B0-L ∧ G3B0-NEG ∧ G3B0-C`** 이다. 셋 중 **어느 하나라도** 실패하면 **`3B0_HOLD`** 로 `3B-1` 진입을 자동 차단한다(`L` · `NEG` 통과, `C` 실패 반례를 `T_3B5` 에서 검증).
 
 ### 3-2. Stage 3B-1 — 7원판 `W_ad > 0` (`W*` `100×` 스윕 · `36c` 고정 · 9 팔 · `max n_sub = 2` · `3B0_PASS` 뒤 진입)
@@ -151,7 +152,8 @@ Stage 2C 의 비마디 `pinch_frac = 0.40` (`φ_b ≠ 0`) 을 **폐기**하고, 
 
 - **조건부 하한 확장 (`3B-1b`, 사전등록 조건부 1팔)**: 위 #1 (`W* = 3e-4`) 에서 `n_attached > 0` (부착 잔존) 이 관측될 때만 `S3B1_C36_MU50_W1e4_SC05_S202` (`W* = 1e-4`, `n_sub = 3`, `T_coh/dt_eff = 26.50`, 단계별 **`103,965`** 부스텝, `--time=48:00:00`) 1팔을 추가한다.
 - **3B-1 관문 (`evaluate_stage3b1_suite` · 주 관측량 = `bar_θ_react_total(ε)` 꼬리 창 중앙값)**:
-  - **`G3B1-LEDGER` (9/9)**: 전 팔 `PINCH+DWELL` 무이탈 완주 + 확장 장부(`cum_E_exit` 포함 `id_res ≤ 1e-12`) + `D_coh ≥ 0` + `min_j_bn ≥ 0` + `min_am_jn_node ≥ 0` + 스펙 일치 (`NaN`/`None`/미지 범주 fail-closed).
+  - **`G3B0-PREREQ` (`IM-06` 강제 선행 관문)**: `evaluate_stage3b1_suite` 및 `--run-3b1` 실행 배정 **전**에 선행 `3B-0` 7팔 전체를 `evaluate_stage3b0_suite` 로 재검증해 **`3B0_PASS`** 가 아니면 즉시 차단(`3B1_HOLD` / `rc = 2`).
+  - **`G3B1-LEDGER` (9/9)**: 전 팔 `PINCH+DWELL` 무이탈 완주 + 확장 장부(`id_res_registered ≤ 1e-12`, 엄격 `sum_pos_subproj == 0.0`, `D_coh ≥ 0`, `min_j_bn ≥ 0`, 전 스텝 절점별 `min_am_jn_node ≥ 0`, 엄격 `T_coh/dt_eff ≥ 20.0`, 스펙·완주 걸음 수·신원·`cum_E_exit` 합·`NaN`/`None`/미지 범주/문자열 bool fail-closed).
   - **`G3B1-SIGMA`**: `W* ∈ {1e-3, 3e-3}` 에서 `σ_c/σ_y = 0.5 ↔ 1.0` 간 `n_attached` 일치 및 **`|Δbar_θ_react_total(ε)| ≤ 3.0°`**.
   - **`G3B1-DT36`**: `36c` vs `36c DT2` (`W* = 3e-3`): `n_attached` 일치 및 **`|Δbar_θ_react_total(ε)| ≤ 3.0°`** (`Δθ_gap_total` · `comp_only` · `cum_D_coh` 병기).
   - **`G3B1-MONO` (허용폭 `1.0°`)**: `W* = 0` (`3B-0`) 포함 6점 오름차순에서 `n_attached(W*_{i+1}) ≥ n_attached(W*_i)` 및 전 폭 `w ∈ {ε/2, ε, 2ε}` 에서 **`bar_θ_react_total(W*_{i+1}, w) ≥ bar_θ_react_total(W*_i, w) − 1.0°`**, 그리고 분리 → 부착 전이 관측(`n_attached(0) == 0`, `n_attached(W*_max) ≥ 1`, `C3-14` 3범주 전 7원판 집계). *(인접 허용식은 전역 비감소를 보장하지 않으므로 6점 원 수치 표와 끝점·`comp_only`·`θ_gap_total`·원판별 합을 함께 보존한다.)*
@@ -163,12 +165,12 @@ Stage 2C 의 비마디 `pinch_frac = 0.40` (`φ_b ≠ 0`) 을 **폐기**하고, 
 1. **`T_3B1` (`W_ad = 0` Stage 2C 호환 회귀)**: Stage 3B `W_ad = 0` 스텝 커널을 **Stage 2C 호환 시딩·경로 입력(`x_shift_phys = -0.15`, `Δy_lift = 0`, Stage 2C 시딩·날 경로)** 으로 12c 100걸음 실행해 `Stage 2C F` 상태와 비트 완전 일치 확인(`G-R` 계승; 생산 `3B-0` 설정 `x_shift_phys = 0.0, Δy_lift = +0.0030` 와의 구분 명시).
 2. **`T_3B2` (7원판 독립 경계 `∂Ω_0,d` 및 `t = 0` 헤일로 `0`)**: `d = 0..6` 각 원판 `Σ_{p ∈ ∂Ω_0,d} A_p == 2π R_SE` 기계 정밀도 일치, 원판 간 경계 인덱스 교차 오염 `0`, 및 `Δy_lift = +0.0030` 에서 `18/24/36c` `s202/s101` 모두 `t = 0` AM/날 `1.5h` 헤일로 입자 `0` 개 단언.
 3. **`T_3B3` (`W_ad > 0` 활성 접촉 확장 장부 + `C3-07 §3-5` 인장 안정 + `C3-07 §3-6` `SE–SE` 마찰 법선 필수 검증 · `V2-B01` 폐쇄)**:
-   - **(a) 확장 장부**: 12c 7원판 `W_ad > 0` 실행에서 `id_res ≤ 1e-12`, `D_coh ≥ 0`, `sum_pos_subproj == 0`, `min_j_bn == 0`, `min_am_jn_node == 0`.
-   - **(b) `C3-07 §3-5` 인장 안정 (수치 파괴 검증)**: 당김 중 ① 원판 내부 이웃 입자 간격 `≤ 2h`, ② 내부 빈 셀 `0`, ③ 분리는 계면에서만 발생(내부 파단 `0`), ④ 계면에 붙은 블록 일축 인장(`σ → σ_c`, 3격자)에서 블록 내부 응력 요동(표준편차/평균)이 `h` 감소와 함께 단조 감소함을 직접 시험으로 연결한다.
-   - **(c) `C3-07 §3-6` 법선 검증 (`SE–SE` 마찰 사용 시 필수 · 면제 없음)**:
+   - **(a) 확장 장부 + 독립 점착 일 균형 (`IM-07`)**: 12c 7원판 `W_ad > 0` 실행에서 `id_res_registered ≤ 1e-12`, `D_coh ≥ 0`, `sum_pos_subproj == 0.0`, `min_j_bn == 0`, `min_am_jn_node == 0` 뿐 아니라, 독립 개구 일 `W_coh_open = −Σ F_coh(k)·v(k+1) Δt` vs `E_coh_end + cum_D_coh` 상대 오차 검증(`dt` 반감 시 오차 감소) 및 **점착 전달력 `F_coh = 0` 제거 변이 반례가 반드시 실패(`rel_err = 1.0`)함**을 직접 단언한다.
+   - **(b) `C3-07 §3-5` 인장 안정 (`IM-08` · `IM-11`)**: 당김 중 ① 원판 내부 이웃 입자 간격 `≤ 2h`, ② **외곽 flood-fill 기준 내부 공극 `0`** (2칸 이상 인접 공극 포착 · 표본 간격 명시), ③ 분리는 계면에서만 발생(내부 파단 `0`), ④ 계면에 붙은 블록 일축 인장(`σ → σ_c`, 3격자 `12/18/24c`, 최대 이웃 간격 `0.5026 h`)에서 블록 내부 응력 요동(표준편차/평균)이 `h` 감소와 함께 단조 감소함을 직접 시험으로 연결한다.
+   - **(c) `C3-07 §3-6` 법선 검증 (`SE–SE` 마찰 사용 시 필수 · `IM-01` 해소)**:
      1. **`SE–AM` · `날–SE` 해석적 법선**: 원·평면 해석 법선만 사용함을 단언.
-     2. **`12c` 정지 2원판 `SE–SE` 질량 기울기 법선 오차 `≤ 5°`**: 실제 Stage 3B `F` 다중장 접촉 연산자에서 두 원판의 질량 기울기 법선과 중심선 방향의 각도 오차가 **`≤ 5°`** 임을 직접 검증(기울어진 법선 반례 거부 확인).
-     3. **`μ = 0` 법선 당김/접근 무접선 이동**: `μ = 0` 에서 두 원판에 중심선 법선 방향 하중만 줄 때 접선 방향 이동이 **`0`** (기계 정밀도 수준) 임을 직접 검증.
+     2. **`12c` 정지 2원판 `SE–SE` (`com_centerline`) 합력 및 개별 절점 법선 오차 `≤ 5°`**: 실제 Stage 3B `F` 접촉 연산자에서 `0° · 22.5° · 30° · 45°` 전원 합력 및 개별 절점 법선 오차가 `≤ 5°` (기울어진 `6°` 반례 거부) 이며 양의 간극(`+0.01 h`, `19°`) 조기 충격이 `0` 임을 직접 검증.
+     3. **`μ = 0` 사선 포함 법선 당김/접근 무접선 이동**: `μ = 0` 에서 `0° · 22.5° · 30° · 45°` 전 각도에 중심선 법선 방향 하중만 줄 때 실제 G2P 상대 접선 이동이 **`0`** (기계 정밀도 수준 `≤ 1e-12`) 임을 직접 검증.
      *(동일 연산자의 선행 증거를 인용할 경우 입력·코드 핀·허용폭 일치를 명시적으로 증명해야 하며, 경로 A 에서 `3A-2` `SE–SE` 응집 구현은 여전히 제외한다.)*
 4. **`T_3B4` (`θ_react_total` 빈 호 제외 · 원형 `±180°` 이음매 · 3범주/`n_attached`)**: ① 이격 2원판 합성 입력에서 빈 호(`> 4h/R_AM`) 제외 확인, ② `179.5°` 와 `−179.5°` 의 원형 이음매 병합(`1.0°`) 확인, ③ 원판별 3범주 합 `== 7`, 순수 인장 부착(`comp_only == 0`, `active_coh_d > 0`) 및 단일 점 접촉(`θ == 0°`, `am_jn_tot_d > 0`) `ATTACHED` 보존.
 5. **`T_3B5` (`n_sub` · `evaluate_stage3b0/3b1` fail-closed · `V2-B03` 반례 추가)**: 전 팔 `T_coh/dt_eff ≥ 20` 단언 + `NaN`/`None`/미지 범주/허용폭(`−1.000001°`) 초과/`n_attached` 감소 거부 + **`G3B0-L`·`G3B0-NEG` 통과 & `G3B0-C` 실패 시 반드시 `3B0_HOLD`** 반례 검증.
