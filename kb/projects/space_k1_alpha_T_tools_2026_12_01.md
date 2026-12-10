@@ -679,3 +679,54 @@ plan2=k.load_plan(R); sys.exit(0 if k.latest_decision(plan2,"c2_volume_A3") is n
 - **실행 실측 (12-10 09:44:09 KST · 사용자 출력):** ①–⑤ 통과 · `g8-table` 40행 (`253.15K=20 · 333.15K=20`) · `PWSCF WALL 합 = 17.979 GPU-h` (40/40 · 점당 27.0분) · `ledger-add g8_dft done` (누적 `71.27 / 450.0 GPU-h` · 장부 31행) · `c2-volume --apply` (`결정 6 건` · 마지막 `c2_volume_A3`) · UMA 지문 일치 (`3ab6f56c7ab07df2…`) · `tmux k1_q` (`--k1_block 1` · `queue_4_b1.log`) 기동 (`C1 0/2 [진행]` · 지금 `c1_c1_T293.15_P+0.20 · md` · 예상 완료 ≈ 12-10 23시–12-11 01시 KST · ② `C3` 앞 자동 정지).
 
 - **블록 ① 완료 실측 (12-11 07:19:12 KST · 사용자 watch):** `tmux k1_q` 정상 종료 (`[K1] 봉인 순서 끝 (이 블록)`) · `C1 2/2 · C2 4/4` 완료 (블록 ① 34/34 결측 0 · 누적 **`87.57 / 450.0 GPU-h`** · 장부 39행 · GPU `3.8 / 24 GB`) · 블록 ② (`main_c3_T233.15` 앞) 자동 정지 · 판독 미실행 (`results_seen = false` 유지) · `C3 · G7` (1,404원자 `turbo` 98% ⚠) 사용자 결정 대기.
+## kgy K1 블록 ② 실행 블록 (바깥 6 · C3 · C4 · C5 · C6 · 14런 · 12-11)
+
+- **사용자 결정 (12-11 07:38 KST · *'ㅇㅇ 가 권고대로 하자'* · 1저자 = 사용자 · 판독 전 `results_seen = false`):**
+  - `C3 · G7` (1,404 원자 `turbo` · 12-07 kgy 드라이런 `fits` 23,984 / 24,576 MiB = 98 % · 현재 kgy GPU `3.8 / 24 GB` 동일) 을 포함해 **봉인 판 `2b87799e` 그대로 `--k1_block 2` 14런 전체**를 실행한다 (카드 · 코드 무변경 · 만약 `C3` 에서 실제 OOM 이 나면 앞선 바깥 6런과 `anneal_c3x3` 를 보존한 채 그때만 대안 개정).
+- **순서 (14런 · 어림 ≈ 60–75 GPU-h → 전체 누적 ≈ 150–165 / 450 GPU-h):**
+  `바깥 6런 (233 · 353 K · 416원자 turbo)` → `anneal_c3x3 (1,404원자 default)` → `C3 2런 (253.15 · 333.15 K · 1,404원자 turbo)` → `C4 (유연 셀 · 416원자)` → `C5 (dt 1 fs · 416원자)` → `anneal_c6 (d=0.5 · 416원자 default)` → `C6 2런 (416원자 turbo)`.
+- **하는 일:** ① `tmux k1_q · k1g8` 없음 · GPU ≤ 8,000 MiB · `k1_stop.json` 없음 → ② 봉인 worktree (`2b87799e`) · 지문 셋 · `watch_k1_queue.sh` (`44f53041…`) · `plan check` · UMA 환경 지문 (`k1_env_reference.json` 일치) → ③ 블록 ① 34/34 완료 (`block1_complete=True`) · 결정 ≥ 6 (`c2_volume_A3` 있음 · `campaign_stop` 없음) · 블록 ② 미완(>0) · 상한 여유 확인 (원시 값 미출력) → ④ `queue_5_b2.log` 중복 방지 · `tmux k1_q` (`--k1_block 2`) 기동 · 30 초 뒤 감시 화면 + 조기 종료/오류/`k1_stop.json` 없음 확인.
+- **가짜 HOME 시험 (`tools/space/test_k1_block2_block.sh`):** 구조 1 + 양성 1 + 음성 14 + `--mutate` 14/14 전수 빨강.
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; WS=$HOME/work/runs/watch_k1_queue.sh
+( echo "== ① kgy 지금 — tmux k1_q · k1g8 없음 · GPU ≤ 8,000 MiB · k1_stop.json 없음" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 살아 있다"; false; }; } \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=$(echo "${GQ%%,*}" | tr -d ' ') && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { [ ! -e $R/k1_stop.json ] || { echo "⛔ k1_stop.json 이 있다 — 먼저 확인한다"; false; }; } \
+ && echo "== ② 봉인 worktree (2b87799e · 바꾸지 않는다) · 지문 셋 · 감시 · plan check · UMA 환경 지문" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7  tools/modelc_v3/disorder_ensemble_diffusion.py" \
+      "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332  db/structures/comp1_V0_k444.xyz" | sha256sum -c --quiet - ) \
+ && { [ -f $WS ] && [ "$(sha256sum $WS | cut -c1-64)" = 44f53041d270df85ae8723f95c705ef27b9306659c7bba9912be7d2d5dc811cd ] || { echo "⛔ watch_k1_queue.sh 없거나 해시가 다르다"; false; }; } \
+ && ( cd $W && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && ( cd $W && HF_HUB_OFFLINE=1 $PY -c 'import pathlib,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+W,R=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2])
+fp=k.collect_fingerprint("uma",driver_path=str(W/"tools/modelc_v3/disorder_ensemble_diffusion.py"))
+ref=k.check_or_init_reference(R,fp,first_job=False)
+print("  ✓ UMA 환경 지문 첫 잡 기준 일치 ("+ref["fingerprint_sha256"][:16]+"…)")' "$W" "$R" ) \
+ && echo "== ③ 블록 ① 34/34 완료 · 결정 확인 · 블록 ② 대기 런 · 상한 여유 (원시 값 미출력)" \
+ && ( cd $W && $PY -c 'import pathlib,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+R=pathlib.Path(sys.argv[1]); plan=k.load_plan(R); rows=k.read_ledger(R)
+b1=k.block1_complete(plan,rows); ids2=plan["sealed"]["stop_order"]["2"]
+pend2=[i for i in ids2 if k.run_state(rows,i) not in ("done","missing")]
+cum=k.cumulative_gpu_h(rows); cap=plan["sealed"]["cap_gpu_h"]
+c2v=k.latest_decision(plan,"c2_volume_A3"); mode=k.latest_decision(plan,"inference_mode"); cs=k.campaign_stop_record(plan)
+print(f"  블록 ① 완료={b1} · 블록 ② 대기={len(pend2)}/{len(ids2)} · 누적={cum:.2f}/{cap:.1f} GPU-h · mode={mode}")
+ok = b1 and len(pend2)>0 and cum<cap and (c2v is not None) and (mode is not None) and (cs is None)
+if not ok:
+  sys.stderr.write("⛔ 블록 ② 시작 전제 미충족\n"); sys.exit(1)' "$R" ) \
+ && echo "== ④ 띄움 — tmux k1_q (--k1_block 2 · 14런: 바깥 6 → C3 → C4 → C5 → C6 · 어림 ≈ 60–75 GPU-h)" \
+ && mkdir -p $R/logs && { [ ! -e $R/logs/queue_5_b2.log ] || { echo "⛔ $R/logs/queue_5_b2.log 가 이미 있다 — 덮지 않는다"; false; }; } \
+ && tmux new -d -s k1_q "cd $W && HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 $PY tools/modelc_v3/disorder_ensemble_diffusion.py --k1 queue --k1_root $R --k1_block 2 > $R/logs/queue_5_b2.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && K1_TMUX=k1_q bash $WS $R \
+ && { tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 30 초 안에 끝났다 (로그 확인):"; tail -n 12 $R/logs/queue_5_b2.log 2>/dev/null; false; }; } \
+ && { ! grep -aqE "⛔|Traceback|RefuseStart" $R/logs/queue_5_b2.log || { echo "⛔ queue_5_b2.log 에 오류가 있다:"; grep -aE "⛔|Traceback|RefuseStart" $R/logs/queue_5_b2.log | tail -5; false; }; } \
+ && { [ ! -e $R/k1_stop.json ] || { echo "⛔ 큐가 k1_stop.json 으로 멈췄다"; false; }; } \
+ && echo "✅ 띄움 (블록 ② 14런 시작 · 바깥 6 → C3 → C4 → C5 → C6) — 감시: watch -n 30 'K1_TMUX=k1_q bash \$HOME/work/runs/watch_k1_queue.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
