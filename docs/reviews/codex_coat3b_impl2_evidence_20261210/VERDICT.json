@@ -1,0 +1,115 @@
+{
+  "request_id": "COAT3B-IMPL2-1210",
+  "reviewer": "CODEX",
+  "target_commit": "2a0211419ff095a6bc1e32afaf6c9cb243fe1af5",
+  "source_commit": "d15428ef14bbb9b9c50067d05c813fc8f3383092",
+  "tree": "ba9f1c76079b7308c79a055b7d76133763bf0844",
+  "base": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "e1522ad5f3b349f960ac04dd841e70f743f11c77a9c55e8fca1bec7214139e26",
+  "verdict": {
+    "stage3b0_launch": "HOLD",
+    "stage3b1_implementation": "HOLD"
+  },
+  "independence_note": "실무 = AGY 실무 창 (AGY_HANDOFF-1209_practice_15.zip) · 반박 = Codex 독립 리뷰 창 (다른 모델·독립 환경)",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "prior": [
+    "3A0_HOLD (NOT_MET)",
+    "3A1_PASS",
+    "3A1_SUPP_HOLD"
+  ],
+  "answers": {
+    "R1": "두 마찰별 각 455조합과 양간극 455조합 통과. 호환 100걸음 바이트 일치.",
+    "R2": "1걸음 차단. 이탈 시각·속도 결손, 자료형 예외와 이전 합격 잔존, 단위 걸음 잔차 분모 미해소.",
+    "R3": "DWELL 끝점, 닫힌 5% 경계, 21개 창 결손, 선결 관문 확인.",
+    "R4": "비영 조회 차단. 성공 코드와 잘못된 CPU 수의 조합 및 검증기 누락 시 반출 허용. 중립 소유권과 별칭 제거 확인.",
+    "R5": "절제 검출. 등록식의 시간 간격 반감 오차 증가. 공동 및 끝점 격리 확인. 최소값과 조기 종료 표지 잔여.",
+    "R6": "0.5026 h 확인. 잠금 파일 및 공유 기록 보존.",
+    "R7": "6/11 CLOSED. 3B-0 및 3B-1 모두 HOLD."
+  },
+  "counts": {
+    "closed": 6,
+    "open": 5,
+    "open_P1": 4,
+    "open_P2": 1,
+    "open_P3": 0,
+    "tests_passed": 91,
+    "tests_run": 91
+  },
+  "findings": [
+    {
+      "id": "IM-01",
+      "severity": "P1",
+      "status": "CLOSED",
+      "summary": "중심선·양간극과 호환 회귀 통과"
+    },
+    {
+      "id": "IM-02",
+      "severity": "P1",
+      "status": "OPEN",
+      "summary": "시각·속도 누락 또는 분리 시점 모순에도 재사용·합격"
+    },
+    {
+      "id": "IM-03",
+      "severity": "P1",
+      "status": "OPEN",
+      "summary": "예외 후 PASS 잔존, 음수 잔차 수용, 걸음별 등록 분모 누락"
+    },
+    {
+      "id": "IM-04",
+      "severity": "P1",
+      "status": "CLOSED",
+      "summary": "끝 걸음 접촉 길이와 창·경계 통과"
+    },
+    {
+      "id": "IM-05",
+      "severity": "P1",
+      "status": "OPEN",
+      "summary": "잘못된 CPU 수로 모의 제출, 검증 환경 누락 시 ID 불일치 반출"
+    },
+    {
+      "id": "IM-06",
+      "severity": "P1",
+      "status": "CLOSED",
+      "summary": "기준군 미통과 시 3B-1 워커 차단"
+    },
+    {
+      "id": "IM-07",
+      "severity": "P1",
+      "status": "OPEN",
+      "summary": "등록 일과 평균속도 일의 시간 간격 추세 반전"
+    },
+    {
+      "id": "IM-08",
+      "severity": "P2",
+      "status": "CLOSED",
+      "summary": "다중 공동 및 외곽 노치 일치"
+    },
+    {
+      "id": "IM-09",
+      "severity": "P2",
+      "status": "CLOSED",
+      "summary": "중립 코드 18개·반환 10개 확인"
+    },
+    {
+      "id": "IM-10",
+      "severity": "P2",
+      "status": "OPEN",
+      "summary": "미세 음수 최소값 소거 및 미도달 단계 분리 표지"
+    },
+    {
+      "id": "IM-11",
+      "severity": "P3",
+      "status": "CLOSED",
+      "summary": "0.5026 h 정정 확인"
+    }
+  ],
+  "not_verified": [
+    "실환경 제출·동시 실행·벽시계",
+    "신규 7원판 생산 본 런과 물리 결론",
+    "C3-11 실물 환산",
+    "열람 금지 자료"
+  ]
+}

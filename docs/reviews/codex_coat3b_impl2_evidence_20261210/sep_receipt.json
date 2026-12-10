@@ -1,0 +1,15 @@
+{
+  "contradictory_exit_phase": "3B0_PASS",
+  "entry_null": [
+    "AttributeError",
+    "'NoneType' object has no attribute 'get'"
+  ],
+  "missing_exit_com_v": "3B0_PASS",
+  "missing_exit_energy": "3B0_HOLD",
+  "missing_exit_time": "3B0_PASS",
+  "missing_separation_com_v": "3B0_HOLD",
+  "negative_ledger_res": "3B0_PASS",
+  "positive": "3B0_PASS",
+  "separation_step_past_end": "3B0_PASS",
+  "separation_time_negative": "3B0_PASS"
+}

@@ -1,0 +1,88 @@
+{
+  "control": {
+    "calls": [
+      182,
+      182
+    ],
+    "cats": [
+      "ATTACHED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "min_jn": -0.0125,
+    "separations": 7,
+    "steps": 1,
+    "tail": [
+      364.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "deadband": {
+    "injected_min": -1e-15,
+    "other_node": 1.0,
+    "reported_min": 0.0
+  },
+  "everyone": {
+    "calls": [
+      182,
+      182
+    ],
+    "cats": [
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT"
+    ],
+    "min_jn": -0.0125,
+    "separations": 7,
+    "steps": 1,
+    "tail": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "one": {
+    "calls": [
+      182,
+      182
+    ],
+    "cats": [
+      "DOMAIN_EXIT",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "min_jn": -0.0125,
+    "separations": 7,
+    "steps": 1,
+    "tail": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
