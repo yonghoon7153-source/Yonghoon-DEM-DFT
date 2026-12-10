@@ -235,7 +235,7 @@ class TestStage3A1Supp(unittest.TestCase):
                 unpack = td_p / "unpack"
                 unpack.mkdir()
                 with tarfile.open(tgz, "r:gz") as tf:
-                    tf.extractall(unpack)
+                    tf.extractall(unpack, filter="data")
                 # P3-02: SHA256SUMS.txt MUST NOT contain itself and sha256sum -c MUST PASS 100%!
                 sums_txt = (unpack / "SHA256SUMS.txt").read_text(encoding="utf-8")
                 self.assertNotIn("SHA256SUMS.txt", sums_txt)
