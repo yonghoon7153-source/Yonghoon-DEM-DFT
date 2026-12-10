@@ -53,6 +53,37 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
         if aid.endswith("_DT24H_S202") or aid.endswith("_DT36H_S202"):
             for k in base_vals:
                 base_vals[k] = base_vals[k] * 1.005
+        ex_disks = {
+            "5": {
+                "disk_id": 5, "exit_step": sp["planned_steps"] - 100, "exit_phase": "RELEASE",
+                "exit_time": 8.0, "com_v": [0.01, 0.02],
+                "ke_trans_d": 3.0e-7, "ke_affine_d": 1.0e-7, "ke_apic_d": 4.0e-7,
+                "u_el_d": 1.0e-7, "e_coh_d": 0.0, "delta_e_exit_d": 5.0e-7,
+            },
+            "6": {
+                "disk_id": 6, "exit_step": sp["planned_steps"] - 50, "exit_phase": "HOLD_FREE",
+                "exit_time": 9.0, "com_v": [-0.01, 0.02],
+                "ke_trans_d": 3.0e-7, "ke_affine_d": 1.0e-7, "ke_apic_d": 4.0e-7,
+                "u_el_d": 1.0e-7, "e_coh_d": 0.0, "delta_e_exit_d": 5.0e-7,
+            },
+        }
+        per_disk_sep = [
+            {
+                "disk_id": d, "outcome_category": "SEPARATED",
+                "separation_step": sp["planned_steps"] - 200, "separation_phase": "RELEASE",
+                "separation_time": 7.5, "separation_com_v": [0.0, 0.01], "separation_ke": 1.0e-7,
+                "exit_step": None, "exit_phase": None,
+            }
+            for d in range(5)
+        ] + [
+            {
+                "disk_id": d, "outcome_category": "DOMAIN_EXIT",
+                "separation_step": None, "separation_phase": None,
+                "separation_time": None, "separation_com_v": None, "separation_ke": None,
+                "exit_step": ex_disks[str(d)]["exit_step"], "exit_phase": ex_disks[str(d)]["exit_phase"],
+            }
+            for d in (5, 6)
+        ]
         out[aid] = {
             "arm_id": aid,
             "registration": sp["registration"],
@@ -62,6 +93,10 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
             "stage3_go": False,
             "three_dimensional_go": False,
             "status": "COMPLETE",
+            "steps_done": sp["planned_steps"],
+            "sim_time": 10.379400759,
+            "tail_window_steps": 695,
+            "se_se_normal_mode": "com_centerline",
             "cells": c,
             "mu": sp["mu"],
             "seed": sp["seed"],
@@ -90,16 +125,23 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
             "n_separated": 5,
             "n_domain_exit": 2,
             "per_disk_categories": ["SEPARATED"] * 5 + ["DOMAIN_EXIT"] * 2,
+            "per_disk_separation": per_disk_sep,
+            "exited_disks": ex_disks,
             "per_disk_tail_am_jn_max": [0.0] * 7,
             "pinch_dwell_completed": True,
             "ledger_summary": {
+                "e_scale": 3.166725e-5,
                 "max_w_b": 1.0e-4,
                 "max_Pi": 0.0,
                 "sum_pos_subproj": 0.0,
+                "cum_D_xfer": 1.0e-5,
+                "cum_D_pl": 5.0e-5,
+                "cum_D_coh": 0.0,
                 "d_xfer_sign_ok": True,
                 "d_pl_sign_ok": True,
                 "d_coh_sign_ok": True,
                 "max_identity_rel_residual": 1.5e-16,
+                "max_registered_identity_rel_residual": 1.5e-16,
                 "cum_E_exit": 1.0e-6,
             },
         }
@@ -124,6 +166,20 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
         elif aid.endswith("_S101"):
             th -= 1.0
         cats = ["ATTACHED"] * n_att + ["SEPARATED"] * (7 - n_att)
+        per_disk_sep = [
+            {
+                "disk_id": d,
+                "outcome_category": cats[d],
+                "separation_step": None if cats[d] == "ATTACHED" else (sp["planned_steps"] - 200),
+                "separation_phase": None if cats[d] == "ATTACHED" else "RELEASE",
+                "separation_time": None if cats[d] == "ATTACHED" else 7.5,
+                "separation_com_v": None if cats[d] == "ATTACHED" else [0.0, 0.01],
+                "separation_ke": None if cats[d] == "ATTACHED" else 1.0e-7,
+                "exit_step": None,
+                "exit_phase": None,
+            }
+            for d in range(7)
+        ]
         out[aid] = {
             "arm_id": aid,
             "registration": sp["registration"],
@@ -133,6 +189,10 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
             "stage3_go": False,
             "three_dimensional_go": False,
             "status": "COMPLETE",
+            "steps_done": sp["planned_steps"],
+            "sim_time": 10.379400759,
+            "tail_window_steps": 695 * int(sp["n_sub"]),
+            "se_se_normal_mode": "com_centerline",
             "cells": sp["cells"],
             "mu": sp["mu"],
             "seed": sp["seed"],
@@ -162,15 +222,22 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
             "n_separated": 7 - n_att,
             "n_domain_exit": 0,
             "per_disk_categories": cats,
+            "per_disk_separation": per_disk_sep,
+            "exited_disks": {},
             "pinch_dwell_completed": True,
             "ledger_summary": {
+                "e_scale": 3.166725e-5,
                 "max_w_b": 1.0e-4,
                 "max_Pi": 0.0,
                 "sum_pos_subproj": 0.0,
+                "cum_D_xfer": 1.0e-5,
+                "cum_D_pl": 5.0e-5,
+                "cum_D_coh": 1.0e-8,
                 "d_xfer_sign_ok": True,
                 "d_pl_sign_ok": True,
                 "d_coh_sign_ok": True,
                 "max_identity_rel_residual": 1.6e-16,
+                "max_registered_identity_rel_residual": 1.6e-16,
                 "cum_E_exit": 0.0,
             },
         }
@@ -531,6 +598,253 @@ class TestCoatingStage3B(unittest.TestCase):
         )
         self.assertEqual(rec_p["status"], "DOMAIN_EXIT_PINCH")
         self.assertFalse(rec_p["pinch_dwell_completed"])
+
+    def test_IM01_oblique_mu0_zero_tangential_disp_local_normals_and_pos_gap(self) -> None:
+        """IM-01: Stage 3B com_centerline normal passes oblique mu=0 zero tangential disp, per-node <=5 deg & +0.01h gap."""
+        import coating_mpm_stage3a as cm
+        import coating_mpm_stage3b as s3b
+
+        eng = cm.load_engine()
+        n_chk = s3b.check_c307_section3_6_normals(eng, cells=12)
+        self.assertTrue(n_chk["pass"], f"IM-01 failed: {n_chk}")
+        self.assertEqual(n_chk["se_se_normal_mode"], "com_centerline")
+        self.assertLessEqual(n_chk["max_local_node_normal_err_deg"], 5.0)
+        self.assertEqual(n_chk["local_nodes_gt_5deg_total"], 0)
+        self.assertTrue(n_chk["positive_gap_zero_impulse_ok"])
+        for tag in ("0deg", "22.5deg", "30deg", "45deg"):
+            rec = n_chk["per_angle"][tag]["mu00"]
+            self.assertLessEqual(rec["tan_over_norm"], 1e-12, f"{tag} tan_over_norm={rec['tan_over_norm']}")
+            self.assertLessEqual(rec["relative_transverse_disp_per_step"], 1e-12, f"{tag} disp={rec['relative_transverse_disp_per_step']}")
+
+    def test_IM02_IM03_IM04_IM06_strict_validator_ledger_boundary_and_prereq(self) -> None:
+        """IM-02/03/04/06: reject truncated/bad-exit/pos-subproj/string-bool/NaN/missing-window/3B0_HOLD->3B1; accept 5.0% tie."""
+        import coating_mpm_stage3b as s3b
+
+        r0 = _make_synthetic_3b0_results()
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r0)["verdict"], "3B0_PASS")
+
+        # IM-02: 1-step truncated arm rejected
+        r_trunc = copy.deepcopy(r0)
+        r_trunc["S3B0_C36_MU50_DT36_S202"]["steps_done"] = 1
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_trunc)["verdict"], "3B0_HOLD")
+
+        # IM-02: missing/negative/mismatched cum_E_exit, missing exited_disks, wrong COMPLETE_ALL_EXITED, physics_result=True, wrong arm_id
+        for mut in (
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].pop("cum_E_exit"),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("cum_E_exit", -1.0),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("cum_E_exit", 9.9e-6),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"].__setitem__("exited_disks", {}),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"].__setitem__("status", "COMPLETE_ALL_EXITED"),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"].__setitem__("physics_result", True),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"].__setitem__("arm_id", "WRONG_ID"),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"].pop("per_disk_separation"),
+        ):
+            rm = copy.deepcopy(r0)
+            mut(rm)
+            ev = s3b.evaluate_stage3b0_suite(rm)
+            self.assertEqual(ev["verdict"], "3B0_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # IM-03: strict sum_pos_subproj == 0.0, registered id_res, strict bool/finite/sign, no exceptions on null/deleted fields
+        for mut in (
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("sum_pos_subproj", 5e-14),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("max_registered_identity_rel_residual", 2e-12),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("d_xfer_sign_ok", float("nan")),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("d_pl_sign_ok", "false"),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("cum_D_xfer", -1.0),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].pop("d_xfer_sign_ok"),
+            lambda d: d["S3B0_C36_MU50_DT36_S202"]["ledger_summary"].__setitem__("cum_D_coh", None),
+            lambda d: d.__setitem__("S3B0_C36_MU50_DT36_S202", None),
+        ):
+            rm = copy.deepcopy(r0)
+            mut(rm)
+            ev = s3b.evaluate_stage3b0_suite(rm)
+            self.assertEqual(ev["verdict"], "3B0_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # IM-04: closed 5.0% decimal boundary (0.95/1.00 and 1.05/1.00 PASS; 0.94999/1.00 FAIL) & missing P_bar_W_half FAIL
+        for base_v, want_ok in ((0.95, True), (1.05, True), (0.94999, False)):
+            r_tie = copy.deepcopy(r0)
+            r_tie["S3B0_C24_MU50_DT24_S202"]["I_pinch"] = base_v
+            r_tie["S3B0_C24_MU50_DT24H_S202"]["I_pinch"] = 1.00
+            ev_t = s3b.evaluate_stage3b0_suite(r_tie)
+            self.assertEqual(ev_t["gates"]["G3B0-C"], want_ok, f"base={base_v} got {ev_t['details']['G3B0-C']['dt24_pair']['I_pinch']}")
+        r_nowin = copy.deepcopy(r0)
+        r_nowin["S3B0_C18_MU50_DT36_S202"]["P_bar_W_half"] = None
+        self.assertFalse(s3b.evaluate_stage3b0_suite(r_nowin)["gates"]["G3B0-C"])
+
+        # IM-03 (3B-1) + IM-06 (3B0_HOLD blocks 3B-1!)
+        r1, b0 = _make_synthetic_3b1_results()
+        self.assertEqual(s3b.evaluate_stage3b1_suite(r1, b0)["verdict"], "3B1_PASS")
+
+        # 3B-0 HOLD (G3B0-C fails) -> 3B-1 MUST HOLD!
+        b0_hold = copy.deepcopy(b0)
+        b0_hold["S3B0_C36_MU50_DT36H_S202"]["I_pinch"] = 2.0
+        ev1_blk = s3b.evaluate_stage3b1_suite(r1, b0_hold)
+        self.assertEqual(ev1_blk["verdict"], "3B1_HOLD")
+        self.assertFalse(ev1_blk["gates"]["G3B0-PREREQ"])
+
+        # Partial 3B-0 (only W0 arm) -> 3B-1 MUST HOLD!
+        ev1_part = s3b.evaluate_stage3b1_suite(r1, {"S3B0_C36_MU50_DT36_S202": b0["S3B0_C36_MU50_DT36_S202"]})
+        self.assertEqual(ev1_part["verdict"], "3B1_HOLD")
+
+        # 3B-1 out-of-range theta (361, -1), strict T_coh/dt_eff < 20, missing cum_D_coh
+        for mut in (
+            lambda d: d["S3B1_C36_MU50_W3e3_SC05_S202"]["bar_theta_react_total_deg"].__setitem__("eps", 361.0),
+            lambda d: d["S3B1_C36_MU50_W3e3_SC05_S202"]["bar_theta_react_total_deg"].__setitem__("eps", -0.5),
+            lambda d: d["S3B1_C36_MU50_W3e3_SC05_S202"]["adhesion"].__setitem__("T_coh_over_dt_eff", 19.9999999999995),
+            lambda d: d["S3B1_C36_MU50_W3e3_SC05_S202"]["ledger_summary"].pop("cum_D_coh"),
+        ):
+            r1m = copy.deepcopy(r1)
+            mut(r1m)
+            ev = s3b.evaluate_stage3b1_suite(r1m, b0)
+            self.assertEqual(ev["verdict"], "3B1_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+    def test_IM05_IM09_dry_bench_slurm_fail_bundle_exact7_and_tar_neutral(self) -> None:
+        """IM-05/09: dry-bench fails on stubbed TIME_LIMIT; squeue rc!=0 blocks; wrong-dir/bad-role bundle refused; neutral tar."""
+        import unittest.mock as mock
+        import coating_mpm_stage3b as s3b
+        import make_coating_stage3b0_block as mk
+
+        # IM-05: failed/truncated dry probe must NOT report DRY_BENCH_OK
+        bad_rec = {"status": "TIME_LIMIT", "steps_done": 1, "elapsed_s": 0.001, "ms_per_step": 1.0, "I_pinch": 0.0}
+        with mock.patch.object(s3b, "run_stage3b_cluster_arm", return_value=bad_rec):
+            res_dry = s3b.run_stage3b_dry_timing(engine=None)
+            self.assertEqual(res_dry["status"], "DRY_BENCH_FAIL")
+            self.assertFalse(res_dry["fits_36h_budget"])
+
+        # IM-09: --make-code-tgz has neutral uid/gid/uname/gname AND zero forbidden alias hits across all members
+        forbidden = tuple("".join(p) for p in (("hi", "t2"), ("ib", "b"), ("kg", "y"), ("ga", "bia")))
+        with tempfile.TemporaryDirectory(prefix="im09_code_") as td:
+            tgz_c = Path(td) / "code.tgz"
+            self.assertEqual(mk.make_code_tgz(tgz_c), 0)
+            with tarfile.open(tgz_c, "r:gz") as tf:
+                for m in tf.getmembers():
+                    self.assertEqual(m.uid, 0)
+                    self.assertEqual(m.gid, 0)
+                    self.assertIn(m.uname, ("", "root"))
+                    self.assertIn(m.gname, ("", "root"))
+                    f_obj = tf.extractfile(m)
+                    if f_obj is not None:
+                        txt = f_obj.read().decode("utf-8", errors="ignore").lower()
+                        for al in forbidden:
+                            self.assertNotIn(al, txt, f"Alias {al!r} leaked in code tar member {m.name}")
+
+        if os.name == "posix":
+            sh_path = REPO / "docs/reviews/coating_stage3b0_run_20261210/s3b0_run.sh"
+            with tempfile.TemporaryDirectory(prefix="im05_e2e_") as td:
+                td_p = Path(td)
+                run_d = td_p / "run"
+                out_d = run_d / "out"
+                out_d.mkdir(parents=True)
+                sh_c = run_d / "s3b0_run.sh"
+                sh_c.write_bytes(sh_path.read_bytes())
+                sh_c.chmod(sh_c.stat().st_mode | stat.S_IXUSR)
+
+                # Pack real code dir
+                code_tgz = td_p / "code.tgz"
+                self.assertEqual(mk.make_code_tgz(code_tgz), 0)
+                (run_d / "code").mkdir()
+                with tarfile.open(code_tgz, "r:gz") as tf:
+                    tf.extractall(run_d / "code", filter="data")
+
+                # IM-05: fake squeue returning rc=23 MUST fail check & start!
+                fbin = td_p / "fakebin"
+                fbin.mkdir()
+                for nm, body in (
+                    ("sinfo", "#!/bin/bash\necho 'cpu*|up|14-00:00:00|4|mix|0/608/0/608'\n"),
+                    ("squeue", "#!/bin/bash\nexit 23\n"),
+                    ("sbatch", "#!/bin/bash\necho 999\n"),
+                ):
+                    p = fbin / nm
+                    p.write_text(body, encoding="utf-8", newline="\n")
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR)
+                env_s = os.environ.copy()
+                env_s["PATH"] = f"{fbin}:{env_s.get('PATH', '')}"
+                env_s["RUN_DIR"] = str(run_d)
+                env_s["CODE_ROOT"] = str(run_d / "code")
+                env_s["OUT_DIR"] = str(out_d)
+                env_s["PY_VENV"] = sys.executable
+                env_s["RUN_MODE"] = "slurm"
+                env_s["HOST_ROLE"] = "cpu_cluster"
+                r_q = subprocess.run(["bash", str(sh_c), "check"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_q.returncode, 2, f"squeue rc=23 should fail check: {r_q.stdout}")
+
+                # IM-05: wrong arm dir name outside S3B0_* -> bundle MUST refuse (rc=2)
+                sp0 = s3b.build_stage3b0_specs()
+                for idx, sp in enumerate(sp0):
+                    dname = "WRONG_DIR" if idx == 0 else sp["arm_id"]
+                    (out_d / dname).mkdir()
+                    (out_d / dname / "arm_receipt.json").write_text(json.dumps({"arm_id": sp["arm_id"]}) + "\n", encoding="utf-8")
+                (out_d / "stage3b0_summary.json").write_text(json.dumps({"verdict": "3B0_PASS"}) + "\n", encoding="utf-8")
+                r_wb = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_wb.returncode, 2, f"wrong dir bundle should fail: {r_wb.stdout}")
+
+                # Fix dir name, then test bad HOST_ROLE on bundle -> MUST refuse (rc=2)
+                (out_d / "WRONG_DIR").rename(out_d / sp0[0]["arm_id"])
+                env_bad = dict(env_s, HOST_ROLE="invalid_host")
+                r_br = subprocess.run(["bash", str(sh_c), "bundle"], env=env_bad, capture_output=True, text=True)
+                self.assertEqual(r_br.returncode, 2, f"invalid HOST_ROLE bundle should fail: {r_br.stdout}")
+
+                # Valid bundle -> check tar owner neutrality (IM-09)
+                r_ok = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_ok.returncode, 0, f"valid bundle failed: {r_ok.stdout}\n{r_ok.stderr}")
+                with tarfile.open(run_d / "stage3b0_receipt.tgz", "r:gz") as tf:
+                    for m in tf.getmembers():
+                        if m.isfile():
+                            self.assertEqual(m.uid, 0)
+                            self.assertEqual(m.gid, 0)
+                            self.assertIn(m.uname, ("", "root"))
+                            self.assertIn(m.gname, ("", "root"))
+
+    def test_IM07_IM08_IM10_cohesive_work_ablation_floodfill_void_and_dwell_end_lcjn(self) -> None:
+        """IM-07 (cohesive work balance & zero-force ablation), IM-08 (2-cell flood-fill void), IM-10 (exit-before-tail & sep)."""
+        import coating_mpm_stage3a as cm
+        import coating_mpm_stage3b as s3b
+
+        # IM-08: 5x5 cell block with 2 adjacent internal empty cells -> MUST report 2 (not 0!)
+        g = 100
+        h = 1.0 / g
+        pts_2void = []
+        for ix in range(10, 15):
+            for iy in range(10, 15):
+                if (ix, iy) in ((12, 12), (12, 13)):
+                    continue
+                pts_2void.append([(ix + 0.5) * h, (iy + 0.5) * h])
+        self.assertEqual(s3b._compute_internal_empty_cells_for_points(np.asarray(pts_2void), g), 2)
+        # Boundary notch connected to exterior -> 0 internal voids
+        pts_notch = [[(ix + 0.5) * h, (iy + 0.5) * h] for ix in range(10, 15) for iy in range(10, 15) if (ix, iy) not in ((12, 14), (12, 13))]
+        self.assertEqual(s3b._compute_internal_empty_cells_for_points(np.asarray(pts_notch), g), 0)
+
+        # IM-07: active cohesive run records independent opening work matching E_coh + D_coh; zero-force ablation fails!
+        eng = cm.load_engine()
+        dt12 = cm.dt_cfl(12)
+        sp = {
+            "arm_id": "IM07_WORK_TEST",
+            "registration": s3b.STAGE3B1_REGISTRATION,
+            "study_scope": "IM07_TEST",
+            "cells": 12, "seed": 202, "mu": 0.5,
+            "w_star": 3e-3, "w_ad": 3e-3 * cm.SIGMA_Y * cm.D_SE,
+            "sigma_c": 0.5 * cm.SIGMA_Y, "contact_mode": "legacy_node",
+            "dt_nominal": dt12, "dt_eff": dt12, "n_sub": 1, "limit_s": 120.0,
+        }
+        ph = [
+            ("PINCH", 450, dt12, 0.0, -cm.V_B * 6.0),
+            ("DWELL", 20, dt12, 0.0, 0.0),
+            ("RELEASE", 250, dt12, 0.0, +cm.V_B * 6.0),
+            ("HOLD_FREE", 180, dt12, 0.0, 0.0),
+        ]
+        r_ok = s3b.run_stage3b_cluster_arm(eng, sp, custom_phases=ph)
+        self.assertGreater(r_ok["adhesion"]["cum_w_coh_open"], 0.0)
+        self.assertLess(r_ok["adhesion"]["coh_work_balance_rel_err"], 0.05)
+        self.assertLessEqual(r_ok["ledger_summary"]["max_registered_identity_rel_residual"], 1e-12)
+        self.assertIn("L_c_jn_dwell_half_diag", r_ok)
+        self.assertEqual(len(r_ok["per_disk_separation"]), 7)
+        # Zero-force ablation counterexample MUST yield 100% cohesive work balance error (caught!)
+        r_zero = s3b.run_stage3b_cluster_arm(eng, sp, custom_phases=ph, _disable_p2g_coh_force_for_test=True)
+        self.assertEqual(r_zero["adhesion"]["cum_w_coh_open"], 0.0)
+        self.assertAlmostEqual(r_zero["adhesion"]["coh_work_balance_rel_err"], 1.0, places=6)
 
 
 if __name__ == "__main__":
