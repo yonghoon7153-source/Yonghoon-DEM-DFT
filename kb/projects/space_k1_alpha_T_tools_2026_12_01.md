@@ -730,3 +730,5 @@ if not ok:
  && echo "✅ 띄움 (블록 ② 14런 시작 · 바깥 6 → C3 → C4 → C5 → C6) — 감시: watch -n 30 'K1_TMUX=k1_q bash \$HOME/work/runs/watch_k1_queue.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
+
+- **실행 실측 (12-11 07:57:02 KST · 사용자 watch):** `tmux k1_q` (`--k1_block 2` · `queue_5_b2.log`) 정상 기동 · `② 바깥 0/6 [진행]` (`main_c3_T233.15 · t 2.3 ps · eq · T 235 K`) · 누적 `87.57 / 450.0 GPU-h` · GPU `15.4 / 24 GB` (바깥 6런 ≈ 18 h → 12-12 새벽 `C3` 진입 예상 · 전체 블록 ② ≈ 60–75 h).
