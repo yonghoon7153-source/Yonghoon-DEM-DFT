@@ -53,16 +53,26 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
         if aid.endswith("_DT24H_S202") or aid.endswith("_DT36H_S202"):
             for k in base_vals:
                 base_vals[k] = base_vals[k] * 1.005
+        phs = s3b.build_stage3b_phases(sp["dt_eff"])
+        s_rel_end = phs[0][1] + phs[1][1] + phs[2][1]
+        t_rel_end = phs[0][1] * phs[0][2] + phs[1][1] * phs[1][2] + phs[2][1] * phs[2][2]
+        t_tot = t_rel_end + phs[3][1] * phs[3][2]
+        s_rel_ex = s_rel_end - 10
+        t_rel_ex = t_rel_end - 10 * phs[2][2]
+        s_rel_sep = s_rel_end - 20
+        t_rel_sep = t_rel_end - 20 * phs[2][2]
+        s_hf_ex = sp["planned_steps"] - 50
+        t_hf_ex = t_tot - 50 * phs[3][2]
         ex_disks = {
             "5": {
-                "disk_id": 5, "exit_step": sp["planned_steps"] - 100, "exit_phase": "RELEASE",
-                "exit_time": 8.0, "com_v": [0.01, 0.02],
+                "disk_id": 5, "exit_step": s_rel_ex, "exit_phase": "RELEASE",
+                "exit_time": t_rel_ex, "com_v": [0.01, 0.02],
                 "ke_trans_d": 3.0e-7, "ke_affine_d": 1.0e-7, "ke_apic_d": 4.0e-7,
                 "u_el_d": 1.0e-7, "e_coh_d": 0.0, "delta_e_exit_d": 5.0e-7,
             },
             "6": {
-                "disk_id": 6, "exit_step": sp["planned_steps"] - 50, "exit_phase": "HOLD_FREE",
-                "exit_time": 9.0, "com_v": [-0.01, 0.02],
+                "disk_id": 6, "exit_step": s_hf_ex, "exit_phase": "HOLD_FREE",
+                "exit_time": t_hf_ex, "com_v": [-0.01, 0.02],
                 "ke_trans_d": 3.0e-7, "ke_affine_d": 1.0e-7, "ke_apic_d": 4.0e-7,
                 "u_el_d": 1.0e-7, "e_coh_d": 0.0, "delta_e_exit_d": 5.0e-7,
             },
@@ -70,8 +80,8 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
         per_disk_sep = [
             {
                 "disk_id": d, "outcome_category": "SEPARATED",
-                "separation_step": sp["planned_steps"] - 200, "separation_phase": "RELEASE",
-                "separation_time": 7.5, "separation_com_v": [0.0, 0.01], "separation_ke": 1.0e-7,
+                "separation_step": s_rel_sep, "separation_phase": "RELEASE",
+                "separation_time": t_rel_sep, "separation_com_v": [0.0, 0.01], "separation_ke": 1.0e-7,
                 "exit_step": None, "exit_phase": None,
             }
             for d in range(5)
@@ -142,6 +152,8 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
                 "d_coh_sign_ok": True,
                 "max_identity_rel_residual": 1.5e-16,
                 "max_registered_identity_rel_residual": 1.5e-16,
+                "max_registered_step_identity_rel_residual": 1.2e-16,
+                "max_registered_cum_identity_rel_residual": 1.5e-16,
                 "cum_E_exit": 1.0e-6,
             },
         }
@@ -166,13 +178,16 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
         elif aid.endswith("_S101"):
             th -= 1.0
         cats = ["ATTACHED"] * n_att + ["SEPARATED"] * (7 - n_att)
+        phs1 = s3b.build_stage3b_phases(sp["dt_eff"])
+        s_rel1 = phs1[0][1] + phs1[1][1] + phs1[2][1] - 20
+        t_rel1 = phs1[0][1] * phs1[0][2] + phs1[1][1] * phs1[1][2] + (phs1[2][1] - 20) * phs1[2][2]
         per_disk_sep = [
             {
                 "disk_id": d,
                 "outcome_category": cats[d],
-                "separation_step": None if cats[d] == "ATTACHED" else (sp["planned_steps"] - 200),
+                "separation_step": None if cats[d] == "ATTACHED" else s_rel1,
                 "separation_phase": None if cats[d] == "ATTACHED" else "RELEASE",
-                "separation_time": None if cats[d] == "ATTACHED" else 7.5,
+                "separation_time": None if cats[d] == "ATTACHED" else t_rel1,
                 "separation_com_v": None if cats[d] == "ATTACHED" else [0.0, 0.01],
                 "separation_ke": None if cats[d] == "ATTACHED" else 1.0e-7,
                 "exit_step": None,
@@ -238,6 +253,8 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
                 "d_coh_sign_ok": True,
                 "max_identity_rel_residual": 1.6e-16,
                 "max_registered_identity_rel_residual": 1.6e-16,
+                "max_registered_step_identity_rel_residual": 1.3e-16,
+                "max_registered_cum_identity_rel_residual": 1.6e-16,
                 "cum_E_exit": 0.0,
             },
         }
@@ -845,6 +862,176 @@ class TestCoatingStage3B(unittest.TestCase):
         r_zero = s3b.run_stage3b_cluster_arm(eng, sp, custom_phases=ph, _disable_p2g_coh_force_for_test=True)
         self.assertEqual(r_zero["adhesion"]["cum_w_coh_open"], 0.0)
         self.assertAlmostEqual(r_zero["adhesion"]["coh_work_balance_rel_err"], 1.0, places=6)
+
+    def test_IM02_IM03_IM05_IM07_IM10_impl2_closure_counterexamples(self) -> None:
+        """Codex COAT3B-IMPL2-1210 5 remaining closures: IM-02, IM-03, IM-05, IM-07, IM-10."""
+        import contextlib
+        import io
+        import unittest.mock as mock
+        from types import SimpleNamespace
+        import coating_mpm_stage3a as cm
+        import coating_mpm_stage3b as s3b
+        import make_coating_stage3b0_block as mk
+
+        r0 = _make_synthetic_3b0_results()
+        aid0 = "S3B0_C36_MU50_DT36_S202"
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r0)["verdict"], "3B0_PASS")
+
+        # IM-02: missing/invalid exit_time, com_v, phase-step mismatch, exit_phase conflict, sep_step > end, sep_time < 0
+        for mut in (
+            lambda d: d[aid0]["exited_disks"]["5"].pop("exit_time"),
+            lambda d: d[aid0]["exited_disks"]["5"].pop("com_v"),
+            lambda d: d[aid0]["exited_disks"]["5"].__setitem__("exit_time", -1.0),
+            lambda d: d[aid0]["exited_disks"]["5"].__setitem__("com_v", ["bad", None]),
+            lambda d: (d[aid0]["exited_disks"]["6"].__setitem__("exit_step", 1), d[aid0]["per_disk_separation"][6].__setitem__("exit_step", 1)),
+            lambda d: d[aid0]["per_disk_separation"][6].__setitem__("exit_phase", "PINCH"),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_step", d[aid0]["steps_done"] + 1),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_time", -1.0),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_step", 1),
+        ):
+            rm = copy.deepcopy(r0)
+            mut(rm)
+            ev = s3b.evaluate_stage3b0_suite(rm)
+            self.assertEqual(ev["verdict"], "3B0_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # IM-03: negative residuals, step registered denominator counterexample, and stale PASS overwrite on unhashable/null
+        for rk in ("max_identity_rel_residual", "max_registered_identity_rel_residual", "max_registered_step_identity_rel_residual"):
+            rm = copy.deepcopy(r0)
+            rm[aid0]["ledger_summary"][rk] = -1.0
+            self.assertEqual(s3b.evaluate_stage3b0_suite(rm)["verdict"], "3B0_HOLD")
+
+        ls_step = copy.deepcopy(r0[aid0]["ledger_summary"])
+        ls_step["max_registered_step_identity_rel_residual"] = 1.89461e-12
+        ls_step["max_registered_cum_identity_rel_residual"] = 5.99970e-13
+        ls_step["max_registered_identity_rel_residual"] = 5.99970e-13
+        self.assertFalse(s3b._verify_finite_gl(ls_step)["pass"])
+
+        with tempfile.TemporaryDirectory(prefix="im03_stale_") as td:
+            out_d = Path(td) / "out"
+            def _write_all(rows: dict) -> None:
+                for k, v in rows.items():
+                    p = out_d / k / "arm_receipt.json"
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(json.dumps(v, allow_nan=False) + "\n", encoding="utf-8")
+            for mut_kind in ("null", "bad_cat", "bad_status"):
+                _write_all(r0)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    rc0 = s3b.main(["--evaluate-only", "--run-3b0", "--out", str(out_d), "--allow-no-git"])
+                self.assertEqual(rc0, 0)
+                self.assertEqual(json.loads((out_d / "stage3b0_summary.json").read_text("utf-8"))["verdict"], "3B0_PASS")
+                dm = copy.deepcopy(r0)
+                if mut_kind == "null":
+                    dm[aid0] = None
+                elif mut_kind == "bad_cat":
+                    dm[aid0]["per_disk_categories"][0] = {}
+                else:
+                    dm[aid0]["status"] = []
+                _write_all(dm)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    s3b.main(["--evaluate-only", "--run-3b0", "--out", str(out_d), "--allow-no-git"])
+                summ_after = json.loads((out_d / "stage3b0_summary.json").read_text("utf-8"))
+                self.assertEqual(summ_after["verdict"], "3B0_HOLD", f"stale PASS survived on {mut_kind}")
+
+        # IM-05: squeue rc=0 with non-numeric CPU token ('missing') MUST fail check; bundle with empty PY_VENV MUST fail
+        if os.name == "posix":
+            sh_path = REPO / "docs/reviews/coating_stage3b0_run_20261210/s3b0_run.sh"
+            with tempfile.TemporaryDirectory(prefix="im05_r2_") as td:
+                td_p = Path(td)
+                run_d = td_p / "run"
+                out_d = run_d / "out"
+                out_d.mkdir(parents=True)
+                sh_c = run_d / "s3b0_run.sh"
+                sh_c.write_bytes(sh_path.read_bytes())
+                sh_c.chmod(sh_c.stat().st_mode | stat.S_IXUSR)
+                code_tgz = td_p / "code.tgz"
+                self.assertEqual(mk.make_code_tgz(code_tgz), 0)
+                (run_d / "code").mkdir()
+                with tarfile.open(code_tgz, "r:gz") as tf:
+                    tf.extractall(run_d / "code", filter="data")
+                fbin = td_p / "fakebin"
+                fbin.mkdir()
+                for nm, body in (
+                    ("sinfo", "#!/bin/bash\necho 'cpu*|up|14-00:00:00|4|mix|0/608/0/608'\n"),
+                    ("squeue", "#!/bin/bash\nif [[ \"$*\" == *\"%q %C\"* ]]; then echo 'cpu-60 missing'; fi\nexit 0\n"),
+                    ("sbatch", "#!/bin/bash\necho 999\n"),
+                ):
+                    p = fbin / nm
+                    p.write_text(body, encoding="utf-8", newline="\n")
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR)
+                env_s = os.environ.copy()
+                env_s["PATH"] = f"{fbin}:{env_s.get('PATH', '')}"
+                env_s["RUN_DIR"] = str(run_d)
+                env_s["CODE_ROOT"] = str(run_d / "code")
+                env_s["OUT_DIR"] = str(out_d)
+                env_s["PY_VENV"] = sys.executable
+                env_s["RUN_MODE"] = "slurm"
+                env_s["HOST_ROLE"] = "cpu_cluster"
+                r_badcpu = subprocess.run(["bash", str(sh_c), "check"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_badcpu.returncode, 2, f"non-numeric squeue CPU should fail: {r_badcpu.stdout}")
+
+                sp0 = s3b.build_stage3b0_specs()
+                for sp in sp0:
+                    (out_d / sp["arm_id"]).mkdir()
+                    (out_d / sp["arm_id"] / "arm_receipt.json").write_text(json.dumps({"arm_id": sp["arm_id"]}) + "\n", encoding="utf-8")
+                (out_d / "stage3b0_summary.json").write_text(json.dumps({"verdict": "3B0_PASS"}) + "\n", encoding="utf-8")
+                # Empty PY_VENV must refuse bundle (even with mismatched arm_id)
+                (out_d / sp0[0]["arm_id"] / "arm_receipt.json").write_text(json.dumps({"arm_id": sp0[1]["arm_id"]}) + "\n", encoding="utf-8")
+                r_novenv = subprocess.run(["bash", str(sh_c), "bundle"], env=dict(env_s, PY_VENV=""), capture_output=True, text=True)
+                self.assertEqual(r_novenv.returncode, 2, f"bundle without PY_VENV should refuse: {r_novenv.stdout}")
+
+        # IM-10: truly unclamped raw AM nodal impulse (-1e-15 NOT erased to 0.0) & early PINCH abort leaves separation None
+        dt12 = cm.dt_cfl(12)
+        def _stub_neg(xy, mass, gv, *a, **kw):
+            gv[:, 0] = [-1.0e-15, 1.0]
+            return {}
+        with mock.patch.object(s3b.pilot, "project_disk_se_contact", _stub_neg):
+            _, _, raw_min = s3b._project_am_node_jn_with_raw_min(
+                np.array([[1.0, 0.0], [1.0, 0.0]]), np.ones(2), np.zeros((2, 2)), SimpleNamespace(x=np.zeros(2)), dt12, 200
+            )
+        self.assertLess(raw_min, 0.0)
+        self.assertAlmostEqual(raw_min, -1.0e-15, places=25)
+
+        eng = cm.load_engine()
+        geom12 = s3b.build_stage3b_cluster_geometry(seed=202, cells=12)
+        exit_disk = int(np.argmax(geom12["se_centers"][:, 0]))
+        sp_p = dict(
+            arm_id="IM10_EARLY_ABORT", registration=s3b.STAGE3B0_REGISTRATION, study_scope="IM10_TEST",
+            cells=12, seed=202, mu=0.5, w_star=0.0, w_ad=0.0, sigma_c=0.5 * cm.SIGMA_Y,
+            contact_mode="legacy_node", dt_nominal=dt12, dt_eff=dt12, n_sub=1, limit_s=120.0,
+        )
+        r_abort = s3b.run_stage3b_cluster_arm(
+            eng, sp_p, custom_phases=[("PINCH", 45, dt12, 0.0, -cm.V_B)],
+            init_disk_vel_override={exit_disk: (+15.0, 0.0)},
+        )
+        self.assertEqual(r_abort["status"], "DOMAIN_EXIT_PINCH")
+        for entry in r_abort["per_disk_separation"]:
+            self.assertIsNone(entry["separation_phase"])
+            self.assertIsNone(entry["separation_step"])
+            self.assertEqual(entry["outcome_category"], "UNOBSERVED")
+
+        # IM-07: primary trapezoidal cohesive opening work matches v2.3, decreases on dt->dt/2, and catches BOTH zero-force ablations
+        sp_c = dict(
+            arm_id="IM07_TRAP_CONV", registration=s3b.STAGE3B1_REGISTRATION, study_scope="IM07_TEST",
+            cells=12, seed=202, mu=0.5, w_star=3e-3, w_ad=3e-3 * cm.SIGMA_Y * cm.D_SE,
+            sigma_c=0.5 * cm.SIGMA_Y, contact_mode="legacy_node", dt_nominal=dt12, dt_eff=dt12, n_sub=1, limit_s=120.0,
+        )
+        ph1 = [("PINCH", 450, dt12, 0.0, -6.0 * cm.V_B), ("DWELL", 20, dt12, 0.0, 0.0), ("RELEASE", 250, dt12, 0.0, +6.0 * cm.V_B), ("HOLD_FREE", 180, dt12, 0.0, 0.0)]
+        ph2 = [(p, n * 2, q / 2.0, vx, vy) for p, n, q, vx, vy in ph1]
+        r_dt1 = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
+        r_dt2 = s3b.run_stage3b_cluster_arm(eng, dict(sp_c, dt_nominal=dt12 / 2.0, dt_eff=dt12 / 2.0), custom_phases=ph2)
+        self.assertEqual(r_dt1["adhesion"]["coh_work_formula"], "trapezoidal_p2g_applied")
+        self.assertIn("cum_w_coh_open_disp", r_dt1["adhesion"])
+        self.assertIn("cum_w_coh_open_ke", r_dt1["adhesion"])
+        self.assertLess(r_dt2["adhesion"]["coh_work_balance_rel_err"], r_dt1["adhesion"]["coh_work_balance_rel_err"])
+        self.assertLess(r_dt2["adhesion"]["coh_work_balance_rel_err"], 1.0e-3)
+        self.assertLessEqual(r_dt1["ledger_summary"]["max_registered_step_identity_rel_residual"], 1e-12)
+        # Second ablation path (muting cm._bilinear_traction_only) MUST also report 0.0 work / 100% error
+        orig_tr = cm._bilinear_traction_only
+        with mock.patch.object(cm, "_bilinear_traction_only", lambda *a, **kw: 0.0 * orig_tr(*a, **kw)):
+            r_muted = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
+        self.assertEqual(r_muted["adhesion"]["cum_w_coh_open"], 0.0)
+        self.assertAlmostEqual(r_muted["adhesion"]["coh_work_balance_rel_err"], 1.0, places=6)
 
 
 if __name__ == "__main__":
