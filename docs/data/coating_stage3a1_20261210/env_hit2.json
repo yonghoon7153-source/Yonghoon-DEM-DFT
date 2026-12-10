@@ -1,0 +1,10 @@
+{
+  "machine": "hit2",
+  "python_version": "3.14.4",
+  "numpy_version": "2.5.5",
+  "cpu_count": 1,
+  "mem_total_gb": 86,
+  "mem_avail_gb_at_bundle": 85,
+  "workers": 6,
+  "limit_s": 21600
+}
