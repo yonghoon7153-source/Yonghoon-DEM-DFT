@@ -508,11 +508,13 @@ class TestCoatingStage3B(unittest.TestCase):
                 out_d = run_d / "out"
                 out_d.mkdir(parents=True)
                 import coating_mpm_stage3b as s3b
+                r0_t6 = _make_synthetic_3b0_results()
+                s0_t6 = s3b.evaluate_stage3b0_suite(r0_t6)
                 for sp in s3b.build_stage3b0_specs():
                     aid = sp["arm_id"]
                     (out_d / aid).mkdir()
-                    (out_d / aid / "arm_receipt.json").write_text(json.dumps({"arm_id": aid}) + "\n", encoding="utf-8")
-                (out_d / "stage3b0_summary.json").write_text(json.dumps({"verdict": "3B0_PASS"}) + "\n", encoding="utf-8")
+                    (out_d / aid / "arm_receipt.json").write_text(json.dumps(r0_t6[aid], allow_nan=False) + "\n", encoding="utf-8")
+                (out_d / "stage3b0_summary.json").write_text(json.dumps(s0_t6, allow_nan=False) + "\n", encoding="utf-8")
 
                 sh_copy = run_d / "s3b0_run.sh"
                 sh_copy.write_bytes(sh_path.read_bytes())
@@ -520,6 +522,7 @@ class TestCoatingStage3B(unittest.TestCase):
 
                 env = os.environ.copy()
                 env["RUN_DIR"] = str(run_d)
+                env["CODE_ROOT"] = str(REPO)
                 env["OUT_DIR"] = str(out_d)
                 env["PY_VENV"] = sys.executable
                 env["HOST_ROLE"] = "cpu_cluster"
@@ -1222,7 +1225,8 @@ class TestCoatingStage3B(unittest.TestCase):
                 self.assertTrue((run_d / "stage3b0_partial_receipt.tgz").is_file())
                 self.assertFalse((run_d / "stage3b0_receipt.tgz").exists())
                 with tarfile.open(run_d / "stage3b0_partial_receipt.tgz", "r:gz") as tf:
-                    eh = json.loads(tf.extractfile("env_host.json").read().decode("utf-8"))
+                    em = next(m for m in tf.getmembers() if m.name.endswith("env_host.json"))
+                    eh = json.loads(tf.extractfile(em).read().decode("utf-8"))
                     self.assertEqual(eh["bundle_class"], "partial_or_unverified")
 
                 # Restore valid arm 0 -> bundle passes with bundle_class=verified_complete
@@ -1230,7 +1234,8 @@ class TestCoatingStage3B(unittest.TestCase):
                 r_ok2 = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
                 self.assertEqual(r_ok2.returncode, 0, f"valid bundle failed: {r_ok2.stdout}\n{r_ok2.stderr}")
                 with tarfile.open(run_d / "stage3b0_receipt.tgz", "r:gz") as tf:
-                    eh = json.loads(tf.extractfile("env_host.json").read().decode("utf-8"))
+                    em = next(m for m in tf.getmembers() if m.name.endswith("env_host.json"))
+                    eh = json.loads(tf.extractfile(em).read().decode("utf-8"))
                     self.assertEqual(eh["bundle_class"], "verified_complete")
                     self.assertEqual(eh["recomputed_verdict"], "3B0_PASS")
 

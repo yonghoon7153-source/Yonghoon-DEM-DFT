@@ -962,6 +962,7 @@ def _run_multifield_7disk_core(
     max_dev_log_strain = 0.0
     min_j_bn = math.inf
     min_am_jn_node = math.inf
+    min_am_jn_node_cleaned_diag = math.inf
 
     # Cohesive & phase observables
     contacted_particles_max = 0
@@ -1349,6 +1350,8 @@ def _run_multifield_7disk_core(
                 else:
                     st1, jn1, raw_min1 = _project_am_node_jn_with_raw_min(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
                     min_am_jn_node = min(min_am_jn_node, raw_min1)
+                    if jn1.size > 0:
+                        min_am_jn_node_cleaned_diag = min(min_am_jn_node_cleaned_diag, float(np.min(jn1)))
                 k_ga = cm.grid_ke(mass, gv) if enable_ledger else 0.0
 
                 j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt_ph, g, mu=mu)
@@ -1362,6 +1365,8 @@ def _run_multifield_7disk_core(
                 else:
                     st2, jn2, raw_min2 = _project_am_node_jn_with_raw_min(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
                     min_am_jn_node = min(min_am_jn_node, raw_min2)
+                    if jn2.size > 0:
+                        min_am_jn_node_cleaned_diag = min(min_am_jn_node_cleaned_diag, float(np.min(jn2)))
                 k_gc = cm.grid_ke(mass, gv) if enable_ledger else 0.0
 
                 if (not is_compat) and jn1 is not None and jn2 is not None:
@@ -1718,6 +1723,7 @@ def _run_multifield_7disk_core(
     n_attached = sum(1 for c_cat in per_disk_cats if c_cat == "ATTACHED")
     n_separated = sum(1 for c_cat in per_disk_cats if c_cat == "SEPARATED")
     n_domain_exit = sum(1 for c_cat in per_disk_cats if c_cat == "DOMAIN_EXIT")
+    n_unobserved = sum(1 for c_cat in per_disk_cats if c_cat == "UNOBSERVED")
     per_disk_tail_am_jn_max = [
         (float(max(hf_tail_am_jn_per_disk[d])) if hf_tail_am_jn_per_disk[d] else 0.0)
         for d in range(n_disks_total)
@@ -1816,7 +1822,8 @@ def _run_multifield_7disk_core(
     adhesion_summary = {
         "enabled": bool(use_coh),
         "cohesive_force_transfer": "p2g_weak_form",
-        "coh_work_formula": "trapezoidal_p2g_applied",
+        "coh_work_formula": "v22_registered_left_endpoint_p2g_applied",
+        "im07_status": "OPEN_PENDING_FIRST_AUTHOR_RERATIFICATION_IM07_Q1",
         "w_ad": w_ad_val,
         "w_star": float(w_star),
         "sigma_c": sigma_c_val,
@@ -1831,14 +1838,20 @@ def _run_multifield_7disk_core(
         "max_E_coh": float(max_e_coh),
         "cum_D_coh": float(cum_d_coh),
         "cum_D_coh_per_disk": [float(v) for v in cum_d_coh_per_disk],
-        "cum_w_coh_open": float(cum_w_coh_open_trap),
-        "cum_w_coh_open_trap": float(cum_w_coh_open_trap),
+        "cum_w_coh_open": float(cum_w_coh_open_disp),
+        "cum_w_coh_open_registered_v22": float(cum_w_coh_open_disp),
+        "cum_w_coh_open_trap_proposed": float(cum_w_coh_open_trap),
+        "cum_w_coh_open_mid_vel_diag": float(cum_w_coh_open_ke),
         "cum_w_coh_open_disp": float(cum_w_coh_open_disp),
+        "cum_w_coh_open_trap": float(cum_w_coh_open_trap),
         "cum_w_coh_open_ke": float(cum_w_coh_open_ke),
         "cum_e_coh_exit": float(cum_e_coh_exit),
-        "coh_work_balance_rel_err": float(err_trap),
-        "coh_work_balance_trap_rel_err": float(err_trap),
+        "coh_work_balance_rel_err": float(err_disp),
+        "coh_work_balance_registered_v22_rel_err": float(err_disp),
+        "coh_work_balance_trap_proposed_rel_err": float(err_trap),
+        "coh_work_balance_mid_vel_diag_rel_err": float(err_ke),
         "coh_work_balance_disp_rel_err": float(err_disp),
+        "coh_work_balance_trap_rel_err": float(err_trap),
         "coh_work_balance_ke_rel_err": float(err_ke),
     }
 
@@ -1877,6 +1890,7 @@ def _run_multifield_7disk_core(
         "min_j_bn": 0.0 if min_j_bn == math.inf else float(min_j_bn),
         "min_am_jn_node": 0.0 if min_am_jn_node == math.inf else float(min_am_jn_node),
         "min_am_jn_node_raw": 0.0 if min_am_jn_node == math.inf else float(min_am_jn_node),
+        "min_am_jn_node_cleaned_diag": 0.0 if min_am_jn_node_cleaned_diag == math.inf else float(min_am_jn_node_cleaned_diag),
         "p_bn_normalization": "sigma_y * D_SE * 3.0",
         "C309_window_W": float(W_C309),
         "I_pinch": i_pinch,
@@ -1909,6 +1923,7 @@ def _run_multifield_7disk_core(
         "n_attached": n_attached,
         "n_separated": n_separated,
         "n_domain_exit": n_domain_exit,
+        "n_unobserved": n_unobserved,
         "per_disk_categories": per_disk_cats,
         "per_disk_separation": per_disk_separation,
         "per_disk_tail_am_jn_max": per_disk_tail_am_jn_max,
@@ -2247,14 +2262,18 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         return {"pass": False, "errors": ["missing_receipt"]}
     errs: list[str] = []
 
-    # Exact per-phase (step_lo, step_hi, t_lo, t_hi) bounds for IM-02 cross-verification
-    phase_bounds: dict[str, tuple[int, int, float, float]] = {}
+    # Exact per-phase (step_lo, step_hi, t_start_before_phase, dt_ph, t_lo, t_hi) for IM-02 exact step->time recomputation
+    phase_bounds: dict[str, tuple[int, int, float, float, float, float]] = {}
     s_acc = 0
     t_acc = 0.0
     for pname_b, n_ph_b, dt_ph_b, _, _ in build_stage3b_phases(float(sp["dt_eff"])):
-        phase_bounds[pname_b] = (s_acc + 1, s_acc + n_ph_b, t_acc + dt_ph_b, t_acc + n_ph_b * dt_ph_b)
+        phase_bounds[pname_b] = (s_acc + 1, s_acc + n_ph_b, t_acc, float(dt_ph_b), t_acc + dt_ph_b, t_acc + n_ph_b * dt_ph_b)
         s_acc += n_ph_b
         t_acc += n_ph_b * dt_ph_b
+
+    def _expected_time_for_step(pname_q: str, step_q: int) -> float:
+        s_lo_q, _, t_prev_q, dt_q, _, _ = phase_bounds[pname_q]
+        return t_prev_q + (step_q - s_lo_q + 1) * dt_q
 
     # Metadata, identity & mandatory scope labels (IM-02 & IM-03 type-safe)
     if r.get("arm_id") != sp["arm_id"]:
@@ -2391,11 +2410,13 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                 if (not isinstance(ex_ph, str)) or (ex_ph not in ("RELEASE", "HOLD_FREE")):
                     errs.append(f"exited_disk_{dk}_phase_invalid")
                 else:
-                    s_lo, s_hi, t_lo, t_hi = phase_bounds[ex_ph]
+                    s_lo, s_hi, _, dt_ph_e, t_lo, t_hi = phase_bounds[ex_ph]
                     if ex_st is None or ex_st < s_lo or ex_st > s_hi:
                         errs.append(f"exited_disk_{dk}_step_out_of_phase_bounds")
-                    if ex_tm is None or ex_tm < t_lo - 1e-5 or ex_tm > t_hi + 1e-5:
-                        errs.append(f"exited_disk_{dk}_time_out_of_phase_bounds")
+                    else:
+                        t_exp_e = _expected_time_for_step(ex_ph, ex_st)
+                        if ex_tm is None or ex_tm < t_lo - 1e-5 or ex_tm > t_hi + 1e-5 or abs(ex_tm - t_exp_e) > max(1e-5, 0.25 * dt_ph_e):
+                            errs.append(f"exited_disk_{dk}_time_mismatch_for_step")
                 kt = _safe_finite_float(ed.get("ke_trans_d"))
                 ka = _safe_finite_float(ed.get("ke_affine_d"))
                 kap = _safe_finite_float(ed.get("ke_apic_d"))
@@ -2438,11 +2459,13 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                     if (not isinstance(s_ph, str)) or (s_ph not in ("RELEASE", "HOLD_FREE")):
                         errs.append(f"per_disk_separation_{d}_phase_invalid")
                     else:
-                        s_lo, s_hi, t_lo, t_hi = phase_bounds[s_ph]
+                        s_lo, s_hi, _, dt_ph_s, t_lo, t_hi = phase_bounds[s_ph]
                         if s_st is None or s_st < s_lo or s_st > s_hi:
                             errs.append(f"per_disk_separation_{d}_step_out_of_phase_bounds")
-                        if s_tm is None or s_tm < t_lo - 1e-5 or s_tm > t_hi + 1e-5:
-                            errs.append(f"per_disk_separation_{d}_time_out_of_phase_bounds")
+                        else:
+                            t_exp_s = _expected_time_for_step(s_ph, s_st)
+                            if s_tm is None or s_tm < t_lo - 1e-5 or s_tm > t_hi + 1e-5 or abs(s_tm - t_exp_s) > max(1e-5, 0.25 * dt_ph_s):
+                                errs.append(f"per_disk_separation_{d}_time_mismatch_for_step")
                     if s_ke is None or s_ke < 0.0 or not cv_ok:
                         errs.append(f"per_disk_separation_{d}_kinematics_invalid")
                     if entry.get("exit_step") is not None or entry.get("exit_phase") is not None:
@@ -3113,6 +3136,22 @@ def main(argv: list[str] | None = None) -> int:
     if not args.evaluate_only:
         ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
         if ev_pre_3b0.get("verdict") != "3B0_PASS":
+            hold_pre = {
+                "registration": STAGE3B1_REGISTRATION,
+                "label": LABEL,
+                "study_scope": STAGE3B1_STUDY_SCOPE,
+                "physics_result": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "design_decision_note": DESIGN_DECISION_NOTE,
+                "verdict": "3B1_HOLD",
+                "reason": "PREREQ_3B0_HOLD",
+                "gates": {"G3B0-PREREQ": False, "G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
+                "prereq_3b0_verdict": ev_pre_3b0.get("verdict"),
+                "prereq_3b0_gates": ev_pre_3b0.get("gates"),
+                "wall_s": round(time.perf_counter() - t0, 2),
+            }
+            _atomic_write_json(out_s, hold_pre)
             print(
                 f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
                 f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",

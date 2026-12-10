@@ -41,7 +41,7 @@ export BLIS_NUM_THREADS=1
 EXPECTED_ARMS="S3B0_C36_MU50_DT36H_S202 S3B0_C36_MU50_DT36_S202 S3B0_C36_MU50_DT36_S101 S3B0_C24_MU50_DT24H_S202 S3B0_C24_MU50_DT36_S202 S3B0_C24_MU50_DT24_S202 S3B0_C18_MU50_DT36_S202"
 
 PINNED_SHA256="
-cadeb63a4613ccfbca18e21294d13495e4626dd00c19717446a1c7d7b67ae9ce  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
+3c55c30495ccaf49cf6a95d4c348d7b14520866b222f948dac19796968f56cbb  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
 4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b  docs/reviews/suyoung_floor_contact_20261123/material_floor.py
 d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
 95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297  docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
@@ -51,13 +51,13 @@ b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coatin
 d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
-9a3e52e0f653b781ddac068548e2261708a843c5842551a8eba0836ee884f8a8  scripts/coating_mpm_stage3b.py
+167c58b565deee76dc4dada45782a3b9121348860497c1bcf5799ce882ab6815  scripts/coating_mpm_stage3b.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
-720666daabad7af03e62b52277275d8818814968136ad118b425ec0a8427a158  scripts/test_coating_mpm_stage3b.py
+e2e00695d5a6cdd3c4f77843c33b9ecead279779480358cce3527ec5ce133fc6  scripts/test_coating_mpm_stage3b.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
@@ -429,11 +429,17 @@ do_bundle() {
             ;;
     esac
 
-    # IM-05: require executable PY_VENV so arm_id & JSON integrity verification can NEVER be skipped
+    # IM-05: require executable PY_VENV and pinned validator script so content & arm_id checks can NEVER be skipped
     if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
         :
     else
-        echo "STOP PY_VENV unset or not executable — required for mandatory receipt arm_id verification"
+        echo "STOP PY_VENV unset or not executable — required for mandatory receipt validation"
+        return 2
+    fi
+    if [ -f "$CODE_ROOT/scripts/coating_mpm_stage3b.py" ]; then
+        :
+    else
+        echo "STOP validator CODE_ROOT/scripts/coating_mpm_stage3b.py missing"
         return 2
     fi
 
@@ -486,6 +492,34 @@ do_bundle() {
         return 2
     fi
 
+    # IM-05: full content & summary consistency check before archiving (blocks truncated/damaged receipts & false PASS)
+    local content_chk recomp_verdict
+    content_chk="$("$PY_VENV" -c '
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import coating_mpm_stage3b as s3b
+root = Path(sys.argv[2])
+recs = s3b._load_arm_receipts(root, "S3B0_")
+ev = s3b.evaluate_stage3b0_suite(recs)
+summ = json.loads((root / "stage3b0_summary.json").read_text(encoding="utf-8"))
+sv = summ.get("verdict")
+rv = ev.get("verdict")
+g_l = ev.get("gates", {}).get("G3B0-L") is True
+ok = isinstance(sv, str) and (sv in ("3B0_PASS", "3B0_HOLD")) and (sv == rv) and g_l
+print(("OK:" + str(rv)) if ok else ("BAD:" + str(rv) + ":summ=" + str(sv) + ":g3b0l=" + str(g_l)))
+' "$CODE_ROOT/scripts" "$stage" 2>/dev/null || echo "BAD:validator_error")"
+    case "$content_chk" in
+        OK:3B0_PASS|OK:3B0_HOLD)
+            recomp_verdict="${content_chk#OK:}"
+            ;;
+        *)
+            echo "STOP bundle content validation failed (${content_chk}); use bundle-partial for incomplete recovery"
+            rm -rf "$stage"
+            return 2
+            ;;
+    esac
+
     local py_ver="unknown" np_ver="unknown" os_cpu="0" nproc_cnt="0" mem_tot="0" mem_av="0"
     if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
         py_ver="$("$PY_VENV" -c 'import platform; print(platform.python_version())' 2>/dev/null || echo unknown)"
@@ -499,6 +533,8 @@ do_bundle() {
     fi
     cat > "$stage/env_host.json" <<ENV_JSON
 {
+  "bundle_class": "verified_complete",
+  "recomputed_verdict": "${recomp_verdict}",
   "host_role": "${HOST_ROLE}",
   "run_mode": "${RUN_MODE}",
   "python_version": "${py_ver}",
@@ -531,12 +567,12 @@ ENV_JSON
         return 2
     fi
 
-    # IM-05: post-archive unpack check (10 files + sha256sum -c PASS + unpacked 7-arm arm_id re-verification)
+    # IM-05: post-archive unpack check (10 files + sha256sum -c PASS + 7-arm arm_id & full content re-verification)
     local vdir="$RUN/.bundle_verify"
     rm -rf "$vdir"
     mkdir -p "$vdir"
     tar -xzf "$tgz" -C "$vdir"
-    local vcnt vid_ok
+    local vcnt vid_ok post_chk
     vcnt="$(find "$vdir" -type f | wc -l | tr -d ' ')"
     vid_ok="OK"
     for arm in $EXPECTED_ARMS; do
@@ -551,18 +587,128 @@ ENV_JSON
             vid_ok="BAD"
         fi
     done
-    if [ "$vcnt" -eq 10 ] && [ "$vid_ok" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
+    post_chk="$("$PY_VENV" -c '
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import coating_mpm_stage3b as s3b
+root = Path(sys.argv[2])
+recs = s3b._load_arm_receipts(root, "S3B0_")
+ev = s3b.evaluate_stage3b0_suite(recs)
+summ = json.loads((root / "stage3b0_summary.json").read_text(encoding="utf-8"))
+ok = isinstance(summ.get("verdict"), str) and (summ.get("verdict") == ev.get("verdict")) and (ev.get("gates", {}).get("G3B0-L") is True)
+print("OK" if ok else "BAD")
+' "$CODE_ROOT/scripts" "$vdir" 2>/dev/null || echo "BAD")"
+    if [ "$vcnt" -eq 10 ] && [ "$vid_ok" = "OK" ] && [ "$post_chk" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
         :
     else
-        echo "STOP post-archive verification failed (files=${vcnt} id_check=${vid_ok})"
+        echo "STOP post-archive verification failed (files=${vcnt} id_check=${vid_ok} content=${post_chk})"
         rm -rf "$vdir"
+        rm -f "$tgz"
         return 2
     fi
     rm -rf "$vdir"
 
     local tgz_sha
     tgz_sha="$(sha256sum "$tgz" | awk '{print $1}')"
-    echo "BUNDLED file=stage3b0_receipt.tgz arms=7 sha256=${tgz_sha}"
+    echo "BUNDLED file=stage3b0_receipt.tgz class=verified_complete verdict=${recomp_verdict} arms=7 sha256=${tgz_sha}"
+    return 0
+}
+
+do_bundle_partial() {
+    # IM-05: separate partial/unverified diagnostic archive (never creates stage3b0_receipt.tgz)
+    case "$RUN_MODE" in
+        local|slurm) ;;
+        *)
+            echo "STOP invalid RUN_MODE=${RUN_MODE} (expected local or slurm)"
+            return 2
+            ;;
+    esac
+    case "$HOST_ROLE" in
+        cpu_workstation|cpu_cluster) ;;
+        *)
+            echo "STOP invalid HOST_ROLE=${HOST_ROLE} (must be cpu_workstation or cpu_cluster)"
+            return 2
+            ;;
+    esac
+    if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ] && [ -f "$CODE_ROOT/scripts/coating_mpm_stage3b.py" ]; then
+        :
+    else
+        echo "STOP PY_VENV and validator script are required for bundle-partial"
+        return 2
+    fi
+
+    local stage="$RUN/.bundle_partial_stage"
+    rm -rf "$stage"
+    mkdir -p "$stage"
+    if [ -f "$OUT_DIR/stage3b0_summary.json" ]; then
+        cp "$OUT_DIR/stage3b0_summary.json" "$stage/stage3b0_summary.json"
+    fi
+    local arm found_arms=0
+    for arm in $EXPECTED_ARMS; do
+        if [ -f "$OUT_DIR/$arm/arm_receipt.json" ]; then
+            mkdir -p "$stage/$arm"
+            cp "$OUT_DIR/$arm/arm_receipt.json" "$stage/$arm/arm_receipt.json"
+            found_arms=$((found_arms + 1))
+        fi
+    done
+
+    local recomp_v
+    recomp_v="$("$PY_VENV" -c '
+import sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+import coating_mpm_stage3b as s3b
+recs = s3b._load_arm_receipts(Path(sys.argv[2]), "S3B0_")
+print(s3b.evaluate_stage3b0_suite(recs).get("verdict", "3B0_HOLD"))
+' "$CODE_ROOT/scripts" "$stage" 2>/dev/null || echo "3B0_HOLD")"
+
+    local py_ver="unknown" np_ver="unknown" os_cpu="0" nproc_cnt="0" mem_tot="0" mem_av="0"
+    py_ver="$("$PY_VENV" -c 'import platform; print(platform.python_version())' 2>/dev/null || echo unknown)"
+    np_ver="$("$PY_VENV" -c 'import numpy; print(numpy.__version__)' 2>/dev/null || echo unknown)"
+    os_cpu="$("$PY_VENV" -c 'import os; print(os.cpu_count() or 0)' 2>/dev/null || echo 0)"
+    nproc_cnt="$(nproc --all 2>/dev/null || nproc 2>/dev/null || echo 0)"
+    if command -v free >/dev/null 2>&1; then
+        mem_tot="$(free -g | awk '/^Mem:/ {print $2}')"
+        mem_av="$(free -g | awk '/^Mem:/ {print $7}')"
+    fi
+    cat > "$stage/env_host.json" <<ENV_PART_JSON
+{
+  "bundle_class": "partial_or_unverified",
+  "recomputed_verdict": "${recomp_v}",
+  "arms_found": ${found_arms},
+  "host_role": "${HOST_ROLE}",
+  "run_mode": "${RUN_MODE}",
+  "python_version": "${py_ver}",
+  "numpy_version": "${np_ver}",
+  "nproc_count": ${nproc_cnt:-0},
+  "os_cpu_count": ${os_cpu:-0},
+  "mem_total_gb": ${mem_tot:-0},
+  "mem_avail_gb_at_bundle": ${mem_av:-0},
+  "workers": ${WORKERS},
+  "limit_s": ${LIMIT_S}
+}
+ENV_PART_JSON
+    (cd "$stage" && find . -type f -not -name 'SHA256SUMS.txt' | sed 's|^\./||' | sort | xargs sha256sum > SHA256SUMS.txt)
+    if (cd "$stage" && sha256sum -c --quiet SHA256SUMS.txt); then
+        :
+    else
+        echo "STOP partial staged SHA256SUMS.txt self-verification failed"
+        rm -rf "$stage"
+        return 2
+    fi
+
+    local ptgz="$RUN/stage3b0_partial_receipt.tgz"
+    tar --owner=0 --group=0 --numeric-owner -czf "$ptgz" -C "$stage" .
+    local tar_rc=$?
+    rm -rf "$stage"
+    if [ "$tar_rc" -ne 0 ]; then
+        echo "STOP partial tar failed (rc=${tar_rc})"
+        return 2
+    fi
+    local ptgz_sha
+    ptgz_sha="$(sha256sum "$ptgz" | awk '{print $1}')"
+    echo "BUNDLED_PARTIAL file=stage3b0_partial_receipt.tgz class=partial_or_unverified verdict=${recomp_v} arms=${found_arms}/7 sha256=${ptgz_sha}"
     return 0
 }
 
@@ -573,8 +719,9 @@ case "$cmd" in
     start) do_start "$@" ;;
     status) do_status ;;
     bundle) do_bundle ;;
+    bundle-partial) do_bundle_partial ;;
     *)
-        echo "Usage: s3b0_run.sh <check|dry-bench|start|status|bundle>"
+        echo "Usage: s3b0_run.sh <check|dry-bench|start|status|bundle|bundle-partial>"
         exit 2
         ;;
 esac
