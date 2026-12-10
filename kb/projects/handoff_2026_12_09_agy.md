@@ -218,6 +218,10 @@ evidenceScope: multi-source-primary
   - 2단계 첫 잡 제출 블록 (`gbrlx010` · `010_0.25` · 3장 · CPU 12 · `PROBE=0` · 6일 한도 · DEM 12-08 1저자 통지 조건 명시) 을 허브 §19 에 추가하고 가짜 HOME 시험 `tools/wad/test_stage2_gbrlx010_block.sh` (**20/20 · 변이 7/7 빨강**) 통과. 커밋 `719df9dfb`.
 - **12-09 19:55 KST (원격 잡 · DEM 03 2단계 첫 잡 `gbrlx010` RUNNING 확인 — 사용자 watch)**:
   - `gbrlx010` **JOBID `402147`** (`010_0.25` · RTX 3090 3장 · `gpu03` · `RUNNING` 0:04 / 6-00:00:00 · 폴더 `~/work/ibb_jobs/gbrlx010_402147` · `R0 NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과` · `01_gb_relax → 02_open_relax`).
+- **12-10 09:17–09:31 KST (원격 3대 watch 실측 · K1 G8 40/40 완료 · 블록 ① 재개 블록 시험 · ibb/gabia 진행)**:
+  - **K1 G8 (`kgy` · 09:17:07 KST):** `M=20` 본 런 **`완료 40 / 40 · 진행 0 · 문제 0`** (40점 모두 16–18회 SCF 수렴 · 30점 평균 26분 · `tmux k1g8 끝남` · GPU `3,853 / 24,576 MiB`). K1 문서 끝 절에 40점 완료 · `g8-table` · `ledger-add g8_dft` · `c2-volume --apply` · `tmux k1_q --k1_block 1` (최소판 남은 6런 `C1` 둘 + `C2` 넷 · ② `C3` 1,404 원자 `turbo` 98 % 앞에서 자동 멈춤) 블록을 추가하고 가짜 HOME 시험 `tools/space/test_k1g8_finish_block.sh` (**22/22 · 변이 18/18 빨강**) 통과.
+  - **DEM 03 (`ibb` · `gbrlx010` JOBID `402147` · 09:17:07 → 09:31:12 KST):** `RUNNING` 경과 `13:35:54 / 6-00:00:00` (`gpu03`) · `01_gb_relax` BFGS 24 → 25 스텝 (SCF 25 → 26 · 최대 성분 힘 `0.0226` → `0.0252` ≤ 문턱 `0.0257 eV/Å` · `|ΔE| ≈ 6.4e-5 Ry` vs `etot_conv_thr 1e-5 Ry` 막바지) · GPU 최대 `17.7 / 24 GB` (R0 문턱 23 GB 안) · `02_open_relax` 대기.
+  - **b2o3 (`gabia` · 09:16:53 KST):** `bsite_s2` `r2_BMLi_01_OB` BFGS 79 · SCF 4988 · 수렴 0 (`36,670 MiB · 100 %`) · `b2o3_chain` 대기 중 (`db/properties/b2o3_site_dft_runlog_2026_11_23.json` 에 진행 기록 덧붙임).
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 

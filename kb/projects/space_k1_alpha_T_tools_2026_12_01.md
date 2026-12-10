@@ -573,3 +573,105 @@ W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PD=$
  && echo "✅ 띄움 (M=20 · 완료 10 건너뜀 + 추가 30점 시작) — 감시: watch -n 30 'bash \$HOME/work/k1_wt/tools/doping/watch_force_check.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07/g8_dft; tmux has-session -t k1g8 2>/dev/null && echo tmux k1g8 도는 중 || echo tmux k1g8 끝남; nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
+## kgy G8 DFT 40점 완료 · 표 · 장부 기록 · C2 부피 · 큐 블록 ① 재개 블록 (12-10)
+
+- **40 점 완료 실측 (12-10 09:17:07 KST · 사용자 화면):** `완료 40 / 40 · 진행 0 · 문제 0` · 40 점 모두 16–18 회 SCF 수렴 · `점당 평균 26분 (30점 기준 · 직렬 연속차)` · `tmux k1g8 끝남` · GPU `3853 / 24576 MiB`.
+- **왜 `--k1_block 1` 로 재개하나:**
+  - `g8_dft` 뒤 블록 ① (최소판) 에 남은 런은 `C1 ±0.2 GPa` (2 런) + `C2` (4 런 · NVT) **6 런**뿐이며 전부 416 원자 `turbo` (카드 41 %) 라 kgy 에서 안전하게 돈다.
+  - 블록 ② (`바깥 6 런 → 담금질 3×3×3 → C3 1,404 원자 turbo 98 % ⚠`) 에 들어가기 전에 멈춤 순서 ① 끝에서 자동으로 멈춘다 (비준 카드 `최소판 (멈춤 순서 ①) 이 끝나면 보고` · `⏩_개정_6_파일럿_G-mode_판정_kgy_2026_12_07` `⚠_1404_turbo`).
+  - `C2` 를 돌려면 `c2_volume_A3` (개정 1 Q2: `⟨V⟩_NPT(293 K) of c1`) 결정이 필요하므로 이 블록에서 `k1_alpha.py c2-volume --apply` 를 함께 반영한다 (원시 부피 값은 화면에 찍지 않는다).
+  - 블록 ① 이 끝나면 `C2` 의 `B_T_NVT_GPa` 가 생겨 `k1_alpha.py g8` 최종 판정과 블록 ① `readout` 을 바로 돌릴 수 있다.
+- **하는 일:**
+  - ① `tmux k1_q · k1g8` 없음 · GPU ≤ 8,000 MiB · `$D` 40 폴더 (`253.15K=20 · 333.15K=20` · `scf.in/frame.json/scf.out` 각 40 · 여분 0) · `watch_force_check.sh` `'완료 40 / 40 · 진행 0 · 문제 0'`
+  - ② 봉인 worktree `~/work/k1_wt` (`2b87799e`) · 지문 여섯 (`k1_alpha.py` · `disorder_ensemble_diffusion.py` · `run_force_check_scf.sh` · `watch_force_check.sh` · `generate_dft_inputs.py` · `runs/static_ab/a/scf.in`) · `watch_k1_queue.sh` (`44f53041…`) · `plan check` · UMA 환경 지문 (`k1_env_reference.json` 대조)
+  - ③ (장부 · 계획 변경 전 검사) `g8-table` 40 행 (`253.15K=20 · 333.15K=20` · 유한값 · 원시 값 미출력) · 40 점 `PWSCF WALL` GPU-h 합 · `g8_dft` 중복 `done` 없음 · `k1_stop.json` 없음 · `c2-volume` 사전 검사 (쓰기 없이 `main_c1_T293.15` 가용 확인)
+  - ④ `ledger-add --run_id g8_dft --gpu_h <합> --status done` · `c2-volume --apply` (미결정일 때) · `plan check` (결정 6 건)
+  - ⑤ `tmux k1_q` 띄움 (`--k1 queue --k1_root $R --k1_block 1 > $R/logs/queue_4_b1.log`) · 30 초 뒤 감시 화면 + 오류/멈춤 없음 확인.
+- **가짜 HOME 시험 (`tools/space/test_k1g8_finish_block.sh`):** 구조 1 + 양성 2 (`c2_volume_A3` 미결정 · 기결정) + 음성 19 + `--mutate` 18/18 전수 빨강.
+
+```bash
+set +H
+W=$HOME/work/k1_wt; R=$HOME/work/runs/k1_alpha_kgy_2026_12_07; D=$R/g8_dft; PY=/home/kgy/apps/miniforge3/envs/uma/bin/python; WF=$W/tools/doping/watch_force_check.sh; WS=$HOME/work/runs/watch_k1_queue.sh
+( echo "== ① kgy 지금 — tmux k1_q · k1g8 없음 · GPU ≤ 8,000 MiB · G8 40/40 완료 · 문제 0" \
+ && { ! tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 살아 있다"; false; }; } \
+ && { ! tmux has-session -t k1g8 2>/dev/null || { echo "⛔ tmux k1g8 가 아직 살아 있다"; false; }; } \
+ && GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits) && GU=$(echo "${GQ%%,*}" | tr -d ' ') && echo "  GPU ${GU} / ${GQ#*, } MiB" \
+ && { [ "$GU" -le 8000 ] 2>/dev/null || { echo "⛔ GPU 메모리가 이미 ${GU} MiB"; nvidia-smi | sed -n '/Processes:/,$p'; false; }; } \
+ && { [ -d $D ] || { echo "⛔ $D 폴더가 없다"; false; }; } \
+ && NI=$(find $D -maxdepth 2 -mindepth 2 -name scf.in | wc -l) && NF=$(find $D -maxdepth 2 -mindepth 2 -name frame.json | wc -l) \
+ && NO=$(find $D -maxdepth 2 -mindepth 2 -name scf.out | wc -l) && ND=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_*' | wc -l) \
+ && NA=$(find $D -maxdepth 1 -mindepth 1 -type d | wc -l) \
+ && N253=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_T253.15_*' | wc -l) \
+ && N333=$(find $D -maxdepth 1 -mindepth 1 -type d -name 'k1g8_T333.15_*' | wc -l) \
+ && echo "  폴더 $NA (253.15K=$N253 · 333.15K=$N333) · scf.in=$NI · frame.json=$NF · scf.out=$NO" \
+ && { [ "$NI" = 40 ] && [ "$NF" = 40 ] && [ "$NO" = 40 ] && [ "$ND" = 40 ] && [ "$NA" = 40 ] && [ "$N253" = 20 ] && [ "$N333" = 20 ] || { echo "⛔ 40점 파일 수가 기대값과 다르다"; false; }; } \
+ && WO=$(bash $WF $D) && echo "$WO" | grep -a "완료 40 \|문제 " | sed 's/^/  /' \
+ && { grep -aq "완료 40 / 40 · 진행 0 · 문제 0" <<< "$WO" || { echo "⛔ 미완 또는 문제 점이 있다 — 빼고 판정하지 않는다"; false; }; } \
+ && echo "== ② 봉인 worktree (2b87799e · 바꾸지 않는다) · 지문 여섯 · 감시 · plan check · UMA 환경 지문" \
+ && [ "$(git -C $W rev-parse HEAD)" = 2b87799e05f312e31b0a8b150bf2de1057e4a8a5 ] && [ -z "$(git -C $W status --porcelain --untracked-files=no -- tools db runs/static_ab)" ] \
+ && ( cd $W && printf '%s\n' "699ae43fb96bf47ccb871dda616632841ad627fcc8b811fadd9b0691c0a46ca9  tools/space/k1_alpha.py" \
+      "88d31fe22e78af544d3c41a5bf584fc38975e0e313a1e47e772d2350eb9fdcb7  tools/modelc_v3/disorder_ensemble_diffusion.py" \
+      "e2d6f72873e0e4f646a1a8ff6145c455b93fc39e2a4445486ca22b9721b903a9  tools/doping/run_force_check_scf.sh" \
+      "ccd77252444a910c2b2c48ab6b1953ef93d6c928a01205ed4418fcf336371d68  tools/doping/watch_force_check.sh" \
+      "758e05ca4191448c99626e6f1356f1a987ce76b4b3a80a7e8c0d7b53a770ce83  tools/doping/generate_dft_inputs.py" \
+      "bfcc640cbe4de4b46c10223025ff02522f7e56e532118bbb8757aa5ed7fcc141  runs/static_ab/a/scf.in" | sha256sum -c --quiet - ) \
+ && { [ -f $WS ] && [ "$(sha256sum $WS | cut -c1-64)" = 44f53041d270df85ae8723f95c705ef27b9306659c7bba9912be7d2d5dc811cd ] || { echo "⛔ watch_k1_queue.sh 없거나 해시가 다르다"; false; }; } \
+ && ( cd $W && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && ( cd $W && HF_HUB_OFFLINE=1 $PY -c 'import pathlib,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+W,R=pathlib.Path(sys.argv[1]),pathlib.Path(sys.argv[2])
+fp=k.collect_fingerprint("uma",driver_path=str(W/"tools/modelc_v3/disorder_ensemble_diffusion.py"))
+ref=k.check_or_init_reference(R,fp,first_job=False)
+print("  ✓ UMA 환경 지문 첫 잡 기준 일치 ("+ref["fingerprint_sha256"][:16]+"…)")' "$W" "$R" ) \
+ && echo "== ③ G8 40점 표 (g8-table) · PWSCF WALL 합 · 중복 장부 없음 · c2-volume 사전 검사 (원시 값 미출력)" \
+ && ( cd $W && $PY tools/space/k1_alpha.py g8-table --root $R --dft_root $D ) \
+ && $PY -c 'import json,math,sys; d=json.load(open(sys.argv[1])); rows=d["rows"]; c={}; ok=(d.get("n")==40 and len(rows)==40)
+for r in rows:
+  T=round(float(r["T_K"]),2); c[T]=c.get(T,0)+1
+  for k in ("P_uma_pot_GPa","U_uma_eV","P_dft_GPa","U_dft_eV"): ok=ok and math.isfinite(float(r[k]))
+print("  표 행수",d.get("n"),"· 온도별",sorted(c.items())); sys.exit(0 if ok and c=={253.15:20,333.15:20} else 1)' "$R/g8_table.json" \
+ && GPUH=$( $PY -c 'import re,sys,pathlib
+D=pathlib.Path(sys.argv[1])
+def wall_s(txt):
+  m=re.findall(r"PWSCF\s*:.*?CPU\s+([^\n]+?)\s+WALL",txt)
+  if not m: return None
+  u={"d":86400,"h":3600,"m":60,"s":1}
+  toks=re.findall(r"([\d.]+)\s*([dhms])",m[-1])
+  return sum(float(v)*u[k_] for v,k_ in toks) if toks else None
+outs=sorted(D.glob("k1g8_*/scf.out"))
+ws=[wall_s(p.read_text(errors="replace")) for p in outs]
+n_ok=sum(x is not None and x > 0 for x in ws)
+if len(outs)!=40 or n_ok!=40:
+  sys.stderr.write(f"⛔ PWSCF WALL 파싱 실패 ({n_ok}/{len(outs)})\n"); sys.exit(1)
+tot_h=sum(ws)/3600.0
+sys.stderr.write(f"  PWSCF WALL 합 = {tot_h:.3f} GPU-h (40/40 점 · 점당 평균 {tot_h*60/40:.1f} 분)\n")
+print(f"{tot_h:.3f}")' "$D" ) \
+ && { [ -n "$GPUH" ] || { echo "⛔ GPUH 가 비었다"; false; }; } \
+ && { [ ! -e $R/k1_stop.json ] || { echo "⛔ k1_stop.json 이 있다 — 먼저 확인한다"; false; }; } \
+ && ( cd $W && $PY -c 'import pathlib,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+rows=k.read_ledger(pathlib.Path(sys.argv[1])); st=k.run_state(rows,"g8_dft")
+print("  g8_dft 현재 장부 상태:",st); sys.exit(0 if st!="done" else 1)' "$R" ) \
+ && ( cd $W && $PY tools/space/k1_alpha.py c2-volume --root $R ) \
+ && echo "== ④ 장부 기록 (ledger-add g8_dft) · C2 중심 부피 결정 (c2-volume --apply) · plan check" \
+ && ( cd $W && $PY tools/space/k1_alpha.py ledger-add --root $R --run_id g8_dft --gpu_h "$GPUH" --status done --note "M=20 40pts (10 probe + 30 main) kgy GPU" ) \
+ && ( cd $W && $PY -c 'import pathlib,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+R=pathlib.Path(sys.argv[1]); rows=k.read_ledger(R); plan=k.load_plan(R)
+st=k.run_state(rows,"g8_dft"); cum=k.cumulative_gpu_h(rows); cap=plan["sealed"]["cap_gpu_h"]
+print(f"  ✓ 장부 g8_dft={st} · 누적 {cum:.2f} / {cap:.1f} GPU-h"); sys.exit(0 if st=="done" else 1)' "$R" ) \
+ && ( cd $W && $PY -c 'import pathlib,subprocess,sys; sys.path.insert(0,"tools/space"); import k1_alpha as k
+R=pathlib.Path(sys.argv[1]); plan=k.load_plan(R)
+if k.latest_decision(plan,"c2_volume_A3") is None:
+  subprocess.check_call([sys.executable,"tools/space/k1_alpha.py","c2-volume","--root",str(R),"--apply"])
+else:
+  print("  c2_volume_A3 이미 결정됨 (유지)")
+plan2=k.load_plan(R); sys.exit(0 if k.latest_decision(plan2,"c2_volume_A3") is not None else 1)' "$R" ) \
+ && ( cd $W && $PY tools/space/k1_alpha.py plan check --root $R ) \
+ && echo "== ⑤ 큐 재개 — tmux k1_q (--k1_block 1 · 최소판 남은 6 런: C1 둘 + C2 넷 · ② C3 1,404 원자 앞에서 자동 멈춤)" \
+ && mkdir -p $R/logs && { [ ! -e $R/logs/queue_4_b1.log ] || { echo "⛔ $R/logs/queue_4_b1.log 가 이미 있다 — 덮지 않는다"; false; }; } \
+ && tmux new -d -s k1_q "cd $W && HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 $PY tools/modelc_v3/disorder_ensemble_diffusion.py --k1 queue --k1_root $R --k1_block 1 > $R/logs/queue_4_b1.log 2>&1" \
+ && echo "  30 초 뒤 첫 화면" && sleep 30 && K1_TMUX=k1_q bash $WS $R \
+ && { tmux has-session -t k1_q 2>/dev/null || { echo "⛔ tmux k1_q 가 30 초 안에 끝났다 (로그 확인):"; tail -n 12 $R/logs/queue_4_b1.log 2>/dev/null; false; }; } \
+ && { ! grep -aqE "⛔|Traceback|RefuseStart" $R/logs/queue_4_b1.log || { echo "⛔ queue_4_b1.log 에 오류가 있다:"; grep -aE "⛔|Traceback|RefuseStart" $R/logs/queue_4_b1.log | tail -5; false; }; } \
+ && { [ ! -e $R/k1_stop.json ] || { echo "⛔ 큐가 k1_stop.json 으로 멈췄다"; false; }; } \
+ && echo "✅ 띄움 (G8 40점 표 · 장부 기록 · C2 부피 · 큐 블록 ① C1+C2 재개) — 감시: watch -n 30 'K1_TMUX=k1_q bash \$HOME/work/runs/watch_k1_queue.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07'" \
+) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
+```
