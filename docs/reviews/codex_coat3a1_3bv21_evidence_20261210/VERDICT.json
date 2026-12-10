@@ -1,0 +1,54 @@
+{
+  "request_id": "COAT3A1-3BV21-1210",
+  "reviewer": "CODEX",
+  "target_commit": "a665f9a42751edf8b1fe3377ad7251e943d6c59b",
+  "source_commit": "bdbf960cf2de24b53ce2175df227869b963f1ec0",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "target_tree": "beb3e13fe0dd6bd15040af3d79c7ece8ff964f81",
+  "verdict": "GO",
+  "independence_note": "실무 = AGY 실무 창 (AGY_HANDOFF-1209_practice_13.zip) · 반박 = Codex 독립 리뷰 창 (다른 모델·독립 환경).",
+  "answers": {
+    "C1": "V2-B01 CLOSED · 마찰 법선 및 인장 안정 검증 의무 복원",
+    "C2": "V2-B02 CLOSED · 단계별 올림, 비용과 접촉 구간 건식 명시",
+    "C3": "V2-B03 CLOSED · 본문, 시험, 비준안의 세 관문 통과 조건 일치",
+    "C4": "V2-A01·A02 CLOSED · 해석 범위 및 비식별화 규약 정정, 원 JSON 6개와 원 목록, scripts와 공유 기록 3종 불변",
+    "C5": "1저자 비준 및 비준 뒤 시험 먼저 구현 착수에 한해 GO"
+  },
+  "findings": [
+    {
+      "id": "V2-B01",
+      "grade": "P1",
+      "status": "CLOSED"
+    },
+    {
+      "id": "V2-B02",
+      "grade": "P2",
+      "status": "CLOSED"
+    },
+    {
+      "id": "V2-B03",
+      "grade": "P2",
+      "status": "CLOSED"
+    },
+    {
+      "id": "V2-A01",
+      "grade": "P2",
+      "status": "CLOSED"
+    },
+    {
+      "id": "V2-A02",
+      "grade": "P3",
+      "status": "CLOSED"
+    }
+  ],
+  "nonblocking_note": "V2-B03 변경 요약 4행의 G3B0-FAIL 표기를 3B0_PASS로 통일 권고. 본문 136행과 시험 174행, 비준안 202행이 일치한다.",
+  "not_verified": [
+    "기존 51건 및 기하·산술 재실행 생략",
+    "신규 시험 구현과 생산 결과, 실물 환산"
+  ],
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "production_authorized": false
+}

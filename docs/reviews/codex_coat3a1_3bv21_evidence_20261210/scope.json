@@ -1,0 +1,85 @@
+{
+  "README_lines": [
+    14,
+    17,
+    18,
+    24,
+    51,
+    52
+  ],
+  "draft_lines": {
+    "C1": [
+      23,
+      26,
+      35,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172
+    ],
+    "C2": [
+      54,
+      67,
+      77,
+      78,
+      152,
+      185,
+      186,
+      187,
+      189
+    ],
+    "C3": [
+      82,
+      86,
+      90,
+      91,
+      92,
+      93,
+      110,
+      135,
+      136,
+      173,
+      174,
+      176,
+      202
+    ],
+    "C4": [
+      45,
+      175
+    ],
+    "summary_typo": [
+      4
+    ]
+  },
+  "draft_sha256": "0fba472fd852620c010375459d1a5322b705c97bb9ef9159c2827c5b1a243788",
+  "prior": "e7bb3b954f528ea719bbe63b81ae414effb390a9",
+  "production_runs": 0,
+  "sealed_list_checks": 8,
+  "source": "bdbf960cf2de24b53ce2175df227869b963f1ec0",
+  "source_machine_alias_in_draft": false,
+  "supplement_changes": [
+    "docs/data/coating_stage3a1_supp_20261210/README.md",
+    "docs/data/coating_stage3a1_supp_20261210/SHA256SUMS.txt"
+  ],
+  "tests_rerun": 0,
+  "tree": "beb3e13fe0dd6bd15040af3d79c7ece8ff964f81",
+  "unchanged_objects": {
+    "CLAUDE.md": "266829e85438ad20c404913cd60b443ce6329f3c",
+    "docs/reviews/findings.json": "cea2f30e26095b2d2674078fd317f78423b87eda",
+    "docs/session_20260923_progress.md": "f565ee4a78b1ff92b20a3ed3b79c442e93080ec3",
+    "scripts": "ad91d88e46426ca0de46005f8c3775b940d252ba"
+  },
+  "unchanged_original_json_sha256": [
+    "0346918576e6e8153b5cd6c8396c1f1df88a054dc789497223671498d81116c1",
+    "2759a821768705eadd39ebdee815dd5d0893c6a606beb55149ba2ee1724f2e0f",
+    "39e4e320357008dade5d269a99d694c377fa17064fffb7222a97a85db6a8a59a",
+    "5311cb3985e32057d36de59c703e075439bf545db5056c8f8417db51a6931f29",
+    "609764996fc66239a6c4bf4815b6be8bcd51795f332de781f2ccc6e567d1b17a",
+    "b9cbe4f83861840f551ebf59e8701a57eeed57275a183b1ca4392483af92aec3"
+  ],
+  "unchanged_raw_list_sha256": "8c20ae0cda68292e0dad3ca51292f4fbdd129e4a5a79deabce1eb5601be71b48"
+}
