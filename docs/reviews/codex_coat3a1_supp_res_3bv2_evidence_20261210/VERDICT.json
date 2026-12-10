@@ -1,0 +1,72 @@
+{
+  "request_id": "COAT3A1-SUPP-RES-3BV2-1210",
+  "reviewer": "CODEX",
+  "target_commit": "b6bfad0d69f860464e8358f7f6dc0ba13ded5fa4",
+  "source_commit": "e7bb3b954f528ea719bbe63b81ae414effb390a9",
+  "target_tree": "f61668991f538045db1c5c2fa64a8439b4634320",
+  "verdict": {
+    "A": "GO",
+    "B": "HOLD"
+  },
+  "independence_note": "실무 = AGY 실무 창 (AGY_HANDOFF-1209_practice_12.zip) · 반박 = Codex 독립 리뷰 창 (다른 모델·독립 환경).",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "answers": {
+    "R1": "[직접 재현] 구현 전 실패 및 기존 51/51 통과. SUPP3B-A-P2-01·02, A-P3-01 CLOSED.",
+    "R2": "[직접 재현] 원 5/5, 정식 8/8, 시점별 17/17 및 각 평가기 일치. 표 135/135 및 비용 4/4 일치. 장부와 DT36 통과, 끝점 구간 실패.",
+    "R3": "[원자료 대조] 3A1_SUPP_HOLD 2/3. 3A0_HOLD (NOT_MET) 및 3A1_PASS 유지. C3-11 미확인.",
+    "R4": "[직접 재현 · 정적 추론] 기하 2×3 모두 초기 헤일로 0. B-P1-01..04 및 B-P2-02 설계 종결. B-P3-01 부분 종결, §3-6의 잘못된 면제가 V2-B01로 남음.",
+    "R5": "[직접 재현] 단계별 34656 / 69310 / 23105 / 46208. 주 9팔 최대 n_sub=2, 최소 24.1932537835. B-P2-01 비용 규모 수용, 정수 표기 잔여.",
+    "R6": "기록 봉인 GO, 3B v2 비준과 시험 먼저 구현 착수 HOLD. 신규 생산 미승인."
+  },
+  "findings": [
+    {
+      "id": "V2-B01",
+      "severity": "P1",
+      "part": "B",
+      "remedy": "T_3B3에 SE–SE 마찰 법선 검증 복원",
+      "status": "OPEN",
+      "blocking": true
+    },
+    {
+      "id": "V2-A01",
+      "severity": "P2",
+      "part": "A",
+      "remedy": "꼬리 폭·실제 걸음 수·원인 추론 분리",
+      "status": "OPEN",
+      "blocking": false
+    },
+    {
+      "id": "V2-B02",
+      "severity": "P2",
+      "part": "B",
+      "remedy": "단계별 올림 및 비용 기준 명시",
+      "status": "OPEN",
+      "blocking": false
+    },
+    {
+      "id": "V2-B03",
+      "severity": "P2",
+      "part": "B",
+      "remedy": "AM 반력, 이탈 장부와 판정 분기 고정",
+      "status": "OPEN",
+      "blocking": false
+    },
+    {
+      "id": "V2-A02",
+      "severity": "P3",
+      "part": "A",
+      "remedy": "입력의 장비 별칭 공개본에서 제외",
+      "status": "OPEN",
+      "blocking": false
+    }
+  ],
+  "not_verified": [
+    "원 회수 압축본 그 자체",
+    "시계열 및 순간 노드 기전",
+    "단위의 실물 환산",
+    "3B 실행·성능·물리 결과"
+  ]
+}

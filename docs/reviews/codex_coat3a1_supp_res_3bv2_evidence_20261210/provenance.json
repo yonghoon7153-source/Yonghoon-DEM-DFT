@@ -1,0 +1,52 @@
+{
+  "formal": {
+    "head": "efe92821a6705747f7f83300bab552fbb328d082",
+    "n_matching_sources": 17,
+    "numpy": "2.5.4",
+    "python": "3.14.10",
+    "runner_sha256": "c8ef673aeea6822fac4447863dde68993a4e631bfced8d92bd1ff8dd7944ac97",
+    "thread_values_one": 6,
+    "verdict": "3A1_SUPP_HOLD"
+  },
+  "input_hygiene": {
+    "BOM": 0,
+    "CR": 0,
+    "files": 9,
+    "ip_path_email_files": 0,
+    "machine_alias_in_filenames": 3,
+    "machine_alias_present_in_data": 5
+  },
+  "normal_example_not_measurement": {
+    "0": {
+      "passes_five_degree_rule": true,
+      "tangential_fraction_of_unit_normal_impulse": 0.0
+    },
+    "5": {
+      "passes_five_degree_rule": true,
+      "tangential_fraction_of_unit_normal_impulse": 0.08715574274765817
+    },
+    "6": {
+      "passes_five_degree_rule": false,
+      "tangential_fraction_of_unit_normal_impulse": 0.10452846326765347
+    }
+  },
+  "raw": {
+    "head": null,
+    "n_matching_sources": 17,
+    "numpy": "2.5.5",
+    "python": "3.14.4",
+    "runner_sha256": "3f22bde2dfc0d91b5238f0f1337e2753f6db5bfd7e528ffb8ad9327ed07c7d29",
+    "thread_values_one": 6,
+    "verdict": "PENDING_BASE_EVAL"
+  },
+  "raw_checks": 5,
+  "recorded_environment": {
+    "nproc_count": 1,
+    "numpy_version": "unknown",
+    "os_cpu_count": 0,
+    "python_version": "unknown",
+    "workers": 3
+  },
+  "sealed_checks": 8,
+  "solver": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2"
+}

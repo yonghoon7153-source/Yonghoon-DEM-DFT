@@ -1,0 +1,26 @@
+{
+  "geometry": {
+    "bytes": 13270,
+    "identical": true,
+    "sha256": [
+      "4c188c9cd13bfd3908cd80c09a1e57f133cda6228b41881958d9ca7377a3cee6",
+      "4c188c9cd13bfd3908cd80c09a1e57f133cda6228b41881958d9ca7377a3cee6"
+    ]
+  },
+  "provenance": {
+    "bytes": 1435,
+    "identical": true,
+    "sha256": [
+      "bd40b5f1841b97ad01a845a83ded3906bc351fc0e1356f1b09f2e854964ebb9e",
+      "bd40b5f1841b97ad01a845a83ded3906bc351fc0e1356f1b09f2e854964ebb9e"
+    ]
+  },
+  "receipt_math": {
+    "bytes": 15725,
+    "identical": true,
+    "sha256": [
+      "9ac4aec8d9635ec8fb37dea812d852a978d73eaef55ecac27f0cf55172d2127a",
+      "9ac4aec8d9635ec8fb37dea812d852a978d73eaef55ecac27f0cf55172d2127a"
+    ]
+  }
+}
