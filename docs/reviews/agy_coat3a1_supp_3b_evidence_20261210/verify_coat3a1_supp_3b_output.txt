@@ -1,0 +1,44 @@
+=== COAT3A1-SUPP-3B-1210 INDEPENDENT VERIFICATION & COUNTEREXAMPLES ===
+
+[Q1] LOCKED SOLVER & PURE-ARITHMETIC 3-ARM SPECS
+locked_coating_mpm_stage3a_sha256_match=True (4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2)
+  S3A1_C36_MU50_W5e4_SC05     : n_sub=2 dt_eff=1.497578010986e-04 (err=0.0e+00) T_coh/dt_eff=39.507418 (err=0.0e+00) delta_c/h=0.0720
+  S3A1_C36_MU50_W7e4_SC05     : n_sub=1 dt_eff=2.995156021973e-04 (err=0.0e+00) T_coh/dt_eff=23.372904 (err=0.0e+00) delta_c/h=0.1008
+  S3A1_C36_MU50_W3e3_SC05_DT2 : n_sub=1 dt_eff=1.497578010986e-04 (err=0.0e+00) T_coh/dt_eff=96.773015 (err=0.0e+00) delta_c/h=0.4320
+
+[Q2] evaluate_stage3a1_supp FAIL-CLOSED & ADVERSARIAL COUNTEREXAMPLES
+valid_synthetic: verdict=3A1_SUPP_PASS crit_w=[0.0005, 0.0007]
+caught_NaN_theta_react_DT2: verdict=3A1_SUPP_HOLD G1-DT36=False
+CE_A_P2_01_NaN_dt_eff : verdict=3A1_SUPP_PASS G1-SUPP-LEDGER=True JSON_OK
+CE_A_P2_01_NaN_mu     : verdict=3A1_SUPP_PASS G1-SUPP-LEDGER=True JSON_OK
+CE_A_P2_01_NaN_sigma_c: verdict=3A1_SUPP_PASS G1-SUPP-LEDGER=True JSON_OK
+CE_A_P2_01_NaN_w_ad   : verdict=3A1_SUPP_PASS G1-SUPP-LEDGER=True JSON_ERR
+CE_A_P2_01_min_j_bn_None: CRASHED_TypeError
+CE_A_P2_01_separation_None: CRASHED_AttributeError
+CE_A_P2_02_cat_None: verdict=3A1_SUPP_PASS G1-BRACKET=True crit_w=[0.0005, 0.0007]
+CLI_no_base (A-P3-01): verdict=PENDING_BASE_EVAL has_gates=False arms=3
+CLI_with_sealed_base: verdict=3A1_SUPP_PASS gates={'G1-SUPP-LEDGER': True, 'G1-DT36': True, 'G1-BRACKET': True}
+
+[Q3] hit2 BLOCK CHECK, HYGIENE, AND BUNDLE E2E (P3-02 / P3-03)
+maker_check: CHECK_OK hit2_supp_block.txt md5=f1b18d52e9346b62dde6238f3c5e0d34 pins=20
+supp_hit2_dir_hygiene: CR=0 BOM=0 TAB=0 bang=0 priv=0 bash_n=OK
+fake_hit2_E2E: code_files=20 check_rc=0 start_refusals=[2, 2, 2, 2] status=NOT_STARTED_0_3 bundle_sums=5/5_sha256sum_c_OK self_hash_excluded=True env_keys_ok=True (P3-02_CLOSED, P3-03_CLOSED)
+
+[Q4] PART B STAGE 3B / 3A-2 PREREG COUNTEREXAMPLES
+partB_protocol_flags_and_C3_11: OK (missing=0, forbidden=0)
+CE_B_P1_01_AM_vs_xshift: aligned_min_am_gap=0.002850 mismatched_AM50_SE35_min_am_gap=0.039462 (ratio=13.85x) | x_span(shift=-0.15)=[0.2402,0.4272] vs x_span(shift=0)=[0.3902,0.5772]
+CE_B_P1_02_s202: y_top0=0.572633 h_clust0=0.172633 y_b0=0.575133 stage2c_pf40_y_end=0.502080 grid_phases(300/400/600)={300: 0.624, 400: 0.832, 600: 0.2481}
+CE_B_P1_02_s101: y_top0=0.570948 h_clust0=0.170948 y_b0=0.573448 stage2c_pf40_y_end=0.501069 grid_phases(300/400/600)={300: 0.3207, 400: 0.4276, 600: 0.6414}
+CE_B_P1_02_prereg_locks: numeric_y_b_end=False numeric_T_dwell=False numeric_T_hold_free=False
+CE_B_P1_03_theta_react_total: occurrences=3 has_formula_def=False G3B1_MONO_has_deg_tol=False
+CE_B_P1_04_partial_exit: stage2c_aborts_whole_run=True stage2c_F_exits=16/18 prereg_has_partial_exit_rule=False
+CE_B_P2_02_initial_AM_halo_s202: 18c:14pts(0.994h), 24c:6pts(1.249h), 36c:0pts(1.794h)
+CE_B_P2_02_initial_AM_halo_s101: 18c:22pts(0.990h), 24c:8pts(1.249h), 36c:0pts(1.839h)
+
+[Q5] PART A & PART B RUNTIME / COST ARITHMETIC
+PartA_hit2_basis: 36c_1x(21k)=1595.7s/1629.6s (26.6-27.2m) 36c_2x(42k)=3064.9s (51.1m) -> WORKERS=3_wall_est~51-55m (consistent)
+Stage2B_ibb_12c_ms_per_step: S_med=43.16 F_med=43.52 F/S=1.008x
+CE_B_P2_01_y_end=0.5000 (comp=42.1%): T_tot=12.858 steps_1x=42929 (2.04x of 21k) | 1x=7.2-9.1h DT2(85858)=14.5-18.1h nsub3(128787)=21.7-27.2h
+CE_B_P2_01_y_end=0.5300 (comp=24.7%): T_tot=9.452 steps_1x=31558 (1.50x of 21k) | 1x=5.3-6.7h DT2(63116)=10.7-13.3h nsub3(94674)=16.0-20.0h
+
+ALL_VERIFICATION_CHECKS_COMPLETED
