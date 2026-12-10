@@ -790,11 +790,13 @@ class TestCoatingStage3B(unittest.TestCase):
 
                 # IM-05: wrong arm dir name outside S3B0_* -> bundle MUST refuse (rc=2)
                 sp0 = s3b.build_stage3b0_specs()
+                r0_syn = _make_synthetic_3b0_results()
+                s0_syn = s3b.evaluate_stage3b0_suite(r0_syn)
                 for idx, sp in enumerate(sp0):
                     dname = "WRONG_DIR" if idx == 0 else sp["arm_id"]
                     (out_d / dname).mkdir()
-                    (out_d / dname / "arm_receipt.json").write_text(json.dumps({"arm_id": sp["arm_id"]}) + "\n", encoding="utf-8")
-                (out_d / "stage3b0_summary.json").write_text(json.dumps({"verdict": "3B0_PASS"}) + "\n", encoding="utf-8")
+                    (out_d / dname / "arm_receipt.json").write_text(json.dumps(r0_syn[sp["arm_id"]], allow_nan=False) + "\n", encoding="utf-8")
+                (out_d / "stage3b0_summary.json").write_text(json.dumps(s0_syn, allow_nan=False) + "\n", encoding="utf-8")
                 r_wb = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
                 self.assertEqual(r_wb.returncode, 2, f"wrong dir bundle should fail: {r_wb.stdout}")
 
@@ -804,7 +806,7 @@ class TestCoatingStage3B(unittest.TestCase):
                 r_br = subprocess.run(["bash", str(sh_c), "bundle"], env=env_bad, capture_output=True, text=True)
                 self.assertEqual(r_br.returncode, 2, f"invalid HOST_ROLE bundle should fail: {r_br.stdout}")
 
-                # Valid bundle -> check tar owner neutrality (IM-09)
+                # Valid bundle -> check tar owner neutrality (IM-09) and verified_complete class
                 r_ok = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
                 self.assertEqual(r_ok.returncode, 0, f"valid bundle failed: {r_ok.stdout}\n{r_ok.stderr}")
                 with tarfile.open(run_d / "stage3b0_receipt.tgz", "r:gz") as tf:
@@ -1010,7 +1012,8 @@ class TestCoatingStage3B(unittest.TestCase):
             self.assertIsNone(entry["separation_step"])
             self.assertEqual(entry["outcome_category"], "UNOBSERVED")
 
-        # IM-07: primary trapezoidal cohesive opening work matches v2.3, decreases on dt->dt/2, and catches BOTH zero-force ablations
+        # IM-07: keep v2.2 L168 registered left-endpoint formula primary until 1st-author IM07-Q1 ratification;
+        # record all 3 P2G-applied works independently, confirm trapezoidal O(dt^2) drop & BOTH zero-force ablations
         sp_c = dict(
             arm_id="IM07_TRAP_CONV", registration=s3b.STAGE3B1_REGISTRATION, study_scope="IM07_TEST",
             cells=12, seed=202, mu=0.5, w_star=3e-3, w_ad=3e-3 * cm.SIGMA_Y * cm.D_SE,
@@ -1020,18 +1023,235 @@ class TestCoatingStage3B(unittest.TestCase):
         ph2 = [(p, n * 2, q / 2.0, vx, vy) for p, n, q, vx, vy in ph1]
         r_dt1 = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
         r_dt2 = s3b.run_stage3b_cluster_arm(eng, dict(sp_c, dt_nominal=dt12 / 2.0, dt_eff=dt12 / 2.0), custom_phases=ph2)
-        self.assertEqual(r_dt1["adhesion"]["coh_work_formula"], "trapezoidal_p2g_applied")
-        self.assertIn("cum_w_coh_open_disp", r_dt1["adhesion"])
-        self.assertIn("cum_w_coh_open_ke", r_dt1["adhesion"])
-        self.assertLess(r_dt2["adhesion"]["coh_work_balance_rel_err"], r_dt1["adhesion"]["coh_work_balance_rel_err"])
-        self.assertLess(r_dt2["adhesion"]["coh_work_balance_rel_err"], 1.0e-3)
+        self.assertEqual(r_dt1["adhesion"]["coh_work_formula"], "v22_registered_left_endpoint_p2g_applied")
+        self.assertEqual(r_dt1["adhesion"]["im07_status"], "OPEN_PENDING_FIRST_AUTHOR_RERATIFICATION_IM07_Q1")
+        self.assertEqual(r_dt1["adhesion"]["cum_w_coh_open"], r_dt1["adhesion"]["cum_w_coh_open_registered_v22"])
+        self.assertIn("cum_w_coh_open_trap_proposed", r_dt1["adhesion"])
+        self.assertIn("cum_w_coh_open_mid_vel_diag", r_dt1["adhesion"])
+        self.assertLess(
+            r_dt2["adhesion"]["coh_work_balance_trap_proposed_rel_err"],
+            r_dt1["adhesion"]["coh_work_balance_trap_proposed_rel_err"],
+        )
+        self.assertLess(r_dt2["adhesion"]["coh_work_balance_trap_proposed_rel_err"], 1.0e-3)
         self.assertLessEqual(r_dt1["ledger_summary"]["max_registered_step_identity_rel_residual"], 1e-12)
-        # Second ablation path (muting cm._bilinear_traction_only) MUST also report 0.0 work / 100% error
+        # Second ablation path (muting cm._bilinear_traction_only) MUST also report 0.0 work / 100% error across all 3
         orig_tr = cm._bilinear_traction_only
         with mock.patch.object(cm, "_bilinear_traction_only", lambda *a, **kw: 0.0 * orig_tr(*a, **kw)):
             r_muted = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
         self.assertEqual(r_muted["adhesion"]["cum_w_coh_open"], 0.0)
+        self.assertEqual(r_muted["adhesion"]["cum_w_coh_open_trap_proposed"], 0.0)
+        self.assertEqual(r_muted["adhesion"]["cum_w_coh_open_mid_vel_diag"], 0.0)
         self.assertAlmostEqual(r_muted["adhesion"]["coh_work_balance_rel_err"], 1.0, places=6)
+
+    def test_IM02_IM03_IM05_IM10_strict_directive_counterexamples(self) -> None:
+        """Strict directive counterexamples: exact step->time match, null/bool entries, all-exit positive,
+        Codex algebraic step_counterexample, stale PASS overwrite across all entrypoints, malformed CPU tokens,
+        bundle refusal on truncated/verdict-mismatched receipts + bundle-partial separation, IM-10 raw vs cleaned."""
+        import contextlib
+        import io
+        import unittest.mock as mock
+        import coating_mpm_stage3a as cm
+        import coating_mpm_stage3b as s3b
+        import make_coating_stage3b0_block as mk
+
+        r0 = _make_synthetic_3b0_results()
+        aid0 = "S3B0_C36_MU50_DT36_S202"
+        sp0_map = {sp["arm_id"]: sp for sp in s3b.build_stage3b0_specs()}
+
+        # IM-02: exact step->time recomputation mismatch WITHIN same phase, null entry, bool in com_v
+        phs0 = s3b.build_stage3b_phases(sp0_map[aid0]["dt_eff"])
+        t_hf_start = phs0[0][1] * phs0[0][2] + phs0[1][1] * phs0[1][2] + phs0[2][1] * phs0[2][2] + phs0[3][2]
+        t_rel_start = phs0[0][1] * phs0[0][2] + phs0[1][1] * phs0[1][2] + phs0[2][2]
+        for mut in (
+            # Same phase HOLD_FREE, but exit_time belongs to start of HOLD_FREE while exit_step is near end!
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_time", t_hf_start),
+            # Same phase RELEASE, but separation_time belongs to start of RELEASE while separation_step is near end!
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_time", t_rel_start),
+            # Null elements & boolean com_v components
+            lambda d: d[aid0]["exited_disks"].__setitem__("5", None),
+            lambda d: d[aid0]["per_disk_separation"].__setitem__(0, None),
+            lambda d: d[aid0]["exited_disks"]["5"].__setitem__("com_v", [True, 0.0]),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_com_v", [0.0, False]),
+        ):
+            rm = copy.deepcopy(r0)
+            mut(rm)
+            ev = s3b.evaluate_stage3b0_suite(rm)
+            self.assertEqual(ev["verdict"], "3B0_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # IM-02 positive control: ALL 7 disks exited (COMPLETE_ALL_EXITED) -> 3B0_PASS
+        r_all_ex = copy.deepcopy(r0)
+        rec = r_all_ex[aid0]
+        s_ex = rec["exited_disks"]["6"]["exit_step"]
+        t_ex = rec["exited_disks"]["6"]["exit_time"]
+        rec["status"] = "COMPLETE_ALL_EXITED"
+        rec["n_attached"] = 0
+        rec["n_separated"] = 0
+        rec["n_domain_exit"] = 7
+        rec["per_disk_categories"] = ["DOMAIN_EXIT"] * 7
+        rec["exited_disks"] = {
+            str(d): {
+                "disk_id": d, "exit_step": s_ex, "exit_phase": "HOLD_FREE", "exit_time": t_ex,
+                "com_v": [0.01, 0.02], "ke_trans_d": 3.0e-7, "ke_affine_d": 1.0e-7,
+                "ke_apic_d": 4.0e-7, "u_el_d": 1.0e-7, "e_coh_d": 0.0, "delta_e_exit_d": 5.0e-7,
+            }
+            for d in range(7)
+        }
+        rec["per_disk_separation"] = [
+            {
+                "disk_id": d, "outcome_category": "DOMAIN_EXIT",
+                "separation_step": None, "separation_phase": None, "separation_time": None,
+                "separation_com_v": None, "separation_ke": None,
+                "exit_step": s_ex, "exit_phase": "HOLD_FREE",
+            }
+            for d in range(7)
+        ]
+        rec["ledger_summary"]["cum_E_exit"] = 7 * 5.0e-7
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_all_ex)["verdict"], "3B0_PASS")
+
+        # IM-03: exact Codex algebraic step_counterexample
+        e0 = 0.0
+        wb = 1e-4
+        e_before = wb
+        e_after = e_before + 6e-17
+        step_work = 0.0
+        e_scale = max(e0, 7.0 * cm.U_REF)
+        err = abs(e_after - e_before - step_work)
+        old_step = err / (abs(e_after) + abs(e_before) + abs(step_work))
+        reg_cum = abs(e_after - e0 - wb) / max(e_scale, abs(wb))
+        reg_step = err / max(e_scale, abs(step_work))
+        self.assertAlmostEqual(old_step, 2.99985e-13, delta=2e-16)
+        self.assertAlmostEqual(reg_cum, 5.99970e-13, delta=2e-16)
+        self.assertAlmostEqual(reg_step, 1.89461e-12, delta=2e-15)
+        ls_ce = copy.deepcopy(r0[aid0]["ledger_summary"])
+        ls_ce.update(
+            max_w_b=wb, max_Pi=err, max_identity_rel_residual=old_step,
+            max_step_identity_rel_residual=old_step, max_cum_identity_rel_residual=old_step,
+            max_registered_cum_identity_rel_residual=reg_cum,
+            max_registered_step_identity_rel_residual=reg_step,
+            max_registered_identity_rel_residual=max(reg_cum, reg_step),
+            cum_D_xfer=0.0, cum_D_pl=0.0, cum_D_coh=0.0,
+        )
+        self.assertFalse(s3b._verify_finite_gl(ls_ce)["pass"])
+
+        # IM-03: stale PASS overwritten on corrupt JSON, partial missing arms, AND --run-3b1 prereq failure
+        with tempfile.TemporaryDirectory(prefix="im03_allpaths_") as td:
+            out0 = Path(td) / "out0"
+            out1 = Path(td) / "out1"
+            for k, v in r0.items():
+                p = out0 / k / "arm_receipt.json"
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(json.dumps(v, allow_nan=False) + "\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(s3b.main(["--evaluate-only", "--run-3b0", "--out", str(out0), "--allow-no-git"]), 0)
+            self.assertEqual(json.loads((out0 / "stage3b0_summary.json").read_text("utf-8"))["verdict"], "3B0_PASS")
+            # Corrupt JSON syntax overwrites PASS -> HOLD
+            (out0 / aid0 / "arm_receipt.json").write_text("{corrupt_json", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                s3b.main(["--evaluate-only", "--run-3b0", "--out", str(out0), "--allow-no-git"])
+            self.assertEqual(json.loads((out0 / "stage3b0_summary.json").read_text("utf-8"))["verdict"], "3B0_HOLD")
+            # Stale 3B1_PASS overwritten when --run-3b1 fails 3B-0 prereq (with 0 worker calls)
+            out1.mkdir(parents=True, exist_ok=True)
+            (out1 / "stage3b1_summary.json").write_text(json.dumps({"verdict": "3B1_PASS"}) + "\n", encoding="utf-8")
+            with mock.patch.object(s3b, "_run_one_3b_worker") as mw, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc1 = s3b.main(["--run-3b1", "--workers", "1", "--out", str(out1), "--base-3b0-dir", str(out0), "--allow-no-git"])
+            self.assertEqual(rc1, 2)
+            self.assertEqual(mw.call_count, 0)
+            self.assertEqual(json.loads((out1 / "stage3b1_summary.json").read_text("utf-8"))["verdict"], "3B1_HOLD")
+
+        # IM-05: full malformed CPU token suite + empty queue valid + bundle rejects truncated/mismatched + bundle-partial
+        if os.name == "posix":
+            sh_path = REPO / "docs/reviews/coating_stage3b0_run_20261210/s3b0_run.sh"
+            with tempfile.TemporaryDirectory(prefix="im05_strict_") as td:
+                td_p = Path(td)
+                run_d = td_p / "run"
+                out_d = run_d / "out"
+                out_d.mkdir(parents=True)
+                sh_c = run_d / "s3b0_run.sh"
+                sh_c.write_bytes(sh_path.read_bytes())
+                sh_c.chmod(sh_c.stat().st_mode | stat.S_IXUSR)
+                code_tgz = td_p / "code.tgz"
+                self.assertEqual(mk.make_code_tgz(code_tgz), 0)
+                (run_d / "code").mkdir()
+                with tarfile.open(code_tgz, "r:gz") as tf:
+                    tf.extractall(run_d / "code", filter="data")
+                fbin = td_p / "fakebin"
+                fbin.mkdir()
+                disp = td_p / "sbatch_calls.log"
+                for nm, body in (
+                    ("sinfo", "#!/bin/bash\necho 'cpu*|up|14-00:00:00|4|mix|0/608/0/608'\n"),
+                    ("squeue", "#!/bin/bash\nif [[ \"$*\" == *\"%q %C\"* ]]; then\n  if [ -n \"${Q_LINE:-}\" ]; then printf '%s\\n' \"$Q_LINE\"; fi\nfi\nexit 0\n"),
+                    ("sbatch", f"#!/bin/bash\necho sub >> '{disp}'\necho 12345\n"),
+                ):
+                    p = fbin / nm
+                    p.write_text(body, encoding="utf-8", newline="\n")
+                    p.chmod(p.stat().st_mode | stat.S_IXUSR)
+                env_s = os.environ.copy()
+                env_s.update(
+                    PATH=f"{fbin}:{env_s.get('PATH', '')}", RUN_DIR=str(run_d),
+                    CODE_ROOT=str(run_d / "code"), OUT_DIR=str(out_d),
+                    PY_VENV=sys.executable, RUN_MODE="slurm", HOST_ROLE="cpu_cluster",
+                )
+                # Empty queue (0 jobs) and 53+7 MUST pass check; 54+7 MUST fail
+                self.assertEqual(subprocess.run(["bash", str(sh_c), "check"], env=dict(env_s, Q_LINE=""), capture_output=True, text=True).returncode, 0)
+                self.assertEqual(subprocess.run(["bash", str(sh_c), "check"], env=dict(env_s, Q_LINE="cpu-60 53"), capture_output=True, text=True).returncode, 0)
+                self.assertEqual(subprocess.run(["bash", str(sh_c), "check"], env=dict(env_s, Q_LINE="cpu-60 54"), capture_output=True, text=True).returncode, 2)
+                # All malformed CPU lines MUST fail check AND start with 0 sbatch dispatches
+                for bad_line in ("cpu-60 missing", "cpu-60 NaN", "cpu-60 -1", "cpu-60 3.5", "cpu-60", "cpu-60 5 extra"):
+                    rc_c = subprocess.run(["bash", str(sh_c), "check"], env=dict(env_s, Q_LINE=bad_line), capture_output=True, text=True).returncode
+                    rc_s = subprocess.run(["bash", str(sh_c), "start", "--confirm-first-author-go", "--confirm-dft-notified"], env=dict(env_s, Q_LINE=bad_line), capture_output=True, text=True).returncode
+                    self.assertEqual(rc_c, 2, f"check should fail on {bad_line!r}")
+                    self.assertEqual(rc_s, 2, f"start should fail on {bad_line!r}")
+                self.assertFalse(disp.exists(), "sbatch must NOT be called on malformed CPU lines")
+
+                # Bundle content verification: truncated receipt & false PASS summary MUST fail bundle (rc=2)
+                s0_pass = s3b.evaluate_stage3b0_suite(r0)
+                for k, v in r0.items():
+                    (out_d / k).mkdir(exist_ok=True)
+                    (out_d / k / "arm_receipt.json").write_text(json.dumps(v, allow_nan=False) + "\n", encoding="utf-8")
+                (out_d / "stage3b0_summary.json").write_text(json.dumps(s0_pass, allow_nan=False) + "\n", encoding="utf-8")
+                # Truncate arm 0 while summary still claims 3B0_PASS
+                (out_d / aid0 / "arm_receipt.json").write_text(json.dumps({"arm_id": aid0, "status": "COMPLETE", "steps_done": 1}) + "\n", encoding="utf-8")
+                r_trunc = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_trunc.returncode, 2, f"truncated arm MUST fail bundle: {r_trunc.stdout}")
+                self.assertFalse((run_d / "stage3b0_receipt.tgz").exists())
+
+                # bundle-partial separates partial/damaged handoff cleanly into stage3b0_partial_receipt.tgz
+                r_part = subprocess.run(["bash", str(sh_c), "bundle-partial"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_part.returncode, 0, f"bundle-partial failed: {r_part.stdout}\n{r_part.stderr}")
+                self.assertTrue((run_d / "stage3b0_partial_receipt.tgz").is_file())
+                self.assertFalse((run_d / "stage3b0_receipt.tgz").exists())
+                with tarfile.open(run_d / "stage3b0_partial_receipt.tgz", "r:gz") as tf:
+                    eh = json.loads(tf.extractfile("env_host.json").read().decode("utf-8"))
+                    self.assertEqual(eh["bundle_class"], "partial_or_unverified")
+
+                # Restore valid arm 0 -> bundle passes with bundle_class=verified_complete
+                (out_d / aid0 / "arm_receipt.json").write_text(json.dumps(r0[aid0], allow_nan=False) + "\n", encoding="utf-8")
+                r_ok2 = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
+                self.assertEqual(r_ok2.returncode, 0, f"valid bundle failed: {r_ok2.stdout}\n{r_ok2.stderr}")
+                with tarfile.open(run_d / "stage3b0_receipt.tgz", "r:gz") as tf:
+                    eh = json.loads(tf.extractfile("env_host.json").read().decode("utf-8"))
+                    self.assertEqual(eh["bundle_class"], "verified_complete")
+                    self.assertEqual(eh["recomputed_verdict"], "3B0_PASS")
+
+        # IM-10: explicit raw vs cleaned_diag separation & n_unobserved == 7 on early PINCH abort
+        dt12 = cm.dt_cfl(12)
+        eng = cm.load_engine()
+        geom12 = s3b.build_stage3b_cluster_geometry(seed=202, cells=12)
+        exit_disk = int(np.argmax(geom12["se_centers"][:, 0]))
+        sp_p = dict(
+            arm_id="IM10_UNOBS_CHECK", registration=s3b.STAGE3B0_REGISTRATION, study_scope="IM10_TEST",
+            cells=12, seed=202, mu=0.5, w_star=0.0, w_ad=0.0, sigma_c=0.5 * cm.SIGMA_Y,
+            contact_mode="legacy_node", dt_nominal=dt12, dt_eff=dt12, n_sub=1, limit_s=120.0,
+        )
+        r_ab = s3b.run_stage3b_cluster_arm(
+            eng, sp_p, custom_phases=[("PINCH", 45, dt12, 0.0, -cm.V_B)],
+            init_disk_vel_override={exit_disk: (+15.0, 0.0)},
+        )
+        self.assertEqual(r_ab["n_unobserved"], 7)
+        self.assertIn("min_am_jn_node_raw", r_ab)
+        self.assertIn("min_am_jn_node_cleaned_diag", r_ab)
+        self.assertGreaterEqual(r_ab["min_am_jn_node_cleaned_diag"], 0.0)
 
 
 if __name__ == "__main__":
