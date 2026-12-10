@@ -1,0 +1,540 @@
+{
+  "angles_deg": {
+    "full_circle": 360.0,
+    "nonfinite": 0.0,
+    "seam": 0.9999999999999887,
+    "singleton": 0.0,
+    "two_islands": 1.9999999999999996
+  },
+  "cache": {
+    "planned": 34656,
+    "skip_verified": true,
+    "steps_done": 1
+  },
+  "classification": {
+    "empty_tail": "SEPARATED",
+    "nan_tail": "SEPARATED",
+    "point": "ATTACHED"
+  },
+  "contact_length_example": {
+    "earlier_plus_final": 0.013573231578625737,
+    "same_final_frame": 0.005441398092702721
+  },
+  "dry_stub": {
+    "fixture": {
+      "I_pinch": 0.0,
+      "ms_per_step": 1.0,
+      "pinch_dwell_completed": false,
+      "status": "TIME_LIMIT",
+      "steps_done": 1
+    },
+    "output": {
+      "conservative_ms_per_step_36c": 1.0,
+      "contact_over_noncontact_ratio_12c": 1.0,
+      "est_hours_36c_1x_34656": 0.01,
+      "est_hours_36c_dt2_69310": 0.02,
+      "fits_36h_budget": true,
+      "ms_per_step_12c_contact": 1.0,
+      "ms_per_step_12c_noncontact": 1.0,
+      "ms_per_step_36c_contact_probe": 1.0,
+      "ms_per_step_36c_noncontact": 1.0,
+      "n_noncontact_36c": 30,
+      "status": "DRY_BENCH_OK"
+    },
+    "probe_count": 4
+  },
+  "evaluate_only": {
+    "next": {
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "rc": 0,
+      "verdict": "3B1_PASS"
+    },
+    "positive_projection": {
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "verdict": "3B0_PASS"
+    },
+    "prior": {
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "verdict": "3B0_HOLD"
+    },
+    "truncated_cache": {
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "verdict": "3B0_PASS"
+    }
+  },
+  "lambda_example": {
+    "L_c_theta_over_L_c_jn": 2.0,
+    "Lambda_jn": 0.072,
+    "Lambda_theta": 0.144,
+    "bar_theta_react_total_deg": {
+      "eps": 10.0,
+      "eps_double": 10.0,
+      "eps_half": 10.0
+    },
+    "ke_over_e_tot_release_start": 0.019999999999999997,
+    "n_attached": 1,
+    "n_domain_exit": 0,
+    "n_separated": 6
+  },
+  "normalization": 0.0072,
+  "omega": {
+    "conditional_spec_count": 10,
+    "trigger_default": false
+  },
+  "probes": {
+    "base_bad_convergence": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_badstatus": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_contradictory_exit": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_contradictory_transfer_sign": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_incomplete": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_missing_attachment": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": false
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_missing_exit_energy": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_missing_flag": {
+      "expected": "3B0_HOLD",
+      "observed": "KeyError"
+    },
+    "base_nan_flag": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_nan_residual": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_no_window_report": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_nonzero_tail": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": false
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_null_cohesive_term": {
+      "expected": "3B0_HOLD",
+      "observed": "TypeError"
+    },
+    "base_receipt_null": {
+      "expected": "3B0_HOLD",
+      "observed": "AttributeError"
+    },
+    "base_strict_zero": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_string_false": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_unhashable_category": {
+      "expected": "3B0_HOLD",
+      "observed": "TypeError"
+    },
+    "base_unknown_category": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "base_wrong_id": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "base_wrong_label": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "chain_prior_failed_convergence": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "chain_prior_one_receipt": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "conditional_expected_true": {
+      "conditional": true,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "control0": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS"
+    },
+    "control1": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "decimal_tie_0.95": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "decimal_tie_1.05": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "decimal_tie_1.050000001": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "only_convergence_bad": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD"
+    },
+    "sweep_Tcoh_below": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_Tcoh_subtol": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_Tcoh_tie": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_below_minus_one": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": false,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_dt_above_3": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": false,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_missing_Dcoh": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_nan_mu": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_nan_sign": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_negative_Dcoh": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_sigma_3": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_sigma_above_3": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": false
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_strict_minus_one": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_theta_360plus": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    },
+    "sweep_theta_nan": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": false,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": false,
+        "G3B1-SIGMA": false
+      },
+      "observed": "3B1_HOLD"
+    },
+    "sweep_theta_signed": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS"
+    }
+  },
+  "production_steps": 0,
+  "scope": "DEVELOPMENT_DATA_ONLY",
+  "synthetic_only": true,
+  "windows": {
+    "0.5": {
+      "W": 0.20809495321598234,
+      "analytic": 2.0,
+      "got": 2.0000000000000004
+    },
+    "1.0": {
+      "W": 0.4161899064319647,
+      "analytic": 1.441649570850616,
+      "got": 1.441649570850616
+    },
+    "2.0": {
+      "W": 0.8323798128639294,
+      "analytic": 0.720824785425308,
+      "got": 0.720824785425308
+    }
+  }
+}

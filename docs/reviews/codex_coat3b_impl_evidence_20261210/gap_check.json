@@ -1,0 +1,21 @@
+{
+  "approach_in_one_step_h": 0.003165869118066518,
+  "gap_h": 0.01,
+  "projector": {
+    "angle": 19,
+    "impulse_fraction_gt_5deg": 0.9999999999999997,
+    "local_gt_5deg": 16,
+    "n_active": 16,
+    "net_angle": 10.18894010916618,
+    "overlap_h": -0.01,
+    "relative_transverse_disp_per_step": 8.646712477110302e-09,
+    "shift_h": [
+      0.5,
+      0.0
+    ],
+    "tan_ratio": 0.1768947562572678,
+    "worst_active_local_deg": 25.161628271992505,
+    "worst_impulse_over_net": 0.010519886057810415
+  },
+  "remaining_geometric_gap_h": 0.006834130881933482
+}

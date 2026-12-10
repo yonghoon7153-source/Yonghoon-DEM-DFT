@@ -1,0 +1,22 @@
+{
+  "1": {
+    "abs_signed_diff_over_total": 0.023653779614062235,
+    "delta_storage_plus_damage": 1.9004650546312297e-08,
+    "id_res": 4.1152683597334686e-16,
+    "ledger_storage_plus_damage": 1.9004650546312297e-08,
+    "status": "COMPLETE",
+    "steps": 900,
+    "sum_abs_diff_over_variation": 0.01664365816906777,
+    "work_opposing_contact_force": 1.855511873064756e-08
+  },
+  "2": {
+    "abs_signed_diff_over_total": 0.006606777970788624,
+    "delta_storage_plus_damage": 4.473021274336257e-08,
+    "id_res": 5.808359855516164e-16,
+    "ledger_storage_plus_damage": 4.473021274336255e-08,
+    "status": "COMPLETE",
+    "steps": 1800,
+    "sum_abs_diff_over_variation": 0.00630362904007455,
+    "work_opposing_contact_force": 4.4434690159181037e-08
+  }
+}

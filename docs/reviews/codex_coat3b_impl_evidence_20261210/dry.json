@@ -1,0 +1,49 @@
+{
+  "output": {
+    "conservative_ms_per_step_36c": 159.17927777794637,
+    "contact_over_noncontact_ratio_12c": 1.1196666666680053,
+    "est_hours_36c_1x_34656": 1.53,
+    "est_hours_36c_dt2_69310": 3.06,
+    "fits_36h_budget": true,
+    "ms_per_step_12c_contact": 18.661111111133422,
+    "ms_per_step_12c_noncontact": 16.666666666666668,
+    "ms_per_step_36c_contact_probe": 142.6999999998467,
+    "ms_per_step_36c_noncontact": 142.16666666664727,
+    "n_noncontact_36c": 30,
+    "status": "DRY_BENCH_OK"
+  },
+  "probes": [
+    {
+      "I_pinch": 0.0,
+      "arm_id": "DRY_36C_NONCONTACT",
+      "ms_per_step": 142.16666666664727,
+      "pinch_dwell_completed": true,
+      "status": "COMPLETE",
+      "steps_done": 30
+    },
+    {
+      "I_pinch": 0.0,
+      "arm_id": "DRY_12C_CONTACT",
+      "ms_per_step": 16.666666666666668,
+      "pinch_dwell_completed": true,
+      "status": "COMPLETE",
+      "steps_done": 30
+    },
+    {
+      "I_pinch": 0.13586310107658386,
+      "arm_id": "DRY_12C_CONTACT",
+      "ms_per_step": 18.661111111133422,
+      "pinch_dwell_completed": true,
+      "status": "COMPLETE",
+      "steps_done": 180
+    },
+    {
+      "I_pinch": 0.0002521739696839737,
+      "arm_id": "DRY_36C_CONTACT",
+      "ms_per_step": 142.6999999998467,
+      "pinch_dwell_completed": true,
+      "status": "COMPLETE",
+      "steps_done": 30
+    }
+  ]
+}

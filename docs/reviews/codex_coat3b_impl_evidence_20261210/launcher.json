@@ -1,0 +1,102 @@
+{
+  "bang": 0,
+  "block_md5": "435bd25193ab41a0b01ab9ab2c0e65dc",
+  "code_archive_alias_in_member_contents": 3,
+  "code_archive_owner_names_nonempty": 21,
+  "generator_check": 0,
+  "local": {
+    "bad_role_bundle_rc": 0,
+    "bad_role_was_copied": true,
+    "bash_n": 0,
+    "block_rc": 0,
+    "bundle": {
+      "check_rc": 0,
+      "checks": 9,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "file_headers_with_owner_name": 10,
+      "receipt_count": 7,
+      "self_listed": false
+    },
+    "check_rc": 0,
+    "dispatch_stub_calls": 1,
+    "dry": {
+      "conservative_ms_per_step_36c": 122.9360143130733,
+      "contact_over_noncontact_ratio_12c": 1.1333996031252587,
+      "est_hours_36c_1x_34656": 1.18,
+      "est_hours_36c_dt2_69310": 2.37,
+      "fits_36h_budget": true,
+      "ms_per_step_12c_contact": 14.43617568887324,
+      "ms_per_step_12c_noncontact": 12.737057300061375,
+      "ms_per_step_36c_contact_probe": 110.01630769994033,
+      "ms_per_step_36c_noncontact": 108.46661139997498,
+      "n_noncontact_36c": 30,
+      "status": "DRY_BENCH_OK"
+    },
+    "dry_rc": 0,
+    "invalid_role_check": 2,
+    "mock_bundle_rc": 0,
+    "mock_start_without_dry_receipt_rc": 0,
+    "refusal_rc": [
+      2,
+      2,
+      2
+    ],
+    "script_matches": true,
+    "wrong_dir_bundle": {
+      "check_rc": 0,
+      "checks": 8,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "file_headers_with_owner_name": 9,
+      "receipt_count": 6,
+      "self_listed": false
+    },
+    "wrong_dir_bundle_rc": 0
+  },
+  "n_files": 21,
+  "pack_rc": 0,
+  "production_calls": 0,
+  "slurm": {
+    "bad_role_bundle_rc": 0,
+    "bad_role_was_copied": true,
+    "bash_n": 0,
+    "block_rc": 0,
+    "bundle": {
+      "check_rc": 0,
+      "checks": 9,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "file_headers_with_owner_name": 10,
+      "receipt_count": 7,
+      "self_listed": false
+    },
+    "check_rc": 0,
+    "dispatch_stub_calls": 1,
+    "duplicate_name_rc": 2,
+    "invalid_role_check": 2,
+    "job_syntax": 0,
+    "mock_bundle_rc": 0,
+    "mock_start_without_dry_receipt_rc": 0,
+    "query_failure_reaches_mock_submit_rc": 0,
+    "queue_query_failure_rc": 0,
+    "quota53_plus7_rc": 0,
+    "quota54_plus7_rc": 2,
+    "refusal_rc": [
+      2,
+      2,
+      2
+    ],
+    "script_matches": true,
+    "wrong_dir_bundle": {
+      "check_rc": 0,
+      "checks": 8,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "file_headers_with_owner_name": 9,
+      "receipt_count": 6,
+      "self_listed": false
+    },
+    "wrong_dir_bundle_rc": 0
+  }
+}

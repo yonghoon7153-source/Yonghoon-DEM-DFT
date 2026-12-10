@@ -1,0 +1,174 @@
+{
+  "centered": [
+    {
+      "angle": 0,
+      "impulse_fraction_gt_5deg": 0.00965906283554324,
+      "local_gt_5deg": 4,
+      "n_active": 19,
+      "net_angle": 4.0363977691079785e-16,
+      "overlap_h": 0.1,
+      "relative_transverse_disp_per_step": 2.4608426009323218e-24,
+      "shift_h": [
+        0,
+        0
+      ],
+      "tan_ratio": 7.044843099108808e-18,
+      "worst_active_local_deg": 23.416443093207306,
+      "worst_impulse_over_net": 0.0026314939393587296
+    },
+    {
+      "angle": 22.5,
+      "impulse_fraction_gt_5deg": 0.6101697680882602,
+      "local_gt_5deg": 9,
+      "n_active": 15,
+      "net_angle": 1.3863787857684828,
+      "overlap_h": 0.1,
+      "relative_transverse_disp_per_step": 7.06491701925557e-09,
+      "shift_h": [
+        0,
+        0
+      ],
+      "tan_ratio": 0.024194513394341855,
+      "worst_active_local_deg": 12.991331724663786,
+      "worst_impulse_over_net": 0.15402300560248805
+    },
+    {
+      "angle": 30,
+      "impulse_fraction_gt_5deg": 0.30679955252915925,
+      "local_gt_5deg": 16,
+      "n_active": 21,
+      "net_angle": 2.437404506195022,
+      "overlap_h": 0.1,
+      "relative_transverse_disp_per_step": 1.1291050000614254e-08,
+      "shift_h": [
+        0,
+        0
+      ],
+      "tan_ratio": 0.042527903903180925,
+      "worst_active_local_deg": 25.787393024903903,
+      "worst_impulse_over_net": 0.0019290480389128144
+    },
+    {
+      "angle": 45,
+      "impulse_fraction_gt_5deg": 0.10021739758178626,
+      "local_gt_5deg": 8,
+      "n_active": 25,
+      "net_angle": 7.1006668122760144e-15,
+      "overlap_h": 0.1,
+      "relative_transverse_disp_per_step": 0.0,
+      "shift_h": [
+        0,
+        0
+      ],
+      "tan_ratio": 1.239300149613066e-16,
+      "worst_active_local_deg": 37.491393507936074,
+      "worst_impulse_over_net": 2.7913458452295168e-05
+    }
+  ],
+  "normal_angle_probe": {
+    "5": {
+      "angle_err_deg": 4.999999999999992,
+      "max_err_deg": 5.0,
+      "pass": true
+    },
+    "6": {
+      "angle_err_deg": 5.999999999999965,
+      "max_err_deg": 5.0,
+      "pass": false
+    }
+  },
+  "reported": {
+    "all_dissipative": true,
+    "analytic_am_blade_ok": true,
+    "blade_analytic_err_deg": 0.0,
+    "cells": 12,
+    "max_am_analytic_err_deg": 0.0,
+    "max_impulse_normal_err_deg": 2.4374045061949174,
+    "max_mu0_sym_tan_ratio": 1.239300149613066e-16,
+    "mu0_zero_tangential_slip_ok": true,
+    "pass": true,
+    "per_angle": {
+      "0deg": {
+        "mu00": {
+          "angle_err_deg": 0.0,
+          "dke": -4.783359465866668e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 7.044843099108808e-18
+        },
+        "mu50": {
+          "angle_err_deg": 0.0,
+          "dke": -4.793770317333531e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 1.8998766187436133e-19
+        },
+        "separation_max_dv": 0.0
+      },
+      "22.5deg": {
+        "mu00": {
+          "angle_err_deg": 1.3863787857684262,
+          "dke": -4.045544337020853e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 0.024194513394341855
+        },
+        "mu50": {
+          "angle_err_deg": 0.0,
+          "dke": -4.139868714051217e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 1.1263828054829923e-16
+        },
+        "separation_max_dv": 0.0
+      },
+      "30deg": {
+        "mu00": {
+          "angle_err_deg": 2.4374045061949174,
+          "dke": -3.6760482341258107e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 0.042527903903180925
+        },
+        "mu50": {
+          "angle_err_deg": 0.0,
+          "dke": -3.726800096183139e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 1.8768421230481496e-16
+        },
+        "separation_max_dv": 0.0
+      },
+      "45deg": {
+        "mu00": {
+          "angle_err_deg": 0.0,
+          "dke": -3.762669550165233e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 1.239300149613066e-16
+        },
+        "mu50": {
+          "angle_err_deg": 0.0,
+          "dke": -3.774803161680768e-09,
+          "pass_5deg": true,
+          "tan_over_norm": 6.176655746188245e-17
+        },
+        "separation_max_dv": 0.0
+      }
+    },
+    "separation_zero_impulse_ok": true
+  },
+  "same_overlap_0_to_45_half_degree_x_five_shifts": {
+    "N": 455,
+    "net_gt_5deg": 0,
+    "worst": {
+      "angle": 21.0,
+      "impulse_fraction_gt_5deg": 0.6192780468986075,
+      "local_gt_5deg": 24,
+      "n_active": 26,
+      "net_angle": 2.8797691336788342,
+      "overlap_h": 0.1,
+      "relative_transverse_disp_per_step": 1.4304979870472064e-08,
+      "shift_h": [
+        0.5,
+        0.5
+      ],
+      "tan_ratio": 0.050240293891203935,
+      "worst_active_local_deg": 37.90846594990314,
+      "worst_impulse_over_net": 2.5843696598116988e-05
+    }
+  }
+}

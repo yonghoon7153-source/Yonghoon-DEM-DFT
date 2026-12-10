@@ -1,0 +1,68 @@
+{
+  "block": {
+    "fluctuation_decreasing": true,
+    "interface_only_rupture_ok": true,
+    "internal_empty_cells": 0,
+    "neighbor_spacing_le_2h": true,
+    "pass": true,
+    "per_grid": [
+      {
+        "bottom_ruptured_frac": 0.0,
+        "cells": 12,
+        "h": 0.005,
+        "internal_empty_cells": 0,
+        "max_neighbor_spacing_over_h": 0.5025403355306768,
+        "mean_sig_yy_over_sigma_c": 0.8611505451934812,
+        "steps": 513,
+        "stress_fluctuation_cv": 0.003943746670306817
+      },
+      {
+        "bottom_ruptured_frac": 0.0,
+        "cells": 18,
+        "h": 0.0033333333333333335,
+        "internal_empty_cells": 0,
+        "max_neighbor_spacing_over_h": 0.5025782855667238,
+        "mean_sig_yy_over_sigma_c": 0.8568643454061575,
+        "steps": 768,
+        "stress_fluctuation_cv": 0.0021228365091755796
+      },
+      {
+        "bottom_ruptured_frac": 0.0,
+        "cells": 24,
+        "h": 0.0025,
+        "internal_empty_cells": 0,
+        "max_neighbor_spacing_over_h": 0.5025857859511484,
+        "mean_sig_yy_over_sigma_c": 0.855935620970425,
+        "steps": 1025,
+        "stress_fluctuation_cv": 0.0018495255270318603
+      }
+    ],
+    "rupture_check": {
+      "bottom_ruptured_frac": 1.0,
+      "cells": 12,
+      "h": 0.005,
+      "internal_empty_cells": 0,
+      "max_neighbor_spacing_over_h": 0.5035346105254912,
+      "mean_sig_yy_over_sigma_c": 0.6145593522209507,
+      "steps": 456,
+      "stress_fluctuation_cv": 0.5299976723379756
+    }
+  },
+  "equal_stencil": {
+    "prescribed_impulse": -0.004,
+    "self_stiffness_fraction": 0.5,
+    "sum_impulse": -0.004,
+    "velocity_increment": [
+      -0.002,
+      -0.002
+    ]
+  },
+  "one_hole": {
+    "actual": 1,
+    "seen": 1
+  },
+  "two_adjacent_holes": {
+    "actual": 2,
+    "seen": 0
+  }
+}

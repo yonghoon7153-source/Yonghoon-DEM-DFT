@@ -1,0 +1,140 @@
+{
+  "request_id": "COAT3B-IMPL-1210",
+  "reviewer": "CODEX",
+  "target_commit": "dca0028740809338d06d42de9f58cc3b9f031b96",
+  "source_commit": "9520abb86fd240bf61cd41737e7559a2abd93666",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "tree": "603fa188838469f697c7686941a6ba148ff7ac98",
+  "verdict": "HOLD",
+  "stage3b0_launch": "HOLD",
+  "stage3b1_entry": "HOLD",
+  "dry_bench_only": "CONDITIONAL_GO_LOCAL_DIAGNOSTIC_ONLY",
+  "independence_note": "실무 = AGY 실무 창 (AGY_HANDOFF-1209_practice_14.zip) · 반박 = Codex 독립 리뷰 창 (다른 모델·독립 환경)",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "unchanged": [
+    "3A0_HOLD (NOT_MET)",
+    "3A1_PASS",
+    "3A1_SUPP_HOLD"
+  ],
+  "answers": {
+    "I1": "PASS. 84/84 patches, 467/467 files, 10 locked sources, 3 data trees, 3 records. 87/87 tests. Stage 2C vs 3B CSV byte-identical for 100 steps.",
+    "I2": "HOLD. Oblique transverse motion and non-independent cohesive work checks. 3-grid block CV decreases.",
+    "I3": "Isolation and transfer reproduced. Receipt validation remains open.",
+    "I4": "HOLD. Synthetic incomplete baseline passed. 3B0_HOLD followed by 3B1_PASS reproduced.",
+    "I5": "Normal mock checks pass. Queue failure, incomplete return and metadata exposure reproduced.",
+    "I6": "Diagnostic dry timing only. No production launch or downstream entry."
+  },
+  "findings": [
+    {
+      "id": "IM-01",
+      "priority": "P1",
+      "scope": "3B-0·1",
+      "issue": "무마찰 사선 접근에서 접선 이동이 발생해도 통과",
+      "evidence": "normal.json",
+      "location": "508–542",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-02",
+      "priority": "P1",
+      "scope": "3B-0·1",
+      "issue": "불완전한 팔 재사용 및 잘못된 이탈·분리 기록 수용",
+      "evidence": "gate_probe.json, exit_probe.json",
+      "location": "962–971, 1623–1632, 1889–2026, 2362–2369",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-03",
+      "priority": "P1",
+      "scope": "3B-0·1",
+      "issue": "등록 잔차 분모·엄격한 0 조건 불일치 및 장부 검증 우회",
+      "evidence": "gate_probe.json, work.json",
+      "location": "1037–1042, 1328–1333, 1874–1886",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-04",
+      "priority": "P1",
+      "scope": "3B-0·1",
+      "issue": "DWELL 끝 접촉 길이 대신 후반 누적값 사용 및 판정 경계 오류",
+      "evidence": "gate_probe.json",
+      "location": "1362–1374, 1455–1467, 2034–2040",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-05",
+      "priority": "P1",
+      "scope": "3B-0",
+      "issue": "실패한 건식 측정·대기열 조회를 정상으로 판정하고 불완전한 반환물 발행",
+      "evidence": "launcher.json, gate_probe.json",
+      "location": "2278–2336, s3b0_run.sh 113–137, 368–422",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-06",
+      "priority": "P1",
+      "scope": "3B-1",
+      "issue": "선행 3B0_HOLD에도 다음 단계 실행 경로 및 PASS 허용",
+      "evidence": "gate_probe.json",
+      "location": "2112–2117, 2492–2509",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-07",
+      "priority": "P1",
+      "scope": "3B-1",
+      "issue": "점착력 전달을 제거한 반례가 활성 장부 검사를 통과",
+      "evidence": "work.json, pull.json",
+      "location": "1157–1168, 1291–1297",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-08",
+      "priority": "P2",
+      "scope": "3B-1",
+      "issue": "빈 셀 진단의 인접 공극 누락과 측정 시점 한계",
+      "evidence": "block.json",
+      "location": "343–365, 648–659, 1405",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-09",
+      "priority": "P2",
+      "scope": "3B-0",
+      "issue": "배포·반환 압축본의 식별 정보 및 역할 검증 공백",
+      "evidence": "launcher.json, locks.json",
+      "location": "s3b0_run.sh 368–422, make_coating_stage3b0_block.py tf.add",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-10",
+      "priority": "P2",
+      "scope": "3B-0·1",
+      "issue": "말단 이탈 처리 순서와 개별 노드 최소 반력의 관측 범위",
+      "evidence": "exit_probe.json",
+      "location": "1200–1229, 1375–1423",
+      "status": "OPEN"
+    },
+    {
+      "id": "IM-11",
+      "priority": "P3",
+      "scope": "문서",
+      "issue": "인장 블록 최대 간격 표기 정정",
+      "evidence": "block.json",
+      "location": "요청서 §0",
+      "status": "OPEN"
+    }
+  ],
+  "not_verified": [
+    "C3-11 dimensional conversion",
+    "Production outcomes and field wall time",
+    "Physical validation of coupled cohesive dynamics",
+    "Restricted data excluded"
+  ],
+  "production_runs": 0,
+  "remote_connections": 0,
+  "pushes": 0
+}

@@ -1,0 +1,502 @@
+test_T01_adhesion_noop_7disk_50step_bit_exact (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T01_adhesion_noop_7disk_50step_bit_exact) ... ok
+test_T02_ledger_free_translation_and_short_breathing (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T02_ledger_free_translation_and_short_breathing) ... ok
+test_T03_overlapping_static_disk_zero_ke (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T03_overlapping_static_disk_zero_ke) ... ok
+test_T04_gc_judge_c3_13_and_synthetics (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T04_gc_judge_c3_13_and_synthetics) ... ok
+test_T05_reaction_nodes_per_call_and_zero_theta (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T05_reaction_nodes_per_call_and_zero_theta) ... ok
+test_T06_synthetic_separation_and_domain_exit (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T06_synthetic_separation_and_domain_exit) ... ok
+test_T07_and_T13_ledger_and_obs_p2g_state_invariance (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T07_and_T13_ledger_and_obs_p2g_state_invariance) ... ok
+test_T08_ledger_identity_arm_A_12c_50steps (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T08_ledger_identity_arm_A_12c_50steps) ... ok
+test_T09_seeding_r3_geometry_and_lattice_conditions (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T09_seeding_r3_geometry_and_lattice_conditions) ... ok
+test_T10_gc_floor_and_lc_jn_models (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T10_gc_floor_and_lc_jn_models) ... ok
+test_T11_blade_impulse_sign_and_flipped_catch (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T11_blade_impulse_sign_and_flipped_catch) ... ok
+test_T12_e0_first_transfer_exact_c0 (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T12_e0_first_transfer_exact_c0) ... ok
+test_T14_ge0_all_windows_r3_and_p3_01 (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T14_ge0_all_windows_r3_and_p3_01) ... ok
+test_T15_ge0_fft_period (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T15_ge0_fft_period) ... ok
+test_T16_gl_per_subprojection_catches_hidden_injection (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T16_gl_per_subprojection_catches_hidden_injection) ... ok
+test_T17_gtheta_tail_window_cases (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T17_gtheta_tail_window_cases) ... ok
+test_T18_delta_eq_bins_and_end_trim_cap (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T18_delta_eq_bins_and_end_trim_cap) ... ok
+test_T19_blade_position_exact_dwell_face_and_drift_catch (scripts.test_coating_mpm_stage3a.TestCoatingStage3A0.test_T19_blade_position_exact_dwell_face_and_drift_catch) ... ok
+test_A05_particle_am_zero_penetration_and_energy_non_increase (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A05_particle_am_zero_penetration_and_energy_non_increase) ... ok
+test_A06_default_legacy_node_bit_exact_and_particle_am_ledger_and_gb (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A06_default_legacy_node_bit_exact_and_particle_am_ledger_and_gb) ... ok
+test_A07_contact_cal_6arm_specs (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A07_contact_cal_6arm_specs) ... ok
+test_A08_p2_01_gc1_rejects_huge_first_step_jump_and_flags_sat_only (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A08_p2_01_gc1_rejects_huge_first_step_jump_and_flags_sat_only) ... ok
+test_A09_p2_02_ge0_e01_checks_e0_max_pi_id_res_and_odt_decay (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A09_p2_02_ge0_e01_checks_e0_max_pi_id_res_and_odt_decay) ... ok
+test_A10_p2_04_mu00_fail_routes_to_hold_and_gs1_1b_fallback_verdict (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A10_p2_04_mu00_fail_routes_to_hold_and_gs1_1b_fallback_verdict) ... ok
+test_A11_p2_04_contact_cal_requires_all_complete_and_cli_quarantine_refusal (scripts.test_coating_stage3a0_amendment_and_contact.TestParticleAMContactCalibration.test_A11_p2_04_contact_cal_requires_all_complete_and_cli_quarantine_refusal) ... ok
+test_A01_gc1_preserves_c3_13_counterexamples_and_passes_superconvergent_grid (scripts.test_coating_stage3a0_amendment_and_contact.TestStage3A0PostHocAmendment.test_A01_gc1_preserves_c3_13_counterexamples_and_passes_superconvergent_grid) ... ok
+test_A02_gs1_oh_convergent_branch_and_mu00_stays_offset (scripts.test_coating_stage3a0_amendment_and_contact.TestStage3A0PostHocAmendment.test_A02_gs1_oh_convergent_branch_and_mu00_stays_offset) ... ok
+test_A03_ge0_e01_posthoc_rules_and_rejections (scripts.test_coating_stage3a0_amendment_and_contact.TestStage3A0PostHocAmendment.test_A03_ge0_e01_posthoc_rules_and_rejections) ... ok
+test_A04_full_40run_posthoc_preserves_r3_hold_and_flags_contact_cal (scripts.test_coating_stage3a0_amendment_and_contact.TestStage3A0PostHocAmendment.test_A04_full_40run_posthoc_preserves_r3_hold_and_flags_contact_cal) ... ok
+test_IMPL2_hardening_P2_01_P2_02_P3_01_P3_02 (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_IMPL2_hardening_P2_01_P2_02_P3_01_P3_02)
+COAT3A1-IMPL2 P2-01..02 & P3-01..02: W0 missing/None JSON safety, 11-arm spec & cache checks, cat mono, NaN guards. ... [SKIP-VERIFIED] CACHE_GUARD_TEST status=COMPLETE
+[START] CACHE_GUARD_TEST (TEST c=12 mu=0.0)
+[DONE] CACHE_GUARD_TEST status=TIME_LIMIT steps=1 elapsed=0.0s
+[START] CACHE_GUARD_TEST (TEST c=18 mu=0.5)
+[DONE] CACHE_GUARD_TEST status=TIME_LIMIT steps=1 elapsed=0.0s
+ok
+test_P1_01_and_P1_02_worker_wad0_json_and_sigma_c_forwarding (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_P1_01_and_P1_02_worker_wad0_json_and_sigma_c_forwarding)
+COAT3A1-IMPL-P1-01 & P1-02: _run_one_worker writes valid JSON for w_ad=0 and forwards sigma_c accurately. ... [START] TEST_W0_12C (PRIMARY_SWEEP c=12 mu=0.5)
+[DONE] TEST_W0_12C status=COMPLETE steps=20 elapsed=0.0s
+[START] TEST_SC10_12C (SIGMA_C_PAIR c=12 mu=0.5)
+[DONE] TEST_SC10_12C status=COMPLETE steps=20 elapsed=0.1s
+ok
+test_P1_03_and_P2_03_full_cycle_12c_hold_free_theta_react_and_release_blade (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_P1_03_and_P2_03_full_cycle_12c_hold_free_theta_react_and_release_blade)
+COAT3A1-IMPL-P1-03 & P2-03: full-cycle 12c (PINCH->DWELL->RELEASE->HOLD_FREE) records HOLD_FREE theta_react and min_j_bn>=0. ... ok
+test_P2_01_pure_tension_attached_not_separated (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_P2_01_pure_tension_attached_not_separated)
+COAT3A1-IMPL-P2-01: pure-tension cohesive attachment (am_jn_sum==0, active_coh_particles>0) must stay ATTACHED. ... ok
+test_P2_02_gate_gl_adhesion_and_stage3a1_suite_evaluator (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_P2_02_gate_gl_adhesion_and_stage3a1_suite_evaluator)
+COAT3A1-IMPL-P2-02: evaluate_gate_gl enforces d_coh_sign_ok/id_res; evaluate_stage3a1_suite evaluates all 5 gates. ... ok
+test_P3_01_and_P3_02_input_guards_and_provenance_hashes (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_P3_01_and_P3_02_input_guards_and_provenance_hashes)
+COAT3A1-IMPL-P3-01 & P3-02: explicit ValueError on invalid sigma_c/w_ad and updated CODE_FILES_TO_HASH/prereg. ... ok
+test_R2_P3_02_defensive_guards_and_stage3a1_specs (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_R2_P3_02_defensive_guards_and_stage3a1_specs)
+COAT3A1-R2-P3-02: --check-contact-cal quarantine tag, missing-key HOLD, and 11-arm Stage 3A-1 specs. ... ok
+test_T_AD1_wad_zero_bit_exact_active_contact (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD1_wad_zero_bit_exact_active_contact)
+T_AD1: W_ad = 0 must remain bit-exact no-op on active-contact 12c MU50 600 steps. ... ok
+test_T_AD2_1dof_pulloff_nsub_and_counterexample (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD2_1dof_pulloff_nsub_and_counterexample)
+T_AD2 + COAT3A1-R2-P2-01: symplectic Euler KE-work/trapezoidal <= 1% at dt_eff, > 1% at n_sub=1 worst cases. ... ok
+test_T_AD3_partial_damage_unload_reload_monotonic (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD3_partial_damage_unload_reload_monotonic)
+T_AD3: partial-damage unload-reload cycle enforces Delta D_p >= 0, D_coh >= 0, no healing, zero energy creation. ... ok
+test_T_AD4_active_contact_single_disk_extended_ledger (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD4_active_contact_single_disk_extended_ledger)
+T_AD4: active-contact W_ad > 0 run asserts active_coh_particles > 0, (E_coh or D_coh) > 0, id_res <= 1e-12, sum_pos == 0. ... ok
+test_T_AD5_boundary_set_4neighbor_and_area_conservation (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD5_boundary_set_4neighbor_and_area_conservation)
+T_AD5: 4-neighbor integer boundary set yields N_dOmega0 = 100/132/200 and sum(A_p) == 2*pi*R_SE. ... ok
+test_T_AD6_blade_se_adhesion_strictly_zero (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD6_blade_se_adhesion_strictly_zero)
+T_AD6: blade-SE contact remains strictly unilateral (j_bn >= 0 on every step, even with W_ad > 0). ... ok
+test_T_AD7_uncontacted_boundary_particles_zero_attraction (scripts.test_coating_stage3a1_adhesion.TestCoatingStage3A1Adhesion.test_T_AD7_uncontacted_boundary_particles_zero_attraction)
+T_AD7 + COAT3A1-R2-P3-01: uncontacted boundary particles with 0 < delta_p < delta_c receive strictly T_n == 0. ... ok
+test_01_generator_check_and_hygiene (scripts.test_coating_stage3a1_redacted_block.TestCoatingStage3A1redactedBlock.test_01_generator_check_and_hygiene)
+Generator --check passes, 18 pins match repo, and zero CRLF/bang/private leaks. ... ok
+test_02_isolated_code_tgz_check_refuse_and_bundle (scripts.test_coating_stage3a1_redacted_block.TestCoatingStage3A1redactedBlock.test_02_isolated_code_tgz_check_refuse_and_bundle)
+End-to-end sandbox test of --make-code-tgz, check, start refusal, status, and sanitized bundle. ... ok
+test_01_locked_stage3a_solver_unmodified (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_01_locked_stage3a_solver_unmodified) ... ok
+test_02_supp_3arm_specs_exact (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_02_supp_3arm_specs_exact) ... ok
+test_03_eval_supp_pass_and_json_safe (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_03_eval_supp_pass_and_json_safe) ... ok
+test_04_eval_supp_fail_closed_mutations (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_04_eval_supp_fail_closed_mutations) ... ok
+test_05_redacted_supp_block_check_and_bundle_sha256sum_c (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_05_redacted_supp_block_check_and_bundle_sha256sum_c)
+Closes COAT3A1-RES-P3-02 (no self-hash in SHA256SUMS.txt + sha256sum -c PASS) and P3-03 (os_cpu_count). ... ok
+test_06_eval_supp_hardening_nan_none_invalid_cat_and_standalone_ledger (scripts.test_coating_stage3a1_supp.TestStage3A1Supp.test_06_eval_supp_hardening_nan_none_invalid_cat_and_standalone_ledger)
+Tests-first hardening for SUPP3B-A-P2-01, SUPP3B-A-P2-02, SUPP3B-A-P3-01. ... ok
+test_32_arm_matrix_balanced (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_32_arm_matrix_balanced) ... ok
+test_3a_c01_resume_valid_legacy_and_tampered_result (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_3a_c01_resume_valid_legacy_and_tampered_result) ... CHECK_OK redacted_block.txt md5=97ce8a70c8054d947b4b5afe240496e2 pins=18
+OK packed stage3a1_code.tgz (206950 B, 18 files) sha256=c269bd10feba57b03a6b07a6ffa1094beb829bf45513e4389d88c40741fc3070
+[SKIP-CKPT] ARM_OK
+[SKIP-CKPT] ARM_OK
+[SKIP-CKPT] ARM_RECOVER
+ok
+test_integer_cell_xshift_exact_parity (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_integer_cell_xshift_exact_parity) ... ok
+test_live_2step_smoke_S_and_F_on_s202 (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_live_2step_smoke_S_and_F_on_s202) ... ok
+test_r2_c01_end_to_end_run_all_and_s303_wide_twice_valid_partial_corrupt (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_r2_c01_end_to_end_run_all_and_s303_wide_twice_valid_partial_corrupt)
+R2-C01/C02/3B-C04: Real main(RUN_ALL) & main(RUN_S303_WIDE) reject tampered summaries & recover partial/corrupt dirs. ... [SKIP-CKPT] CLUST7_F_SHEAR_MU00_S101
+[DONE] CLUST7_F_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S101
+[DONE] CLUST7_S_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S101
+[DONE] CLUST7_F_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S101
+[DONE] CLUST7_S_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S202
+[DONE] CLUST7_F_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S202
+[DONE] CLUST7_S_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S202
+[DONE] CLUST7_F_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S202
+[DONE] CLUST7_S_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S202
+[DONE] CLUST7_F_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S202
+[DONE] CLUST7_S_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S303
+[DONE] CLUST7_F_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303
+[DONE] CLUST7_S_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S303
+[DONE] CLUST7_F_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S303
+[DONE] CLUST7_S_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S303
+[DONE] CLUST7_F_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S303
+[DONE] CLUST7_S_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S101
+[DONE] CLUST7_F_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S101
+[DONE] CLUST7_S_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S101
+[DONE] CLUST7_F_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S101
+[DONE] CLUST7_S_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S202
+[DONE] CLUST7_F_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S202
+[DONE] CLUST7_S_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S202
+[DONE] CLUST7_F_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S202
+[DONE] CLUST7_S_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S202
+[DONE] CLUST7_F_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S202
+[DONE] CLUST7_S_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S303
+[DONE] CLUST7_F_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S303
+[DONE] CLUST7_S_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S303
+[DONE] CLUST7_F_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S303
+[DONE] CLUST7_S_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S303
+[DONE] CLUST7_F_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S303
+[DONE] CLUST7_S_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[ALL STAGE 2B COMPLETE] 32/32 arms in 1.12s | QC={'n_arms': 32, 'n_complete': 32, 'n_domain_exit': 0, 'domain_exit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S101
+[DONE] CLUST7_F_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S101
+[DONE] CLUST7_S_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S101
+[DONE] CLUST7_F_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S101
+[DONE] CLUST7_S_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S202
+[DONE] CLUST7_F_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S202
+[DONE] CLUST7_S_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S202
+[DONE] CLUST7_F_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S202
+[DONE] CLUST7_S_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S202
+[DONE] CLUST7_F_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S202
+[DONE] CLUST7_S_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S303
+[DONE] CLUST7_F_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303
+[DONE] CLUST7_S_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S303
+[DONE] CLUST7_F_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S303
+[DONE] CLUST7_S_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S303
+[DONE] CLUST7_F_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S303
+[DONE] CLUST7_S_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S101
+[DONE] CLUST7_F_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S101
+[DONE] CLUST7_S_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S101
+[DONE] CLUST7_F_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S101
+[DONE] CLUST7_S_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S202
+[DONE] CLUST7_F_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S202
+[DONE] CLUST7_S_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S202
+[DONE] CLUST7_F_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S202
+[DONE] CLUST7_S_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S202
+[DONE] CLUST7_F_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S202
+[DONE] CLUST7_S_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S303
+[DONE] CLUST7_F_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S303
+[DONE] CLUST7_S_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S303
+[DONE] CLUST7_F_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S303
+[DONE] CLUST7_S_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S303
+[DONE] CLUST7_F_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S303
+[DONE] CLUST7_S_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[REUSE-SUMMARY] stage2b_summary.json already verified for 32/32 arms
+[ALL STAGE 2B COMPLETE] 32/32 arms in 1.02s | QC={'n_arms': 32, 'n_complete': 32, 'n_domain_exit': 0, 'domain_exit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S101
+[DONE] CLUST7_F_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S101
+[DONE] CLUST7_S_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S101
+[DONE] CLUST7_F_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S101
+[DONE] CLUST7_S_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S202
+[DONE] CLUST7_F_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S202
+[DONE] CLUST7_S_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S202
+[DONE] CLUST7_F_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S202
+[DONE] CLUST7_S_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S202
+[DONE] CLUST7_F_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S202
+[DONE] CLUST7_S_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S303
+[DONE] CLUST7_F_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303
+[DONE] CLUST7_S_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S303
+[DONE] CLUST7_F_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S303
+[DONE] CLUST7_S_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S303
+[DONE] CLUST7_F_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S303
+[DONE] CLUST7_S_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S101
+[DONE] CLUST7_F_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S101
+[DONE] CLUST7_S_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S101
+[DONE] CLUST7_F_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S101
+[DONE] CLUST7_S_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S202
+[DONE] CLUST7_F_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S202
+[DONE] CLUST7_S_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S202
+[DONE] CLUST7_F_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S202
+[DONE] CLUST7_S_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S202
+[DONE] CLUST7_F_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S202
+[DONE] CLUST7_S_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S303
+[DONE] CLUST7_F_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S303
+[DONE] CLUST7_S_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S303
+[DONE] CLUST7_F_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S303
+[DONE] CLUST7_S_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S303
+[DONE] CLUST7_F_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S303
+[DONE] CLUST7_S_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[ALL STAGE 2B COMPLETE] 32/32 arms in 0.99s | QC={'n_arms': 32, 'n_complete': 32, 'n_domain_exit': 0, 'domain_exit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[DONE] CLUST7_F_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[DONE] CLUST7_S_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[DONE] CLUST7_F_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[DONE] CLUST7_S_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S202
+[DONE] CLUST7_F_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S202
+[DONE] CLUST7_S_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S202
+[DONE] CLUST7_F_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S202
+[DONE] CLUST7_S_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S202
+[DONE] CLUST7_F_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S202
+[DONE] CLUST7_S_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S303
+[DONE] CLUST7_F_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303
+[DONE] CLUST7_S_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S303
+[DONE] CLUST7_F_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S303
+[DONE] CLUST7_S_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S303
+[DONE] CLUST7_F_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S303
+[DONE] CLUST7_S_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S101
+[DONE] CLUST7_F_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S101
+[DONE] CLUST7_S_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S101
+[DONE] CLUST7_F_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S101
+[DONE] CLUST7_S_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S202
+[DONE] CLUST7_F_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S202
+[DONE] CLUST7_S_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S202
+[DONE] CLUST7_F_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S202
+[DONE] CLUST7_S_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S202
+[DONE] CLUST7_F_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S202
+[DONE] CLUST7_S_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S303
+[DONE] CLUST7_F_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S303
+[DONE] CLUST7_S_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S303
+[DONE] CLUST7_F_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S303
+[DONE] CLUST7_S_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S303
+[DONE] CLUST7_F_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S303
+[DONE] CLUST7_S_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[ALL STAGE 2B COMPLETE] 32/32 arms in 1.11s | QC={'n_arms': 32, 'n_complete': 32, 'n_domain_exit': 0, 'domain_exit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S101
+[DONE] CLUST7_F_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S101
+[DONE] CLUST7_S_SHEAR_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S101
+[DONE] CLUST7_F_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S101
+[DONE] CLUST7_S_SHEAR_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.065 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S202
+[DONE] CLUST7_F_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S202
+[DONE] CLUST7_S_SHEAR_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S202
+[DONE] CLUST7_F_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S202
+[DONE] CLUST7_S_SHEAR_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S202
+[DONE] CLUST7_F_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S202
+[DONE] CLUST7_S_SHEAR_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU00_S303
+[DONE] CLUST7_F_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303
+[DONE] CLUST7_S_SHEAR_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU25_S303
+[DONE] CLUST7_F_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU25_S303
+[DONE] CLUST7_S_SHEAR_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_SHEAR_MU50_S303
+[DONE] CLUST7_F_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_SHEAR_MU50_S303
+[DONE] CLUST7_S_SHEAR_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S101
+[DONE] CLUST7_F_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S101
+[DONE] CLUST7_S_NORM_MU00_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S101
+[DONE] CLUST7_F_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S101
+[DONE] CLUST7_S_NORM_MU25_S101 [COMPLETE]: cov@Pmax=27.5 cov_end=27.5 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S202
+[DONE] CLUST7_F_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S202
+[DONE] CLUST7_S_NORM_MU00_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S202
+[DONE] CLUST7_F_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S202
+[DONE] CLUST7_S_NORM_MU25_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S202
+[DONE] CLUST7_F_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S202
+[DONE] CLUST7_S_NORM_MU50_S202 [COMPLETE]: cov@Pmax=25.0 cov_end=25.0 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU00_S303
+[DONE] CLUST7_F_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU00_S303
+[DONE] CLUST7_S_NORM_MU00_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU25_S303
+[DONE] CLUST7_F_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU25_S303
+[DONE] CLUST7_S_NORM_MU25_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_F_NORM_MU50_S303
+[DONE] CLUST7_F_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[SKIP-CKPT] CLUST7_S_NORM_MU50_S303
+[DONE] CLUST7_S_NORM_MU50_S303 [COMPLETE]: cov@Pmax=26.1 cov_end=26.1 touch=2/7 p_pk=0.250 gr_AR=1.000 flat=0.00% nf=0 wall=0.0s
+[REUSE-SUMMARY] stage2b_summary.json already verified for 32/32 arms
+[ALL STAGE 2B COMPLETE] 32/32 arms in 0.98s | QC={'n_arms': 32, 'n_complete': 32, 'n_domain_exit': 0, 'domain_exit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30
+[REUSE-SUMMARY] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30_summary.json already verified
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30
+[REUSE-SUMMARY] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30_summary.json already verified
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+[SKIP-CKPT] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30
+[REUSE-SUMMARY] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30_summary.json already verified
+[S303 WIDE DONE] CLUST7_S_SHEAR_MU00_S303_XSHIFT-30: status=COMPLETE steps=3 p_pk=0.001085
+ok
+test_r3c_c02_c04_type_equality_and_pre_rename_recovery (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_r3c_c02_c04_type_equality_and_pre_rename_recovery)
+Round 3C counterexamples: R2-C02 rigid translation, 3B-C04 equal-sum phase split, 3C-C01a JSON types, 3C-C03a pre-rename recovery. ... ok
+test_r3d_missing_fields_domain_exit_shift_and_frozen_blade_travel (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_r3d_missing_fields_domain_exit_shift_and_frozen_blade_travel)
+Round 3D R2-C02 & 3B-C04 counterexamples: missing endpoint/travel fields, frozen y_blade, and DOMAIN_EXIT NPZ x-shift. ... ok
+test_r3e_c01_per_row_blade_xy_trajectory_rejects_single_step_and_midphase_tamper (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_r3e_c01_per_row_blade_xy_trajectory_rejects_single_step_and_midphase_tamper)
+Round 3E 3B-C04 (3E-C01): reject single-row x reset in RELEASE, y shift in SHEAR/RELEASE, and peak-load y tamper. ... ok
+test_r4a_summary_invariants_and_resume_guard (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_r4a_summary_invariants_and_resume_guard) ... ok
+test_seeded_geometry_strict_non_overlap_and_parity (scripts.test_coating_mpm_cluster_stage2b.TestCoatingClusterStage2B.test_seeded_geometry_strict_non_overlap_and_parity) ... ok
+test_01_matrix_and_b01_b02_geometry_path_locks (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_01_matrix_and_b01_b02_geometry_path_locks) ... ok
+test_02_exact_continuous_window_supremum_s2c02_and_common_interval (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_02_exact_continuous_window_supremum_s2c02_and_common_interval) ... ok
+test_03_legacy_stage2b_parity_dt1_g200 (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_03_legacy_stage2b_parity_dt1_g200) ... ok
+test_04_live_smoke_stage2c_exact_and_check_only_cli (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_04_live_smoke_stage2c_exact_and_check_only_cli) ... ok
+test_05_evaluator_qb3_s2c01_s2c05_and_free_residual_gating (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_05_evaluator_qb3_s2c01_s2c05_and_free_residual_gating) ... ok
+test_06_x01_negative_resume_and_s2c03_full_field_tamper_rejection (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_06_x01_negative_resume_and_s2c03_full_field_tamper_rejection) ... ok
+test_07_crash_recovery_s2c04_two_process_lock_and_r5_short_override_guard (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_07_crash_recovery_s2c04_two_process_lock_and_r5_short_override_guard) ... ERROR: active Stage 2C lock held at <path>
+ERROR: active Stage 2C lock held at <path>
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+ok
+test_08_end_to_end_run_all_twice_summary_tamper_and_r4_tar_conflicts (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_08_end_to_end_run_all_twice_summary_tamper_and_r4_tar_conflicts) ... [ALL STAGE 2C FINISHED] 36/36 arms in 0.1s | QC={'n_arms_planned': 36, 'n_arms_verified': 36, 'n_complete': 36, 'n_domain_exit': 0, 'n_time_limit': 0, 'domain_exit_arms': [], 'time_limit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[REUSE-SUMMARY] stage2c_summary.json already verified for 36/36 arms
+[ALL STAGE 2C FINISHED] 36/36 arms in 0.09s | QC={'n_arms_planned': 36, 'n_arms_verified': 36, 'n_complete': 36, 'n_domain_exit': 0, 'n_time_limit': 0, 'domain_exit_arms': [], 'time_limit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+[ALL STAGE 2C FINISHED] 36/36 arms in 0.1s | QC={'n_arms_planned': 36, 'n_arms_verified': 36, 'n_complete': 36, 'n_domain_exit': 0, 'n_time_limit': 0, 'domain_exit_arms': [], 'time_limit_arms': [], 'total_dup_steps': 0, 'total_nonfinite': 0, 'min_blade_n_over_sy': 0.0, 'min_am_n_over_sy': 0.0}
+ERROR: --analysis-out cannot target stage2c_summary.json
+ERROR: Stage 2B archive verification failed: conflicting duplicate archive path in <path> arm/result.json
+ERROR: Stage 2B archive verification failed: conflicting duplicate archive path in <path> arm/result.json
+ERROR: Stage 2B archive verification failed: conflicting duplicate Stage 2B arm_id across paths/archives: CLUST7_F_SHEAR_MU50_S202
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+[ANALYZE_ONLY OK] verified=36/36 missing_or_invalid=0 -> <path>
+[ANALYZE_ONLY OK] verified=36/36 missing_or_invalid=0 -> <path>
+ok
+test_09_codex_r1_exact_public_cli_replays (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_09_codex_r1_exact_public_cli_replays)
+Exact end-to-end public ANALYZE_ONLY CLI replays of Codex R1 S2C-01 & S2C-03 counterexamples. ... [ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+[ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+[ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+ok
+test_10_codex_r2_exact_replays_r2_01_and_r2_02 (scripts.test_coating_mpm_cluster_stage2c.TestCoatingClusterStage2C.test_10_codex_r2_exact_replays_r2_01_and_r2_02)
+Exact public-CLI & resume replays of Codex R2 findings R2-01 (S2C-03) and R2-02 (S2C-06). ... [ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=0/36 missing_or_invalid=36 -> <path>
+[ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+[ANALYZE_ONLY OK] verified=1/36 missing_or_invalid=35 -> <path>
+ERROR: Stage 2B archive verification failed: Stage 2B trace whole-trace peak (0.35) mismatches result.json (0.8) in <path>
+ok
+test_pinned_sources_and_7disk_zero_overlap (scripts.test_coating_mpm_cluster_pilot.TestCoatingMPMClusterPilot.test_pinned_sources_and_7disk_zero_overlap) ... ok
+test_smoke_s_and_f_cluster_wiring (scripts.test_coating_mpm_cluster_pilot.TestCoatingMPMClusterPilot.test_smoke_s_and_f_cluster_wiring) ... ok
+test_a_prime_0_exact_momentum_energy_and_bilateral_control (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_a_prime_0_exact_momentum_energy_and_bilateral_control) ... ok
+test_axis_a_max_load_arc_strictly_distinct_from_whole_trace_max (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_axis_a_max_load_arc_strictly_distinct_from_whole_trace_max)
+CT16-G02: verify Axis A distinguishes theta_cov@Pmax from whole-trace max arc. ... ok
+test_pinned_sources_unchanged (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_pinned_sources_unchanged) ... ok
+test_shape_pca_exact_circle_and_ellipse (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_shape_pca_exact_circle_and_ellipse) ... ok
+test_smoke_impact_and_pinch_shear_wiring (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_smoke_impact_and_pinch_shear_wiring) ... ok
+test_unilateral_top_blade_zero_tension_on_lift (scripts.test_coating_mpm_impact_pilot.TestCoatingMPMImpactPilot.test_unilateral_top_blade_zero_tension_on_lift) ... ok
+test_T_3B1_stage2c_F_12c_100step_bit_exact_regression (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B1_stage2c_F_12c_100step_bit_exact_regression)
+T_3B1: Stage 3B W_ad=0 kernel in Stage 2C compat mode matches Stage 2C F 12c 100 steps bit-exactly. ... ok
+test_T_3B2_7disk_independent_boundaries_and_zero_initial_halo (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B2_7disk_independent_boundaries_and_zero_initial_halo)
+T_3B2: 7-disk independent dOmega_0,d areas, zero AM/blade t=0 halo, exact phi_b=0 & per-phase steps. ... ok
+test_T_3B3_active_contact_ledger_and_C307_3_5_and_3_6 (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B3_active_contact_ledger_and_C307_3_5_and_3_6)
+T_3B3 (Codex V2-B01): 7-disk W_ad>0 ledger + C3-07 §3-5 tensile stability + §3-6 SE-SE friction normals. ... ok
+test_T_3B4_theta_react_total_gap_exclusion_circular_seam_and_3cat (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B4_theta_react_total_gap_exclusion_circular_seam_and_3cat)
+T_3B4: empty-arc exclusion, circular +-180 deg seam merge, 3-category sum=7, pure-tension & 1-pt ATTACHED. ... ok
+test_T_3B5_specs_nsub_and_evaluators_fail_closed (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B5_specs_nsub_and_evaluators_fail_closed)
+T_3B5: 3B-0 (7 arms) & 3B-1 (9 arms, max n_sub=2) specs, L&NEG&C gating, denominator, NaN/None/tol checks. ... ok
+test_T_3B6_stage3b0_block_hygiene_sha256sum_c_and_deidentified_env (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B6_stage3b0_block_hygiene_sha256sum_c_and_deidentified_env)
+T_3B6 (P3-02/P3-03/V2-A02): Stage 3B-0 run block check, zero host aliases, sha256sum -c 100% PASS. ... ok
+test_T_3B7_partial_domain_exit_disk_isolation_and_e_exit_ledger (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B7_partial_domain_exit_disk_isolation_and_e_exit_ledger)
+T_3B7 (SUPP3B-B-P1-04 & Codex V2-B03): RELEASE partial exit isolates 1 disk with exact E_exit (no affine double-count); PINCH exit aborts. ... ok
+test_T_3B8_locked_upstream_sources_unmodified (scripts.test_coating_mpm_stage3b.TestCoatingStage3B.test_T_3B8_locked_upstream_sources_unmodified)
+All 7 pinned upstream sources and locked Stage 3A/2C/2B scripts must remain byte-unchanged. ... ok
+
+----------------------------------------------------------------------
+Ran 87 tests in 109.529s
+
+OK

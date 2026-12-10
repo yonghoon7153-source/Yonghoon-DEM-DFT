@@ -1,0 +1,108 @@
+{
+  "edge": 200,
+  "obs": [
+    {
+      "arm_id": "S3B0_C36_MU50_DT36H_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 69310
+    },
+    {
+      "arm_id": "S3B0_C36_MU50_DT36_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B0_C36_MU50_DT36_S101",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B0_C24_MU50_DT24H_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 46208
+    },
+    {
+      "arm_id": "S3B0_C24_MU50_DT36_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B0_C24_MU50_DT24_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 23105
+    },
+    {
+      "arm_id": "S3B0_C18_MU50_DT36_S202",
+      "n": 1,
+      "periods_in_steps": null,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e4_SC05_S202",
+      "n": 2,
+      "periods_in_steps": 30.60231438656582,
+      "steps": 69310
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W1e3_SC05_S202",
+      "n": 1,
+      "periods_in_steps": 27.935963168978283,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e3_SC05_S202",
+      "n": 1,
+      "periods_in_steps": 48.386507567043246,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W1e2_SC05_S202",
+      "n": 1,
+      "periods_in_steps": 88.34127224454667,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e2_SC05_S202",
+      "n": 1,
+      "periods_in_steps": 153.01157193282907,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W1e3_SC10_S202",
+      "n": 2,
+      "periods_in_steps": 27.935963168978283,
+      "steps": 69310
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e3_SC10_S202",
+      "n": 1,
+      "periods_in_steps": 24.193253783521623,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e3_SC05_S101",
+      "n": 1,
+      "periods_in_steps": 48.386507567043246,
+      "steps": 34656
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W3e3_SC05_S202_DT2",
+      "n": 1,
+      "periods_in_steps": 96.77301513408649,
+      "steps": 69310
+    },
+    {
+      "arm_id": "S3B1_C36_MU50_W1e4_SC05_S202",
+      "n": 3,
+      "periods_in_steps": 26.502381673364003,
+      "steps": 103965
+    }
+  ],
+  "points": 4060
+}

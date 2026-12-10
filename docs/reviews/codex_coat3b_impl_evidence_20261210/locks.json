@@ -1,0 +1,86 @@
+{
+  "before_impl": {
+    "counts": [
+      "Ran 8 tests",
+      "errors=7"
+    ],
+    "rc": 1,
+    "types": {
+      "ModuleNotFoundError": 7
+    }
+  },
+  "changed_alias_lines": {},
+  "changed_private_hits": 0,
+  "changes": 14,
+  "compat": {
+    "byte_equal": true,
+    "csv_rows": 101,
+    "maxima": {
+      "blade_x_disp_over_D": 0.006595560662638577,
+      "f_am_n_over_syD": 4.752890843437395e-11,
+      "p_blade_n_over_sy": 0.05823075235516152,
+      "p_blade_t_over_sy": 0.013471308115451256,
+      "y_blade": 0.5751334926400852
+    },
+    "phase_counts": {
+      "HOLD_FREE": 25,
+      "INITIAL": 1,
+      "PINCH": 25,
+      "RELEASE": 25,
+      "SHEAR": 25
+    },
+    "sha256": [
+      "aa7113748603483aacb26d0c2e3f91f64ffbf110851e0152cc493788de4d8104",
+      "aa7113748603483aacb26d0c2e3f91f64ffbf110851e0152cc493788de4d8104"
+    ],
+    "status": [
+      "COMPLETE",
+      "COMPLETE"
+    ],
+    "steps": [
+      100,
+      100
+    ]
+  },
+  "impl_sha256": "0aaa57076e54dd5296d0c3dcb64935c00b0c3fc6ae4c5821a5c2be5beebbc2e7",
+  "locked": {
+    "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+    "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+    "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+    "scripts/coating_mpm_cluster_stage2b.py": "55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591",
+    "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
+    "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
+    "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+    "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+    "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+    "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+  },
+  "pinned_alias_lines": {
+    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md": [
+      335,
+      351,
+      356,
+      373
+    ],
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md": [
+      10,
+      47,
+      110,
+      123
+    ],
+    "scripts/test_coating_stage3a1_adhesion.py": [
+      4
+    ]
+  },
+  "pins_ok": 21,
+  "prior": "bdbf960cf2de24b53ce2175df227869b963f1ec0",
+  "source": "9520abb86fd240bf61cd41737e7559a2abd93666",
+  "unchanged": {
+    "CLAUDE.md": "266829e85438ad20c404913cd60b443ce6329f3c",
+    "docs/data/coating_stage3a0_20261207": "76bc92c3f98e6cf0d41def9616e594ceb5c8567a",
+    "docs/data/coating_stage3a1_20261210": "40ac539b95ef8b7d6376f749cef54cc8169449f6",
+    "docs/data/coating_stage3a1_supp_20261210": "f24243a78eae2dab36d05c6a9c27ae9b73ff42dd",
+    "docs/reviews/findings.json": "cea2f30e26095b2d2674078fd317f78423b87eda",
+    "docs/session_20260923_progress.md": "f565ee4a78b1ff92b20a3ed3b79c442e93080ec3"
+  }
+}
