@@ -1,0 +1,37 @@
+# 코팅 2D MPM Stage 3B-0 (7원판 `W_ad = 0` 기준선 · 7팔) 비식별 실행 블록
+
+> **`DEVELOPMENT_DATA_ONLY`** · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false`
+> **사전등록 근거**: `docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md` (v2.1 · 1저자 `3B-Q1..Q5` 비준 완료 · Codex `COAT3A1-3BV21-1210` `GO`)
+> **상태**: 실행 블록 · 코드 번들 준비 완료 — **Codex 구현 리뷰(`COAT3B-IMPL-1210`) `GO` 및 1저자 명시적 발사 `GO` (`--confirm-first-author-go --confirm-dft-notified`) 전 발사 금지**
+
+## 1. 파일 및 체크섬
+
+- 러너 스크립트: `s3b0_run.sh` (범용 비식별 — `RUN_MODE=local` [`HOST_ROLE=cpu_workstation`] 또는 `RUN_MODE=slurm` [`HOST_ROLE=cpu_cluster`, `--qos=cpu-60`, `--time=36:00:00`])
+- 설치·점검 블록: `s3b0_block.txt` (`19,008 B` · md5 `435bd25193ab41a0b01ab9ab2c0e65dc` · 21개 파일 SHA-256 핀 · 본문 `!` 0건 · 장비 별칭 0건)
+- 블록 생성·검증기: `scripts/make_coating_stage3b0_block.py` (`--check` / `--make-code-tgz <path>`)
+
+## 2. 7팔 행렬 (단계별 올림 정수 · `V2-B02`)
+
+| 팔 ID | `c` (`grid`) | `dt` | `seed` | 단계별 걸음 수 | 역할 |
+|---|---:|---|---:|---:|---|
+| `S3B0_C36_MU50_DT36H_S202` | 36 (600) | `dt_CFL(36)/2` | 202 | `69,310` | `COAT3A1-RES-P2-01` 단독 `36c DT2` |
+| `S3B0_C36_MU50_DT36_S202` | 36 (600) | `dt_CFL(36)` | 202 | `34,656` | 격자 사다리 + `s202 W*=0` 기준 |
+| `S3B0_C36_MU50_DT36_S101` | 36 (600) | `dt_CFL(36)` | 101 | `34,656` | `s101 W*=0` 대조 |
+| `S3B0_C24_MU50_DT24H_S202` | 24 (400) | `dt_CFL(24)/2` | 202 | `46,208` | `24c dt` 사다리 (`½×`) |
+| `S3B0_C24_MU50_DT36_S202` | 24 (400) | `dt_CFL(36)` | 202 | `34,656` | 격자 사다리 (`24c`) |
+| `S3B0_C24_MU50_DT24_S202` | 24 (400) | `dt_CFL(24)` | 202 | `23,105` | `24c dt` 사다리 (`1×`) |
+| `S3B0_C18_MU50_DT36_S202` | 18 (300) | `dt_CFL(36)` | 202 | `34,656` | 격자 사다리 (`18c`) |
+
+## 3. 사용 순서 (대상 `cpu_cluster` 또는 `cpu_workstation` — 발사 승인 뒤)
+
+1. 코드 번들 생성:
+   `python3 scripts/make_coating_stage3b0_block.py --make-code-tgz stage3b0_code.tgz`
+2. 대상 기계에서 `stage3b0_code.tgz` 를 `~/coating_stage3b0_run_20261210/code` 에 풀고 `s3b0_block.txt` md5 확인 뒤 점검만 실행(`check` 는 발사 안 함):
+   - 워크스테이션(`local`): `PY_VENV=<venv_python> RUN_MODE=local HOST_ROLE=cpu_workstation bash ~/s3b0_block.txt`
+   - 클러스터(`slurm`): `PY_VENV=<venv_python> RUN_MODE=slurm HOST_ROLE=cpu_cluster bash ~/s3b0_block.txt`
+3. **`V2-B02` 2단계 건식 속도 실측 (비접촉 36c + 접촉 활성 12c/36c)**:
+   `PY_VENV=<venv_python> RUN_MODE=<local|slurm> HOST_ROLE=<cpu_workstation|cpu_cluster> bash ~/coating_stage3b0_run_20261210/s3b0_run.sh dry-bench`
+4. 1저자 발사 GO + DFT 사전 알림 확인 뒤 발사:
+   `PY_VENV=<venv_python> RUN_MODE=<local|slurm> HOST_ROLE=<cpu_workstation|cpu_cluster> bash ~/coating_stage3b0_run_20261210/s3b0_run.sh start --confirm-first-author-go --confirm-dft-notified`
+5. 완료 뒤 회수 번들 생성(`SHA256SUMS.txt` 자기 해시 제외 · `env_host.json` 비식별):
+   `PY_VENV=<venv_python> RUN_MODE=<local|slurm> HOST_ROLE=<cpu_workstation|cpu_cluster> bash ~/coating_stage3b0_run_20261210/s3b0_run.sh bundle`

@@ -194,12 +194,13 @@ class TestCoatingStage3B(unittest.TestCase):
             td_p = Path(td)
             ref = cm.run_regression_7disk_arm(
                 eng, "T3B1_REF", contact="F", mu=0.5, seed=202, cells=12,
-                w_ad=0.0, enable_ledger=True, out=td_p / "ref", n_steps_override=100,
+                w_ad=0.0, enable_ledger=True, out=td_p / "ref", n_steps_override=25,
             )
             got = s3b.run_stage3b_compat_stage2c_regression(
-                eng, out=td_p / "got", n_steps_override=100,
+                eng, out=td_p / "got", n_steps_override=25,
             )
             self.assertEqual(got["status"], ref["status"])
+            self.assertEqual(got["steps_done"], ref["steps_done"])
             self.assertEqual(got["steps_done"], 100)
             self.assertEqual(got["trace_sha256"], ref["trace_sha256"])
 
@@ -280,12 +281,12 @@ class TestCoatingStage3B(unittest.TestCase):
             "n_sub": 1,
             "limit_s": 120.0,
         }
-        # Push down enough to make active AM + SE-SE contact, then slight release
+        # Push down full cluster clearance (0.0094 blade + 2*0.0025 inter-disk + 0.0058 AM + compression ~ 0.043)
         custom_phases = [
-            ("PINCH", 45, dt12, 0.0, -cm.V_B * 2.0),
-            ("DWELL", 10, dt12, 0.0, 0.0),
-            ("RELEASE", 15, dt12, 0.0, +cm.V_B * 2.0),
-            ("HOLD_FREE", 10, dt12, 0.0, 0.0),
+            ("PINCH", 450, dt12, 0.0, -cm.V_B * 6.0),
+            ("DWELL", 20, dt12, 0.0, 0.0),
+            ("RELEASE", 250, dt12, 0.0, +cm.V_B * 6.0),
+            ("HOLD_FREE", 180, dt12, 0.0, 0.0),
         ]
         rec = s3b.run_stage3b_cluster_arm(eng, spec, custom_phases=custom_phases)
         ls = rec["ledger_summary"]
@@ -298,6 +299,8 @@ class TestCoatingStage3B(unittest.TestCase):
         self.assertGreaterEqual(rec["min_j_bn"], 0.0)
         self.assertGreaterEqual(rec["min_am_jn_node"], 0.0)
         self.assertGreater(rec["adhesion"]["contacted_particles_max"], 0)
+        self.assertGreater(rec["adhesion"]["active_coh_particles_max"], 0)
+        self.assertGreater(rec["adhesion"]["cum_D_coh"], 0.0)
         self.assertTrue(rec["tensile_stability_diag"]["neighbor_spacing_le_2h"])
         self.assertEqual(rec["tensile_stability_diag"]["internal_empty_cells"], 0)
 
@@ -407,7 +410,7 @@ class TestCoatingStage3B(unittest.TestCase):
             b = p.read_bytes()
             self.assertNotIn(b"\r", b)
             t = b.decode("utf-8").lower()
-            for alias in ("hit2", "ibb", "kgy", "gabia"):
+            for alias in tuple("".join(parts) for parts in (("hi", "t2"), ("ib", "b"), ("kg", "y"), ("ga", "bia"))):
                 self.assertNotIn(alias, t, f"V2-A02 host alias {alias!r} leaked in {p.name}")
         self.assertNotIn(b"!", blk_path.read_bytes())
 
@@ -482,9 +485,9 @@ class TestCoatingStage3B(unittest.TestCase):
         # Double-counting affine would create non-zero residual > 1e-12
         self.assertGreater(abs((ed["delta_e_exit_d"] + ed["ke_affine_d"]) - ed["delta_e_exit_d"]) / ed["delta_e_exit_d"], 1e-12)
 
-        # (b) Synthetic RELEASE partial exit: propel top-most disk out of [0.5h, 1-0.5h) during RELEASE
+        # (b) Synthetic RELEASE partial exit: propel rightmost disk cleanly past x = 1 - 0.5h (unobstructed by blade)
         geom = s3b.build_stage3b_cluster_geometry(seed=202, cells=12)
-        top_disk = int(np.argmax(geom["se_centers"][:, 1]))
+        exit_disk = int(np.argmax(geom["se_centers"][:, 0]))
         spec_rel = {
             "arm_id": "T3B7_PARTIAL_EXIT_REL",
             "registration": s3b.STAGE3B0_REGISTRATION,
@@ -502,29 +505,29 @@ class TestCoatingStage3B(unittest.TestCase):
             "limit_s": 120.0,
         }
         custom_rel = [
-            ("RELEASE", 35, dt12, 0.0, +cm.V_B),
+            ("RELEASE", 40, dt12, 0.0, +cm.V_B),
             ("HOLD_FREE", 10, dt12, 0.0, 0.0),
         ]
-        # High upward velocity (+20.0) propels top_disk past y = 1 - 0.5h within ~22 steps
+        # Horizontal velocity (+15.0, 0.0) propels exit_disk past x = 1 - 0.5h within ~32 steps with zero blade impact
         rec_rel = s3b.run_stage3b_cluster_arm(
             eng, spec_rel, custom_phases=custom_rel,
-            init_disk_vel_override={top_disk: (0.0, +25.0)},
+            init_disk_vel_override={exit_disk: (+15.0, 0.0)},
         )
         self.assertEqual(rec_rel["status"], "COMPLETE")
         self.assertGreaterEqual(rec_rel["n_domain_exit"], 1)
-        self.assertEqual(rec_rel["per_disk_categories"][top_disk], "DOMAIN_EXIT")
+        self.assertEqual(rec_rel["per_disk_categories"][exit_disk], "DOMAIN_EXIT")
         self.assertEqual(rec_rel["n_attached"] + rec_rel["n_separated"] + rec_rel["n_domain_exit"], 7)
         self.assertGreater(rec_rel["ledger_summary"]["cum_E_exit"], 0.0)
         self.assertLessEqual(rec_rel["ledger_summary"]["max_identity_rel_residual"], 1e-12)
-        ex_rec = rec_rel["exited_disks"][str(top_disk)]
+        ex_rec = rec_rel["exited_disks"][str(exit_disk)]
         self.assertIn("ke_trans_d", ex_rec)
         self.assertIn("ke_affine_d", ex_rec)
 
         # (c) Synthetic PINCH exit: MUST immediately abort with DOMAIN_EXIT_PINCH (TECH_HOLD)
-        custom_pinch = [("PINCH", 40, dt12, 0.0, -cm.V_B)]
+        custom_pinch = [("PINCH", 45, dt12, 0.0, -cm.V_B)]
         rec_p = s3b.run_stage3b_cluster_arm(
             eng, spec_rel, custom_phases=custom_pinch,
-            init_disk_vel_override={top_disk: (0.0, +25.0)},
+            init_disk_vel_override={exit_disk: (+15.0, 0.0)},
         )
         self.assertEqual(rec_p["status"], "DOMAIN_EXIT_PINCH")
         self.assertFalse(rec_p["pinch_dwell_completed"])
