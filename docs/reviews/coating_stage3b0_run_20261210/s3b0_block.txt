@@ -1,10 +1,10 @@
 set +H
-# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너 v2.2) 설치 및 사전 점검 블록 (발사 안 함)
+# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너 v2.3) 설치 및 사전 점검 블록 (발사 안 함)
 # 사용법: PY_VENV=<venv_python> bash ~/s3b0_block.txt
 mkdir -p ~/coating_stage3b0_run_20261210
 printf '#\041/bin/bash\n' > ~/coating_stage3b0_run_20261210/s3b0_run.sh
 cat >> ~/coating_stage3b0_run_20261210/s3b0_run.sh <<'S3B0_RUN_EOF'
-# Coating 2D MPM Stage 3B-0 (v2.2 ratified) — 7-Disk Cluster W_ad=0 Baseline (7 arms)
+# Coating 2D MPM Stage 3B-0 (v2.3 ratified) — 7-Disk Cluster W_ad=0 Baseline (7 arms)
 # De-identified host-agnostic runner (Codex V2-A02 & IM-05/IM-09): supports RUN_MODE=local (cpu_workstation) or RUN_MODE=slurm (cpu_cluster).
 # Closes COAT3A1-RES-P3-02 (SHA256SUMS.txt excludes self), P3-03 (os_cpu_count + nproc --all),
 # IM-05 (strict Slurm rc check & exact 7-arm bundle verify), and IM-09 (18 clean code pins & neutral tar owner).
@@ -46,7 +46,7 @@ export BLIS_NUM_THREADS=1
 EXPECTED_ARMS="S3B0_C36_MU50_DT36H_S202 S3B0_C36_MU50_DT36_S202 S3B0_C36_MU50_DT36_S101 S3B0_C24_MU50_DT24H_S202 S3B0_C24_MU50_DT36_S202 S3B0_C24_MU50_DT24_S202 S3B0_C18_MU50_DT36_S202"
 
 PINNED_SHA256="
-35415c55560862da9f938ded78ee9aa037a110cee3ca522dddd447b481de825c  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
+cadeb63a4613ccfbca18e21294d13495e4626dd00c19717446a1c7d7b67ae9ce  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
 4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b  docs/reviews/suyoung_floor_contact_20261123/material_floor.py
 d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
 95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297  docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
@@ -56,13 +56,13 @@ b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coatin
 d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
-7f2937adbfe43d781ea895ed7d99e9f1768690764824c4625bc9267868204c60  scripts/coating_mpm_stage3b.py
+9a3e52e0f653b781ddac068548e2261708a843c5842551a8eba0836ee884f8a8  scripts/coating_mpm_stage3b.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
-be3f72fde23027dba06639717ef3e8159b5146414971b0cc16336eb598a65e59  scripts/test_coating_mpm_stage3b.py
+720666daabad7af03e62b52277275d8818814968136ad118b425ec0a8427a158  scripts/test_coating_mpm_stage3b.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
@@ -157,7 +157,12 @@ do_check() {
                 echo "  FAIL squeue qos quota query failed (rc=${sq_qos_rc})"
                 fail=$((fail + 1))
             else
-                used_cpus="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '$1==q {s+=$2} END {print s+0}')"
+                used_cpus="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '
+                    NF == 0 { next }
+                    NF == 2 && $2 ~ /^[0-9]+$/ { if ($1 == q) s += $2; next }
+                    { bad = 1; exit }
+                    END { if (bad) print "INVALID"; else print s + 0 }
+                ')"
                 if [ -n "$used_cpus" ] && [ "$used_cpus" -ge 0 ] 2>/dev/null && [ "$SLURM_CPUS" -gt 0 ] 2>/dev/null && [ "$SLURM_CPU_CAP" -gt 0 ] 2>/dev/null; then
                     if [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
                         echo "  OK qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} <= cap=${SLURM_CPU_CAP}"
@@ -253,9 +258,9 @@ SHA_LIST
         chk_out="$("$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b.py" --check-3b0 2>&1)"
         chk_rc=$?
         if [ "$chk_rc" -eq 0 ]; then
-            chk_ok="$("$PY_VENV" -c 'import json, sys; d=json.loads(sys.stdin.read()); ok=(d.get("status")=="CHECK_3B0_OK" and d.get("registration")=="coating_stage3b0_7disk_baseline_20261210_v2_2" and d.get("n_arms")==7 and d.get("contact_mode")=="legacy_node" and d.get("zero_t0_halo_all") is True and d.get("locked_stage3a_sha256_ok") is True); print("OK" if ok else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
+            chk_ok="$("$PY_VENV" -c 'import json, sys; d=json.loads(sys.stdin.read()); ok=(d.get("status")=="CHECK_3B0_OK" and d.get("registration")=="coating_stage3b0_7disk_baseline_20261210_v2_3" and d.get("n_arms")==7 and d.get("contact_mode")=="legacy_node" and d.get("zero_t0_halo_all") is True and d.get("locked_stage3a_sha256_ok") is True); print("OK" if ok else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
             if [ "$chk_ok" = "OK" ]; then
-                echo "  OK --check-3b0: status=CHECK_3B0_OK n_arms=7 v2_2 legacy_node zero_t0_halo_all=True"
+                echo "  OK --check-3b0: status=CHECK_3B0_OK n_arms=7 v2_3 legacy_node zero_t0_halo_all=True"
             else
                 echo "  FAIL --check-3b0 output contract mismatch"
                 fail=$((fail + 1))
@@ -429,10 +434,27 @@ do_bundle() {
             ;;
     esac
 
+    # IM-05: require executable PY_VENV so arm_id & JSON integrity verification can NEVER be skipped
+    if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
+        :
+    else
+        echo "STOP PY_VENV unset or not executable — required for mandatory receipt arm_id verification"
+        return 2
+    fi
+
     if [ -f "$OUT_DIR/stage3b0_summary.json" ]; then
         :
     else
         echo "STOP stage3b0_summary.json missing — run not finished"
+        return 2
+    fi
+
+    local summ_ok
+    summ_ok="$("$PY_VENV" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print("OK" if isinstance(d, dict) else "BAD")' "$OUT_DIR/stage3b0_summary.json" 2>/dev/null || echo "BAD")"
+    if [ "$summ_ok" = "OK" ]; then
+        :
+    else
+        echo "STOP stage3b0_summary.json is not a valid JSON object"
         return 2
     fi
 
@@ -445,15 +467,13 @@ do_bundle() {
     local arm staged_arms=0 id_ok
     for arm in $EXPECTED_ARMS; do
         if [ -f "$OUT_DIR/$arm/arm_receipt.json" ]; then
-            if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
-                id_ok="$("$PY_VENV" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print("OK" if isinstance(d, dict) and d.get("arm_id")==sys.argv[2] else "BAD")' "$OUT_DIR/$arm/arm_receipt.json" "$arm" 2>/dev/null || echo "BAD")"
-                if [ "$id_ok" = "OK" ]; then
-                    :
-                else
-                    echo "STOP arm_receipt.json arm_id mismatch or invalid JSON for ${arm}"
-                    rm -rf "$stage"
-                    return 2
-                fi
+            id_ok="$("$PY_VENV" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print("OK" if isinstance(d, dict) and d.get("arm_id")==sys.argv[2] else "BAD")' "$OUT_DIR/$arm/arm_receipt.json" "$arm" 2>/dev/null || echo "BAD")"
+            if [ "$id_ok" = "OK" ]; then
+                :
+            else
+                echo "STOP arm_receipt.json arm_id mismatch or invalid JSON for ${arm}"
+                rm -rf "$stage"
+                return 2
             fi
             mkdir -p "$stage/$arm"
             cp "$OUT_DIR/$arm/arm_receipt.json" "$stage/$arm/arm_receipt.json"
@@ -516,17 +536,30 @@ ENV_JSON
         return 2
     fi
 
-    # IM-05: post-archive unpack check (10 files + sha256sum -c PASS)
+    # IM-05: post-archive unpack check (10 files + sha256sum -c PASS + unpacked 7-arm arm_id re-verification)
     local vdir="$RUN/.bundle_verify"
     rm -rf "$vdir"
     mkdir -p "$vdir"
     tar -xzf "$tgz" -C "$vdir"
-    local vcnt
+    local vcnt vid_ok
     vcnt="$(find "$vdir" -type f | wc -l | tr -d ' ')"
-    if [ "$vcnt" -eq 10 ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
+    vid_ok="OK"
+    for arm in $EXPECTED_ARMS; do
+        if [ -f "$vdir/$arm/arm_receipt.json" ]; then
+            id_ok="$("$PY_VENV" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print("OK" if isinstance(d, dict) and d.get("arm_id")==sys.argv[2] else "BAD")' "$vdir/$arm/arm_receipt.json" "$arm" 2>/dev/null || echo "BAD")"
+            if [ "$id_ok" = "OK" ]; then
+                :
+            else
+                vid_ok="BAD"
+            fi
+        else
+            vid_ok="BAD"
+        fi
+    done
+    if [ "$vcnt" -eq 10 ] && [ "$vid_ok" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
         :
     else
-        echo "STOP post-archive verification failed (files=${vcnt})"
+        echo "STOP post-archive verification failed (files=${vcnt} id_check=${vid_ok})"
         rm -rf "$vdir"
         return 2
     fi
@@ -551,4 +584,4 @@ case "$cmd" in
         ;;
 esac
 S3B0_RUN_EOF
-if [ "$(md5sum < ~/coating_stage3b0_run_20261210/s3b0_run.sh | cut -c1-32)" = 18bfe6b8c368313976d1d5857a2dcbcb ]; then chmod +x ~/coating_stage3b0_run_20261210/s3b0_run.sh && bash ~/coating_stage3b0_run_20261210/s3b0_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_stage3b0_run_20261210/s3b0_run.sh | cut -c1-32)" = b1240f952629783732cf41108152096d ]; then chmod +x ~/coating_stage3b0_run_20261210/s3b0_run.sh && bash ~/coating_stage3b0_run_20261210/s3b0_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Coating 2D MPM Stage 3B (v2.2 ratified) — 7-Disk Cluster W_ad=0 Baseline (3B-0) & W* Sweep (3B-1).
+"""Coating 2D MPM Stage 3B (v2.3 ratified) — 7-Disk Cluster W_ad=0 Baseline (3B-0) & W* Sweep (3B-1).
 
-Preregistration: docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md (v2.2, 2026-12-10)
-Codex reviews: COAT3A1-3BV21-1210 (GO) · COAT3B-IMPL-1210 (IM-01..IM-11 closure)
+Preregistration: docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md (v2.3, 2026-12-10)
+Codex reviews: COAT3A1-3BV21-1210 (GO) · COAT3B-IMPL-1210 · COAT3B-IMPL2-1210 (IM-02/03/05/07/10 closure)
 
 Strictly imports locked Stage 3A (`scripts/coating_mpm_stage3a.py`, sha256
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2), Stage 2C, Stage 2B,
@@ -53,15 +53,15 @@ import coating_mpm_impact_pilot as pilot  # noqa: E402
 import coating_mpm_stage3a as cm  # noqa: E402
 
 # ---------------------------------------------------------------------------
-# 0. Scope Labels & Ratified Stage 3B v2.2 Constants (§1, §2)
+# 0. Scope Labels & Ratified Stage 3B v2.3 Constants (§1, §2)
 # ---------------------------------------------------------------------------
 
 LABEL = cm.LABEL
 DESIGN_DECISION_NOTE = cm.DESIGN_DECISION_NOTE
-STAGE3B0_REGISTRATION = "coating_stage3b0_7disk_baseline_20261210_v2_2"
-STAGE3B0_STUDY_SCOPE = "STAGE3B0_7DISK_CLUSTER_BASELINE_WAD0_V2_2"
-STAGE3B1_REGISTRATION = "coating_stage3b1_7disk_wad_sweep_20261210_v2_2"
-STAGE3B1_STUDY_SCOPE = "STAGE3B1_7DISK_CLUSTER_WAD_SWEEP_V2_2"
+STAGE3B0_REGISTRATION = "coating_stage3b0_7disk_baseline_20261210_v2_3"
+STAGE3B0_STUDY_SCOPE = "STAGE3B0_7DISK_CLUSTER_BASELINE_WAD0_V2_3"
+STAGE3B1_REGISTRATION = "coating_stage3b1_7disk_wad_sweep_20261210_v2_3"
+STAGE3B1_STUDY_SCOPE = "STAGE3B1_7DISK_CLUSTER_WAD_SWEEP_V2_3"
 SE_SE_NORMAL_MODE_STAGE3B = "com_centerline"
 BOUNDARY_EPS = 1e-12
 DIAG_SAMPLE_STRIDE_STEPS = 25
@@ -388,7 +388,7 @@ def _project_am_node_jn_with_raw_min(
     mu: float = 0.5,
     n_sweeps: int = 6,
 ) -> tuple[dict[str, Any], np.ndarray, float]:
-    """Call pinned project_disk_se_contact unchanged; return (stats, positive per-node jn, raw min jn) (IM-10)."""
+    """Call pinned project_disk_se_contact unchanged; return (stats, positive per-node jn, unclamped raw min jn) (IM-10)."""
     gv_before = gv.copy()
     st = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=n_sweeps)
     dv = gv - gv_before
@@ -404,10 +404,8 @@ def _project_am_node_jn_with_raw_min(
         nx = np.where(dist < 1e-12, 0.0, dx / safe_d)
         ny = np.where(dist < 1e-12, 1.0, dy / safe_d)
         jn_raw = mass[idx] * (dv[idx, 0] * nx + dv[idx, 1] * ny)
-        # Tiny ~1e-19 tangential floating noise on zero-jn nodes is treated as 0; any real negative normal impulse is kept
-        scale_jn = max(float(np.max(np.abs(jn_raw))), 1e-15)
-        jn_clean = np.where(np.abs(jn_raw) <= 1e-14 * scale_jn, 0.0, jn_raw)
-        raw_min = float(np.min(jn_clean))
+        # IM-10: report truly unclamped raw minimum (zero deadband masking!)
+        raw_min = float(np.min(jn_raw))
         jn[idx] = np.where(jn_raw > 0.0, jn_raw, 0.0)
     return st, jn, raw_min
 
@@ -939,7 +937,9 @@ def _run_multifield_7disk_core(
     cum_d_xfer = 0.0
     cum_d_pl = 0.0
     cum_d_coh = 0.0
-    cum_w_coh_open = 0.0
+    cum_w_coh_open_trap = 0.0
+    cum_w_coh_open_disp = 0.0
+    cum_w_coh_open_ke = 0.0
     cum_e_coh_exit = 0.0
     cum_d_coh_per_disk = [0.0] * n_disks_total
     cum_e_exit = 0.0
@@ -956,6 +956,7 @@ def _run_multifield_7disk_core(
     d_coh_sign_ok = True
     max_step_id_res = 0.0
     max_cum_id_res = 0.0
+    max_reg_step_id_res = 0.0
     max_reg_cum_id_res = 0.0
     plastic_step_count = 0
     max_dev_log_strain = 0.0
@@ -1376,8 +1377,9 @@ def _run_multifield_7disk_core(
                 affine = 4.0 * g * g * np.einsum("pq,pqi,pqj->pij", weights, vel_s, offset)
                 x = x + dt_ph * v
                 if use_coh and f_coh_applied is not None:
-                    # IM-07: independent symplectic-Euler work done against actually applied P2G cohesive traction
-                    cum_w_coh_open += -float(np.sum(f_coh_applied * (0.5 * (v_prev + v)))) * dt_ph
+                    # IM-07: separated displacement & midpoint-velocity applied P2G cohesive work diagnostics
+                    cum_w_coh_open_disp += -float(np.sum(f_coh_applied * v)) * dt_ph
+                    cum_w_coh_open_ke += -float(np.sum(f_coh_applied * (0.5 * (v_prev + v)))) * dt_ph
                 f_trial = (np.eye(2) + dt_ph * affine) @ elastic
                 elastic = mat.plastic_project(f_trial)
                 wall.transport(gv)
@@ -1398,6 +1400,16 @@ def _run_multifield_7disk_core(
                     )
                     act_coh_n = coh_contacted & (coh_ap > 0.0) & (delta_c_next > 0.0) & (coh_dmg < 1.0)
                     active_coh_particles_max = max(active_coh_particles_max, int(np.count_nonzero(act_coh_n)))
+                    # IM-07 (v2.3 primary): trapezoidal work using actual P2G traction path cm._bilinear_traction_only
+                    if f_coh_applied is not None:
+                        f_coh_next_applied = np.zeros_like(x)
+                        if np.any(act_coh_n) and (not _disable_p2g_coh_force_for_test):
+                            t_n_next_p2g = cm._bilinear_traction_only(
+                                delta_c_next, coh_contacted, coh_dmg, w_ad=w_ad_val, sigma_c=sigma_c_val
+                            )
+                            n_n_p2g = np.divide(dx_n, r_n[:, None], out=np.zeros_like(dx_n), where=r_n[:, None] > 0.0)
+                            f_coh_next_applied[act_coh_n] = -(coh_ap[act_coh_n] * t_n_next_p2g[act_coh_n])[:, None] * n_n_p2g[act_coh_n]
+                        cum_w_coh_open_trap += -float(np.sum(0.5 * (f_coh_applied + f_coh_next_applied) * v)) * dt_ph
                     max_e_coh = max(max_e_coh, e_coh_next)
                     if d_coh_step < -1e-12 * max(cm.U_REF, 7.0 * w_ad_val * 2.0 * math.pi * cm.R_SE):
                         d_coh_sign_ok = False
@@ -1447,6 +1459,9 @@ def _run_multifield_7disk_core(
                     )
                     if scale_id > 0.0:
                         max_step_id_res = max(max_step_id_res, abs(lhs - rhs) / scale_id)
+                    # IM-03: per-step registered residual using exact denominator max(|W_b^(k)|, E_scale)
+                    denom_reg_step = max(abs(w_b_step), e_scale)
+                    max_reg_step_id_res = max(max_reg_step_id_res, abs(lhs - rhs) / denom_reg_step)
 
                     if d_p2g_step < -1e-10 * max(kp_cur, 1e-12 * cm.U_REF) or d_g2p_step < -1e-10 * max(k_gc, 1e-12 * cm.U_REF):
                         d_xfer_sign_ok = False
@@ -1689,11 +1704,17 @@ def _run_multifield_7disk_core(
         for d in range(n_disks_total)
     ]
 
-    # Per-disk 3-category classification
-    per_disk_cats = [
-        classify_disk_3cat(exited[d], hf_tail_am_jn_per_disk[d], hf_tail_act_coh_per_disk[d])
-        for d in range(n_disks_total)
-    ]
+    # Per-disk 3-category classification & separation summary (IM-10: never fabricate HOLD_FREE on early abort!)
+    if tail_window_steps > 0:
+        per_disk_cats = [
+            classify_disk_3cat(exited[d], hf_tail_am_jn_per_disk[d], hf_tail_act_coh_per_disk[d])
+            for d in range(n_disks_total)
+        ]
+    else:
+        per_disk_cats = [
+            ("DOMAIN_EXIT" if exited[d] else "UNOBSERVED")
+            for d in range(n_disks_total)
+        ]
     n_attached = sum(1 for c_cat in per_disk_cats if c_cat == "ATTACHED")
     n_separated = sum(1 for c_cat in per_disk_cats if c_cat == "SEPARATED")
     n_domain_exit = sum(1 for c_cat in per_disk_cats if c_cat == "DOMAIN_EXIT")
@@ -1706,7 +1727,7 @@ def _run_multifield_7disk_core(
         for d in range(n_disks_total)
     ]
 
-    # IM-10: Per-disk separation / exit event summary (7 entries)
+    # IM-10: Per-disk separation / exit event summary (7 entries; unobserved stays None)
     per_disk_separation: list[dict[str, Any]] = []
     for d_orig in range(n_disks_total):
         cat_d = per_disk_cats[d_orig]
@@ -1723,23 +1744,9 @@ def _run_multifield_7disk_core(
                 "exit_step": ex_d.get("exit_step"),
                 "exit_phase": ex_d.get("exit_phase"),
             })
-        elif cat_d == "SEPARATED":
+        elif cat_d == "SEPARATED" and disk_last_sep_event[d_orig] is not None:
             ev_s = disk_last_sep_event[d_orig]
-            if ev_s is None:
-                m_d = se_ids == d_orig
-                if np.any(m_d):
-                    com_v_f = np.mean(v[m_d], axis=0)
-                    ke_f = cm.apic_ke(vol[m_d], v[m_d], affine[m_d], h)
-                else:
-                    com_v_f = np.zeros(2, dtype=float)
-                    ke_f = 0.0
-                ev_s = {
-                    "separation_step": int(steps_done),
-                    "separation_phase": "HOLD_FREE",
-                    "separation_time": float(sim_time),
-                    "separation_com_v": [float(com_v_f[0]), float(com_v_f[1])],
-                    "separation_ke": float(ke_f),
-                }
+            assert ev_s is not None
             per_disk_separation.append({
                 "disk_id": d_orig,
                 "outcome_category": cat_d,
@@ -1761,6 +1768,7 @@ def _run_multifield_7disk_core(
             })
 
     max_id_res = max(max_step_id_res, max_cum_id_res)
+    max_reg_id_res = max(max_reg_step_id_res, max_reg_cum_id_res)
     ledger_summary = {
         "e0_init": e0_init,
         "e_scale": e_scale,
@@ -1786,7 +1794,9 @@ def _run_multifield_7disk_core(
         "d_pl_sign_ok": d_pl_sign_ok,
         "d_coh_sign_ok": d_coh_sign_ok,
         "max_identity_rel_residual": max_id_res,
-        "max_registered_identity_rel_residual": max_reg_cum_id_res,
+        "max_registered_identity_rel_residual": max_reg_id_res,
+        "max_registered_step_identity_rel_residual": max_reg_step_id_res,
+        "max_registered_cum_identity_rel_residual": max_reg_cum_id_res,
         "max_step_identity_rel_residual": max_step_id_res,
         "max_cum_identity_rel_residual": max_cum_id_res,
         "plastic_step_count": plastic_step_count,
@@ -1794,14 +1804,19 @@ def _run_multifield_7disk_core(
     }
 
     e_coh_total_ref = e_coh_cur + cum_d_coh + cum_e_coh_exit
-    if abs(e_coh_total_ref) <= 1e-30 and abs(cum_w_coh_open) <= 1e-30:
-        coh_work_bal_err = 0.0
-    else:
-        coh_work_bal_err = abs(cum_w_coh_open - e_coh_total_ref) / max(abs(e_coh_total_ref), 1e-30)
+    def _coh_rel_err(w_val: float) -> float:
+        if abs(e_coh_total_ref) <= 1e-30 and abs(w_val) <= 1e-30:
+            return 0.0
+        return abs(w_val - e_coh_total_ref) / max(abs(e_coh_total_ref), 1e-30)
+
+    err_trap = _coh_rel_err(cum_w_coh_open_trap)
+    err_disp = _coh_rel_err(cum_w_coh_open_disp)
+    err_ke = _coh_rel_err(cum_w_coh_open_ke)
 
     adhesion_summary = {
         "enabled": bool(use_coh),
         "cohesive_force_transfer": "p2g_weak_form",
+        "coh_work_formula": "trapezoidal_p2g_applied",
         "w_ad": w_ad_val,
         "w_star": float(w_star),
         "sigma_c": sigma_c_val,
@@ -1816,9 +1831,15 @@ def _run_multifield_7disk_core(
         "max_E_coh": float(max_e_coh),
         "cum_D_coh": float(cum_d_coh),
         "cum_D_coh_per_disk": [float(v) for v in cum_d_coh_per_disk],
-        "cum_w_coh_open": float(cum_w_coh_open),
+        "cum_w_coh_open": float(cum_w_coh_open_trap),
+        "cum_w_coh_open_trap": float(cum_w_coh_open_trap),
+        "cum_w_coh_open_disp": float(cum_w_coh_open_disp),
+        "cum_w_coh_open_ke": float(cum_w_coh_open_ke),
         "cum_e_coh_exit": float(cum_e_coh_exit),
-        "coh_work_balance_rel_err": float(coh_work_bal_err),
+        "coh_work_balance_rel_err": float(err_trap),
+        "coh_work_balance_trap_rel_err": float(err_trap),
+        "coh_work_balance_disp_rel_err": float(err_disp),
+        "coh_work_balance_ke_rel_err": float(err_ke),
     }
 
     max_sp_all = max(max_spacing_over_h_per_disk) if max_spacing_over_h_per_disk else 0.0
@@ -1855,6 +1876,7 @@ def _run_multifield_7disk_core(
         "max_abs_y_blade_err_dwell": max_abs_y_blade_err_dwell,
         "min_j_bn": 0.0 if min_j_bn == math.inf else float(min_j_bn),
         "min_am_jn_node": 0.0 if min_am_jn_node == math.inf else float(min_am_jn_node),
+        "min_am_jn_node_raw": 0.0 if min_am_jn_node == math.inf else float(min_am_jn_node),
         "p_bn_normalization": "sigma_y * D_SE * 3.0",
         "C309_window_W": float(W_C309),
         "I_pinch": i_pinch,
@@ -2138,7 +2160,7 @@ def build_stage3b1_specs(
 
 
 def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
-    """Fail-closed Stage 3B Gate GL check (IM-03): strict types, finite required keys, zero sum_pos_subproj, reg id_res."""
+    """Fail-closed Stage 3B Gate GL check (IM-03): strict types, non-negative step & cum registered residuals, zero sum_pos."""
     if not isinstance(ls, dict):
         return {"pass": False, "errors": ["MISSING_LEDGER"]}
     errs: list[str] = []
@@ -2152,6 +2174,8 @@ def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
         "cum_E_exit",
         "max_identity_rel_residual",
         "max_registered_identity_rel_residual",
+        "max_registered_step_identity_rel_residual",
+        "max_registered_cum_identity_rel_residual",
     )
     vals: dict[str, float] = {}
     for k in req_floats:
@@ -2177,10 +2201,22 @@ def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
         errs.append("max_Pi_exceeds_1pct_max_w_b")
     if vals["sum_pos_subproj"] != 0.0:
         errs.append("sum_pos_subproj_nonzero")
-    if vals["max_identity_rel_residual"] > 1e-12:
-        errs.append("max_identity_rel_residual_gt_1e-12")
-    if vals["max_registered_identity_rel_residual"] > 1e-12:
-        errs.append("max_registered_identity_rel_residual_gt_1e-12")
+    for rk in (
+        "max_identity_rel_residual",
+        "max_registered_identity_rel_residual",
+        "max_registered_step_identity_rel_residual",
+        "max_registered_cum_identity_rel_residual",
+    ):
+        rv = vals[rk]
+        if rv < 0.0:
+            errs.append(f"{rk}_negative")
+        elif rv > 1e-12:
+            errs.append(f"{rk}_gt_1e-12")
+    if vals["max_registered_identity_rel_residual"] + 1e-15 < max(
+        vals["max_registered_step_identity_rel_residual"],
+        vals["max_registered_cum_identity_rel_residual"],
+    ):
+        errs.append("max_registered_identity_rel_residual_inconsistent_with_step_cum")
     if vals["cum_D_xfer"] < -1e-10 * e_ref:
         errs.append("cum_D_xfer_negative")
     if vals["cum_D_pl"] < -1e-10 * e_ref:
@@ -2200,6 +2236,8 @@ def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
         "sum_pos_subproj": vals["sum_pos_subproj"],
         "max_identity_rel_residual": vals["max_identity_rel_residual"],
         "max_registered_identity_rel_residual": vals["max_registered_identity_rel_residual"],
+        "max_registered_step_identity_rel_residual": vals["max_registered_step_identity_rel_residual"],
+        "max_registered_cum_identity_rel_residual": vals["max_registered_cum_identity_rel_residual"],
         "cum_E_exit": vals["cum_E_exit"],
     })
 
@@ -2209,7 +2247,16 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         return {"pass": False, "errors": ["missing_receipt"]}
     errs: list[str] = []
 
-    # Metadata, identity & mandatory scope labels (IM-02)
+    # Exact per-phase (step_lo, step_hi, t_lo, t_hi) bounds for IM-02 cross-verification
+    phase_bounds: dict[str, tuple[int, int, float, float]] = {}
+    s_acc = 0
+    t_acc = 0.0
+    for pname_b, n_ph_b, dt_ph_b, _, _ in build_stage3b_phases(float(sp["dt_eff"])):
+        phase_bounds[pname_b] = (s_acc + 1, s_acc + n_ph_b, t_acc + dt_ph_b, t_acc + n_ph_b * dt_ph_b)
+        s_acc += n_ph_b
+        t_acc += n_ph_b * dt_ph_b
+
+    # Metadata, identity & mandatory scope labels (IM-02 & IM-03 type-safe)
     if r.get("arm_id") != sp["arm_id"]:
         errs.append(f"arm_id:{r.get('arm_id')}!={sp['arm_id']}")
     if r.get("registration") != sp["registration"]:
@@ -2225,8 +2272,8 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         errs.append(f"se_se_normal_mode:{r.get('se_se_normal_mode')}")
 
     status_v = r.get("status")
-    if status_v not in VALID_3B_COMPLETE_STATUSES:
-        errs.append(f"status:{status_v}")
+    if (not isinstance(status_v, str)) or (status_v not in VALID_3B_COMPLETE_STATUSES):
+        errs.append(f"status:{type(status_v).__name__}")
     if r.get("pinch_dwell_completed") is not True:
         errs.append("pinch_dwell_not_completed")
 
@@ -2257,8 +2304,9 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
     sc_v = _safe_finite_float(r.get("sigma_c"))
     if sc_v is None or abs(sc_v - float(sp["sigma_c"])) > 1e-15 * max(1.0, abs(float(sp["sigma_c"]))):
         errs.append("sigma_c_mismatch_or_nonfinite")
-    if str(r.get("contact_mode")) != "legacy_node":
-        errs.append(f"contact_mode:{r.get('contact_mode')}")
+    cmode_v = r.get("contact_mode")
+    if (not isinstance(cmode_v, str)) or (cmode_v != "legacy_node"):
+        errs.append(f"contact_mode_invalid")
     dtn_v = _safe_finite_float(r.get("dt_nominal"))
     if dtn_v is None or abs(dtn_v - float(sp["dt_nominal"])) > 1e-15 * max(1.0, abs(float(sp["dt_nominal"]))):
         errs.append("dt_nominal_mismatch_or_nonfinite")
@@ -2294,7 +2342,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
             if tv is None or tv < 0.0 or tv > 360.0:
                 errs.append(f"bar_theta_{wk}_out_of_range")
 
-    # 3-category counts, COMPLETE_ALL_EXITED consistency, exited_disks & cum_E_exit cross-check (IM-02)
+    # 3-category counts (type-safe against unhashable entries IM-03) & COMPLETE_ALL_EXITED consistency
     na = _safe_exact_int(r.get("n_attached"))
     ns = _safe_exact_int(r.get("n_separated"))
     ne = _safe_exact_int(r.get("n_domain_exit"))
@@ -2304,7 +2352,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         and (na >= 0 and ns >= 0 and ne >= 0)
         and (na + ns + ne == 7)
         and isinstance(cats, list) and len(cats) == 7
-        and all(c_cat in VALID_3CAT for c_cat in cats)
+        and all(isinstance(c_cat, str) and (c_cat in VALID_3CAT) for c_cat in cats)
         and sum(1 for c_cat in cats if c_cat == "ATTACHED") == na
         and sum(1 for c_cat in cats if c_cat == "SEPARATED") == ns
         and sum(1 for c_cat in cats if c_cat == "DOMAIN_EXIT") == ne
@@ -2319,7 +2367,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
     if not gl.get("pass"):
         errs.append("gate_GL_failed")
 
-    # Cross-check exited_disks <-> DOMAIN_EXIT categories <-> cum_E_exit (IM-02)
+    # Cross-check exited_disks <-> DOMAIN_EXIT categories <-> phase bounds <-> exit_time/com_v <-> cum_E_exit (IM-02)
     ex_disks = r.get("exited_disks")
     if cats_ok:
         expected_ex_keys = {str(d) for d, c_cat in enumerate(cats) if c_cat == "DOMAIN_EXIT"}
@@ -2333,11 +2381,21 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                     continue
                 if _safe_exact_int(ed.get("disk_id")) != int(dk):
                     errs.append(f"exited_disk_{dk}_id_mismatch")
+                ex_ph = ed.get("exit_phase")
                 ex_st = _safe_exact_int(ed.get("exit_step"))
-                if ex_st is None or ex_st < 1 or (steps_v is not None and ex_st > steps_v):
-                    errs.append(f"exited_disk_{dk}_step_invalid")
-                if ed.get("exit_phase") not in ("RELEASE", "HOLD_FREE"):
+                ex_tm = _safe_finite_float(ed.get("exit_time"))
+                ex_cv = ed.get("com_v")
+                ex_cv_ok = isinstance(ex_cv, list) and len(ex_cv) == 2 and all(_safe_finite_float(v) is not None for v in ex_cv)
+                if not ex_cv_ok:
+                    errs.append(f"exited_disk_{dk}_com_v_invalid")
+                if (not isinstance(ex_ph, str)) or (ex_ph not in ("RELEASE", "HOLD_FREE")):
                     errs.append(f"exited_disk_{dk}_phase_invalid")
+                else:
+                    s_lo, s_hi, t_lo, t_hi = phase_bounds[ex_ph]
+                    if ex_st is None or ex_st < s_lo or ex_st > s_hi:
+                        errs.append(f"exited_disk_{dk}_step_out_of_phase_bounds")
+                    if ex_tm is None or ex_tm < t_lo - 1e-5 or ex_tm > t_hi + 1e-5:
+                        errs.append(f"exited_disk_{dk}_time_out_of_phase_bounds")
                 kt = _safe_finite_float(ed.get("ke_trans_d"))
                 ka = _safe_finite_float(ed.get("ke_affine_d"))
                 kap = _safe_finite_float(ed.get("ke_apic_d"))
@@ -2360,7 +2418,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
             if cum_ex is None or abs(cum_ex - sum_ex_e) > 1e-12 * max(1.0, abs(cum_ex), abs(sum_ex_e)):
                 errs.append("cum_E_exit_sum_mismatch")
 
-    # Verify per_disk_separation schema (IM-10)
+    # Verify per_disk_separation schema & phase/time/exit cross-consistency (IM-02 & IM-10)
     psep = r.get("per_disk_separation")
     if cats_ok:
         if not isinstance(psep, list) or len(psep) != 7:
@@ -2377,11 +2435,35 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                     s_ke = _safe_finite_float(entry.get("separation_ke"))
                     s_cv = entry.get("separation_com_v")
                     cv_ok = isinstance(s_cv, list) and len(s_cv) == 2 and all(_safe_finite_float(x_v) is not None for x_v in s_cv)
-                    if s_st is None or s_st < 1 or s_ph not in ("RELEASE", "HOLD_FREE") or s_tm is None or s_ke is None or s_ke < 0.0 or not cv_ok:
-                        errs.append(f"per_disk_separation_{d}_separated_invalid")
-                elif cats[d] == "DOMAIN_EXIT" and isinstance(ex_disks, dict) and str(d) in ex_disks:
-                    if _safe_exact_int(entry.get("exit_step")) != _safe_exact_int(ex_disks[str(d)].get("exit_step")):
-                        errs.append(f"per_disk_separation_{d}_exit_step_mismatch")
+                    if (not isinstance(s_ph, str)) or (s_ph not in ("RELEASE", "HOLD_FREE")):
+                        errs.append(f"per_disk_separation_{d}_phase_invalid")
+                    else:
+                        s_lo, s_hi, t_lo, t_hi = phase_bounds[s_ph]
+                        if s_st is None or s_st < s_lo or s_st > s_hi:
+                            errs.append(f"per_disk_separation_{d}_step_out_of_phase_bounds")
+                        if s_tm is None or s_tm < t_lo - 1e-5 or s_tm > t_hi + 1e-5:
+                            errs.append(f"per_disk_separation_{d}_time_out_of_phase_bounds")
+                    if s_ke is None or s_ke < 0.0 or not cv_ok:
+                        errs.append(f"per_disk_separation_{d}_kinematics_invalid")
+                    if entry.get("exit_step") is not None or entry.get("exit_phase") is not None:
+                        errs.append(f"per_disk_separation_{d}_unexpected_exit_fields")
+                elif cats[d] == "DOMAIN_EXIT":
+                    if not (isinstance(ex_disks, dict) and str(d) in ex_disks and isinstance(ex_disks[str(d)], dict)):
+                        errs.append(f"per_disk_separation_{d}_missing_exited_disk")
+                    else:
+                        ed_d = ex_disks[str(d)]
+                        if _safe_exact_int(entry.get("exit_step")) != _safe_exact_int(ed_d.get("exit_step")):
+                            errs.append(f"per_disk_separation_{d}_exit_step_mismatch")
+                        ep_e = entry.get("exit_phase")
+                        if (not isinstance(ep_e, str)) or ep_e != ed_d.get("exit_phase"):
+                            errs.append(f"per_disk_separation_{d}_exit_phase_mismatch")
+                    for sk in ("separation_step", "separation_phase", "separation_time", "separation_com_v", "separation_ke"):
+                        if entry.get(sk) is not None:
+                            errs.append(f"per_disk_separation_{d}_unexpected_{sk}")
+                else:  # ATTACHED
+                    for sk in ("separation_step", "separation_phase", "separation_time", "separation_com_v", "separation_ke", "exit_step", "exit_phase"):
+                        if entry.get(sk) is not None:
+                            errs.append(f"per_disk_separation_{d}_unexpected_{sk}")
 
     return {
         "pass": bool(not errs),
@@ -2883,17 +2965,38 @@ def _run_one_3b_worker(task: tuple[dict[str, Any], str]) -> tuple[str, dict[str,
     return aid, res
 
 
-def _load_arm_receipts(root: Path, prefix: str) -> dict[str, dict[str, Any]]:
-    out: dict[str, dict[str, Any]] = {}
+def _load_arm_receipts(root: Path, prefix: str) -> dict[str, Any]:
+    out: dict[str, Any] = {}
     if not root.is_dir():
         return out
     for p in sorted(root.glob(f"{prefix}*/arm_receipt.json")):
-        out[p.parent.name] = json.loads(p.read_text(encoding="utf-8"))
+        try:
+            out[p.parent.name] = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            out[p.parent.name] = None
     return out
 
 
+def _safe_arm_statuses(receipts: dict[str, Any]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for aid in sorted(receipts):
+        rec = receipts[aid]
+        if isinstance(rec, dict):
+            st_v = rec.get("status")
+            out[aid] = st_v if isinstance(st_v, str) else f"INVALID_STATUS_{type(st_v).__name__}"
+        else:
+            out[aid] = "INVALID_RECEIPT"
+    return out
+
+
+def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
+    tmp_p = path.parent / f".{path.name}.{os.getpid()}.tmp"
+    tmp_p.write_text(json.dumps(_sanitize_json(payload), indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    tmp_p.replace(path)
+
+
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Coating 2D MPM Stage 3B v2.2 (7-disk cluster 3B-0 / 3B-1)")
+    ap = argparse.ArgumentParser(description="Coating 2D MPM Stage 3B v2.3 (7-disk cluster 3B-0 / 3B-1)")
     ap.add_argument("--check-3b0", action="store_true", help="Dry spec/geometry/pin check for 3B-0 (0 MPM steps)")
     ap.add_argument("--check-3b1", action="store_true", help="Dry spec/pin check for 3B-1 (0 MPM steps)")
     ap.add_argument("--dry-bench", action="store_true", help="Run 2-stage non-contact + contact-active dry timing benchmark")
@@ -2961,9 +3064,65 @@ def main(argv: list[str] | None = None) -> int:
     t0 = time.perf_counter()
 
     if args.run_3b0:
-        specs = build_stage3b0_specs(limit_s=args.limit_s)
+        out_s = args.out / "stage3b0_summary.json"
+        try:
+            specs = build_stage3b0_specs(limit_s=args.limit_s)
+            if args.evaluate_only:
+                receipts = _load_arm_receipts(args.out, "S3B0_")
+            else:
+                tasks = [(sp, str(args.out)) for sp in specs]
+                receipts = {}
+                w = max(1, min(int(args.workers), len(tasks)))
+                if w == 1:
+                    for t in tasks:
+                        aid, rec = _run_one_3b_worker(t)
+                        receipts[aid] = rec
+                else:
+                    with concurrent.futures.ProcessPoolExecutor(max_workers=w) as ex:
+                        for aid, rec in ex.map(_run_one_3b_worker, tasks):
+                            receipts[aid] = rec
+            summary = evaluate_stage3b0_suite(receipts)
+            summary["wall_s"] = round(time.perf_counter() - t0, 2)
+            summary["provenance"] = collect_stage3b_provenance(REPO, allow_no_git=args.allow_no_git)
+            summary["arm_statuses"] = _safe_arm_statuses(receipts)
+            _atomic_write_json(out_s, summary)
+            print(f"STAGE3B0_DONE verdict={summary['verdict']} wall_s={summary['wall_s']}", flush=True)
+            return 0
+        except Exception as exc:
+            # IM-03: never leave a stale PASS summary on disk after an unexpected evaluation exception
+            hold_s = {
+                "registration": STAGE3B0_REGISTRATION,
+                "label": LABEL,
+                "study_scope": STAGE3B0_STUDY_SCOPE,
+                "physics_result": False,
+                "stage3_go": False,
+                "three_dimensional_go": False,
+                "design_decision_note": DESIGN_DECISION_NOTE,
+                "verdict": "3B0_HOLD",
+                "reason": f"EVALUATION_EXCEPTION:{type(exc).__name__}",
+                "gates": {"G3B0-L": False, "G3B0-NEG": False, "G3B0-C": False},
+                "wall_s": round(time.perf_counter() - t0, 2),
+            }
+            _atomic_write_json(out_s, hold_s)
+            print(f"STAGE3B0_DONE verdict=3B0_HOLD reason={hold_s['reason']}", flush=True)
+            return 2
+
+    # --run-3b1 (IM-06: require verified 3B0_PASS before launching any 3B-1 workers)
+    out_s = args.out / "stage3b1_summary.json"
+    base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
+    if not args.evaluate_only:
+        ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
+        if ev_pre_3b0.get("verdict") != "3B0_PASS":
+            print(
+                f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
+                f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",
+                file=sys.stderr,
+            )
+            return 2
+    try:
+        specs = build_stage3b1_specs(limit_s=args.limit_s)
         if args.evaluate_only:
-            receipts = _load_arm_receipts(args.out, "S3B0_")
+            receipts = _load_arm_receipts(args.out, "S3B1_")
         else:
             tasks = [(sp, str(args.out)) for sp in specs]
             receipts = {}
@@ -2976,53 +3135,30 @@ def main(argv: list[str] | None = None) -> int:
                 with concurrent.futures.ProcessPoolExecutor(max_workers=w) as ex:
                     for aid, rec in ex.map(_run_one_3b_worker, tasks):
                         receipts[aid] = rec
-        summary = evaluate_stage3b0_suite(receipts)
+        summary = evaluate_stage3b1_suite(receipts, base_3b0)
         summary["wall_s"] = round(time.perf_counter() - t0, 2)
         summary["provenance"] = collect_stage3b_provenance(REPO, allow_no_git=args.allow_no_git)
-        summary["arm_statuses"] = {aid: receipts[aid].get("status") for aid in sorted(receipts)}
-        out_s = args.out / "stage3b0_summary.json"
-        tmp_s = args.out / f".stage3b0_summary.{os.getpid()}.tmp"
-        tmp_s.write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
-        tmp_s.replace(out_s)
-        print(f"STAGE3B0_DONE verdict={summary['verdict']} wall_s={summary['wall_s']}", flush=True)
+        summary["arm_statuses"] = _safe_arm_statuses(receipts)
+        _atomic_write_json(out_s, summary)
+        print(f"STAGE3B1_DONE verdict={summary['verdict']} wall_s={summary['wall_s']}", flush=True)
         return 0
-
-    # --run-3b1 (IM-06: require verified 3B0_PASS before launching any 3B-1 workers)
-    base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
-    if not args.evaluate_only:
-        ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
-        if ev_pre_3b0.get("verdict") != "3B0_PASS":
-            print(
-                f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
-                f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",
-                file=sys.stderr,
-            )
-            return 2
-    specs = build_stage3b1_specs(limit_s=args.limit_s)
-    if args.evaluate_only:
-        receipts = _load_arm_receipts(args.out, "S3B1_")
-    else:
-        tasks = [(sp, str(args.out)) for sp in specs]
-        receipts = {}
-        w = max(1, min(int(args.workers), len(tasks)))
-        if w == 1:
-            for t in tasks:
-                aid, rec = _run_one_3b_worker(t)
-                receipts[aid] = rec
-        else:
-            with concurrent.futures.ProcessPoolExecutor(max_workers=w) as ex:
-                for aid, rec in ex.map(_run_one_3b_worker, tasks):
-                    receipts[aid] = rec
-    summary = evaluate_stage3b1_suite(receipts, base_3b0)
-    summary["wall_s"] = round(time.perf_counter() - t0, 2)
-    summary["provenance"] = collect_stage3b_provenance(REPO, allow_no_git=args.allow_no_git)
-    summary["arm_statuses"] = {aid: receipts[aid].get("status") for aid in sorted(receipts)}
-    out_s = args.out / "stage3b1_summary.json"
-    tmp_s = args.out / f".stage3b1_summary.{os.getpid()}.tmp"
-    tmp_s.write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
-    tmp_s.replace(out_s)
-    print(f"STAGE3B1_DONE verdict={summary['verdict']} wall_s={summary['wall_s']}", flush=True)
-    return 0
+    except Exception as exc:
+        hold_s = {
+            "registration": STAGE3B1_REGISTRATION,
+            "label": LABEL,
+            "study_scope": STAGE3B1_STUDY_SCOPE,
+            "physics_result": False,
+            "stage3_go": False,
+            "three_dimensional_go": False,
+            "design_decision_note": DESIGN_DECISION_NOTE,
+            "verdict": "3B1_HOLD",
+            "reason": f"EVALUATION_EXCEPTION:{type(exc).__name__}",
+            "gates": {"G3B0-PREREQ": False, "G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
+            "wall_s": round(time.perf_counter() - t0, 2),
+        }
+        _atomic_write_json(out_s, hold_s)
+        print(f"STAGE3B1_DONE verdict=3B1_HOLD reason={hold_s['reason']}", flush=True)
+        return 2
 
 
 if __name__ == "__main__":

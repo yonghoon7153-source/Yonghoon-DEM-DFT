@@ -1,13 +1,13 @@
-# 코팅 2D MPM Stage 3B-0 (7원판 `W_ad = 0` 기준선 · 7팔 · v2.2) 비식별 실행 블록
+# 코팅 2D MPM Stage 3B-0 (7원판 `W_ad = 0` 기준선 · 7팔 · v2.3) 비식별 실행 블록
 
 > **`DEVELOPMENT_DATA_ONLY`** · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false`
-> **사전등록 근거**: `docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md` (v2.2 · Codex `COAT3B-IMPL-1210` `IM-01..IM-11` 반영 · `se_se_normal_mode = "com_centerline"`)
-> **상태**: 실행 블록 · 중립 18파일 코드 번들 준비 완료 — **Codex 좁은 재확인 리뷰(`COAT3B-IMPL2-1210`) `GO` 및 1저자 명시적 발사 `GO` (`--confirm-first-author-go --confirm-dft-notified`) 전 발사 금지**
+> **사전등록 근거**: `docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md` (v2.3 · Codex `COAT3B-IMPL2-1210` 잔여 5건 `IM-02·03·05·07·10` 반영 · `se_se_normal_mode = "com_centerline"`)
+> **상태**: 실행 블록 · 중립 18파일 코드 번들 준비 완료 — **Codex 최종 좁은 재확인 리뷰(`COAT3B-IMPL3-1210`) `GO` 및 1저자 명시적 발사 `GO` (`--confirm-first-author-go --confirm-dft-notified`) 전 발사 금지**
 
 ## 1. 파일 및 체크섬
 
-- 러너 스크립트: `s3b0_run.sh` (범용 비식별 — `RUN_MODE=local` [`HOST_ROLE=cpu_workstation`] 또는 `RUN_MODE=slurm` [`HOST_ROLE=cpu_cluster`, `--qos=cpu-60`, `--time=36:00:00`]; `IM-05` Slurm 명령 종료코드 실패 차단 + 정확 7팔 `arm_id` 대조 + 번들 압축 후 재검증, `IM-09` `--owner=0 --group=0 --numeric-owner`)
-- 설치·점검 블록: `s3b0_block.txt` (`23,053 B` · md5 `8000038e8fdadcabbc5c0a48f42f67d3` · 18개 비식별 파일 SHA-256 핀 · 본문 `!` 0건 · 장비 별칭 0건)
+- 러너 스크립트: `s3b0_run.sh` (범용 비식별 — `RUN_MODE=local` [`HOST_ROLE=cpu_workstation`] 또는 `RUN_MODE=slurm` [`HOST_ROLE=cpu_cluster`, `--qos=cpu-60`, `--time=36:00:00`]; `IM-05` Slurm 명령 종료코드 + 비정수 CPU 토큰 차단 + `bundle` `PY_VENV` 필수화 및 압축 전/후 7팔 `arm_id` 이중 대조, `IM-09` `--owner=0 --group=0 --numeric-owner`)
+- 설치·점검 블록: `s3b0_block.txt` (`24,455 B` · md5 `6073cee9d1a6127d69bfa6c592bec942` · 18개 비식별 파일 SHA-256 핀 · 본문 `!` 0건 · 장비 별칭 0건)
 - 블록 생성·검증기: `scripts/make_coating_stage3b0_block.py` (`--check` / `--make-code-tgz <path>`, 중립 tar 메타데이터 `uid=0/gid=0/root/root`)
 
 ## 2. 7팔 행렬 (단계별 올림 정수 · `V2-B02`)

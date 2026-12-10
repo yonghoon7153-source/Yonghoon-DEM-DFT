@@ -30,7 +30,7 @@ FORBIDDEN_ALIASES = tuple("".join(p) for p in (("hi", "t2"), ("ib", "b"), ("kg",
 NEUTRAL_MTIME = 1765324800  # 2026-12-10T00:00:00Z deterministic archive timestamp
 
 CODE_PINS = {
-    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md": "35415c55560862da9f938ded78ee9aa037a110cee3ca522dddd447b481de825c",
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md": "cadeb63a4613ccfbca18e21294d13495e4626dd00c19717446a1c7d7b67ae9ce",
     "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
     "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
     "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
@@ -40,13 +40,13 @@ CODE_PINS = {
     "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
     "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8",
     "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
-    "scripts/coating_mpm_stage3b.py": "7f2937adbfe43d781ea895ed7d99e9f1768690764824c4625bc9267868204c60",
+    "scripts/coating_mpm_stage3b.py": "9a3e52e0f653b781ddac068548e2261708a843c5842551a8eba0836ee884f8a8",
     "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
     "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
     "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
     "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
     "scripts/test_coating_mpm_stage3a.py": "38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22",
-    "scripts/test_coating_mpm_stage3b.py": "be3f72fde23027dba06639717ef3e8159b5146414971b0cc16336eb598a65e59",
+    "scripts/test_coating_mpm_stage3b.py": "720666daabad7af03e62b52277275d8818814968136ad118b425ec0a8427a158",
     "scripts/test_coating_stage3a0_amendment_and_contact.py": "e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c",
 }
 
@@ -110,7 +110,7 @@ def build_script_and_block(tool_text: str) -> str:
     body = tool_text.split("\n", 1)[1]
     head = [
         "set +H",
-        "# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너 v2.2) 설치 및 사전 점검 블록 (발사 안 함)",
+        "# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너 v2.3) 설치 및 사전 점검 블록 (발사 안 함)",
         "# 사용법: PY_VENV=<venv_python> bash ~/s3b0_block.txt",
         f"mkdir -p {RUN_DIR}",
         f"printf '#\\041/bin/bash\\n' > {RUN_DIR}/s3b0_run.sh",
