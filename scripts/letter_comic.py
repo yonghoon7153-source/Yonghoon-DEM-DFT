@@ -302,6 +302,17 @@ def _render_vector_screen_canvas(scr: dict[str, Any], logical_w: int, logical_h:
         px = int(round(float(b.get("px", 14)) * S))
         items.append(("badge", (b, f, tw, th, bb, px, py), th + py * 2))
 
+    if scr.get("search_bar"):
+        sb = scr["search_bar"]
+        fp = resolve_font(sb.get("weight", "bold"))
+        req_sz = int(round(float(sb.get("size", 12)) * S))
+        icon_w = int(16 * S)
+        f, _ = _fit_font_size(str(sb["text"]), fp, cw - pad_x * 2 - icon_w - 16 * S, ch, req_sz, min_size=9 * S, spacing=3 * S)
+        bb = d.textbbox((0, 0), str(sb["text"]), font=f)
+        tw, th = bb[2] - bb[0], bb[3] - bb[1]
+        py = int(round(float(sb.get("py", 5)) * S))
+        items.append(("search_bar", (sb, f, tw, th, bb, icon_w, py), max(th, int(12 * S)) + py * 2))
+
     for field, def_sz, def_w in (("title", 18, "bold"), ("value", 32, "bold"), ("subtitle", 12, "regular")):
         if scr.get(field):
             it = scr[field]
@@ -336,6 +347,38 @@ def _render_vector_screen_canvas(scr: dict[str, Any], logical_w: int, logical_h:
             tx = bx0 + px - bb[0]
             ty = by0 + py - bb[1]
             d.text((tx, ty), str(b["text"]), font=f, fill=tuple(b.get("fill", [255, 255, 255, 255])))
+        elif kind == "search_bar":
+            sb, f, tw, th, bb, icon_w, py = payload
+            bx0 = pad_x
+            bx1 = cw - pad_x
+            by0 = y
+            by1 = y + h_i
+            rad = int(round(float(sb.get("radius", 99)) * S))
+            d.rounded_rectangle(
+                [bx0, by0, bx1, by1],
+                radius=rad,
+                fill=tuple(sb.get("bg", [241, 244, 248, 255])),
+                outline=tuple(sb.get("border", [168, 178, 192, 255])),
+                width=max(1, int(1.2 * S)),
+            )
+            # Crisp vector magnifying glass icon (zero emoji tofu risk!)
+            ic_r = int(4.2 * S)
+            ic_cx = bx0 + int(11 * S)
+            ic_cy = int((by0 + by1) / 2.0) - int(0.8 * S)
+            ic_col = tuple(sb.get("icon_rgba", [76, 86, 102, 255]))
+            d.ellipse(
+                [ic_cx - ic_r, ic_cy - ic_r, ic_cx + ic_r, ic_cy + ic_r],
+                outline=ic_col,
+                width=max(2, int(1.5 * S)),
+            )
+            d.line(
+                [(ic_cx + int(ic_r * 0.72), ic_cy + int(ic_r * 0.72)), (ic_cx + int(ic_r * 1.55), ic_cy + int(ic_r * 1.55))],
+                fill=ic_col,
+                width=max(2, int(1.6 * S)),
+            )
+            tx = bx0 + int(20 * S) - bb[0]
+            ty = by0 + (h_i - th) / 2.0 - bb[1]
+            d.text((tx, ty), str(sb["text"]), font=f, fill=tuple(sb.get("fill", default_ink)))
         elif kind == "text":
             it, f, tw, th, bb = payload
             tx = (cw - tw) / 2.0 - bb[0]
@@ -484,7 +527,15 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         if b.get("center"):
             cx, cy = b["center"]
 
-        font_obj, used_sz = _fit_font_size(text, font_p, max_w, max_h, preferred_size, spacing=spacing)
+        font_obj, used_sz = _fit_font_size(
+            text,
+            font_p,
+            max_w,
+            max_h,
+            preferred_size,
+            min_size=int(b.get("min_size", 10)),
+            spacing=spacing,
+        )
         draw_rotated_multiline(img, text, font_obj, ink, (cx, cy), angle_deg=float(b.get("angle", 0.0)), spacing=spacing)
         applied_bubbles.append({"idx": idx, "size": used_sz, "center": [round(cx, 1), round(cy, 1)]})
 
@@ -592,10 +643,13 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 max_radius=int(scr.get("max_radius", 260)),
             )
             bx0, by0, bx1, by1 = bbox
-            lw, lh = max(40, bx1 - bx0), max(40, by1 - by0)
+            lw, lh = max(40, bx1 - bx0 + 1), max(40, by1 - by0 + 1)
             ui_img = _render_vector_screen_canvas(scr, lw, lh, default_ink)
             # Clip cleanly strictly inside the flood-filled interior mask (never overwrites ink border!)
-            full_ui = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            # Fill full_ui with screen background `bg` (NOT (0,0,0,0)!) so callout pointer tails and
+            # inclusive edge pixels stay seamless screen-white instead of turning pure black.
+            bg = tuple(scr.get("bg_rgba", [254, 254, 252, 255]))
+            full_ui = Image.new("RGBA", (w, h), bg)
             full_ui.paste(ui_img, (bx0, by0))
             mask = Image.new("L", (w, h), 0)
             mpx = mask.load()
