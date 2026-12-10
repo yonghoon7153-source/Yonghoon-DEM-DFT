@@ -222,6 +222,9 @@ evidenceScope: multi-source-primary
   - **K1 G8 (`kgy` · 09:17:07 KST):** `M=20` 본 런 **`완료 40 / 40 · 진행 0 · 문제 0`** (40점 모두 16–18회 SCF 수렴 · 30점 평균 26분 · `tmux k1g8 끝남` · GPU `3,853 / 24,576 MiB`). K1 문서 끝 절에 40점 완료 · `g8-table` · `ledger-add g8_dft` · `c2-volume --apply` · `tmux k1_q --k1_block 1` (최소판 남은 6런 `C1` 둘 + `C2` 넷 · ② `C3` 1,404 원자 `turbo` 98 % 앞에서 자동 멈춤) 블록을 추가하고 가짜 HOME 시험 `tools/space/test_k1g8_finish_block.sh` (**22/22 · 변이 18/18 빨강**) 통과.
   - **DEM 03 (`ibb` · `gbrlx010` JOBID `402147` · 09:17:07 → 09:31:12 KST):** `RUNNING` 경과 `13:35:54 / 6-00:00:00` (`gpu03`) · `01_gb_relax` BFGS 24 → 25 스텝 (SCF 25 → 26 · 최대 성분 힘 `0.0226` → `0.0252` ≤ 문턱 `0.0257 eV/Å` · `|ΔE| ≈ 6.4e-5 Ry` vs `etot_conv_thr 1e-5 Ry` 막바지) · GPU 최대 `17.7 / 24 GB` (R0 문턱 23 GB 안) · `02_open_relax` 대기.
   - **b2o3 (`gabia` · 09:16:53 KST):** `bsite_s2` `r2_BMLi_01_OB` BFGS 79 · SCF 4988 · 수렴 0 (`36,670 MiB · 100 %`) · `b2o3_chain` 대기 중 (`db/properties/b2o3_site_dft_runlog_2026_11_23.json` 에 진행 기록 덧붙임).
+- **12-10 09:44 KST (원격 잡 · kgy K1 G8 40점 표/장부/C2 부피/큐 블록 ① 재개 확인 — 사용자 출력)**:
+  - 블록 ①–⑤ 무오류 통과: `g8-table` 40행 (`253.15K=20 · 333.15K=20`) · `PWSCF WALL 합 = 17.979 GPU-h` (40/40 · 점당 27.0분) · `ledger-add g8_dft` (`done` · 누적 **71.27 / 450.0 GPU-h** · 장부 31행) · `c2-volume --apply` (`결정 6 건` · 마지막 `c2_volume_A3`) · `UMA 환경 지문` 일치 (`3ab6f56c7ab07df2…`) · `tmux k1_q` (`--k1_block 1` · `queue_4_b1.log`) 기동.
+  - 첫 화면 (09:44:09 KST): `G8 DFT [끝] · C1 0/2 [진행] · C2 0/4` · 지금 `c1_c1_T293.15_P+0.20 · md` · GPU `4.2 / 24 GB` · 남은 6런 (1,080 ps · 주 런 실측 ≈ 75–80 ps/h 기준 어림 ≈ 13–15 h · 예상 완료 12-10 23시–12-11 01시 KST · ② `C3` 앞 자동 정지).
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 

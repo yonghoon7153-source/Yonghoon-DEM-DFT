@@ -7,7 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 496건)
-- 2026-12-09 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-10 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …
 - 2026-12-09 · `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 …
 - 2026-12-09 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
@@ -217,7 +217,7 @@
 
 ## reviews/ (334)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-09 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-10 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
 - `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수)  (2026-12-01 · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…)

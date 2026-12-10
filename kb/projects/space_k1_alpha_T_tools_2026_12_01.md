@@ -675,3 +675,5 @@ plan2=k.load_plan(R); sys.exit(0 if k.latest_decision(plan2,"c2_volume_A3") is n
  && echo "✅ 띄움 (G8 40점 표 · 장부 기록 · C2 부피 · 큐 블록 ① C1+C2 재개) — 감시: watch -n 30 'K1_TMUX=k1_q bash \$HOME/work/runs/watch_k1_queue.sh \$HOME/work/runs/k1_alpha_kgy_2026_12_07'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계"
 ```
+
+- **실행 실측 (12-10 09:44:09 KST · 사용자 출력):** ①–⑤ 통과 · `g8-table` 40행 (`253.15K=20 · 333.15K=20`) · `PWSCF WALL 합 = 17.979 GPU-h` (40/40 · 점당 27.0분) · `ledger-add g8_dft done` (누적 `71.27 / 450.0 GPU-h` · 장부 31행) · `c2-volume --apply` (`결정 6 건` · 마지막 `c2_volume_A3`) · UMA 지문 일치 (`3ab6f56c7ab07df2…`) · `tmux k1_q` (`--k1_block 1` · `queue_4_b1.log`) 기동 (`C1 0/2 [진행]` · 지금 `c1_c1_T293.15_P+0.20 · md` · 예상 완료 ≈ 12-10 23시–12-11 01시 KST · ② `C3` 앞 자동 정지).
