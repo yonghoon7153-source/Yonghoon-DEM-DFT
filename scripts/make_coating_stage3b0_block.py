@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Build the de-identified md5-gated paste block and 21-file code bundle for Stage 3B-0 (7-disk W_ad=0).
+"""Build the de-identified md5-gated paste block and 18-file clean code bundle for Stage 3B-0 (7-disk W_ad=0).
 
     python3 scripts/make_coating_stage3b0_block.py                     # write s3b0_block.txt
     python3 scripts/make_coating_stage3b0_block.py --check             # exit 1 if stale
-    python3 scripts/make_coating_stage3b0_block.py --make-code-tgz P   # pack pinned 21-file tarball
+    python3 scripts/make_coating_stage3b0_block.py --make-code-tgz P   # pack pinned 18-file neutral tarball
 
 Enforces Codex V2-A02 (zero host aliases, neutral env_host.json), COAT3A1-RES-P3-02 (SHA256SUMS.txt excludes self),
-and COAT3A1-RES-P3-03 (os_cpu_count + nproc --all). Never launches jobs or connects to any remote host.
+COAT3A1-RES-P3-03 (os_cpu_count + nproc --all), IM-05 (fail-closed Slurm/bundle checks), and IM-09 (neutral tar
+metadata uid=0/gid=0/root/root and zero legacy host aliases across all 18 pinned members).
+Never launches jobs or connects to any remote host.
 """
 from __future__ import annotations
 
@@ -25,11 +27,10 @@ DELIM = "S3B0_RUN_EOF"
 BANG = chr(33)
 SHEBANG = "#" + BANG + "/bin/bash"
 FORBIDDEN_ALIASES = tuple("".join(p) for p in (("hi", "t2"), ("ib", "b"), ("kg", "y"), ("ga", "bia")))
+NEUTRAL_MTIME = 1765324800  # 2026-12-10T00:00:00Z deterministic archive timestamp
 
 CODE_PINS = {
-    "docs/reviews/coating_stage3a0_prereg_draft_20261206.md": "4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1",
-    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md": "30aa060d9703ba19634f8b19e0024d7aa56d27c594c469bf03f9e72c72f56968",
-    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md": "10fb4e48ba3eba74d015b5117e589b00b761d0fc464454f3023b1d4a5ecc0f3a",
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md": "35415c55560862da9f938ded78ee9aa037a110cee3ca522dddd447b481de825c",
     "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
     "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
     "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
@@ -39,15 +40,14 @@ CODE_PINS = {
     "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
     "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8",
     "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
-    "scripts/coating_mpm_stage3b.py": "0aaa57076e54dd5296d0c3dcb64935c00b0c3fc6ae4c5821a5c2be5beebbc2e7",
+    "scripts/coating_mpm_stage3b.py": "7f2937adbfe43d781ea895ed7d99e9f1768690764824c4625bc9267868204c60",
     "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
     "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
     "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
     "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
     "scripts/test_coating_mpm_stage3a.py": "38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22",
-    "scripts/test_coating_mpm_stage3b.py": "a067259ca225acb5843ed4ec1958032aadfb7f358593914d829ce1436b53e23e",
+    "scripts/test_coating_mpm_stage3b.py": "be3f72fde23027dba06639717ef3e8159b5146414971b0cc16336eb598a65e59",
     "scripts/test_coating_stage3a0_amendment_and_contact.py": "e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c",
-    "scripts/test_coating_stage3a1_adhesion.py": "939bcc3bb66a977d61d580ed65a8b3f3a3d285b3388bc12f73c1cf7d67b3cb72",
 }
 
 
@@ -57,7 +57,6 @@ def lint(path: Path, text: str) -> list[str]:
     if first != SHEBANG:
         errs.append(f"{path.name}: first line must be bash shebang")
     if BANG in body:
-        # Allow only the single sbatch shebang inside heredoc? No — even sbatch shebang can use printf or avoid literal bang!
         errs.append(f"{path.name}: {body.count(BANG)} bang character(s) in body")
     if "\t" in text:
         errs.append(f"{path.name}: tab character found")
@@ -69,6 +68,8 @@ def lint(path: Path, text: str) -> list[str]:
         errs.append(f"{path.name}: contains heredoc delimiter {DELIM}")
     if "-not -name 'SHA256SUMS.txt'" not in text:
         errs.append(f"{path.name}: missing COAT3A1-RES-P3-02 self-hash exclusion")
+    if "--owner=0 --group=0 --numeric-owner" not in text:
+        errs.append(f"{path.name}: missing IM-09 neutral tar owner flags")
     low = text.lower()
     for alias in FORBIDDEN_ALIASES:
         if alias in low:
@@ -91,9 +92,16 @@ def verify_repo_pins() -> list[str]:
         if not fp.is_file():
             errs.append(f"missing repo file: {rel}")
             continue
-        got = hashlib.sha256(fp.read_bytes()).hexdigest()
+        raw = fp.read_bytes()
+        got = hashlib.sha256(raw).hexdigest()
         if got != want:
             errs.append(f"sha256 mismatch on {rel}: {got} != {want}")
+        if b"\r" in raw:
+            errs.append(f"CR line ending found in pinned file: {rel}")
+        low = raw.decode("utf-8", errors="ignore").lower()
+        for alias in FORBIDDEN_ALIASES:
+            if alias in low:
+                errs.append(f"forbidden host alias {alias!r} found in pinned file: {rel}")
     return errs
 
 
@@ -102,7 +110,7 @@ def build_script_and_block(tool_text: str) -> str:
     body = tool_text.split("\n", 1)[1]
     head = [
         "set +H",
-        "# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너) 설치 및 사전 점검 블록 (발사 안 함)",
+        "# 코팅 Stage 3B-0 (7원판 W_ad = 0 기준선 · 7팔 · 비식별 범용 러너 v2.2) 설치 및 사전 점검 블록 (발사 안 함)",
         "# 사용법: PY_VENV=<venv_python> bash ~/s3b0_block.txt",
         f"mkdir -p {RUN_DIR}",
         f"printf '#\\041/bin/bash\\n' > {RUN_DIR}/s3b0_run.sh",
@@ -116,6 +124,15 @@ def build_script_and_block(tool_text: str) -> str:
     return "\n".join(head) + "\n" + body + DELIM + "\n" + gate + "\n"
 
 
+def _neutral_tar_filter(ti: tarfile.TarInfo) -> tarfile.TarInfo:
+    ti.uid = 0
+    ti.gid = 0
+    ti.uname = "root"
+    ti.gname = "root"
+    ti.mtime = NEUTRAL_MTIME
+    return ti
+
+
 def make_code_tgz(out_tgz: Path) -> int:
     errs = verify_repo_pins()
     if errs:
@@ -125,7 +142,7 @@ def make_code_tgz(out_tgz: Path) -> int:
     out_tgz.parent.mkdir(parents=True, exist_ok=True)
     with tarfile.open(out_tgz, "w:gz") as tf:
         for rel in sorted(CODE_PINS):
-            tf.add(ROOT / rel, arcname=rel)
+            tf.add(ROOT / rel, arcname=rel, filter=_neutral_tar_filter)
     h = hashlib.sha256(out_tgz.read_bytes()).hexdigest()
     print(f"OK packed {out_tgz.name} ({out_tgz.stat().st_size} B, {len(CODE_PINS)} files) sha256={h}")
     return 0
@@ -136,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--tool", type=Path, default=D / "s3b0_run.sh")
     ap.add_argument("--out", type=Path, default=D / "s3b0_block.txt")
     ap.add_argument("--check", action="store_true", help="exit non-zero if repo pins or s3b0_block.txt are stale")
-    ap.add_argument("--make-code-tgz", type=Path, default=None, help="pack 21 pinned files into tarball")
+    ap.add_argument("--make-code-tgz", type=Path, default=None, help="pack 18 clean pinned files into neutral tarball")
     a = ap.parse_args(argv)
 
     if a.make_code_tgz is not None:

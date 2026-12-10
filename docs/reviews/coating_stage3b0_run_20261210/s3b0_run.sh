@@ -1,7 +1,8 @@
 #!/bin/bash
-# Coating 2D MPM Stage 3B-0 (v2.1 ratified) — 7-Disk Cluster W_ad=0 Baseline (7 arms)
-# De-identified host-agnostic runner (Codex V2-A02): supports RUN_MODE=local (cpu_workstation) or RUN_MODE=slurm (cpu_cluster).
-# Closes COAT3A1-RES-P3-02 (SHA256SUMS.txt excludes self) and P3-03 (os_cpu_count + nproc --all).
+# Coating 2D MPM Stage 3B-0 (v2.2 ratified) — 7-Disk Cluster W_ad=0 Baseline (7 arms)
+# De-identified host-agnostic runner (Codex V2-A02 & IM-05/IM-09): supports RUN_MODE=local (cpu_workstation) or RUN_MODE=slurm (cpu_cluster).
+# Closes COAT3A1-RES-P3-02 (SHA256SUMS.txt excludes self), P3-03 (os_cpu_count + nproc --all),
+# IM-05 (strict Slurm rc check & exact 7-arm bundle verify), and IM-09 (18 clean code pins & neutral tar owner).
 # Never embeds host aliases, hostnames, IPs, accounts, or private home paths.
 # Usage:
 #   PY_VENV=/path/to/venv/bin/python bash ~/coating_stage3b0_run_20261210/s3b0_run.sh check
@@ -37,10 +38,10 @@ export VECLIB_MAXIMUM_THREADS=1
 export NUMEXPR_NUM_THREADS=1
 export BLIS_NUM_THREADS=1
 
+EXPECTED_ARMS="S3B0_C36_MU50_DT36H_S202 S3B0_C36_MU50_DT36_S202 S3B0_C36_MU50_DT36_S101 S3B0_C24_MU50_DT24H_S202 S3B0_C24_MU50_DT36_S202 S3B0_C24_MU50_DT24_S202 S3B0_C18_MU50_DT36_S202"
+
 PINNED_SHA256="
-4c6da8a92ecc067e484c6bd8c914aa8ad7b8c7289b3b2493cf7ce1142efdb9e1  docs/reviews/coating_stage3a0_prereg_draft_20261206.md
-30aa060d9703ba19634f8b19e0024d7aa56d27c594c469bf03f9e72c72f56968  docs/reviews/coating_stage3a1_prereg_draft_20261209.md
-10fb4e48ba3eba74d015b5117e589b00b761d0fc464454f3023b1d4a5ecc0f3a  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
+35415c55560862da9f938ded78ee9aa037a110cee3ca522dddd447b481de825c  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
 4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b  docs/reviews/suyoung_floor_contact_20261123/material_floor.py
 d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
 95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297  docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
@@ -50,15 +51,14 @@ b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coatin
 d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
-0aaa57076e54dd5296d0c3dcb64935c00b0c3fc6ae4c5821a5c2be5beebbc2e7  scripts/coating_mpm_stage3b.py
+7f2937adbfe43d781ea895ed7d99e9f1768690764824c4625bc9267868204c60  scripts/coating_mpm_stage3b.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
-a067259ca225acb5843ed4ec1958032aadfb7f358593914d829ce1436b53e23e  scripts/test_coating_mpm_stage3b.py
+be3f72fde23027dba06639717ef3e8159b5146414971b0cc16336eb598a65e59  scripts/test_coating_mpm_stage3b.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
-939bcc3bb66a977d61d580ed65a8b3f3a3d285b3388bc12f73c1cf7d67b3cb72  scripts/test_coating_stage3a1_adhesion.py
 "
 
 do_check() {
@@ -84,7 +84,7 @@ do_check() {
             ;;
     esac
 
-    # 1. Memory check (local mode) or Slurm partition/quota check (slurm mode)
+    # 1. Memory check (local mode) or Slurm partition/quota check (slurm mode, fail-closed IM-05)
     if [ "$RUN_MODE" = "local" ]; then
         if command -v free >/dev/null 2>&1; then
             local mem_line mem_total mem_avail
@@ -101,37 +101,69 @@ do_check() {
             echo "  FAIL free command missing"
             fail=$((fail + 1))
         fi
-        local dup_cnt
-        dup_cnt="$(ps -eo args 2>/dev/null | grep -F 'coating_mpm_stage3b.py' | grep -v grep | wc -l | tr -d ' ')"
-        if [ "${dup_cnt:-0}" -eq 0 ]; then
-            echo "  OK running processes: no duplicate coating_mpm_stage3b.py"
-        else
-            echo "  FAIL running processes: found ${dup_cnt} active Stage 3B runner(s)"
+        local ps_out ps_rc dup_cnt
+        ps_out="$(ps -eo args 2>/dev/null)"
+        ps_rc=$?
+        if [ "$ps_rc" -ne 0 ]; then
+            echo "  FAIL ps command failed (rc=${ps_rc})"
             fail=$((fail + 1))
+        else
+            dup_cnt="$(printf '%s\n' "$ps_out" | grep -F 'coating_mpm_stage3b.py' | grep -v grep | wc -l | tr -d ' ')"
+            if [ "${dup_cnt:-0}" -eq 0 ]; then
+                echo "  OK running processes: no duplicate coating_mpm_stage3b.py"
+            else
+                echo "  FAIL running processes: found ${dup_cnt} active Stage 3B runner(s)"
+                fail=$((fail + 1))
+            fi
         fi
     elif [ "$RUN_MODE" = "slurm" ]; then
         if command -v sinfo >/dev/null 2>&1 && command -v squeue >/dev/null 2>&1 && command -v sbatch >/dev/null 2>&1; then
-            local sinfo_line same_cnt used_cpus
-            sinfo_line="$(sinfo -h -p "$SLURM_PARTITION" -o '%P|%a|%l|%D|%t|%C' 2>/dev/null | head -n 1 || true)"
-            if [ -n "$sinfo_line" ]; then
+            local sinfo_out sinfo_rc sinfo_line
+            sinfo_out="$(sinfo -h -p "$SLURM_PARTITION" -o '%P|%a|%l|%D|%t|%C' 2>/dev/null)"
+            sinfo_rc=$?
+            sinfo_line="$(printf '%s\n' "$sinfo_out" | head -n 1)"
+            if [ "$sinfo_rc" -eq 0 ] && [ -n "$sinfo_line" ]; then
                 echo "  OK sinfo (${SLURM_PARTITION}): ${sinfo_line}"
             else
-                echo "  FAIL sinfo returned empty for partition ${SLURM_PARTITION}"
+                echo "  FAIL sinfo failed (rc=${sinfo_rc}) or returned empty for partition ${SLURM_PARTITION}"
                 fail=$((fail + 1))
             fi
-            same_cnt="$(squeue -h -u "$USER" -n "$JOB_NAME" 2>/dev/null | awk 'NF {c++} END {print c+0}')"
-            if [ "${same_cnt:-0}" -eq 0 ]; then
-                echo "  OK queue: no duplicate job named ${JOB_NAME}"
-            else
-                echo "  FAIL queue: found ${same_cnt} existing job(s) named ${JOB_NAME}"
+
+            local sq_name_out sq_name_rc same_cnt
+            sq_name_out="$(squeue -h -u "$USER" -n "$JOB_NAME" 2>/dev/null)"
+            sq_name_rc=$?
+            if [ "$sq_name_rc" -ne 0 ]; then
+                echo "  FAIL squeue duplicate-job query failed (rc=${sq_name_rc})"
                 fail=$((fail + 1))
+            else
+                same_cnt="$(printf '%s\n' "$sq_name_out" | awk 'NF {c++} END {print c+0}')"
+                if [ "${same_cnt:-0}" -eq 0 ]; then
+                    echo "  OK queue: no duplicate job named ${JOB_NAME}"
+                else
+                    echo "  FAIL queue: found ${same_cnt} existing job(s) named ${JOB_NAME}"
+                    fail=$((fail + 1))
+                fi
             fi
-            used_cpus="$(squeue -h -u "$USER" -o '%q %C' 2>/dev/null | awk -v q="$SLURM_QOS" '$1==q {s+=$2} END {print s+0}')"
-            if [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
-                echo "  OK qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} <= cap=${SLURM_CPU_CAP}"
-            else
-                echo "  FAIL qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} > cap=${SLURM_CPU_CAP}"
+
+            local sq_qos_out sq_qos_rc used_cpus
+            sq_qos_out="$(squeue -h -u "$USER" -o '%q %C' 2>/dev/null)"
+            sq_qos_rc=$?
+            if [ "$sq_qos_rc" -ne 0 ]; then
+                echo "  FAIL squeue qos quota query failed (rc=${sq_qos_rc})"
                 fail=$((fail + 1))
+            else
+                used_cpus="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '$1==q {s+=$2} END {print s+0}')"
+                if [ -n "$used_cpus" ] && [ "$used_cpus" -ge 0 ] 2>/dev/null && [ "$SLURM_CPUS" -gt 0 ] 2>/dev/null && [ "$SLURM_CPU_CAP" -gt 0 ] 2>/dev/null; then
+                    if [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
+                        echo "  OK qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} <= cap=${SLURM_CPU_CAP}"
+                    else
+                        echo "  FAIL qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} > cap=${SLURM_CPU_CAP}"
+                        fail=$((fail + 1))
+                    fi
+                else
+                    echo "  FAIL invalid numeric cpu quota values: used=${used_cpus} req=${SLURM_CPUS} cap=${SLURM_CPU_CAP}"
+                    fail=$((fail + 1))
+                fi
             fi
         else
             echo "  FAIL slurm commands (sinfo/squeue/sbatch) not available"
@@ -168,7 +200,7 @@ do_check() {
         fail=$((fail + 1))
     fi
 
-    # 4. Pinned 21-file code hash verification
+    # 4. Pinned 18-file clean code hash verification (IM-09)
     if [ -d "$CODE_ROOT" ]; then
         local code_bad=0
         local expect_sha rel_path got_sha
@@ -190,7 +222,7 @@ do_check() {
 $PINNED_SHA256
 SHA_LIST
         if [ "$code_bad" -eq 0 ]; then
-            echo "  OK code sha256 pins: 21/21 matched (locked Stage 3A solver 4a06dcd7...)"
+            echo "  OK code sha256 pins: 18/18 matched (locked Stage 3A solver 4a06dcd7...)"
         else
             fail=$((fail + code_bad))
         fi
@@ -212,18 +244,19 @@ SHA_LIST
 
     # 6. Runner self-check (--check-3b0)
     if [ "$fail" -eq 0 ]; then
-        local chk_out chk_ok
+        local chk_out chk_rc chk_ok
         chk_out="$("$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b.py" --check-3b0 2>&1)"
-        if [ $? -eq 0 ]; then
-            chk_ok="$("$PY_VENV" -c 'import json, sys; d=json.loads(sys.stdin.read()); ok=(d.get("status")=="CHECK_3B0_OK" and d.get("n_arms")==7 and d.get("contact_mode")=="legacy_node" and d.get("zero_t0_halo_all") is True and d.get("locked_stage3a_sha256_ok") is True); print("OK" if ok else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
+        chk_rc=$?
+        if [ "$chk_rc" -eq 0 ]; then
+            chk_ok="$("$PY_VENV" -c 'import json, sys; d=json.loads(sys.stdin.read()); ok=(d.get("status")=="CHECK_3B0_OK" and d.get("registration")=="coating_stage3b0_7disk_baseline_20261210_v2_2" and d.get("n_arms")==7 and d.get("contact_mode")=="legacy_node" and d.get("zero_t0_halo_all") is True and d.get("locked_stage3a_sha256_ok") is True); print("OK" if ok else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
             if [ "$chk_ok" = "OK" ]; then
-                echo "  OK --check-3b0: status=CHECK_3B0_OK n_arms=7 legacy_node zero_t0_halo_all=True"
+                echo "  OK --check-3b0: status=CHECK_3B0_OK n_arms=7 v2_2 legacy_node zero_t0_halo_all=True"
             else
                 echo "  FAIL --check-3b0 output contract mismatch"
                 fail=$((fail + 1))
             fi
         else
-            echo "  FAIL --check-3b0 exited non-zero"
+            echo "  FAIL --check-3b0 exited non-zero (rc=${chk_rc})"
             fail=$((fail + 1))
         fi
     fi
@@ -293,32 +326,34 @@ export BLIS_NUM_THREADS=1
 
 "${PY_VENV}" "${CODE_ROOT}/scripts/coating_mpm_stage3b.py" --run-3b0 --out "${OUT_DIR}" --workers "${WORKERS}" --limit-s "${LIMIT_S}" --allow-no-git
 SBATCH_EOF
-        local jid
+        local jid sb_rc
         jid="$(sbatch --parsable "$sb")"
-        if [ $? -eq 0 ] && [ -n "$jid" ]; then
+        sb_rc=$?
+        if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
             echo "$jid" > "$RUN/jobid.txt"
             echo "SUBMITTED job_id=${jid} arms=7 workers=${WORKERS} time=${SLURM_TIME} qos=${SLURM_QOS}"
             echo "watch: watch -n 30 'squeue -u \"\$USER\"; RUN_MODE=slurm bash $RUN/s3b0_run.sh status'"
             return 0
         else
-            echo "STOP sbatch submission failed"
+            echo "STOP sbatch submission failed (rc=${sb_rc})"
             return 2
         fi
     fi
 
-    local bg_pid
+    local bg_pid bg_rc
     bg_pid="$("$PY_VENV" -c 'import subprocess, sys
 log_f = open(sys.argv[1], "wb")
 p = subprocess.Popen(sys.argv[2:], stdin=subprocess.DEVNULL, stdout=log_f, stderr=subprocess.STDOUT, start_new_session=True)
 print(p.pid)
 ' "$OUT_DIR/run.log" "$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b.py" --run-3b0 --out "$OUT_DIR" --workers "$WORKERS" --limit-s "$LIMIT_S" --allow-no-git)"
-    if [ $? -eq 0 ] && [ -n "$bg_pid" ]; then
+    bg_rc=$?
+    if [ "$bg_rc" -eq 0 ] && [ -n "$bg_pid" ]; then
         echo "$bg_pid" > "$RUN/pid.txt"
         echo "LAUNCHED pid=${bg_pid} arms=7 workers=${WORKERS} limit_s=${LIMIT_S}"
         echo "watch: watch -n 30 'bash $RUN/s3b0_run.sh status'"
         return 0
     else
-        echo "STOP failed to spawn background runner"
+        echo "STOP failed to spawn background runner (rc=${bg_rc})"
         return 2
     fi
 }
@@ -331,9 +366,13 @@ do_status() {
         jid="$(cat "$RUN/jobid.txt" 2>/dev/null | tr -d '[:space:]')"
         id_tag="job=${jid}"
         if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
-            local qst
-            qst="$(squeue -h -j "$jid" -o '%T' 2>/dev/null | head -n 1 || true)"
-            if [ -n "$qst" ]; then
+            local qst_out qst_rc qst
+            qst_out="$(squeue -h -j "$jid" -o '%T' 2>/dev/null)"
+            qst_rc=$?
+            qst="$(printf '%s\n' "$qst_out" | head -n 1)"
+            if [ "$qst_rc" -ne 0 ]; then
+                state="SQUEUE_ERROR_RC_${qst_rc}"
+            elif [ -n "$qst" ]; then
                 state="$qst"
             else
                 state="FINISHED_OR_LEFT_QUEUE"
@@ -350,9 +389,12 @@ do_status() {
         fi
     fi
     local done_cnt=0
-    if [ -d "$OUT_DIR" ]; then
-        done_cnt="$(find "$OUT_DIR" -maxdepth 2 -name 'arm_receipt.json' 2>/dev/null | wc -l | tr -d ' ')"
-    fi
+    local arm
+    for arm in $EXPECTED_ARMS; do
+        if [ -f "$OUT_DIR/$arm/arm_receipt.json" ]; then
+            done_cnt=$((done_cnt + 1))
+        fi
+    done
     local summ="no"
     if [ -f "$OUT_DIR/stage3b0_summary.json" ]; then
         summ="yes"
@@ -366,31 +408,64 @@ do_status() {
 }
 
 do_bundle() {
+    # IM-05: enforce valid RUN_MODE & HOST_ROLE inside bundle too
+    case "$RUN_MODE" in
+        local|slurm) ;;
+        *)
+            echo "STOP invalid RUN_MODE=${RUN_MODE} (expected local or slurm)"
+            return 2
+            ;;
+    esac
+    case "$HOST_ROLE" in
+        cpu_workstation|cpu_cluster) ;;
+        *)
+            echo "STOP invalid HOST_ROLE=${HOST_ROLE} (must be cpu_workstation or cpu_cluster)"
+            return 2
+            ;;
+    esac
+
     if [ -f "$OUT_DIR/stage3b0_summary.json" ]; then
         :
     else
         echo "STOP stage3b0_summary.json missing — run not finished"
         return 2
     fi
-    local done_cnt
-    done_cnt="$(find "$OUT_DIR" -maxdepth 2 -name 'arm_receipt.json' 2>/dev/null | wc -l | tr -d ' ')"
-    if [ "$done_cnt" -ne 7 ]; then
-        echo "STOP expected 7 arm_receipt.json files, found ${done_cnt}"
-        return 2
-    fi
+
+    # IM-05: verify ALL 7 exact expected Stage 3B-0 arm directories and arm_receipt.json files
     local stage="$RUN/.bundle_stage"
     rm -rf "$stage"
     mkdir -p "$stage"
     cp "$OUT_DIR/stage3b0_summary.json" "$stage/stage3b0_summary.json"
-    local d arm
-    for d in "$OUT_DIR"/S3B0_*; do
-        [ -d "$d" ] || continue
-        arm="$(basename "$d")"
-        if [ -f "$d/arm_receipt.json" ]; then
+
+    local arm staged_arms=0 id_ok
+    for arm in $EXPECTED_ARMS; do
+        if [ -f "$OUT_DIR/$arm/arm_receipt.json" ]; then
+            if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
+                id_ok="$("$PY_VENV" -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print("OK" if isinstance(d, dict) and d.get("arm_id")==sys.argv[2] else "BAD")' "$OUT_DIR/$arm/arm_receipt.json" "$arm" 2>/dev/null || echo "BAD")"
+                if [ "$id_ok" = "OK" ]; then
+                    :
+                else
+                    echo "STOP arm_receipt.json arm_id mismatch or invalid JSON for ${arm}"
+                    rm -rf "$stage"
+                    return 2
+                fi
+            fi
             mkdir -p "$stage/$arm"
-            cp "$d/arm_receipt.json" "$stage/$arm/arm_receipt.json"
+            cp "$OUT_DIR/$arm/arm_receipt.json" "$stage/$arm/arm_receipt.json"
+            staged_arms=$((staged_arms + 1))
+        else
+            echo "STOP missing expected arm_receipt.json for ${arm}"
+            rm -rf "$stage"
+            return 2
         fi
     done
+
+    if [ "$staged_arms" -ne 7 ]; then
+        echo "STOP expected 7 staged arm receipts, got ${staged_arms}"
+        rm -rf "$stage"
+        return 2
+    fi
+
     local py_ver="unknown" np_ver="unknown" os_cpu="0" nproc_cnt="0" mem_tot="0" mem_av="0"
     if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
         py_ver="$("$PY_VENV" -c 'import platform; print(platform.python_version())' 2>/dev/null || echo unknown)"
@@ -418,9 +493,40 @@ do_bundle() {
 ENV_JSON
     # COAT3A1-RES-P3-02: exclude SHA256SUMS.txt itself so sha256sum -c passes 100%
     (cd "$stage" && find . -type f -not -name 'SHA256SUMS.txt' | sed 's|^\./||' | sort | xargs sha256sum > SHA256SUMS.txt)
+    if (cd "$stage" && sha256sum -c --quiet SHA256SUMS.txt); then
+        :
+    else
+        echo "STOP staged SHA256SUMS.txt self-verification failed"
+        rm -rf "$stage"
+        return 2
+    fi
+
+    # IM-09: neutral numeric owner (uid=0, gid=0) so local usernames/groups never leak into receipt archive
     local tgz="$RUN/stage3b0_receipt.tgz"
-    tar -czf "$tgz" -C "$stage" .
+    tar --owner=0 --group=0 --numeric-owner -czf "$tgz" -C "$stage" .
+    local tar_rc=$?
     rm -rf "$stage"
+    if [ "$tar_rc" -ne 0 ]; then
+        echo "STOP tar failed (rc=${tar_rc})"
+        return 2
+    fi
+
+    # IM-05: post-archive unpack check (10 files + sha256sum -c PASS)
+    local vdir="$RUN/.bundle_verify"
+    rm -rf "$vdir"
+    mkdir -p "$vdir"
+    tar -xzf "$tgz" -C "$vdir"
+    local vcnt
+    vcnt="$(find "$vdir" -type f | wc -l | tr -d ' ')"
+    if [ "$vcnt" -eq 10 ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
+        :
+    else
+        echo "STOP post-archive verification failed (files=${vcnt})"
+        rm -rf "$vdir"
+        return 2
+    fi
+    rm -rf "$vdir"
+
     local tgz_sha
     tgz_sha="$(sha256sum "$tgz" | awk '{print $1}')"
     echo "BUNDLED file=stage3b0_receipt.tgz arms=7 sha256=${tgz_sha}"

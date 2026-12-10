@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Coating 2D MPM Stage 3B (v2.1 ratified) — 7-Disk Cluster W_ad=0 Baseline (3B-0) & W* Sweep (3B-1).
+"""Coating 2D MPM Stage 3B (v2.2 ratified) — 7-Disk Cluster W_ad=0 Baseline (3B-0) & W* Sweep (3B-1).
 
-Preregistration: docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md (v2.1, ratified 2026-12-10)
-Codex closure review: COAT3A1-3BV21-1210 (GO · 5/5 CLOSED)
+Preregistration: docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md (v2.2, 2026-12-10)
+Codex reviews: COAT3A1-3BV21-1210 (GO) · COAT3B-IMPL-1210 (IM-01..IM-11 closure)
 
 Strictly imports locked Stage 3A (`scripts/coating_mpm_stage3a.py`, sha256
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2), Stage 2C, Stage 2B,
@@ -27,6 +27,7 @@ for _thr_var in (
     os.environ.setdefault(_thr_var, "1")
 
 import argparse
+from collections import deque
 import concurrent.futures
 import csv
 import hashlib
@@ -52,15 +53,18 @@ import coating_mpm_impact_pilot as pilot  # noqa: E402
 import coating_mpm_stage3a as cm  # noqa: E402
 
 # ---------------------------------------------------------------------------
-# 0. Scope Labels & Ratified Stage 3B v2.1 Constants (§1, §2)
+# 0. Scope Labels & Ratified Stage 3B v2.2 Constants (§1, §2)
 # ---------------------------------------------------------------------------
 
 LABEL = cm.LABEL
 DESIGN_DECISION_NOTE = cm.DESIGN_DECISION_NOTE
-STAGE3B0_REGISTRATION = "coating_stage3b0_7disk_baseline_20261210_v2_1"
-STAGE3B0_STUDY_SCOPE = "STAGE3B0_7DISK_CLUSTER_BASELINE_WAD0_V2_1"
-STAGE3B1_REGISTRATION = "coating_stage3b1_7disk_wad_sweep_20261210_v2_1"
-STAGE3B1_STUDY_SCOPE = "STAGE3B1_7DISK_CLUSTER_WAD_SWEEP_V2_1"
+STAGE3B0_REGISTRATION = "coating_stage3b0_7disk_baseline_20261210_v2_2"
+STAGE3B0_STUDY_SCOPE = "STAGE3B0_7DISK_CLUSTER_BASELINE_WAD0_V2_2"
+STAGE3B1_REGISTRATION = "coating_stage3b1_7disk_wad_sweep_20261210_v2_2"
+STAGE3B1_STUDY_SCOPE = "STAGE3B1_7DISK_CLUSTER_WAD_SWEEP_V2_2"
+SE_SE_NORMAL_MODE_STAGE3B = "com_centerline"
+BOUNDARY_EPS = 1e-12
+DIAG_SAMPLE_STRIDE_STEPS = 25
 
 LOCKED_STAGE3A_SHA256 = "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2"
 DEFAULT_ARM_LIMIT_S = 36.0 * 3600.0  # 36h default per-arm safety budget for 7-disk 36c runs
@@ -77,6 +81,7 @@ U_PINCH = Y_BLADE0 - Y_B_END   # 0.0550
 U_REL = Y_REL_END - Y_B_END    # 0.0750
 T_DWELL = 1.0
 T_HOLD_FREE = 2.0
+T_TOTAL_STAGE3B = U_PINCH / cm.V_B + T_DWELL + U_REL / cm.V_B + T_HOLD_FREE
 W_C309 = 10.0 * cm.T1_BESSEL   # 0.4161899064319647 (fixed physical time window)
 TAIL_WINDOW_TIME = 5.0 * cm.T1_BESSEL
 
@@ -175,7 +180,7 @@ def _disk_intra_neighbor_pairs(cells: int) -> tuple[np.ndarray, np.ndarray]:
 
 
 def build_stage3b_cluster_geometry(seed: int, cells: int) -> dict[str, Any]:
-    """Build ratified Stage 3B v2.1 7-disk geometry (x_shift_phys=0.0, dy_lift=+0.0030, independent dOmega_0,d)."""
+    """Build ratified Stage 3B v2.2 7-disk geometry (x_shift_phys=0.0, dy_lift=+0.0030, independent dOmega_0,d)."""
     g = cm.validate_lattice_cells(int(cells), require_common_100=True)
     h = 1.0 / float(g)
     am_c = AM_CENTER.copy()
@@ -341,7 +346,11 @@ def _check_stencil_bounds_per_disk(x: np.ndarray, se_ids: np.ndarray, active_dis
 
 
 def _compute_internal_empty_cells_for_points(pts: np.ndarray, grid: int) -> int:
-    """Count cells with 0 particles of this disk whose all 4 orthogonal neighbor cells are occupied by this disk."""
+    """Count enclosed internal empty cells via 4-connected exterior BFS flood-fill (IM-08).
+
+    Detects single-cell and multi-cell enclosed voids while treating any notch/cavity connected
+    to the padded bounding-box exterior as external (0 internal empty cells).
+    """
     if len(pts) == 0:
         return 0
     cx = np.floor(pts[:, 0] * float(grid)).astype(int)
@@ -351,18 +360,56 @@ def _compute_internal_empty_cells_for_points(pts: np.ndarray, grid: int) -> int:
     min_y, max_y = int(cy.min()), int(cy.max())
     if (max_x - min_x) < 2 or (max_y - min_y) < 2:
         return 0
-    empty_cnt = 0
-    for xx in range(min_x + 1, max_x):
-        for yy in range(min_y + 1, max_y):
-            if (xx, yy) not in occ:
-                if (
-                    (xx - 1, yy) in occ
-                    and (xx + 1, yy) in occ
-                    and (xx, yy - 1) in occ
-                    and (xx, yy + 1) in occ
-                ):
-                    empty_cnt += 1
-    return empty_cnt
+    x0, x1 = min_x - 1, max_x + 1
+    y0, y1 = min_y - 1, max_y + 1
+    start = (x0, y0)
+    visited = {start}
+    q: deque[tuple[int, int]] = deque([start])
+    while q:
+        ux, uy = q.popleft()
+        for nx, ny in ((ux - 1, uy), (ux + 1, uy), (ux, uy - 1), (ux, uy + 1)):
+            if x0 <= nx <= x1 and y0 <= ny <= y1:
+                pt = (nx, ny)
+                if pt not in visited and pt not in occ:
+                    visited.add(pt)
+                    q.append(pt)
+    total_cells = (x1 - x0 + 1) * (y1 - y0 + 1)
+    return int(total_cells - len(occ) - len(visited))
+
+
+def _project_am_node_jn_with_raw_min(
+    xy: np.ndarray,
+    mass: np.ndarray,
+    gv: np.ndarray,
+    am: pilot.RigidDisk,
+    dt: float,
+    grid: int,
+    *,
+    mu: float = 0.5,
+    n_sweeps: int = 6,
+) -> tuple[dict[str, Any], np.ndarray, float]:
+    """Call pinned project_disk_se_contact unchanged; return (stats, positive per-node jn, raw min jn) (IM-10)."""
+    gv_before = gv.copy()
+    st = pilot.project_disk_se_contact(xy, mass, gv, am, dt, grid, mu=mu, bilateral=False, n_sweeps=n_sweeps)
+    dv = gv - gv_before
+    changed = (dv[:, 0] != 0.0) | (dv[:, 1] != 0.0)
+    jn = np.zeros(len(mass), dtype=float)
+    raw_min = 0.0
+    if np.any(changed):
+        idx = np.flatnonzero(changed)
+        dx = xy[idx, 0] - float(am.x[0])
+        dy = xy[idx, 1] - float(am.x[1])
+        dist = np.hypot(dx, dy)
+        safe_d = np.where(dist < 1e-12, 1.0, dist)
+        nx = np.where(dist < 1e-12, 0.0, dx / safe_d)
+        ny = np.where(dist < 1e-12, 1.0, dy / safe_d)
+        jn_raw = mass[idx] * (dv[idx, 0] * nx + dv[idx, 1] * ny)
+        # Tiny ~1e-19 tangential floating noise on zero-jn nodes is treated as 0; any real negative normal impulse is kept
+        scale_jn = max(float(np.max(np.abs(jn_raw))), 1e-15)
+        jn_clean = np.where(np.abs(jn_raw) <= 1e-14 * scale_jn, 0.0, jn_raw)
+        raw_min = float(np.min(jn_clean))
+        jn[idx] = np.where(jn_raw > 0.0, jn_raw, 0.0)
+    return st, jn, raw_min
 
 
 def _per_particle_cohesive_energy(
@@ -416,14 +463,20 @@ def check_c307_section3_6_normal_angle(
 
 
 def check_c307_section3_6_normals(engine: Any, *, cells: int = 12) -> dict[str, Any]:
-    """C3-07 §3-6 mandatory normal verification for Stage 3B F multi-field friction (Codex V2-B01).
+    """C3-07 §3-6 mandatory normal verification for Stage 3B F multi-field friction (Codex V2-B01 & IM-01).
 
-    Verifies:
-      1. SE-AM and blade-SE use exact analytic circle/plane normals (angle err <= 1e-10 deg).
-      2. Static 2-disk SE-SE contact in GapProjector at 12c across 0, 22.5, 30, 45 deg has
-         net mass-gradient impulse normal error <= 5.0 deg and strictly non-positive dKE.
-      3. Under mu = 0 pure normal approach/separation, tangential impulse ratio == 0 (at symmetric
-         0/45 deg) and unilateral separation produces identically zero impulse.
+    Verifies using Stage 3B's actual production se_se_normal_mode='com_centerline' (grad=0 fallback
+    inside unmodified pinned GapProjector):
+      1. SE-AM and blade-SE use exact analytic circle/plane normals (angle err <= 1e-9 deg).
+      2. Static 2-disk SE-SE contact at 12c across ALL 4 angles (0, 22.5, 30, 45 deg) has:
+         - net impulse normal error <= 5.0 deg,
+         - EVERY local contact node impulse normal error <= 5.0 deg (0 nodes > 5 deg),
+         - strictly non-positive dKE.
+      3. Under mu = 0 pure normal approach across ALL 4 angles (including oblique 22.5 & 30 deg):
+         - tangential impulse ratio <= 1e-12,
+         - actual post-G2P relative transverse displacement per step <= 1e-12,
+         - unilateral separation produces identically zero impulse.
+      4. Positive-gap (+0.01 h, 19 deg, shifted 0.5 h) approaching disks produce strictly zero impulse.
     """
     g = cm.validate_lattice_cells(int(cells), require_common_100=True)
     h = 1.0 / float(g)
@@ -455,14 +508,18 @@ def check_c307_section3_6_normals(engine: Any, *, cells: int = 12) -> dict[str, 
     chk_blade = check_c307_section3_6_normal_angle(dv_b, np.array([0.0, -1.0]), max_err_deg=1e-9)
     analytic_ok = bool(max_am_analytic_err <= 1e-9 and chk_blade["pass"])
 
-    # 2 & 3) Static 2-disk SE-SE GapProjector at 12c across 0, 22.5, 30, 45 deg
+    # 2 & 3) Static 2-disk SE-SE GapProjector at 12c across 0, 22.5, 30, 45 deg (com_centerline: grad=0)
     floor = engine.fresh(s2c.driver.FLOOR_PATH, f"s3b_c307_36_floor_{os.getpid()}_{time.time_ns()}")
     kernel = engine.fresh(s2c.driver.KERNEL_PATH, f"s3b_c307_36_kern_{os.getpid()}_{time.time_ns()}")
     projector = engine.gap.GapProjector(kernel)
 
     per_angle: dict[str, Any] = {}
     max_imp_err = 0.0
+    max_local_err = 0.0
+    local_gt_5_total = 0
     max_mu0_tan_sym = 0.0
+    max_mu0_tan_all = 0.0
+    max_mu0_trans_disp = 0.0
     all_dissipative = True
     sep_zero_ok = True
 
@@ -481,14 +538,13 @@ def check_c307_section3_6_normals(engine: Any, *, cells: int = 12) -> dict[str, 
         se_ids = np.concatenate([np.zeros(len(x0), dtype=int), np.ones(len(x1), dtype=int)])
         boundary = cl.build_cluster_boundary(floor, x, se_ids, centers, cm.R_SE, False)
 
-        # Build P2G mass, gradient, and approaching velocities along centerline
-        nodes, weights, gradient, offset = mat.stencil(x, g)
+        nodes, weights, _gradient, offset = mat.stencil(x, g)
         key, slots = np.unique((se_ids[:, None] * nn + nodes).ravel(), return_inverse=True)
         slots = slots.reshape(weights.shape)
         wm = vol[:, None] * weights
         flat = slots.ravel()
         mass = np.bincount(flat, weights=wm.ravel(), minlength=len(key))
-        grad = np.column_stack([np.bincount(flat, weights=(-vol[:, None] * gradient[:, :, d]).ravel(), minlength=len(key)) for d in range(2)])
+        grad_zero = np.zeros((len(key), 2), dtype=float)
         fids = key // nn
         node = key % nn
         cnt = np.bincount(se_ids, minlength=2)
@@ -502,24 +558,54 @@ def check_c307_section3_6_normals(engine: Any, *, cells: int = 12) -> dict[str, 
             gv[fids == 1] = -0.5 * cm.V_B * n_true[None, :]
             gv_pre = gv.copy()
             ke_pre = cm.grid_ke(mass, gv_pre)
-            projector.project(boundary, dt, fids, node, mass, grad, gv, cur_c, mu_v)
+            projector.project(boundary, dt, fids, node, mass, grad_zero, gv, cur_c, mu_v)
             ke_post = cm.grid_ke(mass, gv)
             dke = ke_post - ke_pre
             if dke > 1e-15 * max(1.0, ke_pre):
                 all_dissipative = False
             f0 = fids == 0
-            j0 = np.sum(mass[f0, None] * (gv[f0] - gv_pre[f0]), axis=0)
-            # Disk 0 is pushed backward along -n_true, so -j0 aligns with n_true
+            jn_nodes = mass[f0, None] * (gv[f0] - gv_pre[f0])
+            j0 = np.sum(jn_nodes, axis=0)
             chk_n = check_c307_section3_6_normal_angle(-j0, n_true, max_err_deg=5.0)
             j0_norm = float(np.linalg.norm(j0))
             tan_ratio = abs(float(np.dot(j0, t_true))) / j0_norm if j0_norm > 0.0 else math.inf
+
+            # Per-node local normal error check across all active contact nodes (IM-01)
+            j_mags = np.linalg.norm(jn_nodes, axis=1)
+            j_peak = float(np.max(j_mags)) if len(j_mags) else 0.0
+            local_max_deg = 0.0
+            local_gt5 = 0
+            if j_peak > 0.0:
+                act_idx = np.flatnonzero(j_mags > 1e-12 * j_peak)
+                for ii in act_idx:
+                    lchk = check_c307_section3_6_normal_angle(-jn_nodes[ii], n_true, max_err_deg=5.0)
+                    ldeg = float(lchk["angle_err_deg"])
+                    if ldeg > local_max_deg:
+                        local_max_deg = ldeg
+                    if ldeg > 5.0:
+                        local_gt5 += 1
+            max_local_err = max(max_local_err, local_max_deg)
+            local_gt_5_total += local_gt5
             max_imp_err = max(max_imp_err, float(chk_n["angle_err_deg"]))
-            if mu_v == 0.0 and deg in (0.0, 45.0):
-                max_mu0_tan_sym = max(max_mu0_tan_sym, tan_ratio)
+
+            # Actual G2P post-projection relative transverse displacement per step (IM-01)
+            v_post = np.einsum("pq,pqi->pi", weights, gv[slots])
+            v0_mean = np.mean(v_post[se_ids == 0], axis=0)
+            v1_mean = np.mean(v_post[se_ids == 1], axis=0)
+            rel_trans_disp = float(dt * abs(float(np.dot(v0_mean - v1_mean, t_true))))
+
+            if mu_v == 0.0:
+                max_mu0_tan_all = max(max_mu0_tan_all, tan_ratio)
+                max_mu0_trans_disp = max(max_mu0_trans_disp, rel_trans_disp)
+                if deg in (0.0, 45.0):
+                    max_mu0_tan_sym = max(max_mu0_tan_sym, tan_ratio)
             ang_rec[mu_tag] = {
                 "angle_err_deg": float(chk_n["angle_err_deg"]),
                 "pass_5deg": bool(chk_n["pass"]),
+                "max_local_node_err_deg": local_max_deg,
+                "local_nodes_gt_5deg": local_gt5,
                 "tan_over_norm": tan_ratio,
+                "relative_transverse_disp_per_step": rel_trans_disp,
                 "dke": dke,
             }
 
@@ -528,25 +614,68 @@ def check_c307_section3_6_normals(engine: Any, *, cells: int = 12) -> dict[str, 
         gv_sep[fids == 0] = -0.5 * cm.V_B * n_true[None, :]
         gv_sep[fids == 1] = +0.5 * cm.V_B * n_true[None, :]
         gv_sep0 = gv_sep.copy()
-        projector.project(boundary, dt, fids, node, mass, grad, gv_sep, cur_c, 0.0)
+        projector.project(boundary, dt, fids, node, mass, grad_zero, gv_sep, cur_c, 0.0)
         max_sep_dv = float(np.max(np.abs(gv_sep - gv_sep0)))
         if max_sep_dv > 0.0:
             sep_zero_ok = False
         ang_rec["separation_max_dv"] = max_sep_dv
         per_angle[f"{deg:g}deg"] = ang_rec
 
-    mu0_ok = bool(max_mu0_tan_sym <= 1e-12 and sep_zero_ok)
-    passed = bool(analytic_ok and (max_imp_err <= 5.0) and mu0_ok and all_dissipative)
+    # 4) Positive-gap (+0.01 h, 19 deg, shifted 0.5 h) approaching disks -> strictly zero impulse (IM-01)
+    th_gap = math.radians(19.0)
+    n_gap = np.array([math.cos(th_gap), math.sin(th_gap)], dtype=float)
+    mid_gap = np.array([0.50 + 0.5 * h, 0.50], dtype=float)
+    sep_pos = 2.0 * cm.R_SE + 0.01 * h
+    cg0 = mid_gap - 0.5 * sep_pos * n_gap
+    cg1 = mid_gap + 0.5 * sep_pos * n_gap
+    xg0, vg0 = cm.seed_single_disk_r3(cg0, int(cells))
+    xg1, vg1 = cm.seed_single_disk_r3(cg1, int(cells))
+    xg = np.vstack([xg0, xg1])
+    vg = np.concatenate([vg0, vg1])
+    sg_ids = np.concatenate([np.zeros(len(xg0), dtype=int), np.ones(len(xg1), dtype=int)])
+    b_gap = cl.build_cluster_boundary(floor, xg, sg_ids, np.vstack([cg0, cg1]), cm.R_SE, False)
+    ng_nodes, wg_w, _gg, _og = mat.stencil(xg, g)
+    kg, sg_slots = np.unique((sg_ids[:, None] * nn + ng_nodes).ravel(), return_inverse=True)
+    mg = np.bincount(sg_slots.ravel(), weights=(vg[:, None] * wg_w).ravel(), minlength=len(kg))
+    fg = kg // nn
+    ng_node = kg % nn
+    cnt_g = np.bincount(sg_ids, minlength=2)
+    cur_cg = np.column_stack([np.bincount(sg_ids, weights=xg[:, d], minlength=2) / cnt_g for d in range(2)])
+    gvg = np.zeros((len(kg), 2), dtype=float)
+    gvg[fg == 0] = +0.5 * cm.V_B * n_gap[None, :]
+    gvg[fg == 1] = -0.5 * cm.V_B * n_gap[None, :]
+    gvg_pre = gvg.copy()
+    projector.project(b_gap, dt, fg, ng_node, mg, np.zeros((len(kg), 2), dtype=float), gvg, cur_cg, 0.5)
+    pos_gap_max_dv = float(np.max(np.abs(gvg - gvg_pre)))
+    pos_gap_ok = bool(pos_gap_max_dv == 0.0)
+
+    mu0_ok = bool(max_mu0_tan_all <= 1e-12 and max_mu0_trans_disp <= 1e-12 and sep_zero_ok)
+    passed = bool(
+        analytic_ok
+        and (max_imp_err <= 5.0)
+        and (max_local_err <= 5.0)
+        and (local_gt_5_total == 0)
+        and mu0_ok
+        and pos_gap_ok
+        and all_dissipative
+    )
     return {
         "pass": passed,
         "cells": int(cells),
+        "se_se_normal_mode": SE_SE_NORMAL_MODE_STAGE3B,
         "analytic_am_blade_ok": analytic_ok,
         "max_am_analytic_err_deg": max_am_analytic_err,
         "blade_analytic_err_deg": float(chk_blade["angle_err_deg"]),
         "max_impulse_normal_err_deg": max_imp_err,
+        "max_local_node_normal_err_deg": max_local_err,
+        "local_nodes_gt_5deg_total": local_gt_5_total,
         "mu0_zero_tangential_slip_ok": mu0_ok,
         "max_mu0_sym_tan_ratio": max_mu0_tan_sym,
+        "max_mu0_all_angles_tan_ratio": max_mu0_tan_all,
+        "max_mu0_transverse_disp_per_step": max_mu0_trans_disp,
         "separation_zero_impulse_ok": sep_zero_ok,
+        "positive_gap_zero_impulse_ok": pos_gap_ok,
+        "positive_gap_max_dv": pos_gap_max_dv,
         "all_dissipative": all_dissipative,
         "per_angle": per_angle,
     }
@@ -729,6 +858,7 @@ def _run_multifield_7disk_core(
     w_star: float = 0.0,
     n_sub: int = 1,
     ts_coh: dict[str, Any] | None = None,
+    _disable_p2g_coh_force_for_test: bool = False,
 ) -> dict[str, Any]:
     """Core Stage 3B multi-field F 7-disk stepper supporting BOTH Stage 2C W_ad=0 bit-exact compat & Stage 3B."""
     t0 = time.monotonic()
@@ -801,6 +931,7 @@ def _run_multifield_7disk_core(
     el_cur = float(vol @ cm.psi_fcr(elastic))
     e_coh_cur = 0.0
     e0_init = kp_cur + el_cur
+    e_scale = max(e0_init, float(n_disks_total) * cm.U_REF)
     cum_w_b = 0.0
     max_w_b = 0.0
     cum_d_p2g = 0.0
@@ -808,6 +939,8 @@ def _run_multifield_7disk_core(
     cum_d_xfer = 0.0
     cum_d_pl = 0.0
     cum_d_coh = 0.0
+    cum_w_coh_open = 0.0
+    cum_e_coh_exit = 0.0
     cum_d_coh_per_disk = [0.0] * n_disks_total
     cum_e_exit = 0.0
     cum_d_c = 0.0
@@ -823,6 +956,7 @@ def _run_multifield_7disk_core(
     d_coh_sign_ok = True
     max_step_id_res = 0.0
     max_cum_id_res = 0.0
+    max_reg_cum_id_res = 0.0
     plastic_step_count = 0
     max_dev_log_strain = 0.0
     min_j_bn = math.inf
@@ -836,6 +970,7 @@ def _run_multifield_7disk_core(
     pinch_ps: list[float] = []
     dwell_ps: list[float] = []
     dwell_node_j_per_disk: list[dict[int, float]] = [{} for _ in range(n_disks_total)]
+    dwell_end_lc_jn_per_disk: list[float] = [0.0] * n_disks_total
     theta_react_dwell_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
     theta_gap_dwell_end_deg = {"eps_half": 0.0, "eps": 0.0, "eps_double": 0.0}
 
@@ -843,6 +978,8 @@ def _run_multifield_7disk_core(
     e_tot_release_start = 0.0
     u_el_release_start_per_disk = [0.0] * n_disks_total
 
+    tail_window_steps = 0
+    disk_last_sep_event: list[dict[str, Any] | None] = [None] * n_disks_total
     hf_tail_theta_react: dict[str, list[float]] = {"eps_half": [], "eps": [], "eps_double": []}
     hf_tail_theta_comp_only: dict[str, list[float]] = {"eps_half": [], "eps": [], "eps_double": []}
     hf_tail_theta_gap: dict[str, list[float]] = {"eps_half": [], "eps": [], "eps_double": []}
@@ -939,10 +1076,11 @@ def _run_multifield_7disk_core(
                 if ec > max_empty_cells_per_disk[d_orig]:
                     max_empty_cells_per_disk[d_orig] = ec
 
-    def _isolate_exited_disks(bad_disks: list[int], pname_cur: str) -> None:
+    def _isolate_exited_disks(bad_disks: list[int], pname_cur: str) -> np.ndarray:
         nonlocal x, vol, v, affine, elastic, se_ids, boundary, active_disk_ids
         nonlocal coh_bmask, coh_ap, coh_contacted, coh_d_max, coh_dmg
-        nonlocal kp_cur, el_cur, e_coh_cur, cum_e_exit, max_cum_id_res, max_pi
+        nonlocal kp_cur, el_cur, e_coh_cur, cum_e_exit, cum_e_coh_exit
+        nonlocal max_cum_id_res, max_reg_cum_id_res, max_pi
 
         # Per-particle stored cohesive energy before slicing
         if use_coh and len(x) > 0:
@@ -959,6 +1097,7 @@ def _run_multifield_7disk_core(
             e_coh_d = float(np.sum(e_coh_p_arr[m_d]))
             ed = compute_disk_exit_energy(vol[m_d], v[m_d], affine[m_d], elastic[m_d], e_coh_d, h)
             cum_e_exit += ed["delta_e_exit_d"]
+            cum_e_coh_exit += e_coh_d
             com_v = np.mean(v[m_d], axis=0)
             exited[d_bad] = True
             exited_disks[str(d_bad)] = {
@@ -1040,8 +1179,11 @@ def _run_multifield_7disk_core(
             )
             if sc_c > 0.0:
                 max_cum_id_res = max(max_cum_id_res, abs(lhs_c - rhs_c) / sc_c)
+            denom_reg_c = max(abs(cum_w_b), e_scale)
+            max_reg_cum_id_res = max(max_reg_cum_id_res, abs(lhs_c - rhs_c) / denom_reg_c)
             pi_now = e_act + cum_e_exit + cum_d_pl + cum_d_xfer + cum_d_coh - cum_w_b - e0_init
             max_pi = max(max_pi, pi_now)
+        return keep_mask
 
     trace_f = None
     trace_w = None
@@ -1086,6 +1228,7 @@ def _run_multifield_7disk_core(
                     y_blade += vyb * dt_ph
                     x_blade_disp += vxb * dt_ph
                     if pname == "HOLD_FREE" and (ph_step >= hf_tail_start or ph_step == n_ph):
+                        tail_window_steps += 1
                         for wk in ("eps_half", "eps", "eps_double"):
                             hf_tail_theta_react[wk].append(0.0)
                             hf_tail_theta_comp_only[wk].append(0.0)
@@ -1148,6 +1291,7 @@ def _run_multifield_7disk_core(
                 slots = slots.reshape(weights.shape)
                 wm = vol[:, None] * weights
                 transfer = vol[:, None, None] * (affine - dt_ph * 4.0 * g * g * mat.stress(elastic))
+                f_coh_applied: np.ndarray | None = None
                 if use_coh:
                     dx_c = x - am.x[None, :]
                     r_c = np.hypot(dx_c[:, 0], dx_c[:, 1])
@@ -1157,12 +1301,12 @@ def _run_multifield_7disk_core(
                     t_n_cur = cm._bilinear_traction_only(delta_c_cur, coh_contacted, coh_dmg, w_ad=w_ad_val, sigma_c=sigma_c_val)
                     act_coh = coh_contacted & (coh_ap > 0.0) & (delta_c_cur > 0.0) & (coh_dmg < 1.0)
                     active_coh_particles_max = max(active_coh_particles_max, int(np.count_nonzero(act_coh)))
-                    if np.any(act_coh):
+                    f_coh_applied = np.zeros_like(x)
+                    if np.any(act_coh) and (not _disable_p2g_coh_force_for_test):
                         n_c = np.divide(dx_c, r_c[:, None], out=np.zeros_like(dx_c), where=r_c[:, None] > 0.0)
-                        f_coh = np.zeros_like(x)
-                        f_coh[act_coh] = -(coh_ap[act_coh] * t_n_cur[act_coh])[:, None] * n_c[act_coh]
+                        f_coh_applied[act_coh] = -(coh_ap[act_coh] * t_n_cur[act_coh])[:, None] * n_c[act_coh]
                         momentum = wm[:, :, None] * v[:, None, :] + weights[:, :, None] * (
-                            np.einsum("pij,pqj->pqi", transfer, offset) + dt_ph * f_coh[:, None, :]
+                            np.einsum("pij,pqj->pqi", transfer, offset) + dt_ph * f_coh_applied[:, None, :]
                         )
                     else:
                         momentum = wm[:, :, None] * v[:, None, :] + weights[:, :, None] * np.einsum("pij,pqj->pqi", transfer, offset)
@@ -1193,18 +1337,17 @@ def _run_multifield_7disk_core(
                 if n_act >= 2:
                     cnt = np.bincount(local_fields, minlength=n_act)
                     cur_c = np.column_stack([np.bincount(local_fields, weights=x[:, d], minlength=n_act) / cnt for d in range(2)])
-                    projector.project(boundary, dt_ph, fids_grid, node, mass, grad, gv, cur_c, mu)
+                    # IM-01: Stage 3B uses built-in pairwise COM centerline normal (grad=0); Stage 2C compat preserves raw grad
+                    grad_proj = grad if is_compat else np.zeros_like(grad)
+                    projector.project(boundary, dt_ph, fids_grid, node, mass, grad_proj, gv, cur_c, mu)
                 k_gse = cm.grid_ke(mass, gv) if enable_ledger else 0.0
 
-                need_jn = (not is_compat) and (
-                    (pname == "DWELL" and ph_step >= dwell_half_start)
-                    or (pname == "HOLD_FREE" and (ph_step >= hf_tail_start or ph_step == n_ph))
-                )
-                if need_jn:
-                    st1, jn1 = cm.project_am_with_node_jn(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
-                else:
+                if is_compat:
                     st1 = pilot.project_disk_se_contact(xy, mass, gv, am, dt_ph, g, mu=mu, bilateral=False, n_sweeps=6)
                     jn1 = None
+                else:
+                    st1, jn1, raw_min1 = _project_am_node_jn_with_raw_min(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
+                    min_am_jn_node = min(min_am_jn_node, raw_min1)
                 k_ga = cm.grid_ke(mass, gv) if enable_ledger else 0.0
 
                 j_bn, j_bt = pilot.project_top_blade_unilateral(xy, mass, gv, y_blade, vxb, vyb, dt_ph, g, mu=mu)
@@ -1212,27 +1355,29 @@ def _run_multifield_7disk_core(
                 k_gb = cm.grid_ke(mass, gv) if enable_ledger else 0.0
                 w_b_step = cm.blade_work_step(j_bn, j_bt, vxb, vyb)
 
-                if need_jn:
-                    st2, jn2 = cm.project_am_with_node_jn(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
-                else:
+                if is_compat:
                     st2 = pilot.project_disk_se_contact(xy, mass, gv, am, dt_ph, g, mu=mu, bilateral=False, n_sweeps=6)
                     jn2 = None
+                else:
+                    st2, jn2, raw_min2 = _project_am_node_jn_with_raw_min(xy, mass, gv, am, dt_ph, g, mu=mu, n_sweeps=6)
+                    min_am_jn_node = min(min_am_jn_node, raw_min2)
                 k_gc = cm.grid_ke(mass, gv) if enable_ledger else 0.0
 
-                if need_jn and jn1 is not None and jn2 is not None:
+                if (not is_compat) and jn1 is not None and jn2 is not None:
                     jn_tot_step = jn1 + jn2
-                    if len(jn_tot_step) > 0:
-                        min_am_jn_node = min(min_am_jn_node, float(np.min(jn_tot_step)))
                 else:
                     jn_tot_step = None
-                    # st1/st2 jn_sum are strictly non-negative unilateral impulses
                     min_am_jn_node = min(min_am_jn_node, float(st1["jn_sum"]), float(st2["jn_sum"]))
 
                 # G2P & constitutive update
+                v_prev = v
                 vel_s = gv[slots]
                 v = np.einsum("pq,pqi->pi", weights, vel_s)
                 affine = 4.0 * g * g * np.einsum("pq,pqi,pqj->pij", weights, vel_s, offset)
                 x = x + dt_ph * v
+                if use_coh and f_coh_applied is not None:
+                    # IM-07: independent symplectic-Euler work done against actually applied P2G cohesive traction
+                    cum_w_coh_open += -float(np.sum(f_coh_applied * (0.5 * (v_prev + v)))) * dt_ph
                 f_trial = (np.eye(2) + dt_ph * affine) @ elastic
                 elastic = mat.plastic_project(f_trial)
                 wall.transport(gv)
@@ -1331,6 +1476,8 @@ def _run_multifield_7disk_core(
                     )
                     if sc_cum > 0.0:
                         max_cum_id_res = max(max_cum_id_res, abs(lhs_cum - rhs_cum) / sc_cum)
+                    denom_reg = max(abs(cum_w_b), e_scale)
+                    max_reg_cum_id_res = max(max_reg_cum_id_res, abs(lhs_cum - rhs_cum) / denom_reg)
 
                     pi_now = e_act + cum_e_exit + cum_d_pl + cum_d_xfer + cum_d_coh - cum_w_b - e0_init
                     r_now = e_act + cum_e_exit + cum_d_pl + cum_d_coh + cum_d_c - cum_w_b - e0_init
@@ -1354,7 +1501,9 @@ def _run_multifield_7disk_core(
                     trace_w.writerow([steps_done, sim_time, dt_ph, phase_name := pname, y_blade, x_blade_disp / cm.D_SE, p_bn_c, p_bt_c, f_amn_c, cl_ar, gr_ar, dmin_now, cov_p, nt_p, cov_g, nt_g, ke_se_c])
                     continue
 
-                # Stage 3B phase observables
+                # Stage 3B phase observables (IM-04 DWELL-end L_c^jn; IM-08 stride 25; IM-10 exit-before-tail)
+                active_disk_ids_pre = list(active_disk_ids)
+                grid_disk_orig = np.array([active_disk_ids_pre[int(lf)] for lf in fids_grid], dtype=int)
                 p_bn = (j_bn / dt_ph) / (sigma_y * cm.D_SE * 3.0)
                 if pname == "PINCH":
                     pinch_dts.append(dt_ph)
@@ -1364,34 +1513,97 @@ def _run_multifield_7disk_core(
                     if jn_tot_step is not None:
                         nz = np.flatnonzero(jn_tot_step > 0.0)
                         for idx_k in nz:
-                            d_orig = active_disk_ids[int(fids_grid[idx_k])]
+                            d_orig = int(grid_disk_orig[idx_k])
                             nid = int(node[idx_k])
                             dwell_node_j_per_disk[d_orig][nid] = dwell_node_j_per_disk[d_orig].get(nid, 0.0) + float(jn_tot_step[idx_k])
                         if ph_step == n_ph:
+                            # IM-04: primary L_c^jn_total strictly at DWELL final step
+                            for d_orig in active_disk_ids_pre:
+                                fm_d = grid_disk_orig == d_orig
+                                jn_d = jn_tot_step[fm_d]
+                                if np.any(jn_d > 0.0):
+                                    dwell_end_lc_jn_per_disk[d_orig] = float(cm.compute_lc_jn(xy[fm_d], jn_d, am.x, cm.R_AM))
+                                else:
+                                    dwell_end_lc_jn_per_disk[d_orig] = 0.0
                             for wk, w_eps in widths_map.items():
                                 ang_r = _compute_s_react_angles(xy, jn_tot_step, x, act_coh_n, t_n_next, w_eps, include_coh=True)
                                 theta_react_dwell_end_deg[wk] = compute_occupied_angular_coverage_deg(ang_r, gap_rad=gap_rad)
                                 theta_gap_dwell_end_deg[wk] = _compute_theta_gap_total(x, w_eps)
-                elif pname == "HOLD_FREE" and (ph_step >= hf_tail_start or ph_step == n_ph):
-                    assert jn_tot_step is not None
+
+                # Periodic + phase-end C3-07 §3-5 intra-disk tensile stability check (IM-08: stride 25)
+                if ph_step == n_ph or (pname in ("RELEASE", "HOLD_FREE") and ph_step % DIAG_SAMPLE_STRIDE_STEPS == 0):
+                    _update_tensile_diag()
+
+                # Post-step per-disk domain exit check BEFORE HOLD_FREE tail & separation sampling (IM-10)
+                bad_disks = _check_stencil_bounds_per_disk(x, se_ids, active_disk_ids, g)
+                if bad_disks:
+                    if pname in ("PINCH", "DWELL"):
+                        arm_status = f"DOMAIN_EXIT_{pname}"
+                        pinch_dwell_completed = False
+                        domain_exit_info = {
+                            "exit_phase": pname,
+                            "exit_step": int(steps_done),
+                            "exit_disks": bad_disks,
+                        }
+                        stopped_early = True
+                        break
+                    else:
+                        keep_ex = _isolate_exited_disks(bad_disks, pname)
+                        act_coh_n = act_coh_n[keep_ex]
+                        if t_n_next is not None:
+                            t_n_next = t_n_next[keep_ex]
+
+                # Filter grid impulse arrays to active (non-exited) disks after isolation
+                assert jn_tot_step is not None
+                if len(active_disk_ids) == len(active_disk_ids_pre):
+                    xy_act = xy
+                    jn_act = jn_tot_step
+                    disk_act = grid_disk_orig
+                else:
+                    keep_g = np.array([not exited[int(d)] for d in grid_disk_orig], dtype=bool)
+                    xy_act = xy[keep_g]
+                    jn_act = jn_tot_step[keep_g]
+                    disk_act = grid_disk_orig[keep_g]
+
+                # IM-10: Per-disk separation event tracking across RELEASE & HOLD_FREE (after exit check)
+                if pname in ("RELEASE", "HOLD_FREE"):
+                    for d_orig in active_disk_ids:
+                        fm_d = disk_act == d_orig
+                        jn_sum_d = float(np.sum(jn_act[fm_d])) if np.any(fm_d) else 0.0
+                        m_d = se_ids == d_orig
+                        act_d_cnt = int(np.count_nonzero(act_coh_n[m_d])) if use_coh else 0
+                        if jn_sum_d > 0.0 or act_d_cnt > 0:
+                            disk_last_sep_event[d_orig] = None
+                        elif disk_last_sep_event[d_orig] is None:
+                            com_v_s = np.mean(v[m_d], axis=0)
+                            ke_s = cm.apic_ke(vol[m_d], v[m_d], affine[m_d], h)
+                            disk_last_sep_event[d_orig] = {
+                                "separation_step": int(steps_done),
+                                "separation_phase": str(pname),
+                                "separation_time": float(sim_time),
+                                "separation_com_v": [float(com_v_s[0]), float(com_v_s[1])],
+                                "separation_ke": float(ke_s),
+                            }
+
+                # HOLD_FREE tail observables (after exit isolation so exited disks never contaminate step k)
+                if pname == "HOLD_FREE" and (ph_step >= hf_tail_start or ph_step == n_ph):
+                    tail_window_steps += 1
                     for wk, w_eps in widths_map.items():
-                        ang_r = _compute_s_react_angles(xy, jn_tot_step, x, act_coh_n, t_n_next, w_eps, include_coh=True)
-                        ang_c = _compute_s_react_angles(xy, jn_tot_step, x, act_coh_n, t_n_next, w_eps, include_coh=False)
+                        ang_r = _compute_s_react_angles(xy_act, jn_act, x, act_coh_n, t_n_next, w_eps, include_coh=True)
+                        ang_c = _compute_s_react_angles(xy_act, jn_act, x, act_coh_n, t_n_next, w_eps, include_coh=False)
                         hf_tail_theta_react[wk].append(compute_occupied_angular_coverage_deg(ang_r, gap_rad=gap_rad))
                         hf_tail_theta_comp_only[wk].append(compute_occupied_angular_coverage_deg(ang_c, gap_rad=gap_rad))
                         hf_tail_theta_gap[wk].append(_compute_theta_gap_total(x, w_eps))
-                    # Per-disk AM reaction, active cohesive count, and per-disk theta_react(eps)
                     for d_orig in range(n_disks_total):
                         if exited[d_orig]:
                             hf_tail_am_jn_per_disk[d_orig].append(0.0)
                             hf_tail_act_coh_per_disk[d_orig].append(0)
                             hf_tail_per_disk_theta[d_orig].append(0.0)
                         else:
-                            lf_d = active_disk_ids.index(d_orig)
-                            fm_d = fids_grid == lf_d
-                            jn_d = jn_tot_step[fm_d]
-                            xy_d = xy[fm_d]
-                            jn_sum_d = float(np.sum(jn_d))
+                            fm_d = disk_act == d_orig
+                            jn_d = jn_act[fm_d]
+                            xy_d = xy_act[fm_d]
+                            jn_sum_d = float(np.sum(jn_d)) if len(jn_d) else 0.0
                             m_d = se_ids == d_orig
                             act_d_mask = act_coh_n[m_d]
                             act_d_cnt = int(np.count_nonzero(act_d_mask))
@@ -1400,27 +1612,6 @@ def _run_multifield_7disk_core(
                             hf_tail_am_jn_per_disk[d_orig].append(jn_sum_d)
                             hf_tail_act_coh_per_disk[d_orig].append(act_d_cnt)
                             hf_tail_per_disk_theta[d_orig].append(compute_occupied_angular_coverage_deg(ang_d, gap_rad=gap_rad))
-
-                # Periodic + phase-end C3-07 §3-5 intra-disk tensile stability check
-                if (not is_compat) and (ph_step == n_ph or (pname in ("RELEASE", "HOLD_FREE") and ph_step % 100 == 0)):
-                    _update_tensile_diag()
-
-                # Post-step per-disk domain exit check (SUPP3B-B-P1-04 & V2-B03)
-                if not is_compat:
-                    bad_disks = _check_stencil_bounds_per_disk(x, se_ids, active_disk_ids, g)
-                    if bad_disks:
-                        if pname in ("PINCH", "DWELL"):
-                            arm_status = f"DOMAIN_EXIT_{pname}"
-                            pinch_dwell_completed = False
-                            domain_exit_info = {
-                                "exit_phase": pname,
-                                "exit_step": int(steps_done),
-                                "exit_disks": bad_disks,
-                            }
-                            stopped_early = True
-                            break
-                        else:
-                            _isolate_exited_disks(bad_disks, pname)
     finally:
         if trace_f is not None:
             trace_f.close()
@@ -1452,18 +1643,20 @@ def _run_multifield_7disk_core(
     pbar_dbl = s2c._exact_pinch_window_stats(pinch_dts, pinch_ps, 2.0 * W_C309) if pinch_ps else {}
     p_dwell = float(np.mean(dwell_ps)) if dwell_ps else None
 
-    # 7-disk L_c^jn_total (sum of per-disk AM reaction weighted arc lengths) & L_c^theta_total
-    lc_jn_per_disk: list[float] = []
+    # 7-disk L_c^jn_total strictly at DWELL final step (IM-04) + second-half diagnostic
+    lc_jn_per_disk = [float(v) for v in dwell_end_lc_jn_per_disk]
+    lc_jn_total = float(sum(lc_jn_per_disk))
+    lc_jn_half_per_disk: list[float] = []
     for d_orig in range(n_disks_total):
         dm = dwell_node_j_per_disk[d_orig]
         if dm:
             nids = np.array(list(dm.keys()), dtype=int)
             njs = np.array([dm[int(nid)] for nid in nids], dtype=float)
             nxy = np.column_stack(np.divmod(nids, g + 1)) / float(g)
-            lc_jn_per_disk.append(float(cm.compute_lc_jn(nxy, njs, am.x, cm.R_AM)))
+            lc_jn_half_per_disk.append(float(cm.compute_lc_jn(nxy, njs, am.x, cm.R_AM)))
         else:
-            lc_jn_per_disk.append(0.0)
-    lc_jn_total = float(sum(lc_jn_per_disk))
+            lc_jn_half_per_disk.append(0.0)
+    lc_jn_dwell_half_diag = float(sum(lc_jn_half_per_disk))
     lc_theta_total = float(cm.R_AM * math.radians(theta_react_dwell_end_deg["eps"]))
 
     # HOLD_FREE tail median & end diagnostics
@@ -1513,9 +1706,64 @@ def _run_multifield_7disk_core(
         for d in range(n_disks_total)
     ]
 
+    # IM-10: Per-disk separation / exit event summary (7 entries)
+    per_disk_separation: list[dict[str, Any]] = []
+    for d_orig in range(n_disks_total):
+        cat_d = per_disk_cats[d_orig]
+        if cat_d == "DOMAIN_EXIT":
+            ex_d = exited_disks.get(str(d_orig), {})
+            per_disk_separation.append({
+                "disk_id": d_orig,
+                "outcome_category": cat_d,
+                "separation_step": None,
+                "separation_phase": None,
+                "separation_time": None,
+                "separation_com_v": None,
+                "separation_ke": None,
+                "exit_step": ex_d.get("exit_step"),
+                "exit_phase": ex_d.get("exit_phase"),
+            })
+        elif cat_d == "SEPARATED":
+            ev_s = disk_last_sep_event[d_orig]
+            if ev_s is None:
+                m_d = se_ids == d_orig
+                if np.any(m_d):
+                    com_v_f = np.mean(v[m_d], axis=0)
+                    ke_f = cm.apic_ke(vol[m_d], v[m_d], affine[m_d], h)
+                else:
+                    com_v_f = np.zeros(2, dtype=float)
+                    ke_f = 0.0
+                ev_s = {
+                    "separation_step": int(steps_done),
+                    "separation_phase": "HOLD_FREE",
+                    "separation_time": float(sim_time),
+                    "separation_com_v": [float(com_v_f[0]), float(com_v_f[1])],
+                    "separation_ke": float(ke_f),
+                }
+            per_disk_separation.append({
+                "disk_id": d_orig,
+                "outcome_category": cat_d,
+                **ev_s,
+                "exit_step": None,
+                "exit_phase": None,
+            })
+        else:
+            per_disk_separation.append({
+                "disk_id": d_orig,
+                "outcome_category": cat_d,
+                "separation_step": None,
+                "separation_phase": None,
+                "separation_time": None,
+                "separation_com_v": None,
+                "separation_ke": None,
+                "exit_step": None,
+                "exit_phase": None,
+            })
+
     max_id_res = max(max_step_id_res, max_cum_id_res)
     ledger_summary = {
         "e0_init": e0_init,
+        "e_scale": e_scale,
         "cum_w_b": cum_w_b,
         "max_w_b": max_w_b,
         "cum_d_p2g": cum_d_p2g,
@@ -1538,11 +1786,18 @@ def _run_multifield_7disk_core(
         "d_pl_sign_ok": d_pl_sign_ok,
         "d_coh_sign_ok": d_coh_sign_ok,
         "max_identity_rel_residual": max_id_res,
+        "max_registered_identity_rel_residual": max_reg_cum_id_res,
         "max_step_identity_rel_residual": max_step_id_res,
         "max_cum_identity_rel_residual": max_cum_id_res,
         "plastic_step_count": plastic_step_count,
         "max_dev_log_strain": max_dev_log_strain,
     }
+
+    e_coh_total_ref = e_coh_cur + cum_d_coh + cum_e_coh_exit
+    if abs(e_coh_total_ref) <= 1e-30 and abs(cum_w_coh_open) <= 1e-30:
+        coh_work_bal_err = 0.0
+    else:
+        coh_work_bal_err = abs(cum_w_coh_open - e_coh_total_ref) / max(abs(e_coh_total_ref), 1e-30)
 
     adhesion_summary = {
         "enabled": bool(use_coh),
@@ -1561,6 +1816,9 @@ def _run_multifield_7disk_core(
         "max_E_coh": float(max_e_coh),
         "cum_D_coh": float(cum_d_coh),
         "cum_D_coh_per_disk": [float(v) for v in cum_d_coh_per_disk],
+        "cum_w_coh_open": float(cum_w_coh_open),
+        "cum_e_coh_exit": float(cum_e_coh_exit),
+        "coh_work_balance_rel_err": float(coh_work_bal_err),
     }
 
     max_sp_all = max(max_spacing_over_h_per_disk) if max_spacing_over_h_per_disk else 0.0
@@ -1577,6 +1835,7 @@ def _run_multifield_7disk_core(
         "design_decision_note": DESIGN_DECISION_NOTE,
         "status": arm_status,
         "pinch_dwell_completed": bool(pinch_dwell_completed),
+        "se_se_normal_mode": SE_SE_NORMAL_MODE_STAGE3B,
         "cells": int(cells),
         "grid": g,
         "h": h,
@@ -1590,6 +1849,7 @@ def _run_multifield_7disk_core(
         "dt_eff": float(adhesion_summary["dt_eff"]),
         "steps_done": steps_done,
         "sim_time": sim_time,
+        "tail_window_steps": int(tail_window_steps),
         "elapsed_s": elapsed_s,
         "ms_per_step": (1000.0 * elapsed_s / steps_done) if steps_done > 0 else 0.0,
         "max_abs_y_blade_err_dwell": max_abs_y_blade_err_dwell,
@@ -1604,6 +1864,8 @@ def _run_multifield_7disk_core(
         "P_dwell": p_dwell,
         "L_c_jn_total": lc_jn_total,
         "L_c_jn_per_disk": lc_jn_per_disk,
+        "L_c_jn_dwell_half_diag": lc_jn_dwell_half_diag,
+        "L_c_jn_dwell_half_per_disk": lc_jn_half_per_disk,
         "L_c_theta_total": lc_theta_total,
         "L_c_theta_over_L_c_jn": (lc_theta_total / lc_jn_total) if lc_jn_total > 0.0 else None,
         "e_tot_release_start_cluster": e_tot_release_start,
@@ -1626,12 +1888,14 @@ def _run_multifield_7disk_core(
         "n_separated": n_separated,
         "n_domain_exit": n_domain_exit,
         "per_disk_categories": per_disk_cats,
+        "per_disk_separation": per_disk_separation,
         "per_disk_tail_am_jn_max": per_disk_tail_am_jn_max,
         "per_disk_tail_active_coh_max": per_disk_tail_act_coh_max,
         "exited_disks": exited_disks,
         "domain_exit_info": domain_exit_info,
         "adhesion": adhesion_summary,
         "tensile_stability_diag": {
+            "diag_sample_stride_steps": DIAG_SAMPLE_STRIDE_STEPS,
             "max_neighbor_spacing_over_h": max_sp_all,
             "neighbor_spacing_le_2h": bool(max_sp_all <= 2.0),
             "internal_empty_cells": int(total_empty_int),
@@ -1712,8 +1976,9 @@ def run_stage3b_cluster_arm(
     n_steps_override: int | None = None,
     init_disk_vel_override: dict[int, tuple[float, float]] | None = None,
     y_blade0_override: float | None = None,
+    _disable_p2g_coh_force_for_test: bool = False,
 ) -> dict[str, Any]:
-    """Run one ratified Stage 3B v2.1 7-disk cluster arm (3B-0 W_ad=0 or 3B-1 W_ad>0)."""
+    """Run one ratified Stage 3B v2.2 7-disk cluster arm (3B-0 W_ad=0 or 3B-1 W_ad>0)."""
     cmode = str(spec.get("contact_mode", "legacy_node"))
     if cmode != "legacy_node":
         raise ValueError(f"Stage 3B requires ratified GS-1(1b) contact_mode='legacy_node', got {cmode!r}")
@@ -1774,6 +2039,7 @@ def run_stage3b_cluster_arm(
         w_star=float(spec.get("w_star", w_ad / (cm.SIGMA_Y * cm.D_SE))),
         n_sub=int(ts_coh["n_sub"]) if w_ad > 0.0 else 1,
         ts_coh=ts_coh,
+        _disable_p2g_coh_force_for_test=_disable_p2g_coh_force_for_test,
     )
 
 
@@ -1871,30 +2137,111 @@ def build_stage3b1_specs(
     return specs
 
 
-def _verify_finite_gl(ls: Any) -> dict[str, Any]:
-    """Fail-closed wrapper around cm.evaluate_gate_gl ensuring NaN/None never passes."""
+def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
+    """Fail-closed Stage 3B Gate GL check (IM-03): strict types, finite required keys, zero sum_pos_subproj, reg id_res."""
     if not isinstance(ls, dict):
-        return {"pass": False, "reason": "MISSING_LEDGER"}
-    req_f = ("max_w_b", "max_Pi", "sum_pos_subproj", "max_identity_rel_residual")
-    for k in req_f:
-        if _safe_finite_float(ls.get(k)) is None:
-            return {"pass": False, "reason": f"NONFINITE_{k}"}
-    if ls.get("cum_D_coh") is not None and _safe_finite_float(ls.get("cum_D_coh")) is None:
-        return {"pass": False, "reason": "NONFINITE_cum_D_coh"}
-    if ls.get("cum_E_exit") is not None and _safe_finite_float(ls.get("cum_E_exit")) is None:
-        return {"pass": False, "reason": "NONFINITE_cum_E_exit"}
-    return _sanitize_json(cm.evaluate_gate_gl(ls, is_arm_b=False))
+        return {"pass": False, "errors": ["MISSING_LEDGER"]}
+    errs: list[str] = []
+    req_floats = (
+        "max_w_b",
+        "max_Pi",
+        "sum_pos_subproj",
+        "cum_D_xfer",
+        "cum_D_pl",
+        "cum_D_coh",
+        "cum_E_exit",
+        "max_identity_rel_residual",
+        "max_registered_identity_rel_residual",
+    )
+    vals: dict[str, float] = {}
+    for k in req_floats:
+        fv = _safe_finite_float(ls.get(k))
+        if fv is None:
+            errs.append(f"NONFINITE_OR_MISSING_{k}")
+        else:
+            vals[k] = fv
+
+    for bk in ("d_xfer_sign_ok", "d_pl_sign_ok", "d_coh_sign_ok"):
+        bv = ls.get(bk)
+        if type(bv) is not bool or bv is not True:
+            errs.append(f"INVALID_BOOL_{bk}")
+
+    if errs:
+        return {"pass": False, "errors": errs}
+
+    max_wb = vals["max_w_b"]
+    e_ref = max(max_wb, 7.0 * cm.U_REF)
+    if max_wb <= 0.0:
+        errs.append("max_w_b_nonpositive")
+    if vals["max_Pi"] > 0.01 * max_wb:
+        errs.append("max_Pi_exceeds_1pct_max_w_b")
+    if vals["sum_pos_subproj"] != 0.0:
+        errs.append("sum_pos_subproj_nonzero")
+    if vals["max_identity_rel_residual"] > 1e-12:
+        errs.append("max_identity_rel_residual_gt_1e-12")
+    if vals["max_registered_identity_rel_residual"] > 1e-12:
+        errs.append("max_registered_identity_rel_residual_gt_1e-12")
+    if vals["cum_D_xfer"] < -1e-10 * e_ref:
+        errs.append("cum_D_xfer_negative")
+    if vals["cum_D_pl"] < -1e-10 * e_ref:
+        errs.append("cum_D_pl_negative")
+    if vals["cum_D_coh"] < -1e-12 * e_ref:
+        errs.append("cum_D_coh_negative")
+    if float(w_ad_expected) == 0.0 and abs(vals["cum_D_coh"]) > 1e-15:
+        errs.append("cum_D_coh_nonzero_at_wad0")
+    if vals["cum_E_exit"] < 0.0:
+        errs.append("cum_E_exit_negative")
+
+    return _sanitize_json({
+        "pass": bool(not errs),
+        "errors": errs,
+        "max_w_b": max_wb,
+        "max_Pi_over_max_w_b": (vals["max_Pi"] / max_wb) if max_wb > 0.0 else None,
+        "sum_pos_subproj": vals["sum_pos_subproj"],
+        "max_identity_rel_residual": vals["max_identity_rel_residual"],
+        "max_registered_identity_rel_residual": vals["max_registered_identity_rel_residual"],
+        "cum_E_exit": vals["cum_E_exit"],
+    })
 
 
 def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: bool) -> dict[str, Any]:
     if not isinstance(r, dict):
         return {"pass": False, "errors": ["missing_receipt"]}
     errs: list[str] = []
-    if r.get("status") not in VALID_3B_COMPLETE_STATUSES:
-        errs.append(f"status:{r.get('status')}")
+
+    # Metadata, identity & mandatory scope labels (IM-02)
+    if r.get("arm_id") != sp["arm_id"]:
+        errs.append(f"arm_id:{r.get('arm_id')}!={sp['arm_id']}")
+    if r.get("registration") != sp["registration"]:
+        errs.append(f"registration:{r.get('registration')}!={sp['registration']}")
+    if r.get("study_scope") != sp["study_scope"]:
+        errs.append(f"study_scope:{r.get('study_scope')}!={sp['study_scope']}")
+    if r.get("label") != LABEL:
+        errs.append(f"label:{r.get('label')}!={LABEL}")
+    for fk in ("physics_result", "stage3_go", "three_dimensional_go"):
+        if r.get(fk) is not False:
+            errs.append(f"scope_flag_{fk}_not_false")
+    if r.get("se_se_normal_mode") != SE_SE_NORMAL_MODE_STAGE3B:
+        errs.append(f"se_se_normal_mode:{r.get('se_se_normal_mode')}")
+
+    status_v = r.get("status")
+    if status_v not in VALID_3B_COMPLETE_STATUSES:
+        errs.append(f"status:{status_v}")
     if r.get("pinch_dwell_completed") is not True:
         errs.append("pinch_dwell_not_completed")
 
+    # Completeness checks (IM-02): exact planned_steps, sim_time, tail_window_steps
+    steps_v = _safe_exact_int(r.get("steps_done"))
+    if steps_v is None or steps_v != int(sp["planned_steps"]):
+        errs.append(f"steps_done:{r.get('steps_done')}!={sp['planned_steps']}")
+    sim_t = _safe_finite_float(r.get("sim_time"))
+    if sim_t is None or abs(sim_t - T_TOTAL_STAGE3B) > 1e-5:
+        errs.append(f"sim_time_mismatch:{r.get('sim_time')}")
+    tail_n = _safe_exact_int(r.get("tail_window_steps"))
+    if tail_n is None or tail_n < 1:
+        errs.append(f"tail_window_steps_invalid:{r.get('tail_window_steps')}")
+
+    # Numerical spec matching
     c_v = _safe_exact_int(r.get("cells"))
     if c_v is None or c_v != int(sp["cells"]):
         errs.append(f"cells:{r.get('cells')}!={sp['cells']}")
@@ -1912,6 +2259,9 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         errs.append("sigma_c_mismatch_or_nonfinite")
     if str(r.get("contact_mode")) != "legacy_node":
         errs.append(f"contact_mode:{r.get('contact_mode')}")
+    dtn_v = _safe_finite_float(r.get("dt_nominal"))
+    if dtn_v is None or abs(dtn_v - float(sp["dt_nominal"])) > 1e-15 * max(1.0, abs(float(sp["dt_nominal"]))):
+        errs.append("dt_nominal_mismatch_or_nonfinite")
     dte_v = _safe_finite_float(r.get("dt_eff"))
     if dte_v is None or abs(dte_v - float(sp["dt_eff"])) > 1e-15 * max(1.0, abs(float(sp["dt_eff"]))):
         errs.append("dt_eff_mismatch_or_nonfinite")
@@ -1922,7 +2272,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         errs.append(f"n_sub:{adh.get('n_sub')}!={sp['n_sub']}")
     if require_tcoh_20:
         tr = _safe_finite_float(adh.get("T_coh_over_dt_eff"))
-        if tr is None or tr < 20.0 - 1e-12:
+        if tr is None or tr < 20.0:
             errs.append("T_coh_over_dt_eff_lt_20")
 
     jbn_v = _safe_finite_float(r.get("min_j_bn"))
@@ -1934,6 +2284,17 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
     if not amjn_ok:
         errs.append("min_am_jn_node_invalid")
 
+    # bar_theta_react_total_deg domain check in [0, 360] (IM-03)
+    bth = r.get("bar_theta_react_total_deg")
+    if not isinstance(bth, dict):
+        errs.append("bar_theta_react_total_deg_missing")
+    else:
+        for wk in ("eps_half", "eps", "eps_double"):
+            tv = _safe_finite_float(bth.get(wk))
+            if tv is None or tv < 0.0 or tv > 360.0:
+                errs.append(f"bar_theta_{wk}_out_of_range")
+
+    # 3-category counts, COMPLETE_ALL_EXITED consistency, exited_disks & cum_E_exit cross-check (IM-02)
     na = _safe_exact_int(r.get("n_attached"))
     ns = _safe_exact_int(r.get("n_separated"))
     ne = _safe_exact_int(r.get("n_domain_exit"))
@@ -1950,10 +2311,77 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
     )
     if not cats_ok:
         errs.append("3cat_count_or_labels_invalid")
+    else:
+        if (status_v == "COMPLETE_ALL_EXITED") != (ne == 7):
+            errs.append("status_all_exited_mismatch")
 
-    gl = _verify_finite_gl(r.get("ledger_summary"))
+    gl = _verify_finite_gl(r.get("ledger_summary"), w_ad_expected=float(sp["w_ad"]))
     if not gl.get("pass"):
         errs.append("gate_GL_failed")
+
+    # Cross-check exited_disks <-> DOMAIN_EXIT categories <-> cum_E_exit (IM-02)
+    ex_disks = r.get("exited_disks")
+    if cats_ok:
+        expected_ex_keys = {str(d) for d, c_cat in enumerate(cats) if c_cat == "DOMAIN_EXIT"}
+        if not isinstance(ex_disks, dict) or set(ex_disks.keys()) != expected_ex_keys:
+            errs.append("exited_disks_keys_mismatch")
+        else:
+            sum_ex_e = 0.0
+            for dk, ed in ex_disks.items():
+                if not isinstance(ed, dict):
+                    errs.append(f"exited_disk_{dk}_not_dict")
+                    continue
+                if _safe_exact_int(ed.get("disk_id")) != int(dk):
+                    errs.append(f"exited_disk_{dk}_id_mismatch")
+                ex_st = _safe_exact_int(ed.get("exit_step"))
+                if ex_st is None or ex_st < 1 or (steps_v is not None and ex_st > steps_v):
+                    errs.append(f"exited_disk_{dk}_step_invalid")
+                if ed.get("exit_phase") not in ("RELEASE", "HOLD_FREE"):
+                    errs.append(f"exited_disk_{dk}_phase_invalid")
+                kt = _safe_finite_float(ed.get("ke_trans_d"))
+                ka = _safe_finite_float(ed.get("ke_affine_d"))
+                kap = _safe_finite_float(ed.get("ke_apic_d"))
+                uel = _safe_finite_float(ed.get("u_el_d"))
+                eco = _safe_finite_float(ed.get("e_coh_d"))
+                de = _safe_finite_float(ed.get("delta_e_exit_d"))
+                if any(v is None for v in (kt, ka, kap, uel, eco, de)):
+                    errs.append(f"exited_disk_{dk}_nonfinite_energy")
+                else:
+                    assert kt is not None and ka is not None and kap is not None
+                    assert uel is not None and eco is not None and de is not None
+                    if kt < 0.0 or ka < 0.0 or kap < 0.0 or uel < -1e-15 or eco < -1e-15 or de < 0.0:
+                        errs.append(f"exited_disk_{dk}_negative_energy")
+                    if abs(kap - (kt + ka)) > 1e-12 * max(1.0, abs(kap)):
+                        errs.append(f"exited_disk_{dk}_apic_sum_mismatch")
+                    if abs(de - (kap + uel + eco)) > 1e-12 * max(1.0, abs(de)):
+                        errs.append(f"exited_disk_{dk}_delta_e_mismatch")
+                    sum_ex_e += de
+            cum_ex = _safe_finite_float(_safe_dict(r.get("ledger_summary")).get("cum_E_exit"))
+            if cum_ex is None or abs(cum_ex - sum_ex_e) > 1e-12 * max(1.0, abs(cum_ex), abs(sum_ex_e)):
+                errs.append("cum_E_exit_sum_mismatch")
+
+    # Verify per_disk_separation schema (IM-10)
+    psep = r.get("per_disk_separation")
+    if cats_ok:
+        if not isinstance(psep, list) or len(psep) != 7:
+            errs.append("per_disk_separation_missing_or_len")
+        else:
+            for d, entry in enumerate(psep):
+                if not isinstance(entry, dict) or _safe_exact_int(entry.get("disk_id")) != d or entry.get("outcome_category") != cats[d]:
+                    errs.append(f"per_disk_separation_{d}_mismatch")
+                    continue
+                if cats[d] == "SEPARATED":
+                    s_st = _safe_exact_int(entry.get("separation_step"))
+                    s_ph = entry.get("separation_phase")
+                    s_tm = _safe_finite_float(entry.get("separation_time"))
+                    s_ke = _safe_finite_float(entry.get("separation_ke"))
+                    s_cv = entry.get("separation_com_v")
+                    cv_ok = isinstance(s_cv, list) and len(s_cv) == 2 and all(_safe_finite_float(x_v) is not None for x_v in s_cv)
+                    if s_st is None or s_st < 1 or s_ph not in ("RELEASE", "HOLD_FREE") or s_tm is None or s_ke is None or s_ke < 0.0 or not cv_ok:
+                        errs.append(f"per_disk_separation_{d}_separated_invalid")
+                elif cats[d] == "DOMAIN_EXIT" and isinstance(ex_disks, dict) and str(d) in ex_disks:
+                    if _safe_exact_int(entry.get("exit_step")) != _safe_exact_int(ex_disks[str(d)].get("exit_step")):
+                        errs.append(f"per_disk_separation_{d}_exit_step_mismatch")
 
     return {
         "pass": bool(not errs),
@@ -1966,11 +2394,12 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
 
 
 def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Fail-closed Stage 3B-0 evaluator (§3-1, Codex V2-B03): 3B0_PASS <=> G3B0-L & G3B0-NEG & G3B0-C."""
+    """Fail-closed Stage 3B-0 evaluator (§3-1, Codex V2-B03 & IM-02/03/04): 3B0_PASS <=> G3B0-L & G3B0-NEG & G3B0-C."""
     specs = build_stage3b0_specs()
     spec_by_id = {sp["arm_id"]: sp for sp in specs}
     req_ids = [sp["arm_id"] for sp in specs]
-    missing = [aid for aid in req_ids if aid not in arm_results]
+    arms_map = arm_results if isinstance(arm_results, dict) else {}
+    missing = [aid for aid in req_ids if aid not in arms_map]
     if missing:
         return {
             "registration": STAGE3B0_REGISTRATION,
@@ -1988,7 +2417,7 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
 
     # 1) G3B0-L (7/7)
     l_per_arm = {
-        aid: _verify_arm_spec_and_ledger(arm_results[aid], spec_by_id[aid], require_tcoh_20=False)
+        aid: _verify_arm_spec_and_ledger(arms_map.get(aid), spec_by_id[aid], require_tcoh_20=False)
         for aid in req_ids
     }
     g3b0_l_ok = all(v["pass"] for v in l_per_arm.values())
@@ -1997,7 +2426,7 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
     neg_details: dict[str, Any] = {}
     g3b0_neg_ok = True
     for aid in ("S3B0_C36_MU50_DT36_S202", "S3B0_C36_MU50_DT36_S101"):
-        r = arm_results[aid]
+        r = _safe_dict(arms_map.get(aid))
         na = _safe_exact_int(r.get("n_attached"))
         ns = _safe_exact_int(r.get("n_separated"))
         ne = _safe_exact_int(r.get("n_domain_exit"))
@@ -2024,7 +2453,7 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
         }
         g3b0_neg_ok = g3b0_neg_ok and ok_a
 
-    # 3) G3B0-C (I_pinch, P_bar_W, P_dwell: 36c dt pair, 24c dt pair, 18->24->36c GC-1; finer-dt denom V2-B03)
+    # 3) G3B0-C (I_pinch, P_bar_W, P_dwell: 36c dt pair, 24c dt pair, 18->24->36c GC-1; closed <=0.05 IM-04)
     metrics = ("I_pinch", "P_bar_W", "P_dwell")
     dt36_res: dict[str, Any] = {}
     dt24_res: dict[str, Any] = {}
@@ -2037,20 +2466,20 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
         if fb is None or ff is None or abs(ff) <= 0.0:
             return {"pass": False, "base": fb, "fine": ff, "rel_diff": None}
         rel = abs(ff - fb) / abs(ff)
-        return {"pass": bool(rel <= 0.05), "base": fb, "fine": ff, "rel_diff": rel}
+        return {"pass": bool(rel <= 0.05 + BOUNDARY_EPS), "base": fb, "fine": ff, "rel_diff": rel}
 
     for m in metrics:
         r36 = _rel_dt_pair(
-            arm_results["S3B0_C36_MU50_DT36_S202"].get(m),
-            arm_results["S3B0_C36_MU50_DT36H_S202"].get(m),
+            _safe_dict(arms_map.get("S3B0_C36_MU50_DT36_S202")).get(m),
+            _safe_dict(arms_map.get("S3B0_C36_MU50_DT36H_S202")).get(m),
         )
         r24 = _rel_dt_pair(
-            arm_results["S3B0_C24_MU50_DT24_S202"].get(m),
-            arm_results["S3B0_C24_MU50_DT24H_S202"].get(m),
+            _safe_dict(arms_map.get("S3B0_C24_MU50_DT24_S202")).get(m),
+            _safe_dict(arms_map.get("S3B0_C24_MU50_DT24H_S202")).get(m),
         )
-        v18 = _safe_finite_float(arm_results["S3B0_C18_MU50_DT36_S202"].get(m))
-        v24 = _safe_finite_float(arm_results["S3B0_C24_MU50_DT36_S202"].get(m))
-        v36 = _safe_finite_float(arm_results["S3B0_C36_MU50_DT36_S202"].get(m))
+        v18 = _safe_finite_float(_safe_dict(arms_map.get("S3B0_C18_MU50_DT36_S202")).get(m))
+        v24 = _safe_finite_float(_safe_dict(arms_map.get("S3B0_C24_MU50_DT36_S202")).get(m))
+        v36 = _safe_finite_float(_safe_dict(arms_map.get("S3B0_C36_MU50_DT36_S202")).get(m))
         if v18 is None or v24 is None or v36 is None:
             rg = {"pass": False, "reason": "MISSING_OR_NONFINITE"}
         else:
@@ -2060,20 +2489,29 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
         grid_res[m] = rg
         g3b0_c_ok = g3b0_c_ok and bool(r36["pass"] and r24["pass"] and rg.get("pass"))
 
-    # Record C3-09 W/2, 2W sensitivity & L_c ratio for all 7 arms
+    # Record & validate C3-09 W/2, W, 2W sensitivity & L_c ratio for all 7 arms (IM-04)
     c309_sens = {}
+    c309_windows_complete = True
     for aid in req_ids:
-        r = arm_results[aid]
+        r = _safe_dict(arms_map.get(aid))
+        p_half = _safe_finite_float(r.get("P_bar_W_half"))
+        p_w = _safe_finite_float(r.get("P_bar_W"))
+        p_dbl = _safe_finite_float(r.get("P_bar_W_double"))
         lc_jn = _safe_finite_float(r.get("L_c_jn_total"))
         lc_th = _safe_finite_float(r.get("L_c_theta_total"))
+        win_ok = (p_half is not None) and (p_w is not None) and (p_dbl is not None)
+        if not win_ok:
+            c309_windows_complete = False
         c309_sens[aid] = {
-            "P_bar_W_half": _safe_finite_float(r.get("P_bar_W_half")),
-            "P_bar_W": _safe_finite_float(r.get("P_bar_W")),
-            "P_bar_W_double": _safe_finite_float(r.get("P_bar_W_double")),
+            "windows_complete": win_ok,
+            "P_bar_W_half": p_half,
+            "P_bar_W": p_w,
+            "P_bar_W_double": p_dbl,
             "L_c_jn_total": lc_jn,
             "L_c_theta_total": lc_th,
             "L_c_theta_over_L_c_jn": (lc_th / lc_jn) if (lc_th is not None and lc_jn is not None and lc_jn > 0.0) else None,
         }
+    g3b0_c_ok = g3b0_c_ok and c309_windows_complete
 
     gates = {
         "G3B0-L": g3b0_l_ok,
@@ -2098,6 +2536,7 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
                 "dt36_pair": dt36_res,
                 "dt24_pair": dt24_res,
                 "grid_18_24_36": grid_res,
+                "c309_windows_complete": c309_windows_complete,
                 "c309_sensitivity_and_lc": c309_sens,
             },
         },
@@ -2108,15 +2547,22 @@ def evaluate_stage3b1_suite(
     arm_results: dict[str, dict[str, Any]],
     base_3b0_results: dict[str, dict[str, Any]],
 ) -> dict[str, Any]:
-    """Fail-closed Stage 3B-1 evaluator (§3-2): G3B1-LEDGER, G3B1-SIGMA, G3B1-DT36, G3B1-MONO."""
+    """Fail-closed Stage 3B-1 evaluator (§3-2 & IM-06): G3B0-PREREQ, G3B1-LEDGER, G3B1-SIGMA, G3B1-DT36, G3B1-MONO."""
     specs = build_stage3b1_specs()
     spec_by_id = {sp["arm_id"]: sp for sp in specs}
     req_ids = [sp["arm_id"] for sp in specs]
-    missing_3b1 = [aid for aid in req_ids if aid not in arm_results]
+    arms_map = arm_results if isinstance(arm_results, dict) else {}
+    base_map = base_3b0_results if isinstance(base_3b0_results, dict) else {}
+
+    # IM-06: Always enforce full Stage 3B-0 suite verdict == 3B0_PASS as prerequisite gate
+    ev_3b0 = evaluate_stage3b0_suite(base_map)
+    g3b0_prereq_ok = bool(ev_3b0.get("verdict") == "3B0_PASS")
+
+    missing_3b1 = [aid for aid in req_ids if aid not in arms_map]
     w0_id = "S3B0_C36_MU50_DT36_S202"
-    missing_3b0 = [] if w0_id in base_3b0_results else [w0_id]
+    missing_3b0 = [] if w0_id in base_map else [w0_id]
     if missing_3b1 or missing_3b0:
-        return {
+        return _sanitize_json({
             "registration": STAGE3B1_REGISTRATION,
             "label": LABEL,
             "study_scope": STAGE3B1_STUDY_SCOPE,
@@ -2128,12 +2574,19 @@ def evaluate_stage3b1_suite(
             "reason": "MISSING_ARMS",
             "missing_3b1_arms": missing_3b1,
             "missing_3b0_arms": missing_3b0,
-            "gates": {"G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
-        }
+            "gates": {
+                "G3B0-PREREQ": g3b0_prereq_ok,
+                "G3B1-LEDGER": False,
+                "G3B1-SIGMA": False,
+                "G3B1-DT36": False,
+                "G3B1-MONO": False,
+            },
+            "details": {"G3B0-PREREQ": {"verdict": ev_3b0.get("verdict"), "gates": ev_3b0.get("gates")}},
+        })
 
     # 1) G3B1-LEDGER (9/9)
     l_per_arm = {
-        aid: _verify_arm_spec_and_ledger(arm_results[aid], spec_by_id[aid], require_tcoh_20=True)
+        aid: _verify_arm_spec_and_ledger(arms_map.get(aid), spec_by_id[aid], require_tcoh_20=True)
         for aid in req_ids
     }
     g_ledger_ok = all(v["pass"] for v in l_per_arm.values())
@@ -2144,7 +2597,7 @@ def evaluate_stage3b1_suite(
     for tag in ("W1e3", "W3e3"):
         id05 = f"S3B1_C36_MU50_{tag}_SC05_S202"
         id10 = f"S3B1_C36_MU50_{tag}_SC10_S202"
-        r05, r10 = arm_results[id05], arm_results[id10]
+        r05, r10 = _safe_dict(arms_map.get(id05)), _safe_dict(arms_map.get(id10))
         sc05 = _safe_finite_float(r05.get("sigma_c"))
         sc10 = _safe_finite_float(r10.get("sigma_c"))
         sc_ok = (
@@ -2156,7 +2609,7 @@ def evaluate_stage3b1_suite(
         t05 = _safe_finite_float(_safe_dict(r05.get("bar_theta_react_total_deg")).get("eps"))
         t10 = _safe_finite_float(_safe_dict(r10.get("bar_theta_react_total_deg")).get("eps"))
         dth = abs(t10 - t05) if (t05 is not None and t10 is not None) else None
-        ok_p = bool(sc_ok and na05 is not None and na10 is not None and (na05 == na10) and dth is not None and dth <= 3.0)
+        ok_p = bool(sc_ok and na05 is not None and na10 is not None and (na05 == na10) and dth is not None and dth <= 3.0 + BOUNDARY_EPS)
         sigma_details[tag] = {
             "pass": ok_p,
             "sigma_c_verified": sc_ok,
@@ -2167,8 +2620,8 @@ def evaluate_stage3b1_suite(
         g_sigma_ok = g_sigma_ok and ok_p
 
     # 3) G3B1-DT36 (W3e3 base vs DT2)
-    r_b = arm_results["S3B1_C36_MU50_W3e3_SC05_S202"]
-    r_d = arm_results["S3B1_C36_MU50_W3e3_SC05_S202_DT2"]
+    r_b = _safe_dict(arms_map.get("S3B1_C36_MU50_W3e3_SC05_S202"))
+    r_d = _safe_dict(arms_map.get("S3B1_C36_MU50_W3e3_SC05_S202_DT2"))
     na_b = _safe_exact_int(r_b.get("n_attached"))
     na_d = _safe_exact_int(r_d.get("n_attached"))
     th_b = _safe_finite_float(_safe_dict(r_b.get("bar_theta_react_total_deg")).get("eps"))
@@ -2176,16 +2629,16 @@ def evaluate_stage3b1_suite(
     gap_b = _safe_finite_float(_safe_dict(r_b.get("theta_gap_total_deg")).get("eps"))
     gap_d = _safe_finite_float(_safe_dict(r_d.get("theta_gap_total_deg")).get("eps"))
     dth_dt = abs(th_d - th_b) if (th_b is not None and th_d is not None) else None
-    g_dt36_ok = bool(na_b is not None and na_d is not None and (na_b == na_d) and dth_dt is not None and dth_dt <= 3.0)
+    g_dt36_ok = bool(na_b is not None and na_d is not None and (na_b == na_d) and dth_dt is not None and dth_dt <= 3.0 + BOUNDARY_EPS)
 
     # 4) G3B1-MONO (6 ascending points: W0 from 3B-0 + W3e4..W3e2; bar_theta -1.0 deg tol on 3 widths + n_attached non-dec + transition)
     sweep_6 = [
-        (w0_id, 0.0, base_3b0_results[w0_id]),
-        ("S3B1_C36_MU50_W3e4_SC05_S202", 3e-4, arm_results["S3B1_C36_MU50_W3e4_SC05_S202"]),
-        ("S3B1_C36_MU50_W1e3_SC05_S202", 1e-3, arm_results["S3B1_C36_MU50_W1e3_SC05_S202"]),
-        ("S3B1_C36_MU50_W3e3_SC05_S202", 3e-3, arm_results["S3B1_C36_MU50_W3e3_SC05_S202"]),
-        ("S3B1_C36_MU50_W1e2_SC05_S202", 1e-2, arm_results["S3B1_C36_MU50_W1e2_SC05_S202"]),
-        ("S3B1_C36_MU50_W3e2_SC05_S202", 3e-2, arm_results["S3B1_C36_MU50_W3e2_SC05_S202"]),
+        (w0_id, 0.0, _safe_dict(base_map.get(w0_id))),
+        ("S3B1_C36_MU50_W3e4_SC05_S202", 3e-4, _safe_dict(arms_map.get("S3B1_C36_MU50_W3e4_SC05_S202"))),
+        ("S3B1_C36_MU50_W1e3_SC05_S202", 1e-3, _safe_dict(arms_map.get("S3B1_C36_MU50_W1e3_SC05_S202"))),
+        ("S3B1_C36_MU50_W3e3_SC05_S202", 3e-3, _safe_dict(arms_map.get("S3B1_C36_MU50_W3e3_SC05_S202"))),
+        ("S3B1_C36_MU50_W1e2_SC05_S202", 1e-2, _safe_dict(arms_map.get("S3B1_C36_MU50_W1e2_SC05_S202"))),
+        ("S3B1_C36_MU50_W3e2_SC05_S202", 3e-2, _safe_dict(arms_map.get("S3B1_C36_MU50_W3e2_SC05_S202"))),
     ]
     n_atts = [_safe_exact_int(rec.get("n_attached")) for _, _, rec in sweep_6]
     att_valid = all(v is not None and 0 <= v <= 7 for v in n_atts)
@@ -2202,13 +2655,13 @@ def evaluate_stage3b1_suite(
         else:
             fvals = [float(v) for v in vals if v is not None]
             deltas = [fvals[i + 1] - fvals[i] for i in range(len(fvals) - 1)]
-            mono_widths[wk] = all(d >= -1.0 for d in deltas)
+            mono_widths[wk] = all(d >= -1.0 - BOUNDARY_EPS for d in deltas)
             min_delta_by_width[wk] = min(deltas)
     g_mono_ok = bool(att_nondec and transition_obs and all(mono_widths.values()))
 
     # Dual Lambda table & conditional 3B-1b trigger
     lambda_dual: dict[str, Any] = {}
-    for aid, rec in [(w0_id, base_3b0_results[w0_id])] + [(a, arm_results[a]) for a in req_ids]:
+    for aid, rec in [(w0_id, _safe_dict(base_map.get(w0_id)))] + [(a, _safe_dict(arms_map.get(a))) for a in req_ids]:
         w_ad_a = _safe_finite_float(rec.get("w_ad"))
         e_rel = _safe_finite_float(rec.get("e_tot_release_start_cluster"))
         ke_rel = _safe_finite_float(rec.get("ke_release_start_cluster"))
@@ -2225,10 +2678,11 @@ def evaluate_stage3b1_suite(
             "bar_theta_react_total_deg": rec.get("bar_theta_react_total_deg"),
         }
 
-    w3e4_att = _safe_exact_int(arm_results["S3B1_C36_MU50_W3e4_SC05_S202"].get("n_attached"))
+    w3e4_att = _safe_exact_int(_safe_dict(arms_map.get("S3B1_C36_MU50_W3e4_SC05_S202")).get("n_attached"))
     cond_w1e4_triggered = bool(w3e4_att is not None and w3e4_att > 0)
 
     gates = {
+        "G3B0-PREREQ": g3b0_prereq_ok,
         "G3B1-LEDGER": g_ledger_ok,
         "G3B1-SIGMA": g_sigma_ok,
         "G3B1-DT36": g_dt36_ok,
@@ -2247,6 +2701,10 @@ def evaluate_stage3b1_suite(
         "cond_3b1b_w1e4_triggered": cond_w1e4_triggered,
         "gates": gates,
         "details": {
+            "G3B0-PREREQ": {
+                "verdict": ev_3b0.get("verdict"),
+                "gates": ev_3b0.get("gates"),
+            },
             "G3B1-LEDGER": l_per_arm,
             "G3B1-SIGMA": sigma_details,
             "G3B1-DT36": {
@@ -2272,7 +2730,7 @@ def evaluate_stage3b1_suite(
 
 
 # ---------------------------------------------------------------------------
-# 5. Two-Stage Non-Contact + Contact-Active Dry Timing Benchmark (Codex V2-B02)
+# 5. Two-Stage Non-Contact + Contact-Active Dry Timing Benchmark (Codex V2-B02 & IM-05)
 # ---------------------------------------------------------------------------
 
 def run_stage3b_dry_timing(
@@ -2282,7 +2740,7 @@ def run_stage3b_dry_timing(
     n_contact_12c: int = 60,
     n_contact_36c: int = 30,
 ) -> dict[str, Any]:
-    """Two-stage pre-launch timing benchmark (V2-B02): non-contact 36c + contact-active 12c & 36c."""
+    """Two-stage pre-launch timing benchmark (V2-B02 & IM-05): fail-closed validation on all 4 probes."""
     dt36 = cm.dt_cfl(36)
     dt12 = cm.dt_cfl(12)
 
@@ -2295,22 +2753,21 @@ def run_stage3b_dry_timing(
     }
     r36_nc = run_stage3b_cluster_arm(engine, sp36_nc, n_steps_override=int(n_noncontact))
 
-    # 2) 12c fast contact-active benchmark (close initial gap quickly, then time active contact)
+    # 2) 12c fast contact-active benchmark
     sp12_c = {
         "arm_id": "DRY_12C_CONTACT",
         "cells": 12, "seed": 202, "mu": 0.5, "w_star": 0.0, "w_ad": 0.0,
         "sigma_c": cm.SIGMA_C_DEFAULT, "contact_mode": "legacy_node",
         "dt_nominal": dt12, "limit_s": 600.0,
     }
-    # Use small accelerated pinch to engage blade + SE-SE + AM contact
     r12_nc = run_stage3b_cluster_arm(engine, sp12_c, n_steps_override=30)
+    n_12ct = int(n_contact_12c) + 120
     r12_ct = run_stage3b_cluster_arm(
         engine, sp12_c,
-        custom_phases=[("PINCH", int(n_contact_12c) + 120, dt12, 0.0, -cm.V_B * 10.0)],
+        custom_phases=[("PINCH", n_12ct, dt12, 0.0, -cm.V_B * 10.0)],
     )
-    ratio_12c = r12_ct["ms_per_step"] / max(r12_nc["ms_per_step"], 1e-9)
 
-    # 3) 36c contact-active probe (start blade touching top disks so blade + SE-SE contact is active immediately)
+    # 3) 36c contact-active probe
     geom36 = build_stage3b_cluster_geometry(seed=202, cells=36)
     sp36_ct = dict(sp36_nc, arm_id="DRY_36C_CONTACT")
     r36_ct = run_stage3b_cluster_arm(
@@ -2318,16 +2775,57 @@ def run_stage3b_dry_timing(
         custom_phases=[("PINCH", int(n_contact_36c), dt36, 0.0, -cm.V_B)],
         y_blade0_override=float(geom36["y_top0"]),
     )
-    est_ms_36c = max(r36_ct["ms_per_step"], r36_nc["ms_per_step"] * max(1.0, ratio_12c))
+
+    # IM-05: Fail-closed probe validation (status, exact steps_done, positive timing, active contact on contact probes)
+    probe_errors: list[str] = []
+    probes = (
+        ("r36_nc", r36_nc, int(n_noncontact), False),
+        ("r12_nc", r12_nc, 30, False),
+        ("r12_ct", r12_ct, n_12ct, True),
+        ("r36_ct", r36_ct, int(n_contact_36c), True),
+    )
+    for tag, rec, want_steps, need_contact in probes:
+        if not isinstance(rec, dict):
+            probe_errors.append(f"{tag}:not_dict")
+            continue
+        if rec.get("status") != "COMPLETE":
+            probe_errors.append(f"{tag}:status={rec.get('status')}")
+        st_done = _safe_exact_int(rec.get("steps_done"))
+        if st_done is None or st_done != want_steps:
+            probe_errors.append(f"{tag}:steps_done={rec.get('steps_done')}!={want_steps}")
+        el_s = _safe_finite_float(rec.get("elapsed_s"))
+        ms_s = _safe_finite_float(rec.get("ms_per_step"))
+        if el_s is None or el_s <= 0.0 or ms_s is None or ms_s <= 0.0:
+            probe_errors.append(f"{tag}:invalid_timing")
+        if need_contact:
+            ip = _safe_finite_float(rec.get("I_pinch"))
+            if ip is None or ip <= 0.0:
+                probe_errors.append(f"{tag}:no_contact_I_pinch={rec.get('I_pinch')}")
+
+    if probe_errors:
+        return _sanitize_json({
+            "status": "DRY_BENCH_FAIL",
+            "fits_36h_budget": False,
+            "probe_errors": probe_errors,
+            "n_noncontact_36c": int(n_noncontact),
+        })
+
+    ms_36_nc = float(r36_nc["ms_per_step"])
+    ms_36_ct = float(r36_ct["ms_per_step"])
+    ms_12_nc = float(r12_nc["ms_per_step"])
+    ms_12_ct = float(r12_ct["ms_per_step"])
+    ratio_12c = ms_12_ct / max(ms_12_nc, 1e-9)
+    est_ms_36c = max(ms_36_ct, ms_36_nc * max(1.0, ratio_12c))
     est_h_36c_1x = (est_ms_36c * 1e-3 * 34656.0) / 3600.0
     est_h_36c_dt2 = (est_ms_36c * 1e-3 * 69310.0) / 3600.0
     return _sanitize_json({
         "status": "DRY_BENCH_OK",
+        "probe_errors": [],
         "n_noncontact_36c": int(n_noncontact),
-        "ms_per_step_36c_noncontact": r36_nc["ms_per_step"],
-        "ms_per_step_36c_contact_probe": r36_ct["ms_per_step"],
-        "ms_per_step_12c_noncontact": r12_nc["ms_per_step"],
-        "ms_per_step_12c_contact": r12_ct["ms_per_step"],
+        "ms_per_step_36c_noncontact": ms_36_nc,
+        "ms_per_step_36c_contact_probe": ms_36_ct,
+        "ms_per_step_12c_noncontact": ms_12_nc,
+        "ms_per_step_12c_contact": ms_12_ct,
         "contact_over_noncontact_ratio_12c": ratio_12c,
         "conservative_ms_per_step_36c": est_ms_36c,
         "est_hours_36c_1x_34656": round(est_h_36c_1x, 2),
@@ -2395,7 +2893,7 @@ def _load_arm_receipts(root: Path, prefix: str) -> dict[str, dict[str, Any]]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Coating 2D MPM Stage 3B v2.1 (7-disk cluster 3B-0 / 3B-1)")
+    ap = argparse.ArgumentParser(description="Coating 2D MPM Stage 3B v2.2 (7-disk cluster 3B-0 / 3B-1)")
     ap.add_argument("--check-3b0", action="store_true", help="Dry spec/geometry/pin check for 3B-0 (0 MPM steps)")
     ap.add_argument("--check-3b1", action="store_true", help="Dry spec/pin check for 3B-1 (0 MPM steps)")
     ap.add_argument("--dry-bench", action="store_true", help="Run 2-stage non-contact + contact-active dry timing benchmark")
@@ -2452,7 +2950,7 @@ def main(argv: list[str] | None = None) -> int:
         eng = cm.load_engine(REPO)
         res_dry = run_stage3b_dry_timing(eng)
         print(json.dumps(res_dry, indent=2))
-        return 0
+        return 0 if res_dry.get("status") == "DRY_BENCH_OK" else 2
 
     if not (args.run_3b0 or args.run_3b1):
         raise SystemExit("ERROR: pass one of --check-3b0, --check-3b1, --dry-bench, --run-3b0, --run-3b1")
@@ -2489,7 +2987,17 @@ def main(argv: list[str] | None = None) -> int:
         print(f"STAGE3B0_DONE verdict={summary['verdict']} wall_s={summary['wall_s']}", flush=True)
         return 0
 
-    # --run-3b1
+    # --run-3b1 (IM-06: require verified 3B0_PASS before launching any 3B-1 workers)
+    base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
+    if not args.evaluate_only:
+        ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
+        if ev_pre_3b0.get("verdict") != "3B0_PASS":
+            print(
+                f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
+                f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",
+                file=sys.stderr,
+            )
+            return 2
     specs = build_stage3b1_specs(limit_s=args.limit_s)
     if args.evaluate_only:
         receipts = _load_arm_receipts(args.out, "S3B1_")
@@ -2505,7 +3013,6 @@ def main(argv: list[str] | None = None) -> int:
             with concurrent.futures.ProcessPoolExecutor(max_workers=w) as ex:
                 for aid, rec in ex.map(_run_one_3b_worker, tasks):
                     receipts[aid] = rec
-    base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
     summary = evaluate_stage3b1_suite(receipts, base_3b0)
     summary["wall_s"] = round(time.perf_counter() - t0, 2)
     summary["provenance"] = collect_stage3b_provenance(REPO, allow_no_git=args.allow_no_git)
