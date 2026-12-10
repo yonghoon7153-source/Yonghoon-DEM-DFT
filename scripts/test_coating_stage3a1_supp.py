@@ -248,6 +248,79 @@ class TestStage3A1Supp(unittest.TestCase):
                 self.assertGreaterEqual(int(env_j["os_cpu_count"]), 1)
         self.assertTrue(callable(mk.build_script_and_block))
 
+    def test_06_eval_supp_hardening_nan_none_invalid_cat_and_standalone_ledger(self) -> None:
+        """Tests-first hardening for SUPP3B-A-P2-01, SUPP3B-A-P2-02, SUPP3B-A-P3-01."""
+        import coating_stage3a1_supp_runner as sr
+
+        base = _load_sealed_base_receipts()
+
+        # SUPP3B-A-P2-01: NaN in dt_eff, mu, sigma_c, w_ad must fail-closed (never pass) & JSON-safe
+        for field in ("dt_eff", "mu", "sigma_c", "w_ad"):
+            s_nan = _make_synthetic_supp_receipts(base)
+            s_nan["S3A1_C36_MU50_W5e4_SC05"][field] = float("nan")
+            ev = sr.evaluate_stage3a1_supp(s_nan, base)
+            self.assertFalse(ev["gates"]["G1-SUPP-LEDGER"], f"NaN {field} must fail G1-SUPP-LEDGER")
+            self.assertEqual(ev["verdict"], "3A1_SUPP_HOLD", f"NaN {field} must HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # SUPP3B-A-P2-01: min_j_bn=None and separation=None must fail-closed without crashing
+        s_jbn = _make_synthetic_supp_receipts(base)
+        s_jbn["S3A1_C36_MU50_W5e4_SC05"]["min_j_bn"] = None
+        ev_jbn = sr.evaluate_stage3a1_supp(s_jbn, base)
+        self.assertFalse(ev_jbn["gates"]["G1-SUPP-LEDGER"])
+        self.assertEqual(ev_jbn["verdict"], "3A1_SUPP_HOLD")
+        json.dumps(ev_jbn, allow_nan=False)
+
+        s_sep = _make_synthetic_supp_receipts(base)
+        s_sep["S3A1_C36_MU50_W5e4_SC05"]["separation"] = None
+        ev_sep = sr.evaluate_stage3a1_supp(s_sep, base)
+        self.assertFalse(ev_sep["gates"]["G1-BRACKET"])
+        self.assertEqual(ev_sep["verdict"], "3A1_SUPP_HOLD")
+        json.dumps(ev_sep, allow_nan=False)
+
+        # SUPP3B-A-P2-02: outcome_category=None or unknown string must fail G1-BRACKET and G1-DT36
+        for bad_cat in (None, "UNKNOWN_CAT"):
+            s_cat = _make_synthetic_supp_receipts(base)
+            s_cat["S3A1_C36_MU50_W5e4_SC05"]["separation"]["outcome_category"] = bad_cat
+            ev_cat = sr.evaluate_stage3a1_supp(s_cat, base)
+            self.assertFalse(ev_cat["gates"]["G1-BRACKET"], f"bad_cat={bad_cat!r} must fail G1-BRACKET")
+            self.assertEqual(ev_cat["verdict"], "3A1_SUPP_HOLD")
+
+            s_dt = _make_synthetic_supp_receipts(base)
+            s_dt["S3A1_C36_MU50_W3e3_SC05_DT2"]["separation"]["outcome_category"] = bad_cat
+            b_dt = copy.deepcopy(base)
+            b_dt["S3A1_C36_MU50_W3e3_SC05"]["separation"]["outcome_category"] = bad_cat
+            ev_dt = sr.evaluate_stage3a1_supp(s_dt, b_dt)
+            self.assertFalse(ev_dt["gates"]["G1-DT36"], f"matching bad_cat={bad_cat!r} must fail G1-DT36")
+            self.assertEqual(ev_dt["verdict"], "3A1_SUPP_HOLD")
+
+        # SUPP3B-A-P3-01: CLI --evaluate-only without base_dir records standalone G1-SUPP-LEDGER
+        supp = _make_synthetic_supp_receipts(base)
+        with tempfile.TemporaryDirectory(prefix="s3a1_supp_nobase_") as td:
+            td_p = Path(td)
+            out_d = td_p / "out"
+            empty_base = td_p / "empty_base"
+            empty_base.mkdir()
+            for aid, rec in supp.items():
+                (out_d / aid).mkdir(parents=True)
+                (out_d / aid / "arm_receipt.json").write_text(json.dumps(rec) + "\n", encoding="utf-8")
+            r_cli = subprocess.run(
+                [
+                    sys.executable,
+                    str(REPO / "scripts/coating_stage3a1_supp_runner.py"),
+                    "--evaluate-only",
+                    "--out", str(out_d),
+                    "--base-dir", str(empty_base),
+                    "--allow-no-git",
+                ],
+                cwd=str(REPO), capture_output=True, text=True,
+            )
+            self.assertEqual(r_cli.returncode, 0, r_cli.stderr)
+            summ = json.loads((out_d / "stage3a1_supp_summary.json").read_text(encoding="utf-8"))
+            self.assertEqual(summ["verdict"], "PENDING_BASE_EVAL")
+            self.assertIn("standalone_g1_supp_ledger", summ)
+            self.assertTrue(summ["standalone_g1_supp_ledger"]["pass"])
+
 
 if __name__ == "__main__":
     unittest.main()
