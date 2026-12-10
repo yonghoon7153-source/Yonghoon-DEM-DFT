@@ -677,3 +677,5 @@ plan2=k.load_plan(R); sys.exit(0 if k.latest_decision(plan2,"c2_volume_A3") is n
 ```
 
 - **실행 실측 (12-10 09:44:09 KST · 사용자 출력):** ①–⑤ 통과 · `g8-table` 40행 (`253.15K=20 · 333.15K=20`) · `PWSCF WALL 합 = 17.979 GPU-h` (40/40 · 점당 27.0분) · `ledger-add g8_dft done` (누적 `71.27 / 450.0 GPU-h` · 장부 31행) · `c2-volume --apply` (`결정 6 건` · 마지막 `c2_volume_A3`) · UMA 지문 일치 (`3ab6f56c7ab07df2…`) · `tmux k1_q` (`--k1_block 1` · `queue_4_b1.log`) 기동 (`C1 0/2 [진행]` · 지금 `c1_c1_T293.15_P+0.20 · md` · 예상 완료 ≈ 12-10 23시–12-11 01시 KST · ② `C3` 앞 자동 정지).
+
+- **블록 ① 완료 실측 (12-11 07:19:12 KST · 사용자 watch):** `tmux k1_q` 정상 종료 (`[K1] 봉인 순서 끝 (이 블록)`) · `C1 2/2 · C2 4/4` 완료 (블록 ① 34/34 결측 0 · 누적 **`87.57 / 450.0 GPU-h`** · 장부 39행 · GPU `3.8 / 24 GB`) · 블록 ② (`main_c3_T233.15` 앞) 자동 정지 · 판독 미실행 (`results_seen = false` 유지) · `C3 · G7` (1,404원자 `turbo` 98% ⚠) 사용자 결정 대기.
