@@ -1,0 +1,11 @@
+{
+  "machine": "hit2",
+  "python_version": "unknown",
+  "numpy_version": "unknown",
+  "nproc_count": 1,
+  "os_cpu_count": 0,
+  "mem_total_gb": 86,
+  "mem_avail_gb_at_bundle": 85,
+  "workers": 3,
+  "limit_s": 14400
+}
