@@ -83,7 +83,23 @@ def build_stage3a1_supp_specs(limit_s: float = cm.DEFAULT_ARM_LIMIT_S) -> list[d
     return specs
 
 
+VALID_OUTCOME_CATEGORIES = frozenset({"SEPARATED", "DOMAIN_EXIT", "ATTACHED"})
+VALID_ARM_STATUSES = frozenset({
+    "COMPLETE",
+    "DOMAIN_EXIT_PINCH",
+    "DOMAIN_EXIT_DWELL",
+    "DOMAIN_EXIT_RELEASE",
+    "DOMAIN_EXIT_HOLD_FREE",
+})
+
+
+def _safe_dict(val: Any) -> dict[str, Any]:
+    return val if isinstance(val, dict) else {}
+
+
 def _safe_finite_float(val: Any) -> float | None:
+    if isinstance(val, bool):
+        return None
     try:
         fv = float(val)
     except (TypeError, ValueError):
@@ -91,20 +107,100 @@ def _safe_finite_float(val: Any) -> float | None:
     return fv if math.isfinite(fv) else None
 
 
+def _safe_exact_int(val: Any) -> int | None:
+    if isinstance(val, bool) or val is None:
+        return None
+    if isinstance(val, int):
+        return val
+    try:
+        fv = float(val)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(fv) or not fv.is_integer():
+        return None
+    return int(fv)
+
+
+def _safe_angle_triplet(val: Any) -> dict[str, float | None] | None:
+    if not isinstance(val, dict):
+        return None
+    return {k: _safe_finite_float(v) for k, v in val.items()}
+
+
 def _lambda_entry(r: dict[str, Any]) -> dict[str, Any]:
-    w_ad_a = float(r.get("w_ad", 0.0))
-    u_el = float(r.get("e_tot_release_start", 0.0))
-    lc_jn = float(r.get("L_c_jn", 0.0))
-    lc_th = float(r.get("L_c_theta", 0.0))
+    w_ad_a = _safe_finite_float(r.get("w_ad"))
+    u_el = _safe_finite_float(r.get("e_tot_release_start"))
+    lc_jn = _safe_finite_float(r.get("L_c_jn"))
+    lc_th = _safe_finite_float(r.get("L_c_theta"))
+    sep = _safe_dict(r.get("separation"))
     return {
-        "outcome_category": r.get("separation", {}).get("outcome_category"),
-        "Lambda_jn": (w_ad_a * lc_jn / u_el) if u_el > 0.0 else None,
-        "Lambda_theta": (w_ad_a * lc_th / u_el) if u_el > 0.0 else None,
-        "L_c_theta_over_L_c_jn": (lc_th / lc_jn) if lc_jn > 0.0 else None,
-        "theta_react_hold_free_end_deg": r.get("theta_react_hold_free_end_deg"),
-        "theta_react_hold_free_end_comp_only_deg": r.get("theta_react_hold_free_end_comp_only_deg"),
-        "theta_gap_hold_free_end_deg": r.get("theta_gap_hold_free_end_deg"),
+        "outcome_category": sep.get("outcome_category"),
+        "Lambda_jn": (w_ad_a * lc_jn / u_el) if (w_ad_a is not None and lc_jn is not None and u_el is not None and u_el > 0.0) else None,
+        "Lambda_theta": (w_ad_a * lc_th / u_el) if (w_ad_a is not None and lc_th is not None and u_el is not None and u_el > 0.0) else None,
+        "L_c_theta_over_L_c_jn": (lc_th / lc_jn) if (lc_th is not None and lc_jn is not None and lc_jn > 0.0) else None,
+        "theta_react_hold_free_end_deg": _safe_angle_triplet(r.get("theta_react_hold_free_end_deg")),
+        "theta_react_hold_free_end_comp_only_deg": _safe_angle_triplet(r.get("theta_react_hold_free_end_comp_only_deg")),
+        "theta_gap_hold_free_end_deg": _safe_angle_triplet(r.get("theta_gap_hold_free_end_deg")),
+        "theta_react_hold_free_tail_median_deg": _safe_angle_triplet(r.get("theta_react_hold_free_tail_median_deg")),
     }
+
+
+def _evaluate_g1_supp_ledger(
+    supp_receipts: dict[str, dict[str, Any]],
+    specs: list[dict[str, Any]],
+) -> tuple[bool, list[str], dict[str, list[str]], dict[str, Any]]:
+    """Fail-closed G1-SUPP-LEDGER evaluation (NaN/None safe; SUPP3B-A-P2-01, A-P3-01)."""
+    spec_by_id = {sp["arm_id"]: sp for sp in specs}
+    req_supp = [sp["arm_id"] for sp in specs]
+    bad_status: list[str] = []
+    bad_spec_arms: dict[str, list[str]] = {}
+    gl_per_arm: dict[str, Any] = {}
+    all_ok = True
+
+    for aid in req_supp:
+        r = supp_receipts.get(aid)
+        sp = spec_by_id[aid]
+        if not isinstance(r, dict):
+            bad_status.append(aid)
+            bad_spec_arms[aid] = ["missing_receipt"]
+            gl_per_arm[aid] = {"pass": False, "gate_GL": {"pass": False, "reason": "MISSING_RECEIPT"}, "min_j_bn_ok": False, "spec_ok": False}
+            all_ok = False
+            continue
+        if r.get("status") not in VALID_ARM_STATUSES:
+            bad_status.append(aid)
+        errs: list[str] = []
+        cells_v = _safe_exact_int(r.get("cells"))
+        if cells_v is None or cells_v != int(sp["cells"]):
+            errs.append(f"cells:{r.get('cells')}!={sp['cells']}")
+        mu_v = _safe_finite_float(r.get("mu"))
+        if mu_v is None or abs(mu_v - float(sp["mu"])) > 1e-12:
+            errs.append(f"mu:nonfinite_or_mismatch({sp['mu']})")
+        wad_v = _safe_finite_float(r.get("w_ad"))
+        if wad_v is None or abs(wad_v - float(sp["w_ad"])) > 1e-15 * max(1.0, abs(float(sp["w_ad"]))):
+            errs.append(f"w_ad:nonfinite_or_mismatch({sp['w_ad']})")
+        sc_v = _safe_finite_float(r.get("sigma_c"))
+        if sc_v is None or abs(sc_v - float(sp["sigma_c"])) > 1e-15 * max(1.0, abs(float(sp["sigma_c"]))):
+            errs.append(f"sigma_c:nonfinite_or_mismatch({sp['sigma_c']})")
+        if str(r.get("contact_mode")) != str(sp["contact_mode"]):
+            errs.append(f"contact_mode:{r.get('contact_mode')}!={sp['contact_mode']}")
+        adh = _safe_dict(r.get("adhesion"))
+        nsub_v = _safe_exact_int(adh.get("n_sub"))
+        if nsub_v is None or nsub_v != int(sp["n_sub"]):
+            errs.append(f"n_sub:{adh.get('n_sub')}!={sp['n_sub']}")
+        dte_v = _safe_finite_float(r.get("dt_eff"))
+        if dte_v is None or abs(dte_v - float(sp["dt_eff"])) > 1e-15 * max(1.0, abs(float(sp["dt_eff"]))):
+            errs.append(f"dt_eff:nonfinite_or_mismatch({sp['dt_eff']})")
+        if errs:
+            bad_spec_arms[aid] = errs
+        ls = r.get("ledger_summary")
+        gl = cm.evaluate_gate_gl(ls, is_arm_b=False) if isinstance(ls, dict) else {"pass": False, "reason": "MISSING_LEDGER"}
+        jbn_v = _safe_finite_float(r.get("min_j_bn"))
+        jbn_ok = (jbn_v is not None) and (jbn_v >= 0.0)
+        arm_ok = bool((not errs) and gl.get("pass") and jbn_ok and (aid not in bad_status))
+        gl_per_arm[aid] = {"pass": arm_ok, "gate_GL": gl, "min_j_bn_ok": jbn_ok, "spec_ok": not errs}
+        all_ok = all_ok and arm_ok
+
+    return all_ok, bad_status, bad_spec_arms, gl_per_arm
 
 
 def evaluate_stage3a1_supp(
@@ -113,7 +209,6 @@ def evaluate_stage3a1_supp(
 ) -> dict[str, Any]:
     """Fail-closed evaluation of Stage 3A-1 3-arm 36c supplement against sealed 11-arm baseline."""
     specs = build_stage3a1_supp_specs()
-    spec_by_id = {sp["arm_id"]: sp for sp in specs}
     req_supp = [sp["arm_id"] for sp in specs]
     req_base = [
         "S3A1_C36_MU50_W0_SC05",
@@ -140,65 +235,35 @@ def evaluate_stage3a1_supp(
             "gates": {"G1-SUPP-LEDGER": False, "G1-DT36": False, "G1-BRACKET": False},
         }
 
-    valid_statuses = {
-        "COMPLETE",
-        "DOMAIN_EXIT_PINCH",
-        "DOMAIN_EXIT_DWELL",
-        "DOMAIN_EXIT_RELEASE",
-        "DOMAIN_EXIT_HOLD_FREE",
-    }
-    bad_status = [aid for aid in req_supp if supp_receipts[aid].get("status") not in valid_statuses]
+    # 1) G1-SUPP-LEDGER: spec match + extended G-L + min_j_bn >= 0 on all 3 arms (NaN/None hardened)
+    g1_supp_ledger_ok, bad_status, bad_spec_arms, gl_per_arm = _evaluate_g1_supp_ledger(supp_receipts, specs)
 
-    # 1) G1-SUPP-LEDGER: spec match + extended G-L + min_j_bn >= 0 on all 3 arms
-    bad_spec_arms: dict[str, list[str]] = {}
-    gl_per_arm: dict[str, Any] = {}
-    g1_supp_ledger_ok = not bad_status
-    for aid in req_supp:
-        r = supp_receipts[aid]
-        sp = spec_by_id[aid]
-        errs: list[str] = []
-        if r.get("cells") is None or int(r["cells"]) != int(sp["cells"]):
-            errs.append(f"cells:{r.get('cells')}!={sp['cells']}")
-        if r.get("mu") is None or abs(float(r["mu"]) - float(sp["mu"])) > 1e-12:
-            errs.append(f"mu:{r.get('mu')}!={sp['mu']}")
-        if r.get("w_ad") is None or abs(float(r["w_ad"]) - float(sp["w_ad"])) > 1e-15 * max(1.0, abs(float(sp["w_ad"]))):
-            errs.append(f"w_ad:{r.get('w_ad')}!={sp['w_ad']}")
-        if r.get("sigma_c") is None or abs(float(r["sigma_c"]) - float(sp["sigma_c"])) > 1e-15 * max(1.0, abs(float(sp["sigma_c"]))):
-            errs.append(f"sigma_c:{r.get('sigma_c')}!={sp['sigma_c']}")
-        if str(r.get("contact_mode")) != str(sp["contact_mode"]):
-            errs.append(f"contact_mode:{r.get('contact_mode')}!={sp['contact_mode']}")
-        adh = r.get("adhesion") if isinstance(r.get("adhesion"), dict) else {}
-        if adh.get("n_sub") is None or int(adh["n_sub"]) != int(sp["n_sub"]):
-            errs.append(f"n_sub:{adh.get('n_sub')}!={sp['n_sub']}")
-        if r.get("dt_eff") is None or abs(float(r["dt_eff"]) - float(sp["dt_eff"])) > 1e-15 * max(1.0, abs(float(sp["dt_eff"]))):
-            errs.append(f"dt_eff:{r.get('dt_eff')}!={sp['dt_eff']}")
-        if errs:
-            bad_spec_arms[aid] = errs
-        ls = r.get("ledger_summary")
-        gl = cm.evaluate_gate_gl(ls, is_arm_b=False) if isinstance(ls, dict) else {"pass": False, "reason": "MISSING_LEDGER"}
-        jbn_ok = float(r.get("min_j_bn", -1.0)) >= 0.0
-        arm_ok = bool((not errs) and gl.get("pass") and jbn_ok and (aid not in bad_status))
-        gl_per_arm[aid] = {"pass": arm_ok, "gate_GL": gl, "min_j_bn_ok": jbn_ok, "spec_ok": not errs}
-        g1_supp_ledger_ok = g1_supp_ledger_ok and arm_ok
-
-    # 2) G1-DT36 (COAT3A1-RES-P2-01): 36c W3e3 base vs 36c W3e3 DT2
+    # 2) G1-DT36 (COAT3A1-RES-P2-01): 36c W3e3 base vs 36c W3e3 DT2 (valid category set enforced)
     r_b = base_receipts["S3A1_C36_MU50_W3e3_SC05"]
     r_d = supp_receipts["S3A1_C36_MU50_W3e3_SC05_DT2"]
-    cat_b = r_b.get("separation", {}).get("outcome_category")
-    cat_d = r_d.get("separation", {}).get("outcome_category")
-    th_b = _safe_finite_float(r_b.get("theta_react_hold_free_end_deg", {}).get("eps"))
-    th_d = _safe_finite_float(r_d.get("theta_react_hold_free_end_deg", {}).get("eps"))
-    gap_b = _safe_finite_float(r_b.get("theta_gap_hold_free_end_deg", {}).get("eps"))
-    gap_d = _safe_finite_float(r_d.get("theta_gap_hold_free_end_deg", {}).get("eps"))
-    comp_b = _safe_finite_float(r_b.get("theta_react_hold_free_end_comp_only_deg", {}).get("eps"))
-    comp_d = _safe_finite_float(r_d.get("theta_react_hold_free_end_comp_only_deg", {}).get("eps"))
-    dcoh_b = _safe_finite_float(r_b.get("adhesion", {}).get("cum_D_coh"))
-    dcoh_d = _safe_finite_float(r_d.get("adhesion", {}).get("cum_D_coh"))
+    cat_b = _safe_dict(r_b.get("separation")).get("outcome_category")
+    cat_d = _safe_dict(r_d.get("separation")).get("outcome_category")
+    th_b = _safe_finite_float(_safe_dict(r_b.get("theta_react_hold_free_end_deg")).get("eps"))
+    th_d = _safe_finite_float(_safe_dict(r_d.get("theta_react_hold_free_end_deg")).get("eps"))
+    gap_b = _safe_finite_float(_safe_dict(r_b.get("theta_gap_hold_free_end_deg")).get("eps"))
+    gap_d = _safe_finite_float(_safe_dict(r_d.get("theta_gap_hold_free_end_deg")).get("eps"))
+    comp_b = _safe_finite_float(_safe_dict(r_b.get("theta_react_hold_free_end_comp_only_deg")).get("eps"))
+    comp_d = _safe_finite_float(_safe_dict(r_d.get("theta_react_hold_free_end_comp_only_deg")).get("eps"))
+    dcoh_b = _safe_finite_float(_safe_dict(r_b.get("adhesion")).get("cum_D_coh"))
+    dcoh_d = _safe_finite_float(_safe_dict(r_d.get("adhesion")).get("cum_D_coh"))
     dth_eps = abs(th_d - th_b) if (th_b is not None and th_d is not None) else None
     dgap_eps = abs(gap_d - gap_b) if (gap_b is not None and gap_d is not None) else None
-    g1_dt36_ok = bool((cat_b == cat_d) and (dth_eps is not None) and (dth_eps <= 3.0))
+    g1_dt36_ok = bool(
+        (cat_b in VALID_OUTCOME_CATEGORIES)
+        and (cat_d in VALID_OUTCOME_CATEGORIES)
+        and (cat_b == cat_d)
+        and (dth_eps is not None)
+        and (dth_eps <= 3.0)
+    )
 
     # 3) G1-BRACKET: 8-point ascending W* sweep (base 6 + W5e4 + W7e4)
+    # Pre-registered gate rule uses single-frame theta_react_hold_free_end_deg (-1.0 deg tol);
+    # tail_median monotonicity is logged purely as diagnostic without altering gate pass criteria.
     ext_order = [
         ("S3A1_C36_MU50_W0_SC05", 0.0, base_receipts["S3A1_C36_MU50_W0_SC05"]),
         ("S3A1_C36_MU50_W1e4_SC05", 1e-4, base_receipts["S3A1_C36_MU50_W1e4_SC05"]),
@@ -210,24 +275,41 @@ def evaluate_stage3a1_supp(
         ("S3A1_C36_MU50_W1e2_SC05", 1e-2, base_receipts["S3A1_C36_MU50_W1e2_SC05"]),
     ]
     mono_widths: dict[str, bool] = {}
+    diag_tail_mono_widths: dict[str, bool] = {}
+    max_drop_end_eps: float | None = None
+    max_drop_tail_eps: float | None = None
     for wk in ("eps_half", "eps", "eps_double"):
-        vals = [_safe_finite_float(rec.get("theta_react_hold_free_end_deg", {}).get(wk)) for _, _, rec in ext_order]
+        vals = [_safe_finite_float(_safe_dict(rec.get("theta_react_hold_free_end_deg")).get(wk)) for _, _, rec in ext_order]
         if any(v is None for v in vals):
             mono_widths[wk] = False
         else:
             fvals = [float(v) for v in vals if v is not None]
-            mono_widths[wk] = all(fvals[i + 1] >= fvals[i] - 1.0 for i in range(len(fvals) - 1))
+            drops = [fvals[i + 1] - fvals[i] for i in range(len(fvals) - 1)]
+            mono_widths[wk] = all(d >= -1.0 for d in drops)
+            if wk == "eps":
+                max_drop_end_eps = min(drops)
+        tvals = [_safe_finite_float(_safe_dict(rec.get("theta_react_hold_free_tail_median_deg")).get(wk)) for _, _, rec in ext_order]
+        if any(v is None for v in tvals):
+            diag_tail_mono_widths[wk] = False
+        else:
+            ftvals = [float(v) for v in tvals if v is not None]
+            tdrops = [ftvals[i + 1] - ftvals[i] for i in range(len(ftvals) - 1)]
+            diag_tail_mono_widths[wk] = all(d >= -1.0 for d in tdrops)
+            if wk == "eps":
+                max_drop_tail_eps = min(tdrops)
 
-    cats = [rec.get("separation", {}).get("outcome_category") for _, _, rec in ext_order]
+    cats = [_safe_dict(rec.get("separation")).get("outcome_category") for _, _, rec in ext_order]
+    all_cats_valid = all(c in VALID_OUTCOME_CATEGORIES for c in cats)
     seen_att = False
-    cat_mono = True
-    for c_cat in cats:
-        if c_cat == "ATTACHED":
-            seen_att = True
-        elif seen_att:
-            cat_mono = False
-            break
-    transition_obs = (cats[0] in ("SEPARATED", "DOMAIN_EXIT")) and any(c == "ATTACHED" for c in cats[1:])
+    cat_mono = all_cats_valid
+    if all_cats_valid:
+        for c_cat in cats:
+            if c_cat == "ATTACHED":
+                seen_att = True
+            elif seen_att:
+                cat_mono = False
+                break
+    transition_obs = all_cats_valid and (cats[0] in ("SEPARATED", "DOMAIN_EXIT")) and any(c == "ATTACHED" for c in cats[1:])
     g1_bracket_ok = bool(all(mono_widths.values()) and cat_mono and transition_obs)
 
     # Identify tightened critical transition bracket
@@ -280,9 +362,13 @@ def evaluate_stage3a1_supp(
             },
             "G1-BRACKET": {
                 "monotonic_by_width": mono_widths,
+                "diagnostic_tail_median_monotonic_by_width": diag_tail_mono_widths,
+                "diagnostic_min_step_delta_end_eps_deg": max_drop_end_eps,
+                "diagnostic_min_step_delta_tail_median_eps_deg": max_drop_tail_eps,
                 "category_monotonic": cat_mono,
+                "all_categories_valid": all_cats_valid,
                 "transition_observed": transition_obs,
-                "extended_categories": {aid: rec.get("separation", {}).get("outcome_category") for aid, _, rec in ext_order},
+                "extended_categories": {aid: _safe_dict(rec.get("separation")).get("outcome_category") for aid, _, rec in ext_order},
                 "critical_w_star_bracket": crit_w,
                 "critical_Lambda_jn_bracket": crit_lam_jn,
                 "critical_Lambda_theta_bracket": crit_lam_th,
@@ -355,7 +441,8 @@ def main() -> int:
     if base_receipts:
         summary = evaluate_stage3a1_supp(supp_receipts, base_receipts)
     else:
-        # Standalone execution on hit2 without sealed base dir: record 3-arm ledger/spec + deferred base comparison
+        # Standalone execution on hit2 without sealed base dir: record 3-arm ledger/spec + deferred base comparison (SUPP3B-A-P3-01)
+        g1_ok, bad_st, bad_sp, gl_arm = _evaluate_g1_supp_ledger(supp_receipts, specs)
         summary = {
             "registration": SUPP_REGISTRATION,
             "label": LABEL,
@@ -365,6 +452,12 @@ def main() -> int:
             "three_dimensional_go": False,
             "verdict": "PENDING_BASE_EVAL",
             "note": "base_dir not bundled on hit2; run --evaluate-only locally against sealed docs/data/coating_stage3a1_20261210/",
+            "standalone_g1_supp_ledger": {
+                "pass": g1_ok,
+                "bad_status_arms": bad_st,
+                "bad_spec_arms": bad_sp,
+                "per_arm": gl_arm,
+            },
             "lambda_dual": {aid: _lambda_entry(supp_receipts[aid]) for aid in sorted(supp_receipts)},
         }
 

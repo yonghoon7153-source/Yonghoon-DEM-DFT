@@ -43,7 +43,7 @@ b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coatin
 d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
-3f22bde2dfc0d91b5238f0f1337e2753f6db5bfd7e528ffb8ad9327ed07c7d29  scripts/coating_stage3a1_supp_runner.py
+c8ef673aeea6822fac4447863dde68993a4e631bfced8d92bd1ff8dd7944ac97  scripts/coating_stage3a1_supp_runner.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
@@ -51,7 +51,7 @@ acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoun
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 939bcc3bb66a977d61d580ed65a8b3f3a3d285b3388bc12f73c1cf7d67b3cb72  scripts/test_coating_stage3a1_adhesion.py
-ef4e242f4116cbee93dc3801ddd55b87ae960a84dcc5d8ad3b4ca42e60d1254e  scripts/test_coating_stage3a1_supp.py
+4339ee0fa3a88e5503b01d60ee051e93c3aaaceb1861e975b1be2406e607aaf8  scripts/test_coating_stage3a1_supp.py
 "
 
 do_check() {
@@ -282,7 +282,7 @@ do_bundle() {
         np_ver="$("$PY_VENV" -c 'import numpy; print(numpy.__version__)' 2>/dev/null || echo unknown)"
         os_cpu="$("$PY_VENV" -c 'import os; print(os.cpu_count() or 0)' 2>/dev/null || echo 0)"
     fi
-    nproc_cnt="$(nproc 2>/dev/null || echo 0)"
+    nproc_cnt="$(nproc --all 2>/dev/null || nproc 2>/dev/null || echo 0)"
     if command -v free >/dev/null 2>&1; then
         mem_tot="$(free -g | awk '/^Mem:/ {print $2}')"
         mem_av="$(free -g | awk '/^Mem:/ {print $7}')"
@@ -323,4 +323,4 @@ case "$cmd" in
         ;;
 esac
 S3A1_SUPP_HIT2_EOF
-if [ "$(md5sum < ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh | cut -c1-32)" = 1e2ac370fbd523dee18e6af07f7914dd ]; then chmod +x ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh && bash ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh | cut -c1-32)" = 6c66422f55b74493c6be039512794454 ]; then chmod +x ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh && bash ~/coating_stage3a1_supp_hit2_20261210/s3a1_supp_hit2.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
