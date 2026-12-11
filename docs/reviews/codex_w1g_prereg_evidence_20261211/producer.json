@@ -1,0 +1,331 @@
+{
+  "arms": {
+    "G0": {
+      "seed": 101,
+      "cells": 10,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        200,
+        200,
+        195
+      ],
+      "per_field_grid_nodes": 7800000,
+      "n_points": 25131155,
+      "n_am_points": 14479360,
+      "n_se_points": 10651795,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+      "k_floor": 5,
+      "z_floor_box": 0.025,
+      "dx_um": 0.1,
+      "vram": {
+        "pts_gb": 2.614,
+        "grid_gb": 2.621,
+        "total_est_gb": 5.234
+      },
+      "field_bytes": 5234440120,
+      "field_gib": 4.874952249228954,
+      "pct_of_24_gib": 20.312301038453977,
+      "max_scalar_elements_single_dense_field": 280800000,
+      "max_bytes_single_field": 1123200000,
+      "dt": 0.00013267659106448452,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 825,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 132035,
+      "r_gb": [
+        9.0,
+        30.000000000000004
+      ]
+    },
+    "G1": {
+      "seed": 101,
+      "cells": 12,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        240,
+        240,
+        232
+      ],
+      "per_field_grid_nodes": 13363200,
+      "n_points": 43276147,
+      "n_am_points": 25020672,
+      "n_se_points": 18255475,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+      "k_floor": 6,
+      "z_floor_box": 0.025,
+      "dx_um": 0.08333333333333333,
+      "vram": {
+        "pts_gb": 4.501,
+        "grid_gb": 4.49,
+        "total_est_gb": 8.991
+      },
+      "field_bytes": 8990754488,
+      "field_gib": 8.373292617499828,
+      "pct_of_24_gib": 34.88871923958262,
+      "max_scalar_elements_single_dense_field": 481075200,
+      "max_bytes_single_field": 1924300800,
+      "dt": 0.00011056382588707043,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 990,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 158442,
+      "r_gb": [
+        10.8,
+        36.00000000000001
+      ]
+    },
+    "G2": {
+      "seed": 202,
+      "cells": 10,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        200,
+        200,
+        195
+      ],
+      "per_field_grid_nodes": 7800000,
+      "n_points": 25131155,
+      "n_am_points": 14479360,
+      "n_se_points": 10651795,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68",
+      "k_floor": 5,
+      "z_floor_box": 0.025,
+      "dx_um": 0.1,
+      "vram": {
+        "pts_gb": 2.614,
+        "grid_gb": 2.621,
+        "total_est_gb": 5.234
+      },
+      "field_bytes": 5234440120,
+      "field_gib": 4.874952249228954,
+      "pct_of_24_gib": 20.312301038453977,
+      "max_scalar_elements_single_dense_field": 280800000,
+      "max_bytes_single_field": 1123200000,
+      "dt": 0.00013267659106448452,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 825,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 132035,
+      "r_gb": [
+        9.0,
+        30.000000000000004
+      ]
+    },
+    "G3": {
+      "seed": 202,
+      "cells": 12,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        240,
+        240,
+        232
+      ],
+      "per_field_grid_nodes": 13363200,
+      "n_points": 43276147,
+      "n_am_points": 25020672,
+      "n_se_points": 18255475,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68",
+      "k_floor": 6,
+      "z_floor_box": 0.025,
+      "dx_um": 0.08333333333333333,
+      "vram": {
+        "pts_gb": 4.501,
+        "grid_gb": 4.49,
+        "total_est_gb": 8.991
+      },
+      "field_bytes": 8990754488,
+      "field_gib": 8.373292617499828,
+      "pct_of_24_gib": 34.88871923958262,
+      "max_scalar_elements_single_dense_field": 481075200,
+      "max_bytes_single_field": 1924300800,
+      "dt": 0.00011056382588707043,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 990,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 158442,
+      "r_gb": [
+        10.8,
+        36.00000000000001
+      ]
+    },
+    "G4": {
+      "seed": 101,
+      "cells": 10,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        200,
+        200,
+        195
+      ],
+      "per_field_grid_nodes": 7800000,
+      "n_points": 25131155,
+      "n_am_points": 14479360,
+      "n_se_points": 10651795,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+      "k_floor": 5,
+      "z_floor_box": 0.025,
+      "dx_um": 0.1,
+      "vram": {
+        "pts_gb": 2.614,
+        "grid_gb": 2.621,
+        "total_est_gb": 5.234
+      },
+      "field_bytes": 5234440120,
+      "field_gib": 4.874952249228954,
+      "pct_of_24_gib": 20.312301038453977,
+      "max_scalar_elements_single_dense_field": 280800000,
+      "max_bytes_single_field": 1123200000,
+      "dt": 0.00013267659106448452,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 825,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 264071,
+      "r_gb": [
+        9.0,
+        30.000000000000004
+      ]
+    },
+    "G5": {
+      "seed": 101,
+      "cells": 10,
+      "shift": [
+        0.125,
+        0.125,
+        0.0
+      ],
+      "grid": [
+        200,
+        200,
+        195
+      ],
+      "per_field_grid_nodes": 7800000,
+      "n_points": 25131155,
+      "n_am_points": 14479360,
+      "n_se_points": 10651795,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+      "k_floor": 5,
+      "z_floor_box": 0.025,
+      "dx_um": 0.1,
+      "vram": {
+        "pts_gb": 2.614,
+        "grid_gb": 2.621,
+        "total_est_gb": 5.234
+      },
+      "field_bytes": 5234440120,
+      "field_gib": 4.874952249228954,
+      "pct_of_24_gib": 20.312301038453977,
+      "max_scalar_elements_single_dense_field": 280800000,
+      "max_bytes_single_field": 1123200000,
+      "dt": 0.00013267659106448452,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 825,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 132035,
+      "r_gb": [
+        9.0,
+        30.000000000000004
+      ]
+    },
+    "G6": {
+      "seed": 303,
+      "cells": 10,
+      "shift": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "grid": [
+        200,
+        200,
+        195
+      ],
+      "per_field_grid_nodes": 7800000,
+      "n_points": 25131155,
+      "n_am_points": 14479360,
+      "n_se_points": 10651795,
+      "k_am": 4,
+      "k_se": 8,
+      "n_am": 16,
+      "n_se": 2555,
+      "pack_sha256": "55ca334789c3980137893007cb19023c52f81aba06ae608e0f86833172b0a6ad",
+      "k_floor": 5,
+      "z_floor_box": 0.025,
+      "dx_um": 0.1,
+      "vram": {
+        "pts_gb": 2.614,
+        "grid_gb": 2.621,
+        "total_est_gb": 5.234
+      },
+      "field_bytes": 5234440120,
+      "field_gib": 4.874952249228954,
+      "pct_of_24_gib": 20.312301038453977,
+      "max_scalar_elements_single_dense_field": 280800000,
+      "max_bytes_single_field": 1123200000,
+      "dt": 0.00013267659106448452,
+      "target_hold": 0.10948748245504926,
+      "eff_hold_steps": 825,
+      "eff_hold_time": 0.10945818762819973,
+      "max_unload_steps_eff": 132035,
+      "r_gb": [
+        9.0,
+        30.000000000000004
+      ]
+    }
+  },
+  "frozen_fv_default_maxiter": 5000,
+  "frozen_gpu_default_cap": 18.0,
+  "g0_steps_load": 204560,
+  "g0_iters": 1164,
+  "g0_grid": [
+    200,
+    200,
+    195
+  ],
+  "percolation_and_cg_at_12c": "not_observed",
+  "init_only": true,
+  "gpu_runs": 0
+}

@@ -1,0 +1,170 @@
+{
+  "archive_excludes_reused_g0_bytes": 520283381,
+  "backend": "matrix-free NumPy Jacobi-CG storing full-grid vectors",
+  "bound_offset_bytes": 13641179432,
+  "coarea_bytes_load": 11217715200,
+  "cpu_passes_stage1_offset_plus_C1R_all4": 68,
+  "cpu_passes_stage1_offset_plus_C1R_if_reusing16_for_G0": 52,
+  "exponents_time": {
+    "6to8": 3.5623247369429967,
+    "8to10": 4.068676126803641
+  },
+  "fv_limit": 5000,
+  "gpu_8p991GB_fraction_of_24GiB": 0.34889671951532364,
+  "input_receipts": {
+    "10c_s101": {
+      "compressed_bytes": 520283381,
+      "initial_height_um": 18.028366,
+      "load_iters": 1164,
+      "nz": 106,
+      "points": 25131155,
+      "seconds": 23792,
+      "steps": 204560,
+      "unload_iters": 4285
+    },
+    "6c_s101": {
+      "compressed_bytes": 114888317,
+      "initial_height_um": 18.061699,
+      "load_iters": 766,
+      "nz": 66,
+      "points": 5468695,
+      "seconds": 3444,
+      "steps": 118560,
+      "unload_iters": 0
+    },
+    "8c_half_s101": {
+      "compressed_bytes": 266964590,
+      "initial_height_um": 18.040866,
+      "load_iters": 854,
+      "nz": 85,
+      "points": 12802895,
+      "seconds": 19561,
+      "steps": 326500,
+      "unload_iters": 4443
+    },
+    "8c_s101": {
+      "compressed_bytes": 267045527,
+      "initial_height_um": 18.040866,
+      "load_iters": 994,
+      "nz": 86,
+      "points": 12802895,
+      "seconds": 9597,
+      "steps": 162280,
+      "unload_iters": 3050
+    },
+    "8c_s202": {
+      "compressed_bytes": 267480693,
+      "initial_height_um": 18.033981,
+      "load_iters": 805,
+      "nz": 83,
+      "points": 12802895,
+      "seconds": 12606,
+      "steps": 201840,
+      "unload_iters": 2917
+    },
+    "8c_s303": {
+      "compressed_bytes": 266925905,
+      "initial_height_um": 18.04078,
+      "load_iters": 841,
+      "nz": 85,
+      "points": 12802895,
+      "seconds": 11876,
+      "steps": 191920,
+      "unload_iters": 2894
+    },
+    "8c_shxy": {
+      "compressed_bytes": 267092604,
+      "initial_height_um": 18.040866,
+      "load_iters": 915,
+      "nz": 86,
+      "points": 12802895,
+      "seconds": 9546,
+      "steps": 162380,
+      "unload_iters": 3395
+    }
+  },
+  "layer2_coarea_bytes": 19091865600,
+  "layer2_estimated_floor_bytes": 24043847671,
+  "layer2_live_bytes": {
+    "end_arrays": 934405016,
+    "initial_arrays": 1503819716,
+    "initial_promoted_and_argument": 819561828,
+    "voxel_caller": 1694195511
+  },
+  "old_unload_iters": {
+    "10c_s101": 4285,
+    "8c_half_s101": 4443
+  },
+  "prediction_model": "scale s101 time and steps independently by the 8c-to-10c log slope, then multiply by the measured 8c condition ratio; rounded nz geometry projection only",
+  "prior_elapsed_h": 15.924166666666666,
+  "prior_slurm_memory_request_is_peak_RSS": false,
+  "projected_arms": {
+    "G1": {
+      "bytes_by_point_ratio": 895934153.3571779,
+      "headroom": 2.427563131785553,
+      "hours": 13.876862845906453,
+      "nz_forecast": 127,
+      "steps": 247161.44027063064
+    },
+    "G2": {
+      "bytes_by_point_ratio": 520283381.0,
+      "headroom": 2.358241603915855,
+      "hours": 8.681010037859053,
+      "nz_forecast": 104,
+      "steps": 254426.85728370718
+    },
+    "G3": {
+      "bytes_by_point_ratio": 895934153.3571779,
+      "headroom": 1.951768455341654,
+      "hours": 18.227751696936206,
+      "nz_forecast": 124,
+      "steps": 307413.5143223077
+    },
+    "G4": {
+      "bytes_by_point_ratio": 520283381.0,
+      "headroom": 1.4578483471190695,
+      "hours": 13.470509071121763,
+      "nz_forecast": 106,
+      "steps": 411565.4424451565
+    },
+    "G5": {
+      "bytes_by_point_ratio": 520283381.0,
+      "headroom": 2.931318421815348,
+      "hours": 6.573768191448717,
+      "nz_forecast": 108,
+      "steps": 204686.05373428643
+    },
+    "G6": {
+      "bytes_by_point_ratio": 520283381.0,
+      "headroom": 2.480134875648063,
+      "hours": 8.178302015676195,
+      "nz_forecast": 106,
+      "steps": 241922.32684249445
+    }
+  },
+  "raw_12c_peak_RSS_measured": false,
+  "seed_nz_illustrative": 216,
+  "stage1_registered_range_upper_hours_three_lanes": 20.5,
+  "stage1_registered_range_upper_hours_two_lanes": 25.5,
+  "stage1_three_lane_h": 18.227751696936206,
+  "stage1_two_lanes_h": [
+    22.557872883765505,
+    18.227751696936206
+  ],
+  "stages": {
+    "stage1": {
+      "arm_hours": 40.785624580701715,
+      "npz_bytes": 2312151687.7143555
+    },
+    "stage2": {
+      "arm_hours": 28.222579278246673,
+      "npz_bytes": 1560850143.0
+    }
+  },
+  "tiny_coarea_observation": {
+    "full": 14,
+    "line": 1240,
+    "one_z_short": 10
+  },
+  "unload_12c_linear_illustration": 5142.0
+}

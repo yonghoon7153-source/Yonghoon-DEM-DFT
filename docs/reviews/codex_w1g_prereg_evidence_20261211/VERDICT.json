@@ -1,0 +1,80 @@
+{
+  "request_id": "W1G-PREREG-1211",
+  "reviewer": "CODEX",
+  "verdict": "HOLD",
+  "verdict_scope": "Start of test-first Wave 1G qualification tool and anonymized launcher implementation",
+  "target_commit": "348757c094e6d83acbed879a616af77359de6305",
+  "source_commit": "6c6c31245f3b8418aa6e5e4d5b4e321a74c7c9df",
+  "tree": "eddd6e7c68fae1ad14caef03637faa1703e85a66",
+  "base": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "independence_note": "Separate local Codex review checkout of the AGY practice archive.",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "answers": {
+    "P1": "Lightweight actual producer initialization and clocks for seven roles match the tabulated precisions. 12c field estimate 8.990754488 decimal GB; 34.89% of 24 GiB. Target state and launch capacity not measured.",
+    "P2": "Receipt and aggregate bytes pinned. External G0 NPZ digest declarations match. Existing roll evidence belongs only to the 8c baseline. Validate the real archive and generate G0-specific evidence during future execution.",
+    "P3": "Stage logic, thresholds, main observables, denominators, decimal equality and recontact rule checked. A physically nonpercolating origin yields null/null and a non-success C1R class; preregistration lacks a consistent outcome table.",
+    "P4": "Stage 1 estimate 40.79 GPU-h and Stage 2 28.22 GPU-h. A compressed 12c offset requires at least 13.64 decimal GB of live arrays at registered shape. Initial Layer 2 path estimated floor 24.04 decimal GB. Actual RSS unmeasured.",
+    "P5": "Report-only scope and revised-document hygiene checks pass. Original locked data, producer and shared records unchanged. Include archive member names/logs in artifact hygiene tests.",
+    "P6": "HOLD pending explicit nonpercolation rules and corrected path-specific CPU memory criteria."
+  },
+  "findings": [
+    {
+      "id": "W1G-01",
+      "severity": "P1",
+      "finding": "No unique disposition for a converged nonpercolating zero-offset result. Define topology parity, nullable numerical comparison, and technical-error precedence.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-02",
+      "severity": "P1",
+      "finding": "12c CPU budget omits simultaneously live arrays. Establish budgets for compressed and initial-state workloads, units and a preflight refusal.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-03",
+      "severity": "P2",
+      "finding": "Bind G0's exact named row and signed provenance of G0-specific CPU C1R and SE/AM floor observations. The sealed C1R belongs to 8c.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-04",
+      "severity": "P2",
+      "finding": "Scope C1R EXACT to receipt precision or supply separate full-precision diagnostics.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-05",
+      "severity": "P2",
+      "finding": "Disclose conditional direction of two-factor CPU decomposition and missing numeric differences for nonpercolation.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-06",
+      "severity": "P2",
+      "finding": "Correct the decimal GB/GiB arithmetic and bind free VRAM to the assigned device.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1G-07",
+      "severity": "P2",
+      "finding": "Limit claims about the 600000-step and 5000-iteration ceilings to the measured states and resource projections.",
+      "status": "OPEN"
+    }
+  ],
+  "counts": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 5
+  },
+  "not_verified": [
+    "External G0 NPZ binary rehash and its own CPU C1R.",
+    "12c production trajectories, numerical convergence, device/host peak resident memory and end-to-end runtime.",
+    "Future Wave 1G tool and launcher behaviour."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "field_allocation_lower_bytes": 8990754488,
+  "field_gb_decimal": 8.990754488,
+  "field_gib": 8.373292617499828,
+  "capacity_percent_of_24_GiB": 34.88871923958262,
+  "table_claim_percent": 37.5,
+  "largest_single_field_scalar_count": 481075200,
+  "max_individual_field_bytes": 1924300800,
+  "all_individual_field_sizes_below_signed_32bit_elements": true,
+  "hardware_runtime_validation": "unmeasured at 12c",
+  "max_load_steps_read_at": [
+    4819
+  ],
+  "max_frames_variables": [
+    [
+      4819,
+      "Store"
+    ],
+    [
+      4846,
+      "Load"
+    ]
+  ],
+  "old_cap": 480000,
+  "proposed_cap": 600000,
+  "archived_G0_load_steps": 204560,
+  "archived_G0_fv_iterations": 1164,
+  "archived_G0_field_estimate_gb": 5.234,
+  "archived_G0_lane": "1",
+  "archived_G0_used_mib_from_producer": 2952,
+  "synthetic_gpu_census": {
+    "reported_row": "first",
+    "selected_device_index": 1,
+    "recorded_free_mib": 22528,
+    "assigned_free_mib": 6144,
+    "derived_cap_gb": 18,
+    "assigned_free_bytes": 6442450944
+  },
+  "note": "Allocation estimate counts particle/grid fields. Memory telemetry and cap should be bound to the actual assigned device."
+}

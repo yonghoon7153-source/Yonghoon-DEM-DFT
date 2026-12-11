@@ -1,0 +1,27 @@
+{
+  "interpretation": "Synthetic values distinguish archived-field equality from full-precision invariance.",
+  "raw_inputs": [
+    "5.588100",
+    "5.588130",
+    "0.312580",
+    "0.312584"
+  ],
+  "pre_rounding_result": {
+    "status": "TECH_ERROR",
+    "rel_tau2_diff": 5.368551028033222e-06,
+    "abs_phi_diff": 3.999999999948489e-06,
+    "tol": 1e-06
+  },
+  "reported_inputs": [
+    5.5881,
+    5.5881,
+    0.31258,
+    0.31258
+  ],
+  "on_reported_fields": {
+    "status": "EXACT",
+    "rel_tau2_diff": 0.0,
+    "abs_phi_diff": 0.0,
+    "tol": 1e-06
+  }
+}

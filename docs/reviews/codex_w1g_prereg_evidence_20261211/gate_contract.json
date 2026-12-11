@@ -1,0 +1,94 @@
+{
+  "conditional_cpu_projection_examples": [
+    {
+      "counterfactual_10_12": 8,
+      "interaction": 0,
+      "registered_diagonal_and_cross_12_10": [
+        10,
+        8,
+        6
+      ],
+      "state_change_at_voxel10": -2,
+      "voxel_change_at_state10": -2,
+      "voxel_change_at_state12": -2
+    },
+    {
+      "counterfactual_10_12": 12,
+      "interaction": -4,
+      "registered_diagonal_and_cross_12_10": [
+        10,
+        8,
+        6
+      ],
+      "state_change_at_voxel10": -2,
+      "voxel_change_at_state10": 2,
+      "voxel_change_at_state12": -2
+    }
+  ],
+  "frozen_thresholds_phi_f_tau": {
+    "qs": [
+      "0.01",
+      "0.05",
+      "0.05"
+    ],
+    "ref": [
+      "0.01",
+      "0.05",
+      "0.10"
+    ],
+    "shift": [
+      "0.005",
+      "0.03",
+      "0.05"
+    ]
+  },
+  "g0_roll_in_prior_aggregate": false,
+  "main_columns": [
+    "phi_deformed_j_load",
+    "f_am_top_hold_end"
+  ],
+  "origin_nonpercolating": {
+    "another_offset_nonconverged": "TECH_ERROR",
+    "c1r": "SCIENTIFIC_HOLD_NON_PERCOLATING",
+    "listed_as_c1r_success_in_draft": false,
+    "offset_aggregate": {
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 15,
+      "reason": "non_percolating_offset_fail_closed",
+      "status": "SCIENTIFIC_HOLD",
+      "tau2_geom16": null
+    },
+    "offset_zero_cpu_gpu_difference": "UNDEFINED_BOTH_NULL"
+  },
+  "pressure_030_to_033": "SCIENTIFIC_HOLD at 10%",
+  "previous_roll_arms": [
+    "w1f_m3_mu25_v0025_8c_s101"
+  ],
+  "recontact_only": {
+    "completion_class": "RECONTACT_ONLY_INCOMPLETE",
+    "tech_reasons": [],
+    "unload_side_status": "UNLOAD_RECONTACT_HOLD"
+  },
+  "reported_powerlaw_replay": {
+    "p": 3.1539209341454786,
+    "q12": 5.2707052968194
+  },
+  "scope": "arithmetic, decision logic and sealed receipt only",
+  "stage1_and": "SCIENTIFIC_HOLD",
+  "stage1_mean_relative_difference": "0.06",
+  "stage1_seed_outcomes": [
+    {
+      "ratio": "0.02",
+      "verdict": "GO"
+    },
+    {
+      "ratio": "0.1",
+      "verdict": "SCIENTIFIC_HOLD"
+    }
+  ],
+  "stage2_qs_or_shift_tau_exact_boundary": {
+    "ratio": "0.05",
+    "verdict": "SCIENTIFIC_HOLD"
+  }
+}

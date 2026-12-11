@@ -1,0 +1,58 @@
+{
+  "pins": {
+    "receipt": "496f5f2cd4890197d59f9794921ae4d7a84de520b9383f913bd972bba0b4e656",
+    "aggregate": "1c00450fd57b1c37bc6d9d2e0621cab754ad805aff2f3d0a1e9132a7e7323f9e",
+    "external_digest_declaration": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1"
+  },
+  "size": 520283381,
+  "npz_binary_hashed": false,
+  "npz_in_seal": false,
+  "G0_label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "G0_pack": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+  "steps_load": 204560,
+  "old_cap_in_case_plan": 480000,
+  "load_cap_recorded_in_G0_receipt": false,
+  "correct_G0_tau": "5.588107571809236",
+  "selected_8c_tau": "6.32936377094046",
+  "C1R_saved_only": [
+    "w1f_m3_mu25_v0025_8c_s101"
+  ],
+  "C1R_of_G0_saved": false,
+  "role_binding_demo": {
+    "hypothetical_12c": "5.10",
+    "correct_rel": "0.08734756186005267729135102071",
+    "wrong_row_rel": "0.1942318083509036096243065504"
+  },
+  "nondeterminism_illustration": {
+    "hypothetical_12c": "5.035",
+    "base": "0.09897940665987553532587301750",
+    "ref_plus_point27pct": "0.1014056115088017705454004363",
+    "empirical_repeatability_estimate": false
+  },
+  "W1F_se_floor_dx": "-0.3405",
+  "W1F_am_floor_dx": "0.6022",
+  "locked_hashes": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82"
+  },
+  "added_paths_only": 15,
+  "scope_hygiene": {
+    "CR": 0,
+    "BOM": 0,
+    "machine_alias": 0,
+    "private_home": 0,
+    "drive": 0,
+    "email": 0,
+    "ipv4": 0,
+    "scope_escalation": 0,
+    "known_cluster_alias_tokens": 0,
+    "explicit_login_or_address_port": 0
+  },
+  "prior_diagnostic_forecast": {
+    "p": "3.154233680484032954615773606",
+    "twelve": "5.270752170551760249508360755",
+    "rel": "0.05679121190480716630689941186"
+  }
+}
