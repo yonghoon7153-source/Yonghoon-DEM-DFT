@@ -1,0 +1,17 @@
+{
+  "baseline": {
+    "primary": 0.0,
+    "raw": 0.0,
+    "verdict": "3B0_PASS"
+  },
+  "consistent_negative": {
+    "primary": -0.0125,
+    "raw": -0.0125,
+    "verdict": "3B0_HOLD"
+  },
+  "inconsistent_alias": {
+    "primary": 0.0,
+    "raw": -0.0125,
+    "verdict": "3B0_HOLD"
+  }
+}

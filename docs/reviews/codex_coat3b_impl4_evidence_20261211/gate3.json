@@ -1,0 +1,1264 @@
+{
+  "angles_deg": {
+    "full_circle": 360.0,
+    "nonfinite": 0.0,
+    "seam": 0.9999999999999887,
+    "singleton": 0.0,
+    "two_islands": 1.9999999999999996
+  },
+  "cache": {
+    "control_steps": 34656,
+    "new_calls_blocked": 1,
+    "planned": 34656,
+    "skip_verified": false,
+    "steps_done": null
+  },
+  "classification": {
+    "empty_tail": "SEPARATED",
+    "nan_tail": "SEPARATED",
+    "point": "ATTACHED"
+  },
+  "cli_prereq": {
+    "control_with_fake_worker": {
+      "attempts": 1,
+      "rc": 2
+    },
+    "convergence_failed": {
+      "attempts": 0,
+      "rc": 2
+    },
+    "partial": {
+      "attempts": 0,
+      "rc": 2
+    }
+  },
+  "clock": {
+    "dt": 0.0002994908655286014,
+    "example_time": 10.379340860394995,
+    "max_sequential_float_error_by_arm": {
+      "S3B0_C18_MU50_DT36_S202": 1.1114664744127367e-11,
+      "S3B0_C24_MU50_DT24H_S202": 1.170263885796885e-11,
+      "S3B0_C24_MU50_DT24_S202": 1.7497114868092467e-12,
+      "S3B0_C24_MU50_DT36_S202": 1.1114664744127367e-11,
+      "S3B0_C36_MU50_DT36H_S202": 9.64028856742516e-12,
+      "S3B0_C36_MU50_DT36_S101": 1.1114664744127367e-11,
+      "S3B0_C36_MU50_DT36_S202": 1.1114664744127367e-11
+    },
+    "recomputed_with_accumulation": 10.379400758568101,
+    "step": 34656,
+    "time": 10.379400758568101
+  },
+  "contact_length_example": {
+    "earlier_plus_final": 0.013573231578625737,
+    "same_final_frame": 0.005441398092702721
+  },
+  "dry_stub": {
+    "fixture": {
+      "I_pinch": 0.0,
+      "ms_per_step": 1.0,
+      "pinch_dwell_completed": false,
+      "status": "TIME_LIMIT",
+      "steps_done": 1
+    },
+    "output": {
+      "fits_36h_budget": false,
+      "n_noncontact_36c": 30,
+      "probe_errors": [
+        "r36_nc:status=TIME_LIMIT",
+        "r36_nc:steps_done=1!=30",
+        "r36_nc:invalid_timing",
+        "r12_nc:status=TIME_LIMIT",
+        "r12_nc:steps_done=1!=30",
+        "r12_nc:invalid_timing",
+        "r12_ct:status=TIME_LIMIT",
+        "r12_ct:steps_done=1!=180",
+        "r12_ct:invalid_timing",
+        "r12_ct:no_contact_I_pinch=0.0",
+        "r36_ct:status=TIME_LIMIT",
+        "r36_ct:steps_done=1!=30",
+        "r36_ct:invalid_timing",
+        "r36_ct:no_contact_I_pinch=0.0"
+      ],
+      "status": "DRY_BENCH_FAIL"
+    },
+    "probe_count": 4
+  },
+  "evaluate_only": {
+    "bad_category": {
+      "outcome": {
+        "gates": {
+          "G3B0-C": true,
+          "G3B0-L": false,
+          "G3B0-NEG": true
+        },
+        "rc": 0,
+        "reason": null,
+        "verdict": "3B0_HOLD"
+      },
+      "published": true
+    },
+    "bad_status": {
+      "outcome": {
+        "gates": {
+          "G3B0-C": true,
+          "G3B0-L": false,
+          "G3B0-NEG": true
+        },
+        "rc": 0,
+        "reason": null,
+        "verdict": "3B0_HOLD"
+      },
+      "published": true
+    },
+    "next": {
+      "gates": {
+        "G3B0-PREREQ": false,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "rc": 0,
+      "reason": null,
+      "verdict": "3B1_HOLD"
+    },
+    "null": {
+      "outcome": {
+        "gates": {
+          "G3B0-C": false,
+          "G3B0-L": false,
+          "G3B0-NEG": false
+        },
+        "rc": 0,
+        "reason": null,
+        "verdict": "3B0_HOLD"
+      },
+      "published": true
+    },
+    "positive_projection": {
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "reason": null,
+      "verdict": "3B0_HOLD"
+    },
+    "prior": {
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "reason": null,
+      "verdict": "3B0_HOLD"
+    },
+    "truncated_cache": {
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "rc": 0,
+      "reason": null,
+      "verdict": "3B0_HOLD"
+    }
+  },
+  "extra": {
+    "aggregate_larger_than_both_components": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "aggregate_smaller_than_one_component": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "all_exit": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "as_string_exit_step": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "as_string_exit_time": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "as_string_separation_step": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "as_string_separation_time": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "boundary_0.0": {
+      "cache_skip": true,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "boundary_0.94999": {
+      "cache_skip": true,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "conflicting_exit_phase": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "delete_com_v": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "delete_exit_time": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_entry_None": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_entry_True": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_same_phase_time_minus_0.249dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_same_phase_time_minus_0.251dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_same_phase_time_minus_0.2dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_same_phase_time_minus_0dt": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "exit_same_phase_time_minus_1dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_time_-1.0": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_time_True": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_v_['0.01', 0.02]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_v_[0.01, True]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "exit_v_[0.01]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_delta_e_exit_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_delta_e_exit_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_delta_e_exit_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_e_coh_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_e_coh_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_e_coh_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_affine_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_affine_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_affine_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_apic_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_apic_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_apic_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_trans_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_trans_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_ke_trans_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_u_el_d_bool": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_u_el_d_neg": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "invalid_u_el_d_null": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "max_registered_cum_identity_rel_residual_-1.0": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "max_registered_cum_identity_rel_residual_1.001e-12": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "max_registered_cum_identity_rel_residual_1e-12": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "max_registered_step_identity_rel_residual_-1.0": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "max_registered_step_identity_rel_residual_1.001e-12": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "max_registered_step_identity_rel_residual_1e-12": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "positive_exit": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "registered_-1.0": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "registered_1.001e-12": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "registered_1e-12": {
+      "cache_skip": false,
+      "expected": "3B0_PASS",
+      "observed": "3B0_HOLD"
+    },
+    "separation_entry_None": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_entry_True": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_same_phase_time_minus_0.249dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_same_phase_time_minus_0.251dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_same_phase_time_minus_0.2dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_same_phase_time_minus_0dt": {
+      "cache_skip": true,
+      "expected": "3B0_PASS",
+      "observed": "3B0_PASS"
+    },
+    "separation_same_phase_time_minus_1dt": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_time_-1.0": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_time_True": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_v_['0.01', 0.02]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_v_[0.01, True]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "separation_v_[0.01]": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "stale_bad_category": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD",
+      "previous_pass_unchanged": false
+    },
+    "stale_bad_status": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD",
+      "previous_pass_unchanged": false
+    },
+    "stale_null": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD",
+      "previous_pass_unchanged": false
+    },
+    "step_one_is_not_hold_free": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C18_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C24_MU50_DT24H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C24_MU50_DT24_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C24_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C36_MU50_DT36H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C36_MU50_DT36_S101": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_S3B0_C36_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C18_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C24_MU50_DT24H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C24_MU50_DT24_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C24_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C36_MU50_DT36H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C36_MU50_DT36_S101": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_double_S3B0_C36_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C18_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C24_MU50_DT24H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C24_MU50_DT24_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C24_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C36_MU50_DT36H_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C36_MU50_DT36_S101": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "window_delete_W_half_S3B0_C36_MU50_DT36_S202": {
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_com_v": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_exit_phase": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_exit_step": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_exit_time": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_ke_apic_d": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_separation_com_v": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_separation_step": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    },
+    "wrong_separation_time": {
+      "cache_skip": false,
+      "expected": "3B0_HOLD",
+      "observed": "3B0_HOLD"
+    }
+  },
+  "lambda_example": {
+    "L_c_theta_over_L_c_jn": 2.0,
+    "Lambda_jn": 0.072,
+    "Lambda_theta": 0.144,
+    "bar_theta_react_total_deg": {
+      "eps": 10.0,
+      "eps_double": 10.0,
+      "eps_half": 10.0
+    },
+    "ke_over_e_tot_release_start": 0.019999999999999997,
+    "n_attached": 1,
+    "n_domain_exit": 0,
+    "n_separated": 6
+  },
+  "normalization": 0.0072,
+  "omega": {
+    "conditional_spec_count": 10,
+    "trigger_default": false
+  },
+  "probes": {
+    "base_bad_convergence": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_badstatus": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_contradictory_exit": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_contradictory_transfer_sign": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_incomplete": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_missing_attachment": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": false
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_missing_exit_energy": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_missing_flag": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_nan_flag": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_nan_residual": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_no_window_report": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_nonzero_tail": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": false
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_null_cohesive_term": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_receipt_null": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": false,
+        "G3B0-NEG": false
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_strict_zero": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_string_false": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_unhashable_category": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_unknown_category": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_wrong_id": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "base_wrong_label": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": false,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "chain_prior_failed_convergence": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": false,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "chain_prior_one_receipt": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": false,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "conditional_expected_true": {
+      "conditional": true,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS",
+      "reason": null
+    },
+    "control0": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS",
+      "reason": null
+    },
+    "control1": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS",
+      "reason": null
+    },
+    "decimal_tie_0.95": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS",
+      "reason": null
+    },
+    "decimal_tie_1.05": {
+      "expected": "3B0_PASS",
+      "gates": {
+        "G3B0-C": true,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_PASS",
+      "reason": null
+    },
+    "decimal_tie_1.050000001": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "only_convergence_bad": {
+      "expected": "3B0_HOLD",
+      "gates": {
+        "G3B0-C": false,
+        "G3B0-L": true,
+        "G3B0-NEG": true
+      },
+      "observed": "3B0_HOLD",
+      "reason": null
+    },
+    "sweep_Tcoh_below": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_Tcoh_subtol": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_Tcoh_tie": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS",
+      "reason": null
+    },
+    "sweep_below_minus_one": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": false,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_dt_above_3": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": false,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_missing_Dcoh": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_nan_mu": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_nan_sign": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_negative_Dcoh": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_sigma_3": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS",
+      "reason": null
+    },
+    "sweep_sigma_above_3": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": false
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_strict_minus_one": {
+      "conditional": false,
+      "expected": "3B1_PASS",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": true,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_PASS",
+      "reason": null
+    },
+    "sweep_theta_360plus": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_theta_nan": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": false,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": false,
+        "G3B1-SIGMA": false
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    },
+    "sweep_theta_signed": {
+      "conditional": false,
+      "expected": "3B1_HOLD",
+      "gates": {
+        "G3B0-PREREQ": true,
+        "G3B1-DT36": true,
+        "G3B1-LEDGER": false,
+        "G3B1-MONO": true,
+        "G3B1-SIGMA": true
+      },
+      "observed": "3B1_HOLD",
+      "reason": null
+    }
+  },
+  "production_steps": 0,
+  "publication": {
+    "base_bad_lock": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "LOCKED_STAGE3A_SHA256_MISMATCH",
+      "verdict": "3B0_HOLD",
+      "worker_calls": 0
+    },
+    "base_eval_exception": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "EVALUATION_EXCEPTION:ValueError",
+      "verdict": "3B0_HOLD",
+      "worker_calls": 0
+    },
+    "base_worker_exception": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "EVALUATION_EXCEPTION:CallBlocked",
+      "verdict": "3B0_HOLD",
+      "worker_calls": 1
+    },
+    "corrupt_json": {
+      "prior_pass_retained": false,
+      "rc": 0,
+      "reason": null,
+      "verdict": "3B0_HOLD",
+      "worker_calls": 0
+    },
+    "missing_arm": {
+      "prior_pass_retained": false,
+      "rc": 0,
+      "reason": "MISSING_ARMS",
+      "verdict": "3B0_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_bad_lock": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "LOCKED_STAGE3A_SHA256_MISMATCH",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_eval_exception": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "EVALUATION_EXCEPTION:ValueError",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_prereq_exception": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "EVALUATION_EXCEPTION:ValueError",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_prereq_failure": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "PREREQ_3B0_HOLD",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_prereq_overflow": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "PREREQ_3B0_HOLD",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 0
+    },
+    "sweep_worker_exception": {
+      "prior_pass_retained": false,
+      "rc": 2,
+      "reason": "EVALUATION_EXCEPTION:CallBlocked",
+      "verdict": "3B1_HOLD",
+      "worker_calls": 1
+    }
+  },
+  "scope": "DEVELOPMENT_DATA_ONLY",
+  "step_counterexample": {
+    "cumulative_work": 0.0001,
+    "e_scale": 3.166725394818511e-05,
+    "legacy_step": 2.9998518859949304e-13,
+    "post_step_energy": 0.00010000000000006,
+    "pre_step_energy": 0.0001,
+    "registered_cumulative": 5.99970377199166e-13,
+    "registered_step": 1.8946081595229417e-12,
+    "scope": "arithmetic_only",
+    "step_work": 0.0,
+    "verified": false
+  },
+  "synthetic_only": true,
+  "windows": {
+    "0.5": {
+      "W": 0.20809495321598234,
+      "analytic": 2.0,
+      "got": 2.0000000000000004
+    },
+    "1.0": {
+      "W": 0.4161899064319647,
+      "analytic": 1.441649570850616,
+      "got": 1.441649570850616
+    },
+    "2.0": {
+      "W": 0.8323798128639294,
+      "analytic": 0.720824785425308,
+      "got": 0.720824785425308
+    }
+  }
+}

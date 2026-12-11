@@ -1,0 +1,26 @@
+{
+  "F1_cache_and_gate": 61,
+  "F1_bundle": 40,
+  "F2_pre_and_post_mutations": 8,
+  "F3_stale_pass": 0,
+  "F4_signed_pct": [
+    0.009958138231080937,
+    0.0027870444875954803,
+    -8.029164233480657e-05
+  ],
+  "F4_scalar_minus_vector_pct": [
+    8.516736012974032e-06,
+    -2.3727764136930714e-05,
+    -1.3540262018522477e-05
+  ],
+  "F4_old_ref_minus_left_pct": [
+    0.09282581460795453,
+    0.13793485828763796,
+    0.0885132247210762
+  ],
+  "F5_controls": 9,
+  "F5_raw_cases": 3,
+  "F6_regressions": 94,
+  "review_patch_ids": 21,
+  "production_calls": 0
+}

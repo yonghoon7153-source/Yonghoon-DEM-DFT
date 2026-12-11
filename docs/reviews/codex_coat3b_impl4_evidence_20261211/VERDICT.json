@@ -1,0 +1,71 @@
+{
+  "request_id": "COAT3B-IMPL4-1211",
+  "reviewer": "CODEX",
+  "request_path": "docs/reviews/codex_coat3b_impl4_closure_request_20261211.md",
+  "base": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "source_commit": "5da02741acfa39711976a4b89d0e892b73af4f8c",
+  "target_commit": "0159555c83b750a709897bc2dcbc8d94e0d28679",
+  "tree": "0710a45815c9f1d7f8ca53a2ca71b42a7557a5fd",
+  "input_sha256": "27ebcbbc7c9e01b5d640d341f29b0573169e74d6382e8f225c89a77bb4a1ca09",
+  "verdict": {
+    "stage3b0_launch_readiness": "GO",
+    "stage3b1_implementation_readiness": "GO"
+  },
+  "independence_note": "실무 = AGY 실무 창 (AGY_HANDOFF-1209_practice_18.zip) · 반박 = Codex 독립 리뷰 창 (다른 모델·독립 환경)",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "production_authorized_by_review": false,
+  "prior": [
+    "3A0_HOLD (NOT_MET)",
+    "3A1_PASS",
+    "3A1_SUPP_HOLD"
+  ],
+  "closed_original": 11,
+  "open_original": 0,
+  "closed_adjacent": [
+    "I3-N01",
+    "I3-N02"
+  ],
+  "answers": {
+    "F1": "IM-02 CLOSED. 캐시와 공개 평가 61/61, 반환 40/40 일치.",
+    "F2": "IM-05 CLOSED. 두 환경 모두 압축 전후 단일 변조 8/8 거부. 완결·유효 HOLD·부분 반환 구분.",
+    "F3": "IM-03 CLOSED. 기존 PASS 잔존 0/11.",
+    "F4": "IM-07 CLOSED. IM07-Q1 재비준 주 적분식과 구현 일치, 절제 2/2. 보조 설명은 I4-D01·02 정정 필요.",
+    "F5": "I3-N01·N02 CLOSED. 잔차 9/9, 원시 최솟값 3/3 일치.",
+    "F6": "94/94 회귀, 경고 0. 이전 7건 종결 유지. 잠금·공유 자산 불변."
+  },
+  "findings": [
+    {
+      "id": "I4-D01",
+      "severity": "P2",
+      "blocking": false,
+      "location": "v2.3.2 §4 L174",
+      "finding": "좌끝점의 곡률 항을 두 사다리꼴의 차이로 인용했다.",
+      "scalar_minus_vector_trapezoids_pct": [
+        0.000008517,
+        -0.000023728,
+        -0.00001354
+      ]
+    },
+    {
+      "id": "I4-D02",
+      "severity": "P2",
+      "blocking": false,
+      "location": "v2.3.2 §4 L177",
+      "finding": "구식 분해 합계의 부호가 명시한 정의와 반대다.",
+      "ref_minus_left_pct": [
+        0.092826,
+        0.137935,
+        0.088513
+      ]
+    }
+  ],
+  "not_verified": [
+    "현장 자원·실제 제출 및 생산 결과",
+    "물리 성능·일반 수렴 차수·C3-11 실물 환산",
+    "실제 3B0_PASS 및 후속 실행 승인"
+  ],
+  "evidence_dir": "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+}

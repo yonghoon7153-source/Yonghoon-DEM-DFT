@@ -1,0 +1,95 @@
+{
+  "extra_rows": 97,
+  "old_expected_superseded": [
+    "registered_1e-12"
+  ],
+  "prior_pass_retained": 0,
+  "publication_holds": 11,
+  "raw_cases": 3,
+  "residual_controls": {
+    "aggregate_higher": {
+      "aggregate": 9e-13,
+      "cum": 2e-16,
+      "errors": [
+        "max_registered_identity_rel_residual_inconsistent_with_step_cum"
+      ],
+      "gate": false,
+      "step": 2e-16,
+      "verdict": "3B0_HOLD"
+    },
+    "aggregate_lower": {
+      "aggregate": 2e-16,
+      "cum": 2e-16,
+      "errors": [
+        "max_registered_identity_rel_residual_inconsistent_with_step_cum"
+      ],
+      "gate": false,
+      "step": 8e-16,
+      "verdict": "3B0_HOLD"
+    },
+    "both_equal": {
+      "aggregate": 1e-12,
+      "cum": 1e-12,
+      "errors": [],
+      "gate": true,
+      "step": 1e-12,
+      "verdict": "3B0_PASS"
+    },
+    "cum_above": {
+      "aggregate": 1.0000000000000002e-12,
+      "cum": 1.0000000000000002e-12,
+      "errors": [
+        "max_registered_identity_rel_residual_gt_1e-12",
+        "max_registered_cum_identity_rel_residual_gt_1e-12"
+      ],
+      "gate": false,
+      "step": 2e-16,
+      "verdict": "3B0_HOLD"
+    },
+    "cum_equal": {
+      "aggregate": 1e-12,
+      "cum": 1e-12,
+      "errors": [],
+      "gate": true,
+      "step": 2e-16,
+      "verdict": "3B0_PASS"
+    },
+    "legacy_inconsistent": {
+      "aggregate": 1e-12,
+      "cum": 2e-16,
+      "errors": [
+        "max_registered_identity_rel_residual_inconsistent_with_step_cum"
+      ],
+      "gate": false,
+      "step": 2e-16,
+      "verdict": "3B0_HOLD"
+    },
+    "step_above": {
+      "aggregate": 1.0000000000000002e-12,
+      "cum": 2e-16,
+      "errors": [
+        "max_registered_identity_rel_residual_gt_1e-12",
+        "max_registered_step_identity_rel_residual_gt_1e-12"
+      ],
+      "gate": false,
+      "step": 1.0000000000000002e-12,
+      "verdict": "3B0_HOLD"
+    },
+    "step_equal": {
+      "aggregate": 1e-12,
+      "cum": 2e-16,
+      "errors": [],
+      "gate": true,
+      "step": 1e-12,
+      "verdict": "3B0_PASS"
+    },
+    "zeros": {
+      "aggregate": 0.0,
+      "cum": 0.0,
+      "errors": [],
+      "gate": true,
+      "step": 0.0,
+      "verdict": "3B0_PASS"
+    }
+  }
+}

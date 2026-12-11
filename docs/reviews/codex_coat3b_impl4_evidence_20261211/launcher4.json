@@ -1,0 +1,469 @@
+{
+  "bang": 0,
+  "block_md5": "a102367f45fb54b727fed4a92ce48788",
+  "code_archive_alias_in_member_contents": 0,
+  "generator_check": 0,
+  "local": {
+    "bad_id_no_venv_rc": 2,
+    "bad_id_rc": 2,
+    "bad_python_rc": 2,
+    "bad_role_bundle_rc": 2,
+    "bash_n": 0,
+    "block_rc": 0,
+    "bundle": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "verified_complete",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_PASS"
+    },
+    "check_rc": 0,
+    "dispatch_stub_calls": 1,
+    "dry": {
+      "conservative_ms_per_step_36c": 119.83083000000079,
+      "contact_over_noncontact_ratio_12c": 1.0046125002655968,
+      "est_hours_36c_1x_34656": 1.15,
+      "est_hours_36c_dt2_69310": 2.31,
+      "fits_36h_budget": true,
+      "ms_per_step_12c_contact": 15.149899277778584,
+      "ms_per_step_12c_noncontact": 15.080341199988348,
+      "ms_per_step_36c_contact_probe": 119.83083000000079,
+      "ms_per_step_36c_noncontact": 115.81097863333223,
+      "n_noncontact_36c": 30,
+      "probe_errors": [],
+      "status": "DRY_BENCH_OK"
+    },
+    "dry_rc": 0,
+    "empty_python_rc": 2,
+    "event_transport": {
+      "exit_fp_neg": [
+        0,
+        "3B0_PASS"
+      ],
+      "exit_fp_pos": [
+        0,
+        "3B0_PASS"
+      ],
+      "exit_minus020": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_minus0249": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_fp_neg": [
+        0,
+        "3B0_PASS"
+      ],
+      "separation_fp_pos": [
+        0,
+        "3B0_PASS"
+      ],
+      "separation_minus020": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_minus0249": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_v": [
+        2,
+        "3B0_HOLD"
+      ]
+    },
+    "false_hold_rc": 2,
+    "false_pass_rc": 2,
+    "invalid_role_check": 2,
+    "mock_bundle_rc": 0,
+    "mock_start_without_dry_receipt_rc": 0,
+    "mutated_verdict": "3B0_HOLD",
+    "partial": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "partial_or_unverified",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_HOLD"
+    },
+    "partial_rc": 0,
+    "post_archive": {
+      "gate": {
+        "injected_and_hashes_valid": true,
+        "post_content_bad": true,
+        "rc": 2,
+        "tar_absent": true
+      },
+      "scope": {
+        "injected_and_hashes_valid": true,
+        "post_content_bad": true,
+        "rc": 2,
+        "tar_absent": true
+      }
+    },
+    "postcheck": {
+      "contradictory_flag": {
+        "evaluator": "3B0_PASS",
+        "rc": 2
+      },
+      "contradictory_gates": {
+        "evaluator": "3B0_PASS",
+        "rc": 2
+      },
+      "exit_minus_0.2dt": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      },
+      "exit_minus_1dt": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      },
+      "numeric_text_v": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      }
+    },
+    "ps_failure_rc": 2,
+    "refusal_rc": [
+      2,
+      2,
+      2
+    ],
+    "script_matches": true,
+    "truncated_rc": 2,
+    "valid_hold": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "verified_complete",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_HOLD"
+    },
+    "valid_hold_bundle_rc": 0,
+    "wrong_dir_bundle_rc": 2
+  },
+  "n_files": 18,
+  "neutral_code_headers": 18,
+  "pack_rc": 0,
+  "production_calls": 0,
+  "slurm": {
+    "bad_id_no_venv_rc": 2,
+    "bad_id_rc": 2,
+    "bad_python_rc": 2,
+    "bad_quota_text_rc": 2,
+    "bad_role_bundle_rc": 2,
+    "bash_n": 0,
+    "block_rc": 0,
+    "bundle": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "verified_complete",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_PASS"
+    },
+    "check_rc": 0,
+    "dispatch_stub_calls": 1,
+    "duplicate_name_rc": 2,
+    "empty_python_rc": 2,
+    "event_transport": {
+      "exit_fp_neg": [
+        0,
+        "3B0_PASS"
+      ],
+      "exit_fp_pos": [
+        0,
+        "3B0_PASS"
+      ],
+      "exit_minus020": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_minus0249": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_overflow_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "exit_string_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_fp_neg": [
+        0,
+        "3B0_PASS"
+      ],
+      "separation_fp_pos": [
+        0,
+        "3B0_PASS"
+      ],
+      "separation_minus020": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_minus0249": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_overflow_v": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_step": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_time": [
+        2,
+        "3B0_HOLD"
+      ],
+      "separation_string_v": [
+        2,
+        "3B0_HOLD"
+      ]
+    },
+    "false_hold_rc": 2,
+    "false_pass_rc": 2,
+    "info_failure_rc": 2,
+    "invalid_role_check": 2,
+    "job_syntax": 0,
+    "malformed_quota_start_rc": 2,
+    "mock_bundle_rc": 0,
+    "mock_start_without_dry_receipt_rc": 0,
+    "mutated_verdict": "3B0_HOLD",
+    "partial": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "partial_or_unverified",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_HOLD"
+    },
+    "partial_rc": 0,
+    "post_archive": {
+      "gate": {
+        "injected_and_hashes_valid": true,
+        "post_content_bad": true,
+        "rc": 2,
+        "tar_absent": true
+      },
+      "scope": {
+        "injected_and_hashes_valid": true,
+        "post_content_bad": true,
+        "rc": 2,
+        "tar_absent": true
+      }
+    },
+    "postcheck": {
+      "contradictory_flag": {
+        "evaluator": "3B0_PASS",
+        "rc": 2
+      },
+      "contradictory_gates": {
+        "evaluator": "3B0_PASS",
+        "rc": 2
+      },
+      "exit_minus_0.2dt": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      },
+      "exit_minus_1dt": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      },
+      "numeric_text_v": {
+        "evaluator": "3B0_HOLD",
+        "rc": 2
+      }
+    },
+    "query_failure_start_rc": 2,
+    "queue_query_failure_rc": 2,
+    "quota53_plus7_rc": 0,
+    "quota54_plus7_rc": 2,
+    "quota_matrix": {
+      "-1": [
+        2,
+        2,
+        0
+      ],
+      "3.5": [
+        2,
+        2,
+        0
+      ],
+      "53": [
+        0,
+        0,
+        1
+      ],
+      "54": [
+        2,
+        2,
+        0
+      ],
+      "NaN": [
+        2,
+        2,
+        0
+      ],
+      "absent": [
+        2,
+        2,
+        0
+      ],
+      "broken": [
+        2,
+        2,
+        0
+      ],
+      "brokenquota": [
+        2,
+        2,
+        0
+      ],
+      "empty": [
+        0,
+        0,
+        1
+      ],
+      "extra": [
+        2,
+        2,
+        0
+      ],
+      "missing": [
+        2,
+        2,
+        0
+      ]
+    },
+    "quota_only_failure_rc": 2,
+    "refusal_rc": [
+      2,
+      2,
+      2
+    ],
+    "script_matches": true,
+    "submit_count_after_malformed_text": 1,
+    "submit_count_after_nonzero_errors": 1,
+    "truncated_rc": 2,
+    "valid_hold": {
+      "alias_hits": 0,
+      "check_rc": 0,
+      "checks": 9,
+      "class": "verified_complete",
+      "consistent_identity_count": 7,
+      "cpu_counts_positive": true,
+      "environment_matches": true,
+      "neutral_return_headers": 10,
+      "receipt_count": 7,
+      "self_listed": false,
+      "total_files": 10,
+      "verdict": "3B0_HOLD"
+    },
+    "valid_hold_bundle_rc": 0,
+    "wrong_dir_bundle_rc": 2
+  }
+}
