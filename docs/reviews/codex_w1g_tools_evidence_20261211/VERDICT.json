@@ -1,0 +1,132 @@
+{
+  "request_id": "W1G-TOOLS-1211",
+  "reviewer": "CODEX",
+  "target_commit": "66b8af5ef041e93a63f8c980b6bebd025f03cbb3",
+  "source_commit": "59958c01a62829fe37f07778297d7c17a5e19ff6",
+  "implementation_commit": "e5b31841c3d278560f20ba6d631d9a3936b8a933",
+  "review_tree": "c7f61a6a8999c34f80bcc3ec3681e3c0b03187a0",
+  "verdict": "HOLD",
+  "dispositions": {
+    "evaluator": "HOLD",
+    "runner_and_paste_block": "HOLD"
+  },
+  "gpu_launch_authorized": false,
+  "independence_note": "AGY 실무 인계와 별도의 Codex 로컬 격리 클론에서 독립 대조·재현.",
+  "answers": {
+    "T1": "PASS. 적색 2실패+1오류, 녹색 30/30. Python 3.14.10 경고 0, 3.12.3 경고 1.",
+    "T2": "HOLD. 독립 원행과 요약의 경계, 위상·롤 잔차, 손상 입력 뒤 기존 GO 처리.",
+    "T3": "HOLD. 독립 RAM 산술은 일치하나 배열 접근 전 검사 및 유한 cgroup 읽기 실패 경로 미차단.",
+    "T4": "HOLD. 봉인 G0의 계산과 핀 대조는 일치하나 공개 평가 입력의 G0 내용·롤 잔차를 충분히 결속하지 않는다.",
+    "T5": "HOLD. 입력마다 다른 물리 창을 써도 조건부 분해를 반환. 비관통 null, 제하 분리, 양상 바닥 검사, 진단 지위 정상 대조.",
+    "T6": "HOLD. 생산자 parser 6/6과 배정 저VRAM 거부 통과, 배정 장치와 생산자 초기화 한도 불일치.",
+    "T7": "HOLD. 정상 E2E와 위생 통과, 실패 완료처리 및 판정문 없는 Stage 2 모의 제출.",
+    "T8": "PASS. 원본 변경·실제 생산·원격·push 0건."
+  },
+  "findings": [
+    {
+      "id": "W1GT-01",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "평가기",
+      "checks": "T2/T4",
+      "location": "suyoung_3d_wave1g.py L1181, L1684–1764, L2359",
+      "observed": "원자료 5.0/4.5의 정확 10%는 HOLD. 12c 요약만 4.50004로 바꾸면 9.9992%로 GO. 16개 같은 원점 및 EXACT와 상대잔차 0.125의 공존도 GO.",
+      "closure": "등록된 16개 위상 좌표를 일대일 검증하고 원행 재계산값으로 채점한다. 신규 팔과 G0 C1R 잔차·체적분율 차·상태 일치 및 허용폭을 검증한다.",
+      "evidence": "eval_probe.json"
+    },
+    {
+      "id": "W1GT-02",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "평가기",
+      "checks": "T4",
+      "location": "suyoung_3d_wave1g.py L1025–1103, L3300–3313",
+      "observed": "핀한 G0의 Φ=0.7408, 비교 팔 Φ=0.7608이면 역학 HOLD. CLI에 주는 G0만 0.7608로 바꾸자 같은 증빙으로 GO·다음 단계 자격이 열렸다.",
+      "closure": "공개 평가 경로에서 승인 원본 바이트를 확인하고 관문에 쓰는 G0 필드를 봉인 영수증에서 직접 공급한다.",
+      "evidence": "eval_probe.json"
+    },
+    {
+      "id": "W1GT-03",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "평가기",
+      "checks": "T2",
+      "location": "suyoung_3d_wave1g.py L1412, L2394, L3300–3313",
+      "observed": "오프셋 한 행의 phi_se_voxel 누락 및 손상 NPZ가 각각 rc=1 예외로 종료하고 기존 GO 파일을 남긴다. 파싱 불가 JSON 대조는 rc=2로 교체한다.",
+      "closure": "입력 읽기·중첩 필드 검증·재집계 예외까지 동일한 원자 게시 경로로 보내 TECH_ERROR로 교체한다.",
+      "evidence": "eval_probe.json"
+    },
+    {
+      "id": "W1GT-04",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "자원 검사",
+      "checks": "T3",
+      "location": "suyoung_3d_wave1g.py L627–634, L1405–1415, L1800–1801",
+      "observed": "계층 2 단독 검사에서 거부된 14 GiB 조건에서 Stage 1의 NPZ 바닥 경로는 가용량 조회 0회, SE·AM 배열 각 2회 구체화 후 GO. 별도로 유한 cgroup 32 GiB의 사용량 누락 또는 비정수이면 80 GiB 호스트로 통과한다.",
+      "closure": "각 NPZ 진입점에서 그 작업에 맞는 RAM 하한을 입자 배열 읽기 전 적용하고 유한 한도의 잔여량 산출 실패를 거부한다.",
+      "evidence": "ram_vram.json"
+    },
+    {
+      "id": "W1GT-05",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "자원 검사·실행 블록",
+      "checks": "T6",
+      "location": "w1g_run.sh L339–369; suyoung_3d_am_benchmark.py L4153–4159; suyoung_3d_stage4_dev.py L569–578",
+      "observed": "모의 GPU 1의 가용량 22,528 MiB로 통과. GPU 0의 가용량 1,024 MiB가 첫 행이면 생산자는 요청한 18 GB 대신 2 GB를 초기화 인자로 전달한다. 12c 필드 하한은 8.373 GiB다.",
+      "closure": "동결 생산자가 실제로 사용할 할당량과 배정 장치를 확인해 필드 하한 미달 시 초기화 전에 거부한다.",
+      "evidence": "ram_vram.json"
+    },
+    {
+      "id": "W1GT-06",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "CPU 분해",
+      "checks": "T5",
+      "location": "preregistration_draft.md §3-3 L196; suyoung_3d_wave1g.py L2470–2490, L2705–2744",
+      "observed": "같은 점군·체적에서 두 물리 창을 같게 하면 네 점 모두 16/16 관통, τ²=1이다. 두 번째 상판만 0.55→0.85로 바꾸면 같은 복셀 격자에서 16/16과 0/16을 비교하면서 분해 rc=0을 반환한다.",
+      "closure": "같은 물리 창을 보증하고 불일치 시 분해를 거부하거나 등록된 공통 창으로 투영한다. 정상 비관통 시 null 규약은 유지한다.",
+      "evidence": "projection.json"
+    },
+    {
+      "id": "W1GT-07",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "실행 블록",
+      "checks": "T7",
+      "location": "w1g_run.sh L339–359, L395–406",
+      "observed": "세 모의 생산자 모두 rc=23, 팔 JSON·NPZ 0개인데 .done 3개·WAVE1G_STAGE_DONE·배치 rc=0. 정상 생산자로 재개해도 재호출 0회. bundle도 부분 상태 구분 없이 rc=0.",
+      "closure": "자식 실패를 배치에 전파하고 팔별 산출물 검증 후에만 완료·재사용한다. 실패 반환물은 부분 상태가 식별되게 한다.",
+      "evidence": "runner_probe.json"
+    },
+    {
+      "id": "W1GT-08",
+      "priority": "P1",
+      "status": "OPEN",
+      "component": "실행 블록",
+      "checks": "T7",
+      "location": "w1g_run.sh L438–460",
+      "observed": "Stage 1 SCIENTIFIC_HOLD 파일을 지정하면 rc=2. 같은 승인 플래그에서 판정문 인자만 생략하면 rc=0, Stage 2 모의 제출 1회.",
+      "closure": "검증된 Stage 1 자격 판정문을 Stage 2의 필수 입력으로 만들고 누락·HOLD·기술 실패에서 제출 0회를 고정한다.",
+      "evidence": "runner_probe.json"
+    }
+  ],
+  "open_counts": {
+    "P0": 0,
+    "P1": 8,
+    "P2": 0,
+    "P3": 0
+  },
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_gated": false,
+  "contact_area_role": "diagnostic_only",
+  "not_verified": [
+    "외부 G0 NPZ 바이너리 재해시와 실물 G0 전용 C1R·바닥 검사",
+    "실제 GPU/CPU 생산 결과·실장치 메모리·현장 스케줄러 동작"
+  ]
+}

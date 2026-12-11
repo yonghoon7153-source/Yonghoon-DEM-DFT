@@ -1,0 +1,49 @@
+{
+  "all_arms_failed": {
+    "arm_json": 0,
+    "arm_npz": 0,
+    "batch_rc": 0,
+    "bundle_ok": true,
+    "bundle_rc": 0,
+    "failed_done_files": 3,
+    "mock_producer_calls": 3,
+    "resume_calls": 0,
+    "resume_rc": 0,
+    "stage_done": true
+  },
+  "hygiene_refusals": {
+    "log": true,
+    "member_or_filename": true,
+    "tar_uname": true
+  },
+  "nominal_bundle": {
+    "neutral_owner": true,
+    "self_excluded_checksum_match": true
+  },
+  "nominal_producer_argv_matches": {
+    "w1g_m3_mu25_v00125_10c_s101": true,
+    "w1g_m3_mu25_v0025_10c_s202": true,
+    "w1g_m3_mu25_v0025_10c_s303": true,
+    "w1g_m3_mu25_v0025_10c_shxy": true,
+    "w1g_m3_mu25_v0025_12c_s101": true,
+    "w1g_m3_mu25_v0025_12c_s202": true
+  },
+  "nominal_stub": {
+    "env_json_exists": true,
+    "receipts": 6,
+    "ru_maxrss_kb_present": true
+  },
+  "s1_submission_control": 1,
+  "stage2_scientific_hold": {
+    "explicit_rc": 2,
+    "omitted_fake_submissions": 1,
+    "verdict_argument_omitted_rc": 0
+  },
+  "t7_controls": {
+    "bash_n_generated": 2,
+    "paste_md5_equal": true,
+    "post_cpu_refusal_rc": 2,
+    "registered_fake_workflow": true,
+    "s1_36h_96G": true
+  }
+}

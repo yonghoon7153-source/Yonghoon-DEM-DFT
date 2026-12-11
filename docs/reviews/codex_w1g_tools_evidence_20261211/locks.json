@@ -1,0 +1,60 @@
+{
+  "approved": "487340c55dfa6e3dac06032b0753424a2f0f23f5",
+  "red": "845610bedabdd9801fc9440b1746250d7c818fc7",
+  "green": "e5b31841c3d278560f20ba6d631d9a3936b8a933",
+  "changes_from_approved": [
+    [
+      "A",
+      "docs/collab/agy_to_claude/20261211-0558_practice24-w1g-tools.md"
+    ],
+    [
+      "A",
+      "docs/reviews/codex_w1g_tools_request_20261211.md"
+    ],
+    [
+      "A",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt"
+    ],
+    [
+      "A",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh"
+    ],
+    [
+      "A",
+      "scripts/make_suyoung_3d_wave1g_block.py"
+    ],
+    [
+      "A",
+      "scripts/suyoung_3d_wave1g.py"
+    ],
+    [
+      "A",
+      "scripts/test_suyoung_3d_wave1g.py"
+    ],
+    [
+      "A",
+      "scripts/test_suyoung_3d_wave1g_block.py"
+    ]
+  ],
+  "changed_asset_digests": {
+    "scripts/suyoung_3d_wave1g.py": "d2423b5dc81f13fdf84c215266e41ca2ab21c2ca1b5ba8b5971999cf977b3707",
+    "scripts/make_suyoung_3d_wave1g_block.py": "76485cbf2f5800d89fcb749f0008e00686730d2c050ea741c32d84a3435de37c",
+    "scripts/test_suyoung_3d_wave1g.py": "f0be5d606ff9c2e6ab7064cb91d995713af54f9278fc32afa80c65a7be828151",
+    "scripts/test_suyoung_3d_wave1g_block.py": "ecde350d652765643738e6aa83bdc4cbadef451cdb24ba723f5adbcf10a55870",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": "11e8ad071febd4e33d12e965385b96e3840d526f802eaf16924784f9d9f1a291",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": "80e430c6a345e1ee900960991f9bed2b651d602e5d32101eb28b7f1d1891f63f"
+  },
+  "locked": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md": "4f62b190790cf6860419603eb46bf500c25c431ab8545cb4549682157d9a531b"
+  },
+  "shared_and_seal_unchanged": [
+    "CLAUDE.md",
+    "docs/reviews/findings.json",
+    "docs/session_20260923_progress.md",
+    "docs/data/suyoung_3d_wave1f_20261211"
+  ]
+}

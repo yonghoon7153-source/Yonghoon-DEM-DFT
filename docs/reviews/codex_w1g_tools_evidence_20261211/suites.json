@@ -1,0 +1,161 @@
+{
+  "before": {
+    "rc": 1,
+    "ran": 3,
+    "cases": [
+      {
+        "suite": "wave1g_block",
+        "case": "01"
+      },
+      {
+        "suite": "wave1g_block",
+        "case": "02"
+      }
+    ],
+    "warnings": 0,
+    "warning_rows": [],
+    "python": "3.12.3",
+    "summary": "FAILED (failures=2, errors=1)",
+    "missing_wave1g_module": true,
+    "missing_generator": true
+  },
+  "after": {
+    "rc": 0,
+    "ran": 30,
+    "cases": [
+      {
+        "suite": "wave1g",
+        "case": "03"
+      },
+      {
+        "suite": "wave1g",
+        "case": "04"
+      },
+      {
+        "suite": "wave1g",
+        "case": "05"
+      },
+      {
+        "suite": "wave1g",
+        "case": "06"
+      },
+      {
+        "suite": "wave1g",
+        "case": "07"
+      },
+      {
+        "suite": "wave1g",
+        "case": "08"
+      },
+      {
+        "suite": "wave1g",
+        "case": "09"
+      },
+      {
+        "suite": "wave1g",
+        "case": "10"
+      },
+      {
+        "suite": "wave1g",
+        "case": "11"
+      },
+      {
+        "suite": "wave1g",
+        "case": "12"
+      },
+      {
+        "suite": "wave1g",
+        "case": "13"
+      },
+      {
+        "suite": "wave1g",
+        "case": "14"
+      },
+      {
+        "suite": "wave1g",
+        "case": "15"
+      },
+      {
+        "suite": "wave1g",
+        "case": "01"
+      },
+      {
+        "suite": "wave1g",
+        "case": "02"
+      },
+      {
+        "suite": "wave1g_block",
+        "case": "01"
+      },
+      {
+        "suite": "wave1g_block",
+        "case": "02"
+      },
+      {
+        "suite": "wave1f",
+        "case": "01"
+      },
+      {
+        "suite": "wave1f",
+        "case": "02"
+      },
+      {
+        "suite": "wave1f",
+        "case": "03"
+      },
+      {
+        "suite": "wave1f",
+        "case": "04"
+      },
+      {
+        "suite": "wave1f",
+        "case": "05"
+      },
+      {
+        "suite": "wave1f",
+        "case": "06"
+      },
+      {
+        "suite": "wave1f",
+        "case": "07"
+      },
+      {
+        "suite": "wave1f",
+        "case": "08"
+      },
+      {
+        "suite": "wave1f",
+        "case": "09"
+      },
+      {
+        "suite": "wave1f",
+        "case": "10"
+      },
+      {
+        "suite": "wave1f",
+        "case": "11"
+      },
+      {
+        "suite": "wave1f",
+        "case": "12"
+      },
+      {
+        "suite": "wave1f",
+        "case": "13"
+      }
+    ],
+    "warnings": 1,
+    "warning_rows": [
+      {
+        "file": "tarfile.py",
+        "line": "2303",
+        "category": "DeprecationWarning",
+        "message": "Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior."
+      }
+    ],
+    "python": "3.12.3",
+    "summary": "OK",
+    "missing_wave1g_module": false,
+    "missing_generator": false
+  }
+}
