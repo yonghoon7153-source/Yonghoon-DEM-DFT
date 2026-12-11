@@ -359,9 +359,9 @@ B=claude/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbse
  && ( cd "$I" && printf '%s\n' "fe758b1e3f98b063c476b03d00992ffb9b252fee22bc734a821034caf780df4e  010_0.25/SHA256SUMS" "52204be31d76b225ddaadfbb2998e187a2dcf2e3a18cb059e2467f5f05b708de  111_0.45/SHA256SUMS" "752389e1dc39b684e920fd1dda3805f2f7c29eee97c044ad98ccbe51298dc65e  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
  && for t in 010_0.25 111_0.45 110_0.47; do { ( cd "$I/$t" && sha256sum -c --quiet SHA256SUMS ) && ( cd "$P" && sha256sum -c --quiet "$I/$t/PSEUDO_SHA256" ); } || { echo "⛔ $t 입력 또는 pseudo 해시가 다르다"; exit 1; }; done && echo "  ✓ 봉인 셋 · 입력 · pseudo" \
  && echo "== ③ 같은 이름 잡 없음 (r0p010 · r0p111 · r0p110a · r0p110b)" \
- && { ! squeue -u "$USER" -h -o "%j" | grep -qxE 'r0p(010|111|110a|110b)' || { echo "⛔ 같은 이름 잡이 큐에 있다"; false; }; } && echo "  ✓" \
+ && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'r0p(010|111|110a|110b)' || { echo "⛔ 같은 이름 잡이 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 탐침 잡 넷 (PROBE=1 · 단계마다 ≤ 6 분 · 에너지 안 남김 · GPU 마다 CPU 4 · 2 시간 한도 · 차례로 돈다)" \
- && for x in "r0p010 010_0.25 3" "r0p111 111_0.45 3" "r0p110a 110_0.47 3" "r0p110b 110_0.47 4"; do set -- $x; J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J $1 -t 02:00:00 --gres=gpu:rtx3090:$3 -c $((4*$3)) --export=ALL,NGPU=$3,SRC="$I/$2",REPO="$W",PROBE=1 "$W/tools/wad/run_gb_relax_ibb.sbatch") || { echo "⛔ sbatch 실패 ($1) — 앞서 낸 잡: ${JS:-없음}"; exit 1; }; JS="${JS:+$JS }$J"; echo "  JOBID $1 $J"; done \
+ && for x in "r0p010 010_0.25 3" "r0p111 111_0.45 3" "r0p110a 110_0.47 3" "r0p110b 110_0.47 4"; do set -- $x; J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J $1 -t 02:00:00 --gres=gpu:rtx3090:$3 -c $((4*$3)) --export=NONE,NGPU=$3,SRC="$I/$2",REPO="$W",PROBE=1 "$W/tools/wad/run_gb_relax_ibb.sbatch") || { echo "⛔ sbatch 실패 ($1) — 앞서 낸 잡: ${JS:-없음}"; exit 1; }; JS="${JS:+$JS }$J"; echo "  JOBID $1 $J"; done \
  && echo "✅ 냈다 ($JS) — 감시: watch -n 30 'for j in $JS; do bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh \$j | head -22; done'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (그 뒤 잡은 안 냄)"
 ```
@@ -471,11 +471,11 @@ B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; 
  && ( cd "$I/010_0.25" && sha256sum -c --quiet SHA256SUMS ) \
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' "$I/010_0.25/R0.txt" || { echo "⛔ 010_0.25 R0.txt 에 NGPU=3 16.94 줄이 없다"; false; }; } \
  && ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "a90899a8362025e0d0e9430a6b4db445909a91e908fedd2f9501472101e415f1  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
- && { ! squeue -u "$USER" -h -o "%j" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
+ && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 첫 잡 제출 — gbrlx010 (010_0.25 · RTX 3090 3장 · CPU 12 · 01_gb_relax → 02_open_relax · PROBE=0 · 6일 한도)" \
- && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=ALL,NGPU=3,SRC="$I/010_0.25",REPO="$W" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/010_0.25",REPO="$W" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
  && [ -n "$J" ] && echo "  JOBID gbrlx010 $J" \
  && echo "✅ 냈다 (gbrlx010 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"

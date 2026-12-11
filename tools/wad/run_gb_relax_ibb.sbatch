@@ -10,12 +10,12 @@
 # run_gb_relax_ibb.sbatch — 입계 2 단계 이완 사슬 (gb_rigid_separation.py prepare --relax 가 만든 NN_<tag>.in : 01 입계 → 02 열림 · 덧붙인 강체 scf 점) · ibb RTX 3090.
 #   1 단계 실행기 run_gb_sep_ibb.sbatch 의 형제 (그 파일은 봉인 · 고치지 않는다). 카드 db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json
 #   '⏩_개정_3' (R0–R5 = θ 카드 §5 'DFT_쪽_게이트') · 결정 D-2026-12-08-dem-req03-gb-sep-amend3-stage2.
-#   sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=ALL,NGPU=<N>,SRC=<입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_relax_ibb.sbatch
-#   이어 돌리기: --export=ALL,…,RUN_DIR=<옛 계산 폴더> (새 잡 이름 폴더는 옛 폴더를 가리킨다)
+#   sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=NONE,NGPU=<N>,SRC=<입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_relax_ibb.sbatch
+#   이어 돌리기: --export=NONE,…,RUN_DIR=<옛 계산 폴더> (새 잡 이름 폴더는 옛 폴더를 가리킨다)
 #   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> (watch_qe_chain_ibb.sh 가 이 이름으로 찾는다) ·
 #     done.txt · STOPPED.txt · chain.log ('시작 <tag> (gpumem 줄 N)' = read 가 상태마다 GPU 메모리를 가르는 표) · gpumem.csv · node.txt · r0_gate.txt · running.txt
-#   탐침 (PROBE=1 · θ 개정 1 B 의 R0 식 · D-2026-12-09-dem-req03-gb-theta-uma-amend1): --export=ALL,NGPU=<N>,SRC=…,REPO=…,PROBE=1[,PROBE_S=360]
-#     R0 문턱 대신 단계마다 PROBE_S 초 (기본 360 · 1–900) 만 돌리고 끊는다 (timeout TERM → PROBE_KILL_S 초 (기본 30 · 1–120) 뒤 KILL ·
+#   탐침 (PROBE=1 · θ 개정 1 B 의 R0 식 · D-2026-12-09-dem-req03-gb-theta-uma-amend1): --export=NONE,NGPU=<N>,SRC=…,REPO=…,PROBE=1[,PROBE_S=360]
+#     R0 문턱 대신 단계마다 PROBE_S 초 (기본 360 · 1–360 · 카드 상한) 만 돌리고 끊는다 (timeout TERM → PROBE_KILL_S 초 (기본 30 · 1–120) 뒤 KILL ·
 #     그래도 남은 pw.x 는 이 폴더를 cwd 로 쓰는 PID 로만 끝낸다 · 이름으로 안 잡는다) · GPU 표본 2 초 · 단계 사이 PROBE_REST_S 초 (기본 5 · 0–60) 쉼 (메모리가 풀릴 틈)
 #     r0_probe.txt = 단계마다 'STEP=<tag> NGPU EST_GB TOTAL_GB SMI_MAX_MIB ITER R0_GB LIMIT_GB RESULT (통과|넘음|멈춤|못읽음) END (시간끝|스스로끝|rc=N) WALL_S [ERR=있음] SYM=<줄>'
 #     + 끝 줄 'NGPU=<N> PER_CARD_GB=<값|none> BASIS=…' (R0.txt 꼴 — 그대로 옮겨 붙인다 · 못읽음 · 멈춤 단계가 있으면 none) ·
@@ -52,16 +52,25 @@ intin() { case "$2" in ''|*[!0-9]*) return 1;; esac; [ "$2" -ge "$3" ] && [ "$2"
 case "$PROBE" in 0|1) ;; *) echo "STOP: PROBE=$PROBE (0 · 1 만 · 폴더는 안 만듦)"; exit 2;; esac
 if [ "$PROBE" = 1 ]; then   # 탐침 인자 — 폴더를 만들기 전에 본다
   [ -z "${RUN_DIR:-}" ] || { echo "STOP: PROBE 와 RUN_DIR 는 같이 못 쓴다 (탐침은 새 폴더에서만 · 옛 폴더는 안 건드림)"; exit 2; }
-  intin PROBE_S "$PROBE_S" 1 900 || { echo "STOP: PROBE_S=$PROBE_S (초 · 정수 1–900)"; exit 2; }
+  intin PROBE_S "$PROBE_S" 1 360 || { echo "STOP: PROBE_S=$PROBE_S (초 · 정수 1–360 · 카드 상한)"; exit 2; }
   intin PROBE_KILL_S "$PROBE_KILL_S" 1 120 || { echo "STOP: PROBE_KILL_S=$PROBE_KILL_S (초 · 정수 1–120)"; exit 2; }
   intin PROBE_REST_S "$PROBE_REST_S" 0 60 || { echo "STOP: PROBE_REST_S=$PROBE_REST_S (초 · 정수 0–60)"; exit 2; }
   command -v timeout >/dev/null 2>&1 || { echo "STOP: timeout 이 없다 (coreutils · 탐침은 시간 끊기가 있어야 한다)"; exit 2; }
 fi
+SRC_REAL=$(readlink -f "$SRC" 2>/dev/null)
+[ -d "$SRC" ] && [ -n "$SRC_REAL" ] || { echo "STOP: SRC 폴더 없음 $SRC (폴더는 안 만듦)"; exit 2; }
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbrlx}_${SLURM_JOB_ID:-0}
 if [ -n "${RUN_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
+  R_REAL=$(readlink -f "$RUN_DIR" 2>/dev/null)
+  [ -n "$R_REAL" ] || { echo "STOP: RUN_DIR 경로 확인 실패 $RUN_DIR"; exit 2; }
+  case "$R_REAL/" in "$SRC_REAL/"*) echo "STOP: RUN_DIR ($R_REAL) 이 봉인 입력 폴더 SRC ($SRC_REAL) 와 같거나 그 안이다 — 봉인 폴더에 쓰지 않는다"; exit 2;; esac
+  case "$SRC_REAL/" in "$R_REAL/"*) echo "STOP: SRC ($SRC_REAL) 가 RUN_DIR ($R_REAL) 안에 있다 — 봉인 폴더 경계 위반"; exit 2;; esac
   mkdir -p "$HOME/work/ibb_jobs" && ln -sfn "$RUN_DIR" "$JOBDIR"; R=$RUN_DIR
 else
+  J_REAL=$(readlink -m "$JOBDIR" 2>/dev/null)
+  case "$J_REAL/" in "$SRC_REAL/"*) echo "STOP: JOBDIR ($J_REAL) 이 SRC ($SRC_REAL) 안이다 — 봉인 폴더에 쓰지 않는다"; exit 2;; esac
+  case "$SRC_REAL/" in "$J_REAL/"*) echo "STOP: SRC ($SRC_REAL) 가 JOBDIR ($J_REAL) 안에 있다 — 봉인 폴더 경계 위반"; exit 2;; esac
   R=$JOBDIR; mkdir -p "$R"
 fi
 cd "$R" || exit 2
@@ -72,12 +81,20 @@ for p in $(pgrep -x pw.x 2>/dev/null); do
 done
 if [ -s running.txt ]; then
   read -r OJ _ < running.txt
-  if [ "$OJ" != "${SLURM_JOB_ID:-0}" ] && squeue -h -j "$OJ" -o %T 2>/dev/null | grep -q RUNNING; then
-    echo "STOP: 잡 $OJ 가 이 폴더로 아직 돈다 (running.txt · squeue RUNNING · 폴더는 안 건드림)"; exit 6
+  if [ "$OJ" != "${SLURM_JOB_ID:-0}" ]; then
+    SQO=$(squeue -h -j "$OJ" -o %T 2>/dev/null); sqrc=$?
+    if [ "$sqrc" -ne 0 ]; then
+      echo "STOP: squeue 조회 실패 (rc $sqrc · running.txt 잡 $OJ 확인 불가 · 폴더는 안 건드림)"; exit 6
+    fi
+    if echo "$SQO" | grep -q RUNNING; then
+      echo "STOP: 잡 $OJ 가 이 폴더로 아직 돈다 (running.txt · squeue RUNNING · 폴더는 안 건드림)"; exit 6
+    fi
   fi
 fi
 if [ "$PROBE" != 1 ] && [ -e r0_probe.txt ]; then echo "STOP: 탐침 폴더 (r0_probe.txt) — 본 런의 이어 돌리기에 못 쓴다 (본 런은 새 폴더 · 폴더는 안 건드림)"; exit 2; fi
 stop() { echo "$2" > STOPPED.txt; echo "RC=$1 WALL_S=0" > done.txt; echo "$2"; exit "$1"; }
+[ -s STOPPED.txt ] && echo "[$(date '+%F %T')] 이전 STOP 보존: $(head -1 STOPPED.txt)" >> chain.log
+[ -s done.txt ] && echo "[$(date '+%F %T')] 이전 done 보존: $(head -1 done.txt)" >> chain.log
 rm -f done.txt STOPPED.txt
 echo "${SLURM_JOB_ID:-0} $(hostname) $$" > running.txt
 trap 'rm -f running.txt; [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null' EXIT
@@ -87,6 +104,9 @@ for f in $(awk '{print $2}' "$SRC/SHA256SUMS") SHA256SUMS; do
   [ -e "$f" ] || cp "$SRC/$f" . || stop 2 "STOP: 복사 실패 $f"
 done
 [ -e PSEUDO_SHA256 ] || [ ! -e "$SRC/PSEUDO_SHA256" ] || cp "$SRC/PSEUDO_SHA256" .
+if [ -e "$SRC/PSEUDO_SHA256" ]; then
+  cmp -s "$SRC/PSEUDO_SHA256" PSEUDO_SHA256 || stop 3 "STOP: PSEUDO_SHA256 불일치 — SRC 와 폴더의 PSEUDO_SHA256 가 다르다"
+fi
 cmp -s "$SRC/SHA256SUMS" SHA256SUMS || stop 3 "STOP: 입력 sha256 불일치 — SRC 와 폴더의 SHA256SUMS 가 다르다 (새 입력은 새 폴더로)"
 sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1 || stop 3 "STOP: 입력 sha256 불일치 (폴더의 입력 · manifest · R0.txt 가 봉인과 다르다)"
 STEPS=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sort)
@@ -119,12 +139,19 @@ B=""; case $LINE in *BASIS=*) B=${LINE#*BASIS=};; esac
 echo "NGPU=$NGPU PER_CARD_GB=${EST:-none} LIMIT_GB=${LIM:-?} RESULT=$RES BASIS=$B" > r0_gate.txt   # RESULT 는 빈칸 없는 낱말 (감시 화면이 칸으로 자른다)
 [ "$RES" = 통과 ] || stop 5 "STOP: R0 $RES — $WHY · 카드: 넘으면 멈추고 장 수를 묻는다 (r0_gate.txt)"
 fi
-# ② 런타임 — qe_gpu_require 는 exit 2 로 끝나 STOPPED.txt 를 못 남긴다 → setup 을 부르고 여기서 멈춘다
+# ② 런타임 및 대기 뒤 신원 재확인 — 보조 스크립트 SHA-256 · 공용 PP SHA-256 확인 뒤 pw.x 를 띄운다
+RUNTIME_LIB="$REPO/tools/lib/qe_gpu_runtime.sh"
+RUNTIME_SHA256=${RUNTIME_SHA256:-de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53}
+[ -s "$RUNTIME_LIB" ] || stop 2 "STOP: 런타임 파일을 못 읽는다 ($RUNTIME_LIB)"
+[ "$(sha256sum "$RUNTIME_LIB" | awk '{print $1}')" = "$RUNTIME_SHA256" ] || stop 3 "STOP: 런타임 보조 스크립트 sha256 불일치 ($RUNTIME_LIB · 대기 중 변경)"
 type module >/dev/null 2>&1 && module load gnu12/12.2.0 2>/dev/null
 # shellcheck disable=SC1091
-. "$REPO/tools/lib/qe_gpu_runtime.sh" || stop 2 "STOP: 런타임 파일을 못 읽는다 ($REPO/tools/lib/qe_gpu_runtime.sh)"
+. "$RUNTIME_LIB" || stop 2 "STOP: 런타임 파일을 못 읽는다 ($RUNTIME_LIB)"
 qe_gpu_setup "$PW" || stop 2 "STOP: QE GPU 런타임 (ldd) — 바이너리 링크에서 유도 못 함 · 시작하지 않는다"
 export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo
+[ -s PSEUDO_SHA256 ] || stop 3 "STOP: PSEUDO_SHA256 없음 — 대기 뒤 PP 지문 확인 불가"
+( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
+PP_LIST_SHA=$(sha256sum PSEUDO_SHA256 | awk '{print $1}')
 { hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
   echo "NGPU=$NGPU (mpirun -np $NGPU · pw.x -nk 1 · 평면파 나눔) · CPU ${SLURM_CPUS_PER_TASK:-?} · R0 $(cut -d' ' -f1-5 r0_gate.txt)$([ "$PROBE" = 1 ] && echo " · 탐침 $PROBE_S 초/단계")"; } > node.txt 2>&1
 touch gpumem.csv
@@ -169,7 +196,9 @@ if [ "$PROBE" = 1 ]; then
       echo "[$(date '+%F %T')] 멈춤 $n (pw.x 남음)" >> chain.log; break
     fi
     b=$(wc -l < gpumem.csv)
-    smx=$(awk -F, -v a="$a" -v b="$b" 'NR > a && NR <= b { v = $2 + 0; if (v > m) m = v } END { print m + 0 }' gpumem.csv)
+    read -r nsmp smx <<EOF
+$(awk -F, -v a="$a" -v b="$b" 'NR > a && NR <= b && $1 ~ /^[ \t]*[0-9]+[ \t]*$/ && $2 ~ /^[ \t]*[0-9]+(\.[0-9]+)?[ \t]*$/ { c++; v = $2 + 0; if (v > m) m = v } END { print c + 0, m + 0 }' gpumem.csv)
+EOF
     est=$(ram_gb "Estimated max dynamical RAM per process" "$n.out"); tot=$(ram_gb "Estimated total dynamical RAM" "$n.out")
     sym=$(grep -aE "Sym\. Ops\.|No symmetry found" "$n.out" | head -1 | sed -E 's/^ +//; s/ +/ /g')
     it=$(grep -ac "iteration #" "$n.out")   # 반복 수만 센다 (에너지는 안 읽는다)
@@ -179,9 +208,10 @@ if [ "$PROBE" = 1 ]; then
     else
       r0=$(awk -v e="$est" -v m="$smx" 'BEGIN { x = e + 1.7; y = m / 1024 + 1.1; printf "%.2f", (x > y ? x : y) }')
       if [ -n "$err" ] || { [ "$end" != 시간끝 ] && [ "$end" != 스스로끝 ]; }; then res=멈춤; miss="$miss $n"
+      elif [ "${nsmp:-0}" -lt 1 ] || ! awk -v m="$smx" 'BEGIN { exit !(m > 0) }' || [ "${it:-0}" -lt 1 ]; then res=못읽음; r0=none; miss="$miss $n"
       elif awk -v r="$r0" -v l="$LIM" 'BEGIN { exit !(r <= l) }'; then res=통과
       else res=넘음; over="$over $n"; fi
-      awk -v r="$r0" -v w="$worst" 'BEGIN { exit !(r > w) }' && worst=$r0
+      [ "$r0" != none ] && awk -v r="$r0" -v w="$worst" 'BEGIN { exit !(r > w) }' && worst=$r0
     fi
     echo "STEP=$n NGPU=$NGPU EST_GB=${est:-none} TOTAL_GB=${tot:-none} SMI_MAX_MIB=$smx ITER=$it R0_GB=$r0 LIMIT_GB=$LIM RESULT=$res END=$end WALL_S=$el${err:+ ERR=$err} SYM=${sym:-—}" >> r0_probe.txt
     # 머리 (SCF 앞) + 오류 줄만 남긴다 — 에너지 · 정확도 줄은 남기지 않는다 (결과 전 · 탐침은 메모리만 본다)
@@ -200,20 +230,57 @@ if [ "$PROBE" = 1 ]; then
   exit $rc
 fi
 
+step_receipt_ok() {  # $1 = 단계 이름 · $2 = 입력 파일 — rc=0 및 입력·PP·출력·런타임 SHA-256 영수증 대조
+  local n=$1 f=$2 rp="$1.receipt" r_st r_rc r_in r_pp r_out r_rt cur_in cur_out
+  [ -s "$rp" ] || return 1
+  r_st=$(sed -n 's/^STEP=//p' "$rp" | head -1)
+  r_rc=$(sed -n 's/^RC=//p' "$rp" | head -1)
+  r_in=$(sed -n 's/^IN_SHA256=//p' "$rp" | head -1)
+  r_pp=$(sed -n 's/^PP_SHA256=//p' "$rp" | head -1)
+  r_out=$(sed -n 's/^OUT_SHA256=//p' "$rp" | head -1)
+  r_rt=$(sed -n 's/^RUNTIME_SHA256=//p' "$rp" | head -1)
+  cur_in=$(sha256sum "$f" | awk '{print $1}')
+  cur_out=$(sha256sum "$n.out" | awk '{print $1}')
+  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ] && [ "$r_pp" = "$PP_LIST_SHA" ] && [ "$r_out" = "$cur_out" ] && [ "$r_rt" = "$RUNTIME_SHA256" ]
+}
+write_step_receipt() {  # $1 = 단계 이름 · $2 = 입력 파일 — 성공 직후 원자적 영수증 기록
+  local n=$1 f=$2 cur_in cur_out tmp="$1.receipt.tmp.$$"
+  cur_in=$(sha256sum "$f" | awk '{print $1}') || return 1
+  cur_out=$(sha256sum "$n.out" | awk '{print $1}') || return 1
+  printf 'STEP=%s\nRC=0\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$cur_in" "$PP_LIST_SHA" "$cur_out" "$RUNTIME_SHA256" > "$tmp" && mv -f "$tmp" "$n.receipt"
+}
 T0=$(date +%s); rc=0
 for f in $STEPS; do
   n=${f%.in}; c=$(calc_of "$f")
   if [ -s "$n.out" ]; then
-    if ok_out "$n.out" "$c"; then echo "[$(date '+%F %T')] 건너뜀 $n (이미 성공)" >> chain.log; continue; fi
+    if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then echo "[$(date '+%F %T')] 건너뜀 $n (이미 성공 · 영수증 일치)" >> chain.log; continue; fi
     if finished "$n.out"; then
-      rc=4; echo "STOP $n — 이미 끝까지 돌고 실패한 단계 ($(why_bad "$n.out" "$c")) · 다시 돌리지 않는다 (카드 R1 다시 돌리기는 1저자 결정 · 새 입력 · 새 폴더)" > STOPPED.txt
+      rc=4
+      if ok_out "$n.out" "$c"; then
+        echo "STOP $n — 성공 영수증 없음 또는 불일치 (이전 rc≠0 · 입력/PP/출력 불일치 가능) · 자동 승격/다시 돌리지 않는다" > STOPPED.txt
+        echo "[$(date '+%F %T')] 멈춤 $n (영수증 없음 · 다시 안 돎)" >> chain.log; break
+      fi
+      echo "STOP $n — 이미 끝까지 돌고 실패한 단계 ($(why_bad "$n.out" "$c")) · 다시 돌리지 않는다 (카드 R1 다시 돌리기는 1저자 결정 · 새 입력 · 새 폴더)" > STOPPED.txt
       echo "[$(date '+%F %T')] 멈춤 $n (옛 실패 · 다시 안 돎)" >> chain.log; break
     fi
   fi
   ts=$(date +%Y%m%d_%H%M%S)
-  for x in "$n.out" "$n.err" "tmp_$n"; do
-    if [ -e "$x" ]; then mv "$x" "$x.incomplete_$ts" && echo "[$(date '+%F %T')] 덜 끝난 $x → $x.incomplete_$ts (처음부터)" >> chain.log; fi
+  for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt"; do
+    if [ -e "$x" ]; then
+      bk="$x.incomplete_$ts"
+      if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then
+        rc=2
+        echo "STOP $n — 덜 끝난 $x 백업 이동 실패 (원본 보호 · 덮지 않는다)" > STOPPED.txt
+        echo "[$(date '+%F %T')] 멈춤 $n (백업 이동 실패 $x)" >> chain.log
+        break 2
+      fi
+      echo "[$(date '+%F %T')] 덜 끝난 $x → $bk (처음부터)" >> chain.log
+    fi
   done
+  ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || {
+    rc=3; echo "STOP $n — 단계 시작 전 pseudo sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (pseudo sha256 불일치)" >> chain.log; break
+  }
   echo "[$(date '+%F %T')] 시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
   "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f" > "$n.out" 2> "$n.err"; prc=$?
   if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then
@@ -221,6 +288,10 @@ for f in $STEPS; do
     echo "STOP $n rc=$rc ($(why_bad "$n.out" "$c") — 카드 R1 · 뒤 단계는 안 돌린다)" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n rc=$rc" >> chain.log; break
   fi
+  write_step_receipt "$n" "$f" || {
+    rc=2; echo "STOP $n — 성공 영수증 기록 실패" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (영수증 기록 실패)" >> chain.log; break
+  }
   rm -rf "./tmp_$n"
   echo "[$(date '+%F %T')] 끝 $n ($c · gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
 done

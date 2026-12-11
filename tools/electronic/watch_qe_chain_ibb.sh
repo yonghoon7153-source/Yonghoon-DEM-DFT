@@ -153,13 +153,57 @@ main() {
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv e w
-    if [ $probe = 1 ]; then   # 탐침 판정 = 끝 줄 (R0.txt 꼴) 의 장마다 값 대 문턱 — 결과 전에 정한 θ 개정 1 B R0 (넘으면 다음 장 수 · 4 장도 넘으면 멈추고 묻는다)
-      local sl per kp kt2 j
+    if [ $probe = 1 ]; then   # 탐침 판정 = 단계 기록과 끝 줄 (R0.txt 꼴) 대조 + 문턱 판정 — 0/N 통과와 최종 통과 공존 금지
+      local sl per kp kt2 kover kbad badstep smax lim j
+      lim=${r0lim:-23}
       sl=$(grep -a '^NGPU=' r0_probe.txt 2>/dev/null | tail -1); per=$(echo "$sl" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([^ ]+).*/\1/p')
-      kp=$(grep -c '^STEP=.* RESULT=통과 ' r0_probe.txt 2>/dev/null); kt2=$(grep -c '^STEP=' r0_probe.txt 2>/dev/null)
-      if [ -z "$per" ] || [ "$per" = none ]; then j="식없음 (못읽음 · 멈춤 단계가 있다 — 장 수를 다시 정한다)"
-      elif awk -v p="$per" -v l="${r0lim:-23}" 'BEGIN { exit !(p <= l) }'; then j="통과 (문턱 ${r0lim:-23} GB · 이 줄을 R0.txt 에)"
-      else j="넘음 (문턱 ${r0lim:-23} GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"; fi
+      read -r kp kt2 kover kbad badstep smax <<EOF
+$(awk -v l="$lim" '
+  BEGIN { kp=0; kt=0; kover=0; kbad=0; bads=0; smax=-1 }
+  /^STEP=/ {
+    kt++
+    split("", v)
+    for (i = 1; i <= NF; i++) { j = index($i, "="); if (j) v[substr($i, 1, j - 1)] = substr($i, j + 1) }
+    res = v["RESULT"]
+    if (res == "멈춤" || res == "못읽음") { kbad++; next }
+    if (res != "통과" && res != "넘음") { bads++; next }
+    it = v["ITER"] + 0; smi = v["SMI_MAX_MIB"] + 0; est = v["EST_GB"] + 0; r0 = v["R0_GB"] + 0
+    if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }
+    x = est + 1.7; y = smi / 1024 + 1.1; calc = (x > y ? x : y)
+    diff = r0 - calc; if (diff < 0) diff = -diff
+    if (diff > 0.005001) { bads++; next }
+    want = (r0 <= l + 1e-9 ? "통과" : "넘음")
+    if (res != want) { bads++; next }
+    if (res == "통과") kp++
+    else kover++
+    if (r0 > smax) smax = r0
+  }
+  END { printf "%d %d %d %d %d %.2f\n", kp, kt, kover, kbad, bads, smax }
+' r0_probe.txt 2>/dev/null)
+EOF
+      if [ -z "$per" ] || [ "$per" = none ]; then
+        if [ "${kt2:-0}" -gt 0 ] && [ "${kbad:-0}" -eq 0 ] && [ "${badstep:-0}" -eq 0 ]; then
+          j="불일치/보류 (모든 단계 수치인데 끝 줄 none — R0.txt 에 쓰지 않는다)"
+        else
+          j="식없음 (못읽음 · 멈춤 단계가 있다 — 장 수를 다시 정한다)"
+        fi
+      elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then
+        j="불일치/보류 (단계 기록 오류·누락 또는 표본/반복 0 — R0.txt 에 쓰지 않는다)"
+      elif ! awk -v p="$per" -v s="$smax" 'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }'; then
+        j="불일치/보류 (끝 줄 ${per} ≠ 단계 최대 ${smax} — R0.txt 에 쓰지 않는다)"
+      elif awk -v p="$per" -v l="$lim" 'BEGIN { exit !(p <= l) }'; then
+        if [ "${kp:-0}" = "${kt2:-0}" ] && [ "${kover:-0}" -eq 0 ]; then
+          j="통과 (문턱 ${lim} GB · 이 줄을 R0.txt 에)"
+        else
+          j="불일치/보류 (단계 통과 ${kp:-0}/${kt2:-0} 와 끝 줄 통과 모순 — R0.txt 에 쓰지 않는다)"
+        fi
+      else
+        if [ "${kover:-0}" -gt 0 ]; then
+          j="넘음 (문턱 ${lim} GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"
+        else
+          j="불일치/보류 (단계 넘음 0 인데 끝 줄 넘음 — R0.txt 에 쓰지 않는다)"
+        fi
+      fi
       echo "판정   탐침 통과 ${kp:-0}/${kt2:-0} 단계 · $(echo "$sl" | cut -d' ' -f1-2) → $j · 값 (에너지) 은 안 본다"
     elif [ "${VERDICT:-}" = none ]; then
       echo "판정   없음 — 이 사슬의 값은 판독 도구로 본다 (사용자가 판독을 부를 때)"
@@ -308,10 +352,51 @@ selftest() {
   out=$(FAKE_Q="" KIND="R0 탐침" RUN=$T/W main 1)
   chk W2 "01_gb_relax\[끝\]  02_open_relax\[끝\]"; chk W2 "R0     01_gb_relax · E 18.66 + 1.7 · 실측 8.9 + 1.1 → 20.36 GB · 통과 · 시간끝"
   chk W2 "판정   탐침 통과 2/2 단계 · NGPU=3 PER_CARD_GB=20.80 → 통과 (문턱 23 GB · 이 줄을 R0.txt 에)"; nchk W2 "탐침   "; nchk W2 "⚠"
-  sed -i 's/^NGPU=3 PER_CARD_GB=20.80/NGPU=3 PER_CARD_GB=23.56/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1)
-  chk W3 "→ 넘음 (문턱 23 GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"; nchk W3 "→ 통과"
-  sed -i 's/^NGPU=3 PER_CARD_GB=23.56/NGPU=3 PER_CARD_GB=23.00/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1); chk W4 "→ 통과 (문턱 23 GB"   # 문턱 그 자리는 통과
-  sed -i 's/^NGPU=3 PER_CARD_GB=23.00/NGPU=3 PER_CARD_GB=none/' "$T/W/r0_probe.txt"; out=$(FAKE_Q="" RUN=$T/W main 1); chk W5 "→ 식없음"; nchk W5 "→ 통과"; nchk W5 "→ 넘음"
+  # W3: 실제 넘음 (단계 02 가 23.56 넘음 + 끝 줄 23.56)
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=48 Sym. Ops., with inversion, found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=21.86 TOTAL_GB=65.58 SMI_MAX_MIB=23000 ITER=3 R0_GB=23.56 LIMIT_GB=23 RESULT=넘음 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=23.56 BASIS=탐침 잡 1 — 시험"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W3 "→ 넘음 (문턱 23 GB · 다음 장 수로 — 4 장에서도 넘으면 멈추고 묻는다)"; nchk W3 "→ 통과"
+  # W4: 문턱 그 자리 (23.00 = 21.30 + 1.7 · 두 단계 다 통과)
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=48 Sym. Ops., with inversion, found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=21.30 TOTAL_GB=63.90 SMI_MAX_MIB=9500 ITER=3 R0_GB=23.00 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=23.00 BASIS=탐침 잡 1 — 시험"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W4 "→ 통과 (문턱 23 GB"
+  # W5: 못읽음/멈춤 단계 + 끝 줄 none → 식없음
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=48 Sym. Ops., with inversion, found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=none TOTAL_GB=none SMI_MAX_MIB=0 ITER=0 R0_GB=none LIMIT_GB=23 RESULT=못읽음 END=rc=1 WALL_S=5 SYM=—"
+    echo "NGPU=3 PER_CARD_GB=none BASIS=탐침 잡 1 — 못읽음"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W5 "→ 식없음"; nchk W5 "→ 통과"; nchk W5 "→ 넘음"
+  # W6 (음성 P0-4): 0/2 통과 (둘 다 넘음) + 끝 줄 19.00 위조 → 절대 통과 표시 금지 (불일치/보류)
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=23.10 TOTAL_GB=69.30 SMI_MAX_MIB=21812 ITER=3 R0_GB=24.80 LIMIT_GB=23 RESULT=넘음 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=24.08 TOTAL_GB=72.24 SMI_MAX_MIB=22628 ITER=3 R0_GB=25.78 LIMIT_GB=23 RESULT=넘음 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=19.00 BASIS=탐침 잡 1 — 위조"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W6 "탐침 통과 0/2 단계"; chk W6 "→ 불일치/보류"; nchk W6 "→ 통과"
+  # W7 (음성 P0-4): 0/2 통과 (멈춤) + 끝 줄 20.36 → 절대 통과 표시 금지
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=멈춤 END=rc=1 WALL_S=5 ERR=있음 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=멈춤 END=rc=1 WALL_S=5 ERR=있음 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 — 위조"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W7 "탐침 통과 0/2 단계"; chk W7 "→ 불일치/보류"; nchk W7 "→ 통과"
+  # W8 (음성 P0-4): ITER=0 또는 SMI_MAX_MIB=0 인데 RESULT=통과 → 절대 통과 표시 금지
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=0 ITER=0 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=3 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 — 표본0"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W8 "→ 불일치/보류"; nchk W8 "→ 통과"
+  # W9 (음성 P0-4): 두 단계 다 통과(20.36 · 20.80)인데 끝 줄이 최댓값 20.80 대신 20.36 → 불일치/보류
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 — 최댓값불일치"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W9 "→ 불일치/보류"; nchk W9 "→ 통과"
+  # W10 (음성 P0-4): 한 단계 넘음(25.78) + 한 단계 멈춤인데 끝 줄이 none 대신 25.78 → 불일치/보류
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=24.08 TOTAL_GB=72.24 SMI_MAX_MIB=22628 ITER=3 R0_GB=25.78 LIMIT_GB=23 RESULT=넘음 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=none TOTAL_GB=none SMI_MAX_MIB=0 ITER=0 R0_GB=none LIMIT_GB=23 RESULT=멈춤 END=rc=1 WALL_S=5 ERR=있음 SYM=—"
+    echo "NGPU=3 PER_CARD_GB=25.78 BASIS=탐침 잡 1 — 멈춤무시"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W10 "→ 불일치/보류"; nchk W10 "→ 넘음"
+  # W11 (음성 P0-4): EST_GB=24.08 인데 R0_GB=19.00 계산식 조작 + RESULT=통과 + 끝 줄 19.00 → 불일치/보류
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=24.08 TOTAL_GB=72.24 SMI_MAX_MIB=9100 ITER=4 R0_GB=19.00 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=17.30 TOTAL_GB=51.90 SMI_MAX_MIB=9100 ITER=4 R0_GB=19.00 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=19.00 BASIS=탐침 잡 1 — 식위조"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W11 "→ 불일치/보류"; nchk W11 "→ 통과"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

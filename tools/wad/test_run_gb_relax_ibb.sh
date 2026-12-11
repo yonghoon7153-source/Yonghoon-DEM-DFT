@@ -47,6 +47,8 @@ mkp probe "     18.66 GB" "     55.98 GB" "No symmetry found"; mkp probesym "   
 mkp probebig "     21.50 GB" "     64.50 GB" "No symmetry found"; mkp probemb "    512.00 MB" "   1536.00 MB" "No symmetry found"; mkp probenoest "" "" "No symmetry found"
 mkp probeoom "     18.66 GB" "     55.98 GB" "No symmetry found"
 mkp probeedge "     21.30 GB" "     63.90 GB" "No symmetry found"   # 21.30 + 1.7 = 23.00 = 문턱 그 자리
+printf '     Program PWSCF v.7.4.1 starts on  9Dec2026\n     No symmetry found\n     Estimated max dynamical RAM per process >      18.66 GB\n     Estimated total dynamical RAM >      55.98 GB\n     Self-consistent Calculation\n' > "$T/outs/probezeroit.head"
+: > "$T/outs/probezeroit.tail"
 printf ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n     Error in routine cdiaghg (1):\n     cannot allocate\n %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n' > "$T/outs/probeoom.tail"
 mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 어림 (기본 12.00) · KEEP_HOME=1 이면 옛 계산 폴더를 남긴다
   [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
@@ -55,13 +57,15 @@ mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 
   [ "${WITH_SCF:-0}" = 1 ] && printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n/\n" > "$T/src/03_rigid_d08p00.in"
   echo '{"mode":"relax","states":[{"tag":"01_gb_relax","state":"gb"},{"tag":"02_open_relax","state":"open"}],"r0":{"per_card_GB":{}}}' > "$T/src/manifest.json"
   printf 'N=2\nLIMIT_GB=23\nNGPU=1 PER_CARD_GB=10.00 BASIS=시험 한 장\nNGPU=2 PER_CARD_GB=%s BASIS=시험 두 장\nNGPU=3 PER_CARD_GB=none BASIS=식 없음\n' "${R0_2:-12.00}" > "$T/src/R0.txt"
-  (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); echo "0000  Li.pbe-s-van_ak.UPF" > "$T/src/PSEUDO_SHA256"
+  (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+  printf 'fake UPF content\n' > "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"
+  (cd "$T/home/work/pseudo" && sha256sum Li.pbe-s-van_ak.UPF > "$T/src/PSEUDO_SHA256")
   cat > "$T/bin/pw.x" <<EOF
 #!/bin/bash
 f=\$4; n=\$(basename "\$f" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$T/ran.txt"
 cp running.txt "$T/running_seen.txt" 2>/dev/null; echo "\$ESPRESSO_PSEUDO \$OMP_NUM_THREADS" > "$T/env_seen.txt"; echo "\$1 \$2" >> "$T/nk.txt"
 m=\$(eval "echo \\\${FAKE_MEM_\$n:-}")
-if [ -n "\$m" ]; then echo "\$m" >> gpumem.csv; else case \$n in 01_*) echo "0, 2000" >> gpumem.csv;; 02_*) echo "0, 3000" >> gpumem.csv;; esac; fi
+if [ "\$m" = NONE ]; then :; elif [ -n "\$m" ]; then echo "\$m" >> gpumem.csv; else case \$n in 01_*) echo "0, 2000" >> gpumem.csv;; 02_*) echo "0, 3000" >> gpumem.csv;; esac; fi
 v=\$(eval "echo \\\${MODE_\$n:-}"); [ -n "\$v" ] || { grep -q "'scf'" "\$f" && v=scfgood || v=good; }
 if [ -e "$T/outs/\$v.head" ]; then   # 탐침 꼴: 머리 (SCF 첫 반복까지) → 잠 (FAKE_SLEEP_<tag>) · TERM 무시 (FAKE_TRAP=1) → 꼬리
   cat "$T/outs/\$v.head"
@@ -78,7 +82,7 @@ EOF
 #!/bin/bash
 case "$*" in *memory.used*) exit 0;; *index,name*) echo "0, FAKE 3090, 0, 24576 MiB";; *) for i in $(seq 0 $(( ${FAKE_NGPU:-1} - 1 ))); do echo "$i"; done;; esac
 EOF
-  printf '#!/bin/bash\nwhile [ $# -gt 0 ]; do [ "$1" = -j ] && j=$2; shift; done\ncase " ${FAKE_SQ_RUNNING:-} " in *" $j "*) echo RUNNING;; esac\n' > "$T/bin/squeue"
+  printf '#!/bin/bash\n[ -n "${FAKE_SQ_RC:-}" ] && exit "$FAKE_SQ_RC"\nwhile [ $# -gt 0 ]; do [ "$1" = -j ] && j=$2; shift; done\ncase " ${FAKE_SQ_RUNNING:-} " in *" $j "*) echo RUNNING;; esac\n' > "$T/bin/squeue"
   printf '#!/bin/bash\necho fakenode\n' > "$T/bin/hostname"
   chmod +x "$T/bin/"* "$T/mpi/bin/mpirun"
   cp "$LIB" "$T/repo/tools/lib/qe_gpu_runtime.sh"
@@ -225,9 +229,59 @@ mkfake; rc=$(run 1109 PROBE=1 PROBE_S=1 PROBE_KILL_S=1 PROBE_REST_S=0 FAKE_TRAP=
 chk 11 '[ "$rc" = 0 ] && [ "$(grep -c "END=시간끝" "$R/r0_probe.txt")" = 2 ] && [ -z "$(left_in "$R")" ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax " ]'   # 묶음 밖 랭크 → PID 로 KILL
 mkfake; rc=$(run 1110); OLD=$(J 1110); cp "$OLD/done.txt" "$T/done_before"; KEEP_HOME=1 mkfake; rc=$(run 1111 PROBE=1 RUN_DIR="$OLD")
 chk 11 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/done.txt" "$T/done_before" && [ ! -e "$OLD/r0_probe.txt" ] && grep -q "PROBE 와 RUN_DIR" "$T/log_1111.txt"'
-for kv in PROBE=2 "PROBE=1 PROBE_S=0" "PROBE=1 PROBE_S=901" "PROBE=1 PROBE_S=abc" "PROBE=1 PROBE_KILL_S=0" "PROBE=1 PROBE_REST_S=61"; do
+for kv in PROBE=2 "PROBE=1 PROBE_S=0" "PROBE=1 PROBE_S=361" "PROBE=1 PROBE_S=901" "PROBE=1 PROBE_S=abc" "PROBE=1 PROBE_KILL_S=0" "PROBE=1 PROBE_REST_S=61"; do
   mkfake; rc=$(run 1112 $kv); chk "11 $kv" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && [ ! -e "$(J 1112)" ]'   # 폴더를 만들기 전에 멈춘다
 done
+mkfake; rc=$(run 1116 PROBE=1 PROBE_S=360 PROBE_REST_S=0 MODE_01_gb_relax=probe MODE_02_open_relax=probe); chk "11 PROBE_S=360 상한 허용" '[ "$rc" = 0 ]'
+# ⑫ P0-3 · P0-4 · P0-5 음성 시험 (rc=7 재개 승격 차단 · 0표본/0반복 탐침 차단 · RUN_DIR=SRC 차단 · 백업 mv 실패 절단 차단 · PP/보조스크립트 대기 뒤 검증 · squeue 오류 차단)
+# 12a P0-3: 첫 실행이 JOB DONE 출력 남기고 rc=7 → 재개 시 건너뛰기/통과 금지 (rc=4 멈춤 · 02 안 돎)
+mkfake; rc=$(run 1201 FAKE_RC_01_gb_relax=7); OLD=$(J 1201)
+chk "12a P0-3 첫 실행 rc=7 영수증 없음" '[ "$rc" = 7 ] && [ ! -e "$OLD/01_gb_relax.receipt" ]'
+KEEP_HOME=1 mkfake; rc=$(run 1202 RUN_DIR="$OLD")
+chk "12a P0-3 rc=7 뒤 재개 → 건너뛰기/승격 금지 (rc=4 · 02 안 돎 · 영수증 없음 + 이전 STOP 보존)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음" "$OLD/STOPPED.txt" && grep -q "이전 STOP 보존: STOP 01_gb_relax rc=7" "$OLD/chain.log"'
+# 12b P0-3: 성공 영수증 있는 단계의 출력 1바이트 변조 → 재개 거부 (rc=4)
+mkfake; rc=$(run 1203 MODE_02_open_relax=nodone); OLD=$(J 1203)
+chk "12b P0-3 01 성공 영수증 생성" '[ -s "$OLD/01_gb_relax.receipt" ] && grep -q "^RC=0$" "$OLD/01_gb_relax.receipt"'
+echo " " >> "$OLD/01_gb_relax.out"; KEEP_HOME=1 mkfake; rc=$(run 1204 RUN_DIR="$OLD")
+chk "12b P0-3 01 출력 변조 뒤 재개 → 영수증 불일치 멈춤 (rc=4 · 02 안 돎)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음 또는 불일치" "$OLD/STOPPED.txt"'
+# 12c P0-3: 영수증 RC=7 로 조작 → 재개 거부
+mkfake; rc=$(run 1205 MODE_02_open_relax=nodone); OLD=$(J 1205); sed -i 's/^RC=0$/RC=7/' "$OLD/01_gb_relax.receipt"
+KEEP_HOME=1 mkfake; rc=$(run 1206 RUN_DIR="$OLD")
+chk "12c P0-3 영수증 RC=7 조작 뒤 재개 → 거부 (rc=4)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ]'
+# 12d P0-4: PROBE=1 에서 GPU 표본 0 + SCF 반복 0 → 절대 통과 금지 (RESULT=못읽음 · PER_CARD_GB=none)
+mkfake; rc=$(run 1207 $PR FAKE_MEM_01_gb_relax=NONE FAKE_MEM_02_open_relax=NONE MODE_01_gb_relax=probezeroit MODE_02_open_relax=probezeroit); R=$(J 1207)
+chk "12d P0-4 0표본·0반복 탐침 → RESULT=못읽음 · PER_CARD_GB=none (통과 불가)" 'grep -q "^STEP=01_gb_relax .* SMI_MAX_MIB=0 ITER=0 R0_GB=none LIMIT_GB=23 RESULT=못읽음 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=none " "$R/r0_probe.txt" && ! grep -q "RESULT=통과" "$R/r0_probe.txt"'
+mkfake; rc=$(run 1208 $PR FAKE_MEM_01_gb_relax=NONE MODE_01_gb_relax=probe MODE_02_open_relax=probe); R=$(J 1208)
+chk "12d P0-4 GPU 표본 0 (반복 2) → RESULT=못읽음 · PER_CARD_GB=none" 'grep -q "^STEP=01_gb_relax .* SMI_MAX_MIB=0 .* RESULT=못읽음 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=none " "$R/r0_probe.txt"'
+mkfake; rc=$(run 1209 $PR MODE_01_gb_relax=probezeroit MODE_02_open_relax=probe); R=$(J 1209)
+chk "12d P0-4 SCF 반복 0 (표본 있음) → RESULT=못읽음 · PER_CARD_GB=none" 'grep -q "^STEP=01_gb_relax .* ITER=0 .* RESULT=못읽음 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=none " "$R/r0_probe.txt"'
+# 12e P0-5: RUN_DIR == SRC 및 RUN_DIR inside SRC → 어떤 파일도 쓰지 않고 rc=2 즉시 거부
+mkfake; mkdir -p "$T/src/sub"; snap_src=$(ls -la "$T/src"); rc=$(run 1210 RUN_DIR="$T/src")
+chk "12e P0-5 RUN_DIR == SRC → rc=2 · 봉인 폴더 무변경 · pw.x 미실행" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && [ ! -e "$T/src/done.txt" ] && [ ! -e "$T/src/STOPPED.txt" ] && [ ! -e "$T/src/01_gb_relax.out" ] && grep -q "봉인 입력 폴더 SRC" "$T/log_1210.txt"'
+rc=$(run 1211 RUN_DIR="$T/src/sub")
+chk "12e P0-5 RUN_DIR inside SRC → rc=2 · 무변경 · pw.x 미실행" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && [ ! -e "$T/src/sub/done.txt" ] && grep -q "봉인 입력 폴더 SRC" "$T/log_1211.txt"'
+# 12f P0-5: 덜 끝난 출력 백업 mv 실패 → 원본 절단 없이 rc=2 즉시 중단
+mkfake; rc=$(run 1212 MODE_02_open_relax=nodone); OLD=$(J 1212); cp "$OLD/02_open_relax.out" "$T/orig_02.out"
+chmod 555 "$OLD"; KEEP_HOME=1 mkfake; rc=$(run 1213 RUN_DIR="$OLD"); chmod 755 "$OLD"
+chk "12f P0-5 백업 mv 불가(폴더 쓰기불가/실패) → 원본 02_open_relax.out 무훼손 · pw.x 미실행" '[ "$rc" != 0 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/02_open_relax.out" "$T/orig_02.out"'
+# 12f2 P0-5: 백업 대상 파일이 이미 충돌해 mv 실패 (가짜 date 고정으로 결정적 충돌 유도) → rc=2 · 원본 무훼손
+mkfake; rc=$(run 1214 MODE_02_open_relax=nodone); OLD=$(J 1214); cp "$OLD/02_open_relax.out" "$T/orig_02b.out"
+touch "$OLD/02_open_relax.out.incomplete_20261211_000000"
+printf '#!/bin/bash\n[ "$1" = "+%%Y%%m%%d_%%H%%M%%S" ] && { echo 20261211_000000; exit 0; }\nexec /bin/date "$@"\n' > "$T/bin/date"; chmod +x "$T/bin/date"
+KEEP_HOME=1 mkfake; printf '#!/bin/bash\n[ "$1" = "+%%Y%%m%%d_%%H%%M%%S" ] && { echo 20261211_000000; exit 0; }\nexec /bin/date "$@"\n' > "$T/bin/date"; chmod +x "$T/bin/date"
+rc=$(run 1215 RUN_DIR="$OLD")
+chk "12f2 P0-5 백업 파일 충돌 시 mv 거부 → rc=2 · 원본 02_open_relax.out 무훼손 · pw.x 미실행" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/02_open_relax.out" "$T/orig_02b.out" && grep -q "백업 이동 실패" "$OLD/STOPPED.txt"'
+# 12g P0-5: 대기 뒤 공용 PP 변조 · 런타임 보조 스크립트 변조 → pw.x 실행 전 rc=3 차단
+mkfake; echo "tampered" >> "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"; rc=$(run 1216)
+chk "12g P0-5 공용 PP 변조 → rc=3 · pw.x 미실행" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo sha256 불일치" "$(J 1216)/STOPPED.txt"'
+mkfake; echo "tampered" >> "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"; rc=$(run 1220 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe)
+chk "12g2 P0-5 탐침 모드 공용 PP 변조 → rc=3 · pw.x 미실행" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo sha256 불일치" "$(J 1220)/STOPPED.txt"'
+mkfake; echo "# tampered" >> "$T/repo/tools/lib/qe_gpu_runtime.sh"; rc=$(run 1217)
+chk "12g P0-5 런타임 보조 스크립트 변조 → rc=3 · pw.x 미실행" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "보조 스크립트 sha256 불일치" "$(J 1217)/STOPPED.txt"'
+# 12h P0-5: running.txt 가 있는데 squeue 조회 실패(rc=2) → 중복 가드 안전 차단 (rc=6 · 폴더 무변경)
+mkfake; rc=$(run 1218); OLD=$(J 1218); echo "555 othernode 999" > "$OLD/running.txt"
+KEEP_HOME=1 mkfake; rc=$(run 1219 RUN_DIR="$OLD" FAKE_SQ_RC=2)
+chk "12h P0-5 running.txt + squeue rc=2 실패 → rc=6 차단 · 폴더 무변경" '[ "$rc" = 6 ] && [ ! -s "$T/ran.txt" ] && grep -q "^555 " "$OLD/running.txt" && grep -q "squeue 조회 실패" "$T/log_1219.txt"'
 mkfake; rc=$(run 1113 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe); P=$(J 1113); cp "$P/r0_probe.txt" "$T/probe_before"
 KEEP_HOME=1 mkfake; rc=$(run 1114 RUN_DIR="$P"); chk 11 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$P/r0_probe.txt" "$T/probe_before" && [ ! -e "$P/STOPPED.txt" ] && grep -q "탐침 폴더" "$T/log_1114.txt"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다

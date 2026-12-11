@@ -84,7 +84,9 @@ NEW_FUNCS = ("load_structure", "_frac_inplane", "_min_image", "reduce_by_transla
              "verified_carry", "_replace_positions", "_set_line", "_retag", "_outside", "_empty_out", "_sums", "_write_sealed",
              "_pseudo_text", "_state_files", "_carried_ok", "_load_finished", "prepare_rerun", "_gb_source", "_derived_manifest",
              "prepare_stress", "prepare_cscan", "_parse_probe", "_sym_count", "r0_fill", "_stage1_energy", "_ngpu_of", "_derived_dir",
-             "_read_stress", "_read_cscan", "_rmsd_of")
+             "_read_stress", "_read_cscan", "_rmsd_of",
+             # FF 수정 (2026-12-11) — Q2 끝 쌍극자 여유 · 부모 추정 R0 · 후기 이온 스텝 흔적
+             "_dip_clearance_check", "_parent_r0_text", "_has_later_ionic_trace")
 FILL_MARK = "r0-fill:"   # gb_rigid_separation.R0_FILL_MARK — r0-fill 이 채운 NGPU 줄 (봉인 재현 대조가 그 줄만 건너뛴다)
 SKIP_CALLS = {"print", "ValueError", "RuntimeError", "SystemExit", "KeyError", "TypeError"}
 PY_PATS = ("selftest", "selftest_relax", "selftest_relax5")   # gb_rigid_separation.py --selftest 의 'N/M' 줄 셋
@@ -188,6 +190,25 @@ M_PY = [
     ("CLI prepare --relax 가 --rigid_deltas 를 버린다", "rigid_deltas=tuple(a.rigid_deltas), gb_type=a.gb_type)", "rigid_deltas=(), gb_type=a.gb_type)"),
     ("CLI prepare --relax 가 --gb_type 을 버린다", "rigid_deltas=tuple(a.rigid_deltas), gb_type=a.gb_type)", "rigid_deltas=tuple(a.rigid_deltas), gb_type=None)"),
     ("CLI r0-fill 이 --ngpu 를 무시 (3 고정)", "rep = r0_fill(a.probe, a.dir, a.ngpu)", "rep = r0_fill(a.probe, a.dir, 3)"),
+    # ── FF P0-1 · P0-2 · P0-3 · P0-4 · P1 손 변이 ──
+    ("FF P0-1 DEM: 미결 게이트(unseen) 무시", "        not stops and not unseen\n", "        not stops\n"),
+    ("FF P0-1 CSV: 실패 시 낡은 CSV 미삭제", "        if path and os.path.lexists(path):\n            os.unlink(path)", "        pass"),
+    ("FF P0-1 CSV: eligible 무시하고 기본 W_sep_relax", '    dem_qs = set(di.get("quantities") or ()) if di.get("eligible") is True else set()', '    dem_qs = set(di.get("quantities") or ("W_sep_relax",))'),
+    ("FF P0-1 c-scan: 경계 x=±1% 허용 (< → <=)", "    inside = abs(x) < h - 1e-9\n", "    inside = abs(x) <= h + 1e-12\n"),
+    ("FF P0-2 힘: 원자 번호 1..N 연속 검사 끄기", "        if [idx for idx, _ in rows] != list(range(1, len(rows) + 1)):\n            continue", "        if False:\n            continue"),
+    ("FF P0-2 힘: 마지막 스텝 대신 앞 스텝 폴백", "        blk_last = fb_last[-1] if fb_last else None\n", "        blk_last = fb[-1] if fb else None\n"),
+    ("FF P0-2 Q2: 끝 쌍극자 구간 안 핵 검사 끄기", "    ok = (not inside) and min(to_top, to_bot) >= min_clear - 1e-3", "    ok = min(to_top, to_bot) >= min_clear - 1e-3"),
+    ("FF P0-2 Q2: R5 끝 쌍극자 실패 무시", '                r5["pass"] = dc["pass"]\n', '                r5["pass"] = True\n'),
+    ("FF P0-3 c-scan: stress out_sha256 대조 끄기", "    if stress_out_sha is not None and (not exp_s_sha or exp_s_sha != stress_out_sha):", "    if False:"),
+    ("FF P0-3 c-scan: 출력 셀/부피 신원 대조 끄기", "        if ok1 and ok2 and okf and cell_ok:", "        if ok1 and ok2 and okf:"),
+    ("FF P0-4 r0-fill: footer ≠ 단계 최댓값 검사 끄기", "        if abs(per_v - exp_max) > 0.005001:", "        if False:"),
+    ("FF P0-4 r0-fill: 단계 R0_GB 계산식 검사 끄기", "        if abs(r0_v - calc_r0) > 0.005001:", "        if False:"),
+    ("FF P0-4 r0-fill: SCF ITER=0 검사 끄기", "        if it_v < 1:", "        if False:"),
+    ("FF P0-4 r0-fill: SMI_MAX_MIB=0 검사 끄기", "        if smi_v <= 0.0:", "        if False:"),
+    ("FF P0-4 부모 R0: parent_estimate 표지 제거", '    hdr = f"# R0_SOURCE={R0_PARENT_MARK} (부모 {parent_dir} 에서 복사 · {mode} 입력 직접 탐침 아님)"', '    hdr = "# copied"'),
+    ("FF P0-4 stress OOM 뒤 4장 직접 탐침 검사 끄기", '    if (dm.get("r0") or {}).get("after_stress_oom"):', "    if False:"),
+    ("FF P1 형제 재시도: 부모 장부를 목적지별로 분리 (형제 허용)", "    ledger_path = os.path.join(finished, RERUN_LEDGER_FILE)", "    ledger_path = os.path.join(finished, os.path.basename(out) + '_' + RERUN_LEDGER_FILE)"),
+    ("FF P1 후기 좌표 손상: 첫 SCF 초기화 폴백 허용", "            if blocks or _has_later_ionic_trace(out_txt):", "            if False:"),
 ]
 
 M_RUNNER = [
@@ -197,8 +218,8 @@ M_RUNNER = [
      'if [ "$(readlink -f "/proc/$p/cwd" 2>/dev/null)" != "$RR" ]; then'),
     ("가드: pw.x 끝 코드 6 → 0", "(PID $p · 중복 실행 가드 · 폴더는 안 건드림)\"; exit 6; fi", "(PID $p · 중복 실행 가드 · 폴더는 안 건드림)\"; exit 0; fi"),
     ("가드: running.txt 끄기", "if [ -s running.txt ]; then", "if false; then"),
-    ("가드: 제 잡 번호도 막기", 'if [ "$OJ" != "${SLURM_JOB_ID:-0}" ] && squeue', "if squeue"),
-    ("가드: RUNNING 뒤집기", "squeue -h -j \"$OJ\" -o %T 2>/dev/null | grep -q RUNNING; then", "! { squeue -h -j \"$OJ\" -o %T 2>/dev/null | grep -q RUNNING; }; then"),
+    ("가드: 제 잡 번호도 막기", '  if [ "$OJ" != "${SLURM_JOB_ID:-0}" ]; then', "  if true; then"),
+    ("가드: RUNNING 뒤집기", '    if echo "$SQO" | grep -q RUNNING; then', '    if ! echo "$SQO" | grep -q RUNNING; then'),
     ("가드: 쓰기 전 가드 → 쓴 뒤 (running.txt 먼저)", "RR=$(readlink -f .)", 'echo "x $(hostname) 0" > running.txt; RR=$(readlink -f .)'),
     # 멈춤 · 기록
     ("stop: STOPPED.txt 안 씀", 'stop() { echo "$2" > STOPPED.txt;', "stop() { :;"),
@@ -242,13 +263,13 @@ M_RUNNER = [
      '\n  "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 2 -in "$f"'),
     ("mpirun: -np NGPU → 1 (본 런)", '\n  "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW"', '\n  "$QE_GPU_MPIRUN" --oversubscribe -np 1 "$PW"'),
     # 단계 고리 · 이어 돌리기 (카드 R1 · 한 상태라도 못 넘으면 멈춘다)
-    ("이어: 성공 단계 건너뛰기 끄기", 'if ok_out "$n.out" "$c"; then echo "[$(date \'+%F %T\')] 건너뜀', 'if false; then echo "[$(date \'+%F %T\')] 건너뜀'),
+    ("이어: 성공 단계 건너뛰기 끄기", 'if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then echo "[$(date \'+%F %T\')] 건너뜀', 'if false; then echo "[$(date \'+%F %T\')] 건너뜀'),
     ("이어: 끝난 실패 거부 끄기", 'if finished "$n.out"; then', "if false; then"),
-    ("이어: 끝난 실패 rc 4 → 0", 'rc=4; echo "STOP $n — 이미', 'rc=0; echo "STOP $n — 이미'),
+    ("이어: 끝난 실패 rc 4 → 0", '    if finished "$n.out"; then\n      rc=4', '    if finished "$n.out"; then\n      rc=0'),
     ("이어: 끝난 실패 뒤 다음 단계로", "(옛 실패 · 다시 안 돎)\" >> chain.log; break", "(옛 실패 · 다시 안 돎)\" >> chain.log; continue"),
     ("이어: finished 가 NOT achieved 를 안 봄", 'finished() { grep -aqE "JOB DONE|convergence NOT achieved|maximum', 'finished() { grep -aqE "JOB DONE|maximum'),
-    ("이어: 덜 끝난 파일 안 옮김", 'if [ -e "$x" ]; then mv "$x" "$x.incomplete_$ts"', 'if false; then mv "$x" "$x.incomplete_$ts"'),
-    ("이어: tmp_ 는 안 옮김", 'for x in "$n.out" "$n.err" "tmp_$n"; do', 'for x in "$n.out" "$n.err"; do'),
+    ("이어: 덜 끝난 파일 안 옮김", '    if [ -e "$x" ]; then\n      bk="$x.incomplete_$ts"', '    if false; then\n      bk="$x.incomplete_$ts"'),
+    ("이어: tmp_ 는 안 옮김", 'for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt"; do', 'for x in "$n.out" "$n.err" "$n.receipt"; do'),
     ("gpumem 표지: 줄 번호 0", '시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log', '시작 $n (gpumem 줄 0)" >> chain.log'),
     ("pw.x 끝 코드 무시", 'if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then', 'if ! ok_out "$n.out" "$c"; then'),
     ("R1 무시 (끝 코드만)", 'if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then', "if [ $prc -ne 0 ]; then"),
@@ -269,6 +290,17 @@ M_RUNNER = [
     ("R1: relax 를 scf 규칙으로", "  case $2 in relax|vc-relax) grep -aq \"bfgs converged\"", "  case $2 in vc-relax) grep -aq \"bfgs converged\""),
     ("calc_of: 계산 종류 못 읽음 (scf 로 떨어짐)", 'c=$(grep -aoE "calculation *= *\'[a-z-]+\'" "$1" | head -1', 'c=$(grep -aoE "calculation *= *\'[A-Z]+\'" "$1" | head -1'),
     ("why_bad: bfgs 까닭 빼기", 'grep -aq "bfgs converged" "$1" || w="$w · bfgs converged 없음"', "true"),
+    # ── FF P0-3 · P0-4 · P0-5 손 변이 ──
+    ("FF P0-3 재개: 영수증 검사 끄기 (ok_out 만)", 'if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then', 'if ok_out "$n.out" "$c"; then'),
+    ("FF P0-3 영수증: RC=0 대조 끄기", '[ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] &&', '[ "$r_st" = "$n" ] && true &&'),
+    ("FF P0-3 영수증: OUT_SHA256 대조 끄기", '&& [ "$r_out" = "$cur_out" ] &&', "&& true &&"),
+    ("FF P0-4 탐침: PROBE_S 상한 360 → 900", 'intin PROBE_S "$PROBE_S" 1 360', 'intin PROBE_S "$PROBE_S" 1 900'),
+    ("FF P0-4 탐침: 표본0·반복0 차단 끄기", 'elif [ "${nsmp:-0}" -lt 1 ] || ! awk -v m="$smx" \'BEGIN { exit !(m > 0) }\' || [ "${it:-0}" -lt 1 ]; then', "elif false; then"),
+    ("FF P0-5 경계: RUN_DIR == SRC 차단 끄기", 'case "$R_REAL/" in "$SRC_REAL/"*) echo "STOP: RUN_DIR ($R_REAL) 이 봉인 입력 폴더 SRC ($SRC_REAL) 와 같거나 그 안이다 — 봉인 폴더에 쓰지 않는다"; exit 2;; esac', ":"),
+    ("FF P0-5 가드: squeue 실패 rc 체크 끄기", 'if [ "$sqrc" -ne 0 ]; then', "if false; then"),
+    ("FF P0-5 백업: mv 실패 중단 끄기", 'if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then', "if false; then"),
+    ("FF P0-5 대기 뒤 보조 스크립트 SHA 검사 끄기", '[ "$(sha256sum "$RUNTIME_LIB" | awk \'{print $1}\')" = "$RUNTIME_SHA256" ] || stop 3', "true || stop 3"),
+    ("FF P0-5 대기 뒤 공용 PP SHA 검사 끄기", '( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3', "true || stop 3"),
 ]
 
 M_WATCH = [
@@ -315,6 +347,11 @@ M_WATCH = [
     ("판정: 안 돎을 걸림으로", 'if [ ! -s "$n.out" ]; then nol="$nol $n"', 'if false; then nol="$nol $n"'),
     ("판정: ✅ 늘", '$([ "$k" = "$kt" ] && echo " ✅")', '$([ "$k" -ge 0 ] && echo " ✅")'),
     ("판정: R0 결과 빼기", '$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE \'s/.*RESULT=([^ ]+).*/\\1/p\' r0_gate.txt)")', ""),
+    # ── FF P0-4 감시 탐침 일관성 손 변이 ──
+    ("FF P0-4 감시: 단계 오류/멈춤 검사 끄기", 'elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then', "elif false; then"),
+    ("FF P0-4 감시: 끝 줄 ≠ 단계 최대 검사 끄기", 'elif ! awk -v p="$per" -v s="$smax" \'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }\'; then', "elif false; then"),
+    ("FF P0-4 감시: 단계 R0_GB 계산식 검사 끄기", 'if (diff > 0.005001) { bads++; next }', "if (0) { bads++; next }"),
+    ("FF P0-4 감시: ITER=0·SMI=0 검사 끄기", 'if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }', "if (0) { bads++; next }"),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

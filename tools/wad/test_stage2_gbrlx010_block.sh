@@ -69,6 +69,7 @@ mk_case() {
   : > "$CUR/mock/queue"; : > "$CUR/mock/sbatch_calls"
   cat > "$CUR/bin/squeue" <<EOF
 #!/bin/bash
+[ -n "\${MOCK_SQ_RC:-}" ] && { echo "squeue: error: fake rc \$MOCK_SQ_RC" >&2; exit "\$MOCK_SQ_RC"; }
 cat "$CUR/mock/queue"
 EOF
   cat > "$CUR/bin/sbatch" <<EOF
@@ -85,7 +86,7 @@ run_block() {
   local b=${1:-$BLOCK}
   ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=tester PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
-      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" \
+      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
       bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
 }
 has() { grep -aqF -- "$1" "$CUR/out.txt"; }
@@ -97,7 +98,8 @@ W_of() { echo "$CUR/home/work/wt_gbsep"; }
 expect_one() {
   local c=$CUR/mock/sbatch_calls
   [ "$(nsb)" = 1 ] || return 1
-  grep -qF -- "-J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=ALL,NGPU=3,SRC=$(W_of)/$INP/010_0.25,REPO=$(W_of) $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
+  ! grep -qF -- "--export=ALL" "$c" &&
+  grep -qF -- "-J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC=$(W_of)/$INP/010_0.25,REPO=$(W_of) $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
   ! grep -qF "PROBE=" "$c"
 }
 
@@ -144,7 +146,9 @@ c11() { mk_case c11
   run_block "$b"
   chk "c11 음성 (R0.txt NGPU=3 16.94 아님) — ② R0 grep 멈춤 · sbatch 0" eval 'stopped_at "②" && has "16.94 줄이 없다" && [ "$(nsb)" = 0 ]'; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11"
+c12() { mk_case c12; MOCK_SQ_RC=2 run_block "${1:-}"
+  chk "c12 음성 (P0-5 squeue 실패 rc=2) — ③ 멈춤 · sbatch 0 · 빈 큐로 통과 금지" eval 'stopped_at "③" && [ "$(nsb)" = 0 ] && has "squeue 조회 실패"'; }
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=()
@@ -153,8 +157,9 @@ if [ "$MODE" = --mutate ]; then
   mut c05 '| sha256sum -c --quiet - )' '| true )'
   mut c11 "grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' \"\$I/010_0.25/R0.txt\" ||" 'true ||'
   mut c06 '&& ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" )' ''
-  mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
-  mut c08 '! squeue -u "$USER" -h -o "%j" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
+  mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "a90899a8362025e0d0e9430a6b4db445909a91e908fedd2f9501472101e415f1  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
+  mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
+  mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } &&' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; } &&'
   mut c10 '&& [ -n "$J" ]' ''
   red=0; tot=0
   for i in "${!MT[@]}"; do
@@ -184,6 +189,7 @@ chk "구조: r0-fill 뒤 세 폴더 SHA256SUMS 해시 = 현재 저장소" bash -
 chk "구조: 실행기 run_gb_relax_ibb.sbatch 해시 = 현재 저장소" bash -c '
   h=$(sha256sum < "$1/tools/wad/run_gb_relax_ibb.sbatch" | cut -c1-64); grep -qF "$h  tools/wad/run_gb_relax_ibb.sbatch" <<< "$2"' _ "$REPO" "$BLOCK0"
 chk "구조: git --no-pager 사용 (페이저 멈춤 방지)" grep -qF "git --no-pager" <<< "$BLOCK0"
+chk "구조: 명시적 --export=NONE 사용 (--export=ALL 금지)" bash -c 'grep -qF -- "--export=NONE," <<< "$1" && ! grep -qF -- "--export=ALL" <<< "$1"' _ "$BLOCK0"
 
 for c in $CASES; do want "$c" && "$c"; done
 echo "s2-gbrlx010 블록 시험 $ok/$((ok+bad))"
