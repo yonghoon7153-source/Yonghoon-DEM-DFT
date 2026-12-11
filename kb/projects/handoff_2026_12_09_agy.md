@@ -264,6 +264,14 @@ evidenceScope: multi-source-primary
   - **FG (`0a61de4d2` · 5파일)**: `gb_csl_bicrystal.py` (`2f385d53…`) · `gb_theta_uma.py` (`9ccac479…`) · `run_gb_theta_uma_ibb.sbatch` (`ce733b74…`) · `test_run_gb_theta_uma_ibb.sh` (`484d3e82…`) · `watch_gb_theta_uma_ibb.sh` (`45122acf…`). 검증(FF 수정본 `gb_rigid_separation.py` 합동): `140/140(39/39) · 232/232(119/119) · 102/102(21/21) · 93/93(20/20) · counts CSV 3/3 바이트 일치 · Codex 결합 반례 3/3 차단`.
   - 처분표 3건(`claude_{FE,FF,FG}_reconcile_…`) · `kb/open_items.md` · `kb/index.md` · `kb/reviews/INDEX.md` 갱신 · 임시 worktree 3곳 삭제 완료 · `lint 0 · validate ✅ · convention 0` 통과.
 
+- **12-11 15:30 KST (사용자 비준 *'ㄱㄱ'* · FE/FF/FG 결과 전 문구 정리 `07ba98dae` + 좁은 Codex 재확인 프롬프트 `FH` · `FI` · `FJ` 작성)**:
+  - 코드·카드 기준 커밋 **`07ba98dae`**: 3개 카드(`li2s_cathode_doping_screen_estimand_2026_12_08.json` · `dem_req03_lpscl_gb_separation_estimand_2026_12_07.json` · `dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json`)에 `⏩_문구_정리_2026_12_11_결과_전` 추가(추가 계산 0건), 미봉인 `li2s` `manifest.json` `card.sha256` 동기화, `li2s_screen.py` `gate_g1` 에 Q6(Zr 8c/4b 에너지 근접 `< 0.10 eV/cell` + E4 상반 → `user_decision`) 코드 결속 (`li2s_screen` 112/112 · `li2s_doping_mutations` 198/198 빨강 · `gb_rigid_separation` 56/164/177 · `gb_theta_uma` 232/232 · `validate_canonical` ✅).
+  - 병렬 Codex 좁은 재확인 프롬프트 3건 작성 (`CODE_COMMIT=07ba98dae` 기준):
+    - **`FH`** (FE-r2): `kb/reviews/codex_FH_prompt_li2s_cathode_doping_r2_2026_12_11.md`
+    - **`FI`** (FF-r2): `kb/reviews/codex_FI_prompt_dem03_gb_stage2_tools_r2_2026_12_11.md`
+    - **`FJ`** (FG-r2 · V1 단독 GO 우선 분리 판정): `kb/reviews/codex_FJ_prompt_dem03_gb_theta_amend2_tools_r2_2026_12_11.md`
+  - `kb/open_items.md` · `kb/reviews/INDEX.md` · `kb/index.md` 갱신 · `lint 0 · validate ✅ · convention 0` 통과.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.
