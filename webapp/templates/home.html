@@ -212,12 +212,12 @@
           <tr>
             <th>#</th>
             <th>종목</th>
-            <th>재무</th>
-            <th>기술</th>
             <th>종가</th>
             <th>1Y</th>
             <th>1M</th>
             <th>1주</th>
+            <th>재무</th>
+            <th>기술</th>
           </tr>
         </thead>
         <tbody>
@@ -232,12 +232,12 @@
               </div>
               <div class="st-sub">{{ x.code }} · {{ x.market }} · {{ x.sector }}</div>
             </td>
-            <td class="num"><span class="score-pill {% if x.fin_score >= 3 %}sc-high{% elif x.fin_score >= 2 %}sc-mid{% else %}sc-low{% endif %}">{{ x.fin_score }}/4</span></td>
-            <td class="num"><span class="score-pill {% if x.rebound_score == 5 %}sc-gold{% elif x.rebound_score >= 4 %}sc-high{% else %}sc-mid{% endif %}">{{ x.rebound_score }}/5</span></td>
             <td class="num" style="font-weight:650;">{{ x.close | fmt_int }}</td>
             <td class="num {% if x.dd_1y <= -40 %}dd-deep{% else %}dd-mid{% endif %}">{{ x.dd_1y | fmt_pct }}</td>
             <td class="num {% if x.dd_1m >= -1 %}dd-zero{% else %}dd-mid{% endif %}">{{ x.dd_1m | fmt_pct }}</td>
             <td class="num {% if x.ret_1w > 0 %}up{% elif x.ret_1w < 0 %}down{% else %}muted{% endif %}" style="font-weight:620;">{{ x.ret_1w | fmt_pct(true) }}</td>
+            <td class="num"><span class="score-pill {% if x.fin_score >= 3 %}sc-high{% elif x.fin_score >= 2 %}sc-mid{% else %}sc-low{% endif %}">{{ x.fin_score }}/4</span></td>
+            <td class="num"><span class="score-pill {% if x.rebound_score == 5 %}sc-gold{% elif x.rebound_score >= 4 %}sc-high{% else %}sc-mid{% endif %}">{{ x.rebound_score }}/5</span></td>
           </tr>
           {% else %}
           <tr><td colspan="8" class="muted" style="text-align:center;padding:28px;">아직 분석된 종목 데이터가 없습니다.</td></tr>
