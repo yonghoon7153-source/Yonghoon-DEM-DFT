@@ -1,0 +1,829 @@
+#!/usr/bin/env python3
+"""Tests-first suite for Suyoung 3D Wave 1G (10c<->12c convergence & 10c qualification, v2.2).
+
+Covers:
+  - W1G-01: Origin non-percolating matched (abs_diff=None, MATCH_NON_PERCOLATING), C1R non-percolating
+            matched (SCIENTIFIC_HOLD_NON_PERCOLATING), percolation mismatch (TECH_ERROR), FV unconverged
+            (TECH_ERROR), composite precedence TECH_ERROR > SCIENTIFIC_HOLD > GO, 6-row Stage 1->Stage 2 matrix.
+  - W1G-02: 4-term RAM preflight (MemAvailable, cgroup, Slurm-VmRSS, RLIMIT_AS-VmSize), exact Codex
+            counterexample (80/64/64/50 GiB, VmSize=36 GiB -> 14 GiB < 48 GiB -> rc=2 REFUSED_INSUFFICIENT_RAM),
+            Slurm-VmRSS limiting case (44 GiB < 48 GiB), exact 48 GiB vs 48 GiB - 1 B boundary,
+            VmSize unreadable fail-closed, 16/28/32/48 GiB workload thresholds.
+  - W1G-03: G0 composite-key unique row extraction from Wave 1F aggregate, triple SHA-256 whitelist,
+            refusal of 8c C1R substitution, refusal of missing physical G0 NPZ, signed G0 evidence validation.
+  - W1G-04: C1R full-precision float64 primary vs receipt 4dp/5dp secondary (exact 5.588100 vs 5.588130
+            counterexample rejected as TECH_ERROR even when 4dp/5dp display matches!).
+  - W1G-05: Conditional path-specific CPU decomposition T(p,v) + reverse cross-projection T(10,12)
+            + non-percolating null rule.
+  - W1G-06: Assigned-device GPU VRAM preflight (rejecting GPU 1 6144 MiB even when GPU 0 has 22528 MiB).
+  - W1G-07: Load FV non-convergence (TECH_ERROR) vs unload FV non-convergence (UNLOAD_FV_NONCONVERGED_REPORT_ONLY),
+            max_load_steps=600000 CLI binding, real locked producer argparse kw_diffs == 0.
+  - W1F-TOOLS3-P3-01: Floor penetration checks BOTH SE and AM particles (>= z_floor_box - 0.6 * dx).
+  - W1ES0-P201 (6 refusal checks) & W1ES0-P301 (LF-only atomic writes) & W1F-05 Layer 2 scope flags.
+  - W1F-06 / Codex P5: Hygiene scanner covers file contents, filenames, tar member names, logs, SHA256SUMS.
+  - Stage 2 evaluators: EVAL_W1G_QS_10C, EVAL_W1G_SHIFT_10C, EVAL_W1G_SEEDS_10C exact Decimal strict '<'.
+"""
+from __future__ import annotations
+
+import copy
+from decimal import Decimal
+import hashlib
+import io
+import json
+from pathlib import Path
+import sys
+import tarfile
+import tempfile
+import unittest
+
+import numpy as np
+
+SCRIPTS = Path(__file__).resolve().parent
+REPO = SCRIPTS.parent
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+import suyoung_3d_am_benchmark as bm  # noqa: E402
+import suyoung_3d_wave1g as w1g  # noqa: E402
+
+GIB = 1024 ** 3
+
+
+def _make_valid_arm_receipt(
+    arm_name: str,
+    *,
+    tau2_g16: float = 5.5881,
+    phi_def: float = 0.74080,
+    phi_tgt: float = 0.74354,
+    f_am_he: float = 0.7915,
+    f_am_tgt: float = 0.7920,
+    p_top_t: float = 0.30014,
+    p_bot_t: float = 0.30020,
+    p_top_h25: float = 0.28389,
+    p_bot_h25: float = 0.30073,
+    ke_am: float = 0.00035,
+    ke_se: float = 0.00006,
+    load_fv_conv: bool = True,
+    load_perc: bool = True,
+    unload_fv_conv: bool = True,
+    recontact_only: bool = False,
+) -> dict:
+    spec = w1g.WAVE1G_REGISTERED_ARMS[arm_name]
+    cells = spec["cells_per_d_se"]
+    dx_um = 20.0 / (20 * cells)
+    dx = 1.0 / (20 * cells)
+    nx = 20 * cells
+    k_floor = int(round(0.50 / dx_um))
+    z_floor_box = k_floor * dx
+    z_at_target_box = 0.556
+    z_after_load_box = 0.555
+    nz_bed = int(round((z_after_load_box - z_floor_box) / dx))
+    z_after_load_box = z_floor_box + nz_bed * dx
+    z_lid_at_target_um = (z_at_target_box - z_floor_box) * 20.0
+    z_lid_hold_end_um = (z_after_load_box - z_floor_box) * 20.0
+
+    pack_map = {
+        101: "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+        202: "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68",
+        303: "55ca334789c3980137893007cb19023c52f81aba06ae608e0f86833172b0a6ad",
+    }
+    is_g0 = arm_name == "w1f_m3_mu25_v0025_10c_s101"
+    v_wall = 0.015222440312762939 * (spec["platen_mach"] / 0.0025)
+    v_slow = 0.25 * v_wall
+    tau2_single = round(tau2_g16, 4) if load_perc else None
+    sigma_rel = round(0.3125 / tau2_g16, 6) if load_perc else 0.0
+
+    verdict = {
+        "real_load_reached": True,
+        "u4_unload_clean": True,
+        "finite_ok": True,
+        "detach_ok": not recontact_only,
+        "stabilization_complete": True,
+        "recontact_free": not recontact_only,
+        "u4_real_load_verified": not recontact_only,
+    }
+
+    offsets = []
+    for ox, oy in w1g.TAU2_16_OFFSETS:
+        offsets.append({
+            "ox_dx": ox,
+            "oy_dx": oy,
+            "tau2_bulk_fv": tau2_single,
+            "sigma_se_rel_fv": sigma_rel,
+            "phi_se_voxel": 0.31250,
+            "se_percolating": load_perc,
+            "fv_converged": load_fv_conv,
+        })
+
+    c1r_raw_status = (
+        "EXACT_FULL_F64" if (load_fv_conv and load_perc)
+        else ("SCIENTIFIC_HOLD_NON_PERCOLATING" if (load_fv_conv and not load_perc) else "TECH_ERROR")
+    )
+    tau2_block = {
+        "status": "OK" if (load_fv_conv and load_perc) else ("SCIENTIFIC_HOLD" if load_fv_conv else "TECH_ERROR"),
+        "n_offsets": 16,
+        "n_converged": 16 if load_fv_conv else 15,
+        "n_percolating": 16 if load_perc else 0,
+        "tau2_geom16": tau2_g16 if (load_fv_conv and load_perc) else None,
+        "tau2_single": tau2_single,
+        "cv_pct": 0.85 if (load_fv_conv and load_perc) else None,
+        "offsets": offsets,
+        "origin_parity": {
+            "status": "OK" if (load_fv_conv and load_perc) else ("SCIENTIFIC_HOLD" if load_fv_conv else "TECH_ERROR"),
+            "topology_parity": "MATCH_PERCOLATING" if (load_fv_conv and load_perc) else ("MATCH_NON_PERCOLATING" if load_fv_conv else "UNCONVERGED_OR_INVALID"),
+            "abs_diff": 0.0 if (load_fv_conv and load_perc) else None,
+        },
+        "c1r_roll": {
+            "arm": arm_name,
+            "status": c1r_raw_status,
+            "rel_tau2_raw": 0.0 if (load_fv_conv and load_perc) else None,
+            "abs_phi_raw": 0.0 if load_fv_conv else None,
+            "receipt_display_match": "EXACT_RECEIPT_4DP_5DP" if (load_fv_conv and load_perc) else None,
+        },
+    }
+
+    return {
+        "name": arm_name,
+        "status": "AM_3WAY_INCOMPLETE" if recontact_only else "AM_3WAY_PASS",
+        "label": w1g.WAVE1G_G0_PIN["expected_label"] if is_g0 else w1g.WAVE1G_LABEL,
+        "physics_result": False,
+        "stage3_go": False,
+        "three_dimensional_go": False,
+        "dens_gen": "lab20261014",
+        "am_model": "full_mpm",
+        "box_um": [20.0, 20.0, 18.0],
+        "cells_per_d_se": cells,
+        "dx_um": round(dx_um, 6),
+        "n_am": 16,
+        "n_se": 2555,
+        "seed": spec["seed"],
+        "mu_am_se": spec["mu_am_se"],
+        "platen_mach": spec["platen_mach"],
+        "grid_origin_shift_dx": list(spec["grid_origin_shift_dx"]),
+        "pack_sha256": pack_map[spec["seed"]],
+        "state_npz_sha256": w1g.WAVE1G_G0_PIN["npz_sha256"] if is_g0 else ("a" * 64),
+        "bc_fix_generation": "w1f_route_ii_bc_v2",
+        "floor_bc": "k_floor",
+        "lid_bc": "linear",
+        "lid_ramp_cells": None,
+        "lid_control": "two_stage_servo",
+        "lid_slow_trigger_frac": 0.75,
+        "lid_slow_factor": 0.25,
+        "lid_servo_kp": 0.5,
+        "floor_plane_k": k_floor,
+        "floor_plane_box": round(z_floor_box, 6),
+        "z_floor_box": z_floor_box,
+        "z_at_target_box": z_at_target_box,
+        "z_after_load_box": z_after_load_box,
+        "z_lid_load_target_um": round(z_lid_hold_end_um, 6),
+        "target_gpa": 0.30,
+        "v_wall": v_wall,
+        "lid_v_slow": v_slow,
+        "t_hold_phys": 0.10945819,
+        "t_hold_phys_target": 0.10948748,
+        "w_ext_load": 0.125,
+        "hold_servo_max_abs_v_over_vslow": 0.04,
+        "reached_target": True,
+        "nonfinite_count": 0,
+        "recontact_after_detach": recontact_only,
+        "recontact_event_count": 1 if recontact_only else 0,
+        "verdict": verdict,
+        "p_top_at_target_gpa": p_top_t,
+        "p_bot_at_target_gpa": p_bot_t,
+        "p_top_hold_last25_gpa": p_top_h25,
+        "p_bot_hold_last25_gpa": p_bot_h25,
+        "ke_am_over_wext_target": ke_am,
+        "ke_se_over_wext_target": ke_se,
+        "phi_deformed_j_load": phi_def,
+        "phi_at_target": phi_tgt,
+        "f_am_top_hold_end": f_am_he,
+        "f_am_top_at_target": f_am_tgt,
+        "lid_stage2_latch_step": 170000,
+        "lid_stage2_latched": True,
+        "trace": [
+            {"step": 1000, "phase": "load_target", "p_top_gpa": 0.10, "z_lid_um": z_lid_at_target_um + 1.0},
+            {"step": 170000, "phase": "load_target", "p_top_gpa": 0.23, "z_lid_um": z_lid_at_target_um + 0.2},
+            {"step": 200000, "phase": "load_target", "p_top_gpa": p_top_t, "z_lid_um": z_lid_at_target_um},
+            {"step": 200400, "phase": "hold_servo", "p_top_gpa": p_top_h25, "z_lid_um": z_lid_hold_end_um},
+        ],
+        "voxel_load": {
+            "downsample_used": 1,
+            "vox_grid": [nx, nx, nz_bed],
+            "dx_um": round(dx_um, 6),
+            "se_percolating": load_perc,
+            "fv_converged": load_fv_conv,
+            "se_grain_ids_valid": True,
+            "tau2_bulk_fv": tau2_single,
+            "sigma_se_rel_fv": sigma_rel,
+            "phi_se_voxel": 0.31250,
+            "contact_area_role": "diagnostic_only",
+        },
+        "voxel_unload": {
+            "downsample_used": 1,
+            "se_percolating": True,
+            "fv_converged": unload_fv_conv,
+            "tau2_bulk_fv": 8.5 if unload_fv_conv else None,
+        },
+        "tau2_geom16": tau2_block,
+    }
+
+
+def _make_valid_g0_evidence() -> dict:
+    return {
+        "schema": "wave1g_g0_c1r_and_floor_evidence_v1",
+        "label": w1g.WAVE1G_LABEL,
+        "physics_result": False,
+        "stage3_go": False,
+        "three_dimensional_go": False,
+        "arm": "w1f_m3_mu25_v0025_10c_s101",
+        "cells_per_d_se": 10,
+        "seed": 101,
+        "platen_mach": 0.0025,
+        "pack_sha256": w1g.WAVE1G_G0_PIN["expected_pack_sha256"],
+        "receipt_sha256": w1g.WAVE1G_G0_PIN["receipt_sha256"],
+        "npz_bytes": w1g.WAVE1G_G0_PIN["npz_bytes"],
+        "npz_sha256_before": w1g.WAVE1G_G0_PIN["npz_sha256"],
+        "npz_sha256_after": w1g.WAVE1G_G0_PIN["npz_sha256"],
+        "z_floor_box": 0.025,
+        "z_min_se_minus_z_floor_dx": -0.3405,
+        "z_min_am_minus_z_floor_dx": 0.6022,
+        "floor_se_and_am_ok": True,
+        "c1r_roll": {
+            "arm": "w1f_m3_mu25_v0025_10c_s101",
+            "status": "EXACT_FULL_F64",
+            "rel_tau2_raw": 0.0,
+            "abs_phi_raw": 0.0,
+            "receipt_display_match": "EXACT_RECEIPT_4DP_5DP",
+        },
+    }
+
+
+class TestWave1GRegistryAndProducerCLI(unittest.TestCase):
+    def test_01_all_new_arms_parse_by_locked_producer_exact(self):
+        """All 6 new Wave 1G arms (G1..G6) must parse cleanly via locked suyoung_3d_am_benchmark.py argparse."""
+        # Verify locked producer 3-file SHA-256 unchanged
+        for fn, want in w1g.WAVE1G_PRODUCER_SHA256.items():
+            got = hashlib.sha256((SCRIPTS / fn).read_bytes()).hexdigest()
+            self.assertEqual(got, want, f"Producer pin drift on {fn}")
+
+        # Build CLI parser from producer main? Probe with bm.main(["RUN_3WAY", ...]) --help/parse
+        # Actually inspect by building an isolated parser check using producer's own argparse via monkeypatch
+        orig_run = bm.run_am_3way_benchmark
+        captured = {}
+
+        def _fake_run(**kwargs):
+            captured.clear()
+            captured.update(kwargs)
+            return {
+                "verdict": {"u4_real_load_verified": True},
+                "trace": [],
+                "am_centers_init_um": [],
+                "am_centers_load_um": [],
+                "am_centers_unload_um": [],
+            }
+
+        bm.run_am_3way_benchmark = _fake_run
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                for name, spec in w1g.WAVE1G_REGISTERED_ARMS.items():
+                    if spec.get("reuse_pinned"):
+                        with self.assertRaises(ValueError):
+                            w1g.build_arm_cli_args(name, out_dir=Path(td))
+                        continue
+                    argv = w1g.build_arm_cli_args(name, out_dir=Path(td), arch="cuda")
+                    rc = bm.main(argv)
+                    self.assertEqual(rc, 0, f"Producer argparse rejected {name}")
+                    self.assertEqual(captured["name"], name)
+                    self.assertEqual(captured["cells_per_d_se"], spec["cells_per_d_se"])
+                    self.assertEqual(captured["seed"], spec["seed"])
+                    self.assertAlmostEqual(captured["platen_mach"], spec["platen_mach"], places=12)
+                    self.assertEqual(captured["max_load_steps"], 600000)
+                    self.assertEqual(captured["gpu_mem_gb"], 18.0)
+                    self.assertEqual(captured["floor_bc"], "k_floor")
+                    self.assertEqual(captured["lid_bc"], "linear")
+                    self.assertEqual(captured["lid_control"], "two_stage_servo")
+                    self.assertEqual(captured["lid_servo_kp"], 0.5)
+                    self.assertEqual(captured["lid_slow_trigger_frac"], 0.75)
+                    self.assertEqual(captured["lid_slow_factor"], 0.25)
+                    self.assertEqual(captured["label"], w1g.WAVE1G_LABEL)
+        finally:
+            bm.run_am_3way_benchmark = orig_run
+
+    def test_02_check_w1g_self_contract_and_lf_writes(self):
+        chk = w1g.run_self_check()
+        self.assertEqual(chk["status"], "CHECK_W1G_OK")
+        self.assertEqual(chk["n_arms_total"], 7)
+        self.assertEqual(chk["n_arms_stage1_new"], 3)
+        self.assertEqual(chk["n_arms_stage2_new"], 3)
+        self.assertTrue(chk["producer_pins_ok"])
+        self.assertFalse(chk["physics_result"])
+        self.assertFalse(chk["z_alignment_tested"])
+        self.assertEqual(chk["contact_area_role"], "diagnostic_only")
+        self.assertFalse(chk["contact_area_gated"])
+
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "lf_test.json"
+            w1g.write_json_atomic(p, {"a": "x\r\ny", "b": 1})
+            raw = p.read_bytes()
+            self.assertNotIn(b"\r", raw)
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
+
+
+class TestW1G01OriginNonPercolatingAndPrecedence(unittest.TestCase):
+    def test_03_origin_parity_all_4_dispositions(self):
+        # 1. Both converged & percolating -> exact 0.0 -> OK; diff -> TECH_ERROR
+        ok = w1g.evaluate_origin_cpu_gpu_parity(
+            {"fv_converged": True, "se_percolating": True, "tau2_bulk_fv": 5.5881},
+            {"fv_converged": True, "se_percolating": True, "tau2_bulk_fv": 5.5881},
+        )
+        self.assertEqual(ok["status"], "OK")
+        self.assertEqual(ok["topology_parity"], "MATCH_PERCOLATING")
+        self.assertEqual(ok["abs_diff"], 0.0)
+
+        diff_err = w1g.evaluate_origin_cpu_gpu_parity(
+            {"fv_converged": True, "se_percolating": True, "tau2_bulk_fv": 5.5881},
+            {"fv_converged": True, "se_percolating": True, "tau2_bulk_fv": 5.5882},
+        )
+        self.assertEqual(diff_err["status"], "TECH_ERROR")
+
+        # 2. Both converged & BOTH non-percolating -> SCIENTIFIC_HOLD, abs_diff=None, NOT TECH_ERROR!
+        np_match = w1g.evaluate_origin_cpu_gpu_parity(
+            {"fv_converged": True, "se_percolating": False, "tau2_bulk_fv": None},
+            {"fv_converged": True, "se_percolating": False, "tau2_bulk_fv": None},
+        )
+        self.assertEqual(np_match["status"], "SCIENTIFIC_HOLD")
+        self.assertEqual(np_match["topology_parity"], "MATCH_NON_PERCOLATING")
+        self.assertIsNone(np_match["abs_diff"])
+
+        # 3. Percolation mismatch -> TECH_ERROR
+        mis = w1g.evaluate_origin_cpu_gpu_parity(
+            {"fv_converged": True, "se_percolating": False, "tau2_bulk_fv": None},
+            {"fv_converged": True, "se_percolating": True, "tau2_bulk_fv": 5.5881},
+        )
+        self.assertEqual(mis["status"], "TECH_ERROR")
+        self.assertEqual(mis["topology_parity"], "MISMATCH")
+
+        # 4. Any FV non-convergence -> TECH_ERROR
+        unc = w1g.evaluate_origin_cpu_gpu_parity(
+            {"fv_converged": False, "se_percolating": False, "tau2_bulk_fv": None},
+            {"fv_converged": True, "se_percolating": False, "tau2_bulk_fv": None},
+        )
+        self.assertEqual(unc["status"], "TECH_ERROR")
+
+    def test_04_c1r_nonpercolating_and_w1g04_full_float64_precision(self):
+        # W1G-01: C1R both converged & non-percolating + |d_phi|<=1e-6 -> SCIENTIFIC_HOLD_NON_PERCOLATING
+        c_np = w1g.evaluate_c1r_roll_w1g(
+            {"fv_converged": True, "se_percolating": False, "phi_se_raw": 0.3125000, "sigma_rel_raw": 0.0, "tau2_raw": None, "tau2_bulk_fv": None, "phi_se_voxel": 0.31250},
+            {"fv_converged": True, "se_percolating": False, "phi_se_raw": 0.3125000, "sigma_rel_raw": 0.0, "tau2_raw": None, "tau2_bulk_fv": None, "phi_se_voxel": 0.31250},
+        )
+        self.assertEqual(c_np["status"], "SCIENTIFIC_HOLD_NON_PERCOLATING")
+        self.assertIsNone(c_np["rel_tau2_raw"])
+
+        # Roll percolation mismatch -> TECH_ERROR
+        c_mis = w1g.evaluate_c1r_roll_w1g(
+            {"fv_converged": True, "se_percolating": False, "phi_se_raw": 0.3125, "sigma_rel_raw": 0.0, "tau2_raw": None},
+            {"fv_converged": True, "se_percolating": True, "phi_se_raw": 0.3125, "sigma_rel_raw": 0.05, "tau2_raw": 6.25},
+        )
+        self.assertEqual(c_mis["status"], "TECH_ERROR")
+
+        # W1G-04 EXACT Codex counterexample: receipt 4dp/5dp matches (5.5881, 0.31258)
+        # BUT raw float64 (5.588100 vs 5.588130 -> rel=5.37e-6 > 1e-6; phi 0.312580 vs 0.312584 -> 4e-6 > 1e-6) -> TECH_ERROR!
+        c_prec = w1g.evaluate_c1r_roll_w1g(
+            {"fv_converged": True, "se_percolating": True, "phi_se_raw": 0.312580, "sigma_rel_raw": 0.312580 / 5.588100, "tau2_raw": 5.588100, "tau2_bulk_fv": 5.5881, "phi_se_voxel": 0.31258},
+            {"fv_converged": True, "se_percolating": True, "phi_se_raw": 0.312584, "sigma_rel_raw": 0.312584 / 5.588130, "tau2_raw": 5.588130, "tau2_bulk_fv": 5.5881, "phi_se_voxel": 0.31258},
+        )
+        self.assertEqual(c_prec["status"], "TECH_ERROR")
+        self.assertEqual(c_prec["receipt_display_match"], "EXACT_RECEIPT_4DP_5DP")
+
+        # True full-precision match -> EXACT_FULL_F64
+        c_ex = w1g.evaluate_c1r_roll_w1g(
+            {"fv_converged": True, "se_percolating": True, "phi_se_raw": 0.312580, "sigma_rel_raw": 0.05593672, "tau2_raw": 0.312580 / 0.05593672, "tau2_bulk_fv": 5.5881, "phi_se_voxel": 0.31258},
+            {"fv_converged": True, "se_percolating": True, "phi_se_raw": 0.312580, "sigma_rel_raw": 0.05593672, "tau2_raw": 0.312580 / 0.05593672, "tau2_bulk_fv": 5.5881, "phi_se_voxel": 0.31258},
+        )
+        self.assertEqual(c_ex["status"], "EXACT_FULL_F64")
+
+    def test_05_stage1_2seed_matrix_all_6_cases_and_exact_10pct_boundary(self):
+        ev = _make_valid_g0_evidence()
+
+        # Case 1: Both seeds GO (<10%) -> GO/GO, stage2_eligible=True
+        r1 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r1["mechanical_verdict"], "GO")
+        self.assertEqual(r1["transport_verdict"], "GO")
+        self.assertTrue(r1["stage2_eligible"])
+
+        # Case 2: s101 2% (GO) + s202 exact 10.0% (mean 6%, STRICT '< 0.10' fails!) -> SCIENTIFIC_HOLD, stage2_eligible=False
+        r2 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.0000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=4.9000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.5000),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r2["mechanical_verdict"], "GO")
+        self.assertEqual(r2["transport_verdict"], "SCIENTIFIC_HOLD")
+        self.assertFalse(r2["stage2_eligible"])
+
+        # Case 3: s101 GO + s202 G3 origin & C1R matched non-percolating -> GO mech, SCIENTIFIC_HOLD trans (NOT TECH_ERROR!), stage2=False
+        r3 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", load_perc=False),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r3["mechanical_verdict"], "GO")
+        self.assertEqual(r3["transport_verdict"], "SCIENTIFIC_HOLD")
+        self.assertFalse(r3["stage2_eligible"])
+
+        # Case 4: Both seeds matched non-percolating -> GO mech, SCIENTIFIC_HOLD trans, stage2=False
+        r4 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", load_perc=False),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", load_perc=False),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r4["mechanical_verdict"], "GO")
+        self.assertEqual(r4["transport_verdict"], "SCIENTIFIC_HOLD")
+        self.assertFalse(r4["stage2_eligible"])
+
+        # Case 5: s101 HOLD (non-perc) + s202 TECH_ERROR (FV unconverged) -> TECH_ERROR overrides HOLD!
+        r5 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", load_perc=False),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", load_fv_conv=False),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r5["mechanical_verdict"], "TECH_ERROR")
+        self.assertEqual(r5["transport_verdict"], "TECH_ERROR")
+        self.assertFalse(r5["stage2_eligible"])
+
+        # Case 6: Transport GO + Mechanical SCIENTIFIC_HOLD (d_phi >= 0.01) -> stage2_eligible=False
+        r6 = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881, phi_def=0.74000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700, phi_def=0.75000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r6["mechanical_verdict"], "SCIENTIFIC_HOLD")
+        self.assertEqual(r6["transport_verdict"], "GO")
+        self.assertFalse(r6["stage2_eligible"])
+
+
+class TestW1G02RamAndW1G06VramPreflights(unittest.TestCase):
+    def test_06_w1g02_exact_codex_rlimit_as_counterexample_and_boundaries(self):
+        # Exact W1G-PREREG2-1211 counterexample: 80/64/64/50 GiB, VmSize=36 GiB -> 14 GiB < 48 GiB -> rc=2 REFUSED
+        res = w1g.evaluate_cpu_ram_preflight(
+            "12c_layer2",
+            host_mem_avail_bytes=80 * GIB,
+            cgroup_avail_bytes=64 * GIB,
+            slurm_limit_bytes=64 * GIB,
+            current_rss_bytes=2 * GIB,
+            rlimit_as_soft_bytes=50 * GIB,
+            current_virtual_bytes=36 * GIB,
+        )
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["rc"], 2)
+        self.assertEqual(res["status"], "REFUSED_INSUFFICIENT_RAM")
+        self.assertEqual(res["eff_avail_bytes"], 14 * GIB)
+
+        # Slurm - VmRSS limiting case: 64 - 20 = 44 GiB < 48 GiB -> REFUSED
+        res_sl = w1g.evaluate_cpu_ram_preflight(
+            "12c_layer2",
+            host_mem_avail_bytes=80 * GIB,
+            cgroup_avail_bytes=64 * GIB,
+            slurm_limit_bytes=64 * GIB,
+            current_rss_bytes=20 * GIB,
+            rlimit_as_soft_bytes=None,
+            current_virtual_bytes=None,
+        )
+        self.assertFalse(res_sl["ok"])
+        self.assertEqual(res_sl["rc"], 2)
+        self.assertEqual(res_sl["eff_avail_bytes"], 44 * GIB)
+
+        # Exact 48 GiB passes; 48 GiB - 1 B refuses
+        res_exact = w1g.evaluate_cpu_ram_preflight(
+            "12c_layer2",
+            host_mem_avail_bytes=48 * GIB,
+        )
+        self.assertTrue(res_exact["ok"])
+        self.assertEqual(res_exact["rc"], 0)
+
+        res_1b = w1g.evaluate_cpu_ram_preflight(
+            "12c_layer2",
+            host_mem_avail_bytes=48 * GIB - 1,
+        )
+        self.assertFalse(res_1b["ok"])
+        self.assertEqual(res_1b["rc"], 2)
+        self.assertEqual(res_1b["status"], "REFUSED_INSUFFICIENT_RAM")
+
+        # Finite RLIMIT_AS with unreadable VmSize -> fail-closed rc=2
+        res_novm = w1g.evaluate_cpu_ram_preflight(
+            "12c_compacted",
+            host_mem_avail_bytes=80 * GIB,
+            rlimit_as_soft_bytes=50 * GIB,
+            current_virtual_bytes=None,
+        )
+        self.assertFalse(res_novm["ok"])
+        self.assertEqual(res_novm["rc"], 2)
+
+        # 24 GiB is NOT safe for 12c_compacted (requires 32 GiB)
+        res_24 = w1g.evaluate_cpu_ram_preflight("12c_compacted", host_mem_avail_bytes=24 * GIB)
+        self.assertFalse(res_24["ok"])
+        self.assertEqual(res_24["rc"], 2)
+
+    def test_07_w1g06_assigned_gpu_vram_binding_rejects_wrong_device(self):
+        # Exact Codex W1G-06 counterexample: GPU 0 has 22528 MiB free, assigned GPU 1 has only 6144 MiB free!
+        rows = [
+            {"index": "0", "uuid": "GPU-aaa", "total_mib": 24576, "free_mib": 22528},
+            {"index": "1", "uuid": "GPU-bbb", "total_mib": 24576, "free_mib": 6144},
+        ]
+        bad = w1g.evaluate_assigned_gpu_vram_preflight(12, assigned_device_id="1", nvidia_smi_rows=rows)
+        self.assertFalse(bad["ok"])
+        self.assertEqual(bad["rc"], 2)
+        self.assertEqual(bad["status"], "REFUSED_INSUFFICIENT_VRAM")
+        self.assertEqual(bad["assigned_free_mib"], 6144)
+
+        good = w1g.evaluate_assigned_gpu_vram_preflight(12, assigned_device_id="0", nvidia_smi_rows=rows)
+        self.assertTrue(good["ok"])
+        self.assertEqual(good["rc"], 0)
+
+        # Missing assigned device -> fail-closed rc=2
+        miss = w1g.evaluate_assigned_gpu_vram_preflight(10, assigned_device_id="2", nvidia_smi_rows=rows)
+        self.assertFalse(miss["ok"])
+        self.assertEqual(miss["rc"], 2)
+
+
+class TestW1G03G0PinAndW1G07UnloadAndFloor(unittest.TestCase):
+    def test_08_w1g03_g0_real_w1f_extraction_and_8c_c1r_refusal(self):
+        w1f_dir = REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211"
+        g0_rec = w1f_dir / "return_402802" / "out" / "w1f_m3_mu25_v0025_10c_s101.json"
+        agg_p = w1f_dir / "tau2_geom16_all8.json"
+        out = w1g.extract_g0_from_w1f_aggregate(agg_p, g0_rec)
+        self.assertEqual(out["arm"], "w1f_m3_mu25_v0025_10c_s101")
+        self.assertAlmostEqual(out["tau2_geom16"], 5.588107571809236, places=12)
+
+        # Substituting 8c C1R into g0_evidence MUST be rejected!
+        ev_8c = _make_valid_g0_evidence()
+        ev_8c["c1r_roll"]["arm"] = "w1f_m3_mu25_v0025_8c_s101"
+        errs = w1g.verify_g0_evidence_receipt(ev_8c)
+        self.assertTrue(any("c1r_arm_mismatch" in e for e in errs), errs)
+
+        # Missing g0_evidence in Stage 1 MUST return TECH_ERROR!
+        r_no_ev = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=None,
+        )
+        self.assertEqual(r_no_ev["transport_verdict"], "TECH_ERROR")
+
+    def test_09_w1g07_unload_fv_separation_and_se_am_floor_check(self):
+        ev = _make_valid_g0_evidence()
+        # Unload FV non-convergence is REPORT_ONLY, must NOT fail official load gate!
+        g1_ul_fail = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700, unload_fv_conv=False)
+        self.assertEqual(w1g.classify_unload_fv_status(g1_ul_fail["voxel_unload"]), "UNLOAD_FV_NONCONVERGED_REPORT_ONLY")
+        r = w1g.evaluate_w1g_refine_stage1(
+            _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.5881),
+            g1_ul_fail,
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r["mechanical_verdict"], "GO")
+        self.assertEqual(r["transport_verdict"], "GO")
+        self.assertEqual(r["unload_fv_status"]["g1"], "UNLOAD_FV_NONCONVERGED_REPORT_ONLY")
+
+        # Floor penetration check MUST catch AM violation even when SE is valid (W1F-TOOLS3-P3-01)!
+        g1 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101")
+        dx = 1.0 / 240.0
+        z_fl = g1["z_floor_box"]
+        errs_am_bad = w1g.validate_w1g_arm_receipt(
+            g1,
+            expected_arm_name="w1g_m3_mu25_v0025_12c_s101",
+            npz_z_after_load=g1["z_after_load_box"],
+            npz_z_min_se_box=z_fl - 0.30 * dx,
+            npz_z_min_am_box=z_fl - 0.65 * dx,
+        )
+        self.assertTrue(any("am_floor_penetration" in e for e in errs_am_bad), errs_am_bad)
+
+
+class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
+    def test_10_w1g05_conditional_cpu_decomposition_and_nonpercolating_null(self):
+        # Exact Codex W1G-05 example: T(10,10)=10, T(12,10)=8, T(12,12)=6, T(10,12)=12
+        d = w1g.evaluate_w1g_cpu_decomposition(
+            {"tau2_geom16": 10.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.03, "fv_converged": True},
+            {"tau2_geom16": 8.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.038, "fv_converged": True},
+            {"tau2_geom16": 6.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.05, "fv_converged": True},
+            t10_12={"tau2_geom16": 12.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.025, "fv_converged": True},
+        )
+        self.assertEqual(d["decomposition_type"], "path_specific_conditional")
+        self.assertAlmostEqual(d["delta_pts_given_vox10"], -2.0)
+        self.assertAlmostEqual(d["delta_vox_given_pts12"], -2.0)
+        self.assertAlmostEqual(d["delta_vox_given_pts10"], +2.0)
+        self.assertAlmostEqual(d["delta_pts_given_vox12"], -6.0)
+        self.assertAlmostEqual(d["interaction_pts_x_vox"], -4.0)
+
+        # Non-percolating T(12,10) -> numeric deltas involving it are None
+        d_np = w1g.evaluate_w1g_cpu_decomposition(
+            {"tau2_geom16": 10.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.03, "fv_converged": True},
+            {"tau2_geom16": None, "se_percolating": False, "n_percolating": 0, "sigma_se_rel_fv": 0.0, "fv_converged": True},
+            {"tau2_geom16": 6.0, "se_percolating": True, "n_percolating": 16, "sigma_se_rel_fv": 0.05, "fv_converged": True},
+        )
+        self.assertIsNone(d_np["delta_pts_given_vox10"])
+        self.assertIsNone(d_np["delta_vox_given_pts12"])
+        self.assertFalse(d_np["points"]["T_12_10"]["se_percolating"])
+
+    def test_11_stage2_evaluators_exact_strict_decimal_thresholds(self):
+        ev = _make_valid_g0_evidence()
+        g0 = _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.0000)
+        # QS exact 5.0% tie MUST FAIL (strict '< 0.05')!
+        g4_tie = _make_valid_arm_receipt("w1g_m3_mu25_v00125_10c_s101", tau2_g16=4.7500)
+        q_tie = w1g.evaluate_w1g_qs_10c(g0, g4_tie, g0_evidence=ev)
+        self.assertEqual(q_tie["mechanical_verdict"], "GO")
+        self.assertEqual(q_tie["transport_verdict"], "SCIENTIFIC_HOLD")
+
+        g4_ok = _make_valid_arm_receipt("w1g_m3_mu25_v00125_10c_s101", tau2_g16=4.8000)
+        q_ok = w1g.evaluate_w1g_qs_10c(g0, g4_ok, g0_evidence=ev)
+        self.assertEqual(q_ok["mechanical_verdict"], "GO")
+        self.assertEqual(q_ok["transport_verdict"], "GO")
+
+        # Shift exact 5.0% tie MUST FAIL; <5% passes
+        g5_ok = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_shxy", tau2_g16=4.9500)
+        sh_ok = w1g.evaluate_w1g_shift_10c(g0, g5_ok, g0_evidence=ev)
+        self.assertEqual(sh_ok["mechanical_verdict"], "GO")
+        self.assertEqual(sh_ok["transport_verdict"], "GO")
+        self.assertFalse(sh_ok["z_alignment_tested"])
+
+        # Seeds 3 distinct packs + exact 10% pressure parity tie (0.30 vs 0.33 GPa) MUST FAIL!
+        g2 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000)
+        g6_ok = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s303", tau2_g16=4.8000)
+        sd_ok = w1g.evaluate_w1g_seeds_10c(g0, g2, g6_ok, g0_evidence=ev)
+        self.assertEqual(sd_ok["mechanical_verdict"], "GO")
+        self.assertEqual(sd_ok["transport_verdict"], "GO")
+
+        g6_ptie = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s303", tau2_g16=4.8000, p_top_t=0.33014)
+        sd_bad = w1g.evaluate_w1g_seeds_10c(g0, g2, g6_ptie, g0_evidence=ev)
+        self.assertEqual(sd_bad["mechanical_verdict"], "SCIENTIFIC_HOLD")
+
+    def test_12_w1es0_p201_6_refusals_and_w1f06_archive_hygiene(self):
+        plan_sha = w1g.wave1g_plan_sha256()
+        reg_sha = w1g.wave1g_registry_sha256()
+        tool_sha = w1g.sha256_file(Path(w1g.__file__))
+        base_rec = {
+            "label": w1g.WAVE1G_LABEL,
+            "registry_overridden": False,
+            "tool_sha256": tool_sha,
+            "case_plan_sha256": plan_sha,
+            "registry_sha256": reg_sha,
+            "producer_sha256": dict(w1g.WAVE1G_PRODUCER_SHA256),
+            "inputs": [
+                {"role": "G1", "sha256": "b" * 64, "sha256_expected": "b" * 64, "sha256_after": "b" * 64, "sha256_ok": True},
+            ],
+            "results": [{"arm": "G1", "val": 5.25}],
+            "derived": {"G1": 5.25},
+        }
+        recomp = lambda r: {x["arm"]: x["val"] for x in r["results"]}
+        ok = w1g.verify_w1g_receipt_integrity(base_rec, expected_roles=("G1",), recompute_derived=recomp)
+        self.assertEqual(ok["rc"], 0)
+
+        # 6 refusal counterexamples
+        for tag, mut in [
+            ("test_only", lambda d: d.__setitem__("label", "TEST_ONLY / BAD")),
+            ("tool_sha", lambda d: d.__setitem__("tool_sha256", "0" * 64)),
+            ("plan_sha", lambda d: d.__setitem__("case_plan_sha256", "0" * 64)),
+            ("prod_sha", lambda d: d["producer_sha256"].__setitem__("additives.py", "0" * 64)),
+            ("input_tamper", lambda d: d["inputs"][0].__setitem__("sha256_after", "c" * 64)),
+            ("derived_tamper", lambda d: d["derived"].__setitem__("G1", 9.99)),
+        ]:
+            bad = copy.deepcopy(base_rec)
+            mut(bad)
+            res = w1g.verify_w1g_receipt_integrity(bad, expected_roles=("G1",), recompute_derived=recomp)
+            self.assertEqual(res["rc"], 2, f"Expected rc=2 for {tag}, got {res}")
+            self.assertEqual(res["status"], "REFUSED")
+
+        # W1F-06 / Codex P5: hygiene scanner must catch alias in filename, content, log, and tar member name!
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "clean_out"
+            root.mkdir()
+            (root / "summary.json").write_text('{"physics_result": false}\n', encoding="utf-8", newline="\n")
+            tgz = Path(td) / "clean.tgz"
+            with tarfile.open(tgz, "w:gz") as tf:
+                tf.add(root / "summary.json", arcname="summary.json")
+            h_ok = w1g.scan_archive_and_tree_hygiene(root, tgz_path=tgz)
+            self.assertTrue(h_ok["ok"], h_ok)
+
+            # Inject forbidden alias into a tar member name ONLY (assembled programmatically to keep test file clean)
+            bad_alias = "".join(("i", "b", "b"))
+            tgz_bad = Path(td) / "bad_member.tgz"
+            with tarfile.open(tgz_bad, "w:gz") as tf:
+                ti = tarfile.TarInfo(name=f"logs/run_{bad_alias}_node.log")
+                data = b"ok\n"
+                ti.size = len(data)
+                tf.addfile(ti, io.BytesIO(data))
+            h_bad = w1g.scan_archive_and_tree_hygiene(root, tgz_path=tgz_bad)
+            self.assertFalse(h_bad["ok"])
+            self.assertTrue(any("member_name" in x for x in h_bad["violations"]), h_bad)
+
+    def test_13_cli_preflights_and_real_producer_npz_c1r_and_cpu_decomp(self):
+        import subprocess
+        # 1. CLI PREFLIGHT_RAM exact Codex counterexample -> rc=2 REFUSED_INSUFFICIENT_RAM
+        r_ram = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS / "suyoung_3d_wave1g.py"),
+                "PREFLIGHT_RAM", "--workload", "12c_layer2",
+                "--override-host-avail-bytes", str(80 * GIB),
+                "--override-cgroup-avail-bytes", str(64 * GIB),
+                "--override-slurm-limit-bytes", str(64 * GIB),
+                "--override-rss-bytes", str(2 * GIB),
+                "--override-rlimit-as-bytes", str(50 * GIB),
+                "--override-vmsize-bytes", str(36 * GIB),
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_ram.returncode, 2, r_ram.stdout + r_ram.stderr)
+        ram_j = json.loads(r_ram.stdout)
+        self.assertEqual(ram_j["status"], "REFUSED_INSUFFICIENT_RAM")
+        self.assertEqual(ram_j["eff_avail_bytes"], 14 * GIB)
+
+        # 2. CLI PREFLIGHT_VRAM exact W1G-06 counterexample (GPU 1 6144 MiB while GPU 0 22528 MiB) -> rc=2
+        r_vram = subprocess.run(
+            [
+                sys.executable, str(SCRIPTS / "suyoung_3d_wave1g.py"),
+                "PREFLIGHT_VRAM", "--cells", "12", "--device-id", "1",
+                "--nvidia-smi-csv", "0, GPU-aaa, 24576, 22528\n1, GPU-bbb, 24576, 6144\n",
+            ],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(r_vram.returncode, 2, r_vram.stdout + r_vram.stderr)
+        vram_j = json.loads(r_vram.stdout)
+        self.assertEqual(vram_j["status"], "REFUSED_INSUFFICIENT_VRAM")
+        self.assertEqual(vram_j["assigned_free_mib"], 6144)
+
+        # 3. Synthetic tiny .npz exercising real locked bm.compute_voxel_metrics_and_tau2 + _solve_tau2_fv_numpy full-f64 C1R
+        with tempfile.TemporaryDirectory() as td:
+            npz_p = Path(td) / "tiny_se.npz"
+            nx = ny = 10
+            dx = 1.0 / nx
+            z_fl = 0.05
+            z_top = 0.55
+            # Dense SE slab spanning full z so it percolates cleanly in 10x10x5 grid
+            xs, ys, zs = np.meshgrid(
+                (np.arange(nx * 2) + 0.5) * (dx / 2.0),
+                (np.arange(ny * 2) + 0.5) * (dx / 2.0),
+                z_fl + (np.arange(10) + 0.5) * (dx / 2.0),
+                indexing="ij",
+            )
+            se_pts = np.column_stack([xs.ravel(), ys.ravel(), zs.ravel()])
+            se_gids = np.zeros(len(se_pts), dtype=np.int64)
+            pvol = (dx / 2.0) ** 3
+            np.savez(
+                npz_p,
+                se_pts_load=se_pts,
+                se_gids=se_gids,
+                am_centers_load_box=np.zeros((0, 3), dtype=np.float64),
+                am_radii_box=np.zeros((0,), dtype=np.float64),
+                am_pts_load=np.zeros((0, 3), dtype=np.float64),
+                am_gids=np.zeros((0,), dtype=np.int64),
+                z_floor_box=np.array([z_fl], dtype=np.float64),
+                z_after_load=np.array([z_top], dtype=np.float64),
+                lx_um=np.array([10.0], dtype=np.float64),
+                ly_um=np.array([10.0], dtype=np.float64),
+                lz_um=np.array([10.0], dtype=np.float64),
+                nx=np.array([nx], dtype=np.int32),
+                ny=np.array([ny], dtype=np.int32),
+                dx=np.array([dx], dtype=np.float64),
+                pvol_se_box=np.array([pvol], dtype=np.float64),
+                pvol_am_box=np.array([pvol], dtype=np.float64),
+            )
+            res16 = w1g.run_tau2_geom16_from_npz_w1g(
+                npz_p,
+                arm_name="synthetic_tiny",
+                run_c1r=True,
+                ram_preflight_override={"host_mem_avail_bytes": 64 * GIB},
+            )
+            self.assertEqual(res16["status"], "OK", res16)
+            self.assertIn(res16["c1r_roll"]["status"], ("EXACT_FULL_F64", "WITHIN_TOL_FULL_F64"))
+            self.assertIsNotNone(res16["c1r_roll"]["rel_tau2_raw"])
+            self.assertLessEqual(res16["c1r_roll"]["rel_tau2_raw"], 1e-6)
+            # Also confirm Layer 2 scope flags present on single-origin helper
+            l2 = w1g.compute_layer2_single_origin_scope_metadata()
+            self.assertEqual(l2["contact_area_role"], "diagnostic_only")
+            self.assertFalse(l2["contact_area_gated"])
+            self.assertEqual(
+                l2["unreported_scope_v2_2"],
+                ["C_end_rigid_proxy", "coverage_interface_16phase_cv", "contact_radius_full_distribution"],
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

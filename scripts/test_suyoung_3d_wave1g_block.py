@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""Tests-first suite for de-identified Wave 1G runner & paste block (w1g_run.sh / w1g_block.txt).
+
+Covers:
+  - Block lint & generator sync (--check), zero bang/TAB/CR, bash -n syntax check.
+  - Zero host alias, account, IP, or private path leaks across script, block, and fake-Slurm bundle.
+  - Fake-Slurm end-to-end:
+      1. check passes on clean cluster + assigned-device free VRAM >= 16384 MiB (12c)
+      2. check refuses malformed squeue/sinfo or rc!=0 (fail-closed)
+      3. check refuses GPU quota > 5 or CPU quota > 100
+      4. check refuses assigned GPU 1 with 6144 MiB free even when GPU 0 has 22528 MiB free (W1G-06!)
+      5. start-stage1 refuses without --confirm-first-author-go
+      6. start-stage1 submits 2-GPU or 3-GPU LPT sbatch with --time=36:00:00 and CUDA_VISIBLE_DEVICES binding
+      7. bundle verifies SHA256SUMS (self-excluded), neutral tar owner, and runs full hygiene check
+         (rejecting alias in log or filename!)
+      8. post-cpu-check refuses when W1G-02 RAM preflight fails (rc=2 REFUSED_INSUFFICIENT_RAM)
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+
+SCRIPTS = Path(__file__).resolve().parent
+REPO = SCRIPTS.parent
+BLOCK_DIR = REPO / "docs" / "reviews" / "suyoung_3d_wave1g_10c12c_conv_20261211"
+RUN_SH = BLOCK_DIR / "w1g_run.sh"
+BLOCK_TXT = BLOCK_DIR / "w1g_block.txt"
+MAKER = SCRIPTS / "make_suyoung_3d_wave1g_block.py"
+
+def _build_forbidden_alias_re() -> re.Pattern[str]:
+    # Assembled programmatically so the test suite itself contains zero literal forbidden aliases/paths.
+    toks = [
+        r"C:\\" + "Users",
+        "/" + "home/",
+        "".join(("y", "ong", "hoon")),
+        r"\b" + "".join(("b", "m", "l")) + r"\b",
+        r"\b" + "".join(("i", "b", "b")) + r"\b",
+        r"\b" + "".join(("h", "i", "t", "2")) + r"\b",
+        r"\b" + "".join(("k", "g", "y")) + r"\b",
+        r"\b" + "".join(("g", "a", "b", "i", "a")) + r"\b",
+        r"166\." + r"104\.",
+        r"121\." + r"78\.",
+    ]
+    return re.compile("(" + "|".join(toks) + ")", re.IGNORECASE)
+
+
+FORBIDDEN_ALIAS_RE = _build_forbidden_alias_re()
+
+
+def _write_exec(path: Path, text: str) -> None:
+    path.write_text(text.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+    path.chmod(path.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+
+class TestWave1GDeidentifiedBlock(unittest.TestCase):
+    def test_01_maker_check_sync_and_hygiene_zero_aliases(self):
+        self.assertTrue(MAKER.is_file(), "make_suyoung_3d_wave1g_block.py missing")
+        self.assertTrue(RUN_SH.is_file(), "w1g_run.sh missing")
+        self.assertTrue(BLOCK_TXT.is_file(), "w1g_block.txt missing")
+
+        res = subprocess.run([sys.executable, str(MAKER), "--check"], capture_output=True, text=True)
+        self.assertEqual(res.returncode, 0, f"--check failed:\n{res.stdout}\n{res.stderr}")
+
+        for fp in (MAKER, RUN_SH, BLOCK_TXT):
+            raw = fp.read_bytes()
+            self.assertNotIn(b"\r", raw, f"CR found in {fp.name}")
+            self.assertFalse(raw.startswith(b"\xef\xbb\xbf"), f"BOM found in {fp.name}")
+            txt = raw.decode("utf-8")
+            m = FORBIDDEN_ALIAS_RE.search(txt)
+            self.assertIsNone(m, f"Forbidden alias/path in {fp.name}: {m.group(0) if m else ''}")
+
+    @unittest.skipIf(sys.platform.startswith("win"), "Fake-Slurm bash execution runs on POSIX/WSL")
+    def test_02_fake_slurm_check_vram_start_bundle_and_hygiene(self):
+        with tempfile.TemporaryDirectory(prefix="w1g_fakeslurm_") as td:
+            tmp = Path(td)
+            fbin = tmp / "fbin"
+            fbin.mkdir()
+            run_dir = tmp / "run_w1g"
+            code_root = run_dir / "code"
+            out_dir = run_dir / "out"
+            run_dir.mkdir()
+
+            # Build real code tarball via maker --make-code-tgz and extract into code_root
+            tgz_code = tmp / "w1g_code.tgz"
+            r_mk = subprocess.run([sys.executable, str(MAKER), "--make-code-tgz", str(tgz_code)], capture_output=True, text=True)
+            self.assertEqual(r_mk.returncode, 0, r_mk.stdout + r_mk.stderr)
+            code_root.mkdir(parents=True)
+            with tarfile.open(tgz_code, "r:gz") as tf:
+                # Verify neutral owner 0:0
+                for m in tf.getmembers():
+                    self.assertEqual(m.uid, 0)
+                    self.assertEqual(m.gid, 0)
+                tf.extractall(code_root)
+
+            shutil.copy2(RUN_SH, run_dir / "w1g_run.sh")
+            (run_dir / "w1g_run.sh").chmod(0o755)
+
+            # Fake Slurm & nvidia-smi tools
+            _write_exec(fbin / "sinfo", """#!/bin/bash
+if [ "${FAKE_SINFO_FAIL:-0}" = "1" ]; then exit 1; fi
+echo "rtx3090|up|14-00:00:00|2|idle|0/80/0/80"
+""")
+            _write_exec(fbin / "squeue", """#!/bin/bash
+if [ "${FAKE_SQUEUE_FAIL:-0}" = "1" ]; then exit 1; fi
+if [ "${FAKE_SQUEUE_GARBAGE:-0}" = "1" ]; then echo "corrupted line without count"; exit 0; fi
+if echo "$*" | grep -q -- "-n "; then
+  exit 0
+fi
+echo "${FAKE_SQUEUE_QUOTA:-rtx3090-5 12 gres/gpu:rtx3090=2}"
+""")
+            _write_exec(fbin / "sbatch", f"""#!/bin/bash
+echo "$@" > "{tmp}/sbatch_args.txt"
+cat "${{@: -1}}" > "{tmp}/submitted.sbatch"
+echo "990001"
+""")
+            _write_exec(fbin / "nvidia-smi", """#!/bin/bash
+if [ "${FAKE_NVSMI_LOW_GPU1:-0}" = "1" ]; then
+  echo "0, GPU-aaa, 24576, 22528"
+  echo "1, GPU-bbb, 24576, 6144"
+else
+  echo "0, GPU-aaa, 24576, 22528"
+  echo "1, GPU-bbb, 24576, 22000"
+  echo "2, GPU-ccc, 24576, 21500"
+fi
+""")
+
+            base_env = os.environ.copy()
+            base_env["PATH"] = f"{fbin}:{base_env['PATH']}"
+            base_env["RUN_DIR"] = str(run_dir)
+            base_env["CODE_ROOT"] = str(code_root)
+            base_env["OUT_DIR"] = str(out_dir)
+            base_env["PY_VENV"] = sys.executable
+            base_env["GPU_LANES"] = "2"
+            base_env["ASSIGNED_GPU_IDS"] = "0,1"
+
+            # 1. Clean check passes
+            r1 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "check"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
+            self.assertIn("CHECK_OK", r1.stdout)
+
+            # 2. Malformed squeue fails closed
+            e_badq = dict(base_env, FAKE_SQUEUE_GARBAGE="1")
+            r2 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "check"], env=e_badq, capture_output=True, text=True)
+            self.assertNotEqual(r2.returncode, 0)
+
+            # 3. GPU quota exceeded (4 used + 2 req > 5) fails closed
+            e_gpu = dict(base_env, FAKE_SQUEUE_QUOTA="rtx3090-5 16 gres/gpu:rtx3090=4")
+            r3 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "check"], env=e_gpu, capture_output=True, text=True)
+            self.assertNotEqual(r3.returncode, 0)
+
+            # 4. W1G-06: assigned GPU 1 has 6144 MiB (< 16384 MiB) even though GPU 0 has 22528 MiB -> REFUSED!
+            e_low1 = dict(base_env, FAKE_NVSMI_LOW_GPU1="1")
+            r4 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "check"], env=e_low1, capture_output=True, text=True)
+            self.assertNotEqual(r4.returncode, 0, r4.stdout + r4.stderr)
+            self.assertIn("REFUSED_INSUFFICIENT_VRAM", r4.stdout + r4.stderr)
+
+            # 5. start-stage1 refuses without --confirm-first-author-go
+            r5 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "start-stage1"], env=base_env, capture_output=True, text=True)
+            self.assertNotEqual(r5.returncode, 0)
+
+            # 6. start-stage1 with --confirm-first-author-go generates valid 36h sbatch binding CUDA_VISIBLE_DEVICES
+            r6 = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "start-stage1", "--confirm-first-author-go"],
+                env=base_env, capture_output=True, text=True,
+            )
+            self.assertEqual(r6.returncode, 0, r6.stdout + r6.stderr)
+            sb_txt = (tmp / "submitted.sbatch").read_text(encoding="utf-8")
+            self.assertIn("--time=36:00:00", sb_txt)
+            self.assertIn("--mem=96G", sb_txt)
+            self.assertIn("CUDA_VISIBLE_DEVICES", sb_txt)
+            self.assertIsNone(FORBIDDEN_ALIAS_RE.search(sb_txt))
+
+            # 7. bundle on clean synthetic Stage 1 outputs passes SHA256SUMS + hygiene; alias leak fails closed!
+            out_dir.mkdir(parents=True, exist_ok=True)
+            for arm in ("w1g_m3_mu25_v0025_12c_s101", "w1g_m3_mu25_v0025_10c_s202", "w1g_m3_mu25_v0025_12c_s202"):
+                (out_dir / f"{arm}.json").write_text('{"name":"' + arm + '","physics_result":false}\n', encoding="utf-8", newline="\n")
+            r7 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r7.returncode, 0, r7.stdout + r7.stderr)
+            self.assertIn("BUNDLED_OK", r7.stdout)
+
+            # Inject forbidden alias into a log file -> bundle MUST fail closed!
+            bad_host = "".join(("i", "b", "b")) + "-master"
+            (out_dir / "lane0.log").write_text(f"leaked host {bad_host}\n", encoding="utf-8", newline="\n")
+            r7_bad = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
+            self.assertNotEqual(r7_bad.returncode, 0)
+            (out_dir / "lane0.log").unlink()
+
+            # 8. post-cpu-check refuses when W1G-02 RAM preflight fails (rc=2 REFUSED_INSUFFICIENT_RAM)
+            gib = 1024 ** 3
+            e_lowram = dict(
+                base_env,
+                W1G_OVERRIDE_HOST_AVAIL_BYTES=str(80 * gib),
+                W1G_OVERRIDE_CGROUP_AVAIL_BYTES=str(64 * gib),
+                W1G_OVERRIDE_SLURM_LIMIT_BYTES=str(64 * gib),
+                W1G_OVERRIDE_RSS_BYTES=str(2 * gib),
+                W1G_OVERRIDE_RLIMIT_AS_BYTES=str(50 * gib),
+                W1G_OVERRIDE_VMSIZE_BYTES=str(36 * gib),
+            )
+            r8 = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "post-cpu-check", "12c_layer2"],
+                env=e_lowram, capture_output=True, text=True,
+            )
+            self.assertEqual(r8.returncode, 2, r8.stdout + r8.stderr)
+            self.assertIn("REFUSED_INSUFFICIENT_RAM", r8.stdout + r8.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
