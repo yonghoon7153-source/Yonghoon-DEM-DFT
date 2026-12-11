@@ -1303,10 +1303,13 @@ class TestCoatingStage3B(unittest.TestCase):
         r_fp[aid0]["per_disk_separation"][0]["separation_time"] -= 2.0e-11
         self.assertEqual(s3b.evaluate_stage3b0_suite(r_fp)["verdict"], "3B0_PASS")
 
-        # I3-N01: aggregate registered residual inflated above max(step, cum) MUST fail (3B0_HOLD)
+        # I3-N01: aggregate registered residual differing from max(step, cum) in EITHER direction MUST fail (3B0_HOLD)
         r_n01 = copy.deepcopy(r0)
         r_n01[aid0]["ledger_summary"]["max_registered_identity_rel_residual"] = 9.0e-13
         self.assertEqual(s3b.evaluate_stage3b0_suite(r_n01)["verdict"], "3B0_HOLD")
+        r_n01_lo = copy.deepcopy(r0)
+        r_n01_lo[aid0]["ledger_summary"]["max_registered_step_identity_rel_residual"] = 8.0e-16
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_n01_lo)["verdict"], "3B0_HOLD")
 
         # I3-N02: min_am_jn_node_raw contradicting min_am_jn_node MUST fail (3B0_HOLD)
         r_n02 = copy.deepcopy(r0)

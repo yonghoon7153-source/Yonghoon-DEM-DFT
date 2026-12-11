@@ -64,6 +64,9 @@ STAGE3B1_REGISTRATION = "coating_stage3b1_7disk_wad_sweep_20261210_v2_3"
 STAGE3B1_STUDY_SCOPE = "STAGE3B1_7DISK_CLUSTER_WAD_SWEEP_V2_3"
 SE_SE_NORMAL_MODE_STAGE3B = "com_centerline"
 BOUNDARY_EPS = 1e-12
+# IM-02: tight IEEE-754 accumulation rounding tolerance covering max measured 7-arm sequential
+# sim_time += dt_ph drift (1.17027e-11) with >85x margin while rejecting any sub-step shift > 1e-9.
+TIME_STEP_FP_TOL = 1e-9
 DIAG_SAMPLE_STRIDE_STEPS = 25
 
 LOCKED_STAGE3A_SHA256 = "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2"
@@ -111,9 +114,11 @@ def _safe_dict(val: Any) -> dict[str, Any]:
 def _safe_finite_float(val: Any) -> float | None:
     if isinstance(val, bool) or val is None:
         return None
+    if not isinstance(val, (int, float, np.integer, np.floating)):
+        return None
     try:
         fv = float(val)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     return fv if math.isfinite(fv) else None
 
@@ -121,11 +126,13 @@ def _safe_finite_float(val: Any) -> float | None:
 def _safe_exact_int(val: Any) -> int | None:
     if isinstance(val, bool) or val is None:
         return None
-    if isinstance(val, int):
-        return val
+    if isinstance(val, (int, np.integer)):
+        return int(val)
+    if not isinstance(val, (float, np.floating)):
+        return None
     try:
         fv = float(val)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     if not math.isfinite(fv) or not fv.is_integer():
         return None
@@ -1405,7 +1412,10 @@ def _run_multifield_7disk_core(
                     )
                     act_coh_n = coh_contacted & (coh_ap > 0.0) & (delta_c_next > 0.0) & (coh_dmg < 1.0)
                     active_coh_particles_max = max(active_coh_particles_max, int(np.count_nonzero(act_coh_n)))
-                    # IM-07 (v2.3 primary): trapezoidal work using actual P2G traction path cm._bilinear_traction_only
+                    # IM-07 (v2.3.2 ratified IM07-Q1): vector-displacement trapezoidal work using P2G traction law
+                    # cm._bilinear_traction_only (end-of-step force reconstructed at updated state before exit isolation;
+                    # 0.0 discrepancy vs next step's actual f_coh_applied on shared transitions; differs from 3A scalar
+                    # d_delta integral by normal-vector curvature term)
                     if f_coh_applied is not None:
                         f_coh_next_applied = np.zeros_like(x)
                         if np.any(act_coh_n) and (not _disable_p2g_coh_force_for_test):
@@ -1822,8 +1832,8 @@ def _run_multifield_7disk_core(
     adhesion_summary = {
         "enabled": bool(use_coh),
         "cohesive_force_transfer": "p2g_weak_form",
-        "coh_work_formula": "v22_registered_left_endpoint_p2g_applied",
-        "im07_status": "OPEN_PENDING_FIRST_AUTHOR_RERATIFICATION_IM07_Q1",
+        "coh_work_formula": "v232_ratified_vector_trapezoidal_p2g_applied",
+        "im07_status": "RATIFIED_IM07_Q1_VECTOR_TRAPEZOIDAL_20261211",
         "w_ad": w_ad_val,
         "w_star": float(w_star),
         "sigma_c": sigma_c_val,
@@ -1838,17 +1848,19 @@ def _run_multifield_7disk_core(
         "max_E_coh": float(max_e_coh),
         "cum_D_coh": float(cum_d_coh),
         "cum_D_coh_per_disk": [float(v) for v in cum_d_coh_per_disk],
-        "cum_w_coh_open": float(cum_w_coh_open_disp),
-        "cum_w_coh_open_registered_v22": float(cum_w_coh_open_disp),
+        "cum_w_coh_open": float(cum_w_coh_open_trap),
+        "cum_w_coh_open_trap_ratified": float(cum_w_coh_open_trap),
         "cum_w_coh_open_trap_proposed": float(cum_w_coh_open_trap),
+        "cum_w_coh_open_registered_v22": float(cum_w_coh_open_disp),
         "cum_w_coh_open_mid_vel_diag": float(cum_w_coh_open_ke),
         "cum_w_coh_open_disp": float(cum_w_coh_open_disp),
         "cum_w_coh_open_trap": float(cum_w_coh_open_trap),
         "cum_w_coh_open_ke": float(cum_w_coh_open_ke),
         "cum_e_coh_exit": float(cum_e_coh_exit),
-        "coh_work_balance_rel_err": float(err_disp),
-        "coh_work_balance_registered_v22_rel_err": float(err_disp),
+        "coh_work_balance_rel_err": float(err_trap),
+        "coh_work_balance_trap_ratified_rel_err": float(err_trap),
         "coh_work_balance_trap_proposed_rel_err": float(err_trap),
+        "coh_work_balance_registered_v22_rel_err": float(err_disp),
         "coh_work_balance_mid_vel_diag_rel_err": float(err_ke),
         "coh_work_balance_disp_rel_err": float(err_disp),
         "coh_work_balance_trap_rel_err": float(err_trap),
@@ -2227,10 +2239,13 @@ def _verify_finite_gl(ls: Any, *, w_ad_expected: float = 0.0) -> dict[str, Any]:
             errs.append(f"{rk}_negative")
         elif rv > 1e-12:
             errs.append(f"{rk}_gt_1e-12")
-    if vals["max_registered_identity_rel_residual"] + 1e-15 < max(
+    # I3-N01: strict bidirectional equality between aggregate registered residual and max(step, cum)
+    exp_reg_max = max(
         vals["max_registered_step_identity_rel_residual"],
         vals["max_registered_cum_identity_rel_residual"],
-    ):
+    )
+    reg_agg = vals["max_registered_identity_rel_residual"]
+    if abs(reg_agg - exp_reg_max) > 1e-12 * max(abs(reg_agg), abs(exp_reg_max)):
         errs.append("max_registered_identity_rel_residual_inconsistent_with_step_cum")
     if vals["cum_D_xfer"] < -1e-10 * e_ref:
         errs.append("cum_D_xfer_negative")
@@ -2301,7 +2316,7 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
     if steps_v is None or steps_v != int(sp["planned_steps"]):
         errs.append(f"steps_done:{r.get('steps_done')}!={sp['planned_steps']}")
     sim_t = _safe_finite_float(r.get("sim_time"))
-    if sim_t is None or abs(sim_t - T_TOTAL_STAGE3B) > 1e-5:
+    if sim_t is None or abs(sim_t - T_TOTAL_STAGE3B) > TIME_STEP_FP_TOL:
         errs.append(f"sim_time_mismatch:{r.get('sim_time')}")
     tail_n = _safe_exact_int(r.get("tail_window_steps"))
     if tail_n is None or tail_n < 1:
@@ -2348,6 +2363,15 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
         errs.append("min_j_bn_invalid")
     amjn_v = _safe_finite_float(r.get("min_am_jn_node"))
     amjn_ok = (amjn_v is not None) and (amjn_v >= 0.0)
+    # I3-N02: if producer duplicate alias min_am_jn_node_raw is present, enforce strict equality with min_am_jn_node
+    if "min_am_jn_node_raw" in r:
+        amjn_raw_v = _safe_finite_float(r.get("min_am_jn_node_raw"))
+        if (
+            amjn_raw_v is None
+            or amjn_raw_v < 0.0
+            or (amjn_v is not None and abs(amjn_raw_v - amjn_v) > 1e-12 * max(abs(amjn_raw_v), abs(amjn_v)))
+        ):
+            amjn_ok = False
     if not amjn_ok:
         errs.append("min_am_jn_node_invalid")
 
@@ -2415,7 +2439,12 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                         errs.append(f"exited_disk_{dk}_step_out_of_phase_bounds")
                     else:
                         t_exp_e = _expected_time_for_step(ex_ph, ex_st)
-                        if ex_tm is None or ex_tm < t_lo - 1e-5 or ex_tm > t_hi + 1e-5 or abs(ex_tm - t_exp_e) > max(1e-5, 0.25 * dt_ph_e):
+                        if (
+                            ex_tm is None
+                            or ex_tm < t_lo - TIME_STEP_FP_TOL
+                            or ex_tm > t_hi + TIME_STEP_FP_TOL
+                            or abs(ex_tm - t_exp_e) > TIME_STEP_FP_TOL
+                        ):
                             errs.append(f"exited_disk_{dk}_time_mismatch_for_step")
                 kt = _safe_finite_float(ed.get("ke_trans_d"))
                 ka = _safe_finite_float(ed.get("ke_affine_d"))
@@ -2464,7 +2493,12 @@ def _verify_arm_spec_and_ledger(r: Any, sp: dict[str, Any], *, require_tcoh_20: 
                             errs.append(f"per_disk_separation_{d}_step_out_of_phase_bounds")
                         else:
                             t_exp_s = _expected_time_for_step(s_ph, s_st)
-                            if s_tm is None or s_tm < t_lo - 1e-5 or s_tm > t_hi + 1e-5 or abs(s_tm - t_exp_s) > max(1e-5, 0.25 * dt_ph_s):
+                            if (
+                                s_tm is None
+                                or s_tm < t_lo - TIME_STEP_FP_TOL
+                                or s_tm > t_hi + TIME_STEP_FP_TOL
+                                or abs(s_tm - t_exp_s) > TIME_STEP_FP_TOL
+                            ):
                                 errs.append(f"per_disk_separation_{d}_time_mismatch_for_step")
                     if s_ke is None or s_ke < 0.0 or not cv_ok:
                         errs.append(f"per_disk_separation_{d}_kinematics_invalid")
@@ -2646,6 +2680,67 @@ def evaluate_stage3b0_suite(arm_results: dict[str, dict[str, Any]]) -> dict[str,
             },
         },
     })
+
+
+def verify_stage3b0_summary_consistency(summary: Any, recomputed: Any) -> dict[str, Any]:
+    """IM-05 strict summary validator for verified_complete bundle export (blocks contradictory flags/gates)."""
+    errs: list[str] = []
+    if not isinstance(summary, dict):
+        return {"pass": False, "errors": ["summary_not_dict"]}
+    if not isinstance(recomputed, dict):
+        return {"pass": False, "errors": ["recomputed_not_dict"]}
+
+    if summary.get("registration") != STAGE3B0_REGISTRATION or summary.get("registration") != recomputed.get("registration"):
+        errs.append("registration_mismatch")
+    if summary.get("label") != LABEL or summary.get("label") != recomputed.get("label"):
+        errs.append("label_mismatch")
+    if summary.get("study_scope") != STAGE3B0_STUDY_SCOPE or summary.get("study_scope") != recomputed.get("study_scope"):
+        errs.append("study_scope_mismatch")
+    if summary.get("design_decision_note") != DESIGN_DECISION_NOTE or summary.get("design_decision_note") != recomputed.get("design_decision_note"):
+        errs.append("design_decision_note_mismatch")
+
+    for fk in ("physics_result", "stage3_go", "three_dimensional_go"):
+        if summary.get(fk) is not False:
+            errs.append(f"scope_flag_{fk}_not_false")
+        if recomputed.get(fk) is not False:
+            errs.append(f"recomputed_flag_{fk}_not_false")
+
+    sv = summary.get("verdict")
+    rv = recomputed.get("verdict")
+    if (not isinstance(sv, str)) or (sv not in ("3B0_PASS", "3B0_HOLD")) or (sv != rv):
+        errs.append("verdict_mismatch")
+
+    req_gates = {"G3B0-L", "G3B0-NEG", "G3B0-C"}
+    sg = summary.get("gates")
+    rg = recomputed.get("gates")
+    if (not isinstance(sg, dict)) or (set(sg.keys()) != req_gates):
+        errs.append("summary_gates_invalid")
+    elif (not isinstance(rg, dict)) or (set(rg.keys()) != req_gates):
+        errs.append("recomputed_gates_invalid")
+    else:
+        for gk in sorted(req_gates):
+            if type(sg[gk]) is not bool:
+                errs.append(f"summary_gate_{gk}_not_bool")
+            elif type(rg[gk]) is not bool or sg[gk] is not rg[gk]:
+                errs.append(f"gate_{gk}_mismatch")
+        if rg.get("G3B0-L") is not True:
+            errs.append("recomputed_G3B0_L_not_true")
+        if isinstance(sv, str) and all(type(sg[k]) is bool for k in req_gates):
+            if (sv == "3B0_PASS") != all(sg.values()):
+                errs.append("verdict_contradicts_gates")
+
+    if "arm_statuses" in summary:
+        ast = summary.get("arm_statuses")
+        req_ids = {sp["arm_id"] for sp in build_stage3b0_specs()}
+        if (not isinstance(ast, dict)) or (set(ast.keys()) != req_ids):
+            errs.append("arm_statuses_keys_mismatch")
+        else:
+            for aid in sorted(req_ids):
+                st_v = ast.get(aid)
+                if (not isinstance(st_v, str)) or (st_v not in VALID_3B_COMPLETE_STATUSES):
+                    errs.append(f"arm_status_{aid}_invalid")
+
+    return {"pass": bool(not errs), "errors": errs, "verdict": rv if not errs else None}
 
 
 def evaluate_stage3b1_suite(
@@ -3035,6 +3130,42 @@ def main(argv: list[str] | None = None) -> int:
 
     got_3a = hashlib.sha256((REPO / "scripts/coating_mpm_stage3a.py").read_bytes()).hexdigest()
     if got_3a != LOCKED_STAGE3A_SHA256:
+        # IM-03: never leave a stale PASS summary on disk if lock verification fails during --run-3b0 / --run-3b1
+        if (args.run_3b0 or args.run_3b1) and args.out is not None:
+            args.out.mkdir(parents=True, exist_ok=True)
+            if args.run_3b0:
+                _atomic_write_json(args.out / "stage3b0_summary.json", {
+                    "registration": STAGE3B0_REGISTRATION,
+                    "label": LABEL,
+                    "study_scope": STAGE3B0_STUDY_SCOPE,
+                    "physics_result": False,
+                    "stage3_go": False,
+                    "three_dimensional_go": False,
+                    "design_decision_note": DESIGN_DECISION_NOTE,
+                    "verdict": "3B0_HOLD",
+                    "reason": "LOCKED_STAGE3A_SHA256_MISMATCH",
+                    "gates": {"G3B0-L": False, "G3B0-NEG": False, "G3B0-C": False},
+                    "wall_s": 0.0,
+                })
+            if args.run_3b1:
+                _atomic_write_json(args.out / "stage3b1_summary.json", {
+                    "registration": STAGE3B1_REGISTRATION,
+                    "label": LABEL,
+                    "study_scope": STAGE3B1_STUDY_SCOPE,
+                    "physics_result": False,
+                    "stage3_go": False,
+                    "three_dimensional_go": False,
+                    "design_decision_note": DESIGN_DECISION_NOTE,
+                    "verdict": "3B1_HOLD",
+                    "reason": "LOCKED_STAGE3A_SHA256_MISMATCH",
+                    "gates": {"G3B0-PREREQ": False, "G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
+                    "wall_s": 0.0,
+                })
+            print(
+                f"STOP locked coating_mpm_stage3a.py sha256 mismatch: {got_3a} != {LOCKED_STAGE3A_SHA256}",
+                file=sys.stderr,
+            )
+            return 2
         raise RuntimeError(f"Locked coating_mpm_stage3a.py sha256 mismatch: {got_3a} != {LOCKED_STAGE3A_SHA256}")
 
     if args.check_3b0:
@@ -3130,35 +3261,35 @@ def main(argv: list[str] | None = None) -> int:
             print(f"STAGE3B0_DONE verdict=3B0_HOLD reason={hold_s['reason']}", flush=True)
             return 2
 
-    # --run-3b1 (IM-06: require verified 3B0_PASS before launching any 3B-1 workers)
+    # --run-3b1 (IM-06 & IM-03: require verified 3B0_PASS inside try/except so any prereq exception overwrites stale PASS)
     out_s = args.out / "stage3b1_summary.json"
-    base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
-    if not args.evaluate_only:
-        ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
-        if ev_pre_3b0.get("verdict") != "3B0_PASS":
-            hold_pre = {
-                "registration": STAGE3B1_REGISTRATION,
-                "label": LABEL,
-                "study_scope": STAGE3B1_STUDY_SCOPE,
-                "physics_result": False,
-                "stage3_go": False,
-                "three_dimensional_go": False,
-                "design_decision_note": DESIGN_DECISION_NOTE,
-                "verdict": "3B1_HOLD",
-                "reason": "PREREQ_3B0_HOLD",
-                "gates": {"G3B0-PREREQ": False, "G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
-                "prereq_3b0_verdict": ev_pre_3b0.get("verdict"),
-                "prereq_3b0_gates": ev_pre_3b0.get("gates"),
-                "wall_s": round(time.perf_counter() - t0, 2),
-            }
-            _atomic_write_json(out_s, hold_pre)
-            print(
-                f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
-                f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",
-                file=sys.stderr,
-            )
-            return 2
     try:
+        base_3b0 = _load_arm_receipts(args.base_3b0_dir, "S3B0_") if args.base_3b0_dir else {}
+        if not args.evaluate_only:
+            ev_pre_3b0 = evaluate_stage3b0_suite(base_3b0)
+            if ev_pre_3b0.get("verdict") != "3B0_PASS":
+                hold_pre = {
+                    "registration": STAGE3B1_REGISTRATION,
+                    "label": LABEL,
+                    "study_scope": STAGE3B1_STUDY_SCOPE,
+                    "physics_result": False,
+                    "stage3_go": False,
+                    "three_dimensional_go": False,
+                    "design_decision_note": DESIGN_DECISION_NOTE,
+                    "verdict": "3B1_HOLD",
+                    "reason": "PREREQ_3B0_HOLD",
+                    "gates": {"G3B0-PREREQ": False, "G3B1-LEDGER": False, "G3B1-SIGMA": False, "G3B1-DT36": False, "G3B1-MONO": False},
+                    "prereq_3b0_verdict": ev_pre_3b0.get("verdict"),
+                    "prereq_3b0_gates": ev_pre_3b0.get("gates"),
+                    "wall_s": round(time.perf_counter() - t0, 2),
+                }
+                _atomic_write_json(out_s, hold_pre)
+                print(
+                    f"STOP Stage 3B-1 launch refused: prerequisite Stage 3B-0 verdict={ev_pre_3b0.get('verdict')} "
+                    f"(gates={ev_pre_3b0.get('gates')}; pass --base-3b0-dir with verified 3B0_PASS receipts)",
+                    file=sys.stderr,
+                )
+                return 2
         specs = build_stage3b1_specs(limit_s=args.limit_s)
         if args.evaluate_only:
             receipts = _load_arm_receipts(args.out, "S3B1_")

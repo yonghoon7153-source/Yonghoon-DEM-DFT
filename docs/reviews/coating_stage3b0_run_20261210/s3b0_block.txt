@@ -46,7 +46,7 @@ export BLIS_NUM_THREADS=1
 EXPECTED_ARMS="S3B0_C36_MU50_DT36H_S202 S3B0_C36_MU50_DT36_S202 S3B0_C36_MU50_DT36_S101 S3B0_C24_MU50_DT24H_S202 S3B0_C24_MU50_DT36_S202 S3B0_C24_MU50_DT24_S202 S3B0_C18_MU50_DT36_S202"
 
 PINNED_SHA256="
-3c55c30495ccaf49cf6a95d4c348d7b14520866b222f948dac19796968f56cbb  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
+43fbf80ab94186aa9c76ae979e6153e4156df042d5776785837d897fd39b450c  docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md
 4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b  docs/reviews/suyoung_floor_contact_20261123/material_floor.py
 d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
 95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297  docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
@@ -56,13 +56,13 @@ b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coatin
 d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
-167c58b565deee76dc4dada45782a3b9121348860497c1bcf5799ce882ab6815  scripts/coating_mpm_stage3b.py
+b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
-e2e00695d5a6cdd3c4f77843c33b9ecead279779480358cce3527ec5ce133fc6  scripts/test_coating_mpm_stage3b.py
+d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6  scripts/test_coating_mpm_stage3b.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
@@ -497,7 +497,7 @@ do_bundle() {
         return 2
     fi
 
-    # IM-05: full content & summary consistency check before archiving (blocks truncated/damaged receipts & false PASS)
+    # IM-05: full content, scope-flag & 3-gate summary consistency check before archiving
     local content_chk recomp_verdict
     content_chk="$("$PY_VENV" -c '
 import json, sys
@@ -508,11 +508,8 @@ root = Path(sys.argv[2])
 recs = s3b._load_arm_receipts(root, "S3B0_")
 ev = s3b.evaluate_stage3b0_suite(recs)
 summ = json.loads((root / "stage3b0_summary.json").read_text(encoding="utf-8"))
-sv = summ.get("verdict")
-rv = ev.get("verdict")
-g_l = ev.get("gates", {}).get("G3B0-L") is True
-ok = isinstance(sv, str) and (sv in ("3B0_PASS", "3B0_HOLD")) and (sv == rv) and g_l
-print(("OK:" + str(rv)) if ok else ("BAD:" + str(rv) + ":summ=" + str(sv) + ":g3b0l=" + str(g_l)))
+chk = s3b.verify_stage3b0_summary_consistency(summ, ev)
+print(("OK:" + str(chk["verdict"])) if chk.get("pass") is True else ("BAD:" + ",".join(chk.get("errors", []))))
 ' "$CODE_ROOT/scripts" "$stage" 2>/dev/null || echo "BAD:validator_error")"
     case "$content_chk" in
         OK:3B0_PASS|OK:3B0_HOLD)
@@ -601,8 +598,8 @@ root = Path(sys.argv[2])
 recs = s3b._load_arm_receipts(root, "S3B0_")
 ev = s3b.evaluate_stage3b0_suite(recs)
 summ = json.loads((root / "stage3b0_summary.json").read_text(encoding="utf-8"))
-ok = isinstance(summ.get("verdict"), str) and (summ.get("verdict") == ev.get("verdict")) and (ev.get("gates", {}).get("G3B0-L") is True)
-print("OK" if ok else "BAD")
+chk = s3b.verify_stage3b0_summary_consistency(summ, ev)
+print("OK" if chk.get("pass") is True else "BAD")
 ' "$CODE_ROOT/scripts" "$vdir" 2>/dev/null || echo "BAD")"
     if [ "$vcnt" -eq 10 ] && [ "$vid_ok" = "OK" ] && [ "$post_chk" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
         :
@@ -731,4 +728,4 @@ case "$cmd" in
         ;;
 esac
 S3B0_RUN_EOF
-if [ "$(md5sum < ~/coating_stage3b0_run_20261210/s3b0_run.sh | cut -c1-32)" = 296b52cc46ce7952100b4293190a27eb ]; then chmod +x ~/coating_stage3b0_run_20261210/s3b0_run.sh && bash ~/coating_stage3b0_run_20261210/s3b0_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_stage3b0_run_20261210/s3b0_run.sh | cut -c1-32)" = f0572f8de71a3f28ab951668da307f52 ]; then chmod +x ~/coating_stage3b0_run_20261210/s3b0_run.sh && bash ~/coating_stage3b0_run_20261210/s3b0_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
