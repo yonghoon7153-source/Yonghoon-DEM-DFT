@@ -1,0 +1,1178 @@
+[
+  {
+    "group": "orbits",
+    "label": "정규형 = 군 안 최소",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "RuntimeError"
+  },
+  {
+    "group": "orbits",
+    "label": "Burnside 음이온 인수",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "RuntimeError"
+  },
+  {
+    "group": "orbits",
+    "label": "Burnside ↔ 전수 대조",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "8c 이분 거부 (가)",
+    "red": true,
+    "summary": "selftest: 35/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "문법 = 첫 · 둘째 껍질",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "RuntimeError"
+  },
+  {
+    "group": "orbits",
+    "label": "N_cap 문턱",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "탈출 = 둘째 껍질만 (넷째 뺌)",
+    "red": true,
+    "summary": "selftest: 35/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "심기 결정 없음 → 멈춤",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "자리 고정 군 = S 부격자 보존",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "KeyError"
+  },
+  {
+    "group": "orbits",
+    "label": "fcc 길이 검사",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "공공 자리 검사 (중복 · 도펀트 자리)",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "Cu/I 탈출 규칙 없음 → 멈춤",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "문법 없는 묶음 → 멈춤",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "E2 동점 → 거리 합",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "E2 동점 → 궤도 ID 순",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "E3 (다) 동점 → 거리 합",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "orbits",
+    "label": "E3 (다) 동점 → 끝 궤도 ID 순",
+    "red": true,
+    "summary": "selftest: 36/37",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "없는 값은 None (0 금지)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "ok 값 유한",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "단위 같음",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "개수 = 양의 정수",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "평균 = ok 만",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "문턱 = ok 만 (or 0 함정)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "결정 선택지",
+    "red": true,
+    "summary": "selftest: 93/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "여러 칸 결정 (D06 · D07)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "빈 문자열 = 빈 칸",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "안 고른 결정 → 봉인 거부",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "PP 해시 = 10-09",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "MP 스냅숏 계 빠짐",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "MP 창 0.10",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "카드 파일 해시",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "결정 active",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "필수 칸 id_migration_note",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "이미 봉인 → 다시 봉인 거부",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "해시에서 seal 뺌",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "ReadoutRefused"
+  },
+  {
+    "group": "screen",
+    "label": "봉인 해시 다시 셈",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "결과 해시 = 봉인",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "봉인 없는 판독 거부",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "봉인 뒤 칸 고침 거부",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "도펀트 변위 > 1.0 Å",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "빈 8c 앞뒤 비교",
+    "red": true,
+    "summary": "selftest: 91/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "한 자리 원자 둘",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "원자 수 = 자리표",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "자리 검사 → 에너지 표지",
+    "red": true,
+    "summary": "selftest: 92/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "국소 집합 선택지",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "낮은 상태 = 둘 다 ok",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "탈출 최저 홉 = ok 만",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E1_corr 부호 (− P²V₀/2B)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E1_corr B₀ 없음 → 정의 안 됨",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "E1 이긴 상만 (G0 ⑤)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E1 묶음당 (÷ N_dop)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "D16 cstar",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "C* = ok 만",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "KeyError"
+  },
+  {
+    "group": "screen",
+    "label": "E2 > 0 → 검색 불완전",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "k_V 0 → E2 정의 안 됨",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E2 C* 값 없음",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "E2 공공마다 한 번",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E2 값 없는 풀어낸 상태",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E2 재구성 상태 뺌",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "봉우리 = 양옆보다 높음 (and)",
+    "red": true,
+    "summary": "selftest: 92/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "같은 값 꼭대기 묶기",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "미수렴 NEB → failed",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "수렴 여부 필수",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "구경꾼 0.8 Å",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "봉우리 ≠ 1 (0 도)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "KRA = E‡ − ½(E_i + E_f)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "비대칭 D05",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "탈출 최소 값 없음 → failed",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "탈출 최소 표지 합침",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E_eff = max",
+    "red": true,
+    "summary": "selftest: 92/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "E_eff 열쇠 ok 만",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "금속 지킴 = SCF 먼저",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "KeyError"
+  },
+  {
+    "group": "screen",
+    "label": "gap = max(0, ·)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "nscf 판독 무효 → failed",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ① 기준 = UMA C*",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ① D06 ref",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ① 문턱",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ② 힘 문턱",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ③ 부호",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ④ 차",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ④ 부호",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ⑤ 절대 차",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ⑤ 순서",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 ⑥ 탈출",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G0 = 여섯 다 True",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G1 = G0 통과 뒤",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G1 metallic → 통과 쪽",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G1 문턱 +0.10",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G1 닫힘 = 둘 다",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "1 단계 = 사용자 결정",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G2 D09",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G2 층 3",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "IndexError"
+  },
+  {
+    "group": "screen",
+    "label": "G2 Se 양성 대조",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G3 |P|",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G3 ‖σ_dev‖",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G4 E2 0.05",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G4 ΔE3 0.04",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G4 판정 불가 목록",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "순위 G0 거부",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "순위 G1 연동",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "순위 보류 (E_eff ok 아님)",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "상태 못 고름 → 보류",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "screen",
+    "label": "자리 미정 0.10",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "동점 → k_V 먼저",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "동점 창 0.05",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "G2 층 3 순위 밖",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "IndexError"
+  },
+  {
+    "group": "screen",
+    "label": "등전자 순위 밖",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "IndexError"
+  },
+  {
+    "group": "screen",
+    "label": "2 단계 K = 5",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "이완 수렴 = 힘",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "응력 없음 = None (0 아님)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "B₀ 7 점",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "B₀ 최저가 끝점",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "NEB 결정 D01–D03",
+    "red": true,
+    "summary": "selftest: 94/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "NEB 상 수 D01",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "NEB CI 켬 (staged)",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "screen",
+    "label": "NEB 끝점 원자 순서",
+    "red": true,
+    "summary": "selftest: 95/96",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "LP 수지 (rank)",
+    "red": true,
+    "summary": "selftest: 32/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "LP α ≥ 0",
+    "red": true,
+    "summary": "selftest: 27/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "LP 에너지 숫자",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "dissolution",
+    "label": "LP 최저",
+    "red": true,
+    "summary": "selftest: 31/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "LP 동점 기록",
+    "red": true,
+    "summary": "selftest: 33/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "LP 대상 밖 원소 상 뺌",
+    "red": true,
+    "summary": "selftest: 33/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "껍질 후보 자르기 없음",
+    "red": true,
+    "summary": "selftest: 33/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "껍질 후보 '창 밖 최저' 안 넣음",
+    "red": true,
+    "summary": "selftest: 32/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "관측 최저 늘 넣음",
+    "red": true,
+    "summary": "selftest: 31/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "창 None 거부",
+    "red": true,
+    "summary": "crash rc=1",
+    "rc": 1,
+    "exception_type": "TypeError"
+  },
+  {
+    "group": "dissolution",
+    "label": "부분계 = 원소 하나부터",
+    "red": true,
+    "summary": "selftest: 33/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "dissolution",
+    "label": "shell-fetch 실패 기록",
+    "red": true,
+    "summary": "selftest: 33/34",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "중성 tot_charge 0",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "nscf 고정 점유",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "nbnd = nelec/2·1.35 + 8",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "홀수 전자 거부",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "z_valence 없음 거부",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "PP 가 pool 에 없음",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "GBRV 이름 꼴",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "모르는 단계 거부",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "nscf 4×4×4",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "scf 띠 찍기 (verbosity high)",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "NEB 마지막 상 필수",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "NEB 끝점 원자 순서",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "NEB 끝점 셀 같음",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "NEB 끝점 같음 (0.5 Å)",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "NEB 상 수 ≥ 3",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "CI 체크포인트 (.path)",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "CI scheme auto",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "relaxed_rows 수렴만",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  },
+  {
+    "group": "neb",
+    "label": "relaxed_rows 원자 목록",
+    "red": true,
+    "summary": "rc=1",
+    "rc": 1,
+    "exception_type": null
+  }
+]

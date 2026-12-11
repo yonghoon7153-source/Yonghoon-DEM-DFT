@@ -1,0 +1,33 @@
+{
+  "reviewer": "Codex",
+  "commit": "9679adb0f0935b9a6d21392432799cd487720d83",
+  "branch": "agy/evac-2026-12-09",
+  "production_runs": 0,
+  "baseline": {
+    "orbits": "37/37",
+    "screen": "96/96",
+    "dissolution": "34/34",
+    "qe_input": "126/126",
+    "mutation_harness": "18/18"
+  },
+  "mutation_groups": {
+    "orbits": 17,
+    "screen": 99,
+    "dissolution": 12,
+    "neb": 19
+  },
+  "mutations_red": 147,
+  "mutations_with_traceback": 18,
+  "manifest_check_rc": 2,
+  "manifest_missing_fields": 30,
+  "source_sha256": {
+    "tools/doping/li2s_orbits.py": "acf693faa3ca84a2c4bc7eab376e3528d816fa1aebbc35e46f96a6fa5836597f",
+    "tools/doping/li2s_screen.py": "42b76de73922e72521a38f3332ac84d8724cd889ca566f92e35e6ef06ec6abca",
+    "tools/doping/li2s_doping_mutations.py": "8a3803eddac9264afa3ba648e3748a9d72181793925e1be31012fe6de84041d2",
+    "tools/cascade/dissolution_energy.py": "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa",
+    "tools/sei/build_neb_inputs.py": "ff922f174c271b458a0677cec825753e78e4fa89aaa7a17e605e868f7b836627",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "67c2c8799fd8d7496e95869d68787a32942224d465e522b748394cb0e2fb5b1e",
+    "db/governance/decisions.json": "344832b2c8c345ea477897be27b015132db5c2096aed5540044f84310246c7e0",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "86c476218bed2b5f97fec670ab543b392e7046256f7c339d2a987944c3dd6e8e"
+  }
+}

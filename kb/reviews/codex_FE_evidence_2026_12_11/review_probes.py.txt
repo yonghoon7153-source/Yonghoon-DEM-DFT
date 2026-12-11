@@ -1,0 +1,98 @@
+"""Independent synthetic FE checks. Run from the pinned repository root. No production solver."""
+from pathlib import Path
+import copy, io, json, os, subprocess, sys, tempfile
+from contextlib import redirect_stdout
+from itertools import combinations
+import numpy as np
+repo = Path.cwd()
+sys.path.insert(0, str(repo / "tools/doping"))
+import li2s_orbits as O
+import li2s_screen as S
+from ase.eos import birchmurnaghan
+manifest = json.loads((repo / "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json").read_text(encoding="utf-8"))
+decision = S.decisions_from_manifest(manifest)
+result = {}
+def emit(k, **fields):
+    result[k] = fields
+def cli(args):
+    return subprocess.run([sys.executable, "tools/doping/li2s_screen.py", *map(str,args)], capture_output=True, encoding="utf8")
+raw = S._g0_fixture()
+del raw["rel_energy_groups"]["Zr"]
+raw["forces"] = raw["forces"][-1:]
+for member in raw["rel_energy_groups"]["CuI"]:
+    member["dft"]["unit"] = "eV/atom"
+g0 = S.gate_g0(raw, decision)
+emit("G0_subset_wrong_DFT_unit", passed=g0["pass"],groups=list(g0["criteria"]["1"]["mae_per_group"]), structures=g0["criteria"]["2"]["n_structures"])
+bad = S._filled_fixture(manifest)
+for d in bad["open_decisions"]:
+    if d["id"] == "D07": d["chosen"] = "norm=component;structures=forward;local=union;aggregate=pooled"
+bad["open_decisions"] = [d for d in bad["open_decisions"] if d["id"] != "D13"]
+bad["thresholds"]["G0_1_rel_mae"]["value"] = 8.
+sealed = S.seal_manifest(bad)
+emit("seal_nonratified", accepted=bool(S.verify_sealed(sealed)), missing_D13=True, stored_threshold=bad["thresholds"]["G0_1_rel_mae"]["value"], executable_threshold=S.THRESH["G0_1_rel_mae"][0])
+config={"energy":S.ok(0,"eV/cell"),"orbit_id":"same-id"}
+pick=S.pick_cstar([config,config])
+emit("duplicate_orbit", first=pick["cstar"]["orbit_id"],second=pick["second"]["orbit_id"])
+cell, big=O.Cell(3), O.Cell(4)
+fam=O.Family(cell,"8c",3)
+atoms, smap=O.build_atoms(fam,(),(1,2,4),5.7,"Zr")
+syms=atoms.get_chemical_symbols()
+a,b=syms.index("Li"), syms.index("S")
+pos=atoms.positions.copy()
+pos[[a,b]]=pos[[b,a]]
+sc=S.site_check(pos,cell,5.7,smap,[syms.index("Zr")])
+emit("host_antisite", reconstructed=sc["reconstructed"], reassigned=len(sc["reassigned_atoms"]), energy_status=S.apply_site_check(S.ok(0,"eV/cell"),sc)["status"])
+emb=[]
+for triple in [(1,2,4),(12,15,21)]:
+    fb, xb, vb, _=O.embed(fam,(),triple,big,beyond="vector")
+    d2=sorted(int(big.d2(big.Li[i],big.Li[[j]])[0]) for i,j in combinations(vb,2))
+    emb.append({"small":fam.orbit_id((),triple), "large":fb.orbit_id(xb,vb), "pair_sq":d2})
+emit("G4_embeddings", cases=emb)
+def pkt(e):
+    return {"E2":S.ok(0.0,"eV"),"E3_escape_min":S.undefined("no first-shell vacancy","eV"),"E3_far_KRA":S.ok(e,"eV")}
+g4=S.gate_g4(pkt(.2),pkt(.3),decision)
+emit("G4_without_escape", far=g4["exceeded"]["far_KRA"], redo=g4["redo_at_444"])
+profile=S.neb_profile([0.,.4,0.],True)
+emit("NEB_without_images",status=profile["escape"]["status"],spectator_max=profile["spectator_max_A"])
+trunc=S._qe_fake(4,[[-3,-2,1,2]])
+gap=S.gap_record(trunc,trunc)
+emit("incomplete_nscf",job_done="JOB DONE" in trunc, kblocks=gap.get("nk_nscf"), result=gap["status"])
+def mono(kind):
+    return {"element":kind,"group":"M2+","states":{"8c":{"k_V":1,"E1_corr":S.ok(2.0,"eV/cluster"),"E2":S.ok(-.2,"eV"),"E3_escape_min":S.ok(.2,"eV"),"E3_far_KRA":S.ok(.2,"eV"),"escape_present":True}}}
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp)
+    def save(name,v):
+        dest=tmp/name
+        dest.write_text(json.dumps(v,default=lambda x:x.tolist()), encoding="utf8")
+        return dest
+    seal=S.seal_manifest(S._filled_fixture(manifest))
+    res = {"manifest_sha256":seal["seal"]["sha256"],"g0":raw,"g1":{"dgap_zr":S.ok(0,"eV"),"dgap_cui":S.ok(0,"eV")},"ranking":{"se_E1_corr":S.ok(2.0,"eV/cluster"),"entries":[mono("Mg")]}}
+    out=tmp/"out.json"
+    cmd=cli(["readout","--manifest",save("m.json",seal),"--results",save("r.json",res),"--out",out])
+    if not out.exists(): raise RuntimeError(cmd.stderr+cmd.stdout)
+    rank=json.loads(out.read_text(encoding="utf8"))["ranking"]
+    emit("readout_without_owner_or_G4",rc=cmd.returncode, user_decision_required="user_decision_required" in rank,stage2=rank.get("stage2"))
+    ratios=np.linspace(.97,1.03,7)
+    V=46*ratios
+    E=birchmurnaghan(V,-5.,.25,4.,46.)
+    raw_b0=S._filled_fixture(manifest)
+    raw_b0["host"]["uma"]["prim_cell_A"]=[[0,2.843866979,2.843866979],[2.843866979,0,2.843866979],[2.843866979,2.843866979,0]]
+    mf=save("b0m.json",raw_b0)
+    cmd=cli(["b0-fit","--manifest",mf,"--ev",save("b0.json",{"volumes_A3":V,"energies_eV":E})])
+    row=json.loads(mf.read_text(encoding="utf8"))["uma_li2s_B0"]
+    emit("B0_mislabeled_schedule",rc=cmd.returncode,actual=list(ratios[[0,-1]]),recorded=[row["volume_fractions"][0],row["volume_fractions"][-1]])
+import build_neb_inputs as BN
+with tempfile.TemporaryDirectory() as tmp:
+    tmp = Path(tmp)
+    species = ["Li","S","Zr"]
+    pool = {e:f"{e.lower()}_pbe_v1.4.uspp.F.UPF" for e in species}
+    for e,z in zip(species,[3,6,12]):
+        (tmp/pool[e]).write_text(f'<PP_HEADER z_valence="{z:.1f}" />',encoding="utf8")
+    wrong, _ = O.build_atoms(O.Family(cell,"8c",1),(),(1,),5.7,"Zr")
+    neutral = BN.neutral_cell_inputs(str(tmp/"qe"), "test", wrong, pool, str(tmp), "scf")
+    emit("QE_parity_without_composition", formula=wrong.get_chemical_formula(), even=neutral["nelec"]%2==0,
+         target="Li50ZrS27", wrote_input=(tmp/"qe"/"scf.in").is_file())
+    partial=tmp/"cut-relax.out"
+    partial.write_text("prior run\nJOB DONE.\nProgram PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\n",encoding="utf8")
+    emit("incomplete_final_segment", got_coords=bool(BN.relaxed_rows(partial,["Li"])))
+print(json.dumps(result,indent=2,ensure_ascii=False))

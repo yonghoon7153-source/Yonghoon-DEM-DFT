@@ -246,6 +246,10 @@ evidenceScope: multi-source-primary
   - 수용 확인: `LPSCl|흑연` · `LPSCl|Ag` (개정 5 재시도 필수 라벨 셋 포함) · `Ag–C` 정정 두 문장 · 정보 2건(크기 효과 · C–C 두 방법 차) 금지 규약 전원 수용 · DEM 검산(`wad_a5_return_2026-12-10.zip` `0e0f386b…` · `a5_return.tgz` `fb0c4f8d…`) 우리 보관본과 완전 일치 · **SE 쌍 보류(H) 유지 (`D10-1`) · 추가 DFT 요청 없음**.
   - 메모(추가 회신 불필요): DEM 10차 §4 가 회신 4 §3 을 요약할 때 '계면 쪽 최종 기하 상이' 문구가 줄어들어 있음 → 향후 보류(H) 해제 시 확인하는 메모를 `우리 읽기` 에 기록.
 
+- **12-11 13:45 KST (`FE` Codex 독립 회신 수령 · 반례 12/12 재현 · 두 곳 처분표 작성)**:
+  - 원문 반입: `kb/reviews/codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md` (기준 `9679adb0f` · 눈가림 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FE_evidence_2026_12_11/` (`SHA256SUMS` 4/4 OK · 소스 8건 SHA-256 일치 · `review_probes.py` 12/12 우리 환경 `/tmp/venv_agy_theta` 100% 재현 일치).
+  - 두 곳 처분표: `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — P0 4건 (`G0` 표본/단위 · 봉인↔비준/`b0-fit` · 호스트 안티사이트/중복 궤도/NEB 영상/QE 조성 · 미완결 QE 출력) + P1 2건 (3³→4³ 이식 비불변·G4 먼 KRA 생략 · 미승인 stage2 출력) + 결과 전 문구 3건 (Q4 제한상 E1 · Q6 Zr 근접 자리 · Q7 PBE 전용) 정리 · `kb/open_items.md` · `kb/reviews/INDEX.md` 갱신 (코드 수정 전 · 생산 계산 0건 · `FF`/`FG` Codex 회신 대기 중).
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

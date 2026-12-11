@@ -1,0 +1,86 @@
+{
+  "G0_subset_wrong_DFT_unit": {
+    "passed": true,
+    "groups": [
+      "CuI"
+    ],
+    "structures": 1
+  },
+  "seal_nonratified": {
+    "accepted": true,
+    "missing_D13": true,
+    "stored_threshold": 8.0,
+    "executable_threshold": 0.1
+  },
+  "duplicate_orbit": {
+    "first": "same-id",
+    "second": "same-id"
+  },
+  "host_antisite": {
+    "reconstructed": false,
+    "reassigned": 2,
+    "energy_status": "ok"
+  },
+  "G4_embeddings": {
+    "cases": [
+      {
+        "small": "8c+3V|n3|X-|V01.02.04",
+        "large": "8c+3V|n4|X-|V001.003.009",
+        "pair_sq": [
+          32,
+          32,
+          32
+        ]
+      },
+      {
+        "small": "8c+3V|n3|X-|V01.02.04",
+        "large": "8c+3V|n4|X-|V001.003.005",
+        "pair_sq": [
+          8,
+          24,
+          32
+        ]
+      }
+    ]
+  },
+  "G4_without_escape": {
+    "far": null,
+    "redo": []
+  },
+  "NEB_without_images": {
+    "status": "ok",
+    "spectator_max": null
+  },
+  "incomplete_nscf": {
+    "job_done": false,
+    "kblocks": 1,
+    "result": "ok"
+  },
+  "readout_without_owner_or_G4": {
+    "rc": 0,
+    "user_decision_required": true,
+    "stage2": [
+      "Mg"
+    ]
+  },
+  "B0_mislabeled_schedule": {
+    "rc": 0,
+    "actual": [
+      0.97,
+      1.03
+    ],
+    "recorded": [
+      0.94,
+      1.06
+    ]
+  },
+  "QE_parity_without_composition": {
+    "formula": "Li52S27Zr",
+    "even": true,
+    "target": "Li50ZrS27",
+    "wrote_input": true
+  },
+  "incomplete_final_segment": {
+    "got_coords": true
+  }
+}
