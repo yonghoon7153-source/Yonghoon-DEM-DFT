@@ -711,14 +711,21 @@ class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
             self.assertEqual(res["rc"], 2, f"Expected rc=2 for {tag}, got {res}")
             self.assertEqual(res["status"], "REFUSED")
 
-        # W1F-06 / Codex P5: hygiene scanner must catch alias in filename, content, log, and tar member name!
+        # W1F-06 / Codex P5: hygiene scanner must catch alias in filename, content, log, tar member name, AND tar uname/gname!
+        def _neutral(ti: tarfile.TarInfo) -> tarfile.TarInfo:
+            ti.uid = 0
+            ti.gid = 0
+            ti.uname = ""
+            ti.gname = ""
+            return ti
+
         with tempfile.TemporaryDirectory() as td:
             root = Path(td) / "clean_out"
             root.mkdir()
             (root / "summary.json").write_text('{"physics_result": false}\n', encoding="utf-8", newline="\n")
             tgz = Path(td) / "clean.tgz"
             with tarfile.open(tgz, "w:gz") as tf:
-                tf.add(root / "summary.json", arcname="summary.json")
+                tf.add(root / "summary.json", arcname="summary.json", filter=_neutral)
             h_ok = w1g.scan_archive_and_tree_hygiene(root, tgz_path=tgz)
             self.assertTrue(h_ok["ok"], h_ok)
 
@@ -733,6 +740,19 @@ class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
             h_bad = w1g.scan_archive_and_tree_hygiene(root, tgz_path=tgz_bad)
             self.assertFalse(h_bad["ok"])
             self.assertTrue(any("member_name" in x for x in h_bad["violations"]), h_bad)
+
+            # Inject leaked account name into tar header uname ONLY -> MUST also be refused!
+            bad_user = "".join(("y", "ong", "hoon")) + "71"
+            tgz_user = Path(td) / "bad_uname.tgz"
+            with tarfile.open(tgz_user, "w:gz") as tf:
+                ti = tarfile.TarInfo(name="summary.json")
+                ti.uname = bad_user
+                data = b'{"ok": true}\n'
+                ti.size = len(data)
+                tf.addfile(ti, io.BytesIO(data))
+            h_usr = w1g.scan_archive_and_tree_hygiene(root, tgz_path=tgz_user)
+            self.assertFalse(h_usr["ok"])
+            self.assertTrue(any("member_uname" in x for x in h_usr["violations"]), h_usr)
 
     def test_13_cli_preflights_and_real_producer_npz_c1r_and_cpu_decomp(self):
         import subprocess
@@ -823,6 +843,115 @@ class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
                 l2["unreported_scope_v2_2"],
                 ["C_end_rigid_proxy", "coverage_interface_16phase_cv", "contact_radius_full_distribution"],
             )
+
+            # 4. Real .npz W1G-05 CPU decomposition on synthetic pair
+            dc = w1g.run_cpu_decomposition_from_npzs(
+                npz_p, npz_p, seed_label="syn", include_reverse_t10_12=True,
+                ram_preflight_override={"host_mem_avail_bytes": 64 * GIB},
+            )
+            self.assertEqual(dc["rc"], 0, dc)
+            self.assertEqual(dc["decomposition_type"], "path_specific_conditional")
+            self.assertAlmostEqual(dc["delta_total_12_12_minus_10_10"], 0.0, places=9)
+            self.assertAlmostEqual(dc["interaction_pts_x_vox"], 0.0, places=9)
+
+            # 5. Layer 2 RAM refusal BEFORE loading arrays (W1G-02 Codex counterexample on 12c)
+            npz_12 = Path(td) / "tiny_12c_meta.npz"
+            np.savez(npz_12, nx=np.array([240], dtype=np.int32), lx_um=np.array([20.0], dtype=np.float64))
+            l2_ref = w1g.compute_layer2_from_npz_w1g(
+                npz_12, Path(td) / "unused.json",
+                ram_preflight_override={
+                    "host_mem_avail_bytes": 80 * GIB,
+                    "cgroup_avail_bytes": 64 * GIB,
+                    "slurm_limit_bytes": 64 * GIB,
+                    "current_rss_bytes": 2 * GIB,
+                    "rlimit_as_soft_bytes": 50 * GIB,
+                    "current_virtual_bytes": 36 * GIB,
+                },
+            )
+            self.assertEqual(l2_ref["rc"], 2)
+            self.assertEqual(l2_ref["status"], "REFUSED_INSUFFICIENT_RAM")
+            self.assertEqual(l2_ref["contact_area_role"], "diagnostic_only")
+
+    def test_14_malformed_and_null_receipt_resilience(self):
+        """Corrupted/null receipts must fail closed as TECH_ERROR without raising unhandled exceptions."""
+        ev = _make_valid_g0_evidence()
+        bad_ds = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101")
+        bad_ds["voxel_load"]["downsample_used"] = None
+        for bad_obj in (None, [], "corrupt", {}, bad_ds):
+            r1 = w1g.evaluate_w1g_refine_stage1(bad_obj, bad_obj, bad_obj, bad_obj, g0_evidence=ev)
+            self.assertEqual(r1["mechanical_verdict"], "TECH_ERROR")
+            self.assertEqual(r1["transport_verdict"], "TECH_ERROR")
+            self.assertFalse(r1["stage2_eligible"])
+            rq = w1g.evaluate_w1g_qs_10c(bad_obj, bad_obj, g0_evidence=ev)
+            self.assertEqual(rq["mechanical_verdict"], "TECH_ERROR")
+            rs = w1g.evaluate_w1g_shift_10c(bad_obj, bad_obj, g0_evidence=ev)
+            self.assertEqual(rs["mechanical_verdict"], "TECH_ERROR")
+            rd = w1g.evaluate_w1g_seeds_10c(bad_obj, bad_obj, bad_obj, g0_evidence=ev)
+            self.assertEqual(rd["mechanical_verdict"], "TECH_ERROR")
+
+    def test_15_real_w1f_g0_attachment_forgery_detection_and_cli_stale_overwrite(self):
+        import subprocess
+        w1f_dir = REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211"
+        g0_rec_p = w1f_dir / "return_402802" / "out" / "w1f_m3_mu25_v0025_10c_s101.json"
+        agg_p = w1f_dir / "tau2_geom16_all8.json"
+        g0_real = w1g.attach_g0_tau2_from_w1f_aggregate(agg_p, g0_rec_p)
+        ev = _make_valid_g0_evidence()
+
+        # Real sealed Wave 1F G0 receipt + aggregate MUST pass Stage 1 cleanly!
+        r_real = w1g.evaluate_w1g_refine_stage1(
+            g0_real,
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r_real["mechanical_verdict"], "GO", r_real["tech_reasons"] + r_real["mech_reasons"])
+        self.assertEqual(r_real["transport_verdict"], "GO", r_real["tech_reasons"] + r_real["transport_reasons"])
+        self.assertTrue(r_real["stage2_eligible"])
+
+        # Adversarial 1: Omit c1r_roll on new arm G1 -> TECH_ERROR!
+        g1_noc1r = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700)
+        del g1_noc1r["tau2_geom16"]["c1r_roll"]
+        r_noc1r = w1g.evaluate_w1g_refine_stage1(
+            g0_real, g1_noc1r,
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r_noc1r["transport_verdict"], "TECH_ERROR")
+        self.assertTrue(any("missing_c1r_roll" in e for e in r_noc1r["tech_reasons"]), r_noc1r["tech_reasons"])
+
+        # Adversarial 2: Forge origin_parity="OK" while offsets[0].tau2_bulk_fv != voxel_load.tau2_bulk_fv -> TECH_ERROR!
+        g1_forge = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.2700)
+        g1_forge["voxel_load"]["tau2_bulk_fv"] = 5.9999
+        r_forge = w1g.evaluate_w1g_refine_stage1(
+            g0_real, g1_forge,
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=4.5000),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.2500),
+            g0_evidence=ev,
+        )
+        self.assertEqual(r_forge["transport_verdict"], "TECH_ERROR")
+        self.assertTrue(any("recomputed_origin_parity_TECH_ERROR" in e for e in r_forge["tech_reasons"]), r_forge["tech_reasons"])
+
+        # Adversarial 3: CLI EVAL_STAGE1 must overwrite prior GO file atomically with TECH_ERROR when given corrupt JSON!
+        with tempfile.TemporaryDirectory() as td:
+            out_p = Path(td) / "stage1_verdict.json"
+            out_p.write_text('{"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true}\n', encoding="utf-8", newline="\n")
+            bad_p = Path(td) / "corrupt.json"
+            bad_p.write_text("{not valid json", encoding="utf-8", newline="\n")
+            r_cli = subprocess.run(
+                [
+                    sys.executable, str(SCRIPTS / "suyoung_3d_wave1g.py"),
+                    "EVAL_STAGE1", "--g0", str(bad_p), "--g1", str(bad_p),
+                    "--g2", str(bad_p), "--g3", str(bad_p), "--g0-evidence", str(bad_p),
+                    "--out", str(out_p),
+                ],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(r_cli.returncode, 2)
+            overwritten = json.loads(out_p.read_text(encoding="utf-8"))
+            self.assertEqual(overwritten["mechanical_verdict"], "TECH_ERROR")
+            self.assertFalse(overwritten["stage2_eligible"])
 
 
 if __name__ == "__main__":

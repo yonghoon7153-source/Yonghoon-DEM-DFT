@@ -38,15 +38,17 @@ MAKER = SCRIPTS / "make_suyoung_3d_wave1g_block.py"
 
 def _build_forbidden_alias_re() -> re.Pattern[str]:
     # Assembled programmatically so the test suite itself contains zero literal forbidden aliases/paths.
+    nb = r"(?<![A-Za-z0-9])"
+    na = r"(?![A-Za-z0-9])"
     toks = [
         r"C:\\" + "Users",
         "/" + "home/",
         "".join(("y", "ong", "hoon")),
-        r"\b" + "".join(("b", "m", "l")) + r"\b",
-        r"\b" + "".join(("i", "b", "b")) + r"\b",
-        r"\b" + "".join(("h", "i", "t", "2")) + r"\b",
-        r"\b" + "".join(("k", "g", "y")) + r"\b",
-        r"\b" + "".join(("g", "a", "b", "i", "a")) + r"\b",
+        nb + "".join(("b", "m", "l")) + na,
+        nb + "".join(("i", "b", "b")) + na,
+        nb + "".join(("h", "i", "t", "2")) + na,
+        nb + "".join(("k", "g", "y")) + na,
+        nb + "".join(("g", "a", "b", "i", "a")) + na,
         r"166\." + r"104\.",
         r"121\." + r"78\.",
     ]
@@ -211,6 +213,43 @@ fi
             )
             self.assertEqual(r8.returncode, 2, r8.stdout + r8.stderr)
             self.assertIn("REFUSED_INSUFFICIENT_RAM", r8.stdout + r8.stderr)
+
+            # 9. start-stage2 refuses without --confirm-stage1-go and refuses SCIENTIFIC_HOLD verdict JSON
+            r9a = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-first-author-go"],
+                env=base_env, capture_output=True, text=True,
+            )
+            self.assertNotEqual(r9a.returncode, 0)
+            s1_hold = tmp / "s1_hold.json"
+            s1_hold.write_text('{"mechanical_verdict":"GO","transport_verdict":"SCIENTIFIC_HOLD","stage2_eligible":false}\n', encoding="utf-8", newline="\n")
+            r9b = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(s1_hold)],
+                env=base_env, capture_output=True, text=True,
+            )
+            self.assertNotEqual(r9b.returncode, 0)
+            s1_go = tmp / "s1_go.json"
+            s1_go.write_text('{"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true}\n', encoding="utf-8", newline="\n")
+            r9c = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(s1_go)],
+                env=base_env, capture_output=True, text=True,
+            )
+            self.assertEqual(r9c.returncode, 0, r9c.stdout + r9c.stderr)
+            self.assertIn("SUBMITTED_STAGE2", r9c.stdout)
+
+            # 10. bash -n syntax validation on BOTH generated sbatch files + paste-block md5 E2E execution
+            for sb in (run_dir / "w1g_stage1.sbatch", run_dir / "w1g_stage2.sbatch"):
+                self.assertTrue(sb.is_file(), f"Missing {sb.name}")
+                r_syn = subprocess.run(["bash", "-n", str(sb)], capture_output=True, text=True)
+                self.assertEqual(r_syn.returncode, 0, f"bash -n failed on {sb.name}: {r_syn.stderr}")
+                self.assertIsNone(FORBIDDEN_ALIAS_RE.search(sb.read_text(encoding="utf-8")))
+
+            paste_dir = tmp / "pasted_run"
+            shutil.copytree(code_root, paste_dir / "code")
+            e_paste = dict(base_env, RUN_DIR=str(paste_dir), CODE_ROOT=str(paste_dir / "code"), OUT_DIR=str(paste_dir / "out"))
+            r_paste = subprocess.run(["bash", str(BLOCK_TXT)], env=e_paste, capture_output=True, text=True)
+            self.assertEqual(r_paste.returncode, 0, r_paste.stdout + r_paste.stderr)
+            self.assertIn("CHECK_OK", r_paste.stdout)
+            self.assertNotIn("PASTE_CORRUPTED", r_paste.stdout)
 
 
 if __name__ == "__main__":
