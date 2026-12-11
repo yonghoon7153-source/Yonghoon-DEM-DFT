@@ -1,6 +1,6 @@
-# Suyoung 3D Wave 1G — `Model 3 (full_mpm)` `10c ↔ 12c` 수송 수렴 확인 및 `10c` 재자격 사전등록 v2.1 (`w1f_route_ii_bc_v2` · `lab20261014` · `Mach 0.0025`)
+# Suyoung 3D Wave 1G — `Model 3 (full_mpm)` `10c ↔ 12c` 수송 수렴 확인 및 `10c` 재자격 사전등록 v2.2 (`w1f_route_ii_bc_v2` · `lab20261014` · `Mach 0.0025`)
 
-- **작성일**: 2026-12-11 (v1 초안 → v2 1저자 *"권고대로"* `W1G-Q1`–`W1G-Q5` 일괄 비준 → **v2.1 Codex `W1G-PREREG-1211` `W1G-01`–`W1G-07` 전수 반영**) · **작성**: agy 실무 창 (`agy/handoff-1209` · 바탕 `afd05b631`) · **지위**: **v2.1 결과 전 비준본 — 결과 0건 · GPU 투입 0 · 서버 실행 0 · 신규 코드 구현 전 · Codex 좁은 재확인(`W1G-PREREG2-1211`) 대기 · 발사 GO 전**
+- **작성일**: 2026-12-11 (v1 초안 → v2 1저자 *"권고대로"* `W1G-Q1`–`W1G-Q5` 일괄 비준 → v2.1 `W1G-01`–`W1G-07` 반영 → **v2.2 Codex `W1G-PREREG2-1211` `W1G-02` `RLIMIT_AS` 잔여량 차감 정정**) · **작성**: agy 실무 창 (`agy/handoff-1209` · 바탕 `afd05b631`) · **지위**: **v2.2 결과 전 비준본 — 결과 0건 · GPU 투입 0 · 서버 실행 0 · 신규 코드 구현 전 · Codex 초소형 재확인(`W1G-PREREG3-1211`) 대기 · 발사 GO 전**
 - **고정 범위 라벨**: `DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `z_alignment_tested: false` · `contact_area_role: "diagnostic_only"` (`contact_area_gated: false`) · 회수 숫자 표지 = **"개발 자료 · `10c ↔ 12c` 수송 수렴 확인 (동일 잠긴 생산자 `w1f_route_ii_bc_v2`)"**
 - **사후 설계 표지 (정직한 기록)**: 본 등록 초안은 Wave 1F (`job 402802` · 9팔 · `docs/data/suyoung_3d_wave1f_20261211/README.md` · Codex 독립 반박 `W1F-RES2-1211` **GO**) 의 공식 결과를 **본 뒤** 설계하는 후속 등록이다. Wave 1F 에서 `EVAL_W1F_QS` (**GO/GO**), `EVAL_W1F_SEEDS` (**GO/GO**), `EVAL_W1F_GRID_SHIFT` 역학(**GO**) 및 단일 수평 시프트(`8c ↔ shxy` `rel_τ²_geom16 = 1.070% < 5%`)는 모두 통과했으나, **`8c → 10c` 격자 정련 수송 격차가 `11.711% ≥ 10.0%`** 로 유일한 **`SCIENTIFIC_HOLD`** 가 발생했다. Wave 1G 는 문턱 사후 완화 없이 **`10c ↔ 12c` 구간에서 수송 정련 `< 10%` 성립 여부**를 다중 시드로 먼저 판별하고(Stage 1), 통과 시에만 `10c` 전체 자격 관문(Stage 2)으로 진입한다.
 - **선행 근거**:
@@ -122,9 +122,15 @@ Wave 1F RTX 3090 실측(`s101 v0025`: `6c 3,444 s` → `8c 9,597 s` → `10c 23,
   | **`12c` 압밀 16-오프셋 / `C1R` / `r_gb`** | `127` (`480×480×254`) | **`11.218 GB`** (`10.447 GiB`) | **`≥ 13.641 GB`** (`12.704 GiB`) | **`≥ 32 GiB` (`34.36 GB`)** | **단독 CPU `--mem=64G` (`64 GiB`) 또는 `85 GiB` 워크스테이션** |
   | **`12c` 계층 2 초기+말기 (`seed + end`)** | `~216` (`480×480×432`) | **`19.092 GB`** (`17.781 GiB`) | **`≥ 24.044 GB`** (`22.393 GiB`) | **`≥ 48 GiB` (`51.54 GB`)** | **단독 CPU `--mem=64G` (`64 GiB`) 또는 `85 GiB` 워크스테이션** |
 
-  - **사전 가용 메모리 거부 계약 (`REFUSED_INSUFFICIENT_RAM`, fail-closed)**:
+  - **사전 가용 메모리 거부 계약 (`REFUSED_INSUFFICIENT_RAM`, fail-closed · `W1G-02` v2.2 완결)**:
     - `24 GB` 를 보편적 안전 기준으로 쓰지 않는다.
-    - `suyoung_3d_wave1g.py` 의 모든 `.npz` 후처리 진입점은 배열 할당 전 반드시 ① 호스트 `/proc/meminfo` 의 `MemAvailable`, ② 프로세스 `cgroup` 가용 한도(`v2: memory.max - memory.current` 또는 `v1: memory.limit_in_bytes - memory.usage_in_bytes`), ③ 유한 시 Slurm 할당 한도(`SLURM_MEM_PER_NODE` / `SLURM_MEM_PER_CPU * SLURM_CPUS_PER_TASK`) 및 `RLIMIT_AS` 중 **최솟값 `eff_avail_bytes`** 를 계산해 위 표의 작업별 필수 하한(`16 / 28 / 32 / 48 GiB`) 미만이면 **단 1바이트의 배열도 할당하지 않고 `rc = 2, status = "REFUSED_INSUFFICIENT_RAM"` 으로 즉시 중단**한다(단위 시험으로 각 한도 초과/미달 반례 검증 필수).
+    - `suyoung_3d_wave1g.py` 의 모든 `.npz` 후처리 진입점은 배열 할당 전 반드시 아래 4개 잔여 가용량 중 **최솟값 `eff_avail_bytes`** 를 계산한다:
+      1. 호스트 `/proc/meminfo` 의 `MemAvailable`
+      2. 프로세스 `cgroup` 잔여 가용량(`v2: max(0, memory.max - memory.current)` 또는 `v1: max(0, memory.limit_in_bytes - memory.usage_in_bytes)`)
+      3. 유한 시 Slurm 할당 잔여량(`max(0, slurm_limit_bytes - current_process_rss_bytes)`, `SLURM_MEM_PER_NODE` / `SLURM_MEM_PER_CPU * SLURM_CPUS_PER_TASK` 에서 `/proc/self/status` `VmRSS` 차감)
+      4. **유한 시 프로세스 주소 공간 소프트 한도 잔여량(`RLIMIT_AS`)**: **`max(0, soft_limit_bytes - current_process_virtual_bytes)`** (`resource.getrlimit(RLIMIT_AS)[0]` 에서 `/proc/self/status` `VmSize` 차감 · 유한 `RLIMIT_AS` 에서 `VmSize` 를 읽지 못하면 fail-closed `rc = 2` 거부)
+    - `eff_avail_bytes` 가 위 표의 작업별 필수 하한(`16 / 28 / 32 / 48 GiB`) 미만이면 **단 1바이트의 배열도 할당하지 않고 `rc = 2, status = "REFUSED_INSUFFICIENT_RAM"` 으로 즉시 중단**한다.
+    - **필수 계층 2 인수시험 반례 (`W1G-02` 고정 기대값)**: 호스트 `MemAvailable = 80 GiB`, cgroup 잔여 `64 GiB`, Slurm 할당 `64 GiB`, 유한 `RLIMIT_AS` 소프트 한도 `50 GiB`, 현재 프로세스 가상주소 사용량(`VmSize`) `36 GiB` → 주소 공간 잔여량 `max(0, 50 − 36) = 14 GiB`, `eff_avail = min(80, 64, 64, 14) = 14 GiB < 48 GiB` (Co-Area 배열만 `17.781 GiB` 필요) → 배열 할당 전 **`rc = 2`, `status = "REFUSED_INSUFFICIENT_RAM"`** 거부 확인.
   - `.npz` 보관: Stage 1 신규 3팔 `.npz` 합계 약 **`2.312 GB` (`2.153 GiB`)** (재사용 `G0` 별도 사본 포함 시 `+0.520 GB`, Stage 2 포함 신규 6팔 합계 약 `3.873 GB` / `3.607 GiB`; CPU 후처리 시간·임시 사본 공간은 별도 예산) — git 밖에 아카이브하고 `npz_external_manifest.json` 에 SHA-256 · 9종 BC · `SE+AM` 바닥 허용치 검산을 봉인한다(독립 리뷰 기준 원 바이너리 재구성은 `[미확인 · 외부 아카이브]` 경계 유지).
 
 ---
@@ -217,7 +223,7 @@ Wave 1F RTX 3090 실측(`s101 v0025`: `6c 3,444 s` → `8c 9,597 s` → `10c 23,
 
 ## 6. 1저자 비준 기록 — ✅ 1저자 2026-12-11 *"권고대로"* 일괄 비준 완료 (`W1G-Q1`–`W1G-Q5`)
 
-> ✅ **1저자 2026-12-11 *"권고대로"* 일괄 비준 완료** (`v2` → **`v2.1` Codex `W1G-PREREG-1211` `W1G-01`–`W1G-07` 전수 반영** · Codex 좁은 재확인 `W1G-PREREG2-1211` `GO` 뒤 도구 구현 착수 · GPU 발사는 별도 1저자 승인 대상).
+> ✅ **1저자 2026-12-11 *"권고대로"* 일괄 비준 완료** (`v2` → `v2.1` `W1G-01..07` 반영 → **`v2.2` `W1G-02` 유한 `RLIMIT_AS` 잔여량 차감 반영** · Codex 초소형 재확인 `W1G-PREREG3-1211` `GO` 뒤 도구 구현 착수 · GPU 발사는 별도 1저자 승인 대상).
 
 | # | 항목 | 비준 확정안 (`(가)`) | 1저자 비준 (2026-12-11) |
 |---|---|---|---|
