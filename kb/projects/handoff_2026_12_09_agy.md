@@ -284,6 +284,10 @@ evidenceScope: multi-source-primary
   - 원문: `kb/reviews/codex_FI_reply_dem03_gb_stage2_tools_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **010 공식 판독 NO-GO / 111·110 제출 NO-GO · Q2 R0 42/42 및 1단계 010 바이트 일치 통과**) · 증거 `kb/reviews/codex_FI_evidence_2026_12_11/` (`SHA256SUMS` 14/14 OK · ZIP `49f8407b87bfe21e…`) · 처분표 `kb/reviews/claude_FI_reconcile_dem03_gb_stage2_tools_r2_2026_12_11.md` (`⚑ agy 정리`).
   - 사용자 지시(*'같이 하돼 지금 토큰 2% 남아서 중간중간하면서 안 끊기게 bundle 등 잘 남겨두면서 해봐'*): `FH` · `FI` · `FJ` 3건 병렬 수정 진행 + 커밋마다 `origin/agy/evac-2026-12-09` 즉시 push 및 로컬 `git bundle` 체크포인트 갱신.
 
+- **12-11 16:29 KST (`429` 쿼터 소진 대응 — R2 병렬 수정 WIP 3건 구출 · 원격 패치 보관 · 휴대용 번들/ZIP 마감)**:
+  - 병렬 R2 수정 워커 3곳(`/tmp/wt_r2_fh` · `/tmp/wt_r2_fi` · `/tmp/wt_r2_fj`)이 12–15분 작업 후 `429 RESOURCE_EXHAUSTED` 로 중단됨. 작성된 코드 전원 손실 없이 로컬 WIP 브랜치(`e4efca297` · `dba508ce1` · `74ee76154`) 및 원격 패치 폴더 `kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/` (`fh`/`fi`/`fj_wip_from_0ac182579.patch` + `README.md`) 에 구출·push 완료 (`tools/` 는 `0ac182579` 검증 통과 상태 그대로 유지).
+  - FH WIP 는 P0 4건 전부 구현·자가시험 통과(`li2s_screen` 112/112 · `build_neb_inputs` 136/136), FI WIP 는 `gb_rigid_separation.py` +508줄, FJ WIP 는 V1 P0-1 체크포인트 결속 및 `RUN_DIR==JOBDIR` 표지 보존까지 완료됨 — 상세 남은 목록은 `kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/README.md` 참조.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

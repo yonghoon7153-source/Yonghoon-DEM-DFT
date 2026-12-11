@@ -1,0 +1,266 @@
+diff --git a/tools/wad/gb_theta_uma.py b/tools/wad/gb_theta_uma.py
+index 3e35aa157..d3d3f7d0b 100644
+--- a/tools/wad/gb_theta_uma.py
++++ b/tools/wad/gb_theta_uma.py
+@@ -125,6 +125,25 @@ CARD = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
+ V1_SRC_DEFAULT = "db/raw/dem_req03_gb_sep_010_398866"
+ STAGE1_MANIFEST_SHA256 = "adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4"
+ STAGE1_SUMS_SHA256 = "f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873"
++STAGE1_IN_SHA256 = {
++    "01_d00p00.in": "9f06fe206818a32880b570bfbb50f2c3aea5dc005df01582ecf65ab8dd9a9afc",
++    "02_d00p25.in": "f06afb0baa83828f1faddbf1308f115b8308bad280d3485eb845450d777e981f",
++    "03_d00p50.in": "1f41842bcd877ea76bbad990c52d8b0daa7c87f7f42f306a7f87588d969f0915",
++    "04_d00p75.in": "9e2c84189ab915dd8720b7d4d94c068ad686783dce2caafb9cbe210c84a22319",
++    "05_d01p00.in": "cdfe0c033902140c2251234839ca7b3da86af77146098fa4a693828da41a9bd6",
++    "06_d01p25.in": "21ecf4daee70532049888c591d29cd8d0587d6876ee3ca367236ac2cccb472d4",
++    "07_d01p50.in": "1bc6ed9fb1d0755ba14d611e9ec07acdc4c7cfcb34123582836e605c87f0e4e9",
++    "08_d02p00.in": "3f5b46501e263109c1082060a6adc46d76109bf3ac09ac074d625e5197a328f1",
++    "09_d02p50.in": "d03a3939ae74a50d1ef88916ad1456cf81eda64ec6457395aa06cf05a9d499fa",
++    "10_d03p00.in": "fb47ad74c752a39867608bafa3aa31c15c17266383db067175306e24f2c52fc4",
++    "11_d04p00.in": "e03920ae584557edee2729187b81cb0b96fac65b1d0b4a110d8023733f7daf43",
++    "12_d05p00.in": "a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2",
++    "13_d06p00.in": "443624fded679747cecffbc67a330b51bace9bee781d7448cf379e575f13ed9d",
++    "14_d08p00.in": "52d325ae15c4966f36b20ab874badf81a4f55308137612940380c4f1b93e3aef",
++    "15_d10p00.in": "aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e",
++    "16_kp_d00p00.in": "578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287",
++    "17_kp_d10p00.in": "fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e",
++}
+ DFT_CSV_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08_points.csv"
+ DFT_RESULT_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08.json"
+ SEALED_V1 = "v1_uma_energies.json"
+@@ -328,40 +347,40 @@ def _validate_single_ckpt(ck_obj, require_exists=False, want_sha=None):
+ 
+ 
+ def make_calc_bound(kind, device, want_ckpt_sha=None):
+-    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로드한 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드). 못 재거나 다중 목록이면 Refuse."""
++    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로더가 연 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드).
++    미사용 캐시 디렉터리 추측 금지 — 실제 열린 파일 경로를 입증 못 하거나 다중이면 첫 평가 전 Refuse."""
+     calc, info = U.make_calc(kind, device, "none")
+     info["d3"] = D3_NOTE
+     if kind == "uma":
+-        loaded = _loaded_ckpt_path(calc)
+-        if loaded:
+-            if not os.path.isfile(loaded):
+-                raise Refuse(f"실제 로더가 가리킨 UMA 체크포인트 파일이 없다 ({loaded})")
+-            actual = _sha(loaded)
+-            prev = info.get("checkpoint")
+-            if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
+-                raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
+-            if isinstance(prev, list):
+-                for item in prev:
+-                    if isinstance(item, dict) and item.get("path") and os.path.realpath(item["path"]) == loaded and item.get("sha256") and item.get("sha256") != actual:
+-                        raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
+-            single = _validate_single_ckpt(
+-                {"path": loaded, "sha256": actual, "MB": round(os.path.getsize(loaded) / 2 ** 20), "source": "loaded_calc"},
+-                require_exists=True, want_sha=want_ckpt_sha,
+-            )
+-        else:
+-            ck = info.get("checkpoint")
+-            if isinstance(ck, dict):
+-                ck = [ck]
+-            if not isinstance(ck, list) or not ck:
+-                found = []
+-                for base in (os.environ.get("HF_HUB_CACHE"), os.path.join(os.environ["HF_HOME"], "hub") if os.environ.get("HF_HOME") else None):
+-                    if base:
+-                        found += glob.glob(os.path.join(base, "**", "uma-s-1p1.pt"), recursive=True)
+-                found = sorted({os.path.realpath(c) for c in found})
+-                if not found:
+-                    raise Refuse("UMA 체크포인트 파일 (uma-s-1p1.pt) 을 못 찾아 sha256 을 못 잰다 — 카드 §1b 결박 불가 · 시작 안 함")
+-                ck = [{"path": c, "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in found]
+-            single = _validate_single_ckpt(ck, require_exists=(calc is not None), want_sha=want_ckpt_sha)
++        loaded_list = info.get("loaded_checkpoint_paths")
++        if isinstance(loaded_list, list) and len(loaded_list) > 1:
++            raise Refuse(f"UMA 로더가 여러 체크포인트 파일 ({len(loaded_list)} 개) 을 열었다 — 단일 체크포인트 결박 불가")
++        loaded_calc = _loaded_ckpt_path(calc)
++        raw_loaded_info = info.get("loaded_checkpoint_path")
++        loaded_info = None
++        if raw_loaded_info is not None:
++            if not isinstance(raw_loaded_info, (str, os.PathLike)) or not str(raw_loaded_info):
++                raise Refuse("UMA 로더 loaded_checkpoint_path 기록이 비정상이다 — 결박 불가")
++            loaded_info = os.path.realpath(str(raw_loaded_info))
++        if loaded_calc and loaded_info and loaded_calc != loaded_info:
++            raise Refuse("UMA 계산기 속성 체크포인트 경로와 로더 기록 경로가 서로 다르다 — 결박 불가")
++        loaded = loaded_calc or loaded_info
++        if not loaded:
++            raise Refuse("실제 로더가 연 UMA 체크포인트 파일 경로 (uma-s-1p1.pt) 를 입증할 수 없다 (미사용 캐시 추측 금지) — 카드 §1b 결박 불가 · 첫 평가 전 중단")
++        if not os.path.isfile(loaded):
++            raise Refuse(f"실제 로더가 가리킨 UMA 체크포인트 파일이 없다 ({loaded})")
++        actual = _sha(loaded)
++        prev = info.get("checkpoint")
++        if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
++            raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
++        if isinstance(prev, list):
++            for item in prev:
++                if isinstance(item, dict) and item.get("path") and os.path.realpath(item["path"]) == loaded and item.get("sha256") and item.get("sha256") != actual:
++                    raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
++        single = _validate_single_ckpt(
++            {"path": loaded, "sha256": actual, "MB": round(os.path.getsize(loaded) / 2 ** 20), "source": "loaded_calc"},
++            require_exists=True, want_sha=want_ckpt_sha,
++        )
+         info["checkpoint"] = single
+         info["checkpoint_path"] = single["path"]
+         info["checkpoint_sha256"] = single["sha256"]
+@@ -427,15 +446,14 @@ def _sums(path):
+ 
+ 
+ def stage1_ref_shas(ref_src=None):
+-    """1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in) 의 기대 sha256 사전과 manifest 를 검증·반환."""
++    """1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in) 의 기대 sha256 사전과 manifest 를 고정 정본 핀으로 검증·반환."""
+     rdir = ref_src or os.path.join(REPO, V1_SRC_DEFAULT)
+     mp, sp = os.path.join(rdir, "manifest.json"), os.path.join(rdir, "SHA256SUMS")
+     if not (os.path.isfile(mp) and os.path.isfile(sp)):
+         raise Refuse(f"1 단계 정본 폴더 ({rdir}) 에 manifest.json · SHA256SUMS 가 없다")
+     msha, ssha = _sha(mp), _sha(sp)
+-    if os.path.abspath(rdir) == os.path.abspath(os.path.join(REPO, V1_SRC_DEFAULT)):
+-        if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:
+-            raise Refuse("1 단계 정본 manifest.json · SHA256SUMS 해시가 고정 정본과 다르다")
++    if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:
++        raise Refuse("1 단계 정본 manifest.json · SHA256SUMS 해시가 고정 정본과 다르다 (경로 무관 정본 핀 강제)")
+     man = json.load(open(mp, encoding="utf-8"))
+     pts = man.get("points") or []
+     main = [p for p in pts if p.get("kind") == "main"]
+@@ -444,13 +462,13 @@ def stage1_ref_shas(ref_src=None):
+         raise Refuse("1 단계 정본 manifest 점 수가 15 + 2 = 17 이 아니다")
+     sums = _sums(sp)
+     want_names = {p["tag"] + ".in" for p in pts}
+-    if set(sums) != want_names:
+-        raise Refuse("1 단계 정본 SHA256SUMS 목록이 manifest 17 개 .in 과 일치하지 않는다")
++    if set(sums) != want_names or sums != STAGE1_IN_SHA256:
++        raise Refuse("1 단계 정본 SHA256SUMS 목록/해시가 고정 정본 17 개 .in 과 일치하지 않는다")
+     for nm in sorted(want_names):
+         fp = os.path.join(rdir, nm)
+-        if not os.path.isfile(fp) or _sha(fp) != sums[nm]:
+-            raise Refuse(f"1 단계 정본 입력 {nm} 이 정본 SHA256SUMS 와 불일치")
+-    return {"SHA256SUMS": ssha, "manifest.json": msha, **{p["tag"] + ".in": sums[p["tag"] + ".in"] for p in pts}}, man
++        if not os.path.isfile(fp) or _sha(fp) != STAGE1_IN_SHA256[nm]:
++            raise Refuse(f"1 단계 정본 입력 {nm} 이 고정 정본 SHA-256 과 불일치")
++    return {"SHA256SUMS": ssha, "manifest.json": msha, **{p["tag"] + ".in": STAGE1_IN_SHA256[p["tag"] + ".in"] for p in pts}}, man
+ 
+ 
+ def v1_load(src, ref_src=None):
+@@ -580,6 +598,8 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
+         if not isinstance(ck, dict):
+             raise Refuse("V1 봉인 calc.checkpoint 가 단일 파일 기록 (dict) 이 아니다 — 모호한 다중 목록 · 누락 거부")
+         ck_ok = _validate_single_ckpt(ck, require_exists=False)
++        if ck_ok.get("source") != "loaded_calc":
++            raise Refuse(f"V1 봉인 calc.checkpoint.source = {ck_ok.get('source')!r} ≠ 'loaded_calc' — 실제 로드 출처 미입증 체크포인트 거부")
+         if calc_rec.get("checkpoint_sha256") is not None and calc_rec.get("checkpoint_sha256") != ck_ok["sha256"]:
+             raise Refuse("V1 봉인 calc.checkpoint_sha256 이 calc.checkpoint.sha256 과 다르다")
+         for k_, want_ in (("model", "uma-s-1p1"), ("task", "omat"), ("inference_settings", "default")):
+@@ -598,6 +618,10 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
+     ref_main_tags = [p["tag"] for p in ref_man["points"] if p.get("kind") == "main"]
+     if [p.get("tag") for p in pts] != ref_main_tags:
+         raise Refuse("V1 봉인 점 꼬리표 (tag) 가 1 단계 정본 manifest 주 점 15 개와 다르다")
++    for p in pts:
++        want_in = ref_shas.get(p["tag"] + ".in")
++        if p.get("in_sha256") != want_in:
++            raise Refuse(f"V1 봉인 점 {p.get('tag')} 의 in_sha256 ({str(p.get('in_sha256'))[:16]}) ≠ 1 단계 정본 ({str(want_in)[:16]})")
+     res = json.load(open(dft_result, encoding="utf-8"))
+     g3 = _find_g3(res)
+     if g3 is None:
+diff --git a/tools/wad/relax_uma_d3.py b/tools/wad/relax_uma_d3.py
+index 4b55ec2b2..0847dc98d 100644
+--- a/tools/wad/relax_uma_d3.py
++++ b/tools/wad/relax_uma_d3.py
+@@ -179,13 +179,67 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+             torch.cuda.set_per_process_memory_fraction(frac, 0)
+             info["vram_cap"] = {"cap_MiB": vram_cap_mib, "device_total_MiB": round(tot), "fraction": round(frac, 4),
+                                 "⚠": "CUDA 컨텍스트(수백 MiB)는 이 상한 밖이다"}
+-        pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, inference_settings="default")
++        load_unit_paths, torch_load_paths = [], []
++
++        def _rec_path(dst, obj):
++            p = obj if isinstance(obj, (str, os.PathLike)) else getattr(obj, "name", None)
++            if isinstance(p, (str, os.PathLike)) and str(p):
++                rp = os.path.realpath(os.fspath(p))
++                if os.path.isfile(rp) and rp not in dst:
++                    dst.append(rp)
++
++        patched = []
++        mlip_mod = None
++        try:
++            import importlib
++            mlip_mod = importlib.import_module("fairchem.core.units.mlip_unit")
++        except Exception:  # noqa: BLE001
++            mlip_mod = None
++        for mod, attr, bucket, kw_keys in (
++            (pretrained_mlip, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
++            (mlip_mod, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
++            (torch, "load", torch_load_paths, ("f",)),
++        ):
++            orig_fn = getattr(mod, attr, None) if mod is not None else None
++            if callable(orig_fn) and not any(m is mod and a == attr for m, a, _ in patched):
++                def _make_wrap(fn_, bkt_, kws_):
++                    def _wrap(*args, **kwargs):
++                        cand = args[0] if args else next((kwargs[k] for k in kws_ if k in kwargs), None)
++                        _rec_path(bkt_, cand)
++                        return fn_(*args, **kwargs)
++                    return _wrap
++                setattr(mod, attr, _make_wrap(orig_fn, bucket, kw_keys))
++                patched.append((mod, attr, orig_fn))
++        try:
++            pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, inference_settings="default")
++        finally:
++            for mod, attr, orig_fn in reversed(patched):
++                setattr(mod, attr, orig_fn)
+         base = FAIRChemCalculator(pu, task_name="omat")
++        attr_paths = []
++        for obj in (base, pu, getattr(base, "predictor", None), getattr(base, "predict_unit", None)):
++            if obj is None:
++                continue
++            for attr in ("checkpoint_path", "ckpt_path", "model_path", "_checkpoint_path"):
++                v = getattr(obj, attr, None)
++                if isinstance(v, (str, os.PathLike)) and str(v):
++                    _rec_path(attr_paths, v)
++        if attr_paths or load_unit_paths:
++            proven = list(dict.fromkeys(attr_paths + load_unit_paths))
++        else:
++            pt_only = [p for p in torch_load_paths if p.lower().endswith((".pt", ".pth", ".ckpt", ".safetensors"))]
++            proven = list(dict.fromkeys(pt_only or torch_load_paths))
+         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
+-                     "model": "uma-s-1p1", "task": "omat", "inference_settings": "default"})
+-        ck = sorted(glob.glob(os.path.expanduser("~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True)
+-                    + glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True))
+-        info["checkpoint"] = [{"path": os.path.realpath(c), "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in ck] or "⚠ 체크포인트 파일을 못 찾았다 — 결박 불가"
++                     "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
++                     "loaded_checkpoint_paths": proven,
++                     "loaded_checkpoint_path": proven[0] if len(proven) == 1 else None})
++        if len(proven) == 1:
++            c0 = proven[0]
++            info["checkpoint"] = [{"path": c0, "sha256": _sha(c0), "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
++        else:
++            ck = sorted(glob.glob(os.path.expanduser("~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True)
++                        + glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True))
++            info["checkpoint"] = [{"path": os.path.realpath(c), "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in ck] or "⚠ 체크포인트 파일을 못 찾았다 — 결박 불가"
+     else:
+         raise SlabError(f"모르는 계산기 {kind}")
+     if d3_kind == "none":
+diff --git a/tools/wad/run_gb_theta_uma_ibb.sbatch b/tools/wad/run_gb_theta_uma_ibb.sbatch
+index 0a31b2b9b..eff1cea2e 100644
+--- a/tools/wad/run_gb_theta_uma_ibb.sbatch
++++ b/tools/wad/run_gb_theta_uma_ibb.sbatch
+@@ -35,11 +35,20 @@ DRV=$REPO/tools/wad/gb_theta_uma.py
+ BULK_SHA256=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 (db/structures/comp1_V0_k444.xyz) — 드라이버가 후보 파일의 bulk.sha256 과 맞댄다
+ JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
+ T0=$(date +%s)
+-# 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9)
++# 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9 · RUN_DIR == JOBDIR 포함 비파괴)
+ if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
+-  mkdir -p "$JOBDIR"
+-  echo "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 은 건드리지 않는다)" | tee "$JOBDIR/STOPPED.txt"
+-  echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
++  _rd_real=$(readlink -m "$RUN_DIR" 2>/dev/null || echo "$RUN_DIR")
++  _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
++  if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then
++    printf '%s\n' "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 및 done.txt · STOPPED.txt 는 건드리지 않는다)" >&2
++    if [ -d "$JOBDIR" ]; then
++      printf '[%s] RC=2 STOP: V1 RUN_DIR 거부 (RUN_DIR=%s · 기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "$RUN_DIR" >> "$JOBDIR/v1_refused_attempts.log" 2>/dev/null || true
++    fi
++  else
++    mkdir -p "$JOBDIR"
++    echo "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 은 건드리지 않는다)" | tee "$JOBDIR/STOPPED.txt"
++    echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
++  fi
+   exit 2
+ fi
+ if [ -n "${RUN_DIR:-}" ]; then
