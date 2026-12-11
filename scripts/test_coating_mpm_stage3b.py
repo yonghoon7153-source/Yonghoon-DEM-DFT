@@ -104,7 +104,7 @@ def _make_synthetic_3b0_results() -> dict[str, dict]:
             "three_dimensional_go": False,
             "status": "COMPLETE",
             "steps_done": sp["planned_steps"],
-            "sim_time": 10.379400759,
+            "sim_time": t_tot,
             "tail_window_steps": 695,
             "se_se_normal_mode": "com_centerline",
             "cells": c,
@@ -205,7 +205,7 @@ def _make_synthetic_3b1_results() -> tuple[dict[str, dict], dict[str, dict]]:
             "three_dimensional_go": False,
             "status": "COMPLETE",
             "steps_done": sp["planned_steps"],
-            "sim_time": 10.379400759,
+            "sim_time": s3b.T_TOTAL_STAGE3B,
             "tail_window_steps": 695 * int(sp["n_sub"]),
             "se_se_normal_mode": "com_centerline",
             "cells": sp["cells"],
@@ -1015,8 +1015,8 @@ class TestCoatingStage3B(unittest.TestCase):
             self.assertIsNone(entry["separation_step"])
             self.assertEqual(entry["outcome_category"], "UNOBSERVED")
 
-        # IM-07: keep v2.2 L168 registered left-endpoint formula primary until 1st-author IM07-Q1 ratification;
-        # record all 3 P2G-applied works independently, confirm trapezoidal O(dt^2) drop & BOTH zero-force ablations
+        # IM-07 (v2.3.2 ratified IM07-Q1): vector-displacement trapezoidal formula primary;
+        # record all 3 P2G-applied works independently, confirm error drop & BOTH zero-force ablations
         sp_c = dict(
             arm_id="IM07_TRAP_CONV", registration=s3b.STAGE3B1_REGISTRATION, study_scope="IM07_TEST",
             cells=12, seed=202, mu=0.5, w_star=3e-3, w_ad=3e-3 * cm.SIGMA_Y * cm.D_SE,
@@ -1026,23 +1026,25 @@ class TestCoatingStage3B(unittest.TestCase):
         ph2 = [(p, n * 2, q / 2.0, vx, vy) for p, n, q, vx, vy in ph1]
         r_dt1 = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
         r_dt2 = s3b.run_stage3b_cluster_arm(eng, dict(sp_c, dt_nominal=dt12 / 2.0, dt_eff=dt12 / 2.0), custom_phases=ph2)
-        self.assertEqual(r_dt1["adhesion"]["coh_work_formula"], "v22_registered_left_endpoint_p2g_applied")
-        self.assertEqual(r_dt1["adhesion"]["im07_status"], "OPEN_PENDING_FIRST_AUTHOR_RERATIFICATION_IM07_Q1")
-        self.assertEqual(r_dt1["adhesion"]["cum_w_coh_open"], r_dt1["adhesion"]["cum_w_coh_open_registered_v22"])
-        self.assertIn("cum_w_coh_open_trap_proposed", r_dt1["adhesion"])
+        self.assertEqual(r_dt1["adhesion"]["coh_work_formula"], "v232_ratified_vector_trapezoidal_p2g_applied")
+        self.assertEqual(r_dt1["adhesion"]["im07_status"], "RATIFIED_IM07_Q1_VECTOR_TRAPEZOIDAL_20261211")
+        self.assertEqual(r_dt1["adhesion"]["cum_w_coh_open"], r_dt1["adhesion"]["cum_w_coh_open_trap_ratified"])
+        self.assertEqual(r_dt1["adhesion"]["cum_w_coh_open"], r_dt1["adhesion"]["cum_w_coh_open_trap_proposed"])
+        self.assertEqual(r_dt1["adhesion"]["coh_work_balance_rel_err"], r_dt1["adhesion"]["coh_work_balance_trap_ratified_rel_err"])
+        self.assertIn("cum_w_coh_open_registered_v22", r_dt1["adhesion"])
         self.assertIn("cum_w_coh_open_mid_vel_diag", r_dt1["adhesion"])
         self.assertLess(
-            r_dt2["adhesion"]["coh_work_balance_trap_proposed_rel_err"],
-            r_dt1["adhesion"]["coh_work_balance_trap_proposed_rel_err"],
+            r_dt2["adhesion"]["coh_work_balance_rel_err"],
+            r_dt1["adhesion"]["coh_work_balance_rel_err"],
         )
-        self.assertLess(r_dt2["adhesion"]["coh_work_balance_trap_proposed_rel_err"], 1.0e-3)
+        self.assertLess(r_dt2["adhesion"]["coh_work_balance_rel_err"], 1.0e-3)
         self.assertLessEqual(r_dt1["ledger_summary"]["max_registered_step_identity_rel_residual"], 1e-12)
         # Second ablation path (muting cm._bilinear_traction_only) MUST also report 0.0 work / 100% error across all 3
         orig_tr = cm._bilinear_traction_only
         with mock.patch.object(cm, "_bilinear_traction_only", lambda *a, **kw: 0.0 * orig_tr(*a, **kw)):
             r_muted = s3b.run_stage3b_cluster_arm(eng, sp_c, custom_phases=ph1)
         self.assertEqual(r_muted["adhesion"]["cum_w_coh_open"], 0.0)
-        self.assertEqual(r_muted["adhesion"]["cum_w_coh_open_trap_proposed"], 0.0)
+        self.assertEqual(r_muted["adhesion"]["cum_w_coh_open_registered_v22"], 0.0)
         self.assertEqual(r_muted["adhesion"]["cum_w_coh_open_mid_vel_diag"], 0.0)
         self.assertAlmostEqual(r_muted["adhesion"]["coh_work_balance_rel_err"], 1.0, places=6)
 
@@ -1257,6 +1259,150 @@ class TestCoatingStage3B(unittest.TestCase):
         self.assertIn("min_am_jn_node_raw", r_ab)
         self.assertIn("min_am_jn_node_cleaned_diag", r_ab)
         self.assertGreaterEqual(r_ab["min_am_jn_node_cleaned_diag"], 0.0)
+
+    def test_COAT3B_IMPL3_1211_final_closure_counterexamples(self) -> None:
+        """Codex COAT3B-IMPL3-1211 final counterexamples: IM-02 sub-step time & numeric-string rejection,
+        IM-03 3B-1 prereq OverflowError/ValueError & bad-lock stale-PASS overwrite, IM-05 contradictory
+        summary flags/gates refused at bundle, plus adjacent I3-N01 & I3-N02 consistency checks."""
+        import contextlib
+        import io
+        import unittest.mock as mock
+        import coating_mpm_stage3b as s3b
+        import make_coating_stage3b0_block as mk
+
+        r0 = _make_synthetic_3b0_results()
+        r1, b0 = _make_synthetic_3b1_results()
+        aid0 = "S3B0_C36_MU50_DT36_S202"
+        sp0_map = {sp["arm_id"]: sp for sp in s3b.build_stage3b0_specs()}
+        last_dt = s3b.build_stage3b_phases(sp0_map[aid0]["dt_eff"])[-1][2]
+
+        # IM-02: sub-step shifts (-0.20*dt, -0.249*dt) & numeric strings MUST all fail (3B0_HOLD)
+        for mut in (
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_time", d[aid0]["exited_disks"]["6"]["exit_time"] - 0.20 * last_dt),
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_time", d[aid0]["exited_disks"]["6"]["exit_time"] - 0.249 * last_dt),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_time", d[aid0]["per_disk_separation"][0]["separation_time"] - 0.20 * last_dt),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_time", d[aid0]["per_disk_separation"][0]["separation_time"] - 0.249 * last_dt),
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("com_v", ["0.01", 0.02]),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_com_v", ["0.0", 0.01]),
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_time", str(d[aid0]["exited_disks"]["6"]["exit_time"])),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_time", str(d[aid0]["per_disk_separation"][0]["separation_time"])),
+            lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_step", str(d[aid0]["exited_disks"]["6"]["exit_step"])),
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_step", str(d[aid0]["per_disk_separation"][0]["separation_step"])),
+            # Overflowing int (10**310) must cleanly fail validation without raising OverflowError
+            lambda d: d[aid0]["per_disk_separation"][0].__setitem__("separation_com_v", [10**310, 0.0]),
+        ):
+            rm = copy.deepcopy(r0)
+            mut(rm)
+            ev = s3b.evaluate_stage3b0_suite(rm)
+            self.assertEqual(ev["verdict"], "3B0_HOLD")
+            json.dumps(ev, allow_nan=False)
+
+        # IM-02 positive control: genuine sequential FP accumulation drift (~1.17e-11 <= 1e-9) MUST still pass
+        r_fp = copy.deepcopy(r0)
+        r_fp[aid0]["exited_disks"]["6"]["exit_time"] += 2.0e-11
+        r_fp[aid0]["per_disk_separation"][0]["separation_time"] -= 2.0e-11
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_fp)["verdict"], "3B0_PASS")
+
+        # I3-N01: aggregate registered residual inflated above max(step, cum) MUST fail (3B0_HOLD)
+        r_n01 = copy.deepcopy(r0)
+        r_n01[aid0]["ledger_summary"]["max_registered_identity_rel_residual"] = 9.0e-13
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_n01)["verdict"], "3B0_HOLD")
+
+        # I3-N02: min_am_jn_node_raw contradicting min_am_jn_node MUST fail (3B0_HOLD)
+        r_n02 = copy.deepcopy(r0)
+        r_n02[aid0]["min_am_jn_node"] = 0.0
+        r_n02[aid0]["min_am_jn_node_raw"] = -0.0125
+        self.assertEqual(s3b.evaluate_stage3b0_suite(r_n02)["verdict"], "3B0_HOLD")
+
+        # IM-03: --run-3b1 prereq OverflowError/ValueError & bad-lock MUST overwrite stale PASS with HOLD (0 worker calls)
+        with tempfile.TemporaryDirectory(prefix="im03_impl3_") as td:
+            out0 = Path(td) / "out0"
+            out1 = Path(td) / "out1"
+            def _save(rows: dict, folder: Path) -> None:
+                for k, v in rows.items():
+                    p = folder / k / "arm_receipt.json"
+                    p.parent.mkdir(parents=True, exist_ok=True)
+                    p.write_text(json.dumps(v, allow_nan=False) + "\n", encoding="utf-8")
+
+            for case in ("sweep_prereq_overflow", "sweep_prereq_exception", "base_bad_lock", "sweep_bad_lock"):
+                _save(b0, out0)
+                _save(r1, out1)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(s3b.main(["--evaluate-only", "--run-3b0", "--out", str(out0), "--allow-no-git"]), 0)
+                    self.assertEqual(s3b.main(["--evaluate-only", "--run-3b1", "--out", str(out1), "--base-3b0-dir", str(out0), "--allow-no-git"]), 0)
+                if case == "sweep_prereq_overflow":
+                    d_ov = copy.deepcopy(b0)
+                    d_ov[aid0]["per_disk_separation"][0]["separation_com_v"][0] = 10**310
+                    _save(d_ov, out0)
+                is1 = case.startswith("sweep")
+                tgt = out1 if is1 else out0
+                pub = tgt / ("stage3b1_summary.json" if is1 else "stage3b0_summary.json")
+                want_v = "3B1_HOLD" if is1 else "3B0_HOLD"
+                with contextlib.ExitStack() as stk:
+                    mw = stk.enter_context(mock.patch.object(s3b, "_run_one_3b_worker"))
+                    if case == "sweep_prereq_exception":
+                        stk.enter_context(mock.patch.object(s3b, "evaluate_stage3b0_suite", side_effect=ValueError("synthetic")))
+                    if case.endswith("bad_lock"):
+                        stk.enter_context(mock.patch.object(s3b, "LOCKED_STAGE3A_SHA256", "0" * 64))
+                    args_c = ["--run-" + ("3b1" if is1 else "3b0"), "--workers", "1", "--out", str(tgt), "--base-3b0-dir", str(out0), "--allow-no-git"]
+                    if case.endswith("bad_lock"):
+                        args_c.append("--evaluate-only")
+                    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                        rc_c = s3b.main(args_c)
+                self.assertEqual(rc_c, 2, f"{case} should exit rc=2")
+                self.assertEqual(mw.call_count, 0, f"{case} must call 0 workers")
+                after_j = json.loads(pub.read_text(encoding="utf-8"))
+                self.assertEqual(after_j["verdict"], want_v, f"{case} left stale PASS: {after_j}")
+
+        # IM-05: summary consistency helper & POSIX bundle MUST reject physics_result=True and gates.G3B0-L=False
+        ev_pass = s3b.evaluate_stage3b0_suite(r0)
+        self.assertTrue(s3b.verify_stage3b0_summary_consistency(ev_pass, ev_pass)["pass"])
+        s_bad_flag = copy.deepcopy(ev_pass)
+        s_bad_flag["physics_result"] = True
+        self.assertFalse(s3b.verify_stage3b0_summary_consistency(s_bad_flag, ev_pass)["pass"])
+        s_bad_gate = copy.deepcopy(ev_pass)
+        s_bad_gate["gates"]["G3B0-L"] = False
+        self.assertFalse(s3b.verify_stage3b0_summary_consistency(s_bad_gate, ev_pass)["pass"])
+
+        if os.name == "posix":
+            sh_path = REPO / "docs/reviews/coating_stage3b0_run_20261210/s3b0_run.sh"
+            with tempfile.TemporaryDirectory(prefix="im05_impl3_") as td:
+                td_p = Path(td)
+                run_d = td_p / "run"
+                out_d = run_d / "out"
+                out_d.mkdir(parents=True)
+                sh_c = run_d / "s3b0_run.sh"
+                sh_c.write_bytes(sh_path.read_bytes())
+                sh_c.chmod(sh_c.stat().st_mode | stat.S_IXUSR)
+                code_tgz = td_p / "code.tgz"
+                self.assertEqual(mk.make_code_tgz(code_tgz), 0)
+                (run_d / "code").mkdir()
+                with tarfile.open(code_tgz, "r:gz") as tf:
+                    tf.extractall(run_d / "code", filter="data")
+                env_s = os.environ.copy()
+                env_s.update(
+                    RUN_DIR=str(run_d), CODE_ROOT=str(run_d / "code"), OUT_DIR=str(out_d),
+                    PY_VENV=sys.executable, RUN_MODE="local", HOST_ROLE="cpu_workstation",
+                )
+                for tag, mod_rec, mod_sum in (
+                    ("contradictory_flag", None, s_bad_flag),
+                    ("contradictory_gates", None, s_bad_gate),
+                    ("exit_minus_0.2dt", lambda d: d[aid0]["exited_disks"]["6"].__setitem__("exit_time", d[aid0]["exited_disks"]["6"]["exit_time"] - 0.20 * last_dt), ev_pass),
+                    ("numeric_text_v", lambda d: d[aid0]["exited_disks"]["6"].__setitem__("com_v", [str(d[aid0]["exited_disks"]["6"]["com_v"][0]), d[aid0]["exited_disks"]["6"]["com_v"][1]]), ev_pass),
+                ):
+                    dm = copy.deepcopy(r0)
+                    if mod_rec is not None:
+                        mod_rec(dm)
+                    for k, v in dm.items():
+                        (out_d / k).mkdir(exist_ok=True)
+                        (out_d / k / "arm_receipt.json").write_text(json.dumps(v, allow_nan=False) + "\n", encoding="utf-8")
+                    (out_d / "stage3b0_summary.json").write_text(json.dumps(mod_sum, allow_nan=False) + "\n", encoding="utf-8")
+                    tgz = run_d / "stage3b0_receipt.tgz"
+                    if tgz.exists():
+                        tgz.unlink()
+                    rb = subprocess.run(["bash", str(sh_c), "bundle"], env=env_s, capture_output=True, text=True)
+                    self.assertEqual(rb.returncode, 2, f"bundle MUST refuse {tag}: {rb.stdout}")
+                    self.assertFalse(tgz.exists(), f"bundle must not leave tgz on {tag}")
 
 
 if __name__ == "__main__":
