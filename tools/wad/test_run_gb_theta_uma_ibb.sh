@@ -41,7 +41,7 @@ PY
 r01 V1 입력 sha256 대조 끔	(cd in && sha256sum -c --quiet SHA256SUMS) > /dev/null 2>&1 || stop 3	true || stop 3
 r02 GPU 장 수 검사 끔	[ "$NV" = 1 ] || stop 2	true || stop 2
 r03 중복 실행 가드 끔	| grep -qxF -- "$R/out"; then	| false; then
-r04 V1 이어 돌리기 허용	if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then stop 2	if false; then stop 2
+r04 V1 이어 돌리기 허용	if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then	if false; then
 r05 이어 돌리기 후보 대조 끔	[ "$H" = "$HS" ] || stop 3	true || stop 3
 r06 uma env 검사 끔	"$PY" -c "import fairchem.core, torch, ase, numpy" > /dev/null 2>&1 || stop 2	true || stop 2
 r07 preflight 끔	"$PY" -u "$DRV" "${ARGS[@]}" --preflight > preflight.log 2>&1; prc=$?	prc=0
@@ -57,6 +57,8 @@ r16 --bulk_sha256 안 넘김	--out "$R/out" --bulk_sha256 "$BULK_SHA256")	--out 
 r17 벌크 거부를 RC 2 로	  8) stop 8 "벌크	  8) stop 2 "벌크
 r18 본 실행 rc 8 뜻 지움	8) why="벌크 거부 (θ 개정 1 ①)";;	8x) why="벌크 거부 (θ 개정 1 ①)";;
 r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (preflight.log)";;	  *) stop 8 "드라이버 preflight 거부 (preflight.log)";;
+r20 Q9 V1 RUN_DIR 거부 전 done.txt 삭제	echo "STOP: V1 은 이어 돌리지 않는다	rm -f "$RUN_DIR/done.txt"; echo "STOP: V1 은 이어 돌리지 않는다
+r21 Q9 원자적 mkdir 잠금 끔	if ! mkdir "$LOCKDIR" 2>/dev/null; then	if false; then
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -95,9 +97,10 @@ chk 1 'grep -q "^HF=1 -u .*gb_theta_uma.py v1-run --src $R/in --out $R/out --dev
 chk 1 '[ -s "$R/gpumem.csv" ]'; chk 1 '[ -s "$R/preflight.log" ] && grep -q "preflight ✓" "$R/preflight.log"'
 novals() { for f in "$@"; do [ -s "$f" ] && ! grep -qE -- "[0-9]\.[0-9]{3,}" "$f" || return 1; done; }   # ⑯ 파일이 없으면 통과가 아니다
 chk 16 'novals "$R/run.log" "$R/out/progress.txt" "$R/chain.log"'
-# ② V1 이어 돌리기 → 거부 · 봉인 그대로
-KEEP_HOME=1 fresh; h0=$(sha256sum "$R/out/v1_uma_energies.json"); rc=$(run 102 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
-chk 2 '[ "$rc" = 2 ]'; chk 2 'grep -q "V1 은 이어 돌리지 않는다" "$R/STOPPED.txt"'; chk 2 '[ "$(sha256sum "$R/out/v1_uma_energies.json")" = "$h0" ]'; chk 2 '[ ! -s "$T/py_args.txt" ]'
+# ② V1 이어 돌리기 → 거부 · 기존 완료 표지 (done.txt · STOPPED.txt 부재) · 봉인 100% 보존 (Q9)
+KEEP_HOME=1 fresh; h0=$(sha256sum "$R/out/v1_uma_energies.json"); d_v1=$(cat "$R/done.txt"); rc=$(run 102 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
+chk 2 '[ "$rc" = 2 ]'; chk 2 '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2 '[ ! -e "$R/STOPPED.txt" ]'; chk 2 '[ ! -L "$J/gbth_102" ]'
+chk 2 'grep -q "V1 은 이어 돌리지 않는다" "$J/gbth_102/STOPPED.txt"'; chk 2 '[ "$(sha256sum "$R/out/v1_uma_energies.json")" = "$h0" ]'; chk 2 '[ ! -s "$T/py_args.txt" ]'
 # ③ V1 입력 sha256 불일치 → RC 3 · 드라이버 안 돎
 fresh; mkv1; echo "! 바뀜" >> "$T/src_v1/03_d00p50.in"; rc=$(run 103 MODE=v1-run SRC="$T/src_v1"); R=$J/gbth_103
 chk 3 '[ "$rc" = 3 ]'; chk 3 'grep -q "sha256 불일치" "$R/STOPPED.txt"'; chk 3 'grep -q "^RC=3 " "$R/done.txt"'; chk 3 '[ ! -s "$T/py_args.txt" ]'
@@ -132,6 +135,12 @@ chk 7 '[ "$rc" = 5 ]'; chk 7 '[ "$(cat "$R9/done.txt")" = "$d0" ]'; chk 7 '[ ! -
 KEEP_HOME=1 fresh; mkv1; "$PY3" -c "import time; time.sleep(60)" gb_theta_uma.py --out "$T/elsewhere/out" & BG=$!
 sleep 0.5; rc=$(run 117 MODE=v1-run SRC="$T/src_v1"); kill $BG 2>/dev/null; wait $BG 2>/dev/null
 chk 7 '[ "$rc" = 0 ]'
+# ⑦b 원자적 mkdir 잠금 (.run.lock) 충돌 → RC 5 · 기존 done.txt 보존 · 정상 종료 뒤 .run.lock 자동 정리 (Q9)
+KEEP_HOME=1 fresh; chk 7 '[ ! -e "$R9/.run.lock" ]'
+d_lk=$(cat "$R9/done.txt"); mkdir "$R9/.run.lock"; echo "HOST=other-node PID=99999 JOB=999" > "$R9/.run.lock/owner.txt"
+rc=$(run 122 MODE=sweep PLANE=toy SRC="$T/src_toy" RUN_DIR="$R9")
+chk 7 '[ "$rc" = 5 ]'; chk 7 '[ "$(cat "$R9/done.txt")" = "$d_lk" ]'; chk 7 '[ ! -e "$R9/STOPPED.txt" ]'; chk 7 '[ ! -s "$T/py_args.txt" ]'; chk 7 'grep -q ".run.lock" "$T/log_122.txt"'
+rm -rf "$R9/.run.lock"
 # ⑧ MODE · PLANE · 후보 파일 없음 → RC 2
 fresh; rc=$(run 108 MODE=relax SRC="$T/src_toy"); chk 8 '[ "$rc" = 2 ] && grep -q "MODE=" "$J/gbth_108/STOPPED.txt"'
 rc=$(run 118 MODE=sweep SRC="$T/src_toy"); chk 8 '[ "$rc" = 2 ] && grep -q "PLANE=" "$J/gbth_118/STOPPED.txt"'

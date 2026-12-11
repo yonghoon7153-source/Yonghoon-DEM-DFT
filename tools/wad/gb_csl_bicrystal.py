@@ -134,8 +134,9 @@ SIGMA_BAR_LABEL = "두 입계 다름 (평균)"            # 개정 2 ② — σ�
 SIGMA_BAR_LABEL_ASCII = "two GBs differ (mean)"   # CSV (ASCII 만)
 SIGMA_BAR = ("σ̄ = ΔE / (2A) — 셀에 든 두 입계 (위 끝면 + 그 거울상 · 아래 끝면 + 그 거울상) 의 평균 · 표지 '" + SIGMA_BAR_LABEL
              + "' · 입계 하나의 값처럼 쓰지 않는다 (개정 2 ②)")
-EQ4_RULE = ("④ 두 입계 같음 = 기록만 (개정 2 ② · 게이트 아님) — 후보마다 두 입계를 잇는 등거리 변환의 최소 어긋남 (Å · equal_gb full · "
-            "시도한 연산 중 원자마다 최대 어긋남의 최솟값 · τ = 기준 원자 잇기라 위쪽 경계) · 0.05 Å 안 · 1:1 이면 ok (기록)")
+EQ4_RULE = ("④ 두 입계 같음 = 기록만 (개정 2 ② · 게이트 아님) — 후보마다 두 입계를 잇는 등거리 변환의 dev_min_A (Å · equal_gb full · "
+            "이산 τ (기준 원자 잇기) 로 구한 다대일 최근접 거리 (many-to-one nearest-neighbor) 목적함수의 연속 이동 최솟값에 대한 상한 · "
+            "1:1 대응 (bijective) 상한이 아님 · bijective 는 비게이팅 기록) · 0.05 Å 안 · 1:1 이면 ok (기록)")
 SEP_RULE = ("입계마다 (① 셀 가운데 · ② 셀 경계) z 틈 (알갱이 표지로 펼친 z) > SEP_MIN 0.05 Å 면 z 면 하나로 갈린다 · 아니면 섞임 — "
             "섞인 입계는 여는 계산 (UMA W ⑩ · V3) 에 못 쓴다 · σ̄ 순위 · V3b 에는 표지만 (개정 2 ④)")
 
@@ -747,8 +748,10 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE, full=False
     """④ 입계 ② 면 (z1 · 셀 경계) → 입계 ① 면 (z2 · c/2) 으로 보내고 원자마다 tol 안에서 구조를 자기 자신으로 보내는 (W | τ) 를 찾는다.
     W = W∥ ⊕ (±1) (면내 격자 점군 전부) · τ = 가장 드문 원소의 첫 원자를 같은 원소 원자마다 잇는다 (자리 가정 없음).
     반환 {ok, op (꼴), W, tau, dev_A (성립한 연산의 최대 어긋남), best (안 되면 가장 가까운 것), n_tried}.
-    full = True (개정 2 ② · 기록): 기준 원소 0.5 Å 거르기 · 첫 성립에서 멈추기 없이 시도한 연산을 다 보고 dev_min_A (원자마다 최대 어긋남의 최솟값 ·
-    best = 그 연산) 를 더한다 · τ 는 (기준 원자 잇기 그대로 — 입계 면 교환 1 Å 안일 때) 와 (면내 = 기준 원자 잇기 · z = 입계 면을 정확히 맞바꾸는 이동) 둘 ·
+    full = True (개정 2 ② · 기록): 기준 원소 0.5 Å 거르기 · 첫 성립에서 멈추기 없이 시도한 연산을 다 보고 dev_min_A 를 더한다 —
+    dev_min_A 는 다대일 최근접 거리 (many-to-one nearest-neighbor) 목적함수의 연속 이동 최솟값에 대한 이산 이동 상한이다
+    (1:1 bijective 대응 상한이 아님 · best.bijective 는 비게이팅 기록만) ·
+    τ 는 (기준 원자 잇기 그대로 — 입계 면 교환 1 Å 안일 때) 와 (면내 = 기준 원자 잇기 · z = 입계 면을 정확히 맞바꾸는 이동) 둘 ·
     ok · op · dev_A = 0.05 Å 안 · 1:1 인 연산 가운데 가장 작은 것 (없으면 ok 거짓)."""
     cell = atoms.cell.array
     c = cell[2, 2]
@@ -812,11 +815,13 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE, full=False
 
 
 def eq4_record(eq):
-    """개정 2 ② — equal_gb(full=True) 결과 → 후보 기록 (게이트 아님): ok (0.05 Å 안 · 1:1 연산 있음) · dev_min_A (최소 어긋남 Å · 시도한 연산이
-    없으면 None) · op · bijective (그 최소 연산) · n_tried · op_ok · dev_ok_A (ok 일 때 그 연산)."""
+    """개정 2 ② — equal_gb(full=True) 결과 → 후보 기록 (게이트 아님): ok (0.05 Å 안 · 1:1 연산 있음) ·
+    dev_min_A (다대일 최근접 거리 목적함수의 연속 이동 최솟값에 대한 상한 Å · 1:1 대응 상한 아님 · 시도 없으면 None) ·
+    op · bijective (비게이팅 기록) · n_tried · op_ok · dev_ok_A (ok 일 때 그 연산)."""
     b = eq.get("best") or {}
     ok = bool(eq.get("ok"))
-    return {"ok": ok, "dev_min_A": eq.get("dev_min_A"), "op": b.get("op"), "bijective": b.get("bijective"), "n_tried": eq.get("n_tried"),
+    return {"ok": ok, "dev_min_A": eq.get("dev_min_A"), "dev_min_objective": "many_to_one_nearest_neighbor_upper_bound",
+            "op": b.get("op"), "bijective": b.get("bijective"), "n_tried": eq.get("n_tried"),
             "op_ok": eq.get("op") if ok else None, "dev_ok_A": eq.get("dev_A") if ok else None}
 
 
@@ -1461,6 +1466,19 @@ def _selftest():
         sm_ = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=T, capture_output=True, text=True)
         ck("P13 SHA256SUMS = 네 파일 (counts.json · CSV 셋) · sha256sum -c 통과", sm_.returncode == 0
            and len(open(os.path.join(T, "SHA256SUMS"), encoding="utf-8").read().splitlines()) == 4, sm_.stdout + sm_.stderr)
+    # ── Q7: dev_min_A 는 다대일 최근접 거리 목적함수의 연속 이동 최솟값 상한 (1:1 bijective 상한 아님 · bijective 비게이팅 기록 · ok 는 1:1 필수)
+    from ase import Atoms as _Atoms
+    ck("P17 Q7 EQ4_RULE · equal_gb 문서가 dev_min_A 를 다대일 최근접 거리 상한으로 명시 (1:1 상한 아님)",
+       "다대일 최근접 거리" in EQ4_RULE and "1:1 대응 (bijective) 상한이 아님" in EQ4_RULE
+       and "다대일 최근접 거리" in (equal_gb.__doc__ or ""))
+    # 두 원자가 같은 최근접 원자로 쏠리는 비일대일 반례: many-to-one dev_min_A ≤ 0.03 Å 이지만 bijective=False → ok=False
+    nb_at = _Atoms(["P", "P", "Li", "Li", "Li"],
+                   positions=[[0.0, 0.0, 0.0], [0.0, 0.0, 5.0], [2.0, 2.0, 0.02], [2.0, 2.0, 9.98], [2.0, 2.0, 5.0]],
+                   cell=[[6.0, 0.0, 0.0], [0.0, 6.0, 0.0], [0.0, 0.0, 10.0]], pbc=True)
+    nb_eq = eq4_record(equal_gb(nb_at, full=True))
+    ck("N17 Q7 다대일 최근접 대응 (bijective=False · dev_min_A ≤ 0.03 Å) → ok=False · bijective=False · dev_min_objective 기록",
+       nb_eq["ok"] is False and nb_eq["bijective"] is False and nb_eq["dev_min_A"] is not None and nb_eq["dev_min_A"] <= 0.03
+       and nb_eq["dev_min_objective"] == "many_to_one_nearest_neighbor_upper_bound", nb_eq)
     ck("P6 ⑥ 간격 격자 −0.5 … +1.5 (0.25 · 9 점)", GAPS == (-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5))
     with tempfile.TemporaryDirectory() as T:   # SHA256SUMS 줄 — 실행기가 이 줄로 후보 파일을 대조한다
         for nm, tx in (("candidates_111.json", "a"), ("candidates_100.json", "b"), ("candidates_111.json", "c")):
@@ -1774,6 +1792,8 @@ MUTANTS = (
     ("m35 V3 점검이 섞인 입계도 엶", "v3_input_check(to_boundary(at, lab, k)[0]) if rec[\"separable_delta0\"][k]", "v3_input_check(to_boundary(at, lab, k)[0]) if True"),
     ("m36 같은 높이 사이도 자름 (tie 0)", "def height_cuts(h, d, tie=H_TIE):", "def height_cuts(h, d, tie=0.0):"),
     ("m37 ④ full 에서 정확한 면 교환 τ 뺌 (시도 없는 후보)", "                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))\n", ""),
+    ("m38 Q7 equal_gb ok 에서 1:1 (allbij) 조건 뺌", "worst <= tol and allbij", "worst <= tol"),
+    ("m39 Q7 dev_min_A 다대일 최근접 거리 표기 빠짐", '"dev_min_objective": "many_to_one_nearest_neighbor_upper_bound"', '"dev_min_objective": "bijective_upper_bound"'),
 )
 
 if __name__ == "__main__":

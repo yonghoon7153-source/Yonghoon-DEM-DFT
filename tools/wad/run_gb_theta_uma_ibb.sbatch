@@ -35,6 +35,13 @@ DRV=$REPO/tools/wad/gb_theta_uma.py
 BULK_SHA256=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 (db/structures/comp1_V0_k444.xyz) — 드라이버가 후보 파일의 bulk.sha256 과 맞댄다
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
 T0=$(date +%s)
+# 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9)
+if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
+  mkdir -p "$JOBDIR"
+  echo "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 은 건드리지 않는다)" | tee "$JOBDIR/STOPPED.txt"
+  echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
+  exit 2
+fi
 if [ -n "${RUN_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
   mkdir -p "$HOME/work/ibb_jobs" && ln -sfn "$RUN_DIR" "$JOBDIR"; R=$RUN_DIR
@@ -50,10 +57,20 @@ for x in $(pgrep -f "gb_theta_uma.py"); do
     echo "STOP: 같은 출력 폴더로 도는 드라이버가 있다 (PID $x) — 그 폴더의 done.txt · STOPPED.txt 는 건드리지 않는다"; exit 5
   fi
 done
+# 원자적 mkdir 잠금 — 노드/프로세스 간 동시 같은 폴더 작성 차단 (잠금 충돌 시 기존 done.txt · STOPPED.txt 보존 · Q9)
+LOCKDIR="$R/.run.lock"
+if ! mkdir "$LOCKDIR" 2>/dev/null; then
+  OWNER=$(cat "$LOCKDIR/owner.txt" 2>/dev/null || echo "알 수 없음")
+  echo "STOP: 같은 출력 폴더 잠금 충돌 (.run.lock · 소유: $OWNER) — 그 폴더의 done.txt · STOPPED.txt 는 건드리지 않는다"; exit 5
+fi
+printf 'HOST=%s PID=%s JOB=%s AT=%s\n' "$(hostname)" "$$" "${SLURM_JOB_ID:-0}" "$(date '+%F %T')" > "$LOCKDIR/owner.txt"
+SMI=""
+cleanup() { [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null || true; rm -rf "$LOCKDIR"; }
+trap cleanup EXIT
+trap 'exit 143' TERM INT
 rm -f done.txt STOPPED.txt
 stop() { echo "STOP: $2" > STOPPED.txt; echo "RC=$1 WALL_S=$(( $(date +%s) - T0 ))" > done.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; exit "$1"; }
 case "$MODE" in v1-run|sweep) ;; *) stop 2 "MODE='$MODE' (v1-run | sweep 만)";; esac
-if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then stop 2 "V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로)"; fi
 [ -f "$DRV" ] || stop 2 "드라이버 없음 (REPO/tools/wad/gb_theta_uma.py)"
 mkdir -p in out
 if [ "$MODE" = v1-run ]; then
@@ -94,7 +111,6 @@ case $prc in
 esac
 # GPU 메모리 표본 — 한 번씩 불러 바로 쓴다 ('-l' 은 버퍼에 남은 채 끊겨 0 바이트 · k1 12-07)
 ( while :; do nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null; sleep 5; done ) & SMI=$!
-trap 'kill $SMI 2>/dev/null' EXIT
 echo "[$(date '+%F %T')] 시작 $MODE ${PLANE}" >> chain.log
 "$PY" -u "$DRV" "${ARGS[@]}" --device cuda >> run.log 2>&1; rc=$?
 kill $SMI 2>/dev/null

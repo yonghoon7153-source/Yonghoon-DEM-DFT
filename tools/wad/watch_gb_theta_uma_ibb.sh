@@ -21,6 +21,76 @@ sealed_ok() {  # $1 봉인 JSON — 옆 .sha256 과 같으면 0
   [ -s "$1" ] && [ -s "$1.sha256" ] && [ "$(cut -d' ' -f1 "$1.sha256")" = "$(sha256sum "$1" | cut -d' ' -f1)" ]
 }
 
+log_status_codes() {  # Q9: 자유 형식 예외/로그 문구를 화면에 복사하지 않고 허용된 고정 상태 코드만 출력
+  [ -s "$1" ] || return 0
+  python3 -I - "$1" <<'PY'
+import re, sys
+ALLOW = {
+    "SlabError": "SLAB_ERROR", "Refuse": "INPUT_REFUSE", "BulkRefuse": "BULK_REFUSE",
+    "CannotJudge": "CANNOT_JUDGE", "ValueError": "VALUE_ERROR", "RuntimeError": "RUNTIME_ERROR",
+    "OSError": "OS_ERROR", "MemoryError": "MEMORY_ERROR", "TimeoutError": "TIMEOUT_ERROR",
+    "FileNotFoundError": "FILE_NOT_FOUND", "KeyError": "KEY_ERROR", "TypeError": "TYPE_ERROR",
+}
+EXC_RE = re.compile(r"^([A-Za-z_.]*(?:Error|Exception))(?::|$)")
+out = []
+with open(sys.argv[1], "r", encoding="utf-8", errors="replace") as fh:
+    for ln in fh:
+        s = ln.rstrip("\r\n")
+        if s.startswith("⛔ 벌크 거부:"):
+            out.append("⚠ 로그 ⛔ 벌크 거부 [BULK_REFUSE] (상세는 run.log)")
+        elif s.startswith("⛔ 거부:"):
+            out.append("⚠ 로그 ⛔ 거부 [INPUT_REFUSE] (상세는 run.log)")
+        elif s.startswith("⛔ 멈춤:"):
+            out.append("⚠ 로그 ⛔ 멈춤 [DRIVER_STOP] (상세는 run.log)")
+        elif s.startswith("⛔"):
+            out.append("⚠ 로그 ⛔ 중단 [DRIVER_HALT] (상세는 run.log)")
+        elif s.startswith("Traceback"):
+            out.append("⚠ 로그 [PYTHON_TRACEBACK] 예외 추적 기록됨 (상세는 run.log)")
+        else:
+            m = EXC_RE.match(s)
+            if m:
+                cls = m.group(1).rsplit(".", 1)[-1]
+                code = ALLOW.get(cls, "UNCLASSIFIED_EXCEPTION")
+                out.append(f"⚠ 로그 [{code}] 예외 기록됨 (상세는 run.log)")
+for item in out[-2:]:
+    print(item)
+PY
+}
+
+parse_v1_gates() {  # Q9: JSON 파싱 (들여쓰기 무관) + 현재 봉인 SHA 대조 + strict bool + 개별/종합 정합성
+  python3 -I - "$1" "$2" <<'PY'
+import json, sys
+try:
+    d = json.load(open(sys.argv[1], encoding="utf-8"))
+except Exception:
+    print("UNVERIFIED:JSON_PARSE_ERROR")
+    sys.exit(0)
+if not isinstance(d, dict):
+    print("UNVERIFIED:INVALID_SCHEMA")
+    sys.exit(0)
+inp = d.get("inputs_sha256")
+sealed_ref = inp.get("sealed") if isinstance(inp, dict) else None
+if not isinstance(sealed_ref, str) or sealed_ref != sys.argv[2]:
+    print("UNVERIFIED:SEALED_SHA_MISMATCH")
+    sys.exit(0)
+gates = d.get("gates")
+if not isinstance(gates, dict):
+    print("UNVERIFIED:MISSING_GATES")
+    sys.exit(0)
+g1 = gates.get("V1①").get("pass") if isinstance(gates.get("V1①"), dict) else None
+g2 = gates.get("V1②").get("pass") if isinstance(gates.get("V1②"), dict) else None
+vp = d.get("V1_pass")
+if not (isinstance(g1, bool) and isinstance(g2, bool) and isinstance(vp, bool)):
+    print("UNVERIFIED:INVALID_BOOL")
+    sys.exit(0)
+if vp != (g1 and g2):
+    print("UNVERIFIED:INCONSISTENT_VERDICT")
+    sys.exit(0)
+w = lambda b: "통과" if b else "못 넘음"
+print(f"OK:{w(g1)}|{w(g2)}|{w(vp)}")
+PY
+}
+
 main() {
   local J=$1 q alive R P mode plane kind
   q=$(squeue -j "$J" -h -o "%j %T · 경과 %M / 한도 %l · %R" 2>/dev/null)
@@ -77,7 +147,7 @@ main() {
     [ -s done.txt ] || now="지금 $(tail -1 gpumem.csv | awk -F, '{ printf "%.1f", ($2 + 0) / 1024 }') GB · "
     echo "GPU    ${now}최대 $mx GB / 24"
   fi
-  [ -s run.log ] && grep -aE "^⛔|^[A-Za-z_.]*(Error|Exception)(:|$)|^Traceback" run.log | tail -2 | cutu 110 | sed 's/^/⚠ 로그 /'
+  log_status_codes run.log
   [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cutu 160)"
   if [ ! -s done.txt ] && [ $alive = 0 ] && [ -z "$q" ] && [ -f "$P" ]; then
     echo "⚠ 경고 큐에 없는데 done.txt 없음 (시간 한도 · 노드 문제로 잘렸을 수 있다 — 훑기는 RUN_DIR 로 이어 돌리기)"
@@ -90,10 +160,19 @@ main() {
     if sealed_ok "$sj"; then
       local g="게이트 (V1 ① · ②) 는 v1-judge 로 (sha256 을 open_items · 카드에 먼저 적은 뒤)"
       if [ -s out/v1_gates.json ]; then
-        local a b c
-        w() { grep -aoE "\"$1\": *\{[^}]*\}" out/v1_gates.json | grep -q '"pass": *true' && echo 통과 || echo "못 넘음"; }
-        a=$(w "V1①"); b=$(w "V1②"); grep -aqE '"V1_pass": *true' out/v1_gates.json && c=통과 || c="못 넘음"
-        g="V1 ① $a · ② $b → V1 $c (게이트 표 v1_gates.json)"
+        local cur_sha gres
+        cur_sha=$(sha256sum "$sj" | cut -d' ' -f1)
+        gres=$(parse_v1_gates out/v1_gates.json "$cur_sha")
+        case $gres in
+          OK:*)
+            local rest=${gres#OK:} a b c
+            a=${rest%%|*}; rest=${rest#*|}; b=${rest%%|*}; c=${rest#*|}
+            g="V1 ① $a · ② $b → V1 $c (게이트 표 v1_gates.json)";;
+          UNVERIFIED:*)
+            g="판정 미확인 (v1_gates.json ${gres#UNVERIFIED:} — 현재 봉인 SHA 불일치/손상)";;
+          *)
+            g="판정 미확인 (v1_gates.json 판독 불가)";;
+        esac
       fi
       echo "판정   V1 봉인 ✓ · 단일점 $(kv done)/$(kv total) · sha256 $(cut -c1-16 "$sj.sha256")… · $g"
     elif [ -s "$sj" ]; then echo "판정   ⚠ 봉인 ✗ — v1_uma_energies.json sha256 이 옆 .sha256 과 다르다 (쓰지 않는다)"
@@ -171,14 +250,36 @@ selftest() {
   seal "$T/C/out/v1_uma_energies.json"; echo "RC=0 WALL_S=320" > "$T/C/done.txt"
   out=$(FAKE_Q="" RUN=$T/C main 9); chk C "══ θ UMA V1 단일점 · 잡 9"; chk C "단계   V1 단일점\[끝\] 봉인\[끝\]"; chk C "판정   V1 봉인 ✓ · 단일점 15/15"; chk C "v1-judge"
   chk C "탐침 2/2 = 주 점 기하"; nchk C "→ V1"; nchk C "0.4123"
-  echo '{"gates": {"V1①": {"metric": "x", "value_J_m2": 0.0612, "threshold_J_m2": 0.05, "pass": false}, "V1②": {"metric": "y", "value_J_m2": 0.0311, "threshold_J_m2": 0.05, "pass": true, "n": 15}}, "V1_pass": false}' > "$T/C/out/v1_gates.json"
+  local csha; csha=$(cut -d' ' -f1 "$T/C/out/v1_uma_energies.json.sha256")
+  echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"metric\": \"x\", \"value_J_m2\": 0.0612, \"threshold_J_m2\": 0.05, \"pass\": false}, \"V1②\": {\"metric\": \"y\", \"value_J_m2\": 0.0311, \"threshold_J_m2\": 0.05, \"pass\": true, \"n\": 15}}, \"V1_pass\": false}" > "$T/C/out/v1_gates.json"
   out=$(FAKE_Q="" RUN=$T/C main 9); chk C2 "V1 ① 못 넘음 · ② 통과 → V1 못 넘음"; nchk C2 "0.061"; nchk C2 "0.031"
-  echo '{"gates": {"V1①": {"pass": true}, "V1②": {"pass": true, "n": 15}}, "V1_pass": true}' > "$T/C/out/v1_gates.json"
+  echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": true}, \"V1②\": {\"pass\": true, \"n\": 15}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
   out=$(FAKE_Q="" RUN=$T/C main 9); chk C3 "V1 ① 통과 · ② 통과 → V1 통과"; nchk C3 "못 넘음"
+  # C4 Q9 다른 봉인을 가리키는 게이트 표 (SHA 불일치 · 누락) → 판정 미확인 (통과 금지)
+  echo '{"inputs_sha256": {"sealed": "0000000000000000000000000000000000000000000000000000000000000000"}, "gates": {"V1①": {"pass": true}, "V1②": {"pass": true}}, "V1_pass": true}' > "$T/C/out/v1_gates.json"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C4 "판정 미확인"; chk C4 "SEALED_SHA_MISMATCH"; nchk C4 "V1 ① 통과"; nchk C4 "→ V1 통과"
+  echo '{"gates": {"V1①": {"pass": true}, "V1②": {"pass": true}}, "V1_pass": true}' > "$T/C/out/v1_gates.json"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C4b "판정 미확인"; nchk C4b "→ V1 통과"
+  # C5 Q9 들여쓰기 (pretty-print) JSON 도 compact JSON 과 동일 판정 (개별/종합 불일치 없음)
+  printf '{\n  "inputs_sha256": {\n    "sealed": "%s"\n  },\n  "gates": {\n    "V1①": {\n      "value_J_m2": 0.0123,\n      "pass": true\n    },\n    "V1②": {\n      "value_J_m2": 0.0234,\n      "pass": true\n    }\n  },\n  "V1_pass": true\n}\n' "$csha" > "$T/C/out/v1_gates.json"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C5 "V1 ① 통과 · ② 통과 → V1 통과"; nchk C5 "못 넘음"; nchk C5 "0.012"; nchk C5 "0.023"
+  # C6 Q9 개별·종합 불일치 및 비불리언 문자열 → 판정 미확인
+  echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": false}, \"V1②\": {\"pass\": true}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C6 "판정 미확인"; chk C6 "INCONSISTENT_VERDICT"; nchk C6 "→ V1 통과"
+  echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": \"true\"}, \"V1②\": {\"pass\": true}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C6b "판정 미확인"; chk C6b "INVALID_BOOL"; nchk C6b "→ V1 통과"
+  # C3 원복 (아래 L 검사용)
+  echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": true}, \"V1②\": {\"pass\": true}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
   # E 멈춤 (STOPPED · RC 4 · 단계 멈춤 · 로그 ⛔) → 봉인 없음 (음성)
   pg "$T/E" stage.s6=멈춤 "stage=⑥ 강체" done=2; echo "STOP rc=4 · 드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류) (run.log)" > "$T/E/STOPPED.txt"; echo "RC=4 WALL_S=50" > "$T/E/done.txt"
   printf '[12:00:00] 훑기 111 시작\n⛔ 멈춤: ⑥ rot_t0_i0_j0 δ 0.25: 유한하지 않은 에너지\n' > "$T/E/run.log"
-  out=$(FAKE_Q="" RUN=$T/E main 10); chk E "⚠ 멈춤 STOP rc=4"; chk E "⚠ 경고 단계 멈춤: ⑥ 강체"; chk E "⚠ 로그 ⛔ 멈춤"; chk E "판정   봉인 없음"; nchk E "봉인 ✓"
+  out=$(FAKE_Q="" RUN=$T/E main 10); chk E "⚠ 멈춤 STOP rc=4"; chk E "⚠ 경고 단계 멈춤: ⑥ 강체"; chk E "⚠ 로그 ⛔ 멈춤"; chk E "DRIVER_STOP"; chk E "판정   봉인 없음"; nchk E "봉인 ✓"; nchk E "rot_t0_i0_j0"
+  # E2 Q9 자유 형식 예외 문구 (값 · 시험 마커 · 임의 클래스명) 는 절대 화면에 복사되지 않고 허용 상태 코드만 출력
+  mkdir -p "$T/E2/out"; cp "$T/E/out/progress.txt" "$T/E2/out/"; cp "$T/E/done.txt" "$T/E2/"
+  printf 'ValueError: SYNTHETIC_LEAK_MARKER_XYZ 0.987654\nCustomSecretLeakError: SECRET_PAYLOAD_999 1.234567\n' > "$T/E2/run.log"
+  out=$(FAKE_Q="" RUN=$T/E2 main 10)
+  chk E2 "VALUE_ERROR"; chk E2 "UNCLASSIFIED_EXCEPTION"
+  nchk E2 "SYNTHETIC_LEAK_MARKER_XYZ"; nchk E2 "CustomSecretLeakError"; nchk E2 "SECRET_PAYLOAD_999"; nchk E2 "0.987"; nchk E2 "1.234"
   # F 후보 0 → 봉인 ✓ · 실패 아님 · 멈춤 아님
   pg "$T/F" stage.s6=멈춤 "verdict=후보 0"; seal "$T/F/out/sweep_111.json"; echo "RC=6 WALL_S=3" > "$T/F/done.txt"
   out=$(FAKE_Q="" RUN=$T/F main 11); chk F "판정   후보 0 (봉인 ✓)"; nchk F "⚠ 멈춤"
@@ -233,7 +334,11 @@ w13 못 엶을 근접 줄로	"못 엶") echo "못 엶 (그 입계 V3 판정 못 
 w14 σ̄ 표지 빠짐	 · σ̄ 표지 $(kd sigma_bar ?)
 w15 ④ 기록을 뺌으로	· ④ 기록 $(kd n_eq4	· ④ 로 뺌 $(kd n_eq4
 w16 W② 줄이 W1 열쇠	echo "       W② $(wline 2)"	echo "       W② $(wline 1)"
-w07 V1 게이트 통과 판독 느슨하게	grep -q '"pass": *true' && echo 통과	grep -q '"pass"' && echo 통과
+w07 V1 게이트 통과 판독 느슨하게	w = lambda b: "통과" if b else "못 넘음"	w = lambda b: "통과"
+w17 Q9 V1 게이트 표 봉인 SHA 대조 끔	if not isinstance(sealed_ref, str) or sealed_ref != sys.argv[2]:	if False:
+w18 Q9 V1 게이트 표 개별/종합 정합성 검사 끔	if vp != (g1 and g2):	if False:
+w19 Q9 V1 게이트 표 strict bool 검사 끔	if not (isinstance(g1, bool) and isinstance(g2, bool) and isinstance(vp, bool)):	if False:
+w20 Q9 로그 자유 형식 예외 원문 그대로 출력	out.append(f"⚠ 로그 [{code}] 예외 기록됨 (상세는 run.log)")	out.append(f"⚠ 로그 {s}")
 w08 홈 경로를 그대로	echo "폴더   ~${R#$HOME}"	echo "폴더   $R"
 w09 큐에 없는데 done.txt 없음 경고 끔	[ $alive = 0 ] && [ -z "$q" ]	false
 w10 멈춤 줄 끔	[ -s STOPPED.txt ] && echo "⚠ 멈춤	[ -s STOPPED.x ] && echo "⚠ 멈춤
