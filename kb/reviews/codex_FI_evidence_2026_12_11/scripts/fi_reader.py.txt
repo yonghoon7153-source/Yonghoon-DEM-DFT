@@ -1,0 +1,238 @@
+"""FI local reader review. Only generated QE-format text is used as Stage-2 output.
+
+Usage: python fi_reader.py CHECKOUT OUTPUT_JSON. Run in Linux.
+The archived probe runs unchanged. Deeper checks use the reader's genuine, synthetic-fixture
+selftest and independently mutate one temporary input or output at a time.
+"""
+import contextlib
+import csv
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+
+root = Path(sys.argv[1]).resolve()
+destination = Path(sys.argv[2]).resolve()
+sys.path.insert(0, str(root/"tools/wad"))
+import gb_rigid_separation as g
+
+facts = {}
+arch = root/"kb/reviews/codex_FF_evidence_2026_12_11/ff_checks.py.txt"
+literal = subprocess.run([sys.executable, str(arch), str(root)], capture_output=True,
+                         env={**os.environ, "PYTHONUTF8":"1", "PYTHONDONTWRITEBYTECODE":"1"})
+facts.update(archived_script_sha256=hashlib.sha256(arch.read_bytes()).hexdigest(),
+             archived_returncode=literal.returncode, archived_no_result=not literal.stdout.strip(),
+             archived_first_stop_sibling_ledger=(b"rerun_ledger.json" in literal.stderr and b"ValueError" in literal.stderr))
+read = g.read_relax
+retry = g.prepare_rerun
+cscan = g._read_cscan
+
+
+@contextlib.contextmanager
+def replaced(path, content):
+    prior = path.read_bytes() if path.is_file() else None
+    if content is None:
+        path.unlink(missing_ok=True)
+    else:
+        path.write_bytes(content.encode() if isinstance(content, str) else content)
+    try:
+        yield
+    finally:
+        if prior is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_bytes(prior)
+
+
+def export(rep):
+    with tempfile.TemporaryDirectory() as dd:
+        file = Path(dd)/"table.csv"
+        if not g.write_relax_summary_csv(rep, str(file)):
+            return []
+        with file.open(newline="") as fh:
+            return [r["quantity"] for r in csv.DictReader(fh) if r["dem_input"]=="yes" and r["value"]]
+
+
+def observe_read(folder, *args, **kw):
+    result=read(folder,*args,**kw)
+    gate=result["gates"]["R4_pressure"]
+    if gate.get("state")=="stress 없음":
+        facts["archived_missing_stress_blocks_dem"] = not export(result)
+    if gate.get("state","").startswith("외삽"):
+        facts["archived_extrapolation_blocks_dem"] = not export(result)
+    if (gate.get("state") in ("메모리로 죽음", "stress SCF 못 넘음 (R1)")
+            and ("ordinary_stress_can_be_reissued_" + gate["state"]) not in facts):
+        # Predecessor failure exists; public prepare accepts the same original parent with no retry history flag.
+        key=gate["state"]
+        again=Path(folder).parent/("fi_stress_after_" + ("oom" if key=="메모리로 죽음" else "non_oom"))
+        m=g.prepare_stress(folder,str(again))
+        rec=m.get("r0",{})
+        facts["ordinary_stress_can_be_reissued_"+key]=m["mode"]=="stress" and rec.get("after_stress_oom") is False and not rec.get("require_direct_probe_ngpu")
+    if (result["dem_input"]["eligible"] is True and result["dem_input"]["quantities"]==["W_sep_relax_cscan"]
+            and "branch_final_omitted_is_dem_eligible" not in facts):
+        cdir=Path(kw["cscan_dir"])
+        sm=json.loads((cdir/"manifest.json").read_text())["states"][0]
+        p=cdir/(sm["tag"]+".out")
+        orig=p.read_text()
+        nofinal=re.sub(r"Begin final coordinates.*?End final coordinates","",orig,count=1,flags=re.S)
+        assert nofinal!=orig
+        with replaced(p,nofinal):
+            facts["branch_final_omitted_is_dem_eligible"]=export(read(folder,*args,**kw))==["W_sep_relax_cscan"]
+        first,end=orig.split("Begin final coordinates")
+        lines=end.splitlines(True)
+        si=next(i for i,ln in enumerate(lines) if ln.split()[:1]==["S"])
+        lines[si]="S     0.10000000    0.10000000    0.10000000\n"
+        inp=(cdir/(sm["tag"]+".in")).read_text()
+        cell=g._input_cell(inp)
+        before=g._positions_after(end)
+        after=g._positions_after("".join(lines))
+        facts["unmodified_fixture_passes_ps4"]=g.ps_bonds_check(cell,before)["S_per_P"]==4
+        try:
+            g.ps_bonds_check(cell,after)
+        except ValueError as exc:
+            facts["changed_cscan_final_loses_ps4"]=True
+        with replaced(p,first+"Begin final coordinates"+"".join(lines)):
+            facts["changed_branch_geometry_still_dem_eligible"]=export(read(folder,*args,**kw))==["W_sep_relax_cscan"]
+    if result["dem_input"]["eligible"] is not True or gate.get("state") != "통과" or "clean_eligible" in facts:
+        return result
+    facts["clean_eligible"]=export(result)==["W_sep_relax"]
+    defs=result["definitions"]
+    facts["rigid_export_definition_labels_dipfield_off"]="without dipfield" in defs["W_sep_rigid"]["definition"].lower()
+    facts["relax_export_definition_omits_dipfield_on"]="dipfield" not in defs["W_sep_relax"]["definition"].lower()
+    facts["cscan_export_definition_omits_dipfield_on"]="dipfield" not in defs["W_sep_relax_cscan"]["definition"].lower()
+    directory=Path(folder)
+    op=directory/(result["state_tags"]["open"]+".out")
+    original=op.read_text()
+    sp=Path(kw["stress_dir"])/"01_stress_scf.out"
+    stress=sp.read_text()
+    assert len(list(g._STRESS.finditer(stress)))==1
+
+    # Change the final process exit only. Every science byte otherwise remains unchanged.
+    with replaced(directory/"done.txt","RC=7 WALL_S=1\n"),replaced(directory/"STOPPED.txt","STOP: step process RC=7\n"):
+        r=read(folder,*args,**kw)
+        facts["runner_failure_despite_full_output_is_dem_eligible"]=export(r)==["W_sep_relax"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"summary.csv"
+            cmd=[sys.executable, str(root/"tools/wad/gb_rigid_separation.py"),"read","--relax","--dir",str(directory),
+                 "--stress_dir",str(sp.parent),"--summary_csv",str(path)]
+            cp=subprocess.run(cmd,capture_output=True)
+            with path.open(newline="") as fh:
+                facts["cli_on_failed_chain_rc"]=cp.returncode
+                facts["cli_on_failed_chain_exports_one_yes"]=sum(x["dem_input"]=="yes" for x in csv.DictReader(fh))==1
+
+    # QE can print the non-finite word in the final six-column stress tensor. Exercise the real parser.
+    i=g._STRESS.search(stress).end()
+    body=stress[i:].split("\n")
+    fields=body[3].split()
+    assert len(fields)==6
+    fields[-1]="NaN"
+    body[3]="    "+"   ".join(fields)
+    with replaced(sp,stress[:i]+"\n".join(body)):
+        r=read(folder,*args,**kw)
+        facts["nan_final_stress_r4_marked_pass"]=r["gates"]["R4_pressure"]["pass"] is True
+        facts["nan_final_stress_exports_one_yes"]=export(r)==["W_sep_relax"]
+        # Serialization failure after read_relax also leaves the old eligible file on disk.
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"summary.csv"
+            g.write_relax_summary_csv(result,str(path))
+            h=hashlib.sha256(path.read_bytes()).digest()
+            cmd=[sys.executable,str(root/"tools/wad/gb_rigid_separation.py"),"read","--relax","--dir",str(directory),
+                 "--stress_dir",str(sp.parent),"--summary_csv",str(path),"--json",str(Path(tmp)/"rep.json")]
+            cp=subprocess.run(cmd,capture_output=True)
+            facts["nan_cli_json_rejects"]=cp.returncode!=0
+            facts["nan_cli_keeps_previous_eligible_csv"]=path.is_file() and h==hashlib.sha256(path.read_bytes()).digest()
+    # A different single-point calculation, same atom count but an obviously different lattice.
+    damaged = re.sub(r"(lattice parameter \(alat\)\s*=\s*)[.\d]+",r"\g<1>91.0000",stress,count=1)
+    assert damaged!=stress
+    with replaced(sp,damaged):
+        r=read(folder,*args,**kw)
+        facts["unrelated_stress_cell_still_dem_eligible"]=export(r)==["W_sep_relax"]
+    # Remove just the correction line from the final converged SCF. All earlier contributions remain.
+    last=list(g._EFIELD.finditer(original))[-1]
+    assert len(list(g._EFIELD.finditer(original)))>=2
+    line0=original.rfind("\n",0,last.start())+1
+    line1=original.index("\n", last.end())
+    with replaced(op,original[:line0]+original[line1+1:]):
+        r=read(folder,*args,**kw)
+        facts["last_open_correction_missing_reuses_earlier_and_exports"]=(r["gates"]["R5_dipole"]["pass"] is True
+               and export(r)==["W_sep_relax"])
+    # Check that a nucleus physically inside the fixed discontinuity is refused (matched positive above).
+    mark="Begin final coordinates"
+    front,tail=original.split(mark)
+    m=json.loads((directory/"manifest.json").read_text())
+    d=next(s for s in m["states"] if s["state"]=="open")["dipole"]
+    z=(d["emaxpos"]+d["eopreg"]/2)*d["c_A"]
+    lines=tail.splitlines(True)
+    ix=next(n for n,x in enumerate(lines) if x.startswith("ATOMIC_POSITIONS"))+1
+    fields=lines[ix].split(); fields[-1]=str(z); lines[ix]="  ".join(fields)+"\n"
+    with replaced(op,front+mark+"".join(lines)):
+        r=read(folder,*args,**kw)
+        facts["new_r5_inside_sawtooth_withheld"]=r["gates"]["R5_dipole"]["pass"] is False and not export(r)
+    return result
+
+
+def observe_retry(p,t,d):
+    other=None
+    if "archived_same_parent_second_issuance_refused" not in facts and not (Path(p)/g.RERUN_LEDGER_FILE).exists():
+        other=Path(p).with_name(Path(p).name+"_second_intake_FI")
+        if not other.exists():
+            shutil.copytree(p,other)
+    value=retry(p,t,d)
+    if "archived_same_parent_second_issuance_refused" not in facts:
+        try:
+            retry(p,t,str(d)+"_sibling_FI")
+        except ValueError as exc:
+            facts["archived_same_parent_second_issuance_refused"]="rerun_ledger.json" in str(exc)
+        if other is not None:
+            second=retry(str(other),t,str(d)+"_second_intake_FI")
+            facts["second_intake_copy_of_same_parent_can_issue_second_retry"]=second["rerun"]["count"]==value["rerun"]["count"]==1
+    return value
+
+
+def observe_cscan(folder,*args,**kw):
+    original=cscan(folder,*args,**kw)
+    if original.get("pass") is True and original.get("x_min") and "archived_swapped_cscan_refused" not in facts:
+        f=Path(folder)
+        s=json.loads((f/"manifest.json").read_text())["states"]
+        a,b=[f/(v["tag"]+".out") for v in s]; aa,bb=a.read_bytes(),b.read_bytes()
+        with replaced(a,bb),replaced(b,aa):
+            swapped=cscan(folder,*args,**kw)
+            facts["archived_swapped_cscan_refused"]=swapped.get("pass") is False
+            facts["archived_swap_has_no_answer_or_strain_direction"]=swapped.get("x_min") is None
+    return original
+
+
+with patch.object(g,"read_relax",observe_read),patch.object(g,"prepare_rerun",observe_retry),patch.object(g,"_read_cscan",observe_cscan),contextlib.redirect_stdout(io.StringIO()):
+    facts["fixture_suite_all_positive_and_negative_controls_pass"]=bool(g.selftest_relax5())
+with tempfile.TemporaryDirectory() as dd:
+    f=Path(dd)/"test.out"
+    els=["Li","S"]
+    s=g._fake_relax_out(els,[(-100.,.002,0.),(-101.,.08,0.)],final_pos=[[0.,0.,0.],[1.,1.,1.]])
+    a,b=s.rsplit("Forces acting on atoms",1)
+    b=re.sub(r"(?m)^\s*atom\s+2\s+type[^\n]*force =[^\n]*","",b,count=1)
+    f.write_text(a+"Forces acting on atoms"+b)
+    r=g.parse_relax_out(str(f),2)
+    facts["archived_truncated_last_force_gives_no_final_force"]=r["n_force_blocks"]==1 and r["Fmax_comp_last_eVA"] is None
+    prior=Path(dd)/"stale.csv";prior.write_text("previous eligible file")
+    facts["archived_no_value_removes_previous_csv"]=not g.write_relax_summary_csv({},str(prior)) and not prior.exists()
+    src=Path(dd)/"copy";shutil.copytree(root/"db/inputs/dem_req03_gb_relax_2026_12_08"/"110_0.47",src)
+    probe=Path(dd)/"probe";probe.mkdir()
+    true=root/"db/raw/dem_req03_gb_relax_r0probe_2026_12_09/r0p110a_401924"
+    shutil.copyfile(true/"SHA256SUMS",probe/"SHA256SUMS")
+    text=re.sub(r"(?m)^NGPU=3 PER_CARD_GB=[\d.]+","NGPU=3 PER_CARD_GB=19.00",(true/"r0_probe.txt").read_text())
+    (probe/"r0_probe.txt").write_text(text)
+    try:
+        g.r0_fill(str(probe),str(src),3)
+    except ValueError as exc:
+        facts["archived_over_limit_body_with_pass_footer_refused"]=True
+
+destination.write_text(json.dumps(facts,indent=2,sort_keys=True)+"\n",encoding="utf-8")
+print(json.dumps(facts,sort_keys=True))

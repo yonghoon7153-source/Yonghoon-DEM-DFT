@@ -1,0 +1,122 @@
+"""FI local mock shell regressions. Run on Linux: python fi_shell_checks.py REPO DIR
+
+Uses upstream fixture setup plus local bash/coreutils, git, numpy. No cluster
+commands are called; scheduler, pseudopotential tree, MPI and GPU are fixtures.
+All subcommand output stays internal; stored results contain counts and flags.
+"""
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+repo = Path(sys.argv[1]).resolve()
+dest = Path(sys.argv[2]).resolve()
+env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", LC_ALL="C.UTF-8",
+           PATH=str(Path(sys.executable).parent)+os.pathsep+os.environ["PATH"], PYTHONDONTWRITEBYTECODE="1")
+wad = repo / "tools/wad"
+watch = repo / "tools/electronic/watch_qe_chain_ibb.sh"
+driver = wad / "run_gb_relax_ibb.sbatch"
+results={}
+
+def invoke(args):
+    return subprocess.run(args,cwd=repo,env=env,capture_output=True,text=True,timeout=360)
+
+def record(name, argv):
+    run=invoke(argv)
+    tails=re.findall(r"(\d+)\s*/\s*(\d+)",run.stdout)
+    return name, {"returncode":run.returncode,"counts":"/".join(tails[-1]) if tails else None}
+
+def borrow_fixture(path, marker):
+    content=path.read_text()
+    assert marker in content
+    return content.split(marker,1)[0].replace('$(cd "$(dirname "$0")" && pwd)',shlex.quote(str(wad))).replace(
+        '$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)',shlex.quote(str(repo)))
+
+extra_shell=r'''
+report(){ printf 'OBS %s %s\n' "$1" "$2"; }
+yesno(){ local label=$1; shift; if "$@"; then report "$label" true; else report "$label" false; fi; }
+marker(){ grep -q "$1" "$2"; }
+mkfake; rc=$(run 951 FAKE_RC_01_gb_relax=7); OLD=$(J 951)
+report clean_transcript_first_process_rc "$rc"
+rc=$(run 952 RUN_DIR="$OLD"); report failed_first_step_resume_rc "$rc"
+yesno failed_first_step_never_reached_second bash -c '! grep -q 02_open_relax "$1"' _ "$T/ran.txt"
+mkfake; rc=$(run 953 FAKE_RC_02_open_relax=7)
+report last_step_runner_rc "$rc"
+yesno main_watcher_green_R1_shape_despite_runner_failure grep -q '2/2 ✅' <<<"$(watchv 953)"
+mkfake; fresh=$(run 954); OLD=$(J 954); echo "900 foreign 1" > "$OLD/running.txt"
+rc=$(run 955 RUN_DIR="$OLD" FAKE_SQ_RC=2); report runner_squeue_error_rc "$rc"
+mkfake; ln -s "$T/src" "$T/srcAlias"; rc=$(run 956 RUN_DIR="$T/srcAlias")
+report run_dir_alias_to_source_rc "$rc"; yesno run_dir_alias_source_untouched test ! -e "$T/src/done.txt"
+rc=$(run 957 PROBE=1 PROBE_S=361); report probe_361_rc "$rc"
+mkfake; PR='PROBE=1 PROBE_S=2 PROBE_KILL_S=1 PROBE_REST_S=0'
+rc=$(run 958 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe "FAKE_MEM_01_gb_relax=0, 0")
+yesno no_sample_per_card_none grep -q 'PER_CARD_GB=none' "$(J 958)/r0_probe.txt"
+mkfake; cp "$T/outs/probe.head" "$T/outs/noiter.head"; sed -i '/iteration #/d' "$T/outs/noiter.head"
+touch "$T/outs/noiter.tail"; rc=$(run 959 $PR MODE_01_gb_relax=noiter MODE_02_open_relax=probe)
+yesno no_iter_per_card_none grep -q 'PER_CARD_GB=none' "$(J 959)/r0_probe.txt"
+mkfake; rc=$(run 960 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe); R=$(J 960)
+cp "$R/r0_probe.txt" "$T/original_r0"
+watch_pass(){ watchv 960 | grep -q '→ 통과 (문턱'; }
+yesno normal_watcher_shows_probe_pass watch_pass
+sed -i 's/RESULT=통과/RESULT=넘음/g' "$R/r0_probe.txt"
+yesno inconsistent_footer_withheld grep -q '불일치/보류' <<<"$(watchv 960)"
+sed '/^STEP=02_/d' "$T/original_r0" > "$R/r0_probe.txt"
+yesno missing_expected_step_still_shown_as_pass watch_pass
+sed 's/^NGPU=1 /NGPU=4 /' "$T/original_r0" > "$R/r0_probe.txt"
+yesno gpu_footer_disagrees_with_steps_still_shown_as_pass watch_pass
+mkfake; anchor=$(sha256sum "$T/src/SHA256SUMS" | cut -d' ' -f1)
+printf '! changed after enqueuing\n' >> "$T/src/01_gb_relax.in"
+(cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+rc=$(run 961); report changed_after_enqueue_runner_rc "$rc"
+yesno enqueued_seal_differs_from_executed_input_list test "$anchor" != "$(sha256sum "$(J 961)/SHA256SUMS" | cut -d' ' -f1)"
+yesno changed_after_enqueue_executed test -s "$T/ran.txt"
+mkfake; before=$(sha256sum "$T/src/SHA256SUMS")
+printf 'fixture replaced PP\n' > "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"
+(cd "$T/home/work/pseudo" && sha256sum Li.pbe-s-van_ak.UPF) > "$T/src/PSEUDO_SHA256"
+rc=$(run 962); report new_shared_pp_and_list_runner_rc "$rc"
+yesno pp_change_preserves_input_seal test "$before" = "$(sha256sum "$T/src/SHA256SUMS")"
+yesno changed_pp_produced_success_receipts test -s "$(J 962)/02_open_relax.receipt"
+'''
+extra_submit=r'''
+mk_case fi_submit
+MOCK_SQ_RC=2 run_block; printf 'OBS blocked_squeue_block_process_rc %s\n' "$?"
+printf 'OBS blocked_squeue_no_submission %s\n' "$([ "$(nsb)" = 0 ] && echo true || echo false)"
+mk_case fi_submit2
+run_block
+printf 'OBS literal_stage19_only_submits_010 %s\n' "$(expect_one && echo true || echo false)"
+'''
+with tempfile.TemporaryDirectory() as temp:
+    temp=Path(temp)
+    runnercase=temp/'extra_runner.sh'
+    runnercase.write_text(borrow_fixture(wad/'test_run_gb_relax_ibb.sh','# ① 다 끝남')+
+        "\ntrap 'rm -rf -- \"$T\"' EXIT\n"+extra_shell)
+    submitcase=temp/'extra_submit.sh'
+    submitcase.write_text(borrow_fixture(wad/'test_stage2_gbrlx010_block.sh','c01() {')+extra_submit)
+    commands={'runner_suite':['bash',str(wad/'test_run_gb_relax_ibb.sh')],
+              'watcher_suite':['bash',str(watch),'--selftest']}
+    for label,fname in [('r0_submit','test_r0probe_block.sh'),('stage2_submit','test_stage2_gbrlx010_block.sh')]:
+        commands[label+'_suite']=['bash',str(wad/fname)]
+        commands[label+'_mutants']=['bash',str(wad/fname),'--mutate']
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
+        futures = {key: pool.submit(record,key,argv) for key,argv in commands.items()}
+        targeted = {key:pool.submit(invoke,['bash',str(file)]) for key,file in [('runner',runnercase),('submit',submitcase)]}
+        for key,future in targeted.items():
+            r=future.result()
+            flags={}
+            for name,value in re.findall(r'^OBS (\w+) (\S+)$',r.stdout,re.M):
+                flags[name]={"true":True,"false":False}.get(value,value)
+            if not flags:
+                raise ValueError('fixture did not execute '+key)
+            results[key]=flags
+        assert results["runner"]["normal_watcher_shows_probe_pass"]
+        for key,future in futures.items():
+            key,status=future.result()
+            results[key]=status
+dest.write_text(json.dumps(results,indent=2,sort_keys=True)+'\n')
+print(json.dumps(results,sort_keys=True))

@@ -1,0 +1,54 @@
+{
+  "r0_submit_mutants": {
+    "counts": "6/6",
+    "returncode": 0
+  },
+  "r0_submit_suite": {
+    "counts": "17/17",
+    "returncode": 0
+  },
+  "runner": {
+    "changed_after_enqueue_executed": true,
+    "changed_after_enqueue_runner_rc": "0",
+    "changed_pp_produced_success_receipts": true,
+    "clean_transcript_first_process_rc": "7",
+    "enqueued_seal_differs_from_executed_input_list": true,
+    "failed_first_step_never_reached_second": true,
+    "failed_first_step_resume_rc": "4",
+    "gpu_footer_disagrees_with_steps_still_shown_as_pass": true,
+    "inconsistent_footer_withheld": true,
+    "last_step_runner_rc": "7",
+    "main_watcher_green_R1_shape_despite_runner_failure": true,
+    "missing_expected_step_still_shown_as_pass": true,
+    "new_shared_pp_and_list_runner_rc": "0",
+    "no_iter_per_card_none": true,
+    "no_sample_per_card_none": true,
+    "normal_watcher_shows_probe_pass": true,
+    "pp_change_preserves_input_seal": true,
+    "probe_361_rc": "2",
+    "run_dir_alias_source_untouched": true,
+    "run_dir_alias_to_source_rc": "2",
+    "runner_squeue_error_rc": "6"
+  },
+  "runner_suite": {
+    "counts": "144/144",
+    "returncode": 0
+  },
+  "stage2_submit_mutants": {
+    "counts": "8/8",
+    "returncode": 0
+  },
+  "stage2_submit_suite": {
+    "counts": "22/22",
+    "returncode": 0
+  },
+  "submit": {
+    "blocked_squeue_block_process_rc": "0",
+    "blocked_squeue_no_submission": true,
+    "literal_stage19_only_submits_010": true
+  },
+  "watcher_suite": {
+    "counts": "130/130",
+    "returncode": 0
+  }
+}

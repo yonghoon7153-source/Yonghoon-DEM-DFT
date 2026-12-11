@@ -280,6 +280,10 @@ evidenceScope: multi-source-primary
   - 원문: `kb/reviews/codex_FJ_reply_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **V1 단독 NO-GO / 전체 sweep+V3b+watcher NO-GO**) · 증거 `kb/reviews/codex_FJ_evidence_2026_12_11/` (`SHA256SUMS` 17/17 OK · ZIP `32bb4bf5c000cfef…` · 5/5 반례 스크립트 재현 일치) · 처분표 `kb/reviews/claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` (`⚑ agy 정리`).
   - 원래 FG 핵심 결합 반례(R0 3장 초과·V3b 출력 교환·평행이동·두꺼운 셀 V3)는 해제됐으나 신규 P0 3건(V1 미사용 캐시 체크포인트 · 실제 `build` 5면 `dipole_ok` 타입→`preflight` rc 2 · V3b 러너 실패/영수증 미검증) + P1 5건(V1 `--v1_src`/점별 SHA · 재개 캐시 `rigid.jsonl`/이완 쌍 · 후보 소실/`separable` · `PSEUDO_SHA256` 봉인 누락 · 감시기 보류 두꺼운 셀 오표시) + P2 3건 정리 완료 · `FI` 회신 대기 중.
 
+- **12-11 16:10 KST (`FI` Codex 2차 재확인 회신 수령 · 처분표 작성 · `FH`/`FI`/`FJ` 3건 병렬 수정 + 체크포인트 번들 착수)**:
+  - 원문: `kb/reviews/codex_FI_reply_dem03_gb_stage2_tools_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **010 공식 판독 NO-GO / 111·110 제출 NO-GO · Q2 R0 42/42 및 1단계 010 바이트 일치 통과**) · 증거 `kb/reviews/codex_FI_evidence_2026_12_11/` (`SHA256SUMS` 14/14 OK · ZIP `49f8407b87bfe21e…`) · 처분표 `kb/reviews/claude_FI_reconcile_dem03_gb_stage2_tools_r2_2026_12_11.md` (`⚑ agy 정리`).
+  - 사용자 지시(*'같이 하돼 지금 토큰 2% 남아서 중간중간하면서 안 끊기게 bundle 등 잘 남겨두면서 해봐'*): `FH` · `FI` · `FJ` 3건 병렬 수정 진행 + 커밋마다 `origin/agy/evac-2026-12-09` 즉시 push 및 로컬 `git bundle` 체크포인트 갱신.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

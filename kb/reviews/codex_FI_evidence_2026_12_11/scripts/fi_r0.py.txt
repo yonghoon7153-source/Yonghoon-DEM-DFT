@@ -1,0 +1,47 @@
+"""Re-fill the four archived R0 telemetry records in temporary copies, and verify release pins."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+repo, out = (Path(x).resolve() for x in sys.argv[1:3])
+sys.path.insert(0, str(repo/"tools/wad"))
+import gb_rigid_separation as g
+sha = lambda b: hashlib.sha256(b).hexdigest()
+pins_path = Path(sys.argv[3]) if len(sys.argv)>3 else Path(__file__).with_name("pinned_files.json")
+pin_source = json.loads(pins_path.read_bytes())
+for fn, expected in pin_source["git_blob"].items():
+    b=(repo/fn).read_bytes()
+    assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==expected,fn
+for fn,expected in pin_source["request_sha256"].items():
+    assert sha((repo/fn).read_bytes())==expected,fn
+inp=repo/"db/inputs/dem_req03_gb_relax_2026_12_08"
+raw=repo/"db/raw/dem_req03_gb_relax_r0probe_2026_12_09"
+cases=[("010_0.25","r0p010_401922",3,True),("111_0.45","r0p111_401923",3,True),("110_0.47","r0p110a_401924",3,False),("110_0.47","r0p110b_401925",4,True)]
+rec={"pin_git_objects":len(pin_source["git_blob"]),"pinned_request_sha256":len(pin_source["request_sha256"]),"probes":[],"rebuilt_seals":{}}
+with tempfile.TemporaryDirectory() as t:
+    for face, probe, gpu, allow in cases:
+        dest=Path(t)/face
+        if not dest.exists():
+            shutil.copytree(inp/face,dest)
+            vals=json.loads((dest/"manifest.json").read_bytes())
+            (dest/"R0.txt").write_bytes(g.r0_lines(vals["nat"]).encode())
+            sums=(dest/"SHA256SUMS").read_text().splitlines()
+            (dest/"SHA256SUMS").write_bytes(("\n".join((sha((dest/"R0.txt").read_bytes())+"  R0.txt") if line.endswith("  R0.txt") else line for line in sums)+"\n").encode())
+        r=subprocess.run([sys.executable,str(repo/"tools/wad/gb_rigid_separation.py"),"r0-fill","--probe",str(raw/probe),"--dir",str(dest),"--ngpu",str(gpu)],capture_output=True,text=True)
+        assert r.returncode==0,(probe,r.returncode)
+        text=(dest/"R0.txt").read_text()
+        chosen=next(x for x in text.splitlines() if x.startswith(f"NGPU={gpu} "))
+        value=chosen.split("PER_CARD_GB=")[1].split()[0]
+        threshold=next(x for x in text.splitlines() if x.startswith("LIMIT_GB=")).split("=")[1]
+        assert (float(value)<=float(threshold)) == allow
+        assert sha((raw/probe/"r0_probe.txt").read_bytes())[:12] in chosen
+        rec["probes"].append({"probe":probe, "gpus":gpu, "r0_fill_rc":r.returncode,"launch_memory_gate":allow})
+    for face in sorted({case[0] for case in cases}):
+        assert all((Path(t)/face/f).read_bytes()==(inp/face/f).read_bytes() for f in ["R0.txt","SHA256SUMS"]),face
+        rec["rebuilt_seals"][face]=sha((Path(t)/face/"SHA256SUMS").read_bytes())
+out.write_text(json.dumps(rec,indent=2)+"\n")
+print(json.dumps(rec))

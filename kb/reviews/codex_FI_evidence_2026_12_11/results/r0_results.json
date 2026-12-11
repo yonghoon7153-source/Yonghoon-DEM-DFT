@@ -1,0 +1,35 @@
+{
+  "pin_git_objects": 28,
+  "pinned_request_sha256": 9,
+  "probes": [
+    {
+      "probe": "r0p010_401922",
+      "gpus": 3,
+      "r0_fill_rc": 0,
+      "launch_memory_gate": true
+    },
+    {
+      "probe": "r0p111_401923",
+      "gpus": 3,
+      "r0_fill_rc": 0,
+      "launch_memory_gate": true
+    },
+    {
+      "probe": "r0p110a_401924",
+      "gpus": 3,
+      "r0_fill_rc": 0,
+      "launch_memory_gate": false
+    },
+    {
+      "probe": "r0p110b_401925",
+      "gpus": 4,
+      "r0_fill_rc": 0,
+      "launch_memory_gate": true
+    }
+  ],
+  "rebuilt_seals": {
+    "010_0.25": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+    "110_0.47": "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5",
+    "111_0.45": "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2"
+  }
+}

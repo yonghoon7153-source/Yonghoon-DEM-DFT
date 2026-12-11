@@ -1,0 +1,68 @@
+"""Replay the closed rigid Stage-1 readout with two pinned scripts; keep only digests."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def blob(path):
+    data = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("current", "baseline", "raw", "output"):
+        parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--d3", action="store_true", help="Enable historical post-processed D3 reporting")
+    args = parser.parse_args()
+    assert sha256(args.current) == "8bee0966efdb2fe395e116d54126f78be26237356f11821d7193412575cda92e"
+    assert blob(args.baseline) == "0a32471bb49f5d9d3b3da045dd18d1af2f7b9a3a"
+    assert args.raw.name == "dem_req03_gb_sep_010_398866"
+    for name, digest in {"RAW_SHA256SUMS":"82b08079cfcbe17db1ba9845b3f369549c736e24","SHA256SUMS":"1130b931b7666b472c006b3a43c0ca50063420b0","manifest.json":"44004258b1a627b293ccc48cd0c1251665027f4d"}.items():
+        assert blob(args.raw / name) == digest, name
+    checks = {}
+    for inventory in ("RAW_SHA256SUMS", "SHA256SUMS"):
+        for row in (args.raw / inventory).read_text().splitlines():
+            digest, name = row.split(None,1)
+            name = name.lstrip("*")
+            if name.endswith((".in", ".out")) or name == "manifest.json":
+                assert sha256(args.raw / name) == digest, name
+                checks[name] = digest
+    assert sum(name.endswith(".out") for name in checks) == 17
+    assert sum(name.endswith(".in") for name in checks) == 17
+    expected_prefix = {"report.json":"0338d846" if args.d3 else "2606e4bf","points.csv":"d278598d","summary.csv":"f2b41d1f"}
+    evidence = {"d3":args.d3, "historical_reader_git_blob": blob(args.baseline), "reviewed_reader_sha256": sha256(args.current),
+                "raw_inventory_git_blob_same_at_both_revisions": blob(args.raw / "RAW_SHA256SUMS"),
+                "verified_input_and_output_files": len(checks), "exports":{}}
+    with tempfile.TemporaryDirectory(prefix="fi-closed-010-") as tmp:
+        root = Path(tmp)
+        for tag, script in (("82f386fe6",args.baseline), ("07ba98dae",args.current)):
+            dest = root / tag
+            dest.mkdir()
+            cmd = [sys.executable, str(script.resolve()), "read", "--dir", str(args.raw.resolve()),
+                   "--json",str(dest/"report.json"),"--csv",str(dest/"points.csv"),"--summary_csv",str(dest/"summary.csv")]
+            if args.d3:
+                cmd.append("--d3")
+            cp = subprocess.run(cmd,capture_output=True,env=dict(os.environ,PYTHONUTF8="1",OPENBLAS_NUM_THREADS="1"))
+            assert cp.returncode == 0, f"read failed ({tag}, rc {cp.returncode})"
+            evidence["exports"][tag] = {k:sha256(dest/k) for k in expected_prefix}
+        evidence["byte_identity"] = {k: (root/"82f386fe6"/k).read_bytes() == (root/"07ba98dae"/k).read_bytes() for k in expected_prefix}
+        evidence["expected_source"] = "FI request, --d3" if args.d3 else "archived read_sealed_pbe.json and common CSVs"
+        evidence["matches_reference_prefix"] = {k:evidence["exports"]["07ba98dae"][k].startswith(v) for k,v in expected_prefix.items()}
+    args.output.write_text(json.dumps(evidence,indent=2,sort_keys=True)+"\n")
+    print(json.dumps(evidence["byte_identity"]),json.dumps(evidence["matches_reference_prefix"]))
+    if not all(evidence["byte_identity"].values()) or not all(evidence["matches_reference_prefix"].values()):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

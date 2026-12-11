@@ -1,0 +1,30 @@
+{
+  "byte_identity": {
+    "points.csv": true,
+    "report.json": true,
+    "summary.csv": true
+  },
+  "d3": true,
+  "expected_source": "FI request, --d3",
+  "exports": {
+    "07ba98dae": {
+      "points.csv": "d278598db66a7bae7d23de80f312ce1831c944773d6bdde96e4a583ba594f42b",
+      "report.json": "0338d846a88a363b7729edbfa30a6a469f0a48621619ea19bdd6e0642bf203a0",
+      "summary.csv": "f2b41d1ff6a3f77eb9d4a0f636b79cf598f72b3d2b95bbb191cac99aab720010"
+    },
+    "82f386fe6": {
+      "points.csv": "d278598db66a7bae7d23de80f312ce1831c944773d6bdde96e4a583ba594f42b",
+      "report.json": "0338d846a88a363b7729edbfa30a6a469f0a48621619ea19bdd6e0642bf203a0",
+      "summary.csv": "f2b41d1ff6a3f77eb9d4a0f636b79cf598f72b3d2b95bbb191cac99aab720010"
+    }
+  },
+  "historical_reader_git_blob": "0a32471bb49f5d9d3b3da045dd18d1af2f7b9a3a",
+  "matches_reference_prefix": {
+    "points.csv": true,
+    "report.json": true,
+    "summary.csv": true
+  },
+  "raw_inventory_git_blob_same_at_both_revisions": "82b08079cfcbe17db1ba9845b3f369549c736e24",
+  "reviewed_reader_sha256": "8bee0966efdb2fe395e116d54126f78be26237356f11821d7193412575cda92e",
+  "verified_input_and_output_files": 35
+}
