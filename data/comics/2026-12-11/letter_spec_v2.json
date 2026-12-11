@@ -1,0 +1,194 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [115, 245],
+      "text": "선배! 금요일인데\n슬슬 산타 랠리 오겠죠?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84
+    },
+    {
+      "seed": [357, 261],
+      "text": "산타? 간밤에\n미국서 압류됐어.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84
+    },
+    {
+      "seed": [512, 277],
+      "text": "데이터센터\n공사도 자금난에\n멈췄대요?!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.90,
+      "height_ratio": 0.86
+    },
+    {
+      "seed": [94, 543],
+      "text": "아홉 시 땡 하니\n파란불 폭포수네요!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85
+    },
+    {
+      "seed": [508, 548],
+      "text": "그래도 중국 증설\n차질은 호재라잖아요?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85
+    },
+    {
+      "seed": [759, 565],
+      "text": "그 전에 내 멘탈이\n먼저 중단됐어.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.85
+    },
+    {
+      "seed": [96, 850],
+      "text": "선배, 산타 머그컵\n모처럼 꺼냈는데…",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85
+    },
+    {
+      "seed": [365, 861],
+      "text": "믹스 타 마셔.\n원가 절감이야.",
+      "font_size": 13,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.90,
+      "height_ratio": 0.85
+    },
+    {
+      "seed": [508, 854],
+      "text": "…산타 안 오면\n어떻게 버티죠?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84
+    },
+    {
+      "seed": [722, 858],
+      "text": "국세청 산타라도\n붙잡아야지.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 5,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84
+    }
+  ],
+  "screens": [
+    {
+      "seed": [713, 424],
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 8,
+      "pad_y": 7,
+      "gap": 5,
+      "badge": {
+        "text": "12-10 미국 마감 · 전일 대비",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 9.5,
+        "px": 8,
+        "py": 3,
+        "radius": 5
+      },
+      "title": {
+        "text": "나스닥 -3.03%",
+        "size": 14.5,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      },
+      "value": {
+        "text": "필라델피아 반도체 -4.69%",
+        "size": 13.5,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      }
+    },
+    {
+      "seed": [337, 607],
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 8,
+      "pad_y": 7,
+      "gap": 5,
+      "badge": {
+        "text": "12-11 09:01 장중",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 9.5,
+        "px": 8,
+        "py": 3,
+        "radius": 5
+      },
+      "title": {
+        "text": "코스피 5,131.51",
+        "size": 13.5,
+        "weight": "bold",
+        "fill": [28, 25, 23, 255]
+      },
+      "value": {
+        "text": "전일 대비 -4.10%",
+        "size": 13.5,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      },
+      "chart": {
+        "type": "line",
+        "height": 42,
+        "points": [0.88, 0.74, 0.62, 0.44, 0.28, 0.12],
+        "color": [44, 90, 142, 255],
+        "line_width": 3.0,
+        "area": true,
+        "area_alpha": 0.14,
+        "arrow": true,
+        "axes": true
+      }
+    },
+    {
+      "seed": [760, 957],
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 6,
+      "pad_y": 6,
+      "gap": 5,
+      "badge": {
+        "text": "12월 연말 이벤트",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 8.5,
+        "px": 6,
+        "py": 2.5,
+        "radius": 4
+      },
+      "search_bar": {
+        "text": "연말정산 절세",
+        "size": 9.5,
+        "py": 3
+      },
+      "value": {
+        "text": "산타 대신\n세액공제",
+        "size": 12.0,
+        "weight": "bold",
+        "fill": [39, 60, 88, 255]
+      }
+    }
+  ],
+  "footer": "2026-12-11 09:01 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 14,
+  "footer_rgba": [76, 82, 92, 255]
+}
