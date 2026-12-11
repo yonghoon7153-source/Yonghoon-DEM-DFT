@@ -251,5 +251,13 @@
   "FG_반박": "원래 agy 반박 창에서 실무를 진행 중이므로 agy 반박 생략 · Codex 반박 대기에 누적 (kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md)",
   "안_바뀌는_것": "V1 · V2 · V3 · V3b 문턱 · σ̄ 표지 · W① · W② 분리 서술 · H_TIE 0.01 Å · 닫는 규칙 §6 · 계산 0 건 (결과 전)",
   "결정": "D-2026-12-09-dem-req03-gb-theta-uma-amend3-c-decisions"
+ },
+ "⏩_문구_정리_2026_12_11_결과_전 (FG Codex Q1·Q2·Q10 · 권고대로)": {
+  "status": "active — 사용자 2026-12-11 비준 ('ㄱㄱ' · 결과 전 · θ UMA/V1/V3/V3b 계산 0건 · 추가 계산 0건)",
+  "근거": "Codex FG 회신 (kb/reviews/codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md) · 처분표 (kb/reviews/claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md) · 수정 커밋 0a61de4d2",
+  "Q1_sigma_bar_rel_면_내_상대량_한정": "sigma_bar_rel_J_m2 는 각 결정면 내부의 최저 후보 대비 차이 (면 내 상대 순위 및 V3b 차이 계산 전용) 로 한정하며, 서로 다른 면 사이의 입계 형성에너지 직접 비교에는 사용하지 않는다 (cross_plane_comparable=False 코드·수출표 반영).",
+  "Q2_비개방_면_표기": "δ=0 과 이완 뒤 모두 z-평면 분리 조건을 유지하며, Σ3 (112) · Σ5 (210) 처럼 개방 가능 후보가 0 인 면은 분리일 0 이나 물리적 파괴 불가능이 아니라 「이 규약에서 열 수 있는 대표 없음」 으로 기록한다.",
+  "Q10_V1_단독_선행_범위": "V1 은 1단계 정본 입력 17개 (manifest.json + SHA256SUMS) 및 실제 로드된 단일 체크포인트 파일 SHA-256 1개 결속을 강제한다 (gb_theta_uma.py 반영). Codex 재확인(FJ) 통과 시 V1 단독(ibb GPU 1장)부터 선행 가능하며, sweep/V3b/V2 본 실행은 각 단계 게이트를 따른다.",
+  "안_바뀌는_것": "V1 · V2 · V3 · V3b 수치 문턱 · H_TIE 0.01 Å · 닫는 규칙 §6 · 다섯 면 counts CSV 3종 · 계산 0건 (결과 전)"
  }
 }

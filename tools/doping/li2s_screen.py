@@ -1552,27 +1552,46 @@ def gate_g0(inp, dec):
             'next': '통과 → E4 nscf · G1' if passed else '불통과 → UMA 순위를 내지 않고 멈춤 · 사용자 결정 (카드 §4 G0 · §9)'}
 
 
-def gate_g1(g0, dgap_zr, dgap_cui):
-    """G1 (개정 2 · 전자 쪽 굳은 문): 둘 다 Δgap ≥ +0.10 → 닫음 · 하나만 → 사용자 결정 · 그 밖 (좁아짐 · 문턱 안 · metallic) → 통과."""
+def _g1_classify_one(v, t):
+    v = check(v)
+    if v['status'] in ('undefined', 'failed'):
+        return None, '값이 없다 — 판정 못 함 (1 단계로 가지 않는다)'
+    if v['status'] == 'flagged' and 'metallic' in v['flags']:
+        return False, 'metallic → 통과 쪽'
+    if v['status'] != 'ok':
+        return None, f"표지 {v.get('flags')} — 판정 못 함"
+    return (True, '넓어짐') if v['value'] >= t else (False, '좁아짐 · 문턱 안')
+
+
+def gate_g1(g0, dgap_zr, dgap_cui, dgap_zr_alt=None, zr_site_delta_eV=None):
+    """G1 (개정 2 · 전자 쪽 굳은 문 · Q6 2026-12-11): 둘 다 Δgap ≥ +0.10 → 닫음 · 하나만 → 사용자 결정 ·
+    Zr 8c/4b 에너지 근접 (|ΔE| < 0.10 eV/cell) + 두 자리 E4 판정 상반 → 판정 불가 (사용자 결정) · 그 밖 → 통과."""
     if not g0.get('pass'):
         return {'state': 'not_evaluated', 'why': 'G0 불통과 — G1 을 보지 않는다 (§4 G0 대로 멈춤)'}
-    vals = {'Zr': check(dgap_zr), 'CuI': check(dgap_cui)}
     t = THRESH['G1_dgap'][0]
     widened, rows = [], {}
-    for k, v in vals.items():
-        if v['status'] in ('undefined', 'failed'):
-            return {'state': 'incomplete', 'why': f'{k} Δgap 가 없다 — 판정 못 함 (1 단계로 가지 않는다)'}
-        if v['status'] == 'flagged' and 'metallic' in v['flags']:
-            rows[k] = 'metallic → 통과 쪽'
-            continue
-        if v['status'] != 'ok':
-            return {'state': 'incomplete', 'why': f"{k} Δgap 표지 {v.get('flags')} — 판정 못 함"}
-        if v['value'] >= t:
+    zr_ambiguous = False
+    for k, raw_v in (('Zr', dgap_zr), ('CuI', dgap_cui)):
+        is_w, label = _g1_classify_one(raw_v, t)
+        if is_w is None:
+            return {'state': 'incomplete', 'why': f'{k} Δgap {label}'}
+        if k == 'Zr' and zr_site_delta_eV is not None and abs(float(zr_site_delta_eV)) < THRESH['G0_3_sign_min'][0]:
+            if dgap_zr_alt is None:
+                return {'state': 'incomplete', 'why': 'Zr 8c/4b 에너지 근접 (< 0.10 eV/cell) 이나 반대 자리 E4 (dgap_zr_alt) 누락'}
+            is_w_alt, label_alt = _g1_classify_one(dgap_zr_alt, t)
+            if is_w_alt is None:
+                return {'state': 'incomplete', 'why': f'Zr 반대 자리 Δgap {label_alt}'}
+            if is_w != is_w_alt:
+                zr_ambiguous = True
+                rows[k] = f'판정 불가 (8c/4b 근접 · E4 상반: {label} 대 {label_alt} → 사용자 결정)'
+                continue
+        if is_w:
             widened.append(k)
-            rows[k] = '넓어짐'
-        else:
-            rows[k] = '좁아짐 · 문턱 안'
-    state = 'close' if len(widened) == 2 else ('user_decision' if len(widened) == 1 else 'pass')
+        rows[k] = label
+    if zr_ambiguous:
+        state = 'user_decision'
+    else:
+        state = 'close' if len(widened) == 2 else ('user_decision' if len(widened) == 1 else 'pass')
     return {'state': state, 'per': rows,
             'next': {'close': '새 도펀트 순위 없이 닫음 (§9 · closed 파일 · 1 단계 안 돌림)', 'user_decision': '사용자 결정',
                      'pass': '1 단계 UMA 로'}[state]}
@@ -2297,6 +2316,12 @@ def _selftest():
     g1c = gate_g1({'pass': True}, ok(0.2, 'eV'), ok(0.15, 'eV'))
     g1u = gate_g1({'pass': True}, ok(0.2, 'eV'), ok(-0.3, 'eV'))
     g1p = gate_g1({'pass': True}, flagged(0.0, 'eV', ['metallic']), ok(0.05, 'eV'))
+    g1_q6_amb = gate_g1({'pass': True}, ok(-0.15, 'eV'), ok(-0.2, 'eV'), dgap_zr_alt=ok(0.18, 'eV'), zr_site_delta_eV=0.04)
+    g1_q6_miss = gate_g1({'pass': True}, ok(-0.15, 'eV'), ok(-0.2, 'eV'), zr_site_delta_eV=0.04)
+    g1_q6_far = gate_g1({'pass': True}, ok(-0.15, 'eV'), ok(-0.2, 'eV'), dgap_zr_alt=ok(0.18, 'eV'), zr_site_delta_eV=0.25)
+    chk(g1_q6_amb['state'] == 'user_decision' and raises(lambda: stage1_allowed(g1_q6_amb), GateRefused)
+        and g1_q6_miss['state'] == 'incomplete' and g1_q6_far['state'] == 'pass',
+        '⑨ Q6: Zr 8c/4b 에너지 근접 (<0.10) + E4 상반 → user_decision · 반대 자리 누락 → incomplete · ≥0.10 → 주 자리 판정')
     import shutil
     import tempfile
     with tempfile.TemporaryDirectory() as td_g1:
@@ -2921,7 +2946,8 @@ def main():
         out = {'manifest_sha256': sha, 'date': date.today().isoformat()}
         out['G0'] = gate_g0(res.get('g0', {}), dec)
         g1in = res.get('g1') or {}
-        out['G1'] = gate_g1(out['G0'], g1in.get('dgap_zr', failed('없음', 'eV')), g1in.get('dgap_cui', failed('없음', 'eV')))
+        out['G1'] = gate_g1(out['G0'], g1in.get('dgap_zr', failed('없음', 'eV')), g1in.get('dgap_cui', failed('없음', 'eV')),
+                            dgap_zr_alt=g1in.get('dgap_zr_alt'), zr_site_delta_eV=g1in.get('zr_site_delta_eV'))
         if res.get('g4'):
             g4in = res['g4']
             out['G4'] = gate_g4(g4in['small'], g4in['big'], dec) if ('small' in g4in and 'big' in g4in) else g4in

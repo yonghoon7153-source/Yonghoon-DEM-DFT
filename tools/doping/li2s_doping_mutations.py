@@ -169,9 +169,10 @@ M_SCR = [
   "    passed = all(c['passed'] is not False for c in crit.values())"),
  # G1 – G4
  ("G1 = G0 통과 뒤", "    if not g0.get('pass'):\n        return {'state': 'not_evaluated'", "    if False:\n        return {'state': 'not_evaluated'"),
- ("G1 metallic → 통과 쪽", "            rows[k] = 'metallic → 통과 쪽'\n            continue",
-  "            rows[k] = 'metallic → 통과 쪽'\n            widened.append(k)\n            continue"),
- ("G1 문턱 +0.10", "        if v['value'] >= t:", "        if v['value'] > t + 1.0:"),
+ ("G1 metallic → 통과 쪽", "        return False, 'metallic → 통과 쪽'",
+  "        return True, 'metallic → 통과 쪽'"),
+ ("G1 문턱 +0.10", "    return (True, '넓어짐') if v['value'] >= t else (False, '좁아짐 · 문턱 안')",
+  "    return (True, '넓어짐') if v['value'] > t + 1.0 else (False, '좁아짐 · 문턱 안')"),
  ("G1 닫힘 = 둘 다", "    state = 'close' if len(widened) == 2 else", "    state = 'close' if len(widened) >= 3 else"),
  ("1 단계 = 사용자 결정", "        if ok_dec:\n            return True", "        if True:\n            return True"),
  ("G2 D09", "    return G2_LITERAL if need(dec, 'D09') == 'literal' else G2_FORMULA", "    return G2_LITERAL"),
@@ -186,6 +187,7 @@ M_SCR = [
   "    unknown = []"),
  # 순위 (§12 · ⑨)
  ("순위 G0 거부", "    if not gates.get('g0', {}).get('pass'):\n        raise GateRefused", "    if False:\n        raise GateRefused"),
+ ("G1 Q6 Zr 8c/4b 근접 상반 끄기", "            if is_w != is_w_alt:", "            if False:"),
  ("순위 G1 연동", "    stage1_allowed(gates.get('g1', {}), gates.get('g1_user_choice'), root=root)", "    pass"),
  ("순위 보류 (E_eff ok 아님)", "        if ee['status'] != 'ok':\n            out['held'].append", "        if False:\n            out['held'].append"),
  ("상태 못 고름 → 보류", "    if not all(v['status'] == 'ok' for v in vals.values()):\n        return None", "    if False:\n        return None"),

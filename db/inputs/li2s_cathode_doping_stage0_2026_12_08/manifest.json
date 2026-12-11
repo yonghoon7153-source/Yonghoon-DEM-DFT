@@ -3,7 +3,7 @@
  "created": "2026-12-08",
  "card": {
   "path": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json",
-  "sha256": "67c2c8799fd8d7496e95869d68787a32942224d465e522b748394cb0e2fb5b1e",
+  "sha256": "1412e61eb24df61a6c60e236c3bd242471aadc7fac5245fd9149aa1d0aca4c67",
   "decision": "D-2026-12-08-li2s-cathode-doping-screen",
   "decision_state_at_init": "active"
  },
