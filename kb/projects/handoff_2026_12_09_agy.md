@@ -258,6 +258,12 @@ evidenceScope: multi-source-primary
   - 원문 반입: `kb/reviews/codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md` (기준 `9679adb0f` · 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FG_evidence_2026_12_11/` (`SHA256SUMS` 3/3 OK · `checked_sha256` 12/12 일치 · `recount_summary.csv` 바이트 일치 · `fg_coupling.py` 3/3 재현).
   - 처분표: `kb/reviews/claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — Q1/Q3/Q4/Q6/Q8/Q9 P0 + Q10 V1 17개 입력/단일 체크포인트 SHA 정리. FE·FF·FG 3건 회신 완료 → 사용자 지시대로 3갈래 병렬 수정 착수.
 
+- **12-11 15:08 KST (`FE` · `FF` · `FG` 3건 병렬 코드 수정 완료 · 본 worktree 합동 교차 검증 통과 · 임시 worktree 정리)**:
+  - **FE (`1121cebc5` · 4파일)**: `li2s_screen.py` (`5660c2d9…`) · `li2s_orbits.py` (`9a574b81…`) · `li2s_doping_mutations.py` (`c63a6b3f…`) · `build_neb_inputs.py` (`3831bc0d…`). `tools/sei/extract_gap.py` 는 `b2o3` 개정 7 `FP_LIST` 고정 SHA(`30d0933b…`) 원본 보존(P0-4 엄격 PWSCF 띠틈·계보 검증을 `li2s_screen.py` 안으로 배치). 검증: `orbits 40/40 · screen 111/111 · dissolution 34/34 · neb 133/133 · b2o3_bo_dft_es 45/45 · mutations 197/197 빨강 · Codex 반례 12/12 차단`.
+  - **FF (`c3e6c5e41` · 8파일)**: `gb_rigid_separation.py` (`8bee0966…`) · `gb_relax_mutations.py` (`33f96f39…`) · `run_gb_relax_ibb.sbatch` (`a90899a8…`) · `test_run_gb_relax_ibb.sh` (`1e97020b…`) · `watch_qe_chain_ibb.sh` (`a970879e…`) · `test_r0probe_block.sh` (`860c80bc…`) · `test_stage2_gbrlx010_block.sh` (`c49a38e0…`) · `dem_request03_lpscl_gb_2026_12_07.md` (§16/§19 제출 블록 `squeue` 및 `--export=NONE` 보강). 검증: `56/56 · 164/164 · 177/177 · 36/36 · 144/144 · 130/130 · 36/36 · 블록 17/17(6/6)·22/22(8/8) · FF 변이 40/40(32/32 신규) 빨강 · 1단계 마감 010 바이트 일치 · R0 4건 유효 · Codex 반례 8/8 차단` (`402147` 무변경).
+  - **FG (`0a61de4d2` · 5파일)**: `gb_csl_bicrystal.py` (`2f385d53…`) · `gb_theta_uma.py` (`9ccac479…`) · `run_gb_theta_uma_ibb.sbatch` (`ce733b74…`) · `test_run_gb_theta_uma_ibb.sh` (`484d3e82…`) · `watch_gb_theta_uma_ibb.sh` (`45122acf…`). 검증(FF 수정본 `gb_rigid_separation.py` 합동): `140/140(39/39) · 232/232(119/119) · 102/102(21/21) · 93/93(20/20) · counts CSV 3/3 바이트 일치 · Codex 결합 반례 3/3 차단`.
+  - 처분표 3건(`claude_{FE,FF,FG}_reconcile_…`) · `kb/open_items.md` · `kb/index.md` · `kb/reviews/INDEX.md` 갱신 · 임시 worktree 3곳 삭제 완료 · `lint 0 · validate ✅ · convention 0` 통과.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

@@ -54,3 +54,17 @@ evidenceScope: multi-source-primary
    - ③ `Q7` 카드의 `"+U로 넓어짐 강화"` 문구 제거 → **PBE 전용 중단 규칙**으로 명시 (0단계 HSE 없음).
 2. **코드 수정 (`P0-1`~`P0-4`, `P1-1`~`P1-2`) + 12건 반례 음성 시험 편입 + 변이 하네스 재실행** (`tools/doping/li2s_screen.py`, `tools/doping/li2s_orbits.py`, `tools/sei/extract_gap.py`, `tools/sei/build_neb_inputs.py`, `tools/doping/li2s_doping_mutations.py`).
 3. **기계·과학 입력 30칸 채움 (`gabia` 가 빈 뒤) → 봉인 → Codex 좁은 재확인(GO) 뒤 0단계 발사.**
+
+## 3. 병렬 코드 수정 반영 및 재검증 (2026-12-11 · `1121cebc5`)
+
+- **수정 커밋**: `1121cebc5` (`agy/evac-2026-12-09` · 4파일 수정 · `db/properties/*` 및 `db/governance/decisions.json` 무변경 · 생산 계산 0건).
+  - `tools/doping/li2s_screen.py` (`5660c2d913c0c3ab…`)
+  - `tools/doping/li2s_orbits.py` (`9a574b8114f185fd…`)
+  - `tools/doping/li2s_doping_mutations.py` (`c63a6b3fbdcc8105…`)
+  - `tools/sei/build_neb_inputs.py` (`3831bc0d4acbf832…`)
+  - **고정 파일 보존**: `tools/sei/extract_gap.py` 는 현재 `gabia` 가동 중 `b2o3` 개정 7 `FP_LIST` 에 SHA-256 고정돼 있어 원본 그대로 유지(`30d0933be7b29c51…`)하고, P0-4 엄격 PWSCF 띠틈·계보 검증을 `li2s_screen.py` 래퍼(`_validate_pwscf_gap`)에 배치함.
+- **교차 자가시험 · 변이 · Codex 반례 재실행 (`~/wt_agy_1209` · `/tmp/venv_agy_theta`)**:
+  - `li2s_orbits.py --selftest`: **40/40** (기존 37/37) · `li2s_screen.py --selftest`: **111/111** (기존 96/96) · `dissolution_energy.py --selftest`: **34/34** · `build_neb_inputs.py --selftest`: **133/133** (기존 126/126) · `extract_gap.py --selftest`: 통과 · `b2o3_bo_dft_es.py --selftest`: **45/45** · `li2s_doping_mutations.py --selftest`: **18/18**.
+  - 전체 변이(`li2s_doping_mutations.py`): **197/197 빨강** (`orbits 20 · screen 142 · dissolution 12 · neb 23`, 기존 147/147, 초록 0).
+  - Codex 반례 12건 (`review_probes.py`): **12/12 전부 차단·일치** (G0 표본/단위 거부 · 비준 불일치 봉인 거부 · 중복 orbit 거부 · Li↔S 안티사이트 검출 · 3³→4³ 이식 `V001.003.005` `[8,24,32]` 일치 · 탈출 결측 시 먼 KRA 독립 판정 · 영상 없는 NEB `failed` · 미완결 nscf `failed` · 미승인/G4 결측 시 `stage2=[]` · `b0-fit` ±3% 대 ±6% 거부 · `neutral_cell_inputs` 조성 강제 · 끊긴 2차 relax 거부).
+- **남은 것**: §2-1 사용자 결과 전 문구 3건(Q4 · Q6 · Q7) 확인 → 좁은 Codex 재확인(GO) → `gabia` 빈 뒤 30칸 채움 · 봉인 · 0단계 발사.

@@ -41,3 +41,20 @@ evidenceScope: multi-source-primary
 | **Q8 · 후보·V3b 재선별·출력 교환·R0/R1** (`gb_theta_uma.py:755,883,1337,1383,1483,1506`) | change | **P0** | 후보 preflight 에서 면·넓이·조성·알갱이 재구성·strict `bool` 타입 검증 · V3b 재선별을 적격 얇은 상태 전체에서 재계산 + 서로 다른 끝면·SID·태그 3개 강제 + 출력 셀/원자/입력 지문 대조 · R0 STEP별 GPU 수/결과/최댓값 대조 · `mode=v3b-scf` 의 R1 실패 처리를 명시적 ‘SCF 재시도 미지원·판정 불가’ 또는 전용 경로로 정리 |
 | **Q9 · 재개 캐시 오염·V1 거부 보존·감시기** (`gb_theta_uma.py:842,898`, `run_gb_theta_uma_ibb.sbatch:48`, `watch_gb_theta_uma_ibb.sh:80,89`) | change | **P0** | 캐시 재사용 전 모델·체크포인트·드라이버·설정·개정 지문 대조 (불일치 거부) · 금지된 V1 `RUN_DIR` 거부 시 기존 완료 표지 삭제 금지 · `watch_gb_theta_uma_ibb.sh` 에서 JSON 파싱(들여쓰기 무관) + 현재 봉인 SHA 대조(불일치 ‘판정 미확인’) + 자유 형식 예외 문구 대신 허용 상태 코드만 출력 |
 | **Q10 · V1 입력 17개 & 단일 체크포인트 SHA** (`gb_theta_uma.py:278,431,453`) | change | **P1 (V1 필수)** | V1 실행·판정에서 1단계 `manifest.json` + `SHA256SUMS` 로 17개 입력 지문 일치 강제 · 실제 로더가 연 단일 체크포인트 파일 SHA-256 1개만 고정 기록 (다중 목록 거부) |
+
+## 2. 병렬 코드 수정 반영 및 재검증 (2026-12-11 · `0a61de4d2`)
+
+- **수정 커밋**: `0a61de4d2` (`agy/evac-2026-12-09` · 5파일 수정 · `gb_rigid_separation.py` FF 수정본과 합동 교차 검증 통과 · 생산 UMA/DFT 제출 0건).
+  - `tools/wad/gb_csl_bicrystal.py` (`2f385d53c4c1a21c…`)
+  - `tools/wad/gb_theta_uma.py` (`9ccac479794b26be…`)
+  - `tools/wad/run_gb_theta_uma_ibb.sbatch` (`ce733b7449842ec2…`)
+  - `tools/wad/test_run_gb_theta_uma_ibb.sh` (`484d3e828b1a7317…`)
+  - `tools/wad/watch_gb_theta_uma_ibb.sh` (`45122acf084a0ec7…`)
+- **교차 자가시험 · 변이 · CSV 불변성 · Codex 결합 반례 재실행 (`~/wt_agy_1209` · FF `c3e6c5e41` 합동)**:
+  - `gb_csl_bicrystal.py --selftest`: **140/140** (기존 138/138) · `--mutants`: **39/39 빨강**.
+  - `gb_theta_uma.py --selftest` (FF 수정본 `gb_rigid_separation.py` 동시 탑재): **232/232** (양성 90 · 음성 142 · 기존 187/187) · `--mutants`: **119/119 빨강**.
+  - `test_run_gb_theta_uma_ibb.sh`: **102/102** (기존 93/93) · `--mutants`: **21/21 빨강**.
+  - `watch_gb_theta_uma_ibb.sh --selftest`: **93/93** (기존 68/68) · `--mutants`: **20/20 빨강**.
+  - 다섯 면 구조 집계(`gb_csl_bicrystal.py counts`): `counts_candidates.csv` · `counts.csv` · `counts_summary.csv` **3/3 바이트 일치** ✓.
+  - Codex `fg_coupling.py` 결합 반례 3건: ① 3장 초과 STEP 을 4장 통과로 오수용 (`false` · `Refuse` 차단), ② 미지원 `v3b-scf` R1 위임 (`false` · `stop_and_escalate_to_owner` 명시), ③ 동원자수 V3b 출력 교환 (`false` · `Reading input from`·셀·원자 대조 `Refuse` 차단) **3/3 해소·차단** ✓.
+- **남은 것**: Q1/Q2/Q10 서술 범위 확인 → 좁은 Codex 재확인(GO) → V1 단독(`ibb` 남는 1장 · 수 분) 먼저 착수 가능.

@@ -52,3 +52,24 @@ evidenceScope: multi-source-primary
 
 ## 3. 다음 순서
 - 사용자 지시(*'리뷰들 다 들어오면 그때부터 병렬적으로 ㄱ하자'*)에 따라 **FG Codex 회신** 수령·반입 직후, **FE · FF · FG** 코드 수정 + 음성/변이 시험 + 재확인을 병렬로 착수한다.
+
+## 4. 병렬 코드 수정 반영 및 재검증 (2026-12-11 · `c3e6c5e41`)
+
+- **수정 커밋**: `c3e6c5e41` (`agy/evac-2026-12-09` · 8파일 수정 · 봉인 입력 `db/inputs/dem_req03_gb_relax_2026_12_08/` 및 가동 중 `gbrlx010` `402147` 무변경).
+  - `tools/wad/gb_rigid_separation.py` (`8bee0966efdb2fe3…`)
+  - `tools/wad/gb_relax_mutations.py` (`33f96f39e098bf5c…`)
+  - `tools/wad/run_gb_relax_ibb.sbatch` (`a90899a8362025e0…`)
+  - `tools/wad/test_run_gb_relax_ibb.sh` (`1e97020babb853b1…`)
+  - `tools/electronic/watch_qe_chain_ibb.sh` (`a970879e0fa185cd…`)
+  - `tools/wad/test_r0probe_block.sh` (`860c80bca3781133…`)
+  - `tools/wad/test_stage2_gbrlx010_block.sh` (`c49a38e0af9c8a5d…`)
+  - `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` (`6338217a01aa2f66…` · §16/§19 제출 블록 `squeue` 오류 검사 및 `--export=NONE` 보강)
+- **교차 자가시험 · 변이 · 불변성 · Codex 반례 재실행 (`~/wt_agy_1209` · `/tmp/venv_agy_theta`)**:
+  - `gb_rigid_separation.py --selftest` (D3 포함): **56/56 · 164/164 · 177/177** · `gb_relax_mutations.py --selftest`: **36/36**.
+  - `test_run_gb_relax_ibb.sh`: **144/144** · `watch_qe_chain_ibb.sh --selftest`: **130/130** · `test_run_gb_sep_ibb.sh`: **36/36**.
+  - `test_r0probe_block.sh`: **17/17** · `--mutate` **6/6 빨강** · `test_stage2_gbrlx010_block.sh`: **22/22** · `--mutate` **8/8 빨강**.
+  - FF/Codex 표적 변이(`gb_relax_mutations.py`): **40/40 (FF 신규 32/32 포함 100% 빨강 · 초록 0)**.
+  - 1단계 마감 `010` (`db/raw/dem_req03_gb_sep_010_398866/`) 판독 출력: `report.json` (`0338d846a88a…`) · `points.csv` (`d278598db66a…`) · `summary.csv` (`f2b41d1ff6a3…`) 기존 판 대비 **바이트 일치** ✓.
+  - 기존 R0 탐침 4건(`r0p010_401922` · `r0p111_401923` · `r0p110a_401924` · `r0p110b_401925`): 전부 `r0-fill` 정상 통과, 위조 요약(`110a` footer `19.00` 조작)은 `rc=2` 거부 ✓.
+  - Codex `ff_checks.py` 반례 8건: 외삽/stress 누락 DEM `yes` · 형제 재시도 중복 · `c±` 출력 교환 · 마지막 힘 폴백 · 낡은 CSV 잔존 · R0 요약 위조 전부 `true → false` 차단 확인 ✓.
+- **남은 것**: §2 결과 전 문구(Q2/Q5/Q10) 확인 → 좁은 Codex 재확인(GO) → `402147` 완료 시 수정 판독기로 판독 후 `111`/`110` 제출.
