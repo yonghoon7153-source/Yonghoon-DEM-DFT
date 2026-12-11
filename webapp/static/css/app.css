@@ -1005,6 +1005,8 @@ table.stbl thead th {
 }
 table.stbl thead th:first-child,
 table.stbl thead th:nth-child(2) { text-align: left; }
+table.stbl thead th.col-score,
+table.stbl tbody td.col-score { text-align: center; }
 table.stbl thead th:hover { color: var(--ink); }
 table.stbl thead th.sort-asc::after { content: " ▲"; font-size: 9px; }
 table.stbl thead th.sort-desc::after { content: " ▼"; font-size: 9px; }

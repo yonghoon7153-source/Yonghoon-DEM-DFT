@@ -1049,8 +1049,8 @@
                 "</div>" +
                 '<div class="st-sub">' + escapeHtml(x.code) + " · " + escapeHtml(x.market) + " · " + escapeHtml(x.sector || "기타") + "</div>" +
               "</td>" +
-              '<td class="num">' + finBadgeHtml(x) + "</td>" +
-              '<td class="num">' + rebBadgeHtml(x) + "</td>" +
+              '<td class="num col-score">' + finBadgeHtml(x) + "</td>" +
+              '<td class="num col-score">' + rebBadgeHtml(x) + "</td>" +
               '<td class="num" style="font-weight:650;">' + fmtInt(x.close) + "</td>" +
               '<td class="num ' + ddClass(x.dd_5y) + '">' + fmtPct(x.dd_5y, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_1y) + '">' + fmtPct(x.dd_1y, false, 0) + "</td>" +
