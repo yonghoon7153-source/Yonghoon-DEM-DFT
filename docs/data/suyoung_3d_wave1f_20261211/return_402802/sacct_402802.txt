@@ -1,0 +1,1 @@
+402802|w1f_2g|COMPLETED|15:55:27|0:0||billing=40,cpu=40,gres/gpu:rtx3090=2,mem=515000M,node=1

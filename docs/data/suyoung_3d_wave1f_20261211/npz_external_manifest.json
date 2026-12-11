@@ -1,0 +1,174 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "note": "External .npz state files (8 M3 arms, ~2.14 GB total) are archived locally outside git; SHA-256 hashes verified 8/8 against BRING_BACK.txt, out/SHA256SUMS, and each arm receipt state_npz_sha256.",
+  "files": {
+    "w1f_m3_mu25_v0025_8c_s101.npz": {
+      "bytes": 267045527,
+      "sha256": "59fa840a8b939350ab751b991bb0e293c0f6632b62e7123db369eb9015940d4a",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.3846,
+      "z_min_am_minus_z_floor_dx": 0.6028,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v00125_8c_s101.npz": {
+      "bytes": 266964590,
+      "sha256": "25250cb6d4d2f48671c407471c355841a6e55947fb53e50b2c2fc40e19625135",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.39,
+      "z_min_am_minus_z_floor_dx": 0.5896,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v0025_10c_s101.npz": {
+      "bytes": 520283381,
+      "sha256": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.3405,
+      "z_min_am_minus_z_floor_dx": 0.6022,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v0025_8c_shxy.npz": {
+      "bytes": 267092604,
+      "sha256": "8253d2e8ac07039df5bed7399db8bf460a418175e855c77f3343c1d471dae275",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.3621,
+      "z_min_am_minus_z_floor_dx": 0.6076,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v0025_8c_s202.npz": {
+      "bytes": 267480693,
+      "sha256": "9832eebaf5d3556fc5f6d04ecb4e33097982e92d9f0b1a134658607c5db6ace1",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.341,
+      "z_min_am_minus_z_floor_dx": 0.578,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v0025_8c_s303.npz": {
+      "bytes": 266925905,
+      "sha256": "62b049f698cb1a533c4acbf9732048067f2848b24854b160bb4edf47001f25c4",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.3415,
+      "z_min_am_minus_z_floor_dx": 0.5851,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu25_v0025_6c_s101.npz": {
+      "bytes": 114888317,
+      "sha256": "8db01ce74f5a4e0fdb27402627c3aee58eefb61bfc000b222acfc6bb7caf75fa",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.4609,
+      "z_min_am_minus_z_floor_dx": 0.6711,
+      "floor_penetration_ok": true
+    },
+    "w1f_m3_mu00_v0025_8c_s101.npz": {
+      "bytes": 267491355,
+      "sha256": "85d6cfe2c4f9404d6447295a2fdf2796096724b0c905401f2ab27425b8c7cc00",
+      "matches_receipt_state_npz_sha256": true,
+      "bc_keys_checked": [
+        "bc_fix_generation",
+        "floor_bc",
+        "lid_bc",
+        "lid_control",
+        "floor_plane_k",
+        "floor_plane_box",
+        "lid_slow_trigger_frac",
+        "lid_slow_factor",
+        "lid_servo_kp"
+      ],
+      "bc_mismatches": [],
+      "z_floor_box": 0.025,
+      "z_min_se_minus_z_floor_dx": -0.2881,
+      "z_min_am_minus_z_floor_dx": 0.5919,
+      "floor_penetration_ok": true
+    }
+  }
+}

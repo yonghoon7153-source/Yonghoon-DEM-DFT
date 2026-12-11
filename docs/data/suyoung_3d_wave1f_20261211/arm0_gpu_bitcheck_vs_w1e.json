@@ -1,0 +1,87 @@
+{
+  "role": "report_only_gpu_bitcheck_legacy",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm0_name": "w1f_gpu_bitcheck_legacy_8c_s101",
+  "wave1e_ref_name": "w1e_m3_mu25_v0025_8c_s101",
+  "pack_sha256_equal": true,
+  "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+  "diagnostic_s3_gpu_atomic_band_pct": [
+    0.004,
+    1.63
+  ],
+  "tau2_rel_diff_pct": 0.272461,
+  "within_s3_gpu_atomic_band": true,
+  "comparison": {
+    "status": [
+      "AM_3WAY_PASS",
+      "AM_3WAY_PASS"
+    ],
+    "steps_load": [
+      143600,
+      143620
+    ],
+    "steps_hold": [
+      660,
+      660
+    ],
+    "steps_unload": [
+      22985,
+      23005
+    ],
+    "p_top_at_target_gpa": [
+      0.30135,
+      0.30146
+    ],
+    "p_bot_at_target_gpa": [
+      0.31271,
+      0.31248
+    ],
+    "phi_deformed_j_load": [
+      0.72641,
+      0.72647
+    ],
+    "phi_at_target": [
+      0.72921,
+      0.72928
+    ],
+    "f_am_top_hold_end": [
+      0.7815,
+      0.781
+    ],
+    "f_am_top_at_target": [
+      0.768,
+      0.7679
+    ],
+    "ke_am_over_wext_target": [
+      0.004327,
+      0.004295
+    ],
+    "ke_se_over_wext_target": [
+      0.000805,
+      0.000796
+    ],
+    "z_lid_load_target_um": [
+      10.790281,
+      10.789272
+    ],
+    "springback_pct": [
+      10.011,
+      10.013
+    ],
+    "tau2_bulk_fv": [
+      7.3405,
+      7.3205
+    ],
+    "sigma_se_rel_fv": [
+      0.041193,
+      0.041305
+    ],
+    "phi_se_voxel": [
+      0.30238,
+      0.30237
+    ]
+  }
+}

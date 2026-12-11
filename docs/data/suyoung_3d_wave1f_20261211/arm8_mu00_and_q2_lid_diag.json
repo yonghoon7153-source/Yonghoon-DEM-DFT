@@ -1,0 +1,1618 @@
+{
+  "role": "report_only_arm8_mu00_and_q2_lid_spikes",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "arm8_vs_arm1": {
+    "arm8_name": "w1f_m3_mu00_v0025_8c_s101",
+    "arm1_name": "w1f_m3_mu25_v0025_8c_s101",
+    "d_phi_deformed_j_load": 0.01848,
+    "d_phi_at_target": 0.01878,
+    "d_f_am_top_hold_end": -0.036,
+    "tau2_geom16_mu00": 4.7618393801590955,
+    "tau2_geom16_mu25": 6.32936377094046,
+    "tau2_rel_change_pct": -24.7659,
+    "C_end_0_mu00": 0.019975016771148997,
+    "C_end_0_mu25": 0.008134153080961591,
+    "delta_C_mu00": 0.014318595408078172,
+    "delta_C_mu25": 0.0024777317178907654,
+    "springback_pct_mu00": 13.555,
+    "springback_pct_mu25": 10.943
+  },
+  "q2_lid_spikes_split": {
+    "w1f_gpu_bitcheck_legacy_8c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": null,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 479,
+        "max_dpt_mpa": 36.39,
+        "ge_4mpa": {
+          "n": 55,
+          "quarters": [
+            1,
+            6,
+            1,
+            47
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.674137,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 30,
+          "quarters": [
+            0,
+            1,
+            0,
+            29
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.850598,
+          "m6_perm_p": 0.0005
+        },
+        "ge_12mpa": {
+          "n": 13,
+          "quarters": [
+            0,
+            0,
+            0,
+            13
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.954742,
+          "m6_perm_p": 0.0005
+        }
+      },
+      "stage1": {
+        "n_transitions": 479,
+        "max_dpt_mpa": 36.39,
+        "ge_4mpa": {
+          "n": 55,
+          "quarters": [
+            1,
+            6,
+            1,
+            47
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.674137,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 30,
+          "quarters": [
+            0,
+            1,
+            0,
+            29
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.850598,
+          "m6_perm_p": 0.0005
+        },
+        "ge_12mpa": {
+          "n": 13,
+          "quarters": [
+            0,
+            0,
+            0,
+            13
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0,
+          "m6_R": 0.954742,
+          "m6_perm_p": 0.0005
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 0,
+        "max_dpt_mpa": 0.0,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 0,
+        "max_dpt_mpa": 0.0,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_8c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": 139820,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 541,
+        "max_dpt_mpa": 24.89,
+        "ge_4mpa": {
+          "n": 18,
+          "quarters": [
+            0,
+            2,
+            10,
+            6
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.021687,
+          "m6_R": 0.57873,
+          "m6_perm_p": 0.004498
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.066467
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage1": {
+        "n_transitions": 466,
+        "max_dpt_mpa": 7.92,
+        "ge_4mpa": {
+          "n": 13,
+          "quarters": [
+            0,
+            1,
+            7,
+            5
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.097161,
+          "m6_R": 0.582824,
+          "m6_perm_p": 0.005997
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 24.89,
+        "ge_4mpa": {
+          "n": 4,
+          "quarters": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.203125,
+          "m6_R": 0.782705,
+          "m6_perm_p": 0.735132
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.148926
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 63,
+        "max_dpt_mpa": 5.16,
+        "ge_4mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v00125_8c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": 281060,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 1089,
+        "max_dpt_mpa": 13.31,
+        "ge_4mpa": {
+          "n": 4,
+          "quarters": [
+            0,
+            1,
+            3,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.203125,
+          "m6_R": 0.95654,
+          "m6_perm_p": 0.007996
+        },
+        "ge_8mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage1": {
+        "n_transitions": 936,
+        "max_dpt_mpa": 2.77,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 13.31,
+        "ge_4mpa": {
+          "n": 4,
+          "quarters": [
+            0,
+            1,
+            3,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.203125,
+          "m6_R": 0.95654,
+          "m6_perm_p": 0.516242
+        },
+        "ge_8mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 141,
+        "max_dpt_mpa": 2.71,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_10c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": 177600,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 682,
+        "max_dpt_mpa": 14.03,
+        "ge_4mpa": {
+          "n": 24,
+          "quarters": [
+            2,
+            5,
+            14,
+            3
+          ],
+          "q0_tail": 0.990969,
+          "any_q_bonf": 0.002092,
+          "m6_R": 0.60082,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.988192,
+          "m6_perm_p": 0.012494
+        },
+        "ge_12mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.988192,
+          "m6_perm_p": 0.009495
+        }
+      },
+      "stage1": {
+        "n_transitions": 592,
+        "max_dpt_mpa": 7.68,
+        "ge_4mpa": {
+          "n": 19,
+          "quarters": [
+            0,
+            2,
+            14,
+            3
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 4.6e-05,
+          "m6_R": 0.805065,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 14.03,
+        "ge_4mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.988192,
+          "m6_perm_p": 0.016992
+        },
+        "ge_8mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.988192,
+          "m6_perm_p": 0.01999
+        },
+        "ge_12mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            3,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.988192,
+          "m6_perm_p": 0.016492
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 78,
+        "max_dpt_mpa": 6.25,
+        "ge_4mpa": {
+          "n": 2,
+          "quarters": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 0.0625,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995562,
+          "m6_perm_p": 0.058471
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_8c_shxy": {
+      "role": "diagnostic_only",
+      "latch_step": 139680,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 542,
+        "max_dpt_mpa": 20.58,
+        "ge_4mpa": {
+          "n": 18,
+          "quarters": [
+            0,
+            2,
+            9,
+            7
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.077391,
+          "m6_R": 0.627941,
+          "m6_perm_p": 0.001999
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.064968
+        },
+        "ge_12mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.066967
+        }
+      },
+      "stage1": {
+        "n_transitions": 465,
+        "max_dpt_mpa": 7.62,
+        "ge_4mpa": {
+          "n": 14,
+          "quarters": [
+            0,
+            1,
+            8,
+            5
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.041238,
+          "m6_R": 0.637399,
+          "m6_perm_p": 0.001499
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 20.58,
+        "ge_4mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            0,
+            1,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.625,
+          "m6_R": 0.784013,
+          "m6_perm_p": 0.772614
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.15992
+        },
+        "ge_12mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.157421
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 65,
+        "max_dpt_mpa": 5.3,
+        "ge_4mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_8c_s202": {
+      "role": "diagnostic_only",
+      "latch_step": 135200,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 673,
+        "max_dpt_mpa": 6.28,
+        "ge_4mpa": {
+          "n": 17,
+          "quarters": [
+            0,
+            0,
+            12,
+            5
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0004,
+          "m6_R": 0.743127,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage1": {
+        "n_transitions": 450,
+        "max_dpt_mpa": 5.27,
+        "ge_4mpa": {
+          "n": 15,
+          "quarters": [
+            0,
+            0,
+            10,
+            5
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.00318,
+          "m6_R": 0.745612,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 6.28,
+        "ge_4mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.152424
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 211,
+        "max_dpt_mpa": 1.95,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_8c_s303": {
+      "role": "diagnostic_only",
+      "latch_step": 132920,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 640,
+        "max_dpt_mpa": 20.26,
+        "ge_4mpa": {
+          "n": 15,
+          "quarters": [
+            1,
+            0,
+            7,
+            7
+          ],
+          "q0_tail": 0.986637,
+          "any_q_bonf": 0.226481,
+          "m6_R": 0.629487,
+          "m6_perm_p": 0.001499
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995679,
+          "m6_perm_p": 0.068966
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage1": {
+        "n_transitions": 443,
+        "max_dpt_mpa": 6.14,
+        "ge_4mpa": {
+          "n": 13,
+          "quarters": [
+            1,
+            0,
+            5,
+            7
+          ],
+          "q0_tail": 0.976243,
+          "any_q_bonf": 0.097161,
+          "m6_R": 0.727391,
+          "m6_perm_p": 0.0005
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 20.26,
+        "ge_4mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995679,
+          "m6_perm_p": 0.029985
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995679,
+          "m6_perm_p": 0.030985
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 185,
+        "max_dpt_mpa": 2.11,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu25_v0025_6c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": 99820,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 396,
+        "max_dpt_mpa": 23.33,
+        "ge_4mpa": {
+          "n": 12,
+          "quarters": [
+            1,
+            0,
+            6,
+            5
+          ],
+          "q0_tail": 0.968324,
+          "any_q_bonf": 0.217609,
+          "m6_R": 0.476088,
+          "m6_perm_p": 0.067466
+        },
+        "ge_8mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage1": {
+        "n_transitions": 332,
+        "max_dpt_mpa": 6.87,
+        "ge_4mpa": {
+          "n": 10,
+          "quarters": [
+            1,
+            0,
+            6,
+            3
+          ],
+          "q0_tail": 0.943686,
+          "any_q_bonf": 0.078911,
+          "m6_R": 0.50924,
+          "m6_perm_p": 0.073963
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 23.33,
+        "ge_4mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995383,
+          "m6_perm_p": 0.135432
+        },
+        "ge_8mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 52,
+        "max_dpt_mpa": 3.17,
+        "ge_4mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    },
+    "w1f_m3_mu00_v0025_8c_s101": {
+      "role": "diagnostic_only",
+      "latch_step": 142560,
+      "transient_frames": 12,
+      "all_load": {
+        "n_transitions": 584,
+        "max_dpt_mpa": 22.78,
+        "ge_4mpa": {
+          "n": 20,
+          "quarters": [
+            2,
+            6,
+            8,
+            4
+          ],
+          "q0_tail": 0.975687,
+          "any_q_bonf": 0.407247,
+          "m6_R": 0.406487,
+          "m6_perm_p": 0.033983
+        },
+        "ge_8mpa": {
+          "n": 3,
+          "quarters": [
+            0,
+            0,
+            3,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.0625,
+          "m6_R": 0.993724,
+          "m6_perm_p": 0.009495
+        },
+        "ge_12mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.061969
+        }
+      },
+      "stage1": {
+        "n_transitions": 475,
+        "max_dpt_mpa": 8.28,
+        "ge_4mpa": {
+          "n": 14,
+          "quarters": [
+            1,
+            3,
+            6,
+            4
+          ],
+          "q0_tail": 0.982182,
+          "any_q_bonf": 0.446676,
+          "m6_R": 0.548119,
+          "m6_perm_p": 0.009995
+        },
+        "ge_8mpa": {
+          "n": 1,
+          "quarters": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 1.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      },
+      "stage2_transient": {
+        "n_transitions": 12,
+        "max_dpt_mpa": 22.78,
+        "ge_4mpa": {
+          "n": 4,
+          "quarters": [
+            0,
+            2,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.720488,
+          "m6_perm_p": 0.925037
+        },
+        "ge_8mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.165917
+        },
+        "ge_12mpa": {
+          "n": 2,
+          "quarters": [
+            0,
+            0,
+            2,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 0.25,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.176412
+        }
+      },
+      "stage2_steady": {
+        "n_transitions": 97,
+        "max_dpt_mpa": 6.0,
+        "ge_4mpa": {
+          "n": 2,
+          "quarters": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "q0_tail": 0.4375,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.995443,
+          "m6_perm_p": 0.085457
+        },
+        "ge_8mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        },
+        "ge_12mpa": {
+          "n": 0,
+          "quarters": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "q0_tail": 1.0,
+          "any_q_bonf": 1.0,
+          "m6_R": 0.0,
+          "m6_perm_p": 1.0
+        }
+      }
+    }
+  }
+}

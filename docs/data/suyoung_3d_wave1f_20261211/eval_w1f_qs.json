@@ -1,0 +1,70 @@
+{
+  "gate": "EVAL_W1F_QS",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "mechanical_verdict": "GO",
+  "transport_verdict": "GO",
+  "completion_class": {
+    "arm1": "PASS",
+    "arm2": "PASS"
+  },
+  "unload_side_status": {
+    "arm1": "REPORT_ONLY",
+    "arm2": "REPORT_ONLY"
+  },
+  "auto_rerun_on_recontact": false,
+  "tech_reasons": [],
+  "mech_reasons": [],
+  "transport_reasons": [],
+  "primary": {
+    "d_phi_deformed_j_load": 0.00276,
+    "d_f_am_top_hold_end": 0.0234,
+    "rel_tau2_geom16": 0.047839728018081056,
+    "v_wall_ratio": 0.5,
+    "v_slow_ratio": 0.5,
+    "t_hold_phys_rel_diff": 0.0,
+    "ke_am_reduction_ratio": 2.7500000000000004,
+    "ke_se_reduction_ratio": 2.5,
+    "ke_am_speed_exponent": 1.4594316186372975,
+    "ke_se_speed_exponent": 1.3219280948873624,
+    "ke_sliding_mixed_flag": true
+  },
+  "secondary": {
+    "phi_at_target_diff": 0.0027,
+    "f_am_top_at_target_diff": 0.0231
+  },
+  "pair_pressure_parity": {
+    "p_top_at_target_rel_target": 0.0005666666666666667,
+    "p_bot_at_target_rel_target": 0.0024333333333333334,
+    "p_top_hold_last25_rel_target": 0.029966666666666666,
+    "p_bot_hold_last25_rel_target": 0.0021666666666666666,
+    "p_mean_at_target_rel_target": 0.0009333333333333333,
+    "p_mean_hold_last25_rel_target": 0.0139
+  },
+  "qc": {
+    "arm1": {
+      "p_target_rel_devs": {
+        "p_top_at_target_gpa": 0.0010333333333333334,
+        "p_bot_at_target_gpa": 0.0017333333333333333,
+        "p_top_hold_last25_gpa": 0.059366666666666665,
+        "p_bot_hold_last25_gpa": 0.005266666666666667
+      },
+      "w_ext_hold_est": 2.816349999993436e-06,
+      "w_ext_hold_over_load": 0.000206789275901135,
+      "hold_servo_max_abs_v_over_vslow": 0.034966
+    },
+    "arm2": {
+      "p_target_rel_devs": {
+        "p_top_at_target_gpa": 0.00046666666666666666,
+        "p_bot_at_target_gpa": 0.0007,
+        "p_top_hold_last25_gpa": 0.0294,
+        "p_bot_hold_last25_gpa": 0.0031
+      },
+      "w_ext_hold_est": 1.4570499999966041e-06,
+      "w_ext_hold_over_load": 0.00010926099508804351,
+      "hold_servo_max_abs_v_over_vslow": 0.01649
+    }
+  }
+}

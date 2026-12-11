@@ -1,0 +1,49 @@
+{
+  "gate": "EVAL_W1F_GRID_SHIFT",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "mechanical_verdict": "GO",
+  "transport_verdict": "SCIENTIFIC_HOLD",
+  "tech_reasons": [],
+  "mech_reasons": [],
+  "transport_reasons": [
+    "ref:rel_tau2_geom16=0.11711>=0.1"
+  ],
+  "refinement": {
+    "d_phi_deformed_j_load": 0.00809,
+    "d_f_am_top_hold_end": 0.0282,
+    "rel_tau2_geom16": 0.1171138562985586,
+    "pair_pressure_parity": {
+      "p_top_at_target_rel_target": 0.0005666666666666667,
+      "p_bot_at_target_rel_target": 0.0024,
+      "p_top_hold_last25_rel_target": 0.005666666666666667,
+      "p_bot_hold_last25_rel_target": 0.0028333333333333335,
+      "p_mean_at_target_rel_target": 0.0009166666666666666,
+      "p_mean_hold_last25_rel_target": 0.0014166666666666668
+    }
+  },
+  "shift_xy_0125": {
+    "d_phi_deformed_j_load": 0.00027,
+    "d_f_am_top_hold_end": 0.0016,
+    "rel_tau2_geom16": 0.010699138749341761,
+    "pair_pressure_parity": {
+      "p_top_at_target_rel_target": 0.00013333333333333334,
+      "p_bot_at_target_rel_target": 0.00023333333333333333,
+      "p_top_hold_last25_rel_target": 0.0007,
+      "p_bot_hold_last25_rel_target": 0.0007333333333333333,
+      "p_mean_at_target_rel_target": 0.00018333333333333334,
+      "p_mean_hold_last25_rel_target": 0.0007166666666666667
+    },
+    "abs_dh_over_dx8": 0.032303999999996336,
+    "shift_dx_diag_flag": false,
+    "note": "sz=0.0 (no floor-window offset; z_alignment_tested=False)"
+  },
+  "report_only_6c_R": {
+    "phi_deformed_j_load": 2.78368355995054,
+    "f_am_top_hold_end": 3.166666666666664,
+    "tau2_geom16": 2.9246984041276525
+  }
+}

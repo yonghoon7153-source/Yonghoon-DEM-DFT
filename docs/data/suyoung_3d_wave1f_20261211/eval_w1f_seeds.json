@@ -1,0 +1,80 @@
+{
+  "gate": "EVAL_W1F_SEEDS",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "mechanical_verdict": "GO",
+  "transport_verdict": "GO",
+  "n_distinct_packs": 3,
+  "tech_reasons": [],
+  "mech_reasons": [],
+  "transport_reasons": [],
+  "pair_pressure_parities": {
+    "arm1_arm5": {
+      "p_top_at_target_rel_target": 0.0002666666666666667,
+      "p_bot_at_target_rel_target": 0.0033,
+      "p_top_hold_last25_rel_target": 0.004733333333333333,
+      "p_bot_hold_last25_rel_target": 0.0018666666666666666,
+      "p_mean_at_target_rel_target": 0.0015166666666666666,
+      "p_mean_hold_last25_rel_target": 0.0014333333333333333
+    },
+    "arm1_arm6": {
+      "p_top_at_target_rel_target": 0.00013333333333333334,
+      "p_bot_at_target_rel_target": 0.00046666666666666666,
+      "p_top_hold_last25_rel_target": 0.0023666666666666667,
+      "p_bot_hold_last25_rel_target": 0.0016,
+      "p_mean_at_target_rel_target": 0.00016666666666666666,
+      "p_mean_hold_last25_rel_target": 0.0019833333333333335
+    },
+    "arm5_arm6": {
+      "p_top_at_target_rel_target": 0.00013333333333333334,
+      "p_bot_at_target_rel_target": 0.0028333333333333335,
+      "p_top_hold_last25_rel_target": 0.0071,
+      "p_bot_hold_last25_rel_target": 0.0002666666666666667,
+      "p_mean_at_target_rel_target": 0.00135,
+      "p_mean_hold_last25_rel_target": 0.003416666666666667
+    }
+  },
+  "stats": {
+    "phi_deformed_j_load": {
+      "mean": 0.7431066666666667,
+      "sd": 0.011798670829094839,
+      "cv_pct": 1.5877492906933288
+    },
+    "phi_at_target": {
+      "mean": 0.7459766666666666,
+      "sd": 0.01196488751862436,
+      "cv_pct": 1.6039224889014883
+    },
+    "f_am_top_hold_end": {
+      "mean": 0.6468333333333334,
+      "sd": 0.1278108498263482,
+      "cv_pct": 19.75947175877581
+    },
+    "f_am_top_at_target": {
+      "mean": 0.645,
+      "sd": 0.12863440441810267,
+      "cv_pct": 19.943318514434523
+    },
+    "p_top_hold_last25_gpa": {
+      "mean": 0.28242666666666666,
+      "sd": 0.0010845429144728644,
+      "cv_pct": 0.38400867994271
+    },
+    "p_bot_hold_last25_gpa": {
+      "mean": 0.3012333333333333,
+      "sd": 0.00030287511177602423,
+      "cv_pct": 0.10054501884785579
+    },
+    "tau2_geom16": {
+      "mean": 5.425459476386119,
+      "sd": 0.8078918413279448,
+      "cv_pct": 14.890754319412572
+    },
+    "tau2_log_mean": 1.6839452231599352,
+    "tau2_log_sd": 0.1453180248379955,
+    "tau2_geom_mean": 5.386766098637406,
+    "tau2_geom_sd_factor": 1.1564072780320744
+  }
+}

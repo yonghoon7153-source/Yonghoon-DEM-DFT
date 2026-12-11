@@ -1,0 +1,14 @@
+arm=w1f_gpu_bitcheck_legacy_8c_s101
+no=0
+bc=legacy
+lane=1
+gpu_dev=1
+rc=0
+receipt=1
+npz=1
+json_sha256=0f3da9702574e107879d9e5fa86f56a63ef0fd953e08d24baf17a347c03af936
+npz_sha256=0bde64b17d0584ceb00d780ae7f58f0c48f4fb51be780189850cb020fc30b611
+start_epoch=1796908774
+end_epoch=1796917344
+wall_s=8570
+slurm_job_id=402802

@@ -1,0 +1,13 @@
+[2026-12-10 09:45:01] [GPU1 dev=1][U10] U10_UNIT --arch cuda
+[2026-12-10 09:45:06] [GPU1 dev=1][U10-PASS]
+[2026-12-10 09:45:06] [GPU1 dev=1][START] w1f_m3_mu25_v0025_10c_s101 (no=3 bc=w1f_v2 mu=0.25 mach=0.0025 cells=10 shift=0.0,0.0,0.0 seed=101)
+[2026-12-10 16:21:39] [GPU1 dev=1][DONE] w1f_m3_mu25_v0025_10c_s101 rc=0 receipt=1 npz=1 wall_s=23792
+[2026-12-10 16:21:39] [GPU1 dev=1][START] w1f_m3_mu25_v0025_8c_s101 (no=1 bc=w1f_v2 mu=0.25 mach=0.0025 cells=8 shift=0.0,0.0,0.0 seed=101)
+[2026-12-10 19:01:37] [GPU1 dev=1][DONE] w1f_m3_mu25_v0025_8c_s101 rc=0 receipt=1 npz=1 wall_s=9597
+[2026-12-10 19:01:37] [GPU1 dev=1][START] w1f_m3_mu25_v0025_8c_s303 (no=6 bc=w1f_v2 mu=0.25 mach=0.0025 cells=8 shift=0.0,0.0,0.0 seed=303)
+[2026-12-10 22:19:34] [GPU1 dev=1][DONE] w1f_m3_mu25_v0025_8c_s303 rc=0 receipt=1 npz=1 wall_s=11876
+[2026-12-10 22:19:34] [GPU1 dev=1][START] w1f_gpu_bitcheck_legacy_8c_s101 (no=0 bc=legacy mu=0.25 mach=0.0025 cells=8 shift=0.0,0.0,0.0 seed=101)
+[2026-12-11 00:42:24] [GPU1 dev=1][DONE] w1f_gpu_bitcheck_legacy_8c_s101 rc=0 receipt=1 npz=1 wall_s=8570
+[2026-12-11 00:42:24] [GPU1 dev=1][START] w1f_m3_mu25_v0025_6c_s101 (no=7 bc=w1f_v2 mu=0.25 mach=0.0025 cells=6 shift=0.0,0.0,0.0 seed=101)
+[2026-12-11 01:39:48] [GPU1 dev=1][DONE] w1f_m3_mu25_v0025_6c_s101 rc=0 receipt=1 npz=1 wall_s=3444
+[2026-12-11 01:39:49] [GPU1 dev=1][LANE-END]

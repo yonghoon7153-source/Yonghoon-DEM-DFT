@@ -1,0 +1,21 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "number_tag": "개발 자료 · 새 코드 세대 (길 (ii) 벽 BC 고침)",
+  "machine_alias": "ibb",
+  "utc_time": "2026-12-10T00:44:40Z",
+  "slurm_job_id": "402802",
+  "cuda_visible_devices": "0,1",
+  "n_gpus_allocated": 2,
+  "slurm_cpus_per_task": "40",
+  "module_load_cuda_rc": 0,
+  "python_version": "3.10.20",
+  "numpy": "1.26.4",
+  "scipy": "1.15.3",
+  "taichi": "1.7.3",
+  "cupy": "13.6.0",
+  "gpu_summary": [
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06",
+    "NVIDIA GeForce RTX 3090, 24576 MiB, 570.124.06"
+  ],
+  "producer_benchmark_sha256": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de"
+}

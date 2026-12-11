@@ -1,0 +1,524 @@
+[Taichi] version 1.7.3, llvm 15.0.4, commit 5ec301be, linux, python 3.10.20
+[Taichi] Starting on arch=cuda
+{
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "name": "w1f_m3_mu25_v0025_10c_s101",
+  "am_model": "full_mpm",
+  "arch": "cuda",
+  "seed": 101,
+  "box_um": [
+    20.0,
+    20.0,
+    18.0
+  ],
+  "d_am_um": 6.0,
+  "d_se_um": 1.0,
+  "am_wt_actual": 0.80001,
+  "n_am": 16,
+  "n_se": 2555,
+  "pack_sha256": "60db4631a7c5ad7dd25ceee275b4b3ae7f901d59349014d1583edbccf68bb23c",
+  "cells_per_d_se": 10,
+  "grid": [
+    200,
+    200,
+    195
+  ],
+  "dx_um": 0.1,
+  "grid_origin_shift_dx": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "z_floor_box": 0.025,
+  "z_floor_um": 0.5,
+  "z_after_load_box": 0.554103,
+  "z_lid_load_target_um": 10.582063,
+  "load_target_nz_expected": 106,
+  "h_bed_init_um": 18.028366,
+  "n_fields": 12,
+  "k_am": 4,
+  "k_se": 8,
+  "n_points_total": 25131155,
+  "n_points_se": 10651795,
+  "n_points_am": 14479360,
+  "e_se_gpa": 22.06,
+  "nu_se": 0.36,
+  "sigma_y_se_gpa": 0.3,
+  "e_am_gpa": 140.0,
+  "nu_am": 0.25,
+  "target_gpa": 0.3,
+  "rho_am_rel": 2.95732,
+  "mu_se_se": 0.0,
+  "mu_am_se": 0.25,
+  "mu_am_am": 0.25,
+  "hertz_e_rest": null,
+  "beta_pos": 0.15,
+  "damp_load_dev_zeta": 0.0,
+  "damp_unload_zeta": 0.05,
+  "platen_mach": 0.0025,
+  "dt": 0.00013267659106448452,
+  "dt_se_ref": 0.00016423122368257388,
+  "dt_clock_ref": 0.00027371870613762314,
+  "v_wall": 0.015222440312762939,
+  "steps_load": 204560,
+  "steps_hold": 825,
+  "steps_unload": 24477,
+  "t_load_phys": 27.140323,
+  "t_hold_phys_target": 0.109487,
+  "t_hold_phys": 0.109458,
+  "t_unload_phys": 3.247525,
+  "t_detach_confirm_phys_target": 0.109487,
+  "t_detach_confirm_phys_actual": 0.109458,
+  "t_detach_stab_phys_target": 0.136859,
+  "t_detach_stab_phys_actual": 0.136922,
+  "detach_confirm_steps_target": 825,
+  "detach_extra_steps_target": 1032,
+  "reached_target": true,
+  "porosity_init_lid": 0.56356,
+  "porosity_at_target": 0.25646,
+  "phi_at_target": 0.74354,
+  "phi_deformed_j_load": 0.7408,
+  "p_top_at_target_gpa": 0.30014,
+  "p_bot_at_target_gpa": 0.3002,
+  "force_balance_rel_at_target": 0.0002,
+  "f_am_top_at_target": 0.7875,
+  "f_am_bot_at_target": 0.676,
+  "p_top_hold_end_gpa": 0.28601,
+  "p_bot_hold_end_gpa": 0.29987,
+  "f_am_top_hold_end": 0.7915,
+  "z_bed_load_um": 10.5626,
+  "z_bed_unload_um": 11.4675,
+  "porosity_after_unload_bed": 0.31386,
+  "phi_after_unload_bed": 0.68614,
+  "phi_deformed_j_unload": 0.68611,
+  "springback_pct": 8.568,
+  "detached": true,
+  "detach_stabilization_complete": true,
+  "detach_extra_steps_remaining": 0,
+  "recontact_after_detach": false,
+  "recontact_event_count": 0,
+  "max_recontact_substep_gpa": 0.0,
+  "detach_step": 23445,
+  "p_top_unload_end_gpa": 3.9e-05,
+  "p_top_unload_end_max_sub_gpa": 3.9e-05,
+  "p_bot_unload_end_gpa": 0.001854,
+  "min_p_top_unload_gpa": 3.9e-05,
+  "u4_neg_top_steps": 0,
+  "nonfinite_count": 0,
+  "w_ext_load": 0.01185763,
+  "ke_am_over_wext_target": 0.000351,
+  "ke_se_over_wext_target": 5.9e-05,
+  "ke_am_over_wext_unload_end": 0.000346,
+  "ke_se_over_wext_unload_end": 0.000194,
+  "ke_decomp_load": {
+    "ke_am_trans": 1.66e-06,
+    "ke_am_rot": 6.6e-07,
+    "ke_am_int": 2e-08
+  },
+  "ke_decomp_unload": {
+    "ke_am_trans": 4.04e-06,
+    "ke_am_rot": 6e-08,
+    "ke_am_int": 0.0
+  },
+  "save_state_path": "out_wave1f_76d0cf3a7_ibb/w1f_m3_mu25_v0025_10c_s101.npz",
+  "state_npz_sha256": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1",
+  "max_vam_over_vw_load": 1.3979,
+  "rms_vam_over_vw_load_peak": 0.857,
+  "rms_wamr_over_vw_load_peak": 0.5469,
+  "rms_am_disp_load_um": 4.4555,
+  "max_am_am_overlap_load_pct": 7.358,
+  "mean_am_am_overlap_load_pct": 2.428,
+  "n_am_am_contacts_load": 13,
+  "max_am_am_overlap_unload_pct": 0.0,
+  "n_am_am_contacts_unload": 0,
+  "voxel_load": {
+    "sid_contract": {
+      "void": 0,
+      "am_s": 1,
+      "am_p": 2,
+      "se": 6
+    },
+    "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+    "contact_area_role": "diagnostic_only",
+    "occ_threshold": 0.5,
+    "am_vox_source": "deformed_mpm_points",
+    "se_grain_ids_valid": true,
+    "n_se_vox_gid_bspline_filled": 0,
+    "eps_voxel": 0.26178,
+    "phi_se_voxel": 0.31258,
+    "phi_am_voxel": 0.42565,
+    "eps_z_10bins": [
+      0.3567,
+      0.2504,
+      0.2068,
+      0.2158,
+      0.2431,
+      0.2547,
+      0.2288,
+      0.2248,
+      0.2588,
+      0.3775
+    ],
+    "a_real_over_a_am": 0.00097,
+    "a_real_um2": 1.78,
+    "a_real_physical_over_a_am": 0.00097,
+    "a_real_physical_um2": 1.78,
+    "a_real_voxel_adj_over_a_am": 0.00815,
+    "a_real_voxel_adj_um2": 14.613,
+    "am_se_face_dir_um2": [
+      0.396,
+      0.393,
+      1.56
+    ],
+    "am_se_voxel_face_dir_um2": [
+      4.31,
+      3.93,
+      13.68
+    ],
+    "min_se_z_slice_frac": 0.2205,
+    "se_percolating": true,
+    "fv_converged": true,
+    "fv_rel_res": 9.9e-07,
+    "fv_flux_imbalance": 3.5e-05,
+    "fv_iters": 1164,
+    "r_gb": 0.0,
+    "r_asr_ohm_m2": null,
+    "sigma_bulk_s_m": null,
+    "dx_um": 0.1,
+    "sigma_se_rel_fv": 0.056347,
+    "tau2_bulk_fv": 5.5474,
+    "vox_grid": [
+      200,
+      200,
+      106
+    ],
+    "tau_grid": [
+      200,
+      200,
+      106
+    ],
+    "downsample_used": 1,
+    "deformed_am_shape": {
+      "mean_semi_axes_um": [
+        3.0063,
+        2.9997,
+        2.9869
+      ],
+      "min_aspect_ratio": 0.988,
+      "mean_aspect_ratio": 0.9935,
+      "per_am_semi_axes_um": [
+        [
+          3.0104,
+          3.0016,
+          2.9777
+        ],
+        [
+          3.007,
+          3.0036,
+          2.9838
+        ],
+        [
+          3.0094,
+          3.0049,
+          2.9848
+        ],
+        [
+          3.0054,
+          3.0035,
+          2.979
+        ],
+        [
+          3.0078,
+          2.9994,
+          2.9868
+        ],
+        [
+          3.0056,
+          3.0014,
+          2.9957
+        ],
+        [
+          3.0091,
+          2.997,
+          2.9796
+        ],
+        [
+          3.0043,
+          2.9928,
+          2.9919
+        ],
+        [
+          3.0034,
+          2.9973,
+          2.9948
+        ],
+        [
+          3.002,
+          2.9959,
+          2.9811
+        ],
+        [
+          3.0047,
+          2.9998,
+          2.9968
+        ],
+        [
+          3.0069,
+          2.9977,
+          2.988
+        ],
+        [
+          3.0071,
+          2.9986,
+          2.9943
+        ],
+        [
+          3.0036,
+          3.0004,
+          2.9871
+        ],
+        [
+          3.0046,
+          2.9997,
+          2.995
+        ],
+        [
+          3.0096,
+          3.0009,
+          2.9736
+        ]
+      ]
+    }
+  },
+  "voxel_unload": {
+    "sid_contract": {
+      "void": 0,
+      "am_s": 1,
+      "am_p": 2,
+      "se": 6
+    },
+    "contact_operator": "common_iso_sym_coarea_bspline2_subcell_dx2",
+    "contact_area_role": "diagnostic_only",
+    "occ_threshold": 0.5,
+    "am_vox_source": "deformed_mpm_points",
+    "se_grain_ids_valid": true,
+    "n_se_vox_gid_bspline_filled": 1,
+    "eps_voxel": 0.3202,
+    "phi_se_voxel": 0.28622,
+    "phi_am_voxel": 0.39359,
+    "eps_z_10bins": [
+      0.43,
+      0.2879,
+      0.2334,
+      0.2517,
+      0.3223,
+      0.3363,
+      0.2659,
+      0.2614,
+      0.3275,
+      0.4839
+    ],
+    "a_real_over_a_am": 0.0,
+    "a_real_um2": 0.003,
+    "a_real_physical_over_a_am": 0.0,
+    "a_real_physical_um2": 0.003,
+    "a_real_voxel_adj_over_a_am": 0.00026,
+    "a_real_voxel_adj_um2": 0.48,
+    "am_se_face_dir_um2": [
+      0.002,
+      0.002,
+      0.002
+    ],
+    "am_se_voxel_face_dir_um2": [
+      0.42,
+      0.2,
+      0.1
+    ],
+    "min_se_z_slice_frac": 0.17062,
+    "se_percolating": true,
+    "fv_converged": true,
+    "fv_rel_res": 9.9e-07,
+    "fv_flux_imbalance": 7.7e-05,
+    "fv_iters": 4285,
+    "r_gb": 0.0,
+    "r_asr_ohm_m2": null,
+    "sigma_bulk_s_m": null,
+    "dx_um": 0.1,
+    "sigma_se_rel_fv": 0.003696,
+    "tau2_bulk_fv": 77.4384,
+    "vox_grid": [
+      200,
+      200,
+      115
+    ],
+    "tau_grid": [
+      200,
+      200,
+      115
+    ],
+    "downsample_used": 1,
+    "deformed_am_shape": {
+      "mean_semi_axes_um": [
+        3.0042,
+        3.0018,
+        2.9976
+      ],
+      "min_aspect_ratio": 0.9961,
+      "mean_aspect_ratio": 0.9978,
+      "per_am_semi_axes_um": [
+        [
+          3.0047,
+          3.0023,
+          2.9998
+        ],
+        [
+          3.0028,
+          3.0017,
+          2.9999
+        ],
+        [
+          3.007,
+          3.0051,
+          2.9977
+        ],
+        [
+          3.0024,
+          3.0011,
+          2.9981
+        ],
+        [
+          3.0052,
+          3.0015,
+          2.9977
+        ],
+        [
+          3.0063,
+          3.0049,
+          2.9978
+        ],
+        [
+          3.0032,
+          3.0019,
+          2.9983
+        ],
+        [
+          3.003,
+          3.0019,
+          3.0
+        ],
+        [
+          3.0031,
+          3.0018,
+          2.9975
+        ],
+        [
+          3.0027,
+          2.9968,
+          2.9944
+        ],
+        [
+          3.0052,
+          3.0037,
+          2.9978
+        ],
+        [
+          3.0061,
+          3.0001,
+          2.9944
+        ],
+        [
+          3.0058,
+          3.0025,
+          2.9985
+        ],
+        [
+          3.002,
+          3.0,
+          2.997
+        ],
+        [
+          3.0042,
+          3.0016,
+          2.996
+        ],
+        [
+          3.003,
+          3.0021,
+          2.9968
+        ]
+      ]
+    }
+  },
+  "verdict": {
+    "real_load_reached": true,
+    "u4_unload_clean": true,
+    "finite_ok": true,
+    "detach_ok": true,
+    "stabilization_complete": true,
+    "recontact_free": true,
+    "u4_real_load_verified": true
+  },
+  "vram_est": {
+    "pts_gb": 2.614,
+    "grid_gb": 2.621,
+    "total_est_gb": 5.234
+  },
+  "gpu_mem_after_alloc": {
+    "total_mb": 24576,
+    "used_mb": 2952,
+    "free_mb": 21184
+  },
+  "gpu_mem_end": {
+    "total_mb": 24576,
+    "used_mb": 2952,
+    "free_mb": 21184
+  },
+  "run_s": 23721.045,
+  "total_s": 23789.653,
+  "steps_per_sec": 9.69,
+  "status": "AM_3WAY_PASS",
+  "dens_gen": "lab20261014",
+  "dens_g_cm3": {
+    "AM": 4.85,
+    "SE": 1.64,
+    "VGCF": 2.0,
+    "SuperP": 1.9,
+    "PTFE": 2.2,
+    "SDCP": 1.3,
+    "SWCNT": 1.35
+  },
+  "dens_carried_from_gen1": [
+    "VGCF",
+    "SuperP",
+    "PTFE",
+    "SDCP",
+    "SWCNT"
+  ],
+  "se_vol_frac_target": 0.425066,
+  "se_vol_frac_realized": 0.425054,
+  "bc_fix_generation": "w1f_route_ii_bc_v2",
+  "floor_bc": "k_floor",
+  "lid_bc": "linear",
+  "floor_plane_k": 5,
+  "floor_plane_box": 0.025,
+  "lid_control": "two_stage_servo",
+  "lid_slow_trigger_frac": 0.75,
+  "lid_slow_factor": 0.25,
+  "lid_servo_kp": 0.5,
+  "lid_v_slow": 0.0038056100781907348,
+  "lid_stage2_latched": true,
+  "lid_stage2_latch_step": 177600,
+  "steps_load_stage1": 177600,
+  "steps_load_stage2": 26960,
+  "z_at_target_box": 0.554114,
+  "z_hold_servo_delta_dx": -0.00215,
+  "hold_servo_frames": 42,
+  "hold_servo_max_abs_v_over_vslow": 0.031476,
+  "p_top_hold_last25_gpa": 0.28389,
+  "p_bot_hold_last25_gpa": 0.30073,
+  "hold_pressure_rel_err_end": 0.0537,
+  "n_trace_points": 771
+}
