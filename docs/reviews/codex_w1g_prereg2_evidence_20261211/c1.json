@@ -1,0 +1,51 @@
+{
+  "assessment": "CLOSED",
+  "clauses": {
+    "mixed_technical_first": 151,
+    "offset_nonpercolates": 147,
+    "origin_disagrees": 146,
+    "origin_dual_nonpercolation": 145,
+    "origin_dual_percolation": 144,
+    "roll_dual_nonpercolation": 149,
+    "roll_dual_percolation": 148,
+    "roll_topology_or_fraction_disagrees": 150
+  },
+  "prior_16_offsets_percolating": 15,
+  "prior_two_seed_ratio": [
+    "0.02",
+    "0.1"
+  ],
+  "scope": "document contract with prior counterexample; implementation pending",
+  "stage2_rows": [
+    {
+      "line": 157,
+      "stage2_eligible": true,
+      "transport": "GO"
+    },
+    {
+      "line": 158,
+      "stage2_eligible": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    {
+      "line": 159,
+      "stage2_eligible": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    {
+      "line": 160,
+      "stage2_eligible": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    {
+      "line": 161,
+      "stage2_eligible": false,
+      "transport": "TECH_ERROR"
+    },
+    {
+      "line": 162,
+      "stage2_eligible": false,
+      "transport": "GO"
+    }
+  ]
+}

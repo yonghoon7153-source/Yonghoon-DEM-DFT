@@ -1,0 +1,62 @@
+{
+  "request_id": "W1G-PREREG2-1211",
+  "reviewer": "CODEX",
+  "target_commit": "80295d4965abf0c3d1f7675ed0b7cb90c60d6241",
+  "source_commit": "c212b192a4b84bedc91e0c771b91759911e437fb",
+  "review_tree": "59e104cc1384621ec775665db027471e3dd8bd5a",
+  "verdict": "HOLD",
+  "decision_scope": "시험 우선 Wave 1G 도구 및 비식별 실행 블록 구현 착수",
+  "independence_note": "AGY 실무 창의 practice_22를 독립 Codex 리뷰 창의 로컬 격리 클론에 반입해 문서와 수치를 재검증했다.",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "gpu_launch_authorized": false,
+  "answers": {
+    "C1": "CLOSED. 비관통, 기술 실패 우선순위, Stage 2 자격 6행 일치.",
+    "C2": "PARTIALLY_CLOSED. 12c 하한 및 작업별 문턱 일치. 유한 RLIMIT_AS에서 사용한 주소 공간을 차감하지 않아 낮은 실제 잔여가 사전 검사를 통과한다.",
+    "C3": "W1G-03..07 CLOSED. G0 결합과 8c 소유, 원정밀도, 조건부 투영, 장치별 VRAM, 가압·제하 및 위생 조건이 명시됨.",
+    "C4": "PASS. 116 패치, 25개 기존 리뷰 ID, 702개 스냅숏, 잠긴 자산과 공유 기록 세 가지 확인.",
+    "C5": "HOLD. W1G-02 잔여 하나에 한해 재확인 필요."
+  },
+  "item_status": {
+    "W1G-01": "CLOSED",
+    "W1G-02": "PARTIALLY_CLOSED_OPEN_P1",
+    "W1G-03": "CLOSED",
+    "W1G-04": "CLOSED",
+    "W1G-05": "CLOSED",
+    "W1G-06": "CLOSED",
+    "W1G-07": "CLOSED"
+  },
+  "findings": [
+    {
+      "id": "W1G-02",
+      "severity": "P1",
+      "state": "OPEN",
+      "source": "preregistration_draft.md §2-2 L127",
+      "reproduction": "python c2.py iso",
+      "observed": "호스트 80, cgroup 잔여 64, Slurm 64, RLIMIT_AS 50, 기존 매핑 36 GiB. 등록식은 50 GiB로 허용한다. 잔여 14 GiB는 Co-Area 배열 17.781 GiB보다 작다.",
+      "expected": "유한 RLIMIT_AS에서 현재 가상주소 사용량을 차감하고, 48 GiB 미달 시 배열 할당 전에 REFUSED_INSUFFICIENT_RAM, rc=2.",
+      "evidence": [
+        "c2.py",
+        "c2.json"
+      ]
+    }
+  ],
+  "closed": 6,
+  "open": 1,
+  "open_counts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 0,
+    "P3": 0
+  },
+  "not_verified": [
+    "실제 GPU 또는 CPU 12c 생산 실행, 최대 RSS, 실행시간",
+    "외부 G0 NPZ의 실물 SHA 및 G0 전용 C1R·바닥검사",
+    "미구현 도구 및 실행 블록의 실제 종료 코드와 현장 스케줄러·장치 상태"
+  ]
+}

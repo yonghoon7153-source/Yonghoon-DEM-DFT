@@ -1,0 +1,47 @@
+{
+  "W1G-03": {
+    "aggregate_row_keys": [
+      "arm",
+      "tau2_geom16"
+    ],
+    "joined_key_metadata": "pinned receipt",
+    "row_count": 1,
+    "tau": 5.588107571809236,
+    "archived_c1r_owners": [
+      "w1f_m3_mu25_v0025_8c_s101"
+    ],
+    "external_npz_bytes_verified_this_review": false
+  },
+  "W1G-04": {
+    "primary": "full float64",
+    "secondary": "4dp/5dp",
+    "rounded_equal_raw_outside_tolerance": true
+  },
+  "W1G-05": {
+    "conditional_path_and_reverse_point": true,
+    "nonpercolating_delta": null
+  },
+  "W1G-06": {
+    "field_lower_bytes": 8990754488,
+    "GB_GiB_pct_24GiB": [
+      "8.991",
+      "8.373",
+      "34.89"
+    ],
+    "admission_MiB_10c_12c": [
+      10240,
+      16384
+    ],
+    "gpu_launched": false
+  },
+  "W1G-07": {
+    "archived_unload_iterations": [
+      4285,
+      4443
+    ],
+    "max_load_steps_cap": 600000,
+    "FV_maxiter": 5000,
+    "unload_nonconvergence": "report_only",
+    "archive_name_log_checksum_scope": true
+  }
+}

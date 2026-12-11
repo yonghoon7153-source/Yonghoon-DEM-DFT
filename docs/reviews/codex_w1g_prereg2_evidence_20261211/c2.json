@@ -1,0 +1,42 @@
+{
+  "actual_RSS_measured": false,
+  "compressed": {
+    "coarea_GB_GiB": [
+      11.218,
+      10.447
+    ],
+    "coarea_bytes": 11217715200,
+    "threshold_GiB": 32,
+    "total_GB_GiB": [
+      13.641,
+      12.704
+    ],
+    "total_bytes": 13641179432
+  },
+  "finite_RLIMIT_AS_case_GiB": {
+    "actual_effective_headroom": 14,
+    "address_space_limit": 50,
+    "already_mapped_unrelated": 36,
+    "cgroup_remaining": 64,
+    "host_available": 80,
+    "literal_registered_min": 50,
+    "registered_decision": "ALLOW",
+    "remaining_address_space": 14,
+    "remaining_lt_coarea_arrays_alone": true,
+    "required_decision": "REFUSED_INSUFFICIENT_RAM (rc=2)",
+    "slurm_allocation": 64
+  },
+  "initial_layer2": {
+    "coarea_GB_GiB": [
+      19.092,
+      17.781
+    ],
+    "coarea_bytes": 19091865600,
+    "threshold_GiB": 48,
+    "total_GB_GiB": [
+      24.044,
+      22.393
+    ],
+    "total_bytes": 24043847671
+  }
+}
