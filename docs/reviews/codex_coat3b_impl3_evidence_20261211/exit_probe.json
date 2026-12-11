@@ -1,0 +1,1106 @@
+{
+  "DWELL": {
+    "actual_steps": 29,
+    "cleaned": 0.0,
+    "cum_E_exit": 0.0,
+    "cum_max_reported": 3.284246600910337e-27,
+    "end_length": 0,
+    "events": [],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 3.284246600910337e-27,
+    "independent_step_res": 2.3784960752752256e-28,
+    "late_half_diag": 0.0,
+    "max_id_res": 1.6421233004551687e-27,
+    "max_registered_res": 3.284246600910337e-27,
+    "n_attached": 0,
+    "n_domain_exit": 0,
+    "n_separated": 0,
+    "n_unobserved": 7,
+    "per_disk_categories": [
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      }
+    ],
+    "pinch_dwell_completed": false,
+    "project_calls": 58,
+    "raw_node_min": 0.0,
+    "registered_scale": 0.6361725123519333,
+    "reported_end_length": 0.0,
+    "status": "DOMAIN_EXIT_DWELL",
+    "step_max_reported": 2.3784960752752256e-28,
+    "steps_done": 29,
+    "total_rup": 0
+  },
+  "PINCH": {
+    "actual_steps": 29,
+    "cleaned": 0.0,
+    "cum_E_exit": 0.0,
+    "cum_max_reported": 3.284246600910337e-27,
+    "end_length": 0,
+    "events": [],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 3.284246600910337e-27,
+    "independent_step_res": 2.3784960752752256e-28,
+    "late_half_diag": 0.0,
+    "max_id_res": 1.6421233004551687e-27,
+    "max_registered_res": 3.284246600910337e-27,
+    "n_attached": 0,
+    "n_domain_exit": 0,
+    "n_separated": 0,
+    "n_unobserved": 7,
+    "per_disk_categories": [
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED",
+      "UNOBSERVED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "UNOBSERVED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      }
+    ],
+    "pinch_dwell_completed": false,
+    "project_calls": 58,
+    "raw_node_min": 0.0,
+    "registered_scale": 0.6361725123519333,
+    "reported_end_length": 0.0,
+    "status": "DOMAIN_EXIT_PINCH",
+    "step_max_reported": 2.3784960752752256e-28,
+    "steps_done": 29,
+    "total_rup": 0
+  },
+  "active_control": {
+    "actual_steps": 900,
+    "cleaned": 0.0,
+    "cum_E_exit": 0.0,
+    "cum_max_reported": 1.994747720443986e-15,
+    "end_length": 0.03205207986972447,
+    "events": [],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 1.994747720443986e-15,
+    "independent_step_res": 4.2796660481656686e-16,
+    "late_half_diag": 0.03393135231749153,
+    "max_id_res": 4.436941859959516e-16,
+    "max_registered_res": 1.994747720443986e-15,
+    "n_attached": 2,
+    "n_domain_exit": 0,
+    "n_separated": 5,
+    "n_unobserved": 0,
+    "per_disk_categories": [
+      "ATTACHED",
+      "ATTACHED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "ATTACHED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "ATTACHED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.049455061630758614,
+          -0.09586635540827666
+        ],
+        "separation_ke": 1.666846322142379e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.004608247630943487,
+          -0.07610627034238103
+        ],
+        "separation_ke": 8.282778714893193e-06,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.05372615192806036,
+          -0.08726918716111172
+        ],
+        "separation_ke": 1.512491840742873e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.01825809567892909,
+          -0.08568214212289556
+        ],
+        "separation_ke": 1.1206486996090634e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.013529001073046623,
+          -0.08857396246974168
+        ],
+        "separation_ke": 1.1753488871621769e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      }
+    ],
+    "pinch_dwell_completed": true,
+    "project_calls": 1800,
+    "raw_node_min": 0.0,
+    "registered_scale": 3.166725394818511e-05,
+    "reported_end_length": 0.03205207986972447,
+    "status": "COMPLETE",
+    "step_max_reported": 4.2796660481656686e-16,
+    "steps_done": 900,
+    "total_rup": 4
+  },
+  "adhesive_exit_injected": {
+    "actual_steps": 900,
+    "cleaned": 0.0,
+    "cum_E_exit": 5.511554412291097e-06,
+    "cum_max_reported": 1.4193397241620668e-15,
+    "end_length": 0.03205207986972447,
+    "events": [
+      {
+        "detector_injected": true,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 4.491130586854615e-12,
+        "energy_jump": 0.0,
+        "ke_abs_error": 4.235164736271502e-22,
+        "phase": "RELEASE",
+        "removed": [
+          0
+        ],
+        "slicing_ok": true,
+        "step": 702,
+        "survivors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    ],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 1.4193397241620668e-15,
+    "independent_step_res": 4.2796660481656686e-16,
+    "late_half_diag": 0.03393135231749153,
+    "max_id_res": 3.3665534635684054e-16,
+    "max_registered_res": 1.4193397241620668e-15,
+    "n_attached": 1,
+    "n_domain_exit": 1,
+    "n_separated": 5,
+    "n_unobserved": 0,
+    "per_disk_categories": [
+      "DOMAIN_EXIT",
+      "ATTACHED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": "RELEASE",
+        "exit_step": 702,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "ATTACHED",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.049455061630758614,
+          -0.09586635540827666
+        ],
+        "separation_ke": 1.666846322142379e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.004608247630943487,
+          -0.07610627034238103
+        ],
+        "separation_ke": 8.282778714893193e-06,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.05372615192806036,
+          -0.08726918716111172
+        ],
+        "separation_ke": 1.512491840742873e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          -0.01825809567892909,
+          -0.08568214212289556
+        ],
+        "separation_ke": 1.1206486996090634e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.013529001073046623,
+          -0.08857396246974168
+        ],
+        "separation_ke": 1.1753488871621769e-05,
+        "separation_phase": "RELEASE",
+        "separation_step": 471,
+        "separation_time": 0.42321554590475324
+      }
+    ],
+    "pinch_dwell_completed": true,
+    "project_calls": 1800,
+    "raw_node_min": 0.0,
+    "registered_scale": 3.166725394818511e-05,
+    "reported_end_length": 0.03205207986972447,
+    "status": "COMPLETE",
+    "step_max_reported": 4.2796660481656686e-16,
+    "steps_done": 900,
+    "total_rup": 1
+  },
+  "gate_mutations": {
+    "3B0_missing_E_exit": [
+      2,
+      "3B0_HOLD"
+    ],
+    "3B0_missing_exit_list": [
+      2,
+      "3B0_HOLD"
+    ],
+    "3B0_negative_E_exit": [
+      2,
+      "3B0_HOLD"
+    ],
+    "3B0_wrong_exit_energy": [
+      2,
+      "3B0_HOLD"
+    ],
+    "3B0_wrong_status": [
+      2,
+      "3B0_HOLD"
+    ],
+    "3B1_missing_E_exit": [
+      0,
+      "3B1_HOLD"
+    ],
+    "3B1_missing_exit_list": [
+      0,
+      "3B1_HOLD"
+    ],
+    "3B1_negative_E_exit": [
+      0,
+      "3B1_HOLD"
+    ],
+    "3B1_wrong_exit_energy": [
+      0,
+      "3B1_HOLD"
+    ],
+    "3B1_wrong_status": [
+      0,
+      "3B1_HOLD"
+    ]
+  },
+  "hold_both": {
+    "actual_steps": 40,
+    "cleaned": 0.0,
+    "cum_E_exit": 0.6361725123519331,
+    "cum_max_reported": 1.7451603190143542e-16,
+    "end_length": 0,
+    "events": [
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 1.1102230246251565e-16,
+        "ke_abs_error": 0.0,
+        "phase": "HOLD_FREE",
+        "removed": [
+          2
+        ],
+        "slicing_ok": true,
+        "step": 29,
+        "survivors": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 0.0,
+        "ke_abs_error": 0.0,
+        "phase": "HOLD_FREE",
+        "removed": [
+          4
+        ],
+        "slicing_ok": true,
+        "step": 32,
+        "survivors": [
+          0,
+          1,
+          3,
+          5,
+          6
+        ]
+      }
+    ],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 1.7451603190133025e-16,
+    "independent_step_res": 2.3784960752752256e-28,
+    "late_half_diag": 0.0,
+    "max_id_res": 8.72580159507177e-17,
+    "max_registered_res": 1.7451603190143542e-16,
+    "n_attached": 0,
+    "n_domain_exit": 2,
+    "n_separated": 5,
+    "n_unobserved": 0,
+    "per_disk_categories": [
+      "SEPARATED",
+      "SEPARATED",
+      "DOMAIN_EXIT",
+      "SEPARATED",
+      "DOMAIN_EXIT",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "HOLD_FREE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "HOLD_FREE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": "HOLD_FREE",
+        "exit_step": 29,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "HOLD_FREE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": "HOLD_FREE",
+        "exit_step": 32,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "HOLD_FREE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "HOLD_FREE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      }
+    ],
+    "pinch_dwell_completed": true,
+    "project_calls": 80,
+    "raw_node_min": 0.0,
+    "registered_scale": 0.6361725123519333,
+    "reported_end_length": 0.0,
+    "status": "COMPLETE",
+    "step_max_reported": 2.3784960752752256e-28,
+    "steps_done": 40,
+    "total_rup": 0
+  },
+  "release_all": {
+    "actual_steps": 41,
+    "cleaned": 0.0,
+    "cum_E_exit": 2.2265353261243557,
+    "cum_max_reported": 4.914897830731795e-16,
+    "end_length": 0,
+    "events": [
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 4.440892098500626e-16,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          4
+        ],
+        "slicing_ok": true,
+        "step": 32,
+        "survivors": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 4.440892098500626e-16,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          1,
+          6
+        ],
+        "slicing_ok": true,
+        "step": 34,
+        "survivors": [
+          0,
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 0.0,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          3
+        ],
+        "slicing_ok": true,
+        "step": 36,
+        "survivors": [
+          0,
+          2,
+          5
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 4.440892098500626e-16,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          0,
+          5
+        ],
+        "slicing_ok": true,
+        "step": 39,
+        "survivors": [
+          2
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 0.0,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          2
+        ],
+        "slicing_ok": true,
+        "step": 41,
+        "survivors": []
+      }
+    ],
+    "exit_sum_error": 4.440892098500626e-16,
+    "independent_pre_exit_max_cum_res": 4.914897830731795e-16,
+    "independent_step_res": 1.7436169050387702e-16,
+    "late_half_diag": 0.0,
+    "max_id_res": 2.4574485742435814e-16,
+    "max_registered_res": 4.914897830731795e-16,
+    "n_attached": 0,
+    "n_domain_exit": 7,
+    "n_separated": 0,
+    "n_unobserved": 0,
+    "per_disk_categories": [
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT",
+      "DOMAIN_EXIT"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": "RELEASE",
+        "exit_step": 39,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": "RELEASE",
+        "exit_step": 34,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": "RELEASE",
+        "exit_step": 41,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": "RELEASE",
+        "exit_step": 36,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": "RELEASE",
+        "exit_step": 32,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": "RELEASE",
+        "exit_step": 39,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": "RELEASE",
+        "exit_step": 34,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      }
+    ],
+    "pinch_dwell_completed": true,
+    "project_calls": 82,
+    "raw_node_min": 0.0,
+    "registered_scale": 2.2266037932317673,
+    "reported_end_length": 0.0,
+    "status": "COMPLETE_ALL_EXITED",
+    "step_max_reported": 1.7436169050387702e-16,
+    "steps_done": 60,
+    "total_rup": 0
+  },
+  "release_both": {
+    "actual_steps": 45,
+    "cleaned": 0.0,
+    "cum_E_exit": 0.6361725123519331,
+    "cum_max_reported": 1.7451603190143542e-16,
+    "end_length": 0,
+    "events": [
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 1.1102230246251565e-16,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          2
+        ],
+        "slicing_ok": true,
+        "step": 29,
+        "survivors": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "detector_injected": false,
+        "energy_coh_abs_error": 0.0,
+        "energy_coh_removed": 0.0,
+        "energy_jump": 0.0,
+        "ke_abs_error": 0.0,
+        "phase": "RELEASE",
+        "removed": [
+          4
+        ],
+        "slicing_ok": true,
+        "step": 32,
+        "survivors": [
+          0,
+          1,
+          3,
+          5,
+          6
+        ]
+      }
+    ],
+    "exit_sum_error": 0.0,
+    "independent_pre_exit_max_cum_res": 1.7451603190133025e-16,
+    "independent_step_res": 2.3784960752752256e-28,
+    "late_half_diag": 0.0,
+    "max_id_res": 8.72580159507177e-17,
+    "max_registered_res": 1.7451603190143542e-16,
+    "n_attached": 0,
+    "n_domain_exit": 2,
+    "n_separated": 5,
+    "n_unobserved": 0,
+    "per_disk_categories": [
+      "SEPARATED",
+      "SEPARATED",
+      "DOMAIN_EXIT",
+      "SEPARATED",
+      "DOMAIN_EXIT",
+      "SEPARATED",
+      "SEPARATED"
+    ],
+    "per_disk_separation": [
+      {
+        "disk_id": 0,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "RELEASE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 1,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "RELEASE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 2,
+        "exit_phase": "RELEASE",
+        "exit_step": 29,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 3,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "RELEASE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 4,
+        "exit_phase": "RELEASE",
+        "exit_step": 32,
+        "outcome_category": "DOMAIN_EXIT",
+        "separation_com_v": null,
+        "separation_ke": null,
+        "separation_phase": null,
+        "separation_step": null,
+        "separation_time": null
+      },
+      {
+        "disk_id": 5,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "RELEASE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      },
+      {
+        "disk_id": 6,
+        "exit_phase": null,
+        "exit_step": null,
+        "outcome_category": "SEPARATED",
+        "separation_com_v": [
+          0.0,
+          0.0
+        ],
+        "separation_ke": 0.0,
+        "separation_phase": "RELEASE",
+        "separation_step": 1,
+        "separation_time": 0.0008985468065918232
+      }
+    ],
+    "pinch_dwell_completed": true,
+    "project_calls": 90,
+    "raw_node_min": 0.0,
+    "registered_scale": 0.6361725123519333,
+    "reported_end_length": 0.0,
+    "status": "COMPLETE",
+    "step_max_reported": 2.3784960752752256e-28,
+    "steps_done": 45,
+    "total_rup": 0
+  }
+}
