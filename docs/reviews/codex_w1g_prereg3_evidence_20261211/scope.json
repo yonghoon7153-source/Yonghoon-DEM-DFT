@@ -1,0 +1,58 @@
+{
+  "document_sha256": "4f62b190790cf6860419603eb46bf500c25c431ab8545cb4549682157d9a531b",
+  "v21_changed_lines": [
+    1,
+    3,
+    125,
+    127,
+    220
+  ],
+  "v22_changed_lines": [
+    1,
+    3,
+    125,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    226
+  ],
+  "only_existing_change": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md"
+  ],
+  "new_review_and_handoff_paths": 16,
+  "locked_producers_sha256": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82"
+  },
+  "shared_unchanged_blobs": {
+    "CLAUDE.md": "266829e85438ad20c404913cd60b443ce6329f3c",
+    "docs/reviews/findings.json": "cea2f30e26095b2d2674078fd317f78423b87eda",
+    "docs/session_20260923_progress.md": "f565ee4a78b1ff92b20a3ed3b79c442e93080ec3"
+  },
+  "changed_sealed_1e_1f_coating_paths": 0,
+  "unchanged_previous_items": [
+    "W1G-01",
+    "W1G-03",
+    "W1G-04",
+    "W1G-05",
+    "W1G-06",
+    "W1G-07"
+  ],
+  "hygiene": {
+    "home_path": 0,
+    "drive_path": 0,
+    "email": 0,
+    "ipv4": 0,
+    "endpoint": 0,
+    "scope_elevation": 0,
+    "CR": 0,
+    "BOM": 0,
+    "alias": 0
+  }
+}

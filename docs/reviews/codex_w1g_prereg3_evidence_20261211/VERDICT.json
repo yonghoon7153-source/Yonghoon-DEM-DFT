@@ -1,0 +1,60 @@
+{
+  "request_id": "W1G-PREREG3-1211",
+  "reviewer": "CODEX",
+  "target_commit": "d716101c1a35f1093e1bca5960926db215f6741b",
+  "source_commit": "b206032fee3116869d65db2cb13e7baf65f3a449",
+  "review_tree": "2c75ce4ffdc48fa1e0a2ca97e4406fa1e4bae53e",
+  "verdict": "GO",
+  "decision_scope": "시험 우선 Wave 1G 도구 및 비식별 실행 블록 구현 착수",
+  "gpu_launch_authorized": false,
+  "independence_note": "AGY 실무 창의 practice_23 인계본을 Codex 독립 리뷰 창에서 로컬 격리 클론과 독립 산술로 대조했다.",
+  "answers": {
+    "C1": "W1G-02 CLOSED. 등록식의 유한 RLIMIT_AS−VmSize, Slurm−VmRSS 및 할당 전 거부 기대값이 직전 반례를 해소한다.",
+    "C2": "PASS. 기존 종결 6개 조항과 잠긴 자산, 공유 기록 3종 및 기존 리뷰 patch-id 26/26 보존. 문서 위생 검출 0건.",
+    "C3": "GO. 시험 우선 구현 착수 범위."
+  },
+  "items": {
+    "W1G-01": "CLOSED",
+    "W1G-02": "CLOSED",
+    "W1G-03": "CLOSED",
+    "W1G-04": "CLOSED",
+    "W1G-05": "CLOSED",
+    "W1G-06": "CLOSED",
+    "W1G-07": "CLOSED"
+  },
+  "closed": 7,
+  "open": 0,
+  "findings": [],
+  "open_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "verification": {
+    "input_sha256": "638b8f304d788c72840b0d3791d7c71cd412f6f51c8f4c7fe8f59a72bc9e608d",
+    "input_manifest_matches": 839,
+    "patch_ids_matched": 119,
+    "intermediate_trees_matched": 119,
+    "snapshot_files_matched": 718,
+    "prior_review_ids_preserved": 26,
+    "resource_case": {
+      "headroom_GiB": 14,
+      "layer2_required_GiB": 48,
+      "registered_rc": 2,
+      "registered_status": "REFUSED_INSUFFICIENT_RAM",
+      "before_array_allocation": true
+    }
+  },
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "not_verified": [
+    "미구현 Wave 1G 도구의 실제 종료 코드와 처리 과정",
+    "실제 12c 최대 RSS, 현장 자원, 신규 GPU 결과"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "clause_lines": {
+    "as": 131,
+    "before_allocation_minimum": 127,
+    "cgroup": 129,
+    "host": 128,
+    "mandatory_example": 133,
+    "refusal": 132,
+    "slurm": 130
+  },
+  "finding": "W1G-02",
+  "layer2_floor_bytes": 51539607552,
+  "oracle_cases": {
+    "already_above_adjusted_limit": {
+      "decision": "REFUSED_INSUFFICIENT_RAM",
+      "effective_available_bytes": 0
+    },
+    "at_floor": {
+      "decision": "MEETS_MEMORY_FLOOR",
+      "effective_available_bytes": 51539607552
+    },
+    "finite_limit_missing_virtual_size": {
+      "decision": "REFUSED_INSUFFICIENT_RAM",
+      "effective_available_bytes": null
+    },
+    "one_byte_below_floor": {
+      "decision": "REFUSED_INSUFFICIENT_RAM",
+      "effective_available_bytes": 51539607551
+    },
+    "prior_counterexample": {
+      "decision": "REFUSED_INSUFFICIENT_RAM",
+      "effective_available_bytes": 15032385536
+    },
+    "slurm_is_limiting": {
+      "decision": "REFUSED_INSUFFICIENT_RAM",
+      "effective_available_bytes": 47244640256
+    }
+  },
+  "registered_insufficient_decision": {
+    "before_array_allocation": true,
+    "rc": 2,
+    "status": "REFUSED_INSUFFICIENT_RAM"
+  },
+  "scope": "static document check and arithmetic; no runtime gate invoked",
+  "source_example_minimum_slurm_remaining_bytes_given_vmsize": 30064771072,
+  "status": "CLOSED"
+}
