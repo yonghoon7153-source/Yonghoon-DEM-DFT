@@ -1,0 +1,60 @@
+"""FG independent integration probe. Run on the pinned repository.
+Usage: python fg_coupling.py <repository>. Only boolean predicates are printed.
+Built-in isolated fixtures use a synthetic potential. No UMA/DFT job is launched.
+"""
+import argparse, contextlib, hashlib, io, json, os, shutil, sys, tempfile
+from pathlib import Path
+root=Path(sys.argv[1]).resolve()
+sys.path.insert(0,str(root/"tools"/"wad"))
+import gb_theta_uma as T
+import gb_rigid_separation as G
+result={}
+with tempfile.TemporaryDirectory() as temp:
+    d=Path(temp)
+    names=["01_v3b_1","02_v3b_2","03_v3b_3"]
+    data={tag:"fixture for "+tag for tag in names}
+    (d/"SHA256SUMS").write_text("".join(G.sha256_text(txt)+"  "+tag+".in\n" for tag,txt in data.items()))
+    (d/"r0_probe.txt").write_text("\n".join("STEP="+tag+" NGPU=3 RESULT=over LIMIT_GB=23 R0_GB=26" for tag in names)+"\nNGPU=4 PER_CARD_GB=19 BASIS=test-only\n")
+    _,meta=T.v3b_r0(16,data,str(d))
+    result["over_limit_three_gpu_steps_accepted_as_four_gpu_pass"]=(meta["probe"]["ngpu"]==4 and meta["probe"]["per_card_GB"]<meta["limit_GB"])
+real_prepare=T.v3b_prepare
+real_judge=T.v3b_judge
+def prep(*args,**kw):
+    manifest=real_prepare(*args,**kw)
+    if "shared_R1_refuses_generated_mode" not in result:
+        original=Path(args[2])
+        with tempfile.TemporaryDirectory() as td:
+            dest=Path(td)/"case";shutil.copytree(original,dest)
+            old=G._repo_root
+            try:
+                G._repo_root=lambda:td
+                (dest/"done.txt").write_text("RC=4\n")
+                tag=manifest["states"][0]["tag"]
+                (dest/(tag+".out")).write_text("convergence NOT achieved\nJOB DONE\n")
+                try:G.prepare_rerun(str(dest),tag,str(Path(td)/"retry"))
+                except ValueError as e:
+                    result["shared_R1_refuses_generated_mode"]=manifest["mode"]=="v3b-scf" and "이완 폴더가 아니다" in str(e)
+            finally:G._repo_root=old
+    return manifest
+def judge(path,*args,**kw):
+    tab=real_judge(path,*args,**kw)
+    if "swapped_equal_nat_outputs_flip_V3b_verdict" not in result:
+        m=json.loads((Path(path)/"manifest.json").read_text())
+        files=[Path(path)/(s["tag"]+".out") for s in m["states"]]
+        original=[p.read_bytes() for p in files]
+        try:
+            for i in (1,2):
+                files[0].write_bytes(original[i]);files[i].write_bytes(original[0])
+                swapped=real_judge(path,quiet=True)
+                if swapped["V3b_pass"]!=tab["V3b_pass"]:
+                    result["swapped_equal_nat_outputs_flip_V3b_verdict"]=True
+                    break
+                for p,b in zip(files,original):p.write_bytes(b)
+        finally:
+            for p,b in zip(files,original):p.write_bytes(b)
+    return tab
+T.v3b_prepare=prep;T.v3b_judge=judge
+with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+    rc=T._selftest()
+assert rc==0 and len(result)==3 and all(result.values())
+print(json.dumps(result,sort_keys=True))

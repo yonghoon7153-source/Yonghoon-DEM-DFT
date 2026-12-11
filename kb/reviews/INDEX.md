@@ -188,7 +188,7 @@ evidenceScope: multi-source-primary
 | FD | 2026-12-01 | `agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` | ⚑보조 (확인됨 아님) `agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` · 대조표 `claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` | 보냄 · 회신 받음 2026-12-01 (agy · ⚑보조 · GO 조건부) · 처분표 claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md · Codex 는 토큰이 열리면 같은 글 | 회신 본문의 `요청:` 역링크 |
 | FE | 2026-12-08 | `agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` | ⚑보조 (확인됨 아님) `agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` · `codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md` · 대조표 `claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` · 대조표 `claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md` | 두 곳 회신 완료 — agy (12-08 · ⚑보조) + Codex (12-11 · 눈가림 독립 · NO-GO · P0 4 · P1 2 · codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md) · 두 곳 처분표 claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md (⚑ agy 정리) | 회신 본문의 `요청:` 역링크 · 회신 2곳 |
 | FF | 2026-12-08 | `agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` | `codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md` · 대조표 `claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md` | Codex 회신 수령 2026-12-11 (agy 반박 생략 · Codex 독립 NO-GO · P0 5 · P1 1 · codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md · 처분표 claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
-| FG | 2026-12-09 | `agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` | — | Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 생략 · Codex 토큰이 열려 사용자가 말할 때 발송 · θ 개정 3 Q7 반영 b9a07dce · B 판 개정 6 24c53715 합동 재실행 · 187/187 · 변이 96/96) | — |
+| FG | 2026-12-09 | `agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` | `codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md` · 대조표 `claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md` | Codex 회신 수령 2026-12-11 (agy 반박 생략 · Codex 독립 NO-GO · V1 선행 해제조건 명시 · codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md · 처분표 claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -224,3 +224,4 @@ evidenceScope: multi-source-primary
 - `agy_FC_prompt_wad_agc_li_b8a_addendum2_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_FD_prompt_space_k1_alpha_T_amend3_2026_12_01.md` — 한 곳 회신만 반입 (agy 있음 · codex 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)

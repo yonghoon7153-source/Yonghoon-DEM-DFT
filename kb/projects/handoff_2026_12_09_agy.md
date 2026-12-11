@@ -254,6 +254,10 @@ evidenceScope: multi-source-primary
   - 원문 반입: `kb/reviews/codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md` (기준 `9679adb0f` · 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FF_evidence_2026_12_11/` (`SHA256SUMS` 2/2 OK · 소스 5건 SHA-256 일치 · `ff_checks.py` 반례 8/8 + R0 원기록 4/4 100% 재현).
   - 처분표: `kb/reviews/claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — P0 5건(외삽/미결 DEM `yes`·낡은 CSV · 마지막 힘 블록 폴백 · 실패 재개 승격/`c±` 교환 · R0 STEP 초과/0표본/watcher · `squeue` 오류/`RUN_DIR=$SRC`/환경 상속) + P1 1건(형제 재시도 중복·후기 손상 오분류). **가동 중 `gbrlx010` (`402147`) 중단 근거 없음 · R0 네 탐침 재사용 가능** · `111`/`110` 제출·재개·DEM 전달은 수정 뒤 · `FG` 회신 수령 직후 FE·FF·FG 병렬 수정 착수.
 
+- **12-11 14:09 KST (`FG` Codex 독립 회신 수령 · 3/3 반례 + 12/12 해시 + CSV 바이트 재현 · 처분표 작성)**:
+  - 원문 반입: `kb/reviews/codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md` (기준 `9679adb0f` · 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FG_evidence_2026_12_11/` (`SHA256SUMS` 3/3 OK · `checked_sha256` 12/12 일치 · `recount_summary.csv` 바이트 일치 · `fg_coupling.py` 3/3 재현).
+  - 처분표: `kb/reviews/claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — Q1/Q3/Q4/Q6/Q8/Q9 P0 + Q10 V1 17개 입력/단일 체크포인트 SHA 정리. FE·FF·FG 3건 회신 완료 → 사용자 지시대로 3갈래 병렬 수정 착수.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

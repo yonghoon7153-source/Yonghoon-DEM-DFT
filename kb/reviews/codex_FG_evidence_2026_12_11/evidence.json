@@ -1,0 +1,74 @@
+{
+  "kind": "Codex independent FG review",
+  "commit": "9679adb0f0935b9a6d21392432799cd487720d83",
+  "branch": "agy/evac-2026-12-09",
+  "inspection": "Repository source, structure-only re-enumeration, synthetic fixtures, staged runner mocks. No on-cluster run or production energy calculation.",
+  "checked_sha256": {
+    "tools/wad/gb_csl_bicrystal.py": "e7c6dd510cb0fbc9730e0113a96db446ecd3ed1f95e9f34e39d0ea1d25923b5b",
+    "tools/wad/gb_theta_uma.py": "b9a07dce7531802206926a0c12e3a95867eb7f448c750568c5b0503f29ba1548",
+    "tools/wad/run_gb_theta_uma_ibb.sbatch": "0f00ed7e1c39973baf955c81d79e73c2db59f3baafe26f281093286d42a8fe80",
+    "tools/wad/test_run_gb_theta_uma_ibb.sh": "eefe719dae0db635cbcfff036f4202b616ab3a78c4aca9cd6d5d126f3674e655",
+    "tools/wad/watch_gb_theta_uma_ibb.sh": "93238d7d048e9dc1d6beeaee788248f622617ff886964e2d6338c0c902bb89e6",
+    "tools/wad/gb_rigid_separation.py": "24c5371540d3f2980294d63632e065976e30db9078e12a486b4ac86a790be854",
+    "db/raw/dem_req03_gb_sep_010_398866/SHA256SUMS": "f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873",
+    "db/raw/dem_req03_gb_sep_010_398866/manifest.json": "adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4",
+    "db/structures/comp1_V0_k444.xyz": "9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332",
+    "db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/counts_summary.csv": "5d32b64598cb1276f947c4be43c89a89286b66ca58eb6ddb7f7e78d9dd0fc2dc",
+    "db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/counts_candidates.csv": "b8896e8f11e101685af0f0cf6d55deae86412e5a6a07bd831fe328cac664aa92",
+    "db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2/counts.csv": "50f897f570a4017d81a873bc8acc3548ac97ac275528d866110eb1e9e6fa20e6"
+  },
+  "passing_tests": {
+    "builder": 138,
+    "driver": 187,
+    "runner": 93,
+    "watcher": 68
+  },
+  "detected_sample_mutations": {
+    "builder": [
+      "m01",
+      "m02",
+      "m03",
+      "m36"
+    ],
+    "driver": [
+      "m21",
+      "m24",
+      "m31",
+      "m32",
+      "m68",
+      "m94",
+      "m95",
+      "m96"
+    ]
+  },
+  "byte_identical_regeneration": [
+    "counts_candidates.csv",
+    "counts.csv",
+    "counts_summary.csv"
+  ],
+  "fixture_observations": {
+    "alternative_geometry_set_accepted_in_mock_V1_comparison": true,
+    "production_V1_judge_rejects_mock": true,
+    "ambiguous_checkpoint_record_accepted": true,
+    "relabelled_plane_double_area_and_partial_grain_reconstruction_accepted": true,
+    "wrong_declared_bulk_digest_rejected": true,
+    "swap_of_equal_nat_outputs_can_reverse_V3b_verdict": true,
+    "repeated_V3b_tag_accepted": true,
+    "incomplete_sealed_ranking_accepted": true,
+    "failed_thick_input_promoted": true,
+    "unconverged_opening_ready_handoff": true,
+    "translation_invariance_failure_still_computes_opening_result": true,
+    "missing_check_accepted": true,
+    "changed_calc_cache_hit_with_zero_evaluations": true,
+    "r0_step_and_footer_gpu_count_inconsistency_accepted": true,
+    "shared_r1_refuses_generated_scf_manifest": true,
+    "foreign_gate_table_displayed_as_pass": true,
+    "pretty_print_changes_watcher_component_display": true,
+    "watcher_echoed_synthetic_exception_marker": true
+  },
+  "verdict": {
+    "V1_at_pin": "NO-GO",
+    "sweep_at_pin": "NO-GO",
+    "overall": "NO-GO"
+  }
+}

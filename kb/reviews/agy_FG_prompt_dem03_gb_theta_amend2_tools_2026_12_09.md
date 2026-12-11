@@ -1,13 +1,13 @@
 ---
 title: "FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글)"
 date: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-11
 tags: [review, wad, dem, grain-boundary, lpscl, uma, theta, estimand-card, agy, prompt, letter]
 letter: FG
 track: wad
 channel: agy
 kind: prompt
-status: Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 생략 · Codex 토큰이 열려 사용자가 말할 때 발송 · θ 개정 3 Q7 반영 b9a07dce · B 판 개정 6 24c53715 합동 재실행 · 187/187 · 변이 96/96)
+status: Codex 회신 수령 2026-12-11 (agy 반박 생략 · Codex 독립 NO-GO · V1 선행 해제조건 명시 · codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md · 처분표 claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md ⚑ agy 정리)
 confidence: medium
 verificationStatus: unverified
 explored: false
