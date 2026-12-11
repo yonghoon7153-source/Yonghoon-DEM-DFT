@@ -1,0 +1,115 @@
+"""Synthetic FH probes using public readout CLI parsing and temporary fixture files.
+
+Usage: python fh_g1_probes.py /path/to/pinned/source > fh_g1_results.json
+No production calculation. The manifest and results below exist only in a tempdir.
+"""
+import contextlib
+import copy
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from unittest.mock import patch
+
+root = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(root / "tools/doping"))
+import li2s_screen as s
+
+
+def gap(value, site=None, unit="eV"):
+    extra = {"site": site} if site else {}
+    return s.ok(value, unit, **extra)
+
+
+def g0_input(delta):
+    raw = s._g0_fixture()
+    for method in ("uma", "dft"):
+        raw["zr_8c_minus_4b"][method] = s.ok(delta, "eV/cell")
+        site_rows = [r for r in raw["rel_energy_groups"]["Zr"] if r["state"] == "4b"]
+        offset = -delta - next(r[method]["value"] for r in site_rows if r["role"] == "cstar")
+        for row in site_rows:
+            row[method]["value"] += offset
+    return raw
+
+
+manifest_path = root / "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json"
+manifest = json.loads(manifest_path.read_text("utf-8"))
+sealed = s.seal_manifest(s._filled_fixture(manifest))
+dec = s.decisions_from_manifest(manifest)
+unrelated = "D-2026-12-08-dem-req03-gb-theta-uma"
+same_card_prerun = "D-2026-12-08-li2s-cathode-doping-amend1-open-decisions"
+g4_packet = {k: gap(v) for k, v in (("E2", -0.1), ("E3_escape_min", 0.3), ("E3_far_KRA", 0.25))}
+candidate = {"element": "Mg", "group": "M2+", "states": {"8c": {
+    "k_V": 1, "E1_corr": s.ok(0.05, "eV/cluster"), "E2": gap(-0.1),
+    "E3_escape_min": gap(0.3), "E3_far_KRA": gap(0.25),
+    "escape_present": True, "g3": s.g3_stress([0, 0, 0, 0, 0, 0], dec),
+}}}
+
+
+def run_case(directory, label, actual=-0.04, primary=None, alt=None,
+             cu=None, declared="same", decision=None, omit_alt=False):
+    primary = primary if primary is not None else gap(-0.1, "8c")
+    alt = alt if alt is not None else gap(0.2, "4b")
+    cu = cu if cu is not None else gap(-0.1)
+    results = {"manifest_sha256": sealed["seal"]["sha256"], "g0": g0_input(actual),
+               "g1": {"dgap_zr": primary, "dgap_cui": cu},
+               "g4": {"small": g4_packet, "big": g4_packet},
+               "ranking": {"entries": [copy.deepcopy(candidate)], "se_E1_corr": s.ok(0.05, "eV/cluster")}}
+    if not omit_alt:
+        results["g1"]["dgap_zr_alt"] = alt
+    if declared != "omitted":
+        results["g1"]["zr_site_delta_eV"] = actual if declared == "same" else declared
+    if decision is not None:
+        results["ranking"]["g1_user_choice"] = decision
+    inp, out = directory / "in.json", directory / "out.json"
+    if out.exists():
+        out.unlink()
+    s._dump(results, inp)
+    argv = ["li2s_screen.py", "readout", "--manifest", str(directory / "seal.json"),
+            "--results", str(inp), "--out", str(out)]
+    with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+        rc = s.main()
+    parsed = json.loads(out.read_text("utf-8"))
+    assert rc == 0 and parsed["G0"]["pass"]
+    summary = {"label": label, "actual_g0_dft_eV_per_cell": actual,
+               "g0_sign_tested": parsed["G0"]["criteria"]["3"]["tested"],
+               "g1_input": results["g1"], "G1": parsed["G1"]["state"],
+               "stage2": parsed["ranking"]["stage2"]}
+    if decision is not None:
+        summary["owner_input"] = decision
+    if "refused" in parsed["ranking"]:
+        summary["refused"] = parsed["ranking"]["refused"]
+    return summary
+
+
+with tempfile.TemporaryDirectory() as td:
+    d = Path(td)
+    s._dump(sealed, d / "seal.json")
+    cases = [
+        run_case(d, "near_opposite_control"),
+        run_case(d, "near_missing_alt_control", omit_alt=True),
+        run_case(d, "near_opposite_missing_redundant_delta", declared="omitted"),
+        run_case(d, "near_opposite_missing_redundant_delta_both_primary_widen", declared="omitted",
+                 primary=gap(0.2, "8c"), alt=gap(-0.1, "4b"), cu=gap(0.2)),
+        run_case(d, "near_opposite_stale_redundant_delta", declared=-0.25),
+        run_case(d, "near_no_alt_and_no_duplicate_delta", declared="omitted", omit_alt=True),
+        run_case(d, "near_same_site_aliased_as_alt", alt=gap(-0.1, "8c")),
+        run_case(d, "near_active_unrelated_decision", decision={"decision_id": unrelated, "choice": "proceed"}),
+        run_case(d, "near_same_card_prerun_decision", decision={"decision_id": same_card_prerun, "choice": "proceed"}),
+        run_case(d, "near_bare_choice_control", decision="proceed"),
+        run_case(d, "near_unknown_decision_control", decision={"decision_id": "no-such-record", "choice": "proceed"}),
+        run_case(d, "near_wrong_units_alt", alt=gap(0.2, "4b", "GPa")),
+        run_case(d, "just_inside_energy_threshold", actual=-0.099999, primary=gap(0.099999, "8c"),
+                 alt=gap(0.10, "4b"), cu=gap(0.099999)),
+        run_case(d, "at_negative_energy_threshold", actual=-0.10),
+        run_case(d, "at_positive_energy_threshold", actual=0.10,
+                 primary=gap(0.2, "4b"), alt=gap(-0.1, "8c"), cu=gap(0.10)),
+        run_case(d, "far_4b_lower_but_8c_selected_as_primary", actual=0.25,
+                 primary=gap(-0.1, "8c"), alt=gap(0.2, "4b"), cu=gap(0.10)),
+        run_case(d, "far_4b_lower_correct_site_control", actual=0.25,
+                 primary=gap(0.2, "4b"), alt=gap(-0.1, "8c"), cu=gap(0.10)),
+        run_case(d, "near_metallic_vs_widen", primary=s.flagged(0, "eV", ["metallic"])),
+        run_case(d, "far_wrong_units_primary", actual=-0.4, primary=gap(0.12, "8c", "GPa"), cu=gap(0.14)),
+    ]
+print(json.dumps({"synthetic_readouts": cases}, ensure_ascii=False, indent=2))

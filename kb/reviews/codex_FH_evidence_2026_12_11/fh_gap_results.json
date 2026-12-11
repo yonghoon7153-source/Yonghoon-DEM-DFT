@@ -1,0 +1,175 @@
+{
+  "fixture": "Synthetic Si2, eight electrons, six bands, two k points, true gap 0.5 eV",
+  "baseline": "07ba98dae4cc6b41a3f05adcca3167122cb9fc6e",
+  "cases": {
+    "cartesian_control": {
+      "expected": "ok",
+      "observed": "ok",
+      "eV": 0.5
+    },
+    "high_verbosity_scf": {
+      "expected": "ok",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 머리말 k점 목록 4 개 ≠ 선언된 k점 수 2"
+    },
+    "high_verbosity_nscf": {
+      "expected": "ok",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 머리말 k점 목록 4 개 ≠ 선언된 k점 수 2"
+    },
+    "high_verbosity_pair": {
+      "expected": "ok",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 머리말 k점 목록 4 개 ≠ 선언된 k점 수 2"
+    },
+    "latest_run_complete_control": {
+      "expected": "ok",
+      "observed": "ok",
+      "eV": 0.5
+    },
+    "latest_run_truncated_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 마지막 Program PWSCF 실행에 JOB DONE 이 없다 — 미완결 출력"
+    },
+    "swapped_roles_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: SCF 출력이 아니거나 수렴 (convergence has been achieved) 표시가 없다"
+    },
+    "missing_band_block_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 읽은 밴드 k-블록 수 1 ≠ 선언된 k점 블록 수 2 — 잘린 출력"
+    },
+    "short_band_block_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "띠 읽기 실패: 밴드 수 불일치 (k-블록 [(1, 5)] · 선언 nbnd=6) — 잘린 밴드 블록"
+    },
+    "duplicate_band_block_no_qe_edge_line": {
+      "expected": "failed",
+      "observed": "ok",
+      "eV": 2.0
+    },
+    "duplicate_band_block_with_qe_edge_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "nscf 판독 무효: ⛔ 무효 — QE 자체 HOMO/LUMO 와 어긋남 (점유수 해석 오류)"
+    },
+    "two_distinct_off_mesh_bands_path_as_nscf": {
+      "expected": "failed",
+      "observed": "ok",
+      "eV": 2.0
+    },
+    "mismatched_sites_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "SCF↔NSCF 구조 지문 (격자/원자 좌표) 불일치"
+    },
+    "mismatched_save_name_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "SCF↔NSCF 밀도 저장 계보 누락 또는 불일치 (SCF='scratch/si.save' · NSCF='scratch/other.save')"
+    },
+    "missing_site_tables_both": {
+      "expected": "failed",
+      "observed": "ok",
+      "eV": 0.5
+    },
+    "missing_geometry_both": {
+      "expected": "failed",
+      "observed": "ok",
+      "eV": 0.5
+    },
+    "fixed_occupation_scf": {
+      "expected": "failed",
+      "observed": "ok",
+      "eV": 0.5
+    },
+    "smearing_nscf_control": {
+      "expected": "failed",
+      "observed": "failed",
+      "eV": null,
+      "reason": "nscf 가 고정 점유 (fixed) 가 아니라 smearing 출력이다"
+    },
+    "relax_converged_control": {
+      "expected": "ok",
+      "observed": "ok",
+      "coordinates_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.25,
+          1.25,
+          1.25
+        ]
+      ]
+    },
+    "relax_old_success_new_incomplete_control": {
+      "expected": "failed",
+      "observed": "failed"
+    },
+    "relax_absent_positive_marker": {
+      "expected": "failed",
+      "observed": "ok",
+      "coordinates_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.25,
+          1.25,
+          1.25
+        ]
+      ]
+    },
+    "relax_explicit_bfgs_failure": {
+      "expected": "failed",
+      "observed": "ok",
+      "coordinates_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.25,
+          1.25,
+          1.25
+        ]
+      ]
+    },
+    "relax_old_success_new_bfgs_failure": {
+      "expected": "failed",
+      "observed": "ok",
+      "coordinates_A": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.25,
+          1.25,
+          1.25
+        ]
+      ]
+    }
+  }
+}

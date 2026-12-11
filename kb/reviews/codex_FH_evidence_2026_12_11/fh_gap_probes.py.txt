@@ -1,0 +1,132 @@
+"""FH synthetic parser probes. Run with Python, NumPy and ASE; no calculator is used."""
+
+import argparse
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+
+POINTS = [(0.0, [-8, -5, -3, 0, 2, 4]), (0.5, [-7, -5, -2, 1, 1.5, 4])]
+AXES = ('     lattice parameter (alat) = 10.0000 a.u.\n'
+        '     a(1) = (1.00000 0.00000 0.00000)\n'
+        '     a(2) = (0.00000 1.00000 0.00000)\n'
+        '     a(3) = (0.00000 0.00000 1.00000)')
+SITES = ('     site n.     atom                  positions (alat units)\n'
+         '         1           Si tau(   1) = (0.00000 0.00000 0.00000)\n'
+         '         2           Si tau(   2) = (0.25000 0.25000 0.25000)\n')
+
+
+def pw(role, *, header='cart', k_header=POINTS, blocks=POINTS, sites=SITES, axes=AXES,
+       occupations=None, homo=True, folder='./scratch/si.save'):
+    if occupations is None:
+        occupations = '  Gaussian smearing, width (Ry)=  0.0050' if role == 'scf' else ''
+    lines = ['     Program PWSCF v.7.4.1 starts', axes, '     unit-cell volume = 1000.0000 (a.u.)^3',
+             '     number of atoms/cell = 2', '     number of electrons = 8.00',
+             '     number of Kohn-Sham states= 6', sites, '', f'     number of k points=     2{occupations}']
+    if header:
+        names = ['cart. coord. in units 2pi/alat']
+        if header == 'high':
+            names.append('cryst. coord.')
+        for name in names:
+            lines.append('                       ' + name)
+            for i, (x, _) in enumerate(k_header, 1):
+                lines.append(f'        k({i:5d}) = ({x:12.7f}   0.0000000   0.0000000), wk =   1.0000000')
+            lines.append('')
+    if role == 'nscf':
+        lines.extend(['     The potential is recalculated from file :', '     ' + folder + '/charge-density',
+                      '     Band Structure Calculation', '     End of band structure calculation'])
+    else:
+        lines.extend(['     End of self-consistent calculation', '     convergence has been achieved in 9 iterations'])
+    for x, bands in blocks:
+        lines.extend(['', f'          k ={x:7.4f} 0.0000 0.0000 (  100 PWs)   bands (ev):', '',
+                      '   ' + ' '.join(f'{value:8.4f}' for value in bands), ''])
+    if role == 'scf':
+        if occupations:
+            lines.append('     the Fermi energy is     1.2500 ev')
+        lines.append('     Writing all to output data dir ' + folder + '/ :')
+    elif homo:
+        lines.append('     highest occupied, lowest unoccupied level (ev):     1.0000    1.5000')
+    lines.append('   JOB DONE.')
+    return '\n'.join(lines) + '\n'
+
+
+def relax(marker):
+    return ('     Program PWSCF v.7.4.1 starts\n' + marker + '\n'
+            '     End of BFGS Geometry Optimization\nBegin final coordinates\n'
+            'ATOMIC_POSITIONS (angstrom)\nSi 0.00 0.00 0.00\nSi 1.25 1.25 1.25\n'
+            'End final coordinates\n   JOB DONE.\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path, help='repository root at the reviewed commit')
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    root = args.source.resolve()
+    sys.path.insert(0, str(root / 'tools' / 'doping'))
+    import li2s_screen as screen
+    import build_neb_inputs as neb
+
+    observations = {}
+
+    def gap(label, scf, nscf, expected):
+        rec = screen.gap_record(scf, nscf, expected_nk_nscf=2, expected_nbnd_nscf=6)
+        observations[label] = dict(expected=expected, observed=rec['status'], eV=rec['value'])
+        if rec.get('reason'):
+            observations[label]['reason'] = rec['reason']
+
+    scf, nscf = pw('scf'), pw('nscf')
+    gap('cartesian_control', scf, nscf, 'ok')
+    gap('high_verbosity_scf', pw('scf', header='high'), nscf, 'ok')
+    gap('high_verbosity_nscf', scf, pw('nscf', header='high'), 'ok')
+    gap('high_verbosity_pair', pw('scf', header='high'), pw('nscf', header='high'), 'ok')
+    gap('latest_run_complete_control', nscf + scf, scf + nscf, 'ok')
+    gap('latest_run_truncated_control', scf, nscf + 'Program PWSCF\niteration #1\n', 'failed')
+    gap('swapped_roles_control', nscf, scf, 'failed')
+    gap('missing_band_block_control', scf, pw('nscf', blocks=POINTS[:1]), 'failed')
+    short_band = [POINTS[0], (POINTS[1][0], POINTS[1][1][:-1])]
+    gap('short_band_block_control', scf, pw('nscf', blocks=short_band), 'failed')
+    duplicated = [POINTS[0], POINTS[0]]
+    gap('duplicate_band_block_no_qe_edge_line', scf, pw('nscf', blocks=duplicated, homo=False), 'failed')
+    gap('duplicate_band_block_with_qe_edge_control', scf, pw('nscf', blocks=duplicated), 'failed')
+    # QE's calculation='bands' uses the same closing marker as nscf and omits the HOMO/LUMO line.
+    band_path = [(0.1, [-8, -5, -3, 0, 2, 4]), (0.2, [-7, -5, -2, 0, 2, 4])]
+    gap('two_distinct_off_mesh_bands_path_as_nscf', scf,
+        pw('nscf', k_header=band_path, blocks=band_path, homo=False), 'failed')
+    gap('mismatched_sites_control', scf, pw('nscf', sites=SITES.replace('0.25000', '0.35000')), 'failed')
+    gap('mismatched_save_name_control', scf, pw('nscf', folder='./scratch/other.save'), 'failed')
+    gap('missing_site_tables_both', pw('scf', sites=''), pw('nscf', sites=''), 'failed')
+    gap('missing_geometry_both', pw('scf', sites='', axes=''), pw('nscf', sites='', axes=''), 'failed')
+    gap('fixed_occupation_scf', pw('scf', occupations=''), nscf, 'failed')
+    gap('smearing_nscf_control', scf, pw('nscf', occupations='  Gaussian smearing, width (Ry)=  0.0050'), 'failed')
+
+    good = relax('     bfgs converged in  12 scf cycles and   9 bfgs steps')
+    bad = relax('     bfgs failed after  12 scf cycles and   9 bfgs steps, convergence not achieved')
+    with tempfile.TemporaryDirectory() as tmp:
+        output = Path(tmp) / 'relax.out'
+        for label, body, expected in (
+                ('relax_converged_control', good, 'ok'),
+                ('relax_old_success_new_incomplete_control', good + 'Program PWSCF\n', 'failed'),
+                ('relax_absent_positive_marker', relax(''), 'failed'),
+                ('relax_explicit_bfgs_failure', bad, 'failed'),
+                ('relax_old_success_new_bfgs_failure', good + bad, 'failed')):
+            output.write_text(body, encoding='utf-8')
+            try:
+                rows = neb.relaxed_rows(str(output), ['Si', 'Si'])
+            except ValueError:
+                observations[label] = dict(expected=expected, observed='failed')
+            else:
+                observations[label] = dict(expected=expected, observed='ok', coordinates_A=rows)
+
+    result = {'fixture': 'Synthetic Si2, eight electrons, six bands, two k points, true gap 0.5 eV',
+              'baseline': '07ba98dae4cc6b41a3f05adcca3167122cb9fc6e', 'cases': observations}
+    rendered = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
+    if args.output:
+        args.output.write_text(rendered, encoding='utf-8')
+    else:
+        print(rendered, end='')
+
+
+if __name__ == '__main__':
+    main()

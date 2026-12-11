@@ -1,0 +1,8 @@
+{
+  "full_cstar": "B",
+  "partial_without_plan_cstar": "A",
+  "partial_without_plan_marked_complete": true,
+  "partial_with_plan_rejected": true,
+  "partial_without_plan_wrong_minimum_accepted": true,
+  "partial_with_plan_minimum_blocked": true
+}

@@ -1,0 +1,30 @@
+"""Synthetic check of reference ID coverage. No solver, model, or external data."""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ap=argparse.ArgumentParser()
+ap.add_argument("repo", type=Path)
+ap.add_argument("--out", type=Path,required=True)
+a=ap.parse_args()
+root=a.repo.resolve()
+sys.path.insert(0,str(root/"tools/doping"))
+import li2s_screen as s
+
+man=json.loads((root/"db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json").read_text(encoding="utf8"))
+dec=s.decisions_from_manifest(man)
+configs=[{"orbit_id":"A","energy":s.ok(0.1,"eV/cell")},{"orbit_id":"B","energy":s.ok(-0.1,"eV/cell")}]
+all_ids=["A","B"]
+control=s.pick_cstar(configs,expected_orbits=all_ids)
+truncated=s.pick_cstar(configs[:1])
+strict=s.pick_cstar(configs[:1],expected_orbits=all_ids)
+esc=[{"hop_id":"h1","escape":s.ok(0.4,"eV")},{"hop_id":"h2","escape":s.ok(0.2,"eV")}]
+far={"KRA":s.ok(0.15,"eV"),"asym_eV":0.0}
+all_hops=["h1","h2"]
+full=s.e3_summary(esc,far,True,dec,all_hops)
+partial=s.e3_summary(esc[:1],far,True,dec)
+strict_e3=s.e3_summary(esc[:1],far,True,dec,all_hops)
+facts={"full_cstar":control["cstar"]["orbit_id"],"partial_without_plan_cstar":truncated["cstar"]["orbit_id"],"partial_without_plan_marked_complete":truncated["complete"],"partial_with_plan_rejected":strict["cstar"] is None,"partial_without_plan_wrong_minimum_accepted":partial["E3_escape_min"]["status"]=="ok" and partial["E3_escape_min"]["value"]!=full["E3_escape_min"]["value"],"partial_with_plan_minimum_blocked":strict_e3["E3_escape_min"]["status"]=="failed"}
+assert facts=={"full_cstar":"B","partial_without_plan_cstar":"A","partial_without_plan_marked_complete":True,"partial_with_plan_rejected":True,"partial_without_plan_wrong_minimum_accepted":True,"partial_with_plan_minimum_blocked":True}
+a.out.write_text(json.dumps(facts,indent=2)+"\n", encoding="utf-8")

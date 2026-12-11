@@ -1,0 +1,5 @@
+{
+  "mutation": "G1 Q6 Zr 8c/4b 근접 상반 끄기",
+  "detected": true,
+  "first_failed_assertion": "✗ ⑨ Q6: Zr 8c/4b 에너지 근접 (<0.10) + E4 상반 → user_decision · 반대 자리 누락 → incomplete · ≥0.10 → 주 자리 판정"
+}

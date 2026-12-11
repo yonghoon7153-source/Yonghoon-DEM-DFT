@@ -1,0 +1,100 @@
+{
+  "archive_sha256": "f8b5864121356be0fb535bdec147d762f2f0c2cfc8818ae5d8032372c72e2976",
+  "unmodified_script_exit": 1,
+  "unmodified_script_stopped_at": "G0 diagnostic printer accesses mae_per_group on rejected criterion",
+  "checks": {
+    "seal_nonratified": true,
+    "duplicate_orbit": true,
+    "QE_parity_without_composition": true,
+    "incomplete_final_segment": true,
+    "G0_subset_wrong_DFT_unit": true,
+    "host_antisite": true,
+    "G4_embeddings": true,
+    "G4_without_escape": true,
+    "NEB_without_images": true,
+    "incomplete_nscf": true,
+    "readout_without_owner_or_G4": true,
+    "B0_mislabeled_schedule": true
+  },
+  "observed": {
+    "G0_subset_wrong_DFT_unit": {
+      "passed": false,
+      "groups": [],
+      "structures": null
+    },
+    "seal_nonratified": {
+      "refused": true,
+      "exception": "ReadoutRefused"
+    },
+    "duplicate_orbit": {
+      "refused": true,
+      "exception": "ValueError"
+    },
+    "host_antisite": {
+      "reconstructed": true,
+      "reassigned": 2,
+      "energy_status": "flagged"
+    },
+    "G4_embeddings": {
+      "cases": [
+        {
+          "small": "8c+3V|n3|X-|V01.02.04",
+          "large": "8c+3V|n4|X-|V001.003.005",
+          "pair_sq": [
+            8,
+            24,
+            32
+          ]
+        },
+        {
+          "small": "8c+3V|n3|X-|V01.02.04",
+          "large": "8c+3V|n4|X-|V001.003.005",
+          "pair_sq": [
+            8,
+            24,
+            32
+          ]
+        }
+      ]
+    },
+    "G4_without_escape": {
+      "far": true,
+      "redo": [
+        "far_KRA"
+      ]
+    },
+    "NEB_without_images": {
+      "status": "failed",
+      "spectator_max": null
+    },
+    "incomplete_nscf": {
+      "job_done": false,
+      "kblocks": null,
+      "result": "failed"
+    },
+    "readout_without_owner_or_G4": {
+      "rc": 0,
+      "user_decision_required": false,
+      "stage2": []
+    },
+    "B0_mislabeled_schedule": {
+      "rc": 2,
+      "actual": [
+        0.97,
+        1.03
+      ],
+      "recorded": [
+        0.94,
+        1.06
+      ]
+    },
+    "QE_parity_without_composition": {
+      "refused": true,
+      "exception": "ValueError"
+    },
+    "incomplete_final_segment": {
+      "refused": true,
+      "exception": "ValueError"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "code_commit": "07ba98dae4cc6b41a3f05adcca3167122cb9fc6e",
+  "reviewed_head": "c82d967d3655c6f85d5c3c135d7f2231fc5e1ab6",
+  "base_to_head_changed_only_review_and_indexes": true,
+  "source_sha256_verified": {
+    "tools/doping/li2s_screen.py": "27290b973fd0921ad928a1cdfa0293c9376f53ce848f0ac10b986cb6ce4cc251",
+    "tools/doping/li2s_orbits.py": "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095",
+    "tools/doping/li2s_doping_mutations.py": "7b5d7cb97a4a93ebfb54a45cea5dea21805f19c1cb921b618f0621a961ad4b8b",
+    "tools/sei/build_neb_inputs.py": "3831bc0d4acbf8326dcb6bbec4519f858e5c8e66a960e2f018cd8a2f51edacd6",
+    "tools/cascade/dissolution_energy.py": "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa",
+    "tools/sei/extract_gap.py": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "1412e61eb24df61a6c60e236c3bd242471aadc7fac5245fd9149aa1d0aca4c67",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "6efb1d47b59a3a98b9fc2ac97cca821a795c5436c342555142f127ded8e10c52"
+  },
+  "extract_gap_identical_to_FE_and_b2o3_FP_LIST": true,
+  "card_keys_changed_from_FE": [],
+  "card_keys_added_from_FE": [
+    "⏩_문구_정리_2026_12_11_결과_전 (FE Codex Q4·Q6·Q7 · 권고대로)"
+  ],
+  "manifest_fields_changed_from_FE": [
+    "card"
+  ],
+  "manifest_check_unfilled_slots": 30,
+  "manifest_is_sealed": false,
+  "selftests": {
+    "screen": "112/112",
+    "orbits": "40/40",
+    "neb": "133/133",
+    "dissolution": "34/34",
+    "extract_gap": "pass",
+    "mutation_harness_selftest": "18/18",
+    "b2o3_linux": "45/45",
+    "b2o3_windows": "42/45; three negative tests failed in this environment"
+  },
+  "full_198_mutations_rerun": false,
+  "targeted_q6_mutation": "red (see q6_mutation.json)",
+  "production_runs": 0,
+  "baseline_branch_modified": false
+}

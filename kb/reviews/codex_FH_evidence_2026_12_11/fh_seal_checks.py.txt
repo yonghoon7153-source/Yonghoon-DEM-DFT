@@ -1,0 +1,147 @@
+"""FH synthetic scientific quality-control tests, run with the pinned screen module."""
+
+import argparse
+import copy
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent / "source")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    source = args.source.resolve()
+    sys.path.insert(0, str(source / "tools" / "doping"))
+    import li2s_screen as screen
+    from ase.eos import birchmurnaghan
+    import numpy as np
+
+    manifest_path = source / "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json"
+    fixture = screen._filled_fixture(json.loads(manifest_path.read_text(encoding="utf8")))
+    decisions = screen.decisions_from_manifest(fixture)
+    b0 = fixture["uma_li2s_B0"]
+    volume = screen.host_prim_volume(fixture["host"]["uma"]["prim_cell_A"])
+    schedule = screen.b0_fractions(decisions)
+    volumes = np.asarray(schedule) * volume
+    energies = birchmurnaghan(volumes, -5.0, 0.25, 4.0, volume)
+    fit = screen.fit_b0(volumes, energies, expected_fractions=schedule, v_ref=volume)
+    b0.update(volumes_A3=volumes.tolist(), energies_eV=energies.tolist(),
+              V0_A3=fit["V0_A3"], B0_GPa=fit["B0_GPa"])
+
+    def sealed(m):
+        try:
+            sealed_m = screen.seal_manifest(m)
+            return {"sealed_and_verified": bool(screen.verify_sealed(sealed_m))}
+        except screen.ReadoutRefused as exc:
+            return {"sealed_and_verified": False, "reason": str(exc)}
+
+    stale = copy.deepcopy(fixture)
+    stale["uma_li2s_B0"]["B0_GPa"] = 2 * fit["B0_GPa"]
+    short = copy.deepcopy(fixture)
+    short["uma_li2s_B0"]["energies_eV"].pop()
+    bad_volumes = copy.deepcopy(fixture)
+    bad_volumes["uma_li2s_B0"]["volumes_A3"] = (np.linspace(0.97, 1.03, 7) * volume).tolist()
+    results = {
+        "source_commit": "07ba98dae4cc6b41a3f05adcca3167122cb9fc6e",
+        "data": "Local synthetic numbers and mock metadata only. No production calculations or external queries.",
+        "B0": {
+            "fit_complete_control": dict(sealed(fixture), fit_GPa=fit["B0_GPa"]),
+            "incorrect_volume_schedule_control": sealed(bad_volumes),
+            "one_energy_missing": dict(sealed(short), n_energy=6, n_volume=7),
+            "inconsistent_cached_modulus": dict(sealed(stale), stored_GPa=stale["uma_li2s_B0"]["B0_GPa"],
+                                                fit_GPa=fit["B0_GPa"]),
+        },
+    }
+
+    def g0_report(inp):
+        outcome = screen.gate_g0(inp, decisions)
+        c2 = outcome["criteria"]["2"]
+        return {k: v for k, v in dict(g0=outcome["pass"], c2=c2["passed"], global_max=c2.get("rmse_global_max"),
+                                        local_max=c2.get("rmse_local_max"), forward=c2.get("n_forward_roles"),
+                                        reverse=c2.get("n_reverse_roles"), why=c2.get("why")).items() if v is not None}
+
+    complete = screen._g0_fixture()
+    elevated = copy.deepcopy(complete)
+    first = elevated["forces"][0]
+    assert first["role"] == "CuI_cstar" and len(first["F_uma"]) == 80
+    first["F_dft"][-1] = first["F_uma"][-1] + [1.5, 0.0, 0.0]
+    truncated = copy.deepcopy(elevated)
+    for key in ("F_uma", "F_dft"):
+        truncated["forces"][0][key] = truncated["forces"][0][key][:-1]
+    unit_missing = copy.deepcopy(complete)
+    del unit_missing["forces"][0]["unit"]
+    explicit_wrong = copy.deepcopy(complete)
+    explicit_wrong["forces"][0]["unit"] = "Ry/Bohr"
+    results["G0_forces"] = {
+        "complete_control": g0_report(complete),
+        "higher_error_control_80_atoms": g0_report(elevated),
+        "same_structure_common_truncation_79_atoms": g0_report(truncated),
+        "force_units_omitted_one_role": g0_report(unit_missing),
+        "force_units_explicit_incorrect_control": g0_report(explicit_wrong),
+    }
+
+    def write(path, obj):
+        path.write_text(json.dumps(obj, default=lambda val: val.tolist()), encoding="utf8")
+
+    def packet():
+        return {key: screen.ok(value, "eV") for key, value in
+                (("E2", -0.2), ("E3_escape_min", 0.3), ("E3_far_KRA", 0.2))}
+
+    state = dict(packet(), k_V=1, E1_corr=screen.ok(0.15, "eV/cluster"), escape_present=True,
+                 g3=screen.g3_stress(np.zeros((3, 3)), decisions))
+    sealed_manifest = screen.seal_manifest(fixture)
+    input_data = {
+        "manifest_sha256": sealed_manifest["seal"]["sha256"],
+        "g0": complete,
+        "g1": {"dgap_zr": screen.ok(0.0, "eV"), "dgap_cui": screen.ok(0.0, "eV"),
+               "zr_site_delta_eV": complete["zr_8c_minus_4b"]["dft"]["value"]},
+        "g4": {"small": packet(), "big": packet()},
+        "ranking": {"se_E1_corr": screen.ok(0.10, "eV/cluster"),
+                    "entries": [{"element": "Mg", "group": "M2+", "states": {"8c": state}}]},
+    }
+    with tempfile.TemporaryDirectory() as tmp_name:
+        tmp = Path(tmp_name)
+        write(tmp / "m.json", sealed_manifest)
+
+        def readout(name, data):
+            entry = tmp / (name + "-input.json")
+            output = tmp / (name + "-output.json")
+            write(entry, data)
+            run = subprocess.run([sys.executable, str(source / "tools/doping/li2s_screen.py"),
+                                  "readout", "--manifest", str(tmp / "m.json"), "--results", str(entry),
+                                  "--out", str(output)], encoding="utf8", capture_output=True,
+                                 env=dict(os.environ, PYTHONIOENCODING="utf8", PYTHONDONTWRITEBYTECODE="1"))
+            if run.returncode:
+                raise RuntimeError(run.stderr + run.stdout)
+            out = json.loads(output.read_text(encoding="utf8"))
+            rank = out["ranking"]
+            return dict(g0=out["G0"]["pass"], g1=out["G1"]["state"], stage2=rank["stage2"],
+                        blocked=rank.get("stage2_blocked_reasons", []),
+                        g3_at_readout=rank["ranked"][0]["G3"])
+
+        no_g4 = copy.deepcopy(input_data)
+        del no_g4["g4"]
+        half_g4 = copy.deepcopy(input_data)
+        del half_g4["g4"]["big"]
+        no_stress = copy.deepcopy(input_data)
+        del no_stress["ranking"]["entries"][0]["states"]["8c"]["g3"]
+        results["stage2_readout"] = {
+            "complete_G3_G4_control": readout("ok", input_data),
+            "no_G4_control": readout("nog4", no_g4),
+            "G4_only_small_no_444_measurements": readout("half", half_g4),
+            "no_G3_stress_result": readout("nog3", no_stress),
+        }
+    formatted = json.dumps(results, ensure_ascii=False, indent=2)
+    if args.output:
+        args.output.write_text(formatted + "\n", encoding="utf8")
+    else:
+        print(formatted)
+
+
+if __name__ == "__main__":
+    main()

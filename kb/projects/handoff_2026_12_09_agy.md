@@ -272,6 +272,10 @@ evidenceScope: multi-source-primary
     - **`FJ`** (FG-r2 · V1 단독 GO 우선 분리 판정): `kb/reviews/codex_FJ_prompt_dem03_gb_theta_amend2_tools_r2_2026_12_11.md`
   - `kb/open_items.md` · `kb/reviews/INDEX.md` · `kb/index.md` 갱신 · `lint 0 · validate ✅ · convention 0` 통과.
 
+- **12-11 15:56 KST (`FH` Codex 2차 재확인 회신 수령 · 반례 5스크립트 100% 바이트 재현 · 처분표 작성)**:
+  - 원문: `kb/reviews/codex_FH_reply_li2s_cathode_doping_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **NO-GO**: 30칸 수집·입력 GO, 봉인·Stage 0 보류) · 증거 `kb/reviews/codex_FH_evidence_2026_12_11/` (`SHA256SUMS` 13/13 OK · ZIP `eb0a9e18bf903020…` · 8/8 파일 SHA 일치 · 5/5 반례 스크립트 JSON 바이트 일치 재현) · 처분표 `kb/reviews/claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md` (`⚑ agy 정리`).
+  - 원래 FE 반례 12/12 전부 해소 및 `tools/sei/extract_gap.py` (`30d0933b…`) 원본 보존 확인. 신규 지적 P0 4건(`B₀` 재적합 대조 · G0 힘 원자수/단위 · QE 7.4.1 `verbosity='high'` 2중 k표/k경로 · 구조표 필수/`bfgs failed`) + P1 3건(Q6 G0 직접 소비 · 타 트랙 결정 ID/부분 G4/G3 누락 · 예상 ID 필수) + P2 1건(카드 §2 `+U` 문장 폐기 표지) 정리 완료 · `FI`/`FJ` 회신 대기 중.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

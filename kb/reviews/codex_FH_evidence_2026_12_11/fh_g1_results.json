@@ -1,0 +1,543 @@
+{
+  "synthetic_readouts": [
+    {
+      "label": "near_opposite_control",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "near_missing_alt_control",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "incomplete",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 incomplete (Zr 8c/4b 에너지 근접 (< 0.10 eV/cell) 이나 반대 자리 E4 (dgap_zr_alt) 누락)"
+    },
+    {
+      "label": "near_opposite_missing_redundant_delta",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        }
+      },
+      "G1": "pass",
+      "stage2": [
+        "Mg"
+      ]
+    },
+    {
+      "label": "near_opposite_missing_redundant_delta_both_primary_widen",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        }
+      },
+      "G1": "close",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 close (새 도펀트 순위 없이 닫음 (§9 · closed 파일 · 1 단계 안 돌림))"
+    },
+    {
+      "label": "near_opposite_stale_redundant_delta",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.25
+      },
+      "G1": "pass",
+      "stage2": [
+        "Mg"
+      ]
+    },
+    {
+      "label": "near_no_alt_and_no_duplicate_delta",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        }
+      },
+      "G1": "pass",
+      "stage2": [
+        "Mg"
+      ]
+    },
+    {
+      "label": "near_same_site_aliased_as_alt",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "pass",
+      "stage2": [
+        "Mg"
+      ]
+    },
+    {
+      "label": "near_active_unrelated_decision",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [
+        "Mg"
+      ],
+      "owner_input": {
+        "decision_id": "D-2026-12-08-dem-req03-gb-theta-uma",
+        "choice": "proceed"
+      }
+    },
+    {
+      "label": "near_same_card_prerun_decision",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [
+        "Mg"
+      ],
+      "owner_input": {
+        "decision_id": "D-2026-12-08-li2s-cathode-doping-amend1-open-decisions",
+        "choice": "proceed"
+      }
+    },
+    {
+      "label": "near_bare_choice_control",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "owner_input": "proceed",
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "near_unknown_decision_control",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "owner_input": {
+        "decision_id": "no-such-record",
+        "choice": "proceed"
+      },
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (결정 원장에서 no-such-record 가 active 가 아니다)"
+    },
+    {
+      "label": "near_wrong_units_alt",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "GPa"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "just_inside_energy_threshold",
+      "actual_g0_dft_eV_per_cell": -0.099999,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": 0.099999,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.099999,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.1,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.099999
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "at_negative_energy_threshold",
+      "actual_g0_dft_eV_per_cell": -0.1,
+      "g0_sign_tested": true,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.1
+      },
+      "G1": "pass",
+      "stage2": [
+        "Mg"
+      ]
+    },
+    {
+      "label": "at_positive_energy_threshold",
+      "actual_g0_dft_eV_per_cell": 0.1,
+      "g0_sign_tested": true,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": 0.1
+      },
+      "G1": "close",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 close (새 도펀트 순위 없이 닫음 (§9 · closed 파일 · 1 단계 안 돌림))"
+    },
+    {
+      "label": "far_4b_lower_but_8c_selected_as_primary",
+      "actual_g0_dft_eV_per_cell": 0.25,
+      "g0_sign_tested": true,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": 0.25
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "far_4b_lower_correct_site_control",
+      "actual_g0_dft_eV_per_cell": 0.25,
+      "g0_sign_tested": true,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "8c",
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": 0.25
+      },
+      "G1": "close",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 close (새 도펀트 순위 없이 닫음 (§9 · closed 파일 · 1 단계 안 돌림))"
+    },
+    {
+      "label": "near_metallic_vs_widen",
+      "actual_g0_dft_eV_per_cell": -0.04,
+      "g0_sign_tested": false,
+      "g1_input": {
+        "dgap_zr": {
+          "status": "flagged",
+          "value": 0.0,
+          "unit": "eV",
+          "flags": [
+            "metallic"
+          ]
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": -0.1,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.04
+      },
+      "G1": "user_decision",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 (단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다)"
+    },
+    {
+      "label": "far_wrong_units_primary",
+      "actual_g0_dft_eV_per_cell": -0.4,
+      "g0_sign_tested": true,
+      "g1_input": {
+        "dgap_zr": {
+          "site": "8c",
+          "status": "ok",
+          "value": 0.12,
+          "unit": "GPa"
+        },
+        "dgap_cui": {
+          "status": "ok",
+          "value": 0.14,
+          "unit": "eV"
+        },
+        "dgap_zr_alt": {
+          "site": "4b",
+          "status": "ok",
+          "value": 0.2,
+          "unit": "eV"
+        },
+        "zr_site_delta_eV": -0.4
+      },
+      "G1": "close",
+      "stage2": [],
+      "refused": "1 단계 거부 — G1 close (새 도펀트 순위 없이 닫음 (§9 · closed 파일 · 1 단계 안 돌림))"
+    }
+  ]
+}

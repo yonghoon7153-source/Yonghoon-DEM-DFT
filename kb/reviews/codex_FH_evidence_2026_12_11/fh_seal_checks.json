@@ -1,0 +1,118 @@
+{
+  "source_commit": "07ba98dae4cc6b41a3f05adcca3167122cb9fc6e",
+  "data": "Local synthetic numbers and mock metadata only. No production calculations or external queries.",
+  "B0": {
+    "fit_complete_control": {
+      "sealed_and_verified": true,
+      "fit_GPa": 40.054415519999594
+    },
+    "incorrect_volume_schedule_control": {
+      "sealed_and_verified": false,
+      "reason": "봉인 거부 — uma_li2s_B0 부피 일정 불일치: 입력 부피 비율 [0.97, 0.98, 0.99, 1.0, 1.01, 1.02, 1.03] ≠ D11 비준 비율 [0.94, 0.96, 0.98, 1.0, 1.02, 1.04, 1.06] (최대 오차 0.0300 > 허용 0.002; V_ref=46.2983 Å³)"
+    },
+    "one_energy_missing": {
+      "sealed_and_verified": true,
+      "n_energy": 6,
+      "n_volume": 7
+    },
+    "inconsistent_cached_modulus": {
+      "sealed_and_verified": true,
+      "stored_GPa": 80.10883103999919,
+      "fit_GPa": 40.054415519999594
+    }
+  },
+  "G0_forces": {
+    "complete_control": {
+      "g0": true,
+      "c2": true,
+      "global_max": 0.007503037318743096,
+      "local_max": 0.007790020399875827,
+      "forward": 11,
+      "reverse": 8
+    },
+    "higher_error_control_80_atoms": {
+      "g0": false,
+      "c2": false,
+      "global_max": 0.16784359303993038,
+      "local_max": 0.007790020399875827,
+      "forward": 11,
+      "reverse": 8
+    },
+    "same_structure_common_truncation_79_atoms": {
+      "g0": true,
+      "c2": true,
+      "global_max": 0.007503037318743096,
+      "local_max": 0.007790020399875827,
+      "forward": 11,
+      "reverse": 8
+    },
+    "force_units_omitted_one_role": {
+      "g0": true,
+      "c2": true,
+      "global_max": 0.007503037318743096,
+      "local_max": 0.007790020399875827,
+      "forward": 11,
+      "reverse": 8
+    },
+    "force_units_explicit_incorrect_control": {
+      "g0": false,
+      "why": "\"forward:CuI_cstar: 힘 단위 unit='Ry/Bohr' ≠ 'eV/Å'\""
+    }
+  },
+  "stage2_readout": {
+    "complete_G3_G4_control": {
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "blocked": [],
+      "g3_at_readout": {
+        "P_GPa": -0.0,
+        "sigma_dev_GPa": 0.0,
+        "flag": false,
+        "sign": "P ≤ 0",
+        "next": null
+      }
+    },
+    "no_G4_control": {
+      "g0": true,
+      "g1": "pass",
+      "stage2": [],
+      "blocked": [
+        "G4 4×4×4 탐침 결과 또는 활성 사용자 면제 결정이 없다"
+      ],
+      "g3_at_readout": {
+        "P_GPa": -0.0,
+        "sigma_dev_GPa": 0.0,
+        "flag": false,
+        "sign": "P ≤ 0",
+        "next": null
+      }
+    },
+    "G4_only_small_no_444_measurements": {
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "blocked": [],
+      "g3_at_readout": {
+        "P_GPa": -0.0,
+        "sigma_dev_GPa": 0.0,
+        "flag": false,
+        "sign": "P ≤ 0",
+        "next": null
+      }
+    },
+    "no_G3_stress_result": {
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "blocked": [],
+      "g3_at_readout": null
+    }
+  }
+}

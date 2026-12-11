@@ -1,0 +1,56 @@
+"""Re-run archived FE inputs on pinned source, retaining expected rejections.
+Usage: python replay_fe.py REPO --out replay.json
+The unmodified script is run first. Four blocks need individual exception collection
+because the archived demonstration intentionally halts on an accepted remediation.
+"""
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+args = argparse.ArgumentParser()
+args.add_argument("repo", type=Path)
+args.add_argument("--out",type=Path,required=True)
+opt=args.parse_args()
+out=opt.out.resolve()
+os.chdir(opt.repo)
+p=Path("kb/reviews/codex_FE_evidence_2026_12_11/review_probes.py.txt")
+data=p.read_bytes()
+raw=subprocess.run([sys.executable,str(p)],capture_output=True,text=True,encoding="utf-8")
+last=raw.stderr.splitlines()[-1] if raw.stderr else ""
+assert raw.returncode and "mae_per_group" in last, (raw.returncode,last)
+src=data.decode("utf-8").splitlines()
+src[24]=src[24].replace('g0["criteria"]["1"]["mae_per_group"]','g0["criteria"]["1"].get("mae_per_group", {})').replace('g0["criteria"]["2"]["n_structures"]','g0["criteria"]["2"].get("n_structures")')
+blocks={
+   31:(32,"seal_nonratified","S.ReadoutRefused","'D07' in str(exc) and 'D13' in str(exc)"),
+   34:(35,"duplicate_orbit","ValueError","'orbit_id' in str(exc)"),
+   92:(94,"QE_parity_without_composition","ValueError","'target_formula' in str(exc) and not (tmp/'qe'/'scf.in').is_file()"),
+   97:(97,"incomplete_final_segment","ValueError","'JOB DONE' in str(exc)")
+}
+for start,(end,key,typ,test) in sorted(blocks.items(),reverse=True):
+    indent=src[start-1][0:len(src[start-1])-len(src[start-1].lstrip())]
+    suite=src[start-1:end]
+    src[start-1:end]=[indent+"try:"]+["    "+s for s in suite]+[indent+"except "+typ+" as exc:",indent+"    assert "+test+", str(exc)",indent+"    emit("+repr(key)+", refused=True, exception=type(exc).__name__)"]
+buf=io.StringIO()
+with contextlib.redirect_stdout(buf):
+    exec(compile("\n".join(src),'<archived FE replay; exceptions instrumented>','exec'),{})
+r=json.loads(buf.getvalue())
+checks={k:bool(r[k].get("refused")) for _,(_,k,_,_) in blocks.items()}
+checks.update({
+"G0_subset_wrong_DFT_unit":r["G0_subset_wrong_DFT_unit"]["passed"] is False,
+"host_antisite":r["host_antisite"]["reconstructed"] and r["host_antisite"]["energy_status"]=="flagged",
+"G4_embeddings":r["G4_embeddings"]["cases"][0]==r["G4_embeddings"]["cases"][1],
+"G4_without_escape":r["G4_without_escape"]["far"] is True and r["G4_without_escape"]["redo"]==["far_KRA"],
+"NEB_without_images":r["NEB_without_images"]["status"]=="failed",
+"incomplete_nscf":r["incomplete_nscf"]["result"]=="failed",
+"readout_without_owner_or_G4":r["readout_without_owner_or_G4"]["stage2"]==[],
+"B0_mislabeled_schedule":r["B0_mislabeled_schedule"]["rc"]==2,
+})
+out.write_text(json.dumps({"archive_sha256":hashlib.sha256(data).hexdigest(),"unmodified_script_exit":raw.returncode,"unmodified_script_stopped_at":"G0 diagnostic printer accesses mae_per_group on rejected criterion","checks":checks,"observed":r},indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+assert len(checks)==12 and all(checks.values()), checks
+print("Archived FE scenarios reproduced: 12/12.")
