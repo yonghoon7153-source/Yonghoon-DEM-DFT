@@ -30,6 +30,7 @@ from decimal import Decimal
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import sys
 import tarfile
@@ -952,6 +953,215 @@ class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
             overwritten = json.loads(out_p.read_text(encoding="utf-8"))
             self.assertEqual(overwritten["mechanical_verdict"], "TECH_ERROR")
             self.assertFalse(overwritten["stage2_eligible"])
+
+    def test_16_w1gt01_raw_offset_scoring_16_coords_and_c1r_residuals(self):
+        """W1GT-01: 16-offset 1:1 coordinate check, exact raw-offset scoring, and C1R residual/status consistency."""
+        w1f_dir = REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211"
+        g0_real = w1g.attach_g0_tau2_from_w1f_aggregate(
+            w1f_dir / "tau2_geom16_all8.json",
+            w1f_dir / "return_402802" / "out" / "w1f_m3_mu25_v0025_10c_s101.json",
+        )
+        ev = _make_valid_g0_evidence()
+
+        # 1. Raw offsets 5.0 vs 4.5 (10% tie) with tampered summary scalar 4.50004 MUST NOT become GO!
+        g2 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0)
+        g3 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.5)
+        g3["tau2_geom16"]["tau2_geom16"] = 4.50004
+        r_scal = w1g.evaluate_w1g_refine_stage1(
+            g0_real, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            g2, g3, g0_evidence=ev,
+        )
+        self.assertEqual(r_scal["transport_verdict"], "TECH_ERROR")
+        self.assertFalse(r_scal["stage2_eligible"])
+
+        # 2. All 16 offsets duplicated at (0.0, 0.0) MUST be rejected as TECH_ERROR!
+        g2_dup = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0)
+        g2_dup["tau2_geom16"]["offsets"] = [copy.deepcopy(g2_dup["tau2_geom16"]["offsets"][0]) for _ in range(16)]
+        r_dup = w1g.evaluate_w1g_refine_stage1(
+            g0_real, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            g2_dup, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75), g0_evidence=ev,
+        )
+        self.assertEqual(r_dup["transport_verdict"], "TECH_ERROR")
+
+        # 3. New arm C1R claiming EXACT_FULL_F64 with rel_tau2_raw=0.125 MUST be TECH_ERROR!
+        g2_c1r = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0)
+        g2_c1r["tau2_geom16"]["c1r_roll"]["rel_tau2_raw"] = 0.125
+        r_c1r = w1g.evaluate_w1g_refine_stage1(
+            g0_real, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            g2_c1r, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75), g0_evidence=ev,
+        )
+        self.assertEqual(r_c1r["transport_verdict"], "TECH_ERROR")
+
+        # 4. G0 evidence C1R claiming EXACT_FULL_F64 with rel_tau2_raw=0.125 MUST be TECH_ERROR!
+        ev_bad = copy.deepcopy(ev)
+        ev_bad["c1r_roll"]["rel_tau2_raw"] = 0.125
+        r_ev = w1g.evaluate_w1g_refine_stage1(
+            g0_real, _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75), g0_evidence=ev_bad,
+        )
+        self.assertEqual(r_ev["transport_verdict"], "TECH_ERROR")
+
+    def test_17_w1gt02_and_w1gt03_sealed_g0_tamper_and_nested_error_atomic_overwrite(self):
+        """W1GT-02 & W1GT-03: CLI rejects single-field G0 tamper and atomically overwrites stale GO on nested/NPZ errors."""
+        import subprocess
+        w1f_dir = REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211"
+        g0_real = w1g.attach_g0_tau2_from_w1f_aggregate(
+            w1f_dir / "tau2_geom16_all8.json",
+            w1f_dir / "return_402802" / "out" / "w1f_m3_mu25_v0025_10c_s101.json",
+        )
+        ev = _make_valid_g0_evidence()
+
+        def _run_cli(arms, extra_args=()):
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                cmd = [sys.executable, str(SCRIPTS / "suyoung_3d_wave1g.py"), "EVAL_STAGE1"]
+                for k, obj in zip(("g0", "g1", "g2", "g3", "g0-evidence"), (*arms, ev)):
+                    fp = tdp / f"{k}.json"
+                    fp.write_text(json.dumps(obj), encoding="utf-8", newline="\n")
+                    cmd += [f"--{k}", str(fp)]
+                out_p = tdp / "verdict.json"
+                out_p.write_text('{"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true,"stale":true}\n', encoding="utf-8", newline="\n")
+                cmd += list(extra_args) + ["--out", str(out_p)]
+                proc = subprocess.run(cmd, capture_output=True, text=True)
+                return proc.returncode, json.loads(out_p.read_text(encoding="utf-8")), proc.stderr
+
+        # W1GT-02: Mutate G0 phi_deformed_j_load from 0.7408 to 0.7608 -> MUST be rejected (rc=2, TECH_ERROR)!
+        g0_tamp = copy.deepcopy(g0_real)
+        g1_hi = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27, phi_def=0.7608)
+        g0_tamp["phi_deformed_j_load"] = 0.7608
+        rc_t, out_t, err_t = _run_cli([
+            g0_tamp, g1_hi,
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75),
+        ])
+        self.assertEqual(rc_t, 2, out_t)
+        self.assertEqual(out_t["mechanical_verdict"], "TECH_ERROR")
+        self.assertFalse(out_t["stage2_eligible"])
+        self.assertFalse(out_t.get("stale", False))
+
+        # W1GT-03a: Missing phi_se_voxel in one offset row -> rc=2, no Traceback, stale GO overwritten!
+        g3_miss = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75)
+        del g3_miss["tau2_geom16"]["offsets"][1]["phi_se_voxel"]
+        rc_m, out_m, err_m = _run_cli([
+            copy.deepcopy(g0_real), _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0), g3_miss,
+        ])
+        self.assertEqual(rc_m, 2, err_m)
+        self.assertNotIn("Traceback", err_m)
+        self.assertFalse(out_m.get("stale", False))
+        self.assertEqual(out_m["transport_verdict"], "TECH_ERROR")
+
+        # W1GT-03b: Unreadable corrupt NPZ passed via --g1-npz -> rc=2, no Traceback, stale GO overwritten!
+        with tempfile.TemporaryDirectory() as td_npz:
+            bad_npz = Path(td_npz) / "corrupt.npz"
+            bad_npz.write_bytes(b"not-a-valid-npz")
+            rc_n, out_n, err_n = _run_cli(
+                [
+                    copy.deepcopy(g0_real), _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+                    _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0),
+                    _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75),
+                ],
+                extra_args=("--g1-npz", str(bad_npz)),
+            )
+            self.assertEqual(rc_n, 2, err_n)
+            self.assertNotIn("Traceback", err_n)
+            self.assertFalse(out_n.get("stale", False))
+            self.assertEqual(out_n["mechanical_verdict"], "TECH_ERROR")
+
+    def test_18_w1gt04_finite_cgroup_usage_fail_closed_and_stage1_npz_ram_guard(self):
+        """W1GT-04: Finite cgroup with missing/malformed usage MUST fail closed; Stage 1 NPZ path checks RAM before reads."""
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            def _mk(rel, txt):
+                p = d / "fs" / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(txt, encoding="utf-8", newline="\n")
+                return p
+            _mk("proc/self/cgroup", "0::/job\n")
+            _mk("sys/fs/cgroup/cgroup.controllers", "memory\n")
+            _mk("sys/fs/cgroup/memory.max", "max\n")
+            _mk("sys/fs/cgroup/job/memory.max", str(32 * GIB))
+            _mk("proc/self/status", "VmRSS: 0 kB\nVmSize: 0 kB\n")
+            _mk("proc/meminfo", f"MemAvailable: {80 * GIB // 1024} kB\n")
+            cur_p = _mk("sys/fs/cgroup/job/memory.current", "unavailable\n")
+
+            def _fake_path(arg):
+                s = str(arg)
+                if s.startswith("/proc/") or s.startswith("/sys/"):
+                    return d / "fs" / s.lstrip("/")
+                return Path(arg)
+
+            with patch.object(w1g, "Path", side_effect=_fake_path), patch.dict(os.environ, {}, clear=True), patch.object(w1g, "_read_rlimit_as_soft_bytes", return_value=None):
+                res_bad = w1g.evaluate_cpu_ram_preflight("12c_layer2", **w1g.probe_live_ram_budget())
+                self.assertEqual(res_bad["rc"], 2, res_bad)
+                cur_p.unlink()
+                res_miss = w1g.evaluate_cpu_ram_preflight("12c_layer2", **w1g.probe_live_ram_budget())
+                self.assertEqual(res_miss["rc"], 2, res_miss)
+
+            # Stage 1 NPZ floor path MUST check RAM before reading se_pts_load / am_pts_load!
+            low_ram = {
+                "host_mem_avail_bytes": 80 * GIB, "cgroup_avail_bytes": 64 * GIB,
+                "slurm_limit_bytes": 64 * GIB, "current_rss_bytes": 2 * GIB,
+                "rlimit_as_soft_bytes": 50 * GIB, "current_virtual_bytes": 36 * GIB,
+            }
+            npz_p = d / "g1.npz"
+            np.savez(npz_p, nx=np.array([240]), lx_um=np.array([20.0]), z_after_load=np.array([0.555]),
+                     se_pts_load=np.array([[0.1, 0.1, 0.3]]), am_pts_load=np.array([[0.1, 0.1, 0.4]]))
+            with np.load(npz_p) as arch:
+                arch_t = type(arch)
+            reads = []
+            orig_get = arch_t.__getitem__
+            def _track(self_a, key):
+                reads.append(key)
+                return orig_get(self_a, key)
+            with patch.object(w1g, "probe_live_ram_budget", return_value=low_ram) as m_probe, patch.object(arch_t, "__getitem__", _track):
+                kw = w1g._npz_floor_check_kwargs_w1g(npz_p, cells_per_d_se=12)
+            self.assertEqual(m_probe.call_count, 1)
+            self.assertIn("ram_preflight_error", kw)
+            self.assertNotIn("se_pts_load", reads)
+            self.assertNotIn("am_pts_load", reads)
+
+    def test_19_w1gt05_producer_row0_vram_cap_and_w1gt06_common_window_enforcement(self):
+        """W1GT-05: Refuse when GPU 0 low free VRAM forces locked producer cap below field floor; W1GT-06: refuse mismatched physical windows."""
+        # W1GT-05: GPU 0 has only 1024 MiB -> locked s3d.query_gpu_mem_mb() caps ti.init to 2.0 GB (< 8.373 GiB for 12c)!
+        inv_rows = [
+            {"index": "0", "uuid": "GPU-A", "total_mib": 24576, "free_mib": 1024},
+            {"index": "1", "uuid": "GPU-B", "total_mib": 24576, "free_mib": 22528},
+        ]
+        res_inv = w1g.evaluate_assigned_gpu_vram_preflight(12, assigned_device_id="GPU-B", nvidia_smi_rows=inv_rows)
+        self.assertFalse(res_inv["ok"], res_inv)
+        self.assertEqual(res_inv["rc"], 2)
+        self.assertEqual(res_inv["status"], "REFUSED_INSUFFICIENT_VRAM")
+        self.assertLess(res_inv["producer_init_cap_gb"], 8.373)
+
+        # W1GT-06: Different physical windows (0.55 vs 0.85) MUST be refused by default (rc=2) and project cleanly under common_window_mode='intersect'
+        with tempfile.TemporaryDirectory() as td:
+            sub = 10
+            xx, yy, zz = np.meshgrid((np.arange(sub) + 0.5) / sub, (np.arange(sub) + 0.5) / sub, 0.05 + (np.arange(5) + 0.5) / sub, indexing="ij")
+            xyz = np.column_stack([xx.ravel(), yy.ravel(), zz.ravel()])
+            def _mk_npz(p, nx, top):
+                np.savez(
+                    p, se_pts_load=xyz, se_gids=np.zeros(len(xyz), dtype=np.int64),
+                    am_centers_load_box=np.empty((0, 3)), am_radii_box=np.empty(0),
+                    am_pts_load=np.empty((0, 3)), am_gids=np.empty(0, dtype=np.int64),
+                    lx_um=np.array([1.0]), ly_um=np.array([1.0]), lz_um=np.array([1.0]),
+                    z_floor_box=np.array([0.05]), z_after_load=np.array([top]),
+                    dx=np.array([1.0 / nx]), nx=np.array([nx]), ny=np.array([nx]),
+                    pvol_se_box=np.array([(1.0 / sub) ** 3]), pvol_am_box=np.array([(1.0 / sub) ** 3]),
+                )
+            a_p, b_p = Path(td) / "a.npz", Path(td) / "b.npz"
+            _mk_npz(a_p, 10, 0.55)
+            _mk_npz(b_p, 12, 0.85)
+            r_mis = w1g.run_cpu_decomposition_from_npzs(a_p, b_p, seed_label="w1gt06", ram_preflight_override={"host_mem_avail_bytes": 64 * GIB})
+            self.assertEqual(r_mis["rc"], 2)
+            self.assertEqual(r_mis["status"], "REFUSED_WINDOW_MISMATCH")
+
+            r_int = w1g.run_cpu_decomposition_from_npzs(a_p, b_p, seed_label="w1gt06", common_window_mode="intersect", ram_preflight_override={"host_mem_avail_bytes": 64 * GIB})
+            self.assertEqual(r_int["rc"], 0, r_int)
+            self.assertEqual(r_int["common_window_box"], [0.05, 0.55])
+            self.assertEqual(r_int["points"]["T_12_10"]["n_percolating"], 16)
 
 
 if __name__ == "__main__":

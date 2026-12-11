@@ -101,7 +101,10 @@ class TestWave1GDeidentifiedBlock(unittest.TestCase):
                 for m in tf.getmembers():
                     self.assertEqual(m.uid, 0)
                     self.assertEqual(m.gid, 0)
-                tf.extractall(code_root)
+                if sys.version_info >= (3, 12):
+                    tf.extractall(code_root, filter="data")
+                else:
+                    tf.extractall(code_root)
 
             shutil.copy2(RUN_SH, run_dir / "w1g_run.sh")
             (run_dir / "w1g_run.sh").chmod(0o755)
@@ -181,10 +184,12 @@ fi
             self.assertIn("CUDA_VISIBLE_DEVICES", sb_txt)
             self.assertIsNone(FORBIDDEN_ALIAS_RE.search(sb_txt))
 
-            # 7. bundle on clean synthetic Stage 1 outputs passes SHA256SUMS + hygiene; alias leak fails closed!
+            # 7. bundle on clean complete Stage 1 outputs passes SHA256SUMS + hygiene; alias leak fails closed!
             out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / "done").mkdir(parents=True, exist_ok=True)
             for arm in ("w1g_m3_mu25_v0025_12c_s101", "w1g_m3_mu25_v0025_10c_s202", "w1g_m3_mu25_v0025_12c_s202"):
                 (out_dir / f"{arm}.json").write_text('{"name":"' + arm + '","physics_result":false}\n', encoding="utf-8", newline="\n")
+                (out_dir / "done" / f"{arm}.done").write_text(f"arm={arm}\nlane=0\nrc=0\nwall_s=1\nru_maxrss_kb=1024\n", encoding="utf-8", newline="\n")
             r7 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
             self.assertEqual(r7.returncode, 0, r7.stdout + r7.stderr)
             self.assertIn("BUNDLED_OK", r7.stdout)
@@ -214,12 +219,17 @@ fi
             self.assertEqual(r8.returncode, 2, r8.stdout + r8.stderr)
             self.assertIn("REFUSED_INSUFFICIENT_RAM", r8.stdout + r8.stderr)
 
-            # 9. start-stage2 refuses without --confirm-stage1-go and refuses SCIENTIFIC_HOLD verdict JSON
+            # 9. W1GT-08: start-stage2 MUST refuse when --stage1-verdict is omitted OR SCIENTIFIC_HOLD, and allow GO/GO!
             r9a = subprocess.run(
                 ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-first-author-go"],
                 env=base_env, capture_output=True, text=True,
             )
             self.assertNotEqual(r9a.returncode, 0)
+            r9_omit = subprocess.run(
+                ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go"],
+                env=base_env, capture_output=True, text=True,
+            )
+            self.assertEqual(r9_omit.returncode, 2, r9_omit.stdout + r9_omit.stderr)
             s1_hold = tmp / "s1_hold.json"
             s1_hold.write_text('{"mechanical_verdict":"GO","transport_verdict":"SCIENTIFIC_HOLD","stage2_eligible":false}\n', encoding="utf-8", newline="\n")
             r9b = subprocess.run(
@@ -250,6 +260,114 @@ fi
             self.assertEqual(r_paste.returncode, 0, r_paste.stdout + r_paste.stderr)
             self.assertIn("CHECK_OK", r_paste.stdout)
             self.assertNotIn("PASTE_CORRUPTED", r_paste.stdout)
+
+    @unittest.skipIf(sys.platform.startswith("win"), "Fake-Slurm bash execution runs on POSIX/WSL")
+    def test_03_w1gt07_failed_producer_resume_strict_bundle_and_w1gt05_row0_guard(self):
+        """W1GT-07 & W1GT-05: Failed producer propagates non-zero rc, writes 0 .done, re-runs on resume, strict bundle refuses; GPU0 busy refuses before init."""
+        with tempfile.TemporaryDirectory(prefix="w1g_w1gt07_") as td:
+            tmp = Path(td)
+            fbin = tmp / "fbin"
+            fbin.mkdir()
+            run_dir = tmp / "run_w1g"
+            code_root = run_dir / "code"
+            fail_out = tmp / "fail_out"
+            run_dir.mkdir()
+
+            tgz_code = tmp / "w1g_code.tgz"
+            r_mk = subprocess.run([sys.executable, str(MAKER), "--make-code-tgz", str(tgz_code)], capture_output=True, text=True)
+            self.assertEqual(r_mk.returncode, 0, r_mk.stdout + r_mk.stderr)
+            code_root.mkdir(parents=True)
+            with tarfile.open(tgz_code, "r:gz") as tf:
+                if sys.version_info >= (3, 12):
+                    tf.extractall(code_root, filter="data")
+                else:
+                    tf.extractall(code_root)
+            shutil.copy2(RUN_SH, run_dir / "w1g_run.sh")
+            (run_dir / "w1g_run.sh").chmod(0o755)
+
+            _write_exec(fbin / "sinfo", '#!/bin/bash\necho "rtx3090|up|14-00:00:00|2|idle|0/80/0/80"\n')
+            _write_exec(fbin / "squeue", '#!/bin/bash\ncase " $* " in *" -n "*) exit 0 ;; esac\necho "rtx3090-5 12 gres/gpu:rtx3090=2"\n')
+            _write_exec(fbin / "sbatch", f'#!/bin/bash\necho "990002"\n')
+            _write_exec(fbin / "nvidia-smi", """#!/bin/bash
+if [ "${FAKE_NVSMI_LOW_GPU0:-0}" = "1" ]; then
+  echo "0, GPU-aaa, 24576, 1024"
+  echo "1, GPU-bbb, 24576, 22528"
+  echo "2, GPU-ccc, 24576, 22528"
+else
+  echo "0, GPU-aaa, 24576, 22528"
+  echo "1, GPU-bbb, 24576, 22528"
+  echo "2, GPU-ccc, 24576, 22528"
+fi
+""")
+            stub_prod = tmp / "stub_prod.py"
+            _write_exec(stub_prod, """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args[0] == "U10_UNIT":
+    sys.exit(0)
+if os.environ.get("STUB_FAIL") == "1":
+    sys.exit(23)
+nm = args[args.index("--name") + 1]
+Path(args[args.index("--out") + 1]).write_text(json.dumps({"name": nm, "physics_result": False}) + "\\n")
+Path(args[args.index("--save-state") + 1]).write_bytes(b"ok-npz")
+""")
+            pyshim = fbin / "pyshim"
+            _write_exec(pyshim, f"""#!/bin/bash
+if [ "$1" = "-" ]; then
+  case "${{2:-}}" in
+    */suyoung_3d_am_benchmark.py) shift 2; exec "{sys.executable}" - "{stub_prod}" "$@" ;;
+  esac
+fi
+case "$1" in
+  */suyoung_3d_am_benchmark.py) shift; exec "{sys.executable}" "{stub_prod}" "$@" ;;
+esac
+exec "{sys.executable}" "$@"
+""")
+            base_env = os.environ.copy()
+            base_env["PATH"] = f"{fbin}:{base_env['PATH']}"
+            base_env["RUN_DIR"] = str(run_dir)
+            base_env["CODE_ROOT"] = str(code_root)
+            base_env["OUT_DIR"] = str(fail_out)
+            base_env["PY_VENV"] = str(pyshim)
+            base_env["GPU_LANES"] = "2"
+            base_env["ASSIGNED_GPU_IDS"] = "0,1"
+
+            # W1GT-05 via runner check: assigned GPUs 1,2 have 22528 MiB free, but GPU 0 has 1024 MiB -> locked producer cap=2.0 GB < 8.373 GiB -> REFUSED!
+            e_low0 = dict(base_env, ASSIGNED_GPU_IDS="1,2", FAKE_NVSMI_LOW_GPU0="1")
+            r_low0 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "check"], env=e_low0, capture_output=True, text=True)
+            self.assertNotEqual(r_low0.returncode, 0, r_low0.stdout + r_low0.stderr)
+            self.assertIn("REFUSED_INSUFFICIENT_VRAM", r_low0.stdout + r_low0.stderr)
+
+            # Generate stage1 sbatch via start-stage1
+            r_st = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "start-stage1", "--confirm-first-author-go"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r_st.returncode, 0, r_st.stdout + r_st.stderr)
+
+            # W1GT-07: Failed producer (rc=23, 0 JSON/NPZ) -> batch non-zero, no WAVE1G_STAGE_DONE, 0 .done, strict bundle rc=2!
+            e_fail = dict(base_env, CUDA_VISIBLE_DEVICES="0,1", STUB_FAIL="1")
+            r_bfail = subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=e_fail, capture_output=True, text=True)
+            self.assertNotEqual(r_bfail.returncode, 0, r_bfail.stdout + r_bfail.stderr)
+            self.assertNotIn("WAVE1G_STAGE_DONE", r_bfail.stdout)
+            self.assertEqual(len(list((fail_out / "done").glob("*.done"))), 0)
+
+            r_bnd_fail = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r_bnd_fail.returncode, 2, r_bnd_fail.stdout + r_bnd_fail.stderr)
+            self.assertNotIn("BUNDLED_OK", r_bnd_fail.stdout)
+
+            # Partial bundle subcommand explicitly tags partial_incomplete
+            r_bnd_part = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle-partial"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r_bnd_part.returncode, 0, r_bnd_part.stdout + r_bnd_part.stderr)
+            self.assertIn("BUNDLED_PARTIAL", r_bnd_part.stdout)
+
+            # Resume with healthy producer MUST re-run all 3 arms and succeed!
+            e_ok = dict(e_fail, STUB_FAIL="0")
+            r_bres = subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=e_ok, capture_output=True, text=True)
+            self.assertEqual(r_bres.returncode, 0, r_bres.stdout + r_bres.stderr)
+            self.assertIn("WAVE1G_STAGE_DONE", r_bres.stdout)
+            self.assertEqual(len(list((fail_out / "done").glob("*.done"))), 3)
+            r_bnd_ok = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
+            self.assertEqual(r_bnd_ok.returncode, 0, r_bnd_ok.stdout + r_bnd_ok.stderr)
+            self.assertIn("BUNDLED_OK", r_bnd_ok.stdout)
 
 
 if __name__ == "__main__":
