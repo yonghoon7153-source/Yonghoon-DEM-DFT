@@ -1,0 +1,108 @@
+"""Reproduce gate decisions with the pinned code and synthetic outputs. No QE is run.
+Usage: python3 ff_checks.py /path/to/pinned/repository
+Only boolean findings and integrity identifiers are emitted.
+"""
+from pathlib import Path
+import contextlib, csv, hashlib, io, json, os, re, shutil, sys, tempfile
+root=Path(sys.argv[1]).resolve()
+sys.path.insert(0,str(root/"tools/wad"))
+import gb_rigid_separation as g
+out={}
+original_read=g.read_relax
+original_retry=g.prepare_rerun
+original_cscan=g._read_cscan
+captured={}
+def observe_cscan(folder, *args):
+    result=original_cscan(folder,*args)
+    if result.get("pass") is True and result.get("x_min") and "swapped_cscan_still_passes" not in captured:
+        manifest=json.loads((Path(folder)/"manifest.json").read_text())
+        files=[Path(folder)/(s["tag"]+".out") for s in manifest["states"]]
+        original=[f.read_bytes() for f in files]
+        try:
+            for f,content in zip(files,reversed(original)):
+                f.write_bytes(content)
+            swapped=original_cscan(folder,*args)
+            captured["swapped_cscan_still_passes"]=swapped.get("pass") is True
+            captured["swapped_cscan_flips_strain_direction"]=swapped["x_min"]*result["x_min"]<0
+        finally:
+            for f,content in zip(files,original):
+                f.write_bytes(content)
+    return result
+def observe_read(*args,**kwargs):
+    rep=original_read(*args,**kwargs)
+    gate=rep.get("gates",{}).get("R4_pressure",{})
+    if gate.get("pass","absent") is None:
+        with tempfile.TemporaryDirectory() as ds:
+            dest=Path(ds)/"summary.csv"
+            if g.write_relax_summary_csv(rep,str(dest)):
+                with dest.open() as stream:
+                    for row in csv.DictReader(stream):
+                        if row["dem_input"]=="yes" and row["value"]:
+                            if gate.get("state")=="stress 없음":
+                                captured["stress_missing_populated_eligible"]=True
+                            if gate.get("cscan",{}).get("state","").startswith("외삽"):
+                                captured["extrapolation_populated_eligible"]=True
+    return rep
+def observe_retry(parent,tag,dest):
+    rep=original_retry(parent,tag,dest)
+    if not captured.get("two_sibling_retry_ones"):
+        alt=original_retry(parent,tag,str(dest)+"_independent_child")
+        captured["two_sibling_retry_ones"]=(rep["rerun"]["count"]==alt["rerun"]["count"]==1)
+    return rep
+g.read_relax=observe_read
+g.prepare_rerun=observe_retry
+g._read_cscan=observe_cscan
+with contextlib.redirect_stdout(io.StringIO()):
+    g.selftest_relax5()
+out.update(captured)
+with tempfile.TemporaryDirectory() as ds:
+    d=Path(ds)
+    f=d/"fixture.out"
+    els=["Li","S"]
+    s=g._fake_relax_out(els,[(-100.,0.002,0.),(-101.,0.08,0.)],final_pos=[[0.,0.,0.],[1.,1.,1.]])
+    a,b=s.rsplit("Forces acting on atoms",1)
+    t=re.sub(r"(?m)^\s*atom\s+2\s+type[^\n]*force =[^\n]*","",b,count=1)
+    f.write_text(a+"Forces acting on atoms"+t)
+    r=g.parse_relax_out(str(f),2)
+    out["earlier_force_passes_after_final_loses_one_row"]=g.r1_check(r)[0] and r["n_force_blocks"]==1 and r["Fmax_comp_last_eVA"]<=g.RELAX_GATES["R2_force_eVA"]
+    prior=d/"prior.csv"
+    prior.write_text("previous eligible file")
+    out["earlier_csv_survives_failed_export"]=not g.write_relax_summary_csv({},str(prior)) and prior.read_text()=="previous eligible file"
+    prefix=root/"db/inputs/dem_req03_gb_relax_2026_12_08"
+    real=root/"db/raw/dem_req03_gb_relax_r0probe_2026_12_09"
+    def hashes(pt):
+        return {line.split(None,1)[1].strip():line.split(None,1)[0] for line in pt.read_text().splitlines()}
+    sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    audit={}
+    for name,dirname in [("r0p010_401922","010_0.25"),("r0p111_401923","111_0.45"),("r0p110a_401924","110_0.47"),("r0p110b_401925","110_0.47")]:
+        rp=real/name
+        src=prefix/dirname
+        raw=rp/"r0_probe.txt"
+        assert hashes(rp/"RAW_SHA256SUMS")["r0_probe.txt"]==sha(raw)
+        assert hashes(rp/"RAW_SHA256SUMS")["SHA256SUMS"]==sha(rp/"SHA256SUMS")
+        before=hashes(rp/"SHA256SUMS")
+        now=hashes(src/"SHA256SUMS")
+        assert all(now[k]==h==sha(src/k) for k,h in before.items() if k.endswith(".in"))
+        assert all(sha(src/k)==h for k,h in now.items())
+        rows,last=g._parse_probe(raw.read_text())
+        footer=float(re.search(r"PER_CARD_GB=([\d.]+)",last)[1])
+        limit=float(rows[0]["LIMIT_GB"])
+        tag=next((l for l in (src/"R0.txt").read_text().splitlines() if l.startswith("NGPU="+rows[0]["NGPU"]+" ")), "")
+        assert sha(raw)[:12] in tag
+        def rowcheck(q):
+            est=float(q["EST_GB"]);meas=float(q["SMI_MAX_MIB"])/1024
+            return abs(float(q["R0_GB"])-max(est+1.7,meas+1.1))<=0.005001
+        assert all(rowcheck(q) and int(q["ITER"])>0 for q in rows)
+        assert max(float(q["R0_GB"]) for q in rows)==footer
+        audit[name]=dict(pass_r0=footer<=limit,n_cards=int(rows[0]["NGPU"]),gb_per_card=footer,seal_sha256=sha(src/"SHA256SUMS"))
+    out["pinned_r0"]=audit
+    src=d/"copy";shutil.copytree(prefix/"110_0.47",src)
+    probe=d/"probe";probe.mkdir()
+    true=real/"r0p110a_401924"
+    shutil.copyfile(true/"SHA256SUMS",probe/"SHA256SUMS")
+    txt=(true/"r0_probe.txt").read_text()
+    txt=re.sub(r"(?m)^NGPU=3 PER_CARD_GB=[\d.]+", "NGPU=3 PER_CARD_GB=19.00",txt)
+    (probe/"r0_probe.txt").write_text(txt)
+    ans=g.r0_fill(str(probe),str(src),3)
+    out["over_limit_rows_accepted_with_passing_footer"]=float(ans["per_card_GB"])<limit
+print(json.dumps(out,ensure_ascii=False,indent=2))

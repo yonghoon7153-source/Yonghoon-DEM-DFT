@@ -1,13 +1,13 @@
 ---
 title: "FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김"
 date: 2026-12-08
-updated: 2026-12-09
+updated: 2026-12-11
 tags: [review, wad, dem, grain-boundary, lpscl, uma, estimand-card, agy, prompt, letter]
 letter: FF
 track: wad
 channel: agy
 kind: prompt
-status: 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) · §4 · §5 = 에이전트 B 결과 (4b3000fb1) · 보낼 곳 = agy 반박창 (지금 · agy 실무 세션이 보낸다) · Codex 는 토큰이 열려 사용자가 말할 때 같은 글
+status: Codex 회신 수령 2026-12-11 (agy 반박 생략 · Codex 독립 NO-GO · P0 5 · P1 1 · codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md · 처분표 claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md ⚑ agy 정리)
 confidence: medium
 verificationStatus: unverified
 explored: false

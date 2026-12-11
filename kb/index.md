@@ -1,19 +1,21 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-11 · managed-files: 708
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-11 · managed-files: 710
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 499건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 501건)
 - 2026-12-11 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-11 · `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy · 두 곳 회신 완료 — agy (12-08 · ⚑보조) + Codex …
+- 2026-12-11 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · Codex 회신 수령 2026-12-11 (agy 반박 생략 · Co…
 - 2026-12-11 · `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md` — FE 두 곳 처분표 (⚑ agy 정리 — 일요일 Claude 재검) — Li₂S 양극 도핑 카드 (개정 2 + amend1) 및 0단계 코드 (9679adb0f) · Codex NO-GO (P0 4 · P1 2) 12/12 재현 및 처분 · ⚑ agy 정리 — 일요일 Claude 재검 (Codex FE NO-… ✔읽음
+- 2026-12-11 · `kb/reviews/claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md` — FF 처분표 (⚑ agy 정리 — 일요일 Claude 재검) — DEM 요청문 03 2단계 도구 (9679adb0f · 개정 6) · Codex NO-GO (P0 5 · P1 1) 전 항목 재현 및 해제조건 · ⚑ agy 정리 — 일요일 Claude 재검 (Codex FF NO-… ✔읽음
 - 2026-12-11 · `kb/reviews/codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md` — FE 회신 (Codex · 눈가림 독립) — Li₂S 양극 도핑 카드 (개정 2 + amend1) 및 0단계 코드 (9679adb0f) 반박 · NO-GO (P0 4 · P1 2) · 회신 수령 2026-12-11 (Codex 눈가림 독립 · NO-GO… ✔읽음
+- 2026-12-11 · `kb/reviews/codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md` — FF 회신 (Codex · 독립) — DEM 요청문 03 2단계 (Σ1 쌍정 이완 도구 · R0 · 실행기 · 개정 6 · 9679adb0f) 반박 · NO-GO (P0 5 · P1 1) · 회신 수령 2026-12-11 (Codex 독립 · NO-GO · P… ✔읽음
 - 2026-12-11 · `kb/projects/wad_dem_reply_10_send_2026_12_11.md` — [DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운영 기준 충족 · 은 개정 5 라벨 병기) · 크기 효과 · C–C 두 방법 차 · Ag–C 라벨 정정 · 발송 완료 · DEM 10차 회신 수령 (2026-12-11 · 라벨…
 - 2026-12-11 · `kb/projects/wad_dem_reply_draft_2026_09_23.md` — DEM 쪽 회신 초안 — Ag–C 점착일 요청: 착수 전 질문 3개 답 · 바뀐 점 · 확인 요청 · 회신 4 발송 완료 (09-25) · DEM 4차 회신 수령 (09-…
-- 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …
 - 2026-12-09 · `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 …
 - 2026-12-09 · `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합) · 진행
 - 2026-12-09 · `kb/projects/handoff_2026_12_09_agy.md` — agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비) · 진행
@@ -25,8 +27,6 @@
 - 2026-12-08 · `kb/projects/dem_request03_stage1_result_letter_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 1 단계 결과 (010_0.25 강체 분리 곡선 · 12-08 밤 전달 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_theta_card_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ (UMA 길) 카드 · 2 단계 개정 3 (12-08 밤 회신 판 · 비준 반영 고친 판) · 진행
 - 2026-12-08 · `kb/projects/dem_request03_theta_cost_reply_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — θ 계열 비용 · 일정 답 (12-08 회신 판) · 진행
-- 2026-12-08 · `kb/projects/dem_request03_trackA_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — 카드 상태 · 12-07 회신 원문 · 항목 대조 · 문헌 근거 (12-08 회신 보낸 판) · 진행
-- 2026-12-08 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (336)
+## reviews/ (338)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-11 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -239,7 +239,7 @@
 - `kb/reviews/agy_FD_reply_space_k1_alpha_T_amend3_2026_12_01.md` — FD 회신 (agy · ⚑보조) — 우주 K1 LPSCl 열팽창 α(T) 카드 개정 3 반박 · GO (조건부 · P1 하나 + P2 넷)  (2026-12-01 · 받음 2026-12-01 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
 - `kb/reviews/agy_FE_prompt_li2s_cathode_doping_card_2026_12_08.md` — FE 프롬프트 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1 · 계산 0 건) 와 도구 계획 반박 — 보낼 곳 = agy  (2026-12-11 · 두 곳 회신 완료 — agy (12-08 · ⚑보조) + Codex …)
 - `kb/reviews/agy_FE_reply_li2s_cathode_doping_card_2026_12_08.md` — FE 회신 (agy · ⚑보조) — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · 코드 보류 (P0 여섯)  (2026-12-08 · 받음 2026-12-08 (사용자 반입 · 인계 ZIP · ⚑보조 —…)
-- `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-09 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …)
+- `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김  (2026-12-11 · Codex 회신 수령 2026-12-11 (agy 반박 생략 · Co…)
 - `kb/reviews/agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — FG 프롬프트 — DEM 요청문 03 θ 개정 2 (CSL 쌍결정 · 두 입계 평균 σ̄ · UMA 훑기 · V3b · 실행기) 도구 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글)  (2026-12-09 · Codex 발송 대기 누적 (12-09 사용자 지시 — agy 반박 …)
 - `kb/reviews/cascade_preflight_audit_2026_09_09.md` — cascade_preflight_audit_2026_09_09  (2026-09-09 · 진행)
 - `kb/reviews/claude_EU_reconcile_wad_agc_li_interfaces_card_2026_12_01.md` — EU 처분표 — W_ad Ag–C 층 계면 카드 §1–3 · agy 한 곳 회신 (⚑보조) 항목별 점검 · 처분  (2026-12-01 · 처분 끝 — 카드 개정 1 (결과 전) 로 반영 · 사용자 결정 셋 …)
@@ -253,6 +253,7 @@
 - `kb/reviews/claude_FD_reconcile_space_k1_alpha_T_amend3_2026_12_01.md` — FD 처분표 — 우주 K1 열팽창 α(T) 카드 개정 3 반박 · agy 한 곳 회신 (⚑보조 · GO 조건부) 항목별 점검 · 합성 재현 · 처분  (2026-12-01 · 처분 제안 — 카드 개정 4 (결과 전) 후보 · 사용자 비준 대기)
 - `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_08.md` — FE 처분표 — Li₂S 양극 도핑 거르기 카드 (초안 개정 1) 반박 · agy 한 곳 회신 (⚑보조 · 코드 보류 P0 여섯) 항목별 점검 · 기하 재현 · 처분  (2026-12-08 · 처분 반영됨 — 사용자 결정 일곱 = 다 권고대로 (12-08) → …)
 - `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md` — FE 두 곳 처분표 (⚑ agy 정리 — 일요일 Claude 재검) — Li₂S 양극 도핑 카드 (개정 2 + amend1) 및 0단계 코드 (9679adb0f) · Codex NO-GO (P0 4 · P1 2) 12/12 재현 및 처분 ✔읽음  (2026-12-11 · ⚑ agy 정리 — 일요일 Claude 재검 (Codex FE NO-…)
+- `kb/reviews/claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md` — FF 처분표 (⚑ agy 정리 — 일요일 Claude 재검) — DEM 요청문 03 2단계 도구 (9679adb0f · 개정 6) · Codex NO-GO (P0 5 · P1 1) 전 항목 재현 및 해제조건 ✔읽음  (2026-12-11 · ⚑ agy 정리 — 일요일 Claude 재검 (Codex FF NO-…)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -451,6 +452,7 @@
 - `kb/reviews/codex_ET_reply_wad_a5_es_fixes_2026_11_24.md` — ET 회신 — W_ad a5 묶음 990f8f84 (MANIFEST 01e39753…) · GO (업체 발송 가능)  (2026-11-24 · 회신 수령 2026-11-24 · GO — 업체 발송 가능 (발송은 …)
 - `kb/reviews/codex_E_sdcp_wave1_gate_2026_08_25.md` — 교차리뷰 E — SDCP wave1 게이트 수정·물리 결론 (판정 수령 + 반영)  (2026-08-25 · 종결-실행승인(내부 max 리뷰))
 - `kb/reviews/codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md` — FE 회신 (Codex · 눈가림 독립) — Li₂S 양극 도핑 카드 (개정 2 + amend1) 및 0단계 코드 (9679adb0f) 반박 · NO-GO (P0 4 · P1 2) ✔읽음  (2026-12-11 · 회신 수령 2026-12-11 (Codex 눈가림 독립 · NO-GO…)
+- `kb/reviews/codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md` — FF 회신 (Codex · 독립) — DEM 요청문 03 2단계 (Σ1 쌍정 이완 도구 · R0 · 실행기 · 개정 6 · 9679adb0f) 반박 · NO-GO (P0 5 · P1 1) ✔읽음  (2026-12-11 · 회신 수령 2026-12-11 (Codex 독립 · NO-GO · P…)
 - `kb/reviews/codex_F_beta_null_model_2026_08_27.md` — 교차리뷰 F — β 귀무모형이 뒤집혔다 (08-11 Q1 재개 + 신규 3건)  (2026-08-27 · 회신수령-반영완료 (→ codex_G_reply_to_F_2026_0…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))

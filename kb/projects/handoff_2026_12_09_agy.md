@@ -250,6 +250,10 @@ evidenceScope: multi-source-primary
   - 원문 반입: `kb/reviews/codex_FE_reply_li2s_cathode_doping_card_2026_12_11.md` (기준 `9679adb0f` · 눈가림 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FE_evidence_2026_12_11/` (`SHA256SUMS` 4/4 OK · 소스 8건 SHA-256 일치 · `review_probes.py` 12/12 우리 환경 `/tmp/venv_agy_theta` 100% 재현 일치).
   - 두 곳 처분표: `kb/reviews/claude_FE_reconcile_li2s_cathode_doping_card_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — P0 4건 (`G0` 표본/단위 · 봉인↔비준/`b0-fit` · 호스트 안티사이트/중복 궤도/NEB 영상/QE 조성 · 미완결 QE 출력) + P1 2건 (3³→4³ 이식 비불변·G4 먼 KRA 생략 · 미승인 stage2 출력) + 결과 전 문구 3건 (Q4 제한상 E1 · Q6 Zr 근접 자리 · Q7 PBE 전용) 정리 · `kb/open_items.md` · `kb/reviews/INDEX.md` 갱신 (코드 수정 전 · 생산 계산 0건 · `FF`/`FG` Codex 회신 대기 중).
 
+- **12-11 13:57 KST (`FF` Codex 독립 회신 수령 · 반례 8/8 + R0 4/4 재현 · 처분표 작성)**:
+  - 원문 반입: `kb/reviews/codex_FF_reply_dem03_gb_stage2_tools_2026_12_11.md` (기준 `9679adb0f` · 독립 · **NO-GO**) + 증거 `kb/reviews/codex_FF_evidence_2026_12_11/` (`SHA256SUMS` 2/2 OK · 소스 5건 SHA-256 일치 · `ff_checks.py` 반례 8/8 + R0 원기록 4/4 100% 재현).
+  - 처분표: `kb/reviews/claude_FF_reconcile_dem03_gb_stage2_tools_2026_12_11.md` (`⚑ agy 정리 — 일요일 Claude 재검`) — P0 5건(외삽/미결 DEM `yes`·낡은 CSV · 마지막 힘 블록 폴백 · 실패 재개 승격/`c±` 교환 · R0 STEP 초과/0표본/watcher · `squeue` 오류/`RUN_DIR=$SRC`/환경 상속) + P1 1건(형제 재시도 중복·후기 손상 오분류). **가동 중 `gbrlx010` (`402147`) 중단 근거 없음 · R0 네 탐침 재사용 가능** · `111`/`110` 제출·재개·DEM 전달은 수정 뒤 · `FG` 회신 수령 직후 FE·FF·FG 병렬 수정 착수.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.
