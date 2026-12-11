@@ -1,0 +1,9 @@
+{
+  "rc": 0,
+  "counts": [],
+  "CSV_recomputed_byte_identical": {
+    "counts_candidates.csv": true,
+    "counts_summary.csv": true,
+    "counts.csv": true
+  }
+}

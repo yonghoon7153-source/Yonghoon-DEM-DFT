@@ -1,0 +1,247 @@
+"""Offline V3b regression evidence; no calculator, scheduler, or QE is invoked.
+
+Run on Linux with numpy and ASE in the Python environment:
+  python fj_coupling.py /path/to/checkout --output results.json
+Optional --archives supplies the archived 398866 QE input/output directory.
+Fixture transcripts, scientific values, and subprocess diagnostics stay private.
+"""
+import argparse
+from copy import deepcopy
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest.mock import patch
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('repo', type=Path)
+parser.add_argument('--output', type=Path)
+parser.add_argument('--archives', type=Path)
+args = parser.parse_args()
+repo = args.repo.resolve()
+sys.path.insert(0, str(repo / 'tools/wad'))
+import gb_theta_uma as T
+import gb_rigid_separation as G
+import numpy as np
+
+result = {}
+tags = [f'{i:02}_v3b_{i}' for i in range(1, 4)]
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding='utf-8', newline='\n')
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def strip_error(func, error, substring):
+    try:
+        func()
+    except error as exc:
+        return substring in str(exc)
+    return False
+
+
+def checked(name, ok):
+    result[name] = bool(ok)
+    if not ok:
+        raise RuntimeError('Fixture control failed: ' + name)
+
+
+def synthetic_seal(folder):
+    states, files = [], {}
+    for i, tag in enumerate(tags, 1):
+        sid = f'fixture_state_{i}'
+        site = {'species': [{'element': 'Li', 'occu': 1.0}], 'abc': [0.1*i, 0.2, 0.3]}
+        structure = {'lattice': {'matrix': [[9, 0, 0], [0, 9, 0], [0, 0, 12]]},
+                     'sites': [site], 'meta': {'sid': sid}}
+        state_file = folder / 'states' / f'111_v3b_{i}.json'
+        write(state_file, json.dumps(structure))
+        files[state_file.name] = digest(state_file)
+        states.append(dict(sid=sid, group=f'ref_t{i}', term=i, variant='ref', cid=sid,
+                           kind='이완', converged=True, E_eV=float(i)))
+    sids = [s['sid'] for s in states]
+    obj = dict(schema=T.SWEEP_SCHEMA, amendment=T.B.AMEND2, verdict='봉인 끝',
+               plane='111', calc={'calc':'uma'}, bulk={'sha256':T.B.COMP1_SHA256},
+               states=states, files_sha256=files, choice={'chosen':sids[0], 'ranked':sids},
+               v3b=sids, settings={'area_A2':81.0})
+    path = folder/'sweep_111.json'
+    return path, obj
+
+
+def seal(path, obj):
+    write(path, json.dumps(obj, ensure_ascii=False) + '\n')
+    sha = digest(path)
+    write(Path(str(path) + '.sha256'), sha + '  ' + path.name + '\n')
+    return sha
+
+
+def transcript(path, energy, high=False):
+    labels, xyz, cell = T.parse_pw_in(str(path))
+    alat = np.linalg.norm(cell[0])
+    out = ['     Program PWSCF v.7.4.1 starts on  1Jan2026 at  0:00:00',
+           '     Reading input from ' + path.name,
+           f'     lattice parameter (alat)  = {alat/G.BOHR_A:12.4f}  a.u.',
+           f'     number of atoms/cell      = {len(labels):12d}',
+           '     crystal axes: (cart. coord. in units of alat)']
+    for i, v in enumerate(cell/alat, 1):
+        out.append(f'               a({i}) = (' + ''.join(f'{k:11.6f}' for k in v) + ' )')
+    for name, unit, coords, width in [('Cartesian', 'alat units', xyz/alat, 12),
+                                      ('Crystallographic', 'cryst. coord.', xyz@np.linalg.inv(cell), 11)][:2 if high else 1]:
+        out.extend(['   ' + name + ' axes', f'     site n.     atom                  positions ({unit})'])
+        for i, (label, vec) in enumerate(zip(labels, coords), 1):
+            out.append(f'      {i:4d}        {label:6} tau({i:4d}) = (' + ''.join(f'{x:{width}.7f}' for x in vec) + '  )')
+    out.extend(['     Estimated max dynamical RAM per process >      7.00 GB',
+                '     Self-consistent Calculation', '     iteration #  1',
+                f'!    total energy              = {energy:.8f} Ry',
+                '     convergence has been achieved in  12 iterations', '   JOB DONE.'])
+    return '\n'.join(out) + '\n'
+
+
+def prepare_fake_software(folder):
+    bindir = folder/'mockbin'
+    def program(name, contents):
+        f = bindir/name
+        write(f, '#!/bin/bash\n' + contents)
+        f.chmod(0o755)
+        return str(f)
+    program('nvidia-smi', '''case "$1" in
+        --query-gpu=index) echo 0;;
+        --query-gpu=index,memory.used) while :; do echo '0, 1234'; sleep .05; done;;
+        *) echo '0, synthetic GPU';;
+    esac\n''')
+    launcher = program('fixture-launcher', 'shift 3\nexec "$@"\n')
+    pw = program('fixture-qe', '''f=${!#}; base=${f%.in}
+    cat "$FIXTURE_OUTPUTS/$base.out"
+    if [ "${PROBE:-0}" = 1 ]; then sleep .22; fi
+    if [ "$base" = "${FAIL_TAG:-}" ]; then exit 17; fi
+    exit 0\n''')
+    runtime = folder/'runtime/tools/lib/qe_gpu_runtime.sh'
+    write(runtime, 'qe_gpu_setup() { QE_GPU_MPIRUN="$FIXTURE_LAUNCHER"; export QE_GPU_MPIRUN; }\n')
+    return dict(PATH=str(bindir)+os.pathsep+os.environ['PATH'], PW=pw, REPO=str(folder/'runtime'),
+                RUNTIME_SHA256=digest(runtime), FIXTURE_LAUNCHER=launcher, SLURM_CPUS_PER_TASK='4',
+                NGPU='1', HOME=str(folder/'home'), SLURM_JOB_NAME='fixture')
+
+
+def run_runner(job_id, folder, inputs, env, **flags):
+    cmd = ['bash', str(repo/'tools/wad/run_gb_relax_ibb.sbatch')]
+    job_env = {**os.environ, **env, 'SRC':str(inputs), 'SLURM_JOB_ID':str(job_id), **flags}
+    for key in ('RUN_DIR', 'PROBE', 'FAIL_TAG'):
+        if key not in flags:
+            job_env.pop(key, None)
+    p = subprocess.run(cmd, env=job_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
+    dst = folder/'home/work/ibb_jobs'/f'fixture_{job_id}'
+    return p.returncode, dst
+
+
+with tempfile.TemporaryDirectory(prefix='fj_coupling_') as tmp:
+    d = Path(tmp)
+    script = repo/'kb/reviews/codex_FG_evidence_2026_12_11/fg_coupling.py.txt'
+    archived = subprocess.run([sys.executable, str(script), str(repo)], capture_output=True, timeout=120)
+    result['archived_script_sha256'] = digest(script)
+    result['archived_script_rc'] = archived.returncode
+    checked('archived_script_stops_at_first_r0_refusal_without_json', archived.returncode==1 and
+            archived.stdout.strip()==b'' and 'NGPU=3' in archived.stderr.decode() and 'NGPU=4' in archived.stderr.decode())
+    path, obj = synthetic_seal(d/'seal')
+    def select(x):
+        return T.v3b_states(str(path), seal(path, x))
+    checked('rank_recomputation_positive_three_distinct', len(select(obj)[2])==3)
+    hidden = deepcopy(obj)
+    hidden['states'].append(dict(hidden['states'][0], sid='extra', cid='extra', group='ref_t4', term=4, E_eV=-1.0))
+    checked('rank_recomputation_refuses_omitted_lower_eligible', strip_error(lambda:select(hidden), T.Refuse, 'choice.ranked'))
+    hidden['states'][-1]['kind'] = '이완?'
+    checked('unknown_state_kind_can_hide_converged_lowest', len(select(hidden)[2])==3)
+    sha = seal(path, obj)
+    initial = d/'initial'
+    manifest = T.v3b_prepare(str(path), sha, str(initial))
+    checked('policy_reports_unsupported_and_owner_escalation', manifest['r1_policy']==dict(
+            supported=False, shared_relax_r1_compatible=False, action='stop_and_escalate_to_owner'))
+    with patch.object(G, '_repo_root', return_value=str(d)):
+        write(initial/'done.txt', 'RC=4\n')
+        write(initial/(tags[0]+'.out'), 'convergence NOT achieved\nJOB DONE\n')
+        checked('literal_archived_shared_r1_helper_still_refuses_generated_mode',
+                strip_error(lambda:G.prepare_rerun(str(initial), tags[0], str(d/'retry')), ValueError, '이완 폴더가 아니다'))
+    probe = d/'forged_probe'
+    write(probe/'SHA256SUMS', (initial/'SHA256SUMS').read_text())
+    inputs = {tag:(initial/(tag+'.in')).read_text() for tag in tags}
+    def r0(ngpu, outcome, values, footer, limit=23):
+        write(probe/'r0_probe.txt', ''.join(f'STEP={tag} NGPU={ngpu} RESULT={outcome} LIMIT_GB={limit} R0_GB={value}\n'
+              for tag,value in zip(tags,values)) + footer + '\n')
+        return T.v3b_r0(1, inputs, str(probe))
+    checked('archived_r0_refuses_mismatched_gpu', strip_error(lambda:r0(3,'over',[26]*3,'NGPU=4 PER_CARD_GB=19 BASIS=fixture'),T.Refuse,'NGPU=3'))
+    checked('r0_refuses_failed_step', strip_error(lambda:r0(1,'넘음',[15]*3,'NGPU=1 PER_CARD_GB=15 BASIS=fixture'),T.Refuse,'RESULT='))
+    checked('r0_refuses_wrong_limit', strip_error(lambda:r0(1,'통과',[15]*3,'NGPU=1 PER_CARD_GB=15 BASIS=fixture',25),T.Refuse,'LIMIT_GB='))
+    checked('r0_refuses_understated_max', strip_error(lambda:r0(1,'통과',[15,16,17],'NGPU=1 PER_CARD_GB=15 BASIS=fixture'),T.Refuse,'max('))
+    checked('r0_positive_matching_steps', r0(1,'통과',[15,16,17],'NGPU=1 PER_CARD_GB=17 BASIS=fixture')[1]['probe']['ngpu']==1)
+    env = prepare_fake_software(d)
+    folder = d/'outputs'
+    for i, tag in enumerate(tags):
+        write(folder/(tag+'.out'), transcript(initial/(tag+'.in'), -20+i))
+    env['FIXTURE_OUTPUTS'] = str(folder)
+    fixture_list = []
+    for filename, pinned_sha in sorted(G.PSEUDO_SHA256.items()):
+        pp = d/'home/work/pseudo'/filename
+        write(pp, 'offline stand-in for ' + filename + '\n')
+        assert digest(pp) != pinned_sha
+        fixture_list.append(digest(pp) + '  ' + filename + '\n')
+    pseudolist = ''.join(fixture_list)
+    original_seal = digest(initial/'SHA256SUMS')
+    write(initial/'PSEUDO_SHA256', pseudolist)
+    checked('replacing_all_pseudo_digests_leaves_input_seal_valid', digest(initial/'SHA256SUMS')==original_seal and G._check_sums(str(initial))['pass'])
+    rc, probed = run_runner('1', d, initial, env, PROBE='1', PROBE_S='3', PROBE_REST_S='0')
+    checked('shared_probe_rc0_and_three_measurements', rc==0 and (probed/'r0_probe.txt').read_text().count('RESULT=통과')==3)
+    main = d/'main'
+    ready = T.v3b_prepare(str(path), sha, str(main), r0_from=str(probed))
+    checked('r0_accepts_direct_shared_probe_for_same_generated_inputs', ready['r0']['probe']['ngpu']==1)
+    write(main/'PSEUDO_SHA256', pseudolist)
+    rc, passed = run_runner('2', d, main, env)
+    checked('shared_positive_rc_zero_three_receipts', rc==0 and len(list(passed.glob('*.receipt')))==3)
+    checked('all_genuine_shared_receipts_bind_the_substituted_pseudo_digest', all(
+            'PP_SHA256=' + digest(main/'PSEUDO_SHA256') in f.read_text() for f in passed.glob('*.receipt')))
+    checked('judge_accepts_shared_success_case', T.v3b_judge(str(passed), quiet=True)['V3b_pass'])
+    swapped = d/'swapped'; shutil.copytree(passed, swapped)
+    out1, out2 = [swapped/(tag+'.out') for tag in tags[:2]]
+    b1,b2 = out1.read_bytes(),out2.read_bytes()
+    out1.write_bytes(b2); out2.write_bytes(b1)
+    checked('equal_nat_swap_refused_at_filename', strip_error(lambda:T.v3b_judge(str(swapped), quiet=True),T.Refuse,'Reading input from'))
+    out1.write_bytes(b2.replace(tags[1].encode(), tags[0].encode()))
+    checked('equal_nat_renamed_swap_refused_at_coordinates', strip_error(lambda:T.v3b_judge(str(swapped), quiet=True),T.Refuse,'원자 원소/좌표'))
+    out1.write_bytes(b1); out2.write_bytes(b2)
+    write(out1, transcript(main/(tags[0]+'.in'),-20,high=True))
+    checked('optional_verbose_two_valid_coordinate_tables_refused', strip_error(lambda:T.v3b_judge(str(swapped),quiet=True),T.Refuse,'(tau)'))
+    write(out1, b1.decode().replace('convergence has been achieved','convergence NOT achieved'))
+    checked('r1_judge_requires_owner_escalation', strip_error(lambda:T.v3b_judge(str(swapped),quiet=True),T.CannotJudge,'재시도 미지원'))
+    cli = [sys.executable,str(repo/'tools/wad/gb_theta_uma.py'),'v3b-judge','--dir']
+    r1_cli = subprocess.run(cli+[str(swapped)],capture_output=True,timeout=20)
+    checked('r1_cli_exit_three_stop_and_escalate',r1_cli.returncode==3 and '1저자' in r1_cli.stdout.decode())
+    rc, failed = run_runner('3', d, main, env, FAIL_TAG=tags[-1])
+    checked('shared_last_process_reported_fatal_exit_after_clean_transcript', rc==17 and 'RC=17' in (failed/'done.txt').read_text()
+            and (failed/'STOPPED.txt').exists() and len(list(failed.glob('*.receipt')))==2 and not (failed/(tags[-1]+'.receipt')).exists())
+    checked('judge_accepts_failed_shared_job_missing_last_receipt', T.v3b_judge(str(failed), quiet=True)['V3b_pass'])
+    failed_cli = subprocess.run(cli+[str(failed)],capture_output=True,timeout=20)
+    checked('cli_public_success_on_failed_shared_job', failed_cli.returncode==0 and 'V3b 통과' in failed_cli.stdout.decode())
+    modified_tag = tags[0]
+    write(passed/(modified_tag+'.out'), transcript(main/(modified_tag+'.in'), -1))
+    current_hash = digest(passed/(modified_tag+'.out'))
+    stale = (passed/(modified_tag+'.receipt')).read_text()
+    checked('modified_output_receipt_hash_is_stale', ('OUT_SHA256='+current_hash) not in stale)
+    checked('editing_only_energy_flips_verdict_despite_stale_receipt', T.v3b_judge(str(passed), quiet=True)['V3b_pass'] is False)
+    if args.archives:
+        for index, tag in enumerate(('01_d00p00','15_d10p00'),1):
+            ip, op = [args.archives/(tag+ext) for ext in ('.in','.out')]
+            nat = len(T.parse_pw_in(str(ip))[0])
+            T._bind_qe_out_to_in(tag,str(ip),str(op),nat)
+            checked(f'archived_qe741_real_pair_{index}_binds', True)
+            result[f'archived_real_output_{index}_sha256'] = digest(op)
+
+payload = json.dumps(result, ensure_ascii=True, indent=2, sort_keys=True) + '\n'
+if args.output:
+    write(args.output, payload)
+print(payload, end='')

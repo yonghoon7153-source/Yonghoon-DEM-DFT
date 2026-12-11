@@ -191,7 +191,7 @@ evidenceScope: multi-source-primary
 | FG | 2026-12-09 | `agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` | `codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md` · 대조표 `claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md` | Codex 회신 수령 2026-12-11 (agy 반박 생략 · Codex 독립 NO-GO · V1 선행 해제조건 명시 · codex_FG_reply_dem03_gb_theta_amend2_tools_2026_12_11.md · 처분표 claude_FG_reconcile_dem03_gb_theta_amend2_tools_2026_12_11.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | FH | 2026-12-11 | `codex_FH_prompt_li2s_cathode_doping_r2_2026_12_11.md` | `codex_FH_reply_li2s_cathode_doping_r2_2026_12_11.md` · 대조표 `claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md` | 회신 수령 2026-12-11 (NO-GO · 30칸 입력 GO · 봉인/Stage 0 보류 · P0 4 · P1 3 · P2 1 · codex_FH_reply_li2s_cathode_doping_r2_2026_12_11.md · 처분표 claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | FI | 2026-12-11 | `codex_FI_prompt_dem03_gb_stage2_tools_r2_2026_12_11.md` | — | 작성 2026-12-11 (발송 대기 · 코드 기준 커밋 07ba98dae · 브랜치 agy/evac-2026-12-09 · 앞 편지 FF Codex NO-GO 9679adb0f) | — |
-| FJ | 2026-12-11 | `codex_FJ_prompt_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` | — | 작성 2026-12-11 (발송 대기 · 코드 기준 커밋 07ba98dae · 브랜치 agy/evac-2026-12-09 · 앞 편지 FG Codex NO-GO 9679adb0f) | — |
+| FJ | 2026-12-11 | `codex_FJ_prompt_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` | `codex_FJ_reply_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` · 대조표 `claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` | 회신 수령 2026-12-11 (V1 단독 NO-GO · 전체 NO-GO · P0 3 · P1 5 · P2 3 · P3 1 · codex_FJ_reply_dem03_gb_theta_amend2_tools_r2_2026_12_11.md · 처분표 claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -229,3 +229,4 @@ evidenceScope: multi-source-primary
 - `agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `agy_FG_prompt_dem03_gb_theta_amend2_tools_2026_12_09.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_FH_prompt_li2s_cathode_doping_r2_2026_12_11.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `codex_FJ_prompt_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)

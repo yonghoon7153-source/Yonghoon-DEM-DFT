@@ -1,0 +1,31 @@
+"""Pinned builder -> pinned UMA preflight on each registered plane. Structure-only."""
+import concurrent.futures
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+repo, report = (Path(x).resolve() for x in sys.argv[1:3])
+wad = repo / "tools/wad"
+env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1")
+
+def check(plane):
+    with tempfile.TemporaryDirectory() as tmp:
+        common = dict(cwd=repo, env=env, text=True, capture_output=True)
+        builder = subprocess.run([sys.executable, str(wad / "gb_csl_bicrystal.py"), "build", "--plane", plane, "--out", tmp], **common)
+        assert builder.returncode == 0, (plane, "builder error")
+        artifact = Path(tmp) / f"candidates_{plane}.json"
+        file_sha = hashlib.sha256(artifact.read_bytes()).hexdigest()
+        assert file_sha in (Path(tmp) / "SHA256SUMS").read_text()
+        run = subprocess.run([sys.executable, str(wad / "gb_theta_uma.py"), "sweep", "--candidates", str(artifact),
+                              "--candidates_sha256", file_sha, "--preflight"], **common)
+        return plane, {"build_rc":builder.returncode,"checksum_matches":True,"preflight_rc":run.returncode,
+                       "refused_dipole_boolean":("dipole_ok" in run.stdout + run.stderr and "bool" in run.stdout + run.stderr)}
+
+with concurrent.futures.ThreadPoolExecutor(3) as pool:
+    observed = dict(pool.map(check, ["111","100","110","112","210"]))
+report.write_text(json.dumps(observed,indent=2)+"\n")
+print(json.dumps(observed))

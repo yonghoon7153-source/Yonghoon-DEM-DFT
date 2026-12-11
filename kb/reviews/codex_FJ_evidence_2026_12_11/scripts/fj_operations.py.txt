@@ -1,0 +1,125 @@
+"""Structure-only and Linux shell checks; the scheduler and production calculator are never called."""
+import contextlib
+import copy
+import hashlib
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve()
+DEST = Path(sys.argv[2]).resolve()
+TOOLS = ROOT / "tools/wad"
+sys.path.insert(0, str(TOOLS))
+import gb_theta_uma as T
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def serialize(path, obj):
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def script(args, env=None):
+    return subprocess.run(args, env=env, check=False, capture_output=True, text=True)
+
+
+def candidate_checks(tmp):
+    cmd = [sys.executable, str(TOOLS / "gb_csl_bicrystal.py"), "build", "--plane", "210", "--out", str(tmp)]
+    assert script(cmd).returncode == 0
+    p = tmp / "candidates_210.json"
+    original = json.loads(p.read_text())
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            producer_rc, _ = T.sweep(str(p), None, want_sha=digest(p), preflight=True)
+        producer_error = None
+    except T.Refuse as exc:
+        producer_rc, producer_error = 2, str(exc)
+    pristine = copy.deepcopy(original)
+    kinds = sorted({type(g.get("dipole_ok")).__name__ for g in original["sets"]})
+    for group in pristine["sets"]:
+        if type(group["dipole_ok"]) is float and group["dipole_ok"] in (0,1):
+            group["dipole_ok"] = bool(group["dipole_ok"])
+    def check(cand):
+        serialize(p, cand)
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc, _ = T.sweep(str(p), None, want_sha=digest(p), preflight=True)
+        return {"rc":rc,"candidates":len(T.cand_list(cand))}
+    results = {"producer_plane":"210", "unmodified_build_preflight_rc":producer_rc,
+               "unmodified_build_preflight_reason":producer_error, "producer_dipole_ok_types":kinds,
+               "normalize_only_dipole_type":check(pristine)}
+    si = next(i for i,g in enumerate(pristine["sets"]) if g["translations"])
+    short = copy.deepcopy(pristine)
+    short["sets"][si]["translations"].pop()
+    results["single_translation_missing"] = check(short)
+    altered = copy.deepcopy(pristine)
+    group = altered["sets"][si]
+    k = next(k for k,x in group["separable_delta0"].items() if x is False)
+    group["separable_delta0"][k] = True
+    results["unchanged_geometry_wrong_delta0_flag"] = check(altered)
+    results["original_and_changed_geometry_equal"] = group["grain1"] == pristine["sets"][si]["grain1"]
+    return results
+
+
+def shell_checks(temp):
+    home = temp / "home"
+    bin_dir = temp / "bin"
+    bin_dir.mkdir()
+    for command in ("squeue", "sacct"):
+        stub = bin_dir / command
+        stub.write_text("#!/bin/sh\nexit 0\n")
+        stub.chmod(0o755)
+    run = home / "work/ibb_jobs/gbtheta_441"
+    out = run / "out"
+    out.mkdir(parents=True)
+    env = dict(os.environ, HOME=str(home), RUN=str(run), PATH=str(bin_dir)+":"+os.environ["PATH"])
+    (run / "done.txt").write_text("RC=0\n")
+    (run / "run.log").write_text("ValueError: PRIVATE_FIXTURE_CANARY\n")
+    def seal(name, obj):
+        p = out / name
+        serialize(p,obj)
+        sha = digest(p)
+        (out / (name+".sha256")).write_text(sha+"  "+name+"\n")
+        return sha
+    def watch():
+        return script(["bash", str(TOOLS / "watch_gb_theta_uma_ibb.sh"), "441"],env).stdout
+    (out / "progress.txt").write_text("mode=v1-run\n")
+    h = seal("v1_uma_energies.json", {"fixture": True})
+    table = {"inputs_sha256":{"sealed":h},"gates":{"V1①":{"pass":True},"V1②":{"pass":True}},"V1_pass":True}
+    vp = out / "v1_gates.json"
+    serialize(vp, table)
+    normal = watch()
+    obs = {"v1_valid_multiline_accepted":"→ V1 통과" in normal,
+           "raw_log_suppressed":"PRIVATE_FIXTURE_CANARY" not in normal and "VALUE_ERROR" in normal}
+    for label, update in (("stale_sha",{"inputs_sha256":{"sealed":"f"*64}}),("wrong_type",{"V1_pass":"true"}),("contradiction",{"V1_pass":False})):
+        serialize(vp, dict(table,**update))
+        obs[label+"_withheld"] = "판정 미확인" in watch()
+    (out / "progress.txt").write_text("mode=sweep\nplane=111\nverdict=봉인 끝\nW1=엶\nW2=못 엶\nn_near_W1=1\nthick_W1=걸림\nmain_cell_W1=—\n")
+    seal("sweep_111.json", {"verdict":"봉인 끝","W":{T.B.GB_MID:{"status":T.OPEN_YES,"v3_ready":False,"thick_promotion_blocked":True}},"main_cell":{T.B.GB_MID:None},"v3_inputs":{T.B.GB_MID:{"status":T.OPEN_HOLD}}})
+    watched = watch()
+    obs["held_thick_reported_as_main"] = "두꺼운 셀이 주 셀" in watched and "주 셀 —" in watched
+    env.update(MODE="v1-run",SRC=str(temp),REPO=str(ROOT),SLURM_JOB_ID="441",SLURM_JOB_NAME="gbtheta")
+    other=temp / "prior_run"
+    other.mkdir()
+    def refusal(target, prior):
+        done,stop=target / "done.txt",target / "STOPPED.txt"
+        done.write_text("previous completion\n")
+        stop.write_text("previous marker\n")
+        before=[digest(done),digest(stop)]
+        res=script(["bash",str(TOOLS/"run_gb_theta_uma_ibb.sbatch")],dict(env,RUN_DIR=str(prior)))
+        return {"rc":res.returncode,"both_markers_preserved":before==[digest(done),digest(stop)]}
+    obs["distinct_old_run_dir"]=refusal(other,other)
+    obs["same_jobdir_and_run_dir"]=refusal(run,run)
+    return obs
+
+
+with tempfile.TemporaryDirectory(prefix="fj_local_") as tmp:
+    tmp = Path(tmp)
+    result={"shell":shell_checks(tmp),"candidate_preflight":candidate_checks(tmp)}
+    serialize(DEST,result)
+    print(json.dumps(result,ensure_ascii=False))

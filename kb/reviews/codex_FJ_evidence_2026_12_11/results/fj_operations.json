@@ -1,0 +1,39 @@
+{
+  "shell": {
+    "v1_valid_multiline_accepted": true,
+    "raw_log_suppressed": true,
+    "stale_sha_withheld": true,
+    "wrong_type_withheld": true,
+    "contradiction_withheld": true,
+    "held_thick_reported_as_main": true,
+    "distinct_old_run_dir": {
+      "rc": 2,
+      "both_markers_preserved": true
+    },
+    "same_jobdir_and_run_dir": {
+      "rc": 2,
+      "both_markers_preserved": false
+    }
+  },
+  "candidate_preflight": {
+    "producer_plane": "210",
+    "unmodified_build_preflight_rc": 2,
+    "unmodified_build_preflight_reason": "후보 파일 묶음 0: dipole_ok 가 불리언 (bool) 이 아니다 (0.0)",
+    "producer_dipole_ok_types": [
+      "float"
+    ],
+    "normalize_only_dipole_type": {
+      "rc": 0,
+      "candidates": 12
+    },
+    "single_translation_missing": {
+      "rc": 0,
+      "candidates": 11
+    },
+    "unchanged_geometry_wrong_delta0_flag": {
+      "rc": 0,
+      "candidates": 12
+    },
+    "original_and_changed_geometry_equal": true
+  }
+}

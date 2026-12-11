@@ -1,0 +1,196 @@
+"""Offline FJ V1 probes. Place beside source/, or pass --repo. Outputs booleans and counts."""
+import argparse
+import contextlib
+import copy
+import csv
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import types
+from unittest import mock
+
+import numpy as np
+from ase.calculators.calculator import Calculator, all_changes
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def shift_all_inputs(src, out):
+    shutil.copytree(src, out)
+    for inp in out.glob("*.in"):
+        lines = inp.read_text(encoding="utf-8").splitlines()
+        row = next(i for i, line in enumerate(lines) if line.startswith("ATOMIC_POSITIONS")) + 1
+        fields = lines[row].split()
+        fields[1] = f"{float(fields[1]) + 0.05:.10f}"
+        lines[row] = "  " + "  ".join(fields)
+        inp.write_bytes(("\n".join(lines) + "\n").encode())
+    checksums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(out.glob("*.in")))
+    (out / "SHA256SUMS").write_bytes(checksums.encode())
+
+
+def synth_curve(root, stage, deltas):
+    points = root / "synthetic-points.csv"
+    with points.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["delta_A", "dE_per_A_J_m2"])
+        writer.writerows((d, 0) for d in deltas)
+    result = root / "synthetic-result.json"
+    result.write_text(json.dumps({"게이트": {"G3": {"판정": "통과"}},
+                                  "파일": {points.name: {"sha256": digest(points)}},
+                                  "계산": {"구조": {"area_A2": stage["area_A2"]}}}), encoding="utf-8")
+    return points, result
+
+
+def cli(driver, *args):
+    with mock.patch.object(sys, "argv", ["gb_theta_uma.py", *map(str, args)]):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return driver.main()
+
+
+@contextlib.contextmanager
+def public_loader_stub(actual, reveal_path):
+    # The real repo loader makes both public fairchem calls. The stand-ins read
+    # identified fixture bytes and evaluate only a constant ASE fixture.
+    log = {"opens": [], "calculator_tasks": [], "model_requests": [], "ase_evaluations": 0, "all_pbc": True}
+    def get_predict_unit(name, *, device, inference_settings):
+        log["opens"].append(digest(actual))
+        log["model_requests"].append([name, device, inference_settings])
+        return types.SimpleNamespace(**({"checkpoint_path": str(actual)} if reveal_path else {}))
+
+    class FixtureCalculator(Calculator):
+        implemented_properties = ["energy", "forces"]
+
+        def __init__(self, pu, *, task_name):
+            super().__init__()
+            self.predictor = pu
+            log["calculator_tasks"].append(task_name)
+
+        def calculate(self, atoms=None, properties=("energy",), system_changes=all_changes):
+            super().calculate(atoms, properties, system_changes)
+            log["ase_evaluations"] += 1
+            log["all_pbc"] &= bool(atoms.pbc.all())
+            self.results = {"energy": 0.0, "forces": np.zeros((len(atoms), 3))}
+
+    names = ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip", "fairchem.core.calculate",
+             "fairchem.core.calculate.ase_calculator", "torch")
+    modules = {name: types.ModuleType(name) for name in names}
+    for name in names:
+        if "." in name:
+            parent, attr = name.rsplit(".", 1)
+            setattr(modules[parent], attr, modules[name])
+    modules["fairchem.core"].__version__ = "offline-fixture"
+    modules["fairchem.core.pretrained_mlip"].get_predict_unit = get_predict_unit
+    modules["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = FixtureCalculator
+    modules["torch"].__version__ = "offline-fixture"
+    modules["torch"].version = types.SimpleNamespace(cuda=None)
+    with mock.patch.dict(sys.modules, modules):
+        yield log
+
+
+def run(repo, temp):
+    sys.path.insert(0, str(repo / "tools/wad"))
+    import gb_theta_uma as driver
+
+    default_src = repo / driver.V1_SRC_DEFAULT
+    alt_src = temp / "shifted"
+    shift_all_inputs(default_src, alt_src)
+    manifest = json.loads((default_src / "manifest.json").read_text(encoding="utf-8"))
+    points, result = synth_curve(temp, manifest, driver.G.DELTAS)
+    positive = temp / "positive"
+    wrong = temp / "wrong"
+    actual = temp / "loader" / "model.pt"
+    actual.parent.mkdir()
+    actual.write_bytes(b"physically read by the offline predictor fixture")
+    home = temp / "mock-home"
+    decoy = home / ".cache/huggingface/hub/models--facebook--UMA/snapshots/old/uma-s-1p1.pt"
+    decoy.parent.mkdir(parents=True)
+    decoy.write_bytes(b"single stale, same-name candidate found by the repository glob")
+
+    def judge(seal, *extra):
+        return cli(driver, "v1-judge", "--sealed", seal, "--sha256", digest(seal),
+                   "--dft_csv", points, "--dft_result", result, *extra)
+
+    def seal_case(stem, content):
+        seal = temp / (stem + ".json")
+        driver._seal(str(seal), content)
+        return seal
+
+    canonical_hashes = driver.stage1_ref_shas()[0]
+    inputs_copy = repo / "db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25"
+    data = {"identity_hash_entries": len(canonical_hashes),
+            "raw_and_db_inputs_match": all(digest(inputs_copy / name) == sha for name, sha in canonical_hashes.items()),
+            "immutable_manifest_and_sums_match": digest(default_src / "manifest.json") == driver.STAGE1_MANIFEST_SHA256
+              and digest(default_src / "SHA256SUMS") == driver.STAGE1_SUMS_SHA256,
+            "canonical_preflight_rc": cli(driver, "v1-run", "--src", default_src, "--preflight"),
+            "all_shifted_inputs_differ": all(digest(f) != digest(alt_src / f.name) for f in default_src.glob("*.in")),
+            "shifted_acquisition_preflight_rc": cli(driver, "v1-run", "--src", alt_src, "--preflight")}
+    assert data["identity_hash_entries"] == 19 and data["immutable_manifest_and_sums_match"]
+    assert data["all_shifted_inputs_differ"] and data["canonical_preflight_rc"] == 0
+    assert data["shifted_acquisition_preflight_rc"] == 2
+    env = {"HOME": str(home), "USERPROFILE": str(home), "HF_HOME": str(home / "hf"),
+           "HF_HUB_CACHE": str(home / "hf/hub")}
+    with mock.patch.dict(os.environ, env):
+        with public_loader_stub(actual, True) as log:
+            rc = cli(driver, "v1-run", "--src", default_src, "--out", positive, "--device", "cpu")
+            seal = positive / driver.SEALED_V1
+            pos = json.loads(seal.read_text(encoding="utf-8"))
+            info = pos["calc"]
+            data["recognized_path"] = {
+                "run_rc": rc, "judge_rc": judge(seal), "predictor_calls": log["model_requests"],
+                "calculator_tasks": log["calculator_tasks"], "fixture_evaluations": log["ase_evaluations"],
+                "all_pbc": log["all_pbc"], "corrections_off": pos["settings"]["corrections"] == "없음",
+                "seal_matches_bytes_consumed": info["checkpoint"]["sha256"] == log["opens"][0],
+                "all_rows_match_their_input_sha": all(p["in_sha256"] == pos["inputs_sha256"][p["tag"] + ".in"] for p in pos["points"]),
+                "source_explicit": info["checkpoint"].get("source") == "loaded_calc",
+                "probe_dedupes": len(pos["probe_dedupe"])}
+        with public_loader_stub(actual, False) as log:
+            rc = cli(driver, "v1-run", "--src", default_src, "--out", wrong, "--device", "cpu")
+            seal = wrong / driver.SEALED_V1
+            rec = json.loads(seal.read_text(encoding="utf-8"))
+            sha = rec["calc"]["checkpoint"]["sha256"]
+            data["no_path_plus_single_decoy"] = {
+                "run_rc": rc, "judge_rc": judge(seal), "matches_bytes_consumed": sha == log["opens"][0],
+                "matches_unloaded_decoy": sha == digest(decoy), "fixture_evaluations": log["ase_evaluations"],
+                "has_loaded_source_marker": rec["calc"]["checkpoint"].get("source") == "loaded_calc"}
+        second = decoy.parent.parent / "other/uma-s-1p1.pt"
+        second.parent.mkdir()
+        second.write_bytes(b"second cache hit")
+        with public_loader_stub(actual, False) as log:
+            rc = cli(driver, "v1-run", "--src", default_src, "--out", temp / "multi", "--device", "cpu")
+            data["no_path_plus_two_candidates"] = {"run_rc": rc, "fixture_evaluations": log["ase_evaluations"]}
+
+        alt = copy.deepcopy(pos)
+        alt["inputs_sha256"] = driver.stage1_ref_shas(str(alt_src))[0]
+        for row in alt["points"]:
+            row["in_sha256"] = alt["inputs_sha256"][row["tag"] + ".in"]
+        seal = seal_case("shifted-set-row-digests-aligned", alt)
+        data["shifted_seal_default_judge_rc"] = judge(seal)
+        data["shifted_seal_alternate_reference_judge_rc"] = judge(seal, "--v1_src", alt_src)
+        row_case = copy.deepcopy(pos)
+        row_case["points"][3]["in_sha256"] = "0" * 64
+        data["contradictory_row_sha_with_canonical_manifest_judge_rc"] = judge(seal_case("contradictory-row", row_case))
+        model_case = copy.deepcopy(pos)
+        model_case["calc"]["task"] = "omol"
+        data["wrong_task_judge_rc"] = judge(seal_case("wrong-task", model_case))
+    assert data["recognized_path"]["run_rc"] == data["recognized_path"]["judge_rc"] == 0
+    assert data["recognized_path"]["seal_matches_bytes_consumed"] and data["recognized_path"]["fixture_evaluations"] == 15
+    return data
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    root = Path(__file__).resolve().parent
+    parser.add_argument("--repo", type=Path, default=root / "source")
+    parser.add_argument("--json", type=Path, default=root / "fj_v1_results.json")
+    args = parser.parse_args()
+    with tempfile.TemporaryDirectory() as scratch:
+        evidence = run(args.repo.resolve(), Path(scratch))
+    args.json.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps(evidence, indent=2, ensure_ascii=False))

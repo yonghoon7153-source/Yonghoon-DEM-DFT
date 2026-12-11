@@ -1,0 +1,45 @@
+{
+  "identity_hash_entries": 19,
+  "raw_and_db_inputs_match": true,
+  "immutable_manifest_and_sums_match": true,
+  "canonical_preflight_rc": 0,
+  "all_shifted_inputs_differ": true,
+  "shifted_acquisition_preflight_rc": 2,
+  "recognized_path": {
+    "run_rc": 0,
+    "judge_rc": 0,
+    "predictor_calls": [
+      [
+        "uma-s-1p1",
+        "cpu",
+        "default"
+      ]
+    ],
+    "calculator_tasks": [
+      "omat"
+    ],
+    "fixture_evaluations": 15,
+    "all_pbc": true,
+    "corrections_off": true,
+    "seal_matches_bytes_consumed": true,
+    "all_rows_match_their_input_sha": true,
+    "source_explicit": true,
+    "probe_dedupes": 2
+  },
+  "no_path_plus_single_decoy": {
+    "run_rc": 0,
+    "judge_rc": 0,
+    "matches_bytes_consumed": false,
+    "matches_unloaded_decoy": true,
+    "fixture_evaluations": 15,
+    "has_loaded_source_marker": false
+  },
+  "no_path_plus_two_candidates": {
+    "run_rc": 2,
+    "fixture_evaluations": 0
+  },
+  "shifted_seal_default_judge_rc": 2,
+  "shifted_seal_alternate_reference_judge_rc": 0,
+  "contradictory_row_sha_with_canonical_manifest_judge_rc": 0,
+  "wrong_task_judge_rc": 2
+}

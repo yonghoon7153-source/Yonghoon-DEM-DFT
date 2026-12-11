@@ -276,6 +276,10 @@ evidenceScope: multi-source-primary
   - 원문: `kb/reviews/codex_FH_reply_li2s_cathode_doping_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **NO-GO**: 30칸 수집·입력 GO, 봉인·Stage 0 보류) · 증거 `kb/reviews/codex_FH_evidence_2026_12_11/` (`SHA256SUMS` 13/13 OK · ZIP `eb0a9e18bf903020…` · 8/8 파일 SHA 일치 · 5/5 반례 스크립트 JSON 바이트 일치 재현) · 처분표 `kb/reviews/claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md` (`⚑ agy 정리`).
   - 원래 FE 반례 12/12 전부 해소 및 `tools/sei/extract_gap.py` (`30d0933b…`) 원본 보존 확인. 신규 지적 P0 4건(`B₀` 재적합 대조 · G0 힘 원자수/단위 · QE 7.4.1 `verbosity='high'` 2중 k표/k경로 · 구조표 필수/`bfgs failed`) + P1 3건(Q6 G0 직접 소비 · 타 트랙 결정 ID/부분 G4/G3 누락 · 예상 ID 필수) + P2 1건(카드 §2 `+U` 문장 폐기 표지) 정리 완료 · `FI`/`FJ` 회신 대기 중.
 
+- **12-11 16:04 KST (`FJ` Codex 2차 재확인 회신 수령 · 반례 5스크립트 독립 재현 일치 · 처분표 작성)**:
+  - 원문: `kb/reviews/codex_FJ_reply_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` (`07ba98dae` / `c82d967d3` · **V1 단독 NO-GO / 전체 sweep+V3b+watcher NO-GO**) · 증거 `kb/reviews/codex_FJ_evidence_2026_12_11/` (`SHA256SUMS` 17/17 OK · ZIP `32bb4bf5c000cfef…` · 5/5 반례 스크립트 재현 일치) · 처분표 `kb/reviews/claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` (`⚑ agy 정리`).
+  - 원래 FG 핵심 결합 반례(R0 3장 초과·V3b 출력 교환·평행이동·두꺼운 셀 V3)는 해제됐으나 신규 P0 3건(V1 미사용 캐시 체크포인트 · 실제 `build` 5면 `dipole_ok` 타입→`preflight` rc 2 · V3b 러너 실패/영수증 미검증) + P1 5건(V1 `--v1_src`/점별 SHA · 재개 캐시 `rigid.jsonl`/이완 쌍 · 후보 소실/`separable` · `PSEUDO_SHA256` 봉인 누락 · 감시기 보류 두꺼운 셀 오표시) + P2 3건 정리 완료 · `FI` 회신 대기 중.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

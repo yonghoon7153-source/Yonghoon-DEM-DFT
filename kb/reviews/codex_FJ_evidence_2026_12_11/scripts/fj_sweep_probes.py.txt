@@ -1,0 +1,256 @@
+"""FJ local targeted synthetic audit. No external calculator, reference-energy output, or job submission."""
+import argparse
+import contextlib
+import copy
+import io
+import json
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+
+def load(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def dump(p, v):
+    p.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+
+
+def refuses(d, call):
+    try:
+        call()
+    except d.Refuse:
+        return True
+    return False
+
+
+def exercise(d, root, facts):
+    cand = Path(d.write_toy_candidates(str(root / "cand")))
+    candidate = load(cand)
+    n_thin = candidate["n_atoms"]
+    real_write = d.write_state
+    cases = ("good_thin", "good_thick", "bad_thick", "bad_ti", "bad_one_boundary",
+             "bad_export", "unconv_open", "unconv_thick", "rigid_resume", "rigid_transplant", "stale_export")
+    for case in cases:
+        out = root / case
+        replay = False
+        donor_mode = False
+        def relax(at, calc, folder, job, meta, **kwargs):
+            opened = meta["stage"] == "⑩"
+            thick = len(at) > n_thin
+            e = int(opened and thick and case != "good_thin")
+            conv = not ((case == "unconv_open" and opened) or
+                        (case == "unconv_thick" and meta["stage"] == "⑫"))
+            return {"E_final_eV": e, "converged_fmax": conv, "steps_taken": 0,
+                    "relaxed_sha256": "fixture"}, at.copy()
+        def check(at):
+            return {"ok": "Cl" not in at.get_chemical_symbols() and
+                    (case != "bad_thick" or len(at) == n_thin)}
+        def sp(at, calc, folder, job):
+            bad = case == "bad_ti" or (case == "bad_one_boundary" and "_W1_" in job)
+            return d.TI_TOL_EV * 2 if bad else 0
+        def write(at, lab, stem, meta):
+            stored = at.copy()
+            if (case == "bad_export" or (case == "stale_export" and replay)) and stem.endswith("_thick_bound"):
+                stored[0].symbol = "Cl"
+            return real_write(stored, lab, stem, meta)
+        def rigid(xs, *args, **kw):
+            return [{"E_eV": -i if donor_mode else 0} for i, _ in enumerate(xs)]
+        class SimulatedInterruption(Exception):
+            pass
+        with contextlib.ExitStack() as stack:
+            for owner, name, mock in [
+                (d, "make_calc_bound", lambda *args: (None, {"calc": "fixture", "model": "donor" if donor_mode else "current"})),
+                (d.U, "single_points", rigid),
+                (d, "relax_job", relax), (d, "_sp", sp),
+                (d, "_d3", lambda *args: (None, "fixture")), (d, "_atm", lambda *args:None),
+                (d, "V3_CHECK_IMPL", check), (d, "EQ4_IMPL", lambda *a:{"ok":True}),
+                (d, "write_state", write),
+            ]:
+                stack.enter_context(patch.object(owner, name, mock))
+            run = lambda: d.sweep(str(cand), str(out), calc_kind="fixture", device="cpu", quiet=True)
+            if case in ("rigid_resume", "rigid_transplant"):
+                with patch.object(d.U, "single_points", side_effect=SimulatedInterruption):
+                    try:
+                        run()
+                    except SimulatedInterruption:
+                        pass
+                rp = out / "rigid.jsonl"
+                assert rp.exists() and not rp.read_bytes()
+                cid = d.cand_list(candidate)[0]["cid"]
+            if case == "rigid_resume":
+                delta = max(d.GAPS) + 1
+                entry = {"cid": cid, "delta_A": delta, "E_eV": -1.0}
+                badfp = {**entry, "exec_fingerprint": "incorrect"}
+                rp.write_text(json.dumps(badfp) + "\n", encoding="utf-8")
+                facts["explicit_wrong_rigid_fingerprint_rejected"] = refuses(d, run)
+                rp.write_text(json.dumps(entry), encoding="utf-8")
+                facts["truncated_rigid_line_rejected"] = refuses(d, run)
+                rp.write_text(json.dumps(entry) + "\n", encoding="utf-8")
+            elif case == "rigid_transplant":
+                donor = root / "other_model"
+                donor_mode = True
+                with patch.object(d, "relax_job", side_effect=SimulatedInterruption):
+                    try:
+                        d.sweep(str(cand), str(donor), calc_kind="fixture", device="cpu", quiet=True)
+                    except SimulatedInterruption:
+                        pass
+                donor_mode = False
+                source_fp = load(donor / "sweep_meta.json")["exec_fingerprint"]
+                target_fp = load(out / "sweep_meta.json")["exec_fingerprint"]
+                assert source_fp != target_fp
+                shutil.copyfile(donor / "rigid.jsonl", rp)
+                stack.enter_context(patch.object(d.U, "single_points", side_effect=AssertionError("unexpected rigid evaluation on transplant")))
+            elif case == "stale_export":
+                with patch.object(d, "_seal", side_effect=SimulatedInterruption):
+                    try:
+                        run()
+                    except SimulatedInterruption:
+                        pass
+                old_main = {k:d._sha(out / "states" / f"toy_W{d.GB_NUM[k]}_main_bound.json") for k in d.B.GBS}
+                assert not (out / "sweep_toy.json").exists()
+                replay = True
+            rc, _ = run()
+            assert rc == 0, case
+        seal = load(out / "sweep_toy.json")
+        if case == "rigid_transplant":
+            clean = load(root / "good_thick" / "sweep_toy.json")
+            facts["foreign_model_producer_file_reused_unchanged_and_changed_gap"] = (
+                d._sha(donor / "rigid.jsonl") == d._sha(out / "rigid.jsonl")
+                and clean["rigid"]["best"][cid]["delta_A"] != seal["rigid"]["best"][cid]["delta_A"]
+                and seal["rigid"]["best"][cid]["delta_A"] in d.GAPS)
+            continue
+        if case == "stale_export":
+            facts["held_resume_leaves_prior_unsealed_main_geometry_on_disk"] = all(
+                seal["v3_inputs"][k]["ready"] is False and seal["v3_inputs"][k]["file"] is None
+                and d._sha(out / "states" / f"toy_W{d.GB_NUM[k]}_main_bound.json") == old_main[k]
+                and f"toy_W{d.GB_NUM[k]}_main_bound.json" not in seal["files_sha256"] for k in d.B.GBS)
+            continue
+        if case == "rigid_resume":
+            fresh = [json.loads(x) for x in (out/"rigid.jsonl").read_text(encoding="utf-8").splitlines()][1:]
+            facts["fresh_rigid_rows_omit_execution_fingerprint"] = bool(fresh) and all("exec_fingerprint" not in r for r in fresh)
+            facts["off_grid_unfingerprinted_cache_row_selected_and_relaxed"] = (
+                seal["rigid"]["best"][cid]["delta_A"] == delta
+                and any(r["cid"] == cid and r["delta_A"] == delta for r in seal["states"]))
+            continue
+        for gb in d.B.GBS:
+            hand = seal["v3_inputs"][gb]
+            result = seal["W"][gb]
+            number = d.GB_NUM[gb]
+            target = out / "states" / f"toy_W{number}_main_bound.json"
+            positive = case in ("good_thin","good_thick") or (case == "bad_one_boundary" and number == 2)
+            held = hand["ready"] is False and hand["file"] is None and not target.exists()
+            if positive:
+                expected = "thin" if case == "good_thin" else "thick"
+                payload = load(target)
+                geom, meta = payload["relaxed_structures"], payload["meta"]
+                assert hand["ready"] is True and hand["main_cell"] == expected
+                assert hand["sha256"] == d._sha(target)
+                assert len(geom["sites"]) == meta["n_atoms"] and meta["c_A"] == geom["lattice"]["matrix"][2][2]
+                assert meta["cell_kind"] == expected and meta["n_layers"] == (candidate["n_layers"] if expected == "thin" else seal["thickness"][hand["sid"]]["n_layers"])
+                assert result["thin_cell_reference_range"]["cell_kind"] == "thin"
+                assert result["cross_plane_comparable"] is False and result["sigma_bar_rel_scope"] == d.SIGMA_BAR_REL_SCOPE
+            else:
+                assert held, (case, number)
+                if case in ("bad_ti", "bad_one_boundary", "unconv_open", "bad_thick"):
+                    assert result["W_sep_uma_J_m2"] is None
+                if case == "bad_thick":
+                    assert result["thick_promotion_blocked"] is True
+                    lines = dict(s.split("=",1) for s in (out / "progress.txt").read_text(encoding="utf-8").splitlines())
+                    assert lines[f"W{number}"] == d.OPEN_YES and lines[f"thick_W{number}"] == "걸림" and lines[f"main_cell_W{number}"] == "—"
+                    facts["held_thick_progress_has_watcher_thick_promotion_inputs"] = True
+                if case in ("bad_ti", "bad_one_boundary"):
+                    assert seal["open"][gb][result["sid"]]["translation_invariance_ok"] is False
+                if case == "bad_export":
+                    assert hand["v3_check"]["ok"] is False
+        facts[case + "_expected_boundary_handoffs_observed"] = True
+    for malformed in (None, False, 1, "true"):
+        rank = ["first","second"]
+        op = {s:{k:True for k in d.B.GBS} for s in rank}
+        valid = {"first": {k:malformed for k in d.B.GBS}, "second":op["second"]}
+        assert all(d.pick_open(rank, op, dict.fromkeys(rank, 0), valid)[k]["sid"] == "second" for k in d.B.GBS)
+    facts["selection_skips_unverified_flags"] = True
+
+
+def cache(d, root, facts):
+    from ase import Atoms
+    from ase.calculators.lj import LennardJones
+    first = Atoms("Ar2", positions=[[1,1,1],[3,1,1]], cell=[7,7,7], pbc=True)
+    second = first.copy()
+    second.positions[1, 1] += 1
+    calc = LennardJones(rc=1.2)
+    def run(at, path, tag, fp="same"):
+        return d.relax_job(at, calc, str(path), tag, {"stage":"fixture"}, quiet=True, exec_fp=fp)
+    dest, donor = root / "dest", root / "donor"
+    with patch.object(d.U, "relax_masked", wraps=d.U.relax_masked) as evaluator:
+        run(first, dest, "A")
+        run(second, donor, "B")
+        r, a = run(first, dest, "A")
+        facts["same_identity_cache_hit"] = evaluator.call_count == 2 and r["job"] == "A"
+        facts["explicit_changed_cache_fingerprint_rejected"] = refuses(d, lambda:run(first, dest, "A", "other"))
+        for f in ("raw_result.json", "relaxed.extxyz"):
+            shutil.copyfile(donor/f, dest/f)
+        r, a = run(first, dest, "A")
+        facts["foreign_relaxation_pair_returned_with_original_init"] = evaluator.call_count == 2 and r["job"] == "B" and abs(a.positions[1,1] - second.positions[1,1]) < 1e-8
+    calc_info = {"calc":"uma", "model":"fixture", "task":"omat","inference_settings":"default",
+                 "checkpoint":{"sha256":"a"*64},"fairchem.core":"one","torch":"one","cuda":"one","device":"cuda"}
+    def fp(info):
+        return d._exec_fingerprint("fixture", "111", info, calc)[0]
+    fp0 = fp(calc_info)
+    facts["checkpoint_digest_change_alters_fingerprint"] = fp0 != fp({**calc_info,"checkpoint":{"sha256":"b"*64}})
+    facts["runtime_version_and_device_changes_all_ignored"] = all(fp0 == fp({**calc_info,k:"other"}) for k in ("fairchem.core","torch","cuda","device"))
+
+
+def preflight(d, root, facts):
+    c = d.toy_candidates()
+    path = root / "candidate_preflight.json"
+    def run(obj, kind="fixture"):
+        dump(path, obj)
+        return d.sweep(str(path), str(root / "noout"), calc_kind=kind, want_sha=d._sha(path), preflight=True, quiet=True)
+    assert run(c) == (0, None)
+    broken = copy.deepcopy(c)
+    broken["area_A2"] *= 2
+    facts["candidate_bad_area_rejected"] = refuses(d, lambda:run(broken))
+    broken = copy.deepcopy(c)
+    broken["sets"][0]["separable_delta0"][d.B.GBS[0]] = "false"
+    facts["candidate_textual_false_rejected"] = refuses(d, lambda:run(broken))
+    pc, ob, n = d._ref_plane_from_comp1("111")
+    h, _ = d.B.assign_heights(ob)
+    terms = d.B.terminations(ob,pc["d"],h=h)
+    canonical = {**c, "plane":"111", "u1":pc["u1"].tolist(),"u2":pc["u2"].tolist(),"s":pc["s"].tolist(),
+                 "d_A":pc["d"], "area_A2":pc["area"],"nd_A":n*pc["d"],"n_layers":n,"n_atoms":2*n*len(ob),
+                 "oriented_bulk":{"symbols":ob.get_chemical_symbols(),"positions":ob.positions.round(8).tolist(),"cell":ob.cell.array.round(10).tolist()},
+                 "sets":[], "terminations":terms}
+    facts["registered_plane_accepts_empty_set_list"] = run(canonical, "uma") == (0,None)
+    prior = next(r for r in c["sets"] if r["translations"])
+    term = terms[0]
+    syms, pos = d.B.make_grain(ob, pc, n, term["z0"],h=h)
+    canonical["sets"] = [{**prior, "term":term["id"],"z0_A":term["z0"],"grain1":{"symbols":syms,"positions":pos.round(6).tolist()},
+                          "translations":[{"i":0,"j":0,"t_A":[0,0,0]}]}]
+    assert run(canonical,"uma") == (0,None)
+    altered = copy.deepcopy(canonical)
+    altered["sets"][0]["translations"][0]["t_A"] = [0,0,1]
+    facts["registered_plane_preflight_accepts_out_of_plane_translation"] = run(altered,"uma") == (0,None)
+    altered = copy.deepcopy(canonical)
+    altered["oriented_bulk"]["positions"][0][0] += 0.1
+    facts["registered_plane_rejects_inconsistent_grain"] = refuses(d,lambda:run(altered,"uma"))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("repo", type=Path)
+    ap.add_argument("--out", required=True, type=Path)
+    args = ap.parse_args()
+    sys.path.insert(0,str(args.repo.resolve() / "tools" / "wad"))
+    import gb_theta_uma as d
+    facts = {}
+    with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        root = Path(tmp)
+        exercise(d, root, facts)
+        cache(d, root, facts)
+        preflight(d, root, facts)
+    assert all(facts.values()), [k for k,v in facts.items() if not v]
+    args.out.write_text(json.dumps({k: bool(v) for k, v in facts.items()}, indent=2) + "\n", encoding="utf-8")
