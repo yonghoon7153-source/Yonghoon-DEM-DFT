@@ -241,6 +241,11 @@ evidenceScope: multi-source-primary
   - 판독 도구 재현 + 공식 G5 재집계 1회: 현재 `build_v5_vasp_package.py` (`90065ed5…`) 로 11-20 `a4` 집계 바이트 일치 확인(`rc 3`) 뒤 `--a5_result` 반영 재집계 → `db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/` (`SHA256SUMS` 3/3 OK · `collect_G5_2026_12_11_a5.json` `5f2042d4…` · **rc 0 · 18/18 완료 · G3 PASS · G4 PASS (`e70` `a5_c1` primary) · G5 PASS · `usage_eligible true`** · 필수 라벨 `G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)` · 기존 11-20 기록 무변경 보존 · W·Δ 값은 원자료 폴더에만).
   - 기록·초안 갱신: `db/properties/wad_aprime_v5_vasp_result_2026_10_15.json` (`⏩_3단계_a5_반송_G5_재집계_2026_12_11`) · `db/properties/wad_a5_vasp_handoff_2026_11_24.json` (`✅_반송_검사_G5_재집계_2026_12_11`) · `db/properties/wad_a5_build_log_2026_11_20.json` (`⑳_반송_검사_G5_재집계_2026_12_11`) · `kb/projects/wad_dem_reply_draft_2026_09_23.md` (`§회신 10` 갱신) · **발송본 `kb/projects/wad_dem_reply_10_send_2026_12_11.md`** (사용자 12-11 발송 지시 · DEM 10차 회신 수령·원문 반입 시 함께 일요일 Claude 인계) · `kb/open_items.md`.
 
+- **12-11 13:20 KST (`W_ad` DEM 10차 회신 수령 · 원문 반입 · 교환 마감)**:
+  - `kb/projects/wad_dem_reply_10_send_2026_12_11.md` (발송본 · 저장소/브랜치 위치 명시 `364e355ca`) 발송 완료 후 DEM 10차 회신 수령 → 원문 그대로 `kb/projects/wad_dem_reply_draft_2026_09_23.md` (`## DEM 10차 회신` · `### 우리 읽기`) 에 반입.
+  - 수용 확인: `LPSCl|흑연` · `LPSCl|Ag` (개정 5 재시도 필수 라벨 셋 포함) · `Ag–C` 정정 두 문장 · 정보 2건(크기 효과 · C–C 두 방법 차) 금지 규약 전원 수용 · DEM 검산(`wad_a5_return_2026-12-10.zip` `0e0f386b…` · `a5_return.tgz` `fb0c4f8d…`) 우리 보관본과 완전 일치 · **SE 쌍 보류(H) 유지 (`D10-1`) · 추가 DFT 요청 없음**.
+  - 메모(추가 회신 불필요): DEM 10차 §4 가 회신 4 §3 을 요약할 때 '계면 쪽 최종 기하 상이' 문구가 줄어들어 있음 → 향후 보류(H) 해제 시 확인하는 메모를 `우리 읽기` 에 기록.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

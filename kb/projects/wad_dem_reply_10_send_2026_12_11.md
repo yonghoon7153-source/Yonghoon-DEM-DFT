@@ -3,7 +3,7 @@ title: "[DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운�
 date: 2026-12-11
 updated: 2026-12-11
 tags: [adhesion, wad, dem-input, reply-send, lpscl, silver, graphite]
-status: 발송 준비 완료 (1저자 2026-12-11 발송 지시 · DEM 10차 회신 대기 · 일요일 Claude 인계 포함)
+status: 발송 완료 · DEM 10차 회신 수령 (2026-12-11 · 라벨 갱신/정정 전원 수용 · SE 쌍 보류(H) 유지 · 추가 요청 없음)
 confidence: medium
 verificationStatus: unverified
 explored: false

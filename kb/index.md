@@ -7,7 +7,7 @@
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
 ## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 497건)
-- 2026-12-11 · `kb/projects/wad_dem_reply_10_send_2026_12_11.md` — [DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운영 기준 충족 · 은 개정 5 라벨 병기) · 크기 효과 · C–C 두 방법 차 · Ag–C 라벨 정정 · 발송 준비 완료 (1저자 2026-12-11 발송 지시 · DEM 1…
+- 2026-12-11 · `kb/projects/wad_dem_reply_10_send_2026_12_11.md` — [DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운영 기준 충족 · 은 개정 5 라벨 병기) · 크기 효과 · C–C 두 방법 차 · Ag–C 라벨 정정 · 발송 완료 · DEM 10차 회신 수령 (2026-12-11 · 라벨…
 - 2026-12-11 · `kb/projects/wad_dem_reply_draft_2026_09_23.md` — DEM 쪽 회신 초안 — Ag–C 점착일 요청: 착수 전 질문 3개 답 · 바뀐 점 · 확인 요청 · 회신 4 발송 완료 (09-25) · DEM 4차 회신 수령 (09-…
 - 2026-12-10 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-09 · `kb/reviews/agy_FF_prompt_dem03_gb_theta_stage2_tools_2026_12_08.md` — FF 프롬프트 — DEM 요청문 03 2 단계 (Σ1 쌍정 DFT 이완) 도구 · R0 탐침 · ibb 잡 블록 반박 — 보낼 곳 = agy (지금) · Codex (사용자가 말할 때 · 같은 글) · θ 는 FG 로 옮김 · 발송 준비 끝 (12-09 · 범위 = 2 단계만 — θ 는 FG) …
@@ -645,7 +645,7 @@
 - `kb/projects/symposium_2026_competitive_analysis.md` — 전지기술 심포지엄 2026 — 경쟁 좌표 분석 (이상욱 / 문장혁)
 - `kb/projects/wad_agc_li_u_stage_blocks_2026_12_01.md` — W_ad Ag–C|Li U 단계 · S0 — 도구와 붙여넣기 블록 (gabia 공존 큐 wad_u · kgy bulk EOS · S0b · B8a 덧붙이기)  (2026-12-02 · 도구 덧붙임 5 판 (결과 전 · W 0 건) · 지금 = kgy 블…)
 - `kb/projects/wad_cc_separation_request_2026_11_30.md` — W_ad — 탄소 두 장 떼기 (C–C W 를 DEM 에) 요청 · 요청자 2차 회신 · DEM 편지 3  (2026-11-30 · 요청자 2차 회신 받음 (11-30) · 원고 대조 끝 · DEM 편…)
-- `kb/projects/wad_dem_reply_10_send_2026_12_11.md` — [DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운영 기준 충족 · 은 개정 5 라벨 병기) · 크기 효과 · C–C 두 방법 차 · Ag–C 라벨 정정  (2026-12-11 · 발송 준비 완료 (1저자 2026-12-11 발송 지시 · DEM 1…)
+- `kb/projects/wad_dem_reply_10_send_2026_12_11.md` — [DFT → DEM] 10차 발송본 — 작은 모델 확인 (흑연·은 운영 기준 충족 · 은 개정 5 라벨 병기) · 크기 효과 · C–C 두 방법 차 · Ag–C 라벨 정정  (2026-12-11 · 발송 완료 · DEM 10차 회신 수령 (2026-12-11 · 라벨…)
 - `kb/projects/wad_dem_reply_4_send_2026_09_25.md` — DEM 회신 4 — 발송본 (부탁 1 잔류 응력 PBE/PBE+D3 · 부탁 2 수용 · 한 기하 뜻 확인 요청 · Ag 격자상수·변형률)  (2026-09-25 · 발송본 — 1저자 발송 (2026-09-25) · 아래 구분선 이후를…)
 - `kb/projects/wad_dem_reply_5_send_2026_09_26.md` — wad_dem_reply_5_send_2026_09_26
 - `kb/projects/wad_dem_reply_9_send_2026_10_06.md` — wad_dem_reply_9_send_2026_10_06
