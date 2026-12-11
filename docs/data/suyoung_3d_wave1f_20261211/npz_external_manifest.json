@@ -1,6 +1,6 @@
 {
   "label": "DEVELOPMENT_DATA_ONLY / WAVE1F_M3_8C_ROUTE_II_LAB20261014",
-  "note": "External .npz state files (8 M3 arms, ~2.14 GB total) are archived locally outside git; SHA-256 hashes verified 8/8 against BRING_BACK.txt, out/SHA256SUMS, and each arm receipt state_npz_sha256.",
+  "note": "External .npz state files (8 M3 arms, 2,238,172,372 B; ~2.24 GB / 2.08 GiB total) are archived locally outside git; SHA-256 hashes verified 8/8 against BRING_BACK.txt, out/SHA256SUMS, and each arm receipt state_npz_sha256.",
   "files": {
     "w1f_m3_mu25_v0025_8c_s101.npz": {
       "bytes": 267045527,
