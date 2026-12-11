@@ -1,0 +1,47 @@
+{
+  "W1F-03": {
+    "status": "CLOSED",
+    "readme_lines": [
+      6,
+      19,
+      20
+    ]
+  },
+  "W1F-04": {
+    "status": "CLOSED",
+    "readme_lines": [
+      19,
+      21
+    ],
+    "qs_max_ke_over_work": 0.000253,
+    "registered_pair_pct": 2.997,
+    "unregistered_pair_pct": 3.233
+  },
+  "W1F-05": {
+    "status": "CLOSED",
+    "readme_line": 78,
+    "end_rigid_proxy": "unreported",
+    "coverage_interface_offset_cv": "unreported",
+    "radius_distribution": "unreported"
+  },
+  "W1F-06": {
+    "status": "CLOSED",
+    "readme_line": 104,
+    "prior_alias_text_files_hits": [
+      23,
+      31
+    ],
+    "prior_alias_filenames": 1,
+    "alias_hits_in_two_edited_documents": 0
+  },
+  "W1F-07": {
+    "status": "CLOSED",
+    "readme_lines": [
+      4,
+      6
+    ],
+    "manifest_note_line": 3,
+    "reference_resolves": true,
+    "size_metadata_bytes": 2238172372
+  }
+}

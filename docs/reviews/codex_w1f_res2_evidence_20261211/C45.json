@@ -1,0 +1,42 @@
+{
+  "C4": "PASS",
+  "checksums_verified": 52,
+  "checksum_self_excluded": true,
+  "manifest_lf_sorted": true,
+  "unchanged_payloads": 50,
+  "changed_payloads": [
+    "README.md",
+    "npz_external_manifest.json"
+  ],
+  "changed_checksum_entries": 2,
+  "raw_tree_files_preserved": 42,
+  "arm_receipts_preserved": 9,
+  "gate_json_preserved": [
+    "eval_w1f_grid_shift.json",
+    "eval_w1f_qs.json",
+    "eval_w1f_seeds.json"
+  ],
+  "diagnostic_json_preserved": [
+    "analyze_state_rgb_12cases.json",
+    "arm0_gpu_bitcheck_vs_w1e.json",
+    "arm8_mu00_and_q2_lid_diag.json",
+    "layer2_coverage_interface_all8.json",
+    "tau2_geom16_all8.json"
+  ],
+  "external_npz_metadata_only": "note",
+  "external_m3_records_preserved": 8,
+  "external_npz_binary_read": false,
+  "previous_coating_paths_unmodified": 448,
+  "locked_producers_preserved": 3,
+  "frozen_evaluator_preserved": 1,
+  "shared_records_preserved": 3,
+  "prior_wave1e_tree_preserved": true,
+  "checker_sha256": "770d8249f3b7862f5efe59112bb3d623a1599d120f59cc5ef31b8a4a7cfb49ec",
+  "checker_status": 0,
+  "checker_output_sha256_lf": "56fea8c9ce9ff2b448d4653898aca7924f7f1d9184fbba0ab609261dbcf983a5",
+  "checker_output_equal_prior": true,
+  "validated_table_rows": 9,
+  "validated_table_cells": 99,
+  "gpu_arm_s": 109663,
+  "elapsed_s": 57327
+}

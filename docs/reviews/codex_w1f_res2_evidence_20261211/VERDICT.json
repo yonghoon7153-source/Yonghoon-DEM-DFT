@@ -1,0 +1,75 @@
+{
+  "request_id": "W1F-RES2-1211",
+  "reviewer": "CODEX",
+  "independence_note": "AGY practice archive and separate local Codex review checkout.",
+  "target_commit": "18af994e1586c72f7e91dea11d2dbfe6d7593e96",
+  "source_commit": "a81419f017bc9675dfbcc121572af1900f9e78ec",
+  "base": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "previous_source": "ecbeedd092058c56158201773ac8a466df81c25b",
+  "correction_commit": "14e54b960656777afffa354c0e2afcbeb025c006",
+  "tree": "415fd99e362a71c3101b09e25e1d1409a1821ae5",
+  "verdict": "GO",
+  "verdict_scope": "Report-inclusive Wave 1F development-data seal",
+  "answers": {
+    "C1": "CLOSED. All four corrected thresholds match the preregistration and frozen evaluator; 8c-to-10c transport threshold is 10%.",
+    "C2": "CLOSED. Stage counts 1 / 13 / 0 agree with eight table rows and prior independent trace evidence.",
+    "C3": "CLOSED 5/5. Single-shift and floor scope, pressure and KE, unreported diagnostic quantities, disclosed alias boundary and valid preregistration path / units all checked.",
+    "C4": "PASS. 52/52 checksums, 50/52 payloads byte-identical, 42 returned files, 3 gate and 5 diagnostic JSON files preserved. Prior readme.py returned 0 with byte-identical LF output.",
+    "C5": "GO. Seven original findings closed."
+  },
+  "findings": {
+    "W1F-01": {
+      "severity": "P1",
+      "status": "CLOSED"
+    },
+    "W1F-02": {
+      "severity": "P1",
+      "status": "CLOSED"
+    },
+    "W1F-03": {
+      "severity": "P2",
+      "status": "CLOSED"
+    },
+    "W1F-04": {
+      "severity": "P2",
+      "status": "CLOSED"
+    },
+    "W1F-05": {
+      "severity": "P2",
+      "status": "CLOSED"
+    },
+    "W1F-06": {
+      "severity": "P2",
+      "status": "CLOSED"
+    },
+    "W1F-07": {
+      "severity": "P3",
+      "status": "CLOSED"
+    }
+  },
+  "new_findings": [],
+  "official_gates": {
+    "qs": {
+      "mechanical": "GO",
+      "transport": "GO"
+    },
+    "grid_shift": {
+      "mechanical": "GO",
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    "seeds": {
+      "mechanical": "GO",
+      "transport": "GO"
+    }
+  },
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "not_verified": [
+    "External M3 NPZ binary reconstruction (8 files, 2238172372 bytes)."
+  ]
+}

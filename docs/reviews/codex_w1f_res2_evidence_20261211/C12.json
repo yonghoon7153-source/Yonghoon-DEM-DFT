@@ -1,0 +1,40 @@
+{
+  "C1": "CLOSED",
+  "threshold_fractions_phi_f_tau": {
+    "qs": [
+      "0.01",
+      "0.05",
+      "0.05"
+    ],
+    "ref": [
+      "0.01",
+      "0.05",
+      "0.1"
+    ],
+    "shift": [
+      "0.005",
+      "0.03",
+      "0.05"
+    ]
+  },
+  "qs_pressure_pair_fraction": "0.10",
+  "grid_gate_result": [
+    "GO",
+    "SCIENTIFIC_HOLD"
+  ],
+  "C2": "CLOSED",
+  "readme_and_prior_counts": {
+    "stage1": 1,
+    "stage2_transient": 13,
+    "stage2_steady": 0
+  },
+  "n_route_arms": 8,
+  "arm8_prior_evidence": [
+    "140100",
+    "140400",
+    "8.28",
+    "0.19002",
+    "0.1983"
+  ],
+  "arm8_latch": 142560
+}
