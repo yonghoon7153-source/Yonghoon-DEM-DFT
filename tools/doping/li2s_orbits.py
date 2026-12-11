@@ -140,6 +140,17 @@ class Cell:
                 best_d2 = np.minimum(v, best_d2)
         return best_v, best_d2
 
+    def mic_vecs_all(self, d):
+        """정수 차벡터 하나 → 최소 이미지 거리² 를 이루는 정수 벡터 전부 (정렬 · 주기경계 동률 포함)."""
+        f = np.asarray(d, float) @ self.Linv
+        f = f - np.rint(f)
+        cands = []
+        for s in itertools.product((-1, 0, 1), repeat=3):
+            c = np.rint((f + np.array(s)) @ self.L).astype(np.int64)
+            cands.append((int((c * c).sum()), tuple(int(x) for x in c)))
+        md2 = min(v for v, _ in cands)
+        return sorted({vec for v, vec in cands if v == md2}), md2
+
     def d2(self, a, B):
         """점 a 와 점들 B 사이 최소 이미지 거리² (정수 · (a/4)² 단위)."""
         return self.mic_vec(np.atleast_2d(B) - np.asarray(a))[1]
@@ -599,27 +610,57 @@ EMBED_BEYOND_OPTIONS = ('vector', 'refuse')
 
 def embed(fam_small, x, v, cell_big, beyond=None):
     """G4: C* 의 국소 배치 (도펀트 둘레 둘째 껍질까지) 를 큰 셀에 그대로 심는다 (최소 이미지 상대 벡터).
-    둘째 껍질 밖 결함은 카드가 안 정했다 — beyond: 'vector' (같은 상대 벡터로 심기) · 'refuse'. 안 주면 OpenDecision."""
+    둘째 껍질 밖 결함은 카드가 안 정했다 — beyond: 'vector' (같은 상대 벡터로 심기) · 'refuse'. 안 주면 OpenDecision.
+    대칭 불변성 (P1-1): 먼저 작은 셀 정규형 (x_c, v_c) 으로 맞춘 뒤, 주기경계 최소 이미지 동률을 결함군 전체에서
+    전개해 (1) 작은 셀 결함쌍 거리² 보존 오차 최소 (2) 큰 셀 정규 궤도 ID 최소로 유일하게 고른다."""
     x, v = fam_small._check(x, v)
+    x_c, v_c = fam_small.canon(x, v)
     cs = fam_small.cell
     lim = fam_small.shell_d2[1]
-    rel_v, d2v = cs.mic_vec(cs.Li[list(v)] - fam_small.p0) if v else (np.zeros((0, 3), int), np.zeros(0, int))
-    rel_x, d2x = cs.mic_vec(cs.S[list(x)] - fam_small.p0) if x else (np.zeros((0, 3), int), np.zeros(0, int))
-    far = [int(v[i]) for i in range(len(v)) if d2v[i] > lim] + [int(x[i]) for i in range(len(x)) if d2x[i] > lim]
+    vx_lists, d2x = zip(*(cs.mic_vecs_all(cs.S[i] - fam_small.p0) for i in x_c)) if x_c else ((), ())
+    vv_lists, d2v = zip(*(cs.mic_vecs_all(cs.Li[i] - fam_small.p0) for i in v_c)) if v_c else ((), ())
+    far = [int(v_c[i]) for i in range(len(v_c)) if d2v[i] > lim] + [int(x_c[i]) for i in range(len(x_c)) if d2x[i] > lim]
     if far:
         if beyond not in EMBED_BEYOND_OPTIONS:
             raise OpenDecision(f'C* 결함 {far} 가 도펀트 둘째 껍질 밖이다 — 카드가 심는 법을 안 정했다 (beyond ∈ {EMBED_BEYOND_OPTIONS})')
         if beyond == 'refuse':
             raise OpenDecision(f'둘째 껍질 밖 결함 {far} — 심지 않는다 (사용자 결정 refuse)')
     fb = Family(cell_big, fam_small.kind, fam_small.k_v, anion=bool(fam_small.k_x))
-    vb = sorted(cell_big.index('8c', fb.p0 + r) for r in rel_v)
-    xb = sorted(cell_big.index('4a', fb.p0 + r) for r in rel_x)
-    near = [i for i in range(len(rel_v)) if d2v[i] <= lim]
+    pts_small = [cs.S[i] for i in x_c] + [cs.Li[i] for i in v_c]
+    d2_pairs_small = [int(cs.d2(pts_small[a], pts_small[b])[0]) for a, b in itertools.combinations(range(len(pts_small)), 2)]
+    all_lists = list(vx_lists) + list(vv_lists)
+    nx = len(x_c)
+    cands = []
+    for comb in itertools.product(*all_lists):
+        xb = [cell_big.index('4a', fb.p0 + np.array(r)) for r in comb[:nx]]
+        vb = [cell_big.index('8c', fb.p0 + np.array(r)) for r in comb[nx:]]
+        if len(set(xb)) != nx or len(set(vb)) != len(v_c) or (fb.kind == '8c' and 0 in vb):
+            continue
+        pts_big = [cell_big.S[i] for i in xb] + [cell_big.Li[i] for i in vb]
+        d2_pairs_big = [int(cell_big.d2(pts_big[a], pts_big[b])[0]) for a, b in itertools.combinations(range(len(pts_big)), 2)]
+        pair_err = sum(abs(a - b) for a, b in zip(d2_pairs_big, d2_pairs_small))
+        canon_big = fb.canon(xb, vb)
+        oid_big = fb.fmt(canon_big)
+        cands.append((pair_err, oid_big, canon_big, tuple(sorted(d2_pairs_big))))
+    if not cands:
+        raise RuntimeError('큰 셀 심기 후보가 비었다 (결함 자리 충돌)')
+    cands.sort(key=lambda t: (t[0], t[1]))
+    pair_err, oid_big, (xb_c, vb_c), pair_sq_big = cands[0]
+    distinct_orbits = sorted({(t[1], t[0], t[3]) for t in cands}, key=lambda u: (u[1], u[0]))
+    near = [i for i in range(len(v_c)) if d2v[i] <= lim]
     if near:
-        d2_new = cell_big.d2(fb.p0, cell_big.Li[[cell_big.index('8c', fb.p0 + rel_v[i]) for i in near]])
-        if sorted(int(t) for t in d2_new) != sorted(int(d2v[i]) for i in near):
+        d2_new = sorted(int(t) for t in cell_big.d2(fb.p0, cell_big.Li[list(vb_c)]))
+        d2_exp = sorted(int(t) for t in d2v)
+        if d2_new[:len(near)] != d2_exp[:len(near)]:
             raise RuntimeError('심은 뒤 도펀트–공공 거리 (둘째 껍질 안) 가 바뀌었다')
-    return fb, tuple(xb), tuple(vb), {'beyond_second_shell': far, 'policy': beyond if far else None}
+    return fb, tuple(xb_c), tuple(vb_c), {
+        'beyond_second_shell': far, 'policy': beyond if far else None,
+        'small_orbit': fam_small.fmt((x_c, v_c)), 'big_orbit': oid_big,
+        'pair_d2_mismatch': pair_err, 'pair_d2_big': list(pair_sq_big),
+        'n_candidate_liftings': len(cands),
+        'distinct_big_orbits': [{'orbit_id': o, 'pair_d2_mismatch': e, 'pair_d2': list(p)} for o, e, p in distinct_orbits],
+        'selection_rule': 'small_canon -> all_mic_cluster_liftings -> min(pair_d2_mismatch, big_orbit_id)',
+    }
 
 
 # ---------------------------------------------------------------- 시험 기준값 (FE 증거 출력)
@@ -800,6 +841,31 @@ def _selftest():
     chk(len(vb) == 3 and not info['beyond_second_shell'], 'G4 심기: 둘째 껍질 안 배치는 그대로 (거리 보존 검사)')
     vfar = tuple(sorted([i for i in range(54) if fz.shell_of[i] == 1][:2] + [int(np.argmax(fz.d2_li))]))
     chk(raises(lambda: embed(fz, (), vfar, c4), OpenDecision), 'G4 음성: 둘째 껍질 밖 결함이 있으면 결정 없이 멈춘다')
+    chk(raises(lambda: embed(fz, (), vfar, c4, beyond='refuse'), OpenDecision), 'G4 음성: beyond=refuse 면 멈춘다')
+    # P1-1: 대칭 동등 3³ 입력 ((1,2,4) vs (12,15,21) 및 군 전체 24 상) → 동일 4³ 궤도 · 동일 공공쌍 거리²
+    emb_a = embed(fz, (), (1, 2, 4), c4, beyond='vector')
+    emb_b = embed(fz, (), (12, 15, 21), c4, beyond='vector')
+    d2_a = sorted(int(c4.d2(c4.Li[i], c4.Li[[j]])[0]) for i, j in itertools.combinations(emb_a[2], 2))
+    d2_b = sorted(int(c4.d2(c4.Li[i], c4.Li[[j]])[0]) for i, j in itertools.combinations(emb_b[2], 2))
+    all24 = set()
+    for g_ in range(len(fz.ops)):
+        img_ = tuple(sorted(int(i) for i in fz.pLi[g_][[1, 2, 4]]))
+        fb_, xb_, vb_, inf_ = embed(fz, (), img_, c4, beyond='vector')
+        d2_ = tuple(sorted(int(c4.d2(c4.Li[i], c4.Li[[j]])[0]) for i, j in itertools.combinations(vb_, 2)))
+        all24.add((fb_.orbit_id(xb_, vb_), vb_, d2_))
+    chk(fz.orbit_id((), (1, 2, 4)) == fz.orbit_id((), (12, 15, 21))
+        and emb_a[0].orbit_id(emb_a[1], emb_a[2]) == emb_b[0].orbit_id(emb_b[1], emb_b[2])
+        and d2_a == d2_b == [8, 24, 32] and len(all24) == 1 and len(emb_a[3]['distinct_big_orbits']) == 2,
+        'G4 P1-1 심기 대칭 불변: (1,2,4) · (12,15,21) 및 24 상 전부 동일 4³ 궤도 (V001.003.005 · 쌍 거리² [8,24,32])')
+    vfar_imgs = {embed(fz, (), tuple(sorted(int(i) for i in fz.pLi[g_][list(vfar)])), c4, beyond='vector')[3]['big_orbit']
+                 for g_ in range(len(fz.ops))}
+    fci_ = Family(cell, '8c', 1, anion=True)
+    x_far = [i for i in range(cell.n_s) if cell.d2(fci_.p0, cell.S[[i]])[0] == 27][0]
+    v_sh5 = [i for i in range(cell.n_li) if fci_.shell_of[i] == 5][0]
+    cui_imgs = {embed(fci_, (int(fci_.pS[g_][x_far]),), (int(fci_.pLi[g_][v_sh5]),), c4, beyond='vector')[3]['big_orbit']
+                for g_ in range(len(fci_.ops))}
+    chk(len(vfar_imgs) == 1 and len(cui_imgs) == 1,
+        'G4 P1-1 심기 대칭 불변: 최원 공공(shell 7) · Cu/I 원거리 음이온+shell 5 도 24 상 전부 동일 4³ 궤도')
     chk(raises(lambda: Family(cell, '4a', 2).grammar_sites(), OpenDecision)
         and raises(lambda: Family(cell, '8c', 1, anion=True).grammar_sites(), OpenDecision),
         '문법 음성: 4a · Cu/I 묶음은 카드에 문법이 없어 멈춘다')

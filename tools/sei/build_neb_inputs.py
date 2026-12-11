@@ -1007,15 +1007,49 @@ NEUTRAL_KDENS = 0.04                  # SEI NEB 기본 (--kdens) — 3×3×3 Li�
 GBRV_NAME = r"_pbe_v[\d.]+\.uspp\."   # GBRV 파일 이름 꼴 (li_pbe_v1.4.uspp.F.UPF) — 판 숫자는 원소마다 다르다
 
 
+def _last_pwscf_segment(txt):
+    """마지막 Program PWSCF 실행 세그먼트만 떼어 낸다 (앞선 실행의 JOB DONE 이 잘린 뒤 실행을 덮는 것을 막는다)."""
+    idx = txt.rfind("Program PWSCF")
+    return txt[idx:] if idx >= 0 else txt
+
+
+def _parse_composition(spec):
+    """목표 조성 (화학식 문자열 예 'Li50ZrS27' 또는 {원소: 양의 정수}) → {원소: 개수}."""
+    if isinstance(spec, dict):
+        if not spec or any(not isinstance(k, str) or not re.match(r"^[A-Z][a-z]?$", k)
+                           or isinstance(v, bool) or not isinstance(v, int) or v <= 0
+                           for k, v in spec.items()):
+            raise ValueError(f"목표 조성 dict 형식이 틀렸다: {spec!r}")
+        return dict(spec)
+    if isinstance(spec, str) and spec.strip():
+        s = spec.strip()
+        parts = re.findall(r"([A-Z][a-z]?)(\d*)", s)
+        if not parts or "".join(e + n for e, n in parts) != s:
+            raise ValueError(f"목표 화학식 형식이 틀렸다: {spec!r}")
+        out = {}
+        for e, n in parts:
+            c = int(n) if n else 1
+            if c <= 0 or e in out:
+                raise ValueError(f"목표 화학식에 중복 원소 또는 0 개수: {spec!r}")
+            out[e] = c
+        return out
+    raise ValueError(f"목표 조성(target_formula) 형식이 틀렸다: {spec!r}")
+
+
 def relaxed_rows(relax_out, symbols):
-    """수렴한 relax.out 의 마지막 좌표 → [[x, y, z], …] (Å). JOB DONE · 'Begin final coordinates' 가 없거나
-    원자 목록 (심볼 열) 이 다르면 ValueError — 미수렴 좌표를 조용히 승계하지 않는다 (build() 의 승계 규칙과 같다)."""
+    """마지막 Program PWSCF 실행에서 수렴한 relax.out 의 최종 좌표 → [[x, y, z], …] (Å).
+    마지막 세그먼트에 Begin final coordinates · End final coordinates · JOB DONE 이 순서대로 다 없거나
+    원자 목록 (심볼 열) 이 다르면 ValueError — 잘린 2차 실행 · 미수렴 좌표를 조용히 승계하지 않는다."""
     txt = open(relax_out, errors="ignore").read()
-    if "JOB DONE" not in txt or "Begin final coordinates" not in txt:
-        raise ValueError(f"{relax_out}: 수렴한 relax 가 아니다 (JOB DONE · Begin final coordinates 없음)")
-    i2 = txt.rfind("Begin final coordinates")
-    e2 = txt.find("End final coordinates", i2)
-    rows = _atomic_rows(txt, i2, e2 if e2 > 0 else None)
+    seg = _last_pwscf_segment(txt)
+    if "maximum number of steps has been reached" in seg.lower():
+        raise ValueError(f"{relax_out}: 마지막 실행이 최대 이온 걸음에 걸렸다 (미수렴)")
+    i2 = seg.rfind("Begin final coordinates")
+    e2 = seg.find("End final coordinates", i2) if i2 >= 0 else -1
+    j2 = seg.find("JOB DONE", e2) if e2 >= 0 else -1
+    if i2 < 0 or e2 < 0 or j2 < 0:
+        raise ValueError(f"{relax_out}: 마지막 실행이 완결된 relax 가 아니다 (Begin/End final coordinates · JOB DONE 누락 또는 순서 오류)")
+    rows = _atomic_rows(seg, i2, e2)
     if not rows or [r[0] for r in rows] != list(symbols):
         raise ValueError(f"{relax_out}: 마지막 좌표의 원자 목록이 입력과 다르다 (또는 angstrom 이 아니다)")
     return [r[1] for r in rows]
@@ -1023,7 +1057,7 @@ def relaxed_rows(relax_out, symbols):
 
 def neutral_cell_inputs(out_dir, prefix, atoms, pool, pseudo_dir, stage, final_atoms=None, kpts=None,
                         kdens=NEUTRAL_KDENS, nstep=100, images=7, path_thr=0.05, pp_name_pattern=GBRV_NAME,
-                        pseudo_dir_run=None):
+                        pseudo_dir_run=None, target_formula=None, orbit_id=None, manifest_sha256=None):
     """중성 셀 QE 입력 한 단계 → {'path', 'nelec', 'nbnd', 'kpts', …} (meta_<stage>.json 도 쓴다).
 
     stage: relax (이온만 · 고정 셀 · tstress) · scf (같은 번짐 · verbosity high — 금속 지킴용 띠) ·
@@ -1043,6 +1077,16 @@ def neutral_cell_inputs(out_dir, prefix, atoms, pool, pseudo_dir, stage, final_a
         raise ValueError(f"stage {stage!r} — 아는 값 {NEUTRAL_STAGES}")
     sym = atoms.get_chemical_symbols()
     els = sorted(set(sym))
+    actual_counts = {e: sym.count(e) for e in els}
+    if target_formula is None:
+        raise ValueError("목표 조성(target_formula)을 명시해야 한다 — 짝수 전자 수만으로 중성 도핑 셀 입력을 쓰지 않는다")
+    target_counts = _parse_composition(target_formula)
+    if actual_counts != target_counts:
+        raise ValueError(f"조성 불일치: 입력 {actual_counts} ≠ 목표 {target_counts} — 짝수 전자여도 목표 조성과 다르면 입력을 쓰지 않는다")
+    if orbit_id is not None and (not isinstance(orbit_id, str) or not orbit_id.strip()):
+        raise ValueError(f"orbit_id 형식이 틀렸다: {orbit_id!r}")
+    if manifest_sha256 is not None and (not isinstance(manifest_sha256, str) or not manifest_sha256.strip()):
+        raise ValueError(f"manifest_sha256 형식이 틀렸다: {manifest_sha256!r}")
     for e in els:
         if e not in pool:
             raise ValueError(f"{e} PP 가 pool 에 없다")
@@ -1087,7 +1131,9 @@ def neutral_cell_inputs(out_dir, prefix, atoms, pool, pseudo_dir, stage, final_a
         return ["ATOMIC_POSITIONS angstrom"] + [f"  {e:3s} %16.10f %16.10f %16.10f" % tuple(r)
                                                 for e, r in zip(at.get_chemical_symbols(), at.positions)]
     meta = {"stage": stage, "prefix": prefix, "nat": len(atoms), "nelec": nelec, "tot_charge": 0.0, "jellium": False,
-            "charged_vacancy": False, "ecut_Ry": [ECUTWFC, ECUTRHO], "kpts": k, "kpts_shift": [0, 0, 0],
+            "charged_vacancy": False, "formula": atoms.get_chemical_formula(), "composition": actual_counts,
+            "target_composition": target_counts, "orbit_id": orbit_id, "manifest_sha256": manifest_sha256,
+            "ecut_Ry": [ECUTWFC, ECUTRHO], "kpts": k, "kpts_shift": [0, 0, 0],
             "pps": {e: pool[e] for e in els}, "z_valence": zv, "pp_name_pattern": pp_name_pattern,
             "card": "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json §11 QE_숫자 · §2 E4",
             "convention": "SEI NEB 절연체 갈래 (build_neb_inputs.build) + 중성 셀"}
@@ -1724,7 +1770,8 @@ def _selftest():
         _syms = ["S"] * 27 + ["Zr"] + ["Li"] * 50
         _pos = _sp + [_lp[0]] + _lp[4:]
         _at = _At(_syms, positions=_pos, cell=_cell, pbc=True)
-        _r = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "relax")
+        _tf_zr = "Li50ZrS27"
+        _r = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "relax", target_formula=_tf_zr)
         _t = open(_r["path"]).read()
         ck("neutral_relax_charge0", ("tot_charge      = 0.0" in _t) and ("tot_charge      = -1" not in _t), True)
         ck("neutral_relax_numbers", all(x in _t for x in ("ecutwfc         = 60.0", "ecutrho         = 480.0",
@@ -1733,72 +1780,92 @@ def _selftest():
                                                            "forc_conv_thr   = 1.0d-3", "tstress         = .true.")), True)
         ck("neutral_relax_k_sei", _r["kpts"], [3, 3, 3])
         ck("neutral_nelec", _r["nelec"], 27 * 6 + 12 + 50 * 3)
-        _n = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "nscf")
+        _n = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "nscf", target_formula=_tf_zr)
         _t = open(_n["path"]).read()
         ck("neutral_nscf_fixed", ("occupations     = 'fixed'" in _t) and ("smearing" not in _t) and ("degauss" not in _t), True)
         ck("neutral_nscf_nbnd", f"nbnd            = {int(324 / 2 * 1.35) + 8}" in _t, True)
         ck("neutral_nscf_k444", ("  4 4 4 0 0 0" in _t) and ("verbosity       = 'high'" in _t) and ("calculation     = 'nscf'" in _t), True)
-        _sc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "scf")
+        _sc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "scf", target_formula=_tf_zr)
         _t = open(_sc["path"]).read()
         ck("neutral_scf_bands_printed", ("verbosity       = 'high'" in _t) and ("smearing        = 'gaussian'" in _t), True)
         _fin = _at.copy()
         _fin.positions[28] = _fin.positions[28] + _np.array([_a / 2, 0, 0])
-        _nb = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin)
+        _nb = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin, target_formula=_tf_zr)
         _t = open(_nb["path"]).read()
         ck("neutral_neb_noci", all(x in _t for x in ("num_of_images   = 7", "path_thr        = 0.05", "CI_scheme       = 'no-CI'",
                                                       "restart_mode    = 'from_scratch'", "opt_scheme      = 'broyden'",
                                                       "tot_charge      = 0.0", "k_max           = 0.3")), True)
         ck_raises("neutral_neb_ci_needs_checkpoint",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin), ValueError)
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin, target_formula=_tf_zr), ValueError)
         open(os.path.join(_nd, "zr", "zr.path"), "w").close()
-        _nc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin)
+        _nc = neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_ci", final_atoms=_fin, target_formula=_tf_zr)
         _t = open(_nc["path"]).read()
         ck("neutral_neb_ci_restart", ("CI_scheme       = 'auto'" in _t) and ("restart_mode    = 'restart'" in _t), True)
-        # 음성: 보상 공공 하나가 빠진 셀 (전자 홀수) · z_valence 없음 · 끝점 같음 · 순서 다름 · 모르는 단계 · GBRV 꼴 아님
+        # 음성: 목표 조성 누락 · 짝수 전자지만 다른 조성 (Li52ZrS27 ≠ Li50ZrS27 · P0-3) · 홀수 전자 · z_valence 없음 · 끝점 같음 · 순서 다름 · 모르는 단계 · GBRV 꼴 아님
+        ck_raises("neutral_missing_target_formula_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "notgt"), "notgt", _at, _pool, _pp, "scf"), ValueError)
+        _wrong_even = _At(["S"] * 27 + ["Zr"] + ["Li"] * 52, positions=_sp + [_lp[0]] + _lp[2:], cell=_cell, pbc=True)
+        ck_raises("neutral_even_wrong_composition_refused",
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "wcomp"), "wcomp", _wrong_even, _pool, _pp, "scf",
+                                              target_formula=_tf_zr), ValueError)
+        ck("neutral_even_wrong_composition_no_file", os.path.exists(os.path.join(_nd, "wcomp", "scf.in")), False)
         _odd = _At(["S"] * 27 + ["Zr"] + ["Li"] * 51, positions=_sp + [_lp[0]] + _lp[3:], cell=_cell, pbc=True)
         ck_raises("neutral_odd_electrons_refused",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "odd"), "odd", _odd, _pool, _pp, "relax"), ValueError)
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "odd"), "odd", _odd, _pool, _pp, "relax", target_formula="Li51ZrS27"), ValueError)
         ck_raises("neutral_missing_zval_refused",
                   lambda: neutral_cell_inputs(os.path.join(_nd, "zv"), "zv", _at, dict(_pool, Zr="zr_pbe_v1.9.uspp.F.UPF"), _pp,
-                                              "relax"), ValueError)
+                                              "relax", target_formula=_tf_zr), ValueError)
         ck_raises("neutral_same_endpoints_refused",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_at.copy()),
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_at.copy(), target_formula=_tf_zr),
                   ValueError)
         _rev = _At(list(reversed(_syms)), positions=list(reversed(_pos)), cell=_cell, pbc=True)
         ck_raises("neutral_order_mismatch_refused",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_rev),
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_rev, target_formula=_tf_zr),
                   ValueError)
-        ck_raises("neutral_unknown_stage", lambda: neutral_cell_inputs(_nd, "x", _at, _pool, _pp, "vc-relax"), ValueError)
+        ck_raises("neutral_unknown_stage", lambda: neutral_cell_inputs(_nd, "x", _at, _pool, _pp, "vc-relax", target_formula=_tf_zr), ValueError)
         ck_raises("neutral_missing_pp_refused",
                   lambda: neutral_cell_inputs(os.path.join(_nd, "np"), "np", _at, {k: v for k, v in _pool.items() if k != "Zr"}, _pp,
-                                              "relax"), ValueError)
+                                              "relax", target_formula=_tf_zr), ValueError)
         ck_raises("neutral_neb_needs_final",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci"), ValueError)
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", target_formula=_tf_zr), ValueError)
         _fc = _fin.copy()
         _fc.set_cell(_cell * 1.01, scale_atoms=False)
         ck_raises("neutral_cell_mismatch_refused",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fc), ValueError)
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fc, target_formula=_tf_zr), ValueError)
         ck_raises("neutral_images_min3",
-                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin, images=2),
+                  lambda: neutral_cell_inputs(os.path.join(_nd, "zr"), "zr", _at, _pool, _pp, "neb_noci", final_atoms=_fin, images=2, target_formula=_tf_zr),
                   ValueError)
         ck_raises("neutral_non_gbrv_name",
                   lambda: neutral_cell_inputs(os.path.join(_nd, "pw"), "pw", _at, dict(_pool, Zr="Zr.pbe-spn-kjpaw.UPF"), _pp,
-                                              "relax"), ValueError)
-        # relaxed_rows — 수렴한 것만 · 원자 목록이 같은 것만
+                                              "relax", target_formula=_tf_zr), ValueError)
+        # relaxed_rows — 마지막 Program PWSCF 세그먼트에서 수렴 · End final coordinates · JOB DONE 순서 모두 확인 (P0-4)
         _ro = os.path.join(_nd, "relax.out")
         with open(_ro, "w") as _fh:
-            _fh.write("Begin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
                       "End final coordinates\n JOB DONE.\n")
         ck("relaxed_rows_ok", relaxed_rows(_ro, ["Li", "S"]), [[0.1, 0.2, 0.3], [1.0, 1.0, 1.0]])
         ck_raises("relaxed_rows_symbols", lambda: relaxed_rows(_ro, ["S", "Li"]), ValueError)
         with open(_ro, "w") as _fh:                  # 마지막 좌표는 찍혔는데 JOB DONE 이 없다 (끝 SCF 중 끊김 · 잘린 파일)
-            _fh.write("Begin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
                       "End final coordinates\n")
         ck_raises("relaxed_rows_no_job_done", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
         with open(_ro, "w") as _fh:                  # nstep 에 걸려 끝났다 (JOB DONE 은 있고 마지막 좌표 블록은 없다)
-            _fh.write("ATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+            _fh.write("Program PWSCF\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
                       "     The maximum number of steps has been reached.\n JOB DONE.\n")
         ck_raises("relaxed_rows_nstep_reached", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
+        with open(_ro, "w") as _fh:                  # P0-4 반례: 앞 실행 JOB DONE 뒤에 끊긴 2차 Program PWSCF (End final coordinates · JOB DONE 없음)
+            _fh.write("prior run\nJOB DONE.\nProgram PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\n")
+        ck_raises("relaxed_rows_truncated_second_run", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
+        with open(_ro, "w") as _fh:                  # P0-4 반례: 완결된 1차 실행 뒤에 좌표 없이 끊긴 2차 Program PWSCF
+            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\n"
+                      "End final coordinates\nJOB DONE.\nProgram PWSCF\niteration # 1\n")
+        ck_raises("relaxed_rows_crashed_second_run_before_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
+        with open(_ro, "w") as _fh:                  # End final coordinates 없이 JOB DONE 만 있는 잘린 블록
+            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nJOB DONE.\n")
+        ck_raises("relaxed_rows_no_end_final_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
+        with open(_ro, "w") as _fh:                  # JOB DONE 이 Begin final coordinates 앞에만 있음
+            _fh.write("Program PWSCF\nJOB DONE.\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nEnd final coordinates\n")
+        ck_raises("relaxed_rows_job_done_before_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
 
     if fails:
         print(f"⛔ selftest 실패 {len(fails)}/{n}")

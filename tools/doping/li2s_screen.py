@@ -47,6 +47,7 @@ import itertools
 import json
 import math
 import os
+import re
 import sys
 from datetime import date
 
@@ -62,6 +63,25 @@ import li2s_orbits as O  # noqa: E402
 CARD_PATH = 'db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json'
 DECISIONS_PATH = 'db/governance/decisions.json'
 DECISION_ID = 'D-2026-12-08-li2s-cathode-doping-screen'
+AMEND1_DECISION_ID = 'D-2026-12-08-li2s-cathode-doping-amend1-open-decisions'
+REQUIRED_DECISION_IDS = (DECISION_ID, AMEND1_DECISION_ID)
+B0_FRAC_TOL = 2e-3
+G0_REL_ENERGY_GROUPS = ('CuI', 'Zr')
+G0_REL_ENERGY_ROLES = {
+    'CuI': (('CuI', 'cstar'), ('CuI', 'second'), ('CuI', 'released')),
+    'Zr': (('8c', 'cstar'), ('8c', 'second'), ('8c', 'released'),
+           ('4b', 'cstar'), ('4b', 'second'), ('4b', 'released')),
+}
+G0_FORWARD_ROLES = (
+    'CuI_cstar', 'CuI_second', 'CuI_released',
+    'Zr8c_cstar', 'Zr8c_second', 'Zr8c_released',
+    'Zr4b_cstar', 'Zr4b_second', 'Zr4b_released',
+    'Se_cstar', 'undoped',
+)
+G0_REVERSE_ROLES = (
+    'E4_Se', 'E4_CuI', 'E4_Zr8c', 'E4_Zr4b',
+    'NEB_Zr_initial', 'NEB_Zr_final', 'NEB_CuI_initial', 'NEB_CuI_final',
+)
 KB_EV = 8.617333262e-5
 GPA_A3_TO_EV = 6.241509e-3            # 1 GPa·Å³ (P²V/B 의 단위)
 EV_A3_TO_GPA = 160.21766208
@@ -165,6 +185,7 @@ OPEN_DECISIONS = (
      {'cstar': 'C* (표지 없는 최저) · 표지 포함 최저는 기록', 'global_min': '표지 포함 전체 최저'}, 'cstar'),
 )
 DECISION_OPTIONS = {d[0]: d[3] for d in OPEN_DECISIONS}
+REQUIRED_OPEN_DECISION_IDS = tuple(d[0] for d in OPEN_DECISIONS)
 
 
 class TypedError(ValueError):
@@ -373,12 +394,66 @@ def manifest_hash(m):
     return hashlib.sha256(_canon_json({k: v for k, v in m.items() if k != 'seal'})).hexdigest()
 
 
-def decision_state(root=ROOT, did=DECISION_ID):
-    d = json.load(open(os.path.join(root, DECISIONS_PATH), encoding='utf-8'))
+def _decision_record(root=ROOT, did=DECISION_ID):
+    try:
+        d = json.load(open(os.path.join(root, DECISIONS_PATH), encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
     for x in d.get('decisions', []):
         if x.get('id') == did:
-            return x.get('decision_state')
+            return x
     return None
+
+
+def decision_state(root=ROOT, did=DECISION_ID):
+    rec = _decision_record(root, did)
+    if rec is None:
+        return None
+    st, ds = rec.get('status'), rec.get('decision_state')
+    if st is not None and ds is not None:
+        return st if st == ds else f'{st}/{ds}'
+    return st or ds
+
+
+def decision_is_active(root=ROOT, did=DECISION_ID):
+    rec = _decision_record(root, did)
+    if rec is None:
+        return False
+    return rec.get('status') == 'active' and rec.get('decision_state') == 'active'
+
+
+def ratified_open_decisions(root=ROOT, did=AMEND1_DECISION_ID):
+    rec = _decision_record(root, did)
+    if rec is None:
+        return None
+    table = None
+    for k, v in rec.items():
+        if (k.startswith('비준_선택') or k == 'ratified_choices') and isinstance(v, dict):
+            table = v
+            break
+    if not isinstance(table, dict):
+        return None
+    out = {}
+    for key, val in table.items():
+        if isinstance(val, dict) and 'choice' in val:
+            out[key] = val['choice']
+        elif isinstance(val, str):
+            out[key] = val
+    return out
+
+
+def verify_owner_decision(rec, expected_choice=None, root=ROOT):
+    """사용자 결정 기록 검증 — 단순 문자열 거부 · decisions.json 의 active 결정 ID 와 결속한다."""
+    if not isinstance(rec, dict):
+        return False, '단순 문자열이 아니라 decision_id 를 담은 사용자 결정 기록 dict 가 필요하다'
+    did = rec.get('decision_id')
+    if not isinstance(did, str) or not did.strip():
+        return False, '사용자 결정 기록에 decision_id 가 없다'
+    if expected_choice is not None and rec.get('choice') != expected_choice:
+        return False, f"사용자 결정 선택 {rec.get('choice')!r} ≠ 기대 {expected_choice!r}"
+    if not decision_is_active(root, did):
+        return False, f'결정 원장에서 {did} 가 active 가 아니다'
+    return True, did
 
 
 def chemsys_list():
@@ -477,13 +552,55 @@ def _empty(v):
 
 
 def manifest_missing(m, root=ROOT):
-    """봉인을 막는 것 전부: 빈 기계 칸 · 안 고른 결정 · 기대 해시와 다른 PP · 카드 파일 바뀜 · 결정 active 아님."""
+    """봉인을 막는 것 전부: 빈 기계 칸 · D01–D16 전 키/비준값 일치 · 활성 결정 2건 · 실행 문턱 THRESH 일치 ·
+    기대 해시와 다른 PP · 카드 파일 바뀜 · B₀ 부피 일정 불일치."""
     miss = [f'빈 칸 {p}' for p in REQUIRED_FIELDS if _empty(_get(m, p))]
-    for d in m.get('open_decisions', []):
+    od = m.get('open_decisions')
+    if not isinstance(od, list):
+        miss.append('open_decisions 가 목록이 아니다')
+        od = []
+    seen_dids, dup_dids, chosen_map = set(), [], {}
+    for d in od:
+        if not isinstance(d, dict) or not d.get('id'):
+            miss.append(f'open_decisions 항목 형식 오류: {d!r}')
+            continue
+        did = d['id']
+        if did in seen_dids:
+            dup_dids.append(did)
+        seen_dids.add(did)
+        chosen_map[did] = d.get('chosen')
         try:
-            need({d['id']: d.get('chosen')}, d['id'])
+            need({did: d.get('chosen')}, did)
         except OpenDecision:
-            miss.append(f"결정 {d['id']} ({d['topic']}) 안 고름")
+            miss.append(f"결정 {did} ({d.get('topic', '')}) 안 고름")
+    if dup_dids:
+        miss.append(f'결정 키 중복: {sorted(set(dup_dids))}')
+    missing_dids = [k for k in REQUIRED_OPEN_DECISION_IDS if k not in seen_dids]
+    if missing_dids:
+        miss.append(f'결정 키 누락 (D01–D16 필수): {missing_dids}')
+    extra_dids = sorted(seen_dids - set(REQUIRED_OPEN_DECISION_IDS))
+    if extra_dids:
+        miss.append(f'알 수 없는 결정 키: {extra_dids}')
+    mt = m.get('thresholds')
+    if not isinstance(mt, dict):
+        miss.append('thresholds 가 dict 가 아니다')
+    else:
+        missing_t = sorted(set(THRESH) - set(mt))
+        extra_t = sorted(set(mt) - set(THRESH))
+        if missing_t:
+            miss.append(f'문턱 키 누락: {missing_t}')
+        if extra_t:
+            miss.append(f'알 수 없는 문턱 키: {extra_t}')
+        for k, (ev, eu) in THRESH.items():
+            if k not in mt:
+                continue
+            entry = mt[k]
+            if (not isinstance(entry, dict) or not _num(entry.get('value'))
+                    or abs(float(entry['value']) - float(ev)) > 1e-12 or entry.get('unit') != eu):
+                miss.append(f'문턱 {k} ({entry}) ≠ 실행 상수 ({ev} {eu})')
+    g0s = m.get('g0_selection') or {}
+    if g0s.get('n_forward') != len(G0_FORWARD_ROLES) or g0s.get('n_reverse') != len(G0_REVERSE_ROLES):
+        miss.append(f"g0_selection ({g0s.get('n_forward')}/{g0s.get('n_reverse')}) ≠ 비준 ({len(G0_FORWARD_ROLES)}/{len(G0_REVERSE_ROLES)})")
     for e, info in (_get(m, 'pseudopotentials.files') or {}).items():
         if info.get('expected_sha256') and info.get('sha256') and info['sha256'] != info['expected_sha256']:
             miss.append(f'PP {e} 해시가 10-09 파일과 다르다')
@@ -498,8 +615,29 @@ def manifest_missing(m, root=ROOT):
             miss.append('카드 파일이 매니페스트를 만든 뒤 바뀌었다')
     except OSError:
         miss.append('카드 파일이 없다')
-    if decision_state(root) != 'active':
-        miss.append(f'{DECISION_ID} 가 active 가 아니다')
+    for did in REQUIRED_DECISION_IDS:
+        if not decision_is_active(root, did):
+            miss.append(f'{did} 가 active 가 아니다')
+    rat = ratified_open_decisions(root)
+    if not isinstance(rat, dict) or any(k not in rat for k in REQUIRED_OPEN_DECISION_IDS):
+        miss.append(f'{AMEND1_DECISION_ID} 에 D01–D16 비준 선택이 다 없다')
+    else:
+        for k in REQUIRED_OPEN_DECISION_IDS:
+            if k in chosen_map and chosen_map[k] is not None and chosen_map[k] != rat[k]:
+                miss.append(f'결정 {k} 선택값 {chosen_map[k]!r} ≠ 비준값 {rat[k]!r}')
+    prim = _get(m, 'host.uma.prim_cell_A')
+    b0_vols = _get(m, 'uma_li2s_B0.volumes_A3')
+    b0_fracs = _get(m, 'uma_li2s_B0.volume_fractions')
+    if not _empty(prim) and not _empty(b0_vols) and not _empty(b0_fracs) and 'D11' in chosen_map:
+        try:
+            exp_fr = b0_fractions({'D11': chosen_map['D11']})
+            v_host = host_prim_volume(prim)
+            check_b0_schedule(b0_vols, v_host, exp_fr)
+            if len(b0_fracs) != len(exp_fr) or any(not _num(x) or abs(float(x) - ef) > B0_FRAC_TOL
+                                                   for x, ef in zip(sorted(b0_fracs), sorted(exp_fr))):
+                miss.append(f"uma_li2s_B0.volume_fractions 가 D11 ({chosen_map['D11']}) 과 다르다")
+        except (OpenDecision, ValueError) as e:
+            miss.append(f'uma_li2s_B0 부피 일정 불일치: {e}')
     return miss
 
 
@@ -574,16 +712,21 @@ def _mic_dist(cellA, d):
     return best
 
 
-def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None):
+def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None, symbols=None):
     """이완 뒤 자리 검사 (카드 §11 '결함마다 최근접 자리 배정 · 변위 > 1.0 Å 또는 배정이 바뀌면 site_reconstructed').
-    원자마다 이상 자리 (8c · 4a · 4b 전부) 중 최근접에 배정하고 결함 집합을 앞뒤로 비교한다 — 도펀트 원자의 자리 ·
-    빈 8c (공공) · 찬 4b (침입) · 빈 4a. 하나라도 바뀌거나 · 한 자리에 원자 둘이 배정되거나 · 도펀트 변위 > 1.0 Å 면 재구성.
-    공공은 '아무도 배정 안 된 8c' 라 원자 전부를 배정한다. 결함 집합을 안 바꾸는 재배정 (같은 종끼리 맞바꿈) 은 세지 않고 기록만.
+    원자마다 이상 자리 (8c · 4a · 4b 전부) 중 최근접에 배정하고 원소별 자리 점유 (Li→8c · S→4a · 도펀트→목표 자리) 와
+    결함 집합 (도펀트 자리 · 빈 8c · 찬 4b · 빈 4a) 을 앞뒤로 비교한다. 호스트 Li↔S 맞바꿈 (안티사이트) ·
+    결함 집합 바뀜 · 한 자리 두 원자 · 도펀트 변위 > 1.0 Å 면 모두 site_reconstructed.
     smap = build_atoms 의 이상 자리표 (원자 순서 그대로) · dopant_atoms = 도펀트 원자 번호 (Cu/I 는 둘 다)."""
     t = THRESH['site_disp'][0] if thr_A is None else thr_A
     pos = np.asarray(positions, float)
     if len(pos) != len(smap):
         raise ValueError(f'원자 수 {len(pos)} ≠ 자리표 {len(smap)}')
+    if symbols is not None and len(symbols) != len(smap):
+        raise ValueError(f'원소 기호 수 {len(symbols)} ≠ 자리표 {len(smap)}')
+    dop_set = {int(d) for d in dopant_atoms}
+    if any(d < 0 or d >= len(pos) for d in dop_set):
+        raise ValueError(f'도펀트 원자 번호 범위 밖: {dopant_atoms}')
     cellA = cell.L * (a_conv / 4.0)
     table = [(k, i) for k in O.KINDS for i in range(len(cell.sub[k]))]
     col = {key: n for n, key in enumerate(table)}
@@ -609,6 +752,18 @@ def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None):
     after = defects(assign)
     reasons = [f'{k}: {before[k]} → {after[k]}' for k in ('dopant_sites', 'empty_8c', 'occupied_4b', 'empty_4a')
                if before[k] != after[k]]
+    # P0-3: 원소별 자리 점유 (호스트 Li 는 8c 만 · 호스트 S 는 4a 만 — Li↔S 안티사이트 검출)
+    sublattice_swaps = [{'atom': i, 'from': list(smap[i]), 'to': list(assign[i])}
+                        for i in range(len(pos)) if i not in dop_set and tuple(smap[i])[0] != assign[i][0]]
+    if sublattice_swaps:
+        reasons.append(f'원소별 자리 부격자 바뀜 (안티사이트): {sublattice_swaps}')
+    species_swaps = []
+    if symbols is not None:
+        orig_sp = {tuple(smap[i]): symbols[i] for i in range(len(smap))}
+        species_swaps = [{'atom': i, 'symbol': symbols[i], 'site': list(assign[i]), 'expected_symbol': orig_sp[assign[i]]}
+                         for i in range(len(pos)) if assign[i] in orig_sp and orig_sp[assign[i]] != symbols[i]]
+        if species_swaps:
+            reasons.append(f'원소 종 불일치 자리 점유: {species_swaps}')
     if after['double']:
         reasons.append(f"한 자리에 원자 둘: {after['double']}")
     dop = {int(i): float(disp[i]) for i in dopant_atoms}
@@ -618,6 +773,7 @@ def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None):
     moved = [{'atom': i, 'from': list(smap[i]), 'to': list(assign[i])} for i in range(len(pos)) if tuple(smap[i]) != assign[i]]
     return {'reconstructed': bool(reasons), 'reasons': reasons, 'before': before, 'after': after,
             'empty_8c_before': before['empty_8c'], 'empty_8c_after': after['empty_8c'], 'reassigned_atoms': moved,
+            'sublattice_swaps': sublattice_swaps, 'species_swaps': species_swaps,
             'dopant_disp_A': dop, 'max_disp_A': float(disp.max()) if len(disp) else None, 'thr_A': t}
 
 
@@ -722,19 +878,51 @@ def e1_record(E_doped, target_counts, phases, n_dop=1, stress_GPa=None, V0_A3=No
 
 
 # ---------------------------------------------------------------- E2
-def pick_cstar(configs):
-    """C* = ok 에너지 (site_reconstructed 아님) 중 최저 · 둘째 (G0 고르기) · 표지 포함 최저도 기록."""
+def pick_cstar(configs, expected_orbits=None):
+    """C* = ok 에너지 (site_reconstructed 아님) 중 최저 · 둘째 (G0 고르기) · 표지 포함 최저도 기록.
+    P0-3: 중복 orbit_id 즉시 거부 · expected_orbits 가 주어지면 누락(missing)과 명시적 재구성 제외(reconstructed)를 구분해 검증."""
+    seen, dups = set(), []
     for c in configs:
+        oid = c.get('orbit_id')
+        if not isinstance(oid, str) or not oid.strip():
+            raise ValueError(f'orbit_id 가 없거나 비었다: {c!r}')
+        if oid in seen:
+            dups.append(oid)
+        seen.add(oid)
         check(c['energy'])
         if c['energy'].get('unit') not in (None, 'eV/cell'):
             raise UnitMismatch('배치 에너지는 eV/cell')
+    if dups:
+        raise ValueError(f'중복 orbit_id 거부: {sorted(set(dups))}')
+    missing_orbits = []
+    if expected_orbits is not None:
+        exp_list = list(expected_orbits)
+        if not exp_list or len(exp_list) != len(set(exp_list)) or any(not isinstance(o, str) or not o.strip() for o in exp_list):
+            raise ValueError('expected_orbits 는 비어 있지 않고 중복 없는 orbit_id 목록이어야 한다')
+        exp_set = set(exp_list)
+        unexpected = sorted(seen - exp_set)
+        if unexpected:
+            raise ValueError(f'열거 목록에 없는 orbit_id: {unexpected[:5]}')
+        missing_orbits = sorted(exp_set - seen)
     use = sorted((c for c in configs if c['energy']['status'] == 'ok'), key=lambda c: (c['energy']['value'], c['orbit_id']))
     allv = sorted((c for c in configs if c['energy']['status'] in ('ok', 'flagged')),
                   key=lambda c: (c['energy']['value'], c['orbit_id']))
-    n_rec = sum(1 for c in configs if 'site_reconstructed' in c['energy'].get('flags', []))
+    rec_orbits = sorted(c['orbit_id'] for c in configs if 'site_reconstructed' in c['energy'].get('flags', []))
+    failed_orbits = sorted(c['orbit_id'] for c in configs if c['energy']['status'] in ('failed', 'undefined'))
+    n_rec = len(rec_orbits)
     out = {'n_configs': len(configs), 'n_ok': len(use), 'n_reconstructed': n_rec,
+           'reconstructed_orbits': rec_orbits, 'failed_orbits': failed_orbits, 'missing_orbits': missing_orbits,
+           'complete': (not missing_orbits) and (not failed_orbits),
            'global_min': allv[0] if allv else None, 'global_min_orbit': allv[0]['orbit_id'] if allv else None,
            'global_min_is_flagged': bool(allv) and allv[0]['energy']['status'] != 'ok'}
+    if missing_orbits:
+        why = f'열거 궤도 누락 ({len(missing_orbits)}개): {missing_orbits[:5]}'
+        out.update({'cstar': None, 'second': None, 'energy': failed(why, 'eV/cell')})
+        return out
+    if failed_orbits:
+        why = f'미완결/실패 궤도 ({len(failed_orbits)}개): {failed_orbits[:5]} — C* 최솟값을 신뢰할 수 없다'
+        out.update({'cstar': None, 'second': None, 'energy': failed(why, 'eV/cell')})
+        return out
     if not use:
         why = 'site_reconstructed 만 남음' if n_rec else 'ok 에너지가 없다'
         out.update({'cstar': None, 'second': None, 'energy': undefined(why, 'eV/cell') if n_rec else failed(why, 'eV/cell')})
@@ -801,10 +989,12 @@ def count_peaks(E):
     return sum(1 for i in range(1, len(runs) - 1) if runs[i] > runs[i - 1] and runs[i] > runs[i + 1])
 
 
-def neb_profile(energies, converged, positions=None, moving=None, cellA=None, near='initial'):
+def neb_profile(energies, converged, positions=None, moving=None, cellA=None, near='initial',
+                symbols=None, moving_symbol=None, expected_endpoints=None, endpoint_tol=0.05):
     """NEB 곡선 (끝점 포함 에너지) → E‡ · KRA = E‡ − ½(E_i + E_f) · 탈출 = E‡ − E(근처) · 포획 = E‡ − E(먼 쪽) (eV).
-    converged 는 꼭 준다 (True · False) — 미수렴 NEB 는 failed (곡선은 기록). '안장점 하나 아님' = 봉우리 ≠ 1 또는
-    구경꾼 (뛰는 원자 밖) 의 처음 상 대비 변위 > 0.8 Å (끝 상 포함 — 두 끝점이 구경꾼에서 0.8 Å 넘게 다르면 그것도 센다)."""
+    converged 는 꼭 준다 (True · False) — 미수렴 NEB 는 failed (곡선은 기록).
+    P0-3: 전 영상 좌표 (positions · moving · cellA) 없이는 ok 장벽을 내지 않는다 (spectator_max_A=None 으로 ok 불가) ·
+    끝점 원자 대응 · 이동 원자 정체성 (변위 ≥ 0.5 Å · 최대 변위 원자) 을 확인한다."""
     if converged not in (True, False):
         raise ValueError('converged 를 True · False 로 준다 (모르면 판독하지 않는다)')
     if near not in ('initial', 'final'):
@@ -815,16 +1005,56 @@ def neb_profile(energies, converged, positions=None, moving=None, cellA=None, ne
     if len(E) < 3 or not all(math.isfinite(x) for x in E) or not converged:
         why = 'NEB 미수렴' if len(E) >= 3 and all(math.isfinite(x) for x in E) else 'NEB 에너지가 없거나 모자란다'
         bad = failed(why, 'eV', curve_eV=[x if math.isfinite(x) else None for x in E])
-        return {'KRA': bad, 'escape': bad, 'capture': bad, 'flags': [], 'reasons': [why]}
+        return {'KRA': bad, 'escape': bad, 'capture': bad, 'spectator_max_A': None, 'flags': [], 'reasons': [why]}
+
+    def _fail_neb(why_msg):
+        bad = failed(why_msg, 'eV', curve_eV=E)
+        return {'KRA': bad, 'escape': bad, 'capture': bad, 'spectator_max_A': None, 'flags': [], 'reasons': [why_msg]}
+
+    if positions is None:
+        return _fail_neb('NEB 전 영상 좌표(positions)가 없다 — 구경꾼 변위 및 끝점 검사 없이 ok 불가')
+    if len(positions) != len(E) or any(p is None for p in positions):
+        return _fail_neb(f'NEB 영상 좌표 누락 (좌표 {len(positions)}개 · 에너지 {len(E)}개 또는 None 포함)')
+    P = [np.asarray(p, float) for p in positions]
+    nat = P[0].shape[0] if P[0].ndim == 2 else 0
+    if nat < 2 or any(p.ndim != 2 or p.shape != (nat, 3) or not np.isfinite(p).all() for p in P):
+        return _fail_neb('NEB 영상 좌표 배열 모양 불일치 (N×3 · N≥2) 또는 비유한 값')
+    if isinstance(moving, bool) or not isinstance(moving, (int, np.integer)) or not (0 <= int(moving) < nat):
+        raise ValueError(f'뛰는 원자 번호 moving={moving!r} 범위 밖 (0..{nat - 1})')
+    moving = int(moving)
+    cell_arr = np.asarray(cellA, float)
+    if cell_arr.shape != (3, 3) or not np.isfinite(cell_arr).all() or abs(float(np.linalg.det(cell_arr))) < 1e-6:
+        raise ValueError('셀 행렬 cellA 가 유효한 3×3 가역 행렬이 아니다')
+    if symbols is not None:
+        if len(symbols) == len(E) and len(symbols) > 0 and isinstance(symbols[0], (list, tuple)):
+            sym0 = list(symbols[0])
+            if len(sym0) != nat or any(list(s) != sym0 for s in symbols):
+                return _fail_neb('NEB 영상 간 원자 목록/순서 불일치')
+        else:
+            sym0 = list(symbols)
+            if len(sym0) != nat:
+                return _fail_neb(f'NEB 원소 기호 수 ({len(sym0)}) ≠ 원자 수 ({nat})')
+        if moving_symbol is not None and sym0[moving] != moving_symbol:
+            return _fail_neb(f'이동 원자({moving}) 원소 {sym0[moving]!r} ≠ 기대 {moving_symbol!r}')
+    if expected_endpoints is not None:
+        p0_ref, p1_ref = np.asarray(expected_endpoints[0], float), np.asarray(expected_endpoints[1], float)
+        if (p0_ref.shape != (nat, 3) or p1_ref.shape != (nat, 3)
+                or float(_mic_dist(cell_arr, P[0] - p0_ref).max()) > endpoint_tol
+                or float(_mic_dist(cell_arr, P[-1] - p1_ref).max()) > endpoint_tol):
+            return _fail_neb('NEB 끝점 좌표가 예상 끝점과 일치하지 않는다')
+    end_disp = _mic_dist(cell_arr, P[-1] - P[0])
+    mv_disp = float(end_disp[moving])
+    idx = [i for i in range(nat) if i != moving]
+    if mv_disp < 0.5:
+        return _fail_neb(f'이동 원자({moving}) 끝점 변위 {mv_disp:.3f} Å < 0.5 Å — 이동 원자 불일치 또는 동일 끝점')
+    max_other_end = float(end_disp[idx].max())
+    if max_other_end >= mv_disp:
+        return _fail_neb(f'구경꾼 끝점 변위 ({max_other_end:.3f} Å) ≥ 지정 이동 원자({moving}) ({mv_disp:.3f} Å) — 끝점 원자 대응 불일치')
     es = max(E)
     ei, ef = E[0], E[-1]
     en, efar = (ei, ef) if near == 'initial' else (ef, ei)
     npk = count_peaks(E)
-    spect = None
-    if positions is not None:
-        P = [np.asarray(p, float) for p in positions]
-        idx = [i for i in range(len(P[0])) if i != moving]
-        spect = max(float(_mic_dist(np.asarray(cellA, float), p[idx] - P[0][idx]).max()) for p in P)
+    spect = max(float(_mic_dist(cell_arr, p[idx] - P[0][idx]).max()) for p in P)
     why = []
     if npk != 1:
         why.append(f'봉우리 {npk} 개')
@@ -833,21 +1063,39 @@ def neb_profile(energies, converged, positions=None, moving=None, cellA=None, ne
     fl = ['안장점 하나 아님'] if why else []
     mk = lambda v: flagged(v, 'eV', fl) if fl else ok(v, 'eV')
     return {'E_saddle_eV': es, 'KRA': mk(es - 0.5 * (ei + ef)), 'escape': mk(es - en), 'capture': mk(es - efar),
-            'n_peaks': npk, 'spectator_max_A': spect, 'asym_eV': abs(ef - ei), 'flags': fl, 'reasons': why}
+            'n_peaks': npk, 'spectator_max_A': spect, 'moving_disp_A': mv_disp, 'asym_eV': abs(ef - ei),
+            'flags': fl, 'reasons': why}
 
 
-def e3_summary(escape_profiles, far_profile, has_first_shell_vacancy, dec):
+def e3_summary(escape_profiles, far_profile, has_first_shell_vacancy, dec, expected_escape_hops=None):
     """요약값 (카드 §2 E3): 근처 = 탈출 장벽의 최소 · 먼 = 먼 경로 KRA · 먼 경로 '비대칭' 은 D05 대로.
-    탈출 홉 하나라도 값이 없으면 최소는 failed · 표지가 있으면 최소에 표지를 합친다 (그 홉의 참값이 최소일 수 있다 — 보수적)."""
+    탈출 홉 하나라도 값이 없으면 최소는 failed · 표지가 있으면 최소에 표지를 합친다 (그 홉의 참값이 최소일 수 있다 — 보수적).
+    P0-3: hop_id 중복 거부 · expected_escape_hops 가 주어지면 탈출 홉 완전성 검증."""
+    missing_hops = []
     if not has_first_shell_vacancy:
         esc = undefined('C* 에 첫 껍질 공공이 없다 — 탈출 항은 빠진다 (기록)', 'eV')
     elif not escape_profiles:
         esc = failed('탈출 홉 NEB 가 없다', 'eV')
     else:
+        hop_ids = [p.get('hop_id') for p in escape_profiles if p.get('hop_id') is not None]
+        if len(hop_ids) != len(set(hop_ids)):
+            raise ValueError('탈출 홉 목록에 중복 hop_id 가 있다')
+        if expected_escape_hops is not None:
+            exp_h = list(expected_escape_hops)
+            if not exp_h or len(exp_h) != len(set(exp_h)):
+                raise ValueError('expected_escape_hops 는 중복 없는 비어 있지 않은 목록이어야 한다')
+            if len(hop_ids) != len(escape_profiles):
+                raise ValueError('expected_escape_hops 검사에는 모든 탈출 프로파일에 hop_id 가 있어야 한다')
+            extra_h = sorted(set(hop_ids) - set(exp_h))
+            if extra_h:
+                raise ValueError(f'예상 열거에 없는 탈출 hop_id: {extra_h}')
+            missing_hops = sorted(set(exp_h) - set(hop_ids))
         vals = [p['escape'] for p in escape_profiles]
         for v in vals:
             check(v)
-        if any(v['status'] in ('failed', 'undefined') for v in vals):
+        if missing_hops:
+            esc = failed(f'예상 탈출 홉 누락 ({len(missing_hops)}건): {missing_hops}', 'eV')
+        elif any(v['status'] in ('failed', 'undefined') for v in vals):
             esc = failed('탈출 홉 중 값이 없는 것이 있다 — 최소를 믿을 수 없다', 'eV')
         else:
             m = min(v['value'] for v in vals)
@@ -856,7 +1104,7 @@ def e3_summary(escape_profiles, far_profile, has_first_shell_vacancy, dec):
     kra = check(far_profile['KRA'])
     if kra['status'] in ('ok', 'flagged') and far_profile['asym_eV'] > THRESH['far_asym'][0]:
         kra = with_flags(kra, '비대칭') if need(dec, 'D05') == 'hold' else with_note(kra, '비대칭')
-    return {'E3_escape_min': esc, 'E3_far_KRA': kra}
+    return {'E3_escape_min': esc, 'E3_far_KRA': kra, 'missing_escape_hops': missing_hops}
 
 
 def e_eff(E2, esc_min, far_kra, escape_present):
@@ -883,20 +1131,175 @@ def hop_line(ea_eV, T_K=300.0):
 
 
 # ---------------------------------------------------------------- E4
-def gap_record(scf_text, nscf_text):
-    """띠틈 (eV): 고정 점유 nscf 의 VBM/CBM 만 · 금속 지킴 = SCF (gaussian 0.005) 고유값으로 띠 겹침을 먼저 본다 ·
-    겹치면 'metallic' 표지 · gap = max(0, CBM − VBM) (음수를 안 낸다)."""
+def _last_pwscf_segment(text):
+    """마지막 Program PWSCF 실행 세그먼트만 반환한다 (앞 실행의 JOB DONE · 밴드가 섞이는 것을 막는다)."""
+    idx = text.rfind('Program PWSCF')
+    return text[idx:] if idx >= 0 else text
+
+
+def _norm_save_dir(path):
+    if not path:
+        return None
+    s = path.strip().rstrip(':').strip().replace('\\', '/').rstrip('/')
+    for suf in ('/charge-density.dat', '/charge-density.hdf5', '/charge-density', '/data-file-schema.xml'):
+        if s.endswith(suf):
+            s = s[:-len(suf)]
+    parts = []
+    for seg in s.split('/'):
+        if seg in ('', '.'):
+            continue
+        if seg == '..' and parts and parts[-1] != '..':
+            parts.pop()
+        else:
+            parts.append(seg)
+    return '/'.join(parts) or '.'
+
+
+def _extract_pwscf_lineage(seg):
+    """마지막 PWSCF 세그먼트에서 구조 · 밀도 계보 정보를 추출한다."""
+    mnat = re.search(r'number of atoms/cell\s*=\s*(\d+)', seg)
+    nat = int(mnat.group(1)) if mnat else None
+    mvol = re.search(r'unit-cell volume\s*=\s*([\d.]+)', seg)
+    vol = float(mvol.group(1)) if mvol else None
+    malat = re.search(r'lattice parameter \(alat\)\s*=\s*([\d.]+)', seg)
+    alat = float(malat.group(1)) if malat else None
+    axes = re.findall(r'a\([123]\)\s*=\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)', seg)
+    sites = re.findall(r'site\s+n\.\s+atom[\s\S]*?(?:\n\s*\n|\Z)', seg)
+    tau = []
+    if sites:
+        tau = re.findall(r'^\s*\d+\s+([A-Z][a-z]?)\s+tau\(\s*\d+\)\s*=\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)',
+                         sites[0], re.M)
+    fp = None
+    if axes or tau:
+        canon = {
+            'nat': nat,
+            'alat': round(alat, 4) if alat is not None else None,
+            'vol': round(vol, 2) if vol is not None else None,
+            'axes': [[round(float(x), 5) for x in row] for row in axes[:3]],
+            'tau': [[el, round(float(x), 5), round(float(y), 5), round(float(z), 5)] for el, x, y, z in tau],
+        }
+        fp = hashlib.sha256(json.dumps(canon, sort_keys=True).encode('utf-8')).hexdigest()
+    save_dirs = re.findall(r'Writing all to output data dir\s+(\S+)', seg)
+    save_dir = _norm_save_dir(save_dirs[-1]) if save_dirs else None
+    read_m = (re.findall(r'The potential is recalculated from file\s*:\s*\n?\s*(\S+)', seg)
+              or re.findall(r'Reading data from directory\s*:\s*\n?\s*(\S+)', seg))
+    read_dir = _norm_save_dir(read_m[-1]) if read_m else None
+    return {'nat': nat, 'vol_bohr3': vol, 'alat_bohr': alat, 'structure_fingerprint': fp,
+            'save_dir': save_dir, 'read_dir': read_dir}
+
+
+def _parse_pwscf_band_blocks(seg):
+    """마지막 PWSCF 세그먼트에서 k 점별 밴드 블록 [(chan, [e...]), …] 을 읽는다."""
+    blocks, lines, i, chan = [], seg.splitlines(), 0, 0
+    while i < len(lines):
+        if 'SPIN DOWN' in lines[i]:
+            chan = 1
+        if 'bands (ev)' in lines[i]:
+            i += 1
+            vals = []
+            while i < len(lines):
+                ln = lines[i].strip()
+                if not ln:
+                    if vals:
+                        break
+                    i += 1
+                    continue
+                try:
+                    vals += [float(x) for x in ln.split()]
+                except ValueError:
+                    break
+                i += 1
+            if vals:
+                blocks.append((chan, vals))
+        else:
+            i += 1
+    return blocks
+
+
+def _validate_pwscf_gap(text, role=None, expected_nk=None, expected_nbnd=None):
+    """P0-4 엄격 PWSCF 출력 검증 뒤 원본 extract_gap.gap_from_text(seg) 를 호출한다 (b2o3 핀 보존)."""
     import extract_gap as XG
+    seg = _last_pwscf_segment(text)
+    if 'JOB DONE' not in seg:
+        raise ValueError('마지막 Program PWSCF 실행에 JOB DONE 이 없다 — 미완결 출력')
+    if re.search(r'convergence NOT achieved', seg):
+        raise ValueError('SCF 미수렴 (convergence NOT achieved)')
+    if re.search(r'Error in routine', seg):
+        raise ValueError('QE 실행 오류 (Error in routine)')
+    is_scf = ('convergence has been achieved' in seg) or ('End of self-consistent calculation' in seg)
+    is_nscf = ('End of band structure calculation' in seg) or ('Band Structure Calculation' in seg)
+    if role == 'scf':
+        if 'convergence has been achieved' not in seg or is_nscf:
+            raise ValueError('SCF 출력이 아니거나 수렴 (convergence has been achieved) 표시가 없다')
+    elif role == 'nscf':
+        if 'End of band structure calculation' not in seg or is_scf:
+            raise ValueError('NSCF 출력이 아니거나 밴드 계산 종료 (End of band structure calculation) 표시가 없다')
+    elif role is not None:
+        raise ValueError(f"모르는 role {role!r} ('scf' 또는 'nscf')")
+    else:
+        if not (is_scf or is_nscf):
+            raise ValueError('계산 완료 표시 (End of band structure / convergence has been achieved) 가 없다')
+    calc_type = 'nscf' if (is_nscf and not is_scf) else ('scf' if (is_scf and not is_nscf) else 'ambiguous')
+    ms = re.search(r'number of Kohn-Sham states\s*=\s*(\d+)', seg)
+    if not ms:
+        raise ValueError('number of Kohn-Sham states (nbnd) 를 못 읽었다')
+    nbnd = int(ms.group(1))
+    if expected_nbnd is not None and nbnd != expected_nbnd:
+        raise ValueError(f'선언된 nbnd {nbnd} ≠ 기대 {expected_nbnd}')
+    mk = re.search(r'number of k points\s*=\s*(\d+)([^\n]*)', seg)
+    if not mk:
+        raise ValueError('number of k points 를 못 읽었다 — 미완결 또는 비정상 출력')
+    nk_declared = int(mk.group(1))
+    if nk_declared <= 0:
+        raise ValueError(f'선언된 k점 수가 양수가 아니다 ({nk_declared})')
+    if expected_nk is not None and nk_declared != expected_nk:
+        raise ValueError(f'선언된 k점 수 {nk_declared} ≠ 기대 {expected_nk}')
+    smearing = ('smearing' in mk.group(2).lower()) or ('the Fermi energy is' in seg)
+    k_header = re.findall(r'^\s*k\(\s*\d+\)\s*=\s*\(', seg, re.M)
+    if k_header and len(k_header) != nk_declared:
+        raise ValueError(f'머리말 k점 목록 {len(k_header)} 개 ≠ 선언된 k점 수 {nk_declared}')
+    spin = 'SPIN UP' in seg
+    blocks = _parse_pwscf_band_blocks(seg)
+    if not blocks:
+        raise ValueError("밴드 블록을 못 찾았다 — 출력에 'bands (ev)' 가 있는지 확인할 것")
+    expected_blocks = (2 * nk_declared) if spin else nk_declared
+    if len(blocks) != expected_blocks:
+        raise ValueError(f'읽은 밴드 k-블록 수 {len(blocks)} ≠ 선언된 k점 블록 수 {expected_blocks} — 잘린 출력')
+    bad_len = [(idx_, len(e)) for idx_, (_, e) in enumerate(blocks) if len(e) != nbnd]
+    if bad_len:
+        raise ValueError(f'밴드 수 불일치 (k-블록 {bad_len[:3]} · 선언 nbnd={nbnd}) — 잘린 밴드 블록')
+    res = XG.gap_from_text(seg)
+    res.update({'nk_declared': nk_declared, 'calc_type': calc_type, 'smearing': smearing, **_extract_pwscf_lineage(seg)})
+    return res
+
+
+def gap_record(scf_text, nscf_text, expected_nk_nscf=None, expected_nbnd_nscf=None):
+    """띠틈 (eV): 고정 점유 nscf 의 VBM/CBM 만 · 금속 지킴 = SCF (gaussian 0.005) 고유값으로 띠 겹침을 먼저 본다 ·
+    겹치면 'metallic' 표지 · gap = max(0, CBM − VBM) (음수를 안 낸다).
+    P0-4: 마지막 Program PWSCF · JOB DONE · SCF 수렴 · NSCF 고정점유 완결 · k-블록/밴드 수 · SCF↔NSCF 구조/밀도 계보 검증."""
     try:
-        gs = XG.gap_from_text(scf_text)
-        gn = XG.gap_from_text(nscf_text)
+        gs = _validate_pwscf_gap(scf_text, role='scf')
+        gn = _validate_pwscf_gap(nscf_text, role='nscf', expected_nk=expected_nk_nscf, expected_nbnd=expected_nbnd_nscf)
     except ValueError as e:
         return failed(f'띠 읽기 실패: {e}', 'eV')
     if gn['verdict'].startswith('⛔'):
         return failed(f"nscf 판독 무효: {gn['verdict']}", 'eV')
+    if gn.get('smearing'):
+        return failed('nscf 가 고정 점유 (fixed) 가 아니라 smearing 출력이다', 'eV')
+    if abs(gs['nelec'] - gn['nelec']) > 1e-6:
+        return failed(f"SCF↔NSCF 전자 수 불일치 ({gs['nelec']} 대 {gn['nelec']})", 'eV')
+    if gs.get('nat') is None or gn.get('nat') is None or gs['nat'] != gn['nat']:
+        return failed(f"SCF↔NSCF 원자 수 계보 누락 또는 불일치 ({gs.get('nat')} 대 {gn.get('nat')})", 'eV')
+    if gs.get('vol_bohr3') is None or gn.get('vol_bohr3') is None or abs(gs['vol_bohr3'] - gn['vol_bohr3']) > 1e-2:
+        return failed(f"SCF↔NSCF 셀 부피 계보 누락 또는 불일치 ({gs.get('vol_bohr3')} 대 {gn.get('vol_bohr3')})", 'eV')
+    if (gs.get('structure_fingerprint') or gn.get('structure_fingerprint')) and (
+            gs.get('structure_fingerprint') != gn.get('structure_fingerprint')):
+        return failed('SCF↔NSCF 구조 지문 (격자/원자 좌표) 불일치', 'eV')
+    if not gs.get('save_dir') or not gn.get('read_dir') or gs['save_dir'] != gn['read_dir']:
+        return failed(f"SCF↔NSCF 밀도 저장 계보 누락 또는 불일치 (SCF={gs.get('save_dir')!r} · NSCF={gn.get('read_dir')!r})", 'eV')
     metal = gs['gap'] <= 0 or gn['gap'] <= 0
     meta = {'vbm_eV': gn['vbm'], 'cbm_eV': gn['cbm'], 'raw_cbm_minus_vbm_eV': gn['gap'], 'scf_cbm_minus_vbm_eV': gs['gap'],
-            'nk_nscf': gn['nk']}
+            'nk_nscf': gn['nk'], 'nk_scf': gs['nk'], 'nbnd_nscf': gn['nbnd'], 'lineage_dir': gn['read_dir']}
     g = max(0.0, gn['gap'])
     return flagged(g, 'eV', ['metallic'], **meta) if metal else ok(g, 'eV', **meta)
 
@@ -930,98 +1333,199 @@ def force_rmse(F1, F2, idx=None, norm='vector'):
 
 
 def gate_g0(inp, dec):
-    """G0 (UMA ↔ DFT · 카드 §4) ①–⑥ — 하나라도 못 넘거나 값이 없으면 불통과 (멈춤 → 사용자 결정)."""
+    """G0 (UMA ↔ DFT · 카드 §4) ①–⑥ — 하나라도 못 넘거나 값이 없으면 불통과 (멈춤 → 사용자 결정).
+    P0-1: CuI · Zr 두 묶음 필수 · UMA/DFT 양쪽 단위 명시 검증 · D07 앞방향 11 + 역방향 8 역할 완전성 ·
+    기하 해시 · 국소 원자 정합성 및 정당한 역할 공유 시 중복 제거 분모 기록."""
     d06 = need(dec, 'D06')
     fdef = need(dec, 'D07')
     need(dec, 'D08')
     crit = {}
+    energy_gh_by_fwd_role = {}
 
     def put(k, passed, **info):
         crit[k] = dict(info, passed=passed)
     # ① 상대 에너지 MAE
     errs, per = [], {}
     try:
-        refs_used = {}
-        for g, mem in inp['rel_energy_groups'].items():
-            if not _all_ok([v for m in mem for v in (m['uma'], m['dft'])]) or any(m['uma']['unit'] != 'eV/cell' for m in mem):
-                raise KeyError(f'{g}: 값이 전부 ok · eV/cell 이어야')
+        groups = inp['rel_energy_groups']
+        if not isinstance(groups, dict):
+            raise KeyError('rel_energy_groups 가 dict 가 아니다')
+        missing_g = [g for g in G0_REL_ENERGY_GROUPS if g not in groups]
+        extra_g = sorted(set(groups) - set(G0_REL_ENERGY_GROUPS))
+        if missing_g or extra_g:
+            raise KeyError(f'상대 에너지 필수 묶음 불일치 (누락 {missing_g} · 미지정 {extra_g}; CuI · Zr 둘 다 필수)')
+        refs_used, n_roles_per, n_uniq_per, n_comp_per, shared_e = {}, {}, {}, {}, {}
+        for g in groups:
+            mem = groups[g]
+            if not isinstance(mem, list) or not mem:
+                raise KeyError(f'{g}: 배치 목록이 비었다')
+            for m in mem:
+                u, d = m['uma'], m['dft']
+                if not _all_ok([u, d]):
+                    raise KeyError(f'{g}: UMA/DFT 값이 전부 ok 이어야')
+                if u.get('unit') != 'eV/cell' or d.get('unit') != 'eV/cell':
+                    raise KeyError(f"{g}: UMA/DFT 에너지 단위가 둘 다 eV/cell 이어야 (받음 {u.get('unit')!r} · {d.get('unit')!r})")
+                if m.get('role') not in ('cstar', 'second', 'released'):
+                    raise KeyError(f"{g}: role (cstar · second · released) 이 없거나 틀렸다")
+                gh = m.get('geometry_hash')
+                if not isinstance(gh, str) or not gh.strip():
+                    raise KeyError(f"{g}: geometry_hash 가 없다 ({m.get('label')})")
+            exp_slots = set(G0_REL_ENERGY_ROLES[g])
+            slots = [(m.get('state'), m.get('role')) for m in mem]
+            if len(slots) != len(set(slots)) or set(slots) != exp_slots:
+                raise KeyError(f'{g}: 필수 (state, role) 불일치 (기대 {sorted(exp_slots)} · 받음 {sorted(slots)})')
+            by_gh = {}
+            for m in mem:
+                gh = m['geometry_hash']
+                if gh in by_gh:
+                    prev = by_gh[gh][0]
+                    if (abs(prev['uma']['value'] - m['uma']['value']) > 1e-9
+                            or abs(prev['dft']['value'] - m['dft']['value']) > 1e-9):
+                        raise KeyError(f'{g}: 같은 geometry_hash ({gh}) 에 서로 다른 에너지가 들어왔다')
+                by_gh.setdefault(gh, []).append(m)
+                fwd_role = f"{'CuI' if g == 'CuI' else 'Zr' + m['state']}_{m['role']}"
+                energy_gh_by_fwd_role[fwd_role] = gh
             cs = [m for m in mem if m.get('role') == 'cstar']
-            if not cs or any(m.get('role') not in ('cstar', 'second', 'released') for m in mem):
-                raise KeyError(f"{g}: role (cstar · second · released) 이 없거나 틀렸다")
             r = min(cs, key=lambda m: (m['uma']['value'], m.get('label', '')))       # 묶음의 UMA C* (Zr 은 8c · 4b C* 중 낮은 쪽)
             refs_used[g] = r.get('label')
-            e = [abs((m['uma']['value'] - r['uma']['value']) - (m['dft']['value'] - r['dft']['value'])) for m in mem if m is not r]
+            uniq_other = [ms[0] for gh, ms in by_gh.items() if gh != r['geometry_hash']]
+            e = [abs((m['uma']['value'] - r['uma']['value']) - (m['dft']['value'] - r['dft']['value'])) for m in uniq_other]
             if not e:
-                raise KeyError(f'{g}: 비교할 배치가 없다')
+                raise KeyError(f'{g}: 기준과 다른 비교 배치가 없다')
             e = e + ([0.0] if d06['ref'] == 'include' else [])
             per[g] = sum(e) / len(e)
             errs += e
+            n_roles_per[g] = len(mem)
+            n_uniq_per[g] = len(by_gh)
+            n_comp_per[g] = len(e)
+            shared_e[g] = {gh: [f"{m['state']}:{m['role']}" for m in ms] for gh, ms in by_gh.items() if len(ms) > 1}
         t = THRESH['G0_1_rel_mae'][0]
         ok1 = (sum(errs) / len(errs) <= t) if d06['group'] == 'pooled' else all(v <= t for v in per.values())
-        put('1', ok1, mae_pooled=sum(errs) / len(errs), mae_per_group=per, how=d06, reference=refs_used)
-    except (KeyError, TypeError) as e:
+        put('1', ok1, mae_pooled=sum(errs) / len(errs), mae_per_group=per, how=d06, reference=refs_used,
+            n_roles=n_roles_per, n_unique_geometries=n_uniq_per, n_comparisons=n_comp_per, shared_geometries=shared_e)
+    except (KeyError, TypeError, TypedError) as e:
         put('1', None, why=str(e))
     # ② 힘
     try:
-        rows = [f for f in inp['forces'] if fdef['structures'] == 'forward+reverse' or f['set'] == 'forward']
+        all_f = inp['forces']
+        if not isinstance(all_f, list) or not all_f:
+            raise KeyError('힘 구조 목록이 비었다')
+        if any(not isinstance(f, dict) or f.get('set') not in ('forward', 'reverse') for f in all_f):
+            raise KeyError("힘 구조 set 은 'forward' 또는 'reverse' 이어야 한다")
+        rows = [f for f in all_f if fdef['structures'] == 'forward+reverse' or f['set'] == 'forward']
         if not rows or any(f.get('local_mode') != fdef['local'] for f in rows):
             raise KeyError(f"힘 구조가 없거나 국소 집합이 D07 local={fdef['local']} 로 안 만들어졌다")
-        if fdef['structures'] == 'forward+reverse' and not any(f['set'] == 'reverse' for f in rows):
-            raise KeyError('역방향 구조가 없다')
+        req_keys = {('forward', r) for r in G0_FORWARD_ROLES}
+        if fdef['structures'] == 'forward+reverse':
+            req_keys |= {('reverse', r) for r in G0_REVERSE_ROLES}
+        seen_keys = []
+        by_gh = {}
+        for f in rows:
+            role = f.get('role')
+            gh = f.get('geometry_hash')
+            if not isinstance(role, str) or not role.strip():
+                raise KeyError(f"힘 구조 role 이 없다 ({f.get('label')})")
+            if not isinstance(gh, str) or not gh.strip():
+                raise KeyError(f"힘 구조 geometry_hash 가 없다 ({f.get('set')}:{role})")
+            for hk in ('geometry_hash_uma', 'geometry_hash_dft'):
+                if hk in f and f[hk] != gh:
+                    raise KeyError(f"{f['set']}:{role}: {hk} ({f[hk]}) ≠ geometry_hash ({gh}) — 동일 기하 수직 비교 아님")
+            for uk in ('unit', 'unit_uma', 'unit_dft'):
+                if uk in f and f[uk] != 'eV/Å':
+                    raise KeyError(f"{f['set']}:{role}: 힘 단위 {uk}={f[uk]!r} ≠ 'eV/Å'")
+            Fu = np.asarray(f['F_uma'], float)
+            Fd = np.asarray(f['F_dft'], float)
+            if Fu.shape != Fd.shape or Fu.ndim != 2 or Fu.shape[1] != 3 or Fu.shape[0] == 0:
+                raise ValueError(f"{f['set']}:{role}: 힘 배열 모양 오류 ({Fu.shape} 대 {Fd.shape})")
+            if not (np.isfinite(Fu).all() and np.isfinite(Fd).all()):
+                raise ValueError(f"{f['set']}:{role}: 힘에 비유한 값")
+            li = f['local_idx']
+            if (not isinstance(li, (list, tuple))
+                    or any(isinstance(i, bool) or not isinstance(i, (int, np.integer)) or not (0 <= int(i) < Fu.shape[0]) for i in li)
+                    or len(li) != len(set(li))):
+                raise ValueError(f"{f['set']}:{role}: local_idx 형식/범위/중복 오류")
+            if role == 'undoped':
+                if len(li) != 0:
+                    raise ValueError('undoped 구조의 local_idx 는 비어 있어야 한다')
+            elif len(li) == 0:
+                raise ValueError(f"{f['set']}:{role}: 결함 구조의 local_idx 가 비어 있다")
+            if f['set'] == 'forward' and role in energy_gh_by_fwd_role and energy_gh_by_fwd_role[role] != gh:
+                raise KeyError(f"forward:{role}: 힘 geometry_hash ({gh}) ≠ 상대 에너지 geometry_hash ({energy_gh_by_fwd_role[role]})")
+            seen_keys.append((f['set'], role))
+            if gh in by_gh:
+                prev = by_gh[gh][0]
+                if (sorted(int(i) for i in prev['local_idx']) != sorted(int(i) for i in li)
+                        or np.asarray(prev['F_uma'], float).shape != Fu.shape
+                        or not np.allclose(prev['F_uma'], Fu, atol=1e-12, rtol=0)
+                        or not np.allclose(prev['F_dft'], Fd, atol=1e-12, rtol=0)):
+                    raise ValueError(f"같은 geometry_hash ({gh}) 를 공유하는 역할의 힘 또는 local_idx 가 어긋난다")
+            by_gh.setdefault(gh, []).append(f)
+        if len(seen_keys) != len(set(seen_keys)):
+            raise KeyError('힘 표본에 중복 (set, role) 이 있다')
+        if set(seen_keys) != req_keys:
+            miss_k = sorted(req_keys - set(seen_keys))
+            extra_k = sorted(set(seen_keys) - req_keys)
+            raise KeyError(f'D07 힘 표본 역할 불일치 — 누락 {len(miss_k)}건 ({miss_k[:4]}) · 미지정 {len(extra_k)}건 ({extra_k[:4]})')
+        uniq_rows = [grp[0] for grp in by_gh.values()]
+        shared_f = {gh: [f"{r['set']}:{r['role']}" for r in grp] for gh, grp in by_gh.items() if len(grp) > 1}
         tg, tl = THRESH['G0_2_force_global'][0], THRESH['G0_2_force_local'][0]
-        with_local = [f for f in rows if len(f['local_idx'])]                       # 무도핑 셀은 국소 집합이 비었다 (전역만)
+        with_local = [f for f in uniq_rows if len(f['local_idx'])]                       # 무도핑 셀은 국소 집합이 비었다 (전역만)
         if not with_local:
             raise KeyError('국소 집합이 있는 구조가 없다')
+        n_fwd = sum(1 for s_, _ in seen_keys if s_ == 'forward')
+        n_rev = sum(1 for s_, _ in seen_keys if s_ == 'reverse')
         if fdef['aggregate'] == 'per_structure':
-            g = [force_rmse(f['F_uma'], f['F_dft'], None, fdef['norm']) for f in rows]
+            g = [force_rmse(f['F_uma'], f['F_dft'], None, fdef['norm']) for f in uniq_rows]
             lo = [force_rmse(f['F_uma'], f['F_dft'], f['local_idx'], fdef['norm']) for f in with_local]
             ok2 = max(g) <= tg and max(lo) <= tl
-            put('2', ok2, rmse_global_max=max(g), rmse_local_max=max(lo), n_structures=len(rows),
-                n_local=len(with_local))
+            put('2', ok2, rmse_global_max=max(g), rmse_local_max=max(lo), n_structures=len(uniq_rows),
+                n_local=len(with_local), n_roles=len(rows), n_forward_roles=n_fwd, n_reverse_roles=n_rev,
+                shared_geometries=shared_f)
         else:
-            Fu = np.vstack([np.asarray(f['F_uma'], float) for f in rows])
-            Fd = np.vstack([np.asarray(f['F_dft'], float) for f in rows])
+            Fu = np.vstack([np.asarray(f['F_uma'], float) for f in uniq_rows])
+            Fd = np.vstack([np.asarray(f['F_dft'], float) for f in uniq_rows])
             off, li = 0, []
-            for f in rows:
-                if len(np.asarray(f['F_uma'])) != len(np.asarray(f['F_dft'])):
-                    raise ValueError(f"{f.get('label')}: 힘 배열 길이가 다르다")
-                li += [off + i for i in f['local_idx']]
+            for f in uniq_rows:
+                li += [off + int(i) for i in f['local_idx']]
                 off += len(f['F_uma'])
             g, lo = force_rmse(Fu, Fd, None, fdef['norm']), force_rmse(Fu, Fd, li, fdef['norm'])
-            put('2', g <= tg and lo <= tl, rmse_global=g, rmse_local=lo, n_structures=len(rows))
+            put('2', g <= tg and lo <= tl, rmse_global=g, rmse_local=lo, n_structures=len(uniq_rows),
+                n_local=len(with_local), n_roles=len(rows), n_forward_roles=n_fwd, n_reverse_roles=n_rev,
+                shared_geometries=shared_f)
     except (KeyError, TypeError, ValueError) as e:
         put('2', None, why=str(e))
     # ③ Zr 8c 대 4b 부호
     try:
         z = inp['zr_8c_minus_4b']
-        if not _all_ok([z['uma'], z['dft']]):
-            raise KeyError('값이 ok 아님')
+        if not _all_ok([z['uma'], z['dft']]) or z['uma'].get('unit') != 'eV/cell' or z['dft'].get('unit') != 'eV/cell':
+            raise KeyError('Zr 8c−4b 값이 전부 ok · eV/cell 이어야')
         if abs(z['dft']['value']) >= THRESH['G0_3_sign_min'][0]:
             put('3', math.copysign(1, z['uma']['value']) == math.copysign(1, z['dft']['value']), tested=True)
         else:
             put('3', True, tested=False, why='|ΔE_DFT| < 0.10 — 시험 안 함')
-    except (KeyError, TypeError) as e:
+    except (KeyError, TypeError, TypedError) as e:
         put('3', None, why=str(e))
     # ④ E2
     try:
         rows4 = {}
         for k in ('CuI', 'Zr8c', 'Zr4b'):
             u, d = inp['E2'][k]['uma'], inp['E2'][k]['dft']
-            if not _all_ok([u, d]):
-                raise KeyError(f'{k} E2 값이 ok 아님')
+            if not _all_ok([u, d]) or u.get('unit') != 'eV' or d.get('unit') != 'eV':
+                raise KeyError(f'{k} E2 값이 ok · eV 아님')
             good = abs(u['value'] - d['value']) <= THRESH['G0_4_E2_abs'][0]
             if abs(d['value']) >= THRESH['G0_4_sign_min'][0]:
                 good = good and math.copysign(1, u['value']) == math.copysign(1, d['value'])
             rows4[k] = good
         put('4', all(rows4.values()), per=rows4)
-    except (KeyError, TypeError) as e:
+    except (KeyError, TypeError, TypedError) as e:
         put('4', None, why=str(e))
     # ⑤ E1_raw
     try:
         keys = ('Se', 'CuI', 'Zr8c', 'Zr4b')
         vals = {k: (inp['E1_raw'][k]['uma'], inp['E1_raw'][k]['dft']) for k in keys}
-        if not _all_ok([v for p in vals.values() for v in p]):
-            raise KeyError('E1_raw 값이 ok 아님')
+        if (not _all_ok([v for p in vals.values() for v in p])
+                or any(u.get('unit') != 'eV/cluster' or d.get('unit') != 'eV/cluster' for u, d in vals.values())):
+            raise KeyError('E1_raw 값이 ok · eV/cluster 아님')
         absok = all(abs(u['value'] - d['value']) <= THRESH['G0_5_E1_abs'][0] for u, d in vals.values())
         du = [vals[k][0]['value'] for k in keys]
         dd = [vals[k][1]['value'] for k in keys]
@@ -1030,18 +1534,18 @@ def gate_g0(inp, dec):
         else:
             order = sorted(keys, key=lambda k: vals[k][0]['value']) == sorted(keys, key=lambda k: vals[k][1]['value'])
             put('5', absok and order, abs_ok=absok, order_ok=order)
-    except (KeyError, TypeError) as e:
+    except (KeyError, TypeError, TypedError) as e:
         put('5', None, why=str(e))
     # ⑥ E3 탈출
     try:
         rows6 = {}
         for k in ('Zr', 'CuI'):
             u, d = inp['E3_escape'][k]['uma'], inp['E3_escape'][k]['dft']
-            if not _all_ok([u, d]):
-                raise KeyError(f'{k} 탈출 장벽이 ok 아님 (C* 에 첫 껍질 공공이 없으면 ⑥ 을 못 본다 → 멈춤)')
+            if not _all_ok([u, d]) or u.get('unit') != 'eV' or d.get('unit') != 'eV':
+                raise KeyError(f'{k} 탈출 장벽이 ok · eV 아님 (C* 에 첫 껍질 공공이 없으면 ⑥ 을 못 본다 → 멈춤)')
             rows6[k] = abs(u['value'] - d['value']) <= THRESH['G0_6_E3_abs'][0]
         put('6', all(rows6.values()), per=rows6)
-    except (KeyError, TypeError) as e:
+    except (KeyError, TypeError, TypedError) as e:
         put('6', None, why=str(e))
     passed = all(c['passed'] is True for c in crit.values()) and len(crit) == 6
     return {'pass': passed, 'criteria': crit,
@@ -1084,11 +1588,14 @@ def g1_ionic_record(esc_min, far_kra, E2):
     return {'escape_minus_far_eV': d, 'verdict': v, 'E2': E2, 'auto_close': False}
 
 
-def stage1_allowed(g1, user_choice=None):
+def stage1_allowed(g1, user_choice=None, root=ROOT):
     if g1.get('state') == 'pass':
         return True
-    if g1.get('state') == 'user_decision' and user_choice == 'proceed':
-        return True
+    if g1.get('state') == 'user_decision':
+        ok_dec, why_dec = verify_owner_decision(user_choice, expected_choice='proceed', root=root)
+        if ok_dec:
+            return True
+        raise GateRefused(f"1 단계 거부 — G1 user_decision 진행은 활성 사용자 결정 기록이 필요 ({why_dec})")
     raise GateRefused(f"1 단계 거부 — G1 {g1.get('state')} ({g1.get('next') or g1.get('why')})")
 
 
@@ -1121,24 +1628,33 @@ def g3_stress(stress_GPa, dec):
 
 
 def gate_g4(small, big, dec):
-    """G4 (가): 3×3×3 대 4×4×4 — E2 |Δ| > 0.05 · ΔE3 (= 탈출 최소 − 먼 KRA) |Δ| > 0.04 (먼 KRA 도 · D13) → 그 양을 1 단계 대상 전부 4×4×4 로."""
+    """G4 (가): 3×3×3 대 4×4×4 — E2 |Δ| > 0.05 · ΔE3 (= 탈출 최소 − 먼 KRA) |Δ| > 0.04 (먼 KRA 도 · D13) → 그 양을 1 단계 대상 전부 4×4×4 로.
+    P1-1: D13=both 일 때 탈출 경로가 undefined/실패여도 유효한 먼 KRA 차이를 독립 판정한다."""
     scope = need(dec, 'D13')
     out = {}
     for k in ('E2', 'E3_escape_min', 'E3_far_KRA'):
         check(small[k]), check(big[k])
+        for tv in (small[k], big[k]):
+            if tv['status'] in ('ok', 'flagged') and tv.get('unit') != 'eV':
+                raise UnitMismatch(f'G4 {k} 단위는 eV 이어야 한다')
     if not _all_ok([small['E2'], big['E2']]):
         out['E2'] = None
     else:
         out['E2'] = abs(big['E2']['value'] - small['E2']['value']) > THRESH['G4_E2'][0]
     if not _all_ok([small['E3_escape_min'], small['E3_far_KRA'], big['E3_escape_min'], big['E3_far_KRA']]):
         out['dE3'] = None
-        out['far_KRA'] = None
     else:
         d_s = small['E3_escape_min']['value'] - small['E3_far_KRA']['value']
         d_b = big['E3_escape_min']['value'] - big['E3_far_KRA']['value']
         out['dE3'] = abs(d_b - d_s) > THRESH['G4_E3'][0]
-        kd = abs(big['E3_far_KRA']['value'] - small['E3_far_KRA']['value'])
-        out['far_KRA'] = (kd > THRESH['G4_E3'][0]) if scope == 'both' else None
+    if scope == 'both':
+        if not _all_ok([small['E3_far_KRA'], big['E3_far_KRA']]):
+            out['far_KRA'] = None
+        else:
+            kd = abs(big['E3_far_KRA']['value'] - small['E3_far_KRA']['value'])
+            out['far_KRA'] = kd > THRESH['G4_E3'][0]
+    else:
+        out['far_KRA'] = None
     redo = [k for k, v in out.items() if v]
     unknown = [k for k, v in out.items() if v is None and not (k == 'far_KRA' and scope == 'dE3_only')]
     return {'exceeded': out, 'redo_at_444': redo, 'cannot_judge': unknown}
@@ -1172,11 +1688,12 @@ def _tie_groups(rows, how, tol):
     return groups
 
 
-def rank(entries, gates, dec, K=K_STAGE2):
-    """카드 §12 순위. G0 불통과 · G1 이 통과 아니면 거부 (문 연동 ⑨). status ≠ ok 인 열쇠 값은 '순위 보류' (⑧)."""
+def rank(entries, gates, dec, K=K_STAGE2, root=ROOT):
+    """카드 §12 순위. G0 불통과 · G1 이 통과 아니면 거부 (문 연동 ⑨). status ≠ ok 인 열쇠 값은 '순위 보류' (⑧).
+    P1-2: 사용자 결정 필요 (Se 층 1 미달 등) 또는 G3/G4 재검·면제 미해제면 stage2 = [] (잠정 진단만 출력)."""
     if not gates.get('g0', {}).get('pass'):
         raise GateRefused('G0 불통과 — UMA 순위를 내지 않는다 (§4 G0)')
-    stage1_allowed(gates.get('g1', {}), gates.get('g1_user_choice'))
+    stage1_allowed(gates.get('g1', {}), gates.get('g1_user_choice'), root=root)
     tie_how = need(dec, 'D14')
     internal = need(dec, 'D15')
     need(dec, 'D05')
@@ -1194,7 +1711,8 @@ def rank(entries, gates, dec, K=K_STAGE2):
         s = e['states'][st]
         kv = s['k_V']
         row = dict(base, state=st, k_V=kv, E1_corr=s['E1_corr'], orbit_cstar=s.get('orbit_cstar'),
-                   states_E1_corr={k: v['E1_corr'] for k, v in e['states'].items()}, G3=s.get('g3'))
+                   states_E1_corr={k: v['E1_corr'] for k, v in e['states'].items()}, G3=s.get('g3'),
+                   g3_444_verified=bool(s.get('g3_444_verified')), g3_waiver=s.get('g3_waiver'))
         tier = g2_tier(s['E1_corr'], dec)
         row['G2_tier'] = tier
         if tier == 2:
@@ -1231,9 +1749,41 @@ def rank(entries, gates, dec, K=K_STAGE2):
     for i, r in enumerate(order, 1):
         r['rank'] = i
     out['ranked'] = order
-    out['stage2'] = [r['element'] for r in order[:K]]
+    provisional = [r['element'] for r in order[:K]]
+    blockers = []
     if mode != 'active':
-        out['user_decision_required'] = 'Se_S 가 G2 층 1 에 못 들었다 — G2 를 순위 기준에서 빼고 표지만 (문턱은 그대로) · 사용자 결정'
+        g2_ok, _ = verify_owner_decision(gates.get('g2_user_decision'), expected_choice='proceed', root=root)
+        if not g2_ok:
+            blockers.append('Se_S 가 G2 층 1 에 못 들었다 — G2 를 순위 기준에서 빼고 표지만 (문턱은 그대로) · 사용자 결정')
+    g4_waived = (verify_owner_decision(gates.get('g4_waiver'), expected_choice='waive', root=root)[0]
+                 if gates.get('g4_waiver') is not None else False)
+    g4 = gates.get('g4')
+    if not isinstance(g4, dict):
+        if not g4_waived:
+            blockers.append('G4 4×4×4 탐침 결과 또는 활성 사용자 면제 결정이 없다')
+    else:
+        if g4.get('cannot_judge') and not g4_waived:
+            blockers.append(f"G4 판정 불가 항목 ({g4['cannot_judge']}) — 확인 또는 사용자 면제 결정 필요")
+        if g4.get('redo_at_444') and not gates.get('g4_redo_completed') and not g4_waived:
+            blockers.append(f"G4 4×4×4 재계산 대상 ({g4['redo_at_444']}) 미완료 — 완료 또는 사용자 면제 결정 필요")
+    g3_global_waived = (verify_owner_decision(gates.get('g3_waiver'), expected_choice='waive', root=root)[0]
+                        if gates.get('g3_waiver') is not None else False)
+    g3_unresolved = []
+    for r in order:
+        if (r.get('G3') or {}).get('flag') is True:
+            cand_waived = (verify_owner_decision(r.get('g3_waiver'), expected_choice='waive', root=root)[0]
+                           if r.get('g3_waiver') is not None else False)
+            if not (r.get('g3_444_verified') or g3_global_waived or cand_waived):
+                g3_unresolved.append(r['element'])
+    if g3_unresolved:
+        blockers.append(f'G3 응력 표지 후보 ({g3_unresolved}) 4×4×4 E1 재검 또는 활성 사용자 면제 결정 없음')
+    if blockers:
+        out['stage2'] = []
+        out['provisional_stage2'] = provisional
+        out['stage2_blocked_reasons'] = blockers
+        out['user_decision_required'] = ' · '.join(blockers)
+    else:
+        out['stage2'] = provisional
     return out
 
 
@@ -1277,8 +1827,37 @@ def b0_fractions(dec):
             'b2o3': [0.96, 0.98, 1.00, 1.02, 1.04, 1.06, 1.08]}[need(dec, 'D11')]
 
 
-def fit_b0(volumes, energies):
-    """UMA Li₂S B₀ — 7 점 E(V) BM3 (ase.eos). 7 점이 아니거나 · 최저가 끝점이거나 · V₀ 가 범위 밖이면 멈춘다."""
+def host_prim_volume(prim_cell):
+    """UMA 이완 프리미티브 fcc 셀 (3×3 Å) 의 부피 (Å³). fcc 기하가 아니면 ValueError."""
+    O.a_conv_from_prim(prim_cell)
+    v = float(abs(np.linalg.det(np.asarray(prim_cell, float))))
+    if not _num(v) or v <= 0:
+        raise ValueError(f'프리미티브 셀 부피가 유효하지 않다 ({v!r})')
+    return v
+
+
+def check_b0_schedule(volumes, v_ref, expected_fractions, tol=B0_FRAC_TOL):
+    """입력 E(V) 부피점이 호스트 기준 부피 × D11 비준 비율과 일치하는지 검사한다 (예: ±6% vs ±3% 거부)."""
+    if not _num(v_ref) or v_ref <= 0:
+        raise ValueError(f'기준 호스트 부피 V_ref 가 유효하지 않다 ({v_ref!r})')
+    V = [float(v) for v in volumes]
+    ef = sorted(float(x) for x in expected_fractions)
+    if len(V) != len(ef) or not all(math.isfinite(x) and x > 0 for x in V):
+        raise ValueError(f'B₀ 부피점 {len(V)} 개 ≠ 기대 {len(ef)} 개 또는 비유한 값')
+    V_sorted = sorted(V)
+    actual = [v / float(v_ref) for v in V_sorted]
+    diffs = [abs(a - e) for a, e in zip(actual, ef)]
+    if max(diffs) > tol:
+        raise ValueError(
+            f'입력 부피 비율 {[round(x, 4) for x in actual]} ≠ D11 비준 비율 {ef} '
+            f'(최대 오차 {max(diffs):.4f} > 허용 {tol}; V_ref={v_ref:.4f} Å³)'
+        )
+    return actual
+
+
+def fit_b0(volumes, energies, expected_fractions=None, v_ref=None, tol=B0_FRAC_TOL):
+    """UMA Li₂S B₀ — 7 점 E(V) BM3 (ase.eos). 7 점이 아니거나 · 최저가 끝점이거나 · V₀ 가 범위 밖이거나
+    (expected_fractions · v_ref 가 주어지면) D11 부피 일정과 어긋나면 멈춘다."""
     from ase.eos import EquationOfState
     from ase.units import kJ
     V = [float(v) for v in volumes]
@@ -1287,6 +1866,11 @@ def fit_b0(volumes, energies):
         raise ValueError(f'B₀ 는 7 점 E(V) (받음 {len(V)} · {len(E)})')
     if len(set(V)) != 7 or not all(math.isfinite(x) for x in V + E):
         raise ValueError('부피가 겹치거나 값이 유한하지 않다')
+    actual_fr = None
+    if expected_fractions is not None or v_ref is not None:
+        if expected_fractions is None or v_ref is None:
+            raise ValueError('B₀ 부피 일정 검사는 expected_fractions 와 v_ref 둘 다 필요하다')
+        actual_fr = check_b0_schedule(V, v_ref, expected_fractions, tol=tol)
     order = sorted(range(7), key=lambda i: V[i])
     V = [V[i] for i in order]
     E = [E[i] for i in order]
@@ -1296,7 +1880,10 @@ def fit_b0(volumes, energies):
     v0, e0, B = EquationOfState(V, E, eos='birchmurnaghan').fit()
     if not (V[0] < v0 < V[-1]):
         raise ValueError(f'V₀ {v0:.3f} 가 범위 밖')
-    return {'V0_A3': float(v0), 'E0_eV': float(e0), 'B0_GPa': float(B / kJ * 1.0e24), 'eos': 'birchmurnaghan', 'n_points': 7}
+    out = {'V0_A3': float(v0), 'E0_eV': float(e0), 'B0_GPa': float(B / kJ * 1.0e24), 'eos': 'birchmurnaghan', 'n_points': 7}
+    if actual_fr is not None:
+        out['actual_volume_fractions'] = actual_fr
+    return out
 
 
 NEB_TANGENTS = ('aseneb', 'improvedtangent')
@@ -1384,6 +1971,49 @@ def _qe_fake(nelec, blocks):
     return XG._qe_text(False, f'     number of electrons       =       {nelec:.2f}', blocks)
 
 
+def _qe_complete_text(nelec, blocks, *, calc='nscf', smearing=False, converged=True, qe_line=None,
+                      nat=78, vol=8450.0, save_dir=None, read_dir=None, job_done=True, nk=None, nbnd=None):
+    nb = nbnd if nbnd is not None else (len(blocks[0]) if blocks else 8)
+    nk_val = nk if nk is not None else len(blocks)
+    L = [
+        '     Program PWSCF v.7.4.1 starts on  1Dec2026 at 10:00:00 ',
+        f'     unit-cell volume          =    {vol:.4f} (a.u.)^3',
+        f'     number of atoms/cell      =           {nat}',
+        f'     number of electrons       =       {nelec:.2f}',
+        f'     number of Kohn-Sham states=           {nb}',
+        f'     number of k points=    {nk_val}' + ('  Gaussian smearing, width (Ry)=  0.0050' if smearing else ''),
+    ]
+    if read_dir is not None:
+        L += ['     The potential is recalculated from file :', f'     {read_dir}/charge-density']
+    if calc == 'scf':
+        L.append('     End of self-consistent calculation')
+        L.append('     convergence has been achieved in  10 iterations' if converged
+                 else '     convergence NOT achieved after 200 iterations: stopping')
+    elif calc == 'nscf':
+        L.append('     End of band structure calculation')
+    for b in blocks:
+        L += ['', '          k = 0.0000 0.0000 0.0000 (  100 PWs)   bands (ev):', '',
+              '   ' + '  '.join(f'{x:8.4f}' for x in b), '']
+    if qe_line:
+        L.append(f'     highest occupied, lowest unoccupied level (ev):    {qe_line[0]:.4f}   {qe_line[1]:.4f}')
+    if save_dir is not None:
+        L.append(f'     Writing all to output data dir {save_dir}/ :')
+    if job_done:
+        L.append('   JOB DONE.')
+    return '\n'.join(L) + '\n'
+
+
+def _qe_complete_pair(nelec, blocks_scf, blocks_nscf, *, qe_line=None, nat=78, vol=8450.0,
+                      save_dir='./tmp/zr.save', read_dir='./tmp/zr.save',
+                      scf_converged=True, nscf_smearing=False, nscf_job_done=True,
+                      nscf_nk=None, nscf_nbnd=None):
+    scf = _qe_complete_text(nelec, blocks_scf, calc='scf', smearing=True, converged=scf_converged,
+                            nat=nat, vol=vol, save_dir=save_dir, job_done=True)
+    nscf = _qe_complete_text(nelec, blocks_nscf, calc='nscf', smearing=nscf_smearing, qe_line=qe_line,
+                             nat=nat, vol=vol, read_dir=read_dir, job_done=nscf_job_done, nk=nscf_nk, nbnd=nscf_nbnd)
+    return scf, nscf
+
+
 def _selftest():
     ok_ = []
 
@@ -1414,6 +2044,14 @@ def _selftest():
     DEC = {d[0]: d[4] for d in OPEN_DECISIONS}       # 시험용 = 권고값 (실제 판독은 매니페스트의 사용자 선택만)
     cell = O.Cell(3)
     a = (4 * O.V_PRIM_DFT) ** (1 / 3)
+
+    def _neb_pos(n_img, at0, at1, spect_bump=None):
+        arr = [at0.positions + (at1.positions - at0.positions) * (i / (n_img - 1)) for i in range(n_img)]
+        if spect_bump is not None:
+            idx_, vec_ = spect_bump
+            arr[n_img // 2] = arr[n_img // 2].copy()
+            arr[n_img // 2][idx_] += vec_
+        return arr
 
     # ① 이분 거부 (li2s_orbits)
     chk(raises(lambda: O.first_shell_edges(cell, '8c'), Undefined) and len(O.first_shell_edges(cell, '4b')) == 12
@@ -1453,8 +2091,34 @@ def _selftest():
         '② 재구성된 풀어낸 상태는 E2 에서 빠진다 (w 1 제외 → w 2 · E2 = −0.5 eV)')
     allrec = [dict(r, energy=apply_site_check(r['energy'], sc1)) for r in rel]
     chk(e2_record(pc['cstar']['energy'], allrec, 3)['E2']['status'] == 'undefined', "② 다 재구성이면 E2 = 정의 안 됨 ('만 남음')")
-    prof_rec = neb_profile([0.0, 0.2, 0.1], True)
-    chk(prof_rec['KRA']['status'] == 'ok', '② (대조) 정상 끝점의 NEB 는 값이 있다')
+    # P0-3 (Probe 4): 호스트 Li↔S 맞바꿈 (안티사이트) → site_reconstructed · 에너지 status ≠ ok
+    syms_z = at.get_chemical_symbols()
+    i_li, i_s = syms_z.index('Li'), syms_z.index('S')
+    pos_anti = at.positions.copy()
+    pos_anti[[i_li, i_s]] = pos_anti[[i_s, i_li]]
+    sc_anti = site_check(pos_anti, cell, a, sm, dop)
+    chk(sc_anti['reconstructed'] and len(sc_anti['sublattice_swaps']) == 2
+        and apply_site_check(ok(0.0, 'eV/cell'), sc_anti)['status'] == 'flagged',
+        '② P0-3 음성: 호스트 Li↔S 안티사이트 맞바꿈 → site_reconstructed · 에너지 status flagged')
+    sc_anti_sym = site_check(pos_anti, cell, a, sm, dop, symbols=syms_z)
+    chk(sc_anti_sym['species_swaps'] != [] and any('원소 종 불일치' in r for r in sc_anti_sym['reasons']),
+        '② P0-3 음성: symbols 전달 시 원소 종 불일치 사유도 기록')
+    # P0-3 (Probe 3): 중복 orbit_id 거부 · 예상 궤도 누락 vs 재구성 제외 구분
+    dup_cfg = {'orbit_id': 'same-id', 'energy': ok(0.0, 'eV/cell')}
+    chk(raises(lambda: pick_cstar([dup_cfg, dup_cfg]), ValueError),
+        '② P0-3 음성: 중복 orbit_id → pick_cstar 즉시 거부 (C* = 차점 불가)')
+    pc_exp_ok = pick_cstar(cfgs, expected_orbits=['A', 'B', 'C'])
+    pc_exp_miss = pick_cstar(cfgs[:2], expected_orbits=['A', 'B', 'C'])
+    pc_exp_fail = pick_cstar(cfgs[:2] + [{'orbit_id': 'C', 'energy': failed('미수렴', 'eV/cell')}], expected_orbits=['A', 'B', 'C'])
+    chk(pc_exp_ok['complete'] and pc_exp_ok['reconstructed_orbits'] == ['A'] and pc_exp_ok['missing_orbits'] == []
+        and not pc_exp_miss['complete'] and pc_exp_miss['missing_orbits'] == ['C'] and pc_exp_miss['energy']['status'] == 'failed'
+        and pc_exp_miss['cstar'] is None and not pc_exp_fail['complete'] and pc_exp_fail['failed_orbits'] == ['C']
+        and pc_exp_fail['energy']['status'] == 'failed'
+        and raises(lambda: pick_cstar(cfgs, expected_orbits=['A', 'B']), ValueError),
+        '② P0-3: 열거 궤도 완전성 — 재구성 제외(ok) · 누락(failed) · 미완결(failed) · 미지정 ID(ValueError) 구분')
+    prof_rec = neb_profile([0.0, 0.2, 0.1], True, _neb_pos(3, at, moved), kmv, at.cell.array)
+    chk(prof_rec['KRA']['status'] == 'ok' and prof_rec['spectator_max_A'] is not None,
+        '② (대조) 전 영상 좌표가 있는 정상 끝점 NEB 는 값이 있다')
     dbl = at.positions.copy()
     li_atoms = [i for i, s_ in enumerate(sm) if s_[0] == '8c' and i not in dop]
     dbl[li_atoms[0]] = at.positions[li_atoms[1]] + 0.05
@@ -1505,41 +2169,93 @@ def _selftest():
     chk(raises(lambda: cell_from_atom(ok(0.015, 'eV/atom'), 81.0), TypedError) and raises(lambda: per_cluster(ok(1, 'eV/cell'), True), TypedError),
         '④ 음성: 개수는 양의 정수로 명시 (81.0 · True 거부)')
 
-    # ⑤ 금속
-    sc_m = _qe_fake(4, [[-5.0, -1.0, 0.5, 3.0], [-4.5, 0.8, 0.9, 3.5]])
-    gm = gap_record(sc_m, sc_m)
+    # ⑤ 금속 · P0-4 완결성 · 계보
+    blk_m = [[-5.0, -1.0, 0.5, 3.0], [-4.5, 0.8, 0.9, 3.5]]
+    blk_i = [[-5.0, -1.0, 2.0, 3.0], [-4.5, -0.5, 2.5, 3.5]]
+    scf_m, nscf_m = _qe_complete_pair(4, blk_m, blk_m)
+    gm = gap_record(scf_m, nscf_m)
     chk(gm['status'] == 'flagged' and gm['flags'] == ['metallic'] and gm['value'] == 0.0 and gm['raw_cbm_minus_vbm_eV'] < 0,
         '⑤ 띠가 겹친 셀 → metallic · gap = 0 (음수 −0.3 을 안 낸다)')
-    ins = _qe_fake(4, [[-5.0, -1.0, 2.0, 3.0], [-4.5, -0.5, 2.5, 3.5]])
-    gi = gap_record(ins, ins)
+    scf_i, nscf_i = _qe_complete_pair(4, blk_i, blk_i, qe_line=(-0.5, 2.0))
+    gi = gap_record(scf_i, nscf_i, expected_nk_nscf=2, expected_nbnd_nscf=4)
     chk(gi['status'] == 'ok' and abs(gi['value'] - 2.5) < 1e-9, '⑤ 음성: 띠틈이 있는 셀은 ok 2.5 eV (표지 없음)')
-    chk(gap_record(sc_m, ins)['flags'] == ['metallic'], '⑤ SCF (smearing) 에서 겹치면 nscf 가 띠틈을 보여도 metallic (금속 지킴 먼저)')
-    import extract_gap as XG
-    badq = XG._qe_text(False, '     number of electrons       =       4.00', [[-5.0, -1.0, 2.0, 3.0], [-4.5, -0.5, 2.5, 3.5]],
-                       qe_line=(-0.5, 3.0))
-    chk(gap_record(ins, badq)['status'] == 'failed', '⑤ 음성: nscf 띠가 QE 자체 HOMO/LUMO 와 어긋나면 failed (판독 무효 · 값 없음)')
+    chk(gap_record(scf_m, nscf_i)['flags'] == ['metallic'], '⑤ SCF (smearing) 에서 겹치면 nscf 가 띠틈을 보여도 metallic (금속 지킴 먼저)')
+    _, badq = _qe_complete_pair(4, blk_i, blk_i, qe_line=(-0.5, 3.0))
+    chk(gap_record(scf_i, badq)['status'] == 'failed', '⑤ 음성: nscf 띠가 QE 자체 HOMO/LUMO 와 어긋나면 failed (판독 무효 · 값 없음)')
     dg = dgap_record(gm, gi)
     chk(dg['status'] == 'flagged' and 'metallic' in dg['flags'], '⑤ Δgap 에 metallic 이 따라간다')
+    # P0-4 (Probe 8) 음성 시험들
+    trunc = _qe_fake(4, [[-3.0, -2.0, 1.0, 2.0]])
+    g_trunc = gap_record(trunc, trunc)
+    _, nscf_no_done = _qe_complete_pair(4, blk_i, blk_i, nscf_job_done=False)
+    _, nscf_short_k = _qe_complete_pair(4, blk_i, blk_i[:1], nscf_nk=2)
+    _, nscf_short_b = _qe_complete_pair(4, blk_i, blk_i, nscf_nbnd=8)
+    _, nscf_smear = _qe_complete_pair(4, blk_i, blk_i, nscf_smearing=True)
+    scf_nc, _ = _qe_complete_pair(4, blk_i, blk_i, scf_converged=False)
+    _, nscf_other_dir = _qe_complete_pair(4, blk_i, blk_i, read_dir='./tmp/other.save')
+    _, nscf_other_nat = _qe_complete_pair(4, blk_i, blk_i, nat=80)
+    nscf_2nd_head = nscf_i + '     Program PWSCF v.7.4.1 starts\n     number of electrons       =       4.00\n'
+    chk(g_trunc['status'] == 'failed' and 'nk_nscf' not in g_trunc
+        and gap_record(scf_i, nscf_no_done)['status'] == 'failed'
+        and gap_record(scf_i, nscf_i + nscf_no_done)['status'] == 'failed'
+        and gap_record(scf_i, nscf_2nd_head)['status'] == 'failed'
+        and gap_record(scf_i, nscf_short_k)['status'] == 'failed'
+        and gap_record(scf_i, nscf_short_b)['status'] == 'failed'
+        and gap_record(scf_i, nscf_smear)['status'] == 'failed'
+        and gap_record(scf_nc, nscf_i)['status'] == 'failed'
+        and raises(lambda: _validate_pwscf_gap(scf_nc), ValueError)
+        and raises(lambda: _validate_pwscf_gap(nscf_i, role='scf'), ValueError)
+        and raises(lambda: _validate_pwscf_gap(scf_i, role='nscf'), ValueError)
+        and gap_record(nscf_i, nscf_i)['status'] == 'failed'
+        and gap_record(scf_i, scf_i)['status'] == 'failed'
+        and gap_record(scf_i, nscf_i, expected_nk_nscf=4)['status'] == 'failed'
+        and gap_record(scf_i, nscf_other_dir)['status'] == 'failed'
+        and gap_record(scf_i, nscf_other_nat)['status'] == 'failed',
+        '⑤ P0-4 음성: JOB DONE 없음 · 2차 PWSCF 잘림 · k/nbnd 부족 · 기대 nk 불일치 · smearing nscf · SCF 미수렴 · 역할/계보 불일치 → 전부 failed')
 
-    # ⑥ 다중 안장
-    p2 = neb_profile([0.0, 0.3, 0.1, 0.35, 0.0], True)
-    p1 = neb_profile([0.0, 0.2, 0.4, 0.2, 0.05], True)
+    # ⑥ 다중 안장 · P0-3 전 영상 좌표 · 끝점 원자 대응 · 이동 원자 검증
+    pos5 = _neb_pos(5, at, moved)
+    pos4 = _neb_pos(4, at, moved)
+    pos3 = _neb_pos(3, at, moved)
+    p2 = neb_profile([0.0, 0.3, 0.1, 0.35, 0.0], True, pos5, kmv, at.cell.array)
+    p1 = neb_profile([0.0, 0.2, 0.4, 0.2, 0.05], True, pos5, kmv, at.cell.array)
     chk(p2['flags'] == ['안장점 하나 아님'] and p2['KRA']['status'] == 'flagged' and p2['n_peaks'] == 2,
         "⑥ 극대가 둘인 NEB → '안장점 하나 아님'")
     chk(p1['flags'] == [] and p1['KRA']['status'] == 'ok' and abs(p1['KRA']['value'] - 0.375) < 1e-12
         and abs(p1['escape']['value'] - 0.4) < 1e-12 and abs(p1['capture']['value'] - 0.35) < 1e-12,
         '⑥ 음성: 봉우리 하나 → ok · KRA 0.375 · 탈출 0.40 · 포획 0.35')
-    chk(neb_profile([0.0, 0.3, 0.3, 0.1], True)['n_peaks'] == 1 and neb_profile([0.0, 0.1, 0.2], True)['flags'] == ['안장점 하나 아님'],
+    chk(neb_profile([0.0, 0.3, 0.3, 0.1], True, pos4, kmv, at.cell.array)['n_peaks'] == 1
+        and neb_profile([0.0, 0.1, 0.2], True, pos3, kmv, at.cell.array)['flags'] == ['안장점 하나 아님'],
         '⑥ 같은 값 꼭대기는 봉우리 하나 · 봉우리 0 (단조) 도 안장점 하나 아님')
-    pos = [at.positions.copy() for _ in range(3)]
-    pos[1] = pos[1].copy()
     spect = [i for i in range(len(at)) if i != kmv][5]
-    pos[1][spect] += [0.9, 0, 0]
-    ps = neb_profile([0.0, 0.3, 0.0], True, pos, kmv, at.cell.array)
+    pos_sp = _neb_pos(3, at, moved, spect_bump=(spect, np.array([0.9, 0.0, 0.0])))
+    ps = neb_profile([0.0, 0.3, 0.0], True, pos_sp, kmv, at.cell.array)
     chk(ps['flags'] == ['안장점 하나 아님'] and ps['spectator_max_A'] > 0.8, "⑥ 구경꾼 0.9 Å → '안장점 하나 아님'")
-    pu = neb_profile([0.0, 0.2, 0.4, 0.2, 0.05], False)
+    pu = neb_profile([0.0, 0.2, 0.4, 0.2, 0.05], False, pos5, kmv, at.cell.array)
     chk(pu['KRA']['status'] == 'failed' and pu['KRA']['curve_eV'][2] == 0.4 and raises(lambda: neb_profile([0, 1, 0], None), ValueError),
         '⑥ 음성: 미수렴 NEB → failed (곡선은 기록) · 수렴 여부를 안 주면 멈춘다')
+    # P0-3 (Probe 7): 좌표 없는 NEB · 누락 영상 · 잘못된 이동 원자 · 끝점 불일치 → 전부 failed
+    p_noimg = neb_profile([0.0, 0.4, 0.0], True)
+    p_short = neb_profile([0.0, 0.4, 0.0], True, pos3[:2], kmv, at.cell.array)
+    p_noneimg = neb_profile([0.0, 0.4, 0.0], True, [pos3[0], None, pos3[2]], kmv, at.cell.array)
+    # 각각 독립 분리 시험: (1) 이동 원자 변위 0.2 Å < 0.5 Å (구경꾼 0 Å) (2) 이동 원자 0.6 Å ≥ 0.5 Å 이나 구경꾼 끝점 0.7 Å ≥ 0.6 Å
+    pos_tiny = [at.positions.copy(), at.positions.copy(), at.positions.copy()]
+    pos_tiny[1][kmv] += np.array([0.1, 0.0, 0.0])
+    pos_tiny[2][kmv] += np.array([0.2, 0.0, 0.0])
+    pos_swapmv = [at.positions.copy(), at.positions.copy(), at.positions.copy()]
+    pos_swapmv[1][kmv] += np.array([0.3, 0.0, 0.0])
+    pos_swapmv[2][kmv] += np.array([0.6, 0.0, 0.0])
+    pos_swapmv[1][spect] += np.array([0.35, 0.0, 0.0])
+    pos_swapmv[2][spect] += np.array([0.7, 0.0, 0.0])
+    p_wrongmv = neb_profile([0.0, 0.4, 0.0], True, pos_swapmv, kmv, at.cell.array)
+    p_sameend = neb_profile([0.0, 0.4, 0.0], True, pos_tiny, kmv, at.cell.array)
+    p_badsym = neb_profile([0.0, 0.4, 0.0], True, pos3, kmv, at.cell.array, symbols=[syms_z, syms_z, list(reversed(syms_z))])
+    p_badmvsym = neb_profile([0.0, 0.4, 0.0], True, pos3, kmv, at.cell.array, symbols=syms_z, moving_symbol='S')
+    chk(p_noimg['escape']['status'] == 'failed' and p_noimg['spectator_max_A'] is None
+        and p_short['escape']['status'] == 'failed' and p_noneimg['escape']['status'] == 'failed'
+        and p_wrongmv['escape']['status'] == 'failed' and p_sameend['escape']['status'] == 'failed'
+        and p_badsym['escape']['status'] == 'failed' and p_badmvsym['escape']['status'] == 'failed',
+        '⑥ P0-3 음성: 좌표 없음(positions=None) · 영상 누락 · 이동 원자 불일치 · 동일 끝점 · 원소 순서 불일치 → 전부 failed')
 
     # ⑦ 정규형 · Burnside (li2s_orbits)
     fam4 = O.Family(cell, '4b', 4)
@@ -1562,7 +2278,8 @@ def _selftest():
     chk(raises(lambda: check({'status': 'undefined', 'value': 0.0, 'unit': 'eV', 'reason': 'x'}), TypedError)
         and raises(lambda: ok(float('nan'), 'eV'), TypedError) and raises(lambda: ok(None, 'eV'), TypedError),
         '⑧ 음성: 없는 값을 0 · NaN 으로 두면 거부')
-    gates_ok = {'g0': {'pass': True}, 'g1': {'state': 'pass'}, 'g2_mode': 'active'}
+    gates_ok = {'g0': {'pass': True}, 'g1': {'state': 'pass'}, 'g2_mode': 'active',
+                'g4': {'exceeded': {'E2': False, 'dE3': False, 'far_KRA': False}, 'redo_at_444': [], 'cannot_judge': []}}
     S = lambda e1, e2, esc, far, kv=1, present=True: {'E1_corr': ok(e1, 'eV/cluster'), 'E2': e2, 'E3_escape_min': esc,
                                                      'E3_far_KRA': far, 'k_V': kv, 'escape_present': present}
     ents = [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': S(0.1, ok(-0.2, 'eV'), ok(0.30, 'eV'), ok(0.25, 'eV'))}},
@@ -1580,9 +2297,22 @@ def _selftest():
     g1c = gate_g1({'pass': True}, ok(0.2, 'eV'), ok(0.15, 'eV'))
     g1u = gate_g1({'pass': True}, ok(0.2, 'eV'), ok(-0.3, 'eV'))
     g1p = gate_g1({'pass': True}, flagged(0.0, 'eV', ['metallic']), ok(0.05, 'eV'))
-    chk(g1c['state'] == 'close' and raises(lambda: stage1_allowed(g1c), GateRefused) and g1u['state'] == 'user_decision'
-        and raises(lambda: stage1_allowed(g1u), GateRefused) and stage1_allowed(g1u, 'proceed') and g1p['state'] == 'pass'
-        and stage1_allowed(g1p), '⑨ G1 닫힘이면 1 단계 거부 · 하나만 넓어짐 = 사용자 결정 · metallic · 문턱 안 = 통과')
+    import shutil
+    import tempfile
+    with tempfile.TemporaryDirectory() as td_g1:
+        os.makedirs(os.path.join(td_g1, os.path.dirname(DECISIONS_PATH)), exist_ok=True)
+        with open(os.path.join(td_g1, DECISIONS_PATH), 'w', encoding='utf-8') as fh:
+            json.dump({'decisions': [
+                {'id': 'D-test-g1-proceed', 'status': 'active', 'decision_state': 'active'},
+                {'id': 'D-test-g1-proposed', 'status': 'proposed', 'decision_state': 'proposed'},
+            ]}, fh)
+        chk(g1c['state'] == 'close' and raises(lambda: stage1_allowed(g1c), GateRefused) and g1u['state'] == 'user_decision'
+            and raises(lambda: stage1_allowed(g1u), GateRefused)
+            and raises(lambda: stage1_allowed(g1u, 'proceed'), GateRefused)
+            and raises(lambda: stage1_allowed(g1u, {'decision_id': 'D-test-g1-proposed', 'choice': 'proceed'}, root=td_g1), GateRefused)
+            and stage1_allowed(g1u, {'decision_id': 'D-test-g1-proceed', 'choice': 'proceed'}, root=td_g1)
+            and g1p['state'] == 'pass' and stage1_allowed(g1p),
+            '⑨ G1 P1-2: 닫힘 거부 · 하나만 넓어짐은 단순 proceed 문자열·비활성 결정 거부 · 활성 사용자 결정 기록만 통과')
     chk(gate_g1({'pass': False}, ok(0.2, 'eV'), ok(0.2, 'eV'))['state'] == 'not_evaluated'
         and raises(lambda: rank(ents, dict(gates_ok, g1=g1c), DEC), GateRefused), '⑨ G0 불통과면 G1 을 안 본다 · G1 닫힘이면 순위도 거부')
     m = manifest_template()
@@ -1595,7 +2325,11 @@ def _selftest():
         '⑨ 음성: 매니페스트 해시가 다르면 판독 거부')
     tam = copy.deepcopy(sealed)
     tam['thresholds']['G0_1_rel_mae']['value'] = 0.2
-    chk(raises(lambda: require_readout(tam, {'manifest_sha256': sha}), ReadoutRefused), '⑨ 음성: 봉인 뒤 문턱을 고치면 판독 거부')
+    tam_sw = copy.deepcopy(sealed)
+    tam_sw['software']['qe'] = '7.4.2-tampered'
+    chk(raises(lambda: require_readout(tam, {'manifest_sha256': sha}), ReadoutRefused)
+        and raises(lambda: require_readout(tam_sw, {'manifest_sha256': sha}), ReadoutRefused),
+        '⑨ 음성: 봉인 뒤 문턱 또는 SW 버전을 고치면 판독 거부')
     chk(raises(lambda: require_readout(m, {'manifest_sha256': None}), ReadoutRefused), '⑨ 음성: 봉인 안 된 매니페스트는 판독 거부')
     half = copy.deepcopy(mm)
     half['software']['qe'] = ''
@@ -1621,20 +2355,43 @@ def _selftest():
         and raises(lambda: set_field(copy.deepcopy(sealed), 'software.qe', 'x'), ReadoutRefused)
         and raises(lambda: decide(copy.deepcopy(sealed), 'D05', 'note'), ReadoutRefused),
         '⑨ 음성: 봉인된 매니페스트는 다시 봉인 · 칸 고침 · 결정 고침 모두 거부')
-    import shutil
-    import tempfile
     with tempfile.TemporaryDirectory() as td:
         for rel_ in (CARD_PATH, DECISIONS_PATH):
             os.makedirs(os.path.join(td, os.path.dirname(rel_)), exist_ok=True)
         shutil.copy(os.path.join(ROOT, CARD_PATH), os.path.join(td, CARD_PATH))
+        rat_choices = {d[0]: {'choice': d[4]} for d in OPEN_DECISIONS}
 
-        def _dstate(st_):
+        def _dstate(st_main, st_amend='active'):
             with open(os.path.join(td, DECISIONS_PATH), 'w', encoding='utf-8') as fh:
-                json.dump({'decisions': [{'id': DECISION_ID, 'decision_state': st_}]}, fh)
+                json.dump({'decisions': [
+                    {'id': DECISION_ID, 'status': st_main, 'decision_state': st_main},
+                    {'id': AMEND1_DECISION_ID, 'status': st_amend, 'decision_state': st_amend,
+                     '비준_선택 (2026-12-08 · 권고대로)': rat_choices},
+                ]}, fh)
             return manifest_missing(mm, td)
-        miss_p, miss_a = _dstate('proposed'), _dstate('active')
-    chk(any('active 가 아니다' in x for x in miss_p) and miss_a == [],
-        '⑨ 음성: 결정 원장에서 카드 결정이 active 가 아니면 (proposed) 봉인 거부 · active 면 막는 것 없음')
+        miss_p, miss_am, miss_a = _dstate('proposed', 'active'), _dstate('active', 'proposed'), _dstate('active', 'active')
+    chk(any(DECISION_ID in x and 'active 가 아니다' in x for x in miss_p)
+        and any(AMEND1_DECISION_ID in x and 'active 가 아니다' in x for x in miss_am) and miss_a == [],
+        '⑨ P0-2 음성: 본 결정 · amend1 결정 둘 다 status=active 여야 봉인 허용 (하나라도 proposed 면 거부)')
+    # P0-2 (Probe 2): D13 누락 · D07 다른 허용 선택지 · 실행 상수 THRESH 와 다른 G0 문턱 → 봉인 · 검증 모두 거부
+    bad_d13 = copy.deepcopy(mm)
+    bad_d13['open_decisions'] = [d for d in bad_d13['open_decisions'] if d['id'] != 'D13']
+    bad_d07 = copy.deepcopy(mm)
+    for d_ in bad_d07['open_decisions']:
+        if d_['id'] == 'D07':
+            d_['chosen'] = 'norm=component;structures=forward;local=union;aggregate=pooled'
+    bad_thr = copy.deepcopy(mm)
+    bad_thr['thresholds']['G0_1_rel_mae']['value'] = 8.0
+    bad_tunit = copy.deepcopy(mm)
+    bad_tunit['thresholds']['G0_1_rel_mae']['unit'] = 'eV/atom'
+    bad_b0m = copy.deepcopy(mm)
+    bad_b0m['uma_li2s_B0']['volumes_A3'] = [round(host_prim_volume(mm['host']['uma']['prim_cell_A']) * f, 6)
+                                            for f in [0.97, 0.98, 0.99, 1.0, 1.01, 1.02, 1.03]]
+    forged = copy.deepcopy(bad_thr)
+    forged['seal'] = {'sha256': manifest_hash(forged), 'sealed_at': '2026-12-11'}
+    chk(all(raises(lambda x=x: seal_manifest(x), ReadoutRefused) for x in (bad_d13, bad_d07, bad_thr, bad_tunit, bad_b0m))
+        and raises(lambda: verify_sealed(forged), ReadoutRefused),
+        '⑨ P0-2 음성: D13 누락 · D07 비준 외 선택지 · 문턱 8.0 변조 · 문턱 단위 변조 · B₀ ±3% 불일치 → 봉인·검증 모두 거부')
     chk(need({'D06': 'group=pooled;ref=include'}, 'D06') == {'group': 'pooled', 'ref': 'include'}
         and raises(lambda: need({'D06': 'group=pooled'}, 'D06'), OpenDecision)
         and raises(lambda: need({'D06': 'group=x;ref=exclude'}, 'D06'), OpenDecision),
@@ -1708,7 +2465,45 @@ def _selftest():
     nr['rel_energy_groups']['CuI'][0]['role'] = 'second'
     chk(gate_g0(nr, DEC)['criteria']['1']['passed'] is None, 'G0 ① 음성: 묶음에 C* 가 없으면 판정 불가')
     c2 = gate_g0(gi0, DEC)['criteria']['2']
-    chk(c2['passed'] and c2['n_structures'] == 3 and c2['n_local'] == 2, 'G0 ②: 무도핑 셀 (국소 집합 없음) 은 전역만 · 국소 RMSE 는 결함 셀만')
+    chk(c2['passed'] and c2['n_structures'] == 19 and c2['n_local'] == 18 and c2['n_roles'] == 19
+        and c2['n_forward_roles'] == 11 and c2['n_reverse_roles'] == 8,
+        'G0 ②: D07 앞방향 11 + 역방향 8 = 19 구조 (무도핑 1 은 전역만 · 국소 RMSE 는 결함 18)')
+    # P0-1 (Probe 1) 음성: Zr 묶음 누락 · DFT 단위 eV/atom · 역방향 1개만 · 앞방향 누락 · 기하 해시 불일치
+    p1_comb = copy.deepcopy(gi0)
+    del p1_comb['rel_energy_groups']['Zr']
+    p1_comb['forces'] = p1_comb['forces'][-1:]
+    for mem_ in p1_comb['rel_energy_groups']['CuI']:
+        mem_['dft']['unit'] = 'eV/atom'
+    p1_no_zr = copy.deepcopy(gi0)
+    del p1_no_zr['rel_energy_groups']['Zr']
+    p1_bad_dft_u = copy.deepcopy(gi0)
+    p1_bad_dft_u['rel_energy_groups']['CuI'][1]['dft']['unit'] = 'eV/atom'
+    p1_no_fwd = copy.deepcopy(gi0)
+    p1_no_fwd['forces'] = [f_ for f_ in p1_no_fwd['forces'] if f_['set'] == 'reverse']
+    p1_no_rev = copy.deepcopy(gi0)
+    p1_no_rev['forces'] = [f_ for f_ in p1_no_rev['forces'] if f_['set'] == 'forward']
+    p1_one_rev = copy.deepcopy(gi0)
+    p1_one_rev['forces'] = p1_one_rev['forces'][:-1]
+    p1_gh_mis = copy.deepcopy(gi0)
+    p1_gh_mis['forces'][0]['geometry_hash_dft'] = 'different_hash'
+    chk(not gate_g0(p1_comb, DEC)['pass'] and gate_g0(p1_comb, DEC)['criteria']['1']['passed'] is None
+        and gate_g0(p1_comb, DEC)['criteria']['2']['passed'] is None
+        and not gate_g0(p1_no_zr, DEC)['pass'] and not gate_g0(p1_bad_dft_u, DEC)['pass']
+        and not gate_g0(p1_no_fwd, DEC)['pass'] and not gate_g0(p1_no_rev, DEC)['pass']
+        and not gate_g0(p1_one_rev, DEC)['pass'] and not gate_g0(p1_gh_mis, DEC)['pass'],
+        'G0 P0-1 음성: Zr 누락 · DFT eV/atom · 앞방향 누락 · 역방향 누락/부분 · 기하 해시 불일치 → 전부 불통과')
+    # P0-1 정당한 역할 공유: 19 역할 전부 있되 E4_CuI 와 NEB_CuI_initial 이 같은 기하 해시 → 중복 제거 분모 기록 (18) · 누락은 거부
+    p1_share = copy.deepcopy(gi0)
+    e4_cui_row = next(r_ for r_ in p1_share['forces'] if r_['role'] == 'E4_CuI')
+    neb_cui_row = next(r_ for r_ in p1_share['forces'] if r_['role'] == 'NEB_CuI_initial')
+    neb_cui_row['geometry_hash'] = e4_cui_row['geometry_hash']
+    neb_cui_row['F_uma'] = e4_cui_row['F_uma'].copy()
+    neb_cui_row['F_dft'] = e4_cui_row['F_dft'].copy()
+    neb_cui_row['local_idx'] = list(e4_cui_row['local_idx'])
+    g0_sh = gate_g0(p1_share, DEC)
+    chk(g0_sh['pass'] and g0_sh['criteria']['2']['n_roles'] == 19 and g0_sh['criteria']['2']['n_structures'] == 18
+        and e4_cui_row['geometry_hash'] in g0_sh['criteria']['2']['shared_geometries'],
+        'G0 P0-1: 정당한 역할 공유 시 19 역할 확인 + 중복 제거 분모 (n_structures=18) 명시 기록')
     chk(raises(lambda: force_rmse(np.zeros((4, 3)), np.zeros((4, 3)), []), ValueError)
         and raises(lambda: force_rmse(np.zeros((4, 3)), np.zeros((5, 3))), ValueError), 'G0 ② 음성: 빈 국소 집합 · 모양이 다른 힘은 거부')
     na = O.Family(cell, '8c', 0)
@@ -1725,7 +2520,7 @@ def _selftest():
         'G0 ② 국소 집합: 8c 도펀트 = 자신 + Li 6 (li) · S 4 (nearest) · 4b = 자신 + Li 8 · union = 합 · 결함 없음 = 빈 목록')
     chk(pick_lower_state(ok(-1.0, 'eV/cell'), ok(-0.9, 'eV/cell'))[0] == '8c' and raises(
         lambda: pick_lower_state(ok(-1.0, 'eV/cell'), failed('x', 'eV/cell')), Undefined)
-        and lowest_escape([p2, p1, neb_profile([0.0, 0.45, 0.0], True)]) == 1,
+        and lowest_escape([p2, p1, neb_profile([0.0, 0.45, 0.0], True, pos3, kmv, at.cell.array)]) == 1,
         '낮은 상태 고르기 (둘 다 ok 일 때만) · 탈출 최저 홉 (ok 만 · 표지 있는 p2 0.35 는 더 낮아도 안 고름 → p1 0.40)')
     se_pass = g2_mode(ok(0.2, 'eV/cluster'), DEC)
     se_fail = g2_mode(ok(0.4, 'eV/cluster'), DEC)
@@ -1747,6 +2542,15 @@ def _selftest():
                   {'E2': ok(-0.40, 'eV'), 'E3_escape_min': ok(0.31, 'eV'), 'E3_far_KRA': ok(0.27, 'eV')}, DEC)
     chk(g4b['redo_at_444'] == ['dE3'] and g4c['cannot_judge'] == ['E2'] and 'E2' not in g4c['redo_at_444'],
         'G4: ΔE3 |Δ| 0.09 > 0.04 → ΔE3 를 4×4×4 로 · E2 값 없음 → 판정 불가 목록 (넘음으로 안 셈)')
+    # P1-1 (Probe 6): D13=both 에서 탈출 경로가 undefined 여도 유효한 먼 KRA 차이를 독립 판정
+    g4_noesc = gate_g4({'E2': ok(0.0, 'eV'), 'E3_escape_min': undefined('첫 껍질 공공 없음', 'eV'), 'E3_far_KRA': ok(0.20, 'eV')},
+                       {'E2': ok(0.0, 'eV'), 'E3_escape_min': undefined('첫 껍질 공공 없음', 'eV'), 'E3_far_KRA': ok(0.30, 'eV')}, DEC)
+    g4_dE3only = gate_g4({'E2': ok(0.0, 'eV'), 'E3_escape_min': undefined('첫 껍질 공공 없음', 'eV'), 'E3_far_KRA': ok(0.20, 'eV')},
+                         {'E2': ok(0.0, 'eV'), 'E3_escape_min': undefined('첫 껍질 공공 없음', 'eV'), 'E3_far_KRA': ok(0.30, 'eV')},
+                         dict(DEC, D13='dE3_only'))
+    chk(g4_noesc['exceeded']['far_KRA'] is True and g4_noesc['redo_at_444'] == ['far_KRA']
+        and g4_dE3only['exceeded']['far_KRA'] is None and g4_dE3only['redo_at_444'] == [],
+        'G4 P1-1: D13=both 에서 탈출 undefined 여도 먼 KRA |Δ| 0.10 > 0.04 → far_KRA True · redo_at_444=[far_KRA]')
     tie = [{'element': e, 'group': 'M3+', 'states': {'8c': S(e1, ok(0.0, 'eV'), ok(ee, 'eV'), ok(0.0, 'eV'), kv)}}
            for e, e1, ee, kv in (('Al', 0.2, 0.30, 2), ('Ga', 0.1, 0.33, 2), ('Sc', 0.15, 0.34, 3), ('In', 0.1, 0.50, 2))]
     rt = rank(tie, gates_ok, DEC)
@@ -1784,17 +2588,38 @@ def _selftest():
     t3 = [{'element': 'La', 'group': 'M3+', 'states': {'8c': S(1.4, ok(-0.1, 'eV'), ok(0.3, 'eV'), ok(0.2, 'eV'), 2)}}]
     ra, rf = rank(t3, gates_ok, DEC), rank(t3, dict(gates_ok, g2_mode='flag_only_user_decision'), DEC)
     chk(ra['out_of_ranking'][0]['element'] == 'La' and not ra['ranked'] and rf['ranked'][0]['element'] == 'La'
-        and any('층 3' in n_ for n_ in rf['ranked'][0]['notes']) and 'user_decision_required' in rf,
-        'G2: Se 통과 → 층 3 은 순위 밖 · Se 못 넘음 → 층 3 도 순위에 남고 표지 + 사용자 결정')
+        and any('층 3' in n_ for n_ in rf['ranked'][0]['notes']) and 'user_decision_required' in rf
+        and rf['stage2'] == [] and rf['provisional_stage2'] == ['La'],
+        'G2 P1-2: Se 못 넘음 → 잠정 진단만 남기고 stage2=[] (사용자 결정 전 실행 명단 비움)')
+    # P1-2: G4 누락 · G4 재검 미완료 · G3 응력 표지 미재검 → 모두 stage2=[]
+    r_nog4 = rank(seven[:2], {k: v for k, v in gates_ok.items() if k != 'g4'}, DEC)
+    r_g4redo = rank(seven[:2], dict(gates_ok, g4={'exceeded': {'far_KRA': True}, 'redo_at_444': ['far_KRA'], 'cannot_judge': []}), DEC)
+    r_g4done = rank(seven[:2], dict(gates_ok, g4={'exceeded': {'far_KRA': True}, 'redo_at_444': ['far_KRA'], 'cannot_judge': []},
+                                    g4_redo_completed=True), DEC)
+    g3_ent = [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': dict(S(0.1, ok(-0.2, 'eV'), ok(0.3, 'eV'), ok(0.2, 'eV')),
+                                                                      g3={'flag': True, 'P_GPa': 2.0})}}]
+    g3_ok_ent = [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': dict(S(0.1, ok(-0.2, 'eV'), ok(0.3, 'eV'), ok(0.2, 'eV')),
+                                                                         g3={'flag': True, 'P_GPa': 2.0}, g3_444_verified=True)}}]
+    r_g3blk = rank(g3_ent, gates_ok, DEC)
+    r_g3clr = rank(g3_ok_ent, gates_ok, DEC)
+    chk(r_nog4['stage2'] == [] and 'user_decision_required' in r_nog4
+        and r_g4redo['stage2'] == [] and r_g4done['stage2'] == ['Mg', 'Ca']
+        and r_g3blk['stage2'] == [] and 'user_decision_required' in r_g3blk and r_g3clr['stage2'] == ['Mg'],
+        'P1-2: G4 누락 · G4 재검 미완료 · G3 응력 표지 미재검 → stage2=[] · 재검 완료 시에만 stage2 출력')
     chk(e_eff(ok(-0.2, 'eV'), undefined('없음', 'eV'), ok(0.3, 'eV'), False)['value'] == 0.5
         and e_eff(ok(-0.2, 'eV'), ok(0.6, 'eV'), ok(0.3, 'eV'), True)['value'] == 0.6,
         'E_eff = max(탈출 최소, −E2 + 먼 KRA) · 첫 껍질 공공 없으면 탈출 항 빠짐')
-    far = neb_profile([0.0, 0.3, 0.05], True)
+    far = neb_profile([0.0, 0.3, 0.05], True, pos3, kmv, at.cell.array)
     chk('비대칭' in e3_summary([p1], far, True, dict(DEC, D05='hold'))['E3_far_KRA'].get('flags', [])
         and e3_summary([p1], far, True, DEC)['E3_far_KRA']['status'] == 'ok',
         "E3: 먼 경로 |E_f − E_i| 0.05 > 0.03 → '비대칭' (D05 hold = 표지 · note = 기록만)")
-    e3f = e3_summary([p1, neb_profile([0.0, 0.2, 0.1], False)], far, True, DEC)['E3_escape_min']
+    e3f = e3_summary([p1, neb_profile([0.0, 0.2, 0.1], False, pos3, kmv, at.cell.array)], far, True, DEC)['E3_escape_min']
     e3g = e3_summary([p1, p2], far, True, DEC)['E3_escape_min']
+    p1_h = dict(p1, hop_id='h1')
+    chk(raises(lambda: e3_summary([p1_h, p1_h], far, True, DEC), ValueError)
+        and e3_summary([p1_h], far, True, DEC, expected_escape_hops=['h1', 'h2'])['E3_escape_min']['status'] == 'failed'
+        and e3_summary([p1_h], far, True, DEC, expected_escape_hops=['h1'])['E3_escape_min']['status'] == 'ok',
+        'E3 P0-3: 탈출 홉 중복 ID 거부 · 예상 탈출 홉 누락 → failed')
     chk(e3f['status'] == 'failed' and e3g['status'] == 'flagged' and e3g['flags'] == ['안장점 하나 아님']
         and abs(e3g['value'] - 0.35) < 1e-12,
         'E3 탈출 최소: 홉 하나라도 값 없음 → failed · 표지 있는 홉 (0.35) 이 섞이면 최소에 표지를 합친다 (보수적)')
@@ -1807,8 +2632,13 @@ def _selftest():
     Vs = [V0 * f for f in b0_fractions(DEC)]
     Es = [-10 + 9 * V0 * Bev / 16 * (((V0 / v) ** (2 / 3) - 1) ** 3 * Bp + ((V0 / v) ** (2 / 3) - 1) ** 2 * (6 - 4 * (V0 / v) ** (2 / 3)))
           for v in Vs]
-    fb = fit_b0(Vs, Es)
+    fb = fit_b0(Vs, Es, expected_fractions=b0_fractions(DEC), v_ref=V0)
     chk(abs(fb['B0_GPa'] - 40.0) < 0.05 and abs(fb['V0_A3'] - V0) < 1e-3, f"B₀ 7 점 BM3: 40 GPa 되찾음 ({fb['B0_GPa']:.3f})")
+    Vs_pm3 = [V0 * f for f in b0_fractions({'D11': 'pm3'})]
+    Es_pm3 = [-10 + 9 * V0 * Bev / 16 * (((V0 / v) ** (2 / 3) - 1) ** 3 * Bp + ((V0 / v) ** (2 / 3) - 1) ** 2 * (6 - 4 * (V0 / v) ** (2 / 3)))
+              for v in Vs_pm3]
+    chk(raises_msg(lambda: fit_b0(Vs_pm3, Es_pm3, expected_fractions=b0_fractions(DEC), v_ref=V0), ValueError, '비준 비율'),
+        'B₀ P0-2 음성: D11 ±6% 에 ±3% 부피점 입력 시 거부 (잘못된 ±6% 라벨 기록 차단)')
     chk(raises_msg(lambda: fit_b0(Vs[:6], Es[:6]), ValueError, '7 점')
         and raises_msg(lambda: fit_b0([V0 * (1 + 0.02 * i) for i in range(7)], sorted(Es)), ValueError, '끝점'),
         'B₀ 음성: 6 점 · 최저가 끝점이면 거부 (그 검사가 잡는다 — 겹침 · V₀ 범위 검사가 대신 잡은 것과 가른다)')
@@ -1820,7 +2650,7 @@ def _selftest():
         a0.calc = toy
         a1.calc = toy
         rn = uma_neb(a0, a1, toy, DEC, steps=600)
-        pr = neb_profile(rn['energies_eV'], rn['converged'])
+        pr = neb_profile(rn['energies_eV'], rn['converged'], rn['positions'], 1, a0.cell.array)
         chk(rn['converged'] and rn['n_images_total'] == 9 and abs(pr['E_saddle_eV'] - 1.0) < 0.02 and pr['n_peaks'] == 1,
             f"NEB 구동기 배관 (장난감 · 상 9 · CI 단계 · IDPP): 안장점 {pr['E_saddle_eV']:.3f} eV ≈ 1")
         chk(raises(lambda: uma_neb(a0, a1, toy, {}, steps=10), OpenDecision), 'NEB 구동기 음성: D01–D03 없이 부르면 멈춘다')
@@ -1839,6 +2669,35 @@ def _selftest():
         chk(rx2['energy']['status'] == 'failed' and rx2['energy']['value'] is None, '이완 음성: 미수렴은 failed (값 None · 마지막 에너지는 따로)')
     except ImportError:
         chk(False, 'ase 없음 — 배관 시험 못 함')
+    # CLI 종단간 음성 시험 (Probe 9 readout · Probe 10 b0-fit)
+    import subprocess as _sp
+    with tempfile.TemporaryDirectory() as td_cli:
+        mf_b0 = os.path.join(td_cli, 'b0m.json')
+        ev_b0 = os.path.join(td_cli, 'b0.json')
+        m_b0 = _filled_fixture(m)
+        v_h = host_prim_volume(m_b0['host']['uma']['prim_cell_A'])
+        Vs_bad = [v_h * f for f in [0.97, 0.98, 0.99, 1.0, 1.01, 1.02, 1.03]]
+        Es_bad = [-10 + 9 * v_h * Bev / 16 * (((v_h / v) ** (2 / 3) - 1) ** 3 * Bp + ((v_h / v) ** (2 / 3) - 1) ** 2 * (6 - 4 * (v_h / v) ** (2 / 3)))
+                  for v in Vs_bad]
+        _dump(m_b0, mf_b0)
+        _dump({'volumes_A3': Vs_bad, 'energies_eV': Es_bad}, ev_b0)
+        rc_b0 = _sp.run([sys.executable, os.path.abspath(__file__), 'b0-fit', '--manifest', mf_b0, '--ev', ev_b0],
+                        capture_output=True, text=True).returncode
+        chk(rc_b0 != 0, 'CLI b0-fit P0-2 음성: ±3% 입력에 0 이 아닌 종료코드로 거부')
+        mf_ro = os.path.join(td_cli, 'seal.json')
+        rf_ro = os.path.join(td_cli, 'res.json')
+        of_ro = os.path.join(td_cli, 'out.json')
+        _dump(sealed, mf_ro)
+        _dump({'manifest_sha256': sha, 'g0': gi0, 'g1': {'dgap_zr': ok(0.0, 'eV'), 'dgap_cui': ok(0.0, 'eV')},
+               'ranking': {'se_E1_corr': ok(2.0, 'eV/cluster'),
+                           'entries': [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': S(2.0, ok(-0.2, 'eV'), ok(0.2, 'eV'), ok(0.2, 'eV'))}}]}}, rf_ro)
+        cp_ro = _sp.run([sys.executable, os.path.abspath(__file__), 'readout', '--manifest', mf_ro, '--results', rf_ro, '--out', of_ro],
+                        capture_output=True, text=True)
+        ro_out = _load(of_ro) if os.path.isfile(of_ro) else {}
+        chk(cp_ro.returncode == 0 and ro_out.get('G0', {}).get('pass') is True
+            and 'user_decision_required' in ro_out.get('ranking', {})
+            and ro_out.get('ranking', {}).get('stage2') == [],
+            'CLI readout P1-2 음성: G0·G1 통과해도 Se 층 3 + G4 누락 시 stage2=[] (사용자 결정 전 실행 명단 비움)')
     print(f'selftest: {sum(ok_)}/{len(ok_)}')
     return 0 if all(ok_) else 1
 
@@ -1854,9 +2713,13 @@ def _filled_fixture(m):
     mm['mp_snapshot'].update({'query_date': '2026-12-09', 'db_version': 'test', 'manifest_shell_sha256': 'c' * 64,
                               'entries': {c: {'all': ['mp-1'], 'selected': ['mp-1']} for c in mm['mp_snapshot']['chemsys']},
                               'id_migration_note': 'test'})
-    mm['host']['uma'].update({'prim_cell_A': [[0, 2.85, 2.85], [2.85, 0, 2.85], [2.85, 2.85, 0]], 'a_conv_A': 5.70})
-    mm['uma_li2s_B0'].update({'volume_fractions': [0.94, 0.96, 0.98, 1.0, 1.02, 1.04, 1.06], 'volumes_A3': [1] * 7,
-                              'energies_eV': [1] * 7, 'B0_GPa': 40.0, 'V0_A3': 46.0})
+    prim_ = [[0, 2.85, 2.85], [2.85, 0, 2.85], [2.85, 2.85, 0]]
+    v_prim_ = host_prim_volume(prim_)
+    fr_ = [0.94, 0.96, 0.98, 1.0, 1.02, 1.04, 1.06]
+    mm['host']['uma'].update({'prim_cell_A': prim_, 'a_conv_A': O.a_conv_from_prim(prim_)})
+    mm['uma_li2s_B0'].update({'volume_fractions': fr_, 'volumes_A3': [round(v_prim_ * f, 6) for f in fr_],
+                              'energies_eV': [-10.0 + 0.5 * (f - 1.0) ** 2 for f in fr_],
+                              'B0_GPa': 40.0, 'V0_A3': round(v_prim_, 6)})
     for d in mm['open_decisions']:
         d['chosen'] = d['recommendation']
     return mm
@@ -1864,21 +2727,31 @@ def _filled_fixture(m):
 
 def _g0_fixture():
     E = lambda v, u='eV/cell': ok(v, u)
-    F = np.random.default_rng(5).normal(0, 0.05, (78, 3))
+    rng = np.random.default_rng(5)
+    forces = []
+    for role in G0_FORWARD_ROLES:
+        nat_ = 81 if role in ('Se_cstar', 'undoped') else (80 if role.startswith('CuI') else 78)
+        F = rng.normal(0, 0.05, (nat_, 3))
+        li = [] if role == 'undoped' else list(range(12))
+        forces.append({'label': role, 'set': 'forward', 'role': role, 'geometry_hash': f'gh_fwd_{role}',
+                       'unit': 'eV/Å', 'F_uma': F, 'F_dft': F * 1.08, 'local_idx': li, 'local_mode': 'union'})
+    for role in G0_REVERSE_ROLES:
+        nat_ = 81 if 'Se' in role else (80 if 'CuI' in role else 78)
+        F = rng.normal(0, 0.05, (nat_, 3))
+        forces.append({'label': role, 'set': 'reverse', 'role': role, 'geometry_hash': f'gh_rev_{role}',
+                       'unit': 'eV/Å', 'F_uma': F * 0.92, 'F_dft': F, 'local_idx': list(range(12)), 'local_mode': 'union'})
     return {
         'rel_energy_groups': {
-            'CuI': [{'label': 'C*', 'role': 'cstar', 'uma': E(0.0), 'dft': E(0.0)},
-                    {'label': '2nd', 'role': 'second', 'uma': E(0.10), 'dft': E(0.12)},
-                    {'label': 'rel', 'role': 'released', 'uma': E(0.30), 'dft': E(0.26)}],
-            'Zr': [{'label': '8c C*', 'role': 'cstar', 'uma': E(0.0), 'dft': E(0.0)},
-                   {'label': '8c 2nd', 'role': 'second', 'uma': E(0.05), 'dft': E(0.07)},
-                   {'label': '8c rel', 'role': 'released', 'uma': E(0.20), 'dft': E(0.15)},
-                   {'label': '4b C*', 'role': 'cstar', 'uma': E(0.40), 'dft': E(0.45)},
-                   {'label': '4b 2nd', 'role': 'second', 'uma': E(0.50), 'dft': E(0.52)},
-                   {'label': '4b rel', 'role': 'released', 'uma': E(0.70), 'dft': E(0.66)}]},
-        'forces': [{'label': 'f', 'set': 'forward', 'F_uma': F, 'F_dft': F * 1.1, 'local_idx': list(range(12)), 'local_mode': 'union'},
-                   {'label': 'undoped', 'set': 'forward', 'F_uma': F, 'F_dft': F * 1.05, 'local_idx': [], 'local_mode': 'union'},
-                   {'label': 'r', 'set': 'reverse', 'F_uma': F * 0.9, 'F_dft': F, 'local_idx': list(range(12)), 'local_mode': 'union'}],
+            'CuI': [{'label': 'C*', 'state': 'CuI', 'role': 'cstar', 'geometry_hash': 'gh_fwd_CuI_cstar', 'uma': E(0.0), 'dft': E(0.0)},
+                    {'label': '2nd', 'state': 'CuI', 'role': 'second', 'geometry_hash': 'gh_fwd_CuI_second', 'uma': E(0.10), 'dft': E(0.12)},
+                    {'label': 'rel', 'state': 'CuI', 'role': 'released', 'geometry_hash': 'gh_fwd_CuI_released', 'uma': E(0.30), 'dft': E(0.26)}],
+            'Zr': [{'label': '8c C*', 'state': '8c', 'role': 'cstar', 'geometry_hash': 'gh_fwd_Zr8c_cstar', 'uma': E(0.0), 'dft': E(0.0)},
+                   {'label': '8c 2nd', 'state': '8c', 'role': 'second', 'geometry_hash': 'gh_fwd_Zr8c_second', 'uma': E(0.05), 'dft': E(0.07)},
+                   {'label': '8c rel', 'state': '8c', 'role': 'released', 'geometry_hash': 'gh_fwd_Zr8c_released', 'uma': E(0.20), 'dft': E(0.15)},
+                   {'label': '4b C*', 'state': '4b', 'role': 'cstar', 'geometry_hash': 'gh_fwd_Zr4b_cstar', 'uma': E(0.40), 'dft': E(0.45)},
+                   {'label': '4b 2nd', 'state': '4b', 'role': 'second', 'geometry_hash': 'gh_fwd_Zr4b_second', 'uma': E(0.50), 'dft': E(0.52)},
+                   {'label': '4b rel', 'state': '4b', 'role': 'released', 'geometry_hash': 'gh_fwd_Zr4b_released', 'uma': E(0.70), 'dft': E(0.66)}]},
+        'forces': forces,
         'zr_8c_minus_4b': {'uma': E(-0.40), 'dft': E(-0.45)},
         'E2': {k: {'uma': ok(v, 'eV'), 'dft': ok(v + 0.03, 'eV')} for k, v in (('CuI', -0.20), ('Zr8c', -0.40), ('Zr4b', -0.10))},
         'E1_raw': {k: {'uma': ok(v, 'eV/cluster'), 'dft': ok(v + 0.05, 'eV/cluster')}
@@ -2019,9 +2892,19 @@ def main():
         return 0
     if a.cmd == 'b0-fit':
         ev = _load(a.ev)
-        fr = b0_fractions(decisions_from_manifest(m))
-        r = fit_b0(ev['volumes_A3'], ev['energies_eV'])
-        for k, v in (('volume_fractions', fr), ('volumes_A3', ev['volumes_A3']), ('energies_eV', ev['energies_eV']),
+        prim = _get(m, 'host.uma.prim_cell_A')
+        if _empty(prim):
+            print('⛔ host.uma.prim_cell_A 가 비어 있다 — host-fill 로 기준 호스트 셀을 먼저 채운다')
+            return 2
+        try:
+            fr = b0_fractions(decisions_from_manifest(m))
+            v_host = host_prim_volume(prim)
+            r = fit_b0(ev['volumes_A3'], ev['energies_eV'], expected_fractions=fr, v_ref=v_host)
+        except (OpenDecision, ValueError, KeyError) as e:
+            print(f'⛔ b0-fit 거부: {e}')
+            return 2
+        for k, v in (('volume_fractions', [round(x, 6) for x in r['actual_volume_fractions']]),
+                     ('volumes_A3', ev['volumes_A3']), ('energies_eV', ev['energies_eV']),
                      ('B0_GPa', r['B0_GPa']), ('V0_A3', r['V0_A3'])):
             set_field(m, f'uma_li2s_B0.{k}', v)
         _dump(m, a.manifest)
@@ -2039,13 +2922,24 @@ def main():
         out['G0'] = gate_g0(res.get('g0', {}), dec)
         g1in = res.get('g1') or {}
         out['G1'] = gate_g1(out['G0'], g1in.get('dgap_zr', failed('없음', 'eV')), g1in.get('dgap_cui', failed('없음', 'eV')))
+        if res.get('g4'):
+            g4in = res['g4']
+            out['G4'] = gate_g4(g4in['small'], g4in['big'], dec) if ('small' in g4in and 'big' in g4in) else g4in
         if res.get('ranking'):
             try:
-                gates = {'g0': out['G0'], 'g1': out['G1'], 'g1_user_choice': res['ranking'].get('g1_user_choice'),
-                         'g2_mode': g2_mode(res['ranking']['se_E1_corr'], dec)}
-                out['ranking'] = rank(res['ranking']['entries'], gates, dec)
+                rk_in = res['ranking']
+                gates = {
+                    'g0': out['G0'], 'g1': out['G1'], 'g1_user_choice': rk_in.get('g1_user_choice'),
+                    'g2_mode': g2_mode(rk_in['se_E1_corr'], dec),
+                    'g2_user_decision': rk_in.get('g2_user_decision'),
+                    'g4': out.get('G4') if 'G4' in out else rk_in.get('g4'),
+                    'g4_redo_completed': rk_in.get('g4_redo_completed', False),
+                    'g4_waiver': rk_in.get('g4_waiver'),
+                    'g3_waiver': rk_in.get('g3_waiver'),
+                }
+                out['ranking'] = rank(rk_in['entries'], gates, dec)
             except GateRefused as e:
-                out['ranking'] = {'refused': str(e)}
+                out['ranking'] = {'refused': str(e), 'stage2': []}
         _dump(out, a.out)
         print(f"G0 {'통과' if out['G0']['pass'] else '불통과'} · G1 {out['G1']['state']} → {a.out}")
         return 0
