@@ -1,0 +1,115 @@
+{
+  "n_files": 53,
+  "checks52": 52,
+  "out_non_npz": 38,
+  "out_total": 47,
+  "outside_list": 8,
+  "npz_sum_bytes": 2238172372,
+  "external_m3": {
+    "w1f_m3_mu00_v0025_8c_s101": {
+      "digest": "85d6cfe2c4f9404d6447295a2fdf2796096724b0c905401f2ab27425b8c7cc00",
+      "size": 267491355,
+      "min_se_floor_dx": -0.2881,
+      "min_am_floor_dx": 0.5919
+    },
+    "w1f_m3_mu25_v00125_8c_s101": {
+      "digest": "25250cb6d4d2f48671c407471c355841a6e55947fb53e50b2c2fc40e19625135",
+      "size": 266964590,
+      "min_se_floor_dx": -0.39,
+      "min_am_floor_dx": 0.5896
+    },
+    "w1f_m3_mu25_v0025_10c_s101": {
+      "digest": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1",
+      "size": 520283381,
+      "min_se_floor_dx": -0.3405,
+      "min_am_floor_dx": 0.6022
+    },
+    "w1f_m3_mu25_v0025_6c_s101": {
+      "digest": "8db01ce74f5a4e0fdb27402627c3aee58eefb61bfc000b222acfc6bb7caf75fa",
+      "size": 114888317,
+      "min_se_floor_dx": -0.4609,
+      "min_am_floor_dx": 0.6711
+    },
+    "w1f_m3_mu25_v0025_8c_s101": {
+      "digest": "59fa840a8b939350ab751b991bb0e293c0f6632b62e7123db369eb9015940d4a",
+      "size": 267045527,
+      "min_se_floor_dx": -0.3846,
+      "min_am_floor_dx": 0.6028
+    },
+    "w1f_m3_mu25_v0025_8c_s202": {
+      "digest": "9832eebaf5d3556fc5f6d04ecb4e33097982e92d9f0b1a134658607c5db6ace1",
+      "size": 267480693,
+      "min_se_floor_dx": -0.341,
+      "min_am_floor_dx": 0.578
+    },
+    "w1f_m3_mu25_v0025_8c_s303": {
+      "digest": "62b049f698cb1a533c4acbf9732048067f2848b24854b160bb4edf47001f25c4",
+      "size": 266925905,
+      "min_se_floor_dx": -0.3415,
+      "min_am_floor_dx": 0.5851
+    },
+    "w1f_m3_mu25_v0025_8c_shxy": {
+      "digest": "8253d2e8ac07039df5bed7399db8bf460a418175e855c77f3343c1d471dae275",
+      "size": 267092604,
+      "min_se_floor_dx": -0.3621,
+      "min_am_floor_dx": 0.6076
+    }
+  },
+  "legacy_unavailable": [
+    "w1f_gpu_bitcheck_legacy_8c_s101.npz"
+  ],
+  "npz_binary_read": false,
+  "original_tip": "ecbeedd092058c56158201773ac8a466df81c25b",
+  "new_paths": 55,
+  "all_changes_additions": true,
+  "wave1e_coating_shared_unchanged": true,
+  "producer_hashes": {
+    "code/scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "code/scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "code/scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a"
+  },
+  "frozen_sha": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82",
+  "hygiene": {
+    "CR": {
+      "files": 0,
+      "hits": 0
+    },
+    "BOM": {
+      "files": 0,
+      "hits": 0
+    },
+    "email": {
+      "files": 0,
+      "hits": 0
+    },
+    "windows_drive": {
+      "files": 0,
+      "hits": 0
+    },
+    "home": {
+      "files": 0,
+      "hits": 0
+    },
+    "ipv4": {
+      "files": 0,
+      "hits": 0
+    },
+    "network_login": {
+      "files": 0,
+      "hits": 0
+    },
+    "scope_escalation": {
+      "files": 0,
+      "hits": 0
+    },
+    "local_alias": {
+      "files": 23,
+      "hits": 31
+    }
+  },
+  "file_names_with_machine_alias": 1,
+  "address_like_distinct": 0,
+  "declared_alias_in_environment": true,
+  "prereg_as_cited_exists": false,
+  "prereg_used": "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+}

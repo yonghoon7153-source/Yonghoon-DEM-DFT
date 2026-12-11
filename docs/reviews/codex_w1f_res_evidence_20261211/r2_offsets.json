@@ -1,0 +1,178 @@
+{
+  "arithmetic": "60-digit Decimal, sample SD (n-1), geometric mean via ln/exp",
+  "arms": [
+    {
+      "cv_pct": 1.1949218397562111,
+      "mean_phi_over_mean_sigma_rel": 6.3289680025755795,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_8c_s101",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 6.32936377094046,
+      "tau2_max": 6.4663,
+      "tau2_min": 6.1849,
+      "tau2_single": 6.3719
+    },
+    {
+      "cv_pct": 0.830110528574282,
+      "mean_phi_over_mean_sigma_rel": 6.026398477606656,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v00125_8c_s101",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 6.0265687296111725,
+      "tau2_max": 6.1316,
+      "tau2_min": 5.9665,
+      "tau2_single": 6.0314
+    },
+    {
+      "cv_pct": 0.8299880991499239,
+      "mean_phi_over_mean_sigma_rel": 5.587930624108133,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_10c_s101",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 5.588107571809236,
+      "tau2_max": 5.6754,
+      "tau2_min": 5.5321,
+      "tau2_single": 5.5474
+    },
+    {
+      "cv_pct": 1.373527453643226,
+      "mean_phi_over_mean_sigma_rel": 6.397207108795664,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_8c_shxy",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 6.397814880034553,
+      "tau2_max": 6.5123,
+      "tau2_min": 6.2675,
+      "tau2_single": 6.2902
+    },
+    {
+      "cv_pct": 1.1167292854378112,
+      "mean_phi_over_mean_sigma_rel": 4.7734491261074625,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_8c_s202",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 4.773739971918336,
+      "tau2_max": 4.8846,
+      "tau2_min": 4.6916,
+      "tau2_single": 4.7434
+    },
+    {
+      "cv_pct": 1.2677432656069567,
+      "mean_phi_over_mean_sigma_rel": 5.172857650898356,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_8c_s303",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 5.173274686299559,
+      "tau2_max": 5.3007,
+      "tau2_min": 5.079,
+      "tau2_single": 5.106
+    },
+    {
+      "cv_pct": 2.349331346061354,
+      "mean_phi_over_mean_sigma_rel": 8.494714329799985,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu25_v0025_6c_s101",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 8.49731459358928,
+      "tau2_max": 8.8449,
+      "tau2_min": 8.2631,
+      "tau2_single": 8.3446
+    },
+    {
+      "cv_pct": 0.988394920977311,
+      "mean_phi_over_mean_sigma_rel": 4.761618667573866,
+      "n_converged": 16,
+      "n_offsets": 16,
+      "n_percolating": 16,
+      "name": "w1f_m3_mu00_v0025_8c_s101",
+      "offset0_minus_raw_receipt": 0.0,
+      "readme_single_geom_cv_match": true,
+      "registered_xy_pairs": 16,
+      "tau2_geom16": 4.7618393801590955,
+      "tau2_max": 4.8859,
+      "tau2_min": 4.6799,
+      "tau2_single": 4.7478
+    }
+  ],
+  "c1r": {
+    "abs_phi_diff": 0.0,
+    "evidence": "Recorded differences reclassified. Raw rolled operand grids are external.",
+    "rel_tau2_diff": 0.0,
+    "status": "EXACT"
+  },
+  "converged": 128,
+  "external_archive_limit": "NPZ reconstruction of offsets and roll unverified.",
+  "max_absolute_difference": {
+    "derived": {
+      "cv_pct": 2.324427369086355e-15,
+      "n_converged": 0.0,
+      "n_percolating": 0.0,
+      "tau2_geom16": 1.406665978760951e-15,
+      "tau2_single": 0.0
+    },
+    "results": {
+      "cv_pct": 2.324427369086355e-15,
+      "mean_phi_over_mean_sigma_rel": 9.5468224464507e-16,
+      "n_converged": 0.0,
+      "n_offsets": 0.0,
+      "n_percolating": 0.0,
+      "tau2_geom16": 1.406665978760951e-15,
+      "tau2_max": 0.0,
+      "tau2_min": 0.0,
+      "tau2_single": 0.0
+    }
+  },
+  "offset0_exact": 8,
+  "p201_saved_rc": 0,
+  "percolating": 128,
+  "readme_grid_sequences": [
+    {
+      "field": "tau2_geom16",
+      "in_readme": true,
+      "values": [
+        8.49731459358928,
+        6.32936377094046,
+        5.588107571809236
+      ]
+    },
+    {
+      "field": "cv_pct",
+      "in_readme": true,
+      "values": [
+        2.349331346061354,
+        1.1949218397562111,
+        0.8299880991499239
+      ]
+    }
+  ],
+  "source": "tau2_geom16_all8.json and arm JSON receipts",
+  "unique_registered_offsets": 128
+}

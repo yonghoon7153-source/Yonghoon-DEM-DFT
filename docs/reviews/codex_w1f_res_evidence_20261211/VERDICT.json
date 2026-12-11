@@ -1,0 +1,95 @@
+{
+  "request_id": "W1F-RES-1211",
+  "reviewer": "CODEX",
+  "target_commit": "3b5fddccbc2ede41a837bf357346f2df4ee2efe7",
+  "source_commit": "ecbeedd092058c56158201773ac8a466df81c25b",
+  "tree": "58da051365e03ffbb0d047cc97eb9ae54b51616a",
+  "verdict": "HOLD",
+  "verdict_scope": "Report-inclusive seal. All three numerical gates reproduced.",
+  "independence_note": "AGY practice archive and separate local Codex review checkout. No external connection or GPU run.",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "gates": {
+    "qs": [
+      "GO",
+      "GO"
+    ],
+    "grid_shift": [
+      "GO",
+      "SCIENTIFIC_HOLD"
+    ],
+    "seeds": [
+      "GO",
+      "GO"
+    ]
+  },
+  "answers": {
+    "R1": "Checks 715/715, stable patch IDs and trees 103/103, file copies 610/610, review IDs 21/21, sealed checks 52/52, local return files 38/38, external hash declarations 8/8, producers 3/3, frozen source unchanged. Alias exception.",
+    "R2": "128/128 percolating and converged. Offset zero exact for 8 arms. C1R declared differences zero; P201 reproduced rc=0.",
+    "R3": "107 independent checks and 3/3 byte-identical frozen outputs. Grid transport HOLD only on 8c-to-10c relative difference of 11.7113856%.",
+    "R4": "Legacy tau difference 0.272461%, Q2 raw and tables match, interpretation of pre-latch spike incorrect. Layer and grain boundary sensitivity validated within available data.",
+    "R5": "Nine-arm table 99 cells match; 109663 arm seconds, 57327 elapsed seconds, 30.46 GPU-h, 1.91x. Report thresholds and Q2 conclusion require corrections.",
+    "R6": "HOLD report ratification. Retain three numerical verdicts; document the 10c/12c single-seed, xy-only, diagnostic-only and external-archive limits."
+  },
+  "findings": [
+    {
+      "id": "W1F-01",
+      "severity": "P1",
+      "location": "README §1",
+      "finding": "Four thresholds disagree with the preregistration and frozen evaluator. Four counterexamples discriminate the documented tests.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-02",
+      "severity": "P1",
+      "location": "README §3-4",
+      "finding": "One 8.28 MPa increase precedes latch in arm 8. Route arms have 1 pre-latch, 13 transient, 0 steady events at or above 8 MPa.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-03",
+      "severity": "P2",
+      "location": "README §§0–1",
+      "finding": "Report the single tested xy shift and zero breaches of -0.6 dx. Do not assert complete bias removal or literal zero sub-floor points.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-04",
+      "severity": "P2",
+      "location": "README §1",
+      "finding": "State the pair set and correct the QS KE upper bound. An unregistered pair gives 3.2333%, and QS peak is 0.000253.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-05",
+      "severity": "P2",
+      "location": "Layer 2 vs preregistration §5-2",
+      "finding": "Tag absent report-only rigid proxy, coverage/interface phase-CV and contact-radius distribution.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-06",
+      "severity": "P2",
+      "location": "R1 public hygiene",
+      "finding": "Machine pseudonym present in 23 files (31 text occurrences) and one filename. No address or account disclosed in this handoff.",
+      "status": "OPEN"
+    },
+    {
+      "id": "W1F-07",
+      "severity": "P3",
+      "location": "README reference and external manifest note",
+      "finding": "Correct preregistration reference and decimal size note to 2.24 GB or 2.08 GiB.",
+      "status": "OPEN"
+    }
+  ],
+  "not_verified": [
+    "External NPZ binary rehash or reconstruction (8 M3 files; 2238172372 bytes); C1R raw roll, boundary positions, FV, Layer 2 and grain-boundary reruns.",
+    "Legacy NPZ outside return scope.",
+    "Vertical alignment, general convergence, physical or microscopy validation."
+  ]
+}

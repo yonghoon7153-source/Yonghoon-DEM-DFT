@@ -1,0 +1,325 @@
+{
+  "all_arm_qc": {
+    "1": {
+      "hold_servo_max_abs_v_over_vslow": 0.034966,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0017333333333333333,
+        "p_bot_hold_last25_gpa": 0.005266666666666667,
+        "p_top_at_target_gpa": 0.0010333333333333334,
+        "p_top_hold_last25_gpa": 0.059366666666666665
+      },
+      "w_ext_hold_est": 2.816349999993436e-06,
+      "w_ext_hold_over_load": 0.000206789275901135
+    },
+    "2": {
+      "hold_servo_max_abs_v_over_vslow": 0.01649,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0007,
+        "p_bot_hold_last25_gpa": 0.0031,
+        "p_top_at_target_gpa": 0.00046666666666666666,
+        "p_top_hold_last25_gpa": 0.0294
+      },
+      "w_ext_hold_est": 1.4570499999966041e-06,
+      "w_ext_hold_over_load": 0.00010926099508804351
+    },
+    "3": {
+      "hold_servo_max_abs_v_over_vslow": 0.031476,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0006666666666666666,
+        "p_bot_hold_last25_gpa": 0.0024333333333333334,
+        "p_top_at_target_gpa": 0.00046666666666666666,
+        "p_top_hold_last25_gpa": 0.0537
+      },
+      "w_ext_hold_est": 2.8265499999934127e-06,
+      "w_ext_hold_over_load": 0.00023837394150377544
+    },
+    "4": {
+      "hold_servo_max_abs_v_over_vslow": 0.035262,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0019666666666666665,
+        "p_bot_hold_last25_gpa": 0.004533333333333334,
+        "p_top_at_target_gpa": 0.0009,
+        "p_top_hold_last25_gpa": 0.060066666666666664
+      },
+      "w_ext_hold_est": 4.2383500000150135e-06,
+      "w_ext_hold_over_load": 0.000313425992687455
+    },
+    "5": {
+      "hold_servo_max_abs_v_over_vslow": 0.033106,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0015666666666666667,
+        "p_bot_hold_last25_gpa": 0.0034,
+        "p_top_at_target_gpa": 0.0007666666666666667,
+        "p_top_hold_last25_gpa": 0.05463333333333333
+      },
+      "w_ext_hold_est": 2.8269000000183865e-06,
+      "w_ext_hold_over_load": 0.00015019238268791643
+    },
+    "6": {
+      "hold_servo_max_abs_v_over_vslow": 0.038508,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0012666666666666666,
+        "p_bot_hold_last25_gpa": 0.0036666666666666666,
+        "p_top_at_target_gpa": 0.0009,
+        "p_top_hold_last25_gpa": 0.061733333333333335
+      },
+      "w_ext_hold_est": 4.225499999990152e-06,
+      "w_ext_hold_over_load": 0.0002384573494011141
+    },
+    "7": {
+      "hold_servo_max_abs_v_over_vslow": 0.029389,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0026,
+        "p_bot_hold_last25_gpa": 0.0092,
+        "p_top_at_target_gpa": 0.0010666666666666667,
+        "p_top_hold_last25_gpa": 0.0477
+      },
+      "w_ext_hold_est": 2.8522499999933526e-06,
+      "w_ext_hold_over_load": 0.0001653576996187803
+    },
+    "8": {
+      "hold_servo_max_abs_v_over_vslow": 0.032898,
+      "p_target_rel_devs": {
+        "p_bot_at_target_gpa": 0.0032333333333333333,
+        "p_bot_hold_last25_gpa": 0.010966666666666666,
+        "p_top_at_target_gpa": 0.0010333333333333334,
+        "p_top_hold_last25_gpa": 0.0576
+      },
+      "w_ext_hold_est": 2.8251999999934157e-06,
+      "w_ext_hold_over_load": 0.00019976115206958518
+    }
+  },
+  "compared_leaves": {
+    "grid_shift": {
+      "count": 26,
+      "max_abs_difference": 1.5987211554602254e-14
+    },
+    "qs": {
+      "count": 35,
+      "max_abs_difference": 0.0
+    },
+    "seeds": {
+      "count": 46,
+      "max_abs_difference": 1.7763568394002505e-15
+    }
+  },
+  "hold_over_load_range": [
+    0.00010926099508804351,
+    0.000313425992687455
+  ],
+  "independent_gates": {
+    "grid_shift": {
+      "mechanical_verdict": "GO",
+      "refinement": {
+        "d_f_am_top_hold_end": 0.0282,
+        "d_phi_deformed_j_load": 0.00809,
+        "pair_pressure_parity": {
+          "p_bot_at_target_rel_target": 0.0024,
+          "p_bot_hold_last25_rel_target": 0.0028333333333333335,
+          "p_mean_at_target_rel_target": 0.0009166666666666666,
+          "p_mean_hold_last25_rel_target": 0.0014166666666666668,
+          "p_top_at_target_rel_target": 0.0005666666666666667,
+          "p_top_hold_last25_rel_target": 0.005666666666666667
+        },
+        "rel_tau2_geom16": 0.1171138562985586
+      },
+      "report_only_6c_R": {
+        "f_am_top_hold_end": 3.166666666666667,
+        "phi_deformed_j_load": 2.783683559950556,
+        "tau2_geom16": 2.92469840412765
+      },
+      "shift_xy_0125": {
+        "abs_dh_over_dx8": 0.032304,
+        "d_f_am_top_hold_end": 0.0016,
+        "d_phi_deformed_j_load": 0.00027,
+        "pair_pressure_parity": {
+          "p_bot_at_target_rel_target": 0.00023333333333333333,
+          "p_bot_hold_last25_rel_target": 0.0007333333333333333,
+          "p_mean_at_target_rel_target": 0.00018333333333333334,
+          "p_mean_hold_last25_rel_target": 0.0007166666666666667,
+          "p_top_at_target_rel_target": 0.00013333333333333334,
+          "p_top_hold_last25_rel_target": 0.0007
+        },
+        "rel_tau2_geom16": 0.010699138749341761,
+        "shift_dx_diag_flag": false
+      },
+      "transport_verdict": "SCIENTIFIC_HOLD",
+      "z_alignment_tested": false
+    },
+    "qs": {
+      "mechanical_verdict": "GO",
+      "pair_pressure_parity": {
+        "p_bot_at_target_rel_target": 0.0024333333333333334,
+        "p_bot_hold_last25_rel_target": 0.0021666666666666666,
+        "p_mean_at_target_rel_target": 0.0009333333333333333,
+        "p_mean_hold_last25_rel_target": 0.0139,
+        "p_top_at_target_rel_target": 0.0005666666666666667,
+        "p_top_hold_last25_rel_target": 0.029966666666666666
+      },
+      "primary": {
+        "d_f_am_top_hold_end": 0.0234,
+        "d_phi_deformed_j_load": 0.00276,
+        "ke_am_reduction_ratio": 2.7500000000000004,
+        "ke_am_speed_exponent": 1.4594316186372975,
+        "ke_se_reduction_ratio": 2.5,
+        "ke_se_speed_exponent": 1.3219280948873624,
+        "ke_sliding_mixed_flag": true,
+        "rel_tau2_geom16": 0.047839728018081056,
+        "t_hold_phys_rel_diff": 0.0,
+        "v_slow_ratio": 0.5,
+        "v_wall_ratio": 0.5
+      },
+      "qc": {
+        "arm1": {
+          "hold_servo_max_abs_v_over_vslow": 0.034966,
+          "p_target_rel_devs": {
+            "p_bot_at_target_gpa": 0.0017333333333333333,
+            "p_bot_hold_last25_gpa": 0.005266666666666667,
+            "p_top_at_target_gpa": 0.0010333333333333334,
+            "p_top_hold_last25_gpa": 0.059366666666666665
+          },
+          "w_ext_hold_est": 2.816349999993436e-06,
+          "w_ext_hold_over_load": 0.000206789275901135
+        },
+        "arm2": {
+          "hold_servo_max_abs_v_over_vslow": 0.01649,
+          "p_target_rel_devs": {
+            "p_bot_at_target_gpa": 0.0007,
+            "p_bot_hold_last25_gpa": 0.0031,
+            "p_top_at_target_gpa": 0.00046666666666666666,
+            "p_top_hold_last25_gpa": 0.0294
+          },
+          "w_ext_hold_est": 1.4570499999966041e-06,
+          "w_ext_hold_over_load": 0.00010926099508804351
+        }
+      },
+      "secondary": {
+        "f_am_top_at_target_diff": 0.0231,
+        "phi_at_target_diff": 0.0027
+      },
+      "transport_verdict": "GO"
+    },
+    "seeds": {
+      "mechanical_verdict": "GO",
+      "n_distinct_packs": 3,
+      "pair_pressure_parities": {
+        "arm1_arm5": {
+          "p_bot_at_target_rel_target": 0.0033,
+          "p_bot_hold_last25_rel_target": 0.0018666666666666666,
+          "p_mean_at_target_rel_target": 0.0015166666666666666,
+          "p_mean_hold_last25_rel_target": 0.0014333333333333333,
+          "p_top_at_target_rel_target": 0.0002666666666666667,
+          "p_top_hold_last25_rel_target": 0.004733333333333333
+        },
+        "arm1_arm6": {
+          "p_bot_at_target_rel_target": 0.00046666666666666666,
+          "p_bot_hold_last25_rel_target": 0.0016,
+          "p_mean_at_target_rel_target": 0.00016666666666666666,
+          "p_mean_hold_last25_rel_target": 0.0019833333333333335,
+          "p_top_at_target_rel_target": 0.00013333333333333334,
+          "p_top_hold_last25_rel_target": 0.0023666666666666667
+        },
+        "arm5_arm6": {
+          "p_bot_at_target_rel_target": 0.0028333333333333335,
+          "p_bot_hold_last25_rel_target": 0.0002666666666666667,
+          "p_mean_at_target_rel_target": 0.00135,
+          "p_mean_hold_last25_rel_target": 0.003416666666666667,
+          "p_top_at_target_rel_target": 0.00013333333333333334,
+          "p_top_hold_last25_rel_target": 0.0071
+        }
+      },
+      "stats": {
+        "f_am_top_at_target": {
+          "cv_pct": 19.943318514434523,
+          "mean": 0.645,
+          "sd": 0.12863440441810267
+        },
+        "f_am_top_hold_end": {
+          "cv_pct": 19.75947175877581,
+          "mean": 0.6468333333333334,
+          "sd": 0.1278108498263482
+        },
+        "p_bot_hold_last25_gpa": {
+          "cv_pct": 0.10054501884785579,
+          "mean": 0.3012333333333333,
+          "sd": 0.00030287511177602423
+        },
+        "p_top_hold_last25_gpa": {
+          "cv_pct": 0.38400867994271,
+          "mean": 0.28242666666666666,
+          "sd": 0.0010845429144728644
+        },
+        "phi_at_target": {
+          "cv_pct": 1.6039224889014883,
+          "mean": 0.7459766666666666,
+          "sd": 0.01196488751862436
+        },
+        "phi_deformed_j_load": {
+          "cv_pct": 1.5877492906933288,
+          "mean": 0.7431066666666667,
+          "sd": 0.011798670829094839
+        },
+        "tau2_geom16": {
+          "cv_pct": 14.89075431941257,
+          "mean": 5.425459476386119,
+          "sd": 0.8078918413279447
+        },
+        "tau2_geom_mean": 5.386766098637406,
+        "tau2_geom_sd_factor": 1.1564072780320744,
+        "tau2_log_mean": 1.6839452231599352,
+        "tau2_log_sd": 0.1453180248379955
+      },
+      "transport_verdict": "GO"
+    }
+  },
+  "mech_pass_by_arm": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true
+  },
+  "prereg_sha256": "9c51490a970973bbc6922e30a86ab2500c1234db793ff11b8eae0276af2c512e",
+  "preregistration": "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md",
+  "registered_thresholds": {
+    "hold_relative_max_inclusive": 0.005,
+    "ke_max_exclusive": 0.01,
+    "pressure_arm_pair": [
+      0.15,
+      0.1
+    ],
+    "qs_phi_f_tau": [
+      0.01,
+      0.05,
+      0.05
+    ],
+    "refinement_phi_f_tau": [
+      0.01,
+      0.05,
+      0.1
+    ],
+    "shift_phi_f_tau": [
+      0.005,
+      0.03,
+      0.05
+    ],
+    "speed_inclusive": [
+      0.49,
+      0.51
+    ]
+  },
+  "technical_identity_by_arm": {
+    "0": true,
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true
+  }
+}

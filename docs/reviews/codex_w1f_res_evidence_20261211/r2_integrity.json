@@ -1,0 +1,24 @@
+{
+  "actual": {
+    "rc": 0,
+    "reasons": [],
+    "status": "OK"
+  },
+  "registered_roles": [
+    "w1f_m3_mu25_v0025_8c_s101",
+    "w1f_m3_mu25_v00125_8c_s101",
+    "w1f_m3_mu25_v0025_10c_s101",
+    "w1f_m3_mu25_v0025_8c_shxy",
+    "w1f_m3_mu25_v0025_8c_s202",
+    "w1f_m3_mu25_v0025_8c_s303",
+    "w1f_m3_mu25_v0025_6c_s101",
+    "w1f_m3_mu00_v0025_8c_s101"
+  ],
+  "synthetic_negative": {
+    "rc": 2,
+    "reasons": [
+      "W1ES0-P201#6: derived_mismatch_vs_recomputed"
+    ],
+    "status": "REFUSED"
+  }
+}

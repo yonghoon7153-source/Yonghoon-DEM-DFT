@@ -1,0 +1,37 @@
+{
+  "integrity": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "47ffd4154a0fd1217234e01b73ea8de4f09ad9d6a2b0b70f5a95abe7b6200461"
+  },
+  "r2_offsets": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "65369a64bf4e953274a74af61c06af88cd17304e93b71a9442273142ff51e1b7"
+  },
+  "r2_integrity": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "35083d443f25c55f9ba59899ed462851c8dd6bfa0d3d82ffd86e8b446ca4cbeb"
+  },
+  "gate_arithmetic": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "a9019c2c7cb57d329b0b6aa2d9bea8f1e5722e52455bccf627e46d830dc50408"
+  },
+  "gate_frozen": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "22f2c14a5f424b6f251615afc7060dbfb39e0f36b366618f9d7e750abc6a9926"
+  },
+  "diagnostics": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "34702d20042067698bbfb278654eaa383c22fe867a322444f19b9d4499337e51"
+  },
+  "readme": {
+    "repetitions": 2,
+    "identical_lf_bytes": true,
+    "sha256": "56fea8c9ce9ff2b448d4653898aca7924f7f1d9184fbba0ab609261dbcf983a5"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "table": {
+    "w1f_gpu_bitcheck_legacy_8c_s101": {
+      "columns_matched": 11,
+      "wall_s": 8570
+    },
+    "w1f_m3_mu25_v0025_8c_s101": {
+      "columns_matched": 11,
+      "wall_s": 9597
+    },
+    "w1f_m3_mu25_v00125_8c_s101": {
+      "columns_matched": 11,
+      "wall_s": 19561
+    },
+    "w1f_m3_mu25_v0025_10c_s101": {
+      "columns_matched": 11,
+      "wall_s": 23792
+    },
+    "w1f_m3_mu25_v0025_8c_shxy": {
+      "columns_matched": 11,
+      "wall_s": 9546
+    },
+    "w1f_m3_mu25_v0025_8c_s202": {
+      "columns_matched": 11,
+      "wall_s": 12606
+    },
+    "w1f_m3_mu25_v0025_8c_s303": {
+      "columns_matched": 11,
+      "wall_s": 11876
+    },
+    "w1f_m3_mu25_v0025_6c_s101": {
+      "columns_matched": 11,
+      "wall_s": 3444
+    },
+    "w1f_m3_mu00_v0025_8c_s101": {
+      "columns_matched": 11,
+      "wall_s": 10671
+    }
+  },
+  "rows": 9,
+  "cells": 99,
+  "scope": [
+    "DEVELOPMENT_DATA_ONLY",
+    "physics_result: false",
+    "stage3_go: false",
+    "three_dimensional_go: false",
+    "z_alignment_tested: false",
+    "contact_area_role: diagnostic_only",
+    "contact_area_gated: false",
+    "2D SEM",
+    "\uc9c1\uc811 \ube44\uad50\ud558\uc9c0 \uc54a\ub294\ub2e4",
+    "SCIENTIFIC_HOLD"
+  ],
+  "wall_total": 109663,
+  "elapsed": 57327,
+  "gpu_hours": 30.461944444444445,
+  "parallel_ratio": 1.91293805711096,
+  "pressure_rel_error_pct": {
+    "p_top_at_target_gpa": [
+      "0.04666666666666666666666666667",
+      "0.1066666666666666666666666667"
+    ],
+    "p_bot_at_target_gpa": [
+      "0.06666666666666666666666666667",
+      "0.3233333333333333333333333333"
+    ],
+    "p_top_hold_last25_gpa": [
+      "2.9400",
+      "6.173333333333333333333333333"
+    ],
+    "p_bot_hold_last25_gpa": [
+      "0.2433333333333333333333333333",
+      "1.096666666666666666666666667"
+    ]
+  },
+  "physical_wall_work_pct_range": [
+    "0.01092609950882981515503730644",
+    "0.03134259926863447623062047750"
+  ],
+  "largest_unregistered_pair_if_all_pairs": [
+    "3.233333333333333333333333333",
+    "2",
+    "6",
+    "p_top_hold_last25_gpa"
+  ],
+  "ke_by_arm": {
+    "1": [
+      "0.000253",
+      "0.00005"
+    ],
+    "2": [
+      "0.000092",
+      "0.00002"
+    ],
+    "3": [
+      "0.000351",
+      "0.000059"
+    ],
+    "4": [
+      "0.000256",
+      "0.000051"
+    ],
+    "5": [
+      "0.000196",
+      "0.000045"
+    ],
+    "6": [
+      "0.000241",
+      "0.000052"
+    ],
+    "7": [
+      "0.00018",
+      "0.000063"
+    ],
+    "8": [
+      "0.000449",
+      "0.000067"
+    ]
+  }
+}
