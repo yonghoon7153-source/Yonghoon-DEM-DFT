@@ -374,5 +374,14 @@
     "발송_시각": "미상",
     "보낸_판 (가정)": "인계 db/properties/wad_a5_vasp_handoff_2026_11_24.json 의 zip (sha256 dc1fbcad… · MANIFEST 01e39753…)",
     "다음": "반송 → 인계 '보낼_때' ⑤ → V5 수집기 채택 한 번 · DEM 편지 10 은 그 뒤"
+  },
+  "⑳_반송_검사_G5_재집계_2026_12_11": {
+    "근거": "사용자 2026-12-11 업로드 wad_a5_return_2026-12-10.zip (sha256 0e0f386b5c89c881b7441d84d9479fd30a681b2dcc963f94ad100dc192d6e215) → 반입 db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/ (SHA256SUMS 6/6 OK · a5_return.tgz fb0c4f8d09314be2…)",
+    "도구_확인": "build_a5_vasp_package.py (6482901e9d9b746d…) · build_v5_vasp_package.py (90065ed5c4f7d052…) — Codex ET GO (0ff264066) 그대로 (m201 후속 코드 변경 없음)",
+    "반송_검사": "python3 -I tools/wad/build_a5_vasp_package.py --check (--manifest_sha256 01e39753… · --registry_sha256 999aa2da…) → rc 0 · status OK ('주 기준 수렴 (c1)') · W0_WAVECAR=none → A5f 227 스텝 (22.5 h · history_max 199) OK → c1 122 스텝 (11.9 h · history_max 120 · restart honoured 1 · dE +0.41310E-06 · deps -0.40404E-06) OK · c2 MISSING · 총 34.4 h / 180 h · VASP·POTCAR 등록부 일치 · 위반/고장 0 · a5_result_2026_12_11.json sha256 9731ae008d93c3771c328b152cd777dcd0f24dfbfec60c6bdae7438858535d82",
+    "판독_재현": "현재 build_v5_vasp_package.py --collect 로 2026-11-20 (a4) 집계를 다시 냄 → rc 3 · collect_G5_2026_11_20.json 과 바이트까지 같음",
+    "G5_재집계": "build_v5_vasp_package.py --collect --a5_result 한 번 → rc 0 · 미완 0/18 · G3 PASS · G4 PASS (e70 a5_c1 primary) · G5 PASS (usage_eligible true · 필수 라벨 'G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)') · 출력 db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/ (SHA256SUMS 3/3 OK · collect_G5_2026_12_11_a5.json 5f2042d4de70e339…)",
+    "기록_갱신": "wad_aprime_v5_vasp_result_2026_10_15.json (⏩_3단계_a5_반송_G5_재집계_2026_12_11) · wad_a5_vasp_handoff_2026_11_24.json (✅_반송_검사_G5_재집계_2026_12_11) · kb/projects/wad_dem_reply_draft_2026_09_23.md (§회신 10 초안 갱신 · 발송은 1저자 검토 뒤) · kb/open_items.md · kb/projects/handoff_2026_12_09_agy.md §6",
+    "by": "agy (agy/evac-2026-12-09) · 2026-12-11"
   }
 }

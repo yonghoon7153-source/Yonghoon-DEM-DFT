@@ -1,0 +1,19 @@
+W_ad a5 재시도 (V5_s_outer_A_G4_e70_far_a5) — 반송 (2026-12-10)
+받은 번들 wad_a5_vasp_2026_11_20_990f8f84.zip (zip sha dc1fbcad… 일치) · MANIFEST.sha256 = 01e39753d014f25e28efae63804500c36b0358aa3281e98eab84219c6e13d392 (env.txt 기록 일치)
+
+결과: 러너 rc 0 · final.json state OK · "c1 주 기준 수렴" → c2 는 러너가 띄우지 않음
+ A5f  OK  227 스텝  80,970 s (22.5 h, 357 s/스텝)  dE -6.2e-08  TOTEN -731.17194809 eV  (LDIPOL 끔)
+ c1   OK  122 스텝  42,828 s (11.9 h, 351 s/스텝)  dE  4.1e-07  TOTEN -731.19720202 eV  (LDIPOL 켬, 시작점 A5 WAVECAR sha 2d3097d1…)
+ 누적 34.4 h / 상한 180 h · TOTEN 은 참고용, 판정은 러너 status.tsv/final.json 기준
+ 경보: A5f 스텝 160–220 dE_stall/deps_stall (러너 경보, 중단 아님) — 그 뒤 227 에서 수렴. ⛔ 트리 관문 줄 없음, exit 8 없음.
+
+실행: mirae 64core.q@n38 1 노드 · mpirun -np 64 · NCORE 4 · KPAR 2 · SGE 134053 · 2026-12-07 11:27:40 → 12-08 21:51:47 KST
+ VASP vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Aug 19 2022 11:57:46) complex · POTCAR pp54 potpaw_PBE · NKPTS 4 · NBANDS 872
+ W0_WAVECAR=none (보존 WAVECAR 없음 — 메일 안내대로) → A5 는 A5f 로 새로 시작
+ 노드 메모리 최대 약 88 GB (60 s 샘플)
+ 잡 스크립트에 ulimit -c 0 · -l h_core=0,s_core=0 (중단 시 core 파일이 트리 관문에 걸리지 않게). 묶음 폴더에는 러너 산출물 외 아무것도 두지 않음.
+
+$ sha256sum -c a5_return.tgz.sha256
+a5_return.tgz: OK   (fb0c4f8d09314be2023fdb5b7e7dd4444ba671e669ace301357bba001bb8a933 · 281,233 B · 34 구성원)
+
+참고: INCAR · POSCAR · KPOINTS 수정 없음 · 손 재실행 없음 · round2 run_all.sh 다시 돌리지 않음. 서버 run/ 보존.

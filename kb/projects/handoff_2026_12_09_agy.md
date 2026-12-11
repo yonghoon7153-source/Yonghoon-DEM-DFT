@@ -235,6 +235,12 @@ evidenceScope: multi-source-primary
 - **12-11 07:57 KST (원격 잡 · kgy K1 블록 ② 기동 확인 — 사용자 watch)**:
   - `tmux k1_q` (`--k1_block 2` · `queue_5_b2.log`) 정상 기동: `② 바깥 0/6 [진행]` · 지금 `main_c3_T233.15 · md · t 2.3 ps · eq · T 235 K` · 누적 `87.57 / 450.0 GPU-h` · GPU `15.4 / 24 GB` (바깥 6런 ≈ 18 h → `C3` 12-12 새벽 진입 예상 · 전체 블록 ② ≈ 60–75 h).
 
+- **12-11 09:20 KST (`W_ad a5` 최종 반송 반입 · 공식 G5 재집계 · DEM 회신 10 초안 갱신 — 사용자 승인 *'ㄱㄱ'*)**:
+  - 원자료 반입: `db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/` (`SHA256SUMS` 6/6 OK · 업로드 zip `wad_a5_return_2026-12-10.zip` sha256 `0e0f386b5c89c881…` · `a5_return.tgz` `fb0c4f8d…` · 금지 파일/개인 경로 누출 0).
+  - 봉인 검사 (`build_a5_vasp_package.py --check` · 도구 `6482901e…` · MANIFEST `01e39753…` · 등록부 `999aa2da…`): **rc 0 · OK (`c1` 주 기준 수렴)** (`W0_WAVECAR=none` → `A5f` 227 스텝 OK → `c1` 122 스텝 · `MAXMIX 200` · `history_max 120` · 시작점 `A5` WAVECAR `2d3097d1…` 재시작 일치 · `c2 MISSING` · 총 34.4 / 180 h · VASP·POTCAR 5종 등록부 일치 · 위반/고장 0 · `a5_result_2026_12_11.json` `9731ae00…`).
+  - 판독 도구 재현 + 공식 G5 재집계 1회: 현재 `build_v5_vasp_package.py` (`90065ed5…`) 로 11-20 `a4` 집계 바이트 일치 확인(`rc 3`) 뒤 `--a5_result` 반영 재집계 → `db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/` (`SHA256SUMS` 3/3 OK · `collect_G5_2026_12_11_a5.json` `5f2042d4…` · **rc 0 · 18/18 완료 · G3 PASS · G4 PASS (`e70` `a5_c1` primary) · G5 PASS · `usage_eligible true`** · 필수 라벨 `G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)` · 기존 11-20 기록 무변경 보존 · W·Δ 값은 원자료 폴더에만).
+  - 기록·초안 갱신: `db/properties/wad_aprime_v5_vasp_result_2026_10_15.json` (`⏩_3단계_a5_반송_G5_재집계_2026_12_11`) · `db/properties/wad_a5_vasp_handoff_2026_11_24.json` (`✅_반송_검사_G5_재집계_2026_12_11`) · `db/properties/wad_a5_build_log_2026_11_20.json` (`⑳_반송_검사_G5_재집계_2026_12_11`) · `kb/projects/wad_dem_reply_draft_2026_09_23.md` (`§회신 10` 초안 갱신 · 발송은 1저자 검토 뒤) · `kb/open_items.md`.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

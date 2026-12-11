@@ -1,0 +1,391 @@
+{
+ "schema": "wad_a5_result/v1",
+ "job": "V5_s_outer_A_G4_e70_far_a5",
+ "package_manifest_sha256": "01e39753d014f25e28efae63804500c36b0358aa3281e98eab84219c6e13d392",
+ "registry_sha256": "999aa2dae0b137eab7934723d76effecb53bf7d2ddeb8fe687857e467f9ff1b4",
+ "common_environment_failure": null,
+ "result": {
+  "status": "OK",
+  "w0": {
+   "record": {
+    "path": "none",
+    "sha256": "",
+    "size": "",
+    "head": "",
+    "expect": {
+     "sha256": "8a65bde238eaa088a7d6832cc74523acfd8034e27c1c37f1d62ae0162394e9d9",
+     "size": "6820958848",
+     "NKPTS": "4",
+     "NBANDS": "872",
+     "ENCUT": "650.0"
+    },
+    "verified": 0,
+    "why": "업체가 없다고 적음 (W0_WAVECAR=none)",
+    "checked_utc": "2026-12-07T02:27:41Z"
+   },
+   "verified": false,
+   "verified_recomputed": false,
+   "verified_claimed": false,
+   "status": "OK"
+  },
+  "a5_eligible": [
+   true,
+   "-"
+  ],
+  "start_point": {
+   "from": "A5",
+   "sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493"
+  },
+  "start_point_record": {
+   "from": "A5",
+   "path": "run/V5_s_outer_A_G4_e70_far_a5_A5/WAVECAR",
+   "sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+   "head": "1952192 1 45200 4 872 650 ",
+   "a5_why": "-",
+   "written_utc": "2026-12-08T00:57:25Z",
+   "written_s": 1796691445
+  },
+  "start_point_rule": {
+   "from": "A5",
+   "sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+   "head": "1952192 1 45200 4 872 650 "
+  },
+  "final_record": {
+   "code": 0,
+   "state": "OK",
+   "why": "c1 주 기준 수렴",
+   "attempts": "run/V5_s_outer_A_G4_e70_far_a5_A5=20261207T022741-48398-24671 run/V5_s_outer_A_G4_e70_far_a5_c1=20261208T005749-48398-19860",
+   "written_s": 1796734305
+  },
+  "classes": {
+   "A5": [
+    "OK",
+    null
+   ],
+   "c1": [
+    "OK",
+    null
+   ],
+   "c2": [
+    "MISSING",
+    null
+   ]
+  },
+  "attempts": {
+   "A5": {
+    "dir": "run/V5_s_outer_A_G4_e70_far_a5_A5",
+    "a5_stage": "A5",
+    "env": {
+     "versions": [
+      "vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Aug 19 2022 11:57:46) complex"
+     ],
+     "potcar_species_sha256": {
+      "Li_sv": [
+       "7e51fe1804c037e1dccc81a9c376d94d693a7559600c847f4b41960edb8ab895"
+      ],
+      "P": [
+       "df60c54a93efe35c9e85ae94c010c75e9f6960a95d5595d7cdba4096d109af88"
+      ],
+      "S": [
+       "0fc7481fb0695f01bdc6462160264c5c84044ae9ec85a907d398b887a2bc3132"
+      ],
+      "Cl": [
+       "9f1b6e6ed4247ac726a768b330d26d7667cc3c95a39ff49c1d064c2d9dcce931"
+      ],
+      "Ag": [
+       "6550cfa3543261e132c169e1b98a529204624d72be14e2da2e0242bcb74a174d"
+      ]
+     },
+     "kernel_sha256": null,
+     "kernel_state": null,
+     "kernel_line": null,
+     "unreadable": []
+    },
+    "killed": false,
+    "started": true,
+    "osz_rows": 227,
+    "row_scan": {
+     "complete_rows": 227,
+     "why": "-"
+    },
+    "times": {
+     "start": 1796610461,
+     "end": 1796691430,
+     "recorded": null
+    },
+    "variant": "A5f",
+    "run_id": "20261207T022741-48398-24671",
+    "rc": 0,
+    "wall_s": 80970,
+    "attempt_json_sha256": "2daf37bf925425dc06c8ec10411138961259b901959e13d5388c0e674dd734fd",
+    "outcar_sha256": "264e62e5cb744e18d7daa2b831ff73797d510cc78818cef5f7fa19651563e3e6",
+    "n_runs": 1,
+    "version": "vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Aug 19 2022 11:57:46) complex",
+    "terminated": true,
+    "converged": true,
+    "incar_echo_lines_excluded": 0,
+    "TOTEN_eV": -731.17194809,
+    "E_sigma0_eV": -731.19919668,
+    "E_noentropy_eV": -731.25369384,
+    "Edisp_eV": -56.49428,
+    "outcar_titel": [
+     "PAW_PBE Li_sv 10Sep2004",
+     "PAW_PBE P 06Sep2000",
+     "PAW_PBE S 06Sep2000",
+     "PAW_PBE Cl 06Sep2000",
+     "PAW_PBE Ag 02Apr2005"
+    ],
+    "NGZF": 540,
+    "dipole_min_pos": 473,
+    "settings": {
+     "NIONS": 200,
+     "NELECT": 1452.0,
+     "ENCUT": 650.0,
+     "ISMEAR": 1,
+     "SIGMA": 0.14,
+     "ISPIN": 1,
+     "IVDW": 12,
+     "LDIPOL": "F",
+     "IDIPOL": 3,
+     "DIPOL_z": null,
+     "EFIELD": null,
+     "VDW_S6": 1.0,
+     "VDW_S8": 0.7875,
+     "VDW_A1": 0.4289,
+     "VDW_A2": 4.4407,
+     "VDW_RADIUS": 50.2,
+     "VDW_CNRADIUS": 21.17
+    },
+    "potcar_species_sha256": {
+     "Li_sv": "7e51fe1804c037e1dccc81a9c376d94d693a7559600c847f4b41960edb8ab895",
+     "P": "df60c54a93efe35c9e85ae94c010c75e9f6960a95d5595d7cdba4096d109af88",
+     "S": "0fc7481fb0695f01bdc6462160264c5c84044ae9ec85a907d398b887a2bc3132",
+     "Cl": "9f1b6e6ed4247ac726a768b330d26d7667cc3c95a39ff49c1d064c2d9dcce931",
+     "Ag": "6550cfa3543261e132c169e1b98a529204624d72be14e2da2e0242bcb74a174d"
+    },
+    "potcar_sha256": "abbd2ba9196a363a7f32419402e3bd8ff3a6a7690f39a8daac6e403d3dd65fa5",
+    "echo5": {
+     "missing": [],
+     "bad": []
+    },
+    "history_max": 199,
+    "rmsc_jump_steps": [],
+    "judge": {
+     "status": "OK",
+     "n_elec_steps": 227,
+     "dE": "-0.61758E-07",
+     "d_eps": "-0.14389E-06",
+     "why": "-"
+    },
+    "wavecar": {
+     "sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+     "size": 6820958848,
+     "head": "1952192 1 45200 4 872 650 ",
+     "outcar": {
+      "NKPTS": "4",
+      "NBANDS": "872",
+      "ENCUT": "650.0"
+     }
+    },
+    "outcar_dims": {
+     "NKPTS": "4",
+     "NBANDS": "872",
+     "ENCUT": "650.0"
+    },
+    "settings_sources": {
+     "DIPOL": [
+      "min pos cut 473/540"
+     ],
+     "echo": {
+      "NELM": 300.0,
+      "IALGO": 38.0,
+      "AMIX": 0.1,
+      "AMIN": 0.01,
+      "MAXMIX": 200.0,
+      "TIME": 0.4
+     },
+     "echo5": {
+      "missing": [],
+      "bad": []
+     }
+    },
+    "completeness": "OK",
+    "status": "OK"
+   },
+   "c1": {
+    "dir": "run/V5_s_outer_A_G4_e70_far_a5_c1",
+    "a5_stage": "c1",
+    "env": {
+     "versions": [
+      "vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Aug 19 2022 11:57:46) complex"
+     ],
+     "potcar_species_sha256": {
+      "Li_sv": [
+       "7e51fe1804c037e1dccc81a9c376d94d693a7559600c847f4b41960edb8ab895"
+      ],
+      "P": [
+       "df60c54a93efe35c9e85ae94c010c75e9f6960a95d5595d7cdba4096d109af88"
+      ],
+      "S": [
+       "0fc7481fb0695f01bdc6462160264c5c84044ae9ec85a907d398b887a2bc3132"
+      ],
+      "Cl": [
+       "9f1b6e6ed4247ac726a768b330d26d7667cc3c95a39ff49c1d064c2d9dcce931"
+      ],
+      "Ag": [
+       "6550cfa3543261e132c169e1b98a529204624d72be14e2da2e0242bcb74a174d"
+      ]
+     },
+     "kernel_sha256": null,
+     "kernel_state": null,
+     "kernel_line": null,
+     "unreadable": []
+    },
+    "killed": false,
+    "started": true,
+    "osz_rows": 122,
+    "row_scan": {
+     "complete_rows": 122,
+     "why": "-"
+    },
+    "times": {
+     "start": 1796691469,
+     "end": 1796734297,
+     "recorded": null
+    },
+    "variant": "c1",
+    "run_id": "20261208T005749-48398-19860",
+    "rc": 0,
+    "wall_s": 42828,
+    "attempt_json_sha256": "1d579d437a5d9dfda4d2136e202f8260bc6a414cbfd2c834ce56621ca9073eff",
+    "outcar_sha256": "63297043bfa420073105a876a63f28b5f4d9a93b7819d261af770aa31fb5277d",
+    "n_runs": 1,
+    "version": "vasp.5.4.4.18Apr17-6-g9f103f2a35 (build Aug 19 2022 11:57:46) complex",
+    "terminated": true,
+    "converged": true,
+    "incar_echo_lines_excluded": 0,
+    "TOTEN_eV": -731.19720202,
+    "E_sigma0_eV": -731.22796291,
+    "E_noentropy_eV": -731.28948469,
+    "Edisp_eV": -56.49428,
+    "outcar_titel": [
+     "PAW_PBE Li_sv 10Sep2004",
+     "PAW_PBE P 06Sep2000",
+     "PAW_PBE S 06Sep2000",
+     "PAW_PBE Cl 06Sep2000",
+     "PAW_PBE Ag 02Apr2005"
+    ],
+    "NGZF": 540,
+    "dipole_min_pos": 473,
+    "settings": {
+     "NIONS": 200,
+     "NELECT": 1452.0,
+     "ENCUT": 650.0,
+     "ISMEAR": 1,
+     "SIGMA": 0.14,
+     "ISPIN": 1,
+     "IVDW": 12,
+     "LDIPOL": "T",
+     "IDIPOL": 3,
+     "DIPOL_z": null,
+     "EFIELD": null,
+     "VDW_S6": 1.0,
+     "VDW_S8": 0.7875,
+     "VDW_A1": 0.4289,
+     "VDW_A2": 4.4407,
+     "VDW_RADIUS": 50.2,
+     "VDW_CNRADIUS": 21.17
+    },
+    "potcar_species_sha256": {
+     "Li_sv": "7e51fe1804c037e1dccc81a9c376d94d693a7559600c847f4b41960edb8ab895",
+     "P": "df60c54a93efe35c9e85ae94c010c75e9f6960a95d5595d7cdba4096d109af88",
+     "S": "0fc7481fb0695f01bdc6462160264c5c84044ae9ec85a907d398b887a2bc3132",
+     "Cl": "9f1b6e6ed4247ac726a768b330d26d7667cc3c95a39ff49c1d064c2d9dcce931",
+     "Ag": "6550cfa3543261e132c169e1b98a529204624d72be14e2da2e0242bcb74a174d"
+    },
+    "potcar_sha256": "abbd2ba9196a363a7f32419402e3bd8ff3a6a7690f39a8daac6e403d3dd65fa5",
+    "echo5": {
+     "missing": [],
+     "bad": []
+    },
+    "history_max": 120,
+    "rmsc_jump_steps": [],
+    "far": {
+     "p_z_eA": 0.299471,
+     "dipole_energy_correction_eV": -0.001254,
+     "E_fermi_eV": 0.6816,
+     "dV_step_V": 0.2679852891571637,
+     "potential_step_lines": []
+    },
+    "judge": {
+     "status": "OK",
+     "n_elec_steps": 122,
+     "dE": "0.41310E-06",
+     "d_eps": "-0.40404E-06",
+     "why": "-"
+    },
+    "restart": {
+     "record": {
+      "src_sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+      "copied_sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+      "end_sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+      "istart": "1",
+      "icharg": "0",
+      "not_read_phrase": 0,
+      "positive_regex_match": "1",
+      "honoured": 1,
+      "start_head": "1952192 1 45200 4 872 650 ",
+      "outcar": {
+       "NKPTS": "4",
+       "NBANDS": "872",
+       "ENCUT": "650.0"
+      }
+     },
+     "outcar_istart": "1",
+     "outcar_icharg": "0",
+     "not_read_phrase": false,
+     "expected_src_sha256": "2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493",
+     "expected_src_head": "1952192 1 45200 4 872 650 ",
+     "outcar_dims": {
+      "NKPTS": "4",
+      "NBANDS": "872",
+      "ENCUT": "650.0"
+     },
+     "positive_regex": "the WAVECAR file was read successfully",
+     "positive_regex_match": true
+    },
+    "settings_sources": {
+     "DIPOL": [
+      "min pos cut 473/540"
+     ],
+     "echo": {
+      "NELM": 400.0,
+      "IALGO": 38.0,
+      "AMIX": 0.1,
+      "AMIN": 0.01,
+      "MAXMIX": 200.0,
+      "TIME": 0.4
+     },
+     "echo5": {
+      "missing": [],
+      "bad": []
+     }
+    },
+    "completeness": "OK",
+    "status": "OK"
+   },
+   "c2": {
+    "dir": "run/V5_s_outer_A_G4_e70_far_a5_c2",
+    "a5_stage": "c2",
+    "status": "MISSING"
+   }
+  },
+  "ladder_violations": [],
+  "ladder_incomplete": [],
+  "review": [],
+  "aborted": [],
+  "unregistered": [],
+  "env_in": [],
+  "why": "주 기준 수렴 (c1)"
+ }
+}

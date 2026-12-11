@@ -120,5 +120,30 @@
     "상태": "v2 비준 (11-20 · 결정 active) — 빌드 전 · 그 전까지 은 G4 INCOMPLETE · 은 쪽 DEM 라벨 '미완료' 그대로 · 11-20 G5 집계는 재시도 전 기록으로 남긴다",
     "다음": "도구 (러너 · 검사기 · 수집기 + 음성 시험 · 돌연변이) → 패키지 → 독립 리뷰 → 건엽 · DEM 편지 10 은 a5 끝난 뒤 (사용자 11-20)",
     "by": "claude · 2026-11-20"
+  },
+  "⏩_3단계_a5_반송_G5_재집계_2026_12_11": {
+    "무엇": "W_ad a5 (V5_s_outer_A_G4_e70_far_a5 · 개정 5 v2 · 해석 1) 최종 반송 수령·검사 뒤 공식 G5 재집계 1회 — 기존 11-20 집계 (⏩_2단계_G5_집계_2026_11_20 · g5_collect_2026_11_20/) 와 ⏩_2026_11_20_사용자_그대로 는 재시도 전 기록으로 그대로 보존",
+    "원자료": {
+      "a5_반송_폴더": "db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/ (SHA256SUMS 6/6 OK · a5_return.tgz sha256 fb0c4f8d… · 업로드 zip wad_a5_return_2026-12-10.zip sha256 0e0f386b5c89c881…)",
+      "a5_결과_JSON": "db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/a5_result_2026_12_11.json (sha256 9731ae008d93c3771c328b152cd777dcd0f24dfbfec60c6bdae7438858535d82)",
+      "G5_재집계_폴더": "db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/ (SHA256SUMS 3/3 OK · collect_G5_2026_12_11_a5.json sha256 5f2042d4de70e3398dbf449372b2fdca82d959b5c7e9c5331380daceed1ef54b)"
+    },
+    "앞_점검": [
+      "도구 해시 대조: tools/wad/build_a5_vasp_package.py (6482901e9d9b746d…) · tools/wad/build_v5_vasp_package.py (90065ed5c4f7d052…) — Codex ET GO (0ff264066) 이후 무변경",
+      "판독 도구 재현 (개정 5 G5_재집계 · CLAUDE.md): 현재 build_v5_vasp_package.py --collect 로 2026-11-20 (a4 기준) 집계를 다시 냄 → rc 3 · collect_G5_2026_11_20.json (afecfa08…) 과 바이트까지 같음",
+      "a5 최종 반송 검사 (build_a5_vasp_package.py --check · --manifest_sha256 01e39753… · --registry_sha256 999aa2da…): rc 0 · status OK ('주 기준 수렴 (c1)') · w0 W0_WAVECAR=none (OK → A5f 새로 시작) · A5f (LDIPOL 끔 · 227 스텝 · history_max 199 · 22.5 h) OK → c1 (LDIPOL 켬 · MAXMIX 200 · AMIX 0.1 · AMIN 0.01 · NELM 400 · 시작점 A5 WAVECAR 2d3097d1… · 122 스텝 · dE +0.41310E-06 · deps -0.40404E-06 · history_max 120 · restart honoured 1 · 11.9 h) OK · c2 MISSING (정상 생략) · 총 벽시계 34.4 h / 180 h · VASP 5.4.4.18Apr17-6-g9f103f2a35 · POTCAR 5종 등록부 완전 일치 · 사다리 위반 0 · 공통 환경 고장 0"
+    ],
+    "재집계": "build_v5_vasp_package.py --collect (11-20 입력 동일 + --a5_result 9731ae008d93c377…) → rc 0 · 미완 0/18 · 출력 db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/collect_G5_2026_12_11_a5.json (sha256 5f2042d4de70e3398dbf449372b2fdca82d959b5c7e9c5331380daceed1ef54b) · 명령·점검 원문 COMMAND_AND_CHECKS.txt",
+    "판정": {
+      "G3": "PASS (기존과 같음)",
+      "G4": "PASS — e70 (ENCUT 650) 이 a5_c1 주 기준 수렴 (rule: primary · 채택 이력 first_attempt/r1/a4 SCF_NOT_CONVERGED → a5: A5 OK · c1 OK · c2 MISSING · 같은 기하 Edisp 차 bound/far 0.0 eV) 으로 PASS · k 4×3×1 PASS · SIGMA ½ PASS",
+      "G5": "PASS (G3 PASS · G4 PASS · raw_error_criteria_met true · pp_registry_validated true · usage_eligible true)",
+      "필수_부착_라벨": "「G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)」 — G4 e70 이 개정 5 재시도로 열렸으므로 G5 통과 문장에 반드시 함께 싣는다 (주 기준 수렴이라 보조 정체 폭 u_W 라벨은 붙지 않는다)",
+      "§1b_②_크기_효과": "기존과 같음 (계산됨 · '크기 민감' = ③ · ④ · ① · ② · ①_10A 아님 · ⑤ P1 짝 없음)"
+    },
+    "DEM_라벨": "카드 1a V5_G5_PASS_일_때_P1′_한정 허용 문구 + 필수 라벨 'G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)' + '표본 ①·⑤ far 공유 (독립 5회 검증 아님)' + '전체 계면 P1 값은 미검증 UMA+D3 예측 유지 (G5 통과 ≠ 보류 자동 해제 · 면적가중 가정 확인 별도)' — 회신 10 초안 갱신 (발송은 1저자 검토 뒤)",
+    "DEM_에_안_가는_것": "표본별 Δ 숫자 · VASP 총 W · 전체 계면 오차막대 주장 · 개정 5 라벨을 뗀 G5 통과 문장",
+    "값_자리": "W · Δ · 크기 효과 값은 db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/ (및 재시도 전 g5_collect_2026_11_20/) 의 파일에만 — 이 기록 · 화면 · 용훈 포메이션 표에 옮기지 않는다",
+    "by": "agy (agy/evac-2026-12-09) · 2026-12-11"
   }
 }

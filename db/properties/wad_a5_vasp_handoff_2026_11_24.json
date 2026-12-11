@@ -41,5 +41,13 @@
     "보낸_판 (가정)": "이 인계의 zip — wad_a5_vasp_2026_11_20_990f8f84.zip (sha256 dc1fbcad… · 묶음 MANIFEST.sha256 sha256 01e39753…) — 다른 판을 보냈으면 그 판으로 고친다",
     "지위": "발송됨 — 반송 대기 (업체)",
     "다음": "반송 오면 '보낼_때' ⑤ 그대로 (sha256sum -c → --check --manifest_sha256 01e39753… → 채택은 V5 수집기 --a5_result 한 번) · DEM 편지 10 은 그 뒤 (사용자 11-20)"
+  },
+  "✅_반송_검사_G5_재집계_2026_12_11": {
+    "근거": "사용자 업로드 wad_a5_return_2026-12-10.zip (sha256 0e0f386b5c89c881b7441d84d9479fd30a681b2dcc963f94ad100dc192d6e215) → 보관 db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/ (SHA256SUMS 6/6 OK · a5_return.tgz sha256 fb0c4f8d09314be2023fdb5b7e7dd4444ba671e669ace301357bba001bb8a933)",
+    "보낸_판_확정": "RETURN_NOTES.txt · run/env.txt 가 배포 zip (dc1fbcad…) 및 묶음 MANIFEST.sha256 (01e39753…) 과 일치함을 확인",
+    "반송_검사": "보낼_때 ⑤ 그대로 build_a5_vasp_package.py --check → rc 0 · OK (c1 주 기준 수렴 · A5f 227 스텝 → c1 122 스텝 · 시작점 A5 WAVECAR 2d3097d1… · 총 34.4 h / 180 h · 위반/고장 0) · a5_result_2026_12_11.json sha256 9731ae008d93c3771c328b152cd777dcd0f24dfbfec60c6bdae7438858535d82",
+    "V5_G5_재집계": "11-20 집계 바이트 재현 통과 뒤 build_v5_vasp_package.py --collect --a5_result 한 번 → rc 0 · G3 PASS · G4 PASS (e70 a5_c1 primary) · G5 PASS (usage_eligible true · 필수 라벨 'G5 원시 결과를 본 뒤 정한 재시도 (개정 5 · 1저자 결정)') · 출력 db/raw/wad_aprime_v5_vasp_2026_09_27/g5_collect_2026_12_11_a5/collect_G5_2026_12_11_a5.json (sha256 5f2042d4de70e3398dbf449372b2fdca82d959b5c7e9c5331380daceed1ef54b)",
+    "후속": "결과 기록 wad_aprime_v5_vasp_result_2026_10_15.json (⏩_3단계_a5_반송_G5_재집계_2026_12_11) 및 DEM 회신 10 초안 (kb/projects/wad_dem_reply_draft_2026_09_23.md) 갱신 완료 — 회신 10 발송은 1저자 검토 뒤",
+    "by": "agy (agy/evac-2026-12-09) · 2026-12-11"
   }
 }

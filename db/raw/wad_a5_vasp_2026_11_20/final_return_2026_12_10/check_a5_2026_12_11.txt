@@ -1,0 +1,15 @@
+# W_ad a5 최종 반송 검사 (2026-12-11 · agy/evac-2026-12-09 · CPU 파이썬 · 계산 아님)
+python3 -I tools/wad/build_a5_vasp_package.py --check \
+  --out db/inputs/wad_a5_vasp_2026_11_20 \
+  --ret <final_return_2026_12_10/a5_return.tgz 를 푼 곳> \
+  --manifest_sha256 01e39753d014f25e28efae63804500c36b0358aa3281e98eab84219c6e13d392 \
+  --registry db/raw/wad_round2_vasp_2026_10_22/pp_registry_round2_2026_10_26.json \
+  --registry_sha256 999aa2dae0b137eab7934723d76effecb53bf7d2ddeb8fe687857e467f9ff1b4 \
+  --a5_result db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/a5_result_2026_12_11.json
+rc = 0
+--- stdout ---
+  A5  OK                       A5f 
+  c1  OK                       c1 
+  c2  MISSING                   
+  ⓪ OK (확인 False) · 시작점 {'from': 'A5', 'sha256': '2d3097d14a44014b3e3fb9f60869c8a35afa0f9ad424154ec88f4400364ac493'} · 사다리 위반 없음 → OK
+  → db/raw/wad_a5_vasp_2026_11_20/final_return_2026_12_10/a5_result_2026_12_11.json (sha256 9731ae008d93c3771c328b152cd777dcd0f24dfbfec60c6bdae7438858535d82)
