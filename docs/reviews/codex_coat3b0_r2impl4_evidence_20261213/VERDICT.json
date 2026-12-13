@@ -1,0 +1,273 @@
+{
+  "request_id": "COAT3B0-R2IMPL4-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 복제본에서 수행했다. 원 스크립트 재생과 공개 합성 입력의 독립 변조를 구분했다.",
+  "verdict": "HOLD",
+  "scope": "Stage 3B-0 r2 v3.2 구현 동결 및 본 발사 준비",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R2-C1",
+  "dispositions": {
+    "wrapper_evaluator": "HOLD",
+    "execution_block": "HOLD",
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD"
+  },
+  "target_commit": "ca073b40ead395379ca8e6b537226dda2b4deff2",
+  "source_commit": "2ffe6fd1f67ac37b0df6d5d4a6bb6ba2ae553736",
+  "implementation_commit": "654adbd0c97ff5756813911b0e336def66be9049",
+  "review_tree": "a11818bf133a50e454da05bf649f3952b46ed05a",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "9c8e049686fa693b9c14915e987f0bf673361bd185b5b9d3929b40f8cbba86cb",
+  "previous_review_patch_id": "e3b8f2fadb609082114787566e88631d2a44d011",
+  "counts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 0,
+    "P3": 0,
+    "closed": 9,
+    "open": 1
+  },
+  "count_scope": "original RI-01..10",
+  "additional_counts": {
+    "P2": 1
+  },
+  "closure_matrix": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "E1",
+      "detail": "두 cum_D_coh 사본과 0점착 확장 필드 대조. 이전 변조 거부, 추가 53/53 일치.",
+      "evidence": [
+        "sparse.json",
+        "e1.json",
+        "link.json",
+        "export_check.json"
+      ],
+      "lines": "r2 845–887"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "E2",
+      "detail": "PINCH 세 창의 독립 상한만 검사한다. 같은 신호에서 양립 불가한 P_bar_W 단일 수정으로 HOLD가 PASS로 바뀌며 캐시, 후속 호출 전제, 정식 반출이 모두 수용된다.",
+      "evidence": [
+        "bands.json",
+        "bounds.json",
+        "bound_export.json",
+        "pinch_lower.json",
+        "necessary.json",
+        "window.json",
+        "dwell.json"
+      ],
+      "lines": "r2 1338–1364,1489,1566–1591,2066,2258–2277 / run 598–625,757–765"
+    },
+    {
+      "id": "RI-03",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E4",
+      "detail": "기존 예외 게시 및 과학 HOLD의 후속 차단 유지.",
+      "evidence": [
+        "regress.json",
+        "sparse.json",
+        "bands.json"
+      ],
+      "lines": "r2 2240–2277"
+    },
+    {
+      "id": "RI-04",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E4",
+      "detail": "요약 상세 변조 508건 모두 거부.",
+      "evidence": [
+        "sparse.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 verify_stage3b0_r2_summary_consistency"
+    },
+    {
+      "id": "RI-05",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E3",
+      "detail": "중복 항목·소유자·추가 파일 거부.",
+      "evidence": [
+        "block_plus.json",
+        "rollback.json"
+      ],
+      "lines": "run bundle checks"
+    },
+    {
+      "id": "RI-06",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E3",
+      "detail": "임시·최종 해시 오류 및 내용 변조 시 기존 정식본과 부분본 유지.",
+      "evidence": [
+        "rollback.json",
+        "block_plus.json"
+      ],
+      "lines": "run pre/post checks"
+    },
+    {
+      "id": "RI-07",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E3",
+      "detail": "유형 음성 대조 13건 모두 ValueError.",
+      "evidence": [
+        "d5.json",
+        "r2.json",
+        "c4extra.json"
+      ],
+      "lines": "r2 input checks"
+    },
+    {
+      "id": "RI-08",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E3",
+      "detail": "척도 비교 18,804건 유지.",
+      "evidence": [
+        "d5.json",
+        "c4extra.json"
+      ],
+      "lines": "r2 _eval_gc1_scale_invariant"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "E3",
+      "detail": "미측정 두 모드 및 개행 정수 시작 차단. 손상 표지 관찰은 별도 기재.",
+      "evidence": [
+        "rollback.json",
+        "current_block.json",
+        "block_plus.json",
+        "r4.json"
+      ],
+      "lines": "run 68–76,152–169,387"
+    },
+    {
+      "id": "RI-10",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "E5",
+      "detail": "핀 21개 일치. 1바이트 변조 시 세 진입점 거부.",
+      "evidence": [
+        "block_plus.json",
+        "current_block.json",
+        "stages.json"
+      ],
+      "lines": "run verify_code_pins"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "E2",
+      "detail": "PINCH 세 창의 독립 상한만 검사한다. 같은 신호에서 양립 불가한 P_bar_W 단일 수정으로 HOLD가 PASS로 바뀌며 캐시, 후속 호출 전제, 정식 반출이 모두 수용된다.",
+      "evidence": [
+        "bands.json",
+        "bounds.json",
+        "bound_export.json",
+        "pinch_lower.json",
+        "necessary.json",
+        "window.json",
+        "dwell.json"
+      ],
+      "lines": "r2 1338–1364,1489,1566–1591,2066,2258–2277 / run 598–625,757–765"
+    },
+    {
+      "id": "I4-N01",
+      "priority": "P2",
+      "blocking": false,
+      "within_original_ten": false,
+      "detail": "표지 내부의 공백이나 개행을 삭제하므로 O K 및 O와 K를 다른 행에 쓴 표지도 OK로 해석했다. 모의 제출 각 1회. 생성기가 쓰는 단일 OK 행을 그대로 대조할 것을 권고한다.",
+      "lines": "run 155–158,360",
+      "evidence": [
+        "current_block.json"
+      ]
+    }
+  ],
+  "earlier_nonblocking": {
+    "constant_window_rounding": "CLOSED",
+    "partial_payload_verification": "CLOSED"
+  },
+  "answers": {
+    "E1": "RI-01 CLOSED. 원 반례와 경계 대조 통과.",
+    "E2": "RI-02 OPEN. 원 반례 모두 차단. 인접 창 평균을 함께 보면 불가능한 상향·하향 단일 변조는 통과.",
+    "E3": "RI-09 CLOSED. 게이트 10/10 및 양쪽 롤백 16/16. 비정상 공백 마커는 별도 P2.",
+    "E4": "적색 #161 첫 실패 재현. #162 시험 불변. 104/104 PASS, 경고 및 건너뜀 0.",
+    "E5": "잠금, SYNC_OK, 21/21 핀 및 위생 확인. 평가기 HOLD. 공통 검증 후 거짓 PASS를 verified_complete로 반출하는 실행 블록도 HOLD."
+  },
+  "not_verified": [
+    "새 7원판 생산 궤적, 현장 자원, 실제 스케줄러 동작",
+    "외부 회수 원본 및 지정 열람 제외 자료",
+    "표본 외 임의 시계열의 완전 복원 가능성"
+  ],
+  "evidence": [
+    "bands.json",
+    "bands.py",
+    "block_e3.json",
+    "block_e3.py",
+    "block_plus.json",
+    "bound_export.json",
+    "bound_export.py",
+    "bounds.json",
+    "bounds.py",
+    "c4extra.json",
+    "current_block.json",
+    "current_block.py",
+    "d5.json",
+    "dwell.json",
+    "e1.json",
+    "e1.py",
+    "export_check.json",
+    "history.json",
+    "history.py",
+    "identity.json",
+    "identity.py",
+    "intake.json",
+    "intake.py",
+    "link.json",
+    "locks.json",
+    "locks.py",
+    "necessary.json",
+    "necessary.py",
+    "pinch_lower.json",
+    "pinch_lower.py",
+    "r2.json",
+    "r4.json",
+    "regress.json",
+    "regress.py",
+    "rollback.json",
+    "sparse.json",
+    "stages.json",
+    "stages.py",
+    "window.json"
+  ]
+}

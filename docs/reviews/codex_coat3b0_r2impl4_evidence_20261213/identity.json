@@ -1,0 +1,52 @@
+{
+  "replay_script_hashes": {
+    "r2": "8d9023a786fa3e576747aa55ba729818920d28ad4e116723ea242bd727d751d8",
+    "r4": "b6cc04ceb0f069458d36ba3e343071a0fd4650a208941b7daed7f166f3fe809a",
+    "r5": "5ab02bd105bb48765a03a5e8c7c92311968bebb7de711ef6add0617d0385b631",
+    "c4extra": "0a9c9425d8af47b74803be2e2b871e50a6c81cddc1e58fb9ab96e4073bf7a0ee",
+    "block_plus": "f796fc8a82da0207cc2c22d179dbb46d0fc91497df4e9a813a9023d4f9c0511b",
+    "sparse": "f6bb1be7ed5d2c4669b4fc0cc37a9c7488797a5ffa77b03019962a8e1db37d84",
+    "dwell": "4b5375e42dddbf1cc36a32df4de9f409c04eaa304fae21e90be5624aeb73a464",
+    "window": "d20596cf904678cd7d3ec2709760f6b1a62a25430021acd9f7de30fe585336ca",
+    "link": "4a8890e9af088f11126cb6f2679805623e7cfde2401bed80e34f7d6e96c2f6d8",
+    "export_check": "b53794c46969a32d58a554e25bbe535f1c2ee16c7326ef2d8859fa4c70586706",
+    "rollback": "47b97d2dfc2e56a378ff32a16f55d0acff54a08847c5f6ac1646f7144a34fd62",
+    "d5": "6729e672e314399d8079b734024cb8228df8933464098b7537661ed3e02ebc83"
+  },
+  "verified_from_review_archive": 12,
+  "hygiene": {
+    "scripts/test_coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": [
+        720,
+        720
+      ],
+      "prior_identical_lines": true,
+      "pattern_only": true
+    },
+    "scripts/coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/codex_coat3b0_r2impl4_request_20261213.md": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    }
+  },
+  "red": {
+    "161": "RI-01 accepted adh_cum_d_coh_only before implementation"
+  }
+}

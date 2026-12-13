@@ -1,0 +1,176 @@
+[
+  {
+    "mock_only": true,
+    "arm_id": "S3B0R2_C36_MU50_DT36_S202",
+    "n": 27481,
+    "k": 1,
+    "dt": 0.00029951130151247864,
+    "scale": 0.0072,
+    "Jmax": 0.0016481120294705802,
+    "I_pinch": 0.2289044485375806,
+    "windows": {
+      "P_bar_W": {
+        "width": 0.4161899064319647,
+        "measured": 0.55,
+        "upper_bound": 0.55
+      },
+      "P_bar_W_half": {
+        "width": 0.20809495321598234,
+        "measured": 1.1,
+        "upper_bound": 1.1
+      },
+      "P_bar_W_double": {
+        "width": 0.8323798128639294,
+        "measured": 0.275,
+        "upper_bound": 0.275
+      }
+    },
+    "replaced_P_bar_W": 0.5,
+    "archive_tests": [
+      {
+        "tag": "control",
+        "verdict": "3B0_R2_PASS",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_PASS",
+        "summary_verdict": "3B0_R2_PASS"
+      },
+      {
+        "tag": "plateau",
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": false
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_HOLD",
+        "summary_verdict": "3B0_R2_HOLD"
+      },
+      {
+        "tag": "change_P_bar_W_only",
+        "verdict": "3B0_R2_PASS",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_PASS",
+        "summary_verdict": "3B0_R2_PASS"
+      }
+    ]
+  },
+  {
+    "mock_only": true,
+    "arm_id": "S3B0R2_C36_MU50_DT36_S202",
+    "n": 27481,
+    "k": 625,
+    "dt": 0.00029951130151247864,
+    "scale": 0.0072,
+    "Jmax": 2.6369792471529285e-06,
+    "I_pinch": 0.2289044485375806,
+    "windows": {
+      "P_bar_W": {
+        "width": 0.4161899064319647,
+        "measured": 0.5499999999999942,
+        "upper_bound": 0.55
+      },
+      "P_bar_W_half": {
+        "width": 0.20809495321598234,
+        "measured": 1.0999999999999883,
+        "upper_bound": 1.1
+      },
+      "P_bar_W_double": {
+        "width": 0.8323798128639294,
+        "measured": 0.2749999999999971,
+        "upper_bound": 0.275
+      }
+    },
+    "replaced_P_bar_W": 0.5,
+    "archive_tests": [
+      {
+        "tag": "control",
+        "verdict": "3B0_R2_PASS",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_PASS",
+        "summary_verdict": "3B0_R2_PASS"
+      },
+      {
+        "tag": "plateau",
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": false
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_HOLD",
+        "summary_verdict": "3B0_R2_HOLD"
+      },
+      {
+        "tag": "change_P_bar_W_only",
+        "verdict": "3B0_R2_PASS",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "rc": 0,
+        "published": true,
+        "files": 10,
+        "neutral": true,
+        "manifest_rows": 9,
+        "manifest_exact": true,
+        "sha256sum_rc": 0,
+        "bundle_class": "verified_complete",
+        "env_verdict": "3B0_R2_PASS",
+        "summary_verdict": "3B0_R2_PASS"
+      }
+    ]
+  }
+]

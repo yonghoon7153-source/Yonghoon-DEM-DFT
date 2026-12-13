@@ -1,0 +1,32 @@
+{
+  "r2": {
+    "script_sha": "8d9023a786fa3e576747aa55ba729818920d28ad4e116723ea242bd727d751d8",
+    "rc": 0,
+    "warnings": 0,
+    "direct": {
+      "all_steps": 31,
+      "start_index": 15,
+      "tail_steps": 16,
+      "tail_sum_fsum": 7.70545321133495e-06,
+      "diag": {
+        "steps": 16,
+        "jbn_sum": 7.70545321133495e-06
+      },
+      "first_excluded": 1.440395556640428e-06,
+      "all_sum": 8.147559605508333e-05
+    },
+    "raw_fields": 74
+  },
+  "r4": {
+    "script_sha": "b6cc04ceb0f069458d36ba3e343071a0fd4650a208941b7daed7f166f3fe809a",
+    "rc": 0,
+    "warnings": 0,
+    "negative_controls": 38
+  },
+  "c4extra": {
+    "script_sha": "0a9c9425d8af47b74803be2e2b871e50a6c81cddc1e58fb9ab96e4073bf7a0ee",
+    "rc": 0,
+    "warnings": 0,
+    "compares": 18804
+  }
+}

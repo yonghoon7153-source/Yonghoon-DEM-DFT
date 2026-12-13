@@ -1,0 +1,236 @@
+{
+  "production_calls": 0,
+  "child_stub": "raises at dispatch, 1 call denotes permission",
+  "id": "S3B0R2_C36_MU50_DT36_S202",
+  "pulse": {
+    "steps": 27481,
+    "dt": 0.00029951130151247864,
+    "W": 0.4161899064319647,
+    "Jmax": 1.0782406854449231e-06,
+    "k": 1,
+    "I_pinch": 0.00014975565075623932,
+    "computed": {
+      "P_bar_W": 0.0003598252827419786,
+      "P_bar_W_half": 0.0007196505654839573,
+      "P_bar_W_double": 0.0001799126413709893
+    },
+    "upper_by_impulse": 0.0003598252827419786,
+    "altered_P_bar_W": 0.5,
+    "exceedance": 1389.5632796835375
+  },
+  "cases": [
+    {
+      "case": "constant",
+      "valid": true,
+      "errors": [],
+      "cache_reused": true,
+      "eval_verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": true,
+      "child_stub_calls": 1,
+      "child_rc": 2,
+      "child_reason": "EVALUATION_EXCEPTION:RuntimeError"
+    },
+    {
+      "case": "one_pulse",
+      "valid": true,
+      "errors": [],
+      "cache_reused": true,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "consistent": true,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "one_pulse_change_P_bar_W_only",
+      "valid": false,
+      "errors": [
+        "P_bar_W_exceeds_blade_impulse_upper_bound"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "nonzero_D_both_views",
+      "valid": false,
+      "errors": [
+        "cum_D_coh_nonzero_on_wad0",
+        "gate_GL_failed"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "nonzero_D_change_ledger_only",
+      "valid": false,
+      "errors": [
+        "cum_D_coh_nonzero_on_wad0",
+        "cum_D_coh_adhesion_ledger_mismatch"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "adhesion.active_coh_particles_max",
+      "valid": false,
+      "errors": [
+        "adhesion_active_coh_particles_max_invalid"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "adhesion.max_E_coh",
+      "valid": false,
+      "errors": [
+        "adhesion_max_E_coh_invalid"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "adhesion.w_ad",
+      "valid": false,
+      "errors": [
+        "adhesion_w_ad_mismatch"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "direct_dwell_disagreement",
+      "valid": false,
+      "errors": [
+        "P_dwell_mismatch_dwell_second_half_jbn_sum"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "tail_cohesion",
+      "valid": false,
+      "errors": [
+        "tail_active_coh_nonzero_on_wad0",
+        "tail_classifier_mismatch_disk_0:SEPARATED!=ATTACHED"
+      ],
+      "cache_reused": false,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "consistent": false,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    },
+    {
+      "case": "zero_dwell_hold",
+      "valid": true,
+      "errors": [],
+      "cache_reused": true,
+      "eval_verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "consistent": true,
+      "child_stub_calls": 0,
+      "child_rc": 2,
+      "child_reason": "PREREQ_3B0_R2_HOLD"
+    }
+  ],
+  "summary_mutations": [
+    {
+      "verdict": "3B0_R2_PASS",
+      "all_rejected": {
+        "G3B0-R2-L": 105,
+        "G3B0-R2-NEG": 12,
+        "G3B0-R2-C": 145
+      }
+    },
+    {
+      "verdict": "3B0_R2_HOLD",
+      "all_rejected": {
+        "G3B0-R2-L": 105,
+        "G3B0-R2-NEG": 12,
+        "G3B0-R2-C": 129
+      }
+    }
+  ]
+}

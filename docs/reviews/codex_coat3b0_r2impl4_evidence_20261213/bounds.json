@@ -1,0 +1,545 @@
+{
+  "solver_calls": 0,
+  "synthetic": true,
+  "S": 0.0072,
+  "W": 0.4161899064319647,
+  "arm": "S3B0R2_C36_MU50_DT36_S202",
+  "dt": 0.00029951130151247864,
+  "control_count": 42,
+  "controls_verified": 42,
+  "window_count": 126,
+  "above_rejected": 126,
+  "max_error": 2.1307400288606004e-12,
+  "paired_inputs": [
+    {
+      "k": 1,
+      "peak_J": 0.0016481120294705802,
+      "I_pinch": 0.2289044485375806,
+      "windows": {
+        "P_bar_W_half": {
+          "bound": 1.1,
+          "actual": 1.1,
+          "relative_error": 0.0
+        },
+        "P_bar_W": {
+          "bound": 0.55,
+          "actual": 0.55,
+          "relative_error": 0.0
+        },
+        "P_bar_W_double": {
+          "bound": 0.275,
+          "actual": 0.275,
+          "relative_error": 0.0
+        }
+      },
+      "altered_W": 0.5
+    },
+    {
+      "k": 625,
+      "peak_J": 2.6369792471529285e-06,
+      "I_pinch": 0.22890444853758068,
+      "windows": {
+        "P_bar_W_half": {
+          "bound": 1.1,
+          "actual": 1.0999999999999883,
+          "relative_error": -1.0658141036401503e-14
+        },
+        "P_bar_W": {
+          "bound": 0.55,
+          "actual": 0.5499999999999942,
+          "relative_error": -1.0658141036401503e-14
+        },
+        "P_bar_W_double": {
+          "bound": 0.275,
+          "actual": 0.2749999999999971,
+          "relative_error": -1.0658141036401503e-14
+        }
+      },
+      "altered_W": 0.5
+    }
+  ],
+  "cases": [
+    {
+      "case": "constant_control",
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "cached": true,
+      "child_stub_entries": 1,
+      "rc_after_refusal_or_immediate_mock_stop": 2
+    },
+    {
+      "case": "actual_1",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "cached": true,
+      "child_stub_entries": 0,
+      "rc_after_refusal_or_immediate_mock_stop": 2
+    },
+    {
+      "case": "lower_only_W_1",
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "cached": true,
+      "child_stub_entries": 1,
+      "rc_after_refusal_or_immediate_mock_stop": 2
+    },
+    {
+      "case": "actual_625",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "cached": true,
+      "child_stub_entries": 0,
+      "rc_after_refusal_or_immediate_mock_stop": 2
+    },
+    {
+      "case": "lower_only_W_625",
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "cached": true,
+      "child_stub_entries": 1,
+      "rc_after_refusal_or_immediate_mock_stop": 2
+    }
+  ],
+  "controls": [
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 1,
+      "n": 54962,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 625,
+      "n": 54962,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.0436096431476471e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 41222,
+      "n": 54962,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.2714274078007293e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 41222,
+      "n": 54962,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 6.297184995673888e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 41222,
+      "n": 54962,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.416289804496046e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "k": 54962,
+      "n": 54962,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 1,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 625,
+      "n": 27481,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.0436096431476471e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.2725376308253544e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 2.1307400288606004e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.416289804496046e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "k": 27481,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 1,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 625,
+      "n": 27481,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.0436096431476471e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.2725376308253544e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 2.1307400288606004e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.416289804496046e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "k": 27481,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 1,
+      "n": 36641,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 625,
+      "n": 36641,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.6986412276764895e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 27481,
+      "n": 36641,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.6298074001497298e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 27481,
+      "n": 36641,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 5.797584634592567e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 27481,
+      "n": 36641,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 2.462474668618597e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "k": 36641,
+      "n": 36641,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 1,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 625,
+      "n": 27481,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.0436096431476471e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.2725376308253544e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 2.1307400288606004e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.416289804496046e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "k": 27481,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 1,
+      "n": 18321,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 625,
+      "n": 18321,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 5.718758799844181e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 13741,
+      "n": 18321,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.66275931596283e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 13741,
+      "n": 18321,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.262101534393878e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 13741,
+      "n": 18321,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 9.914291609902648e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "k": 18321,
+      "n": 18321,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 1,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 0.0,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 625,
+      "n": 27481,
+      "height": 1.0,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.0436096431476471e-14,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.49,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.2725376308253544e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.495,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 2.1307400288606004e-12,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 20611,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 7.416289804496046e-13,
+      "above_rejected": 3
+    },
+    {
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "k": 27481,
+      "n": 27481,
+      "height": 0.5,
+      "verified": true,
+      "errors": [],
+      "max_abs_relative_error": 1.1102230246251565e-15,
+      "above_rejected": 3
+    }
+  ]
+}
