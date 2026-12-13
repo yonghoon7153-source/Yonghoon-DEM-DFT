@@ -54,14 +54,14 @@ d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coatin
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
-b0a40f75eabfb16005f9878cc70bcc09d631207054711441e344c4fa2a3e959d  scripts/coating_mpm_stage3b_r2.py
+ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
 d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6  scripts/test_coating_mpm_stage3b.py
-84d71ebe13a8e0c98d77561905529f1f5941c379ba356fa851074ce43603b78b  scripts/test_coating_mpm_stage3b_r2.py
+df5ba6c5e3fec0a5222330636c6e4405474e9ceef32653d376ab002314b0d518  scripts/test_coating_mpm_stage3b_r2.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
@@ -149,16 +149,16 @@ do_check() {
             ;;
     esac
 
-    # RI-09: enforce dry-bench OK marker before start; allow initial check & dry-bench in fresh directory
+    # RI-09 & I4-N01: enforce exact raw 3-byte OK-line dry-bench marker before start; allow initial check & dry-bench
     if [ "$check_mode" = "__internal_dry_bench__" ]; then
         :
     elif [ -f "$RUN/.dry_bench_last_status" ]; then
-        local db_st
-        db_st="$(cat "$RUN/.dry_bench_last_status" 2>/dev/null | tr -d '[:space:]')"
-        if [ "$db_st" = "OK" ]; then
+        local db_bytes
+        db_bytes="$(wc -c < "$RUN/.dry_bench_last_status" 2>/dev/null | tr -d '[:space:]')"
+        if [ "$db_bytes" = "3" ] && awk 'NR == 1 && $0 == "OK" { ok = 1; next } { ok = 0; exit 1 } END { exit (ok ? 0 : 1) }' "$RUN/.dry_bench_last_status" 2>/dev/null; then
             echo "  OK dry-bench marker: last dry-bench passed within 36h budget"
         else
-            echo "  FAIL dry-bench marker=${db_st:-EMPTY} — rerun dry-bench successfully before start"
+            echo "  FAIL dry-bench marker invalid (expected exact OK line) — rerun dry-bench successfully before start"
             fail=$((fail + 1))
         fi
     elif [ "$check_mode" = "__internal_start__" ]; then

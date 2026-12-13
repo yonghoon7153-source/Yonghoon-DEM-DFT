@@ -1339,8 +1339,10 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
         if isinstance(pn_sub, dict):
             pn_k = s3b._safe_exact_int(pn_sub.get("n_jbn_positive"))
             pn_jmax = s3b._safe_finite_float(pn_sub.get("max_jbn"))
-            _, _, _, dt_pn_p, _, _ = phase_bounds["PINCH"]
+            pn_lo_p, pn_hi_p, _, dt_pn_p, _, _ = phase_bounds["PINCH"]
+            n_pn_p = pn_hi_p - pn_lo_p + 1
             denom_pn = dt_pn_p * scale_bn
+            w_c309 = float(s3b.W_C309)
             if pn_k is not None and pn_jmax is not None and pn_k >= 0 and pn_jmax >= 0.0:
                 ip_v = s3b._safe_finite_float(r.get("I_pinch"))
                 if ip_v is not None and ip_v >= 0.0:
@@ -1348,7 +1350,6 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                         errs.append("I_pinch_nonzero_with_zero_pinch_blade_impulse")
                     elif pn_k > 0 and ip_v > (float(pn_k) * pn_jmax / scale_bn) * (1.0 + load_fp_tol):
                         errs.append("I_pinch_exceeds_blade_impulse_upper_bound")
-                w_c309 = float(s3b.W_C309)
                 for pk, w_len in (
                     ("P_bar_W", w_c309),
                     ("P_bar_W_half", 0.5 * w_c309),
@@ -1362,6 +1363,26 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                             ub_win = min(pn_jmax / denom_pn, (float(pn_k) * pn_jmax) / (scale_bn * w_len))
                             if pv > ub_win * (1.0 + load_fp_tol):
                                 errs.append(f"{pk}_exceeds_blade_impulse_upper_bound")
+                            if pn_k == 1 and dt_pn_p <= 0.5 * w_c309:
+                                exp_1p = pn_jmax / (scale_bn * w_len)
+                                if not _rel_match(pv, exp_1p, rel_tol=load_fp_tol):
+                                    errs.append(f"{pk}_mismatch_single_pinch_impulse")
+
+            # RI-02: adjacent C3-09 window necessary inequalities on same nonnegative PINCH signal (T_pinch >= 2W):
+            # M(W/2)/2 <= M(W) <= M(W/2) and M(W)/2 <= M(2W) <= M(W)
+            pw_v = s3b._safe_finite_float(r.get("P_bar_W"))
+            pwh_v = s3b._safe_finite_float(r.get("P_bar_W_half"))
+            pwd_v = s3b._safe_finite_float(r.get("P_bar_W_double"))
+            if (
+                float(n_pn_p) * dt_pn_p >= 2.0 * w_c309
+                and pw_v is not None and pw_v >= 0.0
+                and pwh_v is not None and pwh_v >= 0.0
+                and pwd_v is not None and pwd_v >= 0.0
+            ):
+                if (0.5 * pwh_v > pw_v * (1.0 + load_fp_tol)) or (pw_v > pwh_v * (1.0 + load_fp_tol)):
+                    errs.append("P_bar_W_inconsistent_with_P_bar_W_half")
+                if (0.5 * pw_v > pwd_v * (1.0 + load_fp_tol)) or (pwd_v > pw_v * (1.0 + load_fp_tol)):
+                    errs.append("P_bar_W_inconsistent_with_P_bar_W_double")
 
         nhf = s3b._safe_exact_int(bdiag.get("n_hold_free_jbn_pos"))
         mhf = s3b._safe_finite_float(bdiag.get("max_hold_free_jbn"))
