@@ -6,9 +6,9 @@ printf '#\041/bin/bash\n' > ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh
 cat >> ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh <<'S3B0_R2_RUN_EOF'
 # Coating 2D MPM Stage 3B-0 r2 (v3.2 ratified, R2-A) — 7-Disk Cluster W_ad=0 Baseline (7 arms)
 # De-identified host-agnostic runner: supports RUN_MODE=local (cpu_workstation) or RUN_MODE=slurm (cpu_cluster).
-# Enforces 21-file SHA-256 pins (locked Stage 3A 4a06dcd7... + Stage 3B v2.3 b31cb64b... 0 bytes modified),
-# fail-closed Slurm rc/format checks, strict duplicate-key & scope-flag pre/post-archive verification,
-# neutral numeric tar owner (0:0), self-excluding SHA256SUMS.txt, and separate partial recovery archive.
+# Enforces 21-file SHA-256 pins in check/bundle/bundle-partial (RI-10), fail-closed Slurm rc/format/overflow/CPU>=workers checks (RI-09),
+# dry-bench failure blocking before start (RI-09), external pre-archive manifest & verdict binding (RI-05),
+# strict unpack/promotion/sha256 exit-code checks (RI-06), neutral numeric tar owner (0:0), and separate partial recovery archive.
 # Never embeds host aliases, hostnames, IPs, accounts, or private home paths.
 # Usage:
 #   PY_VENV=/path/to/venv/bin/python bash ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh check
@@ -59,16 +59,58 @@ d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coatin
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
-bf6277f8f578980dd68febad835b79cc58140d39cf27ca553c125bf52c12304e  scripts/coating_mpm_stage3b_r2.py
+af2f4b80cd1f48c46fcffcfc1183cc43b45e28c5f18547a83fa0411d44c23bb0  scripts/coating_mpm_stage3b_r2.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
 d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6  scripts/test_coating_mpm_stage3b.py
-72f2df7006613ab86d59372ebf3a22c8bf320d84f662a2dbecd90d8f7ed80a9d  scripts/test_coating_mpm_stage3b_r2.py
+b790a83287455f97dad200c8584cf64cddfc631085ecbc8dbcfc8f19bfa7dbde  scripts/test_coating_mpm_stage3b_r2.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
+
+is_safe_uint() {
+    local v="$1"
+    local max_v="$2"
+    printf '%s' "$v" | awk -v mx="$max_v" '
+        /^[0-9]+$/ && length($0) <= 7 { if (($0 + 0) <= mx) exit 0 }
+        { exit 1 }
+    '
+}
+
+verify_code_pins() {
+    if [ -d "$CODE_ROOT" ]; then
+        local code_bad=0
+        local expect_sha rel_path got_sha
+        while read -r expect_sha rel_path; do
+            [ -z "$expect_sha" ] && continue
+            if [ -f "$CODE_ROOT/$rel_path" ]; then
+                got_sha="$(sha256sum "$CODE_ROOT/$rel_path" 2>/dev/null | awk '{print $1}')"
+                if [ "$got_sha" = "$expect_sha" ]; then
+                    :
+                else
+                    echo "  FAIL sha256 mismatch: $rel_path"
+                    code_bad=$((code_bad + 1))
+                fi
+            else
+                echo "  FAIL missing pinned file: $rel_path"
+                code_bad=$((code_bad + 1))
+            fi
+        done <<SHA_LIST
+$PINNED_SHA256
+SHA_LIST
+        if [ "$code_bad" -eq 0 ]; then
+            echo "  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)"
+            return 0
+        else
+            return "$code_bad"
+        fi
+    else
+        echo "  FAIL CODE_ROOT directory missing (extract stage3b0_r2_code.tgz first)"
+        return 1
+    fi
+}
 
 do_check() {
     local fail=0
@@ -93,13 +135,42 @@ do_check() {
             ;;
     esac
 
+    # RI-09: block start/check if a prior dry-bench failed or exceeded 36h budget (bypassed only while re-running dry-bench)
+    if [ "${SKIP_DRY_BENCH_MARKER:-0}" -ne 1 ] && [ -f "$RUN/.dry_bench_last_status" ]; then
+        local db_st
+        db_st="$(cat "$RUN/.dry_bench_last_status" 2>/dev/null | tr -d '[:space:]')"
+        if [ "$db_st" = "OK" ]; then
+            echo "  OK dry-bench marker: last dry-bench passed within 36h budget"
+        else
+            echo "  FAIL dry-bench marker=${db_st:-EMPTY} — rerun dry-bench successfully before start"
+            fail=$((fail + 1))
+        fi
+    fi
+
+    local workers_ok=0
+    case "$WORKERS" in
+        1|2|3|4|5|6|7|8|9|10|11|12|14|16)
+            if is_safe_uint "$LIMIT_S" 10000000 && [ "$LIMIT_S" -gt 0 ] 2>/dev/null; then
+                echo "  OK workers=${WORKERS} (limit_s=${LIMIT_S}; 6 thread vars = 1)"
+                workers_ok=1
+            else
+                echo "  FAIL limit_s=${LIMIT_S} must be a safe positive integer"
+                fail=$((fail + 1))
+            fi
+            ;;
+        *)
+            echo "  FAIL workers=${WORKERS} out of safe integer range"
+            fail=$((fail + 1))
+            ;;
+    esac
+
     if [ "$RUN_MODE" = "local" ]; then
         if command -v free >/dev/null 2>&1; then
             local mem_line mem_total mem_avail
             mem_line="$(free -g | awk '/^Mem:/ {print $2, $7}')"
             mem_total="$(echo "$mem_line" | awk '{print $1}')"
             mem_avail="$(echo "$mem_line" | awk '{print $2}')"
-            if [ -n "$mem_avail" ] && [ "$mem_avail" -ge "$MIN_FREE_GB" ] 2>/dev/null; then
+            if is_safe_uint "$mem_avail" 1000000 && is_safe_uint "$MIN_FREE_GB" 1000000 && [ "$mem_avail" -ge "$MIN_FREE_GB" ]; then
                 echo "  OK memory: total=${mem_total}G avail=${mem_avail}G (need >= ${MIN_FREE_GB}G)"
             else
                 echo "  FAIL memory: total=${mem_total:-?}G avail=${mem_avail:-?}G < ${MIN_FREE_GB}G"
@@ -162,12 +233,15 @@ do_check() {
             else
                 used_cpus="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '
                     NF == 0 { next }
-                    NF == 2 && $2 ~ /^[0-9]+$/ { if ($1 == q) s += $2; next }
+                    NF == 2 && $2 ~ /^[0-9]+$/ && length($2) <= 7 { if ($1 == q) s += $2; next }
                     { bad = 1; exit }
-                    END { if (bad) print "INVALID"; else print s + 0 }
+                    END { if (bad || s > 1000000) print "INVALID"; else print s + 0 }
                 ')"
-                if [ -n "$used_cpus" ] && [ "$used_cpus" -ge 0 ] 2>/dev/null && [ "$SLURM_CPUS" -gt 0 ] 2>/dev/null && [ "$SLURM_CPU_CAP" -gt 0 ] 2>/dev/null; then
-                    if [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
+                if is_safe_uint "$used_cpus" 1000000 && is_safe_uint "$SLURM_CPUS" 1000000 && is_safe_uint "$SLURM_CPU_CAP" 1000000 && [ "$SLURM_CPUS" -gt 0 ] && [ "$SLURM_CPU_CAP" -gt 0 ]; then
+                    if [ "$workers_ok" -eq 1 ] && [ "$SLURM_CPUS" -lt "$WORKERS" ]; then
+                        echo "  FAIL SLURM_CPUS=${SLURM_CPUS} < WORKERS=${WORKERS} (under-allocated Slurm CPUs)"
+                        fail=$((fail + 1))
+                    elif [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
                         echo "  OK qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} <= cap=${SLURM_CPU_CAP}"
                     else
                         echo "  FAIL qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} > cap=${SLURM_CPU_CAP}"
@@ -183,21 +257,6 @@ do_check() {
             fail=$((fail + 1))
         fi
     fi
-
-    case "$WORKERS" in
-        1|2|3|4|5|6|7|8|9|10|11|12|14|16)
-            if [ -n "$LIMIT_S" ] && [ "$LIMIT_S" -gt 0 ] 2>/dev/null; then
-                echo "  OK workers=${WORKERS} (limit_s=${LIMIT_S}; 6 thread vars = 1)"
-            else
-                echo "  FAIL limit_s=${LIMIT_S} must be a positive integer"
-                fail=$((fail + 1))
-            fi
-            ;;
-        *)
-            echo "  FAIL workers=${WORKERS} out of safe integer range"
-            fail=$((fail + 1))
-            ;;
-    esac
 
     if [ -z "$PY_VENV" ]; then
         echo "  FAIL PY_VENV unset — pass explicit venv python path"
@@ -216,34 +275,10 @@ do_check() {
         fail=$((fail + 1))
     fi
 
-    if [ -d "$CODE_ROOT" ]; then
-        local code_bad=0
-        local expect_sha rel_path got_sha
-        while read -r expect_sha rel_path; do
-            [ -z "$expect_sha" ] && continue
-            if [ -f "$CODE_ROOT/$rel_path" ]; then
-                got_sha="$(sha256sum "$CODE_ROOT/$rel_path" | awk '{print $1}')"
-                if [ "$got_sha" = "$expect_sha" ]; then
-                    :
-                else
-                    echo "  FAIL sha256 mismatch: $rel_path"
-                    code_bad=$((code_bad + 1))
-                fi
-            else
-                echo "  FAIL missing pinned file: $rel_path"
-                code_bad=$((code_bad + 1))
-            fi
-        done <<SHA_LIST
-$PINNED_SHA256
-SHA_LIST
-        if [ "$code_bad" -eq 0 ]; then
-            echo "  OK code sha256 pins: 21/21 matched (locked 3A 4a06dcd7... + 3B b31cb64b...)"
-        else
-            fail=$((fail + code_bad))
-        fi
-    else
-        echo "  FAIL CODE_ROOT directory missing (extract stage3b0_r2_code.tgz first)"
-        fail=$((fail + 1))
+    verify_code_pins
+    local pin_bad=$?
+    if [ "$pin_bad" -ne 0 ]; then
+        fail=$((fail + pin_bad))
     fi
 
     case "$OUT_DIR" in
@@ -287,9 +322,21 @@ SHA_LIST
 }
 
 do_dry_bench() {
-    do_check || return 2
+    SKIP_DRY_BENCH_MARKER=1 do_check || return 2
+    mkdir -p "$RUN"
     echo "=== Running V2-B02 2-stage non-contact + contact-active dry timing benchmark (r2 52,660 / 105,319 steps) ==="
-    "$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b_r2.py" --dry-bench
+    local db_out db_rc db_ok
+    db_out="$("$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b_r2.py" --dry-bench)"
+    db_rc=$?
+    printf '%s\n' "$db_out"
+    db_ok="$("$PY_VENV" -c 'import json, sys; d=json.loads(sys.stdin.read()); print("OK" if d.get("status")=="DRY_BENCH_OK" and d.get("fits_36h_budget") is True else "FAIL")' <<< "$db_out" 2>/dev/null || echo "FAIL")"
+    if [ "$db_rc" -eq 0 ] && [ "$db_ok" = "OK" ]; then
+        echo "OK" > "$RUN/.dry_bench_last_status"
+        return 0
+    else
+        echo "FAIL" > "$RUN/.dry_bench_last_status"
+        return 2
+    fi
 }
 
 do_start() {
@@ -442,10 +489,11 @@ do_bundle() {
         echo "STOP PY_VENV unset or not executable — required for mandatory receipt validation"
         return 2
     fi
-    if [ -f "$CODE_ROOT/scripts/coating_mpm_stage3b_r2.py" ]; then
-        :
-    else
-        echo "STOP validator CODE_ROOT/scripts/coating_mpm_stage3b_r2.py missing"
+
+    # RI-10: always re-verify all 21 validator & upstream code sha256 pins before importing validator
+    verify_code_pins
+    if [ $? -ne 0 ]; then
+        echo "STOP validator code sha256 pin verification failed"
         return 2
     fi
 
@@ -473,7 +521,9 @@ print("OK" if isinstance(d, dict) else "BAD")
     fi
 
     local stage="$RUN/.bundle_stage"
+    local expected_sums="$RUN/.bundle_expected.sha256"
     rm -rf "$stage"
+    rm -f "$expected_sums"
     mkdir -p "$stage"
     cp "$OUT_DIR/stage3b0_r2_summary.json" "$stage/stage3b0_r2_summary.json"
 
@@ -561,11 +611,15 @@ print(("OK:" + str(chk["verdict"])) if chk.get("pass") is True else ("BAD:" + ",
 }
 ENV_JSON
     (cd "$stage" && find . -type f -not -name 'SHA256SUMS.txt' | sed 's|^\./||' | sort | xargs sha256sum > SHA256SUMS.txt)
-    if (cd "$stage" && sha256sum -c --quiet SHA256SUMS.txt); then
-        :
+    local exp_rows
+    exp_rows="$(wc -l < "$stage/SHA256SUMS.txt" | tr -d ' ')"
+    if [ "$exp_rows" -eq 9 ] && (cd "$stage" && sha256sum -c --quiet SHA256SUMS.txt); then
+        # RI-05: pin the pre-archive 9-line manifest outside $stage so archive mutations cannot pass undetected
+        cp "$stage/SHA256SUMS.txt" "$expected_sums"
     else
-        echo "STOP staged SHA256SUMS.txt self-verification failed"
+        echo "STOP staged SHA256SUMS.txt self-verification failed (rows=${exp_rows})"
         rm -rf "$stage"
+        rm -f "$expected_sums"
         return 2
     fi
 
@@ -577,16 +631,27 @@ ENV_JSON
     rm -rf "$stage"
     if [ "$tar_rc" -ne 0 ]; then
         echo "STOP tar failed (rc=${tar_rc})"
-        rm -f "$tmp_tgz"
+        rm -f "$tmp_tgz" "$expected_sums"
         return 2
     fi
 
     local vdir="$RUN/.bundle_verify"
     rm -rf "$vdir"
     mkdir -p "$vdir"
-    tar -xzf "$tmp_tgz" -C "$vdir"
-    local vcnt vid_ok post_chk
+    if tar -xzf "$tmp_tgz" -C "$vdir"; then
+        :
+    else
+        echo "STOP post-archive unpack failed"
+        rm -rf "$vdir"
+        rm -f "$tmp_tgz" "$expected_sums"
+        return 2
+    fi
+    local vcnt vid_ok post_chk manifest_ok
     vcnt="$(find "$vdir" -type f | wc -l | tr -d ' ')"
+    manifest_ok="BAD"
+    if [ -f "$vdir/SHA256SUMS.txt" ] && cmp -s "$vdir/SHA256SUMS.txt" "$expected_sums"; then
+        manifest_ok="OK"
+    fi
     vid_ok="OK"
     for arm in $EXPECTED_ARMS; do
         if [ -f "$vdir/$arm/arm_receipt.json" ]; then
@@ -613,26 +678,52 @@ from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 import coating_mpm_stage3b_r2 as r2
 root = Path(sys.argv[2])
+want_v = sys.argv[3]
 recs = r2._load_arm_receipts_r2(root, "S3B0R2_")
 ev = r2.evaluate_stage3b0_r2_suite(recs)
 summ = r2._load_json_strict(root / "stage3b0_r2_summary.json")
+env = r2._load_json_strict(root / "env_host.json")
 chk = r2.verify_stage3b0_r2_summary_consistency(summ, ev)
-print("OK" if chk.get("pass") is True else "BAD")
-' "$CODE_ROOT/scripts" "$vdir" 2>/dev/null || echo "BAD")"
-    if [ "$vcnt" -eq 10 ] && [ "$vid_ok" = "OK" ] && [ "$post_chk" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
-        mv -f "$tmp_tgz" "$tgz"
+ok = (
+    chk.get("pass") is True
+    and chk.get("verdict") == want_v
+    and isinstance(env, dict)
+    and env.get("bundle_class") == "verified_complete"
+    and env.get("recomputed_verdict") == want_v
+)
+print("OK" if ok else "BAD")
+' "$CODE_ROOT/scripts" "$vdir" "$recomp_verdict" 2>/dev/null || echo "BAD")"
+    if [ "$vcnt" -eq 10 ] && [ "$manifest_ok" = "OK" ] && [ "$vid_ok" = "OK" ] && [ "$post_chk" = "OK" ] && (cd "$vdir" && sha256sum -c --quiet SHA256SUMS.txt); then
+        :
     else
-        echo "STOP post-archive verification failed (files=${vcnt} id_check=${vid_ok} content=${post_chk})"
+        echo "STOP post-archive verification failed (files=${vcnt} manifest=${manifest_ok} id_check=${vid_ok} content=${post_chk})"
         rm -rf "$vdir"
-        rm -f "$tmp_tgz"
+        rm -f "$tmp_tgz" "$expected_sums"
+        return 2
+    fi
+
+    # RI-06: verify atomic promotion and final digest exit codes before reporting success
+    if mv -f "$tmp_tgz" "$tgz"; then
+        :
+    else
+        echo "STOP failed to promote verified archive to stage3b0_r2_receipt.tgz"
+        rm -rf "$vdir"
+        rm -f "$tmp_tgz" "$expected_sums"
         return 2
     fi
     rm -rf "$vdir"
+    rm -f "$expected_sums"
 
-    local tgz_sha
-    tgz_sha="$(sha256sum "$tgz" | awk '{print $1}')"
-    echo "BUNDLED file=stage3b0_r2_receipt.tgz class=verified_complete verdict=${recomp_verdict} arms=7 sha256=${tgz_sha}"
-    return 0
+    local tgz_sha sha_rc
+    tgz_sha="$(sha256sum "$tgz" 2>/dev/null | awk '{print $1}')"
+    sha_rc=$?
+    if [ "$sha_rc" -eq 0 ] && [ -f "$tgz" ] && [ -n "$tgz_sha" ]; then
+        echo "BUNDLED file=stage3b0_r2_receipt.tgz class=verified_complete verdict=${recomp_verdict} arms=7 sha256=${tgz_sha}"
+        return 0
+    else
+        echo "STOP failed to hash promoted stage3b0_r2_receipt.tgz (rc=${sha_rc})"
+        return 2
+    fi
 }
 
 do_bundle_partial() {
@@ -650,10 +741,15 @@ do_bundle_partial() {
             return 2
             ;;
     esac
-    if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ] && [ -f "$CODE_ROOT/scripts/coating_mpm_stage3b_r2.py" ]; then
+    if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then
         :
     else
-        echo "STOP PY_VENV and validator script are required for bundle-partial"
+        echo "STOP PY_VENV is required for bundle-partial"
+        return 2
+    fi
+    verify_code_pins
+    if [ $? -ne 0 ]; then
+        echo "STOP validator code sha256 pin verification failed for bundle-partial"
         return 2
     fi
 
@@ -718,17 +814,33 @@ ENV_PART_JSON
     fi
 
     local ptgz="$RUN/stage3b0_r2_partial_receipt.tgz"
-    tar --owner=0 --group=0 --numeric-owner -czf "$ptgz" -C "$stage" .
+    local tmp_ptgz="$RUN/.stage3b0_r2_partial_receipt.tmp.tgz"
+    rm -f "$tmp_ptgz"
+    tar --owner=0 --group=0 --numeric-owner -czf "$tmp_ptgz" -C "$stage" .
     local tar_rc=$?
     rm -rf "$stage"
     if [ "$tar_rc" -ne 0 ]; then
         echo "STOP partial tar failed (rc=${tar_rc})"
+        rm -f "$tmp_ptgz"
         return 2
     fi
-    local ptgz_sha
-    ptgz_sha="$(sha256sum "$ptgz" | awk '{print $1}')"
-    echo "BUNDLED_PARTIAL file=stage3b0_r2_partial_receipt.tgz class=partial_or_unverified verdict=${recomp_v} arms=${found_arms}/7 sha256=${ptgz_sha}"
-    return 0
+    if mv -f "$tmp_ptgz" "$ptgz"; then
+        :
+    else
+        echo "STOP failed to promote partial archive"
+        rm -f "$tmp_ptgz"
+        return 2
+    fi
+    local ptgz_sha psha_rc
+    ptgz_sha="$(sha256sum "$ptgz" 2>/dev/null | awk '{print $1}')"
+    psha_rc=$?
+    if [ "$psha_rc" -eq 0 ] && [ -f "$ptgz" ] && [ -n "$ptgz_sha" ]; then
+        echo "BUNDLED_PARTIAL file=stage3b0_r2_partial_receipt.tgz class=partial_or_unverified verdict=${recomp_v} arms=${found_arms}/7 sha256=${ptgz_sha}"
+        return 0
+    else
+        echo "STOP failed to hash promoted partial archive"
+        return 2
+    fi
 }
 
 cmd="${1:-check}"
@@ -745,4 +857,4 @@ case "$cmd" in
         ;;
 esac
 S3B0_R2_RUN_EOF
-if [ "$(md5sum < ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh | cut -c1-32)" = 91d7a6cf9004835f2adb93cd90fa5127 ]; then chmod +x ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh && bash ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
+if [ "$(md5sum < ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh | cut -c1-32)" = 0baaf5cb16a02e8ac8d2c8a1170d20f5 ]; then chmod +x ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh && bash ~/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh check; else echo "STOP md5 mismatch — aborted without running"; exit 2; fi
