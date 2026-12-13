@@ -73,6 +73,10 @@ def _make_valid_r2_receipt(
         s_acc += n_ph
         t_acc += n_ph * dt_ph
 
+    n_hf = phases[-1][1]
+    dt_hf = phases[-1][2]
+    exp_tail_steps = min(n_hf, int(math.ceil(s3b.TAIL_WINDOW_TIME / float(dt_hf))))
+
     n_pos = list(n_pos_per_disk) if n_pos_per_disk is not None else [0, 0, 0, 11, 0, 0, 14]
     n_dir = list(n_dir_per_disk) if n_dir_per_disk is not None else [0, 0, 0, 5, 0, 0, 6]
     lc_corr = list(lc_corr_per_disk) if lc_corr_per_disk is not None else [0.0, 0.0, 0.0, 0.042, 0.0, 0.0, 0.046]
@@ -89,9 +93,10 @@ def _make_valid_r2_receipt(
     ke_tot = float(math.fsum(ke_d))
     e_tot = ke_tot + u_el_tot
     w_ad = float(spec["w_ad"])
-    lc_th = 0.11 if lc_corr_tot > 0.0 else 0.0
-    lam_jn_pin = (w_ad * lc_corr_tot / u_el_pin) if (s_pinched and u_el_pin > 0.0) else None
-    lam_th_pin = (w_ad * lc_th / u_el_pin) if (s_pinched and u_el_pin > 0.0) else None
+    theta_dw_eps = 35.0 if lc_corr_tot > 0.0 else 0.0
+    lc_th = float(cm.R_AM * math.radians(theta_dw_eps))
+    lam_jn_pin = (0.0 if w_ad == 0.0 else w_ad * lc_corr_tot / u_el_pin) if (s_pinched and u_el_pin > 0.0) else None
+    lam_th_pin = (0.0 if w_ad == 0.0 else w_ad * lc_th / u_el_pin) if (s_pinched and u_el_pin > 0.0) else None
 
     cats = ["ATTACHED"] * n_attached + ["SEPARATED"] * (7 - n_attached)
     per_disk_sep = []
@@ -149,7 +154,7 @@ def _make_valid_r2_receipt(
         "dt_eff": float(spec["dt_eff"]),
         "steps_done": int(spec["planned_steps"]),
         "sim_time": float(t_acc),
-        "tail_window_steps": 100,
+        "tail_window_steps": int(exp_tail_steps),
         "elapsed_s": 1.0,
         "ms_per_step": 0.01,
         "y_blade0": r2.Y_BLADE0_R2,
@@ -176,12 +181,18 @@ def _make_valid_r2_receipt(
         "pinched_disk_ids_dwell_end": s_pinched,
         "n_pinched_dwell_end": len(s_pinched),
         "L_c_theta_total": lc_th,
+        "theta_react_dwell_end_deg": {
+            "eps_half": theta_dw_eps,
+            "eps": theta_dw_eps,
+            "eps_double": theta_dw_eps,
+        },
         "e_tot_release_start_cluster": e_tot,
         "ke_release_start_cluster": ke_tot,
         "u_el_release_start_per_disk": u_el,
         "u_el_total_release_start_cluster": u_el_tot,
         "u_el_pinched_release_start": u_el_pin,
         "ke_apic_release_start_per_disk": ke_d,
+        "ke_release_start_sum_consistent": True,
         "ke_pinched_release_start": ke_pin,
         "ke_over_e_tot_pinched_release_start": (ke_pin / (ke_pin + u_el_pin)) if (ke_pin + u_el_pin) > 0.0 else None,
         "Lambda_jn": (w_ad * lc_raw_tot / e_tot) if e_tot > 0.0 else None,
@@ -850,6 +861,295 @@ class TestStage3B0R2(unittest.TestCase):
             self.assertEqual(p_part.returncode, 0, p_part.stdout + p_part.stderr)
             self.assertIn("class=partial_or_unverified", p_part.stdout)
             self.assertTrue((run_work / "stage3b0_r2_partial_receipt.tgz").is_file())
+
+    def test_07_RI01_RI02_RI03_RI04_RI07_RI08_RI09_wrapper_and_evaluator_hardening(self) -> None:
+        import warnings
+
+        specs = {sp["arm_id"]: sp for sp in r2.build_stage3b0_r2_specs()}
+        base_id = "S3B0R2_C36_MU50_DT36_S202"
+        sp_base = specs[base_id]
+        suite = _make_valid_3b0_r2_suite()
+        self.assertEqual(r2.evaluate_stage3b0_r2_suite(suite)["verdict"], "3B0_R2_PASS")
+
+        # RI-01: exact tail_window_steps (695 for 36c DT36), mandatory min_am_jn_node_raw, grid, blade err, observables
+        for bad_mut in [
+            lambda d: d.__setitem__("tail_window_steps", 1),
+            lambda d: d.pop("min_am_jn_node_raw"),
+            lambda d: d.__setitem__("grid", 300),
+            lambda d: d.__setitem__("max_abs_y_blade_err_dwell", 0.1),
+            lambda d: d.pop("I_pinch"),
+            lambda d: d.pop("P_dwell"),
+            lambda d: d.pop("P_bar_W_double"),
+            lambda d: d.pop("per_disk_tail_am_jn_max"),
+        ]:
+            rec = copy.deepcopy(suite[base_id])
+            bad_mut(rec)
+            chk = r2._verify_arm_spec_and_ledger_r2(rec, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk["pass"], f"RI-01 failed to reject mutation: {chk}")
+
+        # RI-01 valid scientific HOLD (P_dwell=0.0 with all observables present) passes G3B0-R2-L and yields 3B0_R2_HOLD
+        s_hold = copy.deepcopy(suite)
+        s_hold[base_id]["P_dwell"] = 0.0
+        ev_hold = r2.evaluate_stage3b0_r2_suite(s_hold)
+        self.assertTrue(ev_hold["gates"]["G3B0-R2-L"])
+        self.assertFalse(ev_hold["gates"]["G3B0-R2-C"])
+        self.assertEqual(ev_hold["verdict"], "3B0_R2_HOLD")
+
+        # RI-02: KE sum mismatch, sum_consistent=False, missing/negative/contradictory blade_diag, pos>0/dir=0, theta/len, raw/zero eps
+        ri02_cases = [
+            lambda d: d["ke_apic_release_start_per_disk"].__setitem__(1, 1.0),
+            lambda d: d.__setitem__("ke_release_start_sum_consistent", False),
+            lambda d: d["blade_projection_diag"].pop("PINCH"),
+            lambda d: d["blade_projection_diag"]["HOLD_FREE"].__setitem__("steps", -1),
+            lambda d: d["blade_projection_diag"]["DWELL"].__setitem__("n_jbn_positive", -2),
+            lambda d: d["blade_projection_diag"]["HOLD_FREE"].__setitem__("max_jbn", 1e-16),
+            lambda d: d["n_pos_am_nodes_dwell_end_per_disk"].__setitem__(1, 1),
+            lambda d: d["theta_react_dwell_end_deg"].__setitem__("eps", 0.0),
+            lambda d: d["L_c_jn_per_disk_raw"].__setitem__(3, d["L_c_jn_per_disk_raw"][3] + 5e-13),
+            lambda d: d.__setitem__("Lambda_jn_pinched_el", -5e-13),
+            lambda d: d.__setitem__("Lambda_theta_pinched_el", 5e-13),
+        ]
+        for idx, fn in enumerate(ri02_cases):
+            rec = copy.deepcopy(suite[base_id])
+            fn(rec)
+            chk = r2._verify_arm_spec_and_ledger_r2(rec, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk["pass"], f"RI-02 case {idx} should fail: {chk}")
+
+        # RI-03: pin read PermissionError overwrites stale PASS with HOLD & rc=2; published HOLD blocks 3B-1 r2 worker
+        with tempfile.TemporaryDirectory() as td:
+            out_dir = Path(td) / "out3b0"
+            out_dir.mkdir()
+            for aid, rec in suite.items():
+                (out_dir / aid).mkdir()
+                (out_dir / aid / "arm_receipt.json").write_text(json.dumps(rec), encoding="utf-8")
+            self.assertEqual(r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_dir), "--allow-no-git"]), 0)
+            orig_read_bytes = Path.read_bytes
+
+            def _perm_err(p: Path) -> bytes:
+                if p.name == "coating_mpm_stage3b.py":
+                    raise PermissionError("injected")
+                return orig_read_bytes(p)
+
+            with mock.patch.object(Path, "read_bytes", _perm_err):
+                rc_perm = r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_dir), "--allow-no-git"])
+            self.assertEqual(rc_perm, 2)
+            self.assertEqual(json.loads((out_dir / "stage3b0_r2_summary.json").read_text())["verdict"], "3B0_R2_HOLD")
+
+            # Publish exception HOLD with valid receipts -> 3B-1 r2 must refuse launch with 0 worker calls
+            with mock.patch.object(r2, "collect_stage3b_r2_provenance", side_effect=RuntimeError("prov_boom")):
+                self.assertEqual(r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_dir), "--allow-no-git"]), 2)
+            out_3b1 = Path(td) / "out3b1"
+            out_3b1.mkdir()
+            with mock.patch.object(r2, "_run_one_3b_r2_worker", side_effect=AssertionError("worker called")) as wmock:
+                rc_3b1 = r2.main(["--run-3b1-r2", "--out", str(out_3b1), "--base-3b0-r2-dir", str(out_dir), "--allow-no-git"])
+            self.assertEqual(rc_3b1, 2)
+            self.assertEqual(wmock.call_count, 0)
+
+        # RI-04: summary consistency rejects missing/stale I_pinch_collapse_diag and false COMPLETE_ALL_EXITED
+        ev_good = r2.evaluate_stage3b0_r2_suite(suite)
+        summ_good = copy.deepcopy(ev_good)
+        summ_good["arm_statuses"] = {k: v["status"] for k, v in suite.items()}
+        self.assertTrue(r2.verify_stage3b0_r2_summary_consistency(summ_good, ev_good)["pass"])
+
+        s_nodiag = copy.deepcopy(summ_good)
+        del s_nodiag["details"]["G3B0-R2-C"]["I_pinch_collapse_diag"]
+        self.assertFalse(r2.verify_stage3b0_r2_summary_consistency(s_nodiag, ev_good)["pass"])
+
+        s_ex = copy.deepcopy(summ_good)
+        s_ex["arm_statuses"][base_id] = "COMPLETE_ALL_EXITED"
+        self.assertFalse(r2.verify_stage3b0_r2_summary_consistency(s_ex, ev_good)["pass"])
+
+        suite_ip0 = copy.deepcopy(suite)
+        suite_ip0[base_id]["I_pinch"] = 0.0
+        ev_ip0 = r2.evaluate_stage3b0_r2_suite(suite_ip0)
+        self.assertFalse(r2.verify_stage3b0_r2_summary_consistency(summ_good, ev_ip0)["pass"])
+
+        # RI-07: strict types in compute_lc_jn_corrected_lattice (no warnings) & fail-closed direct API
+        for x_v, j_v, g_v in [
+            (0.5, [1.0, 1.0], np.int64(300)),
+            (0.5, [True, True], 300),
+            (0.5, [True, 1.0], 300),
+            (0.5, ["1", "1"], 300),
+            ("0.5", [1.0, 1.0], 300),
+            (0.5, np.array([complex(1.0, math.inf), 1.0]), 300),
+        ]:
+            with warnings.catch_warnings(record=True) as wrec:
+                warnings.simplefilter("always")
+                with self.assertRaises(ValueError):
+                    r2.compute_lc_jn_corrected_lattice([[x_v, 0.4], [151 / 300.0, 0.4]], j_v, g_v)
+                self.assertEqual(len(wrec), 0, f"unexpected warning for {(x_v, j_v, g_v)}")
+
+        for bad_direct in [
+            {**suite[base_id], "w_ad": -0.001},
+            {**suite[base_id], "L_c_jn_per_disk_raw": [1e308] * 7},
+        ]:
+            ev_d = r2.evaluate_stage3b0_r2_suite({**suite, base_id: bad_direct})
+            self.assertEqual(ev_d["verdict"], "3B0_R2_HOLD")
+
+        # RI-08: scale-invariant GC-1 rejects tiny triple [9.5e-33, 9.6e-33, 1e-32] identically to ordinary scale
+        for triple in ([0.095, 0.096, 0.1], [9.5e-33, 9.6e-33, 1e-32]):
+            s_sc = copy.deepcopy(suite)
+            for aid_k, val_k in zip(
+                ("S3B0R2_C18_MU50_DT36_S202", "S3B0R2_C24_MU50_DT36_S202", base_id, "S3B0R2_C36_MU50_DT36H_S202"),
+                triple + [triple[-1]],
+            ):
+                s_sc[aid_k]["P_dwell"] = val_k
+            ev_sc = r2.evaluate_stage3b0_r2_suite(s_sc)
+            self.assertEqual(ev_sc["verdict"], "3B0_R2_HOLD")
+            self.assertFalse(ev_sc["details"]["G3B0-R2-C"]["grid_18_24_36"]["P_dwell"]["ord_ok"])
+
+        # RI-09 (r2): inconsistent elapsed_s vs ms_per_step rejected as DRY_BENCH_FAIL
+        fake_probes = [
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 180, "elapsed_s": 18.0, "ms_per_step": 100.0, "I_pinch": 1.0},
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 45.0, "ms_per_step": 100.0, "I_pinch": 1.0},
+        ]
+        with mock.patch.object(r2, "run_stage3b_r2_cluster_arm", side_effect=fake_probes):
+            dry_bad = r2.run_stage3b_r2_dry_timing(None)
+        self.assertEqual(dry_bad["status"], "DRY_BENCH_FAIL")
+        self.assertFalse(dry_bad["fits_36h_budget"])
+
+    def test_08_RI05_RI06_RI09_RI10_runner_bundle_and_launcher_hardening(self) -> None:
+        if os.name == "nt":
+            self.skipTest("fake-Slurm bash E2E runs on POSIX/WSL")
+
+        sh_path = REPO / "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh"
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            code_copy = td_p / "code"
+            fake_bin = td_p / "bin"
+            run_work = td_p / "run_work"
+            out_work = td_p / "out_work"
+            fake_bin.mkdir()
+            run_work.mkdir()
+            out_work.mkdir()
+
+            m_pins = re.search(r'PINNED_SHA256="\n(.*?)\n"', sh_path.read_text(encoding="utf-8"), re.S)
+            self.assertIsNotNone(m_pins)
+            for ln in m_pins.group(1).splitlines():
+                if not ln.strip():
+                    continue
+                _, rel = ln.strip().split(None, 1)
+                dst = code_copy / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / rel, dst)
+
+            sbatch_log = td_p / "sbatch.log"
+            def _mkexe(name: str, body: str) -> None:
+                p = fake_bin / name
+                p.write_text("#!/bin/bash\nset -u\n" + body + "\n", encoding="utf-8")
+                p.chmod(p.stat().st_mode | stat.S_IXUSR)
+
+            _mkexe("sinfo", 'echo "cpu*|up|14-00:00:00|4|mix|100/508/0/608"')
+            _mkexe("squeue", 'case "$*" in *"-n "*) exit 0 ;; *"%q %C"*) echo "${QUOTA:-cpu-60 53}"; exit 0 ;; esac')
+            _mkexe("sbatch", f'echo "$*" >> "{sbatch_log}"; echo "999002"')
+            _mkexe("mv", 'if [ "${FAIL_MV:-0}" = "1" ]; then exit 1; fi\nexec /usr/bin/mv "$@"')
+            _mkexe(
+                "tar",
+                'if [ "${1:-}" = "--owner=0" ] && [ -n "${MUTATE:-}" ]; then\n'
+                '  stage="$7"\n'
+                '  cd "$stage" || exit 98\n'
+                '  if [ "$MUTATE" = "paired_hold" ]; then\n'
+                '    cp "$MUT_ARM" S3B0R2_C36_MU50_DT36_S202/arm_receipt.json\n'
+                '    cp "$MUT_HOLD" stage3b0_r2_summary.json\n'
+                '    find . -type f -not -name SHA256SUMS.txt | sed "s|^\\./||" | sort | xargs sha256sum > SHA256SUMS.txt\n'
+                '  elif [ "$MUTATE" = "truncated_manifest" ]; then\n'
+                '    head -n 1 SHA256SUMS.txt > short && /usr/bin/mv short SHA256SUMS.txt\n'
+                '  fi\n'
+                'fi\n'
+                'exec /usr/bin/tar "$@"',
+            )
+            _mkexe(
+                "fake_py",
+                f'for a in "$@"; do if [ "$a" = "--dry-bench" ]; then echo DRY_BENCH_FAIL; exit 2; fi; done\n'
+                f'exec "{sys.executable}" "$@"',
+            )
+
+            env_base = os.environ.copy()
+            env_base.update({
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "RUN_DIR": str(run_work),
+                "CODE_ROOT": str(code_copy),
+                "OUT_DIR": str(out_work),
+                "RUN_MODE": "slurm",
+                "HOST_ROLE": "cpu_cluster",
+                "PY_VENV": sys.executable,
+            })
+
+            def _run(*args: str, **ov: str) -> subprocess.CompletedProcess:
+                e = dict(env_base)
+                e.update(ov)
+                return subprocess.run(["bash", str(sh_path), *args], env=e, capture_output=True, text=True)
+
+            # RI-09: SLURM_CPUS < WORKERS & integer overflow blocked for exact reason
+            p_c1 = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", SLURM_CPUS="1", QUOTA="cpu-60 59")
+            self.assertEqual(p_c1.returncode, 2, p_c1.stdout)
+            self.assertIn("SLURM_CPUS", p_c1.stdout)
+            p_ov = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", SLURM_CPUS=str(2**63 - 1))
+            self.assertEqual(p_ov.returncode, 2, p_ov.stdout)
+            self.assertIn("invalid numeric cpu quota", p_ov.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            # RI-09: failed dry-bench blocks subsequent start for exact dry-bench reason
+            p_df = _run("dry-bench", PY_VENV=str(fake_bin / "fake_py"))
+            self.assertEqual(p_df.returncode, 2, p_df.stdout)
+            p_after = _run("start", "--confirm-first-author-go", "--confirm-dft-notified")
+            self.assertEqual(p_after.returncode, 2, p_after.stdout)
+            self.assertIn("dry-bench", p_after.stdout)
+            self.assertFalse(sbatch_log.exists())
+            (run_work / ".dry_bench_last_status").unlink(missing_ok=True)
+
+            # Populate valid 7-arm PASS suite
+            suite = _make_valid_3b0_r2_suite()
+            for aid, rec in suite.items():
+                (out_work / aid).mkdir(parents=True, exist_ok=True)
+                (out_work / aid / "arm_receipt.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            self.assertEqual(r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_work), "--allow-no-git"]), 0)
+
+            # RI-05: paired PASS->HOLD mutation inside tar rejected; truncated SHA256SUMS.txt rejected
+            rev_arm = copy.deepcopy(suite["S3B0R2_C36_MU50_DT36_S202"])
+            rev_arm["P_dwell"] = 0.8
+            hold_sum = r2.evaluate_stage3b0_r2_suite({**suite, "S3B0R2_C36_MU50_DT36_S202": rev_arm})
+            hold_sum["arm_statuses"] = {k: v["status"] for k, v in suite.items()}
+            mut_arm_p = td_p / "mut_arm.json"
+            mut_hold_p = td_p / "mut_hold.json"
+            mut_arm_p.write_text(json.dumps(rev_arm), encoding="utf-8")
+            mut_hold_p.write_text(json.dumps(hold_sum), encoding="utf-8")
+
+            p_pair = _run("bundle", MUTATE="paired_hold", MUT_ARM=str(mut_arm_p), MUT_HOLD=str(mut_hold_p))
+            self.assertEqual(p_pair.returncode, 2, p_pair.stdout)
+            self.assertIn("post-archive verification failed", p_pair.stdout)
+            self.assertNotIn("class=verified_complete", p_pair.stdout)
+            self.assertFalse((run_work / "stage3b0_r2_receipt.tgz").exists())
+
+            p_trunc = _run("bundle", MUTATE="truncated_manifest")
+            self.assertEqual(p_trunc.returncode, 2, p_trunc.stdout)
+            self.assertIn("post-archive verification failed", p_trunc.stdout)
+            self.assertFalse((run_work / "stage3b0_r2_receipt.tgz").exists())
+
+            # RI-06: failed mv returns rc=2 and prints no BUNDLED / verified_complete
+            p_mv = _run("bundle", FAIL_MV="1")
+            self.assertEqual(p_mv.returncode, 2, p_mv.stdout)
+            self.assertIn("promote", p_mv.stdout)
+            self.assertNotIn("BUNDLED", p_mv.stdout)
+            self.assertFalse((run_work / "stage3b0_r2_receipt.tgz").exists())
+
+            # RI-10: 1-byte validator pin drift blocks bundle
+            cand = code_copy / "scripts/coating_mpm_stage3b_r2.py"
+            orig_b = cand.read_bytes()
+            cand.write_bytes(orig_b + b"\n")
+            p_pin = _run("bundle")
+            self.assertEqual(p_pin.returncode, 2, p_pin.stdout)
+            self.assertIn("sha256", p_pin.stdout)
+            cand.write_bytes(orig_b)
+
+            # Valid consistent scientific 3B0_R2_HOLD exports cleanly as verified_complete
+            (out_work / "S3B0R2_C36_MU50_DT36_S202" / "arm_receipt.json").write_text(json.dumps(rev_arm), encoding="utf-8")
+            (out_work / "stage3b0_r2_summary.json").write_text(json.dumps(hold_sum), encoding="utf-8")
+            p_hold_ok = _run("bundle")
+            self.assertEqual(p_hold_ok.returncode, 0, p_hold_ok.stdout + p_hold_ok.stderr)
+            self.assertIn("verdict=3B0_R2_HOLD", p_hold_ok.stdout)
 
 
 if __name__ == "__main__":
