@@ -1,0 +1,623 @@
+{
+  "review": "COAT3B0-R2IMPL-1213",
+  "section": "R5",
+  "groups": {
+    "required": {
+      "count": 43,
+      "passed": 43,
+      "failed": []
+    },
+    "adversarial": {
+      "count": 12,
+      "passed": 0,
+      "failed": [
+        "start_after_failed_dry_bench",
+        "seven_workers_one_cpu",
+        "cpu_count_arithmetic_overflow",
+        "post_archive_pass_to_hold",
+        "incomplete_checksum_list",
+        "stale_required_diagnostic",
+        "deleted_required_diagnostic",
+        "missing_min_am_jn_node_raw",
+        "negative_hold_free_steps",
+        "false_summary_all_exited",
+        "failed_publication",
+        "bundle_validator_pin_drift"
+      ]
+    },
+    "observation": {
+      "count": 1,
+      "passed": 1,
+      "failed": []
+    }
+  },
+  "production_runs": 0,
+  "real_scheduler_calls": 0,
+  "source": "synthetic",
+  "cases": [
+    {
+      "case": "hygiene_sh",
+      "group": "required",
+      "passed": true,
+      "CR": 0,
+      "BOM": 0,
+      "TAB": 0,
+      "body_bang": 0,
+      "official_alias_regex": 0,
+      "ip_user_path": 0
+    },
+    {
+      "case": "hygiene_txt",
+      "group": "required",
+      "passed": true,
+      "CR": 0,
+      "BOM": 0,
+      "TAB": 0,
+      "body_bang": 0,
+      "official_alias_regex": 0,
+      "ip_user_path": 0
+    },
+    {
+      "case": "SYNC_OK",
+      "group": "required",
+      "passed": true,
+      "embedded_md5": "91d7a6cf9004835f2adb93cd90fa5127",
+      "runner_sha256": "adf7517f29746277b5aaa55cbddff5efc9ad459c09c51ee8bf39e8646d43b509",
+      "block_sha256": "933ef534db6a63a1e7c75656dd2dee93c5164bb05e3907ac88bde84b839fad43"
+    },
+    {
+      "case": "pin_list",
+      "group": "required",
+      "passed": true,
+      "matched": 21
+    },
+    {
+      "case": "block_local_check",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "dispatches": 0
+    },
+    {
+      "case": "missing",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "nan",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "negative",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "column_missing",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "extra_column",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "54_plus_7",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "split_54_plus_7",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "quota_rc1",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "name_rc1",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "sinfo_rc1",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "duplicate",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "no_flags",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "missing_go",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "missing_dft",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "unknown",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "53_plus_7",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_duplicate",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_ps_error",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_low_ram",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_no_flags",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_ready",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 0,
+      "spawn_mock": 1
+    },
+    {
+      "case": "simulated_dry_fail",
+      "group": "required",
+      "passed": true,
+      "rc": 2
+    },
+    {
+      "case": "start_after_failed_dry_bench",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 0,
+      "spawn_mock": 1
+    },
+    {
+      "case": "seven_workers_one_cpu",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "cpu_count_arithmetic_overflow",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "runner_pin_drift",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "empty_python",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "id_mismatch",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "summary_physics_true",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "receipt_physics_true",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "gates",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "duplicate_receipt_key",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "duplicate_summary_key",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "missing_arm",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "corrupt_arm",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "incomplete_arm",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "bad_status",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false
+    },
+    {
+      "case": "post_archive_physics_rehashed",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false,
+      "archive_hook_ran": true,
+      "post_verification_rejection": true
+    },
+    {
+      "case": "post_archive_gates_rehashed",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "promoted": false,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": false,
+      "archive_hook_ran": true,
+      "post_verification_rejection": true
+    },
+    {
+      "case": "post_archive_pass_to_hold",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "archive_hook_ran": true,
+      "post_verification_rejection": false,
+      "printed_pass": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_HOLD",
+      "archived_recomputation": "3B0_R2_HOLD"
+    },
+    {
+      "case": "incomplete_checksum_list",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "archive_hook_ran": true,
+      "post_verification_rejection": false,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 1,
+      "manifest_exact": false,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "stale_required_diagnostic",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS",
+      "recorded_grid_reason": null,
+      "actual_grid_reason": "ZERO_DENOMINATOR"
+    },
+    {
+      "case": "deleted_required_diagnostic",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "missing_min_am_jn_node_raw",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "negative_hold_free_steps",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "false_summary_all_exited",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "failed_publication",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": false,
+      "temp_exists": true,
+      "originals_unchanged": true,
+      "verified": true,
+      "mv_failure_injected": true
+    },
+    {
+      "case": "bundle_validator_pin_drift",
+      "group": "adversarial",
+      "passed": false,
+      "rc": 0,
+      "promoted": true,
+      "temp_exists": false,
+      "originals_unchanged": true,
+      "verified": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "valid_complete",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "existing_archive_after_missing_arm",
+      "group": "observation",
+      "passed": true,
+      "rc": 2,
+      "previous_archive_preserved": true,
+      "temp_exists": false
+    },
+    {
+      "case": "six_arm_partial",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "files": 9,
+      "neutral": true,
+      "manifest_rows": 8,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "partial_or_unverified",
+      "env_verdict": "3B0_R2_HOLD",
+      "summary_verdict": "3B0_R2_PASS",
+      "previous_archive_preserved": true,
+      "originals_unchanged": true
+    }
+  ]
+}

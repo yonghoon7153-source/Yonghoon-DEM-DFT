@@ -1,0 +1,403 @@
+{
+  "check0": {
+    "status": "CHECK_3B0_R2_OK",
+    "registration": "coating_stage3b0_r2_7disk_baseline_20261213_v3_2",
+    "posthoc_amendment": true,
+    "amendment_id": "G3B0-R2-C1",
+    "y_b_end_r2": 0.44,
+    "y_rel_end_r2": 0.52,
+    "n_arms": 7,
+    "arm_ids": [
+      "S3B0R2_C36_MU50_DT36H_S202",
+      "S3B0R2_C36_MU50_DT36_S202",
+      "S3B0R2_C36_MU50_DT36_S101",
+      "S3B0R2_C24_MU50_DT24H_S202",
+      "S3B0R2_C24_MU50_DT36_S202",
+      "S3B0R2_C24_MU50_DT24_S202",
+      "S3B0R2_C18_MU50_DT36_S202"
+    ],
+    "planned_steps": {
+      "S3B0R2_C36_MU50_DT36H_S202": 105319,
+      "S3B0R2_C36_MU50_DT36_S202": 52660,
+      "S3B0R2_C36_MU50_DT36_S101": 52660,
+      "S3B0R2_C24_MU50_DT24H_S202": 70213,
+      "S3B0R2_C24_MU50_DT36_S202": 52660,
+      "S3B0R2_C24_MU50_DT24_S202": 35107,
+      "S3B0R2_C18_MU50_DT36_S202": 52660
+    },
+    "contact_mode": "legacy_node",
+    "zero_t0_halo_and_phi_b_all": true,
+    "locked_stage3a_sha256_ok": true,
+    "locked_stage3b_sha256_ok": true
+  },
+  "check1": {
+    "status": "CHECK_3B1_R2_OK",
+    "registration": "coating_stage3b1_r2_7disk_wad_sweep_20261213_v3_2",
+    "n_arms": 9,
+    "max_n_sub": 2,
+    "min_T_coh_over_dt_eff": 24.193253783521627,
+    "contact_mode": "legacy_node",
+    "locked_stage3a_sha256_ok": true,
+    "locked_stage3b_sha256_ok": true
+  },
+  "conditional_n_sub": 3,
+  "probes": [
+    {
+      "cells": 36,
+      "steps_done": 30,
+      "I_pinch": 0.0,
+      "elapsed_s": 3.44591581900022,
+      "ms_per_step": 114.86386063334066,
+      "status": "COMPLETE"
+    },
+    {
+      "cells": 12,
+      "steps_done": 30,
+      "I_pinch": 0.0,
+      "elapsed_s": 0.42829773999983445,
+      "ms_per_step": 14.276591333327815,
+      "status": "COMPLETE"
+    },
+    {
+      "cells": 12,
+      "steps_done": 180,
+      "I_pinch": 0.1348337128894117,
+      "elapsed_s": 2.729065300998627,
+      "ms_per_step": 15.161473894436817,
+      "status": "COMPLETE"
+    },
+    {
+      "cells": 36,
+      "steps_done": 30,
+      "I_pinch": 0.00025217396968396947,
+      "elapsed_s": 3.5181598999988637,
+      "ms_per_step": 117.2719966666288,
+      "status": "COMPLETE"
+    }
+  ],
+  "dry": {
+    "status": "DRY_BENCH_OK",
+    "probe_errors": [],
+    "n_noncontact_36c": 30,
+    "ms_per_step_36c_noncontact": 114.86386063334066,
+    "ms_per_step_36c_contact_probe": 117.2719966666288,
+    "ms_per_step_12c_noncontact": 14.276591333327815,
+    "ms_per_step_12c_contact": 15.161473894436817,
+    "contact_over_noncontact_ratio_12c": 1.06198136098799,
+    "conservative_ms_per_step_36c": 121.98327904372992,
+    "est_hours_36c_1x_52660": 1.78,
+    "est_hours_36c_dt2_105319": 3.57,
+    "fits_36h_budget": true
+  },
+  "local_only": true,
+  "injected_errors": [
+    [
+      0,
+      "status",
+      "TIME_LIMIT",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "steps_done",
+      "29",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "elapsed_s",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "ms_per_step",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "steps_done",
+      "True",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "ms_per_step",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "elapsed_s",
+      "inf",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      0,
+      "result",
+      "None",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "status",
+      "TIME_LIMIT",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "steps_done",
+      "29",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "elapsed_s",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "ms_per_step",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "steps_done",
+      "True",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "ms_per_step",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "elapsed_s",
+      "inf",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      1,
+      "result",
+      "None",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "status",
+      "TIME_LIMIT",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "steps_done",
+      "179",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "elapsed_s",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "ms_per_step",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "steps_done",
+      "True",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "ms_per_step",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "elapsed_s",
+      "inf",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "result",
+      "None",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "I_pinch",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "I_pinch",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      2,
+      "I_pinch",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "status",
+      "TIME_LIMIT",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "steps_done",
+      "29",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "elapsed_s",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "ms_per_step",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "steps_done",
+      "True",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "ms_per_step",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "elapsed_s",
+      "inf",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "result",
+      "None",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "I_pinch",
+      "0.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "I_pinch",
+      "-1.0",
+      2,
+      "DRY_BENCH_FAIL"
+    ],
+    [
+      3,
+      "I_pinch",
+      "nan",
+      2,
+      "DRY_BENCH_FAIL"
+    ]
+  ],
+  "budget_edges_ms_1x_half_fit_status_rc": [
+    [
+      400.478,
+      5.86,
+      11.72,
+      true,
+      "DRY_BENCH_OK",
+      0
+    ],
+    [
+      1230.0,
+      17.99,
+      35.98,
+      true,
+      "DRY_BENCH_OK",
+      0
+    ],
+    [
+      1231.0,
+      18.01,
+      36.01,
+      false,
+      "DRY_BENCH_OK",
+      0
+    ],
+    [
+      1500.0,
+      21.94,
+      43.88,
+      false,
+      "DRY_BENCH_OK",
+      0
+    ]
+  ],
+  "synthetic_inconsistent_timing": {
+    "ms_reported": 100.0,
+    "ms_from_elapsed": 1500.0,
+    "hours_from_elapsed": 43.88291666666667,
+    "fit": true,
+    "status": "DRY_BENCH_OK",
+    "rc": 0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "test_sha256": "72f2df7006613ab86d59372ebf3a22c8bf320d84f662a2dbecd90d8f7ed80a9d",
+  "commits": [
+    {
+      "n": 148,
+      "source": "bf37bd92fdb70b626f8b9119122aac3557f05589",
+      "delta": [
+        "scripts/test_coating_mpm_stage3b_r2.py"
+      ]
+    },
+    {
+      "n": 149,
+      "source": "677e576916c9fb4fac4f7166f03e71477618dec6",
+      "delta": [
+        "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt",
+        "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh",
+        "scripts/coating_mpm_stage3b_r2.py"
+      ]
+    },
+    {
+      "n": 150,
+      "source": "1124c01107a62a89421b25de3c10fdc63383bcd8",
+      "delta": [
+        "docs/collab/agy_to_claude/20261213-0550_practice32-coat3b0-r2impl.md",
+        "docs/reviews/codex_coat3b0_r2impl_request_20261213.md"
+      ]
+    }
+  ]
+}

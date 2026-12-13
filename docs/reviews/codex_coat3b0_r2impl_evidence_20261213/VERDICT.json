@@ -1,0 +1,180 @@
+{
+  "request_id": "COAT3B0-R2IMPL-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "target_commit": "4526e49ded6ee5470871e069f7147e9b7d4d1cb0",
+  "source_commit": "1124c01107a62a89421b25de3c10fdc63383bcd8",
+  "implementation_commit": "677e576916c9fb4fac4f7166f03e71477618dec6",
+  "review_tree": "c67aa3ce2f21a962e9d6218abdc01f01af7eefe1",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "3621a806269fde46e6527662afb56a2a0d07e035397bca2d61976fa336c0e2bf",
+  "preregistration_sha256": "7e206f0ce83c2dc5d63b290049a7ef45b97447f1b9b7abec783a1a2f153f35b1",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 클론에서 수행했다. R5 정상 합성 입력은 공식 시험 팩토리를 사용했고 R3은 별도 생성했다.",
+  "verdict": "HOLD",
+  "scope": "Stage 3B-0 r2 v3.2 구현 동결 및 생산 준비",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R2-C1",
+  "dispositions": {
+    "wrapper_evaluator": "HOLD",
+    "execution_block": "HOLD",
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD"
+  },
+  "counts": {
+    "P0": 0,
+    "P1": 6,
+    "P2": 4,
+    "P3": 0
+  },
+  "answers": {
+    "R1": "적색 실패 확인. 시험 바이트 동일, 신규 6/6 및 기존 94/94, 경고 0.",
+    "R2": "기약 반직선, 720 순열, 12c 단기 진단 원시 74필드, 3종 예외 복원 일치. 자료형 한계 RI-07.",
+    "R3": "HOLD. 독립 검사 335건 중 313건 예상 일치, 나머지 22건은 별도 분석. 단일 변경 15종에서 전 관문 PASS. 교차 검사에서 누락 4종도 캐시 수용.",
+    "R4": "사양 7팔 및 9팔, 단기 4탐침, 오류 주입 38건 확인. 현지 시간 보장 없음.",
+    "R5": "HOLD. 기본 43/43, 추가 반례 12종, 보존 관찰 1건. 반환물의 판정 결속과 게시 실패 처리 보완 필요.",
+    "R6": "잠금, 부분 A 봉인 11/11, 공유 기록 3종 일치. 래퍼·평가기와 실행 블록 모두 동결 보류."
+  },
+  "findings": [
+    {
+      "id": "RI-01",
+      "severity": "P1",
+      "scope": "R3",
+      "title": "필수 관측 누락과 잘못된 꼬리 창을 검증된 캐시로 수용",
+      "evidence": [
+        "r3.json",
+        "cross.json",
+        "r5.json"
+      ],
+      "lines": "r2:698-712,750-757,1085-1114,1613-1619"
+    },
+    {
+      "id": "RI-02",
+      "severity": "P1",
+      "scope": "R3",
+      "title": "원판 KE 합 및 단계별 날 관측 모순에도 전 관문 PASS",
+      "evidence": [
+        "r3.json",
+        "r5.json"
+      ],
+      "lines": "r2:907-1023"
+    },
+    {
+      "id": "RI-03",
+      "severity": "P1",
+      "scope": "R3",
+      "title": "핀 읽기 예외 뒤 PASS 잔존 및 기술 HOLD 후 후속 워커 진입",
+      "evidence": [
+        "r3.json"
+      ],
+      "lines": "r2:1653-1655,1757-1806"
+    },
+    {
+      "id": "RI-04",
+      "severity": "P1",
+      "scope": "R3/R5",
+      "title": "의무 진단 누락과 잘못된 원판 이탈 상태를 포함한 완전본 반출",
+      "evidence": [
+        "r3.json",
+        "r5.json"
+      ],
+      "lines": "r2:1243-1303"
+    },
+    {
+      "id": "RI-05",
+      "severity": "P1",
+      "scope": "R5",
+      "title": "압축 후 PASS와 HOLD 혼재 및 체크섬 목록 불완전 허용",
+      "evidence": [
+        "r5.json"
+      ],
+      "lines": "run:509-630"
+    },
+    {
+      "id": "RI-06",
+      "severity": "P1",
+      "scope": "R5",
+      "title": "최종 파일 승격 실패 후에도 BUNDLED 성공 보고",
+      "evidence": [
+        "r5.json"
+      ],
+      "lines": "run:618-630"
+    },
+    {
+      "id": "RI-07",
+      "severity": "P2",
+      "scope": "R2/R3",
+      "title": "도우미 입력 강제 변환과 직접 API 예외",
+      "evidence": [
+        "r2.json",
+        "r3.json"
+      ],
+      "lines": "r2:181-206,967-1005"
+    },
+    {
+      "id": "RI-08",
+      "severity": "P2",
+      "scope": "R3",
+      "title": "극소 합성 하중의 GC-1 비율 판정이 척도에 의존",
+      "evidence": [
+        "r3.json"
+      ],
+      "lines": "stage3a:1259"
+    },
+    {
+      "id": "RI-09",
+      "severity": "P2",
+      "scope": "R4/R5",
+      "title": "시간 열 일관성 및 측정 성공과 배정 자원 확인 보강",
+      "evidence": [
+        "r4.json",
+        "r5.json"
+      ],
+      "lines": "r2:1518-1579, run:164-192,284-335"
+    },
+    {
+      "id": "RI-10",
+      "severity": "P2",
+      "scope": "R5",
+      "title": "반출 검증기 코드 핀 재검사 누락",
+      "evidence": [
+        "r5.json"
+      ],
+      "lines": "run:418-459"
+    }
+  ],
+  "not_verified": [
+    "신규 생산 본 런 및 생산 결과",
+    "현장 자원, 실스케줄러, 실제 병렬 벽시간",
+    "12c 단기 진단 밖의 전체 상태 비트 동일성",
+    "초기 별도 16배속 s101 진단은 코어 잔차 한도에서 중단",
+    "지정 제외 자료 미열람"
+  ],
+  "evidence": [
+    "cross.json",
+    "cross.py",
+    "history.json",
+    "history.py",
+    "intake.json",
+    "intake.py",
+    "r1.json",
+    "r1.py",
+    "r1stage.json",
+    "r1stage.py",
+    "r2.json",
+    "r2.py",
+    "r3.json",
+    "r3.py",
+    "r4.json",
+    "r4.py",
+    "r5.json",
+    "r5.py",
+    "r6.json",
+    "r6.py"
+  ]
+}

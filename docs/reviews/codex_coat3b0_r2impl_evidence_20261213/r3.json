@@ -1,0 +1,3673 @@
+{
+  "section": "R3",
+  "total": 335,
+  "matched": 313,
+  "differences": 22,
+  "unexpected": [
+    "GC-1 ratio tiny",
+    "published exception HOLD with otherwise valid receipts blocks launch",
+    "pin read failure",
+    "integrity min_am_jn_node_raw",
+    "integrity grid",
+    "integrity tail_window_steps",
+    "integrity max_abs_y_blade_err_dwell",
+    "integrity blade_projection_diag.PINCH",
+    "integrity blade_projection_diag.HOLD_FREE.steps",
+    "integrity blade_projection_diag.DWELL.n_jbn_positive",
+    "integrity blade_projection_diag.HOLD_FREE.max_jbn",
+    "integrity ke_release_start_sum_consistent",
+    "integrity ke_apic_release_start_per_disk.1",
+    "integrity L_c_jn_per_disk_raw.0",
+    "integrity n_pos_am_nodes_dwell_end_per_disk.1",
+    "integrity Lambda_jn_pinched_el",
+    "integrity Lambda_theta_pinched_el",
+    "integrity theta_react_dwell_end_deg.eps",
+    "direct rejection negative w_ad",
+    "direct rejection finite sum overflow",
+    "summary arm_statuses.S3B0R2_C36_MU50_DT36_S202",
+    "summary details.G3B0-R2-C.I_pinch_collapse_diag"
+  ],
+  "cases": [
+    {
+      "test": "lock pins",
+      "expected": [
+        true,
+        []
+      ],
+      "observed": [
+        true,
+        []
+      ],
+      "ok": true
+    },
+    {
+      "test": "pinned_7_sources",
+      "expected": 7,
+      "observed": 7,
+      "ok": true
+    },
+    {
+      "test": "code_hashes",
+      "expected": 10,
+      "observed": 10,
+      "ok": true
+    },
+    {
+      "test": "stage3b_r2_code_hashes",
+      "expected": 11,
+      "observed": 11,
+      "ok": true
+    },
+    {
+      "test": "baseline",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "B02 minus",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "B02 plus",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "B02 near",
+      "expected": [
+        true,
+        true
+      ],
+      "observed": [
+        true,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "B02 far",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "52660 phases",
+      "expected": [
+        27481,
+        3339,
+        15162,
+        6678
+      ],
+      "observed": [
+        27481,
+        3339,
+        15162,
+        6678
+      ],
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 15162",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 15162 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 RELEASE 15162 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 6678",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 6678 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "52660 HOLD_FREE 6678 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 phases",
+      "expected": [
+        54962,
+        6678,
+        30324,
+        13355
+      ],
+      "observed": [
+        54962,
+        6678,
+        30324,
+        13355
+      ],
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 30324",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 30324 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 RELEASE 30324 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 13355",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 13355 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "105319 HOLD_FREE 13355 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 phases",
+      "expected": [
+        18321,
+        2226,
+        10108,
+        4452
+      ],
+      "observed": [
+        18321,
+        2226,
+        10108,
+        4452
+      ],
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 10108",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 10108 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 RELEASE 10108 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 4452",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 4452 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "35107 HOLD_FREE 4452 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 phases",
+      "expected": [
+        36641,
+        4452,
+        20216,
+        8904
+      ],
+      "observed": [
+        36641,
+        4452,
+        20216,
+        8904
+      ],
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 20216",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 20216 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 RELEASE 20216 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 8904",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 8904 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "70213 HOLD_FREE 8904 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 phases",
+      "expected": [
+        82442,
+        10017,
+        45486,
+        20033
+      ],
+      "observed": [
+        82442,
+        10017,
+        45486,
+        20033
+      ],
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 45486",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 45486 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 RELEASE 45486 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 1",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 1 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 1 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 20033",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 20033 shift exited_disks.0.exit_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "157978 HOLD_FREE 20033 shift per_disk_separation.1.separation_time",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "sealed ids",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "sealed remap",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C36_MU50_DT36H_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C36_MU50_DT36H_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C36_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C36_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C36_MU50_DT36_S101",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C36_MU50_DT36_S101",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C24_MU50_DT24H_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C24_MU50_DT24H_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C24_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C24_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C24_MU50_DT24_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C24_MU50_DT24_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "v2.3 to r2 S3B0R2_C18_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "r2 to v2.3 S3B0R2_C18_MU50_DT36_S202",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "null",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "null suite",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "reject steps_done int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "steps_done:34656!=52660"
+      ]
+    },
+    {
+      "test": "reject sim_time float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "sim_time_mismatch:10.3794"
+      ]
+    },
+    {
+      "test": "reject status list",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "status:list"
+      ]
+    },
+    {
+      "test": "reject physics_result bool",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "scope_flag_physics_result_not_false"
+      ]
+    },
+    {
+      "test": "reject per_disk_separation.1.separation_com_v.1 str",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "per_disk_separation_1_kinematics_invalid"
+      ]
+    },
+    {
+      "test": "reject exited_disks.0.com_v.0 str",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "exited_disk_0_com_v_invalid"
+      ]
+    },
+    {
+      "test": "reject per_disk_separation.1.separation_com_v.0 int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "per_disk_separation_1_kinematics_invalid"
+      ]
+    },
+    {
+      "test": "reject exited_disks.0.com_v.0 int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "exited_disk_0_com_v_invalid"
+      ]
+    },
+    {
+      "test": "reject per_disk_separation.0.exit_step int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "per_disk_separation_0_exit_step_mismatch"
+      ]
+    },
+    {
+      "test": "reject exited_disks.0.exit_phase str",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "exited_disk_0_phase_invalid",
+        "per_disk_separation_0_exit_phase_mismatch"
+      ]
+    },
+    {
+      "test": "reject ledger_summary.cum_E_exit float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "cum_E_exit_sum_mismatch"
+      ]
+    },
+    {
+      "test": "reject ledger_summary.sum_pos_subproj float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "gate_GL_failed"
+      ]
+    },
+    {
+      "test": "reject L_c_jn_per_disk_raw.0 float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "L_c_jn_per_disk_raw_mismatch_disk_0",
+        "L_c_jn_total_raw_mismatch",
+        "L_c_jn_total_mismatch"
+      ]
+    },
+    {
+      "test": "reject L_c_jn_total_raw float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "L_c_jn_total_raw_mismatch"
+      ]
+    },
+    {
+      "test": "reject L_c_jn_corrected_per_disk.0 float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "corrected_nonpos_with_ge2_dirs_disk_0",
+        "L_c_jn_corrected_total_mismatch",
+        "pinched_disk_ids_dwell_end_mismatch",
+        "n_pinched_dwell_end_mismatch",
+        "u_el_pinched_release_start_mismatch",
+        "ke_pinched_release_start_mismatch",
+        "ke_over_e_tot_pinched_release_start_expected_none",
+        "Lambda_jn_pinched_el_expected_none",
+        "Lambda_theta_pinched_el_expected_none"
+      ]
+    },
+    {
+      "test": "reject L_c_jn_corrected_per_disk.1 float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "corrected_nonzero_with_lt2_dirs_disk_1"
+      ]
+    },
+    {
+      "test": "reject L_c_jn_corrected_total float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "L_c_jn_corrected_total_mismatch"
+      ]
+    },
+    {
+      "test": "reject n_distinct_am_dir_dwell_end_per_disk.0 int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "n_dir_gt_n_pos_disk_0"
+      ]
+    },
+    {
+      "test": "reject pinched_disk_ids_dwell_end list",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "pinched_disk_ids_dwell_end_mismatch"
+      ]
+    },
+    {
+      "test": "reject n_pinched_dwell_end int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "n_pinched_dwell_end_mismatch"
+      ]
+    },
+    {
+      "test": "reject u_el_pinched_release_start float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "u_el_pinched_release_start_mismatch"
+      ]
+    },
+    {
+      "test": "reject u_el_total_release_start_cluster float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "u_el_total_release_start_cluster_mismatch"
+      ]
+    },
+    {
+      "test": "reject ke_pinched_release_start int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "ke_pinched_release_start_mismatch"
+      ]
+    },
+    {
+      "test": "reject ke_over_e_tot_pinched_release_start int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "ke_over_e_tot_pinched_release_start_mismatch"
+      ]
+    },
+    {
+      "test": "reject Lambda_jn_pinched_el float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "Lambda_jn_pinched_el_mismatch"
+      ]
+    },
+    {
+      "test": "reject Lambda_theta_pinched_el float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "Lambda_theta_pinched_el_mismatch"
+      ]
+    },
+    {
+      "test": "reject blade_projection_diag.n_hold_free_jbn_pos int",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "blade_projection_diag_hold_free_mismatch"
+      ]
+    },
+    {
+      "test": "reject blade_projection_diag.HOLD_FREE.max_jbn float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "blade_projection_diag_hold_free_mismatch"
+      ]
+    },
+    {
+      "test": "reject blade_projection_diag.HOLD_FREE ellipsis",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "blade_projection_diag_hold_free_subdict_missing"
+      ]
+    },
+    {
+      "test": "reject min_am_jn_node_raw float",
+      "expected": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        false,
+        "3B0_R2_HOLD"
+      ],
+      "ok": true,
+      "errors": [
+        "min_am_jn_node_invalid"
+      ]
+    },
+    {
+      "test": "pair S3B0R2_C36_MU50_DT36_S202P_bar_W5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C24_MU50_DT24_S202P_bar_W5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "grid P_bar_W5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C36_MU50_DT36_S202P_bar_W5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C24_MU50_DT24_S202P_bar_W5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "grid P_bar_W5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C36_MU50_DT36_S202P_dwell5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C24_MU50_DT24_S202P_dwell5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "grid P_dwell5pct",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C36_MU50_DT36_S202P_dwell5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "pair S3B0R2_C24_MU50_DT24_S202P_dwell5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "grid P_dwell5.0001pct",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "GC-1 ratio ordinary",
+      "expected": [
+        "3B0_R2_HOLD",
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false,
+        false,
+        false
+      ],
+      "ok": true,
+      "ratio_recomputed": 0.25,
+      "grid": {
+        "pass": false,
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.095,
+          0.096,
+          0.1
+        ],
+        "d1": 0.0010000000000000009,
+        "d2": 0.0040000000000000036,
+        "d1_rel": 0.010000000000000009,
+        "d2_rel": 0.040000000000000036,
+        "R": 0.25,
+        "ga_ok": true,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid"
+      }
+    },
+    {
+      "test": "GC-1 ratio tiny",
+      "expected": [
+        "3B0_R2_HOLD",
+        false,
+        false,
+        false
+      ],
+      "observed": [
+        "3B0_R2_PASS",
+        true,
+        false,
+        true
+      ],
+      "ok": false,
+      "ratio_recomputed": 0.24999999999999914,
+      "grid": {
+        "pass": true,
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          9.5e-33,
+          9.6e-33,
+          1e-32
+        ],
+        "d1": 9.99999999999998e-35,
+        "d2": 4.000000000000006e-34,
+        "d1_rel": 0.00999999999999998,
+        "d2_rel": 0.040000000000000056,
+        "R": null,
+        "ga_ok": true,
+        "sat_ok": false,
+        "ord_ok": true,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid"
+      }
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36H_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24H_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT36_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C24_MU50_DT24_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_half 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_half -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_half nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_double 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_double -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_bar_W_double nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_dwell 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_dwell -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 P_dwell nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 L_c_jn_corrected_total 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 L_c_jn_corrected_total -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 L_c_jn_corrected_total nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 n_pinched_dwell_end 0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 n_pinched_dwell_end -1",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 n_pinched_dwell_end nan",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 I_pinch -1",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 I_pinch nan",
+      "expected": "3B0_R2_HOLD",
+      "observed": "3B0_R2_HOLD",
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C18_MU50_DT36_S202 I_pinch 130.0",
+      "expected": "3B0_R2_PASS",
+      "observed": "3B0_R2_PASS",
+      "ok": true
+    },
+    {
+      "test": "zero denominator dt36_pair",
+      "expected": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "observed": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "ok": true
+    },
+    {
+      "test": "zero denominator dt24_pair",
+      "expected": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "observed": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "ok": true
+    },
+    {
+      "test": "zero denominator grid_18_24_36",
+      "expected": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "observed": [
+        "3B0_R2_PASS",
+        null,
+        "ZERO_DENOMINATOR"
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 per_disk_tail_am_jn_max.0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S202 bar_theta_react_total_deg.eps",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 per_disk_tail_am_jn_max.0",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "S3B0R2_C36_MU50_DT36_S101 bar_theta_react_total_deg.eps",
+      "expected": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "cache good",
+      "expected": true,
+      "observed": true,
+      "ok": true
+    },
+    {
+      "test": "cache duplicate",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate duplicate",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "cache truncated",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate truncated",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "cache null",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate null",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "cache bad status",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate bad status",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "cache wrong arm",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate wrong arm",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "cache broken aggregate",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "evaluate broken aggregate",
+      "expected": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "3B0_R2_HOLD",
+        true
+      ],
+      "ok": true,
+      "rc": 0
+    },
+    {
+      "test": "valid CLI",
+      "expected": [
+        0,
+        "3B0_R2_PASS",
+        null,
+        false
+      ],
+      "observed": [
+        0,
+        "3B0_R2_PASS",
+        null,
+        false
+      ],
+      "ok": true
+    },
+    {
+      "test": "lock mismatch 0",
+      "expected": [
+        2,
+        "3B0_R2_HOLD",
+        "LOCKED_UPSTREAM_SHA256_MISMATCH",
+        true
+      ],
+      "observed": [
+        2,
+        "3B0_R2_HOLD",
+        "LOCKED_UPSTREAM_SHA256_MISMATCH",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "lock mismatch 1",
+      "expected": [
+        2,
+        "3B1_R2_HOLD",
+        "LOCKED_UPSTREAM_SHA256_MISMATCH",
+        true
+      ],
+      "observed": [
+        2,
+        "3B1_R2_HOLD",
+        "LOCKED_UPSTREAM_SHA256_MISMATCH",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "exception",
+      "expected": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:RuntimeError",
+        true
+      ],
+      "observed": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:RuntimeError",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "published exception HOLD with otherwise valid receipts blocks launch",
+      "expected": 0,
+      "observed": 1,
+      "ok": false,
+      "outcome": [
+        2,
+        "3B1_R2_HOLD",
+        "EVALUATION_EXCEPTION:RuntimeError",
+        true
+      ]
+    },
+    {
+      "test": "recomputed HOLD blocks launch",
+      "expected": [
+        2,
+        "3B1_R2_HOLD",
+        "PREREQ_3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        2,
+        "3B1_R2_HOLD",
+        "PREREQ_3B0_R2_HOLD",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "no worker on recomputed HOLD",
+      "expected": 0,
+      "observed": 0,
+      "ok": true
+    },
+    {
+      "test": "pin read failure",
+      "expected": [
+        2,
+        "3B0_R2_HOLD",
+        true
+      ],
+      "observed": [
+        "PermissionError",
+        "3B0_R2_PASS",
+        false
+      ],
+      "ok": false,
+      "reason": null
+    },
+    {
+      "test": "evaluator exception",
+      "expected": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:OverflowError",
+        true
+      ],
+      "observed": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:OverflowError",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "worker exception",
+      "expected": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:RuntimeError",
+        true
+      ],
+      "observed": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:RuntimeError",
+        true
+      ],
+      "ok": true
+    },
+    {
+      "test": "integrity min_am_jn_node_raw",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": "delete"
+    },
+    {
+      "test": "integrity grid",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 300
+    },
+    {
+      "test": "integrity tail_window_steps",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 1
+    },
+    {
+      "test": "integrity max_abs_y_blade_err_dwell",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 0.1
+    },
+    {
+      "test": "integrity blade_projection_diag.PINCH",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": "delete"
+    },
+    {
+      "test": "integrity blade_projection_diag.HOLD_FREE.steps",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": -1
+    },
+    {
+      "test": "integrity blade_projection_diag.DWELL.n_jbn_positive",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": -2
+    },
+    {
+      "test": "integrity blade_projection_diag.HOLD_FREE.max_jbn",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 1e-16
+    },
+    {
+      "test": "integrity ke_release_start_sum_consistent",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": false
+    },
+    {
+      "test": "integrity ke_apic_release_start_per_disk.1",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 1.0
+    },
+    {
+      "test": "integrity L_c_jn_per_disk_raw.0",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 0.0200000000005
+    },
+    {
+      "test": "integrity n_pos_am_nodes_dwell_end_per_disk.1",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 1
+    },
+    {
+      "test": "integrity Lambda_jn_pinched_el",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": -5e-13
+    },
+    {
+      "test": "integrity Lambda_theta_pinched_el",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 5e-13
+    },
+    {
+      "test": "integrity theta_react_dwell_end_deg.eps",
+      "expected": [
+        false,
+        false,
+        "3B0_R2_HOLD",
+        "3B0_R2_HOLD"
+      ],
+      "observed": [
+        true,
+        true,
+        "3B0_R2_PASS",
+        "3B0_R2_PASS"
+      ],
+      "ok": false,
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "change": 0.0
+    },
+    {
+      "test": "direct rejection negative w_ad",
+      "expected": "3B0_R2_HOLD",
+      "observed": "ValueError",
+      "ok": false,
+      "cli": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:ValueError",
+        true
+      ]
+    },
+    {
+      "test": "direct rejection finite sum overflow",
+      "expected": "3B0_R2_HOLD",
+      "observed": "OverflowError",
+      "ok": false,
+      "cli": [
+        2,
+        "3B0_R2_HOLD",
+        "EVALUATION_EXCEPTION:OverflowError",
+        true
+      ]
+    },
+    {
+      "test": "summary physics_result",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "summary gates.G3B0-R2-C",
+      "expected": false,
+      "observed": false,
+      "ok": true
+    },
+    {
+      "test": "summary arm_statuses.S3B0R2_C36_MU50_DT36_S202",
+      "expected": false,
+      "observed": true,
+      "ok": false
+    },
+    {
+      "test": "summary details.G3B0-R2-C.I_pinch_collapse_diag",
+      "expected": false,
+      "observed": true,
+      "ok": false
+    },
+    {
+      "test": "core and runner invocations",
+      "expected": [
+        0,
+        0
+      ],
+      "observed": [
+        0,
+        0
+      ],
+      "ok": true
+    }
+  ]
+}

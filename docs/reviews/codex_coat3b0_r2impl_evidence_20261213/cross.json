@@ -1,0 +1,94 @@
+{
+  "arm": "S3B0R2_C36_MU50_DT36_S202",
+  "hf_steps": 6678,
+  "dt_hf": 0.0002994908655286014,
+  "window": 0.20809495321598234,
+  "required_steps": 695,
+  "solver_runs": 0,
+  "results": [
+    {
+      "input": "control",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "tail_window_steps",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "min_am_jn_node_raw",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "I_pinch",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "P_dwell",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "P_bar_W_double",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "verified_summary": true
+    },
+    {
+      "input": "per_disk_tail_am_jn_max",
+      "cache_skip": true,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": false,
+        "G3B0-R2-C": true
+      },
+      "verified_summary": true
+    }
+  ]
+}
