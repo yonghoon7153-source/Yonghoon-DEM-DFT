@@ -24,7 +24,7 @@ B110_0=$(grab_block '### 19-3. 2단계 셋째 잡 제출 블록')
 [ -n "$B110_0" ] || { echo "⛔ gbrlx110 블록을 못 찾았다: $DOC"; exit 2; }
 
 T=$(mktemp -d "${TMPDIR:-/tmp}/s2sub111.XXXXXX")
-trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || rm -rf "$T"' EXIT
+trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
 
 printf 'fake P UPF s2b\n' > "$T/fakeP"; printf 'fake Cl UPF s2b\n' > "$T/fakeCl"
 FP=$(sha256sum < "$T/fakeP" | cut -c1-64); FC=$(sha256sum < "$T/fakeCl" | cut -c1-64)
@@ -208,7 +208,7 @@ EOF
         env -i "${ea[@]}" bash "$(W_of)/tools/wad/run_gb_relax_ibb.sbatch" > "$CUR/qrun_$jid.log" 2>&1
       }
       _run_env_drop 62009 ""; qrc0=$?
-      chk "$tid c14_pos 양성 (제출 핀 전달 + 러너 4단계 완주) — 러너 rc=0 · pw.x 4회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 4 ]'
+      chk "$tid c14_pos 양성 (제출 핀 전달 + 러너 4단계 완주 + pseudo_local 0500/0444) — 러너 rc=0 · pw.x 4회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 4 ] && [ "$(stat -c "%a" "$CUR/home/work/ibb_jobs/'"$job"'_62009/pseudo_local")" = 500 ] && [ "$(stat -c "%a" "$CUR/home/work/ibb_jobs/'"$job"'_62009/pseudo_local/P.pbe-n-rrkjus_psl.1.0.0.UPF")" = 444 ]'
       _run_env_drop 62003 EXPECTED_SUMS_SHA256; qrc3=$?
       chk "$tid c14c 음성 (FL P1-4 EXPECTED_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc3" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
       _run_env_drop 62004 EXPECTED_PP_SUMS_SHA256; qrc4=$?

@@ -160,10 +160,10 @@ M_PY = [
     ("R4: c 대신 열린 셀 c + 10", 'corr = (sz / 10.0) ** 2 * man["c0_A"] / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²',
      'corr = (sz / 10.0) ** 2 * (man["c0_A"] + OPEN_DELTA_A) / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²'),
     ("stress 입력: tstress 줄 안 넣음", '            out_l.append("    tstress     = .true.")', "            pass"),
-    ("stress 입력: 끝 좌표 대신 입력 좌표", '    tag = "01_stress_scf"\n    txt = _replace_positions(in_txt, rows)', '    tag = "01_stress_scf"\n    txt = in_txt'),
+    ("stress 입력: 끝 좌표 대신 입력 좌표", '    txt = _replace_positions(in_txt, rows)\n    txt = _set_line(txt, "    calculation = ", "    calculation = \'scf\'")', '    txt = in_txt\n    txt = _set_line(txt, "    calculation = ", "    calculation = \'scf\'")'),
     ("c 두 점: x 도 늘림", "rows_f = [(e, [p[0], p[1], p[2] * f]) for e, p in rows]", "rows_f = [(e, [p[0] * f, p[1], p[2] * f]) for e, p in rows]"),
-    ("c 두 점: 셀 c 줄 그대로", '        Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2] * f))',
-     '        Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2]))'),
+    ("c 두 점: 셀 c 줄 그대로", '    Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2] * f))',
+     '    Lc[ic] = "  " + "  ".join(f"{x:.10f}" for x in (cell[2][0], cell[2][1], cell[2][2]))'),
     ("c 두 점 맞춤: 최저 식 부호", "    emin = E0 - b * b / (4.0 * a)", "    emin = E0 + b * b / (4.0 * a)"),
     ("c 두 점 맞춤: 보정 뒤 W 가 E_min 대신 가운데", '"W_after_J_m2": None if E_open is None else _jm2(E_open, emin, A)',
      '"W_after_J_m2": None if E_open is None else _jm2(E_open, E0, A)'),
@@ -222,7 +222,7 @@ M_PY = [
     ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
     ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
     ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
-    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", "        except (ValueError, TypeError, KeyError, OSError) as e:\n            for p_ in (a.summary_csv, a.json):", "        except (ValueError, TypeError, KeyError, OSError) as e:\n            for p_ in ():"),
+    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            for p_ in (a.summary_csv, a.json):', '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            for p_ in ():'),
     ("FI P0-3 c-scan: 같은 구조 가지(branch_ok) 검사 끄기", "        if ok1 and ok2 and okf and cell_ok and branch_ok:", "        if ok1 and ok2 and okf and cell_ok:"),
     ("FI P0-3 c-scan: PS₄ 결합 그래프 토폴로지 검사 끄기", "        and same_graph and max_d <= CSCAN_BRANCH_MAX_DISP_A", "        and True and max_d <= CSCAN_BRANCH_MAX_DISP_A"),
     ("FI P0-3 c-scan: 최대 원자 변위/RMSD 상한 끄기", "and max_d <= CSCAN_BRANCH_MAX_DISP_A and rmsd_d <= CSCAN_BRANCH_RMSD_A", "and True and True"),
@@ -264,6 +264,19 @@ M_PY = [
     ("FO P2 응력: 단위열/대각합(stress_inconsistent) 검사 끄기", '                    if unit_ok and trace_ok:', '                    if True:'),
     ("FO P2 R0: 단일 행/봉인 R0.txt 일치(sealed_ok) 검사 끄기", '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over\n                 and res_ok and lim_ok and sealed_ok)', '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over)'),
     ("FO P2 chain.log: 단계 순서 역전/중첩 검사 끄기", '        if st_idx <= prev_en:', '        if False:'),
+    # ── FR R5 P0 · P1 · P2 손 변이 ──
+    ("FR P0 parse_relax_out: 마지막 이온 단계 SCF 수렴 결속 끄기 (전체 마지막 수렴으로 후퇴)", '    r["last_scf_converged"] = bool(step_convs and step_convs[-1] and not new_step_after_e)', '    r["last_scf_converged"] = bool(cv) and cv[-1] == "has been achieved"'),
+    ("FR P1 verified_carry: Begin..End 빈 줄 뒤 여분 행 거부 끄기", '            if seen_blank_after:\n                raise ValueError("끝 좌표 구간(Begin..End) 빈 줄 뒤에 여분의 행이 있다")', '            if False:\n                raise ValueError("끝 좌표 구간(Begin..End) 빈 줄 뒤에 여분의 행이 있다")'),
+    ("FR P1 verified_carry: 끝 좌표와 마지막 평가 SCF 구조 동등성 대조 끄기", '        if not _coords_equiv(cell, rows, eval_rows, CARRY_CELL_TOL_A):', '        if False:'),
+    ("FR P1 stress: 부모 입력 전체 변환(_make_stress_input) 대조 끄기", '                        stress_full_in_ok = (in_txt == _make_stress_input(gb_in_txt, ref_rows_p, tag))', '                        stress_full_in_ok = True'),
+    ("FR P1 c-scan: 부모 입력 전체 변환(_make_cscan_input) 대조 끄기", '                    full_in_ok = (in_txt == _make_cscan_input(gb_in_txt, ref_rows_p, c_scale, tag))', '                    full_in_ok = True'),
+    ("FR P1 read_relax: 기형 manifest states 필수 개수 검사 끄기", '    if len(gb_list) != 1 or len(op_list) != 1:', '    if False:'),
+    ("FR P1 legacy_carried: carried_outputs_sha256 dict 자료형 검사 끄기", '    co_map = lpr.get("carried_outputs_sha256")\n    if not isinstance(co_map, dict):', '    co_map = lpr.get("carried_outputs_sha256")\n    if False:'),
+    ("FR P1 chain.log: 동일 단계 중복 시작(double start) 거부 끄기", '        if len(st_idxs) != 1 or len(en_idxs) != 1:', '        if not st_idxs or not en_idxs:'),
+    ("FR P1 carried 영수증: 부모 STOP 승계단계 검사 끄기", '            if re.search(rf"\\bSTOP\\s+{re.escape(ct)}(?:\\s|$)", cst_first) or not re.search(r"\\bSTOP\\s+[0-9]{2}_\\S+", cst_first):', '            if False:'),
+    ("FR P1 first_scf_from: 부모 오염표지(.tainted) 검사 끄기", '                if ptaints:\n                    fs_why = f"first_scf_from 부모 오염 표지 존재', '                if False:\n                    fs_why = f"first_scf_from 부모 오염 표지 존재'),
+    ("FR P2 _parse_probe: 단계 줄 중복 키 거부 끄기", '                if k in kv:\n                    raise ValueError(f"r0_probe.txt 단계 줄에 중복 키', '                if False:\n                    raise ValueError(f"r0_probe.txt 단계 줄에 중복 키'),
+    ("FR P2 _parse_probe: 요약 줄(NGPU=) 2개 이상 거부 끄기", '    if len(summaries) > 1:', '    if False:'),
 ]
 
 M_RUNNER = [
@@ -367,6 +380,11 @@ M_RUNNER = [
     ("FO P1-3 러너: ESPRESSO_PSEUDO=$PP_LOCAL 격리 끄기", 'export ESPRESSO_PSEUDO="$PP_LOCAL"', 'export ESPRESSO_PSEUDO="$SHARED_PSEUDO"'),
     ("FO P1-3 러너: 단계 종료 뒤 pseudo_local 재검증 끄기", '  [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk \'{print $1}\')" = "$PP_LIST_SHA" ] &&\n    [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&\n    [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&\n    pp_files_ok "$ESPRESSO_PSEUDO" || {\n    echo "TAINTED $n — 단계 종료 뒤 pseudo_local', '  true || {\n    echo "TAINTED $n — 단계 종료 뒤 pseudo_local'),
     ("FO P1-3 러너: 오염 이력(.tainted) 재개 차단 끄기", '  if [ -e "$n.tainted" ]; then', '  if false; then'),
+    # ── FR R5 P0 · P1 러너 손 변이 ──
+    ("FR P1 러너: 게시 전 pseudo_local chmod 0500 끄기", '  chmod 0500 "$PP_TMP" && pp_files_ok "$PP_TMP" && mv "$PP_TMP" "$PP_LOCAL"', '  chmod 0700 "$PP_TMP" && mv "$PP_TMP" "$PP_LOCAL"'),
+    ("FR P1 러너: pp_mode_ro 8진 쓰기비트(stat) 검사 끄기", """    dir)  printf '%s\\n' "$m" | grep -qxE '([012])?5[0145][0145]' ;;""", '    dir)  true ;;'),
+    ("FR P1 러너: pseudo_local.tainted 재개 차단 끄기", 'if [ -e pseudo_local.tainted ]; then', 'if false; then'),
+    ("FR P0 러너: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기", '  last_scf_conv_ok "$1" || return 1', '  true'),
 ]
 
 M_WATCH = [
@@ -428,11 +446,17 @@ M_WATCH = [
     ("FL P2-8 감시: 영수증 PP_SHA256 64hex 검사 끄기", "  printf '%s' \"$r_pp\" | grep -qxE '[0-9a-f]{64}' || return 1", "  true"),
     ("FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기", '      if [ -e SHA256SUMS ] || [ -e r0_gate.txt ] || [ -e manifest.json ]; then', '      if false; then'),
     ("FL P2-8 감시: 빈 STOPPED.txt (-e) 보류 끄기 (-s 로 후퇴)", '      [ -e STOPPED.txt ] && hold_why=', '      [ -s STOPPED.txt ] && hold_why='),
-    ("FL P2-8 감시: done.txt 중복 RC 차단 끄기", '      if [ "$(grep -c \'[^[:space:]]\' done.txt)" = 1 ] && [ "$(grep -oE \'(^|[[:space:]])RC=\' done.txt | wc -l)" = 1 ]; then', "      if true; then"),
+    ("FL P2-8 감시: done.txt 중복 RC 차단 끄기", '      if [ "$(grep -c \'[^[:space:]]\' done.txt)" = 1 ] && [ "$(grep -oE \'(^|[[:space:]])RC=\' done.txt | wc -l)" = 1 ]; then\n        drc=$(awk', '      if true; then\n        drc=$(awk'),
     ("FL P2-8 감시: r0_gate.txt 자동 VERDICT=gates 끄기", '  [ -z "$VERDICT" ] && [ -z "${E_REF:-}" ] && [ -s r0_gate.txt ] && VERDICT=gates', "  :"),
     # ── FO R4 P1-3/P2 감시 빈 SHA256SUMS · 오염 표지(.tainted) 손 변이 ──
     ("FO P2 감시: 빈 SHA256SUMS 보류 끄기", '          hold_why="${hold_why:+$hold_why · }SHA256SUMS 없음/비어 있음"', '          :'),
     ("FO P1-3 감시: 오염 표지(*.tainted) 보류 끄기", '        hold_why="${hold_why:+$hold_why · }PP/입력 변조 이력:$tf"', '        :'),
+    # ── FR R5 P0 · P2 감시 손 변이 ──
+    ("FR P0 감시: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기", '  last_scf_conv_ok "$1" || return 1', '  true'),
+    ("FR P2 감시 탐침: 실패 done RC!=0 보류 끄기", '      if [ "$p_bad_done" -ne 0 ]; then', '      if false; then'),
+    ("FR P2 감시 탐침: 요약 줄(NGPU=) 중복 보류 끄기", '      elif [ "$badline" -ne 0 ]; then', '      elif false; then'),
+    ("FR P2 감시 탐침: STEP 줄 중복 키 거부 끄기", '      if (kk in v) { dupk = 1; break }', '      if (0) { dupk = 1; break }'),
+    ("FR P2 감시 본계산: manifest 기대 단계 집합 대조 끄기", '            elif [ "$man_steps" != "$step_files" ]; then', '            elif false; then'),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

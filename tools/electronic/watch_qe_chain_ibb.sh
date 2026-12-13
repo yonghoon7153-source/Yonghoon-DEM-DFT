@@ -23,8 +23,41 @@ set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다 (cut -c 는 바이트)
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" 2>/dev/null | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }   # 줄이 없으면 QE 기본값
+last_scf_conv_ok() {  # $1 출력 — 마지막 이온 단계 SCF 구간 내 수렴 문구 확인 (에너지 앞/뒤 형식 모두 지원 · FR P0)
+  awk '
+    BEGIN { ne=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0 }
+    /Begin final coordinates/ { in_fin=1 }
+    in_fin { next }
+    /^[ \t]*![ \t]+total energy[ \t]+=/ {
+      if (ne > 0 && last_e_conv == 0) missing_prev = 1
+      ne++
+      new_step_after_e = 0
+      last_e_conv = (conv_before > 0 ? 1 : 0)
+      conv_before = 0
+      after_e_open = 1
+      next
+    }
+    /convergence has been achieved/ {
+      if (after_e_open) { last_e_conv = 1; after_e_open = 0 }
+      else { conv_before++ }
+      next
+    }
+    /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS|BFGS Geometry Optimization|Forces acting on atoms|Total force[ \t]*=|Computing stress)/ {
+      after_e_open = 0
+      conv_before = 0
+      if (ne > 0 && $0 ~ /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS)/) new_step_after_e = 1
+      next
+    }
+    END {
+      if (ne == 0) exit 0
+      if (new_step_after_e || missing_prev) exit 1
+      exit !(last_e_conv == 1)
+    }
+  ' "$1"
+}
 ok_out() {  # $1 출력 · $2 calculation — 실행기 run_gb_relax_ibb.sbatch 의 ok_out 과 같은 규칙 (카드 R1 꼴)
   [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
+  last_scf_conv_ok "$1" || return 1
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
@@ -180,16 +213,48 @@ main() {
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv e w
-    if [ $probe = 1 ]; then   # 탐침 판정 = 단계 기록과 끝 줄 (R0.txt 꼴) 대조 + 문턱 판정 — 0/N 통과 · 누락 단계 · NGPU 불일치 통과 금지
+    if [ $probe = 1 ]; then   # 탐침 판정 = 단계 기록과 끝 줄 (R0.txt 꼴) 대조 + 문턱 판정 — 0/N 통과 · 누락 단계 · NGPU 불일치 · 중복키 · 복수요약 · 비정상종료 통과 금지
       local sl per fngpu kp kt2 kover kbad badstep ngbad smax lim j exp_steps got_steps step_mismatch=0
+      local p_drc="" p_bad_done=0 p_tf="" nsum=0 badline=0 last_nb="" p_man_steps=""
+      if [ "$(grep -c '[^[:space:]]' done.txt)" = 1 ] && [ "$(grep -oE '(^|[[:space:]])RC=' done.txt | wc -l)" = 1 ]; then
+        p_drc=$(awk 'NF > 0 { bad=0; rc=""; for (i=1; i<=NF; i++) { p=index($i, "="); if (p <= 1) { bad=1; break } k=substr($i,1,p-1); v=substr($i,p+1); if (k in seen || v == "") { bad=1; break } seen[k]=1; if (k == "RC") rc=v } if (!bad && rc ~ /^[0-9]+$/) print rc }' done.txt)
+      fi
+      for p_tf in *.tainted; do [ -e "$p_tf" ] && p_bad_done=1; done
+      if [ "$p_drc" != "0" ] || [ -e STOPPED.txt ]; then p_bad_done=1; fi
       lim=${r0lim:-23}
+      nsum=$(grep -ac '^NGPU=' r0_probe.txt 2>/dev/null)
+      last_nb=$(grep -a '[^[:space:]]' r0_probe.txt 2>/dev/null | tail -1)
       sl=$(grep -a '^NGPU=' r0_probe.txt 2>/dev/null | tail -1)
+      if [ "${nsum:-0}" -ne 1 ] || [ "$sl" != "$last_nb" ]; then badline=1; fi
+      if awk 'NF > 0 && $0 !~ /^STEP=/ && $0 !~ /^NGPU=/ { found=1 } END { exit !found }' r0_probe.txt 2>/dev/null; then badline=1; fi
       fngpu=$(echo "$sl" | sed -nE 's/^NGPU=([0-9]+) .*/\1/p')
       per=$(echo "$sl" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([^ ]+).*/\1/p')
       if [ -s SHA256SUMS ]; then
         exp_steps=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sed 's/\.in$//' | sort | tr '\n' ' ')
       else
         exp_steps=$(ls [0-9][0-9]_*.in 2>/dev/null | sed 's/\.in$//' | sort | tr '\n' ' ')
+      fi
+      if [ -e manifest.json ]; then
+        p_man_steps=$(python3 -c '
+import json, sys
+try:
+    m = json.load(open("manifest.json", encoding="utf-8"))
+    st = m.get("states")
+    if not isinstance(m, dict) or not isinstance(st, list) or not st:
+        sys.exit(2)
+    tags = []
+    for s in st:
+        if not isinstance(s, dict) or not isinstance(s.get("tag"), str) or not s["tag"]:
+            sys.exit(2)
+        if s.get("run", "here") == "here":
+            tags.append(s["tag"])
+    if not tags:
+        sys.exit(2)
+    print(" ".join(sorted(tags)) + " ")
+except Exception:
+    sys.exit(2)
+' 2>/dev/null) || step_mismatch=1
+        [ "$p_man_steps" = "$exp_steps" ] || step_mismatch=1
       fi
       got_steps=$(awk '/^STEP=/ { sub(/^STEP=/, "", $1); print $1 }' r0_probe.txt 2>/dev/null | sort | tr '\n' ' ')
       [ -n "$exp_steps" ] && [ "$got_steps" = "$exp_steps" ] || step_mismatch=1
@@ -198,8 +263,21 @@ $(awk -v l="$lim" -v ng="$fngpu" '
   BEGIN { kp=0; kt=0; kover=0; kbad=0; bads=0; ngb=0; smax=-1 }
   /^STEP=/ {
     kt++
-    split("", v)
-    for (i = 1; i <= NF; i++) { j = index($i, "="); if (j) v[substr($i, 1, j - 1)] = substr($i, j + 1) }
+    split("", v); dupk = 0
+    head = $0; sym_pos = index(head, " SYM=")
+    if (sym_pos > 0) {
+      if (index(substr(head, sym_pos + 5), " SYM=") > 0) dupk = 1
+      head = substr(head, 1, sym_pos - 1)
+    }
+    ntok = split(head, tok, /[ \t]+/)
+    for (i = 1; i <= ntok; i++) {
+      j = index(tok[i], "=")
+      if (j <= 1) { dupk = 1; break }
+      kk = substr(tok[i], 1, j - 1)
+      if (kk in v) { dupk = 1; break }
+      v[kk] = substr(tok[i], j + 1)
+    }
+    if (dupk) { bads++; next }
     if (ng == "" || v["NGPU"] != ng) ngb++
     res = v["RESULT"]
     if (res == "멈춤" || res == "못읽음") { kbad++; next }
@@ -218,7 +296,11 @@ $(awk -v l="$lim" -v ng="$fngpu" '
   END { printf "%d %d %d %d %d %d %.2f\n", kp, kt, kover, kbad, bads, ngb, smax }
 ' r0_probe.txt 2>/dev/null)
 EOF
-      if [ -z "$per" ] || [ "$per" = none ]; then
+      if [ "$p_bad_done" -ne 0 ]; then
+        j="불일치/보류 (탐침 비정상 종료 done RC=${p_drc:-없음}$([ -e STOPPED.txt ] && echo ' · STOPPED.txt') — R0.txt 에 쓰지 않는다)"
+      elif [ "$badline" -ne 0 ]; then
+        j="불일치/보류 (r0_probe.txt 요약 줄(NGPU=) 중복/위치 오류 또는 비정상 줄 — R0.txt 에 쓰지 않는다)"
+      elif [ -z "$per" ] || [ "$per" = none ]; then
         if [ "$step_mismatch" -eq 0 ] && [ "${ngbad:-0}" -eq 0 ] && [ "${kt2:-0}" -gt 0 ] && [ "${kbad:-0}" -eq 0 ] && [ "${badstep:-0}" -eq 0 ]; then
           j="불일치/보류 (모든 단계 수치인데 끝 줄 none — R0.txt 에 쓰지 않는다)"
         else
@@ -270,6 +352,33 @@ EOF
             [ -e "$ef" ] || continue
             printf '%s\n' "$step_files" | grep -qxF "$ef" || hold_why="${hold_why:+$hold_why · }봉인 밖 입력:$ef"
           done
+          if [ -e manifest.json ]; then
+            local man_steps=""
+            man_steps=$(python3 -c '
+import json, sys
+try:
+    m = json.load(open("manifest.json", encoding="utf-8"))
+    st = m.get("states")
+    if not isinstance(m, dict) or not isinstance(st, list) or not st:
+        sys.exit(2)
+    tags = []
+    for s in st:
+        if not isinstance(s, dict) or not isinstance(s.get("tag"), str) or not s["tag"]:
+            sys.exit(2)
+        if s.get("run", "here") == "here":
+            tags.append(s["tag"] + ".in")
+    if not tags:
+        sys.exit(2)
+    print("\n".join(sorted(tags)))
+except Exception:
+    sys.exit(2)
+' 2>/dev/null)
+            if [ $? -ne 0 ] || [ -z "$man_steps" ]; then
+              hold_why="${hold_why:+$hold_why · }manifest.json 해석 실패"
+            elif [ "$man_steps" != "$step_files" ]; then
+              hold_why="${hold_why:+$hold_why · }manifest 기대 단계 불일치"
+            fi
+          fi
         else
           hold_why="${hold_why:+$hold_why · }SHA256SUMS 없음/비어 있음"
           step_files=$(ls [0-9][0-9]_*.in scf.in 2>/dev/null | sort)
@@ -537,6 +646,55 @@ selftest() {
     echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
     echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — SHA누락"; } > "$T/W/r0_probe.txt"
   out=$(FAKE_Q="" RUN=$T/W main 1); chk W15 "→ 불일치/보류"; chk W15 "기대 단계 집합"; nchk W15 "→ 통과"
+  # W16–W19 (음성 FR P2): 탐침 중복 ITER · 중복 요약 줄 · 실패 done RC!=0 → 절대 R0.txt 권고 금지 + 본계산 manifest 기대 단계 누락 시 보류
+  (cd "$T/W" && sha256sum 01_gb_relax.in 02_open_relax.in > SHA256SUMS)
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=0 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 중복ITER"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W16 "→ 불일치/보류"; nchk W16 "이 줄을 R0.txt 에"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=none BASIS=탐침 잡 1 — 첫요약"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 둘째요약"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W17 "→ 불일치/보류"; nchk W17 "이 줄을 R0.txt 에"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 실패종료"; } > "$T/W/r0_probe.txt"
+  echo "RC=7 WALL_S=10" > "$T/W/done.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W18 "→ 불일치/보류"; nchk W18 "이 줄을 R0.txt 에"
+  echo "RC=0 WALL_S=760" > "$T/W/done.txt"
+  # W19 (음성 FR P2): 본계산 manifest.json 기대 단계 2개인데 SHA256SUMS + 입력 1개를 함께 빼면 1/1 ✅ 금지 → 보류
+  mkdir -p "$T/M19"; cp "$T/O/01_gb_relax.in" "$T/M19/"
+  printf '{"mode":"relax","states":[{"tag":"01_gb_relax","run":"here"},{"tag":"02_open_relax","run":"here"}]}
+' > "$T/M19/manifest.json"
+  printf '     convergence has been achieved in  14 iterations
+!    total energy = -10.0 Ry
+     bfgs converged
+     JOB DONE.
+' > "$T/M19/01_gb_relax.out"
+  (cd "$T/M19" && sha256sum 01_gb_relax.in manifest.json > SHA256SUMS)
+  local m_in m_out m_pp m_rt
+  m_in=$(sha256sum "$T/M19/01_gb_relax.in" | awk '{print $1}'); m_out=$(sha256sum "$T/M19/01_gb_relax.out" | awk '{print $1}')
+  m_pp=$(printf 'x' | sha256sum | awk '{print $1}'); m_rt=$(printf 'y' | sha256sum | awk '{print $1}')
+  printf 'STEP=01_gb_relax
+RC=0
+IN_SHA256=%s
+PP_SHA256=%s
+OUT_SHA256=%s
+RUNTIME_SHA256=%s
+' "$m_in" "$m_pp" "$m_out" "$m_rt" > "$T/M19/01_gb_relax.receipt"
+  echo "RC=0 WALL_S=10" > "$T/M19/done.txt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W19 "⚠ 보류/중단"; chk W19 "manifest 기대 단계 불일치"; nchk W19 "1/1 ✅"
+  # W20 (음성 FR P0): 두 SCF 중 마지막 수렴 문구만 빠짐 → ok_out 거부 (걸림)
+  printf '     convergence has been achieved in  14 iterations
+!    total energy              =   -10.00000000 Ry
+     Forces acting on atoms
+!    total energy              =   -10.00100000 Ry
+     Forces acting on atoms
+     bfgs converged
+     JOB DONE.
+' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W20 "걸림: 01_gb_relax"; nchk W20 "1/1 ✅"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

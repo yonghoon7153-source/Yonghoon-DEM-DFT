@@ -161,36 +161,52 @@ if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then
     stop 3 "STOP: PSEUDO_SHA256 sha256 누락/불일치 — 제출 시 고정한 EXPECTED_PP_SUMS_SHA256 필수 (대기 중 PP 목록 변경 또는 핀 미전달)"
 fi
 ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
-# FO P1-3: 검증된 공용 UPF 만 작업 전용 불변 폴더($RR/pseudo_local · 파일 0444) 로 복사·재검증하고 ESPRESSO_PSEUDO 고정
+# FO P1-3 / FR P1: 검증된 공용 UPF 만 작업 전용 불변 폴더($RR/pseudo_local · 폴더 0500 · 파일 0444) 로 복사·재검증하고 ESPRESSO_PSEUDO 고정
 SHARED_PSEUDO="$ESPRESSO_PSEUDO"
 PP_LOCAL="$RR/pseudo_local"
-pp_files_ok() {  # $1 = pseudo dir — PSEUDO_SHA256 항목마다 일반 파일(심볼릭 링크 금지) + sha256sum -c 일치
+pp_mode_ro() {  # $1 = 경로 · $2 = dir|file — 쓰기 비트 금지 (! -w + stat -c '%a' 8진 쓰기 비트 2/3/6/7 금지)
+  local p=$1 kind=$2 m
+  [ ! -w "$p" ] || return 1
+  m=$(stat -c '%a' "$p" 2>/dev/null) || return 1
+  case "$kind" in
+    dir)  printf '%s\n' "$m" | grep -qxE '([012])?5[0145][0145]' ;;
+    file) printf '%s\n' "$m" | grep -qxE '([01])?[45][0145][0145]' ;;
+    *) return 1 ;;
+  esac
+}
+pp_files_ok() {  # $1 = pseudo dir — 폴더/파일 쓰기 비트 금지 + PSEUDO_SHA256 항목마다 일반 파일(심볼릭 링크 금지) + sha256sum -c 일치
   local pd=$1 ln pf n_pp=0
-  [ -d "$pd" ] && [ ! -L "$pd" ] || return 1
+  [ -d "$pd" ] && [ ! -L "$pd" ] && pp_mode_ro "$pd" dir || return 1
   while IFS= read -r ln || [ -n "$ln" ]; do
     [ -z "$ln" ] && continue
     case "$ln" in \#*) continue;; esac
     printf '%s\n' "$ln" | grep -qxE '[0-9a-f]{64}  [^/[:space:]]+' || return 1
     pf=${ln#*  }
-    [ -f "$pd/$pf" ] && [ ! -L "$pd/$pf" ] || return 1
+    [ -f "$pd/$pf" ] && [ ! -L "$pd/$pf" ] && pp_mode_ro "$pd/$pf" file || return 1
     n_pp=$((n_pp + 1))
   done < "$RR/PSEUDO_SHA256"
   [ "$n_pp" -ge 1 ] && ( cd "$pd" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1
 }
+if [ -e pseudo_local.tainted ]; then
+  stop 3 "STOP: 이전 실행에서 pseudo_local 오염 이력 (pseudo_local.tainted) — 재개/재사용 금지 (새 폴더로 재실행)"
+fi
 if [ -e "$PP_LOCAL" ]; then
-  pp_files_ok "$PP_LOCAL" || stop 3 "STOP: 기존 작업 전용 pseudo_local 무결성 불일치 ($PP_LOCAL · 재개 거부)"
+  pp_files_ok "$PP_LOCAL" || {
+    echo "TAINTED pseudo_local — 재개 시 pseudo_local 권한/무결성 불일치 ($PP_LOCAL)" > pseudo_local.tainted
+    stop 3 "STOP: 기존 작업 전용 pseudo_local 권한/무결성 불일치 ($PP_LOCAL · 재개 거부)"
+  }
 else
   PP_TMP="$RR/pseudo_local.tmp.$$"
-  rm -rf "$PP_TMP" && mkdir -p "$PP_TMP" && chmod 0700 "$PP_TMP" || stop 2 "STOP: pseudo_local 임시 폴더 생성 실패"
+  chmod -R u+w "$PP_TMP" 2>/dev/null; rm -rf "$PP_TMP" && mkdir -p "$PP_TMP" && chmod 0700 "$PP_TMP" || stop 2 "STOP: pseudo_local 임시 폴더 생성 실패"
   while IFS= read -r ln || [ -n "$ln" ]; do
     [ -z "$ln" ] && continue
     case "$ln" in \#*) continue;; esac
-    printf '%s\n' "$ln" | grep -qxE '[0-9a-f]{64}  [^/[:space:]]+' || { rm -rf "$PP_TMP"; stop 3 "STOP: PSEUDO_SHA256 줄 형식 오류 ($ln)"; }
+    printf '%s\n' "$ln" | grep -qxE '[0-9a-f]{64}  [^/[:space:]]+' || { chmod -R u+w "$PP_TMP" 2>/dev/null; rm -rf "$PP_TMP"; stop 3 "STOP: PSEUDO_SHA256 줄 형식 오류 ($ln)"; }
     pf=${ln#*  }
-    cp -L -- "$SHARED_PSEUDO/$pf" "$PP_TMP/$pf" && chmod 0444 "$PP_TMP/$pf" || { rm -rf "$PP_TMP"; stop 2 "STOP: pseudo_local 복사 실패 ($pf)"; }
+    cp -L -- "$SHARED_PSEUDO/$pf" "$PP_TMP/$pf" && chmod 0444 "$PP_TMP/$pf" || { chmod -R u+w "$PP_TMP" 2>/dev/null; rm -rf "$PP_TMP"; stop 2 "STOP: pseudo_local 복사 실패 ($pf)"; }
   done < "$RR/PSEUDO_SHA256"
-  pp_files_ok "$PP_TMP" && mv "$PP_TMP" "$PP_LOCAL" && pp_files_ok "$PP_LOCAL" || {
-    rm -rf "$PP_TMP"; stop 3 "STOP: 작업 전용 pseudo_local 복사 뒤 sha256 재검증 실패 ($PP_LOCAL)"
+  chmod 0500 "$PP_TMP" && pp_files_ok "$PP_TMP" && mv "$PP_TMP" "$PP_LOCAL" && pp_files_ok "$PP_LOCAL" || {
+    chmod -R u+w "$PP_TMP" 2>/dev/null; rm -rf "$PP_TMP"; stop 3 "STOP: 작업 전용 pseudo_local 복사 뒤 권한/sha256 재검증 실패 ($PP_LOCAL)"
   }
 fi
 export ESPRESSO_PSEUDO="$PP_LOCAL"
@@ -200,8 +216,41 @@ touch gpumem.csv
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
+last_scf_conv_ok() {  # $1 = 출력 — 마지막 이온 단계 SCF 구간 내 수렴 문구 확인 (에너지 앞/뒤 형식 모두 지원 · FR P0)
+  awk '
+    BEGIN { ne=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0 }
+    /Begin final coordinates/ { in_fin=1 }
+    in_fin { next }
+    /^[ \t]*![ \t]+total energy[ \t]+=/ {
+      if (ne > 0 && last_e_conv == 0) missing_prev = 1
+      ne++
+      new_step_after_e = 0
+      last_e_conv = (conv_before > 0 ? 1 : 0)
+      conv_before = 0
+      after_e_open = 1
+      next
+    }
+    /convergence has been achieved/ {
+      if (after_e_open) { last_e_conv = 1; after_e_open = 0 }
+      else { conv_before++ }
+      next
+    }
+    /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS|BFGS Geometry Optimization|Forces acting on atoms|Total force[ \t]*=|Computing stress)/ {
+      after_e_open = 0
+      conv_before = 0
+      if (ne > 0 && $0 ~ /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS)/) new_step_after_e = 1
+      next
+    }
+    END {
+      if (ne == 0) exit 0
+      if (new_step_after_e || missing_prev) exit 1
+      exit !(last_e_conv == 1)
+    }
+  ' "$1"
+}
 ok_out() {  # $1 = 출력 · $2 = calculation — 카드 R1 (r1_check 와 같은 규칙)
   [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
+  last_scf_conv_ok "$1" || return 1
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
@@ -213,6 +262,7 @@ why_bad() {  # $1 = 출력 · $2 = calculation → 못 넘은 까닭 (한 줄)
     grep -aq "maximum number of steps has been reached" "$1" && w="$w · 최대 스텝";; esac
   grep -aq "convergence NOT achieved" "$1" && w="$w · SCF 미수렴"
   grep -aq "convergence has been achieved" "$1" || w="$w · 수렴 줄 없음"
+  ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" && ! last_scf_conv_ok "$1" && w="$w · 마지막 SCF 수렴 줄 없음"
   grep -aq "JOB DONE" "$1" || w="$w · JOB DONE 없음"
   echo "${w# · }"
 }
@@ -339,8 +389,10 @@ for f in $STEPS; do
     [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&
     [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&
     pp_files_ok "$ESPRESSO_PSEUDO" || {
-    rc=3; echo "STOP $n — 단계 시작 전 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
-    echo "[$(date '+%F %T')] 멈춤 $n (pseudo sha256 불일치)" >> chain.log; break
+    echo "TAINTED $n — 단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 불일치 ($ESPRESSO_PSEUDO)" > "$n.tainted"
+    rm -f "$n.receipt"
+    rc=3; echo "STOP $n — 단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (pseudo 권한/sha256 불일치)" >> chain.log; break
   }
   echo "[$(date '+%F %T')] 시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
   "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f" > "$n.out" 2> "$n.err"; prc=$?

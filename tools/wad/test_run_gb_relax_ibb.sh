@@ -29,6 +29,12 @@ V = {"good": f(els, st, final_pos=pos), "nobfgs": f(els, st, bfgs=False), "maxst
      "ncnodone": f(els, st, bfgs=False, last_conv=False, done=False), "donemiss": f(els, st, final_pos=pos, done=False)}
 V["midnc"] = V["good"].replace("convergence has been achieved in  14 iterations", "convergence NOT achieved after 300 iterations: stopping", 1)
 V["noconv"] = V["good"].replace("     convergence has been achieved in  14 iterations", "")   # bfgs · JOB DONE 은 있고 SCF 수렴 줄만 없다
+_conv_ln = "     convergence has been achieved in  14 iterations"
+_last_c = V["good"].rindex(_conv_ln)
+V["lastlost"] = V["good"][:_last_c] + V["good"][_last_c:].replace(_conv_ln, "", 1)
+V["aftere"] = V["good"].replace(_conv_ln + "\n", "").replace("     Forces acting on atoms", _conv_ln + "\n     Forces acting on atoms")
+_last_ae = V["aftere"].rindex(_conv_ln)
+V["afterelost"] = V["aftere"][:_last_ae] + V["aftere"][_last_ae:].replace(_conv_ln, "", 1)
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -51,7 +57,7 @@ printf '     Program PWSCF v.7.4.1 starts on  9Dec2026\n     No symmetry found\n
 : > "$T/outs/probezeroit.tail"
 printf ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n     Error in routine cdiaghg (1):\n     cannot allocate\n %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n' > "$T/outs/probeoom.tail"
 mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 어림 (기본 12.00) · KEEP_HOME=1 이면 옛 계산 폴더를 남긴다
-  [ "${KEEP_HOME:-0}" = 1 ] || rm -rf "$T/home"; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
+  [ "${KEEP_HOME:-0}" = 1 ] || { chmod -R u+w "$T/home" 2>/dev/null; rm -rf "$T/home"; }; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
   mkdir -p "$T/home/work/pseudo" "$T/src" "$T/repo/tools/lib" "$T/bin" "$T/mpi/lib" "$T/mpi/bin"
   for i in 01_gb_relax 02_open_relax; do printf "&CONTROL\n    calculation = 'relax'\n    outdir      = './tmp_%s'\n/\n" "$i" > "$T/src/$i.in"; done
   [ "${WITH_SCF:-0}" = 1 ] && printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n/\n" > "$T/src/03_rigid_d08p00.in"
@@ -137,8 +143,8 @@ mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ra
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 1 ] && grep -qx "good relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 2 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
@@ -362,7 +368,28 @@ chk "12y FO P1-3 음성 단계1 실행 중 자기 입력 변조 → 영수증 �
 cp "$T/src/01_gb_relax.in" "$OLD2/01_gb_relax.in"
 KEEP_HOME=1 mkfake; rc=$(run 1242 RUN_DIR="$OLD2")
 chk "12z FO P1-3 음성 자기 입력 원상 복구 뒤 RUN_DIR 재개 → 오염 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD2/STOPPED.txt"'
+# 12aa–12ad FR P1: pseudo_local 폴더 0500 · 파일 0444 · chmod 없는 일시 rename 교체 차단 · 재개 시 쓰기 비트 검출 시 rc=3 + pseudo_local.tainted 기록 및 재개 차단
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 02_open_relax.in ] \&\& [ "${TRY_RENAME_PP:-0}" = 1 ]; then stat -c "%a" "$ESPRESSO_PSEUDO" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF" > "'"$T"'/pp_modes.txt"; cp "'"$T"'/home/work/pseudo/Li.pbe-s-van_ak.UPF" "'"$T"'/pp_alt" \&\& printf "alt\n" >> "'"$T"'/pp_alt"; if mv "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF" "'"$T"'/pp_saved" 2>/dev/null; then mv "'"$T"'/pp_alt" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; touch "'"$T"'/rename_succeeded"; mv -f "'"$T"'/pp_saved" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; fi; fi;|' "$T/bin/pw.x"
+rm -f "$T/rename_succeeded" "$T/pp_modes.txt"
+rc=$(run 1243 TRY_RENAME_PP=1); R=$(J 1243)
+chk "12aa FR P1 양성 pseudo_local 디렉터리 0500 · 파일 0444 · chmod 없는 일시 rename 교체 차단" '[ "$rc" = 0 ] && [ ! -e "$T/rename_succeeded" ] && [ "$(xargs < "$T/pp_modes.txt")" = "500 444" ] && [ ! -w "$R/pseudo_local" ]'
+mkfake; rc=$(run 1244 MODE_02_open_relax=nodone); OLD3=$(J 1244)
+chmod 0700 "$OLD3/pseudo_local"
+KEEP_HOME=1 mkfake; rc=$(run 1245 RUN_DIR="$OLD3")
+chk "12ab FR P1 음성 재개 시 pseudo_local 디렉터리 쓰기비트(0700) 검출 → rc=3 · pw.x 0회 · pseudo_local.tainted 기록" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD3/pseudo_local.tainted" ] && grep -q "권한/무결성 불일치" "$OLD3/STOPPED.txt"'
+chmod 0500 "$OLD3/pseudo_local"
+KEEP_HOME=1 mkfake; rc=$(run 1246 RUN_DIR="$OLD3")
+chk "12ac FR P1 음성 pseudo_local 0500 복구 뒤 재개 → pseudo_local.tainted 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo_local.tainted" "$OLD3/STOPPED.txt"'
+mkfake; rc=$(run 1247 MODE_02_open_relax=nodone); OLD4=$(J 1247)
+chmod 0644 "$OLD4/pseudo_local/Li.pbe-s-van_ak.UPF"
+KEEP_HOME=1 mkfake; rc=$(run 1248 RUN_DIR="$OLD4")
+chk "12ad FR P1 음성 재개 시 pseudo_local UPF 파일 쓰기비트(0644) 검출 → rc=3 · pw.x 0회 · pseudo_local.tainted 기록" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD4/pseudo_local.tainted" ]'
+mkfake; rc=$(run 1249 MODE_02_open_relax=nodone); OLD5=$(J 1249)
+chmod 0520 "$OLD5/pseudo_local"
+KEEP_HOME=1 mkfake; rc=$(run 1250 RUN_DIR="$OLD5")
+chk "12ae FR P1 음성 재개 시 pseudo_local 그룹 쓰기비트(0520 · ! -w 통과) stat 8진 검사 차단 → rc=3 · pseudo_local.tainted" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD5/pseudo_local.tainted" ]'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)
-rm -rf "$T"; echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]
+chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; echo "시험 $ok/$((ok+bad))"; [ $bad = 0 ]

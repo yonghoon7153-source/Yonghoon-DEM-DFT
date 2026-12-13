@@ -25,7 +25,7 @@ BLOCK0=$(awk -v h="$HEADING" 'index($0, h) == 1 {f=1; next} f && /^```bash$/ {b=
 [ -n "$BLOCK0" ] || { echo "⛔ 블록을 못 찾았다: $DOC '$HEADING'"; exit 2; }
 
 T=$(mktemp -d "${TMPDIR:-/tmp}/s2sub.XXXXXX")
-trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || rm -rf "$T"' EXIT
+trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
 
 printf 'fake P UPF s2\n' > "$T/fakeP"; printf 'fake Cl UPF s2\n' > "$T/fakeCl"
 FP=$(sha256sum < "$T/fakeP" | cut -c1-64); FC=$(sha256sum < "$T/fakeCl" | cut -c1-64)
@@ -200,7 +200,7 @@ c14() { mk_case c14; run_block "${1:-}"
   local qrc0 qrc1 qrc2 qrc3 qrc4 qrc5
   # 양성: 제출 블록이 넘긴 두 핀으로 실제 러너 2단계 완주 (rc=0 · 영수증 2개)
   run_queued_runner 61000; qrc0=$?
-  chk "c14_pos 양성 (제출 핀 전달 + 러너 2단계 완주) — 러너 rc=0 · pw.x 2회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 2 ]'
+  chk "c14_pos 양성 (제출 핀 전달 + 러너 2단계 완주 + pseudo_local 0500/0444) — 러너 rc=0 · pw.x 2회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 2 ] && [ "$(stat -c "%a" "$CUR/home/work/ibb_jobs/gbrlx010_61000/pseudo_local")" = 500 ] && [ "$(stat -c "%a" "$CUR/home/work/ibb_jobs/gbrlx010_61000/pseudo_local/P.pbe-n-rrkjus_psl.1.0.0.UPF")" = 444 ]'
   # FL P1-4: 핀 1개 미전달 → 러너 rc=3 · pw.x 0회
   run_queued_runner 61003 EXPECTED_SUMS_SHA256; qrc3=$?
   chk "c14c 음성 (FL P1-4 EXPECTED_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc3" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
