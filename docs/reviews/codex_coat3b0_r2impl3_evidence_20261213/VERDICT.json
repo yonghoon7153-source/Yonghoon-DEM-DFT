@@ -1,0 +1,288 @@
+{
+  "request_id": "COAT3B0-R2IMPL3-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 복제본에서 수행했다. 원 스크립트 재생과 공개 합성 입력의 독립 변조를 구분했다.",
+  "verdict": "HOLD",
+  "scope": "Stage 3B-0 r2 v3.2 구현 동결 및 본 발사 준비",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R2-C1",
+  "dispositions": {
+    "wrapper_evaluator": "HOLD",
+    "execution_block": "HOLD",
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD"
+  },
+  "target_commit": "bc26294d155979730db1397e388cdf79612a59f9",
+  "source_commit": "eba105692fb5c26b929fe68d8f25bcb9f15c652f",
+  "implementation_commit": "34f07b9025a0e829dfe75634b7bd69f9287230db",
+  "review_tree": "25176922dd471b82540cc7b0b433dab45e5ab32b",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "4f17f0df21301c981abe6ff7219d760e702f9a6eebdac130bb2369c1371f8fcb",
+  "previous_review_patch_id": "2f714026729ed2e54f8b56e9a5a5c7ab9b8d0dbd",
+  "counts": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 1,
+    "P3": 0,
+    "closed": 7,
+    "open": 3
+  },
+  "closure_matrix": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D1",
+      "detail": "꼬리·enabled 검사는 수정. 동일 소산량의 두 사본이 달라도 장부만 0이면 PASS, 캐시 및 완전본 수용.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json",
+        "sparse.json",
+        "link.json",
+        "export_check.json"
+      ],
+      "lines": "r2 817–844,1064–1077 / stage3b 1797,1849,2256–2257"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D2",
+      "detail": "PINCH 창 평균이 총 가능한 충격량을 초과하거나 DWELL 단일 충격의 절반만 후반에 있는 경우에도 HOLD에서 PASS로 전환.",
+      "evidence": [
+        "paired.json",
+        "sparse.json",
+        "dwell.json",
+        "window.json",
+        "link.json",
+        "export_check.json",
+        "d5.json"
+      ],
+      "lines": "r2 1250–1306 / stage3b 1537–1542,1670–1674"
+    },
+    {
+      "id": "RI-03",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "D6",
+      "detail": "선행 요약 오류·유효 HOLD의 후속 진입 차단 및 예외 게시 유지.",
+      "evidence": [
+        "paired.json",
+        "fixture_delta.json",
+        "regress.json"
+      ],
+      "lines": "r2 main"
+    },
+    {
+      "id": "RI-04",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "D3",
+      "detail": "세 섹션의 상세 변조 508건 거부.",
+      "evidence": [
+        "adj_gate.json",
+        "sparse.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 1358–1383,1659–1669"
+    },
+    {
+      "id": "RI-05",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "D4",
+      "detail": "중복 일반 파일·소유자·기대 집합 오류 차단. 부분본 내용 검사는 별도 한계.",
+      "evidence": [
+        "block_replay.json",
+        "block_plus.json",
+        "rollback.json"
+      ],
+      "lines": "run 658–703,929–977"
+    },
+    {
+      "id": "RI-06",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "D4",
+      "detail": "임시·최종 지문 오류와 실패 종료코드 거부, 기존 반환본 복원.",
+      "evidence": [
+        "block_replay.json",
+        "block_plus.json",
+        "rollback.json"
+      ],
+      "lines": "run 77–93,773–822,979–1025"
+    },
+    {
+      "id": "RI-07",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "D5",
+      "detail": "13개 입력 거부 및 범위 밖 정수 ValueError 변환.",
+      "evidence": [
+        "r2.json",
+        "c4extra.json",
+        "d5.json"
+      ],
+      "lines": "r2 219–235"
+    },
+    {
+      "id": "RI-08",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "D5",
+      "detail": "이진 척도 대조 18,804건 및 경계 일치.",
+      "evidence": [
+        "c4extra.json"
+      ],
+      "lines": "r2 1329–1356"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D5",
+      "detail": "선행 0과 상속 우회·환산 문제는 수정. 건식 표지 미존재 시 두 모드 모두 모의 시작을 허용.",
+      "evidence": [
+        "r4.json",
+        "block_plus.json",
+        "rollback.json",
+        "c4extra.json"
+      ],
+      "lines": "run 151–163,339–381"
+    },
+    {
+      "id": "RI-10",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "section": "D6",
+      "detail": "21개 핀 및 1바이트 변조 시 세 진입점 거부.",
+      "evidence": [
+        "block_plus.json",
+        "block_replay.json",
+        "stages.json"
+      ],
+      "lines": "run verify_code_pins"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D1",
+      "detail": "꼬리·enabled 검사는 수정. 동일 소산량의 두 사본이 달라도 장부만 0이면 PASS, 캐시 및 완전본 수용.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json",
+        "sparse.json",
+        "link.json",
+        "export_check.json"
+      ],
+      "lines": "r2 817–844,1064–1077 / stage3b 1797,1849,2256–2257"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D2",
+      "detail": "PINCH 창 평균이 총 가능한 충격량을 초과하거나 DWELL 단일 충격의 절반만 후반에 있는 경우에도 HOLD에서 PASS로 전환.",
+      "evidence": [
+        "paired.json",
+        "sparse.json",
+        "dwell.json",
+        "window.json",
+        "link.json",
+        "export_check.json",
+        "d5.json"
+      ],
+      "lines": "r2 1250–1306 / stage3b 1537–1542,1670–1674"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "OPEN",
+      "previous_state": "OPEN",
+      "section": "D5",
+      "detail": "선행 0과 상속 우회·환산 문제는 수정. 건식 표지 미존재 시 두 모드 모두 모의 시작을 허용.",
+      "evidence": [
+        "r4.json",
+        "block_plus.json",
+        "rollback.json",
+        "c4extra.json"
+      ],
+      "lines": "run 151–163,339–381"
+    }
+  ],
+  "nonblocking_notes": [
+    "window.json의 정상 일정 압력 누적합 오거부는 RI-02의 수치 오차 보완 사항이다.",
+    "rollback.json의 부분본 내부 체크섬 실패는 정식본과 분리된 복구 경로의 한계다."
+  ],
+  "answers": {
+    "D1": "꼬리 7개와 동결 분류 대조 통과. 점착 소산량 상충으로 RI-01 OPEN.",
+    "D2": "DWELL 상한·후반 직접 대조 및 클러스터 정합은 수정. 창 평균 상한과 단일 충격 반례로 RI-02 OPEN.",
+    "D3": "요약 상세 세 섹션 508/508 변조 거부. RI-04 CLOSED.",
+    "D4": "RI-05·06 CLOSED. 정상 PASS와 과학 HOLD 반출 및 부분본 분리. 상위 자료 오류의 완전본 반출은 RI-01·02에 계수.",
+    "D5": "RI-09 P2 OPEN. 환산·정준 정수·재점검 실패는 수정했으나 미측정 시작 허용. RI-07·08 유지.",
+    "D6": "두 적색 시점의 첫 실패 직접 재현. 9+94 통과, 경고·건너뜀 0. 핀 21/21 및 잠금 유지. 양쪽 HOLD."
+  },
+  "not_verified": [
+    "새 7원판 생산 궤적·성능·현장 자원과 실제 스케줄러 동작",
+    "외부 회수 원본 및 열람 금지 자료"
+  ],
+  "evidence": [
+    "adj_gate.json",
+    "block_plus.json",
+    "block_replay.json",
+    "c4extra.json",
+    "d5.json",
+    "d5.py",
+    "dwell.json",
+    "dwell.py",
+    "export_check.json",
+    "export_check.py",
+    "fixture_delta.json",
+    "fixture_delta.py",
+    "history.json",
+    "history.py",
+    "identity.json",
+    "identity.py",
+    "intake.json",
+    "intake.py",
+    "link.json",
+    "link.py",
+    "locks.json",
+    "locks.py",
+    "paired.json",
+    "r2.json",
+    "r4.json",
+    "regress.json",
+    "regress.py",
+    "rollback.json",
+    "rollback.py",
+    "sparse.json",
+    "sparse.py",
+    "stages.json",
+    "stages.py",
+    "window.json",
+    "window.py"
+  ]
+}

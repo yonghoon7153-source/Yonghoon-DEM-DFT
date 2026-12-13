@@ -1,0 +1,307 @@
+{
+  "production": 0,
+  "real_scheduler": 0,
+  "cases": [
+    {
+      "case": "never_measured_queue",
+      "group": "observation",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "never_measured_local",
+      "group": "observation",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 0,
+      "spawn_mock": 1
+    },
+    {
+      "case": "blocked_queue",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "blocked_local",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queue_leading_zero",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "request_leading_zero",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "cap_leading_zero",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "limit_leading_zero",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "request_lf",
+      "group": "observation",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "ready",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "bundle_baseline",
+      "rc": 0,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "bundle_early",
+      "rc": 2,
+      "events": [
+        "extraction",
+        "temp_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_late",
+      "rc": 2,
+      "events": [
+        "extraction",
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_mismatch",
+      "rc": 2,
+      "events": [
+        "extraction",
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_duplicate_hash",
+      "rc": 2,
+      "events": [
+        "extraction",
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_owner",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_extra",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_duplicate",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle_payload",
+      "rc": 2,
+      "events": [
+        "archive_hook",
+        "extraction"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_baseline",
+      "rc": 0,
+      "files": 9,
+      "neutral": true,
+      "manifest_rows": 8,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "partial_or_unverified",
+      "env_verdict": "3B0_R2_HOLD",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "case": "bundle-partial_early",
+      "rc": 2,
+      "events": [
+        "temp_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_late",
+      "rc": 2,
+      "events": [
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_mismatch",
+      "rc": 2,
+      "events": [
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_duplicate_hash",
+      "rc": 2,
+      "events": [
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_owner",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_extra",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_duplicate",
+      "rc": 2,
+      "events": [
+        "archive_hook"
+      ],
+      "saved_unchanged": true,
+      "source_unchanged": true,
+      "success_label": false,
+      "leftover": []
+    },
+    {
+      "case": "bundle-partial_payload",
+      "rc": 0,
+      "events": [
+        "archive_hook",
+        "temp_hash",
+        "final_hash"
+      ],
+      "saved_unchanged": false,
+      "source_unchanged": true,
+      "success_label": true,
+      "leftover": [],
+      "files": 9,
+      "neutral": true,
+      "manifest_rows": 8,
+      "manifest_exact": false,
+      "sha256sum_rc": 1,
+      "bundle_class": "partial_or_unverified",
+      "env_verdict": "3B0_R2_HOLD",
+      "summary_verdict": "3B0_R2_HOLD"
+    }
+  ]
+}

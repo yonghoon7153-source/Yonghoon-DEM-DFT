@@ -1,0 +1,152 @@
+{
+  "previous": {
+    "matched": 295,
+    "total": 335,
+    "unexpected": [
+      "baseline",
+      "B02 near",
+      "52660 RELEASE 1",
+      "52660 RELEASE 15162",
+      "52660 HOLD_FREE 1",
+      "52660 HOLD_FREE 6678",
+      "105319 RELEASE 1",
+      "105319 RELEASE 30324",
+      "105319 HOLD_FREE 1",
+      "105319 HOLD_FREE 13355",
+      "35107 RELEASE 1",
+      "35107 RELEASE 10108",
+      "35107 HOLD_FREE 1",
+      "35107 HOLD_FREE 4452",
+      "70213 RELEASE 1",
+      "70213 RELEASE 20216",
+      "70213 HOLD_FREE 1",
+      "70213 HOLD_FREE 8904",
+      "157978 RELEASE 1",
+      "157978 RELEASE 45486",
+      "157978 HOLD_FREE 1",
+      "157978 HOLD_FREE 20033",
+      "pair S3B0R2_C36_MU50_DT36_S202P_bar_W5pct",
+      "pair S3B0R2_C24_MU50_DT24_S202P_bar_W5pct",
+      "grid P_bar_W5pct",
+      "pair S3B0R2_C36_MU50_DT36_S202P_dwell5pct",
+      "pair S3B0R2_C24_MU50_DT24_S202P_dwell5pct",
+      "grid P_dwell5pct",
+      "S3B0R2_C36_MU50_DT36H_S202 I_pinch 130.0",
+      "S3B0R2_C36_MU50_DT36_S202 I_pinch 130.0",
+      "S3B0R2_C36_MU50_DT36_S101 I_pinch 130.0",
+      "S3B0R2_C24_MU50_DT24H_S202 I_pinch 130.0",
+      "S3B0R2_C24_MU50_DT36_S202 I_pinch 130.0",
+      "S3B0R2_C24_MU50_DT24_S202 I_pinch 130.0",
+      "S3B0R2_C18_MU50_DT36_S202 I_pinch 130.0",
+      "zero denominator dt36_pair",
+      "zero denominator dt24_pair",
+      "zero denominator grid_18_24_36",
+      "cache good",
+      "valid CLI"
+    ],
+    "cross": {
+      "input": "control",
+      "cache_skip": false,
+      "cli_rc": 0,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "verified_summary": false
+    }
+  },
+  "aligned": {
+    "matched": 335,
+    "total": 335,
+    "unexpected": [],
+    "cross": [
+      {
+        "input": "control",
+        "cache_skip": true,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_PASS",
+        "gates": {
+          "G3B0-R2-L": true,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "verified_summary": true
+      },
+      {
+        "input": "tail_window_steps",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "verified_summary": false
+      },
+      {
+        "input": "min_am_jn_node_raw",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": true
+        },
+        "verified_summary": false
+      },
+      {
+        "input": "I_pinch",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": false
+        },
+        "verified_summary": false
+      },
+      {
+        "input": "P_dwell",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": false
+        },
+        "verified_summary": false
+      },
+      {
+        "input": "P_bar_W_double",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": true,
+          "G3B0-R2-C": false
+        },
+        "verified_summary": false
+      },
+      {
+        "input": "per_disk_tail_am_jn_max",
+        "cache_skip": false,
+        "cli_rc": 0,
+        "verdict": "3B0_R2_HOLD",
+        "gates": {
+          "G3B0-R2-L": false,
+          "G3B0-R2-NEG": false,
+          "G3B0-R2-C": true
+        },
+        "verified_summary": false
+      }
+    ]
+  },
+  "notes": "Synthetic validation only. Inputs for pressure threshold tests allow nonphysical component values. No expected results changed."
+}

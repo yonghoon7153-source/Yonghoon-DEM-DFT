@@ -1,0 +1,184 @@
+{
+  "input_kind": "synthetic constant-pressure controls, not a physical trajectory",
+  "dt_dw": 0.0002994908655286014,
+  "load_divisor": 2.15633423180593e-06,
+  "dwell_samples": 1670,
+  "pressure": [
+    {
+      "test": "constant_pressure_control",
+      "P_dwell": 0.5,
+      "positive": 3339,
+      "max_jbn": 1.078167115902965e-06,
+      "dwell_mean_bound": 0.5,
+      "accepted": true,
+      "verdict": "3B0_R2_PASS",
+      "summary_consistent": true
+    },
+    {
+      "test": "zero_hold",
+      "P_dwell": 0.0,
+      "positive": 0,
+      "max_jbn": 0.0,
+      "dwell_mean_bound": 0.0,
+      "accepted": true,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": true
+    },
+    {
+      "test": "change_pressure_only",
+      "P_dwell": 0.5,
+      "positive": 0,
+      "max_jbn": 0.0,
+      "dwell_mean_bound": 0.0,
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    },
+    {
+      "test": "max_below_mean",
+      "P_dwell": 0.5,
+      "positive": 3339,
+      "max_jbn": 8.625336927223721e-07,
+      "dwell_mean_bound": 0.4,
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    },
+    {
+      "test": "one_impulse",
+      "P_dwell": 0.5,
+      "positive": 1,
+      "max_jbn": 1.078167115902965e-06,
+      "dwell_mean_bound": 0.0002994011976047904,
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    }
+  ],
+  "tail": {
+    "cohesion": {
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    },
+    "no_angle": {
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    },
+    "n_missing": {
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    },
+    "wrong_enabled": {
+      "accepted": false,
+      "verdict": "3B0_R2_HOLD",
+      "summary_consistent": false
+    }
+  },
+  "all_exit": [
+    {
+      "end": "RELEASE",
+      "step": 30821,
+      "release_calls": 1,
+      "hold_free_calls": 0,
+      "correct": {
+        "accepted": true,
+        "verdict": "3B0_R2_PASS",
+        "summary_consistent": true
+      },
+      "one_less": {
+        "accepted": false,
+        "verdict": "3B0_R2_HOLD",
+        "summary_consistent": false
+      }
+    },
+    {
+      "end": "RELEASE",
+      "step": 45982,
+      "release_calls": 15162,
+      "hold_free_calls": 0,
+      "correct": {
+        "accepted": true,
+        "verdict": "3B0_R2_PASS",
+        "summary_consistent": true
+      },
+      "one_less": {
+        "accepted": false,
+        "verdict": "3B0_R2_HOLD",
+        "summary_consistent": false
+      }
+    },
+    {
+      "end": "HOLD_FREE",
+      "step": 45983,
+      "release_calls": 15162,
+      "hold_free_calls": 1,
+      "correct": {
+        "accepted": true,
+        "verdict": "3B0_R2_PASS",
+        "summary_consistent": true
+      },
+      "one_less": {
+        "accepted": false,
+        "verdict": "3B0_R2_HOLD",
+        "summary_consistent": false
+      }
+    },
+    {
+      "end": "HOLD_FREE",
+      "step": 52660,
+      "release_calls": 15162,
+      "hold_free_calls": 6678,
+      "correct": {
+        "accepted": true,
+        "verdict": "3B0_R2_PASS",
+        "summary_consistent": true
+      },
+      "one_less": {
+        "accepted": false,
+        "verdict": "3B0_R2_HOLD",
+        "summary_consistent": false
+      }
+    }
+  ],
+  "prereq": [
+    {
+      "case": "missing",
+      "rc": 2,
+      "mock_entries": 0,
+      "reason": "PREREQ_3B0_R2_HOLD",
+      "verdict": "3B1_R2_HOLD"
+    },
+    {
+      "case": "malformed",
+      "rc": 2,
+      "mock_entries": 0,
+      "reason": "PREREQ_3B0_R2_HOLD",
+      "verdict": "3B1_R2_HOLD"
+    },
+    {
+      "case": "duplicate",
+      "rc": 2,
+      "mock_entries": 0,
+      "reason": "PREREQ_3B0_R2_HOLD",
+      "verdict": "3B1_R2_HOLD"
+    },
+    {
+      "case": "explicit_hold",
+      "rc": 2,
+      "mock_entries": 0,
+      "reason": "PREREQ_3B0_R2_HOLD",
+      "verdict": "3B1_R2_HOLD"
+    },
+    {
+      "case": "valid",
+      "rc": 2,
+      "mock_entries": 1,
+      "reason": "EVALUATION_EXCEPTION:RuntimeError",
+      "verdict": "3B1_R2_HOLD"
+    }
+  ],
+  "solver_calls": 0
+}

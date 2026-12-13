@@ -1,0 +1,283 @@
+{
+  "source": "synthetic",
+  "production": 0,
+  "real_scheduler_calls": 0,
+  "cases": [
+    {
+      "case": "normal_dry",
+      "rc": 0,
+      "marker": "OK"
+    },
+    {
+      "case": "quota_limit",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "54+7_guard",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "quota_workers",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "quota_uint",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "decimal_limit",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "padded_decimal_limit",
+      "group": "adversarial",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "valid_quota_after",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "recheck_failure",
+      "rc": 2,
+      "marker": "FAIL"
+    },
+    {
+      "case": "start_after_precheck_failure",
+      "group": "observation",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "timing_failure",
+      "rc": 2,
+      "marker": "FAIL"
+    },
+    {
+      "case": "start_after_explicit_fail",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "start_exposed_skip_switch",
+      "group": "adversarial",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "start_missing_marker",
+      "group": "observation",
+      "passed": false,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "dry_recovery",
+      "rc": 0,
+      "marker": "OK"
+    },
+    {
+      "case": "recovered",
+      "group": "required",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "normal_pass",
+      "rc": 0,
+      "success_label": true,
+      "artifact": true,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true,
+      "printed_sha_length": 64,
+      "matches_hash": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS",
+      "regular_members": 10,
+      "summary_order": [
+        "3B0_R2_PASS"
+      ]
+    },
+    {
+      "case": "normal_hold",
+      "rc": 0,
+      "success_label": true,
+      "artifact": true,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true,
+      "printed_sha_length": 64,
+      "matches_hash": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_HOLD",
+      "summary_verdict": "3B0_R2_HOLD",
+      "regular_members": 10,
+      "summary_order": [
+        "3B0_R2_HOLD"
+      ]
+    },
+    {
+      "case": "summary_wrong_pressure",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [],
+      "source_unchanged": true
+    },
+    {
+      "case": "nonzero_cohesion",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [],
+      "source_unchanged": true
+    },
+    {
+      "case": "unpack",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "unpack_failure"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "hash_fail",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "hash_fail_with_output",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "hash_short",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "duplicate",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "duplicate_hook"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "partial_hash_error",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [
+        "hash_hook"
+      ],
+      "source_unchanged": true
+    },
+    {
+      "case": "drift_partial",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [],
+      "source_unchanged": true
+    },
+    {
+      "case": "drift_strict",
+      "rc": 2,
+      "success_label": false,
+      "artifact": false,
+      "temp": false,
+      "hooks": [],
+      "source_unchanged": true
+    },
+    {
+      "case": "drift_start",
+      "group": "required",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "replay_script_hashes": {
+    "r2": "8d9023a786fa3e576747aa55ba729818920d28ad4e116723ea242bd727d751d8",
+    "r3": "b6b9f8cb5365cb64e8cabbec55aeb07974d1330c068d580f930c67266b0d2802",
+    "cross": "fa7b5f985ee52287bff3308478c21f9fdaf80c066d6467cc66986d2e61dbad4a",
+    "r4": "b6cc04ceb0f069458d36ba3e343071a0fd4650a208941b7daed7f166f3fe809a",
+    "r5": "5ab02bd105bb48765a03a5e8c7c92311968bebb7de711ef6add0617d0385b631",
+    "adj_gate": "2c769fb689cb6d8451177cd42c36d90eccf7071a4e293f7cb7e78ad341c5ae53",
+    "paired": "ffeaeb980c7d4e7fa8c9c62a27f2238de231f71a5b62922964744c056fd84777",
+    "c4extra": "0a9c9425d8af47b74803be2e2b871e50a6c81cddc1e58fb9ab96e4073bf7a0ee",
+    "block_plus": "f796fc8a82da0207cc2c22d179dbb46d0fc91497df4e9a813a9023d4f9c0511b",
+    "block_replay": "0598370fb638011e4818b7a71df03200350c5e5f4813100523356815cd95068f",
+    "replay": "ad7dc7eefeed4844c344fda65ae1309dbe299fb10a9c51c03c2aef7a99da8e48"
+  },
+  "verified_from_review_archive": 11,
+  "hygiene": {
+    "scripts/test_coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": [
+        720,
+        720
+      ],
+      "prior_identical_lines": true,
+      "pattern_only": true
+    },
+    "scripts/coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/codex_coat3b0_r2impl3_request_20261213.md": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    }
+  },
+  "red": {
+    "156": "RI-01 accepted tail_coh_on_w0 before implementation",
+    "157": "RI-01 accepted tail_coh_on_w0 before implementation"
+  }
+}

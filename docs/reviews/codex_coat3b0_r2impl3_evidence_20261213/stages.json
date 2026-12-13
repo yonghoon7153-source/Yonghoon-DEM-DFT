@@ -1,0 +1,47 @@
+{
+  "first_test": "be701377612f1e64747cd68b89b32cf942f7cdca6882c01e23ef9a16e962d54a",
+  "versions": [
+    {
+      "n": 156,
+      "source": "5ca000033844e7b73692a9cf5dcbebde31b096db",
+      "diff": [
+        "scripts/test_coating_mpm_stage3b_r2.py"
+      ]
+    },
+    {
+      "n": 157,
+      "source": "b117bbf6fef4d9411c7bd07eb0a1595f06c6f489",
+      "diff": [
+        "scripts/test_coating_mpm_stage3b_r2.py"
+      ]
+    },
+    {
+      "n": 158,
+      "source": "34f07b9025a0e829dfe75634b7bd69f9287230db",
+      "diff": [
+        "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt",
+        "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh",
+        "scripts/coating_mpm_stage3b_r2.py"
+      ]
+    },
+    {
+      "n": 159,
+      "source": "eba105692fb5c26b929fe68d8f25bcb9f15c652f",
+      "diff": [
+        "docs/collab/agy_to_claude/20261213-1010_practice34-coat3b0-r2impl3.md",
+        "docs/reviews/codex_coat3b0_r2impl3_request_20261213.md"
+      ]
+    }
+  ],
+  "unchanged_test": "52c3ec0358c9fd983b0950766a9bc3592a249c2e9fd397aa9073c70efea4d4f8",
+  "pins": {
+    "scripts/test_coating_mpm_stage3b_r2.py": "52c3ec0358c9fd983b0950766a9bc3592a249c2e9fd397aa9073c70efea4d4f8",
+    "scripts/coating_mpm_stage3b_r2.py": "fac01b946e437d10b9daef286bce77b4009e0110b9953018f7a2aa0a33075872",
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh": "02a9d264c70426dbb4d24f30b3f68f954df9911559f532541585aff4527f692f",
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt": "ec4c390790accf5d65066fbea6ec3028d35faf8ed8a5b1f47617e4cbf4f0abc3"
+  },
+  "red_pin_drift": [
+    "scripts/test_coating_mpm_stage3b_r2.py"
+  ],
+  "green_pins": 21
+}
