@@ -23,11 +23,18 @@
 .video-archive__episode-info strong { font-size: 15px; word-break: keep-all; }
 .video-archive__empty, .video-archive__error { padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); }
 @media (max-width: 990px) {
+  .words__modes a { min-height: 44px; }
   .video-archive { grid-template-columns: minmax(0, 1fr); }
-  .video-archive__episode { grid-template-columns: 110px 1fr; }
+  .video-archive__stage { scroll-margin-block-start: 6px; }
+  .video-archive__queue { max-height: none; }
+  .video-archive__episode { grid-template-columns: min(110px, 40%) 1fr; }
+  .video-archive__title, .video-archive__episode-info { overflow-wrap: anywhere; }
+  .video-archive__empty a, .video-archive__error a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 600px) {
   .video-archive__player { height: min(53svh, 120vw); min-height: 260px; }
-  .video-archive__queue { max-height: none; }
   .words__modes { margin-bottom: 15px; }
+}
+@media (min-width: 480px) and (max-width: 990px) and (max-height: 500px) {
+  .video-archive__player { height: calc(100svh - var(--words-top, 64px) - 12px); min-height: 0; }
 }

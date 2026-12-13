@@ -58,7 +58,7 @@
     { "id": "toden", "box": "都電荒川線", "name": { "ja": "都電荒川線", "kana": "とでんあらかわせん", "ko": "도덴 아라카와선" }, "pref": "tokyo", "ward": "荒川区", "at": [139.791, 35.732], "icon": "tram" },
     { "id": "ikebukuro", "box": "池袋", "name": { "ja": "池袋", "kana": "いけぶくろ", "ko": "이케부쿠로" }, "pref": "tokyo", "ward": "豊島区", "at": [139.711, 35.730], "icon": "night" },
     { "id": "sensoji", "box": "浅草寺", "name": { "ja": "浅草寺", "kana": "せんそうじ", "ko": "센소지" }, "pref": "tokyo", "ward": "台東区", "at": [139.797, 35.715], "icon": "kaminarimon" },
-    { "id": "skytree", "box": "東京スカイツリー", "name": { "ja": "東京スカイツリー", "kana": "とうきょうスカイツリー", "ko": "도쿄 스카이트리" }, "pref": "tokyo", "ward": "台東区", "at": [139.811, 35.710], "icon": "skytree" },
+    { "id": "skytree", "spot": "東京スカイツリー", "name": { "ja": "東京スカイツリー", "kana": "とうきょうスカイツリー", "ko": "도쿄 스카이트리" }, "pref": "tokyo", "ward": "墨田区", "at": [139.811, 35.710], "icon": "skytree" },
     { "id": "omotesando", "box": "表参道", "name": { "ja": "表参道", "kana": "おもてさんどう", "ko": "오모테산도" }, "pref": "tokyo", "ward": "台東区", "at": [139.712, 35.666], "icon": "avenue" },
     { "id": "todai", "box": "東京大学 本キャンパス", "name": { "ja": "東京大学 赤門", "kana": "とうきょうだいがく あかもん", "ko": "도쿄대 아카몬" }, "pref": "tokyo", "ward": "文京区", "at": [139.761, 35.710], "icon": "akamon" },
     { "id": "akihabara", "box": "秋葉原駅", "name": { "ja": "秋葉原", "kana": "あきはばら", "ko": "아키하바라" }, "pref": "tokyo", "ward": "千代田区", "at": [139.773, 35.698], "icon": "akiba" },

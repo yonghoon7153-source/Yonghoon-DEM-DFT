@@ -39,6 +39,13 @@ export function createStudyVideos() {
     links.set(ep.date, link);
     queue.append(el('li', {}, link));
   }
+  // In the stacked layout, the player is off screen even when reselecting the same hash.
+  queue.addEventListener('click', (event) => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest('a') && stage.offsetLeft === playlist.offsetLeft) {
+      stage.scrollIntoView({ block: 'start' });
+    }
+  });
   let active: string | undefined;
   let player: HTMLVideoElement | undefined;
 

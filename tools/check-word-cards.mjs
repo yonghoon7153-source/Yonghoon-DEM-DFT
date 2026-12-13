@@ -1,9 +1,11 @@
 // Run against a preview server, using the same Playwright setup as tools/shots.mjs.
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const base = process.env.BASE || 'http://localhost:5004/';
-const browser = await chromium.launch();
+const deckSize = JSON.parse(readFileSync(new URL('../data/word-cards.json', import.meta.url), 'utf8')).cards.length;
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const errors = [], checks = [];
 try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'ko-KR' });
@@ -29,23 +31,23 @@ try {
   await p.locator('.study__card').waitFor();
   assert.equal(await p.locator('.study__count').textContent(), '1 / 6');
   await click('전체');
-  assert.equal(await p.locator('.study__count').textContent(), '1 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `1 / ${deckSize}`);
   await p.locator('.study__card').click();
   assert.equal(await p.locator('.study__card').getAttribute('data-face'), 'back');
   assert.match(await p.locator('.study__detail').innerText(), /I see/);
   await click('이제 알겠어요');
-  assert.match(await p.locator('.study__learned').textContent(), /1 \/ 18/);
-  assert.equal(await p.locator('.study__count').textContent(), '2 / 18');
+  assert.equal(await p.locator('.study__learned').textContent(), `익힌 표현 1 / ${deckSize}`);
+  assert.equal(await p.locator('.study__count').textContent(), `2 / ${deckSize}`);
   await click('English');
-  assert.equal(await p.locator('.study__count').textContent(), '2 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `2 / ${deckSize}`);
   assert.equal(await p.locator('.study__expression').textContent(), 'Got it.');
   await click('English');
-  assert.equal(await p.locator('.study__count').textContent(), '2 / 18');
-  assert.match(await p.locator('.study__learned').textContent(), /0 \/ 18/);
+  assert.equal(await p.locator('.study__count').textContent(), `2 / ${deckSize}`);
+  assert.equal(await p.locator('.study__learned').textContent(), `익힌 표현 0 / ${deckSize}`);
   await click('日本語');
-  assert.equal(await p.locator('.study__count').textContent(), '2 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `2 / ${deckSize}`);
   await click('낯선 단어만');
-  assert.equal(await p.locator('.study__count').textContent(), '1 / 17');
+  assert.equal(await p.locator('.study__count').textContent(), `1 / ${deckSize - 1}`);
   await p.locator('.study__search').fill('reservation');
   assert.equal(await p.locator('.study__count').textContent(), '1 / 1');
   assert.equal(await p.locator('.study__step').first().isDisabled(), true);
@@ -55,28 +57,28 @@ try {
   assert.equal(await p.locator('.study__count').textContent(), '0 / 0');
   assert.equal(await p.evaluate(() => document.activeElement.textContent), '전체 단어 보기');
   await click('전체 단어 보기');
-  await click('목록'); assert.equal(await p.locator('.study__row').count(), 18);
+  await click('목록'); assert.equal(await p.locator('.study__row').count(), deckSize);
   await p.locator('.study__row').nth(3).click();
-  assert.equal(await p.locator('.study__count').textContent(), '4 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `4 / ${deckSize}`);
   await p.locator('.study__card').focus(); await p.keyboard.press('Space');
   assert.equal(await p.locator('.study__card').getAttribute('data-face'), 'back');
   await p.keyboard.press('ArrowRight');
-  assert.equal(await p.locator('.study__count').textContent(), '5 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `5 / ${deckSize}`);
   assert.equal(await p.locator('.study__card').getAttribute('data-face'), 'front');
   await click('섞기');
   await click('다음');
   const shuffledJa = await p.locator('.study__expression').textContent();
   await click('English');
-  assert.equal(await p.locator('.study__count').textContent(), '2 / 18');
+  assert.equal(await p.locator('.study__count').textContent(), `2 / ${deckSize}`);
   await click('日本語');
   assert.equal(await p.locator('.study__expression').textContent(), shuffledJa);
   await click('이전');
   const expressions = new Set();
-  for (let i = 0; i < 18; i++) { expressions.add(await p.locator('.study__expression').textContent()); if (i < 17) await click('다음'); }
-  assert.equal(expressions.size, 18);
+  for (let i = 0; i < deckSize; i++) { expressions.add(await p.locator('.study__expression').textContent()); if (i + 1 < deckSize) await click('다음'); }
+  assert.equal(expressions.size, deckSize);
   await p.reload({ waitUntil: 'networkidle' });
   await click('전체');
-  assert.match(await p.locator('.study__learned').textContent(), /2 \/ 18/);
+  assert.equal(await p.locator('.study__learned').textContent(), `익힌 표현 2 / ${deckSize}`);
   checks.push('flip, examples, independent language marks, filter-empty, list, keyboard, shuffle, reload');
   await p.locator('.study__search').fill('reservation');
   await tab('내 일본어 기록').click();
@@ -171,7 +173,7 @@ try {
   await b.getByRole('button', { name: '전체', exact: true }).click();
   await b.getByRole('button', { name: '이제 알겠어요', exact: true }).click();
   assert.match(await b.locator('.study__message').textContent(), /이번 화면/);
-  assert.match(await b.locator('.study__learned').textContent(), /1 \/ 18/);
+  assert.equal(await b.locator('.study__learned').textContent(), `익힌 표현 1 / ${deckSize}`);
   await blocked.close(); checks.push('storage failure remains usable and reports unsaved state');
   const corrupt = await browser.newContext();
   await corrupt.addInitScript(() => {
@@ -180,7 +182,7 @@ try {
   });
   const c = await corrupt.newPage(); await c.goto(`${base}#words`, { waitUntil: 'networkidle' });
   await c.getByRole('button', { name: '전체', exact: true }).click();
-  assert.match(await c.locator('.study__learned').textContent(), /2 \/ 18/);
+  assert.equal(await c.locator('.study__learned').textContent(), `익힌 표현 2 / ${deckSize}`);
   assert.match(await c.locator('.study__card').getAttribute('aria-label'), /なるほど/);
   await c.getByRole('button', { name: '이제 알겠어요', exact: true }).click();
   assert.equal(await c.evaluate(() => JSON.parse(localStorage.getItem('nihonchizu.known-cards.v1')).length), 3);
@@ -200,7 +202,7 @@ try {
   assert.equal(day22.length, 6);
   await action('전체');
   const all = await expressionsInList();
-  assert.equal(all.length, 18);
+  assert.equal(all.length, deckSize);
   const otherDay = all.find(word => !day22.includes(word));
   await action('오늘');
   await daily.locator('.study__search').fill(otherDay);

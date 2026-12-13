@@ -185,6 +185,11 @@
           "type": "string",
           "description": "일본어로만 적은 칸의 한국어 풀이 — Claude 가 붙인 것 (내 말 아님). 칸 밑에 회색 한 줄로 보인다"
         },
+        "context": {
+          "type": "string",
+          "pattern": "[가-힣]",
+          "description": "원문과 자식 칸을 펼치기 전에 보여 줄 한국어 보충 설명"
+        },
         "children": {
           "$ref": "#/$defs/items"
         }

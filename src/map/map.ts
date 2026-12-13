@@ -31,6 +31,7 @@ export interface MapApi {
   setInset(inset: Partial<Inset>): void;
   /** Slide the map (same zoom) just enough that a point is not under the panel — a tapped sticker stays in sight. */
   keepInView(at: LonLat, pref?: string): void;
+  focusPoint(at: LonLat, pref?: string, zoom?: number): void;
   anchorScreen(slug: string): { x: number; y: number } | null;
   /** The part of the map that no panel covers, in screen pixels. */
   visibleArea(): { x0: number; y0: number; x1: number; y1: number };
@@ -423,8 +424,10 @@ export async function createMap(container: HTMLElement, cb: MapCallbacks, initia
         if (a) {
           const [, ay] = t.apply(a);
           const [[, vy0], [, vy1]] = visibleExtent();
-          const phone = W <= 760; // on phones the bubble is a strip above the sheet, so keep the anchor above it
-          const minY = vy0 + (phone ? 100 : 150), maxY = vy1 - (phone ? 120 : 40);
+          const phone = inset.right === 0 && inset.bottom > 0; // on phones the bubble is a strip above the sheet, so keep the anchor above it
+          const height = Math.max(0, vy1 - vy0);
+          const minY = vy0 + Math.min(phone ? 100 : 150, height * .42);
+          const maxY = vy1 - Math.min(phone ? 120 : 40, height * .56);
           if (ay < minY) t = zoomIdentity.translate(t.x, t.y + (minY - ay)).scale(t.k);
           else if (ay > maxY) t = zoomIdentity.translate(t.x, t.y - (ay - maxY)).scale(t.k);
         }
@@ -544,6 +547,10 @@ export async function createMap(container: HTMLElement, cb: MapCallbacks, initia
     reset,
     setInset,
     keepInView,
+    focusPoint(at, pref, zoom = 12) {
+      const point = projection(pref === 'okinawa' ? [at[0] + okinawaShift[0], at[1] + okinawaShift[1]] : at);
+      if (point) applyTransform(transformFor([point, point], 0, zoom), true);
+    },
     anchorScreen,
     visibleArea() {
       const [[x0, y0], [x1, y1]] = visibleExtent();

@@ -102,6 +102,7 @@ function walk(items, where, depth = 0) {
     if (it.kind && it.kind !== 'photo') err(`${where}: "${it.t}" unknown kind "${it.kind}"`);
     if (it.photo !== undefined && typeof it.photo !== 'boolean' && !(typeof it.photo === 'string' && it.photo.trim())) err(`${where}: "${it.t}" photo must be true or search words`);
     if (it.gloss !== undefined && !(typeof it.gloss === 'string' && /[가-힯]/.test(it.gloss))) err(`${where}: "${it.t}" gloss must be Korean text`);
+    if (it.context !== undefined && !(typeof it.context === 'string' && /[가-힣]/.test(it.context))) err(`${where}: "${it.t}" context must be Korean text`);
     if (depth > 8) err(`${where}: nesting too deep at "${it.t}"`);
     if (it.children) walk(it.children, `${where} > ${it.t}`, depth + 1);
   }
@@ -185,7 +186,8 @@ for (const l of transitDb.shinkansen ?? []) {
   for (const s of l.stations ?? []) {
     const w = `${where} station "${s.ja ?? '?'}"`;
     if (!s.ja || !inJapan(s.at)) err(`${w}: ja and [lon, lat] "at" required`);
-    if (s.major && !(s.kana && s.ko && slugs.has(s.pref))) err(`${w}: a major station needs kana, ko and a known pref`);
+    if (!(s.kana && s.ko)) err(`${w}: missing station reading or Korean name`);
+    if (s.major && !slugs.has(s.pref)) err(`${w}: a major station needs a known pref`);
     if (s.pref !== undefined && !slugs.has(s.pref)) err(`${w}: unknown prefecture "${s.pref}"`);
   }
 }
@@ -218,6 +220,15 @@ const boxesOf = (slug) => {
   walkT(supDb.prefectures?.[slug]?.items);
   return out;
 };
+// Extra readings are keyed by exact, existing note text. They never replace the source notes.
+const noteTerms = read('note-terms.json');
+const noteKeys = new Set([...slugs].flatMap(slug => [...boxesOf(slug)]));
+const termKeys = new Set();
+for (const term of noteTerms) {
+  names(term, 'note-terms');
+  if (termKeys.has(term.ja) || !noteKeys.has(term.ja)) err(`note-terms: duplicate or missing note "${term.ja}"`);
+  termKeys.add(term.ja);
+}
 const wardNames = new Set((placesDb.wards ?? []).map((w) => w.name.ja));
 const prefIdBySlug = new Map(prefectures.map((p) => [p.slug, p.id]));
 const landmarkIds = new Set();
@@ -276,7 +287,7 @@ for (const n of mountainsDb.notes ?? []) {
   if (n.arrow && !(n.arrow.length >= 2 && n.arrow.every(inJapan))) err(`mountains.notes "${n.id}": arrow must be ≥2 points`);
 }
 
-// Only the curated, public learning deck belongs in the shipped JSON database.
+// Only the curated, public learning decks belong in the shipped JSON database.
 const wordDeck = read('word-cards.json');
 const wordIds = new Set();
 if (wordDeck.schemaVersion !== 1 || !wordDeck.deckId || !wordDeck.title || !Array.isArray(wordDeck.cards) || !wordDeck.cards.length) err('word-cards: invalid deck');
@@ -288,6 +299,23 @@ for (const c of wordDeck.cards ?? []) {
   }
   if (c.exampleOrigin !== 'authored') err(`word-cards ${c.id}: label authored examples`);
   if (c.notionUrl || c.sourcePageId || c.raw_json) err(`word-cards ${c.id}: private source data must not be published`);
+}
+
+const kanjiDeck = read('kanji-cards.json');
+const kanjiIds = new Set(), glyphs = new Set();
+const kanjiFields = ['id', 'ja', 'reading', 'ko', 'category', 'jaExample', 'koExample'];
+if (kanjiDeck.schemaVersion !== 1 || kanjiDeck.deckId !== 'map-kanji' || !kanjiDeck.title
+    || !Array.isArray(kanjiDeck.cards) || !kanjiDeck.cards.length) err('kanji-cards: invalid deck');
+else for (const c of kanjiDeck.cards) {
+  if (!c || kanjiFields.some(k => typeof c[k] !== 'string' || !c[k].trim())
+      || Object.keys(c).some(k => !kanjiFields.includes(k))) {
+    err('kanji-cards: missing or unexpected public fields');
+    continue;
+  }
+  if (kanjiIds.has(c.id) || glyphs.has(c.ja)) err(`kanji-cards: duplicate id or character ${c.id}`);
+  kanjiIds.add(c.id); glyphs.add(c.ja);
+  if (!/^\p{Script=Han}$/u.test(c.ja) || !c.jaExample.includes(c.ja) || !c.jaExample.includes(c.reading))
+    err(`kanji-cards ${c.id}: expected one kanji and its reading in the example place name`);
 }
 
 // Public transport contains ciphertext only; connection profiles and keys stay private.

@@ -1,0 +1,39 @@
+/* Keep results above the open diary panel, below modal dialogs. */
+.topbar:focus-within { z-index: 35; }
+.search:focus-within { z-index: 30; }
+.search input::-webkit-search-cancel-button { -webkit-appearance: auto; cursor: pointer; }
+.search__status:not(.sr-only) {
+  position: absolute; left: 0; background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow-lg); color: var(--ink-2); padding: 14px 16px;
+  font-size: 14px; word-break: keep-all;
+}
+.search__results, .search__status:not(.sr-only) {
+  top: calc(100% + 6px); right: auto; width: var(--search-width, 100%);
+  max-height: min(440px, var(--search-room, 60dvh));
+  overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+}
+.search__results li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px;
+  padding: 10px 12px; min-height: 46px; line-height: 1.45; overflow-wrap: anywhere;
+}
+.search__results .r-ja, .search__results .r-subtitle {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.search__results .r-ja { font-family: var(--font-display), var(--font-body); }
+.search__results .r-section {
+  padding: 2px 8px; font-size: 12px; border-radius: var(--radius-pill);
+  color: var(--ink); background: var(--accent-2-soft);
+}
+.search__results .r-subtitle { grid-column: 1 / -1; font-size: 13px; color: var(--ink-2); }
+.search__results mark { color: inherit; background: var(--accent-3-soft); box-shadow: inset 0 -2px var(--accent-3); }
+
+@media (max-width: 760px), (pointer: coarse) {
+  .search input { font-size: 16px; }
+}
+@media (max-width: 760px) {
+  /* When a landscape keyboard leaves only a few lines, use the top row. */
+  .app:not(.has-words) .search.is-compact {
+    position: absolute; top: 8px; left: 12px; right: 12px; width: auto;
+  }
+}

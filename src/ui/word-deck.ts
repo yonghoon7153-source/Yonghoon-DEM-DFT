@@ -1,3 +1,5 @@
+import { normalizeSearch } from '../search-text';
+
 export type StudyLanguage = 'ja' | 'en';
 export interface WordCard {
   id: string;
@@ -94,7 +96,7 @@ export function seoulStudyDay(now = Date.now()) {
 
 export function dailyCards(deck: WordDeck, language: StudyLanguage, day: ReturnType<typeof seoulStudyDay>, publicSample: boolean): WordCard[] {
   if (publicSample) {
-    // Six of the eighteen paired examples per day. A stride of seven gives
+    // Six paired examples per day. A stride of seven gives
     // consecutive days disjoint selections and visits every starting position.
     const count = deck.cards.length;
     const first = ((day.ordinal * 7) % count + count) % count;
@@ -107,9 +109,10 @@ export function dailyCards(deck: WordDeck, language: StudyLanguage, day: ReturnT
 }
 
 export function matchesCard(card: WordCard, query: string): boolean {
-  const normalize = (s: string) => s.normalize('NFKC').toLocaleLowerCase();
-  const haystack = normalize([card.ja, card.en, card.ko, card.reading, card.category].join(' '));
-  return normalize(query).trim().split(/\s+/).every((word) => haystack.includes(word));
+  if (!query.trim()) return true;
+  const keys = [card.ja, card.en, card.ko, card.reading, card.category, card.jaExample, card.koExample, card.enExample].map(normalizeSearch);
+  const terms = query.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  return terms.length > 0 && terms.every(term => keys.some(k => k.includes(term)));
 }
 
 export function shuffled<T>(items: readonly T[]): T[] {

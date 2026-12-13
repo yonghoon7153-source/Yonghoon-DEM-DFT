@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { randomBytes, randomUUID, createHash, createCipheriv } from 'node:crypto';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const profile = { schemaVersion: 1, kind: 'nihonchizu-study-connection', feedId: randomUUID(), deckId: 'qa-sync', url: '/study-feed/my-deck.v1.enc.json', key: randomBytes(32).toString('base64url') };
 const deck = { schemaVersion: 1, deckId: 'qa-sync', title: '자동 갱신 테스트', cards: Array.from({ length: 6 }, (_, i) => ({ id: `qa-${i}`, ja: `日本語${i}`, en: `English ${i}`, ko: `뜻${i}`, category: i % 2 ? '명사' : '표현' })) };
 function encrypt(value) {

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "deckId": "map-kanji",
+  "title": "지도로 익히는 한자",
+  "cards": [
+    {
+      "id": "kanji-5c71",
+      "ja": "山",
+      "reading": "やま",
+      "ko": "뫼 산",
+      "jaExample": "山形（やまがた）",
+      "koExample": "야마가타",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-5ddd",
+      "ja": "川",
+      "reading": "かわ",
+      "ko": "내 천",
+      "jaExample": "石川（いしかわ）",
+      "koExample": "이시카와",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-6d77",
+      "ja": "海",
+      "reading": "かい",
+      "ko": "바다 해",
+      "jaExample": "北海道（ほっかいどう）",
+      "koExample": "홋카이도",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-68ee",
+      "ja": "森",
+      "reading": "もり",
+      "ko": "수풀 삼",
+      "jaExample": "青森（あおもり）",
+      "koExample": "아오모리",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-5cf6",
+      "ja": "島",
+      "reading": "しま",
+      "ko": "섬 도",
+      "jaExample": "福島（ふくしま）",
+      "koExample": "후쿠시마",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-5ca9",
+      "ja": "岩",
+      "reading": "いわ",
+      "ko": "바위 암",
+      "jaExample": "岩手（いわて）",
+      "koExample": "이와테",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-6771",
+      "ja": "東",
+      "reading": "とう",
+      "ko": "동녘 동",
+      "jaExample": "東京（とうきょう）",
+      "koExample": "도쿄",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-4eac",
+      "ja": "京",
+      "reading": "きょう",
+      "ko": "서울 경",
+      "jaExample": "京都（きょうと）",
+      "koExample": "교토",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-5927",
+      "ja": "大",
+      "reading": "おお",
+      "ko": "큰 대",
+      "jaExample": "大阪（おおさか）",
+      "koExample": "오사카",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-9577",
+      "ja": "長",
+      "reading": "なが",
+      "ko": "길 장",
+      "jaExample": "長崎（ながさき）",
+      "koExample": "나가사키",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-9ad8",
+      "ja": "高",
+      "reading": "こう",
+      "ko": "높을 고",
+      "jaExample": "高知（こうち）",
+      "koExample": "고치",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-5e83",
+      "ja": "広",
+      "reading": "ひろ",
+      "ko": "넓을 광",
+      "jaExample": "広島（ひろしま）",
+      "koExample": "히로시마",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-7530",
+      "ja": "田",
+      "reading": "た",
+      "ko": "밭 전",
+      "jaExample": "秋田（あきた）",
+      "koExample": "아키타",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-91ce",
+      "ja": "野",
+      "reading": "の",
+      "ko": "들 야",
+      "jaExample": "長野（ながの）",
+      "koExample": "나가노",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-6839",
+      "ja": "根",
+      "reading": "ね",
+      "ko": "뿌리 근",
+      "jaExample": "島根（しまね）",
+      "koExample": "시마네",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-677e",
+      "ja": "松",
+      "reading": "まつ",
+      "ko": "소나무 송",
+      "jaExample": "松山（まつやま）",
+      "koExample": "마쓰야마",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-68a8",
+      "ja": "梨",
+      "reading": "なし",
+      "ko": "배나무 리",
+      "jaExample": "山梨（やまなし）",
+      "koExample": "야마나시",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-718a",
+      "ja": "熊",
+      "reading": "くま",
+      "ko": "곰 웅",
+      "jaExample": "熊本（くまもと）",
+      "koExample": "구마모토",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-524d",
+      "ja": "前",
+      "reading": "まえ",
+      "ko": "앞 전",
+      "jaExample": "前橋（まえばし）",
+      "koExample": "마에바시",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-6a2a",
+      "ja": "横",
+      "reading": "よこ",
+      "ko": "가로 횡",
+      "jaExample": "横浜（よこはま）",
+      "koExample": "요코하마",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-65b0",
+      "ja": "新",
+      "reading": "しん",
+      "ko": "새 신",
+      "jaExample": "新宿（しんじゅく）",
+      "koExample": "신주쿠",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-540d",
+      "ja": "名",
+      "reading": "な",
+      "ko": "이름 명",
+      "jaExample": "名古屋（なごや）",
+      "koExample": "나고야",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-9759",
+      "ja": "静",
+      "reading": "しず",
+      "ko": "고요할 정",
+      "jaExample": "静岡（しずおか）",
+      "koExample": "시즈오카",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-798f",
+      "ja": "福",
+      "reading": "ふく",
+      "ko": "복 복",
+      "jaExample": "福岡（ふくおか）",
+      "koExample": "후쿠오카",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-77e5",
+      "ja": "知",
+      "reading": "ち",
+      "ko": "알 지",
+      "jaExample": "愛知（あいち）",
+      "koExample": "아이치",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-6b4c",
+      "ja": "歌",
+      "reading": "か",
+      "ko": "노래 가",
+      "jaExample": "和歌山（わかやま）",
+      "koExample": "와카야마",
+      "category": "음독"
+    },
+    {
+      "id": "kanji-4e95",
+      "ja": "井",
+      "reading": "い",
+      "ko": "우물 정",
+      "jaExample": "福井（ふくい）",
+      "koExample": "후쿠이",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-5ca1",
+      "ja": "岡",
+      "reading": "おか",
+      "ko": "언덕 강",
+      "jaExample": "岡山（おかやま）",
+      "koExample": "오카야마",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-5bae",
+      "ja": "宮",
+      "reading": "みや",
+      "ko": "집 궁",
+      "jaExample": "宮崎（みやざき）",
+      "koExample": "미야자키",
+      "category": "훈독"
+    },
+    {
+      "id": "kanji-7e04",
+      "ja": "縄",
+      "reading": "なわ",
+      "ko": "줄 승",
+      "jaExample": "沖縄（おきなわ）",
+      "koExample": "오키나와",
+      "category": "훈독"
+    }
+  ]
+}

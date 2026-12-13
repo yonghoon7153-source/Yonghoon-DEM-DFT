@@ -162,39 +162,3 @@ export function countBoxes(items: NoteItem[]): number {
   for (const it of items) n += 1 + countBoxes(it.children ?? []);
   return n;
 }
-
-// ---- search ---------------------------------------------------------------
-
-const HIRA_TO_KATA = 0x60;
-function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize('NFKC')
-    .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - HIRA_TO_KATA)) // katakana -> hiragana
-    .replace(/[\s\-ー・･。、,.()（）]/g, '')
-    .replace(/[āáà]/g, 'a').replace(/[ōóò]/g, 'o').replace(/[ūúù]/g, 'u').replace(/[īíì]/g, 'i').replace(/[ēéè]/g, 'e');
-}
-
-interface SearchEntry { p: Prefecture; keys: string[] }
-const searchIndex: SearchEntry[] = prefectures.map((p) => ({
-  p,
-  keys: [p.name.ja, p.short.ja, p.name.kana, p.short.kana, p.name.ko, p.name.ko.replace(/(현|도|부)$/, ''), p.name.en, p.name.romaji, p.slug, p.capital.ja, p.capital.kana ?? '', p.capital.ko ?? '']
-    .filter(Boolean)
-    .map(normalize),
-}));
-
-export function searchPrefectures(query: string, limit = 8): Prefecture[] {
-  const q = normalize(query);
-  if (!q) return [];
-  const scored: { p: Prefecture; score: number }[] = [];
-  for (const e of searchIndex) {
-    let best = 0;
-    for (const k of e.keys) {
-      if (k === q) best = Math.max(best, 3);
-      else if (k.startsWith(q)) best = Math.max(best, 2);
-      else if (k.includes(q)) best = Math.max(best, 1);
-    }
-    if (best) scored.push({ p: e.p, score: best });
-  }
-  return scored.sort((a, b) => b.score - a.score || a.p.id - b.p.id).slice(0, limit).map((s) => s.p);
-}

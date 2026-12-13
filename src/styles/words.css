@@ -149,11 +149,18 @@
 @keyframes study-turn-front { from { transform: rotateX(7deg); opacity: .65; } to { transform: rotateX(0); opacity: 1; } }
 @keyframes study-turn-back { from { transform: rotateX(-7deg); opacity: .65; } to { transform: rotateX(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .study__card { animation: none !important; transition: none; } }
+@media (max-width: 990px) {
+  .words__back, .study__source { display: inline-flex; align-items: center; min-height: 44px; }
+  .study__import summary { min-height: 44px; padding-block: 10px; }
+  .study__tab { min-height: 44px; }
+  /* Leave room for the navigation buttons when a list entry focuses the card. */
+  .study__card { scroll-margin-block-end: 76px; }
+  /* Prevent focus zoom on iOS while keeping the controls on one line. */
+  .study__search, .study__select { font-size: 16px; padding-block: 8px; }
+}
 @media (max-width: 760px) {
   .study-nav { top: var(--study-nav-top, 122px); left: 12px; }
   .study-nav__link { font-size: 13px; min-height: 44px; padding: 9px 13px; }
-  /* Keep the scrolling notes below the fixed logo and notebook tab. */
-  .words-page { top: calc(var(--study-nav-top, 74px) + 62px); padding: 0 20px 32px; background: transparent; }
   .words__heading { margin: 10px 0 20px; }
   .words h1 { font-size: 34px; }
   .words__card { padding: 28px 18px; }
@@ -161,12 +168,17 @@
   .words__notebooks { grid-template-columns: 1fr; gap: 8px; }
   .words__note-link { align-items: flex-start; flex-direction: column; padding: 20px; }
   .study__top { align-items: center; }
-  .study__title { font-size: 20px; }
+  .study__title { font-size: 20px; overflow-wrap: anywhere; }
+  .study__subtitle { word-break: keep-all; }
   .study__tab { padding: 8px 12px; }
   .study__card { min-height: 250px; padding: 22px 20px; }
   .study__row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .study__row > :nth-child(2) { grid-column: 1; font-size: 14px; color: var(--ink-2); }
   .study__row-mark { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 500px) {
+  .study__toolbar .study__tabs:has(+ .study__tabs:not([hidden])) { width: 100%; }
+  .study__toolbar .study__tabs:first-child .study__tab { flex-grow: 1; }
 }
 @media (max-width: 440px) {
   .study__top { gap: 10px; }
@@ -181,4 +193,52 @@
   .study__ratings { gap: 8px; }
   .study__rating { padding: 10px 6px; font-size: 14px; }
   .study__shortcuts { font-size: 12px; }
+}
+@media (min-width: 480px) and (max-width: 990px) and (max-height: 500px) {
+  .study__card { min-height: 180px; padding-block: 16px 12px; scroll-margin-block-end: 60px; }
+  .study__card-top { margin-bottom: 10px; }
+  .study__card-hint { margin-top: 10px; }
+  .study__navigation, .study__ratings { margin-top: 14px; }
+}
+
+/* Both entrances stay outside the scrolling notebook, including direct links. */
+.study-nav { display: flex; flex-direction: column; gap: 6px; }
+.study-nav__link { white-space: nowrap; }
+.study-nav__n {
+  display: inline-grid; place-items: center; width: 17px; height: 17px;
+  border: 1.5px solid currentColor; border-radius: 4px; font: bold 14px/1 Georgia, serif;
+}
+@media (max-width: 990px) {
+  .has-panel:not(.has-words) .study-nav { display: none; }
+  .study-nav { left: 9px; top: calc(var(--study-nav-top, 120px) - 12px); }
+  .study-nav__link { font-size: 13px; min-height: 42px; gap: 6px; padding: 7px 11px; }
+  .has-words { --words-top: 64px; }
+  .has-words .topbar { height: var(--words-top); padding: 8px; }
+  .has-words .study-nav { top: 10px; left: auto; right: 9px; flex-direction: row; }
+  .has-words .study-nav__link { border-radius: var(--radius-pill); min-height: 44px; }
+  .words-page { top: var(--words-top); padding: 0 clamp(12px, 4vw, 28px) 32px; background: transparent; }
+}
+@media (max-width: 410px) {
+  .has-words .brand__text { display: none; }
+  .has-words .brand { padding: 5px; }
+}
+@media (max-width: 359px) {
+  .has-words .study-nav__link { padding-inline: 9px; }
+}
+
+#study-search { display: none; }
+.has-words #study-search { display: flex; }
+.has-words.is-searching .search {
+  display: block; position: absolute; left: 10px; top: 10px;
+  width: min(420px, 100% - 20px); z-index: 2;
+}
+.has-words.is-searching :is(.brand, .study-nav) { visibility: hidden; }
+@media (max-width: 990px) {
+  .has-words #study-search { width: 44px; justify-content: center; }
+  #study-search span { display: none; }
+}
+@media (max-width: 480px) {
+  .has-words .brand__text, .has-words .study-nav__link > span[aria-hidden] { display: none; }
+  .has-words .study-nav__link { font-size: 13px; padding-inline: 9px; }
+  .has-words .study-nav { gap: 5px; }
 }

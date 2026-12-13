@@ -39,7 +39,7 @@
             "minItems": 2,
             "items": {
               "type": "object",
-              "required": ["ja", "at"],
+              "required": ["ja", "kana", "ko", "at"],
               "additionalProperties": false,
               "properties": {
                 "ja": { "type": "string" },

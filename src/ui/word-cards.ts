@@ -1,13 +1,18 @@
 import { fetchStudyDeck, parseConnection, type StudyConnection } from './study-sync';
 import initialDeck from '../../data/word-cards.json';
+import kanjiDeck from '../../data/kanji-cards.json';
 import words from '../../data/words.json';
 import { el } from './dom';
+import { mapDeck } from './map-deck';
+import { createSaveButton, isSaved, refreshSaveButtons, savedChanges, savedWarning } from './saved-words';
 import { dailyCards, matchesCard, parseDeck, seoulStudyDay, shuffled, type StudyLanguage, type WordCard, type WordDeck } from './word-deck';
+import '../styles/saved-words.css';
 
 const DECK_KEY = 'nihonchizu.private-deck.v1';
 const KNOWN_KEY = 'nihonchizu.known-cards.v1';
+const publicTabs = { conversation: 0, map: 2, kanji: 3 } as const;
 
-export function createWordCards() {
+export function createWordCards(onLeaveNotion?: () => void) {
   const original = parseDeck(initialDeck);
   const known = new Set<string>();
   let marksWarning = '';
@@ -18,17 +23,21 @@ export function createWordCards() {
   } catch { marksWarning = '이전 학습 표시를 읽지 못했어요. 새 표시는 이번 화면에서만 유지해요.'; }
   const conversation = createCardPanel(original, known, marksWarning);
   const records = createCardPanel(undefined, known, marksWarning);
-  const sections = [conversation, records];
+  const sections = [conversation, records, createCardPanel(mapDeck, known, marksWarning), createCardPanel(parseDeck(kanjiDeck), known, marksWarning)];
+  savedChanges.addEventListener('change', () => sections.forEach(section => section.syncSaved()));
   const root = el('section', { class: 'study', 'aria-label': '단어 카드로 복습하기' });
   const tablist = el('div', { class: 'study__sections', role: 'tablist', 'aria-label': '학습 단어장' });
-  const tabs = ['생활회화', '내 일본어 기록'].map((label, i) =>
+  const tabs = ['생활회화', '내 일본어 기록', '지도 단어', '한자'].map((label, i) =>
     el('button', { type: 'button', role: 'tab', class: 'study__section-tab', id: `word-tab-${i}`, 'aria-controls': `word-panel-${i}` }, label));
   const panels = tabs.map((tab, i) => el('div', { role: 'tabpanel', id: `word-panel-${i}`, 'aria-labelledby': tab.id }));
-  tablist.append(...tabs);
+  // Keep the original IDs while grouping the public tabs together.
+  const tabOrder = [...Object.values(publicTabs), 1];
+  tablist.append(...tabOrder.map(i => tabs[i]!));
   root.append(tablist, ...panels);
   let active = -1;
   function open(i: number) {
     if (active === i) { sections[i]!.enter(); return; }
+    if (active === 1) onLeaveNotion?.();
     if (active >= 0) { sections[active]!.pause(); panels[active]!.replaceChildren(); }
     active = i;
     tabs.forEach((tab, n) => {
@@ -41,11 +50,13 @@ export function createWordCards() {
   }
   tabs.forEach((tab, i) => tab.addEventListener('click', () => open(i)));
   tablist.addEventListener('keydown', (event) => {
-    let i = active;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') i = 1 - active;
-    else if (event.key === 'Home') i = 0;
-    else if (event.key === 'End') i = 1;
+    let position = tabOrder.indexOf(active);
+    if (event.key === 'ArrowRight') position++;
+    else if (event.key === 'ArrowLeft') position--;
+    else if (event.key === 'Home') position = 0;
+    else if (event.key === 'End') position = tabOrder.length - 1;
     else return;
+    const i = tabOrder[(position + tabOrder.length) % tabOrder.length]!;
     event.preventDefault(); open(i); tabs[i]!.focus();
   });
   open(records.connected ? 1 : 0);
@@ -62,11 +73,27 @@ export function createWordCards() {
     if (root.isConnected && !root.closest('[hidden]')) sections[active]!.enter();
   }, 0));
   document.addEventListener('visibilitychange', refreshActive);
-  return root;
+  function openNotion() {
+    open(1);
+    records.showConnection();
+  }
+  function openCard(deck: keyof typeof publicTabs, id: string) {
+    const i = publicTabs[deck];
+    const section = sections[i];
+    if (!section?.selectCard(id)) return false;
+    open(i);
+    const target = section.root.querySelector<HTMLButtonElement>('.study__card')!;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+    return true;
+  }
+  return { root, openNotion, openCard };
 }
 
 function createCardPanel(original: WordDeck | undefined, known: Set<string>, marksWarning: string) {
   const isPublic = !!original;
+  const conversation = original?.deckId === initialDeck.deckId;
+  const kanji = original?.deckId === kanjiDeck.deckId;
   // An unconnected personal tab has no cards and opens its import prompt.
   const emptyDeck: WordDeck = { schemaVersion: 1, deckId: '', title: '', cards: [] };
   let deck = original ?? emptyDeck, language: StudyLanguage = 'ja', mode: 'cards' | 'list' = 'cards';
@@ -99,13 +126,14 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   const status = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite', 'aria-atomic': 'true' });
   const button = (label: string, cls = 'study__button') => el('button', { type: 'button', class: cls }, label);
   const ja = button('日本語', 'study__tab'), en = button('English', 'study__tab');
-  const today = button('오늘', 'study__tab'), all = button('전체', 'study__tab');
-  const scopes = el('div', { class: 'study__tabs', role: 'group', 'aria-label': '복습할 단어 범위' }, today, all);
+  const today = button('오늘', 'study__tab'), all = button('전체', 'study__tab'), saved = button('저장한 단어', 'study__tab');
+  const scopes = el('div', { class: 'study__tabs', role: 'group', 'aria-label': '복습할 단어 범위' }, today, all, saved);
   const cardMode = button('카드', 'study__tab'), listMode = button('목록', 'study__tab');
   const tabs = el('div', { class: 'study__tabs', role: 'group', 'aria-label': '학습 언어' }, ja, en);
+  tabs.hidden = isPublic && !conversation;
   const modes = el('div', { class: 'study__tabs', role: 'group', 'aria-label': '보기 방식' }, cardMode, listMode);
   const query = el('input', { class: 'study__search', type: 'search', placeholder: '단어·뜻 검색', 'aria-label': '단어 또는 뜻 검색', autocomplete: 'off' });
-  const category = el('select', { class: 'study__select', 'aria-label': isPublic ? '상황별로 고르기' : '기록 분류로 고르기' });
+  const category = el('select', { class: 'study__select', 'aria-label': conversation ? '상황별로 고르기' : '분류로 고르기' });
   const unknown = button('낯선 단어만', 'study__filter');
   const mix = button('섞기', 'study__button study__shuffle');
   const count = el('span', { class: 'study__count' });
@@ -113,6 +141,8 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   const progress = el('progress', { class: 'study__progress', 'aria-label': '현재 카드 위치', max: '1', value: '0' });
   const scene = el('div', { class: 'study__scene' });
   const card = el('button', { type: 'button', class: 'study__card', 'aria-label': '카드 뒤집기', 'aria-describedby': 'study-shortcuts' });
+  if (kanji) card.classList.add('study__kanji');
+  const saveWarning = el('p', { class: 'study__save-warning', role: 'status' }, savedWarning);
   const previous = button('이전', 'study__button study__step');
   const next = button('다음', 'study__button study__step');
   const flip = button('뜻 보기', 'study__button study__flip');
@@ -130,7 +160,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   const connect = button('내 Notion 단어장 연결');
   const welcome = el('div', { class: 'study__connect' },
     el('h2', { class: 'study__connect-title' }, '오늘 복습할 일본어'),
-    el('p', {}, '이 브라우저에서 오늘의 카드를 보려면 개인 연결 파일(study-connection.json)을 한 번 불러와 주세요.'),
+    el('p', {}, '개인 연결 파일(study-connection.json)을 한 번 불러오면 Notion 단어장을 자동으로 받아요. 다른 도메인이나 브라우저(앱 안에서 연 창 포함)에서는 파일을 다시 골라 주세요.'),
     el('div', { class: 'study__connect-actions' }, connect,
       el('a', { class: 'study__text-button', href: words.today.url, target: '_blank', rel: 'noopener noreferrer' }, 'Notion에서 오늘 목록 열기')));
   const forget = button('이 기기의 단어장 지우기', 'study__text-button');
@@ -138,7 +168,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   const refresh = button('지금 새로 받기', 'study__text-button');
   const importPanel = el('details', { class: 'study__import' },
     el('summary', {}, '단어장 연결 관리'),
-    el('p', {}, '채팅에서 받은 연결 파일이나 단어장 JSON을 골라 주세요. 연결 파일은 처음 한 번만 불러오면 돼요. 파일과 학습 표시는 이 브라우저에 보관해요.'),
+    el('p', {}, '자동 갱신은 개인 연결 파일(study-connection.json)을, 한 번만 가져오려면 단어장 JSON을 골라 주세요. 단어장과 학습 기록은 브라우저와 도메인별로 따로 저장돼요.'),
     el('div', { class: 'study__import-actions' }, load, forget, refresh),
   );
   const studyView = el('div', {},
@@ -146,9 +176,9 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     el('div', { class: 'study__toolbar' }, scopes, tabs, mix),
     el('div', { class: 'study__filters' }, query, category, unknown),
     el('div', { class: 'study__meta' }, count, learned), progress,
-    scene, navigation, ratings, detail, source, list, more,
+    saveWarning, scene, navigation, ratings, detail, source, list, more,
     el('p', { id: 'study-shortcuts', class: 'study__shortcuts' }, '카드를 눌러 뒤집기 · 카드에서 ← → 이동 · Space로 뜻 보기'),
-    el('p', { class: 'study__save-note' }, '학습 표시는 이 브라우저에 저장돼요. Notion 암기 기록은 바뀌지 않아요.'),
+    el('p', { class: 'study__save-note' }, '별표와 학습 표시는 이 브라우저에서 사이트별로 저장돼요. Notion 암기 기록은 바뀌지 않아요.'),
     syncMessage,
   );
   if (!isPublic) root.append(welcome, file);
@@ -163,12 +193,13 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     catch { message.textContent = '학습 표시는 이번 화면에서만 유지돼요. 브라우저 저장 공간을 확인해 주세요.'; }
   }
   let day = seoulStudyDay();
-  let scope: 'today' | 'all' = isPublic || deck.today ? 'today' : 'all';
+  let scope: 'today' | 'all' | 'saved' = conversation || deck.today ? 'today' : 'all';
   let available: WordCard[] = [];
   let mixedIds: string[] | undefined;
   function preparePool() {
     const selectedCategory = category.value;
-    available = scope === 'today' ? dailyCards(deck, language, day, isPublic) : deck.cards.filter((c) => c[language]);
+    available = scope === 'today' ? dailyCards(deck, language, day, conversation)
+      : deck.cards.filter((c) => c[language] && (scope !== 'saved' || isSaved(deck.deckId, c.id)));
     if (mixedIds) {
       const remaining = new Map(available.map((c) => [c.id, c]));
       const kept: WordCard[] = [];
@@ -178,18 +209,27 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
       }
       available = kept.concat([...remaining.values()]);
     }
-    category.replaceChildren(el('option', { value: '' }, isPublic ? '모든 상황' : '모든 분류'),
+    category.replaceChildren(el('option', { value: '' }, conversation ? '모든 상황' : '모든 분류'),
       ...[...new Set(available.map((c) => c.category))].sort().map((c) => el('option', { value: c }, c)));
     if ([...category.options].some((o) => o.value === selectedCategory)) category.value = selectedCategory;
   }
-  function select(preserve = false) {
-    const currentId = preserve ? order[index]?.id : undefined;
+  function select(currentId?: string, updatingSaved = false) {
     const previousIndex = index;
     order = available.filter((c) => matchesCard(c, query.value)
       && (!category.value || c.category === category.value) && (!onlyUnknown || !known.has(key(c))));
     const found = currentId ? order.findIndex((c) => c.id === currentId) : -1;
-    index = preserve ? (found >= 0 ? found : Math.min(previousIndex, Math.max(0, order.length - 1))) : 0;
-    flipped = false; listLimit = 40; render();
+    index = currentId ? (found >= 0 ? found : Math.min(previousIndex, Math.max(0, order.length - 1))) : 0;
+    flipped = updatingSaved && found >= 0 && flipped;
+    if (!updatingSaved) listLimit = 40;
+    render();
+  }
+  function selectCard(id: string) {
+    if (!isPublic || !deck.cards.some(c => c.id === id && c.ja)) return false;
+    resetReview();
+    mode = 'cards';
+    preparePool();
+    select(id);
+    return true;
   }
   function render() {
     const c = order[index];
@@ -197,15 +237,23 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     welcome.hidden = !needsConnection;
     studyView.hidden = needsConnection;
     importPanel.hidden = needsConnection;
-    if (needsConnection) return;
-    name.textContent = isPublic ? '기본 생활 회화' : deck.title;
+    if (needsConnection) {
+      name.textContent = status.textContent = '';
+      scene.replaceChildren(); list.replaceChildren(); detail.replaceChildren();
+      source.removeAttribute('href');
+      return;
+    }
+    name.textContent = conversation ? '기본 생활 회화' : deck.title;
     const dateLabel = `${Number(day.key.slice(5, 7))}월 ${day.dayOfMonth}일`;
     subtitle.textContent = scope === 'today'
       ? `${dateLabel} · 한국 시간 · ${isPublic ? '기본 카드' : 'Notion 오늘'}`
+      : scope === 'saved' ? '이 단어장에서 별표로 저장한 단어'
+      : kanji ? '지명 속 한자의 뜻과 읽기를 떠올려 보세요.'
       : isPublic || deck.today ? '전체 단어' : '전체 단어 · 이 파일에는 복습 날짜가 없어요.';
-    scopes.hidden = !isPublic && !deck.today;
+    today.hidden = !conversation && !deck.today;
     today.setAttribute('aria-pressed', String(scope === 'today'));
     all.setAttribute('aria-pressed', String(scope === 'all'));
+    saved.setAttribute('aria-pressed', String(scope === 'saved'));
     [ja, en].forEach((b, i) => b.setAttribute('aria-pressed', String(language === (i ? 'en' : 'ja'))));
     [cardMode, listMode].forEach((b, i) => b.setAttribute('aria-pressed', String(mode === (i ? 'list' : 'cards'))));
     unknown.setAttribute('aria-pressed', String(onlyUnknown));
@@ -217,27 +265,34 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     flip.disabled = !c; mix.disabled = order.length < 2;
     ratings.hidden = !c || mode !== 'cards'; navigation.hidden = mode !== 'cards';
     list.hidden = mode !== 'list'; scene.hidden = mode !== 'cards';
-    detail.hidden = !c || !flipped || mode !== 'cards'; source.hidden = !c?.notionUrl || mode !== 'cards';
+    source.hidden = !c?.notionUrl || mode !== 'cards';
     refresh.hidden = !connection;
     syncMessage.hidden = !connection;
     if (connection && !syncMessage.textContent) syncMessage.textContent = '매일 오전 9시에 정리한 단어장을 화면을 열어 둔 동안 5분마다 확인해요.';
     if (c?.notionUrl) source.href = c.notionUrl; else source.removeAttribute('href');
     const noDaily = scope === 'today' && !available.length;
+    const noSaved = scope === 'saved' && !available.length;
     const empty = () => el('div', { class: 'study__empty' },
-      el('h3', {}, noDaily ? `${dateLabel}에 복습할 표현이 없어요` : onlyUnknown ? '남은 낯선 단어가 없어요' : '찾는 표현이 아직 없어요'),
+      el('h3', {}, noDaily ? `${dateLabel}에 복습할 표현이 없어요` : noSaved ? '저장한 단어가 아직 없어요' : onlyUnknown ? '남은 낯선 단어가 없어요' : '찾는 표현이 아직 없어요'),
+      noSaved && el('p', {}, '카드나 목록에서 ☆를 누르면 이 단어장에 저장돼요.'),
       resetFilters());
     if (mode === 'cards') {
       list.replaceChildren();
       if (!c) { scene.replaceChildren(empty()); detail.replaceChildren(); }
       else {
-        if (!scene.contains(card)) scene.replaceChildren(card);
+        const star = createSaveButton(deck.deckId, c.id, c[language]);
+        if (!scene.contains(card)) scene.replaceChildren(card, star);
+        else card.nextElementSibling!.replaceWith(star);
         card.dataset.face = flipped ? 'back' : 'front';
-        card.setAttribute('aria-label', flipped ? `${c.ko}. ${c[language]}. 눌러서 표현으로 돌아가기` : `${c[language]}${language === 'ja' && c.reading !== c.ja ? `. 읽기: ${c.reading}` : ''}. 눌러서 뜻 보기`);
+        const expression = flipped ? c.ko : c[language];
+        const reading = kanji ? (flipped ? `${c.ja} · ${c.reading}` : '') : flipped ? c[language] : language === 'ja' ? c.reading : '';
+        const spoken = reading && reading !== expression ? `${expression}. ${reading}` : expression;
+        card.setAttribute('aria-label', `${spoken}. 눌러서 ${flipped ? '표현으로 돌아가기' : '뜻 보기'}`);
         card.replaceChildren(
           el('span', { class: 'study__tape', 'aria-hidden': 'true' }),
           el('span', { class: 'study__card-top' }, el('span', {}, c.category), el('span', {}, known.has(key(c)) ? '✓ 익힌 표현' : flipped ? '뜻 · 의미' : language === 'ja' ? '日本語' : 'English')),
-          el('span', { class: 'study__expression', lang: flipped ? 'ko' : language }, flipped ? c.ko : c[language]),
-          el('span', { class: 'study__reading', lang: flipped ? language : 'ja' }, flipped ? c[language] : language === 'ja' ? c.reading : ''),
+          el('span', { class: 'study__expression', lang: flipped ? 'ko' : language }, expression),
+          el('span', { class: 'study__reading', lang: flipped ? language : 'ja' }, reading),
           el('span', { class: 'study__card-hint' }, flipped ? '다시 누르면 표현이 보여요' : '떠올렸다면, 눌러서 뜻 확인'),
         );
         flip.textContent = flipped ? '표현 보기' : '뜻 보기';
@@ -245,22 +300,39 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
         const other = language === 'ja' ? c.en : c.ja;
         detail.replaceChildren(
           ...(other ? [el('p', { class: 'study__counterpart' }, el('span', {}, language === 'ja' ? 'English' : '日本語'), el('strong', { lang: language === 'ja' ? 'en' : 'ja' }, other))] : []),
-          ...(c[language === 'ja' ? 'jaExample' : 'enExample'] ? [el('div', { class: 'study__example' },
-            el('span', { class: 'study__example-label' }, c.exampleOrigin === 'authored' ? '이렇게 말해요 · 작성 예문' : '이렇게 말해요'),
+          ...(flipped && c[language === 'ja' ? 'jaExample' : 'enExample'] ? [el('div', { class: 'study__example' },
+            el('span', { class: 'study__example-label' }, kanji ? '이 지명에서는 이렇게 읽어요' : c.exampleOrigin === 'authored' ? '이렇게 말해요 · 작성 예문' : '이렇게 말해요'),
             el('p', { lang: language }, c[language === 'ja' ? 'jaExample' : 'enExample']), el('p', { lang: 'ko' }, c.koExample))] : []),
         );
       }
     } else {
+      scene.replaceChildren();
+      detail.replaceChildren();
       const rows = order.slice(0, listLimit).map((v) => {
         const b = button('', 'study__row');
         b.append(el('span', { class: 'study__row-expression', lang: language }, v[language]), el('span', {}, v.ko),
           el('span', { class: 'study__row-mark' }, known.has(key(v)) ? '✓ 익힘' : '카드 보기'));
         b.addEventListener('click', () => { index = order.indexOf(v); mode = 'cards'; flipped = false; render(); card.focus(); });
-        return b;
+        return el('div', { class: 'study__entry' }, b, createSaveButton(deck.deckId, v.id, v[language]));
       });
       list.replaceChildren(...(rows.length ? rows : [empty()]));
     }
+    detail.hidden = !flipped || !detail.childElementCount;
     more.hidden = mode !== 'list' || listLimit >= order.length;
+  }
+  function syncSaved() {
+    saveWarning.textContent = savedWarning;
+    if (!root.isConnected) refreshSaveButtons(root);
+    if (scope !== 'saved') return;
+    const previous = available;
+    preparePool();
+    if (previous.length === available.length && previous.every((c, i) => available[i] === c)) return;
+    const focused = [...root.querySelectorAll('.word-save')].findIndex(b => b === document.activeElement);
+    select(order[index]?.id, true);
+    if (focused >= 0) {
+      const buttons = root.querySelectorAll<HTMLButtonElement>('.word-save');
+      (buttons[Math.min(focused, buttons.length - 1)] ?? root.querySelector<HTMLButtonElement>('.study__empty button'))?.focus();
+    }
   }
   function resetFilters() {
     const b = button('전체 단어 보기');
@@ -286,7 +358,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   }
   function changeLanguage(nextLanguage: StudyLanguage) {
     if (language === nextLanguage) return;
-    language = nextLanguage; preparePool(); select(true);
+    language = nextLanguage; preparePool(); select(order[index]?.id);
   }
   function changeScope(nextScope: typeof scope) {
     if (scope === nextScope) return;
@@ -294,6 +366,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   }
   today.addEventListener('click', () => changeScope('today'));
   all.addEventListener('click', () => changeScope('all'));
+  saved.addEventListener('click', () => changeScope('saved'));
   ja.addEventListener('click', () => changeLanguage('ja'));
   en.addEventListener('click', () => changeLanguage('en'));
   cardMode.addEventListener('click', () => { mode = 'cards'; render(); });
@@ -321,15 +394,15 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   }
   function showDeck(nextDeck: WordDeck, preserve = false) {
     const sameDeck = preserve && deck.deckId === nextDeck.deckId;
-    const resetReview = !sameDeck || Boolean(deck.today) !== Boolean(nextDeck.today);
+    const reset = !sameDeck || Boolean(deck.today) !== Boolean(nextDeck.today);
     deck = nextDeck;
-    if (resetReview) {
-      resetPersonalReview();
+    if (reset) {
+      resetReview();
       if (!sameDeck) mode = 'cards';
     }
-    preparePool(); select(!resetReview);
+    preparePool(); select(reset ? undefined : order[index]?.id);
   }
-  function resetPersonalReview() {
+  function resetReview() {
     language = 'ja'; scope = deck.today ? 'today' : 'all';
     query.value = ''; category.value = ''; onlyUnknown = false; mixedIds = undefined;
   }
@@ -419,10 +492,16 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   }
   function enter() {
     if (!isPublic && deck.today && (scope !== 'today' || language !== 'ja' || query.value || category.value || onlyUnknown)) {
-      resetPersonalReview();
+      resetReview();
       preparePool(); select();
     }
     maybeRefresh();
   }
-  return { root, connected: !!savedDeck, refresh: maybeRefresh, pause, enter };
+  function showConnection() {
+    if (savedDeck) importPanel.open = true;
+    const target = savedDeck ? load : connect;
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'center' });
+  }
+  return { root, connected: !!savedDeck, refresh: maybeRefresh, pause, enter, showConnection, syncSaved, selectCard };
 }

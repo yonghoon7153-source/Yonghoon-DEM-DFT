@@ -7,8 +7,9 @@ import { createWordCards } from './word-cards';
 export function createWordsPage() {
   const app = document.getElementById('app')!;
   const page = document.getElementById('words-page')!;
-  const nav = document.getElementById('words-link')!;
-  const mapContent = ['stage', 'panel', 'search', 'label-mode'].map((id) => document.getElementById(id)!);
+  const nav = document.querySelector<HTMLAnchorElement>('#words-link')!;
+  const notion = document.querySelector<HTMLAnchorElement>('#notion-link')!;
+  const mapContent = ['stage', 'panel', 'label-mode'].map((id) => document.getElementById(id)!);
   const home = location.pathname + location.search;
   // The existing header can wrap onto three rows on a narrow screen or with fallback fonts.
   const header = document.querySelector<HTMLElement>('.topbar')!;
@@ -45,8 +46,14 @@ export function createWordsPage() {
   const cardsLink = el('a', { href: '#words' }, '단어 카드');
   const videosLink = el('a', { href: '#words/videos' }, '오늘의 영상');
   const videos = createStudyVideos();
+  const cards = createWordCards(() => {
+    if (!/\/notion\/?$/.test(location.hash)) return;
+    history.replaceState(history.state, '', '#words');
+    notion.removeAttribute('aria-current');
+    nav.setAttribute('aria-current', 'page');
+  });
   const wordContent = el('div', {},
-    createWordCards(),
+    cards.root,
     el('section', { class: 'words__note-link', 'aria-labelledby': 'words-note-title' },
       el('div', {}, el('p', { class: 'words__label' }, '나의 Notion 단어 노트'),
         el('h2', { id: 'words-note-title' }, words.today.title),
@@ -73,15 +80,19 @@ export function createWordsPage() {
     wordContent, videos.root);
   page.append(notebook);
 
-  const route = () => /^#\/?words(?:\/(videos)(?:\/([^/]+))?)?\/?$/.exec(location.hash);
+  const route = () => /^#\/?words(?:\/(?:(videos)(?:\/([^/]+))?|notion))?\/?$/.exec(location.hash);
   const isOpen = () => route() !== null;
-  nav.addEventListener('click', () => {
-    if (!isOpen()) returnHash = location.hash;
-  });
+  for (const link of [nav, notion]) {
+    link.addEventListener('click', () => {
+      if (!isOpen()) returnHash = location.hash;
+      else if (link.hash === location.hash) sync();
+    });
+  }
   function sync() {
     const match = route();
     const open = match !== null;
     const isVideo = !!match?.[1];
+    const isNotion = open && /\/notion\/?$/.test(location.hash);
     const changedSection = videos.root.hidden === isVideo;
     if (!isVideo) videos.pause();
     videos.root.hidden = !isVideo;
@@ -92,8 +103,9 @@ export function createWordsPage() {
     app.classList.toggle('has-words', open);
     mapContent.forEach((node) => { node.inert = open; });
     if (open) {
-      nav.setAttribute('aria-current', 'page');
-      back.href = home + returnHash;
+      (isNotion ? nav : notion).removeAttribute('aria-current');
+      (isNotion ? notion : nav).setAttribute('aria-current', 'page');
+      back.href = home + (returnHash || '#');
       const activeLink = isVideo ? videosLink : cardsLink;
       (isVideo ? cardsLink : videosLink).removeAttribute('aria-current');
       activeLink.setAttribute('aria-current', 'page');
@@ -101,11 +113,13 @@ export function createWordsPage() {
       intro.hidden = isVideo;
       if (isVideo) videos.show(match?.[2]);
       document.title = title.textContent + ' — にほんちず';
-      if (!wasOpen || changedSection) {
+      if (!wasOpen || changedSection || !isVideo) {
         page.scrollTop = 0;
         title.focus({ preventScroll: true });
       }
+      if (isNotion) cards.openNotion();
     } else {
+      notion.removeAttribute('aria-current');
       nav.removeAttribute('aria-current');
       document.title = 'にほんちず — 눌러 보는 일본 지도 🗾';
       if (wasOpen) nav.focus({ preventScroll: true });
@@ -113,5 +127,11 @@ export function createWordsPage() {
   }
   window.addEventListener('hashchange', sync);
   sync();
-  return { isOpen };
+  // A search may start on either page. Switch synchronously before focusing the result.
+  function navigate(hash: string) {
+    if (!isOpen()) returnHash = location.hash;
+    if (hash !== location.hash) history.pushState(null, '', home + hash);
+    sync();
+  }
+  return { isOpen, navigate, openCard: cards.openCard };
 }

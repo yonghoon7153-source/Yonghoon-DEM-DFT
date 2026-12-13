@@ -42,7 +42,7 @@ src/ui/panel.ts         県/지방/메모장 패널 (다이어리 페이지)
 src/ui/notes-render.ts  마인드맵 트리 → 칩
 src/ui/comments.ts      💬 コメント 게시판 화면 (ADR 0007)
 src/ui/festivals.ts     🎆 축제 달력 페이지 (data/festivals.json, 출처 표시 = 마인드맵 칸 이름으로)
-src/ui/words.ts         📖 오늘의 단어 서브페이지 (#words), Notion 바로가기 (data/words.json)
+src/ui/words.ts         📖 오늘의 단어 서브페이지 (#words), Notion 연결 (#words/notion) 및 바로가기 (data/words.json)
 src/ui/fx.ts            축제 효과 — 불꽃 · 눈 · 벚꽃잎 · 단풍잎 · 등롱 · 북 · 리본 + 무대 색조 (#fx 층, ADR 0009)
 src/ui/easter.ts        마스코트 팝업, 図鑑, 벚꽃
 src/landmarks/          랜드마크 스티커 — 내 마인드맵 · 보충의 장소, 기본 정보의 観光을 닮은꼴로 (data/landmarks.json, 확대하면 지도 · 23区 팝업에, ADR 0011)
@@ -67,8 +67,16 @@ docs/                   adr/, CHECKLIST.md, log.md, index.md, screenshots/
 | `nihon share` | 배포 주소·절차 (Cloudflare Pages, nihoncheese.bmlwork.kr) |
 | `node tools/shots.mjs` | 스크린샷 QA (미리보기 서버 필요) |
 
-## 3. 다음 단계
+## 3. 인수인계 (2026-12-13)
 
-`#words`는 왼쪽 메뉴에서 여는 오늘의 단어 페이지다. 공개 생활 표현 18쌍은 `data/word-cards.json`, 카드 동작은 `src/ui/word-cards.ts`, 파일 계약은 `src/ui/word-deck.ts`다. 개인 단어장 평문과 연결 키는 저장소나 공개 번들에 넣지 않는다. 사용자가 요청한 자동화는 `public/study-feed/my-deck.v1.enc.json`의 AES-GCM 암호문만 전달하고, 개인 연결 파일을 한 번 불러온 브라우저에서 복호화한다. 학습 표시는 브라우저에 언어별로 저장하고 Notion 원본에는 쓰지 않는다. `data/words.json`에는 Notion 오늘 단어·일본어 회화·영어 회화 링크와 `Codex 추천` 보충 학습 자료를 둔다. 학습 원문·DB 레코드는 Notion에 그대로 있으며, 매일 09:00 KST 학습 자동화가 검증된 카드 사본을 게시하며 사이트는 열려 있는 동안 5분마다 확인한다. 구현은 `study-sync.ts`, 자세한 운영/보존 규칙은 README를 따른다. 기존 DB 밖의 유용한 설명·예문·관련 표현·URL도 보충하되 원문/에이전트 보충을 구분하고 출처를 남긴다(README 보충 자료 운영 기준).
+- 사이트는 `https://nihoncheese.bmlwork.kr/`, 브랜치는 `nihonchizu`다. 작은 화면에서 언어 선택과 지방 목록은 `#map-options` 안에서 순서대로 놓는다. 절대 위치로 따로 배치하면 다시 겹친다. 학습 화면의 돋보기와 지도의 검색창은 같은 입력창을 쓴다.
+- `src/ui/search-index.ts`가 공개 JSON에서 검색 결과와 이동 대상을 함께 만든다. 새 자료를 넣을 때 한글·가나·한자와 이동할 화면을 모두 등록하고 `src/main.ts`의 `openResult`에서 실제 항목이 보이는지 확인한다. 메모는 문구가 같은 경우가 있어 원본 객체로 찾는다. 도쿄의 구 이름은 메모의 분류일 수 있다. 원문을 옮기지 말고 필요한 지리·시점 설명은 `context`에 보충한다.
+- `src/ui/map-deck.ts`는 지역 안에서 이름이 일치하는 단어만 메모에 연결한다. `sub`는 읽기의 일부나 설명일 수도 있다. 전체 읽기와 한국어 뜻을 확인한 단어만 `data/note-terms.json`에 추가한다. 기존 단어 ID와 `pref.slug:ja` 키를 유지한다. 한자 탭은 `data/kanji-cards.json`의 지명별 읽기를 쓴다.
+- `#words/notion`은 현재 브라우저의 연결 관리 또는 파일 선택 화면을 연다. 브라우저와 도메인별로 저장 공간이 다르다. 통합 검색에 개인 카드·연결 키·방명록·숨은 캐릭터를 넣지 않는다. 모바일에서 합성 자료로 검사하고 개인 자료를 스크린샷에 넣지 않는다.
+- 변경 후 `tools/nihon check`와 `node tools/check-search.mjs`를 실행한다. 로컬 미리보기 주소를 `BASE`로 지정하고 `tools/check-mobile-map.mjs`, `tools/check-word-cards.mjs`, `tools/check-study-auto-ui.mjs`, `tools/shots.mjs`를 Node로 실행한다. 모바일 회귀 검사에는 검색 직후 대상이 화면에 들어오는지도 포함된다.
+
+## 4. 학습 자료 운영
+
+`#words`는 왼쪽 메뉴에서 여는 오늘의 단어 페이지다. 공개 생활 표현 30쌍은 `data/word-cards.json`, 카드 동작은 `src/ui/word-cards.ts`, 파일 계약은 `src/ui/word-deck.ts`다. 개인 단어장 평문과 연결 키는 저장소나 공개 번들에 넣지 않는다. 사용자가 요청한 자동화는 `public/study-feed/my-deck.v1.enc.json`의 AES-GCM 암호문만 전달하고, 개인 연결 파일을 한 번 불러온 브라우저에서 복호화한다. 학습 표시는 브라우저에 언어별로 저장하고 Notion 원본에는 쓰지 않는다. `data/words.json`에는 Notion 오늘 단어·일본어 회화·영어 회화 링크와 `Codex 추천` 보충 학습 자료를 둔다. 학습 원문·DB 레코드는 Notion에 그대로 있으며, 매일 09:00 KST 학습 자동화가 검증된 카드 사본을 게시하며 사이트는 열려 있는 동안 5분마다 확인한다. 구현은 `study-sync.ts`, 자세한 운영/보존 규칙은 README를 따른다. 기존 DB 밖의 유용한 설명·예문·관련 표현·URL도 보충하되 원문/에이전트 보충을 구분하고 출처를 남긴다(README 보충 자료 운영 기준).
 
 다음 단계는 사용자의 후속 요청에 맞춰 같은 의미·상황의 일본어/영어 표현을 연결하고, 필요하면 県·지방과도 묶는 것이다. 추가 공개 카드의 범위는 사용자의 후속 요청을 따른다. 개인 전체 DB 평문 공개나 연결 키 공개를 금지한다. 사용자 요청으로 추가한 암호화 사본 전달 외에 공개 범위를 넓히지 않는다. 이후 카드 갱신 커밋은 암호문과 `docs/log.md`만 포함한다.

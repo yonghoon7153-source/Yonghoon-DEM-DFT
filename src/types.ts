@@ -70,6 +70,8 @@ export interface NoteItem {
   photo?: boolean | string;
   /** Korean for a box I wrote only in Japanese — added by Claude, not my words (shown as a gray line). */
   gloss?: string;
+  /** Korean context shown before the expandable original box and its children. */
+  context?: string;
   children?: NoteItem[];
 }
 

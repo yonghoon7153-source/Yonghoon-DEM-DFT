@@ -64,7 +64,7 @@ export function renderFestivals(cb: { onPick(f: Festival): void }): HTMLElement 
         el('span', { class: 'fes__name' }, el('span', { class: 'fes__ico', 'aria-hidden': 'true' }, f.kind === 'season' ? (/紅葉/.test(f.ja) ? '🍁' : '🌸') : '🎆'), el('b', { lang: 'ja' }, f.ja), el('span', { class: 'fes__kana', lang: 'ja' }, f.kana)),
         el('span', { class: 'fes__ko' }, f.ko, f.note ? el('span', { class: 'fes__note' }, ` — ${f.note}`) : null));
       body.addEventListener('click', () => cb.onPick(f));
-      ul.append(el('li', { class: `fes__item${f.kind === 'season' ? ' fes__item--season' : ''}` },
+      ul.append(el('li', { 'data-festival': f.id, class: `fes__item${f.kind === 'season' ? ' fes__item--season' : ''}` },
         el('span', { class: 'fes__when' }, when(f)),
         body,
         el('span', { class: 'fes__side' }, chip, photoSearch(`${f.ja} ${p.name.ja}`), el('span', { class: `fes__src fes__src--${src}` }, SOURCE_LABEL[src])),

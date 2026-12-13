@@ -8,12 +8,13 @@ import { zoom, zoomIdentity, type ZoomTransform } from 'd3-zoom';
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
+import '../styles/tokyo23.css';
 import { assetUrl } from '../asset-url';
 import { landmarkSource, landmarks, notes, places, regionOf, prefBySlug } from '../data';
 import { drawLandmark, loadLandmarkArt } from '../landmarks/draw';
 import type { LabelMode, NoteItem, Ward } from '../types';
 import { clear, el } from './dom';
-import { glossNote, photoSearch, renderTree, termChip } from './notes-render';
+import { annotatedNote, glossNote, noteOrigin, photoSearch, renderTree, revealElement, revealItem, saveMapWord, termChip } from './notes-render';
 
 export const WARD_PREFECTURE = 'tokyo';
 type WardFeature = Feature<Geometry, { ja: string }>;
@@ -57,7 +58,7 @@ function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string,
   return n;
 }
 
-export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
+export function renderTokyo23(mode: LabelMode, focus?: string, item?: NoteItem, term?: string): HTMLElement {
   const pref = prefBySlug.get(WARD_PREFECTURE)!;
   const region = regionOf(pref);
   const style = { color: region.color, ink: region.ink };
@@ -80,7 +81,7 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
   card.hidden = true;
   const side = el('div', { class: 't23__side' }, hint, card);
   stage.append(mapBox, side);
-  wrap.append(stage);
+  wrap.append(stage, noteOrigin());
   if (others.length) {
     wrap.append(el('section', { class: 't23__others' }, el('h3', {}, '그 밖에 적어 둔 것'), glossNote(others), renderTree(others, style)));
   }
@@ -94,7 +95,7 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
     selected = null;
   }
 
-  function showCard(ja: string, g: SVGGElement, at: [number, number]) {
+  function showCard(ja: string, g: SVGGElement, at: [number, number], scrollToCard = true) {
     const ward = wardByJa.get(ja);
     const box = byWard.get(ja);
     selected?.classList.remove('is-selected');
@@ -111,9 +112,13 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
       el('div', { class: 't23__head' },
         el('span', { class: 't23__name', lang: 'ja' }, el('small', {}, kana), ja),
         ko ? el('span', { class: 't23__ko' }, ko) : null,
-        photoSearch(`${ja} 東京`)),
+        photoSearch(`${ja} 東京`), ward ? saveMapWord(pref, ward.name) : null),
     );
-    if (ward?.note) card.append(el('p', { class: 't23__note', lang: 'ja' }, ward.note));
+    if (ward?.note) {
+      const rank = annotatedNote('치안 순위는 기준 연도와 출처를 확인할 수 없어요.');
+      rank.append(el('p', { class: 't23__note', lang: 'ja' }, ward.note));
+      card.append(rank);
+    }
     const kids = box?.children ?? [];
     const gn = kids.length ? glossNote(kids) : null;
     if (gn) card.append(gn);
@@ -122,7 +127,7 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
     // the 기본 정보 観光 spots in this ward (渋谷 · 明治神宮 …), which have stickers on the map too — kept apart from my boxes
     const sights = landmarks.filter((l) => l.pref === WARD_PREFECTURE && l.ward === ja && l.spot !== undefined)
       .map((l) => pref.spots.find((t) => t.ja === l.spot) ?? { ja: l.spot! });
-    if (sights.length) card.append(el('div', { class: 't23__sights' }, el('span', { class: 'k' }, '📘 관광 · 기본 정보'), ...sights.map((t) => termChip(t, '東京'))));
+    if (sights.length) card.append(el('div', { class: 't23__sights' }, el('span', { class: 'k' }, '📘 관광 · 기본 정보'), ...sights.map((t) => termChip(t, pref))));
     card.hidden = false;
     hint.hidden = true;
     card.style.animation = 'none';
@@ -136,7 +141,7 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
       const k = svgEl ? svgEl.getBoundingClientRect().width / (Number(svgEl.getAttribute('width')) || 1) : 1;
       const y = zt.apply(at)[1]; // where the ward is now, zoomed
       card.style.top = `${Math.max(0, Math.min(y * k - 30, side.clientHeight - card.offsetHeight))}px`;
-    } else {
+    } else if (scrollToCard) {
       card.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
   }
@@ -242,11 +247,17 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
         const on = zt.k >= STICKERS_AT;
         stickersG.style.display = on ? '' : 'none';
         zoomHint.hidden = on;
-        minus.toggleAttribute('disabled', zt.k <= 1.01);
+        map.classList.toggle('is-zoomed', zt.k > 1);
+        minus.disabled = zt.k <= 1;
+        plus.disabled = zt.k >= 6;
       };
       // buttons, pinch and drag; the wheel keeps scrolling the popup (never zooms it by surprise), no double-click zoom
       const zb = zoom<SVGSVGElement, unknown>().scaleExtent([1, 6]).translateExtent([[0, 0], [W, H]]).clickDistance(5)
-        .filter((e: Event) => e.type !== 'wheel' && !(e as MouseEvent).button)
+        // At full extent the map cannot pan. Leave a single finger to scroll the dialog,
+        // but let D3 pick up both touches as soon as a second finger joins.
+        .filter((e: TouchEvent | MouseEvent) => 'touches' in e
+          ? e.touches.length > 1 || zt.k > 1
+          : e.type !== 'wheel' && !e.button)
         .on('zoom', (e: { transform: ZoomTransform }) => { zt = e.transform; apply(); });
       const mapSel = select<SVGSVGElement, unknown>(map as SVGSVGElement).call(zb).on('dblclick.zoom', null);
       plus.addEventListener('click', () => mapSel.transition().duration(280).call(zb.scaleBy, 1.7));
@@ -254,7 +265,10 @@ export function renderTokyo23(mode: LabelMode, focus?: string): HTMLElement {
       mapBox.append(map, zoomHint, el('div', { class: 't23__zoom', role: 'group', 'aria-label': '23区 지도 확대/축소' }, plus, minus));
       apply();
       const f = focusAt as { g: SVGGElement; at: [number, number] } | null;
-      if (f && focus) showCard(focus, f.g, f.at);
+      // A pending smooth scroll to the ward would override the jump to a nested search result.
+      if (f && focus) showCard(focus, f.g, f.at, false);
+      if (item || term) revealItem(wrap, item, term);
+      else if (f && focus) revealElement(card.querySelector<HTMLElement>('.t23__head')!);
     })
     .catch(() => {
       const l = mapBox.querySelector('.t23__loading');

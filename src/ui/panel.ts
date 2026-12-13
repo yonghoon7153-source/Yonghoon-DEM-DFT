@@ -4,7 +4,7 @@ import type { Mascot } from '../types';
 import type { NoteExtra, NoteItem, Prefecture, Region } from '../types';
 import { mascotVisualHtml } from '../mascots/visual';
 import { clear, el } from './dom';
-import { glossNote, renderTree, termChip } from './notes-render';
+import { glossNote, noteOrigin, renderTree, saveMapWord, termChip } from './notes-render';
 
 export interface PanelCallbacks {
   onClose(): void;
@@ -135,13 +135,22 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       wrap.append(b);
     } else {
       const stops = act.stations.filter((s) => s.major);
+      const stations = el('ol', { style: 'margin: 4px 0; padding-inline-start: 1.8em' });
+      for (const s of act.stations) {
+        stations.append(el('li', { 'data-station': s.ja },
+          el(s.major ? 'strong' : 'span', { lang: 'ja' }, s.ja),
+          s.kana ? el('span', { lang: 'ja' }, ` · ${s.kana}`) : null,
+          s.ko ? ` · ${s.ko}` : null));
+      }
       wrap.append(el('div', { class: 'range-focus', 'aria-live': 'polite', style: `--range:${act.color}` },
         el('span', { class: 'range-focus__no' }, String(noOf(act.id))),
-        el('span', { class: 'range-focus__body' },
+        el('div', { class: 'range-focus__body' },
           el('span', { class: 'range-focus__kana', lang: 'ja' }, act.name.kana),
           el('span', { class: 'range-focus__line' }, el('b', { class: 'range-focus__name', lang: 'ja' }, act.name.ja), el('span', { class: 'range-focus__ko' }, act.name.ko)),
           el('span', { class: 'range-focus__fact', lang: 'ja' }, `${act.stations[0]!.ja} → ${act.stations[act.stations.length - 1]!.ja} · 역 ${act.stations.length}곳${act.kind ? ` · ${KIND[act.kind]}` : ''}`),
-          stops.length > 1 ? el('span', { class: 'range-focus__fact', lang: 'ja' }, `주요 역: ${stops.map((s) => s.ja).join(' → ')}`) : null)));
+          stops.length > 1 ? el('span', { class: 'range-focus__fact', lang: 'ja' }, `주요 역: ${stops.map((s) => s.ja).join(' → ')}`) : null,
+          el('details', { class: 'range-focus__fact' },
+            el('summary', { style: 'cursor: pointer; padding-block: 8px' }, '노선별 역 목록'), stations))));
     }
 
     const list = el('ol', { class: 'range-list' });
@@ -165,7 +174,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       if (!list2.length) continue;
       const chips = el('div', { class: 'member-chips go-chips' });
       for (const a of list2) {
-        const b = el('button', { type: 'button', class: a.hub ? 'is-hub' : '', style: `--c:${r.color}`, title: a.name.ko }, el('span', { lang: 'ja' }, a.name.ja.replace(/空港$/, '')), el('small', {}, a.iata));
+        const b = el('button', { type: 'button', 'data-airport': a.id, class: a.hub ? 'is-hub' : '', style: `--c:${r.color}`, title: a.name.ko }, el('span', { lang: 'ja' }, a.name.ja.replace(/空港$/, '')), el('small', {}, a.iata));
         b.addEventListener('click', () => cb.onSelectPrefecture(a.pref));
         chips.append(b);
       }
@@ -229,7 +238,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
 
     if (mountains.notes.length) {
       const memo = el('div', { class: 'range-notes' });
-      for (const n of mountains.notes) memo.append(el('div', { class: 'range-notes__item' }, el('b', { lang: 'ja' }, n.t), n.sub ? el('span', { lang: 'ja' }, ` ${n.sub}`) : null, n.ko ? el('p', {}, n.ko) : null));
+      for (const n of mountains.notes) memo.append(el('div', { class: 'range-notes__item', 'data-range-note': n.id }, el('b', { lang: 'ja' }, n.t), n.sub ? el('span', { lang: 'ja' }, ` ${n.sub}`) : null, n.ko ? el('p', {}, n.ko) : null));
       out.push(el('section', { class: 'sec' }, el('h3', {}, el('span', { class: 'emoji' }, '✎'), '내 메모', el('span', { class: 'n' }, '학습지에 적어 둔 것')), memo));
     }
     out.push(el('p', { class: 'meta-line' }, '선은 능선을 따라 대략 그린 것이에요. 번호는 학습지 「高い山脈・山地・高地」 그대로.'));
@@ -247,13 +256,13 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     regionBtn.addEventListener('click', () => cb.onSelectRegion(r.id));
     out.push(el('div', { class: 'ph' }, regionBtn, my.star ? el('span', { class: 'star', title: '마인드맵에 ★ 표시' }, '★') : null, el('span', { class: 'ph__id' }, `No.${String(p.id).padStart(2, '0')}`)));
 
-    out.push(el('h2', { class: 'ph__name', lang: 'ja' }, p.name.ja, el('span', { class: 'ph__kana' }, p.name.kana)));
+    out.push(el('h2', { class: 'ph__name', lang: 'ja' }, p.name.ja, el('span', { class: 'ph__kana' }, p.name.kana), saveMapWord(p, p.name)));
     out.push(el('p', { class: 'ph__alt' }, `${p.name.ko} · `, el('span', { class: 'romaji' }, p.name.romaji)));
     // how I wrote this prefecture on my mind map, when it is not the standard spelling
     const mine = [notes.prefectures[p.slug]?.root?.ja, notes.prefectures[p.slug]?.root?.ko].filter(Boolean).join(' · ');
     if (mine) out.push(el('p', { class: 'ph__mine', title: '마인드맵 박스에 적은 그대로' }, el('span', { class: 'k' }, '✎ 내 표기'), mine));
     out.push(
-      el('p', { class: 'ph__cap' }, el('span', { class: 'k' }, '県庁所在地'), el('span', { lang: 'ja' }, p.capital.ja), el('span', { class: 'kana', lang: 'ja' }, p.capital.kana ?? ''), el('span', { class: 'kana' }, p.capital.ko ?? '')),
+      el('p', { class: 'ph__cap' }, el('span', { class: 'k' }, '県庁所在地'), el('span', { lang: 'ja' }, p.capital.ja), el('span', { class: 'kana', lang: 'ja' }, p.capital.kana ?? ''), el('span', { class: 'kana' }, p.capital.ko ?? ''), saveMapWord(p, p.capital)),
     );
     // 🚄 가는 법 (v2): the prefecture's airports and named shinkansen stations, straight from transit.json
     const air = airportsOf(p), sta = stationsOf(p);
@@ -273,6 +282,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       notesSec.append(b);
     }
     if (my.items.length) {
+      notesSec.append(noteOrigin());
       const note = glossNote(my.items, ...extrasFor(p).map((e) => e.items));
       if (note) notesSec.append(note);
       // Tokyo: the ward branches live in the 23区 popup, so here each ward shows 「+N칸」 (tap → popup on that ward)
@@ -295,6 +305,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     const extras = extrasFor(p);
     if (extras.length) {
       const sec = el('section', { class: 'sec sec--extras' }, el('h3', {}, el('span', { class: 'emoji' }, '🧷'), '함께 보기'));
+      if (!my.items.length) sec.append(noteOrigin());
       for (const ex of extras) sec.append(renderExtra(ex, r, false));
       out.push(sec);
     }
@@ -316,13 +327,13 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     const dl = el('dl', {});
     dl.append(
       el('dt', {}, '名物', el('small', {}, '명물')),
-      el('dd', {}, el('div', { class: 'terms' }, ...p.meibutsu.map((t) => termChip(t, p.short.ja)))),
+      el('dd', {}, el('div', { class: 'terms' }, ...p.meibutsu.map((t) => termChip(t, p)))),
       el('dt', {}, '観光', el('small', {}, '관광')),
-      el('dd', {}, el('div', { class: 'terms' }, ...p.spots.map((t) => termChip(t, p.short.ja)))),
+      el('dd', {}, el('div', { class: 'terms' }, ...p.spots.map((t) => termChip(t, p)))),
       el('dt', {}, 'ひとこと', el('small', {}, '한마디')),
-      el('dd', {}, el('div', { class: 'hitokoto' }, el('span', { class: 'ja', lang: 'ja' }, p.hitokoto.ja), el('span', { class: 'ko' }, p.hitokoto.ko))),
+      el('dd', {}, el('div', { class: 'hitokoto', 'data-t': p.hitokoto.ja }, el('span', { class: 'ja', lang: 'ja' }, p.hitokoto.ja), el('span', { class: 'ko' }, p.hitokoto.ko))),
     );
-    facts.append(dl);
+    facts.append(el('p', { class: 'note-origin' }, '☆를 누른 단어는 오늘의 단어 → 지도 단어에서 복습할 수 있어요.'), dl);
     const details = el('details', { open: '' }, el('summary', {}, el('h3', {}, el('span', { class: 'emoji' }, '📘'), '図鑑', el('span', { class: 'n' }, '기본 정보'))), facts);
     out.push(el('section', { class: 'sec sec--facts' }, details));
 
@@ -343,7 +354,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     art.innerHTML = mascotVisualHtml(m);
     const b = el(
       'button',
-      { type: 'button', class: `friends__card${has ? ' is-found' : ''}${m.kind === 'extra' ? ' is-extra' : ''}${m.secret ? ' is-secret' : ''}`, title: has ? m.name.ja : `${prefShort}에 누가 살까?` },
+      { type: 'button', 'data-mascot': m.id, class: `friends__card${has ? ' is-found' : ''}${m.kind === 'extra' ? ' is-extra' : ''}${m.secret ? ' is-secret' : ''}`, title: has ? m.name.ja : `${prefShort}에 누가 살까?` },
       art,
       el('span', { class: 'friends__name', lang: 'ja' }, has ? m.name.ja : '？？？'),
       el('small', {}, has ? (m.secret ? '숨은 친구' : m.kind === 'extra' ? '비공식' : '공식') : prefShort),
@@ -391,7 +402,9 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     out.push(el('div', { class: 'ph' }, el('span', { class: 'chip--region', style: `--c:${r.color}` }, el('span', { lang: 'ja' }, g ? `${g.name.ja}地方 ›` : '地方'), el('small', {}, g ? g.name.ko : '지방'))));
     out.push(el('h2', { class: 'ph__name', lang: 'ja' }, r.name.ja, el('span', { class: 'ph__kana' }, r.name.kana)));
     out.push(el('p', { class: 'ph__alt' }, `${r.name.ko} · `, el('span', { class: 'romaji' }, r.name.en)));
-    for (const rn of regionNotes(r)) {
+    const regional = regionNotes(r);
+    if (regional.length || extrasForRegion(r.id).length) out.push(noteOrigin());
+    for (const rn of regional) {
       if (rn.memo) out.push(el('p', { class: 'ph__cap' }, el('span', { class: 'k' }, 'memo'), el('span', { lang: 'ja' }, rn.memo)));
       if (rn.items.length) {
         out.push(el('section', { class: 'sec' }, el('h3', {}, el('span', { class: 'emoji' }, '✎'), rn.id === r.id ? '지방 메모' : el('span', { lang: 'ja' }, `${rn.title} 메모`), rn.id === r.id ? null : el('span', { class: 'n' }, '내 마인드맵의 큰 지방 상자')), glossNote(rn.items), renderTree(rn.items, { color: r.color, ink: r.ink })));
@@ -437,8 +450,9 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       ? [...body.querySelectorAll<HTMLElement>('.facts .term')].find((e) => e.dataset.t === t)
       : [...body.querySelectorAll<HTMLElement>('.nchip__t')].find((e) => e.textContent === t)?.closest<HTMLElement>('.nchip');
     if (!chip) return false;
-    const fold = chip.closest('details');
-    if (fold) fold.open = true;
+    for (let n = chip.parentElement; n; n = n.parentElement) {
+      if (n instanceof HTMLDetailsElement) n.open = true;
+    }
     chip.scrollIntoView({ block: 'center', behavior: 'smooth' });
     chip.classList.remove('is-flash');
     void chip.offsetWidth; // blink again on a second tap
@@ -446,14 +460,17 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     return true;
   }
 
-  return { showPrefecture, showRegion, showMountains, showTransit, refresh, close, flashBox, isOpen: () => root.classList.contains('is-open'), current: () => current };
+  // A direct search explicitly reveals only the requested line or range in quiz mode.
+  function revealLine(id: string) { revealedLines.add(id); cb.onLine?.(id); }
+  function revealRange(no: number) { revealed.add(no); cb.onRange?.(no); }
+  return { showPrefecture, showRegion, showMountains, showTransit, revealLine, revealRange, refresh, close, flashBox, isOpen: () => root.classList.contains('is-open'), current: () => current };
 }
 
 /** Content for the 메모장 modal: notes that belong to no particular place. */
 export function renderGeneralMemo(): HTMLElement {
   const wrap = el('div', { class: 'memo-list' });
   wrap.append(el('h2', {}, '메모장', el('small', {}, '어디에도 안 붙는 메모들')));
-  wrap.append(el('p', { class: 'lead' }, `출처: ${notes.meta.source} · ${notes.meta.updated}`));
+  wrap.append(el('p', { class: 'lead' }, `${notes.meta.source} · 정리일 ${notes.meta.updated}`), noteOrigin());
   for (const ex of generalExtras()) {
     const d = el('details', { class: 'extra', open: '' }, el('summary', {}, el('span', { lang: 'ja' }, ex.title), ex.sub ? el('small', {}, ex.sub) : null));
     d.append(renderTree(ex.items, { color: '#F5EFE3', ink: '#a8998f' }));

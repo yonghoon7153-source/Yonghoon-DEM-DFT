@@ -16,6 +16,8 @@ import { createPanel, renderGeneralMemo } from './ui/panel';
 import { renderComments } from './ui/comments';
 import { renderFestivals } from './ui/festivals';
 import { createFx } from './ui/fx';
+import { revealElement, revealItem } from './ui/notes-render';
+import type { SearchTarget } from './ui/search-index';
 import { createSearch } from './ui/search';
 import { createTooltip } from './ui/tooltip';
 import { renderTokyo23, WARD_PREFECTURE } from './ui/tokyo23';
@@ -23,13 +25,13 @@ import { createWordsPage } from './ui/words';
 import type { LabelMode } from './types';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const isMobile = () => window.matchMedia('(max-width: 760px)').matches;
+const sheet = window.matchMedia('(max-width: 760px) and (orientation: portrait), (max-width: 479px)');
 
 // The learning page is usable even while the map assets are loading.
 const wordsPage = createWordsPage();
 
-// A reload starts from scratch (9차 요청): no stickers, 図鑑 0, ふりがな, default layers. Nothing is kept in the
-// browser any more; what earlier versions stored is cleared once.
+// A reload starts from scratch (9차 요청): no stickers, 図鑑 0, ふりがな, default layers. Only legacy map preferences are cleared.
+// Card progress and bookmarked words are independent.
 try {
   for (const k of ['nihonchizu.found.v1', 'nihonchizu.labelMode.v2', 'nihonchizu.labelMode.v1', 'nihonchizu.layers.v1']) localStorage.removeItem(k);
 } catch {
@@ -146,17 +148,22 @@ async function init() {
   function applyInset(panelOpen: boolean) {
     document.getElementById('app')?.classList.toggle('has-panel', panelOpen);
     if (!map) return;
-    if (!panelOpen) map.setInset({ right: 0, bottom: isMobile() ? 110 : 70, top: isMobile() ? 110 : 70 });
-    else if (isMobile()) map.setInset({ right: 0, bottom: Math.round(stage.clientHeight * 0.58), top: 110 });
+    if (!panelOpen) {
+      const bottom = sheet.matches ? $('map-options').offsetHeight + 12 : $('legend').offsetHeight + 16;
+      map.setInset({ right: 0, bottom, top: sheet.matches ? 108 : 62 });
+    }
+    else if (sheet.matches) map.setInset({ right: 0, bottom: Math.round(stage.clientHeight * 0.58), top: 110 });
     else {
-      const w = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--panel-w'), 10) || 420;
+      const w = $('panel').offsetWidth;
       map.setInset({ right: w + 28, bottom: 0, top: 70 });
     }
   }
 
+  let selectionVersion = 0;
   /** `quiet` — from a landmark sticker: the map stays as it is (no zooming out to the whole 県) and no mascot pops out. */
   function select(slug: string, opts: { animate?: boolean; mascot?: string; quiet?: boolean } = {}) {
     if (!map || !easter || !prefBySlug.has(slug)) return;
+    const version = ++selectionVersion;
     state.selected = slug;
     state.region = null;
     setLegendActive(null);
@@ -168,7 +175,7 @@ async function init() {
     setHash(slug);
     if (opts.quiet) return;
     window.setTimeout(() => {
-      if (state.selected === slug && easter) {
+      if (version === selectionVersion && state.selected === slug && easter) {
         easter.reveal(slug, opts.mascot);
         panel.refresh();
       }
@@ -176,7 +183,7 @@ async function init() {
     // Tokyo: the 23区 popup of my Canva page follows the zoom and the mascot (not on a page load from a link)
     if (slug === WARD_PREFECTURE && opts.animate !== false) {
       window.setTimeout(() => {
-        if (state.selected === slug && !modal.isOpen()) openWards();
+        if (version === selectionVersion && state.selected === slug && !modal.isOpen() && !wordsPage.isOpen()) openWards();
       }, 1400);
     }
   }
@@ -341,6 +348,12 @@ async function init() {
 
   // ---- label mode
   const seg = $('label-mode');
+  // Keep the controls in document flow with the legend when they leave the header.
+  const compact = window.matchMedia('(max-width: 760px)');
+  const headerControls = seg.parentElement!;
+  const placeControls = () => (compact.matches ? $('map-options') : headerControls).prepend(seg);
+  compact.addEventListener('change', placeControls);
+  placeControls();
   const compass = createCompass(stage, $('map-loading'));
   function setLabelMode(mode: LabelMode) {
     state.labelMode = mode;
@@ -392,11 +405,95 @@ async function init() {
     $('brand').title = on ? '벚꽃 그만 🌸' : '벚꽃 🌸';
   });
 
-  createSearch($('search'), (slug) => select(slug));
+  const studySearch = $('study-search');
+  function closeSearch() {
+    app.classList.remove('is-searching');
+    studySearch.setAttribute('aria-expanded', 'false');
+  }
+  const search = createSearch($('search'), hit => openResult(hit.target), closeSearch);
+  studySearch.addEventListener('click', () => {
+    app.classList.add('is-searching');
+    studySearch.setAttribute('aria-expanded', 'true');
+    search.focus();
+  });
+  window.addEventListener('hashchange', search.close);
+
+  function openResult(target: SearchTarget) {
+    if (modal.isOpen()) modal.close();
+    if (target.kind === 'card') {
+      wordsPage.navigate('#words');
+      wordsPage.openCard(target.deckId, target.cardId);
+      return;
+    }
+    if (target.kind === 'study') {
+      wordsPage.navigate(target.hash);
+      if (target.headingId) revealElement($(target.headingId));
+      if (target.url) {
+        const link = [...$('words-page').querySelectorAll('a')].find(a => a.getAttribute('href') === target.url);
+        if (link) revealElement(link);
+      }
+      return;
+    }
+    if (wordsPage.isOpen()) wordsPage.navigate('');
+    const reveal = (selector: string) => {
+      const node = document.querySelector<HTMLElement>(selector);
+      if (node) revealElement(node);
+    };
+    switch (target.kind) {
+      case 'prefecture':
+        // Avoid a delayed mascot refresh replacing the expanded note.
+        select(target.slug, { quiet: !!(target.item || target.term) });
+        if (target.item || target.term) revealItem($('panel-body'), target.item, target.term);
+        break;
+      case 'region':
+        showRegion(target.regionId);
+        revealItem($('panel-body'), target.item);
+        break;
+      case 'ward':
+        select(WARD_PREFECTURE, { quiet: true });
+        modal.open(renderTokyo23(state.labelMode, target.ward, target.item, target.term), { wide: true });
+        break;
+      case 'memo':
+        modal.open(renderGeneralMemo());
+        revealItem($('modal-body'), target.item);
+        break;
+      case 'festival':
+        openFestivals();
+        reveal(`[data-festival="${CSS.escape(target.festivalId)}"]`);
+        break;
+      case 'mascot':
+        select(target.slug, { quiet: true });
+        easter?.revealMascot(target.mascotId);
+        panel.refresh();
+        reveal(`#panel [data-mascot="${CSS.escape(target.mascotId)}"]`);
+        break;
+      case 'transit':
+        if (target.lineId) panel.revealLine(target.lineId);
+        else showTransit();
+        if (target.at) map?.focusPoint(target.at);
+        if (target.station) reveal(`#panel [data-station="${CSS.escape(target.station)}"]`);
+        else if (target.airportId) reveal(`[data-airport="${CSS.escape(target.airportId)}"]`);
+        else reveal('#panel .range-focus');
+        break;
+      case 'mountains':
+        if (target.rangeNo) panel.revealRange(target.rangeNo);
+        else showMountains();
+        if (target.at) map?.focusPoint(target.at);
+        if (target.noteId) reveal(`[data-range-note="${CSS.escape(target.noteId)}"]`);
+        else reveal('#panel .range-focus');
+        break;
+      case 'map':
+        deselect();
+        if (target.layer) setLayer(target.layer, true);
+        if (target.at) map?.focusPoint(target.at, target.pref, target.zoom);
+        else map?.reset();
+        break;
+    }
+  }
 
   // ---- keyboard
   window.addEventListener('keydown', (e) => {
-    if (wordsPage.isOpen()) return;
+    if (wordsPage.isOpen() || e.defaultPrevented) return;
     // writing somewhere (the search, a comment) — the one-key shortcuts must not steal the letters
     const t = e.target as HTMLElement | null;
     const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
@@ -440,11 +537,12 @@ async function init() {
   window.addEventListener('hashchange', readHash);
   readHash();
 
-  // keep inset sane when the viewport changes size class
-  window.matchMedia('(max-width: 760px)').addEventListener('change', () => {
+  // Re-fit the visible area after rotation and phone/desktop layout changes.
+  new ResizeObserver(() => {
     applyInset(panel.isOpen());
     if (state.selected && map) map.selectPrefecture(state.selected, { animate: false });
-  });
+    else if (!panel.isOpen()) map?.reset(false);
+  }).observe(stage);
 }
 
 init().catch((err) => {
