@@ -403,8 +403,8 @@ def _validate_single_ckpt(ck_obj, require_exists=False, want_sha=None):
 
 
 def make_calc_bound(kind, device, want_ckpt_sha=None):
-    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로더가 연 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드).
-    미사용 캐시 디렉터리 추측 금지 — 실제 열린 파일 경로를 입증 못 하거나 다중이면 첫 평가 전 Refuse."""
+    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로더가 성공 로드한 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드).
+    미사용 캐시 디렉터리 추측 · 경로 속성 단독 금지 — 실제 소비 바이트 증명을 입증 못 하거나 다중이면 첫 평가 전 Refuse."""
     calc, info = U.make_calc(kind, device, "none")
     info["d3"] = D3_NOTE
     if kind == "uma":
@@ -426,18 +426,29 @@ def make_calc_bound(kind, device, want_ckpt_sha=None):
             loaded_info = os.path.realpath(str(raw_loaded_info))
         if loaded_calc and loaded_info and loaded_calc != loaded_info:
             raise Refuse("UMA 계산기 속성 체크포인트 경로와 로더 기록 경로가 서로 다르다 — 결박 불가")
-        loaded = loaded_calc or loaded_info
+        loaded = loaded_info
         if not loaded:
-            raise Refuse("실제 로더가 연 UMA 체크포인트 파일 경로 (uma-s-1p1.pt) 를 입증할 수 없다 (미사용 캐시 추측 금지) — 카드 §1b 결박 불가 · 첫 평가 전 중단")
+            raise Refuse("실제 로더가 연 UMA 체크포인트 파일 경로 (uma-s-1p1.pt) 를 입증할 수 없다 (미사용 캐시 추측 · 속성 단독 금지) — 카드 §1b 결박 불가 · 첫 평가 전 중단")
         if not os.path.isfile(loaded):
             raise Refuse(f"실제 로더가 가리킨 UMA 체크포인트 파일이 없다 ({loaded})")
         actual = _sha(loaded)
         loaded_sha = info.get("loaded_checkpoint_sha256")
+        if not _is_sha256(loaded_sha):
+            raise Refuse("UMA 실제 읽은 체크포인트 바이트 sha256 기록이 없다 — 미검증 로드 거부")
         if loaded_sha is not None and loaded_sha != actual:
             raise Refuse("UMA 실제 읽은 체크포인트 바이트 sha256 이 현재 디스크 파일과 다르다 — 로드 중 교체 거부")
         ev_rec = info.get("loaded_checkpoint_evidence")
-        if isinstance(ev_rec, dict) and ev_rec.get("verified_read_sha256") is not None and ev_rec.get("verified_read_sha256") != actual:
-            raise Refuse("UMA 로드 증거 바이트 sha256 이 현재 디스크 파일과 다르다 — 로드 중 교체 거부")
+        if not isinstance(ev_rec, dict):
+            raise Refuse("UMA 체크포인트 실제 로드 증거 (loaded_checkpoint_evidence) 누락 — 결박 불가")
+        succ_loads = ev_rec.get("successful_loads")
+        if isinstance(succ_loads, bool) or not isinstance(succ_loads, int) or succ_loads < 1:
+            raise Refuse(f"UMA 성공한 가중치 체크포인트 로드 건수 부족 ({succ_loads!r} < 1) — 속성 단독 · 실패 폴백 거부")
+        if ev_rec.get("verified_load_kind") not in ("load_predict_unit", "torch_load", "io_read_bound"):
+            raise Refuse(f"UMA 체크포인트 검증 로드 종류가 허용 목록 밖이다 ({ev_rec.get('verified_load_kind')!r})")
+        if not _is_sha256(ev_rec.get("verified_read_sha256")) or ev_rec.get("verified_read_sha256") != actual:
+            raise Refuse("UMA 로드 증거 바이트 sha256 누락 또는 현재 디스크 파일과 다르다 — 로드 중 교체 거부")
+        if ev_rec.get("verified_load_kind") == "io_read_bound" and ev_rec.get("failed_loads", 0) != 0:
+            raise Refuse("UMA 로더 실패 이력이 있는 io_read_bound 로드 거부")
         prev = info.get("checkpoint")
         if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
             raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
@@ -658,6 +669,11 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
     except (Refuse, CannotJudge, SlabError):
         _clear_stale_out(out_json)
         raise
+    except BaseException as e:
+        _clear_stale_out(out_json)
+        if isinstance(e, (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, IndexError, ValueError, TypeError)):
+            raise Refuse(f"V1 판정 입력/참조 읽기 실패 ({type(e).__name__}: {e}) — 이전 판정 파일 무효화") from e
+        raise
 
 
 def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None):
@@ -665,12 +681,18 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
     if got != sha:
         raise Refuse(f"봉인 sha256 불일치 ({got[:16]} ≠ {str(sha)[:16]}) — 판정하지 않는다")
     side = sealed + ".sha256"
-    if os.path.exists(side) and open(side, encoding="utf-8").read().split()[0] != got:
-        raise Refuse("봉인 옆 파일 (.sha256) 과 봉인 sha256 이 다르다")
+    if os.path.exists(side):
+        side_toks = open(side, encoding="utf-8").read().split()
+        if not side_toks or side_toks[0] != got:
+            raise Refuse("봉인 옆 파일 (.sha256) 이 비어 있거나 봉인 sha256 과 다르다")
     S = json.load(open(sealed, encoding="utf-8"))
+    if not isinstance(S, dict):
+        raise Refuse("V1 봉인 JSON 루트가 객체 (dict) 가 아니다")
     if S.get("schema") != V1_SCHEMA:
         raise Refuse(f"봉인 꼴 {S.get('schema')} ≠ {V1_SCHEMA}")
     calc_rec = S.get("calc") or {}
+    if not isinstance(calc_rec, dict):
+        raise Refuse("V1 봉인 calc 기록이 dict 가 아니다")
     if calc_rec.get("calc") != "uma" and not allow_mock:
         raise Refuse(f"봉인 계산기 = {calc_rec.get('calc')} — UMA 봉인만 판정한다 (가짜 계산기는 시험용)")
     ckpt_sha = None
@@ -685,8 +707,20 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
             raise Refuse("V1 봉인 calc.loaded_checkpoint_conflicts 가 비어 있지 않다 — 체크포인트 로드 충돌 봉인 거부")
         if calc_rec.get("checkpoint_sha256") is not None and calc_rec.get("checkpoint_sha256") != ck_ok["sha256"]:
             raise Refuse("V1 봉인 calc.checkpoint_sha256 이 calc.checkpoint.sha256 과 다르다")
-        if calc_rec.get("loaded_checkpoint_sha256") is not None and calc_rec.get("loaded_checkpoint_sha256") != ck_ok["sha256"]:
-            raise Refuse("V1 봉인 calc.loaded_checkpoint_sha256 이 calc.checkpoint.sha256 과 다르다")
+        if not _is_sha256(calc_rec.get("loaded_checkpoint_sha256")) or calc_rec.get("loaded_checkpoint_sha256") != ck_ok["sha256"]:
+            raise Refuse("V1 봉인 calc.loaded_checkpoint_sha256 누락 또는 calc.checkpoint.sha256 과 다르다")
+        ev_rec = calc_rec.get("loaded_checkpoint_evidence")
+        if not isinstance(ev_rec, dict):
+            raise Refuse("V1 봉인 calc.loaded_checkpoint_evidence 누락 — 실제 가중치 로드 증명 없는 봉인 거부")
+        succ_loads = ev_rec.get("successful_loads")
+        if isinstance(succ_loads, bool) or not isinstance(succ_loads, int) or succ_loads < 1:
+            raise Refuse(f"V1 봉인 성공 체크포인트 로드 건수 부족 ({succ_loads!r} < 1) — 속성 단독 · 실패 폴백 봉인 거부")
+        if ev_rec.get("verified_load_kind") not in ("load_predict_unit", "torch_load", "io_read_bound"):
+            raise Refuse(f"V1 봉인 체크포인트 검증 로드 종류 오류 ({ev_rec.get('verified_load_kind')!r})")
+        if not _is_sha256(ev_rec.get("verified_read_sha256")) or ev_rec.get("verified_read_sha256") != ck_ok["sha256"]:
+            raise Refuse("V1 봉인 calc.loaded_checkpoint_evidence.verified_read_sha256 누락 또는 체크포인트 sha256 과 불일치")
+        if ev_rec.get("verified_load_kind") == "io_read_bound" and ev_rec.get("failed_loads", 0) != 0:
+            raise Refuse("V1 봉인 로더 실패 이력이 있는 io_read_bound 봉인 거부")
         for k_, want_ in (("model", "uma-s-1p1"), ("task", "omat"), ("inference_settings", "default")):
             if calc_rec.get(k_) != want_:
                 raise Refuse(f"V1 봉인 UMA {k_} = {calc_rec.get(k_)!r} ≠ {want_}")
@@ -698,6 +732,8 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
                       if (in_shas.get(k) if isinstance(in_shas, dict) else None) != ref_shas.get(k))
         raise Refuse(f"V1 봉인의 inputs_sha256 이 1 단계 정본 17 개 입력 · manifest · SHA256SUMS 와 불일치 ({diff[:5]}) — 판정 거부")
     pts = S["points"]
+    if not isinstance(pts, list) or not all(isinstance(p, dict) for p in pts):
+        raise Refuse("V1 봉인 points 가 dict 목록이 아니다")
     if tuple(p["delta_A"] for p in pts) != tuple(G.DELTAS) or pts[0]["delta_A"] != 0.0:
         raise Refuse("봉인 점 δ ≠ 1 단계 DELTAS (첫 점 δ 0)")
     ref_main_tags = [p["tag"] for p in ref_man["points"] if p.get("kind") == "main"]
@@ -712,6 +748,8 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
         if p.get("forces_eV_A") is not None and not _forces_finite(p.get("forces_eV_A")):
             raise Refuse(f"V1 봉인 점 {p.get('tag')} 의 힘 배열에 비유한 값이 있다")
     res = json.load(open(dft_result, encoding="utf-8"))
+    if not isinstance(res, dict):
+        raise Refuse("1 단계 결과 기록 JSON 루트가 객체 (dict) 가 아니다")
     g3 = _find_g3(res)
     if g3 is None:
         raise CannotJudge("1 단계 결과 기록에서 G3 판정을 못 찾았다 — 판정 못 함")
@@ -2917,8 +2955,14 @@ def _selftest():
             ckf2 = os.path.join(T, "uma-s-1p1-other.pt")
             open(ckf2, "wb").write(b"other-uma-weights")
             ckf_sha = _sha(ckf)
-            # 양성 1: 로더가 loaded_checkpoint_path 로 실제 연 단일 파일 노출 (홈 경로 줄임 확인은 홈 치환 대조)
+            ckf2_sha = _sha(ckf2)
+            def _ev_ok(p_, s_, kind_="torch_load", succ_=1, failed_=0):
+                return {"load_unit": [], "torch_load": [p_] if kind_ == "torch_load" else [], "attr": [],
+                        "io_ckpt_reads": [p_], "failed_loads": failed_, "successful_loads": succ_,
+                        "verified_load_kind": kind_, "verified_read_sha256": s_}
+            # 양성 1: 로더가 loaded_checkpoint_path + 소비 바이트 증명으로 실제 연 단일 파일 노출
             U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_paths": [ckf],
+                                                                             "loaded_checkpoint_sha256": ckf_sha, "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha),
                                                                              "checkpoint": [{"path": ckf, "sha256": ckf_sha, "source": "loaded_calc"}]})
             _, inf = make_calc_bound("uma", "cpu")
             ck("P3 결박 · 단일 체크포인트 dict (loaded_calc) · D3 문장 바꿈",
@@ -2935,22 +2979,42 @@ def _selftest():
                 _m31_msg = str(_e31)
             ck("N3 체크포인트 sha256 못 잼 → 거부 (uma-s-1p1.pt 미발견)", "uma-s-1p1.pt" in _m31_msg, _m31_msg)
             U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_paths": [ckf, ckf2], "checkpoint": [
-                {"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": _sha(ckf2)}]})
+                {"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": ckf2_sha}]})
             ck("N3 Q10 다중 체크포인트 목록 (2 개 · 모호) → 거부",
                raises(lambda: make_calc_bound("uma", "cpu"))
-               and raises(lambda: _validate_single_ckpt([{"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": _sha(ckf2)}])))
+               and raises(lambda: _validate_single_ckpt([{"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": ckf2_sha}])))
             ck("N3 Q10 비정상 체크포인트 sha256 → 거부", raises(lambda: _validate_single_ckpt({"path": ckf, "sha256": "not-a-sha"})))
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_path": ckf, "checkpoint": [{"path": ckf, "sha256": "0" * 64}]})
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_sha256": ckf_sha,
+                                                                             "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha),
+                                                                             "checkpoint": [{"path": ckf, "sha256": "0" * 64}]})
             ck("N3 Q10 실존 체크포인트 파일 sha256 불일치 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
             class _FakeLoadedCalc:
                 checkpoint_path = ckf
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "checkpoint": "ignored"})
+            # FP P0-1: 경로 속성 단독 (성공 로드 0건 · loaded_checkpoint_path 없음) 은 즉시 거부
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_sha256": ckf_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha), "checkpoint": "ignored"})
+            ck("N3 FP P0-1 경로 속성 단독 (로더 loaded_checkpoint_path 없음) → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_sha256": ckf_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha, succ_=0), "checkpoint": "ignored"})
+            ck("N3 FP P0-1 successful_loads=0 (성공 가중치 로드 0건) → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_sha256": ckf_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf, "0" * 64), "checkpoint": "ignored"})
+            ck("N3 FP P0-1 verified_read_sha256 불일치 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_sha256": ckf_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha, kind_="io_read_bound", failed_=1),
+                                                                                           "checkpoint": "ignored"})
+            ck("N3 FP P0-1 io_read_bound + failed_loads=1 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_sha256": ckf_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha), "checkpoint": "ignored"})
             _, inf_l = make_calc_bound("uma", "cpu")
-            ck("P3 Q10 실제 로더가 연 단일 체크포인트 파일 경로/SHA 직접 결박",
+            ck("P3 Q10/FP 실제 로더가 연 단일 체크포인트 파일 경로/소비 바이트 증명 + 속성 대조 결박",
                inf_l["checkpoint_sha256"] == ckf_sha and inf_l["checkpoint"]["source"] == "loaded_calc", inf_l)
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf2, "checkpoint": "ignored"})
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf2, "loaded_checkpoint_sha256": ckf2_sha,
+                                                                                           "loaded_checkpoint_evidence": _ev_ok(ckf2, ckf2_sha), "checkpoint": "ignored"})
             ck("N3 FJ P0-1 계산기 속성 경로 ≠ 로더 기록 경로 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "task": "omol", "checkpoint": [{"path": ckf, "sha256": ckf_sha}]})
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "task": "omol", "loaded_checkpoint_path": ckf,
+                                                                                           "loaded_checkpoint_sha256": ckf_sha, "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha),
+                                                                                           "checkpoint": [{"path": ckf, "sha256": ckf_sha}]})
             ck("N3 과제 omol → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
         finally:
             U.make_calc = orig
@@ -3056,8 +3120,11 @@ def _selftest():
         y = {dl: Wt * (1.0 - (1.0 + dl / lt) * math.exp(-dl / lt)) for dl in G.DELTAS}
         ref_v1_shas, ref_v1_man = stage1_ref_shas()
         ref_main_tags = [p_["tag"] for p_ in ref_v1_man["points"] if p_.get("kind") == "main"]
+        uma_ev_ok = {"load_unit": [], "torch_load": ["~/m/uma-s-1p1.pt"], "attr": ["~/m/uma-s-1p1.pt"], "io_ckpt_reads": ["~/m/uma-s-1p1.pt"],
+                     "failed_loads": 0, "successful_loads": 1, "verified_load_kind": "torch_load", "verified_read_sha256": "a" * 64}
         uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
-                       "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"}, "checkpoint_sha256": "a" * 64}
+                       "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"},
+                       "checkpoint_sha256": "a" * 64, "loaded_checkpoint_sha256": "a" * 64, "loaded_checkpoint_evidence": uma_ev_ok}
         sv = {"schema": V1_SCHEMA, "area_A2": A1, "inputs_sha256": dict(ref_v1_shas), "calc": uma_calc_ok,
               "points": [{"tag": tg_, "delta_A": dl, "in_sha256": ref_v1_shas[tg_ + ".in"], "E_eV": -100.0 + y[dl] * A1 / JM2} for tg_, dl in zip(ref_main_tags, G.DELTAS)]}
         sp_ = os.path.join(T, "sealed_syn.json")
@@ -3142,6 +3209,37 @@ def _selftest():
         h_badpt = _seal(sp_badpt, sv_badpt)
         ck("N5 FJ P1-4 v1-judge: 정본 manifest 인데 점별 in_sha256 변조 → 거부",
            raises(lambda: v1_judge(sp_badpt, h_badpt, cp, rp_, quiet=True)))
+        # FP P0-1 v1-judge 음례: 소비 바이트 로드 증명 누락 · successful_loads=0 · 잘못된 로드 종류 · 검증 sha 불일치 거부
+        sp_noev = os.path.join(T, "sealed_noev.json")
+        h_noev = _seal(sp_noev, {**sv, "calc": {k_: v_ for k_, v_ in uma_calc_ok.items() if k_ != "loaded_checkpoint_evidence"}})
+        ck("N5 FP P0-1 v1-judge: loaded_checkpoint_evidence 누락 봉인 → 거부", raises(lambda: v1_judge(sp_noev, h_noev, cp, rp_, quiet=True)))
+        sp_zload = os.path.join(T, "sealed_zload.json")
+        h_zload = _seal(sp_zload, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "successful_loads": 0}}})
+        ck("N5 FP P0-1 v1-judge: successful_loads=0 봉인 → 거부", raises(lambda: v1_judge(sp_zload, h_zload, cp, rp_, quiet=True)))
+        sp_bkind = os.path.join(T, "sealed_bkind.json")
+        h_bkind = _seal(sp_bkind, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "verified_load_kind": "attr_only"}}})
+        ck("N5 FP P0-1 v1-judge: 허용되지 않은 verified_load_kind 봉인 → 거부", raises(lambda: v1_judge(sp_bkind, h_bkind, cp, rp_, quiet=True)))
+        sp_bvsha = os.path.join(T, "sealed_bvsha.json")
+        h_bvsha = _seal(sp_bvsha, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "verified_read_sha256": "b" * 64}}})
+        ck("N5 FP P0-1 v1-judge: verified_read_sha256 불일치 봉인 → 거부", raises(lambda: v1_judge(sp_bvsha, h_bvsha, cp, rp_, quiet=True)))
+        # FP P1-5 v1-judge: 빈 .sha256 · DFT 기록 누락 · 손상 JSON · 비UTF-8 등 모든 예외에서 기존 통과 --json 무효화
+        g_stale = os.path.join(T, "v1_stale_gate.json")
+        sp_st = os.path.join(T, "sealed_stale_test.json")
+        hs_st = _seal(sp_st, sv)
+        for cname_, setup_fn_ in (
+            ("empty_sidecar", lambda: (open(sp_st + ".sha256", "wb").write(b""), rp_, cp)),
+            ("missing_dft_result", lambda: (None, os.path.join(T, "no_such_dft_result.json"), cp)),
+            ("corrupt_dft_result", lambda: (open(os.path.join(T, "bad_res.json"), "wb").write(b"{"), os.path.join(T, "bad_res.json"), cp)),
+            ("bad_utf8_dft_result", lambda: (open(os.path.join(T, "bin_res.json"), "wb").write(b"\xff\xfe"), os.path.join(T, "bin_res.json"), cp)),
+            ("missing_dft_csv", lambda: (None, rp_, os.path.join(T, "no_such_dft.csv"))),
+        ):
+            open(sp_st + ".sha256", "w", encoding="utf-8").write(f"{hs_st}  sealed_stale_test.json\n")
+            v1_judge(sp_st, hs_st, cp, rp_, out_json=g_stale, quiet=True)
+            assert os.path.isfile(g_stale)
+            _, rp_use, cp_use = setup_fn_()
+            ck(f"N5 FP P1-5 v1-judge ({cname_}) → Refuse · 기존 통과 gate JSON 삭제",
+               raises(lambda: v1_judge(sp_st, hs_st, cp_use, rp_use, out_json=g_stale, quiet=True))
+               and not os.path.exists(g_stale))
         open(sp_ + ".sha256", "w").write("f" * 64 + "  sealed_syn.json\n")
         ck("N5 옆 파일 .sha256 이 다름 → 거부", raises(lambda: v1_judge(sp_, hs, cp, rp_, quiet=True)))
 
@@ -4141,11 +4239,17 @@ def _selftest():
             class _FmCalcMulti:
                 checkpoint_path = ckf_fm1
                 model_path = ckf_fm2
-            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcAttr(), {**base_fm, "loaded_checkpoint_conflicts": ["contradict"], "loaded_checkpoint_path": None})
+            fm1_sha = _sha(ckf_fm1)
+            fm1_ev = {"load_unit": [], "torch_load": [ckf_fm1], "attr": [ckf_fm1], "io_ckpt_reads": [ckf_fm1],
+                      "failed_loads": 0, "successful_loads": 1, "verified_load_kind": "torch_load", "verified_read_sha256": fm1_sha}
+            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcAttr(), {**base_fm, "loaded_checkpoint_conflicts": ["contradict"], "loaded_checkpoint_path": ckf_fm1,
+                                                                                    "loaded_checkpoint_sha256": fm1_sha, "loaded_checkpoint_evidence": fm1_ev})
             ck("N3 FM P0-1 로더 충돌 기록 존재 시 계산기 속성이 있어도 즉시 거부", raises(lambda: make_calc_bound("uma", "cpu")))
-            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcAttr(), {**base_fm, "loaded_checkpoint_path": ckf_fm1, "loaded_checkpoint_sha256": "0" * 64})
+            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcAttr(), {**base_fm, "loaded_checkpoint_path": ckf_fm1, "loaded_checkpoint_sha256": "0" * 64,
+                                                                                    "loaded_checkpoint_evidence": fm1_ev})
             ck("N3 FM P0-1 실제 읽은 체크포인트 바이트 sha256 ≠ 디스크 파일 (반환 전 교체) → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
-            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcMulti(), {**base_fm, "loaded_checkpoint_path": ckf_fm1})
+            U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcMulti(), {**base_fm, "loaded_checkpoint_path": ckf_fm1, "loaded_checkpoint_sha256": fm1_sha,
+                                                                                     "loaded_checkpoint_evidence": fm1_ev})
             ck("N3 FM P0-1 계산기 속성 다중 체크포인트 경로 (checkpoint_path ≠ model_path) → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
         finally:
             U.make_calc = orig_mc_fm
@@ -4389,6 +4493,7 @@ def main():
             return 0
         if a.cmd == "v1-judge":
             if not (a.sealed and a.sha256):
+                _clear_stale_out(a.json)
                 ap.error("v1-judge 에는 --sealed · --sha256 이 필요하다 (sha256 을 open_items · 카드에 먼저 적은 뒤)")
             t = v1_judge(a.sealed, a.sha256, a.dft_csv, a.dft_result, out_json=a.json, v1_src=a.v1_src)
             return 0 if t["V1_pass"] else 1
@@ -4585,6 +4690,13 @@ MUTANTS = (
     ('m155 FM P2-8 done.txt 중복 키 거부 끔', 'if not k_ or k_ in seen_k:', 'if not k_:'),
     ('m156 FM P2-8 실패 시 옛 판정 JSON 삭제 끔', 'if out_json and os.path.exists(out_json):\n        os.remove(out_json)', 'pass'),
     ('m157 FM P1-6 v3b_r0 PSEUDO_SHA256 부재 시 검사 생략', '        _verify_v3b_pseudo_file(r0_from, sums)', '        if os.path.isfile(os.path.join(r0_from, "PSEUDO_SHA256")):\n            _verify_v3b_pseudo_file(r0_from, sums)'),
+    ('m158 FP P0-1 make_calc_bound 경로 속성 단독 폴백 허용', '        loaded = loaded_info', '        loaded = loaded_calc or loaded_info'),
+    ('m159 FP P0-1 make_calc_bound successful_loads<1 거부 끔', '        if isinstance(succ_loads, bool) or not isinstance(succ_loads, int) or succ_loads < 1:\n            raise Refuse(f"UMA 성공한 가중치 체크포인트 로드 건수 부족 ({succ_loads!r} < 1) — 속성 단독 · 실패 폴백 거부")', '        if False:\n            pass'),
+    ('m160 FP P0-1 make_calc_bound verified_read_sha256 대조 끔', '        if not _is_sha256(ev_rec.get("verified_read_sha256")) or ev_rec.get("verified_read_sha256") != actual:', '        if False:'),
+    ('m161 FP P0-1 v1_judge loaded_checkpoint_evidence 누락 거부 끔', '        if not isinstance(ev_rec, dict):\n            raise Refuse("V1 봉인 calc.loaded_checkpoint_evidence 누락 — 실제 가중치 로드 증명 없는 봉인 거부")', '        if False:\n            pass'),
+    ('m162 FP P0-1 v1_judge successful_loads<1 거부 끔', '        if isinstance(succ_loads, bool) or not isinstance(succ_loads, int) or succ_loads < 1:\n            raise Refuse(f"V1 봉인 성공 체크포인트 로드 건수 부족 ({succ_loads!r} < 1) — 속성 단독 · 실패 폴백 봉인 거부")', '        if False:\n            pass'),
+    ('m163 FP P1-5 v1_judge 예외 시 이전 JSON 정리/Refuse 변환 끔', '    except BaseException as e:\n        _clear_stale_out(out_json)\n        if isinstance(e, (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, IndexError, ValueError, TypeError)):\n            raise Refuse(f"V1 판정 입력/참조 읽기 실패 ({type(e).__name__}: {e}) — 이전 판정 파일 무효화") from e\n        raise', '    except MemoryError:\n        raise'),
+    ('m164 FP P1-5 v1_judge 빈 .sha256 옆 파일 검사 끔', '        if not side_toks or side_toks[0] != got:', '        if side_toks and side_toks[0] != got:'),
 )
 
 if __name__ == "__main__":

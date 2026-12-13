@@ -11,14 +11,14 @@
 #   카드 db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json · 드라이버 tools/wad/gb_theta_uma.py (uma-s-1p1 · omat · 보정 없음 · D3 사후).
 #   θ 개정 2 (D-2026-12-09-dem-req03-gb-theta-uma-amend2): 후보 파일 = gb_csl_candidates/v2 (ref 꼴만 · ④ 기록만) — 개정 1 후보 파일 · rot 후보는
 #     드라이버 preflight 가 거부 (RC 2) · 봉인 = gb_theta_uma_sweep/v2 (σ̄ '두 입계 다름 (평균)' · 입계마다 W① · W② · 입계마다 V3 입력).
-#   V1  : sbatch -J gbthv1  --export=ALL,MODE=v1-run,SRC=<1 단계 입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
-#   훑기: sbatch -J gbth111 --export=ALL,MODE=sweep,PLANE=111,SRC=<후보 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_theta_uma_ibb.sbatch
-#   이어 돌리기 (훑기만): --export=ALL,MODE=sweep,PLANE=…,SRC=…,REPO=…,RUN_DIR=<옛 계산 폴더> — 같은 후보 sha256 일 때만 ·
+#   V1  : sbatch -J gbthv1  --export=MODE=v1-run,SRC=<1 단계 입력 폴더>,REPO=<저장소 worktree>,PY=<uma python> tools/wad/run_gb_theta_uma_ibb.sbatch
+#   훑기: sbatch -J gbth111 --export=MODE=sweep,PLANE=111,SRC=<후보 폴더>,REPO=<저장소 worktree>,PY=<uma python> tools/wad/run_gb_theta_uma_ibb.sbatch
+#   이어 돌리기 (훑기만): --export=MODE=sweep,PLANE=…,SRC=…,REPO=…,PY=…,RUN_DIR=<옛 계산 폴더> — 같은 후보 sha256 일 때만 ·
 #     끝난 단일점 · 같은 시작 구조의 이완은 드라이버가 건너뛴다 · 새 잡 이름 폴더는 옛 폴더를 가리킨다.
 #   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> · in/ (입력 사본) · out/ (드라이버 출력 · progress.txt · 봉인 · states/<면>_W1_main_bound · _W2_main_bound
 #     = 입계마다 V3 입력 (그 입계가 셀 경계)) · run.log · preflight.log ·
 #     node.txt · gpumem.csv · chain.log · done.txt · STOPPED.txt (watch_gb_theta_uma_ibb.sh 가 이 이름으로 찾는다)
-#   UMA python = $HOME/apps/miniforge3/envs/uma/bin/python (PY 로 바꿀 수 있다) · HF_HUB_OFFLINE=1 (체크포인트는 기계에 있어야 한다).
+#   UMA python = PY (V1 은 명시 필수 · PLANE/RUN_DIR 비움 · 전용 새 폴더만 · 훑기는 기본 $HOME/apps/miniforge3/envs/uma/bin/python) · HF_HUB_OFFLINE=1 (체크포인트는 기계에 있어야 한다).
 # 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (MODE · PLANE · 입력 없음 · GPU 수 · uma env · 드라이버 preflight (개정 1 후보 파일 · rot 후보 포함) · UMA 결박) ·
 #   3 = 입력 sha256 불일치 · 4 = 드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류) · 5 = 같은 출력 폴더로 도는 드라이버 있음 (그 폴더는 안 건드린다) ·
 #   7 = 수렴한 상태 없음 (봉인됨 · 고르지 못함) · 8 = 벌크 거부 (훑기 · 후보 파일 bulk.sha256 ≠ 카드 벌크 comp1 V0 · θ 개정 1 ① ·
@@ -29,12 +29,38 @@
 #   (pgrep 은 이 노드만) · 6 일을 넘기면 Slurm 이 끊는다 → 이어 돌리기 (훑기 · V1 은 새 잡으로 다시).
 set -u
 MODE=${MODE:-}; PLANE=${PLANE:-}
-SRC=${SRC:?SRC = 입력 폴더}; REPO=${REPO:?REPO = 저장소 worktree}
+SRC=${SRC:-}; REPO=${REPO:-}
+PY_EXPLICIT=${PY:-}
 PY=${PY:-$HOME/apps/miniforge3/envs/uma/bin/python}
 DRV=$REPO/tools/wad/gb_theta_uma.py
 BULK_SHA256=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 (db/structures/comp1_V0_k444.xyz) — 드라이버가 후보 파일의 bulk.sha256 과 맞댄다
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
 T0=$(date +%s)
+_refuse_early() {
+  local msg=$1 logdir=${2:-} logname=${3:-refused_attempts.log}
+  local _jd_real _ld_real
+  printf '%s\n' "STOP: $msg" >&2
+  _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
+  _ld_real=""
+  [ -n "$logdir" ] && _ld_real=$(readlink -m "$logdir" 2>/dev/null || echo "$logdir")
+  if [ -n "$logdir" ] && [ -d "$logdir" ]; then
+    printf '[%s] JOB=%s PID=%s MODE=%s PLANE=%s RC=2 STOP: %s (기존 done.txt · STOPPED.txt 보존)\n' \
+      "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" "$MODE" "$PLANE" "$msg" >> "$logdir/$logname" 2>/dev/null || true
+  fi
+  if [ "$_ld_real" != "$_jd_real" ] && [ ! -e "$JOBDIR/done.txt" ] && [ ! -e "$JOBDIR/STOPPED.txt" ] && [ ! -e "$JOBDIR/out/v1_uma_energies.json" ]; then
+    mkdir -p "$JOBDIR"
+    printf 'STOP: %s\n' "$msg" > "$JOBDIR/STOPPED.txt"
+    printf 'RC=2 WALL_S=%s\n' "$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
+  fi
+  exit 2
+}
+# FP P2: MODE 유효성 검사는 RUN_DIR 표지 (done.txt · STOPPED.txt) 삭제 · 링크 생성보다 먼저 실행한다 (비파괴)
+case "$MODE" in
+  v1-run|sweep) ;;
+  *) _refuse_early "MODE='$MODE' (v1-run | sweep 만)" "${RUN_DIR:-}" "refused_attempts.log" ;;
+esac
+[ -n "$SRC" ] || _refuse_early "SRC = 입력 폴더가 비어 있다" "${RUN_DIR:-}" "refused_attempts.log"
+[ -n "$REPO" ] || _refuse_early "REPO = 저장소 worktree 가 비어 있다" "${RUN_DIR:-}" "refused_attempts.log"
 # 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9 · RUN_DIR == JOBDIR 포함 비파괴)
 if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
   _rd_real=$(readlink -m "$RUN_DIR" 2>/dev/null || echo "$RUN_DIR")
@@ -50,6 +76,21 @@ if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
     echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
   fi
   exit 2
+fi
+# FP P1-1: V1 은 빈 PLANE · 명시 PY 만 허용 (환경변수 오염 차단 · 기존 폴더 비파괴)
+if [ "$MODE" = v1-run ] && [ -n "$PLANE" ]; then
+  if [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ] || [ -e "$JOBDIR/out/v1_uma_energies.json" ] || [ -e "$JOBDIR/in" ] || [ -e "$JOBDIR/out" ]; then
+    _refuse_early "V1 모드에서는 PLANE 을 지정할 수 없다 (PLANE='$PLANE')" "$JOBDIR" "v1_refused_attempts.log"
+  else
+    _refuse_early "V1 모드에서는 PLANE 을 지정할 수 없다 (PLANE='$PLANE')" "" "v1_refused_attempts.log"
+  fi
+fi
+if [ "$MODE" = v1-run ] && [ -z "$PY_EXPLICIT" ]; then
+  if [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ] || [ -e "$JOBDIR/out/v1_uma_energies.json" ] || [ -e "$JOBDIR/in" ] || [ -e "$JOBDIR/out" ]; then
+    _refuse_early "V1 모드는 PY 를 명시해야 한다 (--export=MODE=v1-run,SRC=...,REPO=...,PY=...)" "$JOBDIR" "v1_refused_attempts.log"
+  else
+    _refuse_early "V1 모드는 PY 를 명시해야 한다 (--export=MODE=v1-run,SRC=...,REPO=...,PY=...)" "" "v1_refused_attempts.log"
+  fi
 fi
 if [ -n "${RUN_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
@@ -76,13 +117,21 @@ SMI=""
 cleanup() { [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null || true; rm -rf "$LOCKDIR"; }
 trap cleanup EXIT
 trap 'exit 143' TERM INT
-# FM P2-7: 표지 삭제 (rm -f done.txt STOPPED.txt) 및 심볼릭 링크 생성 전에 완료 · 봉인 여부 선검사 (기존 표지 보존 · 시도별 거부 로그 분리)
-if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ]; }; then
-  printf '%s\n' "STOP: V1 은 같은 폴더를 재시작하지 않는다 (기존 done.txt · STOPPED.txt · 봉인 보존)" >&2
+# FM P2-7 + FP P1-1: 표지 삭제 (rm -f done.txt STOPPED.txt) 및 심볼릭 링크 생성 전에 V1 전용 새 폴더 · 완료 · 봉인 여부 선검사 (기존 표지 · 부분 폴더 보존)
+if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ] || [ -e "$R/in" ] || [ -e "$R/out" ] || [ -e "$R/run.log" ] || [ -e "$R/preflight.log" ] || [ -e "$R/chain.log" ]; }; then
+  printf '%s\n' "STOP: V1 은 전용 새 폴더에서만 실행한다 (기존 폴더 재시작 · 부분 재개 금지 · 기존 done.txt · STOPPED.txt · 봉인 보존)" >&2
   printf '[%s] JOB=%s PID=%s RC=2 STOP: V1 재시작 거부 (기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" >> "$R/v1_refused_attempts.log" 2>/dev/null || true
   exit 2
 fi
-if [ "$MODE" = sweep ] && { { [ -n "$PLANE" ] && [ -e "$R/out/sweep_${PLANE}.json" ]; } || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then
+_has_any_seal=0
+if [ -e "$R/out/v1_uma_energies.json" ]; then
+  _has_any_seal=1
+else
+  for _sf in "$R"/out/sweep_*.json; do
+    [ -e "$_sf" ] && [ "$(basename "$_sf")" != sweep_meta.json ] && { _has_any_seal=1; break; }
+  done
+fi
+if [ "$MODE" = sweep ] && { [ "$_has_any_seal" = 1 ] || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then
   printf '%s\n' "STOP: 이미 완료 · 봉인된 훑기 폴더는 이어 돌리지 않는다 (기존 done.txt · STOPPED.txt · 봉인 보존)" >&2
   printf '[%s] JOB=%s PID=%s PLANE=%s RC=2 STOP: 완료된 훑기 재개 거부 (기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" "$PLANE" >> "$R/sweep_refused_attempts.log" 2>/dev/null || true
   _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
@@ -99,7 +148,6 @@ fi
 cd "$R" || exit 2
 rm -f done.txt STOPPED.txt
 stop() { echo "STOP: $2" > STOPPED.txt; echo "RC=$1 WALL_S=$(( $(date +%s) - T0 ))" > done.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; exit "$1"; }
-case "$MODE" in v1-run|sweep) ;; *) stop 2 "MODE='$MODE' (v1-run | sweep 만)";; esac
 [ -f "$DRV" ] || stop 2 "드라이버 없음 (REPO/tools/wad/gb_theta_uma.py)"
 mkdir -p in out
 if [ "$MODE" = v1-run ]; then

@@ -60,8 +60,13 @@ r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (pre
 r20 Q9 V1 RUN_DIR 거부 전 done.txt 삭제	echo "STOP: V1 은 이어 돌리지 않는다	rm -f "$RUN_DIR/done.txt"; echo "STOP: V1 은 이어 돌리지 않는다
 r21 Q9 원자적 mkdir 잠금 끔	if ! mkdir "$LOCKDIR" 2>/dev/null; then	if false; then
 r22 FJ P2-9 V1 RUN_DIR==JOBDIR 기존 표지 보존 분기 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then	if false; then
-r23 FM P2-7 V1 재시작 (RUN_DIR 없음) 기존 표지 보존 분기 끔	if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ]; }; then	if false; then
-r24 FM P2-7 완료된 훑기 재개 시 기존 표지 보존 분기 끔	if [ "$MODE" = sweep ] && { { [ -n "$PLANE" ] && [ -e "$R/out/sweep_${PLANE}.json" ]; } || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then	if false; then
+r23 FM P2-7 V1 재시작 (RUN_DIR 없음) 기존 표지 보존 분기 끔	if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ] || [ -e "$R/in" ] || [ -e "$R/out" ] || [ -e "$R/run.log" ] || [ -e "$R/preflight.log" ] || [ -e "$R/chain.log" ]; }; then	if false; then
+r24 FM P2-7 완료된 훑기 재개 시 기존 표지 보존 분기 끔	if [ "$MODE" = sweep ] && { [ "$_has_any_seal" = 1 ] || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then	if false; then
+r25 FP P1-1 V1 PLANE 금지 가드 끔	if [ "$MODE" = v1-run ] && [ -n "$PLANE" ]; then	if false; then
+r26 FP P1-1 V1 PY 명시 필수 가드 끔	if [ "$MODE" = v1-run ] && [ -z "$PY_EXPLICIT" ]; then	if false; then
+r27 FP P1-1 V1 부분 폴더 (in/out) 재개 금지 끔	|| [ -e "$R/in" ] || [ -e "$R/out" ] ||	|| false ||
+r28 FP P2 잘못된 MODE 선검사 끔	*) _refuse_early "MODE='$MODE' (v1-run | sweep 만)" "${RUN_DIR:-}" "refused_attempts.log" ;;	*) ;;
+r29 FP P2 다른 면 봉인 존재 시 sweep 재개 보호 끔	[ -e "$_sf" ] && [ "$(basename "$_sf")" != sweep_meta.json ] && { _has_any_seal=1; break; }	[ -e "$R/out/sweep_${PLANE}.json" ] && { _has_any_seal=1; break; }
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -116,6 +121,23 @@ chk 2c '[ "$rc" = 2 ]'; chk 2c '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2c '[
 chk 2c '[ "$(sha256sum "$R/out/v1_uma_energies.json")" = "$h0" ]'; chk 2c '[ -s "$R/v1_refused_attempts.log" ] && grep -q "V1 재시작 거부" "$R/v1_refused_attempts.log"'
 chk 2c '[ ! -s "$T/py_args.txt" ]'
 rm -f "$R/v1_refused_attempts.log"
+# ②d FP P1-1: 실행기 헤더/예시에 --export=ALL 없음 · 명시 목록 (--export=MODE=v1-run,SRC=...,REPO=...,PY=...) 고정
+chk 2d '! grep -q -- "--export=ALL" "$RUNNER" && grep -q -- "--export=MODE=v1-run,SRC=" "$RUNNER"'
+# ②e FP P1-1: MODE=v1-run 에 비어 있지 않은 PLANE 전달 → RC 2 거부 · 드라이버 미실행
+KEEP_HOME=1 fresh; rc=$(run 131 MODE=v1-run PLANE=111 SRC="$T/src_v1")
+chk 2e '[ "$rc" = 2 ]'; chk 2e 'grep -q "PLANE" "$J/gbth_131/STOPPED.txt"'; chk 2e '[ ! -s "$T/py_args.txt" ]'
+# ②f FP P1-1: MODE=v1-run 에 PY 미명시 (기본 $HOME/.../uma/bin/python 이 실존해도) → RC 2 거부 · 드라이버 미실행
+KEEP_HOME=1 fresh; mkdir -p "$T/home/apps/miniforge3/envs/uma/bin"; cp "$T/bin/py" "$T/home/apps/miniforge3/envs/uma/bin/python"
+rc=$(run 132 MODE=v1-run SRC="$T/src_v1" PY="")
+rm -rf "$T/home/apps"
+chk 2f '[ "$rc" = 2 ]'; chk 2f 'grep -q "PY 를 명시" "$J/gbth_132/STOPPED.txt"'; chk 2f '[ ! -e "$J/gbth_132/in" ]'; chk 2f '[ ! -s "$T/py_args.txt" ]'
+# ②g FP P1-1: 중단된 V1 부분 폴더 (in/ · out/progress.txt 만 존재 · done.txt/봉인 없음) 재실행 → RC 2 거부 · 봉인 미생성
+KEEP_HOME=1 fresh; RPART=$J/gbth_133; mkdir -p "$RPART/out"; cp -a "$R/in" "$RPART/in"; printf 'mode=v1-run\n' > "$RPART/out/progress.txt"
+rc=$(run 133 MODE=v1-run SRC="$T/src_v1")
+chk 2g '[ "$rc" = 2 ]'; chk 2g '[ ! -e "$RPART/out/v1_uma_energies.json" ]'; chk 2g '[ ! -e "$RPART/done.txt" ]'; chk 2g '[ ! -s "$T/py_args.txt" ]'
+# ②h FP P2: 잘못된 MODE + 완료된 V1 RUN_DIR → RC 2 거부 · 기존 done.txt 보존 · RUN_DIR 에 STOPPED.txt 미생성 · 심볼릭 링크 미생성
+KEEP_HOME=1 fresh; rc=$(run 134 MODE=swep SRC="$T/src_v1" RUN_DIR="$R")
+chk 2h '[ "$rc" = 2 ]'; chk 2h '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2h '[ ! -e "$R/STOPPED.txt" ]'; chk 2h '[ ! -L "$J/gbth_134" ]'; chk 2h '[ ! -s "$T/py_args.txt" ]'
 # ③ V1 입력 sha256 불일치 → RC 3 · 드라이버 안 돎
 fresh; mkv1; echo "! 바뀜" >> "$T/src_v1/03_d00p50.in"; rc=$(run 103 MODE=v1-run SRC="$T/src_v1"); R=$J/gbth_103
 chk 3 '[ "$rc" = 3 ]'; chk 3 'grep -q "sha256 불일치" "$R/STOPPED.txt"'; chk 3 'grep -q "^RC=3 " "$R/done.txt"'; chk 3 '[ ! -s "$T/py_args.txt" ]'
@@ -175,6 +197,12 @@ rc=$(run 116 MODE=sweep PLANE=toy SRC="$T/src_toy" RUN_DIR="$R10")
 chk 10b '[ "$rc" = 2 ]'; chk 10b '[ "$(cat "$R10/done.txt")" = "$d_sw" ]'; chk 10b '[ ! -e "$R10/STOPPED.txt" ]'; chk 10b '[ ! -L "$J/gbth_116" ]'
 chk 10b '[ "$(sha256sum "$R10/out/sweep_toy.json")" = "$h_sw" ]'; chk 10b '[ -s "$R10/sweep_refused_attempts.log" ] && grep -q "완료된 훑기 재개 거부" "$R10/sweep_refused_attempts.log"'
 chk 10b 'grep -q "이어 돌리지 않는다" "$J/gbth_116/STOPPED.txt"'; chk 10b '[ ! -s "$T/py_args.txt" ]'
+# ⑩c FP P2: 이미 sweep_toy.json 봉인이 있는 폴더 (done.txt RC=4 + STOPPED.txt) 에 다른 PLANE=111 로 재개 시도 → RC 2 · 기존 done.txt · STOPPED.txt · 봉인 100% 보존
+KEEP_HOME=1 fresh; cp -a "$R10" "$T/r10_sealed_fail"; printf 'RC=4 WALL_S=1\n' > "$T/r10_sealed_fail/done.txt"; printf 'STOPPED\n' > "$T/r10_sealed_fail/STOPPED.txt"
+d_sf=$(cat "$T/r10_sealed_fail/done.txt"); s_sf=$(cat "$T/r10_sealed_fail/STOPPED.txt"); h_sf=$(sha256sum "$T/r10_sealed_fail/out/sweep_toy.json")
+rc=$(run 135 MODE=sweep PLANE=111 SRC="$T/src_toy" RUN_DIR="$T/r10_sealed_fail")
+chk 10c '[ "$rc" = 2 ]'; chk 10c '[ "$(cat "$T/r10_sealed_fail/done.txt")" = "$d_sf" ]'; chk 10c '[ "$(cat "$T/r10_sealed_fail/STOPPED.txt")" = "$s_sf" ]'
+chk 10c '[ "$(sha256sum "$T/r10_sealed_fail/out/sweep_toy.json")" = "$h_sf" ]'; chk 10c '[ ! -L "$J/gbth_135" ]'; chk 10c '[ ! -s "$T/py_args.txt" ]'
 # ⑪ 후보 sha256 불일치 → RC 3
 KEEP_HOME=1 fresh; mktoy "$T/src_bad"; echo " " >> "$T/src_bad/candidates_toy.json"; rc=$(run 112 MODE=sweep PLANE=toy SRC="$T/src_bad")
 chk 11 '[ "$rc" = 3 ] && grep -q "sha256 불일치" "$J/gbth_112/STOPPED.txt"'; chk 11 '[ ! -s "$T/py_args.txt" ]'

@@ -183,14 +183,26 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         import builtins as _builtins
         import io as _io
         _CKPT_EXTS = (".pt", ".pth", ".ckpt", ".safetensors", ".bin")
+        _NON_CKPT_EXTS = (".py", ".pyc", ".pyo", ".so", ".pyd", ".dll", ".json", ".yaml", ".yml",
+                          ".toml", ".cfg", ".ini", ".txt", ".md", ".lock", ".metadata", ".csv", ".log")
+        _SYS_PREFIXES = ("/proc/", "/sys/", "/dev/", "/etc/", "/usr/")
         _orig_io_open = _io.open
         _orig_bi_open = _builtins.open
         _in_hash = [False]
         load_unit_ok, torch_load_ok, failed_loads = [], [], []
-        io_ckpt_reads, io_ckpt_writes = [], []
+        io_ckpt_reads, io_bin_reads, io_ckpt_writes, io_writes = [], [], [], []
 
         def _is_ckpt_name(path_str):
             return path_str.lower().endswith(_CKPT_EXTS)
+
+        def _is_hex_sha(val):
+            return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val)
+
+        def _is_non_ckpt_aux(rp, sfile):
+            low = sfile.lower()
+            if low.endswith(_NON_CKPT_EXTS) or "/.locks/" in rp or (os.sep + ".locks" + os.sep) in rp:
+                return True
+            return any(rp.startswith(pref) for pref in _SYS_PREFIXES)
 
         def _path_of(obj):
             p = obj if isinstance(obj, (str, os.PathLike)) else getattr(obj, "name", None)
@@ -212,33 +224,86 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             finally:
                 _in_hash[0] = False
 
-        def _looks_like_weight_payload(res):
-            if res is None or isinstance(res, (bytes, bytearray, str, int, float, bool)):
+        def _sha_stream(fh):
+            h = hashlib.sha256()
+            n_bytes = 0
+            while True:
+                chunk = fh.read(4 * 1024 * 1024)
+                if not chunk:
+                    break
+                if not isinstance(chunk, (bytes, bytearray)):
+                    return None, 0
+                h.update(chunk)
+                n_bytes += len(chunk)
+            return h.hexdigest(), n_bytes
+
+        def _looks_like_weight_payload(res, depth=0):
+            if res is None or depth > 4 or isinstance(res, (bytes, bytearray, str, int, float, bool)):
                 return False
+            t_cls = getattr(torch, "Tensor", None)
+            if isinstance(t_cls, type) and isinstance(res, t_cls):
+                return True
+            if isinstance(res, np.ndarray) and res.size > 0 and np.issubdtype(res.dtype, np.number):
+                return True
             sd_fn = getattr(res, "state_dict", None)
             if callable(sd_fn):
-                return True
-            t_cls = getattr(torch, "Tensor", None)
-            is_t = (lambda x: isinstance(x, t_cls)) if isinstance(t_cls, type) else (lambda x: False)
-            if isinstance(res, dict):
-                if any(k in res for k in ("state_dict", "model_state_dict", "ema_state_dict", "model", "tasks_config", "backbone")):
+                try:
+                    sd_ = sd_fn()
+                except Exception:  # noqa: BLE001
+                    sd_ = None
+                if isinstance(sd_, dict) and len(sd_) > 0 and _looks_like_weight_payload(sd_, depth + 1):
                     return True
+            if isinstance(res, dict):
                 for v in res.values():
-                    if is_t(v):
+                    if _looks_like_weight_payload(v, depth + 1):
                         return True
-                    if isinstance(v, dict) and any(is_t(vv) for vv in v.values()):
+            elif isinstance(res, (list, tuple)):
+                for v in res[:32]:
+                    if _looks_like_weight_payload(v, depth + 1):
                         return True
             return False
 
-        def _result_bound_to_predictor(res, roots):
-            if res is None:
-                return False
-            is_bytes = isinstance(res, (bytes, bytearray)) and len(res) > 0
+        def _collect_root_bytes_shas(roots):
+            shas = []
             seen = set()
             stack = [(r, 0) for r in roots if r is not None]
             while stack:
                 cur, depth = stack.pop()
-                if cur is res or (is_bytes and isinstance(cur, (bytes, bytearray)) and cur == res):
+                if isinstance(cur, (bytes, bytearray)) and len(cur) > 0:
+                    h_ = hashlib.sha256(cur).hexdigest()
+                    if h_ not in shas:
+                        shas.append(h_)
+                    continue
+                oid = id(cur)
+                if oid in seen or depth >= 4:
+                    continue
+                seen.add(oid)
+                if isinstance(cur, dict):
+                    for v in cur.values():
+                        stack.append((v, depth + 1))
+                elif isinstance(cur, (list, tuple, set)):
+                    for v in cur:
+                        stack.append((v, depth + 1))
+                else:
+                    d_ = getattr(cur, "__dict__", None)
+                    if isinstance(d_, dict):
+                        for v in d_.values():
+                            stack.append((v, depth + 1))
+            return shas
+
+        def _bytes_bound_to_predictor(res, roots):
+            if not isinstance(res, (bytes, bytearray)) or len(res) == 0:
+                return False
+            return hashlib.sha256(res).hexdigest() in _collect_root_bytes_shas(roots)
+
+        def _obj_in_roots(res, roots):
+            if res is None:
+                return False
+            seen = set()
+            stack = [(r, 0) for r in roots if r is not None]
+            while stack:
+                cur, depth = stack.pop()
+                if cur is res:
                     return True
                 oid = id(cur)
                 if oid in seen or depth >= 4:
@@ -261,17 +326,25 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             def _open_wrap(file, *args, **kwargs):
                 if not _in_hash[0] and isinstance(file, (str, os.PathLike)):
                     sfile = os.fspath(file)
-                    if isinstance(sfile, str) and sfile and _is_ckpt_name(sfile):
+                    if isinstance(sfile, str) and sfile:
                         rp = os.path.realpath(sfile)
                         mode = args[0] if args else kwargs.get("mode", "r")
                         mode_s = mode if isinstance(mode, str) else "r"
                         if any(ch in mode_s for ch in ("w", "a", "x", "+")):
-                            if rp not in io_ckpt_writes:
+                            if rp not in io_writes:
+                                io_writes.append(rp)
+                            if _is_ckpt_name(sfile) and rp not in io_ckpt_writes:
                                 io_ckpt_writes.append(rp)
                         elif os.path.isfile(rp):
-                            io_ckpt_reads.append({"path": rp, "sha256": _sha_direct(rp)})
+                            if _is_ckpt_name(sfile):
+                                io_ckpt_reads.append({"path": rp, "sha256": _sha_direct(rp)})
+                            elif "b" in mode_s and not _is_non_ckpt_aux(rp, sfile):
+                                io_bin_reads.append({"path": rp, "sha256": _sha_direct(rp)})
                 return orig_open(file, *args, **kwargs)
             return _open_wrap
+
+        class _HashedBytesIO(_io.BytesIO):
+            pass
 
         patched = []
         mlip_mod = None
@@ -289,23 +362,118 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             if callable(orig_fn) and not any(m is mod and a == attr for m, a, _ in patched):
                 def _make_wrap(fn_, bkt_, kws_, tag_):
                     def _wrap(*args, **kwargs):
-                        cand = args[0] if args else next((kwargs[k] for k in kws_ if k in kwargs), None)
+                        is_kw = False
+                        kw_key = None
+                        if args:
+                            cand = args[0]
+                        else:
+                            cand = None
+                            for k in kws_:
+                                if k in kwargs:
+                                    cand = kwargs[k]
+                                    is_kw = True
+                                    kw_key = k
+                                    break
                         rp = _path_of(cand)
-                        pre_sha = _sha_direct(rp) if (rp and os.path.isfile(rp)) else None
+                        is_stream = (cand is not None) and (not isinstance(cand, (str, os.PathLike))) and callable(getattr(cand, "read", None))
+                        call_args, call_kwargs = args, kwargs
+                        consumed_sha = None
+                        pre_sha = None
+                        st_pre = None
+                        fd_stat = None
+                        tampered_pre = False
+                        pos0 = None
+                        used_copy = False
+                        if is_stream:
+                            can_seek = callable(getattr(cand, "seek", None)) and callable(getattr(cand, "tell", None))
+                            if can_seek and hasattr(cand, "seekable"):
+                                try:
+                                    can_seek = bool(cand.seekable())
+                                except Exception:  # noqa: BLE001
+                                    can_seek = False
+                            if can_seek:
+                                pos0 = cand.tell()
+                                consumed_sha, _ = _sha_stream(cand)
+                                cand.seek(pos0)
+                                if callable(getattr(cand, "fileno", None)):
+                                    try:
+                                        fd_stat = os.fstat(cand.fileno())
+                                    except (OSError, ValueError, _io.UnsupportedOperation):
+                                        fd_stat = None
+                            else:
+                                raw_buf = cand.read()
+                                if isinstance(raw_buf, (bytes, bytearray)):
+                                    consumed_sha = hashlib.sha256(raw_buf).hexdigest()
+                                    buf_stream = _HashedBytesIO(bytes(raw_buf))
+                                    cname = getattr(cand, "name", None)
+                                    if cname is not None:
+                                        buf_stream.name = cname
+                                    used_copy = True
+                                    if is_kw:
+                                        call_kwargs = dict(kwargs)
+                                        call_kwargs[kw_key] = buf_stream
+                                    elif args:
+                                        call_args = (buf_stream,) + args[1:]
+                            disk_pre = _sha_direct(rp) if (rp and os.path.isfile(rp)) else None
+                            rp_stat = os.stat(rp) if (rp and os.path.isfile(rp)) else None
+                            inode_bad = (fd_stat is not None and rp_stat is not None
+                                         and (fd_stat.st_ino != rp_stat.st_ino or fd_stat.st_dev != rp_stat.st_dev))
+                            tampered_pre = (
+                                (consumed_sha is None)
+                                or (pos0 is not None and pos0 != 0)
+                                or (rp is None)
+                                or (disk_pre is None)
+                                or (disk_pre != consumed_sha)
+                                or inode_bad
+                            )
+                            pre_sha = consumed_sha
+                        else:
+                            if rp and os.path.isfile(rp):
+                                st_pre = os.stat(rp)
+                                pre_sha = _sha_direct(rp)
+                                consumed_sha = pre_sha
+                            else:
+                                tampered_pre = True
                         try:
-                            res = fn_(*args, **kwargs)
+                            res = fn_(*call_args, **call_kwargs)
                         except Exception as exc:  # noqa: BLE001
                             failed_loads.append({"kind": tag_, "path": rp, "error": type(exc).__name__})
                             raise
-                        if rp and pre_sha is not None:
-                            post_sha = _sha_direct(rp) if os.path.isfile(rp) else None
-                            bkt_.append({
-                                "path": rp,
-                                "sha256_before": pre_sha,
-                                "sha256_after": post_sha,
-                                "tampered": post_sha != pre_sha,
-                                "result": res,
-                            })
+                        rp_after = _path_of(cand)
+                        post_sha = _sha_direct(rp_after) if (rp_after and os.path.isfile(rp_after)) else None
+                        st_post = os.stat(rp_after) if (rp_after and os.path.isfile(rp_after)) else None
+                        stream_post_bad = False
+                        if is_stream and not used_copy and pos0 is not None and not getattr(cand, "closed", False):
+                            try:
+                                pos1 = cand.tell()
+                                cand.seek(pos0)
+                                s_after, _ = _sha_stream(cand)
+                                cand.seek(pos1)
+                                if s_after != consumed_sha:
+                                    stream_post_bad = True
+                            except Exception:  # noqa: BLE001
+                                stream_post_bad = True
+                        inode_after_bad = (
+                            (st_pre is not None and (st_post is None or st_pre.st_ino != st_post.st_ino or st_pre.st_dev != st_post.st_dev))
+                            or (fd_stat is not None and (st_post is None or fd_stat.st_ino != st_post.st_ino or fd_stat.st_dev != st_post.st_dev))
+                        )
+                        tampered = (
+                            tampered_pre
+                            or stream_post_bad
+                            or inode_after_bad
+                            or (rp_after != rp)
+                            or (consumed_sha is None)
+                            or (post_sha != consumed_sha)
+                        )
+                        bkt_.append({
+                            "path": rp,
+                            "consumed_sha256": consumed_sha,
+                            "sha256_before": pre_sha,
+                            "sha256_after": post_sha,
+                            "tampered": bool(tampered),
+                            "is_stream": bool(is_stream),
+                            "result": res,
+                        })
                         return res
                     return _wrap
                 setattr(mod, attr, _make_wrap(orig_fn, bucket, kw_keys, attr))
@@ -337,45 +505,77 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                         if sv not in attr_bad:
                             attr_bad.append(sv)
         for rec in torch_load_ok:
-            rec["bound"] = _looks_like_weight_payload(rec["result"]) or _result_bound_to_predictor(rec["result"], roots)
+            rec["bound"] = _looks_like_weight_payload(rec["result"]) or _bytes_bound_to_predictor(rec["result"], roots)
             rec.pop("result", None)
         for rec in load_unit_ok:
+            rec["bound"] = _obj_in_roots(rec["result"], roots) or _looks_like_weight_payload(rec["result"])
             rec.pop("result", None)
-        unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok))
-        torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok))
+        unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok if r.get("path")))
+        torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok if r.get("path")))
         io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))
-        all_proven = list(dict.fromkeys(unit_paths + torch_paths + attr_paths))
+        unit_bound = [r for r in load_unit_ok if r.get("bound") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))]
+        torch_bound = [r for r in torch_load_ok if r.get("bound") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))]
+        root_byte_shas = _collect_root_bytes_shas(roots)
+        io_bound = []
+        if not load_unit_ok and not torch_load_ok and not failed_loads and len(attr_paths) == 1 and len(root_byte_shas) >= 1:
+            c_attr = attr_paths[0]
+            matched_reads = [r for r in (io_ckpt_reads + io_bin_reads) if r["path"] == c_attr]
+            if matched_reads:
+                r_shas = {r["sha256"] for r in matched_reads}
+                if len(r_shas) == 1:
+                    r0_sha = next(iter(r_shas))
+                    if set(root_byte_shas) == {r0_sha}:
+                        io_bound.append({"path": c_attr, "consumed_sha256": r0_sha, "bound": True, "tampered": False})
+        verified_loads = unit_bound + torch_bound + io_bound
+        verified_paths = list(dict.fromkeys(r["path"] for r in verified_loads))
+        all_proven = list(dict.fromkeys(verified_paths + unit_paths + torch_paths + attr_paths))
         conflicts = []
-        if any(r["tampered"] for r in load_unit_ok + torch_load_ok):
-            conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀜")
+        if any(r.get("tampered") for r in load_unit_ok + torch_load_ok):
+            conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀌었거나 열린 핸들과 경로가 불일치")
+        if any(r.get("path") is None for r in load_unit_ok + torch_load_ok):
+            conflicts.append("디스크 경로가 없는 스트림에서 체크포인트가 로드됨")
         if attr_bad:
             conflicts.append(f"계산기 속성이 실존하지 않는 체크포인트 경로를 가리킴 ({attr_bad[0]})")
         if len(unit_paths) > 1:
             conflicts.append(f"load_predict_unit 이 여러 파일 ({len(unit_paths)} 개) 을 읽음")
         if len(torch_paths) > 1:
             conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함")
-        if torch_load_ok and not load_unit_ok and not any(r.get("bound") for r in torch_load_ok):
+        if load_unit_ok and not unit_bound:
+            conflicts.append("load_predict_unit 결과가 반환된 예측기에 결속되지 않음")
+        if torch_load_ok and not load_unit_ok and not torch_bound:
             conflicts.append("torch.load 가 모델 가중치/예측기에 결속되지 않은 보조 파일만 읽음")
-        if len(all_proven) == 0:
-            conflicts.append("모델 로딩에 성공한 단일 체크포인트 파일 출처가 없음")
-        elif len(all_proven) > 1:
+        if len(verified_loads) == 0:
+            if failed_loads:
+                conflicts.append("체크포인트 로드 실패 후 성공한 가중치 로드 없음 (메모리 폴백/속성 단독 거부)")
+            else:
+                conflicts.append("성공한 가중치 체크포인트 로드 0건 (경로 속성 단독은 결박 근거가 될 수 없음)")
+        if len(all_proven) > 1:
             conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
         disk_sha = None
-        if len(all_proven) == 1:
-            c0 = all_proven[0]
+        verified_kind = ("load_predict_unit" if unit_bound else ("torch_load" if torch_bound else ("io_read_bound" if io_bound else None)))
+        if len(verified_paths) == 1 and len(all_proven) == 1:
+            c0 = verified_paths[0]
+            if any(f.get("path") and f["path"] != c0 for f in failed_loads):
+                conflicts.append("실패한 로드 경로가 성공 로드 경로와 다름")
+            if failed_loads and not (unit_bound or torch_bound):
+                conflicts.append("로더 호출 실패 후 성공한 로더 호출이 없음")
             if any(p != c0 for p in io_read_paths):
                 conflicts.append("모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림")
-            if c0 in io_ckpt_writes:
+            if verified_kind == "io_read_bound" and any(r["path"] != c0 for r in io_bin_reads):
+                conflicts.append("모델 로딩 중 다른 바이너리 파일이 함께 열림")
+            if c0 in io_writes or c0 in io_ckpt_writes:
                 conflicts.append("모델 로딩 중 체크포인트 파일이 덮어씌워짐")
             if not os.path.isfile(c0):
                 conflicts.append("로드한 체크포인트 파일이 반환 시점에 존재하지 않음")
             else:
                 disk_sha = _sha_direct(c0)
-                if any(r["sha256_before"] != disk_sha or r["sha256_after"] != disk_sha for r in load_unit_ok + torch_load_ok):
+                if any(r["consumed_sha256"] != disk_sha for r in verified_loads):
+                    conflicts.append("소비한 체크포인트 바이트 SHA-256 이 반환 시점 디스크 파일과 불일치")
+                if any(r.get("sha256_before") != disk_sha or r.get("sha256_after") != disk_sha for r in load_unit_ok + torch_load_ok):
                     conflicts.append("실제 읽은 체크포인트 바이트 SHA-256 이 반환 시점 디스크 파일과 불일치")
-                if any(r["path"] == c0 and r["sha256"] != disk_sha for r in io_ckpt_reads):
+                if any(r["path"] == c0 and r["sha256"] != disk_sha for r in io_ckpt_reads + io_bin_reads):
                     conflicts.append("체크포인트 파일이 읽기 시점과 반환 시점 사이에 바뀜")
-        proven = [all_proven[0]] if (not conflicts and len(all_proven) == 1 and disk_sha is not None) else []
+        proven = [verified_paths[0]] if (not conflicts and len(verified_paths) == 1 and len(all_proven) == 1 and disk_sha is not None) else []
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
                      "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
                      "loaded_checkpoint_paths": proven if proven else all_proven,
@@ -384,6 +584,8 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                      "loaded_checkpoint_conflicts": conflicts,
                      "loaded_checkpoint_evidence": {"load_unit": unit_paths, "torch_load": torch_paths, "attr": attr_paths,
                                                     "io_ckpt_reads": io_read_paths, "failed_loads": len(failed_loads),
+                                                    "successful_loads": len(verified_loads) if len(proven) == 1 else 0,
+                                                    "verified_load_kind": verified_kind if len(proven) == 1 else None,
                                                     "verified_read_sha256": disk_sha if len(proven) == 1 else None}})
         if len(proven) == 1:
             c0 = proven[0]
@@ -1126,9 +1328,11 @@ def _selftest():
         def _probe_uma_loader(mode):
             ld = os.path.join(T, f"uma_ld_{mode}")
             os.makedirs(ld, exist_ok=True)
-            fa, fb = os.path.join(ld, "a.pt"), os.path.join(ld, "b.pt")
+            fa = os.path.join(ld, "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_ok") else "a.pt")
+            fb = os.path.join(ld, "b.pt")
             open(fa, "wb").write(b"primary-weights-bytes")
             open(fb, "wb").write(b"other-aux-bytes")
+            cached_a = open(fa, "rb").read()
             mods = {n_: _types.ModuleType(n_) for n_ in ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip",
                                                           "fairchem.core.calculate", "fairchem.core.calculate.ase_calculator", "torch")}
             for n_ in mods:
@@ -1139,9 +1343,19 @@ def _selftest():
             mods["torch"].__version__ = "test"
             mods["torch"].version = _types.SimpleNamespace(cuda=None)
             def _tload(fp_):
-                if mode == "failed":
+                if mode in ("failed", "failed_fallback_attr"):
+                    if hasattr(fp_, "read"):
+                        fp_.read()
+                    else:
+                        open(fp_, "rb").read()
                     raise ValueError("load failed")
-                return open(fp_, "rb").read()
+                if mode == "config_only":
+                    open(fp_, "rb").read()
+                    return {"tasks_config": {"type": "auxiliary metadata only"}}
+                if mode == "tensor_dict":
+                    open(fp_, "rb").read()
+                    return {"ema_state_dict": {"w": np.ones((2, 2), dtype=np.float32)}}
+                return fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
             mods["torch"].load = _tload
             def _gpu(name, **kw):
                 if mode == "failed":
@@ -1150,6 +1364,33 @@ def _selftest():
                     except ValueError:
                         pass
                     return _types.SimpleNamespace(weights=open(fa, "rb").read())
+                if mode == "failed_fallback_attr":
+                    try:
+                        mods["torch"].load(fb)
+                    except ValueError:
+                        pass
+                    return _types.SimpleNamespace(weights=cached_a, checkpoint_path=fb)
+                if mode == "attr_no_read":
+                    return _types.SimpleNamespace(weights=cached_a, checkpoint_path=fa)
+                if mode == "config_only":
+                    mods["torch"].load(fb)
+                    return _types.SimpleNamespace(weights=cached_a)
+                if mode == "wrong_attr_blob":
+                    return _types.SimpleNamespace(weights=open(fa, "rb").read(), checkpoint_path=fb)
+                if mode == "blob_replace":
+                    with open(fa, "rb") as oldfd:
+                        os.replace(fb, fa)
+                        w_ = mods["torch"].load(oldfd)
+                    return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
+                if mode == "stream_ok":
+                    with open(fa, "rb") as fd_:
+                        w_ = mods["torch"].load(fd_)
+                    return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
+                if mode == "tracked_read":
+                    return _types.SimpleNamespace(weights=open(fa, "rb").read(), checkpoint_path=fa)
+                if mode == "tensor_dict":
+                    mods["torch"].load(fa)
+                    return _types.SimpleNamespace(checkpoint_path=fa)
                 if mode == "aux":
                     mods["torch"].load(fb)
                     return _types.SimpleNamespace(weights=open(fa, "rb").read())
@@ -1168,14 +1409,19 @@ def _selftest():
                 _, inf_ = make_calc("uma", "cpu", "none")
             return inf_, _sha(fa)
 
-        inf_ok, sha_a = _probe_uma_loader("agree")
-        ck("FM P0-1 make_calc UMA 단일 일치 로드 → loaded_calc · 실제 바이트 sha256 일치 · 충돌 0",
-           inf_ok["loaded_checkpoint_conflicts"] == [] and inf_ok["loaded_checkpoint_sha256"] == sha_a
-           and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", inf_ok)
-        for bad_m in ("contradict", "aux", "failed", "replaced"):
+        for ok_m in ("agree", "tracked_read", "stream_ok", "tensor_dict"):
+            inf_ok, sha_a = _probe_uma_loader(ok_m)
+            ev_ok = inf_ok["loaded_checkpoint_evidence"]
+            ck(f"FM/FP P0-1 make_calc UMA ({ok_m}) 단일 일치 로드 → loaded_calc · successful_loads>=1 · 충돌 0",
+               inf_ok["loaded_checkpoint_conflicts"] == [] and inf_ok["loaded_checkpoint_sha256"] == sha_a
+               and ev_ok["successful_loads"] >= 1 and ev_ok["verified_read_sha256"] == sha_a
+               and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", inf_ok)
+        for bad_m in ("contradict", "aux", "failed", "replaced", "failed_fallback_attr", "attr_no_read", "config_only", "wrong_attr_blob", "blob_replace"):
             inf_b, _ = _probe_uma_loader(bad_m)
-            ck(f"⛔음성 FM P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None",
-               bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None, inf_b.get("loaded_checkpoint_conflicts"))
+            ev_b = inf_b["loaded_checkpoint_evidence"]
+            ck(f"⛔음성 FM/FP P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None · successful_loads=0",
+               bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None and ev_b["successful_loads"] == 0,
+               inf_b.get("loaded_checkpoint_conflicts"))
     print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 
