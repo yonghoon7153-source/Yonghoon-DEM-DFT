@@ -1,13 +1,13 @@
 ---
 title: "FJ 처분표 — DEM 요청문 03 θ 개정 2·3 FG 2차 재확인 (Codex FJ NO-GO · 07ba98dae) 대조 및 최소 수정 계획"
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [review, wad, dem, grain-boundary, lpscl, uma, theta, estimand-card, reconcile, letter]
 letter: FJ
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-11 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 재현 일치 · FI 회신 확인 후 병렬 수정)
+status: R2 수정 완료 · FI+FJ 합동 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 290ed5d8e · 재확인 프롬프트 FM 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -41,5 +41,9 @@ evidenceScope: multi-source-primary
 | **⑧ 감시기 보류된 두꺼운 셀을 ‘주 셀’로 표시** (`gb_theta_uma.py:1672,1713`, `watch_gb_theta_uma_ibb.sh:191`) | **P1** | **watcher** | **재현됨** (`fj_operations.json`: `v3_ready=false, main_cell=null` 기록을 ‘두꺼운 셀이 주 셀’로 표시) | 감시기가 현재 봉인의 입계별 `v3_ready` · `main_cell` 을 읽어 `ready=true` 인 주 셀만 표시(보류 시 보류 표기) |
 | **⑨ 운영·문서 P2 셋 + P3 하나** (`run_gb_theta_uma_ibb.sbatch:39`, `gb_theta_uma.py:1670,1921,1963`, 카드 L188/223) | **P2/P3** | **V1/전체** | **재현됨** (`fj_operations.json`: `RUN_DIR==JOBDIR` 시 거부 표지 덮어씀 · 보류 시 옛 `*_main_bound.json` 잔존 · 카드 V3b SCF R1 1회 대 코드 중단 불일치) | ① `RUN_DIR==JOBDIR` 거부 시 기존 `done.txt`/`STOPPED.txt` 불변(별도 시도 로그만) ② 보류 시 기존 `*_main_bound.json` 정리·봉인 SHA 소비 검증 ③ 카드에 V3b SCF R1 중단·사용자 확인 정책 사전 비준 정합(1저자 확인) ④ (P3) 원자 위치 2표 형식 블록 구분 |
 
-## 2. 다음 순서
-- `FI` (FF-r2) 회신 확인 및 V3b SCF R1 카드 정합(중단·사용자 확인) 확인 뒤, `FH` · `FI` · `FJ` 남은 결함을 병렬로 수정·재검증한다.
+## 2. R2 수정 완료 및 교차 검증 결과 (2026-12-13 · `290ed5d8e`)
+
+- **수정 커밋**: `290ed5d8e` (허용 7파일: `gb_csl_bicrystal.py` `19eb63ae…` · `gb_theta_uma.py` `d431bbdf…` · `relax_uma_d3.py` `d16e6918…` · `run_gb_theta_uma_ibb.sbatch` `c566fa77…` · `test_run_gb_theta_uma_ibb.sh` `574a039f…` · `watch_gb_theta_uma_ibb.sh` `13e720e2…` · θ 카드 `bb4877e2…` `FJ_V3b_SCF_R1_정합`).
+- **자가시험 · 변이 (FI `b0e9377cf` 합본 상태)**: `gb_csl_bicrystal` **142/142** (신규 변이 **3/3 빨강**) · `gb_theta_uma` **266/266** (신규+갱신 변이 **25/25 빨강** · 전체 140 AST 유효) · `relax_uma_d3` **51/51** · `test_run_gb_theta_uma_ibb` **107/107** (**22/22 빨강**) · `watch_gb_theta_uma_ibb` **109/109** (**22/22 빨강**).
+- **구조 정본 & Codex 반례 재실행**: `gb_csl_bicrystal counts` 3/3 CSV 바이트 일치 · **`fj_fresh_planes` 5/5 실제 면 원문 그대로 전원 PASS** (`preflight_rc=0`, `refused_dipole_boolean=false`) · `fj_v1_probes` · `fj_sweep_probes` · `fj_coupling` · `fj_operations` 기존 결함 전원 차단 · FI `run_gb_relax_ibb.sbatch` 6키 영수증 및 `V3B_RUNTIME_SHA256` (`de3a046e…`) 교차 정합 확인.
+- **다음 순서**: Codex 3차 좁은 재확인 프롬프트 **`FM`** (`kb/reviews/codex_FM_prompt_dem03_gb_theta_amend2_tools_r3_2026_12_13.md`) 병렬 발송 → V1 단독 GO 시 `ibb` GPU 1장으로 즉시 기동 가능.

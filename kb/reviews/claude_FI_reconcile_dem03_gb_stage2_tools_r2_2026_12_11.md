@@ -1,13 +1,13 @@
 ---
 title: "FI 처분표 — DEM 요청문 03 2단계 Σ1 이완 FF 2차 재확인 (Codex FI NO-GO · 07ba98dae) 대조 및 최소 수정 계획"
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [review, wad, dem, grain-boundary, lpscl, qe, estimand-card, reconcile, letter]
 letter: FI
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-11 (⚑ 일요일 Claude 재검 · FH/FI/FJ 3건 병렬 수정 착수)
+status: R2 수정 완료 · FI+FJ 합동 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 b0e9377cf / 합본 290ed5d8e · 재확인 프롬프트 FL 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -36,3 +36,11 @@ evidenceScope: multi-source-primary
 | **⑤ 최종 `open` 전기장 보정 줄 누락 시 이전 스텝 승계 + CSV `dipfield` 병기** (`gb_rigid_separation.py:1799,2229`) | **P1** | R5 쌍극자 보정 값을 마지막 이온 스텝 세그먼트에만 결속(누락 시 보류) + 요약 CSV 에 강체(`dipfield=false`)·이완(`dipfield=true`) 설정 열 병기 |
 | **⑥ 감시기 `r0_probe.txt` STEP 누락·GPU 불일치 + 본 계산 `rc=7`/영수증 누락 표시** (`watch_qe_chain_ibb.sh:159,194`) | **P1** | `SHA256SUMS` 의 기대 `[0-9][0-9]_*.in` 태그 집합 및 각 STEP `NGPU` 와 끝줄 일치 검사 추가 + 본 계산 감시에서 `STOPPED.txt`·`done.txt != RC=0`·영수증 누락 시 완주/통과 표시 보류 |
 | **⑦ 운영 P2 둘 (부모 복사 재시도 이력 · §19 블록 오류 종료코드 0)** (`gb_rigid_separation.py:1290`, 허브 §19:481) | **P2** | 부모 입력 해시 기반 이력 점검 보강(복사 부모 우회 차단) + §19 제출 블록 오류 안내 뒤 `false`/비-0 종료 반환 |
+
+## 2. R2 수정 완료 및 교차 검증 결과 (2026-12-13 · `b0e9377cf` · 합본 기준 `290ed5d8e`)
+
+- **수정 커밋**: `b0e9377cf` (허용 8파일: `gb_rigid_separation.py` `fe0321b5…` · `gb_relax_mutations.py` `2610b087…` · `run_gb_relax_ibb.sbatch` `6d2a1ab8…` · `test_run_gb_relax_ibb.sh` `053aa981…` · `watch_qe_chain_ibb.sh` `2f7ef4bf…` · `test_stage2_gbrlx010_block.sh` `4ec46767…` · 신규 `test_stage2_gbrlx111_110_block.sh` `0b07699e…` · 허브 §19 `4c4e7dff…`).
+- **원본 보존**: `db/inputs/dem_req03_gb_relax_2026_12_08/*` 무변경 · 1단계 마감 `010` 3파일 바이트 일치(`0338d846` · `d278598d` · `f2b41d1f`) · R0 4건 `r0-fill` 6파일 바이트 일치 · 가동 중 `402147` 무변경.
+- **자가시험 · 변이**: `gb_rigid_separation` **56/56 · 183/183 · 185/185** · `gb_relax_mutations` **36/36** (신규 FI 변이 **24/24 빨강**) · `test_run_gb_relax_ibb` **151/151** · `watch_qe_chain_ibb` **153/153** · `test_run_gb_sep_ibb` **36/36** · 블록 시험 `r0p` **17/17 (6/6 빨강)** · `010` **27/27 (12/12 빨강)** · `111/110` **32/32 (22/22 빨강)**.
+- **Codex 반례 & FI+FJ 교차 검증**: `fi_reader` · `fi_shell_checks` 기존 결함 전원 차단(`false` 전환 · `rc=3` 대기 중 입력/PP 교체 차단) · 합본 `290ed5d8e` 에서 FJ `gb_theta_uma` **266/266** 및 6키 영수증 규격 + `qe_gpu_runtime.sh` SHA(`de3a046e…`) 완전 정합.
+- **다음 순서**: Codex 3차 좁은 재확인 프롬프트 **`FL`** (`kb/reviews/codex_FL_prompt_dem03_gb_stage2_tools_r3_2026_12_13.md`) 병렬 발송 → GO 수령 후 `402147` 완료 판독 및 `111`/`110` 제출.

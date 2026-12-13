@@ -1,7 +1,7 @@
 ---
 title: "agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비)"
 date: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-13
 tags: [handoff, agy, dem, grain-boundary, theta, k1, ibb, kgy, review, evacuation]
 status: 진행
 confidence: medium
@@ -285,8 +285,19 @@ evidenceScope: multi-source-primary
   - 사용자 지시(*'같이 하돼 지금 토큰 2% 남아서 중간중간하면서 안 끊기게 bundle 등 잘 남겨두면서 해봐'*): `FH` · `FI` · `FJ` 3건 병렬 수정 진행 + 커밋마다 `origin/agy/evac-2026-12-09` 즉시 push 및 로컬 `git bundle` 체크포인트 갱신.
 
 - **12-11 16:29 KST (`429` 쿼터 소진 대응 — R2 병렬 수정 WIP 3건 구출 · 원격 패치 보관 · 휴대용 번들/ZIP 마감)**:
-  - 병렬 R2 수정 워커 3곳(`/tmp/wt_r2_fh` · `/tmp/wt_r2_fi` · `/tmp/wt_r2_fj`)이 12–15분 작업 후 `429 RESOURCE_EXHAUSTED` 로 중단됨. 작성된 코드 전원 손실 없이 로컬 WIP 브랜치(`e4efca297` · `dba508ce1` · `74ee76154`) 및 원격 패치 폴더 `kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/` (`fh`/`fi`/`fj_wip_from_0ac182579.patch` + `README.md`) 에 구출·push 완료 (`tools/` 는 `0ac182579` 검증 통과 상태 그대로 유지).
-  - FH WIP 는 P0 4건 전부 구현·자가시험 통과(`li2s_screen` 112/112 · `build_neb_inputs` 136/136), FI WIP 는 `gb_rigid_separation.py` +508줄, FJ WIP 는 V1 P0-1 체크포인트 결속 및 `RUN_DIR==JOBDIR` 표지 보존까지 완료됨 — 상세 남은 목록은 `kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/README.md` 참조.
+  - 병렬 R2 수정 워커 3곳(`/tmp/wt_r2_fh` · `/tmp/wt_r2_fi` · `/tmp/wt_r2_fj`)이 12–15분 작업 후 `429 RESOURCE_EXHAUSTED` 로 중단됨. 작성된 코드 전원 손실 없이 로컬 WIP 브랜치(`e4efca297` · `dba508ce1` · `74ee76154`) 및 원격 패치 폴더 `r2_wip_patches_2026_12_11/ (커밋 `1e9e7f277` 보존 · 12-13 삭제)` (`fh`/`fi`/`fj_wip_from_0ac182579.patch` + `README.md`) 에 구출·push 완료 (`tools/` 는 `0ac182579` 검증 통과 상태 그대로 유지).
+  - FH WIP 는 P0 4건 전부 구현·자가시험 통과(`li2s_screen` 112/112 · `build_neb_inputs` 136/136), FI WIP 는 `gb_rigid_separation.py` +508줄, FJ WIP 는 V1 P0-1 체크포인트 결속 및 `RUN_DIR==JOBDIR` 표지 보존까지 완료됨 — 상세 남은 목록은 `r2_wip_patches_2026_12_11/README.md (커밋 `1e9e7f277` 보존 · 12-13 병합 완료로 삭제)` 참조.
+
+- **12-13 10:51–11:00 KST (원격 3대 watch 실측 갱신 — 일요일 재개)**:
+  - **`kgy` (12-13 10:51 KST):** `K1 α(T)` 블록 ② `tmux k1_q` **RUNNING · 12/14 완료** (`바깥 6/6 · C3 담금질 · C3 2/2 · C4 · C5 · C6 담금질` 완료 · 현재 **`C6 0/2`**, `c6_c6_T253.15` `prod 113.8 ps` · `T 248 K` · GPU `19.0/24 GB` · 누적 **`137.20 / 450 GPU-h`** · 장부 53행).
+  - **`gabia` (12-13 10:52 & 11:00 KST):** `bsite_s2` **RUNNING** (`Li₂S` + `Li₃PS₄` 3다형 완료 · **`r1_BMP_04_OB`** BFGS 124 수렴 1 · **`r2_BMLi_01_OB`** BFGS 132 수렴 1 12-12 18:56 완료 · **`r3_BMP_00_OB`** BFGS 12 · SCF 745 진행 중 · `36,248 MiB · 100%` · `b2o3_chain` 대기). 사용자 요청으로 `r1`/`r2` 읽기 전용 잠정 중간 확인 수행 (`r1` `P=-0.41`, `r2` `P=-0.54 GPa` 모두 `|P| ≤ 2 GPa` · 잠정 `D=+0.0152 eV/B`, 압력 어림 `+0.0197~+0.0468 eV/B` — `±0.10 eV/B` 문턱 안 · `r3` 결과로 최종 판정 · 추후 2단계 `b2o3_site_dft.py read_relax` 도구 구축 시 이 12-13 중간 열람 사실 투명 기록 필요).
+  - **`ibb` (12-13 10:58 KST):** `gbrlx010` **JOBID `402147` RUNNING** (`3-15:02:50 / 6-00:00:00` · `gpu03` · **`01_gb_relax` 수렴 완료** · **`02_open_relax` BFGS 4 · SCF 5** · `dipfield` 가동 · GPU 최대 `21.5 / 24 GB` ≤ 23 GB R0 문턱 · 3/5장 사용 중 · CPU `404755` 완료/퇴장).
+- **12-13 11:55 KST (`FH` · `FI` · `FJ` R2 병렬 수정 완료 · FI+FJ 합동 교차 검증 통과 · WIP 패치 정리 · 3차 Codex 병렬 프롬프트 `FK` · `FL` · `FM` 작성)**:
+  - **FH (`ca18bd181` · 5파일)**: `li2s_screen.py` · `li2s_doping_mutations.py` · `build_neb_inputs.py` · 카드 · `manifest.json` (`extract_gap.py` `30d0933b…` 원본 보존) · selftest 40/120/34/137/45/18 · FH 변이 42/42 빨강 · FH 5스크립트 & FE 12/12 전부 차단/통과.
+  - **FI (`b0e9377cf` · 8파일)**: `gb_rigid_separation.py` · `gb_relax_mutations.py` · `run_gb_relax_ibb.sbatch` · `test_run_gb_relax_ibb.sh` · `watch_qe_chain_ibb.sh` · `test_stage2_gbrlx010_block.sh` · 신규 `test_stage2_gbrlx111_110_block.sh` · 허브 §19 · selftest 56/183/185 · 36 · 151 · 153 · 36 · 블록 17(6)/27(12)/32(22) · FI 변이 24/24 빨강 · 1단계 마감 `010` 3/3 및 R0 `r0-fill` 6/6 바이트 일치 · `fi_reader`/`fi_shell` 결함 전원 차단.
+  - **FJ (`290ed5d8e` = `CODE_COMMIT_R3` · 7파일)**: `gb_csl_bicrystal.py` · `gb_theta_uma.py` · `relax_uma_d3.py` · `run_gb_theta_uma_ibb.sbatch` · `test_run_gb_theta_uma_ibb.sh` · `watch_gb_theta_uma_ibb.sh` · θ 카드 (`FJ_V3b_SCF_R1_정합`) · 합동 selftest 142/266/51/107(22)/109(22) · FJ 변이 25/25 + 3/3 빨강 · `counts` CSV 3/3 바이트 일치 · **`fj_fresh_planes` 5/5 실제 면 원문 그대로 PASS** · FI 6키 영수증/`V3B_RUNTIME_SHA256` 교차 정합.
+  - 임시 worktree(`/tmp/wt_r2_{fh,fi,fj}`), 임시 브랜치, 대체된 `r2_wip_patches_2026_12_11/ (커밋 `1e9e7f277` 보존 · 12-13 삭제)` 정리 완료.
+  - 병렬 Codex 3차 재확인 프롬프트 작성 (`CODE_COMMIT_R3 = 290ed5d8e` 기준): **`FK`** (`kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md`) · **`FL`** (`kb/reviews/codex_FL_prompt_dem03_gb_stage2_tools_r3_2026_12_13.md`) · **`FM`** (`kb/reviews/codex_FM_prompt_dem03_gb_theta_amend2_tools_r3_2026_12_13.md`).
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 

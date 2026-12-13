@@ -1,13 +1,13 @@
 ---
 title: "FH 처분표 — Li₂S 양극 도핑 FE 2차 재확인 (Codex FH NO-GO · 07ba98dae) 대조 및 최소 수정 계획"
 date: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [review, li2s-cathode, li2s-doping, estimand-card, uma-screening, reconcile, letter]
 letter: FH
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-11 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 재현 일치 · FI/FJ 회신 확인 후 수정 착수)
+status: R2 수정 완료 · 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 ca18bd181 / 합본 290ed5d8e · 재확인 프롬프트 FK 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -40,5 +40,10 @@ evidenceScope: multi-source-primary
 | **⑦ 후보·홉 예상 ID 목록 선택 입력** (`li2s_screen.py:881,1070`) | **P1** | **재현됨** (`fh_plan.json`: 목록 생략 시 더 낮은 후보/홉 누락해도 `complete=True` · `ok`) | 생산 `pick_cstar` · `e3_summary` 경로에 봉인된 예상 궤도/홉 ID 목록 필수 전달 강제 |
 | **⑧ 카드 §2 옛 `"+U로 더 강해질 뿐"` 문구 효력 표지** (`li2s_cathode_doping_screen_estimand_2026_12_08.json:61`) | **P2** | **확인됨** (L61 원문에 폐기 표지 없음) | 개정 2026-12-11 의 PBE 전용 중단 정책에 맞춰 §2 해당 문구에 `[폐기 — 2026-12-11 Q7 개정으로 대체]` 표지 병기 (추가 HSE 없음) |
 
-## 2. 다음 순서
-- `FI` (FF-r2) · `FJ` (FG-r2) Codex 회신을 함께 수령한 뒤, 남은 결함이 있는 트랙을 병렬로 수정·재검증한다 (또는 사용자 지시 시 FH 즉시 착수).
+## 2. R2 수정 완료 및 검증 결과 (2026-12-13 · `ca18bd181` · 합본 기준 `290ed5d8e`)
+
+- **수정 커밋**: `ca18bd181` (허용 5파일: `li2s_screen.py` `e23f5a67…` · `li2s_doping_mutations.py` `b3baf0bb…` · `build_neb_inputs.py` `f2071ba8…` · 카드 `5d3209d3…` · `manifest.json` `814bde23…`).
+- **원본 보존**: `tools/sei/extract_gap.py` SHA-256 `30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431` 무변경 (`b2o3` 개정 7 `FP_LIST` 유지).
+- **자가시험 · 변이**: `li2s_orbits` **40/40** · `li2s_screen` **120/120** · `dissolution_energy` **34/34** · `build_neb_inputs` **137/137** · `extract_gap` PASS · `b2o3_bo_dft_es` **45/45** · `li2s_doping_mutations --selftest` **18/18** · 신규+갱신 FH 변이 **42/42 빨강** (전체 233개).
+- **Codex 반례 재실행**: `fh_seal_checks` 13/13 · `fh_gap_probes` 23/23 (불일치 0 · 정상 `verbosity='high'` 통과) · `fh_g1_probes` 19/19 · `fh_plan` 누락 차단 · `replay_fe` **12/12 차단**.
+- **다음 순서**: Codex 3차 좁은 재확인 프롬프트 **`FK`** (`kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md`) 병렬 발송 → GO 수령 후 30칸 입력·봉인·0단계 착수.
