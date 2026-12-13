@@ -1,0 +1,173 @@
+{
+  "runner": "656347820f3bac0b3a94c664cd6a2bec10c60870bc62fda62ea5e50530cc3f37",
+  "has_export_ALL": false,
+  "has_explicit_v1_export": true,
+  "method": "Explicit environment in a temporary HOME with fake nvidia-smi and ASE LJ on CPU. Submission syntax inspected only. No scheduler or model.",
+  "cases": {
+    "control": {
+      "rc": 0,
+      "calls": 2,
+      "mode_only_v1": true,
+      "seal_valid": true,
+      "stop": false,
+      "done_zero": true,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "reject_nonempty_PLANE": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "reject_missing_PY": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "reject_nonempty_RUN_DIR": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false,
+      "run_dir_markers_unchanged": true
+    },
+    "invalid_mode_completed_dir": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false,
+      "run_dir_markers_unchanged": true
+    },
+    "invalid_mode_same_completed_dir": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": true,
+      "stop": false,
+      "done_zero": true,
+      "job_markers_unchanged": true,
+      "job_is_link": false,
+      "run_dir_markers_unchanged": true
+    },
+    "reject_same_dir": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": true,
+      "stop": false,
+      "done_zero": true,
+      "job_markers_unchanged": true,
+      "job_is_link": false,
+      "run_dir_markers_unchanged": true
+    },
+    "reject_completed_requeue": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": true,
+      "stop": false,
+      "done_zero": true,
+      "job_markers_unchanged": true,
+      "job_is_link": false
+    },
+    "fresh_tampered_src": {
+      "rc": 3,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "partial_requeue_changed_src": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": false,
+      "done_zero": false,
+      "job_markers_unchanged": true,
+      "job_is_link": false
+    },
+    "partial_requeue_unchanged_src": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": false,
+      "done_zero": false,
+      "job_markers_unchanged": true,
+      "job_is_link": false
+    },
+    "fresh_tampered_rehashed_src": {
+      "rc": 2,
+      "calls": 1,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "main_rc0_no_seal": {
+      "rc": 0,
+      "calls": 2,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": false,
+      "done_zero": true,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "main_rc6_no_seal": {
+      "rc": 6,
+      "calls": 2,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": false,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "main_rc4_control": {
+      "rc": 4,
+      "calls": 2,
+      "mode_only_v1": true,
+      "seal_valid": false,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false
+    },
+    "sealed_before_done_nonempty_RUN_DIR": {
+      "rc": 2,
+      "calls": 0,
+      "mode_only_v1": true,
+      "seal_valid": true,
+      "stop": true,
+      "done_zero": false,
+      "job_markers_unchanged": false,
+      "job_is_link": false,
+      "run_dir_markers_unchanged": true
+    }
+  }
+}

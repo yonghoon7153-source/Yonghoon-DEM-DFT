@@ -1,0 +1,82 @@
+{
+  "tracked": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": true,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": false,
+    "failed_loads": 0,
+    "observed_reads": 1,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "wrong_attr": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "wrong_attr_blob": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "cached_failed_fallback": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "config_not_weights": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "tracked_replace": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "blob_replace": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "missing_attribute_read": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "cached_ok": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "known_load": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": true,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": false,
+    "failed_loads": 0,
+    "observed_reads": 1,
+    "torch_paths": 1,
+    "unit_paths": 0,
+    "judge_rc": 0,
+    "gate_cleanup": {
+      "empty_sidecar": {
+        "status": 2,
+        "old_pass_unchanged": false
+      },
+      "missing_dft": {
+        "status": 2,
+        "old_pass_unchanged": false
+      },
+      "malformed_result": {
+        "status": 2,
+        "old_pass_unchanged": false
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+"""FQ G0/G1 CLI. Synthetic geometry, forces, QE text and energies only.
+Usage: python fq_roles_extra.py REPO OUTPUT.json
+"""
+from pathlib import Path
+from unittest.mock import patch
+from contextlib import redirect_stdout
+from copy import deepcopy
+import json,sys,numpy as np,tempfile,io
+repo,dst=map(lambda p:Path(p).resolve(),sys.argv[1:])
+src=repo/'kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt'
+with patch.object(sys,'argv',['fk_qe_probe.py',str(repo)]):
+    exec(compile(src.read_text('utf8').split('scf, nscf = pw(True), pw()')[0],src.name,'exec'))
+manifest=S.seal_manifest(S._filled_fixture(json.loads((repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json').read_bytes())))
+O=S.O
+v=S._g0_fixture()
+facts={'synthetic_only':True,'cases':{}}
+def row(v,k):
+    return next(f for f in v['forces'] if f['role']==k)
+def near(v,delta=-.04):
+    z=[e for e in v['rel_energy_groups']['Zr'] if e['state']=='4b']
+    for method in ['uma','dft']:
+        shift=-delta-z[0][method]['value']
+        for e in z: e[method]['value']+=shift
+        v['zr_8c_minus_4b'][method]['value']=delta
+def run(name,v,q=None):
+    with tempfile.TemporaryDirectory() as td:
+        a,b,c=[Path(td)/x for x in ('m','in','out')]
+        S._dump(manifest,a)
+        S._dump(dict(manifest_sha256=manifest['seal']['sha256'],g0=v,g1=q or {}),b)
+        cmd=['li2s_screen.py','readout','--manifest',str(a),'--results',str(b),'--out',str(c)]
+        with patch.object(sys,'argv',cmd),redirect_stdout(io.StringIO()):
+            rc=S.main()
+        assert rc==0, (name,rc)
+        r=S._load(c)
+        facts['cases'][name]=dict(g0=r['G0']['pass'],g1=r['G1']['state'],
+            g0_failed=[k for k,u in r['G0']['criteria'].items() if u['passed'] is not True],
+            n_force_rows=r['G0']['criteria']['2'].get('n_structures'))
+        print(name,facts['cases'][name])
+cell=O.Cell(3)
+a=(4*O.V_PRIM_DFT)**(1/3)
+fam=O.Family(cell,'8c',1,anion=True)
+def put_cui(v,role,i,j):
+    f=row(v,role)
+    at,sm=O.build_atoms(fam,(i,),(j,),a,'Cu',anion='I')
+    f.update(smap=sm,dopant_sites=[('8c',0),('4a',i)],vacancy_sites=[('8c',j)])
+    f['local_idx']=S.local_atoms(cell,sm,f['dopant_sites'],f['vacancy_sites'],'union')
+    for key in ('symbols','symbols_uma','symbols_dft'): f[key]=at.get_chemical_symbols()
+    for key in ('positions','positions_uma','positions_dft'): f[key]=at.positions.copy()
+far=O.far_site(fam,(13,),(1,),1)['site']
+facts['CuI']={'cstar_I':13,'cstar_V':1,'expected_released_V':far}
+put_cui(v,'CuI_released',13,far)
+put_cui(v,'CuI_second',13,next(j for j in range(2,54) if j!=far and fam.orbit_id((13,),(j,))!=fam.orbit_id((13,),(1,))))
+near(v)
+run('control',v)
+w=deepcopy(v)
+row(w,'CuI_second')['F_dft'][0,0]+=4
+run('bad_second',w)
+sec=row(w,'CuI_second')
+sec.update({k:deepcopy(b) for k,b in row(w,'CuI_cstar').items() if k not in ('role','label','geometry_hash')})
+en=w['rel_energy_groups']['CuI']
+for method in ('uma','dft'): en[1][method]=deepcopy(en[0][method])
+run('replace_second_by_cstar_keep_target_hash',w)
+sec['geometry_hash']=en[1]['geometry_hash']=en[0]['geometry_hash']
+run('same_copy_same_hash',w)
+# The clicked Cu/I packet preserves every fixed site except for the I/S substitution.
+w=deepcopy(v)
+points=(np.array(cell.S)-np.array(cell.Li[0]))
+ds=np.array([np.linalg.norm(cell.mic_vec(u)[0]) for u in points])
+changed=int(np.argmax(abs(ds-ds[13])))
+assert abs(ds[changed]-ds[13])>1e-6
+facts['CuI']['changed_I']=changed
+put_cui(w,'CuI_released',changed,far)
+run('release_changes_CuI_separation',w)
+w=deepcopy(v)
+near(w,.15)
+run('lower_4b_both_neb_endpoints_still_8c',w)
+# Synthetic bands/electrons from FK, actual role geometries from the supplied G0 fixture.
+# Two 8c traces below differ only in storage path and the order of equivalent-species rows.
+def gap(role,folder,site=None,wider=False,swap=False):
+    f=row(v,role)
+    sym=f['symbols']
+    xyz=f['positions']/np.linalg.norm(cell.L[0]*a/4)
+    if swap:
+        i,j=[i for i,x in enumerate(sym) if x=='Li'][:2]
+        xyz[[i,j]]=xyz[[j,i]]
+    def txt(scf):
+        p=pw(scf,folder=folder).replace('number of atoms/cell = 2','number of atoms/cell = '+str(len(sym)))
+        sites='site n.     atom                  positions (alat units)\n'+''.join(
+          f'    {k:6}        {s:6} tau({k:4d}) = ('+''.join(f'{x:12.7f}' for x in u)+'  )\n'
+          for k,(s,u) in enumerate(zip(sym,xyz),1))
+        p=p.split('site n.')[0]+sites+'\n     number of k points='+p.split('     number of k points=')[1]
+        return p.replace(' 1.5000',' 1.9000') if wider else p
+    x=S.e4_gap_record(txt(True),txt(False),manifest,site=site)
+    assert x['status']=='ok', (role,x)
+    return x
+h=gap('undoped','./tmp/host.save')
+u=gap('E4_CuI','./tmp/cui.save')
+z=gap('E4_Zr8c','./tmp/z8.save','8c')
+t=gap('E4_Zr4b','./tmp/z4.save','4b',wider=True)
+z2=gap('E4_Zr8c','./tmp/z4.save','4b',swap=True)
+def pack(tgt,host):
+    return dict(dgap_cui=S.dgap_record(u,h),dgap_zr_8c=S.dgap_record(z,h),dgap_zr_4b=S.dgap_record(tgt,host))
+q=pack(t,h)
+run('g1_correct_host_and_two_sites',v,q)
+run('g1_4b_subtract_itself',v,pack(t,t))
+run('g1_two_8c_order_swap_only',v,pack(z2,h))
+q=pack(z,h)
+q['dgap_zr_4b']['site']='4b'
+run('g1_8c_retagged_full',v,q)
+for st in ('8c','4b'):
+    q['dgap_zr_'+st]=S.ok(q['dgap_zr_'+st]['value'],'eV',site=st,source_path=f'{st}/out')
+run('g1_8c_retagged_different_paths_only',v,q)
+q=pack(t,h)
+q['dgap_zr_4b']=S.dgap_record(t,t,g0_parent=row(v,'Zr4b_cstar')['geometry_hash'])
+q['dgap_zr_8c']=S.dgap_record(z,h,g0_parent=row(v,'Zr8c_cstar')['geometry_hash'])
+run('g1_4b_subtract_itself_with_parents',v,q)
+dst.write_text(json.dumps(facts,indent=2)+'\n',encoding='utf8')

@@ -1,0 +1,586 @@
+[
+  {
+    "tool": "screen",
+    "idx": 10,
+    "name": "PP 해시 = 10-09",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ ⑨ 음성: Li PP 해시가 10-09 파일과 다르면 봉인 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 11,
+    "name": "MP 스냅숏 계 빠짐",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ ⑨ 음성: MP 스냅숏에 계 하나 빠짐 · 창 0.03 · 카드 파일 해시 다름 · id 옮김 기록 없음 → 봉인 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 61,
+    "name": "G0 ③ 부호",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ G0 음성: ② 힘 0.87 eV/Å · ③ Zr 8c−4b 부호 반대 · ④ E2 차 0.20 · ④ 부호 반대 (|E2_DFT| 0.06 · 차 0.09) · ⑤ 절대 차 0.30 (순서 같음) · ⑤ 순서만 뒤집힘 (차 ≤ 0.15) → 각각 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 62,
+    "name": "G0 ④ 차",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ G0 음성: ② 힘 0.87 eV/Å · ③ Zr 8c−4b 부호 반대 · ④ E2 차 0.20 · ④ 부호 반대 (|E2_DFT| 0.06 · 차 0.09) · ⑤ 절대 차 0.30 (순서 같음) · ⑤ 순서만 뒤집힘 (차 ≤ 0.15) → 각각 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 63,
+    "name": "G0 ④ 부호",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ G0 음성: ② 힘 0.87 eV/Å · ③ Zr 8c−4b 부호 반대 · ④ E2 차 0.20 · ④ 부호 반대 (|E2_DFT| 0.06 · 차 0.09) · ⑤ 절대 차 0.30 (순서 같음) · ⑤ 순서만 뒤집힘 (차 ≤ 0.15) → 각각 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 171,
+    "name": "FK P0-1 G0③ D08 forward_single_points 두 C* 행 직접 계산",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-1: G0③ Zr C* 두 행 직접 차 산출 (생략 통과 · 모순 zr_8c_minus_4b 거부 · 4b C* 누락 거부)"
+  },
+  {
+    "tool": "screen",
+    "idx": 172,
+    "name": "FK P0-1 G0③ 중복 zr_8c_minus_4b ↔ C* 두 행 불일치 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-1: G0③ Zr C* 두 행 직접 차 산출 (생략 통과 · 모순 zr_8c_minus_4b 거부 · 4b C* 누락 거부)"
+  },
+  {
+    "tool": "screen",
+    "idx": 173,
+    "name": "FK P0-2 G0 힘 양쪽 좌표(positions) 필수",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-2: 좌표·원소·vacancy_sites([]) 누락 · 좌표↔자리표 Li 교환 전부 거부 + local_idx 생략 시 기하 재계산으로 국소 오차 검출"
+  },
+  {
+    "tool": "screen",
+    "idx": 174,
+    "name": "FK P0-2 G0 힘 좌표↔자리표 일치 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-2: 좌표·원소·vacancy_sites([]) 누락 · 좌표↔자리표 Li 교환 전부 거부 + local_idx 생략 시 기하 재계산으로 국소 오차 검출"
+  },
+  {
+    "tool": "screen",
+    "idx": 175,
+    "name": "FK P0-2 G0 힘 smap/dopant_sites/vacancy_sites 키 필수",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-2: 좌표·원소·vacancy_sites([]) 누락 · 좌표↔자리표 Li 교환 전부 거부 + local_idx 생략 시 기하 재계산으로 국소 오차 검출"
+  },
+  {
+    "tool": "screen",
+    "idx": 176,
+    "name": "FK P0-2 G0 힘 local_idx 기하 재계산 일치",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ G0 FH P0-2 음성: 80→79 공통 행 누락 · 힘 단위 누락 · DFT 단위 불일치 · 원소 순서 불일치 · 도펀트 local_idx 누락 · 좌표 불일치 → 전부 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 177,
+    "name": "FK P0-3 SCF/NSCF 밴드 고유값 유한성(NaN) 검사",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-3: 36/64점 이중 k표 통과 · SCF 띠겹침 flagged · SCF/NSCF 고유값 NaN → failed (ok 반전 차단)"
+  },
+  {
+    "tool": "screen",
+    "idx": 178,
+    "name": "FK P0-4 카드 기본 Gaussian 폭(0.005 Ry) 강제",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-4: 카드 기본폭(0.005) 강제 · 개수만 지정한 격자밖(0.13) 거부 · 역격자 등가 중복(35고유점) 거부 · 다중도 2,2→1,3 변조 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 179,
+    "name": "FK P0-4 역격자 등가 중복 k점(mod 1) 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-4: 카드 기본폭(0.005) 강제 · 개수만 지정한 격자밖(0.13) 거부 · 역격자 등가 중복(35고유점) 거부 · 다중도 2,2→1,3 변조 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 180,
+    "name": "FK P0-4 목표 k격자 대칭 궤도 점별 다중도 일치",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-4: 카드 기본폭(0.005) 강제 · 개수만 지정한 격자밖(0.13) 거부 · 역격자 등가 중복(35고유점) 거부 · 다중도 2,2→1,3 변조 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 181,
+    "name": "FK P0-4 개수만 지정 시 Γ 가중치 기준 자동 격자 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-4: 카드 기본폭(0.005) 강제 · 개수만 지정한 격자밖(0.13) 거부 · 역격자 등가 중복(35고유점) 거부 · 다중도 2,2→1,3 변조 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 182,
+    "name": "FK P1-5 set_field 비-30칸 고정 계획 수정 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-5: 비-30칸 고정 계획(Al 4b · 4×4×4 · 0.005 폭) set_field/봉인/위조재검증 전부 거부 · 원 템플릿 빈칸 30 유지"
+  },
+  {
+    "tool": "screen",
+    "idx": 183,
+    "name": "FK P1-5 봉인/재검증 고정 계획 정본 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-5: 비-30칸 고정 계획(Al 4b · 4×4×4 · 0.005 폭) set_field/봉인/위조재검증 전부 거부 · 원 템플릿 빈칸 30 유지"
+  },
+  {
+    "tool": "screen",
+    "idx": 184,
+    "name": "FK P1-6 fit_b0 양수 유한 B0 필수",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-6: 음수/0 재적합·저장 B₀·V₀ 봉인 및 fit_b0 거부 · 음수 V₀ E1_corr undefined"
+  },
+  {
+    "tool": "screen",
+    "idx": 185,
+    "name": "FK P1-7 G1 미상 자리(site=None) 순서 추정 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-7: G1 미상 site 순서 추정 제거 · 동일 source_sha256 복제 차단 · geometry_hash 불일치 차단 · G0 누락 delta 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 186,
+    "name": "FK P1-7 G1 8c/4b 동일 출처 복제 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-7: G1 미상 site 순서 추정 제거 · 동일 source_sha256 복제 차단 · geometry_hash 불일치 차단 · G0 누락 delta 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 187,
+    "name": "FK P1-7 G1 G0 criteria.3 누락 시 zr_site_delta_eV 우회 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-7: G1 미상 site 순서 추정 제거 · 동일 source_sha256 복제 차단 · geometry_hash 불일치 차단 · G0 누락 delta 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 188,
+    "name": "FK P1-8 상대/절대 QE 저장 경로 구분 보존",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-8: ./tmp/si.save 대 /tmp/si.save 거부 · 다른 cwd·한쪽 cwd 거부 · 동일 절대 경로 해석만 ok"
+  },
+  {
+    "tool": "screen",
+    "idx": 189,
+    "name": "FK P1-10 pick_cstar 정본 궤도 목록 공동 축소 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 단위: 궤도·홉 공동 축소 거부 · escape_present=None/모순False 보류 · [[0.]]/None 응력 거부 · 비-bool converged 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 190,
+    "name": "FK P1-10 e3_summary has_first_shell_vacancy 엄격 bool (미상 보류)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 단위: 궤도·홉 공동 축소 거부 · escape_present=None/모순False 보류 · [[0.]]/None 응력 거부 · 비-bool converged 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 191,
+    "name": "FK P1-10 e_eff escape_present 엄격 bool (미상 보류)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 단위: 궤도·홉 공동 축소 거부 · escape_present=None/모순False 보류 · [[0.]]/None 응력 거부 · 비-bool converged 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 192,
+    "name": "FK P1-10 e_eff escape_present=False 와 non-undefined 모순 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 단위: 궤도·홉 공동 축소 거부 · escape_present=None/모순False 보류 · [[0.]]/None 응력 거부 · 비-bool converged 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 193,
+    "name": "FK P1-10 rank 중복 후보 원소 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 순위: [[0.]]/None 응력 · \"false\" 문자열 재검완료 · 중복 Mg 전부 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 194,
+    "name": "FK P1-10 rank 봉인 명단 누락 후보 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10 CLI readout: 29후보 정본 명단·궤도·홉 완전 대조 → stage2 5종 통과 · Al 4b 누락/Mg 탈락/미상 궤도/홉 불일치 전부 stage2=[]"
+  },
+  {
+    "tool": "screen",
+    "idx": 195,
+    "name": "FK P1-10 rank 봉인 명단 필수 상태(Al 4b 등) 누락 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10 CLI readout: 29후보 정본 명단·궤도·홉 완전 대조 → stage2 5종 통과 · Al 4b 누락/Mg 탈락/미상 궤도/홉 불일치 전부 stage2=[]"
+  },
+  {
+    "tool": "screen",
+    "idx": 196,
+    "name": "FK P1-10 rank 탈출 홉 ID C* 기하 불일치 차단",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10 CLI readout: 29후보 정본 명단·궤도·홉 완전 대조 → stage2 5종 통과 · Al 4b 누락/Mg 탈락/미상 궤도/홉 불일치 전부 stage2=[]"
+  },
+  {
+    "tool": "screen",
+    "idx": 197,
+    "name": "FK P1-11 pressure_GPa 불완전/비유한 응력 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 단위: 궤도·홉 공동 축소 거부 · escape_present=None/모순False 보류 · [[0.]]/None 응력 거부 · 비-bool converged 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 198,
+    "name": "FK P1-11 g3_444_verified 엄격 bool (문자열 false 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 순위: [[0.]]/None 응력 · \"false\" 문자열 재검완료 · 중복 Mg 전부 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 199,
+    "name": "FK P1-11 g4_redo_completed 엄격 bool (문자열 false 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-10/11 순위: [[0.]]/None 응력 · \"false\" 문자열 재검완료 · 중복 Mg 전부 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 200,
+    "name": "FK P1-11 G4 면제 후보 범위 대조 (Ca 한정 면제 Mg 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-11 면제 범위: G4 Mg 면제만 통과 · Ca 한정 면제/results_seen 누락·\"false\"/항목 불일치(E2≠far_KRA) 전부 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 201,
+    "name": "FK P1-11 G4 면제 항목 범위 대조 (E2 면제 far_KRA 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P1-11 면제 범위: G4 Mg 면제만 통과 · Ca 한정 면제/results_seen 누락·\"false\"/항목 불일치(E2≠far_KRA) 전부 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 202,
+    "name": "FN P0-1 G0 역할별 실구조(도펀트 자리·공공 수) 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 203,
+    "name": "FN P0-1 G0 NEB Zr 끝점 상태 일치 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 204,
+    "name": "FN P0-1 G0 NEB 끝점 결함 자리 동일 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 205,
+    "name": "FN P0-1 G0① 양립 불가 상태(8c↔4b) 동일 해시 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 206,
+    "name": "FN P0-1 G0① 같은 상태 cstar/second 동일 해시 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 207,
+    "name": "FN P0-1 G0③ Zr 8c/4b C* 동일 geometry_hash 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 208,
+    "name": "FN P0-1 G0② positions_dft 누락 시 공통 positions 대체 금지",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-2: 좌표·원소·vacancy_sites([]) 누락 · 좌표↔자리표 Li 교환 전부 거부 + local_idx 생략 시 기하 재계산으로 국소 오차 검출"
+  },
+  {
+    "tool": "screen",
+    "idx": 209,
+    "name": "FN P0-1 G0② symbols_dft 누락 시 공통 symbols 대체 금지",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FK P0-2: 좌표·원소·vacancy_sites([]) 누락 · 좌표↔자리표 Li 교환 전부 거부 + local_idx 생략 시 기하 재계산으로 국소 오차 검출"
+  },
+  {
+    "tool": "screen",
+    "idx": 210,
+    "name": "FN P0-1 G0② 공통 positions 불일치 검출",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 211,
+    "name": "FN P0-1 G0② 공통 symbols 불일치 검출",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 212,
+    "name": "FN P0-2 G0④ E2 별도 요약 vs C*−released 직접 산출 불일치 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-2 + P2: G0④ Cu/I·Zr E2 C*−released 직접 산출(생략 통과 · stale 요약 거부 · 재계산 실패) + UMA 0 동률 ±DFT 대칭 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 213,
+    "name": "FN P0-2 G0④ E2 released_geometry_hash 불일치 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-2 + P2: G0④ Cu/I·Zr E2 C*−released 직접 산출(생략 통과 · stale 요약 거부 · 재계산 실패) + UMA 0 동률 ±DFT 대칭 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 214,
+    "name": "FN P2 G0 UMA 0 동률 부호 불일치 (0 = 부호 없음)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-2 + P2: G0④ Cu/I·Zr E2 C*−released 직접 산출(생략 통과 · stale 요약 거부 · 재계산 실패) + UMA 0 동률 ±DFT 대칭 불통과"
+  },
+  {
+    "tool": "screen",
+    "idx": 215,
+    "name": "FN P0-3 dgap_record 도핑 출처(지문·경로·원출력) 보존",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete"
+  },
+  {
+    "tool": "screen",
+    "idx": 216,
+    "name": "FN P0-3 dgap_record 무도핑 기준 출처 분리 저장",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete"
+  },
+  {
+    "tool": "screen",
+    "idx": 217,
+    "name": "FN P0-3 G1 명명 자리(dgap_zr_8c/4b) 명시적 site 필수",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete"
+  },
+  {
+    "tool": "screen",
+    "idx": 218,
+    "name": "FN P0-3 G1 8c/4b 양쪽 도핑 출처 실존·공통 대조 키 필수",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete"
+  },
+  {
+    "tool": "screen",
+    "idx": 219,
+    "name": "FN P0-3 G1 g0_parent ↔ G0 C* 해시 일치 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete"
+  },
+  {
+    "tool": "screen",
+    "idx": 220,
+    "name": "FN P0-4 QE 점군 허용 오차 엄격화 (1e-5 vs 2e-3)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분"
+  },
+  {
+    "tool": "screen",
+    "idx": 221,
+    "name": "FN P0-4 QE 점군 tau 누락 시 보수적 항등군 반환",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분"
+  },
+  {
+    "tool": "screen",
+    "idx": 222,
+    "name": "FN P0-4 QE No symmetry found 출력 시 공간대칭 미인정",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분"
+  },
+  {
+    "tool": "screen",
+    "idx": 223,
+    "name": "FN P1-2 생산 e4_gap_record 봉인 매니페스트 필수 (None 거부)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분"
+  },
+  {
+    "tool": "screen",
+    "idx": 224,
+    "name": "FN P2 QE 공백 포함 저장 경로 전체 파싱",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분"
+  },
+  {
+    "tool": "screen",
+    "idx": 225,
+    "name": "FN P1-1 봉인 30칸 문자열 타입/공백 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 226,
+    "name": "FN P1-1 봉인 30칸 체크포인트/셸 64-hex SHA-256 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 227,
+    "name": "FN P1-1 봉인 PP 원소 지정 UPF 파일명 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 228,
+    "name": "FN P1-1 봉인 PP 해시 64-hex(숫자 0 거부) 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 229,
+    "name": "FN P1-1 봉인 PP 원소 간 해시 중복 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 230,
+    "name": "FN P1-1 봉인 MP entries dict 타입 검증 (bool 거부)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 231,
+    "name": "FN P1-1 봉인 MP selected 비어 있음 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 232,
+    "name": "FN P1-1 봉인 MP selected ⊆ all 포함 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 233,
+    "name": "FN P1-1 봉인 host.uma.a_conv_A 양수 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 234,
+    "name": "FN P1-1 봉인 host.uma.a_conv_A ↔ prim_cell_A 정합 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 235,
+    "name": "FN P2 템플릿 QE 딕셔너리 deepcopy 격리",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 236,
+    "name": "FN P2 CLI manifest-check 봉인 후 변조 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 237,
+    "name": "FN P2 CLI mp-fill selected⊈all 거부 종료코드",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  },
+  {
+    "tool": "neb",
+    "idx": 25,
+    "name": "FK P1-9 relaxed_rows 비유한(NaN/Inf) 최종 좌표 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ relaxed_rows_nonfinite_nan: **예외가 안 났다** (음성 경로 실패)"
+  }
+]

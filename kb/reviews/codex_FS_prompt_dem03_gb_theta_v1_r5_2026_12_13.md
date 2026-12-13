@@ -7,7 +7,7 @@ letter: FS
 track: wad
 channel: codex
 kind: prompt
-status: 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — V1 단독 1 GPU 범위 · 코드 기준 20ebe864c · 회신 오면 codex_FS_reply_dem03_gb_theta_v1_r5_2026_12_13.md 로 원문 보존)
+status: 회신 수령 2026-12-13 (V1 단독 NO-GO · Q2 러너 해제 · 재승인 조건 딱 2건 P0 1 + P1 1 · codex_FS_reply_dem03_gb_theta_v1_r5_2026_12_13.md · 처분표 claude_FS_reconcile_dem03_gb_theta_v1_r5_2026_12_13.md ⚑ agy 정리)
 confidence: medium
 verificationStatus: unverified
 explored: false

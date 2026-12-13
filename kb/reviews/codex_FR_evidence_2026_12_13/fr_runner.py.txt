@@ -1,0 +1,105 @@
+"""FR offline end-to-end mock. Usage: python fr_runner.py REPO OUT_JSON (Linux).
+The pinned tests provide a disposable HOME, local origin, Slurm and MPI doubles.
+Only mock PP files are switched. All solver stdout is synthetic.
+"""
+import hashlib, json, os, re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+repo = Path(sys.argv[1]).resolve()
+path = str(Path(sys.executable).parent) + ':/usr/bin:/bin'
+assert not any(shutil.which(k, path=path) for k in ('squeue', 'sacct', 'sbatch', 'pw.x'))
+fixture = repo/'tools/wad/test_stage2_gbrlx111_110_block.sh'
+assert hashlib.sha256(fixture.read_bytes()).hexdigest() == '2f7f248cc79e3c199971b48d5efdc63e8b9c69ee1d8641d16d447d8768aa8444'
+base = repo/'db/inputs/dem_req03_gb_relax_2026_12_08'
+inputs = [p for face in ('111_0.45','110_0.47') for p in (base/face).glob('*.in')]
+assert len(inputs) == 8 and all(not re.search(r'(?i)\bpseudo_dir\s*=',p.read_text()) for p in inputs)
+s = fixture.read_text().split('\nrun_target_case() {')[0]
+s = s.replace('REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)', 'REPO="$1"')
+s = s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+s = s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "ran" >> "$CUR/qran.txt"
+pp="\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+[ "\$ESPRESSO_PSEUDO" = "\$PWD/pseudo_local" ] || exit 29
+cmp -s "\$4" "\$SRC/\$4" || exit 30
+if [ "\$4" = 04_open_relax.in ]; then
+  stat -c '%a' "\$ESPRESSO_PSEUDO" "\$pp" > "$CUR/modes"
+  if [ -e "$CUR/shared" ]; then cp "$T/altP" "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"; fi
+  if [ -e "$CUR/persistent" ] || [ -e "$CUR/transient" ]; then
+    # Replace the entry by rename without chmod, as a second local writer might.
+    cp "$T/altP" "$CUR/replacement" && chmod 0444 "$CUR/replacement" || exit 31
+    if mv "\$pp" "$CUR/saved"; then
+      mv "$CUR/replacement" "\$pp" || exit 32
+    fi
+  fi
+  if ! cmp -s "\$pp" "$T/fakeP"; then touch "$CUR/drift"; fi
+  if [ -e "$CUR/transient" ] && [ -e "$CUR/saved" ]; then mv -f "$CUR/saved" "\$pp" || exit 33; fi
+fi
+echo 'convergence has been achieved'
+echo 'bfgs converged'
+echo 'JOB DONE.' ''')
+assert 'CUR/transient' in s and 'REPO="$1"' in s
+s += r'''
+watch_j() {
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then echo green4
+  elif grep -q '3/3 ✅' <<<"$v"; then echo green3
+  elif grep -q '이 줄을 R0.txt 에' <<<"$v"; then echo recommends_r0
+  elif grep -q '보류' <<<"$v"; then echo held
+  else echo other; fi
+}
+printf 'fake P UPF alternate revision\n' > "$T/altP"
+for n in 111 110; do
+  if [ "$n" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$n
+  for t in clean shared persistent transient; do
+    mk_case "$job-$t"
+    test -x "$CUR/bin/sbatch" && test -x "$CUR/bin/squeue" || exit 8
+    run_block "$b" || exit 9
+    touch "$CUR/$t"
+    run_queued_runner 520001 "$job" "$ng" "$cpus"; rc=$?
+    printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+    jd="$CUR/home/work/ibb_jobs/${job}_520001"
+    drift=0; [ ! -e "$CUR/drift" ] || drift=1
+    taint=0; [ ! -e "$jd/04_open_relax.tainted" ] || taint=1
+    pinned=0; grep -qx "PP_SHA256=$MOCK_PP_SHA" "$jd/04_open_relax.receipt" 2>/dev/null && pinned=1
+    [ -s "$CUR/modes" ] || exit 10
+    echo "JOB $n $t $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $drift $taint $pinned $(xargs < "$CUR/modes") $(watch_j)"
+    if [ "$t" = clean ]; then
+      sed -i '/  04_open_relax.in$/d' "$jd/SHA256SUMS"
+      mv "$jd/04_open_relax.in" "$CUR/removed"
+      echo "WATCH $n missing_step_and_row $(watch_j)"
+      jd="$CUR/r0"
+      mkdir "$jd"
+      printf 'RC=0 WALL_S=10\n' > "$jd/done.txt"
+      printf 'NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침\n' > "$jd/r0_gate.txt"
+      echo 'dummy' > "$jd/01_gb_relax.in"
+      (cd "$jd" && sha256sum 01_gb_relax.in > SHA256SUMS)
+      printf 'STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361\nNGPU=3 PER_CARD_GB=20.36 BASIS=mock\n' > "$jd/r0_probe.txt"
+      echo "WATCH $n r0_clean $(watch_j)"
+      sed -i 's/ITER=4/ITER=0 ITER=4/' "$jd/r0_probe.txt"
+      echo "WATCH $n r0_duplicate_iter $(watch_j)"
+      sed -i 's/ITER=0 ITER=4/ITER=4/' "$jd/r0_probe.txt"
+      sed -i '/^NGPU=/i NGPU=3 PER_CARD_GB=none BASIS=mock' "$jd/r0_probe.txt"
+      echo "WATCH $n r0_two_summaries $(watch_j)"
+      sed -i '/PER_CARD_GB=none/d' "$jd/r0_probe.txt"
+      printf 'RC=7 WALL_S=2\n' > "$jd/done.txt"
+      echo "WATCH $n r0_failed_done $(watch_j)"
+    fi
+  done
+done
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    p = subprocess.run(['bash','-s','--',str(repo)], input=s, text=True, capture_output=True, cwd=tmp,
+        env=dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL='C.UTF-8',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1'), timeout=120)
+    assert p.returncode == 0, (p.returncode,p.stderr[-500:])
+out = {}
+for line in p.stdout.splitlines():
+    if not line.startswith(('JOB ','WATCH ')): continue
+    print(line)
+    typ,n,tag,*v = line.split()
+    keys = 'runner_rc calls receipts fake_pw_read_different_pp tainted final_receipt_pinned dir_mode file_mode watcher'.split()
+    out.setdefault(n,{})[tag] = dict(zip(keys,[int(x) if x.isdigit() else x for x in v],strict=True)) if typ=='JOB' else v[0]
+assert len(out['111']) == 9 and out['111'] == out['110']
+assert out['111']['clean']['watcher'] == 'green4' and out['111']['r0_clean'] == 'recommends_r0'
+assert out['111']['shared']['fake_pw_read_different_pp'] == 0
+Path(sys.argv[2]).write_text(json.dumps(dict(faces=out, sealed_inputs_without_pseudo_dir=len(inputs),
+    uid_is_root=(os.geteuid()==0), note='Local mock only. Directory and file modes use octal notation. No input rewriting. Temporary replacement uses rename, no chmod of published PP.'),indent=2)+'\n')

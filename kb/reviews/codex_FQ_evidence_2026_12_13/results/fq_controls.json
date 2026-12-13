@@ -1,0 +1,54 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "outside_stale": {
+      "g0": false,
+      "c4": null,
+      "raw_used": false,
+      "stale_rejected": true
+    },
+    "outside_derived": {
+      "g0": false,
+      "c4": false,
+      "raw_used": true,
+      "stale_rejected": false
+    },
+    "outside_omit": {
+      "g0": false,
+      "c4": false,
+      "raw_used": true,
+      "stale_rejected": false
+    },
+    "inside_stale": {
+      "g0": false,
+      "c4": null,
+      "raw_used": false,
+      "stale_rejected": true
+    },
+    "inside_derived": {
+      "g0": true,
+      "c4": true,
+      "raw_used": true,
+      "stale_rejected": false
+    },
+    "inside_omit": {
+      "g0": true,
+      "c4": true,
+      "raw_used": true,
+      "stale_rejected": false
+    },
+    "tie_negative": {
+      "g0": false,
+      "c3": false
+    },
+    "tie_positive": {
+      "g0": false,
+      "c3": false
+    }
+  },
+  "base_g0": true,
+  "relative_dir_collision": {
+    "relative": "incomplete",
+    "absolute": "pass"
+  }
+}

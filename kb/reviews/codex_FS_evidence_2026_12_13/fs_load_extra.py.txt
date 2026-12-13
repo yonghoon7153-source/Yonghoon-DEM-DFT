@@ -1,0 +1,133 @@
+"""Synthetic V1 binding audit. Linux: python fs_load_extra.py REPO OUT_JSON.
+
+No real model or remote cache is used. Calls the unmodified V1 run/judge CLI
+functions against the FJ fixture modules. The fake model uses a numeric array
+as its only parameter. Its bytes are independently measured at every eval.
+"""
+from pathlib import Path
+from unittest.mock import patch
+from types import SimpleNamespace
+import os, json, hashlib, sys, runpy, tempfile
+import numpy as np
+
+repo, dest = [Path(x).resolve() for x in sys.argv[1:]]
+sys.path.insert(0, str(repo / 'tools/wad'))
+import gb_theta_uma as t
+
+fj = repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'
+f = runpy.run_path(str(fj))
+cli = f['cli']
+src = repo/t.V1_SRC_DEFAULT
+sha = lambda b: hashlib.sha256(b).hexdigest()
+source = b'new-state-A'
+cached = b'old-state-B'
+array = lambda b: np.frombuffer(b, dtype=np.uint8).copy()
+cases = {}
+with tempfile.TemporaryDirectory() as td, patch.dict(os.environ, {'HOME':td, 'USERPROFILE':td,'HF_HUB_OFFLINE':'1'}):
+    parent = Path(td)
+    points, dft = f['synth_curve'](parent, json.loads((src/'manifest.json').read_bytes()), t.G.DELTAS)
+    for mode in (
+        'active_state_dict_control', 'unit_nested_state_control', 'attr_only_control',
+        'bare_string_config_control', 'bare_failed_control',
+        'cached_unit_no_load', 'unit_inner_failed', 'unit_inner_config_only',
+        'numeric_task_config', 'state_loaded_then_discarded', 'same_tensor_shape_stale_copy',
+        'side_payload_not_model', 'calculator_replaces_predictor',
+    ):
+        folder = parent/mode
+        folder.mkdir()
+        path = folder/'uma-s-1p1.pt'
+        path.write_bytes(source)
+        stale = array(cached)
+        seen, reads, calls = [], [], []
+        with f['public_loader_stub'](path, True):
+            module = sys.modules['fairchem.core.pretrained_mlip']
+            torch = sys.modules['torch']
+            Calc = sys.modules['fairchem.core.calculate.ase_calculator'].FAIRChemCalculator
+            orig_calc = Calc.calculate
+            orig_init = Calc.__init__
+            def read_checkpoint(p):
+                calls.append('torch')
+                data = Path(p).read_bytes()
+                reads.append(sha(data))
+                if mode in ('unit_inner_failed','bare_failed_control'):
+                    raise ValueError('unusable checkpoint')
+                if mode in ('bare_string_config_control','unit_inner_config_only'):
+                    return {'tasks_config':{'name':'meta only'}}
+                if mode == 'numeric_task_config':
+                    return {'tasks_config':{'atom_reference_scale':np.asarray([len(data)])}}
+                if mode == 'side_payload_not_model':
+                    return data
+                return {'state_dict':{'layer.weight':array(data)}}
+            def load_unit(p):
+                calls.append('unit')
+                if mode == 'cached_unit_no_load':
+                    # A cache hit makes no model loader read at all.
+                    w = stale
+                else:
+                    try:
+                        obj = torch.load(p)
+                        w = obj.get('state_dict',{}).get('layer.weight',stale)
+                    except ValueError:
+                        w = stale
+                return SimpleNamespace(checkpoint_path=str(p), weights=w)
+            def get_unit(name, **kw):
+                if mode.startswith(('unit_', 'cached_unit_')):
+                    return module.load_predict_unit(path)
+                w = stale
+                if mode == 'attr_only_control':
+                    pass
+                elif mode == 'bare_failed_control':
+                    try: torch.load(path)
+                    except ValueError: pass
+                else:
+                    obj = torch.load(path)
+                    if mode == 'side_payload_not_model':
+                        return SimpleNamespace(weights=w, checkpoint_path=str(path), metadata_blob=obj)
+                    if mode == 'same_tensor_shape_stale_copy':
+                        w = obj['state_dict']['layer.weight']
+                        assert w.shape == stale.shape
+                        w[:] = stale
+                    if mode in ('active_state_dict_control','calculator_replaces_predictor'):
+                        w = obj['state_dict']['layer.weight']
+                return SimpleNamespace(checkpoint_path=str(path), weights=w)
+            def init(self,*args,**kwargs):
+                orig_init(self,*args,**kwargs)
+                if mode == 'calculator_replaces_predictor':
+                    self.predictor = SimpleNamespace(weights=stale, checkpoint_path=str(path))
+            def calculate(self,*args,**kwargs):
+                orig_calc(self,*args,**kwargs)
+                active = self.predictor.weights.tobytes()
+                seen.append(sha(active))
+                self.results['energy'] = float(active[-1])
+            torch.load = read_checkpoint
+            module.load_predict_unit = load_unit
+            module.get_predict_unit = get_unit
+            Calc.__init__ = init
+            Calc.calculate = calculate
+            target = folder/'out'
+            rc = cli(t, 'v1-run','--src',src,'--out',target,'--device','cpu')
+            seal = target/t.SEALED_V1
+            row = dict(rc=rc, sealed=seal.is_file(), evals=len(seen), loader_calls=calls,
+                       fixture_payload_reads=len(reads), all_payload_reads_A=bool(reads) and set(reads)=={sha(source)},
+                       used_B=bool(seen) and set(seen)=={sha(cached)})
+            if seal.is_file():
+                obj = json.loads(seal.read_bytes())['calc']
+                ev = obj['loaded_checkpoint_evidence']
+                judge_out = folder/'v1_gates.json'
+                judge = cli(t,'v1-judge','--sealed',seal,'--sha256',f['digest'](seal),'--dft_csv',points,
+                            '--dft_result',dft,'--json',judge_out)
+                row.update(sealed_A=obj['checkpoint']['sha256']==sha(source), successful_loads=ev['successful_loads'],
+                           kind=ev['verified_load_kind'], observed_opens=len(ev['io_ckpt_reads']),
+                           failed_loads=ev['failed_loads'], judge_rc=judge,
+                           judge_pass=judge_out.exists() and json.loads(judge_out.read_bytes()).get('V1_pass'))
+            cases[mode]=row
+for n in ('active_state_dict_control','unit_nested_state_control'):
+    r=cases[n]
+    assert (r['rc'],r['evals'],r['sealed_A'],r['used_B'],r['judge_rc'],r['judge_pass'])==(0,15,True,False,0,True)
+for n in ('attr_only_control','bare_string_config_control','bare_failed_control'):
+    assert cases[n]['rc']==2 and cases[n]['evals']==0 and not cases[n]['sealed']
+admitted=[n for n,r in cases.items() if r.get('sealed_A') and r['used_B'] and r['judge_pass']]
+report=dict(fixture='FJ CPU stand-ins with distinct fresh and cached parameter arrays',sha_A=sha(source),sha_B=sha(cached),
+            gate_admitted_wrong_predictor=admitted,cases=cases)
+dest.write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
+print('controls: 5; sealed A while evaluated B and synthetic judge passed:',admitted)

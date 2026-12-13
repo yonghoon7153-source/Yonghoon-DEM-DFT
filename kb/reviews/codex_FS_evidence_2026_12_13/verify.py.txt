@@ -1,0 +1,61 @@
+"""Offline checksum + claims verification. No third-party imports."""
+import json,sys,hashlib
+from pathlib import Path
+if not __debug__:raise SystemExit('Run without -O')
+base=Path(__file__).resolve().parent
+load=lambda p:json.loads((base/p).read_bytes())
+h=lambda p:hashlib.sha256((base/p).read_bytes()).hexdigest()
+lines=(base/'SHA256SUMS').read_text(encoding='utf8').splitlines()
+for row in lines:
+    sha,k=row.split('  ',1)
+    assert not Path(k).is_absolute() and '..' not in Path(k).parts
+    assert h(k)==sha,k
+pins=load('pins.json')
+for k,digest in pins['sha256'].items():assert h('offline/'+k+'.txt')==digest,k
+for k,oid in pins['git_blob'].items():
+    p=base/'offline'/(k+'.txt')
+    if not p.is_file():continue
+    b=p.read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\x00'+b).hexdigest()==oid,k
+    if 'codex_FS_prompt' in k:assert h(p)==pins['prompt_sha256']
+print('Integrity OK',len(lines),'files + SHA256SUMS')
+get=lambda stem:load('results/'+stem+'.json')
+assert all(r['rc']==0 for r in get('suite').values())
+p=get('fp_loader')
+assert sum(x['rc']==2 and x['evaluations']==0 and not x['sealed'] for x in p.values())==8
+assert sum(x.get('judge_rc')==0 and x['evaluations']==15 for x in p.values())==2
+assert sum(x['status']==2 and not x['old_pass_unchanged'] for x in p['known_load']['gate_cleanup'].values())==3
+m=get('fm_loader')
+assert m.pop('altered_single_inputs_rejected')==17
+assert sum(x['rc']==2 and not x['seal'] for x in m.values())==8 and sum(x['rc']==0 and x['seal'] for x in m.values())==4
+assert m['finite_energy_nonfinite_force']['rc']==4
+x=get('fs_independent')
+a,b=x['warm_A'],x['cold_A']
+assert a['disk_sha256']==b['disk_sha256']==a['sealed_sha256']==b['sealed_sha256']
+assert a['active_sha256']==[x['cold_B']['disk_sha256']]!=b['active_sha256']==[a['disk_sha256']]
+assert a['reported_loads']==1 and a['deserializations']==0 and a['passed'] and not b['passed']
+assert a['calls']==b['calls']==15 and a['judge_rc']==0 and b['judge_rc']==1
+extra=get('fs_load_extra')
+assert len(extra['gate_admitted_wrong_predictor'])==8
+for k in extra['gate_admitted_wrong_predictor']:
+    row=extra['cases'][k]
+    assert row['used_B'] and row['sealed_A'] and row['judge_pass'] and row['evals']==15
+j=get('fs_judge')['cases']
+assert j['missing_sha_value']['old_gate_intact'] and j['missing_sha_value']['rc']==2
+assert not j['output_alias_bad_sha']['input_exists'] and j['output_alias_good_sha']['seal_became_gate']
+assert j['area_string_nan']['pass_present'] and j['area_nan']['pass_present']
+r=get('fs_shell')['cases']
+assert r['control']['seal_valid'] and r['invalid_mode_completed_dir']['run_dir_markers_unchanged']
+assert all(r[k]['rc']==2 and not r[k]['calls'] for k in ('reject_nonempty_PLANE','reject_nonempty_RUN_DIR','partial_requeue_changed_src','invalid_mode_completed_dir'))
+u=get('fs_mutate')['results']
+assert len(u)==20 and all(z['rc'] and not z['traceback'] and z['check_failure'] for z in u)
+s=get('fs_runner_edits')
+assert [s['r'+str(i)]['failed'] for i in range(25,29)]==[['2e'],['2f'],['2g'],['2h']]
+print('Recorded results OK. Same sealed checkpoint SHA, different active parameters and V1 gate outcomes.')
+if '--rerun' in sys.argv:
+    names={'fp_loader','fm_loader','fs_independent','fs_load_extra','fs_judge','fs_shell','fs_runner_edits','v1_preflight'}
+    meta=load('rerun/suite.json')
+    for n in sorted(names):
+        assert meta[n]['rc']==0,n
+        if n!='v1_preflight':assert get(n)==load('rerun/'+n+'.json'),n
+    print('Offline V1 reproduction OK',len(names),'checks/groups. Reproduction success is not a production GO.')

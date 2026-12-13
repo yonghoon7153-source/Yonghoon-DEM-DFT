@@ -1,0 +1,28 @@
+"""Verify every archive member including evidence. Linux or Windows. No jobs."""
+from pathlib import Path
+import json,hashlib
+if not __debug__:raise SystemExit('Run without -O')
+base=Path(__file__).resolve().parent
+lines=(base/'SHA256SUMS').read_text(encoding='utf8').splitlines()
+for s in lines:
+    h,path=s.split('  ',1)
+    assert hashlib.sha256((base/path).read_bytes()).hexdigest()==h,path
+load=lambda n:json.loads((base/'results'/(n+'.json')).read_bytes())
+r=load('fr_read')['cases']
+assert r['approved_010_legacy']['eligible'] and r['last_scf_convergence_line_lost_after_energy']['eligible']
+assert r['last_scf_not_converged_control']['eligible'] is False and r['stress_cutoff_resealed']['eligible']
+assert r['cscan_cutoff_resealed_stale_manifest_digest']['eligible']
+a=load('fr_carry')['runs']
+assert a['first_scf_tainted']['yes_rows']==1 and a['first_scf_g1_force_control']['yes_rows']==0
+assert a['manifest_empty_states']['both_artifacts_unchanged'] and a['manifest_empty_states']['yes_rows']==1
+for k in ['110','111']:
+    p=load('fr_runner')['faces'][k]
+    assert p['shared']['fake_pw_read_different_pp']==0 and p['persistent']['tainted']==1
+    assert p['transient']['fake_pw_read_different_pp']==1 and p['transient']['receipts']==4
+    assert load('fr_mode_control')['faces'][k]['transient']['fake_pw_read_different_pp']==0
+assert all(load('stage1_d3')['byte_identity'].values()) and all(load('stage1_pbe')['byte_identity'].values())
+assert len(load('flfo45'))==45 and all(v['red'] and not v['crash'] for v in load('flfo45'))
+assert [t['launch_memory_gate'] for t in load('fi_r0')['probes']]==[True,True,False,True]
+assert {k:v['rc'] for k,v in load('suite').items() if v['rc']}=={'fo_submit':1}
+assert load('suite')['submit_repin']['rc']==0
+print('Evidence integrity and expected findings verified:',len(lines))

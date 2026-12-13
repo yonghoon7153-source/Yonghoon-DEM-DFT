@@ -1,0 +1,38 @@
+"""Offline FR R0 mutation checks. Usage: python -B -X utf8 fr_r0.py REPO OUT_JSON"""
+import sys, json, re, shutil, tempfile
+from pathlib import Path
+
+repo = Path(sys.argv[1]).resolve()
+sys.path.insert(0, str(repo/'tools/wad'))
+import gb_rigid_separation as gb
+
+src = repo/'db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45'
+raw = repo/'db/raw/dem_req03_gb_relax_r0probe_2026_12_09/r0p111_401923'
+s = (raw/'r0_probe.txt').read_text(encoding='utf-8')
+iteration = re.search(r'ITER=\d+', s).group(0)
+out = {}
+for case, txt in [
+    ('positive',s),
+    ('iter_zero_control', s.replace(iteration,'ITER=0',1)),
+    ('duplicate_iteration',s.replace(iteration,'ITER=0 '+iteration,1)),
+    ('duplicate_result',s.replace('RESULT=통과','RESULT=못읽음 RESULT=통과',1)),
+    ('two_summaries',s.replace('\nNGPU=','\nNGPU=3 PER_CARD_GB=none BASIS=mock\nNGPU=',1)),
+]:
+    assert txt != s or case == 'positive'
+    with tempfile.TemporaryDirectory() as tmp:
+        p, d = Path(tmp)/'probe', Path(tmp)/'in'
+        p.mkdir()
+        shutil.copy2(raw/'SHA256SUMS',p/'SHA256SUMS')
+        shutil.copytree(src,d)
+        (p/'r0_probe.txt').write_bytes(txt.encode())
+        try:
+            r = gb.r0_fill(str(p),str(d),3)
+        except ValueError as err:
+            out[case]='rejected'
+            if case=='iter_zero_control': assert 'ITER' in str(err)
+        else:
+            assert r['probe_sha256'][:12] in (d/'R0.txt').read_text(encoding='utf-8')
+            out[case]='accepted'
+assert out['positive']=='accepted' and out['iter_zero_control']=='rejected'
+print(out)
+Path(sys.argv[2]).write_text(json.dumps(out,indent=2)+'\n',encoding='utf-8')

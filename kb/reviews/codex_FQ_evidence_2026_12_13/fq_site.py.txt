@@ -1,0 +1,30 @@
+"""Compare the published reconstruction test and Stage-0 readout on identical synthetic coordinates."""
+import io, contextlib, tempfile, sys, json
+from pathlib import Path
+from unittest.mock import patch
+root,dst=[Path(x).resolve() for x in sys.argv[1:]]
+ns={}
+f=root/'kb/reviews/codex_FN_evidence_2026_12_13/fn_g0.py.txt'
+exec(compile(f.read_text(encoding='utf8').split("result={'synthetic_only'")[0],f.name,'exec'),ns)
+s=ns['s'];m=ns['sealed']
+a=(4*s.O.V_PRIM_DFT)**(1/3)
+out={'synthetic_only':True,'cases':[]}
+for disp in (0.,.99,1.10,1.25):
+    v=ns['g0']()
+    rc=ns['f'](v,'CuI_cstar')
+    d=[i for i,y in enumerate(rc['symbols']) if y not in ('Li','S')]
+    j=rc['symbols'].index('Cu')
+    for k in ('positions_uma','positions_dft','positions'):
+        rc[k][j,0]+=disp
+    rc['a_conv_A']=a
+    site=s.site_check(rc['positions_uma'],s.O.Cell(3),a,rc['smap'],d,symbols=rc['symbols'])
+    with tempfile.TemporaryDirectory() as td:
+        mf,inp,read=[Path(td)/x for x in ('m.json','input.json','result.json')]
+        s._dump(m,mf);s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=v),inp)
+        argv=['li2s_screen.py','readout','--manifest',str(mf),'--results',str(inp),'--out',str(read)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):code=s.main()
+        assert code==0
+        g=s._load(read)['G0']
+        out['cases'].append(dict(displacement_A=disp,site_reconstructed=site['reconstructed'],g0=g['pass'],g02=g['criteria']['2']['passed'],g04=g['criteria']['4']['passed']))
+dst.write_bytes((json.dumps(out,indent=2)+'\n').encode())
+print(out)

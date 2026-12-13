@@ -1,0 +1,28 @@
+"""One-change negative control, in a disposable copy. No runner in the reviewed tree is edited."""
+import os,sys,subprocess,tempfile,hashlib,json,shutil
+from pathlib import Path
+repo,out=map(lambda x:Path(x).resolve(),sys.argv[1:])
+assert os.geteuid()!=0
+with tempfile.TemporaryDirectory() as tmp:
+    new=Path(tmp)/'copy'
+    for rel in ['tools/wad/run_gb_relax_ibb.sbatch','tools/wad/test_stage2_gbrlx111_110_block.sh','tools/electronic/watch_qe_chain_ibb.sh','tools/lib/qe_gpu_runtime.sh','kb/projects/dem_request03_lpscl_gb_2026_12_07.md']:
+        (new/rel).parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(repo/rel,new/rel)
+    for rel in ['db/inputs/li2s_neb_cellconv_2026_10_09/pseudo','db/inputs/dem_req03_gb_relax_2026_12_08']:
+        shutil.copytree(repo/rel,new/rel)
+    r=new/'tools/wad/run_gb_relax_ibb.sbatch'
+    h=new/'kb/projects/dem_request03_lpscl_gb_2026_12_07.md'
+    sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    before=sha(r)
+    assert before=='88d2a7f7ff043bf63fb157bbc55bac2f0807a831897852d7f25085aa24b8e2e0'
+    needle='pp_files_ok "$PP_TMP" && mv "$PP_TMP"'
+    assert r.read_text().count(needle)==1
+    r.write_text(r.read_text().replace(needle,needle.replace('&& mv','&& chmod 0500 "$PP_TMP" && mv')))
+    h.write_text(h.read_text().replace(before,sha(r)))
+    subprocess.run([sys.executable,Path(__file__).resolve().with_name('fr_runner.py'),new,out],check=True)
+    v=json.loads(out.read_bytes())
+    for a in v['faces'].values():
+        for case in ['transient','persistent','clean','shared']:
+            assert a[case]['dir_mode']==500 and a[case]['fake_pw_read_different_pp']==0 and a[case]['runner_rc']==0
+    v['control']='Only changed temporary copy: chmod 0500 before publication and updated test hub pin. Fresh run only. No claim for malicious owner, parent-directory replacement or resume.'
+    out.write_text(json.dumps(v,indent=2)+'\n')

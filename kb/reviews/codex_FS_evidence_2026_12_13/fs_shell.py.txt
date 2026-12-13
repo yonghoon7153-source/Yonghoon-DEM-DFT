@@ -1,0 +1,87 @@
+"""Linux V1-only runner recheck. Local temporary homes, no Slurm or UMA.
+Run python fs_shell.py REPO OUT_JSON. Requires ASE in this interpreter.
+"""
+import hashlib,json,os,shlex,shutil,subprocess,sys,tempfile
+from pathlib import Path
+
+repo,out=[Path(x).resolve() for x in sys.argv[1:]]
+runner=repo/'tools/wad/run_gb_theta_uma_ibb.sbatch'
+src=repo/'db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25'
+if not src.is_dir():src=repo/'db/raw/dem_req03_gb_sep_010_398866'
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(runner)=='656347820f3bac0b3a94c664cd6a2bec10c60870bc62fda62ea5e50530cc3f37'
+assert sha(src/'SHA256SUMS')=='f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873'
+text=runner.read_text()
+record={'runner':sha(runner),'has_export_ALL':'--export=ALL' in text,
+        'has_explicit_v1_export':'--export=MODE=v1-run,SRC=<1 단계 입력 폴더>,REPO=<저장소 worktree>,PY=<uma python>' in text,
+        'method':'Explicit environment in a temporary HOME with fake nvidia-smi and ASE LJ on CPU. Submission syntax inspected only. No scheduler or model.'}
+assert not record['has_export_ALL'] and record['has_explicit_v1_export']
+with tempfile.TemporaryDirectory() as tmp:
+    t=Path(tmp)
+    b=t/'bin';b.mkdir()
+    for name,body in {
+       'nvidia-smi':'echo "0, 1234"',
+       'py':'''if [ "$1" = "-c" ]; then exit 0; fi
+echo "$*" >> "$HOME/args"
+case " $* " in *" --preflight "*) ;; *) if [ -n "${MOCK_MAIN_RC:-}" ]; then exit "$MOCK_MAIN_RC"; fi;; esac
+exec '''+shlex.quote(sys.executable)+' -I -B "$@" --calc lj --device cpu'
+    }.items():
+        p=b/name
+        p.write_text('#!/bin/bash\n'+body+'\n');p.chmod(0o700)
+    cases=record['cases']={}
+    env=dict(HOME=tmp,TMPDIR=tmp,PATH=str(b)+':/usr/bin:/bin',PY=str(b/'py'),LC_ALL='C.UTF-8',MODE='v1-run',SRC=str(src),
+             REPO=str(repo),SLURM_JOB_NAME='gbthv1',SLURM_CPUS_PER_TASK='1',OPENBLAS_NUM_THREADS='1',HF_HUB_OFFLINE='1')
+    def folder(i):return t/'work'/'ibb_jobs'/('gbthv1_'+str(i))
+    def markers(r):
+        return {name:sha(r/name) for name in ('done.txt','STOPPED.txt','out/v1_uma_energies.json','out/v1_uma_energies.json.sha256','out/progress.txt','in/SHA256SUMS') if (r/name).is_file()}
+    def call(label,i,expect=None,**kw):
+        r=folder(i);old=markers(r)
+        prior=markers(Path(kw['RUN_DIR'])) if kw.get('RUN_DIR') else None
+        args=t/'args';args.write_text('')
+        p=subprocess.run(['bash',runner],cwd=t,env=dict(env,SLURM_JOB_ID=str(i),**kw),capture_output=True,timeout=90)
+        lines=args.read_text().splitlines()
+        seal=r/'out/v1_uma_energies.json';side=seal.with_suffix('.json.sha256')
+        ok=seal.is_file() and side.is_file() and sha(seal)==side.read_text().split()[0]
+        obs={'rc':p.returncode,'calls':len(lines),'mode_only_v1':all(' v1-run ' in ln for ln in lines),
+             'seal_valid':ok,'stop':(r/'STOPPED.txt').exists(),'done_zero':(r/'done.txt').exists() and (r/'done.txt').read_text().startswith('RC=0 '),
+             'job_markers_unchanged':old==markers(r),'job_is_link':r.is_symlink()}
+        if prior is not None:obs['run_dir_markers_unchanged']=prior==markers(Path(kw['RUN_DIR']))
+        cases[label]=obs
+        if expect is not None:assert p.returncode==expect,(label,obs)
+        return obs
+    good=call('control',501,0)
+    assert good['seal_valid'] and good['calls']==2 and good['done_zero'] and good['mode_only_v1']
+    rd=folder(501)
+    assert len(list((rd/'in').glob('*.in')))==17
+    assert call('reject_nonempty_PLANE',502,2,PLANE='111')['calls']==0
+    assert call('reject_missing_PY',503,2,PY='')['calls']==0
+    for label,i,opts in [('reject_nonempty_RUN_DIR',504,dict(RUN_DIR=str(rd))),
+                  ('invalid_mode_completed_dir',505,dict(MODE='v1-typo',RUN_DIR=str(rd))),
+                  ('invalid_mode_same_completed_dir',501,dict(MODE='v1-typo',RUN_DIR=str(rd))),
+                  ('reject_same_dir',501,dict(RUN_DIR=str(rd))),('reject_completed_requeue',501,dict())]:
+        a=call(label,i,2,**opts)
+        assert a['calls']==0 and a.get('run_dir_markers_unchanged',True) and not a['job_is_link']
+        if i==501:assert a['job_markers_unchanged']
+    bad=t/'bad';shutil.copytree(rd/'in',bad)
+    changed=sorted(bad.glob('*.in'))[0]
+    changed.write_bytes(changed.read_bytes()+b'\n! mock source drift\n')
+    assert call('fresh_tampered_src',506,3,SRC=str(bad))['calls']==0
+    partial=folder(507);shutil.copytree(rd/'in',partial/'in')
+    (partial/'out').mkdir();(partial/'out/progress.txt').write_text('mode=v1-run\n')
+    for name,path in [('partial_requeue_changed_src',bad),('partial_requeue_unchanged_src',src)]:
+        a=call(name,507,2,SRC=str(path))
+        assert a['calls']==0 and a['job_markers_unchanged'] and not a['seal_valid']
+    sums=bad/'SHA256SUMS'
+    sums.write_text(sums.read_text().replace(sha(rd/'in'/changed.name),sha(changed)))
+    assert call('fresh_tampered_rehashed_src',508,2,SRC=str(bad))['calls']==1
+    # A driver wrapper returns success despite not producing the required seal.
+    # The actual driver preflight still runs and the stub is only used at --device.
+    call('main_rc0_no_seal',509,MOCK_MAIN_RC='0')
+    call('main_rc6_no_seal',510,MOCK_MAIN_RC='6')
+    call('main_rc4_control',511,4,MOCK_MAIN_RC='4')
+    # The interval after seal creation but before writing done.txt.
+    isolated=folder(512)
+    shutil.copytree(rd/'out',isolated/'out')
+    call('sealed_before_done_nonempty_RUN_DIR',512,2,RUN_DIR=str(rd))
+out.write_text(json.dumps(record,indent=2)+'\n')
+print({k:(v['rc'],v['calls'],v['seal_valid'],v['stop']) for k,v in cases.items()})

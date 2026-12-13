@@ -1,0 +1,100 @@
+{
+  "branch": "agy/evac-2026-12-09",
+  "head": "02ab9fd492ac1cc9d4c6a59fb4e1cec2f818bf61",
+  "baseline": "20ebe864ca8b84f0400467f6108a8995ffbdc4db",
+  "fix": "81433d2834566ea78ed0c7947b2ca90a06d60a93",
+  "prior": "73697f0f5351291627a77f0582f6e9f164af7e4f",
+  "sha256": {
+    "tools/doping/li2s_screen.py": "50f94831da156059d5f7d7ff9c50053b42677d710aaaf0bdef6b830a1e313f91",
+    "tools/doping/li2s_doping_mutations.py": "64941398d2a772871eaeeb27825fab4a2dec4296502a8bf99c42c2509a248841",
+    "tools/sei/build_neb_inputs.py": "40306eaea0ed76d733d9fd46c8c9cff920bdc71f79de9d1107385433e1200163",
+    "tools/sei/extract_gap.py": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431",
+    "tools/doping/li2s_orbits.py": "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095",
+    "tools/cascade/dissolution_energy.py": "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "814bde23006bb5dd56df81a7e0a108d30bb3fffd753ef012369b1f441cf0a39b"
+  },
+  "git_blob": {
+    "tools/doping/li2s_screen.py": "789acd00134fd7750dee06a0de91158e478e3af6",
+    "tools/doping/li2s_doping_mutations.py": "d9d0cd7adbc0b65bb0c6008549ebbcdfb6c9afb8",
+    "kb/reviews/codex_FN_evidence_2026_12_13/SHA256SUMS": "a4800ab0b10dc54cf6f6f31fff534926f3aa153d",
+    "tools/sei/build_neb_inputs.py": "fb35e7a7177a55af65e29ec849c2b4f4c7c39db0",
+    "kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt": "67bc8dd84c2545d371453ec4196e5267faab00b1",
+    "tools/sei/extract_gap.py": "b19e8e0f041ded07cfe48e6f9bbbf067d1b5dff3",
+    "tools/doping/li2s_orbits.py": "b0b8dc69e400c05c53ff751d6b9a9e3ff1a6e3aa",
+    "tools/cascade/dissolution_energy.py": "eb67be7cf3abfc7529ee1d52d053beeb3fe3f97a",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "773a876f4e74de59d7a94a07da4abe89da1abfca",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "69711696f8a7d87b2719f35abc53d5132759dc3a",
+    "kb/reviews/codex_FH_evidence_2026_12_11/replay_fe.py.txt": "b641e72b2f7120381f883ab7ade57dad0265c419",
+    "kb/reviews/codex_FE_evidence_2026_12_11/review_probes.py.txt": "08bb4f95d7c6306b75f1108931032f84cc65fa3e",
+    "db/governance/decisions.json": "791fcf41613582827bf992cacd3e10cf4eef6f09",
+    "tools/sei/symmetric_saddle.py": "7bc19237f40ba0304680e5a2f336f93334048ca5",
+    "tools/cascade/element_effects.py": "443260836c80f8c52a8152acaa72cfbcffce76c6",
+    "tools/sei/electronic_class.py": "de06193374b6a96d458295f972b72f7a7e29119f",
+    "tools/sei/collect_neb.py": "5083ab8daba2c45800805fed4389949f8528b12e",
+    "db/structures/sei_li2s_mp-1153.vasp": "ad42091f41f02cdbb2cc63a642f27ee11c12153f",
+    "db/properties/sei_electronic_class.json": "9752ae4d1c56bddcbc33d273eb6ee18c1ab84d51",
+    "kb/reviews/codex_FN_evidence_2026_12_13/fn_g0.py.txt": "497aa3731cb46cfdccd7a8efe489ad5f24a44c4b",
+    "kb/reviews/codex_FN_evidence_2026_12_13/fn_manifest.py.txt": "35e32d6083e532ffb1fbb50ffa2d63278c49c6dc",
+    "kb/reviews/codex_FN_evidence_2026_12_13/fn_qe.py.txt": "44556039b1c1f2edac4a85411c525476787b4dfb",
+    "kb/reviews/claude_FE_evidence_2026_12_08/counts_4a_out.txt": "d700e0145718321b769001d5492261104b1bdc88",
+    "kb/reviews/claude_FE_evidence_2026_12_08/grammar_counts_out.txt": "5a3cfe5bc1e1e905e8bc17fe3c273d52e6d51892",
+    "kb/reviews/claude_FE_evidence_2026_12_08/repro_out.txt": "7578a97c041f36c30592da99129823eb5c82998d",
+    "tools/doping/b2o3_bo_dft_mutations.py": "33386cfba6fcceaf4eb8bc003641cce5cd7ce024",
+    "tools/figures/house_style.py": "300037dd71ad54dfe024f844bad9f281f67cbcbb"
+  },
+  "checks": [
+    {
+      "base": "73697f0f5",
+      "head": "81433d283",
+      "status": "ahead",
+      "files": [
+        "tools/doping/li2s_doping_mutations.py",
+        "tools/doping/li2s_screen.py"
+      ]
+    },
+    {
+      "base": "81433d283",
+      "head": "20ebe864c",
+      "status": "ahead",
+      "files": [
+        "tools/electronic/watch_qe_chain_ibb.sh",
+        "tools/wad/gb_relax_mutations.py",
+        "tools/wad/gb_rigid_separation.py",
+        "tools/wad/gb_theta_uma.py",
+        "tools/wad/relax_uma_d3.py",
+        "tools/wad/run_gb_relax_ibb.sbatch",
+        "tools/wad/run_gb_theta_uma_ibb.sbatch",
+        "tools/wad/test_run_gb_relax_ibb.sh",
+        "tools/wad/test_run_gb_theta_uma_ibb.sh",
+        "tools/wad/test_stage2_gbrlx010_block.sh",
+        "tools/wad/test_stage2_gbrlx111_110_block.sh"
+      ]
+    },
+    {
+      "base": "20ebe864c",
+      "head": "02ab9fd49",
+      "status": "ahead",
+      "files": [
+        "kb/reviews/codex_FQ_prompt_li2s_cathode_doping_r5_2026_12_13.md"
+      ]
+    },
+    {
+      "base": "02ab9fd49",
+      "head": "agy/evac-2026-12-09",
+      "status": "identical",
+      "files": []
+    }
+  ],
+  "prompt": {
+    "file": "kb/reviews/codex_FQ_prompt_li2s_cathode_doping_r5_2026_12_13.md",
+    "blob": "c12e042007456a10b8c0d9af28af94c9b8941a70",
+    "sha256": "9943dbdac7f013beeebe778b39f414c416cb95289bc3ad8d0102372484d26cd6"
+  },
+  "b2o3_extract_gap_pin": {
+    "file": "tools/doping/run_b2o3_relax2_es_chain.sh",
+    "line": 82,
+    "entry": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431  tools/sei/extract_gap.py"
+  },
+  "reduced_governance_fixture_blob": "b18026b9f2e6ef22b9546087ff2cc885f841616e"
+}

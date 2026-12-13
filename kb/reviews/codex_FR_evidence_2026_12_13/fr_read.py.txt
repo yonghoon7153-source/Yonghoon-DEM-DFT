@@ -1,0 +1,109 @@
+"""FR synthetic intake probes. Usage: python -B -X utf8 fr_read.py REPO OUT_JSON.
+
+Reuse the pinned FO fixture to construct temporary *synthetic* Stage 2 data.
+Only the approved input set and the Stage 1 references are read from REPO.
+"""
+from pathlib import Path
+import sys, hashlib, json, contextlib, io
+
+base=Path(__file__).resolve().parent
+repo, dest=[Path(p).resolve() for p in sys.argv[1:]]
+fx=repo/'kb/reviews/codex_FO_evidence_2026_12_13/fo_legacy.py.txt'
+if not fx.is_file():
+    fx=base/'fo_legacy.py'
+assert hashlib.sha256(fx.read_bytes()).hexdigest()=='cc1459d2c2121911aeb61c497702316361edcda231905222dce8a05d6dee31dc'
+mark='    cli("approved_010_legacy",d,sx,lp)'
+src=fx.read_text(encoding='utf8')
+assert src.count(mark)==1
+src=src[:src.index(mark)]+mark+'\n'+r'''
+    assert cases["approved_010_legacy"]["eligible"]
+    of=d/(op+".out")
+    ot=of.read_text(encoding="utf8")
+    conv="     convergence has been achieved in  14 iterations"
+    last=ot.rindex(conv)
+    assert ot.count(conv)==2
+    last_marker_omitted=ot[:last]+ot[last:].replace(conv,"",1)
+    # Pinned Stage 1 examples place the convergence marker AFTER "!", while
+    # the shipped helper places it before. Check both orderings synthetically.
+    for ref in refs:
+        old_text=(root/ref['ref_out']).read_text(encoding='utf8',errors='replace')
+        assert g._E.search(old_text).start()<g._CONV.search(old_text).start()
+    force_head='     Forces acting on atoms'
+    reordered=ot.replace(conv+'\n','').replace(force_head,conv+'\n'+force_head)
+    assert reordered.count(conv)==2
+    reordered_last=reordered.rindex(conv)
+    head,tail=ot.split("Begin final coordinates")
+    a,b=head.split("ATOMIC_POSITIONS (angstrom)\n")
+    first,rest=b.split("\n",1)
+    el,x,y,z=first.split()
+    shifted=f"{el} {float(x)+1.25:.10f} {y} {z}"
+    assert first in tail
+    for label,test in [
+        ("last_scf_convergence_line_lost",last_marker_omitted),
+        ("convergence_after_energy_control",reordered),
+        ("last_scf_convergence_line_lost_after_energy",reordered[:reordered_last]+reordered[reordered_last:].replace(conv,"",1)),
+        ("last_scf_not_converged_control",ot[:last]+ot[last:].replace(conv,"     convergence NOT achieved after 300 iterations",1)),
+        ("extra_final_coordinate",ot.replace("End final coordinates",shifted+"\nEnd final coordinates")),
+        ("extra_final_coordinate_after_blank",ot.replace("End final coordinates","\n"+shifted+"\nEnd final coordinates")),
+        ("last_scf_geometry_differs_from_final_block",head.replace(first,shifted,1)+"Begin final coordinates"+tail),
+    ]:
+        with save(of,lp):
+            assert test!=ot
+            put(of,test)
+            proof()
+            cli(label,d,sx,lp)
+    si=sx/(stress+'.in')
+    sp=sx/(stress+'.out')
+    sr=sx/(stress+'.receipt')
+    st=si.read_text(encoding="utf8")
+    import re
+    for label,pat,repl in [
+        ('stress_cutoff_resealed',r'(?m)^(\s*ecutwfc\s*=\s*)52\s*$',r'\g<1>30'),
+        ('stress_kmesh_resealed',r'(?m)(K_POINTS[^\n]*\n)[ \t]*\d+[ \t]+\d+[ \t]+\d+[ \t]+0[ \t]+0[ \t]+0',r'\g<1>6 6 1 0 0 0'),
+    ]:
+        changed,n=re.subn(pat,repl,st)
+        if n!=1: continue
+        assert changed!=st
+        with save(si,sp,sr,sx/'SHA256SUMS'):
+            put(si,changed)
+            qe(sx,stress,fg,fg)
+            cli(label+'_stale_control',d,sx,lp)
+            reseal(sx)
+            g._stamp_test_receipt(str(sx),stress)
+            cli(label,d,sx,lp)
+    cx=root/'scan'
+    els,xyz,cell=g._input_geom(str(si))
+    high=g._fake_relax_out(els,[(fg,.01,6.)],bfgs=False,cell=cell,init_pos=xyz,input_name=si.name)
+    put(sp,high)
+    g._stamp_test_receipt(str(sx),stress)
+    cm=g.prepare_cscan(str(d),str(sx),str(cx))
+    for s in cm["states"]:
+        qe(cx,s["tag"],fg+.002,fg+.001)
+        stamp(cx,s["tag"])
+    def scan(label):
+        a=g.read_relax(str(d),stress_dir=str(sx),cscan_dir=str(cx),legacy_proof=str(lp))
+        cases[label]={"eligible":a["dem_input"]["eligible"],"blocked_by":a["dem_input"].get("blocked_by",[]),
+                      "cscan_pass":a["gates"]["R4_pressure"].get("cscan",{}).get("pass")}
+    scan("cscan_control")
+    assert cases["cscan_control"]["eligible"]
+    tag=cm["states"][0]["tag"]
+    ci=cx/(tag+'.in')
+    ct=ci.read_text(encoding="utf8")
+    changed,n=re.subn(r'(?m)^(\s*ecutwfc\s*=\s*)52\s*$',r'\g<1>30',ct)
+    assert n==1
+    put(ci,changed)
+    reseal(cx)
+    stamp(cx,tag)
+    assert cm["states"][0]["in_sha256"]!=digest(ci)
+    scan("cscan_cutoff_resealed_stale_manifest_digest")
+    cm["states"][0]["in_sha256"]=digest(ci)
+    writej(cx/"manifest.json",cm)
+    reseal(cx)
+    scan("cscan_cutoff_resealed_updated_manifest_digest")
+'''
+ns={}
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    exec(compile(src,'<FR-fixture>','exec'),ns)
+filtered={k:{f:v[f] for f in ('rc','eligible','yes_rows','blocked_by','cscan_pass') if f in v} for k,v in ns['cases'].items()}
+dest.write_text(json.dumps({'reader_sha256':ns['report']['reader_sha256'],'synthetic':True,'cases':filtered},ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print([(k,v.get('rc'),v['eligible']) for k,v in filtered.items()])

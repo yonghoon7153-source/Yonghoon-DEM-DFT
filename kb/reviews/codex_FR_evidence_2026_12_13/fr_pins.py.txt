@@ -1,0 +1,32 @@
+"""Check the actual three §19 blocks and the sealed-input inventory without running them."""
+from pathlib import Path
+import json,hashlib,re,sys
+repo,out=map(lambda x:Path(x).resolve(),sys.argv[1:])
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+runner='tools/wad/run_gb_relax_ibb.sbatch'
+hub='kb/projects/dem_request03_lpscl_gb_2026_12_07.md'
+t=(repo/hub).read_text(encoding='utf8')
+data={'runner':sha(repo/runner),'hub_sha':sha(repo/hub),'blocks':{}}
+rdir=repo/'db/inputs/dem_req03_gb_relax_2026_12_08'
+faces=['010_0.25','111_0.45','110_0.47']
+for name,gpu in zip(faces,(3,3,4)):
+    key=name[:3]
+    pp=rdir/name/'PSEUDO_SHA256'
+    sums=rdir/name/'SHA256SUMS'
+    inputs={f.name for f in sums.parent.glob('*.in')}
+    entries={q:h for h,q in [line.split() for line in sums.read_text().splitlines()]}
+    assert inputs | {'R0.txt','manifest.json'}==set(entries)
+    assert all(sha(sums.parent/q)==h for q,h in entries.items())
+    assert all(not re.search(r'(?i)\bpseudo_dir\s*=',(sums.parent/p).read_text()) for p in inputs)
+    bl=[x for x in re.findall(r'(?ms)^' + '\x60'*3+'bash\n(.*?)^'+'\x60'*3,t) if ' -J gbrlx'+key+' ' in x and data['runner'] in x]
+    assert len(bl)==1,key
+    b=bl[0]
+    assert 'NGPU='+str(gpu)+',' in b and 'gpu:rtx3090:'+str(gpu)+' ' in b
+    assert sha(pp) in b and sha(sums) in b
+    assert 'EXPECTED_SUMS_SHA256="$EXP_SUMS"' in b and 'EXPECTED_PP_SUMS_SHA256="$EXP_PP"' in b
+    assert all(sha(rdir/f/'SHA256SUMS') in b for f in faces)
+    data['blocks'][key]=dict(ngpu=gpu,n_inputs=len(inputs),sha256sums=sha(sums),pseudo_sums=sha(pp),
+        no_pseudo_dir_override=True,block_body_sha256=hashlib.sha256(b.encode()).hexdigest(),
+        runner_sha_line=t[:t.index(data['runner'],t.index(b))].count('\n')+1)
+out.write_text(json.dumps(data,indent=2)+'\n')
+print('3/3 pins OK')

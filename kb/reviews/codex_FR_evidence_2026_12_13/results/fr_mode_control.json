@@ -1,0 +1,110 @@
+{
+  "faces": {
+    "111": {
+      "clean": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "missing_step_and_row": "green3",
+      "r0_clean": "recommends_r0",
+      "r0_duplicate_iter": "recommends_r0",
+      "r0_two_summaries": "recommends_r0",
+      "r0_failed_done": "recommends_r0",
+      "shared": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "persistent": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "transient": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      }
+    },
+    "110": {
+      "clean": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "missing_step_and_row": "green3",
+      "r0_clean": "recommends_r0",
+      "r0_duplicate_iter": "recommends_r0",
+      "r0_two_summaries": "recommends_r0",
+      "r0_failed_done": "recommends_r0",
+      "shared": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "persistent": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      },
+      "transient": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "fake_pw_read_different_pp": 0,
+        "tainted": 0,
+        "final_receipt_pinned": 1,
+        "dir_mode": 500,
+        "file_mode": 444,
+        "watcher": "green4"
+      }
+    }
+  },
+  "sealed_inputs_without_pseudo_dir": 8,
+  "uid_is_root": false,
+  "note": "Local mock only. Directory and file modes use octal notation. No input rewriting. Temporary replacement uses rename, no chmod of published PP.",
+  "control": "Only changed temporary copy: chmod 0500 before publication and updated test hub pin. Fresh run only. No claim for malicious owner, parent-directory replacement or resume."
+}

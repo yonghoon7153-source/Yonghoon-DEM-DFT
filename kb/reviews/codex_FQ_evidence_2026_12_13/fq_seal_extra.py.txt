@@ -1,0 +1,114 @@
+"""Synthetic CLI checks only. python fq_seal_extra.py REPO OUTPUT"""
+import copy, contextlib, hashlib, io, json, sys, tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+repo, output = (Path(v).resolve() for v in sys.argv[1:])
+sys.path.insert(0, str(repo / 'tools/doping'))
+import li2s_screen as s
+import dissolution_energy as de
+import build_neb_inputs as bn
+from ase import Atoms
+
+tpl = s._load(repo / 'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json')
+fixture = s._filled_fixture(tpl)
+res = {'scope': 'synthetic fixture only, no production API, calculator or DFT run'}
+
+def invoke(action, *args):
+    with patch.object(sys, 'argv', ['li2s_screen.py', action, '--manifest', str(mf), *map(str, args)]), contextlib.redirect_stdout(io.StringIO()):
+        return s.main()
+
+def check():
+    result = {'check': invoke('manifest-check'), 'seal': invoke('manifest-seal')}
+    try:
+        result['verified'] = bool(s.verify_sealed(s._load(mf)))
+    except s.ReadoutRefused:
+        result['verified'] = False
+    return result
+
+with tempfile.TemporaryDirectory() as d:
+    tmp = Path(d)
+    mf, raw, delta = [tmp / k for k in ('m.json', 'raw.json', 'delta.json')]
+    # shell-fetch rules, synthetic documents only, including a mandatory experimental minimum.
+    snap = dict(date='2026-12-13', mp_database_version='mock', window_eV_per_atom=.10, missing=[], errors={}, chemsys={})
+    def doc(identifier, formula, eh, theory):
+        return dict(material_id='mp-'+str(identifier), formula_pretty=formula, energy_above_hull=eh,
+                    theoretical=theory, deprecated=False)
+    for cs in fixture['mp_snapshot']['chemsys']:
+        docs = [doc(i, el, 0., True) for i,el in enumerate(sorted({e for c in fixture['mp_snapshot']['chemsys'] for e in c.split('-')}),1) if el in cs.split('-')]
+        docs += [doc(201, 'Li2S', 0., True)]
+        if cs == 'Li-S-Zr':
+            docs += [doc(202, 'ZrS2', .01, True), doc(203, 'ZrS2', .17, False), doc(204, 'ZrS2', .20, True)]
+        snap['chemsys'][cs] = dict(subsystems=de.chemsys_subsystems(cs.split('-')), n_docs=len(docs), docs=docs, selected=de.select_shell(docs,.10))
+    expected = [x['material_id'] for x in snap['chemsys']['Li-S-Zr']['selected']]
+    assert 'mp-202' in expected and 'mp-203' in expected and 'mp-204' not in expected
+    for test in ['control', 'omit_in_window', 'omit_observed_min', 'add_excluded', 'change_selected_after_fill', 'outside_docs']:
+        m = copy.deepcopy(snap)
+        rec = m['chemsys']['Li-S-Zr']
+        if test in ('omit_in_window','omit_observed_min'):
+            omit = 'mp-202' if test == 'omit_in_window' else 'mp-203'
+            rec['selected'] = [x for x in rec['selected'] if x['material_id'] != omit]
+        if test == 'add_excluded':
+            rec['selected'].append(rec['docs'][-1])
+        if test == 'outside_docs':
+            rec['selected'].append({'material_id':'mp-999'})
+        s._dump(fixture, mf)
+        s._dump(m, raw)
+        case = {'fill': invoke('mp-fill', '--shell-manifest', raw)}
+        if test == 'change_selected_after_fill':
+            old = s._load(mf)['mp_snapshot']['entries']
+            old['Li-S-Zr']['selected'].remove('mp-202')
+            s._dump({'mp_snapshot.entries':old}, delta)
+            case['set'] = invoke('manifest-set', '--json', delta)
+        case.update(check())
+        sealed = s._load(mf)['mp_snapshot']
+        got = sealed['entries']['Li-S-Zr']['selected']
+        case.update(omitted=sorted(set(expected)-set(got)), extra=sorted(set(got)-set(expected)),
+                    source_hash_matches=sealed['manifest_shell_sha256'] == s._sha256_file(raw))
+        res['shell_'+test] = case
+    assert res['shell_control']['verified'] and not res['shell_outside_docs']['verified']
+    # Only Zr is varied. Li and S are the unchanged manifest's expected strings and hashes;
+    # the wrong-name example is rejected by the builder before reading any UPF content.
+    pp = tmp / 'pseudo'
+    pp.mkdir()
+    a = Atoms('Li50ZrS27',cell=[12,12,12],pbc=True)
+    good, bad = 'zr_pbe_v1.4.uspp.F.UPF', 'Zr.pbe-spn-kjpaw.UPF'
+    for name in [good,bad]:
+        (pp / name).write_text('<PP_HEADER element="Zr" z_valence="12.0" />\n'+name, encoding='ascii')
+    chosen = bn.find_pseudos(str(pp))['Zr']
+    for label, name in [('control',good),('mixed_dir',chosen)]:
+        s._dump(fixture, mf)
+        s._dump({'pseudopotentials.files.Zr.file':name, 'pseudopotentials.files.Zr.sha256':s._sha256_file(pp / name)},delta)
+        case = {'name':name, 'set':invoke('manifest-set','--json',delta)}
+        case.update(check())
+        rec = s._load(mf)
+        case['matches_builder_GBRV_name'] = bool(bn.re.search(bn.GBRV_NAME,name))
+        if label == 'mixed_dir':
+            pool = {e:r['file'] for e,r in rec['pseudopotentials']['files'].items()}
+            try:
+                bn.neutral_cell_inputs(str(tmp/'unused'),'toy',a,pool,str(pp),'scf',target_formula='Li50ZrS27')
+                case['builder'] = 'accepted'
+            except ValueError as e:
+                case['builder'] = str(e)
+        res['pp_'+label] = case
+    assert res['pp_control']['verified']
+    # Descending volume-energy pairs must be kept paired with their volume fractions.
+    s._dump(fixture,mf)
+    eos = fixture['uma_li2s_B0']
+    s._dump({k:eos[k][::-1] for k in ('volumes_A3','energies_eV')},raw)
+    case = {'b0_fit':invoke('b0-fit','--ev',raw)}
+    case.update(check())
+    fit = s._load(mf)['uma_li2s_B0']
+    vref = s.host_prim_volume(fixture['host']['uma']['prim_cell_A'])
+    case.update(fractions=fit['volume_fractions'],true_fractions=[round(v/vref,6) for v in fit['volumes_A3']])
+    res['b0_pairs_descending'] = case
+    # Conflicting fields in valid JSON. The final occurrence wins at the loader.
+    s._dump(s.seal_manifest(fixture),mf)
+    orig = mf.read_text(encoding='utf8')
+    key = '"a_conv_A": '
+    before, sep, after = orig.rpartition(key)
+    assert sep and json.loads(after.split(',',1)[0]) == fixture['host']['uma']['a_conv_A']
+    mf.write_text(before+key+'0, '+key+after,encoding='utf8')
+    res['duplicate_key_after_seal'] = {'check':invoke('manifest-check'),'verified':bool(s.verify_sealed(s._load(mf)))}
+output.write_text(json.dumps(res,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print(json.dumps(res,ensure_ascii=False))

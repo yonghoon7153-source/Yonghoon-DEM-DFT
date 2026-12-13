@@ -1,0 +1,63 @@
+"""Same path, persistent in-process loader cache, cold/warm controls. Stub weights only."""
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import os,sys,hashlib,json,tempfile,runpy
+import numpy as np
+repo,dest=map(lambda p:Path(p).resolve(),sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as t
+f=runpy.run_path(str(repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+src=repo/t.V1_SRC_DEFAULT
+sha=lambda x:hashlib.sha256(x).hexdigest()
+A,B=b'\x03a',b'\x00b'
+cache={};report={}
+with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,dict(HOME=td,USERPROFILE=td,HF_HUB_OFFLINE='1')):
+    home=Path(td)
+    csv,doc=f['synth_curve'](home,json.loads((src/'manifest.json').read_bytes()),t.G.DELTAS)
+    path=home/'weights.pt'
+    with f['public_loader_stub'](path,True):
+        mod=sys.modules['fairchem.core.pretrained_mlip']
+        torch=sys.modules['torch']
+        C=sys.modules['fairchem.core.calculate.ase_calculator'].FAIRChemCalculator
+        orig=C.calculate
+        def read(p):
+            raw=Path(p).read_bytes()
+            reads.append(sha(raw))
+            return {'state_dict':{'layer.weight':np.frombuffer(raw,dtype=np.uint8).copy()}}
+        def unit(p):
+            if p not in cache:
+                cache[p]=SimpleNamespace(checkpoint_path=str(p),weights=torch.load(p)['state_dict']['layer.weight'])
+            return cache[p]
+        def calc(self,*a,**kw):
+            orig(self,*a,**kw)
+            arr=self.predictor.weights
+            seen.append(sha(arr.tobytes()))
+            self.results['energy']=float(arr[0])*float(self.atoms.cell[2,2])
+        torch.load=read
+        mod.load_predict_unit=unit
+        mod.get_predict_unit=lambda name,**kw:mod.load_predict_unit(path)
+        C.calculate=calc
+        for name in ('cold_B','warm_A','cold_A'):
+            if name!='warm_A':cache.clear()
+            if name!='cold_A':path.write_bytes(B if name=='cold_B' else A)
+            target=home/name;seen=[];reads=[]
+            rc=f['cli'](t,'v1-run','--src',src,'--out',target,'--device','cpu')
+            seal=target/t.SEALED_V1;gate=target/'gates.json'
+            row=dict(rc=rc,seal_exists=seal.exists(),calls=len(seen),deserializations=len(reads),
+                     disk_sha256=f['digest'](path),active_sha256=sorted(set(seen)))
+            if seal.is_file():
+                spec=json.loads(seal.read_bytes())['calc']
+                ev=spec['loaded_checkpoint_evidence']
+                j=f['cli'](t,'v1-judge','--sealed',seal,'--sha256',f['digest'](seal),'--dft_csv',csv,'--dft_result',doc,'--json',gate)
+                row.update(sealed_sha256=spec['checkpoint']['sha256'],reported_loads=ev['successful_loads'],
+                           judge_rc=j,passed=json.loads(gate.read_bytes())['V1_pass'] if gate.exists() else None)
+            report[name]=row
+dest.write_text(json.dumps(report,indent=2)+'\n')
+for k,r in report.items():print(k,r['rc'],r['deserializations'],r['calls'],r.get('passed'))
+assert all(r['calls']==15 and r['disk_sha256']==r['sealed_sha256'] for r in report.values())
+x,y,z=report.values()
+assert x['passed'] and y['passed'] and not z['passed']
+assert y['sealed_sha256']==z['sealed_sha256']==sha(A)
+assert y['active_sha256']==x['active_sha256']==[sha(B)] and z['active_sha256']==[sha(A)]
+assert (x['deserializations'],y['deserializations'],z['deserializations'])==(1,0,1)

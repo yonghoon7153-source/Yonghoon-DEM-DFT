@@ -1,0 +1,18 @@
+"""Check archive integrity and optionally compare replayed JSON to FQ observations."""
+from pathlib import Path
+import hashlib,sys,json
+d=Path(__file__).resolve().parent
+count=0
+for line in (d/'SHA256SUMS').read_text(encoding='utf8').splitlines():
+    h,k=line.split('  ',1);p=(d/k).resolve()
+    if d not in p.parents or not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest()!=h:raise SystemExit('check failed '+k)
+    count+=1
+print('sha256 verified',count)
+if '--compare' in sys.argv:
+    n=0
+    for f in sorted((d/'reference').glob('*.json')):
+        if f.name=='mutations.json' and '--quick' in sys.argv:continue
+        t=d/'results'/f.name
+        if not t.is_file() or json.loads(t.read_bytes())!=json.loads(f.read_bytes()):raise SystemExit('observation differs: '+f.name)
+        n+=1
+    print('observed JSON matched',n)

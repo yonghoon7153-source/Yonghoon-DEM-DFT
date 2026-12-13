@@ -1,0 +1,37 @@
+"""Positive and negative controls for FN G0 4, equality, raw procedure and G1."""
+import json,sys,copy,contextlib,io
+from pathlib import Path
+root,out=map(lambda s:Path(s).resolve(),sys.argv[1:])
+ns={}
+f=root/'kb/reviews/codex_FN_evidence_2026_12_13/fn_g0.py.txt'
+exec(compile(f.read_text(encoding="utf-8").split("result={'synthetic_only'")[0],f.name,'exec'),ns)
+s=ns['s'];dec=s.decisions_from_manifest(ns['sealed'])
+r={'synthetic_only':True,'cases':{}}
+for target,tag in ((.14,'outside'),(.25,'inside')):
+    for action in ('stale','derived','omit'):
+        v=ns['g0']()
+        v['rel_energy_groups']['CuI'][2]['dft']['value']=target
+        if action=='derived':ns['refresh_e2'](v)
+        if action=='omit':del v['E2']
+        t=s.gate_g0(v,dec);q=t['criteria']['4']
+        r['cases'][tag+'_'+action]=dict(g0=t['pass'],c4=q['passed'],raw_used=bool(q.get('derived')),stale_rejected='요약' in q.get('why',''))
+        assert (q['passed'] is None if action=='stale' else q['passed']==(tag=='inside'))
+for shift in (-.11,.11):
+    t=s.gate_g0(ns['g0'](0,shift),dec)
+    r['cases']['tie_'+('negative' if shift<0 else 'positive')]=dict(g0=t['pass'],c3=t['criteria']['3']['passed'])
+v=ns['g0']()
+t=s.gate_g0(v,dec)
+r['base_g0']=t['pass']
+base=ns['pair']()
+base['dgap_zr_4b']['value']=base['dgap_zr_8c']['value']
+for site in ('8c','4b'):
+    p=base['dgap_zr_'+site]
+    p['g0_parent']=t['criteria']['3']['geometry_hash_'+site]
+    p['structure_fingerprint']=p['source_sha256']
+    p['lineage_dir']='scratch/common.save'
+same_rel=s.gate_g1(t,**base)
+for site in ('8c','4b'):base['dgap_zr_'+site]['lineage_dir']='/trial/'+site+'/scratch/common.save'
+abs_paths=s.gate_g1(t,**base)
+r['relative_dir_collision']={'relative':same_rel['state'],'absolute':abs_paths['state']}
+out.write_bytes((json.dumps(r,indent=2)+'\n').encode())
+print(r)
