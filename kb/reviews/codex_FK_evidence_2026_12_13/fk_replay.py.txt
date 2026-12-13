@@ -1,0 +1,35 @@
+"""Pinned local replay. Only synthetic tests and file reads."""
+import concurrent.futures as cf, os, json, re, subprocess, sys, hashlib
+from pathlib import Path
+base=Path(__file__).resolve().parent
+repo=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base/"source"
+out=base/"replay"
+out.mkdir(exist_ok=True)
+os.environ.update(PYTHONUTF8="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+pins=json.loads((base/"pins.json").read_text())
+deps=json.loads((base/"dependencies.json").read_text())
+git={**pins["git_blob"],**deps}
+for p,sha in git.items():
+    b=(repo/p).read_bytes()
+    assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()==sha,p
+for p,sha in pins["sha256"].items():
+    assert hashlib.sha256((repo/p).read_bytes()).hexdigest()==sha,p
+print("pins",len(pins["sha256"]),len(git),flush=True)
+tests=["tools/doping/li2s_screen.py","tools/doping/li2s_orbits.py","tools/sei/build_neb_inputs.py","tools/sei/extract_gap.py","tools/cascade/dissolution_energy.py","tools/doping/li2s_doping_mutations.py","tools/doping/b2o3_bo_dft_es.py"]
+cmds={Path(p).stem:[p,"--selftest"] for p in tests}
+for key,params in {"fh_seal_checks":["--source",repo,"--output"],"fh_gap_probes":[repo,"--output"],"fh_g1_probes":[repo],"fh_plan":[repo,"--out"],"replay_fe":[repo,"--out"]}.items():
+    src=repo/"kb/reviews/codex_FH_evidence_2026_12_11"/(key+".py.txt")
+    cmds[key]=[src,*params]+([out/(key+".json")] if key!="fh_g1_probes" else [])
+def run(k):
+    p=subprocess.run([sys.executable,*cmds[k]],cwd=repo,capture_output=True,text=True,encoding="utf8",errors="replace")
+    log=p.stdout+"\n"+p.stderr
+    (out/(k+".internal")).write_text(log,encoding="utf8")
+    if k=="fh_g1_probes" and not p.returncode: (out/(k+".json")).write_text(p.stdout,encoding="utf8")
+    r={"rc":p.returncode}
+    if "--selftest" in cmds[k]:r["count"]=(re.findall(r"\b\d+/\d+\b",log) or [None])[-1]
+    if p.returncode:r["last"]=log.strip().splitlines()[-1].replace(str(repo),"<repo>")
+    print(k,r,flush=True)
+    return k,r
+with cf.ThreadPoolExecutor(max_workers=4) as pool:
+    rows=dict(pool.map(run,cmds))
+(out/"replay.json").write_text(json.dumps(rows,indent=2),encoding="utf8")

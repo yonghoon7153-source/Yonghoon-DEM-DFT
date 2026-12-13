@@ -1,0 +1,33 @@
+"""42 new/changed mutation tuples vs FH (tools/doping/li2s_doping_mutations.py at 07ba98dae, SHA-256 7b5d7cb97a4a93ebfb54a45cea5dea21805f19c1cb921b618f0621a961ad4b8b)."""
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
+import tempfile, json, subprocess, sys, shutil, os, hashlib
+repo=Path(sys.argv[1]).resolve()
+dst=Path(sys.argv[2])
+os.environ.update(PYTHONUTF8="1",PYTHONDONTWRITEBYTECODE="1",OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
+sys.path.insert(0,str(repo/"tools/doping"))
+import li2s_doping_mutations as m
+assert hashlib.sha256((repo/"tools/doping/li2s_doping_mutations.py").read_bytes()).hexdigest()=="b3baf0bbf6db8e1d02de3c0b6b649ece2a5ef0a502cb880d99513675261fa3d1"
+jobs=[(k,i,p,x,kind) for k,(p,items,kind) in m.TARGETS.items() for i,x in enumerate(items)
+      if x[0].startswith("FH ") or (k=="screen" and i in [61,82,111,119,128,138,139])]
+assert len(jobs)==42
+with tempfile.TemporaryDirectory() as d:
+    sandbox=Path(d)
+    for n in {**json.loads(Path(__file__).with_name("pins.json").read_text())["git_blob"],**json.loads(Path(__file__).with_name("dependencies.json").read_text())}:
+        f=sandbox/n
+        f.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(repo/n,f)
+    def test(job):
+        k,i,p,(name,old,new),kind=job
+        t=p.read_text(encoding="utf8")
+        assert t.count(old)==1
+        mp=(sandbox/p.relative_to(repo)).with_name('_mut_'+str(i)+'_'+p.name)
+        mp.write_text(t.replace(old,new),encoding='utf8')
+        r=subprocess.run([sys.executable,str(mp),"--selftest"],capture_output=True,encoding='utf-8',errors='replace',timeout=360,cwd=sandbox)
+        hit,summary=m.is_red(kind,r.stdout,r.returncode)
+        return dict(target=k,index=i,name=name,red=hit,rc=r.returncode,summary=summary,first_failed_check=m.first_fail(r.stdout),
+                    exception=next((a for a in reversed(r.stderr.splitlines()) if 'Error:' in a),None))
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        records=list(pool.map(test,jobs))
+dst.write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+print("red",sum(r['red'] for r in records),"total",len(records),"exceptions",sum(bool(r['exception']) for r in records))

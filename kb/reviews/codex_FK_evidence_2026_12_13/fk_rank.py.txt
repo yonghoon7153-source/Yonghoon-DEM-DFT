@@ -1,0 +1,95 @@
+"""python fk_rank.py PINNED_ROOT fk_rank_results.json. No science runs. Uses archived synthetic FH setup."""
+import copy, contextlib, io, json, pathlib, sys, tempfile
+from unittest.mock import patch
+from pathlib import Path
+sys.dont_write_bytecode = True
+root = Path(sys.argv[1]).resolve()
+dst = Path(sys.argv[2])
+src = root / "kb/reviews/codex_FH_evidence_2026_12_11/fh_g1_probes.py.txt"
+exec(compile(src.read_text("utf-8").split("def run_case(")[0], src.name, "exec"))
+
+def sample():
+    return {"manifest_sha256":sealed["seal"]["sha256"],"g0":g0_input(-.04),
+            "g1":{"dgap_zr_8c":gap(-.1,"8c"),"dgap_zr_4b":gap(-.1,"4b"),"dgap_cui":gap(-.1)},
+            "g4":{"small":copy.deepcopy(g4_packet),"big":copy.deepcopy(g4_packet)},
+            "ranking":{"entries":[copy.deepcopy(candidate)],"se_E1_corr":s.ok(.05,"eV/cluster")}}
+
+def state(r):
+    return r["ranking"]["entries"][0]["states"]["8c"]
+
+results = {"synthetic_only":True,"cli":{},"rank_temporary_owner_registry":{}}
+def run(tag, r):
+    inp = d / "in.json"
+    out = d / (tag+".json")
+    s._dump(r,inp)
+    argv = ["li2s_screen.py","readout","--manifest",str(d/"seal.json"),"--results",str(inp),"--out",str(out)]
+    with patch.object(sys,"argv",argv),contextlib.redirect_stdout(io.StringIO()):
+        rc = s.main()
+    obj=json.loads(out.read_text("utf-8"))
+    assert rc==0 and obj["G0"]["pass"]
+    results["cli"][tag]={"G1":obj["G1"]["state"],"sites_used":obj["G1"].get("zr_sites_used"),"G4_redo":obj["G4"]["redo_at_444"],"stage2":obj["ranking"]["stage2"]}
+
+with tempfile.TemporaryDirectory() as td:
+    d=Path(td)
+    s._dump(sealed,d/"seal.json")
+    run("both_sites_control",sample())
+    r=sample()
+    r["g1"]["dgap_zr_4b"]=gap(.2,"4b")
+    run("opposite_near_control",r)
+    r["g0"]["zr_8c_minus_4b"]["dft"]=s.ok(-.25,"eV/cell")
+    run("only_change_g0_dft_duplicate_keep_cstar",r)
+    for label,v in (("incomplete1x1",[[0.]]),("null_in_voigt",[0,0,0,None,0,0]),("voigt",[0,0,0,0,0,0])):
+        r=sample()
+        st=state(r)
+        del st["g3"]
+        st["stress_GPa"]=v
+        run("raw_stress_"+label,r)
+    r=sample()
+    r["g1"].pop("dgap_zr_4b")
+    r["g1"]["dgap_zr_8c"].update(source_sha256="a"*64)
+    run("missing_4b",r)
+    r["g1"]["dgap_zr_alt"]=copy.deepcopy(r["g1"]["dgap_zr_8c"])
+    run("duplicate_explicit_8c",r)
+    r["g1"]["dgap_zr_alt"].pop("site")
+    run("same_duplicate_minus_site",r)
+    r["g1"]["dgap_zr"]=r["g1"].pop("dgap_zr_8c")
+    r["g1"]["dgap_zr"].pop("site")
+    run("duplicate_both_untagged",r)
+    for tag,done in (("false",False),("string_false","false"),("true",True)):
+        r=sample()
+        state(r)["g3"]=s.g3_stress([10,10,10,0,0,0],dec)
+        assert state(r)["g3"]["flag"]
+        state(r)["g3_444_verified"]=done
+        run("G3_"+tag,r)
+        r=sample()
+        r["g4"]["big"]["E2"]=gap(-.3)
+        r["ranking"]["g4_redo_completed"]=done
+        run("G4_"+tag,r)
+    r=sample()
+    al=r["ranking"]["entries"][0]
+    al.update(element="Al",group="M3+")
+    state(r)["k_V"]=2
+    al["states"]["4b"]=dict(copy.deepcopy(state(r)),k_V=3,E1_corr=s.failed("synthetic","eV/cluster"))
+    run("Al_4b_failed_control",r)
+    del al["states"]["4b"]
+    run("Al_4b_missing",r)
+    r=sample()
+    r["ranking"]["entries"].append(copy.deepcopy(candidate))
+    run("duplicate_Mg",r)
+    path=d/s.DECISIONS_PATH
+    path.parent.mkdir(parents=True,exist_ok=True)
+    for gate in ("G3","G4"):
+        for who,seen in (("Mg",True),("Ca",True),("Mg",False),("Mg",None),("Mg","false")):
+            row={"id":"synthetic","scope":s.DECISION_SCOPE,"card":s.CARD_PATH,
+                 "status":"active","decision_state":"active","gate_action":{"gate":gate,"choice":"waive","candidates":[who]}}
+            if seen is not None:row["results_seen"]=seen
+            s._dump({"decisions":[row]},path)
+            gates={"g0":{"pass":True},"g1":{"state":"pass"},"g2_mode":"active",
+                   gate.lower()+"_waiver":{"decision_id":"synthetic","choice":"waive","candidate":who}}
+            r=sample()
+            if gate=="G3":
+                gates["g4"]=r["g4"]
+                del state(r)["g3"]
+            out=s.rank(r["ranking"]["entries"],gates,dec,root=d)
+            results["rank_temporary_owner_registry"][gate+"_"+who+"_seen_"+str(seen)]=out["stage2"]
+dst.write_text(json.dumps(results,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

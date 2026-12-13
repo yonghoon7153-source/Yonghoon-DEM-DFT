@@ -299,6 +299,10 @@ evidenceScope: multi-source-primary
   - 임시 worktree(`/tmp/wt_r2_{fh,fi,fj}`), 임시 브랜치, 대체된 `r2_wip_patches_2026_12_11/ (커밋 `1e9e7f277` 보존 · 12-13 삭제)` 정리 완료.
   - 병렬 Codex 3차 재확인 프롬프트 작성 (`CODE_COMMIT_R3 = 290ed5d8e` 기준): **`FK`** (`kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md`) · **`FL`** (`kb/reviews/codex_FL_prompt_dem03_gb_stage2_tools_r3_2026_12_13.md`) · **`FM`** (`kb/reviews/codex_FM_prompt_dem03_gb_theta_amend2_tools_r3_2026_12_13.md`).
 
+- **12-13 12:49 KST (`FK` Codex 3차 재확인 회신 수령 · 반례 5스크립트 JSON 5/5 완전 재현 · 처분표 작성)**:
+  - 원문: `kb/reviews/codex_FK_reply_li2s_cathode_doping_r3_2026_12_13.md` (`290ed5d8e` / `b5416097e` · **NO-GO**: 30칸 작성 GO, 봉인·0단계 보류) · 증거 `kb/reviews/codex_FK_evidence_2026_12_13/` (`SHA256SUMS` 19/19 OK · 원본 ZIP sha256 `cc50dfb0106ba0cf…` · 8/8 SHA-256 & 35/35 Git 객체 일치 · 5개 FK 반례 스크립트 JSON 5/5 완전 일치 재현) · 처분표 `kb/reviews/claude_FK_reconcile_li2s_cathode_doping_r3_2026_12_13.md` (`⚑ agy 정리`).
+  - 기존 FE 12/12 + FH 5개 스크립트 + QE 7.4.1 64/36 이중 좌표표 + `extract_gap.py` 원본 보존(`30d0933b…`) 전부 확인. 추가 변형 반례로 P0 4건(Zr `C*` 2행 직접 차 · Se 국소 힘 좌표/자리표 재계산 · SCF 고유값 `NaN` · 36점 k격자 등가점/다중도) + P1 7건(봉인 고정 계획·양수 `B₀`·G1 자리 추정 제거·상대/절대 경로·`NaN` 이완 좌표·후속 순위 명단/상태/탈출항/응력/면제 범위) + P2 1건 정리 완료 · `FL`/`FM` 회신 대기 중.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

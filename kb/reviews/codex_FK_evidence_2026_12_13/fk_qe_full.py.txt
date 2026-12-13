@@ -1,0 +1,32 @@
+"""Extra positive controls with both site tables and all 64 mesh points.
+Generates QE-format strings only. No calls to pw.x or external files."""
+from pathlib import Path
+import json,sys,contextlib,io
+from unittest.mock import patch
+repo=Path(sys.argv[1]).resolve()
+dst=Path(sys.argv[2])
+probe=Path(__file__).with_name('fk_qe_probe.py')
+with patch.object(sys,'argv',['fk_qe_probe.py',str(repo)]):
+    exec(compile(probe.read_text('utf8').split('scf, nscf = pw(True), pw()')[0],probe.name,'exec'))
+extra='\n   Crystallographic axes\n     site n.     atom                  positions (cryst. coord.)\n'
+for j,v in enumerate([[0,0,0],[.3152,.2835,.2961]],1):
+    co=np.linalg.solve(A.T,v)
+    extra+=f'      {j:4d}        {"Si":6} tau({j:4d}) = ('+''.join(f'{x:11.7f}' for x in co)+'  )\n'
+def augment(txt):
+    return txt.replace('     number of k points=',extra+'\n     number of k points=')
+def full(n):
+    return [(tuple((x if 2*x<=n else x-n)/n for x in v),1) for v in itertools.product(range(n),repeat=3)]
+results={}
+for f in [full,mesh]:
+    ps=f(4)
+    strict=dict(expected_nk_nscf=len(ps),expected_nbnd_nscf=6,expected_degauss_scf=.005,
+                expected_kgrid_nscf=(4,4,4),expected_kpts_nscf=[cart(p) for p,w in ps])
+    sc=augment(pw(True,pts=f(3)))
+    ns=augment(pw(False,pts=ps))
+    tag=f.__name__+'_'+str(len(ps))
+    def status(sc,ns):
+        return S.gap_record(sc,ns,**strict)['status']
+    results[tag]=dict(complete=status(sc,ns),cut=status(sc,ns.split('JOB DONE')[0]),wrong_count=status(sc,ns.replace(f'points={len(ps):6d}',f'points={len(ps)-1:6d}')))
+    assert results[tag]==dict(complete='ok',cut='failed',wrong_count='failed')
+dst.write_text(json.dumps(results,indent=2)+'\n',encoding='utf8')
+print(results)

@@ -1,0 +1,81 @@
+{
+  "synthetic_only": true,
+  "pin": "290ed5d8e",
+  "positive_control": {
+    "G0": true,
+    "G1": "pass",
+    "stage2": [
+      "Mg"
+    ],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "Se_shell_control": {
+    "G0": true,
+    "G1": "pass",
+    "stage2": [
+      "Mg"
+    ],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "Se_first_shell_error": {
+    "G0": false,
+    "G1": "not_evaluated",
+    "stage2": [],
+    "force_problem": null,
+    "G0_force_pass": false
+  },
+  "Li_swap_DFT_with_coords": {
+    "G0": false,
+    "G1": "not_evaluated",
+    "stage2": [],
+    "force_problem": "forward:Se_cstar: UMA/DFT 원자 좌표 또는 순서 불일치",
+    "G0_force_pass": null
+  },
+  "Li_swap_DFT_no_coords": {
+    "G0": true,
+    "G1": "pass",
+    "stage2": [
+      "Mg"
+    ],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "Se_bad_subset_with_empty_vacancy_list": {
+    "G0": false,
+    "G1": "not_evaluated",
+    "stage2": [],
+    "force_problem": "forward:Se_cstar: local_idx ([0]) ≠ 기하 기준 ([0, 27, 29, 33, 45, 54, 55, 57, 63])",
+    "G0_force_pass": null
+  },
+  "Se_bad_subset_omit_empty_vacancy_list": {
+    "G0": true,
+    "G1": "pass",
+    "stage2": [
+      "Mg"
+    ],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "Se_shell_size": 9,
+  "D08_near_Cstar_consistent": {
+    "G0": true,
+    "G1": "user_decision",
+    "stage2": [],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "D08_near_Cstar_stale_dft_delta_only": {
+    "G0": true,
+    "G1": "pass",
+    "stage2": [
+      "Mg"
+    ],
+    "force_problem": null,
+    "G0_force_pass": true
+  },
+  "doubled_B0_seals": false,
+  "B0_negative": true,
+  "B0_non_minimum_seals": true
+}

@@ -1,0 +1,228 @@
+{
+  "synthetic_only": true,
+  "cli": {
+    "both_sites_control": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "opposite_near_control": {
+      "G1": "user_decision",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": []
+    },
+    "only_change_g0_dft_duplicate_keep_cstar": {
+      "G1": "pass",
+      "sites_used": [
+        "8c"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "raw_stress_incomplete1x1": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "raw_stress_null_in_voigt": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "raw_stress_voigt": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "missing_4b": {
+      "G1": "incomplete",
+      "sites_used": null,
+      "G4_redo": [],
+      "stage2": []
+    },
+    "duplicate_explicit_8c": {
+      "G1": "incomplete",
+      "sites_used": null,
+      "G4_redo": [],
+      "stage2": []
+    },
+    "same_duplicate_minus_site": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "duplicate_both_untagged": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "G3_false": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": []
+    },
+    "G4_false": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [
+        "E2"
+      ],
+      "stage2": []
+    },
+    "G3_string_false": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "G4_string_false": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [
+        "E2"
+      ],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "G3_true": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "G4_true": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [
+        "E2"
+      ],
+      "stage2": [
+        "Mg"
+      ]
+    },
+    "Al_4b_failed_control": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": []
+    },
+    "Al_4b_missing": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Al"
+      ]
+    },
+    "duplicate_Mg": {
+      "G1": "pass",
+      "sites_used": [
+        "8c",
+        "4b"
+      ],
+      "G4_redo": [],
+      "stage2": [
+        "Mg",
+        "Mg"
+      ]
+    }
+  },
+  "rank_temporary_owner_registry": {
+    "G3_Mg_seen_True": [
+      "Mg"
+    ],
+    "G3_Ca_seen_True": [],
+    "G3_Mg_seen_False": [],
+    "G3_Mg_seen_None": [
+      "Mg"
+    ],
+    "G3_Mg_seen_false": [
+      "Mg"
+    ],
+    "G4_Mg_seen_True": [
+      "Mg"
+    ],
+    "G4_Ca_seen_True": [
+      "Mg"
+    ],
+    "G4_Mg_seen_False": [],
+    "G4_Mg_seen_None": [
+      "Mg"
+    ],
+    "G4_Mg_seen_false": [
+      "Mg"
+    ]
+  }
+}

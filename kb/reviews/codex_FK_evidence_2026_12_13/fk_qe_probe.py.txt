@@ -1,0 +1,160 @@
+"""FK Q2. Synthetic parser controls only, no calculators.
+
+Run: python fk_qe_probe.py <repo-root> --output fk_qe_results.json
+Header/table widths and band output follow QE 7.4.1 PW/src/summary.f90
+and print_ks_energies.f90. These fixtures are not measured QE output.
+"""
+import argparse
+import itertools
+import json
+from pathlib import Path
+import sys
+import tempfile
+import numpy as np
+
+sys.dont_write_bytecode = True
+ap = argparse.ArgumentParser(description=__doc__)
+ap.add_argument('root', type=Path)
+ap.add_argument('--output', type=Path)
+args = ap.parse_args()
+sys.path.insert(0, str(args.root.resolve() / 'tools' / 'doping'))
+import li2s_screen as S
+import build_neb_inputs as NEB
+
+# Distorted two-atom basis on an oblique fcc primitive cell. Time reversal
+# only. Reduced multiplicities sum to n^3. No reciprocal aliases.
+A = (np.ones((3, 3)) - np.eye(3)) / np.sqrt(2)
+def mesh(n):
+    pts = []
+    for v in itertools.product(range(n), repeat=3):
+        opp = tuple(-x % n for x in v)
+        if v <= opp:
+            pts.append((tuple((x if 2*x <= n else x-n)/n for x in v),
+                        1 if opp == v else 2))
+    assert sum(w for _, w in pts) == n**3
+    return pts
+
+def cart(p):
+    return np.linalg.solve(A, p)
+
+def pw(scf=False, pts=None, folder='./tmp/si.save', width=.005, state='regular',
+       occ=None, missing=False, mismatched=False):
+    if pts is None:
+        pts = mesh(3 if scf else 4)
+    if occ is None:
+        occ = f'  Gaussian smearing, width (Ry)={width:8.4f}' if scf else ''
+    mult = sum(w for _, w in pts)
+    lines = ['     Program PWSCF v.7.4.1 starts',
+             '     lattice parameter (alat) = 10.0000 a.u.',
+             f'     unit-cell volume = {1000*np.linalg.det(A):12.4f} (a.u.)^3',
+             '     number of atoms/cell = 2',
+             '     number of electrons = 8.00',
+             '     number of Kohn-Sham states= 6',
+             '     crystal axes: (cart. coord. in units of alat)']
+    for j, row in enumerate(A, 1):
+        lines.append(f'         a({j}) = (' + ''.join(f'{x:12.7f}' for x in row)+ ' )')
+    if not missing:
+        lines.extend(['', '     site n.     atom                  positions (alat units)',
+                      '         1        Si     tau(   1) = (   0.0000000   0.0000000   0.0000000  )',
+                      '         2        Si     tau(   2) = (   0.3152000   0.2835000   0.2961000  )'])
+    lines.extend(['',f'     number of k points={len(pts):6d}{occ}'])
+    for crystal in (False, True):
+        lines.append(' '*23+('cryst. coord.' if crystal else 'cart. coord. in units 2pi/alat'))
+        for j, (p, w) in enumerate(pts, 1):
+            vec = p if crystal else cart(p)
+            if crystal and mismatched and j == 2:
+                vec = (.15,0.,0.)
+            lines.append(f'        k({j:5d}) = ('+''.join(f'{x:12.7f}' for x in vec)+
+                         f'), wk ={2*w/mult:12.7f}')
+        lines.append('')
+    if scf:
+        lines.append('     End of self-consistent calculation')
+    else:
+        lines.extend(['     The potential is recalculated from file :',
+                      '     '+folder+'/charge-density','     Band Structure Calculation',
+                      '     End of band structure calculation'])
+    for j, (p, _) in enumerate(pts):
+        bands = [-8,-5,-3,1,1.5,4]
+        if j == 1 and state in ('cross', 'nan'):
+            bands[3:5] = [1.8 if state == 'cross' else float('nan'), 2.0]
+        lines.extend(['','          k ='+''.join(f'{x:7.4f}' for x in cart(p))+
+                      ' (   100 PWs)   bands (ev):', '', '  '+''.join(f'{e:9.4f}' for e in bands),
+                      '', '     occupation numbers ', '  '+''.join(f'{e:9.4f}' for e in [1,1,1,1,0,0])])
+    if scf:
+        lines.extend(['     the Fermi energy is     1.2500 ev',
+                      '     convergence has been achieved in   9 iterations',
+                      '     Writing all to output data dir '+folder+'/ :'])
+    else:
+        lines.append('     highest occupied, lowest unoccupied level (ev):     1.0000    1.5000')
+    lines.append('   JOB DONE.')
+    return '\n'.join(lines)+'\n'
+
+scf, nscf = pw(True), pw()
+mesh4 = mesh(4)
+strict = dict(expected_nk_nscf=36, expected_nbnd_nscf=6,
+              expected_degauss_scf=.005, expected_kgrid_nscf=(4,4,4))
+ordered = dict(**strict, expected_kpts_nscf=[cart(p) for p, _ in mesh4])
+cases = {}
+def test(name, sc=scf, ns=nscf, cfg=strict, want='failed'):
+    r = S.gap_record(sc, ns, **cfg)
+    cases[name] = dict(expected=want, observed=r['status'])
+    if r.get('reason'):
+        cases[name]['reason'] = r['reason']
+
+test('nonorthogonal_dual_high_14scf_36nscf', cfg=ordered, want='ok')
+test('crossing_scf_control', sc=pw(True, state='cross'), want='flagged')
+test('nan_in_place_of_crossing_scf_vbm', sc=pw(True, state='nan'), cfg=ordered)
+test('incomplete_latest', ns=nscf+'Program PWSCF\n')
+test('missing_both_site_tables', sc=pw(True, missing=True), ns=pw(missing=True))
+test('mismatched_cart_cryst', ns=pw(mismatched=True))
+test('scf_fixed', sc=pw(True, occ=''))
+test('nscf_smearing', ns=pw(occ='  Gaussian smearing, width (Ry)=  0.0050'))
+test('scf_wrong_width_pinned', sc=pw(True,width=.02))
+test('scf_wrong_width_default', sc=pw(True,width=.02), cfg={})
+test('different_save_dir', ns=pw(folder='./tmp/other.save'))
+test('absolute_read_relative_write', ns=pw(folder='/tmp/si.save'), cfg=ordered)
+bad = mesh4.copy()
+bad[1] = ((.0,.0,.13),2)
+test('off_grid_36_gamma_pinned', ns=pw(pts=bad))
+test('off_grid_36_gamma_count_only', ns=pw(pts=bad),
+     cfg=dict(expected_nk_nscf=36,expected_nbnd_nscf=6))
+# Keep (0,0,+1/2) and replace (0,+1/2,0) by its duplicate (0,0,-1/2).
+# Same count, sum, integer weights, gamma.  One point is missing.
+alias = mesh4.copy()
+assert alias[2] == ((0.,0.,.5),1)
+j = alias.index(((0.,.5,.0),1))
+alias[j] = ((0.,0.,-.5),1)
+assert len(set(tuple(round(4*x)%4 for x in p) for p,_ in alias)) == 35
+test('reciprocal_alias_36_pinned_grid', ns=pw(pts=alias))
+test('reciprocal_alias_36_pinned_points_control', ns=pw(pts=alias),cfg=ordered)
+# Two generic time-reversal pairs cannot have odd multiplicities.
+# Ordered coordinates are unchanged.
+badw = mesh4.copy()
+assert badw[1][1] == badw[3][1] == 2
+badw[1], badw[3] = (badw[1][0],1),(badw[3][0],3)
+test('redistribute_weights_2_2_to_1_3_even_with_ordered_points',ns=pw(pts=badw),cfg=ordered)
+
+with tempfile.TemporaryDirectory() as td:
+    out = Path(td) / 'relax.out'
+    for key, marker, x, want in [
+            ('positive','bfgs converged','1.25','ok'),
+            ('failure','bfgs failed','1.25','failed'),
+            ('nan_coord','bfgs converged','NaN','failed')]:
+        out.write_text('Program PWSCF v.7.4.1\n'+marker+'\nBegin final coordinates\n'
+                       'ATOMIC_POSITIONS (angstrom)\nSi 0.00 0.00 0.00\nSi '+x+' 1.25 1.25\n'
+                       'End final coordinates\nJOB DONE.\n', encoding='ascii')
+        try:
+            NEB.relaxed_rows(str(out), ['Si','Si'])
+            status='ok'
+        except ValueError:
+            status='failed'
+        cases['relax_'+key] = dict(expected=want,observed=status)
+
+report = dict(fixture='Synthetic, QE 7.4.1-style high dual k-tables; no production runs.',
+              rejected_as_expected=sum(v['expected']==v['observed']=='failed' for v in cases.values()),
+              mismatches=[k for k,v in cases.items() if v['expected']!=v['observed']], cases=cases)
+body = json.dumps(report,ensure_ascii=False,indent=2)+'\n'
+if args.output:
+    args.output.write_text(body,encoding='utf-8')
+else:
+    print(body,end='')

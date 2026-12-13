@@ -1,0 +1,105 @@
+"""Synthetic FK readout/seal controls. Usage: python fk_seal_extra.py REPO OUTPUT.json"""
+from contextlib import redirect_stdout
+from copy import deepcopy
+import io
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+import numpy as np
+
+root, out = map(Path, sys.argv[1:])
+sys.path.insert(0, str(root.resolve() / 'tools/doping'))
+import li2s_screen as s
+
+template = root / 'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json'
+fix = s._filled_fixture(json.loads(template.read_text(encoding='utf-8')))
+dec = s.decisions_from_manifest(fix)
+assert s.need(dec,'D08') == 'forward_single_points'
+sealed = s.seal_manifest(fix)
+
+def packet():
+    return {k: s.ok(v, 'eV') for k,v in [('E2', -0.2),('E3_escape_min',0.3),('E3_far_KRA',0.2)]}
+
+state = dict(packet(), k_V=1, E1_corr=s.ok(0.15,'eV/cluster'), escape_present=True,
+             g3=s.g3_stress(np.zeros((3,3)),dec))
+data = dict(manifest_sha256=sealed['seal']['sha256'], g0=s._g0_fixture(),
+            g1=dict(dgap_zr_8c=s.ok(0,'eV'),dgap_zr_4b=s.ok(0.3,'eV'),dgap_cui=s.ok(0,'eV')),
+            g4=dict(small=packet(),big=packet()),
+            ranking=dict(se_E1_corr=s.ok(0.10,'eV/cluster'),
+                         entries=[dict(element='Mg',group='M2+',states={'8c':state})]))
+report = {'synthetic_only':True,'pin':'290ed5d8e'}
+
+def readout(g0):
+    with TemporaryDirectory() as name:
+        mf,ip,op = [Path(name)/f for f in ['mf.json','input.json','output.json']]
+        s._dump(sealed,mf)
+        s._dump(dict(data,g0=g0),ip)
+        args = ['li2s_screen.py','readout','--manifest',str(mf),'--results',str(ip),'--out',str(op)]
+        with patch.object(sys,'argv',args),redirect_stdout(io.StringIO()):
+            if s.main() != 0:
+                raise RuntimeError("unexpected readout error")
+        result=s._load(op)
+    c2=result['G0']['criteria']['2']
+    return dict(G0=result['G0']['pass'],G1=result['G1']['state'],stage2=result['ranking']['stage2'],
+                force_problem=c2.get('why'),G0_force_pass=c2['passed'])
+
+report['positive_control']=readout(data['g0'])
+# Ideal 3x3x3 Se site, local indices derived by the repository itself.
+g0=deepcopy(data['g0'])
+row=next(r for r in g0['forces'] if r['role']=='Se_cstar')
+cell=s.O.Cell(3)
+atoms,smap=s.O.build_atoms(s.O.Family(cell,'4a',0),(),(),fix['host']['uma']['a_conv_A'],'Se')
+dop=[('4a',0)]
+local=s.local_atoms(cell,smap,dop,[],'union')
+row.update(smap=smap,dopant_sites=dop,vacancy_sites=[],symbols=atoms.get_chemical_symbols(),
+           positions=atoms.positions,local_idx=local)
+report['Se_shell_control']=readout(g0)
+row['F_dft'][local[1]]=row['F_uma'][local[1]]+[0.95,0.,0.]
+report['Se_first_shell_error']=readout(g0)
+# Swap two Li rows on DFT only. The two sides have identical symbol lists.
+swapped=deepcopy(g0)
+sr=next(r for r in swapped['forces'] if r['role']=='Se_cstar')
+i=local[1]
+j=next(k for k,el in enumerate(sr['symbols']) if k not in local and el=='Li')
+assert sr['symbols'][i]==sr['symbols'][j]=='Li'
+sr['positions_uma']=sr.pop('positions')
+sr['positions_dft']=sr['positions_uma'].copy()
+for arr in ('positions_dft','F_dft'):
+    sr[arr][[i,j]]=sr[arr][[j,i]]
+report['Li_swap_DFT_with_coords']=readout(swapped)
+del sr['positions_uma'],sr['positions_dft']
+report['Li_swap_DFT_no_coords']=readout(swapped)
+row['local_idx']=[0]
+report['Se_bad_subset_with_empty_vacancy_list']=readout(g0)
+del row['vacancy_sites']
+report['Se_bad_subset_omit_empty_vacancy_list']=readout(g0)
+report['Se_shell_size']=len(local)
+# Check D08 with identical energy rows, both-site E4 and only one stale scalar.
+g0=deepcopy(data['g0'])
+for r in g0['rel_energy_groups']['Zr']:
+    if r['state']=='4b':
+        for model in ('uma','dft'):
+            r[model]['value']-=0.38
+g0['zr_8c_minus_4b']={'uma':s.ok(-0.02,'eV/cell'),'dft':s.ok(-0.07,'eV/cell')}
+report['D08_near_Cstar_consistent']=readout(g0)
+g0['zr_8c_minus_4b']['dft']=deepcopy(data['g0']['zr_8c_minus_4b']['dft'])
+report['D08_near_Cstar_stale_dft_delta_only']=readout(g0)
+# Refit is enforced, but check whether negative curvature can still seal.
+def verified(m):
+    try:
+        return bool(s.verify_sealed(s.seal_manifest(m)))
+    except s.ReadoutRefused:
+        return False
+bad=deepcopy(fix)
+bad['uma_li2s_B0']['B0_GPa']*=2
+report['doubled_B0_seals']=verified(bad)
+bad=deepcopy(fix)
+b=bad['uma_li2s_B0']
+b['energies_eV']=[0.,-1.,1.,1.,1.,-1.,0.]
+f=s.fit_b0(b['volumes_A3'],b['energies_eV'],b['volume_fractions'],s.host_prim_volume(bad['host']['uma']['prim_cell_A']))
+b.update({k:f[k] for k in ('V0_A3','B0_GPa')})
+report['B0_negative']=b['B0_GPa']<0
+report['B0_non_minimum_seals']=verified(bad)
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

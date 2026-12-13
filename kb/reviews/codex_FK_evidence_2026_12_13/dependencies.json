@@ -1,0 +1,17 @@
+{
+  "tools/sei/symmetric_saddle.py": "7bc19237f40ba0304680e5a2f336f93334048ca5",
+  "tools/cascade/element_effects.py": "443260836c80f8c52a8152acaa72cfbcffce76c6",
+  "tools/sei/electronic_class.py": "de06193374b6a96d458295f972b72f7a7e29119f",
+  "tools/sei/collect_neb.py": "5083ab8daba2c45800805fed4389949f8528b12e",
+  "db/structures/modelc_V0_k663.xyz": "af31c546c3a277a4aaa88777bd688d703e7861e7",
+  "db/structures/sei_li2s_mp-1153.vasp": "ad42091f41f02cdbb2cc63a642f27ee11c12153f",
+  "tools/doping/b2o3_bo_readout.py": "1e4c513d2708ca4ae2f1c3acd4ed9b2f583f099e",
+  "tools/figures/house_style.py": "300037dd71ad54dfe024f844bad9f281f67cbcbb",
+  "tools/doping/b2o3_bo_dft_mutations.py": "33386cfba6fcceaf4eb8bc003641cce5cd7ce024",
+  "tools/doping/run_b2o3_relax2_es_chain.sh": "683896488d55cc4e89be14b7f6158b02f7c67857",
+  "tools/doping/b2o3_bo_dft.py": "6e7020f8e24b2791b503bdc7fc29f47caf17d696",
+  "db/properties/sei_electronic_class.json": "9752ae4d1c56bddcbc33d273eb6ee18c1ab84d51",
+  "kb/reviews/claude_FE_evidence_2026_12_08/counts_4a_out.txt": "d700e0145718321b769001d5492261104b1bdc88",
+  "kb/reviews/claude_FE_evidence_2026_12_08/grammar_counts_out.txt": "5a3cfe5bc1e1e905e8bc17fe3c273d52e6d51892",
+  "kb/reviews/claude_FE_evidence_2026_12_08/repro_out.txt": "7578a97c041f36c30592da99129823eb5c82998d"
+}

@@ -1,0 +1,49 @@
+{
+  "branch": "agy/evac-2026-12-09",
+  "review": "FK",
+  "baseline": "290ed5d8e9ac37bf0db0943d384ae73c44947153",
+  "head": "b5416097eda55e206343ee3be00060f39736746d",
+  "branch_vs_head": "identical",
+  "baseline_to_head_commits": 1,
+  "baseline_to_head_paths": [
+    "kb/index.md",
+    "kb/open_items.md",
+    "kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/README.md",
+    "kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/fh_wip_from_0ac182579.patch",
+    "kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/fi_wip_from_0ac182579.patch",
+    "kb/projects/handoff_2026_12_09/r2_wip_patches_2026_12_11/fj_wip_from_0ac182579.patch",
+    "kb/projects/handoff_2026_12_09_agy.md",
+    "kb/reviews/INDEX.md",
+    "kb/reviews/claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md",
+    "kb/reviews/claude_FI_reconcile_dem03_gb_stage2_tools_r2_2026_12_11.md",
+    "kb/reviews/claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md",
+    "kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md",
+    "kb/reviews/codex_FL_prompt_dem03_gb_stage2_tools_r3_2026_12_13.md",
+    "kb/reviews/codex_FM_prompt_dem03_gb_theta_amend2_tools_r3_2026_12_13.md"
+  ],
+  "review_file_count": 8,
+  "stage0_runs": 0,
+  "external_queries_to_mp": 0,
+  "production_calculations": 0,
+  "environment": [
+    "Python 3.13.17",
+    "NumPy 2.5.5",
+    "ASE 3.30.0",
+    "SciPy 1.18.1",
+    "Windows"
+  ],
+  "b2o3_linux_wsl": {
+    "rc": 0,
+    "count": "45/45"
+  },
+  "b2o3_windows_failures": [
+    "smearing SCF",
+    "SCF convergence",
+    "output PP MD5"
+  ],
+  "qe_fixture": "synthetic, no actual production QE output",
+  "qe_print_format_references": [
+    "https://github.com/QEF/q-e/blob/qe-7.4.1/PW/src/summary.f90#L315-L346",
+    "https://github.com/QEF/q-e/blob/qe-7.4.1/PW/src/print_ks_energies.f90#L142-L148"
+  ]
+}

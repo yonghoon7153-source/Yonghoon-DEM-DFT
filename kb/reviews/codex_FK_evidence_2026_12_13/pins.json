@@ -1,0 +1,37 @@
+{
+  "head": "b5416097eda55e206343ee3be00060f39736746d",
+  "base": "290ed5d8e9ac37bf0db0943d384ae73c44947153",
+  "fix": "ca18bd181082125f88ea1136146cf097543e8d13",
+  "sha256": {
+    "tools/doping/li2s_screen.py": "e23f5a67218594a46eda660f8186eb3396c9fb0d16aee8a99b7d29f7cff406a3",
+    "tools/doping/li2s_doping_mutations.py": "b3baf0bbf6db8e1d02de3c0b6b649ece2a5ef0a502cb880d99513675261fa3d1",
+    "tools/sei/build_neb_inputs.py": "f2071ba85abb4acb032ac9586b961a4d4794419b15e7acfaa3283aaf89ee52c9",
+    "tools/sei/extract_gap.py": "30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431",
+    "tools/doping/li2s_orbits.py": "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095",
+    "tools/cascade/dissolution_energy.py": "59d0cad60e9631230d028297e053dbb3f43f704decbe13e83fe3c8511d6006fa",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "5d3209d3351a581f10f6c2277b599b0c3d23bc106bc8309cf35dd9ab120f9777",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "814bde23006bb5dd56df81a7e0a108d30bb3fffd753ef012369b1f441cf0a39b"
+  },
+  "git_blob": {
+    "tools/doping/li2s_screen.py": "a216b8b1895d10d251ef7c35f1830d1e9aaa2857",
+    "tools/doping/li2s_doping_mutations.py": "cafe3a7d8a844cd739aee52da57ace60339796ea",
+    "tools/sei/build_neb_inputs.py": "0d3bff7722e0351fe3c65f270e5e809c069eb264",
+    "tools/sei/extract_gap.py": "b19e8e0f041ded07cfe48e6f9bbbf067d1b5dff3",
+    "tools/doping/li2s_orbits.py": "b0b8dc69e400c05c53ff751d6b9a9e3ff1a6e3aa",
+    "tools/cascade/dissolution_energy.py": "eb67be7cf3abfc7529ee1d52d053beeb3fe3f97a",
+    "db/properties/li2s_cathode_doping_screen_estimand_2026_12_08.json": "773a876f4e74de59d7a94a07da4abe89da1abfca",
+    "db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json": "69711696f8a7d87b2719f35abc53d5132759dc3a",
+    "kb/reviews/codex_FH_evidence_2026_12_11/README_evidence.md": "3c4e55bbcd6730045f6fe3dc7ced84eac558c5e5",
+    "kb/reviews/codex_FH_evidence_2026_12_11/SHA256SUMS": "838e0303e66b37f68491bca51c580d42239070a1",
+    "kb/reviews/codex_FH_evidence_2026_12_11/fh_g1_probes.py.txt": "fd7f4943d0c007446a567ce64ae06883a15590d4",
+    "kb/reviews/codex_FH_evidence_2026_12_11/fh_gap_probes.py.txt": "fcd9ede1dacb0b55228dbdb168abf88cc0b2b763",
+    "kb/reviews/codex_FH_evidence_2026_12_11/fh_plan.py.txt": "ad9c292d1846fad28b14beabc3b827dbb3d9b960",
+    "kb/reviews/codex_FH_evidence_2026_12_11/fh_seal_checks.py.txt": "a16aa5fe51154f18db384b942d608586bc286312",
+    "kb/reviews/codex_FH_evidence_2026_12_11/replay_fe.py.txt": "b641e72b2f7120381f883ab7ade57dad0265c419",
+    "kb/reviews/codex_FE_evidence_2026_12_11/review_probes.py.txt": "08bb4f95d7c6306b75f1108931032f84cc65fa3e",
+    "tools/doping/b2o3_bo_dft_es.py": "a269c97ecbf4657fefd28640e15033d4ff30c623",
+    "db/governance/decisions.json": "791fcf41613582827bf992cacd3e10cf4eef6f09",
+    "kb/reviews/codex_FH_reply_li2s_cathode_doping_r2_2026_12_11.md": "cac0cf030777c97659d8515ed95e64fb448ce47e",
+    "kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md": "1f6fbd36dc82626947c372d9d1a9f52ddfcad8ef"
+  }
+}

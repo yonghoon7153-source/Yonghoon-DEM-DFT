@@ -1,0 +1,80 @@
+"""Offline public CLI / helper probes, no calculator, all changes on temporary synthetic copies."""
+import sys,json,contextlib,io,tempfile,copy,hashlib
+from unittest.mock import patch
+from pathlib import Path
+root=Path(sys.argv[1]).resolve()
+dest=Path(sys.argv[2])
+src = root / "kb/reviews/codex_FH_evidence_2026_12_11/fh_g1_probes.py.txt"
+exec(compile(src.read_text("utf-8").split("def run_case(")[0], src.name, "exec"))
+def cli(*args):
+    with patch.object(sys,"argv",["li2s_screen.py",*map(str,args)]), contextlib.redirect_stdout(io.StringIO()):
+        return s.main()
+m=manifest
+report={"synthetic":True,"template":{"rc":cli('manifest-check','--manifest',manifest_path),
+       "empty":len(s.manifest_missing(m)),"sealed":bool(m.get("seal")),
+       "card_match":hashlib.sha256((root/m["card"]["path"]).read_bytes()).hexdigest()==m["card"]["sha256"],
+       "roster_matches":s.roster_counts()[0]==m['enumeration']['roster']}}
+roster=m["enumeration"]["roster"]
+assert report['template']['roster_matches']
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp)
+    mf,patchfile,res,out=[tmp/k for k in ['test_manifest.json','change.json','in.json','out.json']]
+    def tryseal(changes):
+        s._dump(s._filled_fixture(manifest),mf)
+        s._dump(changes,patchfile)
+        assert cli('manifest-set','--manifest',mf,'--json',patchfile)==0
+        code=cli('manifest-seal','--manifest',mf)
+        return dict(rc=code,verified=code==0 and bool(s.verify_sealed(s._load(mf))))
+    mod=[r for r in roster if not (r["element"]=="Al" and r["site"]=="4b")]
+    assert len(mod)==len(roster)-1
+    report["pre_seal_cli"]={"control":tryseal({}),"bad_threshold":tryseal({"thresholds":{}}),
+         "omit_Al_4b":tryseal({"enumeration.roster":mod}),
+         "wrong_4x4x4":tryseal({"qe.e4_nscf_k":[2,2,2]}),"wrong_width":tryseal({"qe.degauss_Ry":.02})}
+    s._dump(sealed,mf)
+    data={"manifest_sha256":sealed["seal"]["sha256"],"g0":g0_input(-.04),
+          "g1":{"dgap_zr_8c":gap(-.1,"8c"),"dgap_zr_4b":gap(-.1,"4b"),"dgap_cui":gap(-.1)},
+          "g4":{"small":copy.deepcopy(g4_packet),"big":copy.deepcopy(g4_packet)},
+          "ranking":{"entries":[copy.deepcopy(candidate)],"se_E1_corr":s.ok(.05,"eV/cluster")}}
+    def check(d):
+        s._dump(d,res)
+        rc=cli("readout","--manifest",mf,"--results",res,"--out",out)
+        if rc!=0:return dict(rc=rc)
+        x=s._load(out)
+        return dict(rc=rc,g0=x["G0"]["pass"],g1=x["G1"]["state"],stage2=x["ranking"]["stage2"],held=len(x['ranking']['held']))
+    results=report["post_seal_cli"]={}
+    results['no_orbit_or_hop_ids']=check(data)
+    state=data["ranking"]["entries"][0]["states"]["8c"]
+    state['E3_escape_min']=s.failed('missing hop','eV')
+    results['failed_escape_true']=check(data)
+    state["escape_present"]=None
+    results['failed_escape_null']=check(data)
+    state["escape_present"]=False
+    results['failed_escape_false']=check(data)
+    state["escape_present"]=True
+    state['E3_escape_min']=gap(.3)
+    state['orbit_cstar']='not_a_planned_orbit'
+    results['unknown_orbit']=check(data)
+    state['orbit_cstar']=None
+    ca=copy.deepcopy(candidate)
+    ca['element']='Ca'
+    data['ranking']['entries'].append(ca)
+    results['Mg_Ca']=check(data)
+    del data['ranking']['entries'][0]
+    results['drop_Mg_same_seal']=check(data)
+def rejects(f):
+    try:f()
+    except ValueError as e:return str(e).split(' ')[0]
+    return False
+configs=[{'orbit_id':'A','energy':s.ok(.1,'eV/cell')},{'orbit_id':'B','energy':s.ok(-.1,'eV/cell')}]
+esc=[{'hop_id':'h1','escape':gap(.4)},{'hop_id':'h2','escape':gap(.2)}]
+far={'KRA':gap(.15),'asym_eV':0.}
+p=report['fh_plan_split']={}
+p['omit_orbit_list']=rejects(lambda:s.pick_cstar(configs[:1]))
+p['omit_hop_list']=rejects(lambda:s.e3_summary(esc[:1],far,True,dec))
+p['fixed_plan_missing_orbit_complete']=s.pick_cstar(configs[:1],['A','B'])['complete']
+p['fixed_plan_missing_hop_status']=s.e3_summary(esc[:1],far,True,dec,['h1','h2'])['E3_escape_min']['status']
+p['truncate_both_orbit_complete']=s.pick_cstar(configs[:1],['A'])['complete']
+p['truncate_both_hop_status']=s.e3_summary(esc[:1],far,True,dec,['h1'])['E3_escape_min']['status']
+p['null_with_profiles_status']=s.e3_summary(esc,far,None,dec)['E3_escape_min']['status']
+dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+print(json.dumps(report,ensure_ascii=False))

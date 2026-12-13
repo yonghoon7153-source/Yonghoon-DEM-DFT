@@ -1,0 +1,47 @@
+{
+  "li2s_screen": {
+    "rc": 0,
+    "count": "120/120"
+  },
+  "li2s_orbits": {
+    "rc": 0,
+    "count": "40/40"
+  },
+  "build_neb_inputs": {
+    "rc": 0,
+    "count": "137/137"
+  },
+  "extract_gap": {
+    "rc": 0,
+    "count": null
+  },
+  "dissolution_energy": {
+    "rc": 0,
+    "count": "34/34"
+  },
+  "li2s_doping_mutations": {
+    "rc": 0,
+    "count": "18/18"
+  },
+  "b2o3_bo_dft_es": {
+    "rc": 1,
+    "count": "42/45",
+    "last": "selftest: 42/45 FAIL"
+  },
+  "fh_seal_checks": {
+    "rc": 0
+  },
+  "fh_gap_probes": {
+    "rc": 0
+  },
+  "fh_g1_probes": {
+    "rc": 0
+  },
+  "fh_plan": {
+    "rc": 1,
+    "last": "ValueError: expected_orbits (봉인된 계획 orbit_id 목록) 가 필수다 — 예상 열거 목록 없이 C* 를 판정하지 않는다"
+  },
+  "replay_fe": {
+    "rc": 0
+  }
+}

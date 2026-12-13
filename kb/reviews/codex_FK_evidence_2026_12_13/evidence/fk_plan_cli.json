@@ -1,0 +1,105 @@
+{
+  "synthetic": true,
+  "template": {
+    "rc": 2,
+    "empty": 30,
+    "sealed": false,
+    "card_match": true,
+    "roster_matches": true
+  },
+  "pre_seal_cli": {
+    "control": {
+      "rc": 0,
+      "verified": true
+    },
+    "bad_threshold": {
+      "rc": 2,
+      "verified": false
+    },
+    "omit_Al_4b": {
+      "rc": 0,
+      "verified": true
+    },
+    "wrong_4x4x4": {
+      "rc": 0,
+      "verified": true
+    },
+    "wrong_width": {
+      "rc": 0,
+      "verified": true
+    }
+  },
+  "post_seal_cli": {
+    "no_orbit_or_hop_ids": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "held": 0
+    },
+    "failed_escape_true": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [],
+      "held": 1
+    },
+    "failed_escape_null": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "held": 0
+    },
+    "failed_escape_false": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "held": 0
+    },
+    "unknown_orbit": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Mg"
+      ],
+      "held": 0
+    },
+    "Mg_Ca": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Ca",
+        "Mg"
+      ],
+      "held": 0
+    },
+    "drop_Mg_same_seal": {
+      "rc": 0,
+      "g0": true,
+      "g1": "pass",
+      "stage2": [
+        "Ca"
+      ],
+      "held": 0
+    }
+  },
+  "fh_plan_split": {
+    "omit_orbit_list": "expected_orbits",
+    "omit_hop_list": "expected_escape_hops",
+    "fixed_plan_missing_orbit_complete": false,
+    "fixed_plan_missing_hop_status": "failed",
+    "truncate_both_orbit_complete": true,
+    "truncate_both_hop_status": "ok",
+    "null_with_profiles_status": "undefined"
+  }
+}

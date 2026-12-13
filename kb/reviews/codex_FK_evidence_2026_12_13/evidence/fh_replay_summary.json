@@ -1,0 +1,224 @@
+{
+  "baseline": "290ed5d8e9ac37bf0db0943d384ae73c44947153",
+  "synthetic": true,
+  "FE_replay_adapter": {
+    "seal_nonratified": true,
+    "duplicate_orbit": true,
+    "QE_parity_without_composition": true,
+    "incomplete_final_segment": true,
+    "G0_subset_wrong_DFT_unit": true,
+    "host_antisite": true,
+    "G4_embeddings": true,
+    "G4_without_escape": true,
+    "NEB_without_images": true,
+    "incomplete_nscf": true,
+    "readout_without_owner_or_G4": true,
+    "B0_mislabeled_schedule": true
+  },
+  "FH_13": {
+    "B0_sealed_verified": {
+      "fit_complete_control": true,
+      "incorrect_volume_schedule_control": false,
+      "one_energy_missing": false,
+      "inconsistent_cached_modulus": false
+    },
+    "G0_pass": {
+      "complete_control": true,
+      "higher_error_control_80_atoms": false,
+      "same_structure_common_truncation_79_atoms": false,
+      "force_units_omitted_one_role": false,
+      "force_units_explicit_incorrect_control": false
+    },
+    "stage2": {
+      "complete_G3_G4_control": [
+        "Mg"
+      ],
+      "no_G4_control": [],
+      "G4_only_small_no_444_measurements": [],
+      "no_G3_stress_result": []
+    }
+  },
+  "FH_gap_23": {
+    "cartesian_control": [
+      "ok",
+      "ok"
+    ],
+    "high_verbosity_scf": [
+      "ok",
+      "ok"
+    ],
+    "high_verbosity_nscf": [
+      "ok",
+      "ok"
+    ],
+    "high_verbosity_pair": [
+      "ok",
+      "ok"
+    ],
+    "latest_run_complete_control": [
+      "ok",
+      "ok"
+    ],
+    "latest_run_truncated_control": [
+      "failed",
+      "failed"
+    ],
+    "swapped_roles_control": [
+      "failed",
+      "failed"
+    ],
+    "missing_band_block_control": [
+      "failed",
+      "failed"
+    ],
+    "short_band_block_control": [
+      "failed",
+      "failed"
+    ],
+    "duplicate_band_block_no_qe_edge_line": [
+      "failed",
+      "failed"
+    ],
+    "duplicate_band_block_with_qe_edge_control": [
+      "failed",
+      "failed"
+    ],
+    "two_distinct_off_mesh_bands_path_as_nscf": [
+      "failed",
+      "failed"
+    ],
+    "mismatched_sites_control": [
+      "failed",
+      "failed"
+    ],
+    "mismatched_save_name_control": [
+      "failed",
+      "failed"
+    ],
+    "missing_site_tables_both": [
+      "failed",
+      "failed"
+    ],
+    "missing_geometry_both": [
+      "failed",
+      "failed"
+    ],
+    "fixed_occupation_scf": [
+      "failed",
+      "failed"
+    ],
+    "smearing_nscf_control": [
+      "failed",
+      "failed"
+    ],
+    "relax_converged_control": [
+      "ok",
+      "ok"
+    ],
+    "relax_old_success_new_incomplete_control": [
+      "failed",
+      "failed"
+    ],
+    "relax_absent_positive_marker": [
+      "failed",
+      "failed"
+    ],
+    "relax_explicit_bfgs_failure": [
+      "failed",
+      "failed"
+    ],
+    "relax_old_success_new_bfgs_failure": [
+      "failed",
+      "failed"
+    ]
+  },
+  "FH_G1_19": {
+    "near_opposite_control": [
+      "user_decision",
+      []
+    ],
+    "near_missing_alt_control": [
+      "incomplete",
+      []
+    ],
+    "near_opposite_missing_redundant_delta": [
+      "user_decision",
+      []
+    ],
+    "near_opposite_missing_redundant_delta_both_primary_widen": [
+      "user_decision",
+      []
+    ],
+    "near_opposite_stale_redundant_delta": [
+      "incomplete",
+      []
+    ],
+    "near_no_alt_and_no_duplicate_delta": [
+      "incomplete",
+      []
+    ],
+    "near_same_site_aliased_as_alt": [
+      "incomplete",
+      []
+    ],
+    "near_active_unrelated_decision": [
+      "user_decision",
+      []
+    ],
+    "near_same_card_prerun_decision": [
+      "user_decision",
+      []
+    ],
+    "near_bare_choice_control": [
+      "user_decision",
+      []
+    ],
+    "near_unknown_decision_control": [
+      "user_decision",
+      []
+    ],
+    "near_wrong_units_alt": [
+      "incomplete",
+      []
+    ],
+    "just_inside_energy_threshold": [
+      "user_decision",
+      []
+    ],
+    "at_negative_energy_threshold": [
+      "pass",
+      [
+        "Mg"
+      ]
+    ],
+    "at_positive_energy_threshold": [
+      "close",
+      []
+    ],
+    "far_4b_lower_but_8c_selected_as_primary": [
+      "close",
+      []
+    ],
+    "far_4b_lower_correct_site_control": [
+      "close",
+      []
+    ],
+    "near_metallic_vs_widen": [
+      "user_decision",
+      []
+    ],
+    "far_wrong_units_primary": [
+      "incomplete",
+      []
+    ]
+  },
+  "FH_plan_split": {
+    "omit_orbit_list": "expected_orbits",
+    "omit_hop_list": "expected_escape_hops",
+    "fixed_plan_missing_orbit_complete": false,
+    "fixed_plan_missing_hop_status": "failed",
+    "truncate_both_orbit_complete": true,
+    "truncate_both_hop_status": "ok",
+    "null_with_profiles_status": "undefined"
+  }
+}
