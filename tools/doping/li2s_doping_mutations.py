@@ -85,9 +85,10 @@ M_SCR = [
  # 매니페스트 (⑨ 문 연동)
  ("빈 문자열 = 빈 칸", "    return v is None or (isinstance(v, (str, list, dict, tuple)) and len(v) == 0)", "    return v is None"),
  ("안 고른 결정 → 봉인 거부", "            miss.append(f\"결정 {did} ({d.get('topic', '')}) 안 고름\")", "            pass"),
- ("PP 해시 = 10-09", "        if info.get('expected_sha256') and info.get('sha256') and info['sha256'] != info['expected_sha256']:",
-  "        if False:"),
- ("MP 스냅숏 계 빠짐", "    if ent and lost:", "    if False:"),
+ ("PP 해시 = 10-09", "                if info.get('expected_sha256') and psha.lower() != str(info['expected_sha256']).lower():",
+  "                if False:"),
+ ("MP 스냅숏 계 빠짐", "            if lost:\n                miss.append(f'MP 스냅숏에 없는 계 {lost}')",
+  "            if False:\n                miss.append(f'MP 스냅숏에 없는 계 {lost}')"),
  ("MP 창 0.10", "    if _get(m, 'mp_snapshot.window_eV_per_atom') != 0.10:", "    if False:"),
  ("카드 파일 해시", "        if _sha256_file(os.path.join(root, CARD_PATH)) != _get(m, 'card.sha256'):", "        if False:"),
  ("결정 active", "        if not decision_is_active(root, did):", "        if False:"),
@@ -159,10 +160,10 @@ M_SCR = [
  ("G0 ① 문턱", "        ok1 = (sum(errs) / len(errs) <= t) if d06['group'] == 'pooled' else all(v <= t for v in per.values())",
   "        ok1 = True"),
  ("G0 ② 힘 문턱", "            ok2 = max(g) <= tg and max(lo) <= tl", "            ok2 = True"),
- ("G0 ③ 부호", "            put('3', math.copysign(1, d_uma) == math.copysign(1, d_dft), tested=True,",
+ ("G0 ③ 부호", "            put('3', _same_strict_sign(d_uma, d_dft), tested=True,",
   "            put('3', True, tested=True,"),
- ("G0 ④ 차", "            good = abs(u['value'] - d['value']) <= THRESH['G0_4_E2_abs'][0]", "            good = True"),
- ("G0 ④ 부호", "                good = good and math.copysign(1, u['value']) == math.copysign(1, d['value'])", "                good = good"),
+ ("G0 ④ 차", "            good = abs(u_val - d_val) <= THRESH['G0_4_E2_abs'][0]", "            good = True"),
+ ("G0 ④ 부호", "                good = good and _same_strict_sign(u_val, d_val)", "                good = good"),
  ("G0 ⑤ 절대 차", "        absok = all(abs(u['value'] - d['value']) <= THRESH['G0_5_E1_abs'][0] for u, d in vals.values())",
   "        absok = True"),
  ("G0 ⑤ 순서",
@@ -381,12 +382,16 @@ M_SCR = [
   "                if False:"),
  ("FK P0-2 G0 힘 양쪽 좌표(positions) 필수",
   "            if pos_u is None or pos_d is None:\n"
-  "                raise ValueError(f\"{f['set']}:{role}: UMA/DFT 원자 좌표(positions) 가 양쪽 모두 필수다\")\n"
+  "                raise ValueError(f\"{f['set']}:{role}: UMA/DFT 원자 좌표(positions_uma · positions_dft) 양쪽 모두 필수다 (공통 positions 대체 거부)\")\n"
   "            pu, pd = np.asarray(pos_u, float), np.asarray(pos_d, float)\n"
   "            if pu.shape != (exp_nat, 3) or pd.shape != (exp_nat, 3) or not (np.isfinite(pu).all() and np.isfinite(pd).all()):\n"
   "                raise ValueError(f\"{f['set']}:{role}: 좌표 배열 모양 오류 ({pu.shape} 대 {pd.shape} · 기대 ({exp_nat}, 3))\")\n"
   "            if not np.allclose(pu, pd, atol=1e-4, rtol=0):\n"
   "                raise ValueError(f\"{f['set']}:{role}: UMA/DFT 원자 좌표 또는 순서 불일치\")\n"
+  "            if 'positions' in f and f['positions'] is not None:\n"
+  "                pc = np.asarray(f['positions'], float)\n"
+  "                if pc.shape != (exp_nat, 3) or not np.isfinite(pc).all() or not np.allclose(pc, pu, atol=1e-4, rtol=0):\n"
+  "                    raise ValueError(f\"{f['set']}:{role}: 공통 positions 가 positions_uma/positions_dft 와 불일치한다\")\n"
   "            a_hint = f.get('a_conv_A')\n"
   "            if a_hint is None and f.get('cell_A') is not None:\n"
   "                c_arr = np.asarray(f['cell_A'], float)\n"
@@ -441,7 +446,7 @@ M_SCR = [
   "        if st is None:\n            return {'state': 'incomplete', 'why': f\"{src} 에 명시적 자리 표지 site ('8c'/'4b') 가 없다 — 순서 추정 거부\"}",
   "        if st is None:\n            st = '4b' if by_site['8c'] is not None else '8c'"),
  ("FK P1-7 G1 8c/4b 동일 출처 복제 차단",
-  "            if v8 is not None and v4 is not None and v8 != '' and v8 == v4:",
+  "            if p8[pk] == p4[pk]:",
   "            if False:"),
  ("FK P1-7 G1 G0 criteria.3 누락 시 zr_site_delta_eV 우회 차단",
   "    if g0_delta is None:\n        return {'state': 'incomplete', 'why': 'G0 검증 Zr 8c−4b DFT 에너지 차 (criteria.3.dft_delta_eV_per_cell) 가 없다 — Q6 판정 불가'}",
@@ -501,6 +506,117 @@ M_SCR = [
  ("FK P1-11 G4 면제 항목 범위 대조 (E2 면제 far_KRA 차단)",
   "            if not isinstance(items, (list, tuple)) or not req_set.issubset({str(x) for x in items}):",
   "            if False:"),
+ # FN R4 봉인·0단계 진입 차단 6건 + P2 신규 방어선
+ ("FN P0-1 G0 역할별 실구조(도펀트 자리·공공 수) 대조",
+  "                if actual_role_spec != G0_ROLE_SITE_SPEC[role]:",
+  "                if False:"),
+ ("FN P0-1 G0 NEB Zr 끝점 상태 일치 대조",
+  "                if by_role_pack[r_i]['spec'] != by_role_pack[r_f]['spec']:",
+  "                if False:"),
+ ("FN P0-1 G0 NEB 끝점 결함 자리 동일 거부",
+  "                if by_role_pack[r_i]['dop'] == by_role_pack[r_f]['dop'] and by_role_pack[r_i]['vac'] == by_role_pack[r_f]['vac']:",
+  "                if False:"),
+ ("FN P0-1 G0① 양립 불가 상태(8c↔4b) 동일 해시 거부",
+  "                    if len(st_set) > 1:\n                        raise ValueError(f'{g}: 양립 불가 상태({sorted(st_set)})가 같은 geometry_hash ({gh}) 를 공유한다')",
+  "                    if False:\n                        raise ValueError('dup')"),
+ ("FN P0-1 G0① 같은 상태 cstar/second 동일 해시 거부",
+  "                    if 'cstar' in r_set and 'second' in r_set:",
+  "                    if False:"),
+ ("FN P0-1 G0③ Zr 8c/4b C* 동일 geometry_hash 거부",
+  "        if gh_8c is not None and gh_4b is not None and gh_8c == gh_4b:",
+  "        if False:"),
+ ("FN P0-1 G0② positions_dft 누락 시 공통 positions 대체 금지",
+  "            pos_u = f.get('positions_uma')\n            pos_d = f.get('positions_dft')",
+  "            pos_u = f.get('positions_uma', f.get('positions'))\n            pos_d = f.get('positions_dft', f.get('positions'))"),
+ ("FN P0-1 G0② symbols_dft 누락 시 공통 symbols 대체 금지",
+  "            syms_u = f.get('symbols_uma')\n            syms_d = f.get('symbols_dft')",
+  "            syms_u = f.get('symbols_uma', f.get('symbols'))\n            syms_d = f.get('symbols_dft', f.get('symbols'))"),
+ ("FN P0-1 G0② 공통 positions 불일치 검출",
+  "                if pc.shape != (exp_nat, 3) or not np.isfinite(pc).all() or not np.allclose(pc, pu, atol=1e-4, rtol=0):",
+  "                if False:"),
+ ("FN P0-1 G0② 공통 symbols 불일치 검출",
+  "                if not isinstance(f['symbols'], (list, tuple)) or list(f['symbols']) != list(syms_u):",
+  "                if False:"),
+ ("FN P0-2 G0④ E2 별도 요약 vs C*−released 직접 산출 불일치 거부",
+  "                if abs(float(u['value']) - u_val) > 1e-6 or abs(float(d['value']) - d_val) > 1e-6:",
+  "                if False:"),
+ ("FN P0-2 G0④ E2 released_geometry_hash 불일치 거부",
+  "                if ek.get('released_geometry_hash') is not None and ek['released_geometry_hash'] != gh_r:",
+  "                if False:"),
+ ("FN P2 G0 UMA 0 동률 부호 불일치 (0 = 부호 없음)",
+  "    return (a > 0 and b > 0) or (a < 0 and b < 0)",
+  "    return math.copysign(1, a) == math.copysign(1, b)"),
+ ("FN P0-3 dgap_record 도핑 출처(지문·경로·원출력) 보존",
+  "        for k_ in DOPED_PROVENANCE_KEYS:\n            if g_doped.get(k_) is not None:\n                res[k_] = g_doped[k_]",
+  "        pass"),
+ ("FN P0-3 dgap_record 무도핑 기준 출처 분리 저장",
+  "        if und_ref:\n            res['undoped_reference'] = und_ref",
+  "        if False:\n            res['undoped_reference'] = und_ref"),
+ ("FN P0-3 G1 명명 자리(dgap_zr_8c/4b) 명시적 site 필수",
+  "        if require_site and rec.get('site') != site:",
+  "        if False:"),
+ ("FN P0-3 G1 8c/4b 양쪽 도핑 출처 실존·공통 대조 키 필수",
+  "        if not common_pk:",
+  "        if False:"),
+ ("FN P0-3 G1 g0_parent ↔ G0 C* 해시 일치 대조",
+  "                for gk in ('geometry_hash', 'g0_parent'):",
+  "                for gk in ('geometry_hash',):"),
+ ("FN P0-4 QE 점군 허용 오차 엄격화 (1e-5 vs 2e-3)",
+  "def _crystal_point_group(axes, tau, tol=1e-5):",
+  "def _crystal_point_group(axes, tau, tol=2e-3):"),
+ ("FN P0-4 QE 점군 tau 누락 시 보수적 항등군 반환",
+  "    if not tau:\n        return [np.eye(3, dtype=int)]",
+  "    if not tau:\n        return lattice_ops or [np.eye(3, dtype=int)]"),
+ ("FN P0-4 QE No symmetry found 출력 시 공간대칭 미인정",
+  "        pg_ops = [np.eye(3, dtype=int)] if re.search(r'No symmetry found', seg) else _crystal_point_group(A_mat, lineage.get('tau'))\n"
+  "        ok_grid, grid_msg =",
+  "        pg_ops = _crystal_point_group(A_mat, lineage.get('tau'))\n"
+  "        ok_grid, grid_msg ="),
+ ("FN P1-2 생산 e4_gap_record 봉인 매니페스트 필수 (None 거부)",
+  "    if not isinstance(manifest, dict):\n        raise ReadoutRefused('생산 E4 판독은 봉인된 매니페스트가 필수다 (manifest=None 또는 비-dict 거부)')",
+  "    if False:\n        raise ReadoutRefused('none')"),
+ ("FN P2 QE 공백 포함 저장 경로 전체 파싱",
+  "    save_dirs = re.findall(r'Writing all to output data dir[ \\t]+([^\\r\\n]+)', seg)",
+  "    save_dirs = re.findall(r'Writing all to output data dir\\s+(\\S+)', seg)"),
+ ("FN P1-1 봉인 30칸 문자열 타입/공백 검증",
+  "        if not _empty(sv_) and not _nonblank_str(sv_):",
+  "        if False:"),
+ ("FN P1-1 봉인 30칸 체크포인트/셸 64-hex SHA-256 검증",
+  "        if not _empty(hv_) and not _is_sha256_hex(hv_):",
+  "        if False:"),
+ ("FN P1-1 봉인 PP 원소 지정 UPF 파일명 검증",
+  "                if not base_pp.lower().endswith('.upf') or not re.match(rf'^{re.escape(str(e))}[._-]', base_pp, re.I):",
+  "                if False:"),
+ ("FN P1-1 봉인 PP 해시 64-hex(숫자 0 거부) 검증",
+  "            if not _is_sha256_hex(psha):",
+  "            if False:"),
+ ("FN P1-1 봉인 PP 원소 간 해시 중복 거부",
+  "                if sh_low in pp_seen_shas:",
+  "                if False:"),
+ ("FN P1-1 봉인 MP entries dict 타입 검증 (bool 거부)",
+  "        if not isinstance(ent_raw, dict):",
+  "        if False:"),
+ ("FN P1-1 봉인 MP selected 비어 있음 거부",
+  "                elif not isinstance(sel_ids, list) or not sel_ids or not all(_nonblank_str(x) for x in sel_ids):",
+  "                elif False:"),
+ ("FN P1-1 봉인 MP selected ⊆ all 포함 검증",
+  "                elif not set(sel_ids).issubset(set(all_ids)):",
+  "                elif False:"),
+ ("FN P1-1 봉인 host.uma.a_conv_A 양수 검증",
+  "        if not _num(a_uma) or float(a_uma) <= 0:",
+  "        if False:"),
+ ("FN P1-1 봉인 host.uma.a_conv_A ↔ prim_cell_A 정합 검증",
+  "        elif a_from_prim is not None and abs(float(a_uma) - a_from_prim) > 1e-4:",
+  "        elif False:"),
+ ("FN P2 템플릿 QE 딕셔너리 deepcopy 격리",
+  "        'uma_neb': copy.deepcopy(UMA_NEB), 'uma_relax': copy.deepcopy(UMA_RELAX), 'qe': copy.deepcopy(QE),",
+  "        'uma_neb': UMA_NEB, 'uma_relax': UMA_RELAX, 'qe': QE,"),
+ ("FN P2 CLI manifest-check 봉인 후 변조 검증",
+  "    if a.cmd == 'manifest-check':\n        if m.get('seal'):",
+  "    if a.cmd == 'manifest-check':\n        if False:"),
+ ("FN P2 CLI mp-fill selected⊈all 거부 종료코드",
+  "        if bad:\n            print('⛔ MP 채움 검증 실패: ' + ' · '.join(bad))\n            return 2",
+  "        if False:\n            return 2"),
 ]
 
 # ── dissolution_energy (껍질 LP · 껍질 후보 갈래) ───────────────────────────────
@@ -666,8 +782,18 @@ def _selftest() -> int:
         and classify_red("neb", "✅ selftest 121/121 통과\n", "", 0)[:2] == (False, "green"),
         "[FK P2-12] 예상 단언 실패(expected_fail) vs 예외 종료(exception) vs 초록(green) 분리 판독")
     chk(first_fail("  ✓ a\n  ✗ ② 자리\n  ✗ b\n") == "✗ ② 자리", "[양성] 처음 ✗ 줄을 고른다")
+    chk(exit_ok(10, 10, 0, [], require_no_exceptions=True)
+        and not exit_ok(10, 10, 1, [], require_no_exceptions=True)
+        and exit_ok(10, 10, 1, [], require_no_exceptions=False)
+        and not exit_ok(9, 10, 0, [], require_no_exceptions=True),
+        "[FN P2] --no-exceptions 시 예외 1건 이상이면 종료코드 실패(False) · 예외 0건 + 전원 빨강만 통과")
     print(f"selftest: {ok[1]}/{ok[0]}")
     return 0 if ok[0] == ok[1] else 1
+
+
+def exit_ok(red: int, total: int, exc_crash: int, left: list, *, require_no_exceptions: bool = False) -> bool:
+    """FN P2: 종료코드 판정 — require_no_exceptions=True 면 예외 종료 0건(예상 단언 실패만) 조건을 종료코드에 강제한다."""
+    return red == total and not left and (not require_no_exceptions or exc_crash == 0)
 
 
 def main() -> int:
@@ -675,10 +801,21 @@ def main() -> int:
     if "--selftest" in args:
         return _selftest()
     only = args[args.index("--only") + 1] if "--only" in args else None
+    prefix = args[args.index("--prefix") + 1] if "--prefix" in args else None
+    no_exc = "--no-exceptions" in args
     if only is not None and only not in TARGETS:
         print(f"⛔ --only 는 {list(TARGETS)} 중 하나")
         return 2
-    todo = {k: v for k, v in TARGETS.items() if only in (None, k)}
+    todo = {}
+    for k, (tool, muts, kind) in TARGETS.items():
+        if only not in (None, k):
+            continue
+        sel = [m for m in muts if prefix is None or m[0].startswith(prefix)]
+        if sel:
+            todo[k] = (tool, sel, kind)
+    if not todo:
+        print(f"⛔ 선택된 변이가 없다 (only={only!r}, prefix={prefix!r})")
+        return 2
     srcs = {k: p.read_text(encoding="utf-8") for k, (p, _, _) in todo.items()}
     bad = [(k,) + b for k, (p, muts, _) in todo.items() for b in problems(srcs[k], muts)]
     if bad:
@@ -717,7 +854,7 @@ def main() -> int:
           + (f" · 초록 {green}" if green else "") + (f" · 예외목록 {crashes}" if crashes else "")
           + (f" · ⛔ 사본이 남았다 {left}" if left else ""))
     print(f"목록에서 뺀 줄 {len(SKIPPED)} (두 겹 지킴 · 내부 단언 — 이유는 SKIPPED)")
-    return 0 if red == n and not left else 1
+    return 0 if exit_ok(red, n, exc_crash, left, require_no_exceptions=no_exc) else 1
 
 
 if __name__ == "__main__":

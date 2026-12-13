@@ -97,6 +97,21 @@ G0_ROLE_COMPOSITION = {
         'E4_Zr8c', 'E4_Zr4b', 'NEB_Zr_initial', 'NEB_Zr_final')},
 }
 G0_ROLE_NAT = {r: sum(c.values()) for r, c in G0_ROLE_COMPOSITION.items()}
+G0_ROLE_SITE_SPEC = {
+    'undoped': ((), 0),
+    'Se_cstar': ((('Se', '4a'),), 0),
+    'E4_Se': ((('Se', '4a'),), 0),
+    **{r: ((('Cu', '8c'), ('I', '4a')), 1) for r in (
+        'CuI_cstar', 'CuI_second', 'CuI_released', 'E4_CuI', 'NEB_CuI_initial', 'NEB_CuI_final')},
+    **{r: ((('Zr', '8c'),), 3) for r in (
+        'Zr8c_cstar', 'Zr8c_second', 'Zr8c_released', 'E4_Zr8c')},
+    **{r: ((('Zr', '4b'),), 4) for r in (
+        'Zr4b_cstar', 'Zr4b_second', 'Zr4b_released', 'E4_Zr4b')},
+}
+G0_NEB_ZR_ALLOWED_SPECS = frozenset({
+    ((('Zr', '8c'),), 3),
+    ((('Zr', '4b'),), 4),
+})
 KB_EV = 8.617333262e-5
 GPA_A3_TO_EV = 6.241509e-3            # 1 GPa·Å³ (P²V/B 의 단위)
 EV_A3_TO_GPA = 160.21766208
@@ -557,7 +572,7 @@ def manifest_template(root=ROOT):
                         'id_migration_note': None},
         'host': {'dft': {'source': 'db/inputs/li2s_neb_cellconv_2026_10_09/relaxed/li2s_mp-1153/01_vcrelax.out',
                          'V_prim_A3': O.V_PRIM_DFT, 'a_conv_A': a_dft},
-                 'uma': {'prim_cell_A': None, 'a_conv_A': None, **UMA_RELAX}},
+                 'uma': {'prim_cell_A': None, 'a_conv_A': None, **copy.deepcopy(UMA_RELAX)}},
         'uma_li2s_B0': {'n_points': 7, 'eos': 'birchmurnaghan', 'volume_fractions': None, 'volumes_A3': None, 'energies_eV': None,
                         'B0_GPa': None, 'V0_A3': None},
         'enumeration': {'cell': '프리미티브 fcc 3×3×3 (Li₅₄S₂₇ · 81 원자) · G4 탐침 4×4×4',
@@ -575,8 +590,8 @@ def manifest_template(root=ROOT):
                          'ties': '|ΔE_eff| < 0.05 → k_V 큰 쪽 → E1_corr 낮은 쪽 → 원소 기호 (묶기 = D14)',
                          'hold': list(HOLD_FLAGS) + ['status ≠ ok'], 'K': K_STAGE2,
                          'references': "'기준' 표지 · 자리 안 차지", 'isoelectronic': '따로 표 · 순위 밖'},
-        'uma_neb': UMA_NEB, 'uma_relax': UMA_RELAX, 'qe': QE,
-        'open_decisions': [{'id': d[0], 'topic': d[1], 'card_quote': d[2], 'options': d[3], 'recommendation': d[4],
+        'uma_neb': copy.deepcopy(UMA_NEB), 'uma_relax': copy.deepcopy(UMA_RELAX), 'qe': copy.deepcopy(QE),
+        'open_decisions': [{'id': d[0], 'topic': d[1], 'card_quote': d[2], 'options': copy.deepcopy(d[3]), 'recommendation': d[4],
                             'chosen': None} for d in OPEN_DECISIONS],
     }
 
@@ -619,7 +634,7 @@ def _canonical_fixed_plan():
                 'V_prim_A3': O.V_PRIM_DFT,
                 'a_conv_A': a_dft,
             },
-            'host_uma_fixed': dict(UMA_RELAX),
+            'host_uma_fixed': copy.deepcopy(UMA_RELAX),
             'b0_fixed': {'n_points': 7, 'eos': 'birchmurnaghan'},
             'enumeration': {
                 'cell': '프리미티브 fcc 3×3×3 (Li₅₄S₂₇ · 81 원자) · G4 탐침 4×4×4',
@@ -644,15 +659,15 @@ def _canonical_fixed_plan():
                 'hold': list(HOLD_FLAGS) + ['status ≠ ok'], 'K': K_STAGE2,
                 'references': "'기준' 표지 · 자리 안 차지", 'isoelectronic': '따로 표 · 순위 밖',
             },
-            'uma_neb': dict(UMA_NEB),
-            'uma_relax': dict(UMA_RELAX),
+            'uma_neb': copy.deepcopy(UMA_NEB),
+            'uma_relax': copy.deepcopy(UMA_RELAX),
             'qe': copy.deepcopy(QE),
             'open_decisions_meta': {
-                d[0]: {'id': d[0], 'topic': d[1], 'card_quote': d[2], 'options': d[3], 'recommendation': d[4]}
+                d[0]: {'id': d[0], 'topic': d[1], 'card_quote': d[2], 'options': copy.deepcopy(d[3]), 'recommendation': d[4]}
                 for d in OPEN_DECISIONS
             },
         }
-    return _FIXED_PLAN_CACHE
+    return copy.deepcopy(_FIXED_PLAN_CACHE)
 
 
 def _get(m, path):
@@ -666,6 +681,14 @@ def _get(m, path):
 
 def _empty(v):
     return v is None or (isinstance(v, (str, list, dict, tuple)) and len(v) == 0)
+
+
+def _nonblank_str(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _is_sha256_hex(v):
+    return isinstance(v, str) and bool(re.fullmatch(r'[0-9a-fA-F]{64}', v))
 
 
 def manifest_missing(m, root=ROOT):
@@ -759,13 +782,72 @@ def manifest_missing(m, root=ROOT):
             exp_dm = canon['open_decisions_meta'][d['id']]
             if any(d.get(k) != v for k, v in exp_dm.items()):
                 miss.append(f"open_decisions[{d['id']}] 고정 원문/선택지가 정본과 다르다")
+    for sp in ('software.fairchem', 'software.uma_checkpoint.file', 'software.qe', 'software.ase', 'software.pymatgen',
+               'mp_snapshot.query_date', 'mp_snapshot.db_version', 'mp_snapshot.id_migration_note'):
+        sv_ = _get(m, sp)
+        if not _empty(sv_) and not _nonblank_str(sv_):
+            miss.append(f'{sp} 은 비어 있지 않은 문자열이어야 한다 ({sv_!r})')
+    for hp in ('software.uma_checkpoint.sha256', 'mp_snapshot.manifest_shell_sha256'):
+        hv_ = _get(m, hp)
+        if not _empty(hv_) and not _is_sha256_hex(hv_):
+            miss.append(f'{hp} 은 64자리 16진 SHA-256 이어야 한다 ({hv_!r})')
+    pp_seen_files, pp_seen_shas = {}, {}
     for e, info in (_get(m, 'pseudopotentials.files') or {}).items():
-        if info.get('expected_sha256') and info.get('sha256') and info['sha256'] != info['expected_sha256']:
-            miss.append(f'PP {e} 해시가 10-09 파일과 다르다')
-    ent = _get(m, 'mp_snapshot.entries') or {}
-    lost = [c for c in (_get(m, 'mp_snapshot.chemsys') or []) if c not in ent]
-    if ent and lost:
-        miss.append(f'MP 스냅숏에 없는 계 {lost}')
+        if not isinstance(info, dict):
+            miss.append(f'PP {e} 항목이 dict 가 아니다')
+            continue
+        pfn, psha = info.get('file'), info.get('sha256')
+        if not _empty(pfn):
+            if not _nonblank_str(pfn) or pfn != pfn.strip():
+                miss.append(f'PP {e} 파일명은 앞뒤 공백 없는 문자열이어야 한다 ({pfn!r})')
+            else:
+                base_pp = os.path.basename(pfn)
+                if not base_pp.lower().endswith('.upf') or not re.match(rf'^{re.escape(str(e))}[._-]', base_pp, re.I):
+                    miss.append(f'PP {e} 파일명({pfn!r})이 원소 {e} 지정 UPF 형식이 아니다')
+                if e in PP_EXPECTED and pfn != PP_EXPECTED[e][0]:
+                    miss.append(f'PP {e} 파일명({pfn!r}) ≠ 10-09 지정 파일({PP_EXPECTED[e][0]!r})')
+                bn_low = base_pp.lower()
+                if bn_low in pp_seen_files:
+                    miss.append(f'PP 파일 중복 사용: {e} 와 {pp_seen_files[bn_low]} 가 같은 파일({base_pp!r})을 지정했다')
+                else:
+                    pp_seen_files[bn_low] = e
+        if not _empty(psha):
+            if not _is_sha256_hex(psha):
+                miss.append(f'PP {e} 해시는 64자리 16진 SHA-256 이어야 한다 ({psha!r})')
+            else:
+                if info.get('expected_sha256') and psha.lower() != str(info['expected_sha256']).lower():
+                    miss.append(f'PP {e} 해시가 10-09 파일과 다르다')
+                sh_low = psha.lower()
+                if sh_low in pp_seen_shas:
+                    miss.append(f'PP 해시 중복 사용: {e} 와 {pp_seen_shas[sh_low]} 가 같은 SHA-256 을 공유한다')
+                else:
+                    pp_seen_shas[sh_low] = e
+    ent_raw = _get(m, 'mp_snapshot.entries')
+    if not _empty(ent_raw):
+        if not isinstance(ent_raw, dict):
+            miss.append(f'mp_snapshot.entries 는 dict 이어야 한다 ({type(ent_raw).__name__}: {ent_raw!r})')
+        else:
+            cs_req = _get(m, 'mp_snapshot.chemsys') or []
+            lost = [c for c in cs_req if c not in ent_raw]
+            if lost:
+                miss.append(f'MP 스냅숏에 없는 계 {lost}')
+            extra_cs = sorted(set(ent_raw) - set(cs_req))
+            if extra_cs:
+                miss.append(f'MP 스냅숏에 정본 밖 계 {extra_cs}')
+            for c in cs_req:
+                if c not in ent_raw:
+                    continue
+                rec_mp = ent_raw[c]
+                if not isinstance(rec_mp, dict):
+                    miss.append(f'MP 스냅숏 계 {c} 항목이 dict 가 아니다')
+                    continue
+                all_ids, sel_ids = rec_mp.get('all'), rec_mp.get('selected')
+                if not isinstance(all_ids, list) or not all_ids or not all(_nonblank_str(x) for x in all_ids):
+                    miss.append(f'MP 스냅숏 계 {c}.all 은 비어 있지 않은 문자열 목록이어야 한다')
+                elif not isinstance(sel_ids, list) or not sel_ids or not all(_nonblank_str(x) for x in sel_ids):
+                    miss.append(f'MP 스냅숏 계 {c}.selected 는 비어 있지 않은 문자열 목록이어야 한다')
+                elif not set(sel_ids).issubset(set(all_ids)):
+                    miss.append(f'MP 스냅숏 계 {c}.selected 에 all 에 없는 ID 가 있다: {sorted(set(sel_ids) - set(all_ids))}')
     if _get(m, 'mp_snapshot.window_eV_per_atom') != 0.10:
         miss.append('MP 창이 카드 0.10 이 아니다')
     try:
@@ -784,12 +866,39 @@ def manifest_missing(m, root=ROOT):
             if k in chosen_map and chosen_map[k] is not None and chosen_map[k] != rat[k]:
                 miss.append(f'결정 {k} 선택값 {chosen_map[k]!r} ≠ 비준값 {rat[k]!r}')
     prim = _get(m, 'host.uma.prim_cell_A')
+    a_uma = _get(m, 'host.uma.a_conv_A')
+    a_from_prim = None
+    if not _empty(prim):
+        if (not isinstance(prim, (list, tuple)) or len(prim) != 3
+                or not all(isinstance(r, (list, tuple)) and len(r) == 3 and all(_num(x) for x in r) for r in prim)):
+            miss.append(f'host.uma.prim_cell_A 는 유한한 숫자의 3×3 행렬이어야 한다 ({prim!r})')
+        else:
+            try:
+                p_arr = np.asarray(prim, float)
+                if float(np.min(np.linalg.norm(p_arr, axis=1))) <= 1e-12:
+                    raise ValueError('영벡터 격자 축')
+                a_from_prim = float(O.a_conv_from_prim(prim))
+                v_p_chk = host_prim_volume(prim)
+                if not (_num(a_from_prim) and a_from_prim > 0 and _num(v_p_chk) and v_p_chk > 0):
+                    raise ValueError(f'비양수 격자/부피 ({a_from_prim!r}, {v_p_chk!r})')
+            except (ValueError, TypeError) as e:
+                a_from_prim = None
+                miss.append(f'host.uma.prim_cell_A 가 유효한 fcc 프리미티브 셀이 아니다: {e}')
+    if not _empty(a_uma):
+        if not _num(a_uma) or float(a_uma) <= 0:
+            miss.append(f'host.uma.a_conv_A 는 유한한 양수여야 한다 ({a_uma!r})')
+        elif a_from_prim is not None and abs(float(a_uma) - a_from_prim) > 1e-4:
+            miss.append(f'host.uma.a_conv_A ({float(a_uma):.6f}) ≠ host.uma.prim_cell_A 유래 입방 격자 ({a_from_prim:.6f} Å)')
     b0_vols = _get(m, 'uma_li2s_B0.volumes_A3')
     b0_enes = _get(m, 'uma_li2s_B0.energies_eV')
     b0_fracs = _get(m, 'uma_li2s_B0.volume_fractions')
     b0_stored = _get(m, 'uma_li2s_B0.B0_GPa')
     v0_stored = _get(m, 'uma_li2s_B0.V0_A3')
-    if not _empty(prim) and not _empty(b0_vols) and not _empty(b0_fracs) and 'D11' in chosen_map:
+    if not _empty(b0_stored) and (not _num(b0_stored) or float(b0_stored) <= 0):
+        miss.append(f'uma_li2s_B0.B0_GPa 는 유한한 양수여야 한다 ({b0_stored!r})')
+    if not _empty(v0_stored) and (not _num(v0_stored) or float(v0_stored) <= 0):
+        miss.append(f'uma_li2s_B0.V0_A3 는 유한한 양수여야 한다 ({v0_stored!r})')
+    if a_from_prim is not None and not _empty(b0_vols) and not _empty(b0_fracs) and 'D11' in chosen_map:
         try:
             exp_fr = b0_fractions({'D11': chosen_map['D11']})
             v_host = host_prim_volume(prim)
@@ -1509,7 +1618,7 @@ def _extract_pwscf_lineage(seg):
                 if int(i1) != exp_i or int(i2) != exp_i or vec is None:
                     valid = False
                     break
-                parsed.append([el, round(vec[0], 5), round(vec[1], 5), round(vec[2], 5)])
+                parsed.append([el, float(vec[0]), float(vec[1]), float(vec[2])])
             if valid:
                 tau = parsed
                 tau_ok = True
@@ -1519,14 +1628,14 @@ def _extract_pwscf_lineage(seg):
             'nat': nat,
             'alat': round(alat, 4),
             'vol': round(vol, 2),
-            'axes': [[round(x, 5) for x in row] for row in axes],
-            'tau': tau,
+            'axes': [[round(x, 6) for x in row] for row in axes],
+            'tau': [[el, round(x, 6), round(y, 6), round(z, 6)] for el, x, y, z in tau],
         }
         fp = hashlib.sha256(json.dumps(canon, sort_keys=True).encode('utf-8')).hexdigest()
-    save_dirs = re.findall(r'Writing all to output data dir\s+(\S+)', seg)
+    save_dirs = re.findall(r'Writing all to output data dir[ \t]+([^\r\n]+)', seg)
     save_dir = _norm_save_dir(save_dirs[-1]) if save_dirs else None
-    read_m = (re.findall(r'The potential is recalculated from file\s*:\s*\n?\s*(\S+)', seg)
-              or re.findall(r'Reading data from directory\s*:\s*\n?\s*(\S+)', seg))
+    read_m = (re.findall(r'The potential is recalculated from file\s*:[ \t]*(?:\r?\n[ \t]*)?([^\r\n]+)', seg)
+              or re.findall(r'Reading data from directory\s*:[ \t]*(?:\r?\n[ \t]*)?([^\r\n]+)', seg))
     read_dir = _norm_save_dir(read_m[-1]) if read_m else None
     return {'nat': nat, 'vol_bohr3': vol, 'alat_bohr': alat, 'axes': axes, 'n_tau': len(tau), 'tau': tau,
             'structure_fingerprint': fp, 'save_dir': save_dir, 'read_dir': read_dir}
@@ -1622,13 +1731,14 @@ def _torus_dist_inf(a, b):
     return best
 
 
-def _crystal_point_group(axes, tau, tol=2e-3):
-    """셀 축 a(1..3) 와 원자 좌표 tau 에서 결정 점군 연산 S (분수좌표 f' = f @ S + t) 목록을 구한다."""
+def _crystal_point_group(axes, tau, tol=1e-5):
+    """셀 축 a(1..3) 와 원자 좌표 tau 에서 결정 점군 연산 S (분수좌표 f' = f @ S + t) 목록을 엄격 판정(QE accep=1e-5 · 일대일 대응)으로 구한다."""
     A = np.asarray(axes, float)
     M = A @ A.T
     Minv = np.linalg.inv(M)
     diag = np.diag(M)
     m_scale = float(np.max(np.abs(M)))
+    lat_tol = max(float(tol), 1e-5)
     row_cands = []
     for i in range(3):
         bnds = [min(5, int(math.ceil(math.sqrt(max(0.0, diag[i] * Minv[j, j])) + 1e-6))) for j in range(3)]
@@ -1637,7 +1747,7 @@ def _crystal_point_group(axes, tau, tol=2e-3):
             if u == (0, 0, 0):
                 continue
             uv = np.array(u, float)
-            if abs(float(uv @ M @ uv) - diag[i]) <= tol * diag[i]:
+            if abs(float(uv @ M @ uv) - diag[i]) <= lat_tol * diag[i]:
                 cands.append(u)
         row_cands.append(cands)
     lattice_ops = []
@@ -1645,27 +1755,27 @@ def _crystal_point_group(axes, tau, tol=2e-3):
         u0 = np.array(r0, float)
         for r1 in row_cands[1]:
             u1 = np.array(r1, float)
-            if abs(float(u0 @ M @ u1) - M[0, 1]) > tol * m_scale:
+            if abs(float(u0 @ M @ u1) - M[0, 1]) > lat_tol * m_scale:
                 continue
             for r2 in row_cands[2]:
                 u2 = np.array(r2, float)
-                if abs(float(u0 @ M @ u2) - M[0, 2]) > tol * m_scale:
+                if abs(float(u0 @ M @ u2) - M[0, 2]) > lat_tol * m_scale:
                     continue
-                if abs(float(u1 @ M @ u2) - M[1, 2]) > tol * m_scale:
+                if abs(float(u1 @ M @ u2) - M[1, 2]) > lat_tol * m_scale:
                     continue
                 S = np.array([r0, r1, r2], dtype=int)
                 if abs(int(round(float(np.linalg.det(S))))) == 1:
                     lattice_ops.append(S)
     if not tau:
-        return lattice_ops or [np.eye(3, dtype=int)]
+        return [np.eye(3, dtype=int)]
     Ainv = np.linalg.inv(A)
     by_sp = {}
     for el, x, y, z in tau:
         f = (np.array([x, y, z], float) @ Ainv) % 1.0
         by_sp.setdefault(el, []).append(f)
     sp_arrs = {el: np.array(pts, float) for el, pts in by_sp.items()}
-    anchor_sp = min(sp_arrs, key=lambda el: len(sp_arrs[el]))
-    anchor_pts = sp_arrs[anchor_sp]
+    sp_ordered = [sp_arrs[el] for el in sorted(sp_arrs, key=lambda el: len(sp_arrs[el]))]
+    anchor_pts = sp_ordered[0]
     f0 = anchor_pts[0]
     pg = []
     for S in lattice_ops:
@@ -1674,11 +1784,12 @@ def _crystal_point_group(axes, tau, tol=2e-3):
         for fj in anchor_pts:
             t = (fj - f0S) % 1.0
             all_match = True
-            for pts in sp_arrs.values():
+            for pts in sp_ordered:
                 mapped = (pts @ S + t) % 1.0
                 diff = np.abs(mapped[:, None, :] - pts[None, :, :])
                 diff = np.minimum(diff, 1.0 - diff)
-                if float(diff.max(axis=2).min(axis=1).max()) > tol:
+                pairs = (diff.max(axis=2) <= tol)
+                if not ((pairs.sum(axis=0) == 1).all() and (pairs.sum(axis=1) == 1).all()):
                     all_match = False
                     break
             if all_match:
@@ -1887,7 +1998,7 @@ def _validate_pwscf_gap(text, role=None, expected_nk=None, expected_nbnd=None,
             raise ValueError(f'expected_kgrid 형식 오류: {expected_kgrid!r}')
         if k_cryst_pts is None or A_mat is None:
             raise ValueError('목표 k격자 검증에 필요한 셀 축 a(1..3) 가 없다')
-        pg_ops = _crystal_point_group(A_mat, lineage.get('tau'))
+        pg_ops = [np.eye(3, dtype=int)] if re.search(r'No symmetry found', seg) else _crystal_point_group(A_mat, lineage.get('tau'))
         ok_grid, grid_msg = _verify_kgrid_orbits(k_cryst_pts, expected_wsum, tuple(expected_kgrid), tuple(expected_kshift), pg_ops)
         if not ok_grid:
             raise ValueError(grid_msg)
@@ -1898,7 +2009,7 @@ def _validate_pwscf_gap(text, role=None, expected_nk=None, expected_nbnd=None,
             ntot_i = int(round(ntot_f))
             if ntot_i < 1 or abs(ntot_f - ntot_i) > 1e-2 * max(1, ntot_i):
                 raise ValueError(f'Γ 점 가중치 {gamma_ws[0]} 가 정수 총격자 크기와 맞지 않는다 ({ntot_f:.4f})')
-            pg_ops = _crystal_point_group(A_mat, lineage.get('tau'))
+            pg_ops = [np.eye(3, dtype=int)] if re.search(r'No symmetry found', seg) else _crystal_point_group(A_mat, lineage.get('tau'))
             matched_any = False
             divs = [d for d in range(1, ntot_i + 1) if ntot_i % d == 0]
             for n1 in divs:
@@ -2018,22 +2129,52 @@ def gap_record(scf_text, nscf_text, expected_nk_nscf=None, expected_nbnd_nscf=No
     metal = gs['gap'] <= 0 or gn['gap'] <= 0
     meta = {'vbm_eV': gn['vbm'], 'cbm_eV': gn['cbm'], 'raw_cbm_minus_vbm_eV': gn['gap'], 'scf_cbm_minus_vbm_eV': gs['gap'],
             'nk_nscf': gn['nk'], 'nk_scf': gs['nk'], 'nbnd_nscf': gn['nbnd'], 'lineage_dir': gn_dir,
-            'structure_fingerprint': gn['structure_fingerprint']}
+            'structure_fingerprint': gn['structure_fingerprint'],
+            'scf_sha256': hashlib.sha256(scf_text.encode('utf-8')).hexdigest(),
+            'nscf_sha256': hashlib.sha256(nscf_text.encode('utf-8')).hexdigest()}
     g = max(0.0, gn['gap'])
     return flagged(g, 'eV', ['metallic'], **meta) if metal else ok(g, 'eV', **meta)
 
 
+DOPED_PROVENANCE_KEYS = (
+    'site', 'structure_fingerprint', 'lineage_dir', 'scf_sha256', 'nscf_sha256',
+    'source_sha256', 'orbit_id', 'geometry_hash', 'g0_parent', 'source', 'source_path',
+)
+
+
 def e4_gap_record(scf_text, nscf_text, manifest, *, expected_nk_nscf=None, expected_nbnd_nscf=None,
-                  expected_kpts_nscf=None, scf_cwd=None, nscf_cwd=None):
-    """생산 E4 판독 진입점 — 봉인된 매니페스트의 카드 격자(4×4×4)·이동(0,0,0)·Gaussian 폭(0.005 Ry)을 강제한다."""
-    return gap_record(scf_text, nscf_text, expected_nk_nscf=expected_nk_nscf,
-                      expected_nbnd_nscf=expected_nbnd_nscf, expected_kpts_nscf=expected_kpts_nscf,
-                      scf_cwd=scf_cwd, nscf_cwd=nscf_cwd, manifest=manifest)
+                  expected_kpts_nscf=None, scf_cwd=None, nscf_cwd=None,
+                  site=None, geometry_hash=None, orbit_id=None, g0_parent=None):
+    """생산 E4 판독 진입점 — 봉인된 매니페스트(필수)의 카드 격자(4×4×4)·이동(0,0,0)·Gaussian 폭(0.005 Ry)을 강제한다."""
+    if not isinstance(manifest, dict):
+        raise ReadoutRefused('생산 E4 판독은 봉인된 매니페스트가 필수다 (manifest=None 또는 비-dict 거부)')
+    verify_sealed(manifest)
+    rec = gap_record(scf_text, nscf_text, expected_nk_nscf=expected_nk_nscf,
+                     expected_nbnd_nscf=expected_nbnd_nscf, expected_kpts_nscf=expected_kpts_nscf,
+                     scf_cwd=scf_cwd, nscf_cwd=nscf_cwd, manifest=manifest)
+    if rec['status'] in ('ok', 'flagged'):
+        for k_, v_ in (('site', site), ('geometry_hash', geometry_hash), ('orbit_id', orbit_id), ('g0_parent', g0_parent)):
+            if v_ is not None:
+                rec[k_] = v_
+    return rec
 
 
-def dgap_record(g_doped, g_undoped):
-    """Δgap = gap(도핑 셀) − gap(같은 셀 무도핑) — metallic 표지는 따라간다."""
-    return sub(g_doped, g_undoped)
+def dgap_record(g_doped, g_undoped, *, site=None, geometry_hash=None, orbit_id=None, g0_parent=None):
+    """Δgap = gap(도핑 셀) − gap(같은 셀 무도핑) — metallic 표지와 도핑 쪽 출처(site·지문·원출력·G0 부모)를 보존하고 무도핑 기준 출처는 분리 저장한다."""
+    res = sub(g_doped, g_undoped)
+    if res['status'] in ('ok', 'flagged'):
+        for k_ in DOPED_PROVENANCE_KEYS:
+            if g_doped.get(k_) is not None:
+                res[k_] = g_doped[k_]
+        for k_, v_ in (('site', site), ('geometry_hash', geometry_hash), ('orbit_id', orbit_id), ('g0_parent', g0_parent)):
+            if v_ is not None:
+                if res.get(k_) is not None and res[k_] != v_:
+                    raise ValueError(f'dgap_record {k_} ({v_!r}) ≠ 도핑 입력 {k_} ({res[k_]!r})')
+                res[k_] = v_
+        und_ref = {k_: g_undoped[k_] for k_ in DOPED_PROVENANCE_KEYS if g_undoped.get(k_) is not None}
+        if und_ref:
+            res['undoped_reference'] = und_ref
+    return res
 
 
 # ---------------------------------------------------------------- 문
@@ -2113,6 +2254,11 @@ def _norm_site_list(raw, cell3, label):
     return out
 
 
+def _same_strict_sign(a, b):
+    """부호 일치: 0 은 동률(부호 없음)이므로 양/음 어느 쪽과도 일치로 치지 않는다."""
+    return (a > 0 and b > 0) or (a < 0 and b < 0)
+
+
 def gate_g0(inp, dec):
     """G0 (UMA ↔ DFT · 카드 §4) ①–⑥ — 하나라도 못 넘거나 값이 없으면 불통과 (멈춤 → 사용자 결정).
     P0-1/FK: CuI · Zr 두 묶음 필수 · UMA/DFT 양쪽 단위 명시 · D07 앞방향 11 + 역방향 8 역할 완전성 ·
@@ -2181,12 +2327,20 @@ def gate_g0(inp, dec):
             n_roles_per[g] = len(mem)
             n_uniq_per[g] = len(by_gh)
             n_comp_per[g] = len(e)
+            for gh, ms in by_gh.items():
+                if len(ms) > 1:
+                    st_set = {m['state'] for m in ms}
+                    if len(st_set) > 1:
+                        raise ValueError(f'{g}: 양립 불가 상태({sorted(st_set)})가 같은 geometry_hash ({gh}) 를 공유한다')
+                    r_set = {m['role'] for m in ms}
+                    if 'cstar' in r_set and 'second' in r_set:
+                        raise ValueError(f'{g}: 같은 상태의 cstar 와 second 가 같은 geometry_hash ({gh}) 를 공유한다')
             shared_e[g] = {gh: [f"{m['state']}:{m['role']}" for m in ms] for gh, ms in by_gh.items() if len(ms) > 1}
         t = THRESH['G0_1_rel_mae'][0]
         ok1 = (sum(errs) / len(errs) <= t) if d06['group'] == 'pooled' else all(v <= t for v in per.values())
         put('1', ok1, mae_pooled=sum(errs) / len(errs), mae_per_group=per, how=d06, reference=refs_used,
             n_roles=n_roles_per, n_unique_geometries=n_uniq_per, n_comparisons=n_comp_per, shared_geometries=shared_e)
-    except (KeyError, TypeError, TypedError) as e:
+    except (KeyError, TypeError, ValueError, TypedError) as e:
         put('1', None, why=str(e))
     # ② 힘
     try:
@@ -2231,11 +2385,14 @@ def gate_g0(inp, dec):
                 raise ValueError(f"{f['set']}:{role}: 힘 배열 모양 오류 ({Fu.shape} 대 {Fd.shape} · 기대 ({exp_nat}, 3))")
             if not (np.isfinite(Fu).all() and np.isfinite(Fd).all()):
                 raise ValueError(f"{f['set']}:{role}: 힘에 비유한 값")
-            syms_u = f.get('symbols_uma', f.get('symbols'))
-            syms_d = f.get('symbols_dft', f.get('symbols'))
+            syms_u = f.get('symbols_uma')
+            syms_d = f.get('symbols_dft')
             if (not isinstance(syms_u, (list, tuple)) or not isinstance(syms_d, (list, tuple))
                     or len(syms_u) != exp_nat or list(syms_u) != list(syms_d)):
-                raise ValueError(f"{f['set']}:{role}: UMA/DFT 원자 순서 또는 길이 누락/불일치 (기대 {exp_nat})")
+                raise ValueError(f"{f['set']}:{role}: UMA/DFT 원자 순서(symbols_uma · symbols_dft) 누락 또는 불일치 (기대 {exp_nat} · 공통 symbols 대체 거부)")
+            if 'symbols' in f and f['symbols'] is not None:
+                if not isinstance(f['symbols'], (list, tuple)) or list(f['symbols']) != list(syms_u):
+                    raise ValueError(f"{f['set']}:{role}: 공통 symbols 가 symbols_uma/symbols_dft 와 불일치한다")
             comp_got = {el: list(syms_u).count(el) for el in set(syms_u)}
             if comp_got != G0_ROLE_COMPOSITION[role]:
                 raise ValueError(f"{f['set']}:{role}: 힘 구조 조성 {comp_got} ≠ 기대 {G0_ROLE_COMPOSITION[role]}")
@@ -2259,15 +2416,27 @@ def gate_g0(inp, dec):
             exp_vac_sites = sorted(('8c', i) for i in range(cell3.n_li) if ('8c', i) not in smap_set)
             if sorted(vac_norm) != exp_vac_sites:
                 raise ValueError(f"{f['set']}:{role}: vacancy_sites ({sorted(vac_norm)}) ≠ 빈 8c 공공 자리 ({exp_vac_sites})")
-            pos_u = f.get('positions_uma', f.get('positions'))
-            pos_d = f.get('positions_dft', f.get('positions'))
+            actual_dop_spec = tuple(sorted((sym, site[0]) for sym, site in zip(syms_u, smap_norm) if sym not in ('Li', 'S')))
+            actual_role_spec = (actual_dop_spec, len(vac_norm))
+            if role in G0_ROLE_SITE_SPEC:
+                if actual_role_spec != G0_ROLE_SITE_SPEC[role]:
+                    raise ValueError(f"{f['set']}:{role}: 실제 도펀트 자리/공공 수 {actual_role_spec} ≠ 역할 기대 {G0_ROLE_SITE_SPEC[role]}")
+            elif role in ('NEB_Zr_initial', 'NEB_Zr_final'):
+                if actual_role_spec not in G0_NEB_ZR_ALLOWED_SPECS:
+                    raise ValueError(f"{f['set']}:{role}: Zr NEB 구조는 8c+3V 또는 4b+4V 이어야 한다 ({actual_role_spec})")
+            pos_u = f.get('positions_uma')
+            pos_d = f.get('positions_dft')
             if pos_u is None or pos_d is None:
-                raise ValueError(f"{f['set']}:{role}: UMA/DFT 원자 좌표(positions) 가 양쪽 모두 필수다")
+                raise ValueError(f"{f['set']}:{role}: UMA/DFT 원자 좌표(positions_uma · positions_dft) 양쪽 모두 필수다 (공통 positions 대체 거부)")
             pu, pd = np.asarray(pos_u, float), np.asarray(pos_d, float)
             if pu.shape != (exp_nat, 3) or pd.shape != (exp_nat, 3) or not (np.isfinite(pu).all() and np.isfinite(pd).all()):
                 raise ValueError(f"{f['set']}:{role}: 좌표 배열 모양 오류 ({pu.shape} 대 {pd.shape} · 기대 ({exp_nat}, 3))")
             if not np.allclose(pu, pd, atol=1e-4, rtol=0):
                 raise ValueError(f"{f['set']}:{role}: UMA/DFT 원자 좌표 또는 순서 불일치")
+            if 'positions' in f and f['positions'] is not None:
+                pc = np.asarray(f['positions'], float)
+                if pc.shape != (exp_nat, 3) or not np.isfinite(pc).all() or not np.allclose(pc, pu, atol=1e-4, rtol=0):
+                    raise ValueError(f"{f['set']}:{role}: 공통 positions 가 positions_uma/positions_dft 와 불일치한다")
             a_hint = f.get('a_conv_A')
             if a_hint is None and f.get('cell_A') is not None:
                 c_arr = np.asarray(f['cell_A'], float)
@@ -2292,7 +2461,8 @@ def gate_g0(inp, dec):
                 raise KeyError(f"forward:{role}: 힘 geometry_hash ({gh}) ≠ 상대 에너지 geometry_hash ({energy_gh_by_fwd_role[role]})")
             seen_keys.append((f['set'], role))
             row_pack = {'f': f, 'Fu': Fu, 'Fd': Fd, 'local_idx': exp_li, 'syms': list(syms_u),
-                        'pos': pu, 'smap': smap_norm, 'dop': sorted(dop_norm), 'vac': sorted(vac_norm)}
+                        'pos': pu, 'smap': smap_norm, 'dop': sorted(dop_norm), 'vac': sorted(vac_norm),
+                        'spec': actual_role_spec, 'gh': gh}
             if gh in by_gh:
                 prev = by_gh[gh][0]
                 if (prev['local_idx'] != exp_li
@@ -2312,6 +2482,18 @@ def gate_g0(inp, dec):
             miss_k = sorted(req_keys - set(seen_keys))
             extra_k = sorted(set(seen_keys) - req_keys)
             raise KeyError(f'D07 힘 표본 역할 불일치 — 누락 {len(miss_k)}건 ({miss_k[:4]}) · 미지정 {len(extra_k)}건 ({extra_k[:4]})')
+        by_role_pack = {r['f']['role']: r for grp in by_gh.values() for r in grp}
+        for r_a, r_b in (('CuI_cstar', 'CuI_second'), ('Zr8c_cstar', 'Zr8c_second'), ('Zr4b_cstar', 'Zr4b_second'),
+                         ('NEB_CuI_initial', 'NEB_CuI_final'), ('NEB_Zr_initial', 'NEB_Zr_final')):
+            if r_a in by_role_pack and r_b in by_role_pack:
+                if by_role_pack[r_a]['gh'] == by_role_pack[r_b]['gh']:
+                    raise ValueError(f'양립 불가 역할 ({r_a}, {r_b}) 이 같은 geometry_hash 를 공유한다')
+        for r_i, r_f in (('NEB_CuI_initial', 'NEB_CuI_final'), ('NEB_Zr_initial', 'NEB_Zr_final')):
+            if r_i in by_role_pack and r_f in by_role_pack:
+                if by_role_pack[r_i]['spec'] != by_role_pack[r_f]['spec']:
+                    raise ValueError(f'NEB 끝점 ({r_i}, {r_f}) 의 도펀트 자리/공공 수가 일치하지 않는다')
+                if by_role_pack[r_i]['dop'] == by_role_pack[r_f]['dop'] and by_role_pack[r_i]['vac'] == by_role_pack[r_f]['vac']:
+                    raise ValueError(f'NEB 끝점 ({r_i}, {r_f}) 의 결함 자리가 동일하다 (끝점 중복 거부)')
         uniq_rows = [grp[0] for grp in by_gh.values()]
         shared_f = {gh: [f"{r['f']['set']}:{r['f']['role']}" for r in grp] for gh, grp in by_gh.items() if len(grp) > 1}
         tg, tl = THRESH['G0_2_force_global'][0], THRESH['G0_2_force_local'][0]
@@ -2348,6 +2530,8 @@ def gate_g0(inp, dec):
         cstar_4b = [m for m in (zr_rows or []) if isinstance(m, dict) and m.get('state') == '4b' and m.get('role') == 'cstar']
         gh_8c = cstar_8c[0].get('geometry_hash') if len(cstar_8c) == 1 else None
         gh_4b = cstar_4b[0].get('geometry_hash') if len(cstar_4b) == 1 else None
+        if gh_8c is not None and gh_4b is not None and gh_8c == gh_4b:
+            raise ValueError(f'Zr 8c C* 와 4b C* 가 같은 geometry_hash ({gh_8c}) 를 공유할 수 없다')
         if d08 == 'forward_single_points':
             if len(cstar_8c) != 1 or len(cstar_4b) != 1:
                 raise KeyError('D08 forward_single_points: G0① Zr 8c/4b C* 두 행이 정확히 하나씩 있어야 한다')
@@ -2383,24 +2567,58 @@ def gate_g0(inp, dec):
         if gh_4b:
             c3_meta['geometry_hash_4b'] = gh_4b
         if abs(d_dft) >= THRESH['G0_3_sign_min'][0]:
-            put('3', math.copysign(1, d_uma) == math.copysign(1, d_dft), tested=True, **c3_meta)
+            put('3', _same_strict_sign(d_uma, d_dft), tested=True, **c3_meta)
         else:
             put('3', True, tested=False, why='|ΔE_DFT| < 0.10 — 시험 안 함', **c3_meta)
     except (KeyError, TypeError, ValueError, TypedError) as e:
         put('3', None, why=str(e))
-    # ④ E2
+    # ④ E2 (FN P0-2: G0① 고정 C* · released 원행에서 UMA·DFT E2 직접 산출 + 별도 E2 요약 불일치 거부)
     try:
-        rows4 = {}
-        for k in ('CuI', 'Zr8c', 'Zr4b'):
-            u, d = inp['E2'][k]['uma'], inp['E2'][k]['dft']
-            if not _all_ok([u, d]) or u.get('unit') != 'eV' or d.get('unit') != 'eV':
-                raise KeyError(f'{k} E2 값이 ok · eV 아님')
-            good = abs(u['value'] - d['value']) <= THRESH['G0_4_E2_abs'][0]
-            if abs(d['value']) >= THRESH['G0_4_sign_min'][0]:
-                good = good and math.copysign(1, u['value']) == math.copysign(1, d['value'])
+        groups4 = inp['rel_energy_groups']
+        if not isinstance(groups4, dict):
+            raise KeyError('rel_energy_groups 가 dict 가 아니다')
+        e2_in = inp.get('E2')
+        if e2_in is not None and not isinstance(e2_in, dict):
+            raise TypeError('E2 요약이 dict 가 아니다')
+        rows4, derived4 = {}, {}
+        for k, grp, st in (('CuI', 'CuI', 'CuI'), ('Zr8c', 'Zr', '8c'), ('Zr4b', 'Zr', '4b')):
+            mem4 = groups4.get(grp)
+            if not isinstance(mem4, list):
+                raise KeyError(f'{grp} 상대 에너지 목록이 없다')
+            cs_rows = [r for r in mem4 if isinstance(r, dict) and r.get('state') == st and r.get('role') == 'cstar']
+            rl_rows = [r for r in mem4 if isinstance(r, dict) and r.get('state') == st and r.get('role') == 'released']
+            if len(cs_rows) != 1 or len(rl_rows) != 1:
+                raise KeyError(f'{k}: G0① 고정 C* · released 두 행이 정확히 하나씩 있어야 한다')
+            rc, rr = cs_rows[0], rl_rows[0]
+            if (not _all_ok([rc['uma'], rc['dft'], rr['uma'], rr['dft']])
+                    or any(x.get('unit') != 'eV/cell' for x in (rc['uma'], rc['dft'], rr['uma'], rr['dft']))):
+                raise KeyError(f'{k}: C* · released UMA/DFT 에너지가 전부 ok · eV/cell 이어야 한다')
+            gh_c, gh_r = rc.get('geometry_hash'), rr.get('geometry_hash')
+            if not _nonblank_str(gh_c) or not _nonblank_str(gh_r):
+                raise KeyError(f'{k}: C* · released 행의 geometry_hash 가 필수다')
+            u_val = float(rc['uma']['value']) - float(rr['uma']['value'])
+            d_val = float(rc['dft']['value']) - float(rr['dft']['value'])
+            if e2_in is not None and k in e2_in and e2_in[k] is not None:
+                ek = e2_in[k]
+                u, d = ek['uma'], ek['dft']
+                if not _all_ok([u, d]) or u.get('unit') != 'eV' or d.get('unit') != 'eV':
+                    raise KeyError(f'{k} E2 값이 ok · eV 아님')
+                if abs(float(u['value']) - u_val) > 1e-6 or abs(float(d['value']) - d_val) > 1e-6:
+                    raise ValueError(
+                        f"{k} E2 요약 (UMA={float(u['value']):+.6f}, DFT={float(d['value']):+.6f}) "
+                        f"≠ G0① C*−released 직접 산출 (UMA={u_val:+.6f}, DFT={d_val:+.6f} eV)"
+                    )
+                if ek.get('cstar_geometry_hash') is not None and ek['cstar_geometry_hash'] != gh_c:
+                    raise ValueError(f'{k} E2 cstar_geometry_hash 불일치')
+                if ek.get('released_geometry_hash') is not None and ek['released_geometry_hash'] != gh_r:
+                    raise ValueError(f'{k} E2 released_geometry_hash 불일치')
+            good = abs(u_val - d_val) <= THRESH['G0_4_E2_abs'][0]
+            if abs(d_val) >= THRESH['G0_4_sign_min'][0]:
+                good = good and _same_strict_sign(u_val, d_val)
             rows4[k] = good
-        put('4', all(rows4.values()), per=rows4)
-    except (KeyError, TypeError, TypedError) as e:
+            derived4[k] = {'uma': u_val, 'dft': d_val, 'cstar_geometry_hash': gh_c, 'released_geometry_hash': gh_r}
+        put('4', all(rows4.values()), per=rows4, derived=derived4)
+    except (KeyError, TypeError, ValueError, TypedError) as e:
         put('4', None, why=str(e))
     # ⑤ E1_raw
     try:
@@ -2473,23 +2691,29 @@ def gate_g1(g0, dgap_zr=None, dgap_cui=None, dgap_zr_alt=None, zr_site_delta_eV=
 
     by_site = {'8c': None, '4b': None}
 
-    def _bind_site(site, rec, src):
+    def _bind_site(site, rec, src, require_site=True):
         if site not in ('8c', '4b'):
             return f"{src} 자리 표지 {site!r} 가 '8c'/'4b' 가 아니다"
-        if isinstance(rec, dict) and rec.get('site') is not None and rec.get('site') != site:
+        if type(rec) is not dict:
+            return f'{src} 자료가 dict 가 아니다'
+        if require_site and rec.get('site') != site:
+            return f"{src} 에 명시적 site={site!r} 표지가 없거나 어긋난다 (받음 {rec.get('site')!r})"
+        if rec.get('site') is not None and rec.get('site') != site:
             return f"{src} 의 site={rec.get('site')!r} ≠ {site!r}"
         if by_site[site] is not None:
             return f'Zr {site} 자리 E4 자료가 중복 지정됐다 ({src})'
-        if isinstance(c3, dict) and isinstance(rec, dict) and rec.get('geometry_hash') is not None:
+        if isinstance(c3, dict):
             exp_gh = c3.get(f'geometry_hash_{site}')
-            if exp_gh is not None and rec.get('geometry_hash') != exp_gh:
-                return f"{src} 의 geometry_hash ({rec.get('geometry_hash')!r}) ≠ G0 Zr {site} C* ({exp_gh!r})"
+            if exp_gh is not None:
+                for gk in ('geometry_hash', 'g0_parent'):
+                    if rec.get(gk) is not None and rec.get(gk) != exp_gh:
+                        return f"{src} 의 {gk} ({rec.get(gk)!r}) ≠ G0 Zr {site} C* ({exp_gh!r})"
         by_site[site] = rec
         return None
 
     for site_k, rec, src in (('8c', dgap_zr_8c, 'dgap_zr_8c'), ('4b', dgap_zr_4b, 'dgap_zr_4b')):
         if rec is not None:
-            err = _bind_site(site_k, rec, src)
+            err = _bind_site(site_k, rec, src, require_site=True)
             if err:
                 return {'state': 'incomplete', 'why': err}
     for rec, src in ((dgap_zr, 'dgap_zr'), (dgap_zr_alt, 'dgap_zr_alt')):
@@ -2498,15 +2722,25 @@ def gate_g1(g0, dgap_zr=None, dgap_cui=None, dgap_zr_alt=None, zr_site_delta_eV=
         st = rec.get('site') if isinstance(rec, dict) else None
         if st is None:
             return {'state': 'incomplete', 'why': f"{src} 에 명시적 자리 표지 site ('8c'/'4b') 가 없다 — 순서 추정 거부"}
-        err = _bind_site(st, rec, src)
+        err = _bind_site(st, rec, src, require_site=False)
         if err:
             return {'state': 'incomplete', 'why': err}
     if isinstance(by_site['8c'], dict) and isinstance(by_site['4b'], dict):
-        for pk in ('source_sha256', 'structure_fingerprint', 'lineage_dir', 'orbit_id',
-                   'source', 'source_path', 'scf_sha256', 'nscf_sha256', 'geometry_hash'):
-            v8, v4 = by_site['8c'].get(pk), by_site['4b'].get(pk)
-            if v8 is not None and v4 is not None and v8 != '' and v8 == v4:
-                return {'state': 'incomplete', 'why': f'Zr 8c 와 4b E4 자료가 같은 출처 {pk} ({v8!r}) 를 공유한다 — 복제 거부'}
+        prov_keys = ('source_sha256', 'structure_fingerprint', 'lineage_dir', 'orbit_id',
+                     'source', 'source_path', 'scf_sha256', 'nscf_sha256', 'geometry_hash', 'g0_parent')
+        p8 = {pk: by_site['8c'][pk].strip() for pk in prov_keys
+              if isinstance(by_site['8c'].get(pk), str) and by_site['8c'][pk].strip()}
+        p4 = {pk: by_site['4b'][pk].strip() for pk in prov_keys
+              if isinstance(by_site['4b'].get(pk), str) and by_site['4b'][pk].strip()}
+        common_pk = sorted(set(p8) & set(p4))
+        if not common_pk:
+            why_p = ('Zr 8c 와 4b E4 자료 양쪽 모두에 비어 있지 않은 도핑 출처 식별자가 필수다 — 출처 누락 복제 우회 거부'
+                     if (not p8 or not p4)
+                     else 'Zr 8c 와 4b E4 자료에 공통 대조 가능한 도핑 출처 키가 없다 — 서로 다른 도핑 구조임을 확인 불가')
+            return {'state': 'incomplete', 'why': why_p}
+        for pk in common_pk:
+            if p8[pk] == p4[pk]:
+                return {'state': 'incomplete', 'why': f'Zr 8c 와 4b E4 자료가 같은 출처 {pk} ({p8[pk]!r}) 를 공유한다 — 복제 거부'}
     lower_site = '8c' if delta <= 0 else '4b'
     other_site = '4b' if lower_site == '8c' else '8c'
 
@@ -3570,23 +3804,34 @@ def _selftest():
     g1c = gate_g1(g0_far8c, ok(0.2, 'eV', site='8c'), ok(0.15, 'eV'))
     g1u = gate_g1(g0_far8c, ok(0.2, 'eV', site='8c'), ok(-0.3, 'eV'))
     g1p = gate_g1(g0_far8c, flagged(0.0, 'eV', ['metallic'], site='8c'), ok(0.05, 'eV'))
-    g1_q6_amb = gate_g1(g0_near, ok(-0.15, 'eV', site='8c'), ok(-0.2, 'eV'), dgap_zr_alt=ok(0.18, 'eV', site='4b'))
-    g1_q6_miss = gate_g1(g0_near, ok(-0.15, 'eV', site='8c'), ok(-0.2, 'eV'))
-    g1_q6_far = gate_g1(g0_far8c, ok(-0.15, 'eV', site='8c'), ok(-0.2, 'eV'), dgap_zr_alt=ok(0.18, 'eV', site='4b'))
+    _s8, _s4 = '8' * 64, '4' * 64
+    g1_q6_amb = gate_g1(g0_near, ok(-0.15, 'eV', site='8c', source_sha256=_s8), ok(-0.2, 'eV'),
+                        dgap_zr_alt=ok(0.18, 'eV', site='4b', source_sha256=_s4))
+    g1_q6_miss = gate_g1(g0_near, ok(-0.15, 'eV', site='8c', source_sha256=_s8), ok(-0.2, 'eV'))
+    g1_q6_far = gate_g1(g0_far8c, ok(-0.15, 'eV', site='8c', source_sha256=_s8), ok(-0.2, 'eV'),
+                        dgap_zr_alt=ok(0.18, 'eV', site='4b', source_sha256=_s4))
     chk(g1_q6_amb['state'] == 'user_decision' and raises(lambda: stage1_allowed(g1_q6_amb), GateRefused)
         and g1_q6_miss['state'] == 'incomplete' and g1_q6_far['state'] == 'pass',
         '⑨ Q6: Zr 8c/4b 에너지 근접 (<0.10) + E4 상반 → user_decision · 반대 자리 누락 → incomplete · ≥0.10 → 주 자리 판정')
     # FH P1-5 음성 시험: G0 직접 소비 (중복 delta 생략 우회 불가 · 불일치 delta · 동자리 별칭 · 단위 오류 · 4b 최저 오선택 · G0 delta 누락)
-    chk(gate_g1(g0_near, ok(0.2, 'eV', site='8c'), ok(0.2, 'eV'), dgap_zr_alt=ok(-0.1, 'eV', site='4b'))['state'] == 'user_decision'
-        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c'), ok(-0.1, 'eV'), dgap_zr_alt=ok(0.2, 'eV', site='4b'), zr_site_delta_eV=-0.25)['state'] == 'incomplete'
-        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c'), ok(-0.1, 'eV'), dgap_zr_alt=ok(-0.1, 'eV', site='8c'))['state'] == 'incomplete'
-        and gate_g1(g0_far8c, ok(-0.1, 'eV', site='8c'), ok(-0.1, 'eV'), dgap_zr_alt=ok(0.2, 'eV', site='8c'))['state'] == 'incomplete'
-        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c'), ok(-0.1, 'eV'), dgap_zr_alt=ok(0.2, 'GPa', site='4b'))['state'] == 'incomplete'
-        and gate_g1(g0_far8c, ok(0.12, 'GPa', site='8c'), ok(0.14, 'eV'))['state'] == 'incomplete'
-        and gate_g1(g0_far4b, ok(-0.1, 'eV', site='8c'), ok(0.10, 'eV'), dgap_zr_alt=ok(0.2, 'eV', site='4b'))['state'] == 'close'
-        and gate_g1(g0_far4b, ok(-0.1, 'eV', site='8c'), ok(0.10, 'eV'))['state'] == 'incomplete'
-        and gate_g1(g0_near, None, ok(-0.1, 'eV'), dgap_zr_8c=ok(-0.1, 'eV'), dgap_zr_4b=ok(0.2, 'eV'))['state'] == 'user_decision'
-        and gate_g1({'pass': True}, ok(0.0, 'eV', site='8c'), ok(0.0, 'eV'))['state'] == 'incomplete',
+    chk(gate_g1(g0_near, ok(0.2, 'eV', site='8c', source_sha256=_s8), ok(0.2, 'eV'),
+                dgap_zr_alt=ok(-0.1, 'eV', site='4b', source_sha256=_s4))['state'] == 'user_decision'
+        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(-0.1, 'eV'),
+                    dgap_zr_alt=ok(0.2, 'eV', site='4b', source_sha256=_s4), zr_site_delta_eV=-0.25)['state'] == 'incomplete'
+        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(-0.1, 'eV'),
+                    dgap_zr_alt=ok(-0.1, 'eV', site='8c', source_sha256=_s4))['state'] == 'incomplete'
+        and gate_g1(g0_far8c, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(-0.1, 'eV'),
+                    dgap_zr_alt=ok(0.2, 'eV', site='8c', source_sha256=_s4))['state'] == 'incomplete'
+        and gate_g1(g0_near, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(-0.1, 'eV'),
+                    dgap_zr_alt=ok(0.2, 'GPa', site='4b', source_sha256=_s4))['state'] == 'incomplete'
+        and gate_g1(g0_far8c, ok(0.12, 'GPa', site='8c', source_sha256=_s8), ok(0.14, 'eV'))['state'] == 'incomplete'
+        and gate_g1(g0_far4b, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(0.10, 'eV'),
+                    dgap_zr_alt=ok(0.2, 'eV', site='4b', source_sha256=_s4))['state'] == 'close'
+        and gate_g1(g0_far4b, ok(-0.1, 'eV', site='8c', source_sha256=_s8), ok(0.10, 'eV'))['state'] == 'incomplete'
+        and gate_g1(g0_near, None, ok(-0.1, 'eV'),
+                    dgap_zr_8c=ok(-0.1, 'eV', site='8c', source_sha256=_s8),
+                    dgap_zr_4b=ok(0.2, 'eV', site='4b', source_sha256=_s4))['state'] == 'user_decision'
+        and gate_g1({'pass': True}, ok(0.0, 'eV', site='8c', source_sha256=_s8), ok(0.0, 'eV'))['state'] == 'incomplete',
         '⑨ FH P1-5 음성: G0 Zr 자리 차 직접 소비 · stale delta · 동자리 중복 · 비-eV 단위 · 4b 최저 라우팅 · dgap_zr_8c/4b · G0 delta 누락 차단')
     import shutil
     import tempfile
@@ -3780,8 +4025,11 @@ def _selftest():
             r_['uma'] = ok(r_['uma']['value'] - 0.80, 'eV/cell')
     s3['zr_8c_minus_4b']['uma'] = ok(0.40, 'eV/cell')
     d4 = copy.deepcopy(gi0)
+    d4['rel_energy_groups']['Zr'][2]['dft'] = ok(0.60, 'eV/cell')
     d4['E2']['Zr8c']['dft'] = ok(-0.60, 'eV')
     g4s = copy.deepcopy(gi0)
+    g4s['rel_energy_groups']['CuI'][2]['uma'] = ok(-0.03, 'eV/cell')
+    g4s['rel_energy_groups']['CuI'][2]['dft'] = ok(0.06, 'eV/cell')
     g4s['E2']['CuI'] = {'uma': ok(0.03, 'eV'), 'dft': ok(-0.06, 'eV')}
     a5 = copy.deepcopy(gi0)
     a5['E1_raw']['Se']['uma'] = ok(-0.20, 'eV/cluster')
@@ -4096,7 +4344,8 @@ def _selftest():
         rf_q6 = os.path.join(td_cli, 'res_q6.json')
         of_q6 = os.path.join(td_cli, 'out_q6.json')
         _dump({'manifest_sha256': sha, 'g0': gi_near,
-               'g1': {'dgap_zr': ok(-0.1, 'eV', site='8c'), 'dgap_zr_alt': ok(0.2, 'eV', site='4b'), 'dgap_cui': ok(-0.1, 'eV')},
+               'g1': {'dgap_zr': ok(-0.1, 'eV', site='8c', source_sha256='8' * 64),
+                      'dgap_zr_alt': ok(0.2, 'eV', site='4b', source_sha256='4' * 64), 'dgap_cui': ok(-0.1, 'eV')},
                'g4': {'small': _pkt_cli, 'big': _pkt_cli},
                'ranking': {'se_E1_corr': ok(0.05, 'eV/cluster'), 'entries': _ent_cli,
                            'g1_user_choice': {'decision_id': AMEND1_DECISION_ID, 'choice': 'proceed'}}}, rf_q6)
@@ -4134,9 +4383,9 @@ def _selftest():
 
         # FK P0-2: D07 힘 좌표·원소·자리표·공공목록(0개도 []) 필수 + 국소 집합 재계산 + 좌표↔자리표 대조
         g0_nocoord = copy.deepcopy(gi0)
-        del g0_nocoord['forces'][0]['positions']
+        del g0_nocoord['forces'][0]['positions_dft']
         g0_nosym = copy.deepcopy(gi0)
-        del g0_nosym['forces'][0]['symbols']
+        del g0_nosym['forces'][0]['symbols_dft']
         g0_se_novac = copy.deepcopy(gi0)
         se_row = next(r_ for r_ in g0_se_novac['forces'] if r_['role'] == 'Se_cstar')
         se_row['local_idx'] = [0]
@@ -4146,7 +4395,8 @@ def _selftest():
         li_se = sr_both['local_idx']
         i_sw = li_se[1]
         j_sw = next(k_ for k_, el_ in enumerate(sr_both['symbols']) if k_ not in li_se and el_ == 'Li')
-        sr_both['positions'][[i_sw, j_sw]] = sr_both['positions'][[j_sw, i_sw]]
+        for _pk in ('positions', 'positions_uma', 'positions_dft'):
+            sr_both[_pk][[i_sw, j_sw]] = sr_both[_pk][[j_sw, i_sw]]
         g0_recomp_fail = copy.deepcopy(gi0)
         sr_rc = next(r_ for r_ in g0_recomp_fail['forces'] if r_['role'] == 'Se_cstar')
         del sr_rc['local_idx']
@@ -4392,7 +4642,8 @@ def _selftest():
                     st_map[st_k] = st_rec
             full_entries.append({'element': el_, 'group': grp_, 'states': st_map})
         full_res = {'manifest_sha256': sha, 'g0': gi0,
-                    'g1': {'dgap_zr_8c': ok(-0.1, 'eV', site='8c'), 'dgap_zr_4b': ok(-0.1, 'eV', site='4b'), 'dgap_cui': ok(-0.1, 'eV')},
+                    'g1': {'dgap_zr_8c': ok(-0.1, 'eV', site='8c', source_sha256='8' * 64),
+                           'dgap_zr_4b': ok(-0.1, 'eV', site='4b', source_sha256='4' * 64), 'dgap_cui': ok(-0.1, 'eV')},
                     'g4': {'small': _pkt_cli, 'big': _pkt_cli},
                     'ranking': {'se_E1_corr': ok(0.05, 'eV/cluster'), 'entries': full_entries}}
 
@@ -4423,6 +4674,246 @@ def _selftest():
             and out_bad_orb.get('ranking', {}).get('stage2') == []
             and out_bad_hop.get('ranking', {}).get('stage2') == [],
             'FK P1-10 CLI readout: 29후보 정본 명단·궤도·홉 완전 대조 → stage2 5종 통과 · Al 4b 누락/Mg 탈락/미상 궤도/홉 불일치 전부 stage2=[]')
+
+        # ── FN R4 봉인·0단계 진입 차단 6건 + P2 검증 ───────────────────────────────────────
+        # FN P0-1: D07·D08 역할별 실구조(자리·공공 수) 대조 + 양립 불가 역할 공유 거부 + 공통 좌표/원소 대체 금지
+        def _swap_force_row(g0_d, src_role, dst_role, keep_hash=False):
+            a_r = next(r_ for r_ in g0_d['forces'] if r_['role'] == src_role)
+            b_r = next(r_ for r_ in g0_d['forces'] if r_['role'] == dst_role)
+            keep_k = ('label', 'role', 'geometry_hash') if keep_hash else ('label', 'role')
+            saved = {k_: b_r[k_] for k_ in keep_k}
+            b_r.update(copy.deepcopy(a_r))
+            b_r.update(saved)
+
+        fn_swap_e4 = copy.deepcopy(gi0)
+        _swap_force_row(fn_swap_e4, 'E4_Zr8c', 'E4_Zr4b', keep_hash=False)
+        fn_swap_4b_kh = copy.deepcopy(gi0)
+        _swap_force_row(fn_swap_4b_kh, 'Zr8c_cstar', 'Zr4b_cstar', keep_hash=True)
+        fn_same_cstar = copy.deepcopy(gi0)
+        _swap_force_row(fn_same_cstar, 'Zr8c_cstar', 'Zr4b_cstar', keep_hash=False)
+        zr_cs = [r_ for r_ in fn_same_cstar['rel_energy_groups']['Zr'] if r_['role'] == 'cstar']
+        for k_ in ('geometry_hash', 'uma', 'dft'):
+            zr_cs[1][k_] = copy.deepcopy(zr_cs[0][k_])
+        del fn_same_cstar['zr_8c_minus_4b']
+        fn_cstar_sec_gh = copy.deepcopy(gi0)
+        fn_cstar_sec_gh['rel_energy_groups']['CuI'][1]['geometry_hash'] = fn_cstar_sec_gh['rel_energy_groups']['CuI'][0]['geometry_hash']
+        fn_cstar_sec_gh['rel_energy_groups']['CuI'][1]['uma'] = copy.deepcopy(fn_cstar_sec_gh['rel_energy_groups']['CuI'][0]['uma'])
+        fn_cstar_sec_gh['rel_energy_groups']['CuI'][1]['dft'] = copy.deepcopy(fn_cstar_sec_gh['rel_energy_groups']['CuI'][0]['dft'])
+        fn_neb_same = copy.deepcopy(gi0)
+        _swap_force_row(fn_neb_same, 'NEB_CuI_initial', 'NEB_CuI_final', keep_hash=False)
+        fn_neb_same_kh = copy.deepcopy(gi0)
+        _swap_force_row(fn_neb_same_kh, 'NEB_CuI_initial', 'NEB_CuI_final', keep_hash=True)
+        fn_neb_zr_mis = copy.deepcopy(gi0)
+        _swap_force_row(fn_neb_zr_mis, 'E4_Zr4b', 'NEB_Zr_final', keep_hash=True)
+        fn_drop_dft_pos = copy.deepcopy(gi0)
+        del next(r_ for r_ in fn_drop_dft_pos['forces'] if r_['role'] == 'Se_cstar')['positions_dft']
+        fn_bad_common_pos = copy.deepcopy(gi0)
+        sr_cp = next(r_ for r_ in fn_bad_common_pos['forces'] if r_['role'] == 'Se_cstar')
+        sr_cp['positions'] = sr_cp['positions'].copy()
+        sr_cp['positions'][0, 0] += 0.5
+        fn_bad_common_sym = copy.deepcopy(gi0)
+        sr_cs = next(r_ for r_ in fn_bad_common_sym['forces'] if r_['role'] == 'Se_cstar')
+        sr_cs['symbols'] = list(reversed(sr_cs['symbols']))
+        chk(gate_g0(fn_swap_e4, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_swap_4b_kh, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_same_cstar, DEC)['criteria']['1']['passed'] is None
+            and gate_g0(fn_same_cstar, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_same_cstar, DEC)['criteria']['3']['passed'] is None
+            and gate_g0(fn_cstar_sec_gh, DEC)['criteria']['1']['passed'] is None
+            and gate_g0(fn_neb_same, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_neb_same_kh, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_neb_zr_mis, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_drop_dft_pos, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_bad_common_pos, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(fn_bad_common_sym, DEC)['criteria']['2']['passed'] is None,
+            'FN P0-1: D07·D08 8c↔4b 교체 · 동일 C* 복제 · NEB 끝점 중복/상태불일치 · positions_dft 누락 공통좌표 대체 전부 거부')
+
+        # FN P0-2 + P2 UMA 0 동률: G0④ Cu/I·Zr E2 를 고정 C*·released 원행에서 직접 산출 + 요약 불일치 거부 + 0 동률 대칭 실패
+        fn_stale_e2 = copy.deepcopy(gi0)
+        fn_stale_e2['rel_energy_groups']['CuI'][2]['dft'] = ok(0.14, 'eV/cell')
+        fn_derived_e2 = copy.deepcopy(fn_stale_e2)
+        fn_derived_e2['E2']['CuI']['dft'] = ok(-0.14, 'eV')
+        fn_omit_e2 = copy.deepcopy(gi0)
+        del fn_omit_e2['E2']
+        fn_bad_e2_gh = copy.deepcopy(gi0)
+        fn_bad_e2_gh['E2']['CuI']['released_geometry_hash'] = 'wrong_hash'
+        fn_tie_pos, fn_tie_neg = copy.deepcopy(gi0), copy.deepcopy(gi0)
+        for _g_t, _dft_d in ((fn_tie_pos, 0.11), (fn_tie_neg, -0.11)):
+            for _m_k, _dd in (('uma', 0.0), ('dft', _dft_d)):
+                _zr4 = [r_ for r_ in _g_t['rel_energy_groups']['Zr'] if r_['state'] == '4b']
+                _sh = -_dd - _zr4[0][_m_k]['value']
+                for r_ in _zr4:
+                    r_[_m_k] = ok(r_[_m_k]['value'] + _sh, 'eV/cell')
+            _g_t['zr_8c_minus_4b'] = {'uma': ok(0.0, 'eV/cell'), 'dft': ok(_dft_d, 'eV/cell')}
+        fn_e2_tie_pos, fn_e2_tie_neg = copy.deepcopy(gi0), copy.deepcopy(gi0)
+        for _g_e, _e2d in ((fn_e2_tie_pos, 0.06), (fn_e2_tie_neg, -0.06)):
+            _g_e['rel_energy_groups']['CuI'][2]['uma'] = ok(0.0, 'eV/cell')
+            _g_e['rel_energy_groups']['CuI'][2]['dft'] = ok(-_e2d, 'eV/cell')
+            _g_e['E2']['CuI'] = {'uma': ok(0.0, 'eV'), 'dft': ok(_e2d, 'eV')}
+        chk(gate_g0(fn_stale_e2, DEC)['criteria']['4']['passed'] is None
+            and gate_g0(fn_derived_e2, DEC)['criteria']['4']['passed'] is False
+            and gate_g0(fn_omit_e2, DEC)['pass'] is True
+            and gate_g0(fn_bad_e2_gh, DEC)['criteria']['4']['passed'] is None
+            and gate_g0(fn_tie_pos, DEC)['criteria']['3']['passed'] is False
+            and gate_g0(fn_tie_neg, DEC)['criteria']['3']['passed'] is False
+            and gate_g0(fn_e2_tie_pos, DEC)['criteria']['4']['passed'] is False
+            and gate_g0(fn_e2_tie_neg, DEC)['criteria']['4']['passed'] is False,
+            'FN P0-2 + P2: G0④ Cu/I·Zr E2 C*−released 직접 산출(생략 통과 · stale 요약 거부 · 재계산 실패) + UMA 0 동률 ±DFT 대칭 불통과')
+
+        # FN P0-3: dgap_record 도핑 출처(site·지문·원출력·G0 부모) 보존 + 무도핑 기준 분리 + G1 양쪽 실존·상이성 필수
+        e4_one = e4_gap_record(fk_scf, fk_nscf36, sealed, site='8c', g0_parent='gh_8c')
+        dg_one = dgap_record(e4_one, ok(0.7, 'eV', structure_fingerprint='c' * 64))
+        dg_retag_4b = dict(copy.deepcopy(dg_one), site='4b')
+        dg_drop_4b = ok(-0.2, 'eV', site='4b')
+        dg_disjoint_8 = ok(-0.2, 'eV', site='8c', lineage_dir='/a/8c.save')
+        dg_disjoint_4 = ok(0.2, 'eV', site='4b', structure_fingerprint='d' * 64)
+        dg_good_8 = ok(-0.2, 'eV', site='8c', source_sha256='8' * 64, g0_parent='gh_8c')
+        dg_good_4 = ok(0.2, 'eV', site='4b', source_sha256='4' * 64, g0_parent='gh_4b')
+        dg_bad_parent = ok(0.2, 'eV', site='4b', source_sha256='4' * 64, g0_parent='gh_wrong_other')
+        dg_nosite_8 = ok(-0.2, 'eV', source_sha256='8' * 64)
+        dg_nosite_4 = ok(0.2, 'eV', source_sha256='4' * 64)
+        chk(e4_one['status'] == 'ok' and e4_one.get('scf_sha256') and e4_one.get('nscf_sha256')
+            and dg_one.get('structure_fingerprint') == e4_one['structure_fingerprint']
+            and dg_one.get('lineage_dir') == e4_one['lineage_dir']
+            and dg_one.get('scf_sha256') == e4_one['scf_sha256']
+            and dg_one.get('nscf_sha256') == e4_one['nscf_sha256']
+            and dg_one.get('site') == '8c' and dg_one.get('g0_parent') == 'gh_8c'
+            and dg_one.get('undoped_reference', {}).get('structure_fingerprint') == 'c' * 64
+            and raises(lambda: dgap_record(e4_one, ok(0.7, 'eV'), site='4b'), ValueError)
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_one, dgap_zr_4b=copy.deepcopy(dg_one))['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_one, dgap_zr_4b=dg_retag_4b)['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_good_8, dgap_zr_4b=dg_drop_4b)['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=ok(-0.2, 'eV'), dgap_zr_4b=ok(-0.2, 'eV'))['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_nosite_8, dgap_zr_4b=dg_nosite_4)['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_disjoint_8, dgap_zr_4b=dg_disjoint_4)['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_good_8, dgap_zr_4b=dg_bad_parent)['state'] == 'incomplete'
+            and gate_g1(g0_near_gh, None, ok(-0.2, 'eV'), dgap_zr_8c=dg_good_8, dgap_zr_4b=dg_good_4)['state'] == 'user_decision',
+            'FN P0-3: dgap_record 도핑 출처 보존 + 무도핑 분리 + G1 복제/재표지/출처누락/비공통키/부모불일치 전부 incomplete')
+
+        # FN P0-4 + P1-2 + P2 QE: 미세 변위(0.00045 alat) 점군 2개 판정(24점 ok · 8점 failed) · 봉인 필수 · 공백 경로
+        at_se, _ = O.build_atoms(O.Family(cell, '4a', 0), (), (), 1.0, 'Se')
+        A_se = np.array(at_se.cell) / np.linalg.norm(at_se.cell[0])
+        xyz_se = at_se.positions / np.linalg.norm(at_se.cell[0])
+        xyz_se = xyz_se - xyz_se[0].copy()
+        syms_se = at_se.get_chemical_symbols()
+        i_li_diag = next(j_ for j_, (el_, v_) in enumerate(zip(syms_se, xyz_se)) if el_ == 'Li' and np.ptp(v_) < 1e-7)
+        xyz_slight = xyz_se.copy()
+        xyz_slight[i_li_diag, 2] += 0.00045
+        tau_ideal = [[el_, round(float(v_[0]), 7), round(float(v_[1]), 7), round(float(v_[2]), 7)] for el_, v_ in zip(syms_se, xyz_se)]
+        tau_slight = [[el_, round(float(v_[0]), 7), round(float(v_[1]), 7), round(float(v_[2]), 7)] for el_, v_ in zip(syms_se, xyz_slight)]
+        pg_ideal = _crystal_point_group(np.round(A_se, 7), tau_ideal)
+        pg_slight = _crystal_point_group(np.round(A_se, 7), tau_slight)
+
+        def _redmesh_pg(pg_list):
+            rs_, seen_ = [], set()
+            ops_t = list(pg_list)
+            for pt_ in itertools.product(range(4), repeat=3):
+                if pt_ in seen_:
+                    continue
+                orb_ = {tuple((s_ * (R_ @ pt_)) % 4) for R_ in ops_t for s_ in (-1, 1)}
+                seen_.update(orb_)
+                rs_.append((tuple((x_ if 2 * x_ <= 4 else x_ - 4) / 4 for x_ in pt_), len(orb_)))
+            return rs_
+
+        def _se_pw(pts_xyz, scf_m, kmesh_, no_sym=False):
+            t_ = _fk_pw(scf_m, pts_=_fk_mesh(3) if scf_m else kmesh_)
+            t_ = t_.replace('number of atoms/cell = 2', 'number of atoms/cell = 81')
+            # replace axes with A_se and site table with 81 Se-doped positions
+            a_lines = ''.join(f'         a({j_}) = (' + ''.join(f'{x_:12.7f}' for x_ in row_) + ' )\n' for j_, row_ in enumerate(A_se, 1))
+            head_ = t_.split('         a(1) =')[0] + a_lines + '\n     site n.     atom                  positions (alat units)\n'
+            sites_ = ''.join(f'    {j_:6}        {el_:6} tau({j_:4d}) = (' + ''.join(f'{x_:12.7f}' for x_ in v_) + '  )\n'
+                             for j_, (el_, v_) in enumerate(zip(syms_se, pts_xyz), 1))
+            extra_ns = '     No symmetry found\n' if no_sym else ''
+            # regenerate k-tables using A_se
+            tail_k = t_.split('     number of k points=')[1]
+            # compute cart coords for A_se
+            k_used = _fk_mesh(3) if scf_m else kmesh_
+            mult_k = sum(w_ for _, w_ in k_used)
+            occ_k = '  Gaussian smearing, width (Ry)=  0.0050' if scf_m else ''
+            kt_ = [f'     number of k points={len(k_used):6d}{occ_k}']
+            for cr_ in (False, True):
+                kt_.append(' ' * 23 + ('cryst. coord.' if cr_ else 'cart. coord. in units 2pi/alat'))
+                for j_, (p_, w_) in enumerate(k_used, 1):
+                    vc_ = p_ if cr_ else np.linalg.solve(A_se, p_)
+                    kt_.append(f'        k({j_:5d}) = (' + ''.join(f'{x_:12.7f}' for x_ in vc_) + f'), wk ={2 * w_ / mult_k:12.7f}')
+                kt_.append('')
+            rest_ = '     End of self-consistent' + tail_k.split('     End of self-consistent')[1] if scf_m else (
+                '     The potential is recalculated' + tail_k.split('     The potential is recalculated')[1])
+            # fix band block k coords to match A_se cart coords
+            pre_b = rest_.split('\n          k =')[0]
+            post_b = '     the Fermi energy' + rest_.split('     the Fermi energy')[1] if scf_m else (
+                '     highest occupied,' + rest_.split('     highest occupied,')[1])
+            b_lines = []
+            for p_, _ in k_used:
+                kc_ = np.linalg.solve(A_se, p_)
+                b_lines.extend(['', '          k =' + ''.join(f'{x_:7.4f}' for x_ in kc_) + ' (   100 PWs)   bands (ev):',
+                                '', '   -8.0000  -5.0000  -3.0000   1.0000   1.5000   4.0000'])
+            return head_ + sites_ + '\n' + extra_ns + '\n'.join(kt_) + '\n' + pre_b + '\n' + '\n'.join(b_lines) + '\n' + post_b
+
+        m8_cub = _redmesh_pg(pg_ideal)
+        m24_sli = _redmesh_pg(pg_slight)
+        sc_ideal = _se_pw(xyz_se, True, None)
+        sc_sli = _se_pw(xyz_slight, True, None)
+        chk(len(pg_ideal) == 48 and len(pg_slight) == 2 and len(_crystal_point_group(A_se, [])) == 1
+            and len(m8_cub) == 8 and len(m24_sli) == 24
+            and e4_gap_record(sc_ideal, _se_pw(xyz_se, False, m8_cub), sealed)['status'] == 'ok'
+            and e4_gap_record(sc_sli, _se_pw(xyz_slight, False, m24_sli), sealed)['status'] == 'ok'
+            and e4_gap_record(sc_sli, _se_pw(xyz_slight, False, m8_cub), sealed)['status'] == 'failed'
+            and e4_gap_record(sc_ideal, _se_pw(xyz_se, False, m8_cub, no_sym=True), sealed)['status'] == 'failed'
+            and raises(lambda: e4_gap_record(fk_scf, _fk_pw(False, pts_=_fk_mesh(3)), None), ReadoutRefused)
+            and raises(lambda: e4_gap_record(fk_scf, _fk_pw(False, pts_=_fk_mesh(3)), manifest_template()), ReadoutRefused)
+            and e4_gap_record(_fk_pw(True, folder='/sample/shared path/a.save'), _fk_pw(False, folder='/sample/shared path/a.save'), sealed)['status'] == 'ok'
+            and e4_gap_record(_fk_pw(True, folder='/sample/shared path/a.save'), _fk_pw(False, folder='/sample/shared path/b.save'), sealed)['status'] == 'failed',
+            'FN P0-4/P1-2/P2 QE: 미세변위 2대칭(24점 ok·8점 failed) · No symmetry found 거부 · manifest=None/미봉인 거부 · 공백 save 경로 구분')
+
+        # FN P1-1 + P2 매니페스트: 30칸 타입/의미 검증 · 템플릿 deepcopy · 봉인 후 manifest-check 변조 검출 · mp-fill selected⊆all
+        def _bad_m(fn_mut):
+            xm = copy.deepcopy(mm)
+            fn_mut(xm)
+            return xm
+
+        m_a0 = _bad_m(lambda x: x['host']['uma'].__setitem__('a_conv_A', 0))
+        m_a0_noprim = _bad_m(lambda x: x['host']['uma'].update({'prim_cell_A': None, 'a_conv_A': 0}))
+        m_abig = _bad_m(lambda x: x['host']['uma'].__setitem__('a_conv_A', 1.2 * x['host']['uma']['a_conv_A']))
+        m_prim_bad = _bad_m(lambda x: x['host']['uma'].__setitem__('prim_cell_A', [[0, 0, 0], [0, 0, 0], [0, 0, 0]]))
+        m_sw_num = _bad_m(lambda x: x['software'].__setitem__('fairchem', 0))
+        m_sha_sp = _bad_m(lambda x: x['software']['uma_checkpoint'].__setitem__('sha256', ' '))
+        m_sha_16 = _bad_m(lambda x: x['software']['uma_checkpoint'].__setitem__('sha256', '1' * 16))
+        m_pp_0 = _bad_m(lambda x: x['pseudopotentials']['files']['Li'].__setitem__('sha256', 0))
+        m_pp_zrli = _bad_m(lambda x: x['pseudopotentials']['files']['Zr'].update({'file': PP_EXPECTED['Li'][0], 'sha256': PP_EXPECTED['Li'][1]}))
+        m_pp_badfn = _bad_m(lambda x: x['pseudopotentials']['files']['Zr'].__setitem__('file', 'wrong_name.UPF'))
+        m_pp_dupsha = _bad_m(lambda x: x['pseudopotentials']['files']['Cu'].__setitem__('sha256', x['pseudopotentials']['files']['Zr']['sha256']))
+        m_mp_false = _bad_m(lambda x: x['mp_snapshot'].__setitem__('entries', False))
+        m_mp_nosel = _bad_m(lambda x: x['mp_snapshot'].__setitem__('entries', {c_: {'all': ['mp-1'], 'selected': []} for c_ in x['mp_snapshot']['chemsys']}))
+        m_mp_sub = _bad_m(lambda x: x['mp_snapshot'].__setitem__('entries', {c_: {'all': ['mp-1'], 'selected': ['mp-2']} for c_ in x['mp_snapshot']['chemsys']}))
+        m_mp_extra = _bad_m(lambda x: x['mp_snapshot']['entries'].__setitem__('Xe-Li-S', {'all': ['mp-1'], 'selected': ['mp-1']}))
+        tpl_iso = manifest_template()
+        tpl_iso['qe']['e4_nscf_k'] = [2, 2, 2]
+        mf_tamp = os.path.join(td_cli, 'tampered_seal.json')
+        m_tamp = copy.deepcopy(sealed)
+        m_tamp['software']['qe'] = 'changed_after_seal'
+        _dump(m_tamp, mf_tamp)
+        rc_tamp_chk = _sp.run([sys.executable, os.path.abspath(__file__), 'manifest-check', '--manifest', mf_tamp],
+                              capture_output=True, text=True).returncode
+        rc_ok_chk = _sp.run([sys.executable, os.path.abspath(__file__), 'manifest-check', '--manifest', mf_ro],
+                            capture_output=True, text=True).returncode
+        mf_mpf = os.path.join(td_cli, 'mpf_m.json')
+        sf_mpf = os.path.join(td_cli, 'mpf_shell.json')
+        _dump(mm, mf_mpf)
+        _dump({'date': '2026-12-13', 'mp_database_version': 'fixture', 'window_eV_per_atom': 0.10, 'missing': [],
+               'chemsys': {c_: {'docs': [{'material_id': 'mp-1'}], 'selected': [{'material_id': 'mp-2'}]}
+                           for c_ in mm['mp_snapshot']['chemsys']}}, sf_mpf)
+        rc_mpf = _sp.run([sys.executable, os.path.abspath(__file__), 'mp-fill', '--manifest', mf_mpf, '--shell-manifest', sf_mpf],
+                         capture_output=True, text=True).returncode
+        chk(all(raises(lambda bm=bm_: seal_manifest(bm), ReadoutRefused) for bm_ in (
+                m_a0, m_abig, m_prim_bad, m_sw_num, m_sha_sp, m_sha_16, m_pp_0, m_pp_zrli, m_pp_badfn,
+                m_pp_dupsha, m_mp_false, m_mp_nosel, m_mp_sub, m_mp_extra))
+            and QE['e4_nscf_k'] == [4, 4, 4] and tpl_iso['qe'] is not QE
+            and raises(lambda: seal_manifest(_filled_fixture(tpl_iso)), ReadoutRefused)
+            and any('a_conv_A' in msg_ and '양수' in msg_ for msg_ in manifest_missing(m_a0_noprim))
+            and rc_tamp_chk == 2 and rc_ok_chk == 0 and rc_mpf == 2
+            and raises(lambda: seal_manifest(_load(mf_mpf)), ReadoutRefused),
+            'FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부')
     print(f'selftest: {sum(ok_)}/{len(ok_)}')
     return 0 if all(ok_) else 1
 
@@ -4434,7 +4925,7 @@ def _filled_fixture(m):
     mm['software']['uma_checkpoint'].update({'file': '/x/uma.pt', 'sha256': 'a' * 64})
     for e, info in mm['pseudopotentials']['files'].items():
         info['file'] = info.get('expected_file') or f'{e.lower()}_test.UPF'
-        info['sha256'] = info.get('expected_sha256') or 'b' * 64
+        info['sha256'] = info.get('expected_sha256') or hashlib.sha256(f'fixture-pp-{e}'.encode('utf-8')).hexdigest()
     mm['mp_snapshot'].update({'query_date': '2026-12-09', 'db_version': 'test', 'manifest_shell_sha256': 'c' * 64,
                               'entries': {c: {'all': ['mp-1'], 'selected': ['mp-1']} for c in mm['mp_snapshot']['chemsys']},
                               'id_migration_note': 'test'})
@@ -4496,7 +4987,8 @@ def _g0_fixture():
             li = local_atoms(cell, sm, dop_s, vac_s, 'union')
             prefix = 'gh_fwd_' if set_name == 'forward' else 'gh_rev_'
             forces.append({'label': role, 'set': set_name, 'role': role, 'geometry_hash': f'{prefix}{role}',
-                           'nat': nat_, 'symbols': syms_, 'positions': at.positions.copy(),
+                           'nat': nat_, 'symbols': list(syms_), 'symbols_uma': list(syms_), 'symbols_dft': list(syms_),
+                           'positions': at.positions.copy(), 'positions_uma': at.positions.copy(), 'positions_dft': at.positions.copy(),
                            'smap': list(sm), 'dopant_sites': list(dop_s), 'vacancy_sites': list(vac_s),
                            'unit': 'eV/Å', 'F_uma': F * scale_u, 'F_dft': F * scale_d,
                            'local_idx': li, 'local_mode': 'union'})
@@ -4513,7 +5005,9 @@ def _g0_fixture():
                    {'label': '4b rel', 'state': '4b', 'role': 'released', 'geometry_hash': 'gh_fwd_Zr4b_released', 'uma': E(0.70), 'dft': E(0.66)}]},
         'forces': forces,
         'zr_8c_minus_4b': {'uma': E(-0.40), 'dft': E(-0.45)},
-        'E2': {k: {'uma': ok(v, 'eV'), 'dft': ok(v + 0.03, 'eV')} for k, v in (('CuI', -0.20), ('Zr8c', -0.40), ('Zr4b', -0.10))},
+        'E2': {'CuI': {'uma': ok(-0.30, 'eV'), 'dft': ok(-0.26, 'eV')},
+               'Zr8c': {'uma': ok(-0.20, 'eV'), 'dft': ok(-0.15, 'eV')},
+               'Zr4b': {'uma': ok(-0.30, 'eV'), 'dft': ok(-0.21, 'eV')}},
         'E1_raw': {k: {'uma': ok(v, 'eV/cluster'), 'dft': ok(v + 0.05, 'eV/cluster')}
                    for k, v in (('Se', 0.05), ('CuI', 0.60), ('Zr8c', 1.10), ('Zr4b', 1.50))},
         'E3_escape': {k: {'uma': ok(v, 'eV'), 'dft': ok(v + 0.04, 'eV')} for k, v in (('Zr', 0.50), ('CuI', 0.30))},
@@ -4585,6 +5079,14 @@ def main():
         return 0
     m = _load(a.manifest) if getattr(a, 'manifest', None) else None
     if a.cmd == 'manifest-check':
+        if m.get('seal'):
+            try:
+                sha = verify_sealed(m)
+                print(f'봉인 검증 통과 ({sha})')
+                return 0
+            except ReadoutRefused as e:
+                print(f'⛔ 봉인 검증 실패: {e}')
+                return 2
         miss = manifest_missing(m)
         print('봉인 가능' if not miss else '봉인 못 함:\n  ' + '\n  '.join(miss))
         return 0 if not miss else 2
@@ -4638,13 +5140,22 @@ def main():
             sys.exit(f"⛔ shell-fetch 창 {sm.get('window_eV_per_atom')} ≠ 카드 0.10")
         if sm.get('missing'):
             sys.exit(f"⛔ shell-fetch 에 빠진 부분계가 있다: {sm['missing']}")
-        set_field(m, 'mp_snapshot.query_date', sm.get('date'))
-        set_field(m, 'mp_snapshot.db_version', sm.get('mp_database_version'))
-        set_field(m, 'mp_snapshot.entries', {cs: {'all': [d['material_id'] for d in v['docs']],
-                                                   'selected': [d['material_id'] for d in v['selected']]}
-                                              for cs, v in sm['chemsys'].items()})
-        set_field(m, 'mp_snapshot.manifest_shell_sha256', _sha256_file(a.shell_manifest))
+        try:
+            set_field(m, 'mp_snapshot.query_date', sm.get('date'))
+            set_field(m, 'mp_snapshot.db_version', sm.get('mp_database_version'))
+            set_field(m, 'mp_snapshot.entries', {cs: {'all': [d['material_id'] for d in v['docs']],
+                                                       'selected': [d['material_id'] for d in v['selected']]}
+                                                  for cs, v in sm['chemsys'].items()})
+            set_field(m, 'mp_snapshot.manifest_shell_sha256', _sha256_file(a.shell_manifest))
+        except (ReadoutRefused, KeyError, TypeError) as e:
+            print(f'⛔ mp-fill 거부: {e}')
+            return 2
         _dump(m, a.manifest)
+        bad = [x for x in manifest_missing(m)
+               if ('MP' in x or 'mp_snapshot' in x) and x != '빈 칸 mp_snapshot.id_migration_note']
+        if bad:
+            print('⛔ MP 채움 검증 실패: ' + ' · '.join(bad))
+            return 2
         print(f"MP {sm.get('mp_database_version')} · 계 {len(sm['chemsys'])} · ⚠ mp_snapshot.id_migration_note 는 id 옮김을 "
               f"확인한 뒤 manifest-set 으로 따로 채운다 (빈 칸이면 봉인 거부)")
         return 0
