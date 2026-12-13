@@ -20220,17 +20220,23 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "요청문_03 안 1 (SE 단독 3D MPM · ibb 398363 · 12-07) 400 MPa 팔 = 제하 발산 — ~250 MPa 까지 매끄럽다가 상대밀도 70.16 % 에서 3 개 이상 장이 겹친 노드 44.24 % · 판 고정 유지에서 압력이 400 → 486 MPa 로 스스로 오름 · 제하에서 282 GPa 까지 발산 · 비유한 값 2,975 개로 걸음 124,020 에서 중단 → 400 MPa 제하값 무효 · 등록된 다음 단계 없음",
-   "note": "1저자 12-08 Q5 = 요청자에게 10 · 100 MPa 만 · 고압은 ≤ 300 MPa 로 다시 등록한 뒤 · 실행 우선 = 알려진 한계 · 보낼 때 한정어 (상태 문서 §1 · §4 관찰 · 1저자 확인 전) = 10 MPa 가압 끝 힘 균형 오차 15.8 % · 100 MPa 제하 뒤 상대밀도 50.5 % ≪ Var 0.775 (분모 1.64 · ~10 µm 분말) · 원자료 docs/data/req03_se1um_mpm_20261207/ · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-1"
+   "note": "1저자 12-08 Q5 = 요청자에게 10 · 100 MPa 만 · 고압은 ≤ 300 MPa 로 다시 등록한 뒤 · 실행 우선 = 알려진 한계 · 보낼 때 한정어 (상태 문서 §1 · §4 관찰 · 1저자 확인 전) = 10 MPa 가압 끝 힘 균형 오차 15.8 % · 100 MPa 제하 뒤 상대밀도 50.5 % ≪ Var 0.775 (분모 1.64 · ~10 µm 분말) · 원자료 docs/data/req03_se1um_mpm_20261207/ · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-1 · [12-13 반입] 후속 연결 문서 = docs/reviews/mpm_dem_role_map_and_lpscl_mpm_backlog_20261209.md (e190a56ac · MPM · DEM 세 트랙 역할 지도 · LPSCl 단독 3D MPM 영구 백로그 · ≤ 300 MPa 재등록 전 400 MPa 제하값 무효 그대로) · open 유지"
   },
   {
    "id": "REQ3-02",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 [관찰]) → 12-08 다시 셈으로 확인 (본 세션 · agy ZIP AGY_REQ03B-TRACES-1208 의 QC 칸 · 둘이 따로 셈 · 같음 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 횡/종 응력비 QC 의 분자 (c_pvir) 를 빈 z 여유 6 µm 를 포함한 LAMMPS 상자 부피 lx·ly·(Lz_bed+6) 로 나눴다 (분모 σ_zz = 판 힘 / L0²) — 침대 부피로 다시 셈 (보고 × (Lz_bed+6)/Lz_bed · 배율 1.56 (L12) · 1.284 (L24)) = 최대 0.954 → 1.489 % · 1 % 넘는 런 0/54 → 35/54 · 러너 기록 lateral_control_unmet 0/54 와 RQ3B2-P201 메모 'QC 54/54 · 최대 0.954 %' 는 상자 기준이라 틀림",
-   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1 % 위 최소 1.099 % · 1 % 아래 최대 0.989 % = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1 · ⛔ 12-08 agy 반박 교차검증 REQ03B-XCHK-1208 (Antigravity 판정 · HOLD · RQ3BX-P101) = '남는 19/54 · Song 대조 적격' 틀림 — 실행 창 m_lat 이 E_eff 맞춤 창 앞쪽을 버리고 첫 파단이 늦은 런일수록 오른쪽으로 밀린다 · 파단 전 동역학이 같은 부류로 묶으면 1 % 아래 19 런 가운데 13 런이 같은 궤적에서 1.258–1.278 % → 실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 (Box2x 2 · KnEd 2 · rateHalf 1 · unload 1) · 통과 확인 0/54 · 우리 트리 재현 · 독립 확인 (QC 칸 · 러너 입력 재구성) 같음 · 분모 고침 (침대 부피) 은 그대로 맞음 (agy Q1 · Q2 일치 · 대안 분모 H_eff 41/54 · H_free 47/54 · 고체 부피 47/54 = 결론이 더 세짐) · open 유지 · 수정 계획 docs/reviews/req03b_xchk_fix_plan_20261208.md"
+   "note": "확인된 결함 (관찰 아님) · 실행 창 값만 다시 셈 (등록 창 = E_eff 맞춤 창 전체 · trace 없어 N/A) · 1저자 12-08 = 분모 = 침대 부피 (사후 정의) · 등록 §3-1 대로 그 35 런 E_eff = lateral_control_unmet → Song 대조에서 뺌 (남는 19/54) · 1 % 위 최소 1.099 % · 1 % 아래 최대 0.989 % = 처음 침대 높이로 셈 (상한) 해도 분류 안 바뀜 · 고침 = 러너가 침대 부피로 셈 (시험 먼저) + 런별 다시 셈 표 · scripts/req03_trackb_pellet_runner.py L412 · L716–757 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §4-1 · ⛔ 12-08 agy 반박 교차검증 REQ03B-XCHK-1208 (Antigravity 판정 · HOLD · RQ3BX-P101) = '남는 19/54 · Song 대조 적격' 틀림 — 실행 창 m_lat 이 E_eff 맞춤 창 앞쪽을 버리고 첫 파단이 늦은 런일수록 오른쪽으로 밀린다 · 파단 전 동역학이 같은 부류로 묶으면 1 % 아래 19 런 가운데 13 런이 같은 궤적에서 1.258–1.278 % → 실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 (Box2x 2 · KnEd 2 · rateHalf 1 · unload 1) · 통과 확인 0/54 · 우리 트리 재현 · 독립 확인 (QC 칸 · 러너 입력 재구성) 같음 · 분모 고침 (침대 부피) 은 그대로 맞음 (agy Q1 · Q2 일치 · 대안 분모 H_eff 41/54 · H_free 47/54 · 고체 부피 47/54 = 결론이 더 세짐) · open 유지 · 수정 계획 docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-13 반입] 고침 = 러너 b080d1049 (시험 먼저 af8d55e77 · caa35ec51) · v2 aa4fb6e75 — 재실행 모드 등록 횡 판정의 분모 = 침대 부피 (상자 기준은 민감도 칸) · Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 이 lateral_rows 원행에서 다시 산출해 README 와 일치 · 이 항목을 이름으로 닫은 반박 회차는 없음 (REQ03B-RR2-1209 = 재실행 뒤로 미룸) → claimed_fixed · 12-07 상자 기준 표기는 계속 틀림",
+   "claimed_fixed_sha": "b080d1049",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "docs/data/req03_trackb_rerun_20261209/README.md",
+    "docs/reviews/agy_req03b_eval_evidence_20261209/verify_req03b_eval.py"
+   ]
   },
   {
    "id": "REQ3-03",
@@ -20240,7 +20246,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 · 코드 읽기 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 러너의 에너지 장부 잔차는 항등식 — G_out 을 나머지 (G_eff − G_GB − 남은 운동 · 위치 에너지) 로 정의해 G_out ≥ 0 이면 잔차가 늘 0 · G_eff 보고 조건 '장부 잔차 < 2 %' 가 G_out < 0 말고는 아무것도 거르지 않는다 (등록 §3-4 도 같은 정의)",
-   "note": "알려진 한계 (11-16 실행 우선) · 보고 때 '장부 잔차 통과' 를 품질 근거로 쓰지 않는다 · 고침 = 결합 감쇠 소산을 따로 적분해 G_out 과 대조 (다음 등록 · 결과 전 · 시험 먼저) · scripts/req03_trackb_pellet_runner.py L839–845 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-5 · 12-08 agy REQ03B-XCHK-1208 Q6 (Antigravity 판정) = 항등식 판정 맞음 (러너 L842–844 · 등록 r2 §3-4 같은 꼴 · G_out ≥ 0 이면 늘 0 · 합성 반례 같음) · 고침안 ('감쇠 소산 따로 적분') 은 모자람 → RQ3BX-P203 (engpot 기반 E_gb · ΔKE · zeta_damp 0 보조 검증 또는 별도 감쇠 계측) · open 유지 · 고침 = 러너 고침 묶음 (docs/reviews/req03b_xchk_fix_plan_20261208.md) · [12-09] 등록 장부 (ΔKE + ΔPE · engpot E_gb · 보고만) 와 보조 zeta 0 런 = docs/reviews/req03b_rerun_registration_20261209.md §3-4 · 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS)"
+   "note": "알려진 한계 (11-16 실행 우선) · 보고 때 '장부 잔차 통과' 를 품질 근거로 쓰지 않는다 · 고침 = 결합 감쇠 소산을 따로 적분해 G_out 과 대조 (다음 등록 · 결과 전 · 시험 먼저) · scripts/req03_trackb_pellet_runner.py L839–845 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §5-5 · 12-08 agy REQ03B-XCHK-1208 Q6 (Antigravity 판정) = 항등식 판정 맞음 (러너 L842–844 · 등록 r2 §3-4 같은 꼴 · G_out ≥ 0 이면 늘 0 · 합성 반례 같음) · 고침안 ('감쇠 소산 따로 적분') 은 모자람 → RQ3BX-P203 (engpot 기반 E_gb · ΔKE · zeta_damp 0 보조 검증 또는 별도 감쇠 계측) · open 유지 · 고침 = 러너 고침 묶음 (docs/reviews/req03b_xchk_fix_plan_20261208.md) · [12-09] 등록 장부 (ΔKE + ΔPE · engpot E_gb · 보고만) 와 보조 zeta 0 런 = docs/reviews/req03b_rerun_registration_20261209.md §3-4 · 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) = 등록 장부 ΔKE + ΔPE (보고만) · G_GB_reg N/A (상류 single() 주기 경계 결함 · RQRR-P101) · 보조 zeta 0 두 런 장부 = agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 이 W_ext − ΔKE − ΔPE 산술 재현 · 감쇠 소산을 따로 재는 독립 장부는 아직 → open 유지"
   },
   {
    "id": "REQ3-04",
@@ -20250,7 +20256,7 @@
    "found_by": "본 세션 12-08 읽기 전용 조수 (상태 문서 · 러너 diff 읽기 · Codex 아님 · agy 아님)",
    "opened_in": "docs/reviews/w_ad_req03_status_20261208.md",
    "title": "트랙 B 정의 다섯이 등록 (초안 r2 · 1저자 12-07 확인 포함) 뒤 등록 개정 없이 러너에서 바뀌었고 그 판으로 54 런이 돌았다 — 압축 파단 기록 100 → 400 걸음 · G_GB = 파단 순간 engpot → 입력 에너지 Σ W_sep·A_b · E_eff 창 ε 0 → 첫 파단 → ε ≤ 3e-4 (d94c55861) · 횡 점검 창 (adbeb7b8d · d94c55861) · 판독 시점 넷 → 둘 (adbeb7b8d)",
-   "note": "12-08 사후 덧붙임 = docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md (1저자 비준 · 표지 '사후 규칙 바꿈 (결과 뒤)' · 결과 = 봉인 전 개발 자료) · 다시 셈이 끝날 때까지 open · 횡 비 = 다시 셈 끝 (REQ3-02) · G_GB · 압축 파단 = 원 출력 없음 (REQ3-06) → 재실행 (결과 전 등록 · 1저자 GO) 전에는 N/A · 12-08 agy REQ03B-XCHK-1208 Q7 (Antigravity 판정) = §2 표 다섯 줄 (등록 · 실행 · 바뀐 커밋) 맞음 · 빠진 여섯째 = trace 마지막 줄 선택 (측정 정의 · RQ3BX-P201) · #4 줄에 m_lat 결함 (RQ3BX-P101) · 아핀 시작 분모 (RQ3BX-P202) · 제하 런 속도 배율 (RQ3BX-P301) · open 유지"
+   "note": "12-08 사후 덧붙임 = docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md (1저자 비준 · 표지 '사후 규칙 바꿈 (결과 뒤)' · 결과 = 봉인 전 개발 자료) · 다시 셈이 끝날 때까지 open · 횡 비 = 다시 셈 끝 (REQ3-02) · G_GB · 압축 파단 = 원 출력 없음 (REQ3-06) → 재실행 (결과 전 등록 · 1저자 GO) 전에는 N/A · 12-08 agy REQ03B-XCHK-1208 Q7 (Antigravity 판정) = §2 표 다섯 줄 (등록 · 실행 · 바뀐 커밋) 맞음 · 빠진 여섯째 = trace 마지막 줄 선택 (측정 정의 · RQ3BX-P201) · #4 줄에 m_lat 결함 (RQ3BX-P101) · 아핀 시작 분모 (RQ3BX-P202) · 제하 런 속도 배율 (RQ3BX-P301) · open 유지 · [12-13 반입] 등록 v2 정의로 Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) GO (§9 1→5 단계 숫자 전수 일치) · G_GB (engpot) 는 N/A (상류 결함) 라 그 정의 대조는 남음 · 1저자 검토 · 요청자 회신 전 → open 유지"
   },
   {
    "id": "REQ3-05",
@@ -20275,7 +20281,7 @@
    "found_by": "본 세션 12-08 (agy ZIP AGY_REQ03B-TRACES-1208 METADATA · 러너 코드 읽기 · Codex 아님)",
    "opened_in": "docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md",
    "title": "트랙 B 러너 둘 (두 입자 · 펠릿) 이 모든 LAMMPS 런을 tempfile.TemporaryDirectory 안에서 -log none · thermo 0 으로 돌리고 끝나면 지운다 — log.lammps · trace.txt · bond.dump · pos.dump · 입력 덱이 남지 않아 결과를 감사하거나 다시 셀 수 없다 (남은 것 = 기하 캐시 4 · 런별 JSON 54 · 집계 CSV · 요약 JSON · dt 점검 · 러너 stdout · 두 입자 18 결과 · 러너 사본)",
-   "note": "고침 = 원 출력 남김 (opt-in 남김 폴더 · 끄면 지금과 같은 JSON) · 시험 먼저 (켬 → trace · dump · log · 덱 남음 · 끔 → 출력 비트 같음) · G_GB (파단 순간 engpot) · 압축 파단 (100 걸음) 다시 셈의 전제 = 그 뒤 기록만 바꾼 재실행 (결과 전 등록 · 1저자 GO · 같은 기하 캐시 · 같은 LAMMPS 바이너리 sha256 228499ff…) · scripts/req03_trackb_pellet_runner.py L592 · L680 · L687 · scripts/req03_trackb_twosphere.py L47 · L157 · L358 · L462 · L567 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §1 · §4-5 · 실행 우선 = 알려진 한계 · 12-08 agy REQ03B-XCHK-1208 Q8 (Antigravity 판정) = 뼈대 타당 · 구현 전 보완 다섯 → RQ3BX-P302 (-log none · thermo 0 해제 · trace 앞 · 뒤 두 줄 · 두 입자 러너 · generate_go_geometry · run_dt_energy_precheck 포함 · 디스크 · 압축 · SHA256SUMS · ctrl/bond.dump 간격 정렬 · 끔 회귀에서 elapsed_s 제외 + V_bed · m_lat = E_eff 창 회귀) · open 유지 · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 펠릿 러너 원 출력 남김 (raw/<run_id>/ · 재실행 모드) · 두 입자 러너는 아직 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-7"
+   "note": "고침 = 원 출력 남김 (opt-in 남김 폴더 · 끄면 지금과 같은 JSON) · 시험 먼저 (켬 → trace · dump · log · 덱 남음 · 끔 → 출력 비트 같음) · G_GB (파단 순간 engpot) · 압축 파단 (100 걸음) 다시 셈의 전제 = 그 뒤 기록만 바꾼 재실행 (결과 전 등록 · 1저자 GO · 같은 기하 캐시 · 같은 LAMMPS 바이너리 sha256 228499ff…) · scripts/req03_trackb_pellet_runner.py L592 · L680 · L687 · scripts/req03_trackb_twosphere.py L47 · L157 · L358 · L462 · L567 · 덧붙임 docs/reviews/w_ad_req03_trackB_amendment_posthoc_20261208.md §1 · §4-5 · 실행 우선 = 알려진 한계 · 12-08 agy REQ03B-XCHK-1208 Q8 (Antigravity 판정) = 뼈대 타당 · 구현 전 보완 다섯 → RQ3BX-P302 (-log none · thermo 0 해제 · trace 앞 · 뒤 두 줄 · 두 입자 러너 · generate_go_geometry · run_dt_energy_precheck 포함 · 디스크 · 압축 · SHA256SUMS · ctrl/bond.dump 간격 정렬 · 끔 회귀에서 elapsed_s 제외 + V_bed · m_lat = E_eff 창 회귀) · open 유지 · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 펠릿 러너 원 출력 남김 (raw/<run_id>/ · 재실행 모드) · 두 입자 러너는 아직 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-7 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) = 펠릿 러너 원 출력 남김 (raw/ 56 런 · -log log.lammps · 런별 SHA256SUMS · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 결합 확인) · 두 입자 러너 = 아직 → open 유지"
   },
   {
    "id": "WADB-01",
@@ -20411,24 +20417,36 @@
   {
    "id": "RQ3BX-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ03B-XCHK-P1-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "트랙 B 펠릿 러너의 실행 횡 점검 창 m_lat (L750–757) 이 E_eff 맞춤 창 (ε ≤ 3×10⁻⁴ · L742–743) 앞쪽을 버린다 — 끝점 = 첫 파단 직전 · 하한 = max(2 MPa, 0.30 σ_zz(창 끝)) 이라 첫 파단이 늦은 런일수록 창이 오른쪽으로 밀린다 (σ_zz(첫 파단 직전) > 12.47 MPa 면 E_eff 창 점 0 개) · 파단 전 동역학이 같은 부류 (같은 기하 · E · K_n 규약 · 하중 속도 · 하중 꼴 — W · r_s · 사상 규약 · 배정은 파단 문턱만 바꾼다) 로 묶으면 덧붙임 §4-1 · §5-3 이 1 % 아래로 매긴 19 런 가운데 13 런이 같은 궤적에서 1.258–1.278 % (침대 부피) 를 겪었다 → '19/54 = lateral_control_unmet 아님 · Song 대조 적격' 틀림 (실행 창 직접 초과 35/54 · 같은 파단 전 궤적 확정 초과 48/54 · N/A 6/54 · 통과 확인 0/54)",
-   "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 스크립트 출력 둘 (리포 단독 4,432 B · 원자료 ZIP QC 전용 7,902 B) 바이트 같음 · 우리 독립 확인 (조수 · Codex 아님 · QC 6 칸 + 기하 캐시만 · 강도 · 에너지 값 열람 0) = 러너 함수로 54 런의 LAMMPS 입력을 다시 만들어 (LAMMPS 실행 0) 비교 → 파단 전 동역학 부류 8 개 = agy 묶음과 같음 · 부류 안에서 원자 · 결합 순서 · 결합별 강성 · 감쇠 · 하중 · 제어 인자 같음 · 다른 것 = 파단 문턱 · 결합 형식 번호뿐 · 침대 부피 직접 초과 35/54 · 확정 48 · N/A 6 · 통과 0 같음 · 부류 안 값 계단 = 1/k 꼴 (k = 7–12 · v·k 산포 0.65 / 0.22 / 0.30 %) → 부류 최대 = 창 시작 tick 7 (E_eff 창 안 · 1 % 아래 런의 첫 파단보다 앞) [추론] · 한정 = 같은 궤적은 입력 같음 + 직렬 LAMMPS 결정성에서 나온 추론 (trace 없어 직접 대조 불가 · 입력이 똑같은 두 쌍 SENS_LEFM ↔ SENS_W2p0 의 sigma_lat_max_frac 같음 = 결정성과 맞음) · 등록 창의 ε ≈ 0 처리 규칙이 없으면 등록 판정 자체가 정해지지 않는다 (덧붙임 §4-5) · open · 정정 표지 = 덧붙임 §2 #4 · §4-1 · §5-3 · §7 · 상태 문서 §2 · 요청4 주문 어림 §2 · 한계 장부 L6 · L11 · 발송 후보 docs/data/wad_req4_send_20261209/ = 메인 세션이 고침 · 고침 = docs/reviews/req03b_xchk_fix_plan_20261208.md (러너 고침 묶음 · 시험 먼저 · 결과 전 등록) · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 재실행 모드의 등록 횡 판정 = E_eff 창 줄에 잠금 · 고정 2 MPa · 침대 부피 · change_box 앞 · 뒤 두 줄 · 줄마다 비 남김 (registered/<run_id>.json · raw/<run_id>/lateral_rows.csv) · 기본 모드 = d94c55861 그대로 · 재실행 등록 초안 = docs/reviews/req03b_rerun_registration_20261209.md (결과 0 건 · 1저자 GO 전) · 12-07 54 런의 재분류 숫자는 재실행 · 같은 궤적 대조 뒤에만 바뀐다 → open 유지"
+   "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 스크립트 출력 둘 (리포 단독 4,432 B · 원자료 ZIP QC 전용 7,902 B) 바이트 같음 · 우리 독립 확인 (조수 · Codex 아님 · QC 6 칸 + 기하 캐시만 · 강도 · 에너지 값 열람 0) = 러너 함수로 54 런의 LAMMPS 입력을 다시 만들어 (LAMMPS 실행 0) 비교 → 파단 전 동역학 부류 8 개 = agy 묶음과 같음 · 부류 안에서 원자 · 결합 순서 · 결합별 강성 · 감쇠 · 하중 · 제어 인자 같음 · 다른 것 = 파단 문턱 · 결합 형식 번호뿐 · 침대 부피 직접 초과 35/54 · 확정 48 · N/A 6 · 통과 0 같음 · 부류 안 값 계단 = 1/k 꼴 (k = 7–12 · v·k 산포 0.65 / 0.22 / 0.30 %) → 부류 최대 = 창 시작 tick 7 (E_eff 창 안 · 1 % 아래 런의 첫 파단보다 앞) [추론] · 한정 = 같은 궤적은 입력 같음 + 직렬 LAMMPS 결정성에서 나온 추론 (trace 없어 직접 대조 불가 · 입력이 똑같은 두 쌍 SENS_LEFM ↔ SENS_W2p0 의 sigma_lat_max_frac 같음 = 결정성과 맞음) · 등록 창의 ε ≈ 0 처리 규칙이 없으면 등록 판정 자체가 정해지지 않는다 (덧붙임 §4-5) · open · 정정 표지 = 덧붙임 §2 #4 · §4-1 · §5-3 · §7 · 상태 문서 §2 · 요청4 주문 어림 §2 · 한계 장부 L6 · L11 · 발송 후보 docs/data/wad_req4_send_20261209/ = 메인 세션이 고침 · 고침 = docs/reviews/req03b_xchk_fix_plan_20261208.md (러너 고침 묶음 · 시험 먼저 · 결과 전 등록) · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 재실행 모드의 등록 횡 판정 = E_eff 창 줄에 잠금 · 고정 2 MPa · 침대 부피 · change_box 앞 · 뒤 두 줄 · 줄마다 비 남김 (registered/<run_id>.json · raw/<run_id>/lateral_rows.csv) · 기본 모드 = d94c55861 그대로 · 재실행 등록 초안 = docs/reviews/req03b_rerun_registration_20261209.md (결과 0 건 · 1저자 GO 전) · 12-07 54 런의 재분류 숫자는 재실행 · 같은 궤적 대조 뒤에만 바뀐다 → open 유지 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) 이 등록 횡 판정 (E_eff 창 · 침대 부피 · 고정 2 MPa · change_box 앞 · 뒤 두 줄) 을 냄 · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 이 lateral_rows 원행에서 다시 산출해 README 와 일치 확인 · 이 항목을 이름으로 닫은 반박 회차는 없음 (REQ03B-RR2-1209 = 재실행 뒤로 미룸) → claimed_fixed · 12-07 54 런 분류 정정은 재실행 숫자로 (값은 원장에 옮기지 않음) · 2 단계 동역학 바꿈 = 1저자 Q11 몫",
+   "claimed_fixed_sha": "b080d1049",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "docs/data/req03_trackb_rerun_20261209/README.md",
+    "docs/reviews/agy_req03b_eval_evidence_20261209/verify_req03b_eval.py"
+   ]
   },
   {
    "id": "RQ3BX-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ03B-XCHK-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "덧붙임 §2-1 (70 행) 이 trace 의 같은 걸음 두 줄 가운데 마지막 줄 (change_box 뒤) 선택을 '정의 표 밖 · 동역학에 영향' 으로 분류 — 실제는 LAMMPS 가 끝난 뒤 파이썬 후처리 (러너 L691–694) 라 동역학 영향 0 인 측정 정의 바뀜 (§2 표 여섯째) · change_box 가 옆 응력을 줄인 직후 줄이라 보고 sigma_lat_max_frac 를 아래로 치우치게 할 수 있다 · W_lat 적분도 뒤–뒤 쌍 (L732 · 점프 일은 앞–뒤 쌍)",
-   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L676 · L682 · L691–694 · L726–732 읽기 (후처리 맞음) · 치우침 크기 = trace 없어 미정 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (앞 · 뒤 두 줄 모두 기록 · 위상 열 · 점프 일 앞–뒤 쌍) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 등록 횡 판정 · 횡 일 (pre → post 쌍) 이 두 줄을 다 쓴다 · 덧붙임 표 여섯째 줄 정정은 이미 표지됨 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-2 · §3-3 → 재실행 뒤 닫기 검토"
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L676 · L682 · L691–694 · L726–732 읽기 (후처리 맞음) · 치우침 크기 = trace 없어 미정 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (앞 · 뒤 두 줄 모두 기록 · 위상 열 · 점프 일 앞–뒤 쌍) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 등록 횡 판정 · 횡 일 (pre → post 쌍) 이 두 줄을 다 쓴다 · 덧붙임 표 여섯째 줄 정정은 이미 표지됨 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-2 · §3-3 → 재실행 뒤 닫기 검토 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) 이 change_box 앞 · 뒤 두 줄과 위상 열을 남기고 등록 횡 판정 · 횡 일이 둘을 다 씀 · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) = 등록 판정 원행 재산출 일치 · 이 항목을 이름으로 닫은 반박 회차는 없음 (REQ03B-RR2-1209 = 재실행 뒤로 미룸) → claimed_fixed",
+   "claimed_fixed_sha": "b080d1049",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "docs/data/req03_trackb_rerun_20261209/README.md",
+    "docs/reviews/agy_req03b_eval_evidence_20261209/verify_req03b_eval.py"
+   ]
   },
   {
    "id": "RQ3BX-P202",
@@ -20439,7 +20457,7 @@
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "아핀 시작 속도 vz_lin (L651) 이 z 를 z_bot_cut (1 µm) 에서 재면서 분모는 H_eff = Lz_bed − 1 을 쓴다 → 윗 그립 경계 z_top_cut 에서 vz_lin/vz = (Lz_bed − 2)/(Lz_bed − 1) = 0.897 (L12) · 0.950 (L24) → t = 0 속도 불연속 10.3 % · 5.0 % (L650 주석 '계단 시작 충격 없앰' 과 다름) · 게이지 높이 H_eff ↔ H_free (Lz_bed − 2) 차 +11.5 % (L12) · +5.2 % (L24) = E_eff 정의 민감도 (Song 대비 2.7 → ≈ 2.4 배 · 결론 방향은 그대로)",
-   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L577–581 · L651–654 · L715 읽기 · 산술 같음 (agy S3 · S7 재현) · 고침 = 러너 고침 묶음 (vz_lin 분모 = z_top_cut − z_bot_cut · 게이지 높이 정의 결과 전 등록 · H_eff · H_free · H_c2c 셋 기록) · 이 고침은 동역학을 바꾼다 → '기록만 바꾼 재실행' 과 따로 둔다 (docs/reviews/req03b_xchk_fix_plan_20261208.md Q) · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — E_eff 를 H_eff · H_free (주) · H_c2c 셋으로 (같은 줄 · 높이만) · vz_lin 분모 H_free = 켜기 옵션 (끄면 덱 같음 · 2 단계) · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-1 · Q5 · Q11"
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 러너 L577–581 · L651–654 · L715 읽기 · 산술 같음 (agy S3 · S7 재현) · 고침 = 러너 고침 묶음 (vz_lin 분모 = z_top_cut − z_bot_cut · 게이지 높이 정의 결과 전 등록 · H_eff · H_free · H_c2c 셋 기록) · 이 고침은 동역학을 바꾼다 → '기록만 바꾼 재실행' 과 따로 둔다 (docs/reviews/req03b_xchk_fix_plan_20261208.md Q) · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — E_eff 를 H_eff · H_free (주) · H_c2c 셋으로 (같은 줄 · 높이만) · vz_lin 분모 H_free = 켜기 옵션 (끄면 덱 같음 · 2 단계) · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-1 · Q5 · Q11 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) 은 1 단계 (12-07 동역학 · vz_lin 분모 그대로) · E_eff 세 높이 (H_free 주 · H_eff · H_c2c) 보고 = agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 교차검증 · vz_lin 분모 바꿈 (2 단계 동역학) = 1저자 Q11 결정 전 · 미실행 → open 유지"
   },
   {
    "id": "RQ3BX-P203",
@@ -20450,18 +20468,24 @@
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "REQ3-03 다음 등록 고침안 ('결합 감쇠 소산을 따로 적분') 에 빠진 셋 — ① 혼합모드 파단 순간 결합 탄성 에너지 ≠ W·A_b (ν 0.356 · r_s 1: 순수 인장 1 · 순수 전단 1.276 · 50/50 0.569 · 포락선 최소 0.561 · r_s 0.5: 최소 0.242) → E_gb 는 파단 직전 engpot 로 ② bpm/rotational 은 결합별 감쇠 소산을 내지 않는다 → 별도 계측 또는 zeta_damp = 0 보조 런 ③ 아핀 시작으로 KE(0) > 0 인데 E_rem 이 KE(t) (L841 · ΔKE 아님) · W_lat 이 뒤–뒤 쌍 적분",
-   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 손 검산 같음 (k_s/k_r = 2(1−ν)/(2−ν) = 0.783455 · c = r_s²/(k_s/k_r) · E_el/(W A_b) = x² + c(1−x)² · 최소 c/(1+c)) · 러너 L834–845 읽기 · 고침 = 러너 고침 묶음 (engpot 기록 · ΔKE · zeta_damp 0 보조 검증 · 결과 전 등록) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 100 걸음 engpot 기록 · G_GB_reg (분리까지 앞 기록 engpot 합) · 장부 = ΔKE + ΔPE (KE(0) 뺌) · 횡 점프 일 = pre/post 쌍 · zeta_damp = 0 보조 두 런 (선택) · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-4 · Q2 · Q3 · LAMMPS engpot 뜻 = [미확인] (문법 점검 런이 먼저 본다)"
+   "note": "알려진 한계 (Antigravity 판정) · 우리 확인 = 손 검산 같음 (k_s/k_r = 2(1−ν)/(2−ν) = 0.783455 · c = r_s²/(k_s/k_r) · E_el/(W A_b) = x² + c(1−x)² · 최소 c/(1+c)) · 러너 L834–845 읽기 · 고침 = 러너 고침 묶음 (engpot 기록 · ΔKE · zeta_damp 0 보조 검증 · 결과 전 등록) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — 100 걸음 engpot 기록 · G_GB_reg (분리까지 앞 기록 engpot 합) · 장부 = ΔKE + ΔPE (KE(0) 뺌) · 횡 점프 일 = pre/post 쌍 · zeta_damp = 0 보조 두 런 (선택) · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-4 · Q2 · Q3 · LAMMPS engpot 뜻 = [미확인] (문법 점검 런이 먼저 본다) · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) = 상류 BondBPMRotational::single() 주기 경계 결함 (REQ03B-RR-P1-01 = RQRR-P101) 때문에 engpot 기록을 끄고 감 → G_GB_reg = N/A (upstream_single_pbc_bug) · 장부 = ΔKE + ΔPE (pe_release_only) · zeta_damp 0 보조 두 런 따로 보고 (agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 교차검증) · 혼합모드 E_gb (engpot) 는 상류 고침 전 불가 → open 유지 (알려진 한계)"
   },
   {
    "id": "RQ3BX-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ03B-XCHK-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "① L743 i_e_end = max(3, min(idx_first − 1, max(3, idx_cap))) — idx_first ≤ 3 인 아주 이른 파단이면 첫 파단 뒤 점이 E_eff 맞춤에 들어간다 (그때는 N/A 가 안전) ② 덧붙임 §2-1 (68 행) '판 속도 약 2.67 배' 는 일반 런만 (8/3) — 제하 런은 걸음 60,000 → 35,000 · 당김 변형 unload_eps 그대로라 1.71 배 (12/7) · 제하 런 판 속도 = 일반 런의 (unload_eps/0.10)·(75,000/35,000) 배인데 JSON rate_scale 은 1.0",
-   "note": "알려진 한계 · 우리 확인 = 러너 L585–587 · L743 · L963 읽기 · 산술 같음 · unload_eps 값은 열지 않음 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (i_e_end 가드 · 실제 판 속도 또는 변형률 속도 열) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — ① E_eff 창이 4 점 미만이면 N/A (첫 파단 뒤 줄 금지 · 재실행 모드) · ② 판 속도 · 변형률 속도 열 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-1 · §3-6"
+   "note": "알려진 한계 · 우리 확인 = 러너 L585–587 · L743 · L963 읽기 · 산술 같음 · unload_eps 값은 열지 않음 · 고침 = 덧붙임 §2-1 표지 (지금) + 러너 고침 묶음 (i_e_end 가드 · 실제 판 속도 또는 변형률 속도 열) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — ① E_eff 창이 4 점 미만이면 N/A (첫 파단 뒤 줄 금지 · 재실행 모드) · ② 판 속도 · 변형률 속도 열 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-1 · §3-6 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) = E_eff 창 4 점 미만 N/A 가드 · 판 속도 · 변형률 속도 열 · agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 교차검증 · 이 항목을 이름으로 닫은 반박 회차는 없음 (REQ03B-RR2-1209 = 재실행 뒤로 미룸) → claimed_fixed",
+   "claimed_fixed_sha": "b080d1049",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "docs/data/req03_trackb_rerun_20261209/README.md",
+    "docs/reviews/agy_req03b_eval_evidence_20261209/verify_req03b_eval.py"
+   ]
   },
   {
    "id": "RQ3BX-P302",
@@ -20472,7 +20496,7 @@
    "found_by": "agy 반박 창 (REQ03B-XCHK-1208 · 리뷰 핀 3b19eb197 · 12-08 반입 = agy 커밋 42a78d58f 와 stable patch-id b2cf3c767f93 같음) — Antigravity 판정 · 독립성 한정 (트랙 B 54 런 · 원자료 묶음 = agy 실무 · 같은 앱의 다른 창) · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req03b_xchk_20261208.md",
    "title": "REQ3-06 (원 출력 남김) 구현 전 보완 다섯 — ① 남김 켬이면 -log none · thermo 0 해제 (펠릿 L249 · L502 · L507 · L680 · L687 · 두 입자 L47 · L139 · L346 · L564) ② trace 의 change_box 앞 · 뒤 두 줄 모두 (또는 위상 열) ③ 두 입자 러너 · generate_go_geometry (L207) · run_dt_energy_precheck (L463) 도 대상 ④ 디스크 여유 사전 검사 · 선택 압축 · 런별 SHA256SUMS · ctrl_every 20 과 bond.dump 간격 (재실행 계획 100 걸음) 배수 정렬 검사 ⑤ 끔 모드 바이트 같은 JSON 회귀에서 elapsed_s 제외 규칙 · 같은 묶음에 V_bed 분모 · m_lat = E_eff 창 회귀 (P1-01)",
-   "note": "알려진 한계 (Antigravity 판정 · REQ3-06 뼈대는 타당) · 우리 확인 = agy S6 출력 재현 (TemporaryDirectory · -log none · thermo 0 줄 번호 같음) · 고침 = 러너 고침 묶음 (REQ3-06 과 한 묶음) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 bb05dad6e (시험 먼저 0e8f9b6ea · 6c4be25de · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — ① -log none 해제 (thermo 0 은 유지 · 등록 Q8) ② trace 두 줄 그대로 남김 ③ dt 점검 원 출력 남김 · 기하 = 캐시만 (재생성 안 함) · 두 입자 러너 = 이번 범위 밖 ④ 디스크 여유 검사 · gzip (mtime 0) · 런별 SHA256SUMS · 기록 간격 = ctrl_every 배수 검사 ⑤ 끄면 d94c55861 덱 · JSON 같음 (elapsed_s 뺌) + P1-01 회귀 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-7"
+   "note": "알려진 한계 (Antigravity 판정 · REQ3-06 뼈대는 타당) · 우리 확인 = agy S6 출력 재현 (TemporaryDirectory · -log none · thermo 0 줄 번호 같음) · 고침 = 러너 고침 묶음 (REQ3-06 과 한 묶음) · docs/reviews/req03b_xchk_fix_plan_20261208.md · [12-09] 러너 고침 = 커밋 b080d1049 (시험 먼저 af8d55e77 · caa35ec51 · scripts/test_req03b_rerun_runner.py 고치기 전 32 중 29 실패 → 32/32 · 가짜 LAMMPS) — ① -log none 해제 (thermo 0 은 유지 · 등록 Q8) ② trace 두 줄 그대로 남김 ③ dt 점검 원 출력 남김 · 기하 = 캐시만 (재생성 안 함) · 두 입자 러너 = 이번 범위 밖 ④ 디스크 여유 검사 · gzip (mtime 0) · 런별 SHA256SUMS · 기록 간격 = ctrl_every 배수 검사 ⑤ 끄면 d94c55861 덱 · JSON 같음 (elapsed_s 뺌) + P1-01 회귀 · 등록 = docs/reviews/req03b_rerun_registration_20261209.md §3-7 · [정정 12-13 · REQ03B-RR-P3-03 = RQRR-P303] 위 러너 고침 커밋 셋 = 이 가지의 실제 커밋 b080d1049 · af8d55e77 · caa35ec51 (옛 표기 bb05dad6e · 0e8f9b6ea · 6c4be25de = 체리픽 전 보조 가지 해시 · 이 가지에 없음) · [12-13 반입] Q1 원 기계 54+2 재실행 (러너 v2 aa4fb6e75 · 등록 v2 a59683679 · 봉인 1b73b3c76 · docs/data/req03_trackb_rerun_20261209/) = 펠릿 러너 원 출력 raw/ 56 런 · 런별 SHA256SUMS (agy REQ03B-EVAL-1209 (477231ade · Antigravity 판정 · Codex verified 아님) 결합 확인) · 두 입자 러너 원 출력 남김 = 아직 (범위 밖) → open 유지"
   },
   {
    "id": "WSEND-A201",
@@ -20504,7 +20528,7 @@
     "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.md",
     "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.docx"
    ],
-   "note": "글 고침뿐 · 덧붙인 한정 = '실제 계산이 점검한 구간 안의 값만이다 · 계획한 점검 구간 전체는 원 출력을 남기는 재실행으로 확인한다' · md ↔ docx 숫자 토큰 281/281 · only_md {} · only_docx {} · 발송 = 1저자 결정 대기"
+   "note": "글 고침뿐 · 덧붙인 한정 = '실제 계산이 점검한 구간 안의 값만이다 · 계획한 점검 구간 전체는 원 출력을 남기는 재실행으로 확인한다' · md ↔ docx 숫자 토큰 281/281 · only_md {} · only_docx {} · 발송 = 1저자 결정 대기 · 발송 = 1저자 12-09 발송 완료 (1저자 12-13 인계 글)"
   },
   {
    "id": "WSEND-B202",
@@ -20520,7 +20544,7 @@
     "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.md",
     "docs/data/wad_req4_send_20261209/wad_req04_order_reply_send.docx"
    ],
-   "note": "글 고침뿐 · 덧붙인 두 문장 = '고압 (400 MPa) MPM 값은 300 MPa 이하로 다시 등록한 뒤에만 드린다' · '입자 사이 소성 접촉 면적은 MPM 이 아니라 새 펠릿 런 (8 절 3) 에서 낸다' · 새 펠릿 런 등록 초안 (docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md) = MDR 탄성-완전소성 접촉 권고 · 접촉 반지름 출력 · 1저자 확인 전 · 발송 = 1저자 결정 대기"
+   "note": "글 고침뿐 · 덧붙인 두 문장 = '고압 (400 MPa) MPM 값은 300 MPa 이하로 다시 등록한 뒤에만 드린다' · '입자 사이 소성 접촉 면적은 MPM 이 아니라 새 펠릿 런 (8 절 3) 에서 낸다' · 새 펠릿 런 등록 초안 (docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md) = MDR 탄성-완전소성 접촉 권고 · 접촉 반지름 출력 · 1저자 확인 전 · 발송 = 1저자 결정 대기 · 발송 = 1저자 12-09 발송 완료 (1저자 12-13 인계 글)"
   },
   {
    "id": "WSEND-A301",
@@ -20564,7 +20588,7 @@
    "found_by": "agy 반박 창 (W1E-HOLD-1208 · 리뷰 핀 ac3e35976 · 12-08 반입 e1e007cd8 = agy 커밋 c54e92a52 와 stable patch-id 45ac76f827c3 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_wave1e_hold_plan_20261208.md",
    "title": "바닥 BC (scripts/suyoung_3d_am_benchmark.py substep_kernel L4124–4125 · L4350–4351) 가 float32 로 k·dx ≤ z_floor_box 인 정수 격자면만 고정 — 비정수 sz 가 실제 바닥을 옮기지 못하고 (8c sz 0–0.75 모두 k = 4) · 6c · 12c 는 float32 로 한 면 아래 (−1.00 dx) 를 고정 · 복셀 창 z_origin = z_floor_box (L1069) 와 Φ 분모가 실제 고정면과 어긋남 → 이동 짝 ΔΦ 0.00481 (바닥 보정 0.00055) · 스칼라 0.75 이동 = 인위 ΔΦ +0.00639 · 6c Φ +0.01070 (R(Φ) 1.84 → 3.34) · 계획 S-1 · S-2 · Q7 · 6c→8c→10c 읽기가 깨짐",
-   "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 보관 출력 sha256 = 우리 출력) · 우리 독립 확인 (조수 · Codex 아님 · docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/agy_w1e_hold_intake_check_20261208.md · 스크립트 · 출력 같은 폴더) = 코드 L3232 · L4124–4125 · L4350–4351 · L1069 확인 · 고정면 세 계산 길 같음 (6c · 12c sz 0 = −1.00 dx · 8c · 10c 0 · sz > 0 이면 정수면 그대로) · 이동 짝 넷의 절대 이동 (8c −0.07 / −0.08 dx · 6c +0.98 / +1.00 dx) = float32 정수면 모형만 맞음 ('명목 바닥을 따른다' 모형은 넷 다 0.48–0.56 dx 어긋남) · ΔΦ 보정 0.00055 (바닥 정의 둘 다) · 0.75 → +0.00639 · R(Φ) 3.34 (고정면) / 3.14 (고정면 −0.5 dx) · 확인 안 됨 = agy 합성 [E6] 의 'z_origin 만' 줄 (x · y 도 함께 옮김 · 48×48×26 숫자는 ZIP 에 없음) · 확인하지 않음 = 창 오프셋의 τ² 몫 (npz 필요) · 덧붙여 봄 = nz_bed 반올림으로 창 위끝이 뚜껑에서 −0.314 … +0.251 dx (W1E 여덟 · QS · SEEDS 비교에도 듦) · 바닥 오프셋을 품은 옛 기록 (숫자 · 판정 그대로 · 읽기만) = −1.00 dx: 6c sz 0 팔 15 (Wave 1C 7 · Wave 1D 7 · Wave 1E ⑦) · −0.50 dx: sh05 팔 4 (Wave 1C 6c · Wave 1D 6c · Wave 1D 8c · Wave 1E ④) · 0: 8 팔 · 영향 비교 = 이동 짝 넷의 ΔΦ (0.00505 · 0.00540 · 0.00495 · 0.00481 → 고정면 기준 0.00021 · 0.00001 · 0.00069 · 0.00055 = 이동 ΔΦ 칼날은 바닥 정의에서 옴) · 6c→8c ΔΦ (Wave 1C 0.01281 · 1D 0.01300 · 1E 0.01307 → 0.0233–0.0238) · Wave 1E 6c→8c→10c R(Φ) 1.84 · R(τ²) 4.40 · Wave 1D 분류 classified_as_6c_grid_limit_hold · Wave 1E 등록 진단 표지 '8c 높이 양자화' · 등록 §6-1 '맞음' · 6c 끼리 비교는 같은 오프셋 (공통) · 정정 표지 = 진단 · 계획 v1 · 회수 README · 처분 = 계획 v2 (docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/plan_after_hold_v2_20261208.md · 단계 0 넓힘 → 길 (i) / (ii)) · 1저자 결정 전 · open · 12-09 claimed_fixed (조수 · Codex 아님 · agy 아님 · 1저자 12-09 길 (ii)) — 범위: 생산자 새 인자 --floor-bc k_floor 를 켠 새 코드 세대 런에만 (기본 legacy = 옛 커널 · CPU 1 스레드 비트 같음) · 호스트 정수 k_floor = z_floor_base_cells + sz · 커널 정수 비교 → 고정면 = z_floor_box = 복셀 창 아래끝 · Φ 분모 · z_bed 기준 · 비정수 sz 거부 (z 정렬 범위 밖) · 시험 a1 · a2 · b1 · b2 (fixed) 통과 · CPU 작은 침대 (6c 최저 물질점 −0.907 → +0.116 dx · 8c sz 1 = +1.0000 dx) · 확인 안 함 = GPU 비트 · 실침대 · 12c 런 · 옛 Wave 1C/1D/1E 기록 · 판정 · 숫자 그대로 (다시 매기지 않음) · Antigravity 판정 항목 · Codex verified 아님",
+   "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 검증 스크립트 출력 바이트 같음 (리뷰 핀 + 패치 · 보관 출력 sha256 = 우리 출력) · 우리 독립 확인 (조수 · Codex 아님 · docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/agy_w1e_hold_intake_check_20261208.md · 스크립트 · 출력 같은 폴더) = 코드 L3232 · L4124–4125 · L4350–4351 · L1069 확인 · 고정면 세 계산 길 같음 (6c · 12c sz 0 = −1.00 dx · 8c · 10c 0 · sz > 0 이면 정수면 그대로) · 이동 짝 넷의 절대 이동 (8c −0.07 / −0.08 dx · 6c +0.98 / +1.00 dx) = float32 정수면 모형만 맞음 ('명목 바닥을 따른다' 모형은 넷 다 0.48–0.56 dx 어긋남) · ΔΦ 보정 0.00055 (바닥 정의 둘 다) · 0.75 → +0.00639 · R(Φ) 3.34 (고정면) / 3.14 (고정면 −0.5 dx) · 확인 안 됨 = agy 합성 [E6] 의 'z_origin 만' 줄 (x · y 도 함께 옮김 · 48×48×26 숫자는 ZIP 에 없음) · 확인하지 않음 = 창 오프셋의 τ² 몫 (npz 필요) · 덧붙여 봄 = nz_bed 반올림으로 창 위끝이 뚜껑에서 −0.314 … +0.251 dx (W1E 여덟 · QS · SEEDS 비교에도 듦) · 바닥 오프셋을 품은 옛 기록 (숫자 · 판정 그대로 · 읽기만) = −1.00 dx: 6c sz 0 팔 15 (Wave 1C 7 · Wave 1D 7 · Wave 1E ⑦) · −0.50 dx: sh05 팔 4 (Wave 1C 6c · Wave 1D 6c · Wave 1D 8c · Wave 1E ④) · 0: 8 팔 · 영향 비교 = 이동 짝 넷의 ΔΦ (0.00505 · 0.00540 · 0.00495 · 0.00481 → 고정면 기준 0.00021 · 0.00001 · 0.00069 · 0.00055 = 이동 ΔΦ 칼날은 바닥 정의에서 옴) · 6c→8c ΔΦ (Wave 1C 0.01281 · 1D 0.01300 · 1E 0.01307 → 0.0233–0.0238) · Wave 1E 6c→8c→10c R(Φ) 1.84 · R(τ²) 4.40 · Wave 1D 분류 classified_as_6c_grid_limit_hold · Wave 1E 등록 진단 표지 '8c 높이 양자화' · 등록 §6-1 '맞음' · 6c 끼리 비교는 같은 오프셋 (공통) · 정정 표지 = 진단 · 계획 v1 · 회수 README · 처분 = 계획 v2 (docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/plan_after_hold_v2_20261208.md · 단계 0 넓힘 → 길 (i) / (ii)) · 1저자 결정 전 · open · 12-09 claimed_fixed (조수 · Codex 아님 · agy 아님 · 1저자 12-09 길 (ii)) — 범위: 생산자 새 인자 --floor-bc k_floor 를 켠 새 코드 세대 런에만 (기본 legacy = 옛 커널 · CPU 1 스레드 비트 같음) · 호스트 정수 k_floor = z_floor_base_cells + sz · 커널 정수 비교 → 고정면 = z_floor_box = 복셀 창 아래끝 · Φ 분모 · z_bed 기준 · 비정수 sz 거부 (z 정렬 범위 밖) · 시험 a1 · a2 · b1 · b2 (fixed) 통과 · CPU 작은 침대 (6c 최저 물질점 −0.907 → +0.116 dx · 8c sz 1 = +1.0000 dx) · 확인 안 함 = GPU 비트 · 실침대 · 12c 런 · 옛 Wave 1C/1D/1E 기록 · 판정 · 숫자 그대로 (다시 매기지 않음) · Antigravity 판정 항목 · Codex verified 아님 · [12-13 반입] agy W1E-RII-1209 (42ecedb24 · Antigravity 판정 · Codex verified 아님) = 범위 유지 확인 (조건부 GO) · Wave 1F 생산자 w1f_route_ii_bc_v2 (d6d000fc0) 가 --floor-bc k_floor 를 씀 · Wave 1F GPU 9 팔 봉인 46345d724 · Codex W1F-RES W1F-03 = 수평 위상 하나 측정이라 편향 완전 제거로 일반화 불가 (보고 정정 8b55b5e66 · W1FR-03 verified) · claimed_fixed 유지",
    "claimed_fixed_sha": "662634c3d",
    "fixed_in": "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/README.md",
    "evidence_tests": [
@@ -20584,7 +20608,7 @@
    "opened_in": "docs/reviews/agy_review_wave1e_hold_plan_20261208.md",
    "title": "뚜껑 BC (L4135 · L4361 · z_node ≥ z_lid) 가 뚜껑이 정수 격자면을 지날 때 한 층을 통째로 판 속도에 묶어 위판 압력 급등을 만든다 (W1E 84/84 급등이 면 통과에 · 주기 dx/v_wall) — s202 · s303 은 면 통과 급등 꼭대기에서 목표 판정 · s101 은 급등이 0.30 에 못 미쳐 셀 가운데서 판정 → SEEDS 아래판 차는 이 BC 와 3 프레임 판정 규칙의 결과 · 유지 끝 아래판/위판 ↔ Mach +0.966 (f_am_bot +0.086) · damp_ul_c 는 대칭 · 작음 · 계획 D-3 (높이 고정 긴 유지) 는 해법이 아님 → 압력 유지 / 매끈한 뚜껑 BC",
    "note": "HOLD (Antigravity 판정) · 우리 트리 재현 = agy 출력 바이트 같음 · 우리 독립 확인 (조수 · Codex 아님 · docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/agy_w1e_hold_intake_check_20261208.md) = 코드 L4135 · L4361 확인 · 마지막 80 행 12 MPa 이상 급등 84/84 가 면 통과 0.25 dx 안 (행 자체는 네 칸에 고르게 · 8c s101 19 · 20 · 21 · 19) · W1D Mach ≤ 0.0025 77/78 · Mach 0.005 한 팔 11/20 · s202 면 89 · s303 면 90 을 지난 행에 +0.039 · +0.042 GPa 뒤 80 · 100 걸음에 목표 · s101 면 91 급등 꼭대기 0.29854 · 1,420 걸음 뒤 셀 가운데 (d_after 0.686) 에서 목표 · W1E 여덟 가운데 여섯이 면 통과 0.25 dx 안에서 목표 (위상이 고르면 0.0042) · 상관 +0.9661 · +0.0862 · −0.2695 같음 · damp_ul_c = 모든 마디 · AM 몸통에 같은 배율 (대칭) · c_m·dt 1.7585e-4 · 유지 660 걸음 속도 배율 0.8904 · 확인하지 않음 = 유지 시작 희박파 기전 (상관 · 해석) · FFT 주기 · D-3 결과 (긴 유지 기록 없음) · 위판 감소 / (M·Mach) 밴드 0.58–0.67 은 8c 넷에만 (6c 0.781 · 10c 0.701) · 정정 표지 = 진단 §1 · §2-3 · §2-4 · §4-2 · §4-4 · §4-5 · 계획 v1 §3-3 · §6 · 처분 = 계획 v2 (docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/plan_after_hold_v2_20261208.md · 길 (ii) 의 뚜껑 고침 · 길 (i) 에서는 남는 위험으로 등록에 적음) · 1저자 결정 전 · open",
-   "partial_note": "12-09 길 (ii) 뚜껑 (a) 선형 가중 (--lid-bc linear · 기본 꺼짐) 구현 (조수 · Codex 아님) — 작은 CPU 침대 8c 한 런: 등록 시험 b3 (12 MPa 이상 급등의 첫 ¼ dx 몰림) 통과 (17 [17,0,0,0] → 4 [0,0,4,0] · 20 MPa 이상 10 → 0 · 한 행 최대 상승 82.62 → 14.18 MPa) · 그러나 사후 (결과 본 뒤) = 남은 작은 상승이 셋째 ¼ 칸 (선형 경사 시작 = 반 면) 에 몰림 (8 MPa 이상 8/9 · 어느 ¼ 이든 꼬리 × 4 = 4.3e-4) → 위상 잠김이 작아져 옮겨 남음 · open 유지 · (b) 두 단 속도 + 압력 유지 / (a′) 넓은 · 매끈한 경사 = 1저자 결정 · 보고 docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/README.md §5"
+   "partial_note": "12-09 길 (ii) 뚜껑 (a) 선형 가중 (--lid-bc linear · 기본 꺼짐) 구현 (조수 · Codex 아님) — 작은 CPU 침대 8c 한 런: 등록 시험 b3 (12 MPa 이상 급등의 첫 ¼ dx 몰림) 통과 (17 [17,0,0,0] → 4 [0,0,4,0] · 20 MPa 이상 10 → 0 · 한 행 최대 상승 82.62 → 14.18 MPa) · 그러나 사후 (결과 본 뒤) = 남은 작은 상승이 셋째 ¼ 칸 (선형 경사 시작 = 반 면) 에 몰림 (8 MPa 이상 8/9 · 어느 ¼ 이든 꼬리 × 4 = 4.3e-4) → 위상 잠김이 작아져 옮겨 남음 · open 유지 · (b) 두 단 속도 + 압력 유지 / (a′) 넓은 · 매끈한 경사 = 1저자 결정 · 보고 docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/README.md §5 · [12-13 반입] 12-09 뚜껑 (a′) 단계 1 CPU 7 팔 비교 = 도구 출력 TECH_HOLD (교차-CPU 1 ULP · 도구 결함 SELF-231) · 조건부 판독 A_PRIME_NO_REMOVAL (후보 0/4) → 1저자 W1F-Q1 = (A) 뚜껑 (b) two_stage_servo 채택 · 구현 d6d000fc0 (시험 먼저 9535d3347) · agy W1F-V2-1209 (a8307ed01) = '열림 (보고 전용)' · Wave 1F 봉인 (46345d724) 의 스파이크 결론 문장 = Codex W1F-02 로 정정 (8b55b5e66 · W1FR-02 verified) · open 유지"
   },
   {
    "id": "W1EH-P201",
@@ -20799,13 +20823,17 @@
   {
    "id": "W1ES0-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1E-S0-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1E-S0-1209 · 리뷰 핀 d295f1465 · 12-09 반입 35b075492 = agy 커밋 76034707a 와 stable patch-id f37d41353c19 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1e_s0_20261209.md",
    "title": "scripts/suyoung_3d_wave1e_stage0.py derive_report() 가 무결성 거부 검사 여섯 (TEST_ONLY_NOT_STAGE0 / registry_overridden · 양측 같게 바꾼 tool_sha256 · case_plan_sha256 · producer_sha256 · inputs[].sha256_after · derived.shares 재계산) 을 하지 않음 — 합성 반례 6/6 rc 0 · OK 통과 · 실제 두 영수증은 전부 정상",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = Wave 1F 새 도구에 여섯 검사를 넣는다 (길 (ii) 생산자 sha256 이 바뀌어 Wave 1F 는 어차피 새 도구 · 시험 먼저) · Wave 1E 단계 0 결과 · 행 4 (ROUTE_I_OR_II_FIRST_AUTHOR) 무변동"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P2) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = Wave 1F 새 도구에 여섯 검사를 넣는다 (길 (ii) 생산자 sha256 이 바뀌어 Wave 1F 는 어차피 새 도구 · 시험 먼저) · Wave 1E 단계 0 결과 · 행 4 (ROUTE_I_OR_II_FIRST_AUTHOR) 무변동 · [12-13 반입] 처분대로 Wave 1F 새 도구 scripts/suyoung_3d_wave1f.py 에 여섯 검사 (813209654) → W1F-TOOLS-1209 '부분' (recompute_derived None 기본 우회 · 비 16진수 64 자 = W1F-TOOLS-P2-04) → e5f7a01cf (시험 먼저 b222d3a17) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5 · Codex W1G-TOOLS-1211 (64345b290) 이 '공식 회귀에서 여섯 거부 확인' 이라 적음 (W1G 도구 리뷰의 비회귀 줄 · 이 항목을 이름으로 닫은 판정 아님) → verified 로 올리지 않음 · Wave 1E 단계 0 도구 자체는 결과 고정이라 손대지 않음 → claimed_fixed",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
   },
   {
    "id": "W1ES0-P202",
@@ -20826,13 +20854,17 @@
   {
    "id": "W1ES0-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1E-S0-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1E-S0-1209 · 리뷰 핀 d295f1465 · 12-09 반입 35b075492 = agy 커밋 76034707a 와 stable patch-id f37d41353c19 같음) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1e_s0_20261209.md",
    "title": "scripts/suyoung_3d_wave1e_stage0.py:250 _write_json_atomic 에 newline='\\n' 없음 → Windows 에서 REPORT CRLF 602 줄 (Linux · LF 정규화 시 바이트 같음)",
-   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = Wave 1F 새 도구에서 newline 고정 · 단계 0 도구는 결과 고정이라 손대지 않음"
+   "note": "알려진 한계 (agy · 12-09 GO 판정 안의 P3) · 보고 수치 · 주 판정 무변동 (판정문) · 처분 = Wave 1F 새 도구에서 newline 고정 · 단계 0 도구는 결과 고정이라 손대지 않음 · [12-13 반입] Wave 1F 새 도구의 원자적 쓰기 newline 고정 (813209654 · 전 파일 CR 0) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS-1209 (2b37db54a) §5 · Codex W1G-TOOLS-1211 이 공식 회귀에서 LF 쓰기 확인 (W1G 도구 리뷰 · 이름으로 닫은 판정 아님) → claimed_fixed",
+   "claimed_fixed_sha": "813209654",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
   },
   {
    "id": "W1ES0-P302",
@@ -20853,22 +20885,2767 @@
   {
    "id": "SELF-229",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "claude (조수 · 12-09 W_ad 트랙 B 반박 요청서를 쓰며 등록과 러너를 대조)",
    "opened_in": "docs/reviews/agy_req03b_rerun_request_20261209.md",
    "title": "트랙 B 재실행 러너의 문법 점검 (run_grammar_fixture) 이 engpot 열이 모두 0 (all_zero) 이어도 통과로 둔다 — 등록 §3-4 '문법 점검 런이 열 존재 · 유한 · 0 아님을 먼저 본다' · §6 'engpot_recorded 거짓' 과 어긋남 (G_GB_reg 가 N/A 로 끝나는 것은 같음)",
-   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 3 으로 넣음 · bpm 결합의 single() 이 0 을 돌려줄 수 있다는 것은 [추정 · 기억 · 대조 필요] · 처분 = agy 반박 판정 뒤 agy 실무가 시험 먼저로 (등록 문장 또는 러너 중 하나를 맞춤 · 결과 전) · 1저자 GO 전에 닫는다."
+   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 3 으로 넣음 · bpm 결합의 single() 이 0 을 돌려줄 수 있다는 것은 [추정 · 기억 · 대조 필요] · 처분 = agy 반박 판정 뒤 agy 실무가 시험 먼저로 (등록 문장 또는 러너 중 하나를 맞춤 · 결과 전) · 1저자 GO 전에 닫는다. · [12-13 반입] 고침 = aa4fb6e75 (시험 먼저 e7aea1ba9 · 등록 v2 a59683679) — 문법 점검이 engpot all_zero · pbc_corrupt · nonfinite · missing · E_eff 창 N/A · 횡 판정 N/A 6 종을 technical_failure 로 거부 · 변이 M6 가 시험에서 잡힘 (= REQ03B-RR-P2-01 · RQRR-P201) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R2 → claimed_fixed",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
   },
   {
    "id": "SELF-230",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "owner": "claude",
    "found_by": "claude (조수 · 12-09 W_ad 트랙 B 반박 요청서를 쓰며 블록을 읽음)",
    "opened_in": "docs/reviews/agy_req03b_rerun_request_20261209.md",
    "title": "트랙 B 재실행 ibb 블록에 sinfo 확인 줄과 watch 감시 줄이 없다 (ibb 규칙 docs/ibb_gpu_20261203/README.md §13 의 3 · 5) · bundle 이 fixture_no_engpot/ 를 넣지 않는다 (engpot 없이 간 경우 결과가 묶음에 없음)",
-   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 11 (나) · (바) 로 넣음 · 처분 = agy 반박 판정 뒤 agy 실무가 블록 생성기 고침 (시험 먼저 · --check · 새 md5) · 1저자 GO 전에 닫는다."
+   "note": "고치지 않고 agy 반박 REQ03B-RR-1209 질문 11 (나) · (바) 로 넣음 · 처분 = agy 반박 판정 뒤 agy 실무가 블록 생성기 고침 (시험 먼저 · --check · 새 md5) · 1저자 GO 전에 닫는다. · [12-13 반입] 고침 = aa4fb6e75 (블록 다시 생성 · 시험 먼저 e7aea1ba9) — sinfo 확인 실패 시 멈춤 · watch -n 30 감시 줄 · bundle 에 fixture_no_engpot/ 포함 (원 로그 · 덤프 제외) (= REQ03B-RR-P3-01 · RQRR-P301) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 R6 → claimed_fixed · 남은 미세 한계 = watch 안 쌍따옴표 탈락 (RQRR2-P303)",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "scripts/test_req03b_rerun_runner.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
+  },
+  {
+   "id": "RQRR-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P1-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "트랙 B 재실행 러너 — 상류 BondBPMRotational::single() 이 주기 경계에서 minimum_image 를 빠뜨려 주기 결합의 engpot 가 폭발 → G_GB_reg · ledger_reg 붕괴 (문법 점검 · 당시 시험 모두 못 잡음) (리뷰 표기 REQ03B-RR-P1-01)",
+   "note": "고침 = 안 A — aa4fb6e75 (시험 먼저 e7aea1ba9 · 등록 v2 a59683679) · 문법 점검이 0 걸음 engpot 이상을 pbc_corrupt 로 막고 engpot 없는 문법 점검 (fixture_no_engpot) 통과 뒤 engpot 기록을 끄고 감 (engpot_omitted_reason = upstream_single_pbc_bug · 장부 = pe_release_only) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R1 '닫힘 (안 A · 사전 검증 범위)' · 남는 한계 = 재실행의 G_GB_reg 는 N/A (상류 결함 그대로 · RQ3BX-P203)",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py",
+    "docs/reviews/req03b_rerun_registration_20261209.md"
+   ]
+  },
+  {
+   "id": "RQRR-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "SELF-229 확인 — 문법 점검이 engpot 전부 0 을 통과시키고 E_eff 창 · 횡 판정의 1-ULP N/A 공백 (리뷰 표기 REQ03B-RR-P2-01)",
+   "note": "= SELF-229 와 같은 결함 (원장 SELF-229 함께 claimed_fixed) · 고침 aa4fb6e75 = 문법 점검 실패 6 종 (all_zero · pbc_corrupt · nonfinite · missing · E_eff 창 N/A · 횡 판정 N/A) 을 technical_failure 로 거부 · 변이 M6 가 시험에서 잡힘 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R2",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
+  },
+  {
+   "id": "RQRR-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "공개 반입 묶음 rr_receipt.tgz 에 서버 절대경로 (계정명 포함) 가 새는 길 (-in 절대경로 · 실패 기록) (리뷰 표기 REQ03B-RR-P2-02)",
+   "note": "고침 aa4fb6e75 = 재실행 · keep_dir 모드 상대 -in · _sanitize_error · bundle 이 원 로그 · 덤프 제외 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R3 · 남는 미세 한계 = $HOME 밖 2-세그먼트 경로 (RQRR2-P303)",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
+  },
+  {
+   "id": "RQRR-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "재개 (_done) 가 engpot 모드 · 동역학 불일치를 검사하지 않고 결과 JSON 을 원자적으로 쓰지 않음 (리뷰 표기 REQ03B-RR-P2-03)",
+   "note": "고침 aa4fb6e75 = 세 축 (engpot · vz_lin 높이 · ctrl 부피) 이 다르면 resume_mode_mismatch 로 멈춤 · _write_json_atomic · 잘린 JSON 은 다시 계산 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R4 · 남는 한계 = 최종 요약 JSON 두 개 비원자 쓰기 (RQRR2-P303)",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
+  },
+  {
+   "id": "RQRR-P204",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P2-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "등록 §3-2 고정 2 MPa + 최소 3 걸음의 N/A 절벽 · '3–6' 산술 오기 (→ 3–7) · 주 판정 N/A 때 lateral_sensitivity 빠짐 (리뷰 표기 REQ03B-RR-P2-04)",
+   "note": "고침 aa4fb6e75 + 등록 v2 a59683679 = N/A 에도 lateral_sensitivity 5 키 · 등록에 3–7 정정과 절벽 명시 · 고정 2 MPa 는 유지 (1저자 Q4 · 한계 표지) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R5 '닫힘 (고정 2 MPa 한계 유지)'",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py",
+    "docs/reviews/req03b_rerun_registration_20261209.md"
+   ]
+  },
+  {
+   "id": "RQRR-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "SELF-230 확인 + 재실행 실행 블록 운영 공백 (do_status · do_job) · Windows --check 이식성 (리뷰 표기 REQ03B-RR-P3-01)",
+   "note": "= SELF-230 (원장 함께 claimed_fixed) · 고침 aa4fb6e75 (블록 다시 생성) = sinfo 확인 실패 시 멈춤 · watch -n 30 감시 줄 · fixture_no_engpot/ 묶음 · do_status §8 요약 · do_job 코드 점검 · Windows · Linux --check · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R6 · 남는 한계 = watch 안 쌍따옴표 탈락 (RQRR2-P303)",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py"
+   ]
+  },
+  {
+   "id": "RQRR-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "재실행 등록 문서의 논리 · 전칭 과장 · 경계 정의 세부 불일치 셋 (separation_reg 를 가압 구간 걸음 ≤ n_steps 로 한정하지 않음 포함) (리뷰 표기 REQ03B-RR-P3-02)",
+   "note": "고침 = 러너 aa4fb6e75 (separation_reg 걸음 ≤ n_steps 가드 · 시험 test_separation_reg_restricted_to_load_phase) + 등록 v2 a59683679 (§3-2 · §4 · §12 정정) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) R5 · R8 · 남는 문구 불일치 = RQRR2-P302",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py",
+    "docs/reviews/agy_req03b_rr2_evidence_20261209/verify_req03b_rr2.py",
+    "docs/reviews/req03b_rerun_registration_20261209.md"
+   ]
+  },
+  {
+   "id": "RQRR-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "원장 findings.json 의 죽은 커밋 해시 (RQ3BX-P101..P302 · REQ3-03 · REQ3-06 메모의 체리픽 전 보조 가지 해시) + 등록 §12 미확인 목록 누락 (동적 링크 판 차이 · dt_pin fluct 대조 · 절벽 근접) (리뷰 표기 REQ03B-RR-P3-03)",
+   "note": "등록 §12 보강 + dt_pin_check fluct 대조 = a59683679 · aa4fb6e75 → REQ03B-RR2-1209 (189f280ac) '부분 (코드 · 등록 닫힘 / 원장 이월)' · 원장 죽은 해시 정정 = 12-13 이 원장 갱신 (bb05dad6e → b080d1049 · 0e8f9b6ea → af8d55e77 · 6c4be25de → caa35ec51 · 대상 메모 8 개에 '[정정 12-13 · REQ03B-RR-P3-03]' 표지) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) = 코드 · 등록 부분만",
+   "claimed_fixed_sha": "a59683679",
+   "evidence_tests": [
+    "docs/reviews/req03b_rerun_registration_20261209.md",
+    "docs/reviews/findings.json::RQ3BX-P101..P302 · REQ3-03 · REQ3-06 메모 정정"
+   ]
+  },
+  {
+   "id": "RQRR-P304",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "REQ03B-RR-P3-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR-1209 · 12-13 반입 40a2ecdb4 = agy 커밋 1d7326a07 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr_20261209.md",
+   "title": "시험 공백 — 러너 시험이 M6 (all_zero 통과) · single() 주기 경계 결함을 못 잡고 ResourceWarning 2 건 · 블록 시험이 fixture_no_engpot/ · 경로 유출 · 재개 · sinfo/watch 를 안 봄 · mid 위상 행 (리뷰 표기 REQ03B-RR-P3-04)",
+   "note": "고침 = 시험 먼저 e7aea1ba9 + aa4fb6e75 (미닫힘 파일) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — REQ03B-RR2-1209 (189f280ac) 표 '닫힘' (고치기 전 실패 재현 · ResourceWarning 0) · mid 위상 행 (같은 걸음 3 줄 이상) = 실 LAMMPS 에서 0 건 · 알려진 경계",
+   "claimed_fixed_sha": "aa4fb6e75",
+   "evidence_tests": [
+    "scripts/test_req03b_rerun_runner.py",
+    "scripts/test_req03b_rerun_ibb_block.py"
+   ]
+  },
+  {
+   "id": "W1ER-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1E-RII-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "길 (ii) 생산자 — k_floor < 2 (4c · sz = −1) 거부가 패킹 · taichi import 뒤에서 일어나 CLI 가 rc = 2 대신 미처리 예외 rc = 1 (리뷰 표기 W1E-RII-P2-01)",
+   "note": "고침 = Wave 1F 세대 w1f_route_ii_bc_v2 생산자 d6d000fc0 (시험 먼저 9535d3347) — validate_bc_modes · CLI 가 taichi · 패킹 전에 rc = 2 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-V2-1209 (a8307ed01) §5",
+   "claimed_fixed_sha": "d6d000fc0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_lid_servo_v2.py"
+   ]
+  },
+  {
+   "id": "W1ER-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1E-RII-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "영수증 새 키 5 개 ↔ npz 새 멤버 4 개 (floor_plane_box 빠짐) · 문서 없는 floor_plane_k = −1 센티넬 (리뷰 표기 W1E-RII-P2-02)",
+   "note": "고침 d6d000fc0 = v2 세대에서 영수증 ↔ .npz BC 키 9 개 1:1 (legacy · v1 바이트 그대로) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-V2-1209 (a8307ed01) §5",
+   "claimed_fixed_sha": "d6d000fc0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_lid_servo_v2.py"
+   ]
+  },
+  {
+   "id": "W1ER-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1E-RII-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "뚜껑 (a) 분석 — 3 · 7 단계 이중 묶음 (2c − c²) 의 Mach^{1/2} 날카로워짐 · 면 통과 수 미정규화 표 · n = 4 문턱 발동 불가 (리뷰 표기 W1E-RII-P2-03)",
+   "note": "고침 = Wave 1F 등록 v2 3360bbcb9 (n ≥ 5 정정 · Mach^{1/3} 재집중 경고 · 1저자 W1F-Q1 = (A) 뚜껑 (b) 채택) · agy W1F-V2 = '비준 흡수 (부분)' · 남은 M6 · Stage 1/2 분리 사후 진단 = W1FV-P204 (W1FV2-P2-04) 로 옮김 → W1F-TOOLS2-1209 에서 닫힘 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님)",
+   "claimed_fixed_sha": "3360bbcb9",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md",
+    "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_stage1_report_20261209.md"
+   ]
+  },
+  {
+   "id": "W1ER-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1E-RII-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "길 (ii) README §3 L52 · §10 Q11 L139 의 s8_0 목표 압력이 커밋 원자료에 없음 (리뷰 표기 W1E-RII-P3-01)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 고친 기록 없음 (길 (ii) README · 보조 하네스는 12-09 반박 뒤 무변경 · git 이력 · 3360bbcb9 제목의 'P2/P3 closed' 는 W1E-RII P2 · W1F-LRP P3 범위 = 쪽지 20261209-0800 §3) · 원장 W1EH-P102 가 정본"
+  },
+  {
+   "id": "W1ER-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1E-RII-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "길 (ii) README §7 L105 의 damp_ul_c · 유지 끝 아래판/위판 비 [미확인] 표기가 원장 W1EH-P102 기록과 충돌 (리뷰 표기 W1E-RII-P3-02)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 고친 기록 없음 (길 (ii) README · 보조 하네스는 12-09 반박 뒤 무변경 · git 이력 · 3360bbcb9 제목의 'P2/P3 closed' 는 W1E-RII P2 · W1F-LRP P3 범위 = 쪽지 20261209-0800 §3) · 원장 W1EH-P102 가 정본"
+  },
+  {
+   "id": "W1ER-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1E-RII-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1E-RII-1209 · 12-13 반입 42ecedb24 = agy 커밋 73ed6da4f · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_route_ii_producer_20261209.md",
+   "title": "보조 하네스 · 경계 흠결 셋 — bitproof_bcfix.py new_keys_b 값 미단언 · legacy 1 회용 이터레이터 소진 · 수영 3D 층 A 시험 CI 미배선 (리뷰 표기 W1E-RII-P3-03)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 고친 기록 없음 (길 (ii) README · 보조 하네스는 12-09 반박 뒤 무변경 · git 이력 · 3360bbcb9 제목의 'P2/P3 closed' 는 W1E-RII P2 · W1F-LRP P3 범위 = 쪽지 20261209-0800 §3) · 원장 W1EH-P102 가 정본"
+  },
+  {
+   "id": "W1FL-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "보류 ② 계층 2 사후 .npz 모듈 명세와 생산자 .npz 페이로드 불일치 (리뷰 표기 W1F-LRP-P2-01)",
+   "note": "등록 v2 3360bbcb9 에 명세 반영 → 도구 813209654 · e5f7a01cf (W1F-TOOLS-P1-04 = SE 상 코드 · 비주기 축 · T7) → 460a77a9b (W1F-TOOLS2-P1-01 = compute_layer2_from_npz 정본 6 키 · 주기 최소상) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1) R1 · R2 · 남는 한계 = T7 (1,1,0) 경계 오차 · T2 사다리 비단조 = W1FT2-P202 (알려진 한계 · open) · 이 항목 이름으로 닫은 반박 회차는 없음 — 막던 하위 항목이 닫혀 이어서 닫힌 것으로 봄",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py",
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "W1FL-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "k_floor < 2 CLI 거부 시점 불일치 · Q7 .npz BC 키 수 (7:6 / −1) 누락 (리뷰 표기 W1F-LRP-P2-02)",
+   "note": "= W1E-RII-P2-01 · P2-02 와 같은 고침 d6d000fc0 (시험 먼저 9535d3347) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-V2-1209 (a8307ed01) §5",
+   "claimed_fixed_sha": "d6d000fc0",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_lid_servo_v2.py"
+   ]
+  },
+  {
+   "id": "W1FL-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "R2S (Mach 0.0025) 의 Mach^{1/3} 재집중 미경고 · Q2 n ≥ 4 도달 불가 문턱 (리뷰 표기 W1F-LRP-P2-03)",
+   "note": "고침 = 등록 v2 3360bbcb9 (n ≥ 5 · 단측 b3 n ≥ 4 · Mach^{1/3} 경고 · 1저자 W1F-Q1 = (A) 뚜껑 (b)) · agy W1F-V2 = '비준 흡수 (부분)' · 남은 M6 몫 = W1FV-P204 → W1F-TOOLS2 에서 닫힘 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님)",
+   "claimed_fixed_sha": "3360bbcb9",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md",
+    "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_stage1_report_20261209.md"
+   ]
+  },
+  {
+   "id": "W1FL-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "lidramp 단계 1 보고서 L49–51 최대 상승 원 행이 커밋 원자료에 없음 (리뷰 표기 W1F-LRP-P3-01)",
+   "note": "고침 = 3360bbcb9 (등록 v2 · 단계 1 보고서 표지 · 출처 명기) · 후속 반박 회차가 이 항목을 따로 대조하지 않음 → claimed_fixed",
+   "claimed_fixed_sha": "3360bbcb9",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_stage1_report_20261209.md"
+   ]
+  },
+  {
+   "id": "W1FL-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "H-on 하위 예측 기각 분리 표기 · 등록 §4-2 #5 공집합 · registry_sha256 대조 보강 (리뷰 표기 W1F-LRP-P3-02)",
+   "note": "고침 = 3360bbcb9 (등록 v2 · 단계 1 보고서 표지 · 출처 명기) · 후속 반박 회차가 이 항목을 따로 대조하지 않음 → claimed_fixed",
+   "claimed_fixed_sha": "3360bbcb9",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_stage1_report_20261209.md",
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "W1FL-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-LRP-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-LRP-1209 · 12-13 반입 9008e8103 = agy 커밋 1b23e1f56 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "Wave 1F preregistration.md 소소한 정밀화 셋 (리뷰 표기 W1F-LRP-P3-03)",
+   "note": "고침 = 3360bbcb9 (등록 v2 · 단계 1 보고서 표지 · 출처 명기) · 후속 반박 회차가 이 항목을 따로 대조하지 않음 → claimed_fixed",
+   "claimed_fixed_sha": "3360bbcb9",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "RQRR2-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-RR2-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR2-1209 · 12-13 반입 189f280ac = agy 커밋 b0e48c7ed · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr2_20261209.md",
+   "title": "pbc_corrupt 0 걸음 문턱이 문서와 코드에서 다르다 (리뷰 표기 REQ03B-RR2-P3-01)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 비차단) · 고친 기록 없음 · 재실행 봉인 1b73b3c76 은 이 판의 러너로 돎"
+  },
+  {
+   "id": "RQRR2-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-RR2-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR2-1209 · 12-13 반입 189f280ac = agy 커밋 b0e48c7ed · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr2_20261209.md",
+   "title": "재실행 등록 v2 §14 의 시험 메서드 이름 7 건 오기 · §1 / §11 세부 문구 불일치 (리뷰 표기 REQ03B-RR2-P3-02)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 비차단) · 고친 기록 없음 · 재실행 봉인 1b73b3c76 은 이 판의 러너로 돎"
+  },
+  {
+   "id": "RQRR2-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-RR2-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-RR2-1209 · 12-13 반입 189f280ac = agy 커밋 b0e48c7ed · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_rr2_20261209.md",
+   "title": "_sanitize_error 가 $HOME 밖 2-세그먼트 경로를 남김 · 최종 요약 JSON 2 개 비원자 쓰기 · 실행 블록 watch 안 쌍따옴표 탈락 (리뷰 표기 REQ03B-RR2-P3-03)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 비차단) · 고친 기록 없음 · 재실행 봉인 1b73b3c76 은 이 판의 러너로 돎"
+  },
+  {
+   "id": "CA1-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P1-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "코팅 3A-0 사후 개정 · 입자 접촉 보정 — particle_am 모드의 미투영 affine (C_p) 응력 누설로 P_dwell · U_el 붕괴 (리뷰 표기 COAT3A1-P1-01)",
+   "note": "처분 = 1저자 경로 (A) — particle_am 격리 + GS-1(1b) 폴백 (legacy_node · MU50 36c) · ddaec68f0 (시험 먼저 4cddbff2a) · 등록 v2 280a130d7 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590) · particle_am 자체는 고친 것이 아니라 격리",
+   "claimed_fixed_sha": "ddaec68f0",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a0_amendment_and_contact.py",
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1-P102",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P1-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "Stage 3A-1 점착 법칙 C3-07 의 dt ≤ T_coh/20 안정 조건 자체 모순 · 18c 명시적 발산 · s_p 와 A_p 혼동 (리뷰 표기 COAT3A1-P1-02)",
+   "note": "고침 = Stage 3A-1 등록 v2 280a130d7 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590) (구조)",
+   "claimed_fixed_sha": "280a130d7",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "GC-1 (sat 2.0 % · 격자 R 상한 해제) 의 비수렴 합성 수용 구역 (리뷰 표기 COAT3A1-P2-01)",
+   "note": "고침 = ddaec68f0 (시험 먼저 4cddbff2a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590)",
+   "claimed_fixed_sha": "ddaec68f0",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a0_amendment_and_contact.py"
+   ]
+  },
+  {
+   "id": "CA1-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "E0-1 의 E0 4 팔 max_Pi · 항등식 잔차 미검사 · 비선형 정체 통과 (리뷰 표기 COAT3A1-P2-02)",
+   "note": "고침 = ddaec68f0 (시험 먼저 4cddbff2a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590)",
+   "claimed_fixed_sha": "ddaec68f0",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a0_amendment_and_contact.py"
+   ]
+  },
+  {
+   "id": "CA1-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "33.33 % 압축 때 고정 A_p 표면 신장 왜곡 · T_AD · G1 맹점 (리뷰 표기 COAT3A1-P2-03)",
+   "note": "고침 = 280a130d7 (Stage 3A-1 등록 v2) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590)",
+   "claimed_fixed_sha": "280a130d7",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1-P204",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P2-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "--run-contact-cal 완료 상태 미검사 · MU00 FAIL 라우팅 엣지 (리뷰 표기 COAT3A1-P2-04)",
+   "note": "고침 = ddaec68f0 (시험 먼저 4cddbff2a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590)",
+   "claimed_fixed_sha": "ddaec68f0",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a0_amendment_and_contact.py"
+   ]
+  },
+  {
+   "id": "CA1-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3A1-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "test_A06 의 60 걸음 (dt36) 팔 A 시험이 접촉 전 공극에서 끝남 (리뷰 표기 COAT3A1-P3-01)",
+   "note": "알려진 한계 — particle_am 격리로 해당 없음 (COAT3A1-R2-1209 (7dd67c590) '해당 없음 (격리)') · 고친 기록 없음 · particle_am 을 다시 쓸 때 다시 연다"
+  },
+  {
+   "id": "CA1-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3A1-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "particle_am 의 L_c^jn · compute_coverage_angles 가 투영 직후 갱신 좌표 (x_new) 를 씀 — 시점 어긋남 (리뷰 표기 COAT3A1-P3-02)",
+   "note": "알려진 한계 — particle_am 격리로 해당 없음 (COAT3A1-R2-1209 (7dd67c590) '해당 없음 (격리)') · 고친 기록 없음 · particle_am 을 다시 쓸 때 다시 연다"
+  },
+  {
+   "id": "CA1-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-1209 · 12-13 반입 391236717 = agy 커밋 98195e41e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_20261209.md",
+   "title": "문서의 <<sha>> 자리표시자 (Stage 3A-1 등록 초안 L13 · 3A-0 처분 쪽지) (리뷰 표기 COAT3A1-P3-03)",
+   "note": "고침 = 등록 v2 280a130d7 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-R2-1209 (7dd67c590)",
+   "claimed_fixed_sha": "280a130d7",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1R2-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-R2-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-R2-1209 · 12-13 반입 7dd67c590 = agy 커밋 e21c7a0e9 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_r2_20261209.md",
+   "title": "Stage 3A-1 등록 초안 v2 §2-1 L69–71 의 1-DOF 풀오프 일 오차 dt/50 오인용 · T_AD2 (L99) 적분식 (리뷰 표기 COAT3A1-R2-P2-01)",
+   "note": "고침 = Stage 3A-1 W_ad > 0 구현 dae5c15ef (시험 먼저 2d3c34898) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL-1209 (f56089024) Q1",
+   "claimed_fixed_sha": "dae5c15ef",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py",
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1R2-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-R2-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-R2-1209 · 12-13 반입 7dd67c590 = agy 커밋 e21c7a0e9 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_r2_20261209.md",
+   "title": "contacted_p 활성 조건이 두 조건 (δ_p ≤ 0 진입 또는 j_n > 0) 으로 적힘 — legacy_node 는 δ_p ≤ 0 단일 조건 (리뷰 표기 COAT3A1-R2-P3-01)",
+   "note": "고침 = Stage 3A-1 W_ad > 0 구현 dae5c15ef (시험 먼저 2d3c34898) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL-1209 (f56089024) Q1",
+   "claimed_fixed_sha": "dae5c15ef",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py",
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "CA1R2-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-R2-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-R2-1209 · 12-13 반입 7dd67c590 = agy 커밋 e21c7a0e9 · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_r2_20261209.md",
+   "title": "방어 메모 셋 — --check-contact-cal 출력의 particle_am 격리 표지 누락 · 키 누락 KeyError · 전역 dt_eff (리뷰 표기 COAT3A1-R2-P3-02)",
+   "note": "고침 = Stage 3A-1 W_ad > 0 구현 dae5c15ef (시험 먼저 2d3c34898) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL-1209 (f56089024) Q1",
+   "claimed_fixed_sha": "dae5c15ef",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py",
+    "docs/reviews/coating_stage3a1_prereg_draft_20261209.md"
+   ]
+  },
+  {
+   "id": "W1FV-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1FV2-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "내장 _extract_load_target_height_interval_um · _check_arm_grid_internal_consistency 가 모든 two_stage_servo 영수증에서 load_target_height 충돌 (리뷰 표기 W1FV2-P2-01)",
+   "note": "Wave 1F 도구 813209654 → W1F-TOOLS-1209 '열림' (z_floor_box 미차감 = W1F-TOOLS-P1-02) → e5f7a01cf (시험 먼저 b222d3a17) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) R2 · 이 항목 이름으로 닫은 반박 회차는 없음 — 막던 하위 항목이 닫혀 이어서 닫힌 것으로 봄",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FV-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1FV2-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "등록 v2 에 two_stage_servo 관문 관측량 시점 (Φ · f_AM) · 짝 압력 동등성 분모 미잠금 (리뷰 표기 W1FV2-P2-02)",
+   "note": "등록 · EVAL_W1F_QS 잠금 813209654 → W1F-TOOLS '부분' (실 영수증 거부 · tau2 키 · GRID_SHIFT/SEEDS) → e5f7a01cf · 460a77a9b (W1F-TOOLS2-P1-01 · P1-02 · P2-01) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1) · 이 항목 이름으로 닫은 반박 회차는 없음 — 막던 하위 항목이 닫혀 이어서 닫힌 것으로 봄",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py",
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "W1FV-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1FV2-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "ke_am_over_wext_target 의 시점 혼재 · 고이득 kp ≤ 5.0 허용 범위의 나이퀴스트 한계진동 (리뷰 표기 W1FV2-P2-03)",
+   "note": "서보 6 키 엄격 핀 · w_ext_load > 0 = 813209654 → w_ext_hold_servo 미존재로 QC 영구 None (W1F-TOOLS-P1-02) → e5f7a01cf (hold_servo trace 기반 비) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 R2 · 이 항목 이름으로 닫은 반박 회차는 없음 — 막던 하위 항목이 닫혀 이어서 닫힌 것으로 봄",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FV-P204",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1FV2-P2-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "lid_spikes 원인 오인 (격자면 통과 ↔ Stage 1→2 래치 급감속 반동) · 등록 v2 L72 / L232 미정합 (리뷰 표기 W1FV2-P2-04)",
+   "note": "등록 정합 · M6 = 813209654 → 경계 두 전이 유실 (W1F-TOOLS-P2-03) → e5f7a01cf · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 §5 · 스파이크 결론 문장은 Wave 1F 봉인 README 에서 Codex W1F-02 로 다시 정정됨 (W1FR-02 verified) · 이 항목 이름으로 닫은 반박 회차는 없음 — 막던 하위 항목이 닫혀 이어서 닫힌 것으로 봄",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py",
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "W1FV-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1FV2-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "생산자 CLI parse_grid_origin_shift_dx 가 try 블록 밖 (미포착 예외) · validate_bc_modes 격자 미전달 하위호환 (리뷰 표기 W1FV2-P3-01)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 생산자 scripts/suyoung_3d_am_benchmark.py = Wave 1F 핀으로 잠김 (쪽지 20261209-1120) · 고친 기록 없음 · 후속 반박 회차가 따로 대조하지 않음"
+  },
+  {
+   "id": "W1FV-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1FV2-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "legacy + two_stage_servo · lid_ramp_cells + two_stage_servo 혼합 조합 미차단 (리뷰 표기 W1FV2-P3-02)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 생산자 scripts/suyoung_3d_am_benchmark.py = Wave 1F 핀으로 잠김 (쪽지 20261209-1120) · 고친 기록 없음 · 후속 반박 회차가 따로 대조하지 않음"
+  },
+  {
+   "id": "W1FV-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1FV2-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-V2-1209 · 12-13 반입 a8307ed01 = agy 커밋 7a3b5fe9a · 판정 조건부 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_v2_20261209.md",
+   "title": "가압 루프 바닥 클램프 때 w_ext_load 가 명목 변위 사용 · 소형 침대 비관통으로 τ² 미검증 (리뷰 표기 W1FV2-P3-03)",
+   "note": "알려진 한계 (agy 조건부 GO 판정 안의 P3 · 비차단) · 생산자 scripts/suyoung_3d_am_benchmark.py = Wave 1F 핀으로 잠김 (쪽지 20261209-1120) · 고친 기록 없음 · 후속 반박 회차가 따로 대조하지 않음"
+  },
+  {
+   "id": "CA1I-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P1-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "w_ad == 0.0 런 영수증의 float('inf') 로 JSON 직렬화 100 % 크래시 (리뷰 표기 COAT3A1-IMPL-P1-01)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P102",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P1-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "_run_one_worker 가 sigma_c 를 넘기지 않아 SIGMA_C_PAIR 2 팔이 조용히 위조 (리뷰 표기 COAT3A1-IMPL-P1-02)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P103",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P1-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "HOLD_FREE 끝 θ_react(ε/2, ε, 2ε) 미계산 · 미기록 → G1-SIGMA · G1-H · G1-MONO 평가 불가 (리뷰 표기 COAT3A1-IMPL-P1-03)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "classify_separation_from_history 가 압축 충격량 am_jn_sum == 0 만 검사 → 순수 인장 부착을 SEPARATED 로 오분류 가능 (리뷰 표기 COAT3A1-IMPL-P2-01)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "evaluate_gate_gl 이 G1-LEDGER 점착 조건 미검사 · W_ad > 0 영수증 메타데이터 Stage 3A-0 고정 · --run-stage3a1 미구현 (리뷰 표기 COAT3A1-IMPL-P2-02)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "test_T_AD1 순환 대조 · T_AD4 / T_AD6 이 중반 PINCH 에서 절단 — 전주기 RELEASE / HOLD_FREE 미시험 (리뷰 표기 COAT3A1-IMPL-P2-03)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "eval_bilinear_cohesive_step 의 sigma_c ≤ 0 · w_ad < 0 입력 검증 부재 (리뷰 표기 COAT3A1-IMPL-P3-01)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL-1209 · 12-13 반입 f56089024 = agy 커밋 85719780e · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl_20261209.md",
+   "title": "Stage 3A-1 등록 v2 L10 / L18 옛 문구 · 옛 해시 잔존 · CODE_FILES_TO_HASH 누락 (리뷰 표기 COAT3A1-IMPL-P3-02)",
+   "note": "고침 = c9213aeac (시험 먼저 2b99e4b33) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-IMPL2-1209 (0e8981438) §4",
+   "claimed_fixed_sha": "c9213aeac",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "W1FT-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P1-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "build_arm_cli_args() 가 생산자에 없는 CLI 인자 4 종을 만들어 9/9 팔이 0 걸음 rc = 2 (리뷰 표기 W1F-TOOLS-P1-01)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P102",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P1-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "check_two_stage_servo_heights · validate_w1f_arm_receipt 가 실제 w1f_route_ii_bc_v2 영수증을 100 % TECH_ERROR 로 거부 (바닥 미차감 · 스키마 불일치) (리뷰 표기 W1F-TOOLS-P1-02)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P103",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P1-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "aggregate_tau2_geom16() 이 없는 키 sigma_rel 을 읽어 실제 출력 100 % 를 비관통으로 처리 (리뷰 표기 W1F-TOOLS-P1-03)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P104",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P1-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "계층 2 _extract_am_and_se_faces() 가 SE 상 코드를 6 대신 1 (SID_AM_S) 로 · periodic_xy=False 에서 z 축 세 번 · T7 오차 (리뷰 표기 W1F-TOOLS-P1-04)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P105",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P1-05",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "Wave 1F GPU 실행 블록 · 작업 셸이 배정 GPU 에서 9 팔을 완주할 수 없는 구조 결함 여럿 (리뷰 표기 W1F-TOOLS-P1-05)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "validate_w1f_arm_receipt() 의 등록 팔 인자 미바인딩 · trace=[] 공허 통과 (리뷰 표기 W1F-TOOLS-P2-01)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "analyze_lid_spikes_split() 가 구간 경계 전이 2 건 유실 (리뷰 표기 W1F-TOOLS-P2-03)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P204",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P2-04",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "W1ES0-P201 #5/#6 경계 허점 (recompute_derived None 기본 우회 · 비 16진수 64 자) · fake-Slurm 시험 미구현 (리뷰 표기 W1F-TOOLS-P2-04)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "계층 2 T2 시험 · 씨앗 빼기 변이 누락 · verify_layer2_seed_guard None 예외 (리뷰 표기 W1F-TOOLS-P3-01)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "Wave 1F preregistration.md L3 지위 문구 · L115 LPT 약속 · L241 T1..T14 내부 불일치 (리뷰 표기 W1F-TOOLS-P3-02)",
+   "note": "고침 = e5f7a01cf (시험 먼저 b222d3a17 · e4e327a8a) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS2-1209 (7938479e4) §5",
+   "claimed_fixed_sha": "e5f7a01cf",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py",
+    "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md"
+   ]
+  },
+  {
+   "id": "W1FT-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS-1209 · 12-13 반입 2b37db54a = agy 커밋 2755ddc58 · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools_20261209.md",
+   "title": "사전등록 핵심 평가기 · .npz 실구동 파이프라인 미구현 (리뷰 표기 W1F-TOOLS-P2-02)",
+   "note": "e5f7a01cf 에서 구현 → W1F-TOOLS2 '부분' (새 P1-01 compute_layer2_from_npz · P1-02 ke_sliding_mixed_flag) → 460a77a9b (시험 먼저 f85d287e5) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1)",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "MB2MX-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "MXB2-MIX-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-MIX-1209 · 12-13 반입 d5176e5bb = agy 커밋 99cdccf19 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mxb2_mix_20261209.md",
+   "title": "믹서 B2 혼합지수 M 검산 스크립트 recompute_check.py L45–51 의 E0 SR 대조가 없는 키로 공허 통과 · QC / 팔 mixing.json / 관측기 재검증 없음 (리뷰 표기 MXB2-MIX-P2-01)",
+   "note": "알려진 한계 (agy GO 판정 안의 비차단 항목 · 쪽지 20261209-1232) · 봉인 폴더 docs/data/mixer_b2_mixing_402170_20261209/ 무변경 · 고친 기록 없음 · 독립 리뷰가 E0 SR 3 격자를 원자료와 따로 대조해 차 0 확인 · 검산 스크립트 키 보강 = 선택"
+  },
+  {
+   "id": "MB2MX-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "MXB2-MIX-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-MIX-1209 · 12-13 반입 d5176e5bb = agy 커밋 99cdccf19 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mxb2_mix_20261209.md",
+   "title": "시도 1 (잡 402169) 원자료 · out.tgz 가 리포에 없어 5 팔 비트 일치 서술은 [요청자 보고 · 미확인] (리뷰 표기 MXB2-MIX-P2-02)",
+   "note": "알려진 한계 (agy GO 판정 안의 비차단 항목 · 쪽지 20261209-1232) · 봉인 폴더 docs/data/mixer_b2_mixing_402170_20261209/ 무변경 · 고친 기록 없음"
+  },
+  {
+   "id": "MB2MX-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "MXB2-MIX-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-MIX-1209 · 12-13 반입 d5176e5bb = agy 커밋 99cdccf19 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mxb2_mix_20261209.md",
+   "title": "판독 README L50 의 '±' 표기 — '평균 (SD)' 로 적어 신뢰구간 오인을 막을 것 (리뷰 표기 MXB2-MIX-P3-01)",
+   "note": "알려진 한계 (agy GO 판정 안의 비차단 항목 · 쪽지 20261209-1232) · 봉인 폴더 docs/data/mixer_b2_mixing_402170_20261209/ 무변경 · 고친 기록 없음"
+  },
+  {
+   "id": "MB2MX-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "MXB2-MIX-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (MXB2-MIX-1209 · 12-13 반입 d5176e5bb = agy 커밋 99cdccf19 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_mxb2_mix_20261209.md",
+   "title": "판독 README §4 에 M > 1 프레임 발생 한정어 누락 (mixing.json limitations #7 에는 있음) (리뷰 표기 MXB2-MIX-P3-02)",
+   "note": "알려진 한계 (agy GO 판정 안의 비차단 항목 · 쪽지 20261209-1232) · 봉인 폴더 docs/data/mixer_b2_mixing_402170_20261209/ 무변경 · 고친 기록 없음"
+  },
+  {
+   "id": "CA1I2-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "evaluate_stage3a1_suite 가 W0 결손 / None theta_react_hold_free_end_deg['eps'] 의 inf · TypeError 를 막지 않음 (allow_nan=False 크래시) (리뷰 표기 COAT3A1-IMPL2-P2-01)",
+   "note": "고침 = 058323c27 (시험 먼저 9d98e5146) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e)",
+   "claimed_fixed_sha": "058323c27",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I2-P202",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "evaluate_stage3a1_suite 전 11 팔 스펙 교차 검증 미포괄 · _run_one_worker 캐시 스킵의 cells / mu 미대조 (리뷰 표기 COAT3A1-IMPL2-P2-02)",
+   "note": "고침 = 058323c27 (시험 먼저 9d98e5146) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e)",
+   "claimed_fixed_sha": "058323c27",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I2-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "G1-MONO 범주 단조성 미검사 (리뷰 표기 COAT3A1-IMPL2-P3-01)",
+   "note": "고침 = 058323c27 (시험 먼저 9d98e5146) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e)",
+   "claimed_fixed_sha": "058323c27",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I2-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "eval_bilinear_cohesive_step / _bilinear_traction_only 의 NaN 미차단 (리뷰 표기 COAT3A1-IMPL2-P3-02)",
+   "note": "고침 = 058323c27 (시험 먼저 9d98e5146) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e)",
+   "claimed_fixed_sha": "058323c27",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_adhesion.py"
+   ]
+  },
+  {
+   "id": "CA1I2-P203",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P2-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "상단 W* = 1e-2 에서 고정 σ_c 점착 강성 연화 (K_coh ∝ 1/W_ad) 로 HOLD_FREE θ_react 비단조 하락 위험 (리뷰 표기 COAT3A1-IMPL2-P2-03)",
+   "note": "위험 항목 — 11 팔 봉인 8f4073778 의 36c 실측으로 닫음 (상단 두 팔 차이 작음 · 36c 비이탈) · 24c dt 민감도는 COAT3A1-RES-P2-01 (CA1RS-P201) 로 승계 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e) R4",
+   "claimed_fixed_sha": "8f4073778",
+   "evidence_tests": [
+    "docs/data/coating_stage3a1_20261210/README.md"
+   ]
+  },
+  {
+   "id": "CA1I2-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-IMPL2-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-IMPL2-1209 · 12-13 반입 0e8981438 = agy 커밋 3a5aaa932 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_impl2_20261209.md",
+   "title": "Λ 분모 (e_tot_release_start) ↔ Stage 3A-1 등록 v2 L81 문구 (U_el) 미세 차이 (리뷰 표기 COAT3A1-IMPL2-P3-03)",
+   "note": "고침 = 11 팔 봉인 보고 8f4073778 (ke_release_start / e_tot_release_start 전 팔 보고) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-RES-1210 (9fd454c9e)",
+   "claimed_fixed_sha": "8f4073778",
+   "evidence_tests": [
+    "docs/data/coating_stage3a1_20261210/README.md"
+   ]
+  },
+  {
+   "id": "W1FT2-P101",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS2-P1-01a · P1-01b",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS2-1209 · 12-13 반입 7938479e4 = agy 커밋 c34a4658b · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools2_20261209.md",
+   "title": "compute_layer2_from_npz() 가 생산자 상태에 없는 6 키를 참조해 100 % KeyError (a) · _rasterize_am_gids_to_vox 의 주기 경계 AM gid (b) (리뷰 표기 W1F-TOOLS2-P1-01a · P1-01b)",
+   "note": "고침 = 460a77a9b (시험 먼저 f85d287e5) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1)",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT2-P102",
+   "severity": "P1",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS2-P1-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS2-1209 · 12-13 반입 7938479e4 = agy 커밋 c34a4658b · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools2_20261209.md",
+   "title": "evaluate_w1f_qs() 가 ke_sliding_mixed_flag 를 KE 감소비 < 3.0 대신 log2(비) < 3.0 으로 판정 (리뷰 표기 W1F-TOOLS2-P1-02)",
+   "note": "고침 = 460a77a9b (시험 먼저 f85d287e5) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1)",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT2-P201",
+   "severity": "P2",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS2-P2-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS2-1209 · 12-13 반입 7938479e4 = agy 커밋 c34a4658b · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools2_20261209.md",
+   "title": "evaluate_w1f_grid_shift() · evaluate_w1f_qs() 의 팔 이름 / 역할 바인딩 · arm7_6c 검증 누락 (리뷰 표기 W1F-TOOLS2-P2-01)",
+   "note": "고침 = 460a77a9b (시험 먼저 f85d287e5) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1)",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT2-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "W1F-TOOLS2-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS2-1209 · 12-13 반입 7938479e4 = agy 커밋 c34a4658b · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools2_20261209.md",
+   "title": "CLI EVAL_W1F_* 의 .npz 바닥 투과 교차검증 인자 부재 · run_tau2_geom16_from_npz 비관통 C1R 상태 표기 (리뷰 표기 W1F-TOOLS2-P3-01)",
+   "note": "고침 = 460a77a9b (시험 먼저 f85d287e5) · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — W1F-TOOLS3-1209 (287a891d1)",
+   "claimed_fixed_sha": "460a77a9b",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1f.py"
+   ]
+  },
+  {
+   "id": "W1FT2-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1F-TOOLS2-P2-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS2-1209 · 12-13 반입 7938479e4 = agy 커밋 c34a4658b · 판정 HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools2_20261209.md",
+   "title": "_compute_q1_coarea_binary 의 T7 (1,1,0) 경계 오차 · T2 곡면 구 h-사다리 비단조 (리뷰 표기 W1F-TOOLS2-P2-02)",
+   "note": "알려진 한계 (진단 전용 · contact_area_gated = False) · W1F-TOOLS3-1209 (287a891d1) R4 '열림 (알려진 한계 유지)' · 고친 기록 없음"
+  },
+  {
+   "id": "W1FT3-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1F-TOOLS3-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS3-1209 · 12-13 반입 287a891d1 = agy 커밋 8cd7732f0 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools3_20261209.md",
+   "title": "_npz_floor_check_kwargs 가 am_pts_load 를 검사하지 않음 (리뷰 표기 W1F-TOOLS3-P3-01)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 비차단) · Wave 1F 도구는 동결 · 고친 기록 없음 · 참고 = Wave 1G 도구의 _npz_floor_check_kwargs_w1g 는 se_pts_load · am_pts_load 를 필수 검증 (W1GT-03 고침 7a901d1b1 · 다른 도구)"
+  },
+  {
+   "id": "W1FT3-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1F-TOOLS3-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1F-TOOLS3-1209 · 12-13 반입 287a891d1 = agy 커밋 8cd7732f0 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_tools3_20261209.md",
+   "title": "요청서 agy_w1f_tools3_request_20261209.md L11–12 에 커밋 SHA 자리표시자 잔존 (리뷰 표기 W1F-TOOLS3-P3-02)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3) · 요청서 = 보낸 그대로 둔 고정 문서 · 고친 기록 없음"
+  },
+  {
+   "id": "RQEV-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-EVAL-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-EVAL-1209 · 12-13 반입 477231ade = agy 커밋 51a5dea13 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_eval_20261209.md",
+   "title": "트랙 B 재실행 lateral_sensitivity 가 min_steps = 1 로 집계 — 주 판정이 N/A 인 런도 민감도 칸은 N/A 가 아님 (리뷰 표기 REQ03B-EVAL-P3-01)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 보고 해석 · 수치 영향 없음) · 고친 기록 없음 · 1저자 검토 · 요청자 회신 초안 때 한정 표기"
+  },
+  {
+   "id": "RQEV-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-EVAL-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-EVAL-1209 · 12-13 반입 477231ade = agy 커밋 51a5dea13 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_eval_20261209.md",
+   "title": "완전 분리에 못 간 런의 ledger_reg.reason 이 no_separation 대신 upstream_single_pbc_bug (status N/A 자체는 맞음) (리뷰 표기 REQ03B-EVAL-P3-02)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 보고 해석 · 수치 영향 없음) · 고친 기록 없음 · 1저자 검토 · 요청자 회신 초안 때 한정 표기"
+  },
+  {
+   "id": "RQEV-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "REQ03B-EVAL-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (REQ03B-EVAL-1209 · 12-13 반입 477231ade = agy 커밋 51a5dea13 · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_req03b_eval_20261209.md",
+   "title": "§9 단계 5 std36 소군 행 생략 · req03b_aux_zeta0.csv 옛 열 주의 (리뷰 표기 REQ03B-EVAL-P3-03)",
+   "note": "알려진 한계 (agy GO 판정 안의 P3 · 보고 해석 · 수치 영향 없음) · 고친 기록 없음 · 1저자 검토 · 요청자 회신 초안 때 한정 표기"
+  },
+  {
+   "id": "CA1RS-P201",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-RES-1210 · 12-13 반입 9fd454c9e = agy 커밋 e0314656b · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_res_20261210.md",
+   "external_id": "COAT3A1-RES-P2-01",
+   "title": "Stage 3A-1 — 24c dt 반감 때 θ_react 이산 헤일로 전환 · cum_D_coh 증가 · 평가기 dt 수렴 관문 없음 · 36c 단독 DT2 팔 없음 (리뷰 표기 COAT3A1-RES-P2-01)",
+   "note": "고침 = 36c 보강 3 팔 러너 · 블록 54213f182 (시험 먼저 a62cd7ff1 · 36c DT2 팔 · G1-DT36 관문) · 봉인 4fdd96e08 · Codex 3BV2 = 'CLOSED · 한정' (36c 지정 1 쌍의 각도 · 범주 일치 · 다른 해상도 · 조건 일반화 안 함)",
+   "claimed_fixed_sha": "54213f182",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py",
+    "docs/data/coating_stage3a1_supp_20261210/README.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님) · 36c 1 쌍 한정",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CA1RS-P301",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-RES-P3-01",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-RES-1210 · 12-13 반입 9fd454c9e = agy 커밋 e0314656b · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_res_20261210.md",
+   "title": "Stage 3A-1 결과 README L71 단팔 합 · 실효 병렬화 산술 오기 (리뷰 표기 COAT3A1-RES-P3-01)",
+   "note": "고침 = 78e4c71de · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-SUPP-3B-1210 (5d9c456b3)",
+   "claimed_fixed_sha": "78e4c71de",
+   "evidence_tests": [
+    "docs/data/coating_stage3a1_20261210/README.md"
+   ]
+  },
+  {
+   "id": "CA1RS-P302",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-RES-P3-02",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-RES-1210 · 12-13 반입 9fd454c9e = agy 커밋 e0314656b · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_res_20261210.md",
+   "title": "Stage 3A-1 11 팔 실행 셸 L293 의 SHA256SUMS.txt 자기 해시 결함 · 샌드박스 시험 검증 누락 (리뷰 표기 COAT3A1-RES-P3-02)",
+   "note": "새 보강 블록에서 고침 54213f182 (시험 먼저 a62cd7ff1 · 자기 해시 제외 · sha256sum -c 시험) · 봉인된 11 팔 원 블록은 그대로 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-SUPP-3B-1210 (5d9c456b3)",
+   "claimed_fixed_sha": "54213f182",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py"
+   ]
+  },
+  {
+   "id": "CA1RS-P303",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "external_id": "COAT3A1-RES-P3-03",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-RES-1210 · 12-13 반입 9fd454c9e = agy 커밋 e0314656b · 판정 GO) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_res_20261210.md",
+   "title": "env 기록 cpu_count = 1 · stage3a1_summary.json git_head_sha = null 메타데이터 한계 (리뷰 표기 COAT3A1-RES-P3-03)",
+   "note": "새 보강 블록에서 고침 54213f182 (nproc_count · os_cpu_count 기록) · 봉인된 11 팔 기록의 메타데이터는 소급 안 함 · agy 반박 창 닫힘 (Antigravity 판정 · Codex verified 아님) — COAT3A1-SUPP-3B-1210 (5d9c456b3)",
+   "claimed_fixed_sha": "54213f182",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py"
+   ]
+  },
+  {
+   "id": "CS3B-A201",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-A-P2-01",
+   "title": "evaluate_stage3a1_supp 의 G1-SUPP-LEDGER NaN 우회 · None 미처리 크래시 (리뷰 표기 SUPP3B-A-P2-01)",
+   "note": "고침 = 228ea24f6 (시험 먼저 47cbc484c) · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "228ea24f6",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-A202",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-A-P2-02",
+   "title": "G1-BRACKET cat_mono 가 미지 / 누락 outcome_category 를 허용 (리뷰 표기 SUPP3B-A-P2-02)",
+   "note": "고침 = 228ea24f6 (시험 먼저 47cbc484c) · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "228ea24f6",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-A301",
+   "severity": "P3",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-A-P3-01",
+   "title": "PENDING_BASE_EVAL 주석과 달리 독립 G1-SUPP-LEDGER 생략 (리뷰 표기 SUPP3B-A-P3-01)",
+   "note": "고침 = 228ea24f6 (시험 먼저 47cbc484c) · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "228ea24f6",
+   "evidence_tests": [
+    "scripts/test_coating_stage3a1_supp.py",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B101",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P1-01",
+   "title": "Stage 3B 초안의 AM 중심 좌표가 Stage 2C B-01 x_shift_phys = −0.15 와 모순 (리뷰 표기 SUPP3B-B-P1-01)",
+   "note": "고침 = Stage 3B 등록 v2 c6f84e1e4 · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "c6f84e1e4",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B102",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P1-02",
+   "title": "날 경로 · y_b,end · 단계 길이 · 창 W 수치 잠금 0 개 · Stage 2C pinch_frac 의 φ_b = 0 위배 (리뷰 표기 SUPP3B-B-P1-02)",
+   "note": "고침 = Stage 3B 등록 v2 c6f84e1e4 · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "c6f84e1e4",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B103",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P1-03",
+   "title": "G3B1-SIGMA / DT36 / MONO 의 θ_react_total(ε) 수식 · MONO 허용폭 · 7 원판 Λ 정의 미확정 (리뷰 표기 SUPP3B-B-P1-03)",
+   "note": "고침 = Stage 3B 등록 v2 c6f84e1e4 · Codex 3BV2 'CLOSED' · 'CLOSED · 수식' (구현 주의는 판정문)",
+   "claimed_fixed_sha": "c6f84e1e4",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님) · 'CLOSED · 수식' (구현 주의는 판정문)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B104",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P1-04",
+   "title": "7 원판 부분 DOMAIN_EXIT 때 전체 중단 vs 개별 격리 · 에너지 장부 정산 규약 부재 (리뷰 표기 SUPP3B-B-P1-04)",
+   "note": "고침 = Stage 3B 등록 v2 c6f84e1e4 · Codex 3BV2 'CLOSED' · 'CLOSED · 설계' (실제 시험 결과 없음)",
+   "claimed_fixed_sha": "c6f84e1e4",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님) · 'CLOSED · 설계' (실제 시험 결과 없음)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B202",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P2-02",
+   "title": "18c / 24c t = 0 AM 1.5h 헤일로 초기 겹침 · C3-09 창 폭 감도 누락 · s101 3B-0 대조 부재 (리뷰 표기 SUPP3B-B-P2-02)",
+   "note": "고침 = Stage 3B 등록 v2 c6f84e1e4 · Codex 3BV2 'CLOSED'",
+   "claimed_fixed_sha": "c6f84e1e4",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_supp_res_3bv2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a5b9e76ca",
+   "verified_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "verified_scope": "Codex COAT3A1-SUPP-RES-3BV2-1210 'CLOSED' — 보강 영수증 · Stage 3B v2 등록 문서 범위 (3B 실제 시험 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B201",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P2-01",
+   "title": "Q5 7 원판 36c 걸음 수 과소 반영 · W* = 1e-4 n_sub = 3 의 24 h 한도 초과 위험 (리뷰 표기 SUPP3B-B-P2-01)",
+   "note": "등록 v2 c6f84e1e4 = 대규모 과소추정 해소 · Codex 3BV2 '정수 표기 OPEN' (CXV2-B02 로 추적) → v2.1 511cb21ae → Codex 3BV21 C2 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CS3B-B301",
+   "severity": "P3",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (COAT3A1-SUPP-3B-1210 · 12-13 반입 5d9c456b3 = agy 커밋 72f1494bc · 판정 부분 A GO · 부분 B HOLD) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_coat3a1_supp_3b_20261210.md",
+   "external_id": "SUPP3B-B-P3-01",
+   "title": "T_3B1 회귀 시험 호환 모드 명세 · C3-07 3-5 / 3-6 계승 명시 보완 (리뷰 표기 SUPP3B-B-P3-01)",
+   "note": "등록 v2 c6f84e1e4 → Codex 3BV2 'PARTIAL' (§3-6 면제 충돌 = CXV2-B01 로 추적) → v2.1 511cb21ae → Codex 3BV21 C1 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV2-B01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-SUPP-RES-3BV2-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a5b9e76ca = agy 반입 커밋 4a36a6c8c · 판정 부분 A GO · 부분 B HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "external_id": "V2-B01",
+   "title": "Stage 3B 초안 — C3-08 무응집 규칙을 C3-07 §3-6 마찰 법선 시험에도 적용 · T_3B3 에 §3-6 복원과 §3-5 합격 증거 연결 필요 (리뷰 표기 V2-B01)",
+   "note": "고침 = 511cb21ae (Stage 3B 등록 v2.1) · Codex 3BV21 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV2-A01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-SUPP-RES-3BV2-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a5b9e76ca = agy 반입 커밋 4a36a6c8c · 판정 부분 A GO · 부분 B HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "external_id": "V2-A01",
+   "title": "보강 README 의 695 걸음 · 각도 차 적용 범위 구분 · 순간 점등 지속시간 · 원인 = 가설 한정 · 끝점 반올림 (리뷰 표기 V2-A01)",
+   "note": "고침 = 8c76fe04f (README · V2-A02 정책 함께) · Codex 3BV21 CLOSED",
+   "claimed_fixed_sha": "8c76fe04f",
+   "evidence_tests": [
+    "docs/data/coating_stage3a1_supp_20261210/README.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV2-B02",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-SUPP-RES-3BV2-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a5b9e76ca = agy 반입 커밋 4a36a6c8c · 판정 부분 A GO · 부분 B HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "external_id": "V2-B02",
+   "title": "Stage 3B 초안 단계별 올림 명시 · 걸음 수와 건식 속도 기준 조정 (리뷰 표기 V2-B02)",
+   "note": "고침 = 511cb21ae (Stage 3B 등록 v2.1) · Codex 3BV21 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV2-B03",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-SUPP-RES-3BV2-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a5b9e76ca = agy 반입 커밋 4a36a6c8c · 판정 부분 A GO · 부분 B HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "external_id": "V2-B03",
+   "title": "AM 반력 ↔ 날 반력 구별 · 이탈 에너지 분해 · 부착 개수 시점 · 수렴 실패 분기 시험 고정 (리뷰 표기 V2-B03)",
+   "note": "고침 = 511cb21ae (Stage 3B 등록 v2.1) · Codex 3BV21 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV2-A02",
+   "severity": "P3",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-SUPP-RES-3BV2-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a5b9e76ca = agy 반입 커밋 4a36a6c8c · 판정 부분 A GO · 부분 B HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_supp_res_3bv2_20261210.md",
+   "external_id": "V2-A02",
+   "title": "보강 입력에 장비 별칭 — 보관본 보존 · 공개본 이름 · 환경 필드 비식별화 (리뷰 표기 V2-A02)",
+   "note": "고침 = 511cb21ae (Stage 3B 등록 v2.1 · README 정책 8c76fe04f) · Codex 3BV21 CLOSED",
+   "claimed_fixed_sha": "511cb21ae",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/data/coating_stage3a1_supp_20261210/README.md",
+    "docs/reviews/codex_coat3a1_3bv21_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "9711d3478",
+   "verified_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "verified_scope": "Codex COAT3A1-3BV21-1210 5/5 CLOSED — Stage 3B v2.1 등록 문서 · 보강 README 범위 (구현 · 생산 결과 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "CXV21-N01",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3A1-3BV21-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9711d3478 = agy 반입 커밋 ec4d03b9f · 판정 GO)",
+   "opened_in": "docs/reviews/codex_review_coat3a1_3bv21_20261210.md",
+   "external_id": "(리뷰 표기 없음 · 비차단 표기 정정)",
+   "title": "Stage 3B 초안 4 행 변경 요약의 'G3B0-FAIL = L ∧ NEG ∧ C' 왼쪽을 3B0_PASS 로 통일할 것 (비차단 표기 정정 · 리뷰 표기 없음)",
+   "note": "Codex 판정문 = '비차단 표기 정정 · 새 종결 조건 없음' · 고침 051f96f10 ('3B0_PASS ⇔ L ∧ NEG ∧ C') · 후속 Codex 회차가 이 줄을 따로 대조하지 않음 → claimed_fixed",
+   "claimed_fixed_sha": "051f96f10",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md"
+   ]
+  },
+  {
+   "id": "C3BI-01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-01",
+   "title": "Stage 3B 7 원판 — μ = 0 사선 접근에서 접선 이동 · 구현이 네 각도 가운데 0° · 45° 만 판정 (등록 무접선 이동 미충족) (리뷰 표기 IM-01)",
+   "note": "고침 = 2c8d844e7 (시험 먼저 5fd714313 · 등록 v2.2 e7efa5be6) · Codex COAT3B-IMPL2 CLOSED (IMPL3 · IMPL4 비회귀 유지)",
+   "claimed_fixed_sha": "2c8d844e7",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-04",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-04",
+   "title": "L_c^jn 분자가 DWELL 끝 기준이 아니라 후반부 절점 충격량 누적 · 5 % 동률 경계 (리뷰 표기 IM-04)",
+   "note": "고침 = 2c8d844e7 (시험 먼저 5fd714313 · 등록 v2.2 e7efa5be6) · Codex COAT3B-IMPL2 CLOSED (IMPL3 · IMPL4 비회귀 유지)",
+   "claimed_fixed_sha": "2c8d844e7",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-06",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-06",
+   "title": "3B-1 공개 평가가 3B-0 불합격 (3B0_HOLD) 을 무시하고 기준 한 팔로도 3B1_PASS (리뷰 표기 IM-06)",
+   "note": "고침 = 2c8d844e7 (시험 먼저 5fd714313 · 등록 v2.2 e7efa5be6) · Codex COAT3B-IMPL2 CLOSED (IMPL3 · IMPL4 비회귀 유지)",
+   "claimed_fixed_sha": "2c8d844e7",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-08",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-08",
+   "title": "§3-5 블록 내부 공동 검출 한계 (4 방향 검사) (리뷰 표기 IM-08)",
+   "note": "고침 = 2c8d844e7 (시험 먼저 5fd714313 · 등록 v2.2 e7efa5be6) · Codex COAT3B-IMPL2 CLOSED (IMPL3 · IMPL4 비회귀 유지)",
+   "claimed_fixed_sha": "2c8d844e7",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-09",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-09",
+   "title": "코드 묶음 · 반환 tar 에 별칭 문자열 · 소유자 이름 필드 · 미등록 역할 기록 (리뷰 표기 IM-09)",
+   "note": "고침 = 2c8d844e7 (시험 먼저 5fd714313 · 등록 v2.2 e7efa5be6) · Codex COAT3B-IMPL2 CLOSED (IMPL3 · IMPL4 비회귀 유지)",
+   "claimed_fixed_sha": "2c8d844e7",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-11",
+   "severity": "P3",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-11",
+   "title": "요청서 최대 간격 수치 정정 (기본 인장 최대 0.502585786 h → 0.5026 h) (리뷰 표기 IM-11)",
+   "note": "고침 = Stage 3B 등록 v2.2 e7efa5be6 · Codex COAT3B-IMPL2 CLOSED (IMPL3 C6 비회귀 확인)",
+   "claimed_fixed_sha": "e7efa5be6",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3b_impl2_evidence_20261210"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "f2eeeeb37",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl2_20261210.md",
+   "verified_scope": "Codex COAT3B-IMPL2-1210 R7 'CLOSED' (6/11) — Stage 3B 구현 · 실행 블록 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD · 실제 물리 결과 [미확인]",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-02",
+   "title": "영수증 검증 — COMPLETE 팔의 steps_done 만 1 로 바꿔도 재개 SKIP-VERIFIED · 공개 평가 3B0_PASS · 이탈 장부 변조 통과 (리뷰 표기 IM-02)",
+   "note": "2c8d844e7 → IMPL2 OPEN → e767c2cc5 · 450333ba8 (v2.3 · v2.3.1) → IMPL3 OPEN (같은 걸음 오시각 · 문자열 속도) → 516566395 (시험 먼저 d026425b6 · v2.3.2 · 상별 시각 허용폭 1e-9 · 엄격 JSON 숫자형) → IMPL4 F1 CLOSED",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-03",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-03",
+   "title": "에너지 장부 분모가 등록 max(|W_b|, E_scale) 대신 절댓값 합 · 3A 위임 경로 · 실패 시 게시 (리뷰 표기 IM-03)",
+   "note": "2c8d844e7 → IMPL2 OPEN → 450333ba8 → IMPL3 OPEN (3B-1 선결 평가 예외에서 과거 합격 잔존) → 516566395 → IMPL4 F3 CLOSED (원자 HOLD 교체 · 전원 손실 내구성은 시험 안 함)",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-05",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-05",
+   "title": "건식 측정 · 대기열 rc · 묶음 복사 세 경로에서 실제 상태와 성공 표지가 다름 (리뷰 표기 IM-05)",
+   "note": "2c8d844e7 → IMPL2 OPEN → 450333ba8 → IMPL3 OPEN (모순 요약 반출) → 516566395 → IMPL4 F2 CLOSED",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-07",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-07",
+   "title": "3B-1 점착 — 점착 전달력을 0 으로 둔 반례도 활성 시험 통과 · 점착 일 항등식 검증 공백 (리뷰 표기 IM-07)",
+   "note": "2c8d844e7 → IMPL2 OPEN → 450333ba8 (v2.2 등록식 복원 · IM07-Q1 증명) → IMPL3 OPEN (1저자 재비준 대기) → 1저자 12-11 IM07-Q1 재비준 (벡터 사다리꼴) · 516566395 (v2.3.2) → IMPL4 F4 CLOSED (세 수준 절대오차 감소까지만 수용) · 보조 설명 정정 2 건 = C3BI4-D01 · D02",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI-10",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL-1210 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 14f431807 = agy 반입 커밋 e9af66d22 · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl_20261210.md",
+   "external_id": "IM-10",
+   "title": "꼬리 표본을 만든 뒤 이탈 격리 (마지막 걸음 이탈 원판 기여 잔존 가능) · 최소 AM 반력이 일부 구간만 절점별 (리뷰 표기 IM-10)",
+   "note": "2c8d844e7 → IMPL2 OPEN (비차단) → e767c2cc5 · 450333ba8 → IMPL3 C4 CLOSED (비소거 원시 최솟값 · 이탈 선격리 · 미관측 7 원판)",
+   "claimed_fixed_sha": "450333ba8",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl3_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "a4dfd9cc4",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl3_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL3-1211 C4 'CLOSED' — Stage 3B 구현 범위 · 이 회차 3B-0 · 3B-1 전체 HOLD",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI3-N01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL3-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a4dfd9cc4 = agy 반입 커밋 a4bb6793d · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl3_20261211.md",
+   "external_id": "I3-N01",
+   "title": "에너지 장부 종합 최대치가 두 성분보다 큰 방향을 검사하지 않음 — 두 성분이 허용폭 안이면 종합값만 키워도 합격 (리뷰 표기 I3-N01)",
+   "note": "고침 = 516566395 (시험 먼저 d026425b6) · Codex COAT3B-IMPL4 F5 CLOSED",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI3-N02",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL3-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 a4dfd9cc4 = agy 반입 커밋 a4bb6793d · 판정 3B-0 본 발사 HOLD · 3B-1 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl3_20261211.md",
+   "external_id": "I3-N02",
+   "title": "판독 때 대표 최솟값 ↔ 원시 최솟값 중복 키 일치 검사 없음 (리뷰 표기 I3-N02)",
+   "note": "고침 = 516566395 (시험 먼저 d026425b6) · Codex COAT3B-IMPL4 F5 CLOSED",
+   "claimed_fixed_sha": "516566395",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b.py",
+    "docs/reviews/codex_coat3b_impl4_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "b6fde32b0",
+   "verified_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "verified_scope": "Codex COAT3B-IMPL4-1211 'CLOSED' — 3B-0 본 발사 준비 · 3B-1 구현 준비 범위 GO (실제 발사 = 1저자 승인 · DFT 알림 · 현장 자원 · 신규 생산 결과 · C3-11 실물 환산 · 2 차 수렴 일반성 [미확인])",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI4-D01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL4-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 b6fde32b0 = agy 반입 커밋 1266f6414 · 판정 3B-0 본 발사 준비 GO · 3B-1 구현 준비 GO)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "external_id": "I4-D01",
+   "title": "Stage 3B 등록 v2.3.2 174 행의 곡률 항 수치는 좌끝점 방식 — 두 사다리꼴 차이로 고치거나 수치를 빼고 법선 회전만 적을 것 (리뷰 표기 I4-D01)",
+   "note": "v2.3.2 원문은 0 바이트 보존 (승인 18 파일 핀) · 정정 = Stage 3B-0 r2 등록 초안 v3.0 에 병기 (df1774862) · Codex COAT3B0-RES-R2 확인",
+   "claimed_fixed_sha": "df1774862",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_res_r2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "adae50c4d",
+   "verified_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "verified_scope": "Codex COAT3B0-RES-R2-1213 R5 '6/6 정정 일치' — 문서 정정 범위 (v2.3.2 원문은 승인 핀 보존 · 구식 좌끝점 비단조 결론 유지)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3BI4-D02",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B-IMPL4-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 b6fde32b0 = agy 반입 커밋 1266f6414 · 판정 3B-0 본 발사 준비 GO · 3B-1 구현 준비 GO)",
+   "opened_in": "docs/reviews/codex_review_coat3b_impl4_20261211.md",
+   "external_id": "I4-D02",
+   "title": "177 행 다섯 성분 합의 부호 — 명시한 100·(ref − W_v22)/ref 부호대로면 양수 수열 · 음수 수열은 100·(W_v22/ref − 1) (리뷰 표기 I4-D02)",
+   "note": "v2.3.2 원문은 0 바이트 보존 · 정정 = r2 등록 초안 v3.0 병기 (df1774862) · Codex COAT3B0-RES-R2 확인",
+   "claimed_fixed_sha": "df1774862",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_res_r2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "adae50c4d",
+   "verified_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "verified_scope": "Codex COAT3B0-RES-R2-1213 R5 '6/6 정정 일치' — 문서 정정 범위 (v2.3.2 원문은 승인 핀 보존 · 구식 좌끝점 비단조 결론 유지)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-01",
+   "title": "Wave 1F 봉인 README §1 표 14–15 행의 문턱이 사전등록 §3-1 과 다름 (등록 < 0.01 · < 5 % 를 < 0.02 · < 10 % 로 적음) (리뷰 표기 W1F-01)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-02",
+   "title": "README §3-4 93 행 '8 MPa 이상 상승은 모두 래치 직후' 결론이 ⑧번 팔 원시 trace 와 충돌 (래치 전 상승 있음) (리뷰 표기 W1F-02)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-03",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-03",
+   "title": "수평 위상 하나에서 잰 차이를 편향 완전 제거로 일반화 · 바닥 기준 서술 (리뷰 표기 W1F-03)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-04",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-04",
+   "title": "'모든 짝 ≤ 3.00 %' 에 등록 비교쌍 한정 누락 · KE 부등식 표기 (리뷰 표기 W1F-04)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-05",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-05",
+   "title": "사전등록 §5-2 보고 전용 항목 일부 (강체 대리 피복 · 계면 · 피복 16 위상 CV · 등가반경 분포) 가 봉인본에 없음 (리뷰 표기 W1F-05)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-06",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-06",
+   "title": "반환 트리 공개 위생 — 장비 별칭이 파일 본문 · 파일명에 남음 (리뷰 표기 W1F-06)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1FR-07",
+   "severity": "P3",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1F-RES-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 cff43050d = agy 반입 커밋 b1da94906 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1f_res_20261211.md",
+   "external_id": "W1F-07",
+   "title": "README 링크 대상 · 외부 매니페스트 용량 주석 정정 (리뷰 표기 W1F-07)",
+   "note": "고침 = 8b55b5e66 (보고 정정 · SHA256SUMS 갱신 · 원자료 · 관문 무변경) · Codex W1F-RES2 CLOSED",
+   "claimed_fixed_sha": "8b55b5e66",
+   "evidence_tests": [
+    "docs/data/suyoung_3d_wave1f_20261211/README.md",
+    "docs/reviews/codex_w1f_res2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "c15561a75",
+   "verified_in": "docs/reviews/codex_review_w1f_res2_20261211.md",
+   "verified_scope": "Codex W1F-RES2-1211 7/7 CLOSED — Wave 1F 봉인 보고 정정 범위 (원자료 · 관문 무변경 · 정정된 봉인 확인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-01",
+   "title": "Wave 1G 등록 — 16 FV 모두 수렴 · 원점 한 곳만 비관통인 입력에서 동결 집계 SCIENTIFIC_HOLD · 기하평균 null 인데 등록식 abs_diff == 0.0 계산 불가 (판정표 미정) (리뷰 표기 W1G-01)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-03",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-03",
+   "title": "G0 역할 결속 — 기존 집계의 EXACT 가 8c s101 소유라 행 선택에 따라 처분이 바뀜 (리뷰 표기 W1G-03)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-04",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-04",
+   "title": "C1R 정밀도 — 생산자가 τ² 4 자리 · φ_SE 5 자리로 저장해 저장 정밀도에서 EXACT 가 됨 (리뷰 표기 W1G-04)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-05",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-05",
+   "title": "실패 시 CPU 분해 — 등록 경로 두 증분만으로 10c 상태 복셀 효과 부호가 정해지지 않음 (리뷰 표기 W1G-05)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-06",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-06",
+   "title": "GPU 예산 표기 · 배정 장치 대신 첫 행을 읽는 조회 (리뷰 표기 W1G-06)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-07",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-07",
+   "title": "종료 · 반복 한계 — max_load_steps 는 상한일 뿐 · FV 여유 표시 한정 (리뷰 표기 W1G-07)",
+   "note": "고침 = Wave 1G 등록 v2.1 bde11f7b6 · Codex W1G-PREREG2 CLOSED",
+   "claimed_fixed_sha": "bde11f7b6",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg2_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "ae6e927ba",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg2_20261211.md",
+   "verified_scope": "Codex W1G-PREREG2-1211 'CLOSED' — Wave 1G 사전등록 문서 범위 (구현 착수는 W1G-02 종결 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GP-02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-PREREG-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 aa715f702 = agy 반입 커밋 03c4e263f · 판정 구현 착수 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_prereg_20261211.md",
+   "external_id": "W1G-02",
+   "title": "12c 후처리 Co-Area 동시 배열 메모리 · 배열 할당 전 거부 규약 부재 (리뷰 표기 W1G-02)",
+   "note": "v2.1 bde11f7b6 = 부분 (PREREG2 '부분 OPEN') → v2.2 2c99c1fe5 (유한 주소 공간 잔여량 빼기) → Codex W1G-PREREG3 CLOSED",
+   "claimed_fixed_sha": "2c99c1fe5",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md",
+    "docs/reviews/codex_w1g_prereg3_evidence_20261211"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "2a6b8243a",
+   "verified_in": "docs/reviews/codex_review_w1g_prereg3_20261211.md",
+   "verified_scope": "Codex W1G-PREREG3-1211 'CLOSED' — 사전등록 문서 범위 · 시험 우선 구현 착수 GO (GPU 발사 = 별도 승인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-02",
+   "title": "Wave 1G 평가기 T4 — CLI 에 주는 G0 Φ 만 바꿔 같은 증빙으로 GO · 다음 단계 자격이 열림 (리뷰 표기 W1GT-02)",
+   "note": "고침 = f13845bda (시험 먼저 94051ee2f) · Codex W1G-TOOLS2 CLOSED (TOOLS3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "f13845bda",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "feecaf33d",
+   "verified_in": "docs/reviews/codex_review_w1g_tools2_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS2-1213 'CLOSED' — 평가기 · 자원 검사 · 실행 블록 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-04",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-04",
+   "title": "자원 검사 T3 — Stage 1 NPZ 경로의 RAM 하한 미적용 · 유한 cgroup 사용량 누락 시 호스트 값으로 통과 (리뷰 표기 W1GT-04)",
+   "note": "고침 = f13845bda (시험 먼저 94051ee2f) · Codex W1G-TOOLS2 CLOSED (TOOLS3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "f13845bda",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "feecaf33d",
+   "verified_in": "docs/reviews/codex_review_w1g_tools2_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS2-1213 'CLOSED' — 평가기 · 자원 검사 · 실행 블록 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-05",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-05",
+   "title": "자원 검사 · 실행 블록 T6 — 배정 GPU 가 아닌 첫 행 가용량을 읽어 생산자 초기화 인자가 어긋남 (리뷰 표기 W1GT-05)",
+   "note": "고침 = f13845bda (시험 먼저 94051ee2f) · Codex W1G-TOOLS2 CLOSED (TOOLS3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "f13845bda",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "feecaf33d",
+   "verified_in": "docs/reviews/codex_review_w1g_tools2_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS2-1213 'CLOSED' — 평가기 · 자원 검사 · 실행 블록 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-06",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-06",
+   "title": "CPU 분해 T5 — 두 물리 창이 다른 비교 (16/16 ↔ 0/16) 에서도 분해 rc = 0 (리뷰 표기 W1GT-06)",
+   "note": "고침 = f13845bda (시험 먼저 94051ee2f) · Codex W1G-TOOLS2 CLOSED (TOOLS3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "f13845bda",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "feecaf33d",
+   "verified_in": "docs/reviews/codex_review_w1g_tools2_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS2-1213 'CLOSED' — 평가기 · 자원 검사 · 실행 블록 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-01",
+   "title": "평가기 T2 / T4 — 12c 요약만 바꿔 10 % 동률 경계를 GO 로 넘김 · 16 원점 · 상대잔차 공존 GO (리뷰 표기 W1GT-01)",
+   "note": "f13845bda → TOOLS2 OPEN (비균일 16 행 10 % 동률) → 7a901d1b1 (시험 먼저 09721ffac · 정확 유리수 곱 비교) → Codex W1G-TOOLS3 D1 CLOSED",
+   "claimed_fixed_sha": "7a901d1b1",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "docs/reviews/codex_w1g_tools3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "0a2f6c369",
+   "verified_in": "docs/reviews/codex_review_w1g_tools3_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS3-1213 'CLOSED' — 평가기 동결 GO 범위 (실행 블록은 이 회차 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-03",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-03",
+   "title": "평가기 T2 — 필드 누락 · 손상 NPZ 에서 rc = 1 예외로 끝나 기존 GO 파일이 남음 (리뷰 표기 W1GT-03)",
+   "note": "f13845bda → TOOLS2 OPEN (직렬화 실패로 GO 잔존 · 필수 NPZ 항목 누락 허용) → 7a901d1b1 (비유한 거부 · 원자 덮어쓰기 · NPZ 필수 필드) → Codex W1G-TOOLS3 D2 CLOSED",
+   "claimed_fixed_sha": "7a901d1b1",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "docs/reviews/codex_w1g_tools3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "0a2f6c369",
+   "verified_in": "docs/reviews/codex_review_w1g_tools3_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS3-1213 'CLOSED' — 평가기 동결 GO 범위 (실행 블록은 이 회차 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-07",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-07",
+   "title": "실행 블록 T7 — 자식 생산자 실패 (rc = 23 · 산출물 0) 에도 .done · STAGE_DONE · 배치 rc = 0 · 부분 상태 구분 없는 bundle (리뷰 표기 W1GT-07)",
+   "note": "f13845bda → TOOLS2 OPEN (완료 뒤 손상 · 부분 상태) → 7a901d1b1 → TOOLS3 OPEN (두 단계 합본에서 손상 팔을 포함한 완료 반환) → 98b3a94d1 → TOOLS4 OPEN (재개 뒤 엄격 반환에 검증 밖 구 영수증 포함) → d209d8483 (시험 먼저 795c8a5b6 · 격리 제외) → Codex W1G-TOOLS5 F1 CLOSED",
+   "claimed_fixed_sha": "d209d8483",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools5_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "13beb792b",
+   "verified_in": "docs/reviews/codex_review_w1g_tools5_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS5-1213 'CLOSED' — 평가기 · 비식별 실행 블록 동결 범위 (GPU 발사 = 별도 승인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT-08",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS-1211 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 64345b290 = agy 반입 커밋 95f6bb10c · 판정 도구 · 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools_20261211.md",
+   "external_id": "W1GT-08",
+   "title": "실행 블록 T7 — Stage 1 판정문 인자만 빼면 Stage 2 모의 제출 (자격 판정문이 필수 입력 아님) (리뷰 표기 W1GT-08)",
+   "note": "f13845bda → TOOLS2 OPEN (2 시드 AND 와 상충하는 판정문 수용) → 7a901d1b1 → TOOLS3 OPEN (같은 시드 복제본) → 98b3a94d1 → TOOLS4 OPEN → d209d8483 (중복 키 · seed_tag) → Codex W1G-TOOLS5 F2 CLOSED",
+   "claimed_fixed_sha": "d209d8483",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools5_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "13beb792b",
+   "verified_in": "docs/reviews/codex_review_w1g_tools5_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS5-1213 'CLOSED' — 평가기 · 비식별 실행 블록 동결 범위 (GPU 발사 = 별도 승인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT2-N01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS2-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 feecaf33d = agy 반입 커밋 58cf52129 · 판정 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools2_20261213.md",
+   "external_id": "T2-N01",
+   "title": "조건부 CPU 분해 — 12c 상판만 NaN 이면 10c 창으로 계산해 rc = 0 · 공개 명령은 직렬화 ValueError 로 이전 진단이 남음 (리뷰 표기 T2-N01)",
+   "note": "고침 = 7a901d1b1 (시험 먼저 09721ffac) · Codex W1G-TOOLS3 D5 CLOSED",
+   "claimed_fixed_sha": "7a901d1b1",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g.py",
+    "docs/reviews/codex_w1g_tools3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "0a2f6c369",
+   "verified_in": "docs/reviews/codex_review_w1g_tools3_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS3-1213 'CLOSED' — 평가기 동결 GO 범위 (실행 블록은 이 회차 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "W1GT4-N01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (W1G-TOOLS4-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 b3cd1948c = agy 반입 커밋 14a68fc14 · 판정 실행 블록 동결 HOLD)",
+   "opened_in": "docs/reviews/codex_review_w1g_tools4_20261213.md",
+   "external_id": "T4-N01",
+   "title": "실행 블록 — 범위 필드 셋 (z_alignment_tested · contact_area_gated · auto_rerun_on_recontact) 누락을 기본값 False 로 읽어 모의 제출 (리뷰 표기 T4-N01)",
+   "note": "고침 = d209d8483 (시험 먼저 795c8a5b6 · 명시 범위 필드 필수) · Codex W1G-TOOLS5 F2 CLOSED",
+   "claimed_fixed_sha": "d209d8483",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1g_block.py",
+    "docs/reviews/codex_w1g_tools5_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "13beb792b",
+   "verified_in": "docs/reviews/codex_review_w1g_tools5_20261213.md",
+   "verified_scope": "Codex W1G-TOOLS5-1213 'CLOSED' — 평가기 · 비식별 실행 블록 동결 범위 (GPU 발사 = 별도 승인)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0R-A01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-RES-R2-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 adae50c4d = agy 반입 커밋 a2894c4ad · 판정 부분 A 봉인 GO · 부분 B v3.0 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "external_id": "A-01",
+   "title": "봉인 3B-0 README §3 · r2 초안 §0 의 'DWELL 종료 전 날 · AM 양쪽 이탈' 을 7 팔 전체로 일반화 — 한 팔은 DWELL 끝에 AM 접촉이 남고 RELEASE 에 분리 (리뷰 표기 A-01)",
+   "note": "봉인 (11 파일) 은 그대로 · 후속 문서 (r2 등록 v3.1 §0) 에 시점 · 예외 명시 d0a0e81c8 · Codex R2V2 V3 CLOSED (측면 붕괴 인과는 추론)",
+   "claimed_fixed_sha": "d0a0e81c8",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_r2v2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "1f51d0a9b",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2v2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2V2-1213 'CLOSED' — Stage 3B-0 r2 사전등록 v3.1 문서 범위 (r2 구현 · 생산 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0R-B01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-RES-R2-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 adae50c4d = agy 반입 커밋 a2894c4ad · 판정 부분 A 봉인 GO · 부분 B v3.0 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "external_id": "B-01",
+   "title": "r2 초안 §2-3 — 단일 접촉점 (뒤에 같은 반직선 위 두 마디) 을 양의 호 길이로 세어 C 관문 · 탄성 에너지 분모가 바뀜 (리뷰 표기 B-01)",
+   "note": "v3.1 d0a0e81c8 = 단일점 해소 · Codex R2V2 '부분 OPEN' (부동소수점 atan2 로 같은 방향 두 마디를 둘로 셈) → v3.2 4680f5fdd (정수 격자 기약 반직선 키) → Codex R2V3 U1 CLOSED · 합성 경계 반례 (봉인 7 팔 · 12c 진단에서 생겼다는 근거 없음)",
+   "claimed_fixed_sha": "4680f5fdd",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_r2v3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "7baf41284",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2v3_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2V3-1213 U1 'CLOSED' — r2 사전등록 v3.2 문서 범위 · 시험 우선 구현 착수 GO",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0R-B02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-RES-R2-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 adae50c4d = agy 반입 커밋 a2894c4ad · 판정 부분 A 봉인 GO · 부분 B v3.0 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "external_id": "B-02",
+   "title": "r2 초안 §3-1 G3B0-R2-L — '100 % 동일' 과 '1e−15' 문구가 다른 결과를 냄 (실제 동결식 = 상대 1e−12 대조) (리뷰 표기 B-02)",
+   "note": "고침 = v3.1 d0a0e81c8 (상대식 명시 · 동결 _verify_finite_gl 위임) · Codex R2V2 V2 CLOSED (R2V3 유지)",
+   "claimed_fixed_sha": "d0a0e81c8",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_r2v2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "1f51d0a9b",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2v2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2V2-1213 'CLOSED' — Stage 3B-0 r2 사전등록 v3.1 문서 범위 (r2 구현 · 생산 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0R-B03",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-RES-R2-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 adae50c4d = agy 반입 커밋 a2894c4ad · 판정 부분 A 봉인 GO · 부분 B v3.0 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_res_r2_20261213.md",
+   "external_id": "B-03",
+   "title": "r2 초안 §1-3 정적 압착 · 수렴 표현 — 선택부 KE 비 ↔ 전체 KE 비 구분 · 하중 지표 수렴 ≠ 클러스터 준정적 평형 (리뷰 표기 B-03)",
+   "note": "고침 = v3.1 d0a0e81c8 · Codex R2V2 V3 CLOSED · P_bar_W 인쇄 정밀도 권고 (약 2.25 % 또는 산출 정밀도 병기) → R2V3 U2 유지 확인",
+   "claimed_fixed_sha": "d0a0e81c8",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+    "docs/reviews/codex_coat3b0_r2v2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "1f51d0a9b",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2v2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2V2-1213 'CLOSED' — Stage 3B-0 r2 사전등록 v3.1 문서 범위 (r2 구현 · 생산 아님)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-03",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-03",
+   "title": "Stage 3B-0 r2 래퍼 — 핀 읽기 실패 때 이전 PASS 잔존 · 기술 HOLD 뒤에도 3B-1 진입 (리뷰 표기 RI-03)",
+   "note": "고침 = 71462aa50 (시험 먼저 4617281ac) · Codex R2IMPL2 CLOSED (R2IMPL3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "71462aa50",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "fbb64a832",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL2-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 범위 (이 회차 전체 HOLD · 합성 입력 · 오류 주입 재현)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-07",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-07",
+   "title": "입력 자료형 · 유한성 사전 검사 부재 (np.int64 · bool · 문자열 · 복소 반력 수용) · 공개 API 예외 (리뷰 표기 RI-07)",
+   "note": "고침 = 71462aa50 (시험 먼저 4617281ac) · Codex R2IMPL2 CLOSED (R2IMPL3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "71462aa50",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "fbb64a832",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL2-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 범위 (이 회차 전체 HOLD · 합성 입력 · 오류 주입 재현)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-08",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-08",
+   "title": "극소 척도 P_dwell 에서 같은 비율인데 판정이 갈림 (동결 3A 의 극소 차이 0 분모 처리) (리뷰 표기 RI-08)",
+   "note": "고침 = 71462aa50 (시험 먼저 4617281ac) · Codex R2IMPL2 CLOSED (R2IMPL3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "71462aa50",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "fbb64a832",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL2-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 범위 (이 회차 전체 HOLD · 합성 입력 · 오류 주입 재현)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-10",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-10",
+   "title": "bundle 이 검증기 핀을 먼저 확인하지 않아 1 바이트 바뀐 r2 모듈 사본으로 반출 성공 (리뷰 표기 RI-10)",
+   "note": "고침 = 71462aa50 (시험 먼저 4617281ac) · Codex R2IMPL2 CLOSED (R2IMPL3 · 4 · 5 유지)",
+   "claimed_fixed_sha": "71462aa50",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl2_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "fbb64a832",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl2_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL2-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 범위 (이 회차 전체 HOLD · 합성 입력 · 오류 주입 재현)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-04",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-04",
+   "title": "재평가와 다른 보고 수치 (비교 사유 · 팔별 상태 · 창별 하중) 를 완전본으로 반출 (리뷰 표기 RI-04)",
+   "note": "71462aa50 → R2IMPL2 OPEN → cd3d16d68 (시험 먼저 a73117e53 · 1a08b0120) → Codex R2IMPL3 CLOSED",
+   "claimed_fixed_sha": "cd3d16d68",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "35a1e2bad",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl3_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL3-1213 'CLOSED' — 같은 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-05",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-05",
+   "title": "압축 전후 판정 · 해시 목록 미결속 — 압축 안은 HOLD 인데 PASS 반환 · 1 행 체크섬 목록 통과 (리뷰 표기 RI-05)",
+   "note": "71462aa50 → R2IMPL2 OPEN → cd3d16d68 (시험 먼저 a73117e53 · 1a08b0120) → Codex R2IMPL3 CLOSED",
+   "claimed_fixed_sha": "cd3d16d68",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "35a1e2bad",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl3_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL3-1213 'CLOSED' — 같은 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-06",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-06",
+   "title": "최종 반환 파일이 없어도 BUNDLED · verified_complete · rc = 0 (리뷰 표기 RI-06)",
+   "note": "71462aa50 → R2IMPL2 OPEN → cd3d16d68 (시험 먼저 a73117e53 · 1a08b0120) → Codex R2IMPL3 CLOSED",
+   "claimed_fixed_sha": "cd3d16d68",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl3_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "35a1e2bad",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl3_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL3-1213 'CLOSED' — 같은 범위 (이 회차 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-01",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-01",
+   "title": "의무 관측 (꼬리 창 걸음 수 · 원시 최솟값 · 필수 하중 · 꼬리 배열) 이 없는 팔을 캐시 재사용 · PASS · 검증 완료로 반출 (리뷰 표기 RI-01)",
+   "note": "71462aa50 → R2IMPL2 OPEN (음성 대조에 활성 점착 · 분리 공존) → cd3d16d68 → R2IMPL3 OPEN (점착 소산량 두 기록 상충) → c3cc87ba9 (시험 먼저 1419daf7c) → Codex R2IMPL4 CLOSED",
+   "claimed_fixed_sha": "c3cc87ba9",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl4_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "4589170ff",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl4_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL4-1213 'CLOSED' — 같은 범위 (이 회차 RI-02 로 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-09",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-09",
+   "title": "건식 측정 시간 열 · 한도 · 워커 CPU 요청 · 정수 넘침 · 측정 실패 뒤 시작 경계 (리뷰 표기 RI-09)",
+   "note": "71462aa50 → R2IMPL2 OPEN → cd3d16d68 → R2IMPL3 OPEN (미측정 새 폴더 모의 시작) → c3cc87ba9 → Codex R2IMPL4 CLOSED",
+   "claimed_fixed_sha": "c3cc87ba9",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl4_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "4589170ff",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl4_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL4-1213 'CLOSED' — 같은 범위 (이 회차 RI-02 로 전체 HOLD)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3B0I-02",
+   "severity": "P1",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 9aedf3138 = agy 반입 커밋 b74b23922 · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl_20261213.md",
+   "external_id": "RI-02",
+   "title": "물리적으로 양립할 수 없는 진단 (KE 합 · 단계 관측 · 방향 수 · 부호 · 창 하중) 을 PASS 로 게시 (리뷰 표기 RI-02)",
+   "note": "71462aa50 → R2IMPL2 OPEN (가능한 평균 넘는 DWELL 하중) → cd3d16d68 → R2IMPL3 OPEN (PINCH 창 평균 · DWELL 단일 충격 불가능 조합) → c3cc87ba9 → R2IMPL4 OPEN (세 창 인접 부등식 위반 P_bar_W) → 84aca9c83 (시험 먼저 ba6e8a567) → Codex R2IMPL5 F1 CLOSED",
+   "claimed_fixed_sha": "84aca9c83",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl5_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "30e257786",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl5_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL5-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 동결 · 본 발사 준비 GO 범위 (실제 발사 = 1저자 승인 · DFT 알림 · 현장 건식 점검 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "C3RI4-N01",
+   "severity": "P2",
+   "status": "verified",
+   "owner": "claude",
+   "found_by": "Codex 반박 리뷰 (COAT3B0-R2IMPL4-1213 · 실무 = agy 실무 창 · 반박 = Codex 독립 리뷰 창 · 12-13 반입 4589170ff = agy 반입 커밋 ddbf8a43a · 판정 래퍼 · 평가기 HOLD · 실행 블록 HOLD)",
+   "opened_in": "docs/reviews/codex_review_coat3b0_r2impl4_20261213.md",
+   "external_id": "I4-N01",
+   "title": "s3b0_r2_run.sh 건식 표지 검사가 공백을 전부 지워 'O K' · 'O(줄바꿈)K' 를 OK 로 받음 (리뷰 표기 I4-N01)",
+   "note": "고침 = 84aca9c83 (시험 먼저 ba6e8a567 · 바이트 수 3 + 단일 행 OK) · Codex R2IMPL5 F2 CLOSED",
+   "claimed_fixed_sha": "84aca9c83",
+   "evidence_tests": [
+    "scripts/test_coating_mpm_stage3b_r2.py",
+    "docs/reviews/codex_coat3b0_r2impl5_evidence_20261213"
+   ],
+   "verified_by": "codex",
+   "verified_sha": "30e257786",
+   "verified_in": "docs/reviews/codex_review_coat3b0_r2impl5_20261213.md",
+   "verified_scope": "Codex COAT3B0-R2IMPL5-1213 'CLOSED' — r2 래퍼 · 평가기 · 비식별 실행 블록 동결 · 본 발사 준비 GO 범위 (실제 발사 = 1저자 승인 · DFT 알림 · 현장 건식 점검 뒤)",
+   "verification_note": "2026-12-13 반입 (agy 실무 인계 169 커밋 · git am) · Codex 판정문 원문 = verified_in · 상태를 옮겼다"
+  },
+  {
+   "id": "SELF-231",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "agy 실무 창 (12-09 뚜껑 (a′) 단계 1 기록 · 쪽지 20261209-0625 'SELF-231+' 후보) → agy 반박 창 W1F-LRP-1209 (9008e8103) [직접 재현] 확인 — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1f_lidramp_20261209.md",
+   "title": "lidramp_compare.py — ① decide() L206 의 TECH_HOLD 반환 사전에 'next' 키가 없어 main() L387 에서 KeyError (rc = 1 · --out JSON 은 그 전에 완결 저장) ② gate_recorded() L180–184 가 max_rise_mpa 를 허용폭 0 으로 정확 비교해 교차-CPU 1 ULP (0.01 MPa) 차이로 TECH_HOLD",
+   "note": "측정값 · 공식 JSON 무변동 · 사후에 허용폭을 고쳐 TECH_HOLD 를 지우지 않음 (단계 1 보고서 기록 원칙) · 도구 = docs/reviews/suyoung_3d_wave1e_m3_8c_qual_20261208/bcfix_route_ii_20261209/lidramp_compare.py (무변경 · git 이력) · Wave 1F 는 뚜껑 (b) 로 감 (1저자 W1F-Q1 = (A)) · 처분 = 이 도구를 다시 쓸 때 시험 먼저로 'next' 키 · 허용폭 (결과 전 등록) · open"
+  },
+  {
+   "id": "SELF-232",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "claude (12-13 practice_37 반입 위생 검사 · 더한 줄 363,883 줄 훑기)",
+   "opened_in": "docs/collab/claude_to_agy/20261213-2230_intake-practice37-sha-map.md",
+   "title": "동결 시험 scripts/test_coating_mpm_stage3b_r2.py 720 행의 위생 검사 정규식이 금지 목록에 서버 주소 앞 두 자리 (/16 접두) 둘과 호스트 이름 하나를 그대로 적는다 — 공개 리포에 주소 일부가 새로 들어간다 (리포 규칙: 주소 · 포트 · 계정 = 리포 금지 · ibb 기록 §13)",
+   "note": "반입 전 HEAD 에는 두 접두가 없었다 (호스트 이름은 옛 파일에 이미 있음) · 파일은 Codex COAT3B0-R2IMPL5-1213 GO 의 동결 핀 (sha256 df5ba6c5…) 이고 ibb 실행 블록 (내장 MD5 6983d65a…) 안 코드 묶음에도 같은 줄이 있어, 지금 고치면 핀 · 블록 · 리뷰가 어긋난다 · 숫자 · 판정 무영향 · 처리 = 1저자 (권고: 3B-0 r2 회수 · 봉인 뒤 다음 도구 판에서 금지 목록을 리포 밖 설정 또는 해시 대조로 바꿈 · 그 전 push 여부는 1저자) · 이 원장 글에는 접두 숫자를 다시 적지 않는다"
   }
  ]
 }
