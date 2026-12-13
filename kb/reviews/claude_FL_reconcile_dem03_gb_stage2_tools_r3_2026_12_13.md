@@ -7,7 +7,7 @@ letter: FL
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 4/4 반례 스크립트 JSON 100% 재현 일치 · FK/FL/FM 병렬 수정 준비 완료)
+status: R3 수정 완료 · FL+FM 합동 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 7a109d63f / 합본 987bf17d1 · 재확인 프롬프트 FO 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -42,5 +42,10 @@ evidenceScope: multi-source-primary
 | **⑧ 감시기 `VERDICT=gates` 안내 누락 · 기대 입력/6키/빈 `STOPPED` + `--parsable` 잡 ID** (`watch_qe_chain_ibb.sh:31–41,235–249`, §19:509–541) | **P2** | 운영 | **재현됨** (`watcher.json` · `fl_submit.json`: `bad_id`, `qualified_id`, `missing_step_input`, `no_pp_runtime`, `empty_stop`) | 감시기에서 `SHA256SUMS` 기대 입력 집합 + 6키 영수증 + `-e STOPPED.txt` 검사, §19 안내에 `VERDICT=gates` 및 `--parsable` 클러스터명 분리 + 순수 숫자 잡 ID 검증 추가 |
 | **⑨ 공용 재시도 장부 깨진 JSON → 빈 장부 처리** (`gb_rigid_separation.py:1338–1362`) | **P2** | 운영 | **재현됨** (`fl_chain.json`) | 기존 장부 파싱·쓰기 실패 시 즉시 예외 중단(fail-closed) |
 
-## 2. 다음 순서
-- `FK` · `FL` · `FM` 3건 모두 수령·재현 완료 → 병렬 수정 후 4차 재확인(`FN`/`FO`/`FP`) 또는 V1 단독(`FM` 1건 수정) 우선 실행.
+## 2. R3 수정 완료 및 교차 검증 결과 (2026-12-13 · `7a109d63f` · 합본 기준 `987bf17d1`)
+
+- **수정 커밋**: `7a109d63f` (허용 8파일: `gb_rigid_separation.py` `260dbc91…` · `gb_relax_mutations.py` `960f5fd5…` · `run_gb_relax_ibb.sbatch` `dfb2a75d…` · `test_run_gb_relax_ibb.sh` `14e3b136…` · `watch_qe_chain_ibb.sh` `0bafe09c…` · `test_stage2_gbrlx010_block.sh` `7ca2e1ef…` · `test_stage2_gbrlx111_110_block.sh` `71e87683…` · 허브 §19 `3d93c578…`).
+- **원본 보존**: `db/inputs/dem_req03_gb_relax_2026_12_08/*` 무변경 · 1단계 마감 `010` 3/3 바이트 일치(`0338d846` · `d278598d` · `f2b41d1f`) · R0 4/4 `r0-fill` 6/6 바이트 일치 · 가동 중 `402147` 무변경.
+- **자가시험 · 변이**: `gb_rigid_separation` **56/56 · 213/213 · 190/190** · `gb_relax_mutations` **36/36** (신규 FL 변이 **25/25 빨강**) · `test_run_gb_relax_ibb` **159/159** · `watch_qe_chain_ibb` **168/168** · `test_run_gb_sep_ibb` **36/36** · 블록 `r0p` **17(6)** · `010` **33(14)** · `111/110` **46(28)**.
+- **Codex 반례 & FL+FM 합동 검증**: `fl_chain` · `fl_cscan` · `fl_submit` · `fl_watch` · `fl_reader_followup` 결함 전원 차단 · 합본 `987bf17d1` 에서 FM `gb_theta_uma` **289/289** 및 `fm_joint.py` 원문 100% 통과.
+- **다음 순서**: Codex 4차 좁은 재확인 프롬프트 **`FO`** (`kb/reviews/codex_FO_prompt_dem03_gb_stage2_tools_r4_2026_12_13.md`) 병렬 발송.

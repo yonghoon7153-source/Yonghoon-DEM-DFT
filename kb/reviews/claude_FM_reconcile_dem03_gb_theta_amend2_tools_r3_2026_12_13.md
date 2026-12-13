@@ -7,7 +7,7 @@ letter: FM
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 JSON 100% 재현 일치 · V1 단독 1건 수정으로 즉시 GO 가능)
+status: R3 수정 완료 · FL+FM 합동 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 987bf17d1 · 재확인 프롬프트 FP 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -41,5 +41,9 @@ evidenceScope: multi-source-primary
 | **⑧ `done.txt` 한 줄 중복 RC (`RC=0 ... RC=7`) & 실패 시 옛 `v3b_gates.json` 잔존** (`gb_theta_uma.py:2306–2308,2403–2404,3970–3984`) | **P2** | V3b | **재현됨** (`fm_joint.json`: `same_line_two_statuses_rc=0`, `old_pass_still_exists_after_refusal=True`) | `done.txt` 키 유일성 검사 + 실패/미판정 시 기존 판정 JSON 삭제/무효화 |
 | **⑨ V1 에너지 유한·힘 `NaN` 봉인 + `gb_csl_bicrystal.py:1824` 변이 `m37` 구문 오류** | **P2/P3** | V1/도구 | **재현됨** (`loader_cases.json`: `finite_energy_nonfinite_force`) | V1 힘 유한성 검증(또는 명시적 결측 처리) + `m37` 빈 블록 `pass` 보완 및 AST 선검사 |
 
-## 2. 다음 순서
-- `FK` · `FL` · `FM` 3건 모두 수령·재현 완료 → 병렬 수정(특히 `FM` V1 1건 + `FL` §19/판독 + `FK` P0/P1) 착수 후 4차 재확인.
+## 2. R3 수정 완료 및 교차 검증 결과 (2026-12-13 · `987bf17d1`)
+
+- **수정 커밋**: `987bf17d1` (허용 6파일: `gb_csl_bicrystal.py` `0977c51d…` · `gb_theta_uma.py` `d038c58f…` · `relax_uma_d3.py` `dfd06ba8…` · `run_gb_theta_uma_ibb.sbatch` `b1c3b980…` · `test_run_gb_theta_uma_ibb.sh` `e92b8341…` · `watch_gb_theta_uma_ibb.sh` `f0062122…`).
+- **자가시험 · 변이 (FL `7a109d63f` 합본 상태)**: `gb_csl_bicrystal` **142/142** (AST 41/41 · 표적 **4/4 빨강**) · `gb_theta_uma` **289/289** (AST 157/157 · 표적 **43/43 빨강**) · `relax_uma_d3` **57/57** · `test_run_gb_theta_uma_ibb` **121/121 (24/24 빨강)** · `watch_gb_theta_uma_ibb` **119/119 (25/25 빨강)**.
+- **구조 정본 & Codex 반례 재실행**: `counts` CSV 3/3 바이트 일치 · `fj_fresh_planes` 5/5 실제 면 원문 PASS · `fm_loader` (충돌/보조/실패/교체 전부 `rc=2 · 0 evals · seal=false`, 힘 `NaN` `rc=4`) · `fm_sweep` & `fm_sweep_111` (비유한 `ready=false · selected=null · handoff=0`) · `fm_shell` (실제 키 `①`/`②` · 표지 보존) · `fm_joint` 원문 100% 통과(FL `run_gb_relax_ibb.sbatch` 합동 3/3 영수증).
+- **다음 순서**: Codex 4차 좁은 재확인 프롬프트 **`FP`** (`kb/reviews/codex_FP_prompt_dem03_gb_theta_amend2_tools_r4_2026_12_13.md`) 병렬 발송.

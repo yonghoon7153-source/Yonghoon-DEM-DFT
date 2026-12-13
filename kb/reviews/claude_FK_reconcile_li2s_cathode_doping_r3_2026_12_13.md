@@ -7,7 +7,7 @@ letter: FK
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 JSON 100% 재현 일치 · FL/FM 회신 확인 후 수정 착수)
+status: R3 수정 완료 · 교차 검증 통과 2026-12-13 (⚑ agy 정리 · 일요일 Claude 재검 · 커밋 1a3db024c / 합본 987bf17d1 · 재확인 프롬프트 FN 대기)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -45,5 +45,10 @@ evidenceScope: multi-source-primary
 | **⑪ 후속 순위 불완전 응력·문자열 `"false"`·타 후보 G4 면제** (`li2s_screen.py:478–493,2066–2213`) | **P1** | 순위 | **재현됨** (`fk_rank_results.json`) | 유한 6성분/3×3 응력 + 엄격 `bool` (`True`만 허용) + 후보·항목별 면제 범위 및 `results_seen is True` 검증 |
 | **⑫ 변이 하네스 예외 종료 vs 예상 실패 미분리** (`li2s_doping_mutations.py:466–473`) | **P2** | 도구 | **확인됨** (`fk_mut42.json`: 42/42 RED 중 4건 단언 전 예외) | 하네스 요약에 예상 검사 실패 수와 예외 종료 수를 분리 집계 |
 
-## 2. 다음 순서
-- 병렬 발송한 **`FL`** (DEM 03 2단계) · **`FM`** (DEM 03 θ) Codex 회신을 함께 수령한 뒤, 남은 수정 사항을 일괄(또는 사용자 지시 시 즉시) 수정·재검증한다.
+## 2. R3 수정 완료 및 검증 결과 (2026-12-13 · `1a3db024c` · 합본 기준 `987bf17d1`)
+
+- **수정 커밋**: `1a3db024c` (허용 3파일: `li2s_screen.py` `d2e320fa…` · `li2s_doping_mutations.py` `5a50b192…` · `build_neb_inputs.py` `40306eae…`).
+- **원본 보존**: `tools/sei/extract_gap.py` SHA-256 `30d0933be7b29c51cbf29d7baa9d2c61efd233466c6df23e0a72f48d2ef30431` 무변경.
+- **자가시험 · 변이**: `li2s_orbits` **40/40** · `li2s_screen` **132/132** · `dissolution_energy` **34/34** · `build_neb_inputs` **140/140** · `extract_gap` PASS · `b2o3_bo_dft_es` **45/45** · `li2s_doping_mutations --selftest` **19/19** · 표적 FK+FH 변이 **78/78 빨강 (`expected_fail=78 · exception=0`)**.
+- **Codex 반례 재실행**: `fk_qe_probe` **17/17 (`mismatches=[]`)** · `fk_qe_full` 64·36 100% PASS · `fk_seal_extra` · `fk_plan_cli` · `fk_rank` 결함 전원 차단 · `replay_fe` **12/12**.
+- **다음 순서**: Codex 4차 좁은 재확인 프롬프트 **`FN`** (`kb/reviews/codex_FN_prompt_li2s_cathode_doping_r4_2026_12_13.md`) 병렬 발송.
