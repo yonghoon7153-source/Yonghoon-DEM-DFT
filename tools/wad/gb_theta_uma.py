@@ -289,19 +289,55 @@ def _raw_is_finite(R):
     return True
 
 
+def _atomic_write_text(path, write_fn):
+    import tempfile
+    abs_path = os.path.abspath(os.fspath(path))
+    parent_dir = os.path.dirname(abs_path) or "."
+    base = os.path.basename(abs_path)
+    fd, tmp = tempfile.mkstemp(prefix=f".{base}.", suffix=".tmp", dir=parent_dir)
+    fh = None
+    try:
+        fh = os.fdopen(fd, "w", encoding="utf-8")
+        fd = None
+        write_fn(fh)
+        fh.flush()
+        fh.close()
+        fh = None
+        os.replace(tmp, path)
+    except BaseException:
+        if fh is not None:
+            try:
+                fh.close()
+            except OSError:
+                pass
+        elif fd is not None:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+
+
 def _dump(path, obj):
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(obj, fh, ensure_ascii=False, allow_nan=False, default=_json_default)
-    os.replace(tmp, path)
+    _atomic_write_text(
+        path,
+        lambda fh: json.dump(obj, fh, ensure_ascii=False, allow_nan=False, default=_json_default),
+    )
 
 
 def _seal(path, obj):
     """봉인 = JSON 을 쓰고 sha256 을 옆 파일 (<이름>.sha256 · sha256sum 꼴) 에 — 반환 sha256."""
     _dump(path, obj)
     h = _sha(path)
-    with open(path + ".sha256", "w", encoding="utf-8") as fh:
-        fh.write(f"{h}  {os.path.basename(path)}\n")
+    p_str = os.fspath(path)
+    _atomic_write_text(
+        p_str + ".sha256",
+        lambda fh: fh.write(f"{h}  {os.path.basename(p_str)}\n"),
+    )
     return h
 
 
@@ -462,9 +498,14 @@ def make_calc_bound(kind, device, want_ckpt_sha=None):
         w_xform = ev_rec.get("weight_transform")
         if not isinstance(w_xform, str) or not w_xform.strip():
             raise Refuse("UMA 가중치 대조 변환(weight_transform) 기록이 누락되었다 — 결박 불가")
+        wt_parsed, wt_why = U.validate_weight_transform_evidence(ev_rec)
+        if wt_parsed is None:
+            raise Refuse(f"UMA 가중치 대조 변환/개수 불변량 위반 ({wt_why}) — 결박 불가")
         live_ok, live_why = U.verify_calc_active_weights(calc, ev_rec)
         if not live_ok:
             raise Refuse(f"UMA 활성 계산기(calc.predictor) 실시간 파라미터 검증 실패 ({live_why}) — 첫 평가 전 중단")
+        ev_rec["pre_eval_weights_verified"] = True
+        ev_rec["pre_eval_active_model_weights_sha256"] = ev_rec["active_model_weights_sha256"]
         prev = info.get("checkpoint")
         if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
             raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
@@ -647,6 +688,14 @@ def v1_run(src, out, calc_kind="uma", device="cuda", preflight=False, quiet=Fals
     if not all(_is_finite_num(r.get("E_eV")) and _forces_finite(r.get("forces_eV_A")) for r in rows):
         prog.stage("s6", "멈춤")
         raise SlabError("유한하지 않은 에너지 또는 힘 — 봉인하지 않는다")
+    if calc_kind == "uma":
+        ev_post = info.get("loaded_checkpoint_evidence")
+        post_ok, post_why = U.verify_calc_active_weights(calc, ev_post)
+        if not post_ok:
+            prog.stage("s6", "멈춤")
+            raise Refuse(f"UMA 활성 계산기(calc.predictor) 봉인 직전 파라미터·버퍼 재검증 실패 ({post_why}) — 평가 중 가중치 변조 거부")
+        ev_post["pre_seal_weights_verified"] = True
+        ev_post["pre_seal_active_model_weights_sha256"] = ev_post["active_model_weights_sha256"]
     prog.set(done=len(rows))
     prog.stage("s6", "끝")
     rec = {"schema": V1_SCHEMA, "card": CARD, "tool": "tools/wad/gb_theta_uma.py v1-run", "driver_sha256": _sha(os.path.abspath(__file__)),
@@ -682,7 +731,10 @@ def _paths_alias(p1, p2):
     if not p1 or not p2:
         return False
     try:
-        if os.path.realpath(os.fspath(p1)) == os.path.realpath(os.fspath(p2)):
+        s1, s2 = os.fspath(p1), os.fspath(p2)
+        if os.path.normpath(os.path.abspath(s1)) == os.path.normpath(os.path.abspath(s2)):
+            return True
+        if os.path.realpath(s1) == os.path.realpath(s2):
             return True
     except OSError:
         pass
@@ -694,27 +746,80 @@ def _paths_alias(p1, p2):
     return False
 
 
+def _expand_path_chain(p):
+    """Return deduplicated list of lexical path, normalized abspath, intermediate symlink hops, and realpath."""
+    if not p:
+        return []
+    out = []
+    seen = set()
+
+    def _add(x):
+        if x and x not in seen:
+            seen.add(x)
+            out.append(x)
+
+    cur = os.fspath(p)
+    _add(cur)
+    abs_cur = os.path.normpath(os.path.abspath(cur))
+    _add(abs_cur)
+    walk = abs_cur
+    for _ in range(40):
+        if not os.path.islink(walk):
+            break
+        try:
+            target = os.readlink(walk)
+        except OSError:
+            break
+        if not os.path.isabs(target):
+            target = os.path.join(os.path.dirname(walk), target)
+        walk = os.path.normpath(target)
+        _add(walk)
+    try:
+        _add(os.path.realpath(cur))
+    except OSError:
+        pass
+    return out
+
+
+def _as_path_list(val):
+    if val is None:
+        return []
+    if isinstance(val, (str, os.PathLike)):
+        s = os.fspath(val)
+        return [s] if s else []
+    out = []
+    for item in val:
+        if item:
+            s = os.fspath(item)
+            if s:
+                out.append(s)
+    return out
+
+
 def _v1_judge_protected(sealed=None, dft_csv=None, dft_result=None, v1_src=None):
     prot = []
-    if sealed:
-        prot.append(("봉인 파일 (--sealed)", sealed))
-        prot.append(("봉인 옆 파일 (.sha256)", str(sealed) + ".sha256"))
-    if dft_csv:
-        prot.append(("DFT CSV (--dft_csv)", dft_csv))
-    if dft_result:
-        prot.append(("1 단계 결과 (--dft_result)", dft_result))
+    for s_path in _as_path_list(sealed):
+        for sp in _expand_path_chain(s_path):
+            prot.append(("봉인 파일 (--sealed)", sp))
+            prot.append(("봉인 옆 파일 (.sha256)", sp + ".sha256"))
+    for c_path in _as_path_list(dft_csv):
+        for cp_ in _expand_path_chain(c_path):
+            prot.append(("DFT CSV (--dft_csv)", cp_))
+    for r_path in _as_path_list(dft_result):
+        for rp_ in _expand_path_chain(r_path):
+            prot.append(("1 단계 결과 (--dft_result)", rp_))
     seen_dirs = set()
-    for rdir in (v1_src or os.path.join(REPO, V1_SRC_DEFAULT), os.path.join(REPO, V1_SRC_DEFAULT)):
-        if not rdir:
-            continue
-        rp_dir = os.path.realpath(os.fspath(rdir))
-        if rp_dir in seen_dirs:
-            continue
-        seen_dirs.add(rp_dir)
-        prot.append(("1 단계 manifest.json", os.path.join(rdir, "manifest.json")))
-        prot.append(("1 단계 SHA256SUMS", os.path.join(rdir, "SHA256SUMS")))
-        for nm in STAGE1_IN_SHA256:
-            prot.append((f"1 단계 입력 ({nm})", os.path.join(rdir, nm)))
+    dir_cands = _as_path_list(v1_src) + [os.path.join(REPO, V1_SRC_DEFAULT)]
+    for rdir in dir_cands:
+        for d_cand in _expand_path_chain(rdir):
+            key_d = os.path.normpath(os.path.abspath(d_cand))
+            if key_d in seen_dirs:
+                continue
+            seen_dirs.add(key_d)
+            prot.append(("1 단계 manifest.json", os.path.join(d_cand, "manifest.json")))
+            prot.append(("1 단계 SHA256SUMS", os.path.join(d_cand, "SHA256SUMS")))
+            for nm in STAGE1_IN_SHA256:
+                prot.append((f"1 단계 입력 ({nm})", os.path.join(d_cand, nm)))
     return prot
 
 
@@ -727,17 +832,112 @@ def _out_json_collision(out_json, protected):
     return None
 
 
-def _extract_cli_opt(argv, opt_name):
-    found = None
-    for i, tok in enumerate(argv):
-        if tok == opt_name:
-            if i + 1 < len(argv) and not str(argv[i + 1]).startswith("-"):
-                found = argv[i + 1]
-        elif isinstance(tok, str) and tok.startswith(opt_name + "="):
-            v = tok.split("=", 1)[1]
-            if v:
-                found = v
-    return found
+class _OnceAction(argparse.Action):
+    """Single-value CLI option that rejects duplicate occurrences consistently."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        seen = getattr(namespace, "_once_seen", None)
+        if seen is None:
+            seen = set()
+            setattr(namespace, "_once_seen", seen)
+        if self.dest in seen:
+            parser.error(f"옵션 중복 지정 거부: {option_string or self.dest} 는 한 번만 지정할 수 있다")
+        seen.add(self.dest)
+        setattr(namespace, self.dest, values)
+
+
+def _parser_opt_sets(ap):
+    value_opts, flag_opts, multi_opts = set(), set(), set()
+    for act in ap._actions:
+        if not act.option_strings:
+            continue
+        if act.nargs == 0:
+            flag_opts.update(act.option_strings)
+        elif act.nargs in ("*", "+"):
+            multi_opts.update(act.option_strings)
+        else:
+            value_opts.update(act.option_strings)
+    return value_opts, flag_opts, multi_opts
+
+
+def _scan_cli_opts(argv, value_opts, flag_opts, multi_opts):
+    opts = {}
+    positionals = []
+    unknown_opts = []
+    missing_value_opts = []
+    flags_seen = []
+    i = 0
+    n = len(argv)
+    while i < n:
+        tok = str(argv[i])
+        if tok == "--":
+            positionals.extend(str(x) for x in argv[i + 1:])
+            break
+        if tok.startswith("--") or tok == "-h":
+            if "=" in tok:
+                opt, val = tok.split("=", 1)
+                if opt in value_opts:
+                    opts.setdefault(opt, []).append(val)
+                else:
+                    unknown_opts.append(tok)
+            elif tok in value_opts:
+                if i + 1 < n and (not str(argv[i + 1]).startswith("-") or str(argv[i + 1]) == "-"):
+                    opts.setdefault(tok, []).append(str(argv[i + 1]))
+                    i += 1
+                else:
+                    missing_value_opts.append(tok)
+            elif tok in flag_opts:
+                flags_seen.append(tok)
+            elif tok in multi_opts:
+                vals = opts.setdefault(tok, [])
+                while i + 1 < n and not str(argv[i + 1]).startswith("-"):
+                    i += 1
+                    vals.append(str(argv[i]))
+            else:
+                unknown_opts.append(tok)
+        elif tok.startswith("-") and tok != "-":
+            unknown_opts.append(tok)
+        else:
+            positionals.append(tok)
+        i += 1
+    return {
+        "opts": opts,
+        "positionals": positionals,
+        "unknown_opts": unknown_opts,
+        "missing_value_opts": missing_value_opts,
+        "flags_seen": flags_seen,
+    }
+
+
+def _cleanup_v1_judge_on_cli_error(raw_argv, ap):
+    """Identify v1-judge inputs and --json target with the exact same non-abbreviated option table as ArgumentParser.
+    NEVER deletes anything if CLI is ambiguous (unknown/abbreviated flags, unexpected positionals,
+    missing/empty input or output flag values, duplicate --json) or collides with ANY protected path."""
+    value_opts, flag_opts, multi_opts = _parser_opt_sets(ap)
+    scan = _scan_cli_opts(raw_argv, value_opts, flag_opts, multi_opts)
+    if scan["positionals"] != ["v1-judge"]:
+        return False
+    if scan["unknown_opts"]:
+        return False
+    io_opts = {"--sealed", "--dft_csv", "--dft_result", "--v1_src", "--json"}
+    if any(opt in io_opts for opt in scan["missing_value_opts"]):
+        return False
+    if any(any(v == "" for v in scan["opts"].get(opt, [])) for opt in io_opts):
+        return False
+    json_vals = scan["opts"].get("--json", [])
+    if len(json_vals) != 1 or not json_vals[0]:
+        return False
+    j_path = json_vals[0]
+    prot = _v1_judge_protected(
+        sealed=scan["opts"].get("--sealed", []),
+        dft_csv=scan["opts"].get("--dft_csv", []) or [os.path.join(REPO, DFT_CSV_DEFAULT)],
+        dft_result=scan["opts"].get("--dft_result", []) or [os.path.join(REPO, DFT_RESULT_DEFAULT)],
+        v1_src=scan["opts"].get("--v1_src", []) or [os.path.join(REPO, V1_SRC_DEFAULT)],
+    )
+    if _out_json_collision(j_path, prot):
+        return False
+    _clear_stale_out(j_path)
+    return True
 
 
 def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None):
@@ -762,8 +962,12 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
     got = _sha(sealed)
     if got != sha:
         raise Refuse(f"봉인 sha256 불일치 ({got[:16]} ≠ {str(sha)[:16]}) — 판정하지 않는다")
-    side = sealed + ".sha256"
-    if os.path.exists(side):
+    side_cands = []
+    for sp_ in _expand_path_chain(sealed):
+        sc_ = sp_ + ".sha256"
+        if os.path.exists(sc_) and not any(_paths_alias(sc_, prev_) for prev_ in side_cands):
+            side_cands.append(sc_)
+    for side in side_cands:
         side_toks = open(side, encoding="utf-8").read().split()
         if not side_toks or side_toks[0] != got:
             raise Refuse("봉인 옆 파일 (.sha256) 이 비어 있거나 봉인 sha256 과 다르다")
@@ -816,6 +1020,13 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
         w_xform = ev_rec.get("weight_transform")
         if not isinstance(w_xform, str) or not w_xform.strip():
             raise Refuse("V1 봉인 weight_transform 누락 — 거부")
+        wt_parsed, wt_why = U.validate_weight_transform_evidence(ev_rec)
+        if wt_parsed is None:
+            raise Refuse(f"V1 봉인 가중치 대조 변환/개수 불변량 위반 ({wt_why}) — 구형 부분집합·미등록 변환 거부")
+        if ev_rec.get("pre_eval_weights_verified") is not True or ev_rec.get("pre_eval_active_model_weights_sha256") != ckpt_w_sha:
+            raise Refuse("V1 봉인 평가 전 활성 모델 가중치 재검증 증거(pre_eval_weights_verified) 누락 또는 불일치 — 거부")
+        if ev_rec.get("pre_seal_weights_verified") is not True or ev_rec.get("pre_seal_active_model_weights_sha256") != ckpt_w_sha:
+            raise Refuse("V1 봉인 봉인 직전 활성 모델 가중치 재검증 증거(pre_seal_weights_verified) 누락 또는 불일치 — 거부")
         for k_, want_ in (("model", "uma-s-1p1"), ("task", "omat"), ("inference_settings", "default")):
             if calc_rec.get(k_) != want_:
                 raise Refuse(f"V1 봉인 UMA {k_} = {calc_rec.get(k_)!r} ≠ {want_}")
@@ -3075,13 +3286,17 @@ def _selftest():
             class _FakeMutatedCalc:
                 checkpoint_path = ckf
                 predictor = _types.SimpleNamespace(checkpoint_path=ckf, weights=w_arr_bad)
-            def _ev_ok(p_, s_, kind_="torch_load", succ_=1, failed_=0, cw_=None, aw_=None, wm_=True, wc_=1, wx_="state_dict->predictor.weights:single_param(layer.weight)"):
+            def _ev_ok(p_, s_, kind_="torch_load", succ_=1, failed_=0, cw_=None, aw_=None, wm_=True, wc_=1, wx_="state_dict->predictor.weights:single_param(layer.weight)", ck_=None, mk_=0, eb_=None):
                 return {"load_unit": [], "torch_load": [p_] if "torch_load" in str(kind_) else [], "attr": [],
                         "io_ckpt_reads": [p_], "failed_loads": failed_, "successful_loads": succ_,
                         "verified_load_kind": kind_, "verified_read_sha256": s_,
                         "checkpoint_weights_sha256": w_dig_ok if cw_ is None else cw_,
                         "active_model_weights_sha256": w_dig_ok if aw_ is None else aw_,
-                        "weights_match": wm_, "weight_param_count": wc_, "weight_transform": wx_}
+                        "weights_match": wm_, "weight_param_count": wc_,
+                        "checkpoint_weight_key_count": wc_ if ck_ is None else ck_,
+                        "missing_checkpoint_key_count": mk_,
+                        "extra_live_buffer_keys": [] if eb_ is None else list(eb_),
+                        "weight_transform": wx_}
             # 양성 1: 로더가 loaded_checkpoint_path + 소비 바이트 + 가중치↔활성모델 지문 증명으로 실제 연 단일 파일 노출
             U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_paths": [ckf],
                                                                                            "loaded_checkpoint_sha256": ckf_sha, "loaded_checkpoint_evidence": _ev_ok(ckf, ckf_sha),
@@ -3259,7 +3474,11 @@ def _selftest():
         uma_ev_ok = {"load_unit": [], "torch_load": ["~/m/uma-s-1p1.pt"], "attr": ["~/m/uma-s-1p1.pt"], "io_ckpt_reads": ["~/m/uma-s-1p1.pt"],
                      "failed_loads": 0, "successful_loads": 1, "verified_load_kind": "torch_load", "verified_read_sha256": "a" * 64,
                      "checkpoint_weights_sha256": "c" * 64, "active_model_weights_sha256": "c" * 64,
-                     "weights_match": True, "weight_param_count": 1, "weight_transform": "state_dict->predictor.weights:single_param(layer.weight)"}
+                     "weights_match": True, "weight_param_count": 1, "checkpoint_weight_key_count": 1,
+                     "missing_checkpoint_key_count": 0, "extra_live_buffer_keys": [],
+                     "weight_transform": "state_dict->predictor.weights:single_param(layer.weight)",
+                     "pre_eval_weights_verified": True, "pre_eval_active_model_weights_sha256": "c" * 64,
+                     "pre_seal_weights_verified": True, "pre_seal_active_model_weights_sha256": "c" * 64}
         uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
                        "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"},
                        "checkpoint_sha256": "a" * 64, "loaded_checkpoint_sha256": "a" * 64, "loaded_checkpoint_evidence": uma_ev_ok}
@@ -3441,8 +3660,111 @@ def _selftest():
                     rc_mval2 = _se_fs2.code
             ck("N5 FS P1/P2 CLI --sha256 값 누락 + --json==--sealed → 종료 2 · 원본 봉인 보존",
                rc_mval2 == 2 and os.path.isfile(sp_al) and _sha(sp_al) == h_al, rc_mval2)
+            # FV P1-2: 축약형 거부 (allow_abbrev=False) · 중복 옵션 거부 · 모호한 오류 시 원본 보존
+            def _run_cli_rc(argv_list):
+                sys.argv = ["gb_theta_uma.py"] + list(argv_list)
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    try:
+                        return globals()["main"]()
+                    except SystemExit as _se_fv:
+                        return _se_fv.code
+            g_fv = os.path.join(T, "fv_cli_gate.json")
+            v1_judge(sp_al, h_al, cp, rp_, out_json=g_fv, quiet=True)
+            g_fv_sha = _sha(g_fv)
+            rc_ab = _run_cli_rc(["v1-judge", "--seal", sp_al, "--jso", g_fv, "--sha256", h_al, "--dft_csv", cp, "--dft_result", rp_])
+            ck("N5 FV P1-2 축약 옵션 (--seal/--jso) 거부 (allow_abbrev=False · 종료 2)", rc_ab == 2 and os.path.isfile(sp_al) and _sha(sp_al) == h_al, rc_ab)
+            rc_abs = _run_cli_rc(["v1-judge", "--seal", sp_al, "--json", sp_al, "--sha256", "--dft_csv", cp, "--dft_result", rp_])
+            ck("N5 FV P1-2 축약 --seal + --json==--sealed 파싱 오류 → 종료 2 · 원본 봉인 보존", rc_abs == 2 and os.path.isfile(sp_al) and _sha(sp_al) == h_al, rc_abs)
+            rc_abj = _run_cli_rc(["v1-judge", "--sealed", sp_al, "--jso", g_fv, "--sha256", "--dft_csv", cp, "--dft_result", rp_])
+            ck("N5 FV P1-2 축약 --jso 파싱 오류 → 종료 2 · 원본 보존", rc_abj == 2 and os.path.isfile(sp_al) and _sha(sp_al) == h_al, rc_abj)
+            rc_dups = _run_cli_rc(["v1-judge", "--sealed", sp_al, "--sealed", os.path.join(T, "missing_fv.json"), "--json", sp_al, "--sha256", h_al, "--dft_csv", cp, "--dft_result", rp_])
+            ck("N5 FV P1-2 중복 --sealed + --json==첫 원본 → 종료 2 · 원본 봉인 보존", rc_dups == 2 and os.path.isfile(sp_al) and _sha(sp_al) == h_al, rc_dups)
+            g_fv2 = os.path.join(T, "fv_cli_gate2.json")
+            open(g_fv2, "w", encoding="utf-8").write("{}\n")
+            rc_dupj = _run_cli_rc(["v1-judge", "--sealed", sp_al, "--json", g_fv, "--json", g_fv2, "--sha256", h_al, "--dft_csv", cp, "--dft_result", rp_])
+            ck("N5 FV P1-2 중복 --json → 종료 2 · 모호한 출력 둘 다 미삭제",
+               rc_dupj == 2 and os.path.isfile(g_fv) and _sha(g_fv) == g_fv_sha and os.path.isfile(g_fv2), rc_dupj)
         finally:
             sys.argv = old_argv_fs
+        # FV P0-1 & P2: 구형 부분집합 변환 · 미등록 변환 · single_param 개수 2 · pre_eval/pre_seal 누락 거부
+        for fv_tag_, fv_ev_ in (
+            ("legacy_named_params", {**uma_ev_ok, "weight_transform": "state_dict->module.named_parameters:exact(strip=module.,_orig_mod.)_all_named_parameters"}),
+            ("unknown_transform", {**uma_ev_ok, "weight_transform": "not-a-real-transform"}),
+            ("single_count_two", {**uma_ev_ok, "weight_param_count": 2, "checkpoint_weight_key_count": 2}),
+            ("missing_ckpt_cnt", {k_: v_ for k_, v_ in uma_ev_ok.items() if k_ != "checkpoint_weight_key_count"}),
+            ("nonzero_missing_keys", {**uma_ev_ok, "missing_checkpoint_key_count": 1}),
+            ("missing_pre_eval", {k_: v_ for k_, v_ in uma_ev_ok.items() if k_ != "pre_eval_weights_verified"}),
+            ("missing_pre_seal", {k_: v_ for k_, v_ in uma_ev_ok.items() if k_ != "pre_seal_weights_verified"}),
+            ("pre_seal_sha_mismatch", {**uma_ev_ok, "pre_seal_active_model_weights_sha256": "d" * 64}),
+        ):
+            sp_fv = os.path.join(T, f"sealed_fv_{fv_tag_}.json")
+            h_fv = _seal(sp_fv, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": fv_ev_}})
+            ck(f"N5 FV P0-1/P2 v1-judge ({fv_tag_}) → 거부", raises(lambda: v1_judge(sp_fv, h_fv, cp, rp_, quiet=True)))
+        # FV P0-1 양성: full state_dict + live_runtime_buffers 봉인 허용
+        ev_buf_ok = {**uma_ev_ok, "weight_param_count": 2, "checkpoint_weight_key_count": 2,
+                     "extra_live_buffer_keys": ["runtime_buf"],
+                     "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers"}
+        sp_buf = os.path.join(T, "sealed_fv_buf_ok.json")
+        h_buf = _seal(sp_buf, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": ev_buf_ok}})
+        ck("P5 FV P0-1 full state_dict + live_runtime_buffers 봉인 → 통과", v1_judge(sp_buf, h_buf, cp, rp_, quiet=True)["V1_pass"])
+        # FV P1-1: --sealed <gate>.tmp --json <gate>, <gate>.tmp 심볼릭/하드링크, 심볼릭 봉인의 실제 .sha256 보호
+        g_tmp_out = os.path.join(T, "fv_tmp_gate.json")
+        s_tmp_in = g_tmp_out + ".tmp"
+        shutil.copyfile(sp_al, s_tmp_in)
+        shutil.copyfile(sp_al + ".sha256", s_tmp_in + ".sha256")
+        t_tmp = v1_judge(s_tmp_in, h_al, cp, rp_, out_json=g_tmp_out, quiet=True)
+        ck("P5 FV P1-1 --sealed <gate>.tmp --json <gate> → 통과 · 봉인 사본 (<gate>.tmp) 보존",
+           t_tmp["V1_pass"] and os.path.isfile(s_tmp_in) and _sha(s_tmp_in) == h_al)
+        g_lnk_out = os.path.join(T, "fv_lnk_gate.json")
+        lnk_tmp = g_lnk_out + ".tmp"
+        os.symlink(sp_al, lnk_tmp)
+        t_lnk = v1_judge(sp_al, h_al, cp, rp_, out_json=g_lnk_out, quiet=True)
+        ck("P5 FV P1-1 기존 <gate>.tmp 심볼릭 링크 → 원본 봉인 덮어쓰기 없음",
+           t_lnk["V1_pass"] and os.path.isfile(sp_al) and _sha(sp_al) == h_al and os.path.islink(lnk_tmp))
+        alt_sym = os.path.join(T, "fv_alias_seal.json")
+        os.symlink(sp_al, alt_sym)
+        ck("N5 FV P1-1 심볼릭 --sealed 의 실제 옆 파일 (.sha256) 을 --json 으로 지정 → 거부 · 원본 보존",
+           raises(lambda: v1_judge(alt_sym, h_al, cp, rp_, out_json=sp_al + ".sha256", quiet=True))
+           and os.path.isfile(sp_al + ".sha256") and open(sp_al + ".sha256", encoding="utf-8").read().startswith(h_al))
+        # FV P0-1 v1_run 봉인 직전 재검증: 첫 평가 중 활성 모델 파라미터 변조 시 봉인 거부
+        orig_mcb_fv = make_calc_bound
+        orig_sp_fv = U.single_points
+        try:
+            import types as _fv_types
+            fv_w1 = np.asarray([0.0], dtype=np.float32)
+            fv_w2 = np.asarray([3.0], dtype=np.float32)
+            class _FvLateMod:
+                def __init__(self):
+                    self.a = fv_w1.copy()
+                    self.b = fv_w2.copy()
+                def state_dict(self):
+                    return {"head_a.weight": self.a, "head_b.weight": self.b}
+                def named_parameters(self, remove_duplicate=True):
+                    yield "head_a.weight", self.a
+                    yield "head_b.weight", self.b
+            fv_mod = _FvLateMod()
+            fv_calc = _fv_types.SimpleNamespace(predictor=_fv_types.SimpleNamespace(model=fv_mod))
+            fv_dig = U._canonical_weights_digest({"head_a.weight": U._tensor_spec(fv_mod.a), "head_b.weight": U._tensor_spec(fv_mod.b)})
+            fv_info = {**uma_calc_ok, "loaded_checkpoint_evidence": {
+                **uma_ev_ok, "checkpoint_weights_sha256": fv_dig, "active_model_weights_sha256": fv_dig,
+                "pre_eval_weights_verified": True, "pre_eval_active_model_weights_sha256": fv_dig,
+                "weight_param_count": 2, "checkpoint_weight_key_count": 2, "extra_live_buffer_keys": [],
+                "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+            }}
+            fv_info["loaded_checkpoint_evidence"].pop("pre_seal_weights_verified", None)
+            fv_info["loaded_checkpoint_evidence"].pop("pre_seal_active_model_weights_sha256", None)
+            globals()["make_calc_bound"] = lambda kind_, dev_, want_ckpt_sha=None: (fv_calc, fv_info)
+            def _sp_mutate(structs_, calc_, out_, job_id="", quiet=False):
+                calc_.predictor.model.b[:] = calc_.predictor.model.a
+                return [{"E_eV": -10.0, "forces_eV_A": [[0.0, 0.0, 0.0]] * len(s_)} for s_ in structs_]
+            U.single_points = _sp_mutate
+            o_fv_late = os.path.join(T, "fv_v1_late_mut")
+            ck("N4 FV P0-1 v1_run 평가 중 파라미터 변조 → 봉인 직전 재검증 거부 (Refuse · 봉인 없음)",
+               raises(lambda: v1_run(src0, o_fv_late, calc_kind="uma", device="cpu", quiet=True), Refuse)
+               and not os.path.exists(os.path.join(o_fv_late, SEALED_V1)))
+        finally:
+            globals()["make_calc_bound"] = orig_mcb_fv
+            U.single_points = orig_sp_fv
         open(sp_ + ".sha256", "w").write("f" * 64 + "  sealed_syn.json\n")
         ck("N5 옆 파일 .sha256 이 다름 → 거부", raises(lambda: v1_judge(sp_, hs, cp, rp_, quiet=True)))
 
@@ -4450,7 +4772,9 @@ def _selftest():
             fm1_ev = {"load_unit": [], "torch_load": [ckf_fm1], "attr": [ckf_fm1], "io_ckpt_reads": [ckf_fm1],
                       "failed_loads": 0, "successful_loads": 1, "verified_load_kind": "torch_load", "verified_read_sha256": fm1_sha,
                       "checkpoint_weights_sha256": fm1_wdig, "active_model_weights_sha256": fm1_wdig,
-                      "weights_match": True, "weight_param_count": 1, "weight_transform": "state_dict->predictor.weights:single_param(layer.weight)"}
+                      "weights_match": True, "weight_param_count": 1, "checkpoint_weight_key_count": 1,
+                      "missing_checkpoint_key_count": 0, "extra_live_buffer_keys": [],
+                      "weight_transform": "state_dict->predictor.weights:single_param(layer.weight)"}
             U.make_calc = lambda kind, dev, d3, vram_cap_mib=None: (_FmCalcAttr(), {**base_fm, "loaded_checkpoint_conflicts": ["contradict"], "loaded_checkpoint_path": ckf_fm1,
                                                                                     "loaded_checkpoint_sha256": fm1_sha, "loaded_checkpoint_evidence": fm1_ev})
             ck("N3 FM P0-1 로더 충돌 기록 존재 시 계산기 속성이 있어도 즉시 거부", raises(lambda: make_calc_bound("uma", "cpu")))
@@ -4666,27 +4990,27 @@ def _mutants(names=None):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
     ap.add_argument("cmd", nargs="?", choices=("v1-run", "v1-judge", "sweep", "v3b-prepare", "v3b-judge"))
-    ap.add_argument("--src", help="v1-run: 1 단계 원자료 폴더 (NN_*.in · manifest.json · SHA256SUMS)")
-    ap.add_argument("--out", help="v1-run · sweep: 출력 폴더")
+    ap.add_argument("--src", action=_OnceAction, help="v1-run: 1 단계 원자료 폴더 (NN_*.in · manifest.json · SHA256SUMS)")
+    ap.add_argument("--out", action=_OnceAction, help="v1-run · sweep: 출력 폴더")
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--calc", default="uma", choices=("uma", "lj", "emt"), help="lj · emt = 시험용 (봉인에 적힌다 · v1-judge 는 uma 봉인만 판정)")
     ap.add_argument("--preflight", action="store_true", help="입력 점검만 (계산기 안 부름 · 파일 안 씀)")
-    ap.add_argument("--sealed")
-    ap.add_argument("--sha256")
-    ap.add_argument("--dft_csv", default=os.path.join(REPO, DFT_CSV_DEFAULT))
-    ap.add_argument("--dft_result", default=os.path.join(REPO, DFT_RESULT_DEFAULT))
-    ap.add_argument("--v1_src", default=os.path.join(REPO, V1_SRC_DEFAULT), help="v1-judge: 1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in)")
-    ap.add_argument("--json", help="v1-judge: 게이트 표 JSON")
-    ap.add_argument("--candidates")
-    ap.add_argument("--candidates_sha256")
-    ap.add_argument("--bulk_sha256", default=B.COMP1_SHA256, help="sweep · v3b-prepare: 카드 벌크 comp1 V0 sha256 (개정 1 ① · 다르면 종료 8)")
-    ap.add_argument("--sweep", help="v3b-prepare: 봉인 훑기 sweep_111.json (--sha256 = 그 봉인 sha256)")
-    ap.add_argument("--r0_from", help="v3b-prepare: R0 탐침 잡 폴더 (r0_probe.txt · SHA256SUMS) — 끝 줄을 새 폴더 R0.txt 에 옮긴다")
-    ap.add_argument("--dir", help="v3b-judge: V3b 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더 · NN_v3b_*.out)")
-    ap.add_argument("--sweep_sha256", help="v3b-judge: 승인 원본 봉인 sweep sha256 (지정 시 manifest.sweep.sha256 대조)")
-    ap.add_argument("--sums_sha256", help="v3b-judge: 승인 원본 V3b 입력 SHA256SUMS sha256 (지정 시 대조)")
+    ap.add_argument("--sealed", action=_OnceAction)
+    ap.add_argument("--sha256", action=_OnceAction)
+    ap.add_argument("--dft_csv", action=_OnceAction, default=os.path.join(REPO, DFT_CSV_DEFAULT))
+    ap.add_argument("--dft_result", action=_OnceAction, default=os.path.join(REPO, DFT_RESULT_DEFAULT))
+    ap.add_argument("--v1_src", action=_OnceAction, default=os.path.join(REPO, V1_SRC_DEFAULT), help="v1-judge: 1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in)")
+    ap.add_argument("--json", action=_OnceAction, help="v1-judge: 게이트 표 JSON")
+    ap.add_argument("--candidates", action=_OnceAction)
+    ap.add_argument("--candidates_sha256", action=_OnceAction)
+    ap.add_argument("--bulk_sha256", action=_OnceAction, default=B.COMP1_SHA256, help="sweep · v3b-prepare: 카드 벌크 comp1 V0 sha256 (개정 1 ① · 다르면 종료 8)")
+    ap.add_argument("--sweep", action=_OnceAction, help="v3b-prepare: 봉인 훑기 sweep_111.json (--sha256 = 그 봉인 sha256)")
+    ap.add_argument("--r0_from", action=_OnceAction, help="v3b-prepare: R0 탐침 잡 폴더 (r0_probe.txt · SHA256SUMS) — 끝 줄을 새 폴더 R0.txt 에 옮긴다")
+    ap.add_argument("--dir", action=_OnceAction, help="v3b-judge: V3b 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더 · NN_v3b_*.out)")
+    ap.add_argument("--sweep_sha256", action=_OnceAction, help="v3b-judge: 승인 원본 봉인 sweep sha256 (지정 시 manifest.sweep.sha256 대조)")
+    ap.add_argument("--sums_sha256", action=_OnceAction, help="v3b-judge: 승인 원본 V3b 입력 SHA256SUMS sha256 (지정 시 대조)")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--mutants", nargs="*", metavar="접두어")
     raw_argv = sys.argv[1:]
@@ -4694,16 +5018,7 @@ def main():
         a = ap.parse_args()
     except SystemExit as exc:
         if exc.code not in (0, None) and ("v1-judge" in raw_argv):
-            j_path = _extract_cli_opt(raw_argv, "--json")
-            if j_path:
-                prot = _v1_judge_protected(
-                    sealed=_extract_cli_opt(raw_argv, "--sealed"),
-                    dft_csv=_extract_cli_opt(raw_argv, "--dft_csv") or os.path.join(REPO, DFT_CSV_DEFAULT),
-                    dft_result=_extract_cli_opt(raw_argv, "--dft_result") or os.path.join(REPO, DFT_RESULT_DEFAULT),
-                    v1_src=_extract_cli_opt(raw_argv, "--v1_src") or os.path.join(REPO, V1_SRC_DEFAULT),
-                )
-                if not _out_json_collision(j_path, prot):
-                    _clear_stale_out(j_path)
+            _cleanup_v1_judge_on_cli_error(raw_argv, ap)
         raise
     if a.selftest:
         return _selftest()
@@ -4717,9 +5032,7 @@ def main():
             return 0
         if a.cmd == "v1-judge":
             if not (a.sealed and a.sha256):
-                prot = _v1_judge_protected(sealed=a.sealed, dft_csv=a.dft_csv, dft_result=a.dft_result, v1_src=a.v1_src)
-                if not _out_json_collision(a.json, prot):
-                    _clear_stale_out(a.json)
+                _cleanup_v1_judge_on_cli_error(raw_argv, ap)
                 ap.error("v1-judge 에는 --sealed · --sha256 이 필요하다 (sha256 을 open_items · 카드에 먼저 적은 뒤)")
             t = v1_judge(a.sealed, a.sha256, a.dft_csv, a.dft_result, out_json=a.json, v1_src=a.v1_src)
             return 0 if t["V1_pass"] else 1
@@ -4933,6 +5246,14 @@ MUTANTS = (
     ('m172 FS P1 v1_judge 출력 경로(--json) 원본 충돌 차단 끔', '    coll = _out_json_collision(out_json, protected)\n    if coll:', '    coll = None\n    if coll:'),
     ('m173 FS P2 v1_judge 기준 넓이 유한 양수 검사 끔', '    if not _is_finite_num(a_res) or float(a_res) <= 0.0 or abs(float(a_res) - A) > AREA_TOL or abs(float(a_res) - ref_area) > AREA_TOL:', '    if a_res is None or abs(float(a_res) - A) > AREA_TOL:'),
     ('m174 FS P2 main v1-judge 파싱 실패 시 옛 --json 정리 끔', '        if exc.code not in (0, None) and ("v1-judge" in raw_argv):', '        if False:'),
+    ('m175 FV P0-1 v1_run 봉인 직전 활성 모델 재검증 끔', '        post_ok, post_why = U.verify_calc_active_weights(calc, ev_post)', '        post_ok, post_why = True, None'),
+    ('m176 FV P0-1/P2 v1_judge weight_transform 화이트리스트·개수 불변량 검사 끔', '        wt_parsed, wt_why = U.validate_weight_transform_evidence(ev_rec)\n        if wt_parsed is None:\n            raise Refuse(f"V1 봉인 가중치 대조 변환/개수 불변량 위반 ({wt_why}) — 구형 부분집합·미등록 변환 거부")', '        wt_parsed, wt_why = {}, None\n        if False:\n            pass'),
+    ('m177 FV P0-1 v1_judge pre_seal_weights_verified 검사 끔', '        if ev_rec.get("pre_seal_weights_verified") is not True or ev_rec.get("pre_seal_active_model_weights_sha256") != ckpt_w_sha:', '        if False:'),
+    ('m178 FV P0-1 v1_judge pre_eval_weights_verified 검사 끔', '        if ev_rec.get("pre_eval_weights_verified") is not True or ev_rec.get("pre_eval_active_model_weights_sha256") != ckpt_w_sha:', '        if False:'),
+    ('m179 FV P1-1 _atomic_write_text 고유 임시 파일 대신 고정 .tmp 회귀', '    fd, tmp = tempfile.mkstemp(prefix=f".{base}.", suffix=".tmp", dir=parent_dir)', '    tmp = os.fspath(path) + ".tmp"; fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)'),
+    ('m180 FV P1-1 _v1_judge_protected 심볼릭 봉인 실제 옆 파일(.sha256) 보호 끔', '        for sp in _expand_path_chain(s_path):', '        for sp in (s_path,):'),
+    ('m181 FV P1-2 ArgumentParser allow_abbrev=False 끔', '    ap = argparse.ArgumentParser(description=__doc__.split("\\n")[0], allow_abbrev=False)', '    ap = argparse.ArgumentParser(description=__doc__.split("\\n")[0], allow_abbrev=True)'),
+    ('m182 FV P1-2 _OnceAction 중복 옵션 거부 끔', '        if self.dest in seen:\n            parser.error(f"옵션 중복 지정 거부: {option_string or self.dest} 는 한 번만 지정할 수 있다")', '        if False:\n            pass'),
 )
 
 if __name__ == "__main__":

@@ -159,6 +159,20 @@ def preflight(init, sub_el, ads_el, fixed, lateral):
 
 _WEIGHT_STRIP_PREFIXES = ("module.", "_orig_mod.")
 _CKPT_WEIGHT_CONTAINER_KEYS = ("ema_state_dict", "model_state_dict", "state_dict", "model")
+_ALLOWED_CKPT_SNAP_NAMES = frozenset(
+    list(_CKPT_WEIGHT_CONTAINER_KEYS)
+    + [f"{k}.state_dict" for k in _CKPT_WEIGHT_CONTAINER_KEYS]
+    + ["root_state_dict"]
+    + [f"obj.{k}" for k in _CKPT_WEIGHT_CONTAINER_KEYS]
+    + [f"obj.{k}.state_dict" for k in _CKPT_WEIGHT_CONTAINER_KEYS if k != "state_dict"]
+)
+_ALLOWED_STATE_DICT_TARGETS = frozenset(("module.state_dict", "state_dict_attr.state_dict", "weights_dict_attr.state_dict"))
+_ALLOWED_BASE_WEIGHT_RULES = frozenset((
+    "exact(strip=module.,_orig_mod.)",
+    "strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)",
+    "strip_active_prefix(model.)+strip(module.,_orig_mod.)",
+))
+_LIVE_RUNTIME_BUFFERS_SUFFIX = "+live_runtime_buffers"
 
 
 def _norm_weight_key(key, extra_strip=()):
@@ -300,7 +314,8 @@ def _extract_checkpoint_weight_snapshots(res, torch_mod=None):
 
 
 def _extract_active_model_weights(calc, torch_mod=None):
-    """Extract live active model parameters directly from calc (NEVER pre-init unit, NEVER metadata_blob)."""
+    """Extract live active model full state_dict (params + buffers + aliases) directly from calc.
+    NEVER falls back to named_parameters() subset, NEVER uses pre-init unit or metadata_blob."""
     if calc is None:
         return None
     if hasattr(calc, "mixer") and getattr(calc.mixer, "calcs", None):
@@ -322,37 +337,37 @@ def _extract_active_model_weights(calc, torch_mod=None):
             mod_cands.append(m)
     for m in mod_cands:
         sd_fn = getattr(m, "state_dict", None)
-        np_fn = getattr(m, "named_parameters", None)
-        if callable(sd_fn) or callable(np_fn):
-            active_sd = None
-            active_np = None
-            if callable(sd_fn):
-                try:
-                    sd = sd_fn()
-                except Exception:  # noqa: BLE001
-                    sd = None
-                if isinstance(sd, dict):
-                    active_sd = _snapshot_weight_mapping(sd, torch_mod)
-            if callable(np_fn):
-                try:
-                    np_map = dict(np_fn())
-                except Exception:  # noqa: BLE001
-                    np_map = None
-                if isinstance(np_map, dict):
-                    active_np = _snapshot_weight_mapping(np_map, torch_mod)
-            if active_sd or active_np:
-                return {"kind": "module", "state_dict": active_sd, "named_parameters": active_np}
+        if callable(sd_fn):
+            try:
+                sd = sd_fn()
+            except Exception:  # noqa: BLE001
+                sd = None
+            active_sd = _snapshot_weight_mapping(sd, torch_mod) if isinstance(sd, dict) else None
+            if active_sd:
+                param_keys = None
+                np_fn = getattr(m, "named_parameters", None)
+                if callable(np_fn):
+                    try:
+                        try:
+                            np_items = list(np_fn(remove_duplicate=False))
+                        except TypeError:
+                            np_items = list(np_fn())
+                        if all(isinstance(it, (tuple, list)) and len(it) == 2 and isinstance(it[0], str) and it[0] for it in np_items):
+                            param_keys = frozenset(_norm_weight_key(k) for k, _ in np_items)
+                    except Exception:  # noqa: BLE001
+                        param_keys = None
+                return {"kind": "module", "state_dict": active_sd, "param_keys": param_keys}
     holder = pred if pred is not None else calc
     sd_attr = getattr(holder, "state_dict", None)
     if isinstance(sd_attr, dict):
         active_sd = _snapshot_weight_mapping(sd_attr, torch_mod)
         if active_sd:
-            return {"kind": "state_dict_attr", "state_dict": active_sd, "named_parameters": None}
+            return {"kind": "state_dict_attr", "state_dict": active_sd, "param_keys": None}
     w_attr = getattr(holder, "weights", None)
     if isinstance(w_attr, dict):
         active_sd = _snapshot_weight_mapping(w_attr, torch_mod)
         if active_sd:
-            return {"kind": "weights_dict_attr", "state_dict": active_sd, "named_parameters": None}
+            return {"kind": "weights_dict_attr", "state_dict": active_sd, "param_keys": None}
     w_spec = _tensor_spec(w_attr, torch_mod)
     if w_spec is not None and math.prod(w_spec[0]) > 0:
         return {"kind": "single_weights_attr", "single_spec": w_spec}
@@ -366,52 +381,151 @@ def _strip_all_prefix(pmap, pref):
     return out if len(out) == len(pmap) and all(out) else None
 
 
-def _match_exact_maps(cmap, amap):
-    if cmap == amap:
-        return "exact(strip=module.,_orig_mod.)", cmap, amap
-    c2 = _strip_all_prefix(cmap, "model.")
-    if c2 is not None and not any(k.startswith("model.") for k in amap) and c2 == amap:
-        return "strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)", c2, amap
-    a2 = _strip_all_prefix(amap, "model.")
-    if a2 is not None and not any(k.startswith("model.") for k in cmap) and cmap == a2:
-        return "strip_active_prefix(model.)+strip(module.,_orig_mod.)", cmap, a2
-    return None
-
-
-def _match_subset_params(cmap, amap):
-    if not amap:
+def _strip_all_prefix_set(keys, pref):
+    if keys is None:
         return None
-    for xform, cm, am in (
-        ("exact(strip=module.,_orig_mod.)_all_named_parameters", cmap, amap),
-        ("strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)_all_named_parameters", _strip_all_prefix(cmap, "model."), amap),
-        ("strip_active_prefix(model.)+strip(module.,_orig_mod.)_all_named_parameters", cmap, _strip_all_prefix(amap, "model.")),
-    ):
-        if cm is None or am is None:
+    if not keys:
+        return frozenset()
+    if not all(k.startswith(pref) for k in keys):
+        return None
+    out = frozenset(k[len(pref):] for k in keys)
+    return out if len(out) == len(keys) and all(out) else None
+
+
+def _state_dict_alignments(cmap, amap, param_keys=None):
+    yield ("exact(strip=module.,_orig_mod.)", cmap, amap, param_keys)
+    c2 = _strip_all_prefix(cmap, "model.")
+    if c2 is not None and not any(k.startswith("model.") for k in amap):
+        yield ("strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)", c2, amap, param_keys)
+    a2 = _strip_all_prefix(amap, "model.")
+    if a2 is not None and not any(k.startswith("model.") for k in cmap):
+        p2 = _strip_all_prefix_set(param_keys, "model.")
+        yield ("strip_active_prefix(model.)+strip(module.,_orig_mod.)", cmap, a2, p2)
+
+
+def _match_full_state_dict(cmap, amap, param_keys=None, allow_runtime_buffers=False):
+    """Compare EVERY normalized checkpoint key against live active state_dict.
+    Rejects any common-key mismatch or missing checkpoint key immediately.
+    Live-only extra keys are permitted ONLY when allow_runtime_buffers=True AND proven non-parameter buffers."""
+    if not cmap or not amap:
+        return None
+    if not allow_runtime_buffers:
+        for base_rule, cm, am, _ in _state_dict_alignments(cmap, amap, param_keys):
+            if cm is not None and am is not None and cm == am:
+                return base_rule, cm, am, []
+        return None
+    if param_keys is None:
+        return None
+    for base_rule, cm, am, pkeys in _state_dict_alignments(cmap, amap, param_keys):
+        if cm is None or am is None or pkeys is None:
             continue
-        if all(k in cm and cm[k] == v for k, v in am.items()):
-            return xform, {k: cm[k] for k in am}, am
+        if all(k in am and am[k] == v for k, v in cm.items()):
+            extra = sorted(k for k in am if k not in cm)
+            if extra and all(k not in pkeys for k in extra):
+                return base_rule + _LIVE_RUNTIME_BUFFERS_SUFFIX, cm, {k: am[k] for k in cm}, extra
     return None
+
+
+def validate_weight_transform_evidence(ev_rec):
+    """Strict whitelist & transform-to-count invariant validation for loaded_checkpoint_evidence.
+    Rejects unregistered transforms, legacy named_parameters subsets, single_param count!=1,
+    missing checkpoint keys, and undeclared/inconsistent extra_live_buffer_keys."""
+    if not isinstance(ev_rec, dict):
+        return None, "loaded_checkpoint_evidence 누락"
+    xform = ev_rec.get("weight_transform")
+    if not isinstance(xform, str) or not xform or xform != xform.strip():
+        return None, "weight_transform 누락 또는 공백 형식 오류"
+    w_cnt = ev_rec.get("weight_param_count")
+    if isinstance(w_cnt, bool) or not isinstance(w_cnt, int) or w_cnt < 1:
+        return None, f"weight_param_count 오류 ({w_cnt!r})"
+    ckpt_cnt = ev_rec.get("checkpoint_weight_key_count")
+    if isinstance(ckpt_cnt, bool) or not isinstance(ckpt_cnt, int) or ckpt_cnt < 1 or ckpt_cnt != w_cnt:
+        return None, f"checkpoint_weight_key_count ({ckpt_cnt!r}) 누락 또는 weight_param_count ({w_cnt}) 와 불일치"
+    miss_cnt = ev_rec.get("missing_checkpoint_key_count")
+    if isinstance(miss_cnt, bool) or not isinstance(miss_cnt, int) or miss_cnt != 0:
+        return None, f"missing_checkpoint_key_count ({miss_cnt!r}) ≠ 0 — 미입증 누락 키 거부"
+    extra_bufs = ev_rec.get("extra_live_buffer_keys")
+    if (
+        not isinstance(extra_bufs, list)
+        or not all(isinstance(k, str) and k and k == k.strip() for k in extra_bufs)
+        or len(set(extra_bufs)) != len(extra_bufs)
+        or extra_bufs != sorted(extra_bufs)
+    ):
+        return None, "extra_live_buffer_keys 형식 오류 (정렬된 고유 문자열 목록만 허용)"
+    snap_name, sep, rest = xform.partition("->")
+    if not sep or snap_name not in _ALLOWED_CKPT_SNAP_NAMES:
+        return None, f"허용 목록 밖의 체크포인트 스냅샷 출처 ({xform!r})"
+    target, sep2, rule = rest.partition(":")
+    if not sep2:
+        return None, f"weight_transform 구문 오류 ({xform!r})"
+    if target == "predictor.weights":
+        prefix = "single_param("
+        if not (rule.startswith(prefix) and rule.endswith(")")):
+            return None, f"predictor.weights 변환 형식 오류 ({rule!r})"
+        k0 = rule[len(prefix):-1]
+        if not k0 or k0 != k0.strip() or any(ch.isspace() or ch in "()\x00" for ch in k0):
+            return None, f"single_param 키 이름 오류 ({k0!r})"
+        if w_cnt != 1 or ckpt_cnt != 1:
+            return None, f"single_param 변환은 weight_param_count==1 만 허용 ({w_cnt})"
+        if extra_bufs:
+            return None, "single_param 변환에서 extra_live_buffer_keys 는 비어 있어야 한다"
+        return {
+            "mode": "single_param",
+            "snap_name": snap_name,
+            "target": target,
+            "key": k0,
+            "strip_active_model_prefix": False,
+            "allow_extra_live_buffers": False,
+        }, None
+    if target in _ALLOWED_STATE_DICT_TARGETS:
+        allow_extra = rule.endswith(_LIVE_RUNTIME_BUFFERS_SUFFIX)
+        if allow_extra:
+            if target != "module.state_dict":
+                return None, f"+live_runtime_buffers 는 module.state_dict 에서만 허용 ({target!r})"
+            base_rule = rule[:-len(_LIVE_RUNTIME_BUFFERS_SUFFIX)]
+            if not extra_bufs:
+                return None, "+live_runtime_buffers 변환에는 비어 있지 않은 extra_live_buffer_keys 기록이 필수"
+        else:
+            base_rule = rule
+            if extra_bufs:
+                return None, "extra_live_buffer_keys 존재 시 +live_runtime_buffers 변환 기록이 필수"
+        if base_rule not in _ALLOWED_BASE_WEIGHT_RULES:
+            return None, f"허용 목록 밖의 state_dict weight_transform 규칙 ({rule!r})"
+        return {
+            "mode": "state_dict",
+            "snap_name": snap_name,
+            "target": target,
+            "base_rule": base_rule,
+            "strip_active_model_prefix": (base_rule == "strip_active_prefix(model.)+strip(module.,_orig_mod.)"),
+            "allow_extra_live_buffers": allow_extra,
+        }, None
+    return None, f"허용 목록 밖의 weight_transform 대상/부분집합 변환 거부 ({xform!r})"
 
 
 def _match_weights_binding(ckpt_snapshots, active_info):
-    """Compare immutable checkpoint weight snapshots against live active calc model parameters."""
+    """Compare 100% of immutable checkpoint weight snapshot keys against live active calc state_dict."""
     empty = {
         "weights_match": False,
         "checkpoint_weights_sha256": None,
         "active_model_weights_sha256": None,
         "weight_param_count": 0,
+        "checkpoint_weight_key_count": 0,
+        "missing_checkpoint_key_count": 0,
+        "extra_live_buffer_keys": [],
         "weight_transform": None,
     }
     if not ckpt_snapshots or not active_info:
         return empty
     kind = active_info["kind"]
-    for snap_name, cmap in ckpt_snapshots.items():
-        if kind in ("module", "state_dict_attr", "weights_dict_attr"):
-            asd = active_info.get("state_dict")
-            if asd:
-                m = _match_exact_maps(cmap, asd)
+    if kind in ("module", "state_dict_attr", "weights_dict_attr"):
+        asd = active_info.get("state_dict")
+        pkeys = active_info.get("param_keys")
+        if asd:
+            # Pass 1: exact bidirectional full state_dict match across all checkpoint snapshots
+            for snap_name, cmap in ckpt_snapshots.items():
+                m = _match_full_state_dict(cmap, asd, param_keys=pkeys, allow_runtime_buffers=False)
                 if m is not None:
-                    xform, cm, am = m
+                    xform, cm, am, extra_bufs = m
                     c_dig = _canonical_weights_digest(cm)
                     a_dig = _canonical_weights_digest(am)
                     return {
@@ -419,97 +533,127 @@ def _match_weights_binding(ckpt_snapshots, active_info):
                         "checkpoint_weights_sha256": c_dig,
                         "active_model_weights_sha256": a_dig,
                         "weight_param_count": len(am),
+                        "checkpoint_weight_key_count": len(cm),
+                        "missing_checkpoint_key_count": 0,
+                        "extra_live_buffer_keys": list(extra_bufs),
                         "weight_transform": f"{snap_name}->{kind}.state_dict:{xform}",
                     }
-            if kind == "module" and active_info.get("named_parameters"):
-                m = _match_subset_params(cmap, active_info["named_parameters"])
-                if m is not None:
-                    xform, cm, am = m
-                    c_dig = _canonical_weights_digest(cm)
-                    a_dig = _canonical_weights_digest(am)
+            # Pass 2: 100% checkpoint key match + explicit live-model-only non-parameter runtime buffers
+            if kind == "module":
+                for snap_name, cmap in ckpt_snapshots.items():
+                    m = _match_full_state_dict(cmap, asd, param_keys=pkeys, allow_runtime_buffers=True)
+                    if m is not None:
+                        xform, cm, am, extra_bufs = m
+                        c_dig = _canonical_weights_digest(cm)
+                        a_dig = _canonical_weights_digest(am)
+                        return {
+                            "weights_match": c_dig == a_dig,
+                            "checkpoint_weights_sha256": c_dig,
+                            "active_model_weights_sha256": a_dig,
+                            "weight_param_count": len(am),
+                            "checkpoint_weight_key_count": len(cm),
+                            "missing_checkpoint_key_count": 0,
+                            "extra_live_buffer_keys": list(extra_bufs),
+                            "weight_transform": f"{snap_name}->{kind}.state_dict:{xform}",
+                        }
+    elif kind == "single_weights_attr":
+        for snap_name, cmap in ckpt_snapshots.items():
+            if len(cmap) == 1:
+                k0, spec0 = next(iter(cmap.items()))
+                aspec = active_info["single_spec"]
+                c_dig = _canonical_weights_digest({k0: spec0})
+                a_dig = _canonical_weights_digest({k0: aspec})
+                if spec0 == aspec and c_dig == a_dig:
                     return {
-                        "weights_match": c_dig == a_dig,
+                        "weights_match": True,
                         "checkpoint_weights_sha256": c_dig,
                         "active_model_weights_sha256": a_dig,
-                        "weight_param_count": len(am),
-                        "weight_transform": f"{snap_name}->module.named_parameters:{xform}",
+                        "weight_param_count": 1,
+                        "checkpoint_weight_key_count": 1,
+                        "missing_checkpoint_key_count": 0,
+                        "extra_live_buffer_keys": [],
+                        "weight_transform": f"{snap_name}->predictor.weights:single_param({k0})",
                     }
-        elif kind == "single_weights_attr" and len(cmap) == 1:
-            k0, spec0 = next(iter(cmap.items()))
-            aspec = active_info["single_spec"]
-            c_dig = _canonical_weights_digest({k0: spec0})
-            a_dig = _canonical_weights_digest({k0: aspec})
-            if spec0 == aspec and c_dig == a_dig:
-                return {
-                    "weights_match": True,
-                    "checkpoint_weights_sha256": c_dig,
-                    "active_model_weights_sha256": a_dig,
-                    "weight_param_count": 1,
-                    "weight_transform": f"{snap_name}->predictor.weights:single_param({k0})",
-                }
     first_snap = next(iter(ckpt_snapshots.values()))
     c_dig = _canonical_weights_digest(first_snap)
     a_dig = None
+    miss_cnt = len(first_snap)
     if kind in ("module", "state_dict_attr", "weights_dict_attr"):
-        am = active_info.get("state_dict") or active_info.get("named_parameters")
+        am = active_info.get("state_dict")
         if am:
             a_dig = _canonical_weights_digest(am)
+            miss_cnt = min(
+                sum(1 for k in cm if k not in am_)
+                for _, cm, am_, _ in _state_dict_alignments(first_snap, am)
+                if cm is not None and am_ is not None
+            )
     elif kind == "single_weights_attr" and len(first_snap) == 1:
         k0 = next(iter(first_snap))
         a_dig = _canonical_weights_digest({k0: active_info["single_spec"]})
+        miss_cnt = 0
     return {
         "weights_match": False,
         "checkpoint_weights_sha256": c_dig,
         "active_model_weights_sha256": a_dig,
         "weight_param_count": 0,
+        "checkpoint_weight_key_count": len(first_snap),
+        "missing_checkpoint_key_count": miss_cnt,
+        "extra_live_buffer_keys": [],
         "weight_transform": None,
     }
 
 
 def verify_calc_active_weights(calc, ev_rec):
-    """Re-verify live active parameters of calc directly against loaded_checkpoint_evidence before eval #1."""
+    """Re-verify live active state_dict (all checkpoint keys, including buffers & aliases) of calc
+    directly against loaded_checkpoint_evidence (pre-eval and pre-seal)."""
     if not isinstance(ev_rec, dict):
         return False, "loaded_checkpoint_evidence 누락"
     want_sha = ev_rec.get("active_model_weights_sha256")
-    want_cnt = ev_rec.get("weight_param_count")
-    xform = ev_rec.get("weight_transform")
-    if not isinstance(want_sha, str) or len(want_sha) != 64:
+    if not isinstance(want_sha, str) or len(want_sha) != 64 or not all(c in "0123456789abcdef" for c in want_sha):
         return False, "active_model_weights_sha256 누락/형식 오류"
-    if isinstance(want_cnt, bool) or not isinstance(want_cnt, int) or want_cnt < 1:
-        return False, "weight_param_count 오류"
-    if not isinstance(xform, str) or not xform.strip():
-        return False, "weight_transform 누락"
+    parsed, why = validate_weight_transform_evidence(ev_rec)
+    if parsed is None:
+        return False, why
+    want_cnt = ev_rec["weight_param_count"]
     torch_mod = sys.modules.get("torch")
     active_info = _extract_active_model_weights(calc, torch_mod)
     if active_info is None:
         return False, "활성 계산기(calc.predictor)에서 구조화된 모델 파라미터를 추출할 수 없다"
     kind = active_info["kind"]
-    if kind == "single_weights_attr":
-        marker = "->predictor.weights:single_param("
-        if marker not in xform or not xform.endswith(")") or want_cnt != 1:
-            return False, "단일 weights 속성과 weight_transform 형식이 불일치"
-        k0 = xform.split(marker, 1)[1][:-1]
-        if not k0:
-            return False, "single_param 키가 비어 있다"
-        got_sha = _canonical_weights_digest({k0: active_info["single_spec"]})
+    if parsed["mode"] == "single_param":
+        if kind != "single_weights_attr":
+            return False, "single_param 증거와 활성 계산기 모델 형태가 불일치"
+        got_sha = _canonical_weights_digest({parsed["key"]: active_info["single_spec"]})
         if got_sha != want_sha:
             return False, "활성 계산기(calc.predictor.weights) 실시간 파라미터 지문이 봉인 증거와 불일치"
         return True, None
-    if "->module.named_parameters:" in xform:
-        am = active_info.get("named_parameters")
-    else:
-        am = active_info.get("state_dict")
+    if f"{kind}.state_dict" != parsed["target"]:
+        return False, f"활성 계산기 모델 형태({kind}.state_dict) ≠ 증거({parsed['target']})"
+    am = active_info.get("state_dict")
+    pkeys = active_info.get("param_keys")
     if not am:
-        return False, "활성 계산기 모델 state_dict/named_parameters 추출 실패"
-    if "strip_active_prefix(model.)" in xform:
+        return False, "활성 계산기 모델 state_dict 추출 실패"
+    if parsed["strip_active_model_prefix"]:
         am = _strip_all_prefix(am, "model.")
+        pkeys = _strip_all_prefix_set(pkeys, "model.")
         if not am:
             return False, "strip_active_prefix(model.) 변환 실패"
-    if len(am) != want_cnt:
-        return False, f"활성 계산기 파라미터 수({len(am)}) ≠ 증거({want_cnt})"
-    got_sha = _canonical_weights_digest(am)
+    if parsed["allow_extra_live_buffers"]:
+        if pkeys is None:
+            return False, "실행 시 런타임 버퍼 예외 검증용 named_parameters 추출 실패"
+        allowed_extra = set(ev_rec["extra_live_buffer_keys"])
+        if not allowed_extra.issubset(am):
+            return False, "기록된 extra_live_buffer_keys 일부가 활성 state_dict 에 없다"
+        if not allowed_extra.isdisjoint(pkeys):
+            return False, "extra_live_buffer_keys 에 학습 파라미터가 포함되어 거부"
+        verified_am = {k: v for k, v in am.items() if k not in allowed_extra}
+    else:
+        verified_am = am
+    if len(verified_am) != want_cnt:
+        return False, f"활성 계산기 검증 대상 텐서 수({len(verified_am)}) ≠ 증거({want_cnt})"
+    got_sha = _canonical_weights_digest(verified_am)
     if got_sha != want_sha:
-        return False, "활성 계산기 실시간 파라미터 지문이 체크포인트 가중치 지문과 불일치"
+        return False, "활성 계산기 실시간 파라미터·버퍼 지문이 체크포인트 가중치 지문과 불일치"
     return True, None
 
 
@@ -849,6 +993,8 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             and disk_sha is not None
             and weight_proof["weights_match"] is True
             and weight_proof["weight_param_count"] >= 1
+            and weight_proof["checkpoint_weight_key_count"] == weight_proof["weight_param_count"]
+            and weight_proof["missing_checkpoint_key_count"] == 0
         )
         proven = [verified_paths[0]] if ok_proven else []
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
@@ -866,6 +1012,9 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                                                     "active_model_weights_sha256": weight_proof["active_model_weights_sha256"] if ok_proven else None,
                                                     "weights_match": True if ok_proven else False,
                                                     "weight_param_count": weight_proof["weight_param_count"] if ok_proven else 0,
+                                                    "checkpoint_weight_key_count": weight_proof["checkpoint_weight_key_count"] if ok_proven else 0,
+                                                    "missing_checkpoint_key_count": weight_proof["missing_checkpoint_key_count"],
+                                                    "extra_live_buffer_keys": list(weight_proof["extra_live_buffer_keys"]) if ok_proven else [],
                                                     "weight_transform": weight_proof["weight_transform"] if ok_proven else None}})
         if len(proven) == 1:
             c0 = proven[0]
@@ -1639,6 +1788,11 @@ def _selftest():
                                                "module.layer.bias": np.asarray([1.0, 2.0], dtype=np.float32)}}
                 if mode == "obj_ckpt_named_params":
                     return _types.SimpleNamespace(model_state_dict={"model.layer.weight": np.frombuffer(data, dtype=np.uint8).copy()})
+                if mode in ("buffer_control", "stale_buffer", "aliased_parameter", "missing_ckpt_key",
+                            "extra_live_param", "named_params_only_no_state_dict", "active_model_prefix_with_buf"):
+                    arr2 = np.asarray([0.0, 3.0], dtype=np.float32)
+                    k2 = "norm.running_mean" if mode in ("buffer_control", "stale_buffer") else "head_b.weight"
+                    return {"state_dict": {"head_a.weight": arr2[:1].copy(), k2: arr2[1:].copy()}}
                 return {"state_dict": {"layer.weight": np.frombuffer(data, dtype=np.uint8).copy()}}
             mods["torch"].load = _tload
             def _lpu(p_):
@@ -1722,6 +1876,50 @@ def _selftest():
                         def named_parameters(self):
                             return [("layer.weight", w1)]
                     return _types.SimpleNamespace(model=_FakeModBuf(), checkpoint_path=fa)
+                if mode in ("buffer_control", "stale_buffer", "aliased_parameter", "missing_ckpt_key",
+                            "extra_live_param", "named_params_only_no_state_dict", "active_model_prefix_with_buf"):
+                    obj_ = mods["torch"].load(fa)
+                    sd_ = obj_["state_dict"]
+                    k2 = "norm.running_mean" if mode in ("buffer_control", "stale_buffer") else "head_b.weight"
+                    va = sd_["head_a.weight"].copy()
+                    vb = sd_[k2].copy()
+                    if mode == "stale_buffer":
+                        vb[:] = va
+                    elif mode == "aliased_parameter":
+                        vb = va
+                    if mode == "named_params_only_no_state_dict":
+                        class _NoSD:
+                            def named_parameters(self, remove_duplicate=True):
+                                yield "head_a.weight", va
+                                yield k2, vb
+                        return _types.SimpleNamespace(model=_NoSD(), checkpoint_path=fa)
+                    class _FvMod:
+                        def __init__(self):
+                            self.a = va
+                            self.b = vb
+                            self.extra = np.asarray([7.0], dtype=np.float32)
+                        def state_dict(self):
+                            if mode == "missing_ckpt_key":
+                                return {"head_a.weight": self.a}
+                            if mode == "extra_live_param":
+                                return {"head_a.weight": self.a, k2: self.b, "extra_head.weight": self.extra}
+                            if mode == "active_model_prefix_with_buf":
+                                return {"model.head_a.weight": self.a, f"model.{k2}": self.b, "model.runtime_buf": self.extra}
+                            st_ = {"head_a.weight": self.a, k2: self.b}
+                            if mode in ("buffer_control", "stale_buffer"):
+                                st_["runtime_buf"] = np.ones(1, dtype=np.float32)
+                            return st_
+                        def named_parameters(self, remove_duplicate=True):
+                            if mode == "active_model_prefix_with_buf":
+                                yield "model.head_a.weight", self.a
+                                yield f"model.{k2}", self.b
+                                return
+                            yield "head_a.weight", self.a
+                            if mode not in ("buffer_control", "stale_buffer") and (not remove_duplicate or self.a is not self.b):
+                                yield k2, self.b
+                            if mode == "extra_live_param":
+                                yield "extra_head.weight", self.extra
+                    return _types.SimpleNamespace(model=_FvMod(), checkpoint_path=fa)
                 if mode == "aux":
                     mods["torch"].load(fb)
                     return _types.SimpleNamespace(weights=np.frombuffer(open(fa, "rb").read(), dtype=np.uint8).copy())
@@ -1741,7 +1939,8 @@ def _selftest():
                 calc_, inf_ = make_calc("uma", "cpu", "none")
             return calc_, inf_, _sha(fa)
 
-        for ok_m in ("state_dict_weights", "unit_nested_state_dict", "stream_state_dict", "module_ema_state_dict", "obj_ckpt_named_params"):
+        for ok_m in ("state_dict_weights", "unit_nested_state_dict", "stream_state_dict", "module_ema_state_dict",
+                     "obj_ckpt_named_params", "buffer_control", "active_model_prefix_with_buf"):
             calc_ok, inf_ok, sha_a = _probe_uma_loader(ok_m)
             ev_ok = inf_ok["loaded_checkpoint_evidence"]
             v_ok, v_why = verify_calc_active_weights(calc_ok, ev_ok)
@@ -1749,14 +1948,39 @@ def _selftest():
                inf_ok["loaded_checkpoint_conflicts"] == [] and inf_ok["loaded_checkpoint_sha256"] == sha_a
                and ev_ok["successful_loads"] >= 1 and ev_ok["failed_loads"] == 0 and ev_ok["verified_read_sha256"] == sha_a
                and ev_ok["weights_match"] is True and ev_ok["weight_param_count"] >= 1
+               and ev_ok["checkpoint_weight_key_count"] == ev_ok["weight_param_count"]
+               and ev_ok["missing_checkpoint_key_count"] == 0
                and ev_ok["checkpoint_weights_sha256"] == ev_ok["active_model_weights_sha256"]
                and isinstance(ev_ok.get("weight_transform"), str) and v_ok and v_why is None
                and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", (inf_ok, v_why))
+        # FV P0-1: buffer_control 직후 등록 버퍼 인플레이스 변조 시 verify_calc_active_weights 즉시 실패
+        calc_bc, inf_bc, _ = _probe_uma_loader("buffer_control")
+        ev_bc = inf_bc["loaded_checkpoint_evidence"]
+        ck("FV P0-1 buffer_control 전체 체크포인트 키 2건 + runtime_buf 명시",
+           ev_bc["weight_param_count"] == 2 and ev_bc["extra_live_buffer_keys"] == ["runtime_buf"]
+           and ev_bc["weight_transform"].endswith("+live_runtime_buffers"), ev_bc)
+        calc_bc.predictor.model.b[:] = calc_bc.predictor.model.a
+        v_mut_ok, v_mut_why = verify_calc_active_weights(calc_bc, ev_bc)
+        ck("⛔음성 FV P0-1 buffer_control 평가 중 등록 버퍼 변조 → verify_calc_active_weights 실패",
+           (not v_mut_ok) and bool(v_mut_why), (v_mut_ok, v_mut_why))
+        for bad_ev_tag, bad_ev_mod in (
+            ("legacy_named_params", {"weight_transform": "state_dict->module.named_parameters:exact(strip=module.,_orig_mod.)_all_named_parameters", "extra_live_buffer_keys": []}),
+            ("unknown_transform", {"weight_transform": "not-a-real-transform", "extra_live_buffer_keys": []}),
+            ("single_count_two", {"weight_transform": "state_dict->predictor.weights:single_param(layer.weight)", "weight_param_count": 2, "checkpoint_weight_key_count": 2, "extra_live_buffer_keys": []}),
+            ("missing_key_nonzero", {"missing_checkpoint_key_count": 1}),
+            ("ckpt_count_mismatch", {"checkpoint_weight_key_count": 3}),
+            ("extra_buf_missing_flag", {"weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)", "extra_live_buffer_keys": ["runtime_buf"]}),
+            ("flag_missing_extra_buf", {"extra_live_buffer_keys": []}),
+        ):
+            p_res, p_why = validate_weight_transform_evidence({**ev_bc, **bad_ev_mod})
+            ck(f"⛔음성 FV P0-1/P2 validate_weight_transform_evidence ({bad_ev_tag}) 거부",
+               p_res is None and bool(p_why), (p_res, p_why))
         for bad_m in ("contradict", "aux", "failed", "replaced", "failed_fallback_attr", "attr_no_read", "config_only",
                       "wrong_attr_blob", "blob_replace", "raw_bytes_torch", "tracked_raw_io", "cached_unit_no_load",
                       "unit_inner_failed", "unit_inner_config_only", "numeric_task_config", "state_loaded_then_discarded",
                       "same_tensor_shape_stale_copy", "side_payload_not_model", "calculator_replaces_predictor",
-                      "module_one_param_mutated"):
+                      "module_one_param_mutated", "aliased_parameter", "stale_buffer", "missing_ckpt_key",
+                      "extra_live_param", "named_params_only_no_state_dict"):
             _, inf_b, _ = _probe_uma_loader(bad_m)
             ev_b = inf_b["loaded_checkpoint_evidence"]
             ck(f"⛔음성 FS P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None · successful_loads=0 · weights_match=False",
@@ -1768,7 +1992,7 @@ def _selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--model_dir")
     ap.add_argument("--out")
