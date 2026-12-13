@@ -122,6 +122,7 @@ run_queued_runner() {
 echo "ran" >> "$CUR/qran.txt"
 if [ "\$4" = 01_gb_relax.in ] && [ -e "$CUR/change_input" ]; then echo '! midrun changed' >> 02_open_relax.in; fi
 if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
+echo '!    total energy              =      -1.000 Ry'
 echo 'convergence has been achieved'
 echo 'bfgs converged'
 echo 'JOB DONE.'

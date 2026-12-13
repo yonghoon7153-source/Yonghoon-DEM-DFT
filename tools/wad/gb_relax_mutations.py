@@ -200,7 +200,7 @@ M_PY = [
     ("FF P0-1 CSV: eligible 무시하고 기본 W_sep_relax", '    dem_qs = set(di.get("quantities") or ()) if di.get("eligible") is True else set()', '    dem_qs = set(di.get("quantities") or ("W_sep_relax",))'),
     ("FF P0-1 c-scan: 경계 x=±1% 허용 (< → <=)", "    inside = abs(x) < h - 1e-9\n", "    inside = abs(x) <= h + 1e-12\n"),
     ("FF P0-2 힘: 원자 번호 1..N 연속 검사 끄기", "        if [idx for idx, _ in rows] != list(range(1, len(rows) + 1)):\n            continue", "        if False:\n            continue"),
-    ("FF P0-2 힘: 마지막 스텝 대신 앞 스텝 폴백", "        blk_last = fb_last[-1] if fb_last else None\n", "        blk_last = fb[-1] if fb else None\n"),
+    ("FF P0-2 힘: 마지막 스텝 대신 앞 스텝 폴백", "    blk_last = fb_after_fin[-1] if fb_after_fin else (fb_last[-1] if len(fb_last) == 1 else None)\n", "    blk_last = fb[-1] if fb else None\n"),
     ("FF P0-2 Q2: 끝 쌍극자 구간 안 핵 검사 끄기", "    ok = (not inside) and min(to_top, to_bot) >= min_clear - 1e-3", "    ok = min(to_top, to_bot) >= min_clear - 1e-3"),
     ("FF P0-2 Q2: R5 끝 쌍극자 실패 무시", '                r5["pass"] = dc["pass"]\n', '                r5["pass"] = True\n'),
     ("FF P0-3 c-scan: stress out_sha256 대조 끄기", "    if stress_out_sha is not None and (not exp_s_sha or exp_s_sha != stress_out_sha):", "    if False:"),
@@ -222,7 +222,7 @@ M_PY = [
     ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
     ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
     ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
-    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            for p_ in (a.summary_csv, a.json):', '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            for p_ in ():'),
+    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            _safe_unlink_outputs((a.summary_csv, a.json), extra_protected=prot_args)', '            vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)\n        except Exception as e:  # noqa: BLE001\n            _safe_unlink_outputs((), extra_protected=prot_args)'),
     ("FI P0-3 c-scan: 같은 구조 가지(branch_ok) 검사 끄기", "        if ok1 and ok2 and okf and cell_ok and branch_ok:", "        if ok1 and ok2 and okf and cell_ok:"),
     ("FI P0-3 c-scan: PS₄ 결합 그래프 토폴로지 검사 끄기", "        and same_graph and max_d <= CSCAN_BRANCH_MAX_DISP_A", "        and True and max_d <= CSCAN_BRANCH_MAX_DISP_A"),
     ("FI P0-3 c-scan: 최대 원자 변위/RMSD 상한 끄기", "and max_d <= CSCAN_BRANCH_MAX_DISP_A and rmsd_d <= CSCAN_BRANCH_RMSD_A", "and True and True"),
@@ -255,7 +255,7 @@ M_PY = [
     ("FO P0-1 _out_header: 중복 초기 좌표표(n_init_tables == 1) 검사 끄기", '    if al is not None and n_init_tables == 1 and ci >= 0:', '    if al is not None and ci >= 0:'),
     ("FO P0-1 r1_check: 비유한 총에너지(energy_nonfinite) 거부 끄기", '                ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))),', '                ("비유한 총에너지 줄", False),'),
     ("FO P0-2 legacy_proof: 정확한 010_0.25 이름 핀 끄기", '    if mname != LEGACY_010_FACE_NAME:', '    if mname in ("111_0.45", "110_0.47"):'),
-    ("FO P0-2 carried: 구 러너 부모 독립 검증 끄기", '                ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, legacy_proof, pp_sha=pp_sha)', '                ok_c, why_c = True, None'),
+    ("FO P0-2 carried: 구 러너 부모 독립 검증 끄기", '                ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, legacy_proof, pp_sha=pp_sha, man=man)', '                ok_c, why_c = True, None'),
     ("FO P1-1 _check_sums: 필수 파일 집합 누락 검사 끄기", '            for rf in sorted(req - set(seen)):\n                bad.append(f"봉인누락:{rf}")', '            for rf in ():\n                bad.append(f"봉인누락:{rf}")'),
     ("FO P1-2 stress: 부모 입계 이완 끝 구조 대조(parent_geom_ok) 끄기", '    if (cell_ok and parent_geom_ok and exp_rows is not None', '    if (cell_ok and True and exp_rows is not None'),
     ("FO P1-2 c-scan: 부모 c축 변형 입력 대조(parent_input_ok) 끄기", '    info["init_sites_ok"] = bool(out_init_ok and parent_in_ok)', '    info["init_sites_ok"] = bool(out_init_ok)'),
@@ -273,10 +273,27 @@ M_PY = [
     ("FR P1 read_relax: 기형 manifest states 필수 개수 검사 끄기", '    if len(gb_list) != 1 or len(op_list) != 1:', '    if False:'),
     ("FR P1 legacy_carried: carried_outputs_sha256 dict 자료형 검사 끄기", '    co_map = lpr.get("carried_outputs_sha256")\n    if not isinstance(co_map, dict):', '    co_map = lpr.get("carried_outputs_sha256")\n    if False:'),
     ("FR P1 chain.log: 동일 단계 중복 시작(double start) 거부 끄기", '        if len(st_idxs) != 1 or len(en_idxs) != 1:', '        if not st_idxs or not en_idxs:'),
-    ("FR P1 carried 영수증: 부모 STOP 승계단계 검사 끄기", '            if re.search(rf"\\bSTOP\\s+{re.escape(ct)}(?:\\s|$)", cst_first) or not re.search(r"\\bSTOP\\s+[0-9]{2}_\\S+", cst_first):', '            if False:'),
+    ("FR P1 carried 영수증: 부모 STOP 승계단계 검사 끄기", '            ok_st_r, why_st_r = _verify_parent_stopped(c_stop_p, ct, cdir, cman_r, child_man=man)', '            ok_st_r, why_st_r = True, None'),
     ("FR P1 first_scf_from: 부모 오염표지(.tainted) 검사 끄기", '                if ptaints:\n                    fs_why = f"first_scf_from 부모 오염 표지 존재', '                if False:\n                    fs_why = f"first_scf_from 부모 오염 표지 존재'),
     ("FR P2 _parse_probe: 단계 줄 중복 키 거부 끄기", '                if k in kv:\n                    raise ValueError(f"r0_probe.txt 단계 줄에 중복 키', '                if False:\n                    raise ValueError(f"r0_probe.txt 단계 줄에 중복 키'),
     ("FR P2 _parse_probe: 요약 줄(NGPU=) 2개 이상 거부 끄기", '    if len(summaries) > 1:', '    if False:'),
+    # ── FU R6 회귀 변이 ──
+    ("FU P0 parse_relax_out: 첫 SCF 힘(blk_first) 첫 주기 결속 끄기 (전체 첫 힘으로 폴백)", '    blk_first = fb0[0] if len(fb0) == 1 else None\n', '    blk_first = fb[0] if fb else None\n'),
+    ("FU P0 r1_check: BFGS SCF cycles 대응(scf_cycles_ok) 검사 끄기", '            and (r.get("scf_cycles_ok") is False or (calc == "relax" and r.get("post_final_energy_lines", 0) > 0))', '            and False'),
+    ("FU P1-1 read_relax: 좌표 승계 자식 first_scf_from 누락(missing_source) 거부 끄기", '        if needs_fs and not fs:', '        if False:'),
+    ("FU P1-1 read_relax: 재시도 폴더 rerun_provenance(rerun_of 누락) 검사 끄기", '    if isinstance(rr_meta, dict) and rr_meta.get("count", 0) >= 1:', '    if False:'),
+    ("FU P1-1 read_relax: first_scf_from 부모 첫 SCF 완전성 검사 끄기", '                if not (rf_cand.get("first_scf_converged") and "E_first_Ry" in rf_cand and rf_cand.get("first_scf_force_ok")):', '                if False:'),
+    ("FU P1-2 prepare_rerun: 실패 단계 .postcheck 사후검사 필수화 끄기", '            ok_pc, why_pc = _verify_step_postcheck(finished, tag, f0["in"], f0["out"], done_rc=parent_drc)', '            ok_pc, why_pc = True, None'),
+    ("FU P1-2 _load_finished: pseudo_local 권한/해시 검사 끄기", '    ok_pl, why_pl = _check_pseudo_local_dir(d)', '    ok_pl, why_pl = True, None'),
+    ("FU P1-2 read_relax: first_scf_from 실패 단계 .postcheck 검사 끄기", '                        ok_pc_f, why_pc_f = _verify_step_postcheck(', '                        ok_pc_f, why_pc_f = (True, None) if True else _verify_step_postcheck('),
+    ("FU P1-3 _verify_parent_stopped: 다중 줄 충돌 거부 끄기", '    if len(stop_lines) != 1:', '    if len(stop_lines) == 0:'),
+    ("FU P1-3 _verify_parent_stopped: 알 수 없는 후속 단계(later_tags) 거부 끄기", '    if st_tag not in later_tags:', '    if False:'),
+    ("FU P2-2 stress: 부모 gb_in_sha256 누락 허용으로 후퇴", '                if not isinstance(src_in_sha, str) or not re.fullmatch(r"[0-9a-f]{64}", src_in_sha) or sha256_text(gb_in_txt) != src_in_sha:', '                if src_in_sha is not None and sha256_text(gb_in_txt) != src_in_sha:'),
+    ("FU P2-2 c-scan: 표시 입력명(Reading input from) 누락 허용으로 후퇴", '        if not (len(c_inps) == 1 and c_inps[0] in (f"{s[\'tag\']}.in", f"./{s[\'tag\']}.in")):', '        if c_inps and not (len(c_inps) == 1 and c_inps[0] in (f"{s[\'tag\']}.in", f"./{s[\'tag\']}.in")):'),
+    ("FU P2-3 CLI: read --relax --csv 잘못된 조합 시 낡은 CSV/JSON 미삭제", '        if not a.dir or a.csv:\n            _safe_unlink_outputs((a.summary_csv, a.json), extra_protected=prot_args)', '        if not a.dir or a.csv:\n            pass'),
+    ("FU P2-4 r0_fill: 실패 증거(STOPPED.txt) 거부 끄기", '    if os.path.exists(os.path.join(probe_dir, "STOPPED.txt")):', '    if False:'),
+    ("FU P2-4 r0_fill: 실패 종료(done.txt RC!=0) 거부 끄기", '        if pdrc != 0:', '        if False:'),
+    ("FU P2-4 prepare_rerun: 발급 전 부모 R0 게이트 검사 끄기", '    if r0_parent.get("pass") is not True:', '    if False:'),
 ]
 
 M_RUNNER = [
@@ -337,7 +354,7 @@ M_RUNNER = [
     ("이어: 끝난 실패 뒤 다음 단계로", "(옛 실패 · 다시 안 돎)\" >> chain.log; break", "(옛 실패 · 다시 안 돎)\" >> chain.log; continue"),
     ("이어: finished 가 NOT achieved 를 안 봄", 'finished() { grep -aqE "JOB DONE|convergence NOT achieved|maximum', 'finished() { grep -aqE "JOB DONE|maximum'),
     ("이어: 덜 끝난 파일 안 옮김", '    if [ -e "$x" ]; then\n      bk="$x.incomplete_$ts"', '    if false; then\n      bk="$x.incomplete_$ts"'),
-    ("이어: tmp_ 는 안 옮김", 'for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt"; do', 'for x in "$n.out" "$n.err" "$n.receipt"; do'),
+    ("이어: tmp_ 는 안 옮김", 'for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do', 'for x in "$n.out" "$n.err" "$n.receipt" "$n.postcheck"; do'),
     ("gpumem 표지: 줄 번호 0", '시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log', '시작 $n (gpumem 줄 0)" >> chain.log'),
     ("pw.x 끝 코드 무시", 'if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then', 'if ! ok_out "$n.out" "$c"; then'),
     ("R1 무시 (끝 코드만)", 'if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then', "if [ $prc -ne 0 ]; then"),
@@ -385,6 +402,10 @@ M_RUNNER = [
     ("FR P1 러너: pp_mode_ro 8진 쓰기비트(stat) 검사 끄기", """    dir)  printf '%s\\n' "$m" | grep -qxE '([012])?5[0145][0145]' ;;""", '    dir)  true ;;'),
     ("FR P1 러너: pseudo_local.tainted 재개 차단 끄기", 'if [ -e pseudo_local.tainted ]; then', 'if false; then'),
     ("FR P0 러너: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기", '  last_scf_conv_ok "$1" || return 1', '  true'),
+    # ── FU R6 회귀 변이 ──
+    ("FU P2-1 러너: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1'),
+    ("FU P0 러너: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기", '      if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1', '      if (0) exit 1'),
+    ("FU P1-2 러너: 실패 단계 사후 무결성 증명(write_step_postcheck) 기록 끄기", '    write_step_postcheck "$n" "$f" "$rc" || rm -f "$n.postcheck"', '    rm -f "$n.postcheck"'),
 ]
 
 M_WATCH = [
@@ -433,9 +454,9 @@ M_WATCH = [
     ("판정: R0 결과 빼기", '$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE \'s/.*RESULT=([^ ]+).*/\\1/p\' r0_gate.txt)") · 값 · 나머지 게이트는', ' · 값 · 나머지 게이트는'),
     # ── FF P0-4 감시 탐침 일관성 손 변이 ──
     ("FF P0-4 감시: 단계 오류/멈춤 검사 끄기", 'elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then', "elif false; then"),
-    ("FF P0-4 감시: 끝 줄 ≠ 단계 최대 검사 끄기", 'elif ! awk -v p="$per" -v s="$smax" \'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }\'; then', "elif false; then"),
+    ("FF P0-4 감시: 끝 줄 ≠ 단계 최대 검사 끄기", 'elif ! printf \'%s\\n\' "$per" | grep -qxE \'[0-9]+(\\.[0-9]+)?\' || ! awk -v p="$per" -v s="$smax" \'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }\'; then', "elif false; then"),
     ("FF P0-4 감시: 단계 R0_GB 계산식 검사 끄기", 'if (diff > 0.005001) { bads++; next }', "if (0) { bads++; next }"),
-    ("FF P0-4 감시: ITER=0·SMI=0 검사 끄기", 'if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }', "if (0) { bads++; next }"),
+    ("FF P0-4 감시: ITER=0·SMI=0 검사 끄기", 'if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || ldiff > 1e-6 || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }', "if (0) { bads++; next }"),
     # ── FI R2 P1-6 감시 탐침/본계산 손 변이 ──
     ("FI P1-6 감시 탐침: 기대 STEP 집합 대조 끄기", '      elif [ "$step_mismatch" -ne 0 ]; then', "      elif false; then"),
     ("FI P1-6 감시 탐침: STEP NGPU ↔ 끝 줄 NGPU 대조 끄기", '      elif [ -z "$fngpu" ] || [ "${ngbad:-0}" -gt 0 ]; then', "      elif false; then"),
@@ -457,6 +478,10 @@ M_WATCH = [
     ("FR P2 감시 탐침: 요약 줄(NGPU=) 중복 보류 끄기", '      elif [ "$badline" -ne 0 ]; then', '      elif false; then'),
     ("FR P2 감시 탐침: STEP 줄 중복 키 거부 끄기", '      if (kk in v) { dupk = 1; break }', '      if (0) { dupk = 1; break }'),
     ("FR P2 감시 본계산: manifest 기대 단계 집합 대조 끄기", '            elif [ "$man_steps" != "$step_files" ]; then', '            elif false; then'),
+    # ── FU R6 회귀 변이 ──
+    ("FU P2-1 감시: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1'),
+    ("FU P0 감시: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기", '      if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1', '      if (0) exit 1'),
+    ("FU P2-4 감시 탐침: ITER/수치 엄격 정규식 검사 끄기", '    if (v["NGPU"] !~ /^[0-9]+$/ || v["ITER"] !~ /^[0-9]+$/ || v["SMI_MAX_MIB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["EST_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["R0_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["LIMIT_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/) { bads++; next }', '    if (0) { bads++; next }'),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

@@ -193,6 +193,7 @@ if [ "\$4" = 04_open_relax.in ] && [ -e "$CUR/swap_shared_pp" ]; then printf 'dr
 if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/tamper_local_pp" ]; then chmod u+w "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; printf 'drifted local P\n' > "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; fi
 if ! cmp -s "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF" "$T/fakeP"; then echo "\$4" >> "$CUR/pp_drift.txt"; fi
 if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
+echo '!    total energy              =      -1.000 Ry'
 echo 'convergence has been achieved'
 echo 'bfgs converged'
 echo 'JOB DONE.'

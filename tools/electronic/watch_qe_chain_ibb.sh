@@ -23,14 +23,27 @@ set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다 (cut -c 는 바이트)
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" 2>/dev/null | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }   # 줄이 없으면 QE 기본값
-last_scf_conv_ok() {  # $1 출력 — 마지막 이온 단계 SCF 구간 내 수렴 문구 확인 (에너지 앞/뒤 형식 모두 지원 · FR P0)
+last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles 대응 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1)
   awk '
-    BEGIN { ne=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0 }
+    BEGIN { ne=0; n_bad_e=0; n_hdr=0; n_f=0; bfgs_cyc=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0 }
     /Begin final coordinates/ { in_fin=1 }
     in_fin { next }
-    /^[ \t]*![ \t]+total energy[ \t]+=/ {
+    /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/ {
+      if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/)) {
+        s = substr($0, RSTART, RLENGTH)
+        sub(/^bfgs converged in[ \t]+/, "", s)
+        sub(/[ \t]+scf cycles$/, "", s)
+        bfgs_cyc = s + 0
+      }
+      next
+    }
+    /^[ \t]*![ \t]+total energy[ \t]*=/ {
+      if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
       ne++
+      e_in_step = 1
+      f_in_step = 0
+      after_pos = 0
       new_step_after_e = 0
       last_e_conv = (conv_before > 0 ? 1 : 0)
       conv_before = 0
@@ -42,15 +55,42 @@ last_scf_conv_ok() {  # $1 출력 — 마지막 이온 단계 SCF 구간 내 수
       else { conv_before++ }
       next
     }
-    /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS|BFGS Geometry Optimization|Forces acting on atoms|Total force[ \t]*=|Computing stress)/ {
+    /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
+      if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
+      n_hdr++
+      e_in_step = 0
+      f_in_step = 0
+      after_pos = 0
       after_e_open = 0
       conv_before = 0
-      if (ne > 0 && $0 ~ /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS)/) new_step_after_e = 1
+      if (ne > 0) new_step_after_e = 1
+      next
+    }
+    /^[ \t]*Forces acting on atoms/ {
+      n_f++
+      if (!e_in_step || f_in_step) missing_e = 1
+      f_in_step = 1
+      after_e_open = 0
+      conv_before = 0
+      next
+    }
+    /^[ \t]*(ATOMIC_POSITIONS|BFGS Geometry Optimization|Total force[ \t]*=|Computing stress)/ {
+      after_e_open = 0
+      conv_before = 0
+      if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        if ((ne > 0 || n_hdr > 0 || n_f > 0) && !e_in_step) missing_e = 1
+        if (ne > 0) new_step_after_e = 1
+        e_in_step = 0
+        f_in_step = 0
+        after_pos = 1
+      }
       next
     }
     END {
-      if (ne == 0) exit 0
-      if (new_step_after_e || missing_prev) exit 1
+      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1
+      if (n_hdr > 0 && n_hdr != ne) exit 1
+      if (n_f > 0 && n_f != ne) exit 1
+      if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1
       exit !(last_e_conv == 1)
     }
   ' "$1"
@@ -282,8 +322,10 @@ $(awk -v l="$lim" -v ng="$fngpu" '
     res = v["RESULT"]
     if (res == "멈춤" || res == "못읽음") { kbad++; next }
     if (res != "통과" && res != "넘음") { bads++; next }
-    it = v["ITER"] + 0; smi = v["SMI_MAX_MIB"] + 0; est = v["EST_GB"] + 0; r0 = v["R0_GB"] + 0
-    if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }
+    if (v["NGPU"] !~ /^[0-9]+$/ || v["ITER"] !~ /^[0-9]+$/ || v["SMI_MAX_MIB"] !~ /^[0-9]+(\.[0-9]+)?$/ || v["EST_GB"] !~ /^[0-9]+(\.[0-9]+)?$/ || v["R0_GB"] !~ /^[0-9]+(\.[0-9]+)?$/ || v["LIMIT_GB"] !~ /^[0-9]+(\.[0-9]+)?$/) { bads++; next }
+    it = v["ITER"] + 0; smi = v["SMI_MAX_MIB"] + 0; est = v["EST_GB"] + 0; r0 = v["R0_GB"] + 0; lstep = v["LIMIT_GB"] + 0
+    ldiff = lstep - l; if (ldiff < 0) ldiff = -ldiff
+    if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || ldiff > 1e-6 || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }
     x = est + 1.7; y = smi / 1024 + 1.1; calc = (x > y ? x : y)
     diff = r0 - calc; if (diff < 0) diff = -diff
     if (diff > 0.005001) { bads++; next }
@@ -312,7 +354,7 @@ EOF
         j="불일치/보류 (단계 NGPU 와 끝 줄 NGPU 불일치 — R0.txt 에 쓰지 않는다)"
       elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then
         j="불일치/보류 (단계 기록 오류·누락 또는 표본/반복 0 — R0.txt 에 쓰지 않는다)"
-      elif ! awk -v p="$per" -v s="$smax" 'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }'; then
+      elif ! printf '%s\n' "$per" | grep -qxE '[0-9]+(\.[0-9]+)?' || ! awk -v p="$per" -v s="$smax" 'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }'; then
         j="불일치/보류 (끝 줄 ${per} ≠ 단계 최대 ${smax} — R0.txt 에 쓰지 않는다)"
       elif awk -v p="$per" -v l="$lim" 'BEGIN { exit !(p <= l) }'; then
         if [ "${kp:-0}" = "${kt2:-0}" ] && [ "${kover:-0}" -eq 0 ]; then
@@ -476,7 +518,7 @@ selftest() {
   out=$(FAKE_Q="" RUN=$T/N main 1); chk N "02_scf\[미수렴\]"; nchk N "02_scf\[끝\]"; chk N "01_vcrelax\[끝\]"
   # O 입계 이완 사슬 — 01 끝 · 02 (열림 · dipfield · forc_conv_thr 5.0d-4) 진행: 힘 = 마지막 온전한 블록 (성분 기여 줄 · 덜 쓴 블록은 뺀다) · σzz · 쌍극자 · R0 · KIND
   mkdir -p "$T/O"; printf "  calculation = 'relax'\n" > "$T/O/01_gb_relax.in"; printf "  calculation = 'relax'\n  forc_conv_thr = 5.0d-4\n  dipfield    = .true.\n" > "$T/O/02_open_relax.in"
-  printf '     convergence has been achieved in  14 iterations\n     bfgs converged in   3 scf cycles and   2 bfgs steps\n     JOB DONE.\n' > "$T/O/01_gb_relax.out"
+  printf '!    total energy              =   -500.00000000 Ry\n     convergence has been achieved in  14 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/O/01_gb_relax.out"
   local FB='     Forces acting on atoms (cartesian axes, Ry/au):\n\n'
   printf "     number of atoms/cell      =            2\n${FB}     atom    1 type  1   force =     0.00300000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000   -0.00300000\n\n     Total force =     0.004243     Total SCF correction =     0.000001\n     convergence has been achieved in  14 iterations\n!    total energy              =    -500.12345678 Ry\n        Dipole          -0.0030 Ry au,         -0.0076 Debye\n        Dipole field     0.0000 Ry au,\n     electric field correction =      -0.00002000 Ry\n${FB}     atom    1 type  1   force =     0.00097240    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00090000   -0.00099000\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force =     0.05000000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000    0.00000000\n\n     Total force =     0.001200     Total SCF correction =     0.000001\n\n          total   stress  (Ry/bohr**3)                   (kbar)     P=       -0.33\n  -0.00000680   0.00000000   0.00000000         -1.00        0.00        0.00\n   0.00000000  -0.00000680   0.00000000          0.00       -1.00        0.00\n   0.00000000   0.00000000   0.00000068          0.00        0.00        1.00\n\n     number of bfgs steps   =    2\n${FB}     atom    1 type  1   force =     0.90000000    0.00000000    0.00000000\n" > "$T/O/02_open_relax.out"
   echo "NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=23 RESULT=통과 BASIS=시험" > "$T/O/r0_gate.txt"; printf '0, 20000\n' > "$T/O/gpumem.csv"
@@ -695,6 +737,41 @@ RUNTIME_SHA256=%s
      JOB DONE.
 ' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W20 "걸림: 01_gb_relax"; nchk W20 "1/1 ✅"
+  # W21–W23 (음성 FU P2-1 · P0 · P2-4): 에너지 줄 0개 · BFGS SCF cycles 수 불일치 · 탐침 ITER 숫자+문자 혼합 거부
+  printf '     convergence has been achieved in  14 iterations
+     bfgs converged in   1 scf cycles and   0 bfgs steps
+     JOB DONE.
+' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W21 "걸림: 01_gb_relax"; nchk W21 "1/1 ✅"
+  printf '     Self-consistent Calculation
+!    total energy              =   -10.00000000 Ry
+     convergence has been achieved in  14 iterations
+     Forces acting on atoms
+     bfgs converged in   3 scf cycles and   2 bfgs steps
+     JOB DONE.
+' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W22 "걸림: 01_gb_relax"; nchk W22 "1/1 ✅"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4oops R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 비정수ITER"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W23 "→ 불일치/보류"; nchk W23 "이 줄을 R0.txt 에"
+  # W24 (양성 FU P0): BFGS step rejection (4 scf cycles, 2 bfgs steps) → SCF cycles=4 일치로 ok_out 통과
+  printf '!    total energy = -10.0 Ry
+     convergence has been achieved in 10 iterations
+     Forces acting on atoms
+!    total energy = -10.1 Ry
+     convergence has been achieved in 10 iterations
+     Forces acting on atoms
+!    total energy = -10.2 Ry
+     convergence has been achieved in 10 iterations
+     Forces acting on atoms
+!    total energy = -10.3 Ry
+     convergence has been achieved in 10 iterations
+     Forces acting on atoms
+     bfgs converged in   4 scf cycles and   2 bfgs steps
+     JOB DONE.
+' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W24 "걸림: 01_gb_relax"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

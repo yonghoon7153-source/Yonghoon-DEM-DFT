@@ -216,14 +216,27 @@ touch gpumem.csv
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
-last_scf_conv_ok() {  # $1 = 출력 — 마지막 이온 단계 SCF 구간 내 수렴 문구 확인 (에너지 앞/뒤 형식 모두 지원 · FR P0)
+last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles 대응 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1)
   awk '
-    BEGIN { ne=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0 }
+    BEGIN { ne=0; n_bad_e=0; n_hdr=0; n_f=0; bfgs_cyc=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0 }
     /Begin final coordinates/ { in_fin=1 }
     in_fin { next }
-    /^[ \t]*![ \t]+total energy[ \t]+=/ {
+    /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/ {
+      if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/)) {
+        s = substr($0, RSTART, RLENGTH)
+        sub(/^bfgs converged in[ \t]+/, "", s)
+        sub(/[ \t]+scf cycles$/, "", s)
+        bfgs_cyc = s + 0
+      }
+      next
+    }
+    /^[ \t]*![ \t]+total energy[ \t]*=/ {
+      if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
       ne++
+      e_in_step = 1
+      f_in_step = 0
+      after_pos = 0
       new_step_after_e = 0
       last_e_conv = (conv_before > 0 ? 1 : 0)
       conv_before = 0
@@ -235,15 +248,42 @@ last_scf_conv_ok() {  # $1 = 출력 — 마지막 이온 단계 SCF 구간 내 �
       else { conv_before++ }
       next
     }
-    /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS|BFGS Geometry Optimization|Forces acting on atoms|Total force[ \t]*=|Computing stress)/ {
+    /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
+      if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
+      n_hdr++
+      e_in_step = 0
+      f_in_step = 0
+      after_pos = 0
       after_e_open = 0
       conv_before = 0
-      if (ne > 0 && $0 ~ /^[ \t]*(Self-consistent Calculation|ATOMIC_POSITIONS)/) new_step_after_e = 1
+      if (ne > 0) new_step_after_e = 1
+      next
+    }
+    /^[ \t]*Forces acting on atoms/ {
+      n_f++
+      if (!e_in_step || f_in_step) missing_e = 1
+      f_in_step = 1
+      after_e_open = 0
+      conv_before = 0
+      next
+    }
+    /^[ \t]*(ATOMIC_POSITIONS|BFGS Geometry Optimization|Total force[ \t]*=|Computing stress)/ {
+      after_e_open = 0
+      conv_before = 0
+      if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        if ((ne > 0 || n_hdr > 0 || n_f > 0) && !e_in_step) missing_e = 1
+        if (ne > 0) new_step_after_e = 1
+        e_in_step = 0
+        f_in_step = 0
+        after_pos = 1
+      }
       next
     }
     END {
-      if (ne == 0) exit 0
-      if (new_step_after_e || missing_prev) exit 1
+      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1
+      if (n_hdr > 0 && n_hdr != ne) exit 1
+      if (n_f > 0 && n_f != ne) exit 1
+      if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1
       exit !(last_e_conv == 1)
     }
   ' "$1"
@@ -346,6 +386,12 @@ write_step_receipt() {  # $1 = 단계 이름 · $2 = 입력 파일 — 성공 �
   cur_out=$(sha256sum "$n.out" | awk '{print $1}') || return 1
   printf 'STEP=%s\nRC=0\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$cur_in" "$PP_LIST_SHA" "$cur_out" "$RUNTIME_SHA256" > "$tmp" && mv -f "$tmp" "$n.receipt"
 }
+write_step_postcheck() {  # $1 = 단계 이름 · $2 = 입력 파일 · $3 = 실패 rc — 실패 단계 사후 입력·PP 무결성 통과 증명 (FU P1-2)
+  local n=$1 f=$2 frc=$3 cur_in cur_out tmp="$1.postcheck.tmp.$$"
+  cur_in=$(sha256sum "$f" | awk '{print $1}') || return 1
+  cur_out=$(sha256sum "$n.out" | awk '{print $1}') || return 1
+  printf 'STEP=%s\nRC=%s\nPOSTCHECK=ok\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$frc" "$cur_in" "$PP_LIST_SHA" "$cur_out" "$RUNTIME_SHA256" > "$tmp" && mv -f "$tmp" "$n.postcheck"
+}
 T0=$(date +%s); rc=0
 for f in $STEPS; do
   n=${f%.in}; c=$(calc_of "$f")
@@ -367,7 +413,7 @@ for f in $STEPS; do
     fi
   fi
   ts=$(date +%Y%m%d_%H%M%S)
-  for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt"; do
+  for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do
     if [ -e "$x" ]; then
       bk="$x.incomplete_$ts"
       if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then
@@ -396,28 +442,32 @@ for f in $STEPS; do
   }
   echo "[$(date '+%F %T')] 시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
   "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f" > "$n.out" 2> "$n.err"; prc=$?
-  if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then
-    rc=$prc; [ $rc -eq 0 ] && rc=4
-    echo "STOP $n rc=$rc ($(why_bad "$n.out" "$c") — 카드 R1 · 뒤 단계는 안 돌린다)" > STOPPED.txt
-    echo "[$(date '+%F %T')] 멈춤 $n rc=$rc" >> chain.log; break
-  fi
+  # FU P1-2: pw.x 성공·실패(rc≠0 포함) 여부와 무관하게 단계 종료 뒤 입력/PP 사후 검증을 항상 선행한다
   [ "$(sha256sum "$RR/SHA256SUMS" | awk '{print $1}')" = "$SUMS_FILE_SHA" ] &&
     [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&
     sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {
-    echo "TAINTED $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f)" > "$n.tainted"
-    rm -f "$n.receipt"
-    rc=3; echo "STOP $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
-    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 입력 sha256 불일치)" >> chain.log; break
+    echo "TAINTED $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f · prc=$prc)" > "$n.tainted"
+    rm -f "$n.receipt" "$n.postcheck"
+    rc=3; echo "STOP $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경 · prc=$prc)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 입력 sha256 불일치 · prc=$prc)" >> chain.log; break
   }
   [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
     [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&
     [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&
     pp_files_ok "$ESPRESSO_PSEUDO" || {
-    echo "TAINTED $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > "$n.tainted"
-    rm -f "$n.receipt"
-    rc=3; echo "STOP $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO · 실행 중 변경)" > STOPPED.txt
-    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 pseudo sha256 불일치)" >> chain.log; break
+    echo "TAINTED $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO · prc=$prc)" > "$n.tainted"
+    rm -f "$n.receipt" "$n.postcheck"
+    rc=3; echo "STOP $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO · 실행 중 변경 · prc=$prc)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 pseudo sha256 불일치 · prc=$prc)" >> chain.log; break
   }
+  if [ $prc -ne 0 ] || ! ok_out "$n.out" "$c"; then
+    rc=$prc; [ $rc -eq 0 ] && rc=4
+    rm -f "$n.receipt"
+    write_step_postcheck "$n" "$f" "$rc" || rm -f "$n.postcheck"
+    echo "STOP $n rc=$rc ($(why_bad "$n.out" "$c") — 카드 R1 · 뒤 단계는 안 돌린다)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n rc=$rc" >> chain.log; break
+  fi
+  rm -f "$n.postcheck"
   write_step_receipt "$n" "$f" || {
     rc=2; echo "STOP $n — 성공 영수증 기록 실패" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n (영수증 기록 실패)" >> chain.log; break

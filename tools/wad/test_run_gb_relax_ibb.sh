@@ -35,6 +35,9 @@ V["lastlost"] = V["good"][:_last_c] + V["good"][_last_c:].replace(_conv_ln, "", 
 V["aftere"] = V["good"].replace(_conv_ln + "\n", "").replace("     Forces acting on atoms", _conv_ln + "\n     Forces acting on atoms")
 _last_ae = V["aftere"].rindex(_conv_ln)
 V["afterelost"] = V["aftere"][:_last_ae] + V["aftere"][_last_ae:].replace(_conv_ln, "", 1)
+V["noenergy"] = "\n".join(ln for ln in V["aftere"].splitlines() if not ln.lstrip().startswith("!")) + "\n"
+V["lastioniclost"] = V["aftere"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   3 scf cycles and   2 bfgs steps", 1)
+V["bfgscyc4step2"] = f(els, st + st, final_pos=pos).replace("bfgs converged in   4 scf cycles and   3 bfgs steps", "bfgs converged in   4 scf cycles and   2 bfgs steps", 1)
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -143,8 +146,8 @@ mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ra
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 2 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 3 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
@@ -389,6 +392,28 @@ mkfake; rc=$(run 1249 MODE_02_open_relax=nodone); OLD5=$(J 1249)
 chmod 0520 "$OLD5/pseudo_local"
 KEEP_HOME=1 mkfake; rc=$(run 1250 RUN_DIR="$OLD5")
 chk "12ae FR P1 음성 재개 시 pseudo_local 그룹 쓰기비트(0520 · ! -w 통과) stat 8진 검사 차단 → rc=3 · pseudo_local.tainted" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD5/pseudo_local.tainted" ]'
+# 12af–12ah FU P1-2: pw.x rc≠0(rc=7) 실패 시에도 입력·PP 사후 검증 수행 (변조 시 rc=3 + .tainted · 미변조 시 .postcheck 기록 및 파이썬 검증 통과)
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${DRIFT_RC7_PP:-0}" = 1 ]; then chmod u+w "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; printf "drifted rc7\n" > "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; exit 7; fi; if [ "$f" = 01_gb_relax.in ] \&\& [ "${DRIFT_RC7_IN:-0}" = 1 ]; then echo "! drifted in rc7" >> "$f"; exit 7; fi;|' "$T/bin/pw.x"
+rc=$(run 1251 DRIFT_RC7_PP=1); R=$(J 1251)
+chk "12af FU P1-2 음성 pw.x rc=7 + pseudo_local 변조 → 사후검사 선행 rc=3 · 01_gb_relax.tainted 기록 · .receipt/.postcheck 미발급" '[ "$rc" = 3 ] && [ -s "$R/01_gb_relax.tainted" ] && [ ! -e "$R/01_gb_relax.receipt" ] && [ ! -e "$R/01_gb_relax.postcheck" ]'
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${DRIFT_RC7_IN:-0}" = 1 ]; then echo "! drifted in rc7" >> "$f"; exit 7; fi;|' "$T/bin/pw.x"
+rc=$(run 1252 DRIFT_RC7_IN=1); R=$(J 1252)
+chk "12ag FU P1-2 음성 pw.x rc=7 + 입력 변조 → 사후검사 선행 rc=3 · 01_gb_relax.tainted 기록 · .postcheck 미발급" '[ "$rc" = 3 ] && [ -s "$R/01_gb_relax.tainted" ] && [ ! -e "$R/01_gb_relax.postcheck" ]'
+mkfake; rc=$(run 1253 FAKE_RC_01_gb_relax=7); R=$(J 1253)
+_pc_ok=$(python3 - "$HERE" "$R" <<'PY'
+import os, sys
+sys.path.insert(0, sys.argv[1])
+import gb_rigid_separation as g
+d = sys.argv[2]
+h, fn = open(os.path.join(d, "PSEUDO_SHA256")).read().strip().split()
+g.PSEUDO_SHA256 = {fn: h}
+ok_p, why_p = g._verify_step_postcheck(d, "01_gb_relax", os.path.join(d, "01_gb_relax.in"), os.path.join(d, "01_gb_relax.out"), done_rc=7)
+print(ok_p, why_p)
+PY
+)
+chk "12ah FU P1-2 양성 pw.x rc=7 무오염 실패 → 01_gb_relax.postcheck 발급(7키 · RC=7 · POSTCHECK=ok) · .receipt/.tainted 없음 · 파이썬 _verify_step_postcheck 통과" '[ "$rc" = 7 ] && [ ! -e "$R/01_gb_relax.receipt" ] && [ ! -e "$R/01_gb_relax.tainted" ] && [ -s "$R/01_gb_relax.postcheck" ] && [ "$_pc_ok" = "True None" ]'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)
