@@ -1,0 +1,63 @@
+{
+  "request_id": "COAT3B0-R2V3-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "target_commit": "0dd24ee55e25bf1c8c32ba9fad9afed5f3d47cb4",
+  "source_commit": "0adc9fde46c44b6b1ca12b48bb781cd316e62c9b",
+  "review_tree": "b0d9cdad18c32b13a94a72584000471cf635a1a6",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "e610b4d41d5e253f4c568a58caadea84c190032208abc7a6777b0e493ccdba8d",
+  "draft_sha256": "7e206f0ce83c2dc5d63b290049a7ef45b97447f1b9b7abec783a1a2f153f35b1",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 클론에서 수행했다.",
+  "verdict": "GO",
+  "scope": "Stage 3B-0 r2 v3.2 시험 우선 구현 착수",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "dispositions": {
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD",
+    "part_B_test_first_implementation": "GO",
+    "B-01": "CLOSED",
+    "B-02": "CLOSED",
+    "A-01": "CLOSED",
+    "B-03": "CLOSED",
+    "R6": "3/3 retained in plan",
+    "R4": "unchanged"
+  },
+  "counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "answers": {
+    "U1": "대각선 3종과 단일점·축방향은 각 1방향, 폭 0, 압착 0, 합성 C FAIL. 혼합 분모 1e-6, 반대 키 분리, 720/720 순열 일치, 잘못된 입력 13/13 거부.",
+    "U2": "장부 7건과 변조 28건 일치. P_bar_W 인쇄값 2.255187%, 약 2.26% 및 한정 문구 일치. R6 시험 계획 3/3, R4 수치 유지.",
+    "U3": "부분 A 11/11, provenance 22/22 일치. 잠금 자산 무변경. 변경 문서 3건 지정 위생 탐지 0건."
+  },
+  "findings": [],
+  "not_verified": [
+    "인쇄 전 P_bar_W 원정밀도",
+    "r2 전용 모듈 구현 및 정식 시험 통과",
+    "신규 생산 실행 및 후속 단계 진입",
+    "이전 94건 회귀 및 12c 진단 재실행 생략",
+    "지정 금지 결과 미열람"
+  ],
+  "evidence": [
+    "history.json",
+    "history.py",
+    "intake.json",
+    "intake.py",
+    "repeat.json",
+    "u1.json",
+    "u1.py",
+    "u2.json",
+    "u2.py",
+    "u3.json",
+    "u3.py"
+  ]
+}

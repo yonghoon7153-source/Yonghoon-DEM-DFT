@@ -1,0 +1,411 @@
+{
+  "scope": "v3.2 reference, no production run",
+  "prior_v1_bytes_equal": true,
+  "prior_v1_sha256": "2f044fa1f68d6d96fad6302f048d5e8eb237655e479cbd560828e3e307f62e54",
+  "draft_sha256": "7e206f0ce83c2dc5d63b290049a7ef45b97447f1b9b7abec783a1a2f153f35b1",
+  "observer_lines": {
+    "1213": "ke_release_start = kp_cur",
+    "1226": "for ph_step in range(1, n_ph + 1)",
+    "1331": "node = key % nn",
+    "1332": "np.divmod(node, g + 1)",
+    "1364": "pilot.project_top_blade_unilateral",
+    "1388": "v = np.einsum",
+    "1541": "pname == \"DWELL\"",
+    "1549": "if ph_step == n_ph",
+    "1552": "fm_d = grid_disk_orig == d_orig",
+    "1553": "jn_d = jn_tot_step[fm_d]",
+    "1554": "if np.any(jn_d > 0.0)",
+    "1555": "cm.compute_lc_jn(xy[fm_d], jn_d",
+    "1686": "cm.compute_lc_jn(nxy, njs"
+  },
+  "wrapper_pairs_identical": true,
+  "apic_synthetic": {
+    "K": 0.12500342881944443,
+    "per_disk": [
+      0.10547081163194444,
+      0.0195326171875,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "sum": 0.12500342881944443
+  },
+  "cases": [
+    {
+      "kind": "singleton",
+      "g": 300,
+      "nodes": [
+        [
+          151,
+          119
+        ]
+      ],
+      "raw": 1.5023145987371592e-18,
+      "v31": 0.0,
+      "v32": {
+        "n_pos": 1,
+        "keys": [
+          [
+            1,
+            53
+          ]
+        ],
+        "weights": [
+          2.9994661446705665e-09
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "singleton",
+      "g": 400,
+      "nodes": [
+        [
+          203,
+          159
+        ]
+      ],
+      "raw": 3.0046291974743185e-18,
+      "v31": 0.0,
+      "v32": {
+        "n_pos": 1,
+        "keys": [
+          [
+            3,
+            71
+          ]
+        ],
+        "weights": [
+          4.371099746636939e-09
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "singleton",
+      "g": 600,
+      "nodes": [
+        [
+          302,
+          239
+        ]
+      ],
+      "raw": 1.5023145987371592e-18,
+      "v31": 0.0,
+      "v32": {
+        "n_pos": 1,
+        "keys": [
+          [
+            2,
+            107
+          ]
+        ],
+        "weights": [
+          7.498690185110516e-10
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "axis",
+      "g": 300,
+      "nodes": [
+        [
+          150,
+          119
+        ],
+        [
+          150,
+          120
+        ]
+      ],
+      "raw": 0.0,
+      "v31": 0.0,
+      "v32": {
+        "n_pos": 2,
+        "keys": [
+          [
+            0,
+            1
+          ]
+        ],
+        "weights": [
+          2e-08
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "diagonal",
+      "g": 300,
+      "nodes": [
+        [
+          187,
+          103
+        ],
+        [
+          188,
+          104
+        ]
+      ],
+      "raw": 6.798699777552592e-17,
+      "v31": 6.92266567098083e-17,
+      "v32": {
+        "n_pos": 2,
+        "keys": [
+          [
+            1,
+            1
+          ]
+        ],
+        "weights": [
+          1.414213562373095e-08
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "diagonal",
+      "g": 400,
+      "nodes": [
+        [
+          250,
+          138
+        ],
+        [
+          251,
+          139
+        ]
+      ],
+      "raw": 3.76324245468902e-17,
+      "v31": 4.986738234425119e-17,
+      "v32": {
+        "n_pos": 2,
+        "keys": [
+          [
+            1,
+            1
+          ]
+        ],
+        "weights": [
+          1.0020340699278523e-06
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    {
+      "kind": "diagonal",
+      "g": 600,
+      "nodes": [
+        [
+          224,
+          208
+        ],
+        [
+          225,
+          207
+        ]
+      ],
+      "raw": 6.798699777552592e-17,
+      "v31": 6.92266567098083e-17,
+      "v32": {
+        "n_pos": 2,
+        "keys": [
+          [
+            -1,
+            1
+          ]
+        ],
+        "weights": [
+          1.414213562373095e-08
+        ],
+        "n_dir": 1,
+        "width": 0.0
+      },
+      "n_pinched": 0,
+      "C": false,
+      "mixed": {
+        "ids": [
+          1
+        ],
+        "n_pinched": 1,
+        "corrected": 0.005877554997762166,
+        "u_el_pinched": 1e-06,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    }
+  ],
+  "two": {
+    "n_pos": 2,
+    "keys": [
+      [
+        1,
+        53
+      ],
+      [
+        2,
+        53
+      ]
+    ],
+    "weights": [
+      1e-08,
+      1e-08
+    ],
+    "n_dir": 2,
+    "width": 0.005877554997762166
+  },
+  "opposite": {
+    "n_pos": 2,
+    "keys": [
+      [
+        -1,
+        0
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "weights": [
+      1.0,
+      1.0
+    ],
+    "n_dir": 2,
+    "width": 0.9794516566864776
+  },
+  "distinct_group_permutation_checks": 720,
+  "rejections": [
+    "center",
+    "off_grid",
+    "outside",
+    "node_mismatch",
+    "negative_J",
+    "nan_J",
+    "inf_J",
+    "inf_x",
+    "0",
+    "-50",
+    "301",
+    "300.0",
+    "True"
+  ],
+  "sweep": {
+    "200": {
+      "cells": 12,
+      "center": [
+        100,
+        44
+      ],
+      "noncentral_nodes": 40400,
+      "unique_rays": 24410
+    },
+    "300": {
+      "cells": 18,
+      "center": [
+        150,
+        66
+      ],
+      "noncentral_nodes": 90600,
+      "unique_rays": 54864
+    },
+    "400": {
+      "cells": 24,
+      "center": [
+        200,
+        88
+      ],
+      "noncentral_nodes": 160800,
+      "unique_rays": 97690
+    },
+    "600": {
+      "cells": 36,
+      "center": [
+        300,
+        132
+      ],
+      "noncentral_nodes": 361200,
+      "unique_rays": 219324
+    }
+  }
+}

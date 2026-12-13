@@ -1,0 +1,23 @@
+{
+  "u1": {
+    "two_outputs_sha256": [
+      "c6bf280bdff1ab85f77673558fc23b3f90b6488fcbbae800c69da071dfe2c215",
+      "c6bf280bdff1ab85f77673558fc23b3f90b6488fcbbae800c69da071dfe2c215"
+    ],
+    "stderr_bytes": 0
+  },
+  "u2": {
+    "two_outputs_sha256": [
+      "fb612b3973d7fddb2b22b99cad5467ca0ebe0cadf08206c9e2c63958c451f3be",
+      "fb612b3973d7fddb2b22b99cad5467ca0ebe0cadf08206c9e2c63958c451f3be"
+    ],
+    "stderr_bytes": 0
+  },
+  "u3": {
+    "two_outputs_sha256": [
+      "d15bcf17b42066a28b76a72a3f4930d3d9b241c95cb10fbf1d15ff3d523c9453",
+      "d15bcf17b42066a28b76a72a3f4930d3d9b241c95cb10fbf1d15ff3d523c9453"
+    ],
+    "stderr_bytes": 0
+  }
+}
