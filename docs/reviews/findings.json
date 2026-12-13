@@ -23646,6 +23646,16 @@
    "opened_in": "docs/collab/claude_to_agy/20261213-2230_intake-practice37-sha-map.md",
    "title": "동결 시험 scripts/test_coating_mpm_stage3b_r2.py 720 행의 위생 검사 정규식이 금지 목록에 서버 주소 앞 두 자리 (/16 접두) 둘과 호스트 이름 하나를 그대로 적는다 — 공개 리포에 주소 일부가 새로 들어간다 (리포 규칙: 주소 · 포트 · 계정 = 리포 금지 · ibb 기록 §13)",
    "note": "반입 전 HEAD 에는 두 접두가 없었다 (호스트 이름은 옛 파일에 이미 있음) · 파일은 Codex COAT3B0-R2IMPL5-1213 GO 의 동결 핀 (sha256 df5ba6c5…) 이고 ibb 실행 블록 (내장 MD5 6983d65a…) 안 코드 묶음에도 같은 줄이 있어, 지금 고치면 핀 · 블록 · 리뷰가 어긋난다 · 숫자 · 판정 무영향 · 처리 = 1저자 (권고: 3B-0 r2 회수 · 봉인 뒤 다음 도구 판에서 금지 목록을 리포 밖 설정 또는 해시 대조로 바꿈 · 그 전 push 여부는 1저자) · 이 원장 글에는 접두 숫자를 다시 적지 않는다"
+  },
+  {
+   "id": "SELF-233",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "claude (12-13 새 컨테이너 게이트 1 조각 · 단계 134 · 139)",
+   "opened_in": "docs/collab/claude_to_agy/20261213-2230_intake-practice37-sha-map.md",
+   "title": "가짜 cupy 를 쓰는 시험 둘 (rint probe6 reader 의 R2a · step3_gpu_precond) 이 scipy 1.18 에서 깨진다 — scipy 의 cg → aslinearoperator 가 배열 API 판별로 sys.modules 의 cupy 에서 ndarray 를 찾는데 시험의 가짜 모듈에 ndarray 가 없어 AttributeError",
+   "note": "반입 코드와 무관 (새 컨테이너가 최신 scipy 1.18.1 을 받음) · scipy 1.17.1 (지난 게이트 환경 기록과 같은 판) 로 두 단계 다시 = fail 0 · 그래서 재시작 체크리스트에 scipy==1.17.1 을 적음 · 고칠 곳 = 시험의 가짜 cupy 에 ndarray 자리 (시험 먼저 · Rint ② 닫힌 트랙이라 서두르지 않음)"
   }
  ]
 }
