@@ -1639,6 +1639,118 @@ class TestStage3B0R2(unittest.TestCase):
             self.assertIn("partial post-archive verification failed", p_badp.stdout)
             self.assertEqual(hashlib.sha256(ptgz.read_bytes()).hexdigest(), saved_p)
 
+    def test_11_R2IMPL4_RI02_window_consistency_and_I4N01_marker(self) -> None:
+        """Codex COAT3B0-R2IMPL4-1213 final P1 RI-02 (PINCH 3-window consistency + k=1 exact) & P2 I4-N01 (exact OK marker)."""
+        suite = _make_valid_3b0_r2_suite()
+        specs0 = {sp["arm_id"]: sp for sp in r2.build_stage3b0_r2_specs()}
+        base_id = "S3B0R2_C36_MU50_DT36_S202"
+        sp_base = specs0[base_id]
+        pn_ph, _, _, _ = r2.build_stage3b_r2_phases(float(sp_base["dt_eff"]))
+        n_pn, dt_pn = int(pn_ph[1]), float(pn_ph[2])
+        scale = float(cm.SIGMA_Y * cm.D_SE * 3.0)
+        W = float(s3b.W_C309)
+
+        # RI-02 upward counterexample (bands.py peak=1.2: count_bound=0.5397 >= 0.5, yet 2*M(2W)=0.4499 < 0.5)
+        k_up = 625
+        raw_up = [0.0] * (n_pn - k_up) + [1.0] * (k_up - 1) + [1.2]
+        j_up = [p * dt_pn * scale for p in raw_up]
+        p_up = [x / dt_pn / scale for x in j_up]
+        rec_up = copy.deepcopy(suite[base_id])
+        rec_up["blade_projection_diag"]["PINCH"].update({"n_jbn_positive": k_up, "max_jbn": max(j_up)})
+        rec_up["I_pinch"] = float(math.fsum(j_up) / scale)
+        for key, width in (("P_bar_W", W), ("P_bar_W_half", 0.5 * W), ("P_bar_W_double", 2.0 * W)):
+            rec_up[key] = s3b.s2c._exact_pinch_window_stats([dt_pn] * n_pn, p_up, width)["max_p_blade_window_mean_over_sy"]
+        chk_up_ok = r2._verify_arm_spec_and_ledger_r2(rec_up, sp_base, require_tcoh_20=False)
+        self.assertTrue(chk_up_ok["pass"], f"valid nonuniform pulse rejected: {chk_up_ok}")
+        chk_up_bad = r2._verify_arm_spec_and_ledger_r2({**rec_up, "P_bar_W": 0.5}, sp_base, require_tcoh_20=False)
+        self.assertFalse(chk_up_bad["pass"], f"RI-02 upward bypass not rejected: {chk_up_bad}")
+        self.assertIn("P_bar_W_inconsistent_with_P_bar_W_double", chk_up_bad["errors"])
+
+        # RI-02 downward counterexamples (bounds.py k=1 & k=625: M(W)=0.55 -> 0.5 < M(W/2)/2=0.55)
+        for k_dn in (1, 625):
+            h_dn = 0.55 * W / (k_dn * dt_pn)
+            j_dn = h_dn * dt_pn * scale
+            p_dn = j_dn / dt_pn / scale
+            ps_dn = [0.0] * (n_pn - k_dn) + [p_dn] * k_dn
+            rec_dn = copy.deepcopy(suite[base_id])
+            rec_dn["blade_projection_diag"]["PINCH"].update({"n_jbn_positive": k_dn, "max_jbn": j_dn})
+            rec_dn["I_pinch"] = float(math.fsum(p * dt_pn for p in ps_dn))
+            for key, width in (("P_bar_W", W), ("P_bar_W_half", 0.5 * W), ("P_bar_W_double", 2.0 * W)):
+                rec_dn[key] = s3b.s2c._exact_pinch_window_stats([dt_pn] * n_pn, ps_dn, width)["max_p_blade_window_mean_over_sy"]
+            self.assertTrue(r2._verify_arm_spec_and_ledger_r2(rec_dn, sp_base, require_tcoh_20=False)["pass"])
+            chk_dn_bad = r2._verify_arm_spec_and_ledger_r2({**rec_dn, "P_bar_W": 0.5}, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk_dn_bad["pass"], f"RI-02 downward k={k_dn} bypass not rejected: {chk_dn_bad}")
+            self.assertIn("P_bar_W_inconsistent_with_P_bar_W_half", chk_dn_bad["errors"])
+            if k_dn == 1:
+                self.assertIn("P_bar_W_mismatch_single_pinch_impulse", chk_dn_bad["errors"])
+
+        # Additional cross-window contradictions (W > W/2, 2W > W, zero/nonzero mismatch)
+        for bad_w in (
+            {"P_bar_W_half": 0.40, "P_bar_W": 0.50, "P_bar_W_double": 0.45},
+            {"P_bar_W_half": 0.60, "P_bar_W": 0.50, "P_bar_W_double": 0.55},
+            {"P_bar_W_half": 0.50, "P_bar_W": 0.50, "P_bar_W_double": 0.0},
+        ):
+            chk_bw = r2._verify_arm_spec_and_ledger_r2({**suite[base_id], **bad_w}, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk_bw["pass"], f"cross-window contradiction accepted: {bad_w}")
+
+        # I4-N01: exact raw "OK\n" dry-bench marker required (rejects "O K\n", "O\nK\n", "OK", "OK\r\n", etc.)
+        if os.name == "nt":
+            self.skipTest("fake-Slurm bash E2E runs on POSIX/WSL")
+        sh_path = REPO / "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh"
+        with tempfile.TemporaryDirectory(prefix="t3b0r2_impl4_") as td:
+            td_p = Path(td)
+            code_copy = td_p / "code"
+            fake_bin = td_p / "fake_bin"
+            run_work = td_p / "run"
+            out_work = td_p / "out"
+            for d in (code_copy, fake_bin, run_work, out_work):
+                d.mkdir()
+            m_pins = re.search(r'PINNED_SHA256="\n(.*?)\n"', sh_path.read_text(encoding="utf-8"), re.S)
+            self.assertIsNotNone(m_pins)
+            for ln in m_pins.group(1).splitlines():
+                if not ln.strip():
+                    continue
+                _, rel = ln.strip().split(None, 1)
+                dst = code_copy / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / rel, dst)
+
+            def _mkexe(name: str, body: str) -> None:
+                p = fake_bin / name
+                p.write_text("#!/bin/bash\n" + body + "\n", encoding="utf-8")
+                p.chmod(p.stat().st_mode | stat.S_IEXEC)
+
+            sbatch_log = td_p / "sbatch.log"
+            _mkexe("sinfo", 'echo "cpu*|up|14-00:00:00|4|mix|10/10/0/20"')
+            _mkexe("squeue", 'if [ "${4:-}" = "-n" ]; then exit 0; fi; echo "cpu-60 53"')
+            _mkexe("sbatch", f'echo "$@" >> "{sbatch_log}"; echo "999004"')
+            env_base = os.environ.copy()
+            env_base.update({
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "RUN_DIR": str(run_work),
+                "CODE_ROOT": str(code_copy),
+                "OUT_DIR": str(out_work),
+                "RUN_MODE": "slurm",
+                "HOST_ROLE": "cpu_cluster",
+                "PY_VENV": sys.executable,
+            })
+
+            def _run(*args: str) -> subprocess.CompletedProcess:
+                return subprocess.run(["bash", str(sh_path), *args], env=env_base, capture_output=True, text=True)
+
+            marker = run_work / ".dry_bench_last_status"
+            for raw_bad in (b"O K\n", b"O\nK\n", b"OK\nFAIL\n", b"OK", b"OK\r\n", b" OK\n", b"OK\n\n", b""):
+                marker.write_bytes(raw_bad)
+                p_bad = _run("start", "--confirm-first-author-go", "--confirm-dft-notified")
+                self.assertEqual(p_bad.returncode, 2, f"I4-N01 accepted {raw_bad!r}: {p_bad.stdout}")
+                self.assertIn("dry-bench", p_bad.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            marker.write_bytes(b"OK\n")
+            p_ok = _run("start", "--confirm-first-author-go", "--confirm-dft-notified")
+            self.assertEqual(p_ok.returncode, 0, p_ok.stdout)
+            self.assertEqual(len(sbatch_log.read_text(encoding="utf-8").splitlines()), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
