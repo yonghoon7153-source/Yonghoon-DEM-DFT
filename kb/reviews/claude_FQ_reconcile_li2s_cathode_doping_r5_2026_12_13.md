@@ -7,7 +7,7 @@ letter: FQ
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 100% 재현 일치 · 봉인 2건 + 0단계 2건 처분 대기)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R5 전건 수정 완료 7b6e3f5f8 · 6차 재확인 FT 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -35,5 +35,9 @@ evidenceScope: multi-source-primary
 | **④ 6종 동일 GBRV PP 검사 누락(비GBRV `Zr.pbe-spn-kjpaw.UPF` 봉인)** (`li2s_screen.py:795–824,5125–5136`) | **P1** | 봉인 전 | **재현됨** (`fq_seal_extra.json`) | `build_neb_inputs.py` 와 동일한 GBRV 이름·디렉터리 해시 검증을 6종 전체에 적용 |
 | **⑤ P2 3건 + P3 1건** (역순 E(V) 세 열 동시 정렬 · JSON 중복 키 거부 · 별도 폴더 상대경로→절대경로 · 요청서 기록 정정) | **P2/P3** | 비차단 | **확인됨** | P0/P1 수정 시 함께 정리 |
 
-## 2. 다음 순서
-- 사용자 진행 승인 후 위 4건(`P0-1..3`, `P1`) + P2 정리 일괄 수정.
+## 2. R5 집중 수정 완료 및 검증 결과 (2026-12-13 · 커밋 `7b6e3f5f8` = `CODE_COMMIT_R6`)
+- **반영 범위**: `P0-1`(MP 원본 docs `select_shell(docs, 0.10)` 재검증) · `P0-2`(G0 실점유 궤도/고정 도펀트/`far_site`/DFT 최저 `4b`↔NEB 일치/`site_check` 연결) · `P0-3`(G1 생산 E4 봉인 SHA·G0 부모·순열 불변 지문·공통 무도핑 결속) · `P1`(6종 동일 GBRV PP 검사) · `P2` 3건(E(V) 세 열 정렬·JSON 중복 키 거부·상대 `lineage_dir` 오탐 해소). `tools/sei/extract_gap.py` (`30d0933b…`) 불변 · 순위 전용 P1 3건 분리 유지.
+- **검증 (`7b6e3f5f8`)**: 6종 selftest PASS(`40/141/20/140/PASS/34`) · 표적 변이 **104/104 빨강(`expected_fail=104, exception=0`)** · `fq_seal_extra`/`fq_roles_extra`/`fq_qe_extra`/`fq_site`/`fq_controls` 전건 차단/통과 · `fn_g0`/`fn_qe`/`fn_manifest`(`is not`)/`fk_qe_probe`/`replay_fe` 12/12 통과.
+
+## 3. 다음 순서
+- 6차 좁은 재승인 프롬프트 **`FT`** (`kb/reviews/codex_FT_prompt_li2s_cathode_doping_r6_2026_12_13.md`) Codex 병렬 발송 → GO 시 30칸 봉인 후 `kgy` 로 0단계 투입.

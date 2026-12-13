@@ -201,6 +201,9 @@ evidenceScope: multi-source-primary
 | FQ | 2026-12-13 | `codex_FQ_prompt_li2s_cathode_doping_r5_2026_12_13.md` | `codex_FQ_reply_li2s_cathode_doping_r5_2026_12_13.md` · 대조표 `claude_FQ_reconcile_li2s_cathode_doping_r5_2026_12_13.md` | 회신 수령 2026-12-13 (30칸 초안 GO · 봉인/0단계 NO-GO · P0 3 · P1 1 · codex_FQ_reply_li2s_cathode_doping_r5_2026_12_13.md · 처분표 claude_FQ_reconcile_li2s_cathode_doping_r5_2026_12_13.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | FR | 2026-12-13 | `codex_FR_prompt_dem03_gb_stage2_tools_r5_2026_12_13.md` | `codex_FR_reply_dem03_gb_stage2_tools_r5_2026_12_13.md` · 대조표 `claude_FR_reconcile_dem03_gb_stage2_tools_r5_2026_12_13.md` | 회신 수령 2026-12-13 (111/110 순차 제출 조건부 GO · 010 공식 판독 NO-GO · Q2 GO · P0 1 · P1 5 · codex_FR_reply_dem03_gb_stage2_tools_r5_2026_12_13.md · 처분표 claude_FR_reconcile_dem03_gb_stage2_tools_r5_2026_12_13.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | FS | 2026-12-13 | `codex_FS_prompt_dem03_gb_theta_v1_r5_2026_12_13.md` | `codex_FS_reply_dem03_gb_theta_v1_r5_2026_12_13.md` · 대조표 `claude_FS_reconcile_dem03_gb_theta_v1_r5_2026_12_13.md` | 회신 수령 2026-12-13 (V1 단독 NO-GO · Q2 러너 해제 · 재승인 조건 딱 2건 P0 1 + P1 1 · codex_FS_reply_dem03_gb_theta_v1_r5_2026_12_13.md · 처분표 claude_FS_reconcile_dem03_gb_theta_v1_r5_2026_12_13.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
+| FT | 2026-12-13 | `codex_FT_prompt_li2s_cathode_doping_r6_2026_12_13.md` | — | 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — 봉인·0단계 진입 범위 · 코드 기준 7b6e3f5f8 · 회신 오면 codex_FT_reply_li2s_cathode_doping_r6_2026_12_13.md 로 원문 보존) | — |
+| FU | 2026-12-13 | `codex_FU_prompt_dem03_gb_stage2_tools_r6_2026_12_13.md` | — | 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — 코드 기준 7b6e3f5f8 · 회신 오면 codex_FU_reply_dem03_gb_stage2_tools_r6_2026_12_13.md 로 원문 보존) | — |
+| FV | 2026-12-13 | `codex_FV_prompt_dem03_gb_theta_v1_r6_2026_12_13.md` | — | 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — V1 단독 1 GPU 범위 · 코드 기준 7b6e3f5f8 · 회신 오면 codex_FV_reply_dem03_gb_theta_v1_r6_2026_12_13.md 로 원문 보존) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 

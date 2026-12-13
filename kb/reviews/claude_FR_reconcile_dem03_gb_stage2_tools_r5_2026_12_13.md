@@ -7,7 +7,7 @@ letter: FR
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 JSON 5/5 완전 재현 · 111→110 순차 제출 조건부 GO)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R5 전건 수정 완료 09628a938 / 7b6e3f5f8 · 6차 재확인 FU 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -37,5 +37,9 @@ evidenceScope: multi-source-primary
 | **⑥ 재시도 `first_scf_from` 오염·부모 STOP 통과** (`gb_rigid_separation.py:1461–1543,2509–2755,3111–3240`) | **P1** | 재시도 시 | **재현됨** (`fr_carry.json`) | `first_scf_from` 원입력·출력·실행명·오염 표지 및 승계 단계 부모 기록 대조 |
 | **⑦ P2 1건 + P3 1건** (R0 중복 키·감시기 실패 RC/누락 입력 표시 · `fo_submit` 설명) | **P2/P3** | 후속 정비 | **재현됨** (`fr_r0.json`) | 키 유일성·종료 상태·manifest 예상 단계 목록 대조 |
 
-## 2. 다음 순서
-- 사용자 진행 승인 시 ① `pseudo_local 0500` + §19 핀으로 `111`/`110` 즉시 해제, ② `010` 판독기 5건(`P0` 1 + `P1` 4) 병렬 마감.
+## 2. R5 집중 수정 완료 및 검증 결과 (2026-12-13 · 커밋 `09628a938` / 합동 기준 `7b6e3f5f8`)
+- **반영 범위**: ① `111`/`110` 조건부 GO 단독 조건(`run_gb_relax_ibb.sbatch` `pseudo_local` `0500`/`0444` + 시작·재개·단계 전 쓰기비트/무결성 검사 + §19 세 실행기 SHA `d184a81b8ade…` 갱신), ② `010` 판독 전건(`P0` 마지막 이온 단계 SCF 수렴 에너지 앞/뒤 양식 · `P1` 끝 좌표 블록 전수 소비/마지막 SCF 3D 주기 동등성 · `stress`/`c-scan` 부모 원입력 변환 재사용 · manifest/carry 타입 선검사 및 예외 시 기존 CSV+JSON 동시 삭제 · `first_scf_from` 원입출력/오염 및 승계 단계 부모 STOP 대조 · `P2` R0 중복 키/다중 요약 & 감시기 manifest 단계/실패 RC 대조).
+- **검증 (`7b6e3f5f8`)**: selftest `56/233/218`(507/507) · `38/38` · `177/177` · `187/187` · `36/36` · 블록 `17(6)/33(15)/50(30)` · FL+FO+FR 표적 변이 **66/66 빨강(`exception=0`)** · `fr_read`(15/15)/`fr_r0`(5/5)/`fr_carry`(24/24+4/4)/`fr_runner`(`dir_mode=500`, `fake_pw_read_different_pp=0`, WATCH 4/4 `held`)/`fm_joint` 원문 100% PASS · 1단계 `010` 3/3 및 R0 6/6 바이트 일치.
+
+## 3. 다음 순서
+- 6차 좁은 재승인 프롬프트 **`FU`** (`kb/reviews/codex_FU_prompt_dem03_gb_stage2_tools_r6_2026_12_13.md`) Codex 병렬 발송 (`111`→`110` 조건부 GO 요건 `0500` 이미 충족 완료).
