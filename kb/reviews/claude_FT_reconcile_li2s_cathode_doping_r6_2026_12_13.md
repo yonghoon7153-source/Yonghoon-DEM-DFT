@@ -7,7 +7,7 @@ letter: FT
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · ZIP 60/60 검증 & 반례 재현 일치 · P0 5 + P1 2 + P2 1 처분 대기)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R6 수정 완료 b20cbf1c7 · 6도구 144/20/40/140/PASS/34 · 핵심변이 133/133 RED · 7차 FW 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -39,4 +39,4 @@ evidenceScope: multi-source-primary
 | **⑧ QE 좌표 출력 소수 7자리 반올림 경계 지문 불일치** (`li2s_screen.py:1710–1755`) | **P2** | 판독 | 셀 크기 확인 후 원소별 주기경계 최소 거리(`<= 1e-5 Å`) 동등성 비교 도입 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 위 항목 일괄 수정 후 7차 재확인.
+- ✅ **R6 수정 완료 (b20cbf1c7 · 통합 코드 기준 `b20cbf1c7`)**: 위 8건(P0 5 + P1 2 + P2 1) 전건 반영 (`extract_gap.py` `30d0933b…` 불변 · `li2s_screen` 144/144 · 핵심 변이 133/133 RED · `ft_seal`/`ft_g0`/`ft_g1`/`ft_bridge` 전건 교정) → 7차 좁은 재승인 프롬프트 `kb/reviews/codex_FW_prompt_li2s_cathode_doping_r7_2026_12_13.md` 작성.

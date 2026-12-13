@@ -7,7 +7,7 @@ letter: FV
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · ZIP 88/88 검증 · 러너 완전 통과 · Python 2파일 P0 1 + P1 2 + P2 1만 남음)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R6 Python 2파일 수정 완료 b20cbf1c7 · 러너 무변경 73ab9b9d… · 93/344/142/158 · 변이 41+8 RED · 7차 FY 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -35,4 +35,4 @@ evidenceScope: multi-source-primary
 | **④ 판독기 미등록 변환명·`single_param` 개수 불일치 통과** | **P2** | `gb_theta_uma.py:813–818` | 허용 변환명 집합 및 변환별 개수 정합성(`single_param → count == 1` 등) 검증 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 Python 2파일(`relax_uma_d3.py`, `gb_theta_uma.py`)만 수정해 초단기 7차 재승인(러너 제외) → 즉시 `ibb` GPU 1장 V1 발사.
+- ✅ **R6 수정 완료 (a85874935 · 통합 코드 기준 `b20cbf1c7`)**: Python 2파일(`relax_uma_d3.py`, `gb_theta_uma.py`)만 수정(`run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — `93/93` · `344/344` · `142/142` · 러너 `158/158` · 변이 41+8 RED · `fv_live`/`fv_paths` 43/43(손상 0)/`fv_consumer` 30/30/`fv_judge`/`fv_fp`/`fv_fm`/`fv_shell` 전건 통과 → 7차 좁은 재승인 프롬프트 `kb/reviews/codex_FY_prompt_dem03_gb_theta_v1_r7_2026_12_13.md` 작성.

@@ -7,7 +7,7 @@ letter: FU
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · ZIP 157/157 검증 · 111→110 순차 제출 코드 수정 없이 조건부 GO 확정 · 010 판독 P0 1 + P1 3 대기)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R6 수정 완료 b20cbf1c7 · 534/534 · 실행기 188/188 · 감시기 194/194 · 변이 88/88 RED · §19 핀 6705e242… · 7차 FX 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -37,4 +37,4 @@ evidenceScope: multi-source-primary
 
 ## 2. 다음 순서
 - **`111`→`110` 순차 제출:** `010` (`402147`) 완료·회수 후 추가 코드 수정 없이 즉시 투입 가능.
-- **`010` 공식 판독 전:** 위 `P0` 1건 + `P1` 3건 + `P2` 마감.
+- ✅ **R6 수정 완료 (9a89eab22 · 통합 코드 기준 `b20cbf1c7`)**: 위 P0 1 + P1 3 + P2 4 전건 반영 및 §19 핀 `6705e242db0e…` 동기화 (`534/534` · 실행기 `188/188` · 감시기 `194/194` · 변이 `88/88` RED · `FV`+`FU` 통합 `fm_joint` 100% PASS · `fu_scf`/`fu_direct`/`fu_runner`/`fu_carry`/`fu_replay_carry` 전건 교정 · 직전 `111→110` 조건부 GO 판 `d184a81b…` 는 `d98811057` 에 보존) → 7차 좁은 재승인 프롬프트 `kb/reviews/codex_FX_prompt_dem03_gb_stage2_tools_r7_2026_12_13.md` 작성.
