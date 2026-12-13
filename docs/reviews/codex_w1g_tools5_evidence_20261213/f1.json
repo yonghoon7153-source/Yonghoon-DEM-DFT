@@ -1,0 +1,330 @@
+{
+  "d3_producer_digest": {
+    "missing": {
+      "done": 0,
+      "initial_batch_rc": 1,
+      "resume_calls": 3,
+      "resume_rc": 1,
+      "strict_bundle_rc": 2
+    },
+    "null": {
+      "done": 0,
+      "initial_batch_rc": 1,
+      "resume_calls": 3,
+      "resume_rc": 1,
+      "strict_bundle_rc": 2
+    },
+    "wrong": {
+      "done": 0,
+      "initial_batch_rc": 1,
+      "resume_calls": 3,
+      "resume_rc": 1,
+      "strict_bundle_rc": 2
+    }
+  },
+  "done/unregistered.done": {
+    "bundled_ok": false,
+    "incomplete_refusal": true,
+    "present": [],
+    "rc": 2
+  },
+  "only_stage2": {
+    "all_member_hashes_ok": true,
+    "all_top_level_verified": true,
+    "bundled_ok": true,
+    "extra_receipts": [],
+    "incomplete_refusal": false,
+    "kind": "verified_complete",
+    "n_json_receipts": 3,
+    "neutral_ownership": true,
+    "partial_in_sums": 0,
+    "partial_in_tar": 0,
+    "present": [
+      "tar",
+      "manifest",
+      "sha"
+    ],
+    "rc": 0,
+    "stages": [
+      "stage2"
+    ],
+    "tainted_paths": [],
+    "verified": 3,
+    "verified_json_count": 3
+  },
+  "partial": {
+    "all_member_hashes_ok": true,
+    "all_top_level_verified": true,
+    "bundled_ok": false,
+    "extra_receipts": [],
+    "incomplete_refusal": false,
+    "kind": "partial_incomplete",
+    "n_json_receipts": 5,
+    "neutral_ownership": true,
+    "partial_in_sums": 0,
+    "partial_in_tar": 0,
+    "present": [
+      "tar",
+      "manifest",
+      "sha"
+    ],
+    "rc": 0,
+    "stages": [
+      "stage1"
+    ],
+    "tainted_paths": [],
+    "verified": 5,
+    "verified_json_count": 5
+  },
+  "positive_3": {
+    "all_member_hashes_ok": true,
+    "all_top_level_verified": true,
+    "bundled_ok": true,
+    "extra_receipts": [],
+    "incomplete_refusal": false,
+    "kind": "verified_complete",
+    "n_json_receipts": 3,
+    "neutral_ownership": true,
+    "partial_in_sums": 0,
+    "partial_in_tar": 0,
+    "present": [
+      "tar",
+      "manifest",
+      "sha"
+    ],
+    "rc": 0,
+    "stages": [
+      "stage1"
+    ],
+    "tainted_paths": [],
+    "verified": 3,
+    "verified_json_count": 3
+  },
+  "positive_6": {
+    "all_member_hashes_ok": true,
+    "all_top_level_verified": true,
+    "bundled_ok": true,
+    "extra_receipts": [],
+    "incomplete_refusal": false,
+    "kind": "verified_complete",
+    "n_json_receipts": 6,
+    "neutral_ownership": true,
+    "partial_in_sums": 0,
+    "partial_in_tar": 0,
+    "present": [
+      "tar",
+      "manifest",
+      "sha"
+    ],
+    "rc": 0,
+    "stages": [
+      "stage1",
+      "stage2"
+    ],
+    "tainted_paths": [],
+    "verified": 6,
+    "verified_json_count": 6
+  },
+  "resealed_digest_resume": {
+    "missing": {
+      "producer_calls": 1,
+      "restored": true,
+      "resume_rc": 0
+    },
+    "null": {
+      "producer_calls": 1,
+      "restored": true,
+      "resume_rc": 0
+    },
+    "wrong": {
+      "producer_calls": 1,
+      "restored": true,
+      "resume_rc": 0
+    }
+  },
+  "single_change": {
+    "after_resume": {
+      "all_member_hashes_ok": true,
+      "all_top_level_verified": true,
+      "bundled_ok": true,
+      "extra_receipts": [],
+      "incomplete_refusal": false,
+      "kind": "verified_complete",
+      "n_json_receipts": 6,
+      "neutral_ownership": true,
+      "partial_in_sums": 0,
+      "partial_in_tar": 0,
+      "present": [
+        "tar",
+        "manifest",
+        "sha"
+      ],
+      "rc": 0,
+      "stages": [
+        "stage1",
+        "stage2"
+      ],
+      "tainted_paths": [],
+      "verified": 6,
+      "verified_json_count": 6
+    },
+    "before_resume": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "disk_quarantine_byte_match": true,
+    "partial_after_resume": {
+      "all_member_hashes_ok": true,
+      "all_top_level_verified": true,
+      "bundled_ok": false,
+      "extra_receipts": [
+        "partial/.../w1g_m3_mu25_v0025_12c_s101.json"
+      ],
+      "incomplete_refusal": false,
+      "kind": "partial_incomplete",
+      "n_json_receipts": 7,
+      "neutral_ownership": true,
+      "partial_in_sums": 2,
+      "partial_in_tar": 2,
+      "present": [
+        "tar",
+        "manifest",
+        "sha"
+      ],
+      "rc": 0,
+      "stages": [
+        "stage1",
+        "stage2"
+      ],
+      "tainted_paths": [
+        "partial/.../w1g_m3_mu25_v0025_12c_s101.json"
+      ],
+      "verified": 6,
+      "verified_json_count": 6
+    },
+    "partial_tainted_receipt_byte_match": true,
+    "producer_calls": 1,
+    "restored": true,
+    "resume_rc": 0,
+    "strict_after_partial": {
+      "all_member_hashes_ok": true,
+      "all_top_level_verified": true,
+      "bundled_ok": true,
+      "extra_receipts": [],
+      "incomplete_refusal": false,
+      "kind": "verified_complete",
+      "n_json_receipts": 6,
+      "neutral_ownership": true,
+      "partial_in_sums": 0,
+      "partial_in_tar": 0,
+      "present": [
+        "tar",
+        "manifest",
+        "sha"
+      ],
+      "rc": 0,
+      "stages": [
+        "stage1",
+        "stage2"
+      ],
+      "tainted_paths": [],
+      "verified": 6,
+      "verified_json_count": 6
+    },
+    "strict_tainted_byte_match_count": 0
+  },
+  "six_damage": {
+    "10c_s303_all_deleted": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_json_changed": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_missing_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_npz_absent": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_npz_byte_flip": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_null_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "10c_s303_wrong_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_all_deleted": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_json_changed": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_missing_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_npz_absent": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_npz_byte_flip": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_null_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    },
+    "12c_s101_wrong_digest": {
+      "bundled_ok": false,
+      "incomplete_refusal": true,
+      "present": [],
+      "rc": 2
+    }
+  },
+  "w1g_unregistered.json": {
+    "bundled_ok": false,
+    "incomplete_refusal": true,
+    "present": [],
+    "rc": 2
+  }
+}

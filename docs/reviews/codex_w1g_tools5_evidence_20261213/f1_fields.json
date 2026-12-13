@@ -1,0 +1,30 @@
+{
+  "dup_true_false": {
+    "clean_restored": true,
+    "resealed_bundle_rc": 2,
+    "verify_done_retry_calls": 1,
+    "verify_outputs_rc": 1
+  },
+  "missing": {
+    "clean_restored": true,
+    "resealed_bundle_rc": 2,
+    "verify_done_retry_calls": 1,
+    "verify_outputs_rc": 1
+  },
+  "nested": {
+    "strict_tar_and_sums_added": 0,
+    "unverified_injected": 8
+  },
+  "nf": {
+    "clean_restored": true,
+    "resealed_bundle_rc": 2,
+    "verify_done_retry_calls": 1,
+    "verify_outputs_rc": 1
+  },
+  "overflow": {
+    "clean_restored": true,
+    "resealed_bundle_rc": 2,
+    "verify_done_retry_calls": 1,
+    "verify_outputs_rc": 1
+  }
+}

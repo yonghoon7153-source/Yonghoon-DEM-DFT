@@ -1,0 +1,111 @@
+{
+  "request_id": "W1G-TOOLS5-1213",
+  "reviewer": "CODEX",
+  "target_commit": "03e194e8a49d8c518ecbe259f348c160104d994b",
+  "source_commit": "3f1d95020b4ab7711f522cfb6760303137c1a0a6",
+  "review_tree": "197ad17de70b32e9c365e079d8dc2d3d2a0d470a",
+  "implementation_commit": "f38854ce0bfd73100fe313be8015d28b15072ed2",
+  "input_sha256": "ee8e593f08698811439d9162bd6af255b332eb53ab7351629c90578c689e9e4b",
+  "verdict": "GO",
+  "dispositions": {
+    "evaluator": "GO",
+    "runner_and_paste_block": "GO"
+  },
+  "gpu_launch_authorized": false,
+  "independence_note": "실무 인계 ZIP을 별도 로컬 클론에 반입해 Codex가 모의 생산자와 모의 스케줄러로 독립 재현했다.",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "counts": {
+    "closed": 8,
+    "open": 0,
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "answers": {
+    "F1": "G1 손상 시 엄격 반환 rc=2. 1팔 재개 후 엄격 tar와 체크섬에서 partial/ 0건, 검증 영수증 6개, 추가 영수증·손상 사본 0개.",
+    "F2": "s202 HOLD·GO 중복 및 seed_tag 중복 양순서 4/4에서 rc=2, 모의 제출 0회. 정상 GO에서 rc=0, 모의 제출 1회. 필수 범위 필드 4개를 하나씩 삭제한 4/4와 형식·값 오류 12/12 모두 rc=2, 모의 제출 0회.",
+    "F3": "#138 블록 시험 6건 중 예상한 1건 실패. #139 공식 39/39 통과, 경고 0건. 평가기 3파일 바이트 동일, 잠금·동기화·위생 통과."
+  },
+  "findings": [],
+  "not_verified": [
+    "실장치와 실제 스케줄러 동작",
+    "신규 생산 결과",
+    "외부 NPZ 실물"
+  ],
+  "prior_items": {
+    "W1GT-01": "CLOSED",
+    "W1GT-02": "CLOSED",
+    "W1GT-03": "CLOSED",
+    "W1GT-04": "CLOSED",
+    "W1GT-05": "CLOSED",
+    "W1GT-06": "CLOSED",
+    "W1GT-07": "CLOSED",
+    "W1GT-08": "CLOSED"
+  },
+  "additional_items": {
+    "T2-N01": "CLOSED",
+    "T4-N01": "CLOSED"
+  },
+  "closed_in_this_review": [
+    {
+      "id": "W1GT-07",
+      "prior_severity": "P1",
+      "evidence": [
+        "f1.json#single_change",
+        "f1_fields.json",
+        "prior_e1.json"
+      ]
+    },
+    {
+      "id": "W1GT-08",
+      "prior_severity": "P1",
+      "evidence": [
+        "f2.json#adjacent",
+        "prior_e2.json",
+        "prior_runner_replay.json"
+      ]
+    },
+    {
+      "id": "T4-N01",
+      "prior_severity": "P2",
+      "evidence": [
+        "f2.json#adjacent",
+        "f2.json#scope_types"
+      ]
+    }
+  ],
+  "twice_identical_outputs_sha256": {
+    "f1.json": "a2d5abd8d17bc5d67dcdea2eb04672decab00b5896a41a8bea1072e1c8453d64",
+    "f1_fields.json": "c1ec22eb7c0cb3a7ac1b85c8ba003924d6edbb0cdb58e50295a35fb815545065",
+    "f2.json": "fc67ef1c3f646e4e9466680b170fdd294d21414fa3a5926ac5c4eb920c2b4f82"
+  },
+  "prior_replays": {
+    "e1": "unchanged",
+    "e2": "runner SHA-256 pin only in temporary copy",
+    "runner_replay": "unchanged"
+  },
+  "nonregression": {
+    "test_first_red_failures": 1,
+    "test_first_red_total": 6,
+    "green_total": 39,
+    "green_passed": 39,
+    "warnings": 0,
+    "sync": "SYNC_OK",
+    "hygiene_hits": 0
+  },
+  "mock_only": {
+    "F1_verified_json_after_resume": 6,
+    "F1_quarantined_in_strict_tar": 0,
+    "F1_bad_receipts_in_partial": 1,
+    "F2_rejections": 52,
+    "F2_bad_submissions": 0,
+    "F2_control_submissions": 1
+  }
+}

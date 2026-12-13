@@ -1,0 +1,73 @@
+{
+  "unchanged_evaluator_files": [
+    "scripts/suyoung_3d_wave1g.py",
+    "scripts/make_suyoung_3d_wave1g_block.py",
+    "scripts/test_suyoung_3d_wave1g.py"
+  ],
+  "coating_prior_data_paths": 79,
+  "prior_136_locks_unchanged": true,
+  "evaluator_132_136_140_identical": true,
+  "block_check": "SYNC_OK",
+  "hygiene": {
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    },
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    }
+  },
+  "approved": "14a68fc14f7f76a14b920a4e1b4eda5a638cf6bf",
+  "red": "8a6ffdef25be02d0454fa31149177a06238a9e13",
+  "green": "f38854ce0bfd73100fe313be8015d28b15072ed2",
+  "changes_from_approved": [
+    [
+      "A",
+      "docs/collab/agy_to_claude/20261213-0300_practice28-w1g-tools5-closure.md"
+    ],
+    [
+      "A",
+      "docs/reviews/codex_w1g_tools5_closure_request_20261213.md"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh"
+    ],
+    [
+      "M",
+      "scripts/test_suyoung_3d_wave1g_block.py"
+    ]
+  ],
+  "changed_asset_digests": {
+    "scripts/suyoung_3d_wave1g.py": "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a",
+    "scripts/make_suyoung_3d_wave1g_block.py": "76485cbf2f5800d89fcb749f0008e00686730d2c050ea741c32d84a3435de37c",
+    "scripts/test_suyoung_3d_wave1g.py": "80fb5332782732d15c2f37c5b01e7b9267b360453ec11649d575928368b50468",
+    "scripts/test_suyoung_3d_wave1g_block.py": "f050e8b2d96c3f3840e4012757634fa95d6c46b430bba201c7b4aa15650cc666",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": "54b82c8aee24511381253768b7e73ef93e64cf10ee3d5a491d55e41de7158b82",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": "365b59cdd57467bc252ad8e33fe752064edd5f37f9e28c1126ec20bbb86c83b8"
+  },
+  "locked": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md": "4f62b190790cf6860419603eb46bf500c25c431ab8545cb4549682157d9a531b"
+  },
+  "shared_and_seal_unchanged": [
+    "CLAUDE.md",
+    "docs/reviews/findings.json",
+    "docs/session_20260923_progress.md",
+    "docs/data/suyoung_3d_wave1f_20261211"
+  ]
+}

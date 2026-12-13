@@ -1,0 +1,49 @@
+{
+  "commit": "8a6ffdef25be02d0454fa31149177a06238a9e13",
+  "version": "3.12.3",
+  "rc": 1,
+  "ran": 6,
+  "summary": "FAILED (failures=1)",
+  "counts": {
+    "wave1g_block": 6
+  },
+  "assertion_diagnostics": [
+    "AssertionError: True is not false : Strict bundle MUST exclude partial/: ['arm_logs/u10_lane0.log', 'arm_logs/u10_lane1.log', 'arm_logs/w1g_m3_mu25_v00125_10c_s101.log', 'arm_logs/w1g_m3_mu2"
+  ],
+  "warnings": [],
+  "failed": [
+    "test_06_w1gt4_quarantine_exclusion_dup_json_keys_and_explicit_scope_booleans"
+  ],
+  "per_test": [
+    [
+      "test_01_maker_check_sync_and_hygiene_zero_aliases",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_02_fake_slurm_check_vram_start_bundle_and_hygiene",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_03_w1gt07_failed_producer_resume_strict_bundle_and_w1gt05_row0_guard",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_04_w1gt2_c7_artifact_revalidation_and_c8_nested_seed_verdict_guard",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_05_w1gt3_mixed_six_arm_bundle_producer_digest_and_seed_tag_bool_stage",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_06_w1gt4_quarantine_exclusion_dup_json_keys_and_explicit_scope_booleans",
+      "wave1g_block",
+      "FAIL"
+    ]
+  ]
+}
