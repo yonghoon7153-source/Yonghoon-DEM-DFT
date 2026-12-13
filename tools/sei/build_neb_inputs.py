@@ -1038,17 +1038,22 @@ def _parse_composition(spec):
 
 def relaxed_rows(relax_out, symbols):
     """마지막 Program PWSCF 실행에서 수렴한 relax.out 의 최종 좌표 → [[x, y, z], …] (Å).
-    마지막 세그먼트에 Begin final coordinates · End final coordinates · JOB DONE 이 순서대로 다 없거나
-    원자 목록 (심볼 열) 이 다르면 ValueError — 잘린 2차 실행 · 미수렴 좌표를 조용히 승계하지 않는다."""
+    마지막 세그먼트에 명시적 실패(bfgs failed · maximum number of steps · convergence not achieved)가 없고,
+    Begin/End final coordinates · JOB DONE 이 순서대로 있으며, 그 앞에 양성 수렴 표지(bfgs converged)가 있어야 한다."""
     txt = open(relax_out, errors="ignore").read()
     seg = _last_pwscf_segment(txt)
-    if "maximum number of steps has been reached" in seg.lower():
+    low = seg.lower()
+    if "maximum number of steps has been reached" in low:
         raise ValueError(f"{relax_out}: 마지막 실행이 최대 이온 걸음에 걸렸다 (미수렴)")
+    if "bfgs failed" in low or "convergence not achieved" in low or "error in routine" in low:
+        raise ValueError(f"{relax_out}: 마지막 실행에서 BFGS/SCF 수렴 실패가 보고됐다 (미수렴)")
     i2 = seg.rfind("Begin final coordinates")
     e2 = seg.find("End final coordinates", i2) if i2 >= 0 else -1
     j2 = seg.find("JOB DONE", e2) if e2 >= 0 else -1
     if i2 < 0 or e2 < 0 or j2 < 0:
         raise ValueError(f"{relax_out}: 마지막 실행이 완결된 relax 가 아니다 (Begin/End final coordinates · JOB DONE 누락 또는 순서 오류)")
+    if not re.search(r"\bbfgs converged\b", seg[:i2], re.I):
+        raise ValueError(f"{relax_out}: 마지막 실행에 양성 BFGS 수렴 표지(bfgs converged)가 없다")
     rows = _atomic_rows(seg, i2, e2)
     if not rows or [r[0] for r in rows] != list(symbols):
         raise ValueError(f"{relax_out}: 마지막 좌표의 원자 목록이 입력과 다르다 (또는 angstrom 이 아니다)")
@@ -1838,15 +1843,35 @@ def _selftest():
         ck_raises("neutral_non_gbrv_name",
                   lambda: neutral_cell_inputs(os.path.join(_nd, "pw"), "pw", _at, dict(_pool, Zr="Zr.pbe-spn-kjpaw.UPF"), _pp,
                                               "relax", target_formula=_tf_zr), ValueError)
-        # relaxed_rows — 마지막 Program PWSCF 세그먼트에서 수렴 · End final coordinates · JOB DONE 순서 모두 확인 (P0-4)
+        # relaxed_rows — 마지막 Program PWSCF 세그먼트에서 양성 bfgs converged · 실패 거부 · End final coordinates · JOB DONE 순서 확인 (P0-4)
         _ro = os.path.join(_nd, "relax.out")
+        _good_ro = ("Program PWSCF v.7.4.1 starts\n     bfgs converged in  12 scf cycles and   9 bfgs steps\n"
+                    "     End of BFGS Geometry Optimization\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\n"
+                    "Li 0.1 0.2 0.3\nS 1.0 1.0 1.0\nEnd final coordinates\n JOB DONE.\n")
         with open(_ro, "w") as _fh:
-            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
-                      "End final coordinates\n JOB DONE.\n")
+            _fh.write(_good_ro)
         ck("relaxed_rows_ok", relaxed_rows(_ro, ["Li", "S"]), [[0.1, 0.2, 0.3], [1.0, 1.0, 1.0]])
         ck_raises("relaxed_rows_symbols", lambda: relaxed_rows(_ro, ["S", "Li"]), ValueError)
+        with open(_ro, "w") as _fh:                  # 양성 bfgs converged 표지 누락 (FH P0-4)
+            _fh.write("Program PWSCF\nEnd of BFGS Geometry Optimization\nBegin final coordinates\n"
+                      "ATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\nEnd final coordinates\n JOB DONE.\n")
+        ck_raises("relaxed_rows_absent_bfgs_converged", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
+        _bad_bfgs = ("Program PWSCF v.7.4.1 starts\n     bfgs failed after  12 scf cycles and   9 bfgs steps, convergence not achieved\n"
+                     "     End of BFGS Geometry Optimization\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\n"
+                     "Li 0.1 0.2 0.3\nS 1.0 1.0 1.0\nEnd final coordinates\n JOB DONE.\n")
+        with open(_ro, "w") as _fh:                  # 명시적 bfgs failed + Begin/End final coordinates + JOB DONE (FH P0-4)
+            _fh.write(_bad_bfgs)
+        ck_raises("relaxed_rows_bfgs_failed", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
+        with open(_ro, "w") as _fh:                  # 앞 실행 bfgs converged 뒤에 2차 실행 bfgs failed (FH P0-4)
+            _fh.write(_good_ro + _bad_bfgs)
+        ck_raises("relaxed_rows_old_converged_new_bfgs_failed", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
+        with open(_ro, "w") as _fh:                  # bfgs converged 뒤 최종 SCF 실패/에러 문구 동시 출현 (FH P0-4 독립 거부)
+            _fh.write(_good_ro.replace("End of BFGS Geometry Optimization",
+                                       "End of BFGS Geometry Optimization\n     convergence NOT achieved after 200 iterations"))
+        ck_raises("relaxed_rows_converged_then_scf_not_achieved", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
         with open(_ro, "w") as _fh:                  # 마지막 좌표는 찍혔는데 JOB DONE 이 없다 (끝 SCF 중 끊김 · 잘린 파일)
-            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
+            _fh.write("Program PWSCF\n     bfgs converged in  5 scf cycles and   4 bfgs steps\n"
+                      "Begin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.1 0.2 0.3\nS 1.0 1.0 1.0\n"
                       "End final coordinates\n")
         ck_raises("relaxed_rows_no_job_done", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
         with open(_ro, "w") as _fh:                  # nstep 에 걸려 끝났다 (JOB DONE 은 있고 마지막 좌표 블록은 없다)
