@@ -188,8 +188,16 @@ fi
             out_dir.mkdir(parents=True, exist_ok=True)
             (out_dir / "done").mkdir(parents=True, exist_ok=True)
             for arm in ("w1g_m3_mu25_v0025_12c_s101", "w1g_m3_mu25_v0025_10c_s202", "w1g_m3_mu25_v0025_12c_s202"):
-                (out_dir / f"{arm}.json").write_text('{"name":"' + arm + '","physics_result":false}\n', encoding="utf-8", newline="\n")
-                (out_dir / "done" / f"{arm}.done").write_text(f"arm={arm}\nlane=0\nrc=0\nwall_s=1\nru_maxrss_kb=1024\n", encoding="utf-8", newline="\n")
+                npz_b = b"synthetic-npz-" + arm.encode("ascii")
+                (out_dir / f"{arm}.npz").write_bytes(npz_b)
+                npz_sha = hashlib.sha256(npz_b).hexdigest()
+                j_txt = '{"name":"' + arm + '","physics_result":false,"state_npz_sha256":"' + npz_sha + '"}\n'
+                (out_dir / f"{arm}.json").write_text(j_txt, encoding="utf-8", newline="\n")
+                j_sha = hashlib.sha256(j_txt.encode("utf-8")).hexdigest()
+                (out_dir / "done" / f"{arm}.done").write_text(
+                    f"arm={arm}\nlane=0\nrc=0\nwall_s=1\nru_maxrss_kb=1024\njson_sha256={j_sha}\nnpz_bytes={len(npz_b)}\nnpz_sha256={npz_sha}\n",
+                    encoding="utf-8", newline="\n",
+                )
             r7 = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
             self.assertEqual(r7.returncode, 0, r7.stdout + r7.stderr)
             self.assertIn("BUNDLED_OK", r7.stdout)
@@ -238,7 +246,15 @@ fi
             )
             self.assertNotEqual(r9b.returncode, 0)
             s1_go = tmp / "s1_go.json"
-            s1_go.write_text('{"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true}\n', encoding="utf-8", newline="\n")
+            s1_go.write_text(
+                '{"gate":"EVAL_W1G_REFINE_10C_12C","stage":1,"label":"DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",'
+                '"physics_result":false,"stage3_go":false,"three_dimensional_go":false,'
+                '"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true,'
+                '"g0_evidence_errors":[],"tech_reasons":[],"mech_reasons":[],"transport_reasons":[],'
+                '"seeds":{"s101":{"mechanical_verdict":"GO","transport_verdict":"GO","tech_reasons":[],"mech_reasons":[],"transport_reasons":[]},'
+                '"s202":{"mechanical_verdict":"GO","transport_verdict":"GO","tech_reasons":[],"mech_reasons":[],"transport_reasons":[]}}}\n',
+                encoding="utf-8", newline="\n",
+            )
             r9c = subprocess.run(
                 ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(s1_go)],
                 env=base_env, capture_output=True, text=True,
@@ -368,6 +384,122 @@ exec "{sys.executable}" "$@"
             r_bnd_ok = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=base_env, capture_output=True, text=True)
             self.assertEqual(r_bnd_ok.returncode, 0, r_bnd_ok.stdout + r_bnd_ok.stderr)
             self.assertIn("BUNDLED_OK", r_bnd_ok.stdout)
+
+    @unittest.skipIf(sys.platform.startswith("win"), "Fake-Slurm bash execution runs on POSIX/WSL")
+    def test_04_w1gt2_c7_artifact_revalidation_and_c8_nested_seed_verdict_guard(self):
+        """W1G-TOOLS2-1213: W1GT-07 post-completion corruption re-run & bundle refusal; W1GT-08 sub-seed HOLD & gate/stage refusal."""
+        import json as _json
+        with tempfile.TemporaryDirectory(prefix="w1g_w1gt2_") as td:
+            tmp = Path(td)
+            fbin = tmp / "fbin"
+            fbin.mkdir()
+            run_dir = tmp / "run_w1g"
+            code_root = run_dir / "code"
+            out_dir = tmp / "out_reval"
+            run_dir.mkdir()
+
+            tgz_code = tmp / "w1g_code.tgz"
+            r_mk = subprocess.run([sys.executable, str(MAKER), "--make-code-tgz", str(tgz_code)], capture_output=True, text=True)
+            self.assertEqual(r_mk.returncode, 0, r_mk.stdout + r_mk.stderr)
+            code_root.mkdir(parents=True)
+            with tarfile.open(tgz_code, "r:gz") as tf:
+                if sys.version_info >= (3, 12):
+                    tf.extractall(code_root, filter="data")
+                else:
+                    tf.extractall(code_root)
+            shutil.copy2(RUN_SH, run_dir / "w1g_run.sh")
+            (run_dir / "w1g_run.sh").chmod(0o755)
+
+            sub_log = tmp / "subs.txt"
+            call_log = tmp / "calls.txt"
+            _write_exec(fbin / "sinfo", '#!/bin/bash\necho "rtx3090|up|14-00:00:00|2|idle|0/80/0/80"\n')
+            _write_exec(fbin / "squeue", '#!/bin/bash\ncase " $* " in *" -n "*) exit 0 ;; esac\necho "rtx3090-5 12 gres/gpu:rtx3090=2"\n')
+            _write_exec(fbin / "sbatch", f'#!/bin/bash\necho "sub" >> "{sub_log}"\necho "990003"\n')
+            _write_exec(fbin / "nvidia-smi", '#!/bin/bash\necho "0, GPU-a, 24576, 22528"\necho "1, GPU-b, 24576, 22528"\n')
+            stub_prod = tmp / "stub_prod.py"
+            _write_exec(stub_prod, f"""#!/usr/bin/env python3
+import hashlib, json, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args[0] == "U10_UNIT": sys.exit(0)
+nm = args[args.index("--name") + 1]
+with open("{call_log}", "a") as cf: cf.write(nm + "\\n")
+npz_b = (b"valid-npz-payload-" + nm.encode("ascii")) * 8
+Path(args[args.index("--save-state") + 1]).write_bytes(npz_b)
+Path(args[args.index("--out") + 1]).write_text(json.dumps({{"name": nm, "physics_result": False, "state_npz_sha256": hashlib.sha256(npz_b).hexdigest()}}) + "\\n")
+""")
+            pyshim = fbin / "pyshim"
+            _write_exec(pyshim, f"""#!/bin/bash
+if [ "$1" = "-" ]; then
+  case "${{2:-}}" in */suyoung_3d_am_benchmark.py) shift 2; exec "{sys.executable}" - "{stub_prod}" "$@" ;; esac
+fi
+case "$1" in */suyoung_3d_am_benchmark.py) shift; exec "{sys.executable}" "{stub_prod}" "$@" ;; esac
+exec "{sys.executable}" "$@"
+""")
+            env = dict(os.environ, PATH=f"{fbin}:{os.environ['PATH']}", RUN_DIR=str(run_dir), CODE_ROOT=str(code_root),
+                       OUT_DIR=str(out_dir), PY_VENV=str(pyshim), GPU_LANES="2", ASSIGNED_GPU_IDS="0,1", CUDA_VISIBLE_DEVICES="0,1")
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "start-stage1", "--confirm-first-author-go"], env=env, capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=env, capture_output=True).returncode, 0)
+            self.assertEqual(len(call_log.read_text().splitlines()), 3)
+
+            arm0 = "w1g_m3_mu25_v0025_12c_s101"
+            npz_p = out_dir / f"{arm0}.npz"
+            json_p = out_dir / f"{arm0}.json"
+            raw_npz = npz_p.read_bytes()
+            raw_json = json_p.read_bytes()
+
+            # W1GT-07: Corrupt NPZ (1-bit flip, 1-byte truncate), corrupt JSON, or delete NPZ -> bundle rc=2 & resume re-runs ONLY corrupted arm!
+            for mode in ("bitflip", "trunc1b", "json_mod", "npz_del"):
+                if mode == "bitflip":
+                    npz_p.write_bytes(bytes([raw_npz[0] ^ 1]) + raw_npz[1:])
+                elif mode == "trunc1b":
+                    npz_p.write_bytes(b"X")
+                elif mode == "json_mod":
+                    d = _json.loads(raw_json)
+                    d["phi_deformed_j_load"] = 0.999
+                    json_p.write_text(_json.dumps(d) + "\n", encoding="utf-8", newline="\n")
+                elif mode == "npz_del":
+                    npz_p.unlink()
+                r_b = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=env, capture_output=True, text=True)
+                self.assertEqual(r_b.returncode, 2, f"{mode}: bundle must refuse: {r_b.stdout + r_b.stderr}")
+                n_before = len(call_log.read_text().splitlines())
+                r_res = subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=env, capture_output=True, text=True)
+                self.assertEqual(r_res.returncode, 0, r_res.stdout + r_res.stderr)
+                self.assertEqual(len(call_log.read_text().splitlines()) - n_before, 1, f"{mode}: must re-run exactly 1 corrupted arm")
+                r_bok = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=env, capture_output=True, text=True)
+                self.assertEqual(r_bok.returncode, 0, f"{mode}: bundle after clean re-run failed: {r_bok.stdout + r_bok.stderr}")
+
+            # W1GT-08: Nested sub-seed HOLD, g0_evidence_errors, wrong gate/stage -> rc=2 and 0 submissions!
+            base_go = {
+                "gate": "EVAL_W1G_REFINE_10C_12C", "stage": 1,
+                "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+                "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                "mechanical_verdict": "GO", "transport_verdict": "GO", "stage2_eligible": True,
+                "g0_evidence_errors": [], "tech_reasons": [], "mech_reasons": [], "transport_reasons": [],
+                "seeds": {
+                    "s101": {"mechanical_verdict": "GO", "transport_verdict": "GO", "tech_reasons": [], "mech_reasons": [], "transport_reasons": []},
+                    "s202": {"mechanical_verdict": "GO", "transport_verdict": "GO", "tech_reasons": [], "mech_reasons": [], "transport_reasons": []},
+                },
+            }
+            s_before = len(sub_log.read_text().splitlines())
+            for tag, mutate in (
+                ("nested_hold", lambda d: d["seeds"]["s202"].update({"transport_verdict": "SCIENTIFIC_HOLD"})),
+                ("nested_reason", lambda d: d["seeds"]["s202"].update({"transport_reasons": ["s202:rel_tau2_geom16=0.100000>=0.1"]})),
+                ("g0_err", lambda d: d.update({"g0_evidence_errors": ["missing"]})),
+                ("wrong_gate", lambda d: d.update({"gate": "EVAL_W1G_SHIFT_10C"})),
+                ("wrong_stage", lambda d: d.update({"stage": 2})),
+                ("missing_s202", lambda d: d["seeds"].pop("s202")),
+            ):
+                cand = _json.loads(_json.dumps(base_go))
+                mutate(cand)
+                vp = tmp / f"bad_{tag}.json"
+                vp.write_text(_json.dumps(cand) + "\n", encoding="utf-8", newline="\n")
+                r_bad = subprocess.run(
+                    ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(vp)],
+                    env=env, capture_output=True, text=True,
+                )
+                self.assertEqual(r_bad.returncode, 2, f"{tag}: must refuse: {r_bad.stdout + r_bad.stderr}")
+            self.assertEqual(len(sub_log.read_text().splitlines()), s_before)
 
 
 if __name__ == "__main__":

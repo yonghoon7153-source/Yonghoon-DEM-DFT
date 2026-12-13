@@ -1163,6 +1163,113 @@ class TestW1G05DecompositionAndStage2AndIntegrityAndHygiene(unittest.TestCase):
             self.assertEqual(r_int["common_window_box"], [0.05, 0.55])
             self.assertEqual(r_int["points"]["T_12_10"]["n_percolating"], 16)
 
+    def test_20_w1gt2_nonuniform_rational_tie_nonfinite_qc_missing_npz_arrays_and_nan_lid(self):
+        """W1G-TOOLS2-1213 regressions: W1GT-01 non-uniform tie, W1GT-03 1e400/NaN & missing NPZ fields, T2-N01 NaN lid."""
+        import subprocess
+        from unittest.mock import patch
+        w1f_dir = REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211"
+        g0_real = w1g.attach_g0_tau2_from_w1f_aggregate(
+            w1f_dir / "tau2_geom16_all8.json",
+            w1f_dir / "return_402802" / "out" / "w1f_m3_mu25_v0025_10c_s101.json",
+        )
+        ev = _make_valid_g0_evidence()
+
+        # 1. W1GT-01: Non-uniform 16-row exact 9/10 tie (15x 5.0 + 1x 5.001 vs 15x 4.5 + 1x 4.5009) MUST be SCIENTIFIC_HOLD!
+        g2 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0)
+        g3 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.5)
+        for rec, tx in ((g2, 5.001), (g3, 4.5009)):
+            blk = rec["tau2_geom16"]
+            blk["offsets"][1]["tau2_bulk_fv"] = tx
+            blk["offsets"][1]["sigma_se_rel_fv"] = round(blk["offsets"][1]["phi_se_voxel"] / tx, 6)
+            blk.update(w1g.aggregate_tau2_geom16_w1g(blk["offsets"]))
+        r_tie = w1g.evaluate_w1g_refine_stage1(
+            copy.deepcopy(g0_real),
+            _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27),
+            g2, g3, g0_evidence=ev,
+        )
+        self.assertEqual(r_tie["transport_verdict"], "SCIENTIFIC_HOLD", r_tie)
+        self.assertFalse(r_tie["stage2_eligible"])
+
+        # Same exact rational check for 5% tie (15x 5.0 + 1x 5.001 vs 15x 4.75 + 1x 4.75095 -> exact 19/20)
+        g0_qs = _make_valid_arm_receipt("w1f_m3_mu25_v0025_10c_s101", tau2_g16=5.0)
+        g4_qs = _make_valid_arm_receipt("w1g_m3_mu25_v00125_10c_s101", tau2_g16=4.75)
+        for rec, tx in ((g0_qs, 5.001), (g4_qs, 4.75095)):
+            blk = rec["tau2_geom16"]
+            blk["offsets"][1]["tau2_bulk_fv"] = tx
+            blk["offsets"][1]["sigma_se_rel_fv"] = round(blk["offsets"][1]["phi_se_voxel"] / tx, 6)
+            blk.update(w1g.aggregate_tau2_geom16_w1g(blk["offsets"]))
+        r_qs5 = w1g.evaluate_w1g_qs_10c(g0_qs, g4_qs, g0_evidence=ev)
+        self.assertEqual(r_qs5["transport_verdict"], "SCIENTIFIC_HOLD", r_qs5)
+
+        # 2. W1GT-03a: 1e400 overflow / NaN QC field in CLI EVAL_STAGE1 MUST overwrite prior GO with rc=2 TECH_ERROR (0 Traceback)!
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            g1 = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s101", tau2_g16=5.27)
+            g2_ok = _make_valid_arm_receipt("w1g_m3_mu25_v0025_10c_s202", tau2_g16=5.0)
+            g3_ok = _make_valid_arm_receipt("w1g_m3_mu25_v0025_12c_s202", tau2_g16=4.75)
+            for lbl, obj in (("g0", g0_real), ("g1", g1), ("g2", g2_ok), ("g3", g3_ok), ("g0-evidence", ev)):
+                (tdp / f"{lbl}.json").write_text(json.dumps(obj), encoding="utf-8", newline="\n")
+            g3_txt = (tdp / "g3.json").read_text(encoding="utf-8").replace(
+                '"hold_servo_max_abs_v_over_vslow": 0.04',
+                '"hold_servo_max_abs_v_over_vslow": 1e400',
+            )
+            (tdp / "g3.json").write_text(g3_txt, encoding="utf-8", newline="\n")
+            out_p = tdp / "verdict.json"
+            out_p.write_text('{"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true,"stale":true}\n', encoding="utf-8", newline="\n")
+            proc = subprocess.run(
+                [
+                    sys.executable, str(SCRIPTS / "suyoung_3d_wave1g.py"), "EVAL_STAGE1",
+                    "--g0", str(tdp / "g0.json"), "--g1", str(tdp / "g1.json"),
+                    "--g2", str(tdp / "g2.json"), "--g3", str(tdp / "g3.json"),
+                    "--g0-evidence", str(tdp / "g0-evidence.json"), "--out", str(out_p),
+                ],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, 2, proc.stderr + proc.stdout)
+            self.assertNotIn("Traceback", proc.stderr)
+            ov = json.loads(out_p.read_text(encoding="utf-8"))
+            self.assertFalse(ov.get("stale", False))
+            self.assertEqual(ov["mechanical_verdict"], "TECH_ERROR")
+            self.assertFalse(ov["stage2_eligible"])
+
+            # 3. W1GT-03b: Declared NPZ missing am_pts_load / se_pts_load / z_after_load or 0-row array MUST fail closed (TECH_ERROR)!
+            for tag, arrays in (
+                ("missing_am", dict(z_after_load=[g3_ok["z_after_load_box"]], se_pts_load=[[0.1, 0.1, 0.05]])),
+                ("missing_se", dict(z_after_load=[g3_ok["z_after_load_box"]], am_pts_load=[[0.1, 0.1, 0.05]])),
+                ("empty_am", dict(z_after_load=[g3_ok["z_after_load_box"]], se_pts_load=[[0.1, 0.1, 0.05]], am_pts_load=np.empty((0, 3)))),
+                ("missing_z", dict(se_pts_load=[[0.1, 0.1, 0.05]], am_pts_load=[[0.1, 0.1, 0.05]])),
+            ):
+                fp_npz = tdp / f"{tag}.npz"
+                np.savez(fp_npz, **arrays)
+                kw = w1g._npz_floor_check_kwargs_w1g(fp_npz, cells_per_d_se=12, ram_preflight_override={"host_mem_avail_bytes": 64 * GIB})
+                self.assertIn("npz_load_error", kw, f"{tag} should fail closed: {kw}")
+
+            # 4. T2-N01 (P2): NaN lid in 12c NPZ refused rc=2 with 0 solver calls & CLI overwrites stale diagnostic!
+            def _mk_win(p, nx, top):
+                np.savez(
+                    p, se_pts_load=np.array([[0.1, 0.1, 0.2]]), se_gids=np.zeros(1, dtype=int),
+                    am_centers_load_box=np.empty((0, 3)), am_radii_box=np.empty(0),
+                    am_pts_load=np.empty((0, 3)), am_gids=np.empty(0, dtype=int),
+                    lx_um=[1.0], ly_um=[1.0], lz_um=[1.0], z_floor_box=[0.05], z_after_load=[top],
+                    dx=[1.0 / nx], nx=[nx], ny=[nx], pvol_se_box=[1e-3], pvol_am_box=[1e-3],
+                )
+            p10, p12 = tdp / "d10.npz", tdp / "d12.npz"
+            _mk_win(p10, 10, 0.55)
+            _mk_win(p12, 12, float("nan"))
+            r_nan = w1g.run_cpu_decomposition_from_npzs(p10, p12, seed_label="nan12", ram_preflight_override={"host_mem_avail_bytes": 64 * GIB})
+            self.assertEqual(r_nan["rc"], 2, r_nan)
+            self.assertEqual(r_nan["status"], "REFUSED_WINDOW_MISMATCH")
+            # Must serialize cleanly under allow_nan=False
+            json.dumps(r_nan, allow_nan=False)
+            diag_p = tdp / "diag.json"
+            diag_p.write_text('{"rc":0,"stale":true}\n', encoding="utf-8", newline="\n")
+            with patch.object(w1g, "probe_live_ram_budget", return_value={"host_mem_avail_bytes": 64 * GIB}):
+                rc_cli_dc = w1g.main(["RUN_CPU_DECOMP", "--npz-10c", str(p10), "--npz-12c", str(p12), "--seed-label", "nan12", "--out", str(diag_p)])
+            self.assertEqual(rc_cli_dc, 2)
+            dc_ov = json.loads(diag_p.read_text(encoding="utf-8"))
+            self.assertFalse(dc_ov.get("stale", False))
+            self.assertEqual(dc_ov["rc"], 2)
+
 
 if __name__ == "__main__":
     unittest.main()
