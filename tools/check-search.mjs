@@ -59,7 +59,9 @@ for (const m of mascots.filter(m => !m.secret)) check(names(m.name), t => t.masc
 for (const r of mountains.ranges) check(names(r.name), t => t.rangeNo === r.no, r.name.ja);
 for (const c of conversation.cards) check([c.ja, c.reading, c.ko, c.en, c.jaExample, c.koExample, c.enExample],
   t => t.kind === 'card' && t.deckId === 'conversation' && t.cardId === c.id, c.id);
-for (const n of [words.today, ...words.notebooks, ...words.resources]) {
+assert.deepEqual(Object.keys(words), ['resources']);
+for (const n of words.resources) {
+  assert(!/notion\.(com|so)/i.test(n.url));
   check([n.title, n.label, n.provider], t => t.kind === 'study' && t.url === n.url, n.title);
 }
 const regionalNews = currentNews();

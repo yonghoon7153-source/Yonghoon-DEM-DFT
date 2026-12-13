@@ -182,6 +182,7 @@ if (steps.includes('words')) {
     await ready(p);
     await p.click('#words-link');
     await p.waitForSelector('#words-page:not([hidden])');
+    await p.waitForSelector('#word-panel-0 :is(.study__card, .study__empty)');
     await p.screenshot({ path: `${out}/23-words-${name}.png` });
     await p.locator('.words__resources').scrollIntoViewIfNeeded();
     await p.screenshot({ path: `${out}/24-word-resources-${name}.png` });

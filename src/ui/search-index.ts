@@ -188,15 +188,11 @@ function buildIndex(regionalNews: ReturnType<typeof currentNews>) {
       c.reading, c.ko, c.en, c.category, c.jaExample, c.koExample, c.enExample, conversation.title, '생활 회화');
   }
   add('오늘의 단어', '단어 카드', '학습', { kind: 'study', hash: '#words' }, '今日のことば', '단어 카드');
-  add('내 일본어 기록', 'Notion', '학습', { kind: 'study', hash: '#words/notion' }, '노션', 'Notion');
+  add('내 일본어 기록', '오늘의 일본어', '학습', { kind: 'study', hash: '#words/notion' }, '노션', 'Notion', '오늘의 일본어 단어', '일본어 단어장');
   add('오늘의 영상', '재생목록', '학습', { kind: 'study', hash: '#words/videos' });
   for (const v of videos) add(v.title, join(v.date, v.japaneseTitle), '오늘의 영상',
     { kind: 'study', hash: '#words/videos/' + v.date }, v.japaneseTitle, ...dates(v.date));
-  add('함께 보는 회화 노트', '일본어 · 영어', '학습 노트', { kind: 'study', hash: '#words', headingId: 'words-related-title' });
   add('더 공부하고 싶다면', 'Codex 추천', '학습 자료', { kind: 'study', hash: '#words', headingId: 'words-resources-title' });
-  for (const n of [{ ...words.today, label: '' }, ...words.notebooks]) {
-    add(n.title, join('Notion', n.label), '학습 노트', { kind: 'study', hash: '#words', url: n.url });
-  }
   for (const r of words.resources) add(r.title, r.provider, '학습 자료',
     { kind: 'study', hash: '#words', url: r.url }, r.provider, r.description);
 

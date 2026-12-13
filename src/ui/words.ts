@@ -3,7 +3,6 @@ import { el } from './dom';
 import { createStudyVideos } from './study-videos';
 import { createWordCards } from './word-cards';
 
-// Cards are a reading view. Notion remains the source of the learning content.
 export function createWordsPage() {
   const app = document.getElementById('app')!;
   const page = document.getElementById('words-page')!;
@@ -19,15 +18,6 @@ export function createWordsPage() {
   let returnHash = '';
   const back = el('a', { class: 'words__back', href: home }, '← 지도로 돌아가기');
   const title = el('h1', { id: 'words-title', tabindex: '-1' }, '오늘의 단어');
-  const notebooks = el('div', { class: 'words__notebooks' });
-  for (const note of words.notebooks) {
-    notebooks.append(el('a', { class: 'words__notebook', href: note.url, target: '_blank', rel: 'noopener noreferrer' },
-      el('span', { class: 'words__language', lang: note.lang }, note.label),
-      el('span', {}, note.title),
-      el('span', { class: 'words__arrow', 'aria-hidden': 'true' }, '↗'),
-      el('span', { class: 'sr-only' }, ' (Notion, 새 탭)'),
-    ));
-  }
   const resources = el('ul', { class: 'words__resources' });
   for (const resource of words.resources) {
     resources.append(el('li', {}, el('a', {
@@ -50,9 +40,6 @@ export function createWordsPage() {
   });
   const wordContent = el('div', {},
     cards.root,
-    el('section', { class: 'words__related', 'aria-labelledby': 'words-related-title' },
-      el('h2', { id: 'words-related-title' }, '함께 보는 회화 노트'), notebooks,
-    ),
     el('section', { class: 'words__related', 'aria-labelledby': 'words-resources-title' },
       el('h2', { id: 'words-resources-title' }, '더 공부하고 싶다면'),
       el('p', { class: 'words__resource-intro' }, 'Codex 추천 · 상황별 회화와 단어의 쓰임을 확인하는 공식 학습 자료예요.'),

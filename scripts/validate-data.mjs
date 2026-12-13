@@ -2,6 +2,7 @@
 // Deliberately dependency-free; the *.schema.json files document the shapes for editors.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { validateJapaneseFeed } from './validate-japanese-feed.mjs';
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
 const { regions, groups = [] } = read('regions.json');
@@ -83,6 +84,12 @@ const mascotIdSet = new Set();
 for (const m of mascots) { if (mascotIdSet.has(m.id)) err(`mascot ${m.id}: duplicate id`); mascotIdSet.add(m.id); }
 
 // notes.json (mind-map layer)
+// The map and study navigation share a public bundle. Neither should link back to a source DB.
+const studyLinks = read('words.json');
+if (Object.keys(studyLinks).join(',') !== 'resources' ||
+    /https?:\/\/(?:[\w-]+\.)*notion\.(?:so|com|site)(?:[/?#:]|$)/i.test(JSON.stringify([notesDb, studyLinks]))) {
+  err('Public map and study content must not link to Notion');
+}
 const prefNotes = notesDb.prefectures ?? {};
 for (const slug of slugs) if (!prefNotes[slug]) err(`notes: prefectures.${slug} missing (use "items": [])`);
 for (const [slug, v] of Object.entries(prefNotes)) if (!slugs.has(slug)) err(`notes: unknown prefecture "${slug}"`);
@@ -342,6 +349,20 @@ for (const c of wordDeck.cards ?? []) {
   }
   if (c.exampleOrigin !== 'authored') err(`word-cards ${c.id}: label authored examples`);
   if (c.notionUrl || c.sourcePageId || c.raw_json) err(`word-cards ${c.id}: private source data must not be published`);
+}
+
+// The public Japanese feed must contain only the approved text and day lists.
+try {
+  const file = new URL('../public/study-feed/japanese.v1.json', import.meta.url);
+  const text = readFileSync(file, 'utf8');
+  validateJapaneseFeed(text);
+  const cards = new Map(JSON.parse(text).cards.map(c => [c.id, c]));
+  for (const [id, v] of Object.entries(read('japanese-public-edits.json'))) {
+    if (!cards.has(id) || !onlyKeys(v, ['ja','reading','ko']) ||
+        !['ja','reading','ko'].every(k => v[k] === cards.get(id)[k])) err('Japanese card edits do not match the public feed');
+  }
+} catch (error) {
+  err(`japanese.v1.json: ${error.code ? 'missing or unreadable file' : error.message}`);
 }
 
 // Public transport contains ciphertext only; connection profiles and keys stay private.

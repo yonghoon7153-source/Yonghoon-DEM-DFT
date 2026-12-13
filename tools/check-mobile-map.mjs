@@ -3,7 +3,11 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const words = require('../data/words.json');
+const japanese = require('../public/study-feed/japanese.v1.json');
+const day = Object.keys(japanese.today.ja).find(d => japanese.today.ja[d].length);
+assert(day, 'Expected at least one daily Japanese review');
+const first = japanese.cards.find(c => c.id === japanese.today.ja[day][0]);
+const feedPath = '/study-feed/japanese.v1.json';
 const base = new URL(process.env.BASE || 'http://localhost:4173/');
 assert(['localhost', '127.0.0.1', '[::1]'].includes(base.hostname), 'Use a local preview server');
 const browser = await chromium.launch({
@@ -26,33 +30,14 @@ async function checkCenters(page, selector) {
 async function checkRecords(page) {
   await page.getByRole('tab', { name: '내 일본어 기록', selected: true }).waitFor();
   const records = page.getByRole('tabpanel', { name: '내 일본어 기록' });
-  const source = records.locator('.study__connect a[href]');
-  await source.waitFor({ state: 'visible' });
-  assert.equal(await source.getAttribute('href'), words.today.url);
+  await records.locator('.study__personal .study__card[data-face="front"]').waitFor();
+  assert.equal(await records.getByRole('button', { name: '오늘', exact: true }).getAttribute('aria-pressed'), 'true');
+  assert.equal(await page.locator('#words-page :is(.study__cover, .words__notebooks, .study__source[href], a[href*="notion."])').count(), 0);
   return records;
 }
 
-async function checkDailyRecords(page) {
-  // Reverse the file order so falling back to the full deck cannot pass as today's review.
-  await page.evaluate(() => {
-    const ja = Object.fromEntries(Array.from({ length: 31 }, (_, i) => [i + 1, ['star', 'moon']]));
-    localStorage.setItem('nihonchizu.private-deck.v1', JSON.stringify({
-      schemaVersion: 1, deckId: 'mobile-test', title: '테스트 단어장', today: { ja, en: {} },
-      cards: [
-        { id: 'moon', ja: '月', reading: 'つき', ko: '달' },
-        { id: 'star', ja: '星', reading: 'ほし', ko: '별' },
-      ],
-    }));
-  });
-  await page.goto('about:blank');
-  await page.goto(new URL('#words', base).href);
-  const records = await checkRecords(page);
-  const card = records.locator('.study__card');
-  const expression = card.locator('.study__expression');
-  await expression.waitFor();
+async function firstCardPosition(page, records) {
   await page.evaluate(() => document.fonts.ready);
-  assert.equal(await expression.textContent(), '星');
-
   // Measure before any tap or focus. The lower part of the card may extend below a short landscape screen.
   const layout = await records.evaluate(panel => {
     const notebook = document.getElementById('words-page');
@@ -65,15 +50,49 @@ async function checkDailyRecords(page) {
         && text.left >= 0 && text.right <= innerWidth,
       x: text.left + text.width / 2, y: text.top + text.height / 2,
       cardBottom: rect('.study__card').bottom, toolbarTop: rect('.study__toolbar').top,
-      linkTop: rect('.study__connect a[href]').top,
+      overflow: notebook.scrollWidth - notebook.clientWidth,
     };
   });
   assert.equal(layout.scroll, 0);
   assert.equal(layout.windowScroll, 0);
   assert(layout.fits, `First expression out of view: ${JSON.stringify(layout)}`);
-  assert(layout.cardBottom <= layout.toolbarTop && layout.cardBottom <= layout.linkTop,
-    `Expected the card before controls and Notion: ${JSON.stringify(layout)}`);
+  assert(layout.cardBottom <= layout.toolbarTop && layout.overflow <= 1,
+    `Expected the card before controls without overflow: ${JSON.stringify(layout)}`);
+  return layout;
+}
 
+async function checkPublicRecords(page) {
+  const records = await checkRecords(page);
+  const expression = records.locator('.study__expression');
+  assert.equal(await expression.textContent(), first.ja.trim());
+  assert.equal(await records.locator('.study__reading').textContent(), first.reading.trim());
+  assert.equal(await records.getByRole('button', { name: 'English', exact: true }).count(), 0);
+  const { x, y } = await firstCardPosition(page, records);
+  await page.touchscreen.tap(x, y);
+  assert.equal(await expression.textContent(), first.ko.trim());
+}
+
+async function checkDailyRecords(page, requests) {
+  // Reverse the file order so falling back to the full deck cannot pass as today's review.
+  await page.evaluate(() => {
+    const ja = Object.fromEntries(Array.from({ length: 31 }, (_, i) => [i + 1, ['star', 'moon']]));
+    localStorage.setItem('nihonchizu.private-deck.v1', JSON.stringify({
+      schemaVersion: 1, deckId: 'mobile-test', title: '테스트 단어장', today: { ja, en: {} },
+      cards: [
+        { id: 'moon', ja: '月', reading: 'つき', ko: '달' },
+        { id: 'star', ja: '星', reading: 'ほし', ko: '별' },
+      ],
+    }));
+  });
+  const before = requests.length;
+  await page.goto('about:blank');
+  await page.goto(new URL('#words', base).href);
+  const records = await checkRecords(page);
+  const card = records.locator('.study__card');
+  const expression = card.locator('.study__expression');
+  assert.equal(await expression.textContent(), '星');
+  assert.equal(requests.length, before, 'A saved deck takes precedence over the public feed');
+  const layout = await firstCardPosition(page, records);
   await page.touchscreen.tap(layout.x, layout.y);
   assert.equal(await card.getAttribute('data-face'), 'back');
   assert.equal(await expression.textContent(), '별');
@@ -84,7 +103,8 @@ async function checkDailyRecords(page) {
   assert.equal(await records.locator('.study__count').textContent(), '2 / 2');
 }
 
-async function check(page) {
+async function check(page, requests) {
+  await page.clock.setFixedTime(new Date(`2026-01-${day.padStart(2, '0')}T00:30:00+09:00`));
   await page.goto(base.href);
   await page.locator('.map svg path.pref').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
@@ -97,9 +117,11 @@ async function check(page) {
   assert.equal(await page.locator('#panel .word-save').count(), 0);
   await page.tap('#panel-close');
 
+  assert.equal(requests.length, 0, 'No Japanese feed while the map is open');
   await page.tap('#words-link');
   await page.waitForURL(url => url.hash === '#words');
-  await checkRecords(page);
+  await checkPublicRecords(page);
+  assert.deepEqual(requests, ['GET']);
   assert.equal(await page.locator('.study [role="tab"]').filter({ hasText: /^(지도 단어|한자)$/ }).count(), 0);
 
   const conversation = page.getByRole('tab', { name: '생활회화' });
@@ -111,10 +133,12 @@ async function check(page) {
   await star.tap();
   assert.equal(await star.getAttribute('aria-pressed'), 'true');
 
-  // Open the legacy bookmark in a fresh document without clearing this browser's saved cards.
+  // Test a cold legacy bookmark without clearing this browser's conversation bookmarks.
+  await page.evaluate(() => localStorage.removeItem('nihonchizu.public-japanese.v1'));
   await page.goto('about:blank');
   await page.goto(new URL('#words/notion', base).href);
-  await checkRecords(page);
+  await checkPublicRecords(page);
+  assert.deepEqual(requests, ['GET', 'GET']);
   await conversation.tap();
   await cards.getByRole('button', { name: '저장한 단어', exact: true }).tap();
   assert.equal(await cards.locator('.study__count').textContent(), '1 / 1');
@@ -145,7 +169,7 @@ async function check(page) {
     assert((await node.textContent()).includes(value), query);
     await checkCenters(page, selector);
   }
-  await checkDailyRecords(page);
+  await checkDailyRecords(page, requests);
 }
 
 try {
@@ -154,11 +178,22 @@ try {
     const page = await browser.newPage({ viewport: { width, height }, locale: 'ko-KR', hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
     page.setDefaultTimeout(10000);
     page.on('pageerror', error => failures.push(`${size} ${error.message}`));
+    const requests = [];
     await page.route('**/*', route => {
-      const url = new URL(route.request().url());
-      return url.origin === base.origin && !url.pathname.includes('/study-feed/') ? route.continue() : route.abort();
+      const request = route.request(), url = new URL(request.url());
+      if (request.method() !== 'GET' || /(^|\.)notion\.(com|so|site)$/.test(url.hostname)) {
+        failures.push(`${size} unexpected ${request.method()} to ${url.hostname}`);
+        return route.abort();
+      }
+      if (url.origin !== base.origin) return route.abort();
+      if (url.pathname === feedPath) requests.push(request.method());
+      else if (url.pathname.includes('/study-feed/')) {
+        failures.push(`${size} unexpected study feed`);
+        return route.abort();
+      }
+      return route.continue();
     });
-    try { await check(page); console.log(`${size} OK`); }
+    try { await check(page, requests); console.log(`${size} OK`); }
     catch (error) { failures.push(`${size} ${error.message}`); }
     finally { await page.close(); }
   }
