@@ -1,0 +1,107 @@
+{
+  "request_id": "W1G-TOOLS4-1213",
+  "reviewer": "CODEX",
+  "target_commit": "220b3b136f046cda60fd7fa5dd63e1e12ed66cd7",
+  "source_commit": "8e38db5df672a18cb8294091046c5008cb89f790",
+  "review_tree": "000f7ef81593a4d8a5789692c15f778c89b5828e",
+  "implementation_commit": "2decf8d30b7f43c13897c038d497004468c7535f",
+  "input_sha256": "b7ec05ec472b94413dd0c4d0447e918cd89b4b5cc5e7e8c0c95d8035d8c81211",
+  "verdict": "HOLD",
+  "dispositions": {
+    "evaluator": "GO",
+    "runner_and_paste_block": "HOLD"
+  },
+  "gpu_launch_authorized": false,
+  "independence_note": "실무 인계 ZIP을 별도 로컬 클론에 반입해 Codex가 모의 생산자와 모의 제출로 독립 재현했다.",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "counts": {
+    "closed": 6,
+    "open": 2,
+    "P0": 0,
+    "P1": 2,
+    "P2": 1,
+    "P3": 0
+  },
+  "answers": {
+    "E1": "OPEN P1. 생산자 해시 3/3, 두 단계 합본 8/8, 추가 손상 14/14의 복구 전 처리는 기대와 일치했다. 복구 후 엄격 tar에서 검증 6팔 외 구 영수증 1개를 확인했다.",
+    "E2": "OPEN P1. 기존 모양 검사 9/9, 판정 검사 11/11과 별도 음성 32/32 통과. 정상 GO만 제출하는 규칙이 중복 키 입력에서 깨진다.",
+    "E3": "GO 유지. 평가기·생성기·평가기 시험 3파일 바이트 동일. #134의 5건 중 1건 실패 후 #135의 38/38 통과, 경고 0건. 잠금·위생·동기화 통과."
+  },
+  "findings": [
+    {
+      "id": "W1GT-07",
+      "priority": "P1",
+      "status": "OPEN",
+      "blocking": true,
+      "location": "w1g_run.sh L481–484,794–835,863–880",
+      "finding": "손상 팔 1개 복원 후 검증 완료 6팔의 엄격 tar와 SHA 목록에 이전 손상 영수증이 추가로 들어간다.",
+      "minimal_fix": "엄격 반환에서 격리본을 제외하고 복원 후에도 검증된 영수증만 포함되는지 확인한다.",
+      "evidence": [
+        "e1.json#single_change",
+        "e1.json#six_damage",
+        "prior_runner_replay.json#d3_producer_digest"
+      ]
+    },
+    {
+      "id": "W1GT-08",
+      "priority": "P1",
+      "status": "OPEN",
+      "blocking": true,
+      "location": "w1g_run.sh L644–648,654–692",
+      "finding": "같은 seeds 객체에 s202 HOLD와 GO를 함께 넣으면 순서에 따라 모의 제출 1회 또는 0회다. 중복 seed_tag도 같다.",
+      "minimal_fix": "모든 JSON 객체에서 중복 키를 파싱 시 거부하고 양순서 제출 0회를 확인한다.",
+      "evidence": [
+        "e2.json#adjacent",
+        "e2.json#control",
+        "e2.json#required"
+      ]
+    },
+    {
+      "id": "T4-N01",
+      "priority": "P2",
+      "status": "OPEN",
+      "blocking": false,
+      "location": "w1g_run.sh L685–687",
+      "finding": "z_alignment_tested, contact_area_gated, auto_rerun_on_recontact가 하나씩 없어도 명시적 false로 처리된다.",
+      "minimal_fix": "선언 필드 존재와 false를 함께 검사하기를 권한다.",
+      "evidence": [
+        "e2.json#adjacent",
+        "e2.json#required"
+      ]
+    }
+  ],
+  "not_verified": [
+    "외부 NPZ 실물",
+    "생산 실행과 물리 수치",
+    "실장치와 현장 스케줄러 동작"
+  ],
+  "prior_items": {
+    "W1GT-01": "CLOSED",
+    "W1GT-02": "CLOSED",
+    "W1GT-03": "CLOSED",
+    "W1GT-04": "CLOSED",
+    "W1GT-05": "CLOSED",
+    "W1GT-06": "CLOSED",
+    "W1GT-07": "OPEN",
+    "W1GT-08": "OPEN"
+  },
+  "additional_items": {
+    "T2-N01": "CLOSED",
+    "T4-N01": "OPEN_NONBLOCKING"
+  },
+  "prior_probe_sha256": {
+    "eval_replay.py": "29bdc183495893dc9c66c88f5a35a9718a2502dcd90bf1d4edc8ac602bc3cf62",
+    "runner_replay.py": "8ecc02dbd80f0cf10db0472dc847752c3709dc80f477cddb3580d3caf2350c2c",
+    "window.py": "bbe5f64a00d8e6aa7a646e6e381ee4cc4b4cac2cdfa8d4e90fa261b44dc76d1d"
+  },
+  "twice_identical_outputs_sha256": {
+    "e1.json": "fd68a5396dfd67b054c42c30b2c40b71c88106b9d93aca0a8472a0961087ae80",
+    "e2.json": "5c6f0ff42a7d2e027a22789f3d9fd5e83b3a17e5aa9d612424b89418c79fe168"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "commit": "175b2bc7bf7bf9cc10987ef41a4d91d88ce3a3d4",
+  "version": "3.12.3",
+  "rc": 1,
+  "ran": 5,
+  "summary": "FAILED (failures=1)",
+  "counts": {
+    "wave1g_block": 5
+  },
+  "assertion_diagnostics": [
+    "AssertionError: 0 == 0 : DECL_MODE=missing must fail batch"
+  ],
+  "warnings": [],
+  "failed": [
+    "test_05_w1gt3_mixed_six_arm_bundle_producer_digest_and_seed_tag_bool_stage"
+  ],
+  "per_test": [
+    [
+      "test_01_maker_check_sync_and_hygiene_zero_aliases",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_02_fake_slurm_check_vram_start_bundle_and_hygiene",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_03_w1gt07_failed_producer_resume_strict_bundle_and_w1gt05_row0_guard",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_04_w1gt2_c7_artifact_revalidation_and_c8_nested_seed_verdict_guard",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_05_w1gt3_mixed_six_arm_bundle_producer_digest_and_seed_tag_bool_stage",
+      "wave1g_block",
+      "FAIL"
+    ]
+  ]
+}
