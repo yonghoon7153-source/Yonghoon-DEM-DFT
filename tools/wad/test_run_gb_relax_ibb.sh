@@ -112,7 +112,7 @@ chk 1 'grep -qE "시작 01_gb_relax \(gpumem 줄 0\)$" "$R/chain.log" && grep -q
 chk 1 '[ "$(grep -c "^-np 1$" "$T/mpi.txt")" = 2 ]'; chk 1 '[ -s "$R/R0.txt" ] && [ -s "$R/manifest.json" ] && cmp -s "$R/SHA256SUMS" "$T/src/SHA256SUMS"'
 chk 1 '[ "$(py "s = g._r0_state(d, man); print(s[\"pass\"], {k: round(v, 3) for k, v in s[\"gpumem\"][\"per_state_GiB\"].items()})" "$R")" = "True {'"'"'01_gb_relax'"'"': 1.953, '"'"'02_open_relax'"'"': 2.93}" ]'
 chk 1 'grep -q "R0 NGPU=1 PER_CARD_GB=10.00" "$R/node.txt"'
-chk 1 'grep -qE "^101 fakenode [0-9]+$" "$T/running_seen.txt"'; chk 1 '[ "$(sort -u "$T/nk.txt")" = "-nk 1" ]'; chk 1 '[ "$(cat "$T/env_seen.txt")" = "$T/home/work/pseudo 1" ]'; chk 1 'cmp -s "$R/PSEUDO_SHA256" "$T/src/PSEUDO_SHA256"'
+chk 1 'grep -qE "^101 fakenode [0-9]+$" "$T/running_seen.txt"'; chk 1 '[ "$(sort -u "$T/nk.txt")" = "-nk 1" ]'; chk 1 '[ "$(cat "$T/env_seen.txt")" = "$(readlink -f "$R")/pseudo_local 1" ] && [ -f "$R/pseudo_local/Li.pbe-s-van_ak.UPF" ] && [ ! -w "$R/pseudo_local/Li.pbe-s-van_ak.UPF" ]'; chk 1 'cmp -s "$R/PSEUDO_SHA256" "$T/src/PSEUDO_SHA256"'
 chk 1 '[ "$(watchv 101)" = "판정   단계 수렴 (카드 R1 꼴) 2/2 ✅ · R0 통과 · 값 · 나머지 게이트는 판독 도구로 (gb_rigid_separation.py read --relax)" ]'
 # ② R0 — 식 없음 (3 장) · 넘음 · 문턱 그 자리 (23.00 통과 · 23.01 걸림) · 줄 없음 (4 장)
 mkfake; rc=$(run 201 NGPU=3 FAKE_NGPU=3); R=$(J 201)
@@ -341,6 +341,27 @@ printf '#!/bin/bash\n/bin/rm "$@"\nif [ "$1" = -rf ] && [ "$2" = "./tmp_01_gb_re
 chmod +x "$T/bin/rm"
 rc=$(run 1237)
 chk "12u FL P1-4 음성 단계1 영수증 완료 뒤 단계2 직전 입력 변조 → 단계2 직전 rc=3 차단 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && [ -s "$(J 1237)/01_gb_relax.receipt" ] && grep -q "단계 시작 전 입력/SHA256SUMS" "$(J 1237)/STOPPED.txt"'
+# 12v–12y FO P1-3: 작업 전용 불변 pseudo_local 격리 · 실행 중 공용 UPF 교체 차단 · pseudo_local 사후 변조 rc=3/영수증 미발급/오염 표지 · 복원 뒤 재개 차단
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 02_open_relax.in ] \&\& [ "${SWAP_SHARED_PP:-0}" = 1 ]; then printf "drifted shared\n" > "'"$T"'/home/work/pseudo/Li.pbe-s-van_ak.UPF"; fi; if ! cmp -s "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF" "'"$T"'/orig_upf"; then echo "$f" >> "'"$T"'/pp_drift.txt"; fi;|' "$T/bin/pw.x"
+cp "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF" "$T/orig_upf"
+rm -f "$T/pp_drift.txt"
+rc=$(run 1238 SWAP_SHARED_PP=1); R=$(J 1238)
+chk "12v FO P1-3 양성 실행 중 공용 UPF 교체해도 pw.x 는 검증된 pseudo_local 만 열람 → 드리프트 0 · rc=0" '[ "$rc" = 0 ] && [ ! -s "$T/pp_drift.txt" ] && [ -s "$R/02_open_relax.receipt" ]'
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_LOCAL_PP:-0}" = 1 ]; then chmod u+w "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; printf "drifted local\n" > "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; fi;|' "$T/bin/pw.x"
+rc=$(run 1239 TAMPER_LOCAL_PP=1); OLD=$(J 1239)
+chk "12w FO P1-3 음성 단계1 실행 중 pseudo_local 변조 → 영수증 미발급 · rc=3 · 01_gb_relax.tainted 기록 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && [ ! -e "$OLD/01_gb_relax.receipt" ] && [ -s "$OLD/01_gb_relax.tainted" ] && grep -q "종료 뒤 pseudo_local" "$OLD/STOPPED.txt"'
+chmod u+w "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF" && cp "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF" "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF" && chmod 0444 "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF"
+KEEP_HOME=1 mkfake; rc=$(run 1240 RUN_DIR="$OLD")
+chk "12x FO P1-3 음성 pseudo_local 원상 복구 뒤 RUN_DIR 재개 → 오염 이력(.tainted) 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD/STOPPED.txt"'
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_SELF_IN:-0}" = 1 ]; then echo "! self drift" >> "$f"; fi;|' "$T/bin/pw.x"
+rc=$(run 1241 TAMPER_SELF_IN=1); OLD2=$(J 1241)
+chk "12y FO P1-3 음성 단계1 실행 중 자기 입력 변조 → 영수증 미발급 · rc=3 · tainted 기록 · 원상 복구 뒤 재개 차단" '[ "$rc" = 3 ] && [ ! -e "$OLD2/01_gb_relax.receipt" ] && [ -s "$OLD2/01_gb_relax.tainted" ]'
+cp "$T/src/01_gb_relax.in" "$OLD2/01_gb_relax.in"
+KEEP_HOME=1 mkfake; rc=$(run 1242 RUN_DIR="$OLD2")
+chk "12z FO P1-3 음성 자기 입력 원상 복구 뒤 RUN_DIR 재개 → 오염 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD2/STOPPED.txt"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)

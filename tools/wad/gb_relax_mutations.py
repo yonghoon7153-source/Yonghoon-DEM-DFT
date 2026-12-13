@@ -173,7 +173,7 @@ M_PY = [
     # ── R1 다시 돌리기 (θ 개정 1 B) · verified-carry ──
     ("다시 돌리기: 첫 SCF 를 다시 돌린 출력에서 (원 출력 아님)", "            if rows:   # 이어 붙인 이완의 첫 SCF", "            if False:   # 이어 붙인 이완의 첫 SCF"),
     ("다시 돌리기: 앞 상태를 옮겨 오지 않음 (그 폴더에서 다시)", '        if j < i0 and s.get("run", "here") == "here":', '        if False and j < i0:'),
-    ("verified-carry: 출력 머리 alat 단위 (Bohr → Å 빼기)", "            al = float(ma.group(1)) * BOHR_A", "            al = float(ma.group(1))"),
+    ("verified-carry: 출력 머리 alat 단위 (Bohr → Å 빼기)", "            al = float(alat_m[0]) * BOHR_A", "            al = float(alat_m[0])"),
     ("verified-carry: 좌표 토큰 앞부분만 읽기", "not all(_NUMF.fullmatch(x) for x in t[1:])", "not all(_NUMF.match(x) for x in t[1:])"),
     ("verified-carry: CELL_PARAMETERS 블록 허용", '    if "CELL_PARAMETERS" in out_txt:\n        raise', '    if False:\n        raise'),
     # ── R0.txt 채우기 (r0-fill) ──
@@ -214,7 +214,7 @@ M_PY = [
     ("FF P1 형제 재시도: 부모 장부를 목적지별로 분리 (형제 허용)", "    ledger_path = os.path.join(finished, RERUN_LEDGER_FILE)", "    ledger_path = os.path.join(finished, os.path.basename(out) + '_' + RERUN_LEDGER_FILE)"),
     ("FF P1 후기 좌표 손상: 첫 SCF 초기화 폴백 허용", "            if blocks or _has_later_ionic_trace(out_txt):", "            if False:"),
     # ── FI R2 P0-1 · P0-2 · P0-3 · P1-5 · P2-7 손 변이 ──
-    ("FI P0-1 작업실패: STOPPED.txt 무시", "    if os.path.exists(stop_p):", "    if False:"),
+    ("FI P0-1 작업실패: STOPPED.txt 무시", "    if os.path.exists(stop_p):\n        out[\"stopped\"] = True", "    if False:\n        out[\"stopped\"] = True"),
     ("FI P0-1 작업실패: done.txt RC≠0 무시", "    if drc != 0:", "    if False:"),
     ("FI P0-1 영수증: OUT_SHA256 불일치 무시", '        if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):', "        if False:"),
     ("FI P0-1 영수증: 구 러너(영수증 전무) 를 통과로 승격", '        out["pass"] = None\n        out["mode"] = "missing_receipt_legacy"', '        out["pass"] = True\n        out["mode"] = "missing_receipt_legacy"'),
@@ -222,7 +222,7 @@ M_PY = [
     ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
     ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
     ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
-    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", "        except (ValueError, TypeError) as e:\n            for p_ in (a.summary_csv, a.json):", "        except (ValueError, TypeError) as e:\n            for p_ in ():"),
+    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", "        except (ValueError, TypeError, KeyError, OSError) as e:\n            for p_ in (a.summary_csv, a.json):", "        except (ValueError, TypeError, KeyError, OSError) as e:\n            for p_ in ():"),
     ("FI P0-3 c-scan: 같은 구조 가지(branch_ok) 검사 끄기", "        if ok1 and ok2 and okf and cell_ok and branch_ok:", "        if ok1 and ok2 and okf and cell_ok:"),
     ("FI P0-3 c-scan: PS₄ 결합 그래프 토폴로지 검사 끄기", "        and same_graph and max_d <= CSCAN_BRANCH_MAX_DISP_A", "        and True and max_d <= CSCAN_BRANCH_MAX_DISP_A"),
     ("FI P0-3 c-scan: 최대 원자 변위/RMSD 상한 끄기", "and max_d <= CSCAN_BRANCH_MAX_DISP_A and rmsd_d <= CSCAN_BRANCH_RMSD_A", "and True and True"),
@@ -233,9 +233,9 @@ M_PY = [
     ("FI P2-7 stress: 비-OOM 실패 뒤 재발급 차단 끄기", '        if st_prev == "non_oom":', "        if False:"),
     # ── FL R3 P0-1 · P0-2 · P0-3 · P1-5 · P1-6 · P1-7 · P2-9 손 변이 ──
     ("FL P0-1 legacy_proof: 단일 부모 행 JobName/State/ExitCode 대조 끄기", '    if r_name != LEGACY_010_JOB_NAME or r_state != "COMPLETED" or r_exit != "0:0":', "    if False:"),
-    ("FL P0-1 legacy_proof: 탐침 전용 chain.log 거부 끄기", '    if any("탐침" in ln for ln in cl_lines):', "    if False:"),
+    ("FL P0-1 legacy_proof: 탐침 전용 chain.log 거부 끄기", '    if any("탐침" in ln for ln in cl_lines):\n        return False, "legacy_proof chain.log 에 탐침 기록 포함 — 본 계산 완주 로그 아님"', '    if False:\n        return False, "legacy_proof chain.log 에 탐침 기록 포함 — 본 계산 완주 로그 아님"'),
     ("FL P0-1 legacy_proof: PSEUDO_SHA256 정본 필수 검사 끄기", '    ok_pp, why_pp = _check_pseudo_file(pp_path, exact_canonical=True)', "    ok_pp, why_pp = True, None"),
-    ("FL P0-1 legacy_proof: 승인 010_0.25 SHA256SUMS 핀 끄기", '        if mname == "010_0.25" and _sha_file(os.path.join(dirpath, "SHA256SUMS")) != APPROVED_STAGE2_010_SUMS_SHA256:', "        if False:"),
+    ("FL P0-1 legacy_proof: 승인 010_0.25 SHA256SUMS 핀 끄기", '    if not os.path.exists(sums_p) or _sha_file(sums_p) != APPROVED_STAGE2_010_SUMS_SHA256:', "    if False:"),
     ("FL P0-2 본계산: output_geom(verified_carry) 검증 끄기", '            if ok1 and ok2 and fe_ok and geom_ok and t not in bad_ref:', "            if ok1 and ok2 and fe_ok and t not in bad_ref:"),
     ("FL P0-2 본계산: R5 에 검증 끝 좌표 대신 raw final_positions 사용", '            fin_op = verified_fin.get(op)', '            fin_op = ro.get("final_positions")'),
     ("FL P0-2 parse_relax_out: 중복 Begin final coordinates 차단 끄기", '    if t.count("Begin final coordinates") == 1 and t.count("End final coordinates") == 1:', '    if "Begin final coordinates" in t and "End final coordinates" in t:'),
@@ -248,6 +248,22 @@ M_PY = [
     ("FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제", '                for p_ in (a.summary_csv, a.json, jtmp):', "                for p_ in ():"),
     ("FL P2-9 공용장부: 손상 JSON 읽기를 빈 장부로 삼키기", '        raise ValueError(f"공용 재시도 장부 손상/읽기 실패 ({p}: {e}) — 빈 장부로 대체하지 않고 발급 중단") from e', '        return {"reruns": {}, "stress": {}}'),
     ("FL P2-9 공용장부: 쓰기 실패(OSError) 무시", '        raise ValueError(f"공용 재시도 장부 쓰기 실패 ({p}: {e}) — 발급 중단") from e', "        return"),
+    # ── FO R4 P0-1 · P0-2 · P1-1 · P1-2 · P1-4 · P2 손 변이 ──
+    ("FO P0-1 _E: 앞 공백 허용(\\s*) 끄기", '_E = re.compile(r"^\\s*!\\s+total energy\\s+=\\s+(-?\\d+\\.\\d+)\\s+Ry", re.M)', '_E = re.compile(r"^!\\s+total energy\\s+=\\s+(-?\\d+\\.\\d+)\\s+Ry", re.M)'),
+    ("FO P0-1 _pos_blocks: 앞 공백 허용(\\s*) 끄기", '        mm = re.fullmatch(r"\\s*ATOMIC_POSITIONS\\s*\\(?\\s*(\\w+)\\s*\\)?\\s*", ln)', '        mm = re.fullmatch(r"ATOMIC_POSITIONS\\s*\\(?\\s*(\\w+)\\s*\\)?\\s*", ln)'),
+    ("FO P0-1 verified_carry: End final coordinates 뒤 좌표 거부 끄기", '        if (any(b[3] > b1 for b in blocks) or _POS_HDR_ANY.search(after_end)\n                or any(_pos_line(ln) is not None for ln in after_end.splitlines())):', '        if False:'),
+    ("FO P0-1 _out_header: 중복 초기 좌표표(n_init_tables == 1) 검사 끄기", '    if al is not None and n_init_tables == 1 and ci >= 0:', '    if al is not None and ci >= 0:'),
+    ("FO P0-1 r1_check: 비유한 총에너지(energy_nonfinite) 거부 끄기", '                ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))),', '                ("비유한 총에너지 줄", False),'),
+    ("FO P0-2 legacy_proof: 정확한 010_0.25 이름 핀 끄기", '    if mname != LEGACY_010_FACE_NAME:', '    if mname in ("111_0.45", "110_0.47"):'),
+    ("FO P0-2 carried: 구 러너 부모 독립 검증 끄기", '                ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, legacy_proof, pp_sha=pp_sha)', '                ok_c, why_c = True, None'),
+    ("FO P1-1 _check_sums: 필수 파일 집합 누락 검사 끄기", '            for rf in sorted(req - set(seen)):\n                bad.append(f"봉인누락:{rf}")', '            for rf in ():\n                bad.append(f"봉인누락:{rf}")'),
+    ("FO P1-2 stress: 부모 입계 이완 끝 구조 대조(parent_geom_ok) 끄기", '    if (cell_ok and parent_geom_ok and exp_rows is not None', '    if (cell_ok and True and exp_rows is not None'),
+    ("FO P1-2 c-scan: 부모 c축 변형 입력 대조(parent_input_ok) 끄기", '    info["init_sites_ok"] = bool(out_init_ok and parent_in_ok)', '    info["init_sites_ok"] = bool(out_init_ok)'),
+    ("FO P1-4 강체 d08/d10: 출력 신원/셀/좌표(geom_ok) 검사 끄기", '            if ok1 and geom_ok and "E_last_Ry" in r and t not in bad_ref:', '            if ok1 and "E_last_Ry" in r and t not in bad_ref:'),
+    ("FO P2 공용장부: 필수 키(reruns/stress) 누락 검사 끄기", '    if (not isinstance(d, dict) or "reruns" not in d or "stress" not in d\n            or not isinstance(d["reruns"], dict) or not isinstance(d["stress"], dict)):', '    if (not isinstance(d, dict) or not isinstance(d.get("reruns", {}), dict) or not isinstance(d.get("stress", {}), dict)):'),
+    ("FO P2 응력: 단위열/대각합(stress_inconsistent) 검사 끄기", '                    if unit_ok and trace_ok:', '                    if True:'),
+    ("FO P2 R0: 단일 행/봉인 R0.txt 일치(sealed_ok) 검사 끄기", '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over\n                 and res_ok and lim_ok and sealed_ok)', '    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over)'),
+    ("FO P2 chain.log: 단계 순서 역전/중첩 검사 끄기", '        if st_idx <= prev_en:', '        if False:'),
 ]
 
 M_RUNNER = [
@@ -345,8 +361,12 @@ M_RUNNER = [
     ("FI P1-4 러너: EXPECTED_PP_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', "if false; then"),
     ("FL P1-4 러너: 비탐침 EXPECTED_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then', 'if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then'),
     ("FL P1-4 러너: 비탐침 EXPECTED_PP_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', 'if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then'),
-    ("FL P1-4 러너: 단계 직전 입력/SHA256SUMS 재대조 끄기", '  [ "$(sha256sum "$RR/SHA256SUMS" | awk \'{print $1}\')" = "$SUMS_FILE_SHA" ] &&\n    [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&\n    sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {', "  true || {"),
+    ("FL P1-4 러너: 단계 직전 입력/SHA256SUMS 재대조 끄기", '  [ "$(sha256sum "$RR/SHA256SUMS" | awk \'{print $1}\')" = "$SUMS_FILE_SHA" ] &&\n    [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&\n    sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {\n    rc=3; echo "STOP $n — 단계 시작 전', '  true || {\n    rc=3; echo "STOP $n — 단계 시작 전'),
     ("FL P1-5 러너: 영수증 6줄 유일 키 검사 끄기", '  [ "$(grep -c \'[^[:space:]]\' "$rp")" = 6 ] || return 1', "  true"),
+    # ── FO R4 P1-3 작업 전용 불변 pseudo_local · 사후 재검증 · 오염 이력 재개 차단 손 변이 ──
+    ("FO P1-3 러너: ESPRESSO_PSEUDO=$PP_LOCAL 격리 끄기", 'export ESPRESSO_PSEUDO="$PP_LOCAL"', 'export ESPRESSO_PSEUDO="$SHARED_PSEUDO"'),
+    ("FO P1-3 러너: 단계 종료 뒤 pseudo_local 재검증 끄기", '  [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk \'{print $1}\')" = "$PP_LIST_SHA" ] &&\n    [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&\n    [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&\n    pp_files_ok "$ESPRESSO_PSEUDO" || {\n    echo "TAINTED $n — 단계 종료 뒤 pseudo_local', '  true || {\n    echo "TAINTED $n — 단계 종료 뒤 pseudo_local'),
+    ("FO P1-3 러너: 오염 이력(.tainted) 재개 차단 끄기", '  if [ -e "$n.tainted" ]; then', '  if false; then'),
 ]
 
 M_WATCH = [
@@ -406,10 +426,13 @@ M_WATCH = [
     ("FI P1-6 감시 본계산: done.txt 없음 보류 끄기", '  elif [ "$alive" = 0 ] && { [ "${VERDICT:-}" = gates ] || [ -e STOPPED.txt ]; }; then', "  elif false; then"),
     # ── FL R3 P2-8 감시 6키 영수증 · SHA256SUMS 기대 입력 · 빈 STOPPED · 중복 RC · 자동 gates 손 변이 ──
     ("FL P2-8 감시: 영수증 PP_SHA256 64hex 검사 끄기", "  printf '%s' \"$r_pp\" | grep -qxE '[0-9a-f]{64}' || return 1", "  true"),
-    ("FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기", '      if [ -s SHA256SUMS ]; then\n        step_files=', '      if false; then\n        step_files='),
+    ("FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기", '      if [ -e SHA256SUMS ] || [ -e r0_gate.txt ] || [ -e manifest.json ]; then', '      if false; then'),
     ("FL P2-8 감시: 빈 STOPPED.txt (-e) 보류 끄기 (-s 로 후퇴)", '      [ -e STOPPED.txt ] && hold_why=', '      [ -s STOPPED.txt ] && hold_why='),
-    ("FL P2-8 감시: done.txt 중복 RC 차단 끄기", '      if [ "$(grep -c \'[^[:space:]]\' done.txt)" = 1 ] && [ "$(grep -oE \'(^|[[:space:]])RC=[0-9]+\' done.txt | wc -l)" = 1 ]; then', "      if true; then"),
+    ("FL P2-8 감시: done.txt 중복 RC 차단 끄기", '      if [ "$(grep -c \'[^[:space:]]\' done.txt)" = 1 ] && [ "$(grep -oE \'(^|[[:space:]])RC=\' done.txt | wc -l)" = 1 ]; then', "      if true; then"),
     ("FL P2-8 감시: r0_gate.txt 자동 VERDICT=gates 끄기", '  [ -z "$VERDICT" ] && [ -z "${E_REF:-}" ] && [ -s r0_gate.txt ] && VERDICT=gates', "  :"),
+    # ── FO R4 P1-3/P2 감시 빈 SHA256SUMS · 오염 표지(.tainted) 손 변이 ──
+    ("FO P2 감시: 빈 SHA256SUMS 보류 끄기", '          hold_why="${hold_why:+$hold_why · }SHA256SUMS 없음/비어 있음"', '          :'),
+    ("FO P1-3 감시: 오염 표지(*.tainted) 보류 끄기", '        hold_why="${hold_why:+$hold_why · }PP/입력 변조 이력:$tf"', '        :'),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 
@@ -662,15 +685,24 @@ def _first_fail(text: str) -> str:
     return ""
 
 
+def is_crash_msg(msg: str) -> bool:
+    """변이 검출 사유가 정상 시험 실패가 아닌 예외/크래시 종료인지 판별 (FO P2)."""
+    return msg.startswith("[예외크래시]")
+
+
 def run_cmd(argv, cwd, pats, env=None) -> tuple:
     try:
         r = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT, env=env)
     except subprocess.TimeoutExpired:
-        return False, f"시간 초과 {TIMEOUT} s"
+        return False, f"[예외크래시] 시간 초과 {TIMEOUT} s"
     ok, summ = _counts(r.stdout, pats)
     if ok and r.returncode == 0:
         return True, summ
+    has_tb = ("Traceback (most recent call last):" in r.stderr) or ("Traceback (most recent call last):" in r.stdout)
+    missing_counts = "줄 없음" in summ
     tail = _first_fail(r.stdout) or (r.stderr.strip().splitlines() or [""])[-1][:120]
+    if r.returncode != 0 and missing_counts:
+        return False, f"[예외크래시] {summ} rc={r.returncode} {tail}"
     return False, f"{summ} rc={r.returncode} {tail}"
 
 
@@ -754,7 +786,11 @@ def _selftest() -> int:
     t = make_tree()
     try:
         r = run_cmd(["bash", "-c", "echo '시험 3/3'; exit 1"], t, ("시험",))
-        chk(r[0] is False, f"[음성] N/N 이어도 끝 코드 ≠ 0 이면 빨강 ({r[1]})")
+        chk(r[0] is False and not is_crash_msg(r[1]), f"[음성] N/N 이어도 끝 코드 ≠ 0 이면 빨강 ({r[1]})")
+        r_fail = run_cmd(["bash", "-c", "echo 'FAIL x'; echo '시험 2/3'; exit 1"], t, ("시험",))
+        chk(r_fail[0] is False and not is_crash_msg(r_fail[1]), f"[양성] FO P2 정상 시험 실패(N/M 출력) 는 예외크래시로 세지 않는다 ({r_fail[1]})")
+        r_cr = run_cmd([sys.executable, "-c", "raise FileNotFoundError('boom')"], t, ("selftest",))
+        chk(r_cr[0] is False and is_crash_msg(r_cr[1]), f"[음성] FO P2 Traceback 예외 종료는 [예외크래시] 로 별도 집계 ({r_cr[1]})")
         ok_g, msg = t_golden(t)
         chk(ok_g, f"[양성] 원본 도구로 봉인 입력 재현 ({msg})")
         gd = sorted((t / "_gold").iterdir())[0]
@@ -829,19 +865,27 @@ def main() -> int:
         return 0
     if not a.py2 and "py" in targets:
         print("ℹ --py2 없음 — D3 실제 호출 시험은 빠진다 (파이썬 변이)")
-    red, green = 0, []
+    red, green, crashed = 0, [], []
     with cf.ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
         futs = [ex.submit(run_one, i, tg, name, text, a.py2) for i, tg, name, text in todo]
         for f in cf.as_completed(futs):
             i, tg, name, hit, tname, msg = f.result()
             red += hit
+            is_cr = hit and is_crash_msg(msg)
+            if is_cr:
+                crashed.append((i, tg, name, tname, msg))
             if not hit:
                 green.append((i, tg, name))
-            print(f"  #{i:03d} {'빨강' if hit else '⛔초록'} [{tg}] {name}{(' ← ' + tname + ' · ' + msg[:110]) if hit else ''}", flush=True)
+            tag_s = ("예외크래시" if is_cr else "빨강") if hit else "⛔초록"
+            print(f"  #{i:03d} {tag_s} [{tg}] {name}{(' ← ' + tname + ' · ' + msg[:110]) if hit else ''}", flush=True)
     print("초록으로 남은 변이:" if green else "초록으로 남은 변이 없음")
     for i, tg, name in sorted(green):
         print(f"  #{i:03d} [{tg}] {name}")
-    print(f"깨기 {red}/{len(todo)} 빨강 ({' · '.join(targets)})")
+    if crashed:
+        print(f"⚠ 예외크래시로 끝난 변이 ({len(crashed)}건):")
+        for i, tg, name, tname, msg in sorted(crashed):
+            print(f"  #{i:03d} [{tg}] {name} ← {tname} · {msg[:110]}")
+    print(f"깨기 {red}/{len(todo)} 빨강 (정상실패 {red - len(crashed)} · 예외크래시 {len(crashed)} · {' · '.join(targets)})")
     return 0 if red == len(todo) else 1
 
 

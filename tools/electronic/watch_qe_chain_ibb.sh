@@ -249,20 +249,31 @@ EOF
     elif [ "${VERDICT:-}" = none ]; then
       echo "판정   없음 — 이 사슬의 값은 판독 도구로 본다 (사용자가 판독을 부를 때)"
     elif [ "${VERDICT:-}" = gates ]; then
-      local k=0 kt=0 badl="" nol="" rcpbad="" hold_why="" drc="" step_files="" ef=""
-      if [ "$(grep -c '[^[:space:]]' done.txt)" = 1 ] && [ "$(grep -oE '(^|[[:space:]])RC=[0-9]+' done.txt | wc -l)" = 1 ]; then
-        drc=$(sed -nE 's/^RC=([0-9]+).*/\1/p' done.txt | head -1)
+      local k=0 kt=0 badl="" nol="" rcpbad="" hold_why="" drc="" step_files="" ef="" tf=""
+      if [ "$(grep -c '[^[:space:]]' done.txt)" = 1 ] && [ "$(grep -oE '(^|[[:space:]])RC=' done.txt | wc -l)" = 1 ]; then
+        drc=$(awk 'NF > 0 { bad=0; rc=""; for (i=1; i<=NF; i++) { p=index($i, "="); if (p <= 1) { bad=1; break } k=substr($i,1,p-1); v=substr($i,p+1); if (k in seen || v == "") { bad=1; break } seen[k]=1; if (k == "RC") rc=v } if (!bad && rc ~ /^[0-9]+$/) print rc }' done.txt)
       fi
       [ -e STOPPED.txt ] && hold_why="${hold_why:+$hold_why · }STOPPED.txt"
+      for tf in *.tainted; do
+        [ -e "$tf" ] || continue
+        hold_why="${hold_why:+$hold_why · }PP/입력 변조 이력:$tf"
+      done
       [ "$drc" = "0" ] || hold_why="${hold_why:+$hold_why · }done RC=${drc:-없음}"
-      if [ -s SHA256SUMS ]; then
-        step_files=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sort)
-        [ -n "$step_files" ] || hold_why="${hold_why:+$hold_why · }SHA256SUMS 단계 없음"
-        sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1 || hold_why="${hold_why:+$hold_why · }SHA256SUMS 불일치/누락"
-        for ef in [0-9][0-9]_*.in; do
-          [ -e "$ef" ] || continue
-          printf '%s\n' "$step_files" | grep -qxF "$ef" || hold_why="${hold_why:+$hold_why · }봉인 밖 입력:$ef"
-        done
+      if [ -e SHA256SUMS ] || [ -e r0_gate.txt ] || [ -e manifest.json ]; then
+        if [ -s SHA256SUMS ]; then
+          step_files=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sort)
+          [ -n "$step_files" ] || hold_why="${hold_why:+$hold_why · }SHA256SUMS 단계 없음"
+          sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1 || hold_why="${hold_why:+$hold_why · }SHA256SUMS 불일치/누락"
+          [ ! -e manifest.json ] || awk '{print $2}' SHA256SUMS | grep -qxF manifest.json || hold_why="${hold_why:+$hold_why · }SHA256SUMS manifest.json 누락"
+          [ ! -e R0.txt ] || awk '{print $2}' SHA256SUMS | grep -qxF R0.txt || hold_why="${hold_why:+$hold_why · }SHA256SUMS R0.txt 누락"
+          for ef in [0-9][0-9]_*.in; do
+            [ -e "$ef" ] || continue
+            printf '%s\n' "$step_files" | grep -qxF "$ef" || hold_why="${hold_why:+$hold_why · }봉인 밖 입력:$ef"
+          done
+        else
+          hold_why="${hold_why:+$hold_why · }SHA256SUMS 없음/비어 있음"
+          step_files=$(ls [0-9][0-9]_*.in scf.in 2>/dev/null | sort)
+        fi
       else
         step_files=$(ls [0-9][0-9]_*.in scf.in 2>/dev/null | sort)
       fi
@@ -416,6 +427,19 @@ selftest() {
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R11 "⚠ 보류/중단"; nchk R11 "2/2 ✅"
   echo "RC=0 WALL_S=900" > "$T/R/done.txt"
   out=$(FAKE_Q="" RUN=$T/R main 1); chk R12 "판정   단계 수렴 (카드 R1 꼴) 2/2 ✅"
+  # R13-R15 (음성 FO P2 + P1-3): 한 줄 중복 RC=failed · 빈 SHA256SUMS + 입력 누락 · tainted 오염 표지 → 절대 통과 금지
+  printf 'RC=0 WALL_S=900 RC=failed\n' > "$T/R/done.txt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R13 "⚠ 보류/중단"; nchk R13 "2/2 ✅"
+  echo "RC=0 WALL_S=900" > "$T/R/done.txt"
+  cp "$T/R/SHA256SUMS" "$T/R_saved_sums"
+  mv "$T/R/02_open_relax.in" "$T/R_saved_02.in"
+  : > "$T/R/SHA256SUMS"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R14 "⚠ 보류/중단"; chk R14 "SHA256SUMS 없음/비어 있음"; nchk R14 "1/1 ✅"
+  mv "$T/R_saved_02.in" "$T/R/02_open_relax.in"
+  mv "$T/R_saved_sums" "$T/R/SHA256SUMS"
+  echo "TAINTED 01_gb_relax" > "$T/R/01_gb_relax.tainted"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R15 "⚠ 보류/중단"; chk R15 "변조 이력"; nchk R15 "2/2 ✅"
+  rm -f "$T/R/01_gb_relax.tainted"
   chk R "⚠ 경고 GPU 장마다 최대 23.14 GB > R0 문턱 23 GB"
   printf '     convergence has been achieved in  14 iterations\n     JOB DONE.\n' > "$T/R/02_open_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R2 "2 ⚠ 걸림: 02_open_relax"; nchk R2 "✅"

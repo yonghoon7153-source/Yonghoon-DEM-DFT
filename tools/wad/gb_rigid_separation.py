@@ -303,7 +303,8 @@ def prepare(src, name, out, ref_wad=None, deltas=DELTAS, probe=KPROBE_DELTAS):
 
 
 # ── 판독 ──────────────────────────────────────────────────────────────────────
-_E = re.compile(r"^!\s+total energy\s+=\s+(-?\d+\.\d+)\s+Ry", re.M)
+_E = re.compile(r"^\s*!\s+total energy\s+=\s+(-?\d+\.\d+)\s+Ry", re.M)
+_E_RAW = re.compile(r"^\s*!\s+total energy\s*=", re.M)
 _F = re.compile(r"atom\s+\d+\s+type\s+\d+\s+force\s+=\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)")
 _RAM = re.compile(r"Estimated max dynamical RAM per process\s*>\s*([\d.]+)\s*([GM]B)")
 
@@ -546,6 +547,8 @@ CANONICAL_PSEUDO_SHA256 = hashlib.sha256("".join(f"{v}  {k}\n" for k, v in sorte
 APPROVED_STAGE2_010_SUMS_SHA256 = "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a"
 LEGACY_010_JOB_ID = "402147"
 LEGACY_010_JOB_NAME = "gbrlx010"
+LEGACY_010_FACE_NAME = "010_0.25"
+RY_BOHR3_TO_KBAR = 147105.07848260711
 STAGE2_LEDGER_FILE = ".gb_relax_ledger.json"   # 저장소 공용 부모 지문 장부 (부모 복사 우회 · stress 실패 이력 추적)
 CSCAN_BRANCH_MAX_DISP_A = 0.8   # c-scan 끝점의 아핀 스케일 기준 구조 대비 최대 원자 변위 상한 (같은 구조 가지)
 CSCAN_BRANCH_RMSD_A = 0.4       # c-scan 끝점의 아핀 스케일 기준 구조 대비 RMSD 상한 (같은 구조 가지)
@@ -978,6 +981,9 @@ _AXIS = re.compile(r"a\((\d)\) = \(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)"
 _NATL = re.compile(r"number of atoms/cell\s+=\s+(\d+)")
 _INIT_SITE = re.compile(r"^\s*(\d+)\s+([A-Z][a-z]?)\s+tau\(\s*\d+\)\s*=\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)\s*$")
 _INPUT_FROM = re.compile(r"(?m)^\s*Reading input from\s+(.+?)\s*$")
+_SCF_HDR = re.compile(r"(?m)^\s*Self-consistent Calculation\b")
+_POS_HDR_ANY = re.compile(r"(?m)^\s*ATOMIC_POSITIONS\b")
+_INIT_TBL_HDR = re.compile(r"(?m)^\s*site n\.\s+atom\s+positions \(alat units\)\s*$")
 BOHR_A = 0.529177210903
 CARRY_CELL_TOL_A = 2e-3   # 출력 머리 (alat 소수 4 자리 × crystal axes 6 자리) 로 다시 짠 셀의 반올림 여유
 _OOM = re.compile(r"cannot allocate|out of memory|cudaErrorMemoryAllocation|CUDA error[^\n]*memory|insufficient memory|"
@@ -1003,7 +1009,7 @@ def _pos_blocks(text):
         starts.append(pos)
         pos += len(ln) + 1
     for i, ln in enumerate(lines):
-        mm = re.fullmatch(r"ATOMIC_POSITIONS\s*\(?\s*(\w+)\s*\)?\s*", ln)
+        mm = re.fullmatch(r"\s*ATOMIC_POSITIONS\s*\(?\s*(\w+)\s*\)?\s*", ln)
         if not mm:
             continue
         rows, j = [], i + 1
@@ -1029,20 +1035,23 @@ def _input_rows(txt):
 
 
 def _out_header(text):
-    """출력 머리 → {n_runs ('Program PWSCF' 수) · nat · cell_A (alat × crystal axes) · init_sites (Cartesian axes · Å)} — 못 읽은 칸은 None."""
+    """출력 머리 → {n_runs ('Program PWSCF' 수) · nat · cell_A (alat × crystal axes) · init_sites (Cartesian axes · Å) · n_init_tables} — 못 읽은 칸은 None."""
+    n_init_tables = max(text.count("positions (alat units)"), len(_INIT_TBL_HDR.findall(text)))
     h = {"n_runs": text.count("Program PWSCF"), "nat": None, "cell_A": None, "init_sites": None,
+         "n_init_tables": n_init_tables,
          "input_files": [m.strip() for m in _INPUT_FROM.findall(text)]}
-    mm = _NATL.search(text)
-    h["nat"] = int(mm.group(1)) if mm else None
-    ma, i = _ALAT.search(text), text.find("crystal axes:")
+    nat_m = _NATL.findall(text)
+    h["nat"] = int(nat_m[0]) if len(nat_m) == 1 else None
+    alat_m = _ALAT.findall(text)
+    i = text.find("crystal axes:")
     al = None
-    if ma and i >= 0:
+    if len(alat_m) == 1 and text.count("crystal axes:") == 1 and i >= 0:
         ax = _AXIS.findall(text[i:i + 800])[:3]
         if [a[0] for a in ax] == ["1", "2", "3"]:
-            al = float(ma.group(1)) * BOHR_A
+            al = float(alat_m[0]) * BOHR_A
             h["cell_A"] = [[float(x) * al for x in a[1:]] for a in ax]
     ci = text.find("positions (alat units)")
-    if al is not None and ci >= 0:
+    if al is not None and n_init_tables == 1 and ci >= 0:
         rows, ok_s = [], True
         for ln in text[ci:].split("\n")[1:]:
             if not ln.strip():
@@ -1065,7 +1074,9 @@ def _out_header(text):
 
 def _has_later_ionic_trace(out_txt):
     """첫 SCF 이후 이온 이동 · BFGS 진행 흔적이 있으면 참 (손상된 좌표 이력을 '첫 SCF 멈춤' 으로 오분류하지 않는다)."""
-    if len(_E.findall(out_txt)) > 1:
+    if len(_E.findall(out_txt)) > 1 or len(_E_RAW.findall(out_txt)) > 1:
+        return True
+    if _POS_HDR_ANY.search(out_txt) or len(_SCF_HDR.findall(out_txt)) > 1:
         return True
     if out_txt.count("convergence has been achieved") > 1:
         return True
@@ -1102,8 +1113,12 @@ def verified_carry(out_txt, in_txt, final_only=False):
         if out_txt.count("Begin final coordinates") != 1 or out_txt.count("End final coordinates") != 1 or not 0 <= b0 < b1:
             raise ValueError("'Begin final coordinates … End final coordinates' 가 하나가 아니다 — 끝 구조 없음")
         cand = [b for b in blocks if b0 < b[3] < b1]
-        if len(cand) != 1:
+        if len(cand) != 1 or len(_POS_HDR_ANY.findall(out_txt[b0:b1])) != 1:
             raise ValueError(f"끝 좌표 구간의 ATOMIC_POSITIONS 블록 {len(cand)} 개")
+        after_end = out_txt[b1 + len("End final coordinates"):]
+        if (any(b[3] > b1 for b in blocks) or _POS_HDR_ANY.search(after_end)
+                or any(_pos_line(ln) is not None for ln in after_end.splitlines())):
+            raise ValueError("End final coordinates 뒤에 추가 ATOMIC_POSITIONS 또는 좌표 줄이 있다")
         pick, skipped = cand[0], 0
         if not pick[2] or len(pick[1]) != len(els):
             raise ValueError(f"끝 좌표 블록이 다 안 쓰였다 (원자 {len(pick[1])} / {len(els)})")
@@ -1387,10 +1402,9 @@ def _read_stage2_ledger():
             d = json.loads(fh.read(), object_pairs_hook=_no_dup_pairs)
     except (OSError, ValueError) as e:
         raise ValueError(f"공용 재시도 장부 손상/읽기 실패 ({p}: {e}) — 빈 장부로 대체하지 않고 발급 중단") from e
-    if not isinstance(d, dict) or not isinstance(d.get("reruns", {}), dict) or not isinstance(d.get("stress", {}), dict):
-        raise ValueError(f"공용 재시도 장부 형식 오류 ({p}) — 발급 중단")
-    d.setdefault("reruns", {})
-    d.setdefault("stress", {})
+    if (not isinstance(d, dict) or "reruns" not in d or "stress" not in d
+            or not isinstance(d["reruns"], dict) or not isinstance(d["stress"], dict)):
+        raise ValueError(f"공용 재시도 장부 형식 오류 ({p} — 필수 키 reruns · stress 누락 또는 비-객체) — 발급 중단")
     return d
 
 
@@ -1703,7 +1717,8 @@ def prepare_cscan(finished, stress_dir, out):
     man, s, in_txt, rows, src = _gb_source(finished)
     pp_main_p = os.path.join(finished, "PSEUDO_SHA256")
     st = _read_stress(stress_dir, src["gb_out_sha256"], man,
-                      main_pp_sha=_sha_file(pp_main_p) if os.path.exists(pp_main_p) else None)
+                      main_pp_sha=_sha_file(pp_main_p) if os.path.exists(pp_main_p) else None,
+                      ref_gb=(_input_cell(in_txt), rows))
     if st.get("state") != "표지":
         raise ValueError(f"R4 stress 판독 상태 '{st.get('state') or st.get('note')}' — c 두 점은 보정 > {RELAX_GATES['R4_tol_J_m2']:g} J/m² "
                          "(표지) 일 때만")
@@ -1982,7 +1997,15 @@ def parse_relax_out(path, nat=None):
          "max_steps": "maximum number of steps has been reached" in t}
     e_matches = list(_E.finditer(t))
     es = [float(m.group(1)) for m in e_matches]
+    e_raw = _E_RAW.findall(t)
     r["n_scf"] = len(es)
+    r["n_energy_lines_raw"] = len(e_raw)
+    r["energy_nonfinite"] = (len(e_raw) != len(es)) or any(not math.isfinite(x) for x in es)
+    pos_blks = _pos_blocks(t)
+    r["n_pos_blocks"] = len(pos_blks)
+    r["n_pos_headers"] = len(_POS_HDR_ANY.findall(t))
+    r["n_scf_headers"] = len(_SCF_HDR.findall(t))
+    r["n_init_tables"] = _out_header(t)["n_init_tables"]
     if es:
         r["E_first_Ry"], r["E_last_Ry"] = es[0], es[-1]
     fe = _FINAL_E.findall(t)
@@ -2011,6 +2034,7 @@ def parse_relax_out(path, nat=None):
         r[f"Fmax_comp_{key}_eVA"] = max(abs(x) for f in blk for x in f) * RYBOHR_TO_EVA if blk else None
     r["sigma_zz_kbar"] = r["P_kbar"] = None
     r["stress_nonfinite"] = False
+    r["stress_inconsistent"] = False
     sm = list(_STRESS.finditer(t))
     r["n_stress_blocks"] = len(sm)
     if sm:
@@ -2024,7 +2048,16 @@ def parse_relax_out(path, nat=None):
                 r["stress_nonfinite"] = True
             else:
                 if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):
-                    r["sigma_zz_kbar"], r["P_kbar"] = mat[2][5], p_val
+                    unit_ok = all(
+                        abs(mat[i][j] * RY_BOHR3_TO_KBAR - mat[i][j + 3]) <= max(0.05, 1e-3 * abs(mat[i][j + 3]))
+                        for i in range(3) for j in range(3)
+                    )
+                    trace_p = (mat[0][3] + mat[1][4] + mat[2][5]) / 3.0
+                    trace_ok = abs(p_val - trace_p) <= max(0.03, 1e-3 * abs(p_val))
+                    if unit_ok and trace_ok:
+                        r["sigma_zz_kbar"], r["P_kbar"] = mat[2][5], p_val
+                    else:
+                        r["stress_inconsistent"] = True
                 else:
                     r["stress_nonfinite"] = True
         else:
@@ -2052,8 +2085,11 @@ def parse_relax_out(path, nat=None):
     if t.count("Begin final coordinates") == 1 and t.count("End final coordinates") == 1:
         b0, b1 = t.find("Begin final coordinates"), t.find("End final coordinates")
         if 0 <= b0 < b1:
-            cands = [b for b in _pos_blocks(t) if b0 < b[3] < b1]
-            if len(cands) == 1 and cands[0][2]:
+            cands = [b for b in pos_blks if b0 < b[3] < b1]
+            after_end = t[b1 + len("End final coordinates"):]
+            no_after = (not any(b[3] > b1 for b in pos_blks) and not _POS_HDR_ANY.search(after_end)
+                        and not any(_pos_line(ln) is not None for ln in after_end.splitlines()))
+            if len(cands) == 1 and len(_POS_HDR_ANY.findall(t[b0:b1])) == 1 and cands[0][2] and no_after:
                 fin = cands[0][1]
     r["final_positions"] = fin
     mm = _RAM.search(t)
@@ -2098,16 +2134,57 @@ def _rmsd(m, p0, p1):
     return math.sqrt(sum(d * d for d in ds) / len(ds)), max(ds)
 
 
-def _check_sums(dirpath):
+def _check_sums(dirpath, man=None):
     path = os.path.join(dirpath, "SHA256SUMS")
     if not os.path.exists(path):
-        return {"pass": False, "note": "SHA256SUMS 없음"}
-    bad = []
-    for ln in open(path).read().strip().split("\n"):
-        h, f = ln.split(None, 1)
-        p = os.path.join(dirpath, f.strip())
+        return {"pass": False, "bad": ["SHA256SUMS"], "note": "SHA256SUMS 없음"}
+    try:
+        raw_txt = open(path, encoding="utf-8").read()
+    except (OSError, UnicodeDecodeError):
+        return {"pass": False, "bad": ["SHA256SUMS"], "note": "SHA256SUMS 읽기 실패"}
+    lines = [ln for ln in raw_txt.splitlines() if ln.strip()]
+    if not lines:
+        return {"pass": False, "bad": ["SHA256SUMS"], "note": "SHA256SUMS 비어 있음"}
+    seen, bad = {}, []
+    for ln in lines:
+        m = re.fullmatch(r"([0-9a-f]{64})  (\S+)", ln)
+        if not m:
+            bad.append(f"형식오류:{ln[:40]}")
+            continue
+        h, fname = m.group(1), m.group(2)
+        if fname in seen or "/" in fname or "\\" in fname or fname in (".", ".."):
+            bad.append(f"중복/경로오류:{fname}")
+            continue
+        seen[fname] = h
+    if man is None:
+        mp = os.path.join(dirpath, "manifest.json")
+        if os.path.exists(mp):
+            try:
+                man = json.loads(open(mp, encoding="utf-8").read(), object_pairs_hook=_no_dup_pairs)
+            except (OSError, ValueError):
+                return {"pass": False, "bad": ["manifest.json"], "note": "manifest.json 손상/읽기 실패"}
+            if not isinstance(man, dict):
+                return {"pass": False, "bad": ["manifest.json"], "note": "manifest.json 형식 오류"}
+    if isinstance(man, dict) and man.get("mode") in ("relax", "stress", "cscan"):
+        states = man.get("states")
+        if not isinstance(states, list) or not states or not all(isinstance(x, dict) and isinstance(x.get("tag"), str) for x in states):
+            bad.append("manifest:states오류")
+        else:
+            req = {x["tag"] + ".in" for x in states if x.get("run", "here") == "here"} | {"manifest.json", "R0.txt"}
+            for rf in sorted(req - set(seen)):
+                bad.append(f"봉인누락:{rf}")
+            for ef in sorted(set(seen) - (req | {"PSEUDO_SHA256"})):
+                bad.append(f"봉인외항목:{ef}")
+            try:
+                disk_ins = {fn for fn in os.listdir(dirpath) if _IN_RE.match(fn)}
+            except OSError:
+                disk_ins = set()
+            for ui in sorted(disk_ins - set(seen)):
+                bad.append(f"봉인밖입력:{ui}")
+    for fname, h in seen.items():
+        p = os.path.join(dirpath, fname)
         if not os.path.exists(p) or _sha_file(p) != h:
-            bad.append(f.strip())
+            bad.append(fname)
     return {"pass": not bad, "bad": bad, "note": "입력 · manifest · R0.txt = 봉인 sha256 (도구 무결성 · 카드 게이트 아님)"}
 
 
@@ -2150,39 +2227,87 @@ def _r0_state(dirpath, man):
         g.update({"pass": None, "note": f"실행 기록 ({R0_GATE_FILE}) 없음 — 실행기가 R0 를 본 기록이 없다"})
         return g
     txt = open(rp, errors="replace").read()
-    mm = re.search(r"NGPU=(\d+) PER_CARD_GB=([0-9.]+|none)", txt)
+    glines = [ln.strip() for ln in txt.splitlines() if ln.strip()]
+    if len(glines) != 1:
+        g.update({"pass": False, "note": f"{R0_GATE_FILE} 유효 줄 수 {len(glines)} ≠ 1 (중복/모순 기록)"})
+        return g
+    gline = glines[0]
+    mm = re.match(r"^NGPU=(\d+) PER_CARD_GB=([0-9.]+|none)(?:\s|$)", gline)
     if not mm:
         g.update({"pass": False, "note": f"{R0_GATE_FILE} 를 못 읽는다"})
         return g
+    ng = int(mm.group(1))
     est = None if mm.group(2) == "none" else float(mm.group(2))
-    if R0_PARENT_MARK in txt:
+    m_res = re.search(r"(?:^|\s)RESULT=(\S+)", gline)
+    m_lim = re.search(r"(?:^|\s)LIMIT_GB=(\S+)", gline)
+    res_tok = m_res.group(1) if m_res else None
+    lim_tok = m_lim.group(1) if m_lim else None
+    if R0_PARENT_MARK in gline:
         prov = R0_PARENT_MARK
-    elif R0_FILL_MARK in txt:
+    elif R0_FILL_MARK in gline:
         prov = "direct_probe"
     else:
         prov = (man.get("r0") or {}).get("provenance") or "unspecified"
-    g.update({"ngpu": int(mm.group(1)), "per_card_GB": est, "provenance": prov})
+    g.update({"ngpu": ng, "per_card_GB": est, "result": res_tok, "provenance": prov})
     over = peaks is not None and peaks["max_per_card_GiB"] > lim
     g["peak_over_limit"] = over
-    g["pass"] = est is not None and est <= lim and not over
+    lim_ok = False
+    if lim_tok is not None:
+        try:
+            lim_ok = math.isfinite(float(lim_tok)) and abs(float(lim_tok) - lim) <= 1e-6
+        except ValueError:
+            lim_ok = False
+    res_ok = (res_tok == "통과")
+    sealed_ok = False
+    r0_txt_p = os.path.join(dirpath, "R0.txt")
+    if os.path.exists(r0_txt_p) and est is not None:
+        r0_txt = open(r0_txt_p, encoding="utf-8", errors="replace").read()
+        r0_lims = re.findall(r"(?m)^LIMIT_GB=([0-9]+(?:\.[0-9]+)?)$", r0_txt)
+        r0_rows = re.findall(rf"(?m)^NGPU={ng} PER_CARD_GB=([0-9]+(?:\.[0-9]+)?|none)(?:\s|$)", r0_txt)
+        if (len(r0_lims) == 1 and abs(float(r0_lims[0]) - lim) <= 1e-6
+                and len(r0_rows) == 1 and r0_rows[0] != "none"
+                and abs(float(r0_rows[0]) - est) <= 1e-6):
+            sealed_ok = True
+    g["sealed_r0_match"] = sealed_ok
+    g["pass"] = (est is not None and math.isfinite(est) and est <= lim and not over
+                 and res_ok and lim_ok and sealed_ok)
+    if not g["pass"] and not over:
+        whys = []
+        if not res_ok:
+            whys.append(f"RESULT={res_tok or '없음'} ≠ 통과")
+        if not lim_ok:
+            whys.append(f"LIMIT_GB={lim_tok or '없음'} ≠ {lim:g}")
+        if not sealed_ok:
+            whys.append(f"봉인 R0.txt NGPU={ng} 어림 불일치")
+        if whys:
+            g["note"] = " · ".join(whys)
     return g
 
 
-def r1_check(r, calc="relax"):
+def r1_check(r, calc="relax", strict_scf=True):
     """카드 R1 — 상태 하나의 수렴 (parse_relax_out 결과) → (통과, 못 넘은 까닭 목록). read --relax 가 쓰고,
     실행기 (run_gb_relax_ibb.sbatch 의 ok_out · grep -a) 와 같은 규칙인지는 test_run_gb_relax_ibb.sh 가 같은 가짜 출력으로 맞대 본다.
     relax: 'bfgs converged' · 최대 스텝 아님 · 'convergence NOT achieved' 없음 · 마지막 SCF 'convergence has been achieved' · JOB DONE.
-    scf: 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE. (중간 미수렴은 기본 scf_must_converge 면 그 자리에서 멈춰 '마지막' 과 같다 — 둘 다 센다)"""
+    scf: 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE (+ strict_scf: 비유한 에너지 · 이온 좌표 블록 · 복수 SCF/초기표 거부)."""
     if r.get("status") == "없음":
         return False, ["출력 없음"]
     nbad = r["n_scf_not_converged"] > 0
     if calc in ("relax", "vc-relax"):
         bad = (("bfgs converged 없음", not r["bfgs_converged"]), ("최대 스텝에 닿음", r["max_steps"]),
                ("중간 SCF 미수렴", nbad and r["last_scf_converged"]), ("마지막 SCF 미수렴", not r["last_scf_converged"]),
-               ("JOB DONE 없음", not r["job_done"]))
+               ("JOB DONE 없음", not r["job_done"]), ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))))
     else:
-        bad = (("SCF 미수렴", nbad or not r["last_scf_converged"]), ("JOB DONE 없음", not r["job_done"]))
-    why = [w for w, b in bad if b]
+        scf_unconv = nbad or not r["last_scf_converged"]
+        bad = [("SCF 미수렴", scf_unconv), ("JOB DONE 없음", not r["job_done"])]
+        if strict_scf:
+            bad += [
+                ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))),
+                ("SCF 출력에 이온 좌표(ATOMIC_POSITIONS) 포함", bool(r.get("n_pos_blocks", 0) or r.get("n_pos_headers", 0))),
+                ("SCF 출력에 복수 Self-consistent Calculation 구간", r.get("n_scf_headers", 0) > 1),
+                ("SCF 출력에 복수 초기 좌표표", r.get("n_init_tables", 0) > 1),
+                ("SCF 총에너지 줄 수 ≠ 1", "n_scf" in r and r["n_scf"] != 1 and not scf_unconv),
+            ]
+    why = [m for m, f in bad if f]
     return not why, why
 
 
@@ -2216,7 +2341,7 @@ def _derived_dir(d, mode, gb_out_sha):
     dm = json.load(open(mp, encoding="utf-8"))
     if dm.get("mode") != mode:
         return None, f"{mode} 폴더가 아니다 ({dm.get('mode')})"
-    cs = _check_sums(d)
+    cs = _check_sums(d, man=dm)
     if not cs["pass"]:
         return None, f"봉인 불일치 {cs.get('bad') or cs.get('note')}"
     if gb_out_sha is None or (dm.get("source") or {}).get("gb_out_sha256") != gb_out_sha:
@@ -2266,11 +2391,148 @@ def _parse_receipt(path):
     return d
 
 
+_CHAIN_EV_RE = re.compile(r"^\[([^\]]+)\]\s+(시작|끝|멈춤)\s+(\S+)(?:\s|$)")
+_ISO_TS_RE = re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$")
+
+
+def _verify_chain_log_steps(cl_lines, ordered_tags):
+    """본 계산 chain.log 에서 선언된 단계 차례대로 비중첩 · 역순 없음 · 최종 시도 시작→끝 완주를 확인한다 (FO P2)."""
+    prev_en = -1
+    prev_ts = None
+    for t in ordered_tags:
+        st_pat = re.compile(rf"^\[([^\]]+)\]\s+시작\s+{re.escape(t)}(?:\s|$)")
+        en_pat = re.compile(rf"^\[([^\]]+)\]\s+끝\s+{re.escape(t)}(?:\s|$)")
+        sp_pat = re.compile(rf"^\[([^\]]+)\]\s+멈춤\s+{re.escape(t)}(?:\s|$)")
+        st_idx = max((i for i, ln in enumerate(cl_lines) if st_pat.match(ln)), default=-1)
+        en_idx = max((i for i, ln in enumerate(cl_lines) if en_pat.match(ln)), default=-1)
+        if st_idx < 0 or en_idx <= st_idx:
+            return False, f"chain.log 에 {t} 본 계산 시작→끝 완주 기록 없음"
+        if any(sp_pat.match(ln) for ln in cl_lines[st_idx:]):
+            return False, f"chain.log 의 {t} 최종 시도에 멈춤 기록 있음"
+        if sum(1 for ln in cl_lines[st_idx:] if en_pat.match(ln)) != 1:
+            return False, f"chain.log 의 {t} 최종 시도에 끝 기록이 하나가 아님"
+        if st_idx <= prev_en:
+            return False, f"chain.log 단계 순서 역전 또는 중첩 ({t})"
+        for mid_ln in cl_lines[st_idx + 1:en_idx]:
+            me = _CHAIN_EV_RE.match(mid_ln)
+            if me and me.group(3) != t:
+                return False, f"chain.log 단계 중첩 ({t} 실행 구간 안 {me.group(2)} {me.group(3)})"
+        ts_st = st_pat.match(cl_lines[st_idx]).group(1).strip()
+        ts_en = en_pat.match(cl_lines[en_idx]).group(1).strip()
+        if _ISO_TS_RE.match(ts_st) and _ISO_TS_RE.match(ts_en):
+            if ts_en < ts_st:
+                return False, f"chain.log 시각 역전 ({t}: {ts_st} > {ts_en})"
+            if prev_ts is not None and ts_st < prev_ts:
+                return False, f"chain.log 단계 간 시각 역전 ({t}: {ts_st} < {prev_ts})"
+            prev_ts = ts_en
+        prev_en = en_idx
+    return True, None
+
+
+def _verify_legacy_carried_step(ct, cdir, cin, cout, proof_path, pp_sha=None):
+    """재시도 승계 단계의 구 러너 부모 독립 검증 (FO P0-2):
+    부모 잡(402147 gbrlx010) · 원봉인(승인 010_0.25 SHA256SUMS + 정본 PSEUDO_SHA256) ·
+    승계 단계의 chain.log 완주 및 별도 성공 증명(부모 전체 실패 시 carried_step_success[ct] 필수) + 출력 해시 동시 검증."""
+    if not proof_path or not os.path.exists(proof_path):
+        return False, "legacy_proof 파일 없음"
+    if os.path.exists(os.path.join(cdir, "r0_probe.txt")):
+        return False, "부모 탐침 폴더 거부"
+    try:
+        lpr = json.loads(open(proof_path, encoding="utf-8").read(), object_pairs_hook=_no_dup_pairs)
+    except Exception as e:  # noqa: BLE001
+        return False, f"legacy_proof JSON 파싱 실패 ({e})"
+    if not isinstance(lpr, dict):
+        return False, "legacy_proof 꼴 오류"
+    cman_p = os.path.join(cdir, "manifest.json")
+    csums_p = os.path.join(cdir, "SHA256SUMS")
+    if not os.path.exists(cman_p) or not os.path.exists(csums_p):
+        return False, "부모 manifest/SHA256SUMS 없음"
+    try:
+        cman = json.loads(open(cman_p, encoding="utf-8").read(), object_pairs_hook=_no_dup_pairs)
+    except (OSError, ValueError):
+        return False, "부모 manifest 손상"
+    if not isinstance(cman, dict) or cman.get("mode") != "relax" or str(cman.get("name") or "") != LEGACY_010_FACE_NAME:
+        return False, f"부모 폴더가 구 러너 승인 대상({LEGACY_010_FACE_NAME})이 아니다"
+    if not _check_sums(cdir, man=cman)["pass"] or _sha_file(csums_p) != APPROVED_STAGE2_010_SUMS_SHA256:
+        return False, "부모 SHA256SUMS 가 승인된 010_0.25 검수본 지문과 불일치"
+    cpp = os.path.join(cdir, "PSEUDO_SHA256")
+    ok_cpp, why_cpp = _check_pseudo_file(cpp, exact_canonical=True)
+    if not ok_cpp:
+        return False, f"부모 {why_cpp}"
+    if pp_sha is not None and _sha_file(cpp) != pp_sha:
+        return False, "부모 PSEUDO_SHA256 이 현재 폴더와 불일치"
+    jid = str(lpr.get("job_id") or "").strip()
+    jname = str(lpr.get("job_name") or "").strip()
+    if jid != LEGACY_010_JOB_ID or jname != LEGACY_010_JOB_NAME:
+        return False, f"부모 잡 신원 불일치 ({jid}|{jname} ≠ {LEGACY_010_JOB_ID}|{LEGACY_010_JOB_NAME})"
+    srows = [ln.strip() for ln in str(lpr.get("sacct_line") or "").splitlines() if ln.strip()]
+    parent_rows, sub_failed = [], False
+    for row in srows:
+        cols = [c.strip() for c in row.split("|")]
+        if len(cols) < 4:
+            return False, "부모 sacct_line 형식 오류"
+        if cols[0].lower() == "jobid":
+            continue
+        r_id, r_name, r_state, r_exit = cols[0], cols[1], cols[2], cols[3]
+        if r_id == jid:
+            parent_rows.append((r_id, r_name, r_state, r_exit))
+        elif r_id.startswith(jid + ".") and (r_state != "COMPLETED" or r_exit != "0:0"):
+            sub_failed = True
+    if len(parent_rows) != 1 or parent_rows[0][1] != LEGACY_010_JOB_NAME:
+        return False, "부모 sacct_line 정확 부모 행 불일치"
+    _, _, p_state, p_exit = parent_rows[0]
+    exp_sums = lpr.get("parent_inputs_sha256_file_sha256") or lpr.get("inputs_sha256_file_sha256")
+    exp_pp = lpr.get("parent_pseudo_sha256") or lpr.get("pseudo_sha256")
+    exp_cl = lpr.get("parent_chain_log_sha256") or lpr.get("chain_log_sha256")
+    exp_done = lpr.get("parent_done_sha256") or lpr.get("done_sha256")
+    cl_p, done_p = os.path.join(cdir, "chain.log"), os.path.join(cdir, "done.txt")
+    if (exp_sums != _sha_file(csums_p) or exp_pp != _sha_file(cpp)
+            or not os.path.exists(cl_p) or exp_cl != _sha_file(cl_p)
+            or not os.path.exists(done_p) or exp_done != _sha_file(done_p)):
+        return False, "부모 원봉인/chain.log/done.txt/PP sha256 불일치"
+    cl_lines = open(cl_p, encoding="utf-8", errors="replace").read().splitlines()
+    if any("탐침" in ln for ln in cl_lines):
+        return False, "부모 chain.log 에 탐침 기록 포함"
+    ok_cl, why_cl = _verify_chain_log_steps(cl_lines, [ct])
+    if not ok_cl:
+        return False, f"부모 {why_cl}"
+    if not os.path.exists(cin) or not os.path.exists(cout):
+        return False, f"승계 {ct} 입출력 없음"
+    cout_sha, cin_sha = _sha_file(cout), _sha_file(cin)
+    if (lpr.get("carried_outputs_sha256") or {}).get(ct) != cout_sha:
+        return False, f"승계 {ct}.out sha256 불일치"
+    stop_p = os.path.join(cdir, "STOPPED.txt")
+    if os.path.exists(stop_p):
+        st_first = open(stop_p, encoding="utf-8", errors="replace").readline().strip()
+        if re.search(rf"\bSTOP\s+{re.escape(ct)}(?:\s|$)", st_first):
+            return False, f"부모 STOPPED.txt 가 승계 단계 {ct} 실패를 기록"
+    drc, _ = _parse_done(open(done_p, encoding="utf-8", errors="replace").read())
+    parent_all_ok = (p_state == "COMPLETED" and p_exit == "0:0" and not sub_failed
+                     and drc == 0 and not os.path.exists(stop_p))
+    if not parent_all_ok:
+        cs_map = lpr.get("carried_step_success")
+        cs_rec = cs_map.get(ct) if isinstance(cs_map, dict) else None
+        if not isinstance(cs_rec, dict):
+            return False, f"부모 잡 미완/실패({p_state} {p_exit}) — 승계 단계 {ct} 별도 성공 증명(carried_step_success) 없음"
+        step_rc = cs_rec.get("step_rc")
+        if (isinstance(step_rc, bool) or step_rc != 0
+                or str(cs_rec.get("job_id") or "").strip() != LEGACY_010_JOB_ID
+                or str(cs_rec.get("job_name") or "").strip() != LEGACY_010_JOB_NAME
+                or cs_rec.get("in_sha256") != cin_sha
+                or cs_rec.get("out_sha256") != cout_sha
+                or cs_rec.get("parent_inputs_sha256_file_sha256") != APPROVED_STAGE2_010_SUMS_SHA256
+                or cs_rec.get("parent_chain_log_sha256") != _sha_file(cl_p)
+                or cs_rec.get("parent_pseudo_sha256") != _sha_file(cpp)
+                or cs_rec.get("parent_done_sha256") != _sha_file(done_p)):
+            return False, f"승계 단계 {ct} 별도 성공 증명(carried_step_success) 항목 불일치"
+    return True, None
+
+
 def _verify_legacy_proof(dirpath, here_tags, proof_path, carried_checks=(), man=None):
-    """구 러너(영수증 도입 전 · 402147 gbrlx010 전용) 용 명시적 독립 검증 (--legacy_proof JSON · FL P0-1):
-    단일 부모 sacct 행 정확 일치(JobID=402147 · JobName=gbrlx010 · State=COMPLETED · ExitCode=0:0) +
-    본 계산 chain.log (탐침 로그 거부) + done.txt RC=0 + STOPPED.txt 없음 +
-    승인된 010 입력/정본 PSEUDO_SHA256 및 모든 here 단계 .out 의 현재 디스크 SHA-256 일치 필수."""
+    """구 러너(영수증 도입 전 · 402147 gbrlx010 전용) 용 명시적 독립 검증 (--legacy_proof JSON · FL P0-1 · FO P0-2):
+    정확한 010_0.25 이름 + 승인된 SHA256SUMS 핀 + 단일 부모 sacct 행 정확 일치(JobID=402147 · JobName=gbrlx010 · State=COMPLETED · ExitCode=0:0) +
+    본 계산 chain.log (탐침 로그 · 역순 · 중첩 거부) + done.txt RC=0 + STOPPED.txt 없음 +
+    정본 PSEUDO_SHA256 및 모든 here 단계 .out 의 현재 디스크 SHA-256 일치 필수."""
     if not os.path.exists(proof_path):
         return False, "legacy_proof 파일 없음"
     if os.path.exists(os.path.join(dirpath, "r0_probe.txt")):
@@ -2281,12 +2543,14 @@ def _verify_legacy_proof(dirpath, here_tags, proof_path, carried_checks=(), man=
         return False, f"legacy_proof JSON 파싱 실패 ({e})"
     if not isinstance(pr, dict):
         return False, "legacy_proof 꼴 오류 (JSON 객체 아님)"
-    if man is not None:
-        mname = str(man.get("name") or "")
-        if mname in ("111_0.45", "110_0.47"):
-            return False, f"legacy_proof 는 구 러너 010_0.25 전용 — {mname} 은 단계별 영수증 필수"
-        if mname == "010_0.25" and _sha_file(os.path.join(dirpath, "SHA256SUMS")) != APPROVED_STAGE2_010_SUMS_SHA256:
-            return False, "legacy_proof 010_0.25 SHA256SUMS 가 승인된 검수본 지문과 불일치"
+    if man is None:
+        return False, "legacy_proof 검증에는 manifest 가 필요하다"
+    mname = str(man.get("name") or "")
+    if mname != LEGACY_010_FACE_NAME:
+        return False, f"legacy_proof 는 구 러너 {LEGACY_010_FACE_NAME} 전용 — {mname} 은 단계별 영수증 필수"
+    sums_p = os.path.join(dirpath, "SHA256SUMS")
+    if not os.path.exists(sums_p) or _sha_file(sums_p) != APPROVED_STAGE2_010_SUMS_SHA256:
+        return False, "legacy_proof 010_0.25 SHA256SUMS 가 승인된 검수본 지문과 불일치"
     jid = str(pr.get("job_id") or "").strip()
     if not jid or not re.fullmatch(r"\d+", jid) or jid != LEGACY_010_JOB_ID:
         return False, f"legacy_proof job_id 오류/미승인 ({jid} ≠ {LEGACY_010_JOB_ID})"
@@ -2327,16 +2591,9 @@ def _verify_legacy_proof(dirpath, here_tags, proof_path, carried_checks=(), man=
     cl_lines = open(os.path.join(dirpath, "chain.log"), encoding="utf-8", errors="replace").read().splitlines()
     if any("탐침" in ln for ln in cl_lines):
         return False, "legacy_proof chain.log 에 탐침 기록 포함 — 본 계산 완주 로그 아님"
-    for t in here_tags:
-        st_pat = re.compile(rf"^\[[^\]]+\]\s+시작\s+{re.escape(t)}(?:\s|$)")
-        en_pat = re.compile(rf"^\[[^\]]+\]\s+끝\s+{re.escape(t)}(?:\s|$)")
-        sp_pat = re.compile(rf"^\[[^\]]+\]\s+멈춤\s+{re.escape(t)}(?:\s|$)")
-        st_idx = max((i for i, ln in enumerate(cl_lines) if st_pat.match(ln)), default=-1)
-        en_idx = max((i for i, ln in enumerate(cl_lines) if en_pat.match(ln)), default=-1)
-        if st_idx < 0 or en_idx <= st_idx:
-            return False, f"chain.log 에 {t} 본 계산 시작→끝 완주 기록 없음"
-        if any(sp_pat.match(ln) for ln in cl_lines[st_idx:]):
-            return False, f"chain.log 의 {t} 최종 시도에 멈춤 기록 있음"
+    ok_cl, why_cl = _verify_chain_log_steps(cl_lines, here_tags)
+    if not ok_cl:
+        return False, why_cl
     outs = pr.get("outputs_sha256")
     if not isinstance(outs, dict) or set(outs.keys()) != set(here_tags):
         return False, "legacy_proof outputs_sha256 단계 집합 불일치"
@@ -2348,16 +2605,14 @@ def _verify_legacy_proof(dirpath, here_tags, proof_path, carried_checks=(), man=
     ok_pp, why_pp = _check_pseudo_file(pp_path, exact_canonical=True)
     if not ok_pp:
         return False, f"legacy_proof {why_pp}"
-    if _sha_file(pp_path) != pr.get("pseudo_sha256"):
+    if not os.path.exists(pp_path) or _sha_file(pp_path) != pr.get("pseudo_sha256"):
         return False, "legacy_proof PSEUDO_SHA256 sha256 불일치/누락"
     if carried_checks:
-        couts = pr.get("carried_outputs_sha256") or {}
+        pp_cur = _sha_file(pp_path)
         for ct, cdir, cin, cout in carried_checks:
-            if not os.path.exists(cout) or couts.get(ct) != _sha_file(cout):
-                return False, f"legacy_proof carried {ct}.out sha256 불일치/누락"
-            ok_cpp, why_cpp = _check_pseudo_file(os.path.join(cdir, "PSEUDO_SHA256"), exact_canonical=True)
-            if not ok_cpp:
-                return False, f"legacy_proof carried {ct} {why_cpp}"
+            ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, proof_path, pp_sha=pp_cur)
+            if not ok_c:
+                return False, f"legacy_proof carried {ct}: {why_c}"
     return True, f"구 러너 독립 검증 통과 (job {jid} · {r_name} · sacct COMPLETED 0:0 · 본 계산 chain.log · 출력/PP SHA 일치)"
 
 
@@ -2368,6 +2623,11 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
     - 모든 here 영수증이 전무한 구 러너 자료: --legacy_proof 미지정 시 pass=None (진단 전용 · DEM 차단),
       지정 시 _verify_legacy_proof 통과일 때만 pass=True."""
     out = {"pass": False, "mode": None, "done_rc": None, "stopped": False, "receipts": {}, "bad": []}
+    tainted = sorted(fn for fn in (os.listdir(dirpath) if os.path.isdir(dirpath) else ()) if fn.endswith(".tainted"))
+    if tainted:
+        out["mode"] = "tainted"
+        out["note"] = f"PP/입력 변조 이력 표지 존재 ({', '.join(tainted)}) — 재개/인계 불가"
+        return out
     stop_p = os.path.join(dirpath, "STOPPED.txt")
     if os.path.exists(stop_p):
         out["stopped"] = True
@@ -2448,17 +2708,20 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
         else:
             out["receipts"][t] = "ok"
     for ct, cdir, cin, cout in carried_checks:
+        if os.path.exists(os.path.join(cdir, ct + ".tainted")):
+            out["receipts"][f"carried:{ct}"] = "tainted"
+            bad.append(f"carried:{ct}:오염이력")
+            continue
         rp = os.path.join(cdir, ct + ".receipt")
         if not os.path.exists(rp):
             if legacy_proof and os.path.exists(legacy_proof):
-                try:
-                    lpr = json.loads(open(legacy_proof, encoding="utf-8").read(), object_pairs_hook=_no_dup_pairs)
-                    ok_cpp_l, _ = _check_pseudo_file(os.path.join(cdir, "PSEUDO_SHA256"), exact_canonical=True)
-                    if ok_cpp_l and os.path.exists(cout) and (lpr.get("carried_outputs_sha256") or {}).get(ct) == _sha_file(cout):
-                        out["receipts"][f"carried:{ct}"] = "legacy_ok"
-                        continue
-                except Exception:  # noqa: BLE001
-                    pass
+                ok_c, why_c = _verify_legacy_carried_step(ct, cdir, cin, cout, legacy_proof, pp_sha=pp_sha)
+                if ok_c:
+                    out["receipts"][f"carried:{ct}"] = "legacy_ok"
+                    continue
+                out["receipts"][f"carried:{ct}"] = f"legacy_failed({why_c})"
+                bad.append(f"carried:{ct}:구러너증명실패")
+                continue
             out["receipts"][f"carried:{ct}"] = "missing"
             bad.append(f"carried:{ct}:영수증없음")
             continue
@@ -2518,15 +2781,32 @@ def _cscan_branch_check(out_txt, in_txt, exp_cell, c_scale, ref_gb=None):
     exp_rows = _input_rows(in_txt)
     hdr_c = _out_header(out_txt)
     init_s = hdr_c["init_sites"]
-    init_ok = (
+    out_init_ok = (
         init_s is not None
+        and hdr_c["n_init_tables"] == 1
         and len(init_s) == len(exp_rows)
         and [e for e, _ in init_s] == [e for e, _ in exp_rows]
         and max(abs(a - b) for (_, p1), (_, p2) in zip(init_s, exp_rows) for a, b in zip(p1, p2)) <= CARRY_CELL_TOL_A
     )
-    info["init_sites_ok"] = init_ok
-    if not init_ok:
+    parent_in_ok = False
+    if ref_gb is not None:
+        ref_cell_p, ref_rows_p = ref_gb
+        if ref_cell_p is not None and ref_rows_p and len(ref_rows_p) == len(exp_rows):
+            exp_ref_cell = [list(ref_cell_p[0]), list(ref_cell_p[1]),
+                            [ref_cell_p[2][0], ref_cell_p[2][1], ref_cell_p[2][2] * c_scale]]
+            exp_ref_rows = [(e, [p[0], p[1], p[2] * c_scale]) for e, p in ref_rows_p]
+            cell_in_ok = max(abs(x - y) for u, v in zip(exp_cell, exp_ref_cell) for x, y in zip(u, v)) <= 1e-5
+            pos_in_ok = (
+                [e for e, _ in exp_rows] == [e for e, _ in exp_ref_rows]
+                and max(abs(a - b) for (_, p1), (_, p2) in zip(exp_rows, exp_ref_rows) for a, b in zip(p1, p2)) <= 1e-5
+            )
+            parent_in_ok = cell_in_ok and pos_in_ok
+    info["parent_input_ok"] = parent_in_ok
+    info["init_sites_ok"] = bool(out_init_ok and parent_in_ok)
+    if not out_init_ok:
         info["why"].append("c-scan 출력 초기 원자 종/좌표(Cartesian axes)가 입력과 다르거나 누락됐다")
+    if not parent_in_ok:
+        info["why"].append("c-scan 입력의 셀/원소/좌표가 검증된 부모 입계 이완 끝 구조의 c축 변형과 다르다")
     try:
         info["ps4"] = ps_bonds_check(exp_cell, fin_rows)
         info["ps4_ok"] = True
@@ -2583,9 +2863,9 @@ def _cscan_branch_check(out_txt, in_txt, exp_cell, c_scale, ref_gb=None):
     return info
 
 
-def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
+def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None, ref_gb=None):
     """R4 stress SCF 판독 (θ 개정 1 B R4) → state: 통과 · 표지 (보정 > 0.01 → c 두 점) · 메모리로 죽음 (next = 'N = 4 로 한 번') ·
-    stress SCF 못 넘음 (R1) · 걸림 (폴더 꼴 · 봉인 · 다른 이완 · 출력 신원/셀/좌표 불일치 · 비유한 응력 · 영수증 실패). 아무것도 다시 내지 않는다."""
+    stress SCF 못 넘음 (R1) · 걸림 (폴더 꼴 · 봉인 · 다른 이완 · 부모 끝 구조 불일치 · 출력 신원/셀/좌표 불일치 · 비유한/불일치 응력 · 영수증 실패). 아무것도 다시 내지 않는다."""
     G = man["gates"]
     dm, why = _derived_dir(stress_dir, "stress", gb_out_sha)
     if dm is None:
@@ -2594,7 +2874,7 @@ def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
     ip = os.path.join(stress_dir, tag + ".in")
     op = os.path.join(stress_dir, tag + ".out")
     r = parse_relax_out(op, man["nat"])
-    ok, w = r1_check(r, "scf")
+    ok, w = r1_check(r, "scf", strict_scf=False)
     base = {"tag": tag, "dir": _rel(stress_dir)}
     if not ok:
         txt = "".join(open(p, errors="replace").read() for p in (op, os.path.join(stress_dir, tag + ".err")) if os.path.exists(p))
@@ -2636,8 +2916,20 @@ def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
         and abs(out_c - exp_c) <= CARRY_CELL_TOL_A
         and abs(out_vol - exp_vol) / exp_vol <= 1e-3
     )
+    parent_geom_ok = False
+    if ref_gb is not None and exp_cell is not None and exp_rows is not None:
+        ref_cell_p, ref_rows_p = ref_gb
+        if ref_cell_p is not None and ref_rows_p and len(ref_rows_p) == len(exp_rows):
+            parent_geom_ok = (
+                max(abs(x - y) for u, v in zip(exp_cell, ref_cell_p) for x, y in zip(u, v)) <= 1e-5
+                and [e for e, _ in exp_rows] == [e for e, _ in ref_rows_p]
+                and max(abs(a - b) for (_, p1), (_, p2) in zip(exp_rows, ref_rows_p) for a, b in zip(p1, p2)) <= 1e-5
+                and "calculation = 'scf'" in in_txt and "tstress     = .true." in in_txt
+                and "&IONS" not in in_txt and "dipfield" not in in_txt
+            )
     sites_ok = False
-    if cell_ok and exp_rows is not None and hdr["init_sites"] is not None and len(hdr["init_sites"]) == len(exp_rows):
+    if (cell_ok and parent_geom_ok and exp_rows is not None
+            and hdr["n_init_tables"] == 1 and hdr["init_sites"] is not None and len(hdr["init_sites"]) == len(exp_rows)):
         sites_ok = (
             [e for e, _ in hdr["init_sites"]] == [e for e, _ in exp_rows]
             and max(abs(a - b) for (_, p1), (_, p2) in zip(hdr["init_sites"], exp_rows) for a, b in zip(p1, p2)) <= CARRY_CELL_TOL_A
@@ -2647,7 +2939,9 @@ def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
                              "note": "stress SCF 출력의 실행 신원(n_runs)/원자 수/셀/부피가 stress 입력과 다르다"})
     if not sites_ok:
         return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,
-                             "note": "stress SCF 출력의 원자 종/좌표(Cartesian axes)가 stress 입력과 다르거나 누락됐다"})
+                             "parent_geom_ok": parent_geom_ok,
+                             "note": ("stress 입력의 셀/원소/좌표가 검증된 부모 입계 이완 끝 구조와 다르다" if not parent_geom_ok
+                                      else "stress SCF 출력의 원자 종/좌표(Cartesian axes)가 stress 입력과 다르거나 누락·중복됐다")})
     inp_names = hdr["input_files"]
     input_tag_ok = len(inp_names) == 1 and inp_names[0] in (f"{tag}.in", f"./{tag}.in")
     if not input_tag_ok:
@@ -2655,12 +2949,16 @@ def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
                              "note": f"stress SCF 출력의 표시 입력명(Reading input from) 누락/불일치 ({inp_names} ≠ {tag}.in)"})
     single_scf_ok = (
         r.get("n_scf") == 1
+        and not r.get("energy_nonfinite")
         and r.get("n_stress_blocks") == 1
+        and r.get("n_scf_headers", 0) <= 1
+        and hdr.get("n_init_tables") == 1
         and not r.get("bfgs_converged")
         and not r.get("max_steps")
         and r.get("n_final_energy_lines") == 0
         and not _has_later_ionic_trace(out_txt)
         and not _pos_blocks(out_txt)
+        and not _POS_HDR_ANY.search(out_txt)
     )
     if not single_scf_ok:
         return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": True,
@@ -2669,6 +2967,9 @@ def _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=None):
     if r.get("stress_nonfinite"):
         return dict(base, **{"pass": False, "state": "걸림", "stress_nonfinite": True,
                              "note": "stress SCF 출력에 비유한 응력/압력(NaN/Inf)이 있다"})
+    if r.get("stress_inconsistent"):
+        return dict(base, **{"pass": False, "state": "걸림", "stress_inconsistent": True,
+                             "note": "stress SCF 출력의 응력 단위 열(Ry/bohr³↔kbar) 또는 대각합(P) 불일치"})
     sz, pk = r["sigma_zz_kbar"], r["P_kbar"]
     if sz is None or pk is None or not (math.isfinite(sz) and math.isfinite(pk)):
         return dict(base, **{"pass": False, "state": "걸림", "note": "stress SCF 출력에 유한한 σ_zz/P 가 없다 (tstress)"})
@@ -2773,9 +3074,18 @@ def _read_cscan(cscan_dir, gb_out_sha, man, E0, E_open, A, stress_out_sha=None, 
 
 
 def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_proof=None):
-    man = json.load(open(os.path.join(dirpath, "manifest.json"), encoding="utf-8"))
-    if man.get("mode") != "relax":
+    mp = os.path.join(dirpath, "manifest.json")
+    if not os.path.exists(mp):
+        raise ValueError(f"manifest.json 없음 ({dirpath})")
+    try:
+        man = json.loads(open(mp, encoding="utf-8").read(), object_pairs_hook=_no_dup_pairs)
+    except (OSError, ValueError) as e:
+        raise ValueError(f"manifest.json 읽기/파싱 실패 ({e})") from e
+    if not isinstance(man, dict) or man.get("mode") != "relax":
         raise ValueError("이완 manifest 가 아니다 (prepare --relax · --rerun 이 만든 폴더만)")
+    for req_k in ("name", "area_A2", "c0_A", "nat", "gates", "states"):
+        if req_k not in man:
+            raise ValueError(f"이완 manifest 필수 키 누락 ({req_k})")
     A, c0, nat = man["area_A2"], man["c0_A"], man["nat"]
     G = man["gates"]
     by = {s["tag"]: s for s in man["states"]}
@@ -2793,7 +3103,7 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
            "definitions": {q: {"unit": u, "definition": dfn, "dipfield": dl, "dem_input": "no"} for q, u, dfn, dl, _, _ in RELAX_SUMMARY_ROWS},
            "states": {}, "gates": {}, "verdict": None}
     gates = rep["gates"]
-    gates["inputs_sha256"] = _check_sums(dirpath)
+    gates["inputs_sha256"] = _check_sums(dirpath, man=man)
     refs = []   # 옮겨 온 파일 (다시 돌리기 폴더) — 저장소 경로 · manifest sha256
     for t, s in by.items():
         if files[t]["run"] == "carried":
@@ -2877,10 +3187,46 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
             }
             if ok1 and ok2 and fe_ok and geom_ok and t not in bad_ref:
                 E[(t, "final")] = r["E_last_Ry"]
-        else:   # 강체 scf 점 — 카드 R1 (SCF 점은 처음부터 β 0.1 로 한 번)
+        else:   # 강체 scf 점 — 카드 R1 + 출력 신원(입력명 · 셀 · 초기 좌표 · 단일 SCF · FO P1-4)
             ok1, why = r1_check(r, "scf")
             gates[f"R1_converged_{t}"] = {"pass": ok1, "why": why, "rule": "카드 R1 (scf) — 미수렴 없음 · 마지막 SCF 수렴 · JOB DONE"}
-            if ok1 and "E_last_Ry" in r and t not in bad_ref:
+            geom_ok, geom_why = False, None
+            if ok1:
+                in_p, out_p = files[t]["in"], files[t]["out"]
+                if not os.path.exists(in_p):
+                    geom_why = "입력 파일 없음"
+                else:
+                    in_txt_s = open(in_p, encoding="utf-8").read()
+                    out_txt_s = open(out_p, encoding="utf-8", errors="replace").read()
+                    exp_cell_s = _input_cell(in_txt_s)
+                    exp_rows_s = _input_rows(in_txt_s)
+                    hdr_s = _out_header(out_txt_s)
+                    in_names_s = hdr_s["input_files"]
+                    exp_bn = os.path.basename(in_p)
+                    if hdr_s["n_runs"] != 1 or hdr_s["nat"] != len(exp_rows_s) or "CELL_PARAMETERS" in out_txt_s:
+                        geom_why = "강체 SCF 출력의 실행 신원(n_runs)/원자 수/고정 셀 조건 위반"
+                    elif (hdr_s["cell_A"] is None
+                          or max(abs(x - y) for u, v in zip(hdr_s["cell_A"], exp_cell_s) for x, y in zip(u, v)) > CARRY_CELL_TOL_A):
+                        geom_why = "강체 SCF 출력 머리의 셀 ≠ 입력 CELL_PARAMETERS"
+                    elif (hdr_s["n_init_tables"] != 1 or hdr_s["init_sites"] is None
+                          or len(hdr_s["init_sites"]) != len(exp_rows_s)
+                          or [e for e, _ in hdr_s["init_sites"]] != [e for e, _ in exp_rows_s]
+                          or max(abs(a - b) for (_, p1), (_, p2) in zip(hdr_s["init_sites"], exp_rows_s)
+                                 for a, b in zip(p1, p2)) > CARRY_CELL_TOL_A):
+                        geom_why = "강체 SCF 출력 초기 원자 종/좌표(Cartesian axes) ≠ 입력 또는 누락/중복"
+                    elif not (len(in_names_s) == 1 and in_names_s[0] in (exp_bn, f"./{exp_bn}")):
+                        geom_why = f"강체 SCF 출력 표시 입력명 불일치/누락 ({in_names_s} ≠ {exp_bn})"
+                    elif (r.get("n_scf") != 1 or r.get("energy_nonfinite") or r.get("n_scf_headers", 0) > 1
+                          or r.get("bfgs_converged") or r.get("max_steps") or r.get("n_final_energy_lines") != 0
+                          or _has_later_ionic_trace(out_txt_s) or _pos_blocks(out_txt_s) or _POS_HDR_ANY.search(out_txt_s)):
+                        geom_why = "강체 SCF 출력이 단일 고정 구조 SCF 가 아니다"
+                    else:
+                        geom_ok = True
+            gates[f"output_geom_{t}"] = {
+                "pass": geom_ok if ok1 else None,
+                "note": geom_why or "강체 SCF 단일 실행 · 표시 입력명 · 셀 · 초기 원자 종/좌표 일치 (FO P1-4)",
+            }
+            if ok1 and geom_ok and "E_last_Ry" in r and t not in bad_ref:
                 E[(t, "final")] = r["E_last_Ry"]
     for st in ("gb", "open"):
         if f"R1_converged_{st}" not in gates:
@@ -2928,7 +3274,11 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
     else:
         main_pp_p = os.path.join(dirpath, "PSEUDO_SHA256")
         main_pp_sha = _sha_file(main_pp_p) if os.path.exists(main_pp_p) else None
-        st = _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=main_pp_sha)
+        gb_in_p = files[gb]["in"]
+        gb_cell = _input_cell(open(gb_in_p, encoding="utf-8").read()) if os.path.exists(gb_in_p) else None
+        gb_fin = verified_fin.get(gb)
+        ref_gb = (gb_cell, gb_fin) if (gb_cell is not None and gb_fin and len(gb_fin) == nat) else None
+        st = _read_stress(stress_dir, gb_out_sha, man, main_pp_sha=main_pp_sha, ref_gb=ref_gb)
         r4_flagged = st.get("state") == "표지"
         g4 = dict(st, rule=r4rule)
         if "correction_J_m2" in st:
@@ -2939,10 +3289,6 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
             s_tag = st.get("tag")
             if s_tag and os.path.exists(os.path.join(stress_dir, s_tag + ".out")):
                 stress_out_sha = _sha_file(os.path.join(stress_dir, s_tag + ".out"))
-            gb_in_p = files[gb]["in"]
-            gb_cell = _input_cell(open(gb_in_p, encoding="utf-8").read()) if os.path.exists(gb_in_p) else None
-            gb_fin = verified_fin.get(gb)
-            ref_gb = (gb_cell, gb_fin) if (gb_cell is not None and gb_fin and len(gb_fin) == nat) else None
             cs_ = _read_cscan(cscan_dir, gb_out_sha, man, E.get((gb, "final")), E.get((op, "final")), A, stress_out_sha,
                               ref_gb=ref_gb, main_pp_sha=main_pp_sha)
             g4["cscan"] = cs_
@@ -3814,9 +4160,17 @@ def selftest_relax():
             a_.update(kw)
             return _fake_relax_out(els, steps or op_steps, **a_)
         gb_good, op_good = good_gb(), good_op()
+        def _seal_r0(d_, ng_, est_):
+            rp_ = os.path.join(d_, "R0.txt")
+            rt_ = rd(rp_).replace(f"NGPU={ng_} PER_CARD_GB=none ", f"NGPU={ng_} PER_CARD_GB={est_} ")
+            open(rp_, "w", encoding="utf-8").write(rt_)
+            sp_ = os.path.join(d_, "SHA256SUMS")
+            sl_ = [f"{_sha_file(rp_)}  R0.txt" if ln.endswith("  R0.txt") else ln for ln in rd(sp_).splitlines()]
+            open(sp_, "w", encoding="utf-8").write("\n".join(sl_) + "\n")
+        _seal_r0(rx, 3, "0.06")
         put(rx, "01_gb_relax", gb_good)
         put(rx, "02_open_relax", op_good)
-        open(os.path.join(rx, R0_GATE_FILE), "w").write("NGPU=3 PER_CARD_GB=0.06 BASIS=시험\n")
+        open(os.path.join(rx, R0_GATE_FILE), "w").write("NGPU=3 PER_CARD_GB=0.06 LIMIT_GB=23 RESULT=통과 BASIS=시험\n")
         open(os.path.join(rx, "gpumem.csv"), "w").write("0, 12000\n1, 12100\nNVIDIA-SMI 오류 줄\n0, 16000\n1, 15000\n")
         open(os.path.join(rx, "chain.log"), "w").write("[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 끝 01_gb_relax\n"
                                                        "[t] 시작 02_open_relax (gpumem 줄 3)\n[t] 끝 02_open_relax\n")
@@ -4077,10 +4431,13 @@ def selftest_relax():
         open(os.path.join(gd_, "chain.log"), "w").write("[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 시작 01_gb_relax (gpumem 줄 5)\n")
         gpk = _gpumem_peaks(gd_, ["01_gb_relax", "02_open_relax"])["per_state_GiB"]
         chk("gpumem — 다시 시작한 구간에 표본이 없으면 앞 구간 최대를 남긴다", abs(gpk["01_gb_relax"] - 14000 / 1024) < 1e-12)
-        chk("r1_check — 출력 없음 · scf 꼴 (미수렴 · JOB DONE 없음 · 양성)",
+        scf_1 = _fake_relax_out(els, gb_steps[:1], bfgs=False, stress=False, cell=cell_g, init_pos=p0g, input_name="01_gb_relax.in")
+        scf_1_bad = _fake_relax_out(els, gb_steps[:1], bfgs=False, last_conv=False, done=False, stress=False, cell=cell_g, init_pos=p0g, input_name="01_gb_relax.in")
+        chk("r1_check — 출력 없음 · scf 꼴 (미수렴 · JOB DONE 없음 · 양성 · 이온좌표/다중SCF 거부)",
             r1_check({"status": "없음"}) == (False, ["출력 없음"])
-            and r1_check(pr_txt(good_gb(bfgs=False, last_conv=False, done=False)), "scf") == (False, ["SCF 미수렴", "JOB DONE 없음"])
-            and r1_check(pr_txt(good_gb(bfgs=False)), "scf") == (True, [])
+            and r1_check(pr_txt(scf_1_bad), "scf") == (False, ["SCF 미수렴", "JOB DONE 없음"])
+            and r1_check(pr_txt(scf_1), "scf") == (True, [])
+            and r1_check(pr_txt(good_gb(bfgs=False)), "scf")[0] is False
             and r1_check(pr_txt(good_gb()), "vc-relax") == (True, [])
             and r1_check(pr_txt(good_gb(bfgs=False)), "vc-relax") == (False, ["bfgs converged 없음"]))
         r = with_out("01_gb_relax", good_gb(done=False))
@@ -4216,20 +4573,23 @@ def selftest_relax():
         put(r8, "04_open_relax", op_good)
         open(os.path.join(r8, "done.txt"), "w").write("RC=0 WALL_S=10\n")
 
-        def scf_out(e, **kw):
-            return _fake_relax_out(els, [(e, 0.001, 0.0)], bfgs=False, stress=False, **kw)
-        put(r8, "02_rigid_d10p00", scf_out(E10))
+        def scf_out(tag, e, d=r8, **kw):
+            el_s, pos_s, cell_s = _input_geom(os.path.join(d, tag + ".in"))
+            a_ = dict(bfgs=False, stress=False, cell=cell_s, init_pos=pos_s, input_name=tag + ".in")
+            a_.update(kw)
+            return _fake_relax_out(el_s, [(e, 0.001, 0.0)], **a_)
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", E10))
         for e8, dn, want, nm in ((E8, True, True, "δ 8 · δ 10 강체 점 → G2 = |ΔE(10) − ΔE(8)|/A ≤ 0.005 · 2 % → 통과"),
                                  (E8 - 0.01 * KJ, True, False, "음성 δ 8 점 0.01 J/m² 아래 → G2 걸림"),
                                  (E8, False, False, "음성 δ 8 점 미완 (JOB DONE 없음) → G2 걸림 · 그 점 R1 걸림"),
                                  (E8 + 0.01 * KJ, True, False, "음성 δ 8 점 0.01 J/m² 위 → G2 걸림 (차의 부호 무관)"),
                                  (e0 + (w10 - 0.5 * (g2a + g2r)) * KJ, True, False, "음성 δ 8 점 — 두 문턱 사이 → G2 걸림 (둘 다 지켜야 통과)")):
-            put(r8, "01_rigid_d08p00", scf_out(e8, done=dn))
+            put(r8, "01_rigid_d08p00", scf_out("01_rigid_d08p00", e8, done=dn))
             r = read_relax(r8)
             chk(nm, r["gates"]["G2_plateau"]["pass"] is want and (not want or abs(r["gates"]["G2_plateau"]["diff_J_m2"]
                                                                                  - abs(w10 - uber_curve(8.0, Wu, lu))) < 1e-6)
                 and r["gates"]["R1_converged_01_rigid_d08p00"]["pass"] is dn)
-        put(r8, "01_rigid_d08p00", scf_out(E8))
+        put(r8, "01_rigid_d08p00", scf_out("01_rigid_d08p00", E8))
         r = read_relax(r8)
         cj = r["gates"]["control_job"]
         chk("r8 양성 — W^rigid = [E(δ 10 강체) − E(입계 첫 SCF)]/A = w10 · 대조 쌍 열림 ↔ δ 10 강체 0 meV · R5 칸 · 판정 (R4 만 못 봄)",
@@ -4237,12 +4597,12 @@ def selftest_relax():
             and [(p["tag"], p["ref_tag"], p["ref_kind"]) for p in cj["pairs"]] == [("04_open_relax", "02_rigid_d10p00", "state")]
             and abs(cj["pairs"][0]["dE_meV"]) < 1e-6 and abs(cj["pairs"][0]["R5_efield_corr_first_meV"] - ef[0] * RY_EV * 1000.0) < 1e-9
             and cj["pass"] is True and r["verdict"] == "게이트 통과 (못 본 게이트: R0_mem · R4_pressure · setting_check)")
-        put(r8, "02_rigid_d10p00", scf_out(E10 - 0.003 / RY_EV))
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", E10 - 0.003 / RY_EV))
         r = read_relax(r8)
         chk("음성 대조 쌍 — 열린 첫 SCF 가 δ 10 강체보다 3 meV 위 → 걸림 (멈추고 설정 점검) · W^rigid 는 δ 10 강체로",
             r["gates"]["control_job"]["pass"] is False and abs(r["gates"]["control_job"]["pairs"][0]["dE_meV"] - 3.0) < 1e-3
             and abs(r["W_sep_rigid_J_m2"] - (w10 - 0.003 / RY_EV * RY_EV / A * EV_A2_TO_J_M2)) < 1e-6)
-        put(r8, "02_rigid_d10p00", scf_out(E10))
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", E10))
         put(r8, "04_open_relax", good_op(steps=[(Eo0 + 0.003 / RY_EV,) + tuple(op_steps[0][1:])] + op_steps[1:],
                                          efield=[0.003 / RY_EV] + ef[1:]))
         r = read_relax(r8)
@@ -4250,7 +4610,7 @@ def selftest_relax():
             r["gates"]["control_job"]["pass"] is False and abs(r["gates"]["control_job"]["pairs"][0]["dE_meV"] - 3.0) < 1e-3
             and abs(r["gates"]["control_job"]["pairs"][0]["R5_efield_corr_first_meV"] - 3.0) < 1e-3)
         put(r8, "04_open_relax", op_good)
-        put(r8, "02_rigid_d10p00", scf_out(E10, last_conv=False))
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", E10, last_conv=False))
         r = read_relax(r8)
         chk("음성 δ 10 강체 점 미수렴 → 그 점 R1 걸림 · W^rigid 없음 → R3 걸림 · G2 걸림 · 대조 쌍 걸림 (기준 없음)",
             r["gates"]["R1_converged_02_rigid_d10p00"]["pass"] is False and r["W_sep_rigid_J_m2"] is None
@@ -4262,13 +4622,13 @@ def selftest_relax():
             and r["W_sep_rigid_J_m2"] is None)
         # G2 상대 문턱은 |W(10)| 의 2 % — W(10) 이 음수여도 문턱은 양수 (δ 8 점이 δ 10 과 같으면 통과)
         wneg = _jm2(Eg0 - 0.01, Eg0, A)
-        put(r8, "02_rigid_d10p00", scf_out(Eg0 - 0.01))
-        put(r8, "01_rigid_d08p00", scf_out(Eg0 - 0.01))
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", Eg0 - 0.01))
+        put(r8, "01_rigid_d08p00", scf_out("01_rigid_d08p00", Eg0 - 0.01))
         r = read_relax(r8)
         chk("G2 — 강체 W(10) < 0 · δ 8 점 = δ 10 → 차 0 · 상대 문턱 2 % |W(10)| (양수) → 통과", wneg < 0
             and abs(r["W_sep_rigid_J_m2"] - wneg) < 1e-9 and r["gates"]["G2_plateau"]["pass"] is True and r["gates"]["G2_plateau"]["diff_J_m2"] < 1e-9)
-        put(r8, "02_rigid_d10p00", scf_out(E10))
-        put(r8, "01_rigid_d08p00", scf_out(E8))
+        put(r8, "02_rigid_d10p00", scf_out("02_rigid_d10p00", E10))
+        put(r8, "01_rigid_d08p00", scf_out("01_rigid_d08p00", E8))
         # R0
         r0p = os.path.join(rx, R0_GATE_FILE)
         keep = rd(r0p)
@@ -4380,28 +4740,40 @@ def selftest_relax():
         chk("음성 FI P0-1 구 러너(영수증 전무 · --legacy_proof 없음) → 진단 전용 (runner_status None · dem_input=no)",
             r_leg_none["gates"]["runner_status"]["pass"] is None and r_leg_none["gates"]["runner_status"]["mode"] == "missing_receipt_legacy"
             and r_leg_none["dem_input"]["eligible"] is False and r_leg_none["W_sep_relax_J_m2"] is not None)
+        rx_leg = os.path.join(T, "rx_leg")
+        shutil.copytree(rx, rx_leg)
+        m_leg = json.load(open(os.path.join(rx_leg, "manifest.json"), encoding="utf-8"))
+        m_leg["name"] = LEGACY_010_FACE_NAME
+        jdump(os.path.join(rx_leg, "manifest.json"), m_leg)
+        sl_leg = [f"{_sha_file(os.path.join(rx_leg, f_))}  {f_}" for f_ in _sums(rx_leg)]
+        open(os.path.join(rx_leg, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl_leg) + "\n")
         lp_path = os.path.join(T, "legacy_402147.json")
         lp_data = {
-            "job_id": "402147", "sacct_state": "COMPLETED", "sacct_exit_code": "0:0",
+            "job_id": "402147", "job_name": "gbrlx010", "sacct_state": "COMPLETED", "sacct_exit_code": "0:0",
             "sacct_line": "402147|gbrlx010|COMPLETED|0:0",
-            "inputs_sha256_file_sha256": _sha_file(os.path.join(rx, "SHA256SUMS")),
-            "done_sha256": _sha_file(os.path.join(rx, "done.txt")),
-            "chain_log_sha256": _sha_file(os.path.join(rx, "chain.log")),
-            "pseudo_sha256": _sha_file(os.path.join(rx, "PSEUDO_SHA256")),
-            "outputs_sha256": {"01_gb_relax": _sha_file(os.path.join(rx, "01_gb_relax.out")),
-                               "02_open_relax": _sha_file(os.path.join(rx, "02_open_relax.out"))},
+            "inputs_sha256_file_sha256": _sha_file(os.path.join(rx_leg, "SHA256SUMS")),
+            "done_sha256": _sha_file(os.path.join(rx_leg, "done.txt")),
+            "chain_log_sha256": _sha_file(os.path.join(rx_leg, "chain.log")),
+            "pseudo_sha256": _sha_file(os.path.join(rx_leg, "PSEUDO_SHA256")),
+            "outputs_sha256": {"01_gb_relax": _sha_file(os.path.join(rx_leg, "01_gb_relax.out")),
+                               "02_open_relax": _sha_file(os.path.join(rx_leg, "02_open_relax.out"))},
         }
         jdump(lp_path, lp_data)
-        r_leg_ok = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        chk("양성 FI P0-1 구 러너 + 유효 --legacy_proof (sacct COMPLETED 0:0 · chain.log · 출력 SHA 일치) → 공식 통과 · dem_input=yes",
-            r_leg_ok["gates"]["runner_status"]["pass"] is True and r_leg_ok["dem_input"]["eligible"] is True)
-        for nm_l, patch_l in (("sacct FAILED", {"sacct_state": "FAILED"}), ("exit_code 1:0", {"sacct_exit_code": "1:0"}),
-                              ("출력 SHA 불일치", {"outputs_sha256": {"01_gb_relax": "0" * 64, "02_open_relax": lp_data["outputs_sha256"]["02_open_relax"]}})):
-            lp_bad = dict(lp_data, **patch_l)
-            jdump(lp_path, lp_bad)
-            r_lb = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-            chk(f"음성 FI P0-1 위조 --legacy_proof ({nm_l}) → runner_status 걸림 · dem_input=no",
-                r_lb["gates"]["runner_status"]["pass"] is False and r_lb["dem_input"]["eligible"] is False)
+        real_010_pin = APPROVED_STAGE2_010_SUMS_SHA256
+        try:
+            globals()["APPROVED_STAGE2_010_SUMS_SHA256"] = _sha_file(os.path.join(rx_leg, "SHA256SUMS"))
+            r_leg_ok = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            chk("양성 FI P0-1 구 러너 + 유효 --legacy_proof (sacct COMPLETED 0:0 · chain.log · 출력 SHA 일치) → 공식 통과 · dem_input=yes",
+                r_leg_ok["gates"]["runner_status"]["pass"] is True and r_leg_ok["dem_input"]["eligible"] is True)
+            for nm_l, patch_l in (("sacct FAILED", {"sacct_state": "FAILED"}), ("exit_code 1:0", {"sacct_exit_code": "1:0"}),
+                                  ("출력 SHA 불일치", {"outputs_sha256": {"01_gb_relax": "0" * 64, "02_open_relax": lp_data["outputs_sha256"]["02_open_relax"]}})):
+                lp_bad = dict(lp_data, **patch_l)
+                jdump(lp_path, lp_bad)
+                r_lb = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+                chk(f"음성 FI P0-1 위조 --legacy_proof ({nm_l}) → runner_status 걸림 · dem_input=no",
+                    r_lb["gates"]["runner_status"]["pass"] is False and r_lb["dem_input"]["eligible"] is False)
+        finally:
+            globals()["APPROVED_STAGE2_010_SUMS_SHA256"] = real_010_pin
         open(rcp1, "w", encoding="utf-8").write(rcp1_orig)
         open(rcp2, "w", encoding="utf-8").write(rcp2_orig)
         # P1-5: 최종 open SCF 의 electric field correction 줄만 제거 (앞 스텝 기록은 유지) → 이전 스텝 승계 금지 · R5 걸림
@@ -4455,73 +4827,187 @@ def selftest_relax():
         finally:
             globals()["read_relax"] = real_rr_fn
             sys.argv = argv0
-        # ── FL R3 회귀 시험 (P0-1 · P0-2 · P0-3 · P1-5 · P1-7) ──
-        # FL P0-1: --legacy_proof 단일 부모 행 정확 대조 · 탐침 로그 거부 · PSEUDO_SHA256 필수 · 010 핀
-        os.remove(rcp1)
-        os.remove(rcp2)
-        lp_multi = dict(lp_data, sacct_line="402147|gbrlx010|COMPLETED|0:0\n402147.extern|extern|COMPLETED|0:0")
-        jdump(lp_path, lp_multi)
-        r_leg_m = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        chk("양성 FL P0-1 --legacy_proof 부모+extern 모두 COMPLETED 0:0 → 공식 통과",
-            r_leg_m["gates"]["runner_status"]["pass"] is True and r_leg_m["dem_input"]["eligible"] is True)
-        for nm_fl, patch_fl in (
-            ("부모 FAILED + extern COMPLETED", {"sacct_line": "402147|gbrlx010|FAILED|7:0\n402147.extern|extern|COMPLETED|0:0"}),
-            ("batch 단계만 존재", {"sacct_line": "402147.batch|batch|COMPLETED|0:0"}),
-            ("부모 ID 부분문자열 1402147", {"sacct_line": "1402147|gbrlx110|COMPLETED|0:0"}),
-            ("종료코드 부분문자열 10:0", {"sacct_line": "402147|gbrlx010|COMPLETED|10:0"}),
-            ("타 잡 ID/이름 일관 위조", {"job_id": "402148", "sacct_line": "402148|unrelated|COMPLETED|0:0"}),
-            ("하위 단계 FAILED", {"sacct_line": "402147|gbrlx010|COMPLETED|0:0\n402147.batch|batch|FAILED|1:0"}),
-        ):
-            jdump(lp_path, dict(lp_data, **patch_fl))
-            r_fl = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-            chk(f"음성 FL P0-1 --legacy_proof {nm_fl} → 거부 · dem_input=no",
-                r_fl["gates"]["runner_status"]["pass"] is False and r_fl["dem_input"]["eligible"] is False)
-        # 탐침 전용 chain.log
-        cl_p = os.path.join(rx, "chain.log")
-        cl_orig = rd(cl_p)
-        open(cl_p, "w", encoding="utf-8").write("[t] 탐침 시작 01_gb_relax (gpumem 줄 0)\n[t] 탐침 끝 01_gb_relax (gpumem 줄 1)\n"
-                                                "[t] 탐침 시작 02_open_relax (gpumem 줄 1)\n[t] 탐침 끝 02_open_relax (gpumem 줄 2)\n")
-        jdump(lp_path, dict(lp_data, chain_log_sha256=_sha_file(cl_p)))
-        r_plog = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        open(cl_p, "w", encoding="utf-8").write(cl_orig)
-        chk("음성 FL P0-1 --legacy_proof 탐침 전용 chain.log → 거부 · dem_input=no",
-            r_plog["gates"]["runner_status"]["pass"] is False and r_plog["dem_input"]["eligible"] is False)
-        open(cl_p, "w", encoding="utf-8").write("[t] 탐침 시작 01_gb_relax (gpumem 줄 0)\n" + cl_orig)
-        jdump(lp_path, dict(lp_data, chain_log_sha256=_sha_file(cl_p)))
-        r_pmix = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        open(cl_p, "w", encoding="utf-8").write(cl_orig)
-        chk("음성 FL P0-1 --legacy_proof 탐침+본계산 혼재 chain.log → 거부 · dem_input=no",
-            r_pmix["gates"]["runner_status"]["pass"] is False and r_pmix["dem_input"]["eligible"] is False)
-        # PSEUDO_SHA256 누락
-        pp_rx_p = os.path.join(rx, "PSEUDO_SHA256")
-        pp_rx_orig = rd(pp_rx_p)
-        os.remove(pp_rx_p)
-        jdump(lp_path, lp_data)
-        r_nopp = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        open(pp_rx_p, "w", encoding="utf-8").write(pp_rx_orig)
-        chk("음성 FL P0-1 --legacy_proof PSEUDO_SHA256 부재 → 거부 · dem_input=no",
-            r_nopp["gates"]["runner_status"]["pass"] is False and r_nopp["dem_input"]["eligible"] is False)
-        # JSON 중복 키 거부
-        open(lp_path, "w", encoding="utf-8").write(json.dumps(lp_data)[:-1] + ', "sacct_state": "FAILED"}')
-        r_dupj = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        chk("음성 FL P1-5 --legacy_proof JSON 중복 키 → 거부 · dem_input=no",
-            r_dupj["gates"]["runner_status"]["pass"] is False and r_dupj["dem_input"]["eligible"] is False)
-        # 승인 010 입력 핀 & 111/110 legacy 금지
-        jdump(lp_path, lp_data)
-        ok_010_pin, _ = _verify_legacy_proof(rx, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "010_0.25"})
-        ok_111_leg, _ = _verify_legacy_proof(rx, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "111_0.45"})
-        chk("음성 FL P0-1 010_0.25 비승인 SHA256SUMS 및 111_0.45 legacy_proof 거부",
-            ok_010_pin is False and ok_111_leg is False)
-        # FL P0-2 (legacy 경로에서 다른 셀 open)
+        # ── FL R3 + FO R4 회귀 시험 (P0-1 · P0-2 · P1-1 · P1-2 · P2) ──
+        # FL P0-1 + FO P0-2: --legacy_proof 단일 부모 행 정확 대조 · 탐침/역순/중첩 로그 거부 · PSEUDO_SHA256 정본 필수 · 정확한 010_0.25 이름 핀
         op_wrong_cell = re.sub(r"(?m)^ +a\(3\) = [^\n]+", "               a(3) = (0.000000 0.000000 5.000000)", op_good, count=1)
-        open(os.path.join(rx, "02_open_relax.out"), "w", encoding="utf-8").write(op_wrong_cell)
-        jdump(lp_path, dict(lp_data, outputs_sha256={**lp_data["outputs_sha256"], "02_open_relax": _sha_file(os.path.join(rx, "02_open_relax.out"))}))
-        r_leg_wc = read_relax(rx, stress_dir=sx, legacy_proof=lp_path)
-        open(os.path.join(rx, "02_open_relax.out"), "w", encoding="utf-8").write(op_good)
-        chk("음성 FL P0-2 구 경로(legacy) 다른 셀 a(3) open 출력 → output_geom_open 걸림 · dem_input=no",
-            r_leg_wc["gates"]["output_geom_open"]["pass"] is False and r_leg_wc["dem_input"]["eligible"] is False)
-        open(rcp1, "w", encoding="utf-8").write(rcp1_orig)
-        open(rcp2, "w", encoding="utf-8").write(rcp2_orig)
+        try:
+            globals()["APPROVED_STAGE2_010_SUMS_SHA256"] = _sha_file(os.path.join(rx_leg, "SHA256SUMS"))
+            lp_multi = dict(lp_data, sacct_line="402147|gbrlx010|COMPLETED|0:0\n402147.extern|extern|COMPLETED|0:0")
+            jdump(lp_path, lp_multi)
+            r_leg_m = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            chk("양성 FL P0-1 --legacy_proof 부모+extern 모두 COMPLETED 0:0 → 공식 통과",
+                r_leg_m["gates"]["runner_status"]["pass"] is True and r_leg_m["dem_input"]["eligible"] is True)
+            for nm_fl, patch_fl in (
+                ("부모 FAILED + extern COMPLETED", {"sacct_line": "402147|gbrlx010|FAILED|7:0\n402147.extern|extern|COMPLETED|0:0"}),
+                ("batch 단계만 존재", {"sacct_line": "402147.batch|batch|COMPLETED|0:0"}),
+                ("부모 ID 부분문자열 1402147", {"sacct_line": "1402147|gbrlx110|COMPLETED|0:0"}),
+                ("종료코드 부분문자열 10:0", {"sacct_line": "402147|gbrlx010|COMPLETED|10:0"}),
+                ("타 잡 ID/이름 일관 위조", {"job_id": "402148", "sacct_line": "402148|unrelated|COMPLETED|0:0"}),
+                ("하위 단계 FAILED", {"sacct_line": "402147|gbrlx010|COMPLETED|0:0\n402147.batch|batch|FAILED|1:0"}),
+            ):
+                jdump(lp_path, dict(lp_data, **patch_fl))
+                r_fl = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+                chk(f"음성 FL P0-1 --legacy_proof {nm_fl} → 거부 · dem_input=no",
+                    r_fl["gates"]["runner_status"]["pass"] is False and r_fl["dem_input"]["eligible"] is False)
+            # 탐침 전용 / 혼재 / 역순 / 중첩 chain.log (FL P0-1 + FO P2)
+            cl_p = os.path.join(rx_leg, "chain.log")
+            cl_orig = rd(cl_p)
+            for nm_cl, cl_txt in (
+                ("탐침 전용", "[t] 탐침 시작 01_gb_relax (gpumem 줄 0)\n[t] 탐침 끝 01_gb_relax (gpumem 줄 1)\n"
+                              "[t] 탐침 시작 02_open_relax (gpumem 줄 1)\n[t] 탐침 끝 02_open_relax (gpumem 줄 2)\n"),
+                ("탐침+본계산 혼재", "[t] 탐침 시작 01_gb_relax (gpumem 줄 0)\n" + cl_orig),
+                ("단계 역순(02→01)", "[t] 시작 02_open_relax (gpumem 줄 0)\n[t] 끝 02_open_relax\n[t] 시작 01_gb_relax (gpumem 줄 3)\n[t] 끝 01_gb_relax\n"),
+                ("단계 중첩(01시작→02시작→01끝→02끝)", "[t] 시작 01_gb_relax (gpumem 줄 0)\n[t] 시작 02_open_relax (gpumem 줄 1)\n[t] 끝 01_gb_relax\n[t] 끝 02_open_relax\n"),
+            ):
+                open(cl_p, "w", encoding="utf-8").write(cl_txt)
+                jdump(lp_path, dict(lp_data, chain_log_sha256=_sha_file(cl_p)))
+                r_clb = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+                open(cl_p, "w", encoding="utf-8").write(cl_orig)
+                chk(f"음성 FL/FO --legacy_proof {nm_cl} chain.log → 거부 · dem_input=no",
+                    r_clb["gates"]["runner_status"]["pass"] is False and r_clb["dem_input"]["eligible"] is False)
+            # PSEUDO_SHA256 누락 + 비정본 교체 (FL P0-1 · fl25 무크래시 정상 실패 보장)
+            pp_leg_p = os.path.join(rx_leg, "PSEUDO_SHA256")
+            pp_leg_orig = rd(pp_leg_p)
+            os.remove(pp_leg_p)
+            jdump(lp_path, lp_data)
+            r_nopp = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            open(pp_leg_p, "w", encoding="utf-8").write(pp_leg_orig)
+            chk("음성 FL P0-1 --legacy_proof PSEUDO_SHA256 부재 → 거부 · dem_input=no",
+                r_nopp["gates"]["runner_status"]["pass"] is False and r_nopp["dem_input"]["eligible"] is False)
+            open(pp_leg_p, "w", encoding="utf-8").write(pp_leg_orig.replace("P.pbe", "P_alt.pbe"))
+            jdump(lp_path, dict(lp_data, pseudo_sha256=_sha_file(pp_leg_p)))
+            r_altpp = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            open(pp_leg_p, "w", encoding="utf-8").write(pp_leg_orig)
+            chk("음성 FL P0-1 --legacy_proof 비정본 PSEUDO_SHA256 (해시 일치 위조) → 거부 · dem_input=no",
+                r_altpp["gates"]["runner_status"]["pass"] is False and r_altpp["dem_input"]["eligible"] is False)
+            # JSON 중복 키 거부
+            open(lp_path, "w", encoding="utf-8").write(json.dumps(lp_data)[:-1] + ', "sacct_state": "FAILED"}')
+            r_dupj = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            chk("음성 FL P1-5 --legacy_proof JSON 중복 키 → 거부 · dem_input=no",
+                r_dupj["gates"]["runner_status"]["pass"] is False and r_dupj["dem_input"]["eligible"] is False)
+            # FL P0-2 (legacy 경로에서 다른 셀 open)
+            open(os.path.join(rx_leg, "02_open_relax.out"), "w", encoding="utf-8").write(op_wrong_cell)
+            jdump(lp_path, dict(lp_data, outputs_sha256={**lp_data["outputs_sha256"], "02_open_relax": _sha_file(os.path.join(rx_leg, "02_open_relax.out"))}))
+            r_leg_wc = read_relax(rx_leg, stress_dir=sx, legacy_proof=lp_path)
+            open(os.path.join(rx_leg, "02_open_relax.out"), "w", encoding="utf-8").write(op_good)
+            chk("음성 FL P0-2 구 경로(legacy) 다른 셀 a(3) open 출력 → output_geom_open 걸림 · dem_input=no",
+                r_leg_wc["gates"]["output_geom_open"]["pass"] is False and r_leg_wc["dem_input"]["eligible"] is False)
+            jdump(lp_path, lp_data)
+            ok_alias_pin, _ = _verify_legacy_proof(rx_leg, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "010_0.25_copy"})
+            chk("음성 FO P0-2 SHA256SUMS 일치해도 별칭 이름(010_0.25_copy) 은 legacy_proof 거부", ok_alias_pin is False)
+        finally:
+            globals()["APPROVED_STAGE2_010_SUMS_SHA256"] = real_010_pin
+        # 승인 010 입력 핀 & 111/110/별칭(010_0.25_copy) legacy 금지 (FO P0-2)
+        jdump(lp_path, lp_data)
+        ok_010_pin, _ = _verify_legacy_proof(rx_leg, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "010_0.25"})
+        ok_111_leg, _ = _verify_legacy_proof(rx_leg, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "111_0.45"})
+        ok_alias_leg, _ = _verify_legacy_proof(rx_leg, ["01_gb_relax", "02_open_relax"], lp_path, man={"name": "010_0.25_copy"})
+        chk("음성 FL/FO P0-2 010_0.25 비승인 SHA256SUMS · 111_0.45 · 별칭(010_0.25_copy) legacy_proof 전부 거부",
+            ok_010_pin is False and ok_111_leg is False and ok_alias_leg is False)
+        # FO P0-1 / P1-1 / P1-2 / P2 회귀 시험 (들여쓰기 ATOMIC_POSITIONS · 중복 초기표 · End 뒤 좌표 · 1줄 SHA256SUMS · 응력 단위열 · R0 모순 · 누락 manifest CLI 정리)
+        # 1) stress 2칸 들여쓰기 ATOMIC_POSITIONS + 중복 초기표 + kbar zz 만 0 변조 + 입출력 동시 이동 재봉인
+        sx_clean_out = rd(os.path.join(sx, "01_stress_scf.out"))
+        sx_clean_in = rd(os.path.join(sx, "01_stress_scf.in"))
+        sx_clean_sums = rd(os.path.join(sx, "SHA256SUMS"))
+        sx_clean_rcp = rd(os.path.join(sx, "01_stress_scf.receipt"))
+        moved_pfg = [list(x) for x in pfg]; moved_pfg[0][0] += 1.25
+        indented_blk = "  ATOMIC_POSITIONS (angstrom)\n" + "".join(f"{e_} {x_:.10f} {y_:.10f} {z_:.10f}\n" for e_, (x_, y_, z_) in zip(els, moved_pfg))
+        put(sx, "01_stress_scf", sx_clean_out.replace("     convergence has been achieved", indented_blk + "\n     convergence has been achieved", 1))
+        r_s_ind = read_relax(rx, stress_dir=sx)
+        chk("음성 FO P0-1 stress 2칸 들여쓰기 ATOMIC_POSITIONS 이동 좌표 → single_scf_ok False · R4 걸림 · dem_input=no",
+            r_s_ind["gates"]["R4_pressure"]["pass"] is False and r_s_ind["gates"]["R4_pressure"].get("single_scf_ok") is False and r_s_ind["dem_input"]["eligible"] is False)
+        extra_init_tbl = "     Cartesian axes" + sx_clean_out.split("     Cartesian axes", 1)[1].split("     Estimated max", 1)[0]
+        put(sx, "01_stress_scf", sx_clean_out.replace("     convergence has been achieved", extra_init_tbl + "     convergence has been achieved", 1))
+        r_s_dupinit = read_relax(rx, stress_dir=sx)
+        chk("음성 FO P0-1 stress 중복 초기 좌표표(Cartesian axes) → sites_ok False · R4 걸림 · dem_input=no",
+            r_s_dupinit["gates"]["R4_pressure"]["pass"] is False and r_s_dupinit["gates"]["R4_pressure"].get("sites_ok") is False and r_s_dupinit["dem_input"]["eligible"] is False)
+        put(sx, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, 6.0)], bfgs=False, cell=cell_g, init_pos=pfg, input_name="01_stress_scf.in").replace("        6.00\n", "        0.00\n"))
+        r_s_unit = read_relax(rx, stress_dir=sx)
+        chk("음성 FO P2 stress kbar σ_zz 만 0 조작 (Ry/bohr³ · P 불일치) → stress_inconsistent · R4 걸림 · dem_input=no",
+            r_s_unit["gates"]["R4_pressure"]["pass"] is False and r_s_unit["gates"]["R4_pressure"].get("stress_inconsistent") is True and r_s_unit["dem_input"]["eligible"] is False)
+        # stress 입출력 동시 이동 재봉인 + 새 영수증 (FO P1-2)
+        open(os.path.join(sx, "01_stress_scf.in"), "w", encoding="utf-8").write(_replace_positions(sx_clean_in, list(zip(els, moved_pfg))))
+        open(os.path.join(sx, "SHA256SUMS"), "w", encoding="utf-8").write(sx_clean_sums.replace(sha256_text(sx_clean_in), _sha_file(os.path.join(sx, "01_stress_scf.in"))))
+        put(sx, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, -1.0)], bfgs=False, cell=cell_g, init_pos=moved_pfg, input_name="01_stress_scf.in"))
+        r_s_both = read_relax(rx, stress_dir=sx)
+        open(os.path.join(sx, "01_stress_scf.in"), "w", encoding="utf-8").write(sx_clean_in)
+        open(os.path.join(sx, "SHA256SUMS"), "w", encoding="utf-8").write(sx_clean_sums)
+        open(os.path.join(sx, "01_stress_scf.out"), "w", encoding="utf-8").write(sx_clean_out)
+        open(os.path.join(sx, "01_stress_scf.receipt"), "w", encoding="utf-8").write(sx_clean_rcp)
+        chk("음성 FO P1-2 stress 입출력 동시 이동 재봉인 + 새 영수증 → 부모 끝 구조 불일치 · R4 걸림 · dem_input=no",
+            r_s_both["gates"]["R4_pressure"]["pass"] is False and r_s_both["gates"]["R4_pressure"].get("parent_geom_ok") is False and r_s_both["dem_input"]["eligible"] is False)
+        # 2) open End final coordinates 뒤 추가 좌표 + 내부 2칸 들여쓰기 중복 ATOMIC_POSITIONS (FO P0-1)
+        op_fin_blk = op_good.split("Begin final coordinates", 1)[1].split("End final coordinates", 1)[0]
+        r_op_after = with_out("02_open_relax", op_good.replace("End final coordinates", "End final coordinates" + op_fin_blk, 1))
+        chk("음성 FO P0-1 open End final coordinates 뒤 추가 좌표 → output_geom_open 걸림 · dem_input=no",
+            r_op_after["gates"]["output_geom_open"]["pass"] is False and r_op_after["dem_input"]["eligible"] is False)
+        r_op_ind = with_out("02_open_relax", op_good.replace("End final coordinates", op_fin_blk.replace("ATOMIC_POSITIONS", "  ATOMIC_POSITIONS") + "End final coordinates", 1))
+        chk("음성 FO P0-1 open 내부 2칸 들여쓰기 중복 ATOMIC_POSITIONS → output_geom_open 걸림 · dem_input=no",
+            r_op_ind["gates"]["output_geom_open"]["pass"] is False and r_op_ind["dem_input"]["eligible"] is False)
+        chk("음성 FL/FO P0-1 단위 대조 — _pos_blocks 앞 공백 · _out_header 중복 초기표 · parse_relax_out 중복 Begin final",
+            len(_pos_blocks("  ATOMIC_POSITIONS (angstrom)\nLi 1.000000 2.000000 3.000000\n")) == 1
+            and _out_header(sx_clean_out.replace("     convergence has been achieved", extra_init_tbl + "     convergence has been achieved", 1))["init_sites"] is None
+            and pr_txt(op_good + "\nBegin final coordinates\nEnd final coordinates\n")["final_positions"] is None)
+        # 3) 단일점 SCF 들여쓰기 ! total energy · NaN total energy · 복수 Self-consistent Calculation (FP P0-3)
+        scf_v3 = _fake_relax_out(els, gb_steps[:1], bfgs=False, stress=False, cell=cell_g, init_pos=p0g, input_name="01_gb_relax.in")
+        scf_v3_m = scf_v3.replace("     convergence has been achieved", "     Self-consistent Calculation\n     convergence has been achieved", 1)
+        chk("음성 FP P0-3 단일점 SCF 들여쓰기 ! total energy → n_scf=2 · r1_check 거부",
+            pr_txt(scf_v3_m.replace("     Self-consistent Calculation", "  !    total energy              = -12.3000 Ry\n     Self-consistent Calculation", 1))["n_scf"] == 2
+            and r1_check(pr_txt(scf_v3_m.replace("     Self-consistent Calculation", "  !    total energy              = -12.3000 Ry\n     Self-consistent Calculation", 1)), "scf")[0] is False)
+        chk("음성 FP P0-3 단일점 SCF 비유한(! total energy = NaN Ry) · 들여쓰기 ATOMIC_POSITIONS · 복수 Self-consistent Calculation → r1_check 거부",
+            r1_check(pr_txt(scf_v3_m.replace("     Self-consistent Calculation", "!    total energy              = NaN Ry\n     Self-consistent Calculation", 1)), "scf")[0] is False
+            and r1_check(pr_txt(scf_v3_m.replace("     Self-consistent Calculation", "  ATOMIC_POSITIONS (angstrom)\nLi 1.0 1.0 1.0\n     Self-consistent Calculation", 1)), "scf")[0] is False
+            and r1_check(pr_txt(scf_v3_m.replace("     Self-consistent Calculation", "     Self-consistent Calculation\n     Self-consistent Calculation", 1)), "scf")[0] is False)
+        # 4) SHA256SUMS 1줄 축소 (본체 & stress) + 누락 manifest CLI 기존 CSV/JSON 삭제 (FO P1-1)
+        rx_sums_p = os.path.join(rx, "SHA256SUMS")
+        rx_sums_orig = rd(rx_sums_p)
+        open(rx_sums_p, "w", encoding="utf-8").write(rx_sums_orig.splitlines()[0] + "\n")
+        r_trunc_main = read_relax(rx, stress_dir=sx)
+        open(rx_sums_p, "w", encoding="utf-8").write(rx_sums_orig)
+        chk("음성 FO P1-1 본체 SHA256SUMS 1줄 축소 → inputs_sha256 걸림 · dem_input=no",
+            r_trunc_main["gates"]["inputs_sha256"]["pass"] is False and r_trunc_main["dem_input"]["eligible"] is False)
+        open(os.path.join(sx, "SHA256SUMS"), "w", encoding="utf-8").write(sx_clean_sums.splitlines()[0] + "\n")
+        r_trunc_sx = read_relax(rx, stress_dir=sx)
+        open(os.path.join(sx, "SHA256SUMS"), "w", encoding="utf-8").write(sx_clean_sums)
+        chk("음성 FO P1-1 stress SHA256SUMS 1줄 축소 → R4 걸림 · dem_input=no",
+            r_trunc_sx["gates"]["R4_pressure"]["pass"] is False and r_trunc_sx["dem_input"]["eligible"] is False)
+        miss_d = os.path.join(T, "miss_man_d")
+        shutil.copytree(rx, miss_d)
+        stale_jm, stale_cm = os.path.join(T, "stale_m.json"), os.path.join(T, "stale_m.csv")
+        open(stale_jm, "w", encoding="utf-8").write('{"old": true}\n')
+        write_relax_summary_csv(rep, stale_cm)
+        os.remove(os.path.join(miss_d, "manifest.json"))
+        argv_m = sys.argv
+        try:
+            sys.argv = ["gb_rigid_separation.py", "read", "--relax", "--dir", miss_d, "--json", stale_jm, "--summary_csv", stale_cm]
+            code_mm = 0
+            with contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    main()
+                except SystemExit as e_:
+                    code_mm = e_.code
+            chk("음성 FO P1-1 CLI manifest.json 누락 → rc=2 · 낡은 CSV 및 JSON 모두 제거",
+                code_mm == 2 and not os.path.exists(stale_cm) and not os.path.exists(stale_jm))
+        finally:
+            sys.argv = argv_m
+        # 5) R0 모순 2행 · 잘못된 NGPU · RESULT=넘음 · 오염 표지(.tainted) 거부 (FO P2 + P1-3)
+        r0g_orig = rd(r0p)
+        for nm_r0, r0_bad in (
+            ("모순 2행", r0g_orig + r0g_orig.replace("0.06", "26.94").replace("RESULT=통과", "RESULT=넘음")),
+            ("잘못된 NGPU=1", r0g_orig.replace("NGPU=3", "NGPU=1")),
+            ("명시적 RESULT=넘음", r0g_orig.replace("RESULT=통과", "RESULT=넘음")),
+        ):
+            open(r0p, "w", encoding="utf-8").write(r0_bad)
+            r_r0b = read_relax(rx, stress_dir=sx)
+            chk(f"음성 FO P2 R0 {nm_r0} → R0_mem 걸림 · dem_input=no",
+                r_r0b["gates"]["R0_mem"]["pass"] is False and r_r0b["dem_input"]["eligible"] is False)
+        open(r0p, "w", encoding="utf-8").write(r0g_orig)
+        taint_p = os.path.join(rx, "01_gb_relax.tainted")
+        open(taint_p, "w", encoding="utf-8").write("TAINTED\n")
+        r_taint = read_relax(rx, stress_dir=sx)
+        os.remove(taint_p)
+        chk("음성 FO P1-3 오염 표지(.tainted) 존재 → runner_status 걸림 · dem_input=no",
+            r_taint["gates"]["runner_status"]["pass"] is False and r_taint["dem_input"]["eligible"] is False)
         # FL P0-2 (영수증 경로에서 다른 셀 · 원소 변경 · 중복 끝 좌표 · 초기 좌표 이동)
         for nm_g, bad_op in (
             ("다른 셀 a(3)", op_wrong_cell),
@@ -4573,6 +5059,8 @@ def selftest_relax():
             chk(f"음성 FL P1-5 영수증 {nm_rc} → runner_status 걸림 · dem_input=no",
                 r_dr["gates"]["runner_status"]["pass"] is False and r_dr["dem_input"]["eligible"] is False)
         open(rcp2, "w", encoding="utf-8").write(rcp2_orig)
+        pp_rx_p = os.path.join(rx, "PSEUDO_SHA256")
+        pp_rx_orig = rd(pp_rx_p)
         pp_sx_p = os.path.join(sx, "PSEUDO_SHA256")
         pp_sx_orig = rd(pp_sx_p)
         open(pp_sx_p, "w", encoding="utf-8").write("b" * 64 + "  Li.UPF\n")
@@ -4788,8 +5276,19 @@ def selftest_relax5():
         Eof = Egf + 0.35 * KJ
         ef = [-2.0e-5, -1.5e-5, -1.0e-5]
 
-        def scf_out(e, **kw):
-            return _fake_relax_out(els, [(e, 0.001, 0.0)], bfgs=False, stress=False, cell=cg, **kw)
+        def scf_out(d_, tag_, e, **kw):
+            el_s, pos_s, cell_s = _input_geom(os.path.join(d_, tag_ + ".in"))
+            a_ = dict(bfgs=False, stress=False, cell=cell_s, init_pos=pos_s, input_name=tag_ + ".in")
+            a_.update(kw)
+            return _fake_relax_out(el_s, [(e, 0.001, 0.0)], **a_)
+
+        def _seal_r0_5(d_, ng_, est_):
+            rp_ = os.path.join(d_, "R0.txt")
+            rt_ = rd(rp_).replace(f"NGPU={ng_} PER_CARD_GB=none ", f"NGPU={ng_} PER_CARD_GB={est_} ")
+            open(rp_, "w", encoding="utf-8").write(rt_)
+            sp_ = os.path.join(d_, "SHA256SUMS")
+            sl_ = [f"{_sha_file(rp_)}  R0.txt" if ln.endswith("  R0.txt") else ln for ln in rd(sp_).splitlines()]
+            open(sp_, "w", encoding="utf-8").write("\n".join(sl_) + "\n")
 
         def gb_ok(**kw):
             a_ = dict(final_pos=pF, mid_pos=pA, stress=False, cell=cg, init_pos=p0g)
@@ -4807,8 +5306,8 @@ def selftest_relax5():
         blk_b = "".join(f"{el:3s}   {p[0]:20.10f}{p[1]:20.10f}{p[2]:20.10f}\n" for el, p in zip(els, pB))
         i2 = gb_max.rindex(blk_a)
         gb_max = gb_max[:i2] + blk_b + gb_max[i2 + len(blk_a):]
-        put(fin, "01_rigid_d08p00", scf_out(E8))
-        put(fin, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin, "01_rigid_d08p00", scf_out(fin, "01_rigid_d08p00", E8))
+        put(fin, "02_rigid_d10p00", scf_out(fin, "02_rigid_d10p00", Eo0))
         put(fin, "03_gb_relax", gb_max)
         open(os.path.join(fin, "done.txt"), "w").write("RC=4 WALL_S=100\n")
         rows, info = verified_carry(gb_max, rd(os.path.join(fin, "03_gb_relax.in")))
@@ -4886,14 +5385,14 @@ def selftest_relax5():
         shutil.copytree(fin, fin_copy)
         fin_neg = os.path.join(T, "fin_neg")
         prepare_relax(src, "syn_neg", fin_neg, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin_neg, "01_rigid_d08p00", scf_out(E8))
-        put(fin_neg, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin_neg, "01_rigid_d08p00", scf_out(fin_neg, "01_rigid_d08p00", E8))
+        put(fin_neg, "02_rigid_d10p00", scf_out(fin_neg, "02_rigid_d10p00", Eo0))
         put(fin_neg, "03_gb_relax", gb_max)
         open(os.path.join(fin_neg, "done.txt"), "w").write("RC=4 WALL_S=100\n")
         fin_cli = os.path.join(T, "fin_cli")
         prepare_relax(src, "syn_cli", fin_cli, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin_cli, "01_rigid_d08p00", scf_out(E8))
-        put(fin_cli, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin_cli, "01_rigid_d08p00", scf_out(fin_cli, "01_rigid_d08p00", E8))
+        put(fin_cli, "02_rigid_d10p00", scf_out(fin_cli, "02_rigid_d10p00", Eo0))
         put(fin_cli, "03_gb_relax", gb_max)
         open(os.path.join(fin_cli, "done.txt"), "w").write("RC=4 WALL_S=100\n")
         rr = os.path.join(T, "rr")
@@ -5013,7 +5512,7 @@ def selftest_relax5():
         # SCF 점 다시 돌리기 (처음부터 · 좌표 그대로) · 첫 SCF 에서 멈춘 이완 (이어 붙일 블록 없음)
         fin2 = os.path.join(T, "fin2")
         prepare_relax(src, "syn_scf", fin2, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin2, "01_rigid_d08p00", scf_out(E8, last_conv=False))
+        put(fin2, "01_rigid_d08p00", scf_out(fin2, "01_rigid_d08p00", E8, last_conv=False))
         open(os.path.join(fin2, "done.txt"), "w").write("RC=4 WALL_S=1\n")
         m2 = prepare_rerun(fin2, "01_rigid_d08p00", os.path.join(T, "rr_scf"))
         t2, o2 = rd(os.path.join(T, "rr_scf", "01_rigid_d08p00_r1.in")), rd(os.path.join(fin2, "01_rigid_d08p00.in"))
@@ -5024,8 +5523,9 @@ def selftest_relax5():
             and m2["g2"]["tags"] == ["01_rigid_d08p00_r1", "02_rigid_d10p00"])
         fin3 = os.path.join(T, "fin3")
         prepare_relax(src, "syn_fin3", fin3, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin3, "01_rigid_d08p00", scf_out(E8))
-        put(fin3, "02_rigid_d10p00", scf_out(Eo0))
+        _seal_r0_5(fin3, 3, "16.94")
+        put(fin3, "01_rigid_d08p00", scf_out(fin3, "01_rigid_d08p00", E8))
+        put(fin3, "02_rigid_d10p00", scf_out(fin3, "02_rigid_d10p00", Eo0))
         put(fin3, "03_gb_relax", _fake_relax_out(els, [(Eg0, 0.08, 0.0)], bfgs=False, last_conv=False, stress=False, cell=cg))
         open(os.path.join(fin3, "done.txt"), "w").write("RC=4 WALL_S=1\n")
         fin3_first = os.path.join(T, "fin3_first")
@@ -5037,8 +5537,8 @@ def selftest_relax5():
         # ── R4 stress SCF (입계 이완 끝 구조) ──
         fin3_noopen = os.path.join(T, "fin3_noopen")
         prepare_relax(src, "syn_noopen", fin3_noopen, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin3_noopen, "01_rigid_d08p00", scf_out(E8))
-        put(fin3_noopen, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin3_noopen, "01_rigid_d08p00", scf_out(fin3_noopen, "01_rigid_d08p00", E8))
+        put(fin3_noopen, "02_rigid_d10p00", scf_out(fin3_noopen, "02_rigid_d10p00", Eo0))
         put(fin3_noopen, "03_gb_relax", gb_ok())
         open(os.path.join(fin3_noopen, "done.txt"), "w").write("RC=4 WALL_S=1\n")
         msg = raises(lambda: prepare_rerun(fin3_noopen, "04_open_relax", os.path.join(T, "n5")))
@@ -5403,14 +5903,92 @@ def selftest_relax5():
             msg_st is not None and "비어 있지 않은 폴더" in msg_st
             and rd(os.path.join(stale_d, "99_old.in")) == "stale\n"
             and not os.path.exists(os.path.join(stale_d, "manifest.json")))
+        # ── FO R4 회귀 시험 (P1-2 c-scan 입출력 동시 이동 · P1-4 강체 d10→d08 복사 · P0-2 승계 부모 검증 · P2 공용 장부 빈 객체) ──
+        # FO P1-2: c-scan 01_cscan_c0p990 입출력 동시 +1.25 Å 이동 재봉인 + 새 영수증 → 거부
+        put_cs(0.004)
+        c1_in_p, c1_out_p, c1_rcp_p = os.path.join(cs, "01_cscan_c0p990.in"), os.path.join(cs, "01_cscan_c0p990.out"), os.path.join(cs, "01_cscan_c0p990.receipt")
+        c1_sums_p = os.path.join(cs, "SHA256SUMS")
+        c1_in0, c1_out0, c1_rcp0, c1_sums0 = rd(c1_in_p), rd(c1_out_p), rd(c1_rcp_p), rd(c1_sums_p)
+        c1_rows = [(e_, list(p_)) for e_, p_ in _input_rows(c1_in0)]
+        c1_rows[0][1][0] += 1.25
+        open(c1_in_p, "w", encoding="utf-8").write(_replace_positions(c1_in0, c1_rows))
+        open(c1_sums_p, "w", encoding="utf-8").write(c1_sums0.replace(sha256_text(c1_in0), _sha_file(c1_in_p)))
+        put(cs, "01_cscan_c0p990", _fake_relax_out(els, [(e_of(-0.01, 0.004) + 0.001, 0.02, 0.0), (e_of(-0.01, 0.004), 0.01, 0.0)],
+                                                   final_pos=pF, mid_pos=pF, stress=False, cell=_input_cell(c1_in0),
+                                                   init_pos=[p_ for _, p_ in c1_rows], input_name="01_cscan_c0p990.in"))
+        r_cs_moved = r4(cscan=cs)
+        open(c1_in_p, "w", encoding="utf-8").write(c1_in0)
+        open(c1_sums_p, "w", encoding="utf-8").write(c1_sums0)
+        open(c1_out_p, "w", encoding="utf-8").write(c1_out0)
+        open(c1_rcp_p, "w", encoding="utf-8").write(c1_rcp0)
+        chk("음성 FO P1-2 c-scan 입출력 동시 이동 재봉인 + 새 영수증 → 부모 c축 변형 불일치 · init_sites_ok False · R4 걸림 · dem_input=no",
+            r_cs_moved["gates"]["R4_pressure"]["pass"] is False
+            and r_cs_moved["gates"]["R4_pressure"]["cscan"]["points"][0]["branch"]["init_sites_ok"] is False
+            and r_cs_moved["dem_input"]["eligible"] is False)
+        # FO P1-4: 강체 d10 출력을 d08 에 복사(원본 / 이름만 변경) + 새 영수증 → G2 및 output_geom 걸림 · dem_input=no
+        sx_20_keep = rd(os.path.join(sx, "01_stress_scf.out"))
+        put(sx, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, -1.0)], bfgs=False, cell=cg, init_pos=pF, input_name="01_stress_scf.in"))
+        d08_p, d10_p = os.path.join(fin3, "01_rigid_d08p00.out"), os.path.join(fin3, "02_rigid_d10p00.out")
+        d08_orig, d10_txt = rd(d08_p), rd(d10_p)
+        for nm_rg, fake_d08 in (("d10 그대로 복사", d10_txt), ("d10 이름만 d08 로 변경", d10_txt.replace("02_rigid_d10p00", "01_rigid_d08p00"))):
+            put(fin3, "01_rigid_d08p00", fake_d08)
+            r_rg_dup = r4(cscan=None)
+            chk(f"음성 FO P1-4 강체 {nm_rg} + 새 영수증 → output_geom · G2 걸림 · dem_input=no",
+                r_rg_dup["gates"]["output_geom_01_rigid_d08p00"]["pass"] is False
+                and r_rg_dup["gates"]["G2_plateau"]["pass"] is False and r_rg_dup["dem_input"]["eligible"] is False)
+        put(fin3, "01_rigid_d08p00", d08_orig)
+        put(sx, "01_stress_scf", sx_20_keep)
+        # FO P0-2: 재시도 승계 단계에 해시만 있는 legacy_proof 또는 타 잡 402148 FAILED 증명 → 거부
+        rr_car = os.path.join(T, "rr_car_fo")
+        fin_car = os.path.join(T, "fin_car_fo")
+        prepare_relax(src, "010_0.25", fin_car, "시험", "시험", ref_wad=0.28)
+        _seal_r0_5(fin_car, 3, "16.94")
+        put(fin_car, "01_gb_relax", gb_ok(input_name="01_gb_relax.in"), receipt=False)
+        put(fin_car, "02_open_relax", op_ok(bfgs=False, maxstep=True, input_name="02_open_relax.in"), receipt=False)
+        open(os.path.join(fin_car, "done.txt"), "w").write("RC=4 WALL_S=10\n")
+        open(os.path.join(fin_car, "STOPPED.txt"), "w").write("STOP 02_open_relax rc=4\n")
+        open(os.path.join(fin_car, "chain.log"), "w").write("[2026-12-01 00:00:00] 시작 01_gb_relax (gpumem 줄 0)\n"
+                                                            "[2026-12-01 00:00:01] 끝 01_gb_relax (relax)\n"
+                                                            "[2026-12-01 00:00:02] 시작 02_open_relax (gpumem 줄 1)\n"
+                                                            "[2026-12-01 00:00:03] 멈춤 02_open_relax rc=4\n")
+        prepare_rerun(fin_car, "02_open_relax", rr_car)
+        _seal_r0_5(rr_car, 3, "16.94")
+        put(rr_car, "02_open_relax_r1", op_ok(input_name="02_open_relax_r1.in"))
+        open(os.path.join(rr_car, "done.txt"), "w").write("RC=0 WALL_S=10\n")
+        open(os.path.join(rr_car, R0_GATE_FILE), "w").write("NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=시험\n")
+        sx_car = os.path.join(T, "sx_car_fo")
+        prepare_stress(rr_car, sx_car)
+        put(sx_car, "01_stress_scf", _fake_relax_out(els, [(Egf, 0.01, -1.0)], bfgs=False, cell=cg, init_pos=pF, input_name="01_stress_scf.in"))
+        open(os.path.join(sx_car, "done.txt"), "w").write("RC=0 WALL_S=10\n")
+        lp_car = os.path.join(T, "lp_car_fo.json")
+        car_hashes = {"01_gb_relax": _sha_file(os.path.join(fin_car, "01_gb_relax.out"))}
+        for nm_c, payload_c in (
+            ("해시만 기재", {"carried_outputs_sha256": car_hashes}),
+            ("타 잡 402148 FAILED", {"carried_outputs_sha256": car_hashes, "job_id": "402148", "sacct_state": "FAILED", "sacct_exit_code": "7:0"}),
+        ):
+            jdump(lp_car, payload_c)
+            r_cb = read_relax(rr_car, stress_dir=sx_car, legacy_proof=lp_car)
+            chk(f"음성 FO P0-2 재시도 승계 ({nm_c}) → runner_status 걸림 · dem_input=no",
+                r_cb["gates"]["runner_status"]["pass"] is False and r_cb["dem_input"]["eligible"] is False)
+        # FO P2: 공용 재시도 장부 JSON 이 '{}' 또는 '{"stress":{}}' 이면 필수 키 누락 거부
+        ldg_p = _stage2_ledger_path()
+        ldg_orig = rd(ldg_p) if os.path.exists(ldg_p) else None
+        for nm_lg, body_lg in (("빈 객체 {}", "{}"), ("reruns 누락", '{"stress":{}}'), ("stress 누락", '{"reruns":{}}')):
+            open(ldg_p, "w", encoding="utf-8").write(body_lg)
+            msg_lg = raises(lambda: _read_stage2_ledger())
+            chk(f"음성 FO P2 공용 장부 {nm_lg} → ValueError 거부 (빈 장부 승격 금지)", msg_lg is not None and "필수 키" in msg_lg)
+        if ldg_orig is not None:
+            open(ldg_p, "w", encoding="utf-8").write(ldg_orig)
+        elif os.path.exists(ldg_p):
+            os.remove(ldg_p)
         # ── 열린 이완만 다시 돌린 폴더 (입계 이완은 옮겨 옴) — 꼬리표 · 원 폴더 기록 (PSEUDO_SHA256 · settings) · 옮겨 온 입계 이완 sha256 ──
         put(fin3, "03_gb_relax", gb_ok())
         fin4 = os.path.join(T, "fin4")
         prepare_relax(src, "syn_fin4", fin4, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
         pz = rd(os.path.join(fin4, "PSEUDO_SHA256")) + "# 시험 — 원 폴더 기록 (도구 상수와 다름)\n"
         open(os.path.join(fin4, "PSEUDO_SHA256"), "w").write(pz)
-        put(fin4, "01_rigid_d08p00", scf_out(E8))
-        put(fin4, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin4, "01_rigid_d08p00", scf_out(fin4, "01_rigid_d08p00", E8))
+        put(fin4, "02_rigid_d10p00", scf_out(fin4, "02_rigid_d10p00", Eo0))
         put(fin4, "03_gb_relax", gb_ok(ram="18.65 GB"))
         put(fin4, "04_open_relax", op_ok(bfgs=False, maxstep=True))
         open(os.path.join(fin4, "done.txt"), "w").write("RC=4 WALL_S=1\n")
@@ -5450,8 +6028,8 @@ def selftest_relax5():
         # δ 10 강체 (대조 기준 · W^rigid · G2 의 점) 를 다시 돌림 — 그 꼬리표를 가리키는 곳이 다 새 꼬리표로
         fin5 = os.path.join(T, "fin5")
         prepare_relax(src, "syn_fin5", fin5, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin5, "01_rigid_d08p00", scf_out(E8))
-        put(fin5, "02_rigid_d10p00", scf_out(Eo0, last_conv=False))
+        put(fin5, "01_rigid_d08p00", scf_out(fin5, "01_rigid_d08p00", E8))
+        put(fin5, "02_rigid_d10p00", scf_out(fin5, "02_rigid_d10p00", Eo0, last_conv=False))
         open(os.path.join(fin5, "done.txt"), "w").write("RC=4 WALL_S=1\n")
         m5 = prepare_rerun(fin5, "02_rigid_d10p00", os.path.join(T, "rr5"))
         chk("다시 돌리기 (δ 10 강체) — 대조 쌍 기준 · W^rigid δ 10 · G2 꼬리표 → 02_rigid_d10p00_r1 · 대조 쌍 상대 (열린 이완) 그대로 · δ 8 옮겨 옴",
@@ -5461,8 +6039,8 @@ def selftest_relax5():
         # 입계 이완 입력에 tprnfor 줄이 없다 (tstress 를 넣을 자리 없음) — stress 입력 자기 대조가 거부
         fin6 = os.path.join(T, "fin6")
         prepare_relax(src, "syn_fin6", fin6, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-        put(fin6, "01_rigid_d08p00", scf_out(E8))
-        put(fin6, "02_rigid_d10p00", scf_out(Eo0))
+        put(fin6, "01_rigid_d08p00", scf_out(fin6, "01_rigid_d08p00", E8))
+        put(fin6, "02_rigid_d10p00", scf_out(fin6, "02_rigid_d10p00", Eo0))
         put(fin6, "03_gb_relax", gb_ok(ram="18.64 GB"))
         put(fin6, "04_open_relax", op_ok())
         open(os.path.join(fin6, "done.txt"), "w").write("RC=0 WALL_S=1\n")
@@ -5606,8 +6184,8 @@ def selftest_relax5():
         r0_line = [ln for ln in sums_s.split("\n") if ln.endswith("  R0.txt")][0]
         for nm, f_, txt, refile, want in (
                 ("R0.txt 에 LIMIT_GB 줄 없음 (봉인은 맞춤)", "R0.txt", r0_s.replace("LIMIT_GB=23\n", ""), "R0.txt", "LIMIT_GB 가 없다"),
-                ("SHA256SUMS 에 R0.txt 줄 없음 (봉인 밖 R0)", "SHA256SUMS", sums_s.replace(r0_line + "\n", ""), None, "R0.txt 줄이 하나가 아니다"),
-                ("SHA256SUMS 에 R0.txt 줄 둘", "SHA256SUMS", sums_s.rstrip("\n") + "\n" + r0_line + "\n", None, "R0.txt 줄이 하나가 아니다"),
+                ("SHA256SUMS 에 R0.txt 줄 없음 (봉인 밖 R0)", "SHA256SUMS", sums_s.replace(r0_line + "\n", ""), None, "R0.txt"),
+                ("SHA256SUMS 에 R0.txt 줄 둘", "SHA256SUMS", sums_s.rstrip("\n") + "\n" + r0_line + "\n", None, "R0.txt"),
                 ("짝 평균 대칭 폴더 manifest 의 한 상태에 qe_symmetry 없음 (봉인은 맞춤)", "manifest.json",
                  json.dumps(man_s, ensure_ascii=False), "manifest.json", "대칭 기대값")):
             keep_f = rd(os.path.join(ind, f_))
@@ -5733,8 +6311,9 @@ def selftest_relax5():
             chk("CLI prepare --rerun --stress 같이 → 인자 오류", code == 2 and not os.path.exists(os.path.join(T, "cli_x")))
             fin3_cli = os.path.join(T, "fin3_cli")
             prepare_relax(src, "syn_fin3_cli", fin3_cli, "시험", "시험", rigid_deltas=(8.0, 10.0), ref_wad=0.40)
-            put(fin3_cli, "01_rigid_d08p00", scf_out(E8))
-            put(fin3_cli, "02_rigid_d10p00", scf_out(Eo0))
+            _seal_r0_5(fin3_cli, 3, "16.94")
+            put(fin3_cli, "01_rigid_d08p00", scf_out(fin3_cli, "01_rigid_d08p00", E8))
+            put(fin3_cli, "02_rigid_d10p00", scf_out(fin3_cli, "02_rigid_d10p00", Eo0))
             put(fin3_cli, "03_gb_relax", gb_ok(ram="18.63 GB"))
             put(fin3_cli, "04_open_relax", op_ok())
             open(os.path.join(fin3_cli, "done.txt"), "w").write("RC=0 WALL_S=10\n")
@@ -5860,7 +6439,7 @@ def main():
             rep = read_relax(a.dir, a.d3, stress_dir=a.stress_dir, cscan_dir=a.cscan_dir, legacy_proof=a.legacy_proof)
             jtxt = json.dumps(rep, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
             vtxt = json.dumps({"verdict": rep["verdict"], "gates": rep["gates"]}, ensure_ascii=False, indent=1, allow_nan=False)
-        except (ValueError, TypeError) as e:
+        except (ValueError, TypeError, KeyError, OSError) as e:
             for p_ in (a.summary_csv, a.json):
                 if p_ and os.path.lexists(p_):
                     os.unlink(p_)

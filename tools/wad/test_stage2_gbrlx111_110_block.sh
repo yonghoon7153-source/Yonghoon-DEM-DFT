@@ -181,7 +181,7 @@ run_target_case() {
     c10) mk_case "${tid}_c10"; MOCK_SB_EMPTY=1 run_block "$b"
       chk "$tid c10 음성 (빈 sbatch JOBID) — ④ 멈춤 · 비-0 종료" eval 'stopped_at "④"' ;;
     c14) mk_case "${tid}_c14"; run_block "$b"
-      local qrc0 qrc1 qrc2 qrc3 qrc4 qrc5 exp_all
+      local qrc0 qrc1 qrc2 qrc3 qrc4 qrc5 qrc6 qrc7 exp_all
       exp_all=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
       # c14_pos 양성: 제출 핀 전달 + 실제 러너 4단계 완주 (pw.x 모의 수렴)
       run_queued_runner 62000 "$job" "$ngpu" "$cpus" >/dev/null 2>&1 || true
@@ -189,6 +189,9 @@ run_target_case() {
 #!/bin/bash
 echo "ran" >> "$CUR/qran.txt"
 if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/change_input" ]; then echo '! midrun changed' >> 03_gb_relax.in; fi
+if [ "\$4" = 04_open_relax.in ] && [ -e "$CUR/swap_shared_pp" ]; then printf 'drifted shared P\n' > "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"; fi
+if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/tamper_local_pp" ]; then chmod u+w "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; printf 'drifted local P\n' > "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; fi
+if ! cmp -s "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF" "$T/fakeP"; then echo "\$4" >> "$CUR/pp_drift.txt"; fi
 if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
 echo 'convergence has been achieved'
 echo 'bfgs converged'
@@ -212,6 +215,11 @@ EOF
       chk "$tid c14d 음성 (FL P1-4 EXPECTED_PP_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc4" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
       touch "$CUR/change_input"; _run_env_drop 62005 ""; qrc5=$?; rm -f "$CUR/change_input"
       chk "$tid c14e 음성 (FL P1-4 실행 중 3단계 입력 변경) — 러너 rc=3 · 변경 입력 미실행" eval '[ "$qrc5" = 3 ] && [ "$(wc -l < "$CUR/qran.txt")" = 1 ] && [ ! -e "$CUR/changed_was_read" ]'
+      rm -f "$CUR/pp_drift.txt"; touch "$CUR/swap_shared_pp"; _run_env_drop 62006 ""; qrc6=$?; rm -f "$CUR/swap_shared_pp"
+      cp "$T/fakeP" "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+      chk "$tid c14f 양성 (FO P1-3 4단계 실행 중 공용 UPF 교체해도 pseudo_local 격리) — 러너 rc=0 · 드리프트 0" eval '[ "$qrc6" = 0 ] && [ ! -s "$CUR/pp_drift.txt" ]'
+      rm -f "$CUR/pp_drift.txt"; touch "$CUR/tamper_local_pp"; _run_env_drop 62007 ""; qrc7=$?; rm -f "$CUR/tamper_local_pp"
+      chk "$tid c14g 음성 (FO P1-3 1단계 실행 중 pseudo_local 변조) — 러너 rc=3 · 영수증 미발급 · .tainted 생성" eval '[ "$qrc7" = 3 ] && [ ! -e "$CUR/home/work/ibb_jobs/'"$job"'_62007/01_rigid_d08p00.receipt" ] && [ -s "$CUR/home/work/ibb_jobs/'"$job"'_62007/01_rigid_d08p00.tainted" ]'
       printf '! queue wait tamper\n' >> "$(W_of)/$INP/$face/03_gb_relax.in"
       ( cd "$(W_of)/$INP/$face" && L=$(awk '{print $2}' SHA256SUMS) && sha256sum $L > SHA256SUMS.n && mv SHA256SUMS.n SHA256SUMS )
       run_queued_runner 62001 "$job" "$ngpu" "$cpus"; qrc1=$?
@@ -223,7 +231,7 @@ EOF
       run_queued_runner 62002 "$job" "$ngpu" "$cpus"; qrc2=$?
       chk "$tid c14b 음성 (대기 중 PP+PSEUDO_SHA256 동시 교체) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CUR/home/work/ibb_jobs/'"$job"'_62002/STOPPED.txt"' ;;
     c15) mk_case "${tid}_c15"; MOCK_SB_OUT=malformed run_block "$b"
-      chk "$tid c15 음성 (FL P2-8 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 종료" eval 'stopped_at "④" && has "sbatch 응답 비정상"' ;;
+      chk "$tid c15 음성 (FL P2-8/FO P3 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 · 접수 여부 미확인 (제출 안 함 단정 금지)" eval 'stopped_at "④" && has "sbatch 응답 비정상" && has "접수 여부 미확인" && ! has "제출 안 함"' ;;
     c16) mk_case "${tid}_c16"; MOCK_SB_OUT="520001;cluster" run_block "$b"
       chk "$tid c16 양성 (FL P2-8 --parsable 클러스터명 분리 520001;cluster → 520001) — 냈다 · VERDICT=gates · 클러스터명 제거" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 ('"$job"' 520001)" && has "VERDICT=gates" && has "watch_qe_chain_ibb.sh 520001" && ! has "520001;cluster"' ;;
   esac
@@ -243,7 +251,8 @@ if [ "$MODE" = --mutate ]; then
     mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "'"$REAL_RUNNER_SHA"'  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
     mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
     mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } &&' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; } &&'
-    mut c12 '(제출 안 함)"; false; }' '(제출 안 함)"; true; }'
+    mut c12 '(제출 안 함)"; fi; false; }' '(제출 안 함)"; fi; true; }'
+    mut c15 'exit 11; }; }' 'false; }; }'
     mut c10 '[[ "$J_RAW" =~ $JRE ]]' 'true'
     mut c15 '[[ "$J_RAW" =~ $JRE ]]' 'true'
     mut c16 'J=${J_RAW%%;*}' 'J=$J_RAW'

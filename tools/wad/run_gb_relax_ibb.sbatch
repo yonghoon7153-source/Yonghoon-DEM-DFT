@@ -161,6 +161,39 @@ if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then
     stop 3 "STOP: PSEUDO_SHA256 sha256 누락/불일치 — 제출 시 고정한 EXPECTED_PP_SUMS_SHA256 필수 (대기 중 PP 목록 변경 또는 핀 미전달)"
 fi
 ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
+# FO P1-3: 검증된 공용 UPF 만 작업 전용 불변 폴더($RR/pseudo_local · 파일 0444) 로 복사·재검증하고 ESPRESSO_PSEUDO 고정
+SHARED_PSEUDO="$ESPRESSO_PSEUDO"
+PP_LOCAL="$RR/pseudo_local"
+pp_files_ok() {  # $1 = pseudo dir — PSEUDO_SHA256 항목마다 일반 파일(심볼릭 링크 금지) + sha256sum -c 일치
+  local pd=$1 ln pf n_pp=0
+  [ -d "$pd" ] && [ ! -L "$pd" ] || return 1
+  while IFS= read -r ln || [ -n "$ln" ]; do
+    [ -z "$ln" ] && continue
+    case "$ln" in \#*) continue;; esac
+    printf '%s\n' "$ln" | grep -qxE '[0-9a-f]{64}  [^/[:space:]]+' || return 1
+    pf=${ln#*  }
+    [ -f "$pd/$pf" ] && [ ! -L "$pd/$pf" ] || return 1
+    n_pp=$((n_pp + 1))
+  done < "$RR/PSEUDO_SHA256"
+  [ "$n_pp" -ge 1 ] && ( cd "$pd" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1
+}
+if [ -e "$PP_LOCAL" ]; then
+  pp_files_ok "$PP_LOCAL" || stop 3 "STOP: 기존 작업 전용 pseudo_local 무결성 불일치 ($PP_LOCAL · 재개 거부)"
+else
+  PP_TMP="$RR/pseudo_local.tmp.$$"
+  rm -rf "$PP_TMP" && mkdir -p "$PP_TMP" && chmod 0700 "$PP_TMP" || stop 2 "STOP: pseudo_local 임시 폴더 생성 실패"
+  while IFS= read -r ln || [ -n "$ln" ]; do
+    [ -z "$ln" ] && continue
+    case "$ln" in \#*) continue;; esac
+    printf '%s\n' "$ln" | grep -qxE '[0-9a-f]{64}  [^/[:space:]]+' || { rm -rf "$PP_TMP"; stop 3 "STOP: PSEUDO_SHA256 줄 형식 오류 ($ln)"; }
+    pf=${ln#*  }
+    cp -L -- "$SHARED_PSEUDO/$pf" "$PP_TMP/$pf" && chmod 0444 "$PP_TMP/$pf" || { rm -rf "$PP_TMP"; stop 2 "STOP: pseudo_local 복사 실패 ($pf)"; }
+  done < "$RR/PSEUDO_SHA256"
+  pp_files_ok "$PP_TMP" && mv "$PP_TMP" "$PP_LOCAL" && pp_files_ok "$PP_LOCAL" || {
+    rm -rf "$PP_TMP"; stop 3 "STOP: 작업 전용 pseudo_local 복사 뒤 sha256 재검증 실패 ($PP_LOCAL)"
+  }
+fi
+export ESPRESSO_PSEUDO="$PP_LOCAL"
 { hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
   echo "NGPU=$NGPU (mpirun -np $NGPU · pw.x -nk 1 · 평면파 나눔) · CPU ${SLURM_CPUS_PER_TASK:-?} · R0 $(cut -d' ' -f1-5 r0_gate.txt)$([ "$PROBE" = 1 ] && echo " · 탐침 $PROBE_S 초/단계")"; } > node.txt 2>&1
 touch gpumem.csv
@@ -241,6 +274,7 @@ fi
 
 step_receipt_ok() {  # $1 = 단계 이름 · $2 = 입력 파일 — rc=0 및 입력·PP·출력·런타임 SHA-256 6키 유일 영수증 대조
   local n=$1 f=$2 rp="$1.receipt" r_st r_rc r_in r_pp r_out r_rt cur_in cur_out k
+  [ ! -e "$n.tainted" ] || return 1
   [ -s "$rp" ] || return 1
   [ "$(grep -c '[^[:space:]]' "$rp")" = 6 ] || return 1
   for k in STEP RC IN_SHA256 PP_SHA256 OUT_SHA256 RUNTIME_SHA256; do
@@ -265,6 +299,11 @@ write_step_receipt() {  # $1 = 단계 이름 · $2 = 입력 파일 — 성공 �
 T0=$(date +%s); rc=0
 for f in $STEPS; do
   n=${f%.in}; c=$(calc_of "$f")
+  if [ -e "$n.tainted" ]; then
+    rc=3
+    echo "STOP $n — 이전 실행에서 PP/입력 사후 검증 불일치 이력 ($n.tainted) — 재개/재사용 금지 (새 폴더로 재실행)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (오염 이력 $n.tainted · 재개 거부)" >> chain.log; break
+  fi
   if [ -s "$n.out" ]; then
     if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then echo "[$(date '+%F %T')] 건너뜀 $n (이미 성공 · 영수증 일치)" >> chain.log; continue; fi
     if finished "$n.out"; then
@@ -297,8 +336,10 @@ for f in $STEPS; do
     echo "[$(date '+%F %T')] 멈춤 $n (입력 sha256 불일치)" >> chain.log; break
   }
   [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
-    ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || {
-    rc=3; echo "STOP $n — 단계 시작 전 pseudo sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
+    [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&
+    [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&
+    pp_files_ok "$ESPRESSO_PSEUDO" || {
+    rc=3; echo "STOP $n — 단계 시작 전 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n (pseudo sha256 불일치)" >> chain.log; break
   }
   echo "[$(date '+%F %T')] 시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
@@ -309,9 +350,21 @@ for f in $STEPS; do
     echo "[$(date '+%F %T')] 멈춤 $n rc=$rc" >> chain.log; break
   fi
   [ "$(sha256sum "$RR/SHA256SUMS" | awk '{print $1}')" = "$SUMS_FILE_SHA" ] &&
+    [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&
     sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {
+    echo "TAINTED $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f)" > "$n.tainted"
+    rm -f "$n.receipt"
     rc=3; echo "STOP $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 입력 sha256 불일치)" >> chain.log; break
+  }
+  [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
+    [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] &&
+    [ "$ESPRESSO_PSEUDO" = "$PP_LOCAL" ] &&
+    pp_files_ok "$ESPRESSO_PSEUDO" || {
+    echo "TAINTED $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > "$n.tainted"
+    rm -f "$n.receipt"
+    rc=3; echo "STOP $n — 단계 종료 뒤 pseudo_local/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO · 실행 중 변경)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 pseudo sha256 불일치)" >> chain.log; break
   }
   write_step_receipt "$n" "$f" || {
     rc=2; echo "STOP $n — 성공 영수증 기록 실패" > STOPPED.txt

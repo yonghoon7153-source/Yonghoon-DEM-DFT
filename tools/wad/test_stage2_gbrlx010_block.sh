@@ -222,7 +222,7 @@ c14() { mk_case c14; run_block "${1:-}"
   run_queued_runner 61002; qrc2=$?
   chk "c14b 음성 (FI P1-4 대기 중 PP+PSEUDO_SHA256 동시 교체) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CUR/home/work/ibb_jobs/gbrlx010_61002/STOPPED.txt"'; }
 c15() { mk_case c15; MOCK_SB_OUT=malformed run_block "${1:-}"
-  chk "c15 음성 (FL P2-8 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 종료 · 진단 안내" eval 'stopped_at "④" && has "sbatch 응답 비정상"'; }
+  chk "c15 음성 (FL P2-8/FO P3 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 · 접수 여부 미확인 (제출 안 함 단정 금지)" eval 'stopped_at "④" && has "sbatch 응답 비정상" && has "접수 여부 미확인" && ! has "제출 안 함"'; }
 c16() { mk_case c16; MOCK_SB_OUT="510001;cluster" run_block "${1:-}"
   chk "c16 양성 (FL P2-8 --parsable 클러스터명 분리 510001;cluster → 510001) — 냈다 · VERDICT=gates · 클러스터명 제거" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbrlx010 510001)" && has "VERDICT=gates" && has "watch_qe_chain_ibb.sh 510001" && ! has "510001;cluster"'; }
 
@@ -239,7 +239,8 @@ if [ "$MODE" = --mutate ]; then
   mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "'"$REAL_RUNNER_SHA"'  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
   mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
   mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } &&' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; } &&'
-  mut c12 '(제출 안 함)"; false; }' '(제출 안 함)"; true; }'
+  mut c12 '(제출 안 함)"; fi; false; }' '(제출 안 함)"; fi; true; }'
+  mut c15 'exit 11; }; }' 'false; }; }'
   mut c10 '[[ "$J_RAW" =~ $JRE ]]' 'true'
   mut c15 '[[ "$J_RAW" =~ $JRE ]]' 'true'
   mut c16 'J=${J_RAW%%;*}' 'J=$J_RAW'
