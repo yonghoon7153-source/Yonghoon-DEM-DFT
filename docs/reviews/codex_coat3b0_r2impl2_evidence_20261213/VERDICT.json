@@ -1,0 +1,294 @@
+{
+  "request_id": "COAT3B0-R2IMPL2-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "target_commit": "d0fcc2915486ddb1151dbb5949870998dbe255a0",
+  "source_commit": "eac302a999545e021743d3b8e2a9c0ce96f61742",
+  "implementation_commit": "42438b0d9eb9764146b4d12423a2d3cc6f67744a",
+  "review_tree": "d0f89b60a9a44957cc194ed5fbf5bb7fcae437d9",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "a5ef72ec3db6525fccb5bd41ca49959eba9e2b04f7a7572ad6ac7f21b15f5ead",
+  "previous_review_patch_id": "2f2cc24f48dd7800a897e9ec0123fb2f14f5a323",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 복제본에서 수행했다. 원 스크립트 재생과 공개 합성 입력의 독립 변조를 구분했다.",
+  "verdict": "HOLD",
+  "scope": "Stage 3B-0 r2 v3.2 구현 동결 및 본 발사 준비",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R2-C1",
+  "dispositions": {
+    "wrapper_evaluator": "HOLD",
+    "execution_block": "HOLD",
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD"
+  },
+  "counts": {
+    "P0": 0,
+    "P1": 5,
+    "P2": 1,
+    "P3": 0,
+    "closed": 4,
+    "open": 6
+  },
+  "closure_matrix": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C1",
+      "detail": "꼬리 활성 점착과 분리 분류가 모순되어도 PASS. n_unobserved 누락도 허용.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 817–824,1045–1052,1329–1356"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C1",
+      "detail": "날 반력으로 불가능한 DWELL 평균압으로 HOLD를 PASS로 전환.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json"
+      ],
+      "lines": "r2 1165–1208,1365–1424"
+    },
+    {
+      "id": "RI-03",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C2",
+      "detail": "핀 읽기 실패와 기술 HOLD, 누락·손상·중복 요약 차단. RI-04의 내용 대조 누락은 분리.",
+      "evidence": [
+        "r3.json",
+        "paired.json"
+      ],
+      "lines": "r2 1920–1955,2072–2117"
+    },
+    {
+      "id": "RI-04",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C2",
+      "detail": "팔별 창 하중·NEG·장부 상세 모순을 일치로 판정해 후속 진입 허용.",
+      "evidence": [
+        "adj_gate.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 1536–1561"
+    },
+    {
+      "id": "RI-05",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C3",
+      "detail": "서로 다른 두 동명 판정이 든 tar를 완전본으로 승인.",
+      "evidence": [
+        "block_plus.json"
+      ],
+      "lines": "run 607–691"
+    },
+    {
+      "id": "RI-06",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C3",
+      "detail": "해시 명령이 실패해도 출력이 있으면 성공을 표시하고 짧은 토큰도 수용.",
+      "evidence": [
+        "block_plus.json"
+      ],
+      "lines": "run 713–720,830–837"
+    },
+    {
+      "id": "RI-07",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C4",
+      "detail": "잘못된 타입과 기존 직접 API 예외 처리 확인. 범위 밖 큰 마디 ID는 거부 예외의 종류만 다름.",
+      "evidence": [
+        "r2.json",
+        "r3.json",
+        "c4extra.json"
+      ],
+      "lines": "r2 171–278,1033–1043,1123–1129"
+    },
+    {
+      "id": "RI-08",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C4",
+      "detail": "정상·극소 비율과 정확 이진 스케일 경계 일치.",
+      "evidence": [
+        "r3.json",
+        "c4extra.json",
+        "adj_gate.json"
+      ],
+      "lines": "r2 1220–1246"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C4",
+      "detail": "선행 0 CPU 수, 건식 확인 표지, 시간 환산 경계의 잔여 한계.",
+      "evidence": [
+        "r4.json",
+        "c4extra.json",
+        "block_plus.json"
+      ],
+      "lines": "run 68–74,134–144,235–239,320–333 / r2 1807–1843"
+    },
+    {
+      "id": "RI-10",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C3",
+      "detail": "21개 핀 대조, 시작·완전본·부분본 모두 1바이트 변경 거부.",
+      "evidence": [
+        "block_replay.json",
+        "block_plus.json",
+        "stages.json"
+      ],
+      "lines": "run verify_code_pins"
+    }
+  ],
+  "findings": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C1",
+      "detail": "꼬리 활성 점착과 분리 분류가 모순되어도 PASS. n_unobserved 누락도 허용.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 817–824,1045–1052,1329–1356"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C1",
+      "detail": "날 반력으로 불가능한 DWELL 평균압으로 HOLD를 PASS로 전환.",
+      "evidence": [
+        "adj_gate.json",
+        "paired.json"
+      ],
+      "lines": "r2 1165–1208,1365–1424"
+    },
+    {
+      "id": "RI-04",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C2",
+      "detail": "팔별 창 하중·NEG·장부 상세 모순을 일치로 판정해 후속 진입 허용.",
+      "evidence": [
+        "adj_gate.json",
+        "block_plus.json"
+      ],
+      "lines": "r2 1536–1561"
+    },
+    {
+      "id": "RI-05",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C3",
+      "detail": "서로 다른 두 동명 판정이 든 tar를 완전본으로 승인.",
+      "evidence": [
+        "block_plus.json"
+      ],
+      "lines": "run 607–691"
+    },
+    {
+      "id": "RI-06",
+      "priority": "P1",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C3",
+      "detail": "해시 명령이 실패해도 출력이 있으면 성공을 표시하고 짧은 토큰도 수용.",
+      "evidence": [
+        "block_plus.json"
+      ],
+      "lines": "run 713–720,830–837"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "OPEN",
+      "previous_counterexample": "FIX_CONFIRMED",
+      "section": "C4",
+      "detail": "선행 0 CPU 수, 건식 확인 표지, 시간 환산 경계의 잔여 한계.",
+      "evidence": [
+        "r4.json",
+        "c4extra.json",
+        "block_plus.json"
+      ],
+      "lines": "run 68–74,134–144,235–239,320–333 / r2 1807–1843"
+    }
+  ],
+  "answers": {
+    "C1": "기존 r3 335/335와 cross 대조 7/7 일치. 추가 꼬리 점착·압력 모순으로 RI-01·02 OPEN.",
+    "C2": "기존 기술 실패 차단. RI-03 CLOSED. 팔별 진단 변조로 RI-04 OPEN.",
+    "C3": "기존 압축·승격 반례 차단. 중복 멤버와 해시 실패 잔존으로 RI-05·06 OPEN. RI-10 CLOSED.",
+    "C4": "RI-07·08 CLOSED. RI-09 OPEN. 건식 측정은 로컬 한정.",
+    "C5": "적색 2/2 실패, 동일 시험으로 신규 8/8 및 기존 94/94 통과. 경고·건너뜀 0건.",
+    "C6": "잠금 및 공유 기록 일치. SYNC_OK, 핀 21/21, 두 배포 파일 지정 위생 0건. 양쪽 HOLD."
+  },
+  "not_verified": [
+    "신규 7원판 생산 실행, 실제 하중 또는 현장 성능",
+    "실제 스케줄러 제출 및 현장 자원",
+    "외부 회수본 및 지정 열람 제외 자료"
+  ],
+  "evidence": [
+    "adj_gate.json",
+    "adj_gate.py",
+    "block_plus.json",
+    "block_plus.py",
+    "block_replay.json",
+    "block_replay.py",
+    "c4extra.json",
+    "c4extra.py",
+    "cross.json",
+    "history.json",
+    "history.py",
+    "identity.json",
+    "identity.py",
+    "intake.json",
+    "intake.py",
+    "locks.json",
+    "locks.py",
+    "paired.json",
+    "paired.py",
+    "r2.json",
+    "r3.json",
+    "r4.json",
+    "regress.json",
+    "regress.py",
+    "replay.py",
+    "stages.json",
+    "stages.py"
+  ]
+}

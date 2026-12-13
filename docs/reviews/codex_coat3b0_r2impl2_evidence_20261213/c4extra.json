@@ -1,0 +1,220 @@
+{
+  "types": {
+    "g_bool": [
+      "ValueError",
+      0
+    ],
+    "g_int": [
+      "ValueError",
+      0
+    ],
+    "mixed_bool": [
+      "ValueError",
+      0
+    ],
+    "J_numeric_text": [
+      "ValueError",
+      0
+    ],
+    "xy_scalar_text": [
+      "ValueError",
+      0
+    ],
+    "xy_row_text": [
+      "ValueError",
+      0
+    ],
+    "real_object": [
+      "ValueError",
+      0
+    ],
+    "complex_zero_imaginary": [
+      "ValueError",
+      0
+    ],
+    "complex_inf_imaginary": [
+      "ValueError",
+      0
+    ],
+    "node_id_string": [
+      "ValueError",
+      0
+    ],
+    "node_id_bool": [
+      "ValueError",
+      0
+    ],
+    "node_id_integral_float": [
+      "ValueError",
+      0
+    ],
+    "node_id_too_large": [
+      "OverflowError",
+      0
+    ]
+  },
+  "gc": [
+    {
+      "input": [
+        84,
+        95,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": true,
+      "R": 2.2
+    },
+    {
+      "input": [
+        95,
+        96,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": false,
+      "R": 0.25
+    },
+    {
+      "input": [
+        98,
+        99,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": true,
+      "R": 1.0
+    },
+    {
+      "input": [
+        100,
+        100,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": true,
+      "R": 0.0
+    },
+    {
+      "input": [
+        90,
+        97,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": true,
+      "R": 2.3333333333333335
+    },
+    {
+      "input": [
+        90,
+        94,
+        100
+      ],
+      "exact_comparisons": 2092,
+      "verdict": false,
+      "R": 0.6666666666666666
+    },
+    {
+      "input": [
+        18157,
+        19000,
+        20000
+      ],
+      "exact_comparisons": 2084,
+      "verdict": true,
+      "R": 0.843
+    },
+    {
+      "input": [
+        18158,
+        19000,
+        20000
+      ],
+      "exact_comparisons": 2084,
+      "verdict": false,
+      "R": 0.842
+    },
+    {
+      "input": [
+        18156,
+        19000,
+        20000
+      ],
+      "exact_comparisons": 2084,
+      "verdict": true,
+      "R": 0.844
+    },
+    {
+      "input": [
+        0.095,
+        0.096,
+        0.1
+      ],
+      "verdict": false,
+      "R": 0.25
+    },
+    {
+      "input": [
+        9.5e-33,
+        9.6e-33,
+        1e-32
+      ],
+      "verdict": false,
+      "R": 0.24999999999999914
+    }
+  ],
+  "clock": [
+    {
+      "case": "within",
+      "reported_ms": 1230.5461947132046,
+      "measured_s": 36.916385841396135,
+      "rc": 0,
+      "verdict": "DRY_BENCH_OK",
+      "fits": true,
+      "errors": [],
+      "over_from_measured": false
+    },
+    {
+      "case": "over",
+      "reported_ms": 1230.5481947132046,
+      "measured_s": 36.91644584139613,
+      "rc": 0,
+      "verdict": "DRY_BENCH_OK",
+      "fits": false,
+      "errors": [],
+      "over_from_measured": true
+    },
+    {
+      "case": "prior",
+      "reported_ms": 100.0,
+      "measured_s": 45.0,
+      "rc": 2,
+      "verdict": "DRY_BENCH_FAIL",
+      "fits": false,
+      "errors": [
+        "r36_ct:inconsistent_elapsed_vs_ms_per_step"
+      ],
+      "over_from_measured": true
+    },
+    {
+      "case": "straddling_tolerance",
+      "reported_ms": 1230.5466947132045,
+      "measured_s": 36.91643084139614,
+      "rc": 0,
+      "verdict": "DRY_BENCH_OK",
+      "fits": true,
+      "errors": [],
+      "over_from_measured": true
+    },
+    {
+      "case": "nonfinite_derived",
+      "reported_ms": 100.0,
+      "measured_s": 3e+306,
+      "rc": 0,
+      "verdict": "DRY_BENCH_OK",
+      "fits": true,
+      "errors": [],
+      "over_from_measured": true
+    }
+  ]
+}

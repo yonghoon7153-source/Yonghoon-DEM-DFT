@@ -1,0 +1,352 @@
+{
+  "arm_id": "S3B0R2_C36_MU50_DT36_S202",
+  "mock_only": true,
+  "solver_calls": 0,
+  "prereq_note": "Entry counts indicate permission. A mock raises immediately after entry.",
+  "force_divisor": 2.15633423180593e-06,
+  "ratio": 0.002032895952688967,
+  "cases": [
+    {
+      "case": "positive",
+      "note": "unchanged official synthetic control",
+      "change": [
+        "",
+        null
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "tail_negative_control",
+      "note": "must fail",
+      "change": [
+        "tail_window_steps",
+        1
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": false,
+      "reused_cache": false,
+      "published": "3B0_R2_HOLD",
+      "cli_rc": 0,
+      "summary_accepted": false,
+      "prereq": {
+        "mock_worker_entry_count": 0,
+        "final_rc": 2,
+        "reason": "PREREQ_3B0_R2_HOLD"
+      }
+    },
+    {
+      "case": "dwell_zero",
+      "note": "consistent zero DWELL -> scientific HOLD",
+      "change": [
+        "",
+        null
+      ],
+      "P_dwell": 0.0,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 0,
+        "max_jbn": 0.0
+      },
+      "P_dwell_upper_bound": 0.0,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_HOLD",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 0,
+        "final_rc": 2,
+        "reason": "PREREQ_3B0_R2_HOLD"
+      }
+    },
+    {
+      "case": "dwell_zero_then_nonzero",
+      "note": "same record with no positive impulses yet nonzero pressure",
+      "change": [
+        "P_dwell",
+        0.49
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 0,
+        "max_jbn": 0.0
+      },
+      "P_dwell_upper_bound": 0.0,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "dwell_bounded_positive",
+      "note": "bound contains .49",
+      "change": [
+        "blade_projection_diag.DWELL.max_jbn",
+        1.1e-06
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 1.1e-06
+      },
+      "P_dwell_upper_bound": 0.510125,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "dwell_bounded_impossible",
+      "note": "single edit. upper bound is below .49",
+      "change": [
+        "blade_projection_diag.DWELL.max_jbn",
+        1e-06
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 1e-06
+      },
+      "P_dwell_upper_bound": 0.46374999999999994,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "tail_cohesion",
+      "note": "W=0 and SEPARATED but active cohesion contradicts frozen classifier",
+      "change": [
+        "per_disk_tail_active_coh_max",
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "n_unobserved_missing",
+      "note": "absence versus explicit zero",
+      "change": [
+        "n_unobserved",
+        null
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "fraction",
+      "note": "differs from KE_cluster / E_tot_cluster",
+      "change": [
+        "ke_over_e_tot_release_start",
+        0.99
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "Lambda",
+      "note": "W=0 but nonzero cluster Lambda",
+      "change": [
+        "Lambda_theta",
+        0.1
+      ],
+      "P_dwell": 0.49,
+      "DWELL": {
+        "steps": 3339,
+        "n_jbn_positive": 3339,
+        "max_jbn": 0.0001
+      },
+      "P_dwell_upper_bound": 46.375,
+      "receipt_valid": true,
+      "reused_cache": true,
+      "published": "3B0_R2_PASS",
+      "cli_rc": 0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "controlled_required",
+      "section": "G3B0-R2-C",
+      "key": "dt36_pair.P_dwell",
+      "field": "pass",
+      "correct": true,
+      "altered": false,
+      "summary_accepted": false,
+      "prereq": {
+        "mock_worker_entry_count": 0,
+        "final_rc": 2,
+        "reason": "PREREQ_3B0_R2_HOLD"
+      }
+    },
+    {
+      "case": "summary_half_window",
+      "section": "G3B0-R2-C",
+      "key": "nonzero_pinch_per_arm.S3B0R2_C36_MU50_DT36_S202",
+      "field": "P_bar_W_half",
+      "correct": 0.5304,
+      "altered": 0.0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "summary_dwell",
+      "section": "G3B0-R2-C",
+      "key": "nonzero_pinch_per_arm.S3B0R2_C36_MU50_DT36_S202",
+      "field": "P_dwell",
+      "correct": 0.49,
+      "altered": 0.0,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "summary_neg",
+      "section": "G3B0-R2-NEG",
+      "key": "S3B0R2_C36_MU50_DT36_S202",
+      "field": "n_attached",
+      "correct": 0,
+      "altered": 7,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    },
+    {
+      "case": "summary_ledger",
+      "section": "G3B0-R2-L",
+      "key": "S3B0R2_C36_MU50_DT36_S202",
+      "field": "pass",
+      "correct": true,
+      "altered": false,
+      "summary_accepted": true,
+      "prereq": {
+        "mock_worker_entry_count": 1,
+        "final_rc": 2,
+        "reason": "EVALUATION_EXCEPTION:RuntimeError"
+      }
+    }
+  ],
+  "scaling": {
+    "[84.0, 95.0, 100.0]": {
+      "power_of_two_tests": 133,
+      "passed_gate": true
+    },
+    "[0.095, 0.096, 0.1]": {
+      "power_of_two_tests": 133,
+      "passed_gate": false
+    },
+    "[95.0, 99.0, 100.0]": {
+      "power_of_two_tests": 133,
+      "passed_gate": true
+    }
+  }
+}

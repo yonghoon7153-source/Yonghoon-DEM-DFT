@@ -1,0 +1,46 @@
+{
+  "replay_script_hashes": {
+    "r2": "8d9023a786fa3e576747aa55ba729818920d28ad4e116723ea242bd727d751d8",
+    "r3": "b6b9f8cb5365cb64e8cabbec55aeb07974d1330c068d580f930c67266b0d2802",
+    "cross": "fa7b5f985ee52287bff3308478c21f9fdaf80c066d6467cc66986d2e61dbad4a",
+    "r4": "b6cc04ceb0f069458d36ba3e343071a0fd4650a208941b7daed7f166f3fe809a",
+    "r5": "5ab02bd105bb48765a03a5e8c7c92311968bebb7de711ef6add0617d0385b631"
+  },
+  "verified_from_review_archive": 5,
+  "hygiene": {
+    "scripts/test_coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": [
+        719,
+        719
+      ],
+      "prior_identical_lines": true,
+      "pattern_only": true
+    },
+    "scripts/coating_mpm_stage3b_r2.py": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_block.txt": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    },
+    "docs/reviews/codex_coat3b0_r2impl2_request_20261213.md": {
+      "cr": 0,
+      "bom": 0,
+      "alias_lines": []
+    }
+  },
+  "red": {
+    "test_07": "mutation accepted",
+    "test_08": "quota permitted 59+1 for seven workers, old test pin stopped mock dispatch, expected resource rejection message absent"
+  }
+}
