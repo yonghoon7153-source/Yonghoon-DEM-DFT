@@ -17,7 +17,7 @@ Implements:
 from __future__ import annotations
 
 import argparse
-from decimal import Decimal
+from decimal import Decimal, localcontext
 import gc
 import hashlib
 import json
@@ -148,6 +148,10 @@ WAVE1G_G0_PIN: dict[str, Any] = {
     "npz_bytes": 520283381,
     "npz_sha256": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1",
     "expected_tau2_geom16": 5.588107571809236,
+    "receipt_canonical_json_sha256": "952350663f69516f4996eddde293b8ae1b2cdb3ea8164ce8c38b6108e6a0ca3b",
+    "tau2_offsets_canonical_sha256": "0af4ebc6559f003106211bfe561c613761bd9335fe2da5fd49c3cd03b3654964",
+    "sealed_receipt_relpath": "docs/data/suyoung_3d_wave1f_20261211/return_402802/out/w1f_m3_mu25_v0025_10c_s101.json",
+    "sealed_aggregate_relpath": "docs/data/suyoung_3d_wave1f_20261211/tau2_geom16_all8.json",
 }
 
 WAVE1G_SEED_PACK_SHA256: dict[int, str] = {
@@ -164,10 +168,14 @@ WAVE1G_RAM_MIN_GIB: dict[str, int] = {
     "12c_layer2": 48,
 }
 
-# W1G-06 assigned-device free VRAM minimums (MiB)
+# W1G-06 assigned-device free VRAM minimums (MiB) & locked-producer field floors (GiB, W1GT-05)
 WAVE1G_VRAM_MIN_MIB: dict[int, int] = {
     10: 10240,
     12: 16384,
+}
+WAVE1G_VRAM_FIELD_FLOOR_GIB: dict[int, float] = {
+    10: 4.875,
+    12: 8.373,
 }
 
 # W1F-05 explicit Layer 2 non-included scope
@@ -616,42 +624,61 @@ def _read_cgroup_avail_bytes() -> int | None:
         except OSError:
             pass
 
-    # Check cgroup v2 chain from process cgroup up to /sys/fs/cgroup
+    # Check cgroup v2 chain from process cgroup up to /sys/fs/cgroup (W1GT-04: fail-closed if finite limit has unreadable/missing usage!)
     v2_root = Path("/sys/fs/cgroup")
     if (v2_root / "cgroup.controllers").is_file():
         cur = v2_root / v2_rel if v2_rel else v2_root
         while True:
             m_max = cur / "memory.max"
             m_cur = cur / "memory.current"
-            if m_max.is_file() and m_cur.is_file():
+            if m_max.is_file():
                 try:
                     raw_max = m_max.read_text(encoding="utf-8").strip()
-                    if raw_max != "max" and raw_max.isdigit():
-                        lim = int(raw_max)
-                        use = int(m_cur.read_text(encoding="utf-8").strip())
-                        avail_candidates.append(max(0, lim - use))
-                except (OSError, ValueError):
-                    pass
+                except OSError:
+                    return -1
+                if raw_max != "max":
+                    if not raw_max.isdigit():
+                        return -1
+                    lim = int(raw_max)
+                    if not m_cur.is_file():
+                        return -1
+                    try:
+                        raw_cur = m_cur.read_text(encoding="utf-8").strip()
+                    except OSError:
+                        return -1
+                    if not raw_cur.isdigit():
+                        return -1
+                    avail_candidates.append(max(0, lim - int(raw_cur)))
             if cur == v2_root or cur.parent == cur:
                 break
             cur = cur.parent
 
-    # Check cgroup v1 fallback
+    # Check cgroup v1 fallback (W1GT-04: fail-closed when finite limit has unreadable/missing usage)
     v1_root = Path("/sys/fs/cgroup/memory")
     if v1_root.is_dir():
         cur = v1_root / v1_rel if v1_rel else v1_root
         while True:
             f_lim = cur / "memory.limit_in_bytes"
             f_use = cur / "memory.usage_in_bytes"
-            if f_lim.is_file() and f_use.is_file():
+            if f_lim.is_file():
                 try:
-                    lim = int(f_lim.read_text(encoding="utf-8").strip())
-                    use = int(f_use.read_text(encoding="utf-8").strip())
-                    # Kernel uses ~2^63-4096 when unlimited
-                    if 0 <= lim < (1 << 60):
-                        avail_candidates.append(max(0, lim - use))
-                except (OSError, ValueError):
-                    pass
+                    raw_lim = f_lim.read_text(encoding="utf-8").strip()
+                except OSError:
+                    return -1
+                if not raw_lim.isdigit():
+                    return -1
+                lim = int(raw_lim)
+                # Kernel uses ~2^63-4096 when unlimited
+                if 0 <= lim < (1 << 60):
+                    if not f_use.is_file():
+                        return -1
+                    try:
+                        raw_use = f_use.read_text(encoding="utf-8").strip()
+                    except OSError:
+                        return -1
+                    if not raw_use.isdigit():
+                        return -1
+                    avail_candidates.append(max(0, lim - int(raw_use)))
             if cur == v1_root or cur.parent == cur:
                 break
             cur = cur.parent
@@ -831,8 +858,9 @@ def evaluate_assigned_gpu_vram_preflight(
     *,
     assigned_device_id: str,
     nvidia_smi_rows: list[dict[str, Any]],
+    gpu_mem_gb: float = 18.0,
 ) -> dict[str, Any]:
-    """W1G-06: Match EXACT assigned GPU device ID/UUID (never blindly row 0) and enforce free MiB floor."""
+    """W1G-06 + W1GT-05: Match EXACT assigned GPU device ID/UUID AND verify locked producer row-0 ti.init cap >= field floor."""
     if int(cells_per_d_se) not in WAVE1G_VRAM_MIN_MIB:
         return {
             "ok": False,
@@ -842,8 +870,11 @@ def evaluate_assigned_gpu_vram_preflight(
             "assigned_device_id": str(assigned_device_id),
             "assigned_free_mib": None,
             "required_mib": None,
+            "producer_init_cap_gb": None,
+            "field_floor_gib": None,
         }
     req_mib = WAVE1G_VRAM_MIN_MIB[int(cells_per_d_se)]
+    field_floor_gib = WAVE1G_VRAM_FIELD_FLOOR_GIB[int(cells_per_d_se)]
     dev_s = str(assigned_device_id).strip()
     if not dev_s or not isinstance(nvidia_smi_rows, list) or len(nvidia_smi_rows) == 0:
         return {
@@ -854,6 +885,8 @@ def evaluate_assigned_gpu_vram_preflight(
             "assigned_device_id": dev_s,
             "assigned_free_mib": None,
             "required_mib": req_mib,
+            "producer_init_cap_gb": None,
+            "field_floor_gib": field_floor_gib,
         }
     matched = [
         r for r in nvidia_smi_rows
@@ -868,6 +901,8 @@ def evaluate_assigned_gpu_vram_preflight(
             "assigned_device_id": dev_s,
             "assigned_free_mib": None,
             "required_mib": req_mib,
+            "producer_init_cap_gb": None,
+            "field_floor_gib": field_floor_gib,
         }
     row = matched[0]
     free_mib = row.get("free_mib")
@@ -882,9 +917,38 @@ def evaluate_assigned_gpu_vram_preflight(
             "assigned_uuid": row.get("uuid"),
             "assigned_free_mib": None,
             "required_mib": req_mib,
+            "producer_init_cap_gb": None,
+            "field_floor_gib": field_floor_gib,
         }
+    # W1GT-05: Compute exact device_memory_GB cap that locked s3d.query_gpu_mem_mb() (row 0 of nvidia-smi) passes to ti.init()!
+    row0 = nvidia_smi_rows[0] if isinstance(nvidia_smi_rows[0], dict) else {}
+    r0_tot = row0.get("total_mib")
+    r0_free = row0.get("free_mib")
+    if not (_is_finite_num(r0_tot) and _is_finite_num(r0_free) and float(r0_tot) > 0.0 and float(r0_free) >= 0.0):
+        return {
+            "ok": False,
+            "rc": 2,
+            "status": "REFUSED_INSUFFICIENT_VRAM",
+            "reason": f"invalid_row0_gpu_metrics:tot={r0_tot!r},free={r0_free!r}",
+            "assigned_device_id": dev_s,
+            "assigned_uuid": str(row.get("uuid", "")),
+            "assigned_free_mib": int(round(float(free_mib))),
+            "required_mib": req_mib,
+            "producer_init_cap_gb": None,
+            "field_floor_gib": field_floor_gib,
+        }
+    r0_cap_raw = min(float(gpu_mem_gb), round(min(float(r0_tot) * 0.85, float(r0_free) * 0.90) / 1024.0, 1))
+    producer_init_cap_gb = max(2.0, r0_cap_raw)
     free_i = int(round(float(free_mib)))
-    ok = free_i >= req_mib
+    reasons: list[str] = []
+    if free_i < req_mib:
+        reasons.append(f"assigned_free_mib({free_i}) < required_mib({req_mib})")
+    if producer_init_cap_gb < field_floor_gib:
+        reasons.append(
+            f"locked_producer_row0_cap_gb({producer_init_cap_gb:.1f}) < field_floor_gib({field_floor_gib:.3f})"
+            f" [row0_free_mib={int(round(float(r0_free)))}]"
+        )
+    ok = len(reasons) == 0
     return {
         "ok": ok,
         "rc": 0 if ok else 2,
@@ -896,7 +960,10 @@ def evaluate_assigned_gpu_vram_preflight(
         "assigned_total_mib": int(round(float(tot_mib))) if _is_finite_num(tot_mib) else None,
         "assigned_free_mib": free_i,
         "required_mib": req_mib,
-        "reason": "" if ok else f"assigned_free_mib({free_i}) < required_mib({req_mib})",
+        "row0_free_mib": int(round(float(r0_free))),
+        "producer_init_cap_gb": producer_init_cap_gb,
+        "field_floor_gib": field_floor_gib,
+        "reason": "; ".join(reasons),
     }
 
 
@@ -1144,8 +1211,55 @@ def analyze_lid_spikes_split_w1g(
     }
 
 
+def _validate_c1r_roll_record(
+    c1r: Any,
+    *,
+    expected_arm_name: str,
+    tag: str,
+    allow_non_percolating: bool = True,
+) -> tuple[list[str], list[str]]:
+    """W1GT-01: Strictly enforce C1R status vs rel_tau2_raw, abs_phi_raw, and tol consistency."""
+    tech: list[str] = []
+    hold: list[str] = []
+    if not isinstance(c1r, dict):
+        return [f"{tag}:c1r_invalid_type"], []
+    if c1r.get("arm") != expected_arm_name:
+        tech.append(f"{tag}:c1r_arm_mismatch:{c1r.get('arm')!r}!={expected_arm_name!r}")
+    tol_raw = c1r.get("tol", 1e-6)
+    if not _is_finite_num(tol_raw) or not (0.0 < float(tol_raw) <= 1e-6):
+        tech.append(f"{tag}:c1r_invalid_tol:{tol_raw!r}")
+        tol = 1e-6
+    else:
+        tol = float(tol_raw)
+    cst = c1r.get("status")
+    rel_t = c1r.get("rel_tau2_raw")
+    abs_phi = c1r.get("abs_phi_raw")
+    if cst == "EXACT_FULL_F64":
+        if not (_is_finite_num(rel_t) and float(rel_t) == 0.0):
+            tech.append(f"{tag}:c1r_exact_nonzero_rel_tau2:{rel_t!r}")
+        if not (_is_finite_num(abs_phi) and float(abs_phi) == 0.0):
+            tech.append(f"{tag}:c1r_exact_nonzero_abs_phi:{abs_phi!r}")
+    elif cst == "WITHIN_TOL_FULL_F64":
+        if not (_is_finite_num(rel_t) and 0.0 <= float(rel_t) <= tol):
+            tech.append(f"{tag}:c1r_within_tol_rel_tau2_violation:{rel_t!r}")
+        if not (_is_finite_num(abs_phi) and 0.0 <= float(abs_phi) <= tol):
+            tech.append(f"{tag}:c1r_within_tol_abs_phi_violation:{abs_phi!r}")
+    elif cst == "SCIENTIFIC_HOLD_NON_PERCOLATING":
+        if not allow_non_percolating:
+            tech.append(f"{tag}:c1r_non_perc_not_allowed")
+        elif rel_t is not None:
+            tech.append(f"{tag}:c1r_non_perc_nonnull_rel:{rel_t!r}")
+        elif not (_is_finite_num(abs_phi) and 0.0 <= float(abs_phi) <= tol):
+            tech.append(f"{tag}:c1r_non_perc_abs_phi_violation:{abs_phi!r}")
+        else:
+            hold.append(f"{tag}:c1r_matched_non_percolating")
+    else:
+        tech.append(f"{tag}:c1r_TECH_ERROR:{cst!r}")
+    return tech, hold
+
+
 def verify_g0_evidence_receipt(ev: Any) -> list[str]:
-    """W1G-03: Fail-closed validation of G0 physical NPZ C1R + SE/AM floor evidence receipt."""
+    """W1G-03 + W1GT-01: Fail-closed validation of G0 physical NPZ C1R + SE/AM floor evidence receipt."""
     if not isinstance(ev, dict):
         return ["g0_evidence_missing_or_invalid_type"]
     errs: list[str] = []
@@ -1179,13 +1293,16 @@ def verify_g0_evidence_receipt(ev: Any) -> list[str]:
         if not _is_finite_num(fv) or float(fv) < -0.6:
             errs.append(f"g0_evidence_{fk}_violation:{fv!r}")
     c1r = ev.get("c1r_roll")
-    if not isinstance(c1r, dict):
+    if c1r is None:
         errs.append("g0_evidence_missing_c1r_roll")
     else:
-        if c1r.get("arm") != WAVE1G_G0_PIN["arm"]:
-            errs.append(f"c1r_arm_mismatch:{c1r.get('arm')!r}!={WAVE1G_G0_PIN['arm']!r}")
-        if c1r.get("status") not in ("EXACT_FULL_F64", "WITHIN_TOL_FULL_F64"):
-            errs.append(f"g0_evidence_c1r_status_invalid:{c1r.get('status')!r}")
+        c_tech, _ = _validate_c1r_roll_record(
+            c1r,
+            expected_arm_name=WAVE1G_G0_PIN["arm"],
+            tag="g0_evidence",
+            allow_non_percolating=False,
+        )
+        errs.extend(c_tech)
     return errs
 
 
@@ -1402,17 +1519,59 @@ def check_two_stage_servo_heights_w1g(
     return errs
 
 
-def _npz_floor_check_kwargs_w1g(npz_path: Path | None) -> dict[str, Any]:
-    """Extract z_after_load, min(se_pts_load[:, 2]), AND min(am_pts_load[:, 2]) (W1F-TOOLS3-P3-01)."""
+def _npz_floor_check_kwargs_w1g(
+    npz_path: Path | None,
+    *,
+    cells_per_d_se: int | None = None,
+    ram_preflight_override: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """W1F-TOOLS3-P3-01 + W1GT-03 + W1GT-04: RAM-gated, single-read, exception-safe SE/AM floor extraction."""
     if npz_path is None:
         return {}
     p = Path(npz_path)
     if not p.is_file():
         return {"npz_path": p}
-    with np.load(p, allow_pickle=False) as z:
-        z_after = float(z["z_after_load"][0]) if "z_after_load" in z.files else None
-        z_min_se = float(np.min(z["se_pts_load"][:, 2])) if ("se_pts_load" in z.files and z["se_pts_load"].size > 0) else None
-        z_min_am = float(np.min(z["am_pts_load"][:, 2])) if ("am_pts_load" in z.files and z["am_pts_load"].size > 0) else None
+
+    # W1GT-04: Determine workload and run W1G-02 RAM preflight BEFORE reading se_pts_load / am_pts_load!
+    if cells_per_d_se is not None:
+        workload = _select_ram_workload(int(cells_per_d_se), is_layer2=False)
+    else:
+        workload = "12c_compacted"
+        try:
+            with np.load(p, allow_pickle=False) as z_meta:
+                if "nx" in z_meta.files and "lx_um" in z_meta.files:
+                    nx_m = int(z_meta["nx"][0])
+                    lx_m = float(z_meta["lx_um"][0])
+                    cells_m = max(1, int(round(nx_m / max(lx_m, 1e-9))))
+                    workload = _select_ram_workload(cells_m, is_layer2=False)
+        except Exception as exc:
+            return {"npz_load_error": f"{type(exc).__name__}:{exc}", "npz_path": p}
+
+    ram_kwargs = ram_preflight_override if ram_preflight_override is not None else probe_live_ram_budget()
+    ram_chk = evaluate_cpu_ram_preflight(workload, **ram_kwargs)
+    if not ram_chk["ok"]:
+        return {
+            "ram_preflight_error": f"REFUSED_INSUFFICIENT_RAM:{workload}:eff_avail_gib={ram_chk.get('eff_avail_gib')}",
+            "npz_path": p,
+        }
+
+    # W1GT-03 & W1GT-04: Catch corrupt NPZ cleanly and read each particle array at most ONCE!
+    try:
+        with np.load(p, allow_pickle=False) as z:
+            z_after = float(z["z_after_load"][0]) if "z_after_load" in z.files else None
+            z_min_se = None
+            if "se_pts_load" in z.files:
+                se_arr = z["se_pts_load"]
+                if se_arr.size > 0:
+                    z_min_se = float(np.min(se_arr[:, 2]))
+            z_min_am = None
+            if "am_pts_load" in z.files:
+                am_arr = z["am_pts_load"]
+                if am_arr.size > 0:
+                    z_min_am = float(np.min(am_arr[:, 2]))
+    except Exception as exc:
+        return {"npz_load_error": f"{type(exc).__name__}:{exc}", "npz_path": p}
+
     return {
         "npz_z_after_load": z_after,
         "npz_z_min_se_box": z_min_se,
@@ -1429,8 +1588,10 @@ def validate_w1g_arm_receipt(
     npz_z_min_se_box: float | None = None,
     npz_z_min_am_box: float | None = None,
     npz_path: Path | None = None,
+    npz_load_error: str | None = None,
+    ram_preflight_error: str | None = None,
 ) -> list[str]:
-    """Fail-closed validation of a Wave 1G arm receipt (covering G0..G6, W1G-01/03/04/07, W1F-TOOLS3-P3-01)."""
+    """Fail-closed validation of a Wave 1G arm receipt (covering G0..G6, W1G-01/03/04/07, W1F-TOOLS3-P3-01, W1GT-03/04)."""
     if not isinstance(receipt, dict):
         return ["invalid_receipt_type"]
     name = str(receipt.get("name", ""))
@@ -1441,6 +1602,10 @@ def validate_w1g_arm_receipt(
         return [f"unregistered_arm_name={name!r}"]
 
     errs: list[str] = []
+    if ram_preflight_error:
+        errs.append(f"npz_ram_preflight_refused:{ram_preflight_error}")
+    if npz_load_error:
+        errs.append(f"npz_load_error:{npz_load_error}")
     c = WAVE1G_COMMON_SPEC
     exp_label = WAVE1G_G0_PIN["expected_label"] if spec["reuse_pinned"] else WAVE1G_LABEL
     if receipt.get("label") != exp_label:
@@ -1680,18 +1845,20 @@ def _check_arm_tau2_w1g(rec: Any, *, expected_arm_name: str, tag: str) -> tuple[
     if n_off != 16 or n_conv != 16:
         tech.append(f"{tag}:tau2_offsets_or_fv_unconverged(n_off={n_off},n_conv={n_conv})")
 
-    # Require 16 raw offsets and independently recompute aggregate + origin CPU/GPU parity (prevents forgery!)
+    # Require 16 raw offsets with exact 1:1 TAU2_16_OFFSETS coordinates, recompute aggregate, and score from raw offsets (W1GT-01)!
     offsets = tb.get("offsets")
+    recomp_tau2_g16: float | None = None
     if not isinstance(offsets, list) or len(offsets) != 16 or not all(isinstance(o, dict) for o in offsets):
         tech.append(f"{tag}:tau2_offsets_missing_or_len_not_16")
     else:
         re_agg = aggregate_tau2_geom16_w1g(offsets)
         if re_agg.get("status") != st:
-            tech.append(f"{tag}:tau2_status_mismatch_vs_offsets({st!r}!={re_agg.get('status')!r})")
+            tech.append(f"{tag}:tau2_status_mismatch_vs_offsets({st!r}!={re_agg.get('status')!r}:{re_agg.get('reason','')})")
         if re_agg.get("n_converged") != n_conv or re_agg.get("n_percolating") != n_perc:
             tech.append(f"{tag}:tau2_counts_mismatch_vs_offsets")
         if re_agg.get("status") == "OK":
-            if not (_is_finite_num(tb.get("tau2_geom16")) and math.isclose(float(tb["tau2_geom16"]), float(re_agg["tau2_geom16"]), rel_tol=1e-4, abs_tol=1e-4)):
+            recomp_tau2_g16 = float(re_agg["tau2_geom16"])
+            if not (_is_finite_num(tb.get("tau2_geom16")) and math.isclose(float(tb["tau2_geom16"]), recomp_tau2_g16, rel_tol=1e-9, abs_tol=1e-9)):
                 tech.append(f"{tag}:tau2_geom16_value_mismatch_vs_offsets")
         vl = rec.get("voxel_load")
         if isinstance(vl, dict):
@@ -1724,26 +1891,20 @@ def _check_arm_tau2_w1g(rec: Any, *, expected_arm_name: str, tag: str) -> tuple[
     else:
         tech.append(f"{tag}:origin_parity_invalid_type")
 
-    # C1R roll check (REQUIRED for new G1..G6; G0 validated via mandatory g0_evidence)
+    # C1R roll check (REQUIRED for new G1..G6; G0 validated via mandatory g0_evidence; W1GT-01 residual checks)
     c1r = tb.get("c1r_roll")
     if c1r is None:
         if not is_g0:
             tech.append(f"{tag}:missing_c1r_roll")
-    elif isinstance(c1r, dict):
-        if c1r.get("arm") != expected_arm_name:
-            tech.append(f"{tag}:c1r_arm_mismatch:{c1r.get('arm')!r}!={expected_arm_name!r}")
-        cst = c1r.get("status")
-        if cst in ("EXACT_FULL_F64", "WITHIN_TOL_FULL_F64"):
-            pass
-        elif cst == "SCIENTIFIC_HOLD_NON_PERCOLATING":
-            if c1r.get("rel_tau2_raw") is not None:
-                tech.append(f"{tag}:c1r_non_perc_nonnull_rel")
-            else:
-                hold.append(f"{tag}:c1r_matched_non_percolating")
-        else:
-            tech.append(f"{tag}:c1r_TECH_ERROR:{cst!r}")
     else:
-        tech.append(f"{tag}:c1r_invalid_type")
+        c_tech, c_hold = _validate_c1r_roll_record(
+            c1r,
+            expected_arm_name=expected_arm_name,
+            tag=tag,
+            allow_non_percolating=True,
+        )
+        tech.extend(c_tech)
+        hold.extend(c_hold)
 
     # 16-offset aggregate status
     if st == "TECH_ERROR":
@@ -1759,9 +1920,9 @@ def _check_arm_tau2_w1g(rec: Any, *, expected_arm_name: str, tag: str) -> tuple[
     else:
         tech.append(f"{tag}:tau2_geom16_unknown_status:{st!r}")
 
-    if tech or hold:
+    if tech or hold or recomp_tau2_g16 is None:
         return tech, hold, None
-    return [], [], float(tb["tau2_geom16"])
+    return [], [], recomp_tau2_g16
 
 
 def _tau2_pair_rel_w1g(
@@ -1797,8 +1958,14 @@ def _eval_single_seed_refine_pair(
     npz_12c: Path | None = None,
 ) -> dict[str, Any]:
     tech = (
-        [f"{seed_tag}_10c:{e}" for e in validate_w1g_arm_receipt(arm_10c, expected_arm_name=name_10c, **_npz_floor_check_kwargs_w1g(npz_10c))]
-        + [f"{seed_tag}_12c:{e}" for e in validate_w1g_arm_receipt(arm_12c, expected_arm_name=name_12c, **_npz_floor_check_kwargs_w1g(npz_12c))]
+        [f"{seed_tag}_10c:{e}" for e in validate_w1g_arm_receipt(
+            arm_10c, expected_arm_name=name_10c,
+            **_npz_floor_check_kwargs_w1g(npz_10c, cells_per_d_se=WAVE1G_REGISTERED_ARMS[name_10c]["cells_per_d_se"]),
+        )]
+        + [f"{seed_tag}_12c:{e}" for e in validate_w1g_arm_receipt(
+            arm_12c, expected_arm_name=name_12c,
+            **_npz_floor_check_kwargs_w1g(npz_12c, cells_per_d_se=WAVE1G_REGISTERED_ARMS[name_12c]["cells_per_d_se"]),
+        )]
     )
     mech: list[str] = []
     trans: list[str] = []
@@ -1956,8 +2123,8 @@ def evaluate_w1g_qs_10c(
     """Stage 2 EVAL_W1G_QS_10C (G0 v0025 vs G4 v00125), exact Decimal strict '<'."""
     tech = (
         verify_g0_evidence_receipt(g0_evidence)
-        + validate_w1g_arm_receipt(g0, expected_arm_name="w1f_m3_mu25_v0025_10c_s101", **_npz_floor_check_kwargs_w1g(g0_npz))
-        + validate_w1g_arm_receipt(g4, expected_arm_name="w1g_m3_mu25_v00125_10c_s101", **_npz_floor_check_kwargs_w1g(g4_npz))
+        + validate_w1g_arm_receipt(g0, expected_arm_name="w1f_m3_mu25_v0025_10c_s101", **_npz_floor_check_kwargs_w1g(g0_npz, cells_per_d_se=10))
+        + validate_w1g_arm_receipt(g4, expected_arm_name="w1g_m3_mu25_v00125_10c_s101", **_npz_floor_check_kwargs_w1g(g4_npz, cells_per_d_se=10))
     )
     mech: list[str] = []
     trans: list[str] = []
@@ -2090,8 +2257,8 @@ def evaluate_w1g_shift_10c(
     """Stage 2 EVAL_W1G_SHIFT_10C (G0 vs G5 +0.125 xy), z_alignment_tested=False permanent."""
     tech = (
         verify_g0_evidence_receipt(g0_evidence)
-        + validate_w1g_arm_receipt(g0, expected_arm_name="w1f_m3_mu25_v0025_10c_s101", **_npz_floor_check_kwargs_w1g(g0_npz))
-        + validate_w1g_arm_receipt(g5, expected_arm_name="w1g_m3_mu25_v0025_10c_shxy", **_npz_floor_check_kwargs_w1g(g5_npz))
+        + validate_w1g_arm_receipt(g0, expected_arm_name="w1f_m3_mu25_v0025_10c_s101", **_npz_floor_check_kwargs_w1g(g0_npz, cells_per_d_se=10))
+        + validate_w1g_arm_receipt(g5, expected_arm_name="w1g_m3_mu25_v0025_10c_shxy", **_npz_floor_check_kwargs_w1g(g5_npz, cells_per_d_se=10))
     )
     mech: list[str] = []
     trans: list[str] = []
@@ -2206,7 +2373,10 @@ def evaluate_w1g_seeds_10c(
             "transport_reasons": [],
         }
     for idx, (r, nm, npz_p) in enumerate(zip(arms, exp_names, npzs), 1):
-        tech.extend([f"s{idx}:{e}" for e in validate_w1g_arm_receipt(r, expected_arm_name=nm, **_npz_floor_check_kwargs_w1g(npz_p))])
+        tech.extend([f"s{idx}:{e}" for e in validate_w1g_arm_receipt(
+            r, expected_arm_name=nm,
+            **_npz_floor_check_kwargs_w1g(npz_p, cells_per_d_se=WAVE1G_REGISTERED_ARMS[nm]["cells_per_d_se"]),
+        )])
         mf, _ = _check_arm_mechanical(r)
         mech.extend([f"s{idx}:{e}" for e in mf])
 
@@ -2357,21 +2527,42 @@ def _shift_xy_box(pts: np.ndarray, ox_dx: float, oy_dx: float, dx: float, ly_ove
 
 
 def aggregate_tau2_geom16_w1g(offset_rows: list[dict[str, Any]]) -> dict[str, Any]:
-    if len(offset_rows) != 16:
-        return {"status": "TECH_ERROR", "reason": f"expected_16_offsets_got_{len(offset_rows)}", "n_offsets": len(offset_rows), "n_converged": 0, "n_percolating": 0, "tau2_geom16": None}
+    """W1GT-01 & W1GT-03: Validate 16 exact TAU2_16_OFFSETS coordinates & all numeric fields safely before aggregation."""
+    if not isinstance(offset_rows, list) or len(offset_rows) != 16 or not all(isinstance(r, dict) for r in offset_rows):
+        n_got = len(offset_rows) if isinstance(offset_rows, list) else -1
+        return {"status": "TECH_ERROR", "reason": f"expected_16_offset_dicts_got_{n_got}", "n_offsets": max(0, n_got), "n_converged": 0, "n_percolating": 0, "tau2_geom16": None}
+
+    # W1GT-01: Enforce exact 1:1 registered 16-phase coordinate grid (and index 0 == origin (0.0, 0.0))
+    for idx, (r, (exp_ox, exp_oy)) in enumerate(zip(offset_rows, TAU2_16_OFFSETS)):
+        ox, oy = r.get("ox_dx"), r.get("oy_dx")
+        if not (_is_finite_num(ox) and _is_finite_num(oy)):
+            return {"status": "TECH_ERROR", "reason": f"missing_or_invalid_offset_coord_at_{idx}", "n_offsets": 16, "n_converged": 0, "n_percolating": 0, "tau2_geom16": None}
+        if not (math.isclose(float(ox), exp_ox, abs_tol=1e-9) and math.isclose(float(oy), exp_oy, abs_tol=1e-9)):
+            return {
+                "status": "TECH_ERROR",
+                "reason": f"offset_coord_mismatch_at_{idx}:({float(ox)},{float(oy)})!=({exp_ox},{exp_oy})",
+                "n_offsets": 16,
+                "n_converged": 0,
+                "n_percolating": 0,
+                "tau2_geom16": None,
+            }
+
     n_conv = sum(1 for r in offset_rows if r.get("fv_converged") is True)
     if n_conv < 16:
         return {"status": "TECH_ERROR", "reason": "fv_not_converged_on_at_least_one_offset", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
+
     for idx, r in enumerate(offset_rows):
-        if not _is_finite_num(r.get("sigma_se_rel_fv")):
-            return {"status": "TECH_ERROR", "reason": f"missing_sigma_se_rel_fv_at_offset_{idx}", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
-    n_perc = sum(
-        1 for r in offset_rows
-        if r.get("se_percolating") is True
-        and float(r["sigma_se_rel_fv"]) > 0.0
-        and _is_finite_num(r.get("tau2_bulk_fv"))
-        and float(r["tau2_bulk_fv"]) > 0.0
-    )
+        if not _is_finite_num(r.get("sigma_se_rel_fv")) or float(r["sigma_se_rel_fv"]) < 0.0:
+            return {"status": "TECH_ERROR", "reason": f"missing_or_invalid_sigma_se_rel_fv_at_offset_{idx}", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
+        if not _is_finite_num(r.get("phi_se_voxel")) or not (0.0 <= float(r["phi_se_voxel"]) <= 1.0):
+            return {"status": "TECH_ERROR", "reason": f"missing_or_invalid_phi_se_voxel_at_offset_{idx}", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
+        if not isinstance(r.get("se_percolating"), bool):
+            return {"status": "TECH_ERROR", "reason": f"invalid_se_percolating_type_at_offset_{idx}", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
+        if r["se_percolating"] is True:
+            if float(r["sigma_se_rel_fv"]) <= 0.0 or not (_is_finite_num(r.get("tau2_bulk_fv")) and float(r["tau2_bulk_fv"]) > 0.0):
+                return {"status": "TECH_ERROR", "reason": f"percolating_offset_invalid_tau2_or_sigma_at_{idx}", "n_offsets": 16, "n_converged": n_conv, "n_percolating": 0, "tau2_geom16": None}
+
+    n_perc = sum(1 for r in offset_rows if r["se_percolating"] is True)
     if n_perc < 16:
         return {
             "status": "SCIENTIFIC_HOLD",
@@ -2383,7 +2574,14 @@ def aggregate_tau2_geom16_w1g(offset_rows: list[dict[str, Any]]) -> dict[str, An
             "tau2_single": offset_rows[0].get("tau2_bulk_fv"),
         }
     t_vals = [float(r["tau2_bulk_fv"]) for r in offset_rows]
-    gm = math.exp(math.fsum(math.log(t) for t in t_vals) / 16.0)
+    # Exact 50-digit Decimal 16th root via 4 nested sqrt() calls (eliminates exp(log) 1-ULP drift on exact ties!)
+    with localcontext() as ctx:
+        ctx.prec = 50
+        prod = Decimal(1)
+        for t in t_vals:
+            prod *= Decimal(str(t))
+        gm_dec = prod.sqrt().sqrt().sqrt().sqrt()
+    gm = float(gm_dec)
     mean_t = math.fsum(t_vals) / 16.0
     sd_t = math.sqrt(math.fsum((t - mean_t) ** 2 for t in t_vals) / 15.0)
     mean_phi = math.fsum(float(r["phi_se_voxel"]) for r in offset_rows) / 16.0
@@ -2398,7 +2596,7 @@ def aggregate_tau2_geom16_w1g(offset_rows: list[dict[str, Any]]) -> dict[str, An
         "tau2_min": min(t_vals),
         "tau2_max": max(t_vals),
         "cv_pct": 100.0 * sd_t / mean_t,
-        "mean_phi_over_mean_sigma_rel": mean_phi / mean_sig,
+        "mean_phi_over_mean_sigma_rel": (mean_phi / mean_sig) if mean_sig > 0.0 else None,
     }
 
 
@@ -2439,6 +2637,8 @@ def run_tau2_geom16_from_npz_w1g(
     run_c1r: bool = False,
     target_nx: int | None = None,
     target_ny: int | None = None,
+    override_z_floor_box: float | None = None,
+    override_z_top_box: float | None = None,
     ram_preflight_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """W1G-02 RAM-gated 16-offset tau2_geom16 + W1G-04 full-f64 C1R from a real .npz file."""
@@ -2469,9 +2669,17 @@ def run_tau2_geom16_from_npz_w1g(
         am_c = np.asarray(z["am_centers_load_box" if state == "load" else "am_centers_ul_box"], dtype=np.float64)
         am_r = np.asarray(z["am_radii_box"], dtype=np.float64)
         am_key = "am_pts_load" if state == "load" else "am_pts_ul"
-        am_pts = np.asarray(z[am_key], dtype=np.float64) if (am_key in z.files and z[am_key].size > 0) else None
-        am_gids = np.asarray(z["am_gids"], dtype=np.int64) if ("am_gids" in z.files and z["am_gids"].size > 0) else None
-        z_floor = float(z["z_floor_box"][0])
+        if am_key in z.files:
+            _am_arr = z[am_key]
+            am_pts = np.asarray(_am_arr, dtype=np.float64) if _am_arr.size > 0 else None
+        else:
+            am_pts = None
+        if "am_gids" in z.files:
+            _am_g = z["am_gids"]
+            am_gids = np.asarray(_am_g, dtype=np.int64) if _am_g.size > 0 else None
+        else:
+            am_gids = None
+        z_floor = float(override_z_floor_box) if override_z_floor_box is not None else float(z["z_floor_box"][0])
         lx_um = float(z["lx_um"][0])
         ly_um = float(z["ly_um"][0])
         nx = int(target_nx) if target_nx is not None else int(z["nx"][0])
@@ -2479,7 +2687,10 @@ def run_tau2_geom16_from_npz_w1g(
         dx = 1.0 / float(nx)
         pvol_se = float(z["pvol_se_box"][0])
         pvol_am = float(z["pvol_am_box"][0]) if "pvol_am_box" in z.files else 0.0
-        z_top = float(z["z_after_load"][0]) if state == "load" else (z_floor + float(z["z_bed_ul_um"][0]) / lx_um)
+        if override_z_top_box is not None:
+            z_top = float(override_z_top_box)
+        else:
+            z_top = float(z["z_after_load"][0]) if state == "load" else (float(z["z_floor_box"][0]) + float(z["z_bed_ul_um"][0]) / lx_um)
 
     ly_over_lx = ly_um / lx_um
     rows: list[dict[str, Any]] = []
@@ -2508,6 +2719,8 @@ def run_tau2_geom16_from_npz_w1g(
             pvol_se_box=pvol_se,
             pvol_am_box=pvol_am,
         )
+        row["ox_dx"] = float(ox)
+        row["oy_dx"] = float(oy)
         if need_vox:
             origin_f64 = _compute_full_f64_row_from_vox(bm, row, r_gb=float(r_gb))
             row.pop("_vox", None)
@@ -2523,6 +2736,7 @@ def run_tau2_geom16_from_npz_w1g(
     agg["r_gb"] = float(r_gb)
     agg["vox_nx"] = nx
     agg["vox_ny"] = ny
+    agg["window_box"] = [z_floor, z_top]
     agg["ram_preflight"] = ram_chk
     agg["offsets"] = [
         {
@@ -2693,24 +2907,86 @@ def run_cpu_decomposition_from_npzs(
     *,
     seed_label: str,
     include_reverse_t10_12: bool = True,
+    common_window_mode: str = "require_match",
+    window_tol_box: float = 1e-4,
     ram_preflight_override: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """W1G-05 real .npz RAM-gated conditional path-specific CPU decomposition T(10,10), T(12,10), T(12,12), T(10,12)."""
+    """W1G-05 + W1GT-06: RAM-gated conditional CPU decomposition on a guaranteed common physical window."""
     ram_kwargs = ram_preflight_override if ram_preflight_override is not None else probe_live_ram_budget()
     ram_chk = evaluate_cpu_ram_preflight("12c_compacted", **ram_kwargs)
     if not ram_chk["ok"]:
         return {"rc": 2, "status": "REFUSED_INSUFFICIENT_RAM", "seed": seed_label, "ram_preflight": ram_chk}
 
+    if common_window_mode not in ("require_match", "intersect"):
+        return {
+            "rc": 2,
+            "status": "REFUSED_WINDOW_MISMATCH",
+            "seed": seed_label,
+            "reason": f"unknown_common_window_mode:{common_window_mode!r}",
+            "ram_preflight": ram_chk,
+        }
+
     with np.load(Path(npz_10c), allow_pickle=False) as z10:
         nx10, ny10 = int(z10["nx"][0]), int(z10["ny"][0])
+        lx10, ly10 = float(z10["lx_um"][0]), float(z10["ly_um"][0])
+        zf10, zt10 = float(z10["z_floor_box"][0]), float(z10["z_after_load"][0])
     with np.load(Path(npz_12c), allow_pickle=False) as z12:
         nx12, ny12 = int(z12["nx"][0]), int(z12["ny"][0])
+        lx12, ly12 = float(z12["lx_um"][0]), float(z12["ly_um"][0])
+        zf12, zt12 = float(z12["z_floor_box"][0]), float(z12["z_after_load"][0])
 
-    r10_10 = run_tau2_geom16_from_npz_w1g(npz_10c, arm_name=f"{seed_label}_T10_10", target_nx=nx10, target_ny=ny10, ram_preflight_override=ram_kwargs)
-    r12_10 = run_tau2_geom16_from_npz_w1g(npz_12c, arm_name=f"{seed_label}_T12_10", target_nx=nx10, target_ny=ny10, ram_preflight_override=ram_kwargs)
-    r12_12 = run_tau2_geom16_from_npz_w1g(npz_12c, arm_name=f"{seed_label}_T12_12", target_nx=nx12, target_ny=ny12, ram_preflight_override=ram_kwargs)
+    win_pair = [[zf10, zt10], [zf12, zt12]]
+    if abs(lx10 - lx12) > 1e-6 or abs(ly10 - ly12) > 1e-6:
+        return {
+            "rc": 2,
+            "status": "REFUSED_WINDOW_MISMATCH",
+            "seed": seed_label,
+            "reason": f"lateral_box_mismatch:({lx10},{ly10})!=({lx12},{ly12})",
+            "windows_box": win_pair,
+            "common_window_box": None,
+            "ram_preflight": ram_chk,
+        }
+    if common_window_mode == "require_match":
+        if abs(zf10 - zf12) > float(window_tol_box) or abs(zt10 - zt12) > float(window_tol_box):
+            return {
+                "rc": 2,
+                "status": "REFUSED_WINDOW_MISMATCH",
+                "seed": seed_label,
+                "reason": f"vertical_window_mismatch:{win_pair[0]}!={win_pair[1]} (tol={window_tol_box})",
+                "windows_box": win_pair,
+                "common_window_box": None,
+                "ram_preflight": ram_chk,
+            }
+        zf_common, zt_common = max(zf10, zf12), min(zt10, zt12)
+        if not (zt_common > zf_common):
+            return {
+                "rc": 2,
+                "status": "REFUSED_WINDOW_MISMATCH",
+                "seed": seed_label,
+                "reason": "degenerate_window",
+                "windows_box": win_pair,
+                "common_window_box": None,
+                "ram_preflight": ram_chk,
+            }
+    else:
+        zf_common, zt_common = max(zf10, zf12), min(zt10, zt12)
+        if not (zt_common > zf_common):
+            return {
+                "rc": 2,
+                "status": "REFUSED_WINDOW_MISMATCH",
+                "seed": seed_label,
+                "reason": f"empty_window_intersection:{win_pair}",
+                "windows_box": win_pair,
+                "common_window_box": None,
+                "ram_preflight": ram_chk,
+            }
+
+    win_kw = {"override_z_floor_box": zf_common, "override_z_top_box": zt_common}
+    r10_10 = run_tau2_geom16_from_npz_w1g(npz_10c, arm_name=f"{seed_label}_T10_10", target_nx=nx10, target_ny=ny10, ram_preflight_override=ram_kwargs, **win_kw)
+    r12_10 = run_tau2_geom16_from_npz_w1g(npz_12c, arm_name=f"{seed_label}_T12_10", target_nx=nx10, target_ny=ny10, ram_preflight_override=ram_kwargs, **win_kw)
+    r12_12 = run_tau2_geom16_from_npz_w1g(npz_12c, arm_name=f"{seed_label}_T12_12", target_nx=nx12, target_ny=ny12, ram_preflight_override=ram_kwargs, **win_kw)
     r10_12 = (
-        run_tau2_geom16_from_npz_w1g(npz_10c, arm_name=f"{seed_label}_T10_12", target_nx=nx12, target_ny=ny12, ram_preflight_override=ram_kwargs)
+        run_tau2_geom16_from_npz_w1g(npz_10c, arm_name=f"{seed_label}_T10_12", target_nx=nx12, target_ny=ny12, ram_preflight_override=ram_kwargs, **win_kw)
         if include_reverse_t10_12
         else None
     )
@@ -2734,6 +3010,9 @@ def run_cpu_decomposition_from_npzs(
     out = evaluate_w1g_cpu_decomposition(_to_pt(r10_10), _to_pt(r12_10), _to_pt(r12_12), t10_12=_to_pt(r10_12))
     out["rc"] = 0
     out["seed"] = seed_label
+    out["common_window_mode"] = common_window_mode
+    out["windows_box"] = win_pair
+    out["common_window_box"] = [zf_common, zt_common]
     out["ram_preflight"] = ram_chk
     return out
 
@@ -3169,7 +3448,12 @@ def _cli_preflight_vram(a: argparse.Namespace) -> int:
         )
         csv_txt = proc.stdout if proc.returncode == 0 else ""
     rows = parse_nvidia_smi_csv(csv_txt)
-    res = evaluate_assigned_gpu_vram_preflight(a.cells, assigned_device_id=a.device_id, nvidia_smi_rows=rows)
+    res = evaluate_assigned_gpu_vram_preflight(
+        a.cells,
+        assigned_device_id=a.device_id,
+        nvidia_smi_rows=rows,
+        gpu_mem_gb=getattr(a, "gpu_mem_gb", 18.0),
+    )
     print(json.dumps(res, indent=2, ensure_ascii=False))
     return int(res["rc"])
 
@@ -3179,6 +3463,119 @@ def _safe_load_json(path: Path) -> Any:
         return json.loads(Path(path).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, UnicodeDecodeError):
         return None
+
+
+def _load_and_verify_sealed_g0_for_cli(
+    g0_path: Path,
+    g0_agg_path: Path | None = None,
+) -> tuple[Any, list[str]]:
+    """W1GT-02: Verify approved sealed Wave 1F G0 receipt/aggregate bytes & canonical JSON hashes before gate scoring."""
+    errs: list[str] = []
+    repo_root = Path(__file__).resolve().parent.parent
+    sealed_rec = repo_root / WAVE1G_G0_PIN["sealed_receipt_relpath"]
+    sealed_agg = Path(g0_agg_path) if g0_agg_path is not None else (repo_root / WAVE1G_G0_PIN["sealed_aggregate_relpath"])
+
+    # Verify sealed aggregate source bytes if provided or present in repo
+    sealed_pair_verified = False
+    if g0_agg_path is not None:
+        if not sealed_agg.is_file() or sha256_file(sealed_agg) != WAVE1G_G0_PIN["aggregate_sha256"]:
+            errs.append("g0_sealed_aggregate_sha256_mismatch")
+    if sealed_rec.is_file() and sealed_agg.is_file():
+        if sha256_file(sealed_rec) != WAVE1G_G0_PIN["receipt_sha256"]:
+            errs.append("repo_sealed_g0_receipt_sha256_mismatch")
+        elif sha256_file(sealed_agg) != WAVE1G_G0_PIN["aggregate_sha256"]:
+            errs.append("repo_sealed_g0_aggregate_sha256_mismatch")
+        else:
+            sealed_pair_verified = True
+
+    p = Path(g0_path)
+    if not p.is_file():
+        return None, errs + ["g0_input_file_missing"]
+
+    # Case A: Caller passed exact raw sealed Wave 1F receipt file
+    try:
+        raw_sha = sha256_file(p)
+    except OSError as exc:
+        return None, errs + [f"g0_input_read_error:{exc}"]
+
+    if raw_sha == WAVE1G_G0_PIN["receipt_sha256"]:
+        if not sealed_agg.is_file() or sha256_file(sealed_agg) != WAVE1G_G0_PIN["aggregate_sha256"]:
+            return _safe_load_json(p), errs + ["g0_raw_receipt_requires_verified_sealed_aggregate"]
+        try:
+            return attach_g0_tau2_from_w1f_aggregate(sealed_agg, p), errs
+        except Exception as exc:
+            return None, errs + [f"g0_sealed_attach_error:{type(exc).__name__}:{exc}"]
+
+    # Case B: Caller passed pre-attached JSON (e.g. from attach_g0_tau2_from_w1f_aggregate) -> verify BOTH canonical hashes!
+    loaded = _safe_load_json(p)
+    if not isinstance(loaded, dict):
+        return loaded, errs + ["g0_input_invalid_json_or_type"]
+
+    t2 = loaded.get("tau2_geom16")
+    base_rec = {k: v for k, v in loaded.items() if k != "tau2_geom16"}
+    try:
+        got_rec_canon = hashlib.sha256(_canon_json(base_rec).encode("utf-8")).hexdigest()
+    except (TypeError, ValueError):
+        got_rec_canon = ""
+    if got_rec_canon != WAVE1G_G0_PIN["receipt_canonical_json_sha256"]:
+        errs.append("g0_sealed_receipt_canonical_hash_mismatch")
+
+    if not isinstance(t2, dict) or not isinstance(t2.get("offsets"), list):
+        errs.append("g0_sealed_tau2_offsets_missing")
+    else:
+        try:
+            got_off_canon = hashlib.sha256(_canon_json(t2["offsets"]).encode("utf-8")).hexdigest()
+        except (TypeError, ValueError):
+            got_off_canon = ""
+        if got_off_canon != WAVE1G_G0_PIN["tau2_offsets_canonical_sha256"]:
+            errs.append("g0_sealed_tau2_offsets_canonical_hash_mismatch")
+
+    # If valid and sealed source files exist, supply canonical G0 fields directly from verified sealed Wave 1F source
+    if not errs and sealed_pair_verified:
+        try:
+            return attach_g0_tau2_from_w1f_aggregate(sealed_agg, sealed_rec), []
+        except Exception as exc:
+            return loaded, [f"g0_sealed_attach_error:{type(exc).__name__}:{exc}"]
+    return loaded, errs
+
+
+def _publish_cli_eval_result(
+    gate_name: str,
+    stage_num: int,
+    out_path: Path,
+    eval_fn: Any,
+    extra_tech_reasons: list[str] | None = None,
+) -> int:
+    """W1GT-02 & W1GT-03: Merge sealed-G0 pin errors, catch any exception, and ALWAYS atomically overwrite --out."""
+    try:
+        res = eval_fn()
+        if extra_tech_reasons:
+            res = dict(res)
+            res["tech_reasons"] = list(extra_tech_reasons) + list(res.get("tech_reasons", []))
+            res["mechanical_verdict"] = "TECH_ERROR"
+            res["transport_verdict"] = "TECH_ERROR"
+            if "stage2_eligible" in res:
+                res["stage2_eligible"] = False
+    except Exception as exc:
+        res = {
+            "gate": gate_name,
+            "stage": stage_num,
+            "label": WAVE1G_LABEL,
+            "physics_result": False,
+            "stage3_go": False,
+            "three_dimensional_go": False,
+            "z_alignment_tested": False,
+            "mechanical_verdict": "TECH_ERROR",
+            "transport_verdict": "TECH_ERROR",
+            "tech_reasons": list(extra_tech_reasons or []) + [f"unhandled_eval_exception:{type(exc).__name__}:{exc}"],
+            "mech_reasons": [],
+            "transport_reasons": [],
+        }
+        if stage_num == 1:
+            res["stage2_eligible"] = False
+    write_json_atomic(out_path, res)
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0 if res.get("mechanical_verdict") != "TECH_ERROR" and res.get("transport_verdict") != "TECH_ERROR" else 2
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -3195,10 +3592,11 @@ def main(argv: list[str] | None = None) -> int:
     p_ram.add_argument("--override-rlimit-as-bytes", type=int, default=None)
     p_ram.add_argument("--override-vmsize-bytes", type=int, default=None)
 
-    p_vram = sub.add_parser("PREFLIGHT_VRAM", help="W1G-06 assigned-device GPU VRAM preflight")
+    p_vram = sub.add_parser("PREFLIGHT_VRAM", help="W1G-06 + W1GT-05 assigned-device GPU VRAM preflight")
     p_vram.add_argument("--cells", type=int, required=True, choices=[10, 12])
     p_vram.add_argument("--device-id", required=True)
     p_vram.add_argument("--nvidia-smi-csv", default=None)
+    p_vram.add_argument("--gpu-mem-gb", type=float, default=18.0)
 
     p_hyg = sub.add_parser("HYGIENE_CHECK", help="W1F-06 tree and tarball member/content hygiene check")
     p_hyg.add_argument("--root", type=Path, default=None)
@@ -3221,6 +3619,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_s1 = sub.add_parser("EVAL_STAGE1", help="Evaluate Stage 1 (EVAL_W1G_REFINE_10C_12C)")
     p_s1.add_argument("--g0", type=Path, required=True)
+    p_s1.add_argument("--g0-agg", type=Path, default=None)
     p_s1.add_argument("--g1", type=Path, required=True)
     p_s1.add_argument("--g2", type=Path, required=True)
     p_s1.add_argument("--g3", type=Path, required=True)
@@ -3233,6 +3632,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_qs = sub.add_parser("EVAL_QS_10C", help="Evaluate Stage 2 EVAL_W1G_QS_10C")
     p_qs.add_argument("--g0", type=Path, required=True)
+    p_qs.add_argument("--g0-agg", type=Path, default=None)
     p_qs.add_argument("--g4", type=Path, required=True)
     p_qs.add_argument("--g0-evidence", type=Path, required=True)
     p_qs.add_argument("--g0-npz", type=Path, default=None)
@@ -3241,6 +3641,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_sh = sub.add_parser("EVAL_SHIFT_10C", help="Evaluate Stage 2 EVAL_W1G_SHIFT_10C")
     p_sh.add_argument("--g0", type=Path, required=True)
+    p_sh.add_argument("--g0-agg", type=Path, default=None)
     p_sh.add_argument("--g5", type=Path, required=True)
     p_sh.add_argument("--g0-evidence", type=Path, required=True)
     p_sh.add_argument("--g0-npz", type=Path, default=None)
@@ -3249,6 +3650,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_sd = sub.add_parser("EVAL_SEEDS_10C", help="Evaluate Stage 2 EVAL_W1G_SEEDS_10C")
     p_sd.add_argument("--g0", type=Path, required=True)
+    p_sd.add_argument("--g0-agg", type=Path, default=None)
     p_sd.add_argument("--g2", type=Path, required=True)
     p_sd.add_argument("--g6", type=Path, required=True)
     p_sd.add_argument("--g0-evidence", type=Path, required=True)
@@ -3257,10 +3659,11 @@ def main(argv: list[str] | None = None) -> int:
     p_sd.add_argument("--g6-npz", type=Path, default=None)
     p_sd.add_argument("--out", type=Path, required=True)
 
-    p_dc = sub.add_parser("RUN_CPU_DECOMP", help="W1G-05 RAM-gated conditional CPU decomposition T(p,v)")
+    p_dc = sub.add_parser("RUN_CPU_DECOMP", help="W1G-05 + W1GT-06 RAM-gated conditional CPU decomposition T(p,v)")
     p_dc.add_argument("--npz-10c", type=Path, required=True)
     p_dc.add_argument("--npz-12c", type=Path, required=True)
     p_dc.add_argument("--seed-label", required=True)
+    p_dc.add_argument("--common-window-mode", choices=["require_match", "intersect"], default="require_match")
     p_dc.add_argument("--out", type=Path, required=True)
 
     p_l2 = sub.add_parser("COMPUTE_LAYER2", help="W1G-02 RAM-gated single-origin (0,0) Layer 2 coverage/interface")
@@ -3298,50 +3701,60 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return int(res.get("rc", 2))
     if a.cmd == "EVAL_STAGE1":
-        res = evaluate_w1g_refine_stage1(
-            _safe_load_json(a.g0),
-            _safe_load_json(a.g1),
-            _safe_load_json(a.g2),
-            _safe_load_json(a.g3),
-            g0_evidence=_safe_load_json(a.g0_evidence),
-            g0_npz=a.g0_npz, g1_npz=a.g1_npz, g2_npz=a.g2_npz, g3_npz=a.g3_npz,
+        g0_obj, g0_errs = _load_and_verify_sealed_g0_for_cli(a.g0, a.g0_agg)
+        return _publish_cli_eval_result(
+            "EVAL_W1G_REFINE_10C_12C", 1, a.out,
+            lambda: evaluate_w1g_refine_stage1(
+                g0_obj,
+                _safe_load_json(a.g1),
+                _safe_load_json(a.g2),
+                _safe_load_json(a.g3),
+                g0_evidence=_safe_load_json(a.g0_evidence),
+                g0_npz=a.g0_npz, g1_npz=a.g1_npz, g2_npz=a.g2_npz, g3_npz=a.g3_npz,
+            ),
+            extra_tech_reasons=g0_errs,
         )
-        write_json_atomic(a.out, res)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["mechanical_verdict"] != "TECH_ERROR" and res["transport_verdict"] != "TECH_ERROR" else 2
     if a.cmd == "EVAL_QS_10C":
-        res = evaluate_w1g_qs_10c(
-            _safe_load_json(a.g0),
-            _safe_load_json(a.g4),
-            g0_evidence=_safe_load_json(a.g0_evidence),
-            g0_npz=a.g0_npz, g4_npz=a.g4_npz,
+        g0_obj, g0_errs = _load_and_verify_sealed_g0_for_cli(a.g0, a.g0_agg)
+        return _publish_cli_eval_result(
+            "EVAL_W1G_QS_10C", 2, a.out,
+            lambda: evaluate_w1g_qs_10c(
+                g0_obj,
+                _safe_load_json(a.g4),
+                g0_evidence=_safe_load_json(a.g0_evidence),
+                g0_npz=a.g0_npz, g4_npz=a.g4_npz,
+            ),
+            extra_tech_reasons=g0_errs,
         )
-        write_json_atomic(a.out, res)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["mechanical_verdict"] != "TECH_ERROR" and res["transport_verdict"] != "TECH_ERROR" else 2
     if a.cmd == "EVAL_SHIFT_10C":
-        res = evaluate_w1g_shift_10c(
-            _safe_load_json(a.g0),
-            _safe_load_json(a.g5),
-            g0_evidence=_safe_load_json(a.g0_evidence),
-            g0_npz=a.g0_npz, g5_npz=a.g5_npz,
+        g0_obj, g0_errs = _load_and_verify_sealed_g0_for_cli(a.g0, a.g0_agg)
+        return _publish_cli_eval_result(
+            "EVAL_W1G_SHIFT_10C", 2, a.out,
+            lambda: evaluate_w1g_shift_10c(
+                g0_obj,
+                _safe_load_json(a.g5),
+                g0_evidence=_safe_load_json(a.g0_evidence),
+                g0_npz=a.g0_npz, g5_npz=a.g5_npz,
+            ),
+            extra_tech_reasons=g0_errs,
         )
-        write_json_atomic(a.out, res)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["mechanical_verdict"] != "TECH_ERROR" and res["transport_verdict"] != "TECH_ERROR" else 2
     if a.cmd == "EVAL_SEEDS_10C":
-        res = evaluate_w1g_seeds_10c(
-            _safe_load_json(a.g0),
-            _safe_load_json(a.g2),
-            _safe_load_json(a.g6),
-            g0_evidence=_safe_load_json(a.g0_evidence),
-            g0_npz=a.g0_npz, g2_npz=a.g2_npz, g6_npz=a.g6_npz,
+        g0_obj, g0_errs = _load_and_verify_sealed_g0_for_cli(a.g0, a.g0_agg)
+        return _publish_cli_eval_result(
+            "EVAL_W1G_SEEDS_10C", 2, a.out,
+            lambda: evaluate_w1g_seeds_10c(
+                g0_obj,
+                _safe_load_json(a.g2),
+                _safe_load_json(a.g6),
+                g0_evidence=_safe_load_json(a.g0_evidence),
+                g0_npz=a.g0_npz, g2_npz=a.g2_npz, g6_npz=a.g6_npz,
+            ),
+            extra_tech_reasons=g0_errs,
         )
-        write_json_atomic(a.out, res)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["mechanical_verdict"] != "TECH_ERROR" and res["transport_verdict"] != "TECH_ERROR" else 2
     if a.cmd == "RUN_CPU_DECOMP":
-        res = run_cpu_decomposition_from_npzs(a.npz_10c, a.npz_12c, seed_label=a.seed_label)
+        res = run_cpu_decomposition_from_npzs(
+            a.npz_10c, a.npz_12c, seed_label=a.seed_label, common_window_mode=a.common_window_mode,
+        )
         if res.get("rc", 2) == 0:
             write_json_atomic(a.out, res)
         print(json.dumps(res, indent=2, ensure_ascii=False))

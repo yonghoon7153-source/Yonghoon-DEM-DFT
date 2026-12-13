@@ -8,9 +8,10 @@ cat >> "$RUN_DIR/w1g_run.sh" <<'W1G_RUNNER_EOF'
 #   Usage:
 #     bash w1g_run.sh check
 #     bash w1g_run.sh start-stage1 --confirm-first-author-go
-#     bash w1g_run.sh start-stage2 --confirm-stage1-go --confirm-first-author-go [--stage1-verdict <json>]
+#     bash w1g_run.sh start-stage2 --confirm-stage1-go --confirm-first-author-go --stage1-verdict <json>
 #     bash w1g_run.sh status
 #     bash w1g_run.sh bundle
+#     bash w1g_run.sh bundle-partial
 #     bash w1g_run.sh post-cpu-check <10c_compacted|10c_layer2|12c_compacted|12c_layer2>
 #
 #   Environment variables (all host-agnostic):
@@ -290,7 +291,7 @@ LANE1_ARMS="$LANE1_ARMS"
 LANE2_ARMS="$LANE2_ARMS"
 BENCH="\$CODE_ROOT/scripts/suyoung_3d_am_benchmark.py"
 TOOL="\$CODE_ROOT/scripts/suyoung_3d_wave1g.py"
-mkdir -p "\$OUT_DIR/arm_logs" "\$OUT_DIR/done" "\$OUT_DIR/lanes" "\$OUT_DIR/partial" "\$OUT_DIR/notrun"
+mkdir -p "\$OUT_DIR/arm_logs" "\$OUT_DIR/done" "\$OUT_DIR/failed" "\$OUT_DIR/lanes" "\$OUT_DIR/partial" "\$OUT_DIR/notrun"
 IFS=, read -r -a GPUS <<< "\${CUDA_VISIBLE_DEVICES:-}"
 if [ "\${#GPUS[@]}" -lt "\$GPU_LANES" ]; then
   echo "GATE_FAIL assigned CUDA_VISIBLE_DEVICES count < \$GPU_LANES"
@@ -336,38 +337,142 @@ arm_meta(){
   esac
 }
 
+verify_done_arm(){
+  local a="\$1"
+  "\$PY_VENV" - "\$OUT_DIR" "\$a" <<'W1G_VER_DONE_PY'
+import json, sys
+from pathlib import Path
+out_d, arm = Path(sys.argv[1]), sys.argv[2]
+dp = out_d / "done" / (arm + ".done")
+jp = out_d / (arm + ".json")
+np_p = out_d / (arm + ".npz")
+if not (dp.is_file() and jp.is_file() and np_p.is_file()):
+    sys.exit(1)
+if np_p.stat().st_size <= 0:
+    sys.exit(1)
+meta = {}
+try:
+    for ln in dp.read_text(encoding="utf-8").splitlines():
+        if "=" in ln:
+            k, v = ln.split("=", 1)
+            meta[k.strip()] = v.strip()
+except Exception:
+    sys.exit(1)
+if not (meta.get("arm") == arm):
+    sys.exit(1)
+if meta.get("rc") not in ("0", "1"):
+    sys.exit(1)
+rss_s = meta.get("ru_maxrss_kb", "")
+if (not rss_s.isdigit()) or int(rss_s) <= 0:
+    sys.exit(1)
+try:
+    rec = json.loads(jp.read_text(encoding="utf-8"))
+except Exception:
+    sys.exit(1)
+if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
+    sys.exit(1)
+if rec.get("physics_result", False) is not False:
+    sys.exit(1)
+sys.exit(0)
+W1G_VER_DONE_PY
+}
+
+verify_arm_outputs(){
+  local a="\$1" rc_val="\$2"
+  "\$PY_VENV" - "\$OUT_DIR" "\$a" "\$rc_val" <<'W1G_VER_OUT_PY'
+import hashlib, json, sys
+from pathlib import Path
+out_d, arm, rc_s = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+if rc_s not in ("0", "1"):
+    print("bad_rc_" + rc_s)
+    sys.exit(1)
+jp = out_d / (arm + ".json")
+np_p = out_d / (arm + ".npz")
+if not jp.is_file() or jp.stat().st_size <= 0:
+    print("missing_json")
+    sys.exit(1)
+if not np_p.is_file() or np_p.stat().st_size <= 0:
+    print("missing_npz")
+    sys.exit(1)
+try:
+    raw = jp.read_bytes()
+    rec = json.loads(raw.decode("utf-8"))
+except Exception:
+    print("corrupt_json")
+    sys.exit(1)
+if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
+    print("json_arm_mismatch")
+    sys.exit(1)
+if rec.get("physics_result", False) is not False:
+    print("physics_result_not_false")
+    sys.exit(1)
+print(hashlib.sha256(raw).hexdigest() + " " + str(np_p.stat().st_size))
+sys.exit(0)
+W1G_VER_OUT_PY
+}
+
 run_lane(){
   local k="\$1" dev="\$2" a rc t0 t1
+  local LANE_FAIL=0
   shift 2
   local LLOG="\$OUT_DIR/lanes/lane\$k.log"
-  if [ "\$#" = 0 ]; then return 0; fi
-  # W1G-06: verify assigned GPU device VRAM BEFORE allocation
+  local LRC="\$OUT_DIR/lanes/lane\$k.rc"
+  rm -f "\$LRC"
+  if [ "\$#" = 0 ]; then
+    echo "0" > "\$LRC"
+    return 0
+  fi
+  # W1G-06 + W1GT-05: verify assigned GPU device AND locked-producer row-0 cap BEFORE allocation
   "\$PY_VENV" "\$TOOL" PREFLIGHT_VRAM --cells "\$MAX_CELLS" --device-id "\$dev" --nvidia-smi-csv "\$NVSMI_CSV" > "\$OUT_DIR/vram_lane\$k.json"
   rc=\$?
   if [ "\$rc" = 0 ]; then :; else
     echo "[lane\$k] REFUSED_INSUFFICIENT_VRAM dev=\$dev" >> "\$LLOG"
     for a in "\$@"; do printf 'arm=%s\nreason=REFUSED_INSUFFICIENT_VRAM\n' "\$a" > "\$OUT_DIR/notrun/\$a.notrun"; done
-    return 0
+    echo "2" > "\$LRC"
+    return 2
   fi
   CUDA_VISIBLE_DEVICES="\$dev" "\$PY_VENV" "\$BENCH" U10_UNIT --arch cuda --out "\$OUT_DIR/u10_cuda_lane\$k.json" > "\$OUT_DIR/arm_logs/u10_lane\$k.log" 2>&1
   rc=\$?
   if [ "\$rc" = 0 ]; then :; else
     echo "[lane\$k] U10_FAIL rc=\$rc" >> "\$LLOG"
     for a in "\$@"; do printf 'arm=%s\nreason=U10_FAIL\n' "\$a" > "\$OUT_DIR/notrun/\$a.notrun"; done
-    return 0
+    echo "1" > "\$LRC"
+    return 1
   fi
   for a in "\$@"; do
-    local D="\$OUT_DIR/done/\$a.done" J="\$OUT_DIR/\$a.json" N="\$OUT_DIR/\$a.npz" L="\$OUT_DIR/arm_logs/\$a.log"
-    if [ -e "\$D" ]; then
-      echo "[lane\$k][SKIP-DONE] \$a" >> "\$LLOG"
+    local D="\$OUT_DIR/done/\$a.done" F="\$OUT_DIR/failed/\$a.failed" NR="\$OUT_DIR/notrun/\$a.notrun"
+    local J="\$OUT_DIR/\$a.json" N="\$OUT_DIR/\$a.npz" L="\$OUT_DIR/arm_logs/\$a.log"
+    if verify_done_arm "\$a"; then
+      rm -f "\$F" "\$NR"
+      echo "[lane\$k][SKIP-VERIFIED] \$a" >> "\$LLOG"
       continue
     fi
+    rm -f "\$D" "\$F" "\$NR"
     if [ -e "\$J" ] || [ -e "\$N" ] || [ -e "\$L" ]; then
       local P="\$OUT_DIR/partial/\$a.\$(date +%s)"
       mkdir -p "\$P"
       for f in "\$J" "\$N" "\$L"; do [ -e "\$f" ] && mv -f "\$f" "\$P"/; done
     fi
-    arm_meta "\$a" || continue
+    if arm_meta "\$a"; then :; else
+      printf 'arm=%s\nreason=UNKNOWN_ARM_META\n' "\$a" > "\$F"
+      LANE_FAIL=1
+      continue
+    fi
+    # W1GT-05: fresh per-arm VRAM check (assigned device + locked producer row-0 cap) right before producer init
+    local ARM_NVSMI
+    ARM_NVSMI=\$(nvidia-smi --query-gpu=index,uuid,memory.total,memory.free --format=csv,noheader,nounits 2>&1)
+    if [ "\$?" = 0 ] && [ -n "\$ARM_NVSMI" ]; then
+      "\$PY_VENV" "\$TOOL" PREFLIGHT_VRAM --cells "\$CELLS" --device-id "\$dev" --nvidia-smi-csv "\$ARM_NVSMI" > "\$OUT_DIR/vram_\$a.json"
+      rc=\$?
+    else
+      rc=2
+    fi
+    if [ "\$rc" = 0 ]; then :; else
+      printf 'arm=%s\nlane=%s\nrc=%s\nreason=REFUSED_INSUFFICIENT_VRAM\n' "\$a" "\$k" "\$rc" > "\$F"
+      echo "[lane\$k][FAIL-VRAM] \$a rc=\$rc dev=\$dev" >> "\$LLOG"
+      LANE_FAIL=1
+      continue
+    fi
     t0=\$(date +%s)
     echo "[lane\$k][START] \$a cells=\$CELLS mach=\$MACH seed=\$SEED" >> "\$LLOG"
     local RSS_OUT
@@ -397,9 +502,21 @@ W1G_EXEC_PY
     rc="\${rc:-99}"
     ru_kb="\${ru_kb:-0}"
     t1=\$(date +%s)
-    printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" > "\$D.tmp" && mv -f "\$D.tmp" "\$D"
-    echo "[lane\$k][DONE] \$a rc=\$rc wall_s=\$((t1 - t0)) ru_maxrss_kb=\$ru_kb" >> "\$LLOG"
+    local VER_OUT VER_RC JSHA NPZ_SZ
+    VER_OUT=\$(verify_arm_outputs "\$a" "\$rc")
+    VER_RC=\$?
+    if [ "\$VER_RC" = 0 ]; then
+      read -r JSHA NPZ_SZ <<< "\$VER_OUT"
+      printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\njson_sha256=%s\nnpz_bytes=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" "\$JSHA" "\$NPZ_SZ" > "\$D.tmp" && mv -f "\$D.tmp" "\$D"
+      echo "[lane\$k][DONE] \$a rc=\$rc wall_s=\$((t1 - t0)) ru_maxrss_kb=\$ru_kb" >> "\$LLOG"
+    else
+      printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\nreason=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" "\$VER_OUT" > "\$F.tmp" && mv -f "\$F.tmp" "\$F"
+      echo "[lane\$k][FAIL] \$a rc=\$rc reason=\$VER_OUT wall_s=\$((t1 - t0)) ru_maxrss_kb=\$ru_kb" >> "\$LLOG"
+      LANE_FAIL=1
+    fi
   done
+  echo "\$LANE_FAIL" > "\$LRC"
+  return "\$LANE_FAIL"
 }
 
 run_lane 0 "\${GPUS[0]}" \$LANE0_ARMS &
@@ -408,7 +525,29 @@ if [ "\$GPU_LANES" = "3" ] && [ -n "\$LANE2_ARMS" ]; then
   run_lane 2 "\${GPUS[2]}" \$LANE2_ARMS &
 fi
 wait
-echo "=== WAVE1G_STAGE_DONE stage=\$STAGE_TAG ==="
+
+# W1GT-07: Fail-closed stage completion verification across ALL lanes and ALL stage arms
+STAGE_BAD=0
+for k in 0 1 2; do
+  if [ "\$k" = "2" ] && [ "\$GPU_LANES" = "2" ]; then continue; fi
+  LRC_VAL=\$(cat "\$OUT_DIR/lanes/lane\$k.rc" 2> /dev/null || echo "missing")
+  if [ "\$LRC_VAL" = "0" ]; then :; else
+    echo "LANE_FAILED lane=\$k rc=\$LRC_VAL"
+    STAGE_BAD=\$((STAGE_BAD + 1))
+  fi
+done
+for a in \$LANE0_ARMS \$LANE1_ARMS \$LANE2_ARMS; do
+  if verify_done_arm "\$a"; then :; else
+    echo "ARM_NOT_VERIFIED arm=\$a"
+    STAGE_BAD=\$((STAGE_BAD + 1))
+  fi
+done
+if [ "\$STAGE_BAD" = 0 ]; then
+  echo "=== WAVE1G_STAGE_DONE stage=\$STAGE_TAG ==="
+  exit 0
+fi
+echo "=== WAVE1G_STAGE_FAILED stage=\$STAGE_TAG failures=\$STAGE_BAD ==="
+exit 1
 W1G_SB_EOF
 }
 
@@ -454,14 +593,35 @@ do_start_stage2(){
     echo "STOP start-stage2 requires BOTH --confirm-stage1-go AND --confirm-first-author-go"
     return 2
   fi
-  if [ -n "$S1_VERDICT" ]; then
-    "$PY_VENV" - "$S1_VERDICT" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not GO/GO stage2_eligible"; return 2; }
+  if [ -n "$S1_VERDICT" ]; then :; else
+    echo "STOP start-stage2 requires mandatory --stage1-verdict <path> (W1GT-08)"
+    return 2
+  fi
+  if [ -f "$S1_VERDICT" ]; then :; else
+    echo "STOP stage1 verdict file missing: $S1_VERDICT"
+    return 2
+  fi
+  "$PY_VENV" - "$S1_VERDICT" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not GO/GO stage2_eligible"; return 2; }
 import json, sys
-d = json.loads(open(sys.argv[1], encoding="utf-8").read())
-ok = (d.get("mechanical_verdict") == "GO" and d.get("transport_verdict") == "GO" and d.get("stage2_eligible") is True)
+try:
+    d = json.loads(open(sys.argv[1], encoding="utf-8").read())
+except Exception:
+    sys.exit(2)
+if not isinstance(d, dict):
+    sys.exit(2)
+ok = (
+    d.get("mechanical_verdict") == "GO"
+    and d.get("transport_verdict") == "GO"
+    and d.get("stage2_eligible") is True
+    and d.get("physics_result", False) is False
+    and d.get("stage3_go", False) is False
+    and d.get("three_dimensional_go", False) is False
+    and (not d.get("tech_reasons"))
+    and (not d.get("mech_reasons"))
+    and (not d.get("transport_reasons"))
+)
 sys.exit(0 if ok else 2)
 W1G_S1V_PY
-  fi
   JOBNAME="w1g_s2"
   do_check 10 || return 1
   local SB_PATH="$RUN_DIR/w1g_stage2.sbatch"
@@ -476,16 +636,97 @@ W1G_S1V_PY
   echo "SUBMITTED_STAGE2 job=$JID lanes=$GPU_LANES time=$TIME_LIMIT mem=$MEM_LIMIT"
 }
 
-do_bundle(){
+do_bundle_impl(){
+  local MODE="${1:-complete}"
   if [ -n "$PY_VENV" ] && [ -x "$PY_VENV" ]; then :; else echo "STOP PY_VENV unset"; return 2; fi
   if [ -d "$OUT_DIR" ]; then :; else echo "STOP OUT_DIR missing"; return 2; fi
   local BUNDLE_TGZ="$RUN_DIR/w1g_return_bundle.tgz"
-  # Generate self-excluded POSIX-sorted SHA256SUMS.txt and neutral owner 0:0 tarball via Python
-  "$PY_VENV" - "$OUT_DIR" "$BUNDLE_TGZ" <<'W1G_BND_PY'
-import hashlib, os, sys, tarfile
+  if [ "$MODE" = "partial" ]; then
+    BUNDLE_TGZ="$RUN_DIR/w1g_partial_bundle.tgz"
+  fi
+  # W1GT-07: Verify complete arm set on strict bundle; tag partial_incomplete on bundle-partial; neutral owner 0:0
+  "$PY_VENV" - "$OUT_DIR" "$BUNDLE_TGZ" "$MODE" "$LABEL" <<'W1G_BND_PY'
+import hashlib, json, sys, tarfile
 from pathlib import Path
 out_dir = Path(sys.argv[1])
 tgz_path = Path(sys.argv[2])
+mode = sys.argv[3]
+label = sys.argv[4]
+
+stage1_arms = [
+    "w1g_m3_mu25_v0025_12c_s101",
+    "w1g_m3_mu25_v0025_10c_s202",
+    "w1g_m3_mu25_v0025_12c_s202",
+]
+stage2_arms = [
+    "w1g_m3_mu25_v00125_10c_s101",
+    "w1g_m3_mu25_v0025_10c_shxy",
+    "w1g_m3_mu25_v0025_10c_s303",
+]
+all_arms = stage1_arms + stage2_arms
+
+def _is_verified_arm(arm):
+    dp = out_dir / "done" / (arm + ".done")
+    jp = out_dir / (arm + ".json")
+    if not (dp.is_file() and jp.is_file()):
+        return False
+    meta = {}
+    try:
+        for ln in dp.read_text(encoding="utf-8").splitlines():
+            if "=" in ln:
+                k, v = ln.split("=", 1)
+                meta[k.strip()] = v.strip()
+    except Exception:
+        return False
+    if not (meta.get("arm") == arm):
+        return False
+    if meta.get("rc") not in ("0", "1"):
+        return False
+    rss_s = meta.get("ru_maxrss_kb", "")
+    if (not rss_s.isdigit()) or int(rss_s) <= 0:
+        return False
+    try:
+        rec = json.loads(jp.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
+        return False
+    if rec.get("physics_result", False) is not False:
+        return False
+    return True
+
+verified_arms = [a for a in all_arms if _is_verified_arm(a)]
+failed_dir = out_dir / "failed"
+notrun_dir = out_dir / "notrun"
+failed_files = sorted(p.name for p in failed_dir.glob("*.failed")) if failed_dir.is_dir() else []
+notrun_files = sorted(p.name for p in notrun_dir.glob("*.notrun")) if notrun_dir.is_dir() else []
+s1_ok = all(a in verified_arms for a in stage1_arms)
+s2_ok = all(a in verified_arms for a in stage2_arms)
+complete_stages = []
+if s1_ok:
+    complete_stages.append("stage1")
+if s2_ok:
+    complete_stages.append("stage2")
+
+is_complete = bool(complete_stages) and (len(failed_files) == 0) and (len(notrun_files) == 0)
+if mode == "complete" and (not is_complete):
+    print(f"BUNDLE_REFUSED_INCOMPLETE verified={len(verified_arms)} failed={len(failed_files)} notrun={len(notrun_files)} complete_stages={complete_stages}")
+    sys.exit(2)
+
+manifest = {
+    "bundle_class": "verified_complete" if (mode == "complete" and is_complete) else "partial_incomplete",
+    "label": label,
+    "physics_result": False,
+    "stage3_go": False,
+    "three_dimensional_go": False,
+    "complete_stages": complete_stages,
+    "verified_arms": verified_arms,
+    "failed_files": failed_files,
+    "notrun_files": notrun_files,
+}
+man_p = out_dir / "bundle_manifest.json"
+man_p.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+
 files = sorted(
     [p for p in out_dir.rglob("*") if p.is_file() and p.name not in ("SHA256SUMS.txt",) and p.suffix.lower() not in (".npz", ".tgz")],
     key=lambda p: p.relative_to(out_dir).as_posix(),
@@ -515,13 +756,25 @@ W1G_BND_PY
   if [ "$HRC" = 0 ]; then
     local BSHA
     BSHA=$("$PY_VENV" -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1],"rb").read()).hexdigest())' "$BUNDLE_TGZ")
-    echo "BUNDLED_OK tgz=$BUNDLE_TGZ sha256=$BSHA"
+    if [ "$MODE" = "partial" ]; then
+      echo "BUNDLED_PARTIAL tgz=$BUNDLE_TGZ sha256=$BSHA"
+    else
+      echo "BUNDLED_OK tgz=$BUNDLE_TGZ sha256=$BSHA"
+    fi
     return 0
   fi
   rm -f "$BUNDLE_TGZ"
   echo "$HOUT"
   echo "BUNDLE_REFUSED_HYGIENE"
   return 2
+}
+
+do_bundle(){
+  do_bundle_impl complete
+}
+
+do_bundle_partial(){
+  do_bundle_impl partial
 }
 
 do_post_cpu_check(){
@@ -561,12 +814,13 @@ case "$CMD" in
   start-stage1) do_start_stage1 "$@" ;;
   start-stage2) do_start_stage2 "$@" ;;
   bundle) do_bundle ;;
+  bundle-partial) do_bundle_partial ;;
   post-cpu-check) do_post_cpu_check "$@" ;;
   status) do_status ;;
   *)
-    echo "Usage: bash w1g_run.sh {check|start-stage1|start-stage2|bundle|post-cpu-check|status}"
+    echo "Usage: bash w1g_run.sh {check|start-stage1|start-stage2|bundle|bundle-partial|post-cpu-check|status}"
     exit 1
     ;;
 esac
 W1G_RUNNER_EOF
-if [ "$(md5sum < "$RUN_DIR/w1g_run.sh" | cut -c1-32)" = 7c3461fd95b53bc19855725433a8357e ]; then chmod +x "$RUN_DIR/w1g_run.sh" && RUN_DIR="$RUN_DIR" bash "$RUN_DIR/w1g_run.sh" check; else echo "PASTE_CORRUPTED md5 mismatch — nothing executed"; fi
+if [ "$(md5sum < "$RUN_DIR/w1g_run.sh" | cut -c1-32)" = 8d52772d17c29d3e391a1d54c1a59ac8 ]; then chmod +x "$RUN_DIR/w1g_run.sh" && RUN_DIR="$RUN_DIR" bash "$RUN_DIR/w1g_run.sh" check; else echo "PASTE_CORRUPTED md5 mismatch — nothing executed"; fi
