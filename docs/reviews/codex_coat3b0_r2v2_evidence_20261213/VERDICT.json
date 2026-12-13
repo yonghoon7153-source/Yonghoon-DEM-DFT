@@ -1,0 +1,67 @@
+{
+  "request_id": "COAT3B0-R2V2-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "source_commit": "f7576820aa7cd7500b19a2ac81584aaa5a46b53c",
+  "target_commit": "ca362716cb41ec669bcac38dcb245ab8d8fd597b",
+  "review_tree": "2e3d8eb32d2b893ffd0aee4b8dff2b1223ab88f3",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "176baa28b0b24ced099711681b02b0a710b9b41fc4d90215603df2d21be5478f",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창에서 별도 격리 사본과 독립 산술 및 합성 투영을 사용했다.",
+  "verdict": "HOLD",
+  "verdict_scope": "Part B, Stage 3B-0 r2 v3.1 test-first implementation",
+  "dispositions": {
+    "part_A_seal": "GO_PRESERVED",
+    "official_baseline": "3B0_HOLD",
+    "part_B_implementation": "HOLD",
+    "B-01": "OPEN",
+    "B-02": "CLOSED",
+    "A-01": "CLOSED",
+    "B-03": "CLOSED",
+    "R6": "3/3_IN_TEST_PLAN"
+  },
+  "counts": {
+    "P0": 0,
+    "P1": 1,
+    "P2": 0,
+    "P3": 0
+  },
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "production_authorized": false,
+  "answers": {
+    "V1": "단일점은 해결됐다. 부동소수 극각 비교가 동일 반직선을 두 방향으로 세어 C 판정이 뒤집히고 혼합 탄성 분모가 4배로 바뀐다.",
+    "V2": "동결 헬퍼 7개 원본과 28개 변조 일치. 다섯 시간표의 구형 및 신형 상호 오입력은 산술 모형에서 모두 거부했다.",
+    "V3": "A-01, B-03과 R6 시험 계획 세 건 반영. P_bar_W 표시값은 2.26%로 반올림되지만 표시 정밀도 범위에서 2.25%도 가능하다.",
+    "V4": "11개 봉인 파일과 잠금 자산 무변경. R4 산술 동일, 지정 위생 탐지 0건."
+  },
+  "findings": [
+    {
+      "id": "B-01",
+      "severity": "P1",
+      "blocking": true,
+      "part": "B",
+      "location": "v3.1 §2-3 L92–101, §3-1 L134, §4 L166",
+      "observation": "g=300, (187,103) and (188,104) are on the same positive ray. Float atan2 yields two directions and corrected width 6.92266567098083e-17.",
+      "impact": "Synthetic C changes from fail to pass. Mixed denominator 1e-6 becomes 4e-6.",
+      "remedy": "Group impulses by signed GCD-reduced integer lattice offsets before computing angles. Reject the zero vector. Include non-axial and true-width controls.",
+      "evidence": [
+        "v1.py",
+        "v1.json",
+        "v1_alt.json"
+      ]
+    }
+  ],
+  "not_verified": [
+    "External archive",
+    "Unrounded pilot pressure pair",
+    "Future r2 code, runtime and convergence",
+    "No repeat of previous 94 tests or 12c integration in this document-only round"
+  ],
+  "production_runs": 0,
+  "remote_access": false,
+  "original_repo_modified": false
+}

@@ -1,0 +1,560 @@
+{
+  "scope": "synthetic contacts only",
+  "numpy": "2.5.5",
+  "old_single": [
+    {
+      "grid": 300,
+      "nodes": [
+        [
+          151,
+          119
+        ]
+      ],
+      "J": [
+        2.9994661446705665e-09
+      ],
+      "positive": 1,
+      "angles": [
+        0.018865686021670595
+      ],
+      "angles_hex": [
+        "0x1.35186c1eb311ep-6"
+      ],
+      "raw": 1.5023145987371592e-18,
+      "draft_n": 1,
+      "draft_width": 0.0,
+      "numpy_n": 1,
+      "numpy_width": 0.0,
+      "directions": [
+        [
+          1,
+          53
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0
+    },
+    {
+      "grid": 400,
+      "nodes": [
+        [
+          203,
+          159
+        ]
+      ],
+      "J": [
+        4.371099746636939e-09
+      ],
+      "positive": 1,
+      "angles": [
+        0.04222840211300161
+      ],
+      "angles_hex": [
+        "0x1.59ef60c134ab1p-5"
+      ],
+      "raw": 3.0046291974743185e-18,
+      "draft_n": 1,
+      "draft_width": 0.0,
+      "numpy_n": 1,
+      "numpy_width": 0.0,
+      "directions": [
+        [
+          3,
+          71
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0
+    },
+    {
+      "grid": 600,
+      "nodes": [
+        [
+          302,
+          239
+        ]
+      ],
+      "J": [
+        7.498690185110516e-10
+      ],
+      "positive": 1,
+      "angles": [
+        0.018689412446905477
+      ],
+      "angles_hex": [
+        "0x1.323513cf6b241p-6"
+      ],
+      "raw": 1.5023145987371592e-18,
+      "draft_n": 1,
+      "draft_width": 0.0,
+      "numpy_n": 1,
+      "numpy_width": 0.0,
+      "directions": [
+        [
+          2,
+          107
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0
+    }
+  ],
+  "positive_control": {
+    "grid": 300,
+    "nodes": [
+      [
+        151,
+        119
+      ],
+      [
+        152,
+        119
+      ]
+    ],
+    "J": [
+      1e-08,
+      1e-08
+    ],
+    "positive": 2,
+    "angles": [
+      0.018865686021670595,
+      0.037717952466864456
+    ],
+    "angles_hex": [
+      "0x1.35186c1eb311ep-6",
+      "0x1.34fc478a2709bp-5"
+    ],
+    "raw": 0.005877554997762301,
+    "draft_n": 2,
+    "draft_width": 0.005877554997762302,
+    "numpy_n": 2,
+    "numpy_width": 0.005877554997762302,
+    "directions": [
+      [
+        1,
+        53
+      ],
+      [
+        2,
+        53
+      ]
+    ],
+    "integer_n": 2,
+    "integer_width": 0.005877554997762166
+  },
+  "axial": {
+    "grid": 300,
+    "nodes": [
+      [
+        150,
+        119
+      ],
+      [
+        150,
+        120
+      ]
+    ],
+    "J": [
+      1e-08,
+      1e-08
+    ],
+    "positive": 2,
+    "angles": [
+      0.0,
+      0.0
+    ],
+    "angles_hex": [
+      "0x0.0p+0",
+      "0x0.0p+0"
+    ],
+    "raw": 0.0,
+    "draft_n": 1,
+    "draft_width": 0.0,
+    "numpy_n": 1,
+    "numpy_width": 0.0,
+    "directions": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "integer_n": 1,
+    "integer_width": 0.0
+  },
+  "diagonal": [
+    {
+      "grid": 300,
+      "nodes": [
+        [
+          187,
+          103
+        ],
+        [
+          188,
+          104
+        ]
+      ],
+      "J": [
+        7.071067811865476e-09,
+        7.071067811865475e-09
+      ],
+      "positive": 2,
+      "angles": [
+        0.7853981633974482,
+        0.7853981633974484
+      ],
+      "angles_hex": [
+        "0x1.921fb54442d17p-1",
+        "0x1.921fb54442d19p-1"
+      ],
+      "raw": 6.798699777552592e-17,
+      "draft_n": 2,
+      "draft_width": 6.92266567098083e-17,
+      "numpy_n": 2,
+      "numpy_width": 6.92266567098083e-17,
+      "directions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0,
+      "projection": {
+        "j": [
+          7.071067811865476e-09,
+          7.071067811865475e-09
+        ],
+        "width": 6.798699777552592e-17,
+        "v": [
+          [
+            0.0024999999999999996,
+            -0.002499999999999999
+          ],
+          [
+            0.0025000000000000005,
+            -0.002500000000000001
+          ]
+        ],
+        "mass": [
+          1e-06,
+          1e-06
+        ],
+        "velocity": [
+          0.0,
+          -0.01
+        ],
+        "dt": 0.0002994908655286014,
+        "raw_mins": [
+          7.071067811865475e-09,
+          0.0
+        ]
+      }
+    },
+    {
+      "grid": 400,
+      "nodes": [
+        [
+          250,
+          138
+        ],
+        [
+          251,
+          139
+        ]
+      ],
+      "J": [
+        8.485281374238569e-07,
+        1.535059325039954e-07
+      ],
+      "positive": 2,
+      "angles": [
+        0.7853981633974484,
+        0.7853981633974482
+      ],
+      "angles_hex": [
+        "0x1.921fb54442d19p-1",
+        "0x1.921fb54442d17p-1"
+      ],
+      "raw": 3.76324245468902e-17,
+      "draft_n": 2,
+      "draft_width": 4.986738234425119e-17,
+      "numpy_n": 2,
+      "numpy_width": 4.986738234425119e-17,
+      "directions": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0,
+      "projection": {
+        "j": [
+          8.485281374238569e-07,
+          1.535059325039954e-07
+        ],
+        "width": 3.76324245468902e-17,
+        "v": [
+          [
+            1.9356691380235056e-17,
+            1.9356691380235046e-17
+          ],
+          [
+            -0.49145491417406034,
+            -0.49145491417406034
+          ]
+        ],
+        "mass": [
+          1e-06,
+          1e-06
+        ],
+        "velocity": [
+          -0.6,
+          -0.6
+        ],
+        "dt": 0.0004492362982929021,
+        "raw_mins": [
+          1.535059325039954e-07,
+          0.0
+        ]
+      }
+    },
+    {
+      "grid": 600,
+      "nodes": [
+        [
+          224,
+          208
+        ],
+        [
+          225,
+          207
+        ]
+      ],
+      "J": [
+        7.071067811865476e-09,
+        7.071067811865475e-09
+      ],
+      "positive": 2,
+      "angles": [
+        -0.7853981633974482,
+        -0.7853981633974484
+      ],
+      "angles_hex": [
+        "-0x1.921fb54442d17p-1",
+        "-0x1.921fb54442d19p-1"
+      ],
+      "raw": 6.798699777552592e-17,
+      "draft_n": 2,
+      "draft_width": 6.92266567098083e-17,
+      "numpy_n": 2,
+      "numpy_width": 6.92266567098083e-17,
+      "directions": [
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "integer_n": 1,
+      "integer_width": 0.0,
+      "projection": {
+        "j": [
+          7.071067811865476e-09,
+          7.071067811865475e-09
+        ],
+        "width": 6.798699777552592e-17,
+        "v": [
+          [
+            -0.0024999999999999996,
+            -0.002499999999999999
+          ],
+          [
+            -0.0025000000000000005,
+            -0.002500000000000001
+          ]
+        ],
+        "mass": [
+          1e-06,
+          1e-06
+        ],
+        "velocity": [
+          0.0,
+          -0.01
+        ],
+        "dt": 0.0002994908655286014,
+        "raw_mins": [
+          7.071067811865475e-09,
+          0.0
+        ]
+      }
+    }
+  ],
+  "wrapper_pairs_equal": true,
+  "cases": {
+    "single": {
+      "draft": {
+        "ids": [],
+        "count": 0,
+        "L": 0.0,
+        "U_el": 0,
+        "contact_ok": false,
+        "Lambda_jn": null,
+        "Lambda_theta": null
+      },
+      "integer": {
+        "ids": [],
+        "count": 0,
+        "L": 0.0,
+        "U_el": 0,
+        "contact_ok": false,
+        "Lambda_jn": null,
+        "Lambda_theta": null
+      }
+    },
+    "axial": {
+      "draft": {
+        "ids": [],
+        "count": 0,
+        "L": 0.0,
+        "U_el": 0,
+        "contact_ok": false,
+        "Lambda_jn": null,
+        "Lambda_theta": null
+      },
+      "integer": {
+        "ids": [],
+        "count": 0,
+        "L": 0.0,
+        "U_el": 0,
+        "contact_ok": false,
+        "Lambda_jn": null,
+        "Lambda_theta": null
+      }
+    },
+    "single_and_real": {
+      "draft": {
+        "ids": [
+          1
+        ],
+        "count": 1,
+        "L": 0.005877554997762302,
+        "U_el": 1e-06,
+        "contact_ok": true,
+        "Lambda_jn": 0.04231839598388857,
+        "Lambda_theta": 0.04231839598388857
+      },
+      "integer": {
+        "ids": [
+          1
+        ],
+        "count": 1,
+        "L": 0.005877554997762166,
+        "U_el": 1e-06,
+        "contact_ok": true,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    },
+    "diagonal": {
+      "draft": {
+        "ids": [
+          0
+        ],
+        "count": 1,
+        "L": 6.92266567098083e-17,
+        "U_el": 3e-06,
+        "contact_ok": true,
+        "Lambda_jn": 1.6614397610353993e-16,
+        "Lambda_theta": 0.014106131994629522
+      },
+      "integer": {
+        "ids": [],
+        "count": 0,
+        "L": 0.0,
+        "U_el": 0,
+        "contact_ok": false,
+        "Lambda_jn": null,
+        "Lambda_theta": null
+      }
+    },
+    "diagonal_and_real": {
+      "draft": {
+        "ids": [
+          0,
+          1
+        ],
+        "count": 2,
+        "L": 0.005877554997762371,
+        "U_el": 4e-06,
+        "contact_ok": true,
+        "Lambda_jn": 0.010579598995972269,
+        "Lambda_theta": 0.010579598995972142
+      },
+      "integer": {
+        "ids": [
+          1
+        ],
+        "count": 1,
+        "L": 0.005877554997762166,
+        "U_el": 1e-06,
+        "contact_ok": true,
+        "Lambda_jn": 0.0423183959838876,
+        "Lambda_theta": 0.04231839598388857
+      }
+    }
+  },
+  "limits": [
+    {
+      "ids": [
+        0
+      ],
+      "count": 1,
+      "L": 0.005877554997762302,
+      "U_el": 3e-06,
+      "contact_ok": true,
+      "Lambda_jn": 0.0,
+      "Lambda_theta": 0.0
+    },
+    {
+      "ids": [
+        0
+      ],
+      "count": 1,
+      "L": 0.005877554997762302,
+      "U_el": 0,
+      "contact_ok": true,
+      "Lambda_jn": null,
+      "Lambda_theta": null
+    },
+    {
+      "ids": [],
+      "count": 0,
+      "L": 0.0,
+      "U_el": 0,
+      "contact_ok": false,
+      "Lambda_jn": null,
+      "Lambda_theta": null
+    }
+  ],
+  "equal_pressure_C_only": {
+    "draft": true,
+    "integer": false
+  }
+}
