@@ -35,11 +35,20 @@ DRV=$REPO/tools/wad/gb_theta_uma.py
 BULK_SHA256=9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332   # θ 개정 1 ① 카드 벌크 comp1 V0 (db/structures/comp1_V0_k444.xyz) — 드라이버가 후보 파일의 bulk.sha256 과 맞댄다
 JOBDIR=$HOME/work/ibb_jobs/${SLURM_JOB_NAME:-gbtheta}_${SLURM_JOB_ID:-0}
 T0=$(date +%s)
-# 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9)
+# 금지된 V1 RUN_DIR 거부는 기존 완료 표지 (done.txt · STOPPED.txt) 삭제 및 폴더 진입보다 먼저 실행한다 (Q9 · RUN_DIR == JOBDIR 포함 비파괴)
 if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
-  mkdir -p "$JOBDIR"
-  echo "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 은 건드리지 않는다)" | tee "$JOBDIR/STOPPED.txt"
-  echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
+  _rd_real=$(readlink -m "$RUN_DIR" 2>/dev/null || echo "$RUN_DIR")
+  _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
+  if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then
+    printf '%s\n' "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 및 done.txt · STOPPED.txt 는 건드리지 않는다)" >&2
+    if [ -d "$JOBDIR" ]; then
+      printf '[%s] RC=2 STOP: V1 RUN_DIR 거부 (RUN_DIR=%s · 기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "$RUN_DIR" >> "$JOBDIR/v1_refused_attempts.log" 2>/dev/null || true
+    fi
+  else
+    mkdir -p "$JOBDIR"
+    echo "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 은 건드리지 않는다)" | tee "$JOBDIR/STOPPED.txt"
+    echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
+  fi
   exit 2
 fi
 if [ -n "${RUN_DIR:-}" ]; then

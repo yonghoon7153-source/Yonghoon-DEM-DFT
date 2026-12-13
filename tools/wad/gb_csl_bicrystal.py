@@ -207,12 +207,23 @@ def structure_dict(atoms):
             "sites": [{"species": [{"element": e, "occu": 1}], "abc": [float(x) for x in fr]} for e, fr in zip(atoms.get_chemical_symbols(), f)]}
 
 
+def _json_default(o):
+    """JSON 직렬화 보조 — numpy bool 이 default=float 에서 0.0/1.0 숫자로 바뀌는 함정 (FJ P0-2) 차단."""
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    return float(o)
+
+
 def write_structure(atoms, stem, meta):
     """stem.json (load_structure 꼴 + meta) · stem.xyz · stem.vasp 쌍 → {경로: sha256}."""
     from ase.io import write
     js = {"schema": "gb_csl_structure/v1", "meta": meta, "relaxed_structures": structure_dict(atoms)}
     with open(stem + ".json", "w", encoding="utf-8") as fh:
-        json.dump(js, fh, ensure_ascii=False, indent=1)
+        json.dump(js, fh, ensure_ascii=False, indent=1, default=_json_default)
     a = atoms.copy()
     a.wrap()
     write(stem + ".xyz", a, format="extxyz")
@@ -288,8 +299,8 @@ def csl_check(key, sigma=None, axis=None, angle=None, tol_deg=0.05):
         flags.append(f"Σ {sigma} ≠ 계산 {sg}")
     if not ang_ok:
         flags.append(f"축 {axis} · 각 {angle}° 가 180° 회전의 오정렬 목록에 없다")
-    return {"plane": key, "sigma_card": sigma, "sigma_calc": sg, "angle_ok": ang_ok,
-            "min_disorientation_deg": round(min(th for _, th in found), 3), "ok": not flags, "flags": flags}
+    return {"plane": key, "sigma_card": sigma, "sigma_calc": sg, "angle_ok": bool(ang_ok),
+            "min_disorientation_deg": round(min(th for _, th in found), 3), "ok": bool(not flags), "flags": flags}
 
 
 # ─────────────────────────────── 벌크 ───────────────────────────────
@@ -622,7 +633,7 @@ def grain_ok(syms, pos, u1, u2):
     except SlabError as e:
         flags.append(str(e))
         ps4 = False
-    return {"ok": sto and ps4, "stoich_ok": sto, "ps4_ok": ps4, "n_fu": n, "flags": flags[:4]}
+    return {"ok": bool(sto and ps4), "stoich_ok": bool(sto), "ps4_ok": bool(ps4), "n_fu": n, "flags": flags[:4]}
 
 
 def unwrap_grains(atoms, labels):
@@ -697,7 +708,7 @@ def dipole_open(atoms, labels=None):
     z = (atoms.get_scaled_positions(wrap=False)[:, 2] % 1.0) * c if labels is None else unwrap_grains(atoms, labels)
     A = float(np.linalg.norm(np.cross(atoms.cell.array[0], atoms.cell.array[1])))
     return {"pz_per_A_e_A": float((q * z).sum() / A), "charge": float(q.sum()),
-            "ok": abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX}
+            "ok": bool(abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX)}
 
 
 def overlap_min(atoms, labels):
@@ -800,7 +811,7 @@ def equal_gb(atoms, z1=0.0, z2=None, tol=TOL_EQ, tol_plane=TOL_PLANE, full=False
                     if not (better or hit):
                         continue                                 # 기록을 안 바꾸는 시도는 꼴 · 행렬을 안 적는다 (full 은 시도가 많다)
                     rec = {"op": op_class(W2, wz), "W": W.round(6).tolist(), "tau": np.asarray(tau).round(4).tolist(), "dev_A": round(worst, 4),
-                           "bijective": allbij}
+                           "bijective": bool(allbij)}
                     if better:
                         best = rec
                     if hit:
@@ -821,7 +832,7 @@ def eq4_record(eq):
     b = eq.get("best") or {}
     ok = bool(eq.get("ok"))
     return {"ok": ok, "dev_min_A": eq.get("dev_min_A"), "dev_min_objective": "many_to_one_nearest_neighbor_upper_bound",
-            "op": b.get("op"), "bijective": b.get("bijective"), "n_tried": eq.get("n_tried"),
+            "op": b.get("op"), "bijective": None if b.get("bijective") is None else bool(b.get("bijective")), "n_tried": eq.get("n_tried"),
             "op_ok": eq.get("op") if ok else None, "dev_ok_A": eq.get("dev_A") if ok else None}
 
 
@@ -973,9 +984,9 @@ def enumerate_candidates(bulk_atoms, key, variants=VARIANTS, grain_min=GRAIN_MIN
             g0 = gb_gap_pair(at0, lab)                     # 입계마다 z 틈 (δ 0 · 이동 무관 · 음수 = 그 입계에서 두 알갱이가 z 로 섞인다)
             gx = gb_gap_pair(*assemble(syms, pos, pc["u1"], pc["u2"], nd, v, (0.0, 0.0, 0.0), max(GAPS)))    # δ 최대 (기록)
             rec = {"variant": v, "term": tm["id"], "z0_A": tm["z0"], "h_step_A": tm["h_step_A"], "n_ps4_straddle": tm["n_ps4_straddle"],
-                   "stoich_ok": gk["stoich_ok"], "ps4_ok": gk["ps4_ok"], "dipole_e_per_A": round(dp["pz_per_A_e_A"], 6), "dipole_ok": dp["ok"],
-                   "z_gap_delta0_A": {k: round(g0[k], 6) for k in GBS}, "separable_delta0": {k: g0[k] > SEP_MIN for k in GBS},
-                   "separable_delta_max": {k: gx[k] > SEP_MIN for k in GBS},
+                   "stoich_ok": bool(gk["stoich_ok"]), "ps4_ok": bool(gk["ps4_ok"]), "dipole_e_per_A": round(dp["pz_per_A_e_A"], 6), "dipole_ok": bool(dp["ok"]),
+                   "z_gap_delta0_A": {k: round(g0[k], 6) for k in GBS}, "separable_delta0": {k: bool(g0[k] > SEP_MIN) for k in GBS},
+                   "separable_delta_max": {k: bool(gx[k] > SEP_MIN) for k in GBS},
                    "grain1": {"symbols": syms, "positions": np.round(pos, 6).tolist()},
                    "translations": [], "n_overlap": 0, "n_eq4_fail": 0, "ops": {}}
             if gk["ok"] and dp["ok"]:
@@ -1479,6 +1490,25 @@ def _selftest():
     ck("N17 Q7 다대일 최근접 대응 (bijective=False · dev_min_A ≤ 0.03 Å) → ok=False · bijective=False · dev_min_objective 기록",
        nb_eq["ok"] is False and nb_eq["bijective"] is False and nb_eq["dev_min_A"] is not None and nb_eq["dev_min_A"] <= 0.03
        and nb_eq["dev_min_objective"] == "many_to_one_nearest_neighbor_upper_bound", nb_eq)
+    # ── FJ P0-2: dipole_ok · separable · bijective 등 모든 불리언 필드는 네이티브 Python bool 로 JSON 직렬화 (0.0/1.0 차단)
+    dp_t = dipole_open(read_structure(_xie("010_0.25")))
+    ck("P18 FJ P0-2 dipole_open()['ok'] 가 네이티브 Python bool (numpy.bool_ 아님) · _json_default(np.bool_) 도 bool",
+       type(dp_t["ok"]) is bool and type(_json_default(np.bool_(True))) is bool and _json_default(np.bool_(False)) is False,
+       (type(dp_t["ok"]), type(_json_default(np.bool_(True)))))
+    with tempfile.TemporaryDirectory() as T:
+        b210 = subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "build", "--plane", "210", "--out", T],
+                              capture_output=True, text=True, timeout=180)
+        c210_p = os.path.join(T, "candidates_210.json")
+        c210 = json.load(open(c210_p, encoding="utf-8")) if os.path.isfile(c210_p) else {}
+        bools_ok = (bool(c210.get("sets")) and all(
+            type(s.get("dipole_ok")) is bool and type(s.get("stoich_ok")) is bool and type(s.get("ps4_ok")) is bool
+            and all(type(s["separable_delta0"][k_]) is bool for k_ in GBS)
+            and all(type(s["separable_delta_max"][k_]) is bool for k_ in GBS)
+            and all(type(t["eq4"]["ok"]) is bool and (t["eq4"]["bijective"] is None or type(t["eq4"]["bijective"]) is bool)
+                    for t in s["translations"])
+            for s in c210["sets"]))
+        ck("P18 FJ P0-2 실제 build --plane 210 산출 JSON 의 모든 불리언 칸 (dipole_ok · separable · bijective 등) 이 네이티브 JSON bool",
+           b210.returncode == 0 and bools_ok, (b210.returncode, b210.stderr[-200:]))
     ck("P6 ⑥ 간격 격자 −0.5 … +1.5 (0.25 · 9 점)", GAPS == (-0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5))
     with tempfile.TemporaryDirectory() as T:   # SHA256SUMS 줄 — 실행기가 이 줄로 후보 파일을 대조한다
         for nm, tx in (("candidates_111.json", "a"), ("candidates_100.json", "b"), ("candidates_111.json", "c")):
@@ -1646,7 +1676,7 @@ def counts_run(out_dir, planes=tuple(PLANES), bulk_path=COMP1_BULK, want_sha=COM
                              "note": ("Σ3 (111) 후보 0 — V3 · V3b 를 판정 못 함 → 사용자에게 묻는다 (개정 1 후보_0 · 개정 2 뒤에도 0 · 대체 규칙 없음)" if n111 == 0
                                       else "Σ3 (111) 후보 있음 (개정 2 · ref · ④ 기록만) — 열 수 있는 후보는 입계마다 'open' (만든 그대로 δ 0)")}
     with open(os.path.join(out_dir, "counts.json"), "w", encoding="utf-8") as fh:
-        json.dump(rec, fh, ensure_ascii=False, indent=1, default=float)
+        json.dump(rec, fh, ensure_ascii=False, indent=1, default=_json_default)
     for name, cols, data in (("counts.csv", COUNT_CSV_COLS, rows), ("counts_summary.csv", SUMMARY_CSV_COLS, srows),
                              ("counts_candidates.csv", CAND_CSV_COLS, crows)):
         with open(os.path.join(out_dir, name), "w", encoding="ascii", newline="") as fh:
@@ -1742,7 +1772,7 @@ def main():
                                    progress=lambda v, t, n: print(f"[{time.strftime('%H:%M:%S')}] {a.plane} {v} 끝면 {t} · 후보 {n}", flush=True))
         res.update({"schema": "gb_csl_candidates/v2", **_provenance(binfo), "made_at": time.strftime("%Y-%m-%d %H:%M:%S")})
         p = os.path.join(a.out, f"candidates_{a.plane}.json")
-        json.dump(res, open(p, "w", encoding="utf-8"), ensure_ascii=False, default=float)
+        json.dump(res, open(p, "w", encoding="utf-8"), ensure_ascii=False, default=_json_default)
         _update_sums(a.out, os.path.basename(p), _sha(p))
         for v, cnt in res["counts"].items():
             print(f"{a.plane} {v}: 끝면 {cnt['terms']} · ①③ 통과 끝면 {cnt['pass_stoich_ps4_dipole']} · 후보 (⑤ 통과 · ④ 기록만) {cnt['candidates']} · "
@@ -1788,12 +1818,14 @@ MUTANTS = (
     ("m31 V3 입력 점검에서 P–S 점검 뺌", "        G.ps_bonds_check(m, cart)\n", ""),
     ("m32 rot 도 ③ 없이 후보", "            if gk[\"ok\"] and dp[\"ok\"]:", "            if gk[\"ok\"] and (dp[\"ok\"] or v == \"rot\"):"),
     ("m33 σ̄ 표지 CSV 에서 빠짐", "return SIGMA_BAR_LABEL_ASCII if", "return \"\" if"),
-    ("m34 섞임 기록이 δ 최대 틈", "\"separable_delta0\": {k: g0[k] > SEP_MIN for k in GBS}", "\"separable_delta0\": {k: gx[k] > SEP_MIN for k in GBS}"),
+    ("m34 섞임 기록이 δ 최대 틈", "\"separable_delta0\": {k: bool(g0[k] > SEP_MIN) for k in GBS}", "\"separable_delta0\": {k: bool(gx[k] > SEP_MIN) for k in GBS}"),
     ("m35 V3 점검이 섞인 입계도 엶", "v3_input_check(to_boundary(at, lab, k)[0]) if rec[\"separable_delta0\"][k]", "v3_input_check(to_boundary(at, lab, k)[0]) if True"),
     ("m36 같은 높이 사이도 자름 (tie 0)", "def height_cuts(h, d, tie=H_TIE):", "def height_cuts(h, d, tie=0.0):"),
     ("m37 ④ full 에서 정확한 면 교환 τ 뺌 (시도 없는 후보)", "                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))\n", ""),
     ("m38 Q7 equal_gb ok 에서 1:1 (allbij) 조건 뺌", "worst <= tol and allbij", "worst <= tol"),
     ("m39 Q7 dev_min_A 다대일 최근접 거리 표기 빠짐", '"dev_min_objective": "many_to_one_nearest_neighbor_upper_bound"', '"dev_min_objective": "bijective_upper_bound"'),
+    ("m40 FJ P0-2 dipole_open ok bool 변환 뺌", '"ok": bool(abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX)}', '"ok": abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX}'),
+    ("m41 FJ P0-2 _json_default np.bool_ 을 float 로", '    if isinstance(o, np.bool_):\n        return bool(o)', '    if isinstance(o, np.bool_):\n        return float(o)'),
 )
 
 if __name__ == "__main__":

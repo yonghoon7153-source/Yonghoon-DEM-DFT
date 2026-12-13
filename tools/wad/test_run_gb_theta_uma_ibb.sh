@@ -59,6 +59,7 @@ r18 본 실행 rc 8 뜻 지움	8) why="벌크 거부 (θ 개정 1 ①)";;	8x) wh
 r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (preflight.log)";;	  *) stop 8 "드라이버 preflight 거부 (preflight.log)";;
 r20 Q9 V1 RUN_DIR 거부 전 done.txt 삭제	echo "STOP: V1 은 이어 돌리지 않는다	rm -f "$RUN_DIR/done.txt"; echo "STOP: V1 은 이어 돌리지 않는다
 r21 Q9 원자적 mkdir 잠금 끔	if ! mkdir "$LOCKDIR" 2>/dev/null; then	if false; then
+r22 FJ P2-9 V1 RUN_DIR==JOBDIR 기존 표지 보존 분기 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then	if false; then
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -101,6 +102,12 @@ chk 16 'novals "$R/run.log" "$R/out/progress.txt" "$R/chain.log"'
 KEEP_HOME=1 fresh; h0=$(sha256sum "$R/out/v1_uma_energies.json"); d_v1=$(cat "$R/done.txt"); rc=$(run 102 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
 chk 2 '[ "$rc" = 2 ]'; chk 2 '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2 '[ ! -e "$R/STOPPED.txt" ]'; chk 2 '[ ! -L "$J/gbth_102" ]'
 chk 2 'grep -q "V1 은 이어 돌리지 않는다" "$J/gbth_102/STOPPED.txt"'; chk 2 '[ "$(sha256sum "$R/out/v1_uma_energies.json")" = "$h0" ]'; chk 2 '[ ! -s "$T/py_args.txt" ]'
+# ②b FJ P2-9: 같은 잡 ID (RUN_DIR == JOBDIR) 로 V1 이어 돌리기 거부 시 기존 done.txt · STOPPED.txt 모두 보존 · 별도 시도 로그만 추가
+KEEP_HOME=1 fresh; printf 'previous stop marker\n' > "$R/STOPPED.txt"; s_v1=$(cat "$R/STOPPED.txt")
+rc=$(run 101 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
+chk 2b '[ "$rc" = 2 ]'; chk 2b '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2b '[ "$(cat "$R/STOPPED.txt")" = "$s_v1" ]'
+chk 2b '[ -s "$R/v1_refused_attempts.log" ] && grep -q "V1 RUN_DIR 거부" "$R/v1_refused_attempts.log"'; chk 2b '[ ! -s "$T/py_args.txt" ]'
+rm -f "$R/STOPPED.txt" "$R/v1_refused_attempts.log"
 # ③ V1 입력 sha256 불일치 → RC 3 · 드라이버 안 돎
 fresh; mkv1; echo "! 바뀜" >> "$T/src_v1/03_d00p50.in"; rc=$(run 103 MODE=v1-run SRC="$T/src_v1"); R=$J/gbth_103
 chk 3 '[ "$rc" = 3 ]'; chk 3 'grep -q "sha256 불일치" "$R/STOPPED.txt"'; chk 3 'grep -q "^RC=3 " "$R/done.txt"'; chk 3 '[ ! -s "$T/py_args.txt" ]'

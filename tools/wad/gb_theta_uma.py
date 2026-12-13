@@ -64,7 +64,7 @@ v3b-prepare (개정 1 'V3b_만드는_길' · B R0 · 개정 2 ⑤): 봉인 훑�
 v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 · SHA256SUMS · manifest 꼴 · 시험 봉인을 거부하고 출력마다 R1 (SCF 미수렴 · JOB DONE) ·
   SCF 한 점 ('!' 한 줄 · Final energy · bfgs 없음) · 원자 수를 본 뒤 σ̄ 차 = [E(고른 = 순위 1) − min E(셋)] × 13.6057 / (2A) × 16.0217663 ≤ 0.02 J/m² 면 통과
   (고른 상태가 DFT 최저면 0 · σ̄ 표지 '두 입계 다름 (평균)') · D3 는 게이트 밖 기록만 · 화면 = 통과 / 못 넘음만 · --json = σ̄ 차 · 순서 (에너지 칸 없음) ·
-  R1 에 걸리면 종료 3 — 다시 돌리기는 2 단계 R1 다시 돌리기 경로 (gb_rigid_separation · 에이전트 B 구현) 를 같이 쓴다 (개정 2 A⑧ · θ 쪽에 따로 없음).
+  R1 에 걸리면 종료 3 — V3b (mode=v3b-scf) SCF R1 재시도 미지원 → 중단·사용자 확인 (1저자 보고 · 2 단계 R1 헬퍼는 mode=relax 전용).
   이어 돌리기: 같은 --out 이면 끝난 단일점 (rigid.jsonl) · 이완 (폴더마다 init.json 의 시작 구조 해시 = 새 시작 구조) 을 다시 안 돌린다.
 
 개정 2 (결과 전 · (나)-ⓐ · 원자를 옮기지 않는다 · D-2026-12-09-dem-req03-gb-theta-uma-amend2):
@@ -93,7 +93,7 @@ v3b-judge: 본 런 잡 폴더 (봉인 사본 + NN_v3b_N.out) → 탐침 폴더 �
     D3 · ATM 은 simple-dftd3 가 있을 때만 (없으면 '없음' 으로 적고 W_UMA 만).
   · 벌크 게이트는 sha256 만 본다 — 후보 파일이 그 벌크에서 바르게 만들어졌는지는 gb_csl_bicrystal 이 본다 (여기선 다시 안 짓는다).
   · V3b: 셋 = 개정 2 ⑤ (끝면마다 σ̄ 최저 → 낮은 셋 · 0.001 J/m² 안 같은 끝면은 하나) · Σ3 (111) 후보가 0 이면 V3b 를 못 만든다 ('봉인 끝' 훑기가
-    없다 → 사용자에게) · R1 다시 돌리기 입력은 여기서 안 만든다 — v3b-judge 가 종료 3 으로 멈추고 2 단계 R1 경로 (gb_rigid_separation) 를 가리킨다 ·
+    없다 → 사용자에게) · V3b (mode=v3b-scf) SCF R1 재시도 미지원 — v3b-judge 가 종료 3 으로 멈추고 1저자 확인을 요청한다 ·
     R0 값을 정하지 않는다 (탐침 끝 줄을 옮길 뿐 · 넘으면 장 수를 바꾸는 건 사람) ·
     V3 (2 단계 DFT 이완 · W 비교) 는 gb_rigid_separation 쪽이다 (이 도구는 입계마다 셀 경계에 놓은 구조만 낸다) · DFT 에너지를 화면 · 게이트 표
     어디에도 안 쓴다 (출력 파일에만).
@@ -125,6 +125,25 @@ CARD = "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json"
 V1_SRC_DEFAULT = "db/raw/dem_req03_gb_sep_010_398866"
 STAGE1_MANIFEST_SHA256 = "adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4"
 STAGE1_SUMS_SHA256 = "f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873"
+STAGE1_IN_SHA256 = {
+    "01_d00p00.in": "9f06fe206818a32880b570bfbb50f2c3aea5dc005df01582ecf65ab8dd9a9afc",
+    "02_d00p25.in": "f06afb0baa83828f1faddbf1308f115b8308bad280d3485eb845450d777e981f",
+    "03_d00p50.in": "1f41842bcd877ea76bbad990c52d8b0daa7c87f7f42f306a7f87588d969f0915",
+    "04_d00p75.in": "9e2c84189ab915dd8720b7d4d94c068ad686783dce2caafb9cbe210c84a22319",
+    "05_d01p00.in": "cdfe0c033902140c2251234839ca7b3da86af77146098fa4a693828da41a9bd6",
+    "06_d01p25.in": "21ecf4daee70532049888c591d29cd8d0587d6876ee3ca367236ac2cccb472d4",
+    "07_d01p50.in": "1bc6ed9fb1d0755ba14d611e9ec07acdc4c7cfcb34123582836e605c87f0e4e9",
+    "08_d02p00.in": "3f5b46501e263109c1082060a6adc46d76109bf3ac09ac074d625e5197a328f1",
+    "09_d02p50.in": "d03a3939ae74a50d1ef88916ad1456cf81eda64ec6457395aa06cf05a9d499fa",
+    "10_d03p00.in": "fb47ad74c752a39867608bafa3aa31c15c17266383db067175306e24f2c52fc4",
+    "11_d04p00.in": "e03920ae584557edee2729187b81cb0b96fac65b1d0b4a110d8023733f7daf43",
+    "12_d05p00.in": "a48da9b59fd87edb4d40f4db41e8759e474decdf5fe38a1bf53b8a063ca0d9b2",
+    "13_d06p00.in": "443624fded679747cecffbc67a330b51bace9bee781d7448cf379e575f13ed9d",
+    "14_d08p00.in": "52d325ae15c4966f36b20ab874badf81a4f55308137612940380c4f1b93e3aef",
+    "15_d10p00.in": "aa331a76198affd406873081e82e8744a6de265f143d9bcfc771214162f4f19e",
+    "16_kp_d00p00.in": "578bc44135e18a0b1ac1a47217d4ec2f6a1ff13008cfdfd657c2c4f714f66287",
+    "17_kp_d10p00.in": "fc5ad84c2e45a7c4e20ed531055678dc6b224cf26aa8ff077798507ed14eea7e",
+}
 DFT_CSV_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08_points.csv"
 DFT_RESULT_DEFAULT = "db/properties/dem_req03_gb_separation_010_result_2026_12_08.json"
 SEALED_V1 = "v1_uma_energies.json"
@@ -186,6 +205,17 @@ V3B_R1_NOTE = ("V3b (mode=v3b-scf) SCF R1 재시도 미지원 · 판정 불가 (
 R0_PENDING = ("탐침 전 — θ 개정 1 B R0: V3b 입력이 생기면 run_gb_relax_ibb.sbatch PROBE=1 로 잰 뒤 v3b-prepare --r0_from <탐침 잡 폴더> 로 "
               "새 폴더 (장마다 max(E_pw + 1.7, 실측 최대 + 1.1) GB)")
 R0_PROBE_RE = re.compile(r"^NGPU=([1-4]) PER_CARD_GB=([0-9]+(?:\.[0-9]+)?|none) BASIS=(.+)$")
+AMEND2_COUNTS_DIR = "db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2"
+AMEND2_COUNTS_CSV_SHA256 = "50f897f570a4017d81a873bc8acc3548ac97ac275528d866110eb1e9e6fa20e6"
+AMEND2_COUNTS_CANDIDATES_SHA256 = "b8896e8f11e101685af0f0cf6d55deae86412e5a6a07bd831fe328cac664aa92"
+ALLOWED_STATE_KINDS = frozenset({"이완", "다듬음", "다듬기 전 (기록만)", "두께 탐침 (⑫ · 고르기 밖)"})
+V3B_PSEUDO_SHA256 = {
+    "cl_pbe_v1.4.uspp.F.UPF": "5b1ebdea1e5ba743fba0100806206287e1f7f00460c7e6f19791446beaee0655",
+    "li_pbe_v1.4.uspp.F.UPF": "02cc4b3810e28a43b570277840d9631ca24f634d922928200c047b72c0a86bf5",
+    "P.pbe-n-rrkjus_psl.1.0.0.UPF": "2d112dfec2e2d9b75a971574d9116aa92249988177791659bbcd2ba15f23c20c",
+    "s_pbe_v1.4.uspp.F.UPF": "84ad731864187f416f714e961c3ad2f04dcbf811618e724d277885c18cb470df",
+}
+V3B_RUNTIME_SHA256 = "de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53"
 
 
 class Refuse(Exception):
@@ -223,10 +253,20 @@ def struct_hash(at):
     return hashlib.sha256(json.dumps(d, separators=(",", ":")).encode()).hexdigest()
 
 
+def _json_default(o):
+    if isinstance(o, np.bool_):
+        return bool(o)
+    if isinstance(o, np.integer):
+        return int(o)
+    if isinstance(o, np.floating):
+        return float(o)
+    return float(o)
+
+
 def _dump(path, obj):
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump(obj, fh, ensure_ascii=False, default=float)
+        json.dump(obj, fh, ensure_ascii=False, default=_json_default)
     os.replace(tmp, path)
 
 
@@ -328,40 +368,40 @@ def _validate_single_ckpt(ck_obj, require_exists=False, want_sha=None):
 
 
 def make_calc_bound(kind, device, want_ckpt_sha=None):
-    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로드한 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드). 못 재거나 다중 목록이면 Refuse."""
+    """make_calc (D3 끔) + 카드 문장 + UMA 결박 (실제 로더가 연 단일 체크포인트 파일 1 개 sha256 · 판 · 과제 · 모드).
+    미사용 캐시 디렉터리 추측 금지 — 실제 열린 파일 경로를 입증 못 하거나 다중이면 첫 평가 전 Refuse."""
     calc, info = U.make_calc(kind, device, "none")
     info["d3"] = D3_NOTE
     if kind == "uma":
-        loaded = _loaded_ckpt_path(calc)
-        if loaded:
-            if not os.path.isfile(loaded):
-                raise Refuse(f"실제 로더가 가리킨 UMA 체크포인트 파일이 없다 ({loaded})")
-            actual = _sha(loaded)
-            prev = info.get("checkpoint")
-            if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
-                raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
-            if isinstance(prev, list):
-                for item in prev:
-                    if isinstance(item, dict) and item.get("path") and os.path.realpath(item["path"]) == loaded and item.get("sha256") and item.get("sha256") != actual:
-                        raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
-            single = _validate_single_ckpt(
-                {"path": loaded, "sha256": actual, "MB": round(os.path.getsize(loaded) / 2 ** 20), "source": "loaded_calc"},
-                require_exists=True, want_sha=want_ckpt_sha,
-            )
-        else:
-            ck = info.get("checkpoint")
-            if isinstance(ck, dict):
-                ck = [ck]
-            if not isinstance(ck, list) or not ck:
-                found = []
-                for base in (os.environ.get("HF_HUB_CACHE"), os.path.join(os.environ["HF_HOME"], "hub") if os.environ.get("HF_HOME") else None):
-                    if base:
-                        found += glob.glob(os.path.join(base, "**", "uma-s-1p1.pt"), recursive=True)
-                found = sorted({os.path.realpath(c) for c in found})
-                if not found:
-                    raise Refuse("UMA 체크포인트 파일 (uma-s-1p1.pt) 을 못 찾아 sha256 을 못 잰다 — 카드 §1b 결박 불가 · 시작 안 함")
-                ck = [{"path": c, "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in found]
-            single = _validate_single_ckpt(ck, require_exists=(calc is not None), want_sha=want_ckpt_sha)
+        loaded_list = info.get("loaded_checkpoint_paths")
+        if isinstance(loaded_list, list) and len(loaded_list) > 1:
+            raise Refuse(f"UMA 로더가 여러 체크포인트 파일 ({len(loaded_list)} 개) 을 열었다 — 단일 체크포인트 결박 불가")
+        loaded_calc = _loaded_ckpt_path(calc)
+        raw_loaded_info = info.get("loaded_checkpoint_path")
+        loaded_info = None
+        if raw_loaded_info is not None:
+            if not isinstance(raw_loaded_info, (str, os.PathLike)) or not str(raw_loaded_info):
+                raise Refuse("UMA 로더 loaded_checkpoint_path 기록이 비정상이다 — 결박 불가")
+            loaded_info = os.path.realpath(str(raw_loaded_info))
+        if loaded_calc and loaded_info and loaded_calc != loaded_info:
+            raise Refuse("UMA 계산기 속성 체크포인트 경로와 로더 기록 경로가 서로 다르다 — 결박 불가")
+        loaded = loaded_calc or loaded_info
+        if not loaded:
+            raise Refuse("실제 로더가 연 UMA 체크포인트 파일 경로 (uma-s-1p1.pt) 를 입증할 수 없다 (미사용 캐시 추측 금지) — 카드 §1b 결박 불가 · 첫 평가 전 중단")
+        if not os.path.isfile(loaded):
+            raise Refuse(f"실제 로더가 가리킨 UMA 체크포인트 파일이 없다 ({loaded})")
+        actual = _sha(loaded)
+        prev = info.get("checkpoint")
+        if isinstance(prev, dict) and prev.get("sha256") and prev.get("sha256") != actual:
+            raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
+        if isinstance(prev, list):
+            for item in prev:
+                if isinstance(item, dict) and item.get("path") and os.path.realpath(item["path"]) == loaded and item.get("sha256") and item.get("sha256") != actual:
+                    raise Refuse("UMA 체크포인트 기록 sha256 이 실제 로드된 파일과 다르다")
+        single = _validate_single_ckpt(
+            {"path": loaded, "sha256": actual, "MB": round(os.path.getsize(loaded) / 2 ** 20), "source": "loaded_calc"},
+            require_exists=True, want_sha=want_ckpt_sha,
+        )
         info["checkpoint"] = single
         info["checkpoint_path"] = single["path"]
         info["checkpoint_sha256"] = single["sha256"]
@@ -427,15 +467,14 @@ def _sums(path):
 
 
 def stage1_ref_shas(ref_src=None):
-    """1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in) 의 기대 sha256 사전과 manifest 를 검증·반환."""
+    """1 단계 정본 입력 폴더 (manifest.json · SHA256SUMS · 17 개 .in) 의 기대 sha256 사전과 manifest 를 고정 정본 핀으로 검증·반환."""
     rdir = ref_src or os.path.join(REPO, V1_SRC_DEFAULT)
     mp, sp = os.path.join(rdir, "manifest.json"), os.path.join(rdir, "SHA256SUMS")
     if not (os.path.isfile(mp) and os.path.isfile(sp)):
         raise Refuse(f"1 단계 정본 폴더 ({rdir}) 에 manifest.json · SHA256SUMS 가 없다")
     msha, ssha = _sha(mp), _sha(sp)
-    if os.path.abspath(rdir) == os.path.abspath(os.path.join(REPO, V1_SRC_DEFAULT)):
-        if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:
-            raise Refuse("1 단계 정본 manifest.json · SHA256SUMS 해시가 고정 정본과 다르다")
+    if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:
+        raise Refuse("1 단계 정본 manifest.json · SHA256SUMS 해시가 고정 정본과 다르다 (경로 무관 정본 핀 강제)")
     man = json.load(open(mp, encoding="utf-8"))
     pts = man.get("points") or []
     main = [p for p in pts if p.get("kind") == "main"]
@@ -444,13 +483,13 @@ def stage1_ref_shas(ref_src=None):
         raise Refuse("1 단계 정본 manifest 점 수가 15 + 2 = 17 이 아니다")
     sums = _sums(sp)
     want_names = {p["tag"] + ".in" for p in pts}
-    if set(sums) != want_names:
-        raise Refuse("1 단계 정본 SHA256SUMS 목록이 manifest 17 개 .in 과 일치하지 않는다")
+    if set(sums) != want_names or sums != STAGE1_IN_SHA256:
+        raise Refuse("1 단계 정본 SHA256SUMS 목록/해시가 고정 정본 17 개 .in 과 일치하지 않는다")
     for nm in sorted(want_names):
         fp = os.path.join(rdir, nm)
-        if not os.path.isfile(fp) or _sha(fp) != sums[nm]:
-            raise Refuse(f"1 단계 정본 입력 {nm} 이 정본 SHA256SUMS 와 불일치")
-    return {"SHA256SUMS": ssha, "manifest.json": msha, **{p["tag"] + ".in": sums[p["tag"] + ".in"] for p in pts}}, man
+        if not os.path.isfile(fp) or _sha(fp) != STAGE1_IN_SHA256[nm]:
+            raise Refuse(f"1 단계 정본 입력 {nm} 이 고정 정본 SHA-256 과 불일치")
+    return {"SHA256SUMS": ssha, "manifest.json": msha, **{p["tag"] + ".in": STAGE1_IN_SHA256[p["tag"] + ".in"] for p in pts}}, man
 
 
 def v1_load(src, ref_src=None):
@@ -580,6 +619,8 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
         if not isinstance(ck, dict):
             raise Refuse("V1 봉인 calc.checkpoint 가 단일 파일 기록 (dict) 이 아니다 — 모호한 다중 목록 · 누락 거부")
         ck_ok = _validate_single_ckpt(ck, require_exists=False)
+        if ck_ok.get("source") != "loaded_calc":
+            raise Refuse(f"V1 봉인 calc.checkpoint.source = {ck_ok.get('source')!r} ≠ 'loaded_calc' — 실제 로드 출처 미입증 체크포인트 거부")
         if calc_rec.get("checkpoint_sha256") is not None and calc_rec.get("checkpoint_sha256") != ck_ok["sha256"]:
             raise Refuse("V1 봉인 calc.checkpoint_sha256 이 calc.checkpoint.sha256 과 다르다")
         for k_, want_ in (("model", "uma-s-1p1"), ("task", "omat"), ("inference_settings", "default")):
@@ -598,6 +639,10 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
     ref_main_tags = [p["tag"] for p in ref_man["points"] if p.get("kind") == "main"]
     if [p.get("tag") for p in pts] != ref_main_tags:
         raise Refuse("V1 봉인 점 꼬리표 (tag) 가 1 단계 정본 manifest 주 점 15 개와 다르다")
+    for p in pts:
+        want_in = ref_shas.get(p["tag"] + ".in")
+        if p.get("in_sha256") != want_in:
+            raise Refuse(f"V1 봉인 점 {p.get('tag')} 의 in_sha256 ({str(p.get('in_sha256'))[:16]}) ≠ 1 단계 정본 ({str(want_in)[:16]})")
     res = json.load(open(dft_result, encoding="utf-8"))
     g3 = _find_g3(res)
     if g3 is None:
@@ -923,6 +968,7 @@ NEED = ("plane", "u1", "u2", "d_A", "area_A2", "n_layers", "nd_A", "gaps_A", "se
 
 
 _COMP1_REF_CACHE = {}
+_CANON_CANDS_CACHE = {}
 
 
 def _ref_plane_from_comp1(plane):
@@ -935,6 +981,39 @@ def _ref_plane_from_comp1(plane):
         n = B.n_layers_for(pc["d"])
         _COMP1_REF_CACHE[plane] = (pc, ob, n)
     return _COMP1_REF_CACHE[plane]
+
+
+def _ref_plane_canonical_cands(plane):
+    """구조 전용 정본 (counts.csv · counts_candidates.csv · 고정 SHA-256 핀) 에서 등록 면의 기준 끝면·후보 ID·이동 집합을 읽는다."""
+    if plane not in _CANON_CANDS_CACHE:
+        cdir = os.path.join(REPO, AMEND2_COUNTS_DIR)
+        cp = os.path.join(cdir, "counts.csv")
+        ccp = os.path.join(cdir, "counts_candidates.csv")
+        if not (os.path.isfile(cp) and os.path.isfile(ccp)):
+            raise Refuse(f"구조 전용 정본 CSV ({AMEND2_COUNTS_DIR}) 가 없다 — 등록 면 후보 완전성 검증 불가")
+        if _sha(cp) != AMEND2_COUNTS_CSV_SHA256 or _sha(ccp) != AMEND2_COUNTS_CANDIDATES_SHA256:
+            raise Refuse("구조 전용 정본 CSV (counts.csv · counts_candidates.csv) SHA-256 이 고정 정본과 다르다")
+        ref_terms, ref_cands = {}, {}
+        for row in csv.DictReader(open(cp, encoding="utf-8")):
+            if row.get("plane") == plane and row.get("variant") in B.REPORT_VARIANTS:
+                ref_terms[int(row["term"])] = (
+                    float(row["z0_A"]),
+                    bool(int(row["sep_gb1_mid_delta0"])),
+                    bool(int(row["sep_gb2_edge_delta0"])),
+                )
+        for row in csv.DictReader(open(ccp, encoding="utf-8")):
+            if row.get("plane") == plane:
+                key_ = (row["variant"], int(row["term"]), int(row["i"]), int(row["j"]))
+                ref_cands[key_] = (
+                    float(row["t_x_A"]),
+                    float(row["t_y_A"]),
+                    bool(int(row["sep_gb1_mid_delta0"])),
+                    bool(int(row["sep_gb2_edge_delta0"])),
+                )
+        pc_ref, _, _ = _ref_plane_from_comp1(plane)
+        n1, n2, _ = B.t_grid(pc_ref["u1"], pc_ref["u2"])
+        _CANON_CANDS_CACHE[plane] = (ref_terms, ref_cands, [int(n1), int(n2)])
+    return _CANON_CANDS_CACHE[plane]
 
 
 def load_candidates(path, want_sha=None):
@@ -993,7 +1072,17 @@ def load_candidates(path, want_sha=None):
         raise Refuse(f"후보 파일 n_atoms ({C.get('n_atoms')}) ≠ 2 × n_layers × len(oriented_bulk) ({2 * C['n_layers'] * n_ob})")
     ob_syms = ob.get_chemical_symbols()
     ob_comp = {e: ob_syms.count(e) for e in sorted(set(ob_syms))}
+    seen_vt = set()
     for si, r in enumerate(C["sets"]):
+        v_ = r.get("variant")
+        if v_ not in B.VARIANTS:
+            raise Refuse(f"후보 파일 묶음 {si}: 허용되지 않은 꼴 variant={v_!r}")
+        tm_ = r.get("term")
+        if isinstance(tm_, bool) or not isinstance(tm_, int):
+            raise Refuse(f"후보 파일 묶음 {si}: term={tm_!r} 이 정수가 아니다")
+        if (v_, tm_) in seen_vt:
+            raise Refuse(f"후보 파일 묶음 {si}: 중복 (variant={v_}, term={tm_})")
+        seen_vt.add((v_, tm_))
         g_syms = (r.get("grain1") or {}).get("symbols") or []
         g_comp = {e: g_syms.count(e) for e in sorted(set(g_syms))}
         want_comp = {e: cnt_ * C["n_layers"] for e, cnt_ in ob_comp.items()}
@@ -1001,6 +1090,34 @@ def load_candidates(path, want_sha=None):
             raise Refuse(f"후보 파일 묶음 {si}: 알갱이 1 조성 ({g_comp}) ≠ oriented_bulk × n_layers ({want_comp})")
         if not grain_consistent(C, si):
             raise Refuse(f"후보 파일 묶음 {si}: 알갱이 1 이 oriented_bulk 재구성 (make_grain) 과 불일치")
+        # FJ P1-6: 최초 분리 표지 (separable_delta0 · separable_delta_max) 를 기하에서 직접 재검증
+        g_pos = np.asarray(r["grain1"]["positions"], float)
+        at0_, lab0_ = B.assemble(g_syms, g_pos, u1, u2, float(C["nd_A"]), v_, (0.0, 0.0, 0.0), 0.0)
+        g0_ = B.gb_gap_pair(at0_, lab0_)
+        want_sep0 = {k_: bool(g0_[k_] > B.SEP_MIN) for k_ in B.GBS}
+        if r["separable_delta0"] != want_sep0:
+            raise Refuse(f"후보 파일 묶음 {si}: separable_delta0 ({r['separable_delta0']}) ≠ 기하 재검증 ({want_sep0}) — 분리 표지 위조/불일치 거부")
+        if "separable_delta_max" in r:
+            atx_, labx_ = B.assemble(g_syms, g_pos, u1, u2, float(C["nd_A"]), v_, (0.0, 0.0, 0.0), max(GAPS))
+            gx_ = B.gb_gap_pair(atx_, labx_)
+            want_sepx = {k_: bool(gx_[k_] > B.SEP_MIN) for k_ in B.GBS}
+            if r["separable_delta_max"] != want_sepx:
+                raise Refuse(f"후보 파일 묶음 {si}: separable_delta_max ({r['separable_delta_max']}) ≠ 기하 재검증 ({want_sepx}) — 분리 표지 위조/불일치 거부")
+        trs = r.get("translations")
+        if not isinstance(trs, list):
+            raise Refuse(f"후보 파일 묶음 {si}: translations 가 목록이 아니다")
+        for ti, tr in enumerate(trs):
+            if not isinstance(tr, dict):
+                raise Refuse(f"후보 파일 묶음 {si} 이동 {ti}: 항목이 dict 가 아니다")
+            ii, jj = tr.get("i"), tr.get("j")
+            if isinstance(ii, bool) or not isinstance(ii, int) or isinstance(jj, bool) or not isinstance(jj, int):
+                raise Refuse(f"후보 파일 묶음 {si} 이동 {ti}: i/j 격자 지수가 정수가 아니다")
+            tv = tr.get("t_A")
+            if (not isinstance(tv, (list, tuple)) or len(tv) != 3
+                    or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(float(x)) for x in tv)):
+                raise Refuse(f"후보 파일 묶음 {si} 이동 {ti}: t_A 가 유한한 3 벡터가 아니다")
+            if abs(float(tv[2])) > 1e-6:
+                raise Refuse(f"후보 파일 묶음 {si} 이동 {ti}: 면외 이동 성분 t_z={tv[2]} ≠ 0 — 면내 이동만 허용")
     if plane in B.PLANES and (C.get("bulk") or {}).get("sha256") == B.COMP1_SHA256:
         pc_ref, ob_ref, n_ref = _ref_plane_from_comp1(plane)
         if abs(float(C["area_A2"]) - pc_ref["area"]) > AREA_TOL or abs(float(C["d_A"]) - pc_ref["d"]) > 1e-4:
@@ -1011,6 +1128,41 @@ def load_candidates(path, want_sha=None):
             raise Refuse(f"후보 파일 면 {plane} 의 n_layers ({C['n_layers']}) ≠ comp1 기준 ({n_ref})")
         if ob_syms != ob_ref.get_chemical_symbols() or np.abs(ob.positions - ob_ref.positions).max() > 1e-4:
             raise Refuse(f"후보 파일 면 {plane} 의 oriented_bulk 원소/좌표가 봉인 벌크 comp1 V0 기준과 다르다")
+        # FJ P1-6: 등록 면의 후보 ID · 끝면 · 이동 집합을 구조 전용 정본 (counts.csv · counts_candidates.csv) 과 완전 대조
+        ref_terms, ref_cands, ref_tgrid = _ref_plane_canonical_cands(plane)
+        if C.get("t_grid") != ref_tgrid:
+            raise Refuse(f"후보 파일 면 {plane} 의 t_grid ({C.get('t_grid')}) ≠ 구조 정본 ({ref_tgrid})")
+        ref_sets = {r["term"]: r for r in C["sets"] if r["variant"] in B.REPORT_VARIANTS}
+        if set(ref_sets) != set(ref_terms):
+            raise Refuse(f"후보 파일 면 {plane} 의 ref 끝면 집합 ({sorted(ref_sets)}) ≠ 구조 정본 ({sorted(ref_terms)}) — 후보 누락/변조 거부")
+        n1, n2 = ref_tgrid
+        got_cands = {}
+        for tm_id, (rz0, rsep1, rsep2) in ref_terms.items():
+            r = ref_sets[tm_id]
+            if abs(float(r.get("z0_A", -1e9)) - rz0) > 1e-4:
+                raise Refuse(f"후보 파일 면 {plane} 끝면 {tm_id}: z0_A ({r.get('z0_A')}) ≠ 정본 ({rz0})")
+            if r["separable_delta0"] != {B.GB_MID: rsep1, B.GB_EDGE: rsep2}:
+                raise Refuse(f"후보 파일 면 {plane} 끝면 {tm_id}: separable_delta0 ≠ 구조 정본")
+            for tr in r["translations"]:
+                ii, jj, tv = tr["i"], tr["j"], np.asarray(tr["t_A"], float)
+                if not (0 <= ii < n1 and 0 <= jj < n2):
+                    raise Refuse(f"후보 파일 면 {plane} 끝면 {tm_id}: 격자 지수 ({ii}, {jj}) 범위 밖 ({n1}×{n2})")
+                exp_t = (ii / n1) * u1 + (jj / n2) * u2
+                if np.abs(tv - exp_t).max() > 1e-4:
+                    raise Refuse(f"후보 파일 면 {plane} 끝면 {tm_id} ({ii},{jj}): 이동 벡터 t_A ≠ 격자 이동 벡터")
+                ckey = (r["variant"], tm_id, ii, jj)
+                if ckey in got_cands:
+                    raise Refuse(f"후보 파일 면 {plane}: 중복 후보 {ckey}")
+                got_cands[ckey] = (float(tv[0]), float(tv[1]))
+        if set(got_cands) != set(ref_cands):
+            miss_c = sorted(set(ref_cands) - set(got_cands))
+            extra_c = sorted(set(got_cands) - set(ref_cands))
+            raise Refuse(f"후보 파일 면 {plane}: 후보 집합 ({len(got_cands)}) ≠ 구조 정본 ({len(ref_cands)}) "
+                         f"(누락 {len(miss_c)} {miss_c[:3]} · 추가 {len(extra_c)} {extra_c[:3]}) — 후보 누락/변조 거부")
+        for ckey, (tx, ty) in got_cands.items():
+            rtx, rty, _, _ = ref_cands[ckey]
+            if abs(tx - rtx) > 1e-4 or abs(ty - rty) > 1e-4:
+                raise Refuse(f"후보 파일 면 {plane} 후보 {ckey}: 이동 벡터 ({tx}, {ty}) ≠ 정본 ({rtx}, {rty})")
     return C, h
 
 
@@ -1096,7 +1248,7 @@ def _exec_fingerprint(csha, plane, calc_info, calc=None):
         "candidates_sha256": csha, "plane": plane, "card": CARD, "amendment": B.AMEND2, "sweep_schema": SWEEP_SCHEMA,
         "driver_sha256": _sha(os.path.abspath(__file__)),
         "calc_fingerprint": _calc_fingerprint(calc) if calc is not None else None,
-        "calc": {k: (calc_info or {}).get(k) for k in ("calc", "model", "task", "inference_settings", "lj", "emt")},
+        "calc": {k: (calc_info or {}).get(k) for k in ("calc", "model", "task", "inference_settings", "lj", "emt", "fairchem.core", "torch", "cuda", "device")},
         "checkpoint_sha256": ck_sha,
         "settings": {"fmax_eV_A": FMAX, "steps": STEPS, "optimizer": OPT, "gaps_A": list(GAPS), "top_k": TOP_K,
                      "c_scan_A": list(C_SCAN), "n_refine": N_REFINE, "sigma_near_J_m2": SIGMA_NEAR,
@@ -1106,8 +1258,8 @@ def _exec_fingerprint(csha, plane, calc_info, calc=None):
 
 
 def relax_job(at, calc, d, job, meta, quiet=False, count=None, exec_fp=None):
-    """relax_masked (이온만 · 셀 고정 · FIRE 0.02 · 3,000) — 같은 시작 구조 · 같은 실행 지문 (계산기 · 설정 · 드라이버) 일 때만 재사용.
-    계산기/설정이 바뀐 오래된 캐시는 즉시 Refuse (0 회 평가 캐시 반환 차단). 반환 (raw, 끝 구조)."""
+    """relax_masked (이온만 · 셀 고정 · FIRE 0.02 · 3,000) — 같은 작업명 · 시작 구조 · 실행/계산기 지문 · 출력 해시 결속일 때만 재사용.
+    계산기/설정이 바뀌거나 외부 이완 결과 쌍 (raw_result.json · relaxed.extxyz) 이 들어온 캐시는 즉시 Refuse. 반환 (raw, 끝 구조)."""
     os.makedirs(d, exist_ok=True)
     h = struct_hash(at)
     cfp = _calc_fingerprint(calc)
@@ -1120,20 +1272,39 @@ def relax_job(at, calc, d, job, meta, quiet=False, count=None, exec_fp=None):
             raise Refuse(f"손상된 캐시 메타 ({ip}) — 부분 캐시 재사용 거부") from e
         if not isinstance(I, dict) or I.get("calc_fingerprint") != cfp or I.get("exec_fingerprint") != efp:
             raise Refuse(f"캐시 폴더 ({d}) 의 실행 지문 (계산기 · 체크포인트 · 설정 · 드라이버) 이 다르다 — 오래된 캐시 재사용 거부")
-        if all(os.path.exists(x) for x in (rp, xp)):
-            try:
-                R = json.load(open(rp, encoding="utf-8"))
-                if I.get("init_sha256") == h and R.get("relaxed_sha256") == _sha(xp):
+        if I.get("init_sha256") == h:
+            if I.get("job") != job:
+                raise Refuse(f"캐시 폴더 ({d}) 의 작업명 ({I.get('job')!r}) ≠ 현재 작업 ({job!r}) — 외부 이완 캐시 재사용 거부")
+            if all(os.path.exists(x) for x in (rp, xp)):
+                try:
+                    R = json.load(open(rp, encoding="utf-8"))
+                except (OSError, ValueError) as e:
+                    raise Refuse(f"손상된 이완 결과 캐시 ({rp}) — 재사용 거부") from e
+                if (not isinstance(R, dict) or R.get("job") != job or R.get("init_structure_sha256") != h
+                        or R.get("calc_fingerprint") != cfp or R.get("exec_fingerprint") != efp):
+                    raise Refuse(f"캐시 폴더 ({d}) 의 raw_result.json 이 작업명 · 시작 구조 · 실행 지문과 불일치 — 외부 이완 결과 재사용 거부")
+                if I.get("raw_result_sha256") is not None and I.get("raw_result_sha256") != _sha(rp):
+                    raise Refuse(f"캐시 폴더 ({d}) 의 raw_result.json 해시가 init.json 기록과 불일치 — 외부/변조 결과 재사용 거부")
+                x_sha = _sha(xp)
+                if R.get("relaxed_sha256") == x_sha and R.get("relaxed_extxyz_sha256") == x_sha:
+                    if I.get("relaxed_extxyz_sha256") != x_sha:
+                        raise Refuse(f"캐시 폴더 ({d}) 의 relaxed.extxyz 해시가 init.json 기록과 불일치 — 외부 이완 좌표 재사용 거부")
                     if count is not None:
                         count["이어"] += 1
                     return R, _read_relaxed(xp, at)
-            except (OSError, ValueError):
-                pass
     for x in (rp, xp):
         if os.path.exists(x):
             os.remove(x)
-    _dump(ip, {"init_sha256": h, "calc_fingerprint": cfp, "exec_fingerprint": efp, "job": job, "n_atoms": len(at), "meta": meta})
+    _dump(ip, {"init_sha256": h, "init_structure_sha256": h, "calc_fingerprint": cfp, "exec_fingerprint": efp,
+               "job": job, "n_atoms": len(at), "meta": meta})
     raw, _ = U.relax_masked(at, [], [], calc, d, job_id=job, fmax=FMAX, steps=STEPS, optimizer=OPT, progress_s=60.0, quiet=quiet)
+    r_sha = _sha(xp)
+    raw = {**raw, "job": job, "init_structure_sha256": h, "calc_fingerprint": cfp, "exec_fingerprint": efp,
+           "relaxed_sha256": r_sha, "relaxed_extxyz_sha256": r_sha}
+    _dump(rp, raw)
+    _dump(ip, {"init_sha256": h, "init_structure_sha256": h, "calc_fingerprint": cfp, "exec_fingerprint": efp,
+               "job": job, "n_atoms": len(at), "meta": meta,
+               "relaxed_extxyz_sha256": r_sha, "raw_result_sha256": _sha(rp)})
     if count is not None:
         count["새로"] += 1
     return raw, _read_relaxed(xp, at)
@@ -1230,8 +1401,11 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
     if not quiet:
         print(f"[{_ts()}] 훑기 {plane} 시작 · 후보 {len(cands)} · 묶음 {len({c['group'] for c in cands})} · 강체 단일점 ≤ {n_sp}", flush=True)
 
-    # ⑥ 강체 단일점 (이어 돌리기: rigid.jsonl — 잘림/손상 시 즉시 거부)
+    # ⑥ 강체 단일점 (이어 돌리기: rigid.jsonl — 행별 실행/계산기 지문 · 허용 격자/후보 · 고유 키 필수 · 잘림/손상 시 즉시 거부)
     prog.stage("s6", "진행")
+    cfp = _calc_fingerprint(calc)
+    allowed_cids = {c["cid"] for c in cands}
+    allowed_gaps = {round(float(d_), 6): float(d_) for d_ in GAPS}
     done = {}
     if os.path.exists(rp):
         raw_rp = open(rp, "rb").read()
@@ -1244,25 +1418,49 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
                 r = json.loads(ln)
             except ValueError as e:
                 raise Refuse(f"rigid.jsonl {lno} 번째 줄이 잘렸거나 손상된 JSON — 손상된 부분 캐시 재사용 거부") from e
-            if not isinstance(r, dict) or "cid" not in r or "delta_A" not in r or ("skip" not in r and not (isinstance(r.get("E_eV"), (int, float)) and math.isfinite(r["E_eV"]))):
+            if not isinstance(r, dict):
                 raise Refuse(f"rigid.jsonl {lno} 번째 줄 형식이 손상됨 — 손상된 부분 캐시 재사용 거부")
-            if r.get("exec_fingerprint") is not None and r.get("exec_fingerprint") != fp:
-                raise Refuse(f"rigid.jsonl {lno} 번째 줄의 실행 지문이 현재 실행과 다르다 — 재사용 거부")
-            done[(r["cid"], r["delta_A"])] = r
+            cid_ = r.get("cid")
+            da_ = r.get("delta_A")
+            if not isinstance(cid_, str) or cid_ not in allowed_cids:
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄에 허용되지 않은 후보 cid ({cid_!r}) — 재사용 거부")
+            if isinstance(da_, bool) or not isinstance(da_, (int, float)) or not math.isfinite(float(da_)):
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄 delta_A 숫자 형식이 손상됨 — 재사용 거부")
+            d_round = round(float(da_), 6)
+            if d_round not in allowed_gaps:
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄에 허용되지 않은 간격 격자 delta_A ({da_!r}) — 재사용 거부")
+            d_key = allowed_gaps.get(d_round, d_round)
+            if r.get("exec_fingerprint") != fp:
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄의 실행 지문이 누락되었거나 현재 실행과 다르다 — 재사용 거부")
+            if r.get("calc_fingerprint") != cfp:
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄의 계산기 지문이 누락되었거나 현재 계산기와 다르다 — 재사용 거부")
+            has_skip = "skip" in r
+            if has_skip:
+                if not isinstance(r.get("skip"), str) or not r["skip"].strip() or "E_eV" in r:
+                    raise Refuse(f"rigid.jsonl {lno} 번째 줄 skip 형식이 손상됨 — 재사용 거부")
+            else:
+                ev_ = r.get("E_eV")
+                if isinstance(ev_, bool) or not isinstance(ev_, (int, float)) or not math.isfinite(float(ev_)):
+                    raise Refuse(f"rigid.jsonl {lno} 번째 줄 에너지 값이 손상됨 — 재사용 거부")
+            k_pair = (cid_, d_key)
+            if k_pair in done:
+                raise Refuse(f"rigid.jsonl {lno} 번째 줄에 중복 (cid, delta_A) 키 {k_pair} — 재사용 거부")
+            done[k_pair] = r
     with open(rp, "a", encoding="utf-8") as fh:
         for k, c in enumerate(cands):
             todo = []
             for d in GAPS:
-                if (c["cid"], d) in done:
+                if (c["cid"], float(d)) in done:
                     continue
                 at, lab = build(C, c, d)
                 ov = B.overlap_min(at, lab)
                 if ov < B.OVERLAP_MIN:
-                    r = {"cid": c["cid"], "delta_A": d, "skip": "겹침 (다른 알갱이 쌍 < 1.5 Å)", "overlap_min_A": round(ov, 3)}
-                    done[(c["cid"], d)] = r
+                    r = {"cid": c["cid"], "delta_A": float(d), "skip": "겹침 (다른 알갱이 쌍 < 1.5 Å)", "overlap_min_A": round(ov, 3),
+                         "exec_fingerprint": fp, "calc_fingerprint": cfp}
+                    done[(c["cid"], float(d))] = r
                     fh.write(json.dumps(r, ensure_ascii=False) + "\n")
                 else:
-                    todo.append((d, at))
+                    todo.append((float(d), at))
             if todo:
                 prog.set(current=c["cid"], current_dir="s6")
                 rows = U.single_points([a for _, a in todo], calc, os.path.join(out, "s6"), job_id=c["cid"], quiet=True)
@@ -1270,8 +1468,8 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
                     if not math.isfinite(r["E_eV"]):
                         prog.stage("s6", "멈춤")
                         raise SlabError(f"⑥ {c['cid']} δ {d}: 유한하지 않은 에너지")
-                    rr = {"cid": c["cid"], "delta_A": d, "E_eV": r["E_eV"]}
-                    done[(c["cid"], d)] = rr
+                    rr = {"cid": c["cid"], "delta_A": float(d), "E_eV": float(r["E_eV"]), "exec_fingerprint": fp, "calc_fingerprint": cfp}
+                    done[(c["cid"], float(d))] = rr
                     fh.write(json.dumps(rr) + "\n")
                 fh.flush()
             nskip = sum(1 for r in done.values() if "skip" in r)
@@ -1613,10 +1811,18 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
         at_exp = _Atoms([e_ for e_, _ in sites_], scaled_positions=[f_ for _, f_ in sites_], cell=m_, pbc=True)
         return _v3_check(at_exp)
 
+    def _clear_main_handoff(nk_):
+        for suf_ in ("bound", "open"):
+            for ext_ in (".json", ".xyz", ".vasp"):
+                stale_f = os.path.join(sd, f"{plane}_W{nk_}_main_{suf_}{ext_}")
+                if os.path.exists(stale_f):
+                    os.remove(stale_f)
+
     v3_inputs = {}
     for k in B.GBS:          # 입계마다 V3 입력 (개정 2 ③) — 그 입계를 셀 경계에 놓은 대표 상태 (W① = c/2 옮긴 사본 · W② = 셀 그대로)
         nk, rep = GB_NUM[k], po[k]["sid"]
         if rep is None:
+            _clear_main_handoff(nk)
             v3_inputs[k] = {"status": OPEN_NO, "ready": False, "file": None, "why": W[k]["why"],
                             **({"v3_state": po[k].get("v3_state")} if po[k].get("v3_state") else {})}
             continue
@@ -1667,6 +1873,7 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
             if enforce_v3 and (exp_v3 or {}).get("ok") is not True:
                 block_reasons.append(f"수출 주 셀 V3 점검 (ps_bonds_check · dip_region) 미통과: {(exp_v3 or {}).get('why')}")
         if block_reasons:
+            _clear_main_handoff(nk)
             main[k] = None
             W[k]["main_cell"] = None
             W[k]["v3_ready"] = False
@@ -1676,16 +1883,22 @@ def sweep(cand_path, out, calc_kind="uma", device="cuda", want_sha=None, preflig
                             "v3_check": exp_v3 or (m_open_rec or {}).get("v3_check") or (pk.get("open") or {}).get("v3_check")}
             flags.append(f"⑩⑫ W{nk} V3 인계 차단 ({' · '.join(block_reasons)})")
         else:
+            _clear_main_handoff(nk)
+            handoff_shas = {}
             for suf in ("bound", "open"):
                 for ext in (".json", ".xyz", ".vasp"):
                     srcf = os.path.join(sd, f"{plane}_W{nk}_{mt}_{suf}{ext}")
                     if os.path.exists(srcf):
-                        shutil.copyfile(srcf, os.path.join(sd, f"{plane}_W{nk}_main_{suf}{ext}"))
-                        files[f"{plane}_W{nk}_main_{suf}{ext}"] = _sha(srcf)
+                        dstf = os.path.join(sd, f"{plane}_W{nk}_main_{suf}{ext}")
+                        shutil.copyfile(srcf, dstf + ".tmp")
+                        os.replace(dstf + ".tmp", dstf)
+                        dh_ = _sha(dstf)
+                        files[f"{plane}_W{nk}_main_{suf}{ext}"] = dh_
+                        handoff_shas[f"{plane}_W{nk}_main_{suf}{ext}"] = dh_
             mb = f"{plane}_W{nk}_main_bound.json"
             W[k]["v3_ready"] = True
             v3_inputs[k] = {"status": OPEN_YES, "ready": True, "sid": rep, "gb": k, "pair": B.GB_PAIR[k], "main_cell": mt, "file": f"states/{mb}",
-                            "sha256": files.get(mb), "v3_check": exp_v3,
+                            "sha256": files.get(mb), "handoff_files_sha256": handoff_shas, "v3_check": exp_v3,
                             "prepare": f"python3 tools/wad/gb_rigid_separation.py prepare --relax --src states/{mb} --name {plane}_W{nk} … (셀 경계 = 입계 {k})"}
     v3b, vinfo = v3b_set(ch["ranked"], states, A)
     for i, sid in enumerate(v3b, start=1):
@@ -1760,6 +1973,12 @@ def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
             raise Refuse(f"봉인 상태 목록에 비정상 또는 중복 sid ({sid_!r})")
         if not isinstance(st.get("converged"), bool):
             raise Refuse(f"봉인 상태 {sid_}: converged 가 불리언 (bool) 이 아니다")
+        kind_ = st.get("kind")
+        if kind_ not in ALLOWED_STATE_KINDS:
+            raise Refuse(f"봉인 상태 {sid_}: 미등록 kind ({kind_!r}) — 허용된 상태 종류만 판정 가능")
+        if kind_ == "두께 탐침 (⑫ · 고르기 밖)":
+            if not sid_.endswith("_thick") or sid_[:-len("_thick")] not in (R.get("thickness") or {}):
+                raise Refuse(f"봉인 상태 {sid_}: thickness 기록 없는 두께 탐침 위장 상태 거부")
         states[sid_] = st
     refined_ok = {st.get("refines") for st in raw_states if st.get("kind") == "다듬음" and st.get("converged") is True and st.get("refines")}
     for st in raw_states:
@@ -1798,6 +2017,32 @@ def v3b_states(sealed, sha, allow_mock=False, want_bulk_sha=B.COMP1_SHA256):
             raise Refuse(f"V3b 구조 {name}: meta sid ≠ {sid}")
         out.append((i, sid, st, p))
     return R, got, out
+
+
+def _v3b_pseudo_text():
+    """정본 GBRV v1.4 / pslibrary 1.0.0 의사퍼텐셜 SHA-256 목록 텍스트를 고정 정본 핀과 대조 후 반환."""
+    if dict(G.PSEUDO_SHA256) != V3B_PSEUDO_SHA256:
+        raise Refuse("gb_rigid_separation.PSEUDO_SHA256 이 고정 정본 PP 지문 (Li · P · S · Cl) 과 불일치")
+    return "".join(f"{v}  {k}\n" for k, v in sorted(V3B_PSEUDO_SHA256.items()))
+
+
+def _verify_v3b_pseudo_file(d, sums_map):
+    """V3b 폴더의 PSEUDO_SHA256 이 SHA256SUMS 에 봉인되어 있고 고정 정본 4 종 PP 지문과 정확히 일치하는지 검증."""
+    if "PSEUDO_SHA256" not in sums_map:
+        raise Refuse("V3b 봉인 (SHA256SUMS) 에 PSEUDO_SHA256 이 빠져 있다 — 미봉인 PP 목록 거부")
+    pp_path = os.path.join(d, "PSEUDO_SHA256")
+    if not os.path.isfile(pp_path):
+        raise Refuse("V3b 폴더에 PSEUDO_SHA256 파일이 없다")
+    pp_sha = _sha(pp_path)
+    if pp_sha != sums_map["PSEUDO_SHA256"]:
+        raise Refuse("V3b PSEUDO_SHA256 파일이 SHA256SUMS 봉인과 불일치")
+    want_txt = _v3b_pseudo_text()
+    want_sha = G.sha256_text(want_txt)
+    lines = [ln for ln in open(pp_path, encoding="utf-8").read().splitlines() if ln.strip()]
+    got_map = _sums(pp_path)
+    if len(lines) != len(V3B_PSEUDO_SHA256) or got_map != V3B_PSEUDO_SHA256 or pp_sha != want_sha:
+        raise Refuse("V3b PSEUDO_SHA256 내용이 고정 정본 GBRV v1.4 PP 지문 (Li · P · S · Cl) 과 불일치 — 교체 PP 거부")
+    return pp_sha
 
 
 def v3b_r0(nat, texts, r0_from=None):
@@ -1862,6 +2107,11 @@ def v3b_r0(nat, texts, r0_from=None):
         max_step_r0 = max(step_r0s)
         if abs(footer_per - max_step_r0) > 1e-2:
             raise Refuse(f"탐침 끝 줄 PER_CARD_GB={footer_per} ≠ max(STEP R0_GB)={max_step_r0} (요약 불일치 거부)")
+        want_pp_sha = G.sha256_text(_v3b_pseudo_text())
+        if sums.get("PSEUDO_SHA256") != want_pp_sha:
+            raise Refuse("탐침 SHA256SUMS 에 정본 PSEUDO_SHA256 봉인이 없거나 불일치 — 교체 PP 탐침 거부")
+        if os.path.isfile(os.path.join(r0_from, "PSEUDO_SHA256")):
+            _verify_v3b_pseudo_file(r0_from, sums)
         lines[int(g)] = f"NGPU={g} PER_CARD_GB={per} BASIS={basis}"
         info["probe"] = {"from": _relpath(r0_from), "r0_probe_sha256": _sha(pf), "sha256sums_sha256": _sha(sf), "ngpu": footer_ngpu,
                          "per_card_GB": footer_per, "max_step_R0_GB": max_step_r0, "steps": sorted(steps)}
@@ -1905,6 +2155,8 @@ def v3b_prepare(sealed, sha, out, r0_from=None, allow_mock=False, want_bulk_sha=
     mock = (R.get("calc") or {}).get("calc") != "uma" or R.get("plane") != V3B_PLANE
     if len({r["tag"] for r in rows}) != V3B_N or len({r["sid"] for r in rows}) != V3B_N or len({(r["variant"], r["term"]) for r in rows}) != V3B_N:
         raise Refuse(f"V3b 입력 셋에 서로 다른 tag · sid · 끝면 {V3B_N} 개가 아니다")
+    pptxt = _v3b_pseudo_text()
+    pp_list_sha = G.sha256_text(pptxt)
     man = {"schema": V3B_SCHEMA, "mode": "v3b-scf", "tool": "tools/wad/gb_theta_uma.py v3b-prepare", "card": CARD, "amendment": B.AMEND2,
            "decision": B.AMEND2_DECISION, "amendment_r0": B.AMEND1, "rule": V3B_GATE_RULE, "selection": V3B_SELECT, "sigma_bar_label": SIGMA_BAR_LABEL,
            "sigma_bar_rel_scope": SIGMA_BAR_REL_SCOPE, "cross_plane_comparable": False,
@@ -1913,6 +2165,7 @@ def v3b_prepare(sealed, sha, out, r0_from=None, allow_mock=False, want_bulk_sha=
                      "candidates_sha256": (R.get("candidates") or {}).get("sha256")},
            "bulk": R.get("bulk"), "mock": mock, "states": rows, "chosen_tag": rows[0]["tag"], "nat": nat, "area_A2": round(ref[2], 6),
            "composition": {e: ref[1].count(e) for e in sorted(set(ref[1]))},
+           "pseudo_sha256": dict(V3B_PSEUDO_SHA256), "pseudo_list_sha256": pp_list_sha,
            "settings": dict(G.SETTINGS, calc="scf (δ 0 · 진공 없음 · dipfield 없음 · tprnfor · tstress 없음 · gb_rigid_separation.write_input 에서 tprnfor 한 줄만 뺌)"),
            "gate": {"metric": "σ̄ 차 = [E_DFT(고른 = 순위 1) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (" + SIGMA_BAR_LABEL + ")",
                     "threshold_J_m2": V3B_TOL, "pass": "고른 상태가 DFT 셋 중 최저이거나 σ̄ 차 ≤ 0.02 J/m²", "sigma_bar_label": SIGMA_BAR_LABEL},
@@ -1929,9 +2182,9 @@ def v3b_prepare(sealed, sha, out, r0_from=None, allow_mock=False, want_bulk_sha=
     mtxt = json.dumps(man, ensure_ascii=False, indent=1) + "\n"
     open(os.path.join(out, "manifest.json"), "w", encoding="utf-8").write(mtxt)
     open(os.path.join(out, "R0.txt"), "w", encoding="utf-8").write(r0t)
-    sums += [f"{G.sha256_text(mtxt)}  manifest.json", f"{G.sha256_text(r0t)}  R0.txt"]
+    open(os.path.join(out, "PSEUDO_SHA256"), "w", encoding="utf-8").write(pptxt)
+    sums += [f"{G.sha256_text(mtxt)}  manifest.json", f"{G.sha256_text(r0t)}  R0.txt", f"{pp_list_sha}  PSEUDO_SHA256"]
     open(os.path.join(out, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sums) + "\n")
-    open(os.path.join(out, "PSEUDO_SHA256"), "w", encoding="utf-8").write("".join(f"{v}  {k}\n" for k, v in sorted(G.PSEUDO_SHA256.items())))
     return man
 
 
@@ -1940,8 +2193,40 @@ _QE_READ_IN = re.compile(r"Reading input from\s+(\S+)")
 _QE_TAU = re.compile(r"^\s*(\d+)\s+([A-Z][a-z]?)\s+tau\(\s*\d+\)\s*=\s*\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s*\)", re.M)
 
 
+_QE_POS_HDR = re.compile(r"^\s*site\s+n\.\s+atom\s+positions\s*\(([^)]+)\)", re.I)
+
+
+def _parse_qe_tau_blocks(txt):
+    """QE 출력의 초기 원자 좌표 블록을 좌표계 (alat units · cryst. coord.) 별로 분리 파싱 (이중 표 중복 계수 방지 · FJ P3)."""
+    blocks = {"alat": [], "cryst": []}
+    cur = None
+    stray = 0
+    for ln in txt.splitlines():
+        mh = _QE_POS_HDR.match(ln)
+        if mh:
+            unit = mh.group(1).strip().lower()
+            if "alat" in unit:
+                cur = []
+                blocks["alat"].append(cur)
+            elif "cryst" in unit:
+                cur = []
+                blocks["cryst"].append(cur)
+            else:
+                cur = None
+            continue
+        mt = _QE_TAU.match(ln)
+        if mt:
+            if cur is None:
+                stray += 1
+            else:
+                cur.append(mt.groups())
+        elif cur is not None and ln.strip():
+            cur = None
+    return blocks, stray
+
+
 def _bind_qe_out_to_in(tag, in_path, out_path, nat):
-    """QE SCF 출력 (.out) 이 대응 입력 (.in) 의 파일명 · 셀 · 원자 원소/좌표와 정확히 결속되는지 검증 (동일 nat 출력 교환 차단)."""
+    """QE SCF 출력 (.out) 이 대응 입력 (.in) 의 파일명 · 셀 · 원자 원소/좌표와 정확히 결속되는지 검증 (동일 nat 출력 교환 차단 · 이중 좌표표 지원)."""
     in_syms, in_xyz, in_cell = parse_pw_in(in_path)
     if len(in_syms) != nat:
         raise Refuse(f"V3b 입력 {tag}.in 원자 수 ({len(in_syms)}) ≠ manifest ({nat})")
@@ -1960,24 +2245,80 @@ def _bind_qe_out_to_in(tag, in_path, out_path, nat):
     if ma is None:
         raise Refuse(f"V3b 출력 {tag}.out: alat 줄 없음 — 원자 좌표 대조 불가")
     alat_A = float(ma.group(1)) * G.BOHR_A
-    sites = _QE_TAU.findall(txt)
+    blocks, stray = _parse_qe_tau_blocks(txt)
+    if stray or len(blocks["alat"]) != 1 or len(blocks["cryst"]) > 1:
+        raise Refuse(f"V3b 출력 {tag}.out: 초기 원자 좌표 블록 (tau) 수 비정상 (alat {len(blocks['alat'])} · cryst {len(blocks['cryst'])} · stray {stray}) — 입력 결속 불가")
+    sites = blocks["alat"][0]
     if len(sites) != nat or [int(x[0]) for x in sites] != list(range(1, nat + 1)):
         raise Refuse(f"V3b 출력 {tag}.out: 초기 원자 좌표 블록 (tau) 수 {len(sites)} ≠ {nat} — 입력 결속 불가")
     out_syms = [x[1] for x in sites]
     out_xyz = np.array([[float(x[2]), float(x[3]), float(x[4])] for x in sites], float) * alat_A
     if out_syms != in_syms or np.abs(out_xyz - in_xyz).max() > G.CARRY_CELL_TOL_A:
         raise Refuse(f"V3b 출력 {tag}.out: 원자 원소/좌표가 {tag}.in 과 불일치 — 동일 원자 수 출력 교환 거부")
+    if blocks["cryst"]:
+        csites = blocks["cryst"][0]
+        if len(csites) != nat or [int(x[0]) for x in csites] != list(range(1, nat + 1)):
+            raise Refuse(f"V3b 출력 {tag}.out: 결정 좌표 블록 (cryst tau) 수 {len(csites)} ≠ {nat} — 입력 결속 불가")
+        csyms = [x[1] for x in csites]
+        cxyz = np.array([[float(x[2]), float(x[3]), float(x[4])] for x in csites], float) @ in_cell
+        if csyms != in_syms or np.abs(cxyz - in_xyz).max() > G.CARRY_CELL_TOL_A:
+            raise Refuse(f"V3b 출력 {tag}.out: 결정 좌표 블록 (cryst) 이 {tag}.in 과 불일치 — 동일 원자 수 출력 교환 거부")
+
+
+def _verify_v3b_receipt(d, tag, in_path, out_path, pp_list_sha):
+    """공용 러너 (run_gb_relax_ibb.sbatch) 가 성공 직후 기록한 <tag>.receipt 와 현재 디스크 파일 SHA-256 일치 검증 (FJ P0-3)."""
+    rp = os.path.join(d, tag + ".receipt")
+    if not os.path.isfile(rp):
+        raise Refuse(f"V3b 단계 {tag} 성공 영수증 ({tag}.receipt) 이 없다 — 실패/미완료/미검증 잡 판정 거부")
+    kv = {}
+    for ln in open(rp, encoding="utf-8").read().splitlines():
+        if not ln.strip():
+            continue
+        if "=" not in ln:
+            raise Refuse(f"V3b 영수증 {tag}.receipt 형식 손상 ({ln!r})")
+        k_, v_ = ln.split("=", 1)
+        if k_ in kv:
+            raise Refuse(f"V3b 영수증 {tag}.receipt 중복 키 ({k_})")
+        kv[k_] = v_.strip()
+    if kv.get("STEP") != tag:
+        raise Refuse(f"V3b 영수증 {tag}.receipt STEP={kv.get('STEP')!r} ≠ {tag!r}")
+    if kv.get("RC") != "0":
+        raise Refuse(f"V3b 영수증 {tag}.receipt RC={kv.get('RC')!r} ≠ '0' — 실패 단계 거부")
+    if kv.get("IN_SHA256") != _sha(in_path):
+        raise Refuse(f"V3b 영수증 {tag}.receipt IN_SHA256 이 현재 {tag}.in 과 불일치")
+    if kv.get("OUT_SHA256") != _sha(out_path):
+        raise Refuse(f"V3b 영수증 {tag}.receipt OUT_SHA256 이 현재 {tag}.out 과 불일치 — 사후 출력 변조/낡은 영수증 거부")
+    if kv.get("PP_SHA256") != pp_list_sha:
+        raise Refuse(f"V3b 영수증 {tag}.receipt PP_SHA256 이 현재 정본 PSEUDO_SHA256 과 불일치")
+    rt = kv.get("RUNTIME_SHA256")
+    if not _is_sha256(rt):
+        raise Refuse(f"V3b 영수증 {tag}.receipt RUNTIME_SHA256 비정상 ({rt!r})")
+    return rt, _sha(rp)
+
+
+def _verify_v3b_runner_done(d):
+    """공용 러너 완료 표지 검증 — STOPPED.txt 부재 · done.txt RC=0 필수 (FJ P0-3)."""
+    if os.path.exists(os.path.join(d, "STOPPED.txt")):
+        raise Refuse("V3b 실행 폴더에 STOPPED.txt 가 있다 — 실패/중단된 잡 판정 거부")
+    dp = os.path.join(d, "done.txt")
+    if not os.path.isfile(dp):
+        raise Refuse("V3b 실행 폴더에 done.txt 가 없다 — 미완료 잡 판정 거부")
+    lines = [ln.strip() for ln in open(dp, encoding="utf-8").read().splitlines() if ln.strip()]
+    if len(lines) != 1 or not re.match(r"^RC=0(?:\s|$)", lines[0]):
+        raise Refuse(f"V3b 실행 폴더 done.txt 가 정상 완료 (RC=0) 가 아니다 ({lines!r}) — 실패 잡 판정 거부")
 
 
 def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
-    """V3b 판정 — 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더: 봉인 사본 + NN_v3b_*.out) → 게이트 표. 화면 = 통과 / 못 넘음만 · 에너지는 어디에도 안 쓴다.
-    거부: 탐침 폴더 (r0_probe.txt) · 봉인 sha256 (SHA256SUMS) · manifest 꼴 · 시험 봉인 (mock) · 중복 태그/SID/끝면 · 출력-입력 기하 불일치 (교환).
+    """V3b 판정 — 계산 폴더 (run_gb_relax_ibb.sbatch 잡 폴더: 봉인 사본 + NN_v3b_*.out + done.txt + *.receipt) → 게이트 표. 화면 = 통과 / 못 넘음만 · 에너지는 어디에도 안 쓴다.
+    거부: 탐침 폴더 (r0_probe.txt) · 봉인 sha256 (SHA256SUMS · PSEUDO_SHA256 정본 핀) · manifest 꼴 · 시험 봉인 (mock) · 중복 태그/SID/끝면 · 출력-입력 기하 불일치 (교환) · STOPPED.txt · done.txt RC≠0 · 태그별 성공 영수증 누락/불일치.
     판정 못 함 (종료 3): 출력이 R1 (미수렴 · JOB DONE 없음 · 없음) · SCF 한 점 (! 한 줄 · Final energy · bfgs 없음) · 원자 수 점검을 못 넘음."""
     if os.path.exists(os.path.join(d, "r0_probe.txt")):
         raise Refuse("탐침 폴더 (r0_probe.txt) — 출력이 잘렸다 · 판정하지 않는다 (본 런 폴더를 준다)")
     cs = G._check_sums(d)
     if not cs["pass"]:
         raise Refuse(f"입력 봉인 불일치 ({cs.get('bad') or cs.get('note')}) — 판정하지 않는다")
+    sums_map = _sums(os.path.join(d, "SHA256SUMS"))
+    pp_list_sha = _verify_v3b_pseudo_file(d, sums_map)
     mp = os.path.join(d, "manifest.json")
     man = json.load(open(mp, encoding="utf-8"))
     if man.get("schema") != V3B_SCHEMA or man.get("mode") != "v3b-scf":
@@ -1986,11 +2327,15 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
         raise Refuse(f"V3b manifest mock 값이 불리언 (bool) 이 아니다 ({man.get('mock')!r})")
     if man.get("mock") and not allow_mock:
         raise Refuse("시험 봉인 (가짜 계산기 · 시험 면) 의 V3b — 판정하지 않는다")
+    if man.get("pseudo_sha256") is not None and man.get("pseudo_sha256") != V3B_PSEUDO_SHA256:
+        raise Refuse("V3b manifest pseudo_sha256 이 고정 정본 PP 지문과 불일치")
+    if man.get("pseudo_list_sha256") is not None and man.get("pseudo_list_sha256") != pp_list_sha:
+        raise Refuse("V3b manifest pseudo_list_sha256 이 현재 PSEUDO_SHA256 과 불일치")
     mstates = man.get("states") or []
     tags = [r.get("tag") for r in mstates]
-    listed = {ln.split()[1].lstrip("*") for ln in open(os.path.join(d, "SHA256SUMS"), encoding="utf-8") if len(ln.split()) == 2}
-    if len(tags) != V3B_N or any(not isinstance(t, str) or t + ".in" not in listed for t in tags) or "manifest.json" not in listed or man.get("chosen_tag") != tags[0]:
-        raise Refuse("봉인 (SHA256SUMS) 에 V3b 입력 셋 · manifest 가 다 없거나 고른 상태 ≠ 순위 1")
+    listed = set(sums_map)
+    if len(tags) != V3B_N or any(not isinstance(t, str) or t + ".in" not in listed for t in tags) or "manifest.json" not in listed or "R0.txt" not in listed or "PSEUDO_SHA256" not in listed or man.get("chosen_tag") != tags[0]:
+        raise Refuse("봉인 (SHA256SUMS) 에 V3b 입력 셋 · manifest · R0 · PSEUDO_SHA256 이 다 없거나 고른 상태 ≠ 순위 1")
     sids = [r.get("sid") for r in mstates]
     terms = [(r.get("variant"), r.get("term")) for r in mstates]
     if len(set(tags)) != V3B_N or any(not isinstance(s_, str) or not s_ for s_ in sids) or len(set(sids)) != V3B_N or any(v_ is None or t_ is None for v_, t_ in terms) or len(set(terms)) != V3B_N:
@@ -2022,6 +2367,17 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
     if why:
         raise CannotJudge("V3b 출력이 R1 · SCF 한 점 점검을 못 넘었다 — " + "; ".join(f"{t}: {' · '.join(v)}" for t, v in why.items())
                           + " · " + V3B_R1_NOTE)
+    _verify_v3b_runner_done(d)
+    rt_shas, rcpt_shas = {}, {}
+    for tag in tags:
+        rt_sha, rc_sha = _verify_v3b_receipt(d, tag, os.path.join(d, tag + ".in"), os.path.join(d, tag + ".out"), pp_list_sha)
+        rt_shas[tag] = rt_sha
+        rcpt_shas[tag] = rc_sha
+    if len(set(rt_shas.values())) != 1:
+        raise Refuse(f"V3b 영수증 3 장의 RUNTIME_SHA256 이 서로 다르다 ({rt_shas})")
+    rt_common = next(iter(rt_shas.values()))
+    if not allow_mock and rt_common != V3B_RUNTIME_SHA256:
+        raise Refuse(f"V3b 영수증 RUNTIME_SHA256 ({rt_common[:16]}) ≠ 정본 qe_gpu_runtime.sh ({V3B_RUNTIME_SHA256[:16]})")
     ch = man["chosen_tag"]
     order = sorted(tags, key=lambda t: (E[t], t))
     gap = (E[ch] - E[order[0]]) * G.RY_EV / (2.0 * A) * JM2
@@ -2034,8 +2390,10 @@ def v3b_judge(d, out_json=None, allow_mock=False, quiet=False):
         d3rec.update({"order_with_d3": o3, "value_with_d3_J_m2": g3, "pass_with_d3": g3 <= V3B_TOL + EPS})
     tab = {"schema": V3B_GATES_SCHEMA, "card": CARD, "amendment": B.AMEND2, "tool": "tools/wad/gb_theta_uma.py v3b-judge",
            "inputs_sha256": {"manifest": _sha(mp), "sweep": (man.get("sweep") or {}).get("sha256"),
+                             "pseudo_list": pp_list_sha, "runtime_sha256": rt_common,
                              "inputs": {t: _sha(os.path.join(d, t + ".in")) for t in tags},
-                             "outputs": {t: _sha(os.path.join(d, t + ".out")) for t in tags}},
+                             "outputs": {t: _sha(os.path.join(d, t + ".out")) for t in tags},
+                             "receipts": rcpt_shas},
            "definition": ("σ̄ 차 = [E_DFT(고른) − min E_DFT(셋)] [Ry] × 13.6057 / (2A) × 16.0217663 J/m² (A = manifest 넓이 · 주기 셀 입계 둘 · "
                           + SIGMA_BAR_LABEL + ") · 보정 없음"),
            "sigma_bar_label": SIGMA_BAR_LABEL, "sigma_bar_rel_scope": SIGMA_BAR_REL_SCOPE, "cross_plane_comparable": False,
@@ -2305,16 +2663,26 @@ def _selftest():
         ck("N2 상태 (이완 끝) 가 ② 에서 섞이면 끝면이 갈려도 ② 못 연다 · ① 은 연다 (입계마다 따로)", o3_["openable"] == {B.GB_MID: True, B.GB_EDGE: False}
            and not o3_["state_separable"][B.GB_EDGE] and o3_["gap_A"][B.GB_EDGE] < 0 < o3_["gap_A"][B.GB_MID], o3_)
 
-        # ── P3 UMA 결박 (make_calc 를 가짜로 — fairchem 없이 결박 규칙만)
+        # ── P3 UMA 결박 (make_calc 를 가짜로 — fairchem 없이 결박 규칙만 · 미사용 캐시 추측 금지)
         orig = U.make_calc
         env0 = {k: os.environ.pop(k) for k in ("HF_HUB_CACHE", "HF_HOME") if k in os.environ}
         base = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default", "d3": "없음 (시험용) — UMA 본 실행에서는 허용되지 않는다"}
         try:
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": [{"path": os.path.expanduser("~/m/uma-s-1p1.pt"), "sha256": "a" * 64}]})
+            ckf = os.path.join(T, "uma-s-1p1.pt")
+            open(ckf, "wb").write(b"fake-uma-weights")
+            ckf2 = os.path.join(T, "uma-s-1p1-other.pt")
+            open(ckf2, "wb").write(b"other-uma-weights")
+            ckf_sha = _sha(ckf)
+            # 양성 1: 로더가 loaded_checkpoint_path 로 실제 연 단일 파일 노출 (홈 경로 줄임 확인은 홈 치환 대조)
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_path": ckf, "loaded_checkpoint_paths": [ckf],
+                                                                             "checkpoint": [{"path": ckf, "sha256": ckf_sha, "source": "loaded_calc"}]})
             _, inf = make_calc_bound("uma", "cpu")
-            ck("P3 결박 · 단일 체크포인트 dict · D3 문장 바꿈 · 홈 경로 줄임",
-               inf["d3"] == D3_NOTE and isinstance(inf["checkpoint"], dict) and inf["checkpoint"]["path"].startswith("~/")
-               and inf["checkpoint_sha256"] == "a" * 64, inf)
+            ck("P3 결박 · 단일 체크포인트 dict (loaded_calc) · D3 문장 바꿈",
+               inf["d3"] == D3_NOTE and isinstance(inf["checkpoint"], dict) and inf["checkpoint"]["source"] == "loaded_calc"
+               and inf["checkpoint_sha256"] == ckf_sha, inf)
+            # 음성 1 (FJ P0-1): 실제 열린 경로 미노출 + 캐시 목록만 1 개 → 미사용 캐시 추측 금지 · 첫 평가 전 즉시 거부
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": [{"path": ckf, "sha256": ckf_sha}]})
+            ck("N3 FJ P0-1 실제 로드 경로 미노출 (단일 캐시 후보만 존재) → 첫 평가 전 즉시 거부", raises(lambda: make_calc_bound("uma", "cpu")))
             U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": "⚠ 체크포인트 파일을 못 찾았다 — 결박 불가"})
             try:
                 make_calc_bound("uma", "cpu")
@@ -2322,22 +2690,23 @@ def _selftest():
             except Refuse as _e31:
                 _m31_msg = str(_e31)
             ck("N3 체크포인트 sha256 못 잼 → 거부 (uma-s-1p1.pt 미발견)", "uma-s-1p1.pt" in _m31_msg, _m31_msg)
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": [
-                {"path": "/tmp/a/uma-s-1p1.pt", "sha256": "a" * 64}, {"path": "/tmp/b/uma-s-1p1.pt", "sha256": "b" * 64}]})
-            ck("N3 Q10 다중 체크포인트 목록 (2 개 · 모호) → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": [{"path": "/tmp/a/uma-s-1p1.pt", "sha256": "not-a-sha"}]})
-            ck("N3 Q10 비정상 체크포인트 sha256 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
-            ckf = os.path.join(T, "uma-s-1p1.pt")
-            open(ckf, "wb").write(b"fake-uma-weights")
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "checkpoint": [{"path": ckf, "sha256": "0" * 64}]})
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_paths": [ckf, ckf2], "checkpoint": [
+                {"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": _sha(ckf2)}]})
+            ck("N3 Q10 다중 체크포인트 목록 (2 개 · 모호) → 거부",
+               raises(lambda: make_calc_bound("uma", "cpu"))
+               and raises(lambda: _validate_single_ckpt([{"path": ckf, "sha256": ckf_sha}, {"path": ckf2, "sha256": _sha(ckf2)}])))
+            ck("N3 Q10 비정상 체크포인트 sha256 → 거부", raises(lambda: _validate_single_ckpt({"path": ckf, "sha256": "not-a-sha"})))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "loaded_checkpoint_path": ckf, "checkpoint": [{"path": ckf, "sha256": "0" * 64}]})
             ck("N3 Q10 실존 체크포인트 파일 sha256 불일치 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
             class _FakeLoadedCalc:
                 checkpoint_path = ckf
             U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "checkpoint": "ignored"})
             _, inf_l = make_calc_bound("uma", "cpu")
             ck("P3 Q10 실제 로더가 연 단일 체크포인트 파일 경로/SHA 직접 결박",
-               inf_l["checkpoint_sha256"] == _sha(ckf) and inf_l["checkpoint"]["source"] == "loaded_calc", inf_l)
-            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (None, {**base, "task": "omol", "checkpoint": [{"path": "x", "sha256": "a" * 64}]})
+               inf_l["checkpoint_sha256"] == ckf_sha and inf_l["checkpoint"]["source"] == "loaded_calc", inf_l)
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "loaded_checkpoint_path": ckf2, "checkpoint": "ignored"})
+            ck("N3 FJ P0-1 계산기 속성 경로 ≠ 로더 기록 경로 → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
+            U.make_calc = lambda kind, device, d3, vram_cap_mib=None: (_FakeLoadedCalc(), {**base, "task": "omol", "checkpoint": [{"path": ckf, "sha256": ckf_sha}]})
             ck("N3 과제 omol → 거부", raises(lambda: make_calc_bound("uma", "cpu")))
         finally:
             U.make_calc = orig
@@ -2444,9 +2813,9 @@ def _selftest():
         ref_v1_shas, ref_v1_man = stage1_ref_shas()
         ref_main_tags = [p_["tag"] for p_ in ref_v1_man["points"] if p_.get("kind") == "main"]
         uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
-                       "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64}, "checkpoint_sha256": "a" * 64}
+                       "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"}, "checkpoint_sha256": "a" * 64}
         sv = {"schema": V1_SCHEMA, "area_A2": A1, "inputs_sha256": dict(ref_v1_shas), "calc": uma_calc_ok,
-              "points": [{"tag": tg_, "delta_A": dl, "E_eV": -100.0 + y[dl] * A1 / JM2} for tg_, dl in zip(ref_main_tags, G.DELTAS)]}
+              "points": [{"tag": tg_, "delta_A": dl, "in_sha256": ref_v1_shas[tg_ + ".in"], "E_eV": -100.0 + y[dl] * A1 / JM2} for tg_, dl in zip(ref_main_tags, G.DELTAS)]}
         sp_ = os.path.join(T, "sealed_syn.json")
         hs = _seal(sp_, sv)
 
@@ -2509,6 +2878,26 @@ def _selftest():
         sp_mck = os.path.join(T, "sealed_multickpt.json")
         h_mck = _seal(sp_mck, {**sv, "calc": {**uma_calc_ok, "checkpoint": [{"path": "a.pt", "sha256": "a" * 64}, {"path": "b.pt", "sha256": "b" * 64}]}})
         ck("N5 Q10 v1-judge: 다중 체크포인트 목록 UMA 봉인 → 거부", raises(lambda: v1_judge(sp_mck, h_mck, cp, rp_, quiet=True)))
+        # FJ P0-1 / P1-4 음례: loaded_calc 출처 없는 체크포인트 · 이동 입력 --v1_src 우회 · 점별 in_sha256 모순
+        sp_nosrc = os.path.join(T, "sealed_nosrc.json")
+        h_nosrc = _seal(sp_nosrc, {**sv, "calc": {**uma_calc_ok, "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64}}})
+        ck("N5 FJ P0-1 v1-judge: source≠'loaded_calc' 체크포인트 봉인 → 거부", raises(lambda: v1_judge(sp_nosrc, h_nosrc, cp, rp_, quiet=True)))
+        alt_full_shas = {"SHA256SUMS": _sha(os.path.join(d_alt, "SHA256SUMS")), "manifest.json": _sha(os.path.join(d_alt, "manifest.json")),
+                         **{f_: _sha(os.path.join(d_alt, f_)) for f_ in sorted(os.listdir(d_alt)) if f_.endswith(".in")}}
+        sv_alt2 = {**sv, "inputs_sha256": alt_full_shas, "points": [{**p_, "in_sha256": alt_full_shas[p_["tag"] + ".in"]} for p_ in sv["points"]]}
+        sp_alt2 = os.path.join(T, "sealed_alt_full.json")
+        h_alt2 = _seal(sp_alt2, sv_alt2)
+        ck("N5 FJ P1-4 v1-judge: 이동 입력을 --v1_src 로 넘겨도 고정 정본 핀으로 거부",
+           raises(lambda: v1_judge(sp_alt2, h_alt2, cp, rp_, v1_src=d_alt, quiet=True)))
+        d_alt_man = v1copy("v1alt_man")
+        open(os.path.join(d_alt_man, "manifest.json"), "a", encoding="utf-8").write("\n")
+        ck("N5 FJ P1-4 stage1_ref_shas: 17 개 .in 은 같고 manifest.json 만 다른 외부 ref_src → 고정 정본 핀으로 거부",
+           raises(lambda: stage1_ref_shas(d_alt_man)))
+        sv_badpt = {**sv, "points": [({**p_, "in_sha256": "0" * 64} if idx_ == 3 else p_) for idx_, p_ in enumerate(sv["points"])]}
+        sp_badpt = os.path.join(T, "sealed_badpt_sha.json")
+        h_badpt = _seal(sp_badpt, sv_badpt)
+        ck("N5 FJ P1-4 v1-judge: 정본 manifest 인데 점별 in_sha256 변조 → 거부",
+           raises(lambda: v1_judge(sp_badpt, h_badpt, cp, rp_, quiet=True)))
         open(sp_ + ".sha256", "w").write("f" * 64 + "  sealed_syn.json\n")
         ck("N5 옆 파일 .sha256 이 다름 → 거부", raises(lambda: v1_judge(sp_, hs, cp, rp_, quiet=True)))
 
@@ -3163,7 +3552,7 @@ def _selftest():
         A7 = float(manr["area_A2"])
         dE = lambda ds: ds * (2.0 * A7) / JM2 / G.RY_EV  # noqa: E731  σ 차 (J/m²) → ΔE (Ry)
 
-        def fake_out(path, e_ry, nat=16, conv=True, done=True, n_bang=1, final=False, in_path=None, tag_name=None, omit_geom=False):
+        def fake_out(path, e_ry, nat=16, conv=True, done=True, n_bang=1, final=False, in_path=None, tag_name=None, omit_geom=False, dual_coords=False, bad_cryst=False):
             L = ["     Program PWSCF v.7.4.1 starts on  9Dec2026 at  0: 0: 0 "]
             if tag_name is not None:
                 L.append(f"     Reading input from {tag_name}.in")
@@ -3184,6 +3573,14 @@ def _selftest():
                 for s_i, (el_, q_) in enumerate(zip(sy_, xyz_), start=1):
                     t_ = q_ / alat_A_
                     L.append(f"      {s_i:4d}        {el_:<3s}  tau({s_i:4d}) = ( {t_[0]:11.7f} {t_[1]:11.7f} {t_[2]:11.7f} )")
+                if dual_coords:
+                    cryst_ = xyz_ @ np.linalg.inv(cell_)
+                    if bad_cryst:
+                        cryst_[0, 2] += 0.05
+                    L.append("   Crystallographic axes")
+                    L.append("     site n.     atom                  positions (cryst. coord.)")
+                    for s_i, (el_, c_) in enumerate(zip(sy_, cryst_), start=1):
+                        L.append(f"      {s_i:4d}        {el_:<3s}  tau({s_i:4d}) = ( {c_[0]:10.7f} {c_[1]:10.7f} {c_[2]:10.7f} )")
             else:
                 L.append(f"     number of atoms/cell      = {nat:12d}")
             L.append("     Self-consistent Calculation")
@@ -3195,12 +3592,25 @@ def _selftest():
                 L.append("     JOB DONE.")
             open(path, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
-        def mk_job(tag_, es, src=None, **kw):
+        def write_receipt(jd, t_, rc_val=0, rt_sha=V3B_RUNTIME_SHA256, pp_sha=None, out_sha=None, in_sha=None):
+            in_p = os.path.join(jd, t_ + ".in")
+            out_p = os.path.join(jd, t_ + ".out")
+            pp_p = os.path.join(jd, "PSEUDO_SHA256")
+            txt_r = (f"STEP={t_}\nRC={rc_val}\nIN_SHA256={in_sha or _sha(in_p)}\n"
+                     f"PP_SHA256={pp_sha or _sha(pp_p)}\nOUT_SHA256={out_sha or _sha(out_p)}\n"
+                     f"RUNTIME_SHA256={rt_sha}\n")
+            open(os.path.join(jd, t_ + ".receipt"), "w", encoding="utf-8").write(txt_r)
+
+        def mk_job(tag_, es, src=None, write_done=True, write_receipts=True, **kw):
             jd = os.path.join(T, f"job_{tag_}")
             shutil.copytree(src or vr, jd)
             for i_, t_ in enumerate(vtags):
                 if es[i_] is not None:
                     fake_out(os.path.join(jd, t_ + ".out"), es[i_], in_path=os.path.join(jd, t_ + ".in"), **(kw if i_ == 1 else {}))
+                    if write_receipts:
+                        write_receipt(jd, t_)
+            if write_done:
+                open(os.path.join(jd, "done.txt"), "w", encoding="utf-8").write("RC=0 WALL_S=1\n")
             return jd
 
         base = -1.0
@@ -3305,6 +3715,165 @@ def _selftest():
         sl = [ln for ln in open(os.path.join(jx, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n") if not ln.endswith("03_v3b_3.in")]
         open(os.path.join(jx, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl) + "\n")
         ck("N7 판정: 봉인 목록에 V3b 입력 하나 빠짐 → 거부", raises(lambda: v3b_judge(jx, quiet=True)))
+
+        # ── FJ R2 통합 회귀시험 (P0-2 · P0-3 · P1-5 · P1-6 · P1-7 · P2-10 · P3)
+        # FJ P0-3 & P1-7: PSEUDO_SHA256 봉인 · 정본 PP 핀 · 러너 실패/영수증/런타임 검증
+        ck("P7 FJ P1-7 v3b-prepare SHA256SUMS 에 PSEUDO_SHA256 포함 · 정본 런타임 SHA 일치",
+           "PSEUDO_SHA256" in _sums(os.path.join(vr, "SHA256SUMS"))
+           and _sha(os.path.join(REPO, "tools", "lib", "qe_gpu_runtime.sh")) == V3B_RUNTIME_SHA256)
+        j_fail17 = mk_job("fj_fail17", e3_)
+        open(os.path.join(j_fail17, "done.txt"), "w", encoding="utf-8").write("RC=17 WALL_S=1\n")
+        open(os.path.join(j_fail17, "STOPPED.txt"), "w", encoding="utf-8").write("STOP 03_v3b_3 rc=17\n")
+        os.remove(os.path.join(j_fail17, vtags[-1] + ".receipt"))
+        ck("N7 FJ P0-3 러너 실패 (RC=17 · STOPPED.txt · 영수증 2/3 · 출력은 깨끗) → 거부",
+           raises(lambda: v3b_judge(j_fail17, quiet=True)))
+        j_stop = mk_job("fj_stopped", e3_)
+        open(os.path.join(j_stop, "STOPPED.txt"), "w", encoding="utf-8").write("STOP\n")
+        ck("N7 FJ P0-3 STOPPED.txt 존재 (done RC=0 · 영수증 3/3) → 거부", raises(lambda: v3b_judge(j_stop, quiet=True)))
+        j_rc1 = mk_job("fj_done_rc1", e3_)
+        open(os.path.join(j_rc1, "done.txt"), "w", encoding="utf-8").write("RC=1 WALL_S=1\n")
+        ck("N7 FJ P0-3 done.txt RC≠0 (STOPPED 없음 · 영수증 3/3) → 거부", raises(lambda: v3b_judge(j_rc1, quiet=True)))
+        j_norcpt = mk_job("fj_norcpt", e3_)
+        os.remove(os.path.join(j_norcpt, vtags[-1] + ".receipt"))
+        ck("N7 FJ P0-3 태그 3 영수증 누락 (done RC=0 · STOPPED 없음) → 거부", raises(lambda: v3b_judge(j_norcpt, quiet=True)))
+        j_stale = mk_job("fj_stale_out", e3_)
+        fake_out(os.path.join(j_stale, vtags[0] + ".out"), base + dE(0.5), in_path=os.path.join(j_stale, vtags[0] + ".in"))
+        ck("N7 FJ P0-3 완료 후 출력 에너지만 변조 (낡은 영수증 OUT_SHA256 불일치) → 거부",
+           raises(lambda: v3b_judge(j_stale, quiet=True)))
+        j_badpp_r = mk_job("fj_badpp_rcpt", e3_)
+        write_receipt(j_badpp_r, vtags[0], pp_sha="0" * 64)
+        ck("N7 FJ P0-3 영수증 PP_SHA256 불일치 → 거부", raises(lambda: v3b_judge(j_badpp_r, quiet=True)))
+        j_badrt = mk_job("fj_badrt", e3_)
+        for t_ in vtags:
+            write_receipt(j_badrt, t_, rt_sha="1" * 64)
+        ck("N7 FJ P0-3 영수증 RUNTIME_SHA256 ≠ 정본 qe_gpu_runtime.sh → 거부",
+           raises(lambda: v3b_judge(j_badrt, quiet=True)))
+        j_fakepp = mk_job("fj_fakepp", e3_)
+        fake_pp_txt = "".join(f"{'f' * 64}  {k_}\n" for k_ in sorted(V3B_PSEUDO_SHA256))
+        open(os.path.join(j_fakepp, "PSEUDO_SHA256"), "w", encoding="utf-8").write(fake_pp_txt)
+        ck("N7 FJ P1-7 PSEUDO_SHA256 교체 시 SHA256SUMS 불일치 → 거부", raises(lambda: v3b_judge(j_fakepp, quiet=True)))
+        sl_fp = [ln if not ln.rstrip().endswith("PSEUDO_SHA256") else f"{G.sha256_text(fake_pp_txt)}  PSEUDO_SHA256"
+                 for ln in open(os.path.join(j_fakepp, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n")]
+        open(os.path.join(j_fakepp, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl_fp) + "\n")
+        for t_ in vtags:
+            write_receipt(j_fakepp, t_, pp_sha=G.sha256_text(fake_pp_txt))
+        ck("N7 FJ P1-7 PSEUDO_SHA256 · SHA256SUMS · 영수증을 가짜 PP 로 일관 재봉인해도 정본 PP 핀으로 거부",
+           raises(lambda: v3b_judge(j_fakepp, quiet=True)))
+        # manifest 에 pseudo_sha256/pseudo_list_sha256 이 없는 경우에도 _verify_v3b_pseudo_file 의 정본 4종 PP 핀이 독립적으로 거부
+        mj_fp = json.load(open(os.path.join(j_fakepp, "manifest.json"), encoding="utf-8"))
+        mj_fp.pop("pseudo_sha256", None); mj_fp.pop("pseudo_list_sha256", None)
+        mtxt_fp = json.dumps(mj_fp, ensure_ascii=False, indent=1) + "\n"
+        open(os.path.join(j_fakepp, "manifest.json"), "w", encoding="utf-8").write(mtxt_fp)
+        sl_fp2 = [ln if not ln.rstrip().endswith("manifest.json") else f"{G.sha256_text(mtxt_fp)}  manifest.json"
+                  for ln in open(os.path.join(j_fakepp, "SHA256SUMS"), encoding="utf-8").read().strip().split("\n")]
+        open(os.path.join(j_fakepp, "SHA256SUMS"), "w", encoding="utf-8").write("\n".join(sl_fp2) + "\n")
+        ck("N7 FJ P1-7 manifest PP 칸 제거 + 가짜 PP 재봉인 → _verify_v3b_pseudo_file 정본 PP 핀으로 거부",
+           raises(lambda: v3b_judge(j_fakepp, quiet=True)))
+        # FJ P3: 이중 좌표표 (Cartesian + Crystallographic) 통과 · 결정좌표 변조 거부 · 보관 QE 7.4.1 원자료 결속
+        j_dual = mk_job("fj_dual", e3_, dual_coords=True)
+        ck("P7 FJ P3 QE 이중 좌표표 (alat + cryst) 출력 → 중복 계수 없이 통과",
+           v3b_judge(j_dual, quiet=True)["V3b_pass"] is True)
+        j_dual_bad = mk_job("fj_dual_bad", e3_, dual_coords=True, bad_cryst=True)
+        ck("N7 FJ P3 QE 이중 좌표표 중 cryst 좌표 변조 → 거부", raises(lambda: v3b_judge(j_dual_bad, quiet=True)))
+        # FJ P1-6: 미등록 kind 상태가 낮은 후보를 숨기는 공격 → 거부
+        p_uk, h_uk = reseal("fj_unk_kind", mod=lambda R2: R2["states"].append(
+            {**R2["states"][0], "sid": "extra_unk", "cid": "extra_unk", "group": "ref_t9", "term": 9, "kind": "이완?", "converged": True, "E_eV": -9999.0}))
+        ck("N7 FJ P1-6 V3b 봉인 미등록 상태 kind ('이완?') → 거부", raises(lambda: v3b_states(p_uk, h_uk)))
+        # FJ P0-2 & P1-6: 실제 build --plane 210 → sweep --preflight 종단 통과 · 후보 누락 · separable 위조 · 면외 이동 거부
+        b210_dir = os.path.join(T, "real_210")
+        rb210 = subprocess.run([sys.executable, "-I", os.path.join(HERE, "gb_csl_bicrystal.py"), "build", "--plane", "210", "--out", b210_dir],
+                               capture_output=True, text=True, timeout=180)
+        p210 = os.path.join(b210_dir, "candidates_210.json")
+        ck("P6 FJ P0-2 실제 build --plane 210 → sweep --preflight 종단 통과",
+           rb210.returncode == 0 and sweep(p210, None, want_sha=_sha(p210), preflight=True, quiet=True) == (0, None), rb210.stderr[-200:])
+        c210_orig = json.load(open(p210, encoding="utf-8"))
+        si210 = next(i_ for i_, g_ in enumerate(c210_orig["sets"]) if g_["translations"])
+        c210_miss = json.loads(json.dumps(c210_orig))
+        c210_miss["sets"][si210]["translations"].pop()
+        p210_miss = os.path.join(T, "c210_miss.json"); _dump(p210_miss, c210_miss)
+        ck("N6 FJ P1-6 등록 면 (210) 후보 12 개 중 1 개 누락 → preflight 거부",
+           raises(lambda: sweep(p210_miss, None, want_sha=_sha(p210_miss), preflight=True, quiet=True)))
+        c210_sep = json.loads(json.dumps(c210_orig))
+        k_false = next(k_ for k_, v_ in c210_sep["sets"][si210]["separable_delta0"].items() if v_ is False)
+        c210_sep["sets"][si210]["separable_delta0"][k_false] = True
+        p210_sep = os.path.join(T, "c210_sep.json"); _dump(p210_sep, c210_sep)
+        ck("N6 FJ P1-6 기하 그대로 두고 separable_delta0 만 True 로 위조 → 거부",
+           raises(lambda: sweep(p210_sep, None, want_sha=_sha(p210_sep), preflight=True, quiet=True)))
+        c_tsep = toy_candidates()
+        c_tsep["sets"][0]["separable_delta0"][B.GB_MID] = False
+        p_tsep = os.path.join(T, "cand_toy_sep.json"); _dump(p_tsep, c_tsep)
+        ck("N6 FJ P1-6 비등록 면 (toy) 에서도 separable_delta0 기하 불일치 위조 → 거부", raises(lambda: load_candidates(p_tsep)))
+        c_tz = toy_candidates()
+        c_tz["sets"][0]["translations"][0]["t_A"] = [0.0, 0.0, 1.0]
+        p_tz = os.path.join(T, "cand_tz.json"); _dump(p_tz, c_tz)
+        ck("N6 FJ P1-6 면외 이동 벡터 t_z ≠ 0 → 거부", raises(lambda: load_candidates(p_tz)))
+        # FJ P1-5: rigid.jsonl 행별 지문 누락/외부 이식/격자 외 δ/중복 키 거부 + relax_job 외부 결과 쌍 거부 + 런타임 지문
+        o_rg = os.path.join(T, "fj_rigid_base")
+        os.makedirs(o_rg)
+        shutil.copyfile(os.path.join(o1, "sweep_meta.json"), os.path.join(o_rg, "sweep_meta.json"))
+        cid0_ = cands[0]["cid"]
+        fp_o1 = json.load(open(os.path.join(o1, "sweep_meta.json"), encoding="utf-8"))["exec_fingerprint"]
+        cfp_lj = _calc_fingerprint(calc)
+        open(os.path.join(o_rg, "rigid.jsonl"), "w", encoding="utf-8").write(json.dumps({"cid": cid0_, "delta_A": 0.0, "E_eV": -1.0, "calc_fingerprint": cfp_lj}) + "\n")
+        ck("N6 FJ P1-5 rigid.jsonl 실행 지문 누락 행 (calc_fingerprint 는 일치) → 거부", raises(lambda: sweep(cpath, o_rg, calc_kind="lj", device="cpu", quiet=True)))
+        open(os.path.join(o_rg, "rigid.jsonl"), "w", encoding="utf-8").write(
+            json.dumps({"cid": cid0_, "delta_A": max(GAPS) + 1.0, "E_eV": -1.0, "exec_fingerprint": fp_o1, "calc_fingerprint": cfp_lj}) + "\n")
+        ck("N6 FJ P1-5 rigid.jsonl 격자 외 delta_A → 거부", raises(lambda: sweep(cpath, o_rg, calc_kind="lj", device="cpu", quiet=True)))
+        row_ok_rg = json.dumps({"cid": cid0_, "delta_A": 0.0, "E_eV": -1.0, "exec_fingerprint": fp_o1, "calc_fingerprint": cfp_lj})
+        open(os.path.join(o_rg, "rigid.jsonl"), "w", encoding="utf-8").write(row_ok_rg + "\n" + row_ok_rg + "\n")
+        ck("N6 FJ P1-5 rigid.jsonl 중복 (cid, delta_A) 키 → 거부", raises(lambda: sweep(cpath, o_rg, calc_kind="lj", device="cpu", quiet=True)))
+        rg_lines = [json.loads(x_) for x_ in open(os.path.join(o1, "rigid.jsonl"), encoding="utf-8").read().splitlines() if x_.strip()]
+        ck("P6 FJ P1-5 정상 작성 rigid.jsonl 모든 행에 exec_fingerprint · calc_fingerprint 포함",
+           bool(rg_lines) and all(r_.get("exec_fingerprint") == fp_o1 and r_.get("calc_fingerprint") == cfp_lj for r_ in rg_lines))
+        rd_a, rd_b = os.path.join(T, "fj_rj_a"), os.path.join(T, "fj_rj_b")
+        relax_job(x1, calc, rd_a, "jobA", {}, quiet=True, exec_fp="samefp")
+        relax_job(x2, calc, rd_b, "jobB", {}, quiet=True, exec_fp="samefp")
+        shutil.copyfile(os.path.join(rd_b, "raw_result.json"), os.path.join(rd_a, "raw_result.json"))
+        shutil.copyfile(os.path.join(rd_b, "relaxed.extxyz"), os.path.join(rd_a, "relaxed.extxyz"))
+        ck("N6 FJ P1-5 relax_job 외부 (raw_result.json · relaxed.extxyz) 쌍 복사 → 거부",
+           raises(lambda: relax_job(x1, calc, rd_a, "jobA", {}, quiet=True, exec_fp="samefp")))
+        # init.json 에 raw_result_sha256 없이 relaxed_extxyz_sha256 만 맞춘 경우에도 raw_result.json 의 job/init_structure_sha256 결속이 독립적으로 거부
+        rd_a2 = os.path.join(T, "fj_rj_a2")
+        shutil.copytree(rd_a, rd_a2)
+        ia2 = json.load(open(os.path.join(rd_a2, "init.json"), encoding="utf-8"))
+        ia2.pop("raw_result_sha256", None)
+        ia2["relaxed_extxyz_sha256"] = _sha(os.path.join(rd_a2, "relaxed.extxyz"))
+        _dump(os.path.join(rd_a2, "init.json"), ia2)
+        ck("N6 FJ P1-5 relax_job init.json 해시만 맞춘 외부 raw_result.json (job/init 불일치) → 거부",
+           raises(lambda: relax_job(x1, calc, rd_a2, "jobA", {}, quiet=True, exec_fp="samefp")))
+        ci_fp0 = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
+                  "checkpoint": {"sha256": "a" * 64}, "fairchem.core": "1.0", "torch": "2.0", "cuda": "12.1", "device": "cuda"}
+        fp_rt0 = _exec_fingerprint("x", "111", ci_fp0, None)[0]
+        ck("P6 FJ P1-5 _exec_fingerprint 가 fairchem/torch/cuda/device 변경에도 반응",
+           all(fp_rt0 != _exec_fingerprint("x", "111", {**ci_fp0, k_: "other"}, None)[0] for k_ in ("fairchem.core", "torch", "cuda", "device")))
+        # FJ P2-10: 봉인 전 중단 뒤 보류 재개 시 앞선 *_main_bound.json 잔존 파일 제거
+        o_st = os.path.join(T, "fj_stale_exp")
+        old_seal_fn = _seal
+        globals()["_seal"] = lambda *a_, **k_: (_ for _ in ()).throw(RuntimeError("sim_stop"))
+        try:
+            sweep(cpath, o_st, calc_kind="lj", device="cpu", quiet=True)
+        except RuntimeError:
+            pass
+        finally:
+            globals()["_seal"] = old_seal_fn
+        ck("P6 FJ P2-10 봉인 직전 중단 시 임시 main_bound 파일 생성 확인",
+           all(os.path.isfile(os.path.join(o_st, "states", f"toy_W{GB_NUM[k_]}_main_bound.json")) for k_ in B.GBS))
+        old_v3_st = V3_CHECK_IMPL
+        _st_n = {"n": 0}
+        def _v3_fail_on_replay(at_):
+            _st_n["n"] += 1
+            return {"ok": False, "why": "replay export fail"} if _st_n["n"] > 12 else {"ok": True, "why": None}
+        V3_CHECK_IMPL = _v3_fail_on_replay
+        try:
+            rc_st, _ = sweep(cpath, o_st, calc_kind="lj", device="cpu", quiet=True)
+        finally:
+            V3_CHECK_IMPL = old_v3_st
+        R_st = json.load(open(os.path.join(o_st, "sweep_toy.json"), encoding="utf-8"))
+        ck("N6 FJ P2-10 보류 재개 시 앞선 미봉인 *_main_bound.json 잔존 파일 삭제 확인",
+           rc_st == 0 and all(R_st["v3_inputs"][k_]["ready"] is False and R_st["v3_inputs"][k_]["file"] is None
+                              and not os.path.exists(os.path.join(o_st, "states", f"toy_W{GB_NUM[k_]}_main_bound.json"))
+                              for k_ in B.GBS))
+
         D3_IMPL = ATM_IMPL = EQ4_IMPL = None
         import importlib.util
         e3, note = _d3({"b": (["Li"], [[0.0, 0.0, 0.0]], [[5.0, 0, 0], [0, 5.0, 0], [0, 0, 5.0]])})
@@ -3327,6 +3896,8 @@ def _mutants(names=None):
         with tempfile.TemporaryDirectory() as T:
             os.makedirs(os.path.join(T, "tools"))
             shutil.copytree(HERE, os.path.join(T, "tools", "wad"), ignore=shutil.ignore_patterns("__pycache__"))
+            if os.path.isdir(os.path.join(REPO, "tools", "lib")):
+                os.symlink(os.path.join(REPO, "tools", "lib"), os.path.join(T, "tools", "lib"))
             os.symlink(os.path.join(REPO, "db"), os.path.join(T, "db"))
             p = os.path.join(T, "tools", "wad", "gb_theta_uma.py")
             src = open(p, encoding="utf-8").read()
@@ -3441,15 +4012,15 @@ MUTANTS = (
     ("m21 1 단계 G3 검사 끔", 'if g3 != "통과":', "if False:"),
     ("m22 ⑦ ④ 걸리면 뺌 (개정 1 꼴)", "        acc.append(cid)\n    return acc, recs", "        if r.get(\"ok\"):\n            acc.append(cid)\n    return acc, recs"),
     ("m23 ⑥ 겹침 건너뛰기 끔", "if ov < B.OVERLAP_MIN:", "if False:"),
-    ("m24 이어 돌리기 해시 무시", 'if I.get("init_sha256") == h and', "if True and"),
+    ("m24 이어 돌리기 해시 무시", 'if I.get("init_sha256") == h:', "if True:"),
     ("m25 ⑨ 미수렴 뺌 끔", 'ok = sorted([s for s in states if s["converged"]]', "ok = sorted([s for s in states]"),
     ("m26 c ≠ c0 + δ 검사 끔", 'if abs(cell[2, 2] - (c0 + float(p["delta_A"]))) > 1e-6:', "if False:"),
     ("m27 주 점 데카르트 대조 끔", "if syms != s0 or np.abs(cell[:2] - c00[:2]).max() > PROBE_TOL or np.abs(xyz - x0).max() > PROBE_TOL:", "if False:"),
     ("m28 단위 검사 끔", 'if ua not in ("angstrom", "crystal"):', "if False:"),
     ("m29 가짜 계산기 봉인 판정 허용", '!= "uma" and not allow_mock:', '!= "uma" and False:'),
     ("m30 CSV sha256 대조 끔", "if want is None or _sha(dft_csv) != want:", "if False:"),
-    ("m31 UMA 체크포인트 결박 끔", "            if not found:\n", "            if False:\n"),
-    ("m32 이어 돌리기 끝 구조 sha256 무시", 'and R.get("relaxed_sha256") == _sha(xp):', ":"),
+    ("m31 UMA 체크포인트 결박 끔", "        if not loaded:\n", "        if False:\n"),
+    ("m32 이어 돌리기 끝 구조 sha256 무시", 'if R.get("relaxed_sha256") == x_sha and R.get("relaxed_extxyz_sha256") == x_sha:', "if True:"),
     ("m33 ⑨ 고른 꼴만 범위에 진 꼴 섞음", 'and variant_of.get(s) == chosen_variant]', "]"),
     ("m34 ⑧ 다듬음 미수렴이어도 다듬기 전 상태를 뺌", '        if raw["converged_fmax"]:\n            s0["kind"]', '        if True:\n            s0["kind"]'),
     ('m35 ① 벌크 게이트 끔 (후보 파일 sha256)', 'if got != want_bulk_sha:', 'if False:'),
@@ -3482,7 +4053,7 @@ MUTANTS = (
     ('m62 V3b 판정 봉인 대조 끔', 'if not cs["pass"]:', 'if False:'),
     ('m63 V3b 판정 manifest 꼴 점검 끔', 'if man.get("schema") != V3B_SCHEMA or man.get("mode") != "v3b-scf":', 'if False:'),
     ('m64 V3b 시험 봉인 판정 허용', 'if man.get("mock") and not allow_mock:', 'if False:'),
-    ('m65 V3b 판정 봉인 목록 점검 끔', 'if len(tags) != V3B_N or any(not isinstance(t, str) or t + ".in" not in listed for t in tags) or "manifest.json" not in listed or man.get("chosen_tag") != tags[0]:', 'if False:'),
+    ('m65 V3b 판정 봉인 목록 점검 끔', 'if len(tags) != V3B_N or any(not isinstance(t, str) or t + ".in" not in listed for t in tags) or "manifest.json" not in listed or "R0.txt" not in listed or "PSEUDO_SHA256" not in listed or man.get("chosen_tag") != tags[0]:', 'if False:'),
     ('m66 V3b R1 점검 끔', 'good, w = G.r1_check(r, "scf")', 'good, w = True, []'),
     ('m67 V3b 원자 수 점검 끔', 'if mm is None or int(mm.group(1)) != nat:', 'if False:'),
     ("m68 V3b SCF 한 점 ('!' 하나) 점검 끔", 'if r["n_scf"] != 1:', 'if False:'),
@@ -3539,6 +4110,27 @@ MUTANTS = (
     ('m117 Q9 relax_job 실행/계산기 지문 대조 끔', 'if not isinstance(I, dict) or I.get("calc_fingerprint") != cfp or I.get("exec_fingerprint") != efp:', 'if False:'),
     ('m118 Q9 sweep 실행 지문 대조 끔', 'if cands and prev_meta.get("exec_fingerprint") != fp:', 'if False:'),
     ('m119 Q9 잘린 rigid.jsonl 거부 끔', 'if raw_rp and not raw_rp.endswith(b"\\n"):', 'if False:'),
+    ('m120 FJ P0-1 v1_judge loaded_calc 출처 검사 끔', 'if ck_ok.get("source") != "loaded_calc":', 'if False:'),
+    ('m121 FJ P1-4 stage1_ref_shas 경로 무관 정본 핀 끔', 'if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:', 'if False:'),
+    ('m122 FJ P1-4 v1_judge 점별 in_sha256 대조 끔', 'if p.get("in_sha256") != want_in:', 'if False:'),
+    ('m123 FJ P0-3 v3b_judge STOPPED.txt 검사 끔', 'if os.path.exists(os.path.join(d, "STOPPED.txt")):', 'if False:'),
+    ('m124 FJ P0-3 v3b_judge done.txt RC=0 검사 끔', 'if len(lines) != 1 or not re.match(r"^RC=0(?:\\s|$)", lines[0]):', 'if False:'),
+    ('m125 FJ P0-3 v3b_judge 누락 영수증 검사 끔', 'if not os.path.isfile(rp):\n        raise Refuse(f"V3b 단계 {tag} 성공 영수증 ({tag}.receipt) 이 없다 — 실패/미완료/미검증 잡 판정 거부")', 'if not os.path.isfile(rp):\n        return V3B_RUNTIME_SHA256, "0" * 64'),
+    ('m126 FJ P0-3 v3b_judge 영수증 OUT_SHA256 대조 끔', 'if kv.get("OUT_SHA256") != _sha(out_path):', 'if False:'),
+    ('m127 FJ P0-3 v3b_judge 영수증 PP_SHA256 대조 끔', 'if kv.get("PP_SHA256") != pp_list_sha:', 'if False:'),
+    ('m128 FJ P0-3 v3b_judge 정본 RUNTIME_SHA256 대조 끔', 'if not allow_mock and rt_common != V3B_RUNTIME_SHA256:', 'if False:'),
+    ('m129 FJ P1-7 v3b_prepare SHA256SUMS 에서 PSEUDO_SHA256 뺌', 'sums += [f"{G.sha256_text(mtxt)}  manifest.json", f"{G.sha256_text(r0t)}  R0.txt", f"{pp_list_sha}  PSEUDO_SHA256"]', 'sums += [f"{G.sha256_text(mtxt)}  manifest.json", f"{G.sha256_text(r0t)}  R0.txt"]'),
+    ('m130 FJ P1-7 v3b_judge 정본 PP 4종 핀 대조 끔', 'if len(lines) != len(V3B_PSEUDO_SHA256) or got_map != V3B_PSEUDO_SHA256 or pp_sha != want_sha:', 'if False:'),
+    ('m131 FJ P1-5 rigid.jsonl 누락 exec_fingerprint 허용', 'if r.get("exec_fingerprint") != fp:', 'if r.get("exec_fingerprint") is not None and r.get("exec_fingerprint") != fp:'),
+    ('m132 FJ P1-5 rigid.jsonl 허용 격자 delta_A 검사 끔', 'if d_round not in allowed_gaps:', 'if False:'),
+    ('m133 FJ P1-5 rigid.jsonl 중복 키 검사 끔', 'if k_pair in done:', 'if False:'),
+    ('m134 FJ P1-5 relax_job 외부 raw_result.json 결속 검사 끔', '                if (not isinstance(R, dict) or R.get("job") != job or R.get("init_structure_sha256") != h\n                        or R.get("calc_fingerprint") != cfp or R.get("exec_fingerprint") != efp):', '                if False:'),
+    ('m135 FJ P1-6 후보 separable_delta0 기하 재검증 끔', 'if r["separable_delta0"] != want_sep0:', 'if False:'),
+    ('m136 FJ P1-6 등록 면 후보 완전성 대조 끔', 'if set(got_cands) != set(ref_cands):', 'if False:'),
+    ('m137 FJ P1-6 면외 이동 t_z 검사 끔', 'if abs(float(tv[2])) > 1e-6:', 'if False:'),
+    ('m138 FJ P1-6 V3b 미등록 상태 kind 거부 끔', 'if kind_ not in ALLOWED_STATE_KINDS:', 'if False:'),
+    ('m139 FJ P2-10 보류 재개 시 잔존 main_bound 정리 끔', '        if block_reasons:\n            _clear_main_handoff(nk)', '        if block_reasons:\n            pass'),
+    ('m140 FJ P3 이중 좌표표 cryst 좌표 대조 끔', 'if csyms != in_syms or np.abs(cxyz - in_xyz).max() > G.CARRY_CELL_TOL_A:', 'if False:'),
 )
 
 if __name__ == "__main__":

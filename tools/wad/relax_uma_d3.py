@@ -179,13 +179,67 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             torch.cuda.set_per_process_memory_fraction(frac, 0)
             info["vram_cap"] = {"cap_MiB": vram_cap_mib, "device_total_MiB": round(tot), "fraction": round(frac, 4),
                                 "⚠": "CUDA 컨텍스트(수백 MiB)는 이 상한 밖이다"}
-        pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, inference_settings="default")
+        load_unit_paths, torch_load_paths = [], []
+
+        def _rec_path(dst, obj):
+            p = obj if isinstance(obj, (str, os.PathLike)) else getattr(obj, "name", None)
+            if isinstance(p, (str, os.PathLike)) and str(p):
+                rp = os.path.realpath(os.fspath(p))
+                if os.path.isfile(rp) and rp not in dst:
+                    dst.append(rp)
+
+        patched = []
+        mlip_mod = None
+        try:
+            import importlib
+            mlip_mod = importlib.import_module("fairchem.core.units.mlip_unit")
+        except Exception:  # noqa: BLE001
+            mlip_mod = None
+        for mod, attr, bucket, kw_keys in (
+            (pretrained_mlip, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
+            (mlip_mod, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
+            (torch, "load", torch_load_paths, ("f",)),
+        ):
+            orig_fn = getattr(mod, attr, None) if mod is not None else None
+            if callable(orig_fn) and not any(m is mod and a == attr for m, a, _ in patched):
+                def _make_wrap(fn_, bkt_, kws_):
+                    def _wrap(*args, **kwargs):
+                        cand = args[0] if args else next((kwargs[k] for k in kws_ if k in kwargs), None)
+                        _rec_path(bkt_, cand)
+                        return fn_(*args, **kwargs)
+                    return _wrap
+                setattr(mod, attr, _make_wrap(orig_fn, bucket, kw_keys))
+                patched.append((mod, attr, orig_fn))
+        try:
+            pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, inference_settings="default")
+        finally:
+            for mod, attr, orig_fn in reversed(patched):
+                setattr(mod, attr, orig_fn)
         base = FAIRChemCalculator(pu, task_name="omat")
+        attr_paths = []
+        for obj in (base, pu, getattr(base, "predictor", None), getattr(base, "predict_unit", None)):
+            if obj is None:
+                continue
+            for attr in ("checkpoint_path", "ckpt_path", "model_path", "_checkpoint_path"):
+                v = getattr(obj, attr, None)
+                if isinstance(v, (str, os.PathLike)) and str(v):
+                    _rec_path(attr_paths, v)
+        if attr_paths or load_unit_paths:
+            proven = list(dict.fromkeys(attr_paths + load_unit_paths))
+        else:
+            pt_only = [p for p in torch_load_paths if p.lower().endswith((".pt", ".pth", ".ckpt", ".safetensors"))]
+            proven = list(dict.fromkeys(pt_only or torch_load_paths))
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
-                     "model": "uma-s-1p1", "task": "omat", "inference_settings": "default"})
-        ck = sorted(glob.glob(os.path.expanduser("~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True)
-                    + glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True))
-        info["checkpoint"] = [{"path": os.path.realpath(c), "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in ck] or "⚠ 체크포인트 파일을 못 찾았다 — 결박 불가"
+                     "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
+                     "loaded_checkpoint_paths": proven,
+                     "loaded_checkpoint_path": proven[0] if len(proven) == 1 else None})
+        if len(proven) == 1:
+            c0 = proven[0]
+            info["checkpoint"] = [{"path": c0, "sha256": _sha(c0), "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
+        else:
+            ck = sorted(glob.glob(os.path.expanduser("~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True)
+                        + glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True))
+            info["checkpoint"] = [{"path": os.path.realpath(c), "sha256": _sha(c), "MB": round(os.path.getsize(c) / 2 ** 20)} for c in ck] or "⚠ 체크포인트 파일을 못 찾았다 — 결박 불가"
     else:
         raise SlabError(f"모르는 계산기 {kind}")
     if d3_kind == "none":
