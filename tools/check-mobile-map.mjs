@@ -29,6 +29,59 @@ async function checkRecords(page) {
   const source = records.locator('.study__connect a[href]');
   await source.waitFor({ state: 'visible' });
   assert.equal(await source.getAttribute('href'), words.today.url);
+  return records;
+}
+
+async function checkDailyRecords(page) {
+  // Reverse the file order so falling back to the full deck cannot pass as today's review.
+  await page.evaluate(() => {
+    const ja = Object.fromEntries(Array.from({ length: 31 }, (_, i) => [i + 1, ['star', 'moon']]));
+    localStorage.setItem('nihonchizu.private-deck.v1', JSON.stringify({
+      schemaVersion: 1, deckId: 'mobile-test', title: '테스트 단어장', today: { ja, en: {} },
+      cards: [
+        { id: 'moon', ja: '月', reading: 'つき', ko: '달' },
+        { id: 'star', ja: '星', reading: 'ほし', ko: '별' },
+      ],
+    }));
+  });
+  await page.goto('about:blank');
+  await page.goto(new URL('#words', base).href);
+  const records = await checkRecords(page);
+  const card = records.locator('.study__card');
+  const expression = card.locator('.study__expression');
+  await expression.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await expression.textContent(), '星');
+
+  // Measure before any tap or focus. The lower part of the card may extend below a short landscape screen.
+  const layout = await records.evaluate(panel => {
+    const notebook = document.getElementById('words-page');
+    const viewport = notebook.getBoundingClientRect();
+    const rect = selector => panel.querySelector(selector).getBoundingClientRect();
+    const text = rect('.study__expression');
+    return {
+      scroll: notebook.scrollTop, windowScroll: window.scrollY,
+      fits: text.top >= Math.max(0, viewport.top) && text.bottom <= Math.min(innerHeight, viewport.bottom)
+        && text.left >= 0 && text.right <= innerWidth,
+      x: text.left + text.width / 2, y: text.top + text.height / 2,
+      cardBottom: rect('.study__card').bottom, toolbarTop: rect('.study__toolbar').top,
+      linkTop: rect('.study__connect a[href]').top,
+    };
+  });
+  assert.equal(layout.scroll, 0);
+  assert.equal(layout.windowScroll, 0);
+  assert(layout.fits, `First expression out of view: ${JSON.stringify(layout)}`);
+  assert(layout.cardBottom <= layout.toolbarTop && layout.cardBottom <= layout.linkTop,
+    `Expected the card before controls and Notion: ${JSON.stringify(layout)}`);
+
+  await page.touchscreen.tap(layout.x, layout.y);
+  assert.equal(await card.getAttribute('data-face'), 'back');
+  assert.equal(await expression.textContent(), '별');
+  await records.getByRole('button', { name: '다음', exact: true }).tap();
+  assert.equal(new URL(page.url()).hash, '#words');
+  assert.equal(await card.getAttribute('data-face'), 'front');
+  assert.equal(await expression.textContent(), '月');
+  assert.equal(await records.locator('.study__count').textContent(), '2 / 2');
 }
 
 async function check(page) {
@@ -92,6 +145,7 @@ async function check(page) {
     assert((await node.textContent()).includes(value), query);
     await checkCenters(page, selector);
   }
+  await checkDailyRecords(page);
 }
 
 try {

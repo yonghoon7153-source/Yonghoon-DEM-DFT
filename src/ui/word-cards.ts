@@ -82,7 +82,7 @@ export function createWordCards(onLeaveNotion?: () => void) {
 
 function createCardPanel(original: WordDeck | undefined, known: Set<string>, marksWarning: string) {
   const isPublic = !!original;
-  // The Notion original is available even without a locally cached deck.
+  // Never present the public deck as a user's records on a new device.
   const emptyDeck: WordDeck = { schemaVersion: 1, deckId: '', title: '', cards: [] };
   let deck = original ?? emptyDeck, language: StudyLanguage = 'ja', mode: 'cards' | 'list' = 'cards';
   let index = 0, flipped = false, onlyUnknown = false, order: WordCard[] = [];
@@ -143,34 +143,51 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   let listLimit = 40;
   const file = el('input', { type: 'file', accept: '.json,application/json', class: 'sr-only', tabindex: '-1', 'aria-label': '내 단어장 파일' });
   const load = button('내 단어장 불러오기', 'study__text-button');
-  const welcome = el('div', { class: 'study__connect' },
+  const openDeck = button('내 카드 불러오기', 'study__button study__flip');
+  const cover = el('div', { class: 'study__cover' },
+    el('span', { class: 'study__tape', 'aria-hidden': 'true' }),
+    el('span', { class: 'study__cover-label', lang: 'ja' }, 'わたしの単語帳'),
+    el('h2', {}, '내 단어장으로 복습하기'),
+    el('p', {}, '이 기기에서 처음이라면 study-connection.json을 한 번 선택해 주세요. 다음부터 오늘의 카드가 바로 열려요.'),
+    openDeck);
+  const originalLink = el('div', { class: 'study__connect' },
     el('a', { class: 'words__open', href: words.today.url, target: '_blank', rel: 'noopener noreferrer' },
       `Notion에서 ${words.today.title} 열기`,
       el('span', { class: 'words__arrow', 'aria-hidden': 'true' }, '↗'),
-      el('span', { class: 'sr-only' }, ' (새 탭)')),
-    el('p', {}, '식문화·일상 일본어와 오늘 복습할 회화를 한곳에서 볼 수 있어요.'));
+      el('span', { class: 'sr-only' }, ' (새 탭)')));
   const forget = button('이 기기의 단어장 지우기', 'study__text-button');
   const syncMessage = el('p', { class: 'study__save-note', role: 'status' });
   const refresh = button('지금 새로 받기', 'study__text-button');
   const importPanel = el('details', { class: 'study__import' },
     el('summary', {}, '단어장 관리'),
-    el('p', {}, '여기서 내 카드를 보려면 개인 파일(study-connection.json)을 한 번 불러오세요. 자동 갱신 없이 단어장 JSON만 불러올 수도 있어요. 카드와 학습 표시는 이 브라우저와 도메인에만 저장돼요.'),
+    el('p', {}, '자동 갱신에는 study-connection.json을 사용해요. 단어장 JSON만 불러오면 자동 갱신이 꺼져요. 카드와 학습 표시는 브라우저와 도메인별로 저장돼요.'),
     el('div', { class: 'study__import-actions' }, load, forget, refresh),
   );
-  const studyView = el('div', {},
-    el('div', { class: 'study__top' }, el('div', {}, name, subtitle), modes),
-    el('div', { class: 'study__toolbar' }, scopes, tabs, mix),
-    el('div', { class: 'study__filters' }, query, category, unknown),
-    el('div', { class: 'study__meta' }, count, learned), progress,
-    saveWarning, scene, navigation, ratings, detail, source, list, more,
+  const toolbar = el('div', { class: 'study__toolbar' }, scopes, tabs, mix);
+  const filters = el('div', { class: 'study__filters' }, query, category, unknown);
+  const review = [saveWarning, scene, navigation, ratings, detail, source];
+  const studyView = el('div', { class: isPublic ? 'study__public' : 'study__personal' });
+  if (isPublic) {
+    studyView.append(
+      el('div', { class: 'study__top' }, el('div', {}, name, subtitle), modes),
+      toolbar, filters, el('div', { class: 'study__meta' }, count, learned), progress, ...review,
+    );
+  } else {
+    // Keep the actual flashcard first, including in keyboard and screen reader order.
+    studyView.append(
+      el('div', { class: 'study__top' }, el('div', { class: 'study__position' }, subtitle, count), modes),
+      progress, ...review,
+      el('div', { class: 'study__meta' }, name, learned), toolbar, filters,
+    );
+  }
+  studyView.append(list, more,
     el('p', { id: 'study-shortcuts', class: 'study__shortcuts' }, '카드를 눌러 뒤집기 · 카드에서 ← → 이동 · Space로 뜻 보기'),
     el('p', { class: 'study__save-note' }, '별표와 학습 표시는 이 브라우저에서 사이트별로 저장돼요. Notion 암기 기록은 바뀌지 않아요.'),
     syncMessage,
   );
-  if (!isPublic) root.append(welcome, file);
-  root.append(studyView);
-  if (!isPublic) root.append(importPanel);
-  root.append(message, status);
+  if (!isPublic) root.append(cover, file);
+  root.append(studyView, message, status);
+  if (!isPublic) root.append(originalLink, importPanel);
 
   const key = (c: WordCard) => `${deck.deckId}:${language}:${c.id}`;
   function persistKnown() {
@@ -220,7 +237,8 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
   function render() {
     const c = order[index];
     const needsConnection = !isPublic && !savedDeck;
-    welcome.classList.toggle('has-deck', !!savedDeck);
+    cover.hidden = !needsConnection;
+    importPanel.hidden = needsConnection;
     studyView.hidden = needsConnection;
     forget.hidden = !savedDeck;
     refresh.hidden = !connection;
@@ -233,7 +251,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     name.textContent = isPublic ? '기본 생활 회화' : deck.title;
     const dateLabel = `${Number(day.key.slice(5, 7))}월 ${day.dayOfMonth}일`;
     subtitle.textContent = scope === 'today'
-      ? `${dateLabel} · 한국 시간 · ${isPublic ? '기본 카드' : 'Notion 오늘'}`
+      ? `${dateLabel} · ${isPublic ? '한국 시간 · 기본 카드' : '오늘 복습'}`
       : scope === 'saved' ? '이 단어장에서 별표로 저장한 단어'
       : isPublic || deck.today ? '전체 단어' : '전체 단어 · 이 파일에는 복습 날짜가 없어요.';
     today.hidden = !isPublic && !deck.today;
@@ -368,6 +386,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
       || event.target.matches('input, select, textarea') || event.target.isContentEditable) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); move(event.key === 'ArrowLeft' ? -1 : 1); }
   });
+  openDeck.addEventListener('click', () => file.click());
   load.addEventListener('click', () => file.click());
   function cancelRefresh() { generation++; request?.abort(); request = undefined; }
   function persistDeck() {
@@ -391,11 +410,15 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     query.value = ''; category.value = ''; onlyUnknown = false; mixedIds = undefined;
   }
   function installDeck(imported: WordDeck, preserve: boolean) {
-    const focusNewDeck = !savedDeck && root.isConnected &&
-      (document.activeElement === document.body || document.activeElement === file || document.activeElement === load);
+    const focusNewDeck = !preserve && root.isConnected && !root.closest('[hidden]') &&
+      [document.body, file, load, openDeck].some(node => node === document.activeElement);
     savedDeck = imported;
     showDeck(imported, preserve);
-    if (focusNewDeck) (order.length ? card : ja).focus({ preventScroll: true });
+    if (focusNewDeck) {
+      const target = order.length ? card : scene.querySelector('button')!;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'nearest' });
+    }
   }
   async function receive(candidate: StudyConnection, connecting = false) {
     if (request) return;
@@ -465,7 +488,7 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     try { localStorage.removeItem(DECK_KEY); }
     catch { message.textContent = '브라우저의 저장된 단어장을 지우지 못했어요. 브라우저 설정에서 이 사이트 데이터를 확인해 주세요.'; return; }
     cancelRefresh(); importing = false; connection = undefined; revision = ''; syncMessage.textContent = '';
-    savedDeck = undefined; showDeck(emptyDeck); load.focus();
+    savedDeck = undefined; importPanel.open = false; showDeck(emptyDeck); openDeck.focus();
     message.textContent = '이 기기의 단어장 사본을 지웠어요. Notion 원본과 학습 표시는 유지돼요.';
   });
   preparePool(); select();
@@ -475,9 +498,13 @@ function createCardPanel(original: WordDeck | undefined, known: Set<string>, mar
     cancelRefresh();
   }
   function enter() {
-    if (!isPublic && deck.today && (scope !== 'today' || language !== 'ja' || query.value || category.value || onlyUnknown)) {
-      resetReview();
-      preparePool(); select();
+    if (savedDeck) {
+      const showToday = deck.today && (scope !== 'today' || language !== 'ja' || query.value || category.value || onlyUnknown);
+      if (showToday || mode === 'list') {
+        mode = 'cards';
+        if (showToday) resetReview();
+        preparePool(); select();
+      }
     }
     maybeRefresh();
   }

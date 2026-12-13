@@ -16,7 +16,12 @@ try {
   const study = p.locator('.study');
   const click = (name) => study.getByRole('button', { name, exact: true }).click();
   const tab = name => p.getByRole('tab', { name, exact: true });
+  const loadCards = study.getByRole('button', { name: '내 카드 불러오기', exact: true });
   const management = study.locator('details.study__import');
+  async function chooseDeck(button, file) {
+    const [chooser] = await Promise.all([p.waitForEvent('filechooser'), button.click()]);
+    await chooser.setFiles(file);
+  }
   async function openManagement() {
     const summary = management.locator('summary');
     assert.equal(await summary.textContent(), '단어장 관리');
@@ -33,6 +38,8 @@ try {
   assert.equal(await p.locator('#notion-link').count(), 0);
   assert.equal(await p.getByRole('button', { name: /^(Notion 연결|내 Notion 단어장 연결)$/ }).count(), 0);
   const todayLink = p.getByRole('tabpanel').getByRole('link', { name: 'Notion에서 오늘의 일본어 단어 열기 (새 탭)', exact: true });
+  assert.ok(await loadCards.isVisible());
+  assert.equal(await management.isVisible(), false);
   assert.ok(await todayLink.isVisible());
   assert.equal(await todayLink.getAttribute('href'), 'https://app.notion.com/p/striped-weaver-ayh/c3b7a2a61afa4f83a4a832c4e057e5a9');
   assert.equal(await p.locator('.study__card:visible').count(), 0);
@@ -94,8 +101,7 @@ try {
   checks.push('flip, examples, independent language marks, filter-empty, list, keyboard, shuffle, reload');
   await p.locator('.study__search').fill('reservation');
   await tab('내 일본어 기록').click();
-  await openManagement();
-  await p.locator('input[type=file]').setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{bad') });
+  await chooseDeck(loadCards, { name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{bad') });
   await p.waitForFunction(() => document.querySelector('.study__message').textContent.includes('JSON'));
   assert.equal(await p.locator('.study__card:visible').count(), 0);
   const imported = { schemaVersion: 1, deckId: 'qa-only', title: '개인 단어장', cards: [
@@ -115,7 +121,7 @@ try {
       return original.call(this);
     };
   });
-  await p.locator('input[type=file]').setInputFiles(sameFile);
+  await chooseDeck(loadCards, sameFile);
   await p.waitForFunction(() => typeof window.releaseDeckRead === 'function');
   await tab('생활회화').click();
   await p.evaluate(() => window.releaseDeckRead());
@@ -123,12 +129,13 @@ try {
   assert.match(await study.locator('.study__message').textContent(), /다시 선택/);
   assert.equal(await p.locator('input[type=file]').inputValue(), '');
   assert.equal(await p.evaluate(() => localStorage.getItem('nihonchizu.private-deck.v1')), null);
-  await openManagement();
-  const chooserPending = p.waitForEvent('filechooser');
-  await management.getByRole('button', { name: '내 단어장 불러오기', exact: true }).click();
-  const chooser = await chooserPending;
-  await chooser.setFiles(sameFile);
+  await chooseDeck(loadCards, sameFile);
   await p.locator('.study__card').waitFor();
+  assert.equal(await loadCards.isVisible(), false);
+  assert.ok(await management.isVisible());
+  const cardBox = await study.locator('.study__card').boundingBox();
+  const linkBox = await todayLink.boundingBox();
+  assert.ok(cardBox && linkBox && linkBox.y >= cardBox.y + cardBox.height, 'Original link below the imported card');
   checks.push('keyboard tab activation, interrupted import, reselecting the same file');
   assert.equal(await p.locator('.study__card img').count(), 0);
   assert.equal(await p.locator('.study__source').isVisible(), false);
@@ -136,29 +143,47 @@ try {
   assert.equal(await p.locator('.study__search').inputValue(), '');
   await p.locator('.study__select').selectOption('명사');
   assert.equal(await p.locator('.study__expression').textContent(), '財布');
+  await click('목록');
+  assert.ok(await study.locator('.study__list').isVisible());
+  assert.deepEqual(await study.locator('.study__row-expression').allTextContents(), ['財布']);
   await tab('생활회화').click();
   assert.equal(await p.locator('.study__search').inputValue(), 'reservation');
   assert.equal(await p.locator('.study__count').textContent(), '1 / 1');
   await tab('내 일본어 기록').click();
+  assert.ok(await study.locator('.study__card').isVisible());
+  assert.equal(await study.locator('.study__list').isVisible(), false);
+  assert.equal(await study.getByRole('button', { name: '카드', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(await p.locator('.study__select').inputValue(), '명사');
   assert.equal(await p.locator('.study__expression').textContent(), '財布');
+  checks.push('personal tab returns to cards with its legacy deck filter intact');
   await p.locator('.study__select').selectOption('');
   await click('English'); assert.equal(await p.locator('.study__expression').textContent(), 'one English card');
   await p.reload({ waitUntil: 'networkidle' });
   assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
   assert.equal(await p.locator('.study__count').textContent(), '1 / 2');
+  assert.equal(await loadCards.isVisible(), false);
   const everyDay = Object.fromEntries(Array.from({ length: 31 }, (_, index) => [index + 1, ['noun']]));
   const datedDeck = { ...imported, today: { ja: everyDay, en: {} } };
-  await p.locator('input[type=file]').setInputFiles({ ...sameFile, buffer: Buffer.from(JSON.stringify(datedDeck)) });
+  await openManagement();
+  const reloadDeck = management.getByRole('button', { name: '내 단어장 불러오기', exact: true });
+  await chooseDeck(reloadDeck, { ...sameFile, buffer: Buffer.from(JSON.stringify(datedDeck)) });
   await p.waitForFunction(() => document.querySelector('.study__expression')?.textContent === '財布');
   assert.equal(await p.locator('.study__count').textContent(), '1 / 1');
   assert.equal(await study.getByRole('button', { name: '오늘', exact: true }).getAttribute('aria-pressed'), 'true');
+  await click('목록');
+  assert.ok(await study.locator('.study__list').isVisible());
+  await openConversation(p);
+  await tab('내 일본어 기록').click();
+  assert.ok(await study.locator('.study__card').isVisible());
+  assert.equal(await study.locator('.study__expression').textContent(), '財布');
   assert.equal(uploads.length, 0);
   await openManagement();
   checks.push('direct Notion Today link, daily import default, legacy full deck, scoped filters, offline reload and safe text');
   await click('이 기기의 단어장 지우기');
   assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
   assert.equal(await p.locator('.study__card:visible').count(), 0);
+  assert.ok(await loadCards.isVisible());
+  assert.equal(await management.isVisible(), false);
   await tab('생활회화').click();
   await p.evaluate(() => { location.hash = 'kyoto'; });
   await p.waitForFunction(() => document.getElementById('words-page').hidden);
