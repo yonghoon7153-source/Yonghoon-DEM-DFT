@@ -340,7 +340,7 @@ arm_meta(){
 verify_done_arm(){
   local a="\$1"
   "\$PY_VENV" - "\$OUT_DIR" "\$a" <<'W1G_VER_DONE_PY'
-import json, sys
+import hashlib, json, sys
 from pathlib import Path
 out_d, arm = Path(sys.argv[1]), sys.argv[2]
 dp = out_d / "done" / (arm + ".done")
@@ -348,7 +348,8 @@ jp = out_d / (arm + ".json")
 np_p = out_d / (arm + ".npz")
 if not (dp.is_file() and jp.is_file() and np_p.is_file()):
     sys.exit(1)
-if np_p.stat().st_size <= 0:
+npz_sz = np_p.stat().st_size
+if npz_sz <= 0:
     sys.exit(1)
 meta = {}
 try:
@@ -365,13 +366,34 @@ if meta.get("rc") not in ("0", "1"):
 rss_s = meta.get("ru_maxrss_kb", "")
 if (not rss_s.isdigit()) or int(rss_s) <= 0:
     sys.exit(1)
+want_jsha = meta.get("json_sha256", "")
+want_nsz = meta.get("npz_bytes", "")
+want_nsha = meta.get("npz_sha256", "")
+if (not (len(want_jsha) == 64)) or (not want_nsz.isdigit()) or (not (int(want_nsz) == npz_sz)) or (not (len(want_nsha) == 64)):
+    sys.exit(1)
 try:
-    rec = json.loads(jp.read_text(encoding="utf-8"))
+    raw_j = jp.read_bytes()
+    rec = json.loads(raw_j.decode("utf-8"))
 except Exception:
+    sys.exit(1)
+if not (hashlib.sha256(raw_j).hexdigest() == want_jsha):
     sys.exit(1)
 if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
     sys.exit(1)
 if rec.get("physics_result", False) is not False:
+    sys.exit(1)
+h_n = hashlib.sha256()
+try:
+    with np_p.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1048576), b""):
+            h_n.update(chunk)
+except Exception:
+    sys.exit(1)
+got_nsha = h_n.hexdigest()
+if not (got_nsha == want_nsha):
+    sys.exit(1)
+decl_nsha = rec.get("state_npz_sha256")
+if decl_nsha is not None and (not (decl_nsha == got_nsha)):
     sys.exit(1)
 sys.exit(0)
 W1G_VER_DONE_PY
@@ -406,7 +428,20 @@ if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
 if rec.get("physics_result", False) is not False:
     print("physics_result_not_false")
     sys.exit(1)
-print(hashlib.sha256(raw).hexdigest() + " " + str(np_p.stat().st_size))
+h_n = hashlib.sha256()
+try:
+    with np_p.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1048576), b""):
+            h_n.update(chunk)
+except Exception:
+    print("unreadable_npz")
+    sys.exit(1)
+nsha = h_n.hexdigest()
+decl_nsha = rec.get("state_npz_sha256")
+if decl_nsha is not None and (not (decl_nsha == nsha)):
+    print("state_npz_sha256_mismatch")
+    sys.exit(1)
+print(hashlib.sha256(raw).hexdigest() + " " + str(np_p.stat().st_size) + " " + nsha)
 sys.exit(0)
 W1G_VER_OUT_PY
 }
@@ -502,12 +537,12 @@ W1G_EXEC_PY
     rc="\${rc:-99}"
     ru_kb="\${ru_kb:-0}"
     t1=\$(date +%s)
-    local VER_OUT VER_RC JSHA NPZ_SZ
+    local VER_OUT VER_RC JSHA NPZ_SZ NPZ_SHA
     VER_OUT=\$(verify_arm_outputs "\$a" "\$rc")
     VER_RC=\$?
     if [ "\$VER_RC" = 0 ]; then
-      read -r JSHA NPZ_SZ <<< "\$VER_OUT"
-      printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\njson_sha256=%s\nnpz_bytes=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" "\$JSHA" "\$NPZ_SZ" > "\$D.tmp" && mv -f "\$D.tmp" "\$D"
+      read -r JSHA NPZ_SZ NPZ_SHA <<< "\$VER_OUT"
+      printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\njson_sha256=%s\nnpz_bytes=%s\nnpz_sha256=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" "\$JSHA" "\$NPZ_SZ" "\$NPZ_SHA" > "\$D.tmp" && mv -f "\$D.tmp" "\$D"
       echo "[lane\$k][DONE] \$a rc=\$rc wall_s=\$((t1 - t0)) ru_maxrss_kb=\$ru_kb" >> "\$LLOG"
     else
       printf 'arm=%s\nlane=%s\nrc=%s\nwall_s=%s\nru_maxrss_kb=%s\nreason=%s\n' "\$a" "\$k" "\$rc" "\$((t1 - t0))" "\$ru_kb" "\$VER_OUT" > "\$F.tmp" && mv -f "\$F.tmp" "\$F"
@@ -601,24 +636,48 @@ do_start_stage2(){
     echo "STOP stage1 verdict file missing: $S1_VERDICT"
     return 2
   fi
-  "$PY_VENV" - "$S1_VERDICT" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not GO/GO stage2_eligible"; return 2; }
+  "$PY_VENV" - "$S1_VERDICT" "$LABEL" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not verified GO/GO stage2_eligible"; return 2; }
 import json, sys
 try:
     d = json.loads(open(sys.argv[1], encoding="utf-8").read())
 except Exception:
     sys.exit(2)
+want_label = sys.argv[2]
 if not isinstance(d, dict):
     sys.exit(2)
+seeds = d.get("seeds")
+if not isinstance(seeds, dict):
+    sys.exit(2)
+seeds_ok = True
+for sk in ("s101", "s202"):
+    sd = seeds.get(sk)
+    if not isinstance(sd, dict):
+        seeds_ok = False
+        break
+    if not (
+        sd.get("mechanical_verdict") == "GO"
+        and sd.get("transport_verdict") == "GO"
+        and sd.get("tech_reasons") == []
+        and sd.get("mech_reasons") == []
+        and sd.get("transport_reasons") == []
+    ):
+        seeds_ok = False
+        break
 ok = (
-    d.get("mechanical_verdict") == "GO"
+    d.get("gate") == "EVAL_W1G_REFINE_10C_12C"
+    and d.get("stage") == 1
+    and d.get("label") == want_label
+    and d.get("mechanical_verdict") == "GO"
     and d.get("transport_verdict") == "GO"
     and d.get("stage2_eligible") is True
-    and d.get("physics_result", False) is False
-    and d.get("stage3_go", False) is False
-    and d.get("three_dimensional_go", False) is False
-    and (not d.get("tech_reasons"))
-    and (not d.get("mech_reasons"))
-    and (not d.get("transport_reasons"))
+    and d.get("physics_result") is False
+    and d.get("stage3_go") is False
+    and d.get("three_dimensional_go") is False
+    and d.get("g0_evidence_errors") == []
+    and d.get("tech_reasons") == []
+    and d.get("mech_reasons") == []
+    and d.get("transport_reasons") == []
+    and seeds_ok
 )
 sys.exit(0 if ok else 2)
 W1G_S1V_PY
@@ -668,7 +727,11 @@ all_arms = stage1_arms + stage2_arms
 def _is_verified_arm(arm):
     dp = out_dir / "done" / (arm + ".done")
     jp = out_dir / (arm + ".json")
-    if not (dp.is_file() and jp.is_file()):
+    np_p = out_dir / (arm + ".npz")
+    if not (dp.is_file() and jp.is_file() and np_p.is_file()):
+        return False
+    npz_sz = np_p.stat().st_size
+    if npz_sz <= 0:
         return False
     meta = {}
     try:
@@ -685,13 +748,34 @@ def _is_verified_arm(arm):
     rss_s = meta.get("ru_maxrss_kb", "")
     if (not rss_s.isdigit()) or int(rss_s) <= 0:
         return False
+    want_jsha = meta.get("json_sha256", "")
+    want_nsz = meta.get("npz_bytes", "")
+    want_nsha = meta.get("npz_sha256", "")
+    if (not (len(want_jsha) == 64)) or (not want_nsz.isdigit()) or (not (int(want_nsz) == npz_sz)) or (not (len(want_nsha) == 64)):
+        return False
     try:
-        rec = json.loads(jp.read_text(encoding="utf-8"))
+        raw_j = jp.read_bytes()
+        rec = json.loads(raw_j.decode("utf-8"))
     except Exception:
+        return False
+    if not (hashlib.sha256(raw_j).hexdigest() == want_jsha):
         return False
     if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
         return False
     if rec.get("physics_result", False) is not False:
+        return False
+    h_n = hashlib.sha256()
+    try:
+        with np_p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1048576), b""):
+                h_n.update(chunk)
+    except Exception:
+        return False
+    got_nsha = h_n.hexdigest()
+    if not (got_nsha == want_nsha):
+        return False
+    decl_nsha = rec.get("state_npz_sha256")
+    if decl_nsha is not None and (not (decl_nsha == got_nsha)):
         return False
     return True
 
@@ -823,4 +907,4 @@ case "$CMD" in
     ;;
 esac
 W1G_RUNNER_EOF
-if [ "$(md5sum < "$RUN_DIR/w1g_run.sh" | cut -c1-32)" = 8d52772d17c29d3e391a1d54c1a59ac8 ]; then chmod +x "$RUN_DIR/w1g_run.sh" && RUN_DIR="$RUN_DIR" bash "$RUN_DIR/w1g_run.sh" check; else echo "PASTE_CORRUPTED md5 mismatch — nothing executed"; fi
+if [ "$(md5sum < "$RUN_DIR/w1g_run.sh" | cut -c1-32)" = bfe752f11f45cd2e9cc481b35379faf4 ]; then chmod +x "$RUN_DIR/w1g_run.sh" && RUN_DIR="$RUN_DIR" bash "$RUN_DIR/w1g_run.sh" check; else echo "PASTE_CORRUPTED md5 mismatch — nothing executed"; fi

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 from decimal import Decimal, localcontext
+from fractions import Fraction
 import gc
 import hashlib
 import json
@@ -1555,20 +1556,29 @@ def _npz_floor_check_kwargs_w1g(
             "npz_path": p,
         }
 
-    # W1GT-03 & W1GT-04: Catch corrupt NPZ cleanly and read each particle array at most ONCE!
+    # W1GT-03 & W1GT-04: Catch corrupt NPZ cleanly, require finite z_after_load & non-empty finite (N,3) SE/AM arrays, single read each!
     try:
         with np.load(p, allow_pickle=False) as z:
-            z_after = float(z["z_after_load"][0]) if "z_after_load" in z.files else None
-            z_min_se = None
-            if "se_pts_load" in z.files:
-                se_arr = z["se_pts_load"]
-                if se_arr.size > 0:
-                    z_min_se = float(np.min(se_arr[:, 2]))
-            z_min_am = None
-            if "am_pts_load" in z.files:
-                am_arr = z["am_pts_load"]
-                if am_arr.size > 0:
-                    z_min_am = float(np.min(am_arr[:, 2]))
+            if "z_after_load" not in z.files:
+                return {"npz_load_error": "missing_required_npz_field:z_after_load", "npz_path": p}
+            z_arr = np.asarray(z["z_after_load"]).ravel()
+            if z_arr.size < 1 or not _is_finite_num(z_arr[0]):
+                return {"npz_load_error": "invalid_or_nonfinite_npz_field:z_after_load", "npz_path": p}
+            z_after = float(z_arr[0])
+
+            if "se_pts_load" not in z.files:
+                return {"npz_load_error": "missing_required_npz_field:se_pts_load", "npz_path": p}
+            se_arr = np.asarray(z["se_pts_load"])
+            if se_arr.ndim != 2 or se_arr.shape[0] < 1 or se_arr.shape[1] != 3 or not bool(np.all(np.isfinite(se_arr))):
+                return {"npz_load_error": f"invalid_or_empty_npz_field:se_pts_load:shape={se_arr.shape}", "npz_path": p}
+            z_min_se = float(np.min(se_arr[:, 2]))
+
+            if "am_pts_load" not in z.files:
+                return {"npz_load_error": "missing_required_npz_field:am_pts_load", "npz_path": p}
+            am_arr = np.asarray(z["am_pts_load"])
+            if am_arr.ndim != 2 or am_arr.shape[0] < 1 or am_arr.shape[1] != 3 or not bool(np.all(np.isfinite(am_arr))):
+                return {"npz_load_error": f"invalid_or_empty_npz_field:am_pts_load:shape={am_arr.shape}", "npz_path": p}
+            z_min_am = float(np.min(am_arr[:, 2]))
     except Exception as exc:
         return {"npz_load_error": f"{type(exc).__name__}:{exc}", "npz_path": p}
 
@@ -1715,6 +1725,9 @@ def validate_w1g_arm_receipt(
     w_ext = receipt.get("w_ext_load")
     if not _is_finite_num(w_ext) or float(w_ext) <= 0.0:
         errs.append(f"invalid_w_ext_load={w_ext!r}")
+    hsv = receipt.get("hold_servo_max_abs_v_over_vslow")
+    if hsv is not None and not _is_finite_num(hsv):
+        errs.append(f"nonfinite_hold_servo_max_abs_v_over_vslow={hsv!r}")
 
     errs.extend(
         check_two_stage_servo_heights_w1g(
@@ -1781,11 +1794,15 @@ def _check_arm_mechanical(rec: Any) -> tuple[list[str], dict[str, Any]]:
             fails.append(f"{kkey}={kv!r}")
     w_ext = float(rec["w_ext_load"]) if _is_finite_num(rec.get("w_ext_load")) else 0.0
     w_hold = _estimate_w_ext_hold_servo(rec)
+    hsv_raw = rec.get("hold_servo_max_abs_v_over_vslow")
+    hsv_clean = float(hsv_raw) if _is_finite_num(hsv_raw) else None
+    if hsv_raw is not None and hsv_clean is None:
+        fails.append("nonfinite_hold_servo_max_abs_v_over_vslow")
     qc = {
         "p_target_rel_devs": p_devs,
         "w_ext_hold_est": w_hold,
         "w_ext_hold_over_load": (w_hold / w_ext) if (w_hold is not None and w_ext > 0.0) else None,
-        "hold_servo_max_abs_v_over_vslow": rec.get("hold_servo_max_abs_v_over_vslow"),
+        "hold_servo_max_abs_v_over_vslow": hsv_clean,
     }
     return fails, qc
 
@@ -1940,11 +1957,36 @@ def _tau2_pair_rel_w1g(
     hold = ta_hold + tb_hold
     if tech or hold or va is None or vb is None:
         return tech, hold, None
-    da, db = _dec(va), _dec(vb)
-    rel = abs(da - db) / max(da, db)
-    if not (rel < tol):
-        hold.append(f"{prefix}rel_tau2_geom16={float(rel):.6f}>={float(tol)}")
-    return tech, hold, float(rel)
+
+    # W1GT-01: Exact arbitrary-precision rational geometric-mean comparison (zero float rounding error on non-uniform ties!)
+    # abs(GM(A) - GM(B)) / max(GM(A), GM(B)) < tol  <=>  min(P, Q) * d^16 > max(P, Q) * n^16 where n/d = 1 - tol.
+    offs_a = rec_a["tau2_geom16"]["offsets"]
+    offs_b = rec_b["tau2_geom16"]["offsets"]
+    prod_a_f = Fraction(1, 1)
+    prod_b_f = Fraction(1, 1)
+    for ra, rb in zip(offs_a, offs_b):
+        prod_a_f *= Fraction(str(ra["tau2_bulk_fv"]))
+        prod_b_f *= Fraction(str(rb["tau2_bulk_fv"]))
+    one_minus_tol = Fraction(Decimal("1") - tol)
+    p_min = min(prod_a_f, prod_b_f)
+    p_max = max(prod_a_f, prod_b_f)
+    passed_strict = (p_min * (one_minus_tol.denominator ** 16)) > (p_max * (one_minus_tol.numerator ** 16))
+
+    # High-precision 50-digit Decimal display value for rel_tau2_geom16
+    with localcontext() as ctx:
+        ctx.prec = 50
+        pa_d = Decimal(1)
+        pb_d = Decimal(1)
+        for ra, rb in zip(offs_a, offs_b):
+            pa_d *= Decimal(str(ra["tau2_bulk_fv"]))
+            pb_d *= Decimal(str(rb["tau2_bulk_fv"]))
+        ga_d = pa_d.sqrt().sqrt().sqrt().sqrt()
+        gb_d = pb_d.sqrt().sqrt().sqrt().sqrt()
+        rel_d = abs(ga_d - gb_d) / max(ga_d, gb_d)
+
+    if not passed_strict:
+        hold.append(f"{prefix}rel_tau2_geom16={float(rel_d):.6f}>={float(tol)}")
+    return tech, hold, float(rel_d)
 
 
 def _eval_single_seed_refine_pair(
@@ -2926,15 +2968,44 @@ def run_cpu_decomposition_from_npzs(
             "ram_preflight": ram_chk,
         }
 
-    with np.load(Path(npz_10c), allow_pickle=False) as z10:
-        nx10, ny10 = int(z10["nx"][0]), int(z10["ny"][0])
-        lx10, ly10 = float(z10["lx_um"][0]), float(z10["ly_um"][0])
-        zf10, zt10 = float(z10["z_floor_box"][0]), float(z10["z_after_load"][0])
-    with np.load(Path(npz_12c), allow_pickle=False) as z12:
-        nx12, ny12 = int(z12["nx"][0]), int(z12["ny"][0])
-        lx12, ly12 = float(z12["lx_um"][0]), float(z12["ly_um"][0])
-        zf12, zt12 = float(z12["z_floor_box"][0]), float(z12["z_after_load"][0])
+    try:
+        with np.load(Path(npz_10c), allow_pickle=False) as z10:
+            nx10, ny10 = int(z10["nx"][0]), int(z10["ny"][0])
+            lx10, ly10 = float(z10["lx_um"][0]), float(z10["ly_um"][0])
+            zf10, zt10 = float(z10["z_floor_box"][0]), float(z10["z_after_load"][0])
+        with np.load(Path(npz_12c), allow_pickle=False) as z12:
+            nx12, ny12 = int(z12["nx"][0]), int(z12["ny"][0])
+            lx12, ly12 = float(z12["lx_um"][0]), float(z12["ly_um"][0])
+            zf12, zt12 = float(z12["z_floor_box"][0]), float(z12["z_after_load"][0])
+    except Exception as exc:
+        return {
+            "rc": 2,
+            "status": "REFUSED_WINDOW_MISMATCH",
+            "seed": seed_label,
+            "reason": f"npz_metadata_read_error:{type(exc).__name__}:{exc}",
+            "windows_box": None,
+            "common_window_box": None,
+            "ram_preflight": ram_chk,
+        }
 
+    def _safe_num_or_none(v: float) -> float | None:
+        return float(v) if math.isfinite(v) else None
+
+    win_pair_safe = [
+        [_safe_num_or_none(zf10), _safe_num_or_none(zt10)],
+        [_safe_num_or_none(zf12), _safe_num_or_none(zt12)],
+    ]
+    # T2-N01: Validate finiteness and positive ordering of BOTH physical windows BEFORE any max/min comparison!
+    if not all(math.isfinite(v) for v in (lx10, ly10, zf10, zt10, lx12, ly12, zf12, zt12)) or lx10 <= 0.0 or ly10 <= 0.0 or lx12 <= 0.0 or ly12 <= 0.0 or not (zt10 > zf10) or not (zt12 > zf12):
+        return {
+            "rc": 2,
+            "status": "REFUSED_WINDOW_MISMATCH",
+            "seed": seed_label,
+            "reason": f"nonfinite_or_invalid_physical_window:{win_pair_safe}",
+            "windows_box": win_pair_safe,
+            "common_window_box": None,
+            "ram_preflight": ram_chk,
+        }
     win_pair = [[zf10, zt10], [zf12, zt12]]
     if abs(lx10 - lx12) > 1e-6 or abs(ly10 - ly12) > 1e-6:
         return {
@@ -3458,10 +3529,25 @@ def _cli_preflight_vram(a: argparse.Namespace) -> int:
     return int(res["rc"])
 
 
+def _parse_finite_json_float(token: str) -> float:
+    v = float(token)
+    if not math.isfinite(v):
+        raise ValueError(f"nonfinite_json_float:{token}")
+    return v
+
+
+def _reject_nonfinite_json_const(token: str) -> Any:
+    raise ValueError(f"nonfinite_json_constant:{token}")
+
+
 def _safe_load_json(path: Path) -> Any:
     try:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError, UnicodeDecodeError):
+        return json.loads(
+            Path(path).read_text(encoding="utf-8"),
+            parse_float=_parse_finite_json_float,
+            parse_constant=_reject_nonfinite_json_const,
+        )
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError, RecursionError, ValueError):
         return None
 
 
@@ -3546,7 +3632,7 @@ def _publish_cli_eval_result(
     eval_fn: Any,
     extra_tech_reasons: list[str] | None = None,
 ) -> int:
-    """W1GT-02 & W1GT-03: Merge sealed-G0 pin errors, catch any exception, and ALWAYS atomically overwrite --out."""
+    """W1GT-02 & W1GT-03: Merge sealed-G0 pin errors, catch evaluation AND serialization exceptions, ALWAYS overwrite --out."""
     try:
         res = eval_fn()
         if extra_tech_reasons:
@@ -3556,8 +3642,12 @@ def _publish_cli_eval_result(
             res["transport_verdict"] = "TECH_ERROR"
             if "stage2_eligible" in res:
                 res["stage2_eligible"] = False
+        # Perform atomic serialization INSIDE try so any NaN/Inf/type serialization ValueError also triggers TECH_ERROR overwrite!
+        write_json_atomic(out_path, res)
+        print(json.dumps(res, indent=2, ensure_ascii=False, allow_nan=False))
+        return 0 if res.get("mechanical_verdict") != "TECH_ERROR" and res.get("transport_verdict") != "TECH_ERROR" else 2
     except Exception as exc:
-        res = {
+        err_res: dict[str, Any] = {
             "gate": gate_name,
             "stage": stage_num,
             "label": WAVE1G_LABEL,
@@ -3572,10 +3662,10 @@ def _publish_cli_eval_result(
             "transport_reasons": [],
         }
         if stage_num == 1:
-            res["stage2_eligible"] = False
-    write_json_atomic(out_path, res)
-    print(json.dumps(res, indent=2, ensure_ascii=False))
-    return 0 if res.get("mechanical_verdict") != "TECH_ERROR" and res.get("transport_verdict") != "TECH_ERROR" else 2
+            err_res["stage2_eligible"] = False
+        write_json_atomic(out_path, err_res)
+        print(json.dumps(err_res, indent=2, ensure_ascii=False, allow_nan=False))
+        return 2
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -3752,13 +3842,23 @@ def main(argv: list[str] | None = None) -> int:
             extra_tech_reasons=g0_errs,
         )
     if a.cmd == "RUN_CPU_DECOMP":
-        res = run_cpu_decomposition_from_npzs(
-            a.npz_10c, a.npz_12c, seed_label=a.seed_label, common_window_mode=a.common_window_mode,
-        )
-        if res.get("rc", 2) == 0:
+        try:
+            res = run_cpu_decomposition_from_npzs(
+                a.npz_10c, a.npz_12c, seed_label=a.seed_label, common_window_mode=a.common_window_mode,
+            )
             write_json_atomic(a.out, res)
-        print(json.dumps(res, indent=2, ensure_ascii=False))
-        return int(res.get("rc", 2))
+            print(json.dumps(res, indent=2, ensure_ascii=False, allow_nan=False))
+            return int(res.get("rc", 2))
+        except Exception as exc:
+            err_dc = {
+                "rc": 2,
+                "status": "REFUSED_WINDOW_MISMATCH",
+                "seed": a.seed_label,
+                "reason": f"unhandled_decomp_exception:{type(exc).__name__}:{exc}",
+            }
+            write_json_atomic(a.out, err_dc)
+            print(json.dumps(err_dc, indent=2, ensure_ascii=False, allow_nan=False))
+            return 2
     if a.cmd == "COMPUTE_LAYER2":
         res = compute_layer2_from_npz_w1g(a.npz, a.receipt)
         if res.get("rc", 2) == 0:
