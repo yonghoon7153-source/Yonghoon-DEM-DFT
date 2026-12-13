@@ -335,8 +335,22 @@ arm_meta(){
 verify_done_arm(){
   local a="\$1"
   "\$PY_VENV" - "\$OUT_DIR" "\$a" <<'W1G_VER_DONE_PY'
-import hashlib, json, sys
+import hashlib, json, math, sys
 from pathlib import Path
+def _reject_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("dup_key")
+        obj[k] = v
+    return obj
+def _reject_nf_const(_s):
+    raise ValueError("nonfinite_const")
+def _parse_finite_float(s):
+    v = float(s)
+    if not math.isfinite(v):
+        raise ValueError("nonfinite_float")
+    return v
 out_d, arm = Path(sys.argv[1]), sys.argv[2]
 dp = out_d / "done" / (arm + ".done")
 jp = out_d / (arm + ".json")
@@ -368,14 +382,19 @@ if (not (len(want_jsha) == 64)) or (not want_nsz.isdigit()) or (not (int(want_ns
     sys.exit(1)
 try:
     raw_j = jp.read_bytes()
-    rec = json.loads(raw_j.decode("utf-8"))
+    rec = json.loads(
+        raw_j.decode("utf-8"),
+        object_pairs_hook=_reject_dup_keys,
+        parse_constant=_reject_nf_const,
+        parse_float=_parse_finite_float,
+    )
 except Exception:
     sys.exit(1)
 if not (hashlib.sha256(raw_j).hexdigest() == want_jsha):
     sys.exit(1)
 if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
     sys.exit(1)
-if rec.get("physics_result", False) is not False:
+if ("physics_result" not in rec) or (rec["physics_result"] is not False):
     sys.exit(1)
 h_n = hashlib.sha256()
 try:
@@ -397,8 +416,22 @@ W1G_VER_DONE_PY
 verify_arm_outputs(){
   local a="\$1" rc_val="\$2"
   "\$PY_VENV" - "\$OUT_DIR" "\$a" "\$rc_val" <<'W1G_VER_OUT_PY'
-import hashlib, json, sys
+import hashlib, json, math, sys
 from pathlib import Path
+def _reject_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("dup_key")
+        obj[k] = v
+    return obj
+def _reject_nf_const(_s):
+    raise ValueError("nonfinite_const")
+def _parse_finite_float(s):
+    v = float(s)
+    if not math.isfinite(v):
+        raise ValueError("nonfinite_float")
+    return v
 out_d, arm, rc_s = Path(sys.argv[1]), sys.argv[2], sys.argv[3]
 if rc_s not in ("0", "1"):
     print("bad_rc_" + rc_s)
@@ -413,14 +446,19 @@ if not np_p.is_file() or np_p.stat().st_size <= 0:
     sys.exit(1)
 try:
     raw = jp.read_bytes()
-    rec = json.loads(raw.decode("utf-8"))
+    rec = json.loads(
+        raw.decode("utf-8"),
+        object_pairs_hook=_reject_dup_keys,
+        parse_constant=_reject_nf_const,
+        parse_float=_parse_finite_float,
+    )
 except Exception:
     print("corrupt_json")
     sys.exit(1)
 if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
     print("json_arm_mismatch")
     sys.exit(1)
-if rec.get("physics_result", False) is not False:
+if ("physics_result" not in rec) or (rec["physics_result"] is not False):
     print("physics_result_not_false")
     sys.exit(1)
 h_n = hashlib.sha256()
@@ -633,6 +671,13 @@ do_start_stage2(){
   fi
   "$PY_VENV" - "$S1_VERDICT" "$LABEL" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not verified GO/GO stage2_eligible"; return 2; }
 import json, math, sys
+def _reject_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("dup_key")
+        obj[k] = v
+    return obj
 def _reject_nf_const(_s):
     raise ValueError("nonfinite_const")
 def _parse_finite_float(s):
@@ -643,6 +688,7 @@ def _parse_finite_float(s):
 try:
     d = json.loads(
         open(sys.argv[1], encoding="utf-8").read(),
+        object_pairs_hook=_reject_dup_keys,
         parse_constant=_reject_nf_const,
         parse_float=_parse_finite_float,
     )
@@ -682,9 +728,14 @@ ok = (
     and d.get("physics_result") is False
     and d.get("stage3_go") is False
     and d.get("three_dimensional_go") is False
-    and d.get("z_alignment_tested", False) is False
-    and d.get("contact_area_gated", False) is False
-    and d.get("auto_rerun_on_recontact", False) is False
+    and ("z_alignment_tested" in d)
+    and (d["z_alignment_tested"] is False)
+    and ("contact_area_gated" in d)
+    and (d["contact_area_gated"] is False)
+    and ("auto_rerun_on_recontact" in d)
+    and (d["auto_rerun_on_recontact"] is False)
+    and ("contact_area_role" in d)
+    and (d["contact_area_role"] == "diagnostic_only")
     and d.get("g0_evidence_errors") == []
     and d.get("tech_reasons") == []
     and d.get("mech_reasons") == []
@@ -717,8 +768,22 @@ do_bundle_impl(){
   fi
   # W1GT-07: Verify complete arm set on strict bundle; tag partial_incomplete on bundle-partial; neutral owner 0:0
   "$PY_VENV" - "$OUT_DIR" "$BUNDLE_TGZ" "$MODE" "$LABEL" <<'W1G_BND_PY'
-import hashlib, json, sys, tarfile
+import hashlib, json, math, sys, tarfile
 from pathlib import Path
+def _reject_dup_keys(pairs):
+    obj = {}
+    for k, v in pairs:
+        if k in obj:
+            raise ValueError("dup_key")
+        obj[k] = v
+    return obj
+def _reject_nf_const(_s):
+    raise ValueError("nonfinite_const")
+def _parse_finite_float(s):
+    v = float(s)
+    if not math.isfinite(v):
+        raise ValueError("nonfinite_float")
+    return v
 out_dir = Path(sys.argv[1])
 tgz_path = Path(sys.argv[2])
 mode = sys.argv[3]
@@ -767,14 +832,19 @@ def _is_verified_arm(arm):
         return False
     try:
         raw_j = jp.read_bytes()
-        rec = json.loads(raw_j.decode("utf-8"))
+        rec = json.loads(
+            raw_j.decode("utf-8"),
+            object_pairs_hook=_reject_dup_keys,
+            parse_constant=_reject_nf_const,
+            parse_float=_parse_finite_float,
+        )
     except Exception:
         return False
     if not (hashlib.sha256(raw_j).hexdigest() == want_jsha):
         return False
     if (not isinstance(rec, dict)) or (not (rec.get("name") == arm)):
         return False
-    if rec.get("physics_result", False) is not False:
+    if ("physics_result" not in rec) or (rec["physics_result"] is not False):
         return False
     h_n = hashlib.sha256()
     try:
@@ -860,10 +930,43 @@ manifest = {
 man_p = out_dir / "bundle_manifest.json"
 man_p.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
-files = sorted(
-    [p for p in out_dir.rglob("*") if p.is_file() and p.name not in ("SHA256SUMS.txt",) and p.suffix.lower() not in (".npz", ".tgz")],
-    key=lambda p: p.relative_to(out_dir).as_posix(),
-)
+def _allowed_complete_file(p):
+    rel = p.relative_to(out_dir)
+    parts = rel.parts
+    if not parts:
+        return False
+    if parts[0] in ("partial", "failed", "notrun"):
+        return False
+    nm = p.name
+    if nm == "SHA256SUMS.txt" or p.suffix.lower() in (".npz", ".tgz"):
+        return False
+    if len(parts) == 1:
+        if p.suffix.lower() == ".json":
+            return (
+                (nm in known_arm_jsons)
+                or (nm in ("bundle_manifest.json", "env_wave1g.json", "check_w1g.json"))
+                or nm.startswith("vram_")
+                or nm.startswith("u10_cuda_")
+            )
+        return p.suffix.lower() == ".log"
+    if len(parts) == 2 and parts[0] == "done":
+        return nm in known_arm_dones
+    if len(parts) == 2 and parts[0] == "arm_logs":
+        return (nm in set(a + ".log" for a in expected_complete_arms)) or (nm.startswith("u10_lane") and nm.endswith(".log"))
+    if len(parts) == 2 and parts[0] == "lanes":
+        return nm.startswith("lane") and p.suffix.lower() in (".log", ".rc")
+    return False
+
+if mode == "complete":
+    files = sorted(
+        [p for p in out_dir.rglob("*") if p.is_file() and _allowed_complete_file(p)],
+        key=lambda p: p.relative_to(out_dir).as_posix(),
+    )
+else:
+    files = sorted(
+        [p for p in out_dir.rglob("*") if p.is_file() and p.name not in ("SHA256SUMS.txt",) and p.suffix.lower() not in (".npz", ".tgz")],
+        key=lambda p: p.relative_to(out_dir).as_posix(),
+    )
 if not files:
     print("STOP no output files to bundle"); sys.exit(2)
 lines = []
