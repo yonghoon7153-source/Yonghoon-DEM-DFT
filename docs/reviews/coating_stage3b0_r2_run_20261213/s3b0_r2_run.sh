@@ -54,23 +54,24 @@ d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coatin
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
-fac01b946e437d10b9daef286bce77b4009e0110b9953018f7a2aa0a33075872  scripts/coating_mpm_stage3b_r2.py
+b0a40f75eabfb16005f9878cc70bcc09d631207054711441e344c4fa2a3e959d  scripts/coating_mpm_stage3b_r2.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
 d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6  scripts/test_coating_mpm_stage3b.py
-52c3ec0358c9fd983b0950766a9bc3592a249c2e9fd397aa9073c70efea4d4f8  scripts/test_coating_mpm_stage3b_r2.py
+84d71ebe13a8e0c98d77561905529f1f5941c379ba356fa851074ce43603b78b  scripts/test_coating_mpm_stage3b_r2.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
 is_safe_uint() {
     local v="$1"
     local max_v="$2"
-    printf '%s' "$v" | awk -v mx="$max_v" '
-        /^(0|[1-9][0-9]*)$/ && length($0) <= 7 { if (($0 + 0) <= mx) exit 0 }
-        { exit 1 }
+    printf '%sX' "$v" | awk -v mx="$max_v" '
+        NR == 1 && /^(0|[1-9][0-9]*)X$/ && length($0) <= 8 { sub(/X$/, ""); if (($0 + 0) <= mx) { ok = 1 } }
+        NR > 1 { ok = 0; exit 1 }
+        END { exit (ok ? 0 : 1) }
     '
 }
 
@@ -148,7 +149,7 @@ do_check() {
             ;;
     esac
 
-    # RI-09: block start/check if a prior dry-bench failed or exceeded 36h budget (only internal dry-bench call skips)
+    # RI-09: enforce dry-bench OK marker before start; allow initial check & dry-bench in fresh directory
     if [ "$check_mode" = "__internal_dry_bench__" ]; then
         :
     elif [ -f "$RUN/.dry_bench_last_status" ]; then
@@ -160,6 +161,11 @@ do_check() {
             echo "  FAIL dry-bench marker=${db_st:-EMPTY} — rerun dry-bench successfully before start"
             fail=$((fail + 1))
         fi
+    elif [ "$check_mode" = "__internal_start__" ]; then
+        echo "  FAIL dry-bench marker missing — run dry-bench per V2-B02 before start"
+        fail=$((fail + 1))
+    else
+        echo "  OK dry-bench marker: not yet recorded (run dry-bench before start)"
     fi
 
     local workers_ok=0
@@ -378,7 +384,7 @@ do_start() {
         echo "STOP launch refused: requires BOTH --confirm-first-author-go AND --confirm-dft-notified"
         return 2
     fi
-    do_check || return 2
+    do_check "__internal_start__" || return 2
     mkdir -p "$OUT_DIR"
 
     if [ "$RUN_MODE" = "slurm" ]; then
@@ -965,12 +971,33 @@ elif len(regs) == len(set(regs)):
 else:
     print("BAD:duplicate_member")
 ' "$tmp_ptgz" "$expected_part_sums" 2>/dev/null || echo "BAD:tar_inspect_err")"
-    rm -f "$expected_part_sums"
     if [ "$ptar_chk" = "OK" ]; then
         :
     else
         echo "STOP partial archive member integrity verification failed (${ptar_chk})"
-        rm -f "$tmp_ptgz"
+        rm -f "$tmp_ptgz" "$expected_part_sums"
+        return 2
+    fi
+
+    # Non-blocking reliability hardening: verify partial archive per-file checksums after tar before promotion
+    local pvdir="$RUN/.bundle_partial_verify"
+    rm -rf "$pvdir"
+    mkdir -p "$pvdir"
+    if tar -xzf "$tmp_ptgz" -C "$pvdir"; then
+        :
+    else
+        echo "STOP partial post-archive unpack failed"
+        rm -rf "$pvdir"
+        rm -f "$tmp_ptgz" "$expected_part_sums"
+        return 2
+    fi
+    if [ -f "$pvdir/SHA256SUMS.txt" ] && cmp -s "$pvdir/SHA256SUMS.txt" "$expected_part_sums" && (cd "$pvdir" && sha256sum -c --quiet SHA256SUMS.txt); then
+        rm -rf "$pvdir"
+        rm -f "$expected_part_sums"
+    else
+        echo "STOP partial post-archive verification failed (manifest or payload mismatch)"
+        rm -rf "$pvdir"
+        rm -f "$tmp_ptgz" "$expected_part_sums"
         return 2
     fi
 

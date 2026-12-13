@@ -842,6 +842,49 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
         if tr is None or tr < 20.0:
             errs.append("T_coh_over_dt_eff_lt_20")
 
+    # RI-01: dual cum_D_coh consistency (adhesion vs ledger_summary) & zero-cohesion adhesion fields on W_ad==0
+    led_dcoh = s3b._safe_finite_float(s3b._safe_dict(r.get("ledger_summary")).get("cum_D_coh"))
+    adh_dcoh = s3b._safe_finite_float(adh.get("cum_D_coh"))
+    if "cum_D_coh" not in adh or adh_dcoh is None or adh_dcoh < 0.0:
+        errs.append("adhesion_cum_D_coh_missing_or_invalid")
+    elif led_dcoh is not None:
+        if not exp_adh_en:
+            if abs(adh_dcoh) > 1e-15 or abs(led_dcoh) > 1e-15:
+                errs.append("cum_D_coh_nonzero_on_wad0")
+            if abs(adh_dcoh - led_dcoh) > 1e-15:
+                errs.append("cum_D_coh_adhesion_ledger_mismatch")
+        else:
+            if (led_dcoh == 0.0 and adh_dcoh != 0.0) or (
+                led_dcoh != 0.0 and abs(adh_dcoh - led_dcoh) > 1e-12 * max(abs(adh_dcoh), abs(led_dcoh))
+            ):
+                errs.append("cum_D_coh_adhesion_ledger_mismatch")
+    if "w_ad" in adh:
+        aw = s3b._safe_finite_float(adh.get("w_ad"))
+        if aw is None or abs(aw - float(sp["w_ad"])) > 1e-15 * max(1.0, abs(float(sp["w_ad"]))):
+            errs.append("adhesion_w_ad_mismatch")
+    if "w_star" in adh:
+        aws = s3b._safe_finite_float(adh.get("w_star"))
+        if aws is None or abs(aws - float(sp["w_star"])) > 1e-15 * max(1.0, abs(float(sp["w_star"]))):
+            errs.append("adhesion_w_star_mismatch")
+    for ak_int in ("active_coh_particles_max", "ruptured_particles_end"):
+        if ak_int in adh:
+            ai_v = s3b._safe_exact_int(adh.get(ak_int))
+            if ai_v is None or ai_v < 0 or ((not exp_adh_en) and ai_v != 0):
+                errs.append(f"adhesion_{ak_int}_invalid")
+    for ak_flt in ("max_E_coh", "cum_e_coh_exit"):
+        if ak_flt in adh:
+            af_v = s3b._safe_finite_float(adh.get(ak_flt))
+            if af_v is None or af_v < 0.0 or ((not exp_adh_en) and abs(af_v) > 1e-15):
+                errs.append(f"adhesion_{ak_flt}_invalid")
+    if "cum_D_coh_per_disk" in adh:
+        cpd = adh.get("cum_D_coh_per_disk")
+        if not isinstance(cpd, list) or len(cpd) != 7 or any(
+            (s3b._safe_finite_float(v) is None) or (float(s3b._safe_finite_float(v)) < 0.0) for v in cpd  # type: ignore[arg-type]
+        ):
+            errs.append("adhesion_cum_D_coh_per_disk_invalid")
+        elif (not exp_adh_en) and any(abs(float(v)) > 1e-15 for v in cpd):
+            errs.append("adhesion_cum_D_coh_per_disk_nonzero_on_wad0")
+
     # RI-01: mandatory presence & non-negativity of core load & raw minimum observables (allows scientific 0.0 HOLD)
     for ok_key in ("I_pinch", "P_bar_W", "P_bar_W_half", "P_bar_W_double", "P_dwell"):
         ov = s3b._safe_finite_float(r.get(ok_key))
@@ -1247,8 +1290,10 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
             elif pn is not None and ((pn == 0) != (pm == 0.0)):
                 errs.append(f"blade_projection_diag_{ph_k}_zero_pos_contradiction")
 
-        # RI-02: analytical blade-impulse upper bounds for DWELL (P_dwell) & PINCH (I_pinch, P_bar_W*)
+        # RI-02: analytical blade-impulse upper bounds for DWELL (P_dwell, incl. k==1 exact dichotomy)
+        # and PINCH (I_pinch & count-bounded C3-09 windows with cumsum rounding slack 1e-10)
         scale_bn = float(cm.SIGMA_Y * cm.D_SE * 3.0)
+        load_fp_tol = 1e-10
         dw_sub = bdiag.get("DWELL")
         if isinstance(dw_sub, dict):
             dw_k = s3b._safe_exact_int(dw_sub.get("n_jbn_positive"))
@@ -1264,8 +1309,12 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                         errs.append("P_dwell_nonzero_with_zero_dwell_blade_impulse")
                 else:
                     p_dw_ub = (dw_jmax * min(1.0, float(dw_k) / float(n_half_dw))) / denom_dw
-                    if p_dw_v > p_dw_ub * (1.0 + 1e-12):
+                    if p_dw_v > p_dw_ub * (1.0 + load_fp_tol):
                         errs.append("P_dwell_exceeds_blade_impulse_upper_bound")
+                    if dw_k == 1:
+                        p_dw_sole = dw_jmax / (float(n_half_dw) * denom_dw)
+                        if not (p_dw_v == 0.0 or _rel_match(p_dw_v, p_dw_sole, rel_tol=load_fp_tol)):
+                            errs.append("P_dwell_impossible_for_single_dwell_impulse")
                 if "dwell_second_half_diag" in r:
                     dsh = r.get("dwell_second_half_diag")
                     if not isinstance(dsh, dict):
@@ -1278,10 +1327,12 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                         else:
                             if dw_k == 0 and sh_sum != 0.0:
                                 errs.append("dwell_second_half_diag_sum_nonzero_when_k0")
-                            if sh_sum > dw_jmax * float(min(dw_k, n_half_dw)) * (1.0 + 1e-12):
+                            if dw_k == 1 and not (sh_sum == 0.0 or _rel_match(sh_sum, dw_jmax, rel_tol=load_fp_tol)):
+                                errs.append("dwell_second_half_diag_impossible_for_k1")
+                            if sh_sum > dw_jmax * float(min(dw_k, n_half_dw)) * (1.0 + load_fp_tol):
                                 errs.append("dwell_second_half_diag_sum_exceeds_bound")
                             exp_p_dw = sh_sum / (float(n_half_dw) * denom_dw)
-                            if not _rel_match(p_dw_v, exp_p_dw):
+                            if not _rel_match(p_dw_v, exp_p_dw, rel_tol=load_fp_tol):
                                 errs.append("P_dwell_mismatch_dwell_second_half_jbn_sum")
 
         pn_sub = bdiag.get("PINCH")
@@ -1295,15 +1346,22 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                 if ip_v is not None and ip_v >= 0.0:
                     if pn_k == 0 and ip_v != 0.0:
                         errs.append("I_pinch_nonzero_with_zero_pinch_blade_impulse")
-                    elif pn_k > 0 and ip_v > (float(pn_k) * pn_jmax / scale_bn) * (1.0 + 1e-12):
+                    elif pn_k > 0 and ip_v > (float(pn_k) * pn_jmax / scale_bn) * (1.0 + load_fp_tol):
                         errs.append("I_pinch_exceeds_blade_impulse_upper_bound")
-                for pk in ("P_bar_W", "P_bar_W_half", "P_bar_W_double"):
+                w_c309 = float(s3b.W_C309)
+                for pk, w_len in (
+                    ("P_bar_W", w_c309),
+                    ("P_bar_W_half", 0.5 * w_c309),
+                    ("P_bar_W_double", 2.0 * w_c309),
+                ):
                     pv = s3b._safe_finite_float(r.get(pk))
                     if pv is not None and pv >= 0.0:
                         if pn_k == 0 and pv != 0.0:
                             errs.append(f"{pk}_nonzero_with_zero_pinch_blade_impulse")
-                        elif pn_k > 0 and pv > (pn_jmax / denom_pn) * (1.0 + 1e-12):
-                            errs.append(f"{pk}_exceeds_blade_impulse_upper_bound")
+                        elif pn_k > 0:
+                            ub_win = min(pn_jmax / denom_pn, (float(pn_k) * pn_jmax) / (scale_bn * w_len))
+                            if pv > ub_win * (1.0 + load_fp_tol):
+                                errs.append(f"{pk}_exceeds_blade_impulse_upper_bound")
 
         nhf = s3b._safe_exact_int(bdiag.get("n_hold_free_jbn_pos"))
         mhf = s3b._safe_finite_float(bdiag.get("max_hold_free_jbn"))
