@@ -79,6 +79,7 @@ def _flood_bubble_interior(
     *,
     white_thresh: int = 225,
     max_radius: int = 240,
+    rectangular_walls: bool = False,
 ) -> tuple[set[tuple[int, int]], tuple[int, int, int, int]]:
     """말풍선 내부의 흰 배경 + 내부에 갇힌 기존 글자 섬(island)까지 정확히 마스킹.
 
@@ -178,8 +179,16 @@ def _flood_bubble_interior(
     if body_rows:
         by_min = min(r[0] for r in body_rows)
         by_max = max(r[0] for r in body_rows)
-        bx_min = min(r[1] for r in body_rows)
-        bx_max = max(r[2] for r in body_rows)
+        if rectangular_walls:
+            # For rectangular UI callout boxes that may have horizontal side-pointing tails,
+            # use the median left/right wall across body rows so side tails never skew centering!
+            los = sorted(r[1] for r in body_rows)
+            his = sorted(r[2] for r in body_rows)
+            bx_min = los[len(los) // 2]
+            bx_max = his[len(his) // 2]
+        else:
+            bx_min = min(r[1] for r in body_rows)
+            bx_max = max(r[2] for r in body_rows)
     else:
         bx_min, by_min, bx_max, by_max = x0, y0, x1, y1
 
@@ -641,6 +650,7 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
                 tuple(scr["seed"]),
                 white_thresh=int(scr.get("white_thresh", 220)),
                 max_radius=int(scr.get("max_radius", 260)),
+                rectangular_walls=bool(scr.get("rectangular_walls", True)),
             )
             bx0, by0, bx1, by1 = bbox
             lw, lh = max(40, bx1 - bx0 + 1), max(40, by1 - by0 + 1)
@@ -668,7 +678,16 @@ def letter_comic(input_path: Path, spec: dict[str, Any], output_path: Path) -> d
         ff = ImageFont.truetype(str(reg_font), int(spec.get("footer_size", 14)))
         bbox = draw.textbbox((0, 0), str(footer_text), font=ff)
         fw, fh = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        fx = w - 28 - fw
+        # Align footer flush with outer right panel border (fallback w - 28)
+        raw_px = raw_rgb.load()
+        probe_y = max(20, frame_y - 40)
+        right_edge = w - 28
+        for rx in range(w - 6, w // 2, -1):
+            r0, g0, b0 = raw_px[rx, probe_y]
+            if (r0 + g0 + b0) / 3.0 < 120:
+                right_edge = rx
+                break
+        fx = right_edge - fw
         fy = margin_top + (h - margin_top - fh) / 2.0 - bbox[1] - 1
         draw.text((fx, fy), str(footer_text), font=ff, fill=tuple(spec.get("footer_rgba", [76, 82, 92, 255])))
 

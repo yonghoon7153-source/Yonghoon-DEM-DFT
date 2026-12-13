@@ -1,0 +1,526 @@
+{
+  "ink_rgba": [
+    28,
+    25,
+    23,
+    255
+  ],
+  "bubbles": [
+    {
+      "seed": [
+        130,
+        157
+      ],
+      "text": "금요일 -5.36%…\n더는 못 해, 주식 접는다!",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.86
+    },
+    {
+      "seed": [
+        535,
+        157
+      ],
+      "text": "인류 5천 년의 피난처,\n역시 '금'뿐이야!",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.86
+    },
+    {
+      "seed": [
+        740,
+        157
+      ],
+      "text": "…나 1월에\n금 샀는데.",
+      "font_size": 16,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.8
+    },
+    {
+      "seed": [
+        135,
+        522
+      ],
+      "text": "…금도 올해\n-24%라고?!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.82
+    },
+    {
+      "seed": [
+        340,
+        522
+      ],
+      "text": "1월 고점 대비론\n안전하게 반토막.",
+      "font_size": 15,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.8
+    },
+    {
+      "seed": [
+        715,
+        517
+      ],
+      "text": "금리 또 올린대…\n그냥 예금만 할래!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.82
+    },
+    {
+      "seed": [
+        125,
+        882
+      ],
+      "text": "잠깐… 금요일 미장\n반도체 +4.24%?!",
+      "font_size": 17,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.82
+    },
+    {
+      "seed": [
+        520,
+        897
+      ],
+      "text": "…금보다 반도체가\n더 안전한 거 아냐?",
+      "font_size": 15,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.86
+    },
+    {
+      "seed": [
+        755,
+        897
+      ],
+      "text": "…내일 나도\n같이 깨워줘.",
+      "font_size": 15,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.78
+    }
+  ],
+  "screens": [
+    {
+      "seed": [
+        365,
+        252
+      ],
+      "bg_rgba": [
+        254,
+        254,
+        252,
+        255
+      ],
+      "pad_x": 6,
+      "pad_y": 6,
+      "gap": 3,
+      "badge": {
+        "text": "12-11 KRX 마감",
+        "bg": [
+          39,
+          60,
+          88,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "size": 8.0,
+        "px": 5,
+        "py": 2,
+        "radius": 4
+      },
+      "title": {
+        "text": "코스피 5,064",
+        "size": 11.5,
+        "weight": "bold",
+        "fill": [
+          26,
+          28,
+          34,
+          255
+        ]
+      },
+      "value": {
+        "text": "-5.36%",
+        "size": 17,
+        "weight": "bold",
+        "fill": [
+          44,
+          90,
+          142,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "전일 대비",
+        "size": 8.5,
+        "weight": "regular",
+        "fill": [
+          96,
+          102,
+          112,
+          255
+        ]
+      },
+      "chart": {
+        "type": "line",
+        "height": 30,
+        "points": [
+          0.88,
+          0.76,
+          0.62,
+          0.48,
+          0.3,
+          0.14
+        ],
+        "color": [
+          44,
+          90,
+          142,
+          255
+        ],
+        "line_width": 2.4,
+        "area": true,
+        "area_alpha": 0.14,
+        "arrow": true,
+        "axes": true
+      }
+    },
+    {
+      "seed": [
+        355,
+        777
+      ],
+      "bg_rgba": [
+        254,
+        254,
+        252,
+        255
+      ],
+      "pad_x": 5,
+      "pad_y": 3,
+      "gap": 3,
+      "badge": {
+        "text": "12-11 KRX 금시장",
+        "bg": [
+          39,
+          60,
+          88,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "size": 8.0,
+        "px": 5,
+        "py": 1.8,
+        "radius": 3.5
+      },
+      "value": {
+        "text": "올해 -24%",
+        "size": 14.5,
+        "weight": "bold",
+        "fill": [
+          44,
+          90,
+          142,
+          255
+        ]
+      }
+    },
+    {
+      "seed": [
+        365,
+        1002
+      ],
+      "bg_rgba": [
+        254,
+        254,
+        252,
+        255
+      ],
+      "pad_x": 6,
+      "pad_y": 6,
+      "gap": 3,
+      "badge": {
+        "text": "12-11 미국 마감",
+        "bg": [
+          39,
+          60,
+          88,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "size": 8.0,
+        "px": 5,
+        "py": 2,
+        "radius": 4
+      },
+      "title": {
+        "text": "반도체 (SOX)",
+        "size": 11.5,
+        "weight": "bold",
+        "fill": [
+          26,
+          28,
+          34,
+          255
+        ]
+      },
+      "value": {
+        "text": "+4.24%",
+        "size": 17,
+        "weight": "bold",
+        "fill": [
+          200,
+          75,
+          49,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "전일 대비",
+        "size": 8.5,
+        "weight": "regular",
+        "fill": [
+          96,
+          102,
+          112,
+          255
+        ]
+      },
+      "chart": {
+        "type": "line",
+        "height": 30,
+        "points": [
+          0.14,
+          0.22,
+          0.32,
+          0.56,
+          0.78,
+          0.94
+        ],
+        "color": [
+          200,
+          75,
+          49,
+          255
+        ],
+        "line_width": 2.4,
+        "area": true,
+        "area_alpha": 0.14,
+        "arrow": true,
+        "axes": true
+      }
+    },
+    {
+      "seed": [
+        635,
+        947
+      ],
+      "white_thresh": 215,
+      "bg_rgba": [
+        252,
+        250,
+        244,
+        255
+      ],
+      "pad_x": 4,
+      "pad_y": 5,
+      "gap": 2,
+      "title": {
+        "text": "12월",
+        "size": 9.5,
+        "weight": "bold",
+        "fill": [
+          96,
+          102,
+          112,
+          255
+        ]
+      },
+      "value": {
+        "text": "13",
+        "size": 25,
+        "weight": "bold",
+        "fill": [
+          200,
+          75,
+          49,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "일요일",
+        "size": 9.0,
+        "weight": "bold",
+        "fill": [
+          200,
+          75,
+          49,
+          255
+        ]
+      }
+    },
+    {
+      "seed": [
+        515,
+        1137
+      ],
+      "bg_rgba": [
+        254,
+        254,
+        252,
+        255
+      ],
+      "pad_x": 5,
+      "pad_y": 3,
+      "gap": 3,
+      "badge": {
+        "text": "월 08:59 알람",
+        "bg": [
+          39,
+          60,
+          88,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "size": 8.2,
+        "px": 6,
+        "py": 1.8,
+        "radius": 3.5
+      },
+      "value": {
+        "text": "장 시작 1분 전",
+        "size": 12.5,
+        "weight": "bold",
+        "fill": [
+          26,
+          28,
+          34,
+          255
+        ]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "rect": [
+        36,
+        52,
+        376,
+        70
+      ],
+      "bg_rgba": [
+        250,
+        224,
+        132,
+        255
+      ],
+      "feather_px": 1.0,
+      "texts": [
+        {
+          "text": "오늘부로 안전자산만 한다",
+          "center": [
+            206,
+            50
+          ],
+          "size": 27,
+          "weight": "comic",
+          "fill": [
+            26,
+            28,
+            34,
+            255
+          ]
+        },
+        {
+          "text": "2026.12.13 일요일 · 6컷 시황 웹툰",
+          "center": [
+            732,
+            58
+          ],
+          "size": 13.5,
+          "weight": "bold",
+          "fill": [
+            108,
+            114,
+            124,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "polygon": [
+        [
+          478,
+          710
+        ],
+        [
+          619,
+          701
+        ],
+        [
+          619,
+          712
+        ],
+        [
+          478,
+          721
+        ]
+      ],
+      "bg_rgba": [
+        254,
+        254,
+        252,
+        255
+      ],
+      "feather_px": 0.4,
+      "texts": [
+        {
+          "text": "미 연준 4.00~4.25% · 2회 시사",
+          "center": [
+            548,
+            711
+          ],
+          "size": 9.5,
+          "weight": "bold",
+          "angle": 3.4,
+          "fill": [
+            26,
+            36,
+            54,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "2026-12-11 KRX·미국 장 마감 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13.0
+}
