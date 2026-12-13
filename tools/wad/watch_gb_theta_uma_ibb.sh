@@ -91,21 +91,21 @@ print(f"OK:{w(g1)}|{w(g2)}|{w(vp)}")
 PY
 }
 
-parse_sweep_gb() {  # FJ P1-8: 검증된 봉인 sweep JSON 에서 입계별 v3_ready · main_cell · 보류 상태만 판독 (에너지/W 숫자 일절 읽지 않음)
+parse_sweep_gb() {  # FM P1-4: 검증된 봉인 sweep JSON 실제 키 (① · ②) 에서 v3_ready · main_cell · 보류만 판독 (누락/충돌 시 progress.txt 대체 금지 → 보류)
   python3 -I - "$1" "$2" <<'PY'
 import json, sys
-GBS = {"1": "① 셀 가운데", "2": "② 셀 경계"}
+GBS = {"1": "①", "2": "②"}
 gb = GBS.get(sys.argv[2])
 if not gb:
-    print("LEGACY")
+    print("SEALED:보류|0||1")
     sys.exit(0)
 try:
     d = json.load(open(sys.argv[1], encoding="utf-8"))
 except Exception:
-    print("LEGACY")
+    print("SEALED:보류|0||1")
     sys.exit(0)
 if not isinstance(d, dict):
-    print("LEGACY")
+    print("SEALED:보류|0||1")
     sys.exit(0)
 w_all = d.get("W") if isinstance(d.get("W"), dict) else {}
 mc_all = d.get("main_cell") if isinstance(d.get("main_cell"), dict) else {}
@@ -113,25 +113,19 @@ v3_all = d.get("v3_inputs") if isinstance(d.get("v3_inputs"), dict) else {}
 w_obj = w_all.get(gb) if isinstance(w_all.get(gb), dict) else None
 v3_obj = v3_all.get(gb) if isinstance(v3_all.get(gb), dict) else None
 has_mc = gb in mc_all
-if w_obj is None and v3_obj is None and not has_mc:
-    print("LEGACY")
+mc_raw = mc_all.get(gb) if has_mc else None
+w_st = w_obj.get("status") if isinstance(w_obj, dict) else None
+v3_st = v3_obj.get("status") if isinstance(v3_obj, dict) else None
+if (w_st == "못 엶" and (v3_obj is None or (v3_st == "못 엶" and v3_obj.get("ready") is False)) and mc_raw is None):
+    print("SEALED:못 엶|0||0")
     sys.exit(0)
-st = w_obj.get("status") if isinstance(w_obj, dict) and w_obj.get("status") in ("엶", "못 엶", "보류") else ""
-if not st and isinstance(v3_obj, dict) and v3_obj.get("status") in ("엶", "못 엶", "보류"):
-    st = v3_obj.get("status")
-mc_raw = mc_all.get(gb) if has_mc else (w_obj.get("main_cell") if isinstance(w_obj, dict) else None)
-mc = mc_raw if mc_raw in ("thin", "thick") else ""
-v3_ready = True
-if isinstance(w_obj, dict) and "v3_ready" in w_obj:
-    v3_ready = v3_ready and (w_obj.get("v3_ready") is True)
-if isinstance(v3_obj, dict) and "ready" in v3_obj:
-    v3_ready = v3_ready and (v3_obj.get("ready") is True)
-if isinstance(v3_obj, dict) and v3_obj.get("status") == "보류":
-    v3_ready = False
-if isinstance(w_obj, dict) and w_obj.get("thick_promotion_blocked") is True:
-    v3_ready = False
-held = (st in ("엶", "보류") or (isinstance(v3_obj, dict) and v3_obj.get("status") == "보류")) and ((not v3_ready) or (mc not in ("thin", "thick")))
-print(f"SEALED:{st}|{1 if v3_ready else 0}|{mc}|{1 if held else 0}")
+w_ready_ok = isinstance(w_obj, dict) and w_obj.get("v3_ready") is True and w_obj.get("thick_promotion_blocked") is not True
+v3_ready_ok = isinstance(v3_obj, dict) and v3_obj.get("ready") is True and v3_st == "엶"
+mc_ok = has_mc and mc_raw in ("thin", "thick") and (w_obj.get("main_cell", mc_raw) == mc_raw if isinstance(w_obj, dict) else False) and (v3_obj.get("main_cell", mc_raw) == mc_raw if isinstance(v3_obj, dict) else False)
+if w_st == "엶" and w_ready_ok and v3_ready_ok and mc_ok:
+    print(f"SEALED:엶|1|{mc_raw}|0")
+    sys.exit(0)
+print("SEALED:보류|0||1")
 PY
 }
 
@@ -229,28 +223,27 @@ main() {
         "봉인 끝")
           gb_meta() { parse_sweep_gb "$sj" "$1"; }
           wst() {
-            local s meta rest sst ready mc held
-            s=$(kv "W$1"); meta=$(gb_meta "$1")
+            local meta rest sst ready mc held
+            meta=$(gb_meta "$1")
             case $meta in
               SEALED:*)
                 rest=${meta#SEALED:}; sst=${rest%%|*}; rest=${rest#*|}
                 ready=${rest%%|*}; rest=${rest#*|}; mc=${rest%%|*}; held=${rest#*|}
                 if [ "$held" = 1 ]; then echo "보류"
                 elif [ -n "$sst" ]; then echo "$sst"
-                else echo "${s:-?}"; fi;;
-              *) echo "${s:-?}";;
+                else echo "보류"; fi;;
+              *) echo "보류";;
             esac
           }
-          wline() {  # $1 = 1 · 2 (입계 ① 셀 가운데 · ② 셀 경계 · θ 개정 2 ③) — 봉인 JSON 의 v3_ready · main_cell 기준 (보류 시 두꺼운 셀을 주 셀로 표시 금지)
+          wline() {  # $1 = 1 · 2 (입계 ① 셀 가운데 · ② 셀 경계 · θ 개정 2 ③) — 봉인 JSON 의 실제 키 (① · ②) · v3_ready · main_cell 기준 (누락/충돌 시 progress.txt 대체 금지 → 보류)
             local st th mc meta rest sst ready smc held
-            st=$(kv "W$1"); mc=$(kv "main_cell_W$1"); held=0
+            st="보류"; mc=""; held=1
             meta=$(gb_meta "$1")
             case $meta in
               SEALED:*)
                 rest=${meta#SEALED:}; sst=${rest%%|*}; rest=${rest#*|}
                 ready=${rest%%|*}; rest=${rest#*|}; smc=${rest%%|*}; held=${rest#*|}
-                [ -n "$sst" ] && st="$sst"
-                mc="$smc";;
+                [ -n "$sst" ] && st="$sst"; mc="$smc";;
             esac
             case $st in
               엶|보류)
@@ -312,36 +305,57 @@ selftest() {
   # B 훑기 끝 · 봉인 ✓ · 두께 통과 — 봉인 JSON 의 값은 화면에 없다 (음성: 그 값이 보이면 안 됨)
   pg "$T/B" stage.s6=끝 stage.s7=끝 stage.s8=끝 stage.s8c=끝 stage.s9=끝 stage.s10=끝 stage.s12=끝 stage.seal=끝 "verdict=봉인 끝" W1=엶 W2=엶 n_near_W1=2 n_near_W2=1 \
      thick_W1=통과 thick_W2=걸림 main_cell_W1=thin main_cell_W2=thick n_flags=5
-  seal "$T/B/out/sweep_111.json"; echo "RC=0 WALL_S=9000" > "$T/B/done.txt"; printf '0, 3000\n' > "$T/B/gpumem.csv"
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"엶","v3_ready":true,"main_cell":"thin","W_sep_uma_J_m2":0.4123456},"②":{"status":"엶","v3_ready":true,"main_cell":"thick","E_eV":-1234.567891}},"main_cell":{"①":"thin","②":"thick"},"v3_inputs":{"①":{"status":"엶","ready":true,"main_cell":"thin"},"②":{"status":"엶","ready":true,"main_cell":"thick"}}}\n' > "$T/B/out/sweep_111.json"
+  (cd "$T/B/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
+  echo "RC=0 WALL_S=9000" > "$T/B/done.txt"; printf '0, 3000\n' > "$T/B/gpumem.csv"
   out=$(FAKE_Q="" RUN=$T/B main 8); chk B "판정   봉인 ✓ · sha256 "; chk B "σ̄ 표지 두 입계 다름 (평균) · W① 엶 · W② 엶 · 표지 5"; chk B "GPU    최대 2.9 GB"
   chk B "입계   W① 근접 (σ̄ 차 ≤ 0.01) 2 · 두께 통과 · 주 셀 thin"; chk B "       W② 근접 (σ̄ 차 ≤ 0.01) 1 · 두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님) · 주 셀 thick"
   nchk B "지금 2.9"; nchk B "0.4123"; nchk B "1234.56"; nchk B "진행   "; nchk B "⚠"; nchk B "못 엶"
   # B2 W① 못 엶 (그 입계 V3 판정 못 함 · 실패 아님) · W② 는 따로 / B3 옛 progress (σ̄ 표지 없음) → '?'
-  pg "$T/B" stage.seal=끝 "verdict=봉인 끝" W1="못 엶" W2=엶 n_near_W2=1 thick_W2=통과 main_cell_W2=thin n_flags=0; out=$(FAKE_Q="" RUN=$T/B main 8)
+  pg "$T/B" stage.seal=끝 "verdict=봉인 끝" W1="못 엶" W2=엶 n_near_W2=1 thick_W2=통과 main_cell_W2=thin n_flags=0
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"못 엶"},"②":{"status":"엶","v3_ready":true,"main_cell":"thin","W_sep_uma_J_m2":0.4123456}},"main_cell":{"①":null,"②":"thin"},"v3_inputs":{"①":{"status":"못 엶","ready":false},"②":{"status":"엶","ready":true,"main_cell":"thin"}}}\n' > "$T/B/out/sweep_111.json"
+  (cd "$T/B/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
+  out=$(FAKE_Q="" RUN=$T/B main 8)
   chk B2 "W① 못 엶 · W② 엶 · 표지 0"; chk B2 "입계   W① 못 엶 (그 입계 V3 판정 못 함 · 실패 아님)"; chk B2 "       W② 근접 (σ̄ 차 ≤ 0.01) 1 · 두께 통과 · 주 셀 thin"
   nchk B2 "W① 근접"; nchk B2 "⚠"
   grep -v '^sigma_bar=' "$T/B/out/progress.txt" > "$T/B/p3" && mv "$T/B/p3" "$T/B/out/progress.txt"; out=$(FAKE_Q="" RUN=$T/B main 8); chk B3 "σ̄ 표지 ? · W① 못 엶"
-  # B4 FJ P1-8: 두꺼운 셀 V3 실패로 보류 (v3_ready=false, main_cell=null, thick_W1=걸림, main_cell_W1=—) → '두꺼운 셀이 주 셀' 절대 금지 · '보류' 명시
+  # B4 FM P1-4: 실제 드라이버 키 (① · ②) 로 보류 봉인 (v3_ready=false, main_cell=null) → 상단·상세 모두 '보류' · '두꺼운 셀이 주 셀' 절대 금지
   pg "$T/B4" stage.seal=끝 "verdict=봉인 끝" W1=엶 W2="못 엶" n_near_W1=1 thick_W1=걸림 main_cell_W1="—" n_flags=2
-  printf '{"verdict":"봉인 끝","W":{"① 셀 가운데":{"status":"엶","v3_ready":false,"thick_promotion_blocked":true,"W_sep_uma_J_m2":0.4123456}},"main_cell":{"① 셀 가운데":null},"v3_inputs":{"① 셀 가운데":{"status":"보류","ready":false}}}\n' > "$T/B4/out/sweep_111.json"
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"엶","v3_ready":false,"thick_promotion_blocked":true,"W_sep_uma_J_m2":0.4123456},"②":{"status":"못 엶"}},"main_cell":{"①":null,"②":null},"v3_inputs":{"①":{"status":"보류","ready":false},"②":{"status":"못 엶","ready":false}}}\n' > "$T/B4/out/sweep_111.json"
   (cd "$T/B4/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
   echo "RC=0 WALL_S=100" > "$T/B4/done.txt"
   out=$(FAKE_Q="" RUN=$T/B4 main 84)
   chk B4 "W① 보류"; chk B4 "두께 걸림 → 보류"; chk B4 "주 셀 보류"
   nchk B4 "두꺼운 셀이 주 셀"; nchk B4 "주 셀 —"; nchk B4 "0.4123"
-  # B5 FJ P1-8: progress.txt 가 main_cell_W1=thick 이라고 해도 봉인 JSON 이 v3_ready=false · main_cell=null 이면 봉인 JSON 우선 (보류)
+  # B4b FM P1-4: thick_W1=통과 이어도 봉인 v3_ready=false 이면 보류 (두께 통과 → 보류 · 주 셀 보류)
+  pg "$T/B4b" stage.seal=끝 "verdict=봉인 끝" W1=엶 W2="못 엶" n_near_W1=1 thick_W1=통과 main_cell_W1=thin n_flags=1
+  cp "$T/B4/out/sweep_111.json" "$T/B4b/out/sweep_111.json"; cp "$T/B4/out/sweep_111.json.sha256" "$T/B4b/out/sweep_111.json.sha256"
+  echo "RC=0 WALL_S=100" > "$T/B4b/done.txt"
+  out=$(FAKE_Q="" RUN=$T/B4b main 84)
+  chk B4b "W① 보류"; chk B4b "두께 통과 → 보류"; chk B4b "주 셀 보류"; nchk B4b "주 셀 thin"
+  # B5 FM P1-4: progress.txt 가 main_cell_W1=thick 이라고 해도 실제 키 봉인 JSON 이 v3_ready=false · main_cell=null 이면 봉인 JSON 우선 (보류)
   pg "$T/B5" stage.seal=끝 "verdict=봉인 끝" W1=엶 W2="못 엶" n_near_W1=1 thick_W1=걸림 main_cell_W1=thick n_flags=2
   cp "$T/B4/out/sweep_111.json" "$T/B5/out/sweep_111.json"; cp "$T/B4/out/sweep_111.json.sha256" "$T/B5/out/sweep_111.json.sha256"
   echo "RC=0 WALL_S=100" > "$T/B5/done.txt"
   out=$(FAKE_Q="" RUN=$T/B5 main 85)
   chk B5 "W① 보류"; chk B5 "주 셀 보류"; nchk B5 "두꺼운 셀이 주 셀"; nchk B5 "주 셀 thick"
-  # B6 FJ P1-8: main_cell=thick 이어도 봉인 W.v3_ready=false 단독이면 보류
+  # B6 FM P1-4: main_cell=thick 이어도 봉인 W.v3_ready=false 또는 v3_ready 누락 또는 v3_inputs 충돌이면 보류 (progress.txt 대체 금지)
   pg "$T/B6" stage.seal=끝 "verdict=봉인 끝" W1=엶 W2="못 엶" n_near_W1=1 thick_W1=걸림 main_cell_W1=thick n_flags=1
-  printf '{"verdict":"봉인 끝","W":{"① 셀 가운데":{"status":"엶","v3_ready":false}},"main_cell":{"① 셀 가운데":"thick"}}\n' > "$T/B6/out/sweep_111.json"
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"엶","v3_ready":false}},"main_cell":{"①":"thick"},"v3_inputs":{"①":{"status":"엶","ready":true}}}\n' > "$T/B6/out/sweep_111.json"
   (cd "$T/B6/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
   echo "RC=0 WALL_S=100" > "$T/B6/done.txt"
   out=$(FAKE_Q="" RUN=$T/B6 main 86)
   chk B6 "W① 보류"; chk B6 "주 셀 보류"; nchk B6 "두꺼운 셀이 주 셀"
+  # B7 FM P1-4: v3_ready 누락 (미확인 준비) → 보류
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"엶"}},"main_cell":{"①":"thick"},"v3_inputs":{"①":{"status":"엶","ready":true}}}\n' > "$T/B6/out/sweep_111.json"
+  (cd "$T/B6/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
+  out=$(FAKE_Q="" RUN=$T/B6 main 86)
+  chk B7 "W① 보류"; chk B7 "주 셀 보류"; nchk B7 "두꺼운 셀이 주 셀"
+  # B8 FM P1-4: W.v3_ready=true 지만 v3_inputs.status=못 엶 충돌 → 보류
+  printf '{"schema":"gb_theta_uma_sweep/v2","verdict":"봉인 끝","W":{"①":{"status":"엶","v3_ready":true}},"main_cell":{"①":"thick"},"v3_inputs":{"①":{"status":"못 엶"}}}\n' > "$T/B6/out/sweep_111.json"
+  (cd "$T/B6/out" && sha256sum sweep_111.json > sweep_111.json.sha256)
+  out=$(FAKE_Q="" RUN=$T/B6 main 86)
+  chk B8 "W① 보류"; chk B8 "주 셀 보류"; nchk B8 "두꺼운 셀이 주 셀"
   # D 봉인 JSON 이 .sha256 과 다름 → 봉인 ✗ (음성)
   echo " " >> "$T/B/out/sweep_111.json"; out=$(FAKE_Q="" RUN=$T/B main 8); chk D "⚠ 봉인 ✗"; nchk D "봉인 ✓"
   # C V1 끝 · 봉인 ✓ · 게이트 표 없음 → v1-judge 안내 / C2 게이트 표 ① 못 넘음 · ② 통과 / C3 다 통과
@@ -430,7 +444,10 @@ w04 진행 파일 10 분 → 1000 분	-gt 600 ]; then	-gt 60000 ]; then
 w05 GPU 최대 = 마지막 줄	if (v > m) m = v	m = v
 w06 두께 걸림을 통과로	if [ "$mc" = thick ]; then th="두께 걸림 → 두꺼운 셀이 주 셀 (실패 아님)"	if [ "$mc" = thick ]; then th="두께 통과"
 w21 FJ P1-8 봉인 JSON 보류 상태 무시	if [ "$held" = 1 ] || [ "$st" = 보류 ] || [ "$mc" = "—" ] || [ -z "$mc" ]; then	if false; then
-w22 FJ P1-8 봉인 JSON v3_ready=false 판독 끔	v3_ready = v3_ready and (w_obj.get("v3_ready") is True)	v3_ready = True
+w22 FJ P1-8 봉인 JSON v3_ready=false 판독 끔	w_ready_ok = isinstance(w_obj, dict) and w_obj.get("v3_ready") is True and w_obj.get("thick_promotion_blocked") is not True	w_ready_ok = True
+w23 FM P1-4 실제 키 ①/② 대신 구형 긴 키 사용	GBS = {"1": "①", "2": "②"}	GBS = {"1": "① 셀 가운데", "2": "② 셀 경계"}
+w24 FM P1-4 v3_inputs 준비/충돌 검사 끔	v3_ready_ok = isinstance(v3_obj, dict) and v3_obj.get("ready") is True and v3_st == "엶"	v3_ready_ok = True
+w25 FM P1-4 누락/충돌 시 progress.txt 로 대체	                [ -n "$sst" ] && st="$sst"; mc="$smc";;	                st=$(kv "W$1"); mc=$(kv "main_cell_W$1"); held=0;;
 w13 못 엶을 근접 줄로	"못 엶") echo "못 엶 (그 입계 V3 판정 못 함 · 실패 아님)";;	"못 엶") echo "근접 ?";;
 w14 σ̄ 표지 빠짐	 · σ̄ 표지 $(kd sigma_bar ?)
 w15 ④ 기록을 뺌으로	· ④ 기록 $(kd n_eq4	· ④ 로 뺌 $(kd n_eq4

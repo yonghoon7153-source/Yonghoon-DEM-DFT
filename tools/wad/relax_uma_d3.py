@@ -33,6 +33,7 @@ import argparse
 import glob
 import hashlib
 import json
+import math
 import os
 import subprocess
 import sys
@@ -179,14 +180,98 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             torch.cuda.set_per_process_memory_fraction(frac, 0)
             info["vram_cap"] = {"cap_MiB": vram_cap_mib, "device_total_MiB": round(tot), "fraction": round(frac, 4),
                                 "⚠": "CUDA 컨텍스트(수백 MiB)는 이 상한 밖이다"}
-        load_unit_paths, torch_load_paths = [], []
+        import builtins as _builtins
+        import io as _io
+        _CKPT_EXTS = (".pt", ".pth", ".ckpt", ".safetensors", ".bin")
+        _orig_io_open = _io.open
+        _orig_bi_open = _builtins.open
+        _in_hash = [False]
+        load_unit_ok, torch_load_ok, failed_loads = [], [], []
+        io_ckpt_reads, io_ckpt_writes = [], []
 
-        def _rec_path(dst, obj):
+        def _is_ckpt_name(path_str):
+            return path_str.lower().endswith(_CKPT_EXTS)
+
+        def _path_of(obj):
             p = obj if isinstance(obj, (str, os.PathLike)) else getattr(obj, "name", None)
             if isinstance(p, (str, os.PathLike)) and str(p):
-                rp = os.path.realpath(os.fspath(p))
-                if os.path.isfile(rp) and rp not in dst:
-                    dst.append(rp)
+                return os.path.realpath(os.fspath(p))
+            return None
+
+        def _sha_direct(rp):
+            _in_hash[0] = True
+            try:
+                h = hashlib.sha256()
+                with _orig_io_open(rp, "rb") as fh:
+                    while True:
+                        chunk = fh.read(4 * 1024 * 1024)
+                        if not chunk:
+                            break
+                        h.update(chunk)
+                return h.hexdigest()
+            finally:
+                _in_hash[0] = False
+
+        def _looks_like_weight_payload(res):
+            if res is None or isinstance(res, (bytes, bytearray, str, int, float, bool)):
+                return False
+            sd_fn = getattr(res, "state_dict", None)
+            if callable(sd_fn):
+                return True
+            t_cls = getattr(torch, "Tensor", None)
+            is_t = (lambda x: isinstance(x, t_cls)) if isinstance(t_cls, type) else (lambda x: False)
+            if isinstance(res, dict):
+                if any(k in res for k in ("state_dict", "model_state_dict", "ema_state_dict", "model", "tasks_config", "backbone")):
+                    return True
+                for v in res.values():
+                    if is_t(v):
+                        return True
+                    if isinstance(v, dict) and any(is_t(vv) for vv in v.values()):
+                        return True
+            return False
+
+        def _result_bound_to_predictor(res, roots):
+            if res is None:
+                return False
+            is_bytes = isinstance(res, (bytes, bytearray)) and len(res) > 0
+            seen = set()
+            stack = [(r, 0) for r in roots if r is not None]
+            while stack:
+                cur, depth = stack.pop()
+                if cur is res or (is_bytes and isinstance(cur, (bytes, bytearray)) and cur == res):
+                    return True
+                oid = id(cur)
+                if oid in seen or depth >= 4:
+                    continue
+                seen.add(oid)
+                if isinstance(cur, dict):
+                    for v in cur.values():
+                        stack.append((v, depth + 1))
+                elif isinstance(cur, (list, tuple, set)):
+                    for v in cur:
+                        stack.append((v, depth + 1))
+                else:
+                    d_ = getattr(cur, "__dict__", None)
+                    if isinstance(d_, dict):
+                        for v in d_.values():
+                            stack.append((v, depth + 1))
+            return False
+
+        def _make_open_wrap(orig_open):
+            def _open_wrap(file, *args, **kwargs):
+                if not _in_hash[0] and isinstance(file, (str, os.PathLike)):
+                    sfile = os.fspath(file)
+                    if isinstance(sfile, str) and sfile and _is_ckpt_name(sfile):
+                        rp = os.path.realpath(sfile)
+                        mode = args[0] if args else kwargs.get("mode", "r")
+                        mode_s = mode if isinstance(mode, str) else "r"
+                        if any(ch in mode_s for ch in ("w", "a", "x", "+")):
+                            if rp not in io_ckpt_writes:
+                                io_ckpt_writes.append(rp)
+                        elif os.path.isfile(rp):
+                            io_ckpt_reads.append({"path": rp, "sha256": _sha_direct(rp)})
+                return orig_open(file, *args, **kwargs)
+            return _open_wrap
 
         patched = []
         mlip_mod = None
@@ -196,46 +281,113 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         except Exception:  # noqa: BLE001
             mlip_mod = None
         for mod, attr, bucket, kw_keys in (
-            (pretrained_mlip, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
-            (mlip_mod, "load_predict_unit", load_unit_paths, ("path", "checkpoint_path")),
-            (torch, "load", torch_load_paths, ("f",)),
+            (pretrained_mlip, "load_predict_unit", load_unit_ok, ("path", "checkpoint_path")),
+            (mlip_mod, "load_predict_unit", load_unit_ok, ("path", "checkpoint_path")),
+            (torch, "load", torch_load_ok, ("f",)),
         ):
             orig_fn = getattr(mod, attr, None) if mod is not None else None
             if callable(orig_fn) and not any(m is mod and a == attr for m, a, _ in patched):
-                def _make_wrap(fn_, bkt_, kws_):
+                def _make_wrap(fn_, bkt_, kws_, tag_):
                     def _wrap(*args, **kwargs):
                         cand = args[0] if args else next((kwargs[k] for k in kws_ if k in kwargs), None)
-                        _rec_path(bkt_, cand)
-                        return fn_(*args, **kwargs)
+                        rp = _path_of(cand)
+                        pre_sha = _sha_direct(rp) if (rp and os.path.isfile(rp)) else None
+                        try:
+                            res = fn_(*args, **kwargs)
+                        except Exception as exc:  # noqa: BLE001
+                            failed_loads.append({"kind": tag_, "path": rp, "error": type(exc).__name__})
+                            raise
+                        if rp and pre_sha is not None:
+                            post_sha = _sha_direct(rp) if os.path.isfile(rp) else None
+                            bkt_.append({
+                                "path": rp,
+                                "sha256_before": pre_sha,
+                                "sha256_after": post_sha,
+                                "tampered": post_sha != pre_sha,
+                                "result": res,
+                            })
+                        return res
                     return _wrap
-                setattr(mod, attr, _make_wrap(orig_fn, bucket, kw_keys))
+                setattr(mod, attr, _make_wrap(orig_fn, bucket, kw_keys, attr))
                 patched.append((mod, attr, orig_fn))
+        _io.open = _make_open_wrap(_orig_io_open)
+        _builtins.open = _make_open_wrap(_orig_bi_open)
         try:
             pu = pretrained_mlip.get_predict_unit("uma-s-1p1", device=device, inference_settings="default")
         finally:
+            _io.open = _orig_io_open
+            _builtins.open = _orig_bi_open
             for mod, attr, orig_fn in reversed(patched):
                 setattr(mod, attr, orig_fn)
         base = FAIRChemCalculator(pu, task_name="omat")
-        attr_paths = []
-        for obj in (base, pu, getattr(base, "predictor", None), getattr(base, "predict_unit", None)):
+        roots = (base, pu, getattr(base, "predictor", None), getattr(base, "predict_unit", None))
+        attr_paths, attr_bad = [], []
+        for obj in roots:
             if obj is None:
                 continue
             for attr in ("checkpoint_path", "ckpt_path", "model_path", "_checkpoint_path"):
                 v = getattr(obj, attr, None)
                 if isinstance(v, (str, os.PathLike)) and str(v):
-                    _rec_path(attr_paths, v)
-        if attr_paths or load_unit_paths:
-            proven = list(dict.fromkeys(attr_paths + load_unit_paths))
-        else:
-            pt_only = [p for p in torch_load_paths if p.lower().endswith((".pt", ".pth", ".ckpt", ".safetensors"))]
-            proven = list(dict.fromkeys(pt_only or torch_load_paths))
+                    sv = os.fspath(v)
+                    rp = os.path.realpath(sv)
+                    if os.path.isfile(rp):
+                        if rp not in attr_paths:
+                            attr_paths.append(rp)
+                    elif os.sep in sv or (os.altsep and os.altsep in sv) or _is_ckpt_name(sv):
+                        if sv not in attr_bad:
+                            attr_bad.append(sv)
+        for rec in torch_load_ok:
+            rec["bound"] = _looks_like_weight_payload(rec["result"]) or _result_bound_to_predictor(rec["result"], roots)
+            rec.pop("result", None)
+        for rec in load_unit_ok:
+            rec.pop("result", None)
+        unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok))
+        torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok))
+        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))
+        all_proven = list(dict.fromkeys(unit_paths + torch_paths + attr_paths))
+        conflicts = []
+        if any(r["tampered"] for r in load_unit_ok + torch_load_ok):
+            conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀜")
+        if attr_bad:
+            conflicts.append(f"계산기 속성이 실존하지 않는 체크포인트 경로를 가리킴 ({attr_bad[0]})")
+        if len(unit_paths) > 1:
+            conflicts.append(f"load_predict_unit 이 여러 파일 ({len(unit_paths)} 개) 을 읽음")
+        if len(torch_paths) > 1:
+            conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함")
+        if torch_load_ok and not load_unit_ok and not any(r.get("bound") for r in torch_load_ok):
+            conflicts.append("torch.load 가 모델 가중치/예측기에 결속되지 않은 보조 파일만 읽음")
+        if len(all_proven) == 0:
+            conflicts.append("모델 로딩에 성공한 단일 체크포인트 파일 출처가 없음")
+        elif len(all_proven) > 1:
+            conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
+        disk_sha = None
+        if len(all_proven) == 1:
+            c0 = all_proven[0]
+            if any(p != c0 for p in io_read_paths):
+                conflicts.append("모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림")
+            if c0 in io_ckpt_writes:
+                conflicts.append("모델 로딩 중 체크포인트 파일이 덮어씌워짐")
+            if not os.path.isfile(c0):
+                conflicts.append("로드한 체크포인트 파일이 반환 시점에 존재하지 않음")
+            else:
+                disk_sha = _sha_direct(c0)
+                if any(r["sha256_before"] != disk_sha or r["sha256_after"] != disk_sha for r in load_unit_ok + torch_load_ok):
+                    conflicts.append("실제 읽은 체크포인트 바이트 SHA-256 이 반환 시점 디스크 파일과 불일치")
+                if any(r["path"] == c0 and r["sha256"] != disk_sha for r in io_ckpt_reads):
+                    conflicts.append("체크포인트 파일이 읽기 시점과 반환 시점 사이에 바뀜")
+        proven = [all_proven[0]] if (not conflicts and len(all_proven) == 1 and disk_sha is not None) else []
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
                      "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
-                     "loaded_checkpoint_paths": proven,
-                     "loaded_checkpoint_path": proven[0] if len(proven) == 1 else None})
+                     "loaded_checkpoint_paths": proven if proven else all_proven,
+                     "loaded_checkpoint_path": proven[0] if len(proven) == 1 else None,
+                     "loaded_checkpoint_sha256": disk_sha if len(proven) == 1 else None,
+                     "loaded_checkpoint_conflicts": conflicts,
+                     "loaded_checkpoint_evidence": {"load_unit": unit_paths, "torch_load": torch_paths, "attr": attr_paths,
+                                                    "io_ckpt_reads": io_read_paths, "failed_loads": len(failed_loads),
+                                                    "verified_read_sha256": disk_sha if len(proven) == 1 else None}})
         if len(proven) == 1:
             c0 = proven[0]
-            info["checkpoint"] = [{"path": c0, "sha256": _sha(c0), "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
+            info["checkpoint"] = [{"path": c0, "sha256": disk_sha, "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
         else:
             ck = sorted(glob.glob(os.path.expanduser("~/.cache/fairchem/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True)
                         + glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--facebook--UMA/**/uma-s-1p1.pt"), recursive=True))
@@ -518,7 +670,7 @@ def relax_masked(atoms, fixed, lateral, calc, out_dir, job_id="", fmax=0.02, ste
     opt.attach(obs, interval=1)
     _progress(out_dir, job_id, 0, t0, "relax")
     converged = bool(opt.run(fmax=fmax, steps=steps))
-    f = at.get_forces()
+    f = np.asarray(at.get_forces(), dtype=float)
     free = np.ones(len(at), bool); free[fixed] = False
     fz = f.copy()
     if lateral:
@@ -533,13 +685,23 @@ def relax_masked(atoms, fixed, lateral, calc, out_dir, job_id="", fmax=0.02, ste
     write(rp, at)
     dfix = float(np.abs(x1[fixed] - x0[fixed]).max()) if fixed else 0.0
     dlat = float(np.linalg.norm(x1[lateral, :2] - x0[lateral, :2], axis=1).max()) if lateral else 0.0
+    e_ok = math.isfinite(e1)
+    f_ok = bool(f.ndim == 2 and f.shape == (len(at), 3) and np.isfinite(f).all())
+    fmax_ok = math.isfinite(fmax_free)
+    pos_ok = bool(np.isfinite(x1).all())
+    disp_ok = math.isfinite(dfix) and math.isfinite(dlat)
+    finite_ok = e_ok and f_ok and fmax_ok and pos_ok and disp_ok
+    conv_ok = bool(converged and finite_ok and fmax_free <= fmax + 1e-12)
     raw = {"schema": "wad_agc_li_relax_raw/v1", "job": job_id, "n_atoms": len(at), "fixed_n": len(fixed), "lateral_n": len(lateral),
            "fmax_target_eV_A": fmax, "max_steps": steps, "optimizer": optimizer, "cell_fixed": True, "calculator_pbc": [True, True, True],
-           "steps_taken": nstep, "converged_fmax": converged and fmax_free <= fmax + 1e-12, "fmax_free_final_eV_A": fmax_free,
-           "fixed_disp_max_A": dfix, "lateral_inplane_disp_max_A": dlat, "wall_s": round(wall, 1),
-           "relaxed_sha256": _sha(rp), "E_final_eV": e1, "forces_final_eV_A": f.tolist(),
+           "steps_taken": nstep, "converged_fmax": conv_ok, "nonfinite": not finite_ok,
+           "fmax_free_final_eV_A": fmax_free if fmax_ok else None,
+           "fixed_disp_max_A": dfix if math.isfinite(dfix) else None,
+           "lateral_inplane_disp_max_A": dlat if math.isfinite(dlat) else None, "wall_s": round(wall, 1),
+           "relaxed_sha256": _sha(rp), "E_final_eV": e1 if e_ok else None, "forces_final_eV_A": f.tolist() if f_ok else None,
            "⛔": "원자료 — 화면 · 로그 · 노트에 옮기지 않는다 (결과 전 · 판독은 agc_li.py --readout)"}
-    json.dump(raw, open(os.path.join(out_dir, "raw_result.json"), "w", encoding="utf-8"), ensure_ascii=False, default=float)
+    with open(os.path.join(out_dir, "raw_result.json"), "w", encoding="utf-8") as fh_:
+        json.dump(raw, fh_, ensure_ascii=False, allow_nan=False, default=float)
     r = _progress(out_dir, job_id, nstep, t0, "done")
     if not quiet:
         print(f"[{r['at']}] {job_id} · 끝 · 스텝 {nstep} · {wall:.0f} s · 수렴 {'예' if raw['converged_fmax'] else '아니오'}", flush=True)
@@ -944,6 +1106,76 @@ def _selftest():
         ck("single_points: 두 구조 같은 에너지 · 힘 모양 · 화면에 값 없음", len(sp_) == 2 and abs(sp_[0]["E_eV"] - sp_[1]["E_eV"]) < 1e-12
            and np.array(sp_[0]["forces_eV_A"]).shape == (4, 3) and f"{sp_[0]['E_eV']:.4f}" not in buf.getvalue())
         ck("atm_term: simple-dftd3 없으면 None (0 으로 채우지 않는다) · 있으면 유한", (lambda v: v is None or np.isfinite(v))(atm_term(c0)))
+        # ── FM P0-1 & P0-2: UMA 체크포인트 실제 로드 교차검증 + relax_masked 비유한 에너지/힘 처리 ──
+        import types as _types
+        from unittest.mock import patch as _patch
+        from ase.calculators.calculator import Calculator as _Calc, all_changes as _all_ch
+
+        class _NanCalc(_Calc):
+            implemented_properties = ["energy", "forces"]
+            def calculate(self, atoms=None, properties=("energy",), system_changes=_all_ch):
+                super().calculate(atoms, properties, system_changes)
+                self.results = {"energy": float("nan"), "forces": np.zeros_like(atoms.positions)}
+
+        raw_nf, rcm_nf = relax_masked(c0, [], [], _NanCalc(), os.path.join(T, "ali_nf"), job_id="TNF", fmax=0.02, steps=10, quiet=True)
+        raw_nf_txt = open(os.path.join(T, "ali_nf", "raw_result.json"), encoding="utf-8").read()
+        ck("⛔음성 FM P0-2 relax_masked: NaN 에너지 → 미수렴(rc=2) · E_final_eV=None · JSON NaN 없음",
+           rcm_nf == 2 and raw_nf["converged_fmax"] is False and raw_nf["nonfinite"] is True
+           and raw_nf["E_final_eV"] is None and "NaN" not in raw_nf_txt and "Infinity" not in raw_nf_txt, raw_nf)
+
+        def _probe_uma_loader(mode):
+            ld = os.path.join(T, f"uma_ld_{mode}")
+            os.makedirs(ld, exist_ok=True)
+            fa, fb = os.path.join(ld, "a.pt"), os.path.join(ld, "b.pt")
+            open(fa, "wb").write(b"primary-weights-bytes")
+            open(fb, "wb").write(b"other-aux-bytes")
+            mods = {n_: _types.ModuleType(n_) for n_ in ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip",
+                                                          "fairchem.core.calculate", "fairchem.core.calculate.ase_calculator", "torch")}
+            for n_ in mods:
+                if "." in n_:
+                    par_, ch_ = n_.rsplit(".", 1)
+                    setattr(mods[par_], ch_, mods[n_])
+            mods["fairchem.core"].__version__ = "test"
+            mods["torch"].__version__ = "test"
+            mods["torch"].version = _types.SimpleNamespace(cuda=None)
+            def _tload(fp_):
+                if mode == "failed":
+                    raise ValueError("load failed")
+                return open(fp_, "rb").read()
+            mods["torch"].load = _tload
+            def _gpu(name, **kw):
+                if mode == "failed":
+                    try:
+                        mods["torch"].load(fb)
+                    except ValueError:
+                        pass
+                    return _types.SimpleNamespace(weights=open(fa, "rb").read())
+                if mode == "aux":
+                    mods["torch"].load(fb)
+                    return _types.SimpleNamespace(weights=open(fa, "rb").read())
+                w = mods["torch"].load(fa)
+                if mode == "replaced":
+                    open(fa, "wb").write(b"replaced-after-read")
+                if mode == "contradict":
+                    return _types.SimpleNamespace(weights=w, checkpoint_path=fb)
+                return _types.SimpleNamespace(weights=w, checkpoint_path=fa)
+            mods["fairchem.core.pretrained_mlip"].get_predict_unit = _gpu
+            class _FC:
+                def __init__(self, pu, **kw):
+                    self.predictor = pu
+            mods["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = _FC
+            with _patch.dict(sys.modules, mods):
+                _, inf_ = make_calc("uma", "cpu", "none")
+            return inf_, _sha(fa)
+
+        inf_ok, sha_a = _probe_uma_loader("agree")
+        ck("FM P0-1 make_calc UMA 단일 일치 로드 → loaded_calc · 실제 바이트 sha256 일치 · 충돌 0",
+           inf_ok["loaded_checkpoint_conflicts"] == [] and inf_ok["loaded_checkpoint_sha256"] == sha_a
+           and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", inf_ok)
+        for bad_m in ("contradict", "aux", "failed", "replaced"):
+            inf_b, _ = _probe_uma_loader(bad_m)
+            ck(f"⛔음성 FM P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None",
+               bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None, inf_b.get("loaded_checkpoint_conflicts"))
     print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1
 

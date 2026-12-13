@@ -53,12 +53,11 @@ if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
 fi
 if [ -n "${RUN_DIR:-}" ]; then
   [ -d "$RUN_DIR" ] || { echo "STOP: RUN_DIR 없음 $RUN_DIR"; exit 2; }
-  mkdir -p "$HOME/work/ibb_jobs" && ln -sfn "$RUN_DIR" "$JOBDIR"; R=$RUN_DIR
+  R=$(cd "$RUN_DIR" && pwd -P)
 else
   R=$JOBDIR; mkdir -p "$R"
+  R=$(cd "$R" && pwd -P)
 fi
-cd "$R" || exit 2
-R=$(pwd -P)
 # 중복 실행 가드 — 같은 출력 폴더 ($R/out) 를 '--out' 다음 토큰으로 가진 python 드라이버 (comm 으로 거른다 · pgrep 은 자기 셈을 센다)
 for x in $(pgrep -f "gb_theta_uma.py"); do
   case "$(cat /proc/"$x"/comm 2>/dev/null)" in python*) ;; *) continue;; esac
@@ -77,6 +76,27 @@ SMI=""
 cleanup() { [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null || true; rm -rf "$LOCKDIR"; }
 trap cleanup EXIT
 trap 'exit 143' TERM INT
+# FM P2-7: 표지 삭제 (rm -f done.txt STOPPED.txt) 및 심볼릭 링크 생성 전에 완료 · 봉인 여부 선검사 (기존 표지 보존 · 시도별 거부 로그 분리)
+if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ]; }; then
+  printf '%s\n' "STOP: V1 은 같은 폴더를 재시작하지 않는다 (기존 done.txt · STOPPED.txt · 봉인 보존)" >&2
+  printf '[%s] JOB=%s PID=%s RC=2 STOP: V1 재시작 거부 (기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" >> "$R/v1_refused_attempts.log" 2>/dev/null || true
+  exit 2
+fi
+if [ "$MODE" = sweep ] && { { [ -n "$PLANE" ] && [ -e "$R/out/sweep_${PLANE}.json" ]; } || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then
+  printf '%s\n' "STOP: 이미 완료 · 봉인된 훑기 폴더는 이어 돌리지 않는다 (기존 done.txt · STOPPED.txt · 봉인 보존)" >&2
+  printf '[%s] JOB=%s PID=%s PLANE=%s RC=2 STOP: 완료된 훑기 재개 거부 (기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" "$PLANE" >> "$R/sweep_refused_attempts.log" 2>/dev/null || true
+  _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
+  if [ -n "${RUN_DIR:-}" ] && [ "$_jd_real" != "$R" ] && [ ! -e "$JOBDIR/done.txt" ] && [ ! -e "$JOBDIR/STOPPED.txt" ]; then
+    mkdir -p "$JOBDIR"
+    echo "STOP: 이미 완료 · 봉인된 훑기 폴더는 이어 돌리지 않는다 (기존 RUN_DIR 은 건드리지 않는다)" > "$JOBDIR/STOPPED.txt"
+    echo "RC=2 WALL_S=$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
+  fi
+  exit 2
+fi
+if [ -n "${RUN_DIR:-}" ]; then
+  mkdir -p "$HOME/work/ibb_jobs" && ln -sfn "$RUN_DIR" "$JOBDIR"
+fi
+cd "$R" || exit 2
 rm -f done.txt STOPPED.txt
 stop() { echo "STOP: $2" > STOPPED.txt; echo "RC=$1 WALL_S=$(( $(date +%s) - T0 ))" > done.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; exit "$1"; }
 case "$MODE" in v1-run|sweep) ;; *) stop 2 "MODE='$MODE' (v1-run | sweep 만)";; esac

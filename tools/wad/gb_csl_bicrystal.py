@@ -1531,7 +1531,8 @@ def _selftest():
 
 # ─────────────────────────────── 돌연변이 ───────────────────────────────
 def _mutants(names=None):
-    """돌연변이마다 tools/wad 를 임시 폴더에 복사해 한 자리를 바꾸고 selftest 가 빨간불 (0 아닌 종료) 인지 (build_a5_vasp_package 꼴)."""
+    """돌연변이마다 tools/wad 를 임시 폴더에 복사해 한 자리를 바꾸고 AST 검증 뒤 selftest 가 빨간불 (0 아닌 종료) 인지 (build_a5_vasp_package 꼴)."""
+    import ast
     import tempfile
     todo = [m for m in MUTANTS if not names or any(m[0].startswith(x) for x in names)]
     rows = []
@@ -1546,7 +1547,13 @@ def _mutants(names=None):
             if code.count(old) != 1:
                 rows.append((name, f"무효 (자리 {code.count(old)} 번)", False))
                 continue
-            open(p, "w", encoding="utf-8").write(code.replace(old, new) + sep + table)
+            mutated = code.replace(old, new) + sep + table
+            try:
+                ast.parse(mutated)
+            except SyntaxError as e:
+                rows.append((name, f"무효 (구문 오류: {e.msg})", False))
+                continue
+            open(p, "w", encoding="utf-8").write(mutated)
             r = subprocess.run([sys.executable, "-I", p, "--selftest"], capture_output=True, text=True, timeout=3600,
                                env={**os.environ, "GB_SELFTEST_FAILFAST": "1"})
             red = r.returncode != 0
@@ -1821,7 +1828,7 @@ MUTANTS = (
     ("m34 섞임 기록이 δ 최대 틈", "\"separable_delta0\": {k: bool(g0[k] > SEP_MIN) for k in GBS}", "\"separable_delta0\": {k: bool(gx[k] > SEP_MIN) for k in GBS}"),
     ("m35 V3 점검이 섞인 입계도 엶", "v3_input_check(to_boundary(at, lab, k)[0]) if rec[\"separable_delta0\"][k]", "v3_input_check(to_boundary(at, lab, k)[0]) if True"),
     ("m36 같은 높이 사이도 자름 (tie 0)", "def height_cuts(h, d, tie=H_TIE):", "def height_cuts(h, d, tie=0.0):"),
-    ("m37 ④ full 에서 정확한 면 교환 τ 뺌 (시도 없는 후보)", "                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))\n", ""),
+    ("m37 ④ full 에서 정확한 면 교환 τ 뺌 (시도 없는 후보)", "                    taus.append(np.array([tau0[0], tau0[1], z2 - wz * z1]))\n", "                    pass\n"),
     ("m38 Q7 equal_gb ok 에서 1:1 (allbij) 조건 뺌", "worst <= tol and allbij", "worst <= tol"),
     ("m39 Q7 dev_min_A 다대일 최근접 거리 표기 빠짐", '"dev_min_objective": "many_to_one_nearest_neighbor_upper_bound"', '"dev_min_objective": "bijective_upper_bound"'),
     ("m40 FJ P0-2 dipole_open ok bool 변환 뺌", '"ok": bool(abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX)}', '"ok": abs(q.sum()) < 1e-9 and abs((q * z).sum() / A) <= DIPOLE_MAX}'),

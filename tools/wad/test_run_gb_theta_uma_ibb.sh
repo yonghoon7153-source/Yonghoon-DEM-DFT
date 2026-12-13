@@ -60,6 +60,8 @@ r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (pre
 r20 Q9 V1 RUN_DIR 거부 전 done.txt 삭제	echo "STOP: V1 은 이어 돌리지 않는다	rm -f "$RUN_DIR/done.txt"; echo "STOP: V1 은 이어 돌리지 않는다
 r21 Q9 원자적 mkdir 잠금 끔	if ! mkdir "$LOCKDIR" 2>/dev/null; then	if false; then
 r22 FJ P2-9 V1 RUN_DIR==JOBDIR 기존 표지 보존 분기 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then	if false; then
+r23 FM P2-7 V1 재시작 (RUN_DIR 없음) 기존 표지 보존 분기 끔	if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ]; }; then	if false; then
+r24 FM P2-7 완료된 훑기 재개 시 기존 표지 보존 분기 끔	if [ "$MODE" = sweep ] && { { [ -n "$PLANE" ] && [ -e "$R/out/sweep_${PLANE}.json" ]; } || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then	if false; then
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -108,6 +110,12 @@ rc=$(run 101 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
 chk 2b '[ "$rc" = 2 ]'; chk 2b '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2b '[ "$(cat "$R/STOPPED.txt")" = "$s_v1" ]'
 chk 2b '[ -s "$R/v1_refused_attempts.log" ] && grep -q "V1 RUN_DIR 거부" "$R/v1_refused_attempts.log"'; chk 2b '[ ! -s "$T/py_args.txt" ]'
 rm -f "$R/STOPPED.txt" "$R/v1_refused_attempts.log"
+# ②c FM P2-7: RUN_DIR 없이 같은 잡 ID 로 V1 재시작 (requeue) 시 기존 done.txt · STOPPED.txt 부재 · 봉인 100% 보존 · 별도 시도 로그만 기록
+KEEP_HOME=1 fresh; rc=$(run 101 MODE=v1-run SRC="$T/src_v1")
+chk 2c '[ "$rc" = 2 ]'; chk 2c '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2c '[ ! -e "$R/STOPPED.txt" ]'
+chk 2c '[ "$(sha256sum "$R/out/v1_uma_energies.json")" = "$h0" ]'; chk 2c '[ -s "$R/v1_refused_attempts.log" ] && grep -q "V1 재시작 거부" "$R/v1_refused_attempts.log"'
+chk 2c '[ ! -s "$T/py_args.txt" ]'
+rm -f "$R/v1_refused_attempts.log"
 # ③ V1 입력 sha256 불일치 → RC 3 · 드라이버 안 돎
 fresh; mkv1; echo "! 바뀜" >> "$T/src_v1/03_d00p50.in"; rc=$(run 103 MODE=v1-run SRC="$T/src_v1"); R=$J/gbth_103
 chk 3 '[ "$rc" = 3 ]'; chk 3 'grep -q "sha256 불일치" "$R/STOPPED.txt"'; chk 3 'grep -q "^RC=3 " "$R/done.txt"'; chk 3 '[ ! -s "$T/py_args.txt" ]'
@@ -157,15 +165,22 @@ chk 8 '[ ! -s "$T/py_args.txt" ]'
 # ⑩ ⑧ 뒤 멈춤 (드라이버 시험 고리 · 종료 9) → 비정상 종료 → 이어 돌리기
 fresh; rc=$(run 110 MODE=sweep PLANE=toy SRC="$T/src_toy" GB_THETA_TEST_STOP=s8); R10=$J/gbth_110
 chk 10 '[ "$rc" = 9 ]'; chk 10 'grep -q "비정상 종료" "$R10/STOPPED.txt"'; chk 10 '[ ! -e "$R10/out/sweep_toy.json" ]'
+rm -rf "$T/r10_inc"; cp -a "$R10" "$T/r10_inc"
 KEEP_HOME=1 fresh; rc=$(run 111 MODE=sweep PLANE=toy SRC="$T/src_toy" RUN_DIR="$R10")
 chk 10 '[ "$rc" = 0 ]'; chk 10 '[ -L "$J/gbth_111" ]'; chk 10 '[ ! -e "$R10/STOPPED.txt" ]'; chk 10 'grep -q "^RC=0 " "$R10/done.txt"'
 chk 10 'grep -q "이어 5" "$R10/run.log"'; chk 10 '[ -s "$R10/out/sweep_toy.json.sha256" ]'; chk 16 'novals "$R10/run.log" "$R10/out/progress.txt" "$R10/chain.log"'
+# ⑩b FM P2-7: 이미 완료 · 봉인된 훑기 폴더 재개 → RC 2 · 기존 done.txt · STOPPED.txt 부재 보존 · 새 잡 폴더는 심볼릭 링크 대신 별도 거부 기록
+KEEP_HOME=1 fresh; d_sw=$(cat "$R10/done.txt"); h_sw=$(sha256sum "$R10/out/sweep_toy.json")
+rc=$(run 116 MODE=sweep PLANE=toy SRC="$T/src_toy" RUN_DIR="$R10")
+chk 10b '[ "$rc" = 2 ]'; chk 10b '[ "$(cat "$R10/done.txt")" = "$d_sw" ]'; chk 10b '[ ! -e "$R10/STOPPED.txt" ]'; chk 10b '[ ! -L "$J/gbth_116" ]'
+chk 10b '[ "$(sha256sum "$R10/out/sweep_toy.json")" = "$h_sw" ]'; chk 10b '[ -s "$R10/sweep_refused_attempts.log" ] && grep -q "완료된 훑기 재개 거부" "$R10/sweep_refused_attempts.log"'
+chk 10b 'grep -q "이어 돌리지 않는다" "$J/gbth_116/STOPPED.txt"'; chk 10b '[ ! -s "$T/py_args.txt" ]'
 # ⑪ 후보 sha256 불일치 → RC 3
 KEEP_HOME=1 fresh; mktoy "$T/src_bad"; echo " " >> "$T/src_bad/candidates_toy.json"; rc=$(run 112 MODE=sweep PLANE=toy SRC="$T/src_bad")
 chk 11 '[ "$rc" = 3 ] && grep -q "sha256 불일치" "$J/gbth_112/STOPPED.txt"'; chk 11 '[ ! -s "$T/py_args.txt" ]'
-# ⑫ 이어 돌리기에 다른 후보 (SRC 의 SHA256SUMS 줄이 계산 폴더 사본과 다름) → RC 3
+# ⑫ 미완료 이어 돌리기에 다른 후보 (SRC 의 SHA256SUMS 줄이 계산 폴더 사본과 다름) → RC 3
 KEEP_HOME=1 fresh; mktoy "$T/src_other"; echo " " >> "$T/src_other/candidates_toy.json"; (cd "$T/src_other" && sha256sum candidates_toy.json > SHA256SUMS)
-rc=$(run 113 MODE=sweep PLANE=toy SRC="$T/src_other" RUN_DIR="$R10"); chk 12 '[ "$rc" = 3 ] && grep -q "같은 후보로만" "$R10/STOPPED.txt"'; chk 12 '[ ! -s "$T/py_args.txt" ]'
+rc=$(run 113 MODE=sweep PLANE=toy SRC="$T/src_other" RUN_DIR="$T/r10_inc"); chk 12 '[ "$rc" = 3 ] && grep -q "같은 후보로만" "$T/r10_inc/STOPPED.txt"'; chk 12 '[ ! -s "$T/py_args.txt" ]'
 # ⑬ 후보 0 → RC 6 · 멈춤 아님 · 봉인
 fresh; mktoy "$T/src_empty" empty; rc=$(run 114 MODE=sweep PLANE=toy SRC="$T/src_empty"); R=$J/gbth_114
 chk 13 '[ "$rc" = 6 ]'; chk 13 '[ ! -e "$R/STOPPED.txt" ]'; chk 13 'grep -q "후보 0" "$R/chain.log"'; chk 13 'grep -q "^RC=6 " "$R/done.txt"'; chk 13 '[ -s "$R/out/sweep_toy.json.sha256" ]'
