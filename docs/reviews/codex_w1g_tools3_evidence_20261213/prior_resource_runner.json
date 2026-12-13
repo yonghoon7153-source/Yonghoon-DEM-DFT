@@ -1,0 +1,96 @@
+{
+  "always": {
+    "calls": 0,
+    "preflights": [
+      {
+        "assigned_free": 22528,
+        "cap": 2.0,
+        "rc": 2,
+        "where": "lane"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 2.0,
+        "rc": 2,
+        "where": "lane"
+      }
+    ],
+    "rc": 1,
+    "stage_done": false
+  },
+  "healthy": {
+    "calls": 3,
+    "preflights": [
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "lane"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "lane"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "arm"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "arm"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "arm"
+      }
+    ],
+    "rc": 0,
+    "stage_done": true
+  },
+  "late": {
+    "calls": 0,
+    "preflights": [
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "lane"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 18.0,
+        "rc": 0,
+        "where": "lane"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 2.0,
+        "rc": 2,
+        "where": "arm"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 2.0,
+        "rc": 2,
+        "where": "arm"
+      },
+      {
+        "assigned_free": 22528,
+        "cap": 2.0,
+        "rc": 2,
+        "where": "arm"
+      }
+    ],
+    "rc": 1,
+    "stage_done": false
+  },
+  "low_submit_check": 1
+}

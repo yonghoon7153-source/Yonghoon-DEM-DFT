@@ -1,0 +1,170 @@
+{
+  "10_intersect_0_z_after_load": {
+    "calls": 0,
+    "input": "nan",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_intersect_1_z_floor_box": {
+    "calls": 0,
+    "input": "inf",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_intersect_2_lx_um": {
+    "calls": 0,
+    "input": "0.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_intersect_3_ly_um": {
+    "calls": 0,
+    "input": "-1.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_intersect_4_z_after_load": {
+    "calls": 0,
+    "input": "0.05",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_intersect_5_z_after_load": {
+    "calls": 0,
+    "input": "0.04",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_0_z_after_load": {
+    "calls": 0,
+    "input": "nan",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_1_z_floor_box": {
+    "calls": 0,
+    "input": "inf",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_2_lx_um": {
+    "calls": 0,
+    "input": "0.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_3_ly_um": {
+    "calls": 0,
+    "input": "-1.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_4_z_after_load": {
+    "calls": 0,
+    "input": "0.05",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "10_require_match_5_z_after_load": {
+    "calls": 0,
+    "input": "0.04",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_0_z_after_load": {
+    "calls": 0,
+    "input": "nan",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_1_z_floor_box": {
+    "calls": 0,
+    "input": "inf",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_2_lx_um": {
+    "calls": 0,
+    "input": "0.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_3_ly_um": {
+    "calls": 0,
+    "input": "-1.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_4_z_after_load": {
+    "calls": 0,
+    "input": "0.05",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_intersect_5_z_after_load": {
+    "calls": 0,
+    "input": "0.04",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_0_z_after_load": {
+    "calls": 0,
+    "input": "nan",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_1_z_floor_box": {
+    "calls": 0,
+    "input": "inf",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_2_lx_um": {
+    "calls": 0,
+    "input": "0.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_3_ly_um": {
+    "calls": 0,
+    "input": "-1.0",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_4_z_after_load": {
+    "calls": 0,
+    "input": "0.05",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  },
+  "12_require_match_5_z_after_load": {
+    "calls": 0,
+    "input": "0.04",
+    "rc": 2,
+    "replaced": true,
+    "status": "REFUSED_WINDOW_MISMATCH"
+  }
+}

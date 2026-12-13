@@ -1,0 +1,94 @@
+{
+  "request_id": "W1G-TOOLS3-1213",
+  "reviewer": "CODEX",
+  "target_commit": "de422fdfb3012d494d9cc0cda574473cfae3dd8f",
+  "source_commit": "348b0d23feec01fbeffbf39d8c9b48c34e91a92b",
+  "review_tree": "277d721a1e92e554aadcf8280613578021fa0a81",
+  "implementation_commit": "50296f76ea5bab1c2d5b9ec19d7d9cb7fba0bef4",
+  "input_sha256": "37f559bf815f616c3c9e00218e8527fd3d9df9584cfd3ad8f4ff2ade0e3b58bb",
+  "verdict": "HOLD",
+  "dispositions": {
+    "evaluator": "GO",
+    "runner_and_paste_block": "HOLD"
+  },
+  "gpu_launch_authorized": false,
+  "independence_note": "AGY 실무 인계본을 별도 Codex 로컬 클론에 반입해 독립 검증했다.",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "counts": {
+    "closed": 6,
+    "open": 2,
+    "P0": 0,
+    "P1": 2,
+    "P2": 0,
+    "P3": 0
+  },
+  "answers": {
+    "D1": "CLOSED. 비균일 16행의 10% 동률에서 상대차 0.1, 역학 GO, 수송 SCIENTIFIC_HOLD, Stage 2 자격 false. 10% 및 두 5% 관문의 동률과 양옆 9/9 일치.",
+    "D2": "CLOSED. 공개 명령 4종에 1e400, NaN, Infinity, -Infinity를 넣은 16/16에서 rc=2·TECH_ERROR로 기존 GO를 교체했다. 결과 직렬화 중 NaN도 교체했다. 선언 NPZ 세 필드의 누락·빈 배열·침범/불일치 9/9 및 추가 비유한·폭 오류 5/5 거부. 정상 NPZ 통과.",
+    "D3": "OPEN P1. 단일 단계 3팔의 정상 재개 0회. NPZ 1비트 변경·1바이트 절단·JSON 변경은 복구 전 엄격 반환 rc=2, 각 1팔만 재호출. NPZ 부재도 반환 rc=2. 두 단계가 함께 있으면 손상 팔을 포함한 완료 반환이 가능하다.",
+    "D4": "OPEN P1. 직전 음성 10/10은 rc=2·모의 제출 0회. 정상 GO는 rc=0·1회. 추가 시드 복제본도 rc=0·1회다.",
+    "D5": "CLOSED P2. 10c·12c의 NaN 상판은 모두 rc=2·투영 0회. CLI에서 NaN·창 불일치 모두 이전 진단을 교체했다. 두 창 모드에서 가로 길이·상하한 등 24/24 오류를 투영 전 거부했다.",
+    "D6": "CLOSED 유지. 아래 비회귀·잠금·시험 이력·위생 검증 통과."
+  },
+  "findings": [
+    {
+      "id": "W1GT-07",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "w1g_run.sh L390–391,435–438,772–815",
+      "finding": "6팔 중 G1 또는 G6 손상 시 5팔만 검증됐으나 미검증 팔까지 넣은 완료 반환이 6/6 성공했다. 영수증의 상태 해시 누락·null도 허용된다.",
+      "minimal_fix": "미검증 산출물을 엄격 반환에서 배제하고 신규·재개·포장 모두 상태 해시를 필수 대조한다.",
+      "evidence": [
+        "runner_replay.json#d3_six_arms",
+        "runner_replay.json#d3_producer_digest",
+        "runner_replay.json#c7_revalidation"
+      ]
+    },
+    {
+      "id": "W1GT-08",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "w1g_run.sh L643–675",
+      "finding": "동일 시드 결과가 두 키를 채워도 Stage 2 모의 제출 1회. stage=true도 수용된다.",
+      "minimal_fix": "두 키에 각 내부 seed_tag가 일치하고 stage가 엄격한 정수 1인지 확인한다.",
+      "evidence": [
+        "runner_replay.json#d4_shape",
+        "runner_replay.json#c8_verdict_check"
+      ]
+    }
+  ],
+  "not_verified": [
+    "외부 G0 NPZ 실물",
+    "생산 실행 및 수치 결과",
+    "실장치·실제 스케줄러"
+  ],
+  "out_of_scope": [
+    "#128 코팅 신규 봉인의 내용"
+  ],
+  "prior_items": {
+    "W1GT-01": "CLOSED",
+    "W1GT-02": "CLOSED",
+    "W1GT-03": "CLOSED",
+    "W1GT-04": "CLOSED",
+    "W1GT-05": "CLOSED",
+    "W1GT-06": "CLOSED",
+    "W1GT-07": "OPEN",
+    "W1GT-08": "OPEN"
+  },
+  "additional_items": {
+    "T2-N01": "CLOSED"
+  },
+  "prior_probe_sha256": {
+    "eval_replay.py": "a9aa92ea5af91e1b029111fe09ae6ffc86190e12684064ca6777ff348d58cf21",
+    "resource_replay.py": "cab7931ea055daf3c6b70cbb3bcc3f06aa1556c7a8977484f7088fa9c17582b4",
+    "projection_replay.py": "57b82370121f3a1a3127e4e93bc06e40acf33d48a08d15eda0862a3467ecdf17",
+    "runner_replay.py": "14b067ceca4c2e9cf1ca2a5bc33ea38aa601a65dda3f9f4a1eecec55d988b5a7",
+    "resource_runner.py": "72244f7df68539e8c533e8768d0cb3dc9f819a6b9f6c9796d78d6f5b88a4c441"
+  }
+}

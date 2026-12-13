@@ -1,0 +1,75 @@
+{
+  "coating_prior_data_paths": 68,
+  "prior_127_locks_unchanged": true,
+  "block_check": "SYNC_OK",
+  "hygiene": {
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    },
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    }
+  },
+  "approved": "58cf521292160789ec09245688135b7bdb1e3252",
+  "red": "e0f787f278a6ad3d0c20117d24ba15fbc885f760",
+  "green": "50296f76ea5bab1c2d5b9ec19d7d9cb7fba0bef4",
+  "changes_from_approved": [
+    [
+      "A",
+      "docs/collab/agy_to_claude/20261213-0220_practice26-w1g-tools3-s3b0-seal.md"
+    ],
+    [
+      "A",
+      "docs/reviews/codex_w1g_tools3_closure_request_20261213.md"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh"
+    ],
+    [
+      "M",
+      "scripts/suyoung_3d_wave1g.py"
+    ],
+    [
+      "M",
+      "scripts/test_suyoung_3d_wave1g.py"
+    ],
+    [
+      "M",
+      "scripts/test_suyoung_3d_wave1g_block.py"
+    ]
+  ],
+  "changed_asset_digests": {
+    "scripts/suyoung_3d_wave1g.py": "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a",
+    "scripts/make_suyoung_3d_wave1g_block.py": "76485cbf2f5800d89fcb749f0008e00686730d2c050ea741c32d84a3435de37c",
+    "scripts/test_suyoung_3d_wave1g.py": "80fb5332782732d15c2f37c5b01e7b9267b360453ec11649d575928368b50468",
+    "scripts/test_suyoung_3d_wave1g_block.py": "f96bb47cda3376b8435fbd4f58a22b8f38515e82fc9fcd4970781e85d187a63c",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": "2c670150b694ea4126b2cf162d18affa3180ceecb62fe499a30a67f2d074e686",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": "d90861ef1be59d2349b539de667d20fbc61f9fce6cb9de894f008199680c2779"
+  },
+  "locked": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md": "4f62b190790cf6860419603eb46bf500c25c431ab8545cb4549682157d9a531b"
+  },
+  "shared_and_seal_unchanged": [
+    "CLAUDE.md",
+    "docs/reviews/findings.json",
+    "docs/session_20260923_progress.md",
+    "docs/data/suyoung_3d_wave1f_20261211"
+  ]
+}

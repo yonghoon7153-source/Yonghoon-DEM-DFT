@@ -1,0 +1,891 @@
+{
+  "c1r_full_precision": {
+    "abs_phi_raw": 0.0,
+    "receipt_display_match": "EXACT_RECEIPT_4DP_5DP",
+    "rel_tau2_raw": 5.368551028033222e-06,
+    "status": "TECH_ERROR",
+    "tol": 1e-06
+  },
+  "c1r_nonpercolating": {
+    "abs_phi_raw": 0.0,
+    "receipt_display_match": "EXACT_RECEIPT_NON_PERCOLATING_5DP",
+    "rel_tau2_raw": null,
+    "status": "SCIENTIFIC_HOLD_NON_PERCOLATING",
+    "tol": 1e-06
+  },
+  "exact_pressure_tie": {
+    "max_rel": 0.1,
+    "reasons": [
+      "p_top_at_target_rel_target=0.10000>=0.10"
+    ]
+  },
+  "g0_cli": {
+    "EVAL_QS_10C": {
+      "attached": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "broken_json": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_offset": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_phi": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nested_g0": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_-Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_1e400": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_NaN": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "raw": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      }
+    },
+    "EVAL_SEEDS_10C": {
+      "attached": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "broken_json": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_offset": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_phi": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nested_g0": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_-Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_1e400": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_NaN": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "raw": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      }
+    },
+    "EVAL_SHIFT_10C": {
+      "attached": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "broken_json": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_offset": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_phi": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nested_g0": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_-Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_1e400": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_Infinity": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_NaN": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "raw": {
+        "eligible": null,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      }
+    },
+    "EVAL_STAGE1": {
+      "attached": {
+        "eligible": true,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "broken_json": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_offset": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "changed_phi": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "invalid_am_pts_load_3": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "invalid_am_pts_load_4": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "invalid_se_pts_load_2": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "invalid_se_pts_load_3": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "invalid_z_after_load_1": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nested_g0": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 2,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_-Infinity": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_1e400": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_Infinity": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "nonfinite_NaN": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "qc_overflow_valid_json": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "raw": {
+        "eligible": true,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "serialization_nan": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "synthetic_npz_96GiB_am_below_floor": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "synthetic_npz_96GiB_finite_above_floor": {
+        "eligible": true,
+        "exception_class": null,
+        "mechanical": "GO",
+        "n_tech_reasons": 0,
+        "rc": 0,
+        "same_bytes_as_prior": true,
+        "traceback": false,
+        "transport": "GO"
+      },
+      "synthetic_npz_96GiB_missing_am_array": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      },
+      "synthetic_npz_96GiB_missing_both_arrays": {
+        "eligible": false,
+        "exception_class": null,
+        "mechanical": "TECH_ERROR",
+        "n_tech_reasons": 1,
+        "rc": 2,
+        "same_bytes_as_prior": false,
+        "traceback": false,
+        "transport": "TECH_ERROR"
+      }
+    }
+  },
+  "g0_comparison_values": {
+    "changed_g0_phi": 0.7608,
+    "g1_phi": 0.7608,
+    "original_sealed_phi": 0.7408
+  },
+  "invalid_whole_receipt_types_rejected": 3,
+  "nonuniform_tie": {
+    "every_offset_exact_ratio": "9/10",
+    "exact_relative_delta": "1/10",
+    "expected_eligible": false,
+    "g2": [
+      5.0,
+      5.001,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0,
+      5.0
+    ],
+    "g3": [
+      4.5,
+      4.5009,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5,
+      4.5
+    ],
+    "gms": [
+      5.000062494141382,
+      4.500056244727244
+    ],
+    "observed": {
+      "eligible": false,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": 0.1,
+      "traceback": false,
+      "transport": "SCIENTIFIC_HOLD"
+    }
+  },
+  "origin_four_dispositions": [
+    {
+      "abs_diff": 0.0,
+      "status": "OK",
+      "topology_parity": "MATCH_PERCOLATING"
+    },
+    {
+      "abs_diff": null,
+      "reason": "origin_both_non_percolating",
+      "status": "SCIENTIFIC_HOLD",
+      "topology_parity": "MATCH_NON_PERCOLATING"
+    },
+    {
+      "abs_diff": null,
+      "reason": "origin_percolation_mismatch",
+      "status": "TECH_ERROR",
+      "topology_parity": "MISMATCH"
+    },
+    {
+      "abs_diff": null,
+      "reason": "origin_fv_unconverged",
+      "status": "TECH_ERROR",
+      "topology_parity": "UNCONVERGED_OR_INVALID"
+    }
+  ],
+  "qs_five_percent_tie": {
+    "mechanics": "GO",
+    "transport": "SCIENTIFIC_HOLD"
+  },
+  "sealed_g0": {
+    "aggregate_sha256": "1c00450fd57b1c37bc6d9d2e0621cab754ad805aff2f3d0a1e9132a7e7323f9e",
+    "independent_geomean": 5.588107571809236,
+    "npz_digest_declaration": "0d6edd8d57e9050eb26cf36c4e0f2503fc2c60cc5a796d984e6299f400c1c3a1",
+    "raw_npz_examined": false,
+    "receipt_sha256": "496f5f2cd4890197d59f9794921ae4d7a84de520b9383f913bd972bba0b4e656",
+    "signed_evidence_fixture": "synthetic, not a physical NPZ verification",
+    "unique_rows": 1
+  },
+  "shift_five_percent_tie": {
+    "mechanics": "GO",
+    "transport": "SCIENTIFIC_HOLD"
+  },
+  "stage1": {
+    "all_16_offsets_at_origin": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "corrupt_json": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "g0_exact_with_residual_one_eighth": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "g0_sealed_comparison": {
+      "eligible": false,
+      "mechanics": "SCIENTIFIC_HOLD",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "GO"
+    },
+    "g0_single_field_changed_same_evidence": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "g0_wrong_role": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "good": {
+      "eligible": true,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "GO"
+    },
+    "missing_c1r_roll": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "missing_g0_evidence": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "missing_one_offset_phi": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "missing_origin_parity": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "new_arm_exact_with_residual_one_eighth": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "nonfinite_qc": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "origin_claim_conflicts_with_actual": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "six_case3_one_nonperc": {
+      "eligible": false,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    "six_case4_both_nonperc": {
+      "eligible": false,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    "six_case5_nonperc_and_technical": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "ten_pct_scalar_only_change": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": null,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    },
+    "ten_pct_scalar_within_tolerance": {
+      "eligible": false,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": 0.1,
+      "traceback": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    "ten_pct_tie": {
+      "eligible": false,
+      "mechanics": "GO",
+      "previous_output": false,
+      "rc": 0,
+      "s202_rel": 0.1,
+      "traceback": false,
+      "transport": "SCIENTIFIC_HOLD"
+    },
+    "unreadable_declared_npz": {
+      "eligible": false,
+      "mechanics": "TECH_ERROR",
+      "previous_output": false,
+      "rc": 2,
+      "s202_rel": 0.05,
+      "traceback": false,
+      "transport": "TECH_ERROR"
+    }
+  },
+  "strict_nonuniform_four_dp": {
+    "qs_api_-1": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "tie": false
+    },
+    "qs_api_0": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "tie": true
+    },
+    "qs_api_1": {
+      "expected": "GO",
+      "observed": "GO",
+      "tie": false
+    },
+    "shift_api_-1": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "tie": false
+    },
+    "shift_api_0": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "tie": true
+    },
+    "shift_api_1": {
+      "expected": "GO",
+      "observed": "GO",
+      "tie": false
+    },
+    "stage1_-1": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "stage2": false,
+      "tie": false
+    },
+    "stage1_0": {
+      "expected": "SCIENTIFIC_HOLD",
+      "observed": "SCIENTIFIC_HOLD",
+      "stage2": false,
+      "tie": true
+    },
+    "stage1_1": {
+      "expected": "GO",
+      "observed": "GO",
+      "stage2": true,
+      "tie": false
+    }
+  },
+  "ten_pct_offset_oracle": {
+    "expected_stage2_eligible": false,
+    "ratio": "0.1",
+    "raw_10c": 5,
+    "raw_12c": 4.5
+  }
+}
