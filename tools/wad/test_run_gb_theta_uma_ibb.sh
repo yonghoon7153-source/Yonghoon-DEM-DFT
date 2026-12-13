@@ -59,7 +59,7 @@ r18 본 실행 rc 8 뜻 지움	8) why="벌크 거부 (θ 개정 1 ①)";;	8x) wh
 r19 preflight 거부를 RC 8 로	  *) stop 2 "드라이버 preflight 거부 (preflight.log)";;	  *) stop 8 "드라이버 preflight 거부 (preflight.log)";;
 r20 Q9 V1 RUN_DIR 거부 전 done.txt 삭제	echo "STOP: V1 은 이어 돌리지 않는다	rm -f "$RUN_DIR/done.txt"; echo "STOP: V1 은 이어 돌리지 않는다
 r21 Q9 원자적 mkdir 잠금 끔	if ! mkdir "$LOCKDIR" 2>/dev/null; then	if false; then
-r22 FJ P2-9 V1 RUN_DIR==JOBDIR 기존 표지 보존 분기 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then	if false; then
+r22 FJ P2-9 V1 RUN_DIR==JOBDIR 기존 표지 보존 분기 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ] || [ -e "$JOBDIR/out/v1_uma_energies.json" ] || [ -e "$JOBDIR/in" ] || [ -e "$JOBDIR/out" ]; then	if false; then
 r23 FM P2-7 V1 재시작 (RUN_DIR 없음) 기존 표지 보존 분기 끔	if [ "$MODE" = v1-run ] && { [ -e "$R/out/v1_uma_energies.json" ] || [ -e "$R/done.txt" ] || [ -e "$R/STOPPED.txt" ] || [ -e "$R/in" ] || [ -e "$R/out" ] || [ -e "$R/run.log" ] || [ -e "$R/preflight.log" ] || [ -e "$R/chain.log" ]; }; then	if false; then
 r24 FM P2-7 완료된 훑기 재개 시 기존 표지 보존 분기 끔	if [ "$MODE" = sweep ] && { [ "$_has_any_seal" = 1 ] || grep -qE '^RC=(0|6|7)([[:space:]]|$)' "$R/done.txt" 2>/dev/null; }; then	if false; then
 r25 FP P1-1 V1 PLANE 금지 가드 끔	if [ "$MODE" = v1-run ] && [ -n "$PLANE" ]; then	if false; then
@@ -67,6 +67,9 @@ r26 FP P1-1 V1 PY 명시 필수 가드 끔	if [ "$MODE" = v1-run ] && [ -z "$PY_
 r27 FP P1-1 V1 부분 폴더 (in/out) 재개 금지 끔	|| [ -e "$R/in" ] || [ -e "$R/out" ] ||	|| false ||
 r28 FP P2 잘못된 MODE 선검사 끔	*) _refuse_early "MODE='$MODE' (v1-run | sweep 만)" "${RUN_DIR:-}" "refused_attempts.log" ;;	*) ;;
 r29 FP P2 다른 면 봉인 존재 시 sweep 재개 보호 끔	[ -e "$_sf" ] && [ "$(basename "$_sf")" != sweep_meta.json ] && { _has_any_seal=1; break; }	[ -e "$R/out/sweep_${PLANE}.json" ] && { _has_any_seal=1; break; }
+r30 FS P2 V1 완료 시 봉인·SHA 확인 끔	if [ "$_v1_ok" != 1 ]; then	if false; then
+r31 FS P2 V1 모드 rc=6 멈춤 처리 끔	elif [ "$rc" = 6 ]; then	elif false; then
+r32 FS P2 V1 RUN_DIR 거부 시 현재 잡 봉인 보호 끔	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ] || [ -e "$JOBDIR/out/v1_uma_energies.json" ] || [ -e "$JOBDIR/in" ] || [ -e "$JOBDIR/out" ]; then	if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]; exit
 fi
@@ -138,6 +141,17 @@ chk 2g '[ "$rc" = 2 ]'; chk 2g '[ ! -e "$RPART/out/v1_uma_energies.json" ]'; chk
 # ②h FP P2: 잘못된 MODE + 완료된 V1 RUN_DIR → RC 2 거부 · 기존 done.txt 보존 · RUN_DIR 에 STOPPED.txt 미생성 · 심볼릭 링크 미생성
 KEEP_HOME=1 fresh; rc=$(run 134 MODE=swep SRC="$T/src_v1" RUN_DIR="$R")
 chk 2h '[ "$rc" = 2 ]'; chk 2h '[ "$(cat "$R/done.txt")" = "$d_v1" ]'; chk 2h '[ ! -e "$R/STOPPED.txt" ]'; chk 2h '[ ! -L "$J/gbth_134" ]'; chk 2h '[ ! -s "$T/py_args.txt" ]'
+# ②i FS P2: 현재 잡 폴더에 이미 봉인만 있는 구간(done.txt 전) + 별도 RUN_DIR → RC 2 거부 · 현재 잡에 STOPPED.txt/done.txt 미생성 · 봉인 보존
+KEEP_HOME=1 fresh; RISO=$J/gbth_136; mkdir -p "$RISO"; cp -a "$R/out" "$RISO/out"; h_iso=$(sha256sum "$RISO/out/v1_uma_energies.json")
+rc=$(run 136 MODE=v1-run SRC="$T/src_v1" RUN_DIR="$R")
+chk 2i '[ "$rc" = 2 ]'; chk 2i '[ ! -e "$RISO/STOPPED.txt" ]'; chk 2i '[ ! -e "$RISO/done.txt" ]'
+chk 2i '[ "$(sha256sum "$RISO/out/v1_uma_energies.json")" = "$h_iso" ]'; chk 2i '[ -s "$RISO/v1_refused_attempts.log" ]'; chk 2i '[ ! -s "$T/py_args.txt" ]'
+# ②j FS P2: V1 드라이버가 봉인 없이 rc=0 반환 → RC 4 멈춤 · done.txt RC=4 (RC=0 아님) · STOPPED.txt 생성
+KEEP_HOME=1 fresh; rc=$(run 137 MODE=v1-run SRC="$T/src_v1" FAKE_MAIN_RC=0); RNS0=$J/gbth_137
+chk 2j '[ "$rc" = 4 ]'; chk 2j '[ -s "$RNS0/STOPPED.txt" ]'; chk 2j 'grep -q "^RC=4 " "$RNS0/done.txt"'; chk 2j '[ ! -e "$RNS0/out/v1_uma_energies.json" ]'
+# ②k FS P2: V1 드라이버가 봉인 없이 rc=6 반환 → RC 6 멈춤 · STOPPED.txt 생성 · 봉인 표시 없음
+KEEP_HOME=1 fresh; rc=$(run 139 MODE=v1-run SRC="$T/src_v1" FAKE_MAIN_RC=6); RNS6=$J/gbth_139
+chk 2k '[ "$rc" = 6 ]'; chk 2k '[ -s "$RNS6/STOPPED.txt" ]'; chk 2k 'grep -q "^RC=6 " "$RNS6/done.txt"'; chk 2k '! grep -q "끝 (후보 0" "$RNS6/chain.log"'
 # ③ V1 입력 sha256 불일치 → RC 3 · 드라이버 안 돎
 fresh; mkv1; echo "! 바뀜" >> "$T/src_v1/03_d00p50.in"; rc=$(run 103 MODE=v1-run SRC="$T/src_v1"); R=$J/gbth_103
 chk 3 '[ "$rc" = 3 ]'; chk 3 'grep -q "sha256 불일치" "$R/STOPPED.txt"'; chk 3 'grep -q "^RC=3 " "$R/done.txt"'; chk 3 '[ ! -s "$T/py_args.txt" ]'

@@ -157,6 +157,362 @@ def preflight(init, sub_el, ads_el, fixed, lateral):
     return r
 
 
+_WEIGHT_STRIP_PREFIXES = ("module.", "_orig_mod.")
+_CKPT_WEIGHT_CONTAINER_KEYS = ("ema_state_dict", "model_state_dict", "state_dict", "model")
+
+
+def _norm_weight_key(key, extra_strip=()):
+    s = str(key)
+    prefixes = _WEIGHT_STRIP_PREFIXES + tuple(extra_strip)
+    changed = True
+    while changed:
+        changed = False
+        for pref in prefixes:
+            if pref and s.startswith(pref):
+                s = s[len(pref):]
+                changed = True
+    return s
+
+
+def _tensor_spec(obj, torch_mod=None):
+    """Return immutable (shape_tuple, dtype_str, contiguous_bytes_sha256) for a weight Tensor/ndarray, else None."""
+    if obj is None or isinstance(obj, (bytes, bytearray, memoryview, str, int, float, bool, list, tuple, dict, set)):
+        return None
+    if torch_mod is not None:
+        t_cls = getattr(torch_mod, "Tensor", None)
+        if isinstance(t_cls, type) and isinstance(obj, t_cls):
+            t = obj.detach().cpu().contiguous()
+            shape = tuple(int(d) for d in t.shape)
+            dt = str(t.dtype)
+            if dt.startswith("torch."):
+                dt = dt[6:]
+            if t.numel() == 0:
+                raw_b = b""
+            else:
+                try:
+                    raw_b = t.reshape(-1).view(torch_mod.uint8).numpy().tobytes()
+                except Exception:  # noqa: BLE001
+                    raw_b = t.numpy().tobytes()
+            return (shape, dt, hashlib.sha256(raw_b).hexdigest())
+    if isinstance(obj, np.ndarray):
+        if not np.issubdtype(obj.dtype, np.number):
+            return None
+        a = np.ascontiguousarray(obj)
+        shape = tuple(int(d) for d in a.shape)
+        dt = str(a.dtype)
+        return (shape, dt, hashlib.sha256(a.tobytes()).hexdigest())
+    return None
+
+
+def _canonical_weights_digest(param_map):
+    h = hashlib.sha256()
+    for k in sorted(param_map):
+        shp, dt, vsha = param_map[k]
+        shp_s = ",".join(str(d) for d in shp)
+        h.update(f"{k}\0{shp_s}\0{dt}\0{vsha}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
+def _snapshot_weight_mapping(mapping, torch_mod=None):
+    if not isinstance(mapping, dict) or len(mapping) == 0:
+        return None
+    out = {}
+    for k, v in mapping.items():
+        if not isinstance(k, str) or not k:
+            return None
+        spec = _tensor_spec(v, torch_mod)
+        if spec is None:
+            if k == "_metadata" or k.endswith("._extra_state"):
+                continue
+            return None
+        nk = _norm_weight_key(k)
+        if nk in out and out[nk] != spec:
+            return None
+        out[nk] = spec
+    if not out or not any(math.prod(shp) > 0 for shp, _, _ in out.values()):
+        return None
+    return out
+
+
+def _extract_checkpoint_weight_snapshots(res, torch_mod=None):
+    """Immediately snapshot structured model weight mappings returned by torch.load (before caller mutation).
+    Accepts ONLY canonical model weight containers (ema_state_dict/model_state_dict/state_dict/model) or
+    pure torch.Tensor root state_dict; NEVER raw bytes blobs and NEVER tasks_config/auxiliary dicts."""
+    if res is None or isinstance(res, (bytes, bytearray, memoryview, str, int, float, bool, list, tuple, set)):
+        return {}
+    snaps = {}
+    if isinstance(res, dict):
+        for k in _CKPT_WEIGHT_CONTAINER_KEYS:
+            if k not in res:
+                continue
+            val = res[k]
+            if isinstance(val, dict):
+                snap = _snapshot_weight_mapping(val, torch_mod)
+                if snap:
+                    snaps[k] = snap
+            else:
+                sd_fn = getattr(val, "state_dict", None)
+                if callable(sd_fn):
+                    try:
+                        sd = sd_fn()
+                    except Exception:  # noqa: BLE001
+                        sd = None
+                    snap = _snapshot_weight_mapping(sd, torch_mod) if isinstance(sd, dict) else None
+                    if snap:
+                        snaps[f"{k}.state_dict"] = snap
+        if not snaps and torch_mod is not None:
+            t_cls = getattr(torch_mod, "Tensor", None)
+            if isinstance(t_cls, type) and len(res) > 0 and all(
+                isinstance(k, str) and (isinstance(v, t_cls) or k == "_metadata" or k.endswith("._extra_state"))
+                for k, v in res.items()
+            ):
+                snap = _snapshot_weight_mapping(res, torch_mod)
+                if snap:
+                    snaps["root_state_dict"] = snap
+        return snaps
+    for attr in _CKPT_WEIGHT_CONTAINER_KEYS:
+        val = getattr(res, attr, None)
+        if val is None:
+            continue
+        if attr == "state_dict" and callable(val):
+            try:
+                sd = val()
+            except Exception:  # noqa: BLE001
+                sd = None
+            snap = _snapshot_weight_mapping(sd, torch_mod) if isinstance(sd, dict) else None
+            if snap:
+                snaps["obj.state_dict"] = snap
+        elif isinstance(val, dict):
+            snap = _snapshot_weight_mapping(val, torch_mod)
+            if snap:
+                snaps[f"obj.{attr}"] = snap
+        else:
+            sd_fn = getattr(val, "state_dict", None)
+            if callable(sd_fn):
+                try:
+                    sd = sd_fn()
+                except Exception:  # noqa: BLE001
+                    sd = None
+                snap = _snapshot_weight_mapping(sd, torch_mod) if isinstance(sd, dict) else None
+                if snap:
+                    snaps[f"obj.{attr}.state_dict"] = snap
+    return snaps
+
+
+def _extract_active_model_weights(calc, torch_mod=None):
+    """Extract live active model parameters directly from calc (NEVER pre-init unit, NEVER metadata_blob)."""
+    if calc is None:
+        return None
+    if hasattr(calc, "mixer") and getattr(calc.mixer, "calcs", None):
+        calc = calc.mixer.calcs[0]
+    pred = getattr(calc, "predictor", None)
+    if pred is None:
+        pred = getattr(calc, "predict_unit", None)
+    seen_ids = set()
+    mod_cands = []
+    for m in (
+        getattr(pred, "model", None) if pred is not None else None,
+        getattr(pred, "module", None) if pred is not None else None,
+        getattr(calc, "model", None),
+        pred,
+        calc,
+    ):
+        if m is not None and id(m) not in seen_ids:
+            seen_ids.add(id(m))
+            mod_cands.append(m)
+    for m in mod_cands:
+        sd_fn = getattr(m, "state_dict", None)
+        np_fn = getattr(m, "named_parameters", None)
+        if callable(sd_fn) or callable(np_fn):
+            active_sd = None
+            active_np = None
+            if callable(sd_fn):
+                try:
+                    sd = sd_fn()
+                except Exception:  # noqa: BLE001
+                    sd = None
+                if isinstance(sd, dict):
+                    active_sd = _snapshot_weight_mapping(sd, torch_mod)
+            if callable(np_fn):
+                try:
+                    np_map = dict(np_fn())
+                except Exception:  # noqa: BLE001
+                    np_map = None
+                if isinstance(np_map, dict):
+                    active_np = _snapshot_weight_mapping(np_map, torch_mod)
+            if active_sd or active_np:
+                return {"kind": "module", "state_dict": active_sd, "named_parameters": active_np}
+    holder = pred if pred is not None else calc
+    sd_attr = getattr(holder, "state_dict", None)
+    if isinstance(sd_attr, dict):
+        active_sd = _snapshot_weight_mapping(sd_attr, torch_mod)
+        if active_sd:
+            return {"kind": "state_dict_attr", "state_dict": active_sd, "named_parameters": None}
+    w_attr = getattr(holder, "weights", None)
+    if isinstance(w_attr, dict):
+        active_sd = _snapshot_weight_mapping(w_attr, torch_mod)
+        if active_sd:
+            return {"kind": "weights_dict_attr", "state_dict": active_sd, "named_parameters": None}
+    w_spec = _tensor_spec(w_attr, torch_mod)
+    if w_spec is not None and math.prod(w_spec[0]) > 0:
+        return {"kind": "single_weights_attr", "single_spec": w_spec}
+    return None
+
+
+def _strip_all_prefix(pmap, pref):
+    if not pmap or not all(k.startswith(pref) for k in pmap):
+        return None
+    out = {k[len(pref):]: v for k, v in pmap.items()}
+    return out if len(out) == len(pmap) and all(out) else None
+
+
+def _match_exact_maps(cmap, amap):
+    if cmap == amap:
+        return "exact(strip=module.,_orig_mod.)", cmap, amap
+    c2 = _strip_all_prefix(cmap, "model.")
+    if c2 is not None and not any(k.startswith("model.") for k in amap) and c2 == amap:
+        return "strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)", c2, amap
+    a2 = _strip_all_prefix(amap, "model.")
+    if a2 is not None and not any(k.startswith("model.") for k in cmap) and cmap == a2:
+        return "strip_active_prefix(model.)+strip(module.,_orig_mod.)", cmap, a2
+    return None
+
+
+def _match_subset_params(cmap, amap):
+    if not amap:
+        return None
+    for xform, cm, am in (
+        ("exact(strip=module.,_orig_mod.)_all_named_parameters", cmap, amap),
+        ("strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)_all_named_parameters", _strip_all_prefix(cmap, "model."), amap),
+        ("strip_active_prefix(model.)+strip(module.,_orig_mod.)_all_named_parameters", cmap, _strip_all_prefix(amap, "model.")),
+    ):
+        if cm is None or am is None:
+            continue
+        if all(k in cm and cm[k] == v for k, v in am.items()):
+            return xform, {k: cm[k] for k in am}, am
+    return None
+
+
+def _match_weights_binding(ckpt_snapshots, active_info):
+    """Compare immutable checkpoint weight snapshots against live active calc model parameters."""
+    empty = {
+        "weights_match": False,
+        "checkpoint_weights_sha256": None,
+        "active_model_weights_sha256": None,
+        "weight_param_count": 0,
+        "weight_transform": None,
+    }
+    if not ckpt_snapshots or not active_info:
+        return empty
+    kind = active_info["kind"]
+    for snap_name, cmap in ckpt_snapshots.items():
+        if kind in ("module", "state_dict_attr", "weights_dict_attr"):
+            asd = active_info.get("state_dict")
+            if asd:
+                m = _match_exact_maps(cmap, asd)
+                if m is not None:
+                    xform, cm, am = m
+                    c_dig = _canonical_weights_digest(cm)
+                    a_dig = _canonical_weights_digest(am)
+                    return {
+                        "weights_match": c_dig == a_dig,
+                        "checkpoint_weights_sha256": c_dig,
+                        "active_model_weights_sha256": a_dig,
+                        "weight_param_count": len(am),
+                        "weight_transform": f"{snap_name}->{kind}.state_dict:{xform}",
+                    }
+            if kind == "module" and active_info.get("named_parameters"):
+                m = _match_subset_params(cmap, active_info["named_parameters"])
+                if m is not None:
+                    xform, cm, am = m
+                    c_dig = _canonical_weights_digest(cm)
+                    a_dig = _canonical_weights_digest(am)
+                    return {
+                        "weights_match": c_dig == a_dig,
+                        "checkpoint_weights_sha256": c_dig,
+                        "active_model_weights_sha256": a_dig,
+                        "weight_param_count": len(am),
+                        "weight_transform": f"{snap_name}->module.named_parameters:{xform}",
+                    }
+        elif kind == "single_weights_attr" and len(cmap) == 1:
+            k0, spec0 = next(iter(cmap.items()))
+            aspec = active_info["single_spec"]
+            c_dig = _canonical_weights_digest({k0: spec0})
+            a_dig = _canonical_weights_digest({k0: aspec})
+            if spec0 == aspec and c_dig == a_dig:
+                return {
+                    "weights_match": True,
+                    "checkpoint_weights_sha256": c_dig,
+                    "active_model_weights_sha256": a_dig,
+                    "weight_param_count": 1,
+                    "weight_transform": f"{snap_name}->predictor.weights:single_param({k0})",
+                }
+    first_snap = next(iter(ckpt_snapshots.values()))
+    c_dig = _canonical_weights_digest(first_snap)
+    a_dig = None
+    if kind in ("module", "state_dict_attr", "weights_dict_attr"):
+        am = active_info.get("state_dict") or active_info.get("named_parameters")
+        if am:
+            a_dig = _canonical_weights_digest(am)
+    elif kind == "single_weights_attr" and len(first_snap) == 1:
+        k0 = next(iter(first_snap))
+        a_dig = _canonical_weights_digest({k0: active_info["single_spec"]})
+    return {
+        "weights_match": False,
+        "checkpoint_weights_sha256": c_dig,
+        "active_model_weights_sha256": a_dig,
+        "weight_param_count": 0,
+        "weight_transform": None,
+    }
+
+
+def verify_calc_active_weights(calc, ev_rec):
+    """Re-verify live active parameters of calc directly against loaded_checkpoint_evidence before eval #1."""
+    if not isinstance(ev_rec, dict):
+        return False, "loaded_checkpoint_evidence 누락"
+    want_sha = ev_rec.get("active_model_weights_sha256")
+    want_cnt = ev_rec.get("weight_param_count")
+    xform = ev_rec.get("weight_transform")
+    if not isinstance(want_sha, str) or len(want_sha) != 64:
+        return False, "active_model_weights_sha256 누락/형식 오류"
+    if isinstance(want_cnt, bool) or not isinstance(want_cnt, int) or want_cnt < 1:
+        return False, "weight_param_count 오류"
+    if not isinstance(xform, str) or not xform.strip():
+        return False, "weight_transform 누락"
+    torch_mod = sys.modules.get("torch")
+    active_info = _extract_active_model_weights(calc, torch_mod)
+    if active_info is None:
+        return False, "활성 계산기(calc.predictor)에서 구조화된 모델 파라미터를 추출할 수 없다"
+    kind = active_info["kind"]
+    if kind == "single_weights_attr":
+        marker = "->predictor.weights:single_param("
+        if marker not in xform or not xform.endswith(")") or want_cnt != 1:
+            return False, "단일 weights 속성과 weight_transform 형식이 불일치"
+        k0 = xform.split(marker, 1)[1][:-1]
+        if not k0:
+            return False, "single_param 키가 비어 있다"
+        got_sha = _canonical_weights_digest({k0: active_info["single_spec"]})
+        if got_sha != want_sha:
+            return False, "활성 계산기(calc.predictor.weights) 실시간 파라미터 지문이 봉인 증거와 불일치"
+        return True, None
+    if "->module.named_parameters:" in xform:
+        am = active_info.get("named_parameters")
+    else:
+        am = active_info.get("state_dict")
+    if not am:
+        return False, "활성 계산기 모델 state_dict/named_parameters 추출 실패"
+    if "strip_active_prefix(model.)" in xform:
+        am = _strip_all_prefix(am, "model.")
+        if not am:
+            return False, "strip_active_prefix(model.) 변환 실패"
+    if len(am) != want_cnt:
+        return False, f"활성 계산기 파라미터 수({len(am)}) ≠ 증거({want_cnt})"
+    got_sha = _canonical_weights_digest(am)
+    if got_sha != want_sha:
+        return False, "활성 계산기 실시간 파라미터 지문이 체크포인트 가중치 지문과 불일치"
+    return True, None
+
+
 def make_calc(kind, device, d3_kind, vram_cap_mib=None):
     info = {"calc": kind, "device": device}
     if kind == "emt":
@@ -237,90 +593,6 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                 n_bytes += len(chunk)
             return h.hexdigest(), n_bytes
 
-        def _looks_like_weight_payload(res, depth=0):
-            if res is None or depth > 4 or isinstance(res, (bytes, bytearray, str, int, float, bool)):
-                return False
-            t_cls = getattr(torch, "Tensor", None)
-            if isinstance(t_cls, type) and isinstance(res, t_cls):
-                return True
-            if isinstance(res, np.ndarray) and res.size > 0 and np.issubdtype(res.dtype, np.number):
-                return True
-            sd_fn = getattr(res, "state_dict", None)
-            if callable(sd_fn):
-                try:
-                    sd_ = sd_fn()
-                except Exception:  # noqa: BLE001
-                    sd_ = None
-                if isinstance(sd_, dict) and len(sd_) > 0 and _looks_like_weight_payload(sd_, depth + 1):
-                    return True
-            if isinstance(res, dict):
-                for v in res.values():
-                    if _looks_like_weight_payload(v, depth + 1):
-                        return True
-            elif isinstance(res, (list, tuple)):
-                for v in res[:32]:
-                    if _looks_like_weight_payload(v, depth + 1):
-                        return True
-            return False
-
-        def _collect_root_bytes_shas(roots):
-            shas = []
-            seen = set()
-            stack = [(r, 0) for r in roots if r is not None]
-            while stack:
-                cur, depth = stack.pop()
-                if isinstance(cur, (bytes, bytearray)) and len(cur) > 0:
-                    h_ = hashlib.sha256(cur).hexdigest()
-                    if h_ not in shas:
-                        shas.append(h_)
-                    continue
-                oid = id(cur)
-                if oid in seen or depth >= 4:
-                    continue
-                seen.add(oid)
-                if isinstance(cur, dict):
-                    for v in cur.values():
-                        stack.append((v, depth + 1))
-                elif isinstance(cur, (list, tuple, set)):
-                    for v in cur:
-                        stack.append((v, depth + 1))
-                else:
-                    d_ = getattr(cur, "__dict__", None)
-                    if isinstance(d_, dict):
-                        for v in d_.values():
-                            stack.append((v, depth + 1))
-            return shas
-
-        def _bytes_bound_to_predictor(res, roots):
-            if not isinstance(res, (bytes, bytearray)) or len(res) == 0:
-                return False
-            return hashlib.sha256(res).hexdigest() in _collect_root_bytes_shas(roots)
-
-        def _obj_in_roots(res, roots):
-            if res is None:
-                return False
-            seen = set()
-            stack = [(r, 0) for r in roots if r is not None]
-            while stack:
-                cur, depth = stack.pop()
-                if cur is res:
-                    return True
-                oid = id(cur)
-                if oid in seen or depth >= 4:
-                    continue
-                seen.add(oid)
-                if isinstance(cur, dict):
-                    for v in cur.values():
-                        stack.append((v, depth + 1))
-                elif isinstance(cur, (list, tuple, set)):
-                    for v in cur:
-                        stack.append((v, depth + 1))
-                else:
-                    d_ = getattr(cur, "__dict__", None)
-                    if isinstance(d_, dict):
-                        for v in d_.values():
-                            stack.append((v, depth + 1))
-            return False
 
         def _make_open_wrap(orig_open):
             def _open_wrap(file, *args, **kwargs):
@@ -465,6 +737,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             or (consumed_sha is None)
                             or (post_sha != consumed_sha)
                         )
+                        weight_snaps = _extract_checkpoint_weight_snapshots(res, torch) if tag_ == "load" else {}
                         bkt_.append({
                             "path": rp,
                             "consumed_sha256": consumed_sha,
@@ -472,7 +745,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             "sha256_after": post_sha,
                             "tampered": bool(tampered),
                             "is_stream": bool(is_stream),
-                            "result": res,
+                            "weight_snapshots": weight_snaps,
                         })
                         return res
                     return _wrap
@@ -488,9 +761,9 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             for mod, attr, orig_fn in reversed(patched):
                 setattr(mod, attr, orig_fn)
         base = FAIRChemCalculator(pu, task_name="omat")
-        roots = (base, pu, getattr(base, "predictor", None), getattr(base, "predict_unit", None))
+        attr_roots = (base, getattr(base, "predictor", None), getattr(base, "predict_unit", None), pu)
         attr_paths, attr_bad = [], []
-        for obj in roots:
+        for obj in attr_roots:
             if obj is None:
                 continue
             for attr in ("checkpoint_path", "ckpt_path", "model_path", "_checkpoint_path"):
@@ -504,32 +777,18 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                     elif os.sep in sv or (os.altsep and os.altsep in sv) or _is_ckpt_name(sv):
                         if sv not in attr_bad:
                             attr_bad.append(sv)
-        for rec in torch_load_ok:
-            rec["bound"] = _looks_like_weight_payload(rec["result"]) or _bytes_bound_to_predictor(rec["result"], roots)
-            rec.pop("result", None)
-        for rec in load_unit_ok:
-            rec["bound"] = _obj_in_roots(rec["result"], roots) or _looks_like_weight_payload(rec["result"])
-            rec.pop("result", None)
         unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok if r.get("path")))
         torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok if r.get("path")))
         io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))
-        unit_bound = [r for r in load_unit_ok if r.get("bound") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))]
-        torch_bound = [r for r in torch_load_ok if r.get("bound") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))]
-        root_byte_shas = _collect_root_bytes_shas(roots)
-        io_bound = []
-        if not load_unit_ok and not torch_load_ok and not failed_loads and len(attr_paths) == 1 and len(root_byte_shas) >= 1:
-            c_attr = attr_paths[0]
-            matched_reads = [r for r in (io_ckpt_reads + io_bin_reads) if r["path"] == c_attr]
-            if matched_reads:
-                r_shas = {r["sha256"] for r in matched_reads}
-                if len(r_shas) == 1:
-                    r0_sha = next(iter(r_shas))
-                    if set(root_byte_shas) == {r0_sha}:
-                        io_bound.append({"path": c_attr, "consumed_sha256": r0_sha, "bound": True, "tampered": False})
-        verified_loads = unit_bound + torch_bound + io_bound
-        verified_paths = list(dict.fromkeys(r["path"] for r in verified_loads))
+        torch_weight_ok = [
+            r for r in torch_load_ok
+            if r.get("weight_snapshots") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))
+        ]
+        verified_paths = list(dict.fromkeys(r["path"] for r in torch_weight_ok))
         all_proven = list(dict.fromkeys(verified_paths + unit_paths + torch_paths + attr_paths))
         conflicts = []
+        if failed_loads:
+            conflicts.append(f"체크포인트 로드 실패 이력 {len(failed_loads)} 건 존재 (부분 실패 · 캐시/폴백 거부)")
         if any(r.get("tampered") for r in load_unit_ok + torch_load_ok):
             conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀌었거나 열린 핸들과 경로가 불일치")
         if any(r.get("path") is None for r in load_unit_ok + torch_load_ok):
@@ -540,42 +799,58 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             conflicts.append(f"load_predict_unit 이 여러 파일 ({len(unit_paths)} 개) 을 읽음")
         if len(torch_paths) > 1:
             conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함")
-        if load_unit_ok and not unit_bound:
-            conflicts.append("load_predict_unit 결과가 반환된 예측기에 결속되지 않음")
-        if torch_load_ok and not load_unit_ok and not torch_bound:
-            conflicts.append("torch.load 가 모델 가중치/예측기에 결속되지 않은 보조 파일만 읽음")
-        if len(verified_loads) == 0:
-            if failed_loads:
-                conflicts.append("체크포인트 로드 실패 후 성공한 가중치 로드 없음 (메모리 폴백/속성 단독 거부)")
+        if len(torch_weight_ok) == 0:
+            if torch_load_ok:
+                conflicts.append("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 (보조 설정/원시 바이트 거부)")
+            elif load_unit_ok:
+                conflicts.append("load_predict_unit 호출 중 실제 torch.load 가중치 역직렬화가 0건 (인프로세스 캐시/미검증 재사용 거부)")
             else:
-                conflicts.append("성공한 가중치 체크포인트 로드 0건 (경로 속성 단독은 결박 근거가 될 수 없음)")
+                conflicts.append("성공한 torch.load 가중치 역직렬화 0건 (경로 속성 단독 · 원시 읽기 거부)")
         if len(all_proven) > 1:
             conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
+        merged_snaps = {}
+        snap_conflict = False
+        for r in torch_weight_ok:
+            for sk, smap in r["weight_snapshots"].items():
+                if sk in merged_snaps and merged_snaps[sk] != smap:
+                    snap_conflict = True
+                else:
+                    merged_snaps[sk] = smap
+        if snap_conflict:
+            conflicts.append("같은 체크포인트 로드의 여러 torch.load 가중치 스냅샷이 서로 모순됨")
+        active_info = _extract_active_model_weights(base, torch)
+        weight_proof = _match_weights_binding(merged_snaps, active_info)
+        if active_info is None:
+            conflicts.append("활성 계산기(calc.predictor)에서 구조화된 모델 파라미터를 추출할 수 없다")
+        elif torch_weight_ok and not weight_proof["weights_match"]:
+            conflicts.append("체크포인트 역직렬화 가중치 지문과 활성 계산기(calc.predictor) 실시간 파라미터 지문이 불일치 (폐기/복사/교체 거부)")
         disk_sha = None
-        verified_kind = ("load_predict_unit" if unit_bound else ("torch_load" if torch_bound else ("io_read_bound" if io_bound else None)))
+        verified_kind = ("load_predict_unit+torch_load" if (torch_weight_ok and load_unit_ok) else ("torch_load" if torch_weight_ok else None))
         if len(verified_paths) == 1 and len(all_proven) == 1:
             c0 = verified_paths[0]
-            if any(f.get("path") and f["path"] != c0 for f in failed_loads):
-                conflicts.append("실패한 로드 경로가 성공 로드 경로와 다름")
-            if failed_loads and not (unit_bound or torch_bound):
-                conflicts.append("로더 호출 실패 후 성공한 로더 호출이 없음")
             if any(p != c0 for p in io_read_paths):
                 conflicts.append("모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림")
-            if verified_kind == "io_read_bound" and any(r["path"] != c0 for r in io_bin_reads):
-                conflicts.append("모델 로딩 중 다른 바이너리 파일이 함께 열림")
             if c0 in io_writes or c0 in io_ckpt_writes:
                 conflicts.append("모델 로딩 중 체크포인트 파일이 덮어씌워짐")
             if not os.path.isfile(c0):
                 conflicts.append("로드한 체크포인트 파일이 반환 시점에 존재하지 않음")
             else:
                 disk_sha = _sha_direct(c0)
-                if any(r["consumed_sha256"] != disk_sha for r in verified_loads):
+                if any(r["consumed_sha256"] != disk_sha for r in torch_weight_ok):
                     conflicts.append("소비한 체크포인트 바이트 SHA-256 이 반환 시점 디스크 파일과 불일치")
                 if any(r.get("sha256_before") != disk_sha or r.get("sha256_after") != disk_sha for r in load_unit_ok + torch_load_ok):
                     conflicts.append("실제 읽은 체크포인트 바이트 SHA-256 이 반환 시점 디스크 파일과 불일치")
                 if any(r["path"] == c0 and r["sha256"] != disk_sha for r in io_ckpt_reads + io_bin_reads):
                     conflicts.append("체크포인트 파일이 읽기 시점과 반환 시점 사이에 바뀜")
-        proven = [verified_paths[0]] if (not conflicts and len(verified_paths) == 1 and len(all_proven) == 1 and disk_sha is not None) else []
+        ok_proven = (
+            not conflicts
+            and len(verified_paths) == 1
+            and len(all_proven) == 1
+            and disk_sha is not None
+            and weight_proof["weights_match"] is True
+            and weight_proof["weight_param_count"] >= 1
+        )
+        proven = [verified_paths[0]] if ok_proven else []
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
                      "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
                      "loaded_checkpoint_paths": proven if proven else all_proven,
@@ -584,9 +859,14 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                      "loaded_checkpoint_conflicts": conflicts,
                      "loaded_checkpoint_evidence": {"load_unit": unit_paths, "torch_load": torch_paths, "attr": attr_paths,
                                                     "io_ckpt_reads": io_read_paths, "failed_loads": len(failed_loads),
-                                                    "successful_loads": len(verified_loads) if len(proven) == 1 else 0,
-                                                    "verified_load_kind": verified_kind if len(proven) == 1 else None,
-                                                    "verified_read_sha256": disk_sha if len(proven) == 1 else None}})
+                                                    "successful_loads": len(torch_weight_ok) if ok_proven else 0,
+                                                    "verified_load_kind": verified_kind if ok_proven else None,
+                                                    "verified_read_sha256": disk_sha if ok_proven else None,
+                                                    "checkpoint_weights_sha256": weight_proof["checkpoint_weights_sha256"] if ok_proven else None,
+                                                    "active_model_weights_sha256": weight_proof["active_model_weights_sha256"] if ok_proven else None,
+                                                    "weights_match": True if ok_proven else False,
+                                                    "weight_param_count": weight_proof["weight_param_count"] if ok_proven else 0,
+                                                    "weight_transform": weight_proof["weight_transform"] if ok_proven else None}})
         if len(proven) == 1:
             c0 = proven[0]
             info["checkpoint"] = [{"path": c0, "sha256": disk_sha, "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
@@ -1328,11 +1608,13 @@ def _selftest():
         def _probe_uma_loader(mode):
             ld = os.path.join(T, f"uma_ld_{mode}")
             os.makedirs(ld, exist_ok=True)
-            fa = os.path.join(ld, "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_ok") else "a.pt")
+            fa = os.path.join(ld, "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_state_dict") else "a.pt")
             fb = os.path.join(ld, "b.pt")
-            open(fa, "wb").write(b"primary-weights-bytes")
-            open(fb, "wb").write(b"other-aux-bytes")
-            cached_a = open(fa, "rb").read()
+            raw_a = b"new-state-A"
+            raw_b = b"old-state-B"
+            open(fa, "wb").write(raw_a)
+            open(fb, "wb").write(raw_b)
+            stale_arr = np.frombuffer(raw_b, dtype=np.uint8).copy()
             mods = {n_: _types.ModuleType(n_) for n_ in ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip",
                                                           "fairchem.core.calculate", "fairchem.core.calculate.ase_calculator", "torch")}
             for n_ in mods:
@@ -1343,84 +1625,143 @@ def _selftest():
             mods["torch"].__version__ = "test"
             mods["torch"].version = _types.SimpleNamespace(cuda=None)
             def _tload(fp_):
-                if mode in ("failed", "failed_fallback_attr"):
-                    if hasattr(fp_, "read"):
-                        fp_.read()
-                    else:
-                        open(fp_, "rb").read()
+                data = fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
+                if mode in ("failed", "failed_fallback_attr", "unit_inner_failed"):
                     raise ValueError("load failed")
-                if mode == "config_only":
-                    open(fp_, "rb").read()
+                if mode in ("config_only", "unit_inner_config_only"):
                     return {"tasks_config": {"type": "auxiliary metadata only"}}
-                if mode == "tensor_dict":
-                    open(fp_, "rb").read()
-                    return {"ema_state_dict": {"w": np.ones((2, 2), dtype=np.float32)}}
-                return fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
+                if mode == "numeric_task_config":
+                    return {"tasks_config": {"atom_reference_scale": np.asarray([len(data)])}}
+                if mode in ("raw_bytes_torch", "side_payload_not_model", "blob_replace"):
+                    return data
+                if mode in ("module_ema_state_dict", "module_one_param_mutated"):
+                    return {"ema_state_dict": {"module.layer.weight": np.frombuffer(data, dtype=np.uint8).copy(),
+                                               "module.layer.bias": np.asarray([1.0, 2.0], dtype=np.float32)}}
+                if mode == "obj_ckpt_named_params":
+                    return _types.SimpleNamespace(model_state_dict={"model.layer.weight": np.frombuffer(data, dtype=np.uint8).copy()})
+                return {"state_dict": {"layer.weight": np.frombuffer(data, dtype=np.uint8).copy()}}
             mods["torch"].load = _tload
+            def _lpu(p_):
+                if mode == "cached_unit_no_load":
+                    return _types.SimpleNamespace(checkpoint_path=str(p_), weights=stale_arr.copy())
+                try:
+                    obj_ = mods["torch"].load(p_)
+                    w_ = obj_.get("state_dict", {}).get("layer.weight", stale_arr.copy()) if isinstance(obj_, dict) else stale_arr.copy()
+                except ValueError:
+                    w_ = stale_arr.copy()
+                return _types.SimpleNamespace(checkpoint_path=str(p_), weights=w_)
+            mods["fairchem.core.pretrained_mlip"].load_predict_unit = _lpu
             def _gpu(name, **kw):
+                if mode in ("unit_nested_state_dict", "cached_unit_no_load", "unit_inner_failed", "unit_inner_config_only"):
+                    return mods["fairchem.core.pretrained_mlip"].load_predict_unit(fa)
                 if mode == "failed":
                     try:
                         mods["torch"].load(fb)
                     except ValueError:
                         pass
-                    return _types.SimpleNamespace(weights=open(fa, "rb").read())
+                    return _types.SimpleNamespace(weights=stale_arr.copy())
                 if mode == "failed_fallback_attr":
                     try:
                         mods["torch"].load(fb)
                     except ValueError:
                         pass
-                    return _types.SimpleNamespace(weights=cached_a, checkpoint_path=fb)
+                    return _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fb)
                 if mode == "attr_no_read":
-                    return _types.SimpleNamespace(weights=cached_a, checkpoint_path=fa)
+                    return _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fa)
                 if mode == "config_only":
                     mods["torch"].load(fb)
-                    return _types.SimpleNamespace(weights=cached_a)
+                    return _types.SimpleNamespace(weights=stale_arr.copy())
+                if mode == "numeric_task_config":
+                    mods["torch"].load(fa)
+                    return _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fa)
                 if mode == "wrong_attr_blob":
-                    return _types.SimpleNamespace(weights=open(fa, "rb").read(), checkpoint_path=fb)
+                    return _types.SimpleNamespace(weights=np.frombuffer(open(fa, "rb").read(), dtype=np.uint8).copy(), checkpoint_path=fb)
+                if mode == "tracked_raw_io":
+                    return _types.SimpleNamespace(weights=open(fa, "rb").read(), checkpoint_path=fa)
                 if mode == "blob_replace":
                     with open(fa, "rb") as oldfd:
                         os.replace(fb, fa)
                         w_ = mods["torch"].load(oldfd)
                     return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
-                if mode == "stream_ok":
+                if mode == "stream_state_dict":
                     with open(fa, "rb") as fd_:
-                        w_ = mods["torch"].load(fd_)
+                        obj_ = mods["torch"].load(fd_)
+                    return _types.SimpleNamespace(weights=obj_["state_dict"]["layer.weight"], checkpoint_path=fa)
+                if mode == "raw_bytes_torch":
+                    w_ = mods["torch"].load(fa)
                     return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
-                if mode == "tracked_read":
-                    return _types.SimpleNamespace(weights=open(fa, "rb").read(), checkpoint_path=fa)
-                if mode == "tensor_dict":
+                if mode == "side_payload_not_model":
+                    blob_ = mods["torch"].load(fa)
+                    return _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fa, metadata_blob=blob_)
+                if mode == "state_loaded_then_discarded":
                     mods["torch"].load(fa)
-                    return _types.SimpleNamespace(checkpoint_path=fa)
+                    return _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fa)
+                if mode == "same_tensor_shape_stale_copy":
+                    obj_ = mods["torch"].load(fa)
+                    w_ = obj_["state_dict"]["layer.weight"]
+                    w_[:] = stale_arr
+                    return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
+                if mode in ("module_ema_state_dict", "module_one_param_mutated"):
+                    obj_ = mods["torch"].load(fa)
+                    w1 = obj_["ema_state_dict"]["module.layer.weight"]
+                    b1 = obj_["ema_state_dict"]["module.layer.bias"]
+                    if mode == "module_one_param_mutated":
+                        w1[:] = stale_arr
+                    class _FakeMod:
+                        def state_dict(self):
+                            return {"layer.weight": w1, "layer.bias": b1}
+                        def named_parameters(self):
+                            return [("layer.weight", w1), ("layer.bias", b1)]
+                    return _types.SimpleNamespace(model=_FakeMod(), checkpoint_path=fa)
+                if mode == "obj_ckpt_named_params":
+                    obj_ = mods["torch"].load(fa)
+                    w1 = obj_.model_state_dict["model.layer.weight"]
+                    class _FakeModBuf:
+                        def state_dict(self):
+                            return {"layer.weight": w1, "runtime_buf": np.asarray([9.0], dtype=np.float32)}
+                        def named_parameters(self):
+                            return [("layer.weight", w1)]
+                    return _types.SimpleNamespace(model=_FakeModBuf(), checkpoint_path=fa)
                 if mode == "aux":
                     mods["torch"].load(fb)
-                    return _types.SimpleNamespace(weights=open(fa, "rb").read())
-                w = mods["torch"].load(fa)
+                    return _types.SimpleNamespace(weights=np.frombuffer(open(fa, "rb").read(), dtype=np.uint8).copy())
+                obj_ = mods["torch"].load(fa)
+                w_ = obj_["state_dict"]["layer.weight"]
                 if mode == "replaced":
                     open(fa, "wb").write(b"replaced-after-read")
                 if mode == "contradict":
-                    return _types.SimpleNamespace(weights=w, checkpoint_path=fb)
-                return _types.SimpleNamespace(weights=w, checkpoint_path=fa)
+                    return _types.SimpleNamespace(weights=w_, checkpoint_path=fb)
+                return _types.SimpleNamespace(weights=w_, checkpoint_path=fa)
             mods["fairchem.core.pretrained_mlip"].get_predict_unit = _gpu
             class _FC:
                 def __init__(self, pu, **kw):
-                    self.predictor = pu
+                    self.predictor = _types.SimpleNamespace(weights=stale_arr.copy(), checkpoint_path=fa) if mode == "calculator_replaces_predictor" else pu
             mods["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = _FC
             with _patch.dict(sys.modules, mods):
-                _, inf_ = make_calc("uma", "cpu", "none")
-            return inf_, _sha(fa)
+                calc_, inf_ = make_calc("uma", "cpu", "none")
+            return calc_, inf_, _sha(fa)
 
-        for ok_m in ("agree", "tracked_read", "stream_ok", "tensor_dict"):
-            inf_ok, sha_a = _probe_uma_loader(ok_m)
+        for ok_m in ("state_dict_weights", "unit_nested_state_dict", "stream_state_dict", "module_ema_state_dict", "obj_ckpt_named_params"):
+            calc_ok, inf_ok, sha_a = _probe_uma_loader(ok_m)
             ev_ok = inf_ok["loaded_checkpoint_evidence"]
-            ck(f"FM/FP P0-1 make_calc UMA ({ok_m}) 단일 일치 로드 → loaded_calc · successful_loads>=1 · 충돌 0",
+            v_ok, v_why = verify_calc_active_weights(calc_ok, ev_ok)
+            ck(f"FS P0-1 make_calc UMA ({ok_m}) 가중치↔활성모델 지문 일치 → loaded_calc · weights_match=True · 충돌 0",
                inf_ok["loaded_checkpoint_conflicts"] == [] and inf_ok["loaded_checkpoint_sha256"] == sha_a
-               and ev_ok["successful_loads"] >= 1 and ev_ok["verified_read_sha256"] == sha_a
-               and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", inf_ok)
-        for bad_m in ("contradict", "aux", "failed", "replaced", "failed_fallback_attr", "attr_no_read", "config_only", "wrong_attr_blob", "blob_replace"):
-            inf_b, _ = _probe_uma_loader(bad_m)
+               and ev_ok["successful_loads"] >= 1 and ev_ok["failed_loads"] == 0 and ev_ok["verified_read_sha256"] == sha_a
+               and ev_ok["weights_match"] is True and ev_ok["weight_param_count"] >= 1
+               and ev_ok["checkpoint_weights_sha256"] == ev_ok["active_model_weights_sha256"]
+               and isinstance(ev_ok.get("weight_transform"), str) and v_ok and v_why is None
+               and isinstance(inf_ok["checkpoint"], list) and inf_ok["checkpoint"][0].get("source") == "loaded_calc", (inf_ok, v_why))
+        for bad_m in ("contradict", "aux", "failed", "replaced", "failed_fallback_attr", "attr_no_read", "config_only",
+                      "wrong_attr_blob", "blob_replace", "raw_bytes_torch", "tracked_raw_io", "cached_unit_no_load",
+                      "unit_inner_failed", "unit_inner_config_only", "numeric_task_config", "state_loaded_then_discarded",
+                      "same_tensor_shape_stale_copy", "side_payload_not_model", "calculator_replaces_predictor",
+                      "module_one_param_mutated"):
+            _, inf_b, _ = _probe_uma_loader(bad_m)
             ev_b = inf_b["loaded_checkpoint_evidence"]
-            ck(f"⛔음성 FM/FP P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None · successful_loads=0",
-               bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None and ev_b["successful_loads"] == 0,
+            ck(f"⛔음성 FS P0-1 make_calc UMA ({bad_m}) → 충돌 기록 · loaded_checkpoint_path=None · successful_loads=0 · weights_match=False",
+               bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None
+               and ev_b["successful_loads"] == 0 and ev_b["weights_match"] is False,
                inf_b.get("loaded_checkpoint_conflicts"))
     print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과")
     return 0 if n_bad == 0 else 1

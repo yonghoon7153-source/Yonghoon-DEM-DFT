@@ -47,7 +47,7 @@ _refuse_early() {
     printf '[%s] JOB=%s PID=%s MODE=%s PLANE=%s RC=2 STOP: %s (기존 done.txt · STOPPED.txt 보존)\n' \
       "$(date '+%F %T')" "${SLURM_JOB_ID:-0}" "$$" "$MODE" "$PLANE" "$msg" >> "$logdir/$logname" 2>/dev/null || true
   fi
-  if [ "$_ld_real" != "$_jd_real" ] && [ ! -e "$JOBDIR/done.txt" ] && [ ! -e "$JOBDIR/STOPPED.txt" ] && [ ! -e "$JOBDIR/out/v1_uma_energies.json" ]; then
+  if [ "$_ld_real" != "$_jd_real" ] && [ ! -e "$JOBDIR/done.txt" ] && [ ! -e "$JOBDIR/STOPPED.txt" ] && [ ! -e "$JOBDIR/out/v1_uma_energies.json" ] && [ ! -e "$JOBDIR/in" ] && [ ! -e "$JOBDIR/out" ]; then
     mkdir -p "$JOBDIR"
     printf 'STOP: %s\n' "$msg" > "$JOBDIR/STOPPED.txt"
     printf 'RC=2 WALL_S=%s\n' "$(( $(date +%s) - T0 ))" > "$JOBDIR/done.txt"
@@ -65,7 +65,7 @@ esac
 if [ "$MODE" = v1-run ] && [ -n "${RUN_DIR:-}" ]; then
   _rd_real=$(readlink -m "$RUN_DIR" 2>/dev/null || echo "$RUN_DIR")
   _jd_real=$(readlink -m "$JOBDIR" 2>/dev/null || echo "$JOBDIR")
-  if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ]; then
+  if [ "$_rd_real" = "$_jd_real" ] || [ -e "$JOBDIR/done.txt" ] || [ -e "$JOBDIR/STOPPED.txt" ] || [ -e "$JOBDIR/out/v1_uma_energies.json" ] || [ -e "$JOBDIR/in" ] || [ -e "$JOBDIR/out" ]; then
     printf '%s\n' "STOP: V1 은 이어 돌리지 않는다 (봉인은 한 번 · 새 잡으로 — 기존 RUN_DIR 및 done.txt · STOPPED.txt 는 건드리지 않는다)" >&2
     if [ -d "$JOBDIR" ]; then
       printf '[%s] RC=2 STOP: V1 RUN_DIR 거부 (RUN_DIR=%s · 기존 done.txt · STOPPED.txt 보존)\n' "$(date '+%F %T')" "$RUN_DIR" >> "$JOBDIR/v1_refused_attempts.log" 2>/dev/null || true
@@ -191,6 +191,35 @@ esac
 echo "[$(date '+%F %T')] 시작 $MODE ${PLANE}" >> chain.log
 "$PY" -u "$DRV" "${ARGS[@]}" --device cuda >> run.log 2>&1; rc=$?
 kill $SMI 2>/dev/null
+if [ "$MODE" = v1-run ]; then
+  if [ "$rc" = 0 ]; then
+    _v1_seal="out/v1_uma_energies.json"
+    _v1_side="out/v1_uma_energies.json.sha256"
+    _v1_ok=0
+    if [ -f "$_v1_seal" ] && [ -s "$_v1_seal" ] && [ -f "$_v1_side" ] && [ -s "$_v1_side" ]; then
+      _want_h=$(awk 'NF>0{c++; if(c==1) h=$1} END{if(c==1) print h}' "$_v1_side" 2>/dev/null)
+      _got_h=$(sha256sum "$_v1_seal" 2>/dev/null | cut -d' ' -f1)
+      case "$_want_h" in
+        *[!0-9a-f]*|'') _want_h="" ;;
+      esac
+      if [ "${#_want_h}" = 64 ] && [ "$_want_h" = "$_got_h" ]; then
+        _v1_ok=1
+      fi
+    fi
+    if [ "$_v1_ok" != 1 ]; then
+      rc=4
+      echo "STOP rc=4 · V1 봉인 파일 (out/v1_uma_energies.json · .sha256) 누락 또는 sha256 불일치 (run.log)" > STOPPED.txt
+      echo "[$(date '+%F %T')] 멈춤 rc=4 · V1 봉인 누락/sha256 불일치" >> chain.log
+      echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt
+      exit $rc
+    fi
+  elif [ "$rc" = 6 ]; then
+    echo "STOP rc=6 · V1 모드에서 허용되지 않은 종료 코드 (후보 0 은 훑기 전용 · 봉인 없음 · run.log)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 rc=6 · V1 비정상 종료 코드 (봉인 없음)" >> chain.log
+    echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt
+    exit $rc
+  fi
+fi
 case $rc in
   0) echo "[$(date '+%F %T')] 끝 (봉인)" >> chain.log;;
   6) echo "[$(date '+%F %T')] 끝 (후보 0 · 봉인)" >> chain.log;;
