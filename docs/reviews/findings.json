@@ -23656,6 +23656,20 @@
    "opened_in": "docs/collab/claude_to_agy/20261213-2230_intake-practice37-sha-map.md",
    "title": "가짜 cupy 를 쓰는 시험 둘 (rint probe6 reader 의 R2a · step3_gpu_precond) 이 scipy 1.18 에서 깨진다 — scipy 의 cg → aslinearoperator 가 배열 API 판별로 sys.modules 의 cupy 에서 ndarray 를 찾는데 시험의 가짜 모듈에 ndarray 가 없어 AttributeError",
    "note": "반입 코드와 무관 (새 컨테이너가 최신 scipy 1.18.1 을 받음) · scipy 1.17.1 (지난 게이트 환경 기록과 같은 판) 로 두 단계 다시 = fail 0 · 그래서 재시작 체크리스트에 scipy==1.17.1 을 적음 · 고칠 곳 = 시험의 가짜 cupy 에 ndarray 자리 (시험 먼저 · Rint ② 닫힌 트랙이라 서두르지 않음)"
+  },
+  {
+   "id": "SELF-234",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "게이트 1 조각 (check_review_findings --selftest 21 · 리포 전체 누수 0)",
+   "opened_in": "docs/collab/claude_to_agy/20261213-2230_intake-practice37-sha-map.md",
+   "title": "12-13 반입 진행 기록 줄에 철회값 패턴 (CL-33 등록 숫자) 을 철회 표지 없이 적음 — 우연히 같은 숫자를 설명하려다 금지값 자체를 썼다 (내 실수 · push 전 게이트가 잡음)",
+   "note": "고침 = 숫자를 빼고 '철회값 패턴과 우연히 같은 숫자 = 스윕 오탐 · 값은 적지 않음' 으로 바꿈 · 처음 게이트 (9a577f8c4) 요약 줄이 fail=1 이라 이 selftest 실패를 놓치고 단계 134 · 139 만 봤다 — 요약 수만 보지 말고 ✗ 줄을 다 센다",
+   "claimed_fixed_sha": "43ad69254",
+   "evidence_tests": [
+    "scripts/check_review_findings.py"
+   ]
   }
  ]
 }
