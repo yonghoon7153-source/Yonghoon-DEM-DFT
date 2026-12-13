@@ -188,6 +188,7 @@ def _make_valid_r2_receipt(
         },
         "e_tot_release_start_cluster": e_tot,
         "ke_release_start_cluster": ke_tot,
+        "ke_over_e_tot_release_start": (ke_tot / e_tot) if e_tot > 0.0 else None,
         "u_el_release_start_per_disk": u_el,
         "u_el_total_release_start_cluster": u_el_tot,
         "u_el_pinched_release_start": u_el_pin,
@@ -1150,6 +1151,281 @@ class TestStage3B0R2(unittest.TestCase):
             p_hold_ok = _run("bundle")
             self.assertEqual(p_hold_ok.returncode, 0, p_hold_ok.stdout + p_hold_ok.stderr)
             self.assertIn("verdict=3B0_R2_HOLD", p_hold_ok.stdout)
+
+    def test_09_R2IMPL2_RI01_RI02_RI04_RI05_RI06_RI09_closure(self) -> None:
+        """Codex COAT3B0-R2IMPL2-1213 residual 6 closures: RI-01, RI-02, RI-04, RI-05, RI-06, RI-09."""
+        suite = _make_valid_3b0_r2_suite()
+        specs0 = {sp["arm_id"]: sp for sp in r2.build_stage3b0_r2_specs()}
+        base_id = "S3B0R2_C36_MU50_DT36_S202"
+        sp_base = specs0[base_id]
+        phases_base = r2.build_stage3b_r2_phases(float(sp_base["dt_eff"]))
+        dt_dw = float(phases_base[1][2])
+        scale = float(cm.SIGMA_Y * cm.D_SE * 3.0)
+        denom_dw = dt_dw * scale
+
+        # RI-01: negative-control tail cohesion, adhesion.enabled=True, missing n_unobserved / tail_active_coh rejected
+        for tag, mut in [
+            ("tail_coh_on_w0", lambda d: d.__setitem__("per_disk_tail_active_coh_max", [1] + [0] * 6)),
+            ("adhesion_enabled_on_w0", lambda d: d["adhesion"].__setitem__("enabled", True)),
+            ("missing_n_unobserved", lambda d: d.pop("n_unobserved")),
+            ("missing_tail_coh", lambda d: d.pop("per_disk_tail_active_coh_max")),
+        ]:
+            rec = copy.deepcopy(suite[base_id])
+            mut(rec)
+            chk = r2._verify_arm_spec_and_ledger_r2(rec, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk["pass"], f"RI-01 failed to reject {tag}: {chk}")
+
+        # RI-01 positive controls: Stage 3B-1 (w_ad > 0) pure-tension ATTACHED & exit-priority DOMAIN_EXIT remain accepted
+        sp_3b1 = r2.build_stage3b1_r2_specs()[0]
+        rec_pos = _make_valid_r2_receipt(sp_3b1, n_attached=1, bar_theta_eps=12.0)
+        rec_pos["per_disk_tail_am_jn_max"] = [0.0] * 7
+        rec_pos["per_disk_tail_active_coh_max"] = [3] + [0] * 6
+        chk_pos = r2._verify_arm_spec_and_ledger_r2(rec_pos, sp_3b1, require_tcoh_20=True)
+        self.assertTrue(chk_pos["pass"], f"RI-01 broke positive w_ad>0 ATTACHED: {chk_pos}")
+
+        rec_ex = copy.deepcopy(rec_pos)
+        ph_1 = r2.build_stage3b_r2_phases(float(sp_3b1["dt_eff"]))
+        ex_step = ph_1[0][1] + ph_1[1][1] + 1
+        ex_time = ph_1[0][1] * ph_1[0][2] + ph_1[1][1] * ph_1[1][2] + ph_1[2][2]
+        rec_ex["n_attached"] = 0
+        rec_ex["n_domain_exit"] = 1
+        rec_ex["per_disk_categories"][0] = "DOMAIN_EXIT"
+        rec_ex["per_disk_separation"][0] = {
+            "disk_id": 0, "outcome_category": "DOMAIN_EXIT",
+            "exit_step": ex_step, "exit_phase": "RELEASE",
+        }
+        rec_ex["exited_disks"] = {
+            "0": {
+                "disk_id": 0, "exit_step": ex_step, "exit_phase": "RELEASE", "exit_time": ex_time,
+                "com_v": [0.01, 0.0], "ke_trans_d": 1e-7, "ke_affine_d": 1e-7, "ke_apic_d": 2e-7,
+                "u_el_d": 1e-7, "e_coh_d": 0.0, "delta_e_exit_d": 3e-7,
+            }
+        }
+        rec_ex["ledger_summary"]["cum_E_exit"] = 3e-7
+        rec_ex["per_disk_tail_active_coh_max"] = [2] + [0] * 6
+        chk_ex = r2._verify_arm_spec_and_ledger_r2(rec_ex, sp_3b1, require_tcoh_20=True)
+        self.assertTrue(chk_ex["pass"], f"RI-01 broke exit priority: {chk_ex}")
+
+        # RI-02: analytical DWELL upper bound, zero-impulse vs nonzero P_dwell, cluster ratio & Lambda_theta
+        rec_z_ok = copy.deepcopy(suite[base_id])
+        rec_z_ok["blade_projection_diag"]["DWELL"].update({"n_jbn_positive": 0, "max_jbn": 0.0})
+        rec_z_ok["P_dwell"] = 0.0
+        ev_z_ok = r2.evaluate_stage3b0_r2_suite({**suite, base_id: rec_z_ok})
+        self.assertTrue(ev_z_ok["gates"]["G3B0-R2-L"])
+        self.assertEqual(ev_z_ok["verdict"], "3B0_R2_HOLD")
+
+        rec_z_bad = copy.deepcopy(rec_z_ok)
+        rec_z_bad["P_dwell"] = 0.49
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_z_bad, sp_base, require_tcoh_20=False)["pass"])
+
+        rec_imp = copy.deepcopy(suite[base_id])
+        rec_imp["blade_projection_diag"]["DWELL"]["max_jbn"] = 1e-6  # bound=0.46375 < 0.49
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_imp, sp_base, require_tcoh_20=False)["pass"])
+
+        rec_1imp = copy.deepcopy(suite[base_id])
+        rec_1imp["blade_projection_diag"]["DWELL"].update({"n_jbn_positive": 1, "max_jbn": 0.49 * denom_dw})
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_1imp, sp_base, require_tcoh_20=False)["pass"])
+
+        rec_ok_bnd = copy.deepcopy(suite[base_id])
+        rec_ok_bnd["blade_projection_diag"]["DWELL"]["max_jbn"] = 1.1e-6  # bound=0.5101 >= 0.49
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(rec_ok_bnd, sp_base, require_tcoh_20=False)["pass"])
+
+        rec_frac = copy.deepcopy(suite[base_id])
+        rec_frac["ke_over_e_tot_release_start"] = 0.99
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_frac, sp_base, require_tcoh_20=False)["pass"])
+
+        rec_lam = copy.deepcopy(suite[base_id])
+        rec_lam["Lambda_theta"] = 0.1
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_lam, sp_base, require_tcoh_20=False)["pass"])
+
+        # RI-04: summary consistency binds nonzero_pinch_per_arm, G3B0-R2-NEG, and G3B0-R2-L details
+        ev_good = r2.evaluate_stage3b0_r2_suite(suite)
+        for tag, sm_mut in [
+            ("nonzero_half", lambda s: s["details"]["G3B0-R2-C"]["nonzero_pinch_per_arm"][base_id].__setitem__("P_bar_W_half", 0.0)),
+            ("nonzero_dwell", lambda s: s["details"]["G3B0-R2-C"]["nonzero_pinch_per_arm"][base_id].__setitem__("P_dwell", 0.0)),
+            ("neg_attached", lambda s: s["details"]["G3B0-R2-NEG"][base_id].__setitem__("n_attached", 7)),
+            ("ledger_pass", lambda s: s["details"]["G3B0-R2-L"][base_id].__setitem__("pass", False)),
+        ]:
+            bad_sm = copy.deepcopy(ev_good)
+            sm_mut(bad_sm)
+            chk_sm = r2.verify_stage3b0_r2_summary_consistency(bad_sm, ev_good)
+            self.assertFalse(chk_sm["pass"], f"RI-04 failed to reject {tag}: {chk_sm}")
+
+        # RI-09 (r2 clock) & RI-07 polish (2**64 ValueError)
+        with self.assertRaises(ValueError):
+            r2.compute_lc_jn_corrected_lattice(
+                [[0.5, 0.4], [151.0 / 300.0, 0.4]], [1.0, 1.0], 300, node_ids=[150 * 301 + 120, 2**64]
+            )
+        thresh_ms = 36.0 * 3600000.0 / 105319.0
+        probes_inf = [
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 180, "elapsed_s": 18.0, "ms_per_step": 100.0, "I_pinch": 0.1},
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 1e308 * 0.03, "ms_per_step": 100.0, "I_pinch": 0.1},
+        ]
+        with mock.patch.object(r2, "run_stage3b_r2_cluster_arm", side_effect=probes_inf):
+            db_inf = r2.run_stage3b_r2_dry_timing(None)
+        self.assertEqual(db_inf["status"], "DRY_BENCH_FAIL")
+        self.assertFalse(db_inf["fits_36h_budget"])
+
+        probes_strad = [
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 30, "elapsed_s": 3.0, "ms_per_step": 100.0, "I_pinch": 0.0},
+            {"status": "COMPLETE", "steps_done": 180, "elapsed_s": 18.0, "ms_per_step": 100.0, "I_pinch": 0.1},
+            {
+                "status": "COMPLETE", "steps_done": 30,
+                "elapsed_s": (thresh_ms + 0.0005) * 30.0 / 1000.0,
+                "ms_per_step": thresh_ms - 0.0005,
+                "I_pinch": 0.1,
+            },
+        ]
+        with mock.patch.object(r2, "run_stage3b_r2_cluster_arm", side_effect=probes_strad):
+            db_strad = r2.run_stage3b_r2_dry_timing(None)
+        self.assertEqual(db_strad["status"], "DRY_BENCH_OK")
+        self.assertFalse(db_strad["fits_36h_budget"])
+
+        # RI-05, RI-06, RI-09 (runner shell): duplicate tar member, sha256 rc=23/short, octal 010, SKIP_DRY_BENCH_MARKER bypass
+        run_dir_repo = REPO / "docs/reviews/coating_stage3b0_r2_run_20261213"
+        sh_path = run_dir_repo / "s3b0_r2_run.sh"
+        with tempfile.TemporaryDirectory(prefix="t3b0r2_impl2_") as td:
+            td_p = Path(td)
+            code_copy = td_p / "code"
+            fake_bin = td_p / "fake_bin"
+            run_work = td_p / "run"
+            out_work = td_p / "out"
+            for d in (code_copy, fake_bin, run_work, out_work):
+                d.mkdir()
+            for rel in r2.STAGE3B_R2_CODE_FILES_TO_HASH + list(cm.PINNED_7_SOURCES.keys()) + [
+                "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
+                "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
+                "scripts/test_coating_stage3a0_amendment_and_contact.py",
+                "scripts/test_coating_mpm_stage3a.py",
+                "scripts/test_coating_mpm_stage3b.py",
+                "scripts/test_coating_mpm_stage3b_r2.py",
+            ]:
+                src = REPO / rel
+                if src.is_file():
+                    dst = code_copy / rel
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+
+            def _mkexe(name: str, body: str) -> None:
+                p = fake_bin / name
+                p.write_text("#!/bin/bash\n" + body + "\n", encoding="utf-8")
+                p.chmod(p.stat().st_mode | stat.S_IEXEC)
+
+            sbatch_log = td_p / "sbatch.log"
+            _mkexe("sinfo", 'echo "cpu*|up|14-00:00:00|4|mix|10/10/0/20"')
+            _mkexe("squeue", 'if [ "${4:-}" = "-n" ]; then exit 0; fi; printf "%s\\n" "${QUOTA:-cpu-60 51}"')
+            _mkexe("sbatch", f'echo "$@" >> "{sbatch_log}"; echo "999002"')
+            _mkexe("free", 'echo "Mem: 64 2 61 0 1 ${RAM:-61}"')
+            _mkexe("ps", 'exit 0')
+            dup_script = td_p / "dup_tar.py"
+            dup_script.write_text(
+                'import copy, io, sys, tarfile\n'
+                'from pathlib import Path\n'
+                'p = Path(sys.argv[1])\n'
+                'with tarfile.open(fileobj=io.BytesIO(p.read_bytes()), mode="r:gz") as src, tarfile.open(p, "w:gz") as dst:\n'
+                '    for m in src:\n'
+                '        if m.name.endswith("stage3b0_r2_summary.json"):\n'
+                '            bad = copy.copy(m)\n'
+                '            pl = b\'{"verdict":"3B0_R2_HOLD"}\'\n'
+                '            bad.size = len(pl)\n'
+                '            dst.addfile(bad, io.BytesIO(pl))\n'
+                '        dst.addfile(m, src.extractfile(m) if m.isfile() else None)\n',
+                encoding="utf-8",
+            )
+            _mkexe(
+                "tar",
+                f'if [ "${{1:-}}" = "--owner=0" ] && [ "${{DUP_TAR:-0}}" = "1" ]; then\n'
+                f'  /usr/bin/tar "$@" || exit 24\n'
+                f'  "{sys.executable}" "{dup_script}" "$5" || exit 25\n'
+                f'  exit 0\n'
+                f'fi\n'
+                f'exec /usr/bin/tar "$@"',
+            )
+            _mkexe(
+                "sha256sum",
+                'case "${1:-}" in\n'
+                '  */stage3b0_r2*receipt.tgz)\n'
+                '    if [ "${HASH_FAULT:-}" = "rc23_out" ]; then /usr/bin/sha256sum "$@"; exit 23; fi\n'
+                '    if [ "${HASH_FAULT:-}" = "short" ]; then echo "deadbeef"; exit 0; fi\n'
+                '    ;;\n'
+                'esac\n'
+                'exec /usr/bin/sha256sum "$@"',
+            )
+            _mkexe(
+                "fake_py",
+                f'for a in "$@"; do\n'
+                f'  if [ "$a" = "--dry-bench" ]; then\n'
+                f'    if [ "${{DB_OK:-0}}" = "1" ]; then echo \'{{"status":"DRY_BENCH_OK","fits_36h_budget":true}}\'; exit 0; fi\n'
+                f'    echo DRY_BENCH_FAIL; exit 2\n'
+                f'  fi\n'
+                f'done\n'
+                f'exec "{sys.executable}" "$@"',
+            )
+
+            env_base = os.environ.copy()
+            env_base.update({
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "RUN_DIR": str(run_work),
+                "CODE_ROOT": str(code_copy),
+                "OUT_DIR": str(out_work),
+                "RUN_MODE": "slurm",
+                "HOST_ROLE": "cpu_cluster",
+                "PY_VENV": str(fake_bin / "fake_py"),
+            })
+
+            def _run(*args: str, **ov: str) -> subprocess.CompletedProcess:
+                e = dict(env_base)
+                e.update(ov)
+                return subprocess.run(["bash", str(sh_path), *args], env=e, capture_output=True, text=True)
+
+            # RI-09: leading-zero 010 rejected as non-canonical decimal (51+10 > 60)
+            p_oct = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", SLURM_CPUS="010", QUOTA="cpu-60 51")
+            self.assertEqual(p_oct.returncode, 2, p_oct.stdout)
+            self.assertIn("invalid numeric cpu quota", p_oct.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            # RI-09: dry-bench OK -> failed dry-bench precheck (RAM=1) invalidates marker -> blocks start
+            self.assertEqual(_run("dry-bench", DB_OK="1").returncode, 0)
+            self.assertEqual(_run("dry-bench", RUN_MODE="local", HOST_ROLE="cpu_workstation", RAM="1").returncode, 2)
+            p_pre = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", RUN_MODE="local", HOST_ROLE="cpu_workstation", RAM="61")
+            self.assertEqual(p_pre.returncode, 2, p_pre.stdout)
+            self.assertIn("dry-bench", p_pre.stdout)
+
+            # RI-09: inherited SKIP_DRY_BENCH_MARKER=1 cannot bypass FAIL marker
+            p_bypass = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", SKIP_DRY_BENCH_MARKER="1")
+            self.assertEqual(p_bypass.returncode, 2, p_bypass.stdout)
+            self.assertIn("dry-bench", p_bypass.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            # Populate valid 7-arm PASS suite
+            for aid, rec in suite.items():
+                (out_work / aid).mkdir(parents=True, exist_ok=True)
+                (out_work / aid / "arm_receipt.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            self.assertEqual(r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_work), "--allow-no-git"]), 0)
+
+            # RI-05: duplicate tar member (conflicting HOLD + PASS summary) rejected before promotion
+            p_dup = _run("bundle", DUP_TAR="1")
+            self.assertEqual(p_dup.returncode, 2, p_dup.stdout + p_dup.stderr)
+            self.assertIn("archive member integrity", p_dup.stdout)
+            self.assertNotIn("BUNDLED", p_dup.stdout)
+            self.assertFalse((run_work / "stage3b0_r2_receipt.tgz").exists())
+
+            # RI-06: final sha256sum rc=23 with stdout & short hash both rejected and no artifact left behind
+            for fault in ("rc23_out", "short"):
+                p_hf = _run("bundle", HASH_FAULT=fault)
+                self.assertEqual(p_hf.returncode, 2, f"{fault}: {p_hf.stdout}")
+                self.assertIn("final archive sha256", p_hf.stdout)
+                self.assertNotIn("BUNDLED", p_hf.stdout)
+                self.assertFalse((run_work / "stage3b0_r2_receipt.tgz").exists())
+
+            p_phf = _run("bundle-partial", HASH_FAULT="rc23_out")
+            self.assertEqual(p_phf.returncode, 2, p_phf.stdout)
+            self.assertIn("final partial archive sha256", p_phf.stdout)
+            self.assertNotIn("BUNDLED_PARTIAL", p_phf.stdout)
+            self.assertFalse((run_work / "stage3b0_r2_partial_receipt.tgz").exists())
 
 
 if __name__ == "__main__":
