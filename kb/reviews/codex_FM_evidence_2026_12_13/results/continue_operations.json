@@ -1,0 +1,40 @@
+{
+  "shell": {
+    "v1_valid_multiline_accepted": true,
+    "raw_log_suppressed": true,
+    "stale_sha_withheld": true,
+    "wrong_type_withheld": true,
+    "contradiction_withheld": true,
+    "held_thick_reported_as_main": false,
+    "held_thick_reported_as_hold": true,
+    "distinct_old_run_dir": {
+      "rc": 2,
+      "both_markers_preserved": true
+    },
+    "same_jobdir_and_run_dir": {
+      "rc": 2,
+      "both_markers_preserved": true
+    }
+  },
+  "candidate_preflight": {
+    "producer_plane": "210",
+    "unmodified_build_preflight_rc": 0,
+    "unmodified_build_preflight_reason": null,
+    "producer_dipole_ok_types": [
+      "bool"
+    ],
+    "normalize_only_dipole_type": {
+      "rc": 0,
+      "candidates": 12
+    },
+    "single_translation_missing": {
+      "rc": 2,
+      "category": "set"
+    },
+    "unchanged_geometry_wrong_delta0_flag": {
+      "rc": 2,
+      "category": "separability"
+    },
+    "original_and_changed_geometry_equal": true
+  }
+}

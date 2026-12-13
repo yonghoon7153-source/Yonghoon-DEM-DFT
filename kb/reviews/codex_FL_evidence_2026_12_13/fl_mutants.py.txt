@@ -1,0 +1,41 @@
+"""Use the archived harness' run_one on its FI hand-edits only, in a scratch replica."""
+import sys,os,concurrent.futures,json,shutil,tempfile,hashlib,subprocess,re
+from pathlib import Path
+base=Path(__file__).resolve().parent
+src=Path(sys.argv[1]).resolve()
+closed=Path(sys.argv[2]).resolve()
+assert closed.name=='dem_req03_gb_sep_010_398866'
+assert not any(shutil.which(x) for x in ['sbatch','pw.x','squeue'])
+pins=json.loads((base/'pinned_files.json').read_text())
+with tempfile.TemporaryDirectory() as t:
+    root=Path(t)
+    for rel in pins['git_blob']:
+        (root/rel).parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(src/rel,root/rel)
+    for folder in ['dem_req03_gb_relax_2026_12_08','dem_req03_gb_sep_2026_12_07','li2s_neb_cellconv_2026_10_09']:
+        shutil.copytree(src/'db/inputs'/folder,root/'db/inputs'/folder,dirs_exist_ok=True)
+    for f in list(closed.glob("*.in"))+[closed/x for x in ('manifest.json','SHA256SUMS','01_d00p00.out','15_d10p00.out')]:
+        d=root/'db/raw'/closed.name/f.name
+        d.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(f,d)
+    f=Path('db/raw/dem_req03_gb_sep_010_398866_read_2026_12_08/read_sealed_pbe.json')
+    (root/f).parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(src/f,root/f)
+    sys.path.insert(0,str(root/'tools/wad'))
+    import gb_relax_mutations as m
+    todo=[]
+    for tg in ['py','runner','watch']:
+        text=(root/m.FILES[tg]).read_text()
+        for name,a,b in m.HAND[tg]:
+            if not name.startswith('FI '):continue
+            assert text.count(a)==1
+            todo.append((len(todo),tg,name,text.replace(a,b)))
+    assert len(todo)==24
+    def call(tup):
+        i,tg,name,hit,test,msg=m.run_one(*tup)
+        print(i,tg,hit,test,flush=True)
+        return dict(index_in_subset=i,target=tg,name=name,red=hit,test=test,counts=re.findall(r"\d+/\d+",msg),timeout='시간 초과' in msg)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        data=list(pool.map(call,sorted(todo,key=lambda t:t[1]!='runner')))
+    (base/'results/fi_mutants.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    assert all(x['red'] and not x['timeout'] and x['counts'] for x in data)

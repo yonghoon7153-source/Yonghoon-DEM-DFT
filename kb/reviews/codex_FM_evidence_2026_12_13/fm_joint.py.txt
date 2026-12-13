@@ -1,0 +1,197 @@
+"""FM offline synthetic V3b checks: python fm_joint.py REPO output.json.
+No production science files read, no solver/Slurm. The fixture data generator
+comes from the pinned FJ archive. Separate canonical CLI and test-PP runner.
+"""
+import ast,hashlib,json,sys,os,shutil,subprocess,tempfile,re
+from pathlib import Path
+from copy import deepcopy
+from unittest.mock import patch
+from contextlib import contextmanager
+import numpy as np
+sys.dont_write_bytecode=True
+repo,out=(Path(p).resolve() for p in sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as T
+import gb_rigid_separation as G
+tags=[f'{i:02}_v3b_{i}' for i in range(1,4)]
+a=repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_coupling.py.txt'
+helpers=[f for f in ast.parse(a.read_text()).body if isinstance(f,ast.FunctionDef) and f.name in
+         {'write','digest','synthetic_seal','seal','transcript','prepare_fake_software','run_runner'}]
+assert len(helpers)==7
+exec(compile(ast.Module(body=helpers,type_ignores=[]),a.name,'exec'))
+assert digest(repo/'tools/lib/qe_gpu_runtime.sh')==T.V3B_RUNTIME_SHA256
+res={'synthetic_only':True,'fj_helper_sha256':digest(a),'canonical_runtime':T.V3B_RUNTIME_SHA256}
+def testfun(f,*args):
+    try:f(*args)
+    except T.Refuse:return 'refused'
+    except T.CannotJudge:return 'escalate'
+    return 'accepted'
+def rc(folder,j=None):
+    cmd=[sys.executable,'-I',str(repo/'tools/wad/gb_theta_uma.py'),'v3b-judge','--dir',str(folder)]
+    if j:cmd+=['--json',str(j)]
+    p=subprocess.run(cmd,capture_output=True,timeout=25,text=True)
+    assert not p.stderr or 'Traceback' not in p.stderr
+    return p.returncode
+def restamp(folder,tag):
+    G._stamp_test_receipt(str(folder),tag)
+def reseal(folder,name):
+    p=folder/'SHA256SUMS'
+    lines=[(f'{digest(folder/name)}  {name}' if s.split()[1]==name else s) for s in p.read_text().splitlines()]
+    write(p,'\n'.join(lines)+'\n')
+@contextmanager
+def change(path,new=None):
+    old=path.read_bytes()
+    if new is None:path.unlink()
+    else:path.write_text(new)
+    try:yield
+    finally:path.write_bytes(old)
+def canonical(d):
+    c=res['canonical_pins']={}
+    path,obj=synthetic_seal(d/'seal')
+    def sel(name,v):
+        c[name]=testfun(T.v3b_states,str(path),seal(path,v))
+    extra=dict(obj['states'][0],sid='extra',cid='extra',group='ref_t4',term=4,E_eV=-1.)
+    clone=deepcopy(obj)
+    clone['states'].append(extra)
+    sel('lower_missing_from_choice',clone)
+    extra['kind']='이완?'
+    sel('unknown_kind',clone)
+    extra.update(sid='nonexistent_thick',kind='두께 탐침 (⑫ · 고르기 밖)')
+    sel('missing_thick_link',clone)
+    clone['thickness']={'nonexistent':None}
+    sel('null_thick_record_missing_parent',clone)
+    x=deepcopy(obj)
+    x['states'][0]['E_eV']=float('nan')
+    sel('nonfinite_selected_energy',x)
+    sha=seal(path,obj)
+    folder=d/'verified_cli'
+    man=T.v3b_prepare(str(path),sha,str(folder))
+    c['policy_escalates']=man['r1_policy']==dict(supported=False, shared_relax_r1_compatible=False, action='stop_and_escalate_to_owner')
+    tx={t:(folder/(t+'.in')).read_text() for t in tags}
+    pb=d/'r0_fixture';shutil.copytree(folder,pb)
+    def makeprobe(text):
+        write(pb/'r0_probe.txt',text)
+        return testfun(T.v3b_r0,1,tx,str(pb))
+    txt=''.join(f'STEP={t} NGPU=1 EST_GB=15.30 TOTAL_GB=15.30 SMI_MAX_MIB=1234 ITER=1 R0_GB=17 LIMIT_GB=23 RESULT=통과 END=스스로끝 WALL_S=1 SYM=OK\n' for t in tags)+'NGPU=1 PER_CARD_GB=17 BASIS=fixture\n'
+    c['r0_positive']=makeprobe(txt)
+    c['r0_bad_gpu']=makeprobe(txt.replace('NGPU=1','NGPU=2',1))
+    c['r0_over']=makeprobe(txt.replace('RESULT=통과','RESULT=넘음',1))
+    c['r0_mismatched_limit']=makeprobe(txt.replace('LIMIT_GB=23','LIMIT_GB=25',1))
+    c['r0_understated_footer']=makeprobe(txt.replace('PER_CARD_GB=17','PER_CARD_GB=15'))
+    c['r0_zero_iter_and_samples']=makeprobe(txt.replace('SMI_MAX_MIB=1234 ITER=1','SMI_MAX_MIB=0 ITER=0',1))
+    c['r0_contradictory_underestimate']=makeprobe(txt.replace('EST_GB=15.30','EST_GB=33.30',1))
+    with change(pb/'PSEUDO_SHA256'): c['r0_absent_pp_list']=makeprobe(txt)
+    with change(pb/'PSEUDO_SHA256','bogus'): c['r0_changed_pp_list']=makeprobe(txt)
+    folder=d/'main'
+    T.v3b_prepare(str(path),sha,str(folder),r0_from=str(pb))
+    write(folder/'done.txt','RC=0 WALL_S=1\n')
+    for i,t in enumerate(tags):
+        write(folder/(t+'.out'),transcript(folder/(t+'.in'),-20+i,high=True))
+        restamp(folder,t)
+    j=d/'verdict.json'
+    c['ok_dual_tau_rc']=rc(folder,j)
+    assert c['ok_dual_tau_rc']==0 and json.loads(j.read_text())['V3b_pass'] is True
+    one=folder/(tags[0]+'.out')
+    actual=one.read_text()
+    with change(one,actual.replace('-20.00000000','-1.00000000')):
+        c['stale_receipt_rc']=rc(folder,j)
+        c['old_pass_still_exists_after_refusal']=j.exists() and json.loads(j.read_text())['V3b_pass'] is True
+    with change(one,actual.replace('convergence has been achieved','convergence NOT achieved')):
+        c['r1_nc_rc']=rc(folder,j)
+        c['old_pass_still_exists_after_nc']=j.exists() and json.loads(j.read_text())['V3b_pass'] is True
+    for k,x in [('wrong_alat',actual.replace('0.1000000','0.4000000',1)),
+                ('wrong_cryst',actual.replace('0.1000000','0.4000000',2).replace('0.4000000','0.1000000',1)),
+                ('wrong_tag',actual.replace(tags[0]+'.in','wrong.in')),
+                ('second_total_energy',actual.replace('   JOB DONE.', '!    total energy              = -10.00000000 Ry\n   JOB DONE.'))]:
+        assert x!=actual,k
+        with change(one,x):
+            restamp(folder,tags[0]); c[k+'_fresh_receipt_rc']=rc(folder)
+    restamp(folder,tags[0])
+    rp=folder/(tags[0]+'.receipt')
+    with change(rp,'RC=7\n'+rp.read_text()):c['duplicated_rc_rc']=rc(folder)
+    with change(rp,rp.read_text().replace(T.V3B_RUNTIME_SHA256,'1'*64)):c['wrong_runtime_rc']=rc(folder)
+    with change(folder/'done.txt','RC=0 WALL_S=1\nRC=7 WALL_S=2\n'):c['two_done_lines_rc']=rc(folder)
+    with change(folder/'done.txt','RC=0 WALL_S=1 RC=7\n'):c['same_line_two_statuses_rc']=rc(folder)
+    with change(folder/'PSEUDO_SHA256','bogus\n'):
+        reseal(folder,'PSEUDO_SHA256');c['replaced_pp_and_resealed_rc']=rc(folder)
+    reseal(folder,'PSEUDO_SHA256')
+    assert rc(folder)==0
+    altered=d/'four_pps'
+    shutil.copytree(folder,altered)
+    fakepps={k:hashlib.sha256(('test'+k).encode()).hexdigest() for k in T.V3B_PSEUDO_SHA256}
+    assert len(fakepps)==4 and all(v!=T.V3B_PSEUDO_SHA256[k] for k,v in fakepps.items())
+    q=altered/'PSEUDO_SHA256'
+    write(q,''.join(f'{v}  {k}\n' for k,v in sorted(fakepps.items())))
+    c['four_substitutions_no_rehash_rc']=rc(altered)
+    reseal(altered,q.name)
+    f=altered/'manifest.json'
+    write(f,json.dumps(dict(json.loads(f.read_text()),pseudo_sha256=fakepps,pseudo_list_sha256=digest(q))))
+    reseal(altered,f.name)
+    for tag in tags: restamp(altered,tag)
+    c['four_substitutions_full_rehash_rc']=rc(altered)
+    assert c['four_substitutions_full_rehash_rc']==c['four_substitutions_no_rehash_rc']==2
+    # A metadata-only inconsistency in a freshly hashed bundle must not flip the physical decision.
+    m=folder/'manifest.json'; md=json.loads(m.read_text())
+    with change(one,actual.replace('-20.00000000','-1.00000000')):
+        restamp(folder,tags[0])
+        c['chosen_not_min_control_rc']=rc(folder)
+        for name,new in [('wrong_positive_area',md['area_A2']*100000),('negative_area',-md['area_A2'])]:
+            with change(m,json.dumps(dict(md,area_A2=new))):
+                reseal(folder,'manifest.json'); c[name+'_rehashed_rc']=rc(folder)
+        reseal(folder,'manifest.json')
+        changed=deepcopy(md)
+        changed['states'][0],changed['states'][1]=changed['states'][1],changed['states'][0]
+        changed['chosen_tag']=changed['states'][0]['tag']
+        with change(m,json.dumps(changed)):
+            reseal(folder,'manifest.json'); c['changed_winner_conflicts_rank_rehashed_rc']=rc(folder)
+        reseal(folder,'manifest.json')
+    restamp(folder,tags[0])
+    assert rc(folder)==0
+def runner(d):
+    r=res['mock_runner']={'fixture_note':'Only the two Python dictionaries for UPF digest pins use coherent local stand-ins here; the shell runner and its runtime are original and unchanged. All canonical_pins checks are separate and unpatched.'}
+    env=prepare_fake_software(d)
+    env['REPO']=str(repo); env['RUNTIME_SHA256']=T.V3B_RUNTIME_SHA256
+    env['PATH']=str(d/'mockbin')+':/usr/bin:/bin'
+    write(d/'mpi/lib/libmpi.so.40','mock\n')
+    write(d/'mockbin/ldd','#!/bin/bash\necho "libmpi.so.40 => '+str(d/'mpi/lib/libmpi.so.40')+' (0x1)"\n')
+    (d/'mockbin/ldd').chmod(0o755)
+    write(d/'mpi/bin/mpirun','#!/bin/bash\nshift 3\nexec "$@"\n')
+    (d/'mpi/bin/mpirun').chmod(0o755)
+    for k in ['squeue','sbatch','pw.x']: assert not shutil.which(k,path=env['PATH'])
+    pins={}
+    for pp in G.PSEUDO_SHA256:
+        f=d/'home/work/pseudo'/pp
+        write(f,'local test double '+pp+'\n');pins[pp]=digest(f)
+    path,obj=synthetic_seal(d/'seal')
+    sha=seal(path,obj)
+    with patch.object(G,'PSEUDO_SHA256',pins),patch.object(T,'V3B_PSEUDO_SHA256',pins):
+        initial=d/'initial'
+        T.v3b_prepare(str(path),sha,str(initial))
+        env['FIXTURE_OUTPUTS']=str(d/'fixtures')
+        for i,t in enumerate(tags):
+            write(d/'fixtures'/(t+'.out'),transcript(initial/(t+'.in'),-20+i,high=True))
+        def run(num,inputs,**extra):
+            return run_runner(str(num),d,inputs,env,EXPECTED_SUMS_SHA256=digest(inputs/'SHA256SUMS'),EXPECTED_PP_SUMS_SHA256=digest(inputs/'PSEUDO_SHA256'),**extra)
+        r['probe_rc'],probe=run(101,initial,PROBE='1',PROBE_S='4',PROBE_REST_S='0')
+        assert r['probe_rc']==0 and (probe/'r0_probe.txt').read_text().count('RESULT=통과')==3
+        main=d/'main'
+        T.v3b_prepare(str(path),sha,str(main),r0_from=str(probe))
+        r['success_rc'],yes=run(102,main)
+        r['receipts']=len(list(yes.glob('*.receipt')))
+        r['success_judge']=T.v3b_judge(str(yes),quiet=True)['V3b_pass']
+        r['last_step_failure_rc'],failed=run(103,main,FAIL_TAG=tags[-1])
+        r['failure_receipts']=len(list(failed.glob('*.receipt')))
+        r['failed_judge']=testfun(T.v3b_judge,str(failed),None,False,True)
+        f=yes/(tags[0]+'.out')
+        with change(f,f.read_text().replace('-20.00000000','-1.00000000')):
+            r['edited_judge']=testfun(T.v3b_judge,str(yes),None,False,True)
+        f=d/'fixtures'/(tags[0]+'.out')
+        with change(f,f.read_text().replace('convergence has been achieved','convergence NOT achieved')):
+            r['nonconv_runner_rc'],nc=run(104,main)
+            r['nonconv_judge']=testfun(T.v3b_judge,str(nc),None,False,True)
+        assert r['success_rc']==0 and r['success_judge'] and r['failure_receipts']==2 and r['last_step_failure_rc']==17
+with tempfile.TemporaryDirectory() as temp:
+    canonical(Path(temp)/'pinned')
+    runner(Path(temp)/'offline')
+out.write_text(json.dumps(res,ensure_ascii=True,indent=2)+'\n')
+print(json.dumps(res,ensure_ascii=True))

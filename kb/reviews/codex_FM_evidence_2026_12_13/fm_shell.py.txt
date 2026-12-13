@@ -1,0 +1,130 @@
+"""FM offline runner and watcher controls. python fm_shell.py REPO OUTPUT.json
+Always uses the synthetic LJ/CPU calculator; no production access, CUDA or Slurm.
+"""
+from pathlib import Path
+import os, sys, subprocess, shlex, tempfile, hashlib, json
+repo, dest = [Path(p).resolve() for p in sys.argv[1:]]
+wad = repo/'tools/wad'
+runner = wad/'run_gb_theta_uma_ibb.sbatch'
+watcher = wad/'watch_gb_theta_uma_ibb.sh'
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(runner)=='c566fa7709fb307235c10144935c563b9e7b815d5333bcadc7f161798227db15'
+assert sha(watcher)=='13e720e227f8fcee7d59f5b69626586d9cba59d29fcb20a185d6fc9868c8b758'
+stage1=repo/'db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25'
+assert sha(stage1/'SHA256SUMS').startswith('f67ae6e23c71')
+observed={'synthetic_LJ_only': True}
+with tempfile.TemporaryDirectory(prefix='fm_ops_') as d:
+    t=Path(d)
+    tmp=t/'bin'
+    tmp.mkdir()
+    for tool,body in {
+        'nvidia-smi':'echo "0, 1024"',
+        'squeue':'exit 0',
+        'sacct':'exit 0',
+        'py':r'''if [ "$1" = "-c" ]; then exit 0; fi
+exec '''+shlex.quote(sys.executable)+r''' -I -B "$@" --calc lj --device cpu'''
+    }.items():
+        p=tmp/tool
+        p.write_text('#!/bin/bash\n'+body+'\n')
+        p.chmod(0o700)
+    env=dict(HOME=str(t),PATH=str(tmp)+':/usr/bin:/bin',PY=str(tmp/'py'),TMPDIR=d,LC_ALL='C.UTF-8',
+             REPO=str(repo),SLURM_JOB_NAME='gbtheta',SLURM_CPUS_PER_TASK='1',OPENBLAS_NUM_THREADS='1')
+    def call(cmd, **kv):
+        return subprocess.run(cmd,cwd=d,env=dict(env,**kv),capture_output=True,text=True,timeout=120)
+    def run(job, mode='v1-run', **args):
+        return call(['bash',str(runner)],SLURM_JOB_ID=str(job),MODE=mode,
+                    SRC=str(stage1 if mode=='v1-run' else toy),**args).returncode
+    def jobdir(job):
+        return t/'work'/'ibb_jobs'/('gbtheta_'+str(job))
+    def view(job):
+        p=call(['bash',str(watcher),str(job)])
+        return dict(rc=p.returncode, warns_stop='⚠ 멈춤' in p.stdout, v1_pass='→ V1 통과' in p.stdout,
+                    held='주 셀 보류' in p.stdout, thick_main='두꺼운 셀이 주 셀' in p.stdout,
+                    banner_held=('W① 보류' in p.stdout and 'W② 보류' in p.stdout),
+                    banner_open=('W① 엶' in p.stdout and 'W② 엶' in p.stdout),
+                    any_main=any(k in p.stdout for k in ['주 셀 thin','주 셀 thick']))
+    def remember(root):
+        return {n:sha(root/n) if (root/n).is_file() else None for n in ['done.txt','STOPPED.txt']}
+    def gates(root):
+        # Minimal synthetic gate JSON in the same schema as the watcher's own C3 fixture.
+        f=root/'out'/'v1_uma_energies.json'
+        (root/'out'/'v1_gates.json').write_text(json.dumps({'inputs_sha256':{'sealed':sha(f)},
+          'gates':{'V1①':{'pass':True},'V1②':{'pass':True}},'V1_pass':True}))
+        return sha(f)
+    j=jobdir(901)
+    assert run(901)==0
+    h=gates(j)
+    observed['normal_v1']=view(901)
+    assert observed['normal_v1']['v1_pass']
+    (j/'STOPPED.txt').write_text('old stop marker\n')
+    before=remember(j)
+    alias=t/'alias'
+    alias.symlink_to(j)
+    for key,path in [('same_dir',j),('symlink',alias)]:
+        rc=run(901,RUN_DIR=str(path))
+        observed[key]=dict(rc=rc,both_preserved=remember(j)==before)
+        assert rc==2 and remember(j)==before
+    (j/'STOPPED.txt').unlink()
+    before=remember(j)
+    # Requeue model, same name and jobid, NO explicit RUN_DIR; sealed output unchanged.
+    rc=run(901)
+    observed['v1_requeue']=dict(rc=rc,markers_preserved=remember(j)==before,
+        seal_preserved=sha(j/'out'/'v1_uma_energies.json')==h,watch=view(901))
+    toy=t/'toy'
+    gen='import sys;sys.path.insert(0,sys.argv[1]);import gb_theta_uma as G;G.write_toy_candidates(sys.argv[2])'
+    assert call([sys.executable,'-I','-B','-c',gen,str(wad),str(toy)]).returncode==0
+    assert run(902,'sweep',PLANE='toy')==0
+    s=jobdir(902)
+    o=s/'out'
+    observed['normal_sweep']=view(902)
+    assert observed['normal_sweep']['any_main']
+    before=remember(s)
+    rc=run(903,'sweep',PLANE='toy',RUN_DIR=str(s))
+    observed['resume_finished_sweep']=dict(rc=rc,markers_preserved=remember(s)==before,
+        status_alias=jobdir(903).resolve()==s,old_job_view=view(902),new_job_view=view(903))
+    # Valid SHA, conflicting or absent readiness evidence vs stale progress.
+    (s/'done.txt').write_text('RC=0 WALL_S=1\n')
+    (s/'STOPPED.txt').unlink(missing_ok=True)
+    (o/'progress.txt').write_text('mode=sweep\nplane=toy\nverdict=봉인 끝\nW1=엶\nW2=못 엶\nthick_W1=걸림\nmain_cell_W1=thick\n')
+    f=o/'sweep_toy.json'
+    gb='① 셀 가운데'
+    def mock(status):
+        f.write_text(json.dumps(status))
+        (o/(f.name+'.sha256')).write_text(sha(f)+'  '+f.name+'\n')
+        return view(902)
+    common={'schema':'gb_theta_uma_sweep/v2','verdict':'봉인 끝','main_cell':{gb:'thick'}}
+    observed['held_control']=mock(dict(common,W={gb:{'status':'엶','v3_ready':False}}))
+    observed['unconfirmed_readiness']=mock(dict(common,W={gb:{'status':'엶'}}))
+    observed['conflicting_closed']=mock(dict(common,W={gb:{'status':'엶','v3_ready':True}},v3_inputs={gb:{'status':'못 엶'}}))
+    assert observed['held_control']['held'] and not observed['held_control']['thick_main']
+    # Real producer's Q4 fixture. Force only the thick cell V3 check to fail.
+    hold=jobdir(905)
+    hold.mkdir()
+    cmd='''import sys
+sys.path.insert(0,sys.argv[1])
+import gb_theta_uma as G
+G.THICK_TOL=-1.0
+G.V3_CHECK_IMPL=lambda at: {"ok":len(at)<20,"why":None if len(at)<20 else "thick blocked"}
+rc,_=G.sweep(sys.argv[2],sys.argv[3],calc_kind="lj",device="cpu",quiet=True)
+assert rc==0'''
+    child=call([sys.executable,'-I','-B','-c',cmd,str(wad),str(toy/'candidates_toy.json'),str(hold/'out')])
+    assert child.returncode==0,child.returncode
+    (hold/'done.txt').write_text('RC=0 WALL_S=1\n')
+    seal=hold/'out'/'sweep_toy.json'
+    doc=json.loads(seal.read_text())
+    assert set(doc['W'])=={'①','②'}
+    assert all(doc['W'][k]['thick_promotion_blocked'] is True and
+               doc['main_cell'][k] is None and doc['v3_inputs'][k]['ready'] is False and
+               doc['v3_inputs'][k]['status']=='보류' for k in doc['W'])
+    original=sha(seal)
+    observed['real_hold_fresh_progress']=view(905)
+    progress=hold/'out'/'progress.txt'
+    p=progress.read_text()
+    assert 'main_cell_W1=—' in p and 'main_cell_W2=—' in p
+    progress.write_text(p.replace('main_cell_W1=—','main_cell_W1=thick').replace('main_cell_W2=—','main_cell_W2=thick'))
+    observed['real_hold_stale_progress']=view(905)
+    assert sha(seal)==original==Path(str(seal)+'.sha256').read_text().split()[0]
+    observed['actual_keys']=sorted(doc['W'])
+dest.write_text(json.dumps(observed,indent=2)+'\n')
+print(json.dumps(observed))

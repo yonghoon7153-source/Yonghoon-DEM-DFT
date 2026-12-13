@@ -1,0 +1,300 @@
+{
+  "mode": "local stubs only, no production, -1 means skipped",
+  "assumptions": [
+    "Both pins are supplied by the actual blocks. *_no_pin simulates a missing environment key after handoff.",
+    "midrun changes occur between steps of the mock job, not in the queue.",
+    "Synthetic Slurm responses. No assumption about the Slurm release on the target host."
+  ],
+  "faces": {
+    "111": {
+      "positive": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "queue_fail": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "job_busy": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "submit_fail": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "no_id": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "bad_id": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "qualified_id": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 1,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "input_resealed": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 0
+      },
+      "pp_resealed": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 0
+      },
+      "input_resealed_no_pin": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "pp_resealed_no_pin": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "input_change_midrun": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 1,
+        "staged_sums_rc": 1,
+        "n_receipts": 4
+      },
+      "pp_change_midrun": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 1,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 1
+      }
+    },
+    "110": {
+      "positive": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "queue_fail": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "job_busy": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "submit_fail": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "no_id": {
+        "submit_rc": 1,
+        "printed_success": 0,
+        "printed_not_submitted": 1,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "bad_id": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "qualified_id": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 1,
+        "runner_rc": -1,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": -1,
+        "n_receipts": 0
+      },
+      "input_resealed": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 0
+      },
+      "pp_resealed": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 0,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 0
+      },
+      "input_resealed_no_pin": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "pp_resealed_no_pin": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 4
+      },
+      "input_change_midrun": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 0,
+        "mock_pw_calls": 4,
+        "changed_input_read": 1,
+        "staged_sums_rc": 1,
+        "n_receipts": 4
+      },
+      "pp_change_midrun": {
+        "submit_rc": 0,
+        "printed_success": 1,
+        "printed_not_submitted": 0,
+        "raw_qualified_id_in_watch": 0,
+        "runner_rc": 3,
+        "mock_pw_calls": 1,
+        "changed_input_read": 0,
+        "staged_sums_rc": 0,
+        "n_receipts": 1
+      }
+    }
+  }
+}

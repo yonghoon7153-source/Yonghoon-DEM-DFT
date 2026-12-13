@@ -1,0 +1,53 @@
+"""Offline FJ replay and FM cross-checks. Usage: python fm_replay.py REPO. Linux only."""
+from pathlib import Path
+import re,sys,tempfile,hashlib,shutil,os,json,subprocess,concurrent.futures
+base=Path(__file__).resolve().parent
+repo=Path(sys.argv[1]).resolve()
+dest=base/'results';dest.mkdir(exist_ok=True)
+pins=json.loads((base/'pins.json').read_bytes())
+env=dict(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(x,path=env['PATH']) for x in ['sbatch','squeue','pw.x'])
+sha=lambda b:hashlib.sha256(b).hexdigest()
+for p,h in pins['git_blob'].items():
+    b=(repo/p).read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h,p
+for p,h in pins['sha256'].items():assert sha((repo/p).read_bytes()).startswith(h),p
+with tempfile.TemporaryDirectory()as td:
+    td=Path(td)
+    src=td/'tree';env['HOME']=str(td)
+    for p in list(pins['git_blob'])+['tools/wad/se_sym_slab.py','kb/reviews/codex_FG_evidence_2026_12_11/fg_coupling.py.txt','db/structures/comp1_V0_k444.xyz','db/structures/lpscl_F43m_24G_canonical.cif']:
+        (src/p).parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(repo/p,src/p)
+    for sub in ['db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25','db/inputs/dem_req03_gb_sep_2026_12_07/source','db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2']:
+        shutil.copytree(repo/sub,src/sub,dirs_exist_ok=True)
+    closed=Path('db/raw/dem_req03_gb_sep_010_398866')
+    (src/closed).mkdir(parents=True,exist_ok=True)
+    for f in list((repo/closed).glob('*.in'))+[repo/closed/n for n in ['manifest.json','SHA256SUMS']]:
+        shutil.copyfile(f,src/closed/f.name)
+    scripts=src/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts'
+    py=sys.executable
+    jobs={'v1_probes':['--repo',src,'--json'],'fresh_planes':[src],'operations':[src],'sweep_probes':[src,'--out'],'coupling':[src,'--output']}
+    cmds={'fj_'+k:[py,scripts/('fj_'+k+'.py.txt'),*args,dest/('fj_'+k+'.json')] for k,args in jobs.items()}
+    for x,n in [('gb_csl_bicrystal','builder'),('gb_theta_uma','driver'),('relax_uma_d3','loader')]:
+        cmds[n]=[py,'tools/wad/'+x+'.py','--selftest']
+    cmds.update(counts=[py,'tools/wad/gb_csl_bicrystal.py','counts','--out',td/'counts'],
+                runner=['bash','tools/wad/test_run_gb_theta_uma_ibb.sh'],
+                watcher=['bash','tools/wad/watch_gb_theta_uma_ibb.sh','--selftest'],
+                runner_mutants=['bash','tools/wad/test_run_gb_theta_uma_ibb.sh','--mutants'],
+                watcher_mutants=['bash','tools/wad/watch_gb_theta_uma_ibb.sh','--mutants'])
+    def run(k):
+        r=subprocess.run(cmds[k],cwd=src,capture_output=True,text=True,errors='replace',env=env,timeout=(2400 if k=='runner_mutants' else 600))
+        txt=r.stdout+'\n'+r.stderr
+        (base/(k+'.internal')).write_text(txt)
+        item={'rc':r.returncode}
+        if k.startswith('fj_'):
+            item['reported']=(dest/(k+'.json')).is_file()
+        else:item['counts']=re.findall(r'(?<!\d)\d+/\d+(?!\d)',txt)[-1:]
+        if r.returncode:item['last_error']=r.stderr.strip().splitlines()[-1].split(':')[0][:25] if r.stderr.strip() else 'see controls'
+        if k=='counts' and r.returncode==0:
+            item['same']={f.name:f.read_bytes()==(src/'db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2'/f.name).read_bytes() for f in (td/'counts').glob('*.csv')}
+        print(k,item,flush=True)
+        return k,item
+    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+        results=dict(pool.map(run,['runner_mutants','watcher_mutants']+[k for k in cmds if 'mutants' not in k]))
+    (dest/'replay.json').write_text(json.dumps(results,indent=2)+'\n')

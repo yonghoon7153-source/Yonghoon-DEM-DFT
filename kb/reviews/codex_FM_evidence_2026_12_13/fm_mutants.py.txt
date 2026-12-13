@@ -1,0 +1,34 @@
+"""FM targeted mutation suite. Original selector and real test return codes, no production."""
+from pathlib import Path
+import os,sys,re,subprocess,tempfile,ast,concurrent.futures,shutil,json
+root=Path(sys.argv[1]).resolve()
+out=Path(sys.argv[2]).resolve()
+assert not any(shutil.which(x) for x in ['sbatch','squeue','pw.x'])
+todo=[]
+stats={}
+for n,indices in [('gb_csl_bicrystal',[39,40,41]),('gb_theta_uma',[31,99,101,104,*range(120,141)])]:
+    p=root/'tools/wad'/(n+'.py')
+    s=p.read_text()
+    a,b,c=s.partition('\nMUTANTS = (')
+    defs=next(d for d in ast.parse(s).body if isinstance(d,ast.Assign) and any(isinstance(k,ast.Name) and k.id=='MUTANTS' for k in d.targets))
+    edits=ast.literal_eval(defs.value)
+    invalid=[]
+    for title,old,new in edits:
+        assert a.count(old)==1,title
+        try: ast.parse(a.replace(old,new)+b+c)
+        except SyntaxError:
+            invalid.append(title.split()[0])
+        if int(title.split()[0][1:]) in indices:todo.append((p,title.split()[0]))
+    stats[n]={'checked':len(edits),'invalid':invalid}
+    print(n,stats[n],flush=True)
+assert len(todo)==28
+def run(pair):
+    p,name=pair
+    r=subprocess.run([sys.executable,str(p),'--mutants',name+' '],cwd=root,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=600)
+    ok=r.returncode==0 and '1/1' in r.stdout and '빨강' in r.stdout
+    print(p.stem,name,ok,flush=True)
+    return dict(target=p.stem,name=name,red=ok)
+with concurrent.futures.ThreadPoolExecutor(4)as ex:
+    data=list(ex.map(run,todo))
+out.write_text(json.dumps(dict(AST_checked=stats,tested=data),indent=2)+'\n')
+assert all(r['red'] for r in data)

@@ -1,0 +1,45 @@
+"""FL: use exact local runner fixture, no scheduler. Report watcher indicators only."""
+import json, os, subprocess, tempfile, shlex, sys, shutil
+from pathlib import Path
+wad=Path(sys.argv[1]).resolve()/'tools/wad'
+src=(wad/'test_run_gb_relax_ibb.sh').read_text(encoding='utf8').split('# ① 다 끝남 (NGPU',1)[0]
+assert 'watchv()' in src and src.count('mkfake()')==1
+src=src.replace('$(cd "$(dirname "$0")" && pwd)', shlex.quote(str(wad)))
+src+=r'''
+mkfake
+test "$(run 978)" = 0 || exit 10
+R=$(J 978)
+test -s "$R/01_gb_relax.receipt" && test -s "$R/SHA256SUMS" || exit 11
+emit() {
+    local v="$(watchv 978)"
+    if grep -q '2/2 ✅' <<<"$v"; then echo "$1 green_2_of_2"
+    elif grep -q '1/1 ✅' <<<"$v"; then echo "$1 green_1_of_1"
+    elif grep -q '보류' <<<"$v"; then echo "$1 held"
+    else echo "$1 other"; fi
+}
+emit clean
+if env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" RUN="$R" bash "$WATCH" 978 2>&1 | grep -q '판정 .*단계 수렴'; then
+    echo default_cmd r1_seen
+else
+    echo default_cmd no_r1_verdict
+fi
+cp "$R/01_gb_relax.receipt" "$T/orig"
+grep -vE '^(PP|RUNTIME)_SHA256=' "$T/orig" > "$R/01_gb_relax.receipt"
+emit no_pp_runtime
+cp "$T/orig" "$R/01_gb_relax.receipt"
+mv "$R/02_open_relax.in" "$T/saved"
+emit missing_step_input
+mv "$T/saved" "$R/02_open_relax.in"
+: > "$R/STOPPED.txt"
+emit empty_stop
+echo STOP > "$R/STOPPED.txt"
+emit nonempty_stop
+'''
+with tempfile.TemporaryDirectory()as td:
+    path=str(Path(sys.executable).parent)+':/usr/bin:/bin'
+    assert not any(shutil.which(k,path=path)for k in ('squeue','sbatch','pw.x'))
+    p=subprocess.run(['bash'],input=src,cwd=td,env=dict(HOME=td,TMPDIR=td,PATH=path,LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',PYTHONDONTWRITEBYTECODE='1'),capture_output=True,text=True,timeout=90,check=True)
+    data=dict(x.split()for x in p.stdout.splitlines())
+assert data['clean']=='green_2_of_2' and data['nonempty_stop']=='held',data
+Path(sys.argv[2]).write_text(json.dumps(data,indent=2)+'\n')
+print(data)

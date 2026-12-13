@@ -1,0 +1,146 @@
+"""FL. Run as python fl_chain.py REPO OUT_JSON. Only built-in synthetic fixtures.
+
+The wrapper observes the selftest's positive control, calls the original
+reader/CLI during the lifetime of the fixture, then restores each changed file.
+Never reads a Stage-2 production folder. No energy or separation fields exported.
+"""
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
+import io, json, sys, csv, re, tempfile
+
+repo, output = (Path(p).resolve() for p in sys.argv[1:])
+sys.path.insert(0, str(repo/"tools/wad"))
+import gb_rigid_separation as g
+
+read = g.read_relax
+report = {"synthetic_only":True,"reader_sha256":g._sha_file(str(Path(g.__file__))),"runs":{}}
+cases = report["runs"]
+@contextmanager
+def edited(p, data):
+    prev=p.read_bytes() if p.is_file() else None
+    if data is None:
+        p.unlink(missing_ok=True)
+    else:
+        p.write_bytes(data.encode() if isinstance(data,str) else data)
+    try:
+        yield
+    finally:
+        if prev is not None:
+            p.write_bytes(prev)
+        else:
+            p.unlink(missing_ok=True)
+
+def test(d,stress,legacy=None):
+    d=Path(d)
+    with tempfile.TemporaryDirectory() as td:
+        j,c=Path(td)/"report.json",Path(td)/"summary.csv"
+        params=["gb_rigid_separation.py","read","--relax","--dir",str(d),
+                "--stress_dir",str(stress),"--json",str(j),"--summary_csv",str(c)]
+        ox = d/"02_open_relax.out"
+        oi = d/"02_open_relax.in"
+        wrong,ct = re.subn(r"(?m)^ +a\(3\) = [^\n]+","               a(3) = (0.000000 0.000000 5.000000)",ox.read_text())
+        assert ct==1
+        try:
+            g.verified_carry(wrong,oi.read_text(),final_only=True)
+        except ValueError as e:
+            assert "셀" in str(e)
+        else:
+            raise AssertionError("mismatch not established")
+        if legacy:
+            params+=["--legacy_proof",str(legacy)]
+        def launch(params):
+            with patch.object(sys,"argv",params),patch.object(g,"read_relax",read),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+                try:
+                    g.main()
+                except SystemExit as e:
+                    return e.code
+                except (OSError, KeyError) as e:
+                    return type(e).__name__
+                return 0
+        def yes():
+            if not c.is_file():
+                return 0
+            with c.open(encoding="utf8",newline="") as fp:
+                return sum(row['dem_input']=="yes" for row in csv.DictReader(fp))
+        def record(tag,args=params):
+            rc=launch(args)
+            s={"rc":rc,"yes_rows":yes()}
+            if rc==0:
+                a=json.loads(j.read_text("utf8"))
+                s["runner_pass"]=a["gates"]["runner_status"]["pass"]
+                s["eligible"]=a["dem_input"]["eligible"]
+            cases[tag]=s
+        if legacy:
+            legacy=Path(legacy)
+            data=json.loads(legacy.read_text("utf8"))
+            def fake(tag,**kw):
+                with edited(legacy,json.dumps({**data,**kw})):
+                    record(tag)
+            record("legacy_selftest_control")
+            record("no_receipts_no_proof",params[:-2])
+            fake("failed_unambiguous",sacct_line="402147|gbrlx010|FAILED|7:0")
+            fake("wrong_row_id_control",sacct_line="402148|gbrlx010|COMPLETED|0:0")
+            fake("wrong_id_and_name_consistent",job_id="402148",sacct_line="402148|unrelated|COMPLETED|0:0")
+            fake("batch_step_only",sacct_line="402147.batch|batch|COMPLETED|0:0")
+            fake("wrong_job_id_substring",sacct_line="1402147|gbrlx110|COMPLETED|0:0")
+            fake("parent_failed_other_step_ok",sacct_line="402147|gbrlx010|FAILED|7:0\n402147.extern|extern|COMPLETED|0:0")
+            fake("bad_exit_code_substring",sacct_line="402147|gbrlx010|COMPLETED|10:0")
+            fake("wrong_proof_hash_control",chain_log_sha256="0"*64)
+            log=d/"chain.log"
+            with edited(log,"".join(f"[t] 탐침 시작 {t} (gpumem 줄 0)\n[t] 탐침 끝 {t} (gpumem 줄 1)\n" for t in data["outputs_sha256"])):
+                fake("probe_log_in_place_of_main",chain_log_sha256=g._sha_file(str(log)))
+            with edited(d/"PSEUDO_SHA256",None):
+                record("missing_pp_with_legacy")
+            with edited(ox,wrong):
+                record("legacy_wrong_header_stale_digest")
+                fake("legacy_wrong_open_cell_on_intake",outputs_sha256={**data["outputs_sha256"],"02_open_relax":g._sha_file(ox)})
+            return
+        record("receipt_control")
+        done=d/"done.txt"
+        with edited(done,"RC=7 WALL_S=30\n"):
+            record("failure_control")
+        with edited(done,"RC=0 WALL_S=100\nRC=7 WALL_S=30\n"):
+            record("two_done_records_0_then_7")
+        receipt=d/"02_open_relax.receipt"
+        rr=receipt.read_bytes()
+        with edited(receipt,b"RC=7\n"+rr):
+            record("two_receipt_rc_7_then_0")
+        with edited(receipt,rr+b"RC=7\n"):
+            record("two_receipt_rc_0_then_7")
+        with edited(receipt,None):
+            record("missing_one_receipt")
+        with edited(receipt,rr.replace(b"RUNTIME_SHA256=",b"RUNTIME_SHA256=0000")):
+            record("runtime_mismatch_control")
+        with edited(ox,wrong),edited(receipt,rr):
+            record("receipt_wrong_header_stale_digest")
+            g._stamp_test_receipt(str(d),"02_open_relax")
+            record("receipt_wrong_open_cell_at_stamp")
+        ps=Path(stress)/"PSEUDO_SHA256"
+        rp=Path(stress)/"01_stress_scf.receipt"
+        with edited(ps,b"b"*64+b"  Li.UPF\n"),edited(rp,rp.read_bytes()):
+            record("stress_pp_mismatch_stale_digest")
+            g._stamp_test_receipt(str(stress),"01_stress_scf")
+            record("stress_pp_differs_from_main_local_receipt_valid")
+        record("before_failed_json_write")
+        assert yes()==1
+        with edited(done,"RC=7 WALL_S=30\n"):
+            badp=params.copy()
+            badp[badp.index("--json")+1]=str(Path(td)/"absent"/"report.json")
+            record("failure_with_missing_json_parent",badp)
+
+def observe(d,*a,**kw):
+    r=read(d,*a,**kw)
+    if r["dem_input"]["eligible"] and kw.get("stress_dir"):
+        proof=kw.get("legacy_proof")
+        if proof and "legacy_selftest_control" not in cases:
+            test(d,kw["stress_dir"],proof)
+        elif not proof and "receipt_control" not in cases:
+            test(d,kw["stress_dir"])
+    return r
+
+with patch.object(g,'read_relax',observe),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+    report["selftest_relax_ok"]=bool(g.selftest_relax())
+assert "receipt_control" in cases and "legacy_selftest_control" in cases
+output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf8")
+print("cases",len(cases),"selftest",report["selftest_relax_ok"])

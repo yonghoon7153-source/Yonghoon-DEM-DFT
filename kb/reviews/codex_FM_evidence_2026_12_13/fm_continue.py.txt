@@ -1,0 +1,57 @@
+"""Replay FJ checks past new intentional refusals. The pinned modules are not edited.
+V3b continuation is carried out separately by fm_joint.py."""
+import sys, subprocess, tempfile, os, json, re
+from pathlib import Path
+repo=Path(sys.argv[1]).resolve()
+base=Path(__file__).resolve().parent
+res=base/'results';res.mkdir(exist_ok=True)
+scripts=repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts'
+def edit(t,a,b):
+    assert t.count(a)==1,a
+    return t.replace(a,b)
+def between(t,a,b,c):
+    return t[:t.index(a)]+c+t[t.index(b,t.index(a)+1):]
+def adapted(n):
+    t=(scripts/('fj_'+n+'.py.txt')).read_text()
+    if n=='operations':
+        t=edit(t,'            rc, _ = T.sweep(str(p), None, want_sha=digest(p), preflight=True)','''            try:rc, _ = T.sweep(str(p), None, want_sha=digest(p), preflight=True)
+            except T.Refuse as e:
+                return {"rc":2,"category":"separability" if "separable" in str(e) else "set" if "집합" in str(e) else "other"}''')
+        t=edit(t,'    env.update(MODE=', '''    obs["held_thick_reported_as_hold"]="보류" in watched
+    env.update(MODE=''')
+    if n=='v1_probes':
+        t=between(t,'            rec = json.loads(seal.read_text','        second = decoy', '''            data["no_path_plus_single_decoy"] = {"run_rc":rc,"fixture_evaluations":log["ase_evaluations"],"seal_written":seal.exists()}
+''')
+        t=edit(t,'        alt["inputs_sha256"] = driver.stage1_ref_shas(str(alt_src))[0]','''        try:driver.stage1_ref_shas(str(alt_src))
+        except driver.Refuse:data["shifted_reference_itself_refused"]=True
+        alt["inputs_sha256"]={name:digest(alt_src/name) for name in canonical_hashes}''')
+    if n=='sweep_probes':
+        t=edit(t,'            rc, _ = run()\n            assert rc == 0, case','''            if case in ("rigid_resume","rigid_transplant"):
+                facts[case+"_refused_before_use"]=refuses(d,run)
+                assert facts[case+"_refused_before_use"]
+                continue
+            rc, _ = run()
+            assert rc == 0, case''')
+        t=between(t,'            facts["held_resume_leaves_prior','            continue\n        if case == "rigid_resume":','''            facts["stale_main_six_exports_per_held_boundary_removed"] = all(
+                seal["v3_inputs"][k]["ready"] is False and seal["v3_inputs"][k]["file"] is None
+                and not list((out/"states").glob(f"toy_W{d.GB_NUM[k]}_main_*")) for k in d.B.GBS)
+''')
+        t=between(t,'        r, a = run(first, dest, "A")\n        facts["foreign_','    calc_info =','''        facts["foreign_relaxation_pair_refused"]=refuses(d, lambda:run(first,dest,"A"))
+''')
+        t=edit(t,'    facts["runtime_version_and_device_changes_all_ignored"] = all(fp0 == fp','    facts["version_and_device_each_change_fp"] = all(fp0 != fp')
+        t=edit(t,'facts["registered_plane_accepts_empty_set_list"] = run(canonical, "uma") == (0,None)','facts["refuse_empty_registered"]=refuses(d,lambda:run(canonical,"uma"))')
+        t=edit(t,'    assert run(canonical,"uma") == (0,None)','    facts["refuse_undersized_registered"]=refuses(d,lambda:run(canonical,"uma"))')
+        t=edit(t,'facts["registered_plane_preflight_accepts_out_of_plane_translation"] = run(altered,"uma") == (0,None)','facts["noncanonical_out_of_plane_refused"]=refuses(d, lambda:run(altered,"uma"))')
+        t=edit(t,'    assert all(facts.values()), [k for k,v in facts.items() if not v]','    assert len(facts)>8')
+    return t
+with tempfile.TemporaryDirectory()as td:
+    td=Path(td)
+    for n in ['v1_probes','operations','sweep_probes']:
+        mod=td/(n+'.py')
+        mod.write_text(adapted(n))
+        target=res/('continue_'+n+'.json')
+        argv={'operations':[repo,target],'sweep_probes':[repo,'--out',target],'v1_probes':['--repo',repo,'--json',target]}[n]
+        r=subprocess.run([sys.executable,mod,*argv],cwd=td,env=dict(os.environ,HOME=str(td),HF_HUB_OFFLINE='1'),text=True,capture_output=True,timeout=180)
+        (base/(n+'_adapted.internal')).write_text(r.stdout+'\n'+r.stderr)
+        print(n,r.returncode)
+        if r.returncode:print(r.stderr.strip().splitlines()[-1][:110])

@@ -1,0 +1,109 @@
+"""FL local-only submission and runner coupling probes. Usage: python fl_submit.py REPO OUT_JSON
+
+Reuses the pinned test's synthetic HOME, git, local mocked scheduler and
+simulated GPU / MPI. It does not call live Slurm, read scientific output, or
+run any solver. Only mock fixtures are changed, never the actual blocks/runner.
+"""
+from pathlib import Path
+import subprocess, tempfile, os, sys, json, hashlib
+src=Path(sys.argv[1]).resolve()
+dest=Path(sys.argv[2]).resolve()
+template=src/'tools/wad/test_stage2_gbrlx111_110_block.sh'
+assert hashlib.sha256(template.read_bytes()).hexdigest()=='0b07699ea8585b60df656379fcf1f7763b9489ad4a7012f4c1a00d98e6b769b7'
+fixture=template.read_text().split('\nrun_target_case() {')[0]
+fixture=fixture.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)', 'REPO="$1"')
+assert 'REPO="$1"' in fixture
+# Allow a positive 4-step fixture. The first mocked step can change one
+# later input or one PP after staging completes. The real driver is intact.
+fixture=fixture.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "ran" >> "$CUR/qran.txt"
+if [ "\$4" = 01_rigid_d08p00.in ]; then
+    [ ! -e "$CUR/change_input" ] || echo '! changed in job folder after startup' >> 03_gb_relax.in
+    [ ! -e "$CUR/change_pp" ] || echo 'changed after startup' >> "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+fi
+if grep -q 'changed in job folder' "\$4"; then touch "$CUR/changed_was_read"; fi
+echo 'convergence has been achieved'
+echo 'bfgs converged'
+echo 'JOB DONE.' ''')
+fixture=fixture.replace('for kv in $exp_csv; do env_args+=("$kv"); done',r'''for kv in $exp_csv; do
+    [ "$drop" != "${kv%%=*}" ] && env_args+=("$kv")
+  done''')
+assert 'changed_was_read' in fixture and '$drop' in fixture
+fixture+=r'''
+for n in 111 110; do
+  if [ "$n" = 111 ]; then face=111_0.45; ng=3; cpus=12; b="$B111"; else face=110_0.47; ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$n
+  for t in positive queue_fail job_busy submit_fail no_id bad_id qualified_id input_resealed pp_resealed input_resealed_no_pin pp_resealed_no_pin input_change_midrun pp_change_midrun; do
+    mk_case "$job-$t"
+    test -x "$CUR/bin/sbatch" && test -x "$CUR/bin/squeue" || exit 8
+    drop=none
+    case "$t" in
+      queue_fail) MOCK_SQ_RC=2 run_block "$b";;
+      job_busy) echo 'gbrlx010' > "$CUR/mock/queue"; run_block "$b";;
+      submit_fail) MOCK_SB_FAIL=1 run_block "$b";;
+      no_id) MOCK_SB_EMPTY=1 run_block "$b";;
+      bad_id) sed -i 's/^echo 520001$/echo malformed/' "$CUR/bin/sbatch"; run_block "$b";;
+      qualified_id) sed -i 's/^echo 520001$/echo "520001;cluster"/' "$CUR/bin/sbatch"; run_block "$b";;
+      *) run_block "$b";;
+    esac
+    subrc=$LAST_RC
+    okmsg=0; failmsg=0; qual=0
+    has '✅ 냈다' && okmsg=1
+    has '제출 안 함' && failmsg=1
+    has 'watch_qe_chain_ibb.sh 520001;cluster' && qual=1
+    qrc=-1; pw=0; stale=0; seals=-1; receipts=0
+    srcdir=$(W_of)/$INP/$face
+    case "$t" in
+      queue_fail|job_busy|submit_fail|no_id|bad_id|qualified_id) ;;
+      *)
+        [ "$subrc" = 0 ] || exit 9
+        case "$t" in
+          input_resealed*) echo '! queue changed' >> "$srcdir/03_gb_relax.in"
+            ( cd "$srcdir" && sha256sum $(awk '{print $2}' SHA256SUMS) > sum && mv sum SHA256SUMS ) || exit 8
+            [ "$t" != input_resealed_no_pin ] || drop=EXPECTED_SUMS_SHA256;;
+          pp_resealed*) ppname=P.pbe-n-rrkjus_psl.1.0.0.UPF
+            echo 'queue changed' >> "$CUR/home/work/pseudo/$ppname"
+            ph=$(sha256sum "$CUR/home/work/pseudo/$ppname" | cut -c1-64)
+            sed -i "s/^[0-9a-f]\{64\}  P\.pbe-n-rrkjus_psl\.1\.0\.0\.UPF$/$ph  $ppname/" "$srcdir/PSEUDO_SHA256"
+            [ "$t" != pp_resealed_no_pin ] || drop=EXPECTED_PP_SUMS_SHA256;;
+          input_change_midrun) touch "$CUR/change_input";;
+          pp_change_midrun) touch "$CUR/change_pp";;
+        esac
+        run_queued_runner 520001 "$job" "$ng" "$cpus"; qrc=$?
+        pw=$(wc -l < "$CUR/qran.txt")
+        [ ! -f "$CUR/changed_was_read" ] || stale=1
+        jd="$CUR/home/work/ibb_jobs/${job}_520001"
+        ( cd "$jd" && sha256sum -c --quiet SHA256SUMS ) >/dev/null 2>&1; seals=$?
+        receipts=$(find "$jd" -maxdepth 1 -name '*.receipt' | wc -l)
+      ;;
+    esac
+    echo "OBS $n $t $subrc $okmsg $failmsg $qual $qrc $pw $stale $seals $receipts"
+  done
+done
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    trial=subprocess.run(['bash','-s','--',str(src)],cwd=tmp,
+        env=dict(HOME=tmp,TMPDIR=tmp,PATH='/usr/bin:/bin',LC_ALL='C.UTF-8',
+                 GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1'),
+        text=True,input=fixture,capture_output=True,timeout=180)
+rows={}
+for line in trial.stdout.splitlines():
+    if not line.startswith('OBS '):continue
+    _,face,case,*values=line.split()
+    rows.setdefault(face,{})[case]=dict(zip(('submit_rc','printed_success','printed_not_submitted',
+        'raw_qualified_id_in_watch','runner_rc','mock_pw_calls','changed_input_read',
+        'staged_sums_rc','n_receipts'),map(int,values)))
+assert trial.returncode==0 and sum(map(len,rows.values()))==26,(trial.returncode,len(rows),len(trial.stderr))
+for f in rows.values():
+    assert f['positive']['mock_pw_calls']==f['positive']['n_receipts']==4 and f['positive']['runner_rc']==0
+    for c in ('input_resealed','pp_resealed'):
+        assert f[c]['runner_rc']==3 and not f[c]['mock_pw_calls']
+    for c in ('submit_fail','no_id','queue_fail','job_busy'):
+        assert f[c]['submit_rc'] and not f[c]['printed_success']
+report=dict(mode='local stubs only, no production, -1 means skipped',assumptions=[
+    'Both pins are supplied by the actual blocks. *_no_pin simulates a missing environment key after handoff.',
+    'midrun changes occur between steps of the mock job, not in the queue.',
+    'Synthetic Slurm responses. No assumption about the Slurm release on the target host.'],
+    faces=rows)
+dest.write_text(json.dumps(report,indent=2)+'\n')
+print('26 mock cases; equal outcomes both faces',rows['111']==rows['110'])
+for case,o in rows['111'].items():print(case,*o.values())

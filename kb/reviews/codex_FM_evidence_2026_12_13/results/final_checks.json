@@ -1,0 +1,48 @@
+{
+  "head": "b5416097eda55e206343ee3be00060f39736746d",
+  "baseline": "290ed5d8e9ac37bf0db0943d384ae73c44947153",
+  "sha256_recomputed": {
+    "tools/wad/gb_csl_bicrystal.py": "19eb63ae95acc2abb8ba7b38ca5c992c2151b8daa0bf84879f3d76c7aa39cc11",
+    "tools/wad/gb_theta_uma.py": "d431bbdfb88ddaadaa7a9c1ee48fea1c9b4d59e383ae3618c5e4a475767a9c6d",
+    "tools/wad/relax_uma_d3.py": "d16e6918ce3e8769a6512a2825889eba8838f50f8c9f83b0fe67215d2412faa2",
+    "tools/wad/run_gb_theta_uma_ibb.sbatch": "c566fa7709fb307235c10144935c563b9e7b815d5333bcadc7f161798227db15",
+    "tools/wad/test_run_gb_theta_uma_ibb.sh": "574a039ff912604489198b68124760d80775e66ceba94e552ca397b56cec8e88",
+    "tools/wad/watch_gb_theta_uma_ibb.sh": "13e720e227f8fcee7d59f5b69626586d9cba59d29fcb20a185d6fc9868c8b758",
+    "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json": "bb4877e2bc57737c064e492ae6e4c1935963c4f89c5c4fa3376e8d137b4cf938",
+    "tools/wad/gb_rigid_separation.py": "fe0321b57a951aeeb4a0274835e0576fb5dd883341b07ee30557377de19711dc",
+    "tools/wad/run_gb_relax_ibb.sbatch": "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b",
+    "tools/lib/qe_gpu_runtime.sh": "de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53",
+    "db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/SHA256SUMS": "f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873"
+  },
+  "inputs_matched": 11,
+  "git_blobs_verified": 25,
+  "production_runs": 0,
+  "cluster_submissions": 0,
+  "archived_original_stops": {
+    "fj_coupling": "unregistered kind refused",
+    "fj_operations": "210 incomplete translation set refused",
+    "fj_sweep_probes": "off-grid delta refused",
+    "fj_v1_probes": "old test expected seal after refused no-path case"
+  },
+  "loader_recheck": {
+    "first_pass": "Local source subset missing imported module, then missing structure file. Preserved in initial replay status.",
+    "rerun": "restored loader fixture and modules, source hash unchanged",
+    "counts": "51/51",
+    "rc": 0
+  },
+  "cross_reference_same_commit_FL": {
+    "note": "Separate local offline suite at the same pin. FM did its own test on the unmodified FI shell with mock software.",
+    "shared_reader": {
+      "rc": 0,
+      "counts": [
+        "56/56",
+        "183/183",
+        "185/185"
+      ]
+    },
+    "shared_runner": {
+      "counts": "151/151",
+      "returncode": 0
+    }
+  }
+}

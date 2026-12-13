@@ -1,0 +1,24 @@
+{
+  "calculator": "synthetic",
+  "structure": "full native builder 111",
+  "actual_v3_checks": true,
+  "rc": 0,
+  "nonfinite_energy_generated": true,
+  "candidates": 425,
+  "boundaries": [
+    {
+      "ready": true,
+      "selected": "thick",
+      "v3_ok": true,
+      "nonfinite_result": true,
+      "handoff_count": 6
+    },
+    {
+      "ready": true,
+      "selected": "thick",
+      "v3_ok": true,
+      "nonfinite_result": true,
+      "handoff_count": 6
+    }
+  ]
+}

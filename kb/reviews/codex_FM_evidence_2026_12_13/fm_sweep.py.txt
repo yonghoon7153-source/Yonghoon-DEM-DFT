@@ -1,0 +1,128 @@
+"""FM Q2. Run python fm_sweep.py REPO OUT_JSON. Only temporary synthetic ASE fixtures.
+Patch calculator creation, D3/ATM, equal-GB and V3 chemistry for toy material only.
+Use original ASE optimizer, single-points, relax, resume, selection, export and seal.
+No production solver or output. Export only statuses and counts."""
+import os, sys, json, tempfile, contextlib, io, shutil, math, hashlib
+from pathlib import Path
+from unittest.mock import patch
+import numpy as np
+from ase.calculators.calculator import Calculator, all_changes
+
+root=Path(sys.argv[1]).resolve()
+out=Path(sys.argv[2]).resolve()
+sys.path.insert(0,str(root/'tools/wad'))
+import gb_theta_uma as d
+def load(p):
+    return json.loads(p.read_bytes())
+def dump(p, x):
+    p.write_text(json.dumps(x,ensure_ascii=False,allow_nan=False),encoding='utf8')
+class Fake(Calculator):
+    implemented_properties=['energy','forces']
+    def __init__(self, case, n, c):
+        super().__init__()
+        self._case,self._n,self._c=case,n,c
+        self._badseen=False
+    def calculate(self,atoms=None,properties=('energy',),system_changes=all_changes):
+        super().calculate(atoms,properties,system_changes)
+        is_thick=len(atoms)>self._n
+        c=float(atoms.cell[2,2])
+        thick_open=is_thick and c>self._c+16
+        e=(c-self._c)**2 if not is_thick and c<self._c+5 else 0.0
+        if thick_open:
+            if self._case in ['nan','inf']:
+                e=float(self._case)
+                self._badseen=True
+            elif self._case in ['thick','hold']:
+                e=1.0
+        self.results={'energy':e,'forces':np.zeros_like(atoms.positions)}
+class Interrupt(Exception): pass
+def run_suite(tmp):
+    facts={}
+    cand=Path(d.write_toy_candidates(str(tmp/'cand')))
+    cc=load(cand)
+    n=cc['n_atoms']
+    c=cc['nd_A']*2
+    def run(dest,case='thin',stop=False):
+        calc=Fake(case,n,c)
+        with contextlib.ExitStack() as stack:
+            for sym, val in [
+                ('make_calc_bound',lambda *args: (calc,dict(calc='fixture',model=case,device='cpu'))),
+                ('_d3',lambda *a:(None,'fixture')), ('_atm',lambda *a:None),
+                ('EQ4_IMPL',lambda a:{'ok':True}),
+                ('V3_CHECK_IMPL',lambda a:{'ok':not (case=='hold' and len(a)>n)})]:
+                stack.enter_context(patch.object(d,sym,val))
+            if stop: stack.enter_context(patch.object(d,'relax_job',side_effect=Interrupt))
+            rc,h=d.sweep(str(cand),str(dest),calc_kind='fixture',device='cpu',want_sha=d._sha(cand),quiet=True)
+        p=dest/'sweep_toy.json'
+        assert rc==0 and h==d._sha(p)
+        return load(p),calc
+    for name in ['thin','thick','hold','nan','inf']:
+        dest=tmp/name
+        try: seal,calc=run(dest,name)
+        except (d.Refuse,d.SlabError,ValueError) as e:
+            facts[name]=dict(refused=True,error_type=type(e).__name__)
+            continue
+        r={'refused':False,'nonfinite_energy_generated':calc._badseen,
+           'boundaries':[dict(ready=seal['v3_inputs'][k]['ready'],
+                        selected=seal['main_cell'][k],
+                        promotion_blocked=bool(seal['W'][k].get('thick_promotion_blocked')),
+                        nonfinite_result=(seal['W'][k]['W_sep_uma_J_m2'] is not None and not math.isfinite(seal['W'][k]['W_sep_uma_J_m2'])),
+                        handoff_count=len(seal['v3_inputs'][k].get('handoff_files_sha256',{})),
+                        open_converged=seal['thickness'][seal['W'][k]['sid']]['per_gb'][k]['open']['open_converged'])
+                for k in d.B.GBS]}
+        facts[name]=r
+    assert all(x['ready'] and x['selected']==name for name in ('thin','thick') for x in facts[name]['boundaries'])
+    assert all(not x['ready'] and x['selected'] is None for x in facts['hold']['boundaries'])
+    base=tmp/'cache'
+    try: run(base,stop=True)
+    except Interrupt:pass
+    assert (base/'rigid.jsonl').exists() and not (base/'sweep_toy.json').exists()
+    uid=d.cand_list(cc)[0]['cid']
+    rows=[json.loads(v)for v in (base/'rigid.jsonl').read_text(encoding='utf8').splitlines()]
+    idx=next(i for i,r in enumerate(rows) if r['cid']==uid and r['delta_A']==0)
+    assert 'E_eV' in rows[idx]
+    for which in ['clean','bad_fp','wrong_skip','energy_changed','row_swap']:
+        dst=tmp/('resume_'+which)
+        shutil.copytree(base,dst)
+        data=[x.copy() for x in rows]
+        r=data[idx]
+        if which=='bad_fp': r['exec_fingerprint']='0'*64
+        if which=='wrong_skip':
+            del r['E_eV']
+            r['skip']='겹침 (다른 알갱이 쌍 < 1.5 Å)'
+        if which=='energy_changed':
+            r['E_eV']=max(row['E_eV']for row in data if 'E_eV' in row)+1
+        if which=='row_swap':
+            q=next(a for a in data if a['cid']==uid and a['delta_A']==1.0)
+            q['delta_A'],r['delta_A']=r['delta_A'],q['delta_A']
+        (dst/'rigid.jsonl').write_text(''.join(json.dumps(z)+'\n' for z in data),encoding='utf8')
+        try:
+            seal,_=run(dst)
+        except d.Refuse:
+            facts['resume_'+which]={'refused':True}
+            continue
+        new=seal['rigid']['best'][uid]['delta_A']
+        facts['resume_'+which]={'refused':False,'best_changed':new!=0,'changed_gap_relaxed':any(s['cid']==uid and s['delta_A']!=0 for s in seal['states']),
+                  'all_inputs_counted':seal['rigid']['n_rows']==len(data),
+                  'handoff_ready':all(x['ready'] for x in seal['v3_inputs'].values())}
+    assert facts['resume_bad_fp']['refused'] and not facts['resume_clean']['best_changed']
+    at,lab=d.build(cc,d.cand_list(cc)[0],0)
+    cache=tmp/'relax'
+    def one():return d.relax_job(at,Fake('thin',n,c),str(cache),'job',{},quiet=True)
+    raw,_=one()
+    ip=cache/'init.json'; rp=cache/'raw_result.json'; original=load(ip)
+    broken=load(rp);broken['converged_fmax']=False
+    dump(rp,broken)
+    try: one(); facts['altered_with_digest_rejected']=False
+    except d.Refuse: facts['altered_with_digest_rejected']=True
+    assert 'raw_result_sha256' in original and raw['converged_fmax']
+    del original['raw_result_sha256']
+    dump(ip,original)
+    try: facts['altered_without_digest_reused']=one()[0]['converged_fmax'] is False
+    except d.Refuse: facts['altered_without_digest_reused']=False
+    return facts
+if __name__=="__main__":
+    with tempfile.TemporaryDirectory() as tmp,contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+        facts=run_suite(Path(tmp))
+    out.write_text(json.dumps(facts,ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    print('Completed offline checks',len(facts))

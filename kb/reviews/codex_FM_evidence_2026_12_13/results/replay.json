@@ -1,0 +1,76 @@
+{
+  "runner_mutants": {
+    "rc": 0,
+    "counts": [
+      "22/22"
+    ]
+  },
+  "watcher_mutants": {
+    "rc": 0,
+    "counts": [
+      "22/22"
+    ]
+  },
+  "fj_v1_probes": {
+    "rc": 1,
+    "reported": false,
+    "last_error": "FileNotFoundError"
+  },
+  "fj_fresh_planes": {
+    "rc": 0,
+    "reported": true
+  },
+  "fj_operations": {
+    "rc": 1,
+    "reported": false,
+    "last_error": "gb_theta_uma.Refuse"
+  },
+  "fj_sweep_probes": {
+    "rc": 1,
+    "reported": false,
+    "last_error": "gb_theta_uma.Refuse"
+  },
+  "fj_coupling": {
+    "rc": 1,
+    "reported": false,
+    "last_error": "gb_theta_uma.Refuse"
+  },
+  "builder": {
+    "rc": 0,
+    "counts": [
+      "142/142"
+    ]
+  },
+  "driver": {
+    "rc": 0,
+    "counts": [
+      "266/266"
+    ]
+  },
+  "loader": {
+    "rc": 1,
+    "counts": [],
+    "last_error": "ModuleNotFoundError"
+  },
+  "counts": {
+    "rc": 0,
+    "counts": [],
+    "same": {
+      "counts_candidates.csv": true,
+      "counts_summary.csv": true,
+      "counts.csv": true
+    }
+  },
+  "runner": {
+    "rc": 0,
+    "counts": [
+      "107/107"
+    ]
+  },
+  "watcher": {
+    "rc": 0,
+    "counts": [
+      "109/109"
+    ]
+  }
+}

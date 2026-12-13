@@ -1,0 +1,91 @@
+"""FM acquisition-only adversarial controls. Offline public FAIR-Chem and torch doubles from FJ; no weights/network/solver."""
+import sys,tempfile,runpy,os,hashlib,json,types,contextlib,io,copy
+from pathlib import Path
+from unittest.mock import patch
+repo,target=map(lambda x:Path(x).resolve(),sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as g
+m=runpy.run_path(str(repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+digest,cli=m['digest'],m['cli']
+src=repo/g.V1_SRC_DEFAULT
+def H(b):return hashlib.sha256(b).hexdigest()
+summary={}
+with tempfile.TemporaryDirectory() as td, patch.dict(os.environ,{'HOME':td, 'HF_HUB_OFFLINE':'1'}):
+    root=Path(td)
+    os.environ['HOME']=td
+    manifest=json.loads((src/'manifest.json').read_text())
+    csv,doc=m['synth_curve'](root,manifest,g.G.DELTAS)
+    for mode in ['agree','attr_only','load_unit_only','torch_only','no_sources','both_torch_paths','contradict_unit_attr','contradict_torch_attr','weightless_aux_only','failed_torch_attempt','replaced_before_return','stale_path_metadata','finite_energy_nonfinite_force']:
+        readings=[]
+        folder=root/mode
+        folder.mkdir()
+        a,b=folder/'primary.pt',folder/'other.pt'
+        a.write_bytes(b'actual fixture parameter source')
+        b.write_bytes(b'other fixture file')
+        before=digest(a)
+        with m['public_loader_stub'](a,False) as log:
+            mod=sys.modules['fairchem.core.pretrained_mlip']
+            torch=sys.modules['torch']
+            def load(p):
+                if mode=='failed_torch_attempt':raise ValueError('mock local fallback')
+                buf=p.read_bytes()
+                readings.append(H(buf))
+                return buf
+            torch.load=load
+            def load_unit(path,**kw):
+                w=torch.load(path)
+                return types.SimpleNamespace(weights=w,**kw)
+            mod.load_predict_unit=load_unit
+            def get_predict_unit(name,**kw):
+                if mode=='load_unit_only':return mod.load_predict_unit(a)
+                if mode=='contradict_unit_attr':return mod.load_predict_unit(a,checkpoint_path=str(b))
+                if mode in ('no_sources','weightless_aux_only','failed_torch_attempt','attr_only'):
+                    if mode in ('weightless_aux_only','failed_torch_attempt'):
+                        try:torch.load(b)
+                        except ValueError: pass
+                    return types.SimpleNamespace(weights=a.read_bytes(),**({'checkpoint_path':str(a)} if mode=='attr_only' else {}))
+                if mode=='both_torch_paths':torch.load(b)
+                w=torch.load(a)
+                if mode=='replaced_before_return':a.write_bytes(b'replaced at same path after successful read')
+                if mode=='torch_only' or mode=='both_torch_paths':return types.SimpleNamespace(weights=w)
+                if mode=='stale_path_metadata':return types.SimpleNamespace(weights=w,model_path=str(b))
+                return types.SimpleNamespace(weights=w,checkpoint_path=str(b if mode=='contradict_torch_attr' else a))
+            mod.get_predict_unit=get_predict_unit
+            if mode=='finite_energy_nonfinite_force':
+                calc=sys.modules['fairchem.core.calculate.ase_calculator'].FAIRChemCalculator
+                orig=calc.calculate
+                def bad(self,*args,**kwargs):
+                    orig(self,*args,**kwargs)
+                    self.results['forces'][0,0]=float('nan')
+                calc.calculate=bad
+            out=folder/'acquisition'
+            rc=cli(g,'v1-run','--src',src,'--out',out,'--device','cpu')
+            sealed=out/g.SEALED_V1
+            row={'rc':rc,'evaluations':log['ase_evaluations'],'seal':sealed.exists(),'torch_successes':len(readings)}
+            if sealed.exists():
+                v=json.loads(sealed.read_text())
+                claimed=v['calc']['checkpoint']['sha256']
+                row.update(loaded_calc=v['calc']['checkpoint'].get('source')=='loaded_calc',matches_actual_weight_bytes=claimed==before, matches_other_file=claimed==digest(b),judge_rc=cli(g,'v1-judge','--sealed',sealed,'--sha256',digest(sealed),'--dft_csv',csv,'--dft_result',doc),nonstandard_nan='NaN' in sealed.read_text())
+                if mode=='agree':
+                    checks=[]
+                    for i in range(15):
+                        w=copy.deepcopy(v)
+                        w['points'][i]['in_sha256']='f'*64
+                        chk=folder/'row.json'
+                        g._seal(str(chk),w)
+                        checks.append(cli(g,'v1-judge','--sealed',chk,'--sha256',digest(chk),'--dft_csv',csv,'--dft_result',doc))
+                    row['bad_rows_rejected']=checks.count(2)
+            summary[mode]=row
+    bad=[]
+    check=root/'refcheck'
+    import shutil
+    shutil.copytree(src,check)
+    for f in sorted(check.glob('*.in')):
+        orig=f.read_bytes()
+        f.write_bytes(orig+b'\n')
+        bad.append(cli(g,'v1-run','--src',check,'--preflight'))
+        f.write_bytes(orig)
+    summary['altered_single_inputs_rejected']=bad.count(2)
+target.write_text(json.dumps(summary,indent=2)+'\n')
+assert summary['agree']['judge_rc']==0 and summary['agree']['bad_rows_rejected']==15 and summary['altered_single_inputs_rejected']==17
+print({k:(v['rc'],v.get('matches_actual_weight_bytes'))for k,v in summary.items() if isinstance(v,dict)})

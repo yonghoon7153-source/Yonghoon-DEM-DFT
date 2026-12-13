@@ -1,0 +1,29 @@
+"""Offline FI continuation. Catch expected refusals in the original probes; do not alter the target reader."""
+import sys,hashlib,os
+from pathlib import Path
+src=Path(sys.argv[1]).resolve()
+script=src/'kb/reviews/codex_FI_evidence_2026_12_11/scripts/fi_reader.py.txt'
+t=script.read_text(encoding='utf8')
+def edit(a,b):
+    global t
+    assert t.count(a)==1
+    t=t.replace(a,b)
+edit('        m=g.prepare_stress(folder,str(again))','''        try: m=g.prepare_stress(folder,str(again))
+        except ValueError as exc:
+            if "이전 stress" not in str(exc) and "OOM" not in str(exc): raise
+            facts["ordinary_stress_can_be_reissued_"+key]=False
+            return result''')
+edit('            second=retry(str(other),t,str(d)+"_second_intake_FI")','''            try: second=retry(str(other),t,str(d)+"_second_intake_FI")
+            except ValueError as exc:
+                if "공용 장부" not in str(exc):raise
+                facts["second_intake_copy_of_same_parent_can_issue_second_retry"]=False
+                # Simulate a malformed shared history with no per-copy receipt, restore immediately afterwards.
+                recfile=Path(g._stage2_ledger_path())
+                with replaced(recfile,"{"):
+                    try: retry(str(other),t,str(d)+"_ledger_corrupt")
+                    except ValueError: facts['second_after_shared_ledger_damage']=False
+                    else: facts['second_after_shared_ledger_damage']=True
+                return value''')
+edit('            with path.open(newline="") as fh:\n                facts["cli_on_failed_chain_rc"]','''            with (path.open(newline="") if path.is_file() else io.StringIO("")) as fh:
+                facts["cli_on_failed_chain_rc"]''')
+exec(compile(t,script.name,'exec'))

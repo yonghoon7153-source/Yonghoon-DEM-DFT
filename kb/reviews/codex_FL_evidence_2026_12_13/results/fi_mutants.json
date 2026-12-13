@@ -1,0 +1,300 @@
+[
+  {
+    "index_in_subset": 17,
+    "target": "runner",
+    "name": "FI P1-4 러너: EXPECTED_SUMS_SHA256 대기 뒤 검증 끄기",
+    "red": true,
+    "test": "실행기 시험",
+    "counts": [
+      "149/151"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 18,
+    "target": "runner",
+    "name": "FI P1-4 러너: EXPECTED_PP_SUMS_SHA256 대기 뒤 검증 끄기",
+    "red": true,
+    "test": "실행기 시험",
+    "counts": [
+      "149/151"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 0,
+    "target": "py",
+    "name": "FI P0-1 작업실패: STOPPED.txt 무시",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 1,
+    "target": "py",
+    "name": "FI P0-1 작업실패: done.txt RC≠0 무시",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 2,
+    "target": "py",
+    "name": "FI P0-1 영수증: OUT_SHA256 불일치 무시",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 3,
+    "target": "py",
+    "name": "FI P0-1 영수증: 구 러너(영수증 전무) 를 통과로 승격",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 4,
+    "target": "py",
+    "name": "FI P0-1 DEM: read_relax runner_status 검증 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "170/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 5,
+    "target": "py",
+    "name": "FI P0-2 응력: NaN/비유한 검사 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 6,
+    "target": "py",
+    "name": "FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 7,
+    "target": "py",
+    "name": "FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 8,
+    "target": "py",
+    "name": "FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 9,
+    "target": "py",
+    "name": "FI P0-3 c-scan: 같은 구조 가지(branch_ok) 검사 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "182/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 10,
+    "target": "py",
+    "name": "FI P0-3 c-scan: PS₄ 결합 그래프 토폴로지 검사 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 11,
+    "target": "py",
+    "name": "FI P0-3 c-scan: 최대 원자 변위/RMSD 상한 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 12,
+    "target": "py",
+    "name": "FI P1-5 전기장: 마지막 SCF 대신 전체 출력에서 승계",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "182/183",
+      "185/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 13,
+    "target": "py",
+    "name": "FI P1-5 CSV: dipfield 열 빼기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "181/183",
+      "183/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 14,
+    "target": "py",
+    "name": "FI P2-7 재시도: 공용 부모 봉인 지문 검사 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 15,
+    "target": "py",
+    "name": "FI P2-7 stress: OOM 뒤 일반 재발급 차단 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 16,
+    "target": "py",
+    "name": "FI P2-7 stress: 비-OOM 실패 뒤 재발급 차단 끄기",
+    "red": true,
+    "test": "파이썬 selftest",
+    "counts": [
+      "56/56",
+      "183/183",
+      "184/185"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 19,
+    "target": "watch",
+    "name": "FI P1-6 감시 탐침: 기대 STEP 집합 대조 끄기",
+    "red": true,
+    "test": "감시 selftest",
+    "counts": [
+      "145/153"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 20,
+    "target": "watch",
+    "name": "FI P1-6 감시 탐침: STEP NGPU ↔ 끝 줄 NGPU 대조 끄기",
+    "red": true,
+    "test": "감시 selftest",
+    "counts": [
+      "150/153"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 21,
+    "target": "watch",
+    "name": "FI P1-6 감시 본계산: STOPPED/done RC≠0/영수증 보류 끄기",
+    "red": true,
+    "test": "감시 selftest",
+    "counts": [
+      "144/153"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 22,
+    "target": "watch",
+    "name": "FI P1-6 감시 본계산: 영수증 OUT_SHA256 대조 끄기",
+    "red": true,
+    "test": "감시 selftest",
+    "counts": [
+      "150/153"
+    ],
+    "timeout": false
+  },
+  {
+    "index_in_subset": 23,
+    "target": "watch",
+    "name": "FI P1-6 감시 본계산: done.txt 없음 보류 끄기",
+    "red": true,
+    "test": "감시 selftest",
+    "counts": [
+      "151/153"
+    ],
+    "timeout": false
+  }
+]

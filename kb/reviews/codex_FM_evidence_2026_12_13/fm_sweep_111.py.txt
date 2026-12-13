@@ -1,0 +1,33 @@
+"""FM Q2 independent reproduction on structure-only native 111 candidates.
+No training, reference or quantum model. Uses the dummy calculator defined in fm_sweep.py.
+Run python fm_sweep_111.py REPO OUT_JSON. Linux/Python+ASE only."""
+import sys, io, json, tempfile, numpy as np, contextlib, math, subprocess
+from pathlib import Path
+from unittest.mock import patch
+repo = Path(sys.argv[1]).resolve()
+dest = Path(sys.argv[2]).resolve()
+from fm_sweep import Fake, load, d
+with tempfile.TemporaryDirectory() as td,contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+    tmp=Path(td)
+    res=subprocess.run([sys.executable,repo/'tools/wad/gb_csl_bicrystal.py','build','--plane','111','--out',tmp/'candidates'],capture_output=True)
+    assert res.returncode==0
+    cand=tmp/'candidates/candidates_111.json'
+    cc=load(cand)
+    n=cc['n_atoms']
+    c=cc['nd_A']*2
+    calc=Fake('nan',n,c)
+    assert d.V3_CHECK_IMPL is None and d.EQ4_IMPL is None
+    with patch.object(d,'make_calc_bound',return_value=(calc,dict(calc='fixture',model='mock',device='cpu'))),patch.object(d,'_d3',return_value=(None,'fixture')),patch.object(d,'_atm',return_value=None):
+        rc,h=d.sweep(str(cand),str(tmp/'out'),calc_kind='fixture',device='cpu',want_sha=d._sha(cand),quiet=True)
+    sealed=tmp/'out/sweep_111.json'
+    assert rc==0 and h==d._sha(sealed)
+    seal=load(sealed)
+    facts=dict(calculator='synthetic',structure='full native builder 111',actual_v3_checks=True,rc=rc,
+        nonfinite_energy_generated=calc._badseen, candidates=seal['candidates']['n'],
+        boundaries=[dict(ready=seal['v3_inputs'][k]['ready'],selected=seal['main_cell'][k],
+        v3_ok=(seal['v3_inputs'][k].get('v3_check') or {}).get('ok'),
+        nonfinite_result=(seal['W'][k].get('W_sep_uma_J_m2') is not None and not math.isfinite(seal['W'][k]['W_sep_uma_J_m2'])),
+        handoff_count=len(seal['v3_inputs'][k].get('handoff_files_sha256',{})))
+        for k in d.B.GBS])
+dest.write_text(json.dumps(facts,indent=2,allow_nan=False)+'\n',encoding='utf8')
+print(facts)

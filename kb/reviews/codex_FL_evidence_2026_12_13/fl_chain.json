@@ -1,0 +1,167 @@
+{
+  "synthetic_only": true,
+  "reader_sha256": "fe0321b57a951aeeb4a0274835e0576fb5dd883341b07ee30557377de19711dc",
+  "runs": {
+    "receipt_control": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "failure_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "two_done_records_0_then_7": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "two_receipt_rc_7_then_0": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "two_receipt_rc_0_then_7": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "missing_one_receipt": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "runtime_mismatch_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "receipt_wrong_header_stale_digest": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "receipt_wrong_open_cell_at_stamp": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "stress_pp_mismatch_stale_digest": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false
+    },
+    "stress_pp_differs_from_main_local_receipt_valid": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "before_failed_json_write": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "failure_with_missing_json_parent": {
+      "rc": "FileNotFoundError",
+      "yes_rows": 1
+    },
+    "legacy_selftest_control": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "no_receipts_no_proof": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": null,
+      "eligible": false
+    },
+    "failed_unambiguous": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "wrong_row_id_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "wrong_id_and_name_consistent": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "batch_step_only": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "wrong_job_id_substring": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "parent_failed_other_step_ok": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "bad_exit_code_substring": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "wrong_proof_hash_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "probe_log_in_place_of_main": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "missing_pp_with_legacy": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "legacy_wrong_header_stale_digest": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": false,
+      "eligible": false
+    },
+    "legacy_wrong_open_cell_on_intake": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    }
+  },
+  "selftest_relax_ok": true
+}

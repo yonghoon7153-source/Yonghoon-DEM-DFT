@@ -1,0 +1,8 @@
+{
+  "clean": "green_2_of_2",
+  "default_cmd": "no_r1_verdict",
+  "no_pp_runtime": "green_2_of_2",
+  "missing_step_input": "green_1_of_1",
+  "empty_stop": "green_2_of_2",
+  "nonempty_stop": "held"
+}

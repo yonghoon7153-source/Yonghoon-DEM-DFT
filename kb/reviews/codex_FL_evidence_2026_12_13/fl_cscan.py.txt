@@ -1,0 +1,161 @@
+"""Offline synthetic FL tests on read_relax. Run: python fl_cscan.py REPO OUT_JSON.
+Uses only the reader's local fixture builder. No original run data. Synthetic
+receipts are stamped by the same helper as the project's own tests.
+"""
+from contextlib import contextmanager, redirect_stdout, redirect_stderr
+from pathlib import Path
+from unittest.mock import patch
+import csv, io, json, os, re, sys, tempfile
+sys.dont_write_bytecode=True
+root=Path(sys.argv[1]).resolve()
+out=Path(sys.argv[2]).resolve()
+sys.path.insert(0,str(root/"tools/wad"))
+import gb_rigid_separation as g
+read=g.read_relax
+facts={"synthetic_only":True,"cases":{}}
+os.environ.pop("GB_RELAX_LEDGER",None)
+
+@contextmanager
+def substitute(path,content,stamp=True):
+    before=path.read_bytes()
+    receipt=path.with_suffix(".receipt")
+    old=receipt.read_bytes()
+    assert content!=path.read_text()
+    try:
+        path.write_bytes(content.encode())
+        if stamp:
+            g._stamp_test_receipt(str(path.parent),path.stem)
+            assert "OUT_SHA256="+g._sha_file(str(path)) in receipt.read_text()
+        yield
+    finally:
+        path.write_bytes(before)
+        receipt.write_bytes(old)
+
+def record(k,r):
+    gates=r["gates"]
+    a=gates["R4_pressure"]
+    b=gates["R5_dipole"]
+    entry=dict(main_receipts=gates["runner_status"]["pass"],
+               r4_pass=a["pass"],r5_pass=b["pass"],
+               dem_eligible=r["dem_input"]["eligible"])
+    if "sites_ok" in a:
+        entry["stress_sites_ok"]=a["sites_ok"]
+    if "cscan" in a:
+        x=a["cscan"]
+        entry["endpoints"]=[dict(branch=pt["branch_ok"],ps4=pt["branch"]["ps4_ok"],
+                                coords=pt["branch"]["final_coords_ok"]) for pt in x["points"]]
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td)/"summary.csv"
+        g.write_relax_summary_csv(r,str(p))
+        with p.open(encoding="utf-8-sig",newline="") as f:
+            entry["csv_yes"]=sum(row["dem_input"]=="yes" for row in csv.DictReader(f))
+    facts["cases"][k]=entry
+
+def shifted(txt,element,x,absolute=False):
+    head,tail=txt.split("Begin final coordinates")
+    lines=tail.splitlines(True)
+    li=next(i for i,v in enumerate(lines) if v.split()[:1]==[element])
+    fields=lines[li].split()
+    if absolute:
+        fields[1:]=["0.10000000"]*3
+    else:
+        fields[1]=f"{float(fields[1])+x:.10f}"
+    lines[li]="   ".join(fields)+"\n"
+    return head+"Begin final coordinates"+"".join(lines)
+
+def inject_initial(txt,inp,dx=0):
+    cell=g._input_cell(inp)
+    sites=g._input_rows(inp)
+    sites[0][1][0]+=dx
+    q=g._fake_relax_out([e for e,p in sites],[(0.,0.,0.)],cell=cell,
+                        bfgs=False,init_pos=[p for e,p in sites])
+    assert "positions (alat units)" not in txt
+    ret=q.split("     Estimated max")[0]+"     Estimated max"+txt.split("     Estimated max",1)[1]
+    assert g._out_header(ret)["init_sites"]
+    return ret
+
+def check(f,*args,**kw):
+    r=read(f,*args,**kw)
+    if not r["dem_input"]["eligible"]:
+        return r
+    def run():
+        return read(f,*args,**kw)
+    if r["gates"]["R4_pressure"]["state"]=="통과" and "normal" not in facts["cases"]:
+        record("normal",r)
+        q=Path(kw["stress_dir"])/"01_stress_scf.out"
+        orig=q.read_text()
+        inp=q.with_suffix(".in").read_text()
+        pos=g._input_rows(inp)
+        els=[e for e,p in pos]
+        xyz=[p for e,p in pos]
+        moved=[v.copy() for v in xyz]
+        moved[0][0]+=1.25
+        cell=g._input_cell(inp)
+        energy=float(g._E.search(orig).group(1))
+        high=g._fake_relax_out(els,[(energy,0.01,6.)],cell=cell,bfgs=False,init_pos=xyz)
+        with substitute(q,high):
+            record("fixed_high_stress",run())
+        with substitute(q,g._fake_relax_out(els,[(energy,0.01,-1.)],cell=cell,bfgs=False,init_pos=moved)):
+            record("wrong_stress_initial_sites",run())
+        with substitute(q,g._fake_relax_out(els,[(energy,0.01,6.),(energy-.002,0.01,-1.)],
+                    cell=cell,bfgs=True,init_pos=xyz,mid_pos=moved,final_pos=moved)):
+            p=g.parse_relax_out(str(q),len(els))
+            assert p["bfgs_converged"] and p["n_scf"]==2
+            record("relax_output_instead_of_stress_scf",run())
+        with substitute(q,orig.replace("     crystal axes:","     Reading input from wrong_tag.in\n     crystal axes:")):
+            record("stress_input_tag_mismatch",run())
+        with substitute(q,re.sub(r"(lattice parameter \(alat\)\s*=\s*)[.\d]+",r"\g<1>91.00",orig,count=1)):
+            record("wrong_stress_cell",run())
+        i=g._STRESS.search(orig).end()
+        lines=orig[i:].split("\n")
+        fields=lines[3].split()
+        fields[-1]="NaN"
+        lines[3]="    "+"  ".join(fields)
+        with substitute(q,orig[:i]+"\n".join(lines)):
+            record("nonfinite_stress",run())
+        op=Path(f)/(r["state_tags"]["open"]+".out")
+        txt=op.read_text()
+        e=list(g._EFIELD.finditer(txt))[-1]
+        with substitute(op,txt[:e.start()]+"\n"+txt[e.end():]):
+            record("open_last_efield_missing",run())
+        head,tail=txt.split("Begin final coordinates")
+        alt=re.sub(r"(?m)^Li\s+","Cl    ",tail,count=1)
+        with substitute(op,head+"Begin final coordinates"+alt):
+            record("open_wrong_final_species",run())
+        with substitute(op,txt.replace("End final coordinates","")):
+            record("open_block_unterminated",run())
+        m=json.loads((Path(f)/"manifest.json").read_text(encoding="utf8"))
+        cfg=next(v for v in m["states"] if v["state"]=="open")["dipole"]
+        end=tail.split("End final coordinates")[0]
+        rows=end.splitlines(True)
+        li=next(i for i,v in enumerate(rows) if v.split()[:1]==["Li"])
+        parts=rows[li].split()
+        parts[3]=str((cfg["emaxpos"]+cfg["eopreg"]/2)*cfg["c_A"])
+        rows[li]="   ".join(parts)+"\n"
+        conflict="Begin final coordinates"+"".join(rows)+"End final coordinates"
+        with substitute(op,head+conflict+tail.split("End final coordinates")[1]):
+            record("open_final_in_sawtooth",run())
+        with substitute(op,txt.replace("End final coordinates","End final coordinates\n"+conflict)):
+            record("open_conflicting_final_blocks",run())
+    if r["gates"]["R4_pressure"].get("cscan",{}).get("pass") and "scan" not in facts["cases"]:
+        record("scan",r)
+        for name in ("01_cscan_c0p990","02_cscan_c1p010"):
+            p=Path(kw["cscan_dir"])/(name+".out")
+            orig=p.read_text()
+            inp=p.with_suffix(".in").read_text()
+            changes={"missing":re.sub("Begin final coordinates.*?End final coordinates","",orig,flags=re.S),
+                    "broken_ps4":shifted(orig,"S",0,True),"li_shift":shifted(orig,"Li",2),
+                    "matching_initial":inject_initial(orig,inp),"wrong_initial":inject_initial(orig,inp,2)}
+            for label,txt in changes.items():
+                with substitute(p,txt):
+                    record(name+"_"+label,run())
+            with substitute(p,changes["matching_initial"],stamp=False):
+                record(name+"_stale_receipt",run())
+    return r
+
+with patch.object(g,"read_relax",check),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+    facts["source_fixture_suite"]=bool(g.selftest_relax5())
+assert facts["cases"]["normal"]["csv_yes"]==1 and facts["cases"]["scan"]["csv_yes"]==1
+out.write_text(json.dumps(facts,indent=2)+"\n",encoding="utf-8")
+print("Source fixture suite:",facts["source_fixture_suite"])
+print("DEM eligible flags:",{key:v["dem_eligible"] for key,v in facts["cases"].items()})

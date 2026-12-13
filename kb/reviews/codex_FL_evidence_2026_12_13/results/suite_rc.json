@@ -1,0 +1,39 @@
+{
+  "fi_r0": {
+    "rc": 0
+  },
+  "fi_suite": {
+    "rc": 0
+  },
+  "fi_reader": {
+    "rc": 1,
+    "end_type": "ValueError"
+  },
+  "fi_shell_checks": {
+    "rc": 0
+  },
+  "stage1_d3": {
+    "rc": 0
+  },
+  "stage1_pbe": {
+    "rc": 0
+  },
+  "block111_110": {
+    "rc": 0,
+    "checks": [
+      "32/32"
+    ]
+  },
+  "block111_110_mutants": {
+    "rc": 0,
+    "checks": [
+      "22/22"
+    ]
+  },
+  "theta_selftest": {
+    "rc": 0,
+    "checks": [
+      "266/266"
+    ]
+  }
+}

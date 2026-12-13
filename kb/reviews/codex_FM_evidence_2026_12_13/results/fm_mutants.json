@@ -1,0 +1,156 @@
+{
+  "AST_checked": {
+    "gb_csl_bicrystal": {
+      "checked": 41,
+      "invalid": [
+        "m37"
+      ]
+    },
+    "gb_theta_uma": {
+      "checked": 140,
+      "invalid": []
+    }
+  },
+  "tested": [
+    {
+      "target": "gb_csl_bicrystal",
+      "name": "m39",
+      "red": true
+    },
+    {
+      "target": "gb_csl_bicrystal",
+      "name": "m40",
+      "red": true
+    },
+    {
+      "target": "gb_csl_bicrystal",
+      "name": "m41",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m31",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m99",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m101",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m104",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m120",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m121",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m122",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m123",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m124",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m125",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m126",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m127",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m128",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m129",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m130",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m131",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m132",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m133",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m134",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m135",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m136",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m137",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m138",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m139",
+      "red": true
+    },
+    {
+      "target": "gb_theta_uma",
+      "name": "m140",
+      "red": true
+    }
+  ]
+}
