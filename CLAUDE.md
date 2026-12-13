@@ -73,6 +73,7 @@ docs/                   adr/, CHECKLIST.md, log.md, index.md, screenshots/
 - `src/ui/search-index.ts`가 공개 JSON에서 검색 결과와 이동 대상을 함께 만든다. 새 자료를 넣을 때 한글·가나·한자와 이동할 화면을 모두 등록하고 `src/main.ts`의 `openResult`에서 실제 항목이 보이는지 확인한다. 메모는 문구가 같은 경우가 있어 원본 객체로 찾는다. 도쿄의 구 이름은 메모의 분류일 수 있다. 원문을 옮기지 말고 필요한 지리·시점 설명은 `context`에 보충한다.
 - `src/ui/note-terms.ts`는 지역 안에서 이름이 일치하는 단어만 메모에 연결한다. `sub`는 읽기의 일부나 설명일 수도 있다. 전체 읽기와 한국어 뜻을 확인한 단어만 `data/note-terms.json`에 추가한다. 지도 표기와 메모 검색은 복습 탭에 의존하지 않는다.
 - `#words`와 기존 북마크 `#words/notion`은 모두 **내 일본어 기록**을 먼저 연다. 개인 단어장이 저장되면 카드와 뒤집기 조작을 필터와 Notion 원본 링크보다 먼저 배치한다. 다시 진입하면 카드 보기로 열고, 열어 둔 화면을 갱신할 때에는 선택한 보기 방식을 유지한다. 카드 탭은 내 일본어 기록과 생활회화 두 개만 유지한다. 별도 Notion 연결 버튼은 없으며 처음에는 ‘내 카드 불러오기’, 파일 교체는 단어장 관리에서 한다. 브라우저와 도메인별로 저장 공간이 다르다. 통합 검색에 개인 카드·연결 키·방명록·숨은 캐릭터를 넣지 않는다. 모바일에서 합성 자료로 검사하고 개인 자료를 스크린샷에 넣지 않는다.
+- 지역 소식은 `#news`, 개별 글은 `#news/<id>`로 공유한다. 검토한 글만 `data/regional-news.json`에 넣고 같은 주제는 기존 id로 갱신한다. 수집 JSON·X 계정·미확인 제도·개인 노트 원문은 싣지 않는다. 12월 13일 첫 4건은 작성 회화다. 공식 공지는 출처와 확인일, 노출 기한을 지킨다. README의 ‘지역 소식 편집’과 `tools/check-regional-news.mjs`를 참고한다.
 - 변경 후 `tools/nihon check`와 `node tools/check-search.mjs`를 실행한다. 로컬 미리보기 주소를 `BASE`로 지정하고 `tools/check-mobile-map.mjs`, `tools/check-word-cards.mjs`, `tools/check-study-auto-ui.mjs`, `tools/shots.mjs`를 Node로 실행한다. 모바일 회귀 검사에는 검색 직후 대상이 화면에 들어오는지도 포함된다.
 
 ## 4. 학습 자료 운영

@@ -15,6 +15,8 @@ import { createModal } from './ui/modal';
 import { createPanel, renderGeneralMemo } from './ui/panel';
 import { renderComments } from './ui/comments';
 import { renderFestivals } from './ui/festivals';
+import { watchNewsDates } from './regional-news';
+import { renderRegionalNews } from './ui/regional-news';
 import { createFx } from './ui/fx';
 import { revealElement, revealItem } from './ui/notes-render';
 import type { SearchTarget } from './ui/search-index';
@@ -399,6 +401,58 @@ async function init() {
     }));
   }
   $('matsuri-btn').addEventListener('click', openFestivals);
+  const newsRoute = /^#news(?:\/([a-z0-9-]+))?\/?$/;
+  const newsHash = (id?: string) => id ? `#news/${id}` : '#news';
+  let refreshOpenNews: (() => void) | undefined;
+  function openNews(id?: string) {
+    const modalRoot = $('modal');
+    const background = [...app.children].filter((node): node is HTMLElement =>
+      node instanceof HTMLElement && node !== modalRoot && !node.inert);
+    let displayedHash = location.hash;
+    const render = (id?: string) => renderRegionalNews({
+      id,
+      onOpen: article => {
+        displayedHash = newsHash(article);
+        history.replaceState(history.state, '', displayedHash);
+      },
+      onPick: pref => {
+        setHash(pref);
+        modal.close();
+        select(pref);
+      },
+    });
+    background.forEach(node => { node.inert = true; });
+    refreshOpenNews = () => {
+      const body = $('modal-body');
+      body.replaceChildren(render(newsRoute.exec(location.hash)?.[1]));
+      body.scrollTop = 0;
+      modalRoot.querySelector<HTMLButtonElement>('.modal__close')?.focus({ preventScroll: true });
+    };
+    modal.open(render(id), { onClose: () => {
+      refreshOpenNews = undefined;
+      // The words page may already have made the map inert during Back navigation.
+      background.forEach(node => {
+        if (!wordsPage.isOpen() || (node !== stage && node !== $('panel'))) node.inert = false;
+      });
+      if (location.hash !== displayedHash) return;
+      if (history.state?.fromMap) history.back();
+      else setHash('');
+    } });
+  }
+  watchNewsDates(() => {
+    search.close();
+    refreshOpenNews?.();
+  });
+  function visitNews(id?: string) {
+    wordsPage.navigate(newsHash(id));
+    history.replaceState({ fromMap: true }, '');
+    openNews(id);
+  }
+  $('news-link').addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    visitNews();
+  });
   $('comment-btn').addEventListener('click', () => modal.open(renderComments(state.selected)));
   $('brand').addEventListener('click', () => {
     const on = petals.toggle();
@@ -420,6 +474,10 @@ async function init() {
 
   function openResult(target: SearchTarget) {
     if (modal.isOpen()) modal.close();
+    if (target.kind === 'news') {
+      visitNews(target.id);
+      return;
+    }
     if (target.kind === 'card') {
       wordsPage.navigate('#words');
       wordsPage.openCard(target.deckId, target.cardId);
@@ -493,7 +551,11 @@ async function init() {
 
   // ---- keyboard
   window.addEventListener('keydown', (e) => {
-    if (wordsPage.isOpen() || e.defaultPrevented) return;
+    if (wordsPage.isOpen() || e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
+    if (modal.isOpen() && newsRoute.test(location.hash)) {
+      if (e.key === 'Escape') modal.close();
+      return;
+    }
     // writing somewhere (the search, a comment) — the one-key shortcuts must not steal the letters
     const t = e.target as HTMLElement | null;
     const typing = !!t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
@@ -514,6 +576,13 @@ async function init() {
     else history.replaceState(null, '', location.pathname + location.search);
   }
   function readHash() {
+    const news = newsRoute.exec(location.hash);
+    if (news) {
+      if (modal.isOpen()) modal.close();
+      openNews(news[1]);
+      return;
+    }
+    if ($('modal-body').querySelector('.regional-news')) modal.close();
     // Browser forward can return to words while a hash-linked festival dialog is still open.
     if (wordsPage.isOpen()) {
       if (modal.isOpen()) {
@@ -523,7 +592,10 @@ async function init() {
       return;
     }
     const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
-    if (!h) return;
+    if (!h) {
+      if (state.selected || state.region) deselect();
+      return;
+    }
     if (h === 'sanmyaku' && mountains.ranges.length) showMountains();
     else if (h === 'shinkansen' && transit.shinkansen.length) showTransit();
     else if (h === 'matsuri') openFestivals();

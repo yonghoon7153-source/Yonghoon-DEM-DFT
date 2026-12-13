@@ -238,7 +238,7 @@
   .has-words .study-nav__link { padding-inline: 9px; }
 }
 
-#study-search { display: none; }
+.has-words #news-link, #study-search { display: none; }
 .has-words #study-search { display: flex; }
 .has-words.is-searching .search {
   display: block; position: absolute; left: 10px; top: 10px;

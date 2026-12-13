@@ -1,4 +1,5 @@
 import { normalizeSearch as normalize } from '../search-text';
+import { currentNews, kindLabel } from '../regional-news';
 import { festivals, landmarks, mascots, mountains, notes, notesFor, places, prefBySlug, prefectures, regionGroups, regions, regionsInGroup, supplementFor, transit } from '../data';
 import type { LonLat, NoteItem, PlaceName, Prefecture, Station, Term } from '../types';
 import conversation from '../../data/word-cards.json';
@@ -13,6 +14,7 @@ type NoteTarget =
   | { kind: 'memo'; item?: NoteItem };
 
 export type SearchTarget = NoteTarget
+  | { kind: 'news'; id?: string }
   | { kind: 'festival'; festivalId: string }
   | { kind: 'mascot'; slug: string; mascotId: string }
   | { kind: 'transit'; lineId?: string; station?: string; airportId?: string; at?: LonLat }
@@ -45,7 +47,7 @@ function prefecturePage(p: Prefecture) {
 }
 
 // Keep only static public data here. No connected decks, personal saved words or guestbook entries.
-function buildIndex() {
+function buildIndex(regionalNews: ReturnType<typeof currentNews>) {
   const rows: Entry[] = prefectures.map(prefecturePage);
   function add(title: string, subtitle: string, section: string, target: SearchTarget, ...fields: Field[]) {
     rows.push(entry(title, subtitle, section, target, fields));
@@ -197,16 +199,34 @@ function buildIndex() {
   }
   for (const r of words.resources) add(r.title, r.provider, '학습 자료',
     { kind: 'study', hash: '#words', url: r.url }, r.provider, r.description);
+
+  add('지역 소식', '전체 보기', '메뉴', { kind: 'news' }, '지역 소식 전체 보기');
+  for (const n of regionalNews) {
+    const row = entry(n.title, join(n.place, n.category, n.date), '지역 소식', { kind: 'news', id: n.id },
+      [...names(n), ...dates(n.date)]);
+    // A mention in a story should not outrank the place or note itself.
+    const pref = prefBySlug.get(n.pref);
+    const mentions = [kindLabel[n.kind], n.summary, n.title.startsWith(n.place) ? n.title : n.place + n.title,
+      ...n.keywords, ...n.sources.map(s => s.title),
+      ...(pref ? [pref.slug, ...names(pref.name), ...names(pref.short), pref.name.romaji] : [])];
+    row.scope += '\n' + mentions.filter((s): s is string => !!s).map(normalize).join('\n');
+    rows.push(row);
+  }
   return rows;
 }
 
 let index: Entry[] | undefined;
+let indexedNews: ReturnType<typeof currentNews> | undefined;
 
 /** Return all public matches. The results list renders them in batches, including for keyboard navigation. */
 export function searchAll(query: string): SearchHit[] {
   const q = normalize(query);
   if (!q) return [];
-  index ??= buildIndex();
+  const news = currentNews();
+  if (!index || indexedNews !== news) {
+    index = buildIndex(news);
+    indexedNews = news;
+  }
   const parts = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   const matches: { hit: SearchHit; rank: number }[] = [];
   function match({ hit, keys, scope }: Entry) {
@@ -222,7 +242,7 @@ export function searchAll(query: string): SearchHit[] {
 
   const unique = new Map<string, SearchHit>();
   for (const { hit } of matches.sort((a, b) => b.rank - a.rank)) {
-    const key = [hit.section, hit.title, hit.subtitle].join('\n');
+    const key = hit.target.kind === 'news' ? `news:${hit.target.id ?? ''}` : [hit.section, hit.title, hit.subtitle].join('\n');
     if (!unique.has(key)) unique.set(key, hit);
   }
   return [...unique.values()];

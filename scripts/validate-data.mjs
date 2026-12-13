@@ -287,6 +287,49 @@ for (const n of mountainsDb.notes ?? []) {
   if (n.arrow && !(n.arrow.length >= 2 && n.arrow.every(inJapan))) err(`mountains.notes "${n.id}": arrow must be ≥2 points`);
 }
 
+// Regional phrases are authored examples. Only notices carry checked official sources.
+const regionalNews = read('regional-news.json');
+const newsIds = new Set();
+const newsKeys = ['id', 'date', 'pref', 'place', 'category', 'kind', 'title', 'summary', 'ja', 'kana', 'ko', 'keywords', 'sources', 'reviewBy'];
+const onlyKeys = (row, keys) => row && typeof row === 'object' && !Array.isArray(row)
+  && Object.keys(row).every(key => keys.includes(key));
+const shortText = (v, limit) => typeof v === 'string' && v.trim().length > 0 && v.length <= limit;
+const isoDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)
+  && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
+// Check the publisher before adding an official site outside Japan's government domains.
+const officialSites = new Set(['www.city.sapporo.jp', 'oki-park.jp', 'www.town.shirahama.wakayama.jp']);
+function officialSource(value) {
+  if (typeof value !== 'string' || !/^https:\/\/[^\s\\]+$/.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !url.username && !url.password && (/\.(go|lg)\.jp$/.test(url.hostname) || officialSites.has(url.hostname));
+  } catch { return false; }
+}
+if (!Array.isArray(regionalNews)) err('regional-news: expected an array');
+for (const n of Array.isArray(regionalNews) ? regionalNews : []) {
+  if (!onlyKeys(n, newsKeys)) { err('regional-news: invalid entry or unexpected key'); continue; }
+  const where = `regional-news "${n.id ?? '?'}"`;
+  if (!shortText(n.id, 80) || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(n.id) || newsIds.has(n.id)) err(`${where}: bad/duplicate id`);
+  newsIds.add(n.id);
+  if (!isoDay(n.date)) err(`${where}: invalid date`);
+  if (!slugs.has(n.pref)) err(`${where}: unknown prefecture`);
+  if (!['교통', '숙박', '관광', '생활', '문화', '음식'].includes(n.category)) err(`${where}: invalid category`);
+  for (const [key, limit] of Object.entries({ place: 40, title: 60, summary: 240, ja: 180, kana: 180, ko: 180 })) {
+    if (!shortText(n[key], limit)) err(`${where}: invalid ${key}`);
+  }
+  if (!Array.isArray(n.keywords) || !n.keywords.every(k => shortText(k, 60))) err(`${where}: invalid keywords`);
+  if (!Array.isArray(n.sources)) { err(`${where}: sources must be an array`); continue; }
+  if (n.kind === 'phrase') {
+    if (n.sources.length || n.reviewBy !== null) err(`${where}: phrases require empty sources and null reviewBy`);
+  } else if (n.kind === 'notice') {
+    if (!n.sources.length || !isoDay(n.reviewBy) || n.reviewBy < n.date) err(`${where}: notices require sources and reviewBy`);
+    for (const s of n.sources) {
+      if (!onlyKeys(s, ['title', 'url', 'checked']) || !shortText(s.title, 180) || !officialSource(s.url)
+          || !isoDay(s.checked) || s.checked > n.date) err(`${where}: invalid official source or check date`);
+    }
+  } else err(`${where}: kind must be phrase or notice`);
+}
+
 // Only the curated, public learning decks belong in the shipped JSON database.
 const wordDeck = read('word-cards.json');
 const wordIds = new Set();
@@ -321,8 +364,7 @@ const videosDir = new URL('../public/study-videos/', import.meta.url);
 const videoDates = new Set();
 for (const episode of read('study-videos.json')) {
   const { date, title, japaneseTitle, durationSeconds, sha256, posterSha256 } = episode;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))
-      || new Date(date).toISOString().slice(0, 10) !== date || videoDates.has(date)) {
+  if (!isoDay(date) || videoDates.has(date)) {
     err('study-videos: invalid or duplicate date');
     continue;
   }

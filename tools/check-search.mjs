@@ -6,6 +6,7 @@ const { outputFiles } = await build({
   stdin: { contents: `
     export * from './src/ui/search-index.ts';
     export * from './src/ui/note-terms.ts';
+    export { currentNews, publishedNews, kindLabel } from './src/regional-news.ts';
     export { default as conversation } from './data/word-cards.json';
     export { default as words } from './data/words.json';
     export * from './src/data.ts';
@@ -13,7 +14,7 @@ const { outputFiles } = await build({
   `, resolveDir: process.cwd() },
   bundle: true, format: 'esm', write: false, platform: 'node',
 });
-const { searchAll, conversation, words, noteWords, notes, notesFor, supplementFor, prefectures, regions,
+const { searchAll, currentNews, publishedNews, kindLabel, conversation, words, noteWords, notes, notesFor, supplementFor, prefectures, regions,
   normalizeSearch, transit, places, festivals, mountains, mascots } =
   await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 
@@ -61,6 +62,25 @@ for (const c of conversation.cards) check([c.ja, c.reading, c.ko, c.en, c.jaExam
 for (const n of [words.today, ...words.notebooks, ...words.resources]) {
   check([n.title, n.label, n.provider], t => t.kind === 'study' && t.url === n.url, n.title);
 }
+const regionalNews = currentNews();
+const alert = { kind: 'notice', date: '2026-12-12', reviewBy: '2026-12-13', sources: [{ checked: '2026-12-12' }] };
+assert.deepEqual(publishedNews([alert], '2026-12-11'), []);
+assert.deepEqual(publishedNews([alert], '2026-12-13'), [alert]);
+assert.deepEqual(publishedNews([alert], '2026-12-14'), []);
+assert.deepEqual(publishedNews([{ ...alert, sources: [] }], '2026-12-13'), []);
+assert.deepEqual(publishedNews([{ ...alert, sources: [{ checked: '2026-12-13' }] }], '2026-12-12'), []);
+const newsHits = searchAll('지역 소식');
+assert.deepEqual(newsHits[0]?.target, { kind: 'news' });
+assert.deepEqual(newsHits.filter(h => h.target.kind === 'news' && h.target.id).map(h => h.target.id),
+  regionalNews.map(n => n.id));
+for (const n of regionalNews) {
+  const localTitle = n.title.startsWith(n.place) ? n.title : n.place + n.title;
+  check([n.title, kindLabel[n.kind], localTitle, n.place, n.category, n.summary, ...names(n), n.date, ...n.keywords, ...n.sources.map(s => s.title)],
+    t => t.kind === 'news' && t.id === n.id, n.id);
+}
+for (const [q, title] of [['교토', '京都府'], ['삿포로', '札幌駅'], ['슈리성', '首里城'], ['시라하마', '白浜']]) {
+  assert.equal(searchAll(q)[0]?.title, title, q);
+}
 assert.equal(searchAll('　').length, 0);
 check(['おもてさんど', 'オモテサンドウ', '오모테 산도', '表参道'], t => t.item?.t === '表参道', 'ward note');
 check(['ぎゅうたん', 'ｷﾞｭｳﾀﾝ'], t => t.item?.t === '牛タン', 'Miyagi note');
@@ -75,4 +95,4 @@ for (const q of ['지도 단어', '한자', '表参道', '山']) {
   assert(!searchAll(q).some(h => h.section === '지도 단어' || h.section === '한자'), q);
 }
 assert.deepEqual(failures, []);
-console.log(`✓ ${count} public search checks, ${conversation.cards.length} conversation cards`);
+console.log(`✓ ${count} public search checks, ${conversation.cards.length} conversation cards, ${regionalNews.length} regional news items`);

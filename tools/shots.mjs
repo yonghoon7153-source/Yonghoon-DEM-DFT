@@ -19,7 +19,7 @@ async function ready(p) {
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
 }
-const steps = (process.env.STEPS || 'desktop,select,region,mobile,zukan,search,t23,transit,matsuri,landmarks,words,videos').split(',');
+const steps = (process.env.STEPS || 'desktop,select,region,mobile,zukan,search,t23,transit,matsuri,landmarks,words,videos,news').split(',');
 
 if (steps.includes('desktop')) {
   const { ctx, p } = await page({ width: 1440, height: 900 });
@@ -159,6 +159,22 @@ if (steps.includes('search')) {
   await p.waitForTimeout(500);
   await p.screenshot({ path: `${out}/14-memo.png` });
   await ctx.close();
+}
+if (steps.includes('news')) {
+  for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
+    const { ctx, p } = await page(viewport, { touch: name === 'mobile' });
+    await ready(p);
+    await p.click('#news-link');
+    await p.waitForSelector('.regional-news');
+    await p.locator('.modal__card').evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+    await p.screenshot({ path: `${out}/news-${name}.png` });
+    const first = p.locator('.news__toggle').first();
+    if (await first.count()) {
+      await first.click();
+      await p.screenshot({ path: `${out}/news-article-${name}.png` });
+    }
+    await ctx.close();
+  }
 }
 if (steps.includes('words')) {
   for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['mobile', { width: 390, height: 844 }]]) {
