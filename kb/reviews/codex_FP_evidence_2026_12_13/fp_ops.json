@@ -1,0 +1,77 @@
+{
+  "watch_v1_normal_mock_gates": {
+    "rc": 0,
+    "pass_v1": true,
+    "open_banner": false,
+    "primary_shown": false,
+    "zero_candidates": false,
+    "hold": false,
+    "stop": false
+  },
+  "watch_v1_failed_with_stop": {
+    "rc": 0,
+    "pass_v1": true,
+    "open_banner": false,
+    "primary_shown": false,
+    "zero_candidates": false,
+    "hold": false,
+    "stop": true
+  },
+  "invalid_mode_completed_dir": {
+    "rc": 2,
+    "preserved": false,
+    "stop_created": true
+  },
+  "documented_all_inherited_sweep_mock": {
+    "rc": 0,
+    "acquired_v1": false,
+    "acquired_sweep": true
+  },
+  "watch_sweep_normal": {
+    "rc": 0,
+    "pass_v1": false,
+    "open_banner": true,
+    "primary_shown": true,
+    "zero_candidates": false,
+    "hold": false,
+    "stop": false
+  },
+  "watch_stale_verdict": {
+    "rc": 0,
+    "pass_v1": false,
+    "open_banner": false,
+    "primary_shown": false,
+    "zero_candidates": true,
+    "hold": false,
+    "stop": false
+  },
+  "watch_duplicate_rc": {
+    "rc": 0,
+    "pass_v1": false,
+    "open_banner": true,
+    "primary_shown": true,
+    "zero_candidates": false,
+    "hold": false,
+    "stop": false
+  },
+  "watch_failed_with_stop": {
+    "rc": 0,
+    "pass_v1": false,
+    "open_banner": true,
+    "primary_shown": true,
+    "zero_candidates": false,
+    "hold": false,
+    "stop": true
+  },
+  "wrong_plane_resume_finished_with_failure_status": {
+    "rc": 2,
+    "preserved": false,
+    "seal_unchanged": true
+  },
+  "v1_partial_requeue_changed_src": {
+    "fresh_refused": true,
+    "rc": 0,
+    "sealed": true,
+    "used_pinned_copy": true
+  }
+}

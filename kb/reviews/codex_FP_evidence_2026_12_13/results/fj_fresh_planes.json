@@ -1,0 +1,32 @@
+{
+  "111": {
+    "build_rc": 0,
+    "checksum_matches": true,
+    "preflight_rc": 0,
+    "refused_dipole_boolean": false
+  },
+  "100": {
+    "build_rc": 0,
+    "checksum_matches": true,
+    "preflight_rc": 0,
+    "refused_dipole_boolean": false
+  },
+  "110": {
+    "build_rc": 0,
+    "checksum_matches": true,
+    "preflight_rc": 0,
+    "refused_dipole_boolean": false
+  },
+  "112": {
+    "build_rc": 0,
+    "checksum_matches": true,
+    "preflight_rc": 0,
+    "refused_dipole_boolean": false
+  },
+  "210": {
+    "build_rc": 0,
+    "checksum_matches": true,
+    "preflight_rc": 0,
+    "refused_dipole_boolean": false
+  }
+}

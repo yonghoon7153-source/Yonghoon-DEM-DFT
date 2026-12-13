@@ -1,0 +1,212 @@
+"""Run with python -B -X utf8 fo_legacy.py REPO OUT_JSON. Synthetic QE only.
+
+Only the pinned 010 input set and its three referenced Stage-1 files are copied
+to a temporary repository. No Stage-2 production output is used or inspected.
+"""
+import builtins, csv, io, json, os, shutil, sys, tempfile
+from pathlib import Path
+from contextlib import redirect_stderr, redirect_stdout, contextmanager
+from unittest.mock import patch
+
+repo, out = [Path(v).resolve() for v in sys.argv[1:]]
+sys.path.insert(0, str(repo / "tools/wad"))
+import gb_rigid_separation as g
+
+def lf_open(path, mode="r", *args, **kwargs):
+    if "b" not in mode and "w" in mode:
+        kwargs.setdefault("newline", "\n")
+    return builtins.open(path, mode, *args, **kwargs)
+
+def put(path, s):
+    path.write_bytes(s.encode("utf-8"))
+
+def readj(path):
+    return json.loads(path.read_text("utf-8"))
+
+def writej(path, v):
+    put(path, json.dumps(v, ensure_ascii=False, indent=1)+"\n")
+
+@contextmanager
+def save(*paths):
+    prev = {p: p.read_bytes() if p.is_file() else None for p in paths}
+    try:
+        yield
+    finally:
+        for p,b in prev.items():
+            if b is None:
+                p.unlink(missing_ok=True)
+            else:
+                p.write_bytes(b)
+
+def copyfile(src, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+
+digest = g._sha_file
+cases = {}
+report = {"reader_sha256": digest(g.__file__), "synthetic_qe": True,
+          "windows_fixture_text_lf": os.name == "nt", "runs": cases}
+gb, op, stress = "01_gb_relax", "02_open_relax", "01_stress_scf"
+
+def cli(label, main, sx, lp):
+    argv = ["gb_rigid_separation.py","read","--relax","--dir",str(main),
+            "--stress_dir",str(sx),"--json",str(j),"--summary_csv",str(c)]
+    if lp:
+        argv += ["--legacy_proof",str(lp)]
+    old = [digest(p) if p.is_file() else None for p in [j,c]]
+    rc = 0
+    with patch.object(sys,"argv",argv), redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+        try:
+            g.main()
+        except SystemExit as ex:
+            rc = ex.code
+        except (OSError,KeyError) as ex:
+            rc = type(ex).__name__
+    n = 0
+    if c.is_file():
+        with c.open(encoding="utf-8",newline="") as fh:
+            n = sum(x["dem_input"]=="yes" for x in csv.DictReader(fh))
+    r = {"rc":rc,"yes_rows":n}
+    if rc == 0 and j.is_file():
+        a = readj(j)
+        rs = a["gates"]["runner_status"]
+        r.update(name=a["name"], runner_mode=rs["mode"], runner_pass=rs["pass"],
+                 eligible=a["dem_input"]["eligible"], blocked_by=a["dem_input"].get("blocked_by",[]))
+        if "carried:"+gb in rs["receipts"]:
+            r["carried_gb"] = rs["receipts"]["carried:"+gb]
+    else:
+        r["both_artifacts_unchanged"] = all(p.is_file() and digest(p)==h for p,h in zip([j,c],old))
+    cases[label] = r
+
+def reseal(d):
+    put(d/"SHA256SUMS","".join(f"{digest(d/f)}  {f}\n" for f in g._sums(d)))
+
+def qe(d,t,start,finish,failed=False):
+    els,pos,cell = g._input_geom(str(d/(t+".in")))
+    args = dict(cell=cell,init_pos=pos,input_name=t+".in")
+    if t==stress:
+        text = g._fake_relax_out(els,[(finish,0.01,-1.0)],bfgs=False,**args)
+    else:
+        if t.startswith(op):
+            args.update(efield=[-1.e-5,-1.e-5],dipole=[-.002,-.002])
+        text = g._fake_relax_out(els,[(start,.05,0.),(finish,.01,0.)],
+                    bfgs=not failed,maxstep=failed,mid_pos=pos,final_pos=pos,stress=False,**args)
+    put(d/(t+".out"),text)
+
+def stamp(d,t):
+    g._stamp_test_receipt(str(d),t)
+    put(d/"done.txt","RC=0 WALL_S=10\n")
+    put(d/g.R0_GATE_FILE,gate)
+
+with tempfile.TemporaryDirectory() as temp:
+    root = Path(temp)
+    g._repo_root = lambda: str(root)
+    if os.name == "nt":
+        g.open = lf_open
+    os.environ["GB_RELAX_LEDGER"] = str(root/"fixture-ledger.json")
+    d,sx,rr,rsx = [root/f for f in ["main","stress","rerun","rerun_stress"]]
+    j,c,lp = [root/f for f in ["report.json","summary.csv","proof.json"]]
+    src = repo/"db/inputs/dem_req03_gb_relax_2026_12_08/010_0.25"
+    for f in [gb+".in",op+".in","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt"]:
+        copyfile(src/f,d/f)
+    sums,mp,log = d/"SHA256SUMS",d/"manifest.json",d/"chain.log"
+    report["sealed_010_sha256"] = digest(sums)
+    assert digest(sums) == g.APPROVED_STAGE2_010_SUMS_SHA256 and g._check_sums(str(d))["pass"]
+    m = readj(mp)
+    refs = [m["w_rigid"][k] for k in ["d0","d10"]]
+    for f in [r["ref_out"] for r in refs] + [m["g2"]["path"]]:
+        assert f.startswith("db/raw/dem_req03_gb_sep_010_398866")
+        copyfile(repo/f,root/f)
+    eg,eo = [g._stage1_energy(r)[0] for r in refs]
+    fg = eg-.002
+    fo = fg+min(eo-eg,m["ref_wad_xie_J_m2"]*m["area_A2"]/(g.RY_EV*g.EV_A2_TO_J_M2))
+    # Historical f39bac4b6378 runner, lines 119, 217, 225, 227.
+    gate = next(ln+"\n" for ln in (d/"R0.txt").read_text("utf-8").splitlines() if ln.startswith("NGPU=3 "))
+    gate = gate.replace(" BASIS="," LIMIT_GB=23 RESULT=통과 BASIS=")
+    put(d/g.R0_GATE_FILE,gate)
+    put(d/"done.txt","RC=0 WALL_S=10\n")
+    qe(d,gb,eg,fg)
+    qe(d,op,eo,fo)
+    chain = {t:f"[2026-12-01 00:00:0{i}] 시작 {t} (gpumem 줄 {i*3})\n"
+              f"[2026-12-01 00:00:0{i+1}] 끝 {t} (relax · gpumem 줄 {i*3+3})\n"
+              for i,t in [(0,gb),(2,op)]}
+    put(log,chain[gb]+chain[op])
+    g.prepare_stress(str(d),str(sx))
+    qe(sx,stress,fg,fg)
+    stamp(sx,stress)
+    def proof(**kw):
+        v = dict(job_id="402147",job_name="gbrlx010",sacct_state="COMPLETED",sacct_exit_code="0:0",
+                 sacct_line="402147|gbrlx010|COMPLETED|0:0",
+                 inputs_sha256_file_sha256=digest(sums),chain_log_sha256=digest(log),
+                 done_sha256=digest(d/"done.txt"),pseudo_sha256=digest(d/"PSEUDO_SHA256"),
+                 outputs_sha256={t:digest(d/(t+".out")) for t in [gb,op]})
+        writej(lp,{**v,**kw})
+    proof()
+    cli("approved_010_legacy",d,sx,lp)
+    with save(sums):
+        sums.unlink()
+        cli("approved_010_missing_sums_after_green",d,sx,lp)
+    proof(sacct_line="402147|gbrlx010|COMPLETED|0:0\n402147|gbrlx010|FAILED|7:0")
+    cli("duplicate_parent_control",d,sx,lp)
+    with save(log):
+        put(log,chain[op]+chain[gb])
+        proof()
+        cli("approved_010_inverted_log",d,sx,lp)
+        ga,gb_end=chain[gb].splitlines(keepends=True)
+        oa,op_end=chain[op].splitlines(keepends=True)
+        put(log,ga+oa+gb_end+op_end)
+        proof()
+        cli("approved_010_overlapping_log",d,sx,lp)
+        put(log,chain[gb]+chain[op]+oa)
+        proof()
+        cli("approved_010_unfinished_latest_attempt",d,sx,lp)
+    proof()
+    with save(sx/"SHA256SUMS"):
+        put(sx/"SHA256SUMS",(sx/"SHA256SUMS").read_text("utf-8").splitlines()[0]+"\n")
+        cli("approved_010_stress_truncated_sums",d,sx,lp)
+    with save(d/g.R0_GATE_FILE):
+        put(d/g.R0_GATE_FILE,gate+gate.replace("16.94","26.94").replace("RESULT=통과","RESULT=넘음"))
+        cli("approved_010_conflicting_r0_records",d,sx,lp)
+    with save(mp,sums):
+        for tag,name in [("altered_010","010_0.25"),("altered_111","111_0.45"),("altered_010_alias","010_0.25_copy")]:
+            writej(mp,{**m,"name":name,"fixture":"resealed"})
+            reseal(d)
+            assert digest(sums)!=g.APPROVED_STAGE2_010_SUMS_SHA256
+            proof()
+            cli(tag,d,sx,lp)
+    proof()
+    with save(d/(gb+".receipt"),d/(op+".receipt")):
+        stamp(d,gb)
+        cli("partial_receipts_with_proof",d,sx,lp)
+        stamp(d,op)
+        cli("receipts_control",d,sx,None)
+        with save(sums):
+            put(sums,sums.read_text("utf-8").splitlines()[0]+"\n")
+            cli("receipt_truncated_sums_only",d,sx,None)
+        with save(mp):
+            writej(mp,{**m,"name":"010_0.25_copy"})
+            cli("manifest_changed_control",d,sx,None)
+            with save(sums):
+                put(sums,(sums.read_text("utf-8").splitlines()[0])+"\n")
+                cli("receipt_truncated_sums_changed_manifest",d,sx,None)
+    qe(d,op,eo,fo,failed=True)
+    put(d/"done.txt","RC=4 WALL_S=10\n")
+    put(d/"STOPPED.txt","STOP "+op+"\n")
+    put(log,chain[gb]+f"[t] 시작 {op} (gpumem 줄 1)\n[t] 멈춤 {op} rc=4\n")
+    g.prepare_rerun(str(d),op,str(rr))
+    qe(rr,op+"_r1",eo,fo)
+    stamp(rr,op+"_r1")
+    g.prepare_stress(str(rr),str(rsx))
+    qe(rsx,stress,fg,fg)
+    stamp(rsx,stress)
+    cli("carried_no_receipt_no_proof",rr,rsx,None)
+    hashes = {gb:digest(d/(gb+".out"))}
+    writej(lp,{"carried_outputs_sha256":hashes})
+    cli("carried_hash_only",rr,rsx,lp)
+    writej(lp,{"carried_outputs_sha256":hashes,"job_id":"402148","sacct_state":"FAILED","sacct_exit_code":"7:0"})
+    cli("carried_wrong_job_failed",rr,rsx,lp)
+    g._stamp_test_receipt(str(d),gb)
+    cli("carried_valid_receipt",rr,rsx,None)
+
+out.write_text(json.dumps(report,indent=2)+"\n", encoding="utf-8")
+print({k:(v["rc"],v["yes_rows"],v.get("blocked_by",[])) for k,v in cases.items()})

@@ -1,0 +1,102 @@
+"""FO local-only checks. Usage: python fo_submit.py source fo_submit.json
+Use the current fake HOME, local git, synthetic UPFs and scheduler fixtures.
+No access to cluster or scientific outputs. Only mock data are changed.
+"""
+from pathlib import Path
+import hashlib,sys,os,tempfile,shutil,subprocess,json
+repo=Path(sys.argv[1]).resolve()
+path=str(Path(sys.executable).parent)+':/usr/bin:/bin'
+assert not any(shutil.which(k,path=path) for k in ('squeue','sacct','sbatch','pw.x'))
+fixture=repo/'tools/wad/test_stage2_gbrlx111_110_block.sh'
+assert hashlib.sha256(fixture.read_bytes()).hexdigest()=='71e87683ce16f0f3d8b5b3d111fdcbd8d9f51307f81e30f3ec8b407053506b1d'
+s=fixture.read_text().split('\nrun_target_case() {')[0]
+s=s.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)','REPO="$1"')
+s=s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+s=s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "ran" >> "$CUR/qran.txt"
+# Model a shared UPF replacement after the pre-launch check, while MPI starts.
+pp="\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+if [ "\$4" = 04_open_relax.in ]; then
+  [ ! -e "$CUR/swap" ] || cp "$T/altP" "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+  [ ! -e "$CUR/change_in" ] || echo '! drift' >> "\$4"
+fi
+if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/early_swap" ]; then
+  cp "$T/altP" "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+fi
+if ! cmp -s "\$pp" "$T/fakeP"; then echo "\$4" >> "$CUR/pp_drift"; fi
+echo 'convergence has been achieved'
+echo 'bfgs converged'
+echo 'JOB DONE.' ''')
+assert 'pp_drift' in s and 'REPO="$1"' in s
+s+=r'''
+watch_j() {
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then echo green4
+  elif grep -q '3/3 ✅' <<<"$v"; then echo green3
+  elif grep -q '보류' <<<"$v"; then echo held
+  else echo other; fi
+}
+printf 'fake P UPF alternate revision\n' > "$T/altP"
+for n in 111 110; do
+  if [ "$n" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$n
+  for t in clean swap early_swap change_in bad_reply; do
+    mk_case "$job-$t"
+    test -x "$CUR/bin/sbatch" && test -x "$CUR/bin/squeue" || exit 8
+    if [ "$t" = bad_reply ]; then
+      MOCK_SB_OUT='520001;cluster;extra' run_block "$b"; a=$?
+      warn=0; never=0
+      has 'squeue 로 실제 접수 여부 확인' && warn=1
+      has '제출 안 함' && never=1
+      echo "REPLY $n $a $(nsb) $warn $never"
+      continue
+    fi
+    run_block "$b" || exit 9
+    touch "$CUR/$t"
+    run_queued_runner 520001 "$job" "$ng" "$cpus"; rc=$?
+    printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+    jd="$CUR/home/work/ibb_jobs/${job}_520001"
+    reads=0; [ ! -s "$CUR/pp_drift" ] || reads=1
+    pp_rc=0; (cd "$CUR/home/work/pseudo" && sha256sum -c --quiet "$jd/PSEUDO_SHA256") >/dev/null 2>&1 || pp_rc=$?
+    rp=0; grep -qx "PP_SHA256=$MOCK_PP_SHA" "$jd/04_open_relax.receipt" 2>/dev/null && rp=1
+    echo "JOB $n $t $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $reads $pp_rc $rp $(watch_j)"
+    if [ "$t" = early_swap ]; then
+      # A requeued job with original PP restored. No more mutations.
+      cp "$T/fakeP" "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+      mv "$CUR/early_swap" "$CUR/disabled"
+      cp "$jd/01_rigid_d08p00.receipt" "$CUR/first.old"
+      run_queued_runner 520001 "$job" "$ng" "$cpus"; rc=$?
+      reused=0; cmp -s "$jd/01_rigid_d08p00.receipt" "$CUR/first.old" && grep -q '건너뜀 01_rigid_d08p00' "$jd/chain.log" && reused=1
+      echo "REQUEUE $n $rc $(wc -l < "$CUR/qran.txt") $reused $(watch_j)"
+    fi
+    if [ "$t" = clean ]; then
+      printf 'RC=0 WALL_S=5 RC=failed\n' > "$jd/done.txt"
+      x=$(watch_j)
+      printf 'RC=0 WALL_S=5\n' > "$jd/done.txt"
+      mv "$jd/04_open_relax.in" "$CUR/saved"
+      y=$(watch_j)
+      : > "$jd/SHA256SUMS"
+      z=$(watch_j)
+      echo "WATCH $n $x $y $z"
+    fi
+  done
+done
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    p=subprocess.run(['bash','-s','--',str(repo)], input=s,text=True,capture_output=True,cwd=tmp,
+        env=dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL='C.UTF-8',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1'),timeout=120)
+    assert p.returncode==0,(p.returncode,p.stderr[-500:])
+out={}
+for line in p.stdout.splitlines():
+    if not line.startswith(('JOB ','REPLY ','WATCH ','REQUEUE ')):continue
+    print(line)
+    typ,n,*v=line.split()
+    cols={'JOB':'runner_rc calls receipts mock_read_drifted_pp pp_recheck_rc final_receipt_pinned watcher',
+          'REQUEUE':'runner_rc calls reused_stale_first_receipt watcher',
+          'REPLY':'block_rc sbatch_calls says_verify says_not_submitted','WATCH':'malformed_second_rc missing_input empty_sums_and_missing_input'}
+    tag=v.pop(0) if typ=='JOB' else typ
+    out.setdefault(n,{})[tag]=dict(zip(cols[typ].split(),[int(x) if x.isdigit() else x for x in v],strict=True))
+assert len(out['111'])==7 and out['111']==out['110']
+assert out['111']['clean']['runner_rc']==0 and out['111']['clean']['watcher']=='green4'
+assert out['111']['change_in']['runner_rc']==3 and out['111']['WATCH']['missing_input']=='held'
+Path(sys.argv[2]).write_text(json.dumps({'mode':'local mocks only. Shared PP drift before fake solver reads UPF. Watcher tests on clean synthetic runner outputs only.', 'faces':out},indent=2)+'\n')
+

@@ -1,0 +1,16 @@
+{
+  "structure_only": true,
+  "family": "4b+4V",
+  "registered_orbits": 846,
+  "has_first_shell": 592,
+  "first_shell_but_no_exit": [
+    {
+      "orbit": "4b+4V|n3|X-|V00.28.30.36",
+      "N1_vac": [
+        0
+      ],
+      "allowed_count": 0,
+      "reported_presence": false
+    }
+  ]
+}

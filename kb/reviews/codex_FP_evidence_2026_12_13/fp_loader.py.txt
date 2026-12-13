@@ -1,0 +1,92 @@
+"""V1 offline probes with identifiable fixture bytes. No real model. python fp_loader.py REPO OUTPUT"""
+import io,json,hashlib,sys,os,runpy,types,tempfile,contextlib
+from pathlib import Path
+from unittest.mock import patch
+repo,out=map(lambda v:Path(v).resolve(),sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as t
+f=runpy.run_path(str(repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+src=repo/t.V1_SRC_DEFAULT; H=lambda b:hashlib.sha256(b).hexdigest()
+cli=f['cli']
+res={}
+with tempfile.TemporaryDirectory() as d,patch.dict(os.environ,dict(HOME=d,HF_HUB_OFFLINE='1')):
+    top=Path(d);csv,doc=f['synth_curve'](top,json.loads((src/'manifest.json').read_bytes()),t.G.DELTAS)
+    for mode in ('tracked','wrong_attr','wrong_attr_blob','cached_failed_fallback','config_not_weights','tracked_replace','blob_replace','missing_attribute_read','cached_ok','known_load'):
+        folder=top/mode; folder.mkdir()
+        stream=mode in ('tracked_replace','blob_replace')
+        blob=mode in ('wrong_attr_blob','blob_replace')
+        fast=folder/('content-addressed-blob' if blob else 'weights.pt')
+        other=folder/'cached.pt'
+        raw=b'actual predictor fixture A'; wrong=b'unrelated bytes B'
+        fast.write_bytes(raw);other.write_bytes(wrong)
+        cache=fast.read_bytes()
+        eval_shas=[]; calc_sha=[]
+        with f['public_loader_stub'](fast,True) as obs:
+            mod=sys.modules['fairchem.core.pretrained_mlip'];torch=sys.modules['torch']
+            def load(file):
+                if mode=='cached_failed_fallback':
+                    file.read_bytes()
+                    raise ValueError('checkpoint refused, falling back')
+                if mode=='config_not_weights':
+                    file.read_bytes()
+                    return {'tasks_config':{'type':'auxiliary metadata only'}}
+                return file.read() if hasattr(file,'read') else file.read_bytes()
+            torch.load=load
+            def get_predict_unit(name,**kwargs):
+                attr=fast
+                if stream:
+                    with fast.open('rb') as oldfd:
+                        os.replace(other,fast)
+                        data=torch.load(oldfd)
+                elif mode=='cached_failed_fallback':
+                    try:data=torch.load(other)
+                    except ValueError:data,attr=cache,other
+                elif mode=='config_not_weights':
+                    cfg=torch.load(other)
+                    assert 'tasks_config' in cfg
+                    return types.SimpleNamespace(weights=cache)
+                elif mode in ('wrong_attr','wrong_attr_blob'):
+                    data,attr=fast.read_bytes(),other
+                elif mode in ('missing_attribute_read','cached_ok'):
+                    data=cache
+                    if mode=='missing_attribute_read':attr=other
+                elif mode=='known_load':
+                    data=torch.load(fast)
+                else:
+                    data=fast.read_bytes()
+                return types.SimpleNamespace(weights=data,checkpoint_path=str(attr))
+            mod.get_predict_unit=get_predict_unit
+            Calc=sys.modules['fairchem.core.calculate.ase_calculator'].FAIRChemCalculator
+            orig=Calc.calculate
+            def calc(self,*a,**kw):
+                orig(self,*a,**kw)
+                data=self.predictor.weights
+                eval_shas.append(H(data))
+                self.results['energy']=float(data[-1])
+            Calc.calculate=calc
+            r=folder/'out';rc=cli(t,'v1-run','--src',src,'--out',r,'--device','cpu')
+            seal=r/t.SEALED_V1; item={'rc':rc,'evaluations':len(eval_shas),'sealed':seal.exists()}
+            if seal.exists():
+                info=json.loads(seal.read_bytes())['calc']
+                h=info['checkpoint']['sha256'];ev=info['loaded_checkpoint_evidence']
+                args=['v1-judge','--sealed',seal,'--sha256',f['digest'](seal),'--dft_csv',csv,'--dft_result',doc,'--json',folder/'gate.json']
+                item.update(matching_predictor=all(s==h for s in eval_shas),all_evals_used_A=set(eval_shas)=={H(raw)},claims_unrelated_B=h==H(wrong),failed_loads=ev['failed_loads'],observed_reads=len(ev['io_ckpt_reads']),torch_paths=len(ev['torch_load']),unit_paths=len(ev['load_unit']),judge_rc=cli(t,*args))
+                if mode=='known_load':
+                    stale={}
+                    for name,p,b in [('empty_sidecar',Path(str(seal)+'.sha256'),b''),('missing_dft',doc,None),('malformed_result',doc,b'{')]:
+                        label=folder/'gate.json'
+                        assert cli(t,*args)==0
+                        initial=label.read_bytes()
+                        old=p.read_bytes()
+                        try:
+                            if b is None:p.unlink()
+                            else:p.write_bytes(b)
+                            try:status=cli(t,*args)
+                            except Exception as e:status=type(e).__name__
+                            stale[name]=dict(status=status,old_pass_unchanged=label.exists() and label.read_bytes()==initial and json.loads(initial)['V1_pass'])
+                        finally:p.write_bytes(old)
+                    item['gate_cleanup']=stale
+            res[mode]=item
+assert res['tracked']['matching_predictor'] and res['known_load']['matching_predictor'] and res['wrong_attr']['rc']==2 and res['tracked_replace']['rc']==2
+out.write_text(json.dumps(res,indent=2)+'\n')
+print(json.dumps(res))

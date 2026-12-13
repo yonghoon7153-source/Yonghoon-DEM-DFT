@@ -1,0 +1,83 @@
+"""python fp_cache.py REPO OUTPUT. Synthetic ASE models, no production calls or quantitative results."""
+from pathlib import Path
+import sys, io, json, tempfile, contextlib, runpy, shutil
+from unittest.mock import patch
+import numpy as np
+repo,dest=map(lambda x:Path(x).resolve(),sys.argv[1:])
+fm=runpy.run_path(str(repo/'kb/reviews/codex_FM_evidence_2026_12_13/fm_sweep.py.txt'))
+Fake= fm['Fake']
+d= fm['d']
+load= fm['load']
+class Cut(Exception):pass
+report={}
+class Cal(Fake):
+    def calculate(self,atoms=None,properties=('energy',),system_changes=None):
+        super().calculate(atoms,properties,system_changes)
+        x=float(atoms.cell[2,2])-self._c
+        if len(atoms)==self._n and x<5:
+            # energy minimum rigid at x=0, non-exact quadratic unconstrained minimum at positive x
+            self.results['energy']=(x-0.1)**2 + (0.02 if x>0.4 else 0)
+            if self._case=='partial' and 'forces' in properties and min(abs(x-.25),abs(x-.5))<1e-7:
+                self.results['energy']=float('nan')
+                self._badseen=True
+            if self._case=='rigid_force' and 'forces' not in properties:
+                self.results['forces'][0,0]=float('nan')
+                self._badseen=True
+def work(tmp):
+    cand=Path(d.write_toy_candidates(str(tmp/'cand')))
+    cc=load(cand)
+    n=cc['n_atoms']
+    c=cc['nd_A']*2
+    def run(dest,case='thin'):
+        calc=Cal(case,n,c)
+        old=d.G.load_structure
+        deleted=[]
+        def vanish(p,*args,**kw):
+            ret=old(p,*args,**kw)
+            if case=='vanish' and str(p).endswith('thin_bound.json'):
+                Path(p).unlink()
+                deleted.append(Path(p).name)
+            return ret
+        with contextlib.ExitStack() as stack:
+            for sym,val in [('make_calc_bound',lambda *a: (calc,dict(calc='fixture',model='fixed',device='cpu'))),
+                          ('_d3',lambda *a:(None,'fixture')),('_atm',lambda *a:None),
+                          ('EQ4_IMPL',lambda a:{'ok':True}),('V3_CHECK_IMPL',lambda a:{'ok':True})]:
+                stack.enter_context(patch.object(d,sym,val))
+            if case=='stop': stack.enter_context(patch.object(d,'relax_job',side_effect=Cut))
+            stack.enter_context(patch.object(d.G,'load_structure',vanish))
+            rc,h=d.sweep(str(cand),str(dest),calc_kind='fixture',device='cpu',want_sha=d._sha(cand),quiet=True)
+        p=dest/'sweep_toy.json'
+        assert h==d._sha(p)
+        r=load(p)
+        return r,dict(rc=rc,bad_output_injected=calc._badseen,missing_after_validation=len(deleted),
+                      cfit_n=sorted(set(val['n'] for val in r['cfit'].values())),
+                      cfit_flagged=sum(bool(val['flag'])for val in r['cfit'].values()),
+                      missing_scan=sum(not row['converged'] for row in r['cscan']),
+                      ready=[a['ready'] for a in r['v3_inputs'].values()],
+                      valid_file=[bool(a.get('file') and (dest/a['file']).is_file()) for a in r['v3_inputs'].values()],
+                      hashes=[len(a.get('handoff_files_sha256',{})) for a in r['v3_inputs'].values()])
+    ref,report['ok']=run(tmp/'ok')
+    assert all(report['ok']['ready'])
+    for case in ['partial','rigid_force','vanish']:
+        r,res=run(tmp/case,case)
+        res['fit_changed_vs_control']=any(v['dc_A']!=ref['cfit'][k]['dc_A'] for k,v in r['cfit'].items())
+        res['all_fits_outside_usable_interval']=all(not min([0]+[q['dc_A']for q in r['cscan'] if q['sid']==k and q['converged']]) <=v['dc_A'] <= max([0]+[q['dc_A']for q in r['cscan'] if q['sid']==k and q['converged']]) for k,v in r['cfit'].items())
+        report[case]=res
+    orig=tmp/'stop'
+    try:run(orig,'stop')
+    except Cut:pass
+    for case,da in [('clean',0),('subgrid',4e-7),('offgrid',1e-4)]:
+        target=tmp/case
+        shutil.copytree(orig,target)
+        f=target/'rigid.jsonl'
+        rows=[json.loads(line) for line in f.read_text(encoding='utf8').splitlines()]
+        for row in rows:
+            if row['delta_A']==0: row['delta_A']+=da
+        f.write_text(''.join(json.dumps(r)+'\n' for r in rows),encoding='utf8')
+        try:r,res=run(target)
+        except d.Refuse:report[case]={'refused':True};continue
+        res['offgrid_relaxed']=sum(s['delta_A'] not in d.GAPS for s in r['states'] if s['kind'].startswith('다듬기 전'))
+        report[case]=res
+with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+    work(Path(temp))
+dest.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')

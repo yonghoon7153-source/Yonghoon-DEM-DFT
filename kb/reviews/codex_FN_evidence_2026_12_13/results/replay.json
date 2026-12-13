@@ -1,0 +1,71 @@
+{
+  "li2s_screen": {
+    "rc": 0,
+    "counts": [
+      "132/132"
+    ]
+  },
+  "li2s_orbits": {
+    "rc": 0,
+    "counts": [
+      "40/40"
+    ]
+  },
+  "build_neb_inputs": {
+    "rc": 0,
+    "counts": [
+      "140/140"
+    ]
+  },
+  "extract_gap": {
+    "rc": 0,
+    "counts": []
+  },
+  "dissolution_energy": {
+    "rc": 0,
+    "counts": [
+      "34/34"
+    ]
+  },
+  "li2s_doping_mutations": {
+    "rc": 0,
+    "counts": [
+      "19/19"
+    ]
+  },
+  "b2o3_bo_dft_es": {
+    "rc": 0,
+    "counts": [
+      "45/45"
+    ]
+  },
+  "fk_qe_probe": {
+    "rc": 0,
+    "report": true
+  },
+  "fk_qe_full": {
+    "rc": 0,
+    "report": true
+  },
+  "fk_plan_cli": {
+    "rc": 1,
+    "report": false,
+    "last": "AssertionError"
+  },
+  "fk_seal_extra": {
+    "rc": 1,
+    "report": false,
+    "last": "ValueError"
+  },
+  "fk_rank": {
+    "rc": 1,
+    "report": false,
+    "last": "AssertionError"
+  },
+  "replay_fe": {
+    "rc": 0,
+    "counts": [
+      "12/12"
+    ]
+  }
+}

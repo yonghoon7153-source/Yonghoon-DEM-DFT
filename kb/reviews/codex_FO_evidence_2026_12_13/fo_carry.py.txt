@@ -1,0 +1,158 @@
+"""Run: python fo_carry.py REPO OUT_JSON. Local synthetic fixtures only."""
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
+import io, csv, os, json, re, sys, tempfile
+from unittest.mock import patch
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+os.environ.pop("GB_RELAX_LEDGER", None)
+root, out = [Path(s).resolve() for s in sys.argv[1:]]
+sys.path.insert(0, str(root/"tools/wad"))
+import gb_rigid_separation as g
+read = g.read_relax
+cases = {}
+
+@contextmanager
+def change(p, txt, inp=None, stamp=True):
+    paths = [p, p.with_suffix(".receipt"), p.with_suffix(".in"), p.parent/"SHA256SUMS"]
+    old = [x.read_bytes() for x in paths]
+    try:
+        if inp:
+            ip, sums = paths[2:]
+            prior = g._sha_file(ip)
+            ip.write_bytes(inp.encode())
+            assert g._sha_file(ip) != prior
+            sums.write_bytes(sums.read_bytes().replace(prior.encode(), g._sha_file(ip).encode()))
+            assert g._check_sums(p.parent)["pass"]
+        assert txt != p.read_text()
+        p.write_bytes(txt.encode())
+        if stamp:
+            g._stamp_test_receipt(str(p.parent),p.stem)
+            assert "OUT_SHA256="+g._sha_file(p) in paths[1].read_text()
+            assert "IN_SHA256="+g._sha_file(paths[2]) in paths[1].read_text()
+        yield
+    finally:
+        for x, v in zip(paths, old):
+            x.write_bytes(v)
+
+def record(name,r):
+    gates = r["gates"]
+    r4 = gates["R4_pressure"]
+    d = {k:gates[k].get("pass") for k in ("runner_status","output_geom_open","G2_plateau","R4_pressure","R5_dipole")}
+    d["dem_eligible"] = r["dem_input"]["eligible"]
+    if "single_scf_ok" in r4:
+        d["single_scf_ok"] = r4["single_scf_ok"]
+    if "sites_ok" in r4:
+        d["stress_sites_ok"] = r4["sites_ok"]
+    if "cscan" in r4:
+        d["cscan_initial"] = [v["branch"]["init_sites_ok"] for v in r4["cscan"]["points"]]
+    with tempfile.TemporaryDirectory() as td:
+        p = Path(td)/"summary.csv"
+        g.write_relax_summary_csv(r,str(p))
+        with p.open(encoding="utf-8-sig",newline="") as f:
+            d["yes_rows"] = sum(row["dem_input"]=="yes" for row in csv.DictReader(f))
+    cases[name] = d
+
+def rows(inp):
+    pairs = g._input_rows(inp)
+    return [e for e,_ in pairs],[p for _,p in pairs]
+
+def shifted_initial(q, delta):
+    inp = q.with_suffix(".in").read_text()
+    els, xyz = rows(inp)
+    xyz[0][0] += delta
+    ip = g._replace_positions(inp,list(zip(els,xyz)))
+    replacement = g._fake_relax_out(els,[(0.,0.,0.)],cell=g._input_cell(inp),
+                                    bfgs=False,init_pos=xyz,input_name=q.with_suffix(".in").name)
+    marker = "     Estimated max"
+    return replacement.split(marker)[0]+marker+q.read_text().split(marker,1)[1],ip
+
+def check(f,*a,**kw):
+    def repeat():
+        return read(f,*a,**kw)
+    r = repeat()
+    if not r["dem_input"]["eligible"]:
+        return r
+    if r["gates"]["R4_pressure"]["state"]=="통과" and "normal" not in cases:
+        record("normal",r)
+        q = Path(kw["stress_dir"])/"01_stress_scf.out"
+        txt, ip = shifted_initial(q,1.25)
+        with change(q,txt):
+            record("stress_moved_only_output",repeat())
+        with change(q,txt,ip):
+            record("stress_moved_both_resealed",repeat())
+        inp = q.with_suffix(".in").read_text()
+        els, xyz = rows(inp)
+        marker = "     convergence has been achieved"
+        changed = [v[:] for v in xyz]
+        changed[0][0] += 1.25
+        moved = "ATOMIC_POSITIONS (angstrom)\n"+"".join(
+            f"{el} {x:.10f} {y:.10f} {z:.10f}\n" for el,(x,y,z) in zip(els,changed))
+        for indent,name in [("","stress_motion"),("  ","stress_motion_indented")]:
+            with change(q,q.read_text().replace(marker,indent+moved+"\n"+marker)):
+                record(name,repeat())
+        extra_init = "     Cartesian axes"+txt.split("     Cartesian axes",1)[1].split("     Estimated max",1)[0]
+        with change(q,q.read_text().replace(marker,extra_init+marker)):
+            record("stress_conflicting_initial_tables",repeat())
+        en = float(g._E.search(q.read_text()).group(1))
+        high = g._fake_relax_out(els,[(en,0.01,6.)],cell=g._input_cell(inp),bfgs=False,init_pos=xyz,
+                                  input_name=q.with_suffix(".in").name)
+        with change(q,high):
+            record("high_stress",repeat())
+        inconsistent = high.replace("        6.00\n","        0.00\n")
+        with change(q,inconsistent):
+            record("high_stress_only_kbar_zz_zeroed",repeat())
+        with change(q,inconsistent,stamp=False):
+            record("inconsistent_stale_receipt",repeat())
+        op = Path(f)/(r["state_tags"]["open"]+".out")
+        original = op.read_text()
+        head, tail = original.split("Begin final coordinates")
+        block, rest = tail.split("End final coordinates")
+        manifest = json.loads((Path(f)/"manifest.json").read_text())
+        cfg = next(v for v in manifest["states"] if v["state"]=="open")["dipole"]
+        lines = block.splitlines(True)
+        li = next(i for i,v in enumerate(lines) if v.split()[:1]==["Li"])
+        fields = lines[li].split()
+        fields[3] = str((cfg["emaxpos"]+cfg["eopreg"]/2)*cfg["c_A"])
+        lines[li] = "   ".join(fields)+"\n"
+        conflict = "".join(lines)
+        for label, text in [
+            ("open_sawtooth_inside",head+"Begin final coordinates"+conflict+"End final coordinates"+rest),
+            ("open_sawtooth_after_end",original.replace("End final coordinates","End final coordinates"+conflict)),
+            ("open_duplicate_inside",original.replace("End final coordinates",conflict+"End final coordinates")),
+            ("open_indented_duplicate_inside",original.replace("End final coordinates",conflict.replace("ATOMIC_POSITIONS","  ATOMIC_POSITIONS")+"End final coordinates")),
+        ]:
+            with change(op,text):
+                record(label,repeat())
+        eight,ten = [Path(f)/(tag+".out") for tag in manifest["g2"]["tags"]]
+        def rigid(p,offset=0.):
+            inp = p.with_suffix(".in").read_text()
+            els,xyz = rows(inp)
+            e = float(g._E.search(p.read_text()).group(1))+offset
+            return g._fake_relax_out(els,[(e,0.01,0.)],cell=g._input_cell(inp),bfgs=False,init_pos=xyz,
+                                     input_name=p.with_suffix(".in").name,stress=False)
+        with change(ten,rigid(ten)):
+            with change(eight,rigid(eight,0.10)):
+                record("rigid_d08_plateau_violation",repeat())
+            with change(eight,ten.read_text()):
+                record("rigid_d10_duplicated_as_d08",repeat())
+            with change(eight,ten.read_text().replace(ten.stem,eight.stem)):
+                record("rigid_d10_as_d08_matching_name",repeat())
+            with change(eight,ten.read_text(),stamp=False):
+                record("rigid_d10_as_d08_stale_receipt",repeat())
+    if r["gates"]["R4_pressure"].get("cscan",{}).get("pass") and "scan" not in cases:
+        record("scan",r)
+        for name in ("01_cscan_c0p990","02_cscan_c1p010"):
+            q = Path(kw["cscan_dir"])/(name+".out")
+            txt,ip = shifted_initial(q,1.25)
+            with change(q,txt):
+                record(name+"_moved_only_output",repeat())
+            with change(q,txt,ip):
+                record(name+"_moved_both_resealed",repeat())
+    return r
+
+with patch.object(g,"read_relax",check),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+    fixture = bool(g.selftest_relax5())
+assert fixture and cases["normal"]["yes_rows"]==1 and cases["scan"]["yes_rows"]==1
+out.write_text(json.dumps({"fixture":fixture,"synthetic_only":True,"cases":cases},indent=2)+"\n",encoding="utf-8")
+print({n:x["yes_rows"] for n,x in cases.items()})

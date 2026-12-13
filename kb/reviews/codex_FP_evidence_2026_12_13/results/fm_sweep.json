@@ -1,0 +1,133 @@
+{
+  "thin": {
+    "refused": false,
+    "nonfinite_energy_generated": false,
+    "boundaries": [
+      {
+        "ready": true,
+        "selected": "thin",
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 6,
+        "open_converged": true
+      },
+      {
+        "ready": true,
+        "selected": "thin",
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 6,
+        "open_converged": true
+      }
+    ]
+  },
+  "thick": {
+    "refused": false,
+    "nonfinite_energy_generated": false,
+    "boundaries": [
+      {
+        "ready": true,
+        "selected": "thick",
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 6,
+        "open_converged": true
+      },
+      {
+        "ready": true,
+        "selected": "thick",
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 6,
+        "open_converged": true
+      }
+    ]
+  },
+  "hold": {
+    "refused": false,
+    "nonfinite_energy_generated": false,
+    "boundaries": [
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": true,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": true
+      },
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": true,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": true
+      }
+    ]
+  },
+  "nan": {
+    "refused": false,
+    "nonfinite_energy_generated": true,
+    "boundaries": [
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": false
+      },
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": false
+      }
+    ]
+  },
+  "inf": {
+    "refused": false,
+    "nonfinite_energy_generated": true,
+    "boundaries": [
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": false
+      },
+      {
+        "ready": false,
+        "selected": null,
+        "promotion_blocked": false,
+        "nonfinite_result": false,
+        "handoff_count": 0,
+        "open_converged": false
+      }
+    ]
+  },
+  "resume_clean": {
+    "refused": false,
+    "best_changed": false,
+    "changed_gap_relaxed": false,
+    "all_inputs_counted": true,
+    "handoff_ready": true
+  },
+  "resume_bad_fp": {
+    "refused": true
+  },
+  "resume_wrong_skip": {
+    "refused": true
+  },
+  "resume_energy_changed": {
+    "refused": true
+  },
+  "resume_row_swap": {
+    "refused": true
+  },
+  "altered_with_digest_rejected": true,
+  "altered_without_digest_reused": false
+}

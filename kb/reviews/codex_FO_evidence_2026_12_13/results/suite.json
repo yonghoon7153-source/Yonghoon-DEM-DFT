@@ -1,0 +1,111 @@
+{
+  "fi_r0": {
+    "rc": 0
+  },
+  "fl_chain": {
+    "rc": 0
+  },
+  "fl_cscan": {
+    "rc": 1,
+    "type": "AssertionError"
+  },
+  "fl_reader_followup": {
+    "rc": 0
+  },
+  "fl_submit": {
+    "rc": 1,
+    "type": "AssertionError"
+  },
+  "fl_watch": {
+    "rc": 0
+  },
+  "fm_joint": {
+    "rc": 0
+  },
+  "gb_relax_mutations": {
+    "rc": 0,
+    "totals": [
+      "3/3",
+      "36/36"
+    ]
+  },
+  "gb_rigid_separation": {
+    "rc": 0,
+    "totals": [
+      "56/56",
+      "213/213",
+      "190/190"
+    ]
+  },
+  "gb_theta_uma": {
+    "rc": 0,
+    "totals": [
+      "4/4",
+      "18/18",
+      "289/289"
+    ]
+  },
+  "stage1_d3": {
+    "rc": 0
+  },
+  "stage1_pbe": {
+    "rc": 0
+  },
+  "submit_repin": {
+    "rc": 0
+  },
+  "test_r0probe_block": {
+    "rc": 0,
+    "totals": [
+      "17/17"
+    ]
+  },
+  "test_r0probe_block_mut": {
+    "rc": 0,
+    "totals": [
+      "6/6"
+    ]
+  },
+  "test_run_gb_relax_ibb": {
+    "rc": 0,
+    "totals": [
+      "159/159"
+    ]
+  },
+  "test_run_gb_sep_ibb": {
+    "rc": 0,
+    "totals": [
+      "36/36"
+    ]
+  },
+  "test_stage2_gbrlx010_block": {
+    "rc": 0,
+    "totals": [
+      "33/33"
+    ]
+  },
+  "test_stage2_gbrlx010_block_mut": {
+    "rc": 0,
+    "totals": [
+      "14/14"
+    ]
+  },
+  "test_stage2_gbrlx111_110_block": {
+    "rc": 0,
+    "totals": [
+      "46/46"
+    ]
+  },
+  "test_stage2_gbrlx111_110_block_mut": {
+    "rc": 0,
+    "totals": [
+      "28/28"
+    ]
+  },
+  "watch": {
+    "rc": 0,
+    "totals": [
+      "168/168"
+    ]
+  }
+}

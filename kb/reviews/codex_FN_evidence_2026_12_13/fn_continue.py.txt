@@ -1,0 +1,36 @@
+"""Continue FK negative tests on a disposable test script after the first expected refusals.
+python fn_continue.py REPO. All fixtures are synthetic. Reviewed modules are unchanged."""
+from pathlib import Path
+import sys,tempfile,subprocess,hashlib,json
+root=Path(sys.argv[1]).resolve();base=Path(__file__).resolve().parent
+out=base/'results';out.mkdir(exist_ok=True)
+def once(txt,a,b):
+    assert txt.count(a)==1
+    return txt.replace(a,b)
+def adapt(n):
+    t=(root/'kb/reviews/codex_FK_evidence_2026_12_13'/f'fk_{n}.py.txt').read_text(encoding='utf8')
+    if n=='seal_extra':
+        t=once(t,"'pin':'290ed5d8e'","'pin':'987bf17d1'")
+        i=t.index('f=s.fit_b0');j=t.index('out.write_text',i)
+        t=t[:i]+"""try:
+    f=s.fit_b0(b['volumes_A3'],b['energies_eV'],b['volume_fractions'],s.host_prim_volume(bad['host']['uma']['prim_cell_A']))
+except ValueError as e:
+    assert 'B₀' in str(e) and '양수' in str(e)
+    report['non_minimum_fit_rejected']=True
+else: report['non_minimum_fit_rejected']=False
+report['B0_non_minimum_seals']=verified(bad)
+"""+t[j:]
+    if n=='plan_cli':
+        t=once(t,"assert cli('manifest-set','--manifest',mf,'--json',patchfile)==0","""rc=cli('manifest-set','--manifest',mf,'--json',patchfile)
+        if rc: return dict(set_rc=rc,verified=False)""")
+    if n=='rank':
+        t=once(t,'assert rc==0 and obj["G0"]["pass"]','assert rc==0')
+        t=once(t,'results["cli"][tag]={"G1":','results["cli"][tag]={"G0":obj["G0"]["pass"],"G1":')
+    return t
+with tempfile.TemporaryDirectory() as tmp:
+    for name in ('plan_cli','seal_extra','rank'):
+        script=Path(tmp)/f'fk_{name}.py'
+        script.write_text(adapt(name),encoding='utf8')
+        p=subprocess.run([sys.executable,str(script),str(root),str(out/('continue_'+name+'.json'))],capture_output=True,text=True,cwd=tmp)
+        print(name,p.returncode,p.stderr[-450:])
+        assert not p.returncode

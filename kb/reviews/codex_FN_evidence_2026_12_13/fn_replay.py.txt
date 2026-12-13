@@ -1,0 +1,41 @@
+"""Use python fn_replay.py REPO in a copy of this evidence folder. No calculators/API calls."""
+import sys, json, tempfile,hashlib,os,re,shutil,subprocess,concurrent.futures as cf
+from pathlib import Path
+root=Path(sys.argv[1]).resolve()
+d=Path(__file__).resolve().parent
+res=d/'results';res.mkdir(exist_ok=True)
+pins=json.loads((d/'pins.json').read_bytes())
+for k,h in pins['git_blob'].items():
+    a=(root/k).read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(a)).encode()+b'\0'+a).hexdigest()==h,k
+for k,h in pins['sha256'].items():assert hashlib.sha256((root/k).read_bytes()).hexdigest()==h,k
+with tempfile.TemporaryDirectory() as td:
+    t=Path(td);r=t/'source'
+    for f in pins['git_blob']:
+        p=r/f;p.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(root/f,p)
+    old=r/'kb/reviews/codex_FK_evidence_2026_12_13'
+    for row in (old/'SHA256SUMS').read_text().splitlines():
+        h,f=row.split()
+        if f.endswith('.py.txt'):
+            assert hashlib.sha256((old/f).read_bytes()).hexdigest()==h
+            shutil.copyfile(old/f,t/f[:-4])
+    env=dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MPLCONFIGDIR=str(t/'fonts'),HF_HUB_OFFLINE='1')
+    tests=['tools/doping/li2s_screen','tools/doping/li2s_orbits','tools/sei/build_neb_inputs','tools/sei/extract_gap','tools/cascade/dissolution_energy','tools/doping/li2s_doping_mutations','tools/doping/b2o3_bo_dft_es']
+    commands={Path(k).name:[k+'.py','--selftest']for k in tests}
+    for n in ('fk_qe_probe','fk_qe_full','fk_plan_cli','fk_seal_extra','fk_rank'):
+        commands[n]=[t/(n+'.py'),r]+(['--output'] if n=='fk_qe_probe' else [])+[res/(n+'.json')]
+    commands['replay_fe']=[r/'kb/reviews/codex_FH_evidence_2026_12_11/replay_fe.py.txt',r,'--out',res/'replay_fe.json']
+    def run(k):
+        p=subprocess.run([sys.executable,*commands[k]],capture_output=True,text=True,cwd=r,env=env,timeout=300)
+        txt=p.stdout+'\n'+p.stderr
+        (d/(k+'.internal')).write_text(txt,encoding='utf8')
+        s={'rc':p.returncode}
+        if k.startswith('fk_'):s['report']=(res/(k+'.json')).exists()
+        else:s['counts']=re.findall(r'(?<!\d)\d+/\d+(?!\d)',txt)[-1:]
+        if p.returncode:
+            s['last']=txt.strip().splitlines()[-1].split(':')[0][:60]
+        print(k,s,flush=True)
+        return k,s
+    with cf.ThreadPoolExecutor(4)as pool:rows=dict(pool.map(run,commands))
+    (res/'replay.json').write_text(json.dumps(rows,indent=2)+'\n')

@@ -1,0 +1,202 @@
+[
+  {
+    "i": 0,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 단일 부모 행 JobName/State/ExitCode 대조 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 211/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 1,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 탐침 전용 chain.log 거부 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 2,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: PSEUDO_SHA256 정본 필수 검사 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "'selftest_relax N/M' 줄 없음 "
+  },
+  {
+    "i": 3,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 승인 010_0.25 SHA256SUMS 핀 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 4,
+    "target": "py",
+    "name": "FL P0-2 본계산: output_geom(verified_carry) 검증 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 209/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 5,
+    "target": "py",
+    "name": "FL P0-2 본계산: R5 에 검증 끝 좌표 대신 raw final_positions 사용",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 210/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 6,
+    "target": "py",
+    "name": "FL P0-2 parse_relax_out: 중복 Begin final coordinates 차단 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 7,
+    "target": "py",
+    "name": "FL P0-3 stress: 단일 고정 구조 SCF 검사(single_scf_ok) 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 211/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 8,
+    "target": "py",
+    "name": "FL P0-3 stress: 표시 입력명(Reading input from) 검사 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 211/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 9,
+    "target": "py",
+    "name": "FL P1-5 done.txt: 다중 줄 중복 RC 거부 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 10,
+    "target": "py",
+    "name": "FL P1-5 영수증: 중복 키 거부 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 11,
+    "target": "py",
+    "name": "FL P1-5 PP 지문: 정본 PSEUDO_SHA256 대조 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 12,
+    "target": "py",
+    "name": "FL P1-6 c-scan: 초기 원자 종/좌표(init_sites_ok) 검사 끄기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 213/213 · selftest_relax5 188/190 "
+  },
+  {
+    "i": 13,
+    "target": "py",
+    "name": "FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 212/213 · selftest_relax5 190/190 "
+  },
+  {
+    "i": 14,
+    "target": "py",
+    "name": "FL P2-9 공용장부: 손상 JSON 읽기를 빈 장부로 삼키기",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 213/213 · selftest_relax5 189/190 "
+  },
+  {
+    "i": 15,
+    "target": "py",
+    "name": "FL P2-9 공용장부: 쓰기 실패(OSError) 무시",
+    "red": true,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 213/213 · selftest_relax5 189/190 "
+  },
+  {
+    "i": 16,
+    "target": "runner",
+    "name": "FL P1-4 러너: 비탐침 EXPECTED_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)",
+    "red": true,
+    "detector": "실행기 시험",
+    "reason": "시험 158/159 "
+  },
+  {
+    "i": 17,
+    "target": "runner",
+    "name": "FL P1-4 러너: 비탐침 EXPECTED_PP_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)",
+    "red": true,
+    "detector": "실행기 시험",
+    "reason": "시험 158/159 "
+  },
+  {
+    "i": 18,
+    "target": "runner",
+    "name": "FL P1-4 러너: 단계 직전 입력/SHA256SUMS 재대조 끄기",
+    "red": true,
+    "detector": "실행기 시험",
+    "reason": "시험 158/159 "
+  },
+  {
+    "i": 19,
+    "target": "runner",
+    "name": "FL P1-5 러너: 영수증 6줄 유일 키 검사 끄기",
+    "red": true,
+    "detector": "실행기 시험",
+    "reason": "시험 158/159 "
+  },
+  {
+    "i": 20,
+    "target": "watch",
+    "name": "FL P2-8 감시: 영수증 PP_SHA256 64hex 검사 끄기",
+    "red": true,
+    "detector": "감시 selftest",
+    "reason": "selftest 165/168 "
+  },
+  {
+    "i": 21,
+    "target": "watch",
+    "name": "FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기",
+    "red": true,
+    "detector": "감시 selftest",
+    "reason": "selftest 165/168 "
+  },
+  {
+    "i": 22,
+    "target": "watch",
+    "name": "FL P2-8 감시: 빈 STOPPED.txt (-e) 보류 끄기 (-s 로 후퇴)",
+    "red": true,
+    "detector": "감시 selftest",
+    "reason": "selftest 165/168 "
+  },
+  {
+    "i": 23,
+    "target": "watch",
+    "name": "FL P2-8 감시: done.txt 중복 RC 차단 끄기",
+    "red": true,
+    "detector": "감시 selftest",
+    "reason": "selftest 166/168 "
+  },
+  {
+    "i": 24,
+    "target": "watch",
+    "name": "FL P2-8 감시: r0_gate.txt 자동 VERDICT=gates 끄기",
+    "red": true,
+    "detector": "감시 selftest",
+    "reason": "selftest 167/168 "
+  }
+]

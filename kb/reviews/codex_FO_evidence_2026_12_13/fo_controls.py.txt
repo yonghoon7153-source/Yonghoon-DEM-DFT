@@ -1,0 +1,57 @@
+"""Replay adapted FL cscan cases and exercise the FL subset of hand-written mutants. Synthetic only."""
+import sys,os,subprocess,shutil,json,hashlib,tempfile,concurrent.futures as cf
+from pathlib import Path
+repo=Path(sys.argv[1]).resolve()
+base=Path(__file__).resolve().parent
+out=base/'results';out.mkdir(exist_ok=True)
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',GIT_ALLOW_PROTOCOL='file',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',LC_ALL='C.UTF-8')
+assert not any(shutil.which(k) for k in ('pw.x','sbatch','squeue','sacct'))
+os.environ.pop('GB_RELAX_LEDGER',None)
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp);src=tmp/'source'
+    pins=json.loads((base/'pinned_files.json').read_bytes())
+    for f,h in pins['git_blob'].items():
+        assert (repo/f).is_file()
+        p=src/f;p.parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(repo/f,p)
+    for name in ('dem_req03_gb_relax_2026_12_08','dem_req03_gb_sep_2026_12_07','li2s_neb_cellconv_2026_10_09'):
+        shutil.copytree(repo/'db/inputs'/name,src/'db/inputs'/name,dirs_exist_ok=True)
+    for name in ('dem_req03_gb_sep_010_398866_read_2026_12_08','dem_req03_gb_sep_010_398866'):
+        shutil.copytree(repo/'db/raw'/name,src/'db/raw'/name,dirs_exist_ok=True)
+    fl=src/'kb/reviews/codex_FL_evidence_2026_12_13/fl_cscan.py.txt'
+    t=fl.read_text()
+    def edit(x,y):
+        global t
+        assert t.count(x)==1, x
+        t=t.replace(x,y)
+    # Current fixture already embeds the initial positions. Substitute a regenerated header,
+    # preserving Reading input, and add an inert newline so stale-receipt control remains distinct.
+    edit('    assert "positions (alat units)" not in txt','''    assert "positions (alat units)" in txt
+    oldtag=g._INPUT_FROM.findall(txt)
+    if oldtag:q=q.replace("     lattice parameter", "     Reading input from "+oldtag[0]+"\\n     lattice parameter",1)''')
+    edit('    return ret\n','    return ret+"\\n"\n')
+    # The fixed stress reader now requires an input tag. Isolate movement/SCF from missing-tag failures.
+    for keyword in ['init_pos=xyz)','init_pos=moved)','final_pos=moved)']:
+        edit(keyword,keyword[:-1]+',input_name="01_stress_scf.in")')
+    edit('orig.replace("     crystal axes:","     Reading input from wrong_tag.in\\n     crystal axes:")','orig.replace("Reading input from 01_stress_scf.in","Reading input from wrong_tag.in")')
+    ad=tmp/'adapt_cscan.py';ad.write_text(t)
+    cp=subprocess.run([sys.executable,ad,src,out/'adapt_cscan.json'],capture_output=True,cwd=src)
+    (base/'adapt_cscan.internal').write_bytes(cp.stdout+b'\n'+cp.stderr)
+    print('cscan',cp.returncode,flush=True)
+    sys.path.insert(0,str(src/'tools/wad'))
+    import gb_relax_mutations as m
+    tasks=[]
+    for key in ['py','runner','watch']:
+        body=(src/m.FILES[key]).read_text()
+        for nm,old,new in m.HAND[key]:
+            if nm.startswith('FL '):
+                assert body.count(old)==1
+                tasks.append((len(tasks),key,nm,body.replace(old,new)))
+    assert len(tasks)==25
+    def run(a):
+        i,k,n,hit,kind,reason=m.run_one(*a)
+        return dict(i=i,target=k,name=n,red=hit,detector=kind,reason=reason.split('rc=')[0][:85])
+    with cf.ThreadPoolExecutor(5) as pool:
+        v=list(pool.map(run,tasks))
+    (out/'fl25.json').write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+    print('mutants',sum(r['red'] for r in v),len(v),flush=True)

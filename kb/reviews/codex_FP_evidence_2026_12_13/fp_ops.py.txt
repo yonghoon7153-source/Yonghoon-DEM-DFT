@@ -1,0 +1,102 @@
+"""FP local mock follow-ups. python fp_ops.py REPO OUTPUT (Linux, no cluster)."""
+from pathlib import Path
+import json, sys, tempfile, subprocess, os, shlex, hashlib, shutil
+repo,dest = map(lambda x:Path(x).resolve(),sys.argv[1:])
+wad=repo/'tools/wad'
+runner=wad/'run_gb_theta_uma_ibb.sbatch'
+watcher=wad/'watch_gb_theta_uma_ibb.sh'
+stage1=repo/'db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25'
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+assert sha(runner)=='b1c3b980d624d645f7aee9bd494c858e9172230ccb9e8798f950c2dbe6367723'
+assert sha(watcher)=='f0062122681b4f5bb6e1ebb0f96547162c2e103c8d8b9409f8b0722708f0a750'
+report={}
+with tempfile.TemporaryDirectory() as tmp:
+    t=Path(tmp)
+    bind=t/'bin'
+    bind.mkdir()
+    for name,body in {
+        'squeue':'exit 0','sacct':'exit 0','nvidia-smi':'echo "0, 1024"',
+        'py':'if [ "$1" = "-c" ]; then exit 0; fi\nexec '+shlex.quote(sys.executable)+' -I -B "$@" --calc lj --device cpu'
+    }.items():
+        p=bind/name
+        p.write_text('#!/bin/bash\n'+body+'\n')
+        p.chmod(0o700)
+    env=dict(HOME=tmp,PATH=str(bind)+':/usr/bin:/bin',PY=str(bind/'py'),TMPDIR=tmp,LC_ALL='C.UTF-8',
+             REPO=str(repo),SLURM_JOB_NAME='gbtheta',SLURM_CPUS_PER_TASK='1',OPENBLAS_NUM_THREADS='1',HF_HUB_OFFLINE='1')
+    def call(args,**kw):
+        return subprocess.run(args,cwd=tmp,env=dict(env,**kw),capture_output=True,text=True,timeout=150)
+    def run(n,**kw):
+        return call(['bash',runner],SLURM_JOB_ID=str(n),**kw).returncode
+    def see(n):
+        r=call(['bash',watcher,str(n)])
+        return dict(rc=r.returncode,pass_v1='→ V1 통과' in r.stdout,open_banner='W① 엶' in r.stdout,
+                    primary_shown=('주 셀 thin' in r.stdout or '주 셀 thick' in r.stdout),
+                    zero_candidates='판정   후보 0' in r.stdout,hold='주 셀 보류' in r.stdout,
+                    stop='⚠ 멈춤' in r.stdout)
+    def job(n):return t/'work'/'ibb_jobs'/('gbtheta_'+str(n))
+    toy=t/'toy'
+    gen='import sys;sys.path.insert(0,sys.argv[1]);import gb_theta_uma as G;G.write_toy_candidates(sys.argv[2])'
+    assert call([sys.executable,'-I','-B','-c',gen,str(wad),str(toy)]).returncode==0
+    assert run(100,MODE='v1-run',SRC=str(stage1))==0
+    v=job(100)
+    v1=v/'out'/'v1_uma_energies.json'
+    gates=v/'out'/'v1_gates.json'
+    gates.write_text(json.dumps({'inputs_sha256':{'sealed':sha(v1)},
+              'gates':{'V1①':{'pass':True},'V1②':{'pass':True}},'V1_pass':True}))
+    report['watch_v1_normal_mock_gates']=see(100)
+    assert report['watch_v1_normal_mock_gates']['pass_v1']
+    (v/'STOPPED.txt').write_text('STOPPED\n')
+    (v/'done.txt').write_text('RC=4 WALL_S=1\n')
+    report['watch_v1_failed_with_stop']=see(100)
+    # Wrong mode on a non-V1 retry pointing to a completed directory.
+    (v/'STOPPED.txt').unlink()
+    (v/'done.txt').write_text('RC=0 WALL_S=1\n')
+    h=sha(v/'done.txt')
+    rc=run(101,MODE='swep',SRC=str(toy),RUN_DIR=str(v))
+    report['invalid_mode_completed_dir']={'rc':rc,'preserved':sha(v/'done.txt')==h,
+                                           'stop_created':(v/'STOPPED.txt').is_file()}
+    # Slurm semantics for --export=ALL,key=val (caller variables win), emulated only.
+    assert '--export=ALL,MODE=v1-run' in runner.read_text()
+    request={'MODE':'v1-run','SRC':str(stage1)}
+    caller={'MODE':'sweep','SRC':str(toy),'PLANE':'toy'}
+    rc=run(102,**{**request,**caller})
+    s=job(102);p=s/'out'/'progress.txt';seal=s/'out'/'sweep_toy.json'
+    report['documented_all_inherited_sweep_mock']={'rc':rc,'acquired_v1':(s/'out'/'v1_uma_energies.json').exists(),
+                                                   'acquired_sweep':seal.exists()}
+    assert seal.exists() and rc==0
+    orig=sha(seal)
+    text=p.read_text()
+    assert 'verdict=봉인 끝' in text
+    report['watch_sweep_normal']=see(102)
+    assert report['watch_sweep_normal']['open_banner']
+    p.write_text(text.replace('verdict=봉인 끝','verdict=후보 0'))
+    report['watch_stale_verdict']=see(102)
+    p.write_text(text)
+    (s/'done.txt').write_text('RC=0 WALL_S=2 RC=7\n')
+    report['watch_duplicate_rc']=see(102)
+    (s/'done.txt').write_text('RC=4 WALL_S=1\n')
+    (s/'STOPPED.txt').write_text('STOPPED\n')
+    report['watch_failed_with_stop']=see(102)
+    assert sha(seal)==orig
+    # rc != 0 and a different requested plane: check refusal before unlinking.
+    before=sha(s/'done.txt'),sha(s/'STOPPED.txt')
+    rc=run(103,MODE='sweep',PLANE='111',SRC=str(toy),RUN_DIR=str(s))
+    report['wrong_plane_resume_finished_with_failure_status']={'rc':rc,
+                 'preserved':before==(sha(s/'done.txt'),sha(s/'STOPPED.txt')),'seal_unchanged':orig==sha(seal)}
+    # Partial V1 after a hard interruption before sealing. Stale input copies are valid.
+    bad=t/'bad'
+    shutil.copytree(stage1,bad)
+    f=sorted(bad.glob('*.in'))[0]
+    f.write_bytes(f.read_bytes()+b'\n')
+    assert run(104,MODE='v1-run',SRC=str(bad))==3
+    partial=job(105)
+    partial.mkdir()
+    shutil.copytree(v/'in',partial/'in')
+    (partial/'out').mkdir()
+    (partial/'out'/'progress.txt').write_text('mode=v1-run\n')
+    rc=run(105,MODE='v1-run',SRC=str(bad))
+    report['v1_partial_requeue_changed_src']={'fresh_refused':True,'rc':rc,
+             'sealed':(partial/'out'/'v1_uma_energies.json').exists(),'used_pinned_copy':sha(partial/'in'/f.name)==sha(stage1/f.name)}
+dest.write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report))

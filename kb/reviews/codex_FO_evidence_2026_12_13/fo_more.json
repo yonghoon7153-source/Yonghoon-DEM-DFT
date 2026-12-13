@@ -1,0 +1,191 @@
+{
+  "retry": {
+    "broken": {
+      "first_with_intact_ledger_refused": true,
+      "second_issued": false
+    },
+    "empty_object": {
+      "first_with_intact_ledger_refused": true,
+      "second_issued": true
+    },
+    "no_reruns": {
+      "first_with_intact_ledger_refused": true,
+      "second_issued": true
+    },
+    "wrong_type": {
+      "first_with_intact_ledger_refused": true,
+      "second_issued": false
+    }
+  },
+  "intake": {
+    "approved_010_legacy": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "motion_visible_stale_receipt": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R4_pressure"
+      ]
+    },
+    "motion_visible_fresh_receipt": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R4_pressure"
+      ]
+    },
+    "motion_indented_stale_receipt": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R4_pressure"
+      ]
+    },
+    "motion_indented_fresh_receipt": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "changed_stress_manifest": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R4_pressure"
+      ]
+    },
+    "changed_stress_manifest_truncated_sums": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "control_before_missing_json": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "missing_json": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R4_pressure"
+      ]
+    },
+    "control_before_missing_manifest": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "missing_manifest": {
+      "rc": "FileNotFoundError",
+      "yes_rows": 1,
+      "both_artifacts_unchanged": true
+    },
+    "control_before_zero_bytes": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "zero_bytes": {
+      "rc": 2,
+      "yes_rows": 0,
+      "both_artifacts_unchanged": false
+    },
+    "control_before_bad_manifest_type": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "bad_manifest_type": {
+      "rc": 2,
+      "yes_rows": 0,
+      "both_artifacts_unchanged": false
+    },
+    "gate_wrong_gpu": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "gate_refused": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "gate_missing": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "R0_mem"
+      ]
+    }
+  },
+  "mutant_pp": {
+    "name": "FL P0-1 legacy_proof: PSEUDO_SHA256 정본 필수 검사 끄기",
+    "rc": 1,
+    "has_traceback": true,
+    "last_exception_type": "FileNotFoundError",
+    "fail_lines": 0
+  }
+}

@@ -1,0 +1,60 @@
+"""Offline, isolated replay. python fp_replay.py REPO [test names...]"""
+import re,json,shutil,os,sys,tempfile,ast,subprocess,hashlib,concurrent.futures as cf
+from pathlib import Path
+src=Path(sys.argv[1]).resolve()
+folder=Path(__file__).resolve().parent
+dest=folder/'results';dest.mkdir(exist_ok=True)
+pin=json.loads((folder/'pins.json').read_bytes())
+py=sys.executable
+env=dict(PATH=str(Path(py).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(x,path=env['PATH']) for x in ['sbatch','squeue','pw.x','sacct'])
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory()as wd:
+    tmp=Path(wd);repo=tmp/'source'
+    def cp(k):
+        p=repo/k;p.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(src/k,p)
+    for k,v in {**pin['git_blob'],**pin['extra']}.items():
+        b=(src/k).read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v,k
+        cp(k)
+    for k in ['db/structures/lpscl_F43m_24G_canonical.cif','db/structures/comp1_V0_k444.xyz']:cp(k)
+    for k in ['db/inputs/dem_req03_gb_sep_2026_12_07','db/inputs/dem_req03_gb_relax_2026_12_08','db/inputs/li2s_neb_cellconv_2026_10_09','db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2','db/raw/dem_req03_gb_sep_010_398866_read_2026_12_08']:
+        shutil.copytree(src/k,repo/k,dirs_exist_ok=True)
+    k='db/raw/dem_req03_gb_sep_010_398866'
+    for f in list((src/k).glob('*.in'))+[src/k/s for s in ('manifest.json','SHA256SUMS','01_d00p00.out','15_d10p00.out')]:cp(k+'/'+f.name)
+    for k,v in pin['sha256'].items():assert sha(repo/k)==v,k
+    fp='kb/reviews/codex_FM_evidence_2026_12_13/'
+    ids={f:h for h,f in (ln.split(None,1) for ln in (src/fp/'SHA256SUMS').read_text().splitlines())}
+    commands={}
+    for name in ('fm_shell','fm_loader','fm_joint','fm_sweep','fm_sweep_111'):
+        p=src/fp/(name+'.py.txt')
+        assert sha(p)==ids[p.name]
+        t=tmp/(name+'.py');shutil.copyfile(p,t)
+        commands[name]=[py,t,repo,dest/(name+'.json')]
+    text=(tmp/'fm_shell.py').read_text()
+    for k,h in [('tools/wad/run_gb_theta_uma_ibb.sbatch','c566fa7709fb307235c10144935c563b9e7b815d5333bcadc7f161798227db15'),('tools/wad/watch_gb_theta_uma_ibb.sh','13e720e227f8fcee7d59f5b69626586d9cba59d29fcb20a185d6fc9868c8b758')]:
+        assert text.count(h)==1
+        text=text.replace(h,pin["sha256"][k])
+    (tmp/'repin_shell.py').write_text(text)
+    commands.update(repin_shell=[py,tmp/'repin_shell.py',repo,dest/'repin_shell.json'],fj_fresh_planes=[py,repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_fresh_planes.py.txt',repo,dest/'fj_fresh_planes.json'],counts=[py,'tools/wad/gb_csl_bicrystal.py','counts','--out',tmp/'counts'])
+    for x,n in [('gb_csl_bicrystal','builder'),('gb_theta_uma','driver'),('relax_uma_d3','loader'),('gb_rigid_separation','fl_reader')]:
+        commands[n]=[py,'tools/wad/'+x+'.py','--selftest']
+    commands.update(fl_runner=['bash','tools/wad/test_run_gb_relax_ibb.sh'],runner=['bash','tools/wad/test_run_gb_theta_uma_ibb.sh'],watcher=['bash','tools/wad/watch_gb_theta_uma_ibb.sh','--selftest'],runner_mutants=['bash','tools/wad/test_run_gb_theta_uma_ibb.sh','--mutants'],watcher_mutants=['bash','tools/wad/watch_gb_theta_uma_ibb.sh','--mutants'])
+    def run(n):
+        home=tmp/('home_'+n);home.mkdir()
+        r=subprocess.run(commands[n],capture_output=True,text=True,errors='replace',timeout=2100,cwd=repo,env=dict(env,HOME=str(home),TMPDIR=str(home)))
+        s=r.stdout+'\n'+r.stderr
+        (folder/(n+'.internal')).write_text(s)
+        obs={'rc':r.returncode}
+        if n in ['runner','watcher','fl_reader','fl_runner','driver','loader','builder'] or 'mutant' in n:obs['tests']=re.findall(r'\b\d+/\d+\b',r.stdout)[-4:]
+        if r.returncode:obs['type']=s.strip().splitlines()[-1].split(':')[0][:25] if s.strip() else 'exit'
+        if n=='counts' and r.returncode==0:obs['csv_identity']={f.name:f.read_bytes()==(repo/'db/raw/dem_req03_gb_theta_checks_2026_12_09_amend2'/f.name).read_bytes() for f in (tmp/'counts').glob('*.csv')}
+        print(n,obs,flush=True)
+        return n,obs
+    chosen=sys.argv[2:] or ['runner_mutants','watcher_mutants','fm_loader','fm_sweep_111','repin_shell']+[n for n in commands if n not in ('runner_mutants','watcher_mutants','fm_loader','fm_sweep_111','repin_shell')]
+    summary=dest/'suite.json'
+    rows=json.loads(summary.read_bytes()) if sys.argv[2:] and summary.exists() else {}
+    with cf.ThreadPoolExecutor(6) as pool:
+        for fut in cf.as_completed([pool.submit(run,n) for n in chosen]):
+            k,obs=fut.result();rows[k]=obs
+            summary.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\n')

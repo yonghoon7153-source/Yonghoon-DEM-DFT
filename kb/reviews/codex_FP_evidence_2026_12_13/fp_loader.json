@@ -1,0 +1,130 @@
+{
+  "tracked": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": true,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": false,
+    "failed_loads": 0,
+    "observed_reads": 1,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "wrong_attr": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "wrong_attr_blob": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": false,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": true,
+    "failed_loads": 0,
+    "observed_reads": 0,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "cached_failed_fallback": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": false,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": true,
+    "failed_loads": 1,
+    "observed_reads": 1,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "config_not_weights": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": false,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": true,
+    "failed_loads": 0,
+    "observed_reads": 1,
+    "torch_paths": 1,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "tracked_replace": {
+    "rc": 2,
+    "evaluations": 0,
+    "sealed": false
+  },
+  "blob_replace": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": false,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": true,
+    "failed_loads": 0,
+    "observed_reads": 0,
+    "torch_paths": 1,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "missing_attribute_read": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": false,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": true,
+    "failed_loads": 0,
+    "observed_reads": 0,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "cached_ok": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": true,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": false,
+    "failed_loads": 0,
+    "observed_reads": 0,
+    "torch_paths": 0,
+    "unit_paths": 0,
+    "judge_rc": 0
+  },
+  "known_load": {
+    "rc": 0,
+    "evaluations": 15,
+    "sealed": true,
+    "matching_predictor": true,
+    "all_evals_used_A": true,
+    "claims_unrelated_B": false,
+    "failed_loads": 0,
+    "observed_reads": 1,
+    "torch_paths": 1,
+    "unit_paths": 0,
+    "judge_rc": 0,
+    "gate_cleanup": {
+      "empty_sidecar": {
+        "status": "IndexError",
+        "old_pass_unchanged": true
+      },
+      "missing_dft": {
+        "status": "FileNotFoundError",
+        "old_pass_unchanged": true
+      },
+      "malformed_result": {
+        "status": "JSONDecodeError",
+        "old_pass_unchanged": true
+      }
+    }
+  }
+}

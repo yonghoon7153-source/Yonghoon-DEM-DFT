@@ -1,0 +1,90 @@
+{
+  "builder": {
+    "rc": 0,
+    "tests": [
+      "142/142"
+    ]
+  },
+  "counts": {
+    "csv_identity": {
+      "counts.csv": true,
+      "counts_candidates.csv": true,
+      "counts_summary.csv": true
+    },
+    "rc": 0
+  },
+  "driver": {
+    "rc": 0,
+    "tests": [
+      "4/4",
+      "18/18",
+      "289/289"
+    ]
+  },
+  "fj_fresh_planes": {
+    "rc": 0
+  },
+  "fl_reader": {
+    "rc": 0,
+    "tests": [
+      "56/56",
+      "213/213",
+      "190/190"
+    ]
+  },
+  "fl_runner": {
+    "rc": 0,
+    "tests": [
+      "159/159"
+    ]
+  },
+  "fm_joint": {
+    "rc": 0
+  },
+  "fm_loader": {
+    "rc": 0
+  },
+  "fm_shell": {
+    "rc": 1,
+    "type": "AssertionError"
+  },
+  "fm_sweep": {
+    "rc": 0
+  },
+  "fm_sweep_111": {
+    "rc": 0
+  },
+  "loader": {
+    "rc": 0,
+    "tests": [
+      "57/57"
+    ]
+  },
+  "repin_shell": {
+    "rc": 0
+  },
+  "runner": {
+    "rc": 0,
+    "tests": [
+      "121/121"
+    ]
+  },
+  "runner_mutants": {
+    "rc": 0,
+    "tests": [
+      "24/24"
+    ]
+  },
+  "watcher": {
+    "rc": 0,
+    "tests": [
+      "119/119"
+    ]
+  },
+  "watcher_mutants": {
+    "rc": 0,
+    "tests": [
+      "25/25"
+    ]
+  }
+}

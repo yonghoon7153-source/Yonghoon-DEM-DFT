@@ -1,0 +1,32 @@
+"""Structure-only census of the 4b+4V plan, no energy or rank calculations."""
+from pathlib import Path
+import json,sys
+root,out=map(lambda p:Path(p).resolve(),sys.argv[1:])
+sys.path.insert(0,str(root/'tools/doping'))
+import li2s_screen as s
+import numpy as np
+O=s.O
+card=s._load(root/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json')
+dec=s.decisions_from_manifest(card)
+c=O.Cell(3)
+fm=O.Family(c,'4b',4)
+F=O.enumerate_family(c,'4b',4)
+row=next(r for r in card['enumeration']['roster'] if r['site']=='4b' and r['element']=='Zr')
+assert len(F['orbits'])==row['n_searched']
+blocked=[];withV=0
+# The nominal Li sublattice has six nearest Li neighbors at half the conventional cell.
+# Compare simple counting of endpoints against the actual function result on every blocked case.
+adj={j:set(map(int,np.nonzero(c.d2(c.Li[j],c.Li)==O.D2_NN)[0])) for j in range(c.n_li)}
+assert all(len(v)==6 for v in adj.values())
+second={j for j in range(c.n_li) if fm.shell_of[j]==2}
+for z in F['orbits']:
+    vac=set(z['V'])
+    first={j for j in vac if fm.shell_of[j]==1}
+    if not first:continue
+    withV+=1
+    if not any((adj[j]&second)-vac for j in first):
+        plan=s.expected_escape_hops_for_orbit(z['orbit_id'],'4b',4,dec)
+        blocked.append(dict(orbit=z['orbit_id'],N1_vac=sorted(first),allowed_count=len(plan['hops']),reported_presence=plan['has_first_shell_vacancy']))
+facts={'structure_only':True,'family':F['family'],'registered_orbits':len(F['orbits']),'has_first_shell':withV,'first_shell_but_no_exit':blocked}
+out.write_text(json.dumps(facts,indent=2)+'\n',encoding='utf8')
+print(facts)

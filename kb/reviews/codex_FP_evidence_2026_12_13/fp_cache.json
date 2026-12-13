@@ -1,0 +1,145 @@
+{
+  "ok": {
+    "rc": 0,
+    "bad_output_injected": false,
+    "missing_after_validation": 0,
+    "cfit_n": [
+      5
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 0,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ]
+  },
+  "partial": {
+    "rc": 0,
+    "bad_output_injected": true,
+    "missing_after_validation": 0,
+    "cfit_n": [
+      3
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 10,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ],
+    "fit_changed_vs_control": true,
+    "all_fits_outside_usable_interval": true
+  },
+  "rigid_force": {
+    "rc": 0,
+    "bad_output_injected": true,
+    "missing_after_validation": 0,
+    "cfit_n": [
+      5
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 0,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ],
+    "fit_changed_vs_control": false,
+    "all_fits_outside_usable_interval": false
+  },
+  "vanish": {
+    "rc": 0,
+    "bad_output_injected": false,
+    "missing_after_validation": 2,
+    "cfit_n": [
+      5
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 0,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      false,
+      false
+    ],
+    "hashes": [
+      5,
+      5
+    ],
+    "fit_changed_vs_control": false,
+    "all_fits_outside_usable_interval": false
+  },
+  "clean": {
+    "rc": 0,
+    "bad_output_injected": false,
+    "missing_after_validation": 0,
+    "cfit_n": [
+      5
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 0,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ],
+    "offgrid_relaxed": 0
+  },
+  "subgrid": {
+    "rc": 0,
+    "bad_output_injected": false,
+    "missing_after_validation": 0,
+    "cfit_n": [
+      5
+    ],
+    "cfit_flagged": 0,
+    "missing_scan": 0,
+    "ready": [
+      true,
+      true
+    ],
+    "valid_file": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ],
+    "offgrid_relaxed": 5
+  },
+  "offgrid": {
+    "refused": true
+  }
+}

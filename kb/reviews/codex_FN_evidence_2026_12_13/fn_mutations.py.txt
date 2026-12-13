@@ -1,0 +1,38 @@
+"""Repeat all Screen + NEB mutations in separate disposable files. Usage: python fn_mutations.py REPO"""
+from pathlib import Path
+import sys,shutil,tempfile,json,hashlib,os,subprocess,ast,concurrent.futures as cf,collections
+repo=Path(sys.argv[1]).resolve()
+base=Path(__file__).resolve().parent
+pins=json.loads((base/'pins.json').read_bytes())
+dst=base/'results';dst.mkdir(exist_ok=True)
+with tempfile.TemporaryDirectory() as td:
+    td=Path(td)
+    for f,h in pins['git_blob'].items():
+        p=td/f;p.parent.mkdir(parents=True,exist_ok=True)
+        b=(repo/f).read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==h
+        p.write_bytes(b)
+    sys.path.insert(0,str(td/'tools/doping'))
+    import li2s_doping_mutations as m
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',HF_HUB_OFFLINE='1',MPLCONFIGDIR=str(td/'fonts'))
+    jobs=[(k,i,p,x,kind)for k,(p,items,kind) in m.TARGETS.items() if k in ('screen','neb') for i,x in enumerate(items)]
+    jobs.sort(key=lambda x: not x[3][0].startswith(('FH ','FK ')))
+    def run(job):
+        k,i,p,(nm,old,new),kind=job
+        content=p.read_text(encoding='utf8')
+        assert content.count(old)==1
+        changed=content.replace(old,new)
+        ast.parse(changed)
+        mp=p.with_name(f'_mut_{i}_'+p.name)
+        mp.write_text(changed,encoding='utf8')
+        r=subprocess.run([sys.executable,str(mp),'--selftest'],capture_output=True,text=True,errors='replace',timeout=360,cwd=td,env=env)
+        hit,cat,summ=m.classify_red(kind,r.stdout,r.stderr,r.returncode)
+        return dict(target=k,index=i,title=nm,category=cat,rc=r.returncode,summary=summ,assertion=bool(m.first_fail(r.stdout)))
+    print(len(jobs),'mutations',flush=True)
+    rows=[]
+    with cf.ThreadPoolExecutor(max_workers=min(8,os.cpu_count() or 2))as pool:
+        for data in pool.map(run,jobs):
+            rows.append(data)
+            if len(rows)%25==0 or len(rows)==len(jobs):
+                (dst/'mutations.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+                print(len(rows),dict(collections.Counter(v['category']for v in rows)), flush=True)

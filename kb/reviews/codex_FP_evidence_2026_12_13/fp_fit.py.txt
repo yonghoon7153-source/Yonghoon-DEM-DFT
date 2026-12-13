@@ -1,0 +1,55 @@
+"""python fp_fit.py REPO OUTPUT. Synthetic model only. Compare selections under lost c-scan points."""
+from pathlib import Path
+import sys, io, json, tempfile, contextlib, runpy
+from unittest.mock import patch
+import numpy as np
+repo,dest=map(lambda x:Path(x).resolve(),sys.argv[1:])
+fm=runpy.run_path(str(repo/'kb/reviews/codex_FM_evidence_2026_12_13/fm_sweep.py.txt'))
+d= fm['d']
+load= fm['load']
+class Cal(fm['Fake']):
+    def calculate(self,atoms=None,properties=('energy',),system_changes=None):
+        super().calculate(atoms,properties,system_changes)
+        x=float(atoms.cell[2,2])-self._c
+        # The two geometries have slightly different rigid curves, with a positive-tail penalty on one.
+        if len(atoms)==self._n and x<5:
+            penalty=abs(atoms.positions[self._n//2,1]-atoms.positions[0,1])>0.5
+            self.results['energy']=(x-0.1)**2 + ((0.3 if x>0.4 else 0) if penalty else 0.005)
+            if penalty and 'forces' in properties and min(abs(x-.25),abs(x-.5))<1e-7:
+                if self._case=='partial_nan':
+                    self.results['energy']=float('nan')
+                if self._case=='partial_unconverged':
+                    self.results['forces'][0,0]=0.1
+report={}
+def work(tmp):
+    cand=Path(d.write_toy_candidates(str(tmp/'cand')))
+    cc=load(cand)
+    n=cc['n_atoms']
+    c=cc['nd_A']*2
+    for case in ['control','partial_nan','partial_unconverged']:
+        calc=Cal(case,n,c)
+        output=tmp/case
+        with contextlib.ExitStack() as stack:
+            for sym,val in [('make_calc_bound',lambda *a: (calc,dict(calc='fixture',model=case,device='cpu'))),
+                          ('_d3',lambda *a:(None,'fixture')),('_atm',lambda *a:None),
+                          ('EQ4_IMPL',lambda a:{'ok':True}),('V3_CHECK_IMPL',lambda a:{'ok':True})]:
+                stack.enter_context(patch.object(d,sym,val))
+            if case=='partial_unconverged': stack.enter_context(patch.object(d,'STEPS',2))
+            rc,h=d.sweep(str(cand),str(output),calc_kind='fixture',device='cpu',want_sha=d._sha(cand),quiet=True)
+        sealed=output/'sweep_toy.json'
+        assert h==d._sha(sealed)
+        r=load(sealed)
+        winner=r['choice']['chosen']
+        selected=next(s for s in r['states']if s['sid']==winner)
+        parent=selected['refines']
+        retained=[0]+[v['dc_A'] for v in r['cscan'] if v['sid']==parent and v['converged']]
+        report[case]=dict(rc=rc,short_step_limit=case=='partial_unconverged',winner=winner,
+                        winning_cfit_n=r['cfit'][parent]['n'],winning_cfit_flagged=r['cfit'][parent]['flag'],
+                        winning_fit_outside_usable_interval=not min(retained)<=r['cfit'][parent]['dc_A']<=max(retained),
+                        failed_scan_count=sum(not row['converged'] for row in r['cscan']),
+                        v3_chosen_winner=[a['sid']==winner for a in r['v3_inputs'].values()],
+                        ready=[a['ready'] for a in r['v3_inputs'].values()],
+                        hashes=[len(a.get('handoff_files_sha256',{})) for a in r['v3_inputs'].values()])
+with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+    work(Path(temp))
+dest.write_text(json.dumps(report,indent=2,allow_nan=False)+'\n',encoding='utf8')

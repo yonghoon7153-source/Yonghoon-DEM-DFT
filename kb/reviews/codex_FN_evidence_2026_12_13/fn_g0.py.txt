@@ -1,0 +1,95 @@
+"""FN G0 and G1 synthetic-only CLI controls. python fn_g0.py REPO OUTPUT"""
+from pathlib import Path
+import json,sys,contextlib,tempfile,io,copy
+from unittest.mock import patch
+root,dst=map(lambda x:Path(x).resolve(),sys.argv[1:])
+sys.path.insert(0,str(root/'tools/doping'))
+import li2s_screen as s
+tmpl=json.loads((root/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json').read_bytes())
+sealed=s.seal_manifest(s._filled_fixture(tmpl))
+def g0(uma=-.04,dft=-.04):
+    v=s._g0_fixture()
+    for model,diff in [('uma',uma),('dft',dft)]:
+        rows=[x for x in v['rel_energy_groups']['Zr'] if x['state']=='4b']
+        shift=-diff-rows[0][model]['value']
+        for row in rows:row[model]['value']+=shift
+        v['zr_8c_minus_4b'][model]['value']=diff
+    refresh_e2(v)
+    return v
+def refresh_e2(v):
+    for k in ['CuI','Zr8c','Zr4b']:
+        group='CuI' if k=='CuI' else 'Zr'
+        rows={r['role']:r for r in v['rel_energy_groups'][group] if k.endswith(r['state'])}
+        for model in ['uma','dft']:
+            v['E2'][k][model]=s.ok(rows['cstar'][model]['value']-rows['released'][model]['value'],'eV')
+def f(v,role):return next(x for x in v['forces'] if x['role']==role)
+def swap(v,src,dest,keep_hash=False):
+    a,b=f(v,src),f(v,dest)
+    keep={k:b[k] for k in (['label','role','geometry_hash'] if keep_hash else ['label','role'])}
+    b.update(copy.deepcopy(a));b.update(keep)
+def dg(x,**kw):return s.ok(x,'eV',**kw)
+def pair():return dict(dgap_cui=dg(-.2),dgap_zr_8c=dg(-.2,site='8c',source_sha256='a'*64),dgap_zr_4b=dg(.2,site='4b',source_sha256='b'*64))
+result={'synthetic_only':True,'cases':{}}
+with tempfile.TemporaryDirectory() as t:
+    a,b,c=[Path(t)/k for k in ['m.json','in.json','out.json']]
+    s._dump(sealed,a)
+    def run(label,v,g1=None):
+        g1=pair() if g1 is None else g1
+        payload=dict(manifest_sha256=sealed['seal']['sha256'],g0=v,g1=g1)
+        s._dump(payload,b)
+        c.unlink(missing_ok=True)
+        argv=['li2s_screen.py','readout','--manifest',str(a),'--results',str(b),'--out',str(c)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):
+            rc=s.main()
+        assert rc==0
+        r=s._load(c)
+        g=r['G0']
+        result['cases'][label]=dict(g0=g['pass'],checks={k:row['passed'] for k,row in g['criteria'].items()},
+            unique_forces=g['criteria']['2'].get('n_structures'),sign_tested=g['criteria']['3'].get('tested'),g1=r['G1']['state'])
+    run('control_opposite_gaps',g0())
+    v=g0();v['zr_8c_minus_4b']['dft']['value']=-.25;run('duplicate_stale_zr',v)
+    v=g0();del f(v,'Se_cstar')['vacancy_sites'];run('omit_empty_se',v)
+    v=g0();f(v,'E4_Zr4b')['F_dft'][0,0]+=4;run('true_bad_e4_zr4b',v)
+    swap(v,'E4_Zr8c','E4_Zr4b');run('replace_bad_e4_zr4b_with_8c_including_hash',v)
+    v=g0();swap(v,'Zr8c_cstar','Zr4b_cstar',True);run('use_8c_for_4b_force_keep_target_hash',v)
+    v=g0();swap(v,'Zr8c_cstar','Zr4b_cstar')
+    z=v['rel_energy_groups']['Zr']
+    a8,a4=[x for x in z if x['role']=='cstar']
+    for k in ['geometry_hash','uma','dft']:a4[k]=copy.deepcopy(a8[k])
+    del v['zr_8c_minus_4b'];refresh_e2(v);run('same_Cstar_twice_force_energy_linked',v)
+    v=g0();p=pair();p['dgap_zr_4b']=copy.deepcopy(p['dgap_zr_8c']);p['dgap_zr_4b']['site']='4b';run('shared_source_guard',v,p)
+    del p['dgap_zr_4b']['source_sha256'];run('drop_one_source_on_duplicate',v,p)
+    p=dict(dgap_cui=dg(-.2),dgap_zr_8c=dg(-.2),dgap_zr_4b=dg(-.2));run('untagged_same_packet_named_fields',v,p)
+    p['dgap_zr']=p.pop('dgap_zr_8c');p['dgap_zr_alt']=p.pop('dgap_zr_4b');run('untagged_same_packet_alias_fields',v,p)
+    # Use the original FK text generator to exercise the production E4 -> dgap -> CLI path.
+    src=root/'kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt'
+    env={}
+    with patch.object(sys,'argv',[src.name,str(root)]):
+        exec(compile(src.read_text(encoding='utf8').split('scf, nscf = pw(True), pw()')[0],src.name,'exec'),env)
+    pw=env['pw']
+    one=s.e4_gap_record(pw(True),pw(),sealed)
+    assert one['status']=='ok' and one.get('structure_fingerprint') and one.get('lineage_dir')
+    delta=s.dgap_record(one,dg(.7,structure_fingerprint='c'*64))
+    result['dgap_carries_structure_fingerprint']=bool(delta.get('structure_fingerprint'))
+    result['dgap_carries_lineage_dir']=bool(delta.get('lineage_dir'))
+    p=dict(dgap_cui=dg(-.2),dgap_zr_8c=delta,dgap_zr_4b=copy.deepcopy(delta))
+    run('duplicate_after_e4_dgap',v,p)
+    for k,site in [('dgap_zr_8c','8c'),('dgap_zr_4b','4b')]:p[k].update(site=site)
+    run('duplicate_after_e4_dgap_retagged',v,p)
+    for k in ['dgap_zr_8c','dgap_zr_4b']:p[k].update(structure_fingerprint=one['structure_fingerprint'])
+    run('duplicate_after_e4_dgap_meta_manually_restored',v,p)
+    v=g0();v['rel_energy_groups']['CuI'][2]['dft']['value']=.14
+    run('stale_CuI_E2',v);refresh_e2(v);run('derived_CuI_E2',v)
+    run('exact_UMA_tie_positive_DFT',g0(0,.11))
+    run('exact_UMA_tie_negative_DFT',g0(0,-.11))
+    v=g0();x=f(v,'Se_cstar');local=x['local_idx'];i=local[1];j=next(k for k,sym in enumerate(x['symbols']) if k not in local and sym=='Li')
+    assert x['symbols'][i]==x['symbols'][j]=='Li'
+    x['F_dft'][i,0]+=0.95
+    run('se_error_present',v)
+    x['F_dft'][[i,j]]=x['F_dft'][[j,i]]
+    x['positions_uma']=x['positions'].copy()
+    x['positions_dft']=x['positions'].copy();x['positions_dft'][[i,j]]=x['positions_dft'][[j,i]]
+    run('se_order_error_both_coords',v)
+    del x['positions_dft'];run('se_order_error_drop_dft_keep_common',v)
+dst.write_text(json.dumps(result,indent=2)+'\n',encoding='utf8')
+for name,c in result['cases'].items():print(name,c['g0'],c['g1'],c['unique_forces'],[k for k,v in c['checks'].items() if v is not True])

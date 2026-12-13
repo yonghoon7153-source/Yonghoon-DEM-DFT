@@ -1,0 +1,126 @@
+"""Portable FP diagnostics, no model loads, no executables. python fp_v3b.py REPO OUTPUT
+Two groups: unchanged input pins (except deliberately malformed sums),
+and inconsistencies already present at issue in synthetic parent metadata.
+"""
+from pathlib import Path
+import ast, hashlib, sys, tempfile, json, os, contextlib, builtins, io, shutil
+from copy import deepcopy
+from unittest.mock import patch
+import numpy as np
+sys.dont_write_bytecode=True
+repo,out=map(lambda p:Path(p).resolve(),sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as T
+import gb_rigid_separation as G
+tags=[f'{i:02}_v3b_{i}' for i in range(1,4)]
+f=repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_coupling.py.txt'
+nodes=[z for z in ast.parse(f.read_text(encoding='utf8')).body if isinstance(z,ast.FunctionDef) and z.name in ['write','digest','synthetic_seal','seal','transcript']]
+assert len(nodes)==5
+exec(compile(ast.Module(body=nodes,type_ignores=[]),f.name,'exec'))
+res=dict(synthetic=True,fixture_sha256=digest(f))
+def ev(fun,*a,**kw):
+    try:
+        r=fun(*a,**kw)
+        return ('pass' if r['V3b_pass'] else 'fail') if isinstance(r,dict) and 'V3b_pass' in r else 'accepted'
+    except Exception as e:return type(e).__name__
+@contextlib.contextmanager
+def alter(f,b):
+    old=f.read_bytes() if f.is_file() else None
+    if b is None:f.unlink()
+    else:f.write_bytes(b.encode('utf8') if isinstance(b,str) else b)
+    try:yield
+    finally:
+        if old is None:f.unlink(missing_ok=True)
+        else:f.write_bytes(old)
+def run(root):
+    path,obj=synthetic_seal(root/'sweep')
+    obj['v3b_terms']=T.v3b_set(obj['choice']['ranked'],{s['sid']:s for s in obj['states']},obj['settings']['area_A2'])[1]
+    parent=res['parent']={}
+    bad=deepcopy(obj); bad['v3b_terms']['per_term'][0]['sigma_bar_rel_J_m2']=1.
+    parent['wrong_term_metric']=ev(T.v3b_states,str(path),seal(path,bad))
+    bad=deepcopy(obj); bad['settings']['area_A2']=0
+    parent['zero_area']=ev(T.v3b_states,str(path),seal(path,bad))
+    # Set two values that are resolved with the declared area, tied in the actual cell.
+    bad=deepcopy(obj); bad['states'][1]['E_eV']=bad['states'][0]['E_eV']+0.005
+    parent['tied_actual_area']=ev(T.v3b_prepare,str(path),seal(path,bad),str(root/'tie_real'))
+    bad['settings']['area_A2']=9.
+    bad['v3b_terms']=T.v3b_set(bad['choice']['ranked'],{s['sid']:s for s in bad['states']},bad['settings']['area_A2'])[1]
+    parent['tied_wrong_area']=ev(T.v3b_prepare,str(path),seal(path,bad),str(root/'tie_wrong'))
+    h=seal(path,obj)
+    pb=root/'probe'
+    tx=T.v3b_prepare(str(path),h,str(pb))
+    xx={tag:(pb/(tag+'.in')).read_text(encoding='utf8')for tag in tags}
+    txt=''.join(f'STEP={t} NGPU=1 EST_GB=15.30 TOTAL_GB=15.30 SMI_MAX_MIB=1234 ITER=1 R0_GB=17 LIMIT_GB=23 RESULT=통과 END=스스로끝 WALL_S=1 SYM=OK\n' for t in tags)+'NGPU=1 PER_CARD_GB=17 BASIS=fixture\n'
+    write(pb/'r0_probe.txt',txt)
+    write(pb/'done.txt','RC=0 WALL_S=1\n')
+    def probe():return ev(T.v3b_r0,1,xx,str(pb))
+    rr=res['r0']={'control':probe()}
+    with alter(pb/'r0_probe.txt',txt.replace('ITER=1','ITER=0',1)):rr['zero_iteration']=probe()
+    with alter(pb/(tags[0]+'.in'),None):rr['probe_input_missing']=probe()
+    new=xx[tags[0]].replace('ecutwfc','XINVALID',1)
+    assert new!=xx[tags[0]]
+    with alter(pb/(tags[0]+'.in'),new):rr['probe_input_changed']=probe()
+    with alter(pb/'done.txt','RC=7 WALL_S=1\n'),alter(pb/'STOPPED.txt','stopped'):rr['probe_failed']=probe()
+    folder=root/'job'
+    T.v3b_prepare(str(path),h,str(folder),r0_from=str(pb))
+    write(folder/'done.txt','RC=0 WALL_S=1\n')
+    for i,t in enumerate(tags):
+        write(folder/(t+'.out'),transcript(folder/(t+'.in'),-20+i,high=True))
+        G._stamp_test_receipt(str(folder),t)
+    sums=folder/'SHA256SUMS'
+    ps=digest(sums)
+    def judge(p=None):
+        return ev(T.v3b_judge,str(folder),str(p) if p else None,False,True,h,ps)
+    one=folder/(tags[0]+'.out')
+    body=one.read_text(encoding='utf8')
+    s=res['output_pinned_sweep_and_sums']={'control':judge()}
+    marker='     Self-consistent Calculation'
+    for key,ins in [
+        ('wrong_tag','     Reading input from unrelated.in'),
+        ('ionic_positions','ATOMIC_POSITIONS (angstrom)\nLi 2.900000 1.800000 3.600000'),
+        ('ionic_positions_indented','  ATOMIC_POSITIONS (angstrom)\nLi 2.900000 1.800000 3.600000'),
+        ('second_total','!    total energy              = -12.3000 Ry'),
+        ('second_total_indented','  !    total energy              = -12.3000 Ry'),
+        ('nonfinite_total','!    total energy              = NaN Ry'),
+        ('two_scf_markers','     Self-consistent Calculation\n     iteration #  1')]:
+        v=body.replace(marker,ins+'\n'+marker)
+        assert v!=body
+        with alter(one,v):
+            s[key+'_old']=judge()
+            G._stamp_test_receipt(str(folder),tags[0])
+            s[key+'_at_stamp']=judge()
+        G._stamp_test_receipt(str(folder),tags[0])
+    with alter(folder/'r0_gate.txt','NGPU=4 PER_CARD_GB=none LIMIT_GB=23 RESULT=못읽음 BASIS=fixture\n'):
+        s['r0_gate_mismatches_approved_count']=judge()
+    # The chosen SCF fails on its own. With an older energy and moved block
+    # from another step, a two-space indent hides the genuine final energy.
+    last=body.replace('-20.00000000','-1.00000000')
+    assert body!=last
+    for case,edited in [('last_only',last),('both_totals',body.replace('   JOB DONE.',
+                    'ATOMIC_POSITIONS (angstrom)\nLi 2.900000 1.800000 3.600000\n     Self-consistent Calculation\n     iteration #  1\n!    total energy              = -1.00000000 Ry\n     convergence has been achieved in  12 iterations\n   JOB DONE.'))]:
+        with alter(one,edited):
+            G._stamp_test_receipt(str(folder),tags[0])
+            s[case+'_at_stamp']=judge()
+        if case=='both_totals':
+            with alter(one,edited.replace('\n!    total energy              = -1.', '\n  !    total energy              = -1.')):
+                s['last_indented_old']=judge()
+                G._stamp_test_receipt(str(folder),tags[0])
+                s['last_indented_at_stamp']=judge()
+        G._stamp_test_receipt(str(folder),tags[0])
+    assert s['control']=='pass' and s['second_total_at_stamp']=='CannotJudge'
+    j=root/'verdict.json'
+    stale=res['stale']={}
+    for key,f,b in [('missing_sums',sums,None),('zero_sums',sums,b''),('cut_sums',sums,sums.read_bytes()[:25]),('malformed_done',folder/'done.txt',b'RC=0 WALL_S=1\n\xff')]:
+        assert judge(j)=='pass'
+        with alter(f,b):
+            stale[key]={'result':judge(j),'old_pass_present':j.is_file() and json.loads(j.read_text(encoding='utf8'))['V3b_pass'] is True}
+    assert judge()=='pass'
+# POSIX text mode avoids CRLF effects in the pinned Linux writer's sha256 comparisons.
+plain=builtins.open
+def lf(p,mode='r',*args,**kw):
+    if 'b' not in mode and 'w' in mode:kw.setdefault('newline','\n')
+    return plain(p,mode,*args,**kw)
+with tempfile.TemporaryDirectory() as d,patch('builtins.open',lf if os.name=='nt' else plain):
+    run(Path(d))
+out.write_text(json.dumps(res,indent=2)+'\n',encoding='utf8',newline='\n')
+print(json.dumps(res))

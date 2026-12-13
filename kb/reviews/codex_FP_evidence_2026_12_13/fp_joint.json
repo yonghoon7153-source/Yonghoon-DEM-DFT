@@ -1,0 +1,45 @@
+{
+  "synthetic_only": true,
+  "fj_helper_sha256": "ccd655b7128e253d76b3e1fdbfcfa5e83076e6e029c821d7444d19cb1f0f2f6a",
+  "canonical_runtime": "de3a046e8955264404b1c1056a46b08d1850a88d0e175f512962f7b2d0559b53",
+  "mock_runner": {
+    "fixture_note": "Only the two Python dictionaries for UPF digest pins use coherent local stand-ins here; the shell runner and its runtime are original and unchanged. All canonical_pins checks are separate and unpatched.",
+    "probe_rc": 0,
+    "control": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "input_pin_match": true,
+      "judge": "pass"
+    },
+    "last_only": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "input_pin_match": true,
+      "judge": "fail"
+    },
+    "visible_pair": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "input_pin_match": true,
+      "judge": "CannotJudge"
+    },
+    "indented_pair": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "input_pin_match": true,
+      "judge": "pass"
+    },
+    "single_moved": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "input_pin_match": true,
+      "judge": "pass"
+    },
+    "pp_swap_at_last_start": {
+      "runner_rc": 0,
+      "receipts": 3,
+      "mock_saw_wrong_sha": true,
+      "judge": "pass"
+    }
+  }
+}

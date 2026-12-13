@@ -1,0 +1,91 @@
+"""FO extra probes. Python with POSIX file semantics. Pass the snapshot and output_json."""
+import builtins,os,sys,shutil,json,subprocess,tempfile,re
+from pathlib import Path
+from unittest.mock import patch
+base=Path(__file__).resolve().parent
+repo,dest=(Path(i).resolve() for i in sys.argv[1:])
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(n)for n in ['pw.x','sbatch','squeue'])
+os.environ.pop("GB_RELAX_LEDGER",None)
+report={}
+with tempfile.TemporaryDirectory() as td:
+    wd=Path(td);src=wd/'snapshot'
+    pins=json.loads((base/'pinned_files.json').read_bytes())
+    for f in pins['git_blob']:
+        p=src/f;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(repo/f,p)
+    for p in ('db/inputs/dem_req03_gb_relax_2026_12_08','db/inputs/dem_req03_gb_sep_2026_12_07','db/inputs/li2s_neb_cellconv_2026_10_09','db/raw/dem_req03_gb_sep_010_398866','db/raw/dem_req03_gb_sep_010_398866_read_2026_12_08'):
+        shutil.copytree(repo/p,src/p,dirs_exist_ok=True)
+    fl=src/'kb/reviews/codex_FL_evidence_2026_12_13/fl_reader_followup.py.txt'
+    orig=fl.read_text()
+    report['retry']={}
+    for tag,body in [('broken','{'),('empty_object','{}'),('no_reruns','{"stress":{}}'),('wrong_type','{"reruns":null,"stress":{}}')]:
+        assert orig.count('with replaced(recfile,"{")')==1
+        s=wd/'ledger.py'
+        s.write_text(orig.replace('with replaced(recfile,"{")','with replaced(recfile,'+repr(body)+')'))
+        cp=subprocess.run([sys.executable,s,src,wd/'res.json'],cwd=src,capture_output=True)
+        assert cp.returncode==0,cp.stderr[-220:]
+        f=json.loads((wd/'res.json').read_bytes())
+        report['retry'][tag]={'first_with_intact_ledger_refused':not f['second_intake_copy_of_same_parent_can_issue_second_retry'],'second_issued':f['second_after_shared_ledger_damage']}
+    # Keep the role, input and all output hashes correct. Contradict only the ground-truth
+    # declarations that are not digested by the local runner's receipts.
+    test=(base/'fo_legacy.py').read_text()
+    marker='    cli("approved_010_legacy",d,sx,lp)'
+    ext=r'''
+    sp=sx/(stress+'.out')
+    sr=sx/(stress+'.receipt')
+    with save(sp,sr):
+        original=sp.read_text()
+        changed=[(e,list(p))for e,p in g._input_rows((sx/(stress+'.in')).read_text())]
+        changed[0][1][0]+=1.25
+        coords='ATOMIC_POSITIONS (angstrom)\n'+''.join(f"{e} {x:.10f} {y:.10f} {z:.10f}\n" for e,(x,y,z) in changed)
+        marker='     convergence has been achieved'
+        assert original.count(marker)==1
+        for indent,tag in [('', 'motion_visible'),('  ', 'motion_indented')]:
+            put(sp,original.replace(marker,indent+coords+'\n'+marker))
+            cli(tag+'_stale_receipt',d,sx,lp)
+            g._stamp_test_receipt(str(sx),stress)
+            cli(tag+'_fresh_receipt',d,sx,lp)
+    with save(sx/'SHA256SUMS',sx/'manifest.json'):
+        p=sx/'manifest.json'
+        a=readj(p)
+        p0=sx/'SHA256SUMS'
+        a['metadata_test']='altered without reseal'
+        writej(p,a)
+        cli('changed_stress_manifest',d,sx,lp)
+        put(p0,p0.read_text().splitlines()[0]+'\n')
+        cli('changed_stress_manifest_truncated_sums',d,sx,lp)
+    for nm,upd in [('missing_json',None),('missing_manifest',None),('zero_bytes',None),('bad_manifest_type',None)]:
+        cli("control_before_"+nm,d,sx,lp)
+        with save(mp):
+            if nm=='missing_json':
+                with save(sx/'manifest.json'):
+                    (sx/'manifest.json').unlink()
+                    cli(nm,d,sx,lp)
+                continue
+            if nm=='missing_manifest':mp.unlink()
+            elif nm=='zero_bytes':put(mp,'')
+            else:put(mp,'{}')
+            cli(nm,d,sx,lp)
+    proof()
+    for nm,rtext in [('gate_wrong_gpu',gate.replace('NGPU=3','NGPU=1')),('gate_refused',gate.replace('RESULT=통과','RESULT=넘음')),('gate_missing',None)]:
+        with save(d/g.R0_GATE_FILE):
+            if rtext is None:(d/g.R0_GATE_FILE).unlink()
+            else:put(d/g.R0_GATE_FILE,rtext)
+            cli(nm,d,sx,lp)
+'''
+    test=test[:test.index(marker)]+marker+'\n'+ext+'\nout.write_text(json.dumps(report))\n'
+    s=wd/'artifacts.py';s.write_text(test)
+    cp=subprocess.run([sys.executable,s,src,wd/'main.json'],cwd=src,capture_output=True)
+    if cp.returncode: print(cp.stderr[-240:])
+    assert cp.returncode==0
+    report['intake']=json.loads((wd/'main.json').read_bytes())['runs']
+    sys.path.insert(0,str(src/'tools/wad'))
+    import gb_relax_mutations as m
+    nm,old,new=next(row for row in m.HAND['py'] if row[0].startswith('FL P0-1 legacy_proof: PSEUDO'))
+    py=src/m.FILES['py']
+    assert py.read_text().count(old)==1
+    py.write_text(py.read_text().replace(old,new))
+    r=subprocess.run([sys.executable,py,'--selftest'],cwd=src,capture_output=True,text=True)
+    report['mutant_pp']={'name':nm,'rc':r.returncode,'has_traceback':'Traceback' in r.stderr,'last_exception_type':r.stderr.strip().splitlines()[-1].split(':')[0][:32] if r.stderr.strip() else None,'fail_lines':sum(('✗'in v) for v in r.stdout.splitlines())}
+dest.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+print(report['retry'],[(n,v['rc'],v['yes_rows']) for n,v in report['intake'].items()],report['mutant_pp'])

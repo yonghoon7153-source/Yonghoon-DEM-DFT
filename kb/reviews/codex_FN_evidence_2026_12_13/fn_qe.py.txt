@@ -1,0 +1,116 @@
+"""FN, offline. python fn_qe.py REPO OUT_JSON. Synthetic parser controls, no solver."""
+from pathlib import Path
+from unittest.mock import patch
+import json,sys,itertools,numpy as np, tempfile
+repo,dst=map(lambda p:Path(p).resolve(),sys.argv[1:])
+src=repo/'kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt'
+with patch.object(sys,'argv',['fk_qe_probe.py',str(repo)]):
+    exec(compile(src.read_text('utf8').split('scf, nscf = pw(True), pw()')[0],src.name,'exec'))
+m=S.seal_manifest(S._filled_fixture(json.loads((repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json').read_bytes())))
+facts={'synthetic_only':True}
+def rec(label,sc,ns,**kw):
+    r=S.e4_gap_record(sc,ns,m,**kw)
+    facts[label]=r['status']
+    if r['status']=='failed': print(label,r['reason'][:110])
+rec('normal',pw(True),pw())
+rec('nan_scf',pw(True,state='nan'),pw())
+rec('nan_nscf',pw(True),pw(state='nan'))
+rec('inf_nscf',pw(True),pw(state='nan').replace('nan','inf'))
+rec('wrong_degauss',pw(True,width=.02),pw())
+rec('wrong_grid',pw(True),pw(pts=mesh(3)))
+rec('different_cwd',pw(True),pw(),scf_cwd='/a',nscf_cwd='/b')
+rec('absolute_relative',pw(True,folder='./sample/si.save'),pw(folder='/sample/si.save'))
+rec('absolute_relative_resolved',pw(True,folder='./sample/si.save'),pw(folder='/a/sample/si.save'),scf_cwd='/a',nscf_cwd='/b')
+rec('paths_with_spaces_equal',pw(True,folder='/sample/shared path/a.save'),pw(folder='/sample/shared path/a.save'))
+rec('paths_with_spaces_different',pw(True,folder='/sample/shared path/a.save'),pw(folder='/sample/shared path/b.save'))
+rec('crossing_scf',pw(True,state='cross'),pw())
+rec('wrong_cryst_table',pw(True),pw(mismatched=True))
+for label, absent in [('null_manifest_wrong_grid',None),('unsealed_manifest_wrong_grid',S.manifest_template())]:
+    try:
+        facts[label]=S.e4_gap_record(pw(True),pw(pts=mesh(3)),absent)['status']
+    except S.ReadoutRefused:
+        facts[label]='refused'
+for n in ['1.25','NaN','Inf','-Inf','1e999']:
+    with tempfile.TemporaryDirectory() as td:
+        f=Path(td)/'test.out'
+        f.write_text('Program PWSCF v.7.4.1\nbfgs converged\nBegin final coordinates\n'
+                'ATOMIC_POSITIONS (angstrom)\nSi 0.00 0.00 0.00\nSi '+n+' 1.25 1.25\n'
+                'End final coordinates\nJOB DONE.\n', encoding='ascii')
+        try: NEB.relaxed_rows(str(f),['Si','Si'])
+        except ValueError: facts['coord_'+n]='failed'
+        else:facts['coord_'+n]='ok'
+# Geometry-only test. Band and electron fields use the FK mock data, not actual DFT.
+# Independent point group: enumerate signed Cartesian permutations in this FCC lattice,
+# keep exact species-preserving ones with the only Se as origin. Maps the reciprocal
+# integer grid using k' = A R A^-1 k in columns, plus time reversal.
+O=S.O
+at,_=O.build_atoms(O.Family(O.Cell(3),'4a',0),(),(),1.,'Se')
+A=np.array(at.cell)/np.linalg.norm(at.cell[0])
+xyz=at.positions/np.linalg.norm(at.cell[0])
+xyz-=xyz[0].copy()
+symbols=at.get_chemical_symbols()
+assert symbols[0]=='Se' and symbols.count('Se')==1 and len(symbols)==81
+def exact_ops(points):
+    inv=np.linalg.inv(A)
+    def sig(y):
+        return sorted((s,tuple(k)) for s,k in zip(symbols,np.rint((y@inv)*1e6).astype(int)%1000000))
+    ident=sig(points)
+    ops=[]
+    for p in itertools.permutations(range(3)):
+        for sign in itertools.product([-1,1],repeat=3):
+            R=np.eye(3)[list(p)]@np.diag(sign)
+            if sig(points@R.T)==ident:ops.append(np.rint(A@R@inv).astype(int))
+    return ops
+def count_matches_printed(points):
+    # Validate the same count directly on the rounded printed positions.
+    # The fractional tolerance is much larger than the seven-decimal error.
+    coords=np.round(points,7)
+    inv=np.linalg.inv(np.round(A,7))
+    ok=0
+    for p in itertools.permutations(range(3)):
+        for sign in itertools.product([-1,1],repeat=3):
+            R=np.eye(3)[list(p)]@np.diag(sign)
+            for specie in set(symbols):
+                atoms=coords[np.array(symbols)==specie]
+                d=(atoms@R.T)[:,None,:]-atoms[None,:,:]
+                d=d@inv
+                pairs=(np.abs(d-np.rint(d)).max(axis=2)<1e-5)
+                if not ((pairs.sum(axis=0)==1).all() and (pairs.sum(axis=1)==1).all()):break
+            else:ok+=1
+    return ok
+def redmesh(ops):
+    rows=[];seen=set()
+    for p in itertools.product(range(4),repeat=3):
+        if p in seen:continue
+        orb={tuple((s*(r@p))%4) for r in ops for s in (-1,1)}
+        assert not (seen & orb)
+        seen.update(orb)
+        rows.append((tuple((x if 2*x<=4 else x-4)/4 for x in p),len(orb)))
+    assert len(seen)==64
+    return rows
+def txt(points,scf,ns):
+    t=pw(scf,pts=mesh(3) if scf else ns)
+    t=t.replace('number of atoms/cell = 2','number of atoms/cell = 81')
+    head=t.split('site n.')[0]
+    sites='site n.     atom                  positions (alat units)\n'+''.join(
+         f'    {j:6}        {s:6} tau({j:4d}) = ('+''.join(f'{x:12.7f}' for x in v)+'  )\n'
+         for j,(s,v) in enumerate(zip(symbols,points),1))
+    return head+sites+'\n     number of k points='+t.split('     number of k points=')[1]
+exact=exact_ops(xyz); cubic=redmesh(exact)
+assert len(exact)==48
+for label,delta in [('ideal',0.),('slight',0.00045),('larger',0.004)]:
+    z=xyz.copy()
+    i=next(j for j,(s,v) in enumerate(zip(symbols,z)) if s=='Li' and np.ptp(v)<1e-7)
+    z[i,2]+=delta
+    ops=exact_ops(z);reduced=redmesh(ops)
+    assert len(ops)==count_matches_printed(z)
+    sc=txt(z,True,None)
+    line=S._extract_pwscf_lineage(sc)
+    ng=len(S._crystal_point_group(line['axes'],line['tau']))
+    facts[label+'_group']={'exact':len(ops),'inferred':ng,'actual_representatives':len(reduced),'cubic_representatives':len(cubic),'exact_rechecked_on_printed_sites':True}
+    rec(label+'_actual',sc,txt(z,False,reduced))
+    rec(label+'_cubic',sc,txt(z,False,cubic))
+    rec(label+'_time_reversal',sc,txt(z,False,mesh(4)))
+    rec(label+'_full64',sc,txt(z,False,[(tuple(x/4 for x in p),1) for p in itertools.product([0,1,2,-1],repeat=3)]))
+dst.write_text(json.dumps(facts,indent=2)+'\n',encoding='utf8')
+print(facts)

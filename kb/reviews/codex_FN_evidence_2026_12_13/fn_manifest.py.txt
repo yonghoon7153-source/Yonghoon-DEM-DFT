@@ -1,0 +1,75 @@
+"""FN CLI, synthetic templates only. python fn_manifest.py REPO OUTPUT"""
+from pathlib import Path
+import json,sys,copy,tempfile,contextlib,io
+from unittest.mock import patch
+root,out=[Path(x).resolve()for x in sys.argv[1:]]
+sys.path.insert(0,str(root/'tools/doping'))
+import li2s_screen as s
+original=s._load(root/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json')
+m=s._filled_fixture(original)
+def cli(*args):
+    with patch.object(sys,'argv',['li2s_screen.py',*map(str,args)]),contextlib.redirect_stdout(io.StringIO()):
+        return s.main()
+def verified(obj):
+    try:return bool(s.verify_sealed(obj))
+    except s.ReadoutRefused:return False
+def replace_at(obj,k,v):
+    sec,_,last=k.rpartition('.')
+    cur=s._get(obj,sec) if sec else obj
+    cur[last]=v
+tests={'synthetic':True,'start_empty':len(s.manifest_missing(original)),'cases':{},'fixed_direct':{}}
+with tempfile.TemporaryDirectory()as d:
+    mf,change,raw=[Path(d)/k for k in ('m.json','patch.json','snapshot.json')]
+    def finish(name,setrc):
+        c=cli('manifest-check','--manifest',mf)
+        r=cli('manifest-seal','--manifest',mf)
+        result=s._load(mf)
+        tests['cases'][name]=dict(set_rc=setrc,check_rc=c,seal_rc=r,verified=verified(result))
+    def test(name,patch):
+        s._dump(m,mf);s._dump(patch,change)
+        rc=cli('manifest-set','--manifest',mf,'--json',change)
+        finish(name,rc)
+    test('canonical',{})
+    test('wrong_positive_a',{'host.uma.a_conv_A':1.2*m['host']['uma']['a_conv_A']})
+    test('zero_a',{'host.uma.a_conv_A':0})
+    test('blank_checkpoint_sha',{'software.uma_checkpoint.sha256':' '})
+    test('truncated_uma_digest',{'software.uma_checkpoint.sha256':'1'*16})
+    test('Li_sha_0',{'pseudopotentials.files.Li.sha256':0})
+    test('Li_bad_sha_string',{'pseudopotentials.files.Li.sha256':'1'*64})
+    test('Zr_uses_Li',{'pseudopotentials.files.Zr.file':s.PP_EXPECTED['Li'][0],'pseudopotentials.files.Zr.sha256':s.PP_EXPECTED['Li'][1]})
+    test('B0_zero',{'uma_li2s_B0.B0_GPa':0})
+    test('V0_negative',{'uma_li2s_B0.V0_A3':-1.})
+    test('B0_bool',{'uma_li2s_B0.B0_GPa':True})
+    test('B0_inconsistent',{'uma_li2s_B0.B0_GPa':m['uma_li2s_B0']['B0_GPa']*1.5})
+    test('no_mp_entries',{'mp_snapshot.entries':False})
+    test('no_mp_selected',{'mp_snapshot.entries':{k:{'all':['mp-1'],'selected':[]}for k in m['mp_snapshot']['chemsys']}})
+    s._dump(m,mf)
+    snap={'date':'2026-12-13','mp_database_version':'fixture','window_eV_per_atom':.1,'missing':[],
+          'chemsys':{k:{'docs':[{'material_id':'mp-1'}],'selected':[{'material_id':'mp-2'}]}for k in m['mp_snapshot']['chemsys']}}
+    s._dump(snap,raw)
+    finish('mp_fill_selected_not_in_docs',cli('mp-fill','--manifest',mf,'--shell-manifest',raw))
+    for k,v in [('qe.e4_nscf_k',[2,2,2]),('qe.degauss_Ry',.02),('enumeration.roster',[r for r in m['enumeration']['roster'] if (r['element'],r['site'])!=('Al','4b')]),('thresholds',{}),('uma_relax.fmax_eV_A',1.0),('ranking_rule.K',3),('g0_selection.n_reverse',7),('host.dft.a_conv_A',0),('pseudopotentials.files.Li.expected_sha256','8'*64)]:
+        x=copy.deepcopy(m);replace_at(x,k,v)
+        s._dump(x,mf)
+        rc=cli('manifest-seal','--manifest',mf)
+        x['seal']={'sha256':s.manifest_hash(x)}
+        tests['fixed_direct'][k]=dict(seal_rc=rc,verify_recomputed=verified(x))
+    x=s.seal_manifest(m)
+    x['software']['qe']='changed_after_seal'
+    s._dump(x,mf)
+    tests['tamper_after_seal']=dict(check_rc=cli('manifest-check','--manifest',mf),verified=verified(x))
+    # In-process API only, outside the CLI. Mutate a new template before initializing plan cache.
+    s._FIXED_PLAN_CACHE=None
+    q=s.manifest_template()
+    assert q['qe'] is s.QE
+    before=s.QE['e4_nscf_k']
+    try:
+        q['qe']['e4_nscf_k']=[2,2,2]
+        x=s._filled_fixture(q)
+        tests['in_process_alias_prior_to_cache']=verified(s.seal_manifest(x))
+    except s.ReadoutRefused:tests['in_process_alias_prior_to_cache']=False
+    finally:s.QE['e4_nscf_k']=before;s._FIXED_PLAN_CACHE=None
+assert tests['cases']['canonical']['verified']
+assert all(r['seal_rc']==2 and not r['verify_recomputed']for r in tests['fixed_direct'].values())
+out.write_text(json.dumps(tests,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+print([k for k,v in tests['cases'].items() if v['verified']],tests['tamper_after_seal'],tests['in_process_alias_prior_to_cache'])

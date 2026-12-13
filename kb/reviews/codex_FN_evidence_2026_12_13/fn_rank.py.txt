@@ -1,0 +1,140 @@
+"""FN synthetic rank controls, no production jobs. Usage: python fn_rank.py REPO OUTPUT"""
+import copy,contextlib,io,json,tempfile,sys
+from pathlib import Path
+from unittest.mock import patch
+root=Path(sys.argv[1]).resolve()
+dest=Path(sys.argv[2]).resolve()
+src=root/'kb/reviews/codex_FH_evidence_2026_12_11/fh_g1_probes.py.txt'
+exec(compile(src.read_text('utf8').split('def run_case(')[0],src.name,'exec'))
+def new_entry(name,group,pairs):
+    states={}
+    for site,kv in pairs:
+        fam=s.O.Family(s._cell(3),'8c' if site=='8c+4a' else site,kv,anion=(site=='8c+4a'))
+        v=fam.grammar_sites() if fam.burnside()>s.O.N_CAP else fam.v_cand
+        v=tuple(sorted(sorted(v,key=lambda i:(int(fam.shell_of[i]),i))[:kv]))
+        oid=fam.orbit_id((13,) if fam.k_x else (),v)
+        hv=s.expected_escape_hops_for_orbit(oid,site,kv,dec) if kv else {'hop_ids':[],'has_first_shell_vacancy':False}
+        states[site]={'k_V':kv,'orbit_cstar':oid,'escape_present':hv['has_first_shell_vacancy'],
+             'E1_corr':s.ok(.1 if site!='4b' else .25,'eV/cluster'),'stress_GPa':[0]*6,
+             'E2':gap(-.1) if kv else s.undefined('control','eV'),
+             'E3_escape_min':gap(.15 if name=='Mg' else .8) if hv['hop_ids'] else s.undefined('none','eV'),
+             'E3_far_KRA':gap(.15) if kv else s.undefined('control','eV')}
+        if hv['hop_ids']:states[site]['escape_hop_ids']=hv['hop_ids']
+    return {'element':name,'group':group,'states':states}
+data={'manifest_sha256':sealed['seal']['sha256'],'g0':g0_input(-.04),
+      'g1':{'dgap_zr_8c':gap(-.1,'8c'),'dgap_zr_4b':gap(-.1,'4b'),'dgap_cui':gap(-.1)},
+      'g4':{'small':copy.deepcopy(g4_packet),'big':copy.deepcopy(g4_packet)},
+      'ranking':{'se_E1_corr':s.ok(.1,'eV/cluster'),'entries':[new_entry(*e) for e in s.ROSTER]}}
+def state(d,el='Mg',k='8c'):
+    return next(x for x in d['ranking']['entries'] if x['element']==el)['states'][k]
+evidence={'synthetic_only':True,'full_roster_count':len(data['ranking']['entries']),'cli':{},'scope':{}}
+with tempfile.TemporaryDirectory() as td:
+    t=Path(td)
+    s._dump(sealed,t/'m')
+    def cli(k,d):
+        p=t/k
+        s._dump(d,t/'r')
+        with patch.object(sys,'argv',['li2s_screen.py','readout','--manifest',str(t/'m'),'--results',str(t/'r'),'--out',str(p)]),contextlib.redirect_stdout(io.StringIO()):
+            rc=s.main()
+        z=s._load(p)
+        assert rc==0 and z['G0']['pass'] and z['G1']['state']=='pass'
+        r=z['ranking']
+        obs=dict(stage2_count=len(r['stage2']),mg_selected='Mg' in r['stage2'],mg_held=any(x['element']=='Mg' for x in r['held']),
+                 G2_active=r.get('g2_mode')=='active',se_reference_tiers=[x['G2_tier'] for x in r['references'] if x['element']=='Se'],
+                 redo_at_444=z['G4']['redo_at_444'])
+        obs['si_selected']='Si' in r['stage2']
+        obs['si_chosen_4b']=any(x['element']=='Si' and x['state']=='4b' for x in r['ranked'])
+        evidence['cli'][k]=obs
+        return obs
+    def fresh():return copy.deepcopy(data)
+    assert cli('complete',data)['mg_selected']
+    d=fresh()
+    oid='4b+4V|n3|X-|V00.28.30.36'
+    fam,x,v=s.parse_and_verify_orbit_id(oid,'4b',4)
+    first=[int(i) for i in v if fam.shell_of[i]==1]
+    second=[int(i) for i in s.O._li_nbrs(fam.cell,first[0]) if fam.shell_of[i]==2]
+    assert len(first)==1 and len(second)==3 and all(i in v for i in second)
+    plan=s.expected_escape_hops_for_orbit(oid,'4b',4,dec)
+    assert not plan['hop_ids']
+    evidence['blocked_exit']={'orbit':oid,'first_shell_vacancies':first,'all_second_shell_targets_vacant':sorted(second),
+                             'returned_first_shell_flag':plan['has_first_shell_vacancy'],'allowed_hops':len(plan['hop_ids']),
+                             'registered_orbit':oid in s.expected_orbits_for_family('4b',4)}
+    si=state(d,'Si','4b')
+    s3=s.e3_summary([],{'KRA':gap(.15),'asym_eV':0.0},plan['has_first_shell_vacancy'],dec,
+                    cstar_orbit=oid,site='4b',k_v=4)
+    si.update(orbit_cstar=oid,E1_corr=s.ok(-.05,'eV/cluster'),escape_hop_ids=[],escape_present=plan['has_first_shell_vacancy'],**s3)
+    cli('blocked_exit_as_no_vacancy',d)
+    si['escape_present']=True
+    cli('blocked_exit_actual_presence',d)
+    d=fresh();state(d)['escape_hop_ids']=[]
+    assert not cli('missing_plan_id',d)['stage2_count']
+    d=fresh();mg=state(d)
+    prof=[dict(hop_id=i,escape=gap(.15)) for i in mg['escape_hop_ids']]
+    far={'KRA':mg['E3_far_KRA'],'asym_eV':0.0}
+    mg['escape_profiles']=copy.deepcopy(prof)
+    assert cli('consistent_profiles',d)['mg_selected']
+    mg['escape_profiles'][0]['escape']=s.failed('lost endpoint','eV')
+    def summary():
+        return s.e3_summary(mg['escape_profiles'],far,True,dec,cstar_orbit=mg['orbit_cstar'],site='8c',k_v=1)['E3_escape_min']
+    evidence['direct_e3_failed_profile']=summary()['status']
+    cli('failed_profile_stale_min',d)
+    mg['E3_escape_min']=summary()
+    assert cli('failed_profile_recomputed_min',d)['mg_held']
+    mg['E3_escape_min']=gap(.15)
+    mg['escape_profiles']=[]
+    evidence['direct_e3_empty_profiles']=summary()['status']
+    cli('empty_profiles_with_plan_ids',d)
+    del mg['escape_hop_ids']
+    assert not cli('empty_profiles_without_plan_ids',d)['stage2_count']
+    d=fresh();mg=state(d)
+    mg['escape_profiles']=[dict(hop_id=i,escape=gap(1.5)) for i in mg['escape_hop_ids']]
+    del mg['escape_hop_ids']
+    cli('profiles_only_stale_min',d)
+    mg['E3_escape_min']=summary()
+    cli('profiles_only_fresh_min',d)
+    d=fresh();mg=state(d)
+    mg['searched_orbits']=[mg['orbit_cstar']]
+    assert not cli('incomplete_search',d)['stage2_count']
+    del mg['searched_orbits']
+    cli('search_log_absent',d)
+    d=fresh()
+    d['ranking']['entries'].append(new_entry(*s.REFERENCES[0]))
+    state(d,'Se','4a')['E1_corr']=s.ok(.5,'eV/cluster')
+    cli('contradictory_Se_reference',d)
+    d['ranking']['se_E1_corr']=state(d,'Se','4a')['E1_corr']
+    assert not cli('consistent_Se_reference_needs_owner',d)['stage2_count']
+    d=fresh()
+    for sk in ['8c','4b']:
+        p=fresh();state(p,'Al',sk)['stress_GPa']=[10,10,10,0,0,0]
+        cli('Al_stress_flag_'+sk,p)
+    d=fresh()
+    d['g4']['big']['E2']=gap(-.3)
+    d['ranking'].update(g4_redo_completed=True,g4_redo_items=['far_KRA'])
+    assert not cli('wrong_redo_item',d)['stage2_count']
+    del d['ranking']['g4_redo_items']
+    cli('redo_items_missing',d)
+    del d['ranking']['g4_redo_completed']
+    ledger=t/s.DECISIONS_PATH;ledger.parent.mkdir(parents=True)
+    for case,items in [('matching',['E2']),('wrong',['far_KRA']),('empty',[]),('null',None),('missing',None)]:
+        action={'gate':'G4','choice':'waive','all_candidates':True}
+        if case!='missing':action['items']=items
+        s._dump({'decisions':[dict(id='fixture',status='active',decision_state='active',scope=s.DECISION_SCOPE,
+                            card=s.CARD_PATH,results_seen=True,gate_action=action)]},ledger)
+        gates={'g0':{'pass':True},'g1':{'state':'pass'},'g2_mode':'active','g4':d['g4'],
+               'g4_waiver':{'decision_id':'fixture','choice':'waive','items':['E2']}}
+        y=s.rank(d['ranking']['entries'],gates,dec,root=t,manifest=sealed)
+        evidence['scope'][case]=dict(stage2_count=len(y['stage2']))
+evidence['structure_only_survey']={}
+for site,kv in [('4b',4),('4b',5),('8c',4),('8c',3),('4b',3)]:
+    fam=s.O.Family(s._cell(3),site,kv)
+    ids=s.expected_orbits_for_family(site,kv)
+    blocked=[]
+    for orbit in ids:
+        vacancies=tuple(int(i) for i in orbit.split('|V')[-1].split('.'))
+        inner=[a for a in vacancies if fam.shell_of[a]==1]
+        if inner and not any(b not in vacancies for a in inner for b in s.O._li_nbrs(fam.cell,a) if fam.shell_of[b]==2):
+            assert not s.O.escape_hops(fam,(),vacancies)
+            blocked.append(orbit)
+    evidence['structure_only_survey'][site+'+'+str(kv)+'V']={'enumerated':len(ids),'blocked_count':len(blocked),'blocked_orbits':blocked}
+dest.write_text(json.dumps(evidence,indent=2,ensure_ascii=False)+'\n',encoding='utf8')
+print('full-roster CLI cases:',len(evidence['cli']))

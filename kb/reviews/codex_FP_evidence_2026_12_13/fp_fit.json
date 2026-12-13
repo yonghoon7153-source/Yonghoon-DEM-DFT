@@ -1,0 +1,65 @@
+{
+  "control": {
+    "rc": 0,
+    "short_step_limit": false,
+    "winner": "ref_t0_i1_j0_cfin",
+    "winning_cfit_n": 5,
+    "winning_cfit_flagged": false,
+    "winning_fit_outside_usable_interval": false,
+    "failed_scan_count": 0,
+    "v3_chosen_winner": [
+      true,
+      true
+    ],
+    "ready": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ]
+  },
+  "partial_nan": {
+    "rc": 0,
+    "short_step_limit": false,
+    "winner": "ref_t0_i1_j1_cfin",
+    "winning_cfit_n": 3,
+    "winning_cfit_flagged": false,
+    "winning_fit_outside_usable_interval": true,
+    "failed_scan_count": 4,
+    "v3_chosen_winner": [
+      true,
+      true
+    ],
+    "ready": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ]
+  },
+  "partial_unconverged": {
+    "rc": 0,
+    "short_step_limit": true,
+    "winner": "ref_t0_i1_j1_cfin",
+    "winning_cfit_n": 3,
+    "winning_cfit_flagged": false,
+    "winning_fit_outside_usable_interval": true,
+    "failed_scan_count": 4,
+    "v3_chosen_winner": [
+      true,
+      true
+    ],
+    "ready": [
+      true,
+      true
+    ],
+    "hashes": [
+      6,
+      6
+    ]
+  }
+}

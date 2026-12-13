@@ -1,0 +1,12 @@
+{
+  "full_64": {
+    "complete": "ok",
+    "cut": "failed",
+    "wrong_count": "failed"
+  },
+  "mesh_36": {
+    "complete": "ok",
+    "cut": "failed",
+    "wrong_count": "failed"
+  }
+}

@@ -314,6 +314,11 @@ evidenceScope: multi-source-primary
   - 임시 worktree(`/tmp/wt_r3_{fk,fl,fm}`) 및 임시 브랜치 정리 완료.
   - 병렬 Codex 4차 재확인 프롬프트 작성 (`CODE_COMMIT_R4 = 987bf17d1` 기준): **`FN`** (`kb/reviews/codex_FN_prompt_li2s_cathode_doping_r4_2026_12_13.md`) · **`FO`** (`kb/reviews/codex_FO_prompt_dem03_gb_stage2_tools_r4_2026_12_13.md`) · **`FP`** (`kb/reviews/codex_FP_prompt_dem03_gb_theta_amend2_tools_r4_2026_12_13.md`).
 
+- **12-13 14:40 KST (`FN` · `FO` · `FP` Codex 4차 재확인 회신 3건 동시 수령 · 15/15 반례 스크립트 JSON 100% 일치 재현 · 처분표 작성)**:
+  - **`FN` (Li₂S 도핑)**: 원문 `kb/reviews/codex_FN_reply_li2s_cathode_doping_r4_2026_12_13.md` (`NO-GO` · 30칸 미봉인 초안 GO · 봉인/0단계 보류) · 증거 `kb/reviews/codex_FN_evidence_2026_12_13/` (`SHA256SUMS` 23/23 · 5/5 JSON 재현 일치 · `extract_gap.py` 보존) · 처분표 `kb/reviews/claude_FN_reconcile_li2s_cathode_doping_r4_2026_12_13.md` (`⚑ agy 정리`). 봉인·0단계 차단 = P0 4건(D07/D08 역할 중복 · Cu/I E2 직접 산출 · `dgap_record` 지문 보존 · 미세 변위 QE 점군 오인) + P1 2건(30칸 필수 입력 유효성 · 생산 `e4_gap_record` 봉인 필수) · 순위 전용 P1 3건 분리.
+  - **`FO` (DEM 03 2단계)**: 원문 `kb/reviews/codex_FO_reply_dem03_gb_stage2_tools_r4_2026_12_13.md` (**Q2 GO · `111`→`110` 순차 제출 조건부 GO · 010 공식 판독 NO-GO · `402147` 중단 근거 없음**) · 증거 `kb/reviews/codex_FO_evidence_2026_12_13/` (`SHA256SUMS` 24/24 · 4/4 JSON 재현 일치) · 처분표 `kb/reviews/claude_FO_reconcile_dem03_gb_stage2_tools_r4_2026_12_13.md` (`⚑ agy 정리`). `111`/`110` 제출 단독 조건 = P1-3(작업 전용 PP 사본/불변성) · 010 공식 판독 = P0 2건(공백 `ATOMIC_POSITIONS`/초기표/final · 재시도 부모 성공 증명/`010_0.25` 핀) + P1 3건.
+  - **`FP` (DEM 03 θ)**: 원문 `kb/reviews/codex_FP_reply_dem03_gb_theta_amend2_tools_r4_2026_12_13.md` (V1 단독 NO-GO 2건 · 전체 NO-GO) · 증거 `kb/reviews/codex_FP_evidence_2026_12_13/` (`SHA256SUMS` 24/24 · 6/6 JSON 재현 일치) · 처분표 `kb/reviews/claude_FP_reconcile_dem03_gb_theta_amend2_tools_r4_2026_12_13.md` (`⚑ agy 정리`). Codex 권고: V1 단독 2건(`P0-1` 성공 로드 0건 차단 + `P1-1` `--export=ALL` 제거·명시 변수 · 판독 `P1-5`) 먼저 닫아 별도 재승인, 전체 경로(`P0-2` 5점 필수 · `P0-3` 공백 에너지 줄 · `P1-2..6`)는 단계 진입 전 해결.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

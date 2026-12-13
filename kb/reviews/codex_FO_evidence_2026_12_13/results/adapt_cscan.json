@@ -1,0 +1,360 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "scan": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": true,
+      "dem_eligible": true,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 1
+    },
+    "01_cscan_c0p990_missing": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": false,
+          "ps4": false,
+          "coords": false
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "01_cscan_c0p990_broken_ps4": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": false,
+          "ps4": false,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "01_cscan_c0p990_li_shift": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": false,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "01_cscan_c0p990_matching_initial": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": true,
+      "dem_eligible": true,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 1
+    },
+    "01_cscan_c0p990_wrong_initial": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": false,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "01_cscan_c0p990_stale_receipt": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "02_cscan_c1p010_missing": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": false,
+          "ps4": false,
+          "coords": false
+        }
+      ],
+      "csv_yes": 0
+    },
+    "02_cscan_c1p010_broken_ps4": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": false,
+          "ps4": false,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "02_cscan_c1p010_li_shift": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": false,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "02_cscan_c1p010_matching_initial": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": true,
+      "dem_eligible": true,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 1
+    },
+    "02_cscan_c1p010_wrong_initial": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": false,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "02_cscan_c1p010_stale_receipt": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "endpoints": [
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        },
+        {
+          "branch": true,
+          "ps4": true,
+          "coords": true
+        }
+      ],
+      "csv_yes": 0
+    },
+    "normal": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": true,
+      "dem_eligible": true,
+      "stress_sites_ok": true,
+      "csv_yes": 1
+    },
+    "fixed_high_stress": {
+      "main_receipts": true,
+      "r4_pass": null,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "wrong_stress_initial_sites": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": false,
+      "csv_yes": 0
+    },
+    "relax_output_instead_of_stress_scf": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "stress_input_tag_mismatch": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "wrong_stress_cell": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "csv_yes": 0
+    },
+    "nonfinite_stress": {
+      "main_receipts": true,
+      "r4_pass": false,
+      "r5_pass": true,
+      "dem_eligible": false,
+      "csv_yes": 0
+    },
+    "open_last_efield_missing": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": false,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "open_wrong_final_species": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": false,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "open_block_unterminated": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": false,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "open_final_in_sawtooth": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": false,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    },
+    "open_conflicting_final_blocks": {
+      "main_receipts": true,
+      "r4_pass": true,
+      "r5_pass": false,
+      "dem_eligible": false,
+      "stress_sites_ok": true,
+      "csv_yes": 0
+    }
+  },
+  "source_fixture_suite": true
+}

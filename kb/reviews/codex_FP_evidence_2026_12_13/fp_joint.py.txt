@@ -1,0 +1,43 @@
+"""Feed mock MPI stdout to the pinned shell runner BEFORE it stamps receipts. No manual receipt generation."""
+import sys,hashlib,os,shutil,subprocess,tempfile
+from pathlib import Path
+repo,out=map(lambda p:Path(p).resolve(),sys.argv[1:])
+fm=repo/'kb/reviews/codex_FM_evidence_2026_12_13/fm_joint.py.txt'
+assert hashlib.sha256(fm.read_bytes()).hexdigest()=='1cc9505da5eac245502201d27844ad64a2147e23047844b8b0d23330eea4c13e'
+s=fm.read_text()
+pre,post=s.split("        r['success_rc'],yes=run(102,main)")
+extra=r"""
+        transcript_file=d/'fixtures'/(tags[0]+'.out')
+        normal=transcript_file.read_text()
+        last=normal.replace('-20.00000000','-1.00000000')
+        both=normal.replace('   JOB DONE.', 'ATOMIC_POSITIONS (angstrom)\nLi 2.900000 1.800000 3.600000\n     Self-consistent Calculation\n     iteration #  1\n!    total energy              = -1.00000000 Ry\n     convergence has been achieved in  12 iterations\n   JOB DONE.')
+        indented=both.replace('\n!    total energy              = -1.', '\n  !    total energy              = -1.')
+        assert len(set([normal,last,both,indented]))==4
+        for i,(name,txt) in enumerate([('control',normal),('last_only',last),('visible_pair',both),('indented_pair',indented),('single_moved',normal.replace('     Self-consistent Calculation','ATOMIC_POSITIONS (angstrom)\nLi 2.900000 1.800000 3.600000\n     Self-consistent Calculation'))]):
+            write(transcript_file,txt)
+            rc,yes=run(110+i,main)
+            row=r[name]=dict(runner_rc=rc,receipts=len(list(yes.glob('*.receipt'))),input_pin_match=digest(main/'SHA256SUMS')==digest(yes/'SHA256SUMS'))
+            try:
+                v=T.v3b_judge(str(yes),quiet=True,want_sweep_sha=sha,want_sums_sha=digest(main/'SHA256SUMS'))
+                row['judge']='pass' if v['V3b_pass'] else 'fail'
+            except Exception as e:row['judge']=type(e).__name__
+        # Final mocked MPI call sees a changed PP file between the pre-check and receipt.
+        write(transcript_file,normal)
+        p=d/'mockbin/fixture-qe'
+        ss=p.read_text()
+        assert 'cat "$FIXTURE_OUTPUTS/$base.out"' in ss
+        test_pp=next(iter(sorted(pins)))
+        hook=('if [ "$base" = "'+tags[-1]+'" ]; then echo replaced > "$ESPRESSO_PSEUDO/'+test_pp+'"; sha256sum "$ESPRESSO_PSEUDO/'+test_pp+'" | cut -d" " -f1 > used.sha; fi\n')
+        write(p,ss.replace('cat "$FIXTURE_OUTPUTS/$base.out"',hook+'cat "$FIXTURE_OUTPUTS/$base.out"'))
+        rc,yes=run(117,main)
+        row=r['pp_swap_at_last_start']=dict(runner_rc=rc,receipts=len(list(yes.glob('*.receipt'))),mock_saw_wrong_sha=(yes/'used.sha').read_text().strip()==hashlib.sha256(b'replaced\n').hexdigest()!=pins[test_pp])
+        try:row['judge']='pass' if T.v3b_judge(str(yes),quiet=True,want_sweep_sha=sha,want_sums_sha=digest(main/'SHA256SUMS'))['V3b_pass'] else 'fail'
+        except Exception as e:row['judge']=type(e).__name__
+with tempfile.TemporaryDirectory() as temp:
+    runner(Path(temp)/'offline')
+out.write_text(json.dumps(res,indent=2)+'\n')
+print(json.dumps(res))
+"""
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(x) for x in ('sbatch','squeue','sacct','pw.x'))
+exec(compile(pre+extra,'fp_joint_fixture','exec'))

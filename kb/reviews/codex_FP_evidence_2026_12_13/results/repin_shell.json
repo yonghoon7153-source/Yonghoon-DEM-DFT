@@ -1,0 +1,125 @@
+{
+  "synthetic_LJ_only": true,
+  "normal_v1": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": true,
+    "held": false,
+    "thick_main": false,
+    "banner_held": false,
+    "banner_open": false,
+    "any_main": false
+  },
+  "same_dir": {
+    "rc": 2,
+    "both_preserved": true
+  },
+  "symlink": {
+    "rc": 2,
+    "both_preserved": true
+  },
+  "v1_requeue": {
+    "rc": 2,
+    "markers_preserved": true,
+    "seal_preserved": true,
+    "watch": {
+      "rc": 0,
+      "warns_stop": false,
+      "v1_pass": true,
+      "held": false,
+      "thick_main": false,
+      "banner_held": false,
+      "banner_open": false,
+      "any_main": false
+    }
+  },
+  "normal_sweep": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": false,
+    "thick_main": false,
+    "banner_held": false,
+    "banner_open": true,
+    "any_main": true
+  },
+  "resume_finished_sweep": {
+    "rc": 2,
+    "markers_preserved": true,
+    "status_alias": false,
+    "old_job_view": {
+      "rc": 0,
+      "warns_stop": false,
+      "v1_pass": false,
+      "held": false,
+      "thick_main": false,
+      "banner_held": false,
+      "banner_open": true,
+      "any_main": true
+    },
+    "new_job_view": {
+      "rc": 0,
+      "warns_stop": true,
+      "v1_pass": false,
+      "held": false,
+      "thick_main": false,
+      "banner_held": false,
+      "banner_open": false,
+      "any_main": false
+    }
+  },
+  "held_control": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": true,
+    "thick_main": false,
+    "banner_held": true,
+    "banner_open": false,
+    "any_main": false
+  },
+  "unconfirmed_readiness": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": true,
+    "thick_main": false,
+    "banner_held": true,
+    "banner_open": false,
+    "any_main": false
+  },
+  "conflicting_closed": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": true,
+    "thick_main": false,
+    "banner_held": true,
+    "banner_open": false,
+    "any_main": false
+  },
+  "real_hold_fresh_progress": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": true,
+    "thick_main": false,
+    "banner_held": true,
+    "banner_open": false,
+    "any_main": false
+  },
+  "real_hold_stale_progress": {
+    "rc": 0,
+    "warns_stop": false,
+    "v1_pass": false,
+    "held": true,
+    "thick_main": false,
+    "banner_held": true,
+    "banner_open": false,
+    "any_main": false
+  },
+  "actual_keys": [
+    "\u2460",
+    "\u2461"
+  ]
+}

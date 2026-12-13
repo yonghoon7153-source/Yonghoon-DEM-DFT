@@ -1,0 +1,37 @@
+"""Run local controls against an isolated snapshot. python fo_targeted.py REPO"""
+import os,sys,json,hashlib,tempfile,shutil,subprocess,concurrent.futures as cf
+from pathlib import Path
+src=Path(sys.argv[1]).resolve()
+base=Path(__file__).resolve().parent
+pins=json.loads((base/'pinned_files.json').read_bytes())
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',GIT_ALLOW_PROTOCOL='file',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',LC_ALL='C.UTF-8',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(n) for n in ('squeue','sbatch','pw.x','sacct'))
+os.environ.pop('GB_RELAX_LEDGER',None)
+def run(n):
+    with tempfile.TemporaryDirectory() as d:
+        t=Path(d)
+        for k,v in pins['git_blob'].items():
+            p=t/k;p.parent.mkdir(exist_ok=True,parents=True)
+            b=(src/k).read_bytes()
+            assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v,k
+            p.write_bytes(b)
+        for k in ('db/inputs/dem_req03_gb_relax_2026_12_08','db/inputs/dem_req03_gb_sep_2026_12_07','db/inputs/li2s_neb_cellconv_2026_10_09','db/raw/dem_req03_gb_sep_010_398866_read_2026_12_08'):
+            shutil.copytree(src/k,t/k,dirs_exist_ok=True)
+        k='db/raw/dem_req03_gb_sep_010_398866'
+        (t/k).mkdir(exist_ok=True)
+        for f in list((src/k).glob('*.in'))+[src/k/s for s in ('manifest.json','SHA256SUMS','01_d00p00.out','15_d10p00.out')]:
+            shutil.copyfile(f,t/k/f.name)
+        out=base/(n+'.json')
+        r=subprocess.run([sys.executable,base/(n+'.py'),t,t/'extra.json'],capture_output=True,cwd=t,timeout=200,env=dict(os.environ,HOME=d))
+        if r.returncode:
+            print(n,r.stderr[-400:])
+            raise RuntimeError(n)
+        obj=json.loads((t/'extra.json').read_bytes())
+        if out.is_file() and n!='fo_more':
+            prev=json.loads(out.read_bytes())
+            if n=='fo_legacy':prev['windows_fixture_text_lf']=False
+            assert obj==prev,n
+        out.write_bytes((t/'extra.json').read_bytes())
+        print(n,'OK',flush=True)
+with cf.ThreadPoolExecutor(4)as pool:
+    list(pool.map(run,('fo_legacy','fo_carry','fo_more','fo_submit')))
