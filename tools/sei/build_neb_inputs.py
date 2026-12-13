@@ -36,6 +36,7 @@
 import argparse
 import glob
 import json
+import math
 import os
 import re
 import sys
@@ -1056,7 +1057,7 @@ def relaxed_rows(relax_out, symbols):
         raise ValueError(f"{relax_out}: 마지막 실행에 양성 BFGS 수렴 표지(bfgs converged)가 없다")
     rows = _atomic_rows(seg, i2, e2)
     if not rows or [r[0] for r in rows] != list(symbols):
-        raise ValueError(f"{relax_out}: 마지막 좌표의 원자 목록이 입력과 다르다 (또는 angstrom 이 아니다)")
+        raise ValueError(f"{relax_out}: 마지막 좌표의 원자 목록이 입력과 다르다 (또는 angstrom/유한 숫자가 아니다)")
     return [r[1] for r in rows]
 
 
@@ -1199,9 +1200,12 @@ def _atomic_rows(text, start=0, end=None):
         pr = ln.split()
         if len(pr) >= 4 and re.match(r"^[A-Z][a-z]?\d*$", pr[0]):
             try:
-                rows.append((pr[0], [float(pr[1]), float(pr[2]), float(pr[3])]))
+                xyz = [float(pr[1]), float(pr[2]), float(pr[3])]
             except ValueError:
                 break
+            if not all(math.isfinite(v) for v in xyz):
+                return None
+            rows.append((pr[0], xyz))
         elif rows:
             break                      # 블록이 끝났다 (다음 카드로 넘어감)
     return rows or None
@@ -1882,15 +1886,18 @@ def _selftest():
             _fh.write("prior run\nJOB DONE.\nProgram PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\n")
         ck_raises("relaxed_rows_truncated_second_run", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
         with open(_ro, "w") as _fh:                  # P0-4 반례: 완결된 1차 실행 뒤에 좌표 없이 끊긴 2차 Program PWSCF
-            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\n"
-                      "End final coordinates\nJOB DONE.\nProgram PWSCF\niteration # 1\n")
-        ck_raises("relaxed_rows_crashed_second_run_before_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
+            _fh.write(_good_ro + "Program PWSCF\niteration # 1\n")
+        ck_raises("relaxed_rows_crashed_second_run_before_coords", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
         with open(_ro, "w") as _fh:                  # End final coordinates 없이 JOB DONE 만 있는 잘린 블록
-            _fh.write("Program PWSCF\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nJOB DONE.\n")
+            _fh.write("Program PWSCF\n     bfgs converged in  5 scf cycles and   4 bfgs steps\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nJOB DONE.\n")
         ck_raises("relaxed_rows_no_end_final_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
         with open(_ro, "w") as _fh:                  # JOB DONE 이 Begin final coordinates 앞에만 있음
-            _fh.write("Program PWSCF\nJOB DONE.\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nEnd final coordinates\n")
+            _fh.write("Program PWSCF\nJOB DONE.\n     bfgs converged in  5 scf cycles and   4 bfgs steps\nBegin final coordinates\nATOMIC_POSITIONS (angstrom)\nLi 0.0 0.0 0.0\nEnd final coordinates\n")
         ck_raises("relaxed_rows_job_done_before_coords", lambda: relaxed_rows(_ro, ["Li"]), ValueError)
+        for _bad_tag, _bad_num in (("nan", "NaN"), ("inf", "Inf"), ("ninf", "-Inf")):
+            with open(_ro, "w") as _fh:              # FK P1-9: bfgs converged + JOB DONE 이어도 NaN/Inf 최종 좌표 거부
+                _fh.write(_good_ro.replace("0.1 0.2 0.3", f"{_bad_num} 0.2 0.3"))
+            ck_raises(f"relaxed_rows_nonfinite_{_bad_tag}", lambda: relaxed_rows(_ro, ["Li", "S"]), ValueError)
 
     if fails:
         print(f"⛔ selftest 실패 {len(fails)}/{n}")

@@ -113,8 +113,11 @@ M_SCR = [
  # ③ E1
  ("E1_corr 부호 (− P²V₀/2B)", "    rec['E1_corr'] = sub(raw, per_cluster(ok(corr, 'eV/cell'), n_dop))",
   "    rec['E1_corr'] = sub(raw, per_cluster(ok(-corr, 'eV/cell'), n_dop))"),
- ("E1_corr B₀ 없음 → 정의 안 됨", "    if stress_GPa is None or not _num(V0_A3) or not _num(B0_GPa) or B0_GPa <= 0:",
-  "    if stress_GPa is None:"),
+ ("E1_corr B₀ 없음 → 정의 안 됨",
+  "    if stress_GPa is None or not _num(V0_A3) or not _num(B0_GPa) or B0_GPa <= 0 or V0_A3 <= 0:\n"
+  "        rec['E1_corr'] = undefined('압력 보정에 필요한 응력 · V₀ · B₀ 가 없다', 'eV/cluster')",
+  "    if stress_GPa is None or not _num(V0_A3) or not _num(B0_GPa) or B0_GPa <= 0 or V0_A3 <= 0:\n"
+  "        rec['E1_corr'] = ok(0.0, 'eV/cluster')"),
  ("E1 이긴 상만 (G0 ⑤)", "        if lost:\n            raise ValueError(f'UMA 가 이긴 상", "        if False:\n            raise ValueError(f'UMA 가 이긴 상"),
  ("E1 묶음당 (÷ N_dop)", "    raw = per_cluster(sub(E_doped, ok(lp['E_min_eV'], 'eV/cell')), n_dop)",
   "    raw = per_cluster(sub(E_doped, ok(lp['E_min_eV'], 'eV/cell')), 1)"),
@@ -135,12 +138,13 @@ M_SCR = [
  ("같은 값 꼭대기 묶기", "        if not runs or x != runs[-1]:", "        if True:"),
  ("미수렴 NEB → failed", "    if len(E) < 3 or not all(math.isfinite(x) for x in E) or not converged:",
   "    if len(E) < 3 or not all(math.isfinite(x) for x in E):"),
- ("수렴 여부 필수", "    if converged not in (True, False):", "    if False:"),
+ ("수렴 여부 필수", "    if not isinstance(converged, bool):", "    if False:"),
  ("구경꾼 0.8 Å", "    if spect is not None and spect > THRESH['spectator_disp'][0]:", "    if False:"),
  ("봉우리 ≠ 1 (0 도)", "    if npk != 1:", "    if npk > 1:"),
  ("KRA = E‡ − ½(E_i + E_f)", "'KRA': mk(es - 0.5 * (ei + ef))", "'KRA': mk(es - ei)"),
- ("비대칭 D05", "        kra = with_flags(kra, '비대칭') if need(dec, 'D05') == 'hold' else with_note(kra, '비대칭')",
-  "        kra = with_note(kra, '비대칭')"),
+ ("비대칭 D05",
+  "        kra = with_flags(kra, '비대칭') if need(dec, 'D05') == 'hold' else with_note(kra, '비대칭')\n    return {'E3_escape_min': esc,",
+  "        kra = with_note(kra, '비대칭')\n    return {'E3_escape_min': esc,"),
  ("탈출 최소 값 없음 → failed", "        elif any(v['status'] in ('failed', 'undefined') for v in vals):", "        elif False:"),
  ("탈출 최소 표지 합침", "            esc = flagged(m, 'eV', fl) if fl else ok(m, 'eV')", "            esc = ok(m, 'eV')"),
  ("E_eff = max", "        return ok(max(esc_min['value'], trap), 'eV', escape_term=True)", "        return ok(trap, 'eV', escape_term=True)"),
@@ -168,7 +172,8 @@ M_SCR = [
  ("G0 = 여섯 다 True", "    passed = all(c['passed'] is True for c in crit.values()) and len(crit) == 6",
   "    passed = all(c['passed'] is not False for c in crit.values())"),
  # G1 – G4
- ("G1 = G0 통과 뒤", "    if not g0.get('pass'):\n        return {'state': 'not_evaluated'", "    if False:\n        return {'state': 'not_evaluated'"),
+ ("G1 = G0 통과 뒤", "    if g0.get('pass') is not True:\n        return {'state': 'not_evaluated'",
+  "    if False:\n        return {'state': 'not_evaluated'"),
  ("G1 metallic → 통과 쪽", "        return False, 'metallic → 통과 쪽'",
   "        return True, 'metallic → 통과 쪽'"),
  ("G1 문턱 +0.10", "    return (True, '넓어짐') if v['value'] >= t else (False, '좁아짐 · 문턱 안')",
@@ -186,7 +191,7 @@ M_SCR = [
  ("G4 판정 불가 목록", "    unknown = [k for k, v in out.items() if v is None and not (k == 'far_KRA' and scope == 'dE3_only')]",
   "    unknown = []"),
  # 순위 (§12 · ⑨)
- ("순위 G0 거부", "    if not gates.get('g0', {}).get('pass'):\n        raise GateRefused", "    if False:\n        raise GateRefused"),
+ ("순위 G0 거부", "    if gates.get('g0', {}).get('pass') is not True:\n        raise GateRefused", "    if False:\n        raise GateRefused"),
  ("G1 Q6 Zr 8c/4b 근접 상반 끄기", "        if is_w_8c != is_w_4b:", "        if False:"),
  ("순위 G1 연동", "    stage1_allowed(gates.get('g1', {}), gates.get('g1_user_choice'), root=root)", "    pass"),
  ("순위 보류 (E_eff ok 아님)", "        if ee['status'] != 'ok':\n            out['held'].append", "        if False:\n            out['held'].append"),
@@ -219,7 +224,6 @@ M_SCR = [
  ("P0-2 봉인 두 결정(본+amend1) active",
   "REQUIRED_DECISION_IDS = (DECISION_ID, AMEND1_DECISION_ID)", "REQUIRED_DECISION_IDS = (DECISION_ID,)"),
  ("P0-2 B₀ 부피 일정 대조", "    if max(diffs) > tol:", "    if False:"),
- ("P0-2 봉인 B₀ 부피 일정 검사", "            check_b0_schedule(b0_vols, v_host, exp_fr)", "            pass"),
  ("P0-3 호스트 원소별 부격자 (안티사이트)", "    if sublattice_swaps:\n        reasons.append",
   "    if False:\n        reasons.append"),
  ("P0-3 symbols 원소 종 불일치", "        if species_swaps:\n            reasons.append",
@@ -247,14 +251,12 @@ M_SCR = [
  ("P0-4 SCF 미수렴 차단", "    if re.search(r'convergence NOT achieved', seg):", "    if False:"),
  ("P0-4 SCF role 확인", "        if 'convergence has been achieved' not in seg or is_nscf:", "        if False:"),
  ("P0-4 NSCF role 확인", "        if 'End of band structure calculation' not in seg or is_scf:", "        if False:"),
- ("P0-4 선언 k점 블록 수 일치", "    if len(blocks) != expected_blocks:", "    if False:"),
  ("P0-4 선언 nbnd 밴드 수 일치", "    if bad_len:\n        raise ValueError", "    if False:\n        raise ValueError"),
  ("P0-4 기대 nk 일치", "    if expected_nk is not None and nk_declared != expected_nk:", "    if False:"),
  ("P0-4 NSCF 고정점유 (smearing 거부)", "        if smearing:\n            raise ValueError('nscf 가 고정 점유",
   "        if False:\n            raise ValueError('nscf 가 고정 점유"),
- ("P0-4 SCF↔NSCF 원자 수 계보", "    if gs.get('nat') is None or gn.get('nat') is None or gs['nat'] != gn['nat']:", "    if False:"),
  ("P0-4 SCF↔NSCF 밀도 저장 계보",
-  "    if not gs.get('save_dir') or not gn.get('read_dir') or gs['save_dir'] != gn['read_dir']:", "    if False:"),
+  "    if gs_dir != gn_dir:", "    if False:"),
  ("P0-1 G0 CuI+Zr 두 묶음 필수", "        if missing_g or extra_g:", "        if False:"),
  ("P0-1 G0 DFT 에너지 단위 eV/cell",
   "                if u.get('unit') != 'eV/cell' or d.get('unit') != 'eV/cell':",
@@ -267,10 +269,10 @@ M_SCR = [
  ("P1-2 사용자 결정 단순 문자열 거부", "    if not isinstance(rec, dict):", "    if False:"),
  ("P1-2 사용자 결정 원장 active 확인", "    if drec is None or not (drec.get('status') == 'active' and drec.get('decision_state') == 'active'):",
   "    if False:"),
- ("P1-2 G4 누락 시 stage2 비움", "    if g4 is None:\n        if not g4_waived:",
-  "    if False:\n        if not g4_waived:"),
+ ("P1-2 G4 누락 시 stage2 비움", "    if g4 is None:\n        if not _g4_waived_for(['missing_g4']):\n            blockers.append(g4_err)",
+  "    if g4 is None:\n        if False:\n            blockers.append(g4_err)"),
  ("P1-2 G4 재검 미완료 시 stage2 비움",
-  "        if g4.get('redo_at_444') and not gates.get('g4_redo_completed') and not g4_waived:", "        if False:"),
+  "        if g4.get('redo_at_444') and not g4_redo_done and not _g4_waived_for(g4.get('redo_at_444')):", "        if False:"),
  ("P1-2 G3 응력 표지 미재검 시 stage2 비움", "    if g3_unresolved:\n        blockers.append",
   "    if False:\n        blockers.append"),
  ("P1-2 blockers 존재 시 stage2=[]", "    if blockers:\n        out['stage2'] = []",
@@ -289,15 +291,12 @@ M_SCR = [
   "            if Fu.shape != Fd.shape or Fu.ndim != 2 or Fu.shape[1] != 3 or Fu.shape[0] != exp_nat:",
   "            if Fu.shape != Fd.shape or Fu.ndim != 2 or Fu.shape[1] != 3 or Fu.shape[0] == 0:"),
  ("FH P0-2 G0 힘 원소 순서 일치",
-  "                if (not isinstance(syms_u, (list, tuple)) or not isinstance(syms_d, (list, tuple))\n"
-  "                        or len(syms_u) != exp_nat or list(syms_u) != list(syms_d)):",
-  "                if False:"),
- ("FH P0-2 G0 결함 도펀트 local_idx 포함",
-  "                if any(idx_ not in li for idx_ in dop_idx):",
-  "                if False:"),
+  "            if (not isinstance(syms_u, (list, tuple)) or not isinstance(syms_d, (list, tuple))\n"
+  "                    or len(syms_u) != exp_nat or list(syms_u) != list(syms_d)):",
+  "            if False:"),
  ("FH P0-2 G0 힘 좌표 UMA↔DFT 일치",
-  "                if not np.allclose(pu, pd, atol=1e-4, rtol=0):",
-  "                if False:"),
+  "            if not np.allclose(pu, pd, atol=1e-4, rtol=0):",
+  "            if False:"),
  ("FH P0-3 SCF Gaussian smearing 금속 지킴 필수",
   "        if not gaussian_smearing:",
   "        if False:"),
@@ -313,9 +312,6 @@ M_SCR = [
  ("FH P0-3 머리말 Γ(0,0,0) 존재 필수",
   "    if require_gamma and not any(max(abs(c) for c in kc) <= 1e-5 for _, kc, _ in cart_rows):",
   "    if False:"),
- ("FH P0-3 목표 k격자 Γ 다중도 1 검사",
-  "            if max(abs(kr[d]) for d in range(3)) <= 1e-5 and abs(mult - 1.0) > 1e-2:",
-  "            if False:"),
  ("FH P0-3 밴드 블록 k좌표 ↔ 머리말 일치",
   "            if k_blk is None or max(abs(k_blk[d] - k_hdr[d]) for d in range(3)) > 1e-3:",
   "            if False:"),
@@ -327,24 +323,24 @@ M_SCR = [
   "    if False:\n        return None, f\"단위 오류"),
  ("FH P1-5 G1 G0 Zr 자리 차 직접 소비 (미제공 거부)",
   "        return {'state': 'incomplete', 'why': 'G0 검증 Zr 8c−4b DFT 에너지 차 (criteria.3.dft_delta_eV_per_cell) 가 없다 — Q6 판정 불가'}",
-  "        delta = -0.5"),
+  "        g0_delta = -0.5"),
  ("FH P1-5 G1 중복 zr_site_delta_eV ↔ G0 불일치 거부",
-  "            if abs(float(zr_site_delta_eV) - delta) > 1e-6:",
-  "            if False:"),
+  "        if abs(float(zr_site_delta_eV) - delta) > 1e-6:",
+  "        if False:"),
  ("FH P1-5 G1 Zr 같은 자리 중복 별칭 거부",
   "        if by_site[site] is not None:\n            return f'Zr {site} 자리 E4 자료가 중복 지정됐다 ({src})'",
   "        if False:\n            return f'Zr {site} 자리 E4 자료가 중복 지정됐다 ({src})'"),
  ("FH P1-5 G1 근접 시 양쪽 자리(8c/4b) 누락 거부",
-  "        if missing_sites:\n            return {'state': 'incomplete',",
-  "        if False:\n            return {'state': 'incomplete',"),
+  "    if near:\n        missing_sites = [s_ for s_ in ('8c', '4b') if by_site[s_] is None]\n        if missing_sites:",
+  "    if near and by_site['8c'] is not None and by_site['4b'] is not None:\n        missing_sites = [s_ for s_ in ('8c', '4b') if by_site[s_] is None]\n        if missing_sites:"),
  ("FH P1-5 G1 비근접 시 G0 최저 자리 E4 필수",
   "        if by_site[lower_site] is None:\n            return {'state': 'incomplete',",
-  "        if False:\n            return {'state': 'incomplete',"),
+  "        if by_site[lower_site] is None and by_site[other_site] is not None:\n            lower_site = other_site\n        if by_site[lower_site] is None:\n            return {'state': 'incomplete',"),
  ("FH P1-6 사용자 결정 트랙 범위(DECISION_SCOPE) 일치",
   "    if drec.get('scope') != DECISION_SCOPE:",
   "    if False:"),
  ("FH P1-6 사용자 결정 결과 전(amend1/results_seen=False) 차단",
-  "    if did in REQUIRED_DECISION_IDS or drec.get('results_seen') is False:",
+  "    if did in REQUIRED_DECISION_IDS or drec.get('results_seen') is not True:",
   "    if False:"),
  ("FH P1-6 사용자 결정 원장 승인 문(gate) 일치",
   "    if expected_gate is not None and ledger_gate != expected_gate:",
@@ -376,6 +372,135 @@ M_SCR = [
  ("FH P1-7 e3_summary 첫 껍질 공공 없음 + non-empty hops 모순 거부",
   "        if expected_escape_hops:\n            raise ValueError('has_first_shell_vacancy=False 인데 비어 있지 않은 expected_escape_hops 가 주어졌다')",
   "        if False:\n            raise ValueError('has_first_shell_vacancy=False')"),
+ # FK R3 P0-1..4 · P1-5..8 · P1-10..11 신규 방어선
+ ("FK P0-1 G0③ D08 forward_single_points 두 C* 행 직접 계산",
+  "        if d08 == 'forward_single_points':",
+  "        if False:"),
+ ("FK P0-1 G0③ 중복 zr_8c_minus_4b ↔ C* 두 행 불일치 거부",
+  "                if abs(float(z['uma']['value']) - d_uma) > 1e-6 or abs(float(z['dft']['value']) - d_dft) > 1e-6:",
+  "                if False:"),
+ ("FK P0-2 G0 힘 양쪽 좌표(positions) 필수",
+  "            if pos_u is None or pos_d is None:\n"
+  "                raise ValueError(f\"{f['set']}:{role}: UMA/DFT 원자 좌표(positions) 가 양쪽 모두 필수다\")\n"
+  "            pu, pd = np.asarray(pos_u, float), np.asarray(pos_d, float)\n"
+  "            if pu.shape != (exp_nat, 3) or pd.shape != (exp_nat, 3) or not (np.isfinite(pu).all() and np.isfinite(pd).all()):\n"
+  "                raise ValueError(f\"{f['set']}:{role}: 좌표 배열 모양 오류 ({pu.shape} 대 {pd.shape} · 기대 ({exp_nat}, 3))\")\n"
+  "            if not np.allclose(pu, pd, atol=1e-4, rtol=0):\n"
+  "                raise ValueError(f\"{f['set']}:{role}: UMA/DFT 원자 좌표 또는 순서 불일치\")\n"
+  "            a_hint = f.get('a_conv_A')\n"
+  "            if a_hint is None and f.get('cell_A') is not None:\n"
+  "                c_arr = np.asarray(f['cell_A'], float)\n"
+  "                if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:\n"
+  "                    a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)\n"
+  "            _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=a_hint)",
+  "            pu = np.zeros((exp_nat, 3))\n"
+  "            if pos_u is not None and pos_d is not None:\n"
+  "                pu, pd = np.asarray(pos_u, float), np.asarray(pos_d, float)\n"
+  "                if not np.allclose(pu, pd, atol=1e-4, rtol=0):\n"
+  "                    raise ValueError('mismatch')\n"
+  "                _check_positions_smap_match(pu, smap_norm, cell3)"),
+ ("FK P0-2 G0 힘 좌표↔자리표 일치 대조",
+  "    if max_d > tol_A:",
+  "    if False:"),
+ ("FK P0-2 G0 힘 smap/dopant_sites/vacancy_sites 키 필수",
+  "            for skey in ('smap', 'dopant_sites', 'vacancy_sites'):\n"
+  "                if skey not in f or f[skey] is None:\n"
+  "                    raise ValueError(f\"{f['set']}:{role}: 국소 집합 재계산에 필요한 {skey} 키가 없다 (공공 0개도 빈 목록 [] 명시 필수)\")",
+  "            if not all(k in f and f[k] is not None for k in ('smap', 'dopant_sites', 'vacancy_sites')):\n"
+  "                seen_keys.append((f['set'], role))\n"
+  "                by_gh.setdefault(gh, []).append({'f': f, 'Fu': Fu, 'Fd': Fd, 'local_idx': list(f['local_idx']), 'syms': list(syms_u), 'pos': pu, 'smap': [], 'dop': [], 'vac': []})\n"
+  "                continue"),
+ ("FK P0-2 G0 힘 local_idx 기하 재계산 일치",
+  "                if sorted(int(i) for i in li) != exp_li:",
+  "                if False:"),
+ ("FK P0-3 SCF/NSCF 밴드 고유값 유한성(NaN) 검사",
+  "    if nonfinite_eig:",
+  "    if False:"),
+ ("FK P0-4 카드 기본 Gaussian 폭(0.005 Ry) 강제",
+  "    if expected_degauss_scf is None:\n        expected_degauss_scf = QE['degauss_Ry']",
+  "    if False:\n        expected_degauss_scf = QE['degauss_Ry']"),
+ ("FK P0-4 역격자 등가 중복 k점(mod 1) 거부",
+  "                if _torus_dist_inf(canon_cryst[a], canon_cryst[b]) <= 1e-4:",
+  "                if False:"),
+ ("FK P0-4 목표 k격자 대칭 궤도 점별 다중도 일치",
+  "            if rep in seen_reps or orbits[rep] != m:",
+  "            if rep in seen_reps:"),
+ ("FK P0-4 개수만 지정 시 Γ 가중치 기준 자동 격자 검증",
+  "            if not matched_any:",
+  "            if False:"),
+ ("FK P1-5 set_field 비-30칸 고정 계획 수정 거부",
+  "    if path not in ALLOWED_SET_FIELDS:",
+  "    if False:"),
+ ("FK P1-5 봉인/재검증 고정 계획 정본 대조",
+  "        if m.get(sec) != canon[sec]:",
+  "        if False:"),
+ ("FK P1-6 fit_b0 양수 유한 B0 필수",
+  "    if not (_num(b0_gpa) and b0_gpa > 0):",
+  "    if False:"),
+ ("FK P1-7 G1 미상 자리(site=None) 순서 추정 거부",
+  "        if st is None:\n            return {'state': 'incomplete', 'why': f\"{src} 에 명시적 자리 표지 site ('8c'/'4b') 가 없다 — 순서 추정 거부\"}",
+  "        if st is None:\n            st = '4b' if by_site['8c'] is not None else '8c'"),
+ ("FK P1-7 G1 8c/4b 동일 출처 복제 차단",
+  "            if v8 is not None and v4 is not None and v8 != '' and v8 == v4:",
+  "            if False:"),
+ ("FK P1-7 G1 G0 criteria.3 누락 시 zr_site_delta_eV 우회 차단",
+  "    if g0_delta is None:\n        return {'state': 'incomplete', 'why': 'G0 검증 Zr 8c−4b DFT 에너지 차 (criteria.3.dft_delta_eV_per_cell) 가 없다 — Q6 판정 불가'}",
+  "    if g0_delta is None and zr_site_delta_eV is None:\n        return {'state': 'incomplete', 'why': 'G0 검증 Zr 8c−4b DFT 에너지 차 (criteria.3.dft_delta_eV_per_cell) 가 없다 — Q6 판정 불가'}\n    if g0_delta is None:\n        g0_delta = zr_site_delta_eV"),
+ ("FK P1-8 상대/절대 QE 저장 경로 구분 보존",
+  "    return posixpath.normpath(s)",
+  "    return posixpath.normpath(s).lstrip('/')"),
+ ("FK P1-10 pick_cstar 정본 궤도 목록 공동 축소 거부",
+  "            if set(exp_tmp) != set(derived):",
+  "            if False:"),
+ ("FK P1-10 e3_summary has_first_shell_vacancy 엄격 bool (미상 보류)",
+  "    if not isinstance(has_first_shell_vacancy, bool):",
+  "    if False:"),
+ ("FK P1-10 e_eff escape_present 엄격 bool (미상 보류)",
+  "    if not isinstance(escape_present, bool):",
+  "    if False:"),
+ ("FK P1-10 e_eff escape_present=False 와 non-undefined 모순 차단",
+  "    if not escape_present and esc_min['status'] != 'undefined':",
+  "    if False:"),
+ ("FK P1-10 rank 중복 후보 원소 거부",
+  "    if dup_els:\n        raise GateRefused",
+  "    if False:\n        raise GateRefused"),
+ ("FK P1-10 rank 봉인 명단 누락 후보 차단",
+  "        if missing_els:\n            roster_blockers.append",
+  "        if False:\n            roster_blockers.append"),
+ ("FK P1-10 rank 봉인 명단 필수 상태(Al 4b 등) 누락 차단",
+  "            if set(states_dict.keys()) != set(exp_st.keys()):",
+  "            if False:"),
+ ("FK P1-10 rank 탈출 홉 ID C* 기하 불일치 차단",
+  "                    if (not isinstance(ehids, (list, tuple)) or len(ehids) != len(set(ehids))\n                            or set(ehids) != set(hplan['hop_ids'])):",
+  "                    if False:"),
+ ("FK P1-11 pressure_GPa 불완전/비유한 응력 거부",
+  "    if isinstance(raw, (list, tuple)) and len(raw) == 6 and all(_num(x) for x in raw):\n"
+  "        v = [float(x) for x in raw]\n"
+  "        s = np.array([[v[0], v[5], v[4]], [v[5], v[1], v[3]], [v[4], v[3], v[2]]], float)\n"
+  "    elif (isinstance(raw, (list, tuple)) and len(raw) == 3\n"
+  "          and all(isinstance(r, (list, tuple)) and len(r) == 3 and all(_num(x) for x in r) for r in raw)):\n"
+  "        s = np.array(raw, float)\n"
+  "        if not np.allclose(s, s.T, atol=1e-5, rtol=0):\n"
+  "            raise ValueError('응력 텐서 3×3 이 대칭이 아니다')\n"
+  "    else:\n"
+  "        raise ValueError(f'응력(stress_GPa) 은 유한한 숫자의 6성분 Voigt 또는 3×3 대칭 행렬이어야 한다: {stress_GPa!r}')",
+  "    s = np.asarray(stress_GPa, float)\n"
+  "    if s.shape == (6,):\n"
+  "        s = np.array([[s[0], s[5], s[4]], [s[5], s[1], s[3]], [s[4], s[3], s[2]]])"),
+ ("FK P1-11 g3_444_verified 엄격 bool (문자열 false 차단)",
+  "                   g3_444_verified=(s.get('g3_444_verified') is True), g3_waiver=s.get('g3_waiver'))",
+  "                   g3_444_verified=bool(s.get('g3_444_verified')), g3_waiver=s.get('g3_waiver'))"),
+ ("FK P1-11 g4_redo_completed 엄격 bool (문자열 false 차단)",
+  "    g4_redo_done = (gates.get('g4_redo_completed') is True)",
+  "    g4_redo_done = bool(gates.get('g4_redo_completed'))"),
+ ("FK P1-11 G4 면제 후보 범위 대조 (Ca 한정 면제 Mg 차단)",
+  "        return all(verify_owner_decision(w, expected_choice='waive', root=root, expected_gate='G4',\n"
+  "                                         candidate=r['element'], required_items=items_req or None)[0]\n"
+  "                   for r in order)",
+  "        return verify_owner_decision(w, expected_choice='waive', root=root, expected_gate='G4')[0]"),
+ ("FK P1-11 G4 면제 항목 범위 대조 (E2 면제 far_KRA 차단)",
+  "            if not isinstance(items, (list, tuple)) or not req_set.issubset({str(x) for x in items}):",
+  "            if False:"),
 ]
 
 # ── dissolution_energy (껍질 LP · 껍질 후보 갈래) ───────────────────────────────
@@ -435,6 +560,9 @@ M_NEB = [
  ("FH P0-4 relaxed_rows 양성 bfgs converged 표지 필수",
   '    if not re.search(r"\\bbfgs converged\\b", seg[:i2], re.I):',
   '    if False:'),
+ ("FK P1-9 relaxed_rows 비유한(NaN/Inf) 최종 좌표 거부",
+  "            if not all(math.isfinite(v) for v in xyz):\n                return None",
+  "            if False:\n                return None"),
 ]
 
 # 두 겹 지킴 · 다른 줄이 같은 오류를 먼저 잡는 곳 — 목록에서 뺀 이유 (조용히 빼지 않는다)
@@ -448,6 +576,14 @@ SKIPPED = [
  ("dissolution", "select_shell · fetch_shell 의 창 None", "select_candidates 의 같은 검사가 먼저 잡는다 — 두 겹 지킴 (그 검사는 목록에 있다)"),
  ("screen", "FH P0-1 봉인 B0 energies_eV 7점 길이 선검사", "바로 아래 fit_b0 의 7점 검사가 같은 6점 에너지 오류를 잡는다 — 두 겹 지킴 (fit_b0 7점 검사는 목록에 있다)"),
  ("screen", "FH P1-6 _resolve_g4_for_rank small/big 한쪽 누락 선검사", "바로 아래 gate_g4(g4_raw['small'], g4_raw['big'], dec) 의 KeyError 가 같은 누락을 잡는다 — 두 겹 지킴"),
+ ("screen", "FH P0-2 G0 결함 도펀트 local_idx 포함", "FK P0-2 에서 smap/dopant_sites/vacancy_sites 필수화 및 local_atoms 기하 재계산 일치 검사가 도펀트 누락을 포함해 전체 국소 집합을 강제한다 — 두 겹 지킴"),
+ ("screen", "FH P0-3 목표 k격자 Γ 다중도 1 검사", "FK P0-4 의 _verify_kgrid_orbits 대칭 궤도 분할·점별 다중도 검사가 Γ 다중도 1 을 포함해 모든 k점 다중도를 강제한다 — 두 겹 지킴"),
+ ("screen", "FK P1-6 봉인 저장 B0/V0 양수 선검사", "바로 아래 fit_b0 양수 유한 B0/V0 검사 + 7점 재적합 대조(B0_REFIT_TOL)가 음수/0 저장값을 함께 차단한다 — 두 겹 지킴"),
+ ("screen", "FK P1-8 상대/절대 _is_abs_qe_path 선검사", "_norm_save_dir 가 선행 '/' 를 보존해 gs_dir != gn_dir 이 상대/절대 불일치를 함께 차단한다 — 두 겹 지킴"),
+ ("screen", "FK P1-8 한쪽 작업 디렉터리만 제공 시 선검사", "상대 경로에 cwd 가 한쪽만 적용되면 한쪽은 절대 경로, 한쪽은 상대 경로가 되어 gs_dir != gn_dir 이 함께 차단한다 — 두 겹 지킴"),
+ ("screen", "P0-2 봉인 B₀ 부피 일정 선검사", "바로 아래 fit_b0(..., expected_fractions=exp_fr, v_ref=v_host) 가 check_b0_schedule 을 동일하게 호출한다 — 두 겹 지킴"),
+ ("screen", "P0-4 선언 k점 블록 수 선검사", "바로 아래 스핀 채널별 len(ch_blocks) != nk_declared 검사가 동일하게 차단한다 — 두 겹 지킴"),
+ ("screen", "P0-4 SCF↔NSCF 원자 수 계보 선검사", "완전 구조 지문(structure_fingerprint)이 nat·axes·tau 를 함께 해시해 불일치를 차단한다 — 두 겹 지킴"),
 ]
 
 TARGETS = {
@@ -463,13 +599,31 @@ def mut_path(tool: Path) -> Path:
     return tool.with_name("_mut_" + tool.name)
 
 
-def is_red(kind: str, stdout: str, rc: int):
-    """→ (빨강?, 요약). nm = 'selftest: N/M' (N ≠ M 또는 줄 없음 = 빨강) · neb = '✅ selftest N/N 통과' 가 없거나 rc ≠ 0 = 빨강."""
+def classify_red(kind: str, stdout: str, stderr: str, rc: int):
+    """P2-12: 빨강을 'expected_fail'(예상 단언 실패) 과 'exception'(예외/요약 누락 크래시) 으로 분리 판독한다.
+    → (빨강?, category ∈ {'green','expected_fail','exception'}, 요약)."""
+    has_tb = ("Traceback (most recent call last):" in (stderr or "")
+              or "Traceback (most recent call last):" in (stdout or ""))
     if kind == "nm":
         m = re.search(r"selftest: (\d+)/(\d+)", stdout)
-        return (m is None or m.group(1) != m.group(2) or rc != 0), (m.group(0) if m else f"crash rc={rc}")
-    m = re.search(r"✅ selftest (\d+)/(\d+) 통과", stdout)
-    return (m is None or rc != 0), (m.group(0) if m else f"rc={rc}")
+        if m and m.group(1) == m.group(2) and rc == 0 and not has_tb:
+            return False, "green", m.group(0)
+        if m and m.group(1) != m.group(2) and not has_tb:
+            return True, "expected_fail", m.group(0)
+        return True, "exception", (m.group(0) if m else f"crash rc={rc}")
+    m_ok = re.search(r"✅ selftest (\d+)/(\d+) 통과", stdout)
+    m_fail = re.search(r"⛔ selftest 실패 (\d+)/(\d+)", stdout)
+    if m_ok and rc == 0 and not has_tb:
+        return False, "green", m_ok.group(0)
+    if m_fail and not has_tb:
+        return True, "expected_fail", m_fail.group(0)
+    return True, "exception", (m_ok.group(0) if m_ok else f"crash rc={rc}")
+
+
+def is_red(kind: str, stdout: str, rc: int):
+    """→ (빨강?, 요약). nm = 'selftest: N/M' (N ≠ M 또는 줄 없음 = 빨강) · neb = '✅ selftest N/N 통과' 가 없거나 rc ≠ 0 = 빨강."""
+    hit, _, summ = classify_red(kind, stdout, "", rc)
+    return hit, summ
 
 
 def first_fail(stdout: str) -> str:
@@ -503,6 +657,14 @@ def _selftest() -> int:
         "[음성] 판독: N ≠ M · 줄 없음 (crash) · 종료코드 ≠ 0 = 빨강 · N/N 이고 0 = 초록")
     chk(is_red("neb", "⛔ selftest 실패 1/121\n   ✗ a\n", 1)[0] and not is_red("neb", "✅ selftest 121/121 통과 (…)\n", 0)[0]
         and is_red("neb", "", 1)[0], "[음성] neb 판독: '⛔ selftest 실패' · 빈 출력 = 빨강 · '✅ … 통과' + 0 = 초록")
+    chk(classify_red("nm", "  ✗ x\nselftest: 80/81\n", "", 1)[:2] == (True, "expected_fail")
+        and classify_red("nm", "selftest: 81/81\n", "", 0)[:2] == (False, "green")
+        and classify_red("nm", "", "Traceback (most recent call last):\nKeyError: 'x'\n", 1)[:2] == (True, "exception")
+        and classify_red("nm", "selftest: 81/81\n", "", 1)[:2] == (True, "exception")
+        and classify_red("neb", "⛔ selftest 실패 1/121\n   ✗ a\n", "", 1)[:2] == (True, "expected_fail")
+        and classify_red("neb", "", "Traceback (most recent call last):\nValueError: x\n", 1)[:2] == (True, "exception")
+        and classify_red("neb", "✅ selftest 121/121 통과\n", "", 0)[:2] == (False, "green"),
+        "[FK P2-12] 예상 단언 실패(expected_fail) vs 예외 종료(exception) vs 초록(green) 분리 판독")
     chk(first_fail("  ✓ a\n  ✗ ② 자리\n  ✗ b\n") == "✗ ② 자리", "[양성] 처음 ✗ 줄을 고른다")
     print(f"selftest: {ok[1]}/{ok[0]}")
     return 0 if ok[0] == ok[1] else 1
@@ -522,8 +684,8 @@ def main() -> int:
     if bad:
         print("⛔ 변이 목록이 도구와 맞지 않는다 — 돌리지 않는다:", bad)
         return 2
-    red = n = 0
-    green = []
+    red = exp_fail = exc_crash = n = 0
+    green, crashes = [], []
     for k, (tool, muts, kind) in todo.items():
         mp = mut_path(tool)
         if mp.exists():
@@ -535,18 +697,25 @@ def main() -> int:
                 mp.write_text(srcs[k].replace(old, new), encoding="utf-8")
                 r = subprocess.run([sys.executable, str(mp), "--selftest"], capture_output=True, text=True, timeout=900,
                                    cwd=str(ROOT))
-                hit, summ = is_red(kind, r.stdout, r.returncode)
+                hit, cat, summ = classify_red(kind, r.stdout, r.stderr, r.returncode)
                 red += hit
+                exp_fail += (cat == "expected_fail")
+                exc_crash += (cat == "exception")
                 n += 1
                 if not hit:
                     green.append(f"{k}: {name}")
+                elif cat == "exception":
+                    crashes.append(f"{k}: {name}")
                 why = first_fail(r.stdout) or ((r.stderr.strip().splitlines() or [''])[-1] if hit else '')
-                print(f"  {'빨강' if hit else '⛔초록'} {name} ({summ}) {why[:110]}", flush=True)
+                tag = "빨강(단언실패)" if cat == "expected_fail" else ("빨강(예외종료)" if cat == "exception" else "⛔초록")
+                print(f"  {tag} {name} ({summ}) {why[:110]}", flush=True)
         finally:
             mp.unlink(missing_ok=True)
     left = [str(mut_path(p)) for p, _, _ in TARGETS.values() if mut_path(p).exists()]
-    print(f"깨기 {red}/{n} 빨강 (" + " · ".join(f"{k} {len(v[1])}" for k, v in todo.items()) + ")"
-          + (f" · 초록 {green}" if green else "") + (f" · ⛔ 사본이 남았다 {left}" if left else ""))
+    print(f"깨기 {red}/{n} 빨강 [예상단언실패 {exp_fail} · 예외종료 {exc_crash}] ("
+          + " · ".join(f"{k} {len(v[1])}" for k, v in todo.items()) + ")"
+          + (f" · 초록 {green}" if green else "") + (f" · 예외목록 {crashes}" if crashes else "")
+          + (f" · ⛔ 사본이 남았다 {left}" if left else ""))
     print(f"목록에서 뺀 줄 {len(SKIPPED)} (두 겹 지킴 · 내부 단언 — 이유는 SKIPPED)")
     return 0 if red == n and not left else 1
 
