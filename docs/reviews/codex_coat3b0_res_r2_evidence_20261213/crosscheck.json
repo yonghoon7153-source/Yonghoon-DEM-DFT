@@ -1,0 +1,35 @@
+{
+  "rounded_inputs_rel_pct_range": {
+    "same_dt18_P_dwell": [
+      5.44044820169077,
+      5.444341066658655
+    ],
+    "same_dt18_P_bar_W": [
+      2.253226166122076,
+      2.2571481204975776
+    ],
+    "mixed_dt36_vs_dt18_P_dwell": [
+      0.5562503126407004,
+      0.560240903588537
+    ],
+    "dt12_half_to_dt36_P_dwell": [
+      0.03823053009648651,
+      0.04225394621674916
+    ],
+    "dt12_to_dt12_half_P_dwell": [
+      4.6559376792777645,
+      4.659869765194889
+    ],
+    "dt12_to_dt12_half_P_bar_W": [
+      4.434831571138738,
+      4.438327270777311
+    ]
+  },
+  "reference": "later value, input uncertainty +/-0.000005",
+  "source_diagnostic_row": "FULL_Y044_R052_s202",
+  "non_production": true,
+  "scope": "R6 and rounded draft values only",
+  "contact_spread_ratio": 0.008592141594194068,
+  "ke_fraction_selected": 0.00014202846177378549,
+  "ke_fraction_all": 0.42675228511427327
+}

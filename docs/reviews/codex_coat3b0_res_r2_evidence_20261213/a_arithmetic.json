@@ -1,0 +1,280 @@
+{
+  "KE_pct_3A1": [
+    0.0006782434323884295,
+    0.0829137149915699
+  ],
+  "KE_pct_3B0": [
+    87.74530509253657,
+    92.88838444825235
+  ],
+  "c309_windows_complete": true,
+  "counts": {
+    "SEPARATED": 49
+  },
+  "details_exact": true,
+  "dt24": {
+    "I_pinch": {
+      "base": 0.1501737641112043,
+      "fine": 0.16193201324458384,
+      "pass": false,
+      "rel_diff": 0.07261225805684107
+    },
+    "P_bar_W": {
+      "base": 0.14659724574743113,
+      "fine": 0.15506252514567326,
+      "pass": false,
+      "rel_diff": 0.05459268375959589
+    },
+    "P_dwell": {
+      "base": 0.0,
+      "fine": 0.0,
+      "pass": false,
+      "rel_diff": null
+    }
+  },
+  "dt36": {
+    "I_pinch": {
+      "base": 0.11724843831767177,
+      "fine": 0.12570582890244097,
+      "pass": false,
+      "rel_diff": 0.06727922371310957
+    },
+    "P_bar_W": {
+      "base": 0.11511367985937769,
+      "fine": 0.1208883240868867,
+      "pass": true,
+      "rel_diff": 0.04776841991256796
+    },
+    "P_dwell": {
+      "base": 0.0,
+      "fine": 0.0,
+      "pass": false,
+      "rel_diff": null
+    }
+  },
+  "effective_factor": 2.7390952965827244,
+  "external_archive_verified": false,
+  "gates": {
+    "G3B0-C": false,
+    "G3B0-L": true,
+    "G3B0-NEG": true
+  },
+  "grid": {
+    "I_pinch": {
+      "R": 0.3848175611378008,
+      "amendment_id": "GC-1",
+      "d1": 0.015033161671919648,
+      "d1_rel": 0.1282163062265183,
+      "d2": -0.03906568511964652,
+      "d2_rel": 0.33318725332445226,
+      "ga_ok": false,
+      "ladder": "grid",
+      "ord_ok": false,
+      "pass": false,
+      "posthoc_amendment": true,
+      "r_below_one_diag": true,
+      "sat": 0.02,
+      "sat_ok": false,
+      "sat_only_no_order_proof": false,
+      "x": [
+        0.14128096176539864,
+        0.1563141234373183,
+        0.11724843831767177
+      ]
+    },
+    "P_bar_W": {
+      "R": 0.7619657184402501,
+      "amendment_id": "GC-1",
+      "d1": 0.027314125111897944,
+      "d1_rel": 0.23727957567914384,
+      "d2": -0.03584692126019813,
+      "d2_rel": 0.3114045290185194,
+      "ga_ok": false,
+      "ladder": "grid",
+      "ord_ok": false,
+      "pass": false,
+      "posthoc_amendment": true,
+      "r_below_one_diag": true,
+      "sat": 0.02,
+      "sat_ok": false,
+      "sat_only_no_order_proof": false,
+      "x": [
+        0.12364647600767788,
+        0.15096060111957582,
+        0.11511367985937769
+      ]
+    },
+    "P_dwell": {
+      "R": 0.0,
+      "amendment_id": "GC-1",
+      "d1": 0.0,
+      "d1_rel": null,
+      "d2": 0.0,
+      "d2_rel": null,
+      "ga_ok": true,
+      "ladder": "grid",
+      "ord_ok": false,
+      "pass": true,
+      "posthoc_amendment": true,
+      "r_below_one_diag": true,
+      "sat": 0.02,
+      "sat_ok": true,
+      "sat_only_no_order_proof": true,
+      "x": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "mismatches": [],
+  "n_gate_rows": 3,
+  "stats": {
+    "S3B0_C18_MU50_DT36_S202": {
+      "KE_pct": 90.49286173678377,
+      "dwell_end": 13763,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 126.74051333578217,
+      "resid_cum": 1.608886954982281e-14,
+      "resid_step": 2.6774033809630193e-17,
+      "separation_steps": [
+        13764,
+        23658,
+        13764,
+        16232,
+        13764,
+        13764,
+        13764
+      ],
+      "steps": 34656,
+      "wall_s": 4392.319230164867
+    },
+    "S3B0_C24_MU50_DT24H_S202": {
+      "KE_pct": 89.02661703331438,
+      "dwell_end": 18351,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 175.74699530108109,
+      "resid_cum": 3.2391722402053904e-14,
+      "resid_step": 2.6800154818224953e-17,
+      "separation_steps": [
+        18352,
+        18352,
+        18352,
+        21440,
+        18352,
+        18352,
+        18352
+      ],
+      "steps": 46208,
+      "wall_s": 8120.917158872355
+    },
+    "S3B0_C24_MU50_DT24_S202": {
+      "KE_pct": 87.74530509253657,
+      "dwell_end": 9176,
+      "dwell_react_deg": 3.1866731153653904,
+      "jn_length": 0.009115189839561682,
+      "ms_per_step": 185.7182055391094,
+      "resid_cum": 2.8540022958704804e-14,
+      "resid_step": 2.695688086979352e-17,
+      "separation_steps": [
+        9177,
+        9177,
+        9177,
+        10531,
+        9177,
+        9177,
+        9177
+      ],
+      "steps": 23105,
+      "wall_s": 4291.0191389811225
+    },
+    "S3B0_C24_MU50_DT36_S202": {
+      "KE_pct": 89.06336013675367,
+      "dwell_end": 13763,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 192.48764765218186,
+      "resid_cum": 2.3136944572895646e-14,
+      "resid_step": 2.6852396835414474e-17,
+      "separation_steps": [
+        13764,
+        13764,
+        13764,
+        15022,
+        13764,
+        13764,
+        13764
+      ],
+      "steps": 34656,
+      "wall_s": 6670.851917034015
+    },
+    "S3B0_C36_MU50_DT36H_S202": {
+      "KE_pct": 92.88838444825235,
+      "dwell_end": 27526,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 400.47837028206936,
+      "resid_cum": 3.8383254869485845e-14,
+      "resid_step": 2.6774033809630193e-17,
+      "separation_steps": [
+        27527,
+        43499,
+        27527,
+        39926,
+        27527,
+        27527,
+        27527
+      ],
+      "steps": 69310,
+      "wall_s": 27757.15584425023
+    },
+    "S3B0_C36_MU50_DT36_S101": {
+      "KE_pct": 89.05166995616834,
+      "dwell_end": 13763,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 348.56918277293914,
+      "resid_cum": 4.199422309762562e-14,
+      "resid_step": 2.695688086979352e-17,
+      "separation_steps": [
+        13764,
+        13764,
+        13764,
+        15802,
+        13764,
+        13764,
+        13764
+      ],
+      "steps": 34656,
+      "wall_s": 12080.013598178979
+    },
+    "S3B0_C36_MU50_DT36_S202": {
+      "KE_pct": 91.41448565263269,
+      "dwell_end": 13763,
+      "dwell_react_deg": 0.0,
+      "jn_length": 0.0,
+      "ms_per_step": 367.0904310081014,
+      "resid_cum": 1.598187789861867e-14,
+      "resid_step": 2.6852396835414474e-17,
+      "separation_steps": [
+        13764,
+        17533,
+        13764,
+        15803,
+        13764,
+        13764,
+        13764
+      ],
+      "steps": 34656,
+      "wall_s": 12721.885977016762
+    }
+  },
+  "sum_display_s": "76034.2",
+  "sum_elapsed_s": "76034.1628644983305",
+  "table_cells": 98,
+  "verdict": "3B0_HOLD",
+  "wall_h": 7.710794444444445,
+  "wall_s": 27758.86
+}

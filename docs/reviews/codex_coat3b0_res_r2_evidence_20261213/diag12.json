@@ -1,0 +1,98 @@
+{
+  "status": "COMPLETE",
+  "steps_done": 17554,
+  "I_pinch": 0.9313228758068329,
+  "P_bar_W": 0.5346183379888874,
+  "P_dwell": 0.4736537556241176,
+  "L_c_jn_total": 0.0877269158032917,
+  "L_c_jn_per_disk": [
+    0.0,
+    0.0,
+    0.0,
+    0.03985995115546078,
+    0.0,
+    0.0,
+    0.04786696464783092
+  ],
+  "theta_react_dwell_end_deg": {
+    "eps_half": 34.31746009604203,
+    "eps": 34.31746009604203,
+    "eps_double": 34.31746009604203
+  },
+  "ke_over_e_tot_release_start": 0.42675228511427327,
+  "u_el_release_start_per_disk": [
+    1.9879511143842807e-08,
+    2.447893399734879e-07,
+    1.8401641154804843e-08,
+    3.118107677353795e-06,
+    8.307597750005962e-08,
+    1.82486002608794e-07,
+    3.7570985403193596e-06
+  ],
+  "bar_theta_react_total_deg": {
+    "eps_half": 0.0,
+    "eps": 0.0,
+    "eps_double": 0.0
+  },
+  "n_separated": 7,
+  "n_attached": 0,
+  "n_domain_exit": 0,
+  "max_abs_y_blade_err_dwell": 0.0,
+  "scope": "R6_DIAGNOSTIC_ONLY",
+  "physics_result": false,
+  "seed": 202,
+  "cells": 12,
+  "numpy": "2.5.5",
+  "dt": 0.0008985468065918232,
+  "max_registered_cum_res": 6.56134219179778e-14,
+  "disk_support": {
+    "3": {
+      "n_nodes": 11,
+      "length": 0.03985995115546078
+    },
+    "6": {
+      "n_nodes": 14,
+      "length": 0.04786696464783092
+    }
+  },
+  "blade_projection": {
+    "PINCH": {
+      "steps": 9161,
+      "n_jbn_positive": 8312,
+      "max_jbn": 5.963768692106171e-06
+    },
+    "DWELL": {
+      "steps": 1113,
+      "n_jbn_positive": 1113,
+      "max_jbn": 3.214668908589959e-06
+    },
+    "RELEASE": {
+      "steps": 5054,
+      "n_jbn_positive": 635,
+      "max_jbn": 2.1707208345277488e-06
+    },
+    "HOLD_FREE": {
+      "steps": 2226,
+      "n_jbn_positive": 0,
+      "max_jbn": 0.0
+    }
+  },
+  "pinched_ids": [
+    3,
+    6
+  ],
+  "elastic_gt_1e_6_ids": [
+    3,
+    6
+  ],
+  "u_el_pinched": 6.875206217673155e-06,
+  "ke_pinched": 9.766136704110397e-10,
+  "ke_over_ke_plus_el_pinched": 0.00014202846177378549,
+  "dwell_second_half": {
+    "samples": 557,
+    "mean": 0.4736537556241176,
+    "minimum": 0.467316937760095,
+    "maximum": 0.4827499212983864,
+    "cv": 0.008592141594194068
+  }
+}

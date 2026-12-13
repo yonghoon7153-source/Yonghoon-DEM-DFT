@@ -1,0 +1,105 @@
+{
+  "request_id": "COAT3B0-RES-R2-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "target_commit": "39d91f389b19a1d1cc0da96856af90d0caeab766",
+  "source_commit": "8ae12603bb4d00e37326b98f4fcf00d98ccca71e",
+  "review_tree": "16b65ece8d1a799ffba0910d823fdb069893d7ca",
+  "input_sha256": "189cb51e55b2827266e0ca21c4ad9f4823bb84aadd2ebca26625a40613615b17",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "verdict": {
+    "A": "GO",
+    "B": "HOLD"
+  },
+  "dispositions": {
+    "part_A_seal": "GO",
+    "part_B_test_first_implementation": "HOLD",
+    "stage3b0_official": "3B0_HOLD",
+    "stage3b1_entry": "BLOCKED",
+    "production_authorized": false
+  },
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 로컬 격리 클론. 표준 라이브러리 산술 후 동결 평가기로 별도 대조.",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "counts": {
+    "P0": 0,
+    "P1": 2,
+    "P2": 2,
+    "P3": 0
+  },
+  "answers": {
+    "R1": "GO. SHA256SUMS 10/10, provenance 22/22 (17 distinct paths), hygiene 0. External archive not verified.",
+    "R2": "GO. Exact independent details and evaluator output. L and NEG pass, C fails. Official 3B0_HOLD retained.",
+    "R3": "GO. 98/98 cells, three gates, elapsed totals and pair/mesh figures match. A-01 limits the pre-release interpretation.",
+    "R4": "GO. 6 geometries, 5 schedules and 17 estimates match. Max error 3.767652856367931e-11. Minimum cohesive ratio 24.1932538.",
+    "R5": "HOLD. B-01 and B-02 change acceptance on synthetic boundary inputs. The zero-load exclusion, diagnostic I_pinch, post hoc label and I4-D01/D02 corrections check out.",
+    "R6": "One unregistered 12c diagnostic reproduces positive pressure and contact on disks 3 and 6. No positive blade impulse in HOLD_FREE. Additional boundary tests specified.",
+    "R7": "Locked assets unchanged. 94/94 tests passed without warnings. Seal GO, implementation HOLD."
+  },
+  "findings": [
+    {
+      "id": "A-01",
+      "part": "A",
+      "severity": "P2",
+      "blocking": false,
+      "location": "README §3 and draft §0",
+      "observation": "One arm still has AM contact at DWELL end. Disk 3 separates during RELEASE at step 10531.",
+      "remedy": "State 6/7 zero AM arcs at DWELL end and 49/49 separated in the tail separately.",
+      "evidence": [
+        "official.json",
+        "a_arithmetic.json"
+      ]
+    },
+    {
+      "id": "B-01",
+      "part": "B",
+      "severity": "P1",
+      "blocking": true,
+      "location": "v3.0 §2-3, §3-1, Q3",
+      "observation": "Roundoff makes a single-point width positive. Synthetic C flips, mixed energy denominator is quadrupled.",
+      "remedy": "Preserve raw widths and count distinct positive angular support. Set decision width to zero below two directions, center first and recompute the subset, totals and ratios.",
+      "evidence": [
+        "b_contract.json",
+        "support.json",
+        "support_alt.json"
+      ]
+    },
+    {
+      "id": "B-02",
+      "part": "B",
+      "severity": "P1",
+      "blocking": true,
+      "location": "v3.0 §3-1, coating_mpm_stage3b.py L2241-2248",
+      "observation": "Unqualified 1e-15 tolerance disagrees with inherited ledger acceptance under both absolute and relative interpretations.",
+      "remedy": "Pin abs(a-m) <= 1e-12 * max(abs(a),abs(m)) and exercise the original helper in both directions.",
+      "evidence": [
+        "official.json"
+      ]
+    },
+    {
+      "id": "B-03",
+      "part": "B",
+      "severity": "P2",
+      "blocking": false,
+      "location": "v3.0 §1-3",
+      "observation": "Selected contact is supported, whole-cluster quasi-static equilibrium and convergence remain unproven. Same-dt pilot P_dwell difference is 5.44%.",
+      "remedy": "Separate the pilot, selected subset and full cluster from the registered ladder.",
+      "evidence": [
+        "diag12.json",
+        "crosscheck.json"
+      ]
+    }
+  ],
+  "not_verified": [
+    "External stage3b0_receipt_1213.tgz bytes, owner and internal nine digests",
+    "Original production histories and execution environment",
+    "Other pilot runs and r2 production behavior or cost",
+    "Physical W_ad conversion"
+  ],
+  "production_runs": 0,
+  "remote_access": false,
+  "original_repo_modified": false
+}
