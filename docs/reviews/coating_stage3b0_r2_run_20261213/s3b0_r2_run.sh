@@ -54,14 +54,14 @@ d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coatin
 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
-af2f4b80cd1f48c46fcffcfc1183cc43b45e28c5f18547a83fa0411d44c23bb0  scripts/coating_mpm_stage3b_r2.py
+fac01b946e437d10b9daef286bce77b4009e0110b9953018f7a2aa0a33075872  scripts/coating_mpm_stage3b_r2.py
 6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
 acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
 5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
 50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
 38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22  scripts/test_coating_mpm_stage3a.py
 d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6  scripts/test_coating_mpm_stage3b.py
-b790a83287455f97dad200c8584cf64cddfc631085ecbc8dbcfc8f19bfa7dbde  scripts/test_coating_mpm_stage3b_r2.py
+52c3ec0358c9fd983b0950766a9bc3592a249c2e9fd397aa9073c70efea4d4f8  scripts/test_coating_mpm_stage3b_r2.py
 e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c  scripts/test_coating_stage3a0_amendment_and_contact.py
 "
 
@@ -69,9 +69,26 @@ is_safe_uint() {
     local v="$1"
     local max_v="$2"
     printf '%s' "$v" | awk -v mx="$max_v" '
-        /^[0-9]+$/ && length($0) <= 7 { if (($0 + 0) <= mx) exit 0 }
+        /^(0|[1-9][0-9]*)$/ && length($0) <= 7 { if (($0 + 0) <= mx) exit 0 }
         { exit 1 }
     '
+}
+
+strict_sha256_file() {
+    local target="$1"
+    local raw rc nlines digest
+    raw="$(sha256sum "$target" 2>/dev/null)"
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+        return 1
+    fi
+    nlines="$(printf '%s\n' "$raw" | awk 'NF {c++} END {print c+0}')"
+    digest="$(printf '%s\n' "$raw" | awk 'NR==1 && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ {print $1}')"
+    if [ "$nlines" -eq 1 ] && [ -n "$digest" ]; then
+        printf '%s\n' "$digest"
+        return 0
+    fi
+    return 1
 }
 
 verify_code_pins() {
@@ -108,6 +125,7 @@ SHA_LIST
 }
 
 do_check() {
+    local check_mode="${1:-normal}"
     local fail=0
     echo "=== Coating Stage 3B-0 r2 (7-Disk W_ad=0 Baseline v3.2 · 7 arms · mode=${RUN_MODE} · role=${HOST_ROLE}) check ==="
 
@@ -130,8 +148,10 @@ do_check() {
             ;;
     esac
 
-    # RI-09: block start/check if a prior dry-bench failed or exceeded 36h budget (bypassed only while re-running dry-bench)
-    if [ "${SKIP_DRY_BENCH_MARKER:-0}" -ne 1 ] && [ -f "$RUN/.dry_bench_last_status" ]; then
+    # RI-09: block start/check if a prior dry-bench failed or exceeded 36h budget (only internal dry-bench call skips)
+    if [ "$check_mode" = "__internal_dry_bench__" ]; then
+        :
+    elif [ -f "$RUN/.dry_bench_last_status" ]; then
         local db_st
         db_st="$(cat "$RUN/.dry_bench_last_status" 2>/dev/null | tr -d '[:space:]')"
         if [ "$db_st" = "OK" ]; then
@@ -228,7 +248,7 @@ do_check() {
             else
                 used_cpus="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '
                     NF == 0 { next }
-                    NF == 2 && $2 ~ /^[0-9]+$/ && length($2) <= 7 { if ($1 == q) s += $2; next }
+                    NF == 2 && $2 ~ /^(0|[1-9][0-9]*)$/ && length($2) <= 7 { if ($1 == q) s += $2; next }
                     { bad = 1; exit }
                     END { if (bad || s > 1000000) print "INVALID"; else print s + 0 }
                 ')"
@@ -236,7 +256,7 @@ do_check() {
                     if [ "$workers_ok" -eq 1 ] && [ "$SLURM_CPUS" -lt "$WORKERS" ]; then
                         echo "  FAIL SLURM_CPUS=${SLURM_CPUS} < WORKERS=${WORKERS} (under-allocated Slurm CPUs)"
                         fail=$((fail + 1))
-                    elif [ $((used_cpus + SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
+                    elif [ $((10#$used_cpus + 10#$SLURM_CPUS)) -le "$SLURM_CPU_CAP" ]; then
                         echo "  OK qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} <= cap=${SLURM_CPU_CAP}"
                     else
                         echo "  FAIL qos ${SLURM_QOS}: used=${used_cpus} + req=${SLURM_CPUS} > cap=${SLURM_CPU_CAP}"
@@ -317,8 +337,13 @@ do_check() {
 }
 
 do_dry_bench() {
-    SKIP_DRY_BENCH_MARKER=1 do_check || return 2
     mkdir -p "$RUN"
+    if do_check "__internal_dry_bench__"; then
+        :
+    else
+        echo "FAIL" > "$RUN/.dry_bench_last_status"
+        return 2
+    fi
     echo "=== Running V2-B02 2-stage non-contact + contact-active dry timing benchmark (r2 52,660 / 105,319 steps) ==="
     local db_out db_rc db_ok
     db_out="$("$PY_VENV" "$CODE_ROOT/scripts/coating_mpm_stage3b_r2.py" --dry-bench)"
@@ -630,6 +655,54 @@ ENV_JSON
         return 2
     fi
 
+    # RI-05: pre-unpack archive member integrity check (exact 10 unique regular files, neutral 0:0 owner, no duplicate/symlink/unsafe paths)
+    local tar_chk
+    tar_chk="$("$PY_VENV" -c '
+import posixpath, sys, tarfile
+tgz = sys.argv[1]
+arms = sys.argv[2].split()
+want = {"stage3b0_r2_summary.json", "env_host.json", "SHA256SUMS.txt"}
+for a in arms:
+    want.add(a + "/arm_receipt.json")
+regs = []
+with tarfile.open(tgz, "r:gz") as tf:
+    for m in tf.getmembers():
+        if not (m.uid == 0 and m.gid == 0 and not m.uname and not m.gname):
+            print("BAD:owner")
+            raise SystemExit(0)
+        raw = m.name
+        if raw.startswith("/"):
+            print("BAD:abs_path")
+            raise SystemExit(0)
+        norm = posixpath.normpath(raw)
+        if norm == "..":
+            print("BAD:parent_ref")
+            raise SystemExit(0)
+        if norm.startswith("../") or "/../" in norm:
+            print("BAD:parent_ref")
+            raise SystemExit(0)
+        if m.isfile():
+            regs.append(norm)
+        elif m.isdir():
+            continue
+        else:
+            print("BAD:non_regular_member")
+            raise SystemExit(0)
+if len(regs) == len(set(regs)) and set(regs) == want:
+    print("OK")
+elif len(regs) == len(set(regs)):
+    print("BAD:member_set_mismatch")
+else:
+    print("BAD:duplicate_member")
+' "$tmp_tgz" "$EXPECTED_ARMS" 2>/dev/null || echo "BAD:tar_inspect_err")"
+    if [ "$tar_chk" = "OK" ]; then
+        :
+    else
+        echo "STOP archive member integrity verification failed (${tar_chk})"
+        rm -f "$tmp_tgz" "$expected_sums"
+        return 2
+    fi
+
     local vdir="$RUN/.bundle_verify"
     rm -rf "$vdir"
     mkdir -p "$vdir"
@@ -697,26 +770,56 @@ print("OK" if ok else "BAD")
         return 2
     fi
 
-    # RI-06: verify atomic promotion and final digest exit codes before reporting success
+    # RI-06: verify strict 64-hex digest before promotion, back up prior archive, promote, and verify final digest (rollback on failure)
+    local tmp_sha tmp_sha_rc
+    tmp_sha="$(strict_sha256_file "$tmp_tgz")"
+    tmp_sha_rc=$?
+    if [ "$tmp_sha_rc" -ne 0 ] || [ -z "$tmp_sha" ]; then
+        echo "STOP failed to compute pre-promotion sha256 for stage3b0_r2_receipt.tgz"
+        rm -rf "$vdir"
+        rm -f "$tmp_tgz" "$expected_sums"
+        return 2
+    fi
+
+    local prev_tgz="$RUN/.stage3b0_r2_receipt.prev.tgz"
+    local had_prev=0
+    rm -f "$prev_tgz"
+    if [ -f "$tgz" ]; then
+        if cp -p "$tgz" "$prev_tgz"; then
+            had_prev=1
+        else
+            echo "STOP failed to back up prior stage3b0_r2_receipt.tgz before promotion"
+            rm -rf "$vdir"
+            rm -f "$tmp_tgz" "$expected_sums" "$prev_tgz"
+            return 2
+        fi
+    fi
+
     if mv -f "$tmp_tgz" "$tgz"; then
         :
     else
         echo "STOP failed to promote verified archive to stage3b0_r2_receipt.tgz"
         rm -rf "$vdir"
-        rm -f "$tmp_tgz" "$expected_sums"
+        rm -f "$tmp_tgz" "$expected_sums" "$prev_tgz"
         return 2
     fi
     rm -rf "$vdir"
     rm -f "$expected_sums"
 
     local tgz_sha sha_rc
-    tgz_sha="$(sha256sum "$tgz" 2>/dev/null | awk '{print $1}')"
+    tgz_sha="$(strict_sha256_file "$tgz")"
     sha_rc=$?
-    if [ "$sha_rc" -eq 0 ] && [ -f "$tgz" ] && [ -n "$tgz_sha" ]; then
+    if [ "$sha_rc" -eq 0 ] && [ -f "$tgz" ] && [ "$tgz_sha" = "$tmp_sha" ]; then
+        rm -f "$prev_tgz"
         echo "BUNDLED file=stage3b0_r2_receipt.tgz class=verified_complete verdict=${recomp_verdict} arms=7 sha256=${tgz_sha}"
         return 0
     else
-        echo "STOP failed to hash promoted stage3b0_r2_receipt.tgz (rc=${sha_rc})"
+        if [ "$had_prev" -eq 1 ] && [ -f "$prev_tgz" ]; then
+            mv -f "$prev_tgz" "$tgz" >/dev/null 2>&1 || true
+        else
+            rm -f "$tgz"
+        fi
+        echo "STOP failed to verify final archive sha256 for stage3b0_r2_receipt.tgz (rc=${sha_rc})"
         return 2
     fi
 }
@@ -799,12 +902,15 @@ print(r2.evaluate_stage3b0_r2_suite(recs).get("verdict", "3B0_R2_HOLD"))
   "limit_s": ${LIMIT_S}
 }
 ENV_PART_JSON
+    local expected_part_sums="$RUN/.bundle_partial_expected.sha256"
+    rm -f "$expected_part_sums"
     (cd "$stage" && find . -type f -not -name 'SHA256SUMS.txt' | sed 's|^\./||' | sort | xargs sha256sum > SHA256SUMS.txt)
     if (cd "$stage" && sha256sum -c --quiet SHA256SUMS.txt); then
-        :
+        cp "$stage/SHA256SUMS.txt" "$expected_part_sums"
     else
         echo "STOP partial staged SHA256SUMS.txt self-verification failed"
         rm -rf "$stage"
+        rm -f "$expected_part_sums"
         return 2
     fi
 
@@ -816,24 +922,100 @@ ENV_PART_JSON
     rm -rf "$stage"
     if [ "$tar_rc" -ne 0 ]; then
         echo "STOP partial tar failed (rc=${tar_rc})"
+        rm -f "$tmp_ptgz" "$expected_part_sums"
+        return 2
+    fi
+
+    # RI-05: partial archive member uniqueness & neutral owner check
+    local ptar_chk
+    ptar_chk="$("$PY_VENV" -c '
+import posixpath, sys, tarfile
+tgz, sums = sys.argv[1], sys.argv[2]
+want = {"SHA256SUMS.txt"}
+with open(sums, "r", encoding="utf-8") as fh:
+    for ln in fh:
+        ln = ln.strip()
+        if ln:
+            want.add(ln[66:])
+regs = []
+with tarfile.open(tgz, "r:gz") as tf:
+    for m in tf.getmembers():
+        if not (m.uid == 0 and m.gid == 0 and not m.uname and not m.gname):
+            print("BAD:owner")
+            raise SystemExit(0)
+        raw = m.name
+        if raw.startswith("/"):
+            print("BAD:abs_path")
+            raise SystemExit(0)
+        norm = posixpath.normpath(raw)
+        if norm == ".." or norm.startswith("../") or "/../" in norm:
+            print("BAD:parent_ref")
+            raise SystemExit(0)
+        if m.isfile():
+            regs.append(norm)
+        elif m.isdir():
+            continue
+        else:
+            print("BAD:non_regular_member")
+            raise SystemExit(0)
+if len(regs) == len(set(regs)) and set(regs) == want:
+    print("OK")
+elif len(regs) == len(set(regs)):
+    print("BAD:member_set_mismatch")
+else:
+    print("BAD:duplicate_member")
+' "$tmp_ptgz" "$expected_part_sums" 2>/dev/null || echo "BAD:tar_inspect_err")"
+    rm -f "$expected_part_sums"
+    if [ "$ptar_chk" = "OK" ]; then
+        :
+    else
+        echo "STOP partial archive member integrity verification failed (${ptar_chk})"
         rm -f "$tmp_ptgz"
         return 2
+    fi
+
+    # RI-06: pre-promotion & post-promotion strict 64-hex digest with rollback
+    local tmp_psha tmp_psha_rc
+    tmp_psha="$(strict_sha256_file "$tmp_ptgz")"
+    tmp_psha_rc=$?
+    if [ "$tmp_psha_rc" -ne 0 ] || [ -z "$tmp_psha" ]; then
+        echo "STOP failed to compute pre-promotion sha256 for partial archive"
+        rm -f "$tmp_ptgz"
+        return 2
+    fi
+    local prev_ptgz="$RUN/.stage3b0_r2_partial_receipt.prev.tgz"
+    local had_pprev=0
+    rm -f "$prev_ptgz"
+    if [ -f "$ptgz" ]; then
+        if cp -p "$ptgz" "$prev_ptgz"; then
+            had_pprev=1
+        else
+            echo "STOP failed to back up prior partial archive"
+            rm -f "$tmp_ptgz" "$prev_ptgz"
+            return 2
+        fi
     fi
     if mv -f "$tmp_ptgz" "$ptgz"; then
         :
     else
         echo "STOP failed to promote partial archive"
-        rm -f "$tmp_ptgz"
+        rm -f "$tmp_ptgz" "$prev_ptgz"
         return 2
     fi
     local ptgz_sha psha_rc
-    ptgz_sha="$(sha256sum "$ptgz" 2>/dev/null | awk '{print $1}')"
+    ptgz_sha="$(strict_sha256_file "$ptgz")"
     psha_rc=$?
-    if [ "$psha_rc" -eq 0 ] && [ -f "$ptgz" ] && [ -n "$ptgz_sha" ]; then
+    if [ "$psha_rc" -eq 0 ] && [ -f "$ptgz" ] && [ "$ptgz_sha" = "$tmp_psha" ]; then
+        rm -f "$prev_ptgz"
         echo "BUNDLED_PARTIAL file=stage3b0_r2_partial_receipt.tgz class=partial_or_unverified verdict=${recomp_v} arms=${found_arms}/7 sha256=${ptgz_sha}"
         return 0
     else
-        echo "STOP failed to hash promoted partial archive"
+        if [ "$had_pprev" -eq 1 ] && [ -f "$prev_ptgz" ]; then
+            mv -f "$prev_ptgz" "$ptgz" >/dev/null 2>&1 || true
+        else
+            rm -f "$ptgz"
+        fi
+        echo "STOP failed to verify final partial archive sha256 for stage3b0_r2_partial_receipt.tgz (rc=${psha_rc})"
         return 2
     fi
 }

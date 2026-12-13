@@ -229,7 +229,10 @@ def _validate_strict_int_1d(obj: Any, *, name: str) -> np.ndarray:
         if isinstance(x, bool) or isinstance(x, np.bool_) or not isinstance(x, (int, np.integer)):
             raise ValueError(f"{name} contains non-integer entry: {x!r}")
         out.append(int(x))
-    return np.asarray(out, dtype=np.int64)
+    try:
+        return np.asarray(out, dtype=np.int64)
+    except OverflowError as exc:
+        raise ValueError(f"{name} contains integer out of int64 range") from exc
 
 
 def compute_lc_jn_corrected_lattice(
@@ -443,6 +446,8 @@ def run_stage3b_r2_cluster_arm(
         ph: {"steps": 0, "n_jbn_positive": 0, "max_jbn": 0.0}
         for ph in ("PINCH", "DWELL", "RELEASE", "HOLD_FREE")
     }
+    dwell_sh_steps = 0
+    dwell_sh_jbn: list[float] = []
 
     orig_compute_lc_jn = cm.compute_lc_jn
     orig_project_blade = s3b.pilot.project_top_blade_unilateral
@@ -481,8 +486,10 @@ def run_stage3b_r2_cluster_arm(
         *args: Any,
         **kwargs: Any,
     ) -> Any:
-        nonlocal ke_release_captured, ke_release_sum_consistent
+        nonlocal ke_release_captured, ke_release_sum_consistent, dwell_sh_steps
         pname_now: str | None = None
+        ph_step_now = 0
+        n_ph_now = 0
         frame = inspect.currentframe()
         try:
             caller = frame.f_back if frame is not None else None
@@ -493,7 +500,9 @@ def run_stage3b_r2_cluster_arm(
             ):
                 loc = caller.f_locals
                 pname_now = str(loc.get("pname", ""))
-                if pname_now == "RELEASE" and loc.get("ph_step") == 1 and not ke_release_captured:
+                ph_step_now = int(loc.get("ph_step", 0))
+                n_ph_now = int(loc.get("n_ph", 0))
+                if pname_now == "RELEASE" and ph_step_now == 1 and not ke_release_captured:
                     se_ids_l = loc["se_ids"]
                     vol_l = loc["vol"]
                     v_l = loc["v"]
@@ -519,6 +528,9 @@ def run_stage3b_r2_cluster_arm(
                 bd["n_jbn_positive"] += 1
             if j_bn_v > bd["max_jbn"]:
                 bd["max_jbn"] = j_bn_v
+            if pname_now == "DWELL" and n_ph_now > 0 and ph_step_now >= (n_ph_now // 2) + 1:
+                dwell_sh_steps += 1
+                dwell_sh_jbn.append(j_bn_v)
         return ret
 
     cm.compute_lc_jn = _observe_lc
@@ -608,6 +620,10 @@ def run_stage3b_r2_cluster_arm(
             **blade_diag,
             "n_hold_free_jbn_pos": int(blade_diag["HOLD_FREE"]["n_jbn_positive"]),
             "max_hold_free_jbn": float(blade_diag["HOLD_FREE"]["max_jbn"]),
+        },
+        "dwell_second_half_diag": {
+            "steps": int(dwell_sh_steps),
+            "jbn_sum": float(math.fsum(dwell_sh_jbn)),
         },
     })
     return s3b._sanitize_json(res_out)
@@ -815,6 +831,9 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
         errs.append("dt_eff_mismatch_or_nonfinite")
 
     adh = s3b._safe_dict(r.get("adhesion"))
+    exp_adh_en = bool(float(sp["w_ad"]) > 0.0)
+    if type(adh.get("enabled")) is not bool or adh.get("enabled") is not exp_adh_en:
+        errs.append(f"adhesion_enabled_mismatch:{adh.get('enabled')}!={exp_adh_en}")
     nsub_v = s3b._safe_exact_int(adh.get("n_sub"))
     if nsub_v is None or nsub_v != int(sp["n_sub"]):
         errs.append(f"n_sub:{adh.get('n_sub')}!={sp['n_sub']}")
@@ -1042,14 +1061,19 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
             errs.append(f"{tag}_sum_overflow")
             return None
 
-    # RI-01: mandatory per_disk_tail_am_jn_max (and consistency with non-attached categories) + n_unobserved == 0
-    if "n_unobserved" in r and s3b._safe_exact_int(r.get("n_unobserved")) != 0:
-        errs.append("n_unobserved_nonzero")
+    # RI-01: mandatory explicit n_unobserved == 0, tail AM impulse & tail active cohesion matched to frozen classifier
+    if "n_unobserved" not in r or s3b._safe_exact_int(r.get("n_unobserved")) != 0:
+        errs.append("n_unobserved_missing_or_nonzero")
     tail_jns_l = _chk_len7_nonneg_float("per_disk_tail_am_jn_max")
-    if cats_ok and tail_jns_l is not None:
+    tail_coh_l = _chk_len7_nonneg_int("per_disk_tail_active_coh_max")
+    if float(sp["w_ad"]) == 0.0 and tail_coh_l is not None:
+        if any(c != 0 for c in tail_coh_l):
+            errs.append("tail_active_coh_nonzero_on_wad0")
+    if cats_ok and tail_jns_l is not None and tail_coh_l is not None:
         for d in range(7):
-            if cats[d] != "ATTACHED" and tail_jns_l[d] != 0.0:
-                errs.append(f"tail_am_jn_nonzero_for_nonattached_disk_{d}")
+            exp_cat = s3b.classify_disk_3cat(cats[d] == "DOMAIN_EXIT", [tail_jns_l[d]], [tail_coh_l[d]])
+            if exp_cat != cats[d]:
+                errs.append(f"tail_classifier_mismatch_disk_{d}:{cats[d]}!={exp_cat}")
 
     n_pos_l = _chk_len7_nonneg_int("n_pos_am_nodes_dwell_end_per_disk")
     n_dir_l = _chk_len7_nonneg_int("n_distinct_am_dir_dwell_end_per_disk")
@@ -1151,6 +1175,33 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                     if not _rel_match(e_tot_cl_v, exp_etot):
                         errs.append("e_tot_release_start_cluster_mismatch")
 
+                    # RI-02: cluster release-start energy ratio & cluster Lambda_jn / Lambda_theta consistency
+                    exp_cluster_ratios: dict[str, float | None] = {
+                        "ke_over_e_tot_release_start": (ke_cl_v / e_tot_cl_v) if e_tot_cl_v > 0.0 else None,
+                        "Lambda_jn": (
+                            (0.0 if w_v == 0.0 else (w_v * float(exp_raw_tot) / e_tot_cl_v))
+                            if (e_tot_cl_v > 0.0 and exp_raw_tot is not None)
+                            else None
+                        ),
+                        "Lambda_theta": (
+                            (0.0 if w_v == 0.0 else (w_v * float(lc_th_v) / e_tot_cl_v))
+                            if e_tot_cl_v > 0.0
+                            else None
+                        ),
+                    }
+                    for ck, exp_cv in exp_cluster_ratios.items():
+                        if ck not in r:
+                            errs.append(f"{ck}_missing")
+                        else:
+                            got_cv = r.get(ck)
+                            if exp_cv is None:
+                                if got_cv is not None:
+                                    errs.append(f"{ck}_expected_none")
+                            else:
+                                gv_c = s3b._safe_finite_float(got_cv)
+                                if not _rel_match(gv_c, float(exp_cv)):
+                                    errs.append(f"{ck}_mismatch")
+
                 for lk in ("ke_over_e_tot_pinched_release_start", "Lambda_jn_pinched_el", "Lambda_theta_pinched_el"):
                     ev_l = exp_pin[lk]
                     got_l = r.get(lk)
@@ -1195,6 +1246,64 @@ def _verify_arm_spec_and_ledger_r2(r: Any, sp: dict[str, Any], *, require_tcoh_2
                 errs.append(f"blade_projection_diag_{ph_k}_max_jbn_invalid")
             elif pn is not None and ((pn == 0) != (pm == 0.0)):
                 errs.append(f"blade_projection_diag_{ph_k}_zero_pos_contradiction")
+
+        # RI-02: analytical blade-impulse upper bounds for DWELL (P_dwell) & PINCH (I_pinch, P_bar_W*)
+        scale_bn = float(cm.SIGMA_Y * cm.D_SE * 3.0)
+        dw_sub = bdiag.get("DWELL")
+        if isinstance(dw_sub, dict):
+            dw_k = s3b._safe_exact_int(dw_sub.get("n_jbn_positive"))
+            dw_jmax = s3b._safe_finite_float(dw_sub.get("max_jbn"))
+            p_dw_v = s3b._safe_finite_float(r.get("P_dwell"))
+            dw_lo_p, dw_hi_p, _, dt_dw_p, _, _ = phase_bounds["DWELL"]
+            n_dw_p = dw_hi_p - dw_lo_p + 1
+            n_half_dw = n_dw_p - (n_dw_p // 2)
+            denom_dw = dt_dw_p * scale_bn
+            if dw_k is not None and dw_jmax is not None and dw_k >= 0 and dw_jmax >= 0.0 and p_dw_v is not None and p_dw_v >= 0.0:
+                if dw_k == 0:
+                    if p_dw_v != 0.0:
+                        errs.append("P_dwell_nonzero_with_zero_dwell_blade_impulse")
+                else:
+                    p_dw_ub = (dw_jmax * min(1.0, float(dw_k) / float(n_half_dw))) / denom_dw
+                    if p_dw_v > p_dw_ub * (1.0 + 1e-12):
+                        errs.append("P_dwell_exceeds_blade_impulse_upper_bound")
+                if "dwell_second_half_diag" in r:
+                    dsh = r.get("dwell_second_half_diag")
+                    if not isinstance(dsh, dict):
+                        errs.append("dwell_second_half_diag_not_dict")
+                    else:
+                        sh_st = s3b._safe_exact_int(dsh.get("steps"))
+                        sh_sum = s3b._safe_finite_float(dsh.get("jbn_sum"))
+                        if sh_st != n_half_dw or sh_sum is None or sh_sum < 0.0:
+                            errs.append("dwell_second_half_diag_invalid")
+                        else:
+                            if dw_k == 0 and sh_sum != 0.0:
+                                errs.append("dwell_second_half_diag_sum_nonzero_when_k0")
+                            if sh_sum > dw_jmax * float(min(dw_k, n_half_dw)) * (1.0 + 1e-12):
+                                errs.append("dwell_second_half_diag_sum_exceeds_bound")
+                            exp_p_dw = sh_sum / (float(n_half_dw) * denom_dw)
+                            if not _rel_match(p_dw_v, exp_p_dw):
+                                errs.append("P_dwell_mismatch_dwell_second_half_jbn_sum")
+
+        pn_sub = bdiag.get("PINCH")
+        if isinstance(pn_sub, dict):
+            pn_k = s3b._safe_exact_int(pn_sub.get("n_jbn_positive"))
+            pn_jmax = s3b._safe_finite_float(pn_sub.get("max_jbn"))
+            _, _, _, dt_pn_p, _, _ = phase_bounds["PINCH"]
+            denom_pn = dt_pn_p * scale_bn
+            if pn_k is not None and pn_jmax is not None and pn_k >= 0 and pn_jmax >= 0.0:
+                ip_v = s3b._safe_finite_float(r.get("I_pinch"))
+                if ip_v is not None and ip_v >= 0.0:
+                    if pn_k == 0 and ip_v != 0.0:
+                        errs.append("I_pinch_nonzero_with_zero_pinch_blade_impulse")
+                    elif pn_k > 0 and ip_v > (float(pn_k) * pn_jmax / scale_bn) * (1.0 + 1e-12):
+                        errs.append("I_pinch_exceeds_blade_impulse_upper_bound")
+                for pk in ("P_bar_W", "P_bar_W_half", "P_bar_W_double"):
+                    pv = s3b._safe_finite_float(r.get(pk))
+                    if pv is not None and pv >= 0.0:
+                        if pn_k == 0 and pv != 0.0:
+                            errs.append(f"{pk}_nonzero_with_zero_pinch_blade_impulse")
+                        elif pn_k > 0 and pv > (pn_jmax / denom_pn) * (1.0 + 1e-12):
+                            errs.append(f"{pk}_exceeds_blade_impulse_upper_bound")
 
         nhf = s3b._safe_exact_int(bdiag.get("n_hold_free_jbn_pos"))
         mhf = s3b._safe_finite_float(bdiag.get("max_hold_free_jbn"))
@@ -1547,16 +1656,16 @@ def verify_stage3b0_r2_summary_consistency(summary: Any, recomputed: Any) -> dic
             elif isinstance(rast, dict) and st_v != rast.get(aid):
                 errs.append(f"arm_status_{aid}_mismatch_recomputed")
 
-    # RI-04: mandatory G3B0-R2-C reported comparisons & I_pinch_collapse_diag must match recomputed
-    s_gc = s3b._safe_dict(s3b._safe_dict(summary.get("details")).get("G3B0-R2-C"))
-    r_gc = s3b._safe_dict(s3b._safe_dict(recomputed.get("details")).get("G3B0-R2-C"))
-    if "I_pinch_collapse_diag" not in s_gc or not isinstance(s_gc.get("I_pinch_collapse_diag"), dict):
-        errs.append("I_pinch_collapse_diag_missing")
-    elif not _compare_diag_obj(s_gc.get("I_pinch_collapse_diag"), r_gc.get("I_pinch_collapse_diag")):
-        errs.append("I_pinch_collapse_diag_mismatch")
-    for dk in ("dt36_pair", "dt24_pair", "grid_18_24_36", "nonzero_pinch_all_ok"):
-        if dk not in s_gc or not _compare_diag_obj(s_gc.get(dk), r_gc.get(dk)):
-            errs.append(f"G3B0_R2_C_{dk}_mismatch")
+    # RI-04: bind ALL deterministic summary details (G3B0-R2-L, G3B0-R2-NEG, G3B0-R2-C incl. nonzero_pinch_per_arm & I_pinch_collapse_diag)
+    s_det = summary.get("details")
+    r_det = recomputed.get("details")
+    req_det = {"G3B0-R2-L", "G3B0-R2-NEG", "G3B0-R2-C"}
+    if not isinstance(s_det, dict) or set(s_det.keys()) != req_det or not isinstance(r_det, dict) or set(r_det.keys()) != req_det:
+        errs.append("summary_details_keys_mismatch")
+    else:
+        for sec in ("G3B0-R2-L", "G3B0-R2-NEG", "G3B0-R2-C"):
+            if not _compare_diag_obj(s_det.get(sec), r_det.get(sec)):
+                errs.append(f"details_{sec}_mismatch")
 
     return {"pass": bool(not errs), "errors": errs, "verdict": rv if not errs else None}
 
@@ -1804,8 +1913,10 @@ def run_stage3b_r2_dry_timing(
         if el_s is None or el_s <= 0.0 or ms_s is None or ms_s <= 0.0:
             probe_errors.append(f"{tag}:invalid_timing")
         elif st_done is not None and st_done > 0:
-            ms_from_el = 1000.0 * el_s / float(st_done)
-            if abs(ms_s - ms_from_el) > 1e-6 * max(ms_s, ms_from_el):
+            ms_from_el = (el_s / float(st_done)) * 1000.0
+            if (not math.isfinite(1000.0 * el_s)) or (not math.isfinite(ms_from_el)) or ms_from_el <= 0.0:
+                probe_errors.append(f"{tag}:nonfinite_derived_ms_per_step")
+            elif abs(ms_s - ms_from_el) > 1e-6 * max(ms_s, ms_from_el):
                 probe_errors.append(f"{tag}:inconsistent_elapsed_vs_ms_per_step")
         if need_contact:
             ip = s3b._safe_finite_float(rec.get("I_pinch"))
@@ -1820,14 +1931,30 @@ def run_stage3b_r2_dry_timing(
             "n_noncontact_36c": int(n_noncontact),
         })
 
+    def _eff_ms(rec_d: dict[str, Any]) -> tuple[float, float]:
+        ms_r = float(rec_d["ms_per_step"])
+        ms_d = (float(rec_d["elapsed_s"]) / float(rec_d["steps_done"])) * 1000.0
+        return (min(ms_r, ms_d), max(ms_r, ms_d))
+
+    _, ms_36_nc_hi = _eff_ms(r36_nc)
+    _, ms_36_ct_hi = _eff_ms(r36_ct)
+    ms_12_nc_lo, _ = _eff_ms(r12_nc)
+    _, ms_12_ct_hi = _eff_ms(r12_ct)
     ms_36_nc = float(r36_nc["ms_per_step"])
     ms_36_ct = float(r36_ct["ms_per_step"])
     ms_12_nc = float(r12_nc["ms_per_step"])
     ms_12_ct = float(r12_ct["ms_per_step"])
-    ratio_12c = ms_12_ct / max(ms_12_nc, 1e-9)
-    est_ms_36c = max(ms_36_ct, ms_36_nc * max(1.0, ratio_12c))
+    ratio_12c = ms_12_ct_hi / max(ms_12_nc_lo, 1e-9)
+    est_ms_36c = max(ms_36_ct_hi, ms_36_nc_hi * max(1.0, ratio_12c))
     est_h_36c_1x = (est_ms_36c * 1e-3 * 52660.0) / 3600.0
     est_h_36c_dt2 = (est_ms_36c * 1e-3 * 105319.0) / 3600.0
+    if not all(math.isfinite(v) for v in (ratio_12c, est_ms_36c, est_h_36c_1x, est_h_36c_dt2)):
+        return s3b._sanitize_json({
+            "status": "DRY_BENCH_FAIL",
+            "fits_36h_budget": False,
+            "probe_errors": ["nonfinite_budget_estimate"],
+            "n_noncontact_36c": int(n_noncontact),
+        })
     return s3b._sanitize_json({
         "status": "DRY_BENCH_OK",
         "probe_errors": [],
