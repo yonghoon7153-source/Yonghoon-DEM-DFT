@@ -7,7 +7,7 @@ letter: FO
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 4/4 반례 스크립트 JSON 100% 재현 일치 · Q2 GO · 111/110 PP 불변성 1건 확보 시 순차 제출 가능)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R4 전건 수정 완료 7b0d42529 / 20ebe864c · 5차 재확인 FR 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -38,5 +38,9 @@ evidenceScope: multi-source-primary
 | **⑥ 강체 `d10` 출력 → `d08` 복사 재영수증 G2 통과** (`gb_rigid_separation.py:2880–2884,3013–3021`) | **P1** | 111/110 판독 | **재현됨** (`fo_carry.json`) | 강체 `d08`/`d10` 두 점에도 입력명·셀·초기 좌표·단일 SCF 검증 적용 |
 | **⑦ P2 5건 + P3 1건** (`{}`/`{"stress":{}}` 장부 · R0 모순 행/역순 로그 · 응력 단위열/대각합 일치 · 감시기 중복 RC/빈 SHA256SUMS · 변이 예외 별도 집계 · §19 응답 불명확 시 "접수 여부 미확인" 문구) | **P2/P3** | 운영 | **재현됨** (`fo_more`/`fo_legacy`/`fo_carry`/`fo_submit`) | 판독기·감시기·변이 도구·§19 함께 보강 |
 
-## 2. 다음 순서
-- 사용자 진행 갈래 확정 뒤 수정 착수 (실행기 PP 불변성 + 공용 판독기 P0/P1).
+## 2. R4 병목 집중 수정 완료 및 검증 결과 (2026-12-13 · 커밋 `7b0d42529` / 합동 기준 `20ebe864c`)
+- **사용자 승인(가) 반영 범위**: `111`/`110` 작업 전용 읽기 전용 PP 사본(`$RR/pseudo_local` + 실행 전후 재검증 + `.tainted` · `P1-3`) + `010` 공식 판독 전건(`P0-1` 공백 포함 좌표/에너지/초기표/최종좌표 — 공용 파서 `FP P0-3` 6/6 동시 해소 · `P0-2` 재시도 부모 성공 증명 및 `010_0.25` 핀 · `P1-1` 전체 `SHA256SUMS` & 실패 시 이전 CSV 제거 · `P1-2` 부모 끝 구조 기준 `stress`/`c-scan` 재구성 대조 · `P1-4` 강체 `d08`/`d10` 구조/입력명 대조 · P2 감시기/변이 `has_traceback=False` · P3 §19 문구 정정 및 러너 SHA `88d2a7f7…` 3/3 고정).
+- **교차 검증 (`20ebe864c`)**: selftest `56/233/198` · `38/38` · `164/164` · `176/176` · `36/36` · 블록 `17(6)`/`33(15)`/`50(30)` · 표적 FL+FO 변이 **45/45 빨강(`normal_fail=45, exception=0`)** · 1단계 마감 `010` 3/3 및 R0 `r0-fill` 6/6 바이트 불변 · `fo_legacy`(3 통과/17 차단) · `fo_carry`(2 통과/20 차단) · `fo_more`(`mutant_pp has_traceback=False`, 전건 차단) · `fo_submit`(111/110 `mock_read_drifted_pp=0`) · `WATCH` 3/3 `held` · `REPLY` 문구 통과 · 공용 `fm_joint.py.txt` 원문 100% PASS · `fp_v3b.py.txt` 6/6 `pass → CannotJudge`.
+
+## 3. 다음 순서
+- 5차 좁은 재승인 프롬프트 **`FR`** (`kb/reviews/codex_FR_prompt_dem03_gb_stage2_tools_r5_2026_12_13.md`) Codex 병렬 발송 → GO 시 `111`/`110` 순차 제출 및 `402147` 완료 후 공식 판독.

@@ -7,7 +7,7 @@ letter: FN
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · 5/5 반례 스크립트 JSON 100% 재현 일치 · 사용자 진행 갈래 확인 대기)
+status: agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R4 봉인·0단계 6건 수정 완료 81433d283 / 20ebe864c · 5차 재확인 FQ 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -38,5 +38,10 @@ evidenceScope: multi-source-primary
 | **⑦ 후속 순위 전용 P1 3건** (첫 껍질 공공 있으나 허용 홉 0인 `4b+4V` 배치 보류 · 실패 탈출 프로필/Se 기준 행 일치 · G4 승인/재계산 항목 목록 누락) | **P1** | 순위 | **재현됨** (`fn_shell_count.json` · `fn_rank.json`) | 공공 유무와 홉 수 분리(공공 있음+홉 0은 보류), 프로필 완결성·Se 원행 도출, 승인/재계산 항목 집합 덮개 필수화 |
 | **⑧ P2 경계·시험 4건** (UMA 차 0 동률 · 공백 포함 save 경로 · 정본 템플릿 deepcopy · `manifest-check` 봉인 후 해시 대조 · 변이 예외 0 종료코드 옵션) | **P2** | 도구 | **확인됨** | 단계별 수정 시 함께 반영 (`li2s_screen.py` / `li2s_doping_mutations.py`) |
 
-## 2. 다음 순서
-- 사용자 진행 갈래 확정 뒤 수정 착수 (선행 봉인·0단계 우선 또는 전체 일괄).
+## 2. R4 병목 집중 수정 완료 및 검증 결과 (2026-12-13 · 커밋 `81433d283` / 합동 기준 `20ebe864c`)
+- **사용자 승인(가) 반영 범위**: 봉인·0단계 진입 차단 6건(`P0-1`..`P0-4`, `P1-1`, `P1-2`) + P2 공백 경로/변이 분리 마감 (`tools/doping/li2s_screen.py` · `tools/doping/li2s_doping_mutations.py` 2파일만 수정 · `tools/sei/extract_gap.py` `30d0933b…` 바이트 불변).
+- **의도적 분리(Codex FN Q3 준수)**: 후속 순위 전용 P1 3건(`4b+4V` 홉 0 예외 · 실패 탈출 프로필/Se 기준 행 일치 · G4 승인/재계산 항목 목록 누락)은 0단계 이후 순위 진입 전 마감으로 유지.
+- **교차 검증 (`20ebe864c`)**: 7종 selftest 전원 통과(`40/40` · `137/137` · `34/34` · `140/140` · `extract_gap PASS` · `45/45` · `20/20`) · 표적 FN+FK 변이 **72/72 빨강(`expected_fail=72, exception=0`)** · `fn_g0` 10/10 차단(`control_opposite_gaps` `True / user_decision`) · `fn_qe` (`slight_group=2`, `slight_actual=ok`, `slight_cubic=failed`, `null_manifest_wrong_grid=refused`, 공백 경로 통과/차단) · `fn_manifest` 14/14 불량 차단(`verified_cases=['canonical']`, `tamper_after_seal rc=2`) · `fk_qe_probe` 17/17 · `replay_fe` 12/12 · `validate_canonical` ✅ · `convention_check` 0 위반.
+
+## 3. 다음 순서
+- 5차 좁은 재승인 프롬프트 **`FQ`** (`kb/reviews/codex_FQ_prompt_li2s_cathode_doping_r5_2026_12_13.md`) Codex 병렬 발송 → GO 시 30칸 봉인 후 0단계 진입.
