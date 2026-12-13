@@ -1,0 +1,135 @@
+"""python fu_carry.py SOURCE OUTPUT.json. CPU synthetic data only.
+Use FR's sealed 010 fixture and helpers; do not execute its obsolete expected-success assertions.
+"""
+from pathlib import Path
+fr=Path(__file__).with_name('fr_carry.py').read_text('utf8')
+assert fr.count('    # In all invalid manifest cases')==1
+setup=fr.split('    # In all invalid manifest cases',1)[0]
+probes=r'''
+    assert cases['approved_010_legacy']['yes_rows']==1
+    for case0 in ('direct_G1_control','direct_missing_first_E','direct_low_G1'):
+        os.environ["GB_RELAX_LEDGER"]=str(root/(case0+'-ledger.json'))
+        d0,ss0=root/(case0+'_main'),root/(case0+'_sx')
+        for f in [gb+".in",op+".in",op+".out","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt","chain.log","done.txt",g.R0_GATE_FILE]:
+            copyfile(d/f,d0/f)
+        els,pos,cell=g._input_geom(str(d0/(gb+'.in')))
+        force=.05 if case0=='direct_low_G1' else .31
+        txt=g._fake_relax_out(els,[(eg,force,0.),(eg-.00001,.07,0.),(fg,.01,0.)],
+             bfgs=True,mid_pos=pos,final_pos=pos,stress=False,init_pos=pos,input_name=gb+'.in',cell=cell)
+        if case0=='direct_missing_first_E':
+            line=next(ln for ln in txt.splitlines() if ln.startswith('!'))
+            txt=txt.replace(line+'\n','',1)
+        put(d0/(gb+'.out'),txt)
+        pr=g.parse_relax_out(str(d0/(gb+'.out')),len(els))
+        with save(lp):
+            proof(outputs_sha256={t:digest(d0/(t+'.out')) for t in [gb,op]})
+            try:g.prepare_stress(str(d0),str(ss0))
+            except ValueError as exc:
+                cases[case0]={'issued':False}
+                continue
+            qe(ss0,stress,fg,fg)
+            stamp(ss0,stress)
+            cli(case0,d0,ss0,lp)
+            gs=readj(j)['gates']
+            cases[case0].update(first_force_should_block=force>m['gates']['G1_force_stop_eVA'],G1=gs['G1_force_first_scf']['state'],
+                raw_energy_count=pr['n_scf'],force_count=pr['n_force_blocks'],n_cycles=pr['bfgs_scf_cycles'])
+    cli('approved_replay',d,sx,lp)
+    with save(mp):
+        writej(mp,{**m,'states':[None]})
+        cli('bad_manifest',d,sx,lp)
+        assert not c.exists() and not j.exists()
+    cli('fresh_control',d,sx,lp)
+    # Valid argparse arguments but invalid option combination. Does argument refusal clear the old report?
+    argv=['gb_rigid_separation.py','read','--relax','--dir',str(d),'--summary_csv',str(c),
+          '--json',str(j),'--csv',str(root/'wrong.csv')]
+    prior=(digest(c),digest(j))
+    with patch.object(sys,'argv',argv),redirect_stderr(io.StringIO()),redirect_stdout(io.StringIO()):
+        try: g.main()
+        except SystemExit as exc: rc=exc.code
+    cases['bad_mode_extra_csv']={'rc':rc,'old_both_remain':c.is_file() and j.is_file() and prior==(digest(c),digest(j))}
+    for case in ('normal','first_force_high','first_energy_corrupt','first_energy_missing',
+                 'first_conv_missing','no_r0','failed_pp_drift','tainted','wrong_input_name',
+                 'wrong_initial_atom','missing_source'):
+        os.environ["GB_RELAX_LEDGER"]=str(root/(case+'-ledger.json'))
+        rr1,ss1,d1=[root/(case+x) for x in ('retry','stress','parent')]
+        for f in [gb+".in",op+".in","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt"]:
+            copyfile(src/f,d1/f)
+        badpp=(case=='failed_pp_drift')
+        rc=7 if badpp else 4
+        put(d1/'done.txt',f'RC={rc} WALL_S=10\n')
+        put(d1/'STOPPED.txt',f'STOP {gb} rc={rc}\n')
+        if case!='no_r0':put(d1/g.R0_GATE_FILE,gate)
+        put(d1/'chain.log',f'[t] 시작 {gb} (gpumem 줄 1)\n[t] 멈춤 {gb} rc={rc}\n')
+        if case=='tainted':put(d1/(gb+'.tainted'),'TAINTED '+gb+'\n')
+        if badpp:
+            pp=d1/'pseudo_local'
+            pp.mkdir()
+            upf=pp/'P.pbe-n-rrkjus_psl.1.0.0.UPF'
+            put(upf,'badPP\n')
+            upf.chmod(0o644)
+            pp.chmod(0o500)
+            assert digest(upf) not in (d1/'PSEUDO_SHA256').read_text('utf8')
+        els,pos,cell=g._input_geom(str(d1/(gb+'.in')))
+        init=[list(row) for row in pos]
+        if case=='wrong_initial_atom': init[0][0]+=1.25
+        name=gb+'.in' if case!='wrong_input_name' else 'unrelated.in'
+        force=5. if case in ('first_force_high','first_energy_corrupt','first_energy_missing','missing_source') else .05
+        # Same midpoint and geometry as the initial state: repeated energy does not fail the control-job check.
+        text=g._fake_relax_out(els,[(eg,force,0.),(eg,.01,0.)],bfgs=False,maxstep=True,done=not badpp,
+                                mid_pos=pos,final_pos=pos,stress=False,init_pos=init,input_name=name,cell=cell)
+        if case in ('first_energy_corrupt','first_energy_missing'):
+            line=next(ln for ln in text.splitlines() if ln.startswith('!'))
+            text=text.replace(line,('!    total energy              = ******** Ry' if case=='first_energy_corrupt' else ''),1)
+        if case=='first_conv_missing':
+            text=text.replace('     convergence has been achieved in  14 iterations','',1)
+        put(d1/(gb+'.out'),text)
+        parsed=g.parse_relax_out(str(d1/(gb+'.out')),len(els))
+        try:g.prepare_rerun(str(d1),gb,str(rr1))
+        except ValueError:
+            cases[case]={'issued':False}
+            continue
+        mm=readj(rr1/'manifest.json')
+        assert mm['states'][0]['first_scf_from']['tag']==gb
+        if case=='missing_source':
+            del mm['states'][0]['first_scf_from']
+            writej(rr1/'manifest.json',mm)
+            reseal(rr1)
+        qe(rr1,gb+'_r1',eg,fg)
+        stamp(rr1,gb+'_r1')
+        qe(rr1,op,eo,fo)
+        stamp(rr1,op)
+        g.prepare_stress(str(rr1),str(ss1))
+        qe(ss1,stress,fg,fg)
+        stamp(ss1,stress)
+        cli(case,rr1,ss1,None)
+        r=cases[case]
+        r.update(issued=True,raw_energy_malformed=parsed['energy_nonfinite'],parent_energy_count=parsed['n_scf'],
+                 parent_force_count=parsed['n_force_blocks'],expected_G1_stop=(force>m['gates']['G1_force_stop_eVA']))
+        if j.is_file():
+            gates=readj(j)['gates']
+            r['G1']=gates['G1_force_first_scf']['state']
+            r['first_scftag_gate']=gates.get('first_scf_from_'+gb+'_r1',{}).get('pass')
+        if badpp:pp.chmod(0o700)
+        if case=='normal':
+            assert r['yes_rows']==1
+            for what,p in [('post_taint',d1/(gb+'.tainted')),('post_probe',d1/'r0_probe.txt')]:
+                with save(p):
+                    put(p,'bad\n')
+                    cli(what,rr1,ss1,None)
+                    assert not cases[what]['eligible']
+    assert cases['first_force_high']['yes_rows']==0
+    assert not cases['wrong_input_name']['issued'] and not cases['tainted']['issued'] and not cases['wrong_initial_atom']['issued']
+    os.environ["GB_RELAX_LEDGER"]=str(root/'fixture-ledger.json')
+'''
+carried=fr.split("    proof()\n    qe(d,op,eo,fo,failed=True)",1)[1].split("    retryproof(carried_outputs_sha256",1)[0]
+probes+='    proof()\n    qe(d,op,eo,fo,failed=True)'+carried+r'''
+    for mode in ('legacy','receipt'):
+        if mode=='receipt':g._stamp_test_receipt(str(d),gb)
+        for tag,detail in [('valid',op),('wrong',gb),('unknown','09_unknown'),('conflict',op+'\nSTOP '+gb)]:
+            with save(d/'STOPPED.txt'):
+                put(d/'STOPPED.txt','STOP '+detail+'\n')
+                cli(mode+'_parent_'+tag,rr,rsx,lp if mode=='legacy' else None)
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+"\n").encode())
+    print({k:(x.get('yes_rows'),x.get('G1')) for k,x in cases.items()})
+'''
+exec(compile(setup+probes,'fu_carry_synthetic.py','exec'))

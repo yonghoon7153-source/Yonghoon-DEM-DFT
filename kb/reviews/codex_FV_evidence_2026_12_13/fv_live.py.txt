@@ -1,0 +1,135 @@
+"""python fv_live.py SNAPSHOT OUT_JSON. Offline ASE + FJ stubs, never a real predictor.
+
+Two frozen-array entries control the fixture. A fixed first entry is always
+registered as a parameter. A second entry can be (i) a normal parameter,
+(ii) a registered buffer used during evaluation, or (iii) another parameter
+tied to the first one (named_parameters defaults to de-duplicating aliases).
+The CPU calculator reads that second entry on every invocation. Comparisons
+are within pairs, with the same checkpoint bytes, inputs and synthetic ref.
+"""
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+import hashlib
+import json
+import os
+import runpy
+import sys
+import tempfile
+import numpy as np
+
+repo, dest = (Path(v).resolve() for v in sys.argv[1:])
+sys.path.insert(0, str(repo / 'tools/wad'))
+import gb_theta_uma as t
+
+f = runpy.run_path(str(repo / 'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+src = repo / t.V1_SRC_DEFAULT
+sha = lambda b: hashlib.sha256(b).hexdigest()
+payload = np.asarray([0, 3], dtype='<f4').tobytes()
+rows = {}
+
+
+def probe(name, kind, fault, home, csv, dft):
+    parent = home / name
+    parent.mkdir()
+    path = parent / 'uma-s-1p1.pt'
+    path.write_bytes(payload)
+    primary = 'head_a.weight'
+    other = 'norm.running_mean' if kind == 'buffer' else 'head_b.weight'
+    seen = []
+    loaded = []
+
+    class Model:
+        def __init__(self, sd):
+            self.a = sd[primary].copy()
+            self.b = sd[other].copy()
+            if fault == 'mismatch':
+                self.b[:] = self.a
+            if fault == 'alias':
+                self.b = self.a
+
+        def state_dict(self):
+            # Equal keys on both sides. A live-only runtime entry is used in
+            # both buffer cases to also exercise the positive fallback path.
+            state = {primary: self.a, other: self.b}
+            if kind == 'buffer':
+                state['runtime_buf'] = np.ones(1, dtype='<f4')
+            return state
+
+        def named_parameters(self, remove_duplicate=True):
+            yield primary, self.a
+            if kind != 'buffer' and (not remove_duplicate or self.a is not self.b):
+                yield other, self.b
+
+    with f['public_loader_stub'](path, True):
+        mod = sys.modules['fairchem.core.pretrained_mlip']
+        torch = sys.modules['torch']
+        cls = sys.modules['fairchem.core.calculate.ase_calculator'].FAIRChemCalculator
+        orig = cls.calculate
+
+        def read(p):
+            blob = Path(p).read_bytes()
+            loaded.append(sha(blob))
+            a = np.frombuffer(blob, dtype='<f4').copy()
+            return {'state_dict': {primary: a[:1], other: a[1:]}}
+
+        def get_unit(*args, **kwargs):
+            return SimpleNamespace(checkpoint_path=str(path), model=Model(torch.load(path)['state_dict']))
+
+        def calculate(self, *args, **kwargs):
+            orig(self, *args, **kwargs)
+            model = self.predictor.model
+            if fault == 'late' and not seen:
+                model.b[:] = model.a
+            seen.append(sha(model.b.tobytes()))
+            self.results['energy'] = float(model.b[0]) * float(self.atoms.cell[2, 2])
+
+        torch.load = read
+        mod.get_predict_unit = get_unit
+        cls.calculate = calculate
+        out = parent / 'out'
+        rc = f['cli'](t, 'v1-run', '--src', src, '--out', out, '--device', 'cpu')
+        seal = out / t.SEALED_V1
+        gate = parent / 'gates.json'
+        row = dict(kind=kind, fault=fault, rc=rc, calls=len(seen), sealed=seal.exists(),
+                   reads=loaded, expected_second_sha=sha(payload[4:]), evaluated_second_sha=sorted(set(seen)),
+                   mismatch_seen=bool(seen) and any(h != sha(payload[4:]) for h in seen))
+        if seal.is_file():
+            calc = json.loads(seal.read_bytes())['calc']
+            evidence = calc['loaded_checkpoint_evidence']
+            rc2 = f['cli'](t, 'v1-judge', '--sealed', seal, '--sha256', f['digest'](seal),
+                           '--dft_csv', csv, '--dft_result', dft, '--json', gate)
+            row.update(file_sha=calc['checkpoint']['sha256'], judge_rc=rc2,
+                       passed=json.loads(gate.read_bytes())['V1_pass'] if gate.exists() else None)
+            for k in ('weight_param_count', 'weight_transform', 'checkpoint_weights_sha256',
+                      'active_model_weights_sha256', 'weights_match'):
+                row[k] = evidence[k]
+        rows[name] = row
+
+
+with tempfile.TemporaryDirectory() as temp, patch.dict(os.environ, dict(HOME=temp, USERPROFILE=temp, HF_HUB_OFFLINE='1')):
+    root = Path(temp)
+    csv, dft = f['synth_curve'](root, json.loads((src / 'manifest.json').read_bytes()), t.G.DELTAS)
+    for name, kind, fault in (
+            ('all_parameters_control', 'params', 'none'),
+            ('distinct_stale_parameter', 'params', 'mismatch'),
+            ('aliased_parameter', 'params', 'alias'),
+            ('buffer_control', 'buffer', 'none'),
+            ('stale_buffer', 'buffer', 'mismatch'),
+            ('lazy_parameter_change', 'params', 'late')):
+        probe(name, kind, fault, root, csv, dft)
+
+dest.write_text(json.dumps(rows, indent=2) + '\n', encoding='utf-8')
+for name, row in rows.items():
+    print(name, row['rc'], row['calls'], row['mismatch_seen'], row.get('passed'))
+    assert row['reads'] == [sha(payload)]
+    if row['sealed']:
+        assert row['file_sha'] == sha(payload)
+for name in ('all_parameters_control', 'buffer_control'):
+    assert rows[name]['calls'] == 15 and not rows[name]['mismatch_seen'] and rows[name]['passed'] is False
+assert rows['distinct_stale_parameter']['rc'] == 2 and rows['distinct_stale_parameter']['calls'] == 0
+for name in ('aliased_parameter', 'stale_buffer', 'lazy_parameter_change'):
+    assert rows[name]['calls'] == 15 and rows[name]['mismatch_seen'] and rows[name]['passed'] is True
+for first, second in (('buffer_control', 'stale_buffer'), ('all_parameters_control', 'lazy_parameter_change')):
+    for k in ('file_sha', 'weight_param_count', 'checkpoint_weights_sha256', 'active_model_weights_sha256', 'weight_transform'):
+        assert rows[first][k] == rows[second][k]

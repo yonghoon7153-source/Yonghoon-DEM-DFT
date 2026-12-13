@@ -1,0 +1,153 @@
+"""FU diagnostics. Usage: python -B fu_runner.py REPO OUT_JSON (non-root Linux).
+Uses only local §19 fixtures, fake solver, synthetic statuses and R0 text. No cluster.
+Tests known permissions and documents the separate same-owner directory replacement limit.
+"""
+from pathlib import Path
+import sys,tempfile,hashlib,json,os,subprocess,shutil
+root=Path(sys.argv[1]).resolve()
+report=Path(sys.argv[2]).resolve()
+assert os.geteuid()!=0 and __debug__
+path=str(Path(sys.executable).parent)+':/usr/bin:/bin'
+assert not any(shutil.which(k,path=path) for k in ['sbatch','squeue','sacct','pw.x'])
+f=root/'tools/wad/test_stage2_gbrlx111_110_block.sh'
+assert hashlib.sha256(f.read_bytes()).hexdigest()=='7146a99885c8dff1d6548680fab51166b031165ee2b255657ac6d9ca24df4f73'
+s=f.read_text().split('\nrun_target_case() {')[0]
+s=s.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)','REPO="$1"')
+s=s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+s=s.replace('  env -i "$'+'{env_args[@]}" bash', '  if [ -s "$CUR/resume" ]; then env_args+=("RUN_DIR=$(cat "$CUR/resume")"); fi\n  env -i "$'+'{env_args[@]}" bash')
+# Mock output in the actual runner context, including a failing third invocation with live PP drift.
+s=s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "ran" >> "$CUR/qran.txt"
+p=P.pbe-n-rrkjus_psl.1.0.0.UPF
+d=\$ESPRESSO_PSEUDO
+test "\$d" = "\$PWD/pseudo_local" || exit 27
+echo "Self-consistent Calculation"
+if [ "\$4" = 03_gb_relax.in ]; then
+  if test -e "$CUR/swap_dir"; then
+    mkdir sibling && cp "\$d/"* sibling/ && chmod u+w "sibling/\$p" && echo 'badPP' > "sibling/\$p" && chmod 0444 sibling/* && chmod 0500 sibling || exit 21
+    mv "\$d" prior && mv sibling "\$d" || exit 22
+  elif test -e "$CUR/drift_rc0" || test -e "$CUR/drift_rc7"; then
+    chmod u+w "\$d/\$p" && echo 'badPP' > "\$d/\$p" || exit 23
+  fi
+  cmp -s "\$d/\$p" "$T/fakeP" || touch "$CUR/wrong"
+  if test -e "$CUR/swap_dir"; then mv "\$d" sibling && mv prior "\$d" || exit 24; fi
+fi
+echo '!    total energy              =      -1.000 Ry'
+echo 'convergence has been achieved'
+if [ "\$4" = 03_gb_relax.in ]; then
+  if test -e "$CUR/drift_rc7"; then exit 7; fi
+  if test -e "$CUR/missing_conv"; then
+    echo 'ATOMIC_POSITIONS (angstrom)'
+    echo 'Self-consistent Calculation'
+    echo '!    total energy              =      -1.000 Ry'
+  fi
+fi
+echo 'bfgs converged'
+echo 'JOB DONE.' ''')
+assert 'REPO="$1"' in s and 'RUN_DIR=$(cat' in s and 'drift_rc7' in s
+s+=r'''
+watch_j() {
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then echo green4
+  elif grep -q '이 줄을 R0.txt 에' <<<"$v"; then echo recommends_r0
+  elif grep -q '보류' <<<"$v"; then echo held
+  else echo other; fi
+}
+summary() {
+  drift=0; [ ! -e "$CUR/wrong" ] || drift=1
+  taint=$(find "$jd" -name '*.tainted' | wc -l)
+  echo "MOCK $n $1 $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $taint $drift $(watch_j)"
+}
+for n in 111 110; do
+  if [ "$n" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$n
+  for flag in clean missing_conv drift_rc0 drift_rc7 swap_dir; do
+    mk_case "$job-$flag"
+    test -x "$CUR/bin/squeue" && test -x "$CUR/bin/sbatch" || exit 51
+    run_block "$b" || exit 52
+    touch "$CUR/$flag"
+    run_queued_runner 520001 "$job" "$ng" "$cpus"; rc=$?
+    printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+    jd="$CUR/home/work/ibb_jobs/$job"_520001
+    summary "$flag"
+    if [ "$flag" = clean ]; then
+      clean=$jd
+      id=530000
+      for t in normal writable_dir group_write_dir writable_file other_write_file; do
+        id=$((id+1)); jd="$CUR/resume-$t"; cp -a "$clean" "$jd" || exit 55
+        pp="$jd/pseudo_local/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+        test "$(stat -c '%a' "$jd/pseudo_local")" = 500 && test "$(stat -c '%a' "$pp")" = 444 || exit 56
+        case "$t" in
+          writable_dir) chmod 700 "$jd/pseudo_local";;
+          group_write_dir) chmod 520 "$jd/pseudo_local";;
+          writable_file) chmod 644 "$pp";;
+          other_write_file) chmod 446 "$pp";;
+        esac
+        echo "$jd" > "$CUR/resume"
+        run_queued_runner "$id" "$job" "$ng" "$cpus"; rc=$?
+        summary "$t"
+        if [ "$t" = writable_file ]; then
+          chmod 444 "$pp"
+          id=$((id+1)); run_queued_runner "$id" "$job" "$ng" "$cpus"; rc=$?
+          summary restored_but_tainted
+        fi
+      done
+    fi
+  done
+done
+jd="$CUR/r0"
+mkdir "$jd"
+echo 'NGPU=3 PER_CARD_GB=none LIMIT_GB=23 RESULT=탐침' > "$jd/r0_gate.txt"
+raw="$REPO/db/raw/dem_req03_gb_relax_r0probe_2026_12_09/r0p111_401923"
+cp "$raw/SHA256SUMS" "$jd/" || exit 38
+for flag in ok failed_stop failed_rc tainted bad_iteration; do
+  cp "$raw/r0_probe.txt" "$jd/" || exit 39
+  echo "RC=0 WALL_S=9" > "$jd/done.txt"
+  case "$flag" in
+    failed_stop) echo "STOP" > "$jd/STOPPED.txt";;
+    failed_rc) echo "RC=7 WALL_S=9" > "$jd/done.txt";;
+    tainted) echo "PP" > "$jd/pseudo_local.tainted";;
+    bad_iteration) sed -i -E 's/ ITER=([0-9]+)/ ITER=\1oops/' "$jd/r0_probe.txt";;
+  esac
+  echo "PROBE $flag $(watch_j)"
+  rm -f "$jd/STOPPED.txt" "$jd/pseudo_local.tainted"
+done
+'''
+data={'faces':{'111':{},'110':{}},'probe':{}}
+with tempfile.TemporaryDirectory() as tmp:
+    p=subprocess.run(['bash','-s','--',str(root)],input=s,capture_output=True,text=True,cwd=tmp,timeout=180,
+        env=dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL='C.UTF-8',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_ALLOW_PROTOCOL='file'))
+    assert p.returncode==0,(p.returncode,p.stderr[-400:])
+    for line in p.stdout.splitlines():
+        if line.startswith('MOCK '):
+            key,n,flag,rc,calls,receipts,taints,drift,watch=line.split()
+            data['faces'][n][flag]=dict(rc=int(rc),calls=int(calls),receipts=int(receipts),taints=int(taints),mock_pw_drift=int(drift),watcher=watch)
+        if line.startswith('PROBE '):
+            key,flag,watch=line.split()
+            data['probe'][flag]={'watcher':watch}
+assert data['faces']['111']==data['faces']['110']
+a=data['faces']['111']
+assert a['clean']['rc']==0 and a['clean']['calls']==4 and a['normal']['rc']==0 and a['normal']['calls']==0
+assert a['missing_conv']['rc']==4 and a['missing_conv']['receipts']==2
+assert all(a[k]['rc']==3 and a[k]['calls']==0 and a[k]['taints']==1 for k in ['writable_dir','group_write_dir','writable_file','other_write_file','restored_but_tainted'])
+assert data['probe']['ok']['watcher']=='recommends_r0'
+import re
+sys.path.insert(0,str(root/'tools/wad'))
+import gb_rigid_separation as gb
+raw=root/'db/raw/dem_req03_gb_relax_r0probe_2026_12_09/r0p111_401923'
+src=root/'db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45'
+for k,z in data['probe'].items():
+    with tempfile.TemporaryDirectory() as tmp:
+        p,d=Path(tmp)/'probe',Path(tmp)/'input'
+        p.mkdir()
+        shutil.copytree(src,d)
+        for name in ('SHA256SUMS','r0_probe.txt'):shutil.copyfile(raw/name,p/name)
+        (p/'done.txt').write_text('RC='+('7' if k=='failed_rc' else '0')+' WALL_S=9\n')
+        if k=='failed_stop':(p/'STOPPED.txt').write_text('STOP\n')
+        if k=='tainted':(p/'pseudo_local.tainted').write_text('PP\n')
+        if k=='bad_iteration':
+            f=p/'r0_probe.txt';f.write_text(re.sub(r' ITER=([0-9]+)',r' ITER=\1oops',f.read_text()))
+        try:gb.r0_fill(str(p),str(d),3)
+        except ValueError:z['r0_fill']='rejected'
+        else:z['r0_fill']='accepted'
+print(data['faces']['111'],data['probe'])
+report.write_text(json.dumps(data,indent=2)+'\n')

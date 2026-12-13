@@ -1,0 +1,206 @@
+{
+  "faces": {
+    "111": {
+      "clean": {
+        "rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "green4"
+      },
+      "normal": {
+        "rc": 0,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "green4"
+      },
+      "writable_dir": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "group_write_dir": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "writable_file": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "restored_but_tainted": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "other_write_file": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "missing_conv": {
+        "rc": 4,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "drift_rc0": {
+        "rc": 3,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 1,
+        "mock_pw_drift": 1,
+        "watcher": "held"
+      },
+      "drift_rc7": {
+        "rc": 7,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 0,
+        "mock_pw_drift": 1,
+        "watcher": "held"
+      },
+      "swap_dir": {
+        "rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 1,
+        "watcher": "green4"
+      }
+    },
+    "110": {
+      "clean": {
+        "rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "green4"
+      },
+      "normal": {
+        "rc": 0,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "green4"
+      },
+      "writable_dir": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "group_write_dir": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "writable_file": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "restored_but_tainted": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "other_write_file": {
+        "rc": 3,
+        "calls": 0,
+        "receipts": 4,
+        "taints": 1,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "missing_conv": {
+        "rc": 4,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 0,
+        "mock_pw_drift": 0,
+        "watcher": "held"
+      },
+      "drift_rc0": {
+        "rc": 3,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 1,
+        "mock_pw_drift": 1,
+        "watcher": "held"
+      },
+      "drift_rc7": {
+        "rc": 7,
+        "calls": 3,
+        "receipts": 2,
+        "taints": 0,
+        "mock_pw_drift": 1,
+        "watcher": "held"
+      },
+      "swap_dir": {
+        "rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "taints": 0,
+        "mock_pw_drift": 1,
+        "watcher": "green4"
+      }
+    }
+  },
+  "probe": {
+    "ok": {
+      "watcher": "recommends_r0",
+      "r0_fill": "accepted"
+    },
+    "failed_stop": {
+      "watcher": "held",
+      "r0_fill": "accepted"
+    },
+    "failed_rc": {
+      "watcher": "held",
+      "r0_fill": "accepted"
+    },
+    "tainted": {
+      "watcher": "held",
+      "r0_fill": "accepted"
+    },
+    "bad_iteration": {
+      "watcher": "recommends_r0",
+      "r0_fill": "rejected"
+    }
+  }
+}

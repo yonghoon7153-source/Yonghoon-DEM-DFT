@@ -1,0 +1,104 @@
+"""FU extra SCF checks. Usage: python -B fu_scf.py REPO OUT_JSON.
+
+Only synthetic 010 relax text. Input deck, FO fixture, closed Stage-1 references
+and a temporary hash-matched legacy proof are used, as in the FR probes.
+"""
+from pathlib import Path
+import contextlib, hashlib, io, json, sys
+
+base = Path(__file__).resolve().parent
+repo, dest = [Path(p).resolve() for p in sys.argv[1:]]
+fx = repo / "kb/reviews/codex_FO_evidence_2026_12_13/fo_legacy.py.txt"
+if not fx.is_file():
+    fx = base / "fo_legacy.py"
+assert hashlib.sha256(fx.read_bytes()).hexdigest() == "cc1459d2c2121911aeb61c497702316361edcda231905222dce8a05d6dee31dc"
+mark = '    cli("approved_010_legacy",d,sx,lp)'
+src = fx.read_text(encoding="utf8")
+assert src.count(mark) == 1
+src = src[:src.index(mark)] + mark + "\n" + r'''
+    import re, subprocess
+    sh_checks = {}
+    for label,name in (("runner_ok_out","tools/wad/run_gb_relax_ibb.sbatch"),
+                       ("watcher_ok_out","tools/electronic/watch_qe_chain_ibb.sh")):
+        sh = (repo/name).read_text(encoding="utf8")
+        start = sh.index("last_scf_conv_ok() {")
+        stop = sh.index("\n}",sh.index("ok_out() {",start))+2
+        sh_checks[label]=sh[start:stop]+'\nok_out "$1" relax\n'
+    assert cases["approved_010_legacy"]["eligible"]
+    of = d / (op + ".out")
+    ot = of.read_text(encoding="utf8")
+    conv = "     convergence has been achieved in  14 iterations"
+    force_head = "     Forces acting on atoms"
+    els,pos,cell = g._input_geom(str(d/(op+".in")))
+    def check(label, text):
+        assert text != ot
+        with save(of, lp):
+            put(of, text)
+            proof()
+            cli(label,d,sx,lp)
+            rt = g.parse_relax_out(str(of), len(els))
+            cases[label].update({key:rt[key] for key in ["n_scf","n_scf_headers","n_scf_converged",
+                "n_pos_blocks","n_force_blocks","bfgs_scf_cycles","first_scf_converged","last_scf_converged","all_scf_converged"]})
+            cases[label]["r1"] = g.r1_check(rt,"relax")[0]
+            if os.name=="posix":
+                for k,v in sh_checks.items():
+                    rc = subprocess.run(["bash","--noprofile","--norc","-c",v,"mock",str(of)],
+                                        env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                    assert rc in (0,1)
+                    cases[label][k]=rc==0
+    text = g._fake_relax_out(els,[(eo,.05,0.),((eo+fo)/2,.04,0.),(fo,.01,0.)],
+        cell=cell,init_pos=pos,input_name=op+".in",mid_pos=pos,final_pos=pos,
+        stress=False,efield=[-1.e-5]*3,dipole=[-.002]*3)
+    header = "     Self-consistent Calculation"
+    text = text.replace("     Adding external electric field",header+"\n     Adding external electric field")
+    assert text.count(header)==3 and text.count(conv)==3
+    check("three_before",text)
+    post = text.replace(conv+"\n","").replace(force_head,conv+"\n"+force_head)
+    check("three_after", post)
+    for fmt,t in [("before",text),("after",post)]:
+        cs=list(re.finditer(conv,t))
+        en=list(g._E.finditer(t))
+        assert len(cs)==len(en)==3
+        for i,role in enumerate(["first","middle","last"]):
+            check(fmt+"_"+role+"_marker_lost", t[:cs[i].start()]+t[cs[i].end():])
+            # Drop one contiguous stdout interval covering the marker and energy of a single cycle.
+            a=min(cs[i].start(),en[i].start())
+            b=max(cs[i].end(),en[i].end())
+            check(fmt+"_"+role+"_pair_lost",t[:a]+"\n"+t[b:])
+        if fmt=="after":
+            # Same failure with the entire middle computational payload missing.
+            a=t.index(header,t.index(header)+1)
+            b=t.index("     BFGS Geometry Optimization",a)
+            check("after_middle_payload_lost",t[:a]+t[b:])
+    check("all_bang_energy_lines_lost",re.sub(r"(?m)^!.*$","",post))
+    # Retain the BFGS cycle count. One lost interval spans the last
+    # ionic update and SCF. The preceding energy agrees at the final
+    # energy check's tolerance, as can occur near convergence.
+    near = g._fake_relax_out(els,[(eo,.05,0.),(fo+0.0000004,.015,0.),(fo,.01,0.)],
+        cell=cell,init_pos=pos,input_name=op+".in",mid_pos=pos,final_pos=pos,
+        stress=False,efield=[-1.e-5]*3,dipole=[-.002]*3)
+    near = near.replace("     Adding external electric field",header+"\n     Adding external electric field")
+    near = near.replace(conv+"\n","").replace(force_head,conv+"\n"+force_head)
+    check("near_control",near)
+    a=near.rindex("     BFGS Geometry Optimization")
+    b=near.index("     bfgs converged in",a)
+    check("last_ionic_payload_lost",near[:a]+near[b:])
+    h, fin = text.split("Begin final coordinates")
+    prefix, coords = fin.split("ATOMIC_POSITIONS (angstrom)\n")
+    first, rest = coords.split("\n",1)
+    el, *x = first.split()
+    def newrow(dx):return el+" "+" ".join(f"{float(u)+v:.10f}" for u,v in zip(x,dx))
+    check("periodic_image", text[:-len(fin)] + fin.replace(first,newrow(cell[0]),1))
+    check("nonperiodic_shift",text[:-len(fin)]+fin.replace(first,newrow([.1,0.,0.]),1))
+    check("extra_row_inside_final",text.replace("End final coordinates","\n"+first+"\nEnd final coordinates"))
+    check("junk_inside_final",text.replace("End final coordinates","\nextra\nEnd final coordinates"))
+    check("extra_row_after_final",text.replace("End final coordinates","End final coordinates\n"+first))
+'''
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    exec(compile(src, "<FO-FU-synthetic>", "exec"), ns)
+results = {k:{x:y for x,y in v.items() if x not in ("name","runner_mode","runner_pass","blocked_by")} for k,v in ns["cases"].items()}
+dest.write_text(json.dumps(dict(reader_sha256=ns["report"]["reader_sha256"],synthetic=True,
+                                cases=results),ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+for k,v in results.items():
+    print(k,v.get("r1"),v.get("eligible"),v["yes_rows"])

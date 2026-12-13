@@ -1,0 +1,18 @@
+{
+  "fs_judge": {
+    "rc": 1,
+    "type": "AssertionError"
+  },
+  "fv_consumer": {
+    "rc": 0
+  },
+  "fv_fm": {
+    "rc": 0
+  },
+  "fv_fp": {
+    "rc": 0
+  },
+  "fv_paths": {
+    "rc": 0
+  }
+}

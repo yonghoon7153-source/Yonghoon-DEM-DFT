@@ -1,0 +1,65 @@
+"""CPU-only isolated replay using selected pinned files. Never submits."""
+from pathlib import Path
+import subprocess,tempfile,concurrent.futures as cf,hashlib,sys,os,json,shutil,re
+base=Path(__file__).resolve().parent
+pins=json.loads((base/'pins.json').read_bytes())
+py=sys.executable
+env=dict(PATH=str(Path(py).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(x,path=env['PATH'])for x in ['sbatch','squeue','pw.x','sacct'])
+if not __debug__:raise SystemExit('Python assertions required')
+offline=not (base/'source').exists()
+dest=base/('rerun' if offline else 'results');dest.mkdir(exist_ok=True)
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp);src=wd/'snapshot'
+    for k,v in pins['git_blob'].items():
+        p=base/'source'/k
+        if not p.is_file():p=base/'offline'/(k+'.txt')
+        if offline and k not in pins['bundled']: continue
+        assert p.exists(), k
+        b=p.read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v,k
+        q=src/k;q.parent.mkdir(exist_ok=True,parents=True);q.write_bytes(b)
+    for k,v in pins['sha256'].items():assert h(src/k)==v
+    for m in ['db/raw/dem_req03_gb_sep_010_398866','db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25']:
+        p=src/m
+        assert h(p/'SHA256SUMS')==pins['sha256']['db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/SHA256SUMS']
+        ss=(p/'SHA256SUMS').read_text().splitlines()
+        assert len(ss)==17 and all(h(p/name)==v for v,name in (l.split()for l in ss))
+    jobs={}
+    for n in ['fp_loader','fm_loader']:
+        q=src/('kb/reviews/codex_'+n[:2].upper()+'_evidence_2026_12_13')/(n+'.py.txt')
+        assert h(q)=={f:a for a,f in (ln.split(None,1)for ln in (q.parent/'SHA256SUMS').read_text().splitlines())}[q.name]
+        jobs[n]=[py,q,src,dest/(n+'.json')]
+    for n in ['fs_load_extra','fv_judge','fs_shell','fs_independent','fv_mutate','fv_live','fv_shell','fv_paths','fv_consumer','fv_fp','fv_fm','fs_judge','fv_runner_edits']:
+        if (base/(n+'.py')).exists():jobs[n]=[py,base/(n+'.py'),src,dest/(n+'.json')]
+    for n in ['gb_theta_uma','relax_uma_d3','gb_csl_bicrystal']:jobs[n]=[py,src/'tools/wad'/(n+'.py'),'--selftest']
+    jobs['runner']=['bash',src/'tools/wad/test_run_gb_theta_uma_ibb.sh']
+    jobs['runner_mutants']=jobs['runner']+['--mutants']
+    jobs['v1_preflight']=[py,src/'tools/wad/gb_theta_uma.py','v1-run','--src',src/'db/raw/dem_req03_gb_sep_010_398866','--out',wd/'preflight','--preflight']
+    def run(n):
+        home=wd/('home_'+n);home.mkdir()
+        cp=subprocess.run(jobs[n],cwd=src,env=dict(env,HOME=str(home),TMPDIR=str(home)),capture_output=True,text=True,errors='replace',timeout=1200)
+        s=cp.stdout+'\n'+cp.stderr
+        if (base/'source').exists():(base/(n+'.internal')).write_text(s)
+        obs={'rc':cp.returncode}
+        if n.startswith(('gb_','relax_','runner')):obs['counts']=re.findall(r'\b\d+/\d+\b',cp.stdout)[-3:]
+        if cp.returncode:obs['type']=s.strip().splitlines()[-1].split(':')[0][:32] if s.strip() else 'exit'
+        print(n,obs,flush=True)
+        return n,obs
+    groups=['fs_independent','fs_load_extra','fs_shell','fv_judge','fv_consumer','fv_live','fv_shell','fv_paths','fv_runner_edits','fv_fp','fv_fm','v1_preflight','fp_loader','fm_loader','fs_judge']
+    names=sys.argv[1:] or groups
+    expected={'fp_loader':'KeyError','fm_loader':'KeyError','fs_independent':'AssertionError','fs_judge':'AssertionError'}
+    ss=dest/'suite.json';results=json.loads(ss.read_bytes()) if ss.exists() and sys.argv[1:] else {}
+    with cf.ThreadPoolExecutor(5) as workers:
+        for fut in cf.as_completed([workers.submit(run,n) for n in names]):
+            n,r=fut.result();results[n]=r
+            ss.write_text(json.dumps(results,sort_keys=True,indent=2)+'\n')
+
+
+    for n in names:
+        row=results[n]
+        if n in expected:
+            assert row==dict(rc=1,type=expected[n]),(n,row)
+        else:assert row['rc']==0,(n,row)
+    if not sys.argv[1:]:
+        print('Matched expected return codes. Legacy raw fixture refusals and the obsolete warm-cache assertion are expected. Run verify.py --rerun for semantic checks.')

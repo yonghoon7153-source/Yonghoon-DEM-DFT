@@ -1,0 +1,49 @@
+"""Re-run the FR carry suite, checking refusals both at issuance and intake."""
+from pathlib import Path
+import hashlib,sys
+p=Path(__file__).with_name('fr_carry.py')
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='be6dd3c057b6665a38e3f855c9e0cfd8088495e3b0821b167e8e3ca7dc96732a'
+s=p.read_text(encoding='utf8')
+old='        g.prepare_rerun(str(d1),gb,str(rr1))\n'
+assert s.count(old)==1
+s=s.replace(old,'''        if scenario in ('wrong_input_name','wrong_initial_atom','tainted'):
+            try:
+                g.prepare_rerun(str(d1),gb,str(rr1))
+            except ValueError as exc:
+                msg=str(exc)
+                assert {'wrong_input_name':'입력명','wrong_initial_atom':'초기 원자','tainted':'오염'}[scenario] in msg or ('tainted' in msg and scenario=='tainted'),msg
+                report.setdefault('prepare_refused',{})[scenario]=True
+            else:
+                raise AssertionError(scenario)
+            assert not rr1.exists()
+            # Issue on a good copy; restore the adverse case only AFTER issue.
+            # Update I/O hashes to isolate the independent semantic readout.
+            bad=text
+            (d1/(gb+'.tainted')).unlink(missing_ok=True)
+            clean=g._fake_relax_out(els,[(eg,first_force,0.),(fg,.01,0.)],bfgs=False,maxstep=True,mid_pos=pos,
+                              final_pos=pos,stress=False,init_pos=pos,input_name=gb+'.in',cell=cell)
+            put(d1/(gb+'.out'),clean)
+        g.prepare_rerun(str(d1),gb,str(rr1))
+''')
+old2="        cli('first_scf_'+scenario,rr1,ss1,None)"
+assert s.count(old2)==1
+s=s.replace(old2,'''        if scenario in ('wrong_input_name','wrong_initial_atom','tainted'):
+            if scenario=='tainted':
+                put(d1/(gb+'.tainted'),'TAINTED '+gb+'\\n')
+            else:
+                put(d1/(gb+'.out'),bad)
+                mp2=rr1/'manifest.json'; mm=readj(mp2)
+                for x in ('first_scf_from','rerun_of'):
+                    mm['states'][0][x]['out_sha256']=digest(d1/(gb+'.out'))
+                writej(mp2,mm)
+                reseal(rr1)
+                for f in (gb+'_r1',op): stamp(rr1,f)
+        cli('first_scf_'+scenario,rr1,ss1,None)
+        if scenario in ('wrong_input_name','wrong_initial_atom','tainted'):
+            x=readj(j)['gates']['first_scf_from_'+gb+'_r1']
+            assert not x['pass'],x
+            assert {'wrong_input_name':'입력명','wrong_initial_atom':'초기 원자','tainted':'오염'}[scenario] in x['note'],x
+            report.setdefault('read_refused',{})[scenario]=True
+        if scenario=='base':assert cases['first_scf_base']['eligible']
+''')
+exec(compile(s,'fr_carry_in_memory','exec'))

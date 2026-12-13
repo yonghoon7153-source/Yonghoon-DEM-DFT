@@ -1,0 +1,89 @@
+"""Offline FT G1. Calls real production-record constructors and readout using only synthetic FK/FN text and geometry."""
+import sys, tempfile, contextlib, io, json, copy, re
+from pathlib import Path
+from unittest.mock import patch
+import numpy as np
+repo, dst=[Path(x).resolve() for x in sys.argv[1:]]
+fn=repo/'kb/reviews/codex_FN_evidence_2026_12_13/fn_g0.py.txt'
+fk=repo/'kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt'
+ns={};env={}
+exec(compile(fn.read_text('utf8').split("result={'synthetic_only'")[0],fn.name,'exec'),ns)
+with patch.object(sys,'argv',[fk.name,str(repo)]):
+    exec(compile(fk.read_text('utf8').split('scf, nscf = pw(True), pw()')[0],fk.name,'exec'),env)
+s,m,v,force=ns['s'],ns['sealed'],ns['g0'](),ns['f']
+g=s.gate_g0(v,s.decisions_from_manifest(m))
+assert g['pass'] and abs(g['criteria']['3']['dft_delta_eV_per_cell'])<.1
+a=m['host']['dft']['a_conv_A']
+L=3*a/np.sqrt(2)
+alat=L/.529177210903
+vol=alat**3*np.linalg.det(env['A'])
+assert abs(vol*.529177210903**3 - 27*m['host']['dft']['V_prim_A3'])<1.e-6
+def pw_pair(role, name, scale=1., reorder=False, move=False, scf_only=False, vv=None, cbm='1.5000'):
+    rr=force(v if vv is None else vv,role)
+    syms=rr['symbols']
+    pos=rr['positions_dft'].copy()/L
+    i,j=[i for i,x in enumerate(syms) if x=='Li'][:2]
+    if reorder:pos[[i,j]]=pos[[j,i]]
+    if move:pos[i,0]+=.01
+    def text(scf):
+        t=env['pw'](scf,folder='./trial/'+name+'.save')
+        factor=scale if scf or not scf_only else 1.
+        t=t.replace('number of atoms/cell = 2',f'number of atoms/cell = {len(syms)}')
+        t=t.replace('10.0000 a.u.',f'{alat*factor:.4f} a.u.')
+        t=re.sub(r'unit-cell volume =\s*[\d.]+',f'unit-cell volume = {vol*factor**3:.4f}',t)
+        sites='site n.     atom                  positions (alat units)\n'+''.join(
+            f'    {j:6}        {sym:6} tau({j:4d}) = ('+''.join(f'{x:12.7f}' for x in z)+'  )\n'
+            for j,(sym,z) in enumerate(zip(syms,pos),1))
+        pre,post=t.split('     number of k points=',1)
+        head,tail=post.split('End of ',1)
+        return pre.split('site n.')[0]+sites+'\n     number of k points='+head+'End of '+tail.replace('1.5000', cbm)
+    return text(True),text(False)
+def gap(role,name,site=None,parent=None,**kw):
+    if site and parent is None:parent=g['criteria']['3']['geometry_hash_'+site]
+    return s.e4_gap_record(*pw_pair(role,name,**kw),m,site=site,g0_parent=parent)
+host=gap('undoped','host')
+cu=gap('E4_CuI','cu')
+z8=gap('E4_Zr8c','z8','8c')
+z4=gap('E4_Zr4b','z4','4b')
+def run(tag, u=host,c=cu,x8=z8,x4=z4,vv=v,z4_u=None):
+    packet=dict(dgap_cui=s.dgap_record(c,u),dgap_zr_8c=s.dgap_record(x8,u),
+                dgap_zr_4b=s.dgap_record(x4,z4_u if z4_u is not None else u))
+    with tempfile.TemporaryDirectory() as td:
+        p,q,z=[Path(td)/f for f in ('m.json','in.json','r.json')]
+        s._dump(m,p)
+        s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=vv,g1=packet),q)
+        argv=['li2s_screen.py','readout','--manifest',str(p),'--results',str(q),'--out',str(z)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):
+            rc=s.main()
+        assert rc==0
+        rez=s._load(z)
+    cases[tag]=dict(g0=rez['G0']['pass'],g1=rez['G1']['state'],
+                    all_records_ok=all(o.get('status')=='ok' for o in (c,u,x8,x4)),
+                    common_host_basis=u.get('structure_fingerprint')==host.get('structure_fingerprint'),
+                    z4_basis=x4.get('structure_fingerprint')==z4.get('structure_fingerprint'),
+                    z4_both_outputs_distinct=all(x4.get(k)!=z4.get(k) for k in ('scf_sha256','nscf_sha256')))
+    if tag.startswith('boundary_'):
+        cases[tag].update(dgap=packet['dgap_cui']['value'],source_status=packet['dgap_cui']['undoped_reference']['e4_status'],
+                          differential_status=packet['dgap_cui']['status'])
+    print(tag,rez['G0']['pass'],rez['G1']['state'],flush=True)
+cases={}
+run('control')
+run('z4_same_species_reorder',x4=gap('E4_Zr4b','z4','4b',reorder=True))
+run('z4_one_ion_moved',x4=gap('E4_Zr4b','z4','4b',move=True))
+run('z4_scf_only_dilated',x4=gap('E4_Zr4b','z4','4b',scale=1.05,scf_only=True))
+run('z4_scf_nscf_dilated',x4=gap('E4_Zr4b','z4','4b',scale=1.05))
+run('common_host_scf_nscf_dilated',u=gap('undoped','host',scale=1.05))
+run('different_reference_only_z4',z4_u=gap('undoped','other_host'))
+run('cu_cross_parent_z4',c=gap('E4_CuI','cu',parent=g['criteria']['3']['geometry_hash_4b']))
+run('z8_cross_parent_z4',x8=gap('E4_Zr8c','z8','8c',parent=g['criteria']['3']['geometry_hash_4b']))
+for nm,e0,e1 in [('low','1.6000','1.6999'),('equal_A','1.6000','1.7000'),
+                 ('equal_B','1.5000','1.6000'),('high','1.6000','1.7001')]:
+    u=gap('undoped','host',cbm=e0)
+    args=dict(c=gap('E4_CuI','cu',cbm=e1),x8=gap('E4_Zr8c','z8','8c',cbm=e1),
+              x4=gap('E4_Zr4b','z4','4b',cbm=e1))
+    run('boundary_'+nm,u=u,**args)
+    if nm=='high':
+        run('boundary_high_spurious_metallic_host',u=s.with_flags(u,'metallic'),**args)
+assert cases['control']['g1']==cases['z4_same_species_reorder']['g1']=='pass'
+assert all(cases[t]['g1']=='incomplete' for t in ('z4_one_ion_moved','z4_scf_only_dilated','different_reference_only_z4','z8_cross_parent_z4'))
+dst.write_text(json.dumps(dict(synthetic_only=True,scale_factor_for_dilation=1.05,cases=cases),indent=2)+'\n',encoding='utf8')

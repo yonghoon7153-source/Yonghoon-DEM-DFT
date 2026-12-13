@@ -344,6 +344,11 @@ evidenceScope: multi-source-primary
   - 임시 worktree(`/tmp/wt_r5_{fq,fr,fs}`) 및 임시 브랜치 정리 완료 · `validate_canonical` ✅ (결정 248) · `convention_check` 0 위반 · `kb lint` 0 오류.
   - 병렬 Codex 6차 좁은 재승인 프롬프트 작성 (`CODE_COMMIT_R6 = 7b6e3f5f8` 기준): **`FT`** (`kb/reviews/codex_FT_prompt_li2s_cathode_doping_r6_2026_12_13.md`) · **`FU`** (`kb/reviews/codex_FU_prompt_dem03_gb_stage2_tools_r6_2026_12_13.md`) · **`FV`** (`kb/reviews/codex_FV_prompt_dem03_gb_theta_v1_r6_2026_12_13.md`).
 
+- **12-13 22:15 KST (`FT` · `FU` · `FV` Codex 6차 재승인 회신 3건 동시 수령 · ZIP 무결성 전수 검증 · 아카이브 및 처분표 작성)**:
+  - **`FU` (DEM 03 2단계 — 마일스톤 확정)**: 원문 `kb/reviews/codex_FU_reply_dem03_gb_stage2_tools_r6_2026_12_13.md` (**`111`→`110` 순차 제출 추가 코드 수정 없이 조건부 GO 확정** · Q2 GO · `402147` 유지 · `010` 공식 판독만 P0 1 + P1 3 대기) · 증거 `kb/reviews/codex_FU_evidence_2026_12_13/` (`SHA256SUMS` 31/31 · `verify.py` 157/157) · 처분표 `kb/reviews/claude_FU_reconcile_dem03_gb_stage2_tools_r6_2026_12_13.md` (`⚑ agy 정리`).
+  - **`FV` (DEM 03 θ V1 단독)**: 원문 `kb/reviews/codex_FV_reply_dem03_gb_theta_v1_r6_2026_12_13.md` (**러너 완전 통과 ✅ 16+35건 · 셸 변이 32/32** · 남은 범위 = Python 2파일 `P0-1` 전체 키/버퍼/봉인 직전 재검증 + `P1-1` 고유 임시파일/양쪽 `.sha256` 보호 + `P1-2` `allow_abbrev=False`/중복 옵션 + `P2` 변환/개수) · 증거 `kb/reviews/codex_FV_evidence_2026_12_13/` (`SHA256SUMS` 27/27 · `verify.py` 88/88) · 처분표 `kb/reviews/claude_FV_reconcile_dem03_gb_theta_v1_r6_2026_12_13.md` (`⚑ agy 정리`).
+  - **`FT` (Li₂S 봉인·0단계)**: 원문 `kb/reviews/codex_FT_reply_li2s_cathode_doping_r6_2026_12_13.md` (`30칸 초안 GO · 봉인/0단계 NO-GO` · `extract_gap.py` 불변 · 변이 104/104 · 남은 P0 5 + P1 2 + P2 1, 특히 정상 십진 `0.10 eV` 부동소수점 경계 P0-5) · 증거 `kb/reviews/codex_FT_evidence_2026_12_13/` (`SHA256SUMS` 24/24 · `verify.py` 60/60) · 처분표 `kb/reviews/claude_FT_reconcile_li2s_cathode_doping_r6_2026_12_13.md` (`⚑ agy 정리`).
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

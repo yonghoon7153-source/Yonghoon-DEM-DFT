@@ -1,0 +1,82 @@
+"""Verify content hashes and the observations. Standard library only."""
+from pathlib import Path
+from collections import Counter
+import hashlib,sys,json
+if not __debug__: raise SystemExit('Enable Python assertions')
+d=Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def js(p):return json.loads(p.read_bytes())
+def read(name):return js(d/'reference'/(name+'.json'))
+lines=(d/'SHA256SUMS').read_text('utf8').splitlines()
+for line in lines:
+    h,k=line.split('  ',1);p=(d/k).resolve()
+    assert d in p.parents and p.is_file() and sha(p)==h,k
+z=js(d/'pins.json')
+assert z['baseline'].startswith('7b6e3f5f8') and z['head'].startswith('cb9ee792e')
+assert sha(d/'offline'/z['prompt']['file'])==z['prompt']['sha256']
+for k,h in z['sha256'].items():assert sha(d/'offline'/k)==h
+assert z['b2o3_extract_gap_pin']['entry'].split()[0]==z['sha256']['tools/sei/extract_gap.py']
+for k,oid in z['git_blob'].items():
+    if k=='db/governance/decisions.json':oid=z['reduced_governance_fixture_blob']
+    b=(d/'offline'/k).read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==oid,k
+print('Integrity and pins OK',len(lines),'files + SHA256SUMS')
+assert not read('fk_qe_probe')['mismatches']
+assert read('fk_qe_probe')['rejected_as_expected']==17
+fe=read('replay_fe')['checks'];assert len(fe)==12 and all(fe.values())
+assert read('fn_manifest_deepcopy')['start_empty']==30
+meta=read('checks')
+assert {k for k,v in meta.items() if v['rc']}=={'fn_manifest','fq_seal_extra'}
+assert meta['fn_manifest']['old_alias_assertion'] and meta['fq_seal_extra']['new_duplicate_refusal']
+for k,ct in [('li2s_screen',141),('li2s_doping_mutations',20),('li2s_orbits',40),('build_neb_inputs',140),('dissolution_energy',34)]:
+    assert meta[k]['counts']==[f'{ct}/{ct}']
+p=read('fq_seal_caught')
+assert p['shell_control']['verified'] and p['pp_control']['verified']
+for k,v in p.items():
+    if (k.startswith('shell_') and k!='shell_control') or k=='pp_mixed_dir':assert (v['check'],v['seal'],v['verified'])==(2,2,False)
+assert p['duplicate_key_after_seal']['check']==2 and p['b0_pairs_descending']['fractions']==p['b0_pairs_descending']['true_fractions']
+assert [x['g0'] for x in read('fq_site')['cases']]==[True,True,False,False]
+q=read('fq_qe_extra')['cases'];assert q['control_opposite']['g1']=='user_decision'
+assert all(x['g1']=='incomplete' for k,x in q.items() if k!='control_opposite')
+a=read('fq_roles_extra')['cases']
+assert a['control']['g0'] and a['g1_correct_host_and_two_sites']['g1']=='user_decision'
+assert all(not x['g0'] for k,x in a.items() if k!='control' and not k.startswith('g1_'))
+assert all(x['g1']=='incomplete' for k,x in a.items() if k.startswith('g1_') and 'correct_host' not in k)
+assert read('fq_controls')['relative_dir_collision']=={'relative':'pass','absolute':'pass'}
+print('Archived controls OK. Both expected unadapted probe stops documented.')
+p=read('ft_seal');mp=p['mp']
+x=mp['stale_entries_from_other_snapshot']
+assert x['source_sha_matches'] and x['source_202'] and not x['stored_202']
+assert x['default']['verified'] and not x['explicit_raw']['verified']
+assert all(mp[t]['explicit_raw']['verified'] for t in ['raw_null','raw_subsystem_missing','raw_subsystem_wrong_chemistry','raw_n_docs_mismatch'])
+zr=p['zr_basename_isolation']['other/zr_pbe_v1.4.uspp.F.UPF']
+assert zr['default']['verified'] and not zr['zr_specific_error'] and not zr['builder_valence_matches_checked_file']
+a=read('ft_g0')['cases']
+assert all(a[t]['g0'] for t in ['allowed_control','three_vacancies_moved','nn_wrong_shell','non_nn_jump','same_family_second_lower_than_cstar'])
+assert not a['wrong_hash_negative']['g0']
+assert not a['non_nn_jump']['pairs']['CuI']['one_nn'] and a['non_nn_jump']['pairs']['CuI']['orbit_in_escape_list']
+v=read('ft_g1')['cases']
+assert v['cu_cross_parent_z4']['g1']=='pass' and v['z8_cross_parent_z4']['g1']=='incomplete'
+assert v['z4_scf_only_dilated']['g1']=='incomplete' and v['z4_scf_nscf_dilated']['g1']=='pass'
+q=read('ft_bridge')
+r=q['cases']
+assert q['both_materials_have_valid_directed_hops'] and all(x['g0'] for x in r.values())
+assert [r[x]['g1'] for x in ['nominal_opposite','nominal_opposite_Li_row_swap','rel_same','abs_diff','abs_same']]==['user_decision']*4+['incomplete']
+assert [r[x]['g1'] for x in ['threshold_A','threshold_B','above','above_with_stale_flag']]==['pass','close','close','pass']
+assert r['same_structure_rounded_tau']['g1']=='incomplete' and r['same_structure_rounded_tau']['max_tau_rounding_A']<1e-6
+assert r['host_wider_1.05']['g1']==r['z4_narrow_1.05']['g1']=='pass'
+t=q['sign_test'];assert t['case_A']['g0_pass'] and not t['case_B']['g0_pass'] and all(u['others_ok'] for u in t.values())
+print('FT adverse behavior reproduced in the reference observations. This is not a release approval.')
+if (d/'reference/mutations.json').exists():
+    muts=read('mutations')
+    assert len(muts)==104 and all(r['classification']=='expected_fail' for r in muts)
+    assert [sum(r['name'].startswith(k+' ') for r in muts) for k in ('FQ','FN','FK')]==[31,36,32]
+    print('Mutations',Counter(r['classification'] for r in muts))
+if '--compare' in sys.argv:
+    n=0
+    for f in sorted((d/'reference').glob('*.json')):
+        if f.name=='mutations.json' and '--quick' in sys.argv:continue
+        t=d/'rerun'/f.name
+        assert t.is_file() and js(t)==js(f),f.name
+        n+=1
+    print('Replayed JSON matched',n)

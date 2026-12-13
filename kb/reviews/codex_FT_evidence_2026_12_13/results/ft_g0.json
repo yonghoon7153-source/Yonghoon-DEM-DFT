@@ -1,0 +1,307 @@
+{
+  "synthetic_only": true,
+  "D04": "union",
+  "cases": {
+    "unchanged_builtin": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            1
+          ],
+          "end": [
+            2
+          ],
+          "n_escape": 0,
+          "one_nn": false,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            3
+          ],
+          "end": [
+            1,
+            2,
+            4
+          ],
+          "n_escape": 0,
+          "one_nn": false,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "allowed_control": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "three_vacancies_moved": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            3,
+            4,
+            5
+          ],
+          "n_escape": 1,
+          "one_nn": false,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "non_nn_jump": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            1
+          ],
+          "n_escape": 1,
+          "one_nn": false,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "nn_wrong_shell": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            25
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "same_family_second_lower_than_cstar": {
+      "g0": true,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "wrong_hash_negative": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    }
+  }
+}

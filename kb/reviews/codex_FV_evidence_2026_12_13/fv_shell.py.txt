@@ -1,0 +1,114 @@
+"""V1 runner boundary tests. Usage: python fv_shell.py SNAPSHOT OUTPUT.json.
+
+No Slurm, live driver, scientific data or model. Fresh local HOME each run.
+Real Bash, real copies/checksums, mock driver (including preflight) and GPU.
+Synthetic fixture tests byte integrity only, not v1-judge scientific acceptance.
+"""
+from pathlib import Path
+import hashlib, json, subprocess, sys, tempfile
+
+repo, output = [Path(a).resolve() for a in sys.argv[1:]]
+runner = repo / 'tools/wad/run_gb_theta_uma_ibb.sbatch'
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+assert sha(runner) == '73ab9b9db29f78e588a8384e4235530083d5e4404fb3cd81cfb667d73e3eb8b1'
+result = {'runner_sha256': sha(runner), 'method': 'synthetic byte-only fixtures; no scheduler, GPU or model', 'cases': {}}
+cases = result['cases']
+mock = r'''
+if [ "$1" = -c ]; then exit 0; fi
+case " $* " in
+  *" --preflight "*) echo probe >> "$HOME/calls"; exit 0;;
+  *" --device cuda "*) echo main >> "$HOME/calls";;
+  *) exit 11;;
+esac
+f=out/v1_uma_energies.json
+s="$f.sha256"
+if [ "$FIXTURE" = none ]; then exit "$DRIVER_RC"; fi
+printf '{"fixture":"byte-only"}\n' > "$f"
+if [ "$FIXTURE" = empty_file ]; then : > "$f"; fi
+h=$(sha256sum "$f" | cut -d' ' -f1)
+printf '%s  %s\n' "$h" "${f##*/}" > "$s"
+case "$FIXTURE" in
+  ok|empty_file) ;;
+  file_only) rm "$s";;
+  side_only) rm "$f";;
+  changed_after_seal) echo extra >> "$f";;
+  empty_side) : > "$s";;
+  short) echo "${h:0:63}" > "$s";;
+  long) echo "${h}e" > "$s";;
+  non_hex) echo "z${h:1}" > "$s";;
+  duplicate) echo "$h" >> "$s";;
+  inconsistent) echo "$(printf %064d 0)" >> "$s";;
+  *) exit 15;;
+esac
+exit "$DRIVER_RC"
+'''
+
+with tempfile.TemporaryDirectory() as td:
+    root = Path(td)
+    b = root/'bin'
+    b.mkdir()
+    for name, body in [('py', mock), ('nvidia-smi', 'echo 0')]:
+        p = b/name
+        p.write_text('#!/bin/bash\n'+body+'\n')
+        p.chmod(0o700)
+    src = root/'src'
+    src.mkdir()
+    (src/'manifest.json').write_text('{}\n')
+    for i in range(17):
+        (src/('%02d_mock.in' % i)).write_text('mock input %d\n' % i)
+    (src/'SHA256SUMS').write_text(''.join(sha(f)+'  '+f.name+'\n' for f in sorted(src.iterdir())))
+    env = dict(HOME=td, TMPDIR=td, LC_ALL='C.UTF-8', PATH=str(b)+':/usr/bin:/bin',
+               PY=str(b/'py'), REPO=str(repo), MODE='v1-run', SRC=str(src),
+               SLURM_JOB_NAME='gbthv1', SLURM_CPUS_PER_TASK='1', HF_HUB_OFFLINE='1')
+    def folder(i):
+        return root/'work/ibb_jobs'/('gbthv1_'+str(i))
+
+    def protected(r):
+        return {str(p.relative_to(r)):sha(p) for p in r.rglob('*')
+                if p.is_file() and not p.name.endswith('refused_attempts.log')}
+
+    def run(label, i, fixture='ok', driver_rc=0, **overrides):
+        r = folder(i)
+        before = protected(r)
+        calls = root/'calls'
+        calls.write_text('')
+        proc = subprocess.run(['bash',str(runner)],cwd=root,timeout=20,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,
+                 env=dict(env, SLURM_JOB_ID=str(i), FIXTURE=fixture, DRIVER_RC=str(driver_rc), **overrides))
+        done = r/'done.txt'
+        seal = r/'out/v1_uma_energies.json'
+        chain = r/'chain.log'
+        rec = cases[label] = dict(rc=proc.returncode, called=calls.read_text().split(),
+                    stop=(r/'STOPPED.txt').is_file(),
+                    done=done.read_text().split()[0] if done.is_file() else None,
+                    seal_exists=seal.is_file(), existing_files_unchanged=protected(r)==before,
+                    logged_success=chain.is_file() and '끝 (봉인)' in chain.read_text())
+        return rec
+
+    for i, fixture in enumerate(('ok','none','file_only','side_only','changed_after_seal',
+                                   'empty_file','empty_side','short','long','non_hex','duplicate','inconsistent'), 601):
+        rec = run(fixture, i, fixture)
+        target = 0 if fixture=='ok' else 4
+        assert rec['rc']==target and rec['done']=='RC='+str(target) and rec['stop']==bool(target), (fixture,rec)
+        assert rec['logged_success']==(target==0) and rec['called']==['probe','main']
+    for i, rc in enumerate((2,4,6,143), 620):
+        rec = run('driver_nonzero_'+str(rc), i, 'ok', rc)
+        assert rec['rc']==rc and rec['done']=='RC='+str(rc) and rec['stop'] and not rec['logged_success']
+    for i, state in ((601,'completed'), (602,'failed'), (630,'sealed_before_done')):
+        r = folder(i)
+        if i==630:
+            rec = run('before_interruption', i)
+            assert rec['rc']==0
+            (r/'done.txt').unlink()
+        for name, args in [('retry',{}), ('wrong_mode',dict(MODE='v1-typo')), ('missing_py',dict(PY='')),
+                    ('plane',dict(PLANE='111')), ('same',dict(RUN_DIR=str(r))), ('other',dict(RUN_DIR=str(folder(603))))]:
+            old_other = protected(folder(603))
+            rec = run(state+'_'+name, i, **args)
+            assert rec['rc']==2 and rec['existing_files_unchanged'] and not rec['called'], (state,name,rec)
+            assert old_other==protected(folder(603))
+    assert not list(root.rglob('.run.lock'))
+
+output.write_text(json.dumps(result, indent=2)+'\n')
+print('FV V1 shell byte and marker checks PASS:',len(cases))

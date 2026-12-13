@@ -1,0 +1,33 @@
+{
+  "runner": "d184a81b8adeaefe2ca7aff72cf74781f9793163d21cbc67198b469edfab44e8",
+  "hub_sha": "616181d0d7de50d7ffd275baf095b9ff7c97f74b071ad18c22d0a58a79821d99",
+  "blocks": {
+    "010": {
+      "ngpu": 3,
+      "n_inputs": 2,
+      "sha256sums": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+      "pseudo_sums": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+      "no_pseudo_dir_override": true,
+      "block_body_sha256": "1301676a9ca925048c990bec7e8863c053fdb2803baad017d83c4862257661aa",
+      "runner_sha_line": 476
+    },
+    "111": {
+      "ngpu": 3,
+      "n_inputs": 4,
+      "sha256sums": "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2",
+      "pseudo_sums": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+      "no_pseudo_dir_override": true,
+      "block_body_sha256": "66c3e76f511424c12e1fd4abe1c62995e3c1dc03f06a7c68170f2775e0819d78",
+      "runner_sha_line": 505
+    },
+    "110": {
+      "ngpu": 4,
+      "n_inputs": 4,
+      "sha256sums": "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5",
+      "pseudo_sums": "c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d",
+      "no_pseudo_dir_override": true,
+      "block_body_sha256": "cbb30e66cd3991b359ccb8d92a7c3d0d3be5061ef35308841a6fe0f83990162c",
+      "runner_sha_line": 534
+    }
+  }
+}

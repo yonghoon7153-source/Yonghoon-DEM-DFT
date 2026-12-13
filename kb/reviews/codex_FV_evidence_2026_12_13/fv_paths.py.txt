@@ -1,0 +1,106 @@
+"""FV V1-only synthetic CLI path checks. Usage: python fv_paths.py SNAPSHOT_ROOT OUT_JSON.
+Linux filesystem with symlink/hardlink support. Every judge output and every
+modified or deliberately aliased input is in a private temporary directory.
+No real predictor, science values, job submission or live input mutation.
+"""
+import json, os, runpy, sys, tempfile, types, shutil
+from pathlib import Path
+from unittest.mock import patch
+
+import numpy as np
+
+repo, out = (Path(p).resolve() for p in sys.argv[1:])
+sys.path.insert(0, str(repo/'tools/wad'))
+import gb_theta_uma as t
+
+f = runpy.run_path(str(repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+digest, cli = f['digest'], f['cli']
+cases = {}
+def judge(*args):
+    try:
+        return cli(t, 'v1-judge', *args)
+    except SystemExit as exc:
+        return exc.code
+    except Exception as exc:
+        return type(exc).__name__
+
+with tempfile.TemporaryDirectory() as td, patch.dict(os.environ, dict(HOME=td, HF_HUB_OFFLINE='1')):
+    top = Path(td)
+    src = top/'input'
+    src.mkdir()
+    for name in ('manifest.json', 'SHA256SUMS', *t.STAGE1_IN_SHA256):
+        shutil.copyfile(repo/t.V1_SRC_DEFAULT/name, src/name)
+    csv, doc = f['synth_curve'](top, json.loads((src/'manifest.json').read_bytes()), t.G.DELTAS)
+    actual = top/'fixture.pt'
+    actual.write_bytes(b'FV synthetic state only')
+    with f['public_loader_stub'](actual, True):
+        torch = sys.modules['torch']
+        torch.load = lambda p: {'state_dict':{'layer.weight':np.frombuffer(Path(p).read_bytes(), dtype=np.uint8).copy()}}
+        def predict(*args, **kwargs):
+            w = torch.load(actual)['state_dict']['layer.weight']
+            return types.SimpleNamespace(weights=w, checkpoint_path=str(actual))
+        sys.modules['fairchem.core.pretrained_mlip'].get_predict_unit = predict
+        assert cli(t,'v1-run','--src',src,'--out',top/'run','--device','cpu') == 0
+    seal = top/'run'/t.SEALED_V1
+    side = Path(str(seal)+'.sha256')
+    gate = top/'v1_gates.json'
+    seal_hash = digest(seal)
+    refs = ['--dft_csv',csv,'--dft_result',doc,'--v1_src',src]
+    originals = {'seal':seal,'side':side,'refs_json':doc,'refs_csv':csv,
+                 'manifest':src/'manifest.json','sums':src/'SHA256SUMS','input':src/next(iter(t.STAGE1_IN_SHA256))}
+    assert all(top in p.resolve().parents for p in originals.values())
+    orig = {p:p.read_bytes() for p in originals.values()}
+    def reset():
+        for p,b in orig.items():
+            p.write_bytes(b)
+        assert judge('--sealed',seal,'--json',gate,'--sha256',seal_hash,*refs) == 0
+        assert json.loads(gate.read_bytes())['V1_pass'] is True
+        return digest(gate)
+    def test(label, flags, extra=(), before=None):
+        if before is None: before = reset()
+        rc = judge(*flags, *refs, *extra)
+        damaged = [name for name,p in originals.items() if not p.is_file() or p.read_bytes()!=orig[p]]
+        cases[label] = dict(rc=rc, changed_or_lost=damaged, gate_exists=gate.is_file(),
+                            old_pass_intact=gate.is_file() and digest(gate)==before)
+    reset()
+    for name,p in originals.items():
+        for mode in ('direct','symlink','hardlink'):
+            alias = top/f'{mode}_{name}'
+            if mode == 'symlink': alias.symlink_to(p)
+            elif mode == 'hardlink': os.link(p,alias)
+            else: alias = p
+            test(f'guard_{mode}_{name}', ['--sealed',seal,'--json',alias,'--sha256',seal_hash])
+    test('guard_parse_error_collision', ['--sealed',seal,'--json',seal,'--sha256'])
+    test('guard_parse_error_stale', ['--sealed',seal,'--json',gate,'--sha256'])
+    test('valid_abbreviations', ['--seal',seal,'--jso',gate,'--sha256',seal_hash])
+    test('abbr_seal_parse_error', ['--seal',seal,'--json',seal,'--sha256'])
+    test('abbr_json_parse_error', ['--sealed',seal,'--jso',gate,'--sha256'])
+    test('duplicate_sealed', ['--sealed',seal,'--sealed',top/'missing.json','--json',seal,'--sha256',seal_hash])
+    # No malformed options or references here. Output name itself is distinct.
+    for kind in ('symlink','hardlink'):
+        for name,p in originals.items():
+            before = reset()
+            tmp = Path(str(gate)+'.tmp')
+            if kind=='symlink': tmp.symlink_to(p)
+            else: os.link(p,tmp)
+            test(f'tmp_{kind}_{name}', ['--sealed',seal,'--json',gate,'--sha256',seal_hash],before=before)
+            if tmp.is_symlink() or tmp.exists(): tmp.unlink()
+            if gate.is_symlink() or gate.exists(): gate.unlink()
+    reset()
+    # No links: operate on a valid copy literally named <gate>.tmp.
+    collision = Path(str(gate)+'.tmp')
+    shutil.copyfile(seal,collision)
+    shutil.copyfile(side,Path(str(collision)+'.sha256'))
+    rc = judge('--sealed',collision,'--json',gate,'--sha256',seal_hash,*refs)
+    cases['tmp_exact_sealed'] = dict(rc=rc, seal_copy_exists=collision.exists(),
+                                     gate_pass=json.loads(gate.read_bytes()).get('V1_pass') if gate.exists() else None)
+    reset()
+    # The original seal is passed through a legitimate file alias. Its actual
+    # sibling .sha256 can differ from the sidecar at the lexical alias path.
+    alt = top/'alias_to_seal.json'
+    alt.symlink_to(seal)
+    test('symlink_input_real_sidecar_as_output', ['--sealed',alt,'--json',side,'--sha256',seal_hash])
+    reset()
+report = {'driver_sha256':digest(Path(t.__file__)),'synthetic_only':True,'cases':cases}
+out.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+print('cases',len(cases),'original_changes',[k for k,v in cases.items() if v.get('changed_or_lost')])

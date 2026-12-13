@@ -1,0 +1,80 @@
+"""Minimal direct-010 control pair and R4 derived input identity. No job or Stage-2 data."""
+from pathlib import Path
+import hashlib
+p=Path(__file__).with_name('fo_legacy.py')
+s=p.read_text('utf8')
+assert hashlib.sha256(p.read_bytes()).hexdigest()=='cc1459d2c2121911aeb61c497702316361edcda231905222dce8a05d6dee31dc'
+s=s.split('    cli("approved_010_legacy",d,sx,lp)')[0]
+s+=r'''
+    import re
+    assert g._check_sums(str(d))['pass']
+    cli('base',d,sx,lp)
+    assert cases['base']['eligible']
+    stress_m=sx/'manifest.json'
+    with save(stress_m,sx/'SHA256SUMS'):
+        dm=readj(stress_m); del dm['source']['gb_in_sha256']
+        writej(stress_m,dm);reseal(sx)
+        cli('stress_parent_sha_absent',d,sx,lp)
+    with save(stress_m,sx/'SHA256SUMS'):
+        dm=readj(stress_m); dm['source']['gb_in_sha256']='a'*64
+        writej(stress_m,dm);reseal(sx)
+        cli('stress_parent_sha_wrong',d,sx,lp)
+    with save(sx/(stress+'.out'),sx/(stress+'.receipt')):
+        cx=root/'cx'
+        els,xyz,cell=g._input_geom(str(sx/(stress+'.in')))
+        high=g._fake_relax_out(els,[(fg,.01,6.)],bfgs=False,cell=cell,init_pos=xyz,input_name=stress+'.in')
+        put(sx/(stress+'.out'),high);stamp(sx,stress)
+        cm=g.prepare_cscan(str(d),str(sx),str(cx))
+        for x in cm['states']:
+            qe(cx,x['tag'],fg+.002,fg+.001);stamp(cx,x['tag'])
+        for mode in ('valid','no_parent','no_child','wrong_parent','wrong_child','no_name','rho_change_reseal'):
+            tag=cm['states'][0]['tag']
+            mi=cx/'manifest.json';ci=cx/(tag+'.in');co=cx/(tag+'.out')
+            with save(mi,ci,co,cx/'SHA256SUMS',cx/(tag+'.receipt')):
+                z=readj(mi)
+                if mode=='no_parent':del z['source']['gb_in_sha256']
+                if mode=='no_child':del z['states'][0]['in_sha256']
+                if mode=='wrong_parent':z['source']['gb_in_sha256']='b'*64
+                if mode=='wrong_child':z['states'][0]['in_sha256']='c'*64
+                if mode=='no_name':
+                    t,n=re.subn('(?m)^.*Reading input from.*$','',co.read_text())
+                    assert n==1
+                    put(co,t)
+                if mode=='rho_change_reseal':
+                    t,n=re.subn(r'(?m)^([ \t]*ecutrho\s*=\s*)\S+',r'\g<1>200',ci.read_text())
+                    assert n==1 and t!=ci.read_text()
+                    put(ci,t);z['states'][0]['in_sha256']=digest(ci)
+                writej(mi,z); reseal(cx);stamp(cx,tag)
+                a=g.read_relax(str(d),stress_dir=str(sx),cscan_dir=str(cx),legacy_proof=str(lp))
+                cases['scan_'+mode]=dict(eligible=a['dem_input']['eligible'],cscan_pass=a['gates']['R4_pressure']['cscan']['pass'])
+    els,pos,cell=g._input_geom(str(d/(gb+'.in')))
+    mid=[list(x) for x in pos];mid[0][0]+=.012
+    x=g._fake_relax_out(els,[(eg,5.,0.),(eg-.00002,.06,0.),(fg,.01,0.)],stress=False,
+                        init_pos=pos,input_name=gb+'.in',cell=cell,mid_pos=mid,final_pos=mid)
+    conv='     convergence has been achieved in  14 iterations'
+    x=x.replace(conv+'\n','').replace('     Forces acting on atoms',conv+'\n     Forces acting on atoms')
+    x=x.replace('!    total energy','     Self-consistent Calculation\n!    total energy')
+    assert x.count(conv)==3 and x.count('!    total energy')==3
+    for label in ('intact','first_energy_lost','first_conv_lost','first_malformed_energy'):
+        t=x
+        if label=='first_conv_lost':t=t.replace(conv,'',1)
+        if label=='first_malformed_energy':t=re.sub('(?m)^!.*$','!    total energy              =  ******** Ry',t,count=1)
+        if label.startswith('first_energy_lost'):t=re.sub('(?m)^!.*\n','',t,count=1)
+        gbout=d/(gb+'.out')
+        put(gbout,t);proof()
+        st=root/label
+        try:g.prepare_stress(str(d),str(st))
+        except ValueError:
+            cases[label]=dict(stress_preparation='refused')
+            continue
+        qe(st,stress,fg,fg);stamp(st,stress)
+        cli(label,d,st,lp)
+        gates=readj(j)['gates']
+        z=g.parse_relax_out(str(gbout),len(els))
+        cases[label].update(G1=gates['G1_force_first_scf']['state'], R1=gates['R1_converged_gb']['pass'],
+                        n_energy=z['n_scf'],n_force=z['n_force_blocks'],n_conv=z['n_scf_converged'],
+                        bfgs_cycles=z['bfgs_scf_cycles'],n_headers=z['n_scf_headers'])
+out.write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+"\n").encode())
+print([(k,v.get('eligible'),v.get('G1'),v.get('blocked_by')) for k,v in cases.items()])
+'''
+exec(compile(s,'direct_010','exec'))

@@ -1,0 +1,166 @@
+{
+  "fixture": "FJ CPU stand-ins with distinct fresh and cached parameter arrays",
+  "sha_A": "ab87da8032820e14bbeb04fbd8d75438cde2ad743678d906526207a8d35cb206",
+  "sha_B": "05f9ebad81892bb869f8d432d4a14a66d02bb09711b17e9441db7500883f12a8",
+  "gate_admitted_wrong_predictor": [],
+  "cases": {
+    "active_state_dict_control": {
+      "rc": 0,
+      "sealed": true,
+      "evals": 15,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false,
+      "sealed_A": true,
+      "successful_loads": 1,
+      "kind": "torch_load",
+      "observed_opens": 1,
+      "failed_loads": 0,
+      "judge_rc": 0,
+      "judge_pass": true
+    },
+    "unit_nested_state_control": {
+      "rc": 0,
+      "sealed": true,
+      "evals": 15,
+      "loader_calls": [
+        "unit",
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false,
+      "sealed_A": true,
+      "successful_loads": 1,
+      "kind": "load_predict_unit+torch_load",
+      "observed_opens": 1,
+      "failed_loads": 0,
+      "judge_rc": 0,
+      "judge_pass": true
+    },
+    "attr_only_control": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [],
+      "fixture_payload_reads": 0,
+      "all_payload_reads_A": false,
+      "used_B": false
+    },
+    "bare_string_config_control": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "bare_failed_control": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "cached_unit_no_load": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "unit"
+      ],
+      "fixture_payload_reads": 0,
+      "all_payload_reads_A": false,
+      "used_B": false
+    },
+    "unit_inner_failed": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "unit",
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "unit_inner_config_only": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "unit",
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "numeric_task_config": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "state_loaded_then_discarded": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "same_tensor_shape_stale_copy": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "side_payload_not_model": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    },
+    "calculator_replaces_predictor": {
+      "rc": 2,
+      "sealed": false,
+      "evals": 0,
+      "loader_calls": [
+        "torch"
+      ],
+      "fixture_payload_reads": 1,
+      "all_payload_reads_A": true,
+      "used_B": false
+    }
+  }
+}

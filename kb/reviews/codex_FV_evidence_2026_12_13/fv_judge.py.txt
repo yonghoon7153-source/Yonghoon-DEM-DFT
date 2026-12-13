@@ -1,0 +1,74 @@
+"""Offline FS. python fs_judge.py REPO OUT_JSON. No real model or DFT values."""
+import hashlib,json,os,runpy,sys,tempfile,types
+from pathlib import Path
+from unittest.mock import patch
+repo,out=map(lambda p:Path(p).resolve(),sys.argv[1:])
+sys.path.insert(0,str(repo/'tools/wad'))
+import gb_theta_uma as t
+f=runpy.run_path(str(repo/'kb/reviews/codex_FJ_evidence_2026_12_11/scripts/fj_v1_probes.py.txt'))
+src=repo/t.V1_SRC_DEFAULT
+digest=f['digest']; cli=f['cli']
+cases={}
+def judge(args):
+    try: return cli(t,*args)
+    except SystemExit as exc: return exc.code
+    except Exception as exc: return type(exc).__name__
+with tempfile.TemporaryDirectory() as td,patch.dict(os.environ,dict(HOME=td,HF_HUB_OFFLINE='1')):
+    top=Path(td)
+    csv,doc=f['synth_curve'](top,json.loads((src/'manifest.json').read_bytes()),t.G.DELTAS)
+    actual=top/'weights.pt';actual.write_bytes(b'FS synthetic weights only')
+    with f['public_loader_stub'](actual,True) as obs:
+        torch=sys.modules['torch']
+        import numpy as np
+        torch.load=lambda fp:{'state_dict':{'layer.weight':np.frombuffer(fp.read_bytes(),dtype=np.uint8).copy()}}
+        def predict(name,**kw):
+            return types.SimpleNamespace(weights=torch.load(actual)["state_dict"]["layer.weight"],checkpoint_path=str(actual))
+        sys.modules['fairchem.core.pretrained_mlip'].get_predict_unit=predict
+        assert cli(t,'v1-run','--src',src,'--out',top/'run','--device','cpu')==0
+    seal=top/'run'/t.SEALED_V1
+    gate=top/'v1_gates.json'
+    side=Path(str(seal)+'.sha256')
+    h=digest(seal)
+    args=['v1-judge','--sealed',seal,'--json',gate,'--sha256',h,'--dft_csv',csv,'--dft_result',doc]
+    paths=[seal,side,doc,csv]
+    assert all(top in p.parents for p in paths)
+    orig={p:p.read_bytes() for p in paths}
+    def setup():
+        for p,b in orig.items():p.write_bytes(b)
+        assert judge(args)==0 and json.loads(gate.read_bytes())['V1_pass']
+        return digest(gate)
+    def probe(label,prev,params):
+        rc=judge(params)
+        cases[label]=dict(rc=rc,old_gate_intact=gate.is_file() and digest(gate)==prev,
+                          pass_present=gate.is_file() and json.loads(gate.read_bytes()).get('V1_pass') is True)
+    for label,path,val in [('side_empty',side,b''),('result_bad_encoding',doc,b'\xff'),
+                           ('dft_csv_missing',csv,None),('seal_missing',seal,None)]:
+        prev=setup()
+        if val is None:path.unlink()
+        else:path.write_bytes(val)
+        probe(label,prev,args)
+    prev=setup()
+    probe('missing_sha_option',prev,args[:5]+args[7:])
+    prev=setup()
+    probe('missing_sha_value',prev,args[:6]+args[7:])
+    prev=setup()
+    probe('explicit_empty_sha',prev,args[:6]+['']+args[7:])
+    for label,area in [('mismatched_area_control',-1),('area_string_nan','NaN'),('area_nan',float('nan'))]:
+        prev=setup()
+        root=json.loads(doc.read_bytes())
+        root['계산']['구조']['area_A2']=area
+        doc.write_text(json.dumps(root),encoding='utf-8')
+        probe(label,prev,args)
+    # Only the generated temporary seal can be affected here.
+    for label,sha in [('output_alias_bad_sha','0'*64),('output_alias_good_sha',h)]:
+        setup()
+        same_seal=seal.parent.parent/'run'/seal.name
+        assert same_seal.samefile(seal) and top in same_seal.parents
+        status=judge(args[:4]+[same_seal,'--sha256',sha]+args[7:])
+        cases[label]=dict(rc=status,input_exists=seal.is_file(),
+                          input_intact=seal.is_file() and digest(seal)==h,
+                          seal_became_gate=seal.is_file() and 'V1_pass' in json.loads(seal.read_bytes()))
+    assert all(not cases[k]['old_gate_intact'] for k in ['side_empty','result_bad_encoding','dft_csv_missing','seal_missing','missing_sha_option','explicit_empty_sha'])
+report={'reader_sha256':digest(Path(t.__file__)),'synthetic':True,'cases':cases}
+out.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+print(report)

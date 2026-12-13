@@ -1,0 +1,81 @@
+"""Verify the archive inventory, pinned sources, controls and specific FU findings. No jobs."""
+import hashlib,json,sys
+from pathlib import Path
+from collections import Counter
+if not __debug__:raise SystemExit('Run without -O')
+root=Path(__file__).resolve().parent
+sha=lambda b:hashlib.sha256(b).hexdigest()
+blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+sums=(root/'SHA256SUMS').read_text('utf8').splitlines()
+for row in sums:
+    h,p=row.split('  ',1)
+    f=(root/p).resolve()
+    assert root in f.parents and sha(f.read_bytes())==h,p
+z=json.loads((root/'pinned_files.json').read_bytes())
+assert z['ref'].startswith('7b6e3f5f8') and z['head'].startswith('cb9ee792e') and z['fix'].startswith('09628a938')
+for p in (root/'offline').rglob('*.txt'):
+    k=p.relative_to(root/'offline').as_posix()[:-4]
+    b=p.read_bytes()
+    assert blob(b)==z['git_blob'][k],k
+    if k in z['request_sha256']:assert sha(b)==z['request_sha256'][k]
+    if 'codex_FU_prompt_' in k:assert sha(b)==z['prompt_sha256']
+r=lambda n:json.loads((root/'results'/(n+'.json')).read_bytes())
+p=r('fr_pins')
+assert p['hub_sha']==z['request_sha256']['kb/projects/dem_request03_lpscl_gb_2026_12_07.md']
+assert p['runner']==z['request_sha256']['tools/wad/run_gb_relax_ibb.sbatch']
+assert [p['blocks'][n]['ngpu'] for n in ('010','111','110')]==[3,3,4]
+for f,e in r('fi_r0')['rebuilt_seals'].items():
+    assert p['blocks'][f[:3]]['sha256sums']==e
+assert [x['launch_memory_gate'] for x in r('fi_r0')['probes']]==[True,True,False,True]
+for k in ('stage1_pbe','stage1_d3'):
+    a=r(k)['byte_identity']
+    assert len(a)==3 and all(a.values())
+m=r('flfofr66')
+assert Counter(v['name'].split()[0] for v in m)==dict(FL=25,FO=20,FR=21)
+assert all(v['red'] and not v['crash'] for v in m)
+assert {k:v['rc'] for k,v in r('suite').items() if v['rc']}=={'fr_carry':1}
+assert r('suite')['fr_carry']['type']=='ValueError'
+mock=r('fm_joint')['mock_runner']
+assert mock['success_judge'] and mock['failure_receipts']==2 and mock['failed_judge']==mock['edited_judge']=='refused' and mock['nonconv_judge']=='escalate'
+print('Integrity, closed Stage 1, R0, pins, 66 mutations and FM results OK.')
+fr=r('fr_read')['cases']
+assert len(fr)==15 and {k for k,v in fr.items() if v['eligible']}=={'approved_010_legacy','convergence_after_energy_control','cscan_control'}
+x=r('fu_replay_carry')
+assert len(x['runs'])==24 and x['read_refused']==x['prepare_refused'] and len(x['read_refused'])==3 and all(x['read_refused'].values())
+assert {k for k,v in x['runs'].items() if v['yes_rows']}=={'approved_010_legacy','control_after_invalid','specific_proof_control','receipt_control','first_scf_base'}
+assert [k for k,v in r('fr_r0').items() if v=='accepted']==['positive']
+fr= root/'offline/kb/reviews/codex_FR_evidence_2026_12_13'
+new_hash=z['request_sha256']['tools/wad/test_stage2_gbrlx111_110_block.sh']
+prior='2f7f248cc79e3c199971b48d5efdc63e8b9c69ee1d8641d16d447d8768aa8444'
+assert (root/'fr_runner.py').read_bytes()==(fr/'fr_runner.py.txt.txt').read_bytes().replace(prior.encode(),new_hash.encode())
+for nm in ['fr_carry','fr_r0','fr_read','fr_pins']:assert (root/(nm+'.py')).read_bytes()==(fr/(nm+'.py.txt.txt')).read_bytes()
+for k in ['111','110']:
+    t=r('fr_runner')['faces'][k]
+    for scenario in ('clean','shared','persistent','transient'):
+        a=t[scenario]
+        assert (a['dir_mode'],a['file_mode'],a['runner_rc'],a['receipts'],a['fake_pw_read_different_pp'])==(500,444,0,4,0)
+    assert all(t[key]=='held' for key in ('r0_duplicate_iter','missing_step_and_row','r0_two_summaries','r0_failed_done'))
+    rr=r('fu_runner')['faces'][k]
+    assert rr['normal']['calls']==0 and rr['normal']['rc']==0
+    assert all(rr[key]['rc']==3 and rr[key]['calls']==0 for key in ('writable_dir','group_write_dir','writable_file','other_write_file','restored_but_tainted'))
+    assert rr['drift_rc7']['rc']==7 and rr['drift_rc7']['taints']==0
+    assert rr['swap_dir']['mock_pw_drift']==1 and rr['swap_dir']['receipts']==4
+print('FR controls and FU runner behavior confirmed.')
+r0=r('fu_runner')['probe']
+assert all(r0[k]=={'watcher':'held','r0_fill':'accepted'} for k in ['failed_stop','failed_rc','tainted'])
+assert r0['bad_iteration']=={'watcher':'recommends_r0','r0_fill':'rejected'}
+a=r('fu_carry')['runs']
+assert [a[k]['yes_rows'] for k in ('direct_low_G1','direct_G1_control','direct_missing_first_E','first_force_high','first_energy_missing','first_energy_corrupt','missing_source','failed_pp_drift')]==[1,0,1,0,1,1,1,1]
+assert all(a[mode+'_parent_'+key]['yes_rows']==int(key!='wrong') for mode in ['receipt','legacy'] for key in ('valid','wrong','unknown','conflict'))
+assert a['bad_mode_extra_csv']['old_both_remain'] and not a['bad_manifest']['both_artifacts_unchanged']
+d=r('fu_direct')['runs']
+assert d['intact']['blocked_by']==['G1_force_first_scf'] and not d['intact']['eligible']
+b=d['first_energy_lost']
+assert b['n_energy']==2 and b['n_force']==b['bfgs_cycles']==b['n_headers']==3 and b['eligible'] and b['yes_rows']==1
+assert d['stress_parent_sha_absent']['eligible'] and d['scan_no_parent']['eligible'] and d['scan_no_name']['eligible']
+assert all(not d[key]['eligible'] for key in ['scan_no_child','scan_wrong_parent','scan_wrong_child','scan_rho_change_reseal','stress_parent_sha_wrong'])
+c=r('fu_scf')['cases']
+for k in ('three_before','three_after','before_middle_pair_lost','after_middle_payload_lost','last_ionic_payload_lost'):
+    assert c[k]['eligible'] and c[k]['runner_ok_out'] and c[k]['watcher_ok_out']
+assert c['periodic_image']['eligible'] and not c['nonperiodic_shift']['eligible']
+print('FU synthetic false acceptances reproduced in saved evidence. Integrity OK for',len(sums),'files. This does not authorize data release.')

@@ -1,0 +1,102 @@
+{
+  "synthetic_only": true,
+  "both_materials_have_valid_directed_hops": true,
+  "cases": {
+    "nominal_opposite": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "nominal_opposite_Li_row_swap": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "z4_narrow_1.0": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "z4_cell_scale": 1.0
+    },
+    "host_wider_1.0": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "host_cell_scale": 1.0
+    },
+    "z4_narrow_1.05": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "z4_cell_scale": 1.05
+    },
+    "host_wider_1.05": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "host_cell_scale": 1.05
+    },
+    "z4_opposite_larger": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true,
+      "z4_cell_scale": 1.05
+    },
+    "threshold_A": {
+      "g0": true,
+      "g1": "pass",
+      "match": true
+    },
+    "threshold_B": {
+      "g0": true,
+      "g1": "close",
+      "match": true
+    },
+    "above": {
+      "g0": true,
+      "g1": "close",
+      "match": true
+    },
+    "above_with_stale_flag": {
+      "g0": true,
+      "g1": "pass",
+      "match": true
+    },
+    "same_structure_rounded_tau": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": false,
+      "same_physical_scale": true,
+      "max_tau_rounding_A": 5.931579503126727e-07
+    },
+    "rel_same": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "abs_diff": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "abs_same": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": true
+    }
+  },
+  "sign_test": {
+    "case_A": {
+      "tested": false,
+      "g0_pass": true,
+      "others_ok": true,
+      "delta": -0.09999999999999987
+    },
+    "case_B": {
+      "tested": true,
+      "g0_pass": false,
+      "others_ok": true,
+      "delta": -0.10000000000000009
+    }
+  }
+}

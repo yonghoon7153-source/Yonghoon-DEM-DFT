@@ -1,0 +1,43 @@
+"""Synthetic seal mutations only. Each fixture has its own recomputed external
+digest and sidecar, so this tests semantics independently of file integrity."""
+from pathlib import Path
+import copy, json, sys
+# Reuse *only* the structured, unmodified positive fixture and judge functions.
+p=Path(__file__).resolve().with_name('fv_judge.py')
+prefix, sep, unused=p.read_text('utf-8').partition('    for label,path,val in ')
+assert sep
+body=r"""
+    z=json.loads(orig[seal])
+    key='loaded_checkpoint_evidence'
+    def attempt(label, op=None):
+        setup()
+        content=copy.deepcopy(z)
+        e=content['calc'][key]
+        if op:op(e,content)
+        seal.write_bytes(json.dumps(content).encode())
+        sha=digest(seal)
+        side.write_bytes((sha+'\n').encode())
+        rc=judge(args[:6]+[sha]+args[7:])
+        cases[label]=dict(rc=rc,gate=gate.exists(),passed=gate.exists() and json.loads(gate.read_bytes())['V1_pass'])
+    attempt('baseline')
+    fields=['weight_transform','weight_param_count','active_model_weights_sha256','checkpoint_weights_sha256',
+            'weights_match','verified_load_kind','successful_loads','failed_loads','verified_read_sha256']
+    for name in fields:attempt('delete_'+name,lambda e,r:e.pop(name))
+    attempt('delete_evidence',lambda e,r:r['calc'].pop(key))
+    for name,value in [('weight_param_count',0),('weight_param_count',True),('successful_loads',0),
+            ('failed_loads',False),('failed_loads',1),('weights_match',1),('weights_match',False),
+            ('active_model_weights_sha256','0'*64),('checkpoint_weights_sha256','1'*64),
+            ('verified_read_sha256','0'*64),('weight_transform',' '),('verified_load_kind','legacy')]:
+        attempt('bad_'+name+'_'+str(value)[:6],lambda e,r:e.update({name:value}))
+    for name in ('unknown_transform','single_count_two'):
+        action=(lambda e,r:e.update(weight_transform='not-a-real-transform')) if name=='unknown_transform' else (lambda e,r:e.update(weight_param_count=2))
+        attempt('diagnostic_'+name,action)
+    for label,val in [('string_nan','NaN'),('float_nan',float('nan')),('float_inf',float('inf')),('negative',-1),('zero',0),('shifted',z['area_A2']+1)]:
+        attempt('area_'+label,lambda e,r:r.update(area_A2=val))
+    out.write_text(json.dumps(dict(synthetic=True,resealed=True,positive_transform=z['calc'][key]['weight_transform'],cases=cases),indent=2)+'\n')
+    assert cases['baseline']['rc']==0 and cases['baseline']['passed']
+    for name,item in cases.items():
+        if name.startswith(('delete_','bad_','area_')):assert item['rc']==2 and not item['gate'], name
+    print('mutated evidence/area refusals',sum(x['rc']==2 for x in cases.values()))
+"""
+exec(compile(prefix+body,'fv_consumer_fixture','exec'))

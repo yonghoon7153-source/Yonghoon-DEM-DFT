@@ -1,0 +1,38 @@
+{
+  "cold_B": {
+    "rc": 0,
+    "seal_exists": true,
+    "calls": 15,
+    "deserializations": 1,
+    "disk_sha256": "57eb35615d47f34ec714cacdf5fd74608a5e8e102724e80b24b287c0c27b6a31",
+    "active_sha256": [
+      "57eb35615d47f34ec714cacdf5fd74608a5e8e102724e80b24b287c0c27b6a31"
+    ],
+    "sealed_sha256": "57eb35615d47f34ec714cacdf5fd74608a5e8e102724e80b24b287c0c27b6a31",
+    "reported_loads": 1,
+    "judge_rc": 0,
+    "passed": true
+  },
+  "warm_A": {
+    "rc": 2,
+    "seal_exists": false,
+    "calls": 0,
+    "deserializations": 0,
+    "disk_sha256": "c7985a722bc82b44027b3692ec1b79a2e86267e2577b9cc0e09a9dee4515e0f6",
+    "active_sha256": []
+  },
+  "cold_A": {
+    "rc": 0,
+    "seal_exists": true,
+    "calls": 15,
+    "deserializations": 1,
+    "disk_sha256": "c7985a722bc82b44027b3692ec1b79a2e86267e2577b9cc0e09a9dee4515e0f6",
+    "active_sha256": [
+      "c7985a722bc82b44027b3692ec1b79a2e86267e2577b9cc0e09a9dee4515e0f6"
+    ],
+    "sealed_sha256": "c7985a722bc82b44027b3692ec1b79a2e86267e2577b9cc0e09a9dee4515e0f6",
+    "reported_loads": 1,
+    "judge_rc": 1,
+    "passed": false
+  }
+}
