@@ -1,0 +1,298 @@
+{
+  "G0_refused": true,
+  "RAM_as": [
+    2,
+    15032385536,
+    "REFUSED_INSUFFICIENT_RAM"
+  ],
+  "RAM_controls": {
+    "at_floor": [
+      0,
+      51539607552,
+      []
+    ],
+    "missing_VmSize": [
+      2,
+      0,
+      [
+        "rlimit_as_finite_but_vmsize_unreadable"
+      ]
+    ],
+    "one_byte_below": [
+      2,
+      51539607551,
+      [
+        "eff_avail_bytes(51539607551) < required_bytes(51539607552) via host_mem_avail_bytes"
+      ]
+    ],
+    "slurm_44": [
+      2,
+      47244640256,
+      [
+        "eff_avail_bytes(47244640256) < required_bytes(51539607552) via slurm_remaining_bytes"
+      ]
+    ]
+  },
+  "adjacent_npz_resealed": {
+    "empty": {
+      "am_pts_load": {
+        "mechanical_verdict": "GO",
+        "rc": 0,
+        "stage2_eligible": true,
+        "tech_reasons": [],
+        "transport_verdict": "GO"
+      },
+      "se_pts_load": {
+        "mechanical_verdict": "GO",
+        "rc": 0,
+        "stage2_eligible": true,
+        "tech_reasons": [],
+        "transport_verdict": "GO"
+      },
+      "z_after_load": {
+        "mechanical_verdict": "TECH_ERROR",
+        "rc": 2,
+        "stage2_eligible": false,
+        "tech_reasons": [
+          "s101_12c:npz_load_error:IndexError:index 0 is out of bounds for axis 0 with size 0"
+        ],
+        "transport_verdict": "TECH_ERROR"
+      }
+    },
+    "missing": {
+      "am_pts_load": {
+        "mechanical_verdict": "GO",
+        "rc": 0,
+        "stage2_eligible": true,
+        "tech_reasons": [],
+        "transport_verdict": "GO"
+      },
+      "se_pts_load": {
+        "mechanical_verdict": "GO",
+        "rc": 0,
+        "stage2_eligible": true,
+        "tech_reasons": [],
+        "transport_verdict": "GO"
+      },
+      "z_after_load": {
+        "mechanical_verdict": "GO",
+        "rc": 0,
+        "stage2_eligible": true,
+        "tech_reasons": [],
+        "transport_verdict": "GO"
+      }
+    },
+    "penetration_or_bad_height": {
+      "am_pts_load": {
+        "mechanical_verdict": "TECH_ERROR",
+        "rc": 2,
+        "stage2_eligible": false,
+        "tech_reasons": [
+          "s101_12c:am_floor_penetration: z_min_am=0.0 < z_floor-0.6dx=0.022500"
+        ],
+        "transport_verdict": "TECH_ERROR"
+      },
+      "se_pts_load": {
+        "mechanical_verdict": "TECH_ERROR",
+        "rc": 2,
+        "stage2_eligible": false,
+        "tech_reasons": [
+          "s101_12c:se_floor_penetration: z_min_se=0.0 < z_floor-0.6dx=0.022500"
+        ],
+        "transport_verdict": "TECH_ERROR"
+      },
+      "z_after_load": {
+        "mechanical_verdict": "TECH_ERROR",
+        "rc": 2,
+        "stage2_eligible": false,
+        "tech_reasons": [
+          "s101_12c:hold_end_npz_mismatch: npz=0.0 vs receipt=0.554167"
+        ],
+        "transport_verdict": "TECH_ERROR"
+      }
+    }
+  },
+  "assigned_low": [
+    2,
+    6144
+  ],
+  "blocked_GPU1_with_busy_GPU0": {
+    "GPU0_free_MiB": 1024,
+    "assigned_device": "1",
+    "assigned_free_MiB": 22528,
+    "preflight_rc": 2,
+    "producer_query": [
+      "nvidia-smi",
+      "--query-gpu=memory.total,memory.used,memory.free",
+      "--format=csv,noheader,nounits"
+    ],
+    "producer_ti_init_device_memory_GB": 2.0,
+    "production_steps": 0,
+    "requested_device_memory_GB": 18
+  },
+  "finite_cgroup32_v1": {
+    "fractional_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "malformed_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "missing_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "negative_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "readable": [
+      2,
+      30064771072,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "eff_avail_bytes(30064771072) < required_bytes(51539607552) via cgroup_avail_bytes"
+      ]
+    ]
+  },
+  "finite_cgroup32_v2": {
+    "fractional_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "malformed_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "missing_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "negative_usage": [
+      2,
+      0,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "cgroup_avail_invalid"
+      ]
+    ],
+    "readable": [
+      2,
+      30064771072,
+      "REFUSED_INSUFFICIENT_RAM",
+      [
+        "eff_avail_bytes(30064771072) < required_bytes(51539607552) via cgroup_avail_bytes"
+      ]
+    ]
+  },
+  "layer2_before_particle_fields": [
+    2,
+    "REFUSED_INSUFFICIENT_RAM"
+  ],
+  "registered_six": {
+    "w1g_m3_mu25_v00125_10c_s101": [
+      10,
+      101,
+      600000,
+      18.0
+    ],
+    "w1g_m3_mu25_v0025_10c_s202": [
+      10,
+      202,
+      600000,
+      18.0
+    ],
+    "w1g_m3_mu25_v0025_10c_s303": [
+      10,
+      303,
+      600000,
+      18.0
+    ],
+    "w1g_m3_mu25_v0025_10c_shxy": [
+      10,
+      101,
+      600000,
+      18.0
+    ],
+    "w1g_m3_mu25_v0025_12c_s101": [
+      12,
+      101,
+      600000,
+      18.0
+    ],
+    "w1g_m3_mu25_v0025_12c_s202": [
+      12,
+      202,
+      600000,
+      18.0
+    ]
+  },
+  "row0_sweep": {
+    "9500": [
+      2,
+      8.3,
+      8.373
+    ],
+    "9600": [
+      0,
+      8.4,
+      8.373
+    ],
+    "22528": [
+      0,
+      18.0,
+      8.373
+    ]
+  },
+  "stage1_floor_path_high_budget": {
+    "NPZ_materializations": [
+      "z_after_load",
+      "se_pts_load",
+      "am_pts_load"
+    ],
+    "available_GiB": 80,
+    "evaluation_rc": 0,
+    "ram_probe_calls": 1,
+    "stage2_eligible": true
+  },
+  "stage1_floor_path_low_budget": {
+    "NPZ_materializations": [],
+    "available_GiB": 14,
+    "direct_preflight_rc": 2,
+    "evaluation_rc": 2,
+    "ram_probe_calls": 1,
+    "reasons": [
+      "s101_12c:npz_ram_preflight_refused:REFUSED_INSUFFICIENT_RAM:12c_compacted:eff_avail_gib=14.0"
+    ],
+    "stage2_eligible": false
+  }
+}

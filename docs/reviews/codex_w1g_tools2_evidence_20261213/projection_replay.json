@@ -1,0 +1,250 @@
+{
+  "same": {
+    "rc": 0,
+    "points": {
+      "T_10_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_10_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      }
+    },
+    "status": null,
+    "common": [
+      0.05,
+      0.55
+    ],
+    "solver_calls": 64,
+    "args_nxzminzmaxvol": [
+      [
+        10,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ],
+      [
+        12,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ]
+    ]
+  },
+  "mismatch": {
+    "rc": 2,
+    "points": null,
+    "status": "REFUSED_WINDOW_MISMATCH",
+    "common": null,
+    "solver_calls": 0,
+    "args_nxzminzmaxvol": []
+  },
+  "intersection": {
+    "rc": 0,
+    "points": {
+      "T_10_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_10_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      }
+    },
+    "status": null,
+    "common": [
+      0.05,
+      0.55
+    ],
+    "solver_calls": 64,
+    "args_nxzminzmaxvol": [
+      [
+        10,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ],
+      [
+        12,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ]
+    ]
+  },
+  "nonperc": {
+    "rc": 0,
+    "points": {
+      "T_10_10": {
+        "se_percolating": false,
+        "n_percolating": 0,
+        "sigma_se_rel_fv": 0.0,
+        "fv_converged": true,
+        "tau2_geom16": null
+      },
+      "T_12_10": {
+        "se_percolating": false,
+        "n_percolating": 0,
+        "sigma_se_rel_fv": 0.0,
+        "fv_converged": true,
+        "tau2_geom16": null
+      },
+      "T_12_12": {
+        "se_percolating": false,
+        "n_percolating": 0,
+        "sigma_se_rel_fv": 0.0,
+        "fv_converged": true,
+        "tau2_geom16": null
+      },
+      "T_10_12": {
+        "se_percolating": false,
+        "n_percolating": 0,
+        "sigma_se_rel_fv": 0.0,
+        "fv_converged": true,
+        "tau2_geom16": null
+      }
+    },
+    "status": null,
+    "common": [
+      0.05,
+      0.85
+    ],
+    "solver_calls": 64,
+    "args_nxzminzmaxvol": [
+      [
+        10,
+        0.05,
+        0.85,
+        0.00012500000000000003
+      ],
+      [
+        12,
+        0.05,
+        0.85,
+        0.00012500000000000003
+      ]
+    ]
+  },
+  "empty_intersection": {
+    "rc": 2,
+    "points": null,
+    "status": "REFUSED_WINDOW_MISMATCH",
+    "common": null,
+    "solver_calls": 0,
+    "args_nxzminzmaxvol": []
+  },
+  "nan_lid_10": {
+    "rc": 2,
+    "points": null,
+    "status": "REFUSED_WINDOW_MISMATCH",
+    "common": null,
+    "solver_calls": 0,
+    "args_nxzminzmaxvol": []
+  },
+  "nan_lid_12": {
+    "rc": 0,
+    "points": {
+      "T_10_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_10": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_12_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      },
+      "T_10_12": {
+        "se_percolating": true,
+        "n_percolating": 16,
+        "sigma_se_rel_fv": 1.0,
+        "fv_converged": true,
+        "tau2_geom16": 1.0
+      }
+    },
+    "status": null,
+    "common": [
+      0.05,
+      0.55
+    ],
+    "solver_calls": 64,
+    "args_nxzminzmaxvol": [
+      [
+        10,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ],
+      [
+        12,
+        0.05,
+        0.55,
+        0.00012500000000000003
+      ]
+    ]
+  },
+  "cli_good": {
+    "cli_return": 0,
+    "previous_preserved": false
+  },
+  "cli_mismatch": {
+    "cli_return": 2,
+    "previous_preserved": true
+  },
+  "cli_nan_lid_12": {
+    "cli_return": "uncaught_ValueError",
+    "previous_preserved": true
+  }
+}

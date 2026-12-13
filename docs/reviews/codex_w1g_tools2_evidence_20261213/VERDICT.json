@@ -1,0 +1,139 @@
+{
+  "request_id": "W1G-TOOLS2-1213",
+  "reviewer": "CODEX",
+  "target_commit": "7322a23a6e4dcebfea2d1657ea1e248809d9d0ec",
+  "source_commit": "35738ca11e3c6c2a94e76009fbd68ac1dd4561ba",
+  "implementation_commit": "bfee7c44e4cfe27846d156874ac3737ddeccb2ff",
+  "review_tree": "a58de0690a5e715c2ad54139bb1bd896c28f5b4e",
+  "input_sha256": "3cae7aa6c2cb0f59980f84e525a627ae55cabefdf327a50f08a8521109ee72f2",
+  "verdict": "HOLD",
+  "dispositions": {
+    "evaluator": "HOLD",
+    "runner_and_paste_block": "HOLD"
+  },
+  "gpu_launch_authorized": false,
+  "independence_note": "AGY practice_25 실무 인계와 분리한 Codex 로컬 클론에서 직접 재현했다.",
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "counts": {
+    "prior_examples_corrected": 8,
+    "closed": 4,
+    "open": 4,
+    "P0": 0,
+    "P1": 4,
+    "P2": 1,
+    "P3": 0
+  },
+  "answers": {
+    "C1": "OPEN P1 · 비균일 16행 10% 동률이 GO. 5/4.5와 5/4.75 균일 경계는 수송 SCIENTIFIC_HOLD. 4.50004 요약, 16원점 복제, 신규·G0 EXACT 잔차 0.125는 rc=2.",
+    "C2": "CLOSED. 공개 4개 명령에서 원본+집계 및 사전 부착 G0 양성 8/8 GO. Φ와 오프셋 1행을 각각 변조한 8/8은 TECH_ERROR. Φ 0.7408→0.7608 단일 변경도 차단.",
+    "C3": "OPEN P1 · 직렬화 실패로 GO 잔존, 필수 NPZ 항목 누락 허용. 중첩 phi 누락·읽을 수 없는 NPZ·손상 JSON은 rc=2, 기존 GO 제거.",
+    "C4": "CLOSED. 14 GiB에서 배열 읽기 0회·rc=2, 80 GiB에서 SE·AM 각 1회·rc=0. 유한 cgroup v1/v2 사용량 누락·문자·소수·음수 거부. 48 GiB와 1 B 미달 구분.",
+    "C5": "CLOSED. 배정 장치 22,528 MiB·첫 행 1,024 MiB에서 생산자 초기화 인자 2.0, 하한 8.373 미달 거부. 9,500/9,600 MiB는 8.3/8.4로 거부/통과. 레인 시작 및 팔 직전 저하 모두 모의 본팔 호출 0회, 정상 3회.",
+    "C6": "CLOSED · 별도 P2 참조. 상판 0.55/0.85 기본 rc=2, 투영 0회. 교집합 [0.05,0.55] 네 경로 모두 16/16 관통·τ²=1. 동일 상판 0.85는 네 경로 모두 0/16·null.",
+    "C7": "OPEN P1 · 완료 후 손상·부재 미검출. 자식 세 개 rc=23 → 배치 rc=1, failed 3·done 0, 엄격 반환 rc=2, 부분 반환 rc=0. 재개 3회, 정상 완료 후 재개 0회.",
+    "C8": "OPEN P1 · 2시드 AND와 상충하는 판정문 수용. 판정문 인자 생략·파일 누락·HOLD·TECH_ERROR·물리 결과 승격·최상위 오류는 rc=2, 모의 제출 0회. 정상 GO는 1회.",
+    "C9": "PASS. #125 22건 중 6건 실패 → #126 35/35 통과, 경고 0. 잠금·동기화·위생 대조 통과."
+  },
+  "findings": [
+    {
+      "id": "W1GT-01",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "suyoung_3d_wave1g.py L1943–1947, L2575–2584",
+      "finding": "16개 위상 모두 정확히 9/10 비율인 비균일 s202를 0.09999999999999996으로 채점해 Stage 2 자격이 열린다.",
+      "minimal_fix": "원행 곱의 정확한 유리수 비교로 엄격 경계를 고정한다.",
+      "evidence": [
+        "eval_replay.json"
+      ]
+    },
+    {
+      "id": "W1GT-03",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "suyoung_3d_wave1g.py L362, L1510–1578, L1788, L3576",
+      "finding": "1e400 QC에서 예외 뒤 기존 GO 바이트가 남고, 명시한 NPZ에서 필수 배열·높이가 없어도 GO가 게시된다.",
+      "minimal_fix": "직렬화까지 보호하고 실패 시 TECH_ERROR로 교체한다. 두 비어 있지 않은 입자 배열과 유한 높이를 요구한다.",
+      "evidence": [
+        "eval_replay.json",
+        "resource_replay.json"
+      ]
+    },
+    {
+      "id": "W1GT-07",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "w1g_run.sh L335–406, L501–505, L663–705",
+      "finding": "완료 뒤 JSON 변경과 NPZ 손상을 재개 시 놓치고 NPZ 부재에도 엄격 반환이 성공한다.",
+      "minimal_fix": "완료·재개·반환에서 완료 표지와 영수증의 크기·SHA를 실물과 대조한다.",
+      "evidence": [
+        "runner_replay.json"
+      ]
+    },
+    {
+      "id": "W1GT-08",
+      "priority": "P1",
+      "status": "OPEN",
+      "location": "w1g_run.sh L599–617",
+      "finding": "s202 HOLD 또는 G0 오류와 상충하는 상위 GO로 Stage 2 모의 제출이 진행된다.",
+      "minimal_fix": "두 시드별 판정·모든 오류 목록·등록 관문의 정합성을 확인한다.",
+      "evidence": [
+        "runner_replay.json"
+      ]
+    },
+    {
+      "id": "T2-N01",
+      "priority": "P2",
+      "status": "OPEN",
+      "location": "suyoung_3d_wave1g.py L2931–2985, L3754–3762",
+      "finding": "12c 상판 NaN에서 분해 함수가 성공하고 CLI 직렬화 실패 뒤 과거 진단이 잔존한다.",
+      "minimal_fix": "입력 창 유한성을 먼저 검증하고 거부 상태를 공개한다.",
+      "evidence": [
+        "projection_replay.json"
+      ]
+    }
+  ],
+  "not_verified": [
+    "외부 G0 NPZ 바이트 및 재구성",
+    "실제 장치·스케줄러 및 생산 결과"
+  ],
+  "prior_items": {
+    "W1GT-01": {
+      "original_probe": "PASS",
+      "closure": "OPEN"
+    },
+    "W1GT-02": {
+      "original_probe": "PASS",
+      "closure": "CLOSED"
+    },
+    "W1GT-03": {
+      "original_probe": "PASS",
+      "closure": "OPEN"
+    },
+    "W1GT-04": {
+      "original_probe": "PASS",
+      "closure": "CLOSED"
+    },
+    "W1GT-05": {
+      "original_probe": "PASS",
+      "closure": "CLOSED"
+    },
+    "W1GT-06": {
+      "original_probe": "PASS",
+      "closure": "CLOSED"
+    },
+    "W1GT-07": {
+      "original_probe": "PASS",
+      "closure": "OPEN"
+    },
+    "W1GT-08": {
+      "original_probe": "PASS",
+      "closure": "OPEN"
+    }
+  }
+}

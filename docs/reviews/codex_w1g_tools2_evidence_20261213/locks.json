@@ -1,0 +1,73 @@
+{
+  "block_check": "SYNC_OK",
+  "hygiene": {
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    },
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": {
+      "extra_bang": 0,
+      "tab": 0,
+      "cr": 0,
+      "bom": 0,
+      "hygiene": 0
+    }
+  },
+  "approved": "95f6bb10cf0b121fff2296dfa13b0a493014dfc9",
+  "red": "466497b65213fc6d0c146f8e8d68b4aeeffb1be6",
+  "green": "bfee7c44e4cfe27846d156874ac3737ddeccb2ff",
+  "changes_from_approved": [
+    [
+      "A",
+      "docs/collab/agy_to_claude/20261213-0155_practice25-w1g-tools2.md"
+    ],
+    [
+      "A",
+      "docs/reviews/codex_w1g_tools2_closure_request_20261213.md"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt"
+    ],
+    [
+      "M",
+      "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh"
+    ],
+    [
+      "M",
+      "scripts/suyoung_3d_wave1g.py"
+    ],
+    [
+      "M",
+      "scripts/test_suyoung_3d_wave1g.py"
+    ],
+    [
+      "M",
+      "scripts/test_suyoung_3d_wave1g_block.py"
+    ]
+  ],
+  "changed_asset_digests": {
+    "scripts/suyoung_3d_wave1g.py": "c4c45b5a4b9d13846f1aa43b3b6efea435230ee0e7d86d78a6e1c939b824e015",
+    "scripts/make_suyoung_3d_wave1g_block.py": "76485cbf2f5800d89fcb749f0008e00686730d2c050ea741c32d84a3435de37c",
+    "scripts/test_suyoung_3d_wave1g.py": "4156d986876135b2448d651cc5ec6e37fb19eaf3455e3bbcf4a79883ae9778e0",
+    "scripts/test_suyoung_3d_wave1g_block.py": "a1c7123f94d37b371eb373c7e1889571cc9dec26cfaa18b816a00e85fc09cf09",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh": "4431fb5320db9acdc0f84fb10eade109619e6a0b8c95ffee762a18910ff920cf",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_block.txt": "1df0222b543ac1bcb744b9aad0639bb09560e5925db6236fb2bbd67a9bb46ab8"
+  },
+  "locked": {
+    "scripts/suyoung_3d_am_benchmark.py": "76d0cf3a794732de3f2e462abf5de375d2b1dffe00398b3cb883fcb662c553de",
+    "scripts/suyoung_3d_stage4_dev.py": "3556aa8f3ecc807a261fa2ca0f22aacd27c9a0998045e73ae8001a85bbe03f22",
+    "scripts/additives.py": "e22782501ddb0d2bd5ac8cce381c48ff3b0c1bbb570489f4f6345612dc79d84a",
+    "scripts/suyoung_3d_wave1f.py": "5f69e3a26345e9e5565ef5256740de697a06e5ea7ce3c59a4754aba1105b3a82",
+    "docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md": "4f62b190790cf6860419603eb46bf500c25c431ab8545cb4549682157d9a531b"
+  },
+  "shared_and_seal_unchanged": [
+    "CLAUDE.md",
+    "docs/reviews/findings.json",
+    "docs/session_20260923_progress.md",
+    "docs/data/suyoung_3d_wave1f_20261211"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "commit": "466497b65213fc6d0c146f8e8d68b4aeeffb1be6",
+  "version": "3.12.3",
+  "rc": 1,
+  "ran": 22,
+  "summary": "FAILED (failures=6)",
+  "counts": {
+    "wave1g": 19,
+    "wave1g_block": 3
+  },
+  "warnings": [],
+  "failed": [
+    "test_16_w1gt01_raw_offset_scoring_16_coords_and_c1r_residuals",
+    "test_17_w1gt02_and_w1gt03_sealed_g0_tamper_and_nested_error_atomic_overwrite",
+    "test_18_w1gt04_finite_cgroup_usage_fail_closed_and_stage1_npz_ram_guard",
+    "test_19_w1gt05_producer_row0_vram_cap_and_w1gt06_common_window_enforcement",
+    "test_02_fake_slurm_check_vram_start_bundle_and_hygiene",
+    "test_03_w1gt07_failed_producer_resume_strict_bundle_and_w1gt05_row0_guard"
+  ],
+  "per_test": [
+    [
+      "test_03_origin_parity_all_4_dispositions",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_04_c1r_nonpercolating_and_w1g04_full_float64_precision",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_05_stage1_2seed_matrix_all_6_cases_and_exact_10pct_boundary",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_06_w1g02_exact_codex_rlimit_as_counterexample_and_boundaries",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_07_w1g06_assigned_gpu_vram_binding_rejects_wrong_device",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_08_w1g03_g0_real_w1f_extraction_and_8c_c1r_refusal",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_09_w1g07_unload_fv_separation_and_se_am_floor_check",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_10_w1g05_conditional_cpu_decomposition_and_nonpercolating_null",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_11_stage2_evaluators_exact_strict_decimal_thresholds",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_12_w1es0_p201_6_refusals_and_w1f06_archive_hygiene",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_13_cli_preflights_and_real_producer_npz_c1r_and_cpu_decomp",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_14_malformed_and_null_receipt_resilience",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_15_real_w1f_g0_attachment_forgery_detection_and_cli_stale_overwrite",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_16_w1gt01_raw_offset_scoring_16_coords_and_c1r_residuals",
+      "wave1g",
+      "FAIL"
+    ],
+    [
+      "test_17_w1gt02_and_w1gt03_sealed_g0_tamper_and_nested_error_atomic_overwrite",
+      "wave1g",
+      "FAIL"
+    ],
+    [
+      "test_18_w1gt04_finite_cgroup_usage_fail_closed_and_stage1_npz_ram_guard",
+      "wave1g",
+      "FAIL"
+    ],
+    [
+      "test_19_w1gt05_producer_row0_vram_cap_and_w1gt06_common_window_enforcement",
+      "wave1g",
+      "FAIL"
+    ],
+    [
+      "test_01_all_new_arms_parse_by_locked_producer_exact",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_02_check_w1g_self_contract_and_lf_writes",
+      "wave1g",
+      "ok"
+    ],
+    [
+      "test_01_maker_check_sync_and_hygiene_zero_aliases",
+      "wave1g_block",
+      "ok"
+    ],
+    [
+      "test_02_fake_slurm_check_vram_start_bundle_and_hygiene",
+      "wave1g_block",
+      "FAIL"
+    ],
+    [
+      "test_03_w1gt07_failed_producer_resume_strict_bundle_and_w1gt05_row0_guard",
+      "wave1g_block",
+      "FAIL"
+    ]
+  ]
+}
