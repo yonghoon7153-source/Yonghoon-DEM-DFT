@@ -1285,6 +1285,8 @@ class TestStage3B0R2(unittest.TestCase):
         self.assertFalse(db_strad["fits_36h_budget"])
 
         # RI-05, RI-06, RI-09 (runner shell): duplicate tar member, sha256 rc=23/short, octal 010, SKIP_DRY_BENCH_MARKER bypass
+        if os.name == "nt":
+            self.skipTest("fake-Slurm bash E2E runs on POSIX/WSL")
         run_dir_repo = REPO / "docs/reviews/coating_stage3b0_r2_run_20261213"
         sh_path = run_dir_repo / "s3b0_r2_run.sh"
         with tempfile.TemporaryDirectory(prefix="t3b0r2_impl2_") as td:
@@ -1295,19 +1297,15 @@ class TestStage3B0R2(unittest.TestCase):
             out_work = td_p / "out"
             for d in (code_copy, fake_bin, run_work, out_work):
                 d.mkdir()
-            for rel in r2.STAGE3B_R2_CODE_FILES_TO_HASH + list(cm.PINNED_7_SOURCES.keys()) + [
-                "docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md",
-                "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md",
-                "scripts/test_coating_stage3a0_amendment_and_contact.py",
-                "scripts/test_coating_mpm_stage3a.py",
-                "scripts/test_coating_mpm_stage3b.py",
-                "scripts/test_coating_mpm_stage3b_r2.py",
-            ]:
-                src = REPO / rel
-                if src.is_file():
-                    dst = code_copy / rel
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(src, dst)
+            m_pins = re.search(r'PINNED_SHA256="\n(.*?)\n"', sh_path.read_text(encoding="utf-8"), re.S)
+            self.assertIsNotNone(m_pins)
+            for ln in m_pins.group(1).splitlines():
+                if not ln.strip():
+                    continue
+                _, rel = ln.strip().split(None, 1)
+                dst = code_copy / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / rel, dst)
 
             def _mkexe(name: str, body: str) -> None:
                 p = fake_bin / name
