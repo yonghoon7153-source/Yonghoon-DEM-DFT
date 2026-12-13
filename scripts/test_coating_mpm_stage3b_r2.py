@@ -809,7 +809,12 @@ class TestStage3B0R2(unittest.TestCase):
             self.assertEqual(_run_sh("start", "--confirm-first-author-go", "--confirm-dft-notified", "--bogus").returncode, 2)
             self.assertFalse(sbatch_log.exists())
 
-            # 4) Valid start submits exactly once
+            # 4) Unmeasured fresh folder blocks start (RI-09); after dry-bench OK marker, valid start submits once
+            p_unmeas = _run_sh("start", "--confirm-first-author-go", "--confirm-dft-notified")
+            self.assertEqual(p_unmeas.returncode, 2, p_unmeas.stdout)
+            self.assertIn("dry-bench", p_unmeas.stdout)
+            self.assertFalse(sbatch_log.exists())
+            (run_work / ".dry_bench_last_status").write_text("OK\n", encoding="utf-8")
             p_sub = _run_sh("start", "--confirm-first-author-go", "--confirm-dft-notified")
             self.assertEqual(p_sub.returncode, 0, p_sub.stdout + p_sub.stderr)
             self.assertEqual(len(sbatch_log.read_text(encoding="utf-8").splitlines()), 1)
@@ -1424,6 +1429,215 @@ class TestStage3B0R2(unittest.TestCase):
             self.assertIn("final partial archive sha256", p_phf.stdout)
             self.assertNotIn("BUNDLED_PARTIAL", p_phf.stdout)
             self.assertFalse((run_work / "stage3b0_r2_partial_receipt.tgz").exists())
+
+    def test_10_R2IMPL3_RI01_RI02_RI09_final_closure(self) -> None:
+        """Codex COAT3B0-R2IMPL3-1213 final 3 closures (RI-01, RI-02, RI-09) + window tolerance & partial payload check."""
+        suite = _make_valid_3b0_r2_suite()
+        specs0 = {sp["arm_id"]: sp for sp in r2.build_stage3b0_r2_specs()}
+        base_id = "S3B0R2_C36_MU50_DT36_S202"
+        sp_base = specs0[base_id]
+        pn_ph, dw_ph, _, _ = r2.build_stage3b_r2_phases(float(sp_base["dt_eff"]))
+        scale = float(cm.SIGMA_Y * cm.D_SE * 3.0)
+        W = float(s3b.W_C309)
+
+        # RI-01: dual cum_D_coh consistency & zero-cohesion adhesion fields on w_ad==0; positive w_ad>0 still allowed
+        for tag, mut in [
+            ("adh_cum_d_coh_only", lambda d: d["adhesion"].__setitem__("cum_D_coh", 1e-5)),
+            ("both_cum_d_coh_nonzero_w0", lambda d: (d["adhesion"].__setitem__("cum_D_coh", 1e-5), d["ledger_summary"].__setitem__("cum_D_coh", 1e-5))),
+            ("adh_cum_d_coh_missing", lambda d: d["adhesion"].pop("cum_D_coh")),
+            ("adh_active_particles_w0", lambda d: d["adhesion"].__setitem__("active_coh_particles_max", 1)),
+            ("adh_max_e_coh_w0", lambda d: d["adhesion"].__setitem__("max_E_coh", 1e-5)),
+            ("adh_w_ad_mismatch", lambda d: d["adhesion"].__setitem__("w_ad", 1e-5)),
+            ("adh_w_star_mismatch", lambda d: d["adhesion"].__setitem__("w_star", 1e-5)),
+            ("adh_ruptured_w0", lambda d: d["adhesion"].__setitem__("ruptured_particles_end", 1)),
+            ("adh_cum_e_coh_exit_w0", lambda d: d["adhesion"].__setitem__("cum_e_coh_exit", 1e-5)),
+        ]:
+            rec = copy.deepcopy(suite[base_id])
+            mut(rec)
+            chk = r2._verify_arm_spec_and_ledger_r2(rec, sp_base, require_tcoh_20=False)
+            self.assertFalse(chk["pass"], f"RI-01 failed to reject {tag}: {chk}")
+
+        sp_3b1 = r2.build_stage3b1_r2_specs()[0]
+        rec_wpos = _make_valid_r2_receipt(sp_3b1, n_attached=1, bar_theta_eps=12.0)
+        rec_wpos["adhesion"].update({"cum_D_coh": 1e-6, "active_coh_particles_max": 5, "max_E_coh": 1e-6, "w_ad": float(sp_3b1["w_ad"]), "w_star": float(sp_3b1["w_star"])})
+        rec_wpos["ledger_summary"]["cum_D_coh"] = 1e-6
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(rec_wpos, sp_3b1, require_tcoh_20=True)["pass"])
+        rec_wpos_bad = copy.deepcopy(rec_wpos)
+        rec_wpos_bad["adhesion"]["cum_D_coh"] = 2e-6
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_wpos_bad, sp_3b1, require_tcoh_20=True)["pass"])
+
+        # RI-02 (PINCH count-based window upper bound + frozen cumsum rounding tolerance)
+        n_pn, dt_pn = int(pn_ph[1]), float(pn_ph[2])
+        rec_1p = copy.deepcopy(suite[base_id])
+        rec_1p["blade_projection_diag"]["PINCH"].update({"n_jbn_positive": 1, "max_jbn": 0.5 * dt_pn * scale})
+        rec_1p["I_pinch"] = 0.5 * dt_pn
+        rec_1p["P_bar_W"] = rec_1p["I_pinch"] / W
+        rec_1p["P_bar_W_half"] = rec_1p["I_pinch"] / (0.5 * W)
+        rec_1p["P_bar_W_double"] = rec_1p["I_pinch"] / (2.0 * W)
+        ev_1p = r2.evaluate_stage3b0_r2_suite({**suite, base_id: rec_1p})
+        self.assertTrue(ev_1p["gates"]["G3B0-R2-L"], ev_1p["details"]["G3B0-R2-L"][base_id])
+        self.assertEqual(ev_1p["verdict"], "3B0_R2_HOLD")
+
+        rec_1p_bad = copy.deepcopy(rec_1p)
+        rec_1p_bad["P_bar_W"] = 0.5  # 1389.56x count-based upper bound
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_1p_bad, sp_base, require_tcoh_20=False)["pass"])
+
+        # k=625 plateau near W bound
+        k_pl = int(0.45 * W / dt_pn)
+        j_pl = scale * dt_pn
+        ps_pl = [0.0] * (n_pn - k_pl) + [1.0] * k_pl
+        rec_pl = copy.deepcopy(suite[base_id])
+        rec_pl["blade_projection_diag"]["PINCH"].update({"n_jbn_positive": k_pl, "max_jbn": j_pl})
+        rec_pl["I_pinch"] = float(math.fsum(p * dt_pn for p in ps_pl))
+        for key, width in (("P_bar_W", W), ("P_bar_W_half", 0.5 * W), ("P_bar_W_double", 2.0 * W)):
+            rec_pl[key] = s3b.s2c._exact_pinch_window_stats([dt_pn] * n_pn, ps_pl, width)["max_p_blade_window_mean_over_sy"]
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(rec_pl, sp_base, require_tcoh_20=False)["pass"])
+        rec_pl_bad = copy.deepcopy(rec_pl)
+        rec_pl_bad["P_bar_W"] = 0.5
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(rec_pl_bad, sp_base, require_tcoh_20=False)["pass"])
+
+        # Frozen cumsum rounding tolerance on flat plateaus (0.5, 0.49, 0.495 -> rel diff ~2.13e-12)
+        for plat in (0.5, 0.49, 0.495):
+            rec_w = copy.deepcopy(suite[base_id])
+            j_w = dt_pn * scale * plat
+            p_w = j_w / dt_pn / scale
+            ps_w = [0.0] * (n_pn // 4) + [p_w] * (n_pn - n_pn // 4)
+            rec_w["blade_projection_diag"]["PINCH"].update({"n_jbn_positive": n_pn - n_pn // 4, "max_jbn": j_w})
+            rec_w["I_pinch"] = float(np.sum(np.asarray(ps_w) * np.asarray([dt_pn] * n_pn)))
+            for key, fac in (("P_bar_W", 1.0), ("P_bar_W_half", 0.5), ("P_bar_W_double", 2.0)):
+                rec_w[key] = s3b.s2c._exact_pinch_window_stats([dt_pn] * n_pn, ps_w, fac * W)["max_p_blade_window_mean_over_sy"]
+            chk_w = r2._verify_arm_spec_and_ledger_r2(rec_w, sp_base, require_tcoh_20=False)
+            self.assertTrue(chk_w["pass"], f"flat plateau {plat} falsely rejected: {chk_w}")
+
+        # RI-02 (DWELL k==1 exact sum dichotomy: second-half sum must be 0 or J)
+        n_dw, dt_dw = int(dw_ph[1]), float(dw_ph[2])
+        n_half = n_dw - (n_dw // 2)
+        mu_p = 1e-4
+        s_half = mu_p * dt_dw * scale * n_half
+        j_sole = 2.0 * s_half
+
+        def _mk_dw(k: int, peak: float, p_val: float, keep_diag: bool = True) -> dict:
+            z = copy.deepcopy(suite[base_id])
+            z["blade_projection_diag"]["DWELL"].update({"n_jbn_positive": k, "max_jbn": peak})
+            z["P_dwell"] = p_val
+            if keep_diag:
+                z["dwell_second_half_diag"] = {"steps": n_half, "jbn_sum": (p_val / mu_p) * s_half}
+            return z
+
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(_mk_dw(1, j_sole, 0.0), sp_base, require_tcoh_20=False)["pass"])
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(_mk_dw(1, j_sole, 2.0 * mu_p), sp_base, require_tcoh_20=False)["pass"])
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(_mk_dw(2, j_sole, mu_p), sp_base, require_tcoh_20=False)["pass"])
+        self.assertTrue(r2._verify_arm_spec_and_ledger_r2(_mk_dw(1, s_half, mu_p), sp_base, require_tcoh_20=False)["pass"])
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(_mk_dw(1, j_sole, mu_p, keep_diag=True), sp_base, require_tcoh_20=False)["pass"])
+        self.assertFalse(r2._verify_arm_spec_and_ledger_r2(_mk_dw(1, j_sole, mu_p, keep_diag=False), sp_base, require_tcoh_20=False)["pass"])
+
+        # RI-09 (unmeasured start refusal + newline quota refusal) & non-blocking partial payload checksum check
+        if os.name == "nt":
+            self.skipTest("fake-Slurm bash E2E runs on POSIX/WSL")
+        sh_path = REPO / "docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh"
+        with tempfile.TemporaryDirectory(prefix="t3b0r2_impl3_") as td:
+            td_p = Path(td)
+            code_copy = td_p / "code"
+            fake_bin = td_p / "fake_bin"
+            run_work = td_p / "run"
+            out_work = td_p / "out"
+            for d in (code_copy, fake_bin, run_work, out_work):
+                d.mkdir()
+            m_pins = re.search(r'PINNED_SHA256="\n(.*?)\n"', sh_path.read_text(encoding="utf-8"), re.S)
+            self.assertIsNotNone(m_pins)
+            for ln in m_pins.group(1).splitlines():
+                if not ln.strip():
+                    continue
+                _, rel = ln.strip().split(None, 1)
+                dst = code_copy / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(REPO / rel, dst)
+
+            def _mkexe(name: str, body: str) -> None:
+                p = fake_bin / name
+                p.write_text("#!/bin/bash\n" + body + "\n", encoding="utf-8")
+                p.chmod(p.stat().st_mode | stat.S_IEXEC)
+
+            sbatch_log = td_p / "sbatch.log"
+            _mkexe("sinfo", 'echo "cpu*|up|14-00:00:00|4|mix|10/10/0/20"')
+            _mkexe("squeue", 'if [ "${4:-}" = "-n" ]; then exit 0; fi; printf "%s\\n" "${QUOTA:-cpu-60 53}"')
+            _mkexe("sbatch", f'echo "$@" >> "{sbatch_log}"; echo "999003"')
+            _mkexe("free", 'echo "Mem: 64 2 61 0 1 61"')
+            _mkexe("ps", 'exit 0')
+            payload_script = td_p / "payload_tar.py"
+            payload_script.write_text(
+                'import copy, io, sys, tarfile\n'
+                'from pathlib import Path\n'
+                'p = Path(sys.argv[1])\n'
+                'with tarfile.open(fileobj=io.BytesIO(p.read_bytes()), mode="r:gz") as src, tarfile.open(p, "w:gz") as dst:\n'
+                '    for m in src:\n'
+                '        f = src.extractfile(m) if m.isfile() else None\n'
+                '        if m.name.endswith("stage3b0_r2_summary.json"):\n'
+                '            pl = b\'{"verdict":"3B0_R2_HOLD"}\\n\'\n'
+                '            item = copy.copy(m)\n'
+                '            item.size = len(pl)\n'
+                '            dst.addfile(item, io.BytesIO(pl))\n'
+                '            continue\n'
+                '        dst.addfile(m, f)\n',
+                encoding="utf-8",
+            )
+            _mkexe(
+                "tar",
+                f'if [ "${{1:-}}" = "--owner=0" ] && [ "${{MUT_PAYLOAD:-0}}" = "1" ]; then\n'
+                f'  /usr/bin/tar "$@" || exit 24\n'
+                f'  "{sys.executable}" "{payload_script}" "$5" || exit 25\n'
+                f'  exit 0\n'
+                f'fi\n'
+                f'exec /usr/bin/tar "$@"',
+            )
+            env_base = os.environ.copy()
+            env_base.update({
+                "PATH": f"{fake_bin}:/usr/bin:/bin",
+                "RUN_DIR": str(run_work),
+                "CODE_ROOT": str(code_copy),
+                "OUT_DIR": str(out_work),
+                "RUN_MODE": "slurm",
+                "HOST_ROLE": "cpu_cluster",
+                "PY_VENV": sys.executable,
+            })
+
+            def _run(*args: str, **ov: str) -> subprocess.CompletedProcess:
+                e = dict(env_base)
+                e.update(ov)
+                return subprocess.run(["bash", str(sh_path), *args], env=e, capture_output=True, text=True)
+
+            # Fresh folder: check passes, start blocked in both slurm & local modes
+            self.assertEqual(_run("check").returncode, 0)
+            for mode, role in (("slurm", "cpu_cluster"), ("local", "cpu_workstation")):
+                p_un = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", RUN_MODE=mode, HOST_ROLE=role)
+                self.assertEqual(p_un.returncode, 2, p_un.stdout)
+                self.assertIn("dry-bench", p_un.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            # With OK marker: embedded newline SLURM_CPUS="7\n" blocked; valid 53+7 passes
+            (run_work / ".dry_bench_last_status").write_text("OK\n", encoding="utf-8")
+            p_nl = _run("start", "--confirm-first-author-go", "--confirm-dft-notified", SLURM_CPUS="7\n")
+            self.assertEqual(p_nl.returncode, 2, p_nl.stdout)
+            self.assertIn("invalid numeric cpu quota", p_nl.stdout)
+            self.assertFalse(sbatch_log.exists())
+
+            p_go = _run("start", "--confirm-first-author-go", "--confirm-dft-notified")
+            self.assertEqual(p_go.returncode, 0, p_go.stdout)
+            self.assertEqual(len(sbatch_log.read_text(encoding="utf-8").splitlines()), 1)
+
+            # Non-blocking polish: bundle-partial rejects post-tar summary payload corruption & preserves prior partial archive
+            for aid, rec in suite.items():
+                (out_work / aid).mkdir(parents=True, exist_ok=True)
+                (out_work / aid / "arm_receipt.json").write_text(json.dumps(rec, indent=2) + "\n", encoding="utf-8")
+            self.assertEqual(r2.main(["--run-3b0-r2", "--evaluate-only", "--out", str(out_work), "--allow-no-git"]), 0)
+            (out_work / base_id / "arm_receipt.json").unlink()
+            self.assertEqual(_run("bundle-partial").returncode, 0)
+            ptgz = run_work / "stage3b0_r2_partial_receipt.tgz"
+            saved_p = hashlib.sha256(ptgz.read_bytes()).hexdigest()
+            p_badp = _run("bundle-partial", MUT_PAYLOAD="1")
+            self.assertEqual(p_badp.returncode, 2, p_badp.stdout)
+            self.assertIn("partial post-archive verification failed", p_badp.stdout)
+            self.assertEqual(hashlib.sha256(ptgz.read_bytes()).hexdigest(), saved_p)
 
 
 if __name__ == "__main__":
