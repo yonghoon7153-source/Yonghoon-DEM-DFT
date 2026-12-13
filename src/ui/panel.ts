@@ -4,7 +4,7 @@ import type { Mascot } from '../types';
 import type { NoteExtra, NoteItem, Prefecture, Region } from '../types';
 import { mascotVisualHtml } from '../mascots/visual';
 import { clear, el } from './dom';
-import { glossNote, noteOrigin, renderTree, saveMapWord, termChip } from './notes-render';
+import { glossNote, noteOrigin, renderTree, termChip } from './notes-render';
 
 export interface PanelCallbacks {
   onClose(): void;
@@ -256,13 +256,13 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
     regionBtn.addEventListener('click', () => cb.onSelectRegion(r.id));
     out.push(el('div', { class: 'ph' }, regionBtn, my.star ? el('span', { class: 'star', title: '마인드맵에 ★ 표시' }, '★') : null, el('span', { class: 'ph__id' }, `No.${String(p.id).padStart(2, '0')}`)));
 
-    out.push(el('h2', { class: 'ph__name', lang: 'ja' }, p.name.ja, el('span', { class: 'ph__kana' }, p.name.kana), saveMapWord(p, p.name)));
+    out.push(el('h2', { class: 'ph__name', lang: 'ja' }, p.name.ja, el('span', { class: 'ph__kana' }, p.name.kana)));
     out.push(el('p', { class: 'ph__alt' }, `${p.name.ko} · `, el('span', { class: 'romaji' }, p.name.romaji)));
     // how I wrote this prefecture on my mind map, when it is not the standard spelling
     const mine = [notes.prefectures[p.slug]?.root?.ja, notes.prefectures[p.slug]?.root?.ko].filter(Boolean).join(' · ');
     if (mine) out.push(el('p', { class: 'ph__mine', title: '마인드맵 박스에 적은 그대로' }, el('span', { class: 'k' }, '✎ 내 표기'), mine));
     out.push(
-      el('p', { class: 'ph__cap' }, el('span', { class: 'k' }, '県庁所在地'), el('span', { lang: 'ja' }, p.capital.ja), el('span', { class: 'kana', lang: 'ja' }, p.capital.kana ?? ''), el('span', { class: 'kana' }, p.capital.ko ?? ''), saveMapWord(p, p.capital)),
+      el('p', { class: 'ph__cap' }, el('span', { class: 'k' }, '県庁所在地'), el('span', { lang: 'ja' }, p.capital.ja), el('span', { class: 'kana', lang: 'ja' }, p.capital.kana ?? ''), el('span', { class: 'kana' }, p.capital.ko ?? '')),
     );
     // 🚄 가는 법 (v2): the prefecture's airports and named shinkansen stations, straight from transit.json
     const air = airportsOf(p), sta = stationsOf(p);
@@ -333,7 +333,7 @@ export function createPanel(root: HTMLElement, cb: PanelCallbacks) {
       el('dt', {}, 'ひとこと', el('small', {}, '한마디')),
       el('dd', {}, el('div', { class: 'hitokoto', 'data-t': p.hitokoto.ja }, el('span', { class: 'ja', lang: 'ja' }, p.hitokoto.ja), el('span', { class: 'ko' }, p.hitokoto.ko))),
     );
-    facts.append(el('p', { class: 'note-origin' }, '☆를 누른 단어는 오늘의 단어 → 지도 단어에서 복습할 수 있어요.'), dl);
+    facts.append(dl);
     const details = el('details', { open: '' }, el('summary', {}, el('h3', {}, el('span', { class: 'emoji' }, '📘'), '図鑑', el('span', { class: 'n' }, '기본 정보'))), facts);
     out.push(el('section', { class: 'sec sec--facts' }, details));
 

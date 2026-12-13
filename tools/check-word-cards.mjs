@@ -7,6 +7,7 @@ const base = process.env.BASE || 'http://localhost:5004/';
 const deckSize = JSON.parse(readFileSync(new URL('../data/word-cards.json', import.meta.url), 'utf8')).cards.length;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const errors = [], checks = [];
+const openConversation = page => page.getByRole('tab', { name: '생활회화', exact: true }).click();
 try {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'ko-KR' });
   const p = await ctx.newPage();
@@ -15,19 +16,28 @@ try {
   const study = p.locator('.study');
   const click = (name) => study.getByRole('button', { name, exact: true }).click();
   const tab = name => p.getByRole('tab', { name, exact: true });
+  const management = study.locator('details.study__import');
+  async function openManagement() {
+    const summary = management.locator('summary');
+    assert.equal(await summary.textContent(), '단어장 관리');
+    if (!await management.evaluate(el => el.open)) await summary.click();
+  }
+  assert.ok(await p.getByRole('tablist').isVisible());
+  assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
+  await tab('내 일본어 기록').press('End');
   assert.equal(await tab('생활회화').getAttribute('aria-selected'), 'true');
-  await tab('생활회화').press('End');
+  assert.ok(await tab('생활회화').evaluate(el => el === document.activeElement));
+  await tab('생활회화').press('Home');
   assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
   assert.ok(await tab('내 일본어 기록').evaluate(el => el === document.activeElement));
-  assert.ok(await p.getByRole('tablist').isVisible());
-  assert.ok(await study.getByRole('button', { name: '내 Notion 단어장 연결', exact: true }).isVisible());
-  const todayLink = p.getByRole('tabpanel').getByRole('link', { name: /Notion.*오늘|오늘.*Notion/ });
+  assert.equal(await p.locator('#notion-link').count(), 0);
+  assert.equal(await p.getByRole('button', { name: /^(Notion 연결|내 Notion 단어장 연결)$/ }).count(), 0);
+  const todayLink = p.getByRole('tabpanel').getByRole('link', { name: 'Notion에서 오늘의 일본어 단어 열기 (새 탭)', exact: true });
   assert.ok(await todayLink.isVisible());
   assert.equal(await todayLink.getAttribute('href'), 'https://app.notion.com/p/striped-weaver-ayh/c3b7a2a61afa4f83a4a832c4e057e5a9');
   assert.equal(await p.locator('.study__card:visible').count(), 0);
   assert.equal(await p.locator('.study__search:visible').count(), 0);
-  await tab('내 일본어 기록').press('Home');
-  assert.ok(await tab('생활회화').evaluate(el => el === document.activeElement));
+  await openConversation(p);
   await p.locator('.study__card').waitFor();
   assert.equal(await p.locator('.study__count').textContent(), '1 / 6');
   await click('전체');
@@ -77,11 +87,14 @@ try {
   for (let i = 0; i < deckSize; i++) { expressions.add(await p.locator('.study__expression').textContent()); if (i + 1 < deckSize) await click('다음'); }
   assert.equal(expressions.size, deckSize);
   await p.reload({ waitUntil: 'networkidle' });
+  assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
+  await openConversation(p);
   await click('전체');
   assert.equal(await p.locator('.study__learned').textContent(), `익힌 표현 2 / ${deckSize}`);
   checks.push('flip, examples, independent language marks, filter-empty, list, keyboard, shuffle, reload');
   await p.locator('.study__search').fill('reservation');
   await tab('내 일본어 기록').click();
+  await openManagement();
   await p.locator('input[type=file]').setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from('{bad') });
   await p.waitForFunction(() => document.querySelector('.study__message').textContent.includes('JSON'));
   assert.equal(await p.locator('.study__card:visible').count(), 0);
@@ -110,8 +123,9 @@ try {
   assert.match(await study.locator('.study__message').textContent(), /다시 선택/);
   assert.equal(await p.locator('input[type=file]').inputValue(), '');
   assert.equal(await p.evaluate(() => localStorage.getItem('nihonchizu.private-deck.v1')), null);
+  await openManagement();
   const chooserPending = p.waitForEvent('filechooser');
-  await click('내 Notion 단어장 연결');
+  await management.getByRole('button', { name: '내 단어장 불러오기', exact: true }).click();
   const chooser = await chooserPending;
   await chooser.setFiles(sameFile);
   await p.locator('.study__card').waitFor();
@@ -140,7 +154,7 @@ try {
   assert.equal(await p.locator('.study__count').textContent(), '1 / 1');
   assert.equal(await study.getByRole('button', { name: '오늘', exact: true }).getAttribute('aria-pressed'), 'true');
   assert.equal(uploads.length, 0);
-  await p.locator('.study__import summary').click();
+  await openManagement();
   checks.push('direct Notion Today link, daily import default, legacy full deck, scoped filters, offline reload and safe text');
   await click('이 기기의 단어장 지우기');
   assert.equal(await tab('내 일본어 기록').getAttribute('aria-selected'), 'true');
@@ -148,10 +162,14 @@ try {
   await tab('생활회화').click();
   await p.evaluate(() => { location.hash = 'kyoto'; });
   await p.waitForFunction(() => document.getElementById('words-page').hidden);
-  await p.click('#words-link'); await p.locator('.study__card').waitFor();
+  await p.click('#words-link');
+  await openConversation(p);
+  await p.locator('.study__card').waitFor();
   await p.locator('.words__back').click();
   assert.equal(new URL(p.url()).hash, '#kyoto');
-  await p.goBack(); await p.locator('.study__card').waitFor();
+  await p.goBack();
+  await openConversation(p);
+  await p.locator('.study__card').waitFor();
   checks.push('map return hash and browser history');
   for (const width of [320, 390, 760, 1440]) {
     await p.setViewportSize({ width, height: 900 });
@@ -170,6 +188,7 @@ try {
   const blocked = await browser.newContext();
   await blocked.addInitScript(() => { Storage.prototype.setItem = () => { throw new Error('quota'); }; });
   const b = await blocked.newPage(); await b.goto(`${base}#words`, { waitUntil: 'networkidle' });
+  await openConversation(b);
   await b.getByRole('button', { name: '전체', exact: true }).click();
   await b.getByRole('button', { name: '이제 알겠어요', exact: true }).click();
   assert.match(await b.locator('.study__message').textContent(), /이번 화면/);
@@ -181,6 +200,7 @@ try {
     localStorage.setItem('nihonchizu.known-cards.v1', JSON.stringify(['daily-conversation:ja:daily-002', 'daily-conversation:ja:daily-003']));
   });
   const c = await corrupt.newPage(); await c.goto(`${base}#words`, { waitUntil: 'networkidle' });
+  await openConversation(c);
   await c.getByRole('button', { name: '전체', exact: true }).click();
   assert.equal(await c.locator('.study__learned').textContent(), `익힌 표현 2 / ${deckSize}`);
   assert.match(await c.locator('.study__card').getAttribute('aria-label'), /なるほど/);
@@ -192,6 +212,7 @@ try {
   const daily = await western.newPage();
   await daily.clock.install({ time: new Date('2026-11-22T14:59:00Z') });
   await daily.goto(`${base}#words`, { waitUntil: 'networkidle' });
+  await openConversation(daily);
   const action = name => daily.locator('.study').getByRole('button', { name, exact: true }).click();
   const expressionsInList = () => daily.locator('.study__row-expression').allTextContents();
   const dateLabel = daily.locator('.study__subtitle');
@@ -219,6 +240,7 @@ try {
   assert.equal(day23.length, 6);
   assert.notDeepEqual([...day23].sort(), [...day22].sort());
   await daily.reload({ waitUntil: 'networkidle' });
+  await openConversation(daily);
   await action('목록');
   assert.deepEqual(await expressionsInList(), day23);
   // Simulate a suspended tab: wall time jumps while timers have not fired.

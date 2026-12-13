@@ -1,7 +1,9 @@
 // Run against a local preview with the same environment variables as tools/shots.mjs.
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const words = require('../data/words.json');
 const base = new URL(process.env.BASE || 'http://localhost:4173/');
 assert(['localhost', '127.0.0.1', '[::1]'].includes(base.hostname), 'Use a local preview server');
 const browser = await chromium.launch({
@@ -21,41 +23,50 @@ async function checkCenters(page, selector) {
   assert.deepEqual(blocked, [], selector);
 }
 
+async function checkRecords(page) {
+  await page.getByRole('tab', { name: '내 일본어 기록', selected: true }).waitFor();
+  const records = page.getByRole('tabpanel', { name: '내 일본어 기록' });
+  const source = records.locator('.study__connect a[href]');
+  await source.waitFor({ state: 'visible' });
+  assert.equal(await source.getAttribute('href'), words.today.url);
+}
+
 async function check(page) {
   await page.goto(base.href);
   await page.locator('.map svg path.pref').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
-  for (const selector of ['.legend button', '.seg button', '.layers button', '#notion-link', '#words-link']) {
+  for (const selector of ['.legend button', '.seg button', '.layers button', '#words-link']) {
     await checkCenters(page, selector);
   }
-  await page.tap('#notion-link');
-  assert.equal(new URL(page.url()).hash, '#words/notion');
-  await checkCenters(page, '.study__connect button');
-  await page.reload();
-  await checkCenters(page, '.study__connect button');
-
+  assert.equal(await page.locator('#notion-link').count(), 0);
   await page.goto(new URL('#kyoto', base).href);
-  const star = page.locator('.ph__name .word-save');
+  await page.locator('#panel .ph__name').waitFor();
+  assert.equal(await page.locator('#panel .word-save').count(), 0);
+  await page.tap('#panel-close');
+
+  await page.tap('#words-link');
+  await page.waitForURL(url => url.hash === '#words');
+  await checkRecords(page);
+  assert.equal(await page.locator('.study [role="tab"]').filter({ hasText: /^(지도 단어|한자)$/ }).count(), 0);
+
+  const conversation = page.getByRole('tab', { name: '생활회화' });
+  const cards = page.getByRole('tabpanel', { name: '생활회화' });
+  const star = cards.locator('.study__scene .word-save');
+  await conversation.tap();
+  await cards.getByRole('button', { name: '전체', exact: true }).tap();
+  const expression = await cards.locator('.study__expression').textContent();
   await star.tap();
   assert.equal(await star.getAttribute('aria-pressed'), 'true');
-  await page.reload();
-  assert.equal(await star.getAttribute('aria-pressed'), 'true');
-  await page.tap('#panel-close');
-  await page.tap('#words-link');
-  await page.getByRole('tab', { name: '지도 단어' }).tap();
-  const mapWords = page.getByRole('tabpanel', { name: '지도 단어' });
-  await mapWords.getByRole('button', { name: '저장한 단어', exact: true }).tap();
-  assert.equal(await mapWords.locator('.study__count').textContent(), '1 / 1');
-  assert.equal(await mapWords.locator('.study__expression').textContent(), '京都府');
 
-  await page.getByRole('tab', { name: '한자', exact: true }).tap();
-  const card = page.locator('.study__card');
-  assert.equal(await card.getAttribute('data-face'), 'front');
-  assert.match(await card.locator('.study__expression').textContent(), /^\p{Script=Han}$/u);
-  await card.tap();
-  assert.equal(await card.getAttribute('data-face'), 'back');
-  assert.match(await card.locator('.study__expression').textContent(), /\p{Script=Hangul}/u);
-  assert.match(await card.locator('.study__reading').textContent(), /\p{Script=Hiragana}/u);
+  // Open the legacy bookmark in a fresh document without clearing this browser's saved cards.
+  await page.goto('about:blank');
+  await page.goto(new URL('#words/notion', base).href);
+  await checkRecords(page);
+  await conversation.tap();
+  await cards.getByRole('button', { name: '저장한 단어', exact: true }).tap();
+  assert.equal(await cards.locator('.study__count').textContent(), '1 / 1');
+  assert.equal(await cards.locator('.study__expression').textContent(), expression);
+  assert.equal(await star.getAttribute('aria-pressed'), 'true');
 
   await page.tap('.words__back');
   // Wait for search handlers as well as the input to be ready.

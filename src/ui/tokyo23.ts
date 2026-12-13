@@ -14,7 +14,7 @@ import { landmarkSource, landmarks, notes, places, regionOf, prefBySlug } from '
 import { drawLandmark, loadLandmarkArt } from '../landmarks/draw';
 import type { LabelMode, NoteItem, Ward } from '../types';
 import { clear, el } from './dom';
-import { annotatedNote, glossNote, noteOrigin, photoSearch, renderTree, revealElement, revealItem, saveMapWord, termChip } from './notes-render';
+import { annotatedNote, glossNote, noteOrigin, photoSearch, renderTree, revealElement, revealItem, termChip } from './notes-render';
 
 export const WARD_PREFECTURE = 'tokyo';
 type WardFeature = Feature<Geometry, { ja: string }>;
@@ -112,7 +112,7 @@ export function renderTokyo23(mode: LabelMode, focus?: string, item?: NoteItem, 
       el('div', { class: 't23__head' },
         el('span', { class: 't23__name', lang: 'ja' }, el('small', {}, kana), ja),
         ko ? el('span', { class: 't23__ko' }, ko) : null,
-        photoSearch(`${ja} 東京`), ward ? saveMapWord(pref, ward.name) : null),
+        photoSearch(`${ja} 東京`)),
     );
     if (ward?.note) {
       const rank = annotatedNote('치안 순위는 기준 연도와 출처를 확인할 수 없어요.');

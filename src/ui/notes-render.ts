@@ -1,7 +1,6 @@
 // Renders mind-map boxes (NoteItem trees) as connected chips.
 import { countBoxes } from '../data';
-import { mapDeck, mapWordId, noteWords } from './map-deck';
-import { createSaveButton } from './saved-words';
+import { noteWords } from './note-terms';
 import type { NoteItem, Prefecture, Term } from '../types';
 import { el, ruby } from './dom';
 
@@ -60,8 +59,6 @@ function renderNode(it: NoteItem, style: TreeStyle, depth: number, opts: TreeOpt
   body.append(renderChip(it));
   const photo = photoLink(it);
   if (photo) body.append(photo);
-  const word = noteWords.get(it);
-  if (word) body.append(saveMapWord(word.pref, word.term));
   const kids = it.children ?? [];
   if (kids.length && opts.fold !== undefined && depth >= opts.fold) {
     const more = el('button', { type: 'button', class: 'nfold', title: '펼치기' }, `+${countBoxes(kids)}칸 ▸`);
@@ -83,7 +80,7 @@ export function renderChip(it: NoteItem): HTMLElement {
   const t = el('span', { class: 'nchip__t' }, it.kind === 'photo' ? `📷 ${it.t} (사진 자리)` : it.t);
   if (hasJapanese(it.t)) t.lang = 'ja';
   chip.append(t);
-  const reading = noteWords.get(it)?.term.kana;
+  const reading = noteWords.get(it)?.kana;
   if (reading && reading !== it.sub) chip.append(el('span', { class: 'nchip__gloss' }, '읽기 ', el('span', { lang: 'ja' }, reading)));
   if (it.star) chip.append(el('span', { class: 'nchip__star', title: '★' }, '★'));
   if (it.ko) chip.append(el('span', { class: 'nchip__ko' }, it.ko));
@@ -120,11 +117,7 @@ export function photoSearch(q: string): HTMLElement {
 export function termChip(t: Term, p: Prefecture): HTMLElement {
   return el('span', { class: 'term', 'data-t': t.ja },
     el('span', { class: 'term__text' }, el('span', { class: 'term__ja', lang: 'ja' }, ruby(t.ja, t.kana)), t.ko ? el('span', { class: 'term__ko' }, t.ko) : null),
-    photoSearch(`${t.ja} ${p.short.ja}`), saveMapWord(p, t));
-}
-
-export function saveMapWord(p: Prefecture, t: Term) {
-  return createSaveButton(mapDeck.deckId, mapWordId(p, t), t.ja);
+    photoSearch(`${t.ja} ${p.short.ja}`));
 }
 
 export function hasJapanese(s: string): boolean {

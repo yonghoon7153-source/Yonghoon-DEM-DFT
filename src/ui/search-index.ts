@@ -2,10 +2,9 @@ import { normalizeSearch as normalize } from '../search-text';
 import { festivals, landmarks, mascots, mountains, notes, notesFor, places, prefBySlug, prefectures, regionGroups, regions, regionsInGroup, supplementFor, transit } from '../data';
 import type { LonLat, NoteItem, PlaceName, Prefecture, Station, Term } from '../types';
 import conversation from '../../data/word-cards.json';
-import kanji from '../../data/kanji-cards.json';
 import videos from '../../data/study-videos.json';
 import words from '../../data/words.json';
-import { mapDeck, noteWords } from './map-deck';
+import { noteWords } from './note-terms';
 
 type NoteTarget =
   | { kind: 'prefecture'; slug: string; item?: NoteItem; term?: string }
@@ -19,7 +18,7 @@ export type SearchTarget = NoteTarget
   | { kind: 'transit'; lineId?: string; station?: string; airportId?: string; at?: LonLat }
   | { kind: 'mountains'; rangeNo?: number; noteId?: string; at?: LonLat }
   | { kind: 'map'; at?: LonLat; pref?: string; zoom?: number; layer?: 'cities' | 'bridges' }
-  | { kind: 'card'; deckId: 'conversation' | 'kanji' | 'map'; cardId: string }
+  | { kind: 'card'; deckId: 'conversation'; cardId: string }
   | { kind: 'study'; hash: string; url?: string; headingId?: string };
 
 export type SearchHit = { title: string; subtitle: string; section: string; target: SearchTarget };
@@ -69,7 +68,7 @@ function buildIndex() {
     for (const item of items) {
       const slug = page.kind === 'ward' ? 'tokyo' : page.kind === 'prefecture' ? page.slug : undefined;
       const linked = stickers.get(`${slug}:${item.t}`) ?? [];
-      const term = noteWords.get(item)?.term;
+      const term = noteWords.get(item);
       const events = festivals.filter(f => f.pref === slug && (f.box ?? f.ja) === item.t);
       const target = { ...page, item };
       const summary = item.context ?? context;
@@ -108,7 +107,7 @@ function buildIndex() {
   for (const [ward, w] of wards) {
     const item = wardItems.get(ward);
     const page = { kind: 'ward', ward } as const;
-    const term = item && noteWords.get(item)?.term;
+    const term = item && noteWords.get(item);
     add(ward, join(w.name.kana, w.name.ko), '도쿄 23구', page, ...names(w.name), w.id, w.note,
       item?.sub, item?.gloss, item?.ko, item?.cap, term?.kana, term?.ko);
     if (item?.children) tree(item.children, page, '도쿄 23구', w.name.ko + ' 메모');
@@ -181,15 +180,13 @@ function buildIndex() {
       m.id, m.org, m.credit, m.about.ja, m.about.ko, m.line.ja, m.line.ko, m.poke?.ja, m.poke?.ko);
   }
 
-  for (const [deckId, deck, label] of [['conversation', conversation, '생활 회화'], ['kanji', kanji, '한자'], ['map', mapDeck, '지도 단어']] as const) {
-    for (const c of deck.cards) {
-      const en = 'en' in c ? c.en : undefined;
-      add(c.ja, join(c.reading !== c.ja ? c.reading : '', c.ko, en), label, { kind: 'card', deckId, cardId: c.id },
-        c.reading, c.ko, en, c.category, c.jaExample, c.koExample, 'enExample' in c ? c.enExample : undefined, deck.title, label);
-    }
+  for (const c of conversation.cards) {
+    add(c.ja, join(c.reading !== c.ja ? c.reading : '', c.ko, c.en), '생활 회화',
+      { kind: 'card', deckId: 'conversation', cardId: c.id },
+      c.reading, c.ko, c.en, c.category, c.jaExample, c.koExample, c.enExample, conversation.title, '생활 회화');
   }
   add('오늘의 단어', '단어 카드', '학습', { kind: 'study', hash: '#words' }, '今日のことば', '단어 카드');
-  add('Notion 연결', '내 일본어 기록', '학습', { kind: 'study', hash: '#words/notion' }, '노션', '내 일본어 기록');
+  add('내 일본어 기록', 'Notion', '학습', { kind: 'study', hash: '#words/notion' }, '노션', 'Notion');
   add('오늘의 영상', '재생목록', '학습', { kind: 'study', hash: '#words/videos' });
   for (const v of videos) add(v.title, join(v.date, v.japaneseTitle), '오늘의 영상',
     { kind: 'study', hash: '#words/videos/' + v.date }, v.japaneseTitle, ...dates(v.date));

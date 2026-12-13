@@ -5,13 +5,15 @@ import { build } from 'esbuild';
 const { outputFiles } = await build({
   stdin: { contents: `
     export * from './src/ui/search-index.ts';
-    export * from './src/ui/map-deck.ts';
+    export * from './src/ui/note-terms.ts';
+    export { default as conversation } from './data/word-cards.json';
+    export { default as words } from './data/words.json';
     export * from './src/data.ts';
     export * from './src/search-text.ts';
   `, resolveDir: process.cwd() },
   bundle: true, format: 'esm', write: false, platform: 'node',
 });
-const { searchAll, mapDeck, noteWords, notes, notesFor, supplementFor, prefectures,
+const { searchAll, conversation, words, noteWords, notes, notesFor, supplementFor, prefectures, regions,
   normalizeSearch, transit, places, festivals, mountains, mascots } =
   await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].text).toString('base64'));
 
@@ -20,14 +22,16 @@ const failures = [];
 function check(queries, test, description) {
   for (const q of new Set(queries.filter(Boolean))) {
     if (!normalizeSearch(q)) continue;
-    if (!searchAll(q).some(({target}) => test(target))) failures.push(`${q} → ${description}`);
+    const hits = searchAll(q);
+    if (!hits.some(({target}) => test(target))) failures.push(`${q} → ${description}`);
+    assert(!hits.some(({target}) => target.kind === 'card' && target.deckId !== 'conversation'), q);
     count++;
   }
 }
 const names = t => [t.ja, t.kana, t.ko];
 function visit(items) {
   for (const item of items ?? []) {
-    const term = noteWords.get(item)?.term;
+    const term = noteWords.get(item);
     check([item.t, item.ko, item.sub, item.gloss, item.cap, ...(term ? names(term) : [])],
       t => t.item === item || t.ward === item.t || t.item?.t === item.t, item.t);
     visit(item.children);
@@ -41,6 +45,8 @@ for (const p of prefectures) {
 }
 for (const r of Object.values(notes.regions)) visit(r.items);
 for (const e of notes.extras) visit(e.items);
+for (const r of regions) check(names(r.name), t => t.regionId === r.id, r.id);
+for (const c of places.cities) check(names(c.name), t => t.kind === 'map' && t.at === c.at, c.id);
 for (const a of transit.airports) check([...names(a.name), a.iata], t => t.airportId === a.id, a.id);
 for (const line of transit.shinkansen) {
   check(names(line.name), t => t.lineId === line.id, line.id);
@@ -50,11 +56,23 @@ for (const w of places.wards) check(names(w.name), t => t.ward === w.name.ja, w.
 for (const f of festivals) check(names(f), t => t.festivalId === f.id, f.id);
 for (const m of mascots.filter(m => !m.secret)) check(names(m.name), t => t.mascotId === m.id, m.id);
 for (const r of mountains.ranges) check(names(r.name), t => t.rangeNo === r.no, r.name.ja);
-for (const c of mapDeck.cards) check([c.ja, c.reading, c.ko], t => t.cardId === c.id, c.id);
+for (const c of conversation.cards) check([c.ja, c.reading, c.ko, c.en, c.jaExample, c.koExample, c.enExample],
+  t => t.kind === 'card' && t.deckId === 'conversation' && t.cardId === c.id, c.id);
+for (const n of [words.today, ...words.notebooks, ...words.resources]) {
+  check([n.title, n.label, n.provider], t => t.kind === 'study' && t.url === n.url, n.title);
+}
 assert.equal(searchAll('　').length, 0);
 check(['おもてさんど', 'オモテサンドウ', '오모테 산도', '表参道'], t => t.item?.t === '表参道', 'ward note');
 check(['ぎゅうたん', 'ｷﾞｭｳﾀﾝ'], t => t.item?.t === '牛タン', 'Miyagi note');
 check(['8/2', '8月2日', '8월 2일'], t => t.festivalId === 'nebuta', 'festival date');
-check(['노션', 'Notion 연결'], t => t.hash === '#words/notion', 'Notion connection');
+for (const q of ['노션', 'Notion', '내 일본어 기록']) {
+  const first = searchAll(q)[0];
+  assert.equal(first?.title, '내 일본어 기록', q);
+  assert.equal(first.target.hash, '#words/notion', q);
+}
+assert(!searchAll('Notion 연결').some(h => h.title === 'Notion 연결'));
+for (const q of ['지도 단어', '한자', '表参道', '山']) {
+  assert(!searchAll(q).some(h => h.section === '지도 단어' || h.section === '한자'), q);
+}
 assert.deepEqual(failures, []);
-console.log(`✓ ${count} public search checks, ${mapDeck.cards.length} map cards`);
+console.log(`✓ ${count} public search checks, ${conversation.cards.length} conversation cards`);

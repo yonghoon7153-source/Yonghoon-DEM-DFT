@@ -301,23 +301,6 @@ for (const c of wordDeck.cards ?? []) {
   if (c.notionUrl || c.sourcePageId || c.raw_json) err(`word-cards ${c.id}: private source data must not be published`);
 }
 
-const kanjiDeck = read('kanji-cards.json');
-const kanjiIds = new Set(), glyphs = new Set();
-const kanjiFields = ['id', 'ja', 'reading', 'ko', 'category', 'jaExample', 'koExample'];
-if (kanjiDeck.schemaVersion !== 1 || kanjiDeck.deckId !== 'map-kanji' || !kanjiDeck.title
-    || !Array.isArray(kanjiDeck.cards) || !kanjiDeck.cards.length) err('kanji-cards: invalid deck');
-else for (const c of kanjiDeck.cards) {
-  if (!c || kanjiFields.some(k => typeof c[k] !== 'string' || !c[k].trim())
-      || Object.keys(c).some(k => !kanjiFields.includes(k))) {
-    err('kanji-cards: missing or unexpected public fields');
-    continue;
-  }
-  if (kanjiIds.has(c.id) || glyphs.has(c.ja)) err(`kanji-cards: duplicate id or character ${c.id}`);
-  kanjiIds.add(c.id); glyphs.add(c.ja);
-  if (!/^\p{Script=Han}$/u.test(c.ja) || !c.jaExample.includes(c.ja) || !c.jaExample.includes(c.reading))
-    err(`kanji-cards ${c.id}: expected one kanji and its reading in the example place name`);
-}
-
 // Public transport contains ciphertext only; connection profiles and keys stay private.
 const feedPath = new URL('../public/study-feed/my-deck.v1.enc.json', import.meta.url);
 if (existsSync(feedPath)) {
