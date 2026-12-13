@@ -462,21 +462,81 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 set +H
 # DEM 12-08 조건: 2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions)
 B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo
+EXP_SUMS=efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
 ( echo "== ① 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소는 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
- && echo "== ② 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 010_0.25 입력 · R0 통과 (NGPU=3 16.94 GB) · pseudo · 실행기 sha256" \
+ && echo "== ② 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 010_0.25 입력 · R0 통과 (NGPU=3 16.94 GB) · 정본 PP 목록 · pseudo · 실행기 sha256" \
  && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
  && ( cd "$I/010_0.25" && sha256sum -c --quiet SHA256SUMS ) \
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' "$I/010_0.25/R0.txt" || { echo "⛔ 010_0.25 R0.txt 에 NGPU=3 16.94 줄이 없다"; false; }; } \
+ && ( cd "$I/010_0.25" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "a90899a8362025e0d0e9430a6b4db445909a91e908fedd2f9501472101e415f1  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 첫 잡 제출 — gbrlx010 (010_0.25 · RTX 3090 3장 · CPU 12 · 01_gb_relax → 02_open_relax · PROBE=0 · 6일 한도)" \
- && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/010_0.25",REPO="$W" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/010_0.25",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
  && [ -n "$J" ] && echo "  JOBID gbrlx010 $J" \
  && echo "✅ 냈다 (gbrlx010 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
-) || echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"
+) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
+```
+
+### 19-2. 2단계 둘째 잡 제출 블록 (`gbrlx111` · `111_0.45` · 3장 · CPU 12)
+
+- **사전 조건:** `gbrlx010` 완료 · 회수 · 1저자 확인 뒤 실행 (한 번에 하나). 대기 뒤 `EXPECTED_SUMS_SHA256` (`42f4aa1e…`) · `EXPECTED_PP_SUMS_SHA256` (`c307ced3…`) 불일치 시 `rc=3` · `pw.x` 0회. 가짜 HOME + `--mutate` 시험: `tools/wad/test_stage2_gbrlx111_110_block.sh`.
+
+```bash
+set +H
+# DEM 12-08 조건: 2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions)
+B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo
+EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
+( echo "== ① 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소는 안 바꾼다)" \
+ && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
+ && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
+ && echo "== ② 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 111_0.45 입력 · R0 통과 (NGPU=3 16.62 GB) · 정본 PP 목록 · pseudo · 실행기 sha256" \
+ && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && ( cd "$I/111_0.45" && sha256sum -c --quiet SHA256SUMS ) \
+ && { grep -qE '^NGPU=3 PER_CARD_GB=16\.62 ' "$I/111_0.45/R0.txt" || { echo "⛔ 111_0.45 R0.txt 에 NGPU=3 16.62 줄이 없다"; false; }; } \
+ && ( cd "$I/111_0.45" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
+ && ( cd "$P" && sha256sum -c --quiet "$I/111_0.45/PSEUDO_SHA256" ) \
+ && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.62 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
+ && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
+ && echo "== ④ 2단계 둘째 잡 제출 — gbrlx111 (111_0.45 · RTX 3090 3장 · CPU 12 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
+ && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx111 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/111_0.45",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && [ -n "$J" ] && echo "  JOBID gbrlx111 $J" \
+ && echo "✅ 냈다 (gbrlx111 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
+```
+
+### 19-3. 2단계 셋째 잡 제출 블록 (`gbrlx110` · `110_0.47` · 4장 · CPU 16)
+
+- **사전 조건:** `gbrlx111` 완료 · 회수 · 1저자 확인 뒤 실행 (한 번에 하나). 3장 초과(`25.78 GB`) → **4장(`19.76 GB ≤ 23 GB`) 고정**. 대기 뒤 `EXPECTED_SUMS_SHA256` (`8a90c717…`) · `EXPECTED_PP_SUMS_SHA256` (`c307ced3…`) 불일치 시 `rc=3` · `pw.x` 0회. 가짜 HOME + `--mutate` 시험: `tools/wad/test_stage2_gbrlx111_110_block.sh`.
+
+```bash
+set +H
+# DEM 12-08 조건: 2 단계를 ibb 에서 돌리면 시작 전에 1저자에게 먼저 (1저자 = 사용자 · 12-09 비준 D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions)
+B=agy/evac-2026-12-09; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo
+EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
+( echo "== ① 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소는 안 바꾼다)" \
+ && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
+ && git -C "$MAIN" fetch -q origin "$B" && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
+ && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
+ && echo "== ② 봉인 = r0-fill 뒤 검수본 (세 폴더 SHA256SUMS) · 110_0.47 입력 · R0 통과 (NGPU=4 19.76 GB) · 정본 PP 목록 · pseudo · 실행기 sha256" \
+ && ( cd "$I" && printf '%s\n' "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a  010_0.25/SHA256SUMS" "42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2  111_0.45/SHA256SUMS" "8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5  110_0.47/SHA256SUMS" | sha256sum -c --quiet - ) \
+ && ( cd "$I/110_0.47" && sha256sum -c --quiet SHA256SUMS ) \
+ && { grep -qE '^NGPU=4 PER_CARD_GB=19\.76 ' "$I/110_0.47/R0.txt" || { echo "⛔ 110_0.47 R0.txt 에 NGPU=4 19.76 줄이 없다"; false; }; } \
+ && ( cd "$I/110_0.47" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
+ && ( cd "$P" && sha256sum -c --quiet "$I/110_0.47/PSEUDO_SHA256" ) \
+ && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (19.76 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
+ && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
+ && echo "== ④ 2단계 셋째 잡 제출 — gbrlx110 (110_0.47 · RTX 3090 4장 · CPU 16 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
+ && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx110 --gres=gpu:rtx3090:4 -c 16 --export=NONE,NGPU=4,SRC="$I/110_0.47",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && [ -n "$J" ] && echo "  JOBID gbrlx110 $J" \
+ && echo "✅ 냈다 (gbrlx110 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
 ```

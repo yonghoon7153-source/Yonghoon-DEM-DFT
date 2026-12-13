@@ -60,6 +60,8 @@ mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 
   (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
   printf 'fake UPF content\n' > "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"
   (cd "$T/home/work/pseudo" && sha256sum Li.pbe-s-van_ak.UPF > "$T/src/PSEUDO_SHA256")
+  MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}')
+  MK_PP_SHA=$(sha256sum "$T/src/PSEUDO_SHA256" | awk '{print $1}')
   cat > "$T/bin/pw.x" <<EOF
 #!/bin/bash
 f=\$4; n=\$(basename "\$f" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$T/ran.txt"
@@ -91,7 +93,8 @@ EOF
 run() {  # $1 잡 id · 나머지 = 추가 export
   local id=$1; shift
   (cd "$T" && env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" SLURM_JOB_NAME=gbrlx SLURM_JOB_ID="$id" \
-     SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" "$@" bash "$RUNNER" > "$T/log_$id.txt" 2>&1); echo $?
+     SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" EXPECTED_SUMS_SHA256="${MK_SUMS_SHA:-}" EXPECTED_PP_SUMS_SHA256="${MK_PP_SHA:-}" \
+     "$@" bash "$RUNNER" > "$T/log_$id.txt" 2>&1); echo $?
 }
 J() { echo "$T/home/work/ibb_jobs/gbrlx_$1"; }
 waitpw() {  # $1 폴더 — 그 폴더를 cwd 로 쓰는 pw.x 가 뜰 때까지 (다른 시험의 pw.x 는 안 센다 · 변이 시험을 나란히 돌린다)
@@ -121,7 +124,7 @@ R0_2=23.00 mkfake; rc=$(run 203 NGPU=2 FAKE_NGPU=2); chk 2 '[ "$rc" = 0 ] && [ "
 R0_2=23.01 mkfake; rc=$(run 204 NGPU=2 FAKE_NGPU=2); chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ]'
 mkfake; rc=$(run 205 NGPU=4 FAKE_NGPU=4); R=$(J 205)
 chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "^NGPU=4 PER_CARD_GB=none LIMIT_GB=23 RESULT=못읽음 BASIS=$" "$R/r0_gate.txt"'
-mkfake; sed -i '/^LIMIT_GB=/d' "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); rc=$(run 206); R=$(J 206)   # 문턱 줄이 없다 (봉인은 맞다)
+mkfake; sed -i '/^LIMIT_GB=/d' "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 206); R=$(J 206)   # 문턱 줄이 없다 (봉인은 맞다)
 chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "^NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=? RESULT=못읽음 " "$R/r0_gate.txt" && grep -q "LIMIT_GB 가 없다" "$R/STOPPED.txt"'
 # ③ 봉인 — R0.txt 를 봉인 뒤 고침 · 이어 돌리기 폴더 봉인 ≠ SRC 봉인 · 봉인 밖 입력
 mkfake; sed -i 's/^NGPU=1 PER_CARD_GB=10.00/NGPU=1 PER_CARD_GB=1.00/' "$T/src/R0.txt"; rc=$(run 301); R=$(J 301)
@@ -132,7 +135,7 @@ mkfake; rc=$(run 304); OLD=$(J 304); printf "&CONTROL\n/\n" > "$OLD/05_extra.in"
 chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인 밖 입력 05_extra.in" "$OLD/STOPPED.txt"'
 mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "복사 실패 R0.txt" "$(J 307)/STOPPED.txt"'
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
-mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
+mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
 chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 1 ] && grep -qx "good relax 1" "$T/outs/verdict.txt"'
 for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv; do
@@ -202,12 +205,12 @@ chk 11 '[ ! -d "$R/tmp_01_gb_relax" ] && [ ! -d "$R/tmp_02_open_relax" ] && [ "$
 chk 11 'grep -q "탐침 시작 01_gb_relax (gpumem 줄 0 · 30 초)" "$R/chain.log" && grep -q "탐침 끝 02_open_relax (gpumem 줄 2 · 스스로끝 · 통과)" "$R/chain.log"'
 chk "11 감시" '[ "$(wscr 1101 | grep "^판정")" = "판정   탐침 통과 2/2 단계 · NGPU=3 PER_CARD_GB=20.36 → 통과 (문턱 23 GB · 이 줄을 R0.txt 에) · 값 (에너지) 은 안 본다" ]'
 chk "11 감시" '! wscr 1101 | grep -q 5000 && wscr 1101 | grep -q "^R0     02_open_relax · E 18.66 + 1.7 · 실측 2.9 + 1.1 → 20.36 GB · 통과 · 스스로끝$"'
-L=$(grep "^NGPU=3 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=3 PER_CARD_GB=none.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+L=$(grep "^NGPU=3 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=3 PER_CARD_GB=none.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}')
 rc=$(run 1102 NGPU=3 FAKE_NGPU=3 SLURM_CPUS_PER_TASK=12); chk 11 '[ "$rc" = 0 ] && grep -q "^NGPU=3 PER_CARD_GB=20.36 LIMIT_GB=23 RESULT=통과 BASIS=탐침 잡 1101" "$(J 1102)/r0_gate.txt"'   # 끝 줄 = R0.txt 꼴
 mkfake; rc=$(run 1103 $PR MODE_01_gb_relax=probebig MODE_02_open_relax=probe); R=$(J 1103)
 chk 11 '[ "$rc" = 0 ] && grep -q "^STEP=01_gb_relax .* R0_GB=23.20 LIMIT_GB=23 RESULT=넘음 " "$R/r0_probe.txt" && grep -q "^NGPU=1 PER_CARD_GB=23.20 .*넘음: 01_gb_relax" "$R/r0_probe.txt"'
 chk "11 감시" '[ "$(wscr 1103 | grep -c "^판정   탐침 통과 1/2 단계 · NGPU=1 PER_CARD_GB=23.20 → 넘음")" = 1 ]'
-L=$(grep "^NGPU=1 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=1 PER_CARD_GB=10.00.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+L=$(grep "^NGPU=1 " "$R/r0_probe.txt"); mkfake; sed -i "s|^NGPU=1 PER_CARD_GB=10.00.*|$L|" "$T/src/R0.txt"; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}')
 rc=$(run 1104); chk 11 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "RESULT=넘음" "$(J 1104)/r0_gate.txt"'   # 넘는 끝 줄을 옮기면 본 런 게이트가 막는다
 mkfake; rc=$(run 1105 $PR "FAKE_MEM_01_gb_relax=0, 23000" MODE_01_gb_relax=probe MODE_02_open_relax=probemb); R=$(J 1105)
 chk 11 'grep -q "^STEP=01_gb_relax .* SMI_MAX_MIB=23000 ITER=2 R0_GB=23.56 LIMIT_GB=23 RESULT=넘음 " "$R/r0_probe.txt"'   # 실측 + 1.1 이 어림 + 1.7 보다 크면 그쪽
@@ -284,6 +287,31 @@ KEEP_HOME=1 mkfake; rc=$(run 1219 RUN_DIR="$OLD" FAKE_SQ_RC=2)
 chk "12h P0-5 running.txt + squeue rc=2 실패 → rc=6 차단 · 폴더 무변경" '[ "$rc" = 6 ] && [ ! -s "$T/ran.txt" ] && grep -q "^555 " "$OLD/running.txt" && grep -q "squeue 조회 실패" "$T/log_1219.txt"'
 mkfake; rc=$(run 1113 $PR MODE_01_gb_relax=probe MODE_02_open_relax=probe); P=$(J 1113); cp "$P/r0_probe.txt" "$T/probe_before"
 KEEP_HOME=1 mkfake; rc=$(run 1114 RUN_DIR="$P"); chk 11 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$P/r0_probe.txt" "$T/probe_before" && [ ! -e "$P/STOPPED.txt" ] && grep -q "탐침 폴더" "$T/log_1114.txt"'
+# 12i–12m FI P1-4 + FJ V3b: 대기 뒤 EXPECTED_SUMS_SHA256 · EXPECTED_PP_SUMS_SHA256 검증 + SHA256SUMS 안 PSEUDO_SHA256 허용
+mkfake; exp_s=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); exp_p=$(sha256sum "$T/src/PSEUDO_SHA256" | awk '{print $1}')
+rc=$(run 1221 EXPECTED_SUMS_SHA256="$exp_s" EXPECTED_PP_SUMS_SHA256="$exp_p")
+chk "12i FI P1-4 양성 EXPECTED_SUMS_SHA256 + EXPECTED_PP_SUMS_SHA256 일치 → rc=0" '[ "$rc" = 0 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax 02_open_relax " ]'
+mkfake; exp_s=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); exp_p=$(sha256sum "$T/src/PSEUDO_SHA256" | awk '{print $1}')
+printf '! tampered during queue wait\n' >> "$T/src/01_gb_relax.in"
+(cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
+rc=$(run 1222 EXPECTED_SUMS_SHA256="$exp_s" EXPECTED_PP_SUMS_SHA256="$exp_p")
+chk "12j FI P1-4 음성 대기 중 입력+SHA256SUMS 동시 교체 → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_SUMS_SHA256" "$(J 1222)/STOPPED.txt"'
+mkfake; exp_s=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); exp_p=$(sha256sum "$T/src/PSEUDO_SHA256" | awk '{print $1}')
+printf 'replaced PP during wait\n' > "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"
+(cd "$T/home/work/pseudo" && sha256sum Li.pbe-s-van_ak.UPF) > "$T/src/PSEUDO_SHA256"
+rc=$(run 1223 EXPECTED_SUMS_SHA256="$exp_s" EXPECTED_PP_SUMS_SHA256="$exp_p")
+chk "12k FI P1-4 음성 대기 중 PP+PSEUDO_SHA256 동시 교체 (SHA256SUMS 불변) → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$(J 1223)/STOPPED.txt"'
+mkfake; rc=$(run 1224 EXPECTED_SUMS_SHA256="")
+chk "12l FI P1-4 음성 빈 EXPECTED_SUMS_SHA256 전달 → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_SUMS_SHA256" "$(J 1224)/STOPPED.txt"'
+mkfake; rc=$(run 1225 EXPECTED_PP_SUMS_SHA256="")
+chk "12l2 FI P1-4 음성 빈 EXPECTED_PP_SUMS_SHA256 전달 → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$(J 1225)/STOPPED.txt"'
+mkfake; (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt PSEUDO_SHA256 > SHA256SUMS)
+exp_s=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); exp_p=$(sha256sum "$T/src/PSEUDO_SHA256" | awk '{print $1}')
+rc=$(run 1226 EXPECTED_SUMS_SHA256="$exp_s" EXPECTED_PP_SUMS_SHA256="$exp_p")
+chk "12m FJ V3b 호환 SHA256SUMS 안 PSEUDO_SHA256 포함 + 핀 일치 → rc=0 · 영수증 발급" '[ "$rc" = 0 ] && [ -s "$(J 1226)/02_open_relax.receipt" ]'
+printf 'tampered pp list\n' >> "$T/src/PSEUDO_SHA256"
+: > "$T/ran.txt"; rc=$(run 1227 EXPECTED_SUMS_SHA256="$exp_s")
+chk "12m2 FJ V3b 호환 SHA256SUMS 안 PSEUDO_SHA256 변조 → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ]'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)

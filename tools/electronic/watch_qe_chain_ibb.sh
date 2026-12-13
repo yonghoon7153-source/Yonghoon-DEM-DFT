@@ -28,6 +28,17 @@ ok_out() {  # $1 출력 · $2 calculation — 실행기 run_gb_relax_ibb.sbatch 
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
+receipt_ok() {  # $1 단계 이름 · $2 입력 파일 — 영수증 (STEP · RC=0 · IN_SHA256 · OUT_SHA256) 현재 파일 대조 (FI P1-6)
+  local n=$1 f=$2 rp="$1.receipt" r_st r_rc r_in r_out cur_in cur_out
+  [ -s "$rp" ] || return 1
+  r_st=$(sed -n 's/^STEP=//p' "$rp" | head -1)
+  r_rc=$(sed -n 's/^RC=//p' "$rp" | head -1)
+  r_in=$(sed -n 's/^IN_SHA256=//p' "$rp" | head -1)
+  r_out=$(sed -n 's/^OUT_SHA256=//p' "$rp" | head -1)
+  cur_in=$(sha256sum "$f" | awk '{print $1}')
+  cur_out=$(sha256sum "$n.out" | awk '{print $1}')
+  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ] && [ "$r_out" = "$cur_out" ]
+}
 relax_bad() {  # $1 출력 · $2 calculation — 이완이 끝났는데 BFGS 수렴이 아니다 (최대 스텝 · JOB DONE 인데 'bfgs converged' 없음)
   case $2 in relax|vc-relax) ;; *) return 1;; esac
   grep -aq "maximum number of steps has been reached" "$1" && return 0
@@ -153,17 +164,27 @@ main() {
   if [ -s done.txt ]; then
     echo "끝     $(cat done.txt)"
     local g dv e w
-    if [ $probe = 1 ]; then   # 탐침 판정 = 단계 기록과 끝 줄 (R0.txt 꼴) 대조 + 문턱 판정 — 0/N 통과와 최종 통과 공존 금지
-      local sl per kp kt2 kover kbad badstep smax lim j
+    if [ $probe = 1 ]; then   # 탐침 판정 = 단계 기록과 끝 줄 (R0.txt 꼴) 대조 + 문턱 판정 — 0/N 통과 · 누락 단계 · NGPU 불일치 통과 금지
+      local sl per fngpu kp kt2 kover kbad badstep ngbad smax lim j exp_steps got_steps step_mismatch=0
       lim=${r0lim:-23}
-      sl=$(grep -a '^NGPU=' r0_probe.txt 2>/dev/null | tail -1); per=$(echo "$sl" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([^ ]+).*/\1/p')
-      read -r kp kt2 kover kbad badstep smax <<EOF
-$(awk -v l="$lim" '
-  BEGIN { kp=0; kt=0; kover=0; kbad=0; bads=0; smax=-1 }
+      sl=$(grep -a '^NGPU=' r0_probe.txt 2>/dev/null | tail -1)
+      fngpu=$(echo "$sl" | sed -nE 's/^NGPU=([0-9]+) .*/\1/p')
+      per=$(echo "$sl" | sed -nE 's/^NGPU=[0-9]+ PER_CARD_GB=([^ ]+).*/\1/p')
+      if [ -s SHA256SUMS ]; then
+        exp_steps=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sed 's/\.in$//' | sort | tr '\n' ' ')
+      else
+        exp_steps=$(ls [0-9][0-9]_*.in 2>/dev/null | sed 's/\.in$//' | sort | tr '\n' ' ')
+      fi
+      got_steps=$(awk '/^STEP=/ { sub(/^STEP=/, "", $1); print $1 }' r0_probe.txt 2>/dev/null | sort | tr '\n' ' ')
+      [ -n "$exp_steps" ] && [ "$got_steps" = "$exp_steps" ] || step_mismatch=1
+      read -r kp kt2 kover kbad badstep ngbad smax <<EOF
+$(awk -v l="$lim" -v ng="$fngpu" '
+  BEGIN { kp=0; kt=0; kover=0; kbad=0; bads=0; ngb=0; smax=-1 }
   /^STEP=/ {
     kt++
     split("", v)
     for (i = 1; i <= NF; i++) { j = index($i, "="); if (j) v[substr($i, 1, j - 1)] = substr($i, j + 1) }
+    if (ng == "" || v["NGPU"] != ng) ngb++
     res = v["RESULT"]
     if (res == "멈춤" || res == "못읽음") { kbad++; next }
     if (res != "통과" && res != "넘음") { bads++; next }
@@ -178,15 +199,19 @@ $(awk -v l="$lim" '
     else kover++
     if (r0 > smax) smax = r0
   }
-  END { printf "%d %d %d %d %d %.2f\n", kp, kt, kover, kbad, bads, smax }
+  END { printf "%d %d %d %d %d %d %.2f\n", kp, kt, kover, kbad, bads, ngb, smax }
 ' r0_probe.txt 2>/dev/null)
 EOF
       if [ -z "$per" ] || [ "$per" = none ]; then
-        if [ "${kt2:-0}" -gt 0 ] && [ "${kbad:-0}" -eq 0 ] && [ "${badstep:-0}" -eq 0 ]; then
+        if [ "$step_mismatch" -eq 0 ] && [ "${ngbad:-0}" -eq 0 ] && [ "${kt2:-0}" -gt 0 ] && [ "${kbad:-0}" -eq 0 ] && [ "${badstep:-0}" -eq 0 ]; then
           j="불일치/보류 (모든 단계 수치인데 끝 줄 none — R0.txt 에 쓰지 않는다)"
         else
           j="식없음 (못읽음 · 멈춤 단계가 있다 — 장 수를 다시 정한다)"
         fi
+      elif [ "$step_mismatch" -ne 0 ]; then
+        j="불일치/보류 (기대 단계 집합과 STEP 기록 불일치 — R0.txt 에 쓰지 않는다)"
+      elif [ -z "$fngpu" ] || [ "${ngbad:-0}" -gt 0 ]; then
+        j="불일치/보류 (단계 NGPU 와 끝 줄 NGPU 불일치 — R0.txt 에 쓰지 않는다)"
       elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then
         j="불일치/보류 (단계 기록 오류·누락 또는 표본/반복 0 — R0.txt 에 쓰지 않는다)"
       elif ! awk -v p="$per" -v s="$smax" 'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }'; then
@@ -208,13 +233,23 @@ EOF
     elif [ "${VERDICT:-}" = none ]; then
       echo "판정   없음 — 이 사슬의 값은 판독 도구로 본다 (사용자가 판독을 부를 때)"
     elif [ "${VERDICT:-}" = gates ]; then
-      local k=0 kt=0 badl="" nol=""
+      local k=0 kt=0 badl="" nol="" rcpbad="" hold_why="" drc=""
+      drc=$(sed -nE 's/^RC=([0-9]+).*/\1/p' done.txt | head -1)
+      [ -s STOPPED.txt ] && hold_why="${hold_why:+$hold_why · }STOPPED.txt"
+      [ "$drc" = "0" ] || hold_why="${hold_why:+$hold_why · }done RC=${drc:-없음}"
       for f in $(ls [0-9][0-9]_*.in scf.in 2>/dev/null); do
         n=${f%.in}; kt=$((kt+1))
         if [ ! -s "$n.out" ]; then nol="$nol $n"
-        elif ok_out "$n.out" "$(calc_of "$f")"; then k=$((k+1)); else badl="$badl $n"; fi
+        elif ok_out "$n.out" "$(calc_of "$f")"; then k=$((k+1)); receipt_ok "$n" "$f" || rcpbad="$rcpbad $n"; else badl="$badl $n"; fi
       done
-      echo "판정   단계 수렴 (카드 R1 꼴) $k/$kt$([ "$k" = "$kt" ] && echo " ✅")${badl:+ ⚠ 걸림:$badl}${nol:+ · 안 돎:$nol}$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE 's/.*RESULT=([^ ]+).*/\1/p' r0_gate.txt)") · 값 · 나머지 게이트는 판독 도구로 (gb_rigid_separation.py read --relax)"
+      [ -n "$rcpbad" ] && hold_why="${hold_why:+$hold_why · }영수증 누락/불일치:$rcpbad"
+      if [ -n "$hold_why" ]; then
+        echo "판정   단계 수렴 (카드 R1 꼴) $k/$kt${badl:+ ⚠ 걸림:$badl}${nol:+ · 안 돎:$nol} · ⚠ 보류/중단 ($hold_why)$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE 's/.*RESULT=([^ ]+).*/\1/p' r0_gate.txt)") · 완주 판정 보류 (gb_rigid_separation.py read --relax)"
+      else
+        echo "판정   단계 수렴 (카드 R1 꼴) $k/$kt$([ "$k" = "$kt" ] && echo " ✅")${badl:+ ⚠ 걸림:$badl}${nol:+ · 안 돎:$nol}$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE 's/.*RESULT=([^ ]+).*/\1/p' r0_gate.txt)") · 값 · 나머지 게이트는 판독 도구로 (gb_rigid_separation.py read --relax)"
+      fi
+    elif [ -s STOPPED.txt ] || [ "$(sed -nE 's/^RC=([0-9]+).*/\1/p' done.txt | head -1)" != "0" ]; then
+      echo "판정   ⚠ 보류/중단 ($([ -s STOPPED.txt ] && echo "STOPPED.txt · ")done $(head -1 done.txt)) · 완주/재현 판정 보류"
     elif [ -n "${E_REF:-}" ]; then
       e=$(grep -ah '^!' [0-9][0-9]_*.out scf.out 2>/dev/null | tail -1 | awk '{print $(NF-1)}')
       w=$(sed -nE 's/.*WALL_S=([0-9]+).*/\1/p' done.txt)
@@ -228,6 +263,8 @@ EOF
         awk -v g="$g" -v r="$GAP_REF" -v gt="$GAP_TOL" -v dv="$dv" -v vt="$VOL_TOL" 'BEGIN{dg=g-r; a=(dg<0?-dg:dg); b=(dv<0?-dv:dv); printf "판정   띠틈 %.4f eV (기준 %s · 차 %+.4f) · 부피 차 %+.3f %% → %s\n", g, r, dg, dv, (a<=gt && b<=vt) ? "재현 ✅" : "기준 넘음 ⚠ (원인 보고 · 실패 아님)"}'
       else echo "판정   — 띠틈 또는 부피 줄이 없다 (RC 확인)"; fi
     fi
+  elif [ "$alive" = 0 ] && { [ "${VERDICT:-}" = gates ] || [ -s STOPPED.txt ]; }; then
+    echo "판정   ⚠ 보류/중단 (done.txt 없음$([ -s STOPPED.txt ] && echo " · STOPPED.txt")) · 완주 판정 보류"
   fi
 }
 
@@ -314,10 +351,22 @@ selftest() {
   # Q 최대 스텝 (JOB DONE 있음 · bfgs 줄이 같이 있어도) → 미수렴 · 경고는 한 번 (음성)
   printf '     bfgs converged in  50 scf cycles and  49 bfgs steps\n     The maximum number of steps has been reached.\n     JOB DONE.\n' > "$T/P/01_gb_relax.out"
   out=$(FAKE_Q="" RUN=$T/P main 1); chk Q "01_gb_relax\[미수렴\]"; chk Q "⚠ 경고 01_gb_relax.out:     The maximum number of steps"; nchk Q "JOB DONE 인데"
-  # R VERDICT=gates — 다 수렴 → 2/2 ✅ · R0 통과 / 하나가 bfgs 없음 → 1/2 걸림 · 값 (J/m²) 은 안 낸다 (양성 · 음성)
+  mk_rcp() { local d=$1 n=$2; printf 'STEP=%s\nRC=0\nIN_SHA256=%s\nPP_SHA256=p\nOUT_SHA256=%s\nRUNTIME_SHA256=r\n' "$n" "$(sha256sum "$d/$n.in" | awk '{print $1}')" "$(sha256sum "$d/$n.out" | awk '{print $1}')" > "$d/$n.receipt"; }
+  # R VERDICT=gates — 다 수렴 + 영수증 일치 + RC=0 → 2/2 ✅ · R0 통과 / 하나가 bfgs 없음 → 1/2 걸림 · 값 (J/m²) 은 안 낸다 (양성 · 음성)
   mkdir -p "$T/R"; cp "$T/O/01_gb_relax.in" "$T/O/01_gb_relax.out" "$T/O/r0_gate.txt" "$T/R/"; cp "$T/O/01_gb_relax.in" "$T/R/02_open_relax.in"; cp "$T/O/01_gb_relax.out" "$T/R/02_open_relax.out"
+  mk_rcp "$T/R" 01_gb_relax; mk_rcp "$T/R" 02_open_relax
   echo "RC=0 WALL_S=900" > "$T/R/done.txt"; printf '0, 23700\n' > "$T/R/gpumem.csv"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R "판정   단계 수렴 (카드 R1 꼴) 2/2 ✅ · R0 통과"; nchk R "J/m"; nchk R "띠틈"
+  # R4–R7 (음성 FI P1-6): STOPPED.txt / done RC=7 / 영수증 누락·불일치 / done.txt 없음 → 절대 ✅ 금지 · 보류/중단 표시
+  echo "RC=7 WALL_S=900" > "$T/R/done.txt"; echo "STOP 02_open_relax rc=7" > "$T/R/STOPPED.txt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R4 "⚠ 보류/중단"; chk R4 "done RC=7"; nchk R4 "2/2 ✅"
+  rm -f "$T/R/STOPPED.txt"; echo "RC=0 WALL_S=900" > "$T/R/done.txt"; rm -f "$T/R/02_open_relax.receipt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R5 "⚠ 보류/중단"; chk R5 "영수증 누락/불일치: 02_open_relax"; nchk R5 "2/2 ✅"
+  mk_rcp "$T/R" 02_open_relax; sed -i 's/^OUT_SHA256=.*/OUT_SHA256=deadbeef/' "$T/R/02_open_relax.receipt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R6 "⚠ 보류/중단"; chk R6 "영수증 누락/불일치: 02_open_relax"; nchk R6 "2/2 ✅"
+  mk_rcp "$T/R" 02_open_relax; rm -f "$T/R/done.txt"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R7 "⚠ 보류/중단"; chk R7 "done.txt 없음"; nchk R7 "2/2 ✅"
+  echo "RC=0 WALL_S=900" > "$T/R/done.txt"
   chk R "⚠ 경고 GPU 장마다 최대 23.14 GB > R0 문턱 23 GB"
   printf '     convergence has been achieved in  14 iterations\n     JOB DONE.\n' > "$T/R/02_open_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/R main 1); chk R2 "2 ⚠ 걸림: 02_open_relax"; nchk R2 "✅"
@@ -397,6 +446,24 @@ selftest() {
     echo "STEP=02_open_relax NGPU=3 EST_GB=17.30 TOTAL_GB=51.90 SMI_MAX_MIB=9100 ITER=4 R0_GB=19.00 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
     echo "NGPU=3 PER_CARD_GB=19.00 BASIS=탐침 잡 1 — 식위조"; } > "$T/W/r0_probe.txt"
   out=$(FAKE_Q="" RUN=$T/W main 1); chk W11 "→ 불일치/보류"; nchk W11 "→ 통과"
+  # W12–W15 (음성 FI P1-6): 기대 단계 누락 · 중복 STEP · 끝 줄 NGPU 불일치 · SHA256SUMS 기대 단계 누락 → 절대 통과 금지
+  (cd "$T/W" && sha256sum 01_gb_relax.in 02_open_relax.in > SHA256SUMS)
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 — 02누락"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W12 "→ 불일치/보류"; chk W12 "기대 단계 집합"; nchk W12 "→ 통과"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.36 BASIS=탐침 잡 1 — 중복"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W13 "→ 불일치/보류"; nchk W13 "→ 통과"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=4 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — NGPU불일치"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W14 "→ 불일치/보류"; chk W14 "NGPU 불일치"; nchk W14 "→ 통과"
+  printf '0000000000000000000000000000000000000000000000000000000000000000  03_extra.in\n' >> "$T/W/SHA256SUMS"
+  { echo "STEP=01_gb_relax NGPU=3 EST_GB=18.66 TOTAL_GB=55.98 SMI_MAX_MIB=9100 ITER=4 R0_GB=20.36 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=361 SYM=No symmetry found"
+    echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
+    echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — SHA누락"; } > "$T/W/r0_probe.txt"
+  out=$(FAKE_Q="" RUN=$T/W main 1); chk W15 "→ 불일치/보류"; chk W15 "기대 단계 집합"; nchk W15 "→ 통과"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

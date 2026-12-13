@@ -86,7 +86,11 @@ NEW_FUNCS = ("load_structure", "_frac_inplane", "_min_image", "reduce_by_transla
              "prepare_stress", "prepare_cscan", "_parse_probe", "_sym_count", "r0_fill", "_stage1_energy", "_ngpu_of", "_derived_dir",
              "_read_stress", "_read_cscan", "_rmsd_of",
              # FF 수정 (2026-12-11) — Q2 끝 쌍극자 여유 · 부모 추정 R0 · 후기 이온 스텝 흔적
-             "_dip_clearance_check", "_parent_r0_text", "_has_later_ionic_trace")
+             "_dip_clearance_check", "_parent_r0_text", "_has_later_ionic_trace",
+             # FI R2 수정 (2026-12-11) — 영수증 · 구 러너 검증 · 같은 구조 가지 · 공용 지문 장부
+             "_ps_bond_graph", "_stage2_ledger_path", "_read_stage2_ledger", "_write_stage2_ledger",
+             "_parent_fingerprint", "_record_stress_failure", "_parse_receipt", "_verify_legacy_proof",
+             "_check_runner_status", "_cscan_branch_check")
 FILL_MARK = "r0-fill:"   # gb_rigid_separation.R0_FILL_MARK — r0-fill 이 채운 NGPU 줄 (봉인 재현 대조가 그 줄만 건너뛴다)
 SKIP_CALLS = {"print", "ValueError", "RuntimeError", "SystemExit", "KeyError", "TypeError"}
 PY_PATS = ("selftest", "selftest_relax", "selftest_relax5")   # gb_rigid_separation.py --selftest 의 'N/M' 줄 셋
@@ -152,7 +156,7 @@ M_PY = [
     ("대조 쌍: 1 단계 기준 출력 수렴 확인 끔", '    if o.get("status") != "끝" or "E_Ry" not in o:', '    if "E_Ry" not in o:'),
     ("G2 강체 점: δ 8 대신 δ 10 자신", "dpl = abs(_jm2(e10, e8, A))", "dpl = abs(_jm2(e10, e10, A))"),
     # ── R4 (이완 뒤 stress SCF · c 두 점) ──
-    ("R4: σ_zz 대신 P", '    sz = r["sigma_zz_kbar"]\n    if sz is None:\n        return dict(base,', '    sz = r["P_kbar"]\n    if sz is None:\n        return dict(base,'),
+    ("R4: σ_zz 대신 P", '    sz, pk = r["sigma_zz_kbar"], r["P_kbar"]', '    sz, pk = r["P_kbar"], r["P_kbar"]'),
     ("R4: c 대신 열린 셀 c + 10", 'corr = (sz / 10.0) ** 2 * man["c0_A"] / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²',
      'corr = (sz / 10.0) ** 2 * (man["c0_A"] + OPEN_DELTA_A) / (2.0 * G["R4_B_GPa"]) * 0.1   # GPa²'),
     ("stress 입력: tstress 줄 안 넣음", '            out_l.append("    tstress     = .true.")', "            pass"),
@@ -182,8 +186,8 @@ M_PY = [
      '        sym = {tag: qe_symmetry([list(m[0]), list(m[1]), list(m[2])], cart) for tag, _, d, *_ in states}'),
     # ── CLI (봉인 입력은 CLI 로 만든다 · 판독도 CLI 로 부른다) ──
     ("CLI read --relax → 강체 판독", 'if a.cmd == "read" and a.relax:', 'if a.cmd == "read" and a.relax and False:'),
-    ("CLI read --relax 가 --stress_dir 를 버린다", "rep = read_relax(a.dir, a.d3, stress_dir=a.stress_dir, cscan_dir=a.cscan_dir)",
-     "rep = read_relax(a.dir, a.d3, stress_dir=None, cscan_dir=a.cscan_dir)"),
+    ("CLI read --relax 가 --stress_dir 를 버린다", "rep = read_relax(a.dir, a.d3, stress_dir=a.stress_dir, cscan_dir=a.cscan_dir, legacy_proof=a.legacy_proof)",
+     "rep = read_relax(a.dir, a.d3, stress_dir=None, cscan_dir=a.cscan_dir, legacy_proof=a.legacy_proof)"),
     ("CLI prepare --relax 가 --reduce 를 버린다", "ref_wad=a.ref_wad, reduce=a.reduce,", "ref_wad=a.ref_wad, reduce=None,"),
     ("CLI prepare --relax 가 대조 기준을 버린다", "control_ref=a.control_ref, g2_borrow=a.g2_borrow,", "control_ref=None, g2_borrow=a.g2_borrow,"),
     ("CLI prepare --relax 가 G2 빌림을 버린다", "control_ref=a.control_ref, g2_borrow=a.g2_borrow,", "control_ref=a.control_ref, g2_borrow=None,"),
@@ -200,7 +204,7 @@ M_PY = [
     ("FF P0-2 Q2: 끝 쌍극자 구간 안 핵 검사 끄기", "    ok = (not inside) and min(to_top, to_bot) >= min_clear - 1e-3", "    ok = min(to_top, to_bot) >= min_clear - 1e-3"),
     ("FF P0-2 Q2: R5 끝 쌍극자 실패 무시", '                r5["pass"] = dc["pass"]\n', '                r5["pass"] = True\n'),
     ("FF P0-3 c-scan: stress out_sha256 대조 끄기", "    if stress_out_sha is not None and (not exp_s_sha or exp_s_sha != stress_out_sha):", "    if False:"),
-    ("FF P0-3 c-scan: 출력 셀/부피 신원 대조 끄기", "        if ok1 and ok2 and okf and cell_ok:", "        if ok1 and ok2 and okf:"),
+    ("FF P0-3 c-scan: 출력 셀/부피 신원 대조 끄기", "        if ok1 and ok2 and okf and cell_ok and branch_ok:", "        if ok1 and ok2 and okf and branch_ok:"),
     ("FF P0-4 r0-fill: footer ≠ 단계 최댓값 검사 끄기", "        if abs(per_v - exp_max) > 0.005001:", "        if False:"),
     ("FF P0-4 r0-fill: 단계 R0_GB 계산식 검사 끄기", "        if abs(r0_v - calc_r0) > 0.005001:", "        if False:"),
     ("FF P0-4 r0-fill: SCF ITER=0 검사 끄기", "        if it_v < 1:", "        if False:"),
@@ -209,6 +213,24 @@ M_PY = [
     ("FF P0-4 stress OOM 뒤 4장 직접 탐침 검사 끄기", '    if (dm.get("r0") or {}).get("after_stress_oom"):', "    if False:"),
     ("FF P1 형제 재시도: 부모 장부를 목적지별로 분리 (형제 허용)", "    ledger_path = os.path.join(finished, RERUN_LEDGER_FILE)", "    ledger_path = os.path.join(finished, os.path.basename(out) + '_' + RERUN_LEDGER_FILE)"),
     ("FF P1 후기 좌표 손상: 첫 SCF 초기화 폴백 허용", "            if blocks or _has_later_ionic_trace(out_txt):", "            if False:"),
+    # ── FI R2 P0-1 · P0-2 · P0-3 · P1-5 · P2-7 손 변이 ──
+    ("FI P0-1 작업실패: STOPPED.txt 무시", "    if os.path.exists(stop_p):", "    if False:"),
+    ("FI P0-1 작업실패: done.txt RC≠0 무시", "    if drc != 0:", "    if False:"),
+    ("FI P0-1 영수증: OUT_SHA256 불일치 무시", '        if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):', "        if False:"),
+    ("FI P0-1 영수증: 구 러너(영수증 전무) 를 통과로 승격", '        out["pass"] = None\n        out["mode"] = "missing_receipt_legacy"', '        out["pass"] = True\n        out["mode"] = "missing_receipt_legacy"'),
+    ("FI P0-1 DEM: read_relax runner_status 검증 끄기", '    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks)', '    gates["runner_status"] = {"pass": True}'),
+    ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
+    ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
+    ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
+    ("FI P0-2 CLI: allow_nan=False 실패 시 낡은 CSV/JSON 미삭제", "        except (ValueError, TypeError) as e:\n            for p_ in (a.summary_csv, a.json):", "        except (ValueError, TypeError) as e:\n            for p_ in ():"),
+    ("FI P0-3 c-scan: 같은 구조 가지(branch_ok) 검사 끄기", "        if ok1 and ok2 and okf and cell_ok and branch_ok:", "        if ok1 and ok2 and okf and cell_ok:"),
+    ("FI P0-3 c-scan: PS₄ 결합 그래프 토폴로지 검사 끄기", "        and same_graph and max_d <= CSCAN_BRANCH_MAX_DISP_A", "        and True and max_d <= CSCAN_BRANCH_MAX_DISP_A"),
+    ("FI P0-3 c-scan: 최대 원자 변위/RMSD 상한 끄기", "and max_d <= CSCAN_BRANCH_MAX_DISP_A and rmsd_d <= CSCAN_BRANCH_RMSD_A", "and True and True"),
+    ("FI P1-5 전기장: 마지막 SCF 대신 전체 출력에서 승계", "        ef_last = _EFIELD.findall(seg_last)\n", "        ef_last = _EFIELD.findall(t)\n"),
+    ("FI P1-5 CSV: dipfield 열 빼기", 'RELAX_SUMMARY_COLS = ("quantity", "value", "unit", "definition", "dipfield", "dem_input")', 'RELAX_SUMMARY_COLS = ("quantity", "value", "unit", "definition", "dem_input")'),
+    ("FI P2-7 재시도: 공용 부모 봉인 지문 검사 끄기", '    if pfp in shared["reruns"]:', "    if False:"),
+    ("FI P2-7 stress: OOM 뒤 일반 재발급 차단 끄기", '        if st_prev == "oom" and not after_oom:', "        if False:"),
+    ("FI P2-7 stress: 비-OOM 실패 뒤 재발급 차단 끄기", '        if st_prev == "non_oom":', "        if False:"),
 ]
 
 M_RUNNER = [
@@ -301,6 +323,9 @@ M_RUNNER = [
     ("FF P0-5 백업: mv 실패 중단 끄기", 'if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then', "if false; then"),
     ("FF P0-5 대기 뒤 보조 스크립트 SHA 검사 끄기", '[ "$(sha256sum "$RUNTIME_LIB" | awk \'{print $1}\')" = "$RUNTIME_SHA256" ] || stop 3', "true || stop 3"),
     ("FF P0-5 대기 뒤 공용 PP SHA 검사 끄기", '( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3', "true || stop 3"),
+    # ── FI R2 P1-4 대기 뒤 제출 핀(SHA256SUMS · PSEUDO_SHA256) 검증 손 변이 ──
+    ("FI P1-4 러너: EXPECTED_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then', "if false; then"),
+    ("FI P1-4 러너: EXPECTED_PP_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', "if false; then"),
 ]
 
 M_WATCH = [
@@ -346,12 +371,18 @@ M_WATCH = [
     ("판정: 단계 모두 통과로", 'elif ok_out "$n.out" "$(calc_of "$f")"; then k=$((k+1))', "elif true; then k=$((k+1))"),
     ("판정: 안 돎을 걸림으로", 'if [ ! -s "$n.out" ]; then nol="$nol $n"', 'if false; then nol="$nol $n"'),
     ("판정: ✅ 늘", '$([ "$k" = "$kt" ] && echo " ✅")', '$([ "$k" -ge 0 ] && echo " ✅")'),
-    ("판정: R0 결과 빼기", '$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE \'s/.*RESULT=([^ ]+).*/\\1/p\' r0_gate.txt)")', ""),
+    ("판정: R0 결과 빼기", '$([ -s r0_gate.txt ] && echo " · R0 $(sed -nE \'s/.*RESULT=([^ ]+).*/\\1/p\' r0_gate.txt)") · 값 · 나머지 게이트는', ' · 값 · 나머지 게이트는'),
     # ── FF P0-4 감시 탐침 일관성 손 변이 ──
     ("FF P0-4 감시: 단계 오류/멈춤 검사 끄기", 'elif [ "${kt2:-0}" -eq 0 ] || [ "${kbad:-0}" -gt 0 ] || [ "${badstep:-0}" -gt 0 ]; then', "elif false; then"),
     ("FF P0-4 감시: 끝 줄 ≠ 단계 최대 검사 끄기", 'elif ! awk -v p="$per" -v s="$smax" \'BEGIN { d = p - s; if (d < 0) d = -d; exit !(d <= 0.005001) }\'; then', "elif false; then"),
     ("FF P0-4 감시: 단계 R0_GB 계산식 검사 끄기", 'if (diff > 0.005001) { bads++; next }', "if (0) { bads++; next }"),
     ("FF P0-4 감시: ITER=0·SMI=0 검사 끄기", 'if (v["ERR"] != "" || (v["END"] != "시간끝" && v["END"] != "스스로끝") || it < 1 || smi <= 0 || est <= 0 || r0 <= 0) { bads++; next }', "if (0) { bads++; next }"),
+    # ── FI R2 P1-6 감시 탐침/본계산 손 변이 ──
+    ("FI P1-6 감시 탐침: 기대 STEP 집합 대조 끄기", '      elif [ "$step_mismatch" -ne 0 ]; then', "      elif false; then"),
+    ("FI P1-6 감시 탐침: STEP NGPU ↔ 끝 줄 NGPU 대조 끄기", '      elif [ -z "$fngpu" ] || [ "${ngbad:-0}" -gt 0 ]; then', "      elif false; then"),
+    ("FI P1-6 감시 본계산: STOPPED/done RC≠0/영수증 보류 끄기", '      if [ -n "$hold_why" ]; then', "      if false; then"),
+    ("FI P1-6 감시 본계산: 영수증 OUT_SHA256 대조 끄기", '  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ] && [ "$r_out" = "$cur_out" ]', '  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ]'),
+    ("FI P1-6 감시 본계산: done.txt 없음 보류 끄기", '  elif [ "$alive" = 0 ] && { [ "${VERDICT:-}" = gates ] || [ -s STOPPED.txt ]; }; then', "  elif false; then"),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

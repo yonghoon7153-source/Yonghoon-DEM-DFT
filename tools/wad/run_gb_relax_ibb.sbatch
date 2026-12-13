@@ -109,6 +109,10 @@ if [ -e "$SRC/PSEUDO_SHA256" ]; then
 fi
 cmp -s "$SRC/SHA256SUMS" SHA256SUMS || stop 3 "STOP: 입력 sha256 불일치 — SRC 와 폴더의 SHA256SUMS 가 다르다 (새 입력은 새 폴더로)"
 sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1 || stop 3 "STOP: 입력 sha256 불일치 (폴더의 입력 · manifest · R0.txt 가 봉인과 다르다)"
+if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then
+  [ -n "$EXPECTED_SUMS_SHA256" ] && [ "$(sha256sum SHA256SUMS | awk '{print $1}')" = "$EXPECTED_SUMS_SHA256" ] ||
+    stop 3 "STOP: SHA256SUMS sha256 불일치 — 제출 시 고정한 EXPECTED_SUMS_SHA256 과 다르다 (대기 중 입력/합계표 변경)"
+fi
 STEPS=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sort)
 [ -n "$STEPS" ] || stop 3 "STOP: 봉인에 NN_*.in 이 없다"
 for f in [0-9][0-9]_*.in; do
@@ -150,8 +154,12 @@ type module >/dev/null 2>&1 && module load gnu12/12.2.0 2>/dev/null
 qe_gpu_setup "$PW" || stop 2 "STOP: QE GPU 런타임 (ldd) — 바이너리 링크에서 유도 못 함 · 시작하지 않는다"
 export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo
 [ -s PSEUDO_SHA256 ] || stop 3 "STOP: PSEUDO_SHA256 없음 — 대기 뒤 PP 지문 확인 불가"
-( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
 PP_LIST_SHA=$(sha256sum PSEUDO_SHA256 | awk '{print $1}')
+if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then
+  [ -n "$EXPECTED_PP_SUMS_SHA256" ] && [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] ||
+    stop 3 "STOP: PSEUDO_SHA256 sha256 불일치 — 제출 시 고정한 EXPECTED_PP_SUMS_SHA256 과 다르다 (대기 중 PP 목록 변경)"
+fi
+( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
 { hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
   echo "NGPU=$NGPU (mpirun -np $NGPU · pw.x -nk 1 · 평면파 나눔) · CPU ${SLURM_CPUS_PER_TASK:-?} · R0 $(cut -d' ' -f1-5 r0_gate.txt)$([ "$PROBE" = 1 ] && echo " · 탐침 $PROBE_S 초/단계")"; } > node.txt 2>&1
 touch gpumem.csv
@@ -277,7 +285,8 @@ for f in $STEPS; do
       echo "[$(date '+%F %T')] 덜 끝난 $x → $bk (처음부터)" >> chain.log
     fi
   done
-  ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || {
+  [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
+    ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || {
     rc=3; echo "STOP $n — 단계 시작 전 pseudo sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n (pseudo sha256 불일치)" >> chain.log; break
   }
