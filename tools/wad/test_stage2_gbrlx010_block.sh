@@ -30,6 +30,7 @@ trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || rm -rf "$T"
 printf 'fake P UPF s2\n' > "$T/fakeP"; printf 'fake Cl UPF s2\n' > "$T/fakeCl"
 FP=$(sha256sum < "$T/fakeP" | cut -c1-64); FC=$(sha256sum < "$T/fakeCl" | cut -c1-64)
 REAL_PP_SHA=$(sha256sum < "$REPO/$INP/010_0.25/PSEUDO_SHA256" | cut -c1-64)
+REAL_RUNNER_SHA=$(sha256sum < "$REPO/tools/wad/run_gb_relax_ibb.sbatch" | cut -c1-64)
 EXP_010=$(sha256sum < "$REPO/$INP/010_0.25/SHA256SUMS" | cut -c1-64)
 
 mkorigin() {
@@ -81,7 +82,7 @@ EOF
 [ "\${MOCK_SB_FAIL:-0}" = 1 ] && { echo "sbatch: error: fake failure" >&2; exit 1; }
 printf '%s\n' "\$*" >> "$CUR/mock/sbatch_calls"
 [ "\${MOCK_SB_EMPTY:-0}" = 1 ] && exit 0
-echo 510001
+echo "\${MOCK_SB_OUT:-510001}"
 EOF
   chmod +x "$CUR/bin/"*
 }
@@ -91,7 +92,7 @@ run_block() {
   local b=${1:-$BLOCK}
   ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=tester PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
-      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
+      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SB_OUT="${MOCK_SB_OUT:-}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
       bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
   LAST_RC=$?
   return $LAST_RC
@@ -106,18 +107,24 @@ expect_one() {
   local c=$CUR/mock/sbatch_calls
   [ "$(nsb)" = 1 ] || return 1
   ! grep -qF -- "--export=ALL" "$c" &&
-  grep -qF -- "-J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC=$(W_of)/$INP/010_0.25,REPO=$(W_of),EXPECTED_SUMS_SHA256=$EXP_010,EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
+  ! grep -qF -- "--export=NONE" "$c" &&
+  grep -qF -- "-J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NGPU=3,SRC=$(W_of)/$INP/010_0.25,REPO=$(W_of),EXPECTED_SUMS_SHA256=$EXP_010,EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
   ! grep -qF "PROBE=" "$c"
 }
 
 run_queued_runner() {
-  # 제출된 sbatch 인자에서 --export=NONE,... 를 그대로 추출해 가짜 GPU/MPI 환경에서 실제 run_gb_relax_ibb.sbatch 를 실행
-  local id=$1 exp_csv kv
+  # 제출된 sbatch 인자에서 --export=... 를 그대로 추출해 가짜 GPU/MPI 환경에서 실제 run_gb_relax_ibb.sbatch 를 실행
+  local id=$1 drop_key=${2:-} exp_csv kv
   mkdir -p "$CUR/qbin" "$CUR/qmpi/lib" "$CUR/qmpi/bin"
-  : > "$CUR/qran.txt"
+  : > "$CUR/qran.txt"; rm -f "$CUR/changed_was_read"
   cat > "$CUR/qbin/pw.x" <<EOF
 #!/bin/bash
 echo "ran" >> "$CUR/qran.txt"
+if [ "\$4" = 01_gb_relax.in ] && [ -e "$CUR/change_input" ]; then echo '! midrun changed' >> 02_open_relax.in; fi
+if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
+echo 'convergence has been achieved'
+echo 'bfgs converged'
+echo 'JOB DONE.'
 exit 0
 EOF
   printf '#!/bin/bash\nshift 3\nexec "$@"\n' > "$CUR/qmpi/bin/mpirun"
@@ -130,10 +137,10 @@ EOF
   printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/squeue"
   printf '#!/bin/bash\necho fakenode\n' > "$CUR/qbin/hostname"
   chmod +x "$CUR/qbin/"* "$CUR/qmpi/bin/mpirun"
-  exp_csv=$(sed -nE 's/.*--export=NONE,([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
+  exp_csv=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
   local env_args=(PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" SLURM_JOB_NAME=gbrlx010 SLURM_JOB_ID="$id" SLURM_CPUS_PER_TASK=12 PW="$CUR/qbin/pw.x")
   local IFS=,
-  for kv in $exp_csv; do env_args+=("$kv"); done
+  for kv in $exp_csv; do [ "$drop_key" != "${kv%%=*}" ] && env_args+=("$kv"); done
   env -i "${env_args[@]}" bash "$(W_of)/tools/wad/run_gb_relax_ibb.sbatch" > "$CUR/qrun_$id.log" 2>&1
   return $?
 }
@@ -141,7 +148,7 @@ EOF
 c01() { mk_case c01; run_block "${1:-}"
   chk "c01 양성 (worktree 새로) — 냈다 · rc=0" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbrlx010 510001)" && ! has "⛔"'
   chk "c01 sbatch 1건 정확한 인자 (3장 · CPU 12 · EXPECTED_SUMS/PP · PROBE 없음)" expect_one
-  chk "c01 감시 줄에 JOBID 510001" has "watch_qe_chain_ibb.sh 510001"; }
+  chk "c01 감시 줄에 VERDICT=gates 및 JOBID 510001" eval 'has "VERDICT=gates" && has "watch_qe_chain_ibb.sh 510001"'; }
 c02() { mk_case c02 wt; run_block "${1:-}"
   chk "c02 양성 (기존 깨끗한 worktree) — 냈다 · rc=0" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbrlx010 510001)" && expect_one'; }
 c03() { mk_case c03 wt; echo "# dirty" >> "$(W_of)/$INP/010_0.25/R0.txt"; run_block "${1:-}"
@@ -190,7 +197,18 @@ c13() { mk_case c13
   run_block "${1:-}"
   chk "c13 음성 (FI P1-4 origin PSEUDO_SHA256 + 공용 PP 동시 교체) — ② 정본 PP 목록 핀 멈춤 · 비-0 종료 · sbatch 0" eval 'stopped_at "②" && [ "$(nsb)" = 0 ]'; }
 c14() { mk_case c14; run_block "${1:-}"
-  local qrc1 qrc2
+  local qrc0 qrc1 qrc2 qrc3 qrc4 qrc5
+  # 양성: 제출 블록이 넘긴 두 핀으로 실제 러너 2단계 완주 (rc=0 · 영수증 2개)
+  run_queued_runner 61000; qrc0=$?
+  chk "c14_pos 양성 (제출 핀 전달 + 러너 2단계 완주) — 러너 rc=0 · pw.x 2회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 2 ]'
+  # FL P1-4: 핀 1개 미전달 → 러너 rc=3 · pw.x 0회
+  run_queued_runner 61003 EXPECTED_SUMS_SHA256; qrc3=$?
+  chk "c14c 음성 (FL P1-4 EXPECTED_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc3" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
+  run_queued_runner 61004 EXPECTED_PP_SUMS_SHA256; qrc4=$?
+  chk "c14d 음성 (FL P1-4 EXPECTED_PP_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc4" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
+  # FL P1-4: 실행 중 2단계 입력 변경 → rc=3 · 변경 입력 미열람
+  touch "$CUR/change_input"; run_queued_runner 61005; qrc5=$?; rm -f "$CUR/change_input"
+  chk "c14e 음성 (FL P1-4 실행 중 입력 변경) — 러너 rc=3 · 변경 입력 미실행" eval '[ "$qrc5" = 3 ] && [ "$(wc -l < "$CUR/qran.txt")" = 1 ] && [ ! -e "$CUR/changed_was_read" ]'
   # Slurm 대기 중 입력 + SHA256SUMS 동시 재봉인 → 실제 러너 실행 시 rc=3 · pw.x 0회
   printf '! queue wait tamper\n' >> "$(W_of)/$INP/010_0.25/01_gb_relax.in"
   ( cd "$(W_of)/$INP/010_0.25" && L=$(awk '{print $2}' SHA256SUMS) && sha256sum $L > SHA256SUMS.n && mv SHA256SUMS.n SHA256SUMS )
@@ -203,8 +221,12 @@ c14() { mk_case c14; run_block "${1:-}"
   sed -i "s/^[0-9a-f]\{64\}  P\.pbe-n-rrkjus_psl\.1\.0\.0\.UPF$/$np  P.pbe-n-rrkjus_psl.1.0.0.UPF/" "$(W_of)/$INP/010_0.25/PSEUDO_SHA256"
   run_queued_runner 61002; qrc2=$?
   chk "c14b 음성 (FI P1-4 대기 중 PP+PSEUDO_SHA256 동시 교체) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CUR/home/work/ibb_jobs/gbrlx010_61002/STOPPED.txt"'; }
+c15() { mk_case c15; MOCK_SB_OUT=malformed run_block "${1:-}"
+  chk "c15 음성 (FL P2-8 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 종료 · 진단 안내" eval 'stopped_at "④" && has "sbatch 응답 비정상"'; }
+c16() { mk_case c16; MOCK_SB_OUT="510001;cluster" run_block "${1:-}"
+  chk "c16 양성 (FL P2-8 --parsable 클러스터명 분리 510001;cluster → 510001) — 냈다 · VERDICT=gates · 클러스터명 제거" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbrlx010 510001)" && has "VERDICT=gates" && has "watch_qe_chain_ibb.sh 510001" && ! has "510001;cluster"'; }
 
-CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14"
+CASES="c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11 c12 c13 c14 c15 c16"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=()
@@ -214,11 +236,13 @@ if [ "$MODE" = --mutate ]; then
   mut c11 "grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' \"\$I/010_0.25/R0.txt\" ||" 'true ||'
   mut c13 '&& ( cd "$I/010_0.25" && printf '\''%s\n'\'' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - )' ''
   mut c06 '&& ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" )' ''
-  mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
+  mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "'"$REAL_RUNNER_SHA"'  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
   mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
   mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } &&' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; } &&'
   mut c12 '(제출 안 함)"; false; }' '(제출 안 함)"; true; }'
-  mut c10 '&& [ -n "$J" ]' ''
+  mut c10 '[[ "$J_RAW" =~ $JRE ]]' 'true'
+  mut c15 '[[ "$J_RAW" =~ $JRE ]]' 'true'
+  mut c16 'J=${J_RAW%%;*}' 'J=$J_RAW'
   mut c14 ',EXPECTED_SUMS_SHA256="$EXP_SUMS"' ''
   mut c14 ',EXPECTED_PP_SUMS_SHA256="$EXP_PP"' ''
   red=0; tot=0
@@ -251,9 +275,10 @@ chk "구조: 정본 PSEUDO_SHA256 해시 = 현재 저장소" bash -c '
 chk "구조: 실행기 run_gb_relax_ibb.sbatch 해시 = 현재 저장소" bash -c '
   h=$(sha256sum < "$1/tools/wad/run_gb_relax_ibb.sbatch" | cut -c1-64); grep -qF "$h  tools/wad/run_gb_relax_ibb.sbatch" <<< "$2"' _ "$REPO" "$BLOCK0"
 chk "구조: git --no-pager 사용 (페이저 멈춤 방지)" grep -qF "git --no-pager" <<< "$BLOCK0"
-chk "구조: 명시적 --export=NONE + EXPECTED_SUMS/PP_SHA256 사용" bash -c '
-  grep -qF -- "--export=NONE," <<< "$1" && ! grep -qF -- "--export=ALL" <<< "$1" &&
-  grep -qF -- "EXPECTED_SUMS_SHA256=\"\$EXP_SUMS\"" <<< "$1" && grep -qF -- "EXPECTED_PP_SUMS_SHA256=\"\$EXP_PP\"" <<< "$1"' _ "$BLOCK0"
+chk "구조: Slurm 공식 --export=NGPU=... + EXPECTED_SUMS/PP_SHA256 + VERDICT=gates 사용" bash -c '
+  grep -qF -- "--export=NGPU=" <<< "$1" && ! grep -qF -- "--export=NONE" <<< "$1" && ! grep -qF -- "--export=ALL" <<< "$1" &&
+  grep -qF -- "EXPECTED_SUMS_SHA256=\"\$EXP_SUMS\"" <<< "$1" && grep -qF -- "EXPECTED_PP_SUMS_SHA256=\"\$EXP_PP\"" <<< "$1" &&
+  grep -qF -- "VERDICT=gates" <<< "$1"' _ "$BLOCK0"
 chk "구조: 실패 시 비-0 종료 (false 반환)" grep -qF '; false; }' <<< "$BLOCK0"
 
 for c in $CASES; do want "$c" && "$c"; done

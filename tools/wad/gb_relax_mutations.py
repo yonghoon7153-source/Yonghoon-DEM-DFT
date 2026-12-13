@@ -218,7 +218,7 @@ M_PY = [
     ("FI P0-1 작업실패: done.txt RC≠0 무시", "    if drc != 0:", "    if False:"),
     ("FI P0-1 영수증: OUT_SHA256 불일치 무시", '        if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):', "        if False:"),
     ("FI P0-1 영수증: 구 러너(영수증 전무) 를 통과로 승격", '        out["pass"] = None\n        out["mode"] = "missing_receipt_legacy"', '        out["pass"] = True\n        out["mode"] = "missing_receipt_legacy"'),
-    ("FI P0-1 DEM: read_relax runner_status 검증 끄기", '    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks)', '    gates["runner_status"] = {"pass": True}'),
+    ("FI P0-1 DEM: read_relax runner_status 검증 끄기", '    gates["runner_status"] = _check_runner_status(dirpath, here_tags, legacy_proof=legacy_proof, carried_checks=carried_checks, man=man)', '    gates["runner_status"] = {"pass": True}'),
     ("FI P0-2 응력: NaN/비유한 검사 끄기", "                if math.isfinite(p_val) and all(math.isfinite(x) for row in mat for x in row):", "                if True:"),
     ("FI P0-2 응력: 다른 격자(cell_ok) 거부 끄기", '    if not cell_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": False,'),
     ("FI P0-2 응력: 다른 초기 좌표(sites_ok) 거부 끄기", '    if not sites_ok:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,', '    if False:\n        return dict(base, **{"pass": False, "state": "걸림", "cell_ok": True, "sites_ok": False,'),
@@ -231,6 +231,23 @@ M_PY = [
     ("FI P2-7 재시도: 공용 부모 봉인 지문 검사 끄기", '    if pfp in shared["reruns"]:', "    if False:"),
     ("FI P2-7 stress: OOM 뒤 일반 재발급 차단 끄기", '        if st_prev == "oom" and not after_oom:', "        if False:"),
     ("FI P2-7 stress: 비-OOM 실패 뒤 재발급 차단 끄기", '        if st_prev == "non_oom":', "        if False:"),
+    # ── FL R3 P0-1 · P0-2 · P0-3 · P1-5 · P1-6 · P1-7 · P2-9 손 변이 ──
+    ("FL P0-1 legacy_proof: 단일 부모 행 JobName/State/ExitCode 대조 끄기", '    if r_name != LEGACY_010_JOB_NAME or r_state != "COMPLETED" or r_exit != "0:0":', "    if False:"),
+    ("FL P0-1 legacy_proof: 탐침 전용 chain.log 거부 끄기", '    if any("탐침" in ln for ln in cl_lines):', "    if False:"),
+    ("FL P0-1 legacy_proof: PSEUDO_SHA256 정본 필수 검사 끄기", '    ok_pp, why_pp = _check_pseudo_file(pp_path, exact_canonical=True)', "    ok_pp, why_pp = True, None"),
+    ("FL P0-1 legacy_proof: 승인 010_0.25 SHA256SUMS 핀 끄기", '        if mname == "010_0.25" and _sha_file(os.path.join(dirpath, "SHA256SUMS")) != APPROVED_STAGE2_010_SUMS_SHA256:', "        if False:"),
+    ("FL P0-2 본계산: output_geom(verified_carry) 검증 끄기", '            if ok1 and ok2 and fe_ok and geom_ok and t not in bad_ref:', "            if ok1 and ok2 and fe_ok and t not in bad_ref:"),
+    ("FL P0-2 본계산: R5 에 검증 끝 좌표 대신 raw final_positions 사용", '            fin_op = verified_fin.get(op)', '            fin_op = ro.get("final_positions")'),
+    ("FL P0-2 parse_relax_out: 중복 Begin final coordinates 차단 끄기", '    if t.count("Begin final coordinates") == 1 and t.count("End final coordinates") == 1:', '    if "Begin final coordinates" in t and "End final coordinates" in t:'),
+    ("FL P0-3 stress: 단일 고정 구조 SCF 검사(single_scf_ok) 끄기", '    if not single_scf_ok:', "    if False:"),
+    ("FL P0-3 stress: 표시 입력명(Reading input from) 검사 끄기", '    if not input_tag_ok:', "    if False:"),
+    ("FL P1-5 done.txt: 다중 줄 중복 RC 거부 끄기", '    if len(lines) != 1:', "    if False:"),
+    ("FL P1-5 영수증: 중복 키 거부 끄기", '        if k in d:\n            return {"_error": f"영수증중복키({k})"}', '        if False:\n            return {"_error": f"영수증중복키({k})"}'),
+    ("FL P1-5 PP 지문: 정본 PSEUDO_SHA256 대조 끄기", '    if seen != PSEUDO_SHA256:', "    if False:"),
+    ("FL P1-6 c-scan: 초기 원자 종/좌표(init_sites_ok) 검사 끄기", '        info["init_sites_ok"] and info["final_coords_ok"] and info["ps4_ok"]', '        True and info["final_coords_ok"] and info["ps4_ok"]'),
+    ("FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제", '                for p_ in (a.summary_csv, a.json, jtmp):', "                for p_ in ():"),
+    ("FL P2-9 공용장부: 손상 JSON 읽기를 빈 장부로 삼키기", '        raise ValueError(f"공용 재시도 장부 손상/읽기 실패 ({p}: {e}) — 빈 장부로 대체하지 않고 발급 중단") from e', '        return {"reruns": {}, "stress": {}}'),
+    ("FL P2-9 공용장부: 쓰기 실패(OSError) 무시", '        raise ValueError(f"공용 재시도 장부 쓰기 실패 ({p}: {e}) — 발급 중단") from e', "        return"),
 ]
 
 M_RUNNER = [
@@ -323,9 +340,13 @@ M_RUNNER = [
     ("FF P0-5 백업: mv 실패 중단 끄기", 'if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then', "if false; then"),
     ("FF P0-5 대기 뒤 보조 스크립트 SHA 검사 끄기", '[ "$(sha256sum "$RUNTIME_LIB" | awk \'{print $1}\')" = "$RUNTIME_SHA256" ] || stop 3', "true || stop 3"),
     ("FF P0-5 대기 뒤 공용 PP SHA 검사 끄기", '( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3', "true || stop 3"),
-    # ── FI R2 P1-4 대기 뒤 제출 핀(SHA256SUMS · PSEUDO_SHA256) 검증 손 변이 ──
-    ("FI P1-4 러너: EXPECTED_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then', "if false; then"),
-    ("FI P1-4 러너: EXPECTED_PP_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', "if false; then"),
+    # ── FI R2 P1-4 + FL R3 P1-4 · P1-5 대기 뒤 핀 필수화 · 실행 중 입력 재대조 · 영수증 유일 키 손 변이 ──
+    ("FI P1-4 러너: EXPECTED_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then', "if false; then"),
+    ("FI P1-4 러너: EXPECTED_PP_SUMS_SHA256 대기 뒤 검증 끄기", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', "if false; then"),
+    ("FL P1-4 러너: 비탐침 EXPECTED_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then', 'if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then'),
+    ("FL P1-4 러너: 비탐침 EXPECTED_PP_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)", 'if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then', 'if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then'),
+    ("FL P1-4 러너: 단계 직전 입력/SHA256SUMS 재대조 끄기", '  [ "$(sha256sum "$RR/SHA256SUMS" | awk \'{print $1}\')" = "$SUMS_FILE_SHA" ] &&\n    [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&\n    sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {', "  true || {"),
+    ("FL P1-5 러너: 영수증 6줄 유일 키 검사 끄기", '  [ "$(grep -c \'[^[:space:]]\' "$rp")" = 6 ] || return 1', "  true"),
 ]
 
 M_WATCH = [
@@ -366,7 +387,7 @@ M_WATCH = [
     ("GPU 경고: R0 없음도 비교", '[ -n "$r0lim" ] && awk -v m="$mx"', 'true && awk -v m="$mx"'),
     ("경고: 줄 자르기 빼기", "| head -3 | cutu 110 | sed 's/^/⚠ 경고 /'", "| head -3 | sed 's/^/⚠ 경고 /'"),
     ("경고: bfgs 없음 경고 끄기", "  for n in $nobfgs; do grep -aq", "  for n in; do grep -aq"),
-    ("멈춤 줄 끄기", '[ -s STOPPED.txt ] && echo "⚠ 멈춤', 'false && echo "⚠ 멈춤'),
+    ("멈춤 줄 끄기", '[ -e STOPPED.txt ] && echo "⚠ 멈춤', 'false && echo "⚠ 멈춤'),
     ("판정 gates 끄기", 'elif [ "${VERDICT:-}" = gates ]; then', "elif false; then"),
     ("판정: 단계 모두 통과로", 'elif ok_out "$n.out" "$(calc_of "$f")"; then k=$((k+1))', "elif true; then k=$((k+1))"),
     ("판정: 안 돎을 걸림으로", 'if [ ! -s "$n.out" ]; then nol="$nol $n"', 'if false; then nol="$nol $n"'),
@@ -382,7 +403,13 @@ M_WATCH = [
     ("FI P1-6 감시 탐침: STEP NGPU ↔ 끝 줄 NGPU 대조 끄기", '      elif [ -z "$fngpu" ] || [ "${ngbad:-0}" -gt 0 ]; then', "      elif false; then"),
     ("FI P1-6 감시 본계산: STOPPED/done RC≠0/영수증 보류 끄기", '      if [ -n "$hold_why" ]; then', "      if false; then"),
     ("FI P1-6 감시 본계산: 영수증 OUT_SHA256 대조 끄기", '  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ] && [ "$r_out" = "$cur_out" ]', '  [ "$r_st" = "$n" ] && [ "$r_rc" = "0" ] && [ "$r_in" = "$cur_in" ]'),
-    ("FI P1-6 감시 본계산: done.txt 없음 보류 끄기", '  elif [ "$alive" = 0 ] && { [ "${VERDICT:-}" = gates ] || [ -s STOPPED.txt ]; }; then', "  elif false; then"),
+    ("FI P1-6 감시 본계산: done.txt 없음 보류 끄기", '  elif [ "$alive" = 0 ] && { [ "${VERDICT:-}" = gates ] || [ -e STOPPED.txt ]; }; then', "  elif false; then"),
+    # ── FL R3 P2-8 감시 6키 영수증 · SHA256SUMS 기대 입력 · 빈 STOPPED · 중복 RC · 자동 gates 손 변이 ──
+    ("FL P2-8 감시: 영수증 PP_SHA256 64hex 검사 끄기", "  printf '%s' \"$r_pp\" | grep -qxE '[0-9a-f]{64}' || return 1", "  true"),
+    ("FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기", '      if [ -s SHA256SUMS ]; then\n        step_files=', '      if false; then\n        step_files='),
+    ("FL P2-8 감시: 빈 STOPPED.txt (-e) 보류 끄기 (-s 로 후퇴)", '      [ -e STOPPED.txt ] && hold_why=', '      [ -s STOPPED.txt ] && hold_why='),
+    ("FL P2-8 감시: done.txt 중복 RC 차단 끄기", '      if [ "$(grep -c \'[^[:space:]]\' done.txt)" = 1 ] && [ "$(grep -oE \'(^|[[:space:]])RC=[0-9]+\' done.txt | wc -l)" = 1 ]; then', "      if true; then"),
+    ("FL P2-8 감시: r0_gate.txt 자동 VERDICT=gates 끄기", '  [ -z "$VERDICT" ] && [ -z "${E_REF:-}" ] && [ -s r0_gate.txt ] && VERDICT=gates', "  :"),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

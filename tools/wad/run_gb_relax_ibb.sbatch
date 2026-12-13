@@ -10,11 +10,11 @@
 # run_gb_relax_ibb.sbatch — 입계 2 단계 이완 사슬 (gb_rigid_separation.py prepare --relax 가 만든 NN_<tag>.in : 01 입계 → 02 열림 · 덧붙인 강체 scf 점) · ibb RTX 3090.
 #   1 단계 실행기 run_gb_sep_ibb.sbatch 의 형제 (그 파일은 봉인 · 고치지 않는다). 카드 db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json
 #   '⏩_개정_3' (R0–R5 = θ 카드 §5 'DFT_쪽_게이트') · 결정 D-2026-12-08-dem-req03-gb-sep-amend3-stage2.
-#   sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=NONE,NGPU=<N>,SRC=<입력 폴더>,REPO=<저장소 worktree> tools/wad/run_gb_relax_ibb.sbatch
-#   이어 돌리기: --export=NONE,…,RUN_DIR=<옛 계산 폴더> (새 잡 이름 폴더는 옛 폴더를 가리킨다)
+#   sbatch -J gbrlx010 --gres=gpu:rtx3090:<N> -c <장마다 4–8 × N> --export=NGPU=<N>,SRC=<입력 폴더>,REPO=<저장소 worktree>,EXPECTED_SUMS_SHA256=<sha>,EXPECTED_PP_SUMS_SHA256=<sha> tools/wad/run_gb_relax_ibb.sbatch
+#   이어 돌리기: --export=NGPU=<N>,…,RUN_DIR=<옛 계산 폴더> (새 잡 이름 폴더는 옛 폴더를 가리킨다)
 #   계산 폴더 = ~/work/ibb_jobs/<잡이름>_<JOBID> (watch_qe_chain_ibb.sh 가 이 이름으로 찾는다) ·
 #     done.txt · STOPPED.txt · chain.log ('시작 <tag> (gpumem 줄 N)' = read 가 상태마다 GPU 메모리를 가르는 표) · gpumem.csv · node.txt · r0_gate.txt · running.txt
-#   탐침 (PROBE=1 · θ 개정 1 B 의 R0 식 · D-2026-12-09-dem-req03-gb-theta-uma-amend1): --export=NONE,NGPU=<N>,SRC=…,REPO=…,PROBE=1[,PROBE_S=360]
+#   탐침 (PROBE=1 · θ 개정 1 B 의 R0 식 · D-2026-12-09-dem-req03-gb-theta-uma-amend1): --export=NGPU=<N>,SRC=…,REPO=…,PROBE=1[,PROBE_S=360]
 #     R0 문턱 대신 단계마다 PROBE_S 초 (기본 360 · 1–360 · 카드 상한) 만 돌리고 끊는다 (timeout TERM → PROBE_KILL_S 초 (기본 30 · 1–120) 뒤 KILL ·
 #     그래도 남은 pw.x 는 이 폴더를 cwd 로 쓰는 PID 로만 끝낸다 · 이름으로 안 잡는다) · GPU 표본 2 초 · 단계 사이 PROBE_REST_S 초 (기본 5 · 0–60) 쉼 (메모리가 풀릴 틈)
 #     r0_probe.txt = 단계마다 'STEP=<tag> NGPU EST_GB TOTAL_GB SMI_MAX_MIB ITER R0_GB LIMIT_GB RESULT (통과|넘음|멈춤|못읽음) END (시간끝|스스로끝|rc=N) WALL_S [ERR=있음] SYM=<줄>'
@@ -109,9 +109,10 @@ if [ -e "$SRC/PSEUDO_SHA256" ]; then
 fi
 cmp -s "$SRC/SHA256SUMS" SHA256SUMS || stop 3 "STOP: 입력 sha256 불일치 — SRC 와 폴더의 SHA256SUMS 가 다르다 (새 입력은 새 폴더로)"
 sha256sum -c --quiet SHA256SUMS >/dev/null 2>&1 || stop 3 "STOP: 입력 sha256 불일치 (폴더의 입력 · manifest · R0.txt 가 봉인과 다르다)"
-if [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then
-  [ -n "$EXPECTED_SUMS_SHA256" ] && [ "$(sha256sum SHA256SUMS | awk '{print $1}')" = "$EXPECTED_SUMS_SHA256" ] ||
-    stop 3 "STOP: SHA256SUMS sha256 불일치 — 제출 시 고정한 EXPECTED_SUMS_SHA256 과 다르다 (대기 중 입력/합계표 변경)"
+SUMS_FILE_SHA=$(sha256sum SHA256SUMS | awk '{print $1}')
+if [ "$PROBE" != 1 ] || [ "${EXPECTED_SUMS_SHA256+x}" = x ]; then
+  [ -n "${EXPECTED_SUMS_SHA256:-}" ] && [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] ||
+    stop 3 "STOP: SHA256SUMS sha256 누락/불일치 — 제출 시 고정한 EXPECTED_SUMS_SHA256 필수 (대기 중 입력/합계표 변경 또는 핀 미전달)"
 fi
 STEPS=$(awk '{print $2}' SHA256SUMS | grep -E '^[0-9][0-9]_.+\.in$' | sort)
 [ -n "$STEPS" ] || stop 3 "STOP: 봉인에 NN_*.in 이 없다"
@@ -155,9 +156,9 @@ qe_gpu_setup "$PW" || stop 2 "STOP: QE GPU 런타임 (ldd) — 바이너리 링�
 export OMP_NUM_THREADS=1 ESPRESSO_PSEUDO=$HOME/work/pseudo
 [ -s PSEUDO_SHA256 ] || stop 3 "STOP: PSEUDO_SHA256 없음 — 대기 뒤 PP 지문 확인 불가"
 PP_LIST_SHA=$(sha256sum PSEUDO_SHA256 | awk '{print $1}')
-if [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then
-  [ -n "$EXPECTED_PP_SUMS_SHA256" ] && [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] ||
-    stop 3 "STOP: PSEUDO_SHA256 sha256 불일치 — 제출 시 고정한 EXPECTED_PP_SUMS_SHA256 과 다르다 (대기 중 PP 목록 변경)"
+if [ "$PROBE" != 1 ] || [ "${EXPECTED_PP_SUMS_SHA256+x}" = x ]; then
+  [ -n "${EXPECTED_PP_SUMS_SHA256:-}" ] && [ "$PP_LIST_SHA" = "$EXPECTED_PP_SUMS_SHA256" ] ||
+    stop 3 "STOP: PSEUDO_SHA256 sha256 누락/불일치 — 제출 시 고정한 EXPECTED_PP_SUMS_SHA256 필수 (대기 중 PP 목록 변경 또는 핀 미전달)"
 fi
 ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || stop 3 "STOP: pseudo sha256 불일치 ($ESPRESSO_PSEUDO · 대기 중 공용 PP 변경 또는 누락)"
 { hostname; nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
@@ -238,9 +239,13 @@ EOF
   exit $rc
 fi
 
-step_receipt_ok() {  # $1 = 단계 이름 · $2 = 입력 파일 — rc=0 및 입력·PP·출력·런타임 SHA-256 영수증 대조
-  local n=$1 f=$2 rp="$1.receipt" r_st r_rc r_in r_pp r_out r_rt cur_in cur_out
+step_receipt_ok() {  # $1 = 단계 이름 · $2 = 입력 파일 — rc=0 및 입력·PP·출력·런타임 SHA-256 6키 유일 영수증 대조
+  local n=$1 f=$2 rp="$1.receipt" r_st r_rc r_in r_pp r_out r_rt cur_in cur_out k
   [ -s "$rp" ] || return 1
+  [ "$(grep -c '[^[:space:]]' "$rp")" = 6 ] || return 1
+  for k in STEP RC IN_SHA256 PP_SHA256 OUT_SHA256 RUNTIME_SHA256; do
+    [ "$(grep -c "^$k=" "$rp")" = 1 ] || return 1
+  done
   r_st=$(sed -n 's/^STEP=//p' "$rp" | head -1)
   r_rc=$(sed -n 's/^RC=//p' "$rp" | head -1)
   r_in=$(sed -n 's/^IN_SHA256=//p' "$rp" | head -1)
@@ -285,6 +290,12 @@ for f in $STEPS; do
       echo "[$(date '+%F %T')] 덜 끝난 $x → $bk (처음부터)" >> chain.log
     fi
   done
+  [ "$(sha256sum "$RR/SHA256SUMS" | awk '{print $1}')" = "$SUMS_FILE_SHA" ] &&
+    [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&
+    sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {
+    rc=3; echo "STOP $n — 단계 시작 전 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (입력 sha256 불일치)" >> chain.log; break
+  }
   [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
     ( cd "$ESPRESSO_PSEUDO" && sha256sum -c --quiet "$RR/PSEUDO_SHA256" ) >/dev/null 2>&1 || {
     rc=3; echo "STOP $n — 단계 시작 전 pseudo sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
@@ -297,6 +308,11 @@ for f in $STEPS; do
     echo "STOP $n rc=$rc ($(why_bad "$n.out" "$c") — 카드 R1 · 뒤 단계는 안 돌린다)" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n rc=$rc" >> chain.log; break
   fi
+  [ "$(sha256sum "$RR/SHA256SUMS" | awk '{print $1}')" = "$SUMS_FILE_SHA" ] &&
+    sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {
+    rc=3; echo "STOP $n — 단계 종료 뒤 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 멈춤 $n (종료 뒤 입력 sha256 불일치)" >> chain.log; break
+  }
   write_step_receipt "$n" "$f" || {
     rc=2; echo "STOP $n — 성공 영수증 기록 실패" > STOPPED.txt
     echo "[$(date '+%F %T')] 멈춤 $n (영수증 기록 실패)" >> chain.log; break

@@ -473,13 +473,13 @@ EXP_SUMS=efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a; EXP_P
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' "$I/010_0.25/R0.txt" || { echo "⛔ 010_0.25 R0.txt 에 NGPU=3 16.94 줄이 없다"; false; }; } \
  && ( cd "$I/010_0.25" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "dfb2a75d3e2eb8f649976a82774a54440c09cbdb19593ba5d93b790feb20bf96  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 첫 잡 제출 — gbrlx010 (010_0.25 · RTX 3090 3장 · CPU 12 · 01_gb_relax → 02_open_relax · PROBE=0 · 6일 한도)" \
- && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/010_0.25",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
- && [ -n "$J" ] && echo "  JOBID gbrlx010 $J" \
- && echo "✅ 냈다 (gbrlx010 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010 --gres=gpu:rtx3090:3 -c 12 --export=NGPU=3,SRC="$I/010_0.25",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J=${J_RAW%%;*} && { JRE='^[0-9]+(;[A-Za-z0-9_.-]+)?$'; [[ "$J_RAW" =~ $JRE ]] || { echo "⛔ sbatch 응답 비정상 ($J_RAW) — squeue 로 실제 접수 여부 확인 뒤 재제출"; false; }; } && echo "  JOBID gbrlx010 $J" \
+ && echo "✅ 냈다 (gbrlx010 $J) — 감시: watch -n 30 'VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
 ```
 
@@ -502,13 +502,13 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.62 ' "$I/111_0.45/R0.txt" || { echo "⛔ 111_0.45 R0.txt 에 NGPU=3 16.62 줄이 없다"; false; }; } \
  && ( cd "$I/111_0.45" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/111_0.45/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.62 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "dfb2a75d3e2eb8f649976a82774a54440c09cbdb19593ba5d93b790feb20bf96  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.62 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 둘째 잡 제출 — gbrlx111 (111_0.45 · RTX 3090 3장 · CPU 12 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
- && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx111 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC="$I/111_0.45",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
- && [ -n "$J" ] && echo "  JOBID gbrlx111 $J" \
- && echo "✅ 냈다 (gbrlx111 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx111 --gres=gpu:rtx3090:3 -c 12 --export=NGPU=3,SRC="$I/111_0.45",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J=${J_RAW%%;*} && { JRE='^[0-9]+(;[A-Za-z0-9_.-]+)?$'; [[ "$J_RAW" =~ $JRE ]] || { echo "⛔ sbatch 응답 비정상 ($J_RAW) — squeue 로 실제 접수 여부 확인 뒤 재제출"; false; }; } && echo "  JOBID gbrlx111 $J" \
+ && echo "✅ 냈다 (gbrlx111 $J) — 감시: watch -n 30 'VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
 ```
 
@@ -531,12 +531,12 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && { grep -qE '^NGPU=4 PER_CARD_GB=19\.76 ' "$I/110_0.47/R0.txt" || { echo "⛔ 110_0.47 R0.txt 에 NGPU=4 19.76 줄이 없다"; false; }; } \
  && ( cd "$I/110_0.47" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/110_0.47/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (19.76 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "dfb2a75d3e2eb8f649976a82774a54440c09cbdb19593ba5d93b790feb20bf96  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (19.76 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 셋째 잡 제출 — gbrlx110 (110_0.47 · RTX 3090 4장 · CPU 16 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
- && J=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx110 --gres=gpu:rtx3090:4 -c 16 --export=NONE,NGPU=4,SRC="$I/110_0.47",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
- && [ -n "$J" ] && echo "  JOBID gbrlx110 $J" \
- && echo "✅ 냈다 (gbrlx110 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx110 --gres=gpu:rtx3090:4 -c 16 --export=NGPU=4,SRC="$I/110_0.47",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J=${J_RAW%%;*} && { JRE='^[0-9]+(;[A-Za-z0-9_.-]+)?$'; [[ "$J_RAW" =~ $JRE ]] || { echo "⛔ sbatch 응답 비정상 ($J_RAW) — squeue 로 실제 접수 여부 확인 뒤 재제출"; false; }; } && echo "  JOBID gbrlx110 $J" \
+ && echo "✅ 냈다 (gbrlx110 $J) — 감시: watch -n 30 'VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || { echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; false; }
 ```

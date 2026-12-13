@@ -312,6 +312,35 @@ chk "12m FJ V3b 호환 SHA256SUMS 안 PSEUDO_SHA256 포함 + 핀 일치 → rc=0
 printf 'tampered pp list\n' >> "$T/src/PSEUDO_SHA256"
 : > "$T/ran.txt"; rc=$(run 1227 EXPECTED_SUMS_SHA256="$exp_s")
 chk "12m2 FJ V3b 호환 SHA256SUMS 안 PSEUDO_SHA256 변조 → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ]'
+# 12n–12s FL P1-4 + P1-5: 비탐침 핀 미전달(unset) 차단 · 탐침 호환 · 실행 중 입력 변조 차단 · 영수증 중복 RC 차단
+mkfake
+rc=$(cd "$T" && env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" SLURM_JOB_NAME=gbrlx SLURM_JOB_ID=1228 SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" EXPECTED_PP_SUMS_SHA256="$MK_PP_SHA" bash "$RUNNER" > "$T/log_1228.txt" 2>&1; echo $?)
+chk "12n FL P1-4 음성 비탐침 EXPECTED_SUMS_SHA256 미전달(unset) → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_SUMS_SHA256" "$(J 1228)/STOPPED.txt"'
+mkfake
+rc=$(cd "$T" && env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" SLURM_JOB_NAME=gbrlx SLURM_JOB_ID=1229 SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" EXPECTED_SUMS_SHA256="$MK_SUMS_SHA" bash "$RUNNER" > "$T/log_1229.txt" 2>&1; echo $?)
+chk "12o FL P1-4 음성 비탐침 EXPECTED_PP_SUMS_SHA256 미전달(unset) → rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$(J 1229)/STOPPED.txt"'
+mkfake
+rc=$(cd "$T" && env -i PATH="$T/bin:/usr/bin:/bin" HOME="$T/home" SLURM_JOB_NAME=gbrlx SLURM_JOB_ID=1230 SRC="$T/src" REPO="$T/repo" PW="$T/bin/pw.x" PROBE=1 PROBE_S=30 PROBE_REST_S=0 MODE_01_gb_relax=probe MODE_02_open_relax=probe bash "$RUNNER" > "$T/log_1230.txt" 2>&1; echo $?)
+chk "12p FL P1-4 양성 PROBE=1 은 핀 미전달(unset) 허용 → rc=0" '[ "$rc" = 0 ] && [ -s "$(J 1230)/r0_probe.txt" ]'
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_NEXT:-0}" = 1 ]; then echo "! midrun tamper" >> 02_open_relax.in; fi; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_RESEAL:-0}" = 1 ]; then echo "! midrun reseal" >> 02_open_relax.in; sha256sum 0*.in manifest.json R0.txt > SHA256SUMS; fi;|' "$T/bin/pw.x"
+rc=$(run 1231 TAMPER_NEXT=1)
+chk "12q FL P1-4 음성 실행 중 다음 단계 입력 변조 → 단계 직전 rc=3 차단 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && grep -q "입력/SHA256SUMS sha256 불일치" "$(J 1231)/STOPPED.txt"'
+mkfake
+sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_RESEAL:-0}" = 1 ]; then echo "! midrun reseal" >> 02_open_relax.in; sha256sum 0*.in manifest.json R0.txt > SHA256SUMS; fi;|' "$T/bin/pw.x"
+rc=$(run 1232 TAMPER_RESEAL=1)
+chk "12r FL P1-4 음성 실행 중 다음 입력+SHA256SUMS 동시 재봉인 → rc=3 차단 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && grep -q "입력/SHA256SUMS sha256 불일치" "$(J 1232)/STOPPED.txt"'
+mkfake; rc=$(run 1233 MODE_02_open_relax=nodone); OLD=$(J 1233); printf 'RC=7\n' >> "$OLD/01_gb_relax.receipt"
+KEEP_HOME=1 mkfake; rc=$(run 1234 RUN_DIR="$OLD")
+chk "12s FL P1-5 음성 영수증 중복 RC=7 추가 뒤 재개 → rc=4 거부 · pw.x 0회" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ]'
+mkfake; rc=$(run 1235 MODE_02_open_relax=nodone); OLD=$(J 1235); printf 'EXTRA=1\n' >> "$OLD/01_gb_relax.receipt"
+KEEP_HOME=1 mkfake; rc=$(run 1236 RUN_DIR="$OLD")
+chk "12t FL P1-5 음성 영수증 불필요 7번째 줄(EXTRA=1) 추가 뒤 재개 → rc=4 거부 · pw.x 0회" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ]'
+mkfake
+printf '#!/bin/bash\n/bin/rm "$@"\nif [ "$1" = -rf ] && [ "$2" = "./tmp_01_gb_relax" ]; then echo "! between-steps tamper" >> 02_open_relax.in; fi\n' > "$T/bin/rm"
+chmod +x "$T/bin/rm"
+rc=$(run 1237)
+chk "12u FL P1-4 음성 단계1 영수증 완료 뒤 단계2 직전 입력 변조 → 단계2 직전 rc=3 차단 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && [ -s "$(J 1237)/01_gb_relax.receipt" ] && grep -q "단계 시작 전 입력/SHA256SUMS" "$(J 1237)/STOPPED.txt"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)

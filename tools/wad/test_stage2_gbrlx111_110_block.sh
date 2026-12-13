@@ -29,6 +29,7 @@ trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || rm -rf "$T"
 printf 'fake P UPF s2b\n' > "$T/fakeP"; printf 'fake Cl UPF s2b\n' > "$T/fakeCl"
 FP=$(sha256sum < "$T/fakeP" | cut -c1-64); FC=$(sha256sum < "$T/fakeCl" | cut -c1-64)
 REAL_PP_SHA=$(sha256sum < "$REPO/$INP/111_0.45/PSEUDO_SHA256" | cut -c1-64)
+REAL_RUNNER_SHA=$(sha256sum < "$REPO/tools/wad/run_gb_relax_ibb.sbatch" | cut -c1-64)
 EXP_111=$(sha256sum < "$REPO/$INP/111_0.45/SHA256SUMS" | cut -c1-64)
 EXP_110=$(sha256sum < "$REPO/$INP/110_0.47/SHA256SUMS" | cut -c1-64)
 
@@ -82,6 +83,7 @@ EOF
 [ "\${MOCK_SB_FAIL:-0}" = 1 ] && { echo "sbatch: error: fake failure" >&2; exit 1; }
 printf '%s\n' "\$*" >> "$CUR/mock/sbatch_calls"
 [ "\${MOCK_SB_EMPTY:-0}" = 1 ] && exit 0
+[ -n "\${MOCK_SB_OUT:-}" ] && { echo "\$MOCK_SB_OUT"; exit 0; }
 echo 520001
 EOF
   chmod +x "$CUR/bin/"*
@@ -92,7 +94,7 @@ run_block() {
   local b=$1
   ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=tester PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
-      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
+      MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SB_OUT="${MOCK_SB_OUT:-}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
       bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
   LAST_RC=$?
   return $LAST_RC
@@ -122,7 +124,7 @@ EOF
   printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/squeue"
   printf '#!/bin/bash\necho fakenode\n' > "$CUR/qbin/hostname"
   chmod +x "$CUR/qbin/"* "$CUR/qmpi/bin/mpirun"
-  exp_csv=$(sed -nE 's/.*--export=NONE,([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
+  exp_csv=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
   local env_args=(PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" SLURM_JOB_NAME="$job" SLURM_JOB_ID="$id" SLURM_CPUS_PER_TASK="$cpus" PW="$CUR/qbin/pw.x")
   local IFS=,
   for kv in $exp_csv; do env_args+=("$kv"); done
@@ -134,9 +136,10 @@ run_target_case() {
   local tid=$1 job=$2 face=$3 ngpu=$4 cpus=$5 r0v=$6 exp_s=$7 b=$8 cid=$9
   case "$cid" in
     c01) mk_case "${tid}_c01"; local c=$CUR/mock/sbatch_calls; run_block "$b"
-      chk "$tid c01 양성 (새 worktree) — 냈다 · 정확한 sbatch 인자 ($ngpu장 · CPU $cpus · EXPECTED_SUMS/PP)" eval '
-        [ "$LAST_RC" = 0 ] && has "✅ 냈다 ('"$job"' 520001)" && ! has "⛔" && [ "$(nsb)" = 1 ] &&
-        grep -qF -- "-J '"$job"' --gres=gpu:rtx3090:'"$ngpu"' -c '"$cpus"' --export=NONE,NGPU='"$ngpu"',SRC=$(W_of)/$INP/'"$face"',REPO=$(W_of),EXPECTED_SUMS_SHA256='"$exp_s"',EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
+      chk "$tid c01 양성 (새 worktree) — 냈다 · 정확한 sbatch 인자 ($ngpu장 · CPU $cpus · EXPECTED_SUMS/PP · VERDICT=gates)" eval '
+        [ "$LAST_RC" = 0 ] && has "✅ 냈다 ('"$job"' 520001)" && has "VERDICT=gates" && ! has "⛔" && [ "$(nsb)" = 1 ] &&
+        ! grep -qF -- "--export=NONE" "$c" && ! grep -qF -- "--export=ALL" "$c" &&
+        grep -qF -- "-J '"$job"' --gres=gpu:rtx3090:'"$ngpu"' -c '"$cpus"' --export=NGPU='"$ngpu"',SRC=$(W_of)/$INP/'"$face"',REPO=$(W_of),EXPECTED_SUMS_SHA256='"$exp_s"',EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" "$c" &&
         ! grep -qF "PROBE=" "$c"' ;;
     c03) mk_case "${tid}_c03" wt; echo "# dirty" >> "$(W_of)/$INP/$face/R0.txt"; run_block "$b"
       chk "$tid c03 음성 (worktree 더러움) — ① 멈춤 · 비-0 종료 · sbatch 0" eval 'stopped_at "①" && [ "$(nsb)" = 0 ]' ;;
@@ -175,8 +178,40 @@ run_target_case() {
       git -C "$S" -c user.name=t -c user.email=t@t commit -qam "pp swap" && git -C "$S" push -q origin "$BR"
       run_block "$b"
       chk "$tid c13 음성 (origin PSEUDO_SHA256 + PP 동시 교체) — ② 정본 PP 핀 멈춤 · 비-0 종료 · sbatch 0" eval 'stopped_at "②" && [ "$(nsb)" = 0 ]' ;;
+    c10) mk_case "${tid}_c10"; MOCK_SB_EMPTY=1 run_block "$b"
+      chk "$tid c10 음성 (빈 sbatch JOBID) — ④ 멈춤 · 비-0 종료" eval 'stopped_at "④"' ;;
     c14) mk_case "${tid}_c14"; run_block "$b"
-      local qrc1 qrc2
+      local qrc0 qrc1 qrc2 qrc3 qrc4 qrc5 exp_all
+      exp_all=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
+      # c14_pos 양성: 제출 핀 전달 + 실제 러너 4단계 완주 (pw.x 모의 수렴)
+      run_queued_runner 62000 "$job" "$ngpu" "$cpus" >/dev/null 2>&1 || true
+      cat > "$CUR/qbin/pw.x" <<EOF
+#!/bin/bash
+echo "ran" >> "$CUR/qran.txt"
+if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/change_input" ]; then echo '! midrun changed' >> 03_gb_relax.in; fi
+if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
+echo 'convergence has been achieved'
+echo 'bfgs converged'
+echo 'JOB DONE.'
+exit 0
+EOF
+      chmod +x "$CUR/qbin/pw.x"
+      _run_env_drop() {
+        local jid=$1 drop=$2 kv
+        local ea=(PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" SLURM_JOB_NAME="$job" SLURM_JOB_ID="$jid" SLURM_CPUS_PER_TASK="$cpus" PW="$CUR/qbin/pw.x")
+        : > "$CUR/qran.txt"; rm -f "$CUR/changed_was_read"
+        local IFS=,
+        for kv in $exp_all; do [ "$drop" != "${kv%%=*}" ] && ea+=("$kv"); done
+        env -i "${ea[@]}" bash "$(W_of)/tools/wad/run_gb_relax_ibb.sbatch" > "$CUR/qrun_$jid.log" 2>&1
+      }
+      _run_env_drop 62009 ""; qrc0=$?
+      chk "$tid c14_pos 양성 (제출 핀 전달 + 러너 4단계 완주) — 러너 rc=0 · pw.x 4회" eval '[ "$qrc0" = 0 ] && [ "$(wc -l < "$CUR/qran.txt")" = 4 ]'
+      _run_env_drop 62003 EXPECTED_SUMS_SHA256; qrc3=$?
+      chk "$tid c14c 음성 (FL P1-4 EXPECTED_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc3" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
+      _run_env_drop 62004 EXPECTED_PP_SUMS_SHA256; qrc4=$?
+      chk "$tid c14d 음성 (FL P1-4 EXPECTED_PP_SUMS_SHA256 누락) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc4" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
+      touch "$CUR/change_input"; _run_env_drop 62005 ""; qrc5=$?; rm -f "$CUR/change_input"
+      chk "$tid c14e 음성 (FL P1-4 실행 중 3단계 입력 변경) — 러너 rc=3 · 변경 입력 미실행" eval '[ "$qrc5" = 3 ] && [ "$(wc -l < "$CUR/qran.txt")" = 1 ] && [ ! -e "$CUR/changed_was_read" ]'
       printf '! queue wait tamper\n' >> "$(W_of)/$INP/$face/03_gb_relax.in"
       ( cd "$(W_of)/$INP/$face" && L=$(awk '{print $2}' SHA256SUMS) && sha256sum $L > SHA256SUMS.n && mv SHA256SUMS.n SHA256SUMS )
       run_queued_runner 62001 "$job" "$ngpu" "$cpus"; qrc1=$?
@@ -187,6 +222,10 @@ run_target_case() {
       sed -i "s/^[0-9a-f]\{64\}  P\.pbe-n-rrkjus_psl\.1\.0\.0\.UPF$/$np  P.pbe-n-rrkjus_psl.1.0.0.UPF/" "$(W_of)/$INP/$face/PSEUDO_SHA256"
       run_queued_runner 62002 "$job" "$ngpu" "$cpus"; qrc2=$?
       chk "$tid c14b 음성 (대기 중 PP+PSEUDO_SHA256 동시 교체) — 러너 rc=3 · pw.x 0회" eval '[ "$qrc2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CUR/home/work/ibb_jobs/'"$job"'_62002/STOPPED.txt"' ;;
+    c15) mk_case "${tid}_c15"; MOCK_SB_OUT=malformed run_block "$b"
+      chk "$tid c15 음성 (FL P2-8 비숫자 sbatch 응답 malformed) — ④ 멈춤 · 비-0 종료" eval 'stopped_at "④" && has "sbatch 응답 비정상"' ;;
+    c16) mk_case "${tid}_c16"; MOCK_SB_OUT="520001;cluster" run_block "$b"
+      chk "$tid c16 양성 (FL P2-8 --parsable 클러스터명 분리 520001;cluster → 520001) — 냈다 · VERDICT=gates · 클러스터명 제거" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 ('"$job"' 520001)" && has "VERDICT=gates" && has "watch_qe_chain_ibb.sh 520001" && ! has "520001;cluster"' ;;
   esac
 }
 
@@ -201,10 +240,13 @@ if [ "$MODE" = --mutate ]; then
     mut c11 "grep -qE '^NGPU=$ngpu PER_CARD_GB=$r0re ' \"\$I/$face/R0.txt\" ||" 'true ||'
     mut c13 '&& ( cd "$I/'"$face"'" && printf '\''%s\n'\'' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - )' ''
     mut c06 '&& ( cd "$P" && sha256sum -c --quiet "$I/'"$face"'/PSEUDO_SHA256" )' ''
-    mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "6d2a1ab883493ab21a4bb43ebde80a5f2022909d444b8bc699f14802792e303b  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
+    mut c07 '&& ( cd "$W" && printf '\''%s\n'\'' "'"$REAL_RUNNER_SHA"'  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - )' ''
     mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|111|110)'\'' ||' 'true ||'
     mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } &&' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; } &&'
     mut c12 '(제출 안 함)"; false; }' '(제출 안 함)"; true; }'
+    mut c10 '[[ "$J_RAW" =~ $JRE ]]' 'true'
+    mut c15 '[[ "$J_RAW" =~ $JRE ]]' 'true'
+    mut c16 'J=${J_RAW%%;*}' 'J=$J_RAW'
     mut c14 ',EXPECTED_SUMS_SHA256="$EXP_SUMS"' ''
     mut c14 ',EXPECTED_PP_SUMS_SHA256="$EXP_PP"' ''
     local i tgt old new MB b0 ok0 F0
@@ -237,17 +279,18 @@ for pair in "111:$B111_0" "110:$B110_0"; do
     done
     pp=$(sha256sum < "$1/111_0.45/PSEUDO_SHA256" | cut -c1-64); grep -qF "EXP_PP=$pp" <<< "$3" || exit 1
     rs=$(sha256sum < "$2/tools/wad/run_gb_relax_ibb.sbatch" | cut -c1-64); grep -qF "$rs  tools/wad/run_gb_relax_ibb.sbatch" <<< "$3"' _ "$REPO/$INP" "$REPO" "$B0"
-  chk "구조($lbl): --export=NONE + EXPECTED_SUMS/PP + 비-0 종료" bash -c '
-    grep -qF -- "--export=NONE," <<< "$1" && ! grep -qF -- "--export=ALL" <<< "$1" &&
+  chk "구조($lbl): Slurm 공식 --export=NGPU=... + EXPECTED_SUMS/PP + VERDICT=gates + 비-0 종료" bash -c '
+    grep -qF -- "--export=NGPU=" <<< "$1" && ! grep -qF -- "--export=NONE" <<< "$1" && ! grep -qF -- "--export=ALL" <<< "$1" &&
     grep -qF -- "EXPECTED_SUMS_SHA256=\"\$EXP_SUMS\"" <<< "$1" && grep -qF -- "EXPECTED_PP_SUMS_SHA256=\"\$EXP_PP\"" <<< "$1" &&
+    grep -qF -- "VERDICT=gates" <<< "$1" &&
     grep -qF "; false; }" <<< "$1"' _ "$B0"
 done
 chk "구조(111): 3장 · CPU 12 · 111_0.45 · EXP_SUMS=42f4aa1e..." bash -c '
-  grep -qF "EXP_SUMS=$1;" <<< "$2" && grep -qF -- "-J gbrlx111 --gres=gpu:rtx3090:3 -c 12 --export=NONE,NGPU=3,SRC=\"\$I/111_0.45\"" <<< "$2"' _ "$EXP_111" "$B111_0"
+  grep -qF "EXP_SUMS=$1;" <<< "$2" && grep -qF -- "-J gbrlx111 --gres=gpu:rtx3090:3 -c 12 --export=NGPU=3,SRC=\"\$I/111_0.45\"" <<< "$2"' _ "$EXP_111" "$B111_0"
 chk "구조(110): 4장 · CPU 16 · 110_0.47 · EXP_SUMS=8a90c717..." bash -c '
-  grep -qF "EXP_SUMS=$1;" <<< "$2" && grep -qF -- "-J gbrlx110 --gres=gpu:rtx3090:4 -c 16 --export=NONE,NGPU=4,SRC=\"\$I/110_0.47\"" <<< "$2"' _ "$EXP_110" "$B110_0"
+  grep -qF "EXP_SUMS=$1;" <<< "$2" && grep -qF -- "-J gbrlx110 --gres=gpu:rtx3090:4 -c 16 --export=NGPU=4,SRC=\"\$I/110_0.47\"" <<< "$2"' _ "$EXP_110" "$B110_0"
 
-for cid in c01 c03 c05 c06 c07 c08 c11 c12 c13 c14; do
+for cid in c01 c03 c05 c06 c07 c08 c10 c11 c12 c13 c14 c15 c16; do
   want "t111_$cid" && run_target_case t111 gbrlx111 111_0.45 3 12 16.62 "$EXP_111" "$B111" "$cid"
   want "t110_$cid" && run_target_case t110 gbrlx110 110_0.47 4 16 19.76 "$EXP_110" "$B110" "$cid"
 done
