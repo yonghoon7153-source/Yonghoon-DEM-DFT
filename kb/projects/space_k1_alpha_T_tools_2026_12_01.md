@@ -732,3 +732,13 @@ if not ok:
 ```
 
 - **실행 실측 (12-11 07:57:02 KST · 사용자 watch):** `tmux k1_q` (`--k1_block 2` · `queue_5_b2.log`) 정상 기동 · `② 바깥 0/6 [진행]` (`main_c3_T233.15 · t 2.3 ps · eq · T 235 K`) · 누적 `87.57 / 450.0 GPU-h` · GPU `15.4 / 24 GB` (바깥 6런 ≈ 18 h → 12-12 새벽 `C3` 진입 예상 · 전체 블록 ② ≈ 60–75 h).
+
+## kgy K1 잠정 판독 · 원시 진단 · 정식 보류 마감 (2026-12-13)
+
+- **블록 ② 완료 실측 (12-13 18:50:33 KST · 사용자 watch):** 봉인 런 **48/48** 완주 (`done 47` · `missing 1`: `c6_c6_T253.15` · `undone 0` · `C3` 1,404원자 `turbo` OOM 없이 2/2 완료 · 누적 **`144.73 / 450.0 GPU-h`** · 장부 57행 · `kgy` GPU `3.8 / 24 GB` 비어 있음).
+- **잠정 판독 (12-13 18:55 KST · 봉인 worktree `2b87799e` 무변경 · CPU · `g9` → 1차 `readout` → `g8` → 최종 `readout`):**
+  - 원자료 지문 앞16: `k1_readout_provisional.json` `643b95f466e8049f…` · `g8_result.json` `7799ca41016d892b…` · `g9_result.json` `69fc525898a25eae…` · `k1_ledger.jsonl` `c34f68b57041cf4b…` · `k1_plan.json` `624d7efd2f6a1495…` · `g9/phonons.npz` `a45770ce77f858bc…`.
+  - **판정:** **`headline = null` (머리값 보류 · `withheld` · `citable = false`)** — 사전등록 보류 사유 2건: ① `창 293.15 K 정상성이 배치 ['c1', 'c2'] 에서 떨어졌다 (§3 ⑦ · Q8 모든 시도)` (1차 시도 실패 · 2차 시도 통과), ② `G6 — NPT 와 NVT 길이 2σ_comb 밖` (`4.49 σ_comb` · `α_NPT(c1)` 대 `α_NVT(C2)` · `B_T_NVT = 18.067 ± 0.183 GPa`).
+  - **나머지 게이트:** `G1` · `G-mode(turbo)` · `G3`(`rel +2.05%`) · `G4`(`σ 2.28e-6`, 연장 `none`) · `G5`(`p = 0.101`) · `G7`(`3×3×3` 통과) · `C4`(유연 셀 통과) · `C5`(`dt 1 fs` 통과) 전부 통과 · `G8`(40점 DFT) 라벨 `'G8 fail (UMA bias exceeds threshold)'` (`significant_beyond_2sigma = false` · `delta_alpha_no_cov = +2.71e-6` · `δα = +8.71e-5` · `2σ_boot = 1.53e-4` · `σ(βΔU) = 0.93 · 0.71 ≤ 2`) · `G9` `R(253 K) = 0.837` (`cold_caveat`) · 7점 음의 곡률(`|c|/σ_c = 2.11`, 불연속 0건) · `C6`(`d = 0.5`) `253 K` 1·2차 정상성 실패(`missing` · `f_hop = 0.193 / 0.172`), `333 K` `f_hop = 0.453` (`configuration changed`).
+- **원시 진단 (12-13 19:09 KST · 새 계산 0건 · CPU 읽기 전용):** `c1–c3` 의 1차 G2 실패 7건 모두 `stationarity` 단독 실패(`nse 3.76–8.91`)이며 **`f_hop = 0.0` (`n_ev = 0`)**. 바로스탯이 없는 부피 고정 NVT(`c2_c1_T253.15_Vfix`)에서도 같은 `~0.02–0.04 GPa` 느린(`50–100 ps`) 압력 요동이 확인돼, 바로스탯 버그나 Li 확산이 아닌 **느린 집단 호흡 모드 대비 짧은 `140–200 ps` 창과 짧은 블록 SE 한계**가 `Q8` 과 `G6` 4.49σ 불일치의 직접 원인으로 규명됐다.
+- **정식 보류 마감 (사용자 12-13 비준 *'권고대로 하고'*):** 마감 기록 `db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json` · 결정 `D-2026-12-13-space-k1-lpscl-alpha-t-closed` (`active`) · 카드 `db/properties/space_k1_lpscl_alpha_T_estimand_2026_12_01.json` 마감 포인터 · 우주 허브 `kb/projects/space_battery_track_2026_11_29.md` §8 · `kb/open_items.md` 갱신 완료.

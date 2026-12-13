@@ -326,6 +326,12 @@ evidenceScope: multi-source-primary
   - 임시 worktree(`/tmp/wt_r4_{fn,fo,fp}`) 및 임시 브랜치 정리 완료 · `validate_canonical` ✅ · `convention_check` 0 위반.
   - 병렬 Codex 5차 좁은 재승인 프롬프트 작성 (`CODE_COMMIT_R5 = 20ebe864c` 기준): **`FQ`** (`kb/reviews/codex_FQ_prompt_li2s_cathode_doping_r5_2026_12_13.md`) · **`FR`** (`kb/reviews/codex_FR_prompt_dem03_gb_stage2_tools_r5_2026_12_13.md`) · **`FS`** (`kb/reviews/codex_FS_prompt_dem03_gb_theta_v1_r5_2026_12_13.md`).
 
+- **12-13 19:20 KST (우주 K1 α(T) 48/48 완주 · 잠정 판독 · 원시 진단 · 정식 보류 마감 — 사용자 12-13 '권고대로 하고')**:
+  - `kgy` 봉인 48/48 완료(`done 47` · `missing 1`: `c6_c6_T253.15` · `C3` 1,404원자 `turbo` 2/2 OOM 없음 · 누적 `144.73 / 450 GPU-h` · `kgy` GPU 비어 있음).
+  - 봉인 `2b87799e` 판독(`g9` → `readout` → `g8` → `readout` · `k1_readout_provisional.json` `643b95f4…`): **`headline = null` (보류 2건: `293.15 K` `c1`/`c2` 1차 정상성 `Q8` + `G6` 4.49σ 불일치)** · `G1`/`G-mode`/`G3`/`G4`/`G5`/`G7`/`C4`/`C5` 통과 · `G8` `'G8 fail (UMA bias exceeds threshold)'` (`2σ` 비유의) · `G9` `R(253 K)=0.837` `cold_caveat` · `C6` `253 K` `missing`(`f_hop 17–19%`), `333 K` `f_hop 45.3%`.
+  - 원시 진단(CPU 읽기 전용 · 새 계산 0건): 1차 실패 7건 전원 `f_hop=0.0` · NVT `C2` 에서도 같은 `50–100 ps` 느린 요동(`±0.02–0.04 GPa`) 확인 → 코드/바로스탯 버그 배제, `140–200 ps` 창과 짧은 블록 SE 한계로 규명.
+  - 정식 마감 아카이브: `db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json` (`citable: false`) · `D-2026-12-13-space-k1-lpscl-alpha-t-closed` (`active` · 결정 248) · 카드 포인터 · `kb/projects/space_battery_track_2026_11_29.md` §8 · `kb/projects/space_k1_alpha_T_tools_2026_12_01.md` · `kb/open_items.md` 갱신 완료.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

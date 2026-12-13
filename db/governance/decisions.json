@@ -17998,6 +17998,85 @@
         "근거_발화": "사용자 2026-12-09 16:32 KST '위에 권고안은 다 권고대로' — C 질문 Q1–Q8 (Q7: V3 입력 점검 걸리면 통과하는 다음 σ̄ 최저 상태로 넘김) + 입계 번호 ① 가운데 / ② 경계 통일",
         "decision_digest": "sha256:1cdc329f1b440e89868235c20bd9afca8843b26dc035d9b95cbea144fd3483ca"
       }
+    },
+    {
+      "id": "D-2026-12-13-space-k1-lpscl-alpha-t-closed",
+      "schema_version": 2,
+      "kind": "closure",
+      "scope": "space_battery.k1.thermal_expansion",
+      "slot": "space_k1_lpscl_alpha_T_closure",
+      "applies_to": {
+        "systems": [
+          "comp1 (Li6PS5Cl · comp1_V0_k444 · 2×2×2 / 3×3×3)"
+        ],
+        "tasks": [
+          "thermal_expansion_alpha_T"
+        ],
+        "methods": [
+          "uma-s-1p1-omat",
+          "qe-7.4.1-pbe-uspp-g8"
+        ],
+        "use_cases": [
+          "internal",
+          "method_validation"
+        ]
+      },
+      "title": "우주 K1 열팽창 α(T) (comp1 · UMA MTK NPT) — 사전등록 보류 조건 2건(293.15 K 1차 정상성 Q8 + G6 4.49σ 불일치)으로 머리값 보류(withheld) 마감 · 원시 진단(f_hop=0 느린 50–100 ps 요동) 및 재개 조건 기록",
+      "statement": "마감 기록 db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json — kgy 봉인 worktree 2b87799e 에서 48/48 런(done 47 · missing 1: c6_c6_T253.15 · 누적 144.73 / 450 GPU-h) 완주 후 판독(k1_readout_provisional.json sha256 앞16 643b95f466e8049f)이 결과 전 규칙대로 headline = null (머리값 보류) 을 냈다: 보류 사유 2건(§3 ⑦ · Q8 창 293.15 K c1·c2 1차 시도 정상성 실패 + G6 NPT 대 NVT 4.49σ 불일치). G1 · G-mode(turbo) · G3 · G4 · G5 · G7(3×3×3) · C4 · C5 는 모두 통과했고, G8(40점 DFT)은 'G8 fail (UMA bias exceeds threshold)' (2σ 비유의), G9 는 R(253 K)=0.837 cold_caveat 을 기록했다. 원시 진단 결과 1차 정상성 실패 7건 모두 f_hop=0 이고 NVT C2 에서도 같은 50–100 ps 느린 요동이 확인됐다. 확정 α̅_V 는 없으며 citable = false 를 유지한다.",
+      "rationale": "모든 사전등록 게이트가 계획대로 작동했고(144.73 / 450 GPU-h), 결과 뒤 규칙(Q8 · G6 · G8)을 고치지 않고 정직하게 보류 마감하는 것이 카드 §6 · §9 의 원칙이다.",
+      "decision_state": "active",
+      "record_kind": "closure",
+      "results_seen": true,
+      "card": "db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json",
+      "record": "db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json",
+      "depends_on": [
+        "D-2026-12-01-space-k1-lpscl-alpha-t",
+        "D-2026-12-01-space-k1-lpscl-alpha-t-amend3",
+        "D-2026-12-01-space-k1-lpscl-alpha-t-amend4",
+        "D-2026-12-02-space-k1-lpscl-alpha-t-amend5-ibb",
+        "D-2026-12-06-space-k1-lpscl-alpha-t-amend6-kgy"
+      ],
+      "evidence": [
+        "db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json",
+        "kb/projects/space_k1_alpha_T_tools_2026_12_01.md (잠정 판독 · 원시 진단 · 보류 마감 절)",
+        "kgy k1_readout_provisional.json sha256 앞16 643b95f466e8049f · g8_result.json 7799ca41016d892b · g9_result.json 69fc525898a25eae · k1_ledger.jsonl c34f68b57041cf4b"
+      ],
+      "reopen_criteria": [
+        "이 카드는 보류 마감으로 닫히며 재판독·규칙 변경으로 열지 않는다. 재개 시 결과를 본 뒤 작성한 새 보고량 카드(Codex · agy 두 곳 반박 + 사용자 비준)로 (1) 500–1,000 ps 생산·NVT 창 및 50–100 ps 긴 블록 SE, (2) NVT 다점 비선형 대조, (3) G8 공분산 분산 저감(M ≥ 40–80 또는 대조 변량)을 사전 설계한다."
+      ],
+      "enforcement": "마감 기록의 허용 · 금지 서술 밖으로 쓰지 않는다 · 보류된 집계 수치를 확정 α̅_V 나 K3 설계 입력으로 인용 금지 · 카드 §5b 금지 서술 유지",
+      "track": {
+        "name": "우주배터리 · K1 열팽창 α(T)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "agy",
+          "date": "2026-12-13",
+          "session": "대피 실무 세션 agy/evac-2026-12-09 (⚑ 일요일 Claude 재검)"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-13",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-13 — K1 α(T) 48/48 완주 · 잠정 판독(643b95f4…) 및 원시 진단 확인 뒤 '권고대로 하고 codex 나머지 기다리자' → 머리값 보류(withheld) 정식 마감"
+        }
+      ],
+      "_note": "active — 우주 K1 α(T) 보류 마감 (G6 4.49σ + 293.15 K 1차 정상성 Q8) · 사용자 결정 2026-12-13",
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-13T10:18:27Z",
+        "commit": "02ab9fd492ac1cc9d4c6a59fb4e1cec2f818bf61",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-13 — '권고대로 하고 codex 나머지 기다리자'",
+        "decision_digest": "sha256:2a4e72477c499a8802e4d4313da5244dc06d59a785b0daf29cb111c6e5468b9e"
+      }
     }
   ]
 }

@@ -131,7 +131,7 @@ evidenceScope: single-source
 | K0 C_ij | relaxed-ion C_ij canonical 넷 (comp1 · comp2 · modelc · lpsocl) · B₀ BM3 canonical 다섯 | 0 K 결정값 — 다공질 복합전극 유효 E 와 다르다 (기획 K0 주의와 같은 말) |
 | K0 계면 반응 에너지 | ESW grand potential · CEI (Nd) · [혁주] Li₂ZrO₃ 사다리 · Ag–C Q1/Q2 (각 트랙 카드 · 결정) | 0 K 열역학 — 고온 반응 속도 · T_onset 이 아니다 · 양극 쪽은 작동창 2.5–4.25 V 에서 판단 |
 | K0 띠틈 | fixed-occ nscf canonical 넷 (comp1 · modelc · +B₂O₃ · LPSOCl) | — |
-| K1–K2 α(T) | **없음** — 문헌 소환값만 (D'Amore 2022 PBE0 QHA · `kb/literature_db/damore_2022_lpscl_symmetry_breaking_qha.md`) | H2 · H4 (열사이클 · CTE 불일치) 의 첫 빈칸 · 문헌값은 우리 db 값과 섞지 않는다 |
+| K1–K2 α(T) | **⏹ 보류 마감 (2026-12-13 · `withheld` · `citable: false` · 머리값 없음)** — `db/properties/space_k1_lpscl_alpha_T_closed_2026_12_13.json` (`D-2026-12-13-space-k1-lpscl-alpha-t-closed` · G6 4.49σ + 293 K 1차 정상성 Q8 보류 · G8 fail 비유의 · 원시 진단 `f_hop=0` 느린 50–100 ps 요동) · 문헌 소환값은 별도 (D'Amore 2022 PBE0 QHA · `kb/literature_db/damore_2022_lpscl_symmetry_breaking_qha.md`) | 확정 α̅_V 없음(K3 설계 입력 금지) · 재개 시 500–1,000 ps + 긴 블록 SE + G8 분산 저감 새 카드 · 문헌값과 미혼합 |
 | K1–K2 C_ij(T) | **없음** | — |
 | K1–K2 D_Li(T) | MLIP-MD Ea (600 / 800 / 1000 K · modelc · lpsocl box331 gen2 canonical · 나머지 provisional · B₂O₃ 하나 철회) | 절대값 비인용 · Ea 도 계 간 상대 차이만 · 기획 창 (−20 … 60 °C) 은 잰 온도 밖 외삽 (기획 통제 ① 저온 희소 호핑) |
 | K3 DEM/FEM | dem 가지 (복합전극 다짐) · W_ad (점착) · bms 가지 MPM | 기획은 DOE B 접촉 손실 확인 뒤 착수 |
