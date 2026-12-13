@@ -1,0 +1,44 @@
+{
+  "bands": {
+    "script_sha": "83cdac1f4899960acb7db5753fc5b996bc93c4887f6b0b59c64efaf13404c50e",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "ea4d61c54ff4941de343e9966ed02fb639ec009ac1557e5cc3864657c077b3d0"
+  },
+  "bounds": {
+    "script_sha": "2e645dd8c0e317d85306badf90b370dfc1ac6a4a493d1ced1b5731b101fa4736",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "f2a75e53c0fefac47d1c5d2350474d134bddf9eb25fce381b87f89000652d068"
+  },
+  "bound_export": {
+    "script_sha": "b395a09e113faa290c3f06263357f317611c03e2c11b96a42e287fd72b33d321",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "c0c51f5ea895234bdf610c3c31210a3ccded52de6ab33e38e149f671ed17dcef"
+  },
+  "pinch_lower": {
+    "script_sha": "b4f0645c4a5582b3833ed476ac88a53cacf7a2261a51c990bea024daca81eb9a",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "3bb355a00b2b9a54ace99882a61b048ce8809940aadaae190b21f798fa8f9e5b"
+  },
+  "sparse": {
+    "script_sha": "f6bb1be7ed5d2c4669b4fc0cc37a9c7488797a5ffa77b03019962a8e1db37d84",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "491856d1634fe9d415f86f7aac2e6cf4f5711900c372dd323f6deb31594492fd"
+  },
+  "dwell": {
+    "script_sha": "4b5375e42dddbf1cc36a32df4de9f409c04eaa304fae21e90be5624aeb73a464",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "6f62c560708cb8070bc4909ef5e131c0a7c6dd2636c4a58ffca0ed5e5e521d90"
+  },
+  "window": {
+    "script_sha": "d20596cf904678cd7d3ec2709760f6b1a62a25430021acd9f7de30fe585336ca",
+    "rc": 0,
+    "stderr_bytes": 0,
+    "json_sha": "b17e188f1490ba22a3a2697376ba8059431a4a09ef54c17c7fee9bfc4bb4a219"
+  }
+}

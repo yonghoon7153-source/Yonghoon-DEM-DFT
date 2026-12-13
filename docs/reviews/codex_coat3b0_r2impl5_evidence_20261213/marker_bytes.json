@@ -1,0 +1,169 @@
+{
+  "case_encoding": "mode followed by raw bytes in hex",
+  "real_submissions": 0,
+  "production_runs": 0,
+  "matched": 20,
+  "total": 20,
+  "cases": [
+    {
+      "case": "queued_4f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 1,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 0,
+      "sbatch_mock": 0,
+      "spawn_mock": 1
+    },
+    {
+      "case": "queued_4f4b",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b0d0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b0d0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_204f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_204f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b0a0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b0a0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b00",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b00",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b0d",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b0d",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b20",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b20",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f0a4b",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f0a4b",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "queued_4f4b0a4f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    },
+    {
+      "case": "local_4f4b0a4f4b0a",
+      "group": "marker_raw",
+      "passed": true,
+      "rc": 2,
+      "sbatch_mock": 0,
+      "spawn_mock": 0
+    }
+  ]
+}

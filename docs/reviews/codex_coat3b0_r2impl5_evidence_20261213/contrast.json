@@ -1,0 +1,75 @@
+{
+  "header": [
+    "direction",
+    "peak_or_k",
+    "prior_verdict",
+    "current_verdict",
+    "eval_cli_rc_if_reported",
+    "bundle_rc_if_tested"
+  ],
+  "rows": [
+    [
+      "up",
+      1.0,
+      "3B0_R2_HOLD",
+      "3B0_R2_HOLD",
+      0,
+      2
+    ],
+    [
+      "up",
+      1.2,
+      "3B0_R2_PASS",
+      "3B0_R2_HOLD",
+      0,
+      2
+    ],
+    [
+      "down",
+      1,
+      "3B0_R2_PASS",
+      "3B0_R2_HOLD",
+      null,
+      2
+    ],
+    [
+      "down",
+      625,
+      "3B0_R2_PASS",
+      "3B0_R2_HOLD",
+      null,
+      2
+    ],
+    [
+      "middle",
+      1,
+      "3B0_R2_PASS",
+      "3B0_R2_HOLD",
+      null,
+      null
+    ],
+    [
+      "middle",
+      625,
+      "3B0_R2_PASS",
+      "3B0_R2_HOLD",
+      null,
+      null
+    ]
+  ],
+  "marker_cases": [
+    "marker_empty",
+    "marker_false",
+    "marker_duplicated",
+    "marker_interior_space",
+    "marker_interior_lf"
+  ],
+  "block_replay_unchanged": [
+    "link",
+    "export_check",
+    "rollback",
+    "block_plus"
+  ],
+  "regression": 105,
+  "warning_count": 0
+}

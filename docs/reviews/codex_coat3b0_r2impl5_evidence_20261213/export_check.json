@@ -1,0 +1,112 @@
+{
+  "mock_only": true,
+  "arm_id": "S3B0R2_C36_MU50_DT36_S202",
+  "n": 27481,
+  "k": 625,
+  "dt": 0.00029951130151247864,
+  "scale": 0.0072,
+  "Jmax": 2.1564813708898462e-06,
+  "I_pinch": 0.18719456344529914,
+  "windows": {
+    "P_bar_W": {
+      "width": 0.4161899064319647,
+      "measured": 0.44978160342747797,
+      "upper_bound": 0.4497816034274733
+    },
+    "P_bar_W_half": {
+      "width": 0.20809495321598234,
+      "measured": 0.8995632068549559,
+      "upper_bound": 0.8995632068549466
+    },
+    "P_bar_W_double": {
+      "width": 0.8323798128639294,
+      "measured": 0.22489080171373899,
+      "upper_bound": 0.22489080171373665
+    }
+  },
+  "replaced_P_bar_W": 0.5,
+  "archive_tests": [
+    {
+      "tag": "control",
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 0,
+      "published": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_PASS",
+      "summary_verdict": "3B0_R2_PASS"
+    },
+    {
+      "tag": "nonzero_both",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 2,
+      "published": false
+    },
+    {
+      "tag": "change_ledger_only",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 2,
+      "published": false
+    },
+    {
+      "tag": "one_active_particle",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 2,
+      "published": false
+    },
+    {
+      "tag": "plateau",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "rc": 0,
+      "published": true,
+      "files": 10,
+      "neutral": true,
+      "manifest_rows": 9,
+      "manifest_exact": true,
+      "sha256sum_rc": 0,
+      "bundle_class": "verified_complete",
+      "env_verdict": "3B0_R2_HOLD",
+      "summary_verdict": "3B0_R2_HOLD"
+    },
+    {
+      "tag": "change_P_bar_W_only",
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "rc": 2,
+      "published": false
+    }
+  ]
+}

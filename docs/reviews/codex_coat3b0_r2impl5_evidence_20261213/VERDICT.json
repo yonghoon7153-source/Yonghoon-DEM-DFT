@@ -1,0 +1,180 @@
+{
+  "request_id": "COAT3B0-R2IMPL5-1213",
+  "reviewer": "CODEX",
+  "review_date": "2026-12-13",
+  "scope": "Stage 3B-0 r2 v3.2 구현 동결 및 본 발사 준비",
+  "production_authorized": false,
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "posthoc_amendment": true,
+  "amendment_id": "G3B0-R2-C1",
+  "verdict": "GO",
+  "independence_note": "실무는 AGY 실무 창, 반박은 Codex 독립 리뷰 창의 별도 로컬 복제본에서 수행했다. 선행 반례 재생과 별도의 경계 확인을 구분했다.",
+  "dispositions": {
+    "wrapper_evaluator": "GO",
+    "execution_block": "GO",
+    "part_A_seal": "GO",
+    "part_A_official_result": "3B0_HOLD"
+  },
+  "launch_conditions": [
+    "1저자 별도 발사 승인",
+    "DFT 통지 확인",
+    "실행 환경 건식 점검 통과"
+  ],
+  "target_commit": "dcef7eea52eea44fde1344772804522c02897f88",
+  "source_commit": "5f57fe0b211658dd45503b1b37379deea783c8ac",
+  "implementation_commit": "222c6fec95f6915fa0cb06b73a1434068b21ec5e",
+  "review_tree": "375902ea5091395789fb5d5fb0c2e2340819c40c",
+  "base_commit": "afd05b6315a028ad68cbb7a9ecd34b26ff18227c",
+  "input_sha256": "a38cfe93b41ef5ea7a28f010880e8ab13df547974ceb6d9a5e14bab2a541680e",
+  "previous_review_patch_id": "930972f136389bdc3ad605d1a0df769603a6132e",
+  "counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "closed": 10,
+    "open": 0
+  },
+  "count_scope": "original RI-01..10",
+  "additional_counts": {
+    "closed": 1,
+    "open": 0
+  },
+  "closure_matrix": [
+    {
+      "id": "RI-01",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-02",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "basis": "F1 replay and independent boundaries"
+    },
+    {
+      "id": "RI-03",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-04",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-05",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-06",
+      "priority": "P1",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-07",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-08",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-09",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    },
+    {
+      "id": "RI-10",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "CLOSED",
+      "basis": "prior closure retained within F1-F4 regression scope"
+    }
+  ],
+  "additional_closures": [
+    {
+      "id": "I4-N01",
+      "priority": "P2",
+      "state": "CLOSED",
+      "previous_state": "OPEN",
+      "section": "F2",
+      "detail": "정확한 3바이트 OK 행만 승인. 손상 5종 및 양 모드 보강 20건 일치."
+    }
+  ],
+  "findings": [],
+  "answers": {
+    "F1": "RI-02 CLOSED. 이전 상향·하향 및 중앙 펄스 변조 모두 캐시 거부, HOLD, 후속 진입 0. 정식 반출을 시험한 네 변조는 rc=2. 정상 42/42, 상한 초과 126/126, 추가 154/154 일치.",
+    "F2": "I4-N01 CLOSED. 55/55, 12/12, 1/1, 마커 5/5 통과. 별도 양 모드 20/20. 정식 PASS·과학 HOLD·부분본 분리 보존.",
+    "F3": "시험만 바뀐 #165에서 상향 변조 수용 실패를 재현했다. #166 시험 바이트 동일. 11+94=105/105 통과, 경고·건너뜀 0.",
+    "F4": "잠금 자산, 부분 A 11파일, 공유 기록 3종 불변. SYNC_OK, 핀 21/21, 실행 파일 위생 탐지 0. 두 대상 모두 동결 및 발사 준비 GO."
+  },
+  "limits": [
+    "창 부등식은 필요조건이다. 임의의 원시 시계열이나 표지 생성 이력을 인증하지 않는다.",
+    "검증 범위는 지정된 고정본의 F1–F4다."
+  ],
+  "not_verified": [
+    "신규 7원판 생산 결과와 물리적 수렴",
+    "실제 스케줄러·현장 자원·실제 건식 측정 결과",
+    "외부 회수 원본 및 지정 열람 제외 자료"
+  ],
+  "evidence": [
+    "bands.json",
+    "block_e3.json",
+    "block_plus.json",
+    "bound_export.json",
+    "bounds.json",
+    "contrast.json",
+    "contrast.py",
+    "current_block.json",
+    "dwell.json",
+    "edges.json",
+    "edges.py",
+    "export_check.json",
+    "history.json",
+    "history.py",
+    "identity.json",
+    "identity.py",
+    "intake.json",
+    "intake.py",
+    "link.json",
+    "locks.json",
+    "locks.py",
+    "marker_bytes.json",
+    "marker_bytes.py",
+    "pinch_lower.json",
+    "regress.json",
+    "regress.py",
+    "replay_f1.json",
+    "replay_f1.py",
+    "rollback.json",
+    "sparse.json",
+    "stages.json",
+    "stages.py",
+    "window.json"
+  ]
+}

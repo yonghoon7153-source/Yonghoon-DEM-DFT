@@ -1,0 +1,146 @@
+{
+  "arm": "S3B0R2_C36_MU50_DT36_S202",
+  "only_possible_means_when_k1_and_peak_J": [
+    0.0,
+    0.0002
+  ],
+  "J": 7.202156334231806e-07,
+  "solver_calls": 0,
+  "synthetic": true,
+  "cases": [
+    {
+      "case": "sole_pulse_before_half",
+      "k": 1,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0,
+      "tail": {
+        "steps": 1670,
+        "jbn_sum": 0.0
+      },
+      "cached": true,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "mock_prereq_entries": 0,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "sole_pulse_after_half",
+      "k": 1,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0002,
+      "tail": {
+        "steps": 1670,
+        "jbn_sum": 7.202156334231806e-07
+      },
+      "cached": true,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "mock_prereq_entries": 0,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "two_pulses_one_in_each_half",
+      "k": 2,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0001,
+      "tail": {
+        "steps": 1670,
+        "jbn_sum": 3.601078167115903e-07
+      },
+      "cached": true,
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "mock_prereq_entries": 1,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "sole_pulse_valid_lower_peak",
+      "k": 1,
+      "peak": 3.601078167115903e-07,
+      "N": 1670,
+      "P_dwell": 0.0001,
+      "tail": {
+        "steps": 1670,
+        "jbn_sum": 3.601078167115903e-07
+      },
+      "cached": true,
+      "verdict": "3B0_R2_PASS",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "mock_prereq_entries": 1,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "sole_pulse_impossible_half_peak",
+      "k": 1,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0001,
+      "tail": {
+        "steps": 1670,
+        "jbn_sum": 3.601078167115903e-07
+      },
+      "cached": false,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "mock_prereq_entries": 0,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "legacy_sole_pulse_before_half",
+      "k": 1,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0,
+      "tail": null,
+      "cached": true,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": true,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": false
+      },
+      "mock_prereq_entries": 0,
+      "rc_after_mock_stop_or_refusal": 2
+    },
+    {
+      "case": "legacy_only_mean_changed",
+      "k": 1,
+      "peak": 7.202156334231806e-07,
+      "N": 1670,
+      "P_dwell": 0.0001,
+      "tail": null,
+      "cached": false,
+      "verdict": "3B0_R2_HOLD",
+      "gates": {
+        "G3B0-R2-L": false,
+        "G3B0-R2-NEG": true,
+        "G3B0-R2-C": true
+      },
+      "mock_prereq_entries": 0,
+      "rc_after_mock_stop_or_refusal": 2
+    }
+  ]
+}
