@@ -249,6 +249,7 @@ fi
             s1_go.write_text(
                 '{"gate":"EVAL_W1G_REFINE_10C_12C","stage":1,"label":"DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",'
                 '"physics_result":false,"stage3_go":false,"three_dimensional_go":false,'
+                '"z_alignment_tested":false,"contact_area_role":"diagnostic_only","contact_area_gated":false,"auto_rerun_on_recontact":false,'
                 '"mechanical_verdict":"GO","transport_verdict":"GO","stage2_eligible":true,'
                 '"g0_evidence_errors":[],"tech_reasons":[],"mech_reasons":[],"transport_reasons":[],'
                 '"seeds":{"s101":{"seed_tag":"s101","mechanical_verdict":"GO","transport_verdict":"GO","tech_reasons":[],"mech_reasons":[],"transport_reasons":[]},'
@@ -475,6 +476,7 @@ exec "{sys.executable}" "$@"
                 "gate": "EVAL_W1G_REFINE_10C_12C", "stage": 1,
                 "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
                 "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                "z_alignment_tested": False, "contact_area_role": "diagnostic_only", "contact_area_gated": False, "auto_rerun_on_recontact": False,
                 "mechanical_verdict": "GO", "transport_verdict": "GO", "stage2_eligible": True,
                 "g0_evidence_errors": [], "tech_reasons": [], "mech_reasons": [], "transport_reasons": [],
                 "seeds": {
@@ -567,6 +569,7 @@ exec "{sys.executable}" "$@"
                 "gate": "EVAL_W1G_REFINE_10C_12C", "stage": 1,
                 "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
                 "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                "z_alignment_tested": False, "contact_area_role": "diagnostic_only", "contact_area_gated": False, "auto_rerun_on_recontact": False,
                 "mechanical_verdict": "GO", "transport_verdict": "GO", "stage2_eligible": True,
                 "g0_evidence_errors": [], "tech_reasons": [], "mech_reasons": [], "transport_reasons": [],
                 "seeds": {
@@ -654,6 +657,129 @@ exec "{sys.executable}" "$@"
                 mutate(cand)
                 vp = tmp / f"w1gt3_bad_{tag}.json"
                 vp.write_text(_json.dumps(cand) + "\n", encoding="utf-8", newline="\n")
+                r_v = subprocess.run(
+                    ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(vp)],
+                    env=env, capture_output=True, text=True,
+                )
+                self.assertEqual(r_v.returncode, 2, f"{tag}: must refuse rc=2, got rc={r_v.returncode}: {r_v.stdout + r_v.stderr}")
+            self.assertEqual(len(sub_log.read_text().splitlines()), s_before)
+
+    @unittest.skipIf(sys.platform.startswith("win"), "Fake-Slurm bash execution runs on POSIX/WSL")
+    def test_06_w1gt4_quarantine_exclusion_dup_json_keys_and_explicit_scope_booleans(self):
+        """W1G-TOOLS4-1213 regressions: W1GT-07 (strict bundle excludes partial/ quarantine after resume), W1GT-08 (duplicate JSON keys refused both orders), T4-N01 (explicit false required for scope booleans)."""
+        import json as _json
+        with tempfile.TemporaryDirectory(prefix="w1g_w1gt4_") as td:
+            tmp = Path(td)
+            fbin = tmp / "fbin"
+            fbin.mkdir()
+            run_dir = tmp / "run_w1g"
+            code_root = run_dir / "code"
+            out_dir = tmp / "out_q"
+            run_dir.mkdir()
+
+            tgz_code = tmp / "w1g_code.tgz"
+            r_mk = subprocess.run([sys.executable, str(MAKER), "--make-code-tgz", str(tgz_code)], capture_output=True, text=True)
+            self.assertEqual(r_mk.returncode, 0, r_mk.stdout + r_mk.stderr)
+            code_root.mkdir(parents=True)
+            with tarfile.open(tgz_code, "r:gz") as tf:
+                if sys.version_info >= (3, 12):
+                    tf.extractall(code_root, filter="data")
+                else:
+                    tf.extractall(code_root)
+            shutil.copy2(RUN_SH, run_dir / "w1g_run.sh")
+            (run_dir / "w1g_run.sh").chmod(0o755)
+
+            sub_log = tmp / "subs.txt"
+            _write_exec(fbin / "sinfo", '#!/bin/bash\necho "rtx3090|up|14-00:00:00|2|idle|0/80/0/80"\n')
+            _write_exec(fbin / "squeue", '#!/bin/bash\ncase " $* " in *" -n "*) exit 0 ;; esac\necho "rtx3090-5 12 gres/gpu:rtx3090=2"\n')
+            _write_exec(fbin / "sbatch", f'#!/bin/bash\necho "sub" >> "{sub_log}"\necho "990005"\n')
+            _write_exec(fbin / "nvidia-smi", '#!/bin/bash\necho "0, GPU-a, 24576, 22528"\necho "1, GPU-b, 24576, 22528"\n')
+            stub_prod = tmp / "stub_prod.py"
+            _write_exec(stub_prod, """#!/usr/bin/env python3
+import hashlib, json, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args[0] == "U10_UNIT": sys.exit(0)
+nm = args[args.index("--name") + 1]
+npz_b = (b"valid-npz-q-" + nm.encode("ascii")) * 8
+Path(args[args.index("--save-state") + 1]).write_bytes(npz_b)
+rec = {"name": nm, "physics_result": False, "state_npz_sha256": hashlib.sha256(npz_b).hexdigest()}
+Path(args[args.index("--out") + 1]).write_text(json.dumps(rec) + "\\n")
+""")
+            pyshim = fbin / "pyshim"
+            _write_exec(pyshim, f"""#!/bin/bash
+if [ "$1" = "-" ]; then
+  case "${{2:-}}" in */suyoung_3d_am_benchmark.py) shift 2; exec "{sys.executable}" - "{stub_prod}" "$@" ;; esac
+fi
+case "$1" in */suyoung_3d_am_benchmark.py) shift; exec "{sys.executable}" "{stub_prod}" "$@" ;; esac
+exec "{sys.executable}" "$@"
+""")
+            env = dict(os.environ, PATH=f"{fbin}:{os.environ['PATH']}", RUN_DIR=str(run_dir), CODE_ROOT=str(code_root),
+                       OUT_DIR=str(out_dir), PY_VENV=str(pyshim), GPU_LANES="2", ASSIGNED_GPU_IDS="0,1", CUDA_VISIBLE_DEVICES="0,1")
+
+            valid_go = {
+                "gate": "EVAL_W1G_REFINE_10C_12C", "stage": 1,
+                "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+                "physics_result": False, "stage3_go": False, "three_dimensional_go": False,
+                "z_alignment_tested": False, "contact_area_role": "diagnostic_only", "contact_area_gated": False, "auto_rerun_on_recontact": False,
+                "mechanical_verdict": "GO", "transport_verdict": "GO", "stage2_eligible": True,
+                "g0_evidence_errors": [], "tech_reasons": [], "mech_reasons": [], "transport_reasons": [],
+                "seeds": {
+                    "s101": {"seed_tag": "s101", "mechanical_verdict": "GO", "transport_verdict": "GO", "tech_reasons": [], "mech_reasons": [], "transport_reasons": []},
+                    "s202": {"seed_tag": "s202", "mechanical_verdict": "GO", "transport_verdict": "GO", "tech_reasons": [], "mech_reasons": [], "transport_reasons": []},
+                },
+            }
+            vp_ok = tmp / "valid_go.json"
+            vp_ok.write_text(_json.dumps(valid_go) + "\n", encoding="utf-8", newline="\n")
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "start-stage1", "--confirm-first-author-go"], env=env, capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(vp_ok)], env=env, capture_output=True).returncode, 0)
+
+            # W1GT-07: Complete 6 arms -> tamper G1 JSON (phi=0.999) -> strict bundle refuses -> resume Stage 1 (quarantines old G1 into partial/) -> strict bundle succeeds with ZERO partial/ or tainted files!
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=env, capture_output=True).returncode, 0)
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_stage2.sbatch")], env=env, capture_output=True).returncode, 0)
+            g1_jp = out_dir / "w1g_m3_mu25_v0025_12c_s101.json"
+            orig_g1 = g1_jp.read_bytes()
+            tainted = _json.loads(orig_g1)
+            tainted["phi_deformed_j_load"] = 0.999
+            g1_jp.write_text(_json.dumps(tainted) + "\n", encoding="utf-8", newline="\n")
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=env, capture_output=True).returncode, 2)
+            self.assertEqual(subprocess.run(["bash", str(run_dir / "w1g_stage1.sbatch")], env=env, capture_output=True).returncode, 0)
+            self.assertTrue((out_dir / "partial").is_dir(), "Resume must quarantine corrupt artifacts under partial/")
+            r_b = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle"], env=env, capture_output=True, text=True)
+            self.assertEqual(r_b.returncode, 0, r_b.stdout + r_b.stderr)
+            with tarfile.open(run_dir / "w1g_return_bundle.tgz", "r:gz") as tf:
+                names = tf.getnames()
+                self.assertFalse(any(n.startswith("partial/") for n in names), f"Strict bundle MUST exclude partial/: {names}")
+                receipt_names = [n for n in names if Path(n).name.startswith("w1g_") and n.endswith(".json")]
+                self.assertEqual(len(receipt_names), 6, f"Expected exactly 6 top-level arm JSONs, got {receipt_names}")
+                self.assertFalse(any("/" in n for n in receipt_names), f"Unexpected nested receipts: {receipt_names}")
+                sums_txt = tf.extractfile("SHA256SUMS.txt").read().decode("utf-8")
+                self.assertNotIn("partial/", sums_txt)
+            # Partial bundle still preserves quarantine diagnostics
+            r_bp = subprocess.run(["bash", str(run_dir / "w1g_run.sh"), "bundle-partial"], env=env, capture_output=True, text=True)
+            self.assertEqual(r_bp.returncode, 0, r_bp.stdout + r_bp.stderr)
+            with tarfile.open(run_dir / "w1g_partial_bundle.tgz", "r:gz") as tfp:
+                self.assertTrue(any(n.startswith("partial/") for n in tfp.getnames()))
+
+            # W1GT-08: Duplicate JSON keys (s202 HOLD/GO both orders, duplicate seed_tag both orders) -> rc=2 and 0 mock submissions!
+            s_before = len(sub_log.read_text().splitlines())
+            base_s = _json.dumps(valid_go, separators=(",", ":"))
+            s202_go_s = '"s202":' + _json.dumps(valid_go["seeds"]["s202"], separators=(",", ":"))
+            s202_hold = dict(valid_go["seeds"]["s202"], transport_verdict="SCIENTIFIC_HOLD", transport_reasons=["s202:rel_tau2_geom16=0.100000>=0.1"])
+            s202_hold_s = '"s202":' + _json.dumps(s202_hold, separators=(",", ":"))
+            dup_cases = {
+                "dup_s202_hold_first": base_s.replace(s202_go_s, s202_hold_s + "," + s202_go_s, 1),
+                "dup_s202_hold_last": base_s.replace(s202_go_s, s202_go_s + "," + s202_hold_s, 1),
+                "dup_seed_tag_wrong_first": base_s.replace('"seed_tag":"s202"', '"seed_tag":"s101","seed_tag":"s202"', 1),
+                "dup_seed_tag_wrong_last": base_s.replace('"seed_tag":"s202"', '"seed_tag":"s202","seed_tag":"s101"', 1),
+            }
+            # T4-N01: Omitting any of the 3 scope booleans or contact_area_role -> rc=2 and 0 mock submissions!
+            for k in ("z_alignment_tested", "contact_area_gated", "auto_rerun_on_recontact", "contact_area_role"):
+                d_om = {kk: vv for kk, vv in valid_go.items() if kk != k}
+                dup_cases[f"omit_{k}"] = _json.dumps(d_om, separators=(",", ":"))
+            for tag, raw_txt in dup_cases.items():
+                vp = tmp / f"w1gt4_{tag}.json"
+                vp.write_text(raw_txt + "\n", encoding="utf-8", newline="\n")
                 r_v = subprocess.run(
                     ["bash", str(run_dir / "w1g_run.sh"), "start-stage2", "--confirm-stage1-go", "--confirm-first-author-go", "--stage1-verdict", str(vp)],
                     env=env, capture_output=True, text=True,
