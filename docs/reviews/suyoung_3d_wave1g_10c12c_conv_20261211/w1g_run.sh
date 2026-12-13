@@ -388,7 +388,7 @@ got_nsha = h_n.hexdigest()
 if not (got_nsha == want_nsha):
     sys.exit(1)
 decl_nsha = rec.get("state_npz_sha256")
-if decl_nsha is not None and (not (decl_nsha == got_nsha)):
+if (not isinstance(decl_nsha, str)) or (not (len(decl_nsha) == 64)) or (not all(ch in "0123456789abcdef" for ch in decl_nsha)) or (not (decl_nsha == got_nsha)):
     sys.exit(1)
 sys.exit(0)
 W1G_VER_DONE_PY
@@ -433,8 +433,8 @@ except Exception:
     sys.exit(1)
 nsha = h_n.hexdigest()
 decl_nsha = rec.get("state_npz_sha256")
-if decl_nsha is not None and (not (decl_nsha == nsha)):
-    print("state_npz_sha256_mismatch")
+if (not isinstance(decl_nsha, str)) or (not (len(decl_nsha) == 64)) or (not all(ch in "0123456789abcdef" for ch in decl_nsha)) or (not (decl_nsha == nsha)):
+    print("missing_or_invalid_state_npz_sha256")
     sys.exit(1)
 print(hashlib.sha256(raw).hexdigest() + " " + str(np_p.stat().st_size) + " " + nsha)
 sys.exit(0)
@@ -632,16 +632,27 @@ do_start_stage2(){
     return 2
   fi
   "$PY_VENV" - "$S1_VERDICT" "$LABEL" <<'W1G_S1V_PY' || { echo "STOP stage1 verdict is not verified GO/GO stage2_eligible"; return 2; }
-import json, sys
+import json, math, sys
+def _reject_nf_const(_s):
+    raise ValueError("nonfinite_const")
+def _parse_finite_float(s):
+    v = float(s)
+    if not math.isfinite(v):
+        raise ValueError("nonfinite_float")
+    return v
 try:
-    d = json.loads(open(sys.argv[1], encoding="utf-8").read())
+    d = json.loads(
+        open(sys.argv[1], encoding="utf-8").read(),
+        parse_constant=_reject_nf_const,
+        parse_float=_parse_finite_float,
+    )
 except Exception:
     sys.exit(2)
 want_label = sys.argv[2]
 if not isinstance(d, dict):
     sys.exit(2)
 seeds = d.get("seeds")
-if not isinstance(seeds, dict):
+if (not isinstance(seeds, dict)) or (not (set(seeds.keys()) == {"s101", "s202"})):
     sys.exit(2)
 seeds_ok = True
 for sk in ("s101", "s202"):
@@ -650,7 +661,9 @@ for sk in ("s101", "s202"):
         seeds_ok = False
         break
     if not (
-        sd.get("mechanical_verdict") == "GO"
+        isinstance(sd.get("seed_tag"), str)
+        and sd.get("seed_tag") == sk
+        and sd.get("mechanical_verdict") == "GO"
         and sd.get("transport_verdict") == "GO"
         and sd.get("tech_reasons") == []
         and sd.get("mech_reasons") == []
@@ -660,6 +673,7 @@ for sk in ("s101", "s202"):
         break
 ok = (
     d.get("gate") == "EVAL_W1G_REFINE_10C_12C"
+    and (type(d.get("stage")) is int)
     and d.get("stage") == 1
     and d.get("label") == want_label
     and d.get("mechanical_verdict") == "GO"
@@ -668,6 +682,9 @@ ok = (
     and d.get("physics_result") is False
     and d.get("stage3_go") is False
     and d.get("three_dimensional_go") is False
+    and d.get("z_alignment_tested", False) is False
+    and d.get("contact_area_gated", False) is False
+    and d.get("auto_rerun_on_recontact", False) is False
     and d.get("g0_evidence_errors") == []
     and d.get("tech_reasons") == []
     and d.get("mech_reasons") == []
@@ -770,13 +787,27 @@ def _is_verified_arm(arm):
     if not (got_nsha == want_nsha):
         return False
     decl_nsha = rec.get("state_npz_sha256")
-    if decl_nsha is not None and (not (decl_nsha == got_nsha)):
+    if (not isinstance(decl_nsha, str)) or (not (len(decl_nsha) == 64)) or (not all(ch in "0123456789abcdef" for ch in decl_nsha)) or (not (decl_nsha == got_nsha)):
         return False
     return True
 
+def _arm_has_any_artifact(arm):
+    cands = (
+        out_dir / (arm + ".json"),
+        out_dir / (arm + ".npz"),
+        out_dir / "done" / (arm + ".done"),
+        out_dir / "failed" / (arm + ".failed"),
+        out_dir / "notrun" / (arm + ".notrun"),
+        out_dir / "arm_logs" / (arm + ".log"),
+    )
+    return any(p.exists() for p in cands)
+
 verified_arms = [a for a in all_arms if _is_verified_arm(a)]
+present_arms = [a for a in all_arms if _arm_has_any_artifact(a)]
+unverified_present_arms = [a for a in present_arms if a not in verified_arms]
 failed_dir = out_dir / "failed"
 notrun_dir = out_dir / "notrun"
+done_dir = out_dir / "done"
 failed_files = sorted(p.name for p in failed_dir.glob("*.failed")) if failed_dir.is_dir() else []
 notrun_files = sorted(p.name for p in notrun_dir.glob("*.notrun")) if notrun_dir.is_dir() else []
 s1_ok = all(a in verified_arms for a in stage1_arms)
@@ -786,10 +817,31 @@ if s1_ok:
     complete_stages.append("stage1")
 if s2_ok:
     complete_stages.append("stage2")
+expected_complete_arms = (stage1_arms if s1_ok else []) + (stage2_arms if s2_ok else [])
+incomplete_stage_verified_arms = [a for a in verified_arms if a not in expected_complete_arms]
+known_arm_jsons = set(a + ".json" for a in expected_complete_arms)
+known_arm_dones = set(a + ".done" for a in expected_complete_arms)
+stray_arm_jsons = sorted(p.name for p in out_dir.glob("w1g_*.json") if p.name not in known_arm_jsons)
+stray_dones = sorted(p.name for p in done_dir.glob("*.done") if p.name not in known_arm_dones) if done_dir.is_dir() else []
 
-is_complete = bool(complete_stages) and (len(failed_files) == 0) and (len(notrun_files) == 0)
+is_complete = (
+    bool(complete_stages)
+    and (len(failed_files) == 0)
+    and (len(notrun_files) == 0)
+    and (len(unverified_present_arms) == 0)
+    and (len(incomplete_stage_verified_arms) == 0)
+    and (len(stray_arm_jsons) == 0)
+    and (len(stray_dones) == 0)
+)
 if mode == "complete" and (not is_complete):
-    print(f"BUNDLE_REFUSED_INCOMPLETE verified={len(verified_arms)} failed={len(failed_files)} notrun={len(notrun_files)} complete_stages={complete_stages}")
+    for stale_p in (tgz_path, out_dir / "bundle_manifest.json", out_dir / "SHA256SUMS.txt"):
+        if stale_p.exists():
+            stale_p.unlink()
+    print(
+        f"BUNDLE_REFUSED_INCOMPLETE verified={len(verified_arms)} unverified_present={unverified_present_arms} "
+        f"incomplete_stage_verified={incomplete_stage_verified_arms} stray_json={stray_arm_jsons} "
+        f"stray_done={stray_dones} failed={len(failed_files)} notrun={len(notrun_files)} complete_stages={complete_stages}"
+    )
     sys.exit(2)
 
 manifest = {
@@ -800,6 +852,8 @@ manifest = {
     "three_dimensional_go": False,
     "complete_stages": complete_stages,
     "verified_arms": verified_arms,
+    "unverified_present_arms": unverified_present_arms,
+    "incomplete_stage_verified_arms": incomplete_stage_verified_arms,
     "failed_files": failed_files,
     "notrun_files": notrun_files,
 }
