@@ -1,0 +1,397 @@
+{
+  "registration": "coating_stage3b0_7disk_baseline_20261210_v2_3",
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "study_scope": "STAGE3B0_7DISK_CLUSTER_BASELINE_WAD0_V2_3",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "verdict": "3B0_HOLD",
+  "gates": {
+    "G3B0-L": true,
+    "G3B0-NEG": true,
+    "G3B0-C": false
+  },
+  "details": {
+    "G3B0-L": {
+      "S3B0_C36_MU50_DT36H_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.5944472959551743e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 8.105470531465389e-15,
+          "max_registered_identity_rel_residual": 3.8383254869485845e-14,
+          "max_registered_step_identity_rel_residual": 2.6774033809630193e-17,
+          "max_registered_cum_identity_rel_residual": 3.8383254869485845e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C36_MU50_DT36_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.4871741196318396e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 2.136753235180076e-15,
+          "max_registered_identity_rel_residual": 1.598187789861867e-14,
+          "max_registered_step_identity_rel_residual": 2.6852396835414474e-17,
+          "max_registered_cum_identity_rel_residual": 1.598187789861867e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C36_MU50_DT36_S101": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.8318083465046648e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 4.552409903964494e-15,
+          "max_registered_identity_rel_residual": 4.199422309762562e-14,
+          "max_registered_step_identity_rel_residual": 2.695688086979352e-17,
+          "max_registered_cum_identity_rel_residual": 4.199422309762562e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C24_MU50_DT24H_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 2.0539386510611552e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 5.512039923870096e-15,
+          "max_registered_identity_rel_residual": 3.2391722402053904e-14,
+          "max_registered_step_identity_rel_residual": 2.6800154818224953e-17,
+          "max_registered_cum_identity_rel_residual": 3.2391722402053904e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C24_MU50_DT36_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.9826815797671844e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 3.264210614043132e-15,
+          "max_registered_identity_rel_residual": 2.3136944572895646e-14,
+          "max_registered_step_identity_rel_residual": 2.6852396835414474e-17,
+          "max_registered_cum_identity_rel_residual": 2.3136944572895646e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C24_MU50_DT24_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.9047975276973807e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 3.0144914284157487e-15,
+          "max_registered_identity_rel_residual": 2.8540022958704804e-14,
+          "max_registered_step_identity_rel_residual": 2.695688086979352e-17,
+          "max_registered_cum_identity_rel_residual": 2.8540022958704804e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      },
+      "S3B0_C18_MU50_DT36_S202": {
+        "pass": true,
+        "errors": [],
+        "gate_GL": {
+          "pass": true,
+          "errors": [],
+          "max_w_b": 1.7920016074323226e-05,
+          "max_Pi_over_max_w_b": 0.0,
+          "sum_pos_subproj": 0.0,
+          "max_identity_rel_residual": 3.525951759685048e-15,
+          "max_registered_identity_rel_residual": 1.608886954982281e-14,
+          "max_registered_step_identity_rel_residual": 2.6774033809630193e-17,
+          "max_registered_cum_identity_rel_residual": 1.608886954982281e-14,
+          "cum_E_exit": 0.0
+        },
+        "min_j_bn_ok": true,
+        "min_am_jn_node_ok": true,
+        "cats_ok": true
+      }
+    },
+    "G3B0-NEG": {
+      "S3B0_C36_MU50_DT36_S202": {
+        "pass": true,
+        "n_attached": 0,
+        "n_separated": 7,
+        "n_domain_exit": 0,
+        "bar_theta_react_total_eps_deg": 0.0,
+        "all_disk_tail_am_jn_zero": true
+      },
+      "S3B0_C36_MU50_DT36_S101": {
+        "pass": true,
+        "n_attached": 0,
+        "n_separated": 7,
+        "n_domain_exit": 0,
+        "bar_theta_react_total_eps_deg": 0.0,
+        "all_disk_tail_am_jn_zero": true
+      }
+    },
+    "G3B0-C": {
+      "dt36_pair": {
+        "I_pinch": {
+          "pass": false,
+          "base": 0.11724843831767177,
+          "fine": 0.12570582890244097,
+          "rel_diff": 0.06727922371310957
+        },
+        "P_bar_W": {
+          "pass": true,
+          "base": 0.11511367985937769,
+          "fine": 0.1208883240868867,
+          "rel_diff": 0.04776841991256796
+        },
+        "P_dwell": {
+          "pass": false,
+          "base": 0.0,
+          "fine": 0.0,
+          "rel_diff": null
+        }
+      },
+      "dt24_pair": {
+        "I_pinch": {
+          "pass": false,
+          "base": 0.1501737641112043,
+          "fine": 0.16193201324458384,
+          "rel_diff": 0.07261225805684107
+        },
+        "P_bar_W": {
+          "pass": false,
+          "base": 0.14659724574743113,
+          "fine": 0.15506252514567326,
+          "rel_diff": 0.05459268375959589
+        },
+        "P_dwell": {
+          "pass": false,
+          "base": 0.0,
+          "fine": 0.0,
+          "rel_diff": null
+        }
+      },
+      "grid_18_24_36": {
+        "I_pinch": {
+          "pass": false,
+          "posthoc_amendment": true,
+          "amendment_id": "GC-1",
+          "x": [
+            0.14128096176539864,
+            0.1563141234373183,
+            0.11724843831767177
+          ],
+          "d1": 0.015033161671919648,
+          "d2": -0.03906568511964652,
+          "d1_rel": 0.1282163062265183,
+          "d2_rel": 0.33318725332445226,
+          "R": 0.3848175611378008,
+          "ga_ok": false,
+          "sat_ok": false,
+          "ord_ok": false,
+          "sat_only_no_order_proof": false,
+          "r_below_one_diag": true,
+          "sat": 0.02,
+          "ladder": "grid"
+        },
+        "P_bar_W": {
+          "pass": false,
+          "posthoc_amendment": true,
+          "amendment_id": "GC-1",
+          "x": [
+            0.12364647600767788,
+            0.15096060111957582,
+            0.11511367985937769
+          ],
+          "d1": 0.027314125111897944,
+          "d2": -0.03584692126019813,
+          "d1_rel": 0.23727957567914384,
+          "d2_rel": 0.3114045290185194,
+          "R": 0.7619657184402501,
+          "ga_ok": false,
+          "sat_ok": false,
+          "ord_ok": false,
+          "sat_only_no_order_proof": false,
+          "r_below_one_diag": true,
+          "sat": 0.02,
+          "ladder": "grid"
+        },
+        "P_dwell": {
+          "pass": true,
+          "posthoc_amendment": true,
+          "amendment_id": "GC-1",
+          "x": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "d1": 0.0,
+          "d2": 0.0,
+          "d1_rel": null,
+          "d2_rel": null,
+          "R": 0.0,
+          "ga_ok": true,
+          "sat_ok": true,
+          "ord_ok": false,
+          "sat_only_no_order_proof": true,
+          "r_below_one_diag": true,
+          "sat": 0.02,
+          "ladder": "grid"
+        }
+      },
+      "c309_windows_complete": true,
+      "c309_sensitivity_and_lc": {
+        "S3B0_C36_MU50_DT36H_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.1706944071319468,
+          "P_bar_W": 0.1208883240868867,
+          "P_bar_W_double": 0.08122220605588927,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        },
+        "S3B0_C36_MU50_DT36_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.15915049228484726,
+          "P_bar_W": 0.11511367985937769,
+          "P_bar_W_double": 0.06909167870250402,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        },
+        "S3B0_C36_MU50_DT36_S101": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.18171327166784965,
+          "P_bar_W": 0.12938398798897927,
+          "P_bar_W_double": 0.09818112035602972,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        },
+        "S3B0_C24_MU50_DT24H_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.19830256137700508,
+          "P_bar_W": 0.15506252514567326,
+          "P_bar_W_double": 0.12641762227913414,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        },
+        "S3B0_C24_MU50_DT36_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.19347521043402305,
+          "P_bar_W": 0.15096060111957582,
+          "P_bar_W_double": 0.12021437309456653,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        },
+        "S3B0_C24_MU50_DT24_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.18754066760504187,
+          "P_bar_W": 0.14659724574743113,
+          "P_bar_W_double": 0.11299145522657207,
+          "L_c_jn_total": 0.009115189839561682,
+          "L_c_theta_total": 0.01001122884862401,
+          "L_c_theta_over_L_c_jn": 1.0983017386180314
+        },
+        "S3B0_C18_MU50_DT36_S202": {
+          "windows_complete": true,
+          "P_bar_W_half": 0.15491793547714383,
+          "P_bar_W": 0.12364647600767788,
+          "P_bar_W_double": 0.09726990373139653,
+          "L_c_jn_total": 0.0,
+          "L_c_theta_total": 0.0,
+          "L_c_theta_over_L_c_jn": null
+        }
+      }
+    }
+  },
+  "wall_s": 27758.86,
+  "provenance": {
+    "git_head_sha": null,
+    "pinned_7_sources": {
+      "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+      "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+      "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+      "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762",
+      "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+      "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+      "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08"
+    },
+    "code_hashes": {
+      "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
+      "scripts/test_coating_mpm_stage3a.py": "38c8abeb57ced5c594bbb6cba86192436330a298ff6fe01c2b903bcb4faecb22",
+      "scripts/test_coating_stage3a0_amendment_and_contact.py": "e5cc39a405efa4afb53f06a9d5d4680cb7138f34d86d4a253ca2c3ef571a0a6c",
+      "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
+      "scripts/coating_mpm_cluster_stage2b.py": "55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591",
+      "scripts/coating_mpm_cluster_pilot.py": "b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09",
+      "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8"
+    },
+    "python_version": "3.10.20",
+    "numpy_version": "1.26.4",
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "stage3b_code_hashes": {
+      "scripts/coating_mpm_stage3b.py": "b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31",
+      "scripts/test_coating_mpm_stage3b.py": "d5420c356c7d8ba2b2ca12486859e7069b6ae4c6d32b31ca3b889e89c8b896e6",
+      "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
+      "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
+      "scripts/coating_mpm_cluster_stage2b.py": "55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591",
+      "scripts/coating_mpm_cluster_pilot.py": "b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09",
+      "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8",
+      "docs/reviews/coating_stage3b_and_3a2_prereg_draft_20261210.md": "43fbf80ab94186aa9c76ae979e6153e4156df042d5776785837d897fd39b450c"
+    }
+  },
+  "arm_statuses": {
+    "S3B0_C18_MU50_DT36_S202": "COMPLETE",
+    "S3B0_C24_MU50_DT24H_S202": "COMPLETE",
+    "S3B0_C24_MU50_DT24_S202": "COMPLETE",
+    "S3B0_C24_MU50_DT36_S202": "COMPLETE",
+    "S3B0_C36_MU50_DT36H_S202": "COMPLETE",
+    "S3B0_C36_MU50_DT36_S101": "COMPLETE",
+    "S3B0_C36_MU50_DT36_S202": "COMPLETE"
+  }
+}
