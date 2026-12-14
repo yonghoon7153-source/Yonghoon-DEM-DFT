@@ -1,0 +1,318 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "source_sha256": "cffab96c0c0a23cc45f540f95718c2db9d949c7816197be3efc1affaf7e9c967",
+  "readout_checksums": 8,
+  "mixing_checksums": 9,
+  "readout_archive": "3ad2134667f52bc19fe9254ec8ccc1c7b63f123fffa2ea3b577c02ee6ccdf9c8",
+  "primary_rules": {
+    "b2s3c": "na",
+    "count_rule": "observer",
+    "resumed_log": "rlc1"
+  },
+  "pairs": {
+    "B2S2": {
+      "seed": 15485863,
+      "kinds": [
+        "fresh",
+        "fresh"
+      ],
+      "observed": {
+        "AM_P": 134,
+        "AM_S": 708,
+        "SE": 99158
+      },
+      "id_type_radius_digest_equal": true,
+      "t0_file_hash_equal": false,
+      "se_frac_in_clusters": {
+        "U_pct": 73.99042941568003,
+        "C_pct": 72.19908630670244,
+        "delta_pp": -1.7913431089775913,
+        "exact_fraction": "-88813/4957900",
+        "frame_sd_pp": 1.3425669925831176
+      },
+      "se_attached_any_frac": {
+        "U_pct": 10.570412876419452,
+        "C_pct": 14.617247221605922,
+        "delta_pp": 4.04683434518647,
+        "exact_fraction": "2333/57650",
+        "frame_sd_pp": 0.9163921386125087
+      }
+    },
+    "B2S3": {
+      "seed": 86028121,
+      "kinds": [
+        "resumed",
+        "fresh"
+      ],
+      "observed": {
+        "AM_P": 132,
+        "AM_S": 710,
+        "SE": 99158
+      },
+      "id_type_radius_digest_equal": true,
+      "t0_file_hash_equal": false,
+      "se_frac_in_clusters": {
+        "U_pct": 74.18835595715927,
+        "C_pct": 72.50321708787995,
+        "delta_pp": -1.6851388692793319,
+        "exact_fraction": "-33419/1983160",
+        "frame_sd_pp": 1.0359701798766234
+      },
+      "se_attached_any_frac": {
+        "U_pct": 10.686671776356926,
+        "C_pct": 14.817826095726012,
+        "delta_pp": 4.131154319369088,
+        "exact_fraction": "409637/9915800",
+        "frame_sd_pp": 0.8251383100957781
+      }
+    },
+    "B2S4": {
+      "seed": 104395301,
+      "kinds": [
+        "resumed",
+        "resumed"
+      ],
+      "observed": {
+        "AM_P": 131,
+        "AM_S": 711,
+        "SE": 99158
+      },
+      "id_type_radius_digest_equal": true,
+      "t0_file_hash_equal": false,
+      "se_frac_in_clusters": {
+        "U_pct": 74.04587627826298,
+        "C_pct": 72.26419451784021,
+        "delta_pp": -1.7816817604227597,
+        "exact_fraction": "-44167/2478950",
+        "frame_sd_pp": 1.1545984302430747
+      },
+      "se_attached_any_frac": {
+        "U_pct": 10.572147481796728,
+        "C_pct": 14.807257104822606,
+        "delta_pp": 4.235109623025878,
+        "exact_fraction": "83989/1983160",
+        "frame_sd_pp": 0.853041402072092
+      }
+    }
+  },
+  "primary": {
+    "se_frac_in_clusters": {
+      "mean_pp": -1.752721246226561,
+      "sd_pp": 0.058727069306687765,
+      "half_pp": 0.14588603501018946,
+      "ci95_pp": [
+        -1.8986072812367503,
+        -1.6068352112163715
+      ],
+      "criterion": false,
+      "category": "direction_only"
+    },
+    "se_attached_any_frac": {
+      "mean_pp": 4.137699429193812,
+      "sd_pp": 0.0943081327794151,
+      "half_pp": 0.23427424053044948,
+      "ci95_pp": [
+        3.903425188663362,
+        4.3719736697242615
+      ],
+      "criterion": true,
+      "category": "practical"
+    }
+  },
+  "auxiliary_n4": {
+    "se_frac_in_clusters": {
+      "seeds_pp": [
+        -1.8145888380160955,
+        -1.7913431089775913,
+        -1.6851388692793319,
+        -1.7816817604227597
+      ],
+      "mean_pp": -1.7681881441739447,
+      "sd_pp": 0.0570626454699347,
+      "ci95_pp": [
+        -1.8589876522118416,
+        -1.6773886361360477
+      ]
+    },
+    "se_attached_any_frac": {
+      "seeds_pp": [
+        4.003660824139253,
+        4.04683434518647,
+        4.131154319369088,
+        4.235109623025878
+      ],
+      "mean_pp": 4.104189777930172,
+      "sd_pp": 0.10208298674837812,
+      "ci95_pp": [
+        3.9417527773414838,
+        4.26662677851886
+      ]
+    }
+  },
+  "Q1": "E0 기준은 같은 시드 E0 가 아니다 — 기존 E0 (잡 366423 · 시드 32452843) 의 시드 칸만 면제했다. 면제 근거: 등록이 '기존 E0 기준' 을 이름하고 (`docs/reviews/mixer_b2_prereg_20261124/ladder.md` §2) 기존 E0 는 이것 하나뿐이다 · 등록 관측기 (`qualify_reference`) 는 같은 시드를 요구한다 · 나머지 기준 칸 (기하 · 상 · 계획 수 · 밀도 세대 · 축 · NP) 은 등록 함수가 대조했다 · 같은 시드 E0 는 돌리지 않았다 (1저자 12-09).",
+  "auxiliary_M": {
+    "16x16x4": {
+      "seed_differences": [
+        -0.04312725668376749,
+        -0.056944772712378966,
+        -0.03331925738224084
+      ],
+      "mean": -0.044463762259462435,
+      "sd": 0.011869327235317325,
+      "S0_over_SR": "2.41–2.70",
+      "above_one": 8
+    },
+    "12x12x3": {
+      "seed_differences": [
+        -0.016087141238169234,
+        -0.020559037932264768,
+        -0.026665379283211554
+      ],
+      "mean": -0.021103852817881852,
+      "sd": 0.00531012217176664,
+      "S0_over_SR": "3.39–3.73",
+      "above_one": 78
+    },
+    "8x8x2": {
+      "seed_differences": [
+        -0.015953538063217865,
+        -0.017607134251920398,
+        -0.01849694543111835
+      ],
+      "mean": -0.017352539248752203,
+      "sd": 0.0012906758777870137,
+      "S0_over_SR": "13.27–13.72",
+      "above_one": 1
+    }
+  },
+  "E0": {
+    "sr_exact_matches": 3,
+    "counts": {
+      "AM_P": 136,
+      "AM_S": 693,
+      "SE": 99171
+    },
+    "job": "366423",
+    "seed": 32452843
+  },
+  "both_practical_directions": false,
+  "paired_frame_sd_range_pp": "0.83–1.34",
+  "qc_pass": 18,
+  "frame_grid_values": 1800,
+  "above_one": 87,
+  "max_M_print": "1.0982",
+  "M_frame_sd_range": "0.074–0.112",
+  "ledger_at_pin": {
+    "MGN-01": [
+      "P1",
+      "open",
+      ""
+    ],
+    "MGN-02": [
+      "P1",
+      "open",
+      ""
+    ],
+    "MGN-03": [
+      "P1",
+      "open",
+      ""
+    ],
+    "MGN-04": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MGN-05": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MGN-06": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MGN-07": [
+      "P1",
+      "open",
+      ""
+    ],
+    "MXB2P-01": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MXB2R-P201": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MXB2R-P202": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MXB2R-P203": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MXB2R-P301": [
+      "P3",
+      "open",
+      ""
+    ],
+    "MXB2R-P302": [
+      "P3",
+      "open",
+      ""
+    ],
+    "MB2RS-P201": [
+      "P2",
+      "claimed_fixed",
+      "67878c1fe"
+    ],
+    "MB2RS-P202": [
+      "P2",
+      "claimed_fixed",
+      "67878c1fe"
+    ],
+    "MB2RS-P301": [
+      "P3",
+      "claimed_fixed",
+      "67878c1fe"
+    ],
+    "MB2RS-P302": [
+      "P3",
+      "claimed_fixed",
+      "67878c1fe"
+    ],
+    "MB2RS-P303": [
+      "P3",
+      "open",
+      ""
+    ],
+    "MB2MX-P201": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MB2MX-P202": [
+      "P2",
+      "open",
+      ""
+    ],
+    "MB2MX-P301": [
+      "P3",
+      "open",
+      ""
+    ],
+    "MB2MX-P302": [
+      "P3",
+      "open",
+      ""
+    ]
+  },
+  "checks": "PASS"
+}
