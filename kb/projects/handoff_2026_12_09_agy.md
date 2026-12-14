@@ -389,6 +389,11 @@ evidenceScope: multi-source-primary
   - **`GG` (DEM 03 2단계 · `codex_GG_reply_dem03_gb_stage2_tools_r10_2026_12_14.md` · ZIP 227/227 `619e057d311e…` · 5/5 JSON 일치)**: **010 조건부 GO · P0 0건 · P3 0건 · Q2 전부 유지** / 111→110·승계 NO-GO (`P1-1` `tprnfor=.true.` 힘 블록 전체/헤더 누락 차단 · `P1-2` 자식 `.in` 허용 3줄 namelist 위치 보존 제자리 비교 · `P2` BFGS 요약 상한·공백/대소문자 통일).
   - **`GH` (DEM 03 θ V1 단독 · `codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md` · ZIP 126/126 `ee38e45af482…` · 5/5 JSON 일치)**: **GE P0-2 완전 해소 · GE 71건/GB 14건/신규 14건/Q2 무변경 3파일 전부 통과** / V1 단독 NO-GO (`relax_uma_d3.py` 1파일 `P0-1` 1건 + 비차단 `P2` 루트 ndarray 통일 · Codex `gh_differential.py` 21+96 검증 완료).
 
+- **12-14 23:25 KST (`GF` Li₂S 최종 GO 마감 · `GG`/`GH` R10 병렬 수정 완료 · 통합 교차 검증 · 11차 좁은 재승인 프롬프트 `GI` · `GJ` 작성 · 통합 코드 기준 `105308532`)**:
+  - **`GF` (Li₂S 양극 도핑 · `52fb5d5c2` · ✅ 공식 봉인 + 0단계 최종 GO — 별도 11차 Codex 재심 불필요)**: 유일 해제조건 `P1` (`_dec_sub` 0-피연산자 4줄) + 비차단 `P2`/`P3` 전건 반영 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변 · `li2s_screen` 157/157 · 핵심 변이 183/183 RED · `gf_precision` 15/15 0불일치 + 산술 432/432 + `gf_nonblocking` 전부 통과) → `kgy` 실물 봉인·0단계 즉시 투입 가능.
+  - **`GH` → `GJ` (DEM 03 θ V1 단독 · `f160581c4` · `relax_uma_d3.py` 단일 파일만 수정)**: `gb_theta_uma.py` (`b7230a7b…`) · `run_gb_theta_uma_ibb.sbatch` (`73ab9b9d…`) 바이트 동일·무변경 — 유일 차단 `P0-1` + `P2` 해결 (`183/183` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · 209건 오봉인 0건) → `kb/reviews/codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md`.
+  - **`GG` → `GI` (DEM 03 2단계 · `105308532`)**: `gb_rigid_separation.py` · `run_gb_relax_ibb.sbatch` (`a2c302fdae8c…`) · `watch_qe_chain_ibb.sh` · `gb_relax_mutations.py` · `test_run_gb_relax_ibb.sh` · 블록시험 모의 `pw.x` 2종 + §19 핀 3곳 동기화 — P1 2 + P2 1 전건 해결 (`574/574` · `38/38` · `312/312` · `229/229` · `36/36` · 블록 `17(6)`/`33(15)`/`50(30)` · 변이 `176/176` RED · 1단계 3/3 · R0 4/4+6/6 · `GH`+`GG` 통합 `fm_joint` 100% PASS · `gg_*` 5종 전건 교정) → `kb/reviews/codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md`.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

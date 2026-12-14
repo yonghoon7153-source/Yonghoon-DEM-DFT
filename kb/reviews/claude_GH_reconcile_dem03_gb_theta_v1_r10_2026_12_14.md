@@ -7,7 +7,7 @@ letter: GH
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · GE P0-2 해제 & GE 71건/GB 14건/Q2 통과 · ZIP 126/126 & 반례 5/5 일치 · relax_uma_d3 P0-1 1건 + P2 1건 처분 착수)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R10 relax_uma_d3.py 1파일 수정 완료 105308532 · gb_theta_uma/러너 무변경 · 183/355/142/158 · 변이 57/57 RED · 11차 GJ 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -33,4 +33,4 @@ evidenceScope: multi-source-primary
 | **P2** · 루트 평탄 `ndarray` 지원 통일 (`relax_uma_d3.py:619–626`) | P2 | 비차단 | 평탄한 루트 상태 사전에서도 `state_dict` 내부와 동일하게 `torch.Tensor` 및 `np.ndarray` 를 일관되게 허용·검증(`root_none` PASS, `root_mismatch`/`root_late` 차단) |
 
 ## 2. 다음 절차
-- **`tools/wad/relax_uma_d3.py` 단일 파일만** 수정 (`gb_theta_uma.py` · 러너 `73ab9b9d…` 무변경 유지) 후 11차 좁은 재확인 (`GJ`) → GO 즉시 `ibb` GPU 1장 V1 발사.
+- ✅ **R10 수정 완료 (f160581c4 · 통합 코드 기준 `105308532`)**: **`tools/wad/relax_uma_d3.py` 단일 파일만 수정** (`gb_theta_uma.py` `b7230a7b…` · `run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — 유일 잔여 차단 `P0-1` + 비차단 `P2` 전건 해결 (`183/183` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · `gh_*`/`ge_*`/`gb_extra`/`fy_live` 209건 오봉인 0건) → 11차 좁은 재승인 프롬프트 `kb/reviews/codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` 작성.

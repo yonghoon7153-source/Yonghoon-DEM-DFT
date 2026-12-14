@@ -216,6 +216,8 @@ evidenceScope: multi-source-primary
 | GF | 2026-12-14 | `codex_GF_prompt_li2s_cathode_doping_r10_2026_12_14.md` | `codex_GF_reply_li2s_cathode_doping_r10_2026_12_14.md` · 대조표 `claude_GF_reconcile_li2s_cathode_doping_r10_2026_12_14.md` | 회신 수령 완료 2026-12-14 (공식 봉인 GO 유지 · 0단계 조건부 GO · 별도 11차 재심 불필요 · codex_GF_reply_li2s_cathode_doping_r10_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GG | 2026-12-14 | `codex_GG_prompt_dem03_gb_stage2_tools_r10_2026_12_14.md` | `codex_GG_reply_dem03_gb_stage2_tools_r10_2026_12_14.md` · 대조표 `claude_GG_reconcile_dem03_gb_stage2_tools_r10_2026_12_14.md` | 회신 수령 완료 2026-12-14 (010 조건부 GO · 111-110/승계 NO-GO · P0 0건 · P1 2 + P2 1 · codex_GG_reply_dem03_gb_stage2_tools_r10_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GH | 2026-12-14 | `codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md` | `codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md` · 대조표 `claude_GH_reconcile_dem03_gb_theta_v1_r10_2026_12_14.md` | 회신 수령 완료 2026-12-14 (V1 단독 NO-GO · GE P0-2 해제 · relax_uma_d3 P0-1 1건만 · codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
+| GI | 2026-12-14 | `codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` | — | 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — 코드 기준 105308532 · 회신 오면 codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md 로 원문 보존) | — |
+| GJ | 2026-12-14 | `codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` | — | 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — V1 단독 relax_uma_d3.py 1파일 한정 · gb_theta_uma/러너 무변경 · 코드 기준 105308532 · 회신 오면 codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md 로 원문 보존) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 

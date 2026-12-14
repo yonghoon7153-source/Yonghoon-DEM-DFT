@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-14 · managed-files: 793
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-14 · managed-files: 795
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 584건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 586건)
 - 2026-12-14 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-14 · `kb/reviews/claude_FW_reconcile_li2s_cathode_doping_r7_2026_12_14.md` — FW 처분표 — Li₂S 양극 도핑 FT 7차 재확인 (Codex FW · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-14 · `kb/reviews/claude_FX_reconcile_dem03_gb_stage2_tools_r7_2026_12_14.md` — FX 처분표 — DEM 요청문 03 2단계 Σ1 이완 FU 7차 재확인 (Codex FX · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
@@ -215,7 +215,7 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (421)
+## reviews/ (423)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
 - `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-14 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
@@ -537,6 +537,8 @@
 - `kb/reviews/codex_GG_reply_dem03_gb_stage2_tools_r10_2026_12_14.md` — Codex GG 회신 — DEM 요청문 03 2단계 Σ1 이완 GD 10차 재확인 (6463ae555 · dcc92997d) — 010 조건부 GO · 111-110/승계 NO-GO (P0 0건 · P1 2 · P2 1 · P3 0)  (2026-12-14 · 수령 2026-12-14 (010 조건부 GO · 111-110/승계…)
 - `kb/reviews/codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md` — GH 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex GE 수정 v10) 좁은 재확인 — relax_uma_d3.py 1파일 허용 컨테이너·메타데이터 화이트리스트 및 위임 차단 V1 단독 GO 여부  (2026-12-14 · 회신 수령 완료 2026-12-14 (V1 단독 NO-GO · GE …)
 - `kb/reviews/codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md` — Codex GH 회신 — DEM 요청문 03 θ V1 단독 GE 10차 재확인 (6463ae555 · dcc92997d) — V1 단독 NO-GO (GE P0-2 해제 · GE 71건/GB 14건/Q2 통과 · relax_uma_d3 P0-1 1건 + 비차단 P2 1건)  (2026-12-14 · 수령 2026-12-14 (V1 단독 NO-GO · GE P0-2 해…)
+- `kb/reviews/codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` — GI 프롬프트 — DEM 요청문 03 2단계 Σ1 쌍정 이완 도구 · 실행기 · 감시기 · 제출 블록 (Codex GG 수정 v11) 좁은 재확인 — 010 자동 인계 · 111/110 순차 제출 · 재시도 승계 GO 여부  (2026-12-14 · 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — 코드 …)
+- `kb/reviews/codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` — GJ 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex GH 수정 v11) 좁은 재확인 — relax_uma_d3.py 1파일 P0-1(유일 잔여 차단) + P2 해소 V1 단독 GO 여부  (2026-12-14 · 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — V1 …)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))
 - `kb/reviews/codex_I_neb_cc333_worth_it_2026_08_27.md` — 교차리뷰 I — 3주짜리 NEB 를 재개할 값어치가 있나 (싼 우회로가 물리적으로 막혔다)  (2026-08-27 · 회신완료)

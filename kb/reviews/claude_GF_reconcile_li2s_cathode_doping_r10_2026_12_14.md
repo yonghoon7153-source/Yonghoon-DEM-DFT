@@ -7,7 +7,7 @@ letter: GF
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · 공식 봉인 GO 유지 · 0단계 조건부 GO · P0 해소 · 별도 11차 재심 불필요 · _dec_sub 4줄 + P2/P3 수정 착수)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ✅ 공식 봉인 + 0단계 진입 최종 GO 마감 · 해제조건 _dec_sub + P2/P3 완료 105308532 · li2s_screen 157/157 · 핵심변이 183/183 RED · 별도 11차 재심 불필요)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -34,4 +34,4 @@ evidenceScope: multi-source-primary
 | **P3** · `_dump` `fsync` 의 `EIO`/`ENOSPC` 오류 무시 (`8108–8112`) | P3 | 비차단 | `fsync` 에서 `EINVAL`/`EBADF`/`EROFS` 외 실제 I/O 오류(`EIO`, `ENOSPC` 등)는 재발생시켜 교체 중단 및 임시파일 정리 |
 
 ## 2. 다음 절차
-- 즉시 위 3건 반영·검증 완료로 **Li₂S 양극 도핑 공식 봉인 + 0단계 생산 진입 최종 GO 마감** (별도 11차 Codex 재심 불필요).
+- ✅ **R10 최종 마감 완료 (52fb5d5c2 · 통합 코드 기준 `105308532` · 공식 봉인 + 0단계 최종 GO — 별도 11차 Codex 재심 불필요)**: 유일 해제조건 `P1` (`_dec_sub` 0-피연산자 exact precision) + 비차단 `P2`/`P3` 전건 반영 및 검증 완료 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변 · `li2s_screen` 157/157 · 핵심 변이 183/183 RED · `gf_precision` 15/15 0불일치 + 산술 432/432 + `gc_hops` 28+8 + `gf_nonblocking` 전부 통과) → `kgy` 실물 봉인·0단계 착수 준비 완료.

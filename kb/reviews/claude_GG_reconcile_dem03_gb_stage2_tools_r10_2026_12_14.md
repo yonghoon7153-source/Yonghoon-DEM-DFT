@@ -7,7 +7,7 @@ letter: GG
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · 010 조건부 GO · P0 0건 · Q2 전부 유지 · ZIP 227/227 & 반례 5/5 일치 · P1 2 + P2 1 처분 착수)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R10 수정 완료 105308532 · 574/574 · 실행기 312/312 · 감시기 229/229 · 변이 176/176 RED · §19 핀 a2c302fdae8c… · 11차 GI 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -34,4 +34,4 @@ evidenceScope: multi-source-primary
 | **P2** · BFGS 요약 공백·대소문자 통일 검출 및 `bfgs steps` 상한 대조 (`gb_rigid_separation.py:2758–2797`) | P2 | 실패 부모 승계 | 대소문자·다중 공백 포함 BFGS 요약 후보 통일 계수 및 `bfgs steps <= nstep` · `<= scf cycles` 검증(정상 거절 스텝 허용) |
 
 ## 2. 다음 절차
-- 위 3건 일괄 수정 + §19 3곳 핀 동기화 후 11차 좁은 재확인 (`GI`).
+- ✅ **R10 수정 완료 (105308532 · 통합 코드 기준 `105308532`)**: P1 2 + P2 1 전건 반영 및 §19 핀 `a2c302fdae8c…` 동기화 (`574/574` · 실행기 `312/312` · 감시기 `229/229` · 변이 `176/176` RED · `GH`+`GG` 통합 `fm_joint` 100% PASS · `gg_*` 5종 전건 교정) → 11차 좁은 재승인 프롬프트 `kb/reviews/codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` 작성.
