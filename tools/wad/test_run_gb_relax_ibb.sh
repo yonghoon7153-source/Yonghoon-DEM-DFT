@@ -89,6 +89,25 @@ V["fnormbad"] = _g3c[0] + _fhd + _g3c[1] + _fhd + _g3c[2].replace(_f1_tok, _f1_t
 V["xbfgsfail"] = _g3.replace("     End of BFGS Geometry Optimization", "     bfgs failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization", 1)
 _pbe6 = "".join("     The " + h_ + " to forces\n" + _g3mr for h_ in ("non-local contrib. ", "ionic contribution ", "local contribution ", "core correction contribution", "Hubbard contrib.   ", "SCF correction term"))
 V["qenamed6"] = _g3[:_g3.rindex(_ft)] + _pbe6 + _g3[_g3.rindex(_ft):]
+import re as _re
+_drop_fb = lambda v_: _re.sub(r"(?ms)^ +Forces acting on atoms.*?^ +Total force =[^\n]*\n", "", v_)
+_drop_nat = lambda v_: _re.sub(r"(?m)^ +number of atoms/cell.*\n", "", v_)
+_bad_nat = lambda v_: _re.sub(r"(?m)^( +number of atoms/cell += +)\d+", lambda m_: m_.group(1) + "1", v_)
+_drop_tot = lambda v_: _re.sub(r"(?m)^ +Total force =.*\n", "", v_)
+V["fabsent1"] = _drop_fb(_g1)
+V["fabsent3"] = _drop_fb(_g3)
+V["natabsent"] = _drop_nat(_g3)
+V["natbad"] = _bad_nat(_g3)
+V["xbfgsfail_sp"] = _g3.replace("     End of BFGS Geometry Optimization", "     bfgs  failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization", 1)
+V["xbfgsfail_uc"] = _g3.replace("     End of BFGS Geometry Optimization", "     BFGS failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization", 1)
+V["bfgssteps999"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   2 scf cycles and 999 bfgs steps", 1)
+V["bfgssteps5"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   2 scf cycles and   5 bfgs steps", 1)
+V["bfgssteps2"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   2 scf cycles and   2 bfgs steps", 1)
+V["nat1_ok"] = f(["Li"], st[:1], final_pos=pos[:1])
+V["scffabsent"] = _drop_fb(V["scfgood"])
+V["scfnatabsent"] = _drop_nat(V["scfgood"])
+V["scfnatbad"] = _bad_nat(V["scfgood"])
+V["scftotdrop"] = _drop_tot(V["scfgood"])
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -113,8 +132,14 @@ printf ' %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\n     Error in routine cdiaghg
 mkfake() {  # WITH_SCF=1 이면 03 강체 scf 단계 · R0_2 = NGPU=2 장마다 어림 (기본 12.00) · KEEP_HOME=1 이면 옛 계산 폴더를 남긴다
   [ "${KEEP_HOME:-0}" = 1 ] || { chmod -R u+w "$T/home" 2>/dev/null; rm -rf "$T/home"; }; rm -rf "$T/src" "$T/repo" "$T/bin" "$T/mpi"
   mkdir -p "$T/home/work/pseudo" "$T/src" "$T/repo/tools/lib" "$T/bin" "$T/mpi/lib" "$T/mpi/bin"
-  for i in 01_gb_relax 02_open_relax; do printf "&CONTROL\n    calculation = 'relax'\n    outdir      = './tmp_%s'\n/\n" "$i" > "$T/src/$i.in"; done
-  [ "${WITH_SCF:-0}" = 1 ] && printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n/\n" > "$T/src/03_rigid_d08p00.in"
+  for i in 01_gb_relax 02_open_relax; do if [ "${NO_NAT_IN:-0}" = 1 ]; then printf "&CONTROL\n    calculation = 'relax'\n    outdir      = './tmp_%s'\n    tprnfor     = .true.\n    nstep       = %s\n/\n" "$i" "${NSTEP_VAL:-200}" > "$T/src/$i.in"; else printf "&CONTROL\n    calculation = 'relax'\n    outdir      = './tmp_%s'\n    tprnfor     = .true.\n    nstep       = %s\n/\n&SYSTEM\n    nat         = 2\n/\n" "$i" "${NSTEP_VAL:-200}" > "$T/src/$i.in"; fi; done
+  if [ "${WITH_SCF:-0}" = 1 ]; then
+    if [ "${SCF_NO_TPRNFOR:-0}" = 1 ]; then
+      printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n/\n&SYSTEM\n    nat         = 2\n/\n" > "$T/src/03_rigid_d08p00.in"
+    else
+      printf "&CONTROL\n    calculation = 'scf'\n    outdir      = './tmp_03_rigid_d08p00'\n    tprnfor     = .true.\n/\n&SYSTEM\n    nat         = 2\n/\n" > "$T/src/03_rigid_d08p00.in"
+    fi
+  fi
   echo '{"mode":"relax","states":[{"tag":"01_gb_relax","state":"gb"},{"tag":"02_open_relax","state":"open"}],"r0":{"per_card_GB":{}}}' > "$T/src/manifest.json"
   printf 'N=2\nLIMIT_GB=23\nNGPU=1 PER_CARD_GB=10.00 BASIS=시험 한 장\nNGPU=2 PER_CARD_GB=%s BASIS=시험 두 장\nNGPU=3 PER_CARD_GB=none BASIS=식 없음\n' "${R0_2:-12.00}" > "$T/src/R0.txt"
   (cd "$T/src" && sha256sum 0*.in manifest.json R0.txt > SHA256SUMS)
@@ -197,17 +222,27 @@ mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ra
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 6 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt" && grep -qx "fcontrib relax 1" "$T/outs/verdict.txt" && grep -qx "qenamed6 relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban dropmidpos droponecnt dropcntpos dupfrows dupftot dupftot_s dupfng fcontrib postfinhdr postfinconv dupfwrite dupfbfgs ftotnan ftotdrop fshort f1short fcshort fextra fnormbad xbfgsfail qenamed6; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 7 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt" && grep -qx "fcontrib relax 1" "$T/outs/verdict.txt" && grep -qx "qenamed6 relax 1" "$T/outs/verdict.txt" && grep -qx "bfgssteps2 relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban dropmidpos droponecnt dropcntpos dupfrows dupftot dupftot_s dupfng fcontrib postfinhdr postfinconv dupfwrite dupfbfgs ftotnan ftotdrop fshort f1short fcshort fextra fnormbad xbfgsfail qenamed6 fabsent1 fabsent3 natabsent natbad xbfgsfail_sp xbfgsfail_uc bfgssteps999 bfgssteps5; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
   wv=$(watchv 40); chk "4 감시 $v" "[ \"\$(echo \"$wv\" | grep -c '걸림: 01_gb_relax')\" = \"\$((1 - $want))\" ]"   # 감시 화면 ok_out = 실행기 = r1_check
 done
-for v in scfgood scfnc; do
+for v in scfgood scfnc scffabsent scfnatabsent scfnatbad scftotdrop; do
   WITH_SCF=1 mkfake; rc=$(run 41 MODE_03_rigid_d08p00=$v); want=$(sed -n "s/^$v scf //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
+  wv=$(watchv 41); chk "4 감시 $v" "[ \"\$(echo \"$wv\" | grep -c '걸림: 03_rigid_d08p00')\" = \"\$((1 - $want))\" ]"
 done
+# GG P1-1 양성 V3b 스타일(tprnfor 미선언) scf 힘 블록 없음 허용 + GG P2 음성 nstep=1 상한(2 scf cycles, 2 bfgs steps) 차단
+WITH_SCF=1 SCF_NO_TPRNFOR=1 mkfake; rc=$(run 411 MODE_03_rigid_d08p00=scffabsent); wv=$(watchv 411)
+chk "4 gg_v3b_no_tprnfor" '[ "$rc" = 0 ] && echo "$wv" | grep -q "3/3" && ! echo "$wv" | grep -q "걸림: 03_rigid_d08p00"'
+NSTEP_VAL=1 mkfake; rc=$(run 412 MODE_01_gb_relax=bfgssteps2); wv=$(watchv 412)
+chk "4 gg_nstep_limit" '[ "$rc" = 4 ] && echo "$wv" | grep -q "걸림: 01_gb_relax"'
+NO_NAT_IN=1 mkfake; rc=$(run 413 MODE_01_gb_relax=natabsent); wv=$(watchv 413)
+chk "4 gg_nat_absent_no_in_nat" '[ "$rc" = 4 ] && echo "$wv" | grep -q "걸림: 01_gb_relax"'
+mkfake; rc=$(run 414 MODE_01_gb_relax=nat1_ok); wv=$(watchv 414)
+chk "4 gg_exp_nat_mismatch_selfconsistent" '[ "$rc" = 4 ] && echo "$wv" | grep -q "걸림: 01_gb_relax"'
 mkfake; rc=$(run 42 MODE_01_gb_relax=nobfgs); chk 4 'grep -q "bfgs converged 없음" "$(J 42)/STOPPED.txt"'
 mkfake; rc=$(run 43 MODE_01_gb_relax=maxstep); chk 4 'grep -q "최대 스텝" "$(J 43)/STOPPED.txt"'
 mkfake; rc=$(run 44 MODE_01_gb_relax=donemiss); chk 4 'grep -q "STOP 01_gb_relax rc=4 (JOB DONE 없음 — " "$(J 44)/STOPPED.txt"'

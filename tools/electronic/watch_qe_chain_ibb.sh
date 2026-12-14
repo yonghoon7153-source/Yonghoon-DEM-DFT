@@ -23,8 +23,71 @@ set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다 (cut -c 는 바이트)
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" 2>/dev/null | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }   # 줄이 없으면 QE 기본값
-last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·경계 좌표/카운터·힘 블록 중복·후행 기록 검사 (FR/FU/FX/GA)
-  awk -v calc="${2:-}" '
+last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation · [$3 = expected_nat] — 모든 이온 단계 SCF 유한 에너지·수렴 문구·헤더 원자 수·입력 대조·전 주기 힘 블록·BFGS 스텝 상한·경계 좌표/카운터·후행 기록 검사 (FR/FU/FX/GA/GD/GG)
+  local out_f="$1" calc_k="${2:-}" exp_nat="${3:-}" in_f="" exp_f=0 exp_nstep=0 in_meta=""
+  case "$out_f" in
+    *.out) in_f="${out_f%.out}.in" ;;
+  esac
+  if [ -n "$in_f" ] && [ -s "$in_f" ]; then
+    in_meta=$(awk '
+      BEGIN { nl = ""; nat_v = 0; nat_n = 0; tprn = 0; nstep_v = 0; nstep_n = 0; sq = sprintf("%c", 39) }
+      {
+        line = $0; s = ""; q = ""
+        for (i = 1; i <= length(line); i++) {
+          ch = substr(line, i, 1)
+          if (q != "") { s = s ch; if (ch == q) q = "" }
+          else if (ch == sq || ch == "\"") { q = ch; s = s ch }
+          else if (ch == "!") break
+          else s = s ch
+        }
+        gsub(/^[ \t]+|[ \t]+$/, "", s)
+        if (s == "") next
+        ls = tolower(s)
+        if (ls ~ /^&[a-z_][a-z0-9_]*/) {
+          sub(/^&/, "", ls); sub(/[^a-z0-9_].*$/, "", ls); nl = ls; next
+        }
+        if (s ~ /^\/([ \t]*$|[ \t])/) { nl = ""; next }
+        if (ls ~ /^(atomic_species|atomic_positions|cell_parameters|k_points|constraints|occupations|atomic_forces)([ \t(]|$)/) { nl = ""; next }
+        if (nl == "system") {
+          t = ls
+          while (match(t, /(^|[ \t,])nat[ \t]*=[ \t]*[0-9]+([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            nat_n++; nat_v = tok + 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+        } else if (nl == "control") {
+          t = ls
+          while (match(t, /(^|[ \t,])tprnfor[ \t]*=[ \t]*\.(true|false|t|f)\.([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            tprn = (tok == ".true." || tok == ".t.") ? 1 : 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+          t = ls
+          while (match(t, /(^|[ \t,])nstep[ \t]*=[ \t]*[0-9]+([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            nstep_n++; nstep_v = tok + 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+        }
+      }
+      END {
+        printf "%d %d %d\n", (nat_n == 1 && nat_v >= 1 ? nat_v : 0), tprn, (nstep_n == 1 && nstep_v >= 1 ? nstep_v : 0)
+      }
+    ' "$in_f")
+    if [ -n "$in_meta" ]; then
+      set -- $in_meta
+      [ -z "$exp_nat" ] && [ "${1:-0}" -gt 0 ] && exp_nat="$1"
+      [ "${2:-0}" = 1 ] && exp_f=1
+      [ "${3:-0}" -gt 0 ] && exp_nstep="$3"
+    fi
+  fi
+  case "$calc_k" in
+    relax|vc-relax) exp_f=1 ;;
+  esac
+  awk -v calc="$calc_k" -v exp_nat="${exp_nat:-0}" -v exp_f="$exp_f" -v exp_nstep="$exp_nstep" '
     function parse3(rest, arr,    k) {
       for (k = 1; k <= 3; k++) {
         sub(/^[ \t]+/, "", rest)
@@ -33,6 +96,16 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         rest = substr(rest, RSTART + RLENGTH)
       }
       return (rest ~ /^[ \t]*$/)
+    }
+    function close_tau_blk() {
+      if (!in_tau) return
+      if (tau_cnt > 0 && nat > 0 && tau_cnt != nat) nat_bad = 1
+      in_tau = 0; tau_cnt = 0
+    }
+    function close_pos_blk() {
+      if (!in_pos_blk) return
+      if (pos_cnt > 0 && nat > 0 && pos_cnt != nat) nat_bad = 1
+      in_pos_blk = 0; pos_cnt = 0
     }
     function close_force_blk() {
       if (!in_f) return
@@ -49,16 +122,34 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
     }
     BEGIN {
       ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
-      bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
+      bfgs_seen=0; bfgs_cyc=0; bfgs_steps=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
       cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
       pos_since_e=0; cnum_since_e=0; missing_mid_pos=0; missing_mid_cnum=0
       in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0; f_sumsq=0; f_ref_nat=0
-      nat=0; nat_bad=0
+      nat=0; nat_seen=0; nat_bad=0
+      in_tau=0; tau_cnt=0; in_pos_blk=0; pos_cnt=0
       conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
       in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
     }
+    in_tau {
+      if ($0 ~ /^[ \t]*[0-9]+[ \t]+[A-Za-z][A-Za-z]?[ \t]+tau\([ \t]*[0-9]+\)[ \t]*=/) { tau_cnt++; next }
+      if ($0 ~ /^[ \t]*$/) { if (tau_cnt > 0) close_tau_blk(); next }
+      close_tau_blk()
+    }
+    in_pos_blk {
+      if ($0 ~ /^[ \t]*[A-Z][a-z]?[ \t]+-?[0-9]+\.[0-9]+[ \t]+-?[0-9]+\.[0-9]+[ \t]+-?[0-9]+\.[0-9]+[ \t]*$/) { pos_cnt++; next }
+      if ($0 ~ /^[ \t]*$/ && pos_cnt == 0) next
+      close_pos_blk()
+    }
+    /^[ \t]*site n\.[ \t]+atom[ \t]+positions[ \t]*\(/ {
+      close_tau_blk()
+      in_tau = 1; tau_cnt = 0
+      next
+    }
     /^[ \t]*number of atoms\/cell[ \t]*=/ {
+      nat_seen++
+      if (nat_seen > 1) { nat_bad = 1; next }
       if (match($0, /^[ \t]*number of atoms\/cell[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
         nv = $0
         sub(/^.*=[ \t]*/, "", nv)
@@ -80,6 +171,11 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     in_fin {
+      if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        close_pos_blk()
+        in_pos_blk = 1; pos_cnt = 0
+        next
+      }
       if (calc == "relax") {
         if ($0 ~ /^[ \t]*![ \t]+total energy[ \t]*=/) post_fin_e++
         else if ($0 ~ /^[ \t]*Self-consistent Calculation([ \t]|$)/) post_fin_e++
@@ -88,25 +184,30 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         else if ($0 ~ /^[ \t]*Total force[ \t]*=/) post_fin_f++
         else if ($0 ~ /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/) post_fin_f++
         else if ($0 ~ /convergence has been achieved/) post_fin_conv++
-        else if ($0 ~ /bfgs (converged|failed)/) bfgs_bad = 1
+        else if (tolower($0) ~ /bfgs[ \t]+(converged|failed)/) bfgs_bad = 1
       }
       next
     }
-    /bfgs failed/ {
+    tolower($0) ~ /bfgs[ \t]+failed/ {
       close_force_blk()
       bfgs_bad = 1
       next
     }
-    /bfgs converged/ {
+    tolower($0) ~ /bfgs[ \t]+converged/ {
       close_force_blk()
       bfgs_seen++
       if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
         s = substr($0, RSTART, RLENGTH)
-        sub(/^bfgs converged in[ \t]+/, "", s)
-        sub(/[ \t]+scf cycles.*/, "", s)
-        bc = s + 0
-        if (bc < 1) bfgs_bad = 1
-        else bfgs_cyc = bc
+        sc = s
+        sub(/^bfgs converged in[ \t]+/, "", sc)
+        sub(/[ \t]+scf cycles.*/, "", sc)
+        bs = s
+        sub(/^.*scf cycles and[ \t]+/, "", bs)
+        sub(/[ \t]+bfgs steps.*$/, "", bs)
+        bc = sc + 0
+        bsv = bs + 0
+        if (bc < 1 || bsv < 0 || bsv > bc || (exp_nstep > 0 && bsv > exp_nstep)) bfgs_bad = 1
+        else { bfgs_cyc = bc; bfgs_steps = bsv }
       } else {
         bfgs_bad = 1
       }
@@ -236,6 +337,8 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       close_force_blk()
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        close_pos_blk()
+        in_pos_blk = 1; pos_cnt = 0
         pre_pos++
         pos_since_e++
         if (pos_since_e > 1) missing_mid_pos = 1
@@ -285,12 +388,15 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
     }
     END {
+      close_tau_blk()
+      close_pos_blk()
       close_force_blk()
       if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1
-      if (nat_bad) exit 1
+      if (nat_bad || nat < 1) exit 1
+      if (exp_nat > 0 && nat != exp_nat) exit 1
       if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
-      if (n_f > 0 && n_f != ne) exit 1
+      if ((exp_f == 1 || n_f > 0) && n_f != ne) exit 1
       if (calc == "relax" || calc == "vc-relax") {
         if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1
         if (pre_pos != ne - 1 || missing_mid_pos) exit 1
@@ -301,11 +407,11 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       exit !(last_e_conv == 1)
     }
-  ' "$1"
+  ' "$out_f"
 }
 ok_out() {  # $1 출력 · $2 calculation — 실행기 run_gb_relax_ibb.sbatch 의 ok_out 과 같은 규칙 (카드 R1 꼴)
   [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
-  last_scf_conv_ok "$1" "$2" || return 1
+  last_scf_conv_ok "$1" "$2" "${3:-}" || return 1
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
@@ -726,7 +832,7 @@ selftest() {
   out=$(FAKE_Q="" RUN=$T/N main 1); chk N "02_scf\[미수렴\]"; nchk N "02_scf\[끝\]"; chk N "01_vcrelax\[끝\]"
   # O 입계 이완 사슬 — 01 끝 · 02 (열림 · dipfield · forc_conv_thr 5.0d-4) 진행: 힘 = 마지막 온전한 블록 (성분 기여 줄 · 덜 쓴 블록은 뺀다) · σzz · 쌍극자 · R0 · KIND
   mkdir -p "$T/O"; printf "  calculation = 'relax'\n" > "$T/O/01_gb_relax.in"; printf "  calculation = 'relax'\n  forc_conv_thr = 5.0d-4\n  dipfield    = .true.\n" > "$T/O/02_open_relax.in"
-  printf '!    total energy              =   -500.00000000 Ry\n     convergence has been achieved in  14 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/O/01_gb_relax.out"
+  printf '     number of atoms/cell      =            1\n!    total energy              =   -500.00000000 Ry\n     convergence has been achieved in  14 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Total force =     0.000100\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/O/01_gb_relax.out"
   local FB='     Forces acting on atoms (cartesian axes, Ry/au):\n\n'
   printf "     number of atoms/cell      =            2\n${FB}     atom    1 type  1   force =     0.00300000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000   -0.00300000\n\n     Total force =     0.004243     Total SCF correction =     0.000001\n     convergence has been achieved in  14 iterations\n!    total energy              =    -500.12345678 Ry\n        Dipole          -0.0030 Ry au,         -0.0076 Debye\n        Dipole field     0.0000 Ry au,\n     electric field correction =      -0.00002000 Ry\n${FB}     atom    1 type  1   force =     0.00097240    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00090000   -0.00099000\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force =     0.05000000    0.00000000    0.00000000\n     atom    2 type  2   force =     0.00000000    0.00000000    0.00000000\n\n     Total force =     0.001200     Total SCF correction =     0.000001\n\n          total   stress  (Ry/bohr**3)                   (kbar)     P=       -0.33\n  -0.00000680   0.00000000   0.00000000         -1.00        0.00        0.00\n   0.00000000  -0.00000680   0.00000000          0.00       -1.00        0.00\n   0.00000000   0.00000000   0.00000068          0.00        0.00        1.00\n\n     number of bfgs steps   =    2\n${FB}     atom    1 type  1   force =     0.90000000    0.00000000    0.00000000\n" > "$T/O/02_open_relax.out"
   echo "NGPU=1 PER_CARD_GB=10.00 LIMIT_GB=23 RESULT=통과 BASIS=시험" > "$T/O/r0_gate.txt"; printf '0, 20000\n' > "$T/O/gpumem.csv"
@@ -996,38 +1102,39 @@ ATOMIC_POSITIONS (angstrom)
 ' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W24 "걸림: 01_gb_relax"
   # W25–W31 (FX P1-1 · P2-4): 최종좌표 뒤 에너지/힘 · BFGS 총계 누락/0 · 중복 수렴문 · 중간 카운터 불일치 차단 + 단일 SCF 배너 양성
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n!    total energy = -10.0 Ry\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  local F1='     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Total force =     0.000100\n'
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n!    total energy = -10.0 Ry\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W25 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     Forces acting on atoms\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     Forces acting on atoms\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W26 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W27 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   0 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   0 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W28 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n     convergence has been achieved in 10 iterations\n     convergence has been achieved in 10 iterations\n!    total energy = -10.0 Ry\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n     convergence has been achieved in 10 iterations\n     convergence has been achieved in 10 iterations\n!    total energy = -10.0 Ry\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W29 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     convergence has been achieved in 10 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W29b "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     number of scf cycles    =   2\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     number of scf cycles    =   2\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W30 "걸림: 01_gb_relax"
   printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Total force =     0.000100\n     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W31 "걸림: 01_gb_relax"
   # W32–W38 (GA P1-1 · P0-1 · P1-2): 중간좌표/카운터 누락 · 단일 헤더 중복 원자힘행/이중 합계/무공백 · 명명 성분 기여 양성 · 최종좌표 뒤 수렴문
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     number of scf cycles    =   1\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     number of scf cycles    =   1\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W32 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     BFGS Geometry Optimization\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     BFGS Geometry Optimization\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W33 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     BFGS Geometry Optimization\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     BFGS Geometry Optimization\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W33b "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W34 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     Total force = 0.0001\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     Total force = 0.0001\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W35 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W36 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force = 0.0500 0.0 0.0\n     Total force = 0.0001\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force = 0.0500 0.0 0.0\n     Total force = 0.0001\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W37 "걸림: 01_gb_relax"
-  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     convergence has been achieved in 10 iterations\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     convergence has been achieved in 10 iterations\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W38 "걸림: 01_gb_relax"
   # W39–W48 (GD P0-1 · P1-1): Writing/BFGS 뒤 여분 힘행 · nat+1 · 기여도 전 주힘 누락 · 주힘 누락 · Total force 누락/NaN/노름 불일치 · 이중 bfgs failed 차단 + 2원자 기여도 양성
   printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Total force =     0.000100\n     Writing all to output data dir ./tmp/\n     atom    1 type  1   force =     0.00500000    0.00000000    0.00000000\n     Total force =     0.005000\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
@@ -1050,6 +1157,31 @@ ATOMIC_POSITIONS (angstrom)
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W47 "걸림: 01_gb_relax"
   printf '     number of atoms/cell      =            2\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     The non-local contrib.  to forces\n     atom    1 type  1   force =     0.05000000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     The ionic contribution  to forces\n     atom    1 type  1   force =    -0.04990000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     Total force =     0.000100\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W48 "걸림: 01_gb_relax"
+  # W49–W57 (GG P1-1 · P2): 힘 블록 전체 누락(relax/tprnfor scf) · 헤더 nat 누락/입력 nat 불일치 · V3b(tprnfor 미선언) 양성 · 이중공백/대문자 bfgs failed · bfgs steps>scf/nstep 차단
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W49 "걸림: 01_gb_relax"
+  printf "     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W50 "걸림: 01_gb_relax"
+  mkdir -p "$T/GGW"
+  printf "&CONTROL\n    calculation = 'relax'\n    tprnfor     = .true.\n    nstep       = 1\n/\n&SYSTEM\n    nat         = 2\n/\n" > "$T/GGW/01_gb_relax.in"
+  echo "RC=0 WALL_S=10" > "$T/GGW/done.txt"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/GGW/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/GGW main 1); chk W51 "걸림: 01_gb_relax"
+  printf "     number of atoms/cell      =            2\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     Total force =     0.000100\n     number of scf cycles    =   1\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     Total force =     0.000100\n     bfgs converged in   2 scf cycles and   2 bfgs steps\n     JOB DONE.\n" > "$T/GGW/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/GGW main 1); chk W57 "걸림: 01_gb_relax"
+  mkdir -p "$T/GGS"
+  printf "&CONTROL\n    calculation = 'scf'\n    tprnfor     = .true.\n/\n&SYSTEM\n    nat         = 1\n/\n" > "$T/GGS/01_scf.in"
+  echo "RC=0 WALL_S=10" > "$T/GGS/done.txt"
+  printf '     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     JOB DONE.\n' > "$T/GGS/01_scf.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/GGS main 1); chk W52 "걸림: 01_scf"
+  printf "&CONTROL\n    calculation = 'scf'\n/\n&SYSTEM\n    nat         = 1\n/\n" > "$T/GGS/01_scf.in"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/GGS main 1); nchk W53 "걸림: 01_scf"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     bfgs  failed after   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W54 "걸림: 01_gb_relax"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and   0 bfgs steps\n     BFGS failed after   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W55 "걸림: 01_gb_relax"
+  printf "     number of atoms/cell      =            1\n     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n${F1}     bfgs converged in   1 scf cycles and 999 bfgs steps\n     JOB DONE.\n" > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W56 "걸림: 01_gb_relax"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

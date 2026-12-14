@@ -193,10 +193,16 @@ if [ "\$4" = 04_open_relax.in ] && [ -e "$CUR/swap_shared_pp" ]; then printf 'dr
 if [ "\$4" = 01_rigid_d08p00.in ] && [ -e "$CUR/tamper_local_pp" ]; then chmod u+w "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; printf 'drifted local P\n' > "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF"; fi
 if ! cmp -s "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF" "$T/fakeP"; then echo "\$4" >> "$CUR/pp_drift.txt"; fi
 if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
+_nat=\$(awk '/^[ \t]*nat[ \t]*=/ { gsub(/[^0-9]/, "", \$0); print \$0; exit }' "\$4")
+[ -n "\$_nat" ] || _nat=1
+printf '     number of atoms/cell      = %12d\n' "\$_nat"
 echo '!    total energy              =      -1.000 Ry'
-echo 'convergence has been achieved'
-echo 'bfgs converged in 1 scf cycles and 0 bfgs steps'
-echo 'JOB DONE.'
+echo '     convergence has been achieved in  10 iterations'
+echo '     Forces acting on atoms (cartesian axes, Ry/au):'
+awk -v n="\$_nat" 'BEGIN { for (i=1; i<=n; i++) printf "     atom %4d type  1   force =     0.00000000    0.00000000    0.00000000\n", i }'
+echo '     Total force =     0.000000     Total SCF correction =     0.000000'
+if grep -q "calculation *= *'relax'" "\$4" 2>/dev/null; then echo '     bfgs converged in   1 scf cycles and   0 bfgs steps'; fi
+echo '     JOB DONE.'
 exit 0
 EOF
       chmod +x "$CUR/qbin/pw.x"

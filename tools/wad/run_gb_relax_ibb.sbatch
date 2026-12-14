@@ -239,8 +239,71 @@ touch gpumem.csv
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
-last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·경계 좌표/카운터·힘 블록 중복·후행 기록 검사 (FR/FU/FX/GA)
-  awk -v calc="${2:-}" '
+last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation · [$3 = expected_nat] — 모든 이온 단계 SCF 유한 에너지·수렴 문구·헤더 원자 수·입력 대조·전 주기 힘 블록·BFGS 스텝 상한·경계 좌표/카운터·후행 기록 검사 (FR/FU/FX/GA/GD/GG)
+  local out_f="$1" calc_k="${2:-}" exp_nat="${3:-}" in_f="" exp_f=0 exp_nstep=0 in_meta=""
+  case "$out_f" in
+    *.out) in_f="${out_f%.out}.in" ;;
+  esac
+  if [ -n "$in_f" ] && [ -s "$in_f" ]; then
+    in_meta=$(awk '
+      BEGIN { nl = ""; nat_v = 0; nat_n = 0; tprn = 0; nstep_v = 0; nstep_n = 0; sq = sprintf("%c", 39) }
+      {
+        line = $0; s = ""; q = ""
+        for (i = 1; i <= length(line); i++) {
+          ch = substr(line, i, 1)
+          if (q != "") { s = s ch; if (ch == q) q = "" }
+          else if (ch == sq || ch == "\"") { q = ch; s = s ch }
+          else if (ch == "!") break
+          else s = s ch
+        }
+        gsub(/^[ \t]+|[ \t]+$/, "", s)
+        if (s == "") next
+        ls = tolower(s)
+        if (ls ~ /^&[a-z_][a-z0-9_]*/) {
+          sub(/^&/, "", ls); sub(/[^a-z0-9_].*$/, "", ls); nl = ls; next
+        }
+        if (s ~ /^\/([ \t]*$|[ \t])/) { nl = ""; next }
+        if (ls ~ /^(atomic_species|atomic_positions|cell_parameters|k_points|constraints|occupations|atomic_forces)([ \t(]|$)/) { nl = ""; next }
+        if (nl == "system") {
+          t = ls
+          while (match(t, /(^|[ \t,])nat[ \t]*=[ \t]*[0-9]+([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            nat_n++; nat_v = tok + 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+        } else if (nl == "control") {
+          t = ls
+          while (match(t, /(^|[ \t,])tprnfor[ \t]*=[ \t]*\.(true|false|t|f)\.([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            tprn = (tok == ".true." || tok == ".t.") ? 1 : 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+          t = ls
+          while (match(t, /(^|[ \t,])nstep[ \t]*=[ \t]*[0-9]+([ \t,]|$)/)) {
+            tok = substr(t, RSTART, RLENGTH)
+            sub(/^.*=[ \t]*/, "", tok); sub(/[ \t,].*$/, "", tok)
+            nstep_n++; nstep_v = tok + 0
+            t = substr(t, RSTART + RLENGTH)
+          }
+        }
+      }
+      END {
+        printf "%d %d %d\n", (nat_n == 1 && nat_v >= 1 ? nat_v : 0), tprn, (nstep_n == 1 && nstep_v >= 1 ? nstep_v : 0)
+      }
+    ' "$in_f")
+    if [ -n "$in_meta" ]; then
+      set -- $in_meta
+      [ -z "$exp_nat" ] && [ "${1:-0}" -gt 0 ] && exp_nat="$1"
+      [ "${2:-0}" = 1 ] && exp_f=1
+      [ "${3:-0}" -gt 0 ] && exp_nstep="$3"
+    fi
+  fi
+  case "$calc_k" in
+    relax|vc-relax) exp_f=1 ;;
+  esac
+  awk -v calc="$calc_k" -v exp_nat="${exp_nat:-0}" -v exp_f="$exp_f" -v exp_nstep="$exp_nstep" '
     function parse3(rest, arr,    k) {
       for (k = 1; k <= 3; k++) {
         sub(/^[ \t]+/, "", rest)
@@ -249,6 +312,16 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         rest = substr(rest, RSTART + RLENGTH)
       }
       return (rest ~ /^[ \t]*$/)
+    }
+    function close_tau_blk() {
+      if (!in_tau) return
+      if (tau_cnt > 0 && nat > 0 && tau_cnt != nat) nat_bad = 1
+      in_tau = 0; tau_cnt = 0
+    }
+    function close_pos_blk() {
+      if (!in_pos_blk) return
+      if (pos_cnt > 0 && nat > 0 && pos_cnt != nat) nat_bad = 1
+      in_pos_blk = 0; pos_cnt = 0
     }
     function close_force_blk() {
       if (!in_f) return
@@ -265,16 +338,34 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
     }
     BEGIN {
       ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
-      bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
+      bfgs_seen=0; bfgs_cyc=0; bfgs_steps=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
       cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
       pos_since_e=0; cnum_since_e=0; missing_mid_pos=0; missing_mid_cnum=0
       in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0; f_sumsq=0; f_ref_nat=0
-      nat=0; nat_bad=0
+      nat=0; nat_seen=0; nat_bad=0
+      in_tau=0; tau_cnt=0; in_pos_blk=0; pos_cnt=0
       conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
       in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
     }
+    in_tau {
+      if ($0 ~ /^[ \t]*[0-9]+[ \t]+[A-Za-z][A-Za-z]?[ \t]+tau\([ \t]*[0-9]+\)[ \t]*=/) { tau_cnt++; next }
+      if ($0 ~ /^[ \t]*$/) { if (tau_cnt > 0) close_tau_blk(); next }
+      close_tau_blk()
+    }
+    in_pos_blk {
+      if ($0 ~ /^[ \t]*[A-Z][a-z]?[ \t]+-?[0-9]+\.[0-9]+[ \t]+-?[0-9]+\.[0-9]+[ \t]+-?[0-9]+\.[0-9]+[ \t]*$/) { pos_cnt++; next }
+      if ($0 ~ /^[ \t]*$/ && pos_cnt == 0) next
+      close_pos_blk()
+    }
+    /^[ \t]*site n\.[ \t]+atom[ \t]+positions[ \t]*\(/ {
+      close_tau_blk()
+      in_tau = 1; tau_cnt = 0
+      next
+    }
     /^[ \t]*number of atoms\/cell[ \t]*=/ {
+      nat_seen++
+      if (nat_seen > 1) { nat_bad = 1; next }
       if (match($0, /^[ \t]*number of atoms\/cell[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
         nv = $0
         sub(/^.*=[ \t]*/, "", nv)
@@ -296,6 +387,11 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     in_fin {
+      if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        close_pos_blk()
+        in_pos_blk = 1; pos_cnt = 0
+        next
+      }
       if (calc == "relax") {
         if ($0 ~ /^[ \t]*![ \t]+total energy[ \t]*=/) post_fin_e++
         else if ($0 ~ /^[ \t]*Self-consistent Calculation([ \t]|$)/) post_fin_e++
@@ -304,25 +400,30 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         else if ($0 ~ /^[ \t]*Total force[ \t]*=/) post_fin_f++
         else if ($0 ~ /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/) post_fin_f++
         else if ($0 ~ /convergence has been achieved/) post_fin_conv++
-        else if ($0 ~ /bfgs (converged|failed)/) bfgs_bad = 1
+        else if (tolower($0) ~ /bfgs[ \t]+(converged|failed)/) bfgs_bad = 1
       }
       next
     }
-    /bfgs failed/ {
+    tolower($0) ~ /bfgs[ \t]+failed/ {
       close_force_blk()
       bfgs_bad = 1
       next
     }
-    /bfgs converged/ {
+    tolower($0) ~ /bfgs[ \t]+converged/ {
       close_force_blk()
       bfgs_seen++
       if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
         s = substr($0, RSTART, RLENGTH)
-        sub(/^bfgs converged in[ \t]+/, "", s)
-        sub(/[ \t]+scf cycles.*/, "", s)
-        bc = s + 0
-        if (bc < 1) bfgs_bad = 1
-        else bfgs_cyc = bc
+        sc = s
+        sub(/^bfgs converged in[ \t]+/, "", sc)
+        sub(/[ \t]+scf cycles.*/, "", sc)
+        bs = s
+        sub(/^.*scf cycles and[ \t]+/, "", bs)
+        sub(/[ \t]+bfgs steps.*$/, "", bs)
+        bc = sc + 0
+        bsv = bs + 0
+        if (bc < 1 || bsv < 0 || bsv > bc || (exp_nstep > 0 && bsv > exp_nstep)) bfgs_bad = 1
+        else { bfgs_cyc = bc; bfgs_steps = bsv }
       } else {
         bfgs_bad = 1
       }
@@ -452,6 +553,8 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       close_force_blk()
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
+        close_pos_blk()
+        in_pos_blk = 1; pos_cnt = 0
         pre_pos++
         pos_since_e++
         if (pos_since_e > 1) missing_mid_pos = 1
@@ -501,12 +604,15 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
     }
     END {
+      close_tau_blk()
+      close_pos_blk()
       close_force_blk()
       if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1
-      if (nat_bad) exit 1
+      if (nat_bad || nat < 1) exit 1
+      if (exp_nat > 0 && nat != exp_nat) exit 1
       if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
-      if (n_f > 0 && n_f != ne) exit 1
+      if ((exp_f == 1 || n_f > 0) && n_f != ne) exit 1
       if (calc == "relax" || calc == "vc-relax") {
         if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1
         if (pre_pos != ne - 1 || missing_mid_pos) exit 1
@@ -517,11 +623,11 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       exit !(last_e_conv == 1)
     }
-  ' "$1"
+  ' "$out_f"
 }
 ok_out() {  # $1 = 출력 · $2 = calculation — 카드 R1 (r1_check 와 같은 규칙)
   [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
-  last_scf_conv_ok "$1" "$2" || return 1
+  last_scf_conv_ok "$1" "$2" "${3:-}" || return 1
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
