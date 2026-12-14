@@ -38,6 +38,7 @@ import inspect
 import json
 import math
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -163,6 +164,21 @@ def preflight(init, sub_el, ads_el, fixed, lateral):
 
 _WEIGHT_STRIP_PREFIXES = ("module.", "_orig_mod.")
 _CKPT_WEIGHT_CONTAINER_KEYS = ("ema_state_dict", "model_state_dict", "state_dict", "model")
+_ALLOWED_TOP_LEVEL_META_KEYS = frozenset((
+    "_metadata",
+    "_extra_state",
+    "config",
+    "model_config",
+    "tasks_config",
+    "epoch",
+    "step",
+    "steps",
+    "version",
+    "hyper_parameters",
+    "pytorch-lightning_version",
+    "lr_schedulers",
+    "optimizer_states",
+))
 _ALLOWED_CKPT_SNAP_NAMES = frozenset(list(_CKPT_WEIGHT_CONTAINER_KEYS) + ["root_state_dict"])
 _PLAIN_DICT_TYPES = (dict, collections.OrderedDict)
 _PURE_METADATA_SCALAR_TYPES = (type(None), bool, int, float, str, bytes)
@@ -240,7 +256,8 @@ def _is_state_dict_metadata_key(k):
 
 def _is_pure_metadata_value(val, _depth=0, _seen=None):
     """Return True ONLY for strictly pure scalar/primitive metadata (None/bool/int/float/str/bytes and
-    plain dict/OrderedDict/list/tuple compositions thereof; ZERO tensors, numpy arrays, or custom objects)."""
+    plain dict/OrderedDict(zero instance attrs)/list/tuple compositions thereof; ZERO tensors, numpy arrays,
+    or custom objects)."""
     if _depth > 16:
         return False
     tv = type(val)
@@ -256,6 +273,8 @@ def _is_pure_metadata_value(val, _depth=0, _seen=None):
             return all(_is_pure_metadata_value(item, _depth + 1, seen) for item in val)
         finally:
             seen.remove(vid)
+    if tv is collections.OrderedDict and vars(val):
+        return False
     if tv in _PLAIN_DICT_TYPES:
         seen = set() if _seen is None else _seen
         vid = id(val)
@@ -272,6 +291,55 @@ def _is_pure_metadata_value(val, _depth=0, _seen=None):
         finally:
             seen.remove(vid)
     return False
+
+
+def _canonical_pure_metadata_digest(val):
+    """Deterministic type-tagged SHA-256 digest of a value already verified by _is_pure_metadata_value."""
+    h = hashlib.sha256()
+
+    def _feed(x):
+        tx = type(x)
+        if x is None:
+            h.update(b"N;")
+        elif tx is bool:
+            h.update(b"B1;" if x else b"B0;")
+        elif tx is int:
+            h.update(f"I{x};".encode("ascii"))
+        elif tx is float:
+            h.update(b"F" + struct.pack(">d", x) + b";")
+        elif tx is str:
+            b = x.encode("utf-8")
+            h.update(f"S{len(b)}:".encode("ascii") + b + b";")
+        elif tx is bytes:
+            h.update(f"Y{len(x)}:".encode("ascii") + x + b";")
+        elif tx is list:
+            h.update(f"L{len(x)}[".encode("ascii"))
+            for item in x:
+                _feed(item)
+            h.update(b"];")
+        elif tx is tuple:
+            h.update(f"T{len(x)}(".encode("ascii"))
+            for item in x:
+                _feed(item)
+            h.update(b");")
+        elif tx is collections.OrderedDict:
+            h.update(f"O{len(x)}{{".encode("ascii"))
+            for k, v in x.items():
+                _feed(k)
+                _feed(v)
+            h.update(b"};")
+        elif tx is dict:
+            h.update(f"D{len(x)}{{".encode("ascii"))
+            items = sorted(x.items(), key=lambda kv: (0 if type(kv[0]) is int else 1, kv[0]))
+            for k, v in items:
+                _feed(k)
+                _feed(v)
+            h.update(b"};")
+        else:
+            raise TypeError(f"non-pure metadata type: {tx!r}")
+
+    _feed(val)
+    return h.hexdigest()
 
 
 def _has_declared_attr(obj, attr):
@@ -373,6 +441,24 @@ class _TrackedWeightsMixin:
             out._metadata = copy.deepcopy(self._metadata, memo)
         return out
 
+    def __or__(self, other):
+        if not isinstance(other, dict):
+            return NotImplemented
+        self._record_read()
+        base = collections.OrderedDict if isinstance(self, collections.OrderedDict) else dict
+        out = base(super().items())
+        out.update(other)
+        return out
+
+    def __ror__(self, other):
+        if not isinstance(other, dict):
+            return NotImplemented
+        self._record_read()
+        base = collections.OrderedDict if isinstance(self, collections.OrderedDict) else dict
+        out = base(other)
+        out.update(super().items())
+        return out
+
 
 class _TrackedWeightsDict(_TrackedWeightsMixin, dict):
     def __init__(self, orig, snap_name, inner_reads):
@@ -399,7 +485,7 @@ def _harvest_mapping_tensor_keys(mapping, torch_mod=None):
     if type(mapping) not in _PLAIN_DICT_TYPES:
         return keys
     for k, v in mapping.items():
-        if not isinstance(k, str) or not k:
+        if type(k) is not str or not k:
             continue
         if _tensor_spec(v, torch_mod) is not None:
             nk = _norm_weight_key(k)
@@ -411,14 +497,22 @@ def _harvest_mapping_tensor_keys(mapping, torch_mod=None):
     return keys
 
 
-def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow_tracked=False):
+def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow_tracked=False, pure_extra_out=None):
     allowed_types = _ACTIVE_DICT_TYPES if allow_tracked else _PLAIN_DICT_TYPES
     if type(mapping) not in allowed_types or len(mapping) == 0:
         return None
-    if isinstance(mapping, collections.OrderedDict) and hasattr(mapping, "_metadata"):
-        st_md, md_val = _lookup_attr_strict(mapping, "_metadata")
-        if st_md == "error" or not (type(md_val) in _PLAIN_DICT_TYPES and _is_pure_metadata_value(md_val)):
-            return None
+    if isinstance(mapping, collections.OrderedDict):
+        allowed_attrs = (
+            {"_metadata", "_snap_name", "_inner_reads"}
+            if type(mapping) is _TrackedWeightsOrderedDict
+            else {"_metadata"}
+        )
+        for ak, av in vars(mapping).items():
+            if ak not in allowed_attrs:
+                return None
+            if ak == "_metadata":
+                if not (type(av) in _PLAIN_DICT_TYPES and _is_pure_metadata_value(av)):
+                    return None
     if type(mapping) is _TrackedWeightsDict:
         raw_items = dict.items(mapping)
     elif type(mapping) is _TrackedWeightsOrderedDict:
@@ -428,7 +522,7 @@ def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow
     out = {}
     seen_meta_keys = set()
     for k, v in raw_items:
-        if not isinstance(k, str) or not k:
+        if type(k) is not str or not k:
             return None
         if k == "_metadata":
             if type(v) in _PLAIN_DICT_TYPES and _is_pure_metadata_value(v):
@@ -452,6 +546,8 @@ def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow
                         collision_flag[0] = True
                     return None
                 seen_meta_keys.add(nk)
+                if pure_extra_out is not None:
+                    pure_extra_out[nk] = _canonical_pure_metadata_digest(v)
                 continue
             return None
         if nk in out or nk in seen_meta_keys:
@@ -540,6 +636,24 @@ class _TrackedCkptDictMixin:
             out._metadata = copy.deepcopy(self._metadata, memo)
         return out
 
+    def __or__(self, other):
+        if not isinstance(other, dict):
+            return NotImplemented
+        self._note_all()
+        base = collections.OrderedDict if isinstance(self, collections.OrderedDict) else dict
+        out = base(super().items())
+        out.update(other)
+        return out
+
+    def __ror__(self, other):
+        if not isinstance(other, dict):
+            return NotImplemented
+        self._note_all()
+        base = collections.OrderedDict if isinstance(self, collections.OrderedDict) else dict
+        out = base(other)
+        out.update(super().items())
+        return out
+
 
 class _TrackedCkptDict(_TrackedCkptDictMixin, dict):
     """Transparent dict wrapper recording which checkpoint weight containers were retrieved by the loader."""
@@ -567,12 +681,18 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
     """Immediately snapshot structured model weight mappings returned by torch.load (before caller mutation).
     Explicit allow-list ONLY:
     - Top-level payload MUST be a plain dict or OrderedDict (arbitrary objects / custom Mappings fail closed).
-    - Every populated candidate weight container key (ema_state_dict/model_state_dict/state_dict/model) MUST be
-      a plain dict or OrderedDict containing ONLY valid tensors/arrays (including direct tensor under _extra_state
-      or .*._extra_state) or strictly pure primitive metadata under _metadata / _extra_state / .*._extra_state.
-    - Any unparseable/nested/custom-Mapping container or normalized key collision fails closed immediately."""
+    - When top-level contains any canonical weight container key (ema_state_dict/model_state_dict/state_dict/model),
+      top-level OrderedDict MUST carry zero instance attrs, every populated candidate weight container MUST be a
+      plain dict or OrderedDict containing ONLY valid tensors/arrays (including direct tensor under _extra_state
+      or .*._extra_state) or strictly pure primitive metadata under _metadata / _extra_state / .*._extra_state,
+      and every non-container top-level key MUST be in _ALLOWED_TOP_LEVEL_META_KEYS with strictly pure metadata.
+    - When top-level has NO canonical weight container key, accepts ONLY a flat root state_dict of torch.Tensor
+      or numeric np.ndarray values (plus optional pure _metadata / _extra_state).
+    - Any unparseable/nested/custom-Mapping container, disallowed top-level field, OrderedDict instance attr
+      smuggling, or normalized key collision fails closed immediately."""
     empty = {
         "snapshots": {},
+        "pure_extra_by_snap": {},
         "raw_container_map": {},
         "unparsed_containers": set(),
         "raw_tensor_keys": set(),
@@ -582,6 +702,7 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
     if type(res) not in _PLAIN_DICT_TYPES:
         return {**empty, "rejected_top_level": True}
     snaps = {}
+    pure_extra_by_snap = {}
     raw_container_map = {}
     unparsed_containers = set()
     raw_tensor_keys = set()
@@ -592,14 +713,24 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
             continue
         has_any_container_key = True
         val = res[k]
-        if val is None or (type(val) in _PLAIN_DICT_TYPES and len(val) == 0):
+        if val is None:
+            continue
+        if type(val) in _PLAIN_DICT_TYPES and len(val) == 0:
+            if type(val) is collections.OrderedDict and vars(val):
+                unparsed_containers.add(k)
+                raw_container_map[k] = k
             continue
         if type(val) in _PLAIN_DICT_TYPES:
             harvested = _harvest_mapping_tensor_keys(val, torch_mod)
             raw_tensor_keys.update(harvested)
-            snap = _snapshot_weight_mapping(val, torch_mod, collision_flag=collided, allow_tracked=False)
+            pe_map = {}
+            snap = _snapshot_weight_mapping(
+                val, torch_mod, collision_flag=collided, allow_tracked=False, pure_extra_out=pe_map
+            )
             if snap:
                 snaps[k] = snap
+                if pe_map:
+                    pure_extra_by_snap[k] = pe_map
                 raw_container_map[k] = k
             else:
                 unparsed_containers.add(k)
@@ -607,31 +738,53 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
         else:
             unparsed_containers.add(k)
             raw_container_map[k] = k
+    if has_any_container_key:
+        if type(res) is collections.OrderedDict and vars(res):
+            return {**empty, "rejected_top_level": True}
+        for name, value in res.items():
+            if type(name) is not str or not name:
+                return {**empty, "rejected_top_level": True}
+            if name in _CKPT_WEIGHT_CONTAINER_KEYS:
+                continue
+            if name == "_metadata":
+                if not (type(value) in _PLAIN_DICT_TYPES and _is_pure_metadata_value(value)):
+                    return {**empty, "rejected_top_level": True}
+            elif name in _ALLOWED_TOP_LEVEL_META_KEYS:
+                if not _is_pure_metadata_value(value):
+                    return {**empty, "rejected_top_level": True}
+            else:
+                return {**empty, "rejected_top_level": True}
     if collided[0]:
         return {
             "snapshots": {},
+            "pure_extra_by_snap": {},
             "raw_container_map": raw_container_map,
             "unparsed_containers": unparsed_containers | set(raw_container_map.values()),
             "raw_tensor_keys": raw_tensor_keys,
             "collided": True,
             "rejected_top_level": False,
         }
-    if not has_any_container_key and not snaps and not unparsed_containers and torch_mod is not None:
-        t_cls = getattr(torch_mod, "Tensor", None)
-        if isinstance(t_cls, type) and len(res) > 0 and all(
-            isinstance(k, str) and (
-                isinstance(v, t_cls)
+    if not has_any_container_key and not snaps and not unparsed_containers:
+        if len(res) > 0 and all(
+            type(k) is str and k and (
+                _tensor_spec(v, torch_mod) is not None
                 or (k == "_metadata" and type(v) in _PLAIN_DICT_TYPES and _is_pure_metadata_value(v))
                 or (_is_extra_state_key(k) and _is_pure_metadata_value(v))
             )
             for k, v in res.items()
         ):
             raw_tensor_keys.update(_harvest_mapping_tensor_keys(res, torch_mod))
-            snap = _snapshot_weight_mapping(res, torch_mod, collision_flag=collided, allow_tracked=False)
+            pe_root = {}
+            snap = _snapshot_weight_mapping(
+                res, torch_mod, collision_flag=collided, allow_tracked=False, pure_extra_out=pe_root
+            )
             if snap and not collided[0]:
                 snaps["root_state_dict"] = snap
+                if pe_root:
+                    pure_extra_by_snap["root_state_dict"] = pe_root
     return {
         "snapshots": snaps,
+        "pure_extra_by_snap": pure_extra_by_snap,
         "raw_container_map": raw_container_map,
         "unparsed_containers": unparsed_containers,
         "raw_tensor_keys": raw_tensor_keys,
@@ -643,8 +796,8 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
 def _extract_checkpoint_weight_snapshots(res, torch_mod=None):
     """Immediately snapshot structured model weight mappings returned by torch.load (before caller mutation).
     Accepts ONLY canonical model weight containers (ema_state_dict/model_state_dict/state_dict/model) or
-    pure torch.Tensor root state_dict; NEVER raw bytes blobs and NEVER tasks_config/auxiliary dicts.
-    Rejects ANY normalized key collision (even equal tensors) across containers."""
+    flat torch.Tensor/numeric ndarray root state_dict; NEVER raw bytes blobs and NEVER standalone
+    tasks_config/auxiliary dicts. Rejects ANY normalized key collision (even equal tensors) across containers."""
     return _inspect_checkpoint_load_result(res, torch_mod)["snapshots"]
 
 
@@ -722,7 +875,8 @@ def _extract_active_model_weights(calc, torch_mod=None):
             sd = sd_fn()
         except Exception:  # noqa: BLE001
             return None
-        active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True)
+        active_pe = {}
+        active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
         if not active_sd:
             return None
         return {
@@ -732,6 +886,7 @@ def _extract_active_model_weights(calc, torch_mod=None):
             "observed_slots": tuple(observed_model_slots),
             "holder_objs": (pred, unit),
             "state_dict": active_sd,
+            "pure_extra_meta": active_pe,
             "param_keys": _extract_module_param_keys(m),
         }
 
@@ -761,7 +916,8 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     sd = sd_attr()
                 except Exception:  # noqa: BLE001
                     return None
-                active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True)
+                active_pe = {}
+                active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
                 if not active_sd:
                     return None
                 fallback_cands.append({
@@ -771,10 +927,12 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     "observed_slots": tuple((f"{p}.state_dict()", hid) for p in h_paths),
                     "holder_objs": (pred, unit),
                     "state_dict": active_sd,
+                    "pure_extra_meta": active_pe,
                     "param_keys": _extract_module_param_keys(holder),
                 })
             elif type(sd_attr) in _ACTIVE_DICT_TYPES:
-                active_sd = _snapshot_weight_mapping(sd_attr, torch_mod, allow_tracked=True)
+                active_pe = {}
+                active_sd = _snapshot_weight_mapping(sd_attr, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
                 if not active_sd:
                     return None
                 fallback_cands.append({
@@ -784,6 +942,7 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     "observed_slots": tuple((f"{p}.state_dict", hid) for p in h_paths),
                     "holder_objs": (pred, unit),
                     "state_dict": active_sd,
+                    "pure_extra_meta": active_pe,
                     "param_keys": None,
                 })
             else:
@@ -793,7 +952,8 @@ def _extract_active_model_weights(calc, torch_mod=None):
             return None
         if st_w == "ok" and w_attr is not None:
             if type(w_attr) in _ACTIVE_DICT_TYPES:
-                active_sd = _snapshot_weight_mapping(w_attr, torch_mod, allow_tracked=True)
+                active_pe = {}
+                active_sd = _snapshot_weight_mapping(w_attr, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
                 if not active_sd:
                     return None
                 fallback_cands.append({
@@ -803,6 +963,7 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     "observed_slots": tuple((f"{p}.weights", hid) for p in h_paths),
                     "holder_objs": (pred, unit),
                     "state_dict": active_sd,
+                    "pure_extra_meta": active_pe,
                     "param_keys": None,
                 })
             else:
@@ -871,6 +1032,8 @@ def _schema_match_state_dict(cmap, amap, param_keys=None, allow_runtime_buffers=
             continue
         if set(cm).issubset(am):
             extra = sorted(k for k in am if k not in cm)
+            if any(_is_extra_state_key(k) for k in extra):
+                continue
             if extra and all(k not in pkeys for k in extra):
                 if forbidden_extra_keys and any(
                     k in forbidden_extra_keys or _norm_weight_key(k, extra_strip=("model.",)) in forbidden_extra_keys
@@ -922,6 +1085,8 @@ def validate_weight_transform_evidence(ev_rec):
         or extra_bufs != sorted(extra_bufs)
     ):
         return None, "extra_live_buffer_keys 형식 오류 (정렬된 고유 문자열 목록만 허용)"
+    if any(_is_extra_state_key(k) for k in extra_bufs):
+        return None, "extra_live_buffer_keys 에 _extra_state 키는 허용되지 않는다"
     snap_name, sep, rest = xform.partition("->")
     if not sep or snap_name not in _ALLOWED_CKPT_SNAP_NAMES:
         return None, f"허용 목록 밖의 체크포인트 스냅샷 출처 ({xform!r})"
@@ -991,6 +1156,7 @@ def _record_active_binding(calc, active_info, snap_name, weight_transform, activ
         "snap_name": snap_name,
         "weight_transform": weight_transform,
         "active_weights_sha256": active_sha,
+        "pure_extra_meta": dict(active_info.get("pure_extra_meta") or {}),
     }
     _ACTIVE_MODEL_BINDINGS.move_to_end(cid)
     while len(_ACTIVE_MODEL_BINDINGS) > _MAX_ACTIVE_BINDINGS:
@@ -1007,6 +1173,17 @@ def _get_active_binding(calc):
     return None
 
 
+def _align_pure_extra_meta(pe_map, strip_model_prefix):
+    if not pe_map:
+        return {}
+    if not strip_model_prefix:
+        return dict(pe_map)
+    return {
+        (k[6:] if k.startswith("model.") and len(k) > 6 else k): v
+        for k, v in pe_map.items()
+    }
+
+
 def _match_weights_binding(
     ckpt_snapshots,
     active_info,
@@ -1017,6 +1194,7 @@ def _match_weights_binding(
     unparsed_containers=frozenset(),
     rejected_container_structure=False,
     tracking_active=False,
+    ckpt_pure_extra=None,
 ):
     """Lock authoritative checkpoint weight source BEFORE value comparison and compare 100% of its keys.
     Fails closed immediately if ANY candidate container in the checkpoint is unparseable/unsupported,
@@ -1045,6 +1223,8 @@ def _match_weights_binding(
     accessed_set = set(accessed_snaps) if accessed_snaps else set()
     if any(k not in ckpt_snapshots for k in (inner_set | accessed_set)):
         return {**empty, "unparsed_accessed": True}
+    if tracking_active and not inner_set:
+        return {**empty, "ambiguous_source": True}
     if len(inner_set) == 1:
         locked_names = [k for k in ckpt_snapshots if k in inner_set]
         cand_snaps = {k: ckpt_snapshots[k] for k in locked_names}
@@ -1056,8 +1236,6 @@ def _match_weights_binding(
             cand_snaps = {k: ckpt_snapshots[k] for k in locked_names}
         else:
             return {**empty, "ambiguous_source": True}
-    elif tracking_active:
-        return {**empty, "ambiguous_source": True}
     else:
         cand_snaps = dict(ckpt_snapshots)
     extra_norm = frozenset(
@@ -1108,9 +1286,23 @@ def _match_weights_binding(
                         eligible[0],
                     )
                     xform, cm, am, extra_bufs = chosen_sch
+                    base_rule = (
+                        xform[:-len(_LIVE_RUNTIME_BUFFERS_SUFFIX)]
+                        if xform.endswith(_LIVE_RUNTIME_BUFFERS_SUFFIX)
+                        else xform
+                    )
+                    c_pe = _align_pure_extra_meta(
+                        (ckpt_pure_extra or {}).get(chosen_name),
+                        base_rule == "strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)",
+                    )
+                    a_pe = _align_pure_extra_meta(
+                        active_info.get("pure_extra_meta"),
+                        base_rule == "strip_active_prefix(model.)+strip(module.,_orig_mod.)",
+                    )
+                    pure_extra_ok = all(c_pe[k] == a_pe[k] for k in c_pe if k in a_pe)
                     c_dig = _canonical_weights_digest(cm)
                     a_dig = _canonical_weights_digest(am)
-                    if cm == am and c_dig == a_dig:
+                    if cm == am and c_dig == a_dig and pure_extra_ok:
                         return {
                             "weights_match": True,
                             "checkpoint_weights_sha256": c_dig,
@@ -1223,6 +1415,11 @@ def verify_calc_active_weights(calc, ev_rec):
                 or any(a is not b for a, b in zip(cur_holders, old_holders))
             ):
                 return False, "활성 계산기 predictor/predict_unit 소유 객체가 초기 결박과 달라졌다 — 교체 거부"
+        if (
+            binding.get("pure_extra_meta") is not None
+            and dict(active_info.get("pure_extra_meta") or {}) != binding["pure_extra_meta"]
+        ):
+            return False, "활성 모델 _extra_state 메타데이터가 초기 결박과 달라졌다 — 교체 거부"
     kind = active_info["kind"]
     if parsed["mode"] == "single_param":
         if kind != "single_weights_attr":
@@ -1492,12 +1689,14 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                         if tag_ == "load":
                             ckpt_info = _inspect_checkpoint_load_result(res, torch)
                             weight_snaps = ckpt_info["snapshots"]
+                            pure_extra_by_snap = ckpt_info.get("pure_extra_by_snap", {})
                             raw_container_map = ckpt_info["raw_container_map"]
                             unparsed_containers = ckpt_info["unparsed_containers"]
                             raw_tensor_keys = ckpt_info["raw_tensor_keys"]
                             rejected_top_level = bool(ckpt_info.get("rejected_top_level"))
                         else:
                             weight_snaps = {}
+                            pure_extra_by_snap = {}
                             raw_container_map = {}
                             unparsed_containers = set()
                             raw_tensor_keys = set()
@@ -1536,6 +1735,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             "tampered": bool(tampered),
                             "is_stream": bool(is_stream),
                             "weight_snapshots": weight_snaps,
+                            "pure_extra_by_snap": pure_extra_by_snap,
                             "accessed_snaps": accessed_snaps,
                             "inner_read_snaps": inner_read_snaps,
                             "bulk_top_accessed": bulk_top_accessed,
@@ -1609,6 +1809,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         if len(all_proven) > 1:
             conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
         merged_snaps = {}
+        merged_pure_extra = {}
         merged_accessed = set()
         merged_inner_reads = set()
         merged_bulk_top = False
@@ -1637,6 +1838,11 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                     snap_conflict = True
                 else:
                     merged_snaps[sk] = smap
+            for sk, pemap in (r.get("pure_extra_by_snap") or {}).items():
+                if sk in merged_pure_extra and merged_pure_extra[sk] != pemap:
+                    snap_conflict = True
+                else:
+                    merged_pure_extra[sk] = pemap
         if snap_conflict:
             conflicts.append("같은 체크포인트 로드의 여러 torch.load 가중치 스냅샷이 서로 모순됨")
         active_info = _extract_active_model_weights(base, torch)
@@ -1650,6 +1856,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             unparsed_containers=merged_unparsed,
             rejected_container_structure=merged_rejected_top,
             tracking_active=True,
+            ckpt_pure_extra=merged_pure_extra,
         )
         if active_info is None:
             conflicts.append("활성 계산기(calc.predictor/predict_unit)에서 단일 활성 모델 파라미터를 추출할 수 없다")
@@ -3142,6 +3349,204 @@ def _selftest():
         gv_sp_post, _ = verify_calc_active_weights(gc_sp, gev_sp)
         ck("⛔음성 GE P0-2 state_proxy_late 선언 state_dict 프로퍼티 AttributeError → __getattr__ 위임 차단 · 거부",
            gv_sp_pre and (not gv_sp_post) and len(gfb_sp) == 0, (gv_sp_pre, gv_sp_post, gfb_sp))
+        # GH P0-1 & P2: 최상위 형식·OrderedDict 속성·내부 판독 출처·_extra_state 버퍼 제외·루트 ndarray 통일
+        def _probe_gh_case(gh_mode):
+            import types as _ht
+            from unittest.mock import patch as _hpatch
+            ha = os.path.join(T, f"gh_{gh_mode}.pt")
+            raw_h = np.asarray([1.25, 3.75], dtype=np.float32)
+            open(ha, "wb").write(raw_h.tobytes())
+            hmods = {}
+            for n_ in ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip",
+                       "fairchem.core.calculate", "fairchem.core.calculate.ase_calculator", "torch"):
+                hmods[n_] = _ht.ModuleType(n_)
+                if "." in n_:
+                    par_, ch_ = n_.rsplit(".", 1)
+                    setattr(hmods[par_], ch_, hmods[n_])
+            hmods["fairchem.core"].__version__ = "test"
+            hmods["torch"].__version__ = "test"
+            hmods["torch"].version = _ht.SimpleNamespace(cuda=None)
+            k_a, k_b, k_es = "head_a.weight", "norm.running_mean", "norm._extra_state"
+            def _htload(fp_):
+                arr_ = np.frombuffer(open(fp_, "rb").read(), dtype=np.float32).copy()
+                a_, b_ = arr_[:1].copy(), arr_[1:].copy()
+                first_ = {k_a: a_, k_b: b_}
+                one_ = {k_a: a_}
+                side_ = {"running_mean": b_}
+                ema_ = {k_a: a_.copy()}
+                if gh_mode in ("alt_mismatch", "alt_inner_mismatch", "alt_meta_mismatch"):
+                    if gh_mode == "alt_meta_mismatch":
+                        ema_["_metadata"] = {"version": 1}
+                    return {"weights": first_, "ema_state_dict": ema_}
+                if gh_mode == "mixed_root":
+                    return {**first_, "ema_state_dict": ema_}
+                if gh_mode == "mixed_alias":
+                    return {"root_state_dict": first_, "ema_state_dict": ema_}
+                if gh_mode == "bulk":
+                    return {"state_dict": first_, "ema_state_dict": {k_a: a_.copy(), k_b: a_.copy()}}
+                if gh_mode == "outer_extra":
+                    return {"state_dict": one_, "_extra_state": side_}
+                if gh_mode == "outer_direct":
+                    return {"state_dict": one_, "_extra_state": b_}
+                if gh_mode == "outer_meta":
+                    return {"state_dict": one_, "_metadata": side_}
+                if gh_mode == "outer_attr":
+                    od_ = collections.OrderedDict(state_dict=one_)
+                    od_._metadata = side_
+                    return od_
+                if gh_mode == "outer_unknown":
+                    return {"state_dict": one_, "auxiliary": side_}
+                if gh_mode == "outer_unknown_pure":
+                    return {"state_dict": first_, "auxiliary": {"version": 1}}
+                if gh_mode == "inner_ordered":
+                    ins_ = collections.OrderedDict(version=1)
+                    ins_._metadata = side_
+                    return {"state_dict": {k_a: a_, "_extra_state": ins_}}
+                if gh_mode == "empty_ordered_attr":
+                    emp_ = collections.OrderedDict()
+                    emp_._metadata = side_
+                    return {"state_dict": one_, "ema_state_dict": emp_}
+                if gh_mode in ("pure_none", "pure_mismatch", "lateextra_mismatch", "lateextra_late", "always_list_late"):
+                    return {"state_dict": {k_a: a_, k_es: b_.tolist()}}
+                if gh_mode == "config_meta_ok":
+                    return {
+                        "state_dict": first_,
+                        "config": {"arch": "uma", "cutoff": 6.0},
+                        "model_config": {"layers": 4},
+                        "tasks_config": {"omat": {"active": True}},
+                        "epoch": 5,
+                        "step": 1000,
+                        "version": 1,
+                    }
+                if gh_mode in ("root_array_none", "root_array_mismatch", "root_array_late"):
+                    return first_
+                if gh_mode == "root_ordered_pure_meta_ok":
+                    od_ = collections.OrderedDict(first_)
+                    od_._metadata = {"": {"version": 1}}
+                    return od_
+                if gh_mode == "root_ordered_bad_attr":
+                    od_ = collections.OrderedDict(one_)
+                    od_._metadata = side_
+                    return od_
+                return {"state_dict": first_}
+            hmods["torch"].load = _htload
+            def _hgpu(name, **kw):
+                ck_ = hmods["torch"].load(ha)
+                if gh_mode in ("alt_mismatch", "alt_inner_mismatch", "alt_meta_mismatch"):
+                    assert ck_.get("ema_state_dict") is not None
+                    if gh_mode == "alt_inner_mismatch":
+                        assert ck_["ema_state_dict"][k_a].shape == (1,)
+                    if gh_mode == "alt_meta_mismatch":
+                        assert ck_["ema_state_dict"].get("_metadata")
+                    sd_ = ck_["weights"]
+                elif gh_mode == "mixed_root":
+                    assert ck_.get("ema_state_dict") is not None
+                    sd_ = {k_a: ck_[k_a], k_b: ck_[k_b]}
+                elif gh_mode == "mixed_alias":
+                    assert ck_.get("ema_state_dict") is not None
+                    sd_ = ck_["root_state_dict"]
+                elif gh_mode == "bulk":
+                    assert ck_["ema_state_dict"][k_a].shape == (1,)
+                    sd_ = ck_["state_dict"]
+                elif gh_mode in ("outer_extra", "outer_direct", "outer_meta", "outer_attr", "outer_unknown",
+                                 "inner_ordered", "empty_ordered_attr"):
+                    main_ = ck_["state_dict"]
+                    if gh_mode == "outer_extra":
+                        aux_ = ck_["_extra_state"]["running_mean"]
+                    elif gh_mode == "outer_direct":
+                        aux_ = ck_["_extra_state"]
+                    elif gh_mode == "outer_meta":
+                        aux_ = ck_["_metadata"]["running_mean"]
+                    elif gh_mode == "outer_attr":
+                        aux_ = ck_._metadata["running_mean"]
+                    elif gh_mode == "outer_unknown":
+                        aux_ = ck_["auxiliary"]["running_mean"]
+                    elif gh_mode == "inner_ordered":
+                        aux_ = main_["_extra_state"]._metadata["running_mean"]
+                    else:
+                        aux_ = ck_["ema_state_dict"]._metadata["running_mean"]
+                    sd_ = {k_a: main_[k_a], k_b: aux_}
+                elif gh_mode in ("pure_none", "pure_mismatch", "lateextra_mismatch", "lateextra_late", "always_list_late"):
+                    main_ = ck_["state_dict"]
+                    sd_ = {k_a: main_[k_a], k_es: np.asarray(main_[k_es], dtype=np.float32).reshape(1)}
+                elif gh_mode in ("root_array_none", "root_array_mismatch", "root_array_late",
+                                 "root_ordered_pure_meta_ok"):
+                    sd_ = ck_
+                elif gh_mode == "root_ordered_bad_attr":
+                    sd_ = {k_a: ck_[k_a], k_b: ck_._metadata["running_mean"]}
+                else:
+                    sd_ = ck_["state_dict"]
+                va_ = sd_[k_a].copy()
+                bk_ = k_es if gh_mode in ("pure_none", "pure_mismatch", "lateextra_mismatch", "lateextra_late", "always_list_late") else k_b
+                vb_ = sd_[bk_].copy()
+                if gh_mode.endswith("_mismatch") or gh_mode in ("mixed_root", "mixed_alias", "bulk", "outer_extra",
+                                                                "outer_direct", "outer_meta", "outer_attr",
+                                                                "outer_unknown", "inner_ordered", "empty_ordered_attr",
+                                                                "root_ordered_bad_attr"):
+                    vb_[:] = va_
+                class _HMod:
+                    def __init__(self, a0, b0):
+                        self.a = a0
+                        self.b = b0
+                        self.as_list = gh_mode in ("lateextra_mismatch", "lateextra_late", "always_list_late")
+                    def state_dict(self):
+                        st_ = {k_a: self.a, bk_: (self.b.tolist() if self.as_list else self.b),
+                               "runtime_buf": np.ones(1, dtype=np.float32)}
+                        return st_
+                    def named_parameters(self, remove_duplicate=True):
+                        yield k_a, self.a
+                return _ht.SimpleNamespace(checkpoint_path=ha, model=_HMod(va_, vb_))
+            hmods["fairchem.core.pretrained_mlip"].get_predict_unit = _hgpu
+            class _HFC:
+                def __init__(self, pu, **kw):
+                    self.predictor = pu
+            hmods["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = _HFC
+            with _hpatch.dict(sys.modules, hmods):
+                hc_, hinf_ = make_calc("uma", "cpu", "none")
+            return hc_, hinf_, _sha(ha)
+
+        for gh_bad in ("alt_mismatch", "alt_inner_mismatch", "alt_meta_mismatch", "mixed_root", "mixed_alias", "bulk",
+                       "outer_extra", "outer_direct", "outer_meta", "outer_attr", "outer_unknown", "outer_unknown_pure",
+                       "inner_ordered", "empty_ordered_attr", "pure_none", "pure_mismatch", "lateextra_mismatch",
+                       "root_array_mismatch", "root_ordered_bad_attr"):
+            _, hi_b, _ = _probe_gh_case(gh_bad)
+            hev_b = hi_b["loaded_checkpoint_evidence"]
+            ck(f"⛔음성 GH P0-1/P2 ({gh_bad}) → 평가 전 충돌 기록 · weights_match=False",
+               bool(hi_b["loaded_checkpoint_conflicts"]) and hi_b["loaded_checkpoint_path"] is None
+               and hev_b["successful_loads"] == 0 and hev_b["weights_match"] is False,
+               hi_b.get("loaded_checkpoint_conflicts"))
+        for gh_late in ("lateextra_late", "always_list_late", "root_array_late"):
+            hc_l, hi_l, _ = _probe_gh_case(gh_late)
+            hev_l = hi_l["loaded_checkpoint_evidence"]
+            hv_pre, _ = verify_calc_active_weights(hc_l, hev_l)
+            hc_l.predictor.model.b[:] = hc_l.predictor.model.a
+            if gh_late == "lateextra_late":
+                hc_l.predictor.model.as_list = False
+            hv_post, _ = verify_calc_active_weights(hc_l, hev_l)
+            ck(f"⛔음성 GH P0-1/P2 ({gh_late}) 평가 중 변조 → pre-seal verify_calc_active_weights 거부",
+               hv_pre and (not hv_post), (hv_pre, hv_post))
+        for gh_ok, want_pref in (("config_meta_ok", "state_dict->module.state_dict:"),
+                                 ("root_array_none", "root_state_dict->module.state_dict:"),
+                                 ("root_ordered_pure_meta_ok", "root_state_dict->module.state_dict:")):
+            hc_ok, hi_ok, hsha_ok = _probe_gh_case(gh_ok)
+            hev_ok = hi_ok["loaded_checkpoint_evidence"]
+            hv_ok, hv_why = verify_calc_active_weights(hc_ok, hev_ok)
+            ck(f"GH P0-1/P2 양성 ({gh_ok}) → {want_pref} 2키 매칭 · pre-seal 통과",
+               hi_ok["loaded_checkpoint_conflicts"] == [] and hi_ok["loaded_checkpoint_sha256"] == hsha_ok
+               and hev_ok["weights_match"] is True and hev_ok["weight_param_count"] == 2
+               and str(hev_ok["weight_transform"]).startswith(want_pref)
+               and hev_ok["extra_live_buffer_keys"] == ["runtime_buf"]
+               and hv_ok and hv_why is None, (hev_ok, hv_why))
+        for bad_es_extra in (["_extra_state"], ["norm._extra_state", "runtime_buf"]):
+            p_es, _ = validate_weight_transform_evidence({
+                "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers",
+                "weight_param_count": 1,
+                "checkpoint_weight_key_count": 1,
+                "missing_checkpoint_key_count": 0,
+                "extra_live_buffer_keys": bad_es_extra,
+            })
+            ck(f"⛔음성 GH P0-1 validate_weight_transform_evidence extra_live_buffer_keys={bad_es_extra} 거부",
+               p_es is None, p_es)
         # FY P1-3: _progress 고유 임시 파일 (기존 .progress.json.tmp 심볼릭/하드링크 대상 보존)
         for p_kind in ("symlink", "hardlink"):
             p_dir = os.path.join(T, f"fy_prog_{p_kind}")
