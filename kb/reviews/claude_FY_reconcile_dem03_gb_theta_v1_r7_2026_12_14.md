@@ -7,7 +7,7 @@ letter: FY
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 98/98 검증 & 반례 4/4 재현 일치 · 러너 Q2 통과 · 재승인 필수조건 P0 2건만)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R7 Python 2파일 수정 완료 9b17c9c30 · 러너 무변경 73ab9b9d… · 112/355/142/158 · 변이 57/57 RED · 8차 GB 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -34,4 +34,4 @@ evidenceScope: multi-source-primary
 | **③ P1 3건** (링크+`..` 경로 `.sha256` 중복 제거/전수 검사 · 해시·JSON 단일 바이트 읽기 TOCTOU 방지 · 진행 기록 2곳 `mkstemp` 고유 임시 파일) + **P2** (`layer.weight`/`module.layer.weight` 정규화 키 충돌 거부) + **P3** (중복 옵션 시 단일 `--json` 정리 설명 정정) | **P1 / P2 / P3** | `gb_theta_uma.py`, `relax_uma_d3.py` | 운영 조건으로 분리 가능하나 Python 2파일 수정 시 일괄 정리 권장 (러너 `73ab9b9d…` 절대 무변경) |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 Python 2파일(`relax_uma_d3.py`, `gb_theta_uma.py`)만 수정(러너 무변경) 후 8차 재승인 → 즉시 `ibb` GPU 1장 V1 발사.
+- ✅ **R7 수정 완료 (971874937 · 통합 코드 기준 `9b17c9c30`)**: Python 2파일(`relax_uma_d3.py`, `gb_theta_uma.py`)만 수정 (`run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — 필수 P0 2건 + P1 3건 + P2 1건 전건 해결 (`112/112` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · `fy_live`/`fy_eval`/`fy_paths`/`fy_judge` + `fv_*` 전건 통과) → 8차 좁은 재승인 프롬프트 `kb/reviews/codex_GB_prompt_dem03_gb_theta_v1_r8_2026_12_14.md` 작성.

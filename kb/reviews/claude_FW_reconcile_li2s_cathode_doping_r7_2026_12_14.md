@@ -7,7 +7,7 @@ letter: FW
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 74/74 검증 & 반례 4/4 재현 일치 · P0 4 + P1 1 + P2 1 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R7 수정 완료 9b17c9c30 · li2s_screen 148/148 · 핵심변이 152/152 RED · 8차 FZ 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -37,4 +37,4 @@ evidenceScope: multi-source-primary
 | **⑥ `selected` 중복 화학식 필드(`AgCl` 위조) 미대조** (`li2s_screen.py:1116–1134`) | **P2** | 공식 봉인 전 | `selected` 페이로드의 화학식 등 중복 필드를 정본 `docs` 와 대조 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 위 6건 일괄 수정 후 8차 재확인.
+- ✅ **R7 수정 완료 (9b17c9c30 · 통합 코드 기준 `9b17c9c30`)**: 위 6건(P0 4 + P1 1 + P2 1) 전건 반영 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변 · `li2s_screen` 148/148 · 핵심 변이 152/152 RED · `fw_seal_extra`/`fw_physical`/`fw_decimal`/`fw_hop` 전건 교정) → 8차 좁은 재승인 프롬프트 `kb/reviews/codex_FZ_prompt_li2s_cathode_doping_r8_2026_12_14.md` 작성.

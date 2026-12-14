@@ -7,7 +7,7 @@ letter: FX
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 175/175 검증 & 반례 6/6 재현 일치 · Q2 통과 · P0 2 + P1 2 + P2 4 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R7 수정 완료 9b17c9c30 · 547/547 · 실행기 211/211 · 감시기 202/202 · 변이 108/108 RED · §19 핀 c4c6f5ae… · 8차 GA 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -36,4 +36,4 @@ evidenceScope: multi-source-primary
 | **⑤ P2 4건** (CLI 입력/증명/출력 충돌 보호 · 재봉인 자식 좌표와 부모 `verified_carry` 재대조 · 재개 거부 시 기존 `done.txt` 보존 · 1 SCF+`BFGS Geometry Optimization` 제목 단독 오거부 분리) + **P3 문구 정정** (19음성 중 15건 R1·셸 동시 거부, 4건 후단 거부) | **P2 / P3** | 동시 정비 | P0·P1 수정 시 함께 정리하고 8차 프롬프트에 P3 정정 반영 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 P0 2 + P1 2 + P2 4 일괄 수정 및 §19 핀 동기화 후 8차 재확인.
+- ✅ **R7 수정 완료 (f1ddd5d12 · 통합 코드 기준 `9b17c9c30`)**: P0 2 + P1 2 + P2 4 전건 반영 및 §19 핀 `c4c6f5ae3a30…` 동기화 (`547/547` · 실행기 `211/211` · 감시기 `202/202` · 변이 `108/108` RED · `FY`+`FX` 통합 `fm_joint` 100% PASS · `fx_*` 6종 전건 교정) → 8차 좁은 재승인 프롬프트 `kb/reviews/codex_GA_prompt_dem03_gb_stage2_tools_r8_2026_12_14.md` 작성.
