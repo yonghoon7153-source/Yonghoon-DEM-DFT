@@ -1,0 +1,162 @@
+{
+  "synthetic": true,
+  "resealed": true,
+  "positive_transform": "state_dict->predictor.weights:single_param(layer.weight)",
+  "cases": {
+    "baseline": {
+      "rc": 0,
+      "gate": true,
+      "passed": true
+    },
+    "delete_weight_transform": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_weight_param_count": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_active_model_weights_sha256": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_checkpoint_weights_sha256": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_weights_match": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_verified_load_kind": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_successful_loads": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_failed_loads": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_verified_read_sha256": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "delete_evidence": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_weight_param_count_0": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_weight_param_count_True": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_successful_loads_0": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_failed_loads_False": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_failed_loads_1": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_weights_match_1": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_weights_match_False": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_active_model_weights_sha256_000000": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_checkpoint_weights_sha256_111111": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_verified_read_sha256_000000": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_weight_transform_ ": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "bad_verified_load_kind_legacy": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "diagnostic_unknown_transform": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "diagnostic_single_count_two": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_string_nan": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_float_nan": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_float_inf": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_negative": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_zero": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    },
+    "area_shifted": {
+      "rc": 2,
+      "gate": false,
+      "passed": false
+    }
+  }
+}

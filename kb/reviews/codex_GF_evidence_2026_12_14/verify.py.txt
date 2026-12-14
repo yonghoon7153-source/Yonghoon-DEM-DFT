@@ -1,0 +1,110 @@
+"""Check package integrity and the key GF observations. Does not run simulations."""
+from pathlib import Path
+import json, hashlib,sys
+if not __debug__:raise SystemExit('Do not disable assertions')
+root=Path(__file__).resolve().parent
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+for line in (root/'SHA256SUMS').read_text(encoding='utf8').splitlines():
+    s,k=line.split('  ',1)
+    assert sha(root/k)==s,k
+pins=json.loads((root/'pins.json').read_bytes())
+assert pins['baseline']=='6463ae555b829cdf8853d9c2533373a9f03c4724'
+assert pins['head']=='dcc92997dcde8e2b36ea8918c514216e96398afd'
+assert pins['prompt_sha256']=='133cd35b8f18be0e0c66925c5663f83ff2e833733f76a93d408d74cb64a55144'
+for k,v in pins['archived_probes'].items():
+    if k in pins['adapted']:
+        assert sha(root/(k+'.orig'))==v and sha(root/k)==pins['adapted'][k],k
+    else:assert sha(root/k)==v,k
+for k,git in pins['git_blob'].items():
+    b=(root/'offline'/k).read_bytes()
+    if k=='db/governance/decisions.json':git=pins['reduced_governance_fixture_blob']
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==git,k
+
+for k,v in pins['sha256'].items():assert sha(root/'offline'/k)==v,k
+assert sha(root/'offline'/pins['prompt'])==pins['prompt_sha256']
+def read(d,n):return json.loads((d/(n+'.json')).read_bytes())
+def checks(d):
+    get=lambda n:read(d,n)
+    base=get('checks')
+    assert len(base)==37 and sum(t['rc']==0 for t in base.values())==31
+    assert {n for n,t in base.items() if t['rc']}=={'fn_manifest','fq_seal_extra','ft_bridge','ft_g1','fw_physical','fz_cli'}
+    assert all(t['rc']==0 or t['error']=='AssertionError' for t in base.values())
+    for n,num in [('li2s_screen',154),('li2s_orbits',40),('li2s_doping_mutations',20),('dissolution_energy',34),('build_neb_inputs',140)]:
+        assert base[n]['counts']==[f'{num}/{num}']
+    assert base['extract_gap']['rc']==0
+    assert all(get('replay_fe')['checks'].values()) and not get('fk_qe_probe')['mismatches']
+    assert get('fk_qe_probe')['rejected_as_expected']==17
+    for k,x in get('fz_mp')['cases'].items():
+        v=0 if k in ('normal','valid_no_S') else 2
+        assert x['fill']==x['seal_mock_pp']==x['check_official_mock_pp']==v,k
+    eq=[x['pass'] for k,x in get('fz_orbit').items() if k.startswith('equivalent_notations_')]
+    assert len(eq)==6 and all(eq)
+    u=get('uma_fz_cli')['cases']
+    assert u['E3_at']['g0'] and u['base']['g1']=='pass'
+    for name in ('E3_as_recorded','E3_rounded','E3_large_mismatch','forward_1.01','forward_1.05'):
+        assert u[name]['g0'] is False
+    c=get('gc_cells')['cases']
+    assert len(c)==27 and [n for n,a in c.items() if a['g1']=='pass']==['baseline']
+    assert c['E4_undoped_QE_UMA']['g1']=='incomplete'
+    assert sum(x['g0'] for x in c.values())==2
+    p=get('gc_periodic')
+    assert p['max_fractional_residue']<1e-13
+    assert set(p['cases'])=={'base','shift','shift_image'}
+    assert all(x['criterion2'] and x['g0'] and x['g1']=='pass' for x in p['cases'].values())
+    h=get('gc_hops')
+    assert len(h['direct'])==28 and not h['direct_mismatches'] and not h['wire_mismatches']
+    assert len(h['readout'])==8 and all((r['g0'],r['g1'])==((True,'pass') if k=='at' else (False,'not_evaluated')) for k,r in h['readout'].items())
+    f=get('gc_formula')
+    for n in ('selected_no_theoretical','selected_no_xyz','selected_no_formula','Li19S10_no_elemental_S','fractional_unselected','LiS_no_elemental_S','Li19S10_with_elemental_S'):
+        x=f['cases'][n]
+        assert x['fill']==x['official_check']==x['official_seal']==(0 if n in ('LiS_no_elemental_S','Li19S10_with_elemental_S') else 2),n
+    w=f['simulated_dump_error']
+    assert w['unchanged'] and w['after_bytes']==w['before_bytes']>0
+    if (d/'mutations.json').is_file():
+        m=get('mutations')
+        assert len(m)==10 and all(x['classification']=='expected_fail' and x['name'].startswith('GC ') for x in m)
+    print('GC + historical controls verified in',d.name)
+def extra(d):
+    get=lambda n:read(d,n)
+    assert len(get('extra_status'))==5 and all(not v['rc'] for v in get('extra_status').values())
+    f=get('gf_ft_g1')['cases']
+    assert f['control']['g1']==f['z4_same_species_reorder']['g1']=='pass'
+    assert f['z4_one_ion_moved']['g1']=='incomplete'
+    c=get('gf_mic')['cases']
+    assert len(c)==27
+    for role in ('CuI_cstar','NEB_Zr_final','E4_Zr4b'):
+        for k in ('base','wrap_all','wrap_positions_uma','wrap_positions_dft','wrap_positions','shear','swap','missing','offset'):
+            r=c[role+'_'+k]
+            assert r['g1']==('pass' if k in ('base','wrap_all') else 'not_evaluated')
+            if k.startswith('wrap_'): assert r['max_mic_A']<1e-12
+            if k=='missing':assert r['override_gate_g0'] is True
+    p=get('gf_precision')
+    q=get('gf_precision_counterfactual')
+    faults={'over29_zero_uma','over29_zero_dft','over29_zero_row_only','over29_zero_summary_only','over29_zero_uma_exponent'}
+    assert len(p['readout'])==len(q['readout'])==15 and set(p['mismatches'])==faults and not q['mismatches']
+    from fractions import Fraction
+    for name,r in p['readout'].items():
+        s=q['readout'][name]
+        a,b,t=map(Fraction,r['json_tokens'])
+        expected=max(abs(a-t),abs(b-t))<=Fraction(1,10)
+        assert s['json_tokens']==r['json_tokens'] and r['expected']==s['expected']==s['g0']==expected
+        assert (r['g0']!=expected)==(name in faults)
+        if name in faults: assert r['c6'] and r['g1']=='pass' and s['g1']=='not_evaluated'
+    w=get('gf_nonblocking')
+    for k,t in w['cases'].items():
+        assert t['official_check']==t['official_seal']==t['fill']==(2 if k in ('missing_energy','wrong_energy','bool_energy','missing_files') else 0)
+    for k,t in w['io'].items():
+        assert t['attempts']==1 and t['remaining_tmp']==0
+        assert (t['rc'],t['original_preserved'])==(('OSError',True) if k=='replace_EIO' else (0,False))
+    if (d/'gf_regression.json').is_file():
+        diag=get('gf_regression')
+        assert diag.pop('zero_differences_exact')==432
+        assert not diag['direct_mismatches'] and not diag['wire_mismatches']
+        if (d/'gc_hops.json').is_file(): assert diag==get('gc_hops')
+    print('GF extra controls, reproduced failures and in-memory diagnostic verified in',d.name)
+checks(root/'reference')
+extra(root/'reference')
+if len(sys.argv)>1:
+    folder=Path(sys.argv[1]).resolve()
+    if (folder/'checks.json').is_file():checks(folder)
+    extra(folder)

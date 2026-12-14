@@ -1,0 +1,12 @@
+"""In-memory zero-case diagnostic, without file or branch edits."""
+import inspect,sys,runpy,json
+from pathlib import Path
+sys.path.insert(0,str(Path(sys.argv[1]).resolve()/'tools/doping'))
+import li2s_screen as s
+source=inspect.getsource(s._dec_sub)
+old='    if da == 0 or db == 0:\n        return da - db'
+new='    if db == 0:\n        return da\n    if da == 0:\n        return db.copy_negate()'
+assert source.count(old)==1
+exec(source.replace(old,new),s.__dict__)
+runpy.run_path(str(Path(__file__).with_name('gf_precision.py')))
+assert json.loads(Path(sys.argv[2]).read_bytes())['mismatches']==[]

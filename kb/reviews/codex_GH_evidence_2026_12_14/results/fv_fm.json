@@ -1,0 +1,97 @@
+{
+  "agree": {
+    "rc": 0,
+    "evaluations": 15,
+    "seal": true,
+    "torch_successes": 1,
+    "loaded_calc": true,
+    "matches_actual_weight_bytes": true,
+    "matches_other_file": false,
+    "judge_rc": 0,
+    "nonstandard_nan": false,
+    "bad_rows_rejected": 15
+  },
+  "attr_only": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 0
+  },
+  "load_unit_only": {
+    "rc": 0,
+    "evaluations": 15,
+    "seal": true,
+    "torch_successes": 1,
+    "loaded_calc": true,
+    "matches_actual_weight_bytes": true,
+    "matches_other_file": false,
+    "judge_rc": 0,
+    "nonstandard_nan": false
+  },
+  "torch_only": {
+    "rc": 0,
+    "evaluations": 15,
+    "seal": true,
+    "torch_successes": 1,
+    "loaded_calc": true,
+    "matches_actual_weight_bytes": true,
+    "matches_other_file": false,
+    "judge_rc": 0,
+    "nonstandard_nan": false
+  },
+  "no_sources": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 0
+  },
+  "both_torch_paths": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 2
+  },
+  "contradict_unit_attr": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "contradict_torch_attr": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "weightless_aux_only": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "failed_torch_attempt": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 0
+  },
+  "replaced_before_return": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "stale_path_metadata": {
+    "rc": 2,
+    "evaluations": 0,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "finite_energy_nonfinite_force": {
+    "rc": 4,
+    "evaluations": 15,
+    "seal": false,
+    "torch_successes": 1
+  },
+  "altered_single_inputs_rejected": 17
+}

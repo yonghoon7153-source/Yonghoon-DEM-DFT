@@ -1,0 +1,643 @@
+{
+  "synthetic_only": true,
+  "direct": {
+    "Zr4b_summary_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "0 → 28",
+        "from_site": 0,
+        "to_site": 30
+      }
+    },
+    "Zr4b_summary_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 hop_id: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=28->0(canon=(28, 0)), hop_id.hop_id.from_site/to_site=0->30(canon=(0, 28)), hop_id.from/to=0->30(canon=(0, 28)), from/to=0->28(canon=(0, 28))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "28->0",
+        "from_site": 0,
+        "to_site": 30
+      }
+    },
+    "Zr4b_summary_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 hop_id.hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (0, None)",
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "0,30",
+        "from_site": 0
+      }
+    },
+    "Zr4b_row_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "0 → 28",
+        "from_site": 0,
+        "to_site": 30
+      }
+    },
+    "Zr4b_row_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr uma_escape_hops[0]: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=28->0(canon=(28, 0)), hop_id.hop_id.from_site/to_site=0->30(canon=(0, 28)), hop_id.from/to=0->30(canon=(0, 28)), from/to=0->28(canon=(0, 28))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "28->0",
+        "from_site": 0,
+        "to_site": 30
+      }
+    },
+    "Zr4b_row_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr uma_escape_hops[0].hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (0, None)",
+      "pairs": [
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          30
+        ]
+      ],
+      "inner": {
+        "hop_id": "0,30",
+        "from_site": 0
+      }
+    },
+    "Zr8c_summary_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28 → 6",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "Zr8c_summary_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 hop_id: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=6->28(canon=(6, 28)), hop_id.hop_id.from_site/to_site=28->7(canon=(28, 6)), hop_id.from/to=28->7(canon=(28, 6)), from/to=28->6(canon=(28, 6))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "6->28",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "Zr8c_summary_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 hop_id.hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (28, None)",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28,7",
+        "from_site": 28
+      }
+    },
+    "Zr8c_row_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28 → 6",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "Zr8c_row_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr uma_escape_hops[0]: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=6->28(canon=(6, 28)), hop_id.hop_id.from_site/to_site=28->7(canon=(28, 6)), hop_id.from/to=28->7(canon=(28, 6)), from/to=28->6(canon=(28, 6))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "6->28",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "Zr8c_row_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr uma_escape_hops[0].hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (28, None)",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28,7",
+        "from_site": 28
+      }
+    },
+    "CuI_summary_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28 → 6",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "CuI_summary_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "CuI E3 hop_id: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=6->28(canon=(6, 28)), hop_id.hop_id.from_site/to_site=28->7(canon=(28, 6)), hop_id.from/to=28->7(canon=(28, 6)), from/to=28->6(canon=(28, 6))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "6->28",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "CuI_summary_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "CuI E3 hop_id.hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (28, None)",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28,7",
+        "from_site": 28
+      }
+    },
+    "CuI_row_same": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28 → 6",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "CuI_row_reverse": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "CuI uma_escape_hops[0]: 서로 모순되는 홉 표기 (hop_id.hop_id.hop_id=6->28(canon=(6, 28)), hop_id.hop_id.from_site/to_site=28->7(canon=(28, 6)), hop_id.from/to=28->7(canon=(28, 6)), from/to=28->6(canon=(28, 6))) — 같은 대칭 정규 홉으로 일치해야 한다",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "6->28",
+        "from_site": 28,
+        "to_site": 7
+      }
+    },
+    "CuI_row_partial": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "CuI uma_escape_hops[0].hop_id.hop_id: from_site/to_site 한쪽만 제공됐다 (28, None)",
+      "pairs": [
+        [
+          28,
+          6
+        ],
+        [
+          28,
+          7
+        ]
+      ],
+      "inner": {
+        "hop_id": "28,7",
+        "from_site": 28
+      }
+    },
+    "upper_eq": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "raw": 0.5,
+      "summary": 0.5,
+      "dft": 0.4,
+      "chosen_index": 4
+    },
+    "upper_raw_ulp": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 요약 uma(0.5) 판정(True) ≠ 선택된 UMA 홉 원값(0.5000000000000001 eV) 판정(False) — 경계 반올림 불일치 보류",
+      "raw": 0.5000000000000001,
+      "summary": 0.5,
+      "dft": 0.4,
+      "chosen_index": 4
+    },
+    "upper_summary_ulp": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 요약 uma(0.5000000000000001) 판정(False) ≠ 선택된 UMA 홉 원값(0.5 eV) 판정(True) — 경계 반올림 불일치 보류",
+      "raw": 0.5,
+      "summary": 0.5000000000000001,
+      "dft": 0.4,
+      "chosen_index": 4
+    },
+    "upper_both_over": {
+      "expected6": false,
+      "actual6": false,
+      "g0": false,
+      "why": null,
+      "raw": 0.5000000004,
+      "summary": 0.5000000004,
+      "dft": 0.4,
+      "chosen_index": 4
+    },
+    "lower_summary_ulp": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 요약 uma(0.49999999999999994) 판정(False) ≠ 선택된 UMA 홉 원값(0.5 eV) 판정(True) — 경계 반올림 불일치 보류",
+      "raw": 0.5,
+      "summary": 0.49999999999999994,
+      "dft": 0.6,
+      "chosen_index": 4
+    },
+    "same_side_inside": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "raw": 0.5000000004,
+      "summary": 0.5,
+      "dft": 0.6,
+      "chosen_index": 4
+    },
+    "same_side_outside": {
+      "expected6": false,
+      "actual6": false,
+      "g0": false,
+      "why": null,
+      "raw": 0.4999999996,
+      "summary": 0.4999999998,
+      "dft": 0.6,
+      "chosen_index": 4
+    },
+    "same_side_excess_drift": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr E3 uma(0.5) ≠ 선택된 UMA 최저 탈출 홉(0.500000002 eV)",
+      "raw": 0.500000002,
+      "summary": 0.5,
+      "dft": 0.6,
+      "chosen_index": 4
+    },
+    "other_lower_ulp": {
+      "expected6": null,
+      "actual6": null,
+      "g0": false,
+      "why": "Zr NEB 선택 홉(0→28, UMA=0.5 eV)이 UMA 최저 탈출 홉(0.49999999999999994 eV)이 아니다",
+      "other": 0.49999999999999994
+    },
+    "other_tied": {
+      "expected6": true,
+      "actual6": true,
+      "g0": true,
+      "why": null,
+      "other": 0.5
+    }
+  },
+  "readout": {
+    "at": {
+      "json_tokens": [
+        "0.5",
+        "0.5",
+        "0.6"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.1",
+        "0.1"
+      ],
+      "expected_exact_json": true,
+      "rc": 0,
+      "c6": true,
+      "g0": true,
+      "g1": "pass"
+    },
+    "lower_float_ulp": {
+      "json_tokens": [
+        "0.49999999999999994",
+        "0.5",
+        "0.6"
+      ],
+      "loaded": [
+        0.49999999999999994,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000006",
+        "0.1"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "lower_json_raw": {
+      "json_tokens": [
+        "0.49999999999999999",
+        "0.5",
+        "0.6"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000001",
+        "0.1"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "lower_json_both": {
+      "json_tokens": [
+        "0.49999999999999999",
+        "0.49999999999999999",
+        "0.6"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000001",
+        "0.10000000000000001"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "upper_json_raw": {
+      "json_tokens": [
+        "0.50000000000000001",
+        "0.5",
+        "0.4"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.4
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000001",
+        "0.1"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "lower_json_summary": {
+      "json_tokens": [
+        "0.5",
+        "0.49999999999999999",
+        "0.6"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.1",
+        "0.10000000000000001"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "lower_json_dft": {
+      "json_tokens": [
+        "0.5",
+        "0.5",
+        "0.60000000000000001"
+      ],
+      "loaded": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000001",
+        "0.10000000000000001"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "g17": {
+      "json_tokens": [
+        "0.29999999999999999",
+        "0.3",
+        "0.40000000000000002"
+      ],
+      "loaded": [
+        0.3,
+        0.3,
+        0.4
+      ],
+      "raw_summary_abs_errors": [
+        "0.10000000000000003",
+        "0.10000000000000002"
+      ],
+      "expected_exact_json": false,
+      "rc": 0,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    }
+  },
+  "direct_mismatches": [],
+  "wire_mismatches": []
+}

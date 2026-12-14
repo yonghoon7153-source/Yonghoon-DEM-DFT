@@ -1,0 +1,38 @@
+"""GG supplemental synthetic tests. Usage: python -B gg_shell.py SOURCE OUT_JSON"""
+from pathlib import Path
+src=Path(__file__).with_name("gd_shell.py").read_text("utf8")
+body=src[:src.index("for face,cases in data.items():")]
+where="    return {\n        'one':fake(1),"
+assert body.count(where)==1
+body=body.replace(where, r"""
+    def dropall(q,m):
+        cut,nc = re.subn(r'(?ms)^[ \t]*Forces acting on atoms[^\n]*\n.*?^[ \t]*Total force[ \t]*=[^\n]*\n','',q)
+        assert nc==m
+        return cut
+    def dropnat(q):
+        cut,nc=re.subn(r'(?m)^[ \t]*number of atoms/cell[ \t]*=[^\n]*\n','',q)
+        assert nc==1
+        return cut
+    q=fake(1)
+    def remove_last(q):
+        cut,nc=re.subn(r'(?m)^[ \t]*atom[ \t]+' +str(n)+r'[ \t]+type[ \t]+\d+[ \t]+force[ \t]*=[^\n]*\n','',q)
+        assert nc==1
+        return cut
+    return {
+        'one':q,""")
+body=body.replace("'three':t,", """'three':t,
+        'none_one':dropall(q,1),
+        'none_three':dropall(t,3),
+        'missing_nat':dropnat(q),
+        'short_missing_nat':remove_last(dropnat(q)),
+        'short_nat':remove_last(q),""")
+body=body.replace('03_gb_relax.out.incomplete_', '03_gb_relax.err.incomplete_')
+exec(compile(body,'gg_synthetic','exec'))
+for face,cases in data.items():
+    for k,r in cases.items():
+        r.pop('why',None);r.pop('parent_stop_why',None)
+        print(face,k,r.get('r1'),r.get('runner_ok_out'),r.get('watcher_ok_out'),r.get('rc'),r.get('calls'),r.get('receipts'),r.get('open_calls'),r.get('watcher'),r.get('previous_done_identical'),r.get('previous_stop_identical'))
+    assert cases['one']['watcher']=='green4'
+    assert cases['short_nat']['rc']==4
+assert data['111']==data['110']
+out.write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')

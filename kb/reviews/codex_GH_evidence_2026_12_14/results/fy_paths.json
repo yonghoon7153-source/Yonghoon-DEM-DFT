@@ -1,0 +1,114 @@
+{
+  "synthetic_only": true,
+  "driver_sha256": "b7230a7bccc92cbbd9a8aa0075990d8f7b0c046075c7da21dda72c51d4f060a2",
+  "cases": {
+    "duplicate_sealed_distinct_output": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": false
+    },
+    "duplicate_digest_distinct_output": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": false
+    },
+    "duplicates_protected": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "abbreviated_protected": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "ordinary_parse_error": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": false
+    },
+    "repeated_output": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "eq_syntax": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "chain_mid_alias_side": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "chain_real_side": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "relative_dir_symlink_hop_mid_side": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": true
+    },
+    "relative_dir_symlink_hop_bad_mid_side": {
+      "rc": 2,
+      "target_intact": true,
+      "old_gate_intact": false
+    },
+    "direct_conflicting_side": {
+      "rc": 2,
+      "fresh_pass": false
+    },
+    "alias_conflicting_real_side": {
+      "rc": 2,
+      "fresh_pass": false
+    },
+    "missing_side_external_digest": {
+      "rc": 0
+    },
+    "progress.txt.tmp_none": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    },
+    "progress.txt.tmp_symlink": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    },
+    "progress.txt.tmp_hardlink": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    },
+    ".progress.json.tmp_none": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    },
+    ".progress.json.tmp_symlink": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    },
+    ".progress.json.tmp_hardlink": {
+      "rc": 0,
+      "sealed": true,
+      "source_unchanged": true,
+      "judge_original_source_rc": 0,
+      "judge_canonical_source_rc": 0
+    }
+  }
+}

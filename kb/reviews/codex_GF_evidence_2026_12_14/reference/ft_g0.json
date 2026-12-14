@@ -1,0 +1,354 @@
+{
+  "synthetic_only": true,
+  "D04": "union",
+  "cases": {
+    "unchanged_builtin": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "allowed_control": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "empty_escape_hops": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            1
+          ],
+          "end": [
+            29
+          ],
+          "n_escape": 0,
+          "one_nn": true,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            3
+          ],
+          "end": [
+            2,
+            3,
+            29
+          ],
+          "n_escape": 0,
+          "one_nn": true,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      },
+      "per_pair_refusal": {
+        "CuI": "CuI: 초기 C* (8c+4a+1V|n3|X13|V01) 에 D04=union 기준 허용 탈출 홉이 없다 (escape_hops 비어 있음)",
+        "Zr": "Zr: 초기 C* (8c+3V|n3|X-|V01.02.03) 에 D04=union 기준 허용 탈출 홉이 없다 (escape_hops 비어 있음)"
+      }
+    },
+    "three_vacancies_moved": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            3,
+            4,
+            5
+          ],
+          "n_escape": 1,
+          "one_nn": false,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "non_nn_jump": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            1
+          ],
+          "n_escape": 1,
+          "one_nn": false,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "nn_wrong_shell": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            25
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": false,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "same_family_second_lower_than_cstar": {
+      "g0": false,
+      "criteria": {
+        "1": null,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    },
+    "wrong_hash_negative": {
+      "g0": false,
+      "criteria": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "pairs": {
+        "CuI": {
+          "start": [
+            28
+          ],
+          "end": [
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        },
+        "Zr": {
+          "start": [
+            1,
+            2,
+            28
+          ],
+          "end": [
+            1,
+            2,
+            6
+          ],
+          "n_escape": 1,
+          "one_nn": true,
+          "orbit_in_escape_list": true,
+          "site_clean": true,
+          "same_dopants": true
+        }
+      }
+    }
+  }
+}

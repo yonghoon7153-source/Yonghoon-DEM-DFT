@@ -1,0 +1,248 @@
+{
+  "fixture": "FW temporary test manifest. Synthetic fetch_shell response, generated PP files with Li/S pins patched in memory for all cases.",
+  "cases": {
+    "LiS_no_elemental_S": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    },
+    "Li19S10_no_elemental_S": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 계 Al-Li-S 선택 후보상으로 대상 조성 원자 수지 불가: 대상 조성 {'Li': 51, 'S': 27, 'Al': 1} 비음(α≥0) 원자 수지 불가",
+      "stored_only_check": 2,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "Li19S10_with_elemental_S": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    },
+    "fractional_even_with_elemental_S": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 스냅숏 계 Ag-Li-S.docs[mp-203] 화학식 'Li1.9S' 가 공용 파서 호환 양의 정수 화학식이 아니다",
+      "stored_only_check": 2,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "fractional_unselected": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 스냅숏 계 Ag-Li-S.docs[mp-203] 화학식 'Li1.9S' 가 공용 파서 호환 양의 정수 화학식이 아니다",
+      "stored_only_check": 2,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_formula": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 formula_pretty ('Li1.9S') ≠ docs 정본 ('LiS')",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_theoretical_int": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "mp203_reselected_from_docs": true,
+      "mp203_reselected_from_selected": false,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 theoretical 타입(int) ≠ docs 정본 타입(bool)",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_theoretical_float": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "mp203_reselected_from_docs": true,
+      "mp203_reselected_from_selected": false,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 theoretical 타입(float) ≠ docs 정본 타입(bool)",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_deprecated_int": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 deprecated (0) ≠ docs 정본 (False)",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_xyz": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 xyz_file ('S__mp-3.extxyz') ≠ 기대 파일명 ('LiS__mp-203.extxyz')",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_no_theoretical": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "mp203_reselected_from_docs": true,
+      "mp203_reselected_from_selected": false,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필수 필드 theoretical 누락",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_no_formula": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필수 필드 formula_pretty 누락",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "selected_no_xyz": {
+      "fill": 2,
+      "failed_fill_byte_identical": true,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필수 필드 xyz_file 누락",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "stored_unselected_only": {
+      "first_error": "MP 스냅숏 계 Ag-Li-S.docs[mp-203] 화학식 'Li1.9S' 가 공용 파서 호환 양의 정수 화학식이 아니다",
+      "stored_only_check": 2,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "raw_unselected_only": {
+      "first_error": "원본 shell: MP 스냅숏 계 Ag-Li-S.docs[mp-203] 화학식 'Li1.9S' 가 공용 파서 호환 양의 정수 화학식이 아니다",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    }
+  },
+  "parser": {
+    "LiS": {
+      "strict": {
+        "Li": 1,
+        "S": 1
+      },
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li19S10": {
+      "strict": {
+        "Li": 19,
+        "S": 10
+      },
+      "shared": {
+        "Li": 19,
+        "S": 10
+      }
+    },
+    "Li2(S)": {
+      "strict": {
+        "Li": 2,
+        "S": 1
+      },
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2(S)2": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2()S": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li.9S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li1.9S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li0S": {
+      "strict": null,
+      "shared": {
+        "Li": 0,
+        "S": 1
+      }
+    },
+    "Li01S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li2S!": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2S ": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "(LiS": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li-1S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    }
+  },
+  "simulated_dump_error": {
+    "exception": "simulated output failure",
+    "before_bytes": 55600,
+    "after_bytes": 55600,
+    "unchanged": true
+  }
+}

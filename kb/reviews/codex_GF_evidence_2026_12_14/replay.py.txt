@@ -1,0 +1,115 @@
+"""No production jobs. Run on the enclosed snapshot or a copy of the pinned tree."""
+from pathlib import Path
+import hashlib as h,sys,os,re,json,tempfile,concurrent.futures as cf,subprocess,shutil,collections
+HERE=Path(__file__).resolve().parent
+if not __debug__:raise SystemExit('Python assertions must be enabled')
+extra_args=[a for a in sys.argv[1:] if not a.startswith('--')]
+src=Path(extra_args[0] if extra_args else HERE/'offline').resolve()
+dst=HERE/('results' if src==HERE/'source' else 'rerun');dst.mkdir(exist_ok=True)
+z=json.loads((HERE/'pins.json').read_bytes())
+def blob(b):return h.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+with tempfile.TemporaryDirectory() as name:
+    d=Path(name);r=d/'review'
+    for k,v in z['git_blob'].items():
+        b=(src/k).read_bytes()
+        if k=='db/governance/decisions.json' and src==HERE/'offline':
+            assert blob(b)==z['reduced_governance_fixture_blob']
+        else:assert blob(b)==v,k
+        if k in z['sha256']:assert h.sha256(b).hexdigest()==z['sha256'][k]
+        p=r/k;p.parent.mkdir(exist_ok=True,parents=True);p.write_bytes(b)
+    a=r/'kb/reviews/codex_FN_evidence_2026_12_13'
+    for f in a.glob('*.py.txt'):assert h.sha256(f.read_bytes()).hexdigest()+'  '+f.name in (a/'SHA256SUMS').read_text()
+    manifest=(a/'fn_manifest.py.txt').read_text(encoding='utf8')
+    assert manifest.count("assert q['qe'] is s.QE")==1
+    follow=d/'fn_manifest_deepcopy.py'
+    follow.write_text(manifest.replace("assert q['qe'] is s.QE","assert q['qe'] is not s.QE"),encoding='utf8')
+    env=dict(os.environ,PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',HF_HUB_OFFLINE='1',MPLCONFIGDIR=str(d/'mpl'))
+    py=sys.executable
+    def run(args):
+        return subprocess.run([py,*args],cwd=r,capture_output=True,text=True,encoding='utf8',errors='replace',env=env,timeout=500)
+    checks={Path(k).name:[k+'.py','--selftest'] for k in ('tools/doping/li2s_screen','tools/doping/li2s_doping_mutations','tools/doping/li2s_orbits','tools/sei/build_neb_inputs','tools/sei/extract_gap','tools/cascade/dissolution_energy')}
+    checks.update({k:[a/(k+'.py.txt'),r,dst/(k+'.json')] for k in ('fn_manifest','fn_g0','fn_qe')})
+    checks.update(fn_manifest_deepcopy=[follow,r,dst/'fn_manifest_deepcopy.json'],fk_qe_probe=[r/'kb/reviews/codex_FK_evidence_2026_12_13/fk_qe_probe.py.txt',r,'--output',dst/'fk_qe_probe.json'],replay_fe=[r/'kb/reviews/codex_FH_evidence_2026_12_11/replay_fe.py.txt',r,'--out',dst/'replay_fe.json'])
+    fq=r/'kb/reviews/codex_FQ_evidence_2026_12_13'
+    for k in ('fq_qe_extra','fq_roles_extra','fq_seal_extra','fq_controls','fq_site'):
+        f=fq/(k+'.py.txt')
+        assert h.sha256(f.read_bytes()).hexdigest()+'  '+f.name in (fq/'SHA256SUMS').read_text()
+        checks[k]=[f,r,dst/(k+'.json')]
+    # Preserve the original, which ends before writing its accumulated report.
+    body=(fq/'fq_seal_extra.py.txt').read_text(encoding='utf8')
+    orig="    res['duplicate_key_after_seal'] = {'check':invoke('manifest-check'),'verified':bool(s.verify_sealed(s._load(mf)))}"
+    assert body.count(orig)==1
+    wrapped=d/'fq_seal_caught.py'
+    wrapped.write_text(body.replace(orig,"""    cli_rc=invoke('manifest-check')
+    try:
+        v=bool(s.verify_sealed(s._load(mf)))
+    except ValueError as err:
+        assert 'JSON 중복 키 거부' in str(err) and 'a_conv_A' in str(err)
+        res['duplicate_key_after_seal']=dict(check=cli_rc,verified=False,load_raised='ValueError')
+    else:
+        raise AssertionError('duplicate key was not rejected')"""),encoding='utf8')
+    # The unsuccessful fill leaves a valid *old* fixture. Check retention,
+    # and whether the current source matches, instead of requiring an invalid old fixture.
+    legacy="    assert res['shell_control']['verified'] and not res['shell_outside_docs']['verified']"
+    revised="""    assert res['shell_control']['verified'] and res['shell_control']['source_hash_matches']
+    assert res['shell_outside_docs']['fill']==2 and not res['shell_outside_docs']['source_hash_matches']
+    assert res['shell_outside_docs']['verified']"""
+    w=wrapped.read_text('utf8')
+    assert w.count(legacy)==1
+    wrapped.write_text(w.replace(legacy,revised),encoding='utf8')
+    checks['fq_seal_caught']=[wrapped,r,dst/'fq_seal_caught.json']
+    for k in ('ft_seal','ft_g0','ft_g1','ft_bridge','fw_hop','fw_seal_extra','fw_decimal','fw_physical','fz_mp','fz_orbit','fz_physical','fz_cli'):
+        checks[k]=[HERE/(k+'.py'),r,dst/(k+'.json')]
+    for k in ('fz_cli','fw_physical','fw_decimal'):
+        checks['uma_'+k]=[HERE/'gc_uma.py',r,dst/('uma_'+k+'.json'),k]
+    for k in ('gc_formula','gc_periodic','gc_cells','gc_hops'):
+        checks[k]=[HERE/(k+'.py'),r,dst/(k+'.json')]
+    extras=['gf_mic','gf_nonblocking','gf_precision','gf_precision_counterfactual','gf_ft_g1']
+    for k in extras:
+        checks[k]=[HERE/(k+'.py'),r,dst/(k+'.json')]
+    stops={'ft_g1':"assert cases['control']['g1']==cases['z4_same_species_reorder']['g1']=='pass'",'fn_manifest':"assert q['qe'] is s.QE", 'fq_seal_extra':"not res['shell_outside_docs']['verified']", 'ft_bridge':"assert judge('nominal_opposite'", 'fw_physical':"assert judge('baseline_opposite'",'fz_cli':"assert injected['pass']"}
+    def test(k):
+        q=run(checks[k]); t=q.stdout+'\n'+q.stderr
+        o=dict(rc=q.returncode)
+        if '--selftest' in checks[k]:o['counts']=re.findall(r'(?<!\d)\d+/\d+(?!\d)',t)[-1:]
+        if q.returncode:
+            o['error']=q.stderr.strip().splitlines()[-1][:100] if q.stderr else 'nonzero'
+            if k in stops and stops[k] in t and o.get('error')=='AssertionError': o['expected_old_assertion']=True
+            else: print(t[-500:])
+        print(k,o,flush=True)
+        return k,o
+    if '--extra-only' in sys.argv:
+        with cf.ThreadPoolExecutor(2) as pool: extra=dict(pool.map(test,extras))
+        (dst/'extra_status.json').write_text(json.dumps(extra,indent=2)+'\n')
+        assert not any(t['rc'] for t in extra.values())
+        sys.exit(0)
+    if '--mutations-only' not in sys.argv:
+        with cf.ThreadPoolExecutor(3) as pool: tests=dict(pool.map(test,[k for k in checks if k not in extras]))
+        with cf.ThreadPoolExecutor(2) as pool: extra=dict(pool.map(test,extras))
+        (dst/'extra_status.json').write_text(json.dumps(extra,indent=2)+'\n')
+        assert not any(t['rc'] for t in extra.values())
+        (dst/'checks.json').write_text(json.dumps(tests,indent=2)+'\n')
+        assert {k for k,s in tests.items() if s['rc']}==set(stops)
+        assert all(tests[k].get('expected_old_assertion') and tests[k]['rc']==1 for k in stops)
+        if '--quick' in sys.argv:sys.exit(0)
+    sys.path.insert(0,str(r/'tools/doping'))
+    import li2s_doping_mutations as m
+    jobs=[(k,i,p,name,old,new,kind) for k,(p,items,kind) in m.TARGETS.items() for i,(name,old,new) in enumerate(items) if name.startswith('GC ')]
+    def mut(job):
+        k,i,p,name,old,new,kind=job
+        body=p.read_text(encoding='utf8');assert body.count(old)==1
+        tmp=p.with_name('_fq_'+str(i)+'_'+p.name)
+        tmp.write_text(body.replace(old,new),encoding='utf8')
+        q=run([tmp,'--selftest'])
+        hit,cat,summ=m.classify_red(kind,q.stdout,q.stderr,q.returncode)
+        return dict(tool=k,idx=i,name=name,rc=q.returncode,classification=cat,first=m.first_fail(q.stdout))
+    print('mutations',len(jobs),flush=True)
+    assert len(jobs)==10
+    rows=[]
+    with cf.ThreadPoolExecutor(3) as pool:
+        for a in pool.map(mut,jobs):
+            rows.append(a)
+            if len(rows)%3==0 or len(rows)==len(jobs):
+                (dst/'mutations.json').write_bytes((json.dumps(rows,indent=2,ensure_ascii=False)+'\n').encode())
+                print(len(rows),collections.Counter(x['classification'] for x in rows),flush=True)
+    assert len(rows)==10 and all(x['classification']=='expected_fail' for x in rows)

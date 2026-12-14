@@ -1,0 +1,24 @@
+"""In-memory only: rerun GC hop controls and check exact arithmetic around zero."""
+from pathlib import Path
+from fractions import Fraction
+from decimal import Decimal
+import sys, json, runpy
+here=Path(__file__).resolve().parent
+dest=Path(sys.argv[2]).resolve()
+exec(compile((here/'gf_precision_counterfactual.py').read_text('utf8').split("runpy.run_path(")[0],'conditional','exec'))
+i=0
+for digits in [1,16,17,27,28,29,32,35,50,67,100,256]:
+    for sign in ('','-'):
+        for tok in ('1'+'0'*(digits-1),'9'*digits,'1'+'0'*max(0,digits-2)+'1'):
+            a=Decimal(sign+tok+'e-'+str(len(tok)))
+            for b in (0,Decimal('0.0'),Decimal('-0.0000')):
+                for x,y in ((a,b),(b,a)):
+                    assert Fraction(s._dec_sub(x,y))==Fraction(x)-Fraction(y)
+                    i+=1
+runpy.run_path(str(here/'gc_hops.py'))
+a=json.loads(dest.read_bytes())
+assert not a['direct_mismatches'] and not a['wire_mismatches']
+assert len(a['direct'])==28 and len(a['readout'])==8
+a['zero_differences_exact']=i
+dest.write_bytes((json.dumps(a,ensure_ascii=False,indent=2)+'\n').encode())
+print(i,'zero cases and GC hop controls passed in memory')

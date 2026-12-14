@@ -1,0 +1,69 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "control_opposite": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "same_8c_two_dirs": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": true,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "same_8c_two_dirs_minus_4b_fingerprint": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "same_8c_two_dirs_permute_two_Li_rows": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": true,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "same_CuI_outputs_reused_as_4b": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": true,
+      "parent_present": true
+    },
+    "wrong_grid_generic_gap_record_3cube_to_cli": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "wrong_parent": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": false,
+      "parent_present": true
+    },
+    "wrong_parent_removed": {
+      "rc": 0,
+      "g0": false,
+      "g1": "not_evaluated",
+      "equal_zr_fingerprints": false,
+      "same_nscf_as_CuI": false,
+      "parent_present": false
+    }
+  }
+}

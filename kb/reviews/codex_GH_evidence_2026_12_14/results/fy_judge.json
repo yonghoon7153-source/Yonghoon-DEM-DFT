@@ -1,0 +1,143 @@
+{
+  "cases": {
+    "bad_runtime_duplicate": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "bad_runtime_empty": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "bad_runtime_illtyped": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "bad_runtime_unordered": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "both_counts_two_single": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "collision_different": {
+      "producer_rc": 2,
+      "raw_count": 2,
+      "sealed": false
+    },
+    "collision_equal": {
+      "producer_rc": 2,
+      "raw_count": 2,
+      "sealed": false
+    },
+    "collision_nested": {
+      "producer_rc": 2,
+      "raw_count": 2,
+      "sealed": false
+    },
+    "concurrent_refresh": {
+      "bytes_read_different": false,
+      "passed": null,
+      "rc": 2,
+      "refresh_fired": false,
+      "reported_pre_refresh_sha": false,
+      "unmodified_missing_proof_rc": 2
+    },
+    "missing_checkpoint_weight_key_count": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_extra_live_buffer_keys": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_missing_checkpoint_key_count": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_pre_eval_active_model_weights_sha256": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_pre_eval_weights_verified": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_pre_seal_active_model_weights_sha256": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "missing_pre_seal_weights_verified": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "noncolliding_pair": {
+      "producer_rc": 2,
+      "raw_count": 2,
+      "sealed": false
+    },
+    "same_raw_key_count_control": {
+      "judge_rc": 0,
+      "passed": true,
+      "producer_rc": 0,
+      "raw_count": 1,
+      "recorded_count": 1,
+      "sealed": true,
+      "single": true
+    },
+    "wrong_checkpoint_weight_key_count": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_extra_live_buffer_keys": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_missing_checkpoint_key_count": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_pre_eval_active_model_weights_sha256": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_pre_eval_weights_verified": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_pre_seal_active_model_weights_sha256": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_pre_seal_weights_verified": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    },
+    "wrong_weight_transform": {
+      "gate": false,
+      "passed": false,
+      "rc": 2
+    }
+  },
+  "expected_rejections": 20,
+  "synthetic": true
+}

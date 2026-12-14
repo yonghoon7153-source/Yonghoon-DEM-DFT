@@ -1,0 +1,46 @@
+"""Offline synthetic parent/retry checks. python -B gg_parent.py SOURCE OUT_JSON."""
+from pathlib import Path
+f=Path(__file__).with_name('gd_parent.py')
+v=f.read_text('utf8')
+v=v.split('setup+=r"""')[0]
+exec(compile(v,'gg_parent_builder','exec'))
+needle="        put(d1/(tag+'.out'),text)"
+assert setup.count(needle)==1
+setup=setup.replace(needle,r"""
+        if mode in ('steps','bfail_steps'):
+            text,nn=re.subn(r'(bfgs (?:converged in|failed after)\s+2 scf cycles and\s+)1 bfgs steps',r'\g<1>999 bfgs steps',text)
+            assert nn==1
+        if mode=='dual_space':
+            text=text.replace('     bfgs converged in','     bfgs  failed after 3 scf cycles and 2 bfgs steps\n     bfgs converged in')
+        if mode=='dual_case':
+            text=text.replace('     bfgs converged in','     BFGS failed after 3 scf cycles and 2 bfgs steps\n     bfgs converged in')
+        if mode in ('stop_case','stop_dup','stop_mask','stop_bad'):
+            st={'stop_case':'RC=7','stop_dup':'rc=7 rc=0','stop_mask':'rc=7) rc= 0','stop_bad':'rc=7x'}[mode]
+            put(d1/'STOPPED.txt', f'STOP {tag} {st}\n')
+""" + '\n' + needle)
+needle="        if mode.startswith('child_'):"
+assert setup.count(needle)==1
+setup=setup.replace(needle,r"""
+        if mode.startswith('move_'):
+            child=rr1/(newtag+'.in')
+            cs=child.read_text('utf8')
+            line=next(x for x in cs.splitlines(keepends=True) if x.strip().startswith(mode[5:]+' '))
+            cs=cs.replace(line,'')
+            put(child,cs.rstrip('\n')+'\n'+line)
+            reseal(rr1)
+""" + '\n' + needle)
+setup+=r"""
+    for tag in (gb,op):
+        for mode in ('normal','bfail_ok','steps','bfail_steps','dual_space','dual_case','move_mixing_beta','move_prefix','move_outdir','child_beta_comment','child_beta_repeat','stop_case','stop_dup','stop_mask','stop_bad'):
+            trial(tag[:2]+'_'+mode,mode,tag=tag)
+    keep=('issued','yes_rows','counter_ok','cycles_ok','parsed_count','energy_count','stress_prep','first_scf_from_pass','carried')
+    report['runs']={k:{a:v for a,v in r.items() if a in keep} for k,r in cases.items() if k!='approved_010_legacy'}
+    for t in ('01_','02_'):
+        assert cases[t+'normal']['yes_rows']==1 and cases[t+'bfail_ok']['yes_rows']==1
+        assert cases[t+'child_beta_comment']['yes_rows']==1 and not cases[t+'child_beta_repeat']['yes_rows']
+        assert not cases[t+'stop_dup']['issued'] and not cases[t+'stop_bad']['issued']
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
+    print({k:(r['issued'],r.get('yes_rows')) for k,r in report['runs'].items()})
+"""
+setup+="'''\nexec(compile(setup+probes,'gg_parent_offline','exec'))\n"
+exec(compile(setup,'gg_parent_bootstrap','exec'))

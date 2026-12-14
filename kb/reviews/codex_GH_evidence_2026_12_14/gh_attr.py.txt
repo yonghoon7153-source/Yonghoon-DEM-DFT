@@ -1,0 +1,92 @@
+"""Offline GH declared lookup checks. python -B gh_attr.py SOURCE OUT_JSON."""
+from pathlib import Path
+import shutil
+assert not any(shutil.which(k) for k in ('sbatch','squeue','sacct','pw.x'))
+p = Path(__file__).with_name('fy_live.py')
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0], 'fy_setup', 'exec'),ns)
+upd=ns['update']
+upd("    seen = []","""    seen = []
+    failed, delegated = [], []""")
+upd("        rows[name] = row","""        row.update(failed_lookups=len(failed),delegated=len(delegated))
+        rows[name] = row""")
+upd("            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))",
+    """            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))
+            unit.original = {k: v.copy() for k,v in sd.items()}""")
+upd("        def calculate(self, *args, **kwargs):","""        class Unavailable:
+            def __get__(self, obj, owner):
+                if fault == 'late' and not seen:
+                    return obj.real_method
+                failed.append('descriptor')
+                raise AttributeError('not ready')
+        class Holder:
+            __slots__ = ('live', 'cached')
+            def __getattr__(self, key):
+                if key == 'model':
+                    delegated.append(key)
+                    if name.startswith('dynamic'):
+                        return self.live
+                    return self.cached
+                raise AttributeError(key)
+        class Slot(Holder):
+            __slots__=('model',)
+        class Descriptor(Holder):
+            model=Unavailable()
+        class Inherited(Descriptor):
+            pass
+        class ModelState(Model):
+            state_dict=Unavailable()
+            def __getattr__(self,key):
+                if key=='state_dict':
+                    delegated.append(key)
+                    return lambda: self.saved
+                raise AttributeError(key)
+        class ModuleAlias(Holder):
+            module=Unavailable()
+            def __getattr__(self,key):
+                if key=='module':
+                    delegated.append(key)
+                    return self.cached
+                raise AttributeError(key)
+        class MissingNamed(Model):
+            named_parameters=Unavailable()
+            def __getattr__(self,key):
+                if key=='named_parameters':
+                    delegated.append(key)
+                    return super().named_parameters
+                raise AttributeError(key)
+        orig_init = cls.__init__
+        def init(self, pu, *a, **kw):
+            orig_init(self,pu,*a,**kw)
+            if name.startswith('state'):
+                pu.model=ModelState(pu.original)
+                pu.model.real_method=Model.state_dict.__get__(pu.model, Model)
+                pu.model.saved=pu.original
+            elif name.startswith('named'):
+                pu.model=MissingNamed(pu.original)
+                pu.model.real_method=Model.named_parameters.__get__(pu.model,Model)
+            else:
+                holder = {'slot':Slot, 'desc':Inherited, 'dynamic':Holder, 'alias':ModuleAlias}[name.split('_')[0]]()
+                holder.live=pu.model
+                holder.cached=Model(pu.original)
+                holder.cached.b=pu.original[other].copy()
+                self.predictor=holder
+        cls.__init__=init
+        def calculate(self, *args, **kwargs):""")
+upd("            model = self.predictor.model","""            model = self.predictor.live if isinstance(self.predictor,Holder) else self.predictor.model""")
+src=ns['src']+'''
+    for typ in ('slot', 'desc', 'alias', 'state', 'dynamic', 'named'):
+        for fault in (('none','mismatch','late') if typ in ('state','dynamic') else ('none','mismatch')):
+            probe(typ+'_'+fault, 'buffer' if typ=='named' else 'params', fault, root,csv,dft)
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+for name,row in rows.items():
+    print(name,row['rc'],row['calls'],row['sealed'],row['delegated'],row['mismatch_seen'])
+    assert row['reads']==[sha(payload)]
+    if name=='dynamic_none':
+        assert row['sealed'] and row['calls']==15 and not row['passed']
+    else:
+        assert not row['sealed'] and row['rc']==2 and row['calls']==(15 if name.endswith('_late') else 0)
+    if not name.startswith('dynamic'):
+        assert row['delegated']==0
+'''
+exec(compile(src,'gh_attr','exec'),{'__file__':str(p)})

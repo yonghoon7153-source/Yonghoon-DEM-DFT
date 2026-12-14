@@ -1,0 +1,36 @@
+"""Offline, python -B gf_mic.py SOURCE OUT_JSON. Adjacent GF-adapted GC controls required."""
+from pathlib import Path
+src=Path(__file__).with_name('gc_cells.py').read_text('utf8')
+exec(compile(src.split('assert trial("baseline")')[0],'gc_cells_setup','exec'))
+ref={'host':prod('undoped',vv=v),'cu':prod('E4_CuI',vv=good),'z8':prod('E4_Zr8c',vv=good)}
+z4=prod('E4_Zr4b',vv=good)
+def check(tag,role,case):
+    w=copy.deepcopy(good)
+    row=f(w,role)
+    cell=np.asarray(row['cell_A'])
+    p=np.asarray(row['positions_uma'])
+    img=np.random.default_rng(1124).integers(-2,3,p.shape)@cell
+    if case.startswith('wrap'):
+        keys=('positions_dft','positions_uma','positions') if case=='wrap_all' else (case[5:],)
+        for k in keys:row[k]=(p+img).copy()
+    if case=='offset':
+        d=p+img;d[0,0]+=.01;row['positions_dft']=d
+    if case=='swap':
+        for k in ('positions_dft','positions_uma','positions'):row[k]=p.copy();row[k][[0,1]]=p[[1,0]]
+    if case=='shear':
+        x=cell.copy()
+        x[0]+=x[1]*.01
+        row['cell_A']=x
+    if case=='missing':row.pop('cell_A')
+    meta={'max_mic_A':float(s._mic_dist(cell,np.asarray(row['positions_uma'])-row['positions_dft']).max())}
+    if case=='missing':
+        meta['override_gate_g0']=s.gate_g0(w,dec=s.decisions_from_manifest(m),manifest=m,require_cell=False)['pass']
+    c=s.gate_g0(w,dec=s.decisions_from_manifest(m),manifest=m)['criteria']['2']
+    meta.update(c2=c['passed'],reason=c.get('why'))
+    return judge(tag,z4,vv=w,extra=meta,**ref)
+for role in ('CuI_cstar','NEB_Zr_final','E4_Zr4b'):
+    for case in ('base','wrap_all','wrap_positions_dft','wrap_positions_uma','wrap_positions','offset','swap','shear','missing'):
+        r=check(role+'_'+case,role,case)
+        if case=='base':assert r['g1']=='pass'
+        if case in ('offset','swap','shear','missing'):assert r['g1']!='pass'
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2,sort_keys=True)+'\n',encoding='utf8')

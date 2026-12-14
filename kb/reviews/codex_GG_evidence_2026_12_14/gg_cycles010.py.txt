@@ -1,0 +1,47 @@
+"""010 synthetic legacy handoff: absence of entire force blocks, header nat."""
+from pathlib import Path
+a=Path(__file__).with_name("ga_scf.py").read_text("utf8")
+pre=a.split('    check("high_with_whole_middle_block",')[0]
+pre=pre.replace(".rsplit(head,1)[1]",".rsplit(head,1)[-1]")
+post=a[a.index("ns = {}"):]
+extra=r'''
+    def drop_blocks(v):
+        return re.sub(r"(?ms)^ +Forces acting on atoms.*?^ +Total force =[^\n]*\n","",v)
+    def drop_nat(v):
+        return re.sub(r"(?m)^ +number of atoms/cell.*\n","",v)
+    def bad_nat(v):
+        return re.sub(r"(?m)^( +number of atoms/cell += +)\d+",lambda m:m.group(1)+str(len(els)-1),v)
+    check("force_absent_open",drop_blocks(good))
+    check("nat_absent_open",drop_nat(good))
+    check("nat_bad_open",bad_nat(good))
+    def drop_total(v):
+        return re.sub(r"(?m)^ +Total force =.*\n","",v)
+    for tag,xf in (("force_absent_stress",drop_blocks),("total_absent_stress",drop_total),("nat_absent_stress",drop_nat),("nat_bad_stress",bad_nat)):
+        file=sx/(stress+".out")
+        raw=file.read_text()
+        assert xf(raw)!=raw
+        put(file,xf(raw))
+        stamp(sx,stress)
+        cli(tag,d,sx,lp)
+        r=g.parse_relax_out(str(file),len(els))
+        cases[tag].update(r1=g.r1_check(r,"scf", strict_scf=False)[0],strict_r1=g.r1_check(r,"scf", strict_scf=True)[0],n_scf=r["n_scf"],n_force_blocks=r["n_force_blocks"], tprnfor=[v.strip() for v in (sx/(stress+".in")).read_text().splitlines() if 'tprnfor' in v])
+        if os.name == "posix":
+            for key,cmd in checks.items():
+                cmd=cmd.replace('ok_out "$1" relax','ok_out "$1" scf')
+                rc=subprocess.run(["bash","--noprofile","--norc","-c",cmd,"mock",str(file)],env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                assert rc in (0,1)
+                cases[tag][key]=rc==0
+        put(file,raw)
+        stamp(sx,stress)
+    for tag,xf in (("force_absent_gb",drop_blocks),("nat_absent_gb",drop_nat),("nat_bad_gb",bad_nat)):
+        file=d/(gb+".out")
+        with save(file,lp):
+            raw=file.read_text()
+            assert xf(raw)!=raw
+            put(file,xf(raw))
+            proof()
+            cli(tag,d,sx,lp)
+            r=g.parse_relax_out(str(file),len(els))
+            cases[tag].update(r1=g.r1_check(r,"relax")[0],n_scf=r["n_scf"],n_force_blocks=r["n_force_blocks"])
+'''
+exec(compile(pre+extra+"'''\n"+post,'gg_cycles010','exec'))

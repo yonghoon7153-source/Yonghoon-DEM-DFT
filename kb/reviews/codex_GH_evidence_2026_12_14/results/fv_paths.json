@@ -1,0 +1,263 @@
+{
+  "driver_sha256": "b7230a7bccc92cbbd9a8aa0075990d8f7b0c046075c7da21dda72c51d4f060a2",
+  "synthetic_only": true,
+  "cases": {
+    "guard_direct_seal": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_seal": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_seal": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_side": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_side": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_side": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_refs_json": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_refs_json": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_refs_json": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_refs_csv": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_refs_csv": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_refs_csv": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_manifest": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_manifest": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_manifest": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_sums": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_sums": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_sums": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_direct_input": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_symlink_input": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_hardlink_input": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_parse_error_collision": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "guard_parse_error_stale": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": false,
+      "old_pass_intact": false
+    },
+    "valid_abbreviations": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "abbr_seal_parse_error": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "abbr_json_parse_error": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "duplicate_sealed": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_seal": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_side": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_refs_json": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_refs_csv": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_manifest": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_sums": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_symlink_input": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_seal": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_side": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_refs_json": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_refs_csv": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_manifest": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_sums": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_hardlink_input": {
+      "rc": 0,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    },
+    "tmp_exact_sealed": {
+      "rc": 0,
+      "seal_copy_exists": true,
+      "gate_pass": true
+    },
+    "symlink_input_real_sidecar_as_output": {
+      "rc": 2,
+      "changed_or_lost": [],
+      "gate_exists": true,
+      "old_pass_intact": true
+    }
+  }
+}

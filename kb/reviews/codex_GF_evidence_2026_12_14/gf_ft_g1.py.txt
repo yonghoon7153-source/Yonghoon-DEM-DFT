@@ -1,0 +1,33 @@
+"""Run FT-G1 control after correcting the 11 forward cells only. No production code edits."""
+from pathlib import Path
+ft=Path(__file__).with_name("ft_g1.py")
+src=ft.read_text("utf8")
+loc="g=s.gate_g0(v,s.decisions_from_manifest(m))"
+assert src.count(loc)==1
+setup="""
+import hashlib
+raw=copy.deepcopy(v)
+assert not s.gate_g0(raw,s.decisions_from_manifest(m),manifest=m)['pass']
+ua=m['host']['uma']['a_conv_A']
+da=m['host']['dft']['a_conv_A']
+cell=s._cell(3).L*(ua/4)
+rekey={}
+for r in v['forces']:
+    if r['set']!='forward':continue
+    r['a_conv_A']=ua
+    r['cell_A']=cell.tolist()
+    for k in ('positions_uma','positions_dft','positions'):
+        if k in r:r[k]=np.asarray(r[k])*(ua/da)
+    old=r['geometry_hash']
+    rekey[old]=hashlib.sha256(r['positions_dft'].tobytes()+cell.tobytes()+str(r['symbols']).encode()).hexdigest()
+def sync(x):
+    if isinstance(x,dict):return {k:sync(vv) for k,vv in x.items()}
+    if isinstance(x,list):return [sync(vv) for vv in x]
+    if isinstance(x,tuple):return tuple(sync(vv) for vv in x)
+    return rekey.get(x,x) if isinstance(x,str) else x
+assert len(rekey)==11
+v=sync(v)
+g=s.gate_g0(v,s.decisions_from_manifest(m),manifest=m)
+"""
+src=src.replace(loc,setup).replace("rr=force(v if vv is None else vv,role)","rr=force(raw if role=='undoped' else (v if vv is None else vv),role)")
+exec(compile(src,'gf_ft_g1','exec'))

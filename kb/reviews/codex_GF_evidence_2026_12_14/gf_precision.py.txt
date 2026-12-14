@@ -1,0 +1,51 @@
+"""GF additional E3 wire probes. python -B gf_precision.py SOURCE OUT_JSON.
+Only synthetic archived controls. Fraction is independent of Decimal context.
+"""
+from pathlib import Path
+from fractions import Fraction
+
+base = Path(__file__).with_name('gc_hops.py')
+src = base.read_text('utf8')
+start = src.split('for kind, base, metal in')[0]
+setup_cli = src[src.index('# All CLI cases'):src.index('    for label, raw, summary, dft in [')]
+exec(compile(start, 'gf_setup', 'exec'))
+above='0.1'+'0'*27+'1'
+above_f='0.6'+'0'*27+'1'
+far_above_f='0.6'+'0'*65+'1'
+below='0.0'+'9'*28
+cases=[
+    ('at_zero','0','0.0','0.10'),
+    ('at_zero_exponent','1e-1','1.00e-1','-0'),
+    ('over17_zero_uma','0','0','0.10000000000000001'),
+    ('over17_zero_dft','0.10000000000000001','0.10000000000000001','0'),
+    ('over17_positives', '5e-1','0.5','6.0000000000000001e-1'),
+    ('over29_positives','0.5','0.5',above_f),
+    ('over67_positives','0.5','0.5',far_above_f),
+    ('under29_zero_dft',below,below,'0'),
+    ('over29_zero_uma','0.0','0.0',above),
+    ('over29_zero_dft',above,above,'0'),
+    ('over29_zero_row_only',above,'0.1','0.0'),
+    ('over29_zero_summary_only','0.1',above,'-0.0'),
+    ('over29_zero_uma_exponent','0','0','1.'+'0'*27+'1e-1'),
+    ('over29_nonzero_dft',above,above,'1e-30'),
+    ('over29_nonzero_uma','1e-30','1e-30',above)
+]
+code=setup_cli+"""
+    for label,raw,summary,dft in cases:
+        wire = template.replace('"RAW_TOKEN"',raw).replace('"SUMMARY_TOKEN"',summary).replace('"DFT_TOKEN"',dft)
+        data.write_text(wire,encoding='utf8')
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):
+            rc=s.main()
+        assert rc==0
+        result_obj=s._load(result)
+        crit=result_obj['G0']['criteria']
+        assert all(val['passed'] for key,val in crit.items() if key!='6')
+        expect=all(abs(Fraction(token)-Fraction(dft))<=Fraction(1,10) for token in (raw,summary))
+        out['readout'][label]=dict(json_tokens=[raw,summary,dft],expected=expect,
+                c6=crit['6']['passed'],g0=result_obj['G0']['pass'],g1=result_obj['G1']['state'])
+"""
+exec(compile(code,'gf_cli','exec'))
+del out['direct']
+out['mismatches']=[k for k,r in out['readout'].items() if r['expected']!=r['g0']]
+Path(sys.argv[2]).write_bytes((json.dumps(out,indent=2)+'\n').encode())
+print(len(cases),out['mismatches'])

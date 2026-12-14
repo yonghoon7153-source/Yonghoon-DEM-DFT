@@ -1,0 +1,82 @@
+[
+  {
+    "tool": "screen",
+    "idx": 332,
+    "name": "GC P0 G0 비결속 호출 비정방 cell_A 입방 3×3×3 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P0: 공식/봉인 힘 행 cell_A 필수(누락·a_conv_A 단독·비정방·역방향 누락 보류) + 봉인 셀 최소 이미지 주기 동등성(shift==shift_image)"
+  },
+  {
+    "tool": "screen",
+    "idx": 333,
+    "name": "GC P0 _align_positions_to_smap 주기경계 원형 평균 정렬 (4a +A[0] 이미지 동등성)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P0: 공식/봉인 힘 행 cell_A 필수(누락·a_conv_A 단독·비정방·역방향 누락 보류) + 봉인 셀 최소 이미지 주기 동등성(shift==shift_image)"
+  },
+  {
+    "tool": "screen",
+    "idx": 334,
+    "name": "GC P0 _estimate_a_conv_from_smap 유효 쌍 없을 때 DFT 기본값 무음 폴백 금지",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P0: 공식/봉인 힘 행 cell_A 필수(누락·a_conv_A 단독·비정방·역방향 누락 보류) + 봉인 셀 최소 이미지 주기 동등성(shift==shift_image)"
+  },
+  {
+    "tool": "screen",
+    "idx": 335,
+    "name": "GC P0 _estimate_a_conv_from_smap cell_A 제공 시 최소 이미지 거리 사용",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P0: 공식/봉인 힘 행 cell_A 필수(누락·a_conv_A 단독·비정방·역방향 누락 보류) + 봉인 셀 최소 이미지 주기 동등성(shift==shift_image)"
+  },
+  {
+    "tool": "screen",
+    "idx": 336,
+    "name": "GC P1 readout E3 원문 JSON Decimal 토큰 주입 (17자리 경계 손실 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P1: E3 원문 JSON Decimal 정밀도 보존(17자리·35자리 경계 등호 통과/초과 차단)"
+  },
+  {
+    "tool": "screen",
+    "idx": 337,
+    "name": "GC P1 _num 유한 Decimal 허용 (E3 원문 Decimal 형식 검증)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ CLI readout P1-2 음성: G0·G1 통과해도 Se 층 3 + G4 누락 시 stage2=[] (사용자 결정 전 실행 명단 비움)"
+  },
+  {
+    "tool": "screen",
+    "idx": 338,
+    "name": "GC P1 _dec_sub 동적 정밀도 십진 차 (28자리 초과 경계 반올림 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P1: E3 원문 JSON Decimal 정밀도 보존(17자리·35자리 경계 등호 통과/초과 차단)"
+  },
+  {
+    "tool": "screen",
+    "idx": 339,
+    "name": "GC P2 MP 원본 selected 필수 핵심 필드(formula_pretty·theoretical·energy_above_hull) 누락 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P2/P3: selected 필수 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump 중단 시 원본 보존 및 임시파일 정리"
+  },
+  {
+    "tool": "screen",
+    "idx": 340,
+    "name": "GC P2 MP 원본 selected xyz_file 필수 누락 거부 (shell-fetch / xyz_file 보유 계)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P2/P3: selected 필수 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump 중단 시 원본 보존 및 임시파일 정리"
+  },
+  {
+    "tool": "screen",
+    "idx": 341,
+    "name": "GC P3 _dump 임시 파일 + os.replace 원자적 교체 (쓰기 중단 시 원본 0바이트 손상 방지)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ GC P2/P3: selected 필수 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump 중단 시 원본 보존 및 임시파일 정리"
+  }
+]

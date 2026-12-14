@@ -1,0 +1,45 @@
+"""Offline GC/P2 + GC/P3 followup, python -B gf_nonblocking.py SOURCE OUT_JSON.
+
+Reuses local simulated MP and PP setup from gc_formula. All I/O faults
+are injected inside a freshly created temporary directory.
+"""
+from pathlib import Path
+src = Path(__file__).with_name("gc_formula.py").read_text("utf8")
+scope={"__file__":str(Path(__file__))}
+exec(compile(src.split("exec(compile(setup+checks")[0],"gc-setup","exec"),scope)
+body=scope["setup"]+scope["checks"].split("        probe('LiS_no_elemental_S'")[0]
+extra=r'''
+        import errno
+        for mode in ('control','missing_energy','wrong_energy','bool_energy','int_energy','missing_files','mixed_groups','legacy_no_files'):
+            sm=shell()
+            row=row203(sm['chemsys'][sup], 'selected')
+            assert type(row['energy_above_hull']) is float and row['energy_above_hull']==0.
+            if mode=='missing_energy': del row['energy_above_hull']
+            if mode=='wrong_energy': row['energy_above_hull']=.05
+            if mode=='bool_energy': row['energy_above_hull']=False
+            if mode=='int_energy': row['energy_above_hull']=0
+            if mode in ('mixed_groups','legacy_no_files'): sm.pop('what')
+            if mode in ('mixed_groups','legacy_no_files','missing_files'):
+                for cs,v in sm['chemsys'].items():
+                    if mode!='mixed_groups' or cs==sup:
+                        for sd in v['selected']: del sd['xyz_file']
+            s._dump(sm, raw)
+            s._dump(test, mf)
+            r=report['cases'][mode]={'fill':cli('mp-fill',*mp)}
+            official_checks(s._load(mf) if not r['fill'] else prepare(sm),r)
+            assert r['fill']==r['official_check']==r['official_seal']
+        report['io']={}
+        for attr,err in [('fsync',errno.EIO),('fsync',errno.ENOSPC),('replace',errno.EIO)]:
+            s._dump(shell(),raw)
+            s._dump(test,mf)
+            before = mf.read_bytes()
+            with patch.object(s.os,attr,side_effect=OSError(err,'synthetic I/O fault')) as fail:
+                try:
+                    rc=cli('mp-fill',*mp)
+                except OSError:
+                    rc='OSError'
+            report['io'][attr+'_'+errno.errorcode[err]]=dict(rc=rc,attempts=fail.call_count,
+                original_preserved=mf.read_bytes()==before,remaining_tmp=len(list(t.glob('.tmp_li2s_*'))))
+out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
+'''
+exec(compile(body+extra, "gf-offline", "exec"))

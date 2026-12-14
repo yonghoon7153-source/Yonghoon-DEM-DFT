@@ -1,0 +1,274 @@
+{
+  "control": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "Zr4b_cstar": {
+      "V": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "shells": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_id": "4b+4V|n3|X-|V00.01.03.04",
+      "eligible": true
+    },
+    "Zr4b_second": {
+      "V": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "shells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_id": "4b+4V|n3|X-|V00.01.03.09",
+      "eligible": true
+    }
+  },
+  "grammar": {
+    "n_search": 846,
+    "n_full": 7471
+  },
+  "in_grammar_control": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "Zr4b_cstar": {
+      "V": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "shells": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "orbit_id": "4b+4V|n3|X-|V00.01.03.04",
+      "eligible": true
+    },
+    "Zr4b_second": {
+      "V": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "shells": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "orbit_id": "4b+4V|n3|X-|V00.01.03.09",
+      "eligible": true
+    }
+  },
+  "outside_grammar_second": {
+    "pass": false,
+    "withheld_or_fail": {
+      "2": "orbit_id '4b+4V|n3|X-|V02.06.08.13' 이 문법(첫·둘째 껍질) 검색 집합 밖이다"
+    },
+    "Zr4b_second": {
+      "V": [
+        2,
+        6,
+        8,
+        13
+      ],
+      "shells": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "orbit_id": "4b+4V|n3|X-|V02.06.08.13",
+      "eligible": false
+    }
+  },
+  "outside_grammar_cstar": {
+    "pass": false,
+    "withheld_or_fail": {
+      "2": "orbit_id '4b+4V|n3|X-|V02.06.08.13' 이 문법(첫·둘째 껍질) 검색 집합 밖이다"
+    },
+    "Zr4b_cstar": {
+      "V": [
+        2,
+        6,
+        8,
+        13
+      ],
+      "shells": [
+        3,
+        3,
+        3,
+        4
+      ],
+      "orbit_id": "4b+4V|n3|X-|V02.06.08.13",
+      "eligible": false
+    }
+  },
+  "tie_declared_4b_observed_8c": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "E3_escape.Zr site ('4b') ≠ 실제 NEB_Zr 끝점 자리 ('8c')"
+    }
+  },
+  "multi_control": {
+    "pass": true,
+    "withheld_or_fail": {}
+  },
+  "tie_declared_4b_observed_4b": {
+    "pass": true,
+    "withheld_or_fail": {}
+  },
+  "tie_declared_8c_observed_4b": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "E3_escape.Zr site ('8c') ≠ 실제 NEB_Zr 끝점 자리 ('4b')"
+    }
+  },
+  "at_threshold": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "raw": 0.5,
+    "summary": 0.5,
+    "dft": 0.6,
+    "chosen_vs_dft_abs": "0.1"
+  },
+  "over_threshold_raw_and_summary": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "false"
+    },
+    "raw": 0.49999999999999994,
+    "summary": 0.49999999999999994,
+    "dft": 0.6,
+    "chosen_vs_dft_abs": "0.10000000000000006"
+  },
+  "over_threshold_raw_rounded_summary": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "Zr E3 요약 uma(0.5) 판정(True) ≠ 선택된 UMA 홉 원값(0.49999999999999994 eV) 판정(False) — 경계 반올림 불일치 보류"
+    },
+    "raw": 0.49999999999999994,
+    "summary": 0.5,
+    "dft": 0.6,
+    "chosen_vs_dft_abs": "0.10000000000000006"
+  },
+  "over_threshold_raw_9dp_summary": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "Zr E3 요약 uma(0.5) 판정(True) ≠ 선택된 UMA 홉 원값(0.4999999996 eV) 판정(False) — 경계 반올림 불일치 보류"
+    },
+    "raw": 0.4999999996,
+    "summary": 0.5,
+    "dft": 0.6,
+    "chosen_vs_dft_abs": "0.1000000004"
+  },
+  "over_threshold_raw_large_mismatch": {
+    "pass": false,
+    "withheld_or_fail": {
+      "6": "Zr E3 uma(0.5) ≠ 선택된 UMA 최저 탈출 홉(0.499999998 eV)"
+    },
+    "raw": 0.499999998,
+    "summary": 0.5,
+    "dft": 0.6,
+    "chosen_vs_dft_abs": "0.100000002"
+  },
+  "equivalent_notations_4b_nested_False": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        0,
+        28
+      ],
+      [
+        0,
+        30
+      ]
+    ]
+  },
+  "equivalent_notations_4b_nested_True": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        0,
+        28
+      ],
+      [
+        0,
+        30
+      ]
+    ]
+  },
+  "equivalent_notations_8c_nested_False": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        28,
+        6
+      ],
+      [
+        28,
+        7
+      ]
+    ]
+  },
+  "equivalent_notations_8c_nested_True": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        28,
+        6
+      ],
+      [
+        28,
+        7
+      ]
+    ]
+  },
+  "equivalent_notations_CuI_nested_False": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        28,
+        6
+      ],
+      [
+        28,
+        7
+      ]
+    ]
+  },
+  "equivalent_notations_CuI_nested_True": {
+    "pass": true,
+    "withheld_or_fail": {},
+    "pairs": [
+      [
+        28,
+        6
+      ],
+      [
+        28,
+        7
+      ]
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "all_parameters_control": {
+    "kind": "params",
+    "fault": "none",
+    "rc": 0,
+    "calls": 15,
+    "sealed": true,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "mismatch_seen": false,
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "passed": false,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+    "checkpoint_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "active_model_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "weights_match": true
+  },
+  "distinct_stale_parameter": {
+    "kind": "params",
+    "fault": "mismatch",
+    "rc": 2,
+    "calls": 0,
+    "sealed": false,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [],
+    "mismatch_seen": false
+  },
+  "aliased_parameter": {
+    "kind": "params",
+    "fault": "alias",
+    "rc": 2,
+    "calls": 0,
+    "sealed": false,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [],
+    "mismatch_seen": false
+  },
+  "buffer_control": {
+    "kind": "buffer",
+    "fault": "none",
+    "rc": 0,
+    "calls": 15,
+    "sealed": true,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "mismatch_seen": false,
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "passed": false,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers",
+    "checkpoint_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "active_model_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "weights_match": true
+  },
+  "stale_buffer": {
+    "kind": "buffer",
+    "fault": "mismatch",
+    "rc": 2,
+    "calls": 0,
+    "sealed": false,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [],
+    "mismatch_seen": false
+  },
+  "lazy_parameter_change": {
+    "kind": "params",
+    "fault": "late",
+    "rc": 2,
+    "calls": 15,
+    "sealed": false,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "evaluated_second_sha": [
+      "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    ],
+    "mismatch_seen": true
+  }
+}

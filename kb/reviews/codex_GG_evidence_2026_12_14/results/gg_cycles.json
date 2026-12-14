@@ -1,0 +1,480 @@
+{
+  "111": {
+    "one": {
+      "r1": true,
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "three": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "contrib_ok": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "force_absent_one": {
+      "r1": true,
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "force_absent_three": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_absent": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_absent_all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_too_small_all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "drop_mid2_counter": {
+      "r1": false,
+      "counters": [
+        1
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "drop_mid2_pos": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "backup_rc7": {
+      "r1": false,
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "resume_backup_refused": {
+      "rc": 2,
+      "done_rc": 7,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "previous_done_identical": true,
+      "previous_stop_identical": true
+    }
+  },
+  "110": {
+    "one": {
+      "r1": true,
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "three": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "contrib_ok": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "force_absent_one": {
+      "r1": true,
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "force_absent_three": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_absent": {
+      "r1": true,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_absent_all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "nat_too_small_all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "all_short": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": true,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "drop_mid2_counter": {
+      "r1": false,
+      "counters": [
+        1
+      ],
+      "n_pos": 3,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "drop_mid2_pos": {
+      "r1": false,
+      "counters": [
+        1,
+        2
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "backup_rc7": {
+      "r1": false,
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": true,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true
+    },
+    "resume_backup_refused": {
+      "rc": 2,
+      "done_rc": 7,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "previous_done_identical": true,
+      "previous_stop_identical": true
+    }
+  }
+}

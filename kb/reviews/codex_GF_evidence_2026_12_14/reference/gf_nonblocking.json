@@ -1,0 +1,191 @@
+{
+  "fixture": "FW temporary test manifest. Synthetic fetch_shell response, generated PP files with Li/S pins patched in memory for all cases.",
+  "cases": {
+    "control": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    },
+    "missing_energy": {
+      "fill": 2,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필수 필드 energy_above_hull 누락",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "wrong_energy": {
+      "fill": 2,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 energy_above_hull (0.05) ≠ docs 정본 (0.0)",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "bool_energy": {
+      "fill": 2,
+      "first_error": "MP 원본 shell 계 Cu-I-Li-S.selected[mp-203] 필드 energy_above_hull (False) ≠ docs 정본 (0.0)",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "int_energy": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    },
+    "missing_files": {
+      "fill": 2,
+      "first_error": "MP 원본 shell 계 Ag-Li-S.selected[mp-1] 필수 필드 xyz_file 누락",
+      "stored_only_check": 0,
+      "official_check": 2,
+      "official_seal": 2,
+      "failed_seal_byte_identical": true
+    },
+    "mixed_groups": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    },
+    "legacy_no_files": {
+      "fill": 0,
+      "first_error": null,
+      "stored_only_check": 0,
+      "official_check": 0,
+      "official_seal": 0,
+      "verified": true
+    }
+  },
+  "parser": {
+    "LiS": {
+      "strict": {
+        "Li": 1,
+        "S": 1
+      },
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li19S10": {
+      "strict": {
+        "Li": 19,
+        "S": 10
+      },
+      "shared": {
+        "Li": 19,
+        "S": 10
+      }
+    },
+    "Li2(S)": {
+      "strict": {
+        "Li": 2,
+        "S": 1
+      },
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2(S)2": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2()S": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li.9S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li1.9S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li0S": {
+      "strict": null,
+      "shared": {
+        "Li": 0,
+        "S": 1
+      }
+    },
+    "Li01S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li2S!": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "Li2S ": {
+      "strict": null,
+      "shared": {
+        "Li": 2,
+        "S": 1
+      }
+    },
+    "(LiS": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    },
+    "Li-1S": {
+      "strict": null,
+      "shared": {
+        "Li": 1,
+        "S": 1
+      }
+    }
+  },
+  "io": {
+    "fsync_EIO": {
+      "rc": 0,
+      "attempts": 1,
+      "original_preserved": false,
+      "remaining_tmp": 0
+    },
+    "fsync_ENOSPC": {
+      "rc": 0,
+      "attempts": 1,
+      "original_preserved": false,
+      "remaining_tmp": 0
+    },
+    "replace_EIO": {
+      "rc": "OSError",
+      "attempts": 1,
+      "original_preserved": true,
+      "remaining_tmp": 0
+    }
+  }
+}

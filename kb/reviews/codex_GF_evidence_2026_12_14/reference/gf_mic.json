@@ -1,0 +1,226 @@
+{
+  "cases": {
+    "CuI_cstar_base": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "CuI_cstar_missing": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "override_gate_g0": true,
+      "reason": "forward:CuI_cstar: 공식/봉인 판독에서는 힘 행의 실제 3×3 셀 행렬(cell_A)이 필수다 (누락 보류)"
+    },
+    "CuI_cstar_offset": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.009999999999994968,
+      "reason": "forward:CuI_cstar: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "CuI_cstar_shear": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "forward:CuI_cstar: 선언 cell_A 와 a_conv_A (5.700000 Å) 가 서로 모순된다 (Δa=0.08550 Å · Δ|a|=0.06091 Å · ΔV/V=0.00000 (기대 V=1250.0528 Å³))"
+    },
+    "CuI_cstar_swap": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "원자 #1 좌표가 자리표 ('4a', 1) 와 4.03 Å 어긋난다 (> 1.2 Å) — 원자 순서/좌표/자리표 불일치"
+    },
+    "CuI_cstar_wrap_all": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "CuI_cstar_wrap_positions": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "forward:CuI_cstar: 공통 positions 가 positions_uma/positions_dft 와 불일치한다"
+    },
+    "CuI_cstar_wrap_positions_dft": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 1.2007050462532316e-14,
+      "reason": "forward:CuI_cstar: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "CuI_cstar_wrap_positions_uma": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 1.2007050462532316e-14,
+      "reason": "forward:CuI_cstar: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "E4_Zr4b_base": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "E4_Zr4b_missing": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "override_gate_g0": true,
+      "reason": "reverse:E4_Zr4b: 공식/봉인 판독에서는 힘 행의 실제 3×3 셀 행렬(cell_A)이 필수다 (누락 보류)"
+    },
+    "E4_Zr4b_offset": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.00999999999999732,
+      "reason": "reverse:E4_Zr4b: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "E4_Zr4b_shear": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "reverse:E4_Zr4b: 선언 cell_A 와 a_conv_A (5.705171 Å) 가 서로 모순된다 (Δa=0.08558 Å · Δ|a|=0.06096 Å · ΔV/V=0.00000 (기대 V=1253.4580 Å³))"
+    },
+    "E4_Zr4b_swap": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "원자 #0 좌표가 자리표 ('4a', 0) 와 4.03 Å 어긋난다 (> 1.2 Å) — 원자 순서/좌표/자리표 불일치"
+    },
+    "E4_Zr4b_wrap_all": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "E4_Zr4b_wrap_positions": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "reverse:E4_Zr4b: 공통 positions 가 positions_uma/positions_dft 와 불일치한다"
+    },
+    "E4_Zr4b_wrap_positions_dft": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 6.00897164386175e-15,
+      "reason": "reverse:E4_Zr4b: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "E4_Zr4b_wrap_positions_uma": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 6.00897164386175e-15,
+      "reason": "reverse:E4_Zr4b: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "NEB_Zr_final_base": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "NEB_Zr_final_missing": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "override_gate_g0": true,
+      "reason": "reverse:NEB_Zr_final: 공식/봉인 판독에서는 힘 행의 실제 3×3 셀 행렬(cell_A)이 필수다 (누락 보류)"
+    },
+    "NEB_Zr_final_offset": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.00999999999999732,
+      "reason": "reverse:NEB_Zr_final: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "NEB_Zr_final_shear": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "reverse:NEB_Zr_final: 선언 cell_A 와 a_conv_A (5.705171 Å) 가 서로 모순된다 (Δa=0.08558 Å · Δ|a|=0.06096 Å · ΔV/V=0.00000 (기대 V=1253.4580 Å³))"
+    },
+    "NEB_Zr_final_swap": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "원자 #0 좌표가 자리표 ('4a', 0) 와 4.03 Å 어긋난다 (> 1.2 Å) — 원자 순서/좌표/자리표 불일치"
+    },
+    "NEB_Zr_final_wrap_all": {
+      "c2": true,
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "max_mic_A": 0.0,
+      "reason": null
+    },
+    "NEB_Zr_final_wrap_positions": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 0.0,
+      "reason": "reverse:NEB_Zr_final: 공통 positions 가 positions_uma/positions_dft 와 불일치한다"
+    },
+    "NEB_Zr_final_wrap_positions_dft": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 6.00897164386175e-15,
+      "reason": "reverse:NEB_Zr_final: UMA/DFT 원자 좌표 또는 순서 불일치"
+    },
+    "NEB_Zr_final_wrap_positions_uma": {
+      "c2": null,
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "max_mic_A": 6.00897164386175e-15,
+      "reason": "reverse:NEB_Zr_final: UMA/DFT 원자 좌표 또는 순서 불일치"
+    }
+  },
+  "dft_A": 5.705171053772405,
+  "synthetic_only": true,
+  "uma_A": 5.7
+}

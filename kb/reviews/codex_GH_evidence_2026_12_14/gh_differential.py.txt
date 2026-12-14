@@ -1,0 +1,51 @@
+"""Local counterfactual. A private temporary copy tests four narrow guard ideas.
+Does not modify the pinned source or run a real model. No production patch."""
+import os,sys,shutil,tempfile,hashlib,json,subprocess
+from pathlib import Path
+base=Path(__file__).resolve().parent
+source=Path(sys.argv[1]).resolve()
+result=Path(sys.argv[2]).resolve()
+rel='tools/wad/relax_uma_d3.py'
+assert not any(shutil.which(x) for x in ('sbatch','squeue','sacct','pw.x'))
+assert not sys.flags.optimize and os.name=='posix'
+original=(source/rel).read_bytes()
+assert hashlib.sha256(original).hexdigest()=='15b1966fd2b272f24514d97a2d766d5819fcfd1a997cb6469acb7adadf34bd22'
+text=original.decode('utf8')
+def insert_once(anchor,logic):
+    global text
+    assert text.count(anchor)==1
+    text=text.replace(anchor,logic+anchor)
+insert_once('    if tv in _PLAIN_DICT_TYPES:\n        seen =', '''    if tv is collections.OrderedDict and vars(val):
+        return False
+''')
+insert_once('    if collided[0]:\n        return {', '''    if has_any_container_key:
+        if type(res) is collections.OrderedDict and vars(res):
+            return {**empty, "rejected_top_level": True}
+        for name, value in res.items():
+            if name not in _CKPT_WEIGHT_CONTAINER_KEYS and not (
+                name in ("_metadata","_extra_state") and _is_pure_metadata_value(value)
+            ):
+                return {**empty, "rejected_top_level": True}
+''')
+insert_once('            if extra and all(k not in pkeys for k in extra):', '''            if any(_is_extra_state_key(k) for k in extra):
+                continue
+''')
+insert_once('    if len(inner_set) == 1:\n        locked_names', '''    if tracking_active and not inner_set:
+        return {**empty, "ambiguous_source": True}
+''')
+out={'temporary_source_sha256':hashlib.sha256(text.encode()).hexdigest(),'probes':{}}
+with tempfile.TemporaryDirectory() as tmp:
+    top=Path(tmp)
+    cp=top/'isolated'
+    shutil.copytree(source,cp,ignore=shutil.ignore_patterns('comp1_V0_k444.xyz'))
+    (cp/rel).write_bytes(text.encode())
+    for n in ['gh_target','gh_read','gh_meta','gh_attr','ge_containers','ge_owners','ge_state','gb_extra','fy_live']:
+        dest=top/(n+'.json')
+        c=subprocess.run([sys.executable,'-B',base/(n+'.py'),cp,dest],env=dict(os.environ,HOME=str(top),TMPDIR=str(top),HF_HUB_OFFLINE='1'),capture_output=True,cwd=cp,timeout=120)
+        if c.returncode:raise RuntimeError((n,c.returncode,c.stderr.decode('utf8','replace').splitlines()[-2:]))
+        vals=json.loads(dest.read_bytes())
+        out['probes'][n]={k:{f:v.get(f) for f in ('rc','calls','sealed','passed','mismatch_seen')} for k,v in vals.items()}
+        assert not any(v['sealed'] and v['mismatch_seen'] for v in vals.values())
+        print(n,len(vals),[k for k,v in vals.items() if v['sealed']],flush=True)
+assert (source/rel).read_bytes()==original
+result.write_text(json.dumps(out,sort_keys=True,indent=2)+'\n',encoding='utf8')

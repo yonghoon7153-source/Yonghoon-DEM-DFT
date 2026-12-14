@@ -1,0 +1,47 @@
+"""Offline-only V1 checkpoint / live state boundary checks. See README for CPU mocks."""
+from pathlib import Path
+import os,sys,shutil
+assert not any(shutil.which(x) for x in ('sbatch','squeue','sacct','pw.x'))
+p=Path(__file__).with_name('fy_live.py')
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0],'fy_setup','exec'),ns)
+change=ns["update"]
+change("    seen = []","""    family=name.rsplit('_',1)[0]
+    other='norm._extra_state'
+    seen = []""")
+change("            if name.startswith('dual'):", """            if family == 'root':return first
+            if family == 'scalar':first[other]=first[other].reshape(())
+            if family == 'pure':first[other]=first[other].tolist()
+            if family == 'nested':first[other]={'mean':first[other]}
+            if family == 'lateextra':first[other]=first[other].tolist()
+            if family == 'meta':first['_metadata']={'':{'version':1}}
+            if family == 'dualregular':
+                return {'ema_state_dict':dict(first), 'state_dict':first}
+            if name.startswith('dual'):""")
+change("            sd = torch.load(path)['state_dict']","""            ck = torch.load(path)
+            if family=='root':
+                sd=ck
+            else:
+                sd=ck['state_dict']
+            if family=='dualregular': assert ck['ema_state_dict'][primary].shape==(1,)
+            if family in ('pure','lateextra','scalar','nested'):
+                x=sd[other]
+                sd={primary:sd[primary],other:np.asarray(x['mean'] if family=='nested' else x,dtype='<f4').reshape(1)}
+            assert sha(sd[other].tobytes())==sha(payload[4:])""")
+change("            if kind == 'buffer' and not name.startswith('dual_bare'):", """            if family=='lateextra' and not seen:
+                state[other]=self.b.tolist()
+            if kind == 'buffer' and not name.startswith('dual_bare'):""")
+code=ns['src']+'''
+    for fam in ('root','scalar','direct','pure','lateextra','nested','meta','dualregular'):
+        for mode in ('none','mismatch','late'):
+            probe(fam+'_'+mode,'buffer',mode,root,csv,dft)
+for k,r in rows.items():
+    assert r['reads']==[sha(payload)]
+    print(k,r['rc'],r['calls'],r['sealed'],r.get('passed'),r['mismatch_seen'],r.get('extra_live_buffer_keys'))
+for fam in ('direct','meta'):
+    assert rows[fam+'_none']['sealed'] and rows[fam+'_none']['passed'] is False
+    assert rows[fam+'_mismatch']['calls']==0 and rows[fam+'_mismatch']['rc']==2
+    assert not rows[fam+'_late']['sealed'] and rows[fam+'_late']['rc']==2
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'gh_target','exec'),{'__file__':str(p)})

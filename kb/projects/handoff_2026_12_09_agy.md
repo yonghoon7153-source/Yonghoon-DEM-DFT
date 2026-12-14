@@ -384,6 +384,11 @@ evidenceScope: multi-source-primary
   - **`GD` → `GG` (DEM 03 2단계 · `6463ae555`)**: `gb_rigid_separation.py` · `run_gb_relax_ibb.sbatch` (`c1ad116e1e03…`) · `watch_qe_chain_ibb.sh` · `gb_relax_mutations.py` · `test_run_gb_relax_ibb.sh` + §19 핀 3곳 동기화 — P0 1 + P1 3 + P2 1 전건 해결 (`569/569` · `38/38` · `274/274` · `220/220` · `36/36` · 블록 `17(6)`/`33(15)`/`50(30)` · 변이 `150/150` RED · 1단계 3/3 · R0 4/4+6/6 · `GE`+`GD` 통합 `fm_joint` 100% PASS · `gd_*` 5종 전건 교정) → `kb/reviews/codex_GG_prompt_dem03_gb_stage2_tools_r10_2026_12_14.md`.
   - **`GC` → `GF` (Li₂S 0단계 · `913e64fea` · 공식 봉인 GO 유지)**: `tools/doping/li2s_screen.py` · `tools/doping/li2s_doping_mutations.py` 만 수정 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변) — P0 실제 셀 필수+최소이미지 PBC · P1 JSON E3 원문 Decimal 정밀도 + P2/P3 전건 해결 (`li2s_screen` 154/154 · 핵심 변이 178/178 RED · `gc_*` 4종 전건 교정) → `kb/reviews/codex_GF_prompt_li2s_cathode_doping_r10_2026_12_14.md`.
 
+- **12-14 22:20 KST (`GF` · `GG` · `GH` Codex 10차 회신 3건 일괄 수령 · ZIP 3종 무결성 및 16/16 반례 JSON 일치 검증 · 원문·압축증거·처분표 보존)**:
+  - **`GF` (Li₂S 도핑 · `codex_GF_reply_li2s_cathode_doping_r10_2026_12_14.md` · ZIP 108/108 `4d8a998dfcfa…` · 6/6 JSON 일치)**: **공식 봉인 GO 유지 / 0단계 진입 조건부 GO — 별도 11차 재심 불필요!** (P0 완전 해소 · `_dec_sub` 0-피연산자 4줄 수정 + 회귀 통과로 최종 0단계 GO 확정 + 비차단 P2/P3 동반 정리).
+  - **`GG` (DEM 03 2단계 · `codex_GG_reply_dem03_gb_stage2_tools_r10_2026_12_14.md` · ZIP 227/227 `619e057d311e…` · 5/5 JSON 일치)**: **010 조건부 GO · P0 0건 · P3 0건 · Q2 전부 유지** / 111→110·승계 NO-GO (`P1-1` `tprnfor=.true.` 힘 블록 전체/헤더 누락 차단 · `P1-2` 자식 `.in` 허용 3줄 namelist 위치 보존 제자리 비교 · `P2` BFGS 요약 상한·공백/대소문자 통일).
+  - **`GH` (DEM 03 θ V1 단독 · `codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md` · ZIP 126/126 `ee38e45af482…` · 5/5 JSON 일치)**: **GE P0-2 완전 해소 · GE 71건/GB 14건/신규 14건/Q2 무변경 3파일 전부 통과** / V1 단독 NO-GO (`relax_uma_d3.py` 1파일 `P0-1` 1건 + 비차단 `P2` 루트 ndarray 통일 · Codex `gh_differential.py` 21+96 검증 완료).
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

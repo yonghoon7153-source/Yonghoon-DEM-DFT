@@ -1,0 +1,88 @@
+"""python -B gh_meta.py SOURCE OUT_JSON; offline V1 envelope and metadata checks.
+
+Use the existing FV/FY synthetic loader and change only the decoded structure
+and the source of one evaluation buffer. No real model, queue, or GPU.
+"""
+from pathlib import Path
+import os, shutil,sys
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',HF_HUB_OFFLINE='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+assert not any(shutil.which(x) for x in ('sbatch','squeue','sacct','pw.x'))
+p = Path(__file__).with_name('fy_live.py')
+ns = {'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0], 'offline-fy', 'exec'),ns)
+upd=ns['update']
+upd('    seen = []', '''    from collections import OrderedDict
+    family=name.rsplit('_',1)[0]
+    seen = []''')
+upd("            if name.startswith('dual'):", """            one = {primary: a[:1]}
+            side = {'running_mean':a[1:]}
+            if family == 'pure':
+                return {'state_dict':OrderedDict(first,_extra_state={'version':1})}
+            if family == 'root_array':
+                return first
+            if family == 'inner':
+                return {'state_dict':dict(one,_extra_state=side)}
+            if family == 'inner_attr':
+                inner = OrderedDict(one)
+                inner._metadata=side
+                return {'state_dict':inner}
+            if family == 'inner_ordered':
+                inside = OrderedDict(version=1)
+                inside._metadata=side
+                return {'state_dict':dict(one,_extra_state=inside)}
+            if family == 'outer_attr':
+                full = OrderedDict(state_dict=one)
+                full._metadata=side
+                return full
+            if family=='outer_extra':
+                return {'state_dict':one, '_extra_state':side}
+            if family=='outer_direct':
+                return {'state_dict':one, '_extra_state':a[1:]}
+            if family=='outer_meta':
+                return {'state_dict':one, '_metadata':side}
+            if family=='outer_unknown':
+                return {'state_dict':one, 'auxiliary':side}
+            if family=='outer_model':
+                return {'state_dict':one, 'model':side}
+            if name.startswith('dual'):""")
+upd("            sd = torch.load(path)['state_dict']", """            ck = torch.load(path)
+            main = ck if family=='root_array' else ck['state_dict']
+            if family in ('inner','inner_attr','inner_ordered','outer_attr','outer_extra','outer_direct','outer_meta','outer_unknown','outer_model'):
+                if family=='inner':
+                    aux=main['_extra_state']
+                if family=='inner_attr':
+                    aux=main._metadata
+                if family=='inner_ordered':
+                    aux=main['_extra_state']._metadata
+                if family=='outer_attr':
+                    aux=ck._metadata
+                if family=='outer_extra':
+                    aux=ck['_extra_state']
+                if family=='outer_direct':
+                    aux={'running_mean':ck['_extra_state']}
+                if family=='outer_meta':
+                    aux=ck['_metadata']
+                if family=='outer_unknown':
+                    aux=ck['auxiliary']
+                if family=='outer_model':
+                    aux=ck['model']
+                sd={primary:main[primary],other:aux['running_mean']}
+            else:
+                sd=main""")
+code=ns['src']+"""
+    families=('pure','root_array','inner','inner_attr','inner_ordered','outer_attr','outer_extra','outer_direct','outer_meta','outer_unknown','outer_model')
+    for family in families:
+        for mode in ('none','mismatch','late'):
+            probe(family+'_'+mode,'buffer',mode,root,csv,dft)
+for key,r in rows.items():
+    print(key,r['rc'],r['calls'],r['sealed'],r.get('passed'),r['mismatch_seen'])
+    assert r['reads']==[sha(payload)]
+    if r['sealed']:
+        assert r['file_sha']==sha(payload)
+assert rows['pure_none']['sealed'] and not rows['pure_none']['passed']
+assert not rows['pure_mismatch']['calls'] and not rows['pure_late']['sealed']
+for family in ('inner','inner_attr','outer_model'):
+    assert rows[family+'_none']['calls']==0 and not rows[family+'_none']['sealed']
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+"""
+exec(compile(code,'gh_metadata','exec'),{'__file__':str(p)})

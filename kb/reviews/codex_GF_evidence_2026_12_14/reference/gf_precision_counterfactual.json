@@ -1,0 +1,171 @@
+{
+  "synthetic_only": true,
+  "readout": {
+    "at_zero": {
+      "json_tokens": [
+        "0",
+        "0.0",
+        "0.10"
+      ],
+      "expected": true,
+      "c6": true,
+      "g0": true,
+      "g1": "pass"
+    },
+    "at_zero_exponent": {
+      "json_tokens": [
+        "1e-1",
+        "1.00e-1",
+        "-0"
+      ],
+      "expected": true,
+      "c6": true,
+      "g0": true,
+      "g1": "pass"
+    },
+    "over17_zero_uma": {
+      "json_tokens": [
+        "0",
+        "0",
+        "0.10000000000000001"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over17_zero_dft": {
+      "json_tokens": [
+        "0.10000000000000001",
+        "0.10000000000000001",
+        "0"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over17_positives": {
+      "json_tokens": [
+        "5e-1",
+        "0.5",
+        "6.0000000000000001e-1"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_positives": {
+      "json_tokens": [
+        "0.5",
+        "0.5",
+        "0.60000000000000000000000000001"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over67_positives": {
+      "json_tokens": [
+        "0.5",
+        "0.5",
+        "0.6000000000000000000000000000000000000000000000000000000000000000001"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "under29_zero_dft": {
+      "json_tokens": [
+        "0.09999999999999999999999999999",
+        "0.09999999999999999999999999999",
+        "0"
+      ],
+      "expected": true,
+      "c6": true,
+      "g0": true,
+      "g1": "pass"
+    },
+    "over29_zero_uma": {
+      "json_tokens": [
+        "0.0",
+        "0.0",
+        "0.10000000000000000000000000001"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_zero_dft": {
+      "json_tokens": [
+        "0.10000000000000000000000000001",
+        "0.10000000000000000000000000001",
+        "0"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_zero_row_only": {
+      "json_tokens": [
+        "0.10000000000000000000000000001",
+        "0.1",
+        "0.0"
+      ],
+      "expected": false,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_zero_summary_only": {
+      "json_tokens": [
+        "0.1",
+        "0.10000000000000000000000000001",
+        "-0.0"
+      ],
+      "expected": false,
+      "c6": null,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_zero_uma_exponent": {
+      "json_tokens": [
+        "0",
+        "0",
+        "1.0000000000000000000000000001e-1"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_nonzero_dft": {
+      "json_tokens": [
+        "0.10000000000000000000000000001",
+        "0.10000000000000000000000000001",
+        "1e-30"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    },
+    "over29_nonzero_uma": {
+      "json_tokens": [
+        "1e-30",
+        "1e-30",
+        "0.10000000000000000000000000001"
+      ],
+      "expected": false,
+      "c6": false,
+      "g0": false,
+      "g1": "not_evaluated"
+    }
+  },
+  "mismatches": []
+}

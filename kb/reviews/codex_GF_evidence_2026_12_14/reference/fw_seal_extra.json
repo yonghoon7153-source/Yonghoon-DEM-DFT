@@ -1,0 +1,235 @@
+{
+  "fixture": "synthetic local data. CLI with original pins except *_mock_pp where only Li and S pins are replaced in memory. No real UPF provided.",
+  "cases": {
+    "consistent": {
+      "fill": 0,
+      "check_against_raw": 0,
+      "default_check": 0,
+      "raw_sha_ok": true,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        true,
+        true
+      ],
+      "Cu2S_selected": [
+        true,
+        true
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "I",
+        "Li",
+        "Li2S",
+        "Cu2S"
+      ],
+      "seal_against_raw": 0,
+      "fill_mock_pp": 0,
+      "check_mock_pp": 0,
+      "raw_after_fill_mock_pp": 2,
+      "postfill_set_mock_pp": 0,
+      "postfill_check_default_mock_pp": 2,
+      "postfill_seal_official_mock_pp": 2,
+      "postfill_set_note_mock_pp": 0,
+      "postfill_check_note_mock_pp": 0,
+      "default_matches_official_mock_pp": true,
+      "seal_mock_pp": 0,
+      "recheck_mock_pp": 0,
+      "verified_mock_pp": true,
+      "changed_Zr_mock_pp": 2,
+      "paths_rejected_mock_pp": {
+        "Li": true,
+        "S": true,
+        "Zr": true,
+        "Cu": true,
+        "I": true,
+        "Se": true
+      }
+    },
+    "omit_Li2S_only_in_CuI": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "Cu",
+        "I",
+        "Li2S"
+      ],
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    },
+    "omit_common_phase": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "Cu",
+        "I",
+        "Li2S"
+      ],
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    },
+    "same_id_disagrees": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "Cu",
+        "I",
+        "Li2S"
+      ],
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    },
+    "selected_payload_conflict": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "Cu",
+        "I",
+        "Li2S"
+      ],
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    },
+    "empty_zr": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "synthetic_feasible_winner": [
+        "Cu",
+        "I",
+        "Li2S"
+      ],
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    },
+    "lost_subsystem": {
+      "fill": 2,
+      "check_against_raw": 2,
+      "default_check": 0,
+      "raw_sha_ok": false,
+      "declared_CuS": [
+        true,
+        true
+      ],
+      "Li2S_selected": [
+        false,
+        false
+      ],
+      "Cu2S_selected": [
+        false,
+        false
+      ],
+      "zr_phase_present": true,
+      "verified_without_sources": 2,
+      "check_fake_dir_with_real_pins": 2,
+      "seal_against_raw": 2,
+      "fill_mock_pp": 2,
+      "check_mock_pp": 2,
+      "seal_mock_pp": 2,
+      "recheck_mock_pp": 2
+    }
+  }
+}

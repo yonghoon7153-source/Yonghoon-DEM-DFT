@@ -1,0 +1,68 @@
+"""python -B gh_read.py SOURCE OUT_JSON. Synthetic V1 only, no network or real model."""
+from pathlib import Path
+import os,shutil
+os.environ['HF_HUB_OFFLINE']='1'
+assert not any(shutil.which(k) for k in ('pw.x','sbatch','squeue','sacct'))
+p=Path(__file__).with_name('fy_live.py')
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0],'fy_setup','exec'),ns)
+upd=ns['update']
+upd("            if name.startswith('dual'):",
+    """            from collections import OrderedDict
+            style=name.rsplit('_',1)[0]
+            ema={primary:a[:1].copy()}
+            if style in ('alt','alt_nopeek','alt_inner','alt_copy','alt_meta','alt_full','alt_alone'):
+                if style=='alt_meta': ema['_metadata']={'version':1}
+                if style=='alt_full': ema[other]=a[:1].copy()
+                if style=='alt_alone':return {'weights':first}
+                return {'weights':first,'ema_state_dict':ema}
+            if style=='mixed_root':return {**first,'ema_state_dict':ema}
+            if style=='mixed_alias':return {'root_state_dict':first,'ema_state_dict':ema}
+            if style in ('ordered','ordered_dict'):first=OrderedDict(first)
+            if style=='bulk': return {'state_dict':first,'ema_state_dict':{primary:a[:1].copy(),other:a[:1].copy()}}
+            if style=='meta_peek':ema['_metadata']={'version':1}
+            return {'state_dict':first,'ema_state_dict':ema}
+            if name.startswith('dual'):""")
+upd("            sd = torch.load(path)['state_dict']",
+    """            from collections import OrderedDict
+            ck = torch.load(path)
+            style=name.rsplit('_',1)[0]
+            if style not in ('alt_alone','alt_nopeek'):
+                has_ema=ck.get('ema_state_dict') is not None
+                assert has_ema
+            if style=='alt_inner': assert ck['ema_state_dict'][primary].shape==(1,)
+            if style in ('alt_meta','meta_peek'): assert ck['ema_state_dict'].get('_metadata')
+            if style=='alt_copy':ck=ck.copy()
+            if style.startswith('alt'):sd=ck['weights']
+            elif style=='mixed_root':sd={k:ck[k] for k in (primary,other)}
+            elif style=='mixed_alias':sd=ck['root_state_dict']
+            elif style=='clone':sd=dict(ck)['state_dict']
+            elif style=='spread':sd={**ck}['state_dict']
+            elif style=='copy':sd=ck.copy()['state_dict']
+            elif style=='bulk':
+                assert ck['ema_state_dict'][primary].shape==(1,)
+                sd=ck['state_dict']
+            else:sd=ck['state_dict']
+            if style in ('ordered_dict','dict'):sd=dict(sd)
+            if style=='union':sd=sd|{}
+            if style=='ordered':sd=OrderedDict(sd)
+            if style=='items':sd={k:v for k,v in sd.items()}
+            if style=='update':
+                other_dict={}
+                other_dict.update(sd)
+                sd=other_dict
+            assert sha(sd[other].tobytes())==sha(payload[4:])""")
+code=ns['src']+'''
+    for style in ('alt','alt_nopeek','alt_inner','alt_copy','alt_meta','alt_full','alt_alone',
+                  'mixed_root','mixed_alias','bulk','meta_peek','normal','ordered','ordered_dict',
+                  'dict','copy','spread','clone','items','update','union'):
+        for fault in ('none','mismatch'):
+            probe(style+'_'+fault,'buffer',fault,root,csv,dft)
+for key,row in rows.items():
+    assert row['reads']==[sha(payload)]
+    print(key,row['rc'],row['calls'],row['sealed'],row.get('passed'),row.get('mismatch_seen'),row.get('weight_transform'),row.get('extra_live_buffer_keys'))
+assert rows['normal_none']['sealed'] and not rows['normal_none']['passed']
+assert not rows['normal_mismatch']['calls'] and not rows['normal_mismatch']['sealed']
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'gh_read','exec'),{'__file__':str(p)})

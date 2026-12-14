@@ -1,0 +1,27 @@
+"""Independent check of closed Stage-1 010 data only."""
+import re, math, json, sys, hashlib
+from pathlib import Path
+src=Path(sys.argv[1]).resolve()
+sys.path.insert(0,str(src/'tools/wad'))
+import gb_rigid_separation as g
+summary={}
+for file in sorted((src/'db/raw/dem_req03_gb_sep_010_398866').glob('*.out')):
+    data=file.read_bytes()
+    t=data.decode('utf8','replace')
+    nat=int(re.search(r'number of atoms/cell\s*=\s*(\d+)',t).group(1))
+    a,b=g._inspect_force_blocks(t,nat)
+    assert len(a)==1 and not b and len(a[0])==nat
+    totals=[float(x.split('=')[1].split()[0]) for x in t.splitlines() if x.strip().startswith('Total force =')]
+    assert len(totals)==1
+    body=t.split('Forces acting on atoms')[1].split('Total force =')[0]
+    pieces=re.split(r'(?m)^[ \t]*The .+? to forces[ \t]*$',body)
+    rows=[x.split('=')[1].split() for x in pieces[0].splitlines() if x.strip().startswith('atom ') and 'force =' in x]
+    assert len(rows)==nat and all(len(row)==3 for row in rows)
+    assert [list(map(float,row)) for row in rows]==[list(row) for row in a[0]]
+    delta=abs(math.sqrt(math.fsum(float(v)**2 for row in rows for v in row))-totals[0])
+    fraction=delta/(5e-7+5e-9*math.sqrt(3*nat)+1e-12)
+    assert fraction<=1
+    summary[file.name]=dict(sha256=hashlib.sha256(data).hexdigest(),nat=nat,contribution_groups=len(pieces)-1,rounded_tolerance_fraction=round(fraction,5))
+assert len(summary)==17
+Path(sys.argv[2]).write_text(json.dumps(summary,indent=2)+'\n')
+print(len(summary),max(x['rounded_tolerance_fraction'] for x in summary.values()),set(x['contribution_groups'] for x in summary.values()))

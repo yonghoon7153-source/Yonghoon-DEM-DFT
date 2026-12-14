@@ -1,0 +1,40 @@
+{
+  "synthetic_only": true,
+  "uma_A": 5.7,
+  "dft_A": 5.705171053772405,
+  "cases": {
+    "base": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "estimated_A": 5.700000000000001,
+      "a_conv_A": 5.7,
+      "cell_sha256": "fe11a6af9a51c57875d9004a25e49d42612d6705bf76e9f5b5be8f0ba8554fff",
+      "criterion2": true,
+      "reason2": null
+    },
+    "shift": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "estimated_A": 5.66113062912348,
+      "a_conv_A": 5.7,
+      "cell_sha256": "fe11a6af9a51c57875d9004a25e49d42612d6705bf76e9f5b5be8f0ba8554fff",
+      "criterion2": true,
+      "reason2": null
+    },
+    "shift_image": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "estimated_A": 5.661130629123481,
+      "a_conv_A": 5.7,
+      "cell_sha256": "fe11a6af9a51c57875d9004a25e49d42612d6705bf76e9f5b5be8f0ba8554fff",
+      "criterion2": true,
+      "reason2": null,
+      "site_representatives": "same shift plus first lattice vector on all 4a"
+    }
+  },
+  "max_fractional_residue": 2.220446049250313e-16,
+  "8c_shift_per_axis_A": 0.03
+}

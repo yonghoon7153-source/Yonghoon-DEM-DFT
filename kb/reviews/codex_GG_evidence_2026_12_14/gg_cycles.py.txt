@@ -1,0 +1,30 @@
+"""Additional GG checks of per-cycle force requirements, both faces, synthetic local fixture only."""
+from pathlib import Path
+base=Path(__file__).with_name("gd_shell.py").read_text('utf8')
+add=r'''
+    def drop_blocks(v):
+        return re.sub(r"(?ms)^ +Forces acting on atoms.*?^ +Total force =[^\n]*\n","",v)
+    def drop_nat(v):
+        return re.sub(r"(?m)^ +number of atoms/cell.*\n","",v)
+    def shorten(v):
+        return re.sub(r"(?m)^ +atom +"+str(n)+r" +type .*\n","",v)
+    def wrong_nat(v):
+        return re.sub(r"(?m)^( +number of atoms/cell += +)\d+",lambda m:m.group(1)+str(n-1),v)
+    assert drop_nat(t)!=t and wrong_nat(t)!=t and t.count('Forces acting on atoms')==3
+    assert 'Forces acting on atoms' not in drop_blocks(t) and shorten(t)!=t
+    return {
+        'one':fake(1), 'three':t, 'contrib_ok':t[:j]+contribution+t[j:],
+        'force_absent_one':drop_blocks(fake(1)),
+        'force_absent_three':drop_blocks(t),
+        'nat_absent':drop_nat(t),
+        'nat_absent_all_short':drop_nat(shorten(t)),
+        'nat_too_small_all_short':wrong_nat(shorten(t)),
+        'all_short':shorten(t),
+        'drop_mid2_counter':t.replace(counter,'',1),
+        'drop_mid2_pos':t[:k]+t[k:].replace('ATOMIC_POSITIONS (angstrom)\n','',1),
+        'backup_rc7':t[:j],
+    },n
+'''
+base=base[:base.index('    return {')]+add+base[base.index('texts = gd_cases'):]
+base=base.replace('assert len(cases)==11','assert len(cases)==13')
+exec(compile(base,'gg_cycles','exec'))
