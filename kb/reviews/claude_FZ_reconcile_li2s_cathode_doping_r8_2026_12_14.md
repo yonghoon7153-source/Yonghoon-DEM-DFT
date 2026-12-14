@@ -7,7 +7,7 @@ letter: FZ
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 83/83 & 반례 4/4 일치 · 남은 필수 3건: P0 2 + P1 1 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R8 수정 완료 18b9808a2 · li2s_screen 151/151 · 핵심변이 167/167 RED · 9차 GC 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -35,4 +35,4 @@ evidenceScope: multi-source-primary
 | **④ P2 2건 + P3 1건** (`selected.theoretical` 엄격 `bool` 타입 대조 · 중첩 `hop_id` 객체 내부 표기도 동일 대칭군 정규화 · `mp-fill` 검증 실패 시 기존 파일 미덮어쓰기) | **P2 / P3** | 동시 정비 | 위 3건과 함께 `li2s_screen.py` 에서 일괄 정리 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 위 6건 일괄 수정 후 9차 재확인.
+- ✅ **R8 수정 완료 (18b9808a2 · 통합 코드 기준 `18b9808a2`)**: 필수 3건(`P0-1`, `P0-2`, `P1`) + P2 2 + P3 1 전건 반영 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변 · `li2s_screen` 151/151 · 핵심 변이 167/167 RED · `fz_*` 4종 전건 교정) → 9차 좁은 재승인 프롬프트 `kb/reviews/codex_GC_prompt_li2s_cathode_doping_r9_2026_12_14.md` 작성.

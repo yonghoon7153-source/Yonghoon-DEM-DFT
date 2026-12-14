@@ -7,7 +7,7 @@ letter: GB
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 105/105 & gb_extra 일치 · FY P1/P2 전부 해제 · 러너 OK · relax_uma_d3.py P0 2건만)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R8 relax_uma_d3.py 1파일 수정 완료 18b9808a2 · gb_theta_uma/러너 무변경 · 133/355/142/158 · 변이 57/57 RED · 9차 GE 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -33,4 +33,4 @@ evidenceScope: multi-source-primary
 | **② `predictor` 와 `predict_unit` 공존 시 `predict_unit.model` 미검사 · `model` 속성 `AttributeError` 시 저장 사전 폴백 (`legacy_mismatch`, `split_mismatch`, `prop_mismatch`)** | **P0-2 (필수)** | `relax_uma_d3.py:411–425,447–474,833–844` | `predictor`, `predict_unit`, `calc.model` 전부를 수집해 동일 객체(`is`)만 합치고 서로 다른 모델/소유자가 공존하면 거부 · 선언된 `model`/`module` 속성의 조회 실패(`AttributeError` 포함)와 속성 부재(`hasattr`/descriptor 검사)를 구분해 조회 실패 시 저장 사전 대체 금지 (평가 전·봉인 전 동일 적용) |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 **`tools/wad/relax_uma_d3.py` 단일 파일**만 수정 (`gb_theta_uma.py` 및 러너 `73ab9b9d…` 무변경) 후 초단기 9차 재승인 → 즉시 `ibb` GPU 1장 V1 발사.
+- ✅ **R8 수정 완료 (f875bba3d · 통합 코드 기준 `18b9808a2`)**: **`tools/wad/relax_uma_d3.py` 단일 파일만 수정** (`gb_theta_uma.py` `b7230a7b…` · `run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — 필수 P0 2건 전건 해결 (`133/133` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · `gb_extra` 14/14 + `fy_*`/`fv_*` 전건 통과) → 9차 좁은 재승인 프롬프트 `kb/reviews/codex_GE_prompt_dem03_gb_theta_v1_r9_2026_12_14.md` 작성.

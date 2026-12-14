@@ -7,7 +7,7 @@ letter: GA
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · ZIP 197/197 & 반례 5/5 일치 · Q2 OK · P0 2 + P1 2 + P2 3 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R8 수정 완료 18b9808a2 · 563/563 · 실행기 241/241 · 감시기 210/210 · 변이 128/128 RED · §19 핀 7e50747b2fef… · 9차 GD 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -35,4 +35,4 @@ evidenceScope: multi-source-primary
 | **⑤ P2 3묶음** (재개 초기 CPU 자원 거부 시 기존 `done.txt`/`STOPPED.txt` 보존 · `STOP` 명시 RC 및 자식 `mixing_beta` 재시도 선언 대조 · CLI `allow_abbrev=False` / 누락 인수 낡은 CSV 정리 / 배타 임시 파일) | **P2** | 동시 정비 | P0·P1 수정 시 함께 정리 |
 
 ## 2. 다음 순서
-- 사용자 진행 승인 시 P0 2 + P1 2 + P2 3 일괄 수정 및 §19 핀 동기화 후 9차 재확인.
+- ✅ **R8 수정 완료 (947225e97 · 통합 코드 기준 `18b9808a2`)**: P0 2 + P1 2 + P2 3 전건 반영 및 §19 핀 `7e50747b2fef…` 동기화 (`563/563` · 실행기 `241/241` · 감시기 `210/210` · 변이 `128/128` RED · `GB`+`GA` 통합 `fm_joint` 100% PASS · `ga_*` 5종 전건 교정) → 9차 좁은 재승인 프롬프트 `kb/reviews/codex_GD_prompt_dem03_gb_stage2_tools_r9_2026_12_14.md` 작성.
