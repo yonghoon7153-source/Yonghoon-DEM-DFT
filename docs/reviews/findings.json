@@ -23670,6 +23670,16 @@
    "evidence_tests": [
     "scripts/check_review_findings.py"
    ]
+  },
+  {
+   "id": "W1GS1-01",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "서브 세션 회수 (12-14 · 등록 실행기 bundle = BUNDLE_REFUSED_HYGIENE)",
+   "opened_in": "docs/data/suyoung_3d_wave1g_stage1_20261214/README.md",
+   "title": "Wave 1G 실행기가 절대 RUN_DIR 를 투입 때 받아 팔 JSON (save_state_path) · 팔 로그에 개인 홈 절대 경로가 들어감 → 등록 묶기가 회수 때에야 위생으로 거부 (위반 12) → 등록 밖 조립 단계로 평가",
+   "note": "숫자 · 판정 무관 (문자열뿐) · 리포 사본 6 파일 = '~/' 로 가림 + 가리기 전 해시 기록 · 고칠 곳 (제안) = 실행기 투입 관문에서 절대 RUN_DIR 거부 또는 상대화 (Wave 1F 는 상대 경로) · 알려진 한계 (실행 우선 11-16) · 두 창 반박 W1G-S1-RES-1214 W4"
   }
  ]
 }

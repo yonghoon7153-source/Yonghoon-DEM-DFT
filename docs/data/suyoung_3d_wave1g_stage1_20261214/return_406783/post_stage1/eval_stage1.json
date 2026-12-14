@@ -1,0 +1,127 @@
+{
+  "gate": "EVAL_W1G_REFINE_10C_12C",
+  "stage": 1,
+  "label": "DEVELOPMENT_DATA_ONLY / WAVE1G_M3_10C12C_CONV_LAB20261014",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "z_alignment_tested": false,
+  "contact_area_role": "diagnostic_only",
+  "contact_area_gated": false,
+  "auto_rerun_on_recontact": false,
+  "mechanical_verdict": "SCIENTIFIC_HOLD",
+  "transport_verdict": "SCIENTIFIC_HOLD",
+  "stage2_eligible": false,
+  "g0_evidence_errors": [],
+  "tech_reasons": [],
+  "mech_reasons": [
+    "s202:d_phi=0.010800>=0.01"
+  ],
+  "transport_reasons": [
+    "s202:rel_tau2_geom16=0.123393>=0.1"
+  ],
+  "seeds": {
+    "s101": {
+      "seed_tag": "s101",
+      "mechanical_verdict": "GO",
+      "transport_verdict": "GO",
+      "tech_reasons": [],
+      "mech_reasons": [],
+      "transport_reasons": [],
+      "d_phi_deformed_j_load": 0.00781,
+      "d_f_am_top_hold_end": 0.0183,
+      "rel_tau2_geom16": 0.08734484593370252,
+      "pair_pressure_parity": {
+        "p_top_at_target_rel_target": 0.00013333333333333334,
+        "p_bot_at_target_rel_target": 0.0031666666666666666,
+        "p_top_hold_last25_rel_target": 0.0047666666666666664,
+        "p_bot_hold_last25_rel_target": 0.00046666666666666666,
+        "p_mean_at_target_rel_target": 0.0015166666666666666,
+        "p_mean_hold_last25_rel_target": 0.00215
+      },
+      "qc": {
+        "arm_10c": {
+          "p_target_rel_devs": {
+            "p_top_at_target_gpa": 0.00046666666666666666,
+            "p_bot_at_target_gpa": 0.0006666666666666666,
+            "p_top_hold_last25_gpa": 0.0537,
+            "p_bot_hold_last25_gpa": 0.0024333333333333334
+          },
+          "w_ext_hold_est": 2.8265499999934127e-06,
+          "w_ext_hold_over_load": 0.00023837394150377544,
+          "hold_servo_max_abs_v_over_vslow": 0.031476
+        },
+        "arm_12c": {
+          "p_target_rel_devs": {
+            "p_top_at_target_gpa": 0.0006,
+            "p_bot_at_target_gpa": 0.0025,
+            "p_top_hold_last25_gpa": 0.05846666666666667,
+            "p_bot_hold_last25_gpa": 0.0029
+          },
+          "w_ext_hold_est": 4.252750000014971e-06,
+          "w_ext_hold_over_load": 0.0004072345111572318,
+          "hold_servo_max_abs_v_over_vslow": 0.033073
+        }
+      }
+    },
+    "s202": {
+      "seed_tag": "s202",
+      "mechanical_verdict": "SCIENTIFIC_HOLD",
+      "transport_verdict": "SCIENTIFIC_HOLD",
+      "tech_reasons": [],
+      "mech_reasons": [
+        "s202:d_phi=0.010800>=0.01"
+      ],
+      "transport_reasons": [
+        "s202:rel_tau2_geom16=0.123393>=0.1"
+      ],
+      "d_phi_deformed_j_load": 0.0108,
+      "d_f_am_top_hold_end": 0.0018,
+      "rel_tau2_geom16": 0.12339290674817922,
+      "pair_pressure_parity": {
+        "p_top_at_target_rel_target": 0.00016666666666666666,
+        "p_bot_at_target_rel_target": 0.0038,
+        "p_top_hold_last25_rel_target": 0.005966666666666667,
+        "p_bot_hold_last25_rel_target": 0.0018333333333333333,
+        "p_mean_at_target_rel_target": 0.0018166666666666667,
+        "p_mean_hold_last25_rel_target": 0.0039
+      },
+      "qc": {
+        "arm_10c": {
+          "p_target_rel_devs": {
+            "p_top_at_target_gpa": 0.0004,
+            "p_bot_at_target_gpa": 0.0022333333333333333,
+            "p_top_hold_last25_gpa": 0.05103333333333333,
+            "p_bot_hold_last25_gpa": 0.0029333333333333334
+          },
+          "w_ext_hold_est": 2.8510499999933555e-06,
+          "w_ext_hold_over_load": 0.00016080263416115378,
+          "hold_servo_max_abs_v_over_vslow": 0.030916
+        },
+        "arm_12c": {
+          "p_target_rel_devs": {
+            "p_top_at_target_gpa": 0.0005666666666666667,
+            "p_bot_at_target_gpa": 0.0015666666666666667,
+            "p_top_hold_last25_gpa": 0.057,
+            "p_bot_hold_last25_gpa": 0.0011
+          },
+          "w_ext_hold_est": 4.232600000014917e-06,
+          "w_ext_hold_over_load": 0.00027620022722045815,
+          "hold_servo_max_abs_v_over_vslow": 0.035206
+        }
+      }
+    }
+  },
+  "unload_fv_status": {
+    "g0": "UNLOAD_FV_OK_REPORT_ONLY",
+    "g1": "UNLOAD_FV_OK_REPORT_ONLY",
+    "g2": "UNLOAD_FV_OK_REPORT_ONLY",
+    "g3": "UNLOAD_FV_OK_REPORT_ONLY"
+  },
+  "completion_class": {
+    "g0": "PASS",
+    "g1": "PASS",
+    "g2": "PASS",
+    "g3": "PASS"
+  }
+}

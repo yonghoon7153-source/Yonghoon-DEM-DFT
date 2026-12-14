@@ -1,0 +1,8 @@
+arm=w1g_m3_mu25_v0025_12c_s101
+lane=1
+rc=0
+wall_s=47858
+ru_maxrss_kb=16876624
+json_sha256=61f195cbadf1981ba542ce335b31e65b64aabf16c1d08e0d02c24cb92c740d0c
+npz_bytes=895260353
+npz_sha256=3e7fcf65080e3baf0e893e4141691b2c5a321ca5c3d20e4cf1d9657628c90ffc

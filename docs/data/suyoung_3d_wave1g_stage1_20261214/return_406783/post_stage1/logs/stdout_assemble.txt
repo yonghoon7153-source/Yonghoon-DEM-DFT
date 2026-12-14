@@ -1,0 +1,3 @@
+ASSEMBLE_OK w1g_m3_mu25_v0025_12c_s101 origin_parity=OK
+ASSEMBLE_OK w1g_m3_mu25_v0025_10c_s202 origin_parity=OK
+ASSEMBLE_OK w1g_m3_mu25_v0025_12c_s202 origin_parity=OK

@@ -1,0 +1,192 @@
+{
+  "status": "OK",
+  "n_offsets": 16,
+  "n_converged": 16,
+  "n_percolating": 16,
+  "tau2_geom16": 3.9024093171446834,
+  "tau2_single": 3.912,
+  "tau2_min": 3.8634,
+  "tau2_max": 3.9482,
+  "cv_pct": 0.539345381678253,
+  "mean_phi_over_mean_sigma_rel": 3.902354943658027,
+  "rc": 0,
+  "arm": "w1g_m3_mu25_v0025_12c_s202",
+  "state": "load",
+  "r_gb": 0.0,
+  "vox_nx": 240,
+  "vox_ny": 240,
+  "window_box": [
+    0.025,
+    0.5283273305355739
+  ],
+  "ram_preflight": {
+    "ok": true,
+    "rc": 0,
+    "status": "OK",
+    "workload": "12c_compacted",
+    "required_gib": 32,
+    "required_bytes": 34359738368,
+    "eff_avail_bytes": 68676993024,
+    "eff_avail_gib": 63.9604,
+    "limiting_term": "slurm_remaining_bytes",
+    "terms": {
+      "host_mem_avail_bytes": 476756013056,
+      "slurm_remaining_bytes": 68676993024
+    },
+    "reasons": []
+  },
+  "offsets": [
+    {
+      "ox_dx": 0.0,
+      "oy_dx": 0.0,
+      "tau2_bulk_fv": 3.912,
+      "sigma_se_rel_fv": 0.083956,
+      "phi_se_voxel": 0.32843,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.0,
+      "oy_dx": 0.25,
+      "tau2_bulk_fv": 3.9126,
+      "sigma_se_rel_fv": 0.083927,
+      "phi_se_voxel": 0.32837,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.0,
+      "oy_dx": 0.5,
+      "tau2_bulk_fv": 3.9173,
+      "sigma_se_rel_fv": 0.083814,
+      "phi_se_voxel": 0.32832,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.0,
+      "oy_dx": 0.75,
+      "tau2_bulk_fv": 3.8863,
+      "sigma_se_rel_fv": 0.08449,
+      "phi_se_voxel": 0.32836,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.25,
+      "oy_dx": 0.0,
+      "tau2_bulk_fv": 3.8872,
+      "sigma_se_rel_fv": 0.08446,
+      "phi_se_voxel": 0.32831,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.25,
+      "oy_dx": 0.25,
+      "tau2_bulk_fv": 3.8716,
+      "sigma_se_rel_fv": 0.084799,
+      "phi_se_voxel": 0.32831,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.25,
+      "oy_dx": 0.5,
+      "tau2_bulk_fv": 3.9084,
+      "sigma_se_rel_fv": 0.083977,
+      "phi_se_voxel": 0.32821,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.25,
+      "oy_dx": 0.75,
+      "tau2_bulk_fv": 3.8966,
+      "sigma_se_rel_fv": 0.084252,
+      "phi_se_voxel": 0.3283,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.5,
+      "oy_dx": 0.0,
+      "tau2_bulk_fv": 3.8634,
+      "sigma_se_rel_fv": 0.084962,
+      "phi_se_voxel": 0.32824,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.5,
+      "oy_dx": 0.25,
+      "tau2_bulk_fv": 3.9106,
+      "sigma_se_rel_fv": 0.083926,
+      "phi_se_voxel": 0.32821,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.5,
+      "oy_dx": 0.5,
+      "tau2_bulk_fv": 3.93,
+      "sigma_se_rel_fv": 0.083489,
+      "phi_se_voxel": 0.32811,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.5,
+      "oy_dx": 0.75,
+      "tau2_bulk_fv": 3.9024,
+      "sigma_se_rel_fv": 0.084107,
+      "phi_se_voxel": 0.32822,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.75,
+      "oy_dx": 0.0,
+      "tau2_bulk_fv": 3.8894,
+      "sigma_se_rel_fv": 0.084424,
+      "phi_se_voxel": 0.32836,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.75,
+      "oy_dx": 0.25,
+      "tau2_bulk_fv": 3.8946,
+      "sigma_se_rel_fv": 0.084292,
+      "phi_se_voxel": 0.32828,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.75,
+      "oy_dx": 0.5,
+      "tau2_bulk_fv": 3.9482,
+      "sigma_se_rel_fv": 0.083117,
+      "phi_se_voxel": 0.32817,
+      "se_percolating": true,
+      "fv_converged": true
+    },
+    {
+      "ox_dx": 0.75,
+      "oy_dx": 0.75,
+      "tau2_bulk_fv": 3.9088,
+      "sigma_se_rel_fv": 0.083985,
+      "phi_se_voxel": 0.32828,
+      "se_percolating": true,
+      "fv_converged": true
+    }
+  ],
+  "c1r_roll": {
+    "arm": "w1g_m3_mu25_v0025_12c_s202",
+    "status": "WITHIN_TOL_FULL_F64",
+    "rel_tau2_raw": 4.4953924979188076e-14,
+    "abs_phi_raw": 0.0,
+    "receipt_display_match": "EXACT_RECEIPT_4DP_5DP",
+    "tol": 1e-06
+  }
+}
