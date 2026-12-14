@@ -241,19 +241,56 @@ nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
 last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·경계 좌표/카운터·힘 블록 중복·후행 기록 검사 (FR/FU/FX/GA)
   awk -v calc="${2:-}" '
+    function parse3(rest, arr,    k) {
+      for (k = 1; k <= 3; k++) {
+        sub(/^[ \t]+/, "", rest)
+        if (!match(rest, /^-?[0-9]+(\.[0-9]+)?/)) return 0
+        arr[k] = substr(rest, RSTART, RLENGTH) + 0
+        rest = substr(rest, RSTART + RLENGTH)
+      }
+      return (rest ~ /^[ \t]*$/)
+    }
+    function close_force_blk() {
+      if (!in_f) return
+      if (f_tot_in_blk != 1) f_bad = 1
+      if (!f_atom_seen || f_last_idx < 1) f_bad = 1
+      if (nat > 0 && f_last_idx != nat) f_bad = 1
+      if (f_ref_nat == 0 && f_last_idx > 0) f_ref_nat = f_last_idx
+      else if (f_ref_nat > 0 && f_last_idx != f_ref_nat) f_bad = 1
+      if (f_contrib && f_tot_in_blk == 0) {
+        if (!f_c_atom_seen || (nat > 0 && f_c_last_idx != nat) || (nat == 0 && f_c_last_idx != f_last_idx)) f_bad = 1
+      }
+      in_f = 0; f_contrib = 0; f_tot_in_blk = 0; f_atom_seen = 0; f_gap_after_atom = 0; f_last_idx = 0
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0; f_sumsq = 0
+    }
     BEGIN {
       ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
       bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
       cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
       pos_since_e=0; cnum_since_e=0; missing_mid_pos=0; missing_mid_cnum=0
       in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
-      f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0
+      f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0; f_sumsq=0; f_ref_nat=0
+      nat=0; nat_bad=0
       conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
       in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
     }
+    /^[ \t]*number of atoms\/cell[ \t]*=/ {
+      if (match($0, /^[ \t]*number of atoms\/cell[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
+        nv = $0
+        sub(/^.*=[ \t]*/, "", nv)
+        sub(/[ \t]*$/, "", nv)
+        nv = nv + 0
+        if (nv < 1) nat_bad = 1
+        else if (nat > 0 && nat != nv) nat_bad = 1
+        else nat = nv
+      } else {
+        nat_bad = 1
+      }
+      next
+    }
     /Begin final coordinates/ {
+      close_force_blk()
       in_fin=1
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (after_pos && !e_in_step) missing_e = 1
       if (pos_since_e > 0 || cnum_since_e > 0) missing_e = 1
       next
@@ -265,12 +302,19 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         else if ($0 ~ /^[ \t]*Forces acting on atoms/) post_fin_f++
         else if ($0 ~ /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/) post_fin_f++
         else if ($0 ~ /^[ \t]*Total force[ \t]*=/) post_fin_f++
+        else if ($0 ~ /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/) post_fin_f++
         else if ($0 ~ /convergence has been achieved/) post_fin_conv++
+        else if ($0 ~ /bfgs (converged|failed)/) bfgs_bad = 1
       }
       next
     }
+    /bfgs failed/ {
+      close_force_blk()
+      bfgs_bad = 1
+      next
+    }
     /bfgs converged/ {
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      close_force_blk()
       bfgs_seen++
       if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
         s = substr($0, RSTART, RLENGTH)
@@ -290,7 +334,7 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     /^[ \t]*![ \t]+total energy[ \t]*=/ {
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      close_force_blk()
       if (seen_post_bfgs) after_post_bfgs = 1
       if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
@@ -325,7 +369,7 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      close_force_blk()
       if (seen_post_bfgs) after_post_bfgs = 1
       if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
       n_hdr++
@@ -338,18 +382,19 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     /^[ \t]*Forces acting on atoms/ {
+      close_force_blk()
       if (seen_post_bfgs) after_post_bfgs = 1
       n_f++
       if (!e_in_step || f_in_step) missing_e = 1
       f_in_step = 1
       in_f = 1; f_contrib = 0; f_tot_in_blk = 0; f_atom_seen = 0; f_gap_after_atom = 0; f_last_idx = 0
-      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0; f_sumsq = 0
       after_e_open = 0
       conv_before = 0
       next
     }
     /^[ \t]*number of scf cycles[ \t]*=/ {
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      close_force_blk()
       if (!e_in_step) missing_e = 1
       cnum_since_e++
       if (cnum_since_e > 1) missing_mid_cnum = 1
@@ -370,20 +415,42 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       after_e_open = 0
       conv_before = 0
       if ($0 ~ /^[ \t]*Total force[ \t]*=/) {
-        if (in_f) {
-          f_tot_in_blk++
-          if (f_tot_in_blk > 1) f_bad = 1
+        if (!in_f) { f_bad = 1; next }
+        if (f_contrib) {
+          if (!f_c_atom_seen || (nat > 0 && f_c_last_idx != nat) || (nat == 0 && f_c_last_idx != f_last_idx)) f_bad = 1
+        }
+        if (!f_atom_seen || f_last_idx < 1 || (nat > 0 && f_last_idx != nat)) f_bad = 1
+        f_tot_in_blk++
+        if (f_tot_in_blk > 1) {
+          f_bad = 1
+        } else {
+          ts = $0
+          sub(/^[ \t]*Total force[ \t]*=[ \t]*/, "", ts)
+          if (!match(ts, /^[0-9]+(\.[0-9]+)?([eEdD][+-]?[0-9]+)?([ \t]|$)/)) {
+            f_bad = 1
+          } else {
+            tvs = substr(ts, RSTART, RLENGTH)
+            sub(/[ \t]+$/, "", tvs)
+            gsub(/[dD]/, "e", tvs)
+            tv = tvs + 0
+            if (f_last_idx >= 1) {
+              fnorm = sqrt(f_sumsq)
+              ftol = 5e-7 + 5e-9 * sqrt(3 * f_last_idx) + 1e-12
+              fdiff = fnorm - tv; if (fdiff < 0) fdiff = -fdiff
+              if (fdiff > ftol) f_bad = 1
+            }
+          }
         }
         next
       }
-      if ($0 ~ /^[ \t]*Computing stress/) {
-        if (in_f) {
+      if ($0 ~ /^[ \t]*(Computing stress|BFGS Geometry Optimization)/) {
+        if (in_f && f_tot_in_blk == 0) {
           if (f_contrib && f_c_atom_seen) f_c_gap = 1
           else if (!f_contrib && f_atom_seen) f_gap_after_atom = 1
         }
         next
       }
-      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      close_force_blk()
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
         pre_pos++
         pos_since_e++
@@ -396,29 +463,37 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       next
     }
-    in_f && /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/ {
-      if (f_tot_in_blk > 0 || !f_atom_seen) f_bad = 1
+    /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/ {
+      if (!in_f) { f_bad = 1; next }
+      if (f_contrib) {
+        if (!f_c_atom_seen || (nat > 0 && f_c_last_idx != nat) || (nat == 0 && f_c_last_idx != f_last_idx)) f_bad = 1
+      }
+      if (f_tot_in_blk > 0 || !f_atom_seen || f_last_idx < 1 || (nat > 0 && f_last_idx != nat)) f_bad = 1
       f_contrib = 1
       f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
       next
     }
-    in_f && /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/ {
-      if (f_tot_in_blk > 0) { f_bad = 1; next }
+    /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/ {
+      if (!in_f || f_tot_in_blk > 0) { f_bad = 1; next }
+      frest = $0
+      sub(/^.*force[ \t]*=/, "", frest)
+      if (!parse3(frest, fv)) { f_bad = 1; next }
       aidx = $2 + 0
       if (f_contrib) {
         if (f_c_gap) f_bad = 1
         f_c_last_idx++
-        if (aidx != f_c_last_idx) f_bad = 1
+        if (aidx != f_c_last_idx || aidx > f_last_idx || (nat > 0 && f_c_last_idx > nat)) f_bad = 1
         f_c_atom_seen = 1
       } else {
         if (f_gap_after_atom) f_bad = 1
         f_last_idx++
-        if (aidx != f_last_idx) f_bad = 1
+        if (aidx != f_last_idx || (nat > 0 && f_last_idx > nat)) f_bad = 1
+        f_sumsq += fv[1] * fv[1] + fv[2] * fv[2] + fv[3] * fv[3]
         f_atom_seen = 1
       }
       next
     }
-    in_f {
+    in_f && f_tot_in_blk == 0 {
       if (f_contrib) {
         if (f_c_atom_seen) f_c_gap = 1
       } else {
@@ -426,7 +501,9 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
     }
     END {
+      close_force_blk()
       if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1
+      if (nat_bad) exit 1
       if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
       if (n_f > 0 && n_f != ne) exit 1
@@ -575,27 +652,16 @@ for f in $STEPS; do
       echo "[$(date '+%F %T')] 멈춤 $n (옛 실패 · 다시 안 돎)" >> chain.log; break
     fi
   fi
-  if [ "$RESUMED_RAN" = 0 ]; then
-    RESUMED_RAN=1
-    rm -f done.txt STOPPED.txt
-  fi
-  ts=$(date +%Y%m%d_%H%M%S)
-  for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do
-    if [ -e "$x" ]; then
-      bk="$x.incomplete_$ts"
-      if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then
-        rc=2
-        echo "STOP $n — 덜 끝난 $x 백업 이동 실패 (원본 보호 · 덮지 않는다)" > STOPPED.txt
-        echo "[$(date '+%F %T')] 멈춤 $n (백업 이동 실패 $x)" >> chain.log
-        break 2
-      fi
-      echo "[$(date '+%F %T')] 덜 끝난 $x → $bk (처음부터)" >> chain.log
-    fi
-  done
   [ "$(sha256sum "$RR/SHA256SUMS" | awk '{print $1}')" = "$SUMS_FILE_SHA" ] &&
     [ "$SUMS_FILE_SHA" = "$EXPECTED_SUMS_SHA256" ] &&
     sha256sum -c --quiet "$RR/SHA256SUMS" >/dev/null 2>&1 || {
-    rc=3; echo "STOP $n — 단계 시작 전 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
+    rc=3
+    if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then
+      PRESERVE_DONE=1
+      echo "[$(date '+%F %T')] 재개 거부 $n (단계 시작 전 입력/SHA256SUMS sha256 불일치 · 이전 done/STOP 보존: ${PREV_DONE:-없음})" >> resume_refused.log
+    else
+      echo "STOP $n — 단계 시작 전 입력/SHA256SUMS sha256 불일치 ($f · 실행 중 변경)" > STOPPED.txt
+    fi
     echo "[$(date '+%F %T')] 멈춤 $n (입력 sha256 불일치)" >> chain.log; break
   }
   [ "$(sha256sum "$RR/PSEUDO_SHA256" | awk '{print $1}')" = "$PP_LIST_SHA" ] &&
@@ -604,9 +670,40 @@ for f in $STEPS; do
     pp_files_ok "$ESPRESSO_PSEUDO" || {
     echo "TAINTED $n — 단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 불일치 ($ESPRESSO_PSEUDO)" > "$n.tainted"
     rm -f "$n.receipt"
-    rc=3; echo "STOP $n — 단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
+    rc=3
+    if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then
+      PRESERVE_DONE=1
+      echo "[$(date '+%F %T')] 재개 거부 $n (단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 불일치 · 이전 done/STOP 보존: ${PREV_DONE:-없음})" >> resume_refused.log
+    else
+      echo "STOP $n — 단계 시작 전 pseudo_local 권한/PSEUDO_SHA256 sha256 불일치 ($ESPRESSO_PSEUDO)" > STOPPED.txt
+    fi
     echo "[$(date '+%F %T')] 멈춤 $n (pseudo 권한/sha256 불일치)" >> chain.log; break
   }
+  ts=$(date +%Y%m%d_%H%M%S)
+  bk_moved=""
+  for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do
+    if [ -e "$x" ]; then
+      bk="$x.incomplete_$ts"
+      if [ -e "$bk" ] || ! mv "$x" "$bk" || [ -e "$x" ]; then
+        for rb in $bk_moved; do mv "$rb.incomplete_$ts" "$rb" 2>/dev/null; done
+        rc=2
+        if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then
+          PRESERVE_DONE=1
+          echo "[$(date '+%F %T')] 재개 거부 $n (덜 끝난 $x 백업 이동 실패 · 원본/기존 done·STOP 보존: ${PREV_DONE:-없음})" >> resume_refused.log
+        else
+          echo "STOP $n — 덜 끝난 $x 백업 이동 실패 (원본 보호 · 덮지 않는다)" > STOPPED.txt
+        fi
+        echo "[$(date '+%F %T')] 멈춤 $n (백업 이동 실패 $x)" >> chain.log
+        break 2
+      fi
+      bk_moved="$bk_moved $x"
+      echo "[$(date '+%F %T')] 덜 끝난 $x → $bk (처음부터)" >> chain.log
+    fi
+  done
+  if [ "$RESUMED_RAN" = 0 ]; then
+    RESUMED_RAN=1
+    rm -f done.txt STOPPED.txt
+  fi
   echo "[$(date '+%F %T')] 시작 $n (gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
   "$QE_GPU_MPIRUN" --oversubscribe -np "$NGPU" "$PW" -nk 1 -in "$f" > "$n.out" 2> "$n.err"; prc=$?
   # FU P1-2: pw.x 성공·실패(rc≠0 포함) 여부와 무관하게 단계 종료 뒤 입력/PP 사후 검증을 항상 선행한다

@@ -63,6 +63,32 @@ _ti = V["good"].rindex(_ft)
 V["fcontrib"] = V["good"][:_ti] + "     The non-local contrib.  to forces\n" + _mid_r + V["good"][_ti:]
 V["postfinhdr"] = V["good"].replace("End final coordinates\n", "End final coordinates\n" + _fhd, 1)
 V["postfinconv"] = V["good"].replace("End final coordinates\n", "End final coordinates\n" + _conv_ln + "\n", 1)
+_cell = [[5.0, 0.0, 0.0], [0.0, 5.0, 0.0], [0.0, 0.0, 10.0]]
+_g3 = f(els, [(-100.0, 0.05, 1.0), (-100.001, 0.01, 0.5), (-100.002, 0.01, 0.2)], cell=_cell, mid_pos=pos, final_pos=pos)
+_g3c = _g3.split(_fhd)
+_g3m = _g3c[2].split("     BFGS Geometry Optimization")[0]
+_g3mr = _g3m.split(_ft)[0]
+_g3o = _g3.rindex(_fhd) + len(_fhd)
+V["dupfwrite"] = _g3[:_g3o] + _g3m + "     Writing all to output data dir ./tmp/\n" + _g3[_g3o:]
+V["dupfbfgs"] = _g3[:_g3o] + _g3m + "     BFGS Geometry Optimization\n" + _g3[_g3o:]
+V["ftotnan"] = _g3c[0] + _fhd + _g3c[1] + _fhd + _g3c[2].replace(_ft, _ft + " NaN #", 1) + _fhd + _g3c[3]
+_m_lines = _g3c[2].splitlines(keepends=True)
+_m_tix = next(i for i, l_ in enumerate(_m_lines) if l_.startswith(_ft))
+_m_aix = [i for i, l_ in enumerate(_m_lines) if l_.lstrip().startswith("atom ")]
+V["ftotdrop"] = _g3c[0] + _fhd + _g3c[1] + _fhd + "".join(_m_lines[:_m_tix] + _m_lines[_m_tix + 1:]) + _fhd + _g3c[3]
+V["fshort"] = _g3c[0] + _fhd + _g3c[1] + _fhd + "".join(_m_lines[:_m_aix[-1]] + _m_lines[_m_aix[-1] + 1:]) + _fhd + _g3c[3]
+_g1 = f(els, [(-100.002, 0.01, 0.2)], cell=_cell, final_pos=pos)
+_g1l = _g1.splitlines(keepends=True)
+_g1a = [i for i, l_ in enumerate(_g1l) if l_.lstrip().startswith("atom ")]
+V["f1short"] = "".join(_g1l[:_g1a[-1]] + _g1l[_g1a[-1] + 1:])
+V["fcshort"] = _g3c[0] + _fhd + _g3c[1] + _fhd + "".join(_m_lines[:_m_aix[-1]]) + "     The non-local contrib.  to forces\n" + "".join(_m_lines[_m_aix[0]:_m_aix[-1] + 1]) + "".join(_m_lines[_m_aix[-1] + 1:]) + _fhd + _g3c[3]
+V["fextra"] = _g3c[0] + _fhd + _g3c[1] + _fhd + "".join(_m_lines[:_m_aix[-1] + 1]) + _m_lines[_m_aix[-1]].replace("atom    2", "atom    3") + "".join(_m_lines[_m_aix[-1] + 1:]) + _fhd + _g3c[3]
+_f1_tok = _m_lines[_m_aix[0]].split("=")[1].strip().split()[0]
+_f1_nz = next(i for i, ch_ in enumerate(_f1_tok) if ch_ not in "0.")
+V["fnormbad"] = _g3c[0] + _fhd + _g3c[1] + _fhd + _g3c[2].replace(_f1_tok, _f1_tok[:_f1_nz] + "0" + _f1_tok[_f1_nz + 1:], 1) + _fhd + _g3c[3]
+V["xbfgsfail"] = _g3.replace("     End of BFGS Geometry Optimization", "     bfgs failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization", 1)
+_pbe6 = "".join("     The " + h_ + " to forces\n" + _g3mr for h_ in ("non-local contrib. ", "ionic contribution ", "local contribution ", "core correction contribution", "Hubbard contrib.   ", "SCF correction term"))
+V["qenamed6"] = _g3[:_g3.rindex(_ft)] + _pbe6 + _g3[_g3.rindex(_ft):]
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -171,8 +197,8 @@ mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ra
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 5 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt" && grep -qx "fcontrib relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban dropmidpos droponecnt dropcntpos dupfrows dupftot dupftot_s dupfng fcontrib postfinhdr postfinconv; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 6 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt" && grep -qx "fcontrib relax 1" "$T/outs/verdict.txt" && grep -qx "qenamed6 relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban dropmidpos droponecnt dropcntpos dupfrows dupftot dupftot_s dupfng fcontrib postfinhdr postfinconv dupfwrite dupfbfgs ftotnan ftotdrop fshort f1short fcshort fextra fnormbad xbfgsfail qenamed6; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
@@ -301,13 +327,13 @@ chk "12e P0-5 RUN_DIR inside SRC → rc=2 · 무변경 · pw.x 미실행" '[ "$r
 mkfake; rc=$(run 1212 MODE_02_open_relax=nodone); OLD=$(J 1212); cp "$OLD/02_open_relax.out" "$T/orig_02.out"
 chmod 555 "$OLD"; KEEP_HOME=1 mkfake; rc=$(run 1213 RUN_DIR="$OLD"); chmod 755 "$OLD"
 chk "12f P0-5 백업 mv 불가(폴더 쓰기불가/실패) → 원본 02_open_relax.out 무훼손 · pw.x 미실행" '[ "$rc" != 0 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/02_open_relax.out" "$T/orig_02.out"'
-# 12f2 P0-5: 백업 대상 파일이 이미 충돌해 mv 실패 (가짜 date 고정으로 결정적 충돌 유도) → rc=2 · 원본 무훼손
-mkfake; rc=$(run 1214 MODE_02_open_relax=nodone); OLD=$(J 1214); cp "$OLD/02_open_relax.out" "$T/orig_02b.out"
+# 12f2 P0-5/GD P2: 백업 대상 파일이 이미 충돌해 mv 실패 (가짜 date 고정으로 결정적 충돌 유도) → rc=2 · 원본 및 기존 done/STOP 무훼손 · resume_refused.log 기록
+mkfake; rc=$(run 1214 MODE_02_open_relax=nodone); OLD=$(J 1214); cp "$OLD/02_open_relax.out" "$T/orig_02b.out"; cp "$OLD/done.txt" "$T/orig_02b.done"; cp "$OLD/STOPPED.txt" "$T/orig_02b.stop"
 touch "$OLD/02_open_relax.out.incomplete_20261211_000000"
 printf '#!/bin/bash\n[ "$1" = "+%%Y%%m%%d_%%H%%M%%S" ] && { echo 20261211_000000; exit 0; }\nexec /bin/date "$@"\n' > "$T/bin/date"; chmod +x "$T/bin/date"
 KEEP_HOME=1 mkfake; printf '#!/bin/bash\n[ "$1" = "+%%Y%%m%%d_%%H%%M%%S" ] && { echo 20261211_000000; exit 0; }\nexec /bin/date "$@"\n' > "$T/bin/date"; chmod +x "$T/bin/date"
 rc=$(run 1215 RUN_DIR="$OLD")
-chk "12f2 P0-5 백업 파일 충돌 시 mv 거부 → rc=2 · 원본 02_open_relax.out 무훼손 · pw.x 미실행" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/02_open_relax.out" "$T/orig_02b.out" && grep -q "백업 이동 실패" "$OLD/STOPPED.txt"'
+chk "12f2 P0-5/GD P2 백업 파일 충돌 시 mv 거부 → rc=2 · 원본/기존 done·STOP 무훼손 · resume_refused.log 기록 · pw.x 미실행" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$OLD/02_open_relax.out" "$T/orig_02b.out" && cmp -s "$OLD/done.txt" "$T/orig_02b.done" && cmp -s "$OLD/STOPPED.txt" "$T/orig_02b.stop" && grep -q "백업 이동 실패" "$OLD/resume_refused.log"'
 # 12g P0-5: 대기 뒤 공용 PP 변조 · 런타임 보조 스크립트 변조 → pw.x 실행 전 rc=3 차단
 mkfake; echo "tampered" >> "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF"; rc=$(run 1216)
 chk "12g P0-5 공용 PP 변조 → rc=3 · pw.x 미실행" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo sha256 불일치" "$(J 1216)/STOPPED.txt"'
@@ -442,6 +468,13 @@ chk "12ah FU P1-2 양성 pw.x rc=7 무오염 실패 → 01_gb_relax.postcheck �
 # 12ai GA P2-1: RC=7 실패 부모를 CPU=1 설정으로 재개 → rc=2 거부 · pw.x 0회 · 기존 done.txt(RC=7) 및 STOPPED.txt(STOP 01_gb_relax rc=7) 무손상 보존
 KEEP_HOME=1 mkfake; rc=$(run 1254 RUN_DIR="$R" SLURM_CPUS_PER_TASK=1)
 chk "12ai GA P2-1 음성 RC=7 부모 CPU=1 조기 재개 거부 → rc=2 · pw.x 0회 · 기존 done(RC=7)·STOP(01_gb_relax rc=7) 보존 · resume_refused.log 기록" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "^RC=7 " "$R/done.txt" && grep -q "^STOP 01_gb_relax rc=7" "$R/STOPPED.txt" && grep -q "CPU 1 개" "$R/resume_refused.log"'
+# 12aj GD P2: RC=7 미완료 출력 부모를 백업 mv 실패 상태로 재개 → rc=2 · pw.x 0회 · 기존 done(RC=7)·STOP(01_gb_relax rc=7) 바이트 동일 보존
+mkfake; rc=$(run 1255 MODE_01_gb_relax=nodone FAKE_RC_01_gb_relax=7); R7=$(J 1255)
+cp "$R7/done.txt" "$T/r7_done.orig"; cp "$R7/STOPPED.txt" "$T/r7_stop.orig"; cp "$R7/01_gb_relax.out" "$T/r7_out.orig"
+KEEP_HOME=1 mkfake
+printf '#!/bin/bash\ncase "$*" in *01_gb_relax.out.incomplete_*) exit 1;; esac\nexec /bin/mv "$@"\n' > "$T/bin/mv"; chmod +x "$T/bin/mv"
+rc=$(run 1256 RUN_DIR="$R7"); rm -f "$T/bin/mv"
+chk "12aj GD P2 음성 RC=7 미완료 출력 백업 mv 실패 재개 거부 → rc=2 · pw.x 0회 · done/STOP/원본 바이트 동일 보존 · resume_refused.log 기록" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && cmp -s "$R7/done.txt" "$T/r7_done.orig" && cmp -s "$R7/STOPPED.txt" "$T/r7_stop.orig" && cmp -s "$R7/01_gb_relax.out" "$T/r7_out.orig" && grep -q "백업 이동 실패" "$R7/resume_refused.log"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)

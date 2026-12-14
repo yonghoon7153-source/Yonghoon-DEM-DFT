@@ -1030,8 +1030,16 @@ def _input_cell(txt):
 
 
 def _input_rows(txt):
-    body = txt.split("ATOMIC_POSITIONS angstrom\n")[1].split("K_POINTS")[0].strip().split("\n")
-    return [(ln.split()[0], [float(x) for x in ln.split()[1:4]]) for ln in body]
+    if txt.count("ATOMIC_POSITIONS angstrom\n") != 1 or txt.count("K_POINTS") != 1:
+        raise ValueError("입력 파일 ATOMIC_POSITIONS angstrom / K_POINTS 구간이 유일하지 않다")
+    body = [ln for ln in txt.split("ATOMIC_POSITIONS angstrom\n")[1].split("K_POINTS")[0].split("\n") if ln.strip()]
+    out = []
+    for ln in body:
+        row = _pos_line(ln)
+        if row is None:
+            raise ValueError(f"입력 ATOMIC_POSITIONS 좌표 줄 형식 오류 (허용 외 토큰/고정 플래그 금지: {ln.strip()[:60]})")
+        out.append(row)
+    return out
 
 
 def _out_header(text):
@@ -1081,7 +1089,7 @@ def _has_later_ionic_trace(out_txt):
     if out_txt.count("convergence has been achieved") > 1:
         return True
     for marker in ("BFGS Geometry Optimization", "Begin final coordinates", "End final coordinates",
-                   "bfgs converged", "maximum number of steps has been reached"):
+                   "bfgs converged", "bfgs failed", "maximum number of steps has been reached"):
         if marker in out_txt:
             return True
     if re.search(r"number of bfgs steps\s*=", out_txt):
@@ -1721,15 +1729,15 @@ def prepare_rerun(finished, tag, out):
     if not ok_io:
         raise ValueError(f"{tag}: 원 출력 신원/초기 좌표 검증 실패 ({why_io}) — 재시도 발급 거부")
     if s0["calc"] == "relax":
+        if not r.get("scf_counter_seq_ok"):
+            raise ValueError(f"{tag}: 실패 부모 SCF 주기 카운터 불연속/BFGS 요약 불일치/첫 주기 미식별 (cyc_nums={r.get('cyc_nums')}, bfgs={r.get('bfgs_scf_cycles')}, parsed={r.get('n_scf_cycles_parsed')}) — 승계 보류")
+        if (r.get("bfgs_converged") or r.get("n_bfgs_summaries", 0) > 0) and not r.get("scf_cycles_ok"):
+            raise ValueError(f"{tag}: 실패 부모 BFGS 요약 SCF 수({r.get('bfgs_scf_cycles')})와 파싱 SCF 주기({r.get('n_scf_cycles_parsed')}) 불일치 — 승계 보류")
         rows, info = verified_carry(out_txt, in_txt)
         if rows:
             ok_pc, why_pc = _verify_step_postcheck(finished, tag, f0["in"], f0["out"], done_rc=parent_drc)
             if not ok_pc:
                 raise ValueError(f"{tag}: 실패 단계 사후 입력/PP 무결성 검증 미확보 ({why_pc}) — 실패 단계 좌표/첫 SCF 승계 보류")
-            if not r.get("scf_counter_seq_ok"):
-                raise ValueError(f"{tag}: 실패 부모 SCF 주기 카운터 불연속/BFGS 요약 불일치/첫 주기 미식별 (cyc_nums={r.get('cyc_nums')}, bfgs={r.get('bfgs_scf_cycles')}, parsed={r.get('n_scf_cycles_parsed')}) — 승계 보류")
-            if r.get("bfgs_converged") and not r.get("scf_cycles_ok"):
-                raise ValueError(f"{tag}: 실패 부모 BFGS 요약 SCF 수({r.get('bfgs_scf_cycles')})와 파싱 SCF 주기({r.get('n_scf_cycles_parsed')}) 불일치 — 승계 보류")
             if not (r.get("first_scf_converged") and "E_first_Ry" in r and r.get("first_scf_force_ok")):
                 raise ValueError(f"{tag}: 실패 부모 첫 SCF 기록 불완전/에너지·수렴·힘 손상 — 재시도 발급 거부")
     else:
@@ -1811,10 +1819,19 @@ def prepare_rerun(finished, tag, out):
 
 
 def _check_rerun_child_input(child_in_txt, parent_in_txt, child_tag, rerun_of):
-    """재시도 자식 입력의 선언된 재시도 설정(mixing_beta · prefix · outdir) 및 비변경 영역 대조 (GA P2-2)."""
+    """재시도 자식 입력의 선언된 재시도 설정(mixing_beta · prefix · outdir) 및 비변경 영역 대조 (GA P2-2 · GD P1-3)."""
     skip = ("    prefix      = ", "    outdir      = ", "    mixing_beta  = ")
+    if child_in_txt.count("ATOMIC_POSITIONS angstrom\n") != 1 or child_in_txt.count("K_POINTS") != 1:
+        return False, "재시도 자식 입력 ATOMIC_POSITIONS/K_POINTS 구간 불일치"
     if _outside(child_in_txt, skip) != _outside(parent_in_txt, skip):
         return False, "재시도 자식 입력이 좌표·mixing_beta·prefix·outdir 밖에서 부모 원 입력과 다르다"
+    try:
+        c_rows = _input_rows(child_in_txt)
+        p_rows = _input_rows(parent_in_txt)
+    except ValueError as e_ir:
+        return False, f"재시도 자식 입력 좌표 줄 검증 실패 ({e_ir})"
+    if [e for e, _ in c_rows] != [e for e, _ in p_rows]:
+        return False, "재시도 자식 입력 원자 수 또는 원소 순서 ≠ 부모 원 입력"
     if not isinstance(rerun_of, dict):
         return False, "재시도 rerun_of 메타데이터 없음"
     mb_decl = rerun_of.get("mixing_beta")
@@ -1823,21 +1840,33 @@ def _check_rerun_child_input(child_in_txt, parent_in_txt, child_tag, rerun_of):
     exp_beta = float(RELAX_GATES["R1_rerun_beta"])
     if abs(float(mb_decl) - exp_beta) > 1e-12:
         return False, f"재시도 rerun_of.mixing_beta={mb_decl} ≠ 카드 규정 {exp_beta:g}"
-    mb_toks = re.findall(r"(?im)^\s*mixing_beta\s*=\s*([^\s,!]+)", child_in_txt)
-    if len(mb_toks) != 1:
-        return False, f"재시도 자식 입력 mixing_beta 줄 수 {len(mb_toks)} ≠ 1"
+    c_head, c_rest = child_in_txt.split("ATOMIC_POSITIONS angstrom\n", 1)
+    c_tail = "K_POINTS" + c_rest.split("K_POINTS", 1)[1]
+    c_noncoord = (c_head + "ATOMIC_POSITIONS angstrom\n" + c_tail).split("\n")
+    mb_lines = [ln for ln in c_noncoord if ln.startswith("    mixing_beta  = ")]
+    pref_lines = [ln for ln in c_noncoord if ln.startswith("    prefix      = ")]
+    outd_lines = [ln for ln in c_noncoord if ln.startswith("    outdir      = ")]
+    if len(mb_lines) != 1:
+        return False, f"재시도 자식 입력 mixing_beta 줄 수 {len(mb_lines)} ≠ 1"
+    if len(pref_lines) != 1:
+        return False, f"재시도 자식 입력 prefix 줄 수 {len(pref_lines)} ≠ 1"
+    if len(outd_lines) != 1:
+        return False, f"재시도 자식 입력 outdir 줄 수 {len(outd_lines)} ≠ 1"
+    m_mb = re.fullmatch(r"    mixing_beta  =\s*([+-]?\d+(?:\.\d+)?(?:[eEdD][+-]?\d+)?)\s*,?\s*(?:!.*)?", mb_lines[0], flags=re.I)
+    if not m_mb:
+        return False, f"재시도 자식 입력 mixing_beta 줄 허용 외 구문/추가 키 포함 ({mb_lines[0].strip()[:60]})"
     try:
-        mb_in = float(mb_toks[0].replace("d", "e").replace("D", "e"))
+        mb_in = float(m_mb.group(1).replace("d", "e").replace("D", "e"))
     except ValueError:
-        return False, f"재시도 자식 입력 mixing_beta 파싱 실패 ({mb_toks[0]})"
+        return False, f"재시도 자식 입력 mixing_beta 파싱 실패 ({m_mb.group(1)})"
     if not math.isfinite(mb_in) or abs(mb_in - float(mb_decl)) > 1e-12:
         return False, f"재시도 자식 입력 mixing_beta={mb_in:g} ≠ 선언값 {float(mb_decl):g} (재봉인 설정 변조 차단)"
-    pref_toks = re.findall(r"(?im)^\s*prefix\s*=\s*'([^']*)'", child_in_txt)
-    if pref_toks != [child_tag]:
-        return False, f"재시도 자식 입력 prefix={pref_toks} ≠ ['{child_tag}']"
-    outd_toks = re.findall(r"(?im)^\s*outdir\s*=\s*'([^']*)'", child_in_txt)
-    if outd_toks != [f"./tmp_{child_tag}"]:
-        return False, f"재시도 자식 입력 outdir={outd_toks} ≠ ['./tmp_{child_tag}']"
+    m_pref = re.fullmatch(r"    prefix      =\s*'([^']*)'\s*,?\s*(?:!.*)?", pref_lines[0], flags=re.I)
+    if not m_pref or m_pref.group(1) != child_tag:
+        return False, f"재시도 자식 입력 prefix 줄 형식 오류/추가 키 포함 ({pref_lines[0].strip()[:60]})"
+    m_outd = re.fullmatch(r"    outdir      =\s*'([^']*)'\s*,?\s*(?:!.*)?", outd_lines[0], flags=re.I)
+    if not m_outd or m_outd.group(1) != f"./tmp_{child_tag}":
+        return False, f"재시도 자식 입력 outdir 줄 형식 오류/추가 키 포함 ({outd_lines[0].strip()[:60]})"
     return True, None
 
 
@@ -2274,24 +2303,29 @@ _POS = re.compile(r"^\s*([A-Z][a-z]?)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d
 _F_ATOM_HDR = re.compile(r"^\s*atom\s+(\d+)\s+type\s+\d+\s+force\s*=\s*(.*)$")
 _F_3VALS = re.compile(r"^\s*(-?\d+\.\d+)\s*(-?\d+\.\d+)\s*(-?\d+\.\d+)\s*$")
 _F_CONTRIB_HDR = re.compile(r"^\s*The\s+\S.*\s+to\s+forces\s*$")
+_F_TOTAL_VAL = re.compile(r"^\s*Total force\s*=\s*([+-]?\d+(?:\.\d+)?(?:[eEdD][+-]?\d+)?)(?:\s|$)")
 _F_BLOCK_END = re.compile(
     r"^\s*(?:Self-consistent Calculation\b|!\s+total energy\b|Final energy\s*=|"
-    r"BFGS Geometry Optimization\b|"
     r"End of BFGS Geometry Optimization\b|bfgs (?:converged|failed)\b|"
     r"The maximum number of steps has been reached|number of scf cycles\s*=|"
     r"number of bfgs steps\s*=|ATOMIC_POSITIONS\b|Begin final coordinates\b|"
-    r"End final coordinates\b|Writing all to output data dir\b|JOB DONE|"
+    r"End final coordinates\b|JOB DONE|"
     r"Adding external electric field\b|Computed dipole\b|electric field correction\s*=)"
 )
 
 
 def _inspect_force_blocks(t, nat=None):
-    """'Forces acting on atoms' 부터 유일한 'Total force =' 까지 전수 검사 (GA P0-1):
+    """'Forces acting on atoms' 부터 다음 SCF/이온 경계까지 전수 검사 (GA P0-1 · GD P0-1/P1-1):
     총힘 원자번호 1..nat 정확히 1회 · 명명된 성분별 기여(The ... to forces)는 총힘 완료 뒤 별도 허용 ·
-    중복 원자행/복수 Total force/빈 줄 뒤 재개 총힘 행은 anomalous 로 거부한다."""
+    Total force 유한값 및 1차 힘 벡터 유클리드 노름 일치 · Writing/BFGS 등 주기 내부 줄 뒤 여분 행·복수 합계 거부."""
     out = []
     any_anomalous = False
-    for chunk in t.split("Forces acting on atoms")[1:]:
+    parts = t.split("Forces acting on atoms")
+    for ln in parts[0].split("\n"):
+        if _F_ATOM_HDR.match(ln) or _CYC_TOTAL_FORCE.match(ln) or _F_CONTRIB_HDR.match(ln):
+            any_anomalous = True
+            break
+    for chunk in parts[1:]:
         lines = chunk.split("\n")[1:]
         primary_rows = []
         primary_seen_blank = False
@@ -2299,18 +2333,70 @@ def _inspect_force_blocks(t, nat=None):
         contrib_rows = []
         contrib_seen_blank = False
         seen_total = 0
+        total_val = None
+        closed = False
         corrupt = False
         anomalous = False
         for ln in lines:
+            if closed:
+                if _F_ATOM_HDR.match(ln) or _CYC_TOTAL_FORCE.match(ln) or _F_CONTRIB_HDR.match(ln):
+                    anomalous = True
+                    corrupt = True
+                continue
             if _F_BLOCK_END.match(ln):
-                break
+                if in_contrib and seen_total == 0:
+                    c_ok = bool(contrib_rows) and len(contrib_rows) == len(primary_rows) and (nat is None or len(contrib_rows) == nat)
+                    if not c_ok:
+                        anomalous = True
+                        corrupt = True
+                closed = True
+                continue
             if _CYC_TOTAL_FORCE.match(ln):
+                if in_contrib:
+                    c_ok = bool(contrib_rows) and len(contrib_rows) == len(primary_rows) and (nat is None or len(contrib_rows) == nat)
+                    if not c_ok:
+                        anomalous = True
+                        corrupt = True
                 seen_total += 1
                 if seen_total > 1:
                     anomalous = True
                     corrupt = True
+                else:
+                    mt = _F_TOTAL_VAL.match(ln)
+                    if not mt:
+                        anomalous = True
+                        corrupt = True
+                    else:
+                        try:
+                            tv = float(mt.group(1).replace("d", "e").replace("D", "e"))
+                        except ValueError:
+                            tv = float("nan")
+                        if not math.isfinite(tv) or tv < 0.0:
+                            anomalous = True
+                            corrupt = True
+                        else:
+                            total_val = tv
+                    prim_done_ok = (
+                        bool(primary_rows)
+                        and [idx for idx, _ in primary_rows] == list(range(1, len(primary_rows) + 1))
+                        and (nat is None or len(primary_rows) == nat)
+                    )
+                    if not prim_done_ok:
+                        anomalous = True
+                        corrupt = True
+                    elif total_val is not None and not corrupt:
+                        vecs = [c for _, v in primary_rows for c in v]
+                        tol = 5e-7 + 5e-9 * math.sqrt(len(vecs)) + 1e-12
+                        if abs(math.hypot(*vecs) - total_val) > tol:
+                            anomalous = True
+                            corrupt = True
                 continue
             if _F_CONTRIB_HDR.match(ln):
+                if in_contrib:
+                    c_ok = bool(contrib_rows) and len(contrib_rows) == len(primary_rows) and (nat is None or len(contrib_rows) == nat)
+                    if not c_ok:
+                        anomalous = True
+                        corrupt = True
                 prim_ok = (
                     seen_total == 0
                     and bool(primary_rows)
@@ -2326,25 +2412,27 @@ def _inspect_force_blocks(t, nat=None):
                 continue
             mh = _F_ATOM_HDR.match(ln)
             if mh:
-                mv = _F_3VALS.match(mh.group(2))
-                if not mv:
-                    corrupt = True
-                    continue
-                vals = tuple(float(x) for x in mv.groups())
-                if not all(math.isfinite(x) for x in vals):
-                    corrupt = True
-                    continue
-                aidx = int(mh.group(1))
                 if seen_total > 0:
                     anomalous = True
                     corrupt = True
                     continue
+                mv = _F_3VALS.match(mh.group(2))
+                if not mv:
+                    anomalous = True
+                    corrupt = True
+                    continue
+                vals = tuple(float(x) for x in mv.groups())
+                if not all(math.isfinite(x) for x in vals):
+                    anomalous = True
+                    corrupt = True
+                    continue
+                aidx = int(mh.group(1))
                 if in_contrib:
                     if contrib_seen_blank:
                         anomalous = True
                         corrupt = True
                     contrib_rows.append(aidx)
-                    if aidx != len(contrib_rows) or (nat is not None and len(contrib_rows) > nat):
+                    if aidx != len(contrib_rows) or aidx > len(primary_rows) or (nat is not None and len(contrib_rows) > nat):
                         anomalous = True
                         corrupt = True
                 else:
@@ -2356,18 +2444,19 @@ def _inspect_force_blocks(t, nat=None):
                         anomalous = True
                         corrupt = True
                 continue
-            if not ln.strip():
-                if in_contrib:
-                    if contrib_rows:
-                        contrib_seen_blank = True
+            if seen_total == 0:
+                if not ln.strip():
+                    if in_contrib:
+                        if contrib_rows:
+                            contrib_seen_blank = True
+                    else:
+                        if primary_rows:
+                            primary_seen_blank = True
                 else:
-                    if primary_rows:
+                    if in_contrib and contrib_rows:
+                        contrib_seen_blank = True
+                    elif not in_contrib and primary_rows:
                         primary_seen_blank = True
-            else:
-                if in_contrib and contrib_rows:
-                    contrib_seen_blank = True
-                elif not in_contrib and primary_rows:
-                    primary_seen_blank = True
         if anomalous:
             any_anomalous = True
         if corrupt or anomalous or not primary_rows or seen_total != 1:
@@ -2377,6 +2466,8 @@ def _inspect_force_blocks(t, nat=None):
         if [idx for idx, _ in primary_rows] != list(range(1, len(primary_rows) + 1)):
             continue
         out.append([vals for _, vals in primary_rows])
+    if nat is None and len(out) >= 2 and len({len(b) for b in out}) != 1:
+        any_anomalous = True
     return out, any_anomalous
 
 
@@ -2665,17 +2756,25 @@ def parse_relax_out(path, nat=None):
     fb_cyc = cyc_info["first_break_cycles"]
     r["cyc_nums"] = list(cnums)
     bfgs_conv_lines = len(re.findall(r"bfgs converged", t))
+    bfgs_fail_lines = len(re.findall(r"bfgs failed", t))
+    total_bfgs_summaries = bfgs_conv_lines + bfgs_fail_lines
+    r["n_bfgs_summaries"] = total_bfgs_summaries
     bfgs_matches = _BFGS_DONE.findall(t)
     bfgs_fail_matches = re.findall(r"bfgs failed after\s+(\d+)\s+scf cycles and\s+(\d+)\s+bfgs steps", t)
-    if bfgs_conv_lines == 1 and len(bfgs_matches) == 1:
+    if total_bfgs_summaries == 1 and bfgs_conv_lines == 1 and len(bfgs_matches) == 1:
         r["bfgs_scf_cycles"], r["bfgs_steps"] = int(bfgs_matches[0][0]), int(bfgs_matches[0][1])
         bfgs_summary_valid = (r["bfgs_scf_cycles"] >= 1)
+    elif total_bfgs_summaries == 1 and bfgs_fail_lines == 1 and len(bfgs_fail_matches) == 1:
+        r["bfgs_scf_cycles"], r["bfgs_steps"] = (None, None)
+        bfgs_summary_valid = (int(bfgs_fail_matches[0][0]) >= 1)
     else:
         r["bfgs_scf_cycles"], r["bfgs_steps"] = (None, None)
-        bfgs_summary_valid = (bfgs_conv_lines == 0)
+        bfgs_summary_valid = (total_bfgs_summaries == 0)
     pre_e_valid = sum(len(c["energies"]) for c in cycles)
     pre_e_raw = sum(c["n_e_raw"] for c in cycles)
-    if bfgs_conv_lines > 0:
+    if total_bfgs_summaries > 1:
+        bfgs_seq_ok = False
+    elif bfgs_conv_lines == 1:
         bc_s = r["bfgs_scf_cycles"]
         bfgs_seq_ok = bool(
             bfgs_summary_valid
@@ -2685,12 +2784,14 @@ def parse_relax_out(path, nat=None):
             and ib == bc_s - 1 and pp_cnt == bc_s - 1
             and ((bc_s == 1 and not cnums) or (bc_s >= 2 and cnums == list(range(1, bc_s)) and fb_cyc == 1))
         )
-    elif bfgs_fail_matches:
+    elif bfgs_fail_lines == 1:
         bf_k = int(bfgs_fail_matches[0][0]) if len(bfgs_fail_matches) == 1 else 0
         bfgs_seq_ok = bool(
-            len(bfgs_fail_matches) == 1
+            bfgs_summary_valid
+            and len(bfgs_fail_matches) == 1
             and bf_k >= 1
             and len(cycles) == bf_k
+            and pre_e_valid == bf_k and pre_e_raw == bf_k
             and ib == bf_k - 1 and pp_cnt == bf_k - 1
             and ((bf_k == 1 and not cnums) or (bf_k >= 2 and cnums == list(range(1, bf_k)) and fb_cyc == 1))
         )
@@ -2752,12 +2853,16 @@ def parse_relax_out(path, nat=None):
         r["scf_cycles_ok"] = bool(r["all_scf_converged"] and cnums_seq_ok)
     eff_nat = nat if nat is not None else hdr_p["nat"]
     fb, fb_anomalous = _inspect_force_blocks(t, eff_nat)
+    fb_pre, fb_pre_anomalous = _inspect_force_blocks(pre_txt, eff_nat)
+    pre_force_hdrs = sum(c["n_force_hdr"] for c in cycles)
     r["n_force_blocks"] = len(fb)
-    r["force_block_anomalous"] = fb_anomalous
+    r["n_force_blocks_pre"] = len(fb_pre)
+    r["pre_force_headers"] = pre_force_hdrs
+    r["force_block_anomalous"] = bool(fb_anomalous or fb_pre_anomalous)
     seg0 = pre_txt[cycles[0]["start"]:cycles[0]["end"]] if first_c_valid_e else ""
     seg_last = pre_txt[cycles[-1]["start"]:cycles[-1]["end"]] if last_c_valid_e else ""
-    fb0 = _force_blocks(seg0, eff_nat) if seg0 else []
-    fb_last = _force_blocks(seg_last, eff_nat) if seg_last else []
+    fb0, fb0_anomalous = _inspect_force_blocks(seg0, eff_nat) if seg0 else ([], False)
+    fb_last, fb_last_anomalous = _inspect_force_blocks(seg_last, eff_nat) if seg_last else ([], False)
     b_fin_pos = t.find("Begin final coordinates")
     single_fin = (b_fin_pos >= 0 and t.count("Begin final coordinates") == 1)
     post_fin_tail = t[b_fin_pos:] if single_fin else ""
@@ -2771,8 +2876,8 @@ def parse_relax_out(path, nat=None):
     has_post_final_force = bool(
         r["post_final_force_headers"] > 0 or r["post_final_force_blocks"] > 0 or r["post_final_force_rows"] > 0
     )
-    blk_first = fb0[0] if len(fb0) == 1 else None
-    blk_last = fb_last[0] if (len(fb_last) == 1 and not has_post_final_force) else None
+    blk_first = fb0[0] if (len(fb0) == 1 and not fb0_anomalous) else None
+    blk_last = fb_last[0] if (len(fb_last) == 1 and not fb_last_anomalous and not has_post_final_force) else None
     r["first_scf_force_ok"] = bool(r["first_scf_converged"] and blk_first is not None)
     r["final_force_block_ok"] = blk_last is not None
     for key, blk in (("first", blk_first), ("last", blk_last)):
@@ -3065,6 +3170,7 @@ def r1_check(r, calc="relax", strict_scf=True):
                ("중간 SCF 수렴 문구 누락", r.get("all_scf_converged") is False and not nbad and r["last_scf_converged"]),
                ("이온 단계/BFGS SCF cycle 수 불일치", scf_cyc_bad),
                ("힘 블록 중복/비정상 구조", bool(r.get("force_block_anomalous"))),
+               ("힘 블록 누락/불완전", bool(r.get("pre_force_headers", 0) > 0 and r.get("bfgs_scf_cycles") is not None and r.get("n_force_blocks_pre", r.get("n_force_blocks", 0)) != r.get("bfgs_scf_cycles"))),
                ("JOB DONE 없음", not r["job_done"]), ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))))
     else:
         scf_unconv = nbad or not r["last_scf_converged"] or (strict_scf and r.get("all_scf_converged") is False)
@@ -3073,6 +3179,7 @@ def r1_check(r, calc="relax", strict_scf=True):
             bad += [
                 ("비유한 총에너지 줄", bool(r.get("energy_nonfinite"))),
                 ("힘 블록 중복/비정상 구조", bool(r.get("force_block_anomalous"))),
+                ("힘 블록 누락/불완전", bool(r.get("pre_force_headers", 0) > 0 and "n_scf" in r and r.get("n_force_blocks_pre", r.get("n_force_blocks", 0)) != r.get("n_scf"))),
                 ("SCF 출력에 이온 좌표(ATOMIC_POSITIONS) 포함", bool(r.get("n_pos_blocks", 0) or r.get("n_pos_headers", 0))),
                 ("SCF 출력에 복수 Self-consistent Calculation 구간", r.get("n_scf_headers", 0) > 1),
                 ("SCF 출력에 복수 초기 좌표표", r.get("n_init_tables", 0) > 1),
@@ -3236,13 +3343,16 @@ def _verify_parent_stopped(stop_path, carried_tag, parent_dir, parent_man, child
         later_tags = p_here[p_here.index(carried_tag) + 1:]
         if st_tag not in later_tags:
             return False, f"부모 STOPPED.txt 단계 {st_tag} 가 승계 단계 {carried_tag} 이후 알려진 후속 단계({later_tags})가 아니다"
-    rc_toks = re.findall(r"(?:^|\s)rc=([^\s()]+)", ln[m.end():])
+    tail_st = ln[m.end():]
+    rc_toks = list(re.finditer(r"(?<![A-Za-z0-9_])rc\s*=", tail_st, flags=re.I))
     if len(rc_toks) > 1:
         return False, f"부모 STOPPED.txt 복수 rc= 충돌 ({ln[:60]})"
     if len(rc_toks) == 1:
-        if not re.fullmatch(r"\d+", rc_toks[0]):
-            return False, f"부모 STOPPED.txt rc 형식 오류 (rc={rc_toks[0]})"
-        st_rc = int(rc_toks[0])
+        rpos = rc_toks[0].start()
+        m_rc = re.match(r"rc=(\d+)(?=$|[\s)])", tail_st[rpos:]) if (rpos == 0 or tail_st[rpos - 1].isspace()) else None
+        if not m_rc:
+            return False, f"부모 STOPPED.txt rc 형식 오류 ({tail_st[rpos:].strip()[:40]})"
+        st_rc = int(m_rc.group(1))
         if st_rc <= 0:
             return False, f"부모 STOPPED.txt 명시 rc={st_rc} ≤ 0 (실패 중단 아님)"
         pdone_p = os.path.join(parent_dir, "done.txt")
@@ -4176,7 +4286,10 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
                         p_in_txt = open(ro_in_p, encoding="utf-8").read()
                         c_in_txt = open(files[t]["in"], encoding="utf-8").read()
                         p_out_txt = open(ro_out_p, encoding="utf-8", errors="replace").read()
+                        rp_ro = parse_relax_out(ro_out_p, nat)
                         if _input_rows(c_in_txt) != _input_rows(p_in_txt):
+                            needs_fs = True
+                        elif not rp_ro.get("scf_counter_seq_ok") or ((rp_ro.get("bfgs_converged") or rp_ro.get("n_bfgs_summaries", 0) > 0) and not rp_ro.get("scf_cycles_ok")):
                             needs_fs = True
                         elif verified_carry(p_out_txt, p_in_txt)[0] is not None:
                             needs_fs = True
@@ -4305,11 +4418,11 @@ def read_relax(dirpath, want_d3=False, stress_dir=None, cscan_dir=None, legacy_p
                         "pass": False, "tag": fs_tag,
                         "note": f"first_scf_from 부모 SCF 주기 카운터 불연속/BFGS 요약 불일치/첫 주기 미식별 (cyc_nums={rf_cand.get('cyc_nums')}, bfgs={rf_cand.get('bfgs_scf_cycles')}, parsed={rf_cand.get('n_scf_cycles_parsed')}) (FX/GA P0-2)",
                     }
-                elif rf_cand.get("bfgs_converged") and not rf_cand.get("scf_cycles_ok"):
+                elif (rf_cand.get("bfgs_converged") or rf_cand.get("n_bfgs_summaries", 0) > 0) and not rf_cand.get("scf_cycles_ok"):
                     rf = {"status": "없음"}
                     gates[f"first_scf_from_{t}"] = {
                         "pass": False, "tag": fs_tag,
-                        "note": f"first_scf_from 부모 BFGS 요약 SCF 수({rf_cand.get('bfgs_scf_cycles')})와 파싱 SCF 주기({rf_cand.get('n_scf_cycles_parsed')}) 불일치 (GA P0-2)",
+                        "note": f"first_scf_from 부모 BFGS 요약 SCF 수({rf_cand.get('bfgs_scf_cycles')})와 파싱 SCF 주기({rf_cand.get('n_scf_cycles_parsed')}) 불일치 (GA P0-2 · GD P1-2)",
                     }
                 elif not (rf_cand.get("first_scf_converged") and "E_first_Ry" in rf_cand and rf_cand.get("first_scf_force_ok")):
                     rf = {"status": "없음"}
@@ -5599,8 +5712,8 @@ def selftest_relax():
         t_c2 = re.sub(r"(?m)^\s*atom\s+2\s+type[^\n]*force =[^\n]*", "", b_c2, count=1)
         put(T_out, "p02_c2", a_c2 + "Forces acting on atoms" + t_c2)
         r_c2 = parse_relax_out(os.path.join(T_out, "p02_c2.out"), 2)
-        chk("음성 P0-2 Codex 2스텝 반례 — 앞 스텝 0.002 · 끝 스텝 0.08 원자 2 누락 → 끝 힘 None (폴백 금지)",
-            r1_check(r_c2)[0] and r_c2["n_force_blocks"] == 1 and r_c2["final_force_block_ok"] is False
+        chk("음성 P0-2/GD P1-1 Codex 2스텝 반례 — 앞 스텝 0.002 · 끝 스텝 0.08 원자 2 누락 → R1 탈락 · 끝 힘 None (폴백 금지)",
+            not r1_check(r_c2)[0] and r_c2["n_force_blocks"] == 1 and r_c2["final_force_block_ok"] is False
             and r_c2["Fmax_comp_last_eVA"] is None and r_c2["Fmax_norm_last_eVA"] is None)
         # P0-2: 마지막 힘 블록 원자 번호 어긋남 (1..N 아님) 또는 비유한(NaN) → R2 걸림
         bad_idx_out = gb_good[:gb_good.rindex("     atom    2 type")] + "     atom    9 type" + gb_good[gb_good.rindex("     atom    2 type") + len("     atom    2 type"):]
@@ -6514,11 +6627,61 @@ def selftest_relax():
             ga_ti = gb_good.rindex(ga_ftot)
             ga_hi_rows = ga_hi[ga_off:ga_hi.rindex(ga_ftot)]
             r_ga_contrib = with_out("01_gb_relax", gb_good[:ga_ti] + "     The non-local contrib.  to forces\n" + ga_hi_rows + gb_good[ga_ti:])
-            chk("GA P0-1 음성 단일 헤더 아래 중복 원자힘행(빈줄/이중합계/무공백) 전부 R1·R2 걸림 · 명명된 성분별 기여 양성 통과",
+            r_ga_pre_orphan = with_out("01_gb_relax", gb_good.replace(
+                "     Forces acting on atoms",
+                "     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     Forces acting on atoms", 1))
+            r_gd_post_closed = with_out("01_gb_relax", gb_good.replace(
+                "     End of BFGS Geometry Optimization\n",
+                "     End of BFGS Geometry Optimization\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n", 1))
+            chk("GA P0-1 음성 단일 헤더 아래 중복 원자힘행(빈줄/이중합계/무공백)·선행/종료후 고아 힘행 전부 R1·R2 걸림 · 명명된 성분별 기여 양성 통과",
                 r_ga_hi_ctl["gates"]["R1_converged_gb"]["pass"] is True and r_ga_hi_ctl["gates"]["R2_force_gb"]["pass"] is False
+                and r_ga_dup_tot_only["states"]["01_gb_relax"]["force_block_anomalous"] is True
+                and r_ga_pre_orphan["gates"]["R1_converged_gb"]["pass"] is False and r_ga_pre_orphan["states"]["01_gb_relax"]["force_block_anomalous"] is True
+                and r_gd_post_closed["gates"]["R1_converged_gb"]["pass"] is False and r_gd_post_closed["states"]["01_gb_relax"]["force_block_anomalous"] is True
                 and all(x["gates"]["R1_converged_gb"]["pass"] is False and x["gates"]["R2_force_gb"]["pass"] is False
                         and x["dem_input"]["eligible"] is False for x in (r_ga_mid_rows, r_ga_mid_tot, r_ga_mid_nogap, r_ga_dup_tot_only))
                 and r_ga_contrib["gates"]["R1_converged_gb"]["pass"] is True and r_ga_contrib["gates"]["R2_force_gb"]["pass"] is True)
+            # ── GD R9 회귀 시험 (P0-1 Writing/BFGS 뒤 여분 힘행·노름 불일치 · P1-1 전 주기 힘 완결성·NaN·nat+1·기여도 전 누락 · P1-2 이중 BFGS) ──
+            gd_wline = "     Writing all to output data dir ./tmp_01_gb_relax/01_gb_relax.save/\n"
+            r_gd_dup_w = with_out("01_gb_relax", ga_hi[:ga_off] + ga_mid + gd_wline + ga_hi[ga_off:])
+            r_gd_notot_w = with_out("01_gb_relax", ga_hi[:ga_off] + ga_mrows + gd_wline + ga_hi[ga_off:])
+            r_gd_pref1 = with_out("01_gb_relax", ga_hi[:ga_off] + ga_mid + "     BFGS Geometry Optimization\n" + ga_hi[ga_off:])
+            r_gd_rep_prim = with_out("01_gb_relax", ga_hi[:ga_off] + ga_mrows + ga_hi[ga_hi.rindex(ga_ftot):])
+            gd_hival = ga_hi_rows.splitlines()[0].split("=")[1].strip().split()[0]
+            gd_idx_nz = next(i for i, ch_ in enumerate(gd_hival) if ch_ not in "0.")
+            gd_alt = gd_hival[:gd_idx_nz] + "0" + gd_hival[gd_idx_nz + 1:]
+            r_gd_1dig = with_out("01_gb_relax", ga_hi[:ga_off] + ga_hi[ga_off:].replace(gd_hival, gd_alt, 1))
+            gd_pbe6 = "".join("     The " + h_ + " to forces\n" + ga_hi_rows for h_ in (
+                "non-local contrib. ", "ionic contribution ", "local contribution ",
+                "core correction contribution", "Hubbard contrib.   ", "SCF correction term"))
+            r_gd_pbe6 = with_out("01_gb_relax", gb_good[:ga_ti] + gd_pbe6 + gb_good[ga_ti:])
+            chk("GD P0-1 음성 Writing/BFGS 뒤 여분 힘행·합계 및 1차 힘 노름 불일치(replace/single-digit) 전부 R1·R2 차단 · QE PBE 6종 기여도 양성 통과",
+                all(x["gates"]["R1_converged_gb"]["pass"] is False and x["gates"]["R2_force_gb"]["pass"] is False
+                    and x["states"]["01_gb_relax"]["final_force_block_ok"] is False and x["dem_input"]["eligible"] is False
+                    for x in (r_gd_dup_w, r_gd_notot_w, r_gd_pref1, r_gd_rep_prim, r_gd_1dig))
+                and r_gd_pbe6["gates"]["R1_converged_gb"]["pass"] is True and r_gd_pbe6["gates"]["R2_force_gb"]["pass"] is True)
+            gd_chunks = gb_good.split(ga_fhead)
+            def _gd_sub(k_idx, fn_ed):
+                segs = list(gd_chunks)
+                seq = segs[k_idx].splitlines(keepends=True)
+                a_ix = [i for i, t_ in enumerate(seq) if t_.lstrip().startswith("atom ")]
+                t_ix = next(i for i, t_ in enumerate(seq) if t_.startswith(ga_ftot))
+                fn_ed(seq, a_ix, t_ix)
+                segs[k_idx] = "".join(seq)
+                return ga_fhead.join(segs)
+            gd_p11_bad = []
+            for k_i in (1, 2, 3):
+                gd_p11_bad.append(with_out("01_gb_relax", _gd_sub(k_i, lambda s_, a_, t_: s_.pop(a_[-1]))))
+                gd_p11_bad.append(with_out("01_gb_relax", _gd_sub(k_i, lambda s_, a_, t_: s_.pop(t_))))
+                gd_p11_bad.append(with_out("01_gb_relax", _gd_sub(k_i, lambda s_, a_, t_: s_.__setitem__(t_, ga_ftot + " NaN\n"))))
+            gd_p11_bad.append(with_out("01_gb_relax", _gd_sub(2, lambda s_, a_, t_: s_.insert(a_[-1] + 1, s_[a_[-1]].replace(f"atom {len(els):4d}", f"atom {len(els) + 1:4d}")))))
+            gd_p11_bad.append(with_out("01_gb_relax", _gd_sub(2, lambda s_, a_, t_: (s_.__setitem__(a_[-1], "     The non-local contrib.  to forces\n" + "".join(s_[a_[0]:a_[-1] + 1]))))))
+            r_gd_xbf = with_out("01_gb_relax", gb_good.replace("     End of BFGS Geometry Optimization",
+                                                               "     bfgs failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization"))
+            chk("GD P1-1/P1-2 음성 전 주기 tail/total/NaN/nat+1/기여도 전 주힘 누락 및 이중 bfgs failed 전부 R1 차단 · dem_input=no",
+                all(x["gates"]["R1_converged_gb"]["pass"] is False and x["dem_input"]["eligible"] is False for x in gd_p11_bad)
+                and r_gd_xbf["gates"]["R1_converged_gb"]["pass"] is False and r_gd_xbf["states"]["01_gb_relax"]["scf_cycles_ok"] is False
+                and r_gd_xbf["dem_input"]["eligible"] is False)
             ga_end = "End final coordinates\n"
             ga_conv_ln = "     convergence has been achieved in  14 iterations\n"
             r_ga_af_hdr = with_out("01_gb_relax", gb_good.replace(ga_end, ga_end + ga_fhead))
@@ -8389,6 +8552,124 @@ def selftest_relax5():
                 and r_beta_rd["gates"].get("rerun_provenance", {}).get("pass") is False
                 and r_beta_rd["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is False
                 and r_beta_rd["dem_input"]["eligible"] is False)
+            # ── GD R9 회귀 시험 (P1-2 실패 부모 BFGS 요약 일관성 · P1-3 자식 입력 허용 줄/좌표 엄격 대조 · P2 STOPPED rc= 빈값/공백 거부) ──
+            def _mk_gd_parent(tag_nm, transform_fn):
+                dp = _mk_ga_p02("gd_" + tag_nm, "normal", False)
+                op_p = os.path.join(dp, "01_gb_relax.out")
+                t_p = transform_fn(rd(op_p))
+                open(op_p, "w", encoding="utf-8").write(t_p)
+                _stamp_test_postcheck(dp, "01_gb_relax", rc=7)
+                return dp
+            _bf_m = "     bfgs converged in"
+            _bf_ok_tail = "     bfgs failed after   2 scf cycles and   1 bfgs steps\n     End of BFGS Geometry Optimization\n"
+            dp_gd_bfok = _mk_gd_parent("bfok", lambda s_: s_.split(_bf_m, 1)[0] + _bf_ok_tail)
+            rr_gd_bfok = os.path.join(T, "rr_gd_bfok")
+            prepare_rerun(dp_gd_bfok, "01_gb_relax", rr_gd_bfok)
+            dp_gd_dual = _mk_gd_parent("dual", lambda s_: s_.replace(_bf_m, "     bfgs failed after   3 scf cycles and   2 bfgs steps\n" + _bf_m))
+            dp_gd_dualn = _mk_gd_parent("dualn", lambda s_: s_.replace(_bf_m, "     bfgs failed after   2 scf cycles and   1 bfgs steps\n" + _bf_m))
+            def _drop_last_e(s_):
+                s_ = s_.split(_bf_m, 1)[0] + _bf_ok_tail
+                ls = s_.splitlines(keepends=True)
+                ei = [k_ for k_, l_ in enumerate(ls) if l_.startswith("!    total energy")]
+                del ls[ei[-1]]
+                return "".join(ls)
+            def _bf_gap_fn(trunc=False, stopped=False):
+                def _f(s_):
+                    s_ = s_.split(_bf_m, 1)[0] + _bf_ok_tail
+                    h_ = "     Self-consistent Calculation"
+                    s_ = s_[:s_.index(h_)] + s_[s_.rindex(h_):]
+                    if trunc:
+                        s_ = s_.split(" and   1 bfgs steps")[0]
+                    if stopped:
+                        s_ = s_.split("     End of BFGS Geometry Optimization")[0]
+                    return s_
+                return _f
+            dp_gd_bfloss = _mk_gd_parent("bfloss", _drop_last_e)
+            dp_gd_bftrunc = _mk_gd_parent("bftrunc", _bf_gap_fn(trunc=True))
+            dp_gd_bfstop = _mk_gd_parent("bfstop", _bf_gap_fn(stopped=True))
+            chk("GD P1-2 양성 bfail_ok 재시도 발급 통과 · 음성 dual/dual_numeric/bfail_loss/bfail_truncated_gap/bfail_stopped_gap 전부 거부",
+                os.path.exists(os.path.join(rr_gd_bfok, "manifest.json"))
+                and all(raises(lambda dp_=dp_: prepare_rerun(dp_, "01_gb_relax", dp_ + "_rr")) is not None
+                        for dp_ in (dp_gd_dual, dp_gd_dualn, dp_gd_bfloss, dp_gd_bftrunc, dp_gd_bfstop))
+                and all(parse_relax_out(os.path.join(dp_, "01_gb_relax.out"), len(els))["scf_counter_seq_ok"] is False
+                        for dp_ in (dp_gd_dual, dp_gd_dualn, dp_gd_bfloss, dp_gd_bftrunc, dp_gd_bfstop))
+                and all(raises(lambda dp_=dp_: verified_carry(rd(os.path.join(dp_, "01_gb_relax.out")), rd(os.path.join(dp_, "01_gb_relax.in")))) is not None
+                        for dp_ in (dp_gd_bftrunc, dp_gd_bfstop)))
+            # GD P1-2 read_relax 독립 재검사: 기존 발급 자식의 부모 출력이 bfail_loss 로 변조돼도 차단
+            rr_gd_bfl_rd = os.path.join(T, "rr_gd_bfl_rd")
+            shutil.copytree(rr_gd_bfok, rr_gd_bfl_rd)
+            _seal_r0_5(rr_gd_bfl_rd, 3, "16.94")
+            open(os.path.join(rr_gd_bfl_rd, R0_GATE_FILE), "w").write("NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=시험\n")
+            open(os.path.join(rr_gd_bfl_rd, "done.txt"), "w").write("RC=0 WALL_S=10\n")
+            put(rr_gd_bfl_rd, "01_gb_relax_r1", _fake_relax_out(els, [(e0 - 0.0017, 0.02, 0.0), (Egf, 0.01, 0.0)], final_pos=pF, mid_pos=pF,
+                                                                stress=False, cell=cg, init_pos=pB, input_name="01_gb_relax_r1.in"))
+            put(rr_gd_bfl_rd, "02_open_relax", op_ok(input_name="02_open_relax.in"))
+            r_gd_bfok_rd = read_relax(rr_gd_bfl_rd)
+            _bfok_raw = rd(os.path.join(dp_gd_bfok, "01_gb_relax.out"))
+            _bfok_ls = _bfok_raw.splitlines(keepends=True)
+            _bfok_ei = [k_ for k_, l_ in enumerate(_bfok_ls) if l_.startswith("!    total energy")]
+            del _bfok_ls[_bfok_ei[-1]]
+            open(os.path.join(dp_gd_bfok, "01_gb_relax.out"), "w", encoding="utf-8").write("".join(_bfok_ls))
+            _stamp_test_postcheck(dp_gd_bfok, "01_gb_relax", rc=7)
+            m_bfl = json.load(open(os.path.join(rr_gd_bfl_rd, "manifest.json"), encoding="utf-8"))
+            h_bfl = _sha_file(os.path.join(dp_gd_bfok, "01_gb_relax.out"))
+            m_bfl["states"][0]["rerun_of"]["out_sha256"] = h_bfl
+            m_bfl["states"][0]["first_scf_from"]["out_sha256"] = h_bfl
+            jdump(os.path.join(rr_gd_bfl_rd, "manifest.json"), m_bfl)
+            reseal(rr_gd_bfl_rd, "manifest.json")
+            r_gd_bfl_rd = read_relax(rr_gd_bfl_rd)
+            chk("GD P1-2 양성 bfail_ok read_relax 통과 · 음성 bfail_loss 부모 read_relax 독립 차단",
+                r_gd_bfok_rd["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is True
+                and r_gd_bfl_rd["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is False
+                and r_gd_bfl_rd["dem_input"]["eligible"] is False)
+            # GD P1-3: 자식 입력 같은 줄 추가 키워드(beta/prefix/outdir) · 고정 원자(0 0 0) 차단 + 선택적 ! 주석 허용
+            def _gd_child_case(nm, old_s, new_s):
+                dr = os.path.join(T, "rr_gd_" + nm)
+                shutil.copytree(rr_z, dr)
+                ip_c = os.path.join(dr, "01_gb_relax_r1.in")
+                tx_c = rd(ip_c)
+                assert tx_c.count(old_s) == 1
+                open(ip_c, "w", encoding="utf-8").write(tx_c.replace(old_s, new_s, 1))
+                reseal(dr, "01_gb_relax_r1.in")
+                st_err = raises(lambda: prepare_stress(dr, os.path.join(T, "sx_gd_" + nm)))
+                rd_res = read_relax(dr)
+                return st_err, rd_res
+            _c0_ln = rd(os.path.join(rr_z, "01_gb_relax_r1.in")).split("ATOMIC_POSITIONS angstrom\n", 1)[1].splitlines()[0]
+            gd_c_bad = [
+                _gd_child_case("brep", "    mixing_beta  = 0.1\n", "    mixing_beta  = 0.1, mixing_beta = 0.2\n"),
+                _gd_child_case("both", "    mixing_beta  = 0.1\n", "    mixing_beta  = 0.1, diagonalization = 'cg'\n"),
+                _gd_child_case("pext", "    prefix      = '01_gb_relax_r1'\n", "    prefix      = '01_gb_relax_r1', restart_mode = 'restart'\n"),
+                _gd_child_case("oext", "    outdir      = './tmp_01_gb_relax_r1'\n", "    outdir      = './tmp_01_gb_relax_r1', pseudo_dir = './x/'\n"),
+                _gd_child_case("fixa", _c0_ln + "\n", _c0_ln + "  0 0 0\n"),
+            ]
+            st_cmt, rd_cmt = _gd_child_case("bcmt", "    mixing_beta  = 0.1\n", "    mixing_beta  = 0.1 ! harmless\n")
+            chk("GD P1-3 음성 같은 줄 추가 키워드(beta/prefix/outdir)·고정원자(0 0 0) 전부 prepare_stress·read_relax 차단 · 선택적 ! 주석 양성 통과",
+                all(se is not None and rr_["gates"].get("rerun_provenance", {}).get("pass") is False
+                    and rr_["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is False and rr_["dem_input"]["eligible"] is False
+                    for se, rr_ in gd_c_bad)
+                and st_cmt is None and rd_cmt["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is True)
+            # GD P2: STOPPED.txt 빈 rc= 및 공백 rc= 0 차단 · 구형 rc= 없음 양성 유지
+            dg_st2_e = _mk_ga_p02("stop_gd_p2_e", "normal", False)
+            open(os.path.join(dg_st2_e, "STOPPED.txt"), "w").write("STOP 01_gb_relax rc=\n")
+            msg_st_emp = raises(lambda: prepare_rerun(dg_st2_e, "01_gb_relax", os.path.join(T, "rr_gd_stemp")))
+            dg_st2_s = _mk_ga_p02("stop_gd_p2_s", "normal", False)
+            open(os.path.join(dg_st2_s, "STOPPED.txt"), "w").write("STOP 01_gb_relax rc= 0\n")
+            msg_st_spc = raises(lambda: prepare_rerun(dg_st2_s, "01_gb_relax", os.path.join(T, "rr_gd_stspc")))
+            dg_st2_n = _mk_ga_p02("stop_gd_p2_n", "normal", False)
+            open(os.path.join(dg_st2_n, "STOPPED.txt"), "w").write("STOP 01_gb_relax\n")
+            rr_gd_stno = os.path.join(T, "rr_gd_stno")
+            prepare_rerun(dg_st2_n, "01_gb_relax", rr_gd_stno)
+            open(os.path.join(dz_clean, "STOPPED.txt"), "w").write("STOP 01_gb_relax rc=\n")
+            r_st_emp_rd = read_relax(rr_z)
+            open(os.path.join(dz_clean, "STOPPED.txt"), "w").write("STOP 01_gb_relax rc= 0\n")
+            r_st_spc_rd = read_relax(rr_z)
+            open(os.path.join(dz_clean, "STOPPED.txt"), "w").write("STOP 01_gb_relax rc=4\n")
+            chk("GD P2 음성 STOPPED.txt 빈 rc=·공백 rc= 0 prepare_rerun·read_relax 양쪽 차단 · 구형 rc 없음 양성 통과",
+                msg_st_emp is not None and msg_st_spc is not None and os.path.exists(os.path.join(rr_gd_stno, "manifest.json"))
+                and r_st_emp_rd["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is False
+                and r_st_emp_rd["gates"].get("rerun_provenance", {}).get("pass") is False
+                and r_st_spc_rd["gates"]["first_scf_from_01_gb_relax_r1"]["pass"] is False
+                and r_st_spc_rd["gates"].get("rerun_provenance", {}).get("pass") is False)
         finally:
             sys.argv = argv0
     finally:
