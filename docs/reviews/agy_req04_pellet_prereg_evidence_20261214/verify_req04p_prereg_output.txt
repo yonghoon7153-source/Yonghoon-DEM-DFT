@@ -1,0 +1,137 @@
+REQ04P-PREREG-1214 INDEPENDENT AUDIT (NO SIMULATION · PURE ARITHMETIC & CODE/CARD CHECK)
+
+[S1] INPUT FINGERPRINTS (REPO-RELATIVE)
+  docs/reviews/rebuttal_req04_pellet_prereg_request_20261214.md: bytes=3648 lines=34 sha256=e3ee159475f506e223a199ddee2da3141ad3b921cef637f6c0f5c5d4c5fa1780
+  docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md: bytes=21943 lines=204 sha256=3c7548d4a94bbcf6869d03fc27ed3f5825d8ed3250afebbc1d0991fdae47fc2f
+  docs/reviews/w_ad_req04_definition_20261208.md: bytes=3917 lines=29 sha256=a353f3de49847da6be139b68c707d1e42a00c7d8772f15f6703117587e41e2d4
+  docs/reviews/w_ad_req04_area_ratio_method_20261208.md: bytes=16836 lines=162 sha256=265a941528b98637c71923b3eb1cd0971534e44677d2a5660808c521e1ab9790
+  scripts/req04_area_ratio.py: bytes=25144 lines=520 sha256=3f387c7c232c028e293e268a5625e234a19991a368213d47a613d7accff9d07c
+  scripts/req03_trackb_bpm_mapping.py: bytes=14355 lines=348 sha256=7769c6e93a41352df4f0b0b19663469293a18e7ef01500032e9597232602eff8
+  scripts/req03_trackb_pellet_runner.py: bytes=109931 lines=2216 sha256=e28abed0f3db94354dd0bd57ee64b8032a8c6a43c3ca2f3ea3bad3e0f5c7a2f4
+  docs/reviews/agy_req03_trackB_r1_recheck_evidence_20261207/lammps_098ffdefa525_bpm_excerpt.json: bytes=22072 lines=484 sha256=609f72231d97960ad5f57cf13f1fd8d8fd6fa4284d1fa71fdc001791622cea30
+
+[S2] P1-01 AUDIT: LAMMPS 098ffdefa525 store/local, svector, PBC engpot explosion, G_out damping
+  source_commit_sha = 098ffdefa525
+  store/local supported fields (9) = ['id1', 'id2', 'time', 'x', 'y', 'z', 'x/ref', 'y/ref', 'z/ref']
+  store/local supports engpot=False, dist/force/B=False
+  average_frame_forces uses fabs(Fr_elastic_mag)/Fcr = True
+  single() svector assignments count = 13 (outputs ri_norm, ri[0..2], force1on2[0..2]; no B/Fs/Tb/Tt)
+  runner PBC guard lines: e_status=pbc_corrupt @ L1435, upstream_single_pbc_bug @ L1937
+  runner damping ledger lines: damped_meaning @ L1485, build_aux_specs(zeta=0) @ L1549
+  PBC zero-strain counterexample (Lx=10.0 um, r0=0.866025 um, a=0.25 um, W=0.28):
+    true step-0 engpot = 0.0 fJ; W*A_b = 54.977871 fJ
+    unwrapped |rf| = 9.133975 um, gamma = pi -> single() ebond = 2.252915e+09 fJ (4.098e+07 x W*A_b)
+
+[S3] P1-02 AUDIT: S4 k_SC SIGN/SINGULARITY, D1 10 MPa COMPRESSION BREAK, D2 SPRINGBACK CONTRADICTION
+  S4 counterexample (P_op=3.0 MPa, nu_eff=0.045, K0=0.0471, sxx=-0.1414 MPa, A_GB=0.322 um2, m=1.6399):
+    vertical compressed bond (Fn=-1.0 uN, tf=-3.000 MPa): k_SC=+1.0352, sigma*_f=+49.55 MPa [FALSE POSITIVE]
+    transverse tensile bond  (Fn=+0.1 uN, tf=-0.1414 MPa): k_SC=-2.1969, sigma*_f=-23.35 MPa [NEGATIVE STRENGTH]
+  S4 counterexample (P_op=3.0 MPa, nu_eff=0.250, K0=0.3333, sxx=-1.0000 MPa, A_GB=0.322 um2, m=1.6399):
+    vertical compressed bond (Fn=-1.0 uN, tf=-3.000 MPa): k_SC=+1.0352, sigma*_f=+49.55 MPa [FALSE POSITIVE]
+    transverse tensile bond  (Fn=+0.1 uN, tf=-1.0000 MPa): k_SC=-0.3106, sigma*_f=-165.17 MPa [NEGATIVE STRENGTH]
+  S4 mean axial face load at P_op=3.0 MPa (A_GB=0.322 um2): F_face = 0.9660 uN
+    D1 W=0.28 a=0.25 um: Ab=0.19635 um2, m=  1.64, T=134.21 MPa, F_rc=26.352 uN -> B(F_face)=0.0367, B(3*F_face)=0.1100
+    D1 W=0.28 a=0.06 um: Ab=0.01131 um2, m= 28.47, T=273.95 MPa, F_rc= 3.098 uN -> B(F_face)=0.3118, B(3*F_face)=0.9353
+    D1 W=0.28 a=0.05 um: Ab=0.00785 um2, m= 41.00, T=300.10 MPa, F_rc= 2.357 uN -> B(F_face)=0.4098, B(3*F_face)=1.2295
+    D1 W=0.28 a=0.02 um: Ab=0.00126 um2, m=256.24, T=474.50 MPa, F_rc= 0.596 uN -> B(F_face)=1.6201, B(3*F_face)=4.8602
+  D2 springback check: overlay/pair no enforces special_lj[1]==0 (True) and pair_granular skips factor_lj==0 (True) -> both pair zero and MDR+overlay/pair no zero S1 contact force on 100%-bonded pairs
+
+[S4] P1-03 AUDIT: F0/MDR UNCLOSED LOCKS, RADIUS GROWTH MASS INFLATION, MONODISPERSE AREA SCRIPT
+  check[F0-1 pair/model unknown] = True
+  check[F0-3 overlap limit deferred] = True
+  check[S1 hold duration deferred] = True
+  check[MDR Y given as range] = True
+  check[MDR other params unknown] = True
+  check[MDR a_c output unknown] = True
+  check[G-O fallback target porosities unspecified] = True
+  scripts/req04_area_ratio.py: R_DEFAULT=0.5 @ L41, Voronoi(P2) @ L166, z-range monodisperse check @ L493, polydisperse_laguerre_impl=False
+  MDR R_i growth + 5.0% at fixed rho=1.64 -> bpm/sphere mass +15.76%, T_b + 7.59%
+  MDR R_i growth +10.0% at fixed rho=1.64 -> bpm/sphere mass +33.10%, T_b +15.37%
+  MDR R_i growth +15.0% at fixed rho=1.64 -> bpm/sphere mass +52.09%, T_b +23.32%
+
+[S5] P1-04 AUDIT: PRE-CFS AREA DENOMINATOR, 48 MPa ARITHMETIC, 10 MPa A_b/A_c BIAS
+  Pre-CFS 1-bond counterexample (F=1000.0 uN, A_proj=100.0 um2, sigma_nom=10.0 MPa): F/A_bond(1 bond, a=0.25, |nz|=1) = 5092.96 MPa (509.3x nominal)
+  48 MPa arithmetic: T(W=0.11, a=0.25)=84.1194 MPa; x0.56=47.11, x0.575=48.37, x0.58=48.79 MPa
+  W=0.11 vs W=0.28 scaling: sqrt(0.11/0.28)=0.626783, rho_ratio=sqrt(0.28/0.11)=1.595448
+  E1/E3 Love-Weber (P= 10.0 MPa, Z= 6.0, phi=0.65): F=  5.37 uN, a_c=0.0534 um, A_b(0.25)/A_c=21.94x, delta_e= 3.98 nm
+  E1/E3 Love-Weber (P= 10.0 MPa, Z= 7.0, phi=0.70): F=  4.27 uN, a_c=0.0476 um, A_b(0.25)/A_c=27.56x, delta_e= 3.55 nm
+  E1/E3 Love-Weber (P=100.0 MPa, Z= 8.0, phi=0.78): F= 33.56 uN, a_c=0.1334 um, A_b(0.25)/A_c= 3.51x, delta_e= 9.96 nm
+  E1/E3 Love-Weber (P=400.0 MPa, Z=10.0, phi=0.88): F= 95.20 uN, a_c=0.2247 um, A_b(0.25)/A_c= 1.24x, delta_e=16.77 nm
+  E1 range check a_c=0.05 um -> A_b(0.25)/A_c = 25.00x
+  E1 range check a_c=0.06 um -> A_b(0.25)/A_c = 17.36x
+  E1 range check a_c=0.07 um -> A_b(0.25)/A_c = 12.76x
+
+[S6] P1-05 AUDIT: MISSING NUMERIC LOCKS, LATERAL-QC 8.33 GPa CLIFF, H_free vs H_bed SHIFT
+  check[sig_floor numeric value missing] = True
+  check[eps_cap numeric value missing] = True
+  check[gauge height H_eff/H_free unspecified] = True
+  check[N given as range 2000-3000] = True
+  check[KE threshold numeric value missing] = True
+  check[S6 max strain numeric value missing] = True
+  check[zeta_damp numeric value missing] = True
+  check[L4 says between-grip volume] = True
+  Track B REG_DEFS cliff (sig_floor=2.0 MPa, eps_cap=3e-4, min_lat_steps=3): eps_9=2.400000e-04 -> E_min=8.3333 GPa
+    E_eff=1.5000 GPa -> checked_steps=0 (N/A_CLIFF)
+    E_eff=3.0000 GPa -> checked_steps=0 (N/A_CLIFF)
+    E_eff=5.0000 GPa -> checked_steps=0 (N/A_CLIFF)
+    E_eff=8.3334 GPa -> checked_steps=3 (PASS_ELIGIBLE)
+    E_eff=12.0000 GPa -> checked_steps=5 (PASS_ELIGIBLE)
+  L4 volume mismatch at Lz=10.0 um: H_bed=10.0 vs H_free(between grips)=8.0 -> ratio=1.2500 (+25.0%)
+  L4 volume mismatch at Lz=10.4 um: H_bed=10.4 vs H_free(between grips)=8.4 -> ratio=1.2381 (+23.8%)
+  L4 volume mismatch at Lz=12.0 um: H_bed=12.0 vs H_free(between grips)=10.0 -> ratio=1.2000 (+20.0%)
+
+[S7] P2-03 & P3 AUDIT: BPM/MDR dt, PLATEN TRAVEL, INERTIAL NUMBER I, MIXED-MODE, RUNNER LINE DRIFT
+  E*=12.630774 GPa, G=8.134218 GPa, kappa=25.532407 GPa
+  ks/kr=0.783455, kr/ks=1.276398 (draft L70: 1.277; exact rounds to 1.276)
+  mixed-mode minimum (r_s=1): E_min=0.560709 W*Ab at tensile_frac x*=0.560709
+  MDR dt=0.08*sqrt(m/(kappa*R)): kappa=25.53 GPa -> 20.748 ps; B0=26.23 GPa -> 20.470 ps
+  BPM a=0.10 um: Kn= 80.41 MPa/nm, Tb=2.5903 ns, /100=25.90 ps, /200=12.95 ps, /400= 6.48 ps
+  BPM a=0.25 um: Kn= 32.16 MPa/nm, Tb=1.6383 ns, /100=16.38 ps, /200= 8.19 ps, /400= 4.10 ps
+  BPM a=0.30 um: Kn= 26.80 MPa/nm, Tb=1.4955 ns, /100=14.96 ps, /200= 7.48 ps, /400= 3.74 ps
+  BPM a=0.40 um: Kn= 20.10 MPa/nm, Tb=1.2952 ns, /100=12.95 ps, /200= 6.48 ps, /400= 3.24 ps
+  BPM a=0.45 um: Kn= 17.87 MPa/nm, Tb=1.2211 ns, /100=12.21 ps, /200= 6.11 ps, /400= 3.05 ps
+  cross_check vs req03_trackb_bpm_mapping.map_bpm_bond (a=0.25, W=0.11/0.28/0.56): max_rel_err = 2.209e-16
+  S1 inertial number (v=1 m/s, H=12 um, P=  0.1 MPa): I = 1.06719e-02
+  S1 inertial number (v=1 m/s, H=12 um, P=  1.0 MPa): I = 3.37474e-03
+  S1 inertial number (v=1 m/s, H=12 um, P= 10.0 MPa): I = 1.06719e-03
+  S1 inertial number (v=1 m/s, H=12 um, P=100.0 MPa): I = 3.37474e-04
+  S1 inertial number (v=1 m/s, H=12 um, P=400.0 MPa): I = 1.68737e-04
+  S1 travel needed (H0=12 um): phi 0.55->0.90 = 4.667 um; phi 0.50->0.92 = 5.478 um
+    3e5 steps @ draft_15ps (15.000 ps), v=1 m/s -> travel = 4.500 um
+    3e5 steps @ a025_div100 (16.383 ps), v=1 m/s -> travel = 4.915 um
+    3e5 steps @ a025_div200 ( 8.191 ps), v=1 m/s -> travel = 2.457 um
+    3e5 steps @ mdr_20p75ps (20.748 ps), v=1 m/s -> travel = 6.224 um
+  Runner line-number drift (draft citations vs current c97008b49 scripts/req03_trackb_pellet_runner.py):
+    L3 input-echo G_GB (draft L811) -> current L1138
+    L4 box-volume V_lmp (draft L723) -> current L1050
+    L5 bl_every=400 (draft L590) -> current L890
+    L7 ledger_res tautology (draft L842-845) -> current L1171
+    L8 TemporaryDirectory (draft L592) -> current L893
+    §3-3 bond_style (draft L632) -> current lines [493, 955]
+    §3-3 bond_coeff (draft L442-446) -> current L447
+
+[S8] CANONICAL LITDB CARD CROSS-CHECK
+  litdb_ref = origin/claude/friendly-meitner-lldvar
+  slug[xie2024_gb_surfaces_electronic_mechanical_solid_electrolytes] exists = True
+  slug[zunker2025_dem_large_deformation_compaction] exists = True
+  slug[var2026_sulfide_se_mechanical_properties_local_indentation_pellet] exists = True
+  slug[perera2024_fracture_toughening_solid_electrolytes_thesis] exists = True
+  slug[clemmer2024_bpm_elastic_grain_compaction_beyond_jamming] exists = True
+  slug[miss2026_insitu_conductivity_porosity_pressure_compaction] exists = True
+  slug[faka2026_particle_size_consolidation_strain_lpscl] exists = True
+  slug[song2025_porous_argyrodite_modulus_fracture_toughness] exists = True
+  card_fact[zunker2025_overlap_cap_0p95] = True
+  card_fact[zunker2025_psi_b_0p125_tuned] = True
+  card_fact[zunker2025_RD_0p8_axial_underpredict] = True
+  card_fact[zunker2025_A22_exponent_diff_4x] = True
+  card_fact[zunker2025_3pass_triplet_overhead] = True
+  card_fact[var2026_RD_0p68_0p73_0p78] = True
+  card_fact[var2026_H_545_665_Ip12] = True
+  card_fact[miss2026_10MPa_0p30_400MPa_0p04_1p62pct] = True
+  card_fact[faka2026_300MPa_26p3_12p9] = True
+  card_fact[song2025_13pm2_360MPa_60C_2h] = True
+  card_fact[perera2024_cold_H_571] = True
+  card_fact[clemmer2024_phi_sphere_gt_1] = True
+  var2026 100 MPa: 0.68*1.87/1.64=0.7754 vs draft=0.775 (diff=+0.0004)
+  var2026 220 MPa: 0.73*1.87/1.64=0.8324 vs draft=0.832 (diff=+0.0004)
+  var2026 400 MPa: 0.78*1.87/1.64=0.8894 vs draft=0.889 (diff=+0.0004)
