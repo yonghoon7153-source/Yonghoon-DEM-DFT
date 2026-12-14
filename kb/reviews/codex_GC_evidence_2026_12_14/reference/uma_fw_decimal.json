@@ -1,0 +1,122 @@
+{
+  "synthetic_only": true,
+  "forward_UMA": 11,
+  "DFT_forward_control": false,
+  "cases": {
+    "canonical": {
+      "rc": 0,
+      "g0": true,
+      "g1": "close",
+      "why": null,
+      "original_e4_and_dgap_digests": true,
+      "values": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    },
+    "ordinary_float_subtraction": {
+      "rc": 0,
+      "g0": true,
+      "g1": "incomplete",
+      "why": "CuI Δgap 저장 Δgap (0.09999999999999998) ≠ 원 E4 십진 차이 (0.1) — 경계/정밀도 불일치 보류",
+      "original_e4_and_dgap_digests": true,
+      "values": [
+        0.09999999999999998,
+        0.09999999999999998,
+        0.09999999999999998
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    },
+    "one_ulp_lower_CuI_only": {
+      "rc": 0,
+      "g0": true,
+      "g1": "incomplete",
+      "why": "CuI Δgap 저장 Δgap (0.09999999999999999) ≠ 원 E4 십진 차이 (0.1) — 경계/정밀도 불일치 보류",
+      "original_e4_and_dgap_digests": true,
+      "values": [
+        0.09999999999999999,
+        0.1,
+        0.1
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    },
+    "one_ulp_lower_all": {
+      "rc": 0,
+      "g0": true,
+      "g1": "incomplete",
+      "why": "CuI Δgap 저장 Δgap (0.09999999999999999) ≠ 원 E4 십진 차이 (0.1) — 경계/정밀도 불일치 보류",
+      "original_e4_and_dgap_digests": true,
+      "values": [
+        0.09999999999999999,
+        0.09999999999999999,
+        0.09999999999999999
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    },
+    "gross_change": {
+      "rc": 0,
+      "g0": true,
+      "g1": "incomplete",
+      "why": "CuI Δgap 저장 Δgap (0.0999) ≠ 원 E4 십진 차이 (0.1) — 경계/정밀도 불일치 보류",
+      "original_e4_and_dgap_digests": true,
+      "values": [
+        0.0999,
+        0.09999999999999999,
+        0.09999999999999999
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    },
+    "shared_reference_ulp_before_producer": {
+      "rc": 0,
+      "g0": true,
+      "g1": "incomplete",
+      "why": "CuI Δgap 저장 Δgap (0.0999999999999999) ≠ 원 E4 십진 차이 (0.1) — 경계/정밀도 불일치 보류",
+      "original_e4_and_dgap_digests": false,
+      "values": [
+        0.0999999999999999,
+        0.0999999999999999,
+        0.0999999999999999
+      ],
+      "original_doped_and_undoped_e4_gap": true
+    }
+  },
+  "complement": {
+    "below": {
+      "x8": 0.01301,
+      "x4": 0.113,
+      "g0": true,
+      "G0_sign_tested": false,
+      "exact_difference": "-0.09999",
+      "stored_difference": -0.09999,
+      "g1_without_4b": "incomplete",
+      "sites_used": null,
+      "why": "Zr 8c/4b 에너지 근접 (|ΔE|=0.09999 < 0.10 eV/cell) 이나 자리 ['4b'] E4 누락"
+    },
+    "at": {
+      "x8": 0.013,
+      "x4": 0.113,
+      "g0": true,
+      "G0_sign_tested": true,
+      "exact_difference": "-0.100",
+      "stored_difference": -0.1,
+      "g1_without_4b": "close",
+      "sites_used": [
+        "8c"
+      ],
+      "why": null
+    },
+    "meV_conversion": {
+      "x8": 0.013000000000000001,
+      "x4": 0.113,
+      "g0": true,
+      "G0_sign_tested": false,
+      "exact_difference": "-0.099999999999999999",
+      "stored_difference": -0.1,
+      "g1_without_4b": "incomplete",
+      "sites_used": null,
+      "why": "Zr 8c/4b 에너지 근접 (|ΔE|=0.099999999999999999 < 0.10 eV/cell) 이나 자리 ['4b'] E4 누락"
+    }
+  }
+}

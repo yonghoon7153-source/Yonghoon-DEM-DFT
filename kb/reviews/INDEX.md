@@ -210,9 +210,9 @@ evidenceScope: multi-source-primary
 | FZ | 2026-12-14 | `codex_FZ_prompt_li2s_cathode_doping_r8_2026_12_14.md` | `codex_FZ_reply_li2s_cathode_doping_r8_2026_12_14.md` · 대조표 `claude_FZ_reconcile_li2s_cathode_doping_r8_2026_12_14.md` | 회신 수령 2026-12-14 (30칸 초안 GO · 봉인/0단계 NO-GO · FW 6묶음 전부 차단 · P0 2 · P1 1 · codex_FZ_reply_li2s_cathode_doping_r8_2026_12_14.md · 처분표 claude_FZ_reconcile_li2s_cathode_doping_r8_2026_12_14.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | GA | 2026-12-14 | `codex_GA_prompt_dem03_gb_stage2_tools_r8_2026_12_14.md` | `codex_GA_reply_dem03_gb_stage2_tools_r8_2026_12_14.md` · 대조표 `claude_GA_reconcile_dem03_gb_stage2_tools_r8_2026_12_14.md` | 회신 수령 2026-12-14 (010/111·110/승계 NO-GO · Q2 OK · 402147 유지 · P0 2 · P1 2 · codex_GA_reply_dem03_gb_stage2_tools_r8_2026_12_14.md · 처분표 claude_GA_reconcile_dem03_gb_stage2_tools_r8_2026_12_14.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
 | GB | 2026-12-14 | `codex_GB_prompt_dem03_gb_theta_v1_r8_2026_12_14.md` | `codex_GB_reply_dem03_gb_theta_v1_r8_2026_12_14.md` · 대조표 `claude_GB_reconcile_dem03_gb_theta_v1_r8_2026_12_14.md` | 회신 수령 2026-12-14 (V1 단독 NO-GO · FY P1·P2 전부 해제 · 러너 Q2 OK · relax_uma_d3.py P0 2건만 · codex_GB_reply_dem03_gb_theta_v1_r8_2026_12_14.md · 처분표 claude_GB_reconcile_dem03_gb_theta_v1_r8_2026_12_14.md ⚑ agy 정리) | 회신 본문의 `요청:` 역링크 |
-| GC | 2026-12-14 | `codex_GC_prompt_li2s_cathode_doping_r9_2026_12_14.md` | — | 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — 봉인·0단계 진입 범위 · 코드 기준 18b9808a2 · 회신 오면 codex_GC_reply_li2s_cathode_doping_r9_2026_12_14.md 로 원문 보존) | — |
-| GD | 2026-12-14 | `codex_GD_prompt_dem03_gb_stage2_tools_r9_2026_12_14.md` | — | 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — 코드 기준 18b9808a2 · 회신 오면 codex_GD_reply_dem03_gb_stage2_tools_r9_2026_12_14.md 로 원문 보존) | — |
-| GE | 2026-12-14 | `codex_GE_prompt_dem03_gb_theta_v1_r9_2026_12_14.md` | — | 발송 준비 끝 2026-12-14 (Codex 병렬 재승인 — V1 단독 relax_uma_d3.py 1파일 한정 · gb_theta_uma/러너 무변경 · 코드 기준 18b9808a2 · 회신 오면 codex_GE_reply_dem03_gb_theta_v1_r9_2026_12_14.md 로 원문 보존) | — |
+| GC | 2026-12-14 | `codex_GC_prompt_li2s_cathode_doping_r9_2026_12_14.md` | `codex_GC_reply_li2s_cathode_doping_r9_2026_12_14.md` · 대조표 `claude_GC_reconcile_li2s_cathode_doping_r9_2026_12_14.md` | 회신 수령 완료 2026-12-14 (30칸 채움·공식 봉인 GO · 0단계 NO-GO: P0 1 + P1 1 · codex_GC_reply_li2s_cathode_doping_r9_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
+| GD | 2026-12-14 | `codex_GD_prompt_dem03_gb_stage2_tools_r9_2026_12_14.md` | `codex_GD_reply_dem03_gb_stage2_tools_r9_2026_12_14.md` · 대조표 `claude_GD_reconcile_dem03_gb_stage2_tools_r9_2026_12_14.md` | 회신 수령 완료 2026-12-14 (010/111-110/승계 NO-GO · Q2 전부 유지 · P0 1 + P1 3 + P2 1 · codex_GD_reply_dem03_gb_stage2_tools_r9_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
+| GE | 2026-12-14 | `codex_GE_prompt_dem03_gb_theta_v1_r9_2026_12_14.md` | `codex_GE_reply_dem03_gb_theta_v1_r9_2026_12_14.md` · 대조표 `claude_GE_reconcile_dem03_gb_theta_v1_r9_2026_12_14.md` | 회신 수령 완료 2026-12-14 (V1 단독 NO-GO · GB 14/14 & Q2 무변경 3파일 통과 · relax_uma_d3 P0 2건 · codex_GE_reply_dem03_gb_theta_v1_r9_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -270,3 +270,6 @@ evidenceScope: multi-source-primary
 - `codex_FZ_prompt_li2s_cathode_doping_r8_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GA_prompt_dem03_gb_stage2_tools_r8_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GB_prompt_dem03_gb_theta_v1_r8_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `codex_GC_prompt_li2s_cathode_doping_r9_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `codex_GD_prompt_dem03_gb_stage2_tools_r9_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `codex_GE_prompt_dem03_gb_theta_v1_r9_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)

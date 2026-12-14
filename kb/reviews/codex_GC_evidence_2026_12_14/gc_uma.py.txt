@@ -1,0 +1,50 @@
+"""Replay original FW/FZ bodies with the fixture's eleven forward rows on host.uma.
+Usage python -B gc_uma.py SOURCE OUT_JSON {fz_cli|fw_physical|fw_decimal}.
+No production code or acceptance threshold is replaced.
+"""
+from pathlib import Path
+import sys
+mode=sys.argv.pop()
+here=Path(__file__).resolve().parent
+base=(here/'fz_physical.py').read_text(encoding='utf8')
+exec(compile(base.split('\nfor scale in [1.01,1.05]:')[0],'fz_setup','exec'))
+raw_v=v
+dec=s.decisions_from_manifest(m)
+assert not s.gate_g0(raw_v,dec,manifest=m)['pass']
+assert s.gate_g0(good,dec,manifest=m)['pass'] and len(forward)==11
+original_prod=prod
+original_judge=judge
+original_paired=paired
+def prod(r,cellscale=1.,cbm='1.5000',vv=good,shuffle=False):
+    # The undoped E4 reference remains DFT even though the force set is forward.
+    return original_prod(r,cellscale,cbm,raw_v if r=='undoped' else vv,shuffle)
+host=prod('undoped');cu=prod('E4_CuI');z8=prod('E4_Zr8c')
+def judge(tag,rec,host=host,vv=good,extra=None,cu=cu,z8=z8):
+    return original_judge(tag,rec,host,vv,extra,cu,z8)
+def paired(role,scale):
+    # Generate just the test role at factor * a_DFT, keep the remaining rows fixed.
+    global v
+    before=v
+    try:
+        v=raw_v
+        donor=original_paired(role,scale)
+    finally:
+        v=before
+    w=copy.deepcopy(good)
+    f(w,role).update(f(donor,role))
+    return w
+source=(here/(mode+'.py')).read_text('utf8')
+report={'synthetic_only':True,'forward_UMA':11,'DFT_forward_control':False,'cases':{}}
+v=good
+if mode=='fz_cli':
+    runbody=source[source.index('dec=s.decisions_from_manifest(m)'):]
+    # Remaining multi-case code applies its own scale and hash updates to the DFT baseline.
+    runbody=runbody.replace('def cli(tag,w):','v=raw_v\npaired=original_paired\ndef cli(tag,w):')
+elif mode=='fw_physical':
+    start=source.index("regular=prod('E4_Zr4b'")
+    runbody=source[start:source.index('def paired(')]+source[source.index('def case('):]
+elif mode=='fw_decimal':
+    runbody='import math\n'+source[source.index("h=prod('undoped'"):]
+else:
+    raise ValueError(mode)
+exec(compile(runbody,'original_'+mode,'exec'))

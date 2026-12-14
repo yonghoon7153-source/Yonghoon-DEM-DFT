@@ -1,0 +1,51 @@
+"""Check package integrity and the key GC observations. Does not run simulations."""
+from pathlib import Path
+import json, hashlib,sys
+if not __debug__:raise SystemExit('Do not disable assertions')
+root=Path(__file__).resolve().parent
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+for line in (root/'SHA256SUMS').read_text(encoding='utf8').splitlines():
+    s,k=line.split('  ',1)
+    assert sha(root/k)==s,k
+pins=json.loads((root/'pins.json').read_bytes())
+for k,v in pins['archived_probes'].items():assert sha(root/k)==v,k
+for k,v in pins['sha256'].items():assert sha(root/'offline'/k)==v,k
+assert sha(root/'offline'/pins['prompt'])==pins['prompt_sha256']
+def read(d,n):return json.loads((d/(n+'.json')).read_bytes())
+def checks(d):
+    get=lambda n:read(d,n)
+    base=get('checks')
+    assert len(base)==37 and sum(t['rc']==0 for t in base.values())==32
+    assert all(x['rc']==0 or x['expected_old_assertion'] for x in base.values())
+    assert all(get('replay_fe')['checks'].values()) and not get('fk_qe_probe')['mismatches']
+    assert get('fk_qe_probe')['rejected_as_expected']==17
+    for k,x in get('fz_mp')['cases'].items():
+        v=0 if k in ('normal','valid_no_S') else 2
+        assert x['fill']==x['seal_mock_pp']==x['check_official_mock_pp']==v,k
+    eq=[x['pass'] for k,x in get('fz_orbit').items() if k.startswith('equivalent_notations_')]
+    assert len(eq)==6 and all(eq)
+    u=get('uma_fz_cli')['cases']
+    assert u['E3_at']['g0'] and u['base']['g1']=='pass'
+    for name in ('E3_as_recorded','E3_rounded','E3_large_mismatch','forward_1.01','forward_1.05'):
+        assert u[name]['g0'] is False
+    c=get('gc_cells')['cases']
+    assert c['baseline']['g1']=='pass'
+    for r in ('CuI_cstar','undoped'):
+        assert all(c[r+'_DFT_'+f]['g0'] is False for f in ('both','cell','a'))
+        assert c[r+'_DFT_none']['g1']=='pass' and c[r+'_noncubic_none']['g1']=='pass'
+    a=get('gc_periodic')
+    assert a['max_fractional_residue']<1e-13
+    i,j=[a['cases'][k] for k in ('shift','shift_image')]
+    assert i['cell_sha256']==j['cell_sha256'] and i['g0'] is False and j['g1']=='pass'
+    h=get('gc_hops')
+    assert len(h['direct'])==28 and not h['direct_mismatches'] and len(h['wire_mismatches'])==6
+    v=h['readout']['lower_json_raw']
+    assert v['expected_exact_json'] is False and v['g1']=='pass'
+    f=get('gc_formula')
+    assert f['cases']['selected_no_theoretical']['verified'] and f['simulated_dump_error']['after_bytes']==0
+    if (d/'mutations.json').is_file():
+        m=get('mutations')
+        assert len(m)==15 and all(x['classification']=='expected_fail' for x in m)
+    print('Verified recorded observations (including reproduced defects):',d.name)
+checks(root/'reference')
+if len(sys.argv)>1:checks(Path(sys.argv[1]).resolve())

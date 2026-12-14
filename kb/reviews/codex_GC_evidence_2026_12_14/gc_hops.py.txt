@@ -1,0 +1,141 @@
+"""Offline GC G0(6) probes. Run python -B gc_hops.py source gc_hops.local.json.
+Keep FZ/FW/FT fixture helpers adjacent. Temporary files are synthetic only.
+"""
+import contextlib
+import io
+import json
+import math
+import sys
+import tempfile
+from copy import deepcopy
+from decimal import Decimal
+from pathlib import Path
+from unittest.mock import patch
+
+
+def setup(name, stop):
+    p = Path(__file__).with_name(name)
+    code = p.read_text(encoding='utf8')
+    assert stop in code
+    ns = {'__file__': str(p)}
+    with contextlib.redirect_stdout(io.StringIO()):
+        exec(compile(code.split(stop)[0], p.name, 'exec'), ns)
+    return ns
+
+
+fw = setup('fw_hop.py', "check('multi_control',b)")
+s, dec, cell = [fw[k] for k in ('s', 'dec', 'cell')]
+out = {'synthetic_only': True, 'direct': {}, 'readout': {}}
+
+
+def direct(name, w, expected, **tags):
+    g = s.gate_g0(w, dec)
+    j = g['criteria']['6']
+    assert all(a['passed'] is True for k, a in g['criteria'].items() if k != '6')
+    out['direct'][name] = dict(expected6=expected, actual6=j['passed'],
+                               g0=g['pass'], why=j.get('why'), **tags)
+
+
+for kind, base, metal in [('Zr4b', fw['b'], 'Zr'), ('Zr8c', fw['v'], 'Zr'), ('CuI', fw['v'], 'CuI')]:
+    g = s.gate_g0(base, dec)
+    assert g['pass']
+    h = g['criteria']['6']['hops'][metal]
+    orb = s._inspect_g0_endpoint(base, 'NEB_'+metal+'_initial', cell)['orb']
+    f = orb['fam']
+    pairs = sorted({(int(f.pLi[i][h['from']]), int(f.pLi[i][h['to']]))
+                    for i in f.config_stabilizer(orb['x'], orb['v'])})
+    (a, b), (c, d) = pairs[:2]
+    assert (b, a) not in pairs
+    tmpl = deepcopy(base)
+    e = tmpl['E3_escape'][metal]
+    if 'uma_escape_hops' not in e:
+        assert h['n_escape_hops'] == 1
+        e['uma_escape_hops'] = [{k: h[k] for k in ('from','to','initial_geometry_hash','final_geometry_hash')}]
+        e['uma_escape_hops'][0]['uma'] = deepcopy(e['uma'])
+    for where in ('summary', 'row'):
+        for label, inner, wanted in [
+            ('same', {'hop_id': f'{a} → {b}', 'from_site': c, 'to_site': d}, True),
+            ('reverse', {'hop_id': f'{b}->{a}', 'from_site': c, 'to_site': d}, None),
+            ('partial', {'hop_id': f'{c},{d}', 'from_site': a}, None)
+        ]:
+            w = deepcopy(tmpl)
+            z = w['E3_escape'][metal]
+            dst = z if where == 'summary' else z['uma_escape_hops'][0]
+            dst.update({'from': a, 'to': b, 'hop_id': {'from': c, 'to': d, 'hop_id': inner}})
+            direct(f'{kind}_{where}_{label}', w, wanted, pairs=pairs[:2], inner=inner)
+
+multi = fw['b']
+for tag, raw, summary, dft, wanted in [
+    ('upper_eq', .5, .5, .4, True),
+    ('upper_raw_ulp', math.nextafter(.5, math.inf), .5, .4, None),
+    ('upper_summary_ulp', .5, math.nextafter(.5, math.inf), .4, None),
+    ('upper_both_over', .5000000004, .5000000004, .4, False),
+    ('lower_summary_ulp', .5, math.nextafter(.5, -math.inf), .6, None),
+    ('same_side_inside', .5000000004, .5, .6, True),
+    ('same_side_outside', .4999999996, .4999999998, .6, False),
+    ('same_side_excess_drift', .500000002, .5, .6, None),
+]:
+    w = deepcopy(multi)
+    z = w['E3_escape']['Zr']
+    z['uma_escape_hops'][0]['uma'] = s.ok(raw, 'eV')
+    z['uma_escape_hops'].reverse()
+    z.update(uma=s.ok(summary, 'eV'), dft=s.ok(dft, 'eV'))
+    direct(tag, w, wanted, raw=raw, summary=summary, dft=dft, chosen_index=len(z['uma_escape_hops'])-1)
+
+for tag, value, wanted in [('other_lower_ulp', math.nextafter(.5, -math.inf), None),
+                           ('other_tied', .5, True)]:
+    w = deepcopy(multi)
+    w['E3_escape']['Zr']['uma_escape_hops'][1]['uma'] = s.ok(value, 'eV')
+    direct(tag, w, wanted, other=value)
+
+# All CLI cases use the exact UMA-forward control and unchanged synthetic G1 data.
+fz = setup('fz_physical.py', '\nfor scale in [1.01,1.05]:')
+good, m, prod, host = [fz[k] for k in ('good', 'm', 'prod', 'host')]
+control = s.gate_g0(good, s.decisions_from_manifest(m), manifest=m)
+h = control['criteria']['6']['hops']['Zr']
+assert control['pass'] and h['n_escape_hops'] == 1
+q = {k:s.dgap_record(prod(role, vv=good), host) for k, role in [
+    ('dgap_cui','E4_CuI'), ('dgap_zr_8c','E4_Zr8c'), ('dgap_zr_4b','E4_Zr4b')]}
+with tempfile.TemporaryDirectory() as td:
+    p, data, result = [Path(td)/x for x in ('manifest', 'in', 'out')]
+    s._dump(m, p)
+    w = deepcopy(good)
+    z = w['E3_escape']['Zr']
+    row = {k:h[k] for k in ('from','to','initial_geometry_hash','final_geometry_hash')}
+    row['uma'] = dict(s.ok(.5, 'eV'), value='RAW_TOKEN')
+    z.update(uma_escape_hops=[row], uma=dict(s.ok(.5, 'eV'), value='SUMMARY_TOKEN'),
+             dft=dict(s.ok(.6, 'eV'), value='DFT_TOKEN'))
+    s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=w,g1=q),data)
+    template = data.read_text('utf8')
+    argv = ['li2s_screen.py','readout','--manifest',str(p),'--results',str(data),'--out',str(result)]
+    for label, raw, summary, dft in [
+        ('at', '0.5', '0.5', '0.6'),
+        ('lower_float_ulp', '0.49999999999999994', '0.5', '0.6'),
+        ('lower_json_raw', '0.49999999999999999', '0.5', '0.6'),
+        ('lower_json_both', '0.49999999999999999', '0.49999999999999999', '0.6'),
+        ('upper_json_raw', '0.50000000000000001', '0.5', '0.4'),
+        ('lower_json_summary', '0.5', '0.49999999999999999', '0.6'),
+        ('lower_json_dft', '0.5', '0.5', '0.60000000000000001'),
+        ('g17', '0.29999999999999999', '0.3', '0.40000000000000002')
+    ]:
+        wire = template.replace('"RAW_TOKEN"',raw).replace('"SUMMARY_TOKEN"',summary).replace('"DFT_TOKEN"',dft)
+        data.write_text(wire, encoding='utf8')
+        def trio(inp):
+            r = inp['g0']['E3_escape']['Zr']
+            return [r['uma_escape_hops'][0]['uma']['value'], r['uma']['value'], r['dft']['value']]
+        exact = trio(json.loads(wire, parse_float=Decimal))
+        assert exact == list(map(Decimal, (raw, summary, dft)))
+        errors = [abs(v - exact[2]) for v in exact[:2]]
+        expected = all(t <= Decimal('0.10') for t in errors)
+        with patch.object(sys, 'argv', argv), contextlib.redirect_stdout(io.StringIO()):
+            rc = s.main()
+        assert rc == 0
+        r = s._load(result)
+        assert all(a['passed'] is True for k, a in r['G0']['criteria'].items() if k != '6')
+        out['readout'][label] = dict(json_tokens=[raw, summary, dft], loaded=trio(s._load(data)),
+            raw_summary_abs_errors=list(map(str,errors)), expected_exact_json=expected, rc=rc,
+            c6=r['G0']['criteria']['6']['passed'],g0=r['G0']['pass'],g1=r['G1']['state'])
+out['direct_mismatches'] = [k for k,v in out['direct'].items() if v['expected6'] is not v['actual6'] or v['g0'] != bool(v['expected6'])]
+out['wire_mismatches'] = [k for k,v in out['readout'].items() if v['expected_exact_json'] != v['g0']]
+Path(sys.argv[2]).write_text(json.dumps(out,ensure_ascii=False,indent=2,default=int)+'\n',encoding='utf8')
+print('direct',len(out['direct']),out['direct_mismatches'],'readout',len(out['readout']),out['wire_mismatches'])

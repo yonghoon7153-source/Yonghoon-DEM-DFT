@@ -1,0 +1,67 @@
+"""python -B ge_state.py SOURCE OUT_JSON. Offline synthetic V1 CLI only.
+Use the exact FV two-array controls with one auxiliary eval buffer.
+The buffer is placed directly under an extra-state key, inside an extra-state
+mapping, or exported as a live top-level buffer after loading the mapping.
+All runs share the source payload bytes and use the same generated controls.
+"""
+from pathlib import Path
+
+base = Path(__file__).resolve().parent
+fy = base / "fy_live.py"
+ns = {"__file__": str(fy)}
+exec(compile(fy.read_text("utf8").split("src += '''",1)[0], 'offline-fy', 'exec'), ns)
+u = ns['update']
+u("    seen = []", """    family = name.rsplit('_',1)[0]
+    aux = 'norm._extra_state' if family.startswith('nested') else '_extra_state'
+    def saved_state(a,b,live):
+        state = {primary:a}
+        if family in ('root_dict','nested_dict','nested_runtime'):
+            if live and family=='nested_runtime':
+                state[other]=b
+            else:
+                state[aux]={'version':1,'running_mean':b}
+        elif family in ('root_tensor','nested_tensor'):
+            state[aux]=b
+        elif family == 'unrecognized':
+            state['arbitrary']={'running_mean':b}
+        elif family == 'collision':
+            state[other]=b
+            if not live:
+                state['module.'+other]=b
+        elif family == 'wrapped':
+            state[other if live else 'module._orig_mod.'+other]=b
+        else:
+            state[other]=b
+        return state
+    seen = []""")
+u("            self.b = sd[other].copy()", """            if family in ('root_dict','nested_dict','nested_runtime'):
+                self.b = sd[aux]['running_mean'].copy()
+            elif family in ('root_tensor','nested_tensor'):
+                self.b = sd[aux].copy()
+            elif family == 'unrecognized':
+                self.b = sd['arbitrary']['running_mean'].copy()
+            elif family == 'wrapped':
+                self.b = sd['module._orig_mod.'+other].copy()
+            else:
+                self.b = sd[other].copy()""")
+u("            state = {primary: self.a, other: self.b}", """            state = saved_state(self.a,self.b,True)""")
+u("            first = {primary: a[:1], other: a[1:]}", """            first = saved_state(a[:1],a[1:],False)
+            return {'state_dict': first, 'ema_state_dict': {primary: a[:1].copy()}}""")
+code = ns['src']+"""
+    for family in ('basic','wrapped','root_tensor','nested_tensor','root_dict','nested_dict','nested_runtime','unrecognized','collision'):
+        for mode in ('none','mismatch','late'):
+            probe(family+'_'+mode, 'buffer', mode, root, csv, dft)
+for n,r in rows.items():
+    assert r['reads']==[sha(payload)]
+    if r['sealed']:
+        assert r['file_sha']==sha(payload)
+    print(n, r['rc'], r['calls'], r['sealed'], r.get('passed'), r.get('extra_live_buffer_keys'))
+for family in ('basic','wrapped','root_tensor','nested_tensor'):
+    assert rows[family+'_none']['passed'] is False
+    assert rows[family+'_mismatch']['rc']==2 and rows[family+'_mismatch']['calls']==0
+    assert not rows[family+'_late']['sealed']
+for family in ('unrecognized','collision'):
+    assert not rows[family+'_none']['sealed']
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+"""
+exec(compile(code, 'ge_state_fixture','exec'), {'__file__':str(fy)})

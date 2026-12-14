@@ -1,0 +1,20 @@
+"""GD. More controls on the original synthetic legacy 010. No outside files."""
+from pathlib import Path
+a=Path(__file__).with_name("ga_scf.py").read_text('utf8')
+snip=r'''
+    # Preserve the high-force block and its total, insert the nearest earlier
+    # contiguous block, with or without its original next line.
+    a0=high.index(head,high.index(head)+len(head))+len(head)
+    nxt=high.index("     BFGS Geometry Optimization",a0)
+    assert high[a0:nxt]==middle
+    for n in [0,1,2]:
+        extra="".join(high[nxt:].splitlines(keepends=True)[:n])
+        check('prefix_lines_'+str(n),high[:offset]+high[a0:nxt]+extra+high[offset:])
+    # Preserve normal convergence, replace only the last force block header-to-header.
+    # Include no extra force rows in controlled post-final segment checks.
+    for mark,tail in (('row_only',rows.splitlines()[0]+'\n'),('total_only',total+' 0.01\n'),('conv_only',conv)):
+        check('tail_'+mark,good.replace(end,end+'\n\n'+tail))
+'''
+m='    assert cases["low_control"]["yes_rows"] == cases["named_contribution_control"]["yes_rows"] == 1'
+assert a.count(m)==1
+exec(compile(a.replace(m,snip+m),'gd_edge','exec'))

@@ -1,0 +1,122 @@
+[
+  {
+    "tool": "screen",
+    "idx": 317,
+    "name": "FZ P0-1 MP 엄격 양의 정수 화학식 파서 (소수식 Li1.9S 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 318,
+    "name": "FZ P0-1 MP 괄호 배수 화학식 ↔ 공용 formula_counts 완전 일치 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 319,
+    "name": "FZ P0-1 _mp_can_balance_target 비정수 선택 상 즉시 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 320,
+    "name": "FZ P0-2 G0 순방향 역할 선언 cell_A ↔ 봉인 host.uma 3×3×3 셀 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 321,
+    "name": "FZ P0-2 G0 순방향 역할 선언 a_conv_A ↔ 봉인 host.uma 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 322,
+    "name": "FZ P0-2 G0 순방향 좌표 추정 격자 ↔ 봉인 host.uma 대조",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 323,
+    "name": "FZ P0-2 G0 선언 cell_A ↔ a_conv_A 내부 모순 거부",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 324,
+    "name": "FZ P0-2 CLI readout G0 봉인 host.uma 전달",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단"
+  },
+  {
+    "tool": "screen",
+    "idx": 325,
+    "name": "FZ P1 G0⑥ E3 선택행 원값 직접 판정 분기 (요약 반올림 우회 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P1/P2-2: E3 선택행 원값 십진 판정 및 경계 반올림 보류(단일·다중·CLI) + 중첩 hop_id dict 대칭 정규화 및 모순 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 326,
+    "name": "FZ P1 G0⑥ E3 선택행 원값 vs 요약 반올림 경계 판정 불일치 보류",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P1/P2-2: E3 선택행 원값 십진 판정 및 경계 반올림 보류(단일·다중·CLI) + 중첩 hop_id dict 대칭 정규화 및 모순 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 327,
+    "name": "FZ P2-1 MP 원본 selected 중복 필드 엄격 타입 일치 (bool vs int 0/1 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 328,
+    "name": "FZ P2-1 MP 원본 selected deprecated 엄격 bool 일치 (int 0 차단)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 329,
+    "name": "FZ P2-1 MP 원본 selected xyz_file 기대 파일명 일치 검증",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존"
+  },
+  {
+    "tool": "screen",
+    "idx": 330,
+    "name": "FZ P2-2 G0⑥ 중첩 hop_id dict 펼침 및 대칭 정규화",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FZ P1/P2-2: E3 선택행 원값 십진 판정 및 경계 반올림 보류(단일·다중·CLI) + 중첩 hop_id dict 대칭 정규화 및 모순 거부"
+  },
+  {
+    "tool": "screen",
+    "idx": 331,
+    "name": "FZ P3 mp-fill 검증 실패 시 기존 매니페스트 파일 보존 (검증 후 쓰기)",
+    "rc": 1,
+    "classification": "expected_fail",
+    "first": "✗ FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부"
+  }
+]

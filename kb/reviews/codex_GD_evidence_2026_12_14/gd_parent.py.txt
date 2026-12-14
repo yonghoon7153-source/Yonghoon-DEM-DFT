@@ -1,0 +1,93 @@
+"""Targeted GD failed-parent carry recheck. Usage: python -B gd_parent.py SOURCE OUT_JSON.
+Reuses the adjacent GA/FR fixture. Only synthetic relax outputs in temporary folders.
+"""
+from pathlib import Path
+body=Path(__file__).with_name('ga_retry.py').read_text(encoding='utf8')
+setup=body.split("    trial('control_low')")[0]
+assert "def trial(case," in setup
+first=r"""
+        import re
+        if mode.startswith('stop_variant_'):
+            text_stop = {'empty': 'rc=', 'no': '', 'spaced': 'rc= 0', 'rc0':'rc=0', 'rc4':'rc=4', 'rc7':'rc=7'}[mode.split('_')[-1]]
+            put(d1/'STOPPED.txt', f'STOP {tag} {text_stop}\n')
+        if mode in ('dual','dual_numeric','duplicate_success'):
+            m='     bfgs converged in'
+            other={'dual':'     bfgs failed after   3 scf cycles and   2 bfgs steps\n',
+                   'dual_numeric':'     bfgs failed after   2 scf cycles and   1 bfgs steps\n',
+                   'duplicate_success':'     bfgs converged in   3 scf cycles and   2 bfgs steps\n'}[mode]
+            assert m in text
+            text=text.replace(m,other+m)
+        if mode.startswith('bfail_'):
+            text=text.split('     bfgs converged in',1)[0]+'     bfgs failed after   2 scf cycles and   1 bfgs steps\n     End of BFGS Geometry Optimization\n'
+            if mode.endswith('_gap'):
+                text=text[:text.index(hdr)]+text[text.rindex(hdr):]
+            if mode=='bfail_loss':
+                lines=text.splitlines(keepends=True)
+                en=[k for k,ln in enumerate(lines) if ln.startswith('!    total energy')]
+                assert len(en)==2
+                del lines[en[-1]]
+                text=''.join(lines)
+            if mode=='bfail_truncated_gap':
+                text=text.split(' and   1 bfgs steps')[0]
+            if mode=='bfail_stopped_gap':
+                text=text.split('     End of BFGS Geometry Optimization')[0]
+        if mode=='bconv_loss':
+            lines=text.splitlines(keepends=True)
+            en=[k for k,ln in enumerate(lines) if ln.startswith('!    total energy')]
+            assert len(en)==2
+            del lines[en[-1]]
+            text=''.join(lines)
+"""
+m="        put(d1/(tag+'.out'),text)"
+assert setup.count(m)==1
+setup=setup.replace(m,first+'\n'+m)
+m="        try:\n            g.prepare_rerun(str(d1),tag,str(rr1))"
+setup=setup.replace(m,"        rec['energy_count'] = parsed['n_energy_lines_raw']\n"+m)
+insert=r"""
+        if mode.startswith('child_'):
+            child=rr1/(newtag+'.in')
+            cs=child.read_text('utf8')
+            old_beta='    mixing_beta  = 0.1'
+            old_prefix="    prefix      = '"+newtag+"'"
+            old_outdir="    outdir      = './tmp_"+newtag+"'"
+            coord=cs.split('ATOMIC_POSITIONS angstrom\n',1)[1].splitlines()[0]
+            a,b={
+                'child_beta_explicit':(old_beta,'    mixing_beta  = 0.2'),
+                'child_beta_repeat':(old_beta,old_beta+', mixing_beta = 0.2'),
+                'child_beta_other':(old_beta,old_beta+", diagonalization = 'cg'"),
+                'child_beta_other_newline':(old_beta,old_beta+"\n    diagonalization = 'cg'"),
+                'child_beta_comment':(old_beta,old_beta+" ! harmless"),
+                'child_prefix_extra':(old_prefix,old_prefix+", restart_mode = 'restart'"),
+                'child_outdir_extra':(old_outdir,old_outdir+", pseudo_dir = './pseudo_other/'"),
+                'child_fixatom':(coord,coord+"  0 0 0"),
+            }[mode]
+            assert cs.count(a+'\n')==1
+            put(child, cs.replace(a+'\n',b+'\n'))
+            reseal(rr1)
+"""
+m='        for t,initial,last in [(gb,eg,fg),(op,eo,fo)]:'
+assert setup.count(m)==1
+setup=setup.replace(m,insert+'\n'+m)
+line="        assert readj(rr1/'manifest.json')['states'][int(tag==op)]['first_scf_from']['tag'] == tag"
+assert setup.count(line)==1
+setup=setup.replace(line,"        rec['carried']=bool(readj(rr1/'manifest.json')['states'][int(tag==op)].get('first_scf_from'))")
+setup+=r"""
+    for tag in (gb,op):
+        for mode in ('normal','one_cycle','dual','dual_numeric','duplicate_success','bfail_ok','bfail_loss','bconv_loss',
+                     'bfail_gap','bfail_truncated_gap','bfail_stopped_gap','stop_variant_empty','stop_variant_no','stop_variant_spaced',
+                     'stop_variant_rc0','stop_variant_rc4','stop_variant_rc7','child_beta_explicit','child_beta_repeat',
+                     'child_beta_other','child_beta_other_newline','child_beta_comment','child_prefix_extra','child_outdir_extra','child_fixatom'):
+            trial(tag[:2]+'_'+mode,mode,tag=tag,high=mode.endswith('_gap'))
+    keep=('issued','yes_rows','G1','counter_ok','cycles_ok','parsed_count','energy_count','stress_prep','first_scf_from_pass',
+          'original_high_first_force','adopted_second_energy','carried')
+    report['runs']={k:{a:v for a,v in r.items() if a in keep} for k,r in cases.items() if k!='approved_010_legacy'}
+    for t in ('01_','02_'):
+        assert cases[t+'normal']['yes_rows']==1 and cases[t+'one_cycle']['yes_rows']==1
+        assert not cases[t+'stop_variant_rc0']['issued'] and not cases[t+'stop_variant_rc4']['issued']
+        assert not cases[t+'duplicate_success']['issued']
+        assert not cases[t+'child_beta_explicit']['yes_rows'] and not cases[t+'child_beta_other_newline']['yes_rows']
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
+    print('GD parent probes',len(report['runs']))
+"""
+setup+="'''\nexec(compile(setup+probes,'gd_parent_offline','exec'))\n"
+exec(compile(setup,'gd_parent_bootstrap','exec'))

@@ -1,0 +1,154 @@
+{
+  "scope": "synthetic fixture only, no production API, calculator or DFT run",
+  "shell_control": {
+    "fill": 0,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "omitted": [],
+    "extra": [],
+    "source_hash_matches": true
+  },
+  "shell_omit_in_window": {
+    "fill": 2,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "omitted": [
+      "mp-15",
+      "mp-201",
+      "mp-202",
+      "mp-203",
+      "mp-21",
+      "mp-33"
+    ],
+    "extra": [
+      "mp-1",
+      "mp-el-15",
+      "mp-el-21",
+      "mp-el-33"
+    ],
+    "source_hash_matches": false
+  },
+  "shell_omit_observed_min": {
+    "fill": 2,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "omitted": [
+      "mp-15",
+      "mp-201",
+      "mp-202",
+      "mp-203",
+      "mp-21",
+      "mp-33"
+    ],
+    "extra": [
+      "mp-1",
+      "mp-el-15",
+      "mp-el-21",
+      "mp-el-33"
+    ],
+    "source_hash_matches": false
+  },
+  "shell_add_excluded": {
+    "fill": 2,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "omitted": [
+      "mp-15",
+      "mp-201",
+      "mp-202",
+      "mp-203",
+      "mp-21",
+      "mp-33"
+    ],
+    "extra": [
+      "mp-1",
+      "mp-el-15",
+      "mp-el-21",
+      "mp-el-33"
+    ],
+    "source_hash_matches": false
+  },
+  "shell_change_selected_after_fill": {
+    "fill": 0,
+    "set": 0,
+    "check": 2,
+    "seal": 2,
+    "verified": false,
+    "omitted": [
+      "mp-202"
+    ],
+    "extra": [],
+    "source_hash_matches": true
+  },
+  "shell_outside_docs": {
+    "fill": 2,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "omitted": [
+      "mp-15",
+      "mp-201",
+      "mp-202",
+      "mp-203",
+      "mp-21",
+      "mp-33"
+    ],
+    "extra": [
+      "mp-1",
+      "mp-el-15",
+      "mp-el-21",
+      "mp-el-33"
+    ],
+    "source_hash_matches": false
+  },
+  "pp_control": {
+    "name": "zr_pbe_v1.4.uspp.F.UPF",
+    "set": 0,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "matches_builder_GBRV_name": true
+  },
+  "pp_mixed_dir": {
+    "name": "Zr.pbe-spn-kjpaw.UPF",
+    "set": 0,
+    "check": 2,
+    "seal": 2,
+    "verified": false,
+    "matches_builder_GBRV_name": false,
+    "builder": "Zr PP Zr.pbe-spn-kjpaw.UPF 가 GBRV 이름 꼴이 아니다 (pp_name_pattern=None 으로 끄면 그 사실을 meta 에 남긴다)"
+  },
+  "b0_pairs_descending": {
+    "b0_fit": 0,
+    "check": 0,
+    "seal": 0,
+    "verified": true,
+    "fractions": [
+      0.94,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.04,
+      1.06
+    ],
+    "true_fractions": [
+      0.94,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.04,
+      1.06
+    ]
+  },
+  "duplicate_key_after_seal": {
+    "check": 2,
+    "verified": false,
+    "load_raised": "ValueError"
+  }
+}

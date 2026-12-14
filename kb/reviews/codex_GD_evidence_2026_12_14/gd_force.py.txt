@@ -1,0 +1,66 @@
+"""GD force-block tests. Run python -B gd_force.py SOURCE OUT_JSON.
+Only synthetic 010 and its sealed inputs/Stage-1 reference; no job commands.
+The runner/watcher checks call the isolated shell ok_out functions on fixtures.
+"""
+from pathlib import Path
+import hashlib,sys
+anchor=Path(__file__).with_name('ga_scf.py')
+source=anchor.read_text(encoding='utf8')
+assert source.count('    check("high_with_whole_middle_block",')==1
+pre=source.split('    check("high_with_whole_middle_block",')[0]
+post=source[source.index("ns = {}"):]
+extra=r'''
+    chunks=good.split(head)
+    assert len(chunks)==4
+    def substitute(k, edit):
+        segments=list(chunks)
+        seq=segments[k].splitlines(keepends=True)
+        atom=[i for i,t in enumerate(seq) if t.lstrip().startswith("atom ")]
+        assert len(atom)==len(els)
+        summ=next(i for i,t in enumerate(seq) if t.startswith(total))
+        edit(seq, atom, summ)
+        segments[k]=''.join(seq)
+        return head.join(segments)
+    for k,tag in ((1,"first"),(2,"middle"),(3,"last")):
+        check(tag+"_tail_drop",substitute(k,lambda seq,a,t:seq.pop(a[-1])))
+        check(tag+"_internal_drop",substitute(k,lambda seq,a,t:seq.pop(a[-2])))
+        check(tag+"_total_drop",substitute(k,lambda seq,a,t:seq.pop(t)))
+        check(tag+"_total_nan",substitute(k,lambda seq,a,t:seq.__setitem__(t,total+" NaN\n")))
+    def contribution(seq,a,t):
+        for h in ("non-local contrib. ", "ionic contribution ", "local contribution ", "core correction contribution", "Hubbard contrib.   ", "SCF correction term"):
+            seq[a[-1]+1:a[-1]+1]=["     The "+h+" to forces\n"]+seq[a[0]:a[-1]+1]
+    check("qe_named_pbe",substitute(3,contribution))
+    hirows=high[offset:high.rindex(total)]
+    check("duplicate_after_primary",high[:offset]+rows+high[offset:])
+    # Last total in the original high-force case remains present.
+    # Contrast a valid end marker with a cycle-internal output-write message.
+    check("duplicate_after_two_totals",high[:offset]+middle+high[offset:])
+    checkpoint=next(x for x in good.splitlines(True) if "Writing all to output data dir" in x)
+    check("duplicate_after_output_write",high[:offset]+middle+checkpoint+high[offset:])
+    # No first total at all: try a contiguous replacement from the low-force step.
+    check("replace_primary_only",high[:offset]+rows+high[high.rindex(total):])
+    # The synthetic fixture has only a single nonzero component. One decimal digit
+    # of a single value changes, leaving the printed Total force line untouched.
+    hival=hirows.splitlines()[0].split("=")[1].strip().split()[0]
+    idx=next(i for i,c in enumerate(hival) if c not in '0.')
+    altered=hival[:idx]+"0"+hival[idx+1:]
+    single_digit=high[:offset]+high[offset:].replace(hival,altered,1)
+    assert sum(a!=b for a,b in zip(high,single_digit))==1
+    check("single_digit_primary",single_digit)
+    import math
+    for label,tf in (('single_digit_primary', single_digit),('low_control',good),('high_control',high)):
+        last=tf.split('Begin final coordinates')[0].rsplit(head,1)[1]
+        fr,tail=last.split(total,1)
+        vectors=[float(s) for row in fr.strip().splitlines() for s in row.split('=')[1].split()]
+        assert len(vectors)==3*len(els)
+        cases[label]['printed_total_matches_vectors']=(abs(math.hypot(*vectors)-float(tail.split()[0]))<=5e-7+5e-9*math.sqrt(len(vectors))+1e-12)
+    check("extra_bfgs_failed",good.replace("     End of BFGS Geometry Optimization","     bfgs failed after   3 scf cycles and   2 bfgs steps\n     End of BFGS Geometry Optimization"))
+    check("no_last_total_then_write",high[:offset]+rows+checkpoint+high[offset:])
+    for s,extra_tail in (("hdr",head),("row",hirows),("total",total+" 0.000100\n"),("conv","     convergence has been achieved in  14 iterations\n")):
+        check("after_final_"+s,good.replace(end,end+"\n\n"+extra_tail))
+    assert cases["low_control"]["yes_rows"]==1
+    assert cases["high_control"]["yes_rows"]==0
+    assert cases["qe_named_pbe"]["yes_rows"]==1
+'''
+exec(compile(pre+extra+"'''\n"+post,"gd-force-setup","exec"))
+

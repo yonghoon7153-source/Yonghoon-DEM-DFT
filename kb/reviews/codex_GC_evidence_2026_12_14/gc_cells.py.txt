@@ -1,0 +1,87 @@
+"""Synthetic G0/G1 cell controls. python -B gc_cells.py source gc_cells.local.json
+
+Use archived FZ, FW and FT helpers next to this file. No jobs or network.
+The generating cell is known by construction even when the two lattice
+fields are intentionally omitted from a force row.
+"""
+from pathlib import Path
+
+body = Path(__file__).with_name("fz_physical.py").read_text("utf8")
+exec(compile(body.split("\nfor scale in [1.01,1.05]:")[0], "fz-setup", "exec"))
+ua = m["host"]["uma"]["a_conv_A"]
+da = m["host"]["dft"]["a_conv_A"]
+cell3 = s._cell(3)
+report = dict(synthetic_only=True, uma_A=ua, dft_A=da, cases={})
+
+
+def relink(obj, old, new):
+    if isinstance(obj, dict):
+        return {k: relink(val, old, new) for k, val in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [relink(val, old, new) for val in obj]
+    return new if isinstance(obj, str) and obj == old else obj
+
+
+def trial(tag, role="undoped", scale=1., fields="both", image=False,
+          qe_role=None, qe_scale=1.):
+    w = copy.deepcopy(good)
+    row = f(w, role)
+    ref = ua if row["set"] == "forward" else da
+    stretch = np.broadcast_to(scale, (3,))
+    axes = cell3.L * (ref / 4.) * stretch
+    pos = np.asarray(row["positions_dft"]) * stretch
+    if image:
+        # Alternate, physically identical periodic images of all 4a sites.
+        pos[[i for i, (k, _) in enumerate(row["smap"]) if k == "4a"]] += axes[0]
+    for k in ("positions", "positions_dft", "positions_uma"):
+        if k in row:
+            row[k] = pos.copy()
+    for k in ("a_conv_A", "cell_A"):
+        row.pop(k, None)
+    if fields in ("a", "both"):
+        assert max(stretch) == min(stretch)
+        row["a_conv_A"] = float(ref * stretch[0])
+    if fields in ("cell", "both"):
+        row["cell_A"] = axes.tolist()
+    old = row["geometry_hash"]
+    new = hashlib.sha256(pos.tobytes() + axes.tobytes() + str(row["symbols"]).encode()).hexdigest()
+    w = relink(w, old, new)
+    estimate = s._estimate_a_conv_from_smap(pos, row["smap"], cell3, a_conv_hint=None)
+    meta = dict(role=role, direction=row["set"], generated_axis_scales=stretch.tolist(),
+                reported_fields=fields, alternate_periodic_image=image,
+                estimated_a_A=estimate, generated_volume_ratio=float(np.prod(stretch)))
+    if qe_role:
+        meta.update(qe_role=qe_role, qe_scale=qe_scale)
+
+    def record(name):
+        # E4 is independently DFT-based, including the undoped reference.
+        # A scaled QE fixture applies its own cell scale to unscaled positions.
+        if name == "undoped":
+            return prod(name, qe_scale if name == qe_role else 1., vv=v)
+        if name == qe_role:
+            return prod(name, qe_scale, vv=good)
+        return prod(name, vv=w)
+
+    return judge(tag, record("E4_Zr4b"), host=record("undoped"), vv=w,
+                 cu=record("E4_CuI"), z8=record("E4_Zr8c"), extra=meta)
+
+
+assert trial("baseline")["g1"] == "pass"
+for role in ("undoped", "CuI_cstar"):
+    for fields in ("both", "a", "cell", "none"):
+        trial(f"{role}_DFT_{fields}", role, da / ua, fields)
+    trial(f"{role}_101_none", role, 1.01, "none")
+    trial(f"{role}_101_periodic_none", role, 1.01, "none", image=True)
+    trial(f"{role}_100_periodic_none", role, 1., "none", image=True)
+    # All ideal nearest-neighbour 4a-8c distances stay exactly the same.
+    deform = [1.05, (2.-1.05**2)**.5, 1.]
+    for fields in ("cell", "none"):
+        trial(f"{role}_noncubic_{fields}", role, deform, fields)
+for role in ("NEB_Zr_final", "E4_Zr4b"):
+    trial(role + "_UMA", role, ua / da)
+    for fields in ("both", "none"):
+        trial(role + "_101_" + fields, role, 1.01, fields)
+trial("E4_Zr4b_101_omit_force_cell_and_change_QE", "E4_Zr4b", 1.01, "none",
+      qe_role="E4_Zr4b", qe_scale=1.01)
+trial("E4_undoped_QE_UMA", qe_role="undoped", qe_scale=ua / da)
+out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

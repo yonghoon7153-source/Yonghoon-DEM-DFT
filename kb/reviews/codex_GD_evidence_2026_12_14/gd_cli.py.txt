@@ -1,0 +1,29 @@
+"""Extra tests on synthetic legacy handoff including interrupted writes."""
+from pathlib import Path
+src=Path(__file__).with_name("ga_cli.py").read_text("utf8")
+pos=src.index("    writej(out,report)")
+extra=r'''
+    for suffix,target in (('report',j),('summary',c)):
+        fail_replace=g.os.replace
+        def fake(src,dst):
+            if Path(dst)==target:
+                raise OSError('mock publication failure')
+            return fail_replace(src,dst)
+        proof()
+        cli('before_'+suffix,d,sx,lp)
+        assert cases['before_'+suffix]['yes_rows']==1
+        prior=digest(lp)
+        with patch.object(g.os,'replace',side_effect=fake):
+            cli('interrupted_'+suffix,d,sx,lp)
+        q=cases['interrupted_'+suffix]
+        q.update(summary_exists=c.exists(),report_exists=j.exists(),proof_unchanged=prior==digest(lp))
+        assert q['rc']==2 and not c.exists() and not j.exists() and q['proof_unchanged']
+    one('equals_alias',['--legacy_proof='+str(lp),'--json='+str(lp),'--summary_csv='+str(c)])
+    one('missed_legacy_proof',['--legacy_proof','--json='+str(j),'--summary_csv='+str(c)])
+    one('malformed_option',['--legacy_proof='+str(lp),'--summary_csv='+str(c),'--json='+str(j),'--summary_cs'])
+    one('direct_proof_collision',base+['--json',lp,'--summary_csv',c])
+    one('equal_outputs',base+['--json='+str(c),'--summary_csv='+str(c)])
+    for n in ('equals_alias','missed_legacy_proof','malformed_option','direct_proof_collision','equal_outputs'):
+        assert cases[n]['rc']==2 and cases[n]['proof_unchanged'] and not cases[n]['yes_rows']
+'''
+exec(compile(src[:pos]+extra+src[pos:],'gd_cli','exec'))

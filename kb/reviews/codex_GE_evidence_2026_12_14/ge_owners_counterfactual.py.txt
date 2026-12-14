@@ -1,0 +1,15 @@
+"""Optional in-memory differential diagnostic. The source files stay byte-identical."""
+from pathlib import Path
+import sys, runpy, json, inspect
+path, out = map(Path, sys.argv[1:])
+sys.path.insert(0,str(path.resolve()/'tools/wad'))
+import relax_uma_d3 as U
+s = inspect.getsource(U._lookup_attr_strict)
+assert s.count('getattr(obj, attr)') == 1
+exec(s.replace('getattr(obj, attr)', '(type(obj).__getattribute__(obj, attr) if declared else getattr(obj, attr))'), U.__dict__)
+runpy.run_path(str(Path(__file__).with_name('ge_owners.py')))
+d = json.loads(out.read_bytes())
+assert all(not row['sealed'] and row['rc']==2 and not row['fallback_reads']
+           for name,row in d.items() if '_proxy_' in name)
+assert d['state_proxy_late']['calls'] == 15
+print("Counterfactual fixture only. All proxy variants refused.")

@@ -1,0 +1,129 @@
+"""Offline GC sealing checks. python -B gc_formula.py source gc_formula.local.json
+
+Extends the FW fixture setup used by fz_mp.py. No production data, network,
+DFT or UMA. All writes apart from the report occur in a temporary directory.
+"""
+from pathlib import Path
+setup = Path(__file__).with_name('fw_seal_extra.py').read_text('utf8').split("    for mode in ('consistent'", 1)[0]
+assert setup.endswith("row['sha256'])\n")
+checks = r'''
+    report['fixture'] = 'FW temporary test manifest. Synthetic fetch_shell response, generated PP files with Li/S pins patched in memory for all cases.'
+    mp = ['--shell-manifest', raw]
+    official = ['--official', *mp, '--pseudo-dir', pp]
+    report['parser'] = {}
+    for form in ('LiS', 'Li19S10', 'Li2(S)', 'Li2(S)2', 'Li2()S', 'Li.9S',
+                 'Li1.9S', 'Li0S', 'Li01S', 'Li2S!', 'Li2S ', '(LiS', 'Li-1S'):
+        strict = s._mp_strict_formula_counts(form)
+        report['parser'][form] = {'strict':strict, 'shared':de.formula_counts(form)}
+        assert (strict is not None) == (form in ('LiS','Li19S10','Li2(S)'))
+        if strict: assert strict == de.formula_counts(form)
+    def shell(form='LiS', with_s=True, eh=0., observed=False):
+        def search(chemsys, fields):
+            if chemsys in els:
+                if chemsys == 'S' and not with_s: return []
+                z = docs(chemsys, els.index(chemsys)+1)
+                z[0].nsites = 1
+                return z
+            if chemsys != 'Li-S': return []
+            z = docs(form, 203, eh)
+            z[0].nsites = 2 if form == 'LiS' else 29
+            z[0].theoretical = not observed
+            return docs('Li2S', 201) + z
+        fake = SimpleNamespace(materials=SimpleNamespace(summary=SimpleNamespace(search=search)))
+        sm, _ = de.fetch_shell(str(t), systems, fake, .1,
+                  writer=lambda obj, name: Path(name).name+'.extxyz', db_version='fixed-local')
+        assert sm['errors']=={} and sm['missing']==[]
+        sm['date'] = '2026-12-13'
+        return sm
+    def row203(record, key):
+        return next(z for z in record[key] if z['material_id']=='mp-203')
+    def prepare(sm):
+        # Build the candidate exactly as mp-fill would, even if it refuses to write it.
+        m = copy.deepcopy(test)
+        snap = m['mp_snapshot']
+        snap.update(query_date=sm['date'], db_version=sm['mp_database_version'])
+        snap['entries'] = {cs:dict(all=[d['material_id'] for d in v['docs']],
+               selected=[d['material_id'] for d in v['selected']],
+               docs=[s._mp_doc_record(d) for d in v['docs']],
+               subsystems=v['subsystems'], n_docs=v['n_docs']) for cs,v in sm['chemsys'].items()}
+        return m
+    def bind(m):
+        z = m['mp_snapshot']
+        z['manifest_shell_sha256'] = s._sha256_file(raw)
+        z['source_binding_sha256'] = s._mp_snapshot_binding_digest(
+            z['query_date'], z['db_version'], z['manifest_shell_sha256'], z['entries'])
+    def official_checks(m, r):
+        bind(m)
+        s._dump(m, mf)
+        before = mf.read_bytes()
+        miss = s.manifest_missing(m, shell_manifest=raw, pseudo_dir=pp, require_sources=True)
+        assert not any('source_binding_sha256' in a or 'SHA-256' in a for a in miss)
+        r['first_error'] = miss[0] if miss else None
+        r['stored_only_check'] = cli('manifest-check')
+        r['official_check'] = cli('manifest-check', *official)
+        r['official_seal'] = cli('manifest-seal', *official)
+        if r['official_seal'] == 0:
+            sealed = s._load(mf)
+            r['verified'] = s.verify_official_seal(sealed,raw,pp)==sealed['seal']['sha256']
+            assert r['verified']
+        else:
+            r['failed_seal_byte_identical'] = mf.read_bytes()==before
+            assert r['failed_seal_byte_identical']
+    def probe(name, sm, expected, inspect_selected=False):
+        s._dump(sm, raw)
+        s._dump(test, mf)
+        before = mf.read_bytes()
+        r = report['cases'][name] = {'fill':cli('mp-fill', *mp)}
+        if r['fill']:
+            r['failed_fill_byte_identical'] = mf.read_bytes()==before
+            assert r['failed_fill_byte_identical']
+        if inspect_selected:
+            for key in ('docs','selected'):
+                r['mp203_reselected_from_'+key] = any(d['material_id']=='mp-203' for d in
+                    de.select_shell(sm['chemsys'][sup][key],.1))
+        official_checks(s._load(mf) if r['fill']==0 else prepare(sm), r)
+        assert r['fill']==r['official_check']==r['official_seal']==expected, (name,r)
+    with patch.dict(s.PP_EXPECTED, fakepins):
+        probe('LiS_no_elemental_S', shell(with_s=False), 0)
+        probe('Li19S10_no_elemental_S', shell('Li19S10',False), 2)
+        probe('Li19S10_with_elemental_S', shell('Li19S10'), 0)
+        probe('fractional_even_with_elemental_S', shell('Li1.9S'), 2)
+        probe('fractional_unselected', shell('Li1.9S',eh=.2), 2)
+        for name, key, val in (
+            ('selected_formula', 'formula_pretty', 'Li1.9S'),
+            ('selected_theoretical_int','theoretical',0),
+            ('selected_theoretical_float','theoretical',0.),
+            ('selected_deprecated_int','deprecated',0),
+            ('selected_xyz','xyz_file','S__mp-3.extxyz'),
+            ('selected_no_theoretical','theoretical',None),
+            ('selected_no_formula','formula_pretty',None),
+            ('selected_no_xyz','xyz_file',None)):
+            sm = shell(eh=.2,observed=True)
+            sd = row203(sm['chemsys'][sup],'selected')
+            if val is None: del sd[key]
+            else: sd[key] = val
+            probe(name, sm, 0 if val is None else 2, key=='theoretical')
+        # Rebind the source digest, isolating the actual formula checks from stale hashes.
+        for where in ('stored', 'raw'):
+            sm = shell(eh=.2)
+            m = prepare(sm)
+            entries = m['mp_snapshot']['entries'] if where=='stored' else sm['chemsys']
+            for v in entries.values(): row203(v,'docs')['formula_pretty']='Li1.9S'
+            s._dump(sm,raw)
+            r = report['cases'][where+'_unselected_only'] = {}
+            official_checks(m, r)
+            assert r['official_check']==r['official_seal']==2
+            assert r['stored_only_check']==(2 if where=='stored' else 0)
+        # Isolate a write interruption after successful validation, distinct from rc=2.
+        s._dump(shell(),raw)
+        s._dump(test,mf)
+        before = mf.read_bytes()
+        with patch.object(s.json,'dump',side_effect=OSError('simulated output failure')):
+            try:
+                cli('mp-fill',*mp)
+            except OSError as exc:
+                report['simulated_dump_error'] = {'exception':str(exc),'before_bytes':len(before),
+                    'after_bytes':mf.stat().st_size,'unchanged':mf.read_bytes()==before}
+out.write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+'\n').encode())
+'''
+exec(compile(setup+checks, 'gc-formula', 'exec'))

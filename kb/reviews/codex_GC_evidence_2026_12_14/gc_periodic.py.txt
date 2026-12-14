@@ -1,0 +1,34 @@
+"""Fixed-cell equivalence test on the same synthetic CuI row in two periodic images."""
+from pathlib import Path
+src=Path(__file__).with_name('gc_cells.py').read_text('utf8')
+exec(compile(src.split('assert trial("baseline")')[0],'gc_cells_setup','exec'))
+role='CuI_cstar'
+t=f(good,role)
+A=cell3.L*(ua/4.)
+p=np.asarray(t['positions_dft']).copy()
+ids=[i for i,(k,j) in enumerate(t['smap']) if k=='4a']
+D=np.zeros_like(p)
+for i,(site,j) in enumerate(t['smap']):
+    if site=='8c': D[i]=.03 if j<cell3.n_s else -.03
+def do(name,pos):
+    w=copy.deepcopy(good)
+    row=f(w,role)
+    row['a_conv_A']=ua
+    row['cell_A']=A.tolist()
+    for key in ('positions','positions_dft','positions_uma'):
+        row[key]=pos.copy()
+    w=relink(w,row['geometry_hash'],hashlib.sha256(pos.tobytes()+A.tobytes()+str(row['symbols']).encode()).hexdigest())
+    est=s._estimate_a_conv_from_smap(pos,row['smap'],cell3)
+    crit=s.gate_g0(w,dec=s.decisions_from_manifest(m),manifest=m)['criteria']['2']
+    return judge(name,prod('E4_Zr4b',vv=w),host=prod('undoped',vv=v),vv=w,cu=prod('E4_CuI',vv=w),
+        z8=prod('E4_Zr8c',vv=w),extra={'estimated_A':est,'a_conv_A':ua,'cell_sha256':hashlib.sha256(A.tobytes()).hexdigest(),'criterion2':crit.get('passed'),'reason2':crit.get('why')})
+do('base',p)
+do('shift',p+D)
+Q=p+D
+Q[ids]+=A[0]
+q=(Q-p-D)@np.linalg.inv(A)
+report['max_fractional_residue']=float(np.max(np.abs(q-np.rint(q))))
+report['8c_shift_per_axis_A']=.03
+do('shift_image',Q)
+report['cases']['shift_image']['site_representatives']='same shift plus first lattice vector on all 4a'
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

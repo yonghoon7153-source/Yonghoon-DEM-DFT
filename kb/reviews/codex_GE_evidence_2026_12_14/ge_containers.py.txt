@@ -1,0 +1,78 @@
+"""Usage: python -B ge_containers.py SOURCE OUT_JSON. Only FJ's synthetic CPU provider.
+
+Each loader reads a state dict actually used by the calculator, with an active
+buffer and a matching smaller EMA. The same two byte arrays back each pair.
+The calculator records every hash of the active buffer used at evaluation.
+"""
+from pathlib import Path
+p = Path(__file__).with_name('fy_live.py')
+ns = {'__file__': str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0], 'fy_setup','exec'),ns)
+upd = ns['update']
+upd("            if name.startswith('dual'):",
+    """            from collections import UserDict, OrderedDict
+            style = name.rsplit('_',1)[0]
+            tiny = {primary: a[:1].copy()}
+            if style == 'plain_model':
+                return {'model':first, 'ema_state_dict':tiny}
+            if style == 'flat_bad':
+                return {'model':dict(first,notes={'version':1}), 'ema_state_dict':tiny}
+            if style == 'nested_model':
+                return {'model':{'state_dict':first}, 'ema_state_dict':tiny}
+            if style == 'nested_full':
+                return {'state_dict':{'state_dict':first}, 'ema_state_dict':tiny}
+            if style == 'object_model':
+                return SimpleNamespace(model={'state_dict':first}, ema_state_dict=tiny)
+            if style == 'mapping_model':
+                return {'model':UserDict(first), 'ema_state_dict':tiny}
+            if style == 'mapping_full':
+                return {'state_dict':UserDict(first), 'ema_state_dict':tiny}
+            if style == 'ordered':
+                first['_metadata'] = {'module': {'version':1}}
+                first['norm._extra_state'] = {'version':1}
+                return OrderedDict(state_dict=OrderedDict(first),ema_state_dict=tiny)
+            if style in ('copied','peek','peek_copied','peek_clone','peek_bad'):
+                if style=='peek_bad':
+                    first['unparseable'] = True
+                return {'state_dict':first, 'ema_state_dict':{primary:a[:1].copy(),other:a[:1].copy()}}
+            if name.startswith('dual'):""")
+upd("            sd = torch.load(path)['state_dict']",
+    """            ck = torch.load(path)
+            style=name.rsplit('_',1)[0]
+            if style in ('plain_model','flat_bad','mapping_model'):
+                sd = ck['model']
+            elif style == 'nested_model':
+                sd = ck['model']['state_dict']
+            elif style == 'nested_full':
+                sd = ck['state_dict']['state_dict']
+            elif style == 'object_model':
+                sd = ck.model['state_dict']
+            elif style == 'copied':
+                sd = ck.copy()['state_dict']
+            elif style.startswith('peek'):
+                # Check whether EMA is available, then read the regular weights.
+                assert ck.get('ema_state_dict') is not None
+                if style == 'peek':
+                    sd = ck['state_dict']
+                elif style == 'peek_copied':
+                    sd = ck.copy()['state_dict']
+                else:
+                    sd = dict(ck)['state_dict']
+            else:
+                sd = ck['state_dict']
+            assert sha(sd[other].tobytes())==sha(payload[4:])""")
+code=ns['src']+'''
+    for style in ('plain_model','flat_bad','nested_model','nested_full','object_model','mapping_model',
+                  'mapping_full','ordered','copied','peek','peek_copied','peek_clone','peek_bad'):
+        for fault in ('none','mismatch'):
+            probe(style+'_'+fault,'buffer',fault,root,csv,dft)
+for key,row in rows.items():
+    assert row['reads']==[sha(payload)]
+    print(key,row['rc'],row['calls'],row['sealed'],row.get('passed'),row.get('weight_transform'),row.get('extra_live_buffer_keys'))
+for key in ('plain_model_none','ordered_none'):
+    assert rows[key]['sealed'] and not rows[key]['mismatch_seen']
+for key in ('plain_model_mismatch','flat_bad_mismatch','ordered_mismatch','nested_full_mismatch','mapping_full_mismatch'):
+    assert not rows[key]['sealed'] and rows[key]['rc']==2 and not rows[key]['calls']
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'ge_containers','exec'),{'__file__':str(p)})

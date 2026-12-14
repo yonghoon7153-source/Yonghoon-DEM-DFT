@@ -1,0 +1,79 @@
+"""GD: exercise guard parity before step 04, synthetic §19 only. python -B gd_shell.py SOURCE OUT_JSON"""
+from pathlib import Path
+import re
+
+common = Path(__file__).with_name("ga_shell.py").read_text("utf8")
+exec(compile(common.split("data = {")[0], "ga_shell_setup", "exec"))
+
+def gd_cases(face):
+    folder = {"111":"111_0.45", "110":"110_0.47"}[face]
+    deck = src/"db/inputs/dem_req03_gb_relax_2026_12_08"/folder/"03_gb_relax.in"
+    els, pos, cell = gb._input_geom(str(deck))
+    n=len(els)
+    def fake(k):
+        t=gb._fake_relax_out(els,[(-10.-i*.1,.01,0.) for i in range(k)],cell=cell,init_pos=pos,
+                              input_name=deck.name,mid_pos=pos,final_pos=pos,stress=True,
+                              efield=[-1.e-5]*k,dipole=[-.002]*k)
+        return t.replace("     Adding external electric field","     Self-consistent Calculation\n     Adding external electric field")
+    t=fake(3)
+    starts=[m.start() for m in re.finditer(r"^     Forces acting on atoms", t,re.M)]
+    assert len(starts)==3
+    i=t.index("     atom ",starts[1])
+    j=t.index("     Total force =",i)
+    k=t.index("\n",j)+1
+    heads=t[i:j].strip("\n").splitlines(keepends=True)
+    assert len(heads)==n
+    primary=''.join(heads)+'\n\n'
+    assert t[i:j]==primary
+    contribution="     The non-local contrib.  to forces\n"+primary
+    short=''.join(heads[:-1])+'\n'
+    over=heads[-1].replace('atom %4d'%n,'atom %4d'%(n+1))+'\n\n'
+    counter="     number of scf cycles    =   2\n"
+    assert counter in t
+    return {
+        'one':fake(1),
+        'three':t,
+        'drop_mid2_counter':t.replace(counter,'',1),
+        'drop_mid2_pos':t[:k]+t[k:].replace('ATOMIC_POSITIONS (angstrom)\n','',1),
+        'contrib_ok':t[:j]+contribution+t[j:],
+        'contrib_primary_short':t[:i]+short+contribution+t[j:],
+        'primary_short':t[:i]+short+t[j:],
+        'extra_atom_nat_plus_1':t[:j-1]+over+t[j:],
+        'total_missing':t[:j]+t[k:],
+        'backup_rc7':t[:j],
+    },n
+
+texts = gd_cases
+flags=' '.join(texts("111")[0])
+s=s.replace('for flag in ok drop_one_mid_pos drop_one_counter drop_from_counter_to_scf done_rc7 failed_rc7;', 'for flag in '+flags+';')
+s=s.replace('[ "$flag" = failed_rc7 ]','[ "$flag" = backup_rc7 ]')
+s=s.replace('step resume_cpu_refused 520002 1', '''cp "$jd/done.txt" "$CUR/old.done"; cp "$jd/STOPPED.txt" "$CUR/old.stop"
+      printf '#!/bin/bash\\ncase "$*" in *03_gb_relax.out.incomplete_*) exit 1;; esac\\nexec /bin/mv "$@"\\n' > "$CUR/qbin/mv"
+      chmod +x "$CUR/qbin/mv"
+      step resume_backup_refused 520002 "$cpus"
+      cmp -s "$CUR/old.done" "$jd/done.txt" && same_done=1 || same_done=0
+      cmp -s "$CUR/old.stop" "$jd/STOPPED.txt" && same_stop=1 || same_stop=0
+      echo "GD $face $same_done $same_stop"''')
+s='\n'.join(line for line in s.splitlines() if 'exit 67' not in line)+'\n'
+assert "step resume_backup_refused" in s and "for flag in one three" in s
+rest=common[common.index("data = {"):common.index('assert data["111"] == data["110"]')]
+exec(compile(rest, 'ga_shell_execute', 'exec'))
+for row in proc.stdout.splitlines():
+    if row.startswith('GD '):
+        _,face,done,stop=row.split()
+        data[face]['resume_backup_refused'].update(previous_done_identical=done=='1',previous_stop_identical=stop=='1')
+for face,cases in data.items():
+    assert len(cases)==11
+    for k in ('one','three','contrib_ok'):
+        assert cases[k]['r1'] and cases[k]['watcher']=='green4'
+    for k in ('drop_mid2_counter','drop_mid2_pos'):
+        assert not cases[k]['r1'] and cases[k]['watcher']=='held' and cases[k]['open_calls']==0
+    assert cases['backup_rc7']['done_rc']==7
+    assert cases['resume_backup_refused']['rc']==2 and cases['resume_backup_refused']['calls']==0
+    for row in cases.values():
+        row.pop("why",None)
+        row.pop("parent_stop_why",None)
+assert data['111']==data['110']
+out.write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')
+for n,r in data['111'].items():
+    print(n,r.get('r1'),r['rc'],r['calls'],r['receipts'],r['watcher'],r['done_rc'],r.get('previous_stop_identical'))

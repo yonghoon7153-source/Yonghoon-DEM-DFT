@@ -1,0 +1,82 @@
+"""ge_owners.py SOURCE OUT_JSON. Offline V1 CPU producer + consumer.
+
+Build on exactly the archived FY fixtures. Probe declared properties
+failing before a normal __getattr__ proxy delegates to a saved object.
+Controls isolate attribute failure, slot/holder stability and live drift.
+"""
+from pathlib import Path
+p = Path(__file__).with_name('fy_live.py')
+ns = {'__file__': str(p)}
+exec(compile(p.read_text('utf8').split("src += '''", 1)[0], 'fy_setup', 'exec'), ns)
+upd = ns['update']
+upd("    seen = []", """    seen = []
+    prop_errors, fallback_reads = [], []""")
+upd('        rows[name] = row', '''        row.update(prop_errors=len(prop_errors),fallback_reads=len(fallback_reads))
+        rows[name]=row''')
+upd("            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))",
+    """            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))
+            unit.saved = {k: v.copy() for k,v in sd.items()}""")
+upd("        def calculate(self, *args, **kwargs):",
+    """        original_init = cls.__init__
+        def init(self, pu, *a, **kw):
+            original_init(self, pu, *a, **kw)
+            if name.startswith('holder_'):
+                self.predict_unit = pu
+            if name.startswith('six_'):
+                self.predict_unit = pu
+                pu.module = self.model = self.module = pu.model
+            if name.startswith('prop_'):
+                class LazyUnit:
+                    state_dict = pu.saved
+                    active = pu.model
+                    @property
+                    def model(self):
+                        prop_errors.append('model')
+                        raise AttributeError('active state unavailable')
+                class DelegatingUnit(LazyUnit):
+                    def __getattr__(self, attr):
+                        if attr == 'model':
+                            fallback_reads.append(attr)
+                            return None
+                        raise AttributeError(attr)
+                self.predictor = DelegatingUnit() if 'proxy' in name else LazyUnit()
+            if name.startswith('state_'):
+                saved = SimpleNamespace(state_dict=lambda:pu.saved)
+                class Live(Model):
+                    @property
+                    def state_dict(self):
+                        if fault=='late' and not seen:
+                            return super().state_dict
+                        prop_errors.append('state_dict')
+                        raise AttributeError('live state unavailable')
+                class DelegatingLive(Live):
+                    def __getattr__(self, attr):
+                        if attr=='state_dict':
+                            fallback_reads.append(attr)
+                        return getattr(saved, attr)
+                pu.model = (DelegatingLive if 'proxy' in name else Live)(pu.saved)
+        cls.__init__ = init
+        def calculate(self, *args, **kwargs):""")
+upd("            model = self.predictor.model",
+    """            model = self.predictor.active if name.startswith('prop_') else self.predictor.model
+            if not seen:
+                if name.startswith('holder_'):
+                    self.predict_unit = SimpleNamespace(model=model)
+                if name.startswith('alias_'):
+                    self.model = model
+                if name.startswith('owner_'):
+                    self.predictor.model = Model(self.predictor.saved)""")
+code = ns['src']+'''
+    for prefix in ('six','holder','alias','owner','prop_plain','prop_proxy','state_plain','state_proxy'):
+        for fault in ('none','mismatch','late') if prefix.startswith('state_') else ('none','mismatch'):
+            probe(prefix+'_'+fault, 'params', fault, root, csv, dft)
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+for n,r in rows.items():
+    print(n,r['rc'],r['calls'],r['prop_errors'],r['fallback_reads'],r['mismatch_seen'],r.get('sealed'),r.get('passed'))
+    assert r['reads']==[sha(payload)]
+assert rows['six_none']['sealed'] and not rows['six_none']['passed']
+assert not rows['six_mismatch']['calls'] and not rows['six_mismatch']['sealed']
+for n in ('holder_none','alias_none','owner_none','state_plain_late'):
+    assert rows[n]['calls']==15 and rows[n]['rc']==2 and not rows[n]['sealed']
+'''
+exec(compile(code, 'ge_owner_slots', 'exec'), {'__file__': str(p)})

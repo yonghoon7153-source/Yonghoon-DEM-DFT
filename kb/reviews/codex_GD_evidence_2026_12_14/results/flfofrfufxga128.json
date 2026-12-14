@@ -1,0 +1,1154 @@
+[
+  {
+    "i": 0,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 단일 부모 행 JobName/State/ExitCode 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 256/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 1,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 탐침 전용 chain.log 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 2,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: PSEUDO_SHA256 정본 필수 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 3,
+    "target": "py",
+    "name": "FL P0-1 legacy_proof: 승인 010_0.25 SHA256SUMS 핀 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 4,
+    "target": "py",
+    "name": "FL P0-2 본계산: output_geom(verified_carry) 검증 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 254/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 5,
+    "target": "py",
+    "name": "FL P0-2 본계산: R5 에 검증 끝 좌표 대신 raw final_positions 사용",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 255/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 6,
+    "target": "py",
+    "name": "FL P0-2 parse_relax_out: 중복 Begin final coordinates 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 7,
+    "target": "py",
+    "name": "FL P0-3 stress: 단일 고정 구조 SCF 검사(single_scf_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 255/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 8,
+    "target": "py",
+    "name": "FL P0-3 stress: 표시 입력명(Reading input from) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 256/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 9,
+    "target": "py",
+    "name": "FL P1-5 done.txt: 다중 줄 중복 RC 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 10,
+    "target": "py",
+    "name": "FL P1-5 영수증: 중복 키 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 11,
+    "target": "py",
+    "name": "FL P1-5 PP 지문: 정본 PSEUDO_SHA256 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 12,
+    "target": "py",
+    "name": "FL P1-6 c-scan: 초기 원자 종/좌표(init_sites_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 245/249 "
+  },
+  {
+    "i": 13,
+    "target": "py",
+    "name": "FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 14,
+    "target": "py",
+    "name": "FL P2-9 공용장부: 손상 JSON 읽기를 빈 장부로 삼키기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 15,
+    "target": "py",
+    "name": "FL P2-9 공용장부: 쓰기 실패(OSError) 무시",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 16,
+    "target": "py",
+    "name": "FO P0-1 _E: 앞 공백 허용(\\s*) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 17,
+    "target": "py",
+    "name": "FO P0-1 _pos_blocks: 앞 공백 허용(\\s*) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 18,
+    "target": "py",
+    "name": "FO P0-1 verified_carry: End final coordinates 뒤 좌표 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 19,
+    "target": "py",
+    "name": "FO P0-1 _out_header: 중복 초기 좌표표(n_init_tables == 1) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 20,
+    "target": "py",
+    "name": "FO P0-1 r1_check: 비유한 총에너지(energy_nonfinite) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 21,
+    "target": "py",
+    "name": "FO P0-2 legacy_proof: 정확한 010_0.25 이름 핀 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 22,
+    "target": "py",
+    "name": "FO P0-2 carried: 구 러너 부모 독립 검증 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 246/249 "
+  },
+  {
+    "i": 23,
+    "target": "py",
+    "name": "FO P1-1 _check_sums: 필수 파일 집합 누락 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 24,
+    "target": "py",
+    "name": "FO P1-2 stress: 부모 입계 이완 끝 구조 대조(parent_geom_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 256/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 25,
+    "target": "py",
+    "name": "FO P1-2 c-scan: 부모 c축 변형 입력 대조(parent_input_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 26,
+    "target": "py",
+    "name": "FO P1-4 강체 d08/d10: 출력 신원/셀/좌표(geom_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 27,
+    "target": "py",
+    "name": "FO P2 공용장부: 필수 키(reruns/stress) 누락 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 246/249 "
+  },
+  {
+    "i": 28,
+    "target": "py",
+    "name": "FO P2 응력: 단위열/대각합(stress_inconsistent) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 29,
+    "target": "py",
+    "name": "FO P2 R0: 단일 행/봉인 R0.txt 일치(sealed_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 256/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 30,
+    "target": "py",
+    "name": "FO P2 chain.log: 단계 순서 역전/중첩 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 31,
+    "target": "py",
+    "name": "FR P0 parse_relax_out: 마지막 이온 단계 SCF 수렴 결속 끄기 (전체 마지막 수렴으로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 32,
+    "target": "py",
+    "name": "FR P1 verified_carry: Begin..End 빈 줄 뒤 여분 행 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 33,
+    "target": "py",
+    "name": "FR P1 verified_carry: 끝 좌표와 마지막 평가 SCF 구조 동등성 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 34,
+    "target": "py",
+    "name": "FR P1 stress: 부모 입력 전체 변환(_make_stress_input) 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 35,
+    "target": "py",
+    "name": "FR P1 c-scan: 부모 입력 전체 변환(_make_cscan_input) 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 36,
+    "target": "py",
+    "name": "FR P1 read_relax: 기형 manifest states 필수 개수 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 37,
+    "target": "py",
+    "name": "FR P1 legacy_carried: carried_outputs_sha256 dict 자료형 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 38,
+    "target": "py",
+    "name": "FR P1 chain.log: 동일 단계 중복 시작(double start) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 39,
+    "target": "py",
+    "name": "FR P1 carried 영수증: 부모 STOP 승계단계 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 40,
+    "target": "py",
+    "name": "FR P1 first_scf_from: 부모 오염표지(.tainted) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 41,
+    "target": "py",
+    "name": "FR P2 _parse_probe: 단계 줄 중복 키 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 42,
+    "target": "py",
+    "name": "FR P2 _parse_probe: 요약 줄(NGPU=) 2개 이상 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 43,
+    "target": "py",
+    "name": "FU P0 parse_relax_out: 첫 SCF 힘(blk_first) 첫 주기 결속 끄기 (전체 첫 힘으로 폴백)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 44,
+    "target": "py",
+    "name": "FU P0 r1_check: BFGS SCF cycles 대응(scf_cycles_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 249/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 45,
+    "target": "py",
+    "name": "FU P1-1 read_relax: 좌표 승계 자식 first_scf_from 누락(missing_source) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 46,
+    "target": "py",
+    "name": "FU P1-1 read_relax: 재시도 폴더 rerun_provenance(rerun_of 누락) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 245/249 "
+  },
+  {
+    "i": 47,
+    "target": "py",
+    "name": "FU P1-1 read_relax: first_scf_from 부모 첫 SCF 완전성 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 48,
+    "target": "py",
+    "name": "FU P1-2 prepare_rerun: 실패 단계 .postcheck 사후검사 필수화 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 49,
+    "target": "py",
+    "name": "FU P1-2 _load_finished: pseudo_local 권한/해시 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 50,
+    "target": "py",
+    "name": "FU P1-2 read_relax: first_scf_from 실패 단계 .postcheck 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 51,
+    "target": "py",
+    "name": "FU P1-3 _verify_parent_stopped: 다중 줄 충돌 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 246/249 "
+  },
+  {
+    "i": 52,
+    "target": "py",
+    "name": "FU P1-3 _verify_parent_stopped: 알 수 없는 후속 단계(later_tags) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 53,
+    "target": "py",
+    "name": "FU P2-2 stress: 부모 gb_in_sha256 누락 허용으로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 54,
+    "target": "py",
+    "name": "FU P2-2 c-scan: 표시 입력명(Reading input from) 누락 허용으로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 55,
+    "target": "py",
+    "name": "FU P2-3 CLI: read --relax --csv 잘못된 조합 시 낡은 CSV/JSON 미삭제",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 56,
+    "target": "py",
+    "name": "FU P2-4 r0_fill: 실패 증거(STOPPED.txt) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 57,
+    "target": "py",
+    "name": "FU P2-4 r0_fill: 실패 종료(done.txt RC!=0) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 58,
+    "target": "py",
+    "name": "FU P2-4 prepare_rerun: 발급 전 부모 R0 게이트 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 59,
+    "target": "py",
+    "name": "FX P0-1 parse_relax_out: 최종좌표 뒤 힘 블록(fb_after_fin) 우선으로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 255/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 60,
+    "target": "py",
+    "name": "FX P0-1 r1_check: 고정셀 relax 최종좌표 뒤 힘 블록 거부(post_final_force) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 61,
+    "target": "py",
+    "name": "FX P0-2 parse_relax_out: 실패 부모 SCF 카운터 연속(cnums == 1..m) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 62,
+    "target": "py",
+    "name": "FX P0-2 prepare_rerun: 실패 부모 SCF 카운터 연속(scf_counter_seq_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 63,
+    "target": "py",
+    "name": "FX P0-2 read_relax: first_scf_from 부모 SCF 카운터 연속(scf_counter_seq_ok) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 64,
+    "target": "py",
+    "name": "FX P1-2 prepare_rerun: 실패 부모 STOPPED.txt/영수증 부재 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 243/249 "
+  },
+  {
+    "i": 65,
+    "target": "py",
+    "name": "FX P1-2 read_relax: first_scf_from 부모 STOPPED.txt 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 247/249 "
+  },
+  {
+    "i": 66,
+    "target": "py",
+    "name": "FX P2-1 CLI: 출력↔증명/입력 충돌 검사(_output_collision) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 255/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 67,
+    "target": "py",
+    "name": "FX P2-1 CLI: 미등록 옵션 SystemExit 시 낡은 CSV/JSON 정리 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 255/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 68,
+    "target": "py",
+    "name": "FX P2-2 read_relax: 재봉인 자식 시작 좌표↔부모 verified_carry 재대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 69,
+    "target": "py",
+    "name": "FX P2-4 _parse_scf_cycles: 단일 SCF BFGS 제목 단독을 이온 이동으로 오계수",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 70,
+    "target": "py",
+    "name": "GA P0-1 _inspect_force_blocks: 빈 줄에서 첫 묶음만 읽고 조기 break (구 R8 결함 회귀)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 256/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 71,
+    "target": "py",
+    "name": "GA P0-1 _inspect_force_blocks: 복수 Total force 줄 거부(seen_total > 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 72,
+    "target": "py",
+    "name": "GA P0-1 r1_check: 힘 블록 중복/비정상 구조(force_block_anomalous) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 73,
+    "target": "py",
+    "name": "GA P0-2 parse_relax_out: 실패 부모 BFGS 요약 SCF 수 대조(bfgs_seq_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 245/249 "
+  },
+  {
+    "i": 74,
+    "target": "py",
+    "name": "GA P0-2 parse_relax_out: 비-BFGS 다중 SCF 빈 카운터 허용(len(cycles) <= 1 끄기)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 75,
+    "target": "py",
+    "name": "GA P1-1 parse_relax_out: 다중 SCF 중간 좌표 필수화(pp_cnt == bc - 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 76,
+    "target": "py",
+    "name": "GA P1-2 _CYC_FORCE_HDR: re.M 제거(최종좌표 뒤 힘 헤더 미검출로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 77,
+    "target": "py",
+    "name": "GA P1-2 r1_check: 최종좌표 뒤 수렴문(post_final_conv_lines) 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 78,
+    "target": "py",
+    "name": "GA P2-2 _verify_parent_stopped: 명시 rc=0/불일치 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 79,
+    "target": "py",
+    "name": "GA P2-2 _check_rerun_child_input: 자식 입력 mixing_beta 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 258/258 · selftest_relax5 248/249 "
+  },
+  {
+    "i": 80,
+    "target": "py",
+    "name": "GA P2-3 CLI: allow_abbrev=False 끄기(축약 옵션 허용으로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 81,
+    "target": "py",
+    "name": "GA P2-3 CLI: 누락 인수 다음 옵션 오소비 방지(_looks_like_opt) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 82,
+    "target": "py",
+    "name": "GA P2-3 CLI: JSON 배타 임시파일(mkstemp) 대신 고정 .tmp_json 쓰기로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "파이썬 selftest",
+    "reason": "selftest 56/56 · selftest_relax 257/258 · selftest_relax5 249/249 "
+  },
+  {
+    "i": 83,
+    "target": "runner",
+    "name": "FL P1-4 러너: 비탐침 EXPECTED_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 84,
+    "target": "runner",
+    "name": "FL P1-4 러너: 비탐침 EXPECTED_PP_SUMS_SHA256 필수화 끄기 (선택으로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 85,
+    "target": "runner",
+    "name": "FL P1-4 러너: 단계 직전 입력/SHA256SUMS 재대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 86,
+    "target": "runner",
+    "name": "FL P1-5 러너: 영수증 6줄 유일 키 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 87,
+    "target": "runner",
+    "name": "FO P1-3 러너: ESPRESSO_PSEUDO=$PP_LOCAL 격리 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 121/241 "
+  },
+  {
+    "i": 88,
+    "target": "runner",
+    "name": "FO P1-3 러너: 단계 종료 뒤 pseudo_local 재검증 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 238/241 "
+  },
+  {
+    "i": 89,
+    "target": "runner",
+    "name": "FO P1-3 러너: 오염 이력(.tainted) 재개 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 90,
+    "target": "runner",
+    "name": "FR P1 러너: 게시 전 pseudo_local chmod 0500 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 85/241 "
+  },
+  {
+    "i": 91,
+    "target": "runner",
+    "name": "FR P1 러너: pp_mode_ro 8진 쓰기비트(stat) 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 92,
+    "target": "runner",
+    "name": "FR P1 러너: pseudo_local.tainted 재개 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 93,
+    "target": "runner",
+    "name": "FR P0 러너: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 201/241 "
+  },
+  {
+    "i": 94,
+    "target": "runner",
+    "name": "FU P2-1 러너: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 95,
+    "target": "runner",
+    "name": "FU P0 러너: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 96,
+    "target": "runner",
+    "name": "FU P1-2 러너: 실패 단계 사후 무결성 증명(write_step_postcheck) 기록 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 97,
+    "target": "runner",
+    "name": "FX P1-1 러너: last_scf_conv_ok 최종좌표 뒤 에너지/힘 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 233/241 "
+  },
+  {
+    "i": 98,
+    "target": "runner",
+    "name": "FX P1-1 러너: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 237/241 "
+  },
+  {
+    "i": 99,
+    "target": "runner",
+    "name": "FX P1-1 러너: last_scf_conv_ok 중복 수렴문 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 100,
+    "target": "runner",
+    "name": "FX P1-1 러너: last_scf_conv_ok 중간 카운터 불일치(cnum_bad) 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 101,
+    "target": "runner",
+    "name": "FX P2-3 러너: 재개 거부 시 이전 done.txt 보존 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 240/241 "
+  },
+  {
+    "i": 102,
+    "target": "runner",
+    "name": "GA P1-1 러너: last_scf_conv_ok 다중 SCF 중간 좌표 필수(pre_pos != ne - 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 103,
+    "target": "runner",
+    "name": "GA P1-1 러너: last_scf_conv_ok 다중 SCF 경계 카운터 필수(cnum_cnt != ne - 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 239/241 "
+  },
+  {
+    "i": 104,
+    "target": "runner",
+    "name": "GA P0-1 러너: last_scf_conv_ok 단일 헤더 중복 원자힘행/복수 합계(f_bad) 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 233/241 "
+  },
+  {
+    "i": 105,
+    "target": "runner",
+    "name": "GA P2-1 러너: 조기 재개 거부(stop) 시 기존 done/STOP 보존 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "실행기 시험",
+    "reason": "시험 236/241 "
+  },
+  {
+    "i": 106,
+    "target": "watch",
+    "name": "FL P2-8 감시: 영수증 PP_SHA256 64hex 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 107,
+    "target": "watch",
+    "name": "FL P2-8 감시: SHA256SUMS 기대 단계 집합 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 203/210 "
+  },
+  {
+    "i": 108,
+    "target": "watch",
+    "name": "FL P2-8 감시: 빈 STOPPED.txt (-e) 보류 끄기 (-s 로 후퇴)",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 207/210 "
+  },
+  {
+    "i": 109,
+    "target": "watch",
+    "name": "FL P2-8 감시: done.txt 중복 RC 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 110,
+    "target": "watch",
+    "name": "FL P2-8 감시: r0_gate.txt 자동 VERDICT=gates 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 111,
+    "target": "watch",
+    "name": "FO P2 감시: 빈 SHA256SUMS 보류 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 207/210 "
+  },
+  {
+    "i": 112,
+    "target": "watch",
+    "name": "FO P1-3 감시: 오염 표지(*.tainted) 보류 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 207/210 "
+  },
+  {
+    "i": 113,
+    "target": "watch",
+    "name": "FR P0 감시: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 193/210 "
+  },
+  {
+    "i": 114,
+    "target": "watch",
+    "name": "FR P2 감시 탐침: 실패 done RC!=0 보류 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 115,
+    "target": "watch",
+    "name": "FR P2 감시 탐침: 요약 줄(NGPU=) 중복 보류 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 116,
+    "target": "watch",
+    "name": "FR P2 감시 탐침: STEP 줄 중복 키 거부 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 117,
+    "target": "watch",
+    "name": "FR P2 감시 본계산: manifest 기대 단계 집합 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 118,
+    "target": "watch",
+    "name": "FU P2-1 감시: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 119,
+    "target": "watch",
+    "name": "FU P0 감시: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 120,
+    "target": "watch",
+    "name": "FU P2-4 감시 탐침: ITER/수치 엄격 정규식 검사 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 121,
+    "target": "watch",
+    "name": "FX P1-1 감시: last_scf_conv_ok 최종좌표 뒤 에너지/힘 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 207/210 "
+  },
+  {
+    "i": 122,
+    "target": "watch",
+    "name": "FX P1-1 감시: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 208/210 "
+  },
+  {
+    "i": 123,
+    "target": "watch",
+    "name": "FX P1-1 감시: last_scf_conv_ok 중복 수렴문 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 124,
+    "target": "watch",
+    "name": "FX P1-1 감시: last_scf_conv_ok 중간 카운터 불일치(cnum_bad) 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 125,
+    "target": "watch",
+    "name": "GA P1-1 감시: last_scf_conv_ok 다중 SCF 중간 좌표 필수(pre_pos != ne - 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 126,
+    "target": "watch",
+    "name": "GA P1-1 감시: last_scf_conv_ok 다중 SCF 경계 카운터 필수(cnum_cnt != ne - 1) 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 209/210 "
+  },
+  {
+    "i": 127,
+    "target": "watch",
+    "name": "GA P0-1 감시: last_scf_conv_ok 단일 헤더 중복 원자힘행/복수 합계(f_bad) 차단 끄기",
+    "red": true,
+    "crash": false,
+    "detector": "감시 selftest",
+    "reason": "selftest 207/210 "
+  }
+]

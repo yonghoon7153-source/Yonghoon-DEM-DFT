@@ -1,0 +1,93 @@
+{
+  "synthetic_only": true,
+  "forward_UMA": 11,
+  "DFT_forward_control": false,
+  "cases": {
+    "baseline_opposite": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "same_species_reorder": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "translation_only": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "cu_parent_real": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "cu_parent_other": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": true
+    },
+    "cu_parent_absent": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true
+    },
+    "E4_Zr4b_1.05_only_qe": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": false,
+      "changed_role": "E4_Zr4b",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "E4_Zr4b_1.05_only_qe_opposite": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": false,
+      "changed_role": "E4_Zr4b",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "E4_Zr4b_1.05_qe_and_force": {
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "changed_role": "E4_Zr4b",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "E4_Zr4b_1.05_qe_and_force_opposite": {
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "changed_role": "E4_Zr4b",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "undoped_1.05_only_qe": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": true,
+      "changed_role": "undoped",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "undoped_1.05_qe_and_force": {
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": false,
+      "changed_role": "undoped",
+      "volume_ratio_to_seal": 1.157625
+    },
+    "g0_undoped_uma_host_e4_undoped_dft_host": {
+      "g0": true,
+      "g1": "user_decision",
+      "match": true,
+      "undoped_g0_direction": "forward",
+      "uma_vs_dft_length_ratio": 0.999093619854047
+    },
+    "g0_undoped_uma_host_e4_undoped_uma_host": {
+      "g0": true,
+      "g1": "incomplete",
+      "match": true,
+      "undoped_g0_direction": "forward",
+      "uma_vs_dft_length_ratio": 0.999093619854047
+    }
+  }
+}

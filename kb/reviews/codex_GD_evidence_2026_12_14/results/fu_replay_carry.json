@@ -1,0 +1,293 @@
+{
+  "reader_sha256": "57eb97e8a18a25cff0ce12467eae5ab33d480bcb10f2b5a29ff242f40b80074b",
+  "synthetic_qe": true,
+  "windows_fixture_text_lf": false,
+  "runs": {
+    "approved_010_legacy": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "manifest_empty_states": {
+      "rc": 2,
+      "yes_rows": 0,
+      "both_artifacts_unchanged": false
+    },
+    "manifest_gb_only": {
+      "rc": 2,
+      "yes_rows": 0,
+      "both_artifacts_unchanged": false
+    },
+    "invalid_missing_manifest_control": {
+      "rc": 2,
+      "yes_rows": 0,
+      "both_artifacts_unchanged": false
+    },
+    "control_after_invalid": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "legacy_double_start": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "legacy_proof_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status"
+      ]
+    },
+    "carried_no_receipt_no_proof": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status"
+      ],
+      "carried_gb": "missing"
+    },
+    "specific_proof_control": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": [],
+      "carried_gb": "legacy_ok"
+    },
+    "specific_proof_malformed_map": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status"
+      ],
+      "carried_gb": "legacy_failed(legacy_proof carried_outputs_sha256 \ud615\uc2dd \uc624\ub958 (JSON \uac1d\uccb4 \uc544\ub2d8))"
+    },
+    "specific_proof_absent_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status"
+      ],
+      "carried_gb": "legacy_failed(\ubd80\ubaa8 \uc7a1 \ubbf8\uc644/\uc2e4\ud328(FAILED 4:0) \u2014 \uc2b9\uacc4 \ub2e8\uacc4 01_gb_relax \ubcc4\ub3c4 \uc131\uacf5 \uc99d\uba85(carried_step_success) \uc5c6\uc74c)"
+    },
+    "specific_proof_parent_stopped_on_gb": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "rerun_provenance",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "legacy_failed(\ubd80\ubaa8 STOPPED.txt \uac00 \uc2b9\uacc4 \ub2e8\uacc4 01_gb_relax \uc2e4\ud328\ub97c \uae30\ub85d)"
+    },
+    "specific_proof_parent_conflicting_done": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "rerun_provenance",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "legacy_failed(\ubd80\ubaa8 done.txt \ud615\uc2dd \uc624\ub958/\ucda9\ub3cc (done.txt \uc720\ud6a8 \uc904 \uc218 2 \u2260 1 (\uc911\ubcf5/\ube48 \uae30\ub85d)))"
+    },
+    "specific_proof_bad_parent_R0": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "legacy_failed(\ubd80\ubaa8 R0 \uba54\ubaa8\ub9ac \uac8c\uc774\ud2b8 \ubbf8\ud1b5\uacfc (RESULT=\ub118\uc74c \u2260 \ud1b5\uacfc))"
+    },
+    "receipt_control": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": [],
+      "carried_gb": "ok"
+    },
+    "receipt_parent_stopped_on_gb": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "rerun_provenance",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "\ubd80\ubaa8STOP\uc2b9\uacc4\ub2e8\uacc4(\ubd80\ubaa8 STOPPED.txt \uac00 \uc2b9\uacc4 \ub2e8\uacc4 01_gb_relax \uc2e4\ud328\ub97c \uae30\ub85d)"
+    },
+    "receipt_parent_missing_done": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "rerun_provenance",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "\ubd80\ubaa8done\uc5c6\uc74c"
+    },
+    "receipt_parent_resealed": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "\ubd80\ubaa8\uc774\ub984\ubd88\uc77c\uce58,\ubd80\ubaa8manifest\uc7ac\ubd09\uc778"
+    },
+    "receipt_parent_probe_marker": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "\ubd80\ubaa8\ud0d0\uce68\ud3f4\ub354"
+    },
+    "receipt_parent_taint_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt_failed",
+      "runner_pass": false,
+      "eligible": false,
+      "blocked_by": [
+        "runner_status",
+        "first_scf_from_02_open_relax_r1",
+        "control_job"
+      ],
+      "carried_gb": "tainted"
+    },
+    "first_scf_base": {
+      "rc": 0,
+      "yes_rows": 1,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": true,
+      "blocked_by": []
+    },
+    "first_scf_wrong_input_name": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "first_scf_from_01_gb_relax_r1",
+        "G1_force_first_scf",
+        "control_job"
+      ]
+    },
+    "first_scf_wrong_initial_atom": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "first_scf_from_01_gb_relax_r1",
+        "G1_force_first_scf",
+        "control_job"
+      ]
+    },
+    "first_scf_tainted": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "first_scf_from_01_gb_relax_r1",
+        "G1_force_first_scf",
+        "control_job"
+      ]
+    },
+    "first_scf_g1_force_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "name": "010_0.25",
+      "runner_mode": "receipt",
+      "runner_pass": true,
+      "eligible": false,
+      "blocked_by": [
+        "G1_force_first_scf"
+      ]
+    }
+  },
+  "sealed_010_sha256": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+  "prepare_refused": {
+    "wrong_input_name": true,
+    "wrong_initial_atom": true,
+    "tainted": true
+  },
+  "read_refused": {
+    "wrong_input_name": true,
+    "wrong_initial_atom": true,
+    "tainted": true
+  }
+}
