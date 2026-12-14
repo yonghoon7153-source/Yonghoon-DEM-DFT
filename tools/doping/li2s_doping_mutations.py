@@ -961,8 +961,13 @@ M_SCR = [
   "            fh.flush()\n"
   "            try:\n"
   "                os.fsync(fh.fileno())\n"
-  "            except OSError:\n"
-  "                pass\n"
+  "            except OSError as exc:\n"
+  "                if exc.errno not in (\n"
+  "                    errno.EINVAL, errno.EBADF, errno.EROFS,\n"
+  "                    getattr(errno, 'ENOTSUP', errno.EINVAL),\n"
+  "                    getattr(errno, 'EOPNOTSUPP', errno.EINVAL),\n"
+  "                ):\n"
+  "                    raise\n"
   "        os.replace(tmp_path, target)\n"
   "    except BaseException:\n"
   "        try:\n"
@@ -973,6 +978,41 @@ M_SCR = [
   "def _dump(obj, p):\n"
   "    with open(p, 'w', encoding='utf-8') as fh:\n"
   "        json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))"),
+ # GF R10 최종 GO 해제조건 (P1) + 비차단 닫기 (P2 · P3) 신규 방어선
+ ("GF P1 _dec_sub db==0 원값 무반올림 반환 (29자리+ 영 피연산자 정밀도 보존)",
+  "    if db == 0:\n        return da",
+  "    if db == 0:\n        return da - db"),
+ ("GF P1 _dec_sub da==0 copy_negate 무반올림 반환 (29자리+ 영 피연산자 정밀도 보존)",
+  "    if da == 0:\n        return db.copy_negate()",
+  "    if da == 0:\n        return da - db"),
+ ("GF P2 MP 원본 전체 chemsys 통합 xyz_file 필수 판정 (what 부재 혼합 계 누락 차단)",
+  "                raw_req_xyz = raw_from_fetch or any(\n"
+  "                    isinstance(sd_, dict) and 'xyz_file' in sd_\n"
+  "                    for v_ in raw_cs.values() if isinstance(v_, dict) and isinstance(v_.get('selected'), list)\n"
+  "                    for sd_ in v_['selected']\n"
+  "                )",
+  "                raw_req_xyz = raw_from_fetch"),
+ ("GF P2 gate_g0 봉인 manifest 제공 시 require_cell=False 우회 차단",
+  "    require_cell_eff = (\n"
+  "        True if manifest is not None else (\n"
+  "            (host_uma is not None or host_dft is not None)\n"
+  "            if require_cell is None else bool(require_cell)\n"
+  "        )\n"
+  "    )",
+  "    require_cell_eff = (\n"
+  "        (manifest is not None or host_uma is not None or host_dft is not None)\n"
+  "        if require_cell is None else bool(require_cell)\n"
+  "    )"),
+ ("GF P3 _dump fsync 실제 I/O 오류(EIO·ENOSPC) 전파 및 원본 보존",
+  "            except OSError as exc:\n"
+  "                if exc.errno not in (\n"
+  "                    errno.EINVAL, errno.EBADF, errno.EROFS,\n"
+  "                    getattr(errno, 'ENOTSUP', errno.EINVAL),\n"
+  "                    getattr(errno, 'EOPNOTSUPP', errno.EINVAL),\n"
+  "                ):\n"
+  "                    raise",
+  "            except OSError:\n"
+  "                pass"),
 ]
 
 

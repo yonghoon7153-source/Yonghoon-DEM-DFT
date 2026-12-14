@@ -42,6 +42,7 @@
 """
 import argparse
 import copy
+import errno
 import hashlib
 import itertools
 import json
@@ -334,8 +335,10 @@ def _to_dec(x):
 
 def _dec_sub(a, b):
     da, db = _to_dec(a), _to_dec(b)
-    if da == 0 or db == 0:
-        return da - db
+    if db == 0:
+        return da
+    if da == 0:
+        return db.copy_negate()
     ta, tb = da.as_tuple(), db.as_tuple()
     exp_span = abs(ta.exponent - tb.exponent)
     if exp_span > 1000:
@@ -1355,6 +1358,12 @@ def manifest_missing(m, root=ROOT, shell_manifest=None, pseudo_dir=None, *, requ
                 miss.append('MP 원본 shell 파일 chemsys 또는 매니페스트 entries 형식 오류')
             else:
                 cs_req = _get(m, 'mp_snapshot.chemsys') or []
+                raw_from_fetch = isinstance(sm_raw.get('what'), str) and 'shell-fetch' in sm_raw.get('what')
+                raw_req_xyz = raw_from_fetch or any(
+                    isinstance(sd_, dict) and 'xyz_file' in sd_
+                    for v_ in raw_cs.values() if isinstance(v_, dict) and isinstance(v_.get('selected'), list)
+                    for sd_ in v_['selected']
+                )
                 valid_raw_mp = {}
                 for c in cs_req:
                     if c not in raw_cs or c not in ent_raw or not isinstance(raw_cs[c], dict) or not isinstance(ent_raw[c], dict):
@@ -1386,11 +1395,7 @@ def manifest_missing(m, root=ROOT, shell_manifest=None, pseudo_dir=None, *, requ
                         miss.append(f'원본 shell: {r_err}')
                     else:
                         valid_raw_mp[c] = {'docs': r_docs, 'selected': r_sel_ids}
-                        c_req_xyz = (
-                            (isinstance(sm_raw.get('what'), str) and 'shell-fetch' in sm_raw.get('what'))
-                            or any(isinstance(sd_, dict) and 'xyz_file' in sd_ for sd_ in r_sel)
-                        )
-                        p_err = _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10, require_xyz=c_req_xyz)
+                        p_err = _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10, require_xyz=raw_req_xyz)
                         if p_err:
                             miss.append(p_err)
                         r_doc_map = _mp_norm_doc_map(r_docs)
@@ -3474,8 +3479,10 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None, require_ce
         if host_uma is None:
             raise ValueError('봉인 매니페스트 host.uma 격자 정보 누락')
     require_cell_eff = (
-        (manifest is not None or host_uma is not None or host_dft is not None)
-        if require_cell is None else bool(require_cell)
+        True if manifest is not None else (
+            (host_uma is not None or host_dft is not None)
+            if require_cell is None else bool(require_cell)
+        )
     )
     dft_ref = _sealed_dft_host_3x3x3(host_dft)
     uma_ref = _sealed_uma_host_3x3x3(host_uma) if host_uma is not None else None
@@ -7575,8 +7582,9 @@ def _selftest():
         next(z_ for z_ in _snap_dep0['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')['deprecated'] = 0
         _rc_fz_dep0, _m_fz_dep0, _raw_fz_dep0, _u_fz_dep0 = _fw_mp_run('fz_dep0', _snap_dep0)
         _snap_xyz = copy.deepcopy(_fw_snap)
-        for _z_x in _snap_xyz['chemsys']['Cu-I-Li-S']['selected']:
-            _z_x['xyz_file'] = f"{_z_x['formula_pretty']}__{_z_x['material_id']}.extxyz"
+        for _ent_x in _snap_xyz['chemsys'].values():
+            for _z_x in _ent_x['selected']:
+                _z_x['xyz_file'] = f"{_z_x['formula_pretty']}__{_z_x['material_id']}.extxyz"
         _rc_fz_xyz_ok, _m_fz_xyz_ok, _raw_fz_xyz_ok, _ = _fw_mp_run('fz_xyz_ok', _snap_xyz)
         _snap_xyz_bad = copy.deepcopy(_snap_xyz)
         next(z_ for z_ in _snap_xyz_bad['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')['xyz_file'] = 'S__mp-3.extxyz'
@@ -7677,7 +7685,7 @@ def _selftest():
             and gate_g0(_fz_fwd_cell_only_conflict, DEC)['pass'] is False
             and gate_g0(_fz_fwd_cell_only_noa, DEC, manifest=sealed)['pass'] is False
             and gate_g0(_fz_fwd_a_only_nocell, DEC, manifest=sealed)['pass'] is False
-            and gate_g0(_fz_fwd_a_only_nocell, DEC, manifest=sealed, require_cell=False)['pass'] is False
+            and gate_g0(_fz_fwd_a_only_nocell, DEC, host_dft=sealed['host']['dft'], host_uma=sealed['host']['uma'], require_cell=False)['pass'] is False
             and gate_g0(_fz_fwd_pos_only_nohint, DEC, manifest=sealed)['pass'] is False
             and gate_g0(_fz_fwd_dft_swap, DEC, manifest=sealed)['pass'] is False
             and _rc_fz_ro_good == 0 and _out_fz_ro_good.get('G0', {}).get('pass') is True and _out_fz_ro_good.get('G1', {}).get('state') == 'pass'
@@ -7901,6 +7909,105 @@ def _selftest():
         chk(_rc_gc_mp_ok == 0 and _gc_mp_miss_ok
             and _gc_dump_exc and _gc_after_b == _gc_before_b and _gc_left_tmps == [],
             'GC P2/P3: selected 필수 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump 중단 시 원본 보존 및 임시파일 정리')
+
+        # ── GF R10 회귀 검증 (P1 · P2 · P3) ────────────────────────────────────────────────────
+        # GF P1: _dec_sub 0 피연산자 무반올림 정밀도 보존(29+ 자리) + E3 원문 JSON CLI 대조
+        from fractions import Fraction as _Frac
+        _gf_z_exact = True
+        for _dg in (1, 17, 28, 29, 35, 67, 100):
+            for _sg in ('', '-'):
+                for _tk in ('1' + '0' * (_dg - 1), '9' * _dg, '1' + '0' * max(0, _dg - 2) + '1'):
+                    _da = Decimal(_sg + _tk + 'e-' + str(len(_tk)))
+                    for _zb in (0, Decimal('0.0'), Decimal('-0.0000')):
+                        if _Frac(_dec_sub(_da, _zb)) != _Frac(_da) - _Frac(_zb):
+                            _gf_z_exact = False
+                        if _Frac(_dec_sub(_zb, _da)) != _Frac(_zb) - _Frac(_da):
+                            _gf_z_exact = False
+        _gf_above = '0.1' + '0' * 27 + '1'
+        _gf_below = '0.0' + '9' * 28
+        _gf_e3_cases = [
+            ('gf_at_zero', '0', '0.0', '0.10', True, True),
+            ('gf_under29_zero_dft', _gf_below, _gf_below, '0', True, True),
+            ('gf_over29_zero_uma', '0.0', '0.0', _gf_above, False, False),
+            ('gf_over29_zero_dft', _gf_above, _gf_above, '0', False, False),
+            ('gf_over29_zero_row', _gf_above, '0.1', '0.0', None, False),
+            ('gf_over29_zero_sum', '0.1', _gf_above, '-0.0', None, False),
+            ('gf_over29_zero_exp', '0', '0', '1.' + '0' * 27 + '1e-1', False, False),
+        ]
+        _gf_e3_ok = True
+        for _tag_g, _rs_g, _ss_g, _ds_g, _exp_c6_g, _exp_g0_g in _gf_e3_cases:
+            _rc_g, _ro_g = _gc_e3_wire(_tag_g, _rs_g, _ss_g, _ds_g)
+            if (_rc_g != 0 or _ro_g.get('G0', {}).get('criteria', {}).get('6', {}).get('passed') is not _exp_c6_g
+                    or _ro_g.get('G0', {}).get('pass') is not _exp_g0_g):
+                _gf_e3_ok = False
+        chk(_gf_z_exact and _gf_e3_ok,
+            'GF P1: _dec_sub 0 피연산자 무반올림 정밀도 보존(29+·67·100자리) 및 E3 원문 CLI 경계 차단')
+
+        # GF P2: what 부재 혼합 계 xyz_file 누락 차단(전면 무 xyz_file 레거시 허용) + 봉인 manifest 시 require_cell=False 우회 차단
+        _gf_mixed = copy.deepcopy(_gc_snap_base)
+        _gf_mixed.pop('what', None)
+        for _sd_mx in _gf_mixed['chemsys']['Cu-I-Li-S']['selected']:
+            _sd_mx.pop('xyz_file', None)
+        _rc_gf_mixed, _m_gf_mixed, _raw_gf_mixed, _unch_gf_mixed = _fw_mp_run('gf_mixed_groups', _gf_mixed)
+        _gf_legacy = copy.deepcopy(_gc_snap_base)
+        _gf_legacy.pop('what', None)
+        for _ent_lg in _gf_legacy['chemsys'].values():
+            for _sd_lg in _ent_lg['selected']:
+                _sd_lg.pop('xyz_file', None)
+        _rc_gf_legacy, _m_gf_legacy, _raw_gf_legacy, _ = _fw_mp_run('gf_legacy_no_xyz', _gf_legacy)
+        _gf_fwd_nocell_ok_a = _gc_mut_row(_gc_base, 'CuI_cstar', stretch=(1.0, 1.0, 1.0), fields='a')
+        _gf_rev_nocell_ok_a = _gc_mut_row(_gc_base, 'NEB_Zr_final', stretch=(1.0, 1.0, 1.0), fields='a')
+        _gf_fwd_ovr = gate_g0(_gf_fwd_nocell_ok_a, DEC, manifest=sealed, require_cell=False)
+        _gf_rev_ovr = gate_g0(_gf_rev_nocell_ok_a, DEC, manifest=sealed, require_cell=False)
+        chk(_rc_gf_mixed == 2 and _unch_gf_mixed
+            and raises(lambda: seal_manifest(_m_gf_mixed, shell_manifest=_raw_gf_mixed), ReadoutRefused)
+            and _rc_gf_legacy == 0
+            and bool(verify_sealed(seal_manifest(_m_gf_legacy, shell_manifest=_raw_gf_legacy), shell_manifest=_raw_gf_legacy))
+            and _gf_fwd_ovr['pass'] is False and _gf_fwd_ovr['criteria']['2']['passed'] is None
+            and _gf_rev_ovr['pass'] is False and _gf_rev_ovr['criteria']['2']['passed'] is None,
+            'GF P2: what 부재 혼합 계 xyz_file 누락 차단(레거시 무 xyz_file 허용) + 봉인 manifest 시 require_cell=False 우회 차단')
+
+        # GF P3: _dump fsync 실제 I/O 오류(EIO·ENOSPC) 전파·원본 보존·임시파일 정리 + 비지원 파일시스템(EINVAL) 허용
+        _gf_fs_ok = True
+        _orig_fsync = os.fsync
+        for _err_code in (errno.EIO, errno.ENOSPC):
+            _gf_fp = os.path.join(_gc_atom_dir, f'fsync_{_err_code}.json')
+            _dump({'keep': 'fsync_orig', 'code': _err_code}, _gf_fp)
+            with open(_gf_fp, 'rb') as _ffh:
+                _gf_fb_before = _ffh.read()
+            _gf_raised = False
+            try:
+                def _boom_fsync(_fd, _ec=_err_code):
+                    raise OSError(_ec, 'synthetic fsync I/O fault')
+                os.fsync = _boom_fsync
+                try:
+                    _dump({'keep': 'corrupted'}, _gf_fp)
+                except OSError:
+                    _gf_raised = True
+            finally:
+                os.fsync = _orig_fsync
+            with open(_gf_fp, 'rb') as _ffh2:
+                _gf_fb_after = _ffh2.read()
+            _gf_tmps = [fn_ for fn_ in os.listdir(_gc_atom_dir) if fn_.startswith('.tmp_li2s_')]
+            if not (_gf_raised and _gf_fb_after == _gf_fb_before and _gf_tmps == []):
+                _gf_fs_ok = False
+        _gf_einval_p = os.path.join(_gc_atom_dir, 'fsync_einval.json')
+        _dump({'v': 1}, _gf_einval_p)
+        _gf_einval_ok = False
+        try:
+            def _einval_fsync(_fd):
+                raise OSError(errno.EINVAL, 'unsupported fsync')
+            os.fsync = _einval_fsync
+            try:
+                _dump({'v': 2}, _gf_einval_p)
+                _gf_einval_ok = (_load(_gf_einval_p) == {'v': 2})
+            except OSError:
+                _gf_einval_ok = False
+        finally:
+            os.fsync = _orig_fsync
+        _gf_einval_tmps = [fn_ for fn_ in os.listdir(_gc_atom_dir) if fn_.startswith('.tmp_li2s_')]
+        chk(_gf_fs_ok and _gf_einval_ok and _gf_einval_tmps == [],
+            'GF P3: _dump fsync 실제 I/O 오류(EIO·ENOSPC) 전파 및 원본 보존·임시파일 정리 + EINVAL 비지원 허용')
     print(f'selftest: {sum(ok_)}/{len(ok_)}')
     return 0 if all(ok_) else 1
 
@@ -8107,8 +8214,13 @@ def _dump(obj, p):
             fh.flush()
             try:
                 os.fsync(fh.fileno())
-            except OSError:
-                pass
+            except OSError as exc:
+                if exc.errno not in (
+                    errno.EINVAL, errno.EBADF, errno.EROFS,
+                    getattr(errno, 'ENOTSUP', errno.EINVAL),
+                    getattr(errno, 'EOPNOTSUPP', errno.EINVAL),
+                ):
+                    raise
         os.replace(tmp_path, target)
     except BaseException:
         try:
