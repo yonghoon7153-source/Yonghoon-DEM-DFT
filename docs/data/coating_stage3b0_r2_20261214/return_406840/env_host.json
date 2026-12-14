@@ -1,0 +1,15 @@
+{
+  "bundle_class": "partial_or_unverified",
+  "recomputed_verdict": "3B0_R2_HOLD",
+  "arms_found": 7,
+  "host_role": "cpu_cluster",
+  "run_mode": "slurm",
+  "python_version": "3.10.20",
+  "numpy_version": "1.26.4",
+  "nproc_count": 48,
+  "os_cpu_count": 48,
+  "mem_total_gb": 62,
+  "mem_avail_gb_at_bundle": 27,
+  "workers": 7,
+  "limit_s": 129600
+}
