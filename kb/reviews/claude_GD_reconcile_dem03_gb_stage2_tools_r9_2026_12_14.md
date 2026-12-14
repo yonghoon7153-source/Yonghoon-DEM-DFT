@@ -7,7 +7,7 @@ letter: GD
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · GA 기존 반례 전부 차단 & Q2 전부 유지 · ZIP 213/213 & 반례 5/5 일치 · P0 1 + P1 3 + P2 1 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R9 수정 완료 6463ae555 · 569/569 · 실행기 274/274 · 감시기 220/220 · 변이 150/150 RED · §19 핀 c1ad116e1e03… · 10차 GG 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -36,4 +36,4 @@ evidenceScope: multi-source-primary
 | **P2** · 재개 백업 실패 시 원본 `STOP`/`done` 보존 & `rc=` 불완전 토큰 거부 (`run_gb_relax_ibb.sbatch:578–590` · 판독기 `3239–3246`) | P2 | 재개/승계 | 백업·사전검사 완료 전 원본 `STOPPED.txt`/`done.txt` 불변 유지 + `rc=` / `rc= 0` 불완전 토큰 거부 |
 
 ## 2. 다음 절차
-- 사용자 진행 승인 시 위 5건 일괄 수정 + §19 3곳 핀 동기화 후 10차 좁은 재확인.
+- ✅ **R9 수정 완료 (6463ae555 · 통합 코드 기준 `6463ae555`)**: P0 1 + P1 3 + P2 1 전건 반영 및 §19 핀 `c1ad116e1e03…` 동기화 (`569/569` · 실행기 `274/274` · 감시기 `220/220` · 변이 `150/150` RED · `GE`+`GD` 통합 `fm_joint` 100% PASS · `gd_*` 5종 전건 교정) → 10차 좁은 재승인 프롬프트 `kb/reviews/codex_GG_prompt_dem03_gb_stage2_tools_r10_2026_12_14.md` 작성.

@@ -7,7 +7,7 @@ letter: GC
 track: li2s-cathode-doping
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · 30칸 채움·공식 봉인 GO 획득 · ZIP 93/93 & 반례 4/4 일치 · 0단계 남은 필수 2건: P0 1 + P1 1 처분 대기)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R9 수정 완료 6463ae555 · li2s_screen 154/154 · 핵심변이 178/178 RED · 10차 GF 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -35,4 +35,4 @@ evidenceScope: multi-source-primary
 | **P3** · `_dump` 원자적 쓰기 (`li2s_screen.py:7828–7830, 7996–8001`) | P3 | 비차단 | 같은 디렉터리 임시 파일(`mkstemp`)에 기록 후 `os.replace` 로 원자적 교체(중간 `OSError` 시 원본 0바이트 방지) |
 
 ## 2. 다음 절차
-- 사용자 진행 승인 시 위 4건(`tools/doping/li2s_screen.py` 단일 파일 + 변이) 일괄 수정 후 10차 좁은 재확인 (`extract_gap.py` · `dissolution_energy.py` 불변 유지).
+- ✅ **R9 수정 완료 (913e64fea · 통합 코드 기준 `6463ae555`)**: 필수 2건(`P0`, `P1`) + 비차단 `P2`/`P3` 전건 반영 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변 · `li2s_screen` 154/154 · 핵심 변이 178/178 RED · `gc_*` 4종 전건 교정) → 10차 좁은 재승인 프롬프트 `kb/reviews/codex_GF_prompt_li2s_cathode_doping_r10_2026_12_14.md` 작성.

@@ -7,7 +7,7 @@ letter: GE
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · GB 14/14 & Q2 무변경 3파일 통과 · ZIP 114/114 & 반례 4/4 일치 · relax_uma_d3.py P0 2건만)
+status: agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시 재검 · R9 relax_uma_d3.py 1파일 수정 완료 6463ae555 · gb_theta_uma/러너 무변경 · 156/355/142/158 · 변이 57/57 RED · 10차 GH 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -33,4 +33,4 @@ evidenceScope: multi-source-primary
 | **P0-2** · 선언된 속성 조회 시 `__getattr__` 자동 위임 차단 (`relax_uma_d3.py:249–263, 584, 597, 1065`) | **P0** | V1 단독 차단 | `_lookup_attr_strict` 에서 `declared` 속성을 `type(obj).__getattribute__(obj, attr)` 로 직접 조회해 `AttributeError` 가 `__getattr__` 위임 저장 사본으로 가려지지 않도록 즉시 실패 처리 (`ge_owners_counterfactual.py` 검증 완료: 위임 5건 전부 차단 + 정상 6슬롯 별칭 유지). |
 
 ## 2. 다음 절차
-- 사용자 진행 승인 시 **`tools/wad/relax_uma_d3.py` 단일 파일만** 수정 (`gb_theta_uma.py` · 러너 `73ab9b9d…` 무변경 유지) 후 10차 좁은 재확인 → GO 즉시 `ibb` GPU 1장 V1 발사.
+- ✅ **R9 수정 완료 (c99db4a23 · 통합 코드 기준 `6463ae555`)**: **`tools/wad/relax_uma_d3.py` 단일 파일만 수정** (`gb_theta_uma.py` `b7230a7b…` · `run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — 허용 컨테이너·순수 메타데이터 화이트리스트 명시 & `type(obj).__getattribute__` 위임 차단 완료 (`156/156` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · `ge_*` 71건 + `gb_extra` 14/14 전건 통과) → 10차 좁은 재승인 프롬프트 `kb/reviews/codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md` 작성.

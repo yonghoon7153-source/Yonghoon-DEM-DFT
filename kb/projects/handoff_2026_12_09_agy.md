@@ -379,6 +379,11 @@ evidenceScope: multi-source-primary
   - **`GD` (DEM 03 2단계 · `codex_GD_reply_dem03_gb_stage2_tools_r9_2026_12_14.md` · ZIP 213/213 `cbce09d33009…` · 5/5 JSON 일치)**: GA 기존 반례 전부 차단 & Q2 전부 유지(P3 0건) / 010·111-110·승계 NO-GO (P0-1 `Writing all...` 뒤 중복 힘 · P1-1 매 SCF 힘 `1..nat`+합계 · P1-2 부모 요약 일관성 · P1-3 한 줄 다중 설정 · P2 백업실패/`rc=`).
   - **`GE` (DEM 03 θ V1 단독 · `codex_GE_reply_dem03_gb_theta_v1_r9_2026_12_14.md` · ZIP 114/114 `65deb4ed6af5…` · 4/4 JSON 일치)**: GB 14/14 및 무변경 3파일·133/355/142/158·변이 57/57 전부 통과(P1/P2/P3 0건) / V1 단독 NO-GO (`relax_uma_d3.py` 1파일 P0 2건: 허용 컨테이너/메타데이터 화이트리스트 명시 & `type(obj).__getattribute__` 1줄 위임 차단).
 
+- **12-14 20:35 KST (`GC` · `GD` · `GE` R9 3트랙 병렬 수정 완료 · 통합 교차 검증 · 10차 좁은 재승인 프롬프트 `GF` · `GG` · `GH` 작성 · 통합 코드 기준 `6463ae555`)**:
+  - **`GE` → `GH` (DEM 03 θ V1 단독 · `c99db4a23` · `relax_uma_d3.py` 단일 파일만 수정)**: `gb_theta_uma.py` (`b7230a7b…`) · `run_gb_theta_uma_ibb.sbatch` (`73ab9b9d…`) 바이트 동일·무변경 — 허용 컨테이너·순수 메타데이터 화이트리스트 명시 + 내부 읽기 선택 + `type(obj).__getattribute__` 위임 차단 (`156/156` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · `ge_*` 71건 + `gb_extra` 14/14 통과) → `kb/reviews/codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md`.
+  - **`GD` → `GG` (DEM 03 2단계 · `6463ae555`)**: `gb_rigid_separation.py` · `run_gb_relax_ibb.sbatch` (`c1ad116e1e03…`) · `watch_qe_chain_ibb.sh` · `gb_relax_mutations.py` · `test_run_gb_relax_ibb.sh` + §19 핀 3곳 동기화 — P0 1 + P1 3 + P2 1 전건 해결 (`569/569` · `38/38` · `274/274` · `220/220` · `36/36` · 블록 `17(6)`/`33(15)`/`50(30)` · 변이 `150/150` RED · 1단계 3/3 · R0 4/4+6/6 · `GE`+`GD` 통합 `fm_joint` 100% PASS · `gd_*` 5종 전건 교정) → `kb/reviews/codex_GG_prompt_dem03_gb_stage2_tools_r10_2026_12_14.md`.
+  - **`GC` → `GF` (Li₂S 0단계 · `913e64fea` · 공식 봉인 GO 유지)**: `tools/doping/li2s_screen.py` · `tools/doping/li2s_doping_mutations.py` 만 수정 (`extract_gap.py` `30d0933b…` · `dissolution_energy.py` `59d0cad6…` 불변) — P0 실제 셀 필수+최소이미지 PBC · P1 JSON E3 원문 Decimal 정밀도 + P2/P3 전건 해결 (`li2s_screen` 154/154 · 핵심 변이 178/178 RED · `gc_*` 4종 전건 교정) → `kb/reviews/codex_GF_prompt_li2s_cathode_doping_r10_2026_12_14.md`.
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.
