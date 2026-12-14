@@ -1,0 +1,80 @@
+MXB2-SUM-1214 INDEPENDENT ARITHMETIC & PRIMARY-SOURCE AUDIT (READ-ONLY · NO NEW RUNS)
+
+[S1] SEALED RECORD CHECKSUMS & TARGET HASHES
+  docs/reviews/rebuttal_mixer_b2_summary_request_20261214.md: bytes=3426 sha256=085fd675dc9d1911b6994813ce5df69153133d8b5ef5ed80af3c995a11015f3a
+  docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md: bytes=20709 sha256=cffab96c0c0a23cc45f540f95718c2db9d949c7816197be3efc1affaf7e9c967
+  docs/data/mixer_b2_readout_400600_20261209/README.md: bytes=12117 sha256=1896e93d5fb95eec00adbf1af0afe149b947dca4dea95a2f12b69ad8a3d847b2
+  docs/data/mixer_b2_mixing_402170_20261209/README.md: bytes=8710 sha256=663208a5989525c846b6cc677a3418fb0d078d3c2014944d121bdf5244af8805
+  400600 out/SHA256SUMS: verified=8/8 bad=[]
+  402170 out/SHA256SUMS: verified=9/9 bad=[]
+
+[S2] TABLE 1 (n=3) & TABLE 2 (n=4) INDEPENDENT EXACT RECOMPUTATION FROM 400600 ARMS
+  B2S2 (seed=15485863, fresh/fresh): clu=73.990->72.199% (d=-1.791343%p, exact=-88813/4957900, rel=2.42%, fsd=1.343, prec=[-1.8324,-1.7498]) | con=10.570->14.617% (d=+4.046834%p, exact=2333/57650, fsd=0.916, prec=[+3.9549,+4.1514])
+  B2S3 (seed=86028121, resumed/fresh): clu=74.188->72.503% (d=-1.685139%p, exact=-33419/1983160, rel=2.27%, fsd=1.036, prec=[-1.7267,-1.6438]) | con=10.687->14.818% (d=+4.131154%p, exact=409637/9915800, fsd=0.825, prec=[+4.0395,+4.2347])
+  B2S4 (seed=104395301, resumed/resumed): clu=74.046->72.264% (d=-1.781682%p, exact=-44167/2478950, rel=2.41%, fsd=1.155, prec=[-1.8226,-1.7405]) | con=10.572->14.807% (d=+4.235110%p, exact=83989/1983160, fsd=0.853, prec=[+4.1440,+4.3379])
+  400600_arm_has_AM_P_AM_S_separate_columns = False
+  400600_pair_frame_sd_range_pp = [0.8251, 1.3426]
+  SE_cluster_n3: mean=-1.752721 sd=0.058727 hw_reg=0.145886 CI_reg=[-1.898607, -1.606835] CI_exact=[-1.898607, -1.606835] diff_vs_readout=(mean:2.22e-16, sd:4.86e-17, ci:2.22e-16)
+  AM_contact_n3: mean=+4.137699 sd=0.094308 hw_reg=0.234274 CI_reg=[+3.903425, +4.371974] CI_exact=[+3.903425, +4.371974] diff_vs_readout=(mean:0.00e+00, sd:2.78e-16, ci:8.88e-16)
+  both_practical_directions = False (clu_upper<=-2.0:False, con_lower>=+2.0:True)
+  SE_cluster_n4: vals=[-1.8146, -1.7913, -1.6851, -1.7817] mean=-1.768188 sd=0.057063 CI95=[-1.858988, -1.677389]
+  AM_contact_n4: vals=[4.0037, 4.0468, 4.1312, 4.2351] mean=+4.104190 sd=0.102083 CI95=[+3.941753, +4.266627]
+
+[S3] TABLE 3 (MIXING INDEX M) INDEPENDENT RECOMPUTATION FROM 402170 ARMS & E0 RECEIPT
+  E0_SR_vs_receipt_max_diff = 0.000e+00 per_grid={'16x16x4': 0.0, '12x12x3': 0.0, '8x8x2': 0.0}
+  E0_receipt_meta: W9=PARTIAL_PRE_MATCH_AND_DELAYED_RECOVERY_MATCH qualification_accepted=False immediate_end_runtime_receipt=False observed_counts={'1': 136, '2': 693, '3': 99171}
+  1800_frames_check: max_frame_M_err=0.000e+00 qc_pass=18/18 M_gt_1_total=87 by_grid={'16x16x4': 8, '12x12x3': 78, '8x8x2': 1} max_M=1.098206 frame_sd_range=[0.0739, 0.1123]
+  S0_over_SR[16x16x4]: range=[2.41, 2.70]
+  S0_over_SR[12x12x3]: range=[3.39, 3.73]
+  S0_over_SR[8x8x2]: range=[13.27, 13.72]
+  M_grid[16x16x4]: C-U=[-0.043127, -0.056945, -0.033319] mean=-0.044464 sd=0.011869 diff_vs_mixing=(mean:3.47e-17, sd:1.21e-17) | diag_S0(C-U)=[-0.01754, -0.01745, -0.00748] diag_s2mean(C-U)=[0.00125, 0.00264, 0.00204]
+  M_grid[12x12x3]: C-U=[-0.016087, -0.020559, -0.026665] mean=-0.021104 sd=0.005310 diff_vs_mixing=(mean:1.11e-16, sd:1.10e-16) | diag_S0(C-U)=[-0.00713, -0.01794, -0.01264] diag_s2mean(C-U)=[0.0015, 0.00102, 0.00246]
+  M_grid[8x8x2]: C-U=[-0.015954, -0.017607, -0.018497] mean=-0.017353 sd=0.001291 diff_vs_mixing=(mean:1.11e-16, sd:3.82e-17) | diag_S0(C-U)=[0.00063, -0.00049, -0.0042] diag_s2mean(C-U)=[0.00291, 0.00291, 0.00254]
+
+[S4] VERBATIM QUOTE, LINE-NUMBER, AND THESIS/FORBIDDEN-TABLE AUDIT
+  quote_ladder_L25_verbatim_in_summary = True
+  quote_Q1_M_L5_verbatim_in_summary    = True
+  prereg_redecoded_L44 = P  33 | 1. **▯드▯차이 (`▯_s`, ▯드 ▯립 ▯본 1▯**:
+  prereg_redecoded_L53 = P  42 |      - ▯조건▯시 충족▯면 ▯질 ▯인, 0▯ 배제▯나 `2.0%p` 문턱▯걸리▯"방향 ▯치 · ▯계 2%p 문턱 미확▯경계 걸침)"▯로 ▯명 기록, 0▯함▯거▯면 그▯보고▯다.
+  readout_README_L4_has_33_42 = True
+  thesis_has_3_do_not_say = True
+  summary_L115_claims_sec5_blocks_all3 = True
+  sec5_forbidden_table_mentions_hetero_coating = False
+  sec5_forbidden_table_mentions_pop_lt_2pp = False
+  sec5_forbidden_table_mentions_resumed_same = False
+  sec5_cand1_tag_is_prereg_despite_past_tense = True
+
+[S5] S6 AUDIT: FINDINGS.JSON, MXE0-02 OMISSION, AND 0.954/0.952 PRIMARY RESOLUTION
+  finding[MXB2P-01]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MXB2R-P201]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MXB2R-P202]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MXB2R-P203]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MXB2R-P301]: status=open sev=P3 claimed_fixed_sha=None
+  finding[MXB2R-P302]: status=open sev=P3 claimed_fixed_sha=None
+  finding[MB2RS-P201]: status=claimed_fixed sev=P2 claimed_fixed_sha=67878c1fe
+  finding[MB2RS-P202]: status=claimed_fixed sev=P2 claimed_fixed_sha=67878c1fe
+  finding[MB2RS-P301]: status=claimed_fixed sev=P3 claimed_fixed_sha=67878c1fe
+  finding[MB2RS-P302]: status=claimed_fixed sev=P3 claimed_fixed_sha=67878c1fe
+  finding[MB2RS-P303]: status=open sev=P3 claimed_fixed_sha=None
+  finding[MB2MX-P201]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MB2MX-P202]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MB2MX-P301]: status=open sev=P3 claimed_fixed_sha=None
+  finding[MB2MX-P302]: status=open sev=P3 claimed_fixed_sha=None
+  finding[MXE0-01]: status=claimed_fixed sev=P2 claimed_fixed_sha=f67c0cc928fc1ea99195b1ae95b46295a11b8774
+  finding[MXE0-02]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MGN-01]: status=open sev=P1 claimed_fixed_sha=None
+  finding[MGN-02]: status=open sev=P1 claimed_fixed_sha=None
+  finding[MGN-03]: status=open sev=P1 claimed_fixed_sha=None
+  finding[MGN-04]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MGN-05]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MGN-06]: status=open sev=P2 claimed_fixed_sha=None
+  finding[MGN-07]: status=open sev=P1 claimed_fixed_sha=None
+  summary_mentions_MXE0_02 = False
+  git_object_67878c1fe = commit
+  origin_0.954 (devu_prelim L64): | 군집 SE 분율 (s1) | bin 1 | 0.401 [0.143, 0.542] | 0.954 [0.875, 0.957] | 0.988 [0.981, 0.988] | — | LU 둘 다 **높음** |
+  origin_0.952 (devu_prelim L67): | 군집 SE 분율 (s1) | t₀ | 0.941 [0.271, 0.977] | 0.996 [0.986, 0.996] | 0.998 [0.998, 0.998] | 0.952 [0.178, 0.995] | LU212: LC 보다 높음 · E0 와 가를 수 없음 / LU637: LC · E0 보다 높음 |
+  origin_0.952 (contact_refs L42): | (s1) 군집 SE 분율 | 0.9524 [0.1783 … 0.9946] |
+  new_E0_366423_t0_cluster_frac (receipt.json L224): 0.996158 lo=0.995775 hi=0.996178
+
+[S6] TARGET SUMMARY HYGIENE AUDIT
+  result_summary_20261214.md: CR=0 BOM=False bt64=0 priv_leaks=[] has_DEV_ONLY=True
