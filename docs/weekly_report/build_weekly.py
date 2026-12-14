@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import datetime as _dt
 import json
 import math
 import os
@@ -57,6 +58,17 @@ def font(run, size, bold=False, color=INK):
     f.bold = bold
     f.color.rgb = color
     f.name = FONT
+    rPr = run._r.get_or_add_rPr()
+    for tag in ('a:ea', 'a:cs'):
+        el = rPr.find(qn(tag))
+        if el is None:
+            el = etree.SubElement(rPr, qn(tag))
+        el.set('typeface', FONT)
+
+
+def _force_font(run):
+    """틀에서 빌린 글자 모양을 지키되 글꼴만 맑은 고딕으로 (12-08 ⑧)."""
+    run.font.name = FONT
     rPr = run._r.get_or_add_rPr()
     for tag in ('a:ea', 'a:cs'):
         el = rPr.find(qn(tag))
@@ -170,6 +182,9 @@ def replace_keep_style(shape, text):
             r.append(copy.deepcopy(rPr))
         t = etree.SubElement(r, qn('a:t'))
         t.text = line
+    for p in tf.paragraphs:
+        for r in p.runs:
+            _force_font(r)
 
 
 # ── 그림 · 빈칸 · 그래프 ────────────────────────────────────────────────────
@@ -488,6 +503,9 @@ def content_slide(prs, tpl, spec):
                 y0 += (FIG_BOTTOM - y0 - mh) / 2
                 y1 = y0 + mh
             figure_row(s, figs, BODY_X, y0, BODY_W, y1)
+    notes = spec.get('notes')
+    if notes:                                            # 장마다 대본 (11-30 피드백) = 발표자 노트
+        s.notes_slide.notes_text_frame.text = '\n'.join(notes) if isinstance(notes, list) else str(notes)
     return s
 
 
@@ -526,6 +544,7 @@ def replace_keep_style_cell(cell, text):
     runs = p0.runs
     if runs:
         runs[0].text = text
+        _force_font(runs[0])
         for r in runs[1:]:
             r._r.getparent().remove(r._r)
         for p in tf.paragraphs[1:]:
@@ -556,11 +575,86 @@ def delete_slide(prs, idx):
     lst.remove(sid)
 
 
+TPL_NAMES = ('Google Shape;202', 'Google Shape;201', 'TextBox 207')    # 제목 · 부제 · 아래 한 줄
+_PERIOD = re.compile(r'^(\d{4})\.(\d{1,2})\.(\d{1,2})~(\d{4})\.(\d{1,2})\.(\d{1,2})$')
+_DAYS = '월화수목금토일'
+STATUS_WORDS = ('완료', '진행 중', '보류')
+_DEADLINE = re.compile(r'\(~\d{1,2}\.\d{1,2}\)')
+_ITEM = re.compile(r'^\s*\(\d+\)')
+_OUTNAME = re.compile(r'^(\d{4})\.(\d{2})\.(\d{2})_주간보고_[^/\\]+\.pptx$')
+
+
+def pick_template_slide(prs):
+    """4 장 이후에서 제목 · 부제 · 아래 한 줄 모양을 다 가진 첫 장 (1저자가 어느 장의 한 줄을 지웠어도 쓸 수 있게)."""
+    for i, s in enumerate(prs.slides):
+        if i < 3:
+            continue
+        names = [sh.name for sh in s.shapes]
+        if all(any(n.startswith(p) for n in names) for p in TPL_NAMES):
+            return s
+    raise SystemExit('⛔ 틀의 4 장 이후에 제목 · 부제 · 아래 한 줄 모양을 다 가진 장이 없음')
+
+
+def _period(text, what):
+    m = _PERIOD.match(text or '')
+    if not m:
+        raise SystemExit(f'⛔ {what} 기간 꼴이 아님: "{text}" (예 2026.12.7~2026.12.13)')
+    y1, m1, d1, y2, m2, d2 = map(int, m.groups())
+    try:
+        return _dt.date(y1, m1, d1), _dt.date(y2, m2, d2)
+    except ValueError as e:
+        raise SystemExit(f'⛔ {what} 날짜가 없음: "{text}" ({e})')
+
+
+def validate_outline(o):
+    """12-08 꼴 (lab_style_patterns §5 ① ② ⑤) + 11-30 대본 — 어긋나면 만들기를 멈춘다."""
+    pa, pb = _period(o.get('prev_period'), '전주')
+    na, nb = _period(o.get('next_period'), '금주')
+    if (pb - pa).days != 6 or (nb - na).days != 6:
+        raise SystemExit(f'⛔ 기간은 7 일이어야 함 (전주 {(pb - pa).days + 1} 일 · 금주 {(nb - na).days + 1} 일)')
+    if pa.weekday() != 0:
+        raise SystemExit(f'⛔ 전주가 월요일에 시작하지 않음 ({pa})')
+    if na != pb + _dt.timedelta(days=1):
+        raise SystemExit(f'⛔ 금주가 전주 다음 날에 이어지지 않음 (전주 끝 {pb} · 금주 첫날 {na})')
+    daily = o.get('daily', [])
+    if len(daily) != 7:
+        raise SystemExit(f'⛔ 요일 표는 7 줄이어야 함 ({len(daily)} 줄)')
+    for i, row in enumerate(daily):
+        day = pa + _dt.timedelta(days=i)
+        want = f'{_DAYS[i]}({day.month}/{day.day})'
+        if row[0].replace(' ', '') != want:
+            raise SystemExit(f'⛔ 요일 표 {i + 1} 줄 날짜 "{row[0]}" ≠ 전주 "{want}"')
+    for ln in o['summary']['prev']:
+        if _ITEM.match(ln) and '[[' not in ln and not any(w in ln for w in STATUS_WORDS):
+            raise SystemExit(f'⛔ 전주 항목에 완료 · 진행 중 · 보류가 없음 (①): "{ln.strip()}"')
+    for ln in o['summary']['next']:
+        if _ITEM.match(ln) and '[[' not in ln and not _DEADLINE.search(ln):
+            raise SystemExit(f'⛔ 금주 항목에 마감 (~MM.DD) 이 없음 (①): "{ln.strip()}"')
+    for spec in o['slides']:
+        if '기타 사항' in spec.get('title', ''):
+            continue
+        if not spec.get('caption'):
+            raise SystemExit(f'⛔ "{spec.get("title")} {spec.get("sub", "")}" 에 아래 한 줄이 없음 (②)')
+        if not spec.get('notes'):
+            raise SystemExit(f'⛔ "{spec.get("title")} {spec.get("sub", "")}" 에 대본 (노트) 이 없음 (11-30)')
+
+
+def check_out_name(path, next_period):
+    """⑦ 파일 이름 = 'YYYY.MM.DD_주간보고_이름.pptx' · 날짜 = 금주 첫날 (월요일 업로드)."""
+    m = _OUTNAME.match(os.path.basename(path))
+    if not m:
+        raise SystemExit(f'⛔ 파일 이름 꼴이 아님: "{os.path.basename(path)}" (예 2026.12.14_주간보고_안용훈.pptx)')
+    na, _ = _period(next_period, '금주')
+    if (int(m.group(1)), int(m.group(2)), int(m.group(3))) != (na.year, na.month, na.day):
+        raise SystemExit(f'⛔ 파일 이름 날짜가 금주 첫날 ({na}) 과 다름')
+
+
 def build(outline, template, out):
     o = json.load(open(outline, encoding='utf-8'))
     base = os.path.dirname(os.path.abspath(outline))
+    validate_outline(o)
     prs = Presentation(template)
-    tpl = prs.slides[3]
+    tpl = pick_template_slide(prs)
     summary_slide(prs.slides[0], o)
     daily_slide(prs.slides[1], o)
     if o.get('part_title'):
@@ -637,19 +731,113 @@ def _selftest():
         raise AssertionError('NaN 점을 받았다')
     except SystemExit:
         ok += 1
-    print(f'selftest {ok}/14 ✓')
+    n12, m12 = _selftest_1214()
+    ok += n12
+    print(f'selftest {ok}/{14 + m12} ✓')
     return 0
+
+
+def _good_outline_1214():
+    return dict(
+        topic='연구주제: 전고체 전지 Multiscale simulation',
+        prev_period='2026.12.7~2026.12.13', next_period='2026.12.14~2026.12.20',
+        summary=dict(prev=['## 1) 과제', '   (1) 계산 가 — 완료 (12/9)', '   (2) 계산 나 — 진행 중', '   (3) 계산 다 — 보류',
+                           '## 2) DFT', '   (1) [[1저자 작성]]'],
+                     next=['## 1) 과제', '   (1) 계산 가 정리 (~12.16)', '   (2) [[1저자 작성]]'],
+                     etc_prev=['문헌 정리'], etc_next=['문헌 정리']),
+        daily=[[f'{d} ({12}/{7 + i})', '일', ''] for i, d in enumerate('월화수목금토일')],
+        slides=[dict(title='2) 가', sub='(1) 나', bullets=['• 다'], caption='한 줄', notes='대본'),
+                dict(title='3) 기타 사항', sub='(1) 금주 계획', bullets=['• 라'])])
+
+
+def _selftest_1214():
+    """12-14 보고 (12-08 꼴 ① ② ⑤ ⑦ ⑧ + 11-30 대본 · 틀 장 고르기) — 시험 먼저."""
+    ok, total = 0, 0
+    import copy as _copy
+
+    def must_stop(fn, why):
+        nonlocal ok, total
+        total += 1
+        try:
+            fn()
+        except SystemExit:
+            ok += 1
+            return
+        raise AssertionError('멈추지 않았다: ' + why)
+
+    good = _good_outline_1214()
+    total += 1; validate_outline(good); ok += 1                        # 맞는 개요는 지난다
+
+    def bad(mut):
+        o = _copy.deepcopy(good); mut(o); return lambda: validate_outline(o)
+    must_stop(bad(lambda o: o.update(prev_period='2026.12.7~2026.12.12')), '전주가 7 일이 아님')
+    must_stop(bad(lambda o: o.update(prev_period='2026.12.8~2026.12.14', next_period='2026.12.15~2026.12.21')),
+              '월요일 시작이 아님')
+    must_stop(bad(lambda o: o.update(next_period='2026.12.15~2026.12.21')), '금주가 전주 다음 날에 이어지지 않음')
+    must_stop(bad(lambda o: o.update(prev_period='2026.12.7-2026.12.13')), '기간 꼴이 아님')
+    must_stop(bad(lambda o: o['daily'].__setitem__(3, ['목 (12/11)', '일', ''])), '요일 표 날짜가 전주와 다름')
+    must_stop(bad(lambda o: o['daily'].pop()), '요일 표가 7 줄이 아님')
+    must_stop(bad(lambda o: o['summary']['prev'].__setitem__(1, '   (1) 계산 가')), '전주 항목에 완료 · 진행 중 · 보류 없음 (①)')
+    must_stop(bad(lambda o: o['summary']['next'].__setitem__(1, '   (1) 계산 가 정리')), '금주 항목에 마감 (~MM.DD) 없음 (①)')
+    must_stop(bad(lambda o: o['slides'][0].pop('caption')), '내용 장에 아래 한 줄 없음 (②)')
+    must_stop(bad(lambda o: o['slides'][0].pop('notes')), '내용 장에 대본 없음 (11-30)')
+
+    # ⑦ 파일 이름 = 'YYYY.MM.DD_주간보고_이름.pptx' · 날짜 = 금주 첫날
+    total += 1; check_out_name('/x/2026.12.14_주간보고_안용훈.pptx', '2026.12.14~2026.12.20'); ok += 1
+    must_stop(lambda: check_out_name('/x/weekly.pptx', '2026.12.14~2026.12.20'), '이름 꼴이 아님')
+    must_stop(lambda: check_out_name('/x/2026.12.07_주간보고_안용훈.pptx', '2026.12.14~2026.12.20'), '날짜가 금주 첫날이 아님')
+
+    # 틀 장 고르기 — 4 장 이후에서 제목 · 부제 · 아래 한 줄 모양을 다 가진 첫 장 (11-30 틀 4 장에는 아래 한 줄이 없다)
+    prs = Presentation()
+    blank = prs.slide_layouts[6]
+
+    def tb(sl, name, text):
+        sh = sl.shapes.add_textbox(Inches(1), Inches(1), Inches(3), Inches(0.5))
+        sh.name = name; sh.text_frame.text = text
+        r = sh.text_frame.paragraphs[0].runs[0]; r.font.name = 'Arial'
+        return sh
+    for _ in range(3):
+        prs.slides.add_slide(blank)
+    s4 = prs.slides.add_slide(blank); tb(s4, 'Google Shape;202;p35', '2) 가'); tb(s4, 'Google Shape;201;p35', '(1) 나')
+    s5 = prs.slides.add_slide(blank)
+    for nm, t in (('Google Shape;202;p35', '3) 다'), ('Google Shape;201;p35', '(1) 라'), ('TextBox 207', '< 마 >')):
+        tb(s5, nm, t)
+    total += 1; assert pick_template_slide(prs) is s5; ok += 1
+    prs2 = Presentation()
+    for _ in range(4):
+        prs2.slides.add_slide(prs2.slide_layouts[6])
+    must_stop(lambda: pick_template_slide(prs2), '틀에 쓸 장이 없음')
+
+    # 대본 = 발표자 노트 · 바꾼 글자 = 맑은 고딕 (⑧)
+    s = content_slide(prs, s5, dict(title='4) 바', sub='(1) 사', bullets=['• 아'], caption='자', notes=['차', '카']))
+    total += 1
+    assert s.has_notes_slide and s.notes_slide.notes_text_frame.text == '차\n카'; ok += 1
+    total += 1
+    fonts = {r.font.name for sh in s.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs for r in p.runs}
+    assert fonts == {FONT}, fonts; ok += 1
+    sl = prs.slides.add_slide(blank)
+    t = sl.shapes.add_table(2, 2, Inches(1), Inches(1), Inches(4), Inches(1)).table
+    t.cell(0, 0).text = '옛 글'
+    t.cell(0, 0).text_frame.paragraphs[0].runs[0].font.name = 'Arial'
+    replace_keep_style_cell(t.cell(0, 0), '새 글')
+    total += 1
+    r0 = t.cell(0, 0).text_frame.paragraphs[0].runs[0]
+    assert r0.text == '새 글' and r0.font.name == FONT; ok += 1
+    return ok, total
 
 
 def main():
     ap = argparse.ArgumentParser(description='주간보고 생성 (개요 JSON + 지난주 수정본 틀)')
     ap.add_argument('--outline'); ap.add_argument('--template'); ap.add_argument('--out')
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--any-name', action='store_true', help='파일 이름 꼴 (⑦) 검사 끔 (시험용)')
     a = ap.parse_args()
     if a.selftest:
         return _selftest()
     if not (a.outline and a.template and a.out):
         ap.error('--outline --template --out 셋 다 필요')
+    if not a.any_name:
+        check_out_name(a.out, json.load(open(a.outline, encoding='utf-8'))['next_period'])
     print(build(a.outline, a.template, a.out))
     return 0
 

@@ -33,6 +33,10 @@ BANNED = [
     ('내부 단계 코드', r'\bP[01]\b|\bc[01]\b|R_?j|\bU6|\bU[BTCV]\b|\bB[123](-?[UC])?\b|\bW9\b|\bE0\b|\bN0\b|\bS0\b|\bRJ\b|\bF(8|12|16|24)\b|\bA5\b'),
     ('리뷰 판정 말', r'\bCodex\b|\bHOLD\b|\bGO\b|\bPASS\b|\bFAIL|\bTECH\b|claimed_fixed|verified'),
     ('운영 말', r'판독|(?<![가-힣])팔(?![가-힣])|팔\s*\d|예측 단위|개발 자료|사다리|단위\s*\d+\s*/'),
+    # 12-14: 이번 주 내부 말
+    ('계산 단계 이름', r'\bWave\s*1[A-Z]\b|\bStage\s*\d|\bSCIENTIFIC\w*|\bDEVELOPMENT_DATA\w*|physics_result'),
+    ('시드 · 격자 코드', r'\bs\d{3}\b|(?<![\w.])\d{1,2}c\b|\bnpz\b'),
+    ('에이전트 이름', r'\bagy\b|Antigravity'),
 ]
 TODO = r'1저자 작성'
 
@@ -87,6 +91,14 @@ def lint(paras):
 
 
 def _selftest():
+    # 12-14 (시험 먼저): 이번 주 내부 말 — 계산 단계 이름 · 시드 · 격자 코드 · 에이전트 이름 · 표지
+    bad14 = [(7, 'x', 'Wave 1F 결과 · Stage 3B-0 · SCIENTIFIC_HOLD'), (8, 'x', 's101 · 8c→10c · npz 8 개'),
+             (9, 'x', 'agy 실무 · Antigravity 판정 · DEVELOPMENT_DATA_ONLY · physics_result')]
+    good14 = [(7, 'x', 'SE 지름당 8칸 → 10칸 · 3 시드 · 16×16×4 칸 · 12칸 계산 중 · 25 °C')]
+    h14, _, _ = lint(bad14)
+    need14 = {'계산 단계 이름', '시드 · 격자 코드', '에이전트 이름'}
+    miss14 = need14 - {x[1] for x in h14}
+    g14, _, _ = lint(good14)
     bad = [(1, 'x', '시도 4 채택 · 원장 회복 대기'), (2, 'x', 'kgy rc 3 · job 368469'),
            (3, 'x', '커밋 5ad5a30be7 · docs/a.md'), (4, 'x', 'P0 · c1 · R_j lo · UB → UT'),
            (5, 'x', 'Codex HOLD · 판독 20/20 · 팔 하나'), (6, 'x', 'SELF-183 · RCA2-05')]
@@ -100,9 +112,10 @@ def _selftest():
             '파일 · 경로', '내부 단계 코드', '리뷰 판정 말', '운영 말', '결함 원장 번호'}
     miss = need - labels
     h2, slots, _ = lint(good)
-    ok = (not miss) and (not h2) and slots == 1
+    ok = (not miss) and (not h2) and slots == 1 and (not miss14) and (not g14)
     print(f'selftest {"✓" if ok else "✗"} — 나쁜 예 {len(labels)}/{len(need)} 부류 잡음 · 좋은 예 걸림 {len(h2)} · 빈칸 {slots}'
-          + (f' · 놓친 부류 {sorted(miss)}' if miss else '') + (f' · 오탐 {h2}' if h2 else ''))
+          + f' · 12-14 부류 {len(need14) - len(miss14)}/{len(need14)} · 12-14 좋은 예 걸림 {len(g14)}'
+          + (f' · 놓친 부류 {sorted(miss | miss14)}' if (miss or miss14) else '') + (f' · 오탐 {h2 + g14}' if (h2 or g14) else ''))
     return 0 if ok else 1
 
 
