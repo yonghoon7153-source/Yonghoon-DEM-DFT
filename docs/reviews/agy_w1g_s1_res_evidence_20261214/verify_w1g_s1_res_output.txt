@@ -1,0 +1,56 @@
+W1G-S1-RES-1214 INDEPENDENT RECOMPUTATION & AUDIT (NO NEW RUNS · NO THRESHOLD CHANGES)
+
+[S1] CHECKSUMS, TOOL PINS & WAVE 1F SEALED INTEGRITY
+  docs/reviews/rebuttal_wave1g_stage1_request_20261214.md: bytes=3556 sha256=b65d4a6132c6601d64d6be3f91053236589bb641b32285ba7634037e556b1d0e
+  docs/data/suyoung_3d_wave1g_stage1_20261214/README.md: bytes=6436 sha256=655f5ad5124402c2f152535c365a074778462d3e915fc7381631e774aecba7d4
+  scripts/suyoung_3d_wave1g.py: bytes=172201 sha256=2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a
+  docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/w1g_run.sh: bytes=37931 sha256=54b82c8aee24511381253768b7e73ef93e64cf10ee3d5a491d55e41de7158b82
+  docs/data/suyoung_3d_wave1f_20261211/return_402802/out/w1f_m3_mu25_v0025_10c_s101.json: bytes=300808 sha256=496f5f2cd4890197d59f9794921ae4d7a84de520b9383f913bd972bba0b4e656
+  docs/data/suyoung_3d_wave1f_20261211/tau2_geom16_all8.json: bytes=43981 sha256=1c00450fd57b1c37bc6d9d2e0621cab754ad805aff2f3d0a1e9132a7e7323f9e
+  return_406783/SHA256SUMS.txt: verified=27/27 bad=[]
+  RAW_SHA256_BEFORE_MASK.txt: total=27 unmasked_match=21/21 unmasked_bad=[] masked_tagged=6
+  done_json_sha256_eq_RAW_BEFORE_MASK = 3/3
+  done_npz_sha256_eq_arm_state_npz_sha256 = 3/3
+  w1g.run_self_check: status=CHECK_W1G_OK producer_pins_ok=True errors=[]
+
+[S2] RE-RUN ASSEMBLE & PINNED EVAL_STAGE1 (REPO JSONS ONLY, NO .NPZ)
+  assemble_rerun_rc=0 eval_in_byte_identical=3/3
+  sealed_g0_load_errors = []
+  recomputed_eval_exact_dict_eq_saved = True
+  verdicts: mech=SCIENTIFIC_HOLD trans=SCIENTIFIC_HOLD stage2_eligible=False tech=[] mech_reasons=['s202:d_phi=0.010800>=0.01'] transport_reasons=['s202:rel_tau2_geom16=0.123393>=0.1']
+
+[S3] INDEPENDENT EXACT DECIMAL/FRACTION RECOMPUTATION & MULTI-GRID DIAGNOSTIC
+  s101: phi=0.7408->0.74861 (signed=+0.00781, d_phi=0.00781, <0.01:True, err=0.00e+00) | f_am=0.7915->0.8098 (d_fam=0.01830, <0.05:True, err=0.00e+00) | tau2=5.588108->5.100015 (rel=8.7345%, exact_<10%:True, err=0.00e+00)
+    arm[w1f_m3_mu25_v0025_10c_s101]: pack=60db4631a7c5... origin_parity=OK(diff=0.0) c1r=WITHIN_TOL_FULL_F64(rel=9.110e-14) unload_fv=True steps_load=204560
+    arm[w1g_m3_mu25_v0025_12c_s101]: pack=60db4631a7c5... origin_parity=OK(diff=0.0) c1r=WITHIN_TOL_FULL_F64(rel=2.394e-14) unload_fv=True steps_load=245940
+  s202: phi=0.76781->0.77861 (signed=+0.01080, d_phi=0.01080, <0.01:False, err=0.00e+00) | f_am=0.5318->0.53 (d_fam=0.00180, <0.05:True, err=0.00e+00) | tau2=4.451720->3.902409 (rel=12.3393%, exact_<10%:False, err=0.00e+00)
+    arm[w1g_m3_mu25_v0025_10c_s202]: pack=99f8d3601eb8... origin_parity=OK(diff=0.0) c1r=WITHIN_TOL_FULL_F64(rel=2.584e-15) unload_fv=True steps_load=225220
+    arm[w1g_m3_mu25_v0025_12c_s202]: pack=99f8d3601eb8... origin_parity=OK(diff=0.0) c1r=WITHIN_TOL_FULL_F64(rel=4.495e-14) unload_fv=True steps_load=263460
+  multigrid_s101: 6c=8.4973 -> 8c=6.3294 -> 10c=5.5881 (11.711%) -> 12c=5.1000 (8.734%) | R(8->10->12)=1.519 (shrinking)
+  multigrid_s202: 8c=4.7737 -> 10c=4.4517 (6.746%) -> 12c=3.9024 (12.339%) | R(8->10->12)=0.586 (WIDENING 1.71x)
+
+[S4] W2: ASSEMBLE_W1G_STAGE1 EDGE-CASE COUNTEREXAMPLES
+  counterexample_r_gb_bool_False: assemble_rc=0 (0 means bool False bypassed r_gb != 0.0 check)
+  counterexample_W1G01_nonperc: assemble_rc=0 origin_parity=SCIENTIFIC_HOLD eval_trans=SCIENTIFIC_HOLD eval_tech=[]
+
+[S5] W3: MASKING AUDIT & EVAL_STAGE1 FINGERPRINT CHECK
+  eval_stage1_sha_or_input_keys = []; hex64_count_in_eval_stage1 = 0
+  mask_check[w1g_m3_mu25_v0025_12c_s101]: eval_in_minus_tau2_eq_out_wave1g=True save_state_path='~/wave1g_run_20261213/out_wave1g/w1g_m3_mu25_v0025_12c_s101.npz' tilde_hits=(raw:1, eval_in:1)
+  mask_check[w1g_m3_mu25_v0025_10c_s202]: eval_in_minus_tau2_eq_out_wave1g=True save_state_path='~/wave1g_run_20261213/out_wave1g/w1g_m3_mu25_v0025_10c_s202.npz' tilde_hits=(raw:1, eval_in:1)
+  mask_check[w1g_m3_mu25_v0025_12c_s202]: eval_in_minus_tau2_eq_out_wave1g=True save_state_path='~/wave1g_run_20261213/out_wave1g/w1g_m3_mu25_v0025_12c_s202.npz' tilde_hits=(raw:1, eval_in:1)
+
+[S6] W4: HYGIENE SCAN, W1G_RUN.SH BUILT-IN ABSOLUTE PATH DEFAULT & FINDINGS CHECK
+  hygiene(return_406783/): status=HYGIENE_OK n_violations=0
+  hygiene(entire stage1 dir incl README.md): status=HYGIENE_VIOLATION n_violations=1
+  README.md bt64_count=3
+  w1g_run.sh L19: RUN_DIR="${RUN_DIR:-$(cd "$(dirname "$0")" && pwd)}"
+  w1g_run.sh L21: OUT_DIR="${OUT_DIR:-$RUN_DIR/out_wave1g}"
+  w1g_run.sh L276: RUN_DIR="\${RUN_DIR:-\${SLURM_SUBMIT_DIR:-\$PWD}}"
+  w1g_run.sh L278: OUT_DIR="\${OUT_DIR:-\$RUN_DIR/out_wave1g}"
+  w1g_run.sh L512: local J="\$OUT_DIR/\$a.json" N="\$OUT_DIR/\$a.npz" L="\$OUT_DIR/arm_logs/\$a.log"
+  w1g_run.sh L549: --name "\$a" --out "\$J" --save-state "\$N" \
+  findings_json_existing_w1g_hygiene_ids = ['W1GS1-01']
+
+[S7] W5: RUN_CPU_DECOMP WINDOW-MISMATCH PROOF (DEFAULT require_match tol=1e-4)
+  s101 (G0 vs G1): win10=[0.025000, 0.554103] win12=[0.025000, 0.548642] |d_z_top|=0.005461 (0.1092 um, 54.6x tol=1e-4) -> default_require_match_refuses=True
+  s202 (G2 vs G3): win10=[0.025000, 0.535360] win12=[0.025000, 0.528327] |d_z_top|=0.007032 (0.1406 um, 70.3x tol=1e-4) -> default_require_match_refuses=True
