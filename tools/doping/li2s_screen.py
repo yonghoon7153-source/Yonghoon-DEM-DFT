@@ -749,14 +749,70 @@ def _mp_doc_record(d):
     return out
 
 
-def _mp_doc_elements(formula_pretty):
+def _mp_strict_formula_counts(formula_pretty):
+    """FZ P0-1: 공용 dissolution_energy.formula_counts 가 손실 없이 해석할 수 있는 엄격한 양의 정수 화학식만 허용한다."""
     import dissolution_energy as DE
     if not _nonblank_str(formula_pretty):
         return None
     s = formula_pretty.strip()
-    if not re.fullmatch(r'(?:[A-Z][a-z]?(?:\d+(?:\.\d+)?)?|[()])+', s):
+    if formula_pretty != s:
         return None
-    counts = DE.formula_counts(s)
+    stack = [{}]
+    has_elem = [False]
+    pos = 0
+    n_s = len(s)
+    while pos < n_s:
+        ch = s[pos]
+        if ch == '(':
+            stack.append({})
+            has_elem.append(False)
+            pos += 1
+            continue
+        if ch == ')':
+            if len(stack) == 1 or not has_elem[-1]:
+                return None
+            pos += 1
+            m_mul = re.match(r'[1-9]\d*', s[pos:])
+            if m_mul:
+                mul = int(m_mul.group(0))
+                pos += len(m_mul.group(0))
+            else:
+                if pos < n_s and s[pos].isdigit():
+                    return None
+                mul = 1
+            grp = stack.pop()
+            has_elem.pop()
+            for el, cnt in grp.items():
+                stack[-1][el] = stack[-1].get(el, 0) + cnt * mul
+            has_elem[-1] = True
+            continue
+        m_el = re.match(r'([A-Z][a-z]?)', s[pos:])
+        if not m_el:
+            return None
+        el = m_el.group(1)
+        pos += len(el)
+        m_cnt = re.match(r'[1-9]\d*', s[pos:])
+        if m_cnt:
+            cnt = int(m_cnt.group(0))
+            pos += len(m_cnt.group(0))
+        else:
+            if pos < n_s and s[pos].isdigit():
+                return None
+            cnt = 1
+        stack[-1][el] = stack[-1].get(el, 0) + cnt
+        has_elem[-1] = True
+    if len(stack) != 1 or not stack[0]:
+        return None
+    counts = stack[0]
+    if any(not isinstance(v, int) or v <= 0 for v in counts.values()):
+        return None
+    if DE.formula_counts(s) != counts:
+        return None
+    return counts
+
+
+def _mp_doc_elements(formula_pretty):
+    counts = _mp_strict_formula_counts(formula_pretty)
     if not counts:
         return None
     return set(counts.keys())
@@ -775,6 +831,12 @@ def _mp_norm_doc_map(docs):
         eh = d.get('energy_above_hull')
         if eh is not None and not _num(eh):
             return None
+        th = d.get('theoretical')
+        if th is not None and not isinstance(th, bool):
+            return None
+        dep = d.get('deprecated', False)
+        if dep is not None and not isinstance(dep, bool):
+            return None
         ns = d.get('nsites')
         if ns is not None and (isinstance(ns, bool) or not isinstance(ns, int) or ns <= 0):
             return None
@@ -783,8 +845,8 @@ def _mp_norm_doc_map(docs):
             'material_id': mid,
             'formula_pretty': d.get('formula_pretty'),
             'energy_above_hull': eh_norm,
-            'theoretical': d.get('theoretical'),
-            'deprecated': bool(d.get('deprecated', False)),
+            'theoretical': th,
+            'deprecated': bool(dep),
             'nsites': ns,
         }
     return out
@@ -821,10 +883,10 @@ def _mp_can_balance_target(target, sel_docs):
     rays = {}
     for d in sel_docs:
         fp = d.get('formula_pretty')
-        if not _nonblank_str(fp):
-            continue
-        cnts = DE.formula_counts(fp.strip())
-        if not cnts or any(e not in target for e in cnts):
+        cnts = _mp_strict_formula_counts(fp)
+        if not cnts:
+            return False, f'양의 정수 화학식이 아닌 선택 상: {fp!r}'
+        if any(e not in target for e in cnts):
             continue
         present.update(cnts.keys())
         if len(cnts) == 1:
@@ -929,8 +991,17 @@ def _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10):
         for fk in ('formula_pretty', 'theoretical', 'nsites', 'spacegroup'):
             if fk in sd and sd[fk] != cd.get(fk):
                 return f'MP 원본 shell 계 {c}.selected[{mid}] 필드 {fk} ({sd[fk]!r}) ≠ docs 정본 ({cd.get(fk)!r})'
-        if 'deprecated' in sd and bool(sd['deprecated']) != bool(cd.get('deprecated', False)):
-            return f"MP 원본 shell 계 {c}.selected[{mid}] 필드 deprecated ({sd['deprecated']!r}) ≠ docs 정본 ({cd.get('deprecated', False)!r})"
+            if fk in sd and type(sd[fk]) is not type(cd.get(fk)):
+                return f'MP 원본 shell 계 {c}.selected[{mid}] 필드 {fk} 타입({type(sd[fk]).__name__}) ≠ docs 정본 타입({type(cd.get(fk)).__name__})'
+        if 'deprecated' in sd:
+            s_dep, c_dep = sd['deprecated'], cd.get('deprecated', False)
+            if not isinstance(s_dep, bool) or not isinstance(c_dep, bool) or s_dep is not c_dep:
+                return f"MP 원본 shell 계 {c}.selected[{mid}] 필드 deprecated ({s_dep!r}) ≠ docs 정본 ({c_dep!r})"
+        if 'xyz_file' in sd:
+            s_xyz = sd['xyz_file']
+            exp_xyz = f"{cd.get('formula_pretty')}__{mid}.extxyz"
+            if not _nonblank_str(s_xyz) or os.path.basename(s_xyz.replace('\\', '/')) != exp_xyz:
+                return f'MP 원본 shell 계 {c}.selected[{mid}] 필드 xyz_file ({s_xyz!r}) ≠ 기대 파일명 ({exp_xyz!r})'
         if 'energy_above_hull' in sd:
             s_eh, c_eh = sd['energy_above_hull'], cd.get('energy_above_hull')
             if (s_eh is None) != (c_eh is None):
@@ -1006,6 +1077,8 @@ def _check_mp_docs_selection(c, all_ids, sel_ids, docs, window=0.10, *, subsyste
             return f'MP 스냅숏 계 {c}.docs[{mid}] formula_pretty 누락/형식 오류'
         doc_els = _mp_doc_elements(fp)
         if not doc_els or not doc_els.issubset(allowed_els):
+            if not doc_els:
+                return f'MP 스냅숏 계 {c}.docs[{mid}] 화학식 {fp!r} 가 공용 파서 호환 양의 정수 화학식이 아니다'
             return f'MP 스냅숏 계 {c}.docs[{mid}] 화학식 {fp!r} 원소({sorted(doc_els or ())})가 계 원소({sorted(allowed_els)}) 밖이다'
         if eh is not None and not _num(eh):
             return f'MP 스냅숏 계 {c}.docs[{mid}] energy_above_hull 비유한 값: {eh!r}'
@@ -2099,6 +2172,37 @@ def _sealed_dft_host_3x3x3(host_dft=None):
     }
 
 
+def _sealed_uma_host_3x3x3(host_uma):
+    """FZ P0-2: 봉인 매니페스트 host.uma (prim_cell_A · a_conv_A) 로부터 순방향 UMA 3×3×3 고정 셀 기준을 도출한다."""
+    cell3 = _cell(3)
+    if not isinstance(host_uma, dict) or not _num(host_uma.get('a_conv_A')):
+        raise ValueError(f'봉인 host.uma 격자 정보 누락/형식 오류: {host_uma!r}')
+    a_uma = float(host_uma['a_conv_A'])
+    if a_uma <= 0:
+        raise ValueError(f'봉인 host.uma a_conv_A 는 양수여야 한다 ({a_uma!r})')
+    prim = host_uma.get('prim_cell_A')
+    if prim is not None:
+        if (not isinstance(prim, (list, tuple)) or len(prim) != 3
+                or not all(isinstance(r, (list, tuple)) and len(r) == 3 and all(_num(x) for x in r) for r in prim)):
+            raise ValueError(f'봉인 host.uma.prim_cell_A 형식 오류: {prim!r}')
+        a_from_prim = float(O.a_conv_from_prim(prim))
+        v_prim = float(host_prim_volume(prim))
+        if not (_num(a_from_prim) and a_from_prim > 0 and _num(v_prim) and v_prim > 0) or abs(a_uma - a_from_prim) > 1e-4:
+            raise ValueError(f'봉인 host.uma a_conv_A({a_uma}) 와 prim_cell_A 유래 격자({a_from_prim}) 불일치')
+    else:
+        v_in = host_uma.get('V_prim_A3')
+        v_prim = float(v_in) if _num(v_in) else (a_uma ** 3) / 4.0
+        if v_prim <= 0 or abs((a_uma ** 3) / 4.0 - v_prim) > 1e-4:
+            raise ValueError(f'봉인 host.uma a_conv_A({a_uma}) 와 V_prim_A3({v_prim}) 불일치')
+    cellA = cell3.L * (a_uma / 4.0)
+    return {
+        'a_conv_A': a_uma,
+        'V_prim_A3': v_prim,
+        'cell_A': cellA,
+        'vol_A3': float(abs(np.linalg.det(cellA))),
+    }
+
+
 def _cell_matches_dft_host(axes_A, dft_ref, *, cell_tol_A=5e-4, vol_rel_tol=5e-4):
     """FW P0-2: 실차원 셀(axes_A)이 봉인된 host.dft 3×3×3 기준 셀과 격자 벡터·길이·부피에서 일치하는지 검증한다."""
     if axes_A is None:
@@ -3118,14 +3222,24 @@ def _parse_hop_pair(spec, label):
     raise ValueError(f'{label}: 알 수 없는 홉 명세 ({spec!r})')
 
 
-def _extract_hop_notations(spec, label):
-    """FW P1: dict 에 제공된 모든 홉 표기(hop_id · from/to · from_site/to_site)를 빠짐없이 추출·검증한다."""
+def _extract_hop_notations(spec, label, *, _depth=0):
+    """FW P1 / FZ P2-2: dict 에 제공된 모든 홉 표기(중첩 hop_id · from/to · from_site/to_site)를 빠짐없이 펼쳐 추출·검증한다."""
+    if _depth > 8:
+        raise ValueError(f'{label}: 중첩 hop_id 깊이가 허용 한도를 넘었다')
     if not isinstance(spec, dict):
         raise ValueError(f'{label}: 홉 명세가 dict 가 아니다 ({spec!r})')
     out = []
     if 'hop_id' in spec and spec['hop_id'] is not None:
-        ha, hb = _parse_hop_pair(spec['hop_id'], label)
-        out.append(('hop_id', ha, hb))
+        hid = spec['hop_id']
+        if isinstance(hid, dict):
+            sub_notes = _extract_hop_notations(hid, f'{label}.hop_id', _depth=_depth + 1)
+            if not sub_notes:
+                raise ValueError(f'{label}: 중첩 hop_id dict 에 홉 시작/도착 자리(from/to)가 없다 ({hid!r})')
+            for sub_tag, ha, hb in sub_notes:
+                out.append((f'hop_id.{sub_tag}', ha, hb))
+        else:
+            ha, hb = _parse_hop_pair(hid, label)
+            out.append(('hop_id', ha, hb))
     for ka, kb, tag in (('from', 'to', 'from/to'), ('from_site', 'to_site', 'from_site/to_site')):
         has_a = (ka in spec and spec[ka] is not None)
         has_b = (kb in spec and spec[kb] is not None)
@@ -3290,7 +3404,7 @@ def _same_strict_sign(a, b):
     return (a > 0 and b > 0) or (a < 0 and b < 0)
 
 
-def gate_g0(inp, dec, *, host_dft=None, manifest=None):
+def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
     """G0 (UMA ↔ DFT · 카드 §4) ①–⑥ — 하나라도 못 넘거나 값이 없으면 불통과 (멈춤 → 사용자 결정).
     P0-1/FK: CuI · Zr 두 묶음 필수 · UMA/DFT 양쪽 단위 명시 · D07 앞방향 11 + 역방향 8 역할 완전성 ·
     양쪽 원소 순서/좌표/자리표/공공목록(0개도 명시 []) 구조 대조 + 국소 집합 직접 재계산 ·
@@ -3301,7 +3415,12 @@ def gate_g0(inp, dec, *, host_dft=None, manifest=None):
     d08 = need(dec, 'D08')
     if host_dft is None and isinstance(manifest, dict):
         host_dft = _get(manifest, 'host.dft')
+    if host_uma is None and isinstance(manifest, dict):
+        host_uma = _get(manifest, 'host.uma')
+        if host_uma is None:
+            raise ValueError('봉인 매니페스트 host.uma 격자 정보 누락')
     dft_ref = _sealed_dft_host_3x3x3(host_dft)
+    uma_ref = _sealed_uma_host_3x3x3(host_uma) if host_uma is not None else None
     crit = {}
     energy_gh_by_fwd_role = {}
     e4_structs = {}
@@ -3492,6 +3611,18 @@ def gate_g0(inp, dec, *, host_dft=None, manifest=None):
                 if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:
                     a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)
             a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=a_hint)
+            if f.get('a_conv_A') is not None and (not _num(f['a_conv_A']) or float(f['a_conv_A']) <= 0):
+                raise ValueError(f"{f['set']}:{role}: 선언 a_conv_A 가 유한한 양수가 아니다 ({f['a_conv_A']!r})")
+            if f.get('cell_A') is not None:
+                c_chk = np.asarray(f['cell_A'], float)
+                if c_chk.shape != (3, 3) or not np.isfinite(c_chk).all() or abs(float(np.linalg.det(c_chk))) <= 1e-6:
+                    raise ValueError(f"{f['set']}:{role}: 선언 cell_A 가 유효한 비퇴화 3×3 행렬이 아니다")
+            if f.get('cell_A') is not None and f.get('a_conv_A') is not None:
+                _a_decl = float(f['a_conv_A'])
+                _decl_ref = {'cell_A': cell3.L * (_a_decl / 4.0), 'vol_A3': 27.0 * (_a_decl ** 3) / 4.0}
+                ok_cons, why_cons = _cell_matches_dft_host(f['cell_A'], _decl_ref)
+                if not ok_cons:
+                    raise ValueError(f"{f['set']}:{role}: 선언 cell_A 와 a_conv_A ({_a_decl:.6f} Å) 가 서로 모순된다 ({why_cons})")
             if f['set'] == 'reverse':
                 if f.get('cell_A') is not None:
                     ok_rc, why_rc = _cell_matches_dft_host(f['cell_A'], dft_ref)
@@ -3508,6 +3639,23 @@ def gate_g0(inp, dec, *, host_dft=None, manifest=None):
                             f"reverse:{role}: 좌표 추정 격자 ({a_c:.5f} Å) ≠ 봉인 host.dft ({dft_ref['a_conv_A']:.5f} Å)"
                         )
                     a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=dft_ref['a_conv_A'])
+            elif f['set'] == 'forward' and uma_ref is not None:
+                if f.get('cell_A') is not None:
+                    ok_fc, why_fc = _cell_matches_dft_host(f['cell_A'], uma_ref)
+                    if not ok_fc:
+                        raise ValueError(f"forward:{role}: 선언 cell_A ≠ 봉인 host.uma 3×3×3 셀 ({why_fc})")
+                if f.get('a_conv_A') is not None:
+                    if not _num(f['a_conv_A']) or abs(float(f['a_conv_A']) - uma_ref['a_conv_A']) > 5e-4:
+                        raise ValueError(
+                            f"forward:{role}: 선언 a_conv_A ({f['a_conv_A']!r}) ≠ 봉인 host.uma ({uma_ref['a_conv_A']:.6f} Å)"
+                        )
+                a_pos_f = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None)
+                if abs(a_pos_f - uma_ref['a_conv_A']) / uma_ref['a_conv_A'] > 0.005:
+                    raise ValueError(
+                        f"forward:{role}: 좌표 추정 격자 ({a_pos_f:.5f} Å) ≠ 봉인 host.uma ({uma_ref['a_conv_A']:.5f} Å)"
+                    )
+                if f.get('a_conv_A') is None and f.get('cell_A') is None:
+                    a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=uma_ref['a_conv_A'])
             dop_atom_idx = [i for i, sym in enumerate(syms_u) if sym not in ('Li', 'S')]
             sc_row = site_check(pu_aligned, cell3, a_c, smap_norm, dop_atom_idx, symbols=syms_u)
             if sc_row['reconstructed']:
@@ -3814,6 +3962,7 @@ def gate_g0(inp, dec, *, host_dft=None, manifest=None):
         hops_meta = {}
         for k in ('Zr', 'CuI'):
             e3k = inp['E3_escape'][k]
+            chosen_u_dec = None
             u, d = e3k['uma'], e3k['dft']
             if not _all_ok([u, d]) or u.get('unit') != 'eV' or d.get('unit') != 'eV':
                 raise KeyError(f'{k} 탈출 장벽이 ok · eV 아님 (C* 에 첫 껍질 공공이 없으면 ⑥ 을 못 본다 → 멈춤)')
@@ -3879,6 +4028,14 @@ def gate_g0(inp, dec, *, host_dft=None, manifest=None):
                 hops_meta[k] = {'from': hi['from'], 'to': hi['to'], 'canon_key': list(hi['canon_key']),
                                 'n_escape_hops': len(hi['hops']), 'initial_geometry_hash': ep_i_gh, 'final_geometry_hash': ep_f_gh}
             rows6[k] = abs(_dec_sub(u['value'], d['value'])) <= _to_dec(THRESH['G0_6_E3_abs'][0])
+            if chosen_u_dec is not None:
+                t6_dec = _to_dec(THRESH['G0_6_E3_abs'][0])
+                chosen_pass = abs(chosen_u_dec - _to_dec(d['value'])) <= t6_dec
+                if chosen_pass != rows6[k]:
+                    raise ValueError(
+                        f"{k} E3 요약 uma({u['value']}) 판정({rows6[k]}) ≠ 선택된 UMA 홉 원값({chosen_u_dec} eV) 판정({chosen_pass}) — 경계 반올림 불일치 보류"
+                    )
+                rows6[k] = chosen_pass
         put('6', all(rows6.values()), per=rows6, zr_neb_state=neb_zr_state, zr_dft_ground_state=dft_lower_zr, hops=hops_meta)
     except (KeyError, TypeError, ValueError, TypedError) as e:
         put('6', None, why=str(e))
@@ -6459,6 +6616,7 @@ def _selftest():
         mf_mpf = os.path.join(td_cli, 'mpf_m.json')
         sf_mpf = os.path.join(td_cli, 'mpf_shell.json')
         _dump(mm, mf_mpf)
+        _mpf_before_bytes = open(mf_mpf, 'rb').read()
         _dump({'date': '2026-12-13', 'mp_database_version': 'fixture', 'window_eV_per_atom': 0.10, 'missing': [],
                'chemsys': {c_: {'docs': [{'material_id': 'mp-1'}], 'selected': [{'material_id': 'mp-2'}]}
                            for c_ in mm['mp_snapshot']['chemsys']}}, sf_mpf)
@@ -6472,7 +6630,8 @@ def _selftest():
             and raises(lambda: seal_manifest(_filled_fixture(tpl_iso)), ReadoutRefused)
             and any('a_conv_A' in msg_ and '양수' in msg_ for msg_ in manifest_missing(m_a0_noprim))
             and rc_tamp_chk == 2 and rc_ok_chk == 0 and rc_mpf == 2
-            and raises(lambda: seal_manifest(_load(mf_mpf)), ReadoutRefused),
+            and open(mf_mpf, 'rb').read() == _mpf_before_bytes
+            and raises(lambda: seal_manifest(_load(mf_mpf), shell_manifest=sf_mpf), ReadoutRefused),
             'FN P1-1/P2 매니페스트: 30칸 타입/양수격자/64-hex/PP지정·중복/MP selected⊆all 전부 거부 + deepcopy + 봉인후 manifest-check/mp-fill 거부')
 
         # ── FQ R5 회귀 검증 (P0-1 · P0-2 · P0-3 · P1 · P2) ─────────────────────────────────
@@ -6794,10 +6953,28 @@ def _selftest():
         _snap_sm['chemsys']['Li-S-Zr']['n_docs'] = len(_snap_sm['chemsys']['Li-S-Zr']['docs'])
         _snap_sm['chemsys']['Li-S-Zr']['selected'] = _DE_fq.select_shell(_snap_sm['chemsys']['Li-S-Zr']['docs'], 0.10)
         _dump(_snap_sm, _ft_raw_submiss)
+        def _inject_snap_m(snap_obj, raw_path):
+            _xm = copy.deepcopy(mm)
+            _ent = {
+                cs_: {'all': [d_['material_id'] for d_ in v_['docs']],
+                      'selected': [d_['material_id'] for d_ in v_['selected']],
+                      'docs': [_mp_doc_record(d_) for d_ in v_['docs']],
+                      **({'subsystems': list(v_['subsystems'])} if isinstance(v_.get('subsystems'), list) else {}),
+                      **({'n_docs': v_['n_docs']} if 'n_docs' in v_ else {})}
+                for cs_, v_ in snap_obj['chemsys'].items()
+            }
+            _rsha = _sha256_file(raw_path)
+            _xm['mp_snapshot'].update({'query_date': snap_obj.get('date'), 'db_version': snap_obj.get('mp_database_version'),
+                                       'entries': _ent, 'manifest_shell_sha256': _rsha,
+                                       'source_binding_sha256': _mp_snapshot_binding_digest(
+                                           snap_obj.get('date'), snap_obj.get('mp_database_version'), _rsha, _ent)})
+            return _xm
         _ft_mf_sm = os.path.join(td_cli, 'ft_mf_sm.json')
         _dump(mm, _ft_mf_sm)
+        _ft_sm_before = open(_ft_mf_sm, 'rb').read()
         _rc_sm = _sp.run([sys.executable, os.path.abspath(__file__), 'mp-fill', '--manifest', _ft_mf_sm, '--shell-manifest', _ft_raw_submiss],
                          capture_output=True, text=True).returncode
+        _m_ft_sm_dir = _inject_snap_m(_snap_sm, _ft_raw_submiss)
         _ft_raw_wrongchem = os.path.join(td_cli, 'ft_raw_wrongchem.json')
         _snap_wc = copy.deepcopy(_fq_snap)
         _snap_wc['chemsys']['Li-S-Zr']['docs'] = copy.deepcopy(_snap_wc['chemsys']['Cu-Li-S']['docs'])
@@ -6806,8 +6983,10 @@ def _selftest():
         _dump(_snap_wc, _ft_raw_wrongchem)
         _ft_mf_wc = os.path.join(td_cli, 'ft_mf_wc.json')
         _dump(mm, _ft_mf_wc)
+        _ft_wc_before = open(_ft_mf_wc, 'rb').read()
         _rc_wc = _sp.run([sys.executable, os.path.abspath(__file__), 'mp-fill', '--manifest', _ft_mf_wc, '--shell-manifest', _ft_raw_wrongchem],
                          capture_output=True, text=True).returncode
+        _m_ft_wc_dir = _inject_snap_m(_snap_wc, _ft_raw_wrongchem)
         _m_ft_foreign = copy.deepcopy(_m_ft_ok)
         _m_ft_foreign['mp_snapshot'].pop('source_binding_sha256', None)
         _m_ft_foreign['mp_snapshot']['entries']['Li-S-Zr']['docs'].append(
@@ -6822,8 +7001,10 @@ def _selftest():
         _dump(_snap_nd, _ft_raw_ndocs)
         _ft_mf_nd = os.path.join(td_cli, 'ft_mf_nd.json')
         _dump(mm, _ft_mf_nd)
+        _ft_nd_before = open(_ft_mf_nd, 'rb').read()
         _rc_nd = _sp.run([sys.executable, os.path.abspath(__file__), 'mp-fill', '--manifest', _ft_mf_nd, '--shell-manifest', _ft_raw_ndocs],
                          capture_output=True, text=True).returncode
+        _m_ft_nd_dir = _inject_snap_m(_snap_nd, _ft_raw_ndocs)
         _ft_pp_dir = os.path.join(td_cli, 'ft_pp')
         _ft_pp_sub = os.path.join(_ft_pp_dir, 'other')
         os.makedirs(_ft_pp_sub, exist_ok=True)
@@ -6851,13 +7032,16 @@ def _selftest():
             and raises(lambda: seal_manifest(_m_ft_ok, shell_manifest=_ft_raw_null), ReadoutRefused)
             and any('JSON 객체' in x_ for x_ in manifest_missing(_m_ft_ok, shell_manifest=_ft_raw_null))
             and any('SHA-256' in x_ for x_ in manifest_missing(_m_ft_ok, shell_manifest=_ft_raw_null))
-            and _rc_sm == 2 and raises(lambda: seal_manifest(_load(_ft_mf_sm)), ReadoutRefused)
-            and raises(lambda: seal_manifest(_load(_ft_mf_sm), shell_manifest=_ft_raw_submiss), ReadoutRefused)
-            and _rc_wc == 2 and raises(lambda: seal_manifest(_load(_ft_mf_wc)), ReadoutRefused)
-            and raises(lambda: seal_manifest(_load(_ft_mf_wc), shell_manifest=_ft_raw_wrongchem), ReadoutRefused)
+            and _rc_sm == 2 and open(_ft_mf_sm, 'rb').read() == _ft_sm_before
+            and raises(lambda: seal_manifest(_m_ft_sm_dir), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_ft_sm_dir, shell_manifest=_ft_raw_submiss), ReadoutRefused)
+            and _rc_wc == 2 and open(_ft_mf_wc, 'rb').read() == _ft_wc_before
+            and raises(lambda: seal_manifest(_m_ft_wc_dir), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_ft_wc_dir, shell_manifest=_ft_raw_wrongchem), ReadoutRefused)
             and raises(lambda: seal_manifest(_m_ft_foreign), ReadoutRefused)
-            and _rc_nd == 2 and raises(lambda: seal_manifest(_load(_ft_mf_nd)), ReadoutRefused)
-            and raises(lambda: seal_manifest(_load(_ft_mf_nd), shell_manifest=_ft_raw_ndocs), ReadoutRefused)
+            and _rc_nd == 2 and open(_ft_mf_nd, 'rb').read() == _ft_nd_before
+            and raises(lambda: seal_manifest(_m_ft_nd_dir), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_ft_nd_dir, shell_manifest=_ft_raw_ndocs), ReadoutRefused)
             and raises(lambda: seal_manifest(_m_pp_subdir), ReadoutRefused)
             and raises(lambda: seal_manifest(_m_pp_bslash), ReadoutRefused)
             and any('순수 파일명' in x_ and 'Zr' in x_ for x_ in _diag_pp_sub)
@@ -7065,35 +7249,38 @@ def _selftest():
             _mf_p = os.path.join(td_cli, f'fw_mp_{tag_s}_mf.json')
             _dump(snap_obj, _raw_p)
             _dump(mm, _mf_p)
+            _before_b = open(_mf_p, 'rb').read()
             _rc_f = _sp.run([sys.executable, os.path.abspath(__file__), 'mp-fill', '--manifest', _mf_p, '--shell-manifest', _raw_p],
                             capture_output=True, text=True).returncode
-            return _rc_f, _load(_mf_p), _raw_p
-        _rc_fw_ok, _m_fw_ok, _raw_fw_ok = _fw_mp_run('ok', _fw_snap)
+            _unchanged = (open(_mf_p, 'rb').read() == _before_b)
+            _m_out = _load(_mf_p) if _rc_f == 0 else _inject_snap_m(snap_obj, _raw_p)
+            return _rc_f, _m_out, _raw_p, _unchanged
+        _rc_fw_ok, _m_fw_ok, _raw_fw_ok, _ = _fw_mp_run('ok', _fw_snap)
         _snap_omit_li2s = copy.deepcopy(_fw_snap)
         _snap_omit_li2s['chemsys']['Cu-I-Li-S']['docs'] = [
             d_ for d_ in _snap_omit_li2s['chemsys']['Cu-I-Li-S']['docs'] if d_['material_id'] != 'mp-201']
         _snap_omit_li2s['chemsys']['Cu-I-Li-S']['n_docs'] = len(_snap_omit_li2s['chemsys']['Cu-I-Li-S']['docs'])
         _snap_omit_li2s['chemsys']['Cu-I-Li-S']['selected'] = _DE_fq.select_shell(_snap_omit_li2s['chemsys']['Cu-I-Li-S']['docs'], 0.10)
-        _rc_fw_oli2s, _m_fw_oli2s, _raw_fw_oli2s = _fw_mp_run('oli2s', _snap_omit_li2s)
+        _rc_fw_oli2s, _m_fw_oli2s, _raw_fw_oli2s, _u_oli2s = _fw_mp_run('oli2s', _snap_omit_li2s)
         _snap_omit_cu2s = copy.deepcopy(_fw_snap)
         _snap_omit_cu2s['chemsys']['Cu-Li-S']['docs'] = [
             d_ for d_ in _snap_omit_cu2s['chemsys']['Cu-Li-S']['docs'] if d_['material_id'] != 'mp-302']
         _snap_omit_cu2s['chemsys']['Cu-Li-S']['n_docs'] = len(_snap_omit_cu2s['chemsys']['Cu-Li-S']['docs'])
         _snap_omit_cu2s['chemsys']['Cu-Li-S']['selected'] = _DE_fq.select_shell(_snap_omit_cu2s['chemsys']['Cu-Li-S']['docs'], 0.10)
-        _rc_fw_ocu2s, _m_fw_ocu2s, _raw_fw_ocu2s = _fw_mp_run('ocu2s', _snap_omit_cu2s)
+        _rc_fw_ocu2s, _m_fw_ocu2s, _raw_fw_ocu2s, _u_ocu2s = _fw_mp_run('ocu2s', _snap_omit_cu2s)
         _snap_id_dis = copy.deepcopy(_fw_snap)
         next(d_ for d_ in _snap_id_dis['chemsys']['Cu-Li-S']['docs'] if d_['material_id'] == 'mp-302')['energy_above_hull'] = 0.20
         _snap_id_dis['chemsys']['Cu-Li-S']['selected'] = _DE_fq.select_shell(_snap_id_dis['chemsys']['Cu-Li-S']['docs'], 0.10)
-        _rc_fw_iddis, _m_fw_iddis, _raw_fw_iddis = _fw_mp_run('iddis', _snap_id_dis)
+        _rc_fw_iddis, _m_fw_iddis, _raw_fw_iddis, _u_iddis = _fw_mp_run('iddis', _snap_id_dis)
         _snap_emp_zr = copy.deepcopy(_fw_snap)
         _snap_emp_zr['chemsys']['Li-S-Zr']['docs'] = [
             d_ for d_ in _snap_emp_zr['chemsys']['Li-S-Zr']['docs'] if 'Zr' not in d_['formula_pretty']]
         _snap_emp_zr['chemsys']['Li-S-Zr']['n_docs'] = len(_snap_emp_zr['chemsys']['Li-S-Zr']['docs'])
         _snap_emp_zr['chemsys']['Li-S-Zr']['selected'] = _DE_fq.select_shell(_snap_emp_zr['chemsys']['Li-S-Zr']['docs'], 0.10)
-        _rc_fw_ezr, _m_fw_ezr, _raw_fw_ezr = _fw_mp_run('ezr', _snap_emp_zr)
+        _rc_fw_ezr, _m_fw_ezr, _raw_fw_ezr, _u_ezr = _fw_mp_run('ezr', _snap_emp_zr)
         _snap_sel_conf = copy.deepcopy(_fw_snap)
         next(z_ for z_ in _snap_sel_conf['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-302')['formula_pretty'] = 'AgCl'
-        _rc_fw_sconf, _m_fw_sconf, _raw_fw_sconf = _fw_mp_run('sconf', _snap_sel_conf)
+        _rc_fw_sconf, _m_fw_sconf, _raw_fw_sconf, _u_sconf = _fw_mp_run('sconf', _snap_sel_conf)
         # Non-elemental exact LP cone feasibility: {Li2S, ZrS2} feasible for Li50ZrS27; {Li2S, ZrS3, S} rank-3 but alpha_S=-1 infeasible!
         _bal_ok, _ = _mp_can_balance_target({'Li': 50, 'Zr': 1, 'S': 27},
                                             [{'formula_pretty': 'Li2S'}, {'formula_pretty': 'ZrS2'}])
@@ -7109,6 +7296,7 @@ def _selftest():
             and _rc_fw_ezr == 2 and raises(lambda: seal_manifest(_m_fw_ezr), ReadoutRefused)
             and raises(lambda: seal_manifest(_m_fw_ezr, shell_manifest=_raw_fw_ezr), ReadoutRefused)
             and _rc_fw_sconf == 2 and raises(lambda: seal_manifest(_m_fw_sconf, shell_manifest=_raw_fw_sconf), ReadoutRefused)
+            and _u_oli2s and _u_ocu2s and _u_iddis and _u_ezr and _u_sconf
             and _bal_ok and (not _bal_neg),
             'FW P0-1/P2: 공통 부분계 ID·선택필드 일치 · empty_zr/비음콘 LP 수지 · 원본 selected 중복 필드(AgCl≠Cu2S) 검증')
 
@@ -7262,6 +7450,218 @@ def _selftest():
             and gate_g0(_fw_omit_fin_rhash, DEC)['criteria']['6']['passed'] is None
             and gate_g0(_fw_tie_4b_on_8c, DEC)['criteria']['6']['passed'] is None,
             'FW P0-4/P1: Zr 4b 846 검색 문법(C*/second) · from/to/모순 hop_id/중복+hop_id/선택행 해시 누락 · Zr 동률 site≠NEB 자리 전부 보류')
+
+        # ── FZ R8 회귀 검증 (P0-1 · P0-2 · P1 · P2-1 · P2-2 · P3) ─────────────────────────────────
+        # FZ P0-1 + P2-1 + P3: 소수/비정수/괄호배수 화학식 거부 · LiS 무S 정상 대조 · selected bool 엄격타입/xyz_file 검증 · mp-fill 실패 시 기존 파일 보존
+        def _fz_no_s_snap(extra_formula, extra_nsites=2):
+            _sn = copy.deepcopy(_fw_snap)
+            for _cs_k, _ent_v in _sn['chemsys'].items():
+                _ent_v['docs'] = [d_ for d_ in _ent_v['docs'] if d_['formula_pretty'] != 'S']
+                _ent_v['docs'].append({
+                    'material_id': 'mp-299', 'formula_pretty': extra_formula,
+                    'energy_above_hull': 0.0, 'theoretical': True, 'deprecated': False, 'nsites': extra_nsites,
+                })
+                _ent_v['n_docs'] = len(_ent_v['docs'])
+                _ent_v['selected'] = _DE_fq.select_shell(_ent_v['docs'], 0.10)
+            return _sn
+        _rc_fz_frac, _m_fz_frac, _raw_fz_frac, _u_fz_frac = _fw_mp_run('fz_frac', _fz_no_s_snap('Li1.9S', 29))
+        _rc_fz_eqint, _m_fz_eqint, _raw_fz_eqint, _u_fz_eqint = _fw_mp_run('fz_eqint', _fz_no_s_snap('Li19S10', 29))
+        _rc_fz_valid_nos, _m_fz_valid_nos, _raw_fz_valid_nos, _ = _fw_mp_run('fz_valid_nos', _fz_no_s_snap('LiS', 2))
+        _rc_fz_paren, _m_fz_paren, _raw_fz_paren, _u_fz_paren = _fw_mp_run('fz_paren', _fz_no_s_snap('Li2(LiS)2', 6))
+        _bal_frac_ok, _ = _mp_can_balance_target({'Li': 50, 'Zr': 1, 'S': 27},
+                                                 [{'formula_pretty': 'Li2S'}, {'formula_pretty': 'Li1.9S'}, {'formula_pretty': 'Zr'}])
+        _bal_lis_ok, _ = _mp_can_balance_target({'Li': 50, 'Zr': 1, 'S': 27},
+                                                [{'formula_pretty': 'Li2S'}, {'formula_pretty': 'LiS'}, {'formula_pretty': 'Zr'}])
+        _snap_int1 = copy.deepcopy(_fw_snap)
+        next(z_ for z_ in _snap_int1['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')['theoretical'] = 1
+        _rc_fz_int1, _m_fz_int1, _raw_fz_int1, _u_fz_int1 = _fw_mp_run('fz_int1', _snap_int1)
+        _snap_obs0 = copy.deepcopy(_fw_snap)
+        for _cs_k in ('Cu-I-Li-S', 'Li-S-Zr', 'Cu-Li-S', 'Li-S-Se'):
+            if _cs_k in _snap_obs0['chemsys']:
+                _snap_obs0['chemsys'][_cs_k]['docs'].append({
+                    'material_id': 'mp-298', 'formula_pretty': 'LiS', 'energy_above_hull': 0.20,
+                    'theoretical': False, 'deprecated': False, 'nsites': 2,
+                })
+                _snap_obs0['chemsys'][_cs_k]['n_docs'] = len(_snap_obs0['chemsys'][_cs_k]['docs'])
+                _snap_obs0['chemsys'][_cs_k]['selected'] = _DE_fq.select_shell(_snap_obs0['chemsys'][_cs_k]['docs'], 0.10)
+        next(z_ for z_ in _snap_obs0['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-298')['theoretical'] = 0
+        _rc_fz_obs0, _m_fz_obs0, _raw_fz_obs0, _u_fz_obs0 = _fw_mp_run('fz_obs0', _snap_obs0)
+        _snap_dep0 = copy.deepcopy(_fw_snap)
+        next(z_ for z_ in _snap_dep0['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')['deprecated'] = 0
+        _rc_fz_dep0, _m_fz_dep0, _raw_fz_dep0, _u_fz_dep0 = _fw_mp_run('fz_dep0', _snap_dep0)
+        _snap_xyz = copy.deepcopy(_fw_snap)
+        for _z_x in _snap_xyz['chemsys']['Cu-I-Li-S']['selected']:
+            _z_x['xyz_file'] = f"{_z_x['formula_pretty']}__{_z_x['material_id']}.extxyz"
+        _rc_fz_xyz_ok, _m_fz_xyz_ok, _raw_fz_xyz_ok, _ = _fw_mp_run('fz_xyz_ok', _snap_xyz)
+        _snap_xyz_bad = copy.deepcopy(_snap_xyz)
+        next(z_ for z_ in _snap_xyz_bad['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')['xyz_file'] = 'S__mp-3.extxyz'
+        _rc_fz_xyz_bad, _m_fz_xyz_bad, _raw_fz_xyz_bad, _u_fz_xyz_bad = _fw_mp_run('fz_xyz_bad', _snap_xyz_bad)
+        chk(_mp_strict_formula_counts('Li2S') == {'Li': 2, 'S': 1}
+            and _mp_strict_formula_counts('Li19S10') == {'Li': 19, 'S': 10}
+            and _mp_strict_formula_counts('Li2(PS4)') == {'Li': 2, 'P': 1, 'S': 4}
+            and _mp_strict_formula_counts('Li1.9S') is None
+            and _mp_strict_formula_counts('Li2(PS4)2') is None
+            and _mp_strict_formula_counts('Li0S') is None
+            and _mp_strict_formula_counts('Li02S') is None
+            and _mp_strict_formula_counts('Li1e2S') is None
+            and _mp_strict_formula_counts(' Li2S ') is None
+            and (not _bal_frac_ok) and _bal_lis_ok
+            and _rc_fz_valid_nos == 0 and bool(verify_sealed(seal_manifest(_m_fz_valid_nos, shell_manifest=_raw_fz_valid_nos), shell_manifest=_raw_fz_valid_nos))
+            and _rc_fz_frac == 2 and _u_fz_frac
+            and raises(lambda: seal_manifest(_m_fz_frac), ReadoutRefused)
+            and raises(lambda: seal_manifest(_m_fz_frac, shell_manifest=_raw_fz_frac), ReadoutRefused)
+            and _rc_fz_eqint == 2 and _u_fz_eqint
+            and raises(lambda: seal_manifest(_m_fz_eqint), ReadoutRefused)
+            and _rc_fz_paren == 2 and _u_fz_paren
+            and raises(lambda: seal_manifest(_m_fz_paren), ReadoutRefused)
+            and _rc_fz_int1 == 2 and _u_fz_int1
+            and raises(lambda: seal_manifest(_m_fz_int1, shell_manifest=_raw_fz_int1), ReadoutRefused)
+            and _rc_fz_obs0 == 2 and _u_fz_obs0
+            and raises(lambda: seal_manifest(_m_fz_obs0, shell_manifest=_raw_fz_obs0), ReadoutRefused)
+            and _rc_fz_dep0 == 2 and _u_fz_dep0
+            and raises(lambda: seal_manifest(_m_fz_dep0, shell_manifest=_raw_fz_dep0), ReadoutRefused)
+            and _rc_fz_xyz_ok == 0
+            and _rc_fz_xyz_bad == 2 and _u_fz_xyz_bad
+            and raises(lambda: seal_manifest(_m_fz_xyz_bad, shell_manifest=_raw_fz_xyz_bad), ReadoutRefused),
+            'FZ P0-1/P2-1/P3: 소수·괄호배수 화학식 차단(LiS 무S 통과) · selected bool/deprecated/xyz_file 엄격 검증 · mp-fill 실패 시 원파일 보존')
+
+        # FZ P0-2: 순방향 G0 셀 ↔ 봉인 host.uma 검증 (단일/전체 1.01배 · cell_A 단독 모순 · a_conv_A 단독 · 무힌트 좌표 · DFT↔UMA 혼용 · CLI readout)
+        def _fz_uma_fwd(g_src, scale_mult=1.0, roles=None, *, set_cell=True, set_a=True, scale_pos=True):
+            _w = copy.deepcopy(g_src)
+            _rset = set(G0_FORWARD_ROLES) if roles is None else set(roles)
+            for _rr in _w['forces']:
+                if _rr['set'] == 'forward':
+                    _sc_this = _fw_uscale * (scale_mult if _rr['role'] in _rset else 1.0)
+                    if set_a:
+                        _rr['a_conv_A'] = a * _sc_this
+                    else:
+                        _rr.pop('a_conv_A', None)
+                    if set_cell:
+                        _rr['cell_A'] = (_A_e4 * (3.0 * a / math.sqrt(2.0)) * _sc_this).tolist()
+                    else:
+                        _rr.pop('cell_A', None)
+                    if scale_pos:
+                        for _pk in ('positions', 'positions_uma', 'positions_dft'):
+                            _rr[_pk] = np.asarray(_rr[_pk], float) * _sc_this
+                elif _rr['set'] == 'reverse':
+                    _rr['a_conv_A'] = a
+                    _rr['cell_A'] = (_A_e4 * (3.0 * a / math.sqrt(2.0))).tolist()
+            return _w
+
+        _fz_good_g0 = _fz_uma_fwd(gi0)
+        _fz_fwd_all101 = _fz_uma_fwd(gi0, 1.01)
+        _fz_fwd_cui101 = _fz_uma_fwd(gi0, 1.01, roles=['CuI_cstar'])
+        _fz_fwd_z4s101 = _fz_uma_fwd(gi0, 1.01, roles=['Zr4b_second'])
+        _fz_fwd_cell_only_conflict = copy.deepcopy(_fz_good_g0)
+        next(r_ for r_ in _fz_fwd_cell_only_conflict['forces'] if r_['role'] == 'CuI_cstar')['cell_A'] = (
+            _A_e4 * (3.0 * a / math.sqrt(2.0)) * _fw_uscale * 1.01
+        ).tolist()
+        _fz_fwd_cell_only_noa = copy.deepcopy(_fz_fwd_cell_only_conflict)
+        next(r_ for r_ in _fz_fwd_cell_only_noa['forces'] if r_['role'] == 'CuI_cstar').pop('a_conv_A', None)
+        _fz_fwd_a_only_nocell = copy.deepcopy(_fz_good_g0)
+        _r_aonly = next(r_ for r_ in _fz_fwd_a_only_nocell['forces'] if r_['role'] == 'CuI_cstar')
+        _r_aonly.pop('cell_A', None)
+        _r_aonly['a_conv_A'] = a * _fw_uscale * 1.01
+        _fz_fwd_pos_only_nohint = copy.deepcopy(_fz_good_g0)
+        _r_ponly = next(r_ for r_ in _fz_fwd_pos_only_nohint['forces'] if r_['role'] == 'CuI_cstar')
+        _r_ponly.pop('cell_A', None)
+        _r_ponly.pop('a_conv_A', None)
+        for _pk in ('positions', 'positions_uma', 'positions_dft'):
+            _r_ponly[_pk] = np.asarray(_r_ponly[_pk], float) * 1.01
+        _fz_fwd_dft_swap = copy.deepcopy(_fz_good_g0)
+        _r_dsw = next(r_ for r_ in _fz_fwd_dft_swap['forces'] if r_['role'] == 'undoped')
+        _r_dsw['a_conv_A'] = a
+        _r_dsw['cell_A'] = (_A_e4 * (3.0 * a / math.sqrt(2.0))).tolist()
+
+        def _fz_cli_ro(tag_r, g0_obj):
+            _rf = os.path.join(td_cli, f'fz_ro_{tag_r}.json')
+            _of = os.path.join(td_cli, f'fz_out_{tag_r}.json')
+            _dump({'manifest_sha256': sha, 'g0': g0_obj, 'g1': _g1_cli_pass}, _rf)
+            _cp = _sp.run([sys.executable, os.path.abspath(__file__), 'readout', '--manifest', mf_ro, '--results', _rf, '--out', _of],
+                          capture_output=True, text=True)
+            return _cp.returncode, (_load(_of) if os.path.isfile(_of) else {})
+
+        _rc_fz_ro_good, _out_fz_ro_good = _fz_cli_ro('good', _fz_good_g0)
+        _rc_fz_ro_f101, _out_fz_ro_f101 = _fz_cli_ro('f101', _fz_fwd_all101)
+        _rc_fz_ro_cui101, _out_fz_ro_cui101 = _fz_cli_ro('cui101', _fz_fwd_cui101)
+        chk(gate_g0(_fz_good_g0, DEC, manifest=sealed)['pass'] is True
+            and gate_g0(_fz_fwd_all101, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_cui101, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_z4s101, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_cell_only_conflict, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_cell_only_conflict, DEC)['pass'] is False
+            and gate_g0(_fz_fwd_cell_only_noa, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_a_only_nocell, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_pos_only_nohint, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_dft_swap, DEC, manifest=sealed)['pass'] is False
+            and _rc_fz_ro_good == 0 and _out_fz_ro_good.get('G0', {}).get('pass') is True and _out_fz_ro_good.get('G1', {}).get('state') == 'pass'
+            and _rc_fz_ro_f101 == 0 and _out_fz_ro_f101.get('G0', {}).get('pass') is False and _out_fz_ro_f101.get('G1', {}).get('state') == 'not_evaluated'
+            and _rc_fz_ro_cui101 == 0 and _out_fz_ro_cui101.get('G0', {}).get('pass') is False and _out_fz_ro_cui101.get('G1', {}).get('state') == 'not_evaluated',
+            'FZ P0-2: 순방향 11역할 봉인 host.uma 대조(cell_A·a_conv_A·좌표추정·cell_A↔a_conv_A 모순·DFT 혼용) 및 CLI readout G0/G1 차단')
+
+        # FZ P1 + P2-2: E3 선택행 원값 직접 십진 판정(경계 반올림 보류) + 중첩 hop_id dict 대칭 정규화
+        def _fz_e3_case(base_g, raw_v, sum_v, dft_v=0.6):
+            _w = copy.deepcopy(base_g)
+            _e3z = _w['E3_escape']['Zr']
+            if 'uma_escape_hops' in _e3z:
+                _e3z['uma_escape_hops'][0]['uma'] = ok(raw_v, 'eV')
+            else:
+                _ep_zi = _inspect_g0_endpoint(_w, 'NEB_Zr_initial', _cell(3))
+                _ep_zf = _inspect_g0_endpoint(_w, 'NEB_Zr_final', _cell(3))
+                _hi0 = _validate_g0_escape_hop(_ep_zi, _ep_zf, _cell(3), DEC['D04'], 'NEB_Zr')
+                _e3z['uma_escape_hops'] = [{
+                    'from': _hi0['from'], 'to': _hi0['to'],
+                    'initial_geometry_hash': _ep_zi['gh'],
+                    'final_geometry_hash': _ep_zf['gh'],
+                    'uma': ok(raw_v, 'eV'),
+                }]
+            _e3z['uma'] = ok(sum_v, 'eV')
+            _e3z['dft'] = ok(dft_v, 'eV')
+            return _w
+
+        _fz_e3_at_1 = _fz_e3_case(_fz_good_g0, 0.5, 0.5)
+        _fz_e3_rec_1 = _fz_e3_case(_fz_good_g0, 0.4999999996, 0.4999999996)
+        _fz_e3_rnd_1 = _fz_e3_case(_fz_good_g0, 0.4999999996, 0.5)
+        _fz_e3_rnd_m = _fz_e3_case(_fq_low4b_4bneb, 0.4999999996, 0.5)
+        _fz_e3_ulp_m = _fz_e3_case(_fq_low4b_4bneb, math.nextafter(0.5, -math.inf), 0.5)
+        _fz_e3_rev_m = _fz_e3_case(_fq_low4b_4bneb, 0.5, 0.4999999996)
+        _rc_fz_e3_at, _out_fz_e3_at = _fz_cli_ro('e3_at', _fz_e3_at_1)
+        _rc_fz_e3_rnd, _out_fz_e3_rnd = _fz_cli_ro('e3_rnd', _fz_e3_rnd_1)
+
+        # Nested hop_id symmetry equivalence (CuI 8c & Zr 4b) vs genuinely conflicting nested hop_id
+        _fz_nest_cui_ok = copy.deepcopy(gi0)
+        _fz_nest_cui_ok['E3_escape']['CuI']['hop_id'] = {'from': 28, 'to': 6, 'from_site': 28, 'to_site': 7}
+        _fz_nest_cui_bad = copy.deepcopy(gi0)
+        _fz_nest_cui_bad['E3_escape']['CuI']['hop_id'] = {'from': 28, 'to': 6, 'from_site': 28, 'to_site': 1}
+        _fz_nest_4b_ok = copy.deepcopy(_fq_low4b_4bneb)
+        _ep_4b_i = _inspect_g0_endpoint(_fz_nest_4b_ok, 'NEB_Zr_initial', _cell(3))
+        _ep_4b_f = _inspect_g0_endpoint(_fz_nest_4b_ok, 'NEB_Zr_final', _cell(3))
+        _oi_4b = _ep_4b_i['orb']
+        _fm_4b = _oi_4b['fam']
+        _st_4b = _fm_4b.config_stabilizer(_oi_4b['x'], _oi_4b['v'])
+        _h4b = _validate_g0_escape_hop(_ep_4b_i, _ep_4b_f, _cell(3), DEC['D04'], 'NEB_Zr')
+        _pairs_4b = sorted({(int(_fm_4b.pLi[g_][_h4b['from']]), int(_fm_4b.pLi[g_][_h4b['to']])) for g_ in _st_4b})
+        if len(_pairs_4b) >= 2:
+            _fz_nest_4b_ok['E3_escape']['Zr']['hop_id'] = {
+                'from': _pairs_4b[0][0], 'to': _pairs_4b[0][1],
+                'from_site': _pairs_4b[1][0], 'to_site': _pairs_4b[1][1],
+            }
+        _fz_nest_empty = copy.deepcopy(gi0)
+        _fz_nest_empty['E3_escape']['CuI']['hop_id'] = {}
+        chk(gate_g0(_fz_e3_at_1, DEC, manifest=sealed)['pass'] is True
+            and gate_g0(_fz_e3_rec_1, DEC, manifest=sealed)['criteria']['6']['passed'] is False
+            and gate_g0(_fz_e3_rnd_1, DEC, manifest=sealed)['criteria']['6']['passed'] is None
+            and gate_g0(_fz_e3_rnd_m, DEC)['criteria']['6']['passed'] is None
+            and gate_g0(_fz_e3_ulp_m, DEC)['criteria']['6']['passed'] is None
+            and gate_g0(_fz_e3_rev_m, DEC)['criteria']['6']['passed'] is None
+            and _rc_fz_e3_at == 0 and _out_fz_e3_at.get('G0', {}).get('pass') is True and _out_fz_e3_at.get('G1', {}).get('state') == 'pass'
+            and _rc_fz_e3_rnd == 0 and _out_fz_e3_rnd.get('G0', {}).get('pass') is False and _out_fz_e3_rnd.get('G1', {}).get('state') == 'not_evaluated'
+            and len(_pairs_4b) >= 2
+            and gate_g0(_fz_nest_cui_ok, DEC)['pass'] is True
+            and gate_g0(_fz_nest_4b_ok, DEC)['pass'] is True
+            and gate_g0(_fz_nest_cui_bad, DEC)['criteria']['6']['passed'] is None
+            and gate_g0(_fz_nest_empty, DEC)['criteria']['6']['passed'] is None,
+            'FZ P1/P2-2: E3 선택행 원값 십진 판정 및 경계 반올림 보류(단일·다중·CLI) + 중첩 hop_id dict 대칭 정규화 및 모순 거부')
     print(f'selftest: {sum(ok_)}/{len(ok_)}')
     return 0 if all(ok_) else 1
 
@@ -7571,6 +7971,7 @@ def main():
             sys.exit(f"⛔ shell-fetch 창 {sm.get('window_eV_per_atom')} ≠ 카드 0.10")
         if sm.get('missing'):
             sys.exit(f"⛔ shell-fetch 에 빠진 부분계가 있다: {sm['missing']}")
+        m_cand = copy.deepcopy(m)
         try:
             if not isinstance(sm.get('chemsys'), dict):
                 raise TypeError('shell-fetch chemsys 가 dict 가 아니다')
@@ -7582,22 +7983,22 @@ def main():
                      **({'n_docs': v['n_docs']} if 'n_docs' in v else {})}
                 for cs, v in sm['chemsys'].items()}
             raw_sha_fill = _sha256_file(a.shell_manifest)
-            set_field(m, 'mp_snapshot.query_date', sm.get('date'))
-            set_field(m, 'mp_snapshot.db_version', sm.get('mp_database_version'))
-            set_field(m, 'mp_snapshot.entries', entries_filled)
-            set_field(m, 'mp_snapshot.manifest_shell_sha256', raw_sha_fill)
-            m['mp_snapshot']['source_binding_sha256'] = _mp_snapshot_binding_digest(
+            set_field(m_cand, 'mp_snapshot.query_date', sm.get('date'))
+            set_field(m_cand, 'mp_snapshot.db_version', sm.get('mp_database_version'))
+            set_field(m_cand, 'mp_snapshot.entries', entries_filled)
+            set_field(m_cand, 'mp_snapshot.manifest_shell_sha256', raw_sha_fill)
+            m_cand['mp_snapshot']['source_binding_sha256'] = _mp_snapshot_binding_digest(
                 sm.get('date'), sm.get('mp_database_version'), raw_sha_fill, entries_filled,
             )
         except (ReadoutRefused, KeyError, TypeError, AttributeError) as e:
             print(f'⛔ mp-fill 거부: {e}')
             return 2
-        _dump(m, a.manifest)
-        bad = [x for x in manifest_missing(m, shell_manifest=a.shell_manifest)
+        bad = [x for x in manifest_missing(m_cand, shell_manifest=a.shell_manifest)
                if ('MP' in x or 'mp_snapshot' in x) and x != '빈 칸 mp_snapshot.id_migration_note']
         if bad:
             print('⛔ MP 채움 검증 실패: ' + ' · '.join(bad))
             return 2
+        _dump(m_cand, a.manifest)
         print(f"MP {sm.get('mp_database_version')} · 계 {len(sm['chemsys'])} · ⚠ mp_snapshot.id_migration_note 는 id 옮김을 "
               f"확인한 뒤 manifest-set 으로 따로 채운다 (빈 칸이면 봉인 거부)")
         return 0
@@ -7648,8 +8049,9 @@ def main():
             return 3
         dec = decisions_from_manifest(m)
         dft_host_m = _get(m, 'host.dft')
+        uma_host_m = _get(m, 'host.uma')
         out = {'manifest_sha256': sha, 'date': date.today().isoformat()}
-        out['G0'] = gate_g0(res.get('g0', {}), dec, host_dft=dft_host_m)
+        out['G0'] = gate_g0(res.get('g0', {}), dec, host_dft=dft_host_m, host_uma=uma_host_m)
         g1in = res.get('g1') or {}
         out['G1'] = gate_g1(out['G0'], g1in.get('dgap_zr'), g1in.get('dgap_cui', failed('없음', 'eV')),
                             dgap_zr_alt=g1in.get('dgap_zr_alt'), zr_site_delta_eV=g1in.get('zr_site_delta_eV'),
