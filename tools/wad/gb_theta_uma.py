@@ -102,6 +102,7 @@ import argparse
 import csv
 import glob
 import hashlib
+import io
 import json
 import math
 import os
@@ -369,10 +370,10 @@ class Progress:
     def write(self):
         self.kv["wall_s"] = f"{time.time() - self.t0:.0f}"
         self.kv["at"] = time.strftime("%Y-%m-%d %H:%M:%S")
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            fh.write("".join(f"{k}={v}\n" for k, v in self.kv.items()))
-        os.replace(tmp, self.path)
+        _atomic_write_text(
+            self.path,
+            lambda fh: fh.write("".join(f"{k}={v}\n" for k, v in self.kv.items())),
+        )
 
     def say(self, msg, every=60.0, quiet=False):
         if quiet:
@@ -587,16 +588,25 @@ def stage1_ref_shas(ref_src=None):
     mp, sp = os.path.join(rdir, "manifest.json"), os.path.join(rdir, "SHA256SUMS")
     if not (os.path.isfile(mp) and os.path.isfile(sp)):
         raise Refuse(f"1 단계 정본 폴더 ({rdir}) 에 manifest.json · SHA256SUMS 가 없다")
-    msha, ssha = _sha(mp), _sha(sp)
+    with open(mp, "rb") as _fh_mp:
+        mp_bytes = _fh_mp.read()
+    with open(sp, "rb") as _fh_sp:
+        sp_bytes = _fh_sp.read()
+    msha = hashlib.sha256(mp_bytes).hexdigest()
+    ssha = hashlib.sha256(sp_bytes).hexdigest()
     if msha != STAGE1_MANIFEST_SHA256 or ssha != STAGE1_SUMS_SHA256:
         raise Refuse("1 단계 정본 manifest.json · SHA256SUMS 해시가 고정 정본과 다르다 (경로 무관 정본 핀 강제)")
-    man = json.load(open(mp, encoding="utf-8"))
+    man = json.loads(mp_bytes.decode("utf-8"))
     pts = man.get("points") or []
     main = [p for p in pts if p.get("kind") == "main"]
     kp = [p for p in pts if p.get("kind") == "kprobe"]
     if len(main) != len(G.DELTAS) or len(kp) != len(G.KPROBE_DELTAS) or len(pts) != len(main) + len(kp):
         raise Refuse("1 단계 정본 manifest 점 수가 15 + 2 = 17 이 아니다")
-    sums = _sums(sp)
+    sums = {}
+    for ln in sp_bytes.decode("utf-8").splitlines():
+        t_ = ln.split()
+        if len(t_) == 2:
+            sums[t_[1].lstrip("*")] = t_[0]
     want_names = {p["tag"] + ".in" for p in pts}
     if set(sums) != want_names or sums != STAGE1_IN_SHA256:
         raise Refuse("1 단계 정본 SHA256SUMS 목록/해시가 고정 정본 17 개 .in 과 일치하지 않는다")
@@ -727,19 +737,37 @@ def _clear_stale_out(out_json):
         os.remove(out_json)
 
 
+def _posix_entry_path(p):
+    """Resolve directory components POSIX-correctly (symlinks before '..') while keeping the final path component un-dereferenced."""
+    s = os.fspath(p)
+    if not s:
+        return ""
+    stripped = s.rstrip(os.sep) if s != os.sep else os.sep
+    if os.altsep:
+        stripped = stripped.rstrip(os.altsep) or os.sep
+    parent, leaf = os.path.split(stripped)
+    if leaf in ("", ".", ".."):
+        return os.path.realpath(stripped)
+    parent_real = os.path.realpath(parent or ".")
+    return os.path.join(parent_real, leaf)
+
+
 def _paths_alias(p1, p2):
     if not p1 or not p2:
         return False
+    s1, s2 = os.fspath(p1), os.fspath(p2)
     try:
-        s1, s2 = os.fspath(p1), os.fspath(p2)
-        if os.path.normpath(os.path.abspath(s1)) == os.path.normpath(os.path.abspath(s2)):
+        if os.path.exists(s1) and os.path.exists(s2) and os.path.samefile(s1, s2):
             return True
+    except OSError:
+        pass
+    try:
         if os.path.realpath(s1) == os.path.realpath(s2):
             return True
     except OSError:
         pass
     try:
-        if os.path.exists(p1) and os.path.exists(p2) and os.path.samefile(p1, p2):
+        if _posix_entry_path(s1) == _posix_entry_path(s2):
             return True
     except OSError:
         pass
@@ -747,33 +775,40 @@ def _paths_alias(p1, p2):
 
 
 def _expand_path_chain(p):
-    """Return deduplicated list of lexical path, normalized abspath, intermediate symlink hops, and realpath."""
+    """Return deduplicated list of raw path, POSIX intermediate symlink hops (honoring directory symlinks before '..'), and realpath."""
     if not p:
         return []
     out = []
-    seen = set()
+    seen_raw = set()
+    seen_entries = set()
 
     def _add(x):
-        if x and x not in seen:
-            seen.add(x)
+        if x and x not in seen_raw:
+            seen_raw.add(x)
             out.append(x)
 
     cur = os.fspath(p)
     _add(cur)
-    abs_cur = os.path.normpath(os.path.abspath(cur))
-    _add(abs_cur)
-    walk = abs_cur
+    walk = cur
     for _ in range(40):
-        if not os.path.islink(walk):
+        try:
+            step = _posix_entry_path(walk)
+        except OSError:
+            break
+        _add(step)
+        if step in seen_entries:
+            break
+        seen_entries.add(step)
+        if not os.path.islink(step):
             break
         try:
-            target = os.readlink(walk)
+            target = os.readlink(step)
         except OSError:
             break
         if not os.path.isabs(target):
-            target = os.path.join(os.path.dirname(walk), target)
-        walk = os.path.normpath(target)
-        _add(walk)
+            target = os.path.join(os.path.dirname(step), target)
+        _add(target)
+        walk = target
     try:
         _add(os.path.realpath(cur))
     except OSError:
@@ -812,7 +847,11 @@ def _v1_judge_protected(sealed=None, dft_csv=None, dft_result=None, v1_src=None)
     dir_cands = _as_path_list(v1_src) + [os.path.join(REPO, V1_SRC_DEFAULT)]
     for rdir in dir_cands:
         for d_cand in _expand_path_chain(rdir):
-            key_d = os.path.normpath(os.path.abspath(d_cand))
+            try:
+                st_d = os.stat(d_cand)
+                key_d = ("inode", st_d.st_dev, st_d.st_ino)
+            except OSError:
+                key_d = ("entry", _posix_entry_path(d_cand))
             if key_d in seen_dirs:
                 continue
             seen_dirs.add(key_d)
@@ -959,19 +998,35 @@ def v1_judge(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT
 
 
 def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_DEFAULT, out_json=None, allow_mock=False, quiet=False, v1_src=None):
-    got = _sha(sealed)
+    with open(sealed, "rb") as _fh_sealed:
+        sealed_bytes = _fh_sealed.read()
+    got = hashlib.sha256(sealed_bytes).hexdigest()
     if got != sha:
         raise Refuse(f"봉인 sha256 불일치 ({got[:16]} ≠ {str(sha)[:16]}) — 판정하지 않는다")
     side_cands = []
+    seen_side_ids = set()
     for sp_ in _expand_path_chain(sealed):
         sc_ = sp_ + ".sha256"
-        if os.path.exists(sc_) and not any(_paths_alias(sc_, prev_) for prev_ in side_cands):
-            side_cands.append(sc_)
+        if not os.path.exists(sc_):
+            continue
+        try:
+            st_sc = os.stat(sc_)
+            sc_id = (st_sc.st_dev, st_sc.st_ino)
+        except OSError:
+            sc_id = None
+        if sc_id is not None:
+            if sc_id in seen_side_ids:
+                continue
+            seen_side_ids.add(sc_id)
+        elif sc_ in side_cands:
+            continue
+        side_cands.append(sc_)
     for side in side_cands:
-        side_toks = open(side, encoding="utf-8").read().split()
+        with open(side, encoding="utf-8") as _fh_side:
+            side_toks = _fh_side.read().split()
         if not side_toks or side_toks[0] != got:
             raise Refuse("봉인 옆 파일 (.sha256) 이 비어 있거나 봉인 sha256 과 다르다")
-    S = json.load(open(sealed, encoding="utf-8"))
+    S = json.loads(sealed_bytes.decode("utf-8"))
     if not isinstance(S, dict):
         raise Refuse("V1 봉인 JSON 루트가 객체 (dict) 가 아니다")
     if S.get("schema") != V1_SCHEMA:
@@ -1053,7 +1108,10 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
             raise Refuse(f"V1 봉인 점 {p.get('tag')} 의 에너지가 유한하지 않다")
         if p.get("forces_eV_A") is not None and not _forces_finite(p.get("forces_eV_A")):
             raise Refuse(f"V1 봉인 점 {p.get('tag')} 의 힘 배열에 비유한 값이 있다")
-    res = json.load(open(dft_result, encoding="utf-8"))
+    with open(dft_result, "rb") as _fh_res:
+        dft_result_bytes = _fh_res.read()
+    dft_result_sha = hashlib.sha256(dft_result_bytes).hexdigest()
+    res = json.loads(dft_result_bytes.decode("utf-8"))
     if not isinstance(res, dict):
         raise Refuse("1 단계 결과 기록 JSON 루트가 객체 (dict) 가 아니다")
     g3 = _find_g3(res)
@@ -1063,7 +1121,10 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
         raise CannotJudge(f"1 단계 G3 = {g3} — DFT 곡선 없음 · 판정 못 함 (카드 §5 판정_못_함)")
     files = res.get("파일") or {}
     want = next((v.get("sha256") for k, v in files.items() if os.path.basename(k) == os.path.basename(dft_csv) and isinstance(v, dict)), None)
-    if want is None or _sha(dft_csv) != want:
+    with open(dft_csv, "rb") as _fh_csv:
+        dft_csv_bytes = _fh_csv.read()
+    dft_csv_sha = hashlib.sha256(dft_csv_bytes).hexdigest()
+    if want is None or dft_csv_sha != want:
         raise Refuse("DFT 점 CSV sha256 이 1 단계 결과 기록과 다르다 (또는 기록이 없다)")
     ref_area_raw = ref_man.get("area_A2")
     if not _is_finite_num(ref_area_raw) or float(ref_area_raw) <= 0.0:
@@ -1076,7 +1137,7 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
     a_res = (((res.get("계산") or {}).get("구조")) or {}).get("area_A2")
     if not _is_finite_num(a_res) or float(a_res) <= 0.0 or abs(float(a_res) - A) > AREA_TOL or abs(float(a_res) - ref_area) > AREA_TOL:
         raise Refuse("봉인 넓이가 1 단계 결과 기록의 유한한 양수 넓이 · 정본 manifest 넓이와 다르다 (또는 기록이 없다)")
-    rows = list(csv.DictReader(open(dft_csv, encoding="utf-8")))
+    rows = list(csv.DictReader(io.StringIO(dft_csv_bytes.decode("utf-8"), newline="")))
     dft = {}
     for r in rows:
         d_raw = float(r["delta_A"])
@@ -1098,7 +1159,7 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
     g1 = d10 <= V1_TOL + EPS
     g2 = rmse <= V1_RMSE_MAX + EPS
     tab = {"schema": "gb_theta_uma_v1_gates/v1", "card": CARD, "tool": "tools/wad/gb_theta_uma.py v1-judge",
-           "inputs_sha256": {"sealed": got, "dft_csv": _sha(dft_csv), "dft_result": _sha(dft_result),
+           "inputs_sha256": {"sealed": got, "dft_csv": dft_csv_sha, "dft_result": dft_result_sha,
                              "stage1_manifest": ref_shas["manifest.json"], "stage1_sums": ref_shas["SHA256SUMS"],
                              **({"checkpoint": ckpt_sha} if ckpt_sha else {})},
            "definition": "ΔE(δ)/A = [E(δ) − E(δ0 주)] / A × 16.0217663 J/m² · A = 1 단계 manifest 넓이 (gb_rigid_separation read 와 같다) · 보정 없음",
@@ -3768,6 +3829,178 @@ def _selftest():
         open(sp_ + ".sha256", "w").write("f" * 64 + "  sealed_syn.json\n")
         ck("N5 옆 파일 .sha256 이 다름 → 거부", raises(lambda: v1_judge(sp_, hs, cp, rp_, quiet=True)))
 
+        # ── FY P1-1: 디렉터리 심볼릭 링크 + '..' 중간 홉 옆 파일 보호 · 충돌 옆 파일 거부 · _paths_alias 비오탐
+        fy_dir = os.path.join(T, "fy_paths")
+        os.makedirs(os.path.join(fy_dir, "run", "inner"), exist_ok=True)
+        fy_seal = os.path.join(fy_dir, "run", "sealed_fy.json")
+        shutil.copyfile(sp_al, fy_seal)
+        fy_side = fy_seal + ".sha256"
+        shutil.copyfile(sp_al + ".sha256", fy_side)
+        fy_rel = os.path.join(fy_dir, "run", "rel")
+        os.symlink(fy_seal, fy_rel)
+        fy_mid_side = fy_rel + ".sha256"
+        shutil.copyfile(fy_side, fy_mid_side)
+        os.symlink(os.path.join(fy_dir, "run", "inner"), os.path.join(fy_dir, "jump"))
+        fy_via = os.path.join(fy_dir, "via_dotdot")
+        os.symlink(os.path.join("jump", "..", "rel"), fy_via)
+        ck("N5 FY P1-1 상대 디렉터리 심볼릭 홉 중간 옆 파일 (.sha256) 을 --json 으로 지정 → 거부 · 원본 보존",
+           raises(lambda: v1_judge(fy_via, h_al, cp, rp_, out_json=fy_mid_side, quiet=True))
+           and os.path.isfile(fy_mid_side) and open(fy_mid_side, encoding="utf-8").read().startswith(h_al))
+        open(fy_mid_side, "w", encoding="utf-8").write("xx")
+        fy_bad_gate = os.path.join(fy_dir, "fy_bad_mid_gate.json")
+        ck("N5 FY P1-1 상대 디렉터리 심볼릭 홉 중간 옆 파일 변조 → 거부 · 게이트 미생성",
+           raises(lambda: v1_judge(fy_via, h_al, cp, rp_, out_json=fy_bad_gate, quiet=True))
+           and not os.path.exists(fy_bad_gate))
+        shutil.copyfile(fy_side, fy_mid_side)
+        # 2-hop relative directory symlink chain: via2 -> jump/../rel1 -> rel2 -> seal
+        fy_rel2 = os.path.join(fy_dir, "run", "rel2")
+        os.symlink(fy_seal, fy_rel2)
+        fy_rel2_side = fy_rel2 + ".sha256"
+        shutil.copyfile(fy_side, fy_rel2_side)
+        fy_rel1 = os.path.join(fy_dir, "run", "rel1")
+        os.symlink(fy_rel2, fy_rel1)
+        fy_via2 = os.path.join(fy_dir, "via_dotdot_2hop")
+        os.symlink(os.path.join("jump", "..", "rel1"), fy_via2)
+        ck("N5 FY P1-1 2홉 상대 디렉터리 심볼릭 홉 중간 옆 파일 (rel2.sha256) 보호 → 거부 · 원본 보존",
+           raises(lambda: v1_judge(fy_via2, h_al, cp, rp_, out_json=fy_rel2_side, quiet=True))
+           and os.path.isfile(fy_rel2_side) and open(fy_rel2_side, encoding="utf-8").read().startswith(h_al))
+        open(fy_rel2_side, "w", encoding="utf-8").write("xx")
+        fy_bad2_gate = os.path.join(fy_dir, "fy_bad_mid2_gate.json")
+        ck("N5 FY P1-1 2홉 상대 디렉터리 심볼릭 홉 중간 옆 파일 (rel2.sha256) 변조 → 거부 · 게이트 미생성",
+           raises(lambda: v1_judge(fy_via2, h_al, cp, rp_, out_json=fy_bad2_gate, quiet=True))
+           and not os.path.exists(fy_bad2_gate))
+        shutil.copyfile(fy_side, fy_rel2_side)
+        os.makedirs(os.path.join(fy_dir, "outer", "inner"), exist_ok=True)
+        os.symlink(os.path.join(fy_dir, "outer", "inner"), os.path.join(fy_dir, "run", "parent_link"))
+        fy_outer_seal = os.path.join(fy_dir, "outer", "sealed_fy.json")
+        os.symlink(fy_seal, fy_outer_seal)
+        shutil.copyfile(fy_side, fy_outer_seal + ".sha256")
+        fy_raw_dotdot = os.path.join(fy_dir, "run", "parent_link", "..", "sealed_fy.json")
+        ck("P5 FY P1-1 디렉터리 심볼릭+.. 서로 다른 두 옆 파일은 _paths_alias False",
+           not _paths_alias(fy_raw_dotdot + ".sha256", fy_side))
+        open(fy_side, "w", encoding="utf-8").write("xx")
+        fy_alias_gate = os.path.join(fy_dir, "fy_alias_conflict_gate.json")
+        ck("N5 FY P1-1 디렉터리 심볼릭+.. 별칭 경로에서도 실제 옆 파일 변조 거부 (abspath 충돌 중복 제거 금지)",
+           raises(lambda: v1_judge(fy_raw_dotdot, h_al, cp, rp_, out_json=fy_alias_gate, quiet=True))
+           and not os.path.exists(fy_alias_gate))
+        shutil.copyfile(sp_al + ".sha256", fy_side)
+
+        # ── FY P1-2: v1-judge 단일 바이트 읽기 (sealed · dft_result · dft_csv TOCTOU 교체 차단)
+        fy_stale_obj = json.loads(open(sp_al, encoding="utf-8").read())
+        fy_stale_obj["calc"]["loaded_checkpoint_evidence"].pop("pre_seal_weights_verified", None)
+        fy_toctou_seal = os.path.join(fy_dir, "toctou_sealed.json")
+        fy_toctou_sha = _seal(fy_toctou_seal, fy_stale_obj)
+        fy_toctou_gate = os.path.join(fy_dir, "toctou_gate.json")
+        fy_real_open = open
+        fy_events = []
+        fy_had_open = "open" in globals()
+        fy_prev_open = globals().get("open")
+        def _fy_toctou_open(path_, *aa_, **kw_):
+            if os.fspath(path_) == fy_toctou_seal:
+                if aa_[:1] == ("rb",):
+                    fy_events.append("rb")
+                elif fy_events == ["rb"]:
+                    alt_ = os.path.join(fy_dir, "toctou_refreshed.json")
+                    shutil.copyfile(sp_al, alt_)
+                    os.replace(alt_, fy_toctou_seal)
+                    fy_events.append("refreshed")
+            return fy_real_open(path_, *aa_, **kw_)
+        globals()["open"] = _fy_toctou_open
+        try:
+            toctou_refused = raises(lambda: v1_judge(fy_toctou_seal, fy_toctou_sha, cp, rp_, out_json=fy_toctou_gate, quiet=True))
+        finally:
+            if fy_had_open:
+                globals()["open"] = fy_prev_open
+            else:
+                globals().pop("open", None)
+        ck("N5 FY P1-2 v1-judge 봉인 단일 바이트 읽기 → 두 번째 열기 없음 · 동시 교체 TOCTOU 거부",
+           toctou_refused and "refreshed" not in fy_events and not os.path.exists(fy_toctou_gate), fy_events)
+        fy_ref_counts = {"res": 0, "csv": 0}
+        def _fy_count_open(path_, *aa_, **kw_):
+            ps_ = os.fspath(path_)
+            if ps_ == rp_:
+                fy_ref_counts["res"] += 1
+            elif ps_ == cp:
+                fy_ref_counts["csv"] += 1
+            return fy_real_open(path_, *aa_, **kw_)
+        globals()["open"] = _fy_count_open
+        try:
+            t_once = v1_judge(sp_al, h_al, cp, rp_, quiet=True)
+        finally:
+            if fy_had_open:
+                globals()["open"] = fy_prev_open
+            else:
+                globals().pop("open", None)
+        ck("P5 FY P1-2 v1-judge dft_result · dft_csv 각 1회 단일 읽기 검증",
+           t_once["V1_pass"] and fy_ref_counts["res"] == 1 and fy_ref_counts["csv"] == 1, fy_ref_counts)
+
+        # ── FY P1-3: Progress.write 고유 임시 파일 (기존 progress.txt.tmp 심볼릭/하드링크 대상 원본 보존)
+        for pt_kind in ("symlink", "hardlink"):
+            pt_dir = os.path.join(fy_dir, f"prog_{pt_kind}")
+            os.makedirs(pt_dir, exist_ok=True)
+            pt_sent = os.path.join(fy_dir, f"sent_{pt_kind}.txt")
+            open(pt_sent, "w", encoding="utf-8").write("KEEP-INTACT\n")
+            pt_sha = _sha(pt_sent)
+            pt_trap = os.path.join(pt_dir, "progress.txt.tmp")
+            if pt_kind == "symlink":
+                os.symlink(pt_sent, pt_trap)
+            else:
+                os.link(pt_sent, pt_trap)
+            pr_fy = Progress(pt_dir, "v1-run", stages=V1_STAGES, total=15, done=0)
+            pr_fy.set(done=1)
+            ck(f"P5 FY P1-3 Progress.write 기존 progress.txt.tmp ({pt_kind}) 대상 원본 보존",
+               _sha(pt_sent) == pt_sha and os.path.isfile(os.path.join(pt_dir, "progress.txt")), pt_kind)
+
+        # ── FY P0-2 v1_run 엔드투엔드: 봉인 직전 model.state_dict() 실패 시 백업 predictor.state_dict 콜러블 폴백 거부
+        orig_mcb_fy2 = make_calc_bound
+        orig_sp_fy2 = U.single_points
+        try:
+            import types as _fy_types
+            fy_a0 = np.asarray([0.0], dtype=np.float32)
+            fy_b0 = np.asarray([3.0], dtype=np.float32)
+            class _FyIntMod:
+                def __init__(self):
+                    self.a = fy_a0.copy()
+                    self.b = fy_b0.copy()
+                    self.broken = False
+                def state_dict(self):
+                    if self.broken:
+                        raise RuntimeError("active state not available after evaluation")
+                    return {"head_a.weight": self.a, "head_b.weight": self.b}
+                def named_parameters(self, remove_duplicate=True):
+                    yield "head_a.weight", self.a
+                    yield "head_b.weight", self.b
+            fy_im = _FyIntMod()
+            fy_pred = _fy_types.SimpleNamespace(
+                model=fy_im,
+                state_dict=lambda: {"head_a.weight": fy_a0.copy(), "head_b.weight": fy_b0.copy()},
+            )
+            fy_calc2 = _fy_types.SimpleNamespace(predictor=fy_pred)
+            fy_dig2 = U._canonical_weights_digest({"head_a.weight": U._tensor_spec(fy_a0), "head_b.weight": U._tensor_spec(fy_b0)})
+            fy_ev2 = {
+                **uma_ev_ok, "checkpoint_weights_sha256": fy_dig2, "active_model_weights_sha256": fy_dig2,
+                "pre_eval_weights_verified": True, "pre_eval_active_model_weights_sha256": fy_dig2,
+                "weight_param_count": 2, "checkpoint_weight_key_count": 2, "extra_live_buffer_keys": [],
+                "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+            }
+            fy_ev2.pop("pre_seal_weights_verified", None)
+            fy_ev2.pop("pre_seal_active_model_weights_sha256", None)
+            fy_info2 = {**uma_calc_ok, "loaded_checkpoint_evidence": fy_ev2}
+            ok_pre_fy2, _ = U.verify_calc_active_weights(fy_calc2, fy_ev2)
+            globals()["make_calc_bound"] = lambda kind_, dev_, want_ckpt_sha=None: (fy_calc2, fy_info2)
+            def _sp_break_fy2(structs_, calc_, out_, job_id="", quiet=False):
+                calc_.predictor.model.b[:] = calc_.predictor.model.a
+                calc_.predictor.model.broken = True
+                return [{"E_eV": -10.0, "forces_eV_A": [[0.0, 0.0, 0.0]] * len(s_)} for s_ in structs_]
+            U.single_points = _sp_break_fy2
+            o_fy_int = os.path.join(T, "fy_v1_intermittent")
+            ck("N4 FY P0-2 v1_run 평가 후 model.state_dict() 예외 + 백업 콜러블 → 봉인 거부 (Refuse · 봉인 없음)",
+               ok_pre_fy2 and raises(lambda: v1_run(src0, o_fy_int, calc_kind="uma", device="cpu", quiet=True), Refuse)
+               and not os.path.exists(os.path.join(o_fy_int, SEALED_V1)))
+        finally:
+            globals()["make_calc_bound"] = orig_mcb_fy2
+            U.single_points = orig_sp_fy2
+
         # ── P6 훑기 (시험 고정물 · LJ · 가짜 D3 · ATM)
         D3_IMPL = lambda geoms: ({k: 1e-4 * float(np.asarray(v[2])[2][2]) for k, v in geoms.items()}, "시험 D3 (c 에 비례 · 물리 아님)")  # noqa: E731
         ATM_IMPL = lambda at: 1e-4 * float(at.cell.array[2, 2])  # noqa: E731
@@ -5099,7 +5332,7 @@ MUTANTS = (
     ("m27 주 점 데카르트 대조 끔", "if syms != s0 or np.abs(cell[:2] - c00[:2]).max() > PROBE_TOL or np.abs(xyz - x0).max() > PROBE_TOL:", "if False:"),
     ("m28 단위 검사 끔", 'if ua not in ("angstrom", "crystal"):', "if False:"),
     ("m29 가짜 계산기 봉인 판정 허용", '!= "uma" and not allow_mock:', '!= "uma" and False:'),
-    ("m30 CSV sha256 대조 끔", "if want is None or _sha(dft_csv) != want:", "if False:"),
+    ("m30 CSV sha256 대조 끔", "if want is None or dft_csv_sha != want:", "if False:"),
     ("m31 UMA 체크포인트 결박 끔", "        if not loaded:\n", "        if False:\n"),
     ("m32 이어 돌리기 끝 구조 sha256 무시", 'if R.get("relaxed_sha256") == x_sha and R.get("relaxed_extxyz_sha256") == x_sha:', "if True:"),
     ("m33 ⑨ 고른 꼴만 범위에 진 꼴 섞음", 'and variant_of.get(s) == chosen_variant]', "]"),
@@ -5254,6 +5487,14 @@ MUTANTS = (
     ('m180 FV P1-1 _v1_judge_protected 심볼릭 봉인 실제 옆 파일(.sha256) 보호 끔', '        for sp in _expand_path_chain(s_path):', '        for sp in (s_path,):'),
     ('m181 FV P1-2 ArgumentParser allow_abbrev=False 끔', '    ap = argparse.ArgumentParser(description=__doc__.split("\\n")[0], allow_abbrev=False)', '    ap = argparse.ArgumentParser(description=__doc__.split("\\n")[0], allow_abbrev=True)'),
     ('m182 FV P1-2 _OnceAction 중복 옵션 거부 끔', '        if self.dest in seen:\n            parser.error(f"옵션 중복 지정 거부: {option_string or self.dest} 는 한 번만 지정할 수 있다")', '        if False:\n            pass'),
+    ('m183 FY P1-3 Progress.write 고유 임시 파일 대신 고정 .tmp 회귀', '        _atomic_write_text(\n            self.path,\n            lambda fh: fh.write("".join(f"{k}={v}\\n" for k, v in self.kv.items())),\n        )', '        _tmp_p = self.path + ".tmp"; open(_tmp_p, "w", encoding="utf-8").write("".join(f"{k}={v}\\n" for k, v in self.kv.items())); os.replace(_tmp_p, self.path)'),
+    ('m184 FY P1-1 _posix_entry_path 디렉터리 심볼릭+.. 렉시컬 normpath 회귀', '    parent_real = os.path.realpath(parent or ".")\n    return os.path.join(parent_real, leaf)', '    return os.path.normpath(os.path.abspath(stripped))'),
+    ('m185 FY P1-1 _paths_alias 디렉터리 심볼릭+.. 렉시컬 abspath 동일시 회귀', '    s1, s2 = os.fspath(p1), os.fspath(p2)', '    s1, s2 = os.fspath(p1), os.fspath(p2)\n    if os.path.normpath(os.path.abspath(s1)) == os.path.normpath(os.path.abspath(s2)):\n        return True'),
+    ('m186 FY P1-1 _v1_judge_impl 옆 파일 inode 중복 제거를 렉시컬 경로로 회귀', '        try:\n            st_sc = os.stat(sc_)\n            sc_id = (st_sc.st_dev, st_sc.st_ino)\n        except OSError:\n            sc_id = None', '        sc_id = os.path.normpath(os.path.abspath(sc_))'),
+    ('m187 FY P1-1 _expand_path_chain 상대 디렉터리 심볼릭 홉 추적 끔', '            step = _posix_entry_path(walk)', '            step = os.path.normpath(os.path.abspath(walk))'),
+    ('m188 FY P1-2 _v1_judge_impl sealed 단일 읽기 대신 재오픈 TOCTOU 회귀', '    S = json.loads(sealed_bytes.decode("utf-8"))', '    S = json.load(open(sealed, encoding="utf-8"))'),
+    ('m189 FY P1-2 _v1_judge_impl dft_result 단일 읽기 대신 재오픈 회귀', '    res = json.loads(dft_result_bytes.decode("utf-8"))', '    res = json.load(open(dft_result, encoding="utf-8"))'),
+    ('m190 FY P1-2 _v1_judge_impl dft_csv 단일 읽기 대신 재오픈 회귀', '    rows = list(csv.DictReader(io.StringIO(dft_csv_bytes.decode("utf-8"), newline="")))', '    rows = list(csv.DictReader(open(dft_csv, encoding="utf-8")))'),
 )
 
 if __name__ == "__main__":
