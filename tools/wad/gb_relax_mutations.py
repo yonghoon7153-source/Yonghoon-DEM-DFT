@@ -199,7 +199,7 @@ M_PY = [
     ("FF P0-1 CSV: 실패 시 낡은 CSV 미삭제", "        if path and os.path.lexists(path):\n            os.unlink(path)", "        pass"),
     ("FF P0-1 CSV: eligible 무시하고 기본 W_sep_relax", '    dem_qs = set(di.get("quantities") or ()) if di.get("eligible") is True else set()', '    dem_qs = set(di.get("quantities") or ("W_sep_relax",))'),
     ("FF P0-1 c-scan: 경계 x=±1% 허용 (< → <=)", "    inside = abs(x) < h - 1e-9\n", "    inside = abs(x) <= h + 1e-12\n"),
-    ("FF P0-2 힘: 원자 번호 1..N 연속 검사 끄기", "        if [idx for idx, _ in rows] != list(range(1, len(rows) + 1)):\n            continue", "        if False:\n            continue"),
+    ("FF P0-2 힘: 원자 번호 1..N 연속 검사 끄기", "        if [idx for idx, _ in primary_rows] != list(range(1, len(primary_rows) + 1)):\n            continue", "        if False:\n            continue"),
     ("FF P0-2 힘: 마지막 스텝 대신 앞 스텝 폴백", "    blk_last = fb_last[0] if (len(fb_last) == 1 and not has_post_final_force) else None\n", "    blk_last = fb[-1] if fb else None\n"),
     ("FF P0-2 Q2: 끝 쌍극자 구간 안 핵 검사 끄기", "    ok = (not inside) and min(to_top, to_bot) >= min_clear - 1e-3", "    ok = min(to_top, to_bot) >= min_clear - 1e-3"),
     ("FF P0-2 Q2: R5 끝 쌍극자 실패 무시", '                r5["pass"] = dc["pass"]\n', '                r5["pass"] = True\n'),
@@ -245,7 +245,7 @@ M_PY = [
     ("FL P1-5 영수증: 중복 키 거부 끄기", '        if k in d:\n            return {"_error": f"영수증중복키({k})"}', '        if False:\n            return {"_error": f"영수증중복키({k})"}'),
     ("FL P1-5 PP 지문: 정본 PSEUDO_SHA256 대조 끄기", '    if seen != PSEUDO_SHA256:', "    if False:"),
     ("FL P1-6 c-scan: 초기 원자 종/좌표(init_sites_ok) 검사 끄기", '        info["init_sites_ok"] and info["final_coords_ok"] and info["ps4_ok"]', '        True and info["final_coords_ok"] and info["ps4_ok"]'),
-    ("FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제", '                _safe_unlink_outputs((a.summary_csv, a.json, jtmp), extra_protected=prot_args, protected_dirs=prot_dirs)', '                _safe_unlink_outputs((), extra_protected=prot_args, protected_dirs=prot_dirs)'),
+    ("FL P1-7 CLI: JSON 쓰기 OSError 시 낡은 CSV 미삭제", '                _safe_unlink_outputs((a.summary_csv, a.json), extra_protected=prot_args, protected_dirs=prot_dirs)', '                _safe_unlink_outputs((), extra_protected=prot_args, protected_dirs=prot_dirs)'),
     ("FL P2-9 공용장부: 손상 JSON 읽기를 빈 장부로 삼키기", '        raise ValueError(f"공용 재시도 장부 손상/읽기 실패 ({p}: {e}) — 빈 장부로 대체하지 않고 발급 중단") from e', '        return {"reruns": {}, "stress": {}}'),
     ("FL P2-9 공용장부: 쓰기 실패(OSError) 무시", '        raise ValueError(f"공용 재시도 장부 쓰기 실패 ({p}: {e}) — 발급 중단") from e', "        return"),
     # ── FO R4 P0-1 · P0-2 · P1-1 · P1-2 · P1-4 · P2 손 변이 ──
@@ -328,6 +328,46 @@ M_PY = [
     ("FX P2-4 _parse_scf_cycles: 단일 SCF BFGS 제목 단독을 이온 이동으로 오계수",
      '            if cur is not None:\n                close_cur(ln_start)\n                in_ionic_break = True\n                break_has_pos = is_pos_hdr\n                if is_ionic_move_marker:',
      '            if cur is not None:\n                close_cur(ln_start)\n                in_ionic_break = True\n                break_has_pos = is_pos_hdr\n                if True:'),
+    # ── GA R8 회귀 변이 ──
+    ("GA P0-1 _inspect_force_blocks: 빈 줄에서 첫 묶음만 읽고 조기 break (구 R8 결함 회귀)",
+     '                else:\n                    if primary_rows:\n                        primary_seen_blank = True',
+     '                else:\n                    if primary_rows:\n                        seen_total = 1; break'),
+    ("GA P0-1 _inspect_force_blocks: 복수 Total force 줄 거부(seen_total > 1) 끄기",
+     '                if seen_total > 1:\n                    anomalous = True\n                    corrupt = True',
+     '                if False:\n                    anomalous = True\n                    corrupt = True'),
+    ("GA P0-1 r1_check: 힘 블록 중복/비정상 구조(force_block_anomalous) 거부 끄기",
+     '               ("이온 단계/BFGS SCF cycle 수 불일치", scf_cyc_bad),\n               ("힘 블록 중복/비정상 구조", bool(r.get("force_block_anomalous"))),',
+     '               ("이온 단계/BFGS SCF cycle 수 불일치", scf_cyc_bad),\n               ("힘 블록 중복/비정상 구조", False),'),
+    ("GA P0-2 parse_relax_out: 실패 부모 BFGS 요약 SCF 수 대조(bfgs_seq_ok) 끄기",
+     '        and bfgs_seq_ok',
+     '        and True'),
+    ("GA P0-2 parse_relax_out: 비-BFGS 다중 SCF 빈 카운터 허용(len(cycles) <= 1 끄기)",
+     '            (not cnums and ib == 0 and pp_cnt == 0 and len(cycles) <= 1)',
+     '            (not cnums and ib == 0 and pp_cnt == 0)'),
+    ("GA P1-1 parse_relax_out: 다중 SCF 중간 좌표 필수화(pp_cnt == bc - 1) 끄기",
+     '        ionic_ok = (ib == bc - 1 and pp_cnt == bc - 1) if bc is not None else False',
+     '        ionic_ok = (ib == bc - 1) if bc is not None else False'),
+    ("GA P1-2 _CYC_FORCE_HDR: re.M 제거(최종좌표 뒤 힘 헤더 미검출로 후퇴)",
+     '_CYC_FORCE_HDR = re.compile(r"^\\s*Forces acting on atoms\\b", re.M)',
+     '_CYC_FORCE_HDR = re.compile(r"^\\s*Forces acting on atoms\\b")'),
+    ("GA P1-2 r1_check: 최종좌표 뒤 수렴문(post_final_conv_lines) 거부 끄기",
+     '                or r.get("post_final_conv_lines", 0) > 0',
+     '                or False'),
+    ("GA P2-2 _verify_parent_stopped: 명시 rc=0/불일치 검사 끄기",
+     '    if len(rc_toks) == 1:',
+     '    if False:'),
+    ("GA P2-2 _check_rerun_child_input: 자식 입력 mixing_beta 대조 끄기",
+     '    if not math.isfinite(mb_in) or abs(mb_in - float(mb_decl)) > 1e-12:',
+     '    if False:'),
+    ("GA P2-3 CLI: allow_abbrev=False 끄기(축약 옵션 허용으로 후퇴)",
+     r'    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], allow_abbrev=False)',
+     r'    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])'),
+    ("GA P2-3 CLI: 누락 인수 다음 옵션 오소비 방지(_looks_like_opt) 끄기",
+     '                if i + 1 < n and not _looks_like_opt(argv[i + 1]):',
+     '                if i + 1 < n:'),
+    ("GA P2-3 CLI: JSON 배타 임시파일(mkstemp) 대신 고정 .tmp_json 쓰기로 후퇴",
+     '                _atomic_write_text(a.json, jtxt, encoding="utf-8")',
+     '                jtmp_b = a.json + ".tmp_json"; open(jtmp_b, "w", encoding="utf-8").write(jtxt); os.replace(jtmp_b, a.json)'),
 ]
 
 M_RUNNER = [
@@ -341,8 +381,8 @@ M_RUNNER = [
     ("가드: RUNNING 뒤집기", '    if echo "$SQO" | grep -q RUNNING; then', '    if ! echo "$SQO" | grep -q RUNNING; then'),
     ("가드: 쓰기 전 가드 → 쓴 뒤 (running.txt 먼저)", "RR=$(readlink -f .)", 'echo "x $(hostname) 0" > running.txt; RR=$(readlink -f .)'),
     # 멈춤 · 기록
-    ("stop: STOPPED.txt 안 씀", 'stop() { echo "$2" > STOPPED.txt;', "stop() { :;"),
-    ("stop: 끝 코드 0", 'echo "$2"; exit "$1"; }', 'echo "$2"; exit 0; }'),
+    ("stop: STOPPED.txt 안 씀", '    echo "$2" > STOPPED.txt\n    echo "RC=$1 WALL_S=0" > done.txt', '    :\n    echo "RC=$1 WALL_S=0" > done.txt'),
+    ("stop: 끝 코드 0", '  echo "$2"\n  exit "$1"\n}', '  echo "$2"\n  exit 0\n}'),
     ("시작: 옛 done · STOPPED 안 지움", "rm -f done.txt STOPPED.txt", ":"),
     ("running.txt: 잡 번호만", 'echo "${SLURM_JOB_ID:-0} $(hostname) $$" > running.txt', 'echo "${SLURM_JOB_ID:-0}" > running.txt'),
     ("끝: running.txt 안 지움", "trap 'rm -f running.txt; [ -n", "trap ': ; [ -n"),
@@ -437,15 +477,20 @@ M_RUNNER = [
     ("FR P1 러너: pseudo_local.tainted 재개 차단 끄기", 'if [ -e pseudo_local.tainted ]; then', 'if false; then'),
     ("FR P0 러너: ok_out 마지막 이온 단계 SCF 수렴(last_scf_conv_ok) 끄기", '  last_scf_conv_ok "$1" "$2" || return 1', '  true'),
     # ── FU R6 회귀 변이 ──
-    ("FU P2-1 러너: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1'),
+    ("FU P2-1 러너: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1'),
     ("FU P0 러너: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1', '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1) exit 1'),
     ("FU P1-2 러너: 실패 단계 사후 무결성 증명(write_step_postcheck) 기록 끄기", '    write_step_postcheck "$n" "$f" "$rc" || rm -f "$n.postcheck"', '    rm -f "$n.postcheck"'),
     # ── FX R7 회귀 변이 ──
     ("FX P1-1 러너: last_scf_conv_ok 최종좌표 뒤 에너지/힘 차단 끄기", '        if (calc == "relax" && (post_fin_e > 0 || post_fin_f > 0 || post_fin_conv > 0)) exit 1', '        if (0) exit 1'),
-    ("FX P1-1 러너: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1\n        if (cnum_cnt > 0', '        if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1\n        if (cnum_cnt > 0'),
+    ("FX P1-1 러너: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1\n        if (pre_pos != ne - 1', '        if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1\n        if (pre_pos != ne - 1'),
     ("FX P1-1 러너: last_scf_conv_ok 중복 수렴문 차단 끄기", '      if (n_conv_total != ne) exit 1', '      if (0) exit 1'),
     ("FX P1-1 러너: last_scf_conv_ok 중간 카운터 불일치(cnum_bad) 차단 끄기", '        if ((v + 0) != cnum_cnt) cnum_bad = 1', '        if (0) cnum_bad = 1'),
     ("FX P2-3 러너: 재개 거부 시 이전 done.txt 보존 끄기", '[ "$PRESERVE_DONE" = 1 ] && [ -n "$PREV_DONE" ] && printf \'%s\\n\' "$PREV_DONE" > done.txt ||', 'false ||'),
+    # ── GA R8 회귀 변이 ──
+    ("GA P1-1 러너: last_scf_conv_ok 다중 SCF 중간 좌표 필수(pre_pos != ne - 1) 끄기", '        if (pre_pos != ne - 1 || missing_mid_pos) exit 1', '        if (pre_pos > 0 && pre_pos != ne - 1) exit 1'),
+    ("GA P1-1 러너: last_scf_conv_ok 다중 SCF 경계 카운터 필수(cnum_cnt != ne - 1) 끄기", '        if (cnum_cnt != ne - 1 || missing_mid_cnum) exit 1', '        if (cnum_cnt > 0 && cnum_cnt != ne - 1) exit 1'),
+    ("GA P0-1 러너: last_scf_conv_ok 단일 헤더 중복 원자힘행/복수 합계(f_bad) 차단 끄기", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1', '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1'),
+    ("GA P2-1 러너: 조기 재개 거부(stop) 시 기존 done/STOP 보존 끄기", '  if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then\n    echo "[$(date \'+%F %T\')] 재개 거부 (rc=$1 · 기존 done/STOP 보존): $2" >> resume_refused.log', '  if false; then\n    echo "[$(date \'+%F %T\')] 재개 거부 (rc=$1 · 기존 done/STOP 보존): $2" >> resume_refused.log'),
 ]
 
 M_WATCH = [
@@ -519,14 +564,18 @@ M_WATCH = [
     ("FR P2 감시 탐침: STEP 줄 중복 키 거부 끄기", '      if (kk in v) { dupk = 1; break }', '      if (0) { dupk = 1; break }'),
     ("FR P2 감시 본계산: manifest 기대 단계 집합 대조 끄기", '            elif [ "$man_steps" != "$step_files" ]; then', '            elif false; then'),
     # ── FU R6 회귀 변이 ──
-    ("FU P2-1 감시: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1'),
+    ("FU P2-1 감시: last_scf_conv_ok 에너지 0개(ne == 0) 통과로 후퇴", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1', '      if (ne == 0) exit 0; if (n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1'),
     ("FU P0 감시: last_scf_conv_ok BFGS SCF cycles 수 대조 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1', '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1) exit 1'),
     ("FU P2-4 감시 탐침: ITER/수치 엄격 정규식 검사 끄기", '    if (v["NGPU"] !~ /^[0-9]+$/ || v["ITER"] !~ /^[0-9]+$/ || v["SMI_MAX_MIB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["EST_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["R0_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/ || v["LIMIT_GB"] !~ /^[0-9]+(\\.[0-9]+)?$/) { bads++; next }', '    if (0) { bads++; next }'),
     # ── FX R7 회귀 변이 ──
     ("FX P1-1 감시: last_scf_conv_ok 최종좌표 뒤 에너지/힘 차단 끄기", '        if (calc == "relax" && (post_fin_e > 0 || post_fin_f > 0 || post_fin_conv > 0)) exit 1', '        if (0) exit 1'),
-    ("FX P1-1 감시: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1\n        if (cnum_cnt > 0', '        if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1\n        if (cnum_cnt > 0'),
+    ("FX P1-1 감시: last_scf_conv_ok BFGS 총계 누락/0 거부(bfgs_bad) 끄기", '        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1\n        if (pre_pos != ne - 1', '        if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1\n        if (pre_pos != ne - 1'),
     ("FX P1-1 감시: last_scf_conv_ok 중복 수렴문 차단 끄기", '      if (n_conv_total != ne) exit 1', '      if (0) exit 1'),
     ("FX P1-1 감시: last_scf_conv_ok 중간 카운터 불일치(cnum_bad) 차단 끄기", '        if ((v + 0) != cnum_cnt) cnum_bad = 1', '        if (0) cnum_bad = 1'),
+    # ── GA R8 회귀 변이 ──
+    ("GA P1-1 감시: last_scf_conv_ok 다중 SCF 중간 좌표 필수(pre_pos != ne - 1) 끄기", '        if (pre_pos != ne - 1 || missing_mid_pos) exit 1', '        if (pre_pos > 0 && pre_pos != ne - 1) exit 1'),
+    ("GA P1-1 감시: last_scf_conv_ok 다중 SCF 경계 카운터 필수(cnum_cnt != ne - 1) 끄기", '        if (cnum_cnt != ne - 1 || missing_mid_cnum) exit 1', '        if (cnum_cnt > 0 && cnum_cnt != ne - 1) exit 1'),
+    ("GA P0-1 감시: last_scf_conv_ok 단일 헤더 중복 원자힘행/복수 합계(f_bad) 차단 끄기", '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1', '      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1'),
 ]
 HAND = {"py": M_PY, "runner": M_RUNNER, "watch": M_WATCH}
 

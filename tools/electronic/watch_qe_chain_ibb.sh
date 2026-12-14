@@ -23,29 +23,38 @@ set +H
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다 (cut -c 는 바이트)
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" 2>/dev/null | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }   # 줄이 없으면 QE 기본값
-last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·카운터·후행 기록 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1 / FX P1-1)
+last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·경계 좌표/카운터·힘 블록 중복·후행 기록 검사 (FR/FU/FX/GA)
   awk -v calc="${2:-}" '
     BEGIN {
       ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
       bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
       cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
+      pos_since_e=0; cnum_since_e=0; missing_mid_pos=0; missing_mid_cnum=0
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0
       conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
       in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
     }
     /Begin final coordinates/ {
       in_fin=1
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (after_pos && !e_in_step) missing_e = 1
+      if (pos_since_e > 0 || cnum_since_e > 0) missing_e = 1
       next
     }
     in_fin {
       if (calc == "relax") {
         if ($0 ~ /^[ \t]*![ \t]+total energy[ \t]*=/) post_fin_e++
+        else if ($0 ~ /^[ \t]*Self-consistent Calculation([ \t]|$)/) post_fin_e++
         else if ($0 ~ /^[ \t]*Forces acting on atoms/) post_fin_f++
+        else if ($0 ~ /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/) post_fin_f++
+        else if ($0 ~ /^[ \t]*Total force[ \t]*=/) post_fin_f++
         else if ($0 ~ /convergence has been achieved/) post_fin_conv++
       }
       next
     }
     /bfgs converged/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       bfgs_seen++
       if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
         s = substr($0, RSTART, RLENGTH)
@@ -58,19 +67,27 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         bfgs_bad = 1
       }
       if (after_pos && !e_in_step) missing_e = 1
+      if (pos_since_e > 0 || cnum_since_e > 0) missing_e = 1
       seen_post_bfgs = 1
       after_e_open = 0
       conv_before = 0
       next
     }
     /^[ \t]*![ \t]+total energy[ \t]*=/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (seen_post_bfgs) after_post_bfgs = 1
       if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
+      if (ne > 0 && (calc == "relax" || calc == "vc-relax")) {
+        if (pos_since_e != 1) missing_mid_pos = 1
+        if (cnum_since_e != 1) missing_mid_cnum = 1
+      }
       ne++
       e_in_step = 1
       f_in_step = 0
       after_pos = 0
+      pos_since_e = 0
+      cnum_since_e = 0
       new_step_after_e = 0
       last_e_conv = (conv_before == 1 ? 1 : 0)
       if (conv_before > 1) dup_conv = 1
@@ -92,6 +109,7 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (seen_post_bfgs) after_post_bfgs = 1
       if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
       n_hdr++
@@ -108,12 +126,17 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       n_f++
       if (!e_in_step || f_in_step) missing_e = 1
       f_in_step = 1
+      in_f = 1; f_contrib = 0; f_tot_in_blk = 0; f_atom_seen = 0; f_gap_after_atom = 0; f_last_idx = 0
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
       after_e_open = 0
       conv_before = 0
       next
     }
     /^[ \t]*number of scf cycles[ \t]*=/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (!e_in_step) missing_e = 1
+      cnum_since_e++
+      if (cnum_since_e > 1) missing_mid_cnum = 1
       if (match($0, /^[ \t]*number of scf cycles[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
         v = $0
         sub(/^.*=[ \t]*/, "", v)
@@ -130,8 +153,25 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
     /^[ \t]*(ATOMIC_POSITIONS|BFGS Geometry Optimization|Total force[ \t]*=|Computing stress)/ {
       after_e_open = 0
       conv_before = 0
+      if ($0 ~ /^[ \t]*Total force[ \t]*=/) {
+        if (in_f) {
+          f_tot_in_blk++
+          if (f_tot_in_blk > 1) f_bad = 1
+        }
+        next
+      }
+      if ($0 ~ /^[ \t]*Computing stress/) {
+        if (in_f) {
+          if (f_contrib && f_c_atom_seen) f_c_gap = 1
+          else if (!f_contrib && f_atom_seen) f_gap_after_atom = 1
+        }
+        next
+      }
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
         pre_pos++
+        pos_since_e++
+        if (pos_since_e > 1) missing_mid_pos = 1
         if (!e_in_step) missing_e = 1
         if (ne > 0) new_step_after_e = 1
         e_in_step = 0
@@ -140,16 +180,44 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       next
     }
+    in_f && /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/ {
+      if (f_tot_in_blk > 0 || !f_atom_seen) f_bad = 1
+      f_contrib = 1
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
+      next
+    }
+    in_f && /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/ {
+      if (f_tot_in_blk > 0) { f_bad = 1; next }
+      aidx = $2 + 0
+      if (f_contrib) {
+        if (f_c_gap) f_bad = 1
+        f_c_last_idx++
+        if (aidx != f_c_last_idx) f_bad = 1
+        f_c_atom_seen = 1
+      } else {
+        if (f_gap_after_atom) f_bad = 1
+        f_last_idx++
+        if (aidx != f_last_idx) f_bad = 1
+        f_atom_seen = 1
+      }
+      next
+    }
+    in_f {
+      if (f_contrib) {
+        if (f_c_atom_seen) f_c_gap = 1
+      } else {
+        if (f_atom_seen) f_gap_after_atom = 1
+      }
+    }
     END {
-      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1
+      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1
       if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
       if (n_f > 0 && n_f != ne) exit 1
       if (calc == "relax" || calc == "vc-relax") {
         if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1
-        if (cnum_cnt > 0 && cnum_cnt != bfgs_cyc - 1) exit 1
-        if (pre_pos > 0 && pre_pos != bfgs_cyc - 1) exit 1
-        if (pre_pos > 0 && cnum_cnt != pre_pos) exit 1
+        if (pre_pos != ne - 1 || missing_mid_pos) exit 1
+        if (cnum_cnt != ne - 1 || missing_mid_cnum) exit 1
         if (calc == "relax" && (post_fin_e > 0 || post_fin_f > 0 || post_fin_conv > 0)) exit 1
       } else {
         if (bfgs_bad || (bfgs_cyc > 0 && ne != bfgs_cyc)) exit 1
@@ -818,16 +886,22 @@ RUNTIME_SHA256=%s
     echo "STEP=02_open_relax NGPU=3 EST_GB=19.10 TOTAL_GB=57.30 SMI_MAX_MIB=9500 ITER=3 R0_GB=20.80 LIMIT_GB=23 RESULT=통과 END=시간끝 WALL_S=360 SYM=No symmetry found"
     echo "NGPU=3 PER_CARD_GB=20.80 BASIS=탐침 잡 1 — 비정수ITER"; } > "$T/W/r0_probe.txt"
   out=$(FAKE_Q="" RUN=$T/W main 1); chk W23 "→ 불일치/보류"; nchk W23 "이 줄을 R0.txt 에"
-  # W24 (양성 FU P0): BFGS step rejection (4 scf cycles, 2 bfgs steps) → SCF cycles=4 일치로 ok_out 통과
+  # W24 (양성 FU P0): BFGS step rejection (4 scf cycles, 2 bfgs steps) → SCF cycles=4 + 경계 3회 일치로 ok_out 통과
   printf '!    total energy = -10.0 Ry
      convergence has been achieved in 10 iterations
      Forces acting on atoms
+     number of scf cycles    =   1
+ATOMIC_POSITIONS (angstrom)
 !    total energy = -10.1 Ry
      convergence has been achieved in 10 iterations
      Forces acting on atoms
+     number of scf cycles    =   2
+ATOMIC_POSITIONS (angstrom)
 !    total energy = -10.2 Ry
      convergence has been achieved in 10 iterations
      Forces acting on atoms
+     number of scf cycles    =   3
+ATOMIC_POSITIONS (angstrom)
 !    total energy = -10.3 Ry
      convergence has been achieved in 10 iterations
      Forces acting on atoms
@@ -852,6 +926,23 @@ RUNTIME_SHA256=%s
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W30 "걸림: 01_gb_relax"
   printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
   out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W31 "걸림: 01_gb_relax"
+  # W32–W38 (GA P1-1 · P0-1 · P1-2): 중간좌표/카운터 누락 · 단일 헤더 중복 원자힘행/이중 합계/무공백 · 명명 성분 기여 양성 · 최종좌표 뒤 수렴문
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     number of scf cycles    =   1\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W32 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     BFGS Geometry Optimization\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W33 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     BFGS Geometry Optimization\nATOMIC_POSITIONS (angstrom)\n     Self-consistent Calculation\n!    total energy = -10.1 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     bfgs converged in   2 scf cycles and   1 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W33b "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W34 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     Total force = 0.0001\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W35 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n     atom    1 type  1   force = 0.0050 0.0 0.0\n     Total force = 0.0050\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W36 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     Forces acting on atoms\n     atom    1 type  1   force = 0.0001 0.0 0.0\n\n     The non-local contrib.  to forces\n     atom    1 type  1   force = 0.0500 0.0 0.0\n     Total force = 0.0001\n     bfgs converged in   1 scf cycles and   0 bfgs steps\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); nchk W37 "걸림: 01_gb_relax"
+  printf '     Self-consistent Calculation\n!    total energy = -10.0 Ry\n     convergence has been achieved in 10 iterations\n     bfgs converged in   1 scf cycles and   0 bfgs steps\nBegin final coordinates\nEnd final coordinates\n     convergence has been achieved in 10 iterations\n     JOB DONE.\n' > "$T/M19/01_gb_relax.out"
+  out=$(FAKE_Q="" VERDICT=gates RUN=$T/M19 main 1); chk W38 "걸림: 01_gb_relax"
   # F 폴더 없음
   out=$(FAKE_Q="LZO_gap PENDING · 경과 0:00 / 한도 4:00:00 · (Resources)" RUN=$T/none main 1); chk F "아직 없음"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]

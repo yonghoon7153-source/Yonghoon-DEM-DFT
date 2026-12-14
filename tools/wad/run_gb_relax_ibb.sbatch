@@ -92,14 +92,31 @@ if [ -s running.txt ]; then
   fi
 fi
 if [ "$PROBE" != 1 ] && [ -e r0_probe.txt ]; then echo "STOP: 탐침 폴더 (r0_probe.txt) — 본 런의 이어 돌리기에 못 쓴다 (본 런은 새 폴더 · 폴더는 안 건드림)"; exit 2; fi
-stop() { echo "$2" > STOPPED.txt; echo "RC=$1 WALL_S=0" > done.txt; echo "$2"; exit "$1"; }
 PREV_DONE=""
-[ -s STOPPED.txt ] && echo "[$(date '+%F %T')] 이전 STOP 보존: $(head -1 STOPPED.txt)" >> chain.log
+PREV_STOP=""
+HAS_PREV_STATE=0
+if [ -s STOPPED.txt ]; then
+  PREV_STOP=$(cat STOPPED.txt)
+  HAS_PREV_STATE=1
+  echo "[$(date '+%F %T')] 이전 STOP 보존: $(head -1 STOPPED.txt)" >> chain.log
+fi
 if [ -s done.txt ]; then
   PREV_DONE=$(cat done.txt)
+  HAS_PREV_STATE=1
   echo "[$(date '+%F %T')] 이전 done 보존: $(head -1 done.txt)" >> chain.log
 fi
-rm -f done.txt STOPPED.txt
+RESUMED_RAN=0
+stop() {
+  if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then
+    echo "[$(date '+%F %T')] 재개 거부 (rc=$1 · 기존 done/STOP 보존): $2" >> resume_refused.log
+    echo "[$(date '+%F %T')] 재개 거부 (rc=$1): $2" >> chain.log
+  else
+    echo "$2" > STOPPED.txt
+    echo "RC=$1 WALL_S=0" > done.txt
+  fi
+  echo "$2"
+  exit "$1"
+}
 echo "${SLURM_JOB_ID:-0} $(hostname) $$" > running.txt
 trap 'rm -f running.txt; [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null' EXIT
 # ③ 입력 봉인 — SHA256SUMS 에 적힌 파일만 옮기고 (있으면 그대로) 그것만 돌린다
@@ -145,7 +162,9 @@ elif [ "$EST" = none ]; then RES=식없음; WHY="NGPU=$NGPU 장마다 어림이 
 elif awk -v e="$EST" -v l="$LIM" 'BEGIN{exit !(e <= l)}'; then RES=통과; WHY=""
 else RES=넘음; WHY="NGPU=$NGPU 장마다 $EST GB > 문턱 $LIM GB"; fi
 B=""; case $LINE in *BASIS=*) B=${LINE#*BASIS=};; esac
-echo "NGPU=$NGPU PER_CARD_GB=${EST:-none} LIMIT_GB=${LIM:-?} RESULT=$RES BASIS=$B" > r0_gate.txt   # RESULT 는 빈칸 없는 낱말 (감시 화면이 칸으로 자른다)
+if [ "$RES" = 통과 ] || [ "$HAS_PREV_STATE" = 0 ] || [ ! -s r0_gate.txt ]; then
+  echo "NGPU=$NGPU PER_CARD_GB=${EST:-none} LIMIT_GB=${LIM:-?} RESULT=$RES BASIS=$B" > r0_gate.txt   # RESULT 는 빈칸 없는 낱말 (감시 화면이 칸으로 자른다)
+fi
 [ "$RES" = 통과 ] || stop 5 "STOP: R0 $RES — $WHY · 카드: 넘으면 멈추고 장 수를 묻는다 (r0_gate.txt)"
 fi
 # ② 런타임 및 대기 뒤 신원 재확인 — 보조 스크립트 SHA-256 · 공용 PP SHA-256 확인 뒤 pw.x 를 띄운다
@@ -220,29 +239,38 @@ touch gpumem.csv
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
-last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·카운터·후행 기록 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1 / FX P1-1)
+last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·경계 좌표/카운터·힘 블록 중복·후행 기록 검사 (FR/FU/FX/GA)
   awk -v calc="${2:-}" '
     BEGIN {
       ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
       bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
       cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
+      pos_since_e=0; cnum_since_e=0; missing_mid_pos=0; missing_mid_cnum=0
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
+      f_c_atom_seen=0; f_c_gap=0; f_c_last_idx=0; f_bad=0
       conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
       in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
     }
     /Begin final coordinates/ {
       in_fin=1
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (after_pos && !e_in_step) missing_e = 1
+      if (pos_since_e > 0 || cnum_since_e > 0) missing_e = 1
       next
     }
     in_fin {
       if (calc == "relax") {
         if ($0 ~ /^[ \t]*![ \t]+total energy[ \t]*=/) post_fin_e++
+        else if ($0 ~ /^[ \t]*Self-consistent Calculation([ \t]|$)/) post_fin_e++
         else if ($0 ~ /^[ \t]*Forces acting on atoms/) post_fin_f++
+        else if ($0 ~ /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/) post_fin_f++
+        else if ($0 ~ /^[ \t]*Total force[ \t]*=/) post_fin_f++
         else if ($0 ~ /convergence has been achieved/) post_fin_conv++
       }
       next
     }
     /bfgs converged/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       bfgs_seen++
       if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
         s = substr($0, RSTART, RLENGTH)
@@ -255,19 +283,27 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
         bfgs_bad = 1
       }
       if (after_pos && !e_in_step) missing_e = 1
+      if (pos_since_e > 0 || cnum_since_e > 0) missing_e = 1
       seen_post_bfgs = 1
       after_e_open = 0
       conv_before = 0
       next
     }
     /^[ \t]*![ \t]+total energy[ \t]*=/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (seen_post_bfgs) after_post_bfgs = 1
       if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
+      if (ne > 0 && (calc == "relax" || calc == "vc-relax")) {
+        if (pos_since_e != 1) missing_mid_pos = 1
+        if (cnum_since_e != 1) missing_mid_cnum = 1
+      }
       ne++
       e_in_step = 1
       f_in_step = 0
       after_pos = 0
+      pos_since_e = 0
+      cnum_since_e = 0
       new_step_after_e = 0
       last_e_conv = (conv_before == 1 ? 1 : 0)
       if (conv_before > 1) dup_conv = 1
@@ -289,6 +325,7 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       next
     }
     /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (seen_post_bfgs) after_post_bfgs = 1
       if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
       n_hdr++
@@ -305,12 +342,17 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       n_f++
       if (!e_in_step || f_in_step) missing_e = 1
       f_in_step = 1
+      in_f = 1; f_contrib = 0; f_tot_in_blk = 0; f_atom_seen = 0; f_gap_after_atom = 0; f_last_idx = 0
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
       after_e_open = 0
       conv_before = 0
       next
     }
     /^[ \t]*number of scf cycles[ \t]*=/ {
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if (!e_in_step) missing_e = 1
+      cnum_since_e++
+      if (cnum_since_e > 1) missing_mid_cnum = 1
       if (match($0, /^[ \t]*number of scf cycles[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
         v = $0
         sub(/^.*=[ \t]*/, "", v)
@@ -327,8 +369,25 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
     /^[ \t]*(ATOMIC_POSITIONS|BFGS Geometry Optimization|Total force[ \t]*=|Computing stress)/ {
       after_e_open = 0
       conv_before = 0
+      if ($0 ~ /^[ \t]*Total force[ \t]*=/) {
+        if (in_f) {
+          f_tot_in_blk++
+          if (f_tot_in_blk > 1) f_bad = 1
+        }
+        next
+      }
+      if ($0 ~ /^[ \t]*Computing stress/) {
+        if (in_f) {
+          if (f_contrib && f_c_atom_seen) f_c_gap = 1
+          else if (!f_contrib && f_atom_seen) f_gap_after_atom = 1
+        }
+        next
+      }
+      in_f=0; f_contrib=0; f_tot_in_blk=0; f_atom_seen=0; f_gap_after_atom=0; f_last_idx=0
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
         pre_pos++
+        pos_since_e++
+        if (pos_since_e > 1) missing_mid_pos = 1
         if (!e_in_step) missing_e = 1
         if (ne > 0) new_step_after_e = 1
         e_in_step = 0
@@ -337,16 +396,44 @@ last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계
       }
       next
     }
+    in_f && /^[ \t]*The[ \t]+.*[ \t]+to[ \t]+forces[ \t]*$/ {
+      if (f_tot_in_blk > 0 || !f_atom_seen) f_bad = 1
+      f_contrib = 1
+      f_c_atom_seen = 0; f_c_gap = 0; f_c_last_idx = 0
+      next
+    }
+    in_f && /^[ \t]*atom[ \t]+[0-9]+[ \t]+type[ \t]+[0-9]+[ \t]+force[ \t]*=/ {
+      if (f_tot_in_blk > 0) { f_bad = 1; next }
+      aidx = $2 + 0
+      if (f_contrib) {
+        if (f_c_gap) f_bad = 1
+        f_c_last_idx++
+        if (aidx != f_c_last_idx) f_bad = 1
+        f_c_atom_seen = 1
+      } else {
+        if (f_gap_after_atom) f_bad = 1
+        f_last_idx++
+        if (aidx != f_last_idx) f_bad = 1
+        f_atom_seen = 1
+      }
+      next
+    }
+    in_f {
+      if (f_contrib) {
+        if (f_c_atom_seen) f_c_gap = 1
+      } else {
+        if (f_atom_seen) f_gap_after_atom = 1
+      }
+    }
     END {
-      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1
+      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad || f_bad) exit 1
       if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
       if (n_f > 0 && n_f != ne) exit 1
       if (calc == "relax" || calc == "vc-relax") {
         if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1
-        if (cnum_cnt > 0 && cnum_cnt != bfgs_cyc - 1) exit 1
-        if (pre_pos > 0 && pre_pos != bfgs_cyc - 1) exit 1
-        if (pre_pos > 0 && cnum_cnt != pre_pos) exit 1
+        if (pre_pos != ne - 1 || missing_mid_pos) exit 1
+        if (cnum_cnt != ne - 1 || missing_mid_cnum) exit 1
         if (calc == "relax" && (post_fin_e > 0 || post_fin_f > 0 || post_fin_conv > 0)) exit 1
       } else {
         if (bfgs_bad || (bfgs_cyc > 0 && ne != bfgs_cyc)) exit 1
@@ -459,13 +546,16 @@ write_step_postcheck() {  # $1 = 단계 이름 · $2 = 입력 파일 · $3 = 실
   cur_out=$(sha256sum "$n.out" | awk '{print $1}') || return 1
   printf 'STEP=%s\nRC=%s\nPOSTCHECK=ok\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$frc" "$cur_in" "$PP_LIST_SHA" "$cur_out" "$RUNTIME_SHA256" > "$tmp" && mv -f "$tmp" "$n.postcheck"
 }
-T0=$(date +%s); rc=0; RESUMED_RAN=0; PRESERVE_DONE=0
+T0=$(date +%s); rc=0; PRESERVE_DONE=0
 for f in $STEPS; do
   n=${f%.in}; c=$(calc_of "$f")
   if [ -e "$n.tainted" ]; then
     rc=3
-    [ "$RESUMED_RAN" = 0 ] && [ -n "$PREV_DONE" ] && PRESERVE_DONE=1
-    echo "STOP $n — 이전 실행에서 PP/입력 사후 검증 불일치 이력 ($n.tainted) — 재개/재사용 금지 (새 폴더로 재실행)" > STOPPED.txt
+    if [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ]; then
+      PRESERVE_DONE=1
+    else
+      echo "STOP $n — 이전 실행에서 PP/입력 사후 검증 불일치 이력 ($n.tainted) — 재개/재사용 금지 (새 폴더로 재실행)" > STOPPED.txt
+    fi
     echo "[$(date '+%F %T')] 재개 거부 $n (오염 이력 $n.tainted · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
     echo "[$(date '+%F %T')] 멈춤 $n (오염 이력 $n.tainted · 재개 거부)" >> chain.log; break
   fi
@@ -473,18 +563,22 @@ for f in $STEPS; do
     if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then echo "[$(date '+%F %T')] 건너뜀 $n (이미 성공 · 영수증 일치)" >> chain.log; continue; fi
     if finished "$n.out"; then
       rc=4
-      [ "$RESUMED_RAN" = 0 ] && [ -n "$PREV_DONE" ] && PRESERVE_DONE=1
+      [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ] && PRESERVE_DONE=1
       if ok_out "$n.out" "$c"; then
-        echo "STOP $n — 성공 영수증 없음 또는 불일치 (이전 rc≠0 · 입력/PP/출력 불일치 가능) · 자동 승격/다시 돌리지 않는다" > STOPPED.txt
+        [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ] || echo "STOP $n — 성공 영수증 없음 또는 불일치 (이전 rc≠0 · 입력/PP/출력 불일치 가능) · 자동 승격/다시 돌리지 않는다" > STOPPED.txt
         echo "[$(date '+%F %T')] 재개 거부 $n (영수증 없음/불일치 · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
         echo "[$(date '+%F %T')] 멈춤 $n (영수증 없음 · 다시 안 돎)" >> chain.log; break
       fi
-      echo "STOP $n — 이미 끝까지 돌고 실패한 단계 ($(why_bad "$n.out" "$c")) · 다시 돌리지 않는다 (카드 R1 다시 돌리기는 1저자 결정 · 새 입력 · 새 폴더)" > STOPPED.txt
-      echo "[$(date '+%F %T')] 재개 거부 $n (옛 실패 · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
+      why_old=$(why_bad "$n.out" "$c")
+      [ "$RESUMED_RAN" = 0 ] && [ "$HAS_PREV_STATE" = 1 ] || echo "STOP $n — 이미 끝까지 돌고 실패한 단계 ($why_old) · 다시 돌리지 않는다 (카드 R1 다시 돌리기는 1저자 결정 · 새 입력 · 새 폴더)" > STOPPED.txt
+      echo "[$(date '+%F %T')] 재개 거부 $n (이미 끝까지 돌고 실패한 단계 ($why_old) · 다시 돌리지 않는다 · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
       echo "[$(date '+%F %T')] 멈춤 $n (옛 실패 · 다시 안 돎)" >> chain.log; break
     fi
   fi
-  RESUMED_RAN=1
+  if [ "$RESUMED_RAN" = 0 ]; then
+    RESUMED_RAN=1
+    rm -f done.txt STOPPED.txt
+  fi
   ts=$(date +%Y%m%d_%H%M%S)
   for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do
     if [ -e "$x" ]; then

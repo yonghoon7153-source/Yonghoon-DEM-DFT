@@ -23,10 +23,10 @@ out = sys.argv[2]
 els, pos = ["Li", "S"], [[0.0, 0.0, 1.0], [1.0, 1.0, 2.0]]
 st = [(-100.0, 0.05, 1.0), (-100.001, 0.01, 0.5)]
 f = g._fake_relax_out
-V = {"good": f(els, st, final_pos=pos), "nobfgs": f(els, st, bfgs=False), "maxstep": f(els, st, bfgs=False, maxstep=True),
-     "lastnc": f(els, st, bfgs=False, last_conv=False), "nodone": f(els, st, bfgs=False, done=False),
-     "both": f(els, st, final_pos=pos, maxstep=True), "scfgood": f(els, st[:1], bfgs=False), "scfnc": f(els, st[:1], bfgs=False, last_conv=False),
-     "ncnodone": f(els, st, bfgs=False, last_conv=False, done=False), "donemiss": f(els, st, final_pos=pos, done=False)}
+V = {"good": f(els, st, mid_pos=pos, final_pos=pos), "nobfgs": f(els, st, bfgs=False, mid_pos=pos), "maxstep": f(els, st, bfgs=False, maxstep=True, mid_pos=pos),
+     "lastnc": f(els, st, bfgs=False, last_conv=False, mid_pos=pos), "nodone": f(els, st, bfgs=False, done=False, mid_pos=pos),
+     "both": f(els, st, mid_pos=pos, final_pos=pos, maxstep=True), "scfgood": f(els, st[:1], bfgs=False), "scfnc": f(els, st[:1], bfgs=False, last_conv=False),
+     "ncnodone": f(els, st, bfgs=False, last_conv=False, done=False, mid_pos=pos), "donemiss": f(els, st, mid_pos=pos, final_pos=pos, done=False)}
 V["midnc"] = V["good"].replace("convergence has been achieved in  14 iterations", "convergence NOT achieved after 300 iterations: stopping", 1)
 V["noconv"] = V["good"].replace("     convergence has been achieved in  14 iterations", "")   # bfgs · JOB DONE 은 있고 SCF 수렴 줄만 없다
 _conv_ln = "     convergence has been achieved in  14 iterations"
@@ -37,7 +37,7 @@ _last_ae = V["aftere"].rindex(_conv_ln)
 V["afterelost"] = V["aftere"][:_last_ae] + V["aftere"][_last_ae:].replace(_conv_ln, "", 1)
 V["noenergy"] = "\n".join(ln for ln in V["aftere"].splitlines() if not ln.lstrip().startswith("!")) + "\n"
 V["lastioniclost"] = V["aftere"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   3 scf cycles and   2 bfgs steps", 1)
-V["bfgscyc4step2"] = f(els, st + st, final_pos=pos).replace("bfgs converged in   4 scf cycles and   3 bfgs steps", "bfgs converged in   4 scf cycles and   2 bfgs steps", 1)
+V["bfgscyc4step2"] = f(els, st + st, mid_pos=pos, final_pos=pos).replace("bfgs converged in   4 scf cycles and   3 bfgs steps", "bfgs converged in   4 scf cycles and   2 bfgs steps", 1)
 V["postfine"] = V["good"].replace("End final coordinates", "End final coordinates\n!    total energy              =     -100.00100000 Ry", 1)
 V["postfinf"] = V["good"].replace("End final coordinates", "End final coordinates\n     Forces acting on atoms (cartesian axes, Ry/au):\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     Total force =     0.000100     Total SCF correction =     0.000001", 1)
 V["bfgsnocnt"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged", 1)
@@ -46,6 +46,23 @@ V["dupconv"] = V["good"].replace(_conv_ln, _conv_ln + "\n" + _conv_ln, 1)
 V["dupconvafter"] = V["aftere"].replace(_conv_ln, _conv_ln + "\n" + _conv_ln, 1)
 V["badcnum"] = f(els, st + [(-100.002, 0.005, 0.2)], mid_pos=pos, final_pos=pos).replace("number of scf cycles    =   1", "number of scf cycles    =   2", 1)
 V["singleban"] = f(els, st[:1], final_pos=pos).replace("     bfgs converged in", "     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     Gradient error          =      1.0E-05 Ry/Bohr\n\n     bfgs converged in", 1)
+V["dropmidpos"] = V["good"].replace(V["good"][V["good"].index("ATOMIC_POSITIONS (angstrom)"):V["good"].index("\n     convergence has been achieved", V["good"].index("ATOMIC_POSITIONS (angstrom)"))], "", 1)
+V["droponecnt"] = V["good"].replace("     number of scf cycles    =   1\n", "", 1)
+V["dropcntpos"] = V["good"].replace(V["good"][V["good"].index("     number of scf cycles"):V["good"].index("\n     convergence has been achieved", V["good"].index("     number of scf cycles"))], "", 1)
+_fhd = "     Forces acting on atoms (cartesian axes, Ry/au):\n\n"
+_ft = "     Total force ="
+_mid_b = V["good"].split(_fhd)[1].split("     BFGS Geometry Optimization")[0]
+_mid_r = _mid_b.split(_ft)[0]
+_loff = V["good"].rindex(_fhd) + len(_fhd)
+V["dupfrows"] = V["good"][:_loff] + _mid_r + V["good"][_loff:]
+_mid_t = _mid_b.split("     Computing stress")[0]
+V["dupftot"] = V["good"][:_loff] + _mid_t + V["good"][_loff:]
+V["dupftot_s"] = V["good"][:_loff] + _mid_b + V["good"][_loff:]
+V["dupfng"] = V["good"][:_loff] + _mid_r.rstrip() + "\n" + V["good"][_loff:]
+_ti = V["good"].rindex(_ft)
+V["fcontrib"] = V["good"][:_ti] + "     The non-local contrib.  to forces\n" + _mid_r + V["good"][_ti:]
+V["postfinhdr"] = V["good"].replace("End final coordinates\n", "End final coordinates\n" + _fhd, 1)
+V["postfinconv"] = V["good"].replace("End final coordinates\n", "End final coordinates\n" + _conv_ln + "\n", 1)
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -147,15 +164,15 @@ chk 2 '[ "$rc" = 5 ] && [ ! -s "$T/ran.txt" ] && grep -q "^NGPU=1 PER_CARD_GB=10
 mkfake; sed -i 's/^NGPU=1 PER_CARD_GB=10.00/NGPU=1 PER_CARD_GB=1.00/' "$T/src/R0.txt"; rc=$(run 301); R=$(J 301)
 chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q sha256 "$R/STOPPED.txt" && [ ! -e "$R/r0_gate.txt" ]'
 mkfake; rc=$(run 302); OLD=$(J 302); KEEP_HOME=1 R0_2=11.00 mkfake; rc=$(run 303 RUN_DIR="$OLD")
-chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SHA256SUMS 가 다르다" "$OLD/STOPPED.txt"'
+chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SHA256SUMS 가 다르다" "$OLD/resume_refused.log" && grep -q "^RC=0" "$OLD/done.txt" && [ ! -e "$OLD/STOPPED.txt" ]'
 mkfake; rc=$(run 304); OLD=$(J 304); printf "&CONTROL\n/\n" > "$OLD/05_extra.in"; KEEP_HOME=1 mkfake; rc=$(run 305 RUN_DIR="$OLD")
-chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인 밖 입력 05_extra.in" "$OLD/STOPPED.txt"'
+chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인 밖 입력 05_extra.in" "$OLD/resume_refused.log" && grep -q "^RC=0" "$OLD/done.txt" && [ ! -e "$OLD/STOPPED.txt" ]'
 mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "복사 실패 R0.txt" "$(J 307)/STOPPED.txt"'
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 4 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 5 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt" && grep -qx "fcontrib relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban dropmidpos droponecnt dropcntpos dupfrows dupftot dupftot_s dupfng fcontrib postfinhdr postfinconv; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
@@ -179,11 +196,11 @@ chk 6 'ls "$OLD" | grep -q "^02_open_relax.out.incomplete_" && ls "$OLD" | grep 
 chk 6 'grep -q "건너뜀 01_gb_relax" "$OLD/chain.log" && [ "$(grep -c "시작 02_open_relax" "$OLD/chain.log")" = 2 ]'
 chk 6 '[ "$(py "print({k: round(v, 3) for k, v in g._gpumem_peaks(d, [\"01_gb_relax\", \"02_open_relax\"])[\"per_state_GiB\"].items()})" "$OLD")" = "{'"'"'01_gb_relax'"'"': 1.953, '"'"'02_open_relax'"'"': 2.93}" ]'
 mkfake; rc=$(run 603 MODE_01_gb_relax=nobfgs); OLD=$(J 603); KEEP_HOME=1 mkfake; rc=$(run 604 RUN_DIR="$OLD")
-chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음)" "$OLD/STOPPED.txt"'
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음)" "$OLD/resume_refused.log" && grep -q "^STOP 01_gb_relax rc=4" "$OLD/STOPPED.txt" && grep -q "^RC=4 " "$OLD/done.txt"'
 mkfake; rc=$(run 605 MODE_01_gb_relax=lastnc); OLD=$(J 605); KEEP_HOME=1 mkfake; rc=$(run 606 RUN_DIR="$OLD")
-chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "다시 돌리지 않는다" "$OLD/STOPPED.txt"'
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "다시 돌리지 않는다" "$OLD/resume_refused.log" && grep -q "^STOP 01_gb_relax rc=4" "$OLD/STOPPED.txt" && grep -q "^RC=4 " "$OLD/done.txt"'
 mkfake; rc=$(run 607 MODE_01_gb_relax=ncnodone); OLD=$(J 607); KEEP_HOME=1 mkfake; rc=$(run 608 RUN_DIR="$OLD")   # 미수렴 줄이 있으면 JOB DONE 이 없어도 '끝까지 돈 실패'
-chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음 · SCF 미수렴 · JOB DONE 없음)" "$OLD/STOPPED.txt"'
+chk 6 '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "이미 끝까지 돌고 실패한 단계 (bfgs converged 없음 · SCF 미수렴 · JOB DONE 없음)" "$OLD/resume_refused.log" && grep -q "^STOP 01_gb_relax rc=4" "$OLD/STOPPED.txt" && grep -q "^RC=4 " "$OLD/done.txt"'
 # ⑦ 중복 실행 가드 — 이 폴더를 cwd 로 쓰는 pw.x · running.txt 의 RUNNING 잡 → RC 6 · 폴더를 안 건드림 (done.txt 그대로 · STOPPED 없음)
 mkfake; rc=$(run 701); OLD=$(J 701); mkdir -p "$T/guard"; cp "$(command -v sleep)" "$T/guard/pw.x"
 (cd "$OLD" && exec "$T/guard/pw.x" 30) & GP=$!; waitpw "$OLD"
@@ -258,12 +275,12 @@ mkfake; rc=$(run 1116 PROBE=1 PROBE_S=360 PROBE_REST_S=0 MODE_01_gb_relax=probe 
 mkfake; rc=$(run 1201 FAKE_RC_01_gb_relax=7); OLD=$(J 1201)
 chk "12a P0-3 첫 실행 rc=7 영수증 없음" '[ "$rc" = 7 ] && [ ! -e "$OLD/01_gb_relax.receipt" ]'
 KEEP_HOME=1 mkfake; rc=$(run 1202 RUN_DIR="$OLD")
-chk "12a P0-3 rc=7 뒤 재개 → 건너뛰기/승격 금지 (rc=4 · 02 안 돎 · 영수증 없음 + 이전 STOP·done RC=7 보존 · resume_refused.log 기록)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음" "$OLD/STOPPED.txt" && grep -q "이전 STOP 보존: STOP 01_gb_relax rc=7" "$OLD/chain.log" && grep -q "^RC=7 " "$OLD/done.txt" && grep -q "^RC=7$" "$OLD/01_gb_relax.postcheck" && [ -s "$OLD/resume_refused.log" ]'
+chk "12a P0-3 rc=7 뒤 재개 → 건너뛰기/승격 금지 (rc=4 · 02 안 돎 · 영수증 없음 + 이전 STOP·done RC=7 보존 · resume_refused.log 기록)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "영수증 없음/불일치" "$OLD/resume_refused.log" && grep -q "^STOP 01_gb_relax rc=7" "$OLD/STOPPED.txt" && grep -q "이전 STOP 보존: STOP 01_gb_relax rc=7" "$OLD/chain.log" && grep -q "^RC=7 " "$OLD/done.txt" && grep -q "^RC=7$" "$OLD/01_gb_relax.postcheck"'
 # 12b P0-3: 성공 영수증 있는 단계의 출력 1바이트 변조 → 재개 거부 (rc=4)
 mkfake; rc=$(run 1203 MODE_02_open_relax=nodone); OLD=$(J 1203)
 chk "12b P0-3 01 성공 영수증 생성" '[ -s "$OLD/01_gb_relax.receipt" ] && grep -q "^RC=0$" "$OLD/01_gb_relax.receipt"'
 echo " " >> "$OLD/01_gb_relax.out"; KEEP_HOME=1 mkfake; rc=$(run 1204 RUN_DIR="$OLD")
-chk "12b P0-3 01 출력 변조 뒤 재개 → 영수증 불일치 멈춤 (rc=4 · 02 안 돎)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음 또는 불일치" "$OLD/STOPPED.txt"'
+chk "12b P0-3 01 출력 변조 뒤 재개 → 영수증 불일치 멈춤 (rc=4 · 02 안 돎)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "영수증 없음/불일치" "$OLD/resume_refused.log" && grep -q "^STOP 02_open_relax rc=4" "$OLD/STOPPED.txt" && grep -q "^RC=4 " "$OLD/done.txt"'
 # 12c P0-3: 영수증 RC=7 로 조작 → 재개 거부
 mkfake; rc=$(run 1205 MODE_02_open_relax=nodone); OLD=$(J 1205); sed -i 's/^RC=0$/RC=7/' "$OLD/01_gb_relax.receipt"
 KEEP_HOME=1 mkfake; rc=$(run 1206 RUN_DIR="$OLD")
@@ -371,14 +388,14 @@ rc=$(run 1239 TAMPER_LOCAL_PP=1); OLD=$(J 1239)
 chk "12w FO P1-3 음성 단계1 실행 중 pseudo_local 변조 → 영수증 미발급 · rc=3 · 01_gb_relax.tainted 기록 · 02 미실행" '[ "$rc" = 3 ] && [ "$(cat "$T/ran.txt" | tr "\n" " ")" = "01_gb_relax " ] && [ ! -e "$OLD/01_gb_relax.receipt" ] && [ -s "$OLD/01_gb_relax.tainted" ] && grep -q "종료 뒤 pseudo_local" "$OLD/STOPPED.txt"'
 chmod u+w "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF" && cp "$T/home/work/pseudo/Li.pbe-s-van_ak.UPF" "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF" && chmod 0444 "$OLD/pseudo_local/Li.pbe-s-van_ak.UPF"
 KEEP_HOME=1 mkfake; rc=$(run 1240 RUN_DIR="$OLD")
-chk "12x FO P1-3 음성 pseudo_local 원상 복구 뒤 RUN_DIR 재개 → 오염 이력(.tainted) 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD/STOPPED.txt"'
+chk "12x FO P1-3 음성 pseudo_local 원상 복구 뒤 RUN_DIR 재개 → 오염 이력(.tainted) 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD/resume_refused.log" && grep -q "^RC=3 " "$OLD/done.txt"'
 mkfake
 sed -i 's|^f=\$4;|f=$4; if [ "$f" = 01_gb_relax.in ] \&\& [ "${TAMPER_SELF_IN:-0}" = 1 ]; then echo "! self drift" >> "$f"; fi;|' "$T/bin/pw.x"
 rc=$(run 1241 TAMPER_SELF_IN=1); OLD2=$(J 1241)
 chk "12y FO P1-3 음성 단계1 실행 중 자기 입력 변조 → 영수증 미발급 · rc=3 · tainted 기록 · 원상 복구 뒤 재개 차단" '[ "$rc" = 3 ] && [ ! -e "$OLD2/01_gb_relax.receipt" ] && [ -s "$OLD2/01_gb_relax.tainted" ]'
 cp "$T/src/01_gb_relax.in" "$OLD2/01_gb_relax.in"
 KEEP_HOME=1 mkfake; rc=$(run 1242 RUN_DIR="$OLD2")
-chk "12z FO P1-3 음성 자기 입력 원상 복구 뒤 RUN_DIR 재개 → 오염 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD2/STOPPED.txt"'
+chk "12z FO P1-3 음성 자기 입력 원상 복구 뒤 RUN_DIR 재개 → 오염 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "01_gb_relax.tainted" "$OLD2/resume_refused.log" && grep -q "^RC=3 " "$OLD2/done.txt"'
 # 12aa–12ad FR P1: pseudo_local 폴더 0500 · 파일 0444 · chmod 없는 일시 rename 교체 차단 · 재개 시 쓰기 비트 검출 시 rc=3 + pseudo_local.tainted 기록 및 재개 차단
 mkfake
 sed -i 's|^f=\$4;|f=$4; if [ "$f" = 02_open_relax.in ] \&\& [ "${TRY_RENAME_PP:-0}" = 1 ]; then stat -c "%a" "$ESPRESSO_PSEUDO" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF" > "'"$T"'/pp_modes.txt"; cp "'"$T"'/home/work/pseudo/Li.pbe-s-van_ak.UPF" "'"$T"'/pp_alt" \&\& printf "alt\n" >> "'"$T"'/pp_alt"; if mv "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF" "'"$T"'/pp_saved" 2>/dev/null; then mv "'"$T"'/pp_alt" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; touch "'"$T"'/rename_succeeded"; mv -f "'"$T"'/pp_saved" "$ESPRESSO_PSEUDO/Li.pbe-s-van_ak.UPF"; fi; fi;|' "$T/bin/pw.x"
@@ -388,10 +405,10 @@ chk "12aa FR P1 양성 pseudo_local 디렉터리 0500 · 파일 0444 · chmod �
 mkfake; rc=$(run 1244 MODE_02_open_relax=nodone); OLD3=$(J 1244)
 chmod 0700 "$OLD3/pseudo_local"
 KEEP_HOME=1 mkfake; rc=$(run 1245 RUN_DIR="$OLD3")
-chk "12ab FR P1 음성 재개 시 pseudo_local 디렉터리 쓰기비트(0700) 검출 → rc=3 · pw.x 0회 · pseudo_local.tainted 기록" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD3/pseudo_local.tainted" ] && grep -q "권한/무결성 불일치" "$OLD3/STOPPED.txt"'
+chk "12ab FR P1 음성 재개 시 pseudo_local 디렉터리 쓰기비트(0700) 검출 → rc=3 · pw.x 0회 · pseudo_local.tainted 기록" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && [ -s "$OLD3/pseudo_local.tainted" ] && grep -q "권한/무결성 불일치" "$OLD3/resume_refused.log" && grep -q "^STOP 02_open_relax rc=4" "$OLD3/STOPPED.txt" && grep -q "^RC=4 " "$OLD3/done.txt"'
 chmod 0500 "$OLD3/pseudo_local"
 KEEP_HOME=1 mkfake; rc=$(run 1246 RUN_DIR="$OLD3")
-chk "12ac FR P1 음성 pseudo_local 0500 복구 뒤 재개 → pseudo_local.tainted 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo_local.tainted" "$OLD3/STOPPED.txt"'
+chk "12ac FR P1 음성 pseudo_local 0500 복구 뒤 재개 → pseudo_local.tainted 이력 차단 · rc=3 · pw.x 0회" '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "pseudo_local.tainted" "$OLD3/resume_refused.log" && grep -q "^STOP 02_open_relax rc=4" "$OLD3/STOPPED.txt" && grep -q "^RC=4 " "$OLD3/done.txt"'
 mkfake; rc=$(run 1247 MODE_02_open_relax=nodone); OLD4=$(J 1247)
 chmod 0644 "$OLD4/pseudo_local/Li.pbe-s-van_ak.UPF"
 KEEP_HOME=1 mkfake; rc=$(run 1248 RUN_DIR="$OLD4")
@@ -422,6 +439,9 @@ print(ok_p, why_p)
 PY
 )
 chk "12ah FU P1-2 양성 pw.x rc=7 무오염 실패 → 01_gb_relax.postcheck 발급(7키 · RC=7 · POSTCHECK=ok) · .receipt/.tainted 없음 · 파이썬 _verify_step_postcheck 통과" '[ "$rc" = 7 ] && [ ! -e "$R/01_gb_relax.receipt" ] && [ ! -e "$R/01_gb_relax.tainted" ] && [ -s "$R/01_gb_relax.postcheck" ] && [ "$_pc_ok" = "True None" ]'
+# 12ai GA P2-1: RC=7 실패 부모를 CPU=1 설정으로 재개 → rc=2 거부 · pw.x 0회 · 기존 done.txt(RC=7) 및 STOPPED.txt(STOP 01_gb_relax rc=7) 무손상 보존
+KEEP_HOME=1 mkfake; rc=$(run 1254 RUN_DIR="$R" SLURM_CPUS_PER_TASK=1)
+chk "12ai GA P2-1 음성 RC=7 부모 CPU=1 조기 재개 거부 → rc=2 · pw.x 0회 · 기존 done(RC=7)·STOP(01_gb_relax rc=7) 보존 · resume_refused.log 기록" '[ "$rc" = 2 ] && [ ! -s "$T/ran.txt" ] && grep -q "^RC=7 " "$R/done.txt" && grep -q "^STOP 01_gb_relax rc=7" "$R/STOPPED.txt" && grep -q "CPU 1 개" "$R/resume_refused.log"'
 # ⑩ 저장소 파일에 주소 · 계정 · 홈 경로가 없다
 chk 10 '! grep -nE "/home/|/root/|/data/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9_.-]+@[A-Za-z0-9-]+\." "$RUNNER"'   # 이 시험 파일은 가짜 홈 ($T/home) 을 쓰니 러너만
 for p in $(pgrep -f "$T/bin/pw.x"); do kill -9 "$p" 2>/dev/null; done   # 남은 가짜 pw.x (이 시험 폴더 경로로만 잡는다 · 변이 시험이 남길 수 있다)

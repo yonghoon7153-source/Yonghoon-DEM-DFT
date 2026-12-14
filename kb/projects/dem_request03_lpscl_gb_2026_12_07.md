@@ -473,7 +473,7 @@ EXP_SUMS=efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a; EXP_P
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.94 ' "$I/010_0.25/R0.txt" || { echo "⛔ 010_0.25 R0.txt 에 NGPU=3 16.94 줄이 없다"; false; }; } \
  && ( cd "$I/010_0.25" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/010_0.25/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "c4c6f5ae3a3010502f3203b095340dbd9e7706b9b3cc73b47ecc2a08bd99d1e5  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "7e50747b2fefd48be590919c8cb907020778dd4e43fc3c1aa12085fa746cda92  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.94 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 첫 잡 제출 — gbrlx010 (010_0.25 · RTX 3090 3장 · CPU 12 · 01_gb_relax → 02_open_relax · PROBE=0 · 6일 한도)" \
@@ -502,7 +502,7 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
  && { grep -qE '^NGPU=3 PER_CARD_GB=16\.62 ' "$I/111_0.45/R0.txt" || { echo "⛔ 111_0.45 R0.txt 에 NGPU=3 16.62 줄이 없다"; false; }; } \
  && ( cd "$I/111_0.45" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/111_0.45/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "c4c6f5ae3a3010502f3203b095340dbd9e7706b9b3cc73b47ecc2a08bd99d1e5  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.62 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "7e50747b2fefd48be590919c8cb907020778dd4e43fc3c1aa12085fa746cda92  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (16.62 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 둘째 잡 제출 — gbrlx111 (111_0.45 · RTX 3090 3장 · CPU 12 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
@@ -531,7 +531,7 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && { grep -qE '^NGPU=4 PER_CARD_GB=19\.76 ' "$I/110_0.47/R0.txt" || { echo "⛔ 110_0.47 R0.txt 에 NGPU=4 19.76 줄이 없다"; false; }; } \
  && ( cd "$I/110_0.47" && printf '%s\n' "$EXP_PP  PSEUDO_SHA256" | sha256sum -c --quiet - ) \
  && ( cd "$P" && sha256sum -c --quiet "$I/110_0.47/PSEUDO_SHA256" ) \
- && ( cd "$W" && printf '%s\n' "c4c6f5ae3a3010502f3203b095340dbd9e7706b9b3cc73b47ecc2a08bd99d1e5  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (19.76 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
+ && ( cd "$W" && printf '%s\n' "7e50747b2fefd48be590919c8cb907020778dd4e43fc3c1aa12085fa746cda92  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 입력 · R0 (19.76 GB ≤ 23) · 정본 PP 목록 · pseudo · 실행기" \
  && echo "== ③ 2단계 본 잡 큐 없음 (gbrlx010 · gbrlx111 · gbrlx110 — 한 번에 하나)" \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|111|110)' || { echo "⛔ 2단계 본 잡이 이미 큐에 있다"; false; }; } && echo "  ✓" \
  && echo "== ④ 2단계 셋째 잡 제출 — gbrlx110 (110_0.47 · RTX 3090 4장 · CPU 16 · 01_rigid_d08p00 → 02_rigid_d10p00 → 03_gb_relax → 04_open_relax · PROBE=0 · 6일 한도)" \
