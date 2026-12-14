@@ -1,0 +1,144 @@
+"""Verify the archive inventory, pinned sources, controls and specific FX findings. No jobs."""
+import hashlib,json,sys
+from pathlib import Path
+from collections import Counter
+if not __debug__:raise SystemExit('Run without -O')
+root=Path(__file__).resolve().parent
+sha=lambda b:hashlib.sha256(b).hexdigest()
+blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+sums=(root/'SHA256SUMS').read_text('utf8').splitlines()
+for row in sums:
+    h,p=row.split('  ',1)
+    f=(root/p).resolve()
+    assert root in f.parents and sha(f.read_bytes())==h,p
+z=json.loads((root/'pinned_files.json').read_bytes())
+assert z['ref'].startswith('9b17c9c30') and z['head'].startswith('169a0a2b6') and z['fix'].startswith('f1ddd5d12')
+for p in (root/'offline').rglob('*.txt'):
+    k=p.relative_to(root/'offline').as_posix()[:-4]
+    b=p.read_bytes()
+    assert blob(b)==z['git_blob'][k],k
+    if k in z['request_sha256']:assert sha(b)==z['request_sha256'][k]
+    if 'codex_GA_prompt_' in k:assert sha(b)==z['prompt_sha256']
+r=lambda n:json.loads((root/'results'/(n+'.json')).read_bytes())
+p=r('fr_pins')
+assert p['hub_sha']==z['request_sha256']['kb/projects/dem_request03_lpscl_gb_2026_12_07.md']
+assert p['runner']==z['request_sha256']['tools/wad/run_gb_relax_ibb.sbatch']
+assert [p['blocks'][n]['ngpu'] for n in ('010','111','110')]==[3,3,4]
+for f,e in r('fi_r0')['rebuilt_seals'].items():
+    assert p['blocks'][f[:3]]['sha256sums']==e
+assert [x['launch_memory_gate'] for x in r('fi_r0')['probes']]==[True,True,False,True]
+for k in ('stage1_pbe','stage1_d3'):
+    a=r(k)['byte_identity']
+    assert len(a)==3 and all(a.values())
+m=r('flfofrfufx108')
+assert Counter(v['name'].split()[0] for v in m)==dict(FL=25,FO=20,FR=21,FU=22,FX=20)
+assert all(v['red'] and not v['crash'] for v in m)
+assert {k:v['rc'] for k,v in r('suite').items() if v['rc']}=={}
+assert len(r('suite'))==40 and r('suite')['gb_relax_mutations']['totals'][-1]=='38/38'
+mock=r('fm_joint')['mock_runner']
+assert mock['success_judge'] and mock['failure_receipts']==2 and mock['failed_judge']==mock['edited_judge']=='refused' and mock['nonconv_judge']=='escalate'
+print('Integrity, closed Stage 1, R0, pins, 108 mutations and FM results OK.')
+fr=r('fr_read')['cases']
+assert len(fr)==15 and {k for k,v in fr.items() if v['eligible']}=={'approved_010_legacy','convergence_after_energy_control','cscan_control'}
+x=r('fu_replay_carry')
+assert len(x['runs'])==24 and x['read_refused']==x['prepare_refused'] and len(x['read_refused'])==3 and all(x['read_refused'].values())
+assert {k for k,v in x['runs'].items() if v['yes_rows']}=={'approved_010_legacy','control_after_invalid','specific_proof_control','receipt_control','first_scf_base'}
+assert [k for k,v in r('fr_r0').items() if v=='accepted']==['positive']
+assert z['prompt_sha256']=='58d4e42071352088fccc8944717b8c6d50bf8b8fef0d142f9b2668df34004faa'
+assert sha((root/'offline/tools/wad/gb_theta_uma.py.txt').read_bytes()).startswith('b7230a7b')
+for ln in (476,505,534):assert p['runner'] in (root/'blocks.txt').read_text('utf8').splitlines()[ln-1]
+for n in ['fu_scf','fu_direct','fu_runner']:
+    src=(root/'offline/kb/reviews/codex_FU_evidence_2026_12_13'/(n+'.py.txt.txt')).read_bytes()
+    if n=='fu_runner':
+        src=src.replace(b'7146a99885c8dff1d6548680fab51166b031165ee2b255657ac6d9ca24df4f73',z['request_sha256']['tools/wad/test_stage2_gbrlx111_110_block.sh'].encode())
+        src=src.replace(b"echo 'bfgs converged'",b"echo 'bfgs converged in 1 scf cycles and 0 bfgs steps'")
+    assert (root/(n+'.py')).read_bytes()==src,n
+a=r('fu_scf')['cases']
+assert len(a)==24 and {k for k,v in a.items() if v['yes_rows']}=={'approved_010_legacy','three_before','three_after','near_control','periodic_image'}
+neg=[v for v in a.values() if not v['eligible']]
+assert len(neg)==19 and all(v['yes_rows']==0 for v in neg)
+assert sum(not any(v[x] for x in ['r1','runner_ok_out','watcher_ok_out']) for v in neg)==15
+a=r('fu_direct')['runs']
+assert a['intact']['blocked_by']==['G1_force_first_scf'] and a['scan_valid']['eligible']
+assert all(not a[k]['eligible'] for k in ('scan_no_name','scan_no_parent','stress_parent_sha_absent'))
+assert all(a[k]['stress_preparation']=='refused' for k in ('first_energy_lost','first_conv_lost','first_malformed_energy'))
+a=r('fu_carry')['runs']
+assert all(not a[k]['issued'] for k in ('failed_pp_drift','no_r0','no_postcheck','first_energy_corrupt','direct_missing_first_E','first_energy_missing'))
+assert all(a[m+'_parent_'+k]['yes_rows']==int(k=='valid') for m in ('receipt','legacy') for k in ('valid','wrong','unknown','conflict'))
+assert not a['missing_source']['eligible'] and a['bad_mode_extra_csv']=={'rc':2,'old_both_remain':False}
+assert sum(bool(v.get('yes_rows')) for v in a.values())==8
+rr=r('fu_runner')
+assert all(rr['probe'][k]=={'watcher':'held','r0_fill':'rejected'} for k in ('failed_stop','failed_rc','tainted','bad_iteration'))
+for face in ('111','110'):
+    v=rr['faces'][face]['drift_rc7']
+    assert [v[k] for k in ('rc','taints','receipts','watcher')]==[3,1,2,'held']
+    u=r('fx_shell')[face]
+    assert u['normal']['r1_ok'] and u['normal']['rc']==0 and u['resume_interrupted']['rc']==0
+    assert u['input_rc7']['rc']==3 and u['lost_energy']['rc']==u['wrong_count']['rc']==4
+
+    for k in ('extra_energy','no_count','zero_count','lost_energy','wrong_count'):
+        d=u[k]
+        assert (d['rc'],d['calls'],d['receipts'],d['watcher'],d['r1_ok'],d['postcheck_rc'])==(4,3,2,'held',False,'4')
+    d=u['resume_done_rc7']
+    assert d['done_rc']==7 and d['postcheck_rc']=='7' and d['rc']==4
+assert Counter(row['target'] for row in m)==dict(py=70,runner=19,watch=19)
+for k,v in {'gb_rigid_separation':'242/242','test_run_gb_relax_ibb':'211/211','watch':'202/202','test_run_gb_sep_ibb':'36/36','test_r0probe_block':'17/17','test_stage2_gbrlx010_block':'33/33','test_stage2_gbrlx111_110_block':'50/50'}.items():assert r('suite')[k]['totals'][-1]==v
+assert r('suite')['gb_rigid_separation']['totals']==['56/56','249/249','242/242']
+for k in ('fx_scf','fx_prefix','fx_shell','fx_carry','fx_carry_geom','fx_cli'):
+    src=(root/'offline/kb/reviews/codex_FX_evidence_2026_12_14'/(k+'.py.txt.txt')).read_bytes()
+    if k=='fx_shell':
+        src=src.replace(b'd109b2278f472cb91a1c131e3eb1bca338f07735077f987998ebb1c800048d1f',z['request_sha256']['tools/wad/test_stage2_gbrlx111_110_block.sh'].encode())
+    if k=='fx_cli':
+        src=src.split(b'    assert cases["parser_unknown"]')[0]
+        assert (root/'fx_cli.py').read_bytes().startswith(src)
+    else:assert (root/(k+'.py')).read_bytes()==src
+a=r('fx_scf')['cases']
+assert {k for k,x in a.items() if x.get('yes_rows')}=={'approved_010_legacy','three_control','four_scf_two_moves'}
+for k in ('single_scf_banner_only','single_scf_qe_bfgs_preamble','single_scf_synthetic_control'):
+    assert all(a[k][x] for x in ('r1','runner_ok_out','watcher_ok_out'))
+for k in ('post_final_middle_force_replayed','last_force_rows_missing_then_post_final_replay','post_final_higher_force_replayed','post_final_energy_replayed','duplicate_conv','intermediate_counter_damaged','bfgs_summary_damaged'):
+    assert not any(a[k][x] for x in ('r1','runner_ok_out','watcher_ok_out','eligible','yes_rows'))
+a=r('fx_prefix')['runs']
+assert a['control_low']['yes_rows']==1 and a['control_high']['yes_rows']==0
+assert not a['lost_payload_only']['issued'] and not a['lost_cycle_1']['issued'] and a['lost_cycle_1']['cnums']==[2]
+a=r('fx_carry')['runs']
+for t in ['01_gb_relax','02_open_relax']:
+    assert a[t+'_clean']['yes_rows']==1
+    for k in ['unknown','conflict','different_stage','same_stage_receipt','no_postcheck']:assert not a[t+'_'+k]['issued']
+    for k in ['post_issue_conflict','no_postcheck_after_issue','post_issue_taint']:assert a[t+'_'+k]['yes_rows']==0
+    v=r('fx_carry_geom')['runs'][t+'_coordinate_mismatch_resealed']
+    assert not v['matches_parent'] and (v.get('stress_prep') is False or v.get('yes_rows')==0)
+for k,v in r('fx_cli')['runs'].items():
+    if k!='approved_010_legacy': assert v['rc']==2 and v['proof_unchanged'] and v['proof_exists'] and not v['yes_present']
+assert sha((root/'reader_fx.py.txt').read_bytes())=='aff455b6ddd0328d381d4609f86e284c3be991746c8b6fcf0740c63d0fb4de12'
+a=r('ga_old')['runs']
+assert a['lost_cycle_1_FX_read']['yes_rows']==1 and a['lost_cycle_1']['yes_rows']==0 and a['lost_cycle_1']['first_scftag_gate'] is False
+print('FX and earlier reproductions checked. Old child rejected at readout.')
+a=r('ga_scf')['cases']
+assert a['high_control']['yes_rows']==0 and a['low_control']['yes_rows']==a['named_contribution_control']['yes_rows']==1
+for k in ('high_with_middle_atom_rows','high_with_middle_atom_rows_and_total'):
+    v=a[k]
+    assert v['yes_rows']==1 and v['r2'] and v['last_atom_rows']==2*r('ga_scf')['nat']
+for k in ('after_final_header','after_final_force_without_total','after_final_conv'):
+    assert a[k]['yes_rows']==1 and a[k]['r1'] and not a[k]['runner_ok_out'] and not a[k]['watcher_ok_out']
+b=r('ga_retry')['runs']
+assert b['control_high']['yes_rows']==0 and b['control_one_cycle']['yes_rows']==1
+for k in ('gap2','forcegap','gap2_done','forcegap_done'):
+    d=b[k]
+    assert d['counter_ok'] and not d['cycles_ok'] and d['bfgs_summary_count']==2 and d['parsed_count']==1
+    assert d['issued'] and d['yes_rows']==1 and d['first_scf_from_pass']
+for tag in ('01_gb_relax','02_open_relax'):
+    assert b[tag+'_stop_wrong_rc']['yes_rows']==1 and b[tag+'_beta']['yes_rows']==1 and b[tag+'_reseal']['yes_rows']==0
+x=r('ga_shell')
+assert x['110']==x['111']
+a=x['111']
+assert a['ok']['watcher']=='green4' and a['drop_one_counter']['calls']==3
+for k in ('drop_one_mid_pos','drop_from_counter_to_scf'):
+    v=a[k]
+    assert not v['r1'] and v['runner_ok_out'] and v['watcher_ok_out']
+    assert (v['rc'],v['calls'],v['receipts'],v['open_calls'],v['watcher'])==(0,4,4,1,'green4')
+assert a['resume_done_rc7']['done_rc']==7 and a['resume_cpu_refused']['calls']==0 and a['resume_cpu_refused']['done_rc']==2 and not a['resume_cpu_refused']['parent_stop_ok']
+c=r('ga_cli')['runs']
+assert c['missing_json_arg']['rc']==2 and c['missing_json_arg']['yes_rows']==1
+assert not c['abbrev_proof_bad_argv']['proof_exists'] and not c['linked_tmp_hard']['proof_unchanged']
+print('GA counterexamples verified. This is not launch approval.',len(sums),'hashes')

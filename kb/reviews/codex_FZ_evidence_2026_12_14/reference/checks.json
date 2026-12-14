@@ -1,0 +1,112 @@
+{
+  "li2s_screen": {
+    "rc": 0,
+    "counts": [
+      "148/148"
+    ]
+  },
+  "li2s_doping_mutations": {
+    "rc": 0,
+    "counts": [
+      "20/20"
+    ]
+  },
+  "li2s_orbits": {
+    "rc": 0,
+    "counts": [
+      "40/40"
+    ]
+  },
+  "build_neb_inputs": {
+    "rc": 0,
+    "counts": [
+      "140/140"
+    ]
+  },
+  "extract_gap": {
+    "rc": 0,
+    "counts": []
+  },
+  "dissolution_energy": {
+    "rc": 0,
+    "counts": [
+      "34/34"
+    ]
+  },
+  "fn_manifest": {
+    "rc": 1,
+    "error": "AssertionError",
+    "old_alias_assertion": true
+  },
+  "fn_g0": {
+    "rc": 0
+  },
+  "fn_qe": {
+    "rc": 0
+  },
+  "fn_manifest_deepcopy": {
+    "rc": 0
+  },
+  "fk_qe_probe": {
+    "rc": 0
+  },
+  "replay_fe": {
+    "rc": 0
+  },
+  "fq_qe_extra": {
+    "rc": 0
+  },
+  "fq_roles_extra": {
+    "rc": 0
+  },
+  "fq_seal_extra": {
+    "rc": 1,
+    "error": "ValueError: JSON \uc911\ubcf5 \ud0a4 \uac70\ubd80: 'a_conv_A'",
+    "new_duplicate_refusal": true
+  },
+  "fq_controls": {
+    "rc": 0
+  },
+  "fq_site": {
+    "rc": 0
+  },
+  "fq_seal_caught": {
+    "rc": 0
+  },
+  "ft_seal": {
+    "rc": 0
+  },
+  "ft_g0": {
+    "rc": 0
+  },
+  "ft_g1": {
+    "rc": 0
+  },
+  "ft_bridge": {
+    "rc": 0
+  },
+  "fw_hop": {
+    "rc": 0
+  },
+  "fw_seal_extra": {
+    "rc": 0
+  },
+  "fw_decimal": {
+    "rc": 0
+  },
+  "fw_physical": {
+    "rc": 0
+  },
+  "fz_mp": {
+    "rc": 0
+  },
+  "fz_orbit": {
+    "rc": 0
+  },
+  "fz_physical": {
+    "rc": 0
+  },
+  "fz_cli": {
+    "rc": 0
+  }
+}

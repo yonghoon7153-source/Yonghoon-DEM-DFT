@@ -1,0 +1,150 @@
+"""Offline §19 fixed-cell two-cycle R1 / resume checks. python -B ga_shell.py SOURCE OUT_JSON"""
+from pathlib import Path
+import hashlib, json, os, shutil, subprocess, sys, tempfile
+
+src, out = [Path(p).resolve() for p in sys.argv[1:]]
+path = str(Path(sys.executable).parent) + ":/usr/bin:/bin"
+assert __debug__ and os.geteuid() != 0
+assert not any(shutil.which(k, path=path) for k in ["sbatch", "squeue", "sacct", "pw.x"])
+assert not out.is_relative_to(src)
+
+def pinned(file,sha):
+    payload = file.read_bytes()
+    assert hashlib.sha256(payload).hexdigest() == sha, str(file)
+    return payload.decode("utf-8")
+
+runner = pinned(src/"tools/wad/run_gb_relax_ibb.sbatch","c4c6f5ae3a3010502f3203b095340dbd9e7706b9b3cc73b47ecc2a08bd99d1e5")
+watch = pinned(src/"tools/electronic/watch_qe_chain_ibb.sh","057eeafff2cd9fb37014faca6697c7d956ccd5911fe724865374d9e028043a07")
+pinned(src/"tools/wad/gb_rigid_separation.py","8725e166c82e3c4119e605e567eaa2d97f286faa332fd9132f356837b1784a7e")
+mock = pinned(src/"tools/wad/test_stage2_gbrlx111_110_block.sh","773715f5f0f2c9b0b4d8c76a135f842b1ac9baaf0d2653389faa29f177948814")
+doc = pinned(src/"kb/projects/dem_request03_lpscl_gb_2026_12_07.md","1d2eca0af17d30fc04572b83afd688ded16d42d83691fad5071ba6c85d1ee9af")
+assert doc.count(hashlib.sha256(runner.encode()).hexdigest() + "  tools/wad/run_gb_relax_ibb.sbatch") == 3
+def gate(s):
+    start = s.index("last_scf_conv_ok() {")
+    end = s.index("\n}",s.index("ok_out() {",start))+2
+    return s[start:end] + '\nok_out "$1" relax\n'
+
+sys.path.insert(0, str(src/"tools/wad"))
+import gb_rigid_separation as gb
+
+def texts(face):
+    folder = {"111":"111_0.45", "110":"110_0.47"}[face]
+    deck = src/"db/inputs/dem_req03_gb_relax_2026_12_08"/folder/"03_gb_relax.in"
+    els, pos, cell = gb._input_geom(str(deck))
+    fake = gb._fake_relax_out(els,[(-10.,.04,0.),(-10.1,.01,0.)],cell=cell,init_pos=pos,
+                               input_name=deck.name,mid_pos=pos,final_pos=pos,
+                               stress=True,efield=[-1.e-5]*2,dipole=[-.002]*2)
+    hdr = "     Self-consistent Calculation\n"
+    fake = fake.replace("     Adding external electric field",hdr+"     Adding external electric field")
+    assert fake.count(hdr) == 2 and fake.count("ATOMIC_POSITIONS (angstrom)") == 2
+    def drop(start):
+        left = fake.index(start)
+        right = fake.index(hdr,left)
+        return fake[:left]+fake[right:]
+    counter = "     number of scf cycles    =   1\n"
+    assert fake.count(counter) == 1
+    interrupted = gb._fake_relax_out(els,[(-10.,.04,0.),(-10.1,.03,0.)],cell=cell,init_pos=pos,
+                                     input_name=deck.name,mid_pos=pos,bfgs=False,last_conv=False,
+                                     done=True,stress=True,efield=[-1.e-5]*2,dipole=[-.002]*2)
+    interrupted = interrupted.replace("     Adding external electric field",hdr+"     Adding external electric field")
+    return {"ok":fake, "drop_one_mid_pos":drop("ATOMIC_POSITIONS (angstrom)"),
+            "drop_one_counter":fake.replace(counter,"",1),
+            "drop_from_counter_to_scf":drop(counter),
+            "done_rc7":fake, "failed_rc7":interrupted}, len(els)
+
+s = mock.split("\nrun_target_case() {")[0]
+s = s.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)','REPO="$1"')
+s = s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+env_start = '  env -i "$'+'{env_args[@]}" bash'
+s = s.replace(env_start, '  if [ -s "$CUR/resume" ]; then env_args+=("RUN_DIR=$(cat "$CUR/resume")"); fi\n'+env_start)
+s = s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "\$4" >> "$CUR/qran.txt"
+case "\$4" in
+  03_gb_relax.in) cat "$base/$face-$flag.fixture" || exit 97
+      if [ "$flag" = done_rc7 ] || [ "$flag" = failed_rc7 ]; then exit 7; fi;;
+  *) echo '     Self-consistent Calculation'
+     echo '!    total energy = -10.000 Ry'
+     echo '     convergence has been achieved in 10 iterations'
+     if [ "\$4" = 04_open_relax.in ]; then echo '     bfgs converged in 1 scf cycles and 0 bfgs steps'; fi
+     echo '     JOB DONE.';;
+esac''')
+assert 'REPO="$1"' in s and 'RUN_DIR=$(cat' in s and 'cat "$base/$face-$flag.fixture"' in s
+s+=r'''
+step() {
+  run_queued_runner "$2" "$job" "$ng" "$3"; rc=$?
+  printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then vv=green4
+  elif grep -q '보류' <<<"$v"; then vv=held
+  else vv=other; fi
+  cmp -s "$base/$face-$flag.fixture" "$jd/03_gb_relax.out" || exit 64
+  check=$(sed -n 's/^RC=//p' "$jd/03_gb_relax.postcheck" 2>/dev/null)
+  done_rc=$(sed -n 's/^RC=\([0-9]*\).*/\1/p' "$jd/done.txt")
+  stop03=no; grep -q '^STOP 03_gb_relax ' "$jd/STOPPED.txt" 2>/dev/null && stop03=yes
+  if [ -s "$jd/STOPPED.txt" ]; then
+    mkdir -p "$base/$face-$1"
+    cp "$jd/STOPPED.txt" "$jd/manifest.json" "$base/$face-$1/" || exit 65
+    if [ -e "$jd/03_gb_relax.receipt" ]; then cp "$jd/03_gb_relax.receipt" "$base/$face-$1/" || exit 66; fi
+  fi
+  echo "GA $face $1 $rc $done_rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $vv $check_or_none $stop03 $(grep -c ^04_open_relax.in "$CUR/qran.txt")"
+}
+base=$PWD
+for face in 111 110; do
+  if [ "$face" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$face
+  for flag in ok drop_one_mid_pos drop_one_counter drop_from_counter_to_scf done_rc7 failed_rc7; do
+    mk_case "$job-$flag"
+    test -x "$CUR/bin/squeue" && test -x "$CUR/bin/sbatch" || exit 51
+    run_block "$b" || exit 52
+    jd="$CUR/home/work/ibb_jobs/$job"_520001
+    step "$flag" 520001 "$cpus"
+    if [ "$flag" = done_rc7 ]; then
+      echo "$jd" > "$CUR/resume"
+      step resume_done_rc7 520002 "$cpus"
+    elif [ "$flag" = failed_rc7 ]; then
+      echo "$jd" > "$CUR/resume"
+      step resume_cpu_refused 520002 1
+      grep -q '^STOP: CPU ' "$jd/STOPPED.txt" || exit 67
+    fi
+  done
+done
+'''.replace('$check_or_none','$'+'{check:-none}')
+
+data = {"111":{}, "110":{}}
+with tempfile.TemporaryDirectory() as tmp:
+    env = dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL="C.UTF-8",GIT_CONFIG_GLOBAL="/dev/null",
+               GIT_CONFIG_NOSYSTEM="1", GIT_ALLOW_PROTOCOL="file")
+    for face, results in data.items():
+        fixtures, nat = texts(face)
+        for flag, body in fixtures.items():
+            fixture = Path(tmp)/f"{face}-{flag}.fixture"
+            fixture.write_text(body,encoding="utf-8")
+            parsed = gb.parse_relax_out(str(fixture),nat)
+            r1, why = gb.r1_check(parsed,calc="relax")
+            results[flag] = dict(r1=r1, why=why, counters=parsed["cyc_nums"],
+                                 n_pos=parsed["n_pos_headers"],scf_cycles_ok=parsed["scf_cycles_ok"])
+            for label, sh in (("runner",runner),("watcher",watch)):
+                rc = subprocess.run(["bash","--noprofile","--norc","-c",gate(sh),"mock",str(fixture)],
+                                    env=env,cwd=tmp,capture_output=True,timeout=10).returncode
+                assert rc in (0,1)
+                results[flag][label+"_ok_out"] = (rc == 0)
+    proc = subprocess.run(["bash","-s","--",str(src)],input=s,capture_output=True,text=True,
+                          cwd=tmp,timeout=180,env=env)
+    assert proc.returncode == 0,(proc.returncode,proc.stderr[-500:])
+    for row in proc.stdout.splitlines():
+        if not row.startswith("GA "): continue
+        _,face,flag,rc,done,calls,receipts,watcher,postcheck,stop03,open_calls = row.split()
+        data[face].setdefault(flag,{}).update(rc=int(rc),done_rc=int(done),calls=int(calls),
+                    open_calls=int(open_calls),receipts=int(receipts),watcher=watcher,postcheck_rc=postcheck,
+                    stopped_03=(stop03=="yes"))
+        stopped = Path(tmp)/f"{face}-{flag}"
+        if stopped.exists():
+            ok, why = gb._verify_parent_stopped(str(stopped/"STOPPED.txt"),None,str(stopped),
+                       json.loads((stopped/"manifest.json").read_text()),failed_tag="03_gb_relax")
+            data[face][flag].update(parent_stop_ok=ok,parent_stop_why=why.split(" (",1)[0] if why else None)
+assert data["111"] == data["110"]
+out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+for key,row in data["111"].items():
+    print(key, row)
+assert data["111"]["ok"]["r1"] and data["111"]["ok"]["watcher"] == "green4"
+assert not data["111"]["drop_one_counter"]["r1"] and data["111"]["drop_one_counter"]["rc"] == 4
+assert data["111"]["resume_done_rc7"]["done_rc"] == 7

@@ -1,0 +1,56 @@
+"""R8 targeted controls. Run python -B fz_physical.py SOURCE OUT_JSON with FW and FT helpers adjacent."""
+from pathlib import Path
+src=Path(__file__).resolve().with_name('fw_physical.py').read_text(encoding='utf8')
+exec(compile(src.split("assert judge('baseline_opposite'")[0]+"\ndef paired("+src.split("def paired(")[1].split('def case(')[0], 'fw_physical.py', 'exec'))
+uscale=m['host']['uma']['a_conv_A']/a
+assert f(v,'undoped')['set']=='forward'
+forward=[x['role'] for x in v['forces'] if x['set']=='forward']
+report['forward_roles']=forward
+report['uma_host_ratio']=float(uscale)
+def all_forward(scale):
+    w=copy.deepcopy(v)
+    for role in forward:
+        donor=paired(role,scale)
+        f(w,role).update(f(donor,role))
+    return w
+good=all_forward(uscale)
+def run(tag,w,**kw):
+    w=copy.deepcopy(w)
+    for role in forward:
+        rw=f(w,role)
+        # Include symbols and periodic cell as well as coordinates in synthetic IDs.
+        h=hashlib.sha256(np.asarray(rw['positions_dft']).tobytes()+np.asarray(rw['cell_A']).tobytes()+str(rw['symbols']).encode()).hexdigest()
+        for key in ('geometry_hash','geometry_hash_dft','geometry_hash_uma'):
+            if key in rw:rw[key]=h
+    swaps={f(v,role)['geometry_hash']: f(w,role)['geometry_hash'] for role in forward}
+    def sync(x):
+        if isinstance(x,dict):return {k:sync(vv) for k,vv in x.items()}
+        if isinstance(x,list):return [sync(y) for y in x]
+        if isinstance(x,tuple):return tuple(sync(y) for y in x)
+        return swaps.get(x,x) if isinstance(x,str) else x
+    w.update(sync(w))
+    if tag in ('UMA_forward_DFT_reverse','scaled_forward_only_CuI_cstar'):
+        t=s.gate_g0(w,s.decisions_from_manifest(m),manifest=m)
+        if not t['pass']: print(str({k:v for k,v in t['criteria'].items() if not v.get('passed')})[:700])
+    if tag=='UMA_forward_DFT_reverse':good.update(w)
+    return judge(tag,prod('E4_Zr4b',cbm='1.7000',vv=w),vv=w,cu=prod('E4_CuI',vv=w),z8=prod('E4_Zr8c',vv=w),**kw)
+run('UMA_forward_DFT_reverse',good)
+for scale in [1.01,1.05]:
+    run('scaled_forward_all_'+str(scale),all_forward(scale*uscale))
+for role in ('undoped','CuI_cstar','Zr4b_second'):
+    w=all_forward(uscale)
+    f(w,role).update(f(paired(role,1.01*uscale),role))
+    run('scaled_forward_only_'+role,w)
+    ww=all_forward(uscale)
+    f(ww,role)['cell_A']=f(paired(role,1.01*uscale),role)['cell_A']
+    run('only_explicit_cell_A_changed_'+role,ww)
+for role in ('E4_Zr4b',):
+    for scale in (1.01,1.05):
+        w=paired(role,scale)
+        r=f(w,role)
+        for name in ('a_conv_A','cell_A'): r.pop(name,None)
+        judge('reverse_no_cell_and_wrong_coords_'+str(scale),regular,vv=w)
+        judge('reverse_no_cell_and_wrong_coords_QE_agrees_'+str(scale),prod(role,scale,cbm='1.7000'),vv=w)
+for cbm in ('1.6999','1.7000','1.7001'):
+    judge('raw_gap_boundary_'+cbm,prod('E4_Zr4b',cbm=cbm,vv=good),host=prod('undoped',cbm='1.6000'),vv=good,cu=prod('E4_CuI',cbm=cbm,vv=good),z8=prod('E4_Zr8c',cbm=cbm,vv=good))
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

@@ -1,0 +1,95 @@
+{
+  "fixture": "Synthetic fetch_shell object. Only mock_pp cases patch Li/S expected hashes in memory. No MP, no real pseudopotentials, no DFT.",
+  "cases": {
+    "normal": {
+      "fill": 0,
+      "check_default": 0,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    },
+    "fractional": {
+      "fill": 0,
+      "check_default": 0,
+      "parsed": {
+        "Li": 1,
+        "S": 1
+      },
+      "minimum_Li_for_27_S_x10": 513,
+      "available_Li_x10": 500,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    },
+    "equiv_integer": {
+      "fill": 2,
+      "check_default": 2,
+      "parsed": {
+        "Li": 19,
+        "S": 10
+      },
+      "minimum_Li_for_27_S_x10": 513,
+      "available_Li_x10": 500,
+      "fill_mock_pp": 2,
+      "check_official_mock_pp": 2,
+      "default_seal_mock_pp": 2,
+      "seal_mock_pp": 2
+    },
+    "valid_no_S": {
+      "fill": 0,
+      "check_default": 0,
+      "parsed": {
+        "Li": 1,
+        "S": 1
+      },
+      "minimum_Li_for_27_S_x10": 270,
+      "available_Li_x10": 500,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    },
+    "selected_conflict": {
+      "fill": 2,
+      "check_default": 0,
+      "fill_mock_pp": 2,
+      "check_official_mock_pp": 2,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 2
+    },
+    "selected_int_bool": {
+      "fill": 0,
+      "check_default": 0,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    },
+    "selected_observed_zero": {
+      "fill": 0,
+      "check_default": 0,
+      "mp203_docs_is_observed": true,
+      "mp203_selected_is_observed": false,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    },
+    "selected_xyz": {
+      "fill": 0,
+      "check_default": 0,
+      "fill_mock_pp": 0,
+      "check_official_mock_pp": 0,
+      "default_seal_mock_pp": 0,
+      "seal_mock_pp": 0,
+      "verified_mock_pp": true
+    }
+  }
+}

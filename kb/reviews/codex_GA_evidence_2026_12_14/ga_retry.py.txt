@@ -1,0 +1,149 @@
+"""python -B ga_retry.py SOURCE OUT_JSON. Pinned 010 inputs, Stage-1 references,
+and synthetic QE only. Requires the adjacent fr_carry.py fixture from FX.
+"""
+from pathlib import Path
+import hashlib
+
+fr = Path(__file__).with_name('fr_carry.py').read_bytes()
+assert hashlib.sha256(fr).hexdigest() == 'be6dd3c057b6665a38e3f855c9e0cfd8088495e3b0821b167e8e3ca7dc96732a'
+setup = fr.decode('utf8').split('    # In all invalid manifest cases', 1)[0]
+probes = r'''
+    assert cases['approved_010_legacy']['yes_rows'] == 1
+    assert digest(g.__file__) == '8725e166c82e3c4119e605e567eaa2d97f286faa332fd9132f356837b1784a7e'
+    def trial(case, mode='normal', high=False, done=False, tag=gb):
+        os.environ['GB_RELAX_LEDGER'] = str(root / (case + '-ledger.json'))
+        rr1, ss1, d1 = [root/(case+x) for x in ('retry','stress','parent')]
+        for f in [gb+".in",op+".in","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt"]:
+            copyfile(src/f,d1/f)
+        rc = 4 if done else 7
+        put(d1/'done.txt',f'RC={rc} WALL_S=10\n')
+        put(d1/'STOPPED.txt',f'STOP {tag} rc={rc}\n')
+        put(d1/g.R0_GATE_FILE,gate)
+        put(d1/'chain.log',(chain[gb] if tag==op else '')+f'[t] 시작 {tag} (gpumem 줄 1)\n[t] 멈춤 {tag} rc={rc}\n')
+        if tag == op:
+            qe(d1,gb,eg,fg)
+            g._stamp_test_receipt(str(d1),gb)
+        el,pos,cell = g._input_geom(str(d1/(tag+'.in')))
+        e = eg if tag == gb else eo
+        moved = [list(p) for p in pos]
+        moved[0][0] += .025
+        steps = [(e,.31 if high else .05,0.),(e-.00001,.01,0.)]
+        if mode == 'one_cycle':
+            moved = pos
+            steps = [(e,.01,0.)]
+        if mode in ('counter2','gap3'):
+            steps.append((e-.00002,.01,0.))
+        kwargs = {} if tag == gb else dict(efield=[-1.e-5]*len(steps),dipole=[-.002]*len(steps))
+        text = g._fake_relax_out(el,steps,bfgs=True,maxstep=False,done=done,mid_pos=moved,
+              final_pos=moved,stress=False,init_pos=pos,input_name=tag+'.in',cell=cell,**kwargs)
+        hdr = '     Self-consistent Calculation'
+        start = '     convergence has been achieved' if tag == gb else '     Adding external electric field'
+        text = text.replace(start,hdr+'\n'+start)
+        banner = '     BFGS Geometry Optimization\n'
+        if len(steps)>2:
+            k = text.rindex(banner)
+            text = text[:k]+text[k+len(banner):]
+        if mode in ('gap2','gap3','forcegap'):
+            # One contiguous loss before the failed parent's postcheck is recorded.
+            marker = '     Forces acting on atoms' if mode == 'forcegap' else hdr
+            k = text.index(marker)
+            text = text[:k] + text[text.index(marker,k+1):]
+        elif mode == 'counter2':
+            text = text.replace('number of scf cycles    =   2','number of scf cycles    =   3')
+        elif mode == 'missing_count':
+            text = text.replace('     number of scf cycles    =   1\n','')
+        elif mode == 'missing_stop':
+            (d1/'STOPPED.txt').unlink()
+        elif mode == 'receipt':
+            put(d1/(tag+'.receipt'),'unexpected\n')
+        elif mode == 'stop_conflict':
+            put(d1/'STOPPED.txt',f'STOP {tag} rc={rc} STOP 09_unknown\n')
+        elif mode == 'stop_wrong_rc':
+            put(d1/'STOPPED.txt',f'STOP {tag} rc=0\n')
+        put(d1/(tag+'.out'),text)
+        g._stamp_test_postcheck(str(d1),tag,rc=rc)
+        parsed = g.parse_relax_out(str(d1/(tag+'.out')),len(el))
+        rec = cases[case] = {
+            'stage':tag, 'original_high_first_force':high, 'job_done':parsed['job_done'],
+            'bfgs_summary_count':parsed['bfgs_scf_cycles'], 'parsed_count':parsed['n_scf_cycles_parsed'],
+            'cyc_nums':parsed['cyc_nums'], 'counter_ok':parsed['scf_counter_seq_ok'],
+            'cycles_ok':parsed['scf_cycles_ok'], 'first_force_ok':parsed['first_scf_force_ok'],
+            'adopted_second_energy':len(steps)>1 and abs(parsed.get('E_first_Ry',0)-steps[1][0])<1.e-7,
+            'parsed_low_force':(parsed.get('Fmax_norm_first_eVA') or 10.)<.1,
+            'r1':g.r1_check(parsed,'relax')[0], 'issued':False,
+        }
+        try:
+            g.prepare_rerun(str(d1),tag,str(rr1))
+        except ValueError as exc:
+            rec['refusal'] = str(exc)
+            return
+        rec['issued'] = True
+        newtag = tag+'_r1'
+        assert readj(rr1/'manifest.json')['states'][int(tag==op)]['first_scf_from']['tag'] == tag
+        if mode == 'reseal':
+            child = rr1/(newtag+'.in')
+            cs = child.read_text('utf8')
+            rows = g._input_rows(cs)
+            rows[0][1][0] += .2
+            put(child,g._replace_positions(cs,rows))
+            reseal(rr1)
+        if mode == 'beta':
+            child = rr1/(newtag+'.in')
+            cs = child.read_text('utf8')
+            baseline = '    mixing_beta  = 0.1\n'
+            assert cs.count(baseline) == 1
+            put(child,cs.replace(baseline,'    mixing_beta  = 0.2\n'))
+            reseal(rr1)
+            rec['metadata_beta'] = readj(rr1/'manifest.json')['states'][int(tag==op)]['rerun_of']['mixing_beta']
+            rec['input_beta'] = float(next(ln for ln in child.read_text('utf8').splitlines()
+                                       if ln.strip().startswith('mixing_beta')).split('=')[1])
+        for t,initial,last in [(gb,eg,fg),(op,eo,fo)]:
+            if t==gb and tag==op:
+                continue
+            named = newtag if t==tag else t
+            qe(rr1,named,initial,last)
+            stamp(rr1,named)
+        try:
+            g.prepare_stress(str(rr1),str(ss1))
+        except ValueError as exc:
+            rec['stress_prep'] = False
+            rec['stress_refusal'] = str(exc)
+        else:
+            rec['stress_prep'] = True
+            qe(ss1,stress,fg,fg)
+            stamp(ss1,stress)
+        if mode == 'post_stop':
+            (d1/'STOPPED.txt').unlink()
+        if mode == 'post_receipt':
+            put(d1/(tag+'.receipt'),'unexpected\n')
+        cli(case,rr1,ss1,None)
+        cases[case].update(rec)
+        if j.is_file():
+            gates = readj(j)['gates']
+            cases[case]['first_scf_from_pass'] = gates.get('first_scf_from_'+newtag,{}).get('pass')
+            cases[case]['G1'] = gates['G1_force_first_scf']['state']
+        cases[case].pop('carried_gb',None)
+    trial('control_low')
+    trial('control_high',high=True)
+    trial('control_one_cycle','one_cycle')
+    for mode in ('gap2','forcegap','gap3','counter2','missing_count'):
+        trial(mode,mode,high=True)
+    for mode in ('normal','gap2','forcegap'):
+        trial(mode+'_done',mode,high=True,done=True)
+    for tag in (gb,op):
+        for mode in ('normal','missing_stop','stop_conflict','stop_wrong_rc','receipt','post_stop','post_receipt','reseal','beta'):
+            trial(tag+'_'+mode,mode,tag=tag)
+    assert cases['control_low']['yes_rows']==1 and cases['control_high']['yes_rows']==0
+    assert cases['control_one_cycle']['yes_rows']==1
+    for mode in ('gap3','counter2','missing_count'):
+        assert not cases[mode]['issued']
+    for tag in (gb,op):
+        assert cases[tag+'_normal']['yes_rows']==1
+        for mode in ('missing_stop','stop_conflict','receipt'):
+            assert not cases[tag+'_'+mode]['issued']
+        for mode in ('post_stop','post_receipt','reseal'):
+            assert cases[tag+'_'+mode]['yes_rows']==0
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+"\n").encode())
+    print({k:(r.get('issued'),r.get('yes_rows'),r.get('G1'),r.get('cyc_nums')) for k,r in cases.items()})
+'''
+exec(compile(setup+probes,'ga_retry_offline','exec'))

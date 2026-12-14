@@ -1,0 +1,64 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "direct_g1_1.0": {
+      "injected_g0_pass": true,
+      "g0_bound": true,
+      "direct_g1": "pass",
+      "why": null
+    },
+    "direct_g1_1.05": {
+      "injected_g0_pass": true,
+      "g0_bound": false,
+      "direct_g1": "incomplete",
+      "why": "Zr4b E4 실차원 셀 ≠ 봉인 host.dft 3×3×3 셀 (Δa=0.42788 Å · Δ|a|=0.60511 Å · ΔV/V=0.13616 (기대 V=1253.4580 Å³))"
+    },
+    "base": {
+      "g0": true,
+      "g1": "pass",
+      "match": true
+    },
+    "forward_1.01": {
+      "g0": true,
+      "g1": "pass",
+      "match": true
+    },
+    "forward_1.05": {
+      "g0": true,
+      "g1": "pass",
+      "match": true
+    },
+    "E3_at": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "chosen": 0.5,
+      "reported": 0.5,
+      "dft": 0.6
+    },
+    "E3_as_recorded": {
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": true,
+      "chosen": 0.4999999996,
+      "reported": 0.4999999996,
+      "dft": 0.6
+    },
+    "E3_rounded": {
+      "g0": true,
+      "g1": "pass",
+      "match": true,
+      "chosen": 0.4999999996,
+      "reported": 0.5,
+      "dft": 0.6
+    },
+    "E3_large_mismatch": {
+      "g0": false,
+      "g1": "not_evaluated",
+      "match": true,
+      "chosen": 0.49,
+      "reported": 0.5,
+      "dft": 0.6
+    }
+  }
+}

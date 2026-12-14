@@ -1,0 +1,145 @@
+"""Verify content hashes and the observations. Standard library only."""
+from pathlib import Path
+from collections import Counter
+import hashlib,sys,json
+if not __debug__: raise SystemExit('Enable Python assertions')
+d=Path(__file__).resolve().parent
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def js(p):return json.loads(p.read_bytes())
+def read(name):return js(d/'reference'/(name+'.json'))
+lines=(d/'SHA256SUMS').read_text('utf8').splitlines()
+for line in lines:
+    h,k=line.split('  ',1);p=(d/k).resolve()
+    assert d in p.parents and p.is_file() and sha(p)==h,k
+z=js(d/'pins.json')
+assert z['baseline'].startswith('9b17c9c30') and z['head'].startswith('169a0a2b6')
+assert sha(d/'offline'/z['prompt'])==z['prompt_sha256']
+for k,h in z['sha256'].items():assert sha(d/'offline'/k)==h
+assert z['b2o3_extract_gap_pin']['entry'].split()[0]==z['sha256']['tools/sei/extract_gap.py']
+for k,oid in z['git_blob'].items():
+    if k=='db/governance/decisions.json':oid=z['reduced_governance_fixture_blob']
+    b=(d/'offline'/k).read_bytes()
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==oid,k
+print('Integrity and pins OK',len(lines),'files + SHA256SUMS')
+assert not read('fk_qe_probe')['mismatches']
+assert read('fk_qe_probe')['rejected_as_expected']==17
+fe=read('replay_fe')['checks'];assert len(fe)==12 and all(fe.values())
+assert read('fn_manifest_deepcopy')['start_empty']==30
+meta=read('checks')
+assert {k for k,v in meta.items() if v['rc']}=={'fn_manifest','fq_seal_extra'}
+assert meta['fn_manifest']['old_alias_assertion'] and meta['fq_seal_extra']['new_duplicate_refusal']
+for k,ct in [('li2s_screen',148),('li2s_doping_mutations',20),('li2s_orbits',40),('build_neb_inputs',140),('dissolution_energy',34)]:
+    assert meta[k]['counts']==[f'{ct}/{ct}']
+p=read('fq_seal_caught')
+assert p['shell_control']['verified'] and p['pp_control']['verified']
+for k,v in p.items():
+    if (k.startswith('shell_') and k!='shell_control') or k=='pp_mixed_dir':assert (v['check'],v['seal'],v['verified'])==(2,2,False)
+assert p['duplicate_key_after_seal']['check']==2 and p['b0_pairs_descending']['fractions']==p['b0_pairs_descending']['true_fractions']
+assert [x['g0'] for x in read('fq_site')['cases']]==[True,True,False,False]
+q=read('fq_qe_extra')['cases'];assert q['control_opposite']['g1']=='incomplete'
+assert all(x['g1']=='incomplete' for k,x in q.items() if k!='control_opposite')
+a=read('fq_roles_extra')['cases']
+assert a['control']['g0'] and a['g1_correct_host_and_two_sites']['g1']=='incomplete'
+assert all(not x['g0'] for k,x in a.items() if k!='control' and not k.startswith('g1_'))
+assert all(x['g1']=='incomplete' for k,x in a.items() if k.startswith('g1_') and 'correct_host' not in k)
+assert read('fq_controls')['relative_dir_collision']=={'relative':'pass','absolute':'pass'}
+print('Archived controls OK. Both expected unadapted probe stops documented.')
+p=read('ft_seal');mp=p['mp']
+x=mp['stale_entries_from_other_snapshot']
+assert x['source_sha_matches'] and x['source_202'] and not x['stored_202']
+assert mp['control']['explicit_raw']['verified'] and mp['control']['default']['verified']
+for k,v in mp.items():
+    if k=='control':continue
+    assert not v['explicit_raw']['verified'],k
+    if k!='raw_null':assert not v['default']['verified'],k
+assert p['b0_shuffle']['match'] and p['b0_shuffle']['sealed']
+zr=p['zr_basename_isolation']['other/zr_pbe_v1.4.uspp.F.UPF']
+assert not zr['default']['verified'] and zr['zr_specific_error']
+a=read('ft_g0')['cases']
+assert {k for k,v in a.items() if v['g0']}=={'allowed_control','unchanged_builtin'}
+assert all(x['n_escape']==0 for x in a['empty_escape_hops']['pairs'].values())
+assert set(a['empty_escape_hops']['per_pair_refusal'])=={'CuI','Zr'}
+assert all(x['n_escape']>0 for x in a['unchanged_builtin']['pairs'].values())
+v=read('ft_g1')['cases']
+assert all(v[t]['g1']=='pass' for t in ('control','z4_same_species_reorder','boundary_low'))
+assert all(v[t]['g1']=='close' for t in ('boundary_equal_A','boundary_equal_B','boundary_high'))
+assert all(v[t]['g1']=='incomplete' for t in v if t not in ('control','z4_same_species_reorder','boundary_low','boundary_equal_A','boundary_equal_B','boundary_high'))
+q=read('ft_bridge')
+r=q['cases']
+assert q['both_materials_have_valid_directed_hops'] and all(x['g0'] for x in r.values())
+assert [r[x]['g1'] for x in ['nominal_opposite','nominal_opposite_Li_row_swap','rel_same','abs_diff','abs_same']]==['user_decision']*4+['incomplete']
+assert [r[x]['g1'] for x in ['threshold_A','threshold_B','above','above_with_stale_flag']]==['close']*3+['incomplete']
+assert r['same_structure_rounded_tau']['g1']=='user_decision' and r['same_structure_rounded_tau']['max_tau_rounding_A']<1e-6
+assert r['host_wider_1.05']['g1']==r['z4_narrow_1.05']['g1']=='incomplete'
+assert all(x['tested'] and x['others_ok'] and not x['g0_pass'] for x in q['sign_test'].values())
+print('FT archived counterexamples with adapted empty-hop control OK')
+s=read('fw_seal_extra')['cases']
+assert s['consistent']['verified_mock_pp'] and s['lost_subsystem']['seal_mock_pp']==2
+assert all(s['consistent']['paths_rejected_mock_pp'].values())
+assert all(s['consistent'][k]==2 for k in ['changed_Zr_mock_pp','postfill_seal_official_mock_pp','raw_after_fill_mock_pp'])
+for k,v in z['archived_probes'].items():assert sha(d/k)==v,k
+
+for name,row in s.items():
+    if name=='consistent':continue
+    assert all(row[k]==2 for k in ('fill','check_against_raw','seal_against_raw','seal_mock_pp')),name
+h=read('fw_hop')
+assert h['grammar']==dict(n_search=846,n_full=7471)
+assert {k for k,v in h.items() if v.get('pass')}=={'control','in_grammar_control','multi_control'}
+for r in ['second','cstar']:
+    assert h['in_grammar_control']['Zr4b_'+r]['eligible'] and h['control']['Zr4b_'+r]['eligible']
+    assert not h['outside_grammar_'+r]['Zr4b_'+r]['eligible']
+g=read('fw_physical')['cases']
+for k in ['baseline_opposite','same_species_reorder','translation_only','cu_parent_real','cu_parent_absent','g0_undoped_uma_host_e4_undoped_dft_host']:
+    assert g[k]['g0'] and g[k]['g1']=='user_decision'
+for k in ['E4_Zr4b_1.05_qe_and_force','E4_Zr4b_1.05_qe_and_force_opposite']:
+    assert not g[k]['g0'] and g[k]['g1']=='not_evaluated'
+for k in ['E4_Zr4b_1.05_only_qe','undoped_1.05_qe_and_force','g0_undoped_uma_host_e4_undoped_uma_host','cu_parent_other']:
+    assert g[k]['g1']=='incomplete'
+t=read('fw_decimal')
+assert t['cases']['canonical']['g1']=='close'
+assert all(r['g1']=='incomplete' for k,r in t['cases'].items() if k!='canonical')
+c=t['complement']
+assert c['below']['g1_without_4b']=='incomplete' and c['at']['G0_sign_tested'] and c['at']['g1_without_4b']=='close'
+assert not c['meV_conversion']['G0_sign_tested'] and c['meV_conversion']['g1_without_4b']=='incomplete'
+print('FW archived reproductions OK')
+a=read('fz_mp')['cases']
+assert a['normal']['verified_mock_pp'] and a['valid_no_S']['verified_mock_pp']
+f=a['fractional'];assert f['parsed']==dict(Li=1,S=1)
+assert f['minimum_Li_for_27_S_x10']>f['available_Li_x10'] and f['verified_mock_pp']
+for key in ('fill','check_official_mock_pp','seal_mock_pp'):
+    assert f[key]==0 and a['equiv_integer'][key]==2 and a['selected_conflict'][key]==2
+v=a['selected_observed_zero']
+assert v['verified_mock_pp'] and v['mp203_docs_is_observed'] and not v['mp203_selected_is_observed']
+p=read('fz_physical'); assert len(p['forward_roles'])==11
+g=p['cases']
+for k in ['UMA_forward_DFT_reverse','scaled_forward_all_1.05','scaled_forward_only_CuI_cstar','only_explicit_cell_A_changed_CuI_cstar','scaled_forward_only_Zr4b_second']:
+    assert g[k]['g0'] and g[k]['g1']=='user_decision',k
+assert [g['raw_gap_boundary_'+k]['g1'] for k in ('1.6999','1.7000','1.7001')]==['pass','close','close']
+o=read('fz_orbit')
+assert o['tie_declared_4b_observed_4b']['pass'] and not o['tie_declared_8c_observed_4b']['pass']
+assert o['at_threshold']['pass'] and not o['over_threshold_raw_and_summary']['pass']
+assert o['over_threshold_raw_rounded_summary']['pass'] and o['over_threshold_raw_9dp_summary']['pass']
+assert not o['over_threshold_raw_large_mismatch']['pass']
+for k in ('CuI','4b','8c'):
+    b='equivalent_notations_'+k+'_nested_'
+    assert o[b+'False']['pass'] and not o[b+'True']['pass'] and o[b+'False']['pairs']==o[b+'True']['pairs']
+c=read('fz_cli')['cases']
+assert c['direct_g1_1.0']['direct_g1']=='pass'
+assert not c['direct_g1_1.05']['g0_bound'] and c['direct_g1_1.05']['direct_g1']=='incomplete' and 'host.dft' in c['direct_g1_1.05']['why']
+assert all(c[k]['g0'] and c[k]['g1']=='pass' for k in ('base','forward_1.01','forward_1.05','E3_at','E3_rounded'))
+assert all(not c[k]['g0'] and c[k]['g1']=='not_evaluated' for k in ('E3_as_recorded','E3_large_mismatch'))
+assert c['E3_as_recorded']['chosen']==c['E3_rounded']['chosen'] and c['E3_as_recorded']['dft']==c['E3_rounded']['dft']
+print('FZ counterexamples confirmed. A passing evidence check does not approve production.')
+if (d/'reference/mutations.json').exists():
+    muts=read('mutations')
+    assert len(muts)==152 and all(r['classification']=='expected_fail' for r in muts)
+    assert [sum(r['name'].startswith(k+' ') for r in muts) for k in ('FQ','FN','FK','FT','FW')]==[31,36,32,29,19]
+    print('Mutations',Counter(r['classification'] for r in muts))
+if '--compare' in sys.argv:
+    n=0
+    for f in sorted((d/'reference').glob('*.json')):
+        if f.name=='mutations.json' and '--quick' in sys.argv:continue
+        t=d/'rerun'/f.name
+        assert t.is_file() and js(t)==js(f),f.name
+        n+=1
+    print('Replayed JSON matched',n)

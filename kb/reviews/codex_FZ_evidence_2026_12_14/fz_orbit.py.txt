@@ -1,0 +1,43 @@
+"""FZ independent G0 checks. python -B fz_orbit.py SOURCE OUT_JSON. Keep fw_hop.py adjacent."""
+import math
+from pathlib import Path
+p=Path(__file__).with_name("fw_hop.py")
+exec(compile(p.read_text('utf8').split("check('multi_control',b)")[0],p.name,'exec'))
+out={k:val for k,val in out.items() if k in ('control','grammar','in_grammar_control','outside_grammar_second','outside_grammar_cstar','tie_declared_4b_observed_8c')}
+check('multi_control',b)
+t=deepcopy(b)
+shift4(t,0.)
+check('tie_declared_4b_observed_4b',t)
+t['E3_escape']['Zr']['site']='8c'
+check('tie_declared_8c_observed_4b',t)
+for label, raw, summary in [
+    ('at_threshold',0.5,0.5),
+    ('over_threshold_raw_and_summary',math.nextafter(0.5,-math.inf),math.nextafter(0.5,-math.inf)),
+    ('over_threshold_raw_rounded_summary',math.nextafter(0.5,-math.inf),0.5),
+    ('over_threshold_raw_9dp_summary',0.4999999996,0.5),
+    ('over_threshold_raw_large_mismatch',0.499999998,0.5)]:
+    t=deepcopy(b)
+    e=t['E3_escape']['Zr']
+    e['uma_escape_hops'][0]['uma']=s.ok(raw,'eV')
+    e['uma']=s.ok(summary,'eV')
+    e['dft']=s.ok(0.6,'eV')
+    check(label,t)
+    out[label].update(raw=raw,summary=summary,dft=0.6,**{'chosen_vs_dft_abs':str(s._dec_sub(0.6,raw))})
+for case,template,k in [('4b',b,'Zr'),('8c',v,'Zr'),('CuI',v,'CuI')]:
+    ei=s._inspect_g0_endpoint(template,'NEB_'+k+'_initial',cell)
+    ef=s._inspect_g0_endpoint(template,'NEB_'+k+'_final',cell)
+    oi=ei['orb']
+    fm=oi['fam']
+    st=fm.config_stabilizer(oi['x'],oi['v'])
+    h=s.gate_g0(template,dec)['criteria']['6']['hops'][k]
+    pairs=sorted({(int(fm.pLi[g][h['from']]),int(fm.pLi[g][h['to']])) for g in st})
+    if len(pairs)<2: continue
+    for nested in [False,True]:
+        t=deepcopy(template)
+        spec={'from':pairs[0][0],'to':pairs[0][1],'from_site':pairs[1][0],'to_site':pairs[1][1]}
+        t['E3_escape'][k].update({'hop_id':spec} if nested else spec)
+        label=f'equivalent_notations_{case}_nested_{nested}'
+        check(label,t)
+        out[label]['pairs']=pairs[:2]
+dst.write_text(json.dumps(out,ensure_ascii=False,indent=2,default=int)+'\n',encoding='utf8')
+print({k:v.get('pass') for k,v in out.items()})

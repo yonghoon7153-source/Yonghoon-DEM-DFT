@@ -1,0 +1,41 @@
+"""GA. Minimal malformed CLI and legacy_proof collision checks. Synthetic files only."""
+from pathlib import Path
+pre=Path(__file__).with_name('fo_legacy.py').read_text('utf8').split('    cli("approved_010_legacy",d,sx,lp)')[0]
+body=r'''
+    def one(tag,args,link=None):
+        proof()
+        cli("baseline",d,sx,lp)
+        assert cases['baseline']['yes_rows']==1
+        before=digest(lp)
+        tmp=Path(str(j)+'.tmp_json')
+        if link:
+            assert not os.path.lexists(tmp)
+            if link=='hard':os.link(lp,tmp)
+            if link=='soft':tmp.symlink_to(lp)
+        argv=['gb_rigid_separation.py','read','--relax','--dir',str(d),'--stress_dir',str(sx),*map(str,args)]
+        rc=0
+        with patch.object(sys,'argv',argv),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+            try:g.main()
+            except SystemExit as e:rc=e.code
+        count=0
+        if c.is_file():
+            with c.open(encoding='utf8',newline='') as h:count=sum(x['dem_input']=='yes' for x in csv.DictReader(h))
+        cases[tag]=dict(rc=rc,proof_exists=lp.is_file(),proof_unchanged=lp.is_file() and digest(lp)==before,yes_rows=count,report_still_exists=j.exists())
+        tmp.unlink(missing_ok=True)
+        j.unlink(missing_ok=True)
+        c.unlink(missing_ok=True)
+    base=['--legacy_proof',lp]
+    paths=['--json',j,'--summary_csv',c]
+    one('ok',base+paths)
+    one('unknown',base+paths+['--unknown'])
+    one('missing_json_arg',base+['--json','--summary_csv',c])
+    one('missing_csv_arg',base+['--summary_csv','--json',j])
+    one('missing_json_arg_equal',base+['--json','--summary_csv='+str(c)])
+    one('abbrev_proof_control',['--legacy_p',lp]+paths)
+    one('abbrev_proof_bad_argv',['--legacy_p',lp,'--json',lp,'--summary_csv',c,'--unknown'])
+    one('linked_tmp_soft',base+paths,'soft')
+    one('linked_tmp_hard',base+paths,'hard')
+    one('same_name',base+['--json',c,'--summary_csv',c])
+    writej(out,report)
+'''
+exec(compile(pre+body,'ga-cli','exec'))

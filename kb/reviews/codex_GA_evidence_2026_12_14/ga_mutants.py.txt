@@ -1,0 +1,33 @@
+"""Hand-written FL, FO, FR FU, FX targeted mutants, in a temporary directory."""
+import sys,os,subprocess,shutil,json,hashlib,tempfile,concurrent.futures as cf
+from pathlib import Path
+repo=Path(sys.argv[1]).resolve()
+base=Path(__file__).resolve().parent
+out=base/'results';out.mkdir(exist_ok=True)
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',GIT_ALLOW_PROTOCOL='file',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',LC_ALL='C.UTF-8')
+assert not any(shutil.which(k) for k in ('pw.x','sbatch','squeue','sacct'))
+os.environ.pop('GB_RELAX_LEDGER',None)
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp);src=tmp/'source'
+    pins=json.loads((base/'pinned_files.json').read_bytes())
+    for f,h in pins['git_blob'].items():
+        assert (repo/f).is_file()
+        p=src/f;p.parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(repo/f,p)
+    sys.path.insert(0,str(src/'tools/wad'))
+    import gb_relax_mutations as m
+    tasks=[]
+    for key in ['py','runner','watch']:
+        body=(src/m.FILES[key]).read_text()
+        for nm,old,new in m.HAND[key]:
+            if nm.startswith(('FL ','FO ','FR ','FU ','FX ')):
+                assert body.count(old)==1
+                tasks.append((len(tasks),key,nm,body.replace(old,new)))
+    assert len(tasks)==108
+    def run(a):
+        i,k,n,hit,kind,reason=m.run_one(*a)
+        return dict(i=i,target=k,name=n,red=hit,crash=m.is_crash_msg(reason),detector=kind,reason=reason.split('rc=')[0][:85])
+    with cf.ThreadPoolExecutor(8) as pool:
+        v=list(pool.map(run,tasks))
+    (out/'flfofrfufx108.json').write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n')
+    print('mutants',sum(r['red'] for r in v),len(v),flush=True)

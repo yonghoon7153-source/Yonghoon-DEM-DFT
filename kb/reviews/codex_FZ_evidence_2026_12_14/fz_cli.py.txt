@@ -1,0 +1,47 @@
+"""FZ direct G1 check and a combined readout control. Synthetic data only."""
+from pathlib import Path
+body=Path(__file__).with_name('fz_physical.py').read_text('utf8')
+exec(compile(body.split("\nfor scale in [1.01,1.05]:")[0],'fz-setup','exec'))
+report={'synthetic_only':True,'cases':{}}
+dec=s.decisions_from_manifest(m)
+for scale in [1.,1.05]:
+    w=paired('E4_Zr4b',scale)
+    injected=s.gate_g0(v,dec,manifest=m)
+    bound=s.gate_g0(w,dec,manifest=m)
+    assert injected['pass']
+    rec=prod('E4_Zr4b',scale)
+    # Supply a simulated prior G0 report matching the wrong QE geometry, to isolate G1.
+    injected['e4_structures']['Zr4b']=rec['structure_fingerprint']
+    injected['e4_geometries']['Zr4b']=rec['structure_geometry']
+    g1=s.gate_g1(injected,manifest=m,dgap_cui=s.dgap_record(cu,host),
+        dgap_zr_8c=s.dgap_record(z8,host),dgap_zr_4b=s.dgap_record(rec,host))
+    report['cases']['direct_g1_'+str(scale)]=dict(injected_g0_pass=injected['pass'],g0_bound=bound['pass'],direct_g1=g1['state'],why=g1.get('why'))
+def cli(tag,w):
+    return judge(tag,prod('E4_Zr4b',vv=w),vv=w,cu=prod('E4_CuI',vv=w),z8=prod('E4_Zr8c',vv=w))
+assert cli('base',good)['g1']=='pass'
+for factor in [1.01,1.05]:
+    w=all_forward(factor*uscale)
+    # run() works on a private copy. Repeat the same ID linkage for this input.
+    swaps={}
+    for role in forward:
+        rw=f(w,role)
+        ident=hashlib.sha256(np.asarray(rw['positions_dft']).tobytes()+np.asarray(rw['cell_A']).tobytes()+str(rw['symbols']).encode()).hexdigest()
+        swaps[f(v,role)['geometry_hash']]=ident
+        for key in ('geometry_hash','geometry_hash_dft','geometry_hash_uma'):
+            if key in rw:rw[key]=ident
+    def link(x):
+        if isinstance(x,dict):return {k:link(vv) for k,vv in x.items()}
+        if isinstance(x,list):return [link(y) for y in x]
+        if isinstance(x,tuple):return tuple(link(y) for y in x)
+        return swaps.get(x,x) if isinstance(x,str) else x
+    cli('forward_'+str(factor),link(w))
+info=s.gate_g0(good,dec,manifest=m)['criteria']['6']['hops']['Zr']
+assert info['n_escape_hops']==1
+for label,raw,summary in [('at',.5,.5),('as_recorded',.4999999996,.4999999996),('rounded',.4999999996,.5),('large_mismatch',.49,.5)]:
+    w=copy.deepcopy(good)
+    z=w['E3_escape']['Zr']
+    row={k:info[k] for k in ('from','to','initial_geometry_hash','final_geometry_hash')}
+    row['uma']=s.ok(raw,'eV')
+    z.update(uma_escape_hops=[row],uma=s.ok(summary,'eV'),dft=s.ok(.6,'eV'))
+    cli('E3_'+label,w).update(chosen=raw,reported=summary,dft=.6)
+out.write_bytes((json.dumps(report,ensure_ascii=False,indent=2)+'\n').encode())

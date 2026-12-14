@@ -1,0 +1,28 @@
+"""Re-read FX-issued synthetic retry bundles using GA. No production inputs beyond 010 deck and closed Stage-1."""
+from pathlib import Path
+import types,hashlib,sys
+base=Path(__file__).resolve().parent
+blob=(base/'reader_fx.py.txt').read_bytes()
+assert hashlib.sha256(blob).hexdigest()=='aff455b6ddd0328d381d4609f86e284c3be991746c8b6fcf0740c63d0fb4de12'
+code=(base/'fx_prefix.py').read_text('utf8')
+assert code.count("try:g.prepare_rerun(str(d1),gb,str(rr1))")==1
+code=code.replace('    for case in (',"""    old=types.ModuleType('fx_reader_test')
+    sys.modules[old.__name__]=old
+    old.__file__=str(Path(g.__file__).with_name('old_gb_rigid_separation.py'))
+    exec(compile(blob,old.__file__,'exec'),old.__dict__)
+    old._repo_root=lambda: str(root)
+    report['old_reader_sha256']=hashlib.sha256(blob).hexdigest()
+    for case in (""")
+code=code.replace('try:g.prepare_rerun(str(d1),gb,str(rr1))','try:old.prepare_rerun(str(d1),gb,str(rr1))')
+code=code.replace('g.prepare_stress(str(rr1),str(ss1))','old.prepare_stress(str(rr1),str(ss1))')
+code=code.replace("        cli(case,rr1,ss1,None)","""        new=g
+        try:
+            g=old
+            cli(case+'_FX_read',rr1,ss1,None)
+        finally:
+            g=new
+        cli(case,rr1,ss1,None)""")
+code=code.replace("abs(parsed['E_first_Ry']-(eg-.00001))<1.e-7","'E_first_Ry' in parsed and abs(parsed['E_first_Ry']-(eg-.00001))<1.e-7")
+exec(compile(code,'fx_parent_new_read','exec'))
+assert cases['control_low']['yes_rows']==1 and cases['control_high']['yes_rows']==0
+assert cases['lost_cycle_1_FX_read']['yes_rows']==1 and cases['lost_cycle_1']['yes_rows']==0

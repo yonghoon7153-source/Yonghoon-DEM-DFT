@@ -1,0 +1,304 @@
+{
+  "111": {
+    "ok": {
+      "r1": true,
+      "why": [],
+      "counters": [
+        1
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "drop_one_mid_pos": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "drop_one_counter": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [],
+      "n_pos": 2,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "drop_from_counter_to_scf": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "done_rc7": {
+      "r1": true,
+      "why": [],
+      "counters": [
+        1
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "failed_rc7": {
+      "r1": false,
+      "why": [
+        "bfgs converged 없음",
+        "마지막 SCF 미수렴"
+      ],
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "resume_done_rc7": {
+      "rc": 4,
+      "done_rc": 7,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "resume_cpu_refused": {
+      "rc": 2,
+      "done_rc": 2,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": false,
+      "parent_stop_ok": false,
+      "parent_stop_why": "부모 STOPPED.txt 형식 오류 또는 복수 STOP 충돌"
+    }
+  },
+  "110": {
+    "ok": {
+      "r1": true,
+      "why": [],
+      "counters": [
+        1
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "drop_one_mid_pos": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "drop_one_counter": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [],
+      "n_pos": 2,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "drop_from_counter_to_scf": {
+      "r1": false,
+      "why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ],
+      "counters": [],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "open_calls": 1,
+      "receipts": 4,
+      "watcher": "green4",
+      "postcheck_rc": "none",
+      "stopped_03": false
+    },
+    "done_rc7": {
+      "r1": true,
+      "why": [],
+      "counters": [
+        1
+      ],
+      "n_pos": 2,
+      "scf_cycles_ok": true,
+      "runner_ok_out": true,
+      "watcher_ok_out": true,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "failed_rc7": {
+      "r1": false,
+      "why": [
+        "bfgs converged 없음",
+        "마지막 SCF 미수렴"
+      ],
+      "counters": [
+        1
+      ],
+      "n_pos": 1,
+      "scf_cycles_ok": false,
+      "runner_ok_out": false,
+      "watcher_ok_out": false,
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "resume_done_rc7": {
+      "rc": 4,
+      "done_rc": 7,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": true,
+      "parent_stop_ok": true,
+      "parent_stop_why": null
+    },
+    "resume_cpu_refused": {
+      "rc": 2,
+      "done_rc": 2,
+      "calls": 0,
+      "open_calls": 0,
+      "receipts": 2,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "stopped_03": false,
+      "parent_stop_ok": false,
+      "parent_stop_why": "부모 STOPPED.txt 형식 오류 또는 복수 STOP 충돌"
+    }
+  }
+}

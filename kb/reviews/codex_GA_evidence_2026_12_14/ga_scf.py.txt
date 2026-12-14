@@ -1,0 +1,99 @@
+"""GA fixed-cell SCF checks: python -B ga_scf.py SOURCE OUT_JSON.
+
+Use FO's isolated, synthetic 010 legacy CLI fixture. Only the pinned deck and
+its closed Stage-1 references are used. Never start a runner or watcher.
+"""
+from pathlib import Path
+import contextlib
+import hashlib
+import io
+import json
+import sys
+
+base = Path(__file__).resolve().parent
+repo, dest = [Path(arg).resolve() for arg in sys.argv[1:]]
+fixture = base / "fo_legacy.py"
+assert hashlib.sha256(fixture.read_bytes()).hexdigest() == "cc1459d2c2121911aeb61c497702316361edcda231905222dce8a05d6dee31dc"
+src = fixture.read_text(encoding="utf8")
+mark = '    cli("approved_010_legacy",d,sx,lp)'
+assert src.count(mark) == 1
+src = src[:src.index(mark)] + mark + "\n" + r'''
+    import re, subprocess
+    assert cases["approved_010_legacy"]["yes_rows"] == 1
+    checks = {}
+    for key,name in (("runner_ok_out","tools/wad/run_gb_relax_ibb.sbatch"),
+                     ("watcher_ok_out","tools/electronic/watch_qe_chain_ibb.sh")):
+        sh = (repo/name).read_text(encoding="utf8")
+        start = sh.index("last_scf_conv_ok() {")
+        end = sh.index("\n}", sh.index("ok_out() {", start)) + 2
+        checks[key] = sh[start:end] + '\nok_out "$1" relax\n'
+    of = d / (op + ".out")
+    els,pos,cell = g._input_geom(str(d/(op+".in")))
+    def make(f):
+        text = g._fake_relax_out(els, [(eo,.05,0.),((eo+fo)/2,.01,0.),(fo,f,0.)],
+            cell=cell,init_pos=pos,input_name=op+".in",mid_pos=pos,final_pos=pos,
+            stress=False,efield=[-1.e-5]*3,dipole=[-.002]*3)
+        return text.replace("     Adding external electric field",
+                    "     Self-consistent Calculation\n     Adding external electric field")
+    head = "     Forces acting on atoms (cartesian axes, Ry/au):\n\n"
+    total = "     Total force ="
+    end = "End final coordinates\n"
+    def check(label, text):
+        with save(of, lp):
+            put(of, text)
+            proof()
+            cli(label,d,sx,lp)
+            rt = g.parse_relax_out(str(of),len(els))
+            cse = cases[label]
+            cse.update({k:rt[k] for k in ("n_scf","n_scf_converged","n_force_blocks",
+                "scf_cycles_ok","final_force_block_ok","post_final_force_headers","post_final_force_blocks")})
+            cse["r1"] = g.r1_check(rt,"relax")[0]
+            if j.is_file() and cse["rc"] == 0:
+                cse["r2"] = readj(j)["gates"]["R2_force_open"]["pass"]
+            last = text.split("Begin final coordinates")[0].rsplit(head,1)[1]
+            cse["last_atom_rows"] = len(re.findall(r"(?m)^ +atom +\d+ +type ",last))
+            cse["last_total_force_lines"] = last.count(total)
+            if os.name == "posix":
+                for key,cmd in checks.items():
+                    rc = subprocess.run(["bash","--noprofile","--norc","-c",cmd,"mock",str(of)],
+                             env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                    assert rc in (0,1)
+                    cse[key] = rc == 0
+    good, high = make(.01), make(.08)
+    assert good.count(head) == high.count(head) == 3
+    middle = high.split(head)[2].split("     BFGS Geometry Optimization")[0]
+    rows = middle.split(total)[0]
+    assert rows.count("     atom ") == len(els) and rows.endswith("\n\n")
+    offset = high.rindex(head) + len(head)
+    check("low_control",good)
+    check("high_control",high)
+    check("high_with_whole_middle_block",high[:offset-len(head)] + head + middle + high[offset-len(head):])
+    # One contiguous insertion beneath the last header. Preserve every
+    # actual final atom row, the final Total force and the BFGS summary.
+    check("high_with_middle_atom_rows",high[:offset]+rows+high[offset:])
+    check("high_with_middle_atom_rows_and_total",high[:offset]+middle+high[offset:])
+    check("high_with_middle_rows_no_gap",high[:offset]+rows.rstrip()+"\n"+high[offset:])
+    # A named high-verbosity component contribution is legitimate.
+    i = good.rindex(total)
+    hi_rows = high[offset:high.rindex(total)]
+    check("named_contribution_control",good[:i]+"     The non-local contrib.  to forces\n"+hi_rows+good[i:])
+    # Insert before JOB DONE, leaving all actual cycle payloads unchanged.
+    conv = "     convergence has been achieved in  14 iterations\n"
+    assert good.count(conv) == 3
+    for name,tail in (("whole_force",head+middle),("header",head),("force_without_total",head+hi_rows),
+                      ("conv",conv),("conv_and_force_without_total",conv+head+hi_rows)):
+        check("after_final_"+name,good.replace(end,end+tail))
+    assert cases["low_control"]["yes_rows"] == cases["named_contribution_control"]["yes_rows"] == 1
+    assert cases["high_control"]["yes_rows"] == cases["after_final_whole_force"]["yes_rows"] == 0
+'''
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    exec(compile(src, "<FO-GA-synthetic>", "exec"), ns)
+cases = {k: {x:y for x,y in v.items() if x not in ("name","runner_mode","blocked_by")}
+         for k,v in ns["cases"].items()}
+report = dict(reader_sha256=ns["report"]["reader_sha256"],synthetic=True,nat=len(ns["els"]),cases=cases)
+dest.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+keys = ("r1","r2","yes_rows","runner_ok_out","watcher_ok_out")
+print("case",*keys)
+for name,case in cases.items():
+    print(name,*(str(case.get(k)) for k in keys))

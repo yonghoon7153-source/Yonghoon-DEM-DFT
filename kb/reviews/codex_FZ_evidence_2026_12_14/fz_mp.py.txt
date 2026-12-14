@@ -1,0 +1,56 @@
+"""Offline FZ shell probe. python -B fz_mp.py SOURCE OUT_JSON. Needs fw_seal_extra.py beside this file."""
+from pathlib import Path
+prefix=Path(__file__).with_name('fw_seal_extra.py').read_text('utf8').split("    for mode in ('consistent'",1)[0]
+assert prefix.endswith('row[\'sha256\'])\n')
+body=r'''
+    report['fixture']='Synthetic fetch_shell object. Only mock_pp cases patch Li/S expected hashes in memory. No MP, no real pseudopotentials, no DFT.'
+    for mode in ('normal','fractional','equiv_integer','valid_no_S','selected_conflict','selected_int_bool','selected_observed_zero','selected_xyz'):
+        def search(chemsys,fields):
+            if chemsys in els:
+                if mode in ('fractional','equiv_integer','valid_no_S') and chemsys=='S':return []
+                return docs(chemsys,els.index(chemsys)+1)
+            if chemsys=='Li-S':
+                additional=[]
+                if mode=='selected_observed_zero':
+                    extra=docs('LiS',203,.20)
+                    extra[0].theoretical=False
+                    extra[0].nsites=2
+                    return docs('Li2S',201)+extra
+                if mode in ('fractional','equiv_integer','valid_no_S'):
+                    additional=docs({'fractional':'Li1.9S','equiv_integer':'Li19S10','valid_no_S':'LiS'}[mode],202)
+                    additional[0].nsites=29 if mode!='valid_no_S' else 2
+                return docs('Li2S',201)+additional
+            return []
+        fake=SimpleNamespace(materials=SimpleNamespace(summary=SimpleNamespace(search=search)))
+        sm,_=de.fetch_shell(str(t),systems,fake,.1,writer=lambda obj,name:Path(name).name+'.extxyz',db_version='fixed-local')
+        assert sm['errors']=={} and sm['missing']==[]
+        sm['date']='2026-12-13'
+        row=next(z for z in sm['chemsys'][sup]['selected'] if z['material_id']=='mp-201')
+        if mode=='selected_conflict':row['formula_pretty']='AgCl'
+        if mode=='selected_int_bool':row['theoretical']=1
+        if mode=='selected_observed_zero':
+            next(z for z in sm['chemsys'][sup]['selected'] if z['material_id']=='mp-203')['theoretical']=0
+        if mode=='selected_xyz':row['xyz_file']='S__mp-3.extxyz'
+        s._dump(sm,raw);s._dump(full,mf)
+        mp=['--shell-manifest',raw];official=['--official',*mp,'--pseudo-dir',pp]
+        row=report['cases'][mode]={'fill':cli('mp-fill',*mp),'check_default':cli('manifest-check')}
+        if mode=='selected_observed_zero':
+            row['mp203_docs_is_observed']=any(z['material_id']=='mp-203' for z in de.select_shell(sm['chemsys'][sup]['docs'],.1))
+            row['mp203_selected_is_observed']=any(z['material_id']=='mp-203' for z in de.select_shell(sm['chemsys'][sup]['selected'],.1))
+        if mode in ('fractional','equiv_integer','valid_no_S'):
+            formula={'fractional':'Li1.9S','equiv_integer':'Li19S10','valid_no_S':'LiS'}[mode]
+            row['parsed']=de.formula_counts(formula)
+            row['minimum_Li_for_27_S_x10']=(19 if mode!='valid_no_S' else 10)*27
+            row['available_Li_x10']=500
+        s._dump(test,mf)
+        with patch.dict(s.PP_EXPECTED,fakepins):
+            row['fill_mock_pp']=cli('mp-fill',*mp)
+            row['check_official_mock_pp']=cli('manifest-check',*official)
+            before=mf.read_bytes()
+            row['default_seal_mock_pp']=cli('manifest-seal')
+            mf.write_bytes(before)
+            row['seal_mock_pp']=cli('manifest-seal',*official)
+            if row['seal_mock_pp']==0:row['verified_mock_pp']=s.verify_official_seal(s._load(mf),raw,pp)==s._load(mf)['seal']['sha256']
+out.write_bytes((json.dumps(report,indent=2)+'\n').encode())
+'''
+exec(compile(prefix+body,'fz-mp','exec'))

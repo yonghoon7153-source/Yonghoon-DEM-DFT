@@ -1,0 +1,301 @@
+{
+  "synthetic_only": true,
+  "cases": {
+    "control_opposite_gaps": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "duplicate_stale_zr": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": null,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "unique_forces": 19,
+      "sign_tested": null,
+      "g1": "not_evaluated"
+    },
+    "omit_empty_se": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": null,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "true_bad_e4_zr4b": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "replace_bad_e4_zr4b_with_8c_including_hash": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": null,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "use_8c_for_4b_force_keep_target_hash": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": null,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": null,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "same_Cstar_twice_force_energy_linked": {
+      "g0": false,
+      "checks": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": true,
+        "6": null
+      },
+      "unique_forces": null,
+      "sign_tested": null,
+      "g1": "not_evaluated"
+    },
+    "shared_source_guard": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "drop_one_source_on_duplicate": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "untagged_same_packet_named_fields": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "untagged_same_packet_alias_fields": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "duplicate_after_e4_dgap": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "duplicate_after_e4_dgap_retagged": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "duplicate_after_e4_dgap_meta_manually_restored": {
+      "g0": true,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "incomplete"
+    },
+    "stale_CuI_E2": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": null,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "derived_CuI_E2": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": true,
+        "4": false,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "exact_UMA_tie_positive_DFT": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": false,
+        "4": true,
+        "5": true,
+        "6": null
+      },
+      "unique_forces": 19,
+      "sign_tested": true,
+      "g1": "not_evaluated"
+    },
+    "exact_UMA_tie_negative_DFT": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": true,
+        "3": false,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": true,
+      "g1": "not_evaluated"
+    },
+    "se_error_present": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": false,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": 19,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "se_order_error_both_coords": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": null,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    },
+    "se_order_error_drop_dft_keep_common": {
+      "g0": false,
+      "checks": {
+        "1": true,
+        "2": null,
+        "3": true,
+        "4": true,
+        "5": true,
+        "6": true
+      },
+      "unique_forces": null,
+      "sign_tested": false,
+      "g1": "not_evaluated"
+    }
+  },
+  "dgap_carries_structure_fingerprint": true,
+  "dgap_carries_lineage_dir": true
+}

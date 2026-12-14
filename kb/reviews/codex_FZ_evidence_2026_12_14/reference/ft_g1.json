@@ -1,0 +1,133 @@
+{
+  "synthetic_only": true,
+  "scale_factor_for_dilation": 1.05,
+  "cases": {
+    "control": {
+      "g0": true,
+      "g1": "pass",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": false
+    },
+    "z4_same_species_reorder": {
+      "g0": true,
+      "g1": "pass",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true
+    },
+    "z4_one_ion_moved": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": false,
+      "z4_both_outputs_distinct": true
+    },
+    "z4_scf_only_dilated": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": false,
+      "common_host_basis": true,
+      "z4_basis": false,
+      "z4_both_outputs_distinct": true
+    },
+    "z4_scf_nscf_dilated": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": false,
+      "z4_both_outputs_distinct": true
+    },
+    "common_host_scf_nscf_dilated": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": false,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": false
+    },
+    "different_reference_only_z4": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": false
+    },
+    "cu_cross_parent_z4": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": false
+    },
+    "z8_cross_parent_z4": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": false
+    },
+    "boundary_low": {
+      "g0": true,
+      "g1": "pass",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true,
+      "dgap": 0.0999,
+      "source_status": "ok",
+      "differential_status": "ok"
+    },
+    "boundary_equal_A": {
+      "g0": true,
+      "g1": "close",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true,
+      "dgap": 0.1,
+      "source_status": "ok",
+      "differential_status": "ok"
+    },
+    "boundary_equal_B": {
+      "g0": true,
+      "g1": "close",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true,
+      "dgap": 0.1,
+      "source_status": "ok",
+      "differential_status": "ok"
+    },
+    "boundary_high": {
+      "g0": true,
+      "g1": "close",
+      "all_records_ok": true,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true,
+      "dgap": 0.1001,
+      "source_status": "ok",
+      "differential_status": "ok"
+    },
+    "boundary_high_spurious_metallic_host": {
+      "g0": true,
+      "g1": "incomplete",
+      "all_records_ok": false,
+      "common_host_basis": true,
+      "z4_basis": true,
+      "z4_both_outputs_distinct": true,
+      "dgap": 0.1001,
+      "source_status": "ok",
+      "differential_status": "flagged"
+    }
+  }
+}

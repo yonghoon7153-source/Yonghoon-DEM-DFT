@@ -1,0 +1,200 @@
+{
+  "fixture": "synthetic only",
+  "mp": {
+    "control": {
+      "fill": 0,
+      "source_sha_matches": true,
+      "source_202": true,
+      "stored_202": true,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 0,
+        "seal": 0,
+        "verified": true
+      },
+      "explicit_raw": {
+        "check": 0,
+        "seal": 0,
+        "verified": true
+      }
+    },
+    "selected_only": {
+      "fill": 0,
+      "set": 0,
+      "source_sha_matches": true,
+      "source_202": true,
+      "stored_202": false,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "stale_entries_from_other_snapshot": {
+      "fill": 0,
+      "set": 0,
+      "source_sha_matches": true,
+      "source_202": true,
+      "stored_202": false,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "changed_docs_same_ids": {
+      "fill": 0,
+      "set": 0,
+      "source_sha_matches": true,
+      "source_202": true,
+      "stored_202": true,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "raw_subsystem_missing": {
+      "fill": 2,
+      "source_sha_matches": true,
+      "source_202": false,
+      "stored_202": false,
+      "source_has_all_subsystems": false,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "raw_subsystem_wrong_chemistry": {
+      "fill": 2,
+      "source_sha_matches": true,
+      "source_202": false,
+      "stored_202": false,
+      "source_has_all_subsystems": false,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "raw_n_docs_mismatch": {
+      "fill": 2,
+      "source_sha_matches": true,
+      "source_202": false,
+      "stored_202": false,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "stale_date_version": {
+      "fill": 0,
+      "set": 0,
+      "source_sha_matches": true,
+      "source_202": true,
+      "stored_202": true,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    },
+    "raw_null": {
+      "fill": 0,
+      "source_sha_matches": false,
+      "source_202": true,
+      "stored_202": true,
+      "source_has_all_subsystems": true,
+      "default": {
+        "check": 0,
+        "seal": 0,
+        "verified": true
+      },
+      "explicit_raw": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      }
+    }
+  },
+  "zr_basename_isolation": {
+    "zr_pbe_v1.4.uspp.F.UPF": {
+      "default": {
+        "check": 0,
+        "seal": 0,
+        "verified": true
+      },
+      "zr_specific_error": false,
+      "builder_reads_verified_bytes": true,
+      "builder_uses_recorded_path": true,
+      "builder_valence_matches_checked_file": true
+    },
+    "other/zr_pbe_v1.4.uspp.F.UPF": {
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "zr_specific_error": true,
+      "builder_reads_verified_bytes": false,
+      "builder_uses_recorded_path": true,
+      "builder_valence_matches_checked_file": false
+    },
+    "Zr.pbe-spn-kjpaw.UPF": {
+      "default": {
+        "check": 2,
+        "seal": 2,
+        "verified": false
+      },
+      "zr_specific_error": true,
+      "builder_reads_verified_bytes": null
+    }
+  },
+  "b0_shuffle": {
+    "rc": 0,
+    "match": true,
+    "sealed": true
+  }
+}

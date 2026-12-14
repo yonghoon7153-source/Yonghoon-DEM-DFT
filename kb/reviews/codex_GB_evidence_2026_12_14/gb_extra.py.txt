@@ -1,0 +1,62 @@
+"""gb_extra.py SOURCE OUT_JSON. FY provider and CLI only, synthetic CPU fixtures.
+The calculator reads predict_unit.model when present, including when a
+legacy predictor alias holding only a saved state_dict is present.
+A separate group loads a full mapping with root extra state plus a smaller EMA.
+No source edit, external predictor, numerical result or GPU is required.
+"""
+from pathlib import Path
+p = Path(__file__).with_name('fy_live.py')
+ns = {'__file__': str(p)}
+exec(compile(p.read_text('utf8').split("src += '''", 1)[0], 'fy_setup', 'exec'), ns)
+upd = ns['update']
+upd("            if name.startswith('dual'):",
+    """            if name.startswith('rich_'):
+                # A full module mapping may carry non-tensor metadata on its root.
+                first['_extra_state'] = {'version': 1}
+                return {'state_dict': first, 'ema_state_dict': {primary: a[:1].copy()}}
+            if name.startswith('dual'):""")
+upd("            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))",
+    """            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))
+            if name.startswith(('legacy_', 'split_', 'prop_')):
+                unit.saved = {k: v.copy() for k,v in sd.items()}""")
+upd("        def calculate(self, *args, **kwargs):",
+    """        original_init = cls.__init__
+        def init(self, pu, *a, **kw):
+            original_init(self, pu, *a, **kw)
+            if name.startswith(('unit_', 'legacy_', 'split_', 'alias_')):
+                self.predict_unit = pu
+                if name.startswith('unit_'):
+                    self.predictor = None
+                if name.startswith('legacy_'):
+                    self.predictor = SimpleNamespace(state_dict=pu.saved)
+                if name.startswith('split_'):
+                    shadow = Model(pu.saved)
+                    shadow.b = pu.saved[other].copy()
+                    self.predictor = SimpleNamespace(model=shadow)
+            if name.startswith('prop_'):
+                class LazyUnit:
+                    state_dict = pu.saved
+                    active = pu.model
+                    @property
+                    def model(self):
+                        raise AttributeError('active state not exposed')
+                self.predictor = LazyUnit()
+        cls.__init__ = init
+        def calculate(self, *args, **kwargs):""")
+upd("            model = self.predictor.model",
+    """            if name.startswith('prop_'):
+                model = self.predictor.active
+            elif hasattr(self,'predict_unit'):
+                model = self.predict_unit.model
+            else:
+                model = self.predictor.model""")
+code = ns['src']+'''
+    for prefix in ('alias','unit','legacy','split','prop','dual','rich'):
+        for fault in ('none','mismatch'):
+            probe(prefix+'_'+fault,'buffer' if prefix in ('dual','rich') else 'params',fault,root,csv,dft)
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+for n,r in rows.items():
+    print(n, r['rc'], r['calls'], r['mismatch_seen'], r.get('sealed'), r.get('passed'), r.get('weight_transform'),r.get('extra_live_buffer_keys'))
+    assert r['reads']==[sha(payload)]
+'''
+exec(compile(code, 'gb_active_unit', 'exec'), {'__file__': str(p)})
