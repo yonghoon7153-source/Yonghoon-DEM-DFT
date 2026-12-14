@@ -1,0 +1,253 @@
+{
+  "ink_rgba": [28, 25, 23, 255],
+  "bubbles": [
+    {
+      "seed": [307, 194],
+      "text": "주가 빠졌다고 직원한테\n주식을 더 준대요?!",
+      "font_size": 15,
+      "weight": "comic",
+      "spacing": 4,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [504, 214],
+      "text": "확정 기간도\n4년→2년 줄였대요.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [761, 243],
+      "text": "남의 회사 복지\n괜히 부럽네…",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [112, 515],
+      "text": "선배, 금요일\n-5.36% 쓰리죠?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [358, 524],
+      "text": "내 계좌 손실은\n누가 보전해주나.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [508, 517],
+      "text": "코스피 +1.85%!\n아침부터 반등해요!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [760, 526],
+      "text": "드디어 좀\n숨통 트이나?!",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [108, 843],
+      "text": "근데 삼전 목표가\n27만으로 낮췄대요.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [354, 853],
+      "text": "반등 좀 즐기게\n냅두질 않네…",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [508, 843],
+      "text": "선배, 엔비디아\n이직 공고 보죠?",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    },
+    {
+      "seed": [754, 856],
+      "text": "아냐, 보전 없이\n강제 2년 락업 중.",
+      "font_size": 14,
+      "weight": "comic",
+      "spacing": 3,
+      "width_ratio": 0.78,
+      "height_ratio": 0.76
+    }
+  ],
+  "screens": [
+    {
+      "seed": [339, 313],
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 10,
+      "pad_y": 7,
+      "gap": 4,
+      "badge": {
+        "text": "12-14 해외 뉴스",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 8.5,
+        "px": 6,
+        "py": 2,
+        "radius": 4
+      },
+      "title": {
+        "text": "엔비디아 인재 잡기",
+        "size": 11.5,
+        "weight": "bold",
+        "fill": [26, 28, 34, 255]
+      },
+      "value": {
+        "text": "보전용 주식",
+        "size": 15.0,
+        "weight": "bold",
+        "fill": [39, 60, 88, 255]
+      },
+      "subtitle": {
+        "text": "RSU 하락분 보전",
+        "size": 9.0,
+        "weight": "regular",
+        "fill": [96, 102, 112, 255]
+      }
+    },
+    {
+      "rect": [589, 617, 663, 675],
+      "corner_radius": 6,
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 4,
+      "pad_y": 4,
+      "gap": 3,
+      "badge": {
+        "text": "12-14 09:01 장중",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 7.0,
+        "px": 4,
+        "py": 1.5,
+        "radius": 3.5
+      },
+      "title": {
+        "text": "코스피 5,157.96",
+        "size": 8.5,
+        "weight": "bold",
+        "fill": [26, 28, 34, 255]
+      },
+      "value": {
+        "text": "+1.85%",
+        "size": 14.0,
+        "weight": "bold",
+        "fill": [200, 75, 49, 255]
+      },
+      "subtitle": {
+        "text": "전일 대비",
+        "size": 7.5,
+        "weight": "regular",
+        "fill": [96, 102, 112, 255]
+      }
+    },
+    {
+      "seed": [238, 919],
+      "bg_rgba": [254, 254, 252, 255],
+      "pad_x": 8,
+      "pad_y": 6,
+      "gap": 3,
+      "badge": {
+        "text": "12-14 증권가",
+        "bg": [39, 60, 88, 255],
+        "fill": [255, 255, 255, 255],
+        "size": 8.0,
+        "px": 5,
+        "py": 2,
+        "radius": 4
+      },
+      "title": {
+        "text": "삼성전자\n목표가 하향",
+        "size": 10.0,
+        "weight": "bold",
+        "fill": [26, 28, 34, 255]
+      },
+      "value": {
+        "text": "29만→27만",
+        "size": 12.5,
+        "weight": "bold",
+        "fill": [44, 90, 142, 255]
+      },
+      "subtitle": {
+        "text": "키움증권 리포트",
+        "size": 8.0,
+        "weight": "regular",
+        "fill": [96, 102, 112, 255]
+      },
+      "chart": {
+        "type": "line",
+        "height": 38,
+        "points": [0.94, 0.78, 0.62, 0.44, 0.28, 0.08],
+        "color": [44, 90, 142, 255],
+        "line_width": 2.2,
+        "area": true,
+        "area_alpha": 0.14,
+        "arrow": true,
+        "axes": true
+      }
+    }
+  ],
+  "labels": [
+    {
+      "texts": [
+        {
+          "text": "내 계좌도 보전 RSU 주세요",
+          "center": [174, 68],
+          "size": 23,
+          "weight": "comic",
+          "fill": [26, 28, 34, 255]
+        },
+        {
+          "text": "12월 14일 장중 모닝 브리핑 · 6컷 시황 만화",
+          "center": [702, 71],
+          "size": 12.0,
+          "weight": "bold",
+          "fill": [108, 114, 124, 255]
+        }
+      ]
+    },
+    {
+      "texts": [
+        {
+          "text": "엔비디아 RSU 확정 4년 → 2년",
+          "center": [630, 288],
+          "size": 9.5,
+          "weight": "bold",
+          "fill": [26, 36, 54, 255]
+        }
+      ]
+    }
+  ],
+  "footer": "2026-12-14 09:02 장중 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13.0
+}
