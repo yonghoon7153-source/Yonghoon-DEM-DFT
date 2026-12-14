@@ -1,0 +1,99 @@
+"""FW. Synthetic G0 selection & directed-hop probes. python fw_hop.py SOURCE OUT_JSON"""
+from copy import deepcopy
+from pathlib import Path
+import sys,json
+repo,dst=[Path(x).resolve() for x in sys.argv[1:]]
+sys.path.insert(0,str(repo/'tools/doping'))
+import li2s_screen as s
+O=s.O
+cell=O.Cell(3)
+a=(4*O.V_PRIM_DFT)**(1/3)
+sealed=s.seal_manifest(s._filled_fixture(json.loads((repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json').read_bytes())))
+dec=s.decisions_from_manifest(sealed)
+def rec(v,k):return next(row for row in v['forces'] if row['role']==k)
+v=s._g0_fixture()
+out={}
+def check(k,t):
+    g=s.gate_g0(t,dec)
+    out[k]={'pass':g['pass'],'withheld_or_fail':{i:b.get('why','false') for i,b in g['criteria'].items() if b['passed']!=True}}
+check('control',v)
+for nm,k,i in [('CuI','CuI',0),('Zr8c','Zr',0),('Zr4b','Zr',3)]:
+    t=deepcopy(v)
+    z=t['rel_energy_groups'][k]
+    z[i+1]['uma']=s.ok(z[i]['uma']['value']-.001,'eV/cell')
+    check(nm+'_second_lower',t)
+for case,kw in [('from_to_only',{'from':28,'to':1}),('from_site_only',{'from_site':28,'to_site':1}),('conflicting_hop_id',{'hop_id':'28->6','from_site':28,'to_site':1})]:
+    t=deepcopy(v)
+    t['E3_escape']['CuI'].update(kw)
+    check(case,t)
+fam=O.Family(cell,'4b',4)
+def swap4(t,rn,vs):
+    at,sm=O.build_atoms(fam,(),vs,a,'Zr')
+    rw=rec(t,rn)
+    dop=[('4b',0)]
+    vac=[('8c',i)for i in vs]
+    sy=at.get_chemical_symbols()
+    rw.update(smap=sm,dopant_sites=dop,vacancy_sites=vac,local_idx=s.local_atoms(cell,sm,dop,vac,'union'),symbols=sy,symbols_uma=sy,symbols_dft=sy,positions=at.positions.copy(),positions_uma=at.positions.copy(),positions_dft=at.positions.copy())
+enum=O.enumerate_family(cell,'4b',4)
+allowed={r['orbit_id'] for r in enum['orbits']}
+out['grammar']={'n_search':len(allowed),'n_full':enum['n_full_orbits']}
+def describe(k,t,rn):
+    vs=[int(el[1]) for el in rec(t,rn)['vacancy_sites']]
+    oid=fam.orbit_id((),vs)
+    out[k][rn]={'V':vs,'shells':[int(fam.shell_of[j]) for j in vs],'orbit_id':oid,'eligible':oid in allowed}
+for rn in ['Zr4b_cstar','Zr4b_second']:describe('control',v,rn)
+# Build a second, genuinely within-grammar control before changing individual sites.
+vs=next(tuple(x['V']) for x in enum['orbits'] if len(O.escape_hops(fam,(),tuple(x['V'])))>=2)
+def set_cstar(t,vs):
+    swap4(t,'Zr4b_cstar',vs)
+    released=tuple(O.far_site(fam,(),vs,vs[0])['released']['V'])
+    swap4(t,'Zr4b_released',released)
+    swap4(t,'E4_Zr4b',vs)
+    return released
+released=set_cstar(v,vs)
+second=next(tuple(x['V']) for x in enum['orbits'] if x['orbit_id'] not in (fam.orbit_id((),vs),fam.orbit_id((),released)))
+swap4(v,'Zr4b_second',second)
+check('in_grammar_control',v)
+for rn in ['Zr4b_cstar','Zr4b_second']:describe('in_grammar_control',v,rn)
+far=tuple(i for i in range(cell.n_li) if fam.shell_of[i]>2)[:4]
+for role in ['second','cstar']:
+    t=deepcopy(v)
+    if role=='cstar':set_cstar(t,far)
+    else:swap4(t,'Zr4b_second',far)
+    key='outside_grammar_'+role
+    check(key,t)
+    describe(key,t,'Zr4b_'+role)
+def shift4(t,offset):
+    for key in ('uma','dft'):
+        z=t['rel_energy_groups']['Zr'][3:]
+        shift=offset-z[0][key]['value']
+        for r in z:r[key]=s.ok(r[key]['value']+shift,'eV/cell')
+        t['zr_8c_minus_4b'][key]=s.ok(-offset,'eV/cell')
+    t['E3_escape']['Zr']['site']='4b'
+t=deepcopy(v)
+shift4(t,0.)
+check('tie_declared_4b_observed_8c',t)
+b=deepcopy(v)
+shift4(b,-.15)
+hops=O.escape_hops(fam,(),vs)
+swap4(b,'NEB_Zr_initial',vs)
+swap4(b,'NEB_Zr_final',tuple(hops[0]['final']['V']))
+b['E3_escape']['Zr'].update({'cstar_geometry_hash':'gh_fwd_Zr4b_cstar','uma_escape_hops':[{'from':h['from'],'to':h['to'],'uma':s.ok(.50+.05*i,'eV'),**({'initial_geometry_hash':'gh_rev_NEB_Zr_initial','final_geometry_hash':'gh_rev_NEB_Zr_final'} if i==0 else {})} for i,h in enumerate(hops)]})
+check('multi_control',b)
+def rows(t):return t['E3_escape']['Zr']['uma_escape_hops']
+out['multi_control']['pairs']=[[r['from'],r['to']]for r in rows(b)]
+for scenario in ['not_min','missing_pair','duplicate_pair','duplicate_pair_plus_hop_id','wrong_row_hash','omit_row_hash']:
+    t=deepcopy(b)
+    r=rows(t)
+    if scenario=='not_min':r[1]['uma']=s.ok(.25,'eV')
+    if scenario=='missing_pair':r.pop()
+    if scenario.startswith('duplicate_pair'):
+        pair_id=f"{r[0]['from']}->{r[0]['to']}"
+        r[0].update({'from':r[1]['from'],'to':r[1]['to']})
+        if scenario.endswith('_id'):r[0]['hop_id']=pair_id
+    if scenario=='wrong_row_hash':r[0]['final_geometry_hash']='another'
+    if scenario=='omit_row_hash':
+        del r[0]['final_geometry_hash'],r[0]['initial_geometry_hash']
+    check(scenario,t)
+dst.write_text(json.dumps(out,ensure_ascii=False,indent=2,default=int)+'\n',encoding='utf8')
+print({k:v.get('pass') for k,v in out.items()})

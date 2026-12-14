@@ -1,0 +1,69 @@
+"""Usage: python -B fx_prefix.py SOURCE OUTPUT.json.
+Synthetic sealed 010 / failed GB step / retry proof. A single contiguous stdout
+gap removes cycle 1 through the first ionic move. The next QE counter explicitly
+says number of scf cycles = 2. No child artifacts are edited.
+"""
+from pathlib import Path
+fr=Path(__file__).with_name('fr_carry.py').read_text('utf8')
+assert fr.count('    # In all invalid manifest cases')==1
+setup=fr.split('    # In all invalid manifest cases',1)[0]
+probes=r'''
+    assert cases['approved_010_legacy']['yes_rows']==1
+    for case in ('control_low','control_high','lost_cycle_1','lost_payload_only'):
+        os.environ["GB_RELAX_LEDGER"]=str(root/(case+'-ledger.json'))
+        rr1,ss1,d1=[root/(case+x) for x in ('retry','stress','parent')]
+        for f in [gb+".in",op+".in","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt"]:
+            copyfile(src/f,d1/f)
+        rc=4
+        put(d1/'done.txt',f'RC={rc} WALL_S=10\n')
+        put(d1/'STOPPED.txt',f'STOP {gb} rc={rc}\n')
+        put(d1/g.R0_GATE_FILE,gate)
+        put(d1/'chain.log',f'[t] 시작 {gb} (gpumem 줄 1)\n[t] 멈춤 {gb} rc={rc}\n')
+        els,pos,cell=g._input_geom(str(d1/(gb+'.in')))
+        force=.05 if case=='control_low' else .31
+        mid=[list(x) for x in pos]
+        mid[0][0]+=0.025
+        text=g._fake_relax_out(els,[(eg,force,0.),(eg-.00001,.01,0.),(eg-.00002,.01,0.)],bfgs=False,maxstep=True,
+                               mid_pos=mid,final_pos=pos,stress=False,init_pos=pos,input_name=gb+'.in',cell=cell)
+        hdr="     Self-consistent Calculation"
+        text=text.replace("     convergence has been achieved",hdr+"\n     convergence has been achieved")
+        bfgs="     BFGS Geometry Optimization\n"
+        a=text.rindex(bfgs)
+        text=text[:a]+text[a+len(bfgs):] # QE prints this banner at initialization only.
+        a=text.index(hdr)
+        if case=='lost_cycle_1': text=text[:a]+text[text.index(hdr,a+1):]
+        if case=='lost_payload_only': text=text[:a]+text[text.index(bfgs):]
+        cnums=g._parse_scf_cycles(text)['cyc_nums']
+        if case=='lost_cycle_1': assert cnums==[2]
+        put(d1/(gb+'.out'),text)
+        g._stamp_test_postcheck(str(d1),gb,rc=rc)
+        parsed=g.parse_relax_out(str(d1/(gb+'.out')),len(els))
+        try:g.prepare_rerun(str(d1),gb,str(rr1))
+        except ValueError:
+            cases[case]={'issued':False,'cnums':cnums}
+            continue
+        mm=readj(rr1/'manifest.json')
+        assert mm['states'][0]['first_scf_from']['tag']==gb
+        qe(rr1,gb+'_r1',eg,fg)
+        stamp(rr1,gb+'_r1')
+        qe(rr1,op,eo,fo)
+        stamp(rr1,op)
+        g.prepare_stress(str(rr1),str(ss1))
+        qe(ss1,stress,fg,fg)
+        stamp(ss1,stress)
+        cli(case,rr1,ss1,None)
+        r=cases[case]
+        r.update(issued=True,raw_energy_malformed=parsed['energy_nonfinite'],parent_energy_count=parsed['n_scf'],
+                 parent_force_count=parsed['n_force_blocks'],expected_G1_stop=(force>m['gates']['G1_force_stop_eVA']))
+        if j.is_file():
+            gates=readj(j)['gates']
+            r['G1']=gates['G1_force_first_scf']['state']
+            r['first_scftag_gate']=gates.get('first_scf_from_'+gb+'_r1',{}).get('pass')
+        r['cnums']=cnums
+        r['parent_first_scf_converged']=parsed['first_scf_converged']
+        r['parent_first_scf_force_ok']=parsed['first_scf_force_ok']
+        r['adopted_second_energy']=abs(parsed['E_first_Ry']-(eg-.00001))<1.e-7
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+"\n").encode())
+    print({k:(x.get("issued"),x.get("yes_rows"),x.get("G1"),x.get("cnums")) for k,x in cases.items()})
+'''
+exec(compile(setup+probes, 'fx_prefix_offline', 'exec'))

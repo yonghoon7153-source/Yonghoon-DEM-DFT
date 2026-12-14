@@ -1,0 +1,28 @@
+"""Probe only synthetic inputs in a private TemporaryDirectory. Run with SOURCE OUT_JSON."""
+from pathlib import Path
+s=Path(__file__).with_name('fo_legacy.py').read_text('utf-8').split('    cli("approved_010_legacy",d,sx,lp)')[0]
+s+=r'''
+    cli("approved_010_legacy",d,sx,lp)
+    assert cases['approved_010_legacy']['yes_rows']==1
+    def probe(label,jpath,cpath,extra=()):
+        argv=['gb_rigid_separation.py','read','--relax','--dir',str(d),'--legacy_proof',str(lp),'--stress_dir',str(sx),'--json',str(jpath),'--summary_csv',str(cpath),*extra]
+        rc=0
+        before=digest(lp)
+        with save(j,c,lp),patch.object(sys,'argv',argv),redirect_stdout(io.StringIO()),redirect_stderr(io.StringIO()):
+            try:g.main()
+            except SystemExit as e:rc=e.code
+            nr=0
+            if c.is_file() and cpath==c:
+                with c.open(encoding="utf-8",newline="") as h:nr=sum(r['dem_input']=='yes' for r in csv.DictReader(h))
+            cases[label]=dict(rc=rc,proof_exists=lp.is_file(),proof_unchanged=lp.is_file() and digest(lp)==before,yes_present=bool(nr))
+    probe("protected_error",lp,c,['--csv','bad'])
+    probe("parser_unknown",j,c,['--invalid-argument'])
+    probe("normal_json_aliases_proof",lp,c)
+    probe("io_failure_csv_aliases_proof",root/'nonexistent'/'x.json',lp)
+    writej(out,report)
+    assert cases["protected_error"]["proof_unchanged"] and not cases["protected_error"]["yes_present"]
+    assert cases["parser_unknown"]["rc"]==2 and cases["parser_unknown"]["yes_present"]
+    assert cases["normal_json_aliases_proof"]["rc"]==0 and not cases["normal_json_aliases_proof"]["proof_unchanged"]
+    assert cases["io_failure_csv_aliases_proof"]["rc"]==2 and not cases["io_failure_csv_aliases_proof"]["proof_exists"]
+'''
+exec(compile(s,'fx_cli','exec'))

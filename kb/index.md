@@ -1,13 +1,19 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-13 · managed-files: 760
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-14 · managed-files: 766
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 551건)
-- 2026-12-13 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 557건)
+- 2026-12-14 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
+- 2026-12-14 · `kb/reviews/claude_FW_reconcile_li2s_cathode_doping_r7_2026_12_14.md` — FW 처분표 — Li₂S 양극 도핑 FT 7차 재확인 (Codex FW · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
+- 2026-12-14 · `kb/reviews/claude_FX_reconcile_dem03_gb_stage2_tools_r7_2026_12_14.md` — FX 처분표 — DEM 요청문 03 2단계 Σ1 이완 FU 7차 재확인 (Codex FX · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
+- 2026-12-14 · `kb/reviews/claude_FY_reconcile_dem03_gb_theta_v1_r7_2026_12_14.md` — FY 처분표 — DEM 요청문 03 θ V1 단독 FV 7차 재확인 (Codex FY · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
+- 2026-12-14 · `kb/reviews/codex_FW_reply_li2s_cathode_doping_r7_2026_12_13.md` — Codex FW 회신 — Li₂S 양극 도핑 FT 7차 재확인 (b20cbf1c7 · 8d29cfe45) — 30칸 초안 GO · 공식 봉인/0단계 NO-GO (P0 4 · P1 1 · P2 1) · 수령 2026-12-14 (30칸 초안 GO · 공식 봉인/0단계 N…
+- 2026-12-14 · `kb/reviews/codex_FX_reply_dem03_gb_stage2_tools_r7_2026_12_13.md` — Codex FX 회신 — DEM 요청문 03 2단계 Σ1 이완 FU 7차 재확인 (b20cbf1c7 · 8d29cfe45) — 010 공식 인계 NO-GO / 111·110 순차 제출 NO-GO (P0 2 · P1 2 · Q2 통과) · 수령 2026-12-14 (010 공식 인계 NO-GO · 111/1…
+- 2026-12-14 · `kb/reviews/codex_FY_reply_dem03_gb_theta_v1_r7_2026_12_13.md` — Codex FY 회신 — DEM 요청문 03 θ V1 단독 FV 7차 재확인 (b20cbf1c7 · 8d29cfe45) — V1 단독 NO-GO (러너 보존 Q2 통과 · 재승인 필수조건 P0 2건만) · 수령 2026-12-14 (V1 단독 NO-GO · 러너 보존 Q2 …
 - 2026-12-13 · `kb/reviews/claude_FH_reconcile_li2s_cathode_doping_r2_2026_12_11.md` — FH 처분표 — Li₂S 양극 도핑 FE 2차 재확인 (Codex FH NO-GO · 07ba98dae) 대조 및 최소 수정 계획 · R2 수정 완료 · 교차 검증 통과 2026-12-13 (⚑ agy …
 - 2026-12-13 · `kb/reviews/claude_FI_reconcile_dem03_gb_stage2_tools_r2_2026_12_11.md` — FI 처분표 — DEM 요청문 03 2단계 Σ1 이완 FF 2차 재확인 (Codex FI NO-GO · 07ba98dae) 대조 및 최소 수정 계획 · R2 수정 완료 · FI+FJ 합동 교차 검증 통과 2026-12-1…
 - 2026-12-13 · `kb/reviews/claude_FJ_reconcile_dem03_gb_theta_amend2_tools_r2_2026_12_11.md` — FJ 처분표 — DEM 요청문 03 θ 개정 2·3 FG 2차 재확인 (Codex FJ NO-GO · 07ba98dae) 대조 및 최소 수정 계획 · R2 수정 완료 · FI+FJ 합동 교차 검증 통과 2026-12-1…
@@ -21,12 +27,6 @@
 - 2026-12-13 · `kb/reviews/claude_FR_reconcile_dem03_gb_stage2_tools_r5_2026_12_13.md` — FR 처분표 — DEM 요청문 03 2단계 Σ1 이완 FO 5차 재확인 (Codex FR · 20ebe864c / 02ab9fd49) 대조 및 처분 계획 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…
 - 2026-12-13 · `kb/reviews/claude_FS_reconcile_dem03_gb_theta_v1_r5_2026_12_13.md` — FS 처분표 — DEM 요청문 03 θ V1 단독 FP 5차 재확인 (Codex FS · 20ebe864c / 02ab9fd49) 대조 및 처분 계획 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…
 - 2026-12-13 · `kb/reviews/claude_FT_reconcile_li2s_cathode_doping_r6_2026_12_13.md` — FT 처분표 — Li₂S 양극 도핑 FQ 6차 재확인 (Codex FT · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…
-- 2026-12-13 · `kb/reviews/claude_FU_reconcile_dem03_gb_stage2_tools_r6_2026_12_13.md` — FU 처분표 — DEM 요청문 03 2단계 Σ1 이완 FR 6차 재확인 (Codex FU · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…
-- 2026-12-13 · `kb/reviews/claude_FV_reconcile_dem03_gb_theta_v1_r6_2026_12_13.md` — FV 처분표 — DEM 요청문 03 θ V1 단독 FS 6차 재확인 (Codex FV · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…
-- 2026-12-13 · `kb/reviews/codex_FK_prompt_li2s_cathode_doping_r3_2026_12_13.md` — FK 프롬프트 — Li₂S 양극 도핑 0단계 도구 · 카드 (Codex FH NO-GO 수정 v3) 좁은 재확인 — 봉인·0단계 진입 GO 여부 (계산 0건) · 회신 수령 2026-12-13 (NO-GO · 30칸 작성 GO · …
-- 2026-12-13 · `kb/reviews/codex_FK_reply_li2s_cathode_doping_r3_2026_12_13.md` — Codex FK 회신 — Li₂S 양극 도핑 FH 좁은 재확인 (290ed5d8e · b5416097e) — NO-GO (30칸 작성 GO · 봉인/0단계 보류 · P0 4 · P1 7 · P2 1) · 수령 2026-12-13 (NO-GO · 30칸 작성 GO · 봉인/…
-- 2026-12-13 · `kb/reviews/codex_FL_prompt_dem03_gb_stage2_tools_r3_2026_12_13.md` — FL 프롬프트 — DEM 요청문 03 2단계 Σ1 쌍정 이완 도구 · 실행기 · 감시기 · 제출 블록 (Codex FI NO-GO 수정 v3) 좁은 재확인 — 010 공식 판독 및 111·110 제출 GO 여부 · 회신 수령 2026-12-13 (010 공식 판독 NO-GO · 11…
-- 2026-12-13 · `kb/reviews/codex_FL_reply_dem03_gb_stage2_tools_r3_2026_12_13.md` — Codex FL 회신 — DEM 요청문 03 2단계 Σ1 이완 FI 좁은 재확인 (290ed5d8e · b5416097e) — 010 공식 판독 NO-GO / 111·110 조건부 GO (Q2 통과 · P0 3 · P1 5 · P2 2) · 수령 2026-12-13 (010 공식 판독 NO-GO · 111/1…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -215,9 +215,9 @@
 - `kb/results/vgcf_hbn_figure_plan.md` — VGCF/h-BN 원고 — 층수 연구를 어디에 둘 것인가 (2026-07-31 결정)
 - `kb/results/vgcf_hbn_gallery_mechanism_2026_07_30.md` — h-BN@VGCF — 209 meV 층수효과의 정체: confinement 확정 (2026-07-30)
 
-## reviews/ (388)
+## reviews/ (394)
 - `kb/reviews/ECERD2600097_review_notes.md` — 📝 리뷰 노트 — ECER-D-26-00097 (Fan 외, *Stability Issues in Sulfide-Based ASSB*)
-- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-13 · 자동생성)
+- `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)  (2026-12-14 · 자동생성)
 - `kb/reviews/_superseded_BN_replan_2026_09_12.md` — 회신 BN 요청 — cascade 재실행 계획의 **선(先)심사**: go / no-go
 - `kb/reviews/agy_EU_prompt_wad_agc_li_interfaces_card_2026_12_01.md` — EU 프롬프트 — W_ad Ag–C 층 계면 카드 §1–3 (Li 안 찬 · 찬 · 반응 전 · 반응 뒤 · γLi 짝) 반박 — 보낸 곳 = agy 만 (Codex 보류)  (2026-12-01 · 발송 2026-12-01 (사용자 · agy 만) · 회신 대기 — …)
 - `kb/reviews/agy_EU_reply_wad_agc_li_interfaces_card_2026_12_01.md` — EU 회신 (agy · ⚑보조) — W_ad Ag–C 층 계면 카드 §1–3 · NO-GO (P0 2 · P1 다수)  (2026-12-01 · 수령 2026-12-01 — NO-GO · 처분표 kb/reviews…)
@@ -270,6 +270,9 @@
 - `kb/reviews/claude_FT_reconcile_li2s_cathode_doping_r6_2026_12_13.md` — FT 처분표 — Li₂S 양극 도핑 FQ 6차 재확인 (Codex FT · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획  (2026-12-13 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…)
 - `kb/reviews/claude_FU_reconcile_dem03_gb_stage2_tools_r6_2026_12_13.md` — FU 처분표 — DEM 요청문 03 2단계 Σ1 이완 FR 6차 재확인 (Codex FU · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획  (2026-12-13 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…)
 - `kb/reviews/claude_FV_reconcile_dem03_gb_theta_v1_r6_2026_12_13.md` — FV 처분표 — DEM 요청문 03 θ V1 단독 FS 6차 재확인 (Codex FV · 7b6e3f5f8 / cb9ee792e) 대조 및 처분 계획  (2026-12-13 · agy 정리 2026-12-13 (⚑ 일요일 Claude 재검 · R…)
+- `kb/reviews/claude_FW_reconcile_li2s_cathode_doping_r7_2026_12_14.md` — FW 처분표 — Li₂S 양극 도핑 FT 7차 재확인 (Codex FW · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획  (2026-12-14 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…)
+- `kb/reviews/claude_FX_reconcile_dem03_gb_stage2_tools_r7_2026_12_14.md` — FX 처분표 — DEM 요청문 03 2단계 Σ1 이완 FU 7차 재확인 (Codex FX · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획  (2026-12-14 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…)
+- `kb/reviews/claude_FY_reconcile_dem03_gb_theta_v1_r7_2026_12_14.md` — FY 처분표 — DEM 요청문 03 θ V1 단독 FV 7차 재확인 (Codex FY · b20cbf1c7 / 8d29cfe45) 대조 및 처분 계획  (2026-12-14 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…)
 - `kb/reviews/codex_AA_prompt_stageA_v5_regate_2026_08_29.md` — Codex 재검토 요청 AA — 회신 Z 의 P0 8건 처리 후 Stage A v5 재게이트  (2026-08-29 · 발송 완료 — 회신 AA 접수, 후속은 codex_AB_prompt_…)
 - `kb/reviews/codex_AB_prompt_stageA_v9_regate_2026_08_29.md` — Codex 재검토 요청 AB — 회신 AA 의 P0 5건 + Q2 처리, 그리고 자체검토에서 나온 넷  (2026-08-29 · 회신 수령 (원문 파일 없음 — 근거: AD (Stage A v10)))
 - `kb/reviews/codex_AC_prompt_manuscript_v8_crosscheck_2026_08_30.md` — 회신 AC 요청 — 원고 v6 · SI v6 대조 (Methods/Table v8)  (2026-08-30 · 발송전)
@@ -500,9 +503,12 @@
 - `kb/reviews/codex_FU_reply_dem03_gb_stage2_tools_r6_2026_12_13.md` — Codex FU 회신 — DEM 요청문 03 2단계 Σ1 이완 FR 6차 재확인 (7b6e3f5f8 · cb9ee792e) — 111→110 순차 제출 조건부 GO(코드 수정 0건) / 010 공식 인계 NO-GO (P0 1 · P1 3)  (2026-12-13 · 수령 2026-12-13 (111/110 순차 제출 조건부 GO · …)
 - `kb/reviews/codex_FV_prompt_dem03_gb_theta_v1_r6_2026_12_13.md` — FV 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex FS 수정 v6) 좁은 재확인 — V1 단독 GO 여부 (sweep·V3b·감시기 분리)  (2026-12-13 · 회신 수령 2026-12-13 (V1 단독 NO-GO · 러너 완전 …)
 - `kb/reviews/codex_FV_reply_dem03_gb_theta_v1_r6_2026_12_13.md` — Codex FV 회신 — DEM 요청문 03 θ V1 단독 FS 6차 재확인 (7b6e3f5f8 · cb9ee792e) — V1 단독 NO-GO (러너 완전 통과 · Python 2파일 P0 1 + P1 2)  (2026-12-13 · 수령 2026-12-13 (V1 단독 NO-GO · 러너 완전 통과 …)
-- `kb/reviews/codex_FW_prompt_li2s_cathode_doping_r7_2026_12_13.md` — FW 프롬프트 — Li₂S 양극 도핑 봉인·0단계 진입 도구 (Codex FT 수정 v7) 좁은 재확인 — 봉인·0단계 진입 GO 여부 (순위 전용 3건 분리 · 계산 0건)  (2026-12-13 · 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — 봉인·…)
-- `kb/reviews/codex_FX_prompt_dem03_gb_stage2_tools_r7_2026_12_13.md` — FX 프롬프트 — DEM 요청문 03 2단계 Σ1 쌍정 이완 도구 · 실행기 · 감시기 · 제출 블록 (Codex FU 수정 v7) 좁은 재확인 — 010 공식 판독 및 111·110 순차 제출 GO 여부  (2026-12-13 · 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — 코드 …)
-- `kb/reviews/codex_FY_prompt_dem03_gb_theta_v1_r7_2026_12_13.md` — FY 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex FV 수정 v7) 좁은 재확인 — Python 2파일 한정 V1 단독 GO 여부 (러너 무변경·기승인 · sweep/V3b 분리)  (2026-12-13 · 발송 준비 끝 2026-12-13 (Codex 병렬 재승인 — V1 …)
+- `kb/reviews/codex_FW_prompt_li2s_cathode_doping_r7_2026_12_13.md` — FW 프롬프트 — Li₂S 양극 도핑 봉인·0단계 진입 도구 (Codex FT 수정 v7) 좁은 재확인 — 봉인·0단계 진입 GO 여부 (순위 전용 3건 분리 · 계산 0건)  (2026-12-13 · 회신 수령 2026-12-14 (30칸 초안 GO · 봉인/0단계 N…)
+- `kb/reviews/codex_FW_reply_li2s_cathode_doping_r7_2026_12_13.md` — Codex FW 회신 — Li₂S 양극 도핑 FT 7차 재확인 (b20cbf1c7 · 8d29cfe45) — 30칸 초안 GO · 공식 봉인/0단계 NO-GO (P0 4 · P1 1 · P2 1)  (2026-12-14 · 수령 2026-12-14 (30칸 초안 GO · 공식 봉인/0단계 N…)
+- `kb/reviews/codex_FX_prompt_dem03_gb_stage2_tools_r7_2026_12_13.md` — FX 프롬프트 — DEM 요청문 03 2단계 Σ1 쌍정 이완 도구 · 실행기 · 감시기 · 제출 블록 (Codex FU 수정 v7) 좁은 재확인 — 010 공식 판독 및 111·110 순차 제출 GO 여부  (2026-12-13 · 회신 수령 2026-12-14 (010 공식 인계 NO-GO · 11…)
+- `kb/reviews/codex_FX_reply_dem03_gb_stage2_tools_r7_2026_12_13.md` — Codex FX 회신 — DEM 요청문 03 2단계 Σ1 이완 FU 7차 재확인 (b20cbf1c7 · 8d29cfe45) — 010 공식 인계 NO-GO / 111·110 순차 제출 NO-GO (P0 2 · P1 2 · Q2 통과)  (2026-12-14 · 수령 2026-12-14 (010 공식 인계 NO-GO · 111/1…)
+- `kb/reviews/codex_FY_prompt_dem03_gb_theta_v1_r7_2026_12_13.md` — FY 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex FV 수정 v7) 좁은 재확인 — Python 2파일 한정 V1 단독 GO 여부 (러너 무변경·기승인 · sweep/V3b 분리)  (2026-12-13 · 회신 수령 2026-12-14 (V1 단독 NO-GO · 러너 Q2 …)
+- `kb/reviews/codex_FY_reply_dem03_gb_theta_v1_r7_2026_12_13.md` — Codex FY 회신 — DEM 요청문 03 θ V1 단독 FV 7차 재확인 (b20cbf1c7 · 8d29cfe45) — V1 단독 NO-GO (러너 보존 Q2 통과 · 재승인 필수조건 P0 2건만)  (2026-12-14 · 수령 2026-12-14 (V1 단독 NO-GO · 러너 보존 Q2 …)
 - `kb/reviews/codex_F_beta_null_model_2026_08_27.md` — 교차리뷰 F — β 귀무모형이 뒤집혔다 (08-11 Q1 재개 + 신규 3건)  (2026-08-27 · 회신수령-반영완료 (→ codex_G_reply_to_F_2026_0…)
 - `kb/reviews/codex_G_reply_to_F_2026_08_27.md` — 교차리뷰 G — 회신 F 수용 보고 + 후속 질문 (R3 설계·D_inc 오차·N_eff)  (2026-08-27 · 회신수령-반영완료 (→ codex_H_reply_to_G_2026_0…)
 - `kb/reviews/codex_H_reply_to_G_2026_08_27.md` — 교차리뷰 H — 회신 G 반영 보고 + 새 질문 5건 (200 ps 표준이 block 바닥 아래다)  (2026-08-27 · 회신수령-반영중 (회신 H 판정 §5 참조))

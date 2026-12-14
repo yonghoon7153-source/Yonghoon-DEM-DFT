@@ -1,0 +1,116 @@
+"""FT integrated positive controls use admissible first-to-second-neighbour jumps.
+Uses only fixture builders from this packet and the unmodified pinned production API and readout CLI.
+"""
+from pathlib import Path
+import sys,io,contextlib,copy,json,tempfile
+from unittest.mock import patch
+import numpy as np
+root,out=[Path(p).resolve() for p in sys.argv[1:]]
+here=Path(__file__).resolve().parent
+def prefix(p,until):
+    ns={}
+    body=(here/p).read_text(encoding='utf8')
+    assert until in body
+    with contextlib.redirect_stdout(io.StringIO()):exec(compile(body.split(until)[0],p,'exec'),ns)
+    return ns
+n=prefix('ft_g0.py',"for k,new,label in ")
+m=n['sealed'];s=n['s'];v=n['v'];f=n['rec']
+e=prefix('ft_g1.py',"host=gap(")
+assert m['seal']==e['m']['seal']
+for meth in ('dft','uma'):
+    rows=[x for x in v['rel_energy_groups']['Zr'] if x['state']=='4b']
+    inc=.04-rows[0][meth]['value']
+    for x in rows:x[meth]['value']+=inc
+    v['zr_8c_minus_4b'][meth]['value']=-.04
+for x in v['forces']:x['a_conv_A']=m['host']['dft']['a_conv_A']
+g=s.gate_g0(v,n['dec'])
+assert g['pass'] and abs(g['criteria']['3']['dft_delta_eV_per_cell'])<.1
+report={'synthetic_only':True,'both_materials_have_valid_directed_hops':True,'cases':{}}
+for k in ('Zr','CuI'):
+    info=n['inspect_pair'](v,k)
+    assert info['orbit_in_escape_list'] and info['one_nn'] and info['site_clean']
+def prod(r,cellscale=1.,cbm='1.5000',vv=v,shuffle=False):
+    sym={'undoped':'host','E4_Zr8c':'z8','E4_Zr4b':'z4','E4_CuI':'cu'}[r]
+    texts=e['pw_pair'](r,sym,vv=vv,scale=cellscale,cbm=cbm,reorder=shuffle)
+    site=r[-2:] if r.startswith('E4_Zr') else None
+    parent=f(vv,('CuI' if r=='E4_CuI' else 'Zr'+site)+'_cstar')['geometry_hash'] if r!='undoped' else None
+    z=s.e4_gap_record(*texts,m,site=site,g0_parent=parent)
+    assert z['status']=='ok',z
+    return z
+host=prod('undoped');cu=prod('E4_CuI');z8=prod('E4_Zr8c')
+def judge(tag,rec,host=host,vv=v,extra=None,cu=cu,z8=z8):
+    q=dict(dgap_cui=s.dgap_record(cu,host),dgap_zr_8c=s.dgap_record(z8,host),dgap_zr_4b=s.dgap_record(rec,host))
+    with tempfile.TemporaryDirectory() as td:
+        p,b,c=[Path(td)/x for x in ('m','in','out')]
+        s._dump(m,p);s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=vv,g1=q),b)
+        argv=['li2s_screen.py','readout','--manifest',str(p),'--results',str(b),'--out',str(c)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):rc=s.main()
+        assert rc==0
+        d=s._load(c)
+    r=report['cases'][tag]=dict(g0=d['G0']['pass'],g1=d['G1']['state'],match=d['G0'].get('e4_structures',{}).get('Zr4b')==rec['structure_fingerprint'],**(extra or {}))
+    print(tag,r)
+    return r
+regular=prod('E4_Zr4b',cbm='1.7000')
+assert judge('nominal_opposite',regular)['g1']=='user_decision'
+assert judge('nominal_opposite_Li_row_swap',prod('E4_Zr4b',cbm='1.7000',shuffle=True))['g1']=='user_decision'
+for scale in (1.,1.05):
+    rec=prod('E4_Zr4b',scale)
+    judge('z4_narrow_'+str(scale),rec,extra={'z4_cell_scale':scale})
+    judge('host_wider_'+str(scale),regular,prod('undoped',scale,cbm='1.7000'),extra={'host_cell_scale':scale})
+judge('z4_opposite_larger',prod('E4_Zr4b',1.05,cbm='1.7000'),extra={'z4_cell_scale':1.05})
+for tag,cb0,cb1 in [('threshold_A','1.6000','1.7000'),('threshold_B','1.5000','1.6000'),('above','1.6000','1.7001')]:
+    host1=prod('undoped',cbm=cb0)
+    args=dict(rec=prod('E4_Zr4b',cbm=cb1),cu=prod('E4_CuI',cbm=cb1),z8=prod('E4_Zr8c',cbm=cb1))
+    judge(tag,host=host1,**args)
+    if tag=='above':
+        tagged=s.with_flags(host1,'metallic')
+        assert tagged['e4_provenance_sha256']==host1['e4_provenance_sha256']
+        assert tagged['e4_status']=='ok' and not tagged['e4_flags']
+        judge('above_with_stale_flag',host=tagged,**args)
+# Same geometry in two precisions. One site near a bin boundary, tiny shift within the same occupation.
+rr=f(v,'E4_Zr4b')
+nom=rr['positions_dft'];L=e['L'];A=e['env']['A']
+col=rr['symbols'].index('Li');ref=rr['symbols'].index('Zr')
+axis=(nom[col]-nom[ref])@np.linalg.inv(A*L)
+for i in range(-25,26):
+    test=copy.deepcopy(v);ff=f(test,'E4_Zr4b')
+    shift=round(axis[0],4)+.00025+i*1e-8-axis[0]
+    for key in ('positions','positions_dft','positions_uma'):ff[key][col]+=shift*L*A[0]
+    p=ff['positions_dft']
+    fp=s._physical_structure_fingerprint(L*A,ff['symbols'],p)
+    rounded=s._physical_structure_fingerprint(A.round(7),ff['symbols'],(p/L).round(7))
+    if fp!=rounded:
+        got=judge('same_structure_rounded_tau',prod('E4_Zr4b',cbm='1.7000',vv=test),vv=test,
+               extra={'same_physical_scale':True,'max_tau_rounding_A':float(np.max(abs((p/L).round(7)*L-p)))})
+        if got['g0'] and not got['match']:break
+# The same G0 input shifts every Zr DFT energy by one common decimal offset.
+# The model sign opposes DFT, so the equality case MUST be tested.
+from decimal import Decimal
+report['sign_test']={}
+for case,x8,x4 in [('case_A','-1.7000','-1.6000'),('case_B','-1.6000','-1.5000')]:
+    vv=copy.deepcopy(v)
+    for state,c in (('8c',x8),('4b',x4)):
+        rows=[r for r in vv['rel_energy_groups']['Zr'] if r['state']==state]
+        for row,off in zip(rows,('0.0000','0.0700','0.1500' if state=='8c' else '0.2100')):
+            row['dft']['value']=float(Decimal(c)+Decimal(off))
+        if state=='4b':
+            for row,off in zip(rows,('-0.0100','0.0900','0.2900')):
+                row['uma']['value']=float(off)
+    vv.pop('E2')
+    vv.pop('zr_8c_minus_4b')
+    assert Decimal(x8)-Decimal(x4)==Decimal('-.1')
+    with tempfile.TemporaryDirectory() as tmp:
+        p,b,c=[Path(tmp)/x for x in ('manifest','data','report')]
+        s._dump(m,p);s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=vv),b)
+        with patch.object(sys,'argv',['li2s_screen.py','readout','--manifest',str(p),'--results',str(b),'--out',str(c)]),contextlib.redirect_stdout(io.StringIO()):
+            rc=s.main()
+        assert rc==0
+        zr=s._load(c)['G0']
+    crit=zr['criteria']
+    report['sign_test'][case]=dict(tested=crit['3']['tested'],g0_pass=zr['pass'],
+                      others_ok=all(x['passed'] for k,x in crit.items() if k!='3'),delta=crit['3']['dft_delta_eV_per_cell'])
+# Same relative path is not a duplicate. Same absolute path still blocks.
+for tag,ld1,ld2 in [('rel_same','scratch/z.save','scratch/z.save'),('abs_diff','/fixture/a/z.save','/fixture/b/z.save'),('abs_same','/fixture/a/z.save','/fixture/a/z.save')]:
+    judge(tag,dict(regular,lineage_dir=ld1),z8=dict(z8,lineage_dir=ld2))
+print(report['sign_test'])
+out.write_text(json.dumps(report,indent=2)+'\n')

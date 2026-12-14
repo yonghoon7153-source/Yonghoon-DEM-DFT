@@ -1,0 +1,38 @@
+"""Extra endpoint controls. CPU only. No source changes, only vary the mock provider."""
+from pathlib import Path
+import io,contextlib
+# Build the synthetic model definitions only, leave the pinned reader/producer unchanged.
+p=Path(__file__).with_name('fy_live.py')
+body=p.read_text('utf8').split("src += '''",1)[0]
+ns={'__file__':str(p)}
+exec(compile(body,'fy-eval-setup','exec'),ns)
+upd=ns['update']
+upd("            if name.startswith('unavailable'):",
+    """            if name.startswith('intermittent') and seen:
+                raise RuntimeError('active state not available after evaluation')
+            if name.startswith('unavailable'):""")
+upd("            if name.startswith(('unavailable','cached')):",
+    """            if name=='intermittent_no_backup':
+                return unit
+            if name.startswith('intermittent'):
+                unit.state_dict = lambda: {k:v.copy() for k,v in sd.items()}
+            if name.startswith(('unavailable','cached')):""")
+upd("            if name.startswith('dual'):",
+    """            if name.startswith('full_pair'):
+                return {'state_dict': first, 'ema_state_dict': {k:v.copy() for k,v in first.items()}}
+            if name.startswith('dual'):""")
+code=ns['src']+'''
+    for name,kind,fault in [
+       ('intermittent_control','params','none'),
+       ('intermittent_no_backup','params','late'),
+       ('intermittent_saved_callable','params','late'),
+       ('full_pair_control','buffer','none'),
+       ('full_pair_stale','buffer','mismatch')]:
+        probe(name,kind,fault,root,csv,dft)
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+assert all(row['reads']==[sha(payload)] for row in rows.values())
+assert rows['intermittent_no_backup']['rc']==2 and rows['intermittent_no_backup']['calls']==15
+assert not rows['intermittent_control']['passed']
+assert rows['full_pair_control']['sealed'] and rows['full_pair_stale']['rc']==2
+'''
+exec(compile(code,'fy-eval-endpoints','exec'),{'__file__':str(p)})

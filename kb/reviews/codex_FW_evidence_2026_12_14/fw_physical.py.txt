@@ -1,0 +1,58 @@
+"""FW: synthetic geometry/parent controls and paired wrong-cell readout, offline only.
+Invocation: python -B fw_physical.py SOURCE OUT_JSON. Needs the adjacent FT helpers.
+"""
+from pathlib import Path
+import hashlib
+p=Path(__file__).resolve().with_name('ft_bridge.py')
+exec(compile(p.read_text(encoding='utf8').split("regular=prod(")[0],p.name,'exec'))
+from fw_basis import within_search
+report.update(within_search(v,s,f,m))
+a=m['host']['dft']['a_conv_A']
+baseline_V=27*m['host']['dft']['V_prim_A3']
+report.update(sealed_dft_3x3x3_volume_A3=baseline_V)
+regular=prod('E4_Zr4b',cbm='1.7000')
+assert judge('baseline_opposite',regular)['g1']=='user_decision'
+assert judge('same_species_reorder',prod('E4_Zr4b',cbm='1.7000',shuffle=True))['g1']=='user_decision'
+vv=copy.deepcopy(v)
+f(vv,'E4_Zr4b')['positions_dft']=np.asarray(f(v,'E4_Zr4b')['positions_dft'])+np.array([.032,-.1,.016])
+judge('translation_only',prod('E4_Zr4b',vv=vv,cbm='1.7000'))
+for tag,par in [('real',f(v,'CuI_cstar')['geometry_hash']),('other',f(v,'Zr4b_cstar')['geometry_hash']),('absent',None)]:
+    cc=s.e4_gap_record(*e['pw_pair']('E4_CuI','cu',vv=v),m,g0_parent=par)
+    judge('cu_parent_'+tag,regular,cu=cc)
+def paired(role,scale):
+    # Keep the original seal, all fractional positions, force role and initial
+    # parents. Only one role uses the wrong lattice in BOTH force and QE files.
+    vv=copy.deepcopy(v)
+    r=f(vv,role)
+    r['a_conv_A']=a*scale
+    r['cell_A']=(np.asarray(e['env']['A'])*e['L']*scale).tolist()
+    for key in ('positions_dft','positions_uma','positions'):
+        if key in r:r[key]=np.asarray(f(v,role)[key])*scale
+    h=hashlib.sha256(np.asarray(r['positions_dft']).tobytes()).hexdigest()
+    for key in ('geometry_hash','geometry_hash_dft','geometry_hash_uma'):
+        if key in r:r[key]=h
+    return vv
+def case(role,scale):
+    vv=paired(role,scale)
+    met={'changed_role':role,'volume_ratio_to_seal':round(abs(np.linalg.det(f(vv,role)['cell_A']))/baseline_V,6)}
+    assert abs(met['volume_ratio_to_seal']-scale**3)<1e-6
+    # prod rescales the axes, keeping fractional coordinates unchanged.
+    for nm,vr in [('only_qe',v),('qe_and_force',vv)]:
+        tag=f'{role}_{scale}_{nm}'
+        if role=='E4_Zr4b':
+            judge(tag,prod(role,scale),vv=vr,extra=met)
+            judge(tag+'_opposite',prod(role,scale,cbm='1.7000'),vv=vr,extra=met)
+        else:judge(tag,regular,host=prod(role,scale),vv=vr,extra=met)
+for role in ('E4_Zr4b','undoped'):case(role,1.05)
+# E4 reference is a fixed DFT cell. G0 "undoped" is a forward role, i.e.
+# the UMA host geometry. The two relaxed hosts in this fixture differ.
+assert f(v,'undoped')['set']=='forward'
+uscale=m['host']['uma']['a_conv_A']/a
+assert abs(uscale-1)>1e-4
+vv=paired('undoped',uscale)
+met={'undoped_g0_direction':f(vv,'undoped')['set'],
+     'uma_vs_dft_length_ratio':float(uscale)}
+judge('g0_undoped_uma_host_e4_undoped_dft_host',regular,vv=vv,extra=met)
+judge('g0_undoped_uma_host_e4_undoped_uma_host',regular,host=prod('undoped',uscale),vv=vv,extra=met)
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+

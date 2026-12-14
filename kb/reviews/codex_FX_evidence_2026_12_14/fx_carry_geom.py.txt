@@ -1,0 +1,71 @@
+"""Usage: python -B fx_carry_geom.py SOURCE OUTPUT_JSON.
+
+Extends the offline FR fixture. Only synthetic retry inputs/results are written.
+Test a changed child input before the synthetic retry, with and without resealing.
+No parent metadata, generated retries, or outputs in the source are changed.
+"""
+from pathlib import Path
+setup = Path(__file__).with_name('fr_carry.py').read_text('utf-8').split('    # In all invalid manifest cases',1)[0]
+probes = r'''
+    assert cases['approved_010_legacy']['yes_rows']==1
+    for tag in (gb,op):
+        for fault in ('clean','coordinate_mismatch_unsealed','coordinate_mismatch_resealed'):
+            case=tag+'_'+fault
+            os.environ["GB_RELAX_LEDGER"]=str(root/(case+'-ledger.json'))
+            rr1,ss1,d1=[root/(case+x) for x in ('retry','stress','parent')]
+            for f in [gb+".in",op+".in","manifest.json","SHA256SUMS","PSEUDO_SHA256","R0.txt"]:
+                copyfile(src/f,d1/f)
+            put(d1/'done.txt','RC=4 WALL_S=10\n')
+            stop=d1/'STOPPED.txt'
+            put(stop,f'STOP {tag} rc=4\n')
+            put(d1/g.R0_GATE_FILE,gate)
+            put(d1/'chain.log',(chain[gb] if tag==op else '')+f'[t] 시작 {tag} (gpumem 줄 1)\n[t] 멈춤 {tag} rc=4\n')
+            if tag==op:
+                qe(d1,gb,eg,fg)
+                g._stamp_test_receipt(str(d1),gb)
+            # Same positions on the failed parent's last ionic step.
+            e=eg if tag==gb else eo
+            qe(d1,tag,e,e,failed=True)
+            g._stamp_test_postcheck(str(d1),tag,rc=4)
+            try:g.prepare_rerun(str(d1),tag,str(rr1))
+            except ValueError as exc:
+                cases[case]={'issued':False,'stop_rejection':'STOPPED' in str(exc),'postcheck_rejection':'사후' in str(exc)}
+                continue
+            newinp=rr1/(tag+'_r1.in')
+            child_text=newinp.read_text('utf-8')
+            rows=g._input_rows(child_text)
+            original=g.verified_carry((d1/(tag+'.out')).read_text('utf-8'),(d1/(tag+'.in')).read_text('utf-8'))[0]
+            assert g._coords_equiv(g._input_cell(child_text),rows,original,g.CARRY_CELL_TOL_A)
+            if fault!='clean':
+                rows[0][1][0]+=.2
+                put(newinp,g._replace_positions(child_text,rows))
+                if fault=='coordinate_mismatch_resealed':reseal(rr1)
+            nowrows=g._input_rows(newinp.read_text('utf-8'))
+            eq=g._coords_equiv(g._input_cell(child_text),nowrows,original,g.CARRY_CELL_TOL_A)
+            assert eq==(fault=='clean')
+            for t,initial,last in [(gb,eg,fg),(op,eo,fo)]:
+                if t==gb and tag==op:continue
+                named=t+'_r1' if t==tag else t
+                qe(rr1,named,initial,last)
+                stamp(rr1,named)
+            try:g.prepare_stress(str(rr1),str(ss1))
+            except ValueError:
+                cases[case]={'stress_prep':False,'matches_parent':eq}
+                continue
+            qe(ss1,stress,fg,fg)
+            stamp(ss1,stress)
+            cli(case,rr1,ss1,None)
+            r=cases[case]
+            r.pop('carried_gb',None)
+            r['issued']=True
+            r['matches_parent']=eq
+            r['ledger_written']=(d1/g.RERUN_LEDGER_FILE).exists()
+            if j.is_file():
+                gates=readj(j)['gates']
+                r['first_scf_from_pass']=gates.get('first_scf_from_'+tag+'_r1',{}).get('pass')
+            if fault=='clean':assert r['yes_rows']==1
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+"\n").encode())
+    print({k:(x.get("issued"),x.get("yes_rows")) for k,x in cases.items()})
+'''
+exec(compile(setup+probes, 'fx_carry_offline', 'exec'))
+

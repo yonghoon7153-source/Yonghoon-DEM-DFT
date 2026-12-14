@@ -1,0 +1,61 @@
+"""Usage: python -B fy_live.py SOURCE OUT_JSON. Offline synthetic CPU stub only.
+
+Retain fv_live's entire producer and consumer. A conventional checkpoint with
+a parameter-only EMA and a full state_dict is the *same byte payload* within
+each pair. A live buffer from the full state is read on every evaluation.
+Also test a calculator exposing an uninspectable live model plus a saved
+state_dict on its predictor. No production prediction or GPU access.
+"""
+from pathlib import Path
+
+base = Path(__file__).resolve().parent
+template = (base / "fv_live.py").read_text("utf8")
+src = template.split("    for name, kind, fault in (", 1)[0]
+def update(where, replacement):
+    global src
+    assert src.count(where) == 1
+    src = src.replace(where, replacement)
+
+update("            state = {primary: self.a, other: self.b}",
+       """            if name.startswith('unavailable'):
+                raise RuntimeError('state not materialized')
+            state = {primary: self.a, other: self.b}""")
+update("            if kind == 'buffer':", "            if kind == 'buffer' and not name.startswith('dual_bare'):")
+update("            return {'state_dict': {primary: a[:1], other: a[1:]}}",
+       """            first = {primary: a[:1], other: a[1:]}
+            if name.startswith('dual'):
+                return {'state_dict': first, 'ema_state_dict': {primary: a[:1].copy()}}
+            return {'state_dict': first}""")
+update("            return SimpleNamespace(checkpoint_path=str(path), model=Model(torch.load(path)['state_dict']))",
+       """            sd = torch.load(path)['state_dict']
+            unit = SimpleNamespace(checkpoint_path=str(path), model=Model(sd))
+            if name.startswith(('unavailable','cached')):
+                unit.state_dict = sd
+            return unit""")
+update("            for k in ('weight_param_count', 'weight_transform', 'checkpoint_weights_sha256',",
+       """            for k in ('extra_live_buffer_keys', 'checkpoint_weight_key_count', 'missing_checkpoint_key_count',
+                      'pre_eval_weights_verified', 'pre_seal_weights_verified',
+                      'weight_param_count', 'weight_transform', 'checkpoint_weights_sha256',""")
+src += '''
+    for name, kind, fault in (
+            ('buffer_control','buffer','none'),
+            ('buffer_mismatch','buffer','mismatch'),
+            ('dual_control','buffer','none'),
+            ('dual_stale','buffer','mismatch'),
+            ('dual_bare_control','buffer','none'),
+            ('dual_bare_stale','buffer','mismatch'),
+            ('dual_param_mismatch','params','mismatch'),
+            ('cached_live_invalid','params','mismatch'),
+            ('unavailable_control','params','none'),
+            ('unavailable_stale','params','mismatch'),
+            ('unavailable_late','params','late')):
+        probe(name, kind, fault, root, csv, dft)
+dest.write_text(json.dumps(rows, indent=2, sort_keys=True)+'\\n', encoding='utf8')
+for name, r in rows.items():
+    print(name, r['rc'],r['calls'],r['mismatch_seen'],r.get('passed'),r.get('weight_transform'),r.get('extra_live_buffer_keys'))
+    assert r['reads']==[sha(payload)]
+for n in ('dual_param_mismatch','cached_live_invalid','buffer_mismatch'):
+    assert rows[n]['rc']==2 and rows[n]['calls']==0 and not rows[n]['sealed']
+assert rows['buffer_control']['sealed'] and not rows['buffer_control']['passed']
+'''
+exec(compile(src, "offline-fy-live", "exec"), {"__file__":str(base/"fv_live.py")})

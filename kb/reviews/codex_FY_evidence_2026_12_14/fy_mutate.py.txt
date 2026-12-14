@@ -1,0 +1,40 @@
+"""Verify mutation syntax and exercise 8 new FV V1 edits in temporary copies."""
+import ast,concurrent.futures as cf,subprocess,os,tempfile,json,shutil,sys,re
+from pathlib import Path
+src,out=(Path(s).resolve() for s in sys.argv[1:])
+env=dict(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1',GB_SELFTEST_FAILFAST='1')
+assert not any(shutil.which(x,path=env['PATH']) for x in ['sbatch','squeue','pw.x','sacct'])
+q=[]; report={}
+for key,ix in [("gb_theta_uma",set(range(175,183)))]:
+    p=src/'tools/wad'/(key+'.py'); s=p.read_text()
+    a,b,c=s.partition('\nMUTANTS = (')
+    muts=ast.literal_eval(next(d for d in ast.parse(s).body if isinstance(d,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='MUTANTS' for x in d.targets)).value)
+    for title,old,new in muts:
+        assert a.count(old)==1,title
+        ast.parse(a.replace(old,new)+b+c)
+        if int(title.split()[0][1:]) in ix:q.append((p,title.split()[0]))
+    report[key]={'AST':len(muts),'picked':len(ix)}
+print(report,flush=True)
+assert len(q)==8
+def run(pair):
+    f,idx=pair
+    with tempfile.TemporaryDirectory() as temp:
+        p=Path(temp); (p/'tools').mkdir()
+        shutil.copytree(src/'tools/wad',p/'tools/wad',ignore=shutil.ignore_patterns('__pycache__'))
+        (p/'tools/lib').symlink_to(src/'tools/lib',target_is_directory=True)
+        (p/'db').symlink_to(src/'db',target_is_directory=True)
+        path=p/'tools/wad'/f.name
+        s=path.read_text(); a,b,c=s.partition('\nMUTANTS = (')
+        t=ast.literal_eval(next(d for d in ast.parse(s).body if isinstance(d,ast.Assign) and any(isinstance(x,ast.Name) and x.id=='MUTANTS' for x in d.targets)).value)
+        [(old,new)]=[(x,y) for n,x,y in t if n.split()[0]==idx]
+        path.write_text(a.replace(old,new)+b+c)
+        r=subprocess.run([sys.executable,'-I',path,'--selftest'],env=dict(env,HOME=temp),cwd=p,capture_output=True,text=True,timeout=650)
+        o=dict(tool=f.stem,idx=idx,rc=r.returncode,traceback='Traceback' in r.stderr,check_failure=('✗' in r.stdout or '✗' in r.stderr or 'FAIL' in r.stdout or '실패' in r.stdout))
+        if r.returncode==0 or not o['check_failure']:(out.parent/(f.stem+idx+'.internal')).write_text(r.stdout+r.stderr)
+        return o
+report['results']=[]
+with cf.ThreadPoolExecutor(4)as pool:
+    for obj in pool.map(run,q):
+        report['results'].append(obj)
+        out.write_text(json.dumps(report,indent=2)+'\n')
+print('nonzero',sum(x['rc']!=0 for x in report['results']))

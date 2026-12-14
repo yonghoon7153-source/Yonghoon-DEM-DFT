@@ -1,0 +1,94 @@
+"""FY V1-only P1 controls. Run: python -B fy_paths.py SOURCE RESULTS_JSON.
+Every pathname sampled for mutation belongs to this test's own transient directory.
+No production predictor or real job input is used as a write target.
+"""
+from pathlib import Path
+
+fv = Path(__file__).with_name('fv_paths.py').read_text(encoding='utf-8')
+marker = '    for name,p in originals.items():\n        for mode in'
+assert fv.count(marker) == 1
+code = fv.split(marker)[0] + r'''
+    args = ['--sealed',seal,'--sha256',seal_hash]
+    def judge_one(name, opts, output, target, ref=refs):
+        before=reset()
+        before_target=digest(target)
+        rc=judge(*opts,*ref,'--json',output)
+        cases[name]={'rc':rc,'target_intact':target.is_file() and digest(target)==before_target,
+                     'old_gate_intact':gate.is_file() and digest(gate)==before}
+    judge_one('duplicate_sealed_distinct_output',args+['--sealed',seal],gate,seal)
+    judge_one('duplicate_digest_distinct_output',args+['--sha256',seal_hash],gate,seal)
+    judge_one('duplicates_protected',args+['--sealed',top/'other'],seal,seal)
+    judge_one('abbreviated_protected',['--seal',seal,'--sha256',seal_hash],seal,seal)
+    judge_one('ordinary_parse_error',['--sealed',seal,'--sha256'],gate,seal)
+    judge_one('repeated_output',args+['--json',seal],gate,seal)
+    judge_one('eq_syntax',['--sealed='+str(seal),'--sha256='+seal_hash],seal,seal)
+    reset()
+    alias = top/'alias'
+    alias.symlink_to(seal)
+    alias2 = top/'alias2'
+    alias2.symlink_to(alias)
+    alias_side = Path(str(alias)+'.sha256')
+    alias_side.write_bytes(orig[side])
+    judge_one('chain_mid_alias_side',['--sealed',alias2,'--sha256',seal_hash],alias_side,alias_side)
+    judge_one('chain_real_side',['--sealed',alias2,'--sha256',seal_hash],side,side)
+    reset()
+    bad = top/'malformed'
+    bad.write_text('xx')
+    live_seal = top/'run'/'rel'
+    live_seal.symlink_to(seal)
+    middle = Path(str(live_seal)+'.sha256')
+    middle.write_bytes(orig[side])
+    (top/'run'/'inner').mkdir()
+    (top/'jump').symlink_to(top/'run'/'inner')
+    via_dotdot = top/'via_dotdot'
+    via_dotdot.symlink_to('jump/../rel')
+    assert via_dotdot.resolve()==seal.resolve()
+    judge_one('relative_dir_symlink_hop_mid_side',['--sealed',via_dotdot,'--sha256',seal_hash],middle,middle)
+    middle.write_bytes(bad.read_bytes())
+    judge_one('relative_dir_symlink_hop_bad_mid_side',['--sealed',via_dotdot,'--sha256',seal_hash],gate,middle)
+    middle.write_bytes(orig[side])
+    reset()
+    # Directory symlink combined with '..' can give distinct sidecars whose
+    # normpath is identical. The target-side hash is wrong in both calls.
+    outer=top/'outer'
+    (outer/'inner').mkdir(parents=True)
+    (seal.parent/'parent_link').symlink_to(outer/'inner')
+    (outer/seal.name).symlink_to(seal)
+    (outer/side.name).write_bytes(orig[side])
+    raw=seal.parent/'parent_link'/'..'/seal.name
+    assert raw.resolve()==seal.resolve() and not os.path.samefile(str(raw)+'.sha256',side)
+    assert os.path.abspath(str(raw)+'.sha256')==str(side)
+    side.write_bytes(bad.read_bytes())
+    for label,name in [('direct_conflicting_side',seal), ('alias_conflicting_real_side',raw)]:
+        if gate.exists():gate.unlink()
+        rc=judge('--sealed',name,'--sha256',seal_hash,'--json',gate,*refs)
+        cases[label]={'rc':rc,'fresh_pass':gate.is_file() and json.loads(gate.read_bytes())['V1_pass']}
+    reset()
+    side.unlink()
+    cases['missing_side_external_digest']={'rc':judge(*args,*refs,'--json',gate)}
+    reset()
+    # Distinguish a direct CLI call with stale progress placeholders from a new empty output.
+    for tmp in ('progress.txt.tmp','.progress.json.tmp'):
+        for kind in ('none','symlink','hardlink'):
+            reset()
+            p=originals['input']
+            out_dir=top/(kind+tmp)
+            out_dir.mkdir()
+            dest=out_dir/tmp
+            if kind=='symlink': dest.symlink_to(p)
+            if kind=='hardlink': os.link(p,dest)
+            with f['public_loader_stub'](actual, True) as trace:
+                torch=sys.modules['torch']
+                torch.load=lambda p: {'state_dict':{'layer.weight':np.frombuffer(Path(p).read_bytes(),dtype=np.uint8).copy()}}
+                sys.modules['fairchem.core.pretrained_mlip'].get_predict_unit=predict
+                rc=cli(t,'v1-run','--src',src,'--out',out_dir,'--device','cpu')
+            sealed=out_dir/t.SEALED_V1
+            cases[tmp+'_'+kind]={'rc':rc,'sealed':sealed.is_file(),'source_unchanged':p.read_bytes()==orig[p]}
+            if sealed.is_file():
+                cases[tmp+'_'+kind]['judge_original_source_rc']=judge('--sealed',sealed,'--sha256',digest(sealed),'--json',gate,*refs)
+                cases[tmp+'_'+kind]['judge_canonical_source_rc']=judge('--sealed',sealed,'--sha256',digest(sealed),'--json',gate,*refs[:4])
+            reset()
+report={'synthetic_only':True,'driver_sha256':digest(Path(t.__file__)),'cases':cases}
+out.write_text(json.dumps(report, indent=2)+'\n',encoding='utf-8')
+'''
+exec(compile(code, 'fy_paths.py', 'exec'))

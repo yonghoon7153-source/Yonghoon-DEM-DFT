@@ -1,0 +1,68 @@
+{
+  "reader_sha256": "66fc1e972e4d6e6c74db037f4a2d2b97f72a43109d7bd7623c37d94c8597b3f6",
+  "synthetic": true,
+  "cases": {
+    "side_empty": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "result_bad_encoding": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "dft_csv_missing": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "seal_missing": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "missing_sha_option": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "missing_sha_value": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "explicit_empty_sha": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "mismatched_area_control": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "area_string_nan": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "area_nan": {
+      "rc": 2,
+      "old_gate_intact": false,
+      "pass_present": false
+    },
+    "output_alias_bad_sha": {
+      "rc": 2,
+      "input_exists": true,
+      "input_intact": true,
+      "seal_became_gate": false
+    },
+    "output_alias_good_sha": {
+      "rc": 2,
+      "input_exists": true,
+      "input_intact": true,
+      "seal_became_gate": false
+    }
+  }
+}

@@ -1,0 +1,127 @@
+"""FT, G0(6) and G0(1) synthetic role tests. python ft_g0.py REPO OUTPUT_JSON"""
+from pathlib import Path
+from unittest.mock import patch
+from copy import deepcopy
+from contextlib import redirect_stdout
+import hashlib,io,json,sys,tempfile
+repo,dst=[Path(x).resolve() for x in sys.argv[1:]]
+sys.path.insert(0,str(repo/'tools/doping'))
+import li2s_screen as s
+O=s.O
+cell=O.Cell(3)
+a=(4*O.V_PRIM_DFT)**(1/3)
+sealed=s.seal_manifest(s._filled_fixture(json.loads((repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json').read_bytes())))
+dec=s.decisions_from_manifest(sealed)
+mode=s.need(dec,'D04')
+fam={'CuI':O.Family(cell,'8c',1,anion=True),'Zr':O.Family(cell,'8c',3)}
+X={'CuI':(13,), 'Zr':()}
+def rec(v,k):return next(row for row in v['forces'] if row['role']==k)
+def inspect_pair(v,k):
+    p,q=[s._inspect_g0_endpoint(v,'NEB_'+k+'_'+role,cell,'reverse') for role in ('initial','final')]
+    x,V=p['orb']['x'],p['orb']['v']
+    Vf=q['orb']['v']
+    hops=O.escape_hops(fam[k],x,V,cu_i_escape=mode)
+    left=sorted(set(V)-set(Vf));right=sorted(set(Vf)-set(V))
+    # A conservative rejection test includes all symmetry-equivalent valid final orbits.
+    nn=len(left)==len(right)==1 and right[0] in O._li_nbrs(cell,left[0])
+    return dict(start=list(V),end=list(Vf),n_escape=len(hops),one_nn=nn,
+                orbit_in_escape_list=q['orb']['orbit_id'] in {h['final_orbit'] for h in hops},
+                site_clean=not(p['site_check']['reconstructed'] or q['site_check']['reconstructed']),
+                same_dopants=p['dop_typed']==q['dop_typed'])
+facts={'synthetic_only':True,'D04':mode,'cases':{}}
+def run(label,v):
+    with tempfile.TemporaryDirectory() as tmp:
+        m,b,r=(Path(tmp)/n for n in ('manifest.json','input.json','report.json'))
+        s._dump(sealed,m)
+        s._dump(dict(manifest_sha256=sealed['seal']['sha256'],g0=v),b)
+        cmd=['li2s_screen.py','readout','--manifest',str(m),'--results',str(b),'--out',str(r)]
+        with patch.object(sys,'argv',cmd),redirect_stdout(io.StringIO()):rc=s.main()
+        assert rc==0
+        g=s._load(r)['G0']
+    z=dict(g0=g['pass'],criteria={k:x['passed'] for k,x in g['criteria'].items()},
+           pairs={name:inspect_pair(v,name) for name in ('CuI','Zr')})
+    facts['cases'][label]=z
+    print(label,z,flush=True)
+    return z
+v=s._g0_fixture()
+native=run('unchanged_builtin',v)
+assert all(p['n_escape']>=1 for p in native['pairs'].values())
+def assign(v,k,role,V,start=None):
+    x=X[k];family=fam[k];label='Cu' if k=='CuI' else 'Zr'
+    def build(w):return O.build_atoms(family,x,w,a,label,anion='I' if k=='CuI' else None)
+    if start is None:at,sm=build(V)
+    else:
+        at,sm=build(start)
+        for left,right in zip(sorted(set(start)-set(V)),sorted(set(V)-set(start))):
+            at,sm,_=O.hop_endpoint(at,sm,family,left,right,a)
+    r=rec(v,role)
+    r['smap']=sm
+    r['vacancy_sites']=[('8c',j) for j in V]
+    r['local_idx']=s.local_atoms(cell,sm,r['dopant_sites'],r['vacancy_sites'],'union')
+    assert at.get_chemical_symbols()==r['symbols']
+    for key in ('positions','positions_uma','positions_dft'):r[key]=at.positions.copy()
+    # Supply changed identities consistently on force, energy and endpoint records.
+    old=r['geometry_hash']
+    r['geometry_hash']=hashlib.sha256(at.positions.tobytes()+role.encode()).hexdigest()
+    for row in v['rel_energy_groups'][k]:
+        if row['geometry_hash']==old:row['geometry_hash']=r['geometry_hash']
+    if role.startswith('NEB_'):v['E3_escape'][k][role.split('_')[-1]+'_geometry_hash']=r['geometry_hash']
+    if role.endswith('_cstar'):v['E3_escape'][k]['cstar_geometry_hash']=r['geometry_hash']
+start={'CuI':(28,), 'Zr':(1,2,28)}
+for k,C in start.items():
+    family=fam[k];x=X[k]
+    hops=O.escape_hops(family,x,C,cu_i_escape=mode)
+    assert hops
+    prefix='CuI' if k=='CuI' else 'Zr8c'
+    R=O.far_site(family,x,C,28)['released']['V']
+    for role,vs in [(prefix+'_cstar',C),(prefix+'_released',R),('E4_'+prefix,C),('NEB_'+k+'_initial',C)]:
+        assign(v,k,role,vs)
+    assign(v,k,'NEB_'+k+'_final',hops[0]['final']['V'],C)
+v['E3_escape']['Zr']['site']='8c'
+p=run('allowed_control',v)
+assert p['g0'] and all(u['one_nn'] and u['orbit_in_escape_list'] for u in p['pairs'].values())
+old=deepcopy(v)
+for k,C in {'CuI':(1,), 'Zr':(1,2,3)}.items():
+    prefix='CuI' if k=='CuI' else 'Zr8c'
+    assert not O.escape_hops(fam[k],X[k],C,cu_i_escape=mode)
+    R=O.far_site(fam[k],X[k],C,1)['released']['V']
+    nxt=next(i for i in O._li_nbrs(cell,1) if i not in C and i!=0)
+    for role,vs in [(prefix+'_cstar',C),(prefix+'_released',R),('E4_'+prefix,C),('NEB_'+k+'_initial',C)]:
+        assign(old,k,role,vs)
+    assign(old,k,'NEB_'+k+'_final',tuple(sorted([*C[1:],nxt])),C)
+zero=run('empty_escape_hops',old)
+# The old fixture can fail other criteria too; independently identify the withholding reason.
+zero['per_pair_refusal']={}
+for k in ('CuI','Zr'):
+    eps=[s._inspect_g0_endpoint(old,'NEB_'+k+'_'+r,cell,'reverse') for r in ('initial','final')]
+    try:s._validate_g0_escape_hop(*eps,cell,mode,k)
+    except ValueError as err:
+        assert 'escape_hops 비어 있음' in str(err)
+        zero['per_pair_refusal'][k]=str(err)
+    else:raise AssertionError('empty hop list accepted')
+
+assert not zero['g0'] and all(u['n_escape']==0 for u in zero['pairs'].values())
+for k,new,label in [('Zr',(3,4,5),'three_vacancies_moved'),('CuI',(1,),'non_nn_jump')]:
+    w=deepcopy(v)
+    assign(w,k,'NEB_'+k+'_final',new,start[k])
+    t=run(label,w)['pairs'][k]
+    # CuI: final orbit alone is not sufficient! V=1 and V=6 are equivalent
+    # when the start is free to transform, not when V=28 is fixed.
+    assert not t['one_nn'] and t['orbit_in_escape_list']==(k=='CuI') and t['same_dopants'] and t['site_clean']
+for i in O._li_nbrs(cell,28):
+    if i in (0,1,2) or fam['Zr'].shell_of[i]==2:continue
+    w=deepcopy(v)
+    assign(w,'Zr','NEB_Zr_final',(1,2,i),start['Zr'])
+    t=run('nn_wrong_shell',w)['pairs']['Zr']
+    assert t['one_nn'] and not t['orbit_in_escape_list']
+    break
+else:raise AssertionError('need an inadmissible NN')
+w=deepcopy(v)
+for m in ('uma','dft'):
+    w['rel_energy_groups']['CuI'][1][m]['value']=-0.1
+assert all(w['rel_energy_groups']['CuI'][1][m]['value'] < w['rel_energy_groups']['CuI'][0][m]['value'] for m in ('uma','dft'))
+run('same_family_second_lower_than_cstar',w)
+w=deepcopy(v)
+w['E3_escape']['Zr']['initial_geometry_hash']='changed'
+assert not run('wrong_hash_negative',w)['g0']
+dst.write_text(json.dumps(facts,indent=2,ensure_ascii=False)+'\n',encoding='utf8')

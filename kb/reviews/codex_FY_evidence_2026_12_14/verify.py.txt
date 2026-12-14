@@ -1,0 +1,111 @@
+"""Offline checks of identity and observed semantics, including negative findings."""
+import hashlib,json,re,sys
+from pathlib import Path
+if not __debug__:raise SystemExit('Run without -O')
+root=Path(__file__).resolve().parent
+get=lambda rel: (root/rel).read_bytes()
+load=lambda rel:json.loads(get(rel))
+sha=lambda blob:hashlib.sha256(blob).hexdigest()
+sums=get('SHA256SUMS').decode().splitlines()
+indexed={}
+for line in sums:
+    h,k=line.split('  ',1)
+    assert k not in indexed and not Path(k).is_absolute() and '..' not in Path(k).parts
+    assert sha(get(k))==h,k
+    indexed[k]=h
+pins=load('pins.json')
+def raw(k):return get('offline/'+k+'.txt')
+assert sorted(k[8:-4] for k in indexed if k.startswith('offline/'))==sorted(pins['bundled'])
+for k in pins['bundled']:
+    b=raw(k)
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==pins['git_blob'][k],k
+    if 'codex_FY_prompt' in k:assert sha(b)==pins['prompt_sha256']
+for k,v in pins['sha256'].items():assert sha(raw(k))==v,k
+for m in ('db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/','db/raw/dem_req03_gb_sep_010_398866/'):
+    records=raw(m+'SHA256SUMS').decode().splitlines()
+    assert len(records)==17
+    for line in records:
+        h,n=line.split()
+        assert sha(raw(m+n))==h,n
+assert pins['ref']=='b20cbf1c7e6a5eec48d4ecb2f7fd8b5843752b2b'
+assert pins['head']=='8d29cfe45a158bd99b6bbfaeafe4a77c35189293'
+assert pins['prompt_sha256']=='07b1f8ce8b36718696cc9446997f8920997aa84a088b951fc6bfe7c401df6f09'
+prev='kb/reviews/codex_FV_evidence_2026_12_13/SHA256SUMS'
+archive={k:h for h,k in (s.split(None,1) for s in raw(prev).decode().splitlines())}
+for k,d in pins['probe_sha256'].items():
+    assert sha(get(k))==d
+    if k not in ('fv_fm.py','fv_fp.py'):assert archive[k+'.txt']==d
+print('Inventory and input hashes verified:',len(indexed),'files,',len(pins['bundled']),'original Git blobs, both sets of 17 inputs.')
+def report(n,folder='results'):return load(folder+'/'+n+'.json')
+suite=report('suite')
+assert len(suite)==17 and {n:v['type'] for n,v in suite.items() if v['rc']}=={'fv_live':'AssertionError'}
+for k,cnt in [('runner','158/158'),('gb_csl_bicrystal','142/142'),('gb_theta_uma','344/344'),('relax_uma_d3','93/93')]:
+    assert suite[k]['counts'][-1]==cnt
+for k,cnt in [('fv_mutate',41),('fy_mutate',8)]:
+    m=report(k)
+    assert m['gb_theta_uma']==dict(AST=182,picked=cnt) and len(m['results'])==cnt
+    assert all(x['rc'] and x['check_failure'] and not x['traceback'] for x in m['results'])
+f=report('fv_live')
+assert len(f)==6
+for k in ('buffer_control','all_parameters_control'):
+    v=f[k]
+    assert (v['rc'],v['calls'],v['sealed'],v['mismatch_seen'],v['passed'],v['weight_param_count'])==(0,15,True,False,False,2)
+for k in ('distinct_stale_parameter','stale_buffer','aliased_parameter','lazy_parameter_change'):
+    assert (f[k]['rc'],f[k]['sealed'],f[k]['calls'])==(2,False,15 if k=='lazy_parameter_change' else 0)
+c=report('fv_consumer')['cases']
+assert len(c)==31 and c['baseline']['passed'] and sum(r['rc']==2 and not r['gate'] for r in c.values())==30
+p=report('fv_paths')['cases']
+assert len(p)==43 and not any(v.get('changed_or_lost') for v in p.values())
+assert sum(k.startswith(('guard_direct_','guard_symlink_','guard_hardlink_')) and v['rc']==2 for k,v in p.items())==21
+assert sum(k.startswith(('tmp_symlink_','tmp_hardlink_')) and v['rc']==0 for k,v in p.items())==14
+assert p['tmp_exact_sealed']==dict(rc=0,seal_copy_exists=True,gate_pass=True)
+assert not p['guard_parse_error_stale']['old_pass_intact'] and not p['guard_parse_error_stale']['gate_exists']
+assert all(p[k]['rc']==2 for k in ('valid_abbreviations','abbr_seal_parse_error','abbr_json_parse_error','duplicate_sealed','guard_parse_error_collision','symlink_input_real_sidecar_as_output'))
+j=report('fv_judge')['cases']
+assert len(j)==12
+for k,v in j.items():
+    assert v['rc']==2
+    if k.startswith('output_alias_'):assert v['input_intact'] and not v['seal_became_gate']
+    else:assert not v['pass_present'] and not v['old_gate_intact']
+fp=report('fv_fp')
+assert len(fp)==10 and {k for k,v in fp.items() if v['rc']==0}=={'tracked','known_load'}
+assert all(fp[k]['matching_predictor'] and not fp[k]['judge_rc'] for k in ('tracked','known_load'))
+fm=report('fv_fm')
+assert len(fm)==14 and fm['altered_single_inputs_rejected']==17 and fm['agree']['bad_rows_rejected']==15 and not fm['agree']['judge_rc']
+assert {k for k,v in fm.items() if isinstance(v,dict) and v['seal']}=={'agree','load_unit_only','torch_only'}
+print('FV controls, shell regression, AST and 41+8 mutants verified.')
+a=report('fy_live')
+assert len(a)==11
+for v in ('dual_bare_stale','dual_stale','unavailable_stale','unavailable_late'):
+    x=a[v]
+    assert x['mismatch_seen'] and x['sealed'] and x['calls']==15 and x['passed'] and x['pre_seal_weights_verified'] and x['pre_eval_weights_verified']
+    assert x['file_sha']==a['dual_bare_control']['file_sha']
+assert not a['dual_bare_control']['passed'] and not a['unavailable_control']['passed']
+assert a['dual_bare_stale']['extra_live_buffer_keys']==['norm.running_mean'] and a['dual_bare_stale']['weight_transform'].startswith('ema_state_dict->')
+assert a['dual_bare_control']['weight_param_count']==2 and a['dual_bare_stale']['weight_param_count']==1
+b=report('fy_eval')
+assert b['intermittent_no_backup']['rc']==2 and b['full_pair_stale']['calls']==0
+u=b['intermittent_saved_callable']
+assert u['passed'] and u['mismatch_seen'] and u['pre_seal_weights_verified'] and u['weight_transform']==b['intermittent_control']['weight_transform']
+j=report('fy_judge')
+assert j['expected_rejections']==20
+v=j['cases']
+assert sum(x.get('rc')==2 and not x.get('gate') for x in v.values())==20
+assert v['collision_equal']['passed'] and v['collision_equal']['raw_count']==2 and v['collision_equal']['recorded_count']==1
+assert all(v['concurrent_refresh'][k] for k in ['bytes_read_different','reported_pre_refresh_sha','refresh_fired','passed'])
+p=report('fy_paths')['cases']
+assert len(p)==20 and p['direct_conflicting_side']['rc']==2 and p['alias_conflicting_real_side']['fresh_pass']
+assert not p['relative_dir_symlink_hop_mid_side']['target_intact']
+for prefix in ['progress.txt.tmp_','.progress.json.tmp_']:
+    for kind in ['none','hardlink','symlink']:
+        v=p[prefix+kind]
+        assert v['sealed'] and v['source_unchanged']==(kind=='none')
+print('FY counterexamples reproduced in evidence. These observations are not production approval.')
+if '--rerun' in sys.argv:
+    new=report('suite','rerun')
+    expected=set(suite)-{'fv_mutate','fy_mutate','gb_theta_uma','gb_csl_bicrystal'}
+    assert expected<=set(new)
+    for name in new:
+        assert suite[name]==new[name],name
+        if (root/'results'/(name+'.json')).is_file():assert report(name)==report(name,'rerun'),name
+    print('Replay matched:',len(new),'groups.')

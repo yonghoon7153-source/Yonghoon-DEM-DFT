@@ -1,0 +1,98 @@
+"""Synthetic runner and watcher at the §19 boundary, never on Slurm. Usage: SOURCE OUTPUT_JSON."""
+import sys,os,hashlib,tempfile,shutil,subprocess,json
+from pathlib import Path
+root,report=map(lambda s:Path(s).resolve(),sys.argv[1:])
+path=str(Path(sys.executable).parent)+':/usr/bin:/bin'
+assert __debug__ and os.geteuid()!=0 and not any(shutil.which(k,path=path) for k in ['sbatch','squeue','sacct','pw.x'])
+f=root/'tools/wad/test_stage2_gbrlx111_110_block.sh'
+assert hashlib.sha256(f.read_bytes()).hexdigest()=='d109b2278f472cb91a1c131e3eb1bca338f07735077f987998ebb1c800048d1f'
+s=f.read_text().split('\nrun_target_case() {')[0]
+s=s.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)','REPO="$1"')
+s=s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+s=s.replace('  env -i "$'+'{env_args[@]}" bash', '  if [ -s "$CUR/resume" ]; then env_args+=("RUN_DIR=$(cat "$CUR/resume")"); fi\n  env -i "$'+'{env_args[@]}" bash')
+s=s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "ran" >> "$CUR/qran.txt"
+flag=normal
+if [ "\$4" = 03_gb_relax.in ]; then flag=\$(cat "$CUR/flag"); fi
+echo "Self-consistent Calculation"
+if [ "\$flag" != lost_energy ]; then echo '!    total energy              =      -1.000 Ry'; fi
+echo 'convergence has been achieved'
+case "\$flag" in
+  input_rc7) echo "! drift" >> "\$4"; exit 7;;
+  interrupted) exit 7;;
+  no_count) echo 'bfgs converged';;
+  wrong_count) echo 'bfgs converged in 2 scf cycles and 1 bfgs steps';;
+  zero_count) echo 'bfgs converged in 0 scf cycles and 0 bfgs steps';;
+  *) echo 'bfgs converged in 1 scf cycles and 0 bfgs steps';;
+esac
+echo 'Begin final coordinates'
+echo 'End final coordinates'
+if [ "\$flag" = extra_energy ]; then echo '!    total energy              =      -1.000 Ry'; fi
+echo 'JOB DONE.'
+if [ "\$flag" = done_rc7 ]; then exit 7; fi''')
+assert 'REPO="$1"' in s and 'RUN_DIR=$(cat' in s
+s+=r'''
+step() {
+  run_queued_runner "$2" "$job" "$ng" "$cpus"; rc=$?
+  printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then vv=green4
+  elif grep -q '보류' <<<"$v"; then vv=held
+  else vv=other; fi
+  tf="$jd/03_gb_relax"
+  cp "$tf.out" "$2base-$face-$1.out" || exit 61
+  cp "$tf.in" "$2base-$face-$1.in" || exit 62
+  if [ -s "$tf.postcheck" ]; then cp "$tf.postcheck" "$2base-$face-$1.postcheck"; fi
+  cp "$jd/done.txt" "$2base-$face-$1.done" || exit 63
+  echo "FX $face $1 $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $(find "$jd" -name '*.tainted' | wc -l) $vv $2"
+}
+base=$PWD
+for face in 111 110; do
+  if [ "$face" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$face
+  for flag in normal lost_energy wrong_count extra_energy no_count zero_count input_rc7 interrupted done_rc7; do
+    mk_case "$job-$flag"
+    test -x "$CUR/bin/squeue" && test -x "$CUR/bin/sbatch" || exit 51
+    run_block "$b" || exit 52
+    echo "$flag" > "$CUR/flag"
+    jd="$CUR/home/work/ibb_jobs/$job"_520001
+    step "$flag" 520001
+    if [ "$flag" = interrupted ] || [ "$flag" = done_rc7 ]; then
+      echo "$jd" > "$CUR/resume"
+      echo normal > "$CUR/flag"
+      step "resume_$flag" 520002
+    fi
+  done
+done
+'''.replace('"$2base-', '"$base/$2base-')
+sys.path.insert(0,str(root/'tools/wad'))
+import gb_rigid_separation as gb
+data={'111':{},'110':{}}
+with tempfile.TemporaryDirectory() as tmp:
+    p=subprocess.run(['bash','-s','--',str(root)],input=s,capture_output=True,text=True,cwd=tmp,timeout=180,
+        env=dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL='C.UTF-8',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1',GIT_ALLOW_PROTOCOL='file'))
+    assert p.returncode==0,(p.returncode,p.stderr[-600:])
+    for line in p.stdout.splitlines():
+        if not line.startswith('FX '):continue
+        key,n,flag,rc,calls,receipts,taints,watch,runid=line.split()
+        out=Path(tmp)/f'{runid}base-{n}-{flag}.out'
+        assert out.exists()
+        ok,why=gb.r1_check(gb.parse_relax_out(str(out)),calc='relax')
+        pc=out.with_suffix('.postcheck')
+        rec={}
+        if pc.exists():
+            a=pc.read_text().splitlines()
+            rec=dict(ln.split('=',1) for ln in a)
+            assert len(a)==len(rec)==7 and set(rec)=={'IN_SHA256','PP_SHA256','OUT_SHA256','RUNTIME_SHA256','RC','POSTCHECK','STEP'}
+            assert rec['STEP']=='03_gb_relax' and rec['POSTCHECK']=='ok'
+            assert all(rec[label+'_SHA256']==hashlib.sha256(out.with_suffix(ext).read_bytes()).hexdigest() for label,ext in [('IN','.in'),('OUT','.out')])
+        dr=out.with_suffix(".done").read_text().split()[0]
+        assert dr.startswith("RC=")
+        data[n][flag]=dict(rc=int(rc),done_rc=int(dr.split("=")[1]),calls=int(calls),receipts=int(receipts),taints=int(taints),watcher=watch,postcheck_rc=rec.get('RC'),r1_ok=ok,r1_why=why)
+report.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps(data['111'],ensure_ascii=False))
+assert data['111']==data['110']
+z=data['111']
+assert z['normal']['rc']==0 and z['normal']['watcher']=='green4' and z['normal']['r1_ok']
+assert all(z[k]['rc']==4 and z[k]['calls']==3 and z[k]['postcheck_rc']=='4' for k in ['wrong_count','lost_energy'])
+assert z['input_rc7']['rc']==3 and z['input_rc7']['taints']==1 and z['input_rc7']['postcheck_rc'] is None
+assert z['interrupted']['postcheck_rc']=='7' and z['resume_interrupted']['rc']==0

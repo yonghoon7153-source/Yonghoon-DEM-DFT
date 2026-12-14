@@ -1,0 +1,68 @@
+"""FW: exact decimal producer vs stored differential value used at the readout boundary."""
+from pathlib import Path
+import math
+p=Path(__file__).with_name('ft_bridge.py')
+exec(compile(p.read_text(encoding='utf8').split("def judge(tag,")[0],p.name,'exec'))
+from fw_basis import within_search
+report.update(within_search(v,s,f,m))
+h=prod('undoped',cbm='1.6000')
+rr={k:prod(r,cbm='1.7000') for k,r in zip(('dgap_cui','dgap_zr_8c','dgap_zr_4b'),('E4_CuI','E4_Zr8c','E4_Zr4b'))}
+def diff(ref):return {k:s.dgap_record(row,ref) for k,row in rr.items()}
+def shas(q):return [(row['e4_provenance_sha256'],row['undoped_reference']['e4_provenance_sha256'],row['dgap_provenance_sha256']) for row in q.values()]
+q0=diff(h)
+assert all(row['value']==.1 for row in q0.values())
+def check(name,q):
+    with tempfile.TemporaryDirectory() as td:
+        a,b,c=[Path(td)/x for x in ('m','input','out')]
+        s._dump(m,a)
+        s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=v,g1=q),b)
+        argv=['li2s_screen.py','readout','--manifest',str(a),'--results',str(b),'--out',str(c)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()): rc=s.main()
+        assert rc==0
+        got=s._load(c)
+        r=report['cases'][name]=dict(rc=rc,g0=got['G0']['pass'],g1=got['G1']['state'],why=got['G1'].get('why'),
+           original_e4_and_dgap_digests=shas(q)==shas(q0),values=[z['value']for z in q.values()],
+           original_doped_and_undoped_e4_gap=all(z['e4_gap_eV']==q0[k]['e4_gap_eV'] and z['undoped_reference']['e4_gap_eV']==h['e4_gap_eV'] for k,z in q.items()))
+        print(name,r['g0'],r['g1'],r['original_e4_and_dgap_digests'],r['values'])
+check('canonical',q0)
+q=copy.deepcopy(q0)
+for z in q.values():z['value']=z['e4_gap_eV']-z['undoped_reference']['e4_gap_eV']
+check('ordinary_float_subtraction',q)
+q=copy.deepcopy(q0)
+q['dgap_cui']['value']=math.nextafter(.1,0)
+check('one_ulp_lower_CuI_only',q)
+for z in q.values():z['value']=math.nextafter(.1,0)
+check('one_ulp_lower_all',q)
+q['dgap_cui']['value']=.0999
+check('gross_change',q)
+ref=copy.deepcopy(h)
+ref['value']=math.nextafter(ref['value'],math.inf)
+check('shared_reference_ulp_before_producer',diff(ref))
+# Do G0 and G1 actually consume complementary branches across the JSON handoff?
+# 13 * .001 and 113 * .001 are nominal meV -> eV conversions.
+from decimal import Decimal as D
+report['complement']={}
+for tag,x8,x4 in [('below',.01301,.113),('at',.013,.113),('meV_conversion',13*.001,113*.001)]:
+    vv=copy.deepcopy(v)
+    for state,value in [('8c',x8),('4b',x4)]:
+        group=[z for z in vv['rel_energy_groups']['Zr'] if z['state']==state]
+        for key in ('dft','uma'):
+            base=D(str(group[0][key]['value']))
+            for z in group:z[key]['value']=float(D(str(value))+D(str(z[key]['value']))-base)
+    vv.pop('E2',None)
+    vv.pop('zr_8c_minus_4b',None)
+    q=copy.deepcopy(q0)
+    q.pop('dgap_zr_4b')  # required exactly when G0 sign was not tested (near)
+    with tempfile.TemporaryDirectory() as td:
+        a,b,c=[Path(td)/x for x in ('m','in','out')]
+        s._dump(m,a);s._dump(dict(manifest_sha256=m['seal']['sha256'],g0=vv,g1=q),b)
+        argv=['li2s_screen.py','readout','--manifest',str(a),'--results',str(b),'--out',str(c)]
+        with patch.object(sys,'argv',argv),contextlib.redirect_stdout(io.StringIO()):rc=s.main()
+        assert rc==0
+        got=s._load(c)
+        c3=got['G0']['criteria']['3']
+        r=report['complement'][tag]=dict(x8=x8,x4=x4,g0=got['G0']['pass'],G0_sign_tested=c3.get('tested'),
+            exact_difference=str(D(str(x8))-D(str(x4))),stored_difference=c3.get('dft_delta_eV_per_cell'),
+            g1_without_4b=got['G1']['state'],sites_used=got['G1'].get('zr_sites_used'),why=got['G1'].get('why'))
+        print(tag,r)
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

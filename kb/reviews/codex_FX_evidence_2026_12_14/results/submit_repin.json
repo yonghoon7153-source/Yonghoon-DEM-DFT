@@ -1,0 +1,115 @@
+{
+  "mode": "local mocks only. Shared PP drift before fake solver reads UPF. Watcher tests on clean synthetic runner outputs only.",
+  "faces": {
+    "111": {
+      "clean": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 0,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "WATCH": {
+        "malformed_second_rc": "held",
+        "missing_input": "held",
+        "empty_sums_and_missing_input": "held"
+      },
+      "swap": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 1,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "early_swap": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 1,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "REQUEUE": {
+        "runner_rc": 0,
+        "calls": 0,
+        "reused_stale_first_receipt": 1,
+        "watcher": "green4"
+      },
+      "change_in": {
+        "runner_rc": 3,
+        "calls": 4,
+        "receipts": 3,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 0,
+        "final_receipt_pinned": 0,
+        "watcher": "held"
+      },
+      "REPLY": {
+        "block_rc": 1,
+        "sbatch_calls": 1,
+        "says_verify": 1,
+        "says_not_submitted": 0
+      }
+    },
+    "110": {
+      "clean": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 0,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "WATCH": {
+        "malformed_second_rc": "held",
+        "missing_input": "held",
+        "empty_sums_and_missing_input": "held"
+      },
+      "swap": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 1,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "early_swap": {
+        "runner_rc": 0,
+        "calls": 4,
+        "receipts": 4,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 1,
+        "final_receipt_pinned": 1,
+        "watcher": "green4"
+      },
+      "REQUEUE": {
+        "runner_rc": 0,
+        "calls": 0,
+        "reused_stale_first_receipt": 1,
+        "watcher": "green4"
+      },
+      "change_in": {
+        "runner_rc": 3,
+        "calls": 4,
+        "receipts": 3,
+        "mock_read_drifted_pp": 0,
+        "pp_recheck_rc": 0,
+        "final_receipt_pinned": 0,
+        "watcher": "held"
+      },
+      "REPLY": {
+        "block_rc": 1,
+        "sbatch_calls": 1,
+        "says_verify": 1,
+        "says_not_submitted": 0
+      }
+    }
+  }
+}

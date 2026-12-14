@@ -1,0 +1,91 @@
+"""Standalone replay. Linux regular user, Python, bash and git. Uses temporary fixtures only."""
+from pathlib import Path
+import hashlib,json,tempfile,sys,shutil,os,subprocess,concurrent.futures as cf
+base=Path(__file__).resolve().parent
+sha=lambda data:hashlib.sha256(data).hexdigest()
+blob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()
+pins=json.loads((base/'pinned_files.json').read_bytes())
+names=['fx_scf','fx_prefix','fx_shell','fx_carry','fx_carry_geom','fx_cli','fo_legacy','fo_carry','fo_more','fr_read','fu_replay_carry','fr_r0','fr_runner','fu_direct','fu_carry','fu_scf','fu_runner','fm_joint','submit_repin','fi_r0','stage1_pbe','stage1_d3']
+if len(sys.argv)>1:names=sys.argv[1:]
+if sys.flags.optimize:raise SystemExit('Python assertions are required')
+assert os.name=='posix' and os.geteuid()!=0,'run as a non-root Linux user'
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',GIT_ALLOW_PROTOCOL='file',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',LC_ALL='C.UTF-8',HF_HUB_OFFLINE='1',GIT_CONFIG_GLOBAL='/dev/null',GIT_CONFIG_NOSYSTEM='1')
+assert not any(shutil.which(n) for n in ['sbatch','squeue','pw.x','sacct'])
+os.environ.pop('GB_RELAX_LEDGER',None)
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp);src=wd/'snapshot'
+    ids={}
+    for f in (base/'offline').rglob('*.txt'):
+        path=f.relative_to(base/'offline').as_posix()[:-4]
+        data=f.read_bytes()
+        assert blob(data)==pins['git_blob'][path],path
+        ids[path]=blob(data)
+        q=src/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
+    hub=src/'kb/projects/dem_request03_lpscl_gb_2026_12_07.md'
+    hub.parent.mkdir(parents=True,exist_ok=True)
+    hub.write_bytes((base/'blocks.txt').read_bytes())
+    origpins=json.loads((base/'results/fr_pins.json').read_bytes())
+    for b in origpins['blocks'].values():
+        assert b['block_body_sha256'] in [sha(bx.split(b'\x60\x60\x60')[0]) for bx in hub.read_bytes().split(b'\x60\x60\x60bash\n')[1:]]
+    assert (base/'offline/tools/wad/gb_rigid_separation.py.txt').is_file()
+    for nm in ['fx_scf','fx_prefix','fx_shell','fx_carry','fx_carry_geom','fx_cli','fo_legacy','fo_carry','fo_more','fo_submit','fr_read','fr_carry','fr_r0','fr_runner','fu_replay_carry','fu_direct','fu_carry','fu_scf','fu_runner']:
+        raw=(base/(nm+'.py')).read_bytes()
+        if nm.startswith('fo_') and nm!='fo_submit':assert blob(raw)==pins['git_blob']['kb/reviews/codex_FO_evidence_2026_12_13/'+nm+'.py.txt']
+        (wd/(nm+'.py')).write_bytes(raw)
+    (wd/'fo_legacy_stamp.py').write_text((wd/'fo_legacy.py').read_text().replace('    g.prepare_rerun(str(d),op,str(rr))','    g._stamp_test_postcheck(str(d),op,rc=4)\n    g.prepare_rerun(str(d),op,str(rr))'))
+    test=(wd/'fo_submit.py').read_text()
+    prev='71e87683ce16f0f3d8b5b3d111fdcbd8d9f51307f81e30f3ec8b407053506b1d'
+    assert test.count(prev)==1
+    (wd/'submit_repin.py').write_text(test.replace(prev,pins['request_sha256']['tools/wad/test_stage2_gbrlx111_110_block.sh']))
+    # The original shell fixture uses mock P, Cl and two real UPFs. Here use four stand-ins.
+    runner_src=wd/'runner_fixture'
+    for path in ['db/inputs/dem_req03_gb_relax_2026_12_08','tools','kb/projects','db/raw/dem_req03_gb_relax_r0probe_2026_12_09']:
+        shutil.copytree(src/path,runner_src/path)
+    pp_path='db/inputs/li2s_neb_cellconv_2026_10_09/pseudo'
+    (src/pp_path).mkdir(parents=True)
+    (src/'db/inputs/dem_req03_gb_sep_2026_12_07').mkdir(exist_ok=True)
+    rep=runner_src/pp_path;rep.mkdir(parents=True)
+    r_hub=runner_src/hub.relative_to(src)
+    pp=runner_src/'db/inputs/dem_req03_gb_relax_2026_12_08/111_0.45/PSEUDO_SHA256'
+    old_pp=sha(pp.read_bytes())
+    for fn in ['li_pbe_v1.4.uspp.F.UPF','s_pbe_v1.4.uspp.F.UPF']:
+        data=('mock '+fn+'\n').encode()
+        (rep/fn).write_bytes(data)
+        for f in pp.parent.parent.glob('*/PSEUDO_SHA256'):
+            a=f.read_text().splitlines(keepends=True)
+            before=[l for l in a if l.strip().endswith(fn)]
+            assert len(before)==1
+            f.write_text(''.join(a).replace(before[0][:64],sha(data)))
+    r_hub.write_text(r_hub.read_text().replace(old_pp,sha(pp.read_bytes())))
+    (wd/'pinned_files.json').write_text(json.dumps({'git_blob':ids,'request_sha256':{k:v for k,v in pins['request_sha256'].items() if k in ids}}))
+    fi=src/'kb/reviews/codex_FI_evidence_2026_12_11/scripts'
+    ad=wd/'closed.py'
+    ad.write_text((fi/'stage1_replay.py.txt').read_text().replace('8bee0966efdb2fe395e116d54126f78be26237356f11821d7193412575cda92e',pins['request_sha256']['tools/wad/gb_rigid_separation.py']).replace('07ba98dae','b20cbf1c7'))
+    fm=src/'kb/reviews/codex_FM_evidence_2026_12_13/fm_joint.py.txt'
+    assert names and set(names)<=set(['fx_scf','fx_prefix','fx_shell','fx_carry','fx_carry_geom','fx_cli','fo_legacy','fo_carry','fo_more','fr_read','fu_replay_carry','fr_r0','fr_runner','fu_direct','fu_carry','fu_scf','fu_runner','fm_joint','submit_repin','fi_r0','stage1_pbe','stage1_d3'])
+    def run(n):
+        t=wd/n;t.mkdir()
+        o=t/'data.json'
+        tr=runner_src if n in ['fr_runner','fu_runner','fx_shell','submit_repin'] else src
+        cmd=[sys.executable,wd/(n+'.py'),tr,o]
+        if n=='fo_legacy':cmd=[sys.executable,wd/'fo_legacy_stamp.py',tr,o]
+        if n=='fm_joint':cmd=[sys.executable,fm,src,o]
+        if n=='fi_r0':
+            cmd=[sys.executable,fi/'fi_r0.py.txt',src,o,wd/'pinned_files.json']
+        if n.startswith('stage1_'):
+            cmd=[sys.executable,ad,'--current',src/'tools/wad/gb_rigid_separation.py','--baseline',base/'reader_82f386fe6.py.txt','--raw',src/'db/raw/dem_req03_gb_sep_010_398866','--output',o]+(['--d3'] if n=='stage1_d3' else [])
+        p=subprocess.run(cmd,capture_output=True,cwd=tr,env=dict(os.environ,HOME=str(t),TMPDIR=str(t)),timeout=300)
+        if p.returncode:
+            msg=p.stderr.decode('utf8','replace').strip().splitlines()
+            print(n,'ERROR',p.returncode, msg[-1].split(':')[0][:30] if msg else 'see dependencies',flush=True)
+            return False
+        expected=json.loads((base/'results'/(n+'.json')).read_bytes())
+        got=json.loads(o.read_bytes())
+        if n=='fi_r0':
+            for k in ['pin_git_objects','pinned_request_sha256']:
+                got.pop(k);expected.pop(k)
+        ok=got==expected
+        print(n,'REPRODUCED' if ok else 'DIFFERENT',flush=True)
+        return ok
+    with cf.ThreadPoolExecutor(4) as pool:results=list(pool.map(run,names))
+    sys.exit(0 if all(results) else 1)

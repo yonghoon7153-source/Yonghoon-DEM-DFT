@@ -1,0 +1,29 @@
+"""Isolate the E4 checks from the out-of-grammar Zr4b pair in the FT fixtures."""
+from pathlib import Path
+import hashlib
+def within_search(v,s,f,m):
+    cell=s.O.Cell(3)
+    fam=s.O.Family(cell,'4b',4)
+    a=m['host']['dft']['a_conv_A']
+    vs=(0,1,3,4)
+    v2=(0,1,3,9)
+    released=tuple(s.O.far_site(fam,(),vs,vs[0])['released']['V'])
+    assert len({fam.orbit_id((),x) for x in [vs,v2,released]})==3
+    for x in [vs,v2]:
+        s.parse_and_verify_orbit_id(fam.orbit_id((),x),'4b',4)
+    for rn,x in [('Zr4b_cstar',vs),('Zr4b_second',v2),('Zr4b_released',released),('E4_Zr4b',vs)]:
+        at,sm=s.O.build_atoms(fam,(),x,a,'Zr')
+        rw=f(v,rn)
+        dop=[('4b',0)]
+        vac=[('8c',j)for j in x]
+        sy=at.get_chemical_symbols()
+        rw.update(smap=sm,dopant_sites=dop,vacancy_sites=vac,local_idx=s.local_atoms(cell,sm,dop,vac,'union'),symbols=sy,symbols_uma=sy,symbols_dft=sy,positions=at.positions.copy(),positions_uma=at.positions.copy(),positions_dft=at.positions.copy())
+        old=rw['geometry_hash']
+        new=hashlib.sha256(at.positions.tobytes()+rn.encode()).hexdigest()
+        for k in ('geometry_hash','geometry_hash_uma','geometry_hash_dft'):
+            if k in rw:rw[k]=new
+        for r in v['rel_energy_groups']['Zr']:
+            if r['geometry_hash']==old:r['geometry_hash']=new
+    check=s.gate_g0(v,s.decisions_from_manifest(m))
+    assert check['pass'],check['criteria']
+    return {'valid_zr4b_Cstar':vs,'valid_zr4b_second':v2,'released':tuple(map(int,released))}

@@ -1,0 +1,98 @@
+"""FX extra SCF checks. Usage: python -B fx_scf.py REPO OUT_JSON.
+
+Only synthetic 010 relax text. Input deck, FO fixture, closed Stage-1 references
+and a temporary hash-matched legacy proof are used, as in the FR probes.
+"""
+from pathlib import Path
+import contextlib, hashlib, io, json, sys
+
+base = Path(__file__).resolve().parent
+repo, dest = [Path(p).resolve() for p in sys.argv[1:]]
+fx = repo / "kb/reviews/codex_FO_evidence_2026_12_13/fo_legacy.py.txt"
+if not fx.is_file():
+    fx = base / "fo_legacy.py"
+assert hashlib.sha256(fx.read_bytes()).hexdigest() == "cc1459d2c2121911aeb61c497702316361edcda231905222dce8a05d6dee31dc"
+mark = '    cli("approved_010_legacy",d,sx,lp)'
+src = fx.read_text(encoding="utf8")
+assert src.count(mark) == 1
+src = src[:src.index(mark)] + mark + "\n" + r'''
+    import re, subprocess
+    sh_checks = {}
+    for label,name in (("runner_ok_out","tools/wad/run_gb_relax_ibb.sbatch"),
+                       ("watcher_ok_out","tools/electronic/watch_qe_chain_ibb.sh")):
+        sh = (repo/name).read_text(encoding="utf8")
+        start = sh.index("last_scf_conv_ok() {")
+        stop = sh.index("\n}",sh.index("ok_out() {",start))+2
+        sh_checks[label]=sh[start:stop]+'\nok_out "$1" relax\n'
+    assert cases["approved_010_legacy"]["eligible"]
+    of = d / (op + ".out")
+    ot = of.read_text(encoding="utf8")
+    conv = "     convergence has been achieved in  14 iterations"
+    force_head = "     Forces acting on atoms"
+    els,pos,cell = g._input_geom(str(d/(op+".in")))
+    def check(label, text):
+        assert text != ot
+        with save(of, lp):
+            put(of, text)
+            proof()
+            cli(label,d,sx,lp)
+            rt = g.parse_relax_out(str(of), len(els))
+            cases[label].update({key:rt[key] for key in ["n_scf","n_scf_headers","n_scf_converged",
+                "n_pos_blocks","n_force_blocks","bfgs_scf_cycles","first_scf_converged","last_scf_converged","all_scf_converged"]})
+            cases[label]["r1"] = g.r1_check(rt,"relax")[0]
+            cases[label].update({k:rt[k] for k in ["scf_cycles_ok","first_scf_force_ok","final_force_block_ok","post_final_energy_lines"]})
+            if j.is_file():
+                cases[label]["r2"] = readj(j)["gates"]["R2_force_open"]["pass"]
+            if os.name=="posix":
+                for k,v in sh_checks.items():
+                    rc = subprocess.run(["bash","--noprofile","--norc","-c",v,"mock",str(of)],
+                                        env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                    assert rc in (0,1)
+                    cases[label][k]=rc==0
+    text = g._fake_relax_out(els,[(eo,.05,0.),((eo+fo)/2,.04,0.),(fo,.01,0.)],
+        cell=cell,init_pos=pos,input_name=op+".in",mid_pos=pos,final_pos=pos,
+        stress=False,efield=[-1.e-5]*3,dipole=[-.002]*3)
+    header = "     Self-consistent Calculation"
+    text = text.replace("     Adding external electric field",header+"\n     Adding external electric field")
+    assert text.count(header)==3 and text.count(conv)==3
+    check("three_control",text)
+    def mk(steps):
+        z=g._fake_relax_out(els,steps,cell=cell,init_pos=pos,input_name=op+".in",mid_pos=pos,final_pos=pos,stress=False,
+                            efield=[-1.e-5]*len(steps),dipole=[-.002]*len(steps))
+        return z.replace("     Adding external electric field",header+"\n     Adding external electric field")
+    # Post-final duplicate of a middle-step force block. Trace the R2 decision to the actual CSV.
+    weak=mk([(eo,.05,0.),((eo+fo)/2,.01,0.),(fo,.08,0.)])
+    check("last_force_over_limit",weak)
+    a=weak.index(force_head,weak.index(force_head)+1)
+    b=weak.index("     BFGS Geometry Optimization",a)
+    block=weak[a:b]
+    check("post_final_middle_force_replayed",weak.replace("End final coordinates","End final coordinates\n"+block))
+    a=text.rindex(force_head)
+    b=text.index("     Total force =",a)
+    trimmed=text[:text.index("\n",a)+1]+text[b:]
+    check("last_force_rows_missing",trimmed)
+    check("last_force_rows_missing_then_post_final_replay",trimmed.replace("End final coordinates","End final coordinates\n"+block))
+    # Append a second, higher block instead, distinguishing which location is used.
+    high=weak[weak.rindex(force_head):weak.index("     bfgs converged in")]
+    check("post_final_higher_force_replayed",text.replace("End final coordinates","End final coordinates\n"+high))
+    check("post_final_energy_replayed",text.replace("End final coordinates","End final coordinates\n"+next(x for x in text.splitlines() if x.startswith('!'))))
+    # QE 7.4.1 Modules/bfgs_module.f90 lines 327-360,403-410,794,1113-1114: first-cycle convergence.
+    one=mk([(fo,.001,0.)])
+    check("single_scf_synthetic_control",one)
+    check("single_scf_banner_only",one.replace("     bfgs converged in","     BFGS Geometry Optimization\n     bfgs converged in"))
+    check("single_scf_qe_bfgs_preamble",one.replace("     bfgs converged in",
+        "     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     Gradient error          =      1.0E-05 Ry/Bohr\n\n     bfgs converged in"))
+    check("duplicate_conv",text.replace(conv,conv+"\n"+conv,1))
+    check("intermediate_counter_damaged",text.replace('number of scf cycles    =   1', 'number of scf cycles    =   2',1))
+    check("bfgs_summary_damaged",text.replace('bfgs converged in   3 scf cycles','bfgs converged in  ** scf cycles'))
+    check("four_scf_two_moves",mk([(eo,.05,0.),((eo+fo)/2,.04,0.),(eo,.04,0.),(fo,.01,0.)]).replace("and   3 bfgs steps","and   2 bfgs steps"))
+'''
+ns = {}
+with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+    exec(compile(src, "<FO-FX-synthetic>", "exec"), ns)
+results = {k:{x:y for x,y in v.items() if x not in ("name","runner_mode","runner_pass","blocked_by")} for k,v in ns["cases"].items()}
+dest.write_text(json.dumps(dict(reader_sha256=ns["report"]["reader_sha256"],synthetic=True,
+                                cases=results),ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+for k,v in results.items():
+    print(k, *(str(v.get(x)) for x in ["r1","r2","eligible","yes_rows","runner_ok_out","watcher_ok_out"]))
+

@@ -1,0 +1,63 @@
+"""Offline FX rerun from curated source and closed Stage-1 only."""
+import re,sys,json,os,hashlib,shutil,tempfile,subprocess,concurrent.futures as cf
+from pathlib import Path
+dest=Path(__file__).resolve().parent
+repo=dest/'source';old=dest/'stage1_previous.py';closed=repo/'db/raw/dem_req03_gb_sep_010_398866'
+out=dest/'results';out.mkdir(exist_ok=True)
+pins=json.loads((dest/'pinned_files.json').read_bytes())
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',GIT_ALLOW_PROTOCOL='file',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',LC_ALL='C.UTF-8',HF_HUB_OFFLINE='1')
+os.environ.pop('GB_RELAX_LEDGER',None)
+assert not any(shutil.which(n) for n in ['sbatch','squeue','pw.x','sacct'])
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory()as tmp:
+    wd=Path(tmp); src=wd/'source'
+    for f,k in pins['git_blob'].items():
+        b=(repo/f).read_bytes()
+        assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==k,f
+        p=src/f;p.parent.mkdir(exist_ok=True,parents=True);p.write_bytes(b)
+    for f,k in pins['request_sha256'].items():assert sha(src/f)==k
+    jobs={}
+    py=sys.executable
+    for n in ['fo_legacy','fo_more','fo_carry','fp_v3b','fr_read','fr_runner','fr_r0','fr_pins']:
+        jobs[n]=[py,dest/(n+'.py'),src,out/(n+'.json')]
+    for name in ['fu_scf','fu_carry','fu_replay_carry','fu_runner','fu_direct','fx_cli','fx_shell','fx_carry','fx_carry_geom','fx_scf','fx_prefix']:jobs[name]=[py,dest/(name+'.py'),src,out/(name+'.json')]
+    leg=wd/'fo_legacy_stamp.py'
+    leg.write_text((dest/'fo_legacy.py').read_text().replace('    g.prepare_rerun(str(d),op,str(rr))','    g._stamp_test_postcheck(str(d),op,rc=4)\n    g.prepare_rerun(str(d),op,str(rr))'))
+    jobs['fo_legacy']=[py,leg,src,out/'fo_legacy.json']
+    p=dest/'fo_submit.py' 
+    prev='71e87683ce16f0f3d8b5b3d111fdcbd8d9f51307f81e30f3ec8b407053506b1d'
+    test=p.read_text()
+    if prev in test:
+        ad=wd/'submit_repin.py'
+        ad.write_text(test.replace(prev,pins['request_sha256']['tools/wad/test_stage2_gbrlx111_110_block.sh']))
+        jobs['submit_repin']=[py,ad,src,out/'submit_repin.json']
+    ev=src/'kb/reviews/codex_FM_evidence_2026_12_13'
+    jobs['fm_joint']=[py,ev/'fm_joint.py.txt',src,out/'fm_joint.json']
+    fi=src/'kb/reviews/codex_FI_evidence_2026_12_11/scripts'
+    ad=wd/'stage1.py'
+    ad.write_text((fi/'stage1_replay.py.txt').read_text().replace('8bee0966efdb2fe395e116d54126f78be26237356f11821d7193412575cda92e',pins['request_sha256']['tools/wad/gb_rigid_separation.py']).replace('07ba98dae','b20cbf1c7'))
+    jobs['fi_r0']=[py,fi/'fi_r0.py.txt',src,out/'fi_r0.json',dest/'pinned_files.json']
+    for flag,name in [(True,'stage1_d3'),(False,'stage1_pbe')]:
+        jobs[name]=[py,ad,'--current',src/'tools/wad/gb_rigid_separation.py','--baseline',old,'--raw',closed,'--output',out/(name+'.json')]+(['--d3']if flag else [])
+    for name in ['gb_rigid_separation','gb_relax_mutations']:
+        jobs[name]=[py,'tools/wad/'+name+'.py','--selftest']
+    jobs['watch']=['bash','tools/electronic/watch_qe_chain_ibb.sh','--selftest']
+    for n in ['test_run_gb_relax_ibb','test_run_gb_sep_ibb','test_r0probe_block','test_stage2_gbrlx010_block','test_stage2_gbrlx111_110_block']:
+        jobs[n]=['bash','tools/wad/'+n+'.sh']
+        if n.endswith('block'):jobs[n+'_mut']=jobs[n]+['--mutate']
+    if len(sys.argv)>1:jobs={n:jobs[n] for n in sys.argv[1:]}
+    def run(n):
+        home=wd/('home_'+n);home.mkdir()
+        r=subprocess.run(jobs[n],capture_output=True,text=True,errors='replace',timeout=700,cwd=src,env=dict(os.environ,HOME=str(home),TMPDIR=str(home)))
+        s=r.stdout+'\n'+r.stderr
+        (dest/(n+'.internal')).write_text(s)
+        obs={'rc':r.returncode}
+        if n.startswith(('test_','gb_','watch')):obs['totals']=re.findall(r'\b\d+/\d+\b',r.stdout)[-4:]
+        if r.returncode:obs['type']=s.strip().splitlines()[-1].split(':')[0][:25] if s.strip() else 'exit'
+        print(n,obs,flush=True)
+        return n,obs
+    with cf.ThreadPoolExecutor(6) as pool:
+        rows=json.loads((out/'suite.json').read_bytes()) if len(sys.argv)>1 and (out/'suite.json').exists() else {}
+        for fut in cf.as_completed([pool.submit(run,n) for n in jobs]):
+            k,obs=fut.result();rows[k]=obs
+            (out/'suite.json').write_text(json.dumps(rows,indent=2,sort_keys=True)+'\n')

@@ -1,0 +1,104 @@
+"""Synthetic local-only FT manifest probes. Usage: python ft_seal.py REPO OUTPUT_JSON"""
+from pathlib import Path
+from unittest.mock import patch
+import sys,json,copy,contextlib,io,tempfile,hashlib
+repo,out=[Path(z).resolve() for z in sys.argv[1:]]
+sys.path.insert(0,str(repo/'tools/doping'))
+import li2s_screen as s
+import dissolution_energy as de
+import build_neb_inputs as bn
+from ase import Atoms
+
+tpl=s._load(repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json')
+full=s._filled_fixture(tpl)
+cs='Li-S-Zr'
+def doc(i,f,e,th=True):return dict(material_id='mp-'+str(i),formula_pretty=f,energy_above_hull=e,theoretical=th,deprecated=False)
+def synth():
+    snap=dict(date='2026-12-13',mp_database_version='mock-A',window_eV_per_atom=.1,missing=[],errors={},chemsys={})
+    systems=full['mp_snapshot']['chemsys']
+    elements=sorted({e for c in systems for e in c.split('-')})
+    for c in systems:
+        docs=[doc(i,e,0.) for i,e in enumerate(elements,1) if e in c.split('-')]+[doc(201,'Li2S',0.)]
+        if c==cs:docs.extend([doc(202,'ZrS2',.01),doc(203,'ZrS2',.17,False),doc(204,'ZrS2',.2)])
+        snap['chemsys'][c]=dict(subsystems=de.chemsys_subsystems(c.split('-')),n_docs=len(docs),docs=docs,selected=de.select_shell(docs,.1))
+    return snap
+def cli(action,*args):
+    with patch.object(sys,'argv',['li2s_screen.py',action,'--manifest',str(mf),*map(str,args)]),contextlib.redirect_stdout(io.StringIO()):
+        return s.main()
+def seal(against):
+    args=['--shell-manifest',raw] if against else []
+    a=cli('manifest-check',*args);b=cli('manifest-seal',*args)
+    try:v=bool(s.verify_sealed(s._load(mf),shell_manifest=raw if against else None))
+    except s.ReadoutRefused:v=False
+    return dict(check=a,seal=b,verified=v)
+report={'fixture':'synthetic only','mp':{}}
+with tempfile.TemporaryDirectory() as d:
+    work=Path(d)
+    mf,raw,change=[work/x for x in ('m.json','raw.json','delta.json')]
+    for label in ['control','selected_only','stale_entries_from_other_snapshot','changed_docs_same_ids','raw_subsystem_missing','raw_subsystem_wrong_chemistry','raw_n_docs_mismatch','stale_date_version','raw_null']:
+        src=synth();rec=src['chemsys'][cs]
+        if label=='raw_subsystem_missing':
+            rec['subsystems'].remove('S-Zr')
+            rec['docs']=[r for r in rec['docs'] if r['formula_pretty']!='ZrS2']
+            rec['n_docs']=len(rec['docs']);rec['selected']=de.select_shell(rec['docs'],.1)
+        if label=='raw_subsystem_wrong_chemistry':
+            src['chemsys'][cs]=copy.deepcopy(src['chemsys']['Cu-Li-S'])
+        if label=='raw_n_docs_mismatch':
+            rec['docs']=[r for r in rec['docs'] if r['material_id']!='mp-202']
+            rec['selected']=de.select_shell(rec['docs'],.1)
+        s._dump(full,mf);s._dump(src,raw)
+        a=cli('mp-fill','--shell-manifest',raw)
+        result=dict(fill=a)
+        data=s._load(mf)['mp_snapshot'];e=data['entries'];r=e[cs];patches={}
+        if label in ['selected_only','stale_entries_from_other_snapshot','changed_docs_same_ids']:
+            if label=='selected_only':r['selected'].remove('mp-202')
+            else:
+                # A second, independently consistent list with a different energy for one phase.
+                next(v for v in r['docs'] if v['material_id']=='mp-202')['energy_above_hull']=.19 if label.startswith('stale_') else .02
+                r['selected']=[z['material_id'] for z in de.select_shell(r['docs'],.1)]
+            patches={'mp_snapshot.entries':e}
+        if label=='stale_date_version':patches={'mp_snapshot.query_date':'2026-01-01','mp_snapshot.db_version':'mock-B'}
+        if patches:
+            s._dump(patches,change);result['set']=cli('manifest-set','--json',change)
+        if label=='raw_null':raw.write_text('null',encoding='utf8')
+        x=s._load(mf);m=x['mp_snapshot'];en=m['entries'][cs]
+        result.update(source_sha_matches=s._sha256_file(raw)==m['manifest_shell_sha256'],
+            source_202='mp-202' in {v['material_id'] for v in src['chemsys'][cs]['selected']},
+            stored_202='mp-202' in en['selected'],source_has_all_subsystems=set(src['chemsys'][cs]['subsystems'])==set(de.chemsys_subsystems(cs.split('-'))))
+        result['default']=seal(False);s._dump(x,mf)
+        result['explicit_raw']=seal(True)
+        report['mp'][label]=result
+    assert report['mp']['control']['explicit_raw']['verified']
+    assert not report['mp']['selected_only']['default']['verified']
+    # PP paths: leave real Li and S pins unmodified. Directory tests only report Zr-specific diagnostics.
+    pp=work/'pp';pp.mkdir();alt=pp/'other';alt.mkdir()
+    fn='zr_pbe_v1.4.uspp.F.UPF'
+    for p,n in [(pp,12),(alt,14)]:
+        (p/fn).write_text('<PP_HEADER element="Zr" z_valence="'+str(n)+'.0" />\n',encoding='ascii')
+    # Li/S files below are fake headers only. The full directory is NOT claimed to pass the Li/S pins.
+    for element,val in (('Li',3),('S',6)):
+        (pp/full['pseudopotentials']['files'][element]['file']).write_text(
+            '<PP_HEADER element="'+element+'" z_valence="'+str(val)+'.0" />\n',encoding='ascii')
+    pp_data={}
+    for name in [fn,'other/'+fn,'Zr.pbe-spn-kjpaw.UPF']:
+        item=copy.deepcopy(full);zr=item['pseudopotentials']['files']['Zr']
+        zr.update(file=name,sha256=s._sha256_file(pp/fn))
+        s._dump(item,mf)
+        diag=s.manifest_missing(item,pseudo_dir=str(pp))
+        pp_data[name]=dict(default=seal(False),zr_specific_error=any('Zr' in v for v in diag),
+                           builder_reads_verified_bytes=(s._sha256_file(pp/name)==zr['sha256']) if (pp/name).is_file() else None)
+        if (pp/name).is_file():
+            pool={e:i['file'] for e,i in item['pseudopotentials']['files'].items()}
+            meta=bn.neutral_cell_inputs(str(work/'synthetic_inputs'),'toy',Atoms('Li50ZrS27',cell=[12,12,12],pbc=True),
+                                        pool,str(pp),'scf',target_formula='Li50ZrS27')
+            pp_data[name].update(builder_uses_recorded_path=meta['pps']['Zr']==name,
+                                 builder_valence_matches_checked_file=meta['z_valence']['Zr']==bn.zval(str(pp/fn)))
+    report['zr_basename_isolation']=pp_data
+    # Nonmonotonic ordering control and post-fit validation.
+    eos=full['uma_li2s_B0'];order=[2,4,0,6,5,1,3];s._dump(full,mf)
+    s._dump({k:[eos[k][i] for i in order] for k in ('volumes_A3','energies_eV')},change)
+    rc=cli('b0-fit','--ev',change)
+    got=s._load(mf)['uma_li2s_B0']
+    report['b0_shuffle']=dict(rc=rc,match=all(eos[k]==got[k] for k in ('volumes_A3','energies_eV','volume_fractions')),sealed=seal(False)['verified'])
+    assert report['b0_shuffle']['match'] and report['b0_shuffle']['sealed']
+out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

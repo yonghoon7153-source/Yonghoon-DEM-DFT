@@ -1,0 +1,57 @@
+{
+  "synthetic": true,
+  "fixture_sha256": "ccd655b7128e253d76b3e1fdbfcfa5e83076e6e029c821d7444d19cb1f0f2f6a",
+  "parent": {
+    "wrong_term_metric": "accepted",
+    "zero_area": "Refuse",
+    "tied_actual_area": "Refuse",
+    "tied_wrong_area": "accepted"
+  },
+  "r0": {
+    "control": "accepted",
+    "zero_iteration": "Refuse",
+    "probe_input_missing": "accepted",
+    "probe_input_changed": "accepted",
+    "probe_failed": "accepted"
+  },
+  "output_pinned_sweep_and_sums": {
+    "control": "pass",
+    "wrong_tag_old": "Refuse",
+    "wrong_tag_at_stamp": "pass",
+    "ionic_positions_old": "CannotJudge",
+    "ionic_positions_at_stamp": "CannotJudge",
+    "ionic_positions_indented_old": "CannotJudge",
+    "ionic_positions_indented_at_stamp": "CannotJudge",
+    "second_total_old": "CannotJudge",
+    "second_total_at_stamp": "CannotJudge",
+    "second_total_indented_old": "CannotJudge",
+    "second_total_indented_at_stamp": "CannotJudge",
+    "nonfinite_total_old": "CannotJudge",
+    "nonfinite_total_at_stamp": "CannotJudge",
+    "two_scf_markers_old": "CannotJudge",
+    "two_scf_markers_at_stamp": "CannotJudge",
+    "r0_gate_mismatches_approved_count": "pass",
+    "last_only_at_stamp": "fail",
+    "both_totals_at_stamp": "CannotJudge",
+    "last_indented_old": "CannotJudge",
+    "last_indented_at_stamp": "CannotJudge"
+  },
+  "stale": {
+    "missing_sums": {
+      "result": "Refuse",
+      "old_pass_present": false
+    },
+    "zero_sums": {
+      "result": "Refuse",
+      "old_pass_present": false
+    },
+    "cut_sums": {
+      "result": "Refuse",
+      "old_pass_present": false
+    },
+    "malformed_done": {
+      "result": "UnicodeDecodeError",
+      "old_pass_present": true
+    }
+  }
+}

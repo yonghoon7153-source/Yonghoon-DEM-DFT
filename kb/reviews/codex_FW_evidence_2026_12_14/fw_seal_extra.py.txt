@@ -1,0 +1,149 @@
+"""Offline FW sealing. python fw_seal_extra.py REPO OUTPUT_JSON
+
+The fetcher is given a local Python object (no MP client, no requests, no
+structures). Real Li/S PP hashes are tested separately from the six-file
+synthetic control. Only in that control are those two pinned hashes replaced
+in memory. The MP-only CLI and default CLI use the original pins.
+"""
+import copy, contextlib, io, json, sys, tempfile
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+repo, out = [Path(p).resolve() for p in sys.argv[1:]]
+sys.path.insert(0, str(repo/'tools/doping'))
+import li2s_screen as s
+import dissolution_energy as de
+
+tpl=s._load(repo/'db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json')
+full=s._filled_fixture(tpl)
+systems=full['mp_snapshot']['chemsys']
+els=sorted({e for cs in systems for e in cs.split('-')})
+sub='Cu-Li-S'
+sup='Cu-I-Li-S'
+def docs(form, i, eh=0.0):
+    return [SimpleNamespace(material_id='mp-'+str(i),formula_pretty=form,
+            energy_above_hull=eh, theoretical=True,deprecated=False,
+            nsites=3,structure=None)]
+def cli(action,*flags):
+    args=['li2s_screen.py',action,'--manifest',str(mf),*map(str,flags)]
+    with patch.object(sys,'argv',args),contextlib.redirect_stdout(io.StringIO()):
+        return s.main()
+
+report={'fixture':'synthetic local data. CLI with original pins except *_mock_pp where only Li and S pins are replaced in memory. No real UPF provided.', 'cases':{}}
+with tempfile.TemporaryDirectory() as td:
+    t=Path(td)
+    pp=t/'pp'; pp.mkdir()
+    mf=t/'m.json'
+    raw=t/'manifest_shell.json'
+    test=copy.deepcopy(full)
+    fakepins={}
+    for e, row in test['pseudopotentials']['files'].items():
+        p=pp/row['file']
+        p.write_text(f'<PP_HEADER element="{e}" z_valence="2.0"/>\n')
+        row['sha256']=s._sha256_file(p)
+        if e in s.PP_EXPECTED:
+            row['expected_sha256']=row['sha256']
+            fakepins[e]=(row['file'],row['sha256'])
+    for mode in ('consistent','omit_Li2S_only_in_CuI','omit_common_phase','same_id_disagrees','selected_payload_conflict','empty_zr','lost_subsystem'):
+        n=0
+        idx=-1
+        def search(chemsys,fields):
+            global n,idx
+            if chemsys in els:
+                if mode=='empty_zr' and chemsys=='Zr':return []
+                return docs(chemsys,els.index(chemsys)+1)
+            if chemsys=='Li-S':
+                idx+=1
+                if mode=='omit_Li2S_only_in_CuI' and systems[idx]==sup:return []
+                return docs('Li2S',201)
+            if chemsys=='Cu-S':
+                n+=1
+                if n==1 and mode=='omit_common_phase':return []
+                if n==1 and mode=='same_id_disagrees':return docs('Cu2S',202,0.20)
+                return docs('Cu2S',202,0.01)
+            return []
+        fake=SimpleNamespace(materials=SimpleNamespace(summary=SimpleNamespace(search=search)))
+        sm,_=de.fetch_shell(str(t),systems,fake,.1,writer=lambda obj,name:Path(name).name+'.extxyz',db_version='fixed-local')
+        assert n==2 and sm['errors']=={} and sm['missing']==[]
+        sm['date']='2026-12-13'
+        if mode=='selected_payload_conflict':
+            next(z for z in sm['chemsys'][sup]['selected'] if z['material_id']=='mp-202')['formula_pretty']='AgCl'
+        if mode=='lost_subsystem':sm['chemsys'][sup]['subsystems'].remove('Cu-S')
+        s._dump(sm,raw)
+        s._dump(full,mf)
+        mp=['--shell-manifest',raw]
+        official=['--official',*mp,'--pseudo-dir',pp]
+        row=report['cases'][mode]=dict(fill=cli('mp-fill',*mp))
+        mm=s._load(mf)
+        entries=mm['mp_snapshot']['entries']
+        row.update(check_against_raw=cli('manifest-check',*mp),default_check=cli('manifest-check'),
+                   raw_sha_ok=s._sha256_file(raw)==mm['mp_snapshot']['manifest_shell_sha256'],
+                   declared_CuS=['Cu-S' in entries[c]['subsystems'] for c in (sub,sup)],
+                   Li2S_selected=['mp-201' in entries[c]['selected'] for c in ('Li-S-Zr',sup)],
+                   Cu2S_selected=['mp-202' in entries[c]['selected'] for c in (sub,sup)],
+                   zr_phase_present=any('Zr' in z['formula_pretty'] for z in entries['Li-S-Zr']['docs']),
+                   verified_without_sources=cli('manifest-check','--official'),
+                   check_fake_dir_with_real_pins=cli('manifest-check',*official))
+        # Feasibility and winner identities, synthetic energies only.
+        phases=[dict(name=z['formula_pretty'],counts=de.formula_counts(z['formula_pretty']),energy={'Cu2S':-4.0,'Li2S':-1.0}.get(z['formula_pretty'],0.0)) for z in entries[sup]['docs'] if z['material_id'] in entries[sup]['selected']]
+        if mode!='lost_subsystem':
+            lp=de.shell_lp(dict(Li=52,Cu=1,S=26,I=1),phases)
+            row['synthetic_feasible_winner']=[x['name'] for x in lp['winner']]
+        row['seal_against_raw']=cli('manifest-seal',*mp)
+        s._dump(test,mf)
+        with patch.dict(s.PP_EXPECTED,fakepins):
+            row['fill_mock_pp']=cli('mp-fill',*mp)
+            row['check_mock_pp']=cli('manifest-check',*official)
+            if mode=='consistent':
+                original_mf=mf.read_bytes()
+                original_raw=raw.read_bytes()
+                changed=copy.deepcopy(sm)
+                changed['date']='2026-12-12'
+                s._dump(changed,raw)
+                row['raw_after_fill_mock_pp']=cli('manifest-seal',*official)
+                mf.write_bytes(original_mf)
+                raw.write_bytes(original_raw)
+                src_entries=s._load(mf)['mp_snapshot']['entries']
+                rec=src_entries[sup]
+                next(d for d in rec['docs'] if d['material_id']=='mp-202')['energy_above_hull']=.20
+                rec['selected']=[v['material_id'] for v in de.select_shell(rec['docs'],.1)]
+                delta=t/'delta.json'
+                s._dump({'mp_snapshot.entries':src_entries},delta)
+                row['postfill_set_mock_pp']=cli('manifest-set','--json',delta)
+                row['postfill_check_default_mock_pp']=cli('manifest-check')
+                row['postfill_seal_official_mock_pp']=cli('manifest-seal',*official)
+                mf.write_bytes(original_mf)
+                s._dump({'mp_snapshot.id_migration_note':'mock check completed'},delta)
+                row['postfill_set_note_mock_pp']=cli('manifest-set','--json',delta)
+                row['postfill_check_note_mock_pp']=cli('manifest-check',*official)
+                # Default seal path vs --official on identical unchanged inputs.
+                mm=s._load(mf)
+                row['default_matches_official_mock_pp']=s.seal_manifest(mm)['seal']==s.seal_manifest(mm,shell_manifest=raw,pseudo_dir=pp,require_sources=True)['seal']
+            row['seal_mock_pp']=cli('manifest-seal',*official)
+            row['recheck_mock_pp']=cli('manifest-check',*official)
+            if row['seal_mock_pp']==0:
+                row['verified_mock_pp']=s.verify_official_seal(s._load(mf),raw,pp)==s._load(mf)['seal']['sha256']
+            if mode=='consistent':
+                z=pp/test['pseudopotentials']['files']['Zr']['file']
+                original=z.read_bytes()
+                z.write_bytes(original+b'!')
+                row['changed_Zr_mock_pp']=cli('manifest-check',*official)
+                z.write_bytes(original)
+                row['paths_rejected_mock_pp']={}
+                for el in s.STAGE0_PP_ELEMENTS:
+                    bad=copy.deepcopy(s._load(mf))
+                    del bad['seal']
+                    rec=bad['pseudopotentials']['files'][el]
+                    # Existing file, identical bytes. Refusal must be for basename.
+                    rec['file']='./'+rec['file']
+                    problems=s.manifest_missing(bad,shell_manifest=raw,pseudo_dir=pp,require_sources=True)
+                    row['paths_rejected_mock_pp'][el]=any('순수 파일명' in x for x in problems)
+    good=report['cases']['consistent']
+    assert good['raw_after_fill_mock_pp']==good['postfill_seal_official_mock_pp']==good['postfill_check_default_mock_pp']==2
+    assert good['postfill_set_mock_pp']==good['postfill_set_note_mock_pp']==good['postfill_check_note_mock_pp']==0
+    assert good['verified_mock_pp'] and good['changed_Zr_mock_pp']==2
+    assert all(good['paths_rejected_mock_pp'].values())
+    assert all(r['verified_without_sources']==r['check_fake_dir_with_real_pins']==2 for r in report['cases'].values())
+    assert report['cases']['lost_subsystem']['seal_mock_pp']==2
+out.write_bytes((json.dumps(report,indent=2)+'\n').encode())
+for k,r in report['cases'].items():print(k,r['fill'],r['seal_against_raw'],r['seal_mock_pp'],r['Cu2S_selected'])

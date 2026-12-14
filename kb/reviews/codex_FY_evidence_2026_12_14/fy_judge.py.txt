@@ -1,0 +1,82 @@
+"""FY mock producer and V1 consumer. python -B fy_judge.py SOURCE OUT_JSON.
+The path scheduling hook only replaces a file in this process' temporary folder.
+No real calculator, no DFT values, bare yes/no results only.
+"""
+from pathlib import Path
+prefix=Path(__file__).with_name("fv_judge.py").read_text("utf8").split("    for label,path,val in ",1)[0]
+body=r'''
+    import copy
+    positive=setup()
+    key="loaded_checkpoint_evidence"
+    payload=json.loads(orig[seal])
+    e0=payload["calc"][key]
+    assert e0["weight_transform"].endswith("single_param(layer.weight)")
+    def submit(label,modify):
+        setup()
+        obj=copy.deepcopy(payload)
+        modify(obj['calc'][key])
+        seal.write_bytes(json.dumps(obj).encode())
+        sha=digest(seal);side.write_text(sha+'\n')
+        rc=judge(args[:6]+[sha]+args[7:])
+        cases[label]={"rc":rc,"gate":gate.exists(),"passed":bool(gate.exists() and json.loads(gate.read_bytes())["V1_pass"])}
+    for field in ["pre_eval_weights_verified","pre_seal_weights_verified","pre_eval_active_model_weights_sha256",
+                   "pre_seal_active_model_weights_sha256","missing_checkpoint_key_count","checkpoint_weight_key_count","extra_live_buffer_keys"]:
+        submit('missing_'+field,lambda e:e.pop(field))
+    for field,value in [
+        ('pre_eval_weights_verified',1),('pre_seal_weights_verified',1),
+        ('pre_eval_active_model_weights_sha256','0'*64),('pre_seal_active_model_weights_sha256','f'*64),
+        ('checkpoint_weight_key_count',True),('missing_checkpoint_key_count',False),
+        ('extra_live_buffer_keys',['state.buf']),('weight_transform','state_dict->module.named_parameters:exact(strip=module.,_orig_mod.)')]:
+        submit('wrong_'+field,lambda e:e.update({field:value}))
+    rule="state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers"
+    for name,val in (("empty",[]),("duplicate",['a','a']),("unordered",['b','a']),("illtyped",[None])):
+        submit("bad_runtime_"+name, lambda e:e.update(weight_transform=rule,extra_live_buffer_keys=val))
+    submit("both_counts_two_single",lambda e:e.update(weight_param_count=2,checkpoint_weight_key_count=2))
+    assert all(x["rc"]==2 and not x["gate"] for x in cases.values())
+    rejections=len(cases)
+    for name,extra,diff in (("same_raw_key_count_control",None,False),("noncolliding_pair","other.weight",False),("collision_different","module.layer.weight",True),("collision_equal","module.layer.weight",False),("collision_nested","_orig_mod.module.layer.weight",False)):
+        with f['public_loader_stub'](actual,True):
+            torch=sys.modules['torch']
+            def load(fp):
+                tensor=np.frombuffer(fp.read_bytes(),dtype=np.uint8).copy()
+                state={"layer.weight":tensor}
+                if extra:state[extra]=tensor.copy()+int(diff)
+                return {"state_dict":state}
+            torch.load=load
+            sys.modules['fairchem.core.pretrained_mlip'].get_predict_unit=predict
+            target=top/name
+            rc=judge(['v1-run','--src',src,'--out',target,'--device','cpu'])
+        path=target/t.SEALED_V1
+        rec={"producer_rc":rc,"sealed":path.exists(),"raw_count":1+int(extra is not None)}
+        if path.exists():
+            ev=json.loads(path.read_bytes())["calc"][key]
+            jr=judge(args[:2]+[path]+args[3:6]+[digest(path)]+args[7:])
+            rec.update(recorded_count=ev['checkpoint_weight_key_count'],single='single_param(' in ev["weight_transform"],judge_rc=jr,passed=jr==0 and json.loads(gate.read_bytes())["V1_pass"])
+        cases[name]=rec
+    assert cases["same_raw_key_count_control"]["passed"]
+    assert all(cases[x]["producer_rc"]==2 for x in ("noncolliding_pair","collision_different"))
+    # Simulate an atomic file refresh by another process between the two opens.
+    setup()
+    stale=copy.deepcopy(payload);stale["calc"][key].pop("pre_seal_weights_verified")
+    seal.write_bytes(json.dumps(stale).encode())
+    expected=digest(seal);side.write_text(expected+'\n')
+    stale_args=args[:6]+[expected]+args[7:]
+    assert judge(stale_args)==2 and not gate.exists()
+    real_open=open
+    event=[]
+    def refresh(path,*aa,**kw):
+        if path==str(seal) or path==seal:
+            if aa[:1]==("rb",):event.append("digest")
+            elif event==["digest"]:
+                alternate=top/'refreshed';alternate.write_bytes(orig[seal]);alternate.replace(seal)
+                event.append("refreshed")
+        return real_open(path,*aa,**kw)
+    with patch.object(t,"open",refresh,create=True):
+        rc=judge(stale_args)
+    report=json.loads(gate.read_bytes()) if gate.exists() else {}
+    cases['concurrent_refresh']={'rc':rc,'passed':report.get('V1_pass'),'unmodified_missing_proof_rc':2,
+        'reported_pre_refresh_sha':report.get("inputs_sha256",{}).get('sealed')==expected,
+        'bytes_read_different':digest(seal)!=expected,'refresh_fired':'refreshed' in event}
+    out.write_text(json.dumps(dict(synthetic=True,expected_rejections=rejections,cases=cases),indent=2,sort_keys=True)+'\n')
+'''
+exec(compile(prefix+body,"fy_judge_fixture","exec"))
