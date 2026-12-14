@@ -38,6 +38,14 @@ V["afterelost"] = V["aftere"][:_last_ae] + V["aftere"][_last_ae:].replace(_conv_
 V["noenergy"] = "\n".join(ln for ln in V["aftere"].splitlines() if not ln.lstrip().startswith("!")) + "\n"
 V["lastioniclost"] = V["aftere"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   3 scf cycles and   2 bfgs steps", 1)
 V["bfgscyc4step2"] = f(els, st + st, final_pos=pos).replace("bfgs converged in   4 scf cycles and   3 bfgs steps", "bfgs converged in   4 scf cycles and   2 bfgs steps", 1)
+V["postfine"] = V["good"].replace("End final coordinates", "End final coordinates\n!    total energy              =     -100.00100000 Ry", 1)
+V["postfinf"] = V["good"].replace("End final coordinates", "End final coordinates\n     Forces acting on atoms (cartesian axes, Ry/au):\n     atom    1 type  1   force =     0.00010000    0.00000000    0.00000000\n     atom    2 type  1   force =     0.00000000    0.00000000    0.00000000\n     Total force =     0.000100     Total SCF correction =     0.000001", 1)
+V["bfgsnocnt"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged", 1)
+V["bfgszero"] = V["good"].replace("bfgs converged in   2 scf cycles and   1 bfgs steps", "bfgs converged in   0 scf cycles and   0 bfgs steps", 1)
+V["dupconv"] = V["good"].replace(_conv_ln, _conv_ln + "\n" + _conv_ln, 1)
+V["dupconvafter"] = V["aftere"].replace(_conv_ln, _conv_ln + "\n" + _conv_ln, 1)
+V["badcnum"] = f(els, st + [(-100.002, 0.005, 0.2)], mid_pos=pos, final_pos=pos).replace("number of scf cycles    =   1", "number of scf cycles    =   2", 1)
+V["singleban"] = f(els, st[:1], final_pos=pos).replace("     bfgs converged in", "     BFGS Geometry Optimization\n     Energy error            =      1.0E-08 Ry\n     Gradient error          =      1.0E-05 Ry/Bohr\n\n     bfgs converged in", 1)
 with open(os.path.join(out, "verdict.txt"), "w") as fh:
     for k, txt in V.items():
         p = os.path.join(out, k + ".out")
@@ -146,8 +154,8 @@ mkfake; rm "$T/src/R0.txt"; rc=$(run 307); chk 3 '[ "$rc" = 2 ] && [ ! -s "$T/ra
 mkfake; rm "$T/src/SHA256SUMS"; rc=$(run 308); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "SRC 에 SHA256SUMS 없음" "$(J 308)/STOPPED.txt"'
 mkfake; (cd "$T/src" && sha256sum manifest.json R0.txt > SHA256SUMS); MK_SUMS_SHA=$(sha256sum "$T/src/SHA256SUMS" | awk '{print $1}'); rc=$(run 306); chk 3 '[ "$rc" = 3 ] && [ ! -s "$T/ran.txt" ] && grep -q "봉인에 NN_\*.in 이 없다" "$(J 306)/STOPPED.txt"'
 # ④ R1 맞대기 — 같은 출력에서 실행기 성공 (rc 0) ⇔ 파이썬 r1_check 통과 · 표에 통과 · 걸림이 둘 다 있다
-chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 3 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt"'
-for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2; do
+chk 4 '[ "$(grep -c " relax 1$" "$T/outs/verdict.txt")" = 4 ] && grep -qx "good relax 1" "$T/outs/verdict.txt" && grep -qx "aftere relax 1" "$T/outs/verdict.txt" && grep -qx "bfgscyc4step2 relax 1" "$T/outs/verdict.txt" && grep -qx "singleban relax 1" "$T/outs/verdict.txt"'
+for v in good nobfgs maxstep lastnc nodone both midnc donemiss noconv lastlost aftere afterelost noenergy lastioniclost bfgscyc4step2 postfine postfinf bfgsnocnt bfgszero dupconv dupconvafter badcnum singleban; do
   mkfake; rc=$(run 40 MODE_01_gb_relax=$v); want=$(sed -n "s/^$v relax //p" "$T/outs/verdict.txt")
   chk "4 $v" "[ \"\$( [ \"$rc\" = 0 ] && echo 1 || echo 0)\" = \"$want\" ]"
   [ "$want" = 0 ] && chk "4 $v" '[ "$rc" = 4 ] && ! grep -q 02_open_relax "$T/ran.txt" && grep -q "STOP 01_gb_relax rc=4" "$(J 40)/STOPPED.txt" && grep -q "^RC=4 " "$(J 40)/done.txt"'
@@ -250,7 +258,7 @@ mkfake; rc=$(run 1116 PROBE=1 PROBE_S=360 PROBE_REST_S=0 MODE_01_gb_relax=probe 
 mkfake; rc=$(run 1201 FAKE_RC_01_gb_relax=7); OLD=$(J 1201)
 chk "12a P0-3 첫 실행 rc=7 영수증 없음" '[ "$rc" = 7 ] && [ ! -e "$OLD/01_gb_relax.receipt" ]'
 KEEP_HOME=1 mkfake; rc=$(run 1202 RUN_DIR="$OLD")
-chk "12a P0-3 rc=7 뒤 재개 → 건너뛰기/승격 금지 (rc=4 · 02 안 돎 · 영수증 없음 + 이전 STOP 보존)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음" "$OLD/STOPPED.txt" && grep -q "이전 STOP 보존: STOP 01_gb_relax rc=7" "$OLD/chain.log"'
+chk "12a P0-3 rc=7 뒤 재개 → 건너뛰기/승격 금지 (rc=4 · 02 안 돎 · 영수증 없음 + 이전 STOP·done RC=7 보존 · resume_refused.log 기록)" '[ "$rc" = 4 ] && [ ! -s "$T/ran.txt" ] && grep -q "성공 영수증 없음" "$OLD/STOPPED.txt" && grep -q "이전 STOP 보존: STOP 01_gb_relax rc=7" "$OLD/chain.log" && grep -q "^RC=7 " "$OLD/done.txt" && grep -q "^RC=7$" "$OLD/01_gb_relax.postcheck" && [ -s "$OLD/resume_refused.log" ]'
 # 12b P0-3: 성공 영수증 있는 단계의 출력 1바이트 변조 → 재개 거부 (rc=4)
 mkfake; rc=$(run 1203 MODE_02_open_relax=nodone); OLD=$(J 1203)
 chk "12b P0-3 01 성공 영수증 생성" '[ -s "$OLD/01_gb_relax.receipt" ] && grep -q "^RC=0$" "$OLD/01_gb_relax.receipt"'

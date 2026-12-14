@@ -93,8 +93,12 @@ if [ -s running.txt ]; then
 fi
 if [ "$PROBE" != 1 ] && [ -e r0_probe.txt ]; then echo "STOP: 탐침 폴더 (r0_probe.txt) — 본 런의 이어 돌리기에 못 쓴다 (본 런은 새 폴더 · 폴더는 안 건드림)"; exit 2; fi
 stop() { echo "$2" > STOPPED.txt; echo "RC=$1 WALL_S=0" > done.txt; echo "$2"; exit "$1"; }
+PREV_DONE=""
 [ -s STOPPED.txt ] && echo "[$(date '+%F %T')] 이전 STOP 보존: $(head -1 STOPPED.txt)" >> chain.log
-[ -s done.txt ] && echo "[$(date '+%F %T')] 이전 done 보존: $(head -1 done.txt)" >> chain.log
+if [ -s done.txt ]; then
+  PREV_DONE=$(cat done.txt)
+  echo "[$(date '+%F %T')] 이전 done 보존: $(head -1 done.txt)" >> chain.log
+fi
 rm -f done.txt STOPPED.txt
 echo "${SLURM_JOB_ID:-0} $(hostname) $$" > running.txt
 trap 'rm -f running.txt; [ -n "${SMI:-}" ] && kill "$SMI" 2>/dev/null' EXIT
@@ -216,21 +220,48 @@ touch gpumem.csv
 nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits -l "$([ "$PROBE" = 1 ] && echo 2 || echo 5)" >> gpumem.csv 2>/dev/null & SMI=$!
 
 calc_of() { local c; c=$(grep -aoE "calculation *= *'[a-z-]+'" "$1" | head -1 | grep -oE "'[a-z-]+'" | tr -d "'"); echo "${c:-scf}"; }
-last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles 대응 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1)
-  awk '
-    BEGIN { ne=0; n_bad_e=0; n_hdr=0; n_f=0; bfgs_cyc=0; conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0; in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0 }
-    /Begin final coordinates/ { in_fin=1 }
-    in_fin { next }
-    /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/ {
-      if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles/)) {
-        s = substr($0, RSTART, RLENGTH)
-        sub(/^bfgs converged in[ \t]+/, "", s)
-        sub(/[ \t]+scf cycles$/, "", s)
-        bfgs_cyc = s + 0
+last_scf_conv_ok() {  # $1 = 출력 · $2 = calculation — 모든 이온 단계 SCF 유한 에너지·수렴 문구·BFGS SCF cycles·카운터·후행 기록 검사 (에너지 앞/뒤 형식 모두 지원 · FR P0 / FU P0·P2-1 / FX P1-1)
+  awk -v calc="${2:-}" '
+    BEGIN {
+      ne=0; n_bad_e=0; n_hdr=0; n_f=0; n_conv_total=0; dup_conv=0
+      bfgs_seen=0; bfgs_cyc=0; bfgs_bad=0; seen_post_bfgs=0; after_post_bfgs=0
+      cnum_cnt=0; cnum_bad=0; pre_pos=0; post_fin_e=0; post_fin_f=0; post_fin_conv=0
+      conv_before=0; last_e_conv=0; after_e_open=0; new_step_after_e=0; missing_prev=0
+      in_fin=0; e_in_step=0; f_in_step=0; after_pos=0; missing_e=0
+    }
+    /Begin final coordinates/ {
+      in_fin=1
+      if (after_pos && !e_in_step) missing_e = 1
+      next
+    }
+    in_fin {
+      if (calc == "relax") {
+        if ($0 ~ /^[ \t]*![ \t]+total energy[ \t]*=/) post_fin_e++
+        else if ($0 ~ /^[ \t]*Forces acting on atoms/) post_fin_f++
+        else if ($0 ~ /convergence has been achieved/) post_fin_conv++
       }
       next
     }
+    /bfgs converged/ {
+      bfgs_seen++
+      if (match($0, /bfgs converged in[ \t]+[0-9]+[ \t]+scf cycles and[ \t]+[0-9]+[ \t]+bfgs steps/)) {
+        s = substr($0, RSTART, RLENGTH)
+        sub(/^bfgs converged in[ \t]+/, "", s)
+        sub(/[ \t]+scf cycles.*/, "", s)
+        bc = s + 0
+        if (bc < 1) bfgs_bad = 1
+        else bfgs_cyc = bc
+      } else {
+        bfgs_bad = 1
+      }
+      if (after_pos && !e_in_step) missing_e = 1
+      seen_post_bfgs = 1
+      after_e_open = 0
+      conv_before = 0
+      next
+    }
     /^[ \t]*![ \t]+total energy[ \t]*=/ {
+      if (seen_post_bfgs) after_post_bfgs = 1
       if ($0 !~ /^[ \t]*![ \t]+total energy[ \t]+=[ \t]*-?[0-9]+(\.[0-9]+)?[ \t]+Ry([ \t]*$|[ \t])/) { n_bad_e++; next }
       if (ne > 0 && last_e_conv == 0) missing_prev = 1
       ne++
@@ -238,17 +269,27 @@ last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너�
       f_in_step = 0
       after_pos = 0
       new_step_after_e = 0
-      last_e_conv = (conv_before > 0 ? 1 : 0)
+      last_e_conv = (conv_before == 1 ? 1 : 0)
+      if (conv_before > 1) dup_conv = 1
       conv_before = 0
       after_e_open = 1
       next
     }
     /convergence has been achieved/ {
-      if (after_e_open) { last_e_conv = 1; after_e_open = 0 }
-      else { conv_before++ }
+      if (seen_post_bfgs) after_post_bfgs = 1
+      n_conv_total++
+      if (after_e_open) {
+        if (last_e_conv != 0) dup_conv = 1
+        last_e_conv = 1
+        after_e_open = 0
+      } else {
+        conv_before++
+        if (conv_before > 1) dup_conv = 1
+      }
       next
     }
     /^[ \t]*Self-consistent Calculation([ \t]|$)/ {
+      if (seen_post_bfgs) after_post_bfgs = 1
       if (n_hdr > 0 && !after_pos && !e_in_step) missing_e = 1
       n_hdr++
       e_in_step = 0
@@ -260,9 +301,25 @@ last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너�
       next
     }
     /^[ \t]*Forces acting on atoms/ {
+      if (seen_post_bfgs) after_post_bfgs = 1
       n_f++
       if (!e_in_step || f_in_step) missing_e = 1
       f_in_step = 1
+      after_e_open = 0
+      conv_before = 0
+      next
+    }
+    /^[ \t]*number of scf cycles[ \t]*=/ {
+      if (!e_in_step) missing_e = 1
+      if (match($0, /^[ \t]*number of scf cycles[ \t]*=[ \t]*[0-9]+[ \t]*$/)) {
+        v = $0
+        sub(/^.*=[ \t]*/, "", v)
+        sub(/[ \t]*$/, "", v)
+        cnum_cnt++
+        if ((v + 0) != cnum_cnt) cnum_bad = 1
+      } else {
+        cnum_bad = 1
+      }
       after_e_open = 0
       conv_before = 0
       next
@@ -271,7 +328,8 @@ last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너�
       after_e_open = 0
       conv_before = 0
       if ($0 ~ /^[ \t]*ATOMIC_POSITIONS/) {
-        if ((ne > 0 || n_hdr > 0 || n_f > 0) && !e_in_step) missing_e = 1
+        pre_pos++
+        if (!e_in_step) missing_e = 1
         if (ne > 0) new_step_after_e = 1
         e_in_step = 0
         f_in_step = 0
@@ -280,29 +338,38 @@ last_scf_conv_ok() {  # $1 = 출력 — 모든 이온 단계 SCF 유한 에너�
       next
     }
     END {
-      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev) exit 1
+      if (ne == 0 || n_bad_e > 0 || missing_e || new_step_after_e || missing_prev || dup_conv || after_post_bfgs || cnum_bad) exit 1
+      if (n_conv_total != ne) exit 1
       if (n_hdr > 0 && n_hdr != ne) exit 1
       if (n_f > 0 && n_f != ne) exit 1
-      if (bfgs_cyc > 0 && ne != bfgs_cyc) exit 1
+      if (calc == "relax" || calc == "vc-relax") {
+        if (bfgs_seen != 1 || bfgs_bad || bfgs_cyc < 1 || ne != bfgs_cyc) exit 1
+        if (cnum_cnt > 0 && cnum_cnt != bfgs_cyc - 1) exit 1
+        if (pre_pos > 0 && pre_pos != bfgs_cyc - 1) exit 1
+        if (pre_pos > 0 && cnum_cnt != pre_pos) exit 1
+        if (calc == "relax" && (post_fin_e > 0 || post_fin_f > 0 || post_fin_conv > 0)) exit 1
+      } else {
+        if (bfgs_bad || (bfgs_cyc > 0 && ne != bfgs_cyc)) exit 1
+      }
       exit !(last_e_conv == 1)
     }
   ' "$1"
 }
 ok_out() {  # $1 = 출력 · $2 = calculation — 카드 R1 (r1_check 와 같은 규칙)
   [ -s "$1" ] && grep -aq "JOB DONE" "$1" && ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" || return 1
-  last_scf_conv_ok "$1" || return 1
+  last_scf_conv_ok "$1" "$2" || return 1
   case $2 in relax|vc-relax) grep -aq "bfgs converged" "$1" && ! grep -aq "maximum number of steps has been reached" "$1" || return 1;; esac
   return 0
 }
 why_bad() {  # $1 = 출력 · $2 = calculation → 못 넘은 까닭 (한 줄)
-  local w=""
+  local w="" c_chk="$2"
   [ -s "$1" ] || { echo "출력 없음"; return; }
   case $2 in relax|vc-relax)
-    grep -aq "bfgs converged" "$1" || w="$w · bfgs converged 없음"
+    grep -aq "bfgs converged" "$1" || { w="$w · bfgs converged 없음"; c_chk="scf"; }
     grep -aq "maximum number of steps has been reached" "$1" && w="$w · 최대 스텝";; esac
   grep -aq "convergence NOT achieved" "$1" && w="$w · SCF 미수렴"
   grep -aq "convergence has been achieved" "$1" || w="$w · 수렴 줄 없음"
-  ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" && ! last_scf_conv_ok "$1" && w="$w · 마지막 SCF 수렴 줄 없음"
+  ! grep -aq "convergence NOT achieved" "$1" && grep -aq "convergence has been achieved" "$1" && ! last_scf_conv_ok "$1" "$c_chk" && w="$w · 마지막 SCF 수렴 줄 없음"
   grep -aq "JOB DONE" "$1" || w="$w · JOB DONE 없음"
   echo "${w# · }"
 }
@@ -392,26 +459,32 @@ write_step_postcheck() {  # $1 = 단계 이름 · $2 = 입력 파일 · $3 = 실
   cur_out=$(sha256sum "$n.out" | awk '{print $1}') || return 1
   printf 'STEP=%s\nRC=%s\nPOSTCHECK=ok\nIN_SHA256=%s\nPP_SHA256=%s\nOUT_SHA256=%s\nRUNTIME_SHA256=%s\n' "$n" "$frc" "$cur_in" "$PP_LIST_SHA" "$cur_out" "$RUNTIME_SHA256" > "$tmp" && mv -f "$tmp" "$n.postcheck"
 }
-T0=$(date +%s); rc=0
+T0=$(date +%s); rc=0; RESUMED_RAN=0; PRESERVE_DONE=0
 for f in $STEPS; do
   n=${f%.in}; c=$(calc_of "$f")
   if [ -e "$n.tainted" ]; then
     rc=3
+    [ "$RESUMED_RAN" = 0 ] && [ -n "$PREV_DONE" ] && PRESERVE_DONE=1
     echo "STOP $n — 이전 실행에서 PP/입력 사후 검증 불일치 이력 ($n.tainted) — 재개/재사용 금지 (새 폴더로 재실행)" > STOPPED.txt
+    echo "[$(date '+%F %T')] 재개 거부 $n (오염 이력 $n.tainted · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
     echo "[$(date '+%F %T')] 멈춤 $n (오염 이력 $n.tainted · 재개 거부)" >> chain.log; break
   fi
   if [ -s "$n.out" ]; then
     if step_receipt_ok "$n" "$f" && ok_out "$n.out" "$c"; then echo "[$(date '+%F %T')] 건너뜀 $n (이미 성공 · 영수증 일치)" >> chain.log; continue; fi
     if finished "$n.out"; then
       rc=4
+      [ "$RESUMED_RAN" = 0 ] && [ -n "$PREV_DONE" ] && PRESERVE_DONE=1
       if ok_out "$n.out" "$c"; then
         echo "STOP $n — 성공 영수증 없음 또는 불일치 (이전 rc≠0 · 입력/PP/출력 불일치 가능) · 자동 승격/다시 돌리지 않는다" > STOPPED.txt
+        echo "[$(date '+%F %T')] 재개 거부 $n (영수증 없음/불일치 · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
         echo "[$(date '+%F %T')] 멈춤 $n (영수증 없음 · 다시 안 돎)" >> chain.log; break
       fi
       echo "STOP $n — 이미 끝까지 돌고 실패한 단계 ($(why_bad "$n.out" "$c")) · 다시 돌리지 않는다 (카드 R1 다시 돌리기는 1저자 결정 · 새 입력 · 새 폴더)" > STOPPED.txt
+      echo "[$(date '+%F %T')] 재개 거부 $n (옛 실패 · 이전 done 보존: ${PREV_DONE:-없음})" >> resume_refused.log
       echo "[$(date '+%F %T')] 멈춤 $n (옛 실패 · 다시 안 돎)" >> chain.log; break
     fi
   fi
+  RESUMED_RAN=1
   ts=$(date +%Y%m%d_%H%M%S)
   for x in "$n.out" "$n.err" "tmp_$n" "$n.receipt" "$n.postcheck"; do
     if [ -e "$x" ]; then
@@ -475,5 +548,6 @@ for f in $STEPS; do
   rm -rf "./tmp_$n"
   echo "[$(date '+%F %T')] 끝 $n ($c · gpumem 줄 $(( $(wc -l < gpumem.csv) )))" >> chain.log
 done
+[ "$PRESERVE_DONE" = 1 ] && [ -n "$PREV_DONE" ] && printf '%s\n' "$PREV_DONE" > done.txt ||
 echo "RC=$rc WALL_S=$(( $(date +%s) - T0 ))" > done.txt
 exit $rc

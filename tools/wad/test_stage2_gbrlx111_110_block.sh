@@ -195,7 +195,7 @@ if ! cmp -s "\$ESPRESSO_PSEUDO/P.pbe-n-rrkjus_psl.1.0.0.UPF" "$T/fakeP"; then ec
 if grep -q 'midrun changed' "\$4" 2>/dev/null; then touch "$CUR/changed_was_read"; fi
 echo '!    total energy              =      -1.000 Ry'
 echo 'convergence has been achieved'
-echo 'bfgs converged'
+echo 'bfgs converged in 1 scf cycles and 0 bfgs steps'
 echo 'JOB DONE.'
 exit 0
 EOF
