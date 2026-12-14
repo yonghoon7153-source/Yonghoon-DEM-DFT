@@ -1,0 +1,88 @@
+COAT3B0R2-HOLD-1214 INDEPENDENT RECOMPUTATION & AUDIT (NO NEW RUNS · NO THRESHOLD CHANGES)
+
+[S1] CHECKSUMS & 21-FILE CODE PINS
+  docs/reviews/rebuttal_coating3b0r2_hold_request_20261214.md: bytes=6056 sha256=608b01bd20e9a6a0572dfb67d00ae2f9b697dcf50b66cc36032d456bd7a01fbf
+  docs/reviews/coating_stage3b0_r2_prereg_draft_20261213.md: bytes=38240 sha256=7e206f0ce83c2dc5d63b290049a7ef45b97447f1b9b7abec783a1a2f153f35b1
+  docs/data/coating_stage3b0_r2_20261214/README.md: bytes=5319 sha256=a04ab0e22ec4053a99cd384990fd2c34cdb19cda39f8c4165d892b1f63b9f51c
+  docs/data/coating_stage3b0_r2_20261214/recheck_20261214.json: bytes=13089 sha256=b9b280f3f785462ea9ce02e21c6690217e2cd974d5d7bc44c8c63cfcb47ddbd7
+  docs/reviews/coating_stage3b0_r2_run_20261213/s3b0_r2_run.sh: bytes=41266 sha256=dab8e83a41c2ddb799b474db1870f36ff2d7f0421fe5e61d530a4ad90ae225a1
+  return_406840/SHA256SUMS.txt: verified=9/9 bad=[]
+  s3b0_r2_run.sh 21-file pins vs repo: matched=21/21 bad=[]
+  summary provenance hashes vs repo: matched=25/25 bad=[]
+
+[S2] PINNED EVALUATOR RECOMPUTATION VS RECHECK & SUMMARY
+  evaluator_sha256_matches_recheck = True (ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33)
+  verdict: ev=3B0_R2_HOLD recheck=3B0_R2_HOLD summ=3B0_R2_HOLD
+  gates:   ev={'G3B0-R2-L': False, 'G3B0-R2-NEG': True, 'G3B0-R2-C': False} recheck={'G3B0-R2-L': False, 'G3B0-R2-NEG': True, 'G3B0-R2-C': False} summ={'G3B0-R2-L': False, 'G3B0-R2-NEG': True, 'G3B0-R2-C': False}
+  arm_statuses_exact_match = True
+  details_ev_eq_recheck    = True
+  details_ev_eq_summary    = True
+  summary_consistency      = {'pass': False, 'errors': ['recomputed_G3B0_R2_L_not_true'], 'verdict': None}
+  summary_consistency_matches_recheck = True
+  3B-1_r2_prereq_auto_block: verdict=3B1_R2_HOLD G3B0-R2-PREREQ=False
+
+[S3] INDEPENDENT PURE-PYTHON RECOMPUTATION FROM RAW ARM RECEIPTS
+  L[S3B0R2_C18_MU50_DT36_S202]: sp=0.000000e+00 (se=0.0e+00, st1=0.0e+00, blade=0.000000e+00, st2=0.0e+00) reg_res=2.661e-14 step_res=5.370e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=True
+  L[S3B0R2_C24_MU50_DT24H_S202]: sp=0.000000e+00 (se=0.0e+00, st1=0.0e+00, blade=0.000000e+00, st2=0.0e+00) reg_res=1.410e-13 step_res=5.370e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=True
+  L[S3B0R2_C24_MU50_DT24_S202]: sp=6.839133e-22 (se=0.0e+00, st1=0.0e+00, blade=6.839133e-22, st2=0.0e+00) reg_res=9.365e-14 step_res=5.433e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=False
+  L[S3B0R2_C24_MU50_DT36_S202]: sp=0.000000e+00 (se=0.0e+00, st1=0.0e+00, blade=0.000000e+00, st2=0.0e+00) reg_res=7.570e-14 step_res=5.391e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=True
+  L[S3B0R2_C36_MU50_DT36H_S202]: sp=1.690536e-22 (se=0.0e+00, st1=0.0e+00, blade=1.690536e-22, st2=0.0e+00) reg_res=1.610e-13 step_res=5.360e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=False
+  L[S3B0R2_C36_MU50_DT36_S101]: sp=1.511512e-23 (se=0.0e+00, st1=0.0e+00, blade=1.511512e-23, st2=0.0e+00) reg_res=1.457e-13 step_res=5.391e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=False
+  L[S3B0R2_C36_MU50_DT36_S202]: sp=0.000000e+00 (se=0.0e+00, st1=0.0e+00, blade=0.000000e+00, st2=0.0e+00) reg_res=1.921e-13 step_res=5.391e-17 max_Pi=0.0e+00 cum_E_exit=0.0e+00 ok_res=True ok_pi=True ok_sp=True
+  indep_L_fail_arms (3) = ['S3B0R2_C24_MU50_DT24_S202', 'S3B0R2_C36_MU50_DT36H_S202', 'S3B0R2_C36_MU50_DT36_S101']
+  max_reg_res_among_3_fail_arms = 1.609994e-13; max_reg_res_all_7_arms = 1.921118e-13
+  NEG[S3B0R2_C36_MU50_DT36_S202]: pass=True att=0 sep=7 ex=0 bar_th=0.0 hold_free_jbn=0
+  NEG[S3B0R2_C36_MU50_DT36_S101]: pass=True att=0 sep=7 ex=0 bar_th=0.0 hold_free_jbn=0
+  C[dt36_pair.P_bar_W]: base=0.470215304845 fine=0.490095024257 rel=4.056299% pass=True diff_vs_recheck=0.000e+00
+  C[dt36_pair.P_dwell]: base=0.466284669745 fine=0.491885646798 rel=5.204660% pass=False diff_vs_recheck=0.000e+00
+  C[dt24_pair.P_bar_W]: base=0.532642416888 fine=0.549404997764 rel=3.051043% pass=True diff_vs_recheck=0.000e+00
+  C[dt24_pair.P_dwell]: base=0.477691977708 fine=0.495474527132 rel=3.588994% pass=True diff_vs_recheck=0.000e+00
+  C[grid_18_24_36.P_bar_W]: x=[0.539428,0.519085,0.470215] d1=-0.020343 d2=-0.048870 d1_rel=4.3263% d2_rel=10.3930% R=0.416271 ga=False sat=False ord=False pass=False diff_vs_recheck=(R:0.00e+00,d2:0.00e+00)
+  C[grid_18_24_36.P_dwell]: x=[0.494636,0.488481,0.466285] d1=-0.006155 d2=-0.022196 d1_rel=1.3200% d2_rel=4.7602% R=0.277303 ga=True sat=False ord=False pass=False diff_vs_recheck=(R:0.00e+00,d2:0.00e+00)
+  C[grid_18_24_36.I_pinch]: x=[0.798477,0.808983,0.532232] d1=+0.010506 d2=-0.276751 d1_rel=1.9739% d2_rel=51.9982% R=0.037961 ga=False sat=False ord=False pass=False diff_vs_recheck=(R:0.00e+00,d2:0.00e+00)
+
+[S4] R2 ANALYSIS: 100% sum_pos_blade, ULP(k_ga) VS ULP(max_w_b), LOCKED-KERNEL COUNTEREXAMPLE
+  S3B0R2_C24_MU50_DT24_S202: sum_pos_blade=6.839133e-22 | max_w_b=9.6690e-05 (ulp=1.355e-20, spb/ulp=0.0505) | ke_rel=5.6406e-06 (ulp=8.470e-22, spb/ulp=0.8074) | moving_blade_pos_steps=17272
+  S3B0R2_C36_MU50_DT36H_S202: sum_pos_blade=1.690536e-22 | max_w_b=7.9871e-05 (ulp=1.355e-20, spb/ulp=0.0125) | ke_rel=5.0914e-06 (ulp=8.470e-22, spb/ulp=0.1996) | moving_blade_pos_steps=45120
+  S3B0R2_C36_MU50_DT36_S101: sum_pos_blade=1.511512e-23 | max_w_b=6.9309e-05 (ulp=1.355e-20, spb/ulp=0.0011) | ke_rel=4.2569e-06 (ulp=8.470e-22, spb/ulp=0.0178) | moving_blade_pos_steps=18672
+  locked_kernel_counterexample[PINCH, vy_b=-0.017617]: n_pos=4/10
+    vc=1.00e-12: k_ga=5.064052e-06 (1 ULP=8.470e-22), exact=-5.000e-30 (<0), fl_w_blade=+1.701708e-23 (0.020 ULP)
+    vc=1.50e-12: k_ga=5.064052e-06 (1 ULP=8.470e-22), exact=-1.125e-29 (<0), fl_w_blade=+2.491442e-23 (0.029 ULP)
+    vc=5.10e-11: k_ga=5.064052e-06 (1 ULP=8.470e-22), exact=-1.300e-26 (<0), fl_w_blade=+9.225251e-24 (0.011 ULP)
+  locked_kernel_counterexample[RELEASE, vy_b=+0.017617]: n_pos=0/10
+  locked_kernel_counterexample[DWELL, vy_b=+0.000000]: n_pos=0/10
+
+[S5] R3: STAGE 3A tol_proj VS STAGE 3B STRICT == 0.0 & SEALED DATASETS
+  stage3a.py L1000: tol_proj = (1e-12 * U_REF) if is_arm_b else (1e-9 * max_wb)
+  stage3a.py L1002: na = float(ledger_summary["sum_pos_subproj"]) <= tol_proj
+  stage3b.py L2229: if vals["sum_pos_subproj"] != 0.0:
+  stage3b.py L2230: errs.append("sum_pos_subproj_nonzero")
+  S3B0R2_C24_MU50_DT24_S202: sum_pos=6.839e-22 vs 3A tol_proj(1e-9*max_w_b)=9.669e-14 (ratio=7.073e-09)
+  S3B0R2_C36_MU50_DT36H_S202: sum_pos=1.691e-22 vs 3A tol_proj(1e-9*max_w_b)=7.987e-14 (ratio=2.117e-09)
+  S3B0R2_C36_MU50_DT36_S101: sum_pos=1.512e-23 vs 3A tol_proj(1e-9*max_w_b)=6.931e-14 (ratio=2.181e-10)
+  sealed coating_stage3a1_20261210: sum_pos_subproj==0.0 in 11/11 arms
+  sealed coating_stage3b0_20261213: sum_pos_subproj==0.0 in 7/7 arms
+
+[S6] R4 DIAGNOSTICS: 36c SEED SCATTER, PINCHED TOPOLOGY SWITCH, DT36 VS DT36H
+  36c_seed_scatter[P_dwell]: s202=0.466285, s101=0.293144 -> rel(s202)=37.13%, rel(mean)=45.60%
+  36c_seed_scatter[P_bar_W]: s202=0.470215, s101=0.392831 -> rel(s202)=16.46%, rel(mean)=17.93%
+  36c_seed_scatter[I_pinch]: s202=0.532232, s101=0.546429 -> rel(s202)=2.67%, rel(mean)=2.63%
+  arm[S3B0R2_C18_MU50_DT36_S202]: pinched=[1, 3, 6] (n=3) P_bar_W=0.539428 P_dwell=0.494636 I_pinch=0.798477 KE_cluster=41.59% KE_pinched=5.6970%
+  arm[S3B0R2_C24_MU50_DT24H_S202]: pinched=[3, 6] (n=2) P_bar_W=0.549405 P_dwell=0.495475 I_pinch=0.846525 KE_cluster=50.32% KE_pinched=0.0098%
+  arm[S3B0R2_C24_MU50_DT24_S202]: pinched=[3, 5, 6] (n=3) P_bar_W=0.532642 P_dwell=0.477692 I_pinch=0.762298 KE_cluster=49.86% KE_pinched=15.3867%
+  arm[S3B0R2_C24_MU50_DT36_S202]: pinched=[3, 6] (n=2) P_bar_W=0.519085 P_dwell=0.488481 I_pinch=0.808983 KE_cluster=51.11% KE_pinched=0.0892%
+  arm[S3B0R2_C36_MU50_DT36H_S202]: pinched=[3, 6] (n=2) P_bar_W=0.490095 P_dwell=0.491886 I_pinch=0.629704 KE_cluster=49.94% KE_pinched=0.1259%
+  arm[S3B0R2_C36_MU50_DT36_S101]: pinched=[3, 5, 6] (n=3) P_bar_W=0.392831 P_dwell=0.293144 I_pinch=0.546429 KE_cluster=54.00% KE_pinched=6.9296%
+  arm[S3B0R2_C36_MU50_DT36_S202]: pinched=[3, 6] (n=2) P_bar_W=0.470215 P_dwell=0.466285 I_pinch=0.532232 KE_cluster=51.67% KE_pinched=0.3172%
+  diag_temporal_vs_grid[P_dwell]: C18=0.494636, C24=0.488481, C36_DT36=0.466285, C36_DT36H=0.491886; |dt36_shift|=0.025601 > |grid_d2|=0.022196 (|C36_DT36H - C24|/C36_DT36H = 0.69%)
+
+[S7] R5 & R7 AUDIT: RUNNER RUN_DIR, MANDATORY LABELS, HYGIENE
+  s3b0_r2_run.sh L17: RUN="${RUN_DIR:-$HOME/coating_stage3b0_r2_run_20261213}"
+  s3b0_r2_run.sh L346: mkdir -p "$RUN"
+  s3b0_r2_run.sh L350: echo "FAIL" > "$RUN/.dry_bench_last_status"
+  s3b0_r2_run.sh L492: echo "STATUS mode=${RUN_MODE} role=${HOST_ROLE} state=${state} ${id_tag} arms_done=${done_cnt}/7 summary=${summ} mem_avail_gb=${mem_avail}"
+  mandatory_scope_labels (9 JSONs x 6 keys = 54): bad=[]
+  target_folder_hygiene (12 files): CR_files=0 BOM_files=0 priv_leaks=[] bt64_files=['README.md']
+  readme_has_self232_premature_line = True
+  readme_mentions_sum_pos_blade = False
+  readme_sec2_explains_summary_consistency_false = False
