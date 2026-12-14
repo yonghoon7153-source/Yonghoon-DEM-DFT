@@ -169,7 +169,7 @@ M_SCR = [
  ("G0 ⑤ 순서",
   "            order = sorted(keys, key=lambda k: vals[k][0]['value']) == sorted(keys, key=lambda k: vals[k][1]['value'])",
   "            order = True"),
- ("G0 ⑥ 탈출", "            rows6[k] = abs(_dec_sub(u['value'], d['value'])) <= _to_dec(THRESH['G0_6_E3_abs'][0])", "            rows6[k] = True"),
+ ("G0 ⑥ 탈출", "            rows6[k] = _dec_sub(u['value'], d['value']).copy_abs() <= _to_dec(THRESH['G0_6_E3_abs'][0])", "            rows6[k] = True"),
  ("G0 = 여섯 다 True", "    passed = all(c['passed'] is True for c in crit.values()) and len(crit) == 6",
   "    passed = all(c['passed'] is not False for c in crit.values())"),
  # G1 – G4
@@ -391,20 +391,12 @@ M_SCR = [
   "            if 'positions' in f and f['positions'] is not None:\n"
   "                pc = np.asarray(f['positions'], float)\n"
   "                if pc.shape != (exp_nat, 3) or not np.isfinite(pc).all() or not np.allclose(pc, pu, atol=1e-4, rtol=0):\n"
-  "                    raise ValueError(f\"{f['set']}:{role}: 공통 positions 가 positions_uma/positions_dft 와 불일치한다\")\n"
-  "            a_hint = f.get('a_conv_A')\n"
-  "            if a_hint is None and f.get('cell_A') is not None:\n"
-  "                c_arr = np.asarray(f['cell_A'], float)\n"
-  "                if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:\n"
-  "                    a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)\n"
-  "            a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=a_hint)",
+  "                    raise ValueError(f\"{f['set']}:{role}: 공통 positions 가 positions_uma/positions_dft 와 불일치한다\")",
   "            pu = np.array([cell3.sub[k][i] for k, i in smap_norm], float) * ((4.0 * O.V_PRIM_DFT) ** (1.0 / 3.0) / 4.0)\n"
-  "            a_c, cellA, _, pu_aligned = _align_positions_to_smap(pu, smap_norm, cell3)\n"
   "            if pos_u is not None and pos_d is not None:\n"
   "                pu, pd = np.asarray(pos_u, float), np.asarray(pos_d, float)\n"
   "                if not np.allclose(pu, pd, atol=1e-4, rtol=0):\n"
-  "                    raise ValueError('mismatch')\n"
-  "                a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3)"),
+  "                    raise ValueError('mismatch')"),
  ("FK P0-2 G0 힘 좌표↔자리표 일치 대조",
   "    if max_d > tol_A:",
   "    if False:"),
@@ -837,7 +829,7 @@ M_SCR = [
   "                    if not _num(f['a_conv_A']) or abs(float(f['a_conv_A']) - dft_ref['a_conv_A']) > 5e-4:",
   "                    if False:"),
  ("FW P0-2 G0 역방향 무힌트 좌표 추정 격자 ↔ 봉인 host.dft 대조",
-  "                    if abs(a_c - dft_ref['a_conv_A']) / dft_ref['a_conv_A'] > 0.03:",
+  "                    if a_diag_r is not None and abs(a_diag_r - dft_ref['a_conv_A']) / dft_ref['a_conv_A'] > 0.03:",
   "                    if False:"),
  ("FW P0-2 G1 무도핑 E4 기준 봉인 host.dft 독립 도출 (G0 forward UMA 분리)",
   "        ref_u_geom = dft_host_ref['phys_geom'] if dft_host_ref is not None else (g0_e4_geoms.get('undoped') if g0_e4_geoms else None)",
@@ -889,9 +881,9 @@ M_SCR = [
  ("FZ P0-2 G0 순방향 역할 선언 a_conv_A ↔ 봉인 host.uma 대조",
   "                    if not _num(f['a_conv_A']) or abs(float(f['a_conv_A']) - uma_ref['a_conv_A']) > 5e-4:",
   "                    if False:"),
- ("FZ P0-2 G0 순방향 좌표 추정 격자 ↔ 봉인 host.uma 대조",
-  "                if abs(a_pos_f - uma_ref['a_conv_A']) / uma_ref['a_conv_A'] > 0.005:",
-  "                if False:"),
+ ("FZ P0-2 G0 공식/봉인 판독 힘 행 실제 cell_A 필수 (누락 보류)",
+  "            if require_cell_eff and cell_arr is None:",
+  "            if False:"),
  ("FZ P0-2 G0 선언 cell_A ↔ a_conv_A 내부 모순 거부",
   "                if not ok_cons:",
   "                if False:"),
@@ -919,7 +911,70 @@ M_SCR = [
  ("FZ P3 mp-fill 검증 실패 시 기존 매니페스트 파일 보존 (검증 후 쓰기)",
   "        bad = [x for x in manifest_missing(m_cand, shell_manifest=a.shell_manifest)\n               if ('MP' in x or 'mp_snapshot' in x) and x != '빈 칸 mp_snapshot.id_migration_note']\n        if bad:\n            print('⛔ MP 채움 검증 실패: ' + ' · '.join(bad))\n            return 2\n        _dump(m_cand, a.manifest)",
   "        _dump(m_cand, a.manifest)\n        bad = [x for x in manifest_missing(m_cand, shell_manifest=a.shell_manifest)\n               if ('MP' in x or 'mp_snapshot' in x) and x != '빈 칸 mp_snapshot.id_migration_note']\n        if bad:\n            print('⛔ MP 채움 검증 실패: ' + ' · '.join(bad))\n            return 2"),
+ # GC R9 봉인·0단계 진입 차단 (P0 · P1 · P2 · P3) 신규 방어선
+ ("GC P0 G0 비결속 호출 비정방 cell_A 입방 3×3×3 검증",
+  "                    if not ok_cub:",
+  "                    if False:"),
+ ("GC P0 _align_positions_to_smap 주기경계 원형 평균 정렬 (4a +A[0] 이미지 동등성)",
+  "    ang = np.angle(np.mean(np.exp(2j * np.pi * df), axis=0)) / (2.0 * np.pi)\n"
+  "    df_c = (df - ang) - np.rint(df - ang)\n"
+  "    shift_f = ang + np.median(df_c, axis=0)",
+  "    shift_f = np.mean(df, axis=0)"),
+ ("GC P0 _estimate_a_conv_from_smap 유효 쌍 없을 때 DFT 기본값 무음 폴백 금지",
+  "            if len(ok_r):\n"
+  "                a_est = float(np.median(ok_r)) * 4.0 / math.sqrt(3.0)\n"
+  "                if 4.0 <= a_est <= 8.0:\n"
+  "                    return a_est\n"
+  "    return None",
+  "            if len(ok_r):\n"
+  "                a_est = float(np.median(ok_r)) * 4.0 / math.sqrt(3.0)\n"
+  "                if 4.0 <= a_est <= 8.0:\n"
+  "                    return a_est\n"
+  "    return (4.0 * O.V_PRIM_DFT) ** (1.0 / 3.0)"),
+ ("GC P0 _estimate_a_conv_from_smap cell_A 제공 시 최소 이미지 거리 사용",
+  "                    r_real = _mic_dist(c_arr, diff_pos)",
+  "                    r_real = np.linalg.norm(diff_pos, axis=1)"),
+ ("GC P1 readout E3 원문 JSON Decimal 토큰 주입 (17자리 경계 손실 차단)",
+  "            _apply_exact_e3_decimals(raw_res, exact_res)",
+  "            pass"),
+ ("GC P1 _num 유한 Decimal 허용 (E3 원문 Decimal 형식 검증)",
+  "    if isinstance(x, Decimal):\n        return x.is_finite()",
+  "    if isinstance(x, Decimal):\n        return False"),
+ ("GC P1 _dec_sub 동적 정밀도 십진 차 (28자리 초과 경계 반올림 차단)",
+  "    with localcontext() as ctx:\n        ctx.prec = need_prec\n        return da - db",
+  "    with localcontext() as ctx:\n        ctx.prec = 28\n        return da - db"),
+ ("GC P2 MP 원본 selected 필수 핵심 필드(formula_pretty·theoretical·energy_above_hull) 누락 거부",
+  "            if req_k not in sd:",
+  "            if False:"),
+ ("GC P2 MP 원본 selected xyz_file 필수 누락 거부 (shell-fetch / xyz_file 보유 계)",
+  "        if require_xyz and 'xyz_file' not in sd:",
+  "        if False:"),
+ ("GC P3 _dump 임시 파일 + os.replace 원자적 교체 (쓰기 중단 시 원본 0바이트 손상 방지)",
+  "def _dump(obj, p):\n"
+  "    target = os.fspath(p)\n"
+  "    parent = os.path.dirname(os.path.abspath(target)) or '.'\n"
+  "    os.makedirs(parent, exist_ok=True)\n"
+  "    fd, tmp_path = tempfile.mkstemp(prefix='.tmp_li2s_', suffix='.json', dir=parent)\n"
+  "    try:\n"
+  "        with os.fdopen(fd, 'w', encoding='utf-8') as fh:\n"
+  "            json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))\n"
+  "            fh.flush()\n"
+  "            try:\n"
+  "                os.fsync(fh.fileno())\n"
+  "            except OSError:\n"
+  "                pass\n"
+  "        os.replace(tmp_path, target)\n"
+  "    except BaseException:\n"
+  "        try:\n"
+  "            os.unlink(tmp_path)\n"
+  "        except OSError:\n"
+  "            pass\n"
+  "        raise",
+  "def _dump(obj, p):\n"
+  "    with open(p, 'w', encoding='utf-8') as fh:\n"
+  "        json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))"),
 ]
+
 
 # ── dissolution_energy (껍질 LP · 껍질 후보 갈래) ───────────────────────────────
 M_DIS = [

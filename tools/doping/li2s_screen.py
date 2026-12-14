@@ -50,8 +50,9 @@ import os
 import posixpath
 import re
 import sys
+import tempfile
 from datetime import date
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, localcontext
 
 import numpy as np
 
@@ -243,6 +244,8 @@ Undefined = O.Undefined
 
 # ---------------------------------------------------------------- 값 형식
 def _num(x):
+    if isinstance(x, Decimal):
+        return x.is_finite()
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
 
 
@@ -330,7 +333,17 @@ def _to_dec(x):
 
 
 def _dec_sub(a, b):
-    return _to_dec(a) - _to_dec(b)
+    da, db = _to_dec(a), _to_dec(b)
+    if da == 0 or db == 0:
+        return da - db
+    ta, tb = da.as_tuple(), db.as_tuple()
+    exp_span = abs(ta.exponent - tb.exponent)
+    if exp_span > 1000:
+        raise TypedError(f'십진수 지수 범위 초과: {da!r}, {db!r}')
+    need_prec = max(28, len(ta.digits) + len(tb.digits) + exp_span + 8)
+    with localcontext() as ctx:
+        ctx.prec = need_prec
+        return da - db
 
 
 def _dec_cmp(a, b):
@@ -978,8 +991,8 @@ def _check_mp_cross_system_and_feasibility(valid_entries, cs_req, *, prefix=''):
     return errs
 
 
-def _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10):
-    """FW P2: 원본 shell_manifest 의 selected 중복 설명 필드(formula_pretty 등)가 정본 docs 및 재계산 결과와 일치하는지 교차 대조."""
+def _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10, *, require_xyz=False):
+    """FW P2 + GC P2: 원본 shell_manifest 의 selected 핵심 필드(formula_pretty·theoretical·energy_above_hull·xyz_file) 필수화 및 docs 정본 교차 대조."""
     import dissolution_energy as DE
     doc_by_id = {d['material_id']: d for d in r_docs if isinstance(d, dict) and _nonblank_str(d.get('material_id'))}
     re_sel_by_id = {d['material_id']: d for d in DE.select_shell([_mp_doc_record(d) for d in r_docs], window)}
@@ -988,6 +1001,11 @@ def _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10):
         cd = doc_by_id.get(mid)
         if cd is None:
             continue
+        for req_k in ('formula_pretty', 'theoretical', 'energy_above_hull'):
+            if req_k not in sd:
+                return f'MP 원본 shell 계 {c}.selected[{mid}] 필수 필드 {req_k} 누락'
+        if require_xyz and 'xyz_file' not in sd:
+            return f'MP 원본 shell 계 {c}.selected[{mid}] 필수 필드 xyz_file 누락'
         for fk in ('formula_pretty', 'theoretical', 'nsites', 'spacegroup'):
             if fk in sd and sd[fk] != cd.get(fk):
                 return f'MP 원본 shell 계 {c}.selected[{mid}] 필드 {fk} ({sd[fk]!r}) ≠ docs 정본 ({cd.get(fk)!r})'
@@ -1368,7 +1386,11 @@ def manifest_missing(m, root=ROOT, shell_manifest=None, pseudo_dir=None, *, requ
                         miss.append(f'원본 shell: {r_err}')
                     else:
                         valid_raw_mp[c] = {'docs': r_docs, 'selected': r_sel_ids}
-                        p_err = _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10)
+                        c_req_xyz = (
+                            (isinstance(sm_raw.get('what'), str) and 'shell-fetch' in sm_raw.get('what'))
+                            or any(isinstance(sd_, dict) and 'xyz_file' in sd_ for sd_ in r_sel)
+                        )
+                        p_err = _check_mp_raw_selected_payload(c, r_docs, r_sel, window=0.10, require_xyz=c_req_xyz)
                         if p_err:
                             miss.append(p_err)
                         r_doc_map = _mp_norm_doc_map(r_docs)
@@ -1545,7 +1567,7 @@ def _mic_dist(cellA, d):
     return best
 
 
-def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None, symbols=None):
+def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None, symbols=None, cell_A=None):
     """이완 뒤 자리 검사 (카드 §11 '결함마다 최근접 자리 배정 · 변위 > 1.0 Å 또는 배정이 바뀌면 site_reconstructed').
     원자마다 이상 자리 (8c · 4a · 4b 전부) 중 최근접에 배정하고 원소별 자리 점유 (Li→8c · S→4a · 도펀트→목표 자리) 와
     결함 집합 (도펀트 자리 · 빈 8c · 찬 4b · 빈 4a) 을 앞뒤로 비교한다. 호스트 Li↔S 맞바꿈 (안티사이트) ·
@@ -1560,10 +1582,14 @@ def site_check(positions, cell, a_conv, smap, dopant_atoms, thr_A=None, symbols=
     dop_set = {int(d) for d in dopant_atoms}
     if any(d < 0 or d >= len(pos) for d in dop_set):
         raise ValueError(f'도펀트 원자 번호 범위 밖: {dopant_atoms}')
-    cellA = cell.L * (a_conv / 4.0)
+    cellA = np.asarray(cell_A, float) if cell_A is not None else cell.L * (a_conv / 4.0)
     table = [(k, i) for k in O.KINDS for i in range(len(cell.sub[k]))]
     col = {key: n for n, key in enumerate(table)}
-    sp = np.vstack([np.asarray(cell.sub[k], float) * (a_conv / 4.0) for k in O.KINDS])
+    if cell_A is not None:
+        invL = np.linalg.inv(cell.L)
+        sp = np.vstack([(np.asarray(cell.sub[k], float) @ invL) @ cellA for k in O.KINDS])
+    else:
+        sp = np.vstack([np.asarray(cell.sub[k], float) * (a_conv / 4.0) for k in O.KINDS])
     assign, disp = [], np.zeros(len(pos))
     for i, r in enumerate(pos):
         dd = _mic_dist(cellA, r - sp)
@@ -3080,39 +3106,64 @@ def force_rmse(F1, F2, idx=None, norm='vector'):
     raise OpenDecision(f'힘 RMSE 노름 {norm!r} — D07 선택지 밖')
 
 
-def _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None):
+def _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None, cell_A=None):
+    """진단용 4a–8c 최근접 결합 길이 기반 격자 추정 (GC P0: cell_A 제공 시 최소 이미지 거리 사용 · 유효 쌍 없으면 None)."""
     if a_conv_hint is not None and _num(a_conv_hint) and float(a_conv_hint) > 0:
         return float(a_conv_hint)
     ideal_u = np.array([cell3.sub[k][i] for k, i in smap_norm], float)
     idx_4a = [n for n, (k, _) in enumerate(smap_norm) if k == '4a']
     idx_8c = [n for n, (k, _) in enumerate(smap_norm) if k == '8c']
     if idx_4a and idx_8c:
-        d_int = np.linalg.norm(ideal_u[idx_4a][:, None, :] - ideal_u[idx_8c][None, :, :], axis=2)
+        invL = np.linalg.inv(cell3.L)
+        du = ideal_u[idx_4a][:, None, :] - ideal_u[idx_8c][None, :, :]
+        dfu = du @ invL
+        dfu = dfu - np.rint(dfu)
+        d_int = np.linalg.norm(dfu @ cell3.L, axis=2)
         ii, jj = np.where(np.abs(d_int - math.sqrt(3.0)) < 1e-6)
         if len(ii):
-            r_real = np.linalg.norm(pu[np.array(idx_4a)[ii]] - pu[np.array(idx_8c)[jj]], axis=1)
+            diff_pos = pu[np.array(idx_4a)[ii]] - pu[np.array(idx_8c)[jj]]
+            if cell_A is not None:
+                c_arr = np.asarray(cell_A, float)
+                if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:
+                    r_real = _mic_dist(c_arr, diff_pos)
+                else:
+                    r_real = np.linalg.norm(diff_pos, axis=1)
+            else:
+                r_real = np.linalg.norm(diff_pos, axis=1)
             ok_r = r_real[(r_real > 1.0) & (r_real < 4.0)]
             if len(ok_r):
                 a_est = float(np.median(ok_r)) * 4.0 / math.sqrt(3.0)
                 if 4.0 <= a_est <= 8.0:
                     return a_est
-    return (4.0 * O.V_PRIM_DFT) ** (1.0 / 3.0)
+    return None
 
 
-def _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=None):
-    a_c = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=a_conv_hint)
-    cellA = cell3.L * (a_c / 4.0)
+def _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=None, cell_A=None):
+    ideal_u = np.array([cell3.sub[k][i] for k, i in smap_norm], float)
+    if cell_A is not None:
+        cellA = np.asarray(cell_A, float)
+        if a_conv_hint is not None and _num(a_conv_hint) and float(a_conv_hint) > 0:
+            a_c = float(a_conv_hint)
+        else:
+            a_c = (4.0 * abs(float(np.linalg.det(cellA))) / 27.0) ** (1.0 / 3.0)
+        ideal_A = (ideal_u @ np.linalg.inv(cell3.L)) @ cellA
+    else:
+        a_est = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=a_conv_hint)
+        a_c = a_est if a_est is not None else (4.0 * O.V_PRIM_DFT) ** (1.0 / 3.0)
+        cellA = cell3.L * (a_c / 4.0)
+        ideal_A = ideal_u * (a_c / 4.0)
     inv_cell = np.linalg.inv(cellA)
-    ideal_A = np.array([cell3.sub[k][i] for k, i in smap_norm], float) * (a_c / 4.0)
     df = (pu - ideal_A) @ inv_cell
-    shift_f = np.median(df - np.rint(df), axis=0)
+    ang = np.angle(np.mean(np.exp(2j * np.pi * df), axis=0)) / (2.0 * np.pi)
+    df_c = (df - ang) - np.rint(df - ang)
+    shift_f = ang + np.median(df_c, axis=0)
     pu_aligned = pu - shift_f @ cellA
     return a_c, cellA, ideal_A, pu_aligned
 
 
-def _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=None, tol_A=1.2):
-    """원자 좌표가 자리표 smap 의 이상 구조와 일치하는지 확인한다 (원자 행 교환·가짜 좌표 차단)."""
-    a_c, cellA, ideal_A, pu_aligned = _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=a_conv_hint)
+def _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=None, tol_A=1.2, cell_A=None):
+    """원자 좌표가 자리표 smap 의 이상 구조와 일치하는지 봉인 셀 최소 이미지로 확인한다 (원자 행 교환·가짜 좌표 차단)."""
+    a_c, cellA, ideal_A, pu_aligned = _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=a_conv_hint, cell_A=cell_A)
     dists = _mic_dist(cellA, pu_aligned - ideal_A)
     max_d = float(dists.max()) if len(dists) else 0.0
     if max_d > tol_A:
@@ -3366,13 +3417,16 @@ def _inspect_g0_endpoint(inp, role, cell3, expected_set=None):
     if not np.allclose(pu, pd, atol=1e-4, rtol=0):
         raise ValueError(f'{role}: UMA/DFT 좌표 불일치')
     a_hint = f.get('a_conv_A')
-    if a_hint is None and f.get('cell_A') is not None:
+    ep_cell = None
+    if f.get('cell_A') is not None:
         c_arr = np.asarray(f['cell_A'], float)
         if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:
-            a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)
-    a_c, cellA, _, pu_aligned = _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=a_hint)
+            ep_cell = c_arr
+            if a_hint is None:
+                a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)
+    a_c, cellA, _, pu_aligned = _align_positions_to_smap(pu, smap_norm, cell3, a_conv_hint=a_hint, cell_A=ep_cell)
     dop_atom_idx = [i for i, sym in enumerate(syms_u) if sym not in ('Li', 'S')]
-    sc = site_check(pu_aligned, cell3, a_c, smap_norm, dop_atom_idx, symbols=syms_u)
+    sc = site_check(pu_aligned, cell3, a_c, smap_norm, dop_atom_idx, symbols=syms_u, cell_A=cellA)
     orb = _g0_role_orbit(cell3, syms_u, smap_norm, vac_norm)
     return {'gh': gh, 'spec': actual_role_spec, 'orb': orb, 'dop_typed': orb['dop_typed'],
             'site_check': sc, 'dop': sorted(dop_norm), 'vac': sorted(vac_norm),
@@ -3404,7 +3458,7 @@ def _same_strict_sign(a, b):
     return (a > 0 and b > 0) or (a < 0 and b < 0)
 
 
-def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
+def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None, require_cell=None):
     """G0 (UMA ↔ DFT · 카드 §4) ①–⑥ — 하나라도 못 넘거나 값이 없으면 불통과 (멈춤 → 사용자 결정).
     P0-1/FK: CuI · Zr 두 묶음 필수 · UMA/DFT 양쪽 단위 명시 · D07 앞방향 11 + 역방향 8 역할 완전성 ·
     양쪽 원소 순서/좌표/자리표/공공목록(0개도 명시 []) 구조 대조 + 국소 집합 직접 재계산 ·
@@ -3419,6 +3473,10 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
         host_uma = _get(manifest, 'host.uma')
         if host_uma is None:
             raise ValueError('봉인 매니페스트 host.uma 격자 정보 누락')
+    require_cell_eff = (
+        (manifest is not None or host_uma is not None or host_dft is not None)
+        if require_cell is None else bool(require_cell)
+    )
     dft_ref = _sealed_dft_host_3x3x3(host_dft)
     uma_ref = _sealed_uma_host_3x3x3(host_uma) if host_uma is not None else None
     crit = {}
@@ -3605,27 +3663,26 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
                 pc = np.asarray(f['positions'], float)
                 if pc.shape != (exp_nat, 3) or not np.isfinite(pc).all() or not np.allclose(pc, pu, atol=1e-4, rtol=0):
                     raise ValueError(f"{f['set']}:{role}: 공통 positions 가 positions_uma/positions_dft 와 불일치한다")
-            a_hint = f.get('a_conv_A')
-            if a_hint is None and f.get('cell_A') is not None:
-                c_arr = np.asarray(f['cell_A'], float)
-                if c_arr.shape == (3, 3) and np.isfinite(c_arr).all() and abs(float(np.linalg.det(c_arr))) > 1e-6:
-                    a_hint = (4.0 * abs(float(np.linalg.det(c_arr))) / 27.0) ** (1.0 / 3.0)
-            a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=a_hint)
             if f.get('a_conv_A') is not None and (not _num(f['a_conv_A']) or float(f['a_conv_A']) <= 0):
                 raise ValueError(f"{f['set']}:{role}: 선언 a_conv_A 가 유한한 양수가 아니다 ({f['a_conv_A']!r})")
+            cell_arr = None
             if f.get('cell_A') is not None:
-                c_chk = np.asarray(f['cell_A'], float)
-                if c_chk.shape != (3, 3) or not np.isfinite(c_chk).all() or abs(float(np.linalg.det(c_chk))) <= 1e-6:
+                cell_arr = np.asarray(f['cell_A'], float)
+                if cell_arr.shape != (3, 3) or not np.isfinite(cell_arr).all() or abs(float(np.linalg.det(cell_arr))) <= 1e-6:
                     raise ValueError(f"{f['set']}:{role}: 선언 cell_A 가 유효한 비퇴화 3×3 행렬이 아니다")
-            if f.get('cell_A') is not None and f.get('a_conv_A') is not None:
+            if cell_arr is not None and f.get('a_conv_A') is not None:
                 _a_decl = float(f['a_conv_A'])
                 _decl_ref = {'cell_A': cell3.L * (_a_decl / 4.0), 'vol_A3': 27.0 * (_a_decl ** 3) / 4.0}
-                ok_cons, why_cons = _cell_matches_dft_host(f['cell_A'], _decl_ref)
+                ok_cons, why_cons = _cell_matches_dft_host(cell_arr, _decl_ref)
                 if not ok_cons:
                     raise ValueError(f"{f['set']}:{role}: 선언 cell_A 와 a_conv_A ({_a_decl:.6f} Å) 가 서로 모순된다 ({why_cons})")
+            if require_cell_eff and cell_arr is None:
+                raise ValueError(
+                    f"{f['set']}:{role}: 공식/봉인 판독에서는 힘 행의 실제 3×3 셀 행렬(cell_A)이 필수다 (누락 보류)"
+                )
             if f['set'] == 'reverse':
-                if f.get('cell_A') is not None:
-                    ok_rc, why_rc = _cell_matches_dft_host(f['cell_A'], dft_ref)
+                if cell_arr is not None:
+                    ok_rc, why_rc = _cell_matches_dft_host(cell_arr, dft_ref)
                     if not ok_rc:
                         raise ValueError(f"reverse:{role}: 선언 cell_A ≠ 봉인 host.dft 3×3×3 셀 ({why_rc})")
                 if f.get('a_conv_A') is not None:
@@ -3633,15 +3690,17 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
                         raise ValueError(
                             f"reverse:{role}: 선언 a_conv_A ({f['a_conv_A']!r}) ≠ 봉인 host.dft ({dft_ref['a_conv_A']:.6f} Å)"
                         )
-                if f.get('a_conv_A') is None and f.get('cell_A') is None:
-                    if abs(a_c - dft_ref['a_conv_A']) / dft_ref['a_conv_A'] > 0.03:
+                a_use = dft_ref['a_conv_A']
+                cell_use = cell_arr if cell_arr is not None else dft_ref['cell_A']
+                if not require_cell_eff and f.get('a_conv_A') is None and cell_arr is None:
+                    a_diag_r = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None, cell_A=dft_ref['cell_A'])
+                    if a_diag_r is not None and abs(a_diag_r - dft_ref['a_conv_A']) / dft_ref['a_conv_A'] > 0.03:
                         raise ValueError(
-                            f"reverse:{role}: 좌표 추정 격자 ({a_c:.5f} Å) ≠ 봉인 host.dft ({dft_ref['a_conv_A']:.5f} Å)"
+                            f"reverse:{role}: 좌표 추정 격자 ({a_diag_r:.5f} Å) ≠ 봉인 host.dft ({dft_ref['a_conv_A']:.5f} Å)"
                         )
-                    a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=dft_ref['a_conv_A'])
             elif f['set'] == 'forward' and uma_ref is not None:
-                if f.get('cell_A') is not None:
-                    ok_fc, why_fc = _cell_matches_dft_host(f['cell_A'], uma_ref)
+                if cell_arr is not None:
+                    ok_fc, why_fc = _cell_matches_dft_host(cell_arr, uma_ref)
                     if not ok_fc:
                         raise ValueError(f"forward:{role}: 선언 cell_A ≠ 봉인 host.uma 3×3×3 셀 ({why_fc})")
                 if f.get('a_conv_A') is not None:
@@ -3649,15 +3708,27 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
                         raise ValueError(
                             f"forward:{role}: 선언 a_conv_A ({f['a_conv_A']!r}) ≠ 봉인 host.uma ({uma_ref['a_conv_A']:.6f} Å)"
                         )
-                a_pos_f = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None)
-                if abs(a_pos_f - uma_ref['a_conv_A']) / uma_ref['a_conv_A'] > 0.005:
-                    raise ValueError(
-                        f"forward:{role}: 좌표 추정 격자 ({a_pos_f:.5f} Å) ≠ 봉인 host.uma ({uma_ref['a_conv_A']:.5f} Å)"
-                    )
-                if f.get('a_conv_A') is None and f.get('cell_A') is None:
-                    a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=uma_ref['a_conv_A'])
+                a_use = uma_ref['a_conv_A']
+                cell_use = cell_arr if cell_arr is not None else uma_ref['cell_A']
+            else:
+                if cell_arr is not None:
+                    a_vol = (4.0 * abs(float(np.linalg.det(cell_arr))) / 27.0) ** (1.0 / 3.0)
+                    _cub_ref = {'cell_A': cell3.L * (a_vol / 4.0), 'vol_A3': 27.0 * (a_vol ** 3) / 4.0}
+                    ok_cub, why_cub = _cell_matches_dft_host(cell_arr, _cub_ref)
+                    if not ok_cub:
+                        raise ValueError(f"{f['set']}:{role}: 선언 cell_A 가 입방 3×3×3 fcc 셀이 아니다 ({why_cub})")
+                    a_use = float(f['a_conv_A']) if f.get('a_conv_A') is not None else a_vol
+                    cell_use = cell_arr
+                elif f.get('a_conv_A') is not None:
+                    a_use = float(f['a_conv_A'])
+                    cell_use = cell3.L * (a_use / 4.0)
+                else:
+                    a_est_u = _estimate_a_conv_from_smap(pu, smap_norm, cell3, a_conv_hint=None)
+                    a_use = a_est_u if a_est_u is not None else dft_ref['a_conv_A']
+                    cell_use = cell3.L * (a_use / 4.0)
+            a_c, cellA, pu_aligned = _check_positions_smap_match(pu, smap_norm, cell3, a_conv_hint=a_use, cell_A=cell_use)
             dop_atom_idx = [i for i, sym in enumerate(syms_u) if sym not in ('Li', 'S')]
-            sc_row = site_check(pu_aligned, cell3, a_c, smap_norm, dop_atom_idx, symbols=syms_u)
+            sc_row = site_check(pu_aligned, cell3, a_c, smap_norm, dop_atom_idx, symbols=syms_u, cell_A=cellA)
             if sc_row['reconstructed']:
                 raise ValueError(f"{f['set']}:{role}: site_check 재구성 검출 ({'; '.join(sc_row['reasons'])})")
             orb_row = _g0_role_orbit(cell3, syms_u, smap_norm, vac_norm)
@@ -4019,7 +4090,7 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
                             f"{k} NEB 선택 홉({hi['from']}→{hi['to']}, UMA={chosen_u_dec} eV)이 "
                             f"UMA 최저 탈출 홉({min_u_dec} eV)이 아니다"
                         )
-                    if abs(chosen_u_dec - _to_dec(u['value'])) > Decimal('1e-9'):
+                    if _dec_sub(chosen_u_dec, u['value']).copy_abs() > Decimal('1e-9'):
                         raise ValueError(f"{k} E3 uma({u['value']}) ≠ 선택된 UMA 최저 탈출 홉({chosen_u_dec} eV)")
                     if not _nonblank_str(chosen_row.get('initial_geometry_hash')) or chosen_row['initial_geometry_hash'] != ep_i_gh:
                         raise ValueError(f'{k} 선택된 UMA 홉 initial_geometry_hash 누락 또는 ≠ NEB_{k}_initial')
@@ -4027,10 +4098,10 @@ def gate_g0(inp, dec, *, host_dft=None, host_uma=None, manifest=None):
                         raise ValueError(f'{k} 선택된 UMA 홉 final_geometry_hash 누락 또는 ≠ NEB_{k}_final')
                 hops_meta[k] = {'from': hi['from'], 'to': hi['to'], 'canon_key': list(hi['canon_key']),
                                 'n_escape_hops': len(hi['hops']), 'initial_geometry_hash': ep_i_gh, 'final_geometry_hash': ep_f_gh}
-            rows6[k] = abs(_dec_sub(u['value'], d['value'])) <= _to_dec(THRESH['G0_6_E3_abs'][0])
+            rows6[k] = _dec_sub(u['value'], d['value']).copy_abs() <= _to_dec(THRESH['G0_6_E3_abs'][0])
             if chosen_u_dec is not None:
                 t6_dec = _to_dec(THRESH['G0_6_E3_abs'][0])
-                chosen_pass = abs(chosen_u_dec - _to_dec(d['value'])) <= t6_dec
+                chosen_pass = _dec_sub(chosen_u_dec, d['value']).copy_abs() <= t6_dec
                 if chosen_pass != rows6[k]:
                     raise ValueError(
                         f"{k} E3 요약 uma({u['value']}) 판정({rows6[k]}) ≠ 선택된 UMA 홉 원값({chosen_u_dec} eV) 판정({chosen_pass}) — 경계 반올림 불일치 보류"
@@ -6030,8 +6101,20 @@ def _selftest():
                 return {'dgap_zr': dgap_record(_z8, _h), 'dgap_zr_alt': dgap_record(_z4, _h), 'dgap_cui': dgap_record(_cu, _h)}
             return {'dgap_zr_8c': dgap_record(_z8, _h), 'dgap_zr_4b': dgap_record(_z4, _h), 'dgap_cui': dgap_record(_cu, _h)}
 
+        _uscale_cli = sealed['host']['uma']['a_conv_A'] / a
+
+        def _cli_uma_fwd(g_src):
+            _w = copy.deepcopy(g_src)
+            for _rr in _w['forces']:
+                if _rr['set'] == 'forward':
+                    _rr['a_conv_A'] = a * _uscale_cli
+                    _rr['cell_A'] = (_A_e4 * (3.0 * a / math.sqrt(2.0)) * _uscale_cli).tolist()
+                    for _pk in ('positions', 'positions_uma', 'positions_dft'):
+                        _rr[_pk] = np.asarray(_rr[_pk], float) * _uscale_cli
+            return _w
+
         _g1_cli_pass = _e4_dgap_pack(gi0, widen_4b=False)
-        _dump({'manifest_sha256': sha, 'g0': gi0, 'g1': _g1_cli_pass,
+        _dump({'manifest_sha256': sha, 'g0': _cli_uma_fwd(gi0), 'g1': _g1_cli_pass,
                'ranking': {'se_E1_corr': ok(2.0, 'eV/cluster'),
                            'entries': [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': S(2.0, ok(-0.2, 'eV'), ok(0.2, 'eV'), ok(0.2, 'eV'))}}]}}, rf_ro)
         cp_ro = _sp.run([sys.executable, os.path.abspath(__file__), 'readout', '--manifest', mf_ro, '--results', rf_ro, '--out', of_ro],
@@ -6053,7 +6136,7 @@ def _selftest():
         _ent_cli = [{'element': 'Mg', 'group': 'M2+', 'states': {'8c': S(0.05, ok(-0.2, 'eV'), ok(0.3, 'eV'), ok(0.2, 'eV'))}}]
         rf_q6 = os.path.join(td_cli, 'res_q6.json')
         of_q6 = os.path.join(td_cli, 'out_q6.json')
-        _dump({'manifest_sha256': sha, 'g0': gi_near,
+        _dump({'manifest_sha256': sha, 'g0': _cli_uma_fwd(gi_near),
                'g1': _e4_dgap_pack(gi_near, widen_4b=True, use_alias=True),
                'g4': {'small': _pkt_cli, 'big': _pkt_cli},
                'ranking': {'se_E1_corr': ok(0.05, 'eV/cluster'), 'entries': _ent_cli,
@@ -6063,7 +6146,7 @@ def _selftest():
         q6_out = _load(of_q6) if os.path.isfile(of_q6) else {}
         rf_half = os.path.join(td_cli, 'res_half.json')
         of_half = os.path.join(td_cli, 'out_half.json')
-        _dump({'manifest_sha256': sha, 'g0': gi0,
+        _dump({'manifest_sha256': sha, 'g0': _cli_uma_fwd(gi0),
                'g1': _g1_cli_pass,
                'g4': {'small': _pkt_cli},
                'ranking': {'se_E1_corr': ok(0.05, 'eV/cluster'), 'entries': _ent_cli}}, rf_half)
@@ -6350,7 +6433,7 @@ def _selftest():
                         st_rec['escape_hop_ids'] = hp_['hop_ids']
                     st_map[st_k] = st_rec
             full_entries.append({'element': el_, 'group': grp_, 'states': st_map})
-        full_res = {'manifest_sha256': sha, 'g0': gi0,
+        full_res = {'manifest_sha256': sha, 'g0': _cli_uma_fwd(gi0),
                     'g1': _g1_cli_pass,
                     'g4': {'small': _pkt_cli, 'big': _pkt_cli},
                     'ranking': {'se_E1_corr': ok(0.05, 'eV/cluster'), 'entries': full_entries}}
@@ -6873,7 +6956,7 @@ def _selftest():
         _fq_z4_wrong_struct = e4_gap_record(_e4_role_pw(gi_near, 'Zr4b_second', '/work/z4sec.save', True, widen=True),
                                             _e4_role_pw(gi_near, 'Zr4b_second', '/work/z4sec.save', False, widen=True), sealed, site='4b', g0_parent='gh_fwd_Zr4b_cstar')
         # CLI readout 거부: 일반 ok 요약(생산 E4 출처 없음)
-        _rc_bare, _out_bare = _cli_ro({'manifest_sha256': sha, 'g0': gi0,
+        _rc_bare, _out_bare = _cli_ro({'manifest_sha256': sha, 'g0': _cli_uma_fwd(gi0),
                                        'g1': {'dgap_zr': ok(0.0, 'eV', site='8c'), 'dgap_cui': ok(0.0, 'eV')}}, 'fq_bare')
         # 직교 단위 음성: 자기 차감 · CuI↔Zr 원출력 공유 · 다른 무도핑 호스트 · 비대칭 g0_parent · 상대/절대 lineage_dir
         _u_self = gate_g1(g0_far8c, ok(0.0, 'eV', site='8c', scf_sha256='x' * 64, undoped_reference={'scf_sha256': 'x' * 64}), ok(-0.2, 'eV'))
@@ -7345,7 +7428,9 @@ def _selftest():
                         host_dft=mm['host']['dft'], manifest_sha256=sha)['state'] == 'incomplete'
             and gate_g0(_gi_z4_105_cell, DEC, host_dft=mm['host']['dft'])['pass'] is False
             and gate_g0(_gi_z4_105_aconv, DEC, host_dft=mm['host']['dft'])['pass'] is False
+            and gate_g0(_gi_z4_105_aconv, DEC)['pass'] is False
             and gate_g0(_gi_z4_105_nohint, DEC, host_dft=mm['host']['dft'])['pass'] is False
+            and gate_g0(_gi_z4_105_nohint, DEC)['pass'] is False
             and gate_g1(_g0_forged_cell, None, _dg_cu, dgap_zr_8c=_dg_z8, dgap_zr_4b=dgap_record(_ft_z4_105, _fq_h),
                         host_dft=mm['host']['dft'], manifest_sha256=sha)['state'] == 'incomplete'
             and gate_g1(_g0_u105, None, dgap_record(_fq_cu, _ft_h_105), dgap_zr_8c=dgap_record(_fq_z8, _ft_h_105),
@@ -7592,6 +7677,7 @@ def _selftest():
             and gate_g0(_fz_fwd_cell_only_conflict, DEC)['pass'] is False
             and gate_g0(_fz_fwd_cell_only_noa, DEC, manifest=sealed)['pass'] is False
             and gate_g0(_fz_fwd_a_only_nocell, DEC, manifest=sealed)['pass'] is False
+            and gate_g0(_fz_fwd_a_only_nocell, DEC, manifest=sealed, require_cell=False)['pass'] is False
             and gate_g0(_fz_fwd_pos_only_nohint, DEC, manifest=sealed)['pass'] is False
             and gate_g0(_fz_fwd_dft_swap, DEC, manifest=sealed)['pass'] is False
             and _rc_fz_ro_good == 0 and _out_fz_ro_good.get('G0', {}).get('pass') is True and _out_fz_ro_good.get('G1', {}).get('state') == 'pass'
@@ -7662,6 +7748,159 @@ def _selftest():
             and gate_g0(_fz_nest_cui_bad, DEC)['criteria']['6']['passed'] is None
             and gate_g0(_fz_nest_empty, DEC)['criteria']['6']['passed'] is None,
             'FZ P1/P2-2: E3 선택행 원값 십진 판정 및 경계 반올림 보류(단일·다중·CLI) + 중첩 hop_id dict 대칭 정규화 및 모순 거부')
+
+        # ── GC R9 회귀 검증 (P0 · P1 · P2 · P3) ────────────────────────────────────────────────────
+        # GC P0: 공식/봉인 판독 힘 행 cell_A 필수(누락·a_conv_A 단독 보류) · 비정방 셀 거부 · 봉인 셀 최소 이미지 주기 동등성(shift == shift_image)
+        _gc_c3 = _cell(3)
+        _gc_ua = sealed['host']['uma']['a_conv_A']
+        _gc_da = sealed['host']['dft']['a_conv_A']
+        _gc_A_uma = _gc_c3.L * (_gc_ua / 4.0)
+        _gc_base = copy.deepcopy(_fz_good_g0)
+
+        def _gc_mut_row(g_src, role_k, *, stretch=(1.0, 1.0, 1.0), fields='both', shift_8c=0.0, image_4a=False):
+            _w = copy.deepcopy(g_src)
+            _rr = next(r_ for r_ in _w['forces'] if r_['role'] == role_k)
+            _ref_a = _gc_ua if _rr['set'] == 'forward' else _gc_da
+            _st = np.asarray(stretch, float)
+            _axes = _gc_c3.L * (_ref_a / 4.0) * _st
+            _pos = np.asarray(_rr['positions_dft'], float) * _st
+            if shift_8c:
+                _D = np.zeros_like(_pos)
+                for _ii, (_sk, _sj) in enumerate(_rr['smap']):
+                    if _sk == '8c':
+                        _D[_ii] = shift_8c if _sj < _gc_c3.n_s else -shift_8c
+                _pos = _pos + _D
+            if image_4a:
+                _pos[[_ii for _ii, (_sk, _) in enumerate(_rr['smap']) if _sk == '4a']] += _axes[0]
+            for _pk in ('positions', 'positions_uma', 'positions_dft'):
+                _rr[_pk] = _pos.copy()
+            _rr.pop('a_conv_A', None)
+            _rr.pop('cell_A', None)
+            if fields in ('a', 'both'):
+                _rr['a_conv_A'] = float(_ref_a * _st[0])
+            if fields in ('cell', 'both'):
+                _rr['cell_A'] = _axes.tolist()
+            return _w
+
+        _gc_fwd_dft_none = _gc_mut_row(_gc_base, 'CuI_cstar', stretch=(_gc_da / _gc_ua,) * 3, fields='none')
+        _gc_fwd_100_aonly = _gc_mut_row(_gc_base, 'CuI_cstar', stretch=(1.0, 1.0, 1.0), fields='a')
+        _gc_fwd_100_pnone = _gc_mut_row(_gc_base, 'undoped', stretch=(1.0, 1.0, 1.0), fields='none', image_4a=True)
+        _gc_deform = (1.05, math.sqrt(2.0 - 1.05 ** 2), 1.0)
+        _gc_fwd_nc_cell = _gc_mut_row(_gc_base, 'CuI_cstar', stretch=_gc_deform, fields='cell')
+        _gc_fwd_nc_none = _gc_mut_row(_gc_base, 'CuI_cstar', stretch=_gc_deform, fields='none')
+        _gc_rev_101_none = _gc_mut_row(_gc_base, 'NEB_Zr_final', stretch=(1.01, 1.01, 1.01), fields='none')
+        _gc_shift = _gc_mut_row(_gc_base, 'CuI_cstar', shift_8c=0.03, image_4a=False)
+        _gc_shift_img = _gc_mut_row(_gc_base, 'CuI_cstar', shift_8c=0.03, image_4a=True)
+        _gc_r_sh = next(r_ for r_ in _gc_shift['forces'] if r_['role'] == 'CuI_cstar')
+        _gc_r_si = next(r_ for r_ in _gc_shift_img['forces'] if r_['role'] == 'CuI_cstar')
+        _gc_pos_far = np.asarray(_gc_r_sh['positions_dft'], float).copy()
+        _gc_pos_far[[_ii for _ii, (_sk, _) in enumerate(_gc_r_sh['smap']) if _sk == '4a']] += 2.0 * _gc_A_uma[0]
+        _gc_est_sh_mic = _estimate_a_conv_from_smap(_gc_r_sh['positions_dft'], _gc_r_sh['smap'], _gc_c3, cell_A=_gc_A_uma)
+        _gc_est_si_mic = _estimate_a_conv_from_smap(_gc_pos_far, _gc_r_sh['smap'], _gc_c3, cell_A=_gc_A_uma)
+        _gc_est_si_nocell = _estimate_a_conv_from_smap(_gc_pos_far, _gc_r_sh['smap'], _gc_c3)
+        _gc_g0_sh = gate_g0(_gc_shift, DEC, manifest=sealed)
+        _gc_g0_si = gate_g0(_gc_shift_img, DEC, manifest=sealed)
+        _rc_gc_sh, _out_gc_sh = _fz_cli_ro('gc_shift', _gc_shift)
+        _rc_gc_si, _out_gc_si = _fz_cli_ro('gc_shift_img', _gc_shift_img)
+        _rc_gc_none, _out_gc_none = _fz_cli_ro('gc_dft_none', _gc_fwd_dft_none)
+        _rc_gc_rnone, _out_gc_rnone = _fz_cli_ro('gc_rev_none', _gc_rev_101_none)
+        chk(gate_g0(_gc_fwd_dft_none, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_fwd_100_aonly, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_fwd_100_pnone, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_fwd_nc_cell, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_fwd_nc_cell, DEC)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_fwd_nc_none, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and gate_g0(_gc_rev_101_none, DEC, manifest=sealed)['criteria']['2']['passed'] is None
+            and _gc_g0_sh['pass'] is True and _gc_g0_si['pass'] is True
+            and _gc_g0_sh['criteria']['2']['passed'] is True and _gc_g0_si['criteria']['2']['passed'] is True
+            and _rc_gc_sh == 0 and _out_gc_sh.get('G0', {}).get('pass') is True and _out_gc_sh.get('G1', {}).get('state') == 'pass'
+            and _rc_gc_si == 0 and _out_gc_si.get('G0', {}).get('pass') is True and _out_gc_si.get('G1', {}).get('state') == 'pass'
+            and _rc_gc_none == 0 and _out_gc_none.get('G0', {}).get('pass') is False and _out_gc_none.get('G1', {}).get('state') == 'not_evaluated'
+            and _rc_gc_rnone == 0 and _out_gc_rnone.get('G0', {}).get('pass') is False and _out_gc_rnone.get('G1', {}).get('state') == 'not_evaluated'
+            and _gc_est_sh_mic is not None and _gc_est_si_mic is not None and abs(_gc_est_sh_mic - _gc_est_si_mic) < 1e-12
+            and _gc_est_si_nocell is None,
+            'GC P0: 공식/봉인 힘 행 cell_A 필수(누락·a_conv_A 단독·비정방·역방향 누락 보류) + 봉인 셀 최소 이미지 주기 동등성(shift==shift_image)')
+
+        # GC P1: E3 원문 JSON 숫자 토큰 Decimal 정밀도 보존 (17자리 및 35자리 경계 초과 차단)
+        _gc_e3_tmpl_g0 = copy.deepcopy(_fz_e3_at_1)
+        _gc_e3_z = _gc_e3_tmpl_g0['E3_escape']['Zr']
+        _gc_e3_z['uma_escape_hops'][0]['uma'] = dict(ok(0.5, 'eV'), value='GC_RAW_TOK')
+        _gc_e3_z['uma'] = dict(ok(0.5, 'eV'), value='GC_SUM_TOK')
+        _gc_e3_z['dft'] = dict(ok(0.6, 'eV'), value='GC_DFT_TOK')
+        _gc_e3_tmpl_p = os.path.join(td_cli, 'gc_e3_tmpl.json')
+        _dump({'manifest_sha256': sha, 'g0': _gc_e3_tmpl_g0, 'g1': _g1_cli_pass}, _gc_e3_tmpl_p)
+        with open(_gc_e3_tmpl_p, encoding='utf-8') as _tfh:
+            _gc_e3_tmpl_txt = _tfh.read()
+
+        def _gc_e3_wire(tag_, raw_s, sum_s, dft_s):
+            _in_p = os.path.join(td_cli, f'gc_e3_{tag_}_in.json')
+            _out_p = os.path.join(td_cli, f'gc_e3_{tag_}_out.json')
+            _wire = _gc_e3_tmpl_txt.replace('"GC_RAW_TOK"', raw_s).replace('"GC_SUM_TOK"', sum_s).replace('"GC_DFT_TOK"', dft_s)
+            with open(_in_p, 'w', encoding='utf-8') as _wfh:
+                _wfh.write(_wire)
+            _cp = _sp.run([sys.executable, os.path.abspath(__file__), 'readout', '--manifest', mf_ro, '--results', _in_p, '--out', _out_p],
+                          capture_output=True, text=True)
+            return _cp.returncode, (_load(_out_p) if os.path.isfile(_out_p) else {})
+
+        _gc_e3_cases = [
+            ('at', '0.5', '0.5', '0.6', True, True),
+            ('lower_json_raw', '0.49999999999999999', '0.5', '0.6', None, False),
+            ('lower_json_both', '0.49999999999999999', '0.49999999999999999', '0.6', False, False),
+            ('upper_json_raw', '0.50000000000000001', '0.5', '0.4', None, False),
+            ('lower_json_summary', '0.5', '0.49999999999999999', '0.6', None, False),
+            ('lower_json_dft', '0.5', '0.5', '0.60000000000000001', False, False),
+            ('g17', '0.29999999999999999', '0.3', '0.40000000000000002', False, False),
+            ('prec35', '0.49999999999999999999999999999999999', '0.5', '0.6', None, False),
+        ]
+        _gc_e3_ok = True
+        for _tag_e, _rs, _ss, _ds, _exp_c6, _exp_g0 in _gc_e3_cases:
+            _rc_e, _ro_e = _gc_e3_wire(_tag_e, _rs, _ss, _ds)
+            if (_rc_e != 0 or _ro_e.get('G0', {}).get('criteria', {}).get('6', {}).get('passed') is not _exp_c6
+                    or _ro_e.get('G0', {}).get('pass') is not _exp_g0):
+                _gc_e3_ok = False
+        chk(_gc_e3_ok and _num(Decimal('0.49999999999999999')) and not _num(Decimal('NaN')),
+            'GC P1: E3 원문 JSON Decimal 정밀도 보존(17자리·35자리 경계 등호 통과/초과 차단)')
+
+        # GC P2 + P3: MP selected 핵심 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump OSError 시 원본 보존
+        _gc_snap_base = copy.deepcopy(_snap_xyz)
+        _gc_snap_base['what'] = '껍질 LP 후보상 (dissolution_energy.py shell-fetch)'
+        for _cs_k, _ent_v in _gc_snap_base['chemsys'].items():
+            for _sd_x in _ent_v['selected']:
+                _sd_x['xyz_file'] = f"{_sd_x['formula_pretty']}__{_sd_x['material_id']}.extxyz"
+        _rc_gc_mp_ok, _, _, _ = _fw_mp_run('gc_mp_ok', _gc_snap_base)
+        _gc_mp_miss_ok = True
+        for _mk in ('theoretical', 'formula_pretty', 'energy_above_hull', 'xyz_file'):
+            _sn_m = copy.deepcopy(_gc_snap_base)
+            del next(z_ for z_ in _sn_m['chemsys']['Cu-I-Li-S']['selected'] if z_['material_id'] == 'mp-201')[_mk]
+            _rc_m, _m_m, _raw_m, _unch_m = _fw_mp_run(f'gc_no_{_mk}', _sn_m)
+            if not (_rc_m == 2 and _unch_m and raises(lambda _mm=_m_m, _rr=_raw_m: seal_manifest(_mm, shell_manifest=_rr), ReadoutRefused)):
+                _gc_mp_miss_ok = False
+        _gc_atom_dir = os.path.join(td_cli, 'gc_atomic_dump')
+        os.makedirs(_gc_atom_dir, exist_ok=True)
+        _gc_atom_p = os.path.join(_gc_atom_dir, 'target.json')
+        _dump({'keep': 'original', 'v': 1}, _gc_atom_p)
+        with open(_gc_atom_p, 'rb') as _afh:
+            _gc_before_b = _afh.read()
+        _orig_jdump = json.dump
+
+        def _boom_dump(*_args, **_kwargs):
+            raise OSError('simulated write interruption')
+
+        _gc_dump_exc = False
+        try:
+            json.dump = _boom_dump
+            try:
+                _dump({'keep': 'corrupted'}, _gc_atom_p)
+            except OSError:
+                _gc_dump_exc = True
+        finally:
+            json.dump = _orig_jdump
+        with open(_gc_atom_p, 'rb') as _afh2:
+            _gc_after_b = _afh2.read()
+        _gc_left_tmps = [fn_ for fn_ in os.listdir(_gc_atom_dir) if fn_.startswith('.tmp_li2s_')]
+        chk(_rc_gc_mp_ok == 0 and _gc_mp_miss_ok
+            and _gc_dump_exc and _gc_after_b == _gc_before_b and _gc_left_tmps == [],
+            'GC P2/P3: selected 필수 필드(theoretical·formula_pretty·energy_above_hull·xyz_file) 누락 거부 + _dump 중단 시 원본 보존 및 임시파일 정리')
     print(f'selftest: {sum(ok_)}/{len(ok_)}')
     return 0 if all(ok_) else 1
 
@@ -7783,7 +8022,8 @@ def _g0_fixture():
             li = local_atoms(cell, sm, dop_s, vac_s, 'union')
             prefix = 'gh_fwd_' if set_name == 'forward' else 'gh_rev_'
             forces.append({'label': role, 'set': set_name, 'role': role, 'geometry_hash': f'{prefix}{role}',
-                           'nat': nat_, 'symbols': list(syms_), 'symbols_uma': list(syms_), 'symbols_dft': list(syms_),
+                           'nat': nat_, 'a_conv_A': a_conv, 'cell_A': at.cell.array.tolist(),
+                           'symbols': list(syms_), 'symbols_uma': list(syms_), 'symbols_dft': list(syms_),
                            'positions': at.positions.copy(), 'positions_uma': at.positions.copy(), 'positions_dft': at.positions.copy(),
                            'smap': list(sm), 'dopant_sites': list(dop_s), 'vacancy_sites': list(vac_s),
                            'unit': 'eV/Å', 'F_uma': F * scale_u, 'F_dft': F * scale_d,
@@ -7820,14 +8060,62 @@ def _g0_fixture():
 
 
 # ---------------------------------------------------------------- 명령
-def _load(p):
+def _load(p, *, parse_float=None):
     with open(p, encoding='utf-8') as fh:
+        if parse_float is not None:
+            return json.load(fh, object_pairs_hook=_no_duplicate_keys, parse_float=parse_float)
         return json.load(fh, object_pairs_hook=_no_duplicate_keys)
 
 
+def _apply_exact_e3_decimals(res, exact_res):
+    """GC P1: JSON 원문 숫자 토큰의 Decimal 정밀도를 E3_escape 후보·요약·DFT 값에 손실 없이 보존한다."""
+    if not isinstance(res, dict) or not isinstance(exact_res, dict):
+        return res
+    g0_r, g0_e = res.get('g0'), exact_res.get('g0')
+    if not isinstance(g0_r, dict) or not isinstance(g0_e, dict):
+        return res
+    e3_r, e3_e = g0_r.get('E3_escape'), g0_e.get('E3_escape')
+    if not isinstance(e3_r, dict) or not isinstance(e3_e, dict):
+        return res
+
+    def _copy_val(dst_tv, src_tv):
+        if isinstance(dst_tv, dict) and isinstance(src_tv, dict) and 'value' in dst_tv and isinstance(src_tv.get('value'), Decimal):
+            dst_tv['value'] = src_tv['value']
+
+    for k, entry_r in e3_r.items():
+        entry_e = e3_e.get(k)
+        if not isinstance(entry_r, dict) or not isinstance(entry_e, dict):
+            continue
+        _copy_val(entry_r.get('uma'), entry_e.get('uma'))
+        _copy_val(entry_r.get('dft'), entry_e.get('dft'))
+        hops_r, hops_e = entry_r.get('uma_escape_hops'), entry_e.get('uma_escape_hops')
+        if isinstance(hops_r, list) and isinstance(hops_e, list) and len(hops_r) == len(hops_e):
+            for hr, he in zip(hops_r, hops_e):
+                if isinstance(hr, dict) and isinstance(he, dict):
+                    _copy_val(hr.get('uma'), he.get('uma'))
+    return res
+
+
 def _dump(obj, p):
-    with open(p, 'w', encoding='utf-8') as fh:
-        json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))
+    target = os.fspath(p)
+    parent = os.path.dirname(os.path.abspath(target)) or '.'
+    os.makedirs(parent, exist_ok=True)
+    fd, tmp_path = tempfile.mkstemp(prefix='.tmp_li2s_', suffix='.json', dir=parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as fh:
+            json.dump(obj, fh, ensure_ascii=False, indent=1, default=lambda x: x.tolist() if hasattr(x, 'tolist') else str(x))
+            fh.flush()
+            try:
+                os.fsync(fh.fileno())
+            except OSError:
+                pass
+        os.replace(tmp_path, target)
+    except BaseException:
+        try:
+            os.unlink(tmp_path)
+        except OSError:
+            pass
+        raise
 
 
 def _typed_tree(x):
@@ -8038,7 +8326,12 @@ def main():
         return 0
     if a.cmd == 'readout':
         try:
-            res = _typed_tree(_load(a.results))
+            with open(a.results, encoding='utf-8') as _rfh:
+                _raw_txt = _rfh.read()
+            raw_res = json.loads(_raw_txt, object_pairs_hook=_no_duplicate_keys)
+            exact_res = json.loads(_raw_txt, object_pairs_hook=_no_duplicate_keys, parse_float=Decimal)
+            _apply_exact_e3_decimals(raw_res, exact_res)
+            res = _typed_tree(raw_res)
         except (OSError, ValueError) as e:
             print(f'⛔ 결과 파일 읽기 실패: {e}')
             return 3
