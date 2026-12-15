@@ -1,0 +1,9 @@
+kind: v3 하네스 (커밋된 바이트 · 40936220…) 대비 재구축 하네스 (작업트리 · 미커밋) — 검토용
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "bms-balancing/scripts/reil_c4_env_reseal_harness.py", "bms-balancing/scripts/reil_c4_env_rebuild_harness.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/make_diffs.py /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_selftest
+utc: 2026-12-15T12:26:12Z
+in_a: bms-balancing/scripts/reil_c4_env_reseal_harness.py · sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb · 10391 B · 209 줄
+in_b: bms-balancing/scripts/reil_c4_env_rebuild_harness.py · sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8 · 13951 B · 243 줄
+out_sha256: 4b9a13adaaa6a200f8a94c258ee6e88bf2a08991168d1d22e051c8e1c29c5a44
+out_bytes: 11200 · 138 줄 (+ 로 시작 55 · - 로 시작 21 — 머리 두 줄 포함)

@@ -1,0 +1,9 @@
+kind: v3 실행기 (커밋된 바이트 · 5641fb00…) 대비 재구축 실행기 (작업트리 · 미커밋) — 검토용
+call: difflib.unified_diff(<a 줄들 (keepends)>, <b 줄들 (keepends)>, "bms-balancing/scripts/reil_c4_env_reseal_run.py", "bms-balancing/scripts/reil_c4_env_rebuild_run.py") → "".join → utf-8 · x 모드
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/make_diffs.py /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_selftest
+utc: 2026-12-15T12:26:12Z
+in_a: bms-balancing/scripts/reil_c4_env_reseal_run.py · sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08 · 48398 B · 706 줄
+in_b: bms-balancing/scripts/reil_c4_env_rebuild_run.py · sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5 · 69412 B · 954 줄
+out_sha256: 35182663ff66100a6a5004d46a2ad09f04e0c0750f91ee9be408f80d2a22f923
+out_bytes: 55131 · 646 줄 (+ 로 시작 332 · - 로 시작 84 — 머리 두 줄 포함)

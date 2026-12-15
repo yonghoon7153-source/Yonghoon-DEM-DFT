@@ -1,0 +1,7 @@
+주 세션 재실행 (2026-12-15 · 하위 에이전트와 별도 · 같은 시험 파일)
+- 해석기: /usr/bin/python3.11 -I -B (이 폴더 안 시험 파일 · --repo /home/user/Yonghoon-DEM-DFT)
+- 저장소 HEAD 54b4d17f6901475d2d5b337ee9217ffe23f28ead (실행기 8f8262b7… · 하네스 19c3e752…) · 실행 전후 .git/index sha256 앞 16 = 85191c9275a6f05e (같음) · git status 빈 출력 · SP0 없음 (전후)
+- selftest_runner.py: rc 0 · 74 / 74 PASS · stderr 0 B · real 1m32.6s
+- repro_v3_findings.py --target new: rc 0 · 8 / 8 PASS · stderr 0 B
+- repro_v3_findings.py --target v3: rc 1 · 0 / 8 PASS (RED 그대로 — 예: R-W1 changed=[.git, .git/index]) · stderr 0 B
+- mutation_proof_runner.py --jobs 2: 이 폴더의 mutation_rerun.* 로 따로 (끝나면 더함)

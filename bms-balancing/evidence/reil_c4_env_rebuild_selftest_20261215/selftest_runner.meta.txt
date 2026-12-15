@@ -1,0 +1,22 @@
+argv: /usr/bin/python3.11 -I -B <시험 폴더>/selftest_runner.py --repo /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_selftest
+env: 이 세션의 env + TMPDIR=<시험 폴더>/_tmp/selftest_runner_<시각> (임시 파일만 · 끝나고 지움 · 값은 적지 않음)
+start_utc: 2026-12-15T12:23:54Z
+repo_head: 4b16d8f087e75b49c417e39b8f40b789035565d8 (읽기만 · 새 실행기 · 하네스는 작업트리의 미커밋 파일 — 아래 sha 가 그 시점의 바이트)
+in bms-balancing/scripts/reil_c4_env_rebuild_run.py: sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5
+in bms-balancing/scripts/reil_c4_env_rebuild_harness.py: sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8
+in bms-balancing/scripts/reil_c4_env_reseal_run.py: sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+in bms-balancing/scripts/reil_c4_env_reseal_harness.py: sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+in bms-balancing/scripts/reil_c4_env_reseal_check.py: sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+in bms-balancing/scripts/reil_c6_profile.py: sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+in bms-balancing/scripts/reil_c4a_env_gate.py: sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+in degradation-degeneracy/tools/env_profile.py: sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+in <시험 폴더>/sandbox_lib.py: sha256 22de9866101f78c1c755edafbf649b9c89034552d4e6d8861d8351f2a4d2d788
+in <시험 폴더>/repro_v3_findings.py: sha256 232c3c672301855de5a883021347460e4e4276755d5ec257df8cdcdb8eba9688
+in <시험 폴더>/selftest_runner.py: sha256 6ccb00315b553b1a999da75508979cb32105b98f22e702dc75967160c42c6321
+in <시험 폴더>/mutation_proof_runner.py: sha256 da0d4dd459d48b7b2980e3ce875675c478aacea7b4519f02556562b8ae6d5962
+in <시험 폴더>/run_logged.py: sha256 fae05381e88de3e6cc4c51f6734f3b608cb050082250ec13ab045cb7bd03c0b5
+end_utc: 2026-12-15T12:25:26Z
+rc: 0
+stdout: 11696 B · sha256 94d7ddd0a29734ca7df0ae3ad0e1df3b9860e9f94cf59ed1e89d4f3171d12ae7
+stderr: 0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855

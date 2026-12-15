@@ -1,0 +1,14 @@
+개발 실행 1 차 (기록 틀 run_logged.py 밖 · 이 meta 는 사후에 썼다 — 값은 그때의 터미널 출력 · stdout 머리줄 · 되살린 사본에서)
+argv: TMPDIR=<시험 폴더>/_tmp/dev timeout 900 /usr/bin/python3.11 -I -B <시험 폴더>/selftest_runner.py --repo /home/user/Yonghoon-DEM-DFT
+cwd: <시험 폴더> = /tmp/claude-0/s/949229781174/scratchpad/c4env_rebuild_selftest
+start_utc: 2026-12-15T12:15:54Z (date -u) · end_utc: 2026-12-15T12:17:27Z · rc: 1 · 72 / 73 PASS (FAIL = T45 하나)
+runner (그때): bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 87cb3a890ad449c417664bc23844956af511571caaa05b6ab3b3cf4d4fcee8f1 = dev1_reil_c4_env_rebuild_run.py (최종 판에서 편집 셋을 거꾸로 되살린 사본 · sha 가 같을 때만 둔다 — 같음)
+dev1_reil_c4_env_rebuild_run.py: sha256 87cb3a890ad449c417664bc23844956af511571caaa05b6ab3b3cf4d4fcee8f1
+harness (그때 · 최종과 같음): 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8
+sandbox_lib.py (그때 · 최종과 같음): 22de9866101f78c1c755edafbf649b9c89034552d4e6d8861d8351f2a4d2d788
+repro_v3_findings.py (그때 · R-W1 전): 063b77c2a9ebb903155f2878e6030b01ac2798726f07645e0734b24e73ae84be = red_repro_v3_repro_v3_findings.py
+selftest_runner.py (그때): sha 를 남기지 않았다 — 최종 판과의 차이는 repro() 의 R-W1 이름 사상 한 줄뿐 (sha 대조를 할 수 없어 되살린 사본은 두지 않는다)
+찾은 것 (W1): T45 — 실행기 precheck 의 거부 경로에서 rc 2 · sp_parent_missing 은 맞았지만 샌드박스 스냅숏이 달라졌다 = `git status` 가 .git/index 의 stat 캐시를 다시 씀
+  → 재현 시험 R-W1 을 먼저 더해 v3 에서 RED (red_repro_v3_b.*) → 실행기 git 에 --no-optional-locks → GREEN (green_repro_new.* · selftest_runner.*) · 변이 N28
+stdout: 11722 B · sha256 bcacde7d37f2027a8bfb617f5fd4fd760f4d27461ecaa28785f3348b55c546e7
+stderr: 0 B · sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
