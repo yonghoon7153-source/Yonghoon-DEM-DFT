@@ -22,5 +22,8 @@
         ]
       }
     ]
+  },
+  "skillOverrides": {
+    "local-gpu": "off"
   }
 }
