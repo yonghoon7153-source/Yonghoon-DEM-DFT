@@ -973,6 +973,51 @@ class TestC0DiagRunner(unittest.TestCase):
             self.assertEqual(fake.calls(), 0)
 
 
+class TestC0DiagRunPath(unittest.TestCase):
+    def test_32_run_path_plumbing_with_tiny_phases(self) -> None:
+        """--run end to end with a worker pool, using tiny patched schedules (smoke only: 3 + 2 steps per arm).
+        Receipts, summary, verify-out and the partial bundle must work on real (tiny) receipts."""
+        drv = _drv()
+
+        def tiny_phases(dt):
+            full = r2.build_stage3b_r2_phases(float(dt))
+            p, d = full[0], full[1]
+            return [(p[0], 3, p[2], p[3], p[4]), (d[0], 2, d[2], d[3], d[4])]
+
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            out = tdp / "out"
+            with mock.patch.object(drv, "diag_phases", tiny_phases), \
+                    mock.patch.dict(drv.PLAN_STEP_TABLE, {k: 5 for k in drv.PLAN_STEP_TABLE}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                rc = drv.main(["--run", "--out", str(out), "--workers", "2", "--arm-set", drv.ARM_SET_WITH_D4, "--limit-s", "3600"])
+                self.assertEqual(rc, 0)
+                recs = drv.load_diag_receipts(out)
+                self.assertEqual(len(recs), 8)
+                for aid, rec in recs.items():
+                    self.assertEqual(rec["status"], "COMPLETE", aid)
+                    self.assertEqual(rec["steps_done"], 5, aid)
+                    self.assertEqual(rec["observer"]["calls_by_phase"], {"PINCH": 3, "DWELL": 2}, aid)
+                    for k in drv.CONSISTENCY_KEYS:
+                        self.assertIs(rec["observer"]["consistency"][k], True, (aid, k))
+                    self.assertIs(rec["code_sha256"]["frozen_pins_ok"], True)
+                d0 = recs["C0D_D0_C18_DT36_S202"]
+                self.assertIs(d0["d0_replay"]["evaluated"], True)
+                self.assertIs(d0["d0_replay"]["primary_bit_equal"], False)
+                summ = json.loads((out / drv.SUMMARY_NAME).read_text(encoding="utf-8"))
+                self.assertIsNone(summ["verdict"])
+                self.assertIs(summ["r2_cells_mixable"], False)
+                self.assertEqual(summ["q4_rule"]["outcome"], "NOT_EVALUABLE")
+                self.assertEqual(summ["n_usable"], 0, "tiny runs leave P_bar_W undefined, so no cell is usable")
+                self.assertEqual(drv.main(["--verify-out", "--out", str(out), "--arm-set", drv.ARM_SET_WITH_D4]), 2)
+                run_dir = tdp
+                rc_b, line = drv.make_bundle(out_dir=out, run_dir=run_dir, arm_set=drv.ARM_SET_WITH_D4,
+                                             dest=run_dir / "p.tgz", partial=True, extra_paths=[], deny_tokens=[])
+            self.assertEqual(rc_b, 0, line)
+            self.assertIn("BUNDLED_PARTIAL", line)
+            self.assertIn("arms=8/8", line)
+
+
 class TestC0DiagReadme(unittest.TestCase):
     def test_29_readme_states_rules_labels_and_tables(self) -> None:
         txt = README.read_text(encoding="utf-8")
