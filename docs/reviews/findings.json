@@ -23690,51 +23690,71 @@
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R1 · F0 자료를 본 뒤 합격선을 고를 수 있다 — F0 의 결과 전 합격 · 실패 기준과 대리 전환 규칙이 비어 있음",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = 규칙은 넣었으나 값 칸이 비어 있음 (v2 §13 ⬜ · 두 창 모두 값 후보 없음) → F0 · 봉인 전에 채움 · open 유지 · 좁은 재확인 FIX3-RECHECK-1215"
   },
   {
    "id": "R04PC-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P1-02 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R2 · 평형 뒤 B ≥ 1 집계로는 S4 재가압 램프 중 끊긴 결합을 셀 수 없다 — 삭제 사건 기록 필요",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P1-03 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R3 · 파단면 전체의 환산 응력이 개별 입계 강도로 읽힌다 — 면적 기준 셋의 쌍별 기준 필요",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P1-04 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R4 · D1 의 접촉 반경 a_c 정의가 두 가지 — 정의 · 동결 시점을 결과 전에 하나로",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P105",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P1-05 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R6 · 사건 시각과 삭제 직전 에너지가 다른 기록 — 파단 전 에너지 복원 불충분 · 음수 장부 잔차가 통과",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P106",
@@ -23745,62 +23765,87 @@
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R8 · 모형 전환 (D2) 과 선행 손상이 뒤 판정을 바꾼다 — 공통 무손상 창 · 탄성률 비교 조건 미정",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = 규칙은 넣었으나 값 칸이 비어 있음 (v2 §13 ⬜ · 두 창 모두 값 후보 없음) → F0 · 봉인 전에 채움 · open 유지 · 좁은 재확인 FIX3-RECHECK-1215"
   },
   {
    "id": "R04PC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P2-01 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R5 · W 상한 가정이 출력만 떼면 빠진다 (§3-1 · §7 · §12 표지)",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P2-02 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "R7 · 빌드 (F0-1) · 비용 확정 (F0-6) 이 F0 전에 확인됐다고 볼 수 없다 (§8 · §10)",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-PREREG-1214 P3-01 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 443c3a016366 · stable patch-id f5f4fb96354b)",
    "opened_in": "docs/reviews/codex_review_req04p_prereg_20261214.md",
    "title": "머리말 · §0 · §1 · §6-2 · §11 — 권고 채택 · 봉인 상태 · 손상 개시 지위 표기 통일",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P1-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "상류 BondBPMRotational::single() 주기 경계 결함 · store/local 칸 부재 · 감쇠 일 G_out 측정 — 에너지 장부 (R6) 가 서지 않음",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P1-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "S4 압축 재가압의 k_SC·σ*_f 부호 역전 · 발산 · D1 10 MPa 압축 파단의 S6 오염 · D2 제하 파단",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P103",
@@ -23811,18 +23856,23 @@
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "F0 (§8) · MDR (§3-2 · §6-1) 의 결과 전 기준 · 입력 · 반지름 성장 · 다분산 처리 미정",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = 규칙은 넣었으나 값 칸이 비어 있음 (v2 §13 ⬜ · 두 창 모두 값 후보 없음) → F0 · 봉인 전에 채움 · open 유지 · 좁은 재확인 FIX3-RECHECK-1215"
   },
   {
    "id": "R04PA-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P1-04",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "면적 기준 셋 (§6-2) 의 파단면 지표 정의 부재 (σ_first · σ_init · σ_peak) · 48 MPa 질문 대응",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P105",
@@ -23833,106 +23883,151 @@
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "결과 전 핵심 숫자 잠금 누락 (sig_floor · E_eff 창 · 게이지 높이 · 침대 부피 불일치 등)",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = 규칙은 넣었으나 값 칸이 비어 있음 (v2 §13 ⬜ · 두 창 모두 값 후보 없음) → F0 · 봉인 전에 채움 · open 유지 · 좁은 재확인 FIX3-RECHECK-1215"
   },
   {
    "id": "R04PA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "R4 · a_b = 0.25 µm 고정 (주) 과 D1 (a_b = a_c · W 0.28 · n 3) 비교의 교란 · W 0.11 외삽 한계",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P2-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "R5 · W = 원자 결정 입계값 (상한) · 전 접촉 결합 상한 표지가 §7 · §12 · 출력에 강제되지 않음",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P2-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "R7 · 빌드 검증 (F0-1) 에 재빌드 비회귀 관문 (T1–T8) 누락 · §10 dt · 이동거리",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P2-04",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "R6 · R8 · Q4 진단 침대 누락 · F0-2 정량 검증 부재",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "§3-3 순수 전단 에너지 배수 반올림 (1.277 vs 1.276) · 문헌 인쇄 결함 주석",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P3-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "§2 · §3-3 에 인용한 트랙 B 러너 줄 번호가 핀 c97008b49 와 어긋남",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "R04PA-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "REQ04P-P3-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (REQ04P-PREREG-1214 · 리뷰 핀 c97008b49 · 원커밋 e8b5dfc2d98d · stable patch-id 86fba24c5621) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_req04_pellet_prereg_20261214.md",
    "title": "공개 리포 규율에 따른 개인 이름 표기 정리",
-   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤"
+   "note": "등록 초안 docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md 의 봉인 · F0 전 고칠 곳 · 두 창 모두 HOLD · 고침 = 초안 v2 (대조표 docs/reviews/rebuttal_compare_req04p_20261214.md) · 1저자 비준 뒤 · 12-15 펠릿 등록 초안 v2 (12-15 · 고침 계획 G1–G25 · 1저자 권고대로) = claimed_fixed cd5c5171c · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "cd5c5171c",
+   "evidence_tests": [
+    "docs/reviews/w_ad_req04_pellet_prereg_draft_v2_20261215.md",
+    "docs/reviews/fixplan_req04p_v2_20261215.md"
+   ]
   },
   {
    "id": "C3R2C-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-HOLD-1214 P2-01 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 90a631331cf2 · stable patch-id b750aefc5623)",
    "opened_in": "docs/reviews/codex_review_coat3b0r2_hold_20261214.md",
    "title": "R2 · L 실패의 양수합이 세 팔 모두 날 투영 항에서만 생김 — 반올림은 가능한 설명일 뿐 원인 미확정 (발생 걸음의 원시 격자 상태 없음)",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2C-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-HOLD-1214 P2-02 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 90a631331cf2 · stable patch-id b750aefc5623)",
    "opened_in": "docs/reviews/codex_review_coat3b0r2_hold_20261214.md",
    "title": "회복 등급 (partial_or_unverified) 과 출처 증거를 README §1 에 나눠 적어야 함",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2C-P203",
@@ -23943,40 +24038,55 @@
    "found_by": "Codex 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 90a631331cf2 · stable patch-id b750aefc5623)",
    "opened_in": "docs/reviews/codex_review_coat3b0r2_hold_20261214.md",
    "title": "첫 경로 오지정 (실행기 실행 루트 · 코드 · 출력 경로) 을 기록 · 원장에 남겨야 함",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = README 운영 메모 고침 (380efa0dc) · 실행기 몫 (RUN_DIR 상속 · status 활성 경로) = 다음 실행기 판 (계획 §8 · 동결 실행기) · open 유지 · K2 보강: 첫 호출의 종료 코드 · 멈춘 메시지 · 다시 부를 때 잡 식별 확인 · 회복 등급 · 압축 해시 = 기록 없음 (1저자 화면 기록이 리포에 없다)"
   },
   {
    "id": "C3R2C-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-HOLD-1214 P3-01 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 90a631331cf2 · stable patch-id b750aefc5623)",
    "opened_in": "docs/reviews/codex_review_coat3b0r2_hold_20261214.md",
    "title": "README §2-2 표의 문턱 · 단위 · 시점 표기",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2C-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-HOLD-1214 P3-02 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 90a631331cf2 · stable patch-id b750aefc5623)",
    "opened_in": "docs/reviews/codex_review_coat3b0r2_hold_20261214.md",
    "title": "README §3 봉인 표현 — 회수와 별도 봉인 절차의 완료를 나눔",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §2-1 sum_pos_subproj 원인 귀속 누락 · 반올림 기준 (max_w_b vs k_ga) 오기",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P202",
@@ -23987,216 +24097,311 @@
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "실행기의 RUN_DIR 상속 위험 · do_status 활성 경로 미표시 (동결 실행기 — 원장만)",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = README 운영 메모 고침 (380efa0dc) · 실행기 몫 (RUN_DIR 상속 · status 활성 경로) = 다음 실행기 판 (계획 §8 · 동결 실행기) · open 유지 · K2 보강: 첫 호출의 종료 코드 · 멈춘 메시지 · 다시 부를 때 잡 식별 확인 · 회복 등급 · 압축 해시 = 기록 없음 (1저자 화면 기록이 리포에 없다)"
   },
   {
    "id": "C3R2A-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P2-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §2-2 표 머리 등록 (≤ 0.05) 부정확 · P_dwell GC-1 실패 사유 모호",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P2-04",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §2 summary_consistency.pass = false 설명 누락 · §3 봉인 완료 표현",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §1 sha256 표기 · 리포 밖 .tgz 해시 근거 표지 구분",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P3-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §2-1 나머지 4 팔 잔차 상한 · 7 팔 max_Pi = 0.0 · n_hold_free_jbn_pos = 0 누락",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "C3R2A-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R2-P3-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (COAT3B0R2-HOLD-1214 · 리뷰 핀 c97008b49 · 원커밋 8a1d231d8560 · stable patch-id 356cd3d31847) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_coating3b0r2_hold_20261214.md",
    "title": "README §2-2 36c 시드 산포 분모 기준 · P_bar_W 시드 차 · I_pinch 진단 수치",
-   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md"
+   "note": "판독 GO · 공식 3B0_R2_HOLD 유지 (3B-1 r2 진입 차단) · 고칠 곳 = docs/data/coating_stage3b0_r2_20261214/README.md 문구 (숫자 · 판정 · 문턱 · 동결 자산 그대로) · 동결 실행기 몫은 원장만 · 대조표 docs/reviews/rebuttal_compare_coat3b0r2_20261214.md · 12-15 코팅 3B-0 r2 README 문구 (12-15 · 고침 계획 K0–K9 · 1저자 권고대로) = claimed_fixed 380efa0dc · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "380efa0dc",
+   "evidence_tests": [
+    "docs/data/coating_stage3b0_r2_20261214/README.md",
+    "docs/reviews/fixplan_coat3b0r2_readme_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS01",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-01 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S3 · U/C 관측 AM 입자 수 (쌍 안 같음 · 쌍 사이 다름) 와 재개 프레임 차이를 계획 수 일치와 구분해 적어야 함",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS02",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-02 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S3 · 한 줄 요지 (L22) 만 떼면 Q1 한정어가 빠짐 — 보조 문장 SI 로 · 또는 Q1 원문 동반",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS03",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-03 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S4 · 같은 초기 배치 서술 — t₀ 파일 해시는 세 쌍 모두 U · C 가 다름 (좌표 같음 확인 불가)",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS04",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-04 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S5 · 무작위 기준 없음 은 이번 세 쌍에 한정 (개발 시드 N0 38.435 % 존재) · 0.954 와 0.952 는 관측 시점이 달라 직접 비교 금지",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS05",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-05 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S3 · 87 이 독립 프레임 수로 읽힐 수 있음",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SC-MS06",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2-SUM-1214 MS-06 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 4f9b83b87630 · stable patch-id 8c2a3051db09)",
    "opened_in": "docs/reviews/codex_review_mxb2sum_20261214.md",
    "title": "S6 · [R] L4 출처 표기 · 옛 숫자 미확인 범위 좁히기",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P2-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§5 금지 문장 표에 이종 코팅 누락 (§6 과 모순) · 위험 문장 · 후보 문장 보완",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P2-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§6 P2 표제 방향만 의 과압축 위험 (P1 미시험 · 모델 대리)",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P2-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§4 · §7 에 열린 원장 MXE0-02 · CGF 151.4 / stiffen_se 20 · E0 상수 · S0(C−U) 비 누락",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P2-04",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§8 선택지 2 · 3 · 4 의 사후 선택 · 확증 편향 차단 문구 보완",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P205",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P2-05",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§2 등록 규칙 요약의 미세 이탈 셋 (문턱 미달 표현 · 반환 관문 구분 · M)",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P3-01",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§7 0.954 / 0.952 [미확인] 의 1차 원자료 해소",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P3-02",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "§4 미수록 항목 · 완전성 · §7 원장 심각도 표기",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "MB2SA-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "MXB2SUM-P3-03",
    "owner": "claude",
    "found_by": "agy 반박 창 (MXB2-SUM-1214 · 리뷰 핀 c97008b49 · 원커밋 c48f1e0ca303 · stable patch-id 034c5d2bb3f9) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_mxb2_sum_20261214.md",
    "title": "줄 번호 인용 일관성 · 요청서 S1 절 오기",
-   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md"
+   "note": "GO (원고 방향 검토용 개발 자료 · DEVELOPMENT_DATA_ONLY · D3 보류 그대로) · 고칠 곳 = docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md 문구 (숫자 그대로) · 대조표 docs/reviews/rebuttal_compare_mxb2sum_20261214.md · 12-15 믹서 B2 요약 문구 (12-15 · 고침 계획 M0–M21 · 1저자 권고대로) = claimed_fixed 49dbbeb1f · 지난 요청서의 S1 오기 부분은 계획 §5 대로 고치지 않음 (기록만) · 닫힘 확인 = 좁은 재확인 FIX3-RECHECK-1215 (Codex · agy)",
+   "claimed_fixed_sha": "49dbbeb1f",
+   "evidence_tests": [
+    "docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md",
+    "docs/reviews/fixplan_mxb2sum_20261215.md"
+   ]
   },
   {
    "id": "R03DC-P101",
@@ -24722,6 +24927,20 @@
    "opened_in": "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md",
    "title": "Wave 1F 준정적 (판 속도) 수송 관문 통과가 분모 선택에 걸린 칼날 — 등록 평가기 (분모 = 큰 값) 4.784 % · Wave 1E 꼴 (분모 = 느린 팔) 5.024 % · 문턱 5 % · 등록 §3-1 은 문턱 '변경 0 건' 으로 적고 rel_tau2 분모는 문서에 적지 않음 (평가기 코드로만 잠금)",
    "note": "등록 판정 (QS GO · Codex W1F-RES 4.78397 %) 그대로 · τ² 추정량도 바뀜 (Wave 1E 한 위치 → Wave 1F 16 위상 기하평균) · 격자 이동 폭도 다름 (Wave 1E 반 칸 · 세 방향 → Wave 1F 1/8 칸 · x · y) ⇒ 1차 7.2 % ↔ 4.8 % · 6.0 % ↔ 1.1 % 직접 비교 금지 (주간보고 12-14 4 쪽 · agy 덱 고침 프롬프트로 전달 12-15) · 값 = docs/data/suyoung_3d_wave1f_20261211/tau2_geom16_all8.json (6.32936377094046 · 6.0265687296111725) · 함수 = scripts/suyoung_3d_wave1e.py _pair_metrics (tau_ref b) · scripts/suyoung_3d_wave1f.py _tau2_pair_rel (max) · 알려진 한계"
+  },
+  {
+   "id": "SELF-236",
+   "severity": "P3",
+   "status": "claimed_fixed",
+   "owner": "claude",
+   "found_by": "claude (12-15 유튜브 노트 제안 1 · 해시 길이 검사를 리포 전수에 돌려 찾음)",
+   "opened_in": "docs/collab/claude_to_codex/20261123-1006_intake23-sha-map.md",
+   "title": "11-23 반입 대응표 246 행의 sha256 을 손으로 옮기다 65 자로 적음 (앞 16 자만 실제 파일 해시와 같음) — SELF-228 과 같은 부류 (손으로 옮긴 해시)",
+   "note": "고침 = 그 칸을 리포 파일의 실제 sha256 (908452f38a9fd94c945b…) 으로 바꾸고 [정정 12-15] 표지 · 파일은 반입 커밋 729f2fff7 뒤 바뀌지 않음 (blob 같음) · 받은 ZIP 원본과는 대조 못 함 [미확인] · 재발 막기 = check_doc_refs 가 56–72 자인데 64 자가 아닌 16진 값을 오류로 잡는다 (시험 55/55 · 리포 전수 rc 0)",
+   "claimed_fixed_sha": "da9099fa2",
+   "evidence_tests": [
+    "scripts/check_doc_refs.py"
+   ]
   }
  ]
 }
