@@ -3,7 +3,7 @@ title: "DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · �
 date: 2026-12-15
 updated: 2026-12-15
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 146/146 · 변이 95/95 · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
+status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 154/154 · 변이 103/103 · ① ✓ 줄 libmpi 표시 가림 링크 홈 (pwd -P) 12-15 고침 · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -72,7 +72,7 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
  && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
- && { case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; esac; echo "  ✓ 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
+ && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
@@ -115,7 +115,7 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
- && { case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; esac; echo "  ✓ OK110=1 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
+ && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ OK110=1 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
@@ -187,8 +187,8 @@ GPU    3 장 · 최대 … GB / 24 (장마다) · R0 문턱 23 GB
 
 ## 시험
 
-`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **146/146** (구조 28 · gbrlx111 43 경우 · gbrlx110 46 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i 더함) ·
-`--mutate` → **변이 95/95 빨강** (111 46 · 110 49 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요) ·
+`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **154/154** (구조 28 · gbrlx111 46 경우 · gbrlx110 49 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i · 12-15 밤 링크 홈 경우 셋 c28 · c28b · c28c 더함) ·
+`--mutate` → **변이 103/103 빨강** (111 50 · 110 53 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 · 링크 홈 가림 넷 = 실제 경로 가림 빼기 ×2 · `$HOME` 가림 빼기 · `pwd -P` → `pwd`) ·
 공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **17/17** (s16 · s17 = 드라이버에도 링크된 진짜 ELF · 로그인 노드엔 없음 / GPU 노드엔 있음) (음성 포함 · 부품을 일부러 깬 꼴마다 빨강 확인).
 
 - 가짜 HOME · 가짜 origin (friendly 브랜치 · 옛 판 → 입력 판) · 가짜 squeue · sinfo · sbatch 에서 블록 원문을 그대로 돌려요. 입력 세 폴더는 저장소 그대로이고, PP 목록의 P/Cl 두 줄만 가짜 지문이라 정본 PP 목록 sha256 도 시험 안에서만 바꿔 끼워요.

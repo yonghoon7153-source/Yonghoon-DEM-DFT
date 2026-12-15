@@ -3,7 +3,7 @@ title: "DEM 03 2 단계 gbrlx010r1 제출 블록 — 010 카드 R1 다시 돌리
 date: 2026-12-15
 updated: 2026-12-15
 tags: [dem, w_ad, grain-boundary, ibb, block, rerun]
-status: ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · HOME 넘기기 · EXP_SUMS 자리표시 셋이 먼저 · 가짜 HOME 시험 66/66 (지금 판)
+status: ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · EXP_SUMS 자리표시 둘이 먼저 · 잡 환경 셋 (HOME · PATH · LD_LIBRARY_PATH) 은 12-15 고침 · ① libmpi 표시 가림 링크 홈 · libcuda.so.1 예외 (111 · 110 블록 v2 와 같게) 12-15 고침 · 가짜 HOME 시험 88/88 · 변이 57/57 (지금 판)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -25,9 +25,11 @@ evidenceScope: multi-source-primary
    지금 `prepare --rerun` 은 그 사후 증명을 요구해서 거부해요. 같은 문구를 옛 실행기로 만든 부모에서 다시 확인했어요 (회수 블록 문서 '⚠ 회수 뒤 바로 알아야 할 것' 절과 같은 내용):
    `멈춤 — 02_open_relax: 실패 단계 사후 입력/PP 무결성 검증 미확보 (실패 단계 사후 입력/PP 검증 증명(02_open_relax.postcheck) 없음) — 실패 단계 좌표/첫 SCF 승계 보류 (파일 안 씀)`.
    옛 실행기 부모를 받는 길이 정해지고 (허브 §21 발견 ①) 폴더가 커밋 · push 된 뒤에야 이 블록이 쓸모가 있어요.
+   (12-15 고침 후보 = 옛 실행기 부모 증명 `legacy_parent_proof.json` · `kb/projects/dem_req03_gb_relax_legacy_redaction_fix_2026_12_15.md` — 메인 세션 검토 · 반박 전 · 결과 전 개정 자리는 그 문서 §9.)
 2. **`EXP_SUMS` 가 자리표시 (`FILL_AFTER_PREPARE_RERUN`) 예요.** 그대로 붙이면 블록이 ① 에서 멈추고 아무것도 안 바꿔요.
-3. **`--export` 목록에 HOME 이 없어요** (메인 세션 12-15 확인). ALL 없이 내면 Slurm 판에 따라 잡에 HOME 이 안 넘어와 실행기 48 줄 (`PW=${PW:-$HOME/…}` · `set -u`) 에서 바로 멈춰요.
-   402147 · R0 탐침은 `ALL` 로 내서 이 꼴은 ibb 에서 돈 적이 없어요. θ V1 블록은 `HOME="$HOME"` 을 목록에 더했어요 — 이 블록도 고친 판에서 같이 더하고, pw.x 잡은 `LD_LIBRARY_PATH` 없이 `ldd` 가 풀리는지도 같이 봐요.
+3. **(고침 12-15) 이제 `--export` 목록에 `HOME` · `PATH` · `LD_LIBRARY_PATH` 를 넘겨요** (`ALL` 은 여전히 안 써요). 전 판은 HOME 이 없어서, ALL 없이 내면 잡에 HOME 이 안 넘어와 실행기 48 줄 (`PW=${PW:-$HOME/…}` · `set -u`) 에서 바로 멈췄어요 (메인 세션 12-15 확인).
+   내기 전에 ① 에서 셋에 쉼표가 없는지, 잡이 받을 셋만으로 (`env -i HOME PATH LD_LIBRARY_PATH ldd ~/apps/qe-7.4.1-gpu/bin/pw.x`) 라이브러리가 다 풀리고 libmpi 가 절대 경로로 나오는지 봐요 — 아니면 그 이름을 찍고 멈춰요 (`libcuda.so.1` 하나는 빼고 봐요 · 아래 '사용자가 보는 것').
+   111 · 110 블록 v2 (`kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md`) 와 같은 줄이에요. 402147 · R0 탐침은 `ALL` 로 내서 이 목록 꼴은 ibb 에서 아직 돈 적이 없어요 (그 절의 '못 본 것').
 
 내고 난 뒤의 걸림 하나 (이 블록 밖): 010r1 은 지금 실행기로 돌아서 영수증이 가리기 전 `.out` 의 sha256 을 적어요.
 회수 때 홈 경로를 가리면 그 값이 어긋나 판독이 거부해요 (허브 §21 발견 ② · 111 · 110 도 같아요) — 010r1 판독 전에 그 고침이 먼저예요.
@@ -41,12 +43,13 @@ evidenceScope: multi-source-primary
 
 ## 블록이 하는 일
 
-- **① 손대기 전 확인 (worktree 는 아직 안 건드림)** — `EXP_SUMS` 가 64 자 sha256 인지 · 큐에 `gbrlx010` · `gbrlx010r1` · `gbrlx111` · `gbrlx110` 이 없는지 (402147 이 아직 남아 있어도 멈춰요 · θ V1 `gbthv1` 은 다른 worktree 라 상관없어요) ·
-  `sinfo -h -p rtx3090 -o %l` 이 7-00:00:00 이상인지 (`infinite` 통과 · 못 읽거나 짧으면 멈춤).
+- **① 손대기 전 확인 (worktree 는 아직 안 건드림)** — `EXP_SUMS` 가 64 자 sha256 인지 · 큐에 이름이 `gbrlx` 나 `r0p` 로 시작하는 잡이 없는지 (402147 `gbrlx010` 이 아직 남아 있어도 · R0 탐침 `r0p*` 가 있어도 멈춰요 · θ V1 `gbthv1` 은 다른 worktree 라 상관없어요) ·
+  `sinfo -h -p rtx3090 -o %l` 이 7-00:00:00 이상인지 (`infinite` 통과 · 못 읽거나 짧으면 멈춤) · 잡에 넘길 `HOME` · `PATH` · `LD_LIBRARY_PATH` 에 쉼표가 없는지 ·
+  그 셋만으로 `ldd ~/apps/qe-7.4.1-gpu/bin/pw.x` (실행기 기본 PW · 블록은 `PW` 를 안 넘겨요) 에 `not found` 가 없고 (`libcuda.so.1` 하나는 예외 — GPU 드라이버라 로그인 노드엔 없을 수 있어요) libmpi 가 절대 경로로 풀리는지.
 - **② 판 받기** — `~/work/wt_gbsep` 이 깨끗한지 보고 `claude/friendly-meitner-lldvar` 끝으로 (FETCH_HEAD 는 그 worktree 안에서). 없으면 새로 만들어요 — 저장소 전체를 풀어서 크지만, 402147 을 낸 worktree 라 보통은 있어요.
 - **③ 봉인** — `010_0.25_r1/SHA256SUMS` 의 sha256 = `EXP_SUMS` · 거기 적힌 파일 일치 · 봉인 단계가 `02_open_relax_r1.in` 하나 (01 은 manifest 에서 옮겨 온 상태라 이 잡에서 안 돌아요) ·
   `R0.txt` 의 `NGPU=3 PER_CARD_GB=16.94 … R0_SOURCE=parent_estimate` 와 `LIMIT_GB=23` (부모 어림 · 실행기 R0 게이트가 16.94 ≤ 23 으로 통과시켜요) · 정본 PP 목록 · `~/work/pseudo` · 실행기 sha256 `a2c302fd…`.
-- **④ 제출** — `-J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00` (실행기 머리 6 일을 제출 줄로 덮어요 · 코드는 그대로) · `--export` 는 장 수 · 입력 · worktree · 두 핀만 (`ALL` 안 씀 · `RUN_DIR` 없음).
+- **④ 제출** — `-J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00` (실행기 머리 6 일을 제출 줄로 덮어요 · 코드는 그대로) · `--export` 는 장 수 · 입력 · worktree · 두 핀 + `HOME` · `PATH` · `LD_LIBRARY_PATH` (`ALL` 안 씀 · `RUN_DIR` 없음).
 
 Codex GI (b) · FU P1-4 운영 조건이 걸리는 곳: 잡 전용 폴더 = 실행기가 `~/work/ibb_jobs/gbrlx010r1_<JOBID>` 를 새로 만들어요 (이어 돌리기 없음) ·
 읽기 전용 `pseudo_local` (폴더 0500 · 파일 0444) 도 실행기가 만들어요 · 동시 동기화 · 복원 · 재개 금지 = 큐 검사를 worktree 손대기 전에 하고, 대기 중에 입력 · PP 목록이 바뀌면 실행기가 두 핀으로 rc 3 으로 멈춰요.
@@ -54,10 +57,16 @@ Codex GI (b) · FU P1-4 운영 조건이 걸리는 곳: 잡 전용 폴더 = 실�
 ## 사용자가 보는 것
 
 - 붙이면 `== ①` … `== ④` 네 줄 머리와 `✓` 줄, 끝에 `✅ 냈다 (gbrlx010r1 <JOBID>) — 감시: watch -n 30 '…'` 가 나와요. 그 감시 줄을 그대로 복사해 붙이면 돼요.
+- ① 이 통과하면 `  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 … · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/…` 한 줄이 나와요 (libmpi 는 pw.x 가 링크된 것 · `$HOME` 과 실제 경로 (`cd ~ && pwd -P`) 를 둘 다 `~` 로 줄여요 — ibb 의 HOME 은 링크라 ldd 가 실제 경로를 줄 수 있고,
+  12-15 111 블록 (v2 · `$HOME` 만 줄이던 판) 은 계정 이름이 든 실제 경로를 그대로 찍었어요 · 시험 c27 · c27b · c27c).
+  `libcuda.so.1` (GPU 드라이버) 하나만 `not found` 면 넘어가고 ✓ 줄 끝에 `(libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · …)` 가 붙어요 (111 · 110 블록 v2 와 같은 줄 · 시험 c26g–i).
 - 멈추면 `⛔ …` 한 줄 (까닭) 과 `⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)` 가 나와요. sbatch 응답이 이상하면 '접수 여부 미확인' 으로 따로 말해요 (그때는 `squeue` 로 먼저 봐요).
+  ① 의 멈춤 (worktree 는 그대로): 자리표시 · `⛔ 2단계 잡이 큐에 있다 (… )` · 파티션 한도 · `⛔ 잡에 넘길 변수에 쉼표가 있다 ( PATH )` (이름만 찍어요) ·
+  `⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: <라이브러리 이름> — …` · libmpi 가 안 풀림 · pw.x 를 못 읽음.
+  라이브러리 줄에서 멈추면 우회하지 말고 그 줄을 가져와요 (`libcuda.so.1` 은 멈춤 줄에 안 나와요 — ✓ 줄에 '빼고' 로만 적혀요).
 - 같은 qos (5 장) 를 θ V1 (1 장) 이나 DEM 잡이 쓰고 있으면 Slurm 줄이 한동안 PENDING 일 수 있어요 — 실패가 아니에요.
-- `--export` 는 §19 블록과 같은 꼴 (변수 목록 · `ALL` 없음) 이에요. ibb 에서 이 꼴로 돈 잡은 아직 없어요 (12-09 의 R0 탐침 넷 · 402147 은 그때 블록대로 `ALL,…` 로 냈고, 허브 블록 글은 12-11 · 12-13 에 고쳐졌어요).
-  잡 안에 HOME 이 안 넘어오면 실행기가 첫 몇 초에 멈추고 `gbrlx010r1_<JOBID>.log` (낸 폴더) 에 까닭이 찍혀요 — 그때는 다시 내지 말고 그 줄을 가져와요.
+- `--export` 는 111 · 110 블록 v2 와 같은 꼴 (변수 목록 + `HOME` · `PATH` · `LD_LIBRARY_PATH` · `ALL` 없음) 이에요. ibb 에서 이 꼴로 돈 잡은 아직 없어요 (12-09 의 R0 탐침 넷 · 402147 은 그때 블록대로 `ALL,…` 로 냈어요).
+  그래도 잡 안에 셋 중 하나가 안 넘어오면 실행기가 pw.x 를 돌리기 전에 멈추고 낸 폴더 (블록을 붙인 셸의 현재 폴더) 의 `gbrlx010r1_<JOBID>.log` 에 까닭이 찍혀요 — 그때는 다시 내지 말고 그 줄을 가져와요.
 - 감시 화면 — 시험이 가짜 HOME 에서 실제 실행기 · 실제 감시 도구로 그린 그대로예요 (시험 출력의 에너지 · 힘 · 쌍극자 · GPU 숫자는 가짜라 `…` 로 가렸어요). 01 은 안 나오고 단계가 하나예요.
   도는 중:
 
@@ -93,33 +102,46 @@ GPU    3 장 · 최대 … GB / 24 (장마다) · R0 문턱 23 GB
 
 ## 시험
 
-`bash tools/wad/test_stage2_gbrlx010r1_block.sh` → **66/66** (시험 폴더 확인 4 · 구조 16 · 양성 6 경우 (점검 8) · 음성 28 경우 · 실제 실행기 종단 · 감시 화면 10) ·
-`--mutate` → **변이 35/35 빨강** (블록 검사를 하나씩 끄면 그 검사를 겨눈 경우가 다 빨개져요 — 큐 정규식에서 `010r1` 을 빼면 큐에 010r1 이 있어도 냈다로 바뀌는 것 포함).
+`bash tools/wad/test_stage2_gbrlx010r1_block.sh` → **88/88** (시험 폴더 확인 4 · 구조 17 · 51 경우 점검 67 — 양성 11 경우 + 실제 실행기 종단 · 감시 화면 · 음성 39 경우) ·
+`--mutate` → **변이 57/57 빨강** (블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 — libcuda.so.1 예외 4 · 링크 홈 가림 4 (실제 경로 가림 빼기 ×2 · `$HOME` 가림 빼기 · `pwd -P` → `pwd`) 포함 · 큐 정규식을 §19 꼴이나 이 블록의 옛 꼴 `gbrlx(010|010r1|111|110)` 로 되돌리면 `gbrlx010r1` · `gbrlx111r1` 이 있어도 냈다로 바뀌는 것 포함) ·
+공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **15/15** (111 · 110 블록 v2 시험과 같은 부품).
 시험 폴더는 임시 저장소 사본에서 실제 실행기 (가짜 pw.x · 01 수렴 · 02 EXIT 정지 꼴) → 회수 꼴 복사 → 실제 `prepare --rerun` 으로 만들어요 (실제 `db/inputs` 에는 안 써요).
 `EXP_SUMS` 는 시험 안에서만 시험 폴더 값으로 바꿔 끼워요. root 로 돌리면 실행기는 setpriv 로 DAC 우회 권한을 뺀 채 돌아요 (그래야 읽기 전용 `pseudo_local` 검사가 root 에게도 걸려요).
+블록 경우의 pw.x 는 진짜 ELF (가짜 `libmpi.so.40` · `libcudart.so.12` 에 링크 · RPATH 없음) 라서 블록의 `ldd` 검사를 진짜 ldd · 동적 링커가 답해요.
+링크 홈 경우 (c27 · c27b · c27c) 는 HOME 을 실제 폴더 (`data/zz_acct_…`) 를 가리키는 링크로 두고, ldd 가 libmpi 를 실제 경로로 (c27 = 진짜 ldd 출력을 바꾸는 가짜 ldd · c27b = LD 가 실제 경로인 진짜 ldd) 나
+논리 경로로 (c27c · 진짜 ldd) 줄 때 ✓ 줄이 `libmpi ~/apps/fakempi/lib/libmpi.so.40` 이고 블록 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 이 없는지 봐요 (한 단 링크만 · 중간 폴더 링크 · HOME 밖 경로는 안 봐요).
 
-종단에서 확인한 것: 실행기는 `010_0.25_r1` 봉인에서 단계 `02_open_relax_r1` 하나만 잡 폴더로 옮기고 그것만 돌려요 (01 입력 · 출력은 잡 폴더에 안 들어와요) ·
-R0 게이트는 `NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=… · R0_SOURCE=parent_estimate` 로 통과해요 ·
+종단에서 확인한 것: 블록이 낸 sbatch 인자를 그대로 받아 Slurm 처럼 `--export` 를 쉼표로 잘라 그 변수 + `SLURM_*` 만 넘겨 실제 실행기를 돌려요 (하네스의 다른 변수는 안 새요 · `PW` 도 안 넘겨서 실행기 기본 길의 ELF 가 돌아요) ·
+실행기는 `010_0.25_r1` 봉인에서 단계 `02_open_relax_r1` 하나만 잡 폴더로 옮기고 그것만 돌려요 (01 입력 · 출력은 잡 폴더에 안 들어와요) ·
+R0 게이트는 `NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=… · R0_SOURCE=parent_estimate` 로 통과해요 · 실행기 런타임이 잡이 받은 `LD_LIBRARY_PATH` 로 libmpi 를 풀어요 ·
+`HOME` · `PATH` · `LD_LIBRARY_PATH` 중 하나가 빠진 꼴은 pw.x 0 회로 멈추고 (HOME → 48 줄 unbound · PATH → 이 하네스에서는 GPU 0 장 · LD → 런타임 ldd 실패) ·
 `--export` 핀 하나가 빠지거나 대기 중에 입력 + 합계표 · PP + PP 목록이 같이 바뀌면 rc 3 · pw.x 0 회예요.
+구조 검사는 큐 줄과 잡 환경 검사 넷 (쉼표 · ldd · not found · libmpi) 이 111 · 110 블록 v2 와 글자 그대로인지도 봐요.
 
 ## 따로 고칠 곳 (메인 세션 몫 · 이 문서는 안 고침)
 
 - 허브 §19 의 111 · 110 제출 블록은 큐 검사가 `grep -qxE 'gbrlx(010|111|110)'` 라 `gbrlx010r1` 을 못 잡고 (줄 전체 일치), 판 받기가 큐 검사보다 먼저예요.
   010r1 이 도는 중에 붙이면 `wt_gbsep` 을 옮기고 111 을 내요 (5 장 한도라 대기에 걸리고, 바뀐 입력은 실행기 핀이 막지만 '한 번에 하나' 가 깨져요).
-  두 블록도 이 블록처럼 `010r1` 을 넣고, 결정 ③ 대로 `-t 7-00:00:00` · 파티션 한도 확인을 넣어야 해요.
+  → 고친 판 (큐 먼저 · 앞머리 `gbrlx` · `r0p` · `-t 7-00:00:00` · 파티션 한도 · 잡 환경 셋 · 110 은 `OK110=1`) 이 `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` 에 있어요.
+  허브 §19 의 옛 블록을 그 판으로 바꿔 적는 건 메인 세션 몫이에요.
 
 ```bash
 set +H
 # DEM 03 2단계 — 010 카드 R1 다시 돌리기 gbrlx010r1 (3 장 · -t 7-00:00:00 · 사슬당 한 번) 제출 · 결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1 (1저자 = 사용자 · 12-15 비준)
-B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EXP_SUMS=FILL_AFTER_PREPARE_RERUN; EXP_PP=c307ced30291011baded7efc01075c71e22826de53a006162d604a8d31812f5d
-( echo "== ① 손대기 전 확인 — 봉인 핀 채움 · 2단계 잡 큐 없음 (gbrlx010 · 010r1 · 111 · 110) · 파티션 rtx3090 시간 한도 ≥ 7 일 (worktree 는 아직 안 건드림)" \
+( echo "== ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 봉인 핀 채움 · 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)" \
  && { printf '%s\n' "$EXP_SUMS" | grep -qxE '[0-9a-f]{64}' || { echo "⛔ EXP_SUMS 가 아직 자리표시다 — prepare --rerun 뒤 010_0.25_r1/SHA256SUMS 의 sha256 을 채운 판을 받아 붙인다"; false; }; } \
  && { SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; } \
- && { ! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|010r1|111|110)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -xE 'gbrlx(010|010r1|111|110)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+ && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
  && { TL=$(sinfo -h -p rtx3090 -o %l) || { echo "⛔ sinfo 조회 실패 — 파티션 시간 한도 확인 불가"; false; }; } \
  && { printf '%s\n' "$TL" | awk 'NF { n++; s = $1; if (s == "infinite" || s == "UNLIMITED") next; d = 0; if (s ~ /^[0-9]+-[0-9]+:[0-9]+:[0-9]+$/) { d = substr(s, 1, index(s, "-") - 1); s = substr(s, index(s, "-") + 1) } else if (s !~ /^[0-9]+:[0-9]+:[0-9]+$/) { bad = 1; next }; split(s, t, ":"); if (d * 86400 + t[1] * 3600 + t[2] * 60 + t[3] < 604800) bad = 1 } END { exit !(n > 0 && !bad) }' || { echo "⛔ 파티션 rtx3090 시간 한도 '$(printf '%s' "$TL" | tr '\n' ' ')' 가 7-00:00:00 보다 짧거나 못 읽는다 — -t 7-00:00:00 제출 불가"; false; }; } \
- && echo "  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')" \
+ && { C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; [ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 은 --export 를 쉼표로 자른다 · 그 경로를 빼거나 쉼표 없는 경로로 옮긴 셸에서 다시 붙인다"; false; }; } \
+ && { LDO=$(env -i HOME="$HOME" PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ldd "$PWX" 2>&1) || { echo "⛔ ldd 가 pw.x 를 못 읽는다 (없거나 동적 링크 실행 파일이 아니다 · 실행기 기본 PW = ~/apps/qe-7.4.1-gpu/bin/pw.x)"; false; }; } \
+ && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
+ && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
+ && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
+ && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
@@ -133,7 +155,7 @@ EXP_SUMS=FILL_AFTER_PREPARE_RERUN; EXP_PP=c307ced30291011baded7efc01075c71e22826
  && ( cd "$P" && sha256sum -c --quiet "$I/PSEUDO_SHA256" ) \
  && ( cd "$W" && printf '%s\n' "a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3  tools/wad/run_gb_relax_ibb.sbatch" | sha256sum -c --quiet - ) && echo "  ✓ 봉인 · 단계 하나 · R0 (16.94 ≤ 23 GB · 부모 어림) · 정본 PP · pseudo · 실행기" \
  && echo "== ④ 제출 — gbrlx010r1 · 3 장 · CPU 12 · -t 7-00:00:00 · 잡 전용 새 폴더 ~/work/ibb_jobs/gbrlx010r1_<JOBID> (이어 돌리기 없음)" \
- && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC="$I",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC="$I",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP",HOME="$HOME",PATH="$PATH",LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
  && J=${J_RAW%%;*} && { JRE='^[0-9]+(;[A-Za-z0-9_.-]+)?$'; [[ "$J_RAW" =~ $JRE ]] || { echo "⛔ sbatch 응답 비정상 ($J_RAW) — 접수 여부 미확인, squeue 로 실제 접수 여부 확인 뒤 재제출"; exit 11; }; } && echo "  JOBID gbrlx010r1 $J" \
  && echo "✅ 냈다 (gbrlx010r1 $J) — 감시: watch -n 30 'KIND=\"입계 이완 R1\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || { RC=$?; if [ "$RC" = 11 ]; then echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (접수 여부 미확인, 큐 확인 후 재제출)"; else echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; fi; false; }

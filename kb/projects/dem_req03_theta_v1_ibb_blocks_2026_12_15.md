@@ -3,7 +3,7 @@ title: "DEM 03 θ 카드 V1 단독 — ibb 블록 (제출 · 감시 · 회수) �
 date: 2026-12-15
 updated: 2026-12-15
 tags: [dem, w_ad, grain-boundary, theta, uma, ibb, block]
-status: 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가 붙여넣는다)
+status: ⛔ 다시 쓰지 않음 — 412113 이 UMA 결속 거부 (rc 2 · fairchem 2.21.0 패키지 보조 파일) 로 멈췄고 V1 기계는 kgy 로 옮겼어요 (θ 카드 개정 4 · D-2026-12-15-dem-req03-gb-theta-uma-amend4-v1-kgy) · 새 블록은 kgy 판 · 이 문서의 핀 gb_rigid_separation.py 는 12-15 고침 판으로 맞춤 (시험 그물 유지)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -76,7 +76,7 @@ Codex GK (12-15) 가 **GO** 를 줬어요 — *"ibb GPU 1장의 θ V1 단독 v1-
 | `tools/wad/gb_theta_uma.py` | `b7230a7bccc92cbb…` | GK 핀 |
 | `tools/wad/relax_uma_d3.py` | `f78340899915846d…` | GK 핀 |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 핀 |
-| `tools/wad/gb_rigid_separation.py` | `d9fd46993542d118…` | 지금 저장소 (GK 목록 밖) |
+| `tools/wad/gb_rigid_separation.py` | `472621e6d43b3abb…` | 지금 저장소 (GK 목록 밖 · 12-15 구 러너 부모 · 가린 회수 고침 판 · 전 판 `d9fd4699…`) |
 | `tools/wad/se_sym_slab.py` | `bff4e0d423950593…` | 지금 저장소 (GK 목록 밖) |
 
 - **왜 ④ 에서 경로를 보나** — 드라이버는 봉인 안 경로를 `$HOME` 글자만 `~` 로 줄여요 (`_home_scrub`). 실행기는 계산 폴더를 `pwd -P` (실제 경로) 로 잡고, 체크포인트 경로도 실제 경로로 적혀요.
@@ -99,7 +99,7 @@ B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work
  && git --no-pager -C "$W" log -1 --format='  판 %h %s' | cut -c1-80 \
  && echo "== ③ 봉인 대조 — 1 단계 정본 입력 17 (manifest · SHA256SUMS · 사본 대조) · 실행기 · 드라이버 · 드라이버가 읽는 모듈 넷" \
  && ( cd "$S" && printf '%s\n' "adbcd1dd95dcb63e21a7be34ac1bfaddfb091a54e4239ec015c2e871ddd3c1f4  manifest.json" "f67ae6e23c71dd9f70883bc3067fc4d9ef685f800a86afc54e165cec5c2c1873  SHA256SUMS" | sha256sum -c --quiet - && sha256sum -c --quiet SHA256SUMS ) \
- && ( cd "$W" && printf '%s\n' "73ab9b9db29f78e588a8384e4235530083d5e4404fb3cd81cfb667d73e3eb8b1  tools/wad/run_gb_theta_uma_ibb.sbatch" "b7230a7bccc92cbbd9a8aa0075990d8f7b0c046075c7da21dda72c51d4f060a2  tools/wad/gb_theta_uma.py" "f78340899915846db2dfb9b7cfae779eb3ea7227bc017f02d305287412b6b907  tools/wad/relax_uma_d3.py" "0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py" "d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13  tools/wad/gb_rigid_separation.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" | sha256sum -c --quiet - ) && echo "  ✓ 입력 17 · 실행기 · 드라이버 · 모듈 넷" \
+ && ( cd "$W" && printf '%s\n' "73ab9b9db29f78e588a8384e4235530083d5e4404fb3cd81cfb667d73e3eb8b1  tools/wad/run_gb_theta_uma_ibb.sbatch" "b7230a7bccc92cbbd9a8aa0075990d8f7b0c046075c7da21dda72c51d4f060a2  tools/wad/gb_theta_uma.py" "f78340899915846db2dfb9b7cfae779eb3ea7227bc017f02d305287412b6b907  tools/wad/relax_uma_d3.py" "0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py" "472621e6d43b3abb40c98b2b527ebc08d2da93dbc2dfdcf13b692b08865015f9  tools/wad/gb_rigid_separation.py" "bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py" | sha256sum -c --quiet - ) && echo "  ✓ 입력 17 · 실행기 · 드라이버 · 모듈 넷" \
  && echo "== ④ uma python · UMA 체크포인트 · 계산 폴더 실제 경로 (봉인 안 경로가 ~ 로 줄어드는지)" \
  && { [ -x "$PY" ] || { echo "⛔ uma python 이 없다 (~/apps/miniforge3/envs/uma/bin/python)"; false; }; } \
  && { CK=$(find "$HOME/.cache/fairchem" -name uma-s-1p1.pt 2>/dev/null); [ -n "$CK" ] || { echo "⛔ UMA 체크포인트 uma-s-1p1.pt 가 ~/.cache/fairchem 에 없다 (잡은 HF_HUB_OFFLINE=1 이라 받지 않는다)"; false; }; } \

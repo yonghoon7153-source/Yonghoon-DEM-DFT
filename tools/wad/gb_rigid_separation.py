@@ -101,6 +101,10 @@ D-2026-12-09-dem-req03-gb-theta-uma-amend1 · 강체 경로 · 출력은 그대�
     이 도구에 다시 돌리기 길이 없다 (--rerun 은 이완 폴더 (mode relax) 만 받는다) · 'N = 4 로 한 번' 은 그 폴더 R0.txt 의 NGPU=4 줄이
     채워져야 실행기가 돈다 (그 폴더를 4 장으로 탐침 → r0-fill) · 개정 6 (B 결정 9): prepare --relax 도 비어 있지 않은 폴더 (옛 NN_*.in 포함) 를 거부한다.
   · 열린 상태의 σ 는 판독하지 않는다 — QE 응력에는 톱니 (dipfield) 항이 없다 (stress.f90) · R4 는 입계 상태 (dipfield 없음) 만.
+  · 구 러너 부모 (402147) · 가린 회수 (2026-12-15): 판단은 gb_relax_parent_proofs.py 가 한다 (허용 목록 · 못 하는 것은 그 머리말) — 이 도구는
+    부모 폴더에 legacy_parent_proof.json · redaction_proof.txt 가 있을 때만 그 모듈을 부른다 (없으면 오늘과 같은 거부) · 구 러너 회수 폴더
+    (collect_402147.txt) 의 .postcheck · .receipt 와 PP 를 pseudo_local 밖에서 읽은 출력의 영수증 · 사후 검사는 손으로 만든 것으로 보고 거부한다
+    (영수증 · 사후 검사가 실행기 기록인지는 이 둘레까지만 본다 — 서명이 아니다).
 """
 import argparse
 import csv
@@ -548,6 +552,9 @@ APPROVED_STAGE2_010_SUMS_SHA256 = "efee2118a967ad469458b16ddb2471f75319c78e24861
 LEGACY_010_JOB_ID = "402147"
 LEGACY_010_JOB_NAME = "gbrlx010"
 LEGACY_010_FACE_NAME = "010_0.25"
+LEGACY_PROOF_FILE = "legacy_parent_proof.json"   # 구 러너 부모 증명 — gb_relax_parent_proofs.py legacy 가 402147 회수 폴더에서 낸다 (2026-12-15)
+LEGACY_COLLECT_FILE = "collect_402147.txt"       # 402147 회수 블록 기록 — 이 파일이나 위 증명이 있으면 구 러너 회수 폴더 (.postcheck · .receipt 는 손으로 만든 것)
+REDACTION_PROOF_FILE = "redaction_proof.txt"     # 가린 회수 증명 — 회수 블록 v2 가 가리기 전 원본과 대조해 적는다 (OUT_SHA256 만 · 2026-12-15)
 RY_BOHR3_TO_KBAR = 147105.07848260711
 STAGE2_LEDGER_FILE = ".gb_relax_ledger.json"   # 저장소 공용 부모 지문 장부 (부모 복사 우회 · stress 실패 이력 추적)
 CSCAN_BRANCH_MAX_DISP_A = 0.8   # c-scan 끝점의 아핀 스케일 기준 구조 대비 최대 원자 변위 상한 (같은 구조 가지)
@@ -1662,14 +1669,81 @@ def _check_pseudo_local_dir(dirpath):
     return True, None
 
 
+def _parent_proof_call(fn, *args):
+    """gb_relax_parent_proofs.<fn>(이 모듈, *args) — 구 러너 부모 · 가린 회수 길에서만 부른다 (그 파일이 있을 때) · 못 읽으면 (False, 까닭) (2026-12-15)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import gb_relax_parent_proofs as proofs
+    except ImportError as e:
+        return False, f"gb_relax_parent_proofs.py 를 못 읽는다 ({e})"
+    return getattr(proofs, fn)(sys.modules[__name__], *args)
+
+
+def _legacy_mode(d):
+    """구 러너 회수 폴더 (402147 회수 블록 기록 또는 구 러너 부모 증명이 있다) — 옛 실행기는 .postcheck · .receipt 를 안 쓴다."""
+    return os.path.lexists(os.path.join(d, LEGACY_COLLECT_FILE)) or os.path.lexists(os.path.join(d, LEGACY_PROOF_FILE))
+
+
+def _redaction_ok(dirpath, rec, out_path, recorded):
+    """<rec> 의 OUT_SHA256 ≠ 저장소 .out 일 때만 — (True, None) 가린 회수 증명이 받음 · (False, None) 증명 없음 (오늘과 같은 거부) · (False, 까닭) 증명이 거부."""
+    if not os.path.lexists(os.path.join(dirpath, REDACTION_PROOF_FILE)):
+        return False, None
+    if os.path.dirname(os.path.realpath(out_path)) != os.path.realpath(dirpath):
+        return False, "출력이 증명 폴더 밖"
+    return _parent_proof_call("redaction_accepts", dirpath, rec, "OUT_SHA256", os.path.basename(out_path), recorded)
+
+
+def _out_reasons(dirpath, rec, out_path, recorded):
+    """영수증 OUT_SHA256 대조가 틀렸을 때의 까닭 — 가린 회수 증명이 받으면 [] · 증명이 없으면 오늘과 같은 ['OUT_SHA256불일치']."""
+    ok_r, why_r = _redaction_ok(dirpath, rec, out_path, recorded)
+    return [] if ok_r else ["OUT_SHA256불일치" + (f"(가린회수증명거부:{why_r})" if why_r else "")]
+
+
+_PP_SRC_RE = re.compile(r"PseudoPot\. #\s*\d+ for \S+\s+read from file:[ \t]*\n\s*(\S+)")
+
+
+def _pp_source_reasons(out_path):
+    """영수증 · 사후 검사가 덮는 출력의 PP 줄이 pseudo_local 밖에서 읽었으면 거부 까닭 — 현행 실행기는 늘 <잡 폴더>/pseudo_local 로 돈다 (ESPRESSO_PSEUDO) ·
+    옛 실행기 (~/work/pseudo) 출력에 손으로 만든 영수증 · 사후 검사를 막는다. PP 줄이 없는 출력 (가짜 · 잘린 출력) 은 보지 않는다 (2026-12-15)."""
+    try:
+        txt = open(out_path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return []
+    bad = sorted({os.path.basename(os.path.dirname(p)) or "?" for p in _PP_SRC_RE.findall(txt) if os.path.basename(os.path.dirname(p)) != "pseudo_local"})
+    return [f"PP출처≠pseudo_local({','.join(bad)})"] if bad else []
+
+
+def _legacy_parent_carried(ct, cdir, cin, cout, pp_sha, man, legacy_proof):
+    """옮겨 온 상태의 부모가 구 러너 회수 폴더면 영수증 대신 구 러너 부모 증명 → (표지, bad 목록) · 아니면 None (오늘 길) —
+    --legacy_proof (손 증명 · FO P0-2) 를 줬거나 구 러너 회수 폴더가 아니거나 증명 파일이 없으면 None (오늘과 같다) · 그 폴더의 영수증은 거부."""
+    if legacy_proof or not _legacy_mode(cdir):
+        return None
+    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):
+        return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
+    if not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):
+        return None
+    ok_c, why_c = _parent_proof_call("legacy_carried_step_ok", cdir, ct, cin, cout, pp_sha, man)
+    return ("legacy_parent_proof", []) if ok_c else (f"legacy_parent_proof_failed({why_c})", [f"carried:{ct}:구러너부모증명실패"])
+
+
 def _verify_step_postcheck(dirpath, tag, in_path, out_path, done_rc=None, expected_pp_sha=None):
-    """실패 단계 사후 입력·PP 무결성 증명(<tag>.postcheck)과 잔존 pseudo_local 을 검증한다 (FU P1-2)."""
+    """실패 단계 사후 입력·PP 무결성 증명(<tag>.postcheck)과 잔존 pseudo_local 을 검증한다 (FU P1-2) ·
+    2026-12-15: 구 러너 회수 폴더는 .postcheck 대신 구 러너 부모 증명 (legacy_parent_proof.json · 없으면 오늘과 같은 거부 · 그 폴더의 .postcheck 는 거부) ·
+    OUT_SHA256 이 저장소 .out 과 다르면 가린 회수 증명 (redaction_proof.txt) 으로만 받는다 · PP 를 pseudo_local 밖에서 읽은 출력은 거부."""
     ok_pl, why_pl = _check_pseudo_local_dir(dirpath)
     if not ok_pl:
         return False, why_pl
     pc_path = os.path.join(dirpath, f"{tag}.postcheck")
     if not os.path.isfile(pc_path) or os.path.islink(pc_path):
-        return False, f"실패 단계 사후 입력/PP 검증 증명({tag}.postcheck) 없음"
+        why0 = f"실패 단계 사후 입력/PP 검증 증명({tag}.postcheck) 없음"
+        if not os.path.lexists(os.path.join(dirpath, LEGACY_PROOF_FILE)):
+            return False, why0
+        ok_l, why_l = _parent_proof_call("legacy_failed_step_ok", dirpath, tag, in_path, out_path, done_rc, expected_pp_sha)
+        return (True, None) if ok_l else (False, f"{why0} · 구 러너 부모 증명 무효 ({why_l})")
+    if _legacy_mode(dirpath):
+        return False, f"구 러너 회수 폴더의 {tag}.postcheck — 옛 실행기는 사후 검사를 쓰지 않는다 (손으로 만든 증명 거부)"
     try:
         raw_lines = [ln.strip() for ln in open(pc_path, encoding="utf-8").read().splitlines() if ln.strip()]
     except (OSError, UnicodeDecodeError):
@@ -1698,7 +1772,9 @@ def _verify_step_postcheck(dirpath, tag, in_path, out_path, done_rc=None, expect
     if not os.path.exists(in_path) or kv["IN_SHA256"] != _sha_file(in_path):
         return False, f"{tag}.postcheck IN_SHA256 불일치"
     if not os.path.exists(out_path) or kv["OUT_SHA256"] != _sha_file(out_path):
-        return False, f"{tag}.postcheck OUT_SHA256 불일치"
+        ok_r, why_r = _redaction_ok(dirpath, f"{tag}.postcheck", out_path, kv["OUT_SHA256"])
+        if not ok_r:
+            return False, f"{tag}.postcheck OUT_SHA256 불일치" + (f" (가린 회수 증명 거부: {why_r})" if why_r else "")
     pp_path = os.path.join(dirpath, "PSEUDO_SHA256")
     ok_pp, why_pp = _check_pseudo_file(pp_path)
     if not ok_pp:
@@ -1708,6 +1784,8 @@ def _verify_step_postcheck(dirpath, tag, in_path, out_path, done_rc=None, expect
         return False, f"{tag}.postcheck PP_SHA256 불일치"
     if kv["RUNTIME_SHA256"] != RUNTIME_LIB_SHA256:
         return False, f"{tag}.postcheck RUNTIME_SHA256 불일치"
+    if _pp_source_reasons(out_path):
+        return False, f"{tag}.postcheck — 출력의 PP 를 pseudo_local 밖에서 읽었다 (실행기 사후 검사가 아니다 · 손으로 만든 증명 거부)"
     return True, None
 
 
@@ -3816,7 +3894,8 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
         if not os.path.exists(ip) or rcp.get("IN_SHA256") != _sha_file(ip):
             reasons.append("IN_SHA256불일치")
         if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):
-            reasons.append("OUT_SHA256불일치")
+            reasons.extend(_out_reasons(dirpath, t + ".receipt", op, rcp.get("OUT_SHA256")))
+        reasons.extend(_pp_source_reasons(op))
         if pp_sha is None or rcp.get("PP_SHA256") != pp_sha:
             reasons.append("PP_SHA256불일치")
         if rcp.get("RUNTIME_SHA256") != RUNTIME_LIB_SHA256:
@@ -3830,6 +3909,11 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
         if os.path.exists(os.path.join(cdir, ct + ".tainted")) or os.path.exists(os.path.join(cdir, "pseudo_local.tainted")):
             out["receipts"][f"carried:{ct}"] = "tainted"
             bad.append(f"carried:{ct}:오염이력")
+            continue
+        lg = _legacy_parent_carried(ct, cdir, cin, cout, pp_sha, man, legacy_proof)
+        if lg is not None:
+            out["receipts"][f"carried:{ct}"] = lg[0]
+            bad.extend(lg[1])
             continue
         rp = os.path.join(cdir, ct + ".receipt")
         if not os.path.exists(rp):
@@ -3910,7 +3994,8 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
         if not os.path.exists(cin) or rcp.get("IN_SHA256") != _sha_file(cin):
             reasons.append("IN_SHA256불일치")
         if not os.path.exists(cout) or rcp.get("OUT_SHA256") != _sha_file(cout):
-            reasons.append("OUT_SHA256불일치")
+            reasons.extend(_out_reasons(cdir, ct + ".receipt", cout, rcp.get("OUT_SHA256")))
+        reasons.extend(_pp_source_reasons(cout))
         if cpp_sha is None or rcp.get("PP_SHA256") != cpp_sha or (pp_sha is not None and cpp_sha != pp_sha):
             reasons.append("PP_SHA256불일치")
         if rcp.get("RUNTIME_SHA256") != RUNTIME_LIB_SHA256:

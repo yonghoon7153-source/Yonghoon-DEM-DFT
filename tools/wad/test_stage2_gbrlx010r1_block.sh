@@ -2,29 +2,36 @@
 # =============================================================================
 # test_stage2_gbrlx010r1_block.sh — DEM 03 2단계 010 카드 R1 다시 돌리기 (gbrlx010r1 · 010_0.25_r1 · 3 장 · -t 7-00:00:00) 제출 블록 가짜 HOME 시험
 #
-#   bash tools/wad/test_stage2_gbrlx010r1_block.sh           # 시험 폴더 확인 + 구조 + 양성 · 음성 + 실제 실행기 종단 · 감시 화면
+#   bash tools/wad/test_stage2_gbrlx010r1_block.sh           # 시험 폴더 확인 + 구조 + 양성 · 음성 + 실제 실행기 종단 (잡 환경 = --export 목록 + SLURM_* 만) · 감시 화면
 #   bash tools/wad/test_stage2_gbrlx010r1_block.sh --mutate  # 블록 검사를 한 줄씩 끄고 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="c01 c14" · VERBOSE=1 · SHOW=1 (c14 감시 화면 두 장을 찍는다)
 #
 # 블록 원문 = kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md 의 첫 ```bash 울타리 (문서에 하나뿐) 를 그대로 읽는다.
+# 공용 부품 = tools/wad/stage2_submit_testkit.sh (진짜 ELF 가짜 pw.x · Slurm --export 흉내 · root 면 setpriv 로 DAC 우회 권한 뺌).
 # 시험 폴더 010_0.25_r1 은 임시 저장소 사본에서 만든다 (실제 db/inputs 에는 안 쓴다):
 #   010_0.25 입력 → 실제 실행기 (가짜 pw.x · 01 수렴 · 02 EXIT 정지 꼴 = test_rerun_exit_stopped.build) → 회수 꼴 복사 (맨 위 보통 파일만)
 #   → 실제 `gb_rigid_separation.py prepare --rerun --tag 02_open_relax`.
 # 블록의 EXP_SUMS (자리표시든 채운 값이든) 는 시험 폴더 값으로, 정본 PP 목록 sha256 은 가짜 P/Cl 목록 값으로 바꿔 끼운다.
 #
-# 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 → r1 판 두 커밋) · squeue · sinfo · sbatch · sacct · pw.x · mpirun · ldd ·
-#       nvidia-smi (3 장) · hostname · P/Cl UPF (li/s 는 진짜 UPF)
-# 진짜: bash · coreutils · git · sha256sum · awk · python3 · 실행기 run_gb_relax_ibb.sbatch · 런타임 lib · gb_rigid_separation.py · 감시 도구
+# 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 → r1 판 두 커밋) · squeue · sinfo · sbatch · sacct ·
+#       pw.x (블록 경우 = 진짜 ELF · libmpi.so.40 · libcudart.so.12 · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) ·
+#       시험 폴더의 부모 잡 = bash 가짜 + 가짜 ldd) · mpirun · nvidia-smi · hostname · P/Cl UPF (li/s 는 진짜 UPF) ·
+#       링크 HOME (c27 · c27b · c27c — HOME 은 실제 폴더를 가리키는 링크 · ibb 12-15 꼴) · c27 의 ldd = 진짜 ldd 출력의 논리 HOME 을 실제 경로로 바꾸는 가짜 (c27b · c27c 는 진짜 ldd)
+# 진짜: bash · coreutils · git · ldd · 동적 링커 · sha256sum · awk · python3 · 실행기 run_gb_relax_ibb.sbatch · 런타임 lib · gb_rigid_separation.py · 감시 도구
 #
-# 못 하는 것: ibb 의 진짜 Slurm (--export 에 ALL 없이 HOME 이 잡에 넘어가는지 · 파티션 한도 출력 꼴 · 대기) · 진짜 pw.x · GPU 메모리 ·
-#   옛 실행기 (f39bac4b) 로 돈 402147 부모 — 그 부모는 prepare --rerun 이 받지 않아서 (02_open_relax.postcheck 없음) 여기서는 지금 실행기로
-#   만든 부모를 쓴다 · 시험 폴더 SHA256SUMS 는 진짜 402147 출력으로 만들 폴더와 값이 다르다 (EXP_SUMS 는 시험 안에서만 바꿔 끼운다) ·
-#   root 로 돌리면 setpriv 로 DAC 우회 권한을 빼고 실행기를 돌린다 (안 빼면 pseudo_local 0444/0500 검사가 root 에게 안 걸린다 · setpriv 없으면 멈춘다).
+# 못 하는 것: ibb 의 진짜 Slurm (목록 꼴 --export 가 실제로 넘기는 것 · slurmstepd 가 HOME 을 채우는지 · 파티션 한도 출력 꼴 · 대기) ·
+#   로그인 노드 · GPU 노드의 진짜 라이브러리 구성 (libcuda.so.1 · gnu12 · RPATH) · 진짜 pw.x · GPU 메모리 ·
+#   옛 실행기 (f39bac4b) 로 돈 402147 부모 (02_open_relax.postcheck 없음 · 옛 실행기 증명으로 받는 길은 test_gbrlx010_rerun_e2e.sh ⑧ 이 실물로 본다) — 여기서는
+#   지금 실행기로 만든 부모를 쓴다 · 시험 폴더 SHA256SUMS 는 진짜 402147 출력으로 만들 폴더와 값이 다르다 (EXP_SUMS 는 시험 안에서만 바꿔 끼운다) ·
+#   링크 HOME 은 한 단 (HOME 자체가 링크) 만 흉내낸다 — 중간 폴더 링크 · 여러 단 링크 · HOME 밖의 계정 이름 경로 (예: 스크래치) 에 있는 libmpi 는 안 가린다 (✓ 줄에 그대로 나온다) ·
+#   시험 폴더는 작업 트리의 gb_rigid_separation.py 로 만든다 — 그 파일이 고쳐지는 중이면 시험 폴더 단계에서 멈출 수 있다 (블록 판정과 따로 본다) ·
+#   PATH 를 뺀 꼴의 음성은 이 하네스에서 '가짜 nvidia-smi 를 못 찾아 GPU 0 장' 으로 멈춘다 (ibb 에서는 다른 곳에서 멈출 수 있다).
 # =============================================================================
 set -u
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 DOC=$REPO/kb/projects/dem_req03_gbrlx010r1_submit_block_2026_12_15.md
+DOC_V2=$REPO/kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md
 INP=db/inputs/dem_req03_gb_relax_2026_12_08
 RAWD=db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147
 R1=db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1
@@ -33,21 +40,20 @@ BR=claude/friendly-meitner-lldvar
 PH=FILL_AFTER_PREPARE_RERUN
 RUNNER_PIN=a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3
 MODE=${1:-test}
+# shellcheck source=tools/wad/stage2_submit_testkit.sh
+. "$REPO/tools/wad/stage2_submit_testkit.sh"
 
 BLOCK0=$(awk '/^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC")
 [ -n "$BLOCK0" ] || { echo "⛔ 블록을 못 찾았다: $DOC (첫 bash 울타리)"; exit 2; }
 EXP0=$(sed -nE 's/^EXP_SUMS=([^;]*);.*/\1/p' <<< "$BLOCK0")
 [ -n "$EXP0" ] || { echo "⛔ 블록에 'EXP_SUMS=…;' 줄이 없다"; exit 2; }
 
-PRIV=()
-if [ "$(id -u)" = 0 ]; then
-  command -v setpriv >/dev/null 2>&1 || { echo "⛔ root 인데 setpriv 가 없다 — 실행기 pseudo_local 읽기 전용 검사를 재현 못 한다 (root 아닌 계정으로 돌린다)"; exit 2; }
-  PRIV=(setpriv --bounding-set -dac_override,-dac_read_search,-fowner)
-  echo "  (root — 실행기는 setpriv 로 DAC 우회 권한을 빼고 돌린다)"
-fi
-
 T=$(mktemp -d "${TMPDIR:-/tmp}/s2r1.XXXXXX") && [ -d "$T" ] || { echo "⛔ 임시 폴더를 못 만든다 (TMPDIR=${TMPDIR:-/tmp})"; exit 2; }
 trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
+tk_init "$T" || exit 2
+PRIV=(${TK_PRIV[@]+"${TK_PRIV[@]}"})
+[ ${#PRIV[@]} -gt 0 ] && echo "  (root — 실행기는 setpriv 로 DAC 우회 권한을 빼고 돌린다)"
+REAL_LDD=$(PATH=/usr/bin:/bin command -v ldd) && [ -x "$REAL_LDD" ] || { echo "⛔ 진짜 ldd 를 못 찾는다 (/usr/bin · /bin)"; exit 2; }
 
 printf 'fake P UPF r1\n' > "$T/fakeP"; printf 'fake Cl UPF r1\n' > "$T/fakeCl"
 FP=$(sha256sum < "$T/fakeP" | cut -c1-64); FC=$(sha256sum < "$T/fakeCl" | cut -c1-64)
@@ -63,7 +69,7 @@ fill_pseudo() {  # $1 = 폴더 — li/s 진짜 UPF · P/Cl 가짜
   mkdir -p "$1" && cp "$PPSRC/li_pbe_v1.4.uspp.F.UPF" "$PPSRC/s_pbe_v1.4.uspp.F.UPF" "$1/" \
     && cp "$T/fakeP" "$1/P.pbe-n-rrkjus_psl.1.0.0.UPF" && cp "$T/fakeCl" "$1/cl_pbe_v1.4.uspp.F.UPF"
 }
-mk_qe_bins() {  # $1 = 폴더 — 가짜 mpirun · ldd · nvidia-smi (3 장) · squeue · hostname (pw.x 는 따로)
+mk_parent_bins() {  # $1 = 폴더 — 시험 폴더의 부모 잡 (402147 꼴 · ALL 로 낸 옛 잡) 전용: 가짜 mpirun · ldd · nvidia-smi (3 장) · squeue · hostname
   mkdir -p "$1/bin" "$1/mpi/lib" "$1/mpi/bin"
   printf '#!/bin/bash\nshift 3\nexec "$@"\n' > "$1/mpi/bin/mpirun"
   : > "$1/mpi/lib/libmpi.so.40"
@@ -108,7 +114,7 @@ o2 = tx.build(in2)[3]
 open(os.path.join(outs, "01_gb_relax.out"), "w").write(o1)
 open(os.path.join(outs, "02_open_relax.out"), "w").write(o2)
 PY
-  mk_qe_bins "$FX"
+  mk_parent_bins "$FX"
   cat > "$FX/bin/pw.x" <<EOF
 #!/bin/bash
 n=\$(basename "\$4" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$FX/ran.txt"
@@ -182,45 +188,34 @@ chk() {
   fi
 }
 
-mk_case() {
-  CUR=$T/$1; local H=$CUR/home
-  chmod -R u+w "$CUR" 2>/dev/null; rm -rf "$CUR"; mkdir -p "$CUR/bin" "$CUR/mock" "$H/work"
+mk_case() {  # $1 = 이름 · $2 = wt (옛 판 worktree 를 미리) · $3 = HOME 폴더 이름 (쉼표 시험)
+  CUR=$T/$1; CH=$CUR/${3:-home}
+  chmod -R u+w "$CUR" 2>/dev/null; rm -rf "$CUR"; mkdir -p "$CH/work"
   cp -r "$T/origin.git" "$CUR/origin.git"
-  git clone -q "$CUR/origin.git" "$H/work/Yonghoon-DEM-DFT" 2>/dev/null
-  [ "${2:-}" = wt ] && git -C "$H/work/Yonghoon-DEM-DFT" worktree add -q --detach "$H/work/wt_gbsep" "$OLD"
-  fill_pseudo "$H/work/pseudo"
-  : > "$CUR/mock/queue"; : > "$CUR/mock/sbatch_calls"; : > "$CUR/mock/squeue_calls"; : > "$CUR/mock/sinfo_calls"
-  cat > "$CUR/bin/squeue" <<EOF
-#!/bin/bash
-printf '%s\n' "\$*" >> "$CUR/mock/squeue_calls"
-[ -n "\${MOCK_SQ_RC:-}" ] && { echo "squeue: error: fake rc \$MOCK_SQ_RC" >&2; exit "\$MOCK_SQ_RC"; }
-cat "$CUR/mock/queue"
+  git clone -q "$CUR/origin.git" "$CH/work/Yonghoon-DEM-DFT" 2>/dev/null
+  [ "${2:-}" = wt ] && git -C "$CH/work/Yonghoon-DEM-DFT" worktree add -q --detach "$CH/work/wt_gbsep" "$OLD"
+  fill_pseudo "$CH/work/pseudo"
+  tk_install_qe "$CH" "$CUR/bin" && tk_mock_slurm "$CUR/bin" "$CUR/mock"
+  CPATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin"; CLD=$TK_LD
+  : > "$CUR/qran.txt"
+  # pw.x 가 할 일 — 돈 단계를 qran.txt 에 · 장마다 GPU 메모리 줄 · 시험 폴더의 r1 출력 (수렴 꼴)
+  cat > "$CH/apps/qe-7.4.1-gpu/bin/pw.x.sh" <<EOF
+n=\$(basename "\$4" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$CUR/qran.txt"
+printf '0, 20100\n1, 19900\n2, 20000\n' >> gpumem.csv
+[ -f "$FX/outs_r1/\$n.out" ] || exit 1
+cat "$FX/outs_r1/\$n.out"
 EOF
-  cat > "$CUR/bin/sinfo" <<EOF
-#!/bin/bash
-printf '%s\n' "\$*" >> "$CUR/mock/sinfo_calls"
-[ -n "\${MOCK_SI_RC:-}" ] && { echo "sinfo: error: fake rc \$MOCK_SI_RC" >&2; exit "\$MOCK_SI_RC"; }
-[ "\${MOCK_SI_EMPTY:-0}" = 1 ] && exit 0
-printf '%s\n' "\${MOCK_SI_OUT:-14-00:00:00}"
-EOF
-  cat > "$CUR/bin/sbatch" <<EOF
-#!/bin/bash
-[ "\${MOCK_SB_FAIL:-0}" = 1 ] && { echo "sbatch: error: fake failure" >&2; exit 1; }
-printf '%s\n' "\$*" >> "$CUR/mock/sbatch_calls"
-[ "\${MOCK_SB_EMPTY:-0}" = 1 ] && exit 0
-echo "\${MOCK_SB_OUT:-510001}"
-EOF
-  chmod +x "$CUR/bin/"*
 }
 
 LAST_RC=0
-run_block() {
-  local b=${1:-$BLOCK}
-  ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=tester PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
-      GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
+run_block() {  # $1 = 블록 · CPATH (블록 셸 PATH) · CLD (LD_LIBRARY_PATH · 'unset' = 안 줌) · XENV (더 줄 변수 하나)
+  local b=$1; local -a xe=()
+  [ "$CLD" = unset ] || xe+=(LD_LIBRARY_PATH="$CLD")
+  [ -n "${XENV:-}" ] && xe+=("$XENV")
+  ( cd "$CH" && env -i HOME="$CH" USER=tester PATH="$CPATH" LANG=C.UTF-8 GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 \
       MOCK_SB_FAIL="${MOCK_SB_FAIL:-0}" MOCK_SB_EMPTY="${MOCK_SB_EMPTY:-0}" MOCK_SB_OUT="${MOCK_SB_OUT:-}" MOCK_SQ_RC="${MOCK_SQ_RC:-}" \
       MOCK_SI_RC="${MOCK_SI_RC:-}" MOCK_SI_EMPTY="${MOCK_SI_EMPTY:-0}" MOCK_SI_OUT="${MOCK_SI_OUT:-}" \
-      bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
+      ${xe[@]+"${xe[@]}"} bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
   LAST_RC=$?
   return $LAST_RC
 }
@@ -228,8 +223,15 @@ has() { grep -aqF -- "$1" "$CUR/out.txt"; }
 nsb() { wc -l < "$CUR/mock/sbatch_calls" | tr -d ' '; }
 last_stage() { [ "$(grep -a '^== ' "$CUR/out.txt" | tail -1 | cut -c1-6)" = "== $1" ]; }
 stopped_at() { [ "$LAST_RC" -ne 0 ] && has "⛔ 멈췄다" && ! has "✅ 냈다" && last_stage "$1"; }
-W_of() { echo "$CUR/home/work/wt_gbsep"; }
+W_of() { echo "$CH/work/wt_gbsep"; }
 head_is() { [ "$(git -C "$(W_of)" rev-parse HEAD 2>/dev/null)" = "$1" ]; }
+no_wt() { [ ! -e "$(W_of)" ]; }
+expect_one() {
+  local c=$CUR/mock/sbatch_calls
+  [ "$(nsb)" = 1 ] || return 1
+  ! grep -qE -- '--export=(ALL|NONE)|PROBE=|RUN_DIR=' "$c" &&
+  [ "$(cat "$c")" = "--parsable -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC=$(W_of)/$R1,REPO=$(W_of),EXPECTED_SUMS_SHA256=$FIX_SUMS,EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA,HOME=$CH,PATH=$CPATH,LD_LIBRARY_PATH=$CLD $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" ]
+}
 submitted() { [ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbrlx010r1 510001)" && ! has "⛔" && expect_one && head_is "$TIP"; }
 origin_edit() {  # $1 = 이름 · $2 = 사본 (cwd) 에서 돌릴 명령 — origin 끝 판을 고쳐 push · NH = 고친 SHA256SUMS sha256
   local S=$T/$1s; rm -rf "$S"; git clone -q "$CUR/origin.git" "$S" || return 1
@@ -237,49 +239,25 @@ origin_edit() {  # $1 = 이름 · $2 = 사본 (cwd) 에서 돌릴 명령 — ori
   NH=$(sha256sum < "$S/$R1/SHA256SUMS" | cut -c1-64)
   gcommit "$S" "edit $1" && git -C "$S" push -q origin "$BR"
 }
-
-expect_one() {
-  local c=$CUR/mock/sbatch_calls
-  [ "$(nsb)" = 1 ] || return 1
-  ! grep -qF -- "--export=ALL" "$c" && ! grep -qF -- "--export=NONE" "$c" && ! grep -qE 'PROBE=|RUN_DIR=' "$c" &&
-  [ "$(cat "$c")" = "--parsable -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC=$(W_of)/$R1,REPO=$(W_of),EXPECTED_SUMS_SHA256=$FIX_SUMS,EXPECTED_PP_SUMS_SHA256=$MOCK_PP_SHA $(W_of)/tools/wad/run_gb_relax_ibb.sbatch" ]
-}
-
-# ── 제출된 --export 그대로 실제 실행기 (가짜 GPU/MPI) · 감시 도구 ─────────────────────────────────────────────
-run_child_runner() {  # $1 = JOBID · $2 = 뺄 --export 키 (주면)
-  local id=$1 drop_key=${2:-} exp_csv kv Q=$CUR/q
-  if [ ! -x "$Q/bin/pw.x" ]; then
-    mk_qe_bins "$Q"
-    cat > "$Q/bin/pw.x" <<EOF
-#!/bin/bash
-n=\$(basename "\$4" .in); mkdir -p "tmp_\$n"; echo x > "tmp_\$n/wfc"; echo "\$n" >> "$CUR/qran.txt"
-printf '0, 20100\n1, 19900\n2, 20000\n' >> gpumem.csv
-[ -f "$FX/outs_r1/\$n.out" ] || exit 1
-cat "$FX/outs_r1/\$n.out"
-EOF
-    chmod +x "$Q/bin/pw.x"
-  fi
+run_job() {  # $1 = JOBID · 나머지 = --export 에서 뺄 키 — 블록이 낸 sbatch 인자 그대로 Slurm 흉내 (목록 + SLURM_* 만)
+  local id=$1; shift
   : > "$CUR/qran.txt"
-  exp_csv=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' "$CUR/mock/sbatch_calls" | head -1)
-  local env_args=(PATH="$Q/bin:/usr/bin:/bin" HOME="$CUR/home" SLURM_JOB_NAME=gbrlx010r1 SLURM_JOB_ID="$id" SLURM_CPUS_PER_TASK=12 PW="$Q/bin/pw.x")
-  local IFS=,
-  for kv in $exp_csv; do [ "$drop_key" != "${kv%%=*}" ] && env_args+=("$kv"); done
-  ( cd "$CUR/home" && env -i "${env_args[@]}" ${PRIV[@]+"${PRIV[@]}"} bash "$(W_of)/tools/wad/run_gb_relax_ibb.sbatch" ) > "$CUR/qrun_$id.log" 2>&1
+  ( cd "$CH" && tk_run_job "$CUR/mock/sbatch_argv.1" "$id" "$CUR/qrun_$id.log" "$@" )
 }
 run_watch() {  # $1 = JOBID · $2 = 출력 파일 · MOCK_WQ = squeue -j 줄 (없으면 큐에 없음)
   mkdir -p "$CUR/wbin"
   printf '#!/bin/bash\n[ -n "${MOCK_WQ:-}" ] && printf "%%s\\n" "$MOCK_WQ"\nexit 0\n' > "$CUR/wbin/squeue"
   printf '#!/bin/bash\necho "COMPLETED 1-09:12:34 0:0"\n' > "$CUR/wbin/sacct"
   chmod +x "$CUR/wbin/"*
-  env -i PATH="$CUR/wbin:/usr/bin:/bin" HOME="$CUR/home" LANG=C.UTF-8 MOCK_WQ="${MOCK_WQ:-}" KIND="입계 이완 R1" VERDICT=gates \
+  env -i PATH="$CUR/wbin:/usr/bin:/bin" HOME="$CH" LANG=C.UTF-8 MOCK_WQ="${MOCK_WQ:-}" KIND="입계 이완 R1" VERDICT=gates \
     bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" "$1" > "$2" 2>&1
 }
 wh() { grep -aqF -- "$2" "$1"; }
 
 c01() { mk_case c01; run_block "${1:-$BLOCK}"
-  chk "c01 양성 (worktree 새로) — 냈다 · rc=0 · ⛔ 없음 · worktree = 끝 판" submitted
+  chk "c01 양성 (worktree 새로) — 냈다 · rc=0 · ⛔ 없음 · sbatch 인자 그대로 (-t 7 일 · HOME · PATH · LD_LIBRARY_PATH) · worktree = 끝 판" submitted
   chk "c01 감시 줄 = watch -n 30 '…' · KIND · VERDICT=gates · \$HOME · JOBID" has "— 감시: watch -n 30 'KIND=\"입계 이완 R1\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh 510001'"
-  chk "c01 squeue · sinfo 인자 (계정 잡 이름 · 파티션 rtx3090 한도)" eval '[ "$(cat "$CUR/mock/squeue_calls")" = "-u tester -h -o %j" ] && [ "$(cat "$CUR/mock/sinfo_calls")" = "-h -p rtx3090 -o %l" ]'; }
+  chk "c01 squeue · sinfo 인자 · ✓ 줄 (ldd not found 0 · libmpi 는 ~ 로 줄임)" eval '[ "$(cat "$CUR/mock/squeue_calls")" = "-u tester -h -o %j" ] && [ "$(cat "$CUR/mock/sinfo_calls")" = "-h -p rtx3090 -o %l" ] && has "  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40" && ! has "$CH/apps"'; }
 c02() { mk_case c02 wt; run_block "${1:-$BLOCK}"
   chk "c02 양성 (옛 판의 깨끗한 worktree) — 끝 판으로 옮기고 냈다" submitted; }
 c03() { mk_case c03 wt; echo "# dirty" >> "$(W_of)/tools/wad/run_gb_relax_ibb.sbatch"; run_block "${1:-$BLOCK}"
@@ -290,20 +268,24 @@ c05() { mk_case c05; origin_edit c05 'echo "! changed" >> "$R1/02_open_relax_r1.
   chk "c05 음성 (origin 입력 + SHA256SUMS 다시 봉인) — ③ EXP_SUMS 멈춤 · sbatch 0" eval 'stopped_at "③" && [ "$(nsb)" = 0 ]'; }
 c05b() { mk_case c05b; origin_edit c05b 'echo "! changed" >> "$R1/02_open_relax_r1.in"'; run_block "${1:-$BLOCK}"
   chk "c05b 음성 (origin 입력만 바뀜 · 봉인 그대로) — ③ SHA256SUMS 대조 멈춤 · sbatch 0" eval 'stopped_at "③" && [ "$(nsb)" = 0 ]'; }
-c06() { mk_case c06; echo "bad" >> "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"; run_block "${1:-$BLOCK}"
+c06() { mk_case c06; echo "bad" >> "$CH/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"; run_block "${1:-$BLOCK}"
   chk "c06 음성 (~/work/pseudo 의 P 바뀜) — ③ 멈춤 · sbatch 0" eval 'stopped_at "③" && [ "$(nsb)" = 0 ]'; }
 c07() { mk_case c07; origin_edit c07 'echo "# tampered" >> tools/wad/run_gb_relax_ibb.sbatch'; run_block "${1:-$BLOCK}"
   chk "c07 음성 (origin 실행기 바뀜) — ③ 실행기 핀 멈춤 · sbatch 0" eval 'stopped_at "③" && [ "$(nsb)" = 0 ]'; }
 c08() { mk_case c08 wt; printf 'gbthv1\ngbrlx010r1\n' > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
-  chk "c08 음성 (gbrlx010r1 이 이미 큐에) — ① 멈춤 · sbatch 0 · worktree 안 건드림 (옛 판)" eval 'stopped_at "①" && has "2단계 잡이 큐에 있다 (gbrlx010r1 )" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+  chk "c08 음성 (gbrlx010r1 이 이미 큐에) — ① 멈춤 · 이름을 찍음 · sbatch 0 · worktree 안 건드림 (옛 판)" eval 'stopped_at "①" && has "2단계 잡이 큐에 있다 (gbrlx010r1 )" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
 c08b() { mk_case c08b; echo gbrlx010 > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
-  chk "c08b 음성 (402147 gbrlx010 이 아직 큐에) — ① 멈춤 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && [ "$(nsb)" = 0 ] && [ ! -e "$(W_of)" ]'; }
+  chk "c08b 음성 (402147 gbrlx010 이 아직 큐에) — ① 멈춤 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && [ "$(nsb)" = 0 ] && no_wt'; }
 c08c() { mk_case c08c; echo gbrlx111 > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
   chk "c08c 음성 (gbrlx111 큐에) — ① 멈춤 · sbatch 0" eval 'stopped_at "①" && [ "$(nsb)" = 0 ]'; }
 c08d() { mk_case c08d; echo gbrlx110 > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
   chk "c08d 음성 (gbrlx110 큐에) — ① 멈춤 · sbatch 0" eval 'stopped_at "①" && [ "$(nsb)" = 0 ]'; }
-c08e() { mk_case c08e; printf 'gbthv1\ndem1_case03\n' > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
-  chk "c08e 양성 (θ V1 gbthv1 · DEM 잡만 큐에) — 냈다" submitted; }
+c08e() { mk_case c08e; printf 'gbthv1\ndem1_case03\nxgbrlx9\n' > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
+  chk "c08e 양성 (θ V1 gbthv1 · DEM 잡 · 앞머리가 아닌 xgbrlx9 만 큐에) — 냈다" submitted; }
+c08f() { mk_case c08f; echo gbrlx111r1 > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
+  chk "c08f 음성 (앞으로의 다시 돌리기 이름 gbrlx111r1 큐에) — ① 멈춤 · sbatch 0" eval 'stopped_at "①" && [ "$(nsb)" = 0 ]'; }
+c08g() { mk_case c08g; echo r0p010 > "$CUR/mock/queue"; run_block "${1:-$BLOCK}"
+  chk "c08g 음성 (R0 탐침 r0p010 큐에 — 같은 worktree 를 핀 없이 읽는다) — ① 멈춤 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && [ "$(nsb)" = 0 ] && no_wt'; }
 c09() { mk_case c09; MOCK_SB_FAIL=1 run_block "${1:-$BLOCK}"
   chk "c09 음성 (sbatch 실패) — ④ 멈춤 · 제출 안 함 · sbatch 0" eval 'stopped_at "④" && has "(제출 안 함)" && [ "$(nsb)" = 0 ]'; }
 c10() { mk_case c10; MOCK_SB_EMPTY=1 run_block "${1:-$BLOCK}"
@@ -318,52 +300,63 @@ c11c() { mk_case c11c; origin_edit c11c 'sed -i "s/ · R0_SOURCE=parent_estimate
   local b=${1:-$BLOCK}; run_block "${b//"EXP_SUMS=$FIX_SUMS;"/"EXP_SUMS=$NH;"}"
   chk "c11c 음성 (NGPU=3 줄에 R0_SOURCE=parent_estimate 없음 · 봉인 · 핀 맞춤) — ③ R0 멈춤 · sbatch 0" eval 'stopped_at "③" && has "16.94 GB (parent_estimate)" && [ "$(nsb)" = 0 ]'; }
 c12() { mk_case c12; MOCK_SQ_RC=2 run_block "${1:-$BLOCK}"
-  chk "c12 음성 (squeue 실패 rc=2) — ① 멈춤 · sbatch 0" eval 'stopped_at "①" && has "squeue 조회 실패" && [ "$(nsb)" = 0 ]'; }
+  chk "c12 음성 (squeue 실패 rc=2) — ① 멈춤 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && has "squeue 조회 실패" && [ "$(nsb)" = 0 ] && no_wt'; }
 c13() { mk_case c13
-  echo "replaced P" > "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
-  NP=$(sha256sum < "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF" | cut -c1-64)
+  echo "replaced P" > "$CH/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+  NP=$(sha256sum < "$CH/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF" | cut -c1-64)
   origin_edit c13 'sed -i "s/^[0-9a-f]\{64\}  P\.pbe-n-rrkjus_psl\.1\.0\.0\.UPF$/$NP  P.pbe-n-rrkjus_psl.1.0.0.UPF/" "$R1/PSEUDO_SHA256"'; run_block "${1:-$BLOCK}"
   chk "c13 음성 (공용 PP + origin PSEUDO_SHA256 같이 바뀜) — ③ 정본 PP 목록 핀 멈춤 · sbatch 0" eval 'stopped_at "③" && [ "$(nsb)" = 0 ]'; }
 c14() { mk_case c14; run_block "${1:-$BLOCK}"
-  local JD=$CUR/home/work/ibb_jobs/gbrlx010r1_61000 q0 q1 q2 q3 q4
-  run_child_runner 61000; q0=$?
-  chk "c14 종단 양성 (블록이 낸 --export 그대로 실제 실행기) — rc=0 · pw.x 1 회 = 02_open_relax_r1 만 · 영수증 · done RC=0" \
+  local JD=$CH/work/ibb_jobs/gbrlx010r1_61000 JR=$CH/work/ibb_jobs/gbrlx010r1_61010 q0 qh qp ql q1 q2 q3 q4
+  run_job 61000; q0=$?
+  chk "c14 종단 양성 (블록이 낸 sbatch 인자 그대로 · 잡 환경 = --export 목록 + SLURM_* 만) — 실행기 rc=0 · pw.x 1 회 = 02_open_relax_r1 만 · 영수증 · done RC=0" \
     eval '[ "$q0" = 0 ] && [ "$(cat "$CUR/qran.txt")" = 02_open_relax_r1 ] && grep -qx "RC=0" "$JD/02_open_relax_r1.receipt" && grep -q "^RC=0 " "$JD/done.txt"'
-  chk "c14 잡 전용 새 폴더 gbrlx010r1_<JOBID> · 단계 입력 02_open_relax_r1.in 하나 · 01 흔적 없음" \
-    eval '[ "$(cd "$JD" && ls -d [0-9][0-9]_*.in)" = 02_open_relax_r1.in ] && ! ls "$JD" | grep -q "^01_" && [ "$(ls "$CUR/home/work/ibb_jobs")" = gbrlx010r1_61000 ]'
+  chk "c14 잡 전용 새 폴더 gbrlx010r1_<JOBID> · 단계 입력 02_open_relax_r1.in 하나 · 01 흔적 없음 · node.txt GPU 3 장 · CPU 12" \
+    eval '[ "$(cd "$JD" && ls -d [0-9][0-9]_*.in)" = 02_open_relax_r1.in ] && ! ls "$JD" | grep -q "^01_" && [ "$(ls "$CH/work/ibb_jobs")" = gbrlx010r1_61000 ] && [ "$(grep -c "FAKE RTX 3090" "$JD/node.txt")" = 3 ] && grep -q "CPU 12 " "$JD/node.txt"'
   chk "c14 R0 게이트 통과 (부모 어림 16.94 ≤ 23 · BASIS 에 R0_SOURCE=parent_estimate)" \
     eval 'grep -q "^NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과 BASIS=.*R0_SOURCE=parent_estimate$" "$JD/r0_gate.txt" && [ "$(wc -l < "$JD/r0_gate.txt")" = 1 ]'
   chk "c14 읽기 전용 pseudo_local (폴더 0500 · 파일 0444)" \
     eval '[ "$(stat -c %a "$JD/pseudo_local")" = 500 ] && [ "$(stat -c %a "$JD/pseudo_local/P.pbe-n-rrkjus_psl.1.0.0.UPF")" = 444 ]'
+  chk "c14 실행기 런타임 = 잡이 받은 LD_LIBRARY_PATH 로 ldd → libmpi (fakempi) · mpirun 그 옆 · PW = 기본값 (블록은 PW 를 안 넘김)" \
+    eval 'grep -qF "[qe_gpu] MPI 를 바이너리에서 읽었다: $CH/apps/fakempi/lib/libmpi.so.40" "$CUR/qrun_61000.log" && grep -qF "mpirun=$CH/apps/fakempi/bin/mpirun" "$CUR/qrun_61000.log" && ! grep -q "PW=" "$CUR/mock/sbatch_calls"'
   run_watch 61000 "$CUR/watch_end.txt"
   chk "c14 감시 (끝) — 머리 KIND · 02_open_relax_r1[끝] · 판정 1/1 ✅ · R0 통과 · 01 안 나옴" \
     eval 'wh "$CUR/watch_end.txt" "══ 입계 이완 R1 · 잡 61000 · " && wh "$CUR/watch_end.txt" "02_open_relax_r1[끝]" && wh "$CUR/watch_end.txt" "판정   단계 수렴 (카드 R1 꼴) 1/1 ✅ · R0 통과" && wh "$CUR/watch_end.txt" "R0     NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=통과" && ! wh "$CUR/watch_end.txt" "01_gb_relax"'
   # 도는 중 화면 — 같은 폴더를 61010 으로 베껴 출력을 반쯤 · 끝 표지를 뺀다
-  local JR=$CUR/home/work/ibb_jobs/gbrlx010r1_61010
-  cp -r "$JD" "$JR"
+  cp -r "$JD" "$JR"; chmod -R u+w "$JR"
   rm -f "$JR/done.txt" "$JR/02_open_relax_r1.receipt"; cp "$FX/outs_r1/02_open_relax_r1.part" "$JR/02_open_relax_r1.out"
   MOCK_WQ="gbrlx010r1 RUNNING · 경과 1-02:03:04 / 한도 7-00:00:00 · gpu03" run_watch 61010 "$CUR/watch_run.txt"
-  chk "c14 감시 (도는 중) — 02_open_relax_r1[진행] · Slurm 줄 · 01 안 나옴 · 판정 없음" \
-    eval 'wh "$CUR/watch_run.txt" "02_open_relax_r1[진행]" && wh "$CUR/watch_run.txt" "Slurm  gbrlx010r1 RUNNING" && ! wh "$CUR/watch_run.txt" "01_gb_relax" && ! wh "$CUR/watch_run.txt" "✅"'
+  chk "c14 감시 (도는 중) — 02_open_relax_r1[진행] · Slurm 줄 (한도 7-00:00:00) · 01 안 나옴 · 판정 없음" \
+    eval 'wh "$CUR/watch_run.txt" "02_open_relax_r1[진행]" && wh "$CUR/watch_run.txt" "Slurm  gbrlx010r1 RUNNING · 경과 1-02:03:04 / 한도 7-00:00:00" && ! wh "$CUR/watch_run.txt" "01_gb_relax" && ! wh "$CUR/watch_run.txt" "✅"'
   if [ -n "${SHOW:-}" ]; then echo "  ── 감시 (도는 중)"; sed 's/^/  │ /' "$CUR/watch_run.txt"; echo "  ── 감시 (끝)"; sed 's/^/  │ /' "$CUR/watch_end.txt"; fi
+  # 잡 환경 셋 중 하나가 빠진 꼴 — 실행기가 멈추고 pw.x 0 회 (하네스가 이 셋을 잡에 새지 않는다는 증거이기도 하다)
+  run_job 61011 HOME; qh=$?
+  chk "c14 음성 (--export 에 HOME 없는 꼴) — 실행기가 HOME unbound 로 바로 멈춤 · 잡 폴더 없음 · pw.x 0 회" \
+    eval '[ "$qh" != 0 ] && grep -q "HOME: unbound variable" "$CUR/qrun_61011.log" && [ ! -s "$CUR/qran.txt" ] && [ ! -e "$CH/work/ibb_jobs/gbrlx010r1_61011" ]'
+  run_job 61012 PATH; qp=$?
+  chk "c14 음성 (PATH 없는 꼴) — 실행기 rc=2 (이 하네스: 가짜 nvidia-smi 를 못 찾아 GPU 0 장) · pw.x 0 회" \
+    eval '[ "$qp" = 2 ] && grep -q "보이는 GPU 0 장" "$CH/work/ibb_jobs/gbrlx010r1_61012/STOPPED.txt" && [ ! -s "$CUR/qran.txt" ]'
+  run_job 61013 LD_LIBRARY_PATH; ql=$?
+  chk "c14 음성 (LD_LIBRARY_PATH 없는 꼴) — 실행기 런타임 (ldd) 이 libmpi 를 못 풀어 rc=2 · pw.x 0 회" \
+    eval '[ "$ql" = 2 ] && grep -q "QE GPU 런타임 (ldd)" "$CH/work/ibb_jobs/gbrlx010r1_61013/STOPPED.txt" && [ ! -s "$CUR/qran.txt" ]'
   # 핀 하나 빠짐 → rc=3 · pw.x 0 회
-  run_child_runner 61003 EXPECTED_SUMS_SHA256; q3=$?
+  run_job 61003 EXPECTED_SUMS_SHA256; q3=$?
   chk "c14 음성 (EXPECTED_SUMS_SHA256 빠짐) — 실행기 rc=3 · pw.x 0 회" eval '[ "$q3" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
-  run_child_runner 61004 EXPECTED_PP_SUMS_SHA256; q4=$?
+  run_job 61004 EXPECTED_PP_SUMS_SHA256; q4=$?
   chk "c14 음성 (EXPECTED_PP_SUMS_SHA256 빠짐) — 실행기 rc=3 · pw.x 0 회" eval '[ "$q4" = 3 ] && [ ! -s "$CUR/qran.txt" ]'
   # 대기 중 입력 + SHA256SUMS 다시 봉인 → rc=3 · pw.x 0 회
   printf '! queue wait tamper\n' >> "$(W_of)/$R1/02_open_relax_r1.in"; reseal "$(W_of)/$R1"
-  run_child_runner 61001; q1=$?
+  run_job 61001; q1=$?
   chk "c14 음성 (대기 중 입력 + SHA256SUMS 같이 바뀜) — 실행기 rc=3 · pw.x 0 회" \
-    eval '[ "$q1" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_SUMS_SHA256" "$CUR/home/work/ibb_jobs/gbrlx010r1_61001/STOPPED.txt"'
+    eval '[ "$q1" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_SUMS_SHA256" "$CH/work/ibb_jobs/gbrlx010r1_61001/STOPPED.txt"'
   # 되돌린 뒤 대기 중 공용 PP + PSEUDO_SHA256 같이 바뀜 → rc=3 · pw.x 0 회
   git -C "$(W_of)" checkout -q -- .
-  printf 'queue wait pp\n' > "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
-  NP=$(sha256sum < "$CUR/home/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF" | cut -c1-64)
+  printf 'queue wait pp\n' > "$CH/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF"
+  NP=$(sha256sum < "$CH/work/pseudo/P.pbe-n-rrkjus_psl.1.0.0.UPF" | cut -c1-64)
   sed -i "s/^[0-9a-f]\{64\}  P\.pbe-n-rrkjus_psl\.1\.0\.0\.UPF$/$NP  P.pbe-n-rrkjus_psl.1.0.0.UPF/" "$(W_of)/$R1/PSEUDO_SHA256"
-  run_child_runner 61002; q2=$?
+  run_job 61002; q2=$?
   chk "c14 음성 (대기 중 PP + PSEUDO_SHA256 같이 바뀜) — 실행기 rc=3 · pw.x 0 회" \
-    eval '[ "$q2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CUR/home/work/ibb_jobs/gbrlx010r1_61002/STOPPED.txt"'; }
+    eval '[ "$q2" = 3 ] && [ ! -s "$CUR/qran.txt" ] && grep -q "EXPECTED_PP_SUMS_SHA256" "$CH/work/ibb_jobs/gbrlx010r1_61002/STOPPED.txt"'; }
 c15() { mk_case c15; MOCK_SB_OUT=malformed run_block "${1:-$BLOCK}"
   chk "c15 음성 (sbatch 응답 malformed) — ④ 멈춤 · 접수 여부 미확인 ('제출 안 함' 단정 안 함)" eval 'stopped_at "④" && has "sbatch 응답 비정상" && has "접수 여부 미확인" && ! has "제출 안 함"'; }
 c16() { mk_case c16; MOCK_SB_OUT="510001;cluster" run_block "${1:-$BLOCK}"
@@ -372,7 +365,7 @@ c17() { mk_case c17 wt; local b=${1:-$BLOCK}; run_block "$(ph_block "$b")"
   chk "c17 음성 (EXP_SUMS 자리표시 그대로) — ① 멈춤 · 큐도 안 봄 · worktree 옛 판 그대로 · sbatch 0" \
     eval 'stopped_at "①" && has "자리표시" && [ ! -s "$CUR/mock/squeue_calls" ] && head_is "$OLD" && [ "$(nsb)" = 0 ]'; }
 c18() { mk_case c18; MOCK_SI_OUT=6-00:00:00 run_block "${1:-$BLOCK}"
-  chk "c18 음성 (파티션 한도 6-00:00:00) — ① 멈춤 · worktree 안 만듦 · sbatch 0" eval 'stopped_at "①" && has "한도 '\''6-00:00:00'\'' 가 7-00:00:00 보다 짧거나" && [ ! -e "$(W_of)" ] && [ "$(nsb)" = 0 ]'; }
+  chk "c18 음성 (파티션 한도 6-00:00:00) — ① 멈춤 · worktree 안 만듦 · sbatch 0" eval 'stopped_at "①" && has "한도 '\''6-00:00:00'\'' 가 7-00:00:00 보다 짧거나" && no_wt && [ "$(nsb)" = 0 ]'; }
 c19() { mk_case c19; MOCK_SI_RC=1 run_block "${1:-$BLOCK}"
   chk "c19 음성 (sinfo 실패 rc=1) — ① 멈춤 · sbatch 0" eval 'stopped_at "①" && has "sinfo 조회 실패" && [ "$(nsb)" = 0 ]'; }
 c20() { mk_case c20; MOCK_SI_EMPTY=1 run_block "${1:-$BLOCK}"
@@ -397,25 +390,97 @@ c24b() { mk_case c24b
   origin_edit c24b 'mv "$R1/02_open_relax_r1.in" "$R1/02_open_relax.in" && sed -i "s/  02_open_relax_r1\.in$/  02_open_relax.in/" "$R1/SHA256SUMS"'
   local b=${1:-$BLOCK}; run_block "${b//"EXP_SUMS=$FIX_SUMS;"/"EXP_SUMS=$NH;"}"
   chk "c24b 음성 (봉인 단계 하나지만 02_open_relax.in · 핀 맞춤) — ③ 멈춤 · sbatch 0" eval 'stopped_at "③" && has "단계가 02_open_relax_r1.in 하나가 아니다" && [ "$(nsb)" = 0 ]'; }
+c25() { mk_case c25 wt; CPATH="$CPATH:/opt/a,b"; run_block "${1:-$BLOCK}"
+  chk "c25 음성 (PATH 에 쉼표) — ① 멈춤 · 변수 이름 PATH 만 찍음 · sbatch 0 · worktree 안 건드림" eval 'stopped_at "①" && has "잡에 넘길 변수에 쉼표가 있다 ( PATH )" && ! has "/opt/a" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+c25b() { mk_case c25b; CLD="$CLD:/opt/x,y"; run_block "${1:-$BLOCK}"
+  chk "c25b 음성 (LD_LIBRARY_PATH 에 쉼표) — ① 멈춤 · LD_LIBRARY_PATH · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && has "쉼표가 있다 ( LD_LIBRARY_PATH )" && [ "$(nsb)" = 0 ] && no_wt'; }
+c25c() { mk_case c25c "" "ho,me"; CLD=$TK_DIR/lib; run_block "${1:-$BLOCK}"   # LD 는 쉼표 없는 곳 (빌드 폴더) — HOME 하나만 쉼표
+  chk "c25c 음성 (HOME 에만 쉼표) — ① 멈춤 · HOME 만 찍음 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && has "쉼표가 있다 ( HOME )" && [ "$(nsb)" = 0 ] && no_wt'; }
+c26() { mk_case c26 wt; CLD=$CH/apps/fakempi/lib; run_block "${1:-$BLOCK}"
+  chk "c26 음성 (LD 에 cudart 폴더 없음 · 진짜 ldd 'not found') — ① 멈춤 · 라이브러리 이름 libcudart.so.12 · sbatch 0 · worktree 안 건드림" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+c26b() { mk_case c26b; CLD=unset; run_block "${1:-$BLOCK}"
+  chk "c26b 음성 (LD_LIBRARY_PATH 없음) — ① 멈춤 · libmpi.so.40 libcudart.so.12 둘 다 · sbatch 0" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libmpi.so.40 libcudart.so.12 —" && [ "$(nsb)" = 0 ]'; }
+c26c() { mk_case c26c; rm -f "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
+  chk "c26c 음성 (pw.x 없음) — ① 멈춤 · ldd 가 못 읽는다 · sbatch 0" eval 'stopped_at "①" && has "ldd 가 pw.x 를 못 읽는다" && [ "$(nsb)" = 0 ]'; }
+c26d() { mk_case c26d; cp "$TK_DIR/pw_nompi.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
+  chk "c26d 음성 (libmpi 에 링크 안 된 pw.x) — ① 멈춤 · libmpi 가 안 풀린다 · sbatch 0" eval 'stopped_at "①" && has "ldd 에 libmpi 가 안 풀린다" && [ "$(nsb)" = 0 ]'; }
+c26f() { mk_case c26f; CLD=$CH/apps/fakempi/lib; XENV="LD_PRELOAD=$CH/apps/fakecuda/lib/libcudart.so.12" run_block "${1:-$BLOCK}"
+  chk "c26f 음성 (블록 셸에만 있는 LD_PRELOAD 가 cudart 를 채워 줌 — 잡에는 안 넘어감) — env -i 라서 ① 멈춤 · sbatch 0" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && [ "$(nsb)" = 0 ]'; }
+# libcuda.so.1 (GPU 드라이버) 예외 — 111 · 110 블록 v2 와 같은 줄 · 같은 경우 (test_stage2_submit_blocks_v2.sh c26g–i)
+c26g() { mk_case c26g; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
+  chk "c26g 양성 (드라이버에도 링크된 pw.x · 로그인 노드에 libcuda.so.1 없음 — 진짜 ldd 의 not found 는 그것 하나) — 냈다 · ✓ 줄에 'libcuda.so.1 빼고'" \
+    eval 'submitted && has "ldd not found 0 (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다"'; }
+c26h() { mk_case c26h wt; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; CLD=$CH/apps/fakempi/lib; run_block "${1:-$BLOCK}"
+  chk "c26h 음성 (드라이버 pw.x · LD 에 cudart 폴더도 없음) — ① 멈춤 · 멈춤 줄엔 libcudart.so.12 만 (libcuda.so.1 안 찍음) · sbatch 0 · worktree 안 건드림" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && ! has "libcuda.so.1" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+c26i() { mk_case c26i; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; CLD="$TK_LD:$TK_DRV_LD"; run_block "${1:-$BLOCK}"
+  chk "c26i 양성 (드라이버 pw.x · 드라이버가 풀리는 셸) — 냈다 · ✓ 줄에 '빼고' 없음 (not found 0 그대로)" \
+    eval 'submitted && has "ldd not found 0 · libmpi" && ! has "빼고"'; }
+# 링크 HOME (ibb 12-15: HOME 이 링크라 111 블록 ① 이 libmpi 를 계정 이름이 든 실제 경로로 찍었다) — ① ✓ 줄은 $HOME 과 실제 경로 (cd ~ && pwd -P) 를 둘 다 ~ 로 줄인다
+#   mk_case 는 실제 폴더 (data/zz_acct_…) 에 HOME 을 차리고, 여기서 그 폴더를 가리키는 링크 $CUR/home 을 HOME 으로 쓴다 (블록 · sbatch 인자 · worktree 는 다 논리 경로)
+link_home() { PHY=$(cd "$CH" && pwd -P) && ln -s "$PHY" "$CUR/home" && CH=$CUR/home && [ -L "$CH" ] && [ "$(cd "$CH" && pwd -P)" = "$PHY" ] && [ "$CH" != "$PHY" ]; }
+ONE_OK="  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40"
+no_leak() {  # ① ✓ 줄 전체가 그대로 (libmpi ~/… 로 끝남) · 실제 경로 · 그 폴더 이름 · 논리 HOME 이 출력 어디에도 없다
+  grep -aqxF -- "$ONE_OK" "$CUR/out.txt" && ! grep -aqF -- "$PHY" "$CUR/out.txt" && ! grep -aqF -- zz_acct "$CUR/out.txt" && ! grep -aqF -- "$CH/" "$CUR/out.txt"; }
+c27() { mk_case c27 "" data/zz_acct_c27; link_home || { chk "c27 링크 HOME 차림" false; return; }
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 는 논리 경로 — 가짜 ldd 가 출력의 논리 HOME 을 실제 경로로 바꾼다
+  printf '#!/bin/bash\no=$(%q "$@" 2>&1); r=$?\nprintf "%%s\\n" "$o" | sed "s#%s/#%s/#g"\nexit $r\n' "$REAL_LDD" "$CH" "$PHY" > "$CUR/bin/ldd" && chmod +x "$CUR/bin/ldd"
+  chk "c27 시험 자체 — 블록 셸 (env -i 셋) 의 ldd 가 libmpi 를 실제 경로로 준다 (가림 전 값 · 논리 경로 없음)" eval '
+    o=$(env -i HOME="$CH" PATH="$CPATH" LD_LIBRARY_PATH="$CLD" ldd "$CH/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1) && grep -qF "libmpi.so.40 => $PHY/apps/fakempi/lib/libmpi.so.40" <<< "$o" && ! grep -qF "$CH/" <<< "$o"'
+  run_block "${1:-$BLOCK}"
+  chk "c27 양성 (링크 HOME · 가짜 ldd 가 libmpi 를 실제 경로로) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+    eval 'submitted && no_leak'; }
+c27b() { mk_case c27b "" data/zz_acct_c27b; link_home || { chk "c27b 링크 HOME 차림" false; return; }
+  CLD="$PHY/apps/fakempi/lib:$PHY/apps/fakecuda/lib"   # 셸의 LD 가 실제 경로 (모듈 · 빌드 폴더에서 적은 꼴) — 진짜 ldd 가 그 경로를 그대로 찍는다
+  run_block "${1:-$BLOCK}"
+  chk "c27b 양성 (링크 HOME · LD 가 실제 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+    eval 'submitted && no_leak'; }
+c27c() { mk_case c27c "" data/zz_acct_c27c; link_home || { chk "c27c 링크 HOME 차림" false; return; }
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 가 논리 경로 — 진짜 ldd 가 논리 경로를 찍는다 ($HOME 가림이 맡는다)
+  run_block "${1:-$BLOCK}"
+  chk "c27c 양성 (링크 HOME · LD 가 논리 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 논리 HOME · 실제 경로 없음" \
+    eval 'submitted && no_leak'; }
 
-CASES="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c09 c10 c11 c11b c11c c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c21b c22 c22b c23 c23b c24 c24b"
+CASES="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c11b c11c c12 c13 c14 c15 c16 c17 c18 c19 c20 c21 c21b c22 c22b c23 c23b c24 c24b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c27 c27b c27c"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MO=(); MN=()
   mut() { MT+=("$1"); MO+=("$2"); MN+=("$3"); }
   mut c17 'printf '\''%s\n'\'' "$EXP_SUMS" | grep -qxE '\''[0-9a-f]{64}'\'' ||' 'true ||'
   mut c12 'SQ=$(squeue -u "$USER" -h -o "%j") || { echo "⛔ squeue 조회 실패 — 큐 확인 불가"; false; }; }' 'SQ=$(squeue -u "$USER" -h -o "%j") || true; }'
-  mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qxE '\''gbrlx(010|010r1|111|110)'\'' ||' 'true ||'
-  mut c08 "grep -qxE 'gbrlx(010|010r1|111|110)' ||" "grep -qxE 'gbrlx(010|111|110)' ||"
-  mut c08b "grep -qxE 'gbrlx(010|010r1|111|110)' ||" "grep -qxE 'gbrlx(010r1|111|110)' ||"
-  mut c08c "grep -qxE 'gbrlx(010|010r1|111|110)' ||" "grep -qxE 'gbrlx(010|010r1|110)' ||"
-  mut c08d "grep -qxE 'gbrlx(010|010r1|111|110)' ||" "grep -qxE 'gbrlx(010|010r1|111)' ||"
+  mut c08 '! printf '\''%s\n'\'' "$SQ" | grep -qE '\''^(gbrlx|r0p)'\'' ||' 'true ||'
+  mut c08 "grep -qE '^(gbrlx|r0p)' ||" "grep -qxE 'gbrlx(010|111|110)' ||"
+  mut c08f "grep -qE '^(gbrlx|r0p)' ||" "grep -qxE 'gbrlx(010|010r1|111|110)' ||"
+  mut c08g "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^gbrlx' ||"
+  mut c08b "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx(010r|1)|r0p)' ||"
+  mut c08c "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx0|r0p)' ||"
+  mut c08d "grep -qE '^(gbrlx|r0p)' ||" "grep -qE '^(gbrlx(0|111)|r0p)' ||"
   mut c19 'TL=$(sinfo -h -p rtx3090 -o %l) || { echo "⛔ sinfo 조회 실패 — 파티션 시간 한도 확인 불가"; false; }; }' 'TL=$(sinfo -h -p rtx3090 -o %l) || true; }'
   mut c18 'END { exit !(n > 0 && !bad) }' 'END { exit 0 }'
   mut c23b '< 604800)' '< 518400)'
   mut c20 'exit !(n > 0 && !bad)' 'exit !(!bad)'
   mut c21b 'else if (s !~ /^[0-9]+:[0-9]+:[0-9]+$/) { bad = 1; next }' 'else if (0) { bad = 1; next }'
   mut c22 'if (s == "infinite" || s == "UNLIMITED") next;' ''
+  mut c25 '[ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가' 'true || { echo "⛔ 잡에 넘길 변수에 쉼표가'
+  mut c25 'case "$PATH" in *,*) C="$C PATH";; esac; ' ''
+  mut c25b 'case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; ' ''
+  mut c25c 'case "$HOME" in *,*) C="$C HOME";; esac; ' ''
+  mut c26c '2>&1) || { echo "⛔ ldd 가 pw.x 를 못 읽는다 (없거나 동적 링크 실행 파일이 아니다 · 실행기 기본 PW = ~/apps/qe-7.4.1-gpu/bin/pw.x)"; false; }; }' '2>&1) || true; }'
+  mut c26 '[ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경' 'true || { echo "⛔ 잡에 넘길 환경'
+  mut c26d '[ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi' 'true || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi'
+  mut c26f 'LDO=$(env -i HOME="$HOME"' 'LDO=$(env HOME="$HOME"'
+  mut c26 'LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ldd "$PWX"' 'LD_LIBRARY_PATH="$HOME/apps/fakecuda/lib:${LD_LIBRARY_PATH:-}" ldd "$PWX"'
+  mut c26g 'n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' 'n = ($2 == "=>" ? $1 : $0); print n }'
+  mut c26h 'if (n != "libcuda.so.1") print n' 'if (n !~ /^libcuda/) print n'
+  mut c26g "! printf '%s\\n' \"\$LDO\" | grep -qE '^[[:space:]]*libcuda\\.so\\.1 => not found' ||" 'true ||'
+  mut c26i "libcuda\\.so\\.1 => not found' ||" "libcuda\\.so\\.1 =>' ||"
+  mut c27 ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
+  mut c27b ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
+  mut c27b 'pwd -P) || HP=$HOME' 'pwd) || HP=$HOME'
+  mut c27c ' "$HOME"/*) LM="~/${LM#"$HOME"/}";;' ''
   mut c03 '[ -z "$(git -C "$W" status --porcelain)" ] ||' 'true ||'
   mut c02 'git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD' 'true'
   mut c05 '| sha256sum -c --quiet - )' '| true )'
@@ -433,6 +498,9 @@ if [ "$MODE" = --mutate ]; then
   mut c10 '[[ "$J_RAW" =~ $JRE ]]' 'true'
   mut c15 '[[ "$J_RAW" =~ $JRE ]]' 'true'
   mut c16 'J=${J_RAW%%;*}' 'J=$J_RAW'
+  mut c14 ',HOME="$HOME"' ''
+  mut c14 ',PATH="$PATH"' ''
+  mut c14 ',LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"' ''
   mut c14 ',EXPECTED_SUMS_SHA256="$EXP_SUMS"' ''
   mut c14 ',EXPECTED_PP_SUMS_SHA256="$EXP_PP"' ''
   mut c01 ' -t 7-00:00:00 --export' ' --export'
@@ -476,13 +544,22 @@ chk "시험 폴더: R0.txt = 부모 R0.txt + 머리 R0_SOURCE 한 줄 + NGPU=3 �
 
 # ── 구조 ─────────────────────────────────────────────────────────────────────────────────────────────────
 IFS= read -r SB_LINE <<'EOF'
-J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC="$I",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP" "$W/tools/wad/run_gb_relax_ibb.sbatch")
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbrlx010r1 --gres=gpu:rtx3090:3 -c 12 -t 7-00:00:00 --export=NGPU=3,SRC="$I",REPO="$W",EXPECTED_SUMS_SHA256="$EXP_SUMS",EXPECTED_PP_SUMS_SHA256="$EXP_PP",HOME="$HOME",PATH="$PATH",LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" "$W/tools/wad/run_gb_relax_ibb.sbatch") \
 EOF
 IFS= read -r WATCH_LINE <<'EOF'
-&& echo "✅ 냈다 (gbrlx010r1 $J) — 감시: watch -n 30 'KIND=\"입계 이완 R1\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
+ && echo "✅ 냈다 (gbrlx010r1 $J) — 감시: watch -n 30 'KIND=\"입계 이완 R1\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 EOF
-IFS= read -r QUEUE_RE <<'EOF'
-! printf '%s\n' "$SQ" | grep -qxE 'gbrlx(010|010r1|111|110)' ||
+IFS= read -r LINE3 <<'EOF'
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
+EOF
+IFS= read -r QUEUE_LINE <<'EOF'
+ && { ! printf '%s\n' "$SQ" | grep -qE '^(gbrlx|r0p)' || { echo "⛔ 2단계 잡이 큐에 있다 ($(printf '%s\n' "$SQ" | grep -E '^(gbrlx|r0p)' | tr '\n' ' ')) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다"; false; }; } \
+EOF
+IFS= read -r COMMA_LINE <<'EOF'
+ && { C=""; case "$HOME" in *,*) C="$C HOME";; esac; case "$PATH" in *,*) C="$C PATH";; esac; case "${LD_LIBRARY_PATH:-}" in *,*) C="$C LD_LIBRARY_PATH";; esac; [ -z "$C" ] || { echo "⛔ 잡에 넘길 변수에 쉼표가 있다 ($C ) — Slurm 은 --export 를 쉼표로 자른다 · 그 경로를 빼거나 쉼표 없는 경로로 옮긴 셸에서 다시 붙인다"; false; }; } \
+EOF
+IFS= read -r LDD_HEAD <<'EOF'
+ && { LDO=$(env -i HOME="$HOME" PATH="$PATH" LD_LIBRARY_PATH="${LD_LIBRARY_PATH:-}" ldd "$PWX" 2>&1) ||
 EOF
 exp_sums_ok() {
   [ "$EXP0" = "$PH" ] && return 0
@@ -490,22 +567,32 @@ exp_sums_ok() {
     && [ "$(sha256sum < "$REPO/$R1/PSEUDO_SHA256" | cut -c1-64)" = "$REAL_PP_SHA" ]
 }
 first_line() { grep -nF -- "$1" <<< "$BLOCK0" | head -1 | cut -d: -f1; }
+env_lines() {  # $1 = 블록 — 잡 환경 검사 넷 (쉼표 · ldd · not found · libmpi) 줄
+  grep -E '^ && \{ (C=""; case|LDO=\$\(env -i|NF=\$\(printf|LM=\$\(printf)' <<< "$1"
+}
+V2_111=$(awk 'index($0, "## gbrlx111 블록") == 1 {f=1; next} f && /^```bash$/ {b=1; next} b && /^```$/ {exit} b {print}' "$DOC_V2" 2>/dev/null)
 chk "구조: 문서에 bash 울타리는 하나" test "$(grep -c '^```bash$' "$DOC")" = 1
 chk "구조: 첫 줄 set +H" test "$(head -1 <<< "$BLOCK0")" = "set +H"
 chk "구조: 둘째 줄 결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1" bash -c 'sed -n 2p <<< "$1" | grep -qF "D-2026-12-15-dem-req03-gbrlx010-rerun-r1"' _ "$BLOCK0"
 chk "구조: bash -n 통과" bash -n <(printf '%s\n' "$BLOCK0")
-chk "구조: 브랜치 · worktree · 입력 폴더 · pseudo" bash -c 'grep -qF "B=claude/friendly-meitner-lldvar;" <<< "$1" && grep -qF "W=\$HOME/work/wt_gbsep;" <<< "$1" &&
-  grep -qF "I=\$W/db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1;" <<< "$1" && grep -qF "P=\$HOME/work/pseudo" <<< "$1"' _ "$BLOCK0"
+chk "구조: 셋째 줄 (friendly 브랜치 · worktree · r1 입력 폴더 · pseudo · PWX) 그대로" eval '[ "$(sed -n 3p <<< "$BLOCK0")" = "$LINE3" ]'
 chk "구조: EXP_SUMS = 자리표시이거나 저장소 010_0.25_r1/SHA256SUMS sha256 (그 폴더 PSEUDO_SHA256 = 정본)" exp_sums_ok
 chk "구조: EXP_PP = 정본 PSEUDO_SHA256 (010_0.25) sha256" grep -qF "EXP_PP=$REAL_PP_SHA" <<< "$BLOCK0"
-chk "구조: 실행기 sha256 = 검수된 판 a2c302fd… 이고 블록 핀과 같다" eval '[ "$REAL_RUNNER_SHA" = "$RUNNER_PIN" ] && grep -qF "$RUNNER_PIN  tools/wad/run_gb_relax_ibb.sbatch" <<< "$BLOCK0"'
-chk "구조: sbatch 줄 그대로 (-J gbrlx010r1 · 3 장 · CPU 12 · -t 7-00:00:00 · --export 두 핀 · ALL 없음)" grep -qF -- "$SB_LINE" <<< "$BLOCK0"
+chk "구조: 실행기 sha256 = 검수된 판 a2c302fd… 이고 블록 핀과 같다 · 기본 PW = 블록 PWX 와 같은 길" eval '
+  [ "$REAL_RUNNER_SHA" = "$RUNNER_PIN" ] && grep -qF "$RUNNER_PIN  tools/wad/run_gb_relax_ibb.sbatch" <<< "$BLOCK0" && grep -qxF "PW=\${PW:-\$HOME/apps/qe-7.4.1-gpu/bin/pw.x}" "$REPO/tools/wad/run_gb_relax_ibb.sbatch"'
+chk "구조: sbatch 줄 그대로 (-J gbrlx010r1 · 3 장 · CPU 12 · -t 7-00:00:00 · 두 핀 + HOME · PATH · LD_LIBRARY_PATH · ALL 없음)" eval 'grep -qxF -- "$SB_LINE" <<< "$BLOCK0"'
 chk "구조: ALL · NONE · RUN_DIR · PROBE 없음" bash -c '! grep -qE -- "--export=(ALL|NONE)|RUN_DIR|PROBE" <<< "$1"' _ "$BLOCK0"
-chk "구조: 큐 정규식 gbrlx(010|010r1|111|110) · 파티션 한도 sinfo -h -p rtx3090 -o %l" eval 'grep -qF -- "$QUEUE_RE" <<< "$BLOCK0" && grep -qF "TL=\$(sinfo -h -p rtx3090 -o %l)" <<< "$BLOCK0"'
-chk "구조: 자리표시 · 큐 · 한도 검사가 worktree 손대기 (git -C \"\$W\") 보다 먼저" eval '
-  g=$(first_line "git -C \"\$W\""); [ -n "$g" ] && [ "$(first_line "grep -qxE '\''[0-9a-f]{64}'\''")" -lt "$g" ] && [ "$(first_line "squeue -u")" -lt "$g" ] && [ "$(first_line "sinfo -h")" -lt "$g" ]'
+chk "구조: 큐 검사 (앞머리 gbrlx · r0p) · 쉼표 검사 · ldd (env -i 셋) 줄 그대로 · sinfo 한도" eval '
+  grep -qxF -- "$QUEUE_LINE" <<< "$BLOCK0" && grep -qxF -- "$COMMA_LINE" <<< "$BLOCK0" && grep -qF -- "$LDD_HEAD" <<< "$BLOCK0" && grep -qF "TL=\$(sinfo -h -p rtx3090 -o %l)" <<< "$BLOCK0"'
+if [ -n "$V2_111" ]; then
+  chk "구조: 큐 줄 · 잡 환경 검사 넷 (쉼표 · ldd · not found · libmpi) = 111 · 110 블록 v2 와 글자 그대로" eval '
+    [ "$(env_lines "$BLOCK0" | wc -l)" = 4 ] && [ "$(env_lines "$BLOCK0")" = "$(env_lines "$V2_111")" ] && grep -qxF -- "$QUEUE_LINE" <<< "$V2_111"'
+else echo "  (111 · 110 블록 v2 문서를 못 읽어 줄 대조는 건너뜀)"; fi
+chk "구조: ① 검사 전부 (자리표시 · 큐 · 한도 · 쉼표 · ldd · libmpi) 가 worktree 손대기 (git -C \"\$W\") 보다 먼저" eval '
+  g=$(first_line "git -C \"\$W\""); [ -n "$g" ] && for p in "grep -qxE '\''[0-9a-f]{64}'\''" "squeue -u" "sinfo -h" "case \"\$PATH\" in" "ldd \"\$PWX\"" "[ -n \"\$LM\" ]"; do
+    l=$(first_line "$p"); [ -n "$l" ] && [ "$l" -lt "$g" ] || exit 1; done'
 chk "구조: git --no-pager · 실패하면 비-0 (false) · 접수 미확인 따로 (exit 11)" eval 'grep -qF "git --no-pager" <<< "$BLOCK0" && grep -qF "; false; }" <<< "$BLOCK0" && grep -qF "exit 11" <<< "$BLOCK0"'
-chk "구조: 끝 줄 = 감시 명령 (watch -n 30 '…' · \$HOME · VERDICT=gates · watch_qe_chain_ibb.sh)" grep -qF -- "$WATCH_LINE" <<< "$BLOCK0"
+chk "구조: 끝 줄 = 감시 명령 (watch -n 30 '…' · \$HOME · VERDICT=gates · watch_qe_chain_ibb.sh)" eval 'grep -qxF -- "$WATCH_LINE" <<< "$BLOCK0"'
 chk "구조: θ V1 worktree (wt_gbth) 안 건드림" bash -c '! grep -qF wt_gbth <<< "$1"' _ "$BLOCK0"
 chk "구조: 문서에 홈 경로 · IP 주소 · 계정 꼴 없음" bash -c '! grep -nE "/home/|/root/|/Users/|[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}|[A-Za-z0-9._-]+@[A-Za-z0-9.-]+" "$1"' _ "$DOC"
 if [ "$EXP0" = "$PH" ]; then

@@ -10,7 +10,8 @@
 # 공용 부품 = tools/wad/stage2_submit_testkit.sh (진짜 ELF 가짜 pw.x · Slurm --export 흉내 · root 면 setpriv 로 DAC 우회 권한 뺌).
 #
 # 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 (2단계 입력 없음) → 입력 판) · squeue · sinfo · sbatch · sacct ·
-#       pw.x (진짜 ELF · 짧은 QE 출력 · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF) · libmpi.so.40 · libcudart.so.12 · libcuda.so.1 (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) · mpirun · nvidia-smi (--gres 장 수) · hostname · P/Cl UPF (li/s 는 진짜 UPF)
+#       pw.x (진짜 ELF · 짧은 QE 출력 · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF) ·
+#       링크 HOME (c28 · c28b · c28c — HOME 은 실제 폴더 (data/zz_acct_…) 를 가리키는 링크 · ibb 12-15 꼴 · c28 의 ldd = 진짜 ldd 출력의 논리 HOME 을 실제 경로로 바꾸는 가짜) · libmpi.so.40 · libcudart.so.12 · libcuda.so.1 (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) · mpirun · nvidia-smi (--gres 장 수) · hostname · P/Cl UPF (li/s 는 진짜 UPF)
 # 진짜: bash · coreutils · git · ldd · 동적 링커 · sha256sum · awk · 실행기 run_gb_relax_ibb.sbatch · 런타임 lib · 감시 도구 ·
 #       입력 세 폴더 (저장소 그대로 · PSEUDO_SHA256 의 P/Cl 두 줄만 가짜 지문 → 블록의 정본 PP 목록 sha256 도 시험 안에서만 바꿔 끼운다)
 #
@@ -320,7 +321,34 @@ c27b() { mk_case "${TID}_c27b"; OKX=yes; run_block "${1:-$BLOCK}"
 c27c() { mk_case "${TID}_c27c"; run_block "${1:-$BLOCK}"$'\n''echo "OK110_AFTER=[${OK110-unset}]"'
   chk "$TID c27c 양성 (OK110=1) — 냈다 · 붙인 뒤 OK110 이 지워져 있다 (다음 붙이기는 새로 쳐야 함)" eval 'submitted && has "OK110_AFTER=[unset]"'; }
 
-CASES_COMMON="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c21b c22 c22b c23 c23b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i"
+# 링크 HOME (ibb 12-15: HOME 이 링크라 111 블록 ① 이 libmpi 를 계정 이름이 든 실제 경로로 찍었다) — ① ✓ 줄은 $HOME 과 실제 경로 (cd ~ && pwd -P) 를 둘 다 ~ 로 줄인다
+#   r1 블록 시험 (test_stage2_gbrlx010r1_block.sh c27 · c27b · c27c) 과 같은 경우 — 이 시험의 c27* 는 110 OK110 경우라 이름을 c28* 로 둔다
+#   mk_case 는 실제 폴더 (data/zz_acct_…) 에 HOME 을 차리고, 여기서 그 폴더를 가리키는 링크 $CUR/home 을 HOME 으로 쓴다 (블록 · sbatch 인자 · worktree 는 다 논리 경로)
+REAL_LDD=$(PATH=/usr/bin:/bin command -v ldd) && [ -x "$REAL_LDD" ] || { echo "⛔ 진짜 ldd 를 못 찾는다 (/usr/bin · /bin)"; exit 2; }
+link_home() { PHY=$(cd "$CH" && pwd -P) && ln -s "$PHY" "$CUR/home" && CH=$CUR/home && [ -L "$CH" ] && [ "$(cd "$CH" && pwd -P)" = "$PHY" ] && [ "$CH" != "$PHY" ]; }
+one_ok() { printf '  ✓ %s큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40' "$([ "$TID" = t110 ] && echo 'OK110=1 · ')"; }
+no_leak() {  # ① ✓ 줄 전체가 그대로 (libmpi ~/… 로 끝남) · 실제 경로 · 그 폴더 이름 · 논리 HOME 이 출력 어디에도 없다
+  grep -aqxF -- "$(one_ok)" "$CUR/out.txt" && ! grep -aqF -- "$PHY" "$CUR/out.txt" && ! grep -aqF -- zz_acct "$CUR/out.txt" && ! grep -aqF -- "$CH/" "$CUR/out.txt"; }
+c28() { mk_case "${TID}_c28" "" data/zz_acct_c28; link_home || { chk "$TID c28 링크 HOME 차림" false; return; }
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 는 논리 경로 — 가짜 ldd 가 출력의 논리 HOME 을 실제 경로로 바꾼다
+  printf '#!/bin/bash\no=$(%q "$@" 2>&1); r=$?\nprintf "%%s\\n" "$o" | sed "s#%s/#%s/#g"\nexit $r\n' "$REAL_LDD" "$CH" "$PHY" > "$CUR/bin/ldd" && chmod +x "$CUR/bin/ldd"
+  chk "$TID c28 시험 자체 — 블록 셸 (env -i 셋) 의 ldd 가 libmpi 를 실제 경로로 준다 (가림 전 값 · 논리 경로 없음)" eval '
+    o=$(env -i HOME="$CH" PATH="$CPATH" LD_LIBRARY_PATH="$CLD" ldd "$CH/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1) && grep -qF "libmpi.so.40 => $PHY/apps/fakempi/lib/libmpi.so.40" <<< "$o" && ! grep -qF "$CH/" <<< "$o"'
+  run_block "${1:-$BLOCK}"
+  chk "$TID c28 양성 (링크 HOME · 가짜 ldd 가 libmpi 를 실제 경로로 · ibb 12-15 꼴) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+    eval 'submitted && no_leak'; }
+c28b() { mk_case "${TID}_c28b" "" data/zz_acct_c28b; link_home || { chk "$TID c28b 링크 HOME 차림" false; return; }
+  CLD="$PHY/apps/fakempi/lib:$PHY/apps/fakecuda/lib"   # 셸의 LD 가 실제 경로 (모듈 · 빌드 폴더에서 적은 꼴) — 진짜 ldd 가 그 경로를 그대로 찍는다
+  run_block "${1:-$BLOCK}"
+  chk "$TID c28b 양성 (링크 HOME · LD 가 실제 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+    eval 'submitted && no_leak'; }
+c28c() { mk_case "${TID}_c28c" "" data/zz_acct_c28c; link_home || { chk "$TID c28c 링크 HOME 차림" false; return; }
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 가 논리 경로 — 진짜 ldd 가 논리 경로를 찍는다 ($HOME 가림이 맡는다)
+  run_block "${1:-$BLOCK}"
+  chk "$TID c28c 양성 (링크 HOME · LD 가 논리 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 논리 HOME · 실제 경로 없음" \
+    eval 'submitted && no_leak'; }
+
+CASES_COMMON="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c21b c22 c22b c23 c23b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c28 c28b c28c"
 cases_of() { if [ "$1" = 110 ]; then echo "$CASES_COMMON c27 c27b c27c"; else echo "$CASES_COMMON"; fi; }
 
 if [ "$MODE" = --mutate ]; then
@@ -354,6 +382,10 @@ if [ "$MODE" = --mutate ]; then
     mut c26h 'if (n != "libcuda.so.1") print n' 'if (n !~ /^libcuda/) print n'
     mut c26g "! printf '%s\\n' \"\$LDO\" | grep -qE '^[[:space:]]*libcuda\\.so\\.1 => not found' ||" 'true ||'
     mut c26i "libcuda\\.so\\.1 => not found' ||" "libcuda\\.so\\.1 =>' ||"
+    mut c28 ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
+    mut c28b ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
+    mut c28b 'pwd -P) || HP=$HOME' 'pwd) || HP=$HOME'
+    mut c28c ' "$HOME"/*) LM="~/${LM#"$HOME"/}";;' ''
     mut c03 '[ -z "$(git -C "$W" status --porcelain)" ] ||' 'true ||'
     mut c02 'git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD' 'true'
     mut c05 '| sha256sum -c --quiet - )' '| true )'
