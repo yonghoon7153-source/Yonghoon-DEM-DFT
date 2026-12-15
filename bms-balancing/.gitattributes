@@ -343,3 +343,8 @@ reviews/review_reil_cobyqa_opts_20261215/** -text
 evidence/reil_cobyqa_opts_offline_20261215/** -text
 # 2026-12-15: REIL C4-ENV 재구축 요청서 v1 (원장 §183) 의 근거 — 하위 에이전트의 설계 메모 (DRAFT_NOTES · 읽은 출처 · 주장별 근거 · 가정 · 어긋남) · 실행 0 — bytes 그대로
 evidence/reil_c4_env_rebuild_request_20261215/** -text
+# 2026-12-15: REIL C4-ENV 재구축 (원장 §184–§185) — 새 실행기 · 하네스의 합성 시험 근거 (재현 시험 · 합성 시험 · 변이 증명 · v3 대비 diff · 주 세션 재실행) — bytes 그대로
+evidence/reil_c4_env_rebuild_selftest_20261215/** -text
+# 2026-12-15: REIL C4-ENV 재구축 실행 때의 근거 폴더 (E2 · 커밋 뒤 관측) — 실행 전에 미리 둔다 (S10 의 blob = 디스크 대조 · 바이트 그대로)
+evidence/reil_c4_env_rebuild_20261215/** -text
+evidence/reil_c4_env_rebuild_20261215_after/** -text
