@@ -19,6 +19,11 @@ Codex (H-P101..H-P104, H-P201, H-P203) and agy (W1HPR-P1-01..03, P2-02..05) coun
 The shared fixture now writes the full grid-invariant receipt fields (real Wave 1G Stage 1 values), one state
 fingerprint per arm (sha256 of the arm name) and the full v0.2 t16 provenance; test_11 feeds the same full
 provenance to its positive binding control.  Every pre-v0.2 assertion is unchanged.
+Honest record: after the tool fix a mutation run (each new check switched off once) left 8 checks without a test of
+their own; sub-cases marked "mutation-test addition" were added then (stored tau2 below the phi / sigma interval,
+1e999, the same wrong constant on both arms of a pair, a self-consistent wrong voxel_load grid, a state-file-only
+layer mismatch, other-seed members in a distinct file, a valid non-percolating recompute C1R, bytes appended
+during the run).
 """
 from __future__ import annotations
 
@@ -971,6 +976,12 @@ class TestV02RowsAndRequiredFields(unittest.TestCase):
         r101, h1, r202, h2 = _four_receipts(w1h)
         h1["voxel_load"]["sigma_se_rel_fv"] = 0.07  # 0.3125 / 0.07 = 4.464 != stored 4.9
         _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "row_storage_inconsistent")
+        # stored tau2 BELOW what phi / sigma allow (mutation-test addition: the other side of the interval)
+        r101, h1, r202, h2 = _four_receipts(w1h, t_h2=3.5)
+        tb = h2["tau2_geom16"]
+        tb["offsets"][2]["tau2_bulk_fv"] = 3.1
+        tb.update(w1g.aggregate_tau2_geom16_w1g(tb["offsets"]))
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "row_storage_inconsistent")
 
     def test_19_storage_rule_accepts_every_sealed_row(self):
         """Control: every percolating converged row in the sealed Wave 1F / 1G records passes the storage rule."""
@@ -994,9 +1005,10 @@ class TestV02RowsAndRequiredFields(unittest.TestCase):
                 elif isinstance(x, list):
                     stack.extend(x)
         self.assertGreaterEqual(n, 48 + 3)
-        self.assertIs(w1h.row_storage_consistent_w1h({"se_percolating": True, "fv_converged": True,
-                                                       "phi_se_voxel": 0.3125, "sigma_se_rel_fv": 0.089286,
-                                                       "tau2_bulk_fv": 3.9}), False)
+        for tau, want in ((3.9, False), (3.1, False), (3.5, True), (3.4999, True), (3.5001, True)):
+            self.assertIs(w1h.row_storage_consistent_w1h({"se_percolating": True, "fv_converged": True,
+                                                           "phi_se_voxel": 0.3125, "sigma_se_rel_fv": 0.089286,
+                                                           "tau2_bulk_fv": tau}), want, tau)
 
     def test_20_required_gate_fields_missing_or_not_finite_is_tech(self):
         """Codex H-P102: a missing / non-numeric gate field is TECH_ERROR, not a physics threshold failure."""
@@ -1033,6 +1045,8 @@ class TestV02DuplicateKeys(unittest.TestCase):
                 self.assertEqual(err, "json_duplicate_key", tag)
             p = tdp / "nan.json"
             p.write_text('{"a": NaN}', encoding="utf-8")
+            self.assertEqual(w1h.load_json_strict_w1h(p), (None, "json_nonfinite_value"))
+            p.write_text('{"a": [1, 1e999]}', encoding="utf-8")  # float overflow -> inf (mutation-test addition)
             self.assertEqual(w1h.load_json_strict_w1h(p), (None, "json_nonfinite_value"))
             p = tdp / "ok.json"
             p.write_text('{"a": [1, {"b": 2}]}', encoding="utf-8")
@@ -1084,6 +1098,13 @@ class TestV02PairAndGrid(unittest.TestCase):
         r101, h1, r202, h2 = _four_receipts(w1h)
         r202["mu_am_am"] = 0.0  # reused 12c side differs from the registered value too
         _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "mu_am_am")
+        # both arms of a pair carry the same non-registered value: only the registered constants catch it
+        # (mutation-test addition)
+        for key, val in (("e_se_gpa", 5.0), ("arch", "cpu"), ("n_fields", 11)):
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            r101[key] = val
+            h1[key] = val
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), f"registered_constant_mismatch:{key}")
 
     def test_24_registered_grid_receipt_t16_voxel_npz(self):
         """agy P1-01 CE-1 + Codex H-P103 paired_y_240: 14c = 280 x 280 and 12c = 240 x 240, each record independently."""
@@ -1103,10 +1124,14 @@ class TestV02PairAndGrid(unittest.TestCase):
         h1["grid"][1] = 240
         h1["tau2_geom16"]["vox_ny"] = 240
         _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
-        # (c) voxel_load lateral grid alone
+        # (c) voxel_load lateral grid alone; (c') vox_grid and tau_grid both (self-consistent) - mutation-test addition
         r101, h1, r202, h2 = _four_receipts(w1h)
         h1["voxel_load"]["vox_grid"][:2] = [240, 240]
         _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["voxel_load"]["vox_grid"][:2] = [240, 240]
+        h1["voxel_load"]["tau_grid"][:2] = [240, 240]
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid:voxel_load_vox_grid")
         # (d) 12c side
         r101, h1, r202, h2 = _four_receipts(w1h)
         r101["voxel_load"]["vox_grid"][:2] = [280, 280]
@@ -1146,6 +1171,20 @@ class TestV02PairAndGrid(unittest.TestCase):
                     _link_npz(h2, p2)
                     kw = {"npz_h1": p1, "npz_h2": p2, "ram_preflight_override": RAM}
                 _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, **kw), "layers")
+            # receipt, voxel_load and t16 all say 148 (6-decimal window) but the state file's full precision gives 149:
+            # only the state-file count catches it (mutation-test addition)
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            h1["z_after_load_box"] = 0.555357
+            h1["z_lid_load_target_um"] = 10.60714
+            h1["trace"][-1]["z_lid_um"] = 10.60714
+            h1["tau2_geom16"]["window_box"][1] = 0.5553570
+            p1, p2 = tdp / "only_npz_h1.npz", tdp / "only_npz_h2.npz"
+            _write_state_npz(p1, h1, z_after=0.5553572)
+            _write_state_npz(p2, h2)
+            _link_npz(h1, p1)
+            _link_npz(h2, p2)
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p1, npz_h2=p2, ram_preflight_override=RAM),
+                         "npz_full_precision=149")
 
     def test_26_window_types_r_gb_false_and_float_grid(self):
         """agy CE-7: r_gb = False (Python False == 0.0) and a float vox_nx must not pass the own-window rule."""
@@ -1177,6 +1216,15 @@ class TestV02Identity(unittest.TestCase):
             _link_npz(h1, p2)
             _link_npz(h2, p2)
             _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p2, npz_h2=p2, ram_preflight_override=RAM))
+            # a distinct file whose members name the other seed (mutation-test addition): only the identity catches it
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            p1o, p2o = tdp / "h1_other_members.npz", tdp / "h2_own.npz"
+            _write_state_npz(p1o, h1, arm_name=H2, seed=202, pack_sha256=PACK[202])
+            _write_state_npz(p2o, h2)
+            _link_npz(h1, p1o)
+            _link_npz(h2, p2o)
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p1o, npz_h2=p2o, ram_preflight_override=RAM),
+                         "npz_identity_mismatch")
 
     def test_28_14c_t16_arm_rc_hashes_bytes_tools(self):
         """Codex H-P104 + agy P1-02 CE-2: the 14c t16 must be this arm's, rc 0, unchanged input, adopted tool set."""
@@ -1249,6 +1297,12 @@ class TestV02Identity(unittest.TestCase):
         exact["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=0.0, abs_phi_raw=0.0)
         self.assertEqual(w1h.check_reuse_binding_w1h(sealed, exact, arm_name=G1)["status"], "OK",
                          w1h.check_reuse_binding_w1h(sealed, exact, arm_name=G1)["reasons"])
+        # a VALID non-percolating C1R record is still another class than the sealed pass (mutation-test addition)
+        nonperc = copy.deepcopy(base)
+        nonperc["c1r_roll"].update(status="SCIENTIFIC_HOLD_NON_PERCOLATING", rel_tau2_raw=None, abs_phi_raw=0.0)
+        r = w1h.check_reuse_binding_w1h(sealed, nonperc, arm_name=G1)
+        self.assertEqual(r["status"], "TECH_ERROR")
+        self.assertIn("c1r_status_class_differs", r["reasons"])
 
     def test_30_adopted_manifest(self):
         """Codex H-P104: one adopted manifest (2 tools + 3 producer files + 2 sealed t16 pins) for every CPU output."""
@@ -1370,6 +1424,18 @@ class TestV02Intake(unittest.TestCase):
             self.assertEqual((r["rc"], r["status"]), (2, "TECH_ERROR"), r)
             self.assertIn("input_npz", r["reason"])
             self.assertNotIn(td, json.dumps(r))
+            # bytes appended during the run (mutation-test addition; v0.1 behaviour kept)
+            p = self._npz(tdp, name="grow.npz")
+            exp = _sha(p)
+
+            def appending(*a, **k):
+                with p.open("ab") as fh:
+                    fh.write(b"x")
+                return {"status": "OK", "rc": 0}
+
+            with mock.patch.object(w1g, "run_tau2_geom16_from_npz_w1g", side_effect=appending):
+                r = w1h.run_tau2_geom16_from_npz_w1h(p, arm_name=H1, expect_npz_sha256=exp, ram_preflight_override=RAM)
+            self.assertEqual((r["rc"], r["status"], r["reason"]), (2, "TECH_ERROR", "input_npz_changed_during_run"), r)
             p = self._npz(tdp, name="again.npz")
             exp = _sha(p)
             fp = _tool_fingerprints()
