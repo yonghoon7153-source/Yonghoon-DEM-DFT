@@ -1,0 +1,27 @@
+test_17_cli_smoke_and_fail_closed_eval (__main__.TestCli.test_17_cli_smoke_and_fail_closed_eval) ... ok
+test_12_go_go_and_seed_matrix (__main__.TestEvaluator.test_12_go_go_and_seed_matrix) ... ok
+test_13_exact_10pct_boundary_strict (__main__.TestEvaluator.test_13_exact_10pct_boundary_strict) ... ok
+test_14_tech_precedence_and_identity_checks (__main__.TestEvaluator.test_14_tech_precedence_and_identity_checks) ... ok
+test_15_own_window_rule_enforced (__main__.TestEvaluator.test_15_own_window_rule_enforced) ... ok
+test_g1_ram_workload_for_14c_is_12c_gate (__main__.TestFrozenWave1GGapFor14c.test_g1_ram_workload_for_14c_is_12c_gate) ... ok
+test_g2_vram_preflight_refuses_cells_14 (__main__.TestFrozenWave1GGapFor14c.test_g2_vram_preflight_refuses_cells_14) ... ok
+test_g3_receipt_validation_refuses_14c_arm (__main__.TestFrozenWave1GGapFor14c.test_g3_receipt_validation_refuses_14c_arm) ... ok
+test_g4_run_tau2_16_has_no_input_fingerprint (__main__.TestFrozenWave1GGapFor14c.test_g4_run_tau2_16_has_no_input_fingerprint) ... ok
+test_16_locked_producer_accepts_14c_until_ti_init (__main__.TestProducerPreTaichiPath14c.test_16_locked_producer_accepts_14c_until_ti_init)
+Stub taichi: run the locked producer for a real 14c arm up to ti.init (floor pin, clock, VRAM estimate). ... ok
+test_04_ram_workload_and_thresholds (__main__.TestRamAndVramPreflight.test_04_ram_workload_and_thresholds) ... ok
+test_05_vram_preflight_14c (__main__.TestRamAndVramPreflight.test_05_vram_preflight_14c) ... ok
+test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells (__main__.TestRegistryAndProducerCLI.test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells) ... ok
+test_02_relative_out_dir_required_and_reuse_arm_refused (__main__.TestRegistryAndProducerCLI.test_02_relative_out_dir_required_and_reuse_arm_refused) ... ok
+test_03_self_check_pins_and_plan (__main__.TestRegistryAndProducerCLI.test_03_self_check_pins_and_plan) ... ok
+test_09_real_stage1_files_match_pins (__main__.TestReusePins.test_09_real_stage1_files_match_pins) ... ok
+test_10_reuse_pin_tamper_refused (__main__.TestReusePins.test_10_reuse_pin_tamper_refused) ... ok
+test_11_reuse_binding_recompute (__main__.TestReusePins.test_11_reuse_binding_recompute) ... ok
+test_06_fingerprinted_tau2_16_same_numbers_as_frozen (__main__.TestTau2WrapperCpuSmall.test_06_fingerprinted_tau2_16_same_numbers_as_frozen) ... ok
+test_07_refusals_before_loading (__main__.TestTau2WrapperCpuSmall.test_07_refusals_before_loading) ... ok
+test_08_window_record_rounding (__main__.TestTau2WrapperCpuSmall.test_08_window_record_rounding) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 42.631s
+
+OK

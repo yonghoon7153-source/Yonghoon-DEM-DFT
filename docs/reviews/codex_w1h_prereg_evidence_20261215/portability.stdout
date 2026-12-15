@@ -1,0 +1,7 @@
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{"errors": ["test_06_fingerprinted_tau2_16_same_numbers_as_frozen"], "failures": ["test_01_arms_parse_by_locked_producer_and_differ_from_12c_only_in_cells", "test_02_relative_out_dir_required_and_reuse_arm_refused", "test_17_cli_smoke_and_fail_closed_eval"], "numpy": "2.3.5", "platform": "win32", "posix_root_is_absolute": false, "python": "3.12.14", "resource_available": false, "tests": 4}

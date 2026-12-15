@@ -1,0 +1,68 @@
+{
+  "rc": 2,
+  "status": "REFUSED_WINDOW_MISMATCH",
+  "seed": "nan12",
+  "reason": "nonfinite_or_invalid_physical_window:[[0.05, 0.55], [0.05, None]]",
+  "windows_box": [
+    [
+      0.05,
+      0.55
+    ],
+    [
+      0.05,
+      null
+    ]
+  ],
+  "common_window_box": null,
+  "ram_preflight": {
+    "ok": true,
+    "rc": 0,
+    "status": "OK",
+    "workload": "12c_compacted",
+    "required_gib": 32,
+    "required_bytes": 34359738368,
+    "eff_avail_bytes": 68719476736,
+    "eff_avail_gib": 64.0,
+    "limiting_term": "host_mem_avail_bytes",
+    "terms": {
+      "host_mem_avail_bytes": 68719476736
+    },
+    "reasons": []
+  }
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
+{
+  "verdict": {
+    "u4_real_load_verified": true
+  },
+  "n_trace_points": 0
+}
