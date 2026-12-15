@@ -23,7 +23,7 @@ r2 관문 C 는 두 갈래로 실패했다.  격자 사다리가 dt 를 dt_CFL(3
 - **D5–D7 (s101 · ν = 1/2)**: s101 도 같은 모양인가 (계획 §6 — s101 은 C 판정 밖 · 모양만 본다).
 - **D0 (18c · s202 · dt36 = ν 1/2)**: r2 의 `S3B0R2_C18_MU50_DT36_S202` 를 그대로 다시 돈다 — P_bar_W `0.5394280182738233` · P_dwell `0.4946359482578486` 와 **비트 같을 때만** 진단 칸을 r2 칸과 섞는다 (계획 §10 단계 1 · §11-1).
 
-돌리는 법: r2 모듈의 팔 실행 함수 (`run_stage3b_r2_cluster_arm`) 를 **그대로** 부르고 `custom_phases` = r2 자기 단계표 (`build_stage3b_r2_phases(dt)`) 의 앞 두 단계 (PINCH + DWELL) · `y_b_end_snap_override` = 0.4400 (r2 와 같은 날 고정) 만 넘긴다.  RELEASE · HOLD_FREE 는 돌지 않는다 (걸음 수 = 전체의 58.5 %).  PINCH · DWELL 안의 계산은 그 뒤 단계에 기대지 않으므로 (잠긴 코어 코드 읽기 [코드]) 같은 실행 환경이면 D0 가 r2 값과 비트 같아야 한다 — 그것을 D0 가 확인한다.
+돌리는 법: r2 모듈의 팔 실행 함수 (`run_stage3b_r2_cluster_arm`) 를 **그대로** 부르고 `custom_phases` = r2 자기 단계표 (`build_stage3b_r2_phases(dt)`) 의 앞 두 단계 (PINCH + DWELL) · `y_b_end_snap_override` = 0.4400 (r2 와 같은 날 고정) 만 넘긴다.  RELEASE · HOLD_FREE 는 돌지 않는다 (걸음 수 = 전체의 58.5 %).  PINCH · DWELL 안의 계산은 그 뒤 단계에 기대지 않으므로 (잠긴 코어 코드 읽기 [코드]) 같은 실행 환경이면 D0 가 r2 값과 비트 같아야 한다 — 그것을 D0 가 확인한다 (이 전제는 시험 `test_31` 이 한 환경 안에서 본다: PINCH + DWELL 만 + 관측기 ↔ RELEASE 까지 가는 r2 호출 = PINCH · DWELL 값 비트 같음 · 12c 연기 시험).
 
 ## 2. 진단 전에 고정한 규칙 (결과 0 건 · 바꾸려면 결과를 보기 전에 1저자)
 
@@ -60,7 +60,7 @@ r2 관문 C 는 두 갈래로 실패했다.  격자 사다리가 dt 를 dt_CFL(3
 2. (클러스터) 코드 풀기: `mkdir -p ~/coating_c0_diag_20261215/code && tar -xzf ~/c0_diag_code.tgz -C ~/coating_c0_diag_20261215/code`
 3. 설치 + 점검 (발사 안 함): `C0D_PY=<venv_python> bash ~/c0_diag_block.txt` → `CHECK_OK` 를 본다.  이때 python/numpy 판이 r2 (3.10.20 / 1.26.4) 와 다르면 줄에 그 사실이 찍힌다 — 그래도 돌 수 있지만 D0 재생이 어긋날 수 있다.
 4. dry-bench: `C0D_PY=<venv_python> bash ~/coating_c0_diag_20261215/c0_diag_run.sh dry-bench` → `DRY_BENCH_DONE decision=OK_D4_IN` (8 팔) 또는 `OK_D4_OUT` (7 팔).  r2 와 같이 지금 셸에서 한 코어로 몇 분 돈다 (probe 2 개 × 200 걸음 · 잡 제출 없음).  결정 줄 (`.c0d_dry_bench_status`) 은 결과 파일 (`c0d_dry_bench.json`) 에서 규칙을 다시 계산해 같을 때만 쓰이고, `start` 가 그 둘이 같은지 다시 본다.
-5. **1저자 발사 승인 뒤**: `C0D_PY=<venv_python> bash ~/coating_c0_diag_20261215/c0_diag_run.sh start --confirm-first-author-go --confirm-dft-notified` (두 인자가 다 있어야 · 같은 폴더 두 번째 제출 거부).
+5. **1저자 발사 승인 뒤**: `C0D_PY=<venv_python> bash ~/coating_c0_diag_20261215/c0_diag_run.sh start --confirm-first-author-go --confirm-dft-notified` (두 인자가 다 있어야 · 같은 폴더 두 번째 제출 거부).  둘째 인자는 계획 Q3 대로 r2 등록 §5 꼴을 그대로 둔 것이다 — 이 파티션에 그 알림이 지금도 필요한지는 1저자가 정한다 (인자는 확인 표지일 뿐).
 6. 지켜보기: `watch -n 30 'squeue -u "$USER"; bash ~/coating_c0_diag_20261215/c0_diag_run.sh status'`
 7. 회수: `C0D_PY=<venv_python> bash ~/coating_c0_diag_20261215/c0_diag_run.sh bundle` (완전 검증) · 실패 시 `bundle-partial`.  묶음 = 요약 · 팔 영수증 · dry-bench 결과 · `env_host.json` · `SHA256SUMS.txt`.
 8. (리포) 묶음을 1저자가 올리면 원자료 폴더에 풀고 `python3 scripts/coating_mpm_stage3b0_c0_diag.py --evaluate-only --out <폴더> --arm-set <with_d4 또는 without_d4>` → **진단 표 (개발 자료 · 판정 없음)**.
