@@ -1,0 +1,274 @@
+{
+  "reader_sha256": "d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13",
+  "synthetic_qe": true,
+  "windows_fixture_text_lf": false,
+  "runs": {
+    "01_normal": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_bfail_ok": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_steps": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_bfail_steps": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_dual_space": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_dual_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_move_mixing_beta": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_move_prefix": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_move_outdir": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_child_beta_comment": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_child_beta_repeat": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_stop_case": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_stop_dup": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_stop_mask": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "01_stop_bad": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_normal": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_bfail_ok": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_steps": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_bfail_steps": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_dual_space": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_dual_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_move_mixing_beta": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_move_prefix": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_move_outdir": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_child_beta_comment": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_child_beta_repeat": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "energy_count": 2,
+      "carried": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_stop_case": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_stop_dup": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_stop_mask": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    },
+    "02_stop_bad": {
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": false,
+      "energy_count": 2
+    }
+  },
+  "sealed_010_sha256": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a"
+}

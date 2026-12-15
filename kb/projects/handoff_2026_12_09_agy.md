@@ -394,6 +394,10 @@ evidenceScope: multi-source-primary
   - **`GH` → `GJ` (DEM 03 θ V1 단독 · `f160581c4` · `relax_uma_d3.py` 단일 파일만 수정)**: `gb_theta_uma.py` (`b7230a7b…`) · `run_gb_theta_uma_ibb.sbatch` (`73ab9b9d…`) 바이트 동일·무변경 — 유일 차단 `P0-1` + `P2` 해결 (`183/183` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · 209건 오봉인 0건) → `kb/reviews/codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md`.
   - **`GG` → `GI` (DEM 03 2단계 · `105308532`)**: `gb_rigid_separation.py` · `run_gb_relax_ibb.sbatch` (`a2c302fdae8c…`) · `watch_qe_chain_ibb.sh` · `gb_relax_mutations.py` · `test_run_gb_relax_ibb.sh` · 블록시험 모의 `pw.x` 2종 + §19 핀 3곳 동기화 — P1 2 + P2 1 전건 해결 (`574/574` · `38/38` · `312/312` · `229/229` · `36/36` · 블록 `17(6)`/`33(15)`/`50(30)` · 변이 `176/176` RED · 1단계 3/3 · R0 4/4+6/6 · `GH`+`GG` 통합 `fm_joint` 100% PASS · `gg_*` 5종 전건 교정) → `kb/reviews/codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md`.
 
+- **12-15 13:35 KST (`GI` DEM 03 2단계 전 경로 최종 GO 마감 · `GJ` Codex 11차 회신 수령 · ZIP 2종 무결성 및 8/8 반례 JSON 일치 검증 · 원문·압축증거·처분표 보존)**:
+  - **`GI` (DEM 03 2단계 · `codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md` · ZIP 241/241 `a6690561c93d…` · 4/4 JSON 일치)**: **✅ 전 경로 최종 GO 마감 (010 GO · 111→110 조건부 GO(FU P1-4 운영만) · 실패 부모 승계 GO · P0/P1/P3 0건 · 추가 재승인 불필요!)**.
+  - **`GJ` (DEM 03 θ V1 단독 · `codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` · ZIP 137/137 `58a15e578c9e…` · 4/4 JSON 일치)**: 기존 209건 오봉인 0건 & Q2 무변경 3파일·183/355/142/158·변이 57/57 전부 통과 / V1 단독 NO-GO (`relax_uma_d3.py` 1파일 `_extra_state` P0-1 1묶음 + 비차단 P2 2건 · `gj_guard.py` 209+39 검증 완료 → 즉시 수정 후 마지막 12차 `GK` 발송 예정).
+
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 
 1. `git fetch origin agy/evac-2026-12-09 claude/evac-2026-12-09` → `git log --oneline origin/claude/evac-2026-12-09..origin/agy/evac-2026-12-09` (agy 커밋) 를 이 문서 §6 과 맞춘다 · 사람 (사용자 웹앱 메모 `notes:`) 커밋이 섞였는지 본다.

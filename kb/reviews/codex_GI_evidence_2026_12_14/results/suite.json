@@ -1,0 +1,186 @@
+{
+  "fi_r0": {
+    "rc": 0
+  },
+  "fm_joint": {
+    "rc": 0
+  },
+  "fo_carry": {
+    "rc": 0
+  },
+  "fo_legacy": {
+    "rc": 0
+  },
+  "fo_more": {
+    "rc": 0
+  },
+  "fr_pins": {
+    "rc": 0
+  },
+  "fr_r0": {
+    "rc": 0
+  },
+  "fr_read": {
+    "rc": 0
+  },
+  "fr_runner": {
+    "rc": 0
+  },
+  "fu_carry": {
+    "rc": 0
+  },
+  "fu_direct": {
+    "rc": 0
+  },
+  "fu_replay_carry": {
+    "rc": 0
+  },
+  "fu_runner": {
+    "rc": 0
+  },
+  "fu_scf": {
+    "rc": 0
+  },
+  "fx_carry": {
+    "rc": 0
+  },
+  "fx_carry_geom": {
+    "rc": 0
+  },
+  "fx_cli": {
+    "rc": 0
+  },
+  "fx_prefix": {
+    "rc": 0
+  },
+  "fx_scf": {
+    "rc": 0
+  },
+  "fx_shell": {
+    "rc": 0
+  },
+  "ga_cli": {
+    "rc": 0
+  },
+  "ga_old": {
+    "rc": 0
+  },
+  "ga_retry": {
+    "rc": 0
+  },
+  "ga_scf": {
+    "rc": 0
+  },
+  "ga_shell": {
+    "rc": 0
+  },
+  "gb_relax_mutations": {
+    "rc": 0,
+    "totals": [
+      "3/3",
+      "2/3",
+      "38/38"
+    ]
+  },
+  "gb_rigid_separation": {
+    "rc": 0,
+    "totals": [
+      "56/56",
+      "263/263",
+      "255/255"
+    ]
+  },
+  "gd_cli": {
+    "rc": 0
+  },
+  "gd_edge": {
+    "rc": 0
+  },
+  "gd_force": {
+    "rc": 0
+  },
+  "gd_parent": {
+    "rc": 0
+  },
+  "gd_shell": {
+    "rc": 0
+  },
+  "gg_cycles": {
+    "rc": 0
+  },
+  "gg_cycles010": {
+    "rc": 0
+  },
+  "gg_norm": {
+    "rc": 0
+  },
+  "gg_parent": {
+    "rc": 0
+  },
+  "gg_shell": {
+    "rc": 0
+  },
+  "stage1_d3": {
+    "rc": 0
+  },
+  "stage1_pbe": {
+    "rc": 0
+  },
+  "submit_repin": {
+    "rc": 0
+  },
+  "test_r0probe_block": {
+    "rc": 0,
+    "totals": [
+      "17/17"
+    ]
+  },
+  "test_r0probe_block_mut": {
+    "rc": 0,
+    "totals": [
+      "6/6"
+    ]
+  },
+  "test_run_gb_relax_ibb": {
+    "rc": 0,
+    "totals": [
+      "312/312"
+    ]
+  },
+  "test_run_gb_sep_ibb": {
+    "rc": 0,
+    "totals": [
+      "36/36"
+    ]
+  },
+  "test_stage2_gbrlx010_block": {
+    "rc": 0,
+    "totals": [
+      "33/33"
+    ]
+  },
+  "test_stage2_gbrlx010_block_mut": {
+    "rc": 0,
+    "totals": [
+      "15/15"
+    ]
+  },
+  "test_stage2_gbrlx111_110_block": {
+    "rc": 0,
+    "totals": [
+      "50/50"
+    ]
+  },
+  "test_stage2_gbrlx111_110_block_mut": {
+    "rc": 0,
+    "totals": [
+      "30/30"
+    ]
+  },
+  "watch": {
+    "rc": 0,
+    "totals": [
+      "229/229"
+    ]
+  }
+}

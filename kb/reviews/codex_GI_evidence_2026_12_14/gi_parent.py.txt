@@ -1,0 +1,83 @@
+"""python -B gi_parent.py SOURCE OUT_JSON. Pure synthetic parent propagation + parser boundaries.
+Only the pinned source and prior synthetic GA/FR harness are used.
+"""
+from pathlib import Path
+body=Path(__file__).with_name("ga_retry.py").read_text("utf8").split("    trial('control_low')")[0]
+needle="        put(d1/(tag+'.out'),text)"
+assert body.count(needle)==1
+body=body.replace(needle,r"""
+        import re
+        old='     bfgs converged in'
+        assert text.count(old)==1
+        line=next(x for x in text.splitlines() if old in x)
+        def step_line(line,n):
+            l,nn=re.subn(r'and\s+1 bfgs steps','and '+str(n)+' bfgs steps',line)
+            assert nn==1
+            return l
+        if mode.startswith('bfail_'):
+            text=text.split(old)[0]+'     bfgs failed after   2 scf cycles and   1 bfgs steps\n     End of BFGS Geometry Optimization\n'
+            line=next(x for x in text.splitlines() if 'bfgs failed' in x)
+        if mode.endswith('_at_limit'):
+            text=text.replace(line,step_line(line,2))
+        if mode.endswith('_over'):
+            text=text.replace(line,step_line(line,3))
+        if mode.endswith('_negative'):
+            text=text.replace(line,step_line(line,-1))
+        if mode.endswith('_dual'):
+            other='converged in' if mode.startswith('bfail_') else 'failed after'
+            text=text.replace(line,'     BfGs\t  '+other+' 2 scf cycles and 1 bfgs steps\n'+line)
+        if mode.endswith('_case'):
+            text=text.replace(line,line.replace('bfgs ','BFGS\t ',1))
+        if tag==gb and mode in ('bconv_at_limit','bfail_at_limit'):
+            for limit in (1,2,200):
+                sib=root/('boundary_'+mode+str(limit)+'.in')
+                raw=(d1/(tag+'.in')).read_text()
+                test=raw.replace('nstep       = 200','nstep       = '+str(limit)+' ! nstep = 300')
+                assert test!=raw
+                put(sib,test)
+                put(sib.with_suffix('.out'),text)
+                x=g.parse_relax_out(str(sib.with_suffix('.out')),len(el))
+                assert x['input_nstep']==limit
+                assert x['scf_counter_seq_ok']==(limit>=2)
+                report.setdefault('parser_only',{})[mode+'_'+str(limit)]={'nstep':limit,'summary_ok':x['scf_counter_seq_ok']}
+""" + '\n'+needle)
+needle='        for t,initial,last in [(gb,eg,fg),(op,eo,fo)]:'
+assert body.count(needle)==1
+body=body.replace(needle,r"""
+        if mode in ('swap','move_inblock','joint_comment','cross','duplicate','beta_alias','assignment','repeat_outdir'):
+            child=rr1/(newtag+'.in')
+            cs=child.read_text('utf8')
+            pref="    prefix      = '"+newtag+"'"
+            outd="    outdir      = './tmp_"+newtag+"'"
+            beta='    mixing_beta  = 0.1'
+            assert cs.count(beta)==1 and cs.count(pref+'\n'+outd)==1
+            if mode=='swap':v=cs.replace(pref+'\n'+outd,outd+'\n'+pref)
+            if mode=='move_inblock':
+                v=cs.replace(beta+'\n','').replace('&ELECTRONS\n','&ELECTRONS\n'+beta+'\n')
+            if mode=='joint_comment':
+                v=cs.replace(beta,'    mixing_beta  = 1.0D-1, ! copied').replace(pref,pref+', ! prefix').replace(outd,outd+' ! reason')
+            if mode=='cross':
+                v=cs.replace(beta+'\n','').replace('&SYSTEM\n','&SYSTEM\n'+beta+'\n')
+            if mode=='duplicate':v=cs.replace(beta,beta+'\n    MIXING_BETA = 0.1')
+            if mode=='assignment':v=cs.replace(beta,beta+', mixing_mode = "plain" ! changed')
+            if mode=='repeat_outdir':v=cs.replace(outd,outd+'\n'+outd)
+            if mode=='beta_alias':v=cs.replace(beta,'    mixing_beta  = 1.0d-1')
+            assert v!=cs
+            put(child,v)
+            reseal(rr1)
+""" + '\n'+needle)
+body+=r"""
+    for tag in (gb,op):
+        for mode in ('normal','bfail_ok','bconv_at_limit','bfail_at_limit','bconv_negative','bfail_negative','bconv_over','bfail_over','bconv_dual','bfail_dual','bconv_case','bfail_case','swap','move_inblock','joint_comment','cross','duplicate','beta_alias','assignment','repeat_outdir'):
+            trial(tag[:2]+'_'+mode,mode,tag=tag)
+    keep=('issued','yes_rows','counter_ok','cycles_ok','parsed_count','energy_count','stress_prep','first_scf_from_pass','carried')
+    report['runs']={k:{a:v for a,v in r.items() if a in keep} for k,r in cases.items() if k!='approved_010_legacy'}
+    out.write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
+    for t in ('01_','02_'):
+        assert cases[t+'normal']['yes_rows']==1 and cases[t+'bfail_ok']['yes_rows']==1
+        assert cases[t+'swap']['yes_rows']==0 and cases[t+'move_inblock']['yes_rows']==0
+        assert not cases[t+'bfail_dual']['issued'] and not cases[t+'bconv_dual']['issued']
+    print({k:(r['issued'],r.get('yes_rows')) for k,r in report['runs'].items()})
+"""
+body+="'''\nexec(compile(setup+probes,'gi_parent_offline','exec'))\n"
+exec(compile(body,'gi_parent_bootstrap','exec'))

@@ -1,0 +1,35 @@
+"""Offline synthetic V1: compare scalar and rank-one ndarray pair with identical element bytes."""
+from pathlib import Path
+import os,shutil,sys
+assert not any(shutil.which(k) for k in ('sbatch','squeue','sacct','pw.x'))
+p=Path(__file__).with_name("fy_live.py")
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0],"fy_setup","exec"),ns)
+ch=ns['update']
+ch("    seen = []","""    seen = []
+    ranks = []
+    mode=name.split('_')[-1]
+    flat=name.startswith('flat_')""")
+ch("            if name.startswith('dual'):", """            if mode.startswith('scalar'):
+                first[other]=first[other].reshape(())
+            if flat:return first
+            if name.startswith('dual'):""")
+ch("            sd = torch.load(path)['state_dict']","""            ck=torch.load(path)
+            sd = ck if flat else ck['state_dict']
+            left=sd[other]
+            after=left.reshape(()) if mode.endswith('scalar') else left.reshape(1)
+            assert left.tobytes()==after.tobytes()
+            ranks.extend([left.ndim,after.ndim])
+            sd={primary:sd[primary],other:after}""")
+ch("float(model.b[0])","float(model.b.item())")
+ch("        rows[name] = row","        row['ranks']=ranks\n        rows[name] = row")
+code=ns['src']+'''
+    for place in ("flat","envelope"):
+        for pair in ("scalar2scalar","vector2vector","scalar2vector","vector2scalar"):
+            probe(place+'_'+pair,'params','none',root,csv,dft)
+for key,r in rows.items():
+    assert r['reads']==[sha(payload)] and len(r['ranks'])==2
+    print(key,r['rc'],r['calls'],r['sealed'],r.get('passed'),r['mismatch_seen'])
+dest.write_text(json.dumps(rows,sort_keys=True,indent=2)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'gj_arrays','exec'),{'__file__':str(p)})

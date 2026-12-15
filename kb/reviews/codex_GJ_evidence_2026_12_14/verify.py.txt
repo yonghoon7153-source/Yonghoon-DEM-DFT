@@ -1,0 +1,226 @@
+"""Offline checks of identity and observed semantics, including negative findings."""
+import hashlib,json,re,sys
+from pathlib import Path
+if not __debug__:raise SystemExit('Run without -O')
+root=Path(__file__).resolve().parent
+get=lambda rel: (root/rel).read_bytes()
+load=lambda rel:json.loads(get(rel))
+sha=lambda blob:hashlib.sha256(blob).hexdigest()
+sums=get('SHA256SUMS').decode().splitlines()
+indexed={}
+for line in sums:
+    h,k=line.split('  ',1)
+    assert k not in indexed and not Path(k).is_absolute() and '..' not in Path(k).parts
+    assert sha(get(k))==h,k
+    indexed[k]=h
+pins=load('pins.json')
+def raw(k):return get('offline/'+k+'.txt')
+assert sorted(k[8:-4] for k in indexed if k.startswith('offline/'))==sorted(pins['bundled'])
+for k in pins['bundled']:
+    b=raw(k)
+    assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==pins['git_blob'][k],k
+    if 'codex_GJ_prompt' in k:assert sha(b)==pins['prompt_sha256']
+for k,v in pins['sha256'].items():assert sha(raw(k))==v,k
+for m in ('db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/','db/raw/dem_req03_gb_sep_010_398866/'):
+    records=raw(m+'SHA256SUMS').decode().splitlines()
+    assert len(records)==17
+    for line in records:
+        h,n=line.split()
+        assert sha(raw(m+n))==h,n
+assert pins['ref']=='10530853210c46f0c2d1391a73a85dfb82d7a528'
+assert pins['head']=='8eefa098df09dbc5b0310f93fa6199c7ed5b3dc3'
+assert pins['prompt_sha256']=='c2c1ee8bea5cc5ba051e3bdfcf1691cbc47fe0ddd65ef6b390db022de7197054'
+prev='kb/reviews/codex_FV_evidence_2026_12_13/SHA256SUMS'
+archive={k:h for h,k in (s.split(None,1) for s in raw(prev).decode().splitlines())}
+for row in raw('kb/reviews/codex_FY_evidence_2026_12_14/SHA256SUMS').decode().splitlines():
+    h,n=row.split()
+    archive[n]=h
+for row in raw('kb/reviews/codex_GB_evidence_2026_12_14/SHA256SUMS').decode().splitlines():
+    h,n=row.split()
+    archive[n]=h
+for row in raw('kb/reviews/codex_GE_evidence_2026_12_14/SHA256SUMS').decode().splitlines():
+    h,n=row.split()
+    archive[n]=h
+for row in raw('kb/reviews/codex_GH_evidence_2026_12_14/SHA256SUMS').decode().splitlines():
+    h,n=row.split()
+    if n in ['gh_read.py.txt','gh_target.py.txt','gh_attr.py.txt','gh_meta.py.txt']:
+        archive[n]=h
+        assert sha(raw('kb/reviews/codex_GH_evidence_2026_12_14/'+n))==h
+for k,d in pins['runner_comparison'].items():
+    assert len(set(d.values()))==1 and d['GB']==sha(raw(k))
+for k,d in pins['probe_sha256'].items():
+    assert sha(get(k))==d
+    if k not in ('fv_fm.py','fv_fp.py'):assert archive[k+'.txt']==d
+print('Inventory and input hashes verified:',len(indexed),'files,',len(pins['bundled']),'original Git blobs, both sets of 17 inputs.')
+def report(n,folder='results'):return load(folder+'/'+n+'.json')
+suite=report('suite')
+assert len(suite)==31 and {n:v['type'] for n,v in suite.items() if v['rc']}=={'fv_live':'AssertionError','fy_eval':'KeyError'}
+for k,cnt in [('runner','158/158'),('gb_csl_bicrystal','142/142'),('gb_theta_uma','355/355'),('relax_uma_d3','183/183')]:
+    assert suite[k]['counts'][-1]==cnt
+for k,cnt in [('fv_mutate',41),('fy_mutate',8),('gb_mutate',8)]:
+    m=report(k)
+    assert m['gb_theta_uma']==dict(AST=190,picked=cnt) and len(m['results'])==cnt
+    assert all(x['rc'] and x['check_failure'] and not x['traceback'] for x in m['results'])
+f=report('fv_live')
+assert len(f)==6
+for k in ('buffer_control','all_parameters_control'):
+    v=f[k]
+    assert (v['rc'],v['calls'],v['sealed'],v['mismatch_seen'],v['passed'],v['weight_param_count'])==(0,15,True,False,False,2)
+for k in ('distinct_stale_parameter','stale_buffer','aliased_parameter','lazy_parameter_change'):
+    assert (f[k]['rc'],f[k]['sealed'],f[k]['calls'])==(2,False,15 if k=='lazy_parameter_change' else 0)
+c=report('fv_consumer')['cases']
+assert len(c)==31 and c['baseline']['passed'] and sum(r['rc']==2 and not r['gate'] for r in c.values())==30
+p=report('fv_paths')['cases']
+assert len(p)==43 and not any(v.get('changed_or_lost') for v in p.values())
+assert sum(k.startswith(('guard_direct_','guard_symlink_','guard_hardlink_')) and v['rc']==2 for k,v in p.items())==21
+assert sum(k.startswith(('tmp_symlink_','tmp_hardlink_')) and v['rc']==0 for k,v in p.items())==14
+assert p['tmp_exact_sealed']==dict(rc=0,seal_copy_exists=True,gate_pass=True)
+assert not p['guard_parse_error_stale']['old_pass_intact'] and not p['guard_parse_error_stale']['gate_exists']
+assert all(p[k]['rc']==2 for k in ('valid_abbreviations','abbr_seal_parse_error','abbr_json_parse_error','duplicate_sealed','guard_parse_error_collision','symlink_input_real_sidecar_as_output'))
+j=report('fv_judge')['cases']
+assert len(j)==12
+for k,v in j.items():
+    assert v['rc']==2
+    if k.startswith('output_alias_'):assert v['input_intact'] and not v['seal_became_gate']
+    else:assert not v['pass_present'] and not v['old_gate_intact']
+fp=report('fv_fp')
+assert len(fp)==10 and {k for k,v in fp.items() if v['rc']==0}=={'tracked','known_load'}
+assert all(fp[k]['matching_predictor'] and not fp[k]['judge_rc'] for k in ('tracked','known_load'))
+fm=report('fv_fm')
+assert len(fm)==14 and fm['altered_single_inputs_rejected']==17 and fm['agree']['bad_rows_rejected']==15 and not fm['agree']['judge_rc']
+assert {k for k,v in fm.items() if isinstance(v,dict) and v['seal']}=={'agree','load_unit_only','torch_only'}
+print('FV controls, shell regression, AST and 41+8+8 mutants verified.')
+
+assert len(report('fv_shell')['cases'])==35
+a=report('fy_live')
+assert len(a)==11
+for k,r in a.items():
+    if k in ('buffer_control','dual_control','dual_bare_control'):
+        assert (r['rc'],r['calls'],r['sealed'],r['passed'],r['weight_param_count'])==(0,15,True,False,2)
+        assert r['weight_transform'].startswith('state_dict->')
+    else:
+        assert (r['rc'],r['calls'],r['sealed'])==(2,0,False)
+assert a['dual_control']['extra_live_buffer_keys']==['runtime_buf']
+assert not a['dual_bare_control']['extra_live_buffer_keys']
+b=report('fy_eval')
+assert (b['full_pair_control']['sealed'],b['full_pair_control']['calls'])==(True,15)
+assert b['full_pair_stale']['rc']==2 and b['full_pair_stale']['calls']==0
+for k in ('intermittent_no_backup','intermittent_control','intermittent_saved_callable'):
+    v=b[k]
+    assert (v['rc'],v['calls'],v['sealed'])==(2,15,False) and 'passed' not in v
+j=report('fy_judge')
+assert j['expected_rejections']==20
+v=j['cases']
+assert sum(x.get('rc')==2 and not x.get('gate') for x in v.values())>=20
+for k in ('collision_equal','collision_nested','collision_different'):
+    assert not v[k]['sealed'] and v[k]['producer_rc']==2
+assert v['same_raw_key_count_control']['passed']
+r=v['concurrent_refresh']
+assert not r['bytes_read_different'] and not r['refresh_fired'] and r['rc']==2 and r['passed'] is None
+p=report('fy_paths')['cases']
+assert len(p)==20 and p['direct_conflicting_side']['rc']==2 and p['alias_conflicting_real_side']['rc']==2
+for k in ('relative_dir_symlink_hop_mid_side','relative_dir_symlink_hop_bad_mid_side','duplicate_sealed_distinct_output','duplicate_digest_distinct_output'):
+    assert p[k]['rc']==2 and p[k]['target_intact']
+    if k.startswith('duplicate'): assert not p[k]['old_gate_intact']
+for prefix in ['progress.txt.tmp_','.progress.json.tmp_']:
+    for kind in ['none','hardlink','symlink']:
+        v=p[prefix+kind]
+        assert v['sealed'] and v['source_unchanged'] and v['judge_original_source_rc']==0
+print('Original FY probes and FV runner regression verified.')
+c=report('gb_extra')
+assert len(c)==14
+for name,r in c.items():
+    if name in ('alias_none','unit_none','legacy_none','dual_none','rich_none'):
+        assert (r['rc'],r['calls'],r['sealed'],r['passed'],r['weight_param_count'])==(0,15,True,False,2),name
+        assert r['weight_transform'].startswith('state_dict->') and r['pre_eval_weights_verified'] and r['pre_seal_weights_verified']
+        assert not r['mismatch_seen']
+    else:
+        assert (r['rc'],r['calls'],r['sealed'])==(2,0,False),name
+assert c['rich_none']['extra_live_buffer_keys']==['runtime_buf']
+print('GB original checks matched in all 14 cases.')
+def verify_pair(a,b):
+    for r in (a,b):
+        assert r['sealed'] and r['calls']==15 and r['rc']==0 and r['reads']==[r['file_sha']]
+        assert r['pre_eval_weights_verified'] and r['pre_seal_weights_verified']
+        assert r['active_model_weights_sha256']==r['checkpoint_weights_sha256'] and r['weights_match']
+    assert (a['passed'],a['judge_rc'],a['mismatch_seen'])==(False,1,False)
+    assert (b['passed'],b['judge_rc'],b['mismatch_seen'])==(True,0,True)
+    assert a['file_sha']==b['file_sha'] and a['active_model_weights_sha256']==b['active_model_weights_sha256']
+    assert a['evaluated_second_sha']==[a['expected_second_sha']] and b['evaluated_second_sha']!=a['evaluated_second_sha']
+def refused(r,calls=0):assert r['rc']==2 and not r['sealed'] and r['calls']==calls
+con=report('ge_containers')
+st=report('ge_state')
+ow=report('ge_owners')
+assert (len(con),len(st),len(ow))==(26,27,18)
+
+for data,good,late in [
+    (con,{'plain_model_none','ordered_none','copied_none','peek_none','peek_copied_none','peek_clone_none'},set()),
+    (ow,{'six_none'},{'alias_none','holder_none','owner_none','state_plain_late','state_proxy_late'}),
+    (st,{'basic_none','nested_tensor_none','root_tensor_none','wrapped_none'},{'basic_late','nested_tensor_late','root_tensor_late','wrapped_late'})]:
+    for k,val in data.items():
+        if k in good:assert val['rc']==0 and val['sealed'] and val['calls']==15 and val['passed'] is False and not val['mismatch_seen'],k
+        else:refused(val,15 if k in late else 0)
+for n,row in ow.items():
+    if '_proxy_' in n:assert row['fallback_reads']==0 and row['prop_errors']>0,n
+assert suite['v1_preflight']['rc']==0
+print('Archived GE 26 + 27 + 18 cases verified. Original negative cases closed.')
+attr=report('gh_attr')
+for k,row in attr.items():
+    if k=='dynamic_none':assert row['sealed'] and row['calls']==15 and not row['passed']
+    else:refused(row,15 if k.endswith('_late') else 0)
+    if not k.startswith('dynamic'):assert row['delegated']==0
+read,meta,target=[report(n) for n in ('gh_read','gh_meta','gh_target')]
+assert [len(z) for z in (read,meta,target,attr)]==[42,33,24,14]
+
+for bundle,allow,late in [
+ (read,set('clone_none copy_none dict_none items_none normal_none ordered_dict_none ordered_none spread_none union_none update_none'.split()),set()),
+ (meta,{'pure_none','root_array_none'},{'pure_late','root_array_late'}),
+ (target,{'direct_none','meta_none','root_none','scalar_none'},set('direct_late lateextra_late lateextra_none meta_late root_late scalar_late'.split()))]:
+    for k,v in bundle.items():
+        if k in allow:assert v['rc']==0 and v['calls']==15 and v['sealed'] and not v['mismatch_seen'] and v['passed'] is False,k
+        else:refused(v,15 if k in late else 0)
+old='gh_read gh_meta gh_target gh_attr ge_containers ge_owners ge_state gb_extra fy_live'.split()
+assert sum(len(report(n)) for n in old)==209
+assert all(not(v['mismatch_seen'] and v['sealed']) for n in old for v in report(n).values())
+print('209 archived cases matched, no false seals on these cases.')
+a,b=map(report,['gj_lock','gj_meta'])
+assert len(a)==24 and len(b)==15
+for x in (a,b):
+    verify_pair(x['renamed_none'],x['renamed_mismatch'])
+    for n in ('renamed_none','renamed_mismatch'):
+        assert x[n]['missing_checkpoint_key_count']==0
+for x,one,two in ((a,'collision','reverse'),(b,'innerfirst','outerfirst')):
+    refused(x[one+'_none'])
+    refused(x[two+'_mismatch'])
+    verify_pair(x[two+'_none'],x[one+'_mismatch'])
+    assert x[one+'_mismatch']['file_sha']==x[two+'_mismatch']['reads'][0]
+for n in ['bufferalias_mismatch','bufferalias_late']:
+    verify_pair(b['bufferalias_none'],b[n])
+    assert 'norm.running_mean' in b[n]['extra_live_buffer_keys']
+assert a['meta_only_none']['sealed'] and not a['meta_only_none']['mismatch_seen']
+refused(a['no_read_none'])
+v=report('gj_arrays')
+assert len(v)==8
+for prefix in ['flat','envelope']:
+    group=[v[prefix+'_'+n] for n in ('vector2vector','scalar2scalar','scalar2vector','vector2scalar')]
+    assert len({x['checkpoint_weights_sha256'] for x in group})==1
+    assert all(x['sealed'] and not x['passed'] and x['weights_match'] for x in group)
+    assert [x['ranks'] for x in group]==[[1,1],[0,0],[0,1],[1,0]]
+cf=report('gj_guard')['cases']
+assert sum(map(len,cf.values()))==248
+for n,rows in cf.items():
+    orig=report(n)
+    assert set(orig)==set(rows)
+    for k,v in rows.items():
+        assert not v['sealed'] or not v['mismatch_seen']
+        if n in old:assert all(orig[k].get(t)==q for t,q in v.items()),(n,k)
+        if orig[k]['sealed'] and orig[k]['mismatch_seen']:refused(v)
+print('GJ counterexamples confirmed. Guard comparison 209 previous + 39 additional cases verified.')
+if '--rerun' in sys.argv:
+    new=report('suite','rerun')
+    expected=set(suite)-{'fv_mutate','fy_mutate','gb_mutate','gb_theta_uma','gb_csl_bicrystal'}
+    assert expected<=set(new)
+    for name in new:
+        assert suite[name]==new[name],name
+        if (root/'results'/(name+'.json')).is_file():assert report(name)==report(name,'rerun'),name
+    print('Replay matched:',len(new),'groups.')

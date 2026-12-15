@@ -1,0 +1,261 @@
+{
+  "fixture": true,
+  "synthetic_only": true,
+  "cases": {
+    "normal": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": true,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 1
+    },
+    "stress_moved_only_output": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "stress_sites_ok": false,
+      "yes_rows": 0
+    },
+    "stress_moved_both_resealed": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "stress_sites_ok": false,
+      "yes_rows": 0
+    },
+    "stress_motion": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": false,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "stress_motion_indented": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": false,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "stress_conflicting_initial_tables": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "stress_sites_ok": false,
+      "yes_rows": 0
+    },
+    "high_stress": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": null,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "high_stress_only_kbar_zz_zeroed": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "yes_rows": 0
+    },
+    "inconsistent_stale_receipt": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "yes_rows": 0
+    },
+    "open_sawtooth_inside": {
+      "runner_status": true,
+      "output_geom_open": false,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": false,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "open_sawtooth_after_end": {
+      "runner_status": true,
+      "output_geom_open": false,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": false,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "open_duplicate_inside": {
+      "runner_status": true,
+      "output_geom_open": false,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": false,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "open_indented_duplicate_inside": {
+      "runner_status": true,
+      "output_geom_open": false,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": false,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "rigid_d08_plateau_violation": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": false,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "rigid_d10_duplicated_as_d08": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": false,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "rigid_d10_as_d08_matching_name": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": false,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "rigid_d10_as_d08_stale_receipt": {
+      "runner_status": false,
+      "output_geom_open": true,
+      "G2_plateau": false,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "yes_rows": 0
+    },
+    "scan": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": true,
+      "R5_dipole": true,
+      "dem_eligible": true,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "cscan_initial": [
+        true,
+        true
+      ],
+      "yes_rows": 1
+    },
+    "01_cscan_c0p990_moved_only_output": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "cscan_initial": [
+        false,
+        true
+      ],
+      "yes_rows": 0
+    },
+    "01_cscan_c0p990_moved_both_resealed": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "cscan_initial": [
+        false,
+        true
+      ],
+      "yes_rows": 0
+    },
+    "02_cscan_c1p010_moved_only_output": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "cscan_initial": [
+        true,
+        false
+      ],
+      "yes_rows": 0
+    },
+    "02_cscan_c1p010_moved_both_resealed": {
+      "runner_status": true,
+      "output_geom_open": true,
+      "G2_plateau": true,
+      "R4_pressure": false,
+      "R5_dipole": true,
+      "dem_eligible": false,
+      "single_scf_ok": true,
+      "stress_sites_ok": true,
+      "cscan_initial": [
+        true,
+        false
+      ],
+      "yes_rows": 0
+    }
+  }
+}

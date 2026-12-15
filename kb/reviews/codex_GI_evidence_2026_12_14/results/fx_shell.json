@@ -1,0 +1,284 @@
+{
+  "111": {
+    "normal": {
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "taints": 0,
+      "watcher": "green4",
+      "postcheck_rc": null,
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "lost_energy": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "마지막 SCF 미수렴"
+      ]
+    },
+    "wrong_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치",
+        "힘 블록 누락/불완전"
+      ]
+    },
+    "extra_energy": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ]
+    },
+    "no_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ]
+    },
+    "zero_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치",
+        "힘 블록 누락/불완전"
+      ]
+    },
+    "input_rc7": {
+      "rc": 3,
+      "done_rc": 3,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 1,
+      "watcher": "held",
+      "postcheck_rc": null,
+      "r1_ok": false,
+      "r1_why": [
+        "bfgs converged 없음",
+        "JOB DONE 없음"
+      ]
+    },
+    "interrupted": {
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": false,
+      "r1_why": [
+        "bfgs converged 없음",
+        "JOB DONE 없음"
+      ]
+    },
+    "resume_interrupted": {
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 2,
+      "receipts": 4,
+      "taints": 0,
+      "watcher": "green4",
+      "postcheck_rc": null,
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "done_rc7": {
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "resume_done_rc7": {
+      "rc": 4,
+      "done_rc": 7,
+      "calls": 0,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": true,
+      "r1_why": []
+    }
+  },
+  "110": {
+    "normal": {
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "taints": 0,
+      "watcher": "green4",
+      "postcheck_rc": null,
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "lost_energy": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "마지막 SCF 미수렴"
+      ]
+    },
+    "wrong_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치",
+        "힘 블록 누락/불완전"
+      ]
+    },
+    "extra_energy": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ]
+    },
+    "no_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치"
+      ]
+    },
+    "zero_count": {
+      "rc": 4,
+      "done_rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "4",
+      "r1_ok": false,
+      "r1_why": [
+        "이온 단계/BFGS SCF cycle 수 불일치",
+        "힘 블록 누락/불완전"
+      ]
+    },
+    "input_rc7": {
+      "rc": 3,
+      "done_rc": 3,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 1,
+      "watcher": "held",
+      "postcheck_rc": null,
+      "r1_ok": false,
+      "r1_why": [
+        "bfgs converged 없음",
+        "JOB DONE 없음"
+      ]
+    },
+    "interrupted": {
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": false,
+      "r1_why": [
+        "bfgs converged 없음",
+        "JOB DONE 없음"
+      ]
+    },
+    "resume_interrupted": {
+      "rc": 0,
+      "done_rc": 0,
+      "calls": 2,
+      "receipts": 4,
+      "taints": 0,
+      "watcher": "green4",
+      "postcheck_rc": null,
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "done_rc7": {
+      "rc": 7,
+      "done_rc": 7,
+      "calls": 3,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": true,
+      "r1_why": []
+    },
+    "resume_done_rc7": {
+      "rc": 4,
+      "done_rc": 7,
+      "calls": 0,
+      "receipts": 2,
+      "taints": 0,
+      "watcher": "held",
+      "postcheck_rc": "7",
+      "r1_ok": true,
+      "r1_why": []
+    }
+  }
+}

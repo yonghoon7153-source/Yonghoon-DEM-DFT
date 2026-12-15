@@ -1,0 +1,46 @@
+"""GI synthetic 010 CLI controls. python -B gi_010.py SOURCE OUT_JSON."""
+from pathlib import Path
+a=Path(__file__).with_name("ga_scf.py").read_text("utf8")
+pre=a.split('    check("high_with_whole_middle_block",')[0]
+post=a[a.index("ns = {}"):]
+extra=r'''
+    def forms(t):
+        nat=re.search(r"(?m)^ +number of atoms/cell.*\n",t).group()
+        block=re.findall(r"(?ms)^ +Forces acting on atoms.*?^ +Total force =[^\n]*\n",t)[-1]
+        last=re.findall(r"(?m)^ +Total force =.*\n",block)[0]
+        row=re.findall(r"(?m)^ +atom +\d+ +type .*?\n",block)[-1]
+        def sub(q): return t[:t.rindex(block)]+q+t[t.rindex(block)+len(block):]
+        out=dict(
+          control=t,dup_nat=t.replace(nat,nat+nat),fract_nat=t.replace(nat,nat.rstrip()+".5\n"),
+          trunc_nat=t.replace(nat,nat.split("=")[0]+"=\n"),
+          dup_block=sub(block+block),dup_atom=sub(block.replace(row,row+row)),
+          missing_atom=sub(block.replace(row,"")),single_atom_missing_number=sub(block.replace(row,re.sub(r"atom +\d+ ","atom   ",row))),
+          same_rows_duplicate_total=sub(block.replace(last,last+last)),
+          double_inline_total=sub(block.replace(last,last.rstrip()+last)),
+          conflicting_inline_total=sub(block.replace(last,last.rstrip()+"     Total force = 0.999999\n")),
+          repeated_later_total=sub(block.replace(last,last+"     Total force = 0.999999\n")),
+          wrong_total=sub(block.replace(last,"     Total force = 0.999999\n")),
+          nan_total=sub(block.replace(last,"     Total force = NaN\n")),
+          nan_atom=sub(block.replace(row,row.split("=")[0]+"=  0.0 0.0 nan\n")))
+        assert all(v!=t for k,v in out.items() if k!="control")
+        return out
+    file=sx/(stress+".out")
+    raw=file.read_text()
+    for nm,v in forms(raw).items():
+        tag="stress_"+nm
+        put(file,v)
+        stamp(sx,stress)
+        cli(tag,d,sx,lp)
+        r=g.parse_relax_out(str(file),len(els))
+        cases[tag].update(r1=g.r1_check(r,"scf", strict_scf=False)[0],strict_r1=g.r1_check(r,"scf", strict_scf=True)[0],n_scf=r["n_scf"],n_force_blocks=r["n_force_blocks"])
+        if os.name == "posix":
+            for key,cmd in checks.items():
+                cmd=cmd.replace('ok_out "$1" relax','ok_out "$1" scf')
+                rc=subprocess.run(["bash","--noprofile","--norc","-c",cmd,"mock",str(file)],env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                assert rc in (0,1)
+                cases[tag][key]=rc==0
+    put(file,raw)
+    stamp(sx,stress)
+    for nm,v in forms(good).items():check('open_'+nm,v)
+'''
+exec(compile(pre+extra+"'''\n"+post,'gi_010','exec'))

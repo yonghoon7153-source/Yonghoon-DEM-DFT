@@ -1,0 +1,43 @@
+"""V1 CPU mocks only. python -B gj_meta.py SOURCE OUT_JSON. Uses archived FY/FV scaffolding.
+Probe prefix alignment of pure nested module states, including a wrapper exposing
+its own extra state. The fake loader consumes model._extra_state, while the
+bare predictor has _extra_state. Both sides expose the same parameter tensor.
+"""
+from pathlib import Path
+import os,sys,shutil
+assert not any(shutil.which(x) for x in ['sbatch','squeue','sacct','pw.x'])
+p=Path(__file__).with_name('fy_live.py')
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0],'fy_setup','exec'),ns)
+change=ns['update']
+change("    seen = []","""    family=name.rsplit('_',1)[0]
+    other='_extra_state'
+    seen = []""")
+change("            if name.startswith('dual'):", """            first={'model.'+primary:a[:1],'model.'+other:a[1:].tolist()}
+            if family in ('innerfirst','outerfirst'):
+                wrapper={other:a[:1].tolist()}
+                first=({**first,**wrapper} if family=='innerfirst' else {**wrapper,**first})
+            if name.startswith('dual'):""")
+change("            sd = torch.load(path)['state_dict']","""            st = torch.load(path)['state_dict']
+            sd = {primary:st['model.'+primary],other:np.asarray(st['model.'+other],dtype='<f4')}
+            assert sha(sd[other].tobytes())==sha(payload[4:])""")
+change("            if kind == 'buffer' and not name.startswith('dual_bare'):", """            state[other]=self.b.tolist()
+            if family=='renamed':
+                state['norm._extra_state']=state.pop(other)
+            if family=='bufferalias':
+                state.pop(other)
+                state['norm.running_mean']=self.b
+            if kind == 'buffer' and not name.startswith('dual_bare'):""")
+code=ns['src']+'''
+    for fam in ('base','innerfirst','outerfirst','renamed','bufferalias'):
+        for mode in ('none','mismatch','late'):
+            probe(fam+'_'+mode,'buffer',mode,root,csv,dft)
+for k,r in rows.items():
+    assert r['reads']==[sha(payload)]
+    print(k,r['rc'],r['calls'],r['sealed'],r.get('passed'),r['mismatch_seen'],r.get('extra_live_buffer_keys'))
+assert rows['base_none']['sealed'] and rows['base_none']['passed'] is False
+assert rows['base_mismatch']['calls']==0 and rows['base_mismatch']['rc']==2
+assert not rows['base_late']['sealed'] and rows['base_late']['rc']==2
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'gj_meta','exec'),{'__file__':str(p)})

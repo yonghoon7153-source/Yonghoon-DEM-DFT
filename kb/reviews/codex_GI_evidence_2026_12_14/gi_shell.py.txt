@@ -1,0 +1,109 @@
+"""GI §19 runner + watcher, fresh and previously completed receipts. Mock only."""
+from pathlib import Path
+import hashlib,json,os,shutil,subprocess,sys,tempfile
+source,dest=(Path(x).resolve() for x in sys.argv[1:])
+path=str(Path(sys.executable).parent)+":/usr/bin:/bin"
+assert __debug__ and os.geteuid()!=0 and not dest.is_relative_to(source)
+assert not any(shutil.which(k,path=path) for k in ('sbatch','squeue','sacct','pw.x'))
+for k,v in {'tools/wad/run_gb_relax_ibb.sbatch':'a2c302fdae8c3c436003d6e0a587763b05f3c9c079e309bc1f8814563b9fd0f3',
+            'tools/electronic/watch_qe_chain_ibb.sh':'6050a57238c227f5934bb5c088c328ea09be5ee67b82978e90380288eef9483d',
+            'tools/wad/test_stage2_gbrlx111_110_block.sh':'26a8ea297dc6326e74bbf775f11fea5b18d1e041568b179b56ff7908e36af3a0'}.items():
+    mock=(source/k).read_bytes()
+    assert hashlib.sha256(mock).hexdigest()==v
+s=mock.decode().split("\nrun_target_case() {")[0]
+s=s.replace('REPO=$(cd "$(dirname "$'+'{BASH_SOURCE[0]}")/../.." && pwd)','REPO="$1"')
+s=s.replace('/usr/local/bin:/usr/bin:/bin','/usr/bin:/bin')
+marker='  env -i "$'+'{env_args[@]}" bash'
+s=s.replace(marker,'  if [ -s "$CUR/resume" ]; then env_args+=("RUN_DIR=$(cat "$CUR/resume")"); fi\n'+marker)
+s=s.replace('echo "ran" >> "$CUR/qran.txt"',r'''echo "\$4" >> "$CUR/qran.txt"
+exec bash "$base/emulate" "\$4" "$flag"''')
+assert 'REPO="$1"' in s and 'RUN_DIR=$(cat' in s and 'bash "$base/emulate"' in s
+s+=r'''
+base=$PWD
+cat > "$base/emulate" <<'EOF'
+in=$1
+tag=$(echo "$in"|cut -c1-2)
+mode=ok
+case "$2" in "$tag"_*) mode=$(echo "$2" | cut -c4-);; esac
+n=$(awk '/^[ \t]*nat[ \t]*=/ {gsub(/[^0-9]/,"",$0);print $0;exit}' "$in")
+[ "$n" -gt 2 ] || exit 95
+count=$n
+case "$mode" in bothshort) n=$((n-1));count=$n;; short|late) count=$((n-1));; esac
+case "$mode" in nohead|late) ;; *) echo "     number of atoms/cell = $n";;esac
+echo '     Self-consistent Calculation'
+echo '!    total energy = -1.000 Ry'
+echo '     convergence has been achieved in 10 iterations'
+if [ "$mode" != noforce ]; then
+  echo '     Forces acting on atoms (cartesian axes, Ry/au):'
+  awk -v n="$count" 'BEGIN { for(i=1;i<=n;i++) printf("     atom %4d type 1 force = 0.00000000 0.00000000 0.00000000\n",i) }'
+  [ "$mode" = nototal ] || echo '     Total force = 0.000000'
+fi
+case "$tag" in 03|04) echo '     bfgs converged in 1 scf cycles and 0 bfgs steps';;esac
+[ "$mode" = late ] && echo "     number of atoms/cell = $n"
+echo '     JOB DONE.'
+EOF
+watch_local(){
+  printf '#!/bin/bash\nexit 0\n' > "$CUR/qbin/sacct"; chmod +x "$CUR/qbin/sacct"
+  v=$(env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" RUN="$jd" VERDICT=gates bash "$(W_of)/tools/electronic/watch_qe_chain_ibb.sh" 520001)
+  if grep -q '4/4 ✅' <<<"$v"; then vv=green4
+  elif grep -q '보류' <<<"$v"; then vv=held
+  elif grep -q '걸림' <<<"$v"; then vv=nonpass
+  else vv=other; fi
+}
+for face in 111 110; do
+  if [ "$face" = 111 ]; then ng=3; cpus=12; b="$B111"; else ng=4; cpus=16; b="$B110"; fi
+  job=gbrlx$face
+  for flag in ok 01_noforce 02_bothshort 03_short 04_nototal 04_nohead 03_late; do
+    mk_case "$job-$flag"
+    test -x "$CUR/bin/squeue" && test -x "$CUR/bin/sbatch" || exit 51
+    run_block "$b" || exit 52
+    jd="$CUR/home/work/ibb_jobs/$job"_520001
+    run_queued_runner 520001 "$job" "$ng" "$cpus"; rc=$?
+    watch_local
+    echo "GI $face $flag $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $vv"
+    if [ "$flag" = ok ]; then
+      echo "$jd" > "$CUR/resume"
+      run_queued_runner 520002 "$job" "$ng" "$cpus"; rc=$?
+      watch_local
+      echo "GI $face resume $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $vv"
+      f="$jd/01_rigid_d08p00"
+      test -s "$f.receipt" || exit 93
+      sed -i '/Forces acting on atoms/,/Total force/d' "$f.out"
+      h=$(sha256sum "$f.out" | cut -c1-64)
+      sed -i "s/^OUT_SHA256=.*/OUT_SHA256=$h/" "$f.receipt"
+      watch_local
+      run_queued_runner 520003 "$job" "$ng" "$cpus"; rc=$?
+      echo "GI $face resume_bad $rc $(wc -l < "$CUR/qran.txt") $(find "$jd" -name '*.receipt' | wc -l) $vv"
+    fi
+  done
+done
+'''
+with tempfile.TemporaryDirectory() as tmp:
+    env=dict(HOME=tmp,TMPDIR=tmp,PATH=path,LC_ALL="C.UTF-8",GIT_CONFIG_GLOBAL="/dev/null",GIT_CONFIG_NOSYSTEM="1",GIT_ALLOW_PROTOCOL="file")
+    p=subprocess.run(["bash","-s","--",str(source)],input=s,capture_output=True,text=True,cwd=tmp,timeout=180,env=env)
+    assert p.returncode==0,(p.returncode,p.stderr[-500:])
+data={"111":{},"110":{}}
+for l in p.stdout.splitlines():
+    if not l.startswith('GI '):continue
+    _,face,flag,rc,calls,receipts,w=l.split()
+    data[face][flag]=dict(rc=int(rc),calls=int(calls),receipts=int(receipts),watch=w)
+assert data["111"]==data["110"]
+sys.path[:0]=[str(source/"tools/wad"),str(source)]
+assert hashlib.sha256((source/"tools/wad/gb_rigid_separation.py").read_bytes()).hexdigest()=="d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13"
+import gb_rigid_separation as g
+base=s.split('cat > "$base/emulate" <<\'EOF\'\n')[1].split('\nEOF')[0]
+with tempfile.TemporaryDirectory() as tmp:
+    for face in ("111","110"):
+        inp=next((source/"db/inputs/dem_req03_gb_relax_2026_12_08").glob(face+"*/03*.in"))
+        a=Path(tmp,inp.name)
+        a.write_bytes(inp.read_bytes())
+        for mode in ("ok","03_late"):
+            out=a.with_suffix(".out")
+            out.write_bytes(subprocess.check_output(["bash","-s","--",inp.name,mode],input=base.encode(),cwd=tmp,env=dict(PATH="/usr/bin:/bin",LC_ALL="C.UTF-8")))
+            r=g.parse_relax_out(str(out),in_path=str(a))
+            data[face][mode].update(py_r1=g.r1_check(r)[0],py_force_bad=r.get('force_block_anomalous'))
+            assert data[face][mode]['py_r1']==(mode=="ok")
+assert data["111"]==data["110"]
+dest.write_text(json.dumps(data,indent=2)+'\n')
+for k,v in data["111"].items():print(k,v)
+assert data["111"]["ok"]["watch"]=="green4"

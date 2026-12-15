@@ -1,0 +1,7 @@
+{
+  "positive": "accepted",
+  "iter_zero_control": "rejected",
+  "duplicate_iteration": "rejected",
+  "duplicate_result": "rejected",
+  "two_summaries": "rejected"
+}

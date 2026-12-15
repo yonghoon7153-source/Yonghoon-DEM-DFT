@@ -1,0 +1,49 @@
+"""Synthetic CPU-only V1 loader. Tests the selected source and extra-state alignment; no real models."""
+from pathlib import Path
+import os,sys,shutil
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',HF_HUB_OFFLINE='1',CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1')
+assert not any(shutil.which(k) for k in ('sbatch','squeue','sacct','pw.x'))
+p=Path(__file__).with_name('fy_live.py')
+ns={'__file__':str(p)}
+exec(compile(p.read_text('utf8').split("src += '''",1)[0],'fy_setup','exec'),ns)
+change=ns['update']
+change("    seen = []","""    family=name.rsplit('_',1)[0]
+    other='norm._extra_state'
+    seen = []""")
+change("            if name.startswith('dual'):", """            if family in ('meta_only','no_read','meta_model'):
+                first['_metadata']={'version':1}
+                return {'state_dict':first,'config':{'version':1}}
+            sd={'model.'+primary:a[:1], 'model.'+other:a[1:].tolist()}
+            if family=='collision':
+                sd[other]=a[:1].tolist()
+            if family=='reverse':
+                sd={other:a[:1].tolist(),**sd}
+            if family=='flat':return sd
+            return {'state_dict':sd}
+            if name.startswith('dual'):""")
+change("            sd = torch.load(path)['state_dict']","""            ck = torch.load(path)
+            main = ck if family=='flat' else ck['state_dict']
+            if family in ('meta_only','no_read','meta_model'):
+                if family!='no_read': assert main.get('_metadata')=={'version':1}
+                if family=='meta_model':sd=main
+                else:
+                    cached = np.frombuffer(payload,dtype='<f4').copy()
+                    sd={primary:cached[:1],other:cached[1:]}
+            else:
+                sd={primary:main['model.'+primary],other:np.asarray(main['model.'+other],dtype='<f4')}
+            assert sha(sd[other].tobytes())==sha(payload[4:])""")
+change("            if kind == 'buffer' and not name.startswith('dual_bare'):", """            if family not in ('meta_only','no_read','meta_model'):
+                state[other]=self.b.tolist()
+            if family=='renamed':
+                state['other._extra_state']=state.pop(other)
+            if kind == 'buffer' and not name.startswith('dual_bare'):""")
+code=ns['src']+'''
+    for fam in ('normal','flat','collision','reverse','renamed','meta_only','no_read','meta_model'):
+        for mode in ('none','mismatch','late'):
+            probe(fam+'_'+mode,'buffer',mode,root,csv,dft)
+for k,r in rows.items():
+    assert r['reads']==[sha(payload)]
+    print(k,r['rc'],r['calls'],r['sealed'],r.get('passed'),r['mismatch_seen'])
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+'''
+exec(compile(code,'gj_lock','exec'),{'__file__':str(p)})

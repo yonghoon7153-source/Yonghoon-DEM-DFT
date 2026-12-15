@@ -1,0 +1,372 @@
+{
+  "runner_sha256": "73ab9b9db29f78e588a8384e4235530083d5e4404fb3cd81cfb667d73e3eb8b1",
+  "method": "synthetic byte-only fixtures; no scheduler, GPU or model",
+  "cases": {
+    "ok": {
+      "rc": 0,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": true
+    },
+    "none": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "file_only": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "side_only": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "changed_after_seal": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "empty_file": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "empty_side": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "short": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "long": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "non_hex": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "duplicate": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "inconsistent": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "driver_nonzero_2": {
+      "rc": 2,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=2",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "driver_nonzero_4": {
+      "rc": 4,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "driver_nonzero_6": {
+      "rc": 6,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=6",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "driver_nonzero_143": {
+      "rc": 143,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": true,
+      "done": "RC=143",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": false
+    },
+    "completed_retry": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "completed_wrong_mode": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "completed_missing_py": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "completed_plane": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "completed_same": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "completed_other": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "failed_retry": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "failed_wrong_mode": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "failed_missing_py": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "failed_plane": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "failed_same": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "failed_other": {
+      "rc": 2,
+      "called": [],
+      "stop": true,
+      "done": "RC=4",
+      "seal_exists": false,
+      "existing_files_unchanged": true,
+      "logged_success": false
+    },
+    "before_interruption": {
+      "rc": 0,
+      "called": [
+        "probe",
+        "main"
+      ],
+      "stop": false,
+      "done": "RC=0",
+      "seal_exists": true,
+      "existing_files_unchanged": false,
+      "logged_success": true
+    },
+    "sealed_before_done_retry": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "sealed_before_done_wrong_mode": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "sealed_before_done_missing_py": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "sealed_before_done_plane": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "sealed_before_done_same": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    },
+    "sealed_before_done_other": {
+      "rc": 2,
+      "called": [],
+      "stop": false,
+      "done": null,
+      "seal_exists": true,
+      "existing_files_unchanged": true,
+      "logged_success": true
+    }
+  }
+}

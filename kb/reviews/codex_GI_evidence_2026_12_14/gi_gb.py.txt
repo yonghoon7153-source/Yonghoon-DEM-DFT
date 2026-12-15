@@ -1,0 +1,11 @@
+"""Add the missing GB-side runner/watcher observations to the archived 010 test."""
+from pathlib import Path
+a=Path(__file__).with_name("gg_cycles010.py").read_text('utf8')
+line="            proof()\n            cli(tag,d,sx,lp)"
+assert a.count(line)==1
+a=a.replace(line,line+r'''
+            for key,cmd in checks.items():
+                rc=subprocess.run(["bash","--noprofile","--norc","-c",cmd,"mock",str(file)],env={"PATH":"/usr/bin:/bin"},capture_output=True).returncode
+                assert rc in (0,1)
+                cases[tag][key]=rc==0''')
+exec(compile(a,'gi_gb','exec'))

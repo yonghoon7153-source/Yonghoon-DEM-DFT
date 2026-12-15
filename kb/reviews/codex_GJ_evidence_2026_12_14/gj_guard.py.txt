@@ -1,0 +1,52 @@
+"""Demonstration only, no changes to the repository or pinned snapshot.
+A deliberately narrow exception exercises the legacy *version only* fixture.
+It is not a claim that this exception is correct for any given live model."""
+from pathlib import Path
+import json,hashlib,shutil,sys,subprocess,tempfile,os,concurrent.futures as cf
+src,out=[Path(x).resolve() for x in sys.argv[1:]]
+base=Path(__file__).resolve().parent
+assert not any(shutil.which(x) for x in ('sbatch','squeue','sacct','pw.x'))
+assert not sys.flags.optimize and os.name=='posix'
+rel='tools/wad/relax_uma_d3.py'
+bs=(src/rel).read_bytes()
+sha=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(bs)=='7bb0246af006797d8a3724c5ff3863b1e933c0bb4a78c0ad03c9163c83865edd'
+body=bs.decode('utf8')
+def once(s,t):
+    global body
+    assert body.count(s)==1
+    body=body.replace(s,t)
+once('pure_extra_out[nk] = _canonical_pure_metadata_digest(v)', '''pure_extra_out[nk] = _canonical_pure_metadata_digest(v)
+                    if _is_extra_state_key(k) and type(v) is dict and set(v)=={"version"} and type(v["version"]) is int:
+                        pure_extra_out[nk] = "version_only:" + pure_extra_out[nk]''')
+once('''    return {
+        (k[6:] if k.startswith("model.") and len(k) > 6 else k): v
+        for k, v in pe_map.items()
+    }''','''    aligned = {}
+    for k,v in pe_map.items():
+        nk = k[6:] if k.startswith("model.") and len(k)>6 else k
+        if nk in aligned:
+            return None
+        aligned[nk] = v
+    return aligned''')
+once('pure_extra_ok = all(c_pe[k] == a_pe[k] for k in c_pe if k in a_pe)','''if c_pe is None or a_pe is None:
+                        return empty
+                    c_pe = {k: v for k,v in c_pe.items() if k in a_pe or not v.startswith("version_only:")}
+                    pure_extra_ok = c_pe == a_pe''')
+names=['gh_read','gh_meta','gh_attr','gh_target','ge_containers','ge_state','ge_owners','gb_extra','fy_live','gj_lock','gj_meta']
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp)
+    copy=wd/'copy'
+    shutil.copytree(src,copy,ignore=shutil.ignore_patterns('comp1_V0_k444.xyz'))
+    (copy/rel).write_bytes(body.encode())
+    def run(n):
+        path=wd/(n+'.json')
+        p=subprocess.run([sys.executable,'-B',str(base/(n+'.py')),copy,path],env=dict(os.environ,HOME=str(wd),TMPDIR=str(wd),HF_HUB_OFFLINE='1'),cwd=copy,capture_output=True,timeout=180)
+        assert p.returncode==0,(n,p.stderr[-240:])
+        cases=json.loads(path.read_bytes())
+        return n,{k:{field:r.get(field) for field in ('rc','calls','sealed','passed','mismatch_seen')} for k,r in cases.items()}
+    with cf.ThreadPoolExecutor(3) as pool: checks=dict(pool.map(run,names))
+assert (src/rel).read_bytes()==bs
+assert not any(r['sealed'] and r['mismatch_seen'] for grp in checks.values() for r in grp.values())
+out.write_text(json.dumps({'scratch_code_sha256':sha(body.encode()),'cases':checks},indent=2,sort_keys=True)+'\n')
+print('case count',sum(map(len,checks.values())))

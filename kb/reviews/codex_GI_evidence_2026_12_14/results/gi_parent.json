@@ -1,0 +1,346 @@
+{
+  "reader_sha256": "d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13",
+  "synthetic_qe": true,
+  "windows_fixture_text_lf": false,
+  "runs": {
+    "01_normal": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_bfail_ok": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_bconv_at_limit": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_bfail_at_limit": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_bconv_negative": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bfail_negative": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bconv_over": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bfail_over": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bconv_dual": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bfail_dual": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bconv_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_bfail_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "01_swap": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_move_inblock": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_joint_comment": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_cross": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_duplicate": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_beta_alias": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "01_assignment": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "01_repeat_outdir": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": false,
+      "first_scf_from_pass": false
+    },
+    "02_normal": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_bfail_ok": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_bconv_at_limit": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_bfail_at_limit": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_bconv_negative": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bfail_negative": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bconv_over": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bfail_over": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bconv_dual": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bfail_dual": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bconv_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_bfail_case": {
+      "parsed_count": 2,
+      "counter_ok": false,
+      "cycles_ok": false,
+      "issued": false
+    },
+    "02_swap": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_move_inblock": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_joint_comment": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_cross": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_duplicate": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_beta_alias": {
+      "yes_rows": 1,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": true
+    },
+    "02_assignment": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    },
+    "02_repeat_outdir": {
+      "yes_rows": 0,
+      "parsed_count": 2,
+      "counter_ok": true,
+      "cycles_ok": true,
+      "issued": true,
+      "stress_prep": true,
+      "first_scf_from_pass": false
+    }
+  },
+  "sealed_010_sha256": "efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a",
+  "parser_only": {
+    "bconv_at_limit_1": {
+      "nstep": 1,
+      "summary_ok": false
+    },
+    "bconv_at_limit_2": {
+      "nstep": 2,
+      "summary_ok": true
+    },
+    "bconv_at_limit_200": {
+      "nstep": 200,
+      "summary_ok": true
+    },
+    "bfail_at_limit_1": {
+      "nstep": 1,
+      "summary_ok": false
+    },
+    "bfail_at_limit_2": {
+      "nstep": 2,
+      "summary_ok": true
+    },
+    "bfail_at_limit_200": {
+      "nstep": 200,
+      "summary_ok": true
+    }
+  }
+}

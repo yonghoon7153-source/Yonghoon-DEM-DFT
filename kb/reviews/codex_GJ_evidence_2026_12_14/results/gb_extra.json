@@ -1,0 +1,263 @@
+{
+  "alias_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "alias_none": {
+    "active_model_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "calls": 15,
+    "checkpoint_weight_key_count": 2,
+    "checkpoint_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "extra_live_buffer_keys": [],
+    "fault": "none",
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "kind": "params",
+    "mismatch_seen": false,
+    "missing_checkpoint_key_count": 0,
+    "passed": false,
+    "pre_eval_weights_verified": true,
+    "pre_seal_weights_verified": true,
+    "rc": 0,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": true,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+    "weights_match": true
+  },
+  "dual_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "buffer",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "dual_none": {
+    "active_model_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "calls": 15,
+    "checkpoint_weight_key_count": 2,
+    "checkpoint_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "extra_live_buffer_keys": [
+      "runtime_buf"
+    ],
+    "fault": "none",
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "kind": "buffer",
+    "mismatch_seen": false,
+    "missing_checkpoint_key_count": 0,
+    "passed": false,
+    "pre_eval_weights_verified": true,
+    "pre_seal_weights_verified": true,
+    "rc": 0,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": true,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers",
+    "weights_match": true
+  },
+  "legacy_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "legacy_none": {
+    "active_model_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "calls": 15,
+    "checkpoint_weight_key_count": 2,
+    "checkpoint_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "extra_live_buffer_keys": [],
+    "fault": "none",
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "kind": "params",
+    "mismatch_seen": false,
+    "missing_checkpoint_key_count": 0,
+    "passed": false,
+    "pre_eval_weights_verified": true,
+    "pre_seal_weights_verified": true,
+    "rc": 0,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": true,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+    "weights_match": true
+  },
+  "prop_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "prop_none": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "none",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "rich_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "buffer",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "rich_none": {
+    "active_model_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "calls": 15,
+    "checkpoint_weight_key_count": 2,
+    "checkpoint_weights_sha256": "38865dc5c8e6df879817cac854c82181471e0921b1f5ebc20874874ec0ccd5ea",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "extra_live_buffer_keys": [
+      "runtime_buf"
+    ],
+    "fault": "none",
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "kind": "buffer",
+    "mismatch_seen": false,
+    "missing_checkpoint_key_count": 0,
+    "passed": false,
+    "pre_eval_weights_verified": true,
+    "pre_seal_weights_verified": true,
+    "rc": 0,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": true,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)+live_runtime_buffers",
+    "weights_match": true
+  },
+  "split_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "split_none": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "none",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "unit_mismatch": {
+    "calls": 0,
+    "evaluated_second_sha": [],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "fault": "mismatch",
+    "kind": "params",
+    "mismatch_seen": false,
+    "rc": 2,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": false
+  },
+  "unit_none": {
+    "active_model_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "calls": 15,
+    "checkpoint_weight_key_count": 2,
+    "checkpoint_weights_sha256": "61dc85a5d0ded845df32678ed0b2637502b4c1334e0fa73d404863a096a66090",
+    "evaluated_second_sha": [
+      "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054"
+    ],
+    "expected_second_sha": "ea2845900b5856c9bf354b1aa9761b5aa6888e5ed61738fe9579ca42bc0f6054",
+    "extra_live_buffer_keys": [],
+    "fault": "none",
+    "file_sha": "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b",
+    "judge_rc": 1,
+    "kind": "params",
+    "mismatch_seen": false,
+    "missing_checkpoint_key_count": 0,
+    "passed": false,
+    "pre_eval_weights_verified": true,
+    "pre_seal_weights_verified": true,
+    "rc": 0,
+    "reads": [
+      "acbbba5779bd83c4c36e51b610a9aaf6a28ee8699b9cd8fa6b8531595067310b"
+    ],
+    "sealed": true,
+    "weight_param_count": 2,
+    "weight_transform": "state_dict->module.state_dict:exact(strip=module.,_orig_mod.)",
+    "weights_match": true
+  }
+}

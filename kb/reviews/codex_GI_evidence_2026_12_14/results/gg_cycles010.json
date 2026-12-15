@@ -1,0 +1,195 @@
+{
+  "reader_sha256": "d9fd46993542d118e6a1949028903438d1ac46bc38e25393daed5cf2c1697f13",
+  "synthetic": true,
+  "nat": 156,
+  "cases": {
+    "approved_010_legacy": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true
+    },
+    "low_control": {
+      "rc": 0,
+      "yes_rows": 1,
+      "runner_pass": true,
+      "eligible": true,
+      "n_scf": 3,
+      "n_scf_converged": 3,
+      "n_force_blocks": 3,
+      "scf_cycles_ok": true,
+      "final_force_block_ok": true,
+      "post_final_force_headers": 0,
+      "post_final_force_blocks": 0,
+      "r1": true,
+      "r2": true,
+      "last_atom_rows": 156,
+      "last_total_force_lines": 1,
+      "runner_ok_out": true,
+      "watcher_ok_out": true
+    },
+    "high_control": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "n_scf": 3,
+      "n_scf_converged": 3,
+      "n_force_blocks": 3,
+      "scf_cycles_ok": true,
+      "final_force_block_ok": true,
+      "post_final_force_headers": 0,
+      "post_final_force_blocks": 0,
+      "r1": true,
+      "r2": false,
+      "last_atom_rows": 156,
+      "last_total_force_lines": 1,
+      "runner_ok_out": true,
+      "watcher_ok_out": true
+    },
+    "force_absent_open": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "n_scf": 3,
+      "n_scf_converged": 3,
+      "n_force_blocks": 0,
+      "scf_cycles_ok": false,
+      "final_force_block_ok": false,
+      "post_final_force_headers": 0,
+      "post_final_force_blocks": 0,
+      "r1": false,
+      "r2": false,
+      "last_atom_rows": 0,
+      "last_total_force_lines": 0,
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "nat_absent_open": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "n_scf": 3,
+      "n_scf_converged": 3,
+      "n_force_blocks": 3,
+      "scf_cycles_ok": true,
+      "final_force_block_ok": true,
+      "post_final_force_headers": 0,
+      "post_final_force_blocks": 0,
+      "r1": false,
+      "r2": true,
+      "last_atom_rows": 156,
+      "last_total_force_lines": 1,
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "nat_bad_open": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "n_scf": 3,
+      "n_scf_converged": 3,
+      "n_force_blocks": 3,
+      "scf_cycles_ok": true,
+      "final_force_block_ok": true,
+      "post_final_force_headers": 0,
+      "post_final_force_blocks": 0,
+      "r1": false,
+      "r2": true,
+      "last_atom_rows": 156,
+      "last_total_force_lines": 1,
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "force_absent_stress": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "strict_r1": false,
+      "n_scf": 1,
+      "n_force_blocks": 0,
+      "tprnfor": [
+        "tprnfor     = .true."
+      ],
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "total_absent_stress": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "strict_r1": false,
+      "n_scf": 1,
+      "n_force_blocks": 0,
+      "tprnfor": [
+        "tprnfor     = .true."
+      ],
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "nat_absent_stress": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "strict_r1": false,
+      "n_scf": 1,
+      "n_force_blocks": 1,
+      "tprnfor": [
+        "tprnfor     = .true."
+      ],
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "nat_bad_stress": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "strict_r1": false,
+      "n_scf": 1,
+      "n_force_blocks": 1,
+      "tprnfor": [
+        "tprnfor     = .true."
+      ],
+      "runner_ok_out": false,
+      "watcher_ok_out": false
+    },
+    "force_absent_gb": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "n_scf": 2,
+      "n_force_blocks": 0
+    },
+    "nat_absent_gb": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "n_scf": 2,
+      "n_force_blocks": 2
+    },
+    "nat_bad_gb": {
+      "rc": 0,
+      "yes_rows": 0,
+      "runner_pass": true,
+      "eligible": false,
+      "r1": false,
+      "n_scf": 2,
+      "n_force_blocks": 2
+    }
+  }
+}

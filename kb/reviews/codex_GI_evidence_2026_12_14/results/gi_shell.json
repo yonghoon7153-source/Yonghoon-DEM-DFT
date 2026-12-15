@@ -1,0 +1,122 @@
+{
+  "111": {
+    "ok": {
+      "rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "watch": "green4",
+      "py_r1": true,
+      "py_force_bad": false
+    },
+    "resume": {
+      "rc": 0,
+      "calls": 0,
+      "receipts": 4,
+      "watch": "green4"
+    },
+    "resume_bad": {
+      "rc": 4,
+      "calls": 0,
+      "receipts": 4,
+      "watch": "nonpass"
+    },
+    "01_noforce": {
+      "rc": 4,
+      "calls": 1,
+      "receipts": 0,
+      "watch": "held"
+    },
+    "02_bothshort": {
+      "rc": 4,
+      "calls": 2,
+      "receipts": 1,
+      "watch": "held"
+    },
+    "03_short": {
+      "rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "watch": "held"
+    },
+    "04_nototal": {
+      "rc": 4,
+      "calls": 4,
+      "receipts": 3,
+      "watch": "held"
+    },
+    "04_nohead": {
+      "rc": 4,
+      "calls": 4,
+      "receipts": 3,
+      "watch": "held"
+    },
+    "03_late": {
+      "rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "watch": "green4",
+      "py_r1": false,
+      "py_force_bad": true
+    }
+  },
+  "110": {
+    "ok": {
+      "rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "watch": "green4",
+      "py_r1": true,
+      "py_force_bad": false
+    },
+    "resume": {
+      "rc": 0,
+      "calls": 0,
+      "receipts": 4,
+      "watch": "green4"
+    },
+    "resume_bad": {
+      "rc": 4,
+      "calls": 0,
+      "receipts": 4,
+      "watch": "nonpass"
+    },
+    "01_noforce": {
+      "rc": 4,
+      "calls": 1,
+      "receipts": 0,
+      "watch": "held"
+    },
+    "02_bothshort": {
+      "rc": 4,
+      "calls": 2,
+      "receipts": 1,
+      "watch": "held"
+    },
+    "03_short": {
+      "rc": 4,
+      "calls": 3,
+      "receipts": 2,
+      "watch": "held"
+    },
+    "04_nototal": {
+      "rc": 4,
+      "calls": 4,
+      "receipts": 3,
+      "watch": "held"
+    },
+    "04_nohead": {
+      "rc": 4,
+      "calls": 4,
+      "receipts": 3,
+      "watch": "held"
+    },
+    "03_late": {
+      "rc": 0,
+      "calls": 4,
+      "receipts": 4,
+      "watch": "green4",
+      "py_r1": false,
+      "py_force_bad": true
+    }
+  }
+}

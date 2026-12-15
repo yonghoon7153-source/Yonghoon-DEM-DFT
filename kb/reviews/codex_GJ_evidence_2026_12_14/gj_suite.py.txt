@@ -1,0 +1,85 @@
+"""CPU-only isolated replay using selected pinned files. Never submits."""
+from pathlib import Path
+import subprocess,tempfile,concurrent.futures as cf,hashlib,sys,os,json,shutil,re
+base=Path(__file__).resolve().parent
+pins=json.loads((base/'pins.json').read_bytes())
+py=sys.executable
+env=dict(PATH=str(Path(py).parent)+':/usr/bin:/bin',LC_ALL='C.UTF-8',OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',PYTHONUTF8='1',PYTHONDONTWRITEBYTECODE='1',GIT_ALLOW_PROTOCOL='file',HF_HUB_OFFLINE='1')
+assert not any(shutil.which(x,path=env['PATH'])for x in ['sbatch','squeue','pw.x','sacct'])
+assert os.name=='posix' and os.geteuid()!=0
+if not __debug__:raise SystemExit('Python assertions required')
+offline=not (base/'source').exists()
+dest=base/('rerun' if offline else 'results');dest.mkdir(exist_ok=True)
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory() as tmp:
+    wd=Path(tmp);src=wd/'snapshot'
+    for k,v in pins['git_blob'].items():
+        p=base/'source'/k
+        if not p.is_file():p=base/'offline'/(k+'.txt')
+        if offline and k not in pins['bundled']: continue
+        assert p.exists(), k
+        b=p.read_bytes();assert hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v,k
+        q=src/k;q.parent.mkdir(exist_ok=True,parents=True);q.write_bytes(b)
+    for k,v in pins['sha256'].items():assert h(src/k)==v
+    for m in ['db/raw/dem_req03_gb_sep_010_398866','db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25']:
+        p=src/m
+        assert h(p/'SHA256SUMS')==pins['sha256']['db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/SHA256SUMS']
+        ss=(p/'SHA256SUMS').read_text().splitlines()
+        assert len(ss)==17 and all(h(p/name)==v for v,name in (l.split()for l in ss))
+    jobs={}
+    core=['fv_shell','fv_live','fv_paths','fv_consumer','fv_judge','fv_fp','fv_fm','v1_preflight']
+    for n in core[:-1]+['fv_mutate','fy_mutate','gb_mutate','fy_live','fy_paths','fy_judge','fy_eval']:
+        if (base/(n+'.py')).exists():jobs[n]=[py,base/(n+'.py'),src,dest/(n+'.json')]
+    for n in ['gb_theta_uma','relax_uma_d3','gb_csl_bicrystal']:jobs[n]=[py,src/'tools/wad'/(n+'.py'),'--selftest']
+    jobs['runner']=['bash',src/'tools/wad/test_run_gb_theta_uma_ibb.sh']
+    jobs['v1_preflight']=[py,src/'tools/wad/gb_theta_uma.py','v1-run','--src',src/'db/raw/dem_req03_gb_sep_010_398866','--out',wd/'preflight','--preflight']
+    assertions=[]
+    def run(n):
+        home=wd/('home_'+n);home.mkdir()
+        cp=subprocess.run(jobs[n],cwd=src,env=dict(env,HOME=str(home),TMPDIR=str(home)),capture_output=True,text=True,errors='replace',timeout=1200)
+        s=cp.stdout+'\n'+cp.stderr
+        if (base/'source').exists():(base/(n+'.internal')).write_text(s)
+        if n in ('fv_live','fy_eval'):assertions.append(s)
+        obs={'rc':cp.returncode}
+        if n.startswith(('gb_','relax_','runner')):obs['counts']=re.findall(r'\b\d+/\d+\b',cp.stdout)[-3:]
+        if cp.returncode:obs['type']=s.strip().splitlines()[-1].split(':')[0][:32] if s.strip() else 'exit'
+        print(n,obs,flush=True)
+        return n,obs
+    groups=core+['runner','gb_theta_uma','relax_uma_d3','gb_csl_bicrystal']+[n for n in ('fy_live','fy_paths','fy_judge','fy_eval') if n in jobs]
+    for n in ['gb_extra','ge_owners','ge_state','ge_containers','gh_read','gh_meta','gh_attr','gh_target','gj_arrays','gj_meta','gj_lock','gj_guard']:
+        if (base/(n+'.py')).is_file():
+            jobs[n]=[py,base/(n+'.py'),src,dest/(n+'.json')]
+            groups.append(n)
+    if not offline:groups+=['gb_mutate','fy_mutate','fv_mutate']
+    if offline:groups=[n for n in groups if n not in ('gb_theta_uma','gb_csl_bicrystal')]
+    if sys.argv[1:2]==['--full-with-bulk']:
+        assert len(sys.argv)==3 and offline
+        bulk=Path(sys.argv[2]).resolve()
+        assert h(bulk)=='9754324ccf5961d8cf71a4033dd141d74e3e28b9ab629ba785e094a210826332'
+        shutil.copyfile(bulk,src/'db/structures/comp1_V0_k444.xyz')
+        names=groups+['gb_theta_uma','gb_csl_bicrystal','fv_mutate','fy_mutate','gb_mutate']
+    else:names=sys.argv[1:] or groups
+    expected={'fv_live':'AssertionError','fy_eval':'KeyError'}
+    ss=dest/'suite.json';results=json.loads(ss.read_bytes()) if ss.exists() and sys.argv[1:] and not sys.argv[1].startswith('--full') else {}
+    with cf.ThreadPoolExecutor(4) as workers:
+        for fut in cf.as_completed([workers.submit(run,n) for n in names]):
+            n,r=fut.result();results[n]=r
+            ss.write_text(json.dumps(results,sort_keys=True,indent=2)+'\n')
+
+
+    for n in names:
+        row=results[n]
+        if n in expected:
+            assert row==dict(rc=1,type=expected[n]),(n,row)
+        else:assert row['rc']==0,(n,row)
+    if 'fv_live' in names:
+        assert any('line 132,' in s for s in assertions), 'check fv_live assertion location'
+    if 'fy_eval' in names:
+        assert any('fy-eval-endpoints' in s and s.strip().endswith("KeyError: 'passed'") for s in assertions)
+        ev=json.loads((dest/'fy_eval.json').read_bytes())
+        for name in ('intermittent_control','intermittent_saved_callable','intermittent_no_backup'):
+            row=ev[name]
+            assert row['rc']==2 and row['calls']==15 and not row['sealed'] and 'passed' not in row
+        assert ev['full_pair_control']['rc']==0 and ev['full_pair_control']['sealed'] and ev['full_pair_stale']['rc']==2
+    if not sys.argv[1:]:
+        print('Expected archived stops in fv_live and fy_eval confirmed. Run verify.py --rerun for semantic checks.')
