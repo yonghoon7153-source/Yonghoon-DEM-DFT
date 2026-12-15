@@ -22,13 +22,14 @@ DISC_SCALE = 0.42               # = build_scenes._DISC_S (렌더러가 다시 �
 PELLET_SCALE = 0.42
 
 # 원본 이름 → sha256 (12-08 · 12-07 산출물 · sources.md §4)
+# s20 두 줄 = 12-15 S4 Q8 다시 렌더 (표지 '개발 자료 · 판정에 쓰지 않음' · 옛 판 85aa0c78… · 2d8347ac… 는 거부된다)
 EXPECTED = {
     "s14_two_methods.mp4": "eaab69d9f13a413bb19b8122924752d81da3bfcc296d6e401c7db4bb43996ee9",
     "s17_press_release.mp4": "cedf9f21970deacc0f56d6ff392fec851d5cc94de4d7db381a1ebccf6835b0de",
-    "s20_3d_section.mp4": "85aa0c78768d9ea3390fc7c04350e6a3a86ce88afd1acc00d346b726822d31af",
+    "s20_3d_section.mp4": "d21d08eec798f89247a72128af3a831521f801dce8ac9ae8b2f75958ca51eb35",
     "s14_key3_end.png": "65b84ee0bc92c9f9619aaf13f7849c2f2edd629294790b699180f9c558114739",
     "s17_key3_end.png": "5489eb5e130e2f66504bdbc8c4dcdc7f0a8aab4e90eea25ef0aceadb916dcb4d",
-    "s20_3d_key3_unload.png": "2d8347acbc5f34760b068a57a7b4916883449bce22a0f1354826503d4b110530",
+    "s20_3d_key3_unload.png": "893dd808234c964cbf0355c69f89d585894de569ddbf67689ac3dc2cd33d0ed0",
     "a_press_release_1080p.mp4": "6770119f229d50acc2cd8d647d6b337514c65ad6e43eb43c932d235f6c95dd97",
     "a_still_end.png": "cd520ab9b5eeeab608b364e9cbdd7af2fb2a2d3d1edb5a14b5cdc34eac1e4b3a",
     "A_pellet_thumb_nanobanana.png": "0b37cfb17ac2260d827d7c3ed52bbac9d26ee1c43f3dca2c6cedbc842d96ea01",
