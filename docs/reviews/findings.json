@@ -24950,51 +24950,67 @@
    "found_by": "claude (12-15 Wave 1H 제출 전 · 점검 출력의 Python 판을 Stage 1 기록과 대조해 찾음)",
    "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
    "title": "Wave 1H 서버 블록 (리포 밖 · w1h_env.sh) 이 셸에 이미 export 된 PY 를 그대로 받아 씀 — 계산 서버 셸의 PY 가 DFT 쪽 환경 (Python 3.11.18 · NumPy 2.4.6 · Taichi 1.6.0) 이라 점검 W1H_CHECK_OK 가 그 판으로 나왔고, 판이 Stage 1 (3.10.20 · 1.26.4 · 1.7.3) 과 같은지는 검사하지 않았다 (등록 Q6 = 첫 GPU 잡 뒤 보고로만 둠)",
-   "note": "제출 전에 잡음 (본 세션이 점검 출력의 판을 12-02 GPU 환경 기록과 견주고 1저자가 Stage 1 의 env_wave1g.json 을 보여 줌) → PY 를 ~/gpu-venv 로 지정해 다시 점검 · 제출 (잡 412123–412129 · 두 GPU 잡의 env 기록 = 3.10.20 · 1.26.4 · (1, 7, 3)) · 계산 영향 0.  고칠 것 = 다음 블록 판: 점검 · GPU 잡 · CPU 잡이 기대 판 (Stage 1 값) 과 다르면 멈춤 · PY 를 블록 안에서 명시 (셸 값 상속 금지) · 다시 내기 · 회수 블록에도 같은 관문.  그 전까지 1저자 명령 앞에 export PY=\"$HOME/gpu-venv/bin/python\" 을 붙인다."
+   "note": "제출 전에 잡음 (본 세션이 점검 출력의 판을 12-02 GPU 환경 기록과 견주고 1저자가 Stage 1 의 env_wave1g.json 을 보여 줌) → PY 를 ~/gpu-venv 로 지정해 다시 점검 · 제출 (잡 412123–412129 · 두 GPU 잡의 env 기록 = 3.10.20 · 1.26.4 · (1, 7, 3)) · 계산 영향 0.  고칠 것 = 다음 블록 판: 점검 · GPU 잡 · CPU 잡이 기대 판 (Stage 1 값) 과 다르면 멈춤 · PY 를 블록 안에서 명시 (셸 값 상속 금지) · 다시 내기 · 회수 블록에도 같은 관문.  그 전까지 1저자 명령 앞에 export PY=\"$HOME/gpu-venv/bin/python\" 을 붙인다. · 12-15: 블록 v0.2 (리포 밖 · 묶음 sha256 d1b8dc51…) 에 PY 고정 + 판 관문 — 서버 적용 뒤 닫음"
   },
   {
    "id": "W1HPC-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P101 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "EVAL_W1H 가 14c t16 한 행의 저장 φ · σ 와 τ² 모순 (비원점 한 행 τ² 3.9 ↔ φ/σ 저장 구간 [3.49991, 3.50006]) 을 거부하지 않아 수송 SCIENTIFIC_HOLD 가 GO 로 바뀜 (합성 반례 row_1_3.9)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPC-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P102 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "수신 JSON 의 같은 키 중복 (phi_deformed_j_load 두 번) 순서에 따라 기계 판정이 GO ↔ SCIENTIFIC_HOLD 로 바뀜 · 필수 칸 (ke_am_over_wext_target · p_top_at_target_gpa) 한 칸 누락이 TECH_ERROR 가 아니라 물리 문턱 실패로 분류됨",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPC-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P103 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "짝 조건 대조가 마찰 셋 가운데 AM–SE 만 봄 (mu_se_se · mu_am_am 다름 → GO/GO) · 수신 grid[1] · t16 vox_ny = 240 (NPZ · voxel_load = 280) 통과 · NPZ 원정밀도 층 수 149 ↔ t16 기록 148 통과",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPC-P104",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P104 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "팔 · 판본 신원 미보장 — 한 상태 파일을 두 시드 팔에 써도 GO/GO · t16 의 arm 바꿈 · rc=2 · sha256_after 불일치 · 도구 해시 불일치 각각 GO/GO · 12c 재계산 사본의 지문 칸을 바꿔도 124 칸 OK · 기대 해시 없음 · 다른 시드 메타 · 비정수 격자 (nx 280.5) 가 계산 전에 거부되지 않음",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPC-P201",
@@ -25005,7 +25021,7 @@
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "VERIFY_REUSE 에서 NPZ 를 지정하지 않으면 오류 목록이 비어 '전체 확인' 처럼 보임 (부분 확인 표지 필요) · 실패한 재실행 뒤 이전 성공 파일이 남음 (게시 대상 구분 필요)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: NPZ 미지정 = PARTIAL_OK 표지 (고침) · 실패한 재실행 뒤 이전 성공 파일은 도구가 아니라 블록 v0.2 (새 post_v02 · afterok) 로 막음 → 부분"
   },
   {
    "id": "W1HPC-P202",
@@ -25016,7 +25032,7 @@
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "VRAM 사전 점검 — 첫 줄 15,076 MiB · 배정된 다음 줄 20,480 MiB 이면 통과 (배정 장치가 첫 줄이 아니어도) · §2-3 문구를 '첫 줄 상한 또는 배정 장치 여유가 미달할 때 거부' 로 한정 · 실제 장치 대응 [미확인]",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15: 코드 무변경 · 등록 §8-A A-3 문구 한정 (두 GPU 잡 이미 통과)"
   },
   {
    "id": "W1HPC-P203",
@@ -25027,62 +25043,82 @@
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "거부 출력에 입력 경로 표식이 남음 (오류도 사유 코드로 한정) · Windows (Python 3.12.14 · NumPy 2.3.5) 에서 시험 01 · 02 · 17 실패 · 06 오류 (경로 구분자 · 드라이브 없는 루트 · resource 부재 · POSIX 결과와 구분)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 v0.2: 오류 출력 경로 누출 고침 · Windows 이식 (경로 구분자 · resource) 은 그대로 → 부분"
   },
   {
    "id": "W1HPC-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P204 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "등록 §8 '결과 전' 기준이 최종 평가 JSON 열람뿐 — 평가기가 같은 값을 표준출력에도 쓰고 중간 t16 으로도 비교 가능 · 이미 도는 CPU 단계의 처분이 없음 (보완 문장 제안 = 판정문 '권고와 실행 기록')",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "H-P301 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 8f31b77b117c · stable patch-id 3f2e98e2912f)",
    "opened_in": "docs/reviews/codex_review_w1h_prereg_20261215.md",
    "title": "§2-1 '물리 시간 같음' → 목표 시간 같고 실효 안정 시간은 정수 걸음 반올림으로 −0.023 % · §2-2 s202 상단 27.47 h (문서 27.4 h)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P1-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "validate_w1h_new_arm_receipt · check_own_window_w1h 가 등록 14c 격자 (280 × 280) 를 검증하지 않아 12c 격자 (240 × 240) 수신과 nx=240 NPZ 가 EVAL_W1H 에서 GO/GO (window.arm_14c.nx = 240)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P102",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P1-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "EVAL_W1H · check_reuse_binding_w1h · RUN_TAU2_16 이 verify_pins_w1h · w1h_provenance (sha256_after · bytes · 도구 지문 3) · rc == 0 · 14c t16.arm 을 검증하지 않아 구판 도구 산출 · 중간 변조 NPZ 출처 · 변조 생산자 / 1G 도구 · rc=2 가 GO/GO (발사 판으로 도는 r101 · r202 의 구판 혼입 차단에 필수)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P103",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P1-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "등록 §8 항목 1 의 개정 시한 '평가 JSON 열기 전' 이 GPU 끝 뒤 약 8–9 h 먼저 생기는 out_w1h/*.json (기계 관문 · 원점 τ²) · post/t16_w1h_*.json (τ²_geom16) 의 선행 열람을 막지 못함 · 항목 2 의 GPU 팔 무효화 조건이 모호",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPA-P201",
@@ -25093,51 +25129,67 @@
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "PREFLIGHT_VRAM 13.285 GiB 의 간접비 여유 0 · 첫 줄 ≠ 배정에서 free 15,200 MiB (상한 13.4) 통과 · gpu_mem_gb = inf 통과",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15: 코드 무변경 · 등록 §8-A A-3 문구 한정"
   },
   {
    "id": "W1HPA-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P2-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "check_reuse_binding_w1h 의 c1r_roll.status 문자열 일치가 EXACT_FULL_F64 ↔ WITHIN_TOL_FULL_F64 를 오거부 · 6 자리 sigma_rel 엄격 비교 = 판 · SIMD 변경 시 TECH_ERROR 민감 (같은 NumPy · CPU 에서 스레드 1 ↔ 4 비트 같음)",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P2-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "_cli_eval 예외 때 절대 경로 누출 · RUN_TAU2_16 계산 중 입력 삭제 미포착 · HYGIENE_CHECK 가 .out 본문 · 원시 GPU UUID 를 훑지 않음",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P204",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P2-04 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "수신의 damp_* 누락 · 물리 / 설정 칸 (mu_se_se · mu_am_am · arch 등) 미검증 · H1 · H2 같은 state_npz_sha256 허용 · r_gb = False 통과",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P205",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P2-05 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "단독 VERIFY_REUSE 에서 --npz 생략 시 표지 없는 OK · RUN_TAU2_16 의 --expect-npz-sha256 가 선택 인자",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 도구 v0.2 (sha256 6da7bd13…) · 시험 먼저 b482114af (v0.1 에서 41 중 실패 13 · 오류 7 → v0.2 40 통과 + 무거운 1) · 두 창 증거를 v0.2 로 다시 돌려 반례 → TECH / 계산 전 거부 · 정상 GO/GO 그대로 (리포 밖 사본) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "3d3d557cd",
+   "evidence_tests": [
+    "scripts/test_suyoung_3d_wave1h.py"
+   ]
   },
   {
    "id": "W1HPA-P206",
@@ -25148,51 +25200,67 @@
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "리포 밖 서버 제출 · 감시 · 회수 블록과 Taichi CUDA 14c 커널은 [미확인] · 시험 보강 여지",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15: 블록 v0.2 = 가짜 Slurm 건식 71 통과 · 서버 실행 · Taichi CUDA 14c = 지금 도는 GPU 잡이 첫 실제 실행 [미확인]"
   },
   {
    "id": "W1HPA-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P3-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "§1-1 '4 자리 저장값' — 실제는 칸마다 4 · 5 · 6 자리 + float64",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPA-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P3-02 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "§2-1 dx_um 5 · 6 자리 표기 · §2-2 run_s 멱지수 출처 미기재",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPA-P303",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P3-03 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "§8 '묶음 sha256 = 진행 기록' 의 핀 시점 미기재",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "W1HPA-P304",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "W1HPR-P3-04 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (W1H-PREREG-1215 · 리뷰 핀 4d88d1f3b · 원커밋 dc15470cf5b4 · stable patch-id ca3df58c709f) — Antigravity 판정 · Codex verified 아님",
    "opened_in": "docs/reviews/agy_review_w1h_prereg_20261215.md",
    "title": "§3-1 '표시값 = 50 자리 십진' — 실제는 내부 50 자리 계산 뒤 float64",
-   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md"
+   "note": "판정 = Codex HOLD (새 P1 4) · agy GPU 발사 GO / CPU 평가 도구 · 등록 §8 HOLD (새 P1 3) — 두 창 모두 GPU 두 팔 중단 · 재실행 요구 없음 · 14c 결과 파일 열기 전에 P1 을 고치고 CPU 단계를 새 판 도구 하나로 다시 (등록 §8) · 대조표 docs/reviews/rebuttal_compare_w1hprereg_20261215.md · 12-15 고침 = 등록 §8-A (발사 뒤 · 결과 전 개정 · 원문 줄 무변경 · 문턱 · 정의 · 판정표 무변경) · 닫힘 확인 = 두 창 좁은 재확인",
+   "claimed_fixed_sha": "501ce691a",
+   "evidence_tests": [
+    "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+   ]
   },
   {
    "id": "SELF-238",
@@ -25202,7 +25270,7 @@
    "found_by": "claude (12-15 두 창 판정 반입 때 감시 스크립트를 다시 읽어 찾음)",
    "opened_in": "docs/reviews/rebuttal_compare_w1hprereg_20261215.md",
    "title": "Wave 1H 감시 스크립트 (리포 밖 w1h_watch.sh) 가 평가 JSON 이 생기면 기계 · 수송 판정 줄을 바로 찍고, GPU 팔이 도는 동안 생산자 로그 끝 줄 (중간 수치가 섞일 수 있음) 을 보여 준다 — 등록 §8 의 '결과 전' 열람 경계와 충돌",
-   "note": "지금 막는 법 = 1저자 감시를 squeue 만으로 · 평가 잡 보류 (판정 파일이 생기지 않게) · 고칠 것 = 다음 블록 판 (감시 = 큐 · 완료 표지 · 실패 표지만 · 판정 줄 · 생산자 로그 끝 줄 빼기 · SELF-237 의 판 관문과 같은 판)"
+   "note": "지금 막는 법 = 1저자 감시를 squeue 만으로 · 평가 잡 보류 (판정 파일이 생기지 않게) · 고칠 것 = 다음 블록 판 (감시 = 큐 · 완료 표지 · 실패 표지만 · 판정 줄 · 생산자 로그 끝 줄 빼기 · SELF-237 의 판 관문과 같은 판) · 12-15: 블록 v0.2 감시 = 큐 · 표지만 — 서버 적용 뒤 닫음"
   },
   {
    "id": "SELF-239",
@@ -25213,6 +25281,16 @@
    "opened_in": "docs/reviews/coating_stage3b0_c0_diag_20261215/README.md",
    "title": "코팅 C-0 코드 묶음 생성기가 '중립 메타데이터 (고정 시각)' 라고 하지만 gzip 머리에 만든 시각이 들어가 만들 때마다 묶음 sha256 이 달라진다 (내용 16 파일은 같음)",
    "note": "영향 = 묶음 해시로 판을 가리킬 수 없음 (서버는 파일 16 개 sha256 핀으로 확인 → 16/16 맞음 · 계산 영향 0) · 고칠 것 = gzip mtime 0 고정 (다음 도구 판)"
+  },
+  {
+   "id": "SELF-240",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "Wave 1H v0.2 고침 조수 (12-15 · 두 창 지적 아님)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
+   "title": "Wave 1H 평가 출력이 TECH_ERROR 여도 두 시드 비교 수치 (rel_tau2_geom16 등) 를 그대로 담는다 (v0.1 · v0.2 같음) — TECH 뒤 다시 평가해야 할 때 결과 전 열람 경계 (§8-A) 와 부딪힘",
+   "note": "지금 막는 법 = 블록 v0.2 README 의 한 줄 명령 (판정 · 사유 코드만 보기) · 고칠지 = 다음 도구 판에서 TECH 일 때 수치 칸을 비우기 (지금 고치면 기록한 도구 sha256 이 바뀜)"
   }
  ]
 }
