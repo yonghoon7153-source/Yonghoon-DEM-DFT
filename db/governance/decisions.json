@@ -18000,6 +18000,86 @@
       }
     },
     {
+      "id": "D-2026-12-15-dem-req03-gb-theta-uma-amend4-v1-kgy",
+      "schema_version": 2,
+      "kind": "estimand_amendment",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_lpscl_gb_theta_uma_amend4_v1_kgy",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 고각 CSL 입계 셋 — Σ3 (111) [1-10] 70.53° · Σ3 (112) [1-10] 109.47° · Σ5 (210) [001] 53.13° (원시 면내 셀 · 우리가 만든다 · 반사 쌍정)",
+          "V1 · V2 대조 기하 — Xie 2024 쌍정 010_0.25 · 110_0.47 · 111_0.45"
+        ],
+        "tasks": [
+          "gb_separation_work_by_misorientation",
+          "uma_dft_validation_gate"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (omat) · D3(BJ) 사후",
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry — V2 · V3 · V3b 대조"
+        ],
+        "use_cases": [
+          "dem_fem_input (방위차 θ · 게이트를 넘을 때만)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ 카드 — 개정 4 (결과 전): V1 단독 실행 기계만 ibb → kgy (RTX 3090 한 장 · kgy uma env) · 나머지 그대로 · 2 단계 이완은 ibb",
+      "statement": "θ 카드 §1b '기계' 와 '§UMA … ibb uma env' 및 문구 정리 12-11 Q10 의 V1 몫만 바꾼다 — V1 단독 (v1-run → v1-judge) 은 kgy RTX 3090 한 장 · kgy uma env 에서 돌린다. kgy 는 공유 기계라 붙여넣기 블록이 GPU 문턱을 보고 시작하고, python · torch · fairchem-core · ase · numpy 판을 실행 기록에 남기며 결박 고침이 받는 판과 다르면 시작하지 않는다. V1 문턱 · 입력 17 개 결속 · 실제 로드된 체크포인트 하나의 sha256 결속 · 판정 · 봉인 절차는 그대로다. sweep · V3b · V2 · V3 의 기계와 2 단계 이완 (111 · 010r1 · 110 = ibb) 은 바꾸지 않는다. 결박 고침과 kgy 실행 블록은 한 요청서로 Codex · agy 리뷰 (같은 프롬프트) 를 받고 둘 다 GO 뒤에 낸다.",
+      "rationale": "412113 은 결박 검사 거부 (rc 2 · 3 분 · 값 없음) 라 V1 은 아직 0 건이다. ibb 는 111 (3 장) 이 들어가면 우리 계정 qos 5 장이 DEM 2 장과 함께 꽉 차서 1 장 · 2 시간짜리 V1 이 기다린다. kgy 는 RTX 3090 24 GB 한 장 · uma env 가 있고 (ibb uma env 를 이 목록으로 지었다) V1 은 UMA 단일점이라 한 장에 든다. 2 단계 이완은 3 장이 필요해 kgy (한 장) 에 못 간다.",
+      "decision_state": "active",
+      "record_kind": "estimand_amendment",
+      "results_seen": false,
+      "results_seen_note": "θ UMA V1 0 건 (412113 은 거부 · 값 없음) · V3 · V3b 0 건 · 기계만 바꿈",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "amends": [
+        "D-2026-12-08-dem-req03-gb-theta-uma",
+        "D-2026-12-09-dem-req03-gb-theta-uma-amend3-c-decisions"
+      ],
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md",
+        "tools/wad/relax_uma_d3.py",
+        "tools/wad/run_gb_theta_uma_ibb.sbatch"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-15",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-15",
+          "state": "proposed",
+          "by": "claude",
+          "note": "θ V1 을 kgy 로 (권고 · ibb 는 111 이 들어가면 우리 몫 5 장이 꽉 참 · 사용자 'kgy도 후보군이 될 수 있어')"
+        },
+        {
+          "at": "2026-12-15",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-15 KST '이건 kgy로 옮기고 111은 ibb에서 하고 ㅇㅇ' — 질문: θ V1 을 ibb 대신 kgy 에서 돌리는 쪽으로 리뷰 요청서를 쓸까요? (권고: 네 · ibb 는 111 이 들어가면 우리 몫 5 장이 꽉 참)"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-15T12:16:57Z",
+        "commit": "e5933a73971f7dca5e3ea4e52f5b86c66299130d",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-15 KST '이건 kgy로 옮기고 111은 ibb에서 하고 ㅇㅇ' — 질문: θ V1 을 ibb 대신 kgy 에서 돌리는 쪽으로 리뷰 요청서를 쓸까요? (권고: 네 · ibb 는 111 이 들어가면 우리 몫 5 장이 꽉 참)",
+        "decision_digest": "sha256:17fb840ce8beaba38378a364c9a394d45bc426ebd845d50aa9e3a71eebf28c1b"
+      }
+    },
+    {
       "id": "D-2026-12-13-space-k1-lpscl-alpha-t-closed",
       "schema_version": 2,
       "kind": "closure",

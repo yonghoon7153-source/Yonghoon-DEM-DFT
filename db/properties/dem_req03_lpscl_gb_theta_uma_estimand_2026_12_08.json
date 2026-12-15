@@ -260,5 +260,12 @@
   "Q10_V1_단독_선행_범위": "V1 은 1단계 정본 입력 17개 (manifest.json + SHA256SUMS) 및 실제 로드된 단일 체크포인트 파일 SHA-256 1개 결속을 강제한다 (gb_theta_uma.py 반영). Codex 재확인(FJ) 통과 시 V1 단독(ibb GPU 1장)부터 선행 가능하며, sweep/V3b/V2 본 실행은 각 단계 게이트를 따른다.",
   "FJ_V3b_SCF_R1_정합": "V3b (mode=v3b-scf) SCF 점이 R1 (미수렴 · JOB DONE 없음) 에 걸리면 자동 재시도를 수행하지 않는다 (SCF R1 재시도 미지원 → 중단·사용자 확인 · v3b-judge 종료 3 · 1저자 보고). 공용 2단계 R1 헬퍼 (gb_rigid_separation.py prepare --rerun) 는 mode=relax 전용으로 mode=v3b-scf 를 거부하므로, 개정 1 B R1_다시_돌리기 및 개정 2 7_그대로 A⑧ 의 V3b SCF 자동 1회 재시도 문구를 이 결과 전 정합 조항으로 '중단·사용자 확인' 정책에 맞춘다.",
   "안_바뀌는_것": "V1 · V2 · V3 · V3b 수치 문턱 · H_TIE 0.01 Å · 닫는 규칙 §6 · 다섯 면 counts CSV 3종 · 계산 0건 (결과 전)"
+ },
+ "⏩_개정_4_2026_12_15_결과_전 (V1 기계 ibb → kgy · 사용자)": {
+  "status": "active — 사용자 2026-12-15 비준 (*'이건 kgy로 옮기고 111은 ibb에서 하고 ㅇㅇ'* · 결과 전 · V1 계산 0 건 — 412113 은 결박 검사 거부 rc 2 · 3 분 · 값 없음)",
+  "근거": "① 412113 거부 — fairchem 2.21.0 이 패키지 표 파일 (models/uma/Jd.pt · common/quaternion/wigner_d_coefficients.pt) 을 torch.load 로 읽어 결박 검사기가 '체크포인트 여럿' 으로 셌다 (허브 §24 · 고침 = 그 두 파일만 실제 경로 정확 일치 + 해시 기록) ② ibb: 111 (412183 · 3 장) 이 들어가면 우리 계정 qos 5 장이 DEM 2 장과 함께 꽉 차서 V1 (1 장 · 2 시간) 이 기다린다 (12-15 확인) ③ kgy = RTX 3090 24 GB 한 장 · uma env (ibb 의 uma env 는 kgy pip 목록 그대로 지었다 — 판은 실행 때 기록해 대조) · V1 은 UMA 단일점이라 한 장 (ibb 블록도 한 장)",
+  "바뀌는_것": "§1b '기계' 의 V1 몫만 — ibb RTX 3090 한 장 → kgy RTX 3090 한 장 (공유 기계 · Slurm 없음 → 붙여넣기 블록이 GPU 문턱 (다른 계산 프로세스 · 합계 메모리) 을 보고 시작 · 끝나면 봉인 · 회수는 git) · '§UMA … ibb uma env' 의 V1 몫 → kgy uma env (python · torch · fairchem-core · ase · numpy 판을 실행 기록에 남기고, 결박 고침이 받는 판과 다르면 시작하지 않는다) · 문구 정리 12-11 Q10 의 'V1 단독 (ibb GPU 1장)' → 'V1 단독 (kgy GPU 1장)'",
+  "안_바뀌는_것": "V1 문턱 · 1 단계 정본 입력 17 개 (manifest.json + SHA256SUMS) 결속 · 실제 로드된 체크포인트 파일 하나의 sha256 결속 · 판정 (v1-judge --sealed) · 봉인 sha256 을 카드 · open_items 에 적는 절차 · sweep · V3b · V2 · V3 의 기계 (ibb 그대로 · 바꾸려면 따로 정함) · 2 단계 이완 (111 · 010r1 · 110) 은 ibb",
+  "리뷰": "결박 고침 (relax_uma_d3.py) 과 kgy 실행 블록을 한 요청서로 Codex · agy 에 같은 프롬프트 (반박 두 곳 규칙) — Codex GK 의 GO 는 ibb 블록이었다 · 둘 다 GO 뒤에 kgy 블록을 사용자에게 준다"
  }
 }
