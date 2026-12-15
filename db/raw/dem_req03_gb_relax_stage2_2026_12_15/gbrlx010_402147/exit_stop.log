@@ -1,0 +1,4 @@
+[2026-12-15 16:59:04 KST] 시작 — 잡 402147 · ~/work/ibb_jobs/gbrlx010_402147 · 02_open_relax · prefix 02_open_relax · .bfgs 6144005 B · --at 2026-12-15T19:15 · --late 2026-12-15T19:40 · --end 2026-12-15T19:58
+[2026-12-15 19:15:10 KST] EXIT 생성 ~/work/ibb_jobs/gbrlx010_402147/02_open_relax.EXIT · BFGS 줄 79
+[2026-12-15 19:16:10 KST] 결과: stopped · 멈춤 문구 있음 · EXIT 먹음 · .bfgs 있음 6144005 B · EXIT 뒤 1 분 · 잡  · rc 0
+[2026-12-15 19:16:10 KST] STOPPED.txt: STOP 02_open_relax rc=4 (bfgs converged 없음 — 카드 R1 · 뒤 단계는 안 돌린다)

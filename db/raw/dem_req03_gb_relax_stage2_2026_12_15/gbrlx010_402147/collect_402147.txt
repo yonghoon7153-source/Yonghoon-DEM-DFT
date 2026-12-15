@@ -1,0 +1,8 @@
+JOB=402147 gbrlx010 · 010_0.25 · 회수 2026-12-15T10:49:33Z
+VERDICT=EXIT_STOP
+DONE=RC=4 WALL_S=516010
+STOPPED=STOP 02_open_relax rc=4 (bfgs converged 없음 — 카드 R1 · 뒤 단계는 안 돌린다)
+SEAL=SHA256SUMS sha256 efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a · sha256sum -c 통과
+PSEUDO_NOW=ok (~/work/pseudo · PSEUDO_SHA256 · 회수 시각)
+EXIT_LEFT=없음
+SKIPPED=tmp_02_open_relax(d) 
