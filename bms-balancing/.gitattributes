@@ -337,3 +337,7 @@ reviews/review_reil_c4b_scope_20261208/** -text
 evidence/reil_c4b_runn1_20261208/** -text
 # 2026-12-08 반입 (1저자 발송 · 이번 회차 agy 한 창): REIL-COBYQA-START-v1 발견 검토 회신 — agy (CONFIRMED_IF · F1–F4 CONFIRMED · F5 PARTIAL · 조건 CS-IF1–IF2 · 비차단 CS-N1–N3 · [agy · 대조 중]) · 대상 커밋 785c96f · 등록 변경 · 재실행 승인 아님 · ZIP 에 코드 없음 · agy/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
 reviews/review_reil_cobyqa_start_20261208/** -text
+# 2026-12-15 반입: REIL-COBYQA-OPTS-v1 검토 회신 — codex (NOT_EVALUATED · 대상 커밋이 검토 기기에 없어 접수 단계 중지 · 집계하지 않음) · 뒤에 올 다른 창 회신도 같은 폴더 아래 · ZIP 에 코드 없음 · <창>/ = ZIP 원본 + originals/ (안전 풀기) — bytes 그대로
+reviews/review_reil_cobyqa_opts_20261215/** -text
+# 2026-12-15: REIL-COBYQA-OPTS-v1 오프라인 검토 자료의 빌더 · 목록 (README · MANIFEST · TREES · ZIP sha) — 같은 커밋에서 같은 바이트로 다시 만든다 · 검토자는 실행하지 않음 — bytes 그대로
+evidence/reil_cobyqa_opts_offline_20261215/** -text
