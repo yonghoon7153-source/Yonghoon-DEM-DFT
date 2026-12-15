@@ -1,0 +1,32 @@
+[S0] PINS_SELFCHECK_HYGIENE
+  pin_ok scripts/suyoung_3d_wave1h.py bytes=56923 sha16=c19de0441508b16d
+  pin_ok scripts/suyoung_3d_wave1g.py bytes=172201 sha16=2ed364ecbaee3732
+  pin_ok scripts/suyoung_3d_am_benchmark.py bytes=275790 sha16=76d0cf3a794732de
+  pin_ok scripts/suyoung_3d_stage4_dev.py bytes=90037 sha16=3556aa8f3ecc807a
+  pin_ok scripts/additives.py bytes=104659 sha16=e22782501ddb0d2b
+  self_check w1h=CHECK_W1H_OK w1g=CHECK_W1G_OK plan_sha16=71f55554bace9d5d
+  target_hygiene_ok docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md bytes=42284 cr=0 bom=False hits=0
+  target_hygiene_ok scripts/suyoung_3d_wave1h.py bytes=56923 cr=0 bom=False hits=0
+  target_hygiene_ok scripts/test_suyoung_3d_wave1h.py bytes=42100 cr=0 bom=False hits=0
+[S1] Q1_PRODUCER_ARGS_PARITY
+  args_parity_ok w1g_m3_mu25_v0025_12c_s101->w1h_m3_mu25_v0025_14c_s101 diff5=['--cells', '--label', '--name', '--out', '--save-state'] stage1_receipt_common=23/23
+  args_parity_ok w1g_m3_mu25_v0025_12c_s202->w1h_m3_mu25_v0025_14c_s202 diff5=['--cells', '--label', '--name', '--out', '--save-state'] stage1_receipt_common=23/23
+[S2] Q2_REUSE_PINS_AND_NUMERICAL_SENSITIVITY
+  reuse_pin_ok w1g_m3_mu25_v0025_12c_s101 npz_bytes=895260353 c1r=WITHIN_TOL_FULL_F64(2.394e-14) near_4dp_half=[(2, 0.0749), (5, 0.0502), (8, 0.0591), (10, 0.0028)]
+  reuse_pin_ok w1g_m3_mu25_v0025_12c_s202 npz_bytes=895010808 c1r=WITHIN_TOL_FULL_F64(4.495e-14) near_4dp_half=[(2, 0.0467), (7, 0.066), (13, 0.0702)]
+  fv_solver_threads_1_vs_4_bit_identical=True iters=161 sigma_rel=0.168369613725
+[S3] GATE_BOUNDARIES_AND_REFUSALS
+  strict_boundaries_6of6=HOLD nonperc_1of16=HOLD fv_nonconv=TECH origin_diff=TECH c1r_forge=TECH cut_win=TECH midrun_mut=TECH
+[S4] ADVERSARIAL_COUNTEREXAMPLES
+  CE1_P1_01_wrong_12c_grid_on_14c_arm: mech=GO trans=GO both_go=True h1_nx=240
+  CE2_P1_02_14c_bad_provenance_and_tools: mech=GO trans=GO both_go=True
+  CE3_P1_02_12c_recompute_bad_provenance_and_tools: status=OK reasons=[]
+  CE4_P2_02_c1r_exact_vs_within_tol: status=TECH_ERROR reasons=['c1r_status_differs']
+  CE5_CE6_CE7_P2_04: missing_damp_wrong_phys=GO dup_h1_h2_npz_sha=GO rgb_bool_false=GO
+  CE8_CE9_P2_01_vram: row0_busy_15200_ok=True(cap=13.4,row0_assigned=False) gpu_mem_inf_ok=True(cap=20.4)
+  CE10_CE11_CE13_P2_03: cli_eval_leaks_path=True midrun_delete_uncaught=FileNotFoundError dot_out_hygiene_status=HYGIENE_OK
+  CE14_P2_05_verify_reuse_no_npz: rc=0 status=OK has_npz_checked=False
+[S5] Q7_ARITHMETIC_AND_LADDER
+  s5_ladder_5rows_20cells_exact=True
+  s2_s3_arith_ok p_run=(3.842,3.691) ram_lb_gib=20.3991->56GiB fv_err_12c=(-0.54%,-0.66%)
+VERIFY_W1H_PREREG_ALL_OK
