@@ -7,7 +7,7 @@ letter: GJ
 track: wad
 channel: claude
 kind: reconcile
-status: agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시 재검 · 기존 209건 오봉인 0건 & Q2 통과 · ZIP 137/137 & 반례 4/4 일치 · relax_uma_d3 P0-1 1묶음 + P2 2건 처분 착수)
+status: agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시 재검 · R11 relax_uma_d3.py 1파일 수정 완료 a01e4a64d · gb_theta_uma/러너 무변경 · 187/355/142/158 · 변이 57/57 RED · 256건 오봉인 0건 · 12차 GK 프롬프트 발송 준비 끝)
 confidence: high
 verificationStatus: unverified
 explored: false
@@ -34,4 +34,4 @@ evidenceScope: multi-source-primary
 | **P2-2** · `_TrackedWeightsMixin` 내부 `_metadata` 조회는 가중치 읽기로 미집계 (`relax_uma_d3.py:386–395`) | P2 (비차단) | V1 단독 | `__getitem__`/`get` 에서 `key == "_metadata"` 인 경우 `inner_reads` 집계 제외(`meta_only_*` 차단, `meta_model_none` 및 `meta_peek_none` 유지) |
 
 ## 2. 다음 절차
-- **`tools/wad/relax_uma_d3.py` 단일 파일만** 수정 (`gb_theta_uma.py` · 러너 `73ab9b9d…` 무변경 유지) 후 마지막 12차 좁은 재확인 (`GK`) → GO 즉시 3트랙 전원 GO로 **Claude 정본 브랜치 복귀**.
+- ✅ **R11 수정 완료 (a01e4a64d · 코드 기준 `a01e4a64d`)**: **`tools/wad/relax_uma_d3.py` 단일 파일만 수정** (`gb_theta_uma.py` `b7230a7b…` · `run_gb_theta_uma_ibb.sbatch` `73ab9b9d…` 바이트 동일·무변경 유지) — 유일 차단 `P0-1` (`_extra_state` 접두어 충돌 거부 + `version_only` 명시 예외 외 1:1 전수 일치) + 비차단 `P2-1`/`P2-2` 전건 해결 (`187/187` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · 256건 오봉인 0건) → 마지막 12차 좁은 재승인 프롬프트 `kb/reviews/codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` 작성.
