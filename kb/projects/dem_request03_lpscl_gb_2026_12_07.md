@@ -540,3 +540,37 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && echo "✅ 냈다 (gbrlx110 $J) — 감시: watch -n 30 'VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh $J'" \
 ) || { RC=$?; if [ "$RC" = 11 ]; then echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (접수 여부 미확인, 큐 확인 후 재제출)"; else echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; fi; false; }
 ```
+
+## 20. `402147` 한도 (12-15 19:55 KST) 전 EXIT 정지 블록 — 세우기만 · 잇기는 1저자 결정 뒤 따로
+
+- **실측 12-15 16:31:09 KST (사용자 watch):** RUNNING `5-20:35:51 / 6-00:00:00` · `gpu03` · `01_gb_relax` 끝 · `02_open_relax` BFGS 74 · 최대 성분 힘 `0.0557 eV/Å` (문턱 `0.0257`) · 크기 `0.0738` · GPU 장마다 `21.5 GB` (지금 = 최대 · R0 `16.94` 보다 `+4.6 GB`).
+- **일정 어림 (판정 아님):** 한도 = 12-09 19:55:18 + 6 일. 스텝당 ≈ 46 분 (BFGS 35 → 74 = 12-14 10:26 → 12-15 16:31) → 한도까지 ≈ 4 스텝 · 힘 성분 `0.0703 → 0.0557` (39 스텝) — 한도 안 수렴은 안 된다. 같은 기울기면 ≈ 80 스텝 (≈ 60 시간) 더.
+- **끊기면:** 러너 이어 돌리기 규칙은 덜 끝난 `02` 를 처음부터 (BFGS 74 스텝 ≈ 57 시간 버림). Slurm 이 끊은 계산은 QE 가 restart 를 보장하지 않는다 (INPUT_PW `restart_mode` · 메모리의 wfc · SCF 상태가 안 남는다) — 그때 잇는 길은 마지막 `ATOMIC_POSITIONS` 에서 새 입력 (헤세 행렬 초기화) 뿐.
+- **EXIT 로 세우면 (QE 7.4.1 소스 확인 · `check_stop.f90` · `run_pwscf.f90` · `electrons.f90` · `move_ions.f90`):** `<prefix>.EXIT` 를 pw.x 폴더에서 먼저 · 없으면 outdir 에서 찾고 SCF 반복마다 본다 · 찾으면 지우고 `Program stopped by user request` · SCF 상태 저장 · `punch('config')` · 셸 rc 0 → 러너는 `ok_out` 실패로 `STOPPED` rc 4 · `tmp_02_open_relax` 를 안 지운다 (성공 때만 지운다) → `.bfgs` (BFGS 이력) · `.save` · wfc 가 남아 `restart_mode='restart'` 로 이력째 이을 수 있다. 같은 폴더를 `RUN_DIR` 로 다시 내면 러너가 '끝까지 돌고 실패한 단계' 로 거부한다 (처음부터 자동으로 안 돈다).
+- **이 블록은 세우기만 한다.** 잇기 (restart 입력 · 새 폴더 · 봉인 · 개정) 는 1저자 결정 뒤 따로 · `gbrlx111` 순서도 그때.
+- 도구 `tools/wad/exit_stop_relax_ibb.sh` (selftest 31/31 · 변이 3/3 빨강 — 남은 EXIT 지우기 · 늦음 점검 · 빈 squeue 에 끝내기) · 블록 시험 `tools/wad/test_exit_stop_402147_block.sh`.
+- 시각: EXIT 19:15 (한도 40 분 전 · SCF 반복 몇 분 + wfc 쓰기 + NFS 지연 여유) · 19:40 넘으면 안 만든다 · 19:58 에 확인을 끝낸다.
+
+```bash
+set +H
+# 402147 (gbrlx010 · 02_open_relax) 를 한도 19:55 전 19:15 KST 에 EXIT 파일로 세운다 — 세우기만 (잇기는 1저자 결정 뒤 따로) · worktree 는 안 바꾼다
+B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; J=402147; D=$HOME/work/ibb_jobs/gbrlx010_402147
+T=$HOME/work/ibb_jobs/exit_stop_relax_ibb.sh; EXP=5d1de8163a227968556673cbe7fa23838b19292459b92bc7092efbe1fcc3f658
+A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-15T19:40 --end 2026-12-15T19:58"
+( echo "== ① 도구 받기 — 메인 저장소 FETCH_HEAD 에서 파일 하나 (worktree · ~/work/wt_gbsep 는 안 바꾼다)" \
+ && git -C "$MAIN" fetch -q origin "$B" \
+ && git -C "$MAIN" show "FETCH_HEAD:tools/wad/exit_stop_relax_ibb.sh" > "$T.new" \
+ && { [ "$(sha256sum "$T.new" | awk '{print $1}')" = "$EXP" ] || { echo "⛔ 도구 sha256 이 다르다 — 멈춘다"; rm -f "$T.new"; false; }; } \
+ && mv -f "$T.new" "$T" \
+ && echo "== ② 점검 (EXIT 안 만듦 · 잡 RUNNING · .bfgs 있음 · EXIT 없음 · 지금 < 19:40)" \
+ && bash "$T" $A --check \
+ && echo "== ③ tmux x402147 로 띄움 — 19:15 에 EXIT · 결과는 ~/work/ibb_jobs/gbrlx010_402147/exit_stop.log" \
+ && { command -v tmux >/dev/null || { echo "⛔ tmux 가 없다 — 대신 19:15 에 손으로 한 줄: : > \$HOME/work/ibb_jobs/gbrlx010_402147/02_open_relax.EXIT"; false; }; } \
+ && { ! tmux has-session -t x402147 2>/dev/null || { echo "⛔ tmux 세션 x402147 이 이미 있다"; false; }; } \
+ && tmux new-session -d -s x402147 "bash $T $A; sleep 900" \
+ && sleep 3 && tmux has-session -t x402147 \
+ && echo "✅ 띄움 — 확인: tail -3 \$HOME/work/ibb_jobs/gbrlx010_402147/exit_stop.log" )
+```
+
+- 확인: 띄운 직후 `tail -3 $HOME/work/ibb_jobs/gbrlx010_402147/exit_stop.log` 에 '시작 —' 한 줄 · 19:40 쯤 '결과: stopped · 멈춤 문구 있음 · EXIT 먹음 · .bfgs 있음' (rc 0) · 기존 watch 는 그대로 (`02_open_relax [멈춤]` · `⚠ 멈춤 STOP 02_open_relax rc=4 …` 가 정상).
+- rc 뜻: 2 = 점검 거부 (EXIT 안 만듦) · 5 = 잡이 먼저 끝남 · 6 = 19:40 까지 RUNNING 확인 못 함 (안 만듦) · 7 = QE 가 안 먹음 (EXIT 지움 · 한도에 끊김) · 8 = 19:58 에도 RUNNING (EXIT 남김 · 사람이 봄).
