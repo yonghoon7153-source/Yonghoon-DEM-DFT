@@ -1,0 +1,253 @@
+diff --git a/tools/wad/relax_uma_d3.py b/tools/wad/relax_uma_d3.py
+index 1ef5bf338..fc012024c 100644
+--- a/tools/wad/relax_uma_d3.py
++++ b/tools/wad/relax_uma_d3.py
+@@ -28,6 +28,9 @@ W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg
+ 
+ ⛔ 못 하는 것: **이완 모드는** W 를 내지 않는다 (W 는 --w_from · 이완 에너지는 원출력 로그에만 — 결과표·W·후보 선택·게이트 조정에 쓰지 않는다 · 카드 v5 S3 전 예외 규칙) ·
+   turbo 모드는 받지 않는다 (카드 결박 = default) · 3체 D3 를 켜지 않는다 · 셀을 풀지 않는다.
++  UMA 결박의 패키지 보조 파일 예외 (models/uma/Jd.pt · …/quaternion/wigner_d_coefficients.pt · realpath 상대 경로 일치) 는 CPU 실제 로더
++  (fairchem-core 2.21.0) 로만 확인했다 — CUDA 전용 경로 (GPU custom kernel · umas_fast_gpu) 가 다른 파일을 torch.load 하면 지금처럼 거부한다 ·
++  보조 파일 바이트를 판 고정 sha 와 대조하지 않는다 (relpath · sha256 · count 를 증거에 남길 뿐).
+ """
+ import argparse
+ import collections
+@@ -190,6 +193,27 @@ _ALLOWED_BASE_WEIGHT_RULES = frozenset((
+     "strip_active_prefix(model.)+strip(module.,_orig_mod.)",
+ ))
+ _LIVE_RUNTIME_BUFFERS_SUFFIX = "+live_runtime_buffers"
++# fairchem 패키지 보조 파일 — 모델을 지을 때 읽는 회전 상수 표 (escn_md · quaternion · custom kernel · 체크포인트 아님 · 2026-12-15 잡 412113 거부 원인).
++# realpath 가 realpath(dirname(fairchem.core.__file__)) 아래 이 상대 경로와 정확히 같을 때만 보조로 센다 (이름만 같은 파일 · 다른 폴더 · 밖으로 가는 링크 = 보조 아님).
++_UMA_AUX_PKG_RELPATHS = ("models/uma/Jd.pt", "models/uma/common/quaternion/wigner_d_coefficients.pt")
++
++
++def _pkg_root_of(mod):
++    """realpath(dirname(mod.__file__)) · __file__ 이 없으면 (가짜 모듈) None = 보조 예외 없음."""
++    f = getattr(mod, "__file__", None)
++    return os.path.realpath(os.path.dirname(f)) if isinstance(f, str) and f else None
++
++
++def _pkg_relpath(rp, pkg_root):
++    """rp (realpath) 가 pkg_root 안이면 '/' 로 이은 상대 경로 · 밖이거나 못 가르면 None."""
++    if not (isinstance(rp, str) and rp and isinstance(pkg_root, str) and pkg_root):
++        return None
++    try:
++        if os.path.commonpath([rp, pkg_root]) != pkg_root:
++            return None
++    except ValueError:
++        return None
++    return os.path.relpath(rp, pkg_root).replace(os.sep, "/")
+ 
+ 
+ def _norm_weight_key(key, extra_strip=()):
+@@ -1530,6 +1554,8 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+         _in_hash = [False]
+         load_unit_ok, torch_load_ok, failed_loads = [], [], []
+         io_ckpt_reads, io_bin_reads, io_ckpt_writes, io_writes = [], [], [], []
++        aux_loads = []                     # 패키지 보조 파일 torch.load (체크포인트 증명 · 가중치 스냅샷 밖 · 변조 검사는 같다)
++        _pkg_root = _pkg_root_of(fc)
+ 
+         def _is_ckpt_name(path_str):
+             return path_str.lower().endswith(_CKPT_EXTS)
+@@ -1537,6 +1563,15 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+         def _is_hex_sha(val):
+             return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val)
+ 
++        def _names(paths):
++            """거부 문구용 이름 (홈 경로 없음): 패키지 안 = fairchem.core/<상대 경로> · 밖 = 파일 이름 (64 자리 blob 이름은 앞 12 자리)."""
++            out = []
++            for p in paths:
++                rel = _pkg_relpath(p, _pkg_root)
++                b = os.path.basename(p) if isinstance(p, str) else "?"
++                out.append(f"fairchem.core/{rel}" if rel is not None else (b[:12] + "…" if _is_hex_sha(b) else b))
++            return ", ".join(out)
++
+         def _is_non_ckpt_aux(rp, sfile):
+             low = sfile.lower()
+             if low.endswith(_NON_CKPT_EXTS) or "/.locks/" in rp or (os.sep + ".locks" + os.sep) in rp:
+@@ -1720,6 +1755,11 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+                             or (consumed_sha is None)
+                             or (post_sha != consumed_sha)
+                         )
++                        aux_rel = _pkg_relpath(rp, _pkg_root) if tag_ == "load" else None
++                        if aux_rel in _UMA_AUX_PKG_RELPATHS:
++                            # 허용 목록 보조 파일 = 체크포인트 아님 — 따로 기록하고 결과를 그대로 돌려준다 (검사 · 감싸기 없음)
++                            aux_loads.append({"relpath": aux_rel, "consumed_sha256": consumed_sha, "tampered": bool(tampered)})
++                            return res
+                         if tag_ == "load":
+                             ckpt_info = _inspect_checkpoint_load_result(res, torch)
+                             weight_snaps = ckpt_info["snapshots"]
+@@ -1776,6 +1816,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+                             "unparsed_containers": unparsed_containers,
+                             "raw_tensor_keys": raw_tensor_keys,
+                             "rejected_top_level": rejected_top_level,
++                            "top_type": type(res).__name__,
+                         })
+                         return ret_res
+                     return _wrap
+@@ -1813,7 +1854,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+                             attr_bad.append(sv)
+         unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok if r.get("path")))
+         torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok if r.get("path")))
+-        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))
++        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in _UMA_AUX_PKG_RELPATHS))
+         torch_weight_ok = [
+             r for r in torch_load_ok
+             if r.get("weight_snapshots") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))
+@@ -1822,7 +1863,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+         all_proven = list(dict.fromkeys(verified_paths + unit_paths + torch_paths + attr_paths))
+         conflicts = []
+         if failed_loads:
+-            conflicts.append(f"체크포인트 로드 실패 이력 {len(failed_loads)} 건 존재 (부분 실패 · 캐시/폴백 거부)")
++            conflicts.append(f"체크포인트 로드 실패 이력 {len(failed_loads)} 건 존재 (부분 실패 · 캐시/폴백 거부 · {_names([r.get('path') for r in failed_loads])})")
+         if any(r.get("tampered") for r in load_unit_ok + torch_load_ok):
+             conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀌었거나 열린 핸들과 경로가 불일치")
+         if any(r.get("path") is None for r in load_unit_ok + torch_load_ok):
+@@ -1832,16 +1873,38 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+         if len(unit_paths) > 1:
+             conflicts.append(f"load_predict_unit 이 여러 파일 ({len(unit_paths)} 개) 을 읽음")
+         if len(torch_paths) > 1:
+-            conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함")
++            conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함 ({_names(torch_paths)})")
+         if len(torch_weight_ok) == 0:
+             if torch_load_ok:
+-                conflicts.append("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 (보조 설정/원시 바이트 거부)")
++                top_types = ", ".join(sorted({str(r.get("top_type")) for r in torch_load_ok}))
++                conflicts.append("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 (보조 설정/원시 바이트 거부 · 최상위 형 " + top_types + ")")
+             elif load_unit_ok:
+                 conflicts.append("load_predict_unit 호출 중 실제 torch.load 가중치 역직렬화가 0건 (인프로세스 캐시/미검증 재사용 거부)")
+             else:
+                 conflicts.append("성공한 torch.load 가중치 역직렬화 0건 (경로 속성 단독 · 원시 읽기 거부)")
+         if len(all_proven) > 1:
+             conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
++        in_pkg = [p for p in all_proven if _pkg_relpath(p, _pkg_root) is not None]
++        if in_pkg:
++            conflicts.append(f"체크포인트로 읽힌 파일이 fairchem 패키지 폴더 안에 있음 ({_names(in_pkg)}) — 보조 예외는 허용 목록 상대 경로뿐")
++        aux_by_rel = {}
++        for r in aux_loads:
++            a_ = aux_by_rel.setdefault(r["relpath"], {"shas": set(), "count": 0, "tampered": False})
++            a_["shas"].add(r["consumed_sha256"])
++            a_["count"] += 1
++            a_["tampered"] = a_["tampered"] or r["tampered"]
++        for r in io_ckpt_reads:               # open() 으로 읽힌 바이트도 같은 sha 여야 한다 (읽기 시점 ≠ 소비 바이트 거부)
++            rel_ = _pkg_relpath(r["path"], _pkg_root)
++            if rel_ in aux_by_rel:
++                aux_by_rel[rel_]["shas"].add(r["sha256"])
++        aux_package_loads = []
++        for rel_, a_ in aux_by_rel.items():
++            one = next(iter(a_["shas"])) if len(a_["shas"]) == 1 else None
++            if a_["tampered"]:
++                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 이 로딩 중 바뀌었거나 열린 핸들과 경로가 불일치")
++            elif not _is_hex_sha(one):
++                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 을 읽을 때마다 바이트 sha256 이 다름 ({len(a_['shas'])} 가지)")
++            aux_package_loads.append({"relpath": rel_, "sha256": one if (_is_hex_sha(one) and not a_["tampered"]) else None, "count": a_["count"]})
+         merged_snaps = {}
+         merged_pure_extra = {}
+         merged_accessed = set()
+@@ -1943,6 +2006,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
+                      "loaded_checkpoint_conflicts": conflicts,
+                      "loaded_checkpoint_evidence": {"load_unit": unit_paths, "torch_load": torch_paths, "attr": attr_paths,
+                                                     "io_ckpt_reads": io_read_paths, "failed_loads": len(failed_loads),
++                                                    "aux_package_loads": aux_package_loads,
+                                                     "successful_loads": len(torch_weight_ok) if ok_proven else 0,
+                                                     "verified_load_kind": verified_kind if ok_proven else None,
+                                                     "verified_read_sha256": disk_sha if ok_proven else None,
+@@ -2721,7 +2785,15 @@ def _selftest():
+         def _probe_uma_loader(mode):
+             ld = os.path.join(T, f"uma_ld_{mode}")
+             os.makedirs(ld, exist_ok=True)
+-            fa = os.path.join(ld, "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_state_dict") else "a.pt")
++            pk = os.path.join(ld, "site", "fairchem", "core") if mode.startswith("pkg_") else None   # 412113: 가짜 패키지 폴더 + 보조 파일 둘
++            for rel_, raw_ in ((zip(_UMA_AUX_PKG_RELPATHS, (b"jd-table-v1", b"wigner-table-v1"))) if pk else ()):
++                os.makedirs(os.path.dirname(os.path.join(pk, rel_)), exist_ok=True)
++                open(os.path.join(pk, rel_), "wb").write(raw_)
++            if mode == "pkg_aux_symroot":                       # 링크된 경로로 import 한 패키지 (클러스터 링크 홈 꼴) — realpath 로 가른다
++                os.symlink(os.path.join(ld, "site"), os.path.join(ld, "site_link"))
++                pk = os.path.join(ld, "site_link", "fairchem", "core")
++            fa = os.path.join(pk if mode == "pkg_ckpt_inside" else ld,
++                              "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_state_dict") else "a.pt")
+             fb = os.path.join(ld, "b.pt")
+             raw_a = b"new-state-A"
+             raw_b = b"old-state-B"
+@@ -2735,10 +2807,17 @@ def _selftest():
+                     par_, ch_ = n_.rsplit(".", 1)
+                     setattr(mods[par_], ch_, mods[n_])
+             mods["fairchem.core"].__version__ = "test"
++            if pk and mode != "pkg_nofile":
++                mods["fairchem.core"].__file__ = os.path.join(pk, "__init__.py")
+             mods["torch"].__version__ = "test"
+             mods["torch"].version = _types.SimpleNamespace(cuda=None)
+             def _tload(fp_):
+                 data = fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
++                if pk and str(fp_).endswith(("Jd.pt", "wigner_d_coefficients.pt", "other.pt", "_link.pt")):
++                    if mode == "pkg_aux_tamper" and str(fp_).endswith("Jd.pt"):
++                        open(fp_, "ab").write(b"!")             # 읽은 뒤 · 사후 해시 전에 바뀜
++                    arr_ = np.frombuffer(data, dtype=np.uint8).copy()
++                    return {"C_l2_palette": arr_} if "wigner" in str(fp_) else [arr_]   # 실제 꼴: wigner = 텐서 사전 · Jd = 목록
+                 if mode in ("failed", "failed_fallback_attr", "unit_inner_failed"):
+                     raise ValueError("load failed")
+                 if mode in ("config_only", "unit_inner_config_only"):
+@@ -2816,6 +2895,27 @@ def _selftest():
+                 return _types.SimpleNamespace(checkpoint_path=str(p_), weights=w_)
+             mods["fairchem.core.pretrained_mlip"].load_predict_unit = _lpu
+             def _gpu(name, **kw):
++                if pk:                                          # 모델 짓기 = Jd.pt ×2 · wigner ×1 (fairchem 2.21.0 실측 꼴) + 경우별 한 가지
++                    jd_, wg_ = (os.path.join(pk, r_) for r_ in _UMA_AUX_PKG_RELPATHS)
++                    oth_ = os.path.join(pk, "models", "uma", "other.pt")
++                    if mode == "pkg_jd_link_out":                # 패키지 Jd.pt → 밖 파일 링크 (realpath = 밖)
++                        os.replace(jd_, os.path.join(ld, "Jd_real.pt"))
++                        os.symlink(os.path.join(ld, "Jd_real.pt"), jd_)
++                    mods["torch"].load(jd_)
++                    if mode == "pkg_aux_swap":                   # 두 번 읽는 사이에 바이트가 바뀜 (각 읽기는 앞뒤 해시 일치)
++                        open(jd_, "wb").write(b"jd-table-v2")
++                    mods["torch"].load(jd_)
++                    mods["torch"].load(wg_)
++                    if mode in ("pkg_other", "pkg_link_in_other"):
++                        open(oth_, "wb").write(open(wg_, "rb").read())
++                    extra_ = {"pkg_jd_outside": os.path.join(ld, "Jd.pt"), "pkg_other": oth_,
++                              "pkg_link_in_other": os.path.join(ld, "other_link.pt"), "pkg_link_in_jd": os.path.join(ld, "jd_link.pt")}.get(mode)
++                    if mode == "pkg_jd_outside":
++                        open(extra_, "wb").write(open(jd_, "rb").read())
++                    elif mode in ("pkg_link_in_other", "pkg_link_in_jd"):
++                        os.symlink(oth_ if mode == "pkg_link_in_other" else jd_, extra_)
++                    if extra_:
++                        mods["torch"].load(extra_)
+                 if mode in ("unit_nested_state_dict", "cached_unit_no_load", "unit_inner_failed", "unit_inner_config_only"):
+                     return mods["fairchem.core.pretrained_mlip"].load_predict_unit(fa)
+                 if mode == "failed":
+@@ -3058,6 +3158,35 @@ def _selftest():
+                bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None
+                and ev_b["successful_loads"] == 0 and ev_b["weights_match"] is False,
+                inf_b.get("loaded_checkpoint_conflicts"))
++        # 412113 (2026-12-15): fairchem 패키지 보조 파일 — realpath 가 허용 목록 상대 경로일 때만 체크포인트 증명 밖 (변조 검사는 같다)
++        want_aux = [{"relpath": _UMA_AUX_PKG_RELPATHS[0], "sha256": hashlib.sha256(b"jd-table-v1").hexdigest(), "count": 2},
++                    {"relpath": _UMA_AUX_PKG_RELPATHS[1], "sha256": hashlib.sha256(b"wigner-table-v1").hexdigest(), "count": 1}]
++        for ok_px in ("pkg_aux_ok", "pkg_aux_symroot"):
++            calc_px, inf_px, sha_px = _probe_uma_loader(ok_px)
++            ev_px = inf_px["loaded_checkpoint_evidence"]
++            ck(f"412113 make_calc UMA ({ok_px} · 패키지 보조 Jd.pt ×2 · wigner ×1 + 체크포인트) → 충돌 0 · 결박 · aux_package_loads = relpath · sha256 · count",
++               inf_px["loaded_checkpoint_conflicts"] == [] and inf_px["loaded_checkpoint_sha256"] == sha_px and ev_px["weights_match"] is True
++               and ev_px["aux_package_loads"] == want_aux and ev_px["torch_load"] == [inf_px["loaded_checkpoint_path"]]
++               and ev_px["io_ckpt_reads"] == [inf_px["loaded_checkpoint_path"]], (inf_px["loaded_checkpoint_conflicts"], ev_px.get("aux_package_loads")))
++        _, inf_pl, _ = _probe_uma_loader("pkg_link_in_jd")
++        ck("412113 밖 링크 → 패키지 Jd.pt: realpath = 허용 파일 자체 → 보조 (count 3 · 거부 아님)",
++           inf_pl["loaded_checkpoint_conflicts"] == [] and inf_pl["loaded_checkpoint_evidence"]["aux_package_loads"][0]["count"] == 3,
++           (inf_pl["loaded_checkpoint_conflicts"], inf_pl["loaded_checkpoint_evidence"].get("aux_package_loads")))
++        for bad_px, want_px, only_px in (
++            ("pkg_nofile", "torch.load 가 여러 파일 (3 개)", False),        # __file__ 없음 = 예외 근거 없음 → 412113 거부 그대로
++            ("pkg_jd_outside", "torch.load 가 여러 파일 (2 개)", False),    # 이름만 같은 밖 Jd.pt
++            ("pkg_other", "fairchem 패키지 폴더 안에 있음 (fairchem.core/models/uma/other.pt)", False),
++            ("pkg_link_in_other", "fairchem 패키지 폴더 안에 있음 (fairchem.core/models/uma/other.pt)", False),
++            ("pkg_jd_link_out", "torch.load 가 여러 파일 (2 개)", False),   # 패키지 Jd.pt → 밖 링크 (realpath = 밖)
++            ("pkg_ckpt_inside", "fairchem 패키지 폴더 안에 있음 (fairchem.core/a.pt)", True),
++            ("pkg_aux_tamper", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 이 로딩 중 바뀌었거나", True),
++            ("pkg_aux_swap", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 을 읽을 때마다 바이트 sha256 이 다름", True),
++        ):
++            _, inf_bx, _ = _probe_uma_loader(bad_px)
++            cs_bx = inf_bx["loaded_checkpoint_conflicts"]
++            ck(f"⛔음성 412113 make_calc UMA ({bad_px}) → '{want_px[:40]}' {'(단독 충돌)' if only_px else ''} · loaded_checkpoint_path=None",
++               any(want_px in c for c in cs_bx) and (len(cs_bx) == 1 or not only_px) and inf_bx["loaded_checkpoint_path"] is None
++               and not any(T in c for c in cs_bx), cs_bx)                # 거부 문구에 절대 경로 없음 (패키지 상대 경로 · 파일 이름만)
+         # FY P0-1 양성: dual_control · dual_bare_control · full_pair_control 모두 state_dict 2키 매칭 (norm.running_mean 제외 금지)
+         for fy_ok_m, want_extra in (
+             ("dual_control", ["runtime_buf"]),

@@ -671,3 +671,21 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   결정 `D-2026-12-15-dem-req03-gbrlx010-rerun-r1` 의 근거 *'새 코드 · 새 반박 없이 바로 잇는다'* 가 이 고침으로 깨졌다 (새 모듈 · 실패 부모를 사후 검사보다 약한 증거로 받음) → 회신 뒤 사용자가 정한다
   (선택지 = 설계 메모 §9: ① 반박 회신 보고 개정 달고 잇기 (권고) · ② 010 을 현행 실행기로 처음부터 (≈ 6 일 · 그것도 개정) · ③ 그 밖).
 - 다음: 에이전트 H (θ 결박 고침) 와 kgy 블록까지 묶어 한 요청서 → Codex · agy 같은 프롬프트 (반박 두 곳 규칙) → 대조표.
+
+## 28. θ V1 결속 고침 (에이전트 H · 12-15 밤) — 보조 파일은 고침 · ⛔ 가중치 지문 증명이 다른 까닭 둘로 여전히 거부
+
+- 412113 거부 (§24) 재현 — 진짜 fairchem 2.21.0 로더 · CPU · 가짜 HOME · 가짜 HF 캐시 · 작게 줄인 합성 체크포인트로 같은 거부 줄 (바이트 같음).
+  torch.load 넷 = 체크포인트 1 + 패키지 `models/uma/Jd.pt` 2 + `models/uma/common/quaternion/wigner_d_coefficients.pt` 1.
+- 고침 (도구에 커밋 안 함 · `kb/projects/handoff_2026_12_15_theta_uma_aux_fix_wip.patch` = 도구 diff 만 · 지금 판에 `git apply` 로 바로 붙고 결과 `tools/wad/relax_uma_d3.py` sha256 `1070787c…` 확인 · θ 문서 핀 고침은 결정 뒤 다시): 패키지 안 두 경로만 허용 목록 (실제 경로 · 패키지 뿌리 기준) →
+  보조 로드로 따로 세고 sha256 기록 (`aux_package_loads`) · 체크포인트가 패키지 안 · 보조 파일 바뀜 · 읽을 때마다 바이트 다름 은 새 충돌 · 진짜 로더 하네스 13/13 (음성 9) · selftest 187 → 198/198 (메인 재실행 확인) · 새 가드 변이 12/12 빨강 (scratch 실행기).
+- ⛔ 고친 뒤 거부 줄: *'torch.load 가 모델 가중치 구조를 역직렬화하지 못함 (… 최상위 형 MLIPInferenceCheckpoint)'* — 보조 파일과 무관한 까닭 둘 (+ 하나):
+  ⓐ 체크포인트 최상위가 dict 가 아니라 fairchem 의 `MLIPInferenceCheckpoint` (필드 넷: model_config · model_state_dict · ema_state_dict · tasks_config) — 지문 증명은 dict 만 받는다 ·
+     필드를 dict 로 보면 살아 있는 모델 (AveragedModel) 이 EMA 가중치와 97/97 일치 (읽기 추적을 끈 what-if).
+  ⓑ 읽기 추적 — 그 필드의 dict 는 추적 읽기가 안 걸려 `ambiguous_source`.
+  ⓒ 회전 상수 버퍼 `backbone.Jd_0..2` — 결속 때 float64 (load_state_dict 가 대상 dtype 유지) → 첫 계산이 모델을 float32 로 바꿔 세 키가 바뀐다 →
+     v1-run 의 봉인 전 `verify_calc_active_weights` (단일점 다 끝난 뒤) 가 거부. 체크포인트 Jd 가 float64 면 결속 통과 · 봉인 전 거부 / float32 면 결속 거부 · 봉인 전 통과.
+- 사용자 결정 대기: (a) `MLIPInferenceCheckpoint` 를 받을지 · 그 필드 읽기를 어떻게 추적할지 (b) Jd 세 버퍼 규칙.
+  권고 — (a) 이 클래스 하나만 받고 가중치 필드 둘만 대조 표로 · 두 필드를 추적 dict 로 바꿔 넘겨 지금과 같은 읽기 추적 · 설정 필드는 지문만 기록 /
+  (b) 정확히 세 키만 둘 중 낮은 정밀도로 맞춰 값 비교 (두 dtype 기록) · 나머지 가중치는 지금처럼 바이트 그대로 · 보조 파일 둘은 2.21.0 sha256 으로 고정.
+- 실물로 못 본 것: 진짜 uma-s-1p1 (게이트) 의 최상위 형 (코드에서 추론) · Jd dtype · 키 · CUDA 전용 길 · 보조 바이트 고정값 → kgy 에서 읽기만 하는 확인 (검사용) 으로 본다.
+- 이미 있던 것 (이번 변경과 무관): gb_theta_uma `--mutants` 182/190 — 초록 8 (m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118 — 모두 V3b · sweep · relax_job 검사) 은 HEAD 도구로도 초록 (m67 = `gb_rigid_separation.r1_check` 가 먼저 잡아 gb_theta_uma 자체 검사를 가림) · `make_calc_bound` 의 '파일이 없다' 거부가 절대 경로를 찍는다 (불러온 파일이 사라졌을 때만).
