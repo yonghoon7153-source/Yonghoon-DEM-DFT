@@ -1,12 +1,12 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-15 · managed-files: 805
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-15 · managed-files: 806
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 596건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 597건)
 - 2026-12-15 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-15 · `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
@@ -15,6 +15,7 @@
 - 2026-12-15 · `kb/reviews/codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` — Codex GJ 회신 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (105308532 · 8eefa098d) — V1 단독 NO-GO (기존 209건 오봉인 0건 · Q2 통과 · relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · 수령 2026-12-15 (V1 단독 NO-GO · 기존 209건 오…
 - 2026-12-15 · `kb/reviews/codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex GJ 수정 v12) 최종 좁은 재확인 — relax_uma_d3.py 1파일 _extra_state P0-1(유일 차단) + P2 2건 해소 V1 단독 GO 여부 · 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔…
 - 2026-12-15 · `kb/reviews/codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` — Codex GK 회신 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (a01e4a64d · a199865ad) — ✅ V1 단독 최종 GO (잔여 P0–P3 0건 · 추가 재승인 불필요) · 수령 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P…
+- 2026-12-15 · `kb/projects/dem_req03_gbrlx010_fetch_block_2026_12_15.md` — DEM 03 2 단계 gbrlx010 (402147) 회수 블록 — EXIT 정지 뒤 잡 폴더를 저장소로 · 2026-12-15 · 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가…
 - 2026-12-15 · `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` — DEM 03 θ 카드 V1 단독 — ibb 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-15 · 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가…
 - 2026-12-15 · `kb/projects/handoff_2026_12_09_agy.md` — agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비) · 완료 — 2026-12-15 3대 DFT 트랙(GF·GI·GK) 전원…
 - 2026-12-15 · `kb/projects/handoff_2026_12_15_return_review.md` — 복귀 검수 기록 — agy 대피 작업 반입 (서브 claude/evac-2026-12-09 · 2026-12-15) + friendly 복귀 프롬프트 · 검수 끝 — agy 82 커밋 fast-forward 반입 · 점검 …
@@ -26,7 +27,6 @@
 - 2026-12-14 · `kb/reviews/claude_GA_reconcile_dem03_gb_stage2_tools_r8_2026_12_14.md` — GA 처분표 — DEM 요청문 03 2단계 Σ1 이완 FX 8차 재확인 (Codex GA · 9b17c9c30 / 169a0a2b6) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-14 · `kb/reviews/claude_GB_reconcile_dem03_gb_theta_v1_r8_2026_12_14.md` — GB 처분표 — DEM 요청문 03 θ V1 단독 FY 8차 재확인 (Codex GB · 9b17c9c30 / 169a0a2b6) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-14 · `kb/reviews/claude_GC_reconcile_li2s_cathode_doping_r9_2026_12_14.md` — GC 처분표 — Li₂S 양극 도핑 FZ 9차 재확인 (Codex GC · 18b9808a2 / d6753bc96) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
-- 2026-12-14 · `kb/reviews/claude_GD_reconcile_dem03_gb_stage2_tools_r9_2026_12_14.md` — GD 처분표 — DEM 요청문 03 2단계 Σ1 이완 GA 9차 재확인 (Codex GD · 18b9808a2 / d6753bc96) 대조 및 처분 계획 · agy 정리 2026-12-14 (⚑ Claude 본 브랜치 반입 시…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -660,7 +660,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (91)
+## projects/ (92)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -676,6 +676,7 @@
 - `kb/projects/cei_reading_guide_2026_09_30.md` — CEI 페이지 읽기 지침서 — 1저자·처음 보는 대학원생용 (2026-09-30)  (2026-09-30 · 발송 대기 — 인계 묶음(zip)에 들어간다)
 - `kb/projects/collab_rietveld_request_2026_07.md` — 협업자 Rietveld 데이터 요청 문안 + stable phase 사용현황 정리 — 2026-07-28
 - `kb/projects/decision_registry_design_2026_08_20.md` — 결정 레지스트리 설계 v2.1 — codex 3차 P0 반영 (MVP core 4결정)  (2026-08-20 · 설계 v2.1 — codex 3차 P0 3건 닫음 (구현 착수 대상 …)
+- `kb/projects/dem_req03_gbrlx010_fetch_block_2026_12_15.md` — DEM 03 2 단계 gbrlx010 (402147) 회수 블록 — EXIT 정지 뒤 잡 폴더를 저장소로 · 2026-12-15  (2026-12-15 · 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가…)
 - `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` — DEM 03 θ 카드 V1 단독 — ibb 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-15  (2026-12-15 · 블록 준비 끝 · 가짜 HOME 시험 통과 · 아직 안 냄 (사용자가…)
 - `kb/projects/dem_request03_lpscl_gb_2026_12_07.md` — DEM 요청문 03 — Li₆PS₅Cl 1 µm 입계 물성 (W_sep(θ) · 분리 곡선 · 기준 물성 정합)  (2026-12-09 · 진행)
 - `kb/projects/dem_request03_s6_reply_send_2026_12_08.md` — [DFT → DEM] 요청문 03 트랙 A — §6 답 반영 · 결과 꼴 (12-08 회신 판)  (2026-12-08 · 진행)
