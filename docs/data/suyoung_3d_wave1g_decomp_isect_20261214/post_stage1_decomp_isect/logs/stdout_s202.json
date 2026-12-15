@@ -1,0 +1,73 @@
+{
+  "decomposition_type": "path_specific_conditional",
+  "role": "diagnostic_only",
+  "delta_total_12_12_minus_10_10": -0.5579852479614082,
+  "delta_pts_given_vox10": -1.16327366541628,
+  "delta_vox_given_pts12": 0.6052884174548718,
+  "delta_vox_given_pts10": 1.2829094708191446,
+  "delta_pts_given_vox12": -1.8408947187805529,
+  "interaction_pts_x_vox": -0.6776210533642728,
+  "points": {
+    "T_10_10": {
+      "se_percolating": true,
+      "n_percolating": 16,
+      "sigma_se_rel_fv": 0.072406125,
+      "fv_converged": true,
+      "tau2_geom16": 4.460394565106092
+    },
+    "T_12_10": {
+      "se_percolating": true,
+      "n_percolating": 16,
+      "sigma_se_rel_fv": 0.10003937500000001,
+      "fv_converged": true,
+      "tau2_geom16": 3.2971208996898116
+    },
+    "T_12_12": {
+      "se_percolating": true,
+      "n_percolating": 16,
+      "sigma_se_rel_fv": 0.0841235625,
+      "fv_converged": true,
+      "tau2_geom16": 3.9024093171446834
+    },
+    "T_10_12": {
+      "se_percolating": true,
+      "n_percolating": 16,
+      "sigma_se_rel_fv": 0.0559411875,
+      "fv_converged": true,
+      "tau2_geom16": 5.743304035925236
+    }
+  },
+  "rc": 0,
+  "seed": "s202",
+  "common_window_mode": "intersect",
+  "windows_box": [
+    [
+      0.025,
+      0.5353597321388153
+    ],
+    [
+      0.025,
+      0.5283273305355739
+    ]
+  ],
+  "common_window_box": [
+    0.025,
+    0.5283273305355739
+  ],
+  "ram_preflight": {
+    "ok": true,
+    "rc": 0,
+    "status": "OK",
+    "workload": "12c_compacted",
+    "required_gib": 32,
+    "required_bytes": 34359738368,
+    "eff_avail_bytes": 68679487488,
+    "eff_avail_gib": 63.9628,
+    "limiting_term": "slurm_remaining_bytes",
+    "terms": {
+      "host_mem_avail_bytes": 377532370944,
+      "slurm_remaining_bytes": 68679487488
+    },
+    "reasons": []
+  }
+}

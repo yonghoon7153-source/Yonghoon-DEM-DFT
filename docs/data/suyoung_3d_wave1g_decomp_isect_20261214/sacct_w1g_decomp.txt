@@ -1,0 +1,10 @@
+JobID                         JobName      State ExitCode    Elapsed 
+------------ ------------------------ ---------- -------- ---------- 
+408038                w1g_decomp_s101     FAILED      2:0   00:00:09 
+408038.batch                    batch     FAILED      2:0   00:00:09 
+408039                w1g_decomp_s202     FAILED      2:0   00:00:09 
+408039.batch                    batch     FAILED      2:0   00:00:09 
+408040                   w1g_dcx_s101  COMPLETED      0:0   12:35:43 
+408040.batch                    batch  COMPLETED      0:0   12:35:43 
+408041                   w1g_dcx_s202  COMPLETED      0:0   10:59:52 
+408041.batch                    batch  COMPLETED      0:0   10:59:52 

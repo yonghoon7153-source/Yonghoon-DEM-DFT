@@ -1,0 +1,33 @@
+{
+  "rc": 2,
+  "status": "REFUSED_WINDOW_MISMATCH",
+  "seed": "s202",
+  "reason": "vertical_window_mismatch:[0.025, 0.5353597321388153]!=[0.025, 0.5283273305355739] (tol=0.0001)",
+  "windows_box": [
+    [
+      0.025,
+      0.5353597321388153
+    ],
+    [
+      0.025,
+      0.5283273305355739
+    ]
+  ],
+  "common_window_box": null,
+  "ram_preflight": {
+    "ok": true,
+    "rc": 0,
+    "status": "OK",
+    "workload": "12c_compacted",
+    "required_gib": 32,
+    "required_bytes": 34359738368,
+    "eff_avail_bytes": 68679643136,
+    "eff_avail_gib": 63.9629,
+    "limiting_term": "slurm_remaining_bytes",
+    "terms": {
+      "host_mem_avail_bytes": 426854608896,
+      "slurm_remaining_bytes": 68679643136
+    },
+    "reasons": []
+  }
+}
