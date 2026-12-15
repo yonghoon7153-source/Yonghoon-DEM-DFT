@@ -1,6 +1,6 @@
 # 반박 요청 (Codex · agy 두 창) — 수영 3D Wave 1G 등록 §3-3 CPU 분해 진단 회수 · 봉인 (W1G-DECOMP-1215)
 
-- 리뷰 핀 = <채움: 백업 가지 커밋> (가지 `claude/stoic-knuth-NObVQ-backup`)
+- 리뷰 핀 = 첫 프롬프트에 적은 커밋 (이 요청서가 들어 있는 커밋 · 가지 `claude/stoic-knuth-NObVQ-backup`)
 - **요청 ID** = W1G-DECOMP-1215.
 - **대상** = `docs/data/suyoung_3d_wave1g_decomp_isect_20261214/` (`docs/data/suyoung_3d_wave1g_decomp_isect_20261214/README.md` · `docs/data/suyoung_3d_wave1g_decomp_isect_20261214/post_stage1_decomp/` · `docs/data/suyoung_3d_wave1g_decomp_isect_20261214/post_stage1_decomp_isect/` · `docs/data/suyoung_3d_wave1g_decomp_isect_20261214/sacct_w1g_decomp.txt`).
 - **등록** = `docs/reviews/suyoung_3d_wave1g_10c12c_conv_20261211/preregistration_draft.md` §3-3 (v2.2) · 도구 `scripts/suyoung_3d_wave1g.py` (sha256 2ed364ec… · `RUN_CPU_DECOMP` → `run_cpu_decomposition_from_npzs` · `evaluate_w1g_cpu_decomposition` · `run_tau2_geom16_from_npz_w1g`).
