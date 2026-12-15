@@ -24603,6 +24603,125 @@
    "opened_in": "docs/data/suyoung_3d_wave1g_stage1_20261214/README.md",
    "title": "Wave 1G Stage 1 봉인 README §4 에 확인하지 않은 문장 (\"eval_stage1.json 안의 입력 지문은 가리기 전 원본 기준\") 을 썼다 — 그 파일에 해시 칸이 하나도 없다 · 같은 README 에 호스트 별칭 7 곳",
    "note": "내 잘못 (12-14 오후 · 파일을 열어 보지 않고 씀) · 숫자 · 판정 무영향 · 고침 = 12-14 밤 반입 커밋 (Codex 교체안 · 별칭 → 계산 서버 · 옛 문장은 README 안에 표지로 남김) · 교훈 = 파일 안 내용을 말하는 문장은 그 파일을 열어 확인한 뒤에 쓴다 · 닫힘 확인 = 다음 반박"
+  },
+  {
+   "id": "W1GDC-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1G-DECOMP-1215 W1GD-01 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 4e63eb97fa43 · stable patch-id 52a22a964847)",
+   "opened_in": "docs/reviews/codex_review_w1g_decomp_20261215.md",
+   "title": "README §5 '분해 숫자 전에 정함' — 점별 최초 생성 · 열람 시각이 남지 않아 첫 분해 숫자를 시각으로 확정할 수 없다 (도구는 점을 차례로 만든 뒤 JSON 을 한 번에 씀 · END = KST 가정)",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDC-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1G-DECOMP-1215 W1GD-02 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 4e63eb97fa43 · stable patch-id 52a22a964847)",
+   "opened_in": "docs/reviews/codex_review_w1g_decomp_20261215.md",
+   "title": "공통 창 · 절삭량은 연속 좌표 기준 — 복셀 외곽과 FV 첫 · 끝 층 중심 간 거리는 격자별로 달라짐 (층 수 s101 105/126 · s202 101/121 · FV 정규화 nz−1)",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDC-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1G-DECOMP-1215 W1GD-03 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 4e63eb97fa43 · stable patch-id 52a22a964847)",
+   "opened_in": "docs/reviews/codex_review_w1g_decomp_20261215.md",
+   "title": "README §4 위생 검사 범위 — 동결 검사는 .out 을 이름만 봄 (본문 4 개는 따로 확인 0 건)",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDA-P201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1GDC-P2-01 (agy 표기 · Codex 몫 W1GDC-P2NN 과 다름)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "동결 도구 run_cpu_decomposition_from_npzs 가 입력 짝 (nx10 < nx12 · pack_sha256 · 시드) 을 대조하지 않고 점 안 fv_converged=False 에도 rc 0 · 처음 RAM 검사 인자 재사용 (이번 4 점 16/16 수렴 · 관통 = 숫자 영향 없음)",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md · 도구 동결 = 고치지 않음 (다음 분해 도구 판에서)"
+  },
+  {
+   "id": "W1GDA-P202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1GDC-P2-02 (agy 표기)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "README 에 pvol 유지 · 교차 투영 축척 (10c→12c 리플 0.953–1.024) · 10c 복셀 한 층 절단 (nz_bed 106→105 · 102→101) · JSON 의 phi_se_voxel · C1R (run_c1r=False) 칸 없음이 안 적힘",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDA-P203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "W1GDC-P2-03 (agy 표기)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "sacct 사본 · JSON 에 MaxRSS / ru_maxrss · Submit / Start · 실행 환경 (Python · NumPy) 없음 — 실측 최대 메모리 = 미확인",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDA-P301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1GDC-P3-01 (agy 표기)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "README §3-3 T_10_10 ↔ G0 · G2 상대차의 분모 표기 (등록 rel_tau2_geom16 꼴 = 큰 값 분모로는 0.6281 % · 0.1945 %)",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDA-P302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1GDC-P3-02 (agy 표기)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "README §5 '결과 전' 인용 경계 ('결과' = 분해 숫자) · 94898c0de author / committer 시각 구분 · Start = END − 경과 (Submit 없음) 표기",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDA-P303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "W1GDC-P3-03 (agy 표기)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (W1G-DECOMP-1215 · 리뷰 핀 954749912 · 원커밋 9abf85270337 · stable patch-id bab2ec5cda6b) — Antigravity 판정 · Codex verified 아님",
+   "opened_in": "docs/reviews/agy_review_w1g_decomp_20261215.md",
+   "title": "README 머리 표지 · §6 3 의 표지 칸 목록에 z_alignment_tested: false 누락",
+   "note": "판독 = 두 창 모두 GO (보고 전용 분해 봉인 · Stage 1 SCIENTIFIC_HOLD · Stage 2 · 14c · 16c 중지 그대로) · 알려진 한계 (실행 우선 11-16) · README 문구 = 12-15 반입 기록 커밋 (두 판정 문장 제안 · 숫자 · 판정 · 해시 그대로) · 닫힘 확인 = 다음 반박 · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1GDI-01",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "본 세션 (12-15 회수 · 봉인 · 반입 확인)",
+   "opened_in": "docs/data/suyoung_3d_wave1g_decomp_isect_20261214/README.md",
+   "title": "분해 JSON 에 입력 상태 파일 · 실행 도구 지문이 없다 — 입력 신원 = 간접 근거 (12c 수치 비트 같음 · 10c 창 위끝 일치) 뿐",
+   "note": "README §6 1 에 적음 · 두 창 모두 미확인으로 둠 (Codex D5 · agy 미확인 경계) · 알려진 한계 · 다음 분해 회수 때 입력 sha256 을 도구 출력 · 회수 묶음에 넣으면 닫힘 (도구 동결 중 · 지금 고치지 않음) · 대조표 docs/reviews/rebuttal_compare_w1gdecomp_20261215.md"
+  },
+  {
+   "id": "W1FD-01",
+   "severity": "P2",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "본 세션 (주간보고 12-14 덱 검토 조수 · 12-15 · 원자료 · 코드 대조)",
+   "opened_in": "docs/reviews/suyoung_3d_wave1f_m3_qual_20261209/preregistration.md",
+   "title": "Wave 1F 준정적 (판 속도) 수송 관문 통과가 분모 선택에 걸린 칼날 — 등록 평가기 (분모 = 큰 값) 4.784 % · Wave 1E 꼴 (분모 = 느린 팔) 5.024 % · 문턱 5 % · 등록 §3-1 은 문턱 '변경 0 건' 으로 적고 rel_tau2 분모는 문서에 적지 않음 (평가기 코드로만 잠금)",
+   "note": "등록 판정 (QS GO · Codex W1F-RES 4.78397 %) 그대로 · τ² 추정량도 바뀜 (Wave 1E 한 위치 → Wave 1F 16 위상 기하평균) · 격자 이동 폭도 다름 (Wave 1E 반 칸 · 세 방향 → Wave 1F 1/8 칸 · x · y) ⇒ 1차 7.2 % ↔ 4.8 % · 6.0 % ↔ 1.1 % 직접 비교 금지 (주간보고 12-14 4 쪽 · agy 덱 고침 프롬프트로 전달 12-15) · 값 = docs/data/suyoung_3d_wave1f_20261211/tau2_geom16_all8.json (6.32936377094046 · 6.0265687296111725) · 함수 = scripts/suyoung_3d_wave1e.py _pair_metrics (tau_ref b) · scripts/suyoung_3d_wave1f.py _tau2_pair_rel (max) · 알려진 한계"
   }
  ]
 }
