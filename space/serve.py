@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """serve.py — 우주배터리 독립 웹앱을 자기 포트로 띄운다 (DFT 웹앱과 따로 · 표준 라이브러리만).
 
-  python3 space/serve.py                    # http://127.0.0.1:5300
+  python3 space/serve.py                    # http://127.0.0.1:5300  (SF 화면: /sf · 예 /sf#mission)
   python3 space/serve.py --port 5310        # 다른 포트
   python3 space/serve.py --host 0.0.0.0     # 같은 망의 다른 PC 에서도 보이게 (공개 여부는 사용자가 정한다)
   python3 space/serve.py --selftest         # 양성 + 음성 (폴더 밖 경로 거부 · 없는 파일 404)
@@ -38,8 +38,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?", 1)[0].split("#", 1)[0]
-        if path in ("/", "/index.html"):
-            body = SHELL.replace("{body}", (HERE / "index.html").read_text(encoding="utf-8")).encode("utf-8")
+        if path in ("/", "/index.html", "/sf", "/sf/"):
+            page = (HERE / "index.html").read_text(encoding="utf-8")
+            if path.startswith("/sf"):
+                # SF 화면 (HUD 관제 · 사용자 2026-12-15 'A 맘에 든다'): 같은 조각 위에 themes/hud.* 만 덧씌운다.
+                # 원본 <style> 이 조각 안에 있어서 덧칠은 그 뒤에 와야 같은 우선순위에서 이긴다.
+                page += '\n<link rel="stylesheet" href="/themes/hud.css"><script src="/themes/hud.js"></script>'
+            body = SHELL.replace("{body}", page).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -87,6 +92,10 @@ def selftest() -> int:
 
     st, body = get("/")
     check("/ 200 · 껍데기 · 제목", st == 200 and body.startswith(b"<!doctype html>") and "<title>우주배터리</title>".encode() in body)
+    st, sf = get("/sf")
+    check("/sf 200 · 같은 조각 + HUD 덧칠", st == 200 and "<title>우주배터리</title>".encode() in sf and b"/themes/hud.css" in sf)
+    check("/ 에는 HUD 덧칠이 없다", b"/themes/hud.css" not in body)
+    check("HUD css · js 200", get("/themes/hud.css")[0] == 200 and get("/themes/hud.js")[0] == 200)
     st, body = get("/data/atlas.json")
     try:
         d = json.loads(body)
@@ -112,7 +121,7 @@ def main():
     if not (HERE / "data/atlas.json").exists():
         print("⚠ space/data/atlas.json 이 없다 — repo 에서 먼저: python3 tools/space/build_atlas.py")
     with Server((a.host, a.port), Handler) as srv:
-        print(f"우주배터리 → http://{a.host}:{a.port}  (끄기: Ctrl-C)")
+        print(f"우주배터리 → http://{a.host}:{a.port}  · SF 화면 http://{a.host}:{a.port}/sf  (끄기: Ctrl-C)")
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

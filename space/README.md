@@ -6,13 +6,14 @@
 |---|---|
 | `index.html` | 화면 한 장 (임무 · 셀 · 모듈 · 로드맵 · 근거). claude.ai 공유 페이지 규약대로 `<head>` 없는 조각이다 |
 | `data/atlas.json` | 데이터 — **손으로 고치지 않는다**. `python3 tools/space/build_atlas.py` 가 기획 원문 · 읽기 목록 · 허브 문서에서 만든다 |
+| `themes/hud.css` · `themes/hud.js` | SF 화면 (HUD 관제) — `serve.py` 가 `/sf` 주소에서 `index.html` 위에 덧씌운다. 원본 화면 (`/`) 과 claude.ai 공유 페이지는 그대로 (사용자 2026-12-15 'A 맘에 든다 · 5300 에도') |
 | `serve.py` | 연구실 PC 등에서 자기 포트로 띄우는 작은 서버 (표준 라이브러리) |
 
 ## 띄우기
 
 ```bash
 python3 tools/space/build_atlas.py        # 데이터 다시 만들기 (원문 해시가 다르면 멈춘다)
-python3 space/serve.py                    # http://127.0.0.1:5300 · 다른 포트는 --port
+python3 space/serve.py                    # http://127.0.0.1:5300 · SF 화면은 /sf (예 /sf#mission) · 다른 포트는 --port
 python3 space/serve.py --selftest         # 서버 시험 (폴더 밖 경로 거부 포함)
 python3 tools/space/build_atlas.py --check   # 지금 데이터가 원문과 맞나
 ```

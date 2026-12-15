@@ -1,0 +1,95 @@
+/* SF 화면 (/sf) — HUD 관제 (Arwes · Astro Scifi-UI 계열): 시안 네온 · 모서리 깎인 프레임 · 코너 브래킷 · 격자 · 스캔라인. index.html 원본 위에 덧칠만 한다 */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap");
+
+:root {
+  --void: #02070c; --hull: rgba(4, 22, 32, .78); --hull2: rgba(6, 40, 56, .85);
+  --line: rgba(0, 234, 255, .13); --line2: rgba(0, 234, 255, .28); --line3: rgba(0, 234, 255, .6);
+  --text: #dcfbff; --mute: #8dbcc8; --faint: #5d8b98;
+  --gold: #ffb627; --gold-ink: #1b1100; --ion: #00eaff; --ok: #4dffb8; --ember: #ff5f7a; --plum: #b99cff;
+  --display: "Orbitron", "Rajdhani", "Noto Sans KR", sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, monospace;
+  --r: 0px;
+  --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+body { background: radial-gradient(1100px 600px at 75% -8%, rgba(0, 234, 255, .09), transparent 60%), var(--void); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 40;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 234, 255, .028) 0 1px, transparent 1px 3px),
+    radial-gradient(130% 100% at 50% 50%, transparent 62%, rgba(0, 0, 0, .55)); }
+main { position: relative; background-image: linear-gradient(rgba(0, 234, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 234, 255, .035) 1px, transparent 1px); background-size: 56px 56px; }
+
+h2 { text-shadow: 0 0 22px rgba(0, 234, 255, .35); }
+.hero h1 { text-shadow: 0 0 30px rgba(0, 234, 255, .35); }
+.sec-head { border-left: 2px solid var(--ion); padding-left: 20px; position: relative; }
+.sec-head::before { content: ""; position: absolute; left: -6px; top: 0; width: 10px; height: 10px; background: var(--ion); box-shadow: 0 0 12px var(--ion); }
+
+.nav { background: rgba(2, 10, 16, .82); border-bottom-color: var(--line2); box-shadow: 0 1px 0 rgba(0, 234, 255, .15), 0 8px 30px rgba(0, 234, 255, .05); }
+.brand { font-family: var(--display); letter-spacing: .06em; }
+.links a { border-radius: 0; font-family: "Rajdhani", var(--body); font-size: 16px; letter-spacing: .03em; }
+.links a:hover, .links a.on { background: rgba(0, 234, 255, .09); color: var(--ion); box-shadow: inset 0 -2px 0 var(--ion); }
+.status { border-radius: 0; font-family: var(--mono); color: var(--ion); border-color: var(--line3); clip-path: var(--cut); }
+.status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: hudBlink 1.6s steps(2) infinite; }
+
+.btn, .presets button, .wopen, .back { border-radius: 0; clip-path: var(--cut); font-family: "Rajdhani", var(--body); font-size: 17px; letter-spacing: .04em; }
+.btn.primary { background: var(--ion); border-color: var(--ion); color: #001318; box-shadow: 0 0 26px rgba(0, 234, 255, .55); }
+.btn.primary:hover { background: #7ff5ff; }
+.btn:not(.primary) { background: rgba(0, 234, 255, .06); border-color: var(--line3); }
+
+.stats { border-top-color: var(--line3); }
+.stat b { color: var(--ion); text-shadow: 0 0 18px rgba(0, 234, 255, .55); font-family: var(--display); }
+.stat span { font-family: "Rajdhani", var(--body); font-size: 16px; letter-spacing: .03em; }
+
+.seg { border-radius: 0; clip-path: var(--cut); background: rgba(0, 20, 30, .7); border-color: var(--line2); }
+.seg button { border-radius: 0; }
+.seg button b { font-family: var(--display); color: var(--ion); }
+.seg button[aria-selected="true"] { background: rgba(0, 234, 255, .1); box-shadow: inset 0 0 0 1px var(--ion), inset 0 0 22px rgba(0, 234, 255, .2); }
+
+/* 코너 브래킷 프레임 */
+.viz, .calc, .stack { border-radius: 0; position: relative; }
+.viz { clip-path: var(--cut); box-shadow: inset 0 0 0 1px var(--line2), inset 0 0 60px rgba(0, 234, 255, .08); }
+.viz::after, .calc::after, .stack::after { content: ""; position: absolute; inset: 8px; pointer-events: none; z-index: 2;
+  --c: var(--ion);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) left top / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) right top / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) right top / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) left bottom / 2px 22px no-repeat,
+    linear-gradient(var(--c), var(--c)) right bottom / 22px 2px no-repeat, linear-gradient(var(--c), var(--c)) right bottom / 2px 22px no-repeat;
+  filter: drop-shadow(0 0 4px var(--ion)); }
+.viz::before { content: ""; position: absolute; left: 0; right: 0; height: 40%; top: -40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(0, 234, 255, .07), transparent); animation: hudSweep 5.5s linear infinite; }
+.calc { box-shadow: inset 0 0 0 1px var(--line2); }
+.calc .in { background: rgba(2, 18, 26, .85); }
+.calc .out { background: linear-gradient(160deg, rgba(0, 40, 56, .85), rgba(2, 14, 22, .9)); }
+.readouts { border-radius: 0; background: var(--line2); }
+.ro { background: rgba(2, 16, 24, .95); }
+.ro b { font-family: var(--display); color: var(--text); }
+.ro.hi b { color: var(--ion); text-shadow: 0 0 14px rgba(0, 234, 255, .6); }
+.bar { border-radius: 0; height: 6px; }
+.bar i { background: linear-gradient(90deg, rgba(0, 234, 255, .3), var(--ion)); box-shadow: 0 0 12px var(--ion); }
+input[type="range"] { accent-color: var(--ion); }
+
+.scen-card h3 { text-shadow: 0 0 16px rgba(0, 234, 255, .25); }
+.kv dt { font-family: "Rajdhani", var(--body); font-size: 16px; color: var(--ion); letter-spacing: .03em; }
+.more > summary, .more-open { color: var(--ion); }
+.hyp summary b, .chip, .ph::after { color: var(--ion); }
+.hyp[open] { background: linear-gradient(90deg, rgba(0, 234, 255, .06), transparent 70%); }
+.layer.lit { box-shadow: 0 0 0 1px var(--ion), 0 0 44px rgba(0, 234, 255, .55); }
+.legend li.lit { color: var(--ion); }
+.mod { border-top-color: var(--ion); }
+.mod .port { box-shadow: inset 0 0 0 1px var(--ion), 0 0 18px rgba(0, 234, 255, .35); }
+.chip { border-color: var(--line3); border-radius: 0; }
+.ph::after { border-radius: 0; transform: rotate(45deg); border-color: var(--ion); box-shadow: 0 0 10px var(--ion); }
+.g0 div { border-left-color: var(--ion); }
+.flt { border-radius: 0; font-family: "Rajdhani", var(--body); font-size: 16px; }
+.flt[aria-pressed="true"] { background: var(--ion); border-color: var(--ion); color: #001318; }
+.pill { border-radius: 0; font-family: var(--mono); }
+.claim .id, td:first-child { font-family: var(--mono); color: var(--ion); }
+
+/* 화면 구석 HUD 표시 (themes/hud.js 가 채운다) */
+.hud-corner { position: fixed; right: 16px; bottom: 14px; z-index: 41; font: 400 12.5px/1.5 var(--mono); color: var(--ion); text-align: right; opacity: .8; pointer-events: none; text-shadow: 0 0 8px rgba(0, 234, 255, .6); }
+.hud-corner i { font-style: normal; color: var(--ok); }
+
+@keyframes hudBlink { 50% { opacity: .15; } }
+@keyframes hudSweep { to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .viz::before, .status::before { animation: none; } }
+@media (max-width: 640px) { .hud-corner { display: none; } }
