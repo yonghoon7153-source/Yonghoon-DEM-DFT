@@ -13,18 +13,28 @@ Two kinds of tests:
   * Wave 1H requirements (all other classes), run against scripts/suyoung_3d_wave1h.py.
 
 Heavy test (locked producer pre-Taichi path at the real 14c size, ~4.5 GB RAM, ~1 min) runs only with W1H_HEAVY=1.
+
+v0.2 (two-window rebuttal W1H-PREREG-1215, tests written before the tool fix): classes TestV02* turn the
+Codex (H-P101..H-P104, H-P201, H-P203) and agy (W1HPR-P1-01..03, P2-02..05) counterexamples into failing tests.
+The shared fixture now writes the full grid-invariant receipt fields (real Wave 1G Stage 1 values), one state
+fingerprint per arm (sha256 of the arm name) and the full v0.2 t16 provenance; test_11 feeds the same full
+provenance to its positive binding control.  Every pre-v0.2 assertion is unchanged.
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
 import sys
+import tarfile
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -50,6 +60,35 @@ PACK = {
     202: "99f8d3601eb82bd3646490025cf2d06a758e9712cca34eb153d7509fb842ce68",
 }
 
+#: Grid-invariant receipt fields with the real Wave 1G Stage 1 values (same locked producer, same packing per seed;
+#: identical in the 10c s202 / 12c s202 / 12c s101 receipts of docs/data/suyoung_3d_wave1g_stage1_20261214).
+FIXTURE_COMMON: dict = {
+    "arch": "cuda",
+    "d_am_um": 6.0,
+    "d_se_um": 1.0,
+    "am_wt_actual": 0.80001,
+    "n_fields": 12,
+    "k_am": 4,
+    "k_se": 8,
+    "e_se_gpa": 22.06,
+    "nu_se": 0.36,
+    "sigma_y_se_gpa": 0.3,
+    "e_am_gpa": 140.0,
+    "nu_am": 0.25,
+    "rho_am_rel": 2.95732,
+    "mu_se_se": 0.0,
+    "mu_am_am": 0.25,
+    "hertz_e_rest": None,
+    "beta_pos": 0.15,
+    "dt_clock_ref": 0.00027371870613762314,
+    "dens_g_cm3": {"AM": 4.85, "SE": 1.64, "VGCF": 2.0, "SuperP": 1.9, "PTFE": 2.2, "SDCP": 1.3, "SWCNT": 1.35},
+    "dens_carried_from_gen1": ["VGCF", "SuperP", "PTFE", "SDCP", "SWCNT"],
+    "se_vol_frac_target": 0.425066,
+    "se_vol_frac_realized": 0.425054,
+}
+PRODUCER_FILES = ("suyoung_3d_am_benchmark.py", "suyoung_3d_stage4_dev.py", "additives.py")
+RAM = {"host_mem_avail_bytes": 400 * GIB}
+
 
 def _import_w1h():
     import suyoung_3d_wave1h as w1h  # noqa: PLC0415
@@ -58,6 +97,24 @@ def _import_w1h():
 
 def _sha(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _tool_fingerprints() -> dict:
+    """Hashes of the code files the tool imports (computed here, independently of the tool API)."""
+    return {
+        "wave1h_tool_sha256": _sha(SCRIPTS / "suyoung_3d_wave1h.py"),
+        "wave1g_tool_sha256": _sha(SCRIPTS / "suyoung_3d_wave1g.py"),
+        "producer_sha256": {fn: _sha(SCRIPTS / fn) for fn in PRODUCER_FILES},
+    }
+
+
+def _full_provenance(name: str, sha: str, nbytes: int) -> dict:
+    """The v0.2 RUN_TAU2_16 provenance block of a genuine run (input before/after hash, size, tool fingerprints)."""
+    return {
+        "input_npz": {"name": name, "sha256": sha, "bytes": int(nbytes), "sha256_after": sha},
+        "tools": _tool_fingerprints(),
+        "expect_npz_sha256_checked": True,
+    }
 
 
 def _write_tiny_npz(path: Path, *, nx: int, lx_um: float, z_floor: float, z_top: float) -> None:
@@ -137,10 +194,15 @@ def _make_arm_receipt(
     p_bot_h25: float = 0.30033,
     load_perc: bool = True,
     load_fv_conv: bool = True,
-    state_npz_sha256: str = "a" * 64,
+    state_npz_sha256: str | None = None,
     with_provenance: bool = False,
+    npz_bytes: int = 1000000,
 ) -> dict:
-    """Generic Wave 1G/1H receipt + attached tau2_geom16 block (own-window, origin parity, C1R)."""
+    """Generic Wave 1G/1H receipt + attached tau2_geom16 block (own-window, origin parity, C1R).
+
+    state_npz_sha256 defaults to sha256(arm name), so every arm has its own state fingerprint."""
+    if state_npz_sha256 is None:
+        state_npz_sha256 = hashlib.sha256(arm_name.encode("utf-8")).hexdigest()
     nx = 20 * cells
     dx = 1.0 / nx
     dx_um = 20.0 / nx
@@ -197,9 +259,10 @@ def _make_arm_receipt(
         },
     }
     if with_provenance:
-        tau2_block["w1h_provenance"] = {"input_npz": {"name": f"{arm_name}.npz", "sha256": state_npz_sha256}}
+        tau2_block["w1h_provenance"] = _full_provenance(f"{arm_name}.npz", state_npz_sha256, npz_bytes)
         tau2_block["w1h_test_only"] = False
     rec = {
+        **copy.deepcopy(FIXTURE_COMMON),
         "name": arm_name,
         "status": "AM_3WAY_PASS",
         "label": label,
@@ -235,6 +298,7 @@ def _make_arm_receipt(
         "z_at_target_box": z_at_target_box,
         "z_after_load_box": z_after_load_box,
         "z_lid_load_target_um": round(z_lid_hold_end_um, 6),
+        "load_target_nz_expected": nz_bed,
         "target_gpa": 0.30,
         "damp_load_dev_zeta": 0.0,
         "damp_unload_zeta": 0.05,
@@ -275,6 +339,7 @@ def _make_arm_receipt(
         "voxel_load": {
             "downsample_used": 1,
             "vox_grid": [nx, nx, nz_bed],
+            "tau_grid": [nx, nx, nz_bed],
             "dx_um": round(dx_um, 6),
             "se_percolating": load_perc,
             "fv_converged": load_fv_conv,
@@ -593,7 +658,9 @@ class TestReusePins(unittest.TestCase):
         w1h = _import_w1h()
         t16 = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
         rec = copy.deepcopy(t16)
-        rec["w1h_provenance"] = {"input_npz": {"sha256": w1h.WAVE1H_REUSE_12C[G1]["npz_sha256"]}}
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+        # v0.2: the positive control carries the full provenance a genuine recompute writes (assertions unchanged)
+        rec["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
         rec["w1h_test_only"] = False
         no_flag = copy.deepcopy(rec)
         del no_flag["w1h_test_only"]  # e.g. a frozen-1G recompute with provenance pasted in
@@ -765,6 +832,648 @@ class TestCli(unittest.TestCase):
             self.assertTrue(any("npz_missing" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
             self.assertTrue(any("reuse_binding" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
             self.assertNotIn(td, json.dumps(ev))
+
+
+# ---------------------------------------------------------------------------
+# v0.2 — two-window rebuttal W1H-PREREG-1215 counterexamples as tests (written before the tool fix)
+# ---------------------------------------------------------------------------
+
+def _write_state_npz(path: Path, rec: dict, *, nx=None, ny=None, z_after=None, z_floor=None, drop=(), **meta_over) -> None:
+    """Registered-geometry state .npz with the producer's identity members (arm name, seed, packing, cells) and one
+    SE + one AM point above the floor (enough for the frozen floor check; no transport is computed from it)."""
+    cells = int(rec["cells_per_d_se"])
+    nx_v = 20 * cells if nx is None else nx
+    ny_v = nx_v if ny is None else ny
+    zf = float(rec["z_floor_box"]) if z_floor is None else float(z_floor)
+    zt = float(rec["z_after_load_box"]) if z_after is None else float(z_after)
+    meta = {"arm_name": rec["name"], "seed": int(rec["seed"]), "pack_sha256": rec["pack_sha256"],
+            "cells_per_d_se": cells, "am_model": "full_mpm", "mu_am_se": 0.25, "platen_mach": 0.0025}
+    meta.update(meta_over)
+
+    def _grid(v):
+        return np.array([v], dtype=np.float64) if isinstance(v, float) else np.array([int(v)], dtype=np.int32)
+
+    payload = {
+        "nx": _grid(nx_v),
+        "ny": _grid(ny_v),
+        "lx_um": np.array([20.0]),
+        "ly_um": np.array([20.0]),
+        "z_floor_box": np.array([zf], dtype=np.float64),
+        "z_after_load": np.array([zt], dtype=np.float64),
+        "se_pts_load": np.array([[0.2, 0.2, zf + 0.1]], dtype=np.float64),
+        "am_pts_load": np.array([[0.4, 0.4, zf + 0.1]], dtype=np.float64),
+        "arm_name": np.array(str(meta["arm_name"])),
+        "seed": np.array([int(meta["seed"])], dtype=np.int32),
+        "pack_sha256": np.array(str(meta["pack_sha256"])),
+        "cells_per_d_se": np.array([int(meta["cells_per_d_se"])], dtype=np.int32),
+        "am_model": np.array(str(meta["am_model"])),
+        "mu_am_se": np.array([float(meta["mu_am_se"])]),
+        "platen_mach": np.array([float(meta["platen_mach"])]),
+    }
+    for k in drop:
+        payload.pop(k, None)
+    np.savez(path, **payload)
+
+
+def _link_npz(rec: dict, path: Path) -> None:
+    """Bind a receipt and its attached 14c t16 to a real state file (receipt hash, t16 provenance hash and size)."""
+    sha = _sha(path)
+    rec["state_npz_sha256"] = sha
+    tb = rec["tau2_geom16"]
+    tb["w1h_provenance"] = _full_provenance(Path(path).name, sha, Path(path).stat().st_size)
+    tb["w1h_test_only"] = False
+
+
+def _eval4(w1h, r101, h1, r202, h2, **kw):
+    b = {G1: {"status": "OK"}, G3: {"status": "OK"}}
+    return w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []}, **kw)
+
+
+def _assert_tech(tc, res, needle=None):
+    tc.assertEqual(res["mechanical_verdict"], "TECH_ERROR", res.get("tech_reasons"))
+    tc.assertEqual(res["transport_verdict"], "TECH_ERROR", res.get("tech_reasons"))
+    tc.assertFalse(res["both_go"])
+    if needle is not None:
+        tc.assertTrue(any(needle in t for t in res["tech_reasons"]), (needle, res["tech_reasons"]))
+
+
+def _eval_cli_argv(tdp: Path, recs14: dict, *, manifest: Path | None = None) -> list:
+    """EVAL_W1H argv: real 12c repo copies, the given 14c receipt / t16 files, absent .npz and recompute files."""
+    argv = ["EVAL_W1H", "--out", str(tdp / "eval.json")]
+    for s, arm in (("101", G1), ("202", G3)):
+        argv += [f"--r{s}-receipt", str(STAGE1_DIR / "out_wave1g" / f"{arm}.json"),
+                 f"--r{s}-t16", str(STAGE1_DIR / "post_stage1" / f"t16_{arm}.json"),
+                 f"--r{s}-npz", str(tdp / f"absent_{s}.npz"),
+                 f"--r{s}-recomputed-t16", str(tdp / f"absent_recompute_{s}.json")]
+    for tag in ("h1", "h2"):
+        argv += [f"--{tag}-receipt", str(recs14[tag][0]), f"--{tag}-t16", str(recs14[tag][1]),
+                 f"--{tag}-npz", str(tdp / f"absent_{tag}.npz")]
+    if manifest is not None:
+        argv += ["--manifest", str(manifest)]
+    return argv
+
+
+def _write_14c_files(tdp: Path, h1: dict, h2: dict) -> dict:
+    out = {}
+    for tag, rec in (("h1", copy.deepcopy(h1)), ("h2", copy.deepcopy(h2))):
+        t16 = rec.pop("tau2_geom16")
+        (tdp / f"{tag}_rec.json").write_text(json.dumps(rec), encoding="utf-8")
+        (tdp / f"{tag}_t16.json").write_text(json.dumps(t16), encoding="utf-8")
+        out[tag] = (tdp / f"{tag}_rec.json", tdp / f"{tag}_t16.json")
+    return out
+
+
+def _run_main(w1h, argv: list) -> tuple:
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = w1h.main([str(x) for x in argv])
+    return rc, buf.getvalue()
+
+
+def _write_manifest(path: Path, *, override: dict | None = None, drop=(), extra_lines=()) -> None:
+    """The v0.2 adopted manifest: 5 code files (live hashes) + the 2 sealed 12c t16 inputs (pins)."""
+    fp = _tool_fingerprints()
+    rows = {
+        "suyoung_3d_am_benchmark.py": fp["producer_sha256"]["suyoung_3d_am_benchmark.py"],
+        "suyoung_3d_stage4_dev.py": fp["producer_sha256"]["suyoung_3d_stage4_dev.py"],
+        "additives.py": fp["producer_sha256"]["additives.py"],
+        "suyoung_3d_wave1g.py": fp["wave1g_tool_sha256"],
+        "suyoung_3d_wave1h.py": fp["wave1h_tool_sha256"],
+    }
+    lines = [f"{sha}  code_v02/scripts/{fn}" for fn, sha in rows.items()]
+    for arm in (G1, G3):
+        lines.append(f"{_sha(STAGE1_DIR / 'post_stage1' / f't16_{arm}.json')}  inputs/t16_{arm}.json")
+    out = []
+    for ln in lines:
+        base = ln.split("/")[-1]
+        if base in drop:
+            continue
+        if override and base in override:
+            ln = f"{override[base]}  " + ln.split("  ", 1)[1]
+        out.append(ln)
+    out.extend(extra_lines)
+    Path(path).write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+class TestV02RowsAndRequiredFields(unittest.TestCase):
+    def test_18_row_storage_contradiction_is_tech(self):
+        """Codex H-P101: a non-origin row whose stored tau2 cannot come from its stored phi / sigma -> TECH_ERROR."""
+        w1h = _import_w1h()
+        r101, h1, r202, h2 = _four_receipts(w1h, t_h2=3.5)
+        base = _eval4(w1h, r101, h1, r202, h2)
+        self.assertEqual(base["tech_reasons"], [], base["tech_reasons"])
+        self.assertEqual(base["transport_verdict"], "SCIENTIFIC_HOLD")  # 3.5 = 0.3125 / 0.089286: consistent row
+        tb = h2["tau2_geom16"]
+        tb["offsets"][1]["tau2_bulk_fv"] = 3.9  # phi 0.31250 / sigma 0.089286 can only give [3.49991, 3.50006]
+        tb.update(w1g.aggregate_tau2_geom16_w1g(tb["offsets"]))  # aggregates refreshed: only the row contradicts
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "row_storage_inconsistent")
+        # same rule on the receipt's GPU origin row (voxel_load)
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["voxel_load"]["sigma_se_rel_fv"] = 0.07  # 0.3125 / 0.07 = 4.464 != stored 4.9
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "row_storage_inconsistent")
+
+    def test_19_storage_rule_accepts_every_sealed_row(self):
+        """Control: every percolating converged row in the sealed Wave 1F / 1G records passes the storage rule."""
+        w1h = _import_w1h()
+        files = sorted(STAGE1_DIR.glob("post_stage1/t16_*.json")) + sorted(STAGE1_DIR.glob("out_wave1g/*.json"))
+        files.append(REPO / "docs" / "data" / "suyoung_3d_wave1f_20261211" / "tau2_geom16_all8.json")
+        n = 0
+        for f in files:
+            stack = [json.loads(f.read_text(encoding="utf-8"))]
+            while stack:
+                x = stack.pop()
+                if isinstance(x, dict):
+                    if all(k in x for k in ("phi_se_voxel", "sigma_se_rel_fv", "tau2_bulk_fv")):
+                        ok = w1h.row_storage_consistent_w1h(x)
+                        if x.get("se_percolating") is True and x.get("fv_converged") is True:
+                            self.assertIs(ok, True, (f.name, x))
+                            n += 1
+                        else:
+                            self.assertIsNone(ok, (f.name, x))
+                    stack.extend(x.values())
+                elif isinstance(x, list):
+                    stack.extend(x)
+        self.assertGreaterEqual(n, 48 + 3)
+        self.assertIs(w1h.row_storage_consistent_w1h({"se_percolating": True, "fv_converged": True,
+                                                       "phi_se_voxel": 0.3125, "sigma_se_rel_fv": 0.089286,
+                                                       "tau2_bulk_fv": 3.9}), False)
+
+    def test_20_required_gate_fields_missing_or_not_finite_is_tech(self):
+        """Codex H-P102: a missing / non-numeric gate field is TECH_ERROR, not a physics threshold failure."""
+        w1h = _import_w1h()
+        for key in ("ke_am_over_wext_target", "ke_se_over_wext_target", "p_top_at_target_gpa",
+                    "p_bot_hold_last25_gpa", "f_am_top_hold_end"):
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            del h1[key]
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), f"required_field:{key}")
+        for key, bad in (("p_top_at_target_gpa", True), ("phi_deformed_j_load", "0.754")):
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            h1[key] = bad
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), f"required_field:{key}")
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        del r202["p_bot_at_target_gpa"]  # 12c side too
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "required_field:p_bot_at_target_gpa")
+
+
+class TestV02DuplicateKeys(unittest.TestCase):
+    def test_21_strict_loader_rejects_duplicate_keys_at_any_depth(self):
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            cases = {
+                "top": '{"a": 1, "b": 2, "a": 3}',
+                "list_item": '{"offsets": [{"x": 1}, {"y": 1, "y": 2}]}',
+                "nested": '{"c1r_roll": {"status": "EXACT_FULL_F64", "status": "TECH_ERROR"}}',
+            }
+            for tag, text in cases.items():
+                p = tdp / f"{tag}.json"
+                p.write_text(text, encoding="utf-8")
+                obj, err = w1h.load_json_strict_w1h(p)
+                self.assertIsNone(obj, tag)
+                self.assertEqual(err, "json_duplicate_key", tag)
+            p = tdp / "nan.json"
+            p.write_text('{"a": NaN}', encoding="utf-8")
+            self.assertEqual(w1h.load_json_strict_w1h(p), (None, "json_nonfinite_value"))
+            p = tdp / "ok.json"
+            p.write_text('{"a": [1, {"b": 2}]}', encoding="utf-8")
+            self.assertEqual(w1h.load_json_strict_w1h(p), ({"a": [1, {"b": 2}]}, None))
+            self.assertEqual(w1h.load_json_strict_w1h(tdp / "missing.json"), (None, "file_missing"))
+
+    def test_22_cli_eval_duplicate_key_is_tech_in_both_orders(self):
+        """Codex H-P102: the two key orders gave GO / HOLD; both must be TECH_ERROR at the tool entry."""
+        w1h = _import_w1h()
+        for first, last in ((0.799, 0.785), (0.785, 0.799)):
+            with tempfile.TemporaryDirectory() as td:
+                tdp = Path(td)
+                _r101, h1, _r202, h2 = _four_receipts(w1h)
+                files = _write_14c_files(tdp, h1, h2)
+                rec = json.loads(files["h2"][0].read_text(encoding="utf-8"))
+                del rec["phi_deformed_j_load"]
+                text = json.dumps(rec)[:-1] + f', "phi_deformed_j_load": {first}, "phi_deformed_j_load": {last}' + "}"
+                files["h2"][0].write_text(text, encoding="utf-8")
+                t16_text = files["h1"][1].read_text(encoding="utf-8")
+                files["h1"][1].write_text(t16_text.replace('"fv_converged": true', '"fv_converged": true, "fv_converged": true', 1),
+                                          encoding="utf-8")
+                rc, _out = _run_main(w1h, _eval_cli_argv(tdp, files))
+                self.assertEqual(rc, 2)
+                ev = json.loads((tdp / "eval.json").read_text(encoding="utf-8"))
+                self.assertEqual(ev["mechanical_verdict"], "TECH_ERROR")
+                self.assertTrue(any("s202_14c:receipt:json_duplicate_key" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
+                self.assertTrue(any("s101_14c:t16:json_duplicate_key" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
+
+
+class TestV02PairAndGrid(unittest.TestCase):
+    def test_23_common_fields_friction_damp_arch(self):
+        """Codex H-P103 + agy CE-5: friction set, damping (must be present), arch and the other common fields."""
+        w1h = _import_w1h()
+        mutations = [
+            ("mu_se_se", 0.25), ("mu_am_am", 0.0), ("arch", "cpu"), ("d_am_um", 12.0), ("d_se_um", 2.0),
+            ("e_se_gpa", 5.0), ("nu_am", 0.3), ("n_fields", 11), ("k_se", 7),
+            # pair-only fields (no registered constant, must equal the reused 12c receipt)
+            ("am_wt_actual", 0.79999), ("sigma_y_se_gpa", 0.31), ("rho_am_rel", 2.9), ("se_vol_frac_realized", 0.42),
+            ("v_wall", 0.0152225),
+        ]
+        for key, val in mutations:
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            h1[key] = val
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), key)
+        for key in ("damp_load_dev_zeta", "damp_unload_zeta", "beta_pos", "mu_se_se"):
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            del h1[key]
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), key)
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        r202["mu_am_am"] = 0.0  # reused 12c side differs from the registered value too
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "mu_am_am")
+
+    def test_24_registered_grid_receipt_t16_voxel_npz(self):
+        """agy P1-01 CE-1 + Codex H-P103 paired_y_240: 14c = 280 x 280 and 12c = 240 x 240, each record independently."""
+        w1h = _import_w1h()
+        # (a) a whole 12c-grid record under the 14c arm name (self-consistent, so the v0.1 own-grid check passed)
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["grid"] = [240, 240, 232]
+        h1["dx_um"] = 0.08333
+        h1["voxel_load"]["vox_grid"] = [240, 240, 127]
+        h1["voxel_load"]["tau_grid"] = [240, 240, 127]
+        h1["voxel_load"]["dx_um"] = 0.083333
+        h1["load_target_nz_expected"] = 127
+        h1["tau2_geom16"]["vox_nx"] = h1["tau2_geom16"]["vox_ny"] = 240
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
+        # (b) paired y = 240 (receipt grid[1] and t16 vox_ny)
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["grid"][1] = 240
+        h1["tau2_geom16"]["vox_ny"] = 240
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
+        # (c) voxel_load lateral grid alone
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["voxel_load"]["vox_grid"][:2] = [240, 240]
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
+        # (d) 12c side
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        r101["voxel_load"]["vox_grid"][:2] = [280, 280]
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "registered_grid")
+        # (e) state file grid (npz nx / ny) on an otherwise linked 280 record
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            p1, p2 = tdp / f"{H1}.npz", tdp / f"{H2}.npz"
+            _write_state_npz(p1, h1, nx=240, ny=240)
+            _write_state_npz(p2, h2)
+            _link_npz(h1, p1)
+            _link_npz(h2, p2)
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p1, npz_h2=p2, ram_preflight_override=RAM),
+                         "registered_grid")
+
+    def test_25_state_file_layers_vs_t16_layers(self):
+        """Codex H-P103 cross_layer: the receipt keeps 6 decimals, the t16 window must give the state file's layer count."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            for with_npz in (True, False):
+                r101, h1, r202, h2 = _four_receipts(w1h)
+                h1["z_after_load_box"] = 0.555357
+                h1["z_lid_load_target_um"] = 10.60714
+                h1["trace"][-1]["z_lid_um"] = 10.60714
+                h1["voxel_load"]["vox_grid"][2] = 149
+                h1["voxel_load"]["tau_grid"][2] = 149
+                h1["load_target_nz_expected"] = 149
+                h1["tau2_geom16"]["window_box"][1] = 0.5553570  # 148 layers; the state file's 0.5553572 gives 149
+                kw = {}
+                if with_npz:
+                    p1, p2 = tdp / f"{H1}.npz", tdp / f"{H2}.npz"
+                    _write_state_npz(p1, h1, z_after=0.5553572)
+                    _write_state_npz(p2, h2)
+                    _link_npz(h1, p1)
+                    _link_npz(h2, p2)
+                    kw = {"npz_h1": p1, "npz_h2": p2, "ram_preflight_override": RAM}
+                _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, **kw), "layers")
+
+    def test_26_window_types_r_gb_false_and_float_grid(self):
+        """agy CE-7: r_gb = False (Python False == 0.0) and a float vox_nx must not pass the own-window rule."""
+        w1h = _import_w1h()
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["tau2_geom16"]["r_gb"] = False
+        self.assertTrue(w1h.check_own_window_w1h(h1, tag="h1"))
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "r_gb")
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        h1["tau2_geom16"]["vox_nx"] = 280.0
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2))
+
+
+class TestV02Identity(unittest.TestCase):
+    def test_27_two_seeds_same_state_file_refused(self):
+        """Codex H-P104 H2_file_both_seeds + agy CE-6: the four state fingerprints must be distinct."""
+        w1h = _import_w1h()
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        same = h2["state_npz_sha256"]
+        h1["state_npz_sha256"] = same
+        h1["tau2_geom16"]["w1h_provenance"]["input_npz"]["sha256"] = same
+        h1["tau2_geom16"]["w1h_provenance"]["input_npz"]["sha256_after"] = same
+        _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "state_npz_sha256_not_distinct")
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            p2 = tdp / f"{H2}.npz"
+            _write_state_npz(p2, h2)
+            _link_npz(h1, p2)
+            _link_npz(h2, p2)
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p2, npz_h2=p2, ram_preflight_override=RAM))
+
+    def test_28_14c_t16_arm_rc_hashes_bytes_tools(self):
+        """Codex H-P104 + agy P1-02 CE-2: the 14c t16 must be this arm's, rc 0, unchanged input, adopted tool set."""
+        w1h = _import_w1h()
+
+        def mutate(path, val):
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            obj = h1["tau2_geom16"]
+            *ks, last = path.split("/")
+            for k in ks:
+                obj = obj[k]
+            if val is KeyError:
+                del obj[last]
+            else:
+                obj[last] = val
+            return _eval4(w1h, r101, h1, r202, h2)
+
+        for path, val in (
+            ("arm", "TOTALLY_WRONG_ARM"), ("arm", H2), ("rc", 2), ("rc", True),
+            ("w1h_provenance/input_npz/sha256_after", "f" * 64), ("w1h_provenance/input_npz/bytes", KeyError),
+            ("w1h_provenance/input_npz/bytes", 0), ("w1h_provenance/tools/wave1h_tool_sha256", "0" * 64),
+            ("w1h_provenance/tools/wave1g_tool_sha256", "0" * 64), ("w1h_provenance/tools/producer_sha256", {}),
+            ("w1h_provenance/tools", KeyError),
+        ):
+            _assert_tech(self, mutate(path, val))
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            p1, p2 = tdp / f"{H1}.npz", tdp / f"{H2}.npz"
+            _write_state_npz(p1, h1)
+            _write_state_npz(p2, h2)
+            _link_npz(h1, p1)
+            _link_npz(h2, p2)
+            h1["tau2_geom16"]["w1h_provenance"]["input_npz"]["bytes"] += 1
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, npz_h1=p1, npz_h2=p2, ram_preflight_override=RAM),
+                         "bytes")
+
+    def test_29_reuse_binding_provenance_and_c1r_allowed_set(self):
+        """Codex binding mutations + agy CE-3 / CE-4 on the 12c recompute."""
+        w1h = _import_w1h()
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+        base = copy.deepcopy(sealed)
+        base["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+        base["w1h_test_only"] = False
+        self.assertEqual(w1h.check_reuse_binding_w1h(sealed, base, arm_name=G1)["status"], "OK")
+
+        def bind(path, val):
+            y = copy.deepcopy(base)
+            obj = y
+            *ks, last = path.split("/")
+            for k in ks:
+                obj = obj[k]
+            if val is KeyError:
+                del obj[last]
+            else:
+                obj[last] = val
+            return w1h.check_reuse_binding_w1h(sealed, y, arm_name=G1)
+
+        for path, val in (
+            ("rc", 2), ("rc", True), ("w1h_provenance/input_npz/sha256_after", "f" * 64),
+            ("w1h_provenance/input_npz/bytes", 1), ("w1h_provenance/tools/wave1h_tool_sha256", "e" * 64),
+            ("w1h_provenance/tools/wave1g_tool_sha256", "e" * 64), ("w1h_provenance/tools/producer_sha256", {}),
+            ("w1h_provenance/tools", KeyError), ("c1r_roll/status", "TECH_ERROR"),
+            ("c1r_roll/rel_tau2_raw", 2e-6),  # WITHIN_TOL record that violates its own tolerance
+            ("c1r_roll/status", "SCIENTIFIC_HOLD_NON_PERCOLATING"),
+        ):
+            self.assertEqual(bind(path, val)["status"], "TECH_ERROR", (path, val))
+        exact = copy.deepcopy(base)
+        exact["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=0.0, abs_phi_raw=0.0)
+        self.assertEqual(w1h.check_reuse_binding_w1h(sealed, exact, arm_name=G1)["status"], "OK",
+                         w1h.check_reuse_binding_w1h(sealed, exact, arm_name=G1)["reasons"])
+
+    def test_30_adopted_manifest(self):
+        """Codex H-P104: one adopted manifest (2 tools + 3 producer files + 2 sealed t16 pins) for every CPU output."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            m = tdp / "w1h_manifest_v02.sha256"
+            _write_manifest(m)
+            tools, errs = w1h.verify_manifest_w1h(m)
+            self.assertEqual(errs, [], errs)
+            self.assertEqual(tools, _tool_fingerprints())
+            for kw, needle in (
+                ({"override": {"suyoung_3d_wave1h.py": "0" * 64}}, "manifest_tool_mismatch:suyoung_3d_wave1h.py"),
+                ({"drop": ("additives.py",)}, "manifest_missing:additives.py"),
+                ({"extra_lines": (f"{'1' * 64}  code_v02/scripts/suyoung_3d_wave1g.py",)}, "manifest_duplicate:suyoung_3d_wave1g.py"),
+                ({"extra_lines": (f"{'2' * 64}  code_v02/scripts/other_tool.py",)}, "manifest_unexpected_entry:other_tool.py"),
+                ({"override": {f"t16_{G1}.json": "3" * 64}}, f"manifest_t16_pin_mismatch:t16_{G1}.json"),
+                ({"extra_lines": ("not a manifest line",)}, "manifest_malformed_line"),
+            ):
+                _write_manifest(m, **kw)
+                _tools, errs = w1h.verify_manifest_w1h(m)
+                self.assertTrue(any(needle in e for e in errs), (needle, errs))
+            # evaluator: t16 tool fingerprints must equal the adopted set
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            other = _tool_fingerprints()
+            other["wave1h_tool_sha256"] = "0" * 64
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2, adopted_tools=other), "t16_tool_not_adopted")
+            # CLI: no manifest -> TECH (fail closed); a bad manifest -> TECH
+            files = _write_14c_files(tdp, h1, h2)
+            rc, _ = _run_main(w1h, _eval_cli_argv(tdp, files))
+            ev = json.loads((tdp / "eval.json").read_text(encoding="utf-8"))
+            self.assertEqual(rc, 2)
+            self.assertTrue(any("manifest_not_given" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
+            _write_manifest(m, override={"suyoung_3d_wave1h.py": "0" * 64})
+            rc, _ = _run_main(w1h, _eval_cli_argv(tdp, files, manifest=m))
+            ev = json.loads((tdp / "eval.json").read_text(encoding="utf-8"))
+            self.assertTrue(any("manifest_tool_mismatch" in t for t in ev["tech_reasons"]), ev["tech_reasons"])
+
+    def test_31_evaluator_checks_tool_pins(self):
+        """agy P1-02: EVAL runs verify_pins_w1h() itself."""
+        w1h = _import_w1h()
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        with mock.patch.object(w1h, "verify_pins_w1h", return_value=(False, {}, ["producer_sha256_mismatch:additives.py"])):
+            _assert_tech(self, _eval4(w1h, r101, h1, r202, h2), "tool_pins")
+
+
+class TestV02Intake(unittest.TestCase):
+    def _npz(self, tdp: Path, name: str = "state.npz", **kw) -> Path:
+        w1h = _import_w1h()
+        p = tdp / name
+        rec = _four_receipts(w1h)[1] if kw.pop("arm", "h1") == "h1" else _four_receipts(w1h)[3]
+        _write_state_npz(p, rec, **kw)
+        return p
+
+    def _run(self, w1h, p, *, expected="auto", **kw):
+        calls = []
+
+        def sentinel(*a, **k):
+            calls.append(1)
+            return {"status": "SENTINEL", "rc": 0}
+
+        exp = _sha(p) if expected == "auto" else expected
+        with mock.patch.object(w1g, "run_tau2_geom16_from_npz_w1g", side_effect=sentinel):
+            r = w1h.run_tau2_geom16_from_npz_w1h(p, arm_name=H1, expect_npz_sha256=exp, ram_preflight_override=RAM, **kw)
+        return r, len(calls)
+
+    def test_32_identity_checked_before_any_compute(self):
+        """Codex H-P104 intake: no expected hash, other seed metadata, fractional grid -> refused before computing."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            r, n = self._run(w1h, self._npz(tdp))
+            self.assertEqual((r["rc"], n), (0, 1), r)  # control: registered state with the right identity
+            self.assertIs(r["w1h_provenance"]["expect_npz_sha256_checked"], True)
+            self.assertEqual(r["w1h_provenance"]["tools"], _tool_fingerprints())
+            for i, (kw, expected) in enumerate((
+                ({}, None),                                       # 14c without an expected hash
+                ({}, "not-a-hash"),
+                ({"arm": "h2"}, "auto"),                          # the other seed's state file
+                ({"arm_name": H2}, "auto"),                       # name member only
+                ({"seed": 202}, "auto"),
+                ({"pack_sha256": PACK[202]}, "auto"),
+                ({"cells_per_d_se": 12}, "auto"),
+                ({"nx": 280.5}, "auto"),                          # fractional grid
+                ({"nx": 280.0, "ny": 280.0}, "auto"),            # float grid members (the producer writes int32)
+                ({"drop": ("arm_name",)}, "auto"),
+            )):
+                p = self._npz(tdp, name=f"case_{i:02d}.npz", **kw)
+                r, n = self._run(w1h, p, expected=expected)
+                self.assertEqual(n, 0, (kw, expected, r))
+                self.assertEqual(r["rc"], 2, (kw, r))
+                self.assertTrue(str(r["status"]).startswith("REFUSED"), (kw, r))
+            p = self._npz(tdp, name="pins.npz")
+            with mock.patch.object(w1h, "verify_pins_w1h", return_value=(False, {}, ["wave1g_tool_sha256_mismatch"])):
+                r, n = self._run(w1h, p)
+            self.assertEqual((n, r["status"]), (0, "REFUSED_PIN_MISMATCH"))
+            m = tdp / "m.sha256"
+            _write_manifest(m, override={"suyoung_3d_wave1h.py": "0" * 64})
+            r, n = self._run(w1h, p, manifest_path=m)
+            self.assertEqual((n, r["status"]), (0, "REFUSED_MANIFEST_MISMATCH"))
+            _write_manifest(m)
+            r, n = self._run(w1h, p, manifest_path=m)
+            self.assertEqual((n, r["rc"]), (1, 0), r)
+
+    def test_33_input_deleted_or_tool_changed_during_run(self):
+        """agy CE-11: deletion during the run is TECH_ERROR (no traceback, no path); tool file change too."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            p = self._npz(tdp)
+            exp = _sha(p)
+
+            def deleting(*a, **k):
+                p.unlink()
+                return {"status": "OK", "rc": 0}
+
+            with mock.patch.object(w1g, "run_tau2_geom16_from_npz_w1g", side_effect=deleting):
+                r = w1h.run_tau2_geom16_from_npz_w1h(p, arm_name=H1, expect_npz_sha256=exp, ram_preflight_override=RAM)
+            self.assertEqual((r["rc"], r["status"]), (2, "TECH_ERROR"), r)
+            self.assertIn("input_npz", r["reason"])
+            self.assertNotIn(td, json.dumps(r))
+            p = self._npz(tdp, name="again.npz")
+            exp = _sha(p)
+            fp = _tool_fingerprints()
+            fp2 = copy.deepcopy(fp)
+            fp2["wave1h_tool_sha256"] = "9" * 64
+            with mock.patch.object(w1g, "run_tau2_geom16_from_npz_w1g", return_value={"status": "OK", "rc": 0}), \
+                    mock.patch.object(w1h, "live_tool_fingerprints_w1h", side_effect=[fp, fp2]):
+                r = w1h.run_tau2_geom16_from_npz_w1h(p, arm_name=H1, expect_npz_sha256=exp, ram_preflight_override=RAM)
+            self.assertEqual((r["rc"], r["status"], r["reason"]), (2, "TECH_ERROR", "tool_files_changed_during_run"), r)
+
+
+class TestV02OutputsAndHygiene(unittest.TestCase):
+    def test_34_error_outputs_are_reason_codes(self):
+        """Codex H-P203 + agy CE-10: refusals and exceptions carry reason codes, never an input path."""
+        w1h = _import_w1h()
+        rc, out = _run_main(w1h, ["PRINT_ARM_ARGS", "--arm", H1, "--out-dir", "../CANARY"])
+        self.assertEqual(rc, 2)
+        self.assertNotIn("CANARY", out)
+        self.assertEqual(json.loads(out)["reason"], "out_dir_not_relative")
+        secret = "/secret_w1h_dir_probe/x.json"
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            _r101, h1, _r202, h2 = _four_receipts(w1h)
+            files = _write_14c_files(tdp, h1, h2)
+            err = PermissionError(13, "Permission denied", secret)
+            with mock.patch.object(w1h, "verify_reuse_12c_inputs", side_effect=err):
+                rc, out = _run_main(w1h, _eval_cli_argv(tdp, files))
+            self.assertEqual(rc, 2)
+            text = (tdp / "eval.json").read_text(encoding="utf-8")
+            self.assertNotIn("secret_w1h_dir_probe", text + out)
+            self.assertIn("unhandled_eval_exception:PermissionError", text)
+            # frozen floor reader messages carry exception text (a path for OS errors): reduced to the error type
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            leak = {"npz_load_error": f"PermissionError:[Errno 13] Permission denied: '{secret}'", "npz_path": Path(secret)}
+            with mock.patch.object(w1g, "_npz_floor_check_kwargs_w1g", return_value=leak):
+                res = _eval4(w1h, r101, h1, r202, h2, npz_h1=tdp / "absent_h1.npz", ram_preflight_override=RAM)
+            self.assertNotIn("secret_w1h_dir_probe", json.dumps(res))
+            self.assertTrue(any("npz_load_error:PermissionError" in t for t in res["tech_reasons"]), res["tech_reasons"])
+
+    def test_35_partial_check_is_labelled(self):
+        """Codex H-P201 + agy CE-14: without the .npz the reuse / eval check is labelled partial."""
+        w1h = _import_w1h()
+        rec_p = STAGE1_DIR / "out_wave1g" / f"{G1}.json"
+        t16_p = STAGE1_DIR / "post_stage1" / f"t16_{G1}.json"
+        rc, out = _run_main(w1h, ["VERIFY_REUSE", "--arm", G1, "--receipt", rec_p, "--t16", t16_p])
+        obj = json.loads(out)
+        self.assertEqual(rc, 0)
+        self.assertEqual(obj["status"], "PARTIAL_OK_NPZ_NOT_CHECKED")
+        self.assertIs(obj["npz_checked"], False)
+        with tempfile.TemporaryDirectory() as td:
+            fake = Path(td) / "fake.npz"
+            fake.write_bytes(b"not the pinned state")
+            rc, out = _run_main(w1h, ["VERIFY_REUSE", "--arm", G1, "--receipt", rec_p, "--t16", t16_p, "--npz", fake])
+            obj = json.loads(out)
+            self.assertEqual((rc, obj["status"], obj["npz_checked"]), (2, "TECH_ERROR", True))
+        r101, h1, r202, h2 = _four_receipts(w1h)
+        res = _eval4(w1h, r101, h1, r202, h2)
+        self.assertEqual(res["check_scope"], "PARTIAL_NPZ_NOT_CHECKED")
+        self.assertEqual(res["npz_checked"], {"r101": False, "h1": False, "r202": False, "h2": False})
+        self.assertEqual(res["mechanical_verdict"], "GO")  # the label does not change the verdict
+
+    def test_36_hygiene_scans_out_bodies_and_raw_gpu_uuids(self):
+        """agy CE-13: the Wave 1H hygiene check reads .out bodies and finds unmasked GPU UUIDs."""
+        w1h = _import_w1h()
+        home_frag = "/" + "home/" + "someone/run"
+        raw_uuid = "GPU-" + "1234" + "5678-abcd-ef00-1234-56789abcdef0"
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "ret"
+            (root / "logs").mkdir(parents=True)
+            (root / "post").mkdir()
+            (root / "post" / "ok.json").write_text(json.dumps({"dev": "uuid_sha12:0123456789ab", "arg": "--gpu-mem 18.0"}),
+                                                    encoding="utf-8")
+            clean = w1h.scan_hygiene_w1h(root)
+            self.assertEqual(clean["status"], "HYGIENE_OK", clean)
+            (root / "logs" / "w1h_eval_1.out").write_text(f"TASK=eval RC=0 cwd={home_frag}\n", encoding="utf-8")
+            (root / "post" / "env.json").write_text(json.dumps({"uuid": raw_uuid}), encoding="utf-8")
+            res = w1h.scan_hygiene_w1h(root)
+            self.assertEqual(res["status"], "HYGIENE_VIOLATION")
+            flat = json.dumps(res)
+            self.assertIn("w1h_eval_1.out", flat)
+            self.assertIn("env.json", flat)
+            self.assertNotIn(raw_uuid, flat)
+            rc, _out = _run_main(w1h, ["HYGIENE_CHECK", "--root", root])
+            self.assertEqual(rc, 2)
+            tgz = Path(td) / "r.tgz"
+            with tarfile.open(tgz, "w:gz") as tf:
+                tf.add(root / "logs" / "w1h_eval_1.out", arcname="ret/logs/w1h_eval_1.out")
+            self.assertEqual(w1h.scan_hygiene_w1h(None, tgz_path=tgz)["status"], "HYGIENE_VIOLATION")
+
+    def test_37_linked_state_files_keep_go(self):
+        """Control: genuine-looking 14c records bound to registered state files stay GO / GO."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            r101, h1, r202, h2 = _four_receipts(w1h)
+            p1, p2 = tdp / f"{H1}.npz", tdp / f"{H2}.npz"
+            _write_state_npz(p1, h1)
+            _write_state_npz(p2, h2)
+            _link_npz(h1, p1)
+            _link_npz(h2, p2)
+            res = _eval4(w1h, r101, h1, r202, h2, npz_h1=p1, npz_h2=p2, ram_preflight_override=RAM)
+            self.assertEqual(res["tech_reasons"], [], res["tech_reasons"])
+            self.assertTrue(res["both_go"])
+            self.assertEqual(res["npz_checked"], {"r101": False, "h1": True, "r202": False, "h2": True})
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
