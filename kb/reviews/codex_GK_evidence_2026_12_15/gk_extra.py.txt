@@ -1,0 +1,49 @@
+"""GJ P0-1 extension. CPU mock active-side prefix collisions and version boundaries.
+Usage: python -B gk_extra.py source gk_extra.local.json
+"""
+import os,sys,shutil
+from pathlib import Path
+os.environ.update(PATH=str(Path(sys.executable).parent)+':/usr/bin:/bin',HF_HUB_OFFLINE='1',CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1')
+assert not any(shutil.which(x) for x in ('pw.x','sbatch','squeue','sacct'))
+p=Path(__file__).resolve().with_name('fv_live.py')
+src=p.read_text('utf8').split("    for name, kind, fault in (",1)[0]
+def sub(key,change):
+    global src
+    assert src.count(key)==1
+    src=src.replace(key,change)
+sub("    seen = []", """    from collections import OrderedDict
+    aux='norm._extra_state'
+    tag=name.split('-')[0]
+    seen = []""")
+sub("            return {'state_dict': {primary: a[:1], other: a[1:]}}","""            states={primary:a[:1], other:a[1:]}
+            extra = dict(collision=[2], reverse=[2], equal=[2], paired=[2], renamed=[2],
+                         version={'version':1}, ordered=OrderedDict(version=1), extra={'version':1,'other':0},
+                         boolean={'version':True}, floating={'version':1.0}, strver={'version':'1'},
+                         mismatch={'version':1}, match={'version':1}, changed={'version':1},
+                         ordered_attr=OrderedDict(version=1), late=[2], exact_bool={'version':True})
+            extra['ordered_attr'].attr = [0]
+            if tag in extra: states[aux]=extra[tag]
+            return {'state_dict':states}""")
+sub("            state = {primary: self.a, other: self.b}", """            state = {'model.'+primary:self.a,'model.'+other:self.b}
+            if tag in ('collision','reverse','equal','paired','late'):
+                state['model.'+aux]=[3 if tag=='late' and seen else 2]
+                if tag=='collision':state[aux]=[3]
+                if tag=='reverse':state={aux:[3],**state}
+                if tag=='equal':state[aux]=[2]
+            if tag=='renamed':state['model.other._extra_state']=[2]
+            if tag in ('mismatch','match','changed','livever'):
+                state['model.'+aux]={'version':2 if tag=='mismatch' or (tag=='changed' and seen) else 1}
+            if tag=='live':state['model.'+aux]=[2]
+            if tag=='exact_bool':state['model.'+aux]={'version':1}""")
+sub("            yield primary, self.a", "            yield 'model.'+primary, self.a")
+sub("                yield other, self.b", "                yield 'model.'+other, self.b")
+src+="""
+    for tag in ('paired','collision','reverse','equal','renamed','version','ordered','extra','boolean','floating','strver',
+                'live','livever','mismatch','match','late','changed','ordered_attr','exact_bool'):
+        probe(tag,'params','none',root,csv,dft)
+for tag,r in rows.items():
+    assert r['reads']==[sha(payload)]
+    print(tag,r['rc'],r['calls'],r['sealed'],r.get('passed'))
+dest.write_text(json.dumps(rows,indent=2,sort_keys=True)+'\\n',encoding='utf8')
+"""
+exec(compile(src,'gk_extra','exec'),{'__file__':str(p)})

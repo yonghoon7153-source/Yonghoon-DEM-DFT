@@ -1,9 +1,9 @@
 ---
 title: "agy 인계 — 2026-12-09 → 일요일 12-13 (서브 Claude 토큰 소진 · DEM 03 은 agy 에서 바로 진행 · 반박 = agy 지금 · Codex 는 사용자가 말할 때 · 일요일 반입 · friendly 복귀 준비)"
 date: 2026-12-09
-updated: 2026-12-13
+updated: 2026-12-15
 tags: [handoff, agy, dem, grain-boundary, theta, k1, ibb, kgy, review, evacuation]
-status: 진행
+status: 완료 — 2026-12-15 3대 DFT 트랙(GF·GI·GK) 전원 최종 GO · 복귀 카드 kb/projects/handoff_2026_12_15_return_to_origin.md 작성 완료
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -400,6 +400,11 @@ evidenceScope: multi-source-primary
 
 - **12-15 13:50 KST (`GJ` → `GK` DEM 03 θ V1 단독 단일 파일 수정 완료 · 256건 오봉인 0건 · 마지막 12차 좁은 재승인 프롬프트 `GK` 작성 · 코드 기준 `a01e4a64d`)**:
   - **`GJ` → `GK` (`a01e4a64d` · `tools/wad/relax_uma_d3.py` 단일 파일만 수정)**: `gb_theta_uma.py` (`b7230a7b…`) · `run_gb_theta_uma_ibb.sbatch` (`73ab9b9d…`) 바이트 동일·무변경 — `P0-1`(`_extra_state` 접두어 충돌 거부 + `version_only` 예외 외 1:1 키·지문 일치) + `P2-1`(`ndarray` 원시 형상) + `P2-2`(`_metadata` 읽기 미집계) 전건 반영 (`187/187` · `355/355` · `142/142` · 러너 `158/158` · 변이 `57/57` RED · 12개 스위트 256건 오봉인 0건 · `fm_joint` PASS) → `kb/reviews/codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` (GO 시 3트랙 전원 GO 완료 → Claude 정본 브랜치 복귀).
+
+- **12-15 14:10 KST (`GK` ✅ V1 단독 최종 GO 수령 · 3대 DFT 트랙 전원 최종 GO 달성 · Claude 정본 복귀 카드 작성)**:
+  - **`GK` (DEM 03 θ V1 단독 · 코드 `a01e4a64d` · 프롬프트 `a199865ad`)**: **✅ 최종 GO** (`codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` · 잔여 P0–P3 0건 · 추가 재승인 불필요 · ZIP `155/155` OK · 기존 256건 + 신규 `gk_extra` 19건 + `gk_read` 80건 = **355건 오봉인 0건** · `gk_extra`/`gk_read` 독립 재현 100% 일치 · `relax_uma_d3` 187/187 · `gb_theta_uma` 355/355 · `gb_csl_bicrystal` 142/142 · 러너 158/158 · 변이 57/57 RED · `preflight` rc=0).
+  - **3트랙 전원 최종 GO 완결**: ① `GF` Li₂S 양극 도핑 Stage-0 (`52fb5d5c2`) · ② `GI` DEM 03 2단계 Σ1 이완 (`105308532`) · ③ `GK` DEM 03 θ V1 단독 (`a01e4a64d`).
+  - **Claude 정본 복귀 카드 작성**: `kb/projects/handoff_2026_12_15_return_to_origin.md` (`origin/claude/friendly-meitner-lldvar @ 1d3deda75` 대비 완전 직선 무충돌 ff-only 가능 · 7개 트랙 전수 정리 · 최종 이식 번들 검증 완료).
 
 ## 7. 일요일 반입 (서브 Claude · 사용자가 'agy 브랜치 반입' 이라고 할 때)
 

@@ -1,0 +1,44 @@
+"""GK P2-2 isolated, no model, no third-party imports: python -B gk_read.py SOURCE OUT_JSON."""
+import ast, collections, hashlib, json, sys
+from pathlib import Path
+
+src, out = map(Path, sys.argv[1:])
+raw = (src / "tools/wad/relax_uma_d3.py").read_bytes()
+pin = hashlib.sha256(raw).hexdigest()
+assert __debug__ and pin == "f78340899915846db2dfb9b7cfae779eb3ea7227bc017f02d305287412b6b907"
+needed = {"_PLAIN_DICT_TYPES", "_is_extra_state_key", "_is_version_only_extra",
+          "_TrackedWeightsMixin", "_TrackedWeightsDict", "_TrackedWeightsOrderedDict"}
+code = ast.parse(raw)
+code.body = [n for n in code.body if getattr(n, "name", None) in needed or
+             (isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) in needed)]
+ns = {"collections": collections}
+exec(compile(code, "relax_uma_d3.py", "exec"), ns)
+tests = {
+    "metadata": ("_metadata", {"version":1}, False),
+    "version": ("_extra_state", {"version":1}, False),
+    "nested_version": ("norm._extra_state", {"version":0}, False),
+    "ordered_version": ("norm._extra_state", collections.OrderedDict(version=1), False),
+    "bool_not_int": ("norm._extra_state", {"version":True}, True),
+    "float_not_int": ("_extra_state", {"version":1.0}, True),
+    "stateful": ("norm._extra_state", {"version":1,"gain":2}, True),
+    "regular": ("norm.weight", b"weight", True),
+}
+results = {}
+for typ in ["_TrackedWeightsDict","_TrackedWeightsOrderedDict"]:
+    for op in ["__getitem__", "get", "pop", "setdefault", "popitem"]:
+        for case, (key, value, expect) in tests.items():
+            seen = set()
+            entries = {"other.weight":b"first", key:value}
+            mapping = ns[typ](entries, "state_dict", seen)
+            assert not seen
+            if op == "popitem":
+                k, read = mapping.popitem()
+                assert k == key
+            else:
+                read = getattr(mapping, op)(key)
+            name = ".".join((typ, op, case))
+            assert read is value and seen == ({"state_dict"} if expect else set()), name
+            results[name] = bool(seen)
+            assert mapping["other.weight"] == b"first" and seen == {"state_dict"}
+out.write_bytes((json.dumps({"source_sha256":pin,"recorded":results}, indent=2, sort_keys=True)+"\n").encode())
+print("Named access checks", len(results), "ignored", sum(not x for x in results.values()), "recorded", sum(results.values()))

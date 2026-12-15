@@ -218,7 +218,7 @@ evidenceScope: multi-source-primary
 | GH | 2026-12-14 | `codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md` | `codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md` · 대조표 `claude_GH_reconcile_dem03_gb_theta_v1_r10_2026_12_14.md` | 회신 수령 완료 2026-12-14 (V1 단독 NO-GO · GE P0-2 해제 · relax_uma_d3 P0-1 1건만 · codex_GH_reply_dem03_gb_theta_v1_r10_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GI | 2026-12-14 | `codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` | `codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md` · 대조표 `claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` | 회신 수령 완료 2026-12-15 (✅ 전 경로 최종 GO — 010 GO · 111→110 조건부 GO · 승계 GO · 재심 불필요 · codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GJ | 2026-12-14 | `codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` | `codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` · 대조표 `claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` | 회신 수령 완료 2026-12-15 (V1 단독 NO-GO · 기존 209건 오봉인 0건 · relax_uma_d3 _extra_state P0-1 1묶음만 · codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
-| GK | 2026-12-15 | `codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` | — | 발송 준비 끝 2026-12-15 (Codex 마지막 단일 재승인 — V1 단독 relax_uma_d3.py 1파일 한정 · gb_theta_uma/러너 무변경 · 코드 기준 a01e4a64d · 회신 오면 codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md 로 원문 보존) | — |
+| GK | 2026-12-15 | `codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` | `codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` · 대조표 `claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` | 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P3 0건 · 355건 오봉인 0건 · 추가 재승인 불필요 · codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md 보존) | 회신 본문의 `요청:` 역링크 |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 
@@ -284,3 +284,4 @@ evidenceScope: multi-source-primary
 - `codex_GH_prompt_dem03_gb_theta_v1_r10_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
 - `codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
+- `codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` — 한 곳 회신만 반입 (codex 있음 · agy 없음) — 두 결과는 함께 반입한다 (그쪽 회신 본문에 `요청:` 역링크가 있나?)
