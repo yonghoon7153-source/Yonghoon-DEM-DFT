@@ -1,5 +1,6 @@
 # 믹서 B2 세 시드 결과 요약 문구 · 고침 계획 (MXB2-SUM-1214 두 창 반박 처분 · 12-15)
 
+> ✅ **1저자 12-15 권고대로 비준** (*"권고대로 해줘"* · Q1–Q4 모두 권고대로) — 아래 '계획만 · 1저자 비준 전' 은 쓸 때의 상태다.
 > **계획만 · 1저자 비준 전.**  요약은 아직 고치지 않았다.  숫자 · 범주 · 주 판정 (`both_practical_directions = false`) 은 그대로다.  봉인 기록 두 폴더는 0 바이트 무변경 · `DEVELOPMENT_DATA_ONLY` 그대로 · D3 보류 그대로.
 > 대상 = `docs/reviews/mixer_b2_multiseed_20261202/result_summary_20261214.md` (아래 L = 이 파일 · 약칭 [R] [M] [L] [P] [A] [T] [G1–G3] [S] = 그 파일 L9–18).  두 창의 리뷰 핀 = 커밋 `c97008b49` · 요약은 그 핀과 이 트리에서 바이트가 같다 [우리 확인].
 > 근거 = 대조표 `docs/reviews/rebuttal_compare_mxb2sum_20261214.md` · Codex 판정문 `docs/reviews/codex_review_mxb2sum_20261214.md` (GO · P1 0 · P2 4 · P3 2) · agy 판정문 `docs/reviews/agy_review_mxb2_sum_20261214.md` (GO · P1 0 · P2 5 · P3 3 · Antigravity 표지 · Codex verified 아님) · 원장 `docs/reviews/findings.json` 의 `MB2SC-*` 6 건 · `MB2SA-*` 8 건 (모두 open).
