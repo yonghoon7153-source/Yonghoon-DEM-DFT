@@ -18077,6 +18077,81 @@
         "근거_발화": "사용자 2026-12-13 — '권고대로 하고 codex 나머지 기다리자'",
         "decision_digest": "sha256:2a4e72477c499a8802e4d4313da5244dc06d59a785b0daf29cb111c6e5468b9e"
       }
+    },
+    {
+      "id": "D-2026-12-15-dem-req03-gbrlx010-rerun-r1",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_gbrlx010_rerun_r1",
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 010_0.25 (2 단계 본 잡 gbrlx010 · ibb 402147) · 뒤 차례 111_0.45 · 110_0.47"
+        ],
+        "tasks": [
+          "relaxed_separation_work"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield · BFGS relax"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 2 단계 — 402147 (010) 02_open_relax 6 일 한도 미수렴 → EXIT 정지 뒤 카드 R1 다시 돌리기 (개정 6 ②) 로 잇기 · 제출 시간 7 일 · 차례 010r1 → 111 → 110",
+      "statement": "① 402147 (gbrlx010 · 010_0.25) 의 02_open_relax 는 6 일 한도 (12-15 19:55 KST) 안에 수렴하지 못한다 (12-15 16:31 BFGS 74 · 힘 성분 0.0557 > 문턱 0.0257 eV/Å) — 12-15 19:15 KST 에 EXIT 파일로 세운다 (허브 §20 · tools/wad/exit_stop_relax_ibb.sh · 사용자 ≈ 17:00 실행 · 점검 통과). ② 잇기는 카드 개정 6 ② (D-2026-12-09-dem-req03-gb-sep-amend6-b-decisions) 의 R1 다시 돌리기 그대로 한다 — 회수 (원자료 → db/raw/dem_req03_gb_relax_stage2_2026_12_15/gbrlx010_402147) → read --relax 로 02 R1 걸림 확인 → prepare --rerun --tag 02_open_relax --out db/inputs/dem_req03_gb_relax_rerun_2026_12_15/010_0.25_r1 (mixing_beta 0.2 → 0.1 · 마지막 다 쓰인 ATOMIC_POSITIONS verified-carry · 새 prefix/outdir = BFGS 이력 새로 · 01 은 옮겨 옴 · 사슬당 한 번). ③ 새 잡 gbrlx010r1 = 같은 3 장 · sbatch 제출 줄에서 -t 7-00:00:00 (관리자 연속 한도 7 일 · 실행기 머리 6 일은 그대로 · 파티션 한도 확인 뒤) — 111 · 110 제출 블록도 같은 제출 줄로 고친다. ④ 2 단계 본 잡은 한 번에 하나 · 차례 gbrlx010r1 → gbrlx111 → gbrlx110 (110 은 R0 과소 실측 +4.6 GB/장 을 제출 전에 다시 본다). ⑤ gbrlx010r1 도 한도 · R1 에 걸리면 카드대로 010 값 없음 — 그때 결과 전 개정 여부를 사용자에게 묻는다. BFGS 이력을 잇는 restart 길 (restart_mode='restart') 은 이번에 만들지 않는다 (택하지 않은 (나)).",
+      "rationale": "카드에 이미 있는 길 (개정 6 ② · Codex GI (c) '실패 부모 승계 GO') 이라 새 코드 · 새 반박 없이 바로 잇는다. 실행기는 끝까지 돌고 실패한 단계를 같은 폴더로 다시 돌리지 않고 '카드 R1 다시 돌리기는 1저자 결정 · 새 입력' 이라고 말한다 (run_gb_relax_ibb.sbatch 756 줄) — 그 1저자 결정이 이것이다. EXIT 로 선 출력이 다시 돌리기 출력 검사를 한도에 잘린 출력과 같은 판정으로 통과하는 것을 가짜 출력으로 확인했다 (tools/wad/test_rerun_exit_stopped.py 7/7 · 변이 빨강). ibb 사용 기간 01-02 · 우리 몫 5 장 (010 · 111 = 3 장씩 동시 불가) 이라 제출마다 하루를 더 얻는 7 일 제출 줄을 쓴다.",
+      "decision_state": "active",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "2 단계 W 0 건 · 402147 은 진행 중 감시값 (BFGS 스텝 · 힘 · GPU 메모리) 만 봤다 · 다시 돌리기 적용은 W 값과 무관",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "tools/wad/exit_stop_relax_ibb.sh",
+        "tools/wad/test_rerun_exit_stopped.py",
+        "tools/wad/run_gb_relax_ibb.sbatch",
+        "tools/wad/gb_rigid_separation.py",
+        "kb/reviews/codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-15",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-15",
+          "state": "proposed",
+          "by": "claude",
+          "note": "허브 §20-1 — (가) 카드 R1 다시 돌리기 먼저 · 7 일 제출 줄 (권고) / (나) BFGS 이력 restart 길 새로 · 111 먼저"
+        },
+        {
+          "at": "2026-12-15",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-15 KST '권고대로' — 질문: 010 을 (가) 카드 길 그대로 다시 돌리기 먼저 → 111 → 110 · 제출 시간 6→7 일 (실행기 코드 그대로 · 제출 줄에서만) / (나) BFGS 이력 restart 길을 새로 만들고 그동안 111 먼저"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-15T08:18:11Z",
+        "commit": "6c037cc870de815e47bb391fda660645979e37ca",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-15 KST '권고대로' — 질문: 010 을 (가) 카드 길 그대로 다시 돌리기 먼저 → 111 → 110 · 제출 시간 6→7 일 (실행기 코드 그대로 · 제출 줄에서만) / (나) BFGS 이력 restart 길을 새로 만들고 그동안 111 먼저",
+        "decision_digest": "sha256:c9157cd764abdaf723c4b41d9361889376ac761f656e0a7959b783f72aa5730f"
+      }
     }
   ]
 }
