@@ -23,12 +23,13 @@ PELLET_SCALE = 0.42
 
 # 원본 이름 → sha256 (12-08 · 12-07 산출물 · sources.md §4)
 # s20 두 줄 = 12-15 S4 Q8 다시 렌더 (표지 '개발 자료 · 판정에 쓰지 않음' · 옛 판 85aa0c78… · 2d8347ac… 는 거부된다)
+# s17 두 줄 = 12-15 S4 r2 Q-B 다시 렌더 (출처 줄 끝 '되튐 = 검증 전 값' · 옛 판 cedf9f21… · 5489eb5e… 는 거부된다)
 EXPECTED = {
     "s14_two_methods.mp4": "eaab69d9f13a413bb19b8122924752d81da3bfcc296d6e401c7db4bb43996ee9",
-    "s17_press_release.mp4": "cedf9f21970deacc0f56d6ff392fec851d5cc94de4d7db381a1ebccf6835b0de",
+    "s17_press_release.mp4": "dd2cef95170c15acb9c05527ff31049160ab3250d92acf353a07aa9f7acf7ce2",
     "s20_3d_section.mp4": "d21d08eec798f89247a72128af3a831521f801dce8ac9ae8b2f75958ca51eb35",
     "s14_key3_end.png": "65b84ee0bc92c9f9619aaf13f7849c2f2edd629294790b699180f9c558114739",
-    "s17_key3_end.png": "5489eb5e130e2f66504bdbc8c4dcdc7f0a8aab4e90eea25ef0aceadb916dcb4d",
+    "s17_key3_end.png": "9785a2e0bb6986fc1143e2e826ce27a2f45397796090b49b93c5924b5cce3ee6",
     "s20_3d_key3_unload.png": "893dd808234c964cbf0355c69f89d585894de569ddbf67689ac3dc2cd33d0ed0",
     "a_press_release_1080p.mp4": "6770119f229d50acc2cd8d647d6b337514c65ad6e43eb43c932d235f6c95dd97",
     "a_still_end.png": "cd520ab9b5eeeab608b364e9cbdd7af2fb2a2d3d1edb5a14b5cdc34eac1e4b3a",

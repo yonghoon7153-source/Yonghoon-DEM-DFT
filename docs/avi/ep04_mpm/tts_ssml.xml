@@ -88,7 +88,7 @@
     <s><prosody rate="100%">더 들여다보니, 차이는 판에 힘이 잡힌 <emphasis level="moderate">뒤에만</emphasis> 커졌습니다.</prosody></s><break time="350ms"/>
     <s><prosody rate="100%">힘이 잡히기 전에는, 약 사 퍼센트와 삼 퍼센트 정도였어요.</prosody></s><break time="500ms"/>
     <s><prosody rate="100%">그래서 판의 힘을 읽는 방식과, 닿기 시작하는 순간을 먼저 의심하게 됐습니다.</prosody></s><break time="450ms"/>
-    <s><prosody rate="100%">그 흔들림은 <emphasis level="moderate">판 처리</emphasis> 쪽에서 오는 것으로 보였어요.</prosody></s><break time="1500ms"/>
+    <s><prosody rate="100%">그 차이는 <emphasis level="moderate">판 처리</emphasis> 쪽에서 오는 것으로 보였어요.</prosody></s><break time="1500ms"/>
   </p>
   <!-- S09 · 확인할 것을 하나로 — 한 덩어리 ↔ 하나하나 -->
   <p>
@@ -117,7 +117,7 @@
     <s><prosody rate="95%">격자 셋, 출발 배치 셋, 채움 둘, <emphasis level="moderate">열여덟 번</emphasis> 모두 일보다 컸습니다.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">채움 순서도, 격자와 출발 배치 아홉 경우 모두 같았고요.</prosody></s><break time="400ms"/>
     <s><prosody rate="95%">마찰 없는 알갱이별 계산은, 가장 촘촘한 격자에서 약 영 점 구오까지 채워졌어요.</prosody></s><break time="400ms"/>
-    <s><prosody rate="95%">앞선 연구 값 약 영 점 구칠을 두고 저희가 <emphasis level="moderate">미리 정한 띠</emphasis>, 영 점 구사에서 일 점 영영 안이었습니다.</prosody></s><break time="450ms"/>
+    <s><prosody rate="95%">앞선 연구 값 약 영 점 구칠 둘레로 저희가 <emphasis level="moderate">미리 정한 띠</emphasis>, 영 점 구사에서 일 점 영영 안이었습니다.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">다만 격자를 늘릴 때마다, 값 자체는 아직 계속 <emphasis level="moderate">움직였어요</emphasis>.</prosody></s><break time="350ms"/>
     <s><prosody rate="100%">그래서 이건, 순서와 방향까지만 말할 수 있는 결과입니다.</prosody></s><break time="950ms"/>
   </p>
@@ -165,10 +165,10 @@
   <p>
     <s><prosody rate="100%">이제, 오늘의 질문으로 돌아가 볼게요.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">문헌은, 무른 고체전해질이 눌린 만큼은 <emphasis level="moderate">대부분 남고</emphasis>, 결정 속 흔적도 남는다고 봤습니다.</prosody></s><break time="400ms"/>
-    <s><prosody rate="100%">압력을 뺀 뒤 찍은 단면 사진에서도, 고체전해질 조각이 <emphasis level="moderate">모양이 바뀐 채</emphasis> 맞물린 모습이 보고됐고요.</prosody></s><break time="450ms"/>
+    <s><prosody rate="100%">압력을 뺀 뒤 찍은 단면 사진에서도, 고체전해질 조각이 <emphasis level="moderate">모양이 바뀐 채</emphasis> 맞물린 모습이 보였고요.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">그래서 남는 것은 자리냐 모양이냐 하나가 아니라, <emphasis level="moderate">둘 다로</emphasis> 봅니다.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">모양 몫까지 따라가려면, 물질점법 같은 계산이 필요하고요.</prosody></s><break time="450ms"/>
-    <s><prosody rate="100%">저희 계산은 이차원 무른 원판에서, 두 방식의 되돌아옴과 바닥 압력이 다르다는 데까지 왔습니다.</prosody></s><break time="400ms"/>
+    <s><prosody rate="100%">저희 계산은 이차원 무른 원판에서, 두 방식의 되돌아옴과 압력이 갈릴 수 있다는 데까지 왔습니다.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">값은 아직 수렴 전이고, 삼차원은 차이가 어디서 오는지 나눠 보는 단계예요.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">전해질이 찌그러져 틈을 메운 단면은, 저희 계산에서 <emphasis level="moderate">아직</emphasis> 나오지 않았습니다.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">다음은 고친 삼차원 계산, 그리고 찌그러진 단면을 실험 단면과 견주는 일입니다.</prosody></s><break time="950ms"/>
