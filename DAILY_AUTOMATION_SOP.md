@@ -5,7 +5,10 @@
 ---
 
 ## 1. 전종목 분석 & 뉴스·유튜브 브리핑 수집
-1. 배치 실행:
+0. **호스트 수집 완료 확인 및 대기 규칙 (샌드박스 403 즉시 중단 금지)**:
+   - 호스트에는 **3중 수집 장치**가 상시 가동 중입니다: ① Flask APScheduler (`09:00`, `misfire_grace_time=300`), ② Windows 작업 스케줄러 `KRXReboundDesk_Daily0900` (`09:01`, 서버 종료·재부팅 시에도 독립 실행), ③ 5분 주기 워커 `KRXReboundDesk_AutoSyncPublish` (`09:05+` 전일/0억 스냅샷 자동 재수집).
+   - 09:00 자동화 실행 시점에 `data/latest/briefing.json`의 `date`가 아직 전일이고 샌드박스 네트워크 제한(`403`)으로 직접 `run_daily` 실행이 불가능하더라도 **즉시 중단하지 말고 2~3분 간격으로 최대 3회(약 09:09까지) 대기**해 호스트가 승격한 당일 `data/latest/briefing.json`을 확인한 뒤 2~4단계를 정상 진행합니다.
+1. 배치 실행 (직접 실행 가능 환경일 때):
    ```powershell
    .\scripts\run_daily.ps1 -Fast
    ```
@@ -27,9 +30,9 @@
 2. **원화 생성 (`image-generator`)**:
    - **말풍선 & 핵심 화면(폰·TV·UI 콜아웃 카드) 모두 빈 공백으로 생성**: 말풍선 내부는 깨끗한 빈 흰색(검정 테두리·화자 꼬리만), 스마트폰·TV·확대 콜아웃 카드 내부도 깨끗한 빈 흰색/연크림 공백(검정 잉크 프레임만)으로 비워 둡니다. 인물 손·시선 물리를 지켜 **제3의 유령 손·뒷면 보고 놀라기**를 원천 차단합니다.
 3. **후처리 식자 & 웹툰 화풍 벡터 화면 합성 (`scripts/letter_comic.py`)**:
-   - **모든 말풍선(`weight="comic"`)**: 프로젝트 내장 **메이플스토리 Bold** (`assets/fonts/MaplestoryOTFBold.woff`, 넥슨 무료 상업 서체) + 따뜻한 차콜 잉크(`#1C1917`)로 일괄 식자합니다.
-   - **빈 화면 내부 벡터 UI·차트 합성(`screens` 엔진)**: 빈 폰/TV/콜아웃 화면 안쪽에 원화와 동일한 매트 잉크 팔레트·선 굵기·기울기(`angle`)로 벡터 한글(`NanumSquareRoundEB/B`), 벡터 캔들/라인 미니차트, 배지, 화살표를 100% 선명하게 합성합니다.
-   - **프레임 밖 하단 고지문**: `NanumSquareRoundB.ttf`로 정확한 문구 `YYYY-MM-DD HH:MM 장중 기준 · 투자 권유가 아닙니다.`(또는 `장 마감 기준` / `미장 마감 기준`)를 벡터 조판합니다.
+   - **모든 말풍선(`weight="comic"`) — 모바일 대형 글씨 필수 (`19~24px` 목표, `17px+` 하한)**: 프로젝트 내장 **메이플스토리 Bold** (`assets/fonts/MaplestoryOTFBold.woff`, 넥슨 무료 상업 서체) + 따뜻한 차콜 잉크(`#1C1917`)로 일괄 식자합니다. 스마트폰에서 확대 없이 읽히도록 대사는 한 줄 6~9자 × 1~2줄로 압축하고 원화 빈 말풍선은 컷 상단 32~36%를 차지하는 넉넉한 타원으로 뽑아 모든 말풍선을 **`19~24px`(테두리 여백 `>= 7.5px`)**로 식자합니다.
+   - **빈 화면 내부 벡터 UI·차트 합성(`screens` 엔진)**: 빈 폰/TV/콜아웃 화면 안쪽에 원화와 동일한 매트 잉크 팔레트·선 굵기·기울기(`angle`)로 벡터 한글(`NanumSquareRoundEB/B`), 벡터 캔들/라인 미니차트, 배지, 화살표를 100% 선명하게 합성합니다. (순수 한글만 사용, 한자·이모지 두부 깨짐 금지)
+   - **프레임 밖 하단 고지문**: `NanumSquareRoundB.ttf`로 정확한 문구 `YYYY-MM-DD HH:MM 기준 · 투자 권유가 아닙니다.`(장중 실시간 지수 노출 시 `장중 기준`, 마감 시 `장 마감 기준`)를 우측 패널 외곽선에 맞춰 벡터 조판합니다.
 4. **확대 검수 & 등록**:
    - 전체 시트 + 말풍선·소품·푸터 확대 검수 완료 후 등록:
      ```powershell
@@ -39,7 +42,8 @@
 ---
 
 ## 3. Google Drive 동기화 & 교차검수 (Codex 토큰 소진 시 독자 검수 폴백)
-1. Drive 동기화 (`2026-MM-DD_6cut_comic.jpg`, `briefing_YYYY-MM-DD.json`, `ready_for_codex.json`):
+1. **`ready_for_codex.json` 표준 해시 스키마 작성 및 Drive 동기화** (`2026-MM-DD_6cut_comic.jpg`, `briefing_YYYY-MM-DD.json`, `ready_for_codex.json`):
+   - `ready_for_codex.json`에는 호스트 5분 자동 워커(`KRXReboundDesk_AutoSyncPublish`)가 샌드박스 밖에서도 자동 승격·Drive 동기화·Git 배포를 인계받을 수 있도록 반드시 **`date`, `revision`, `comic_file`, `comic_sha256`, `briefing_file`, `briefing_sha256`** 6개 필드를 정확히 기록합니다.
    ```powershell
    .\.venv\Scripts\python.exe scripts\sync_drive.py --date YYYY-MM-DD
    ```
