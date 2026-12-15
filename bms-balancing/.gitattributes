@@ -341,3 +341,5 @@ reviews/review_reil_cobyqa_start_20261208/** -text
 reviews/review_reil_cobyqa_opts_20261215/** -text
 # 2026-12-15: REIL-COBYQA-OPTS-v1 오프라인 검토 자료의 빌더 · 목록 (README · MANIFEST · TREES · ZIP sha) — 같은 커밋에서 같은 바이트로 다시 만든다 · 검토자는 실행하지 않음 — bytes 그대로
 evidence/reil_cobyqa_opts_offline_20261215/** -text
+# 2026-12-15: REIL C4-ENV 재구축 요청서 v1 (원장 §183) 의 근거 — 하위 에이전트의 설계 메모 (DRAFT_NOTES · 읽은 출처 · 주장별 근거 · 가정 · 어긋남) · 실행 0 — bytes 그대로
+evidence/reil_c4_env_rebuild_request_20261215/** -text
