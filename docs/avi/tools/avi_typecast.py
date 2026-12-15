@@ -74,7 +74,17 @@ def _wav_info(data):
     return dict(sr=sr, channels=ch, seconds=round(n / float(sr), 3))
 
 
-def read_sheet(ep_dir):
+def read_sheet(ep_dir, ep=None):
+    """Sheet rows -> [dict(id, text, pause, speed, emotion)].  The sheet's '문장 번호' column is the ordinal inside the scene
+    (avi_tts.export_typecast) — the row is tied to the line id at that place in scenes.json (ep, else EP_DIR/scenes.json):
+    an inserted sentence keeps its own id ('…_l10b', build_scenes.py · 12-15 ep04) instead of '{scene}_l{ordinal}'.
+    A row with no line at that place (stale sheet) keeps the old name '{scene}_l{ordinal:02d}' so plan() still reports it."""
+    if ep is None:
+        sp = os.path.join(ep_dir, "scenes.json")
+        if os.path.isfile(sp):
+            with open(sp, encoding="utf-8") as f:
+                ep = json.load(f)
+    at = {(sc["id"].lower(), k): ln["id"] for sc in (ep or {}).get("scenes", []) for k, ln in enumerate(sc["lines"], 1)}
     path = os.path.join(ep_dir, "tts_typecast.tsv")
     rows = []
     with open(path, encoding="utf-8") as f:
@@ -85,8 +95,8 @@ def read_sheet(ep_dir):
             c = line.rstrip("\n").split("\t")
             c += [""] * (len(head) - len(c))
             sc, no, say, pause, speed, emo = c[0], c[1], c[2], c[3], c[4], c[5]
-            rows.append(dict(id=f"{sc.lower()}_l{int(no):02d}", text=say, pause=float(pause), speed=float(speed or 1.0),
-                             emotion=emo or "차분"))
+            rows.append(dict(id=at.get((sc.lower(), int(no)), f"{sc.lower()}_l{int(no):02d}"), text=say, pause=float(pause),
+                             speed=float(speed or 1.0), emotion=emo or "차분"))
     return rows
 
 
@@ -99,7 +109,7 @@ def guard(ep_dir, ep):
 
 
 def plan(ep_dir, ep, base_tempo=BASE_TEMPO, mode=MODE):
-    rows = read_sheet(ep_dir)
+    rows = read_sheet(ep_dir, ep)
     say = {ln["id"]: ln["say"] for sc in ep["scenes"] for ln in sc["lines"]}
     miss = [r["id"] for r in rows if r["id"] not in say]
     diff = [r["id"] for r in rows if r["id"] in say and say[r["id"]] != r["text"]]
