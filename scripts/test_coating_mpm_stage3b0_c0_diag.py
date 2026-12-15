@@ -32,6 +32,8 @@ from fractions import Fraction
 from pathlib import Path
 from unittest import mock
 
+import numpy as np
+
 REPO = Path(__file__).resolve().parents[1]
 SCRIPTS = REPO / "scripts"
 if str(SCRIPTS) not in sys.path:
@@ -370,6 +372,59 @@ class TestC0DiagObserverSmoke(unittest.TestCase):
         self.assertIsNone(rec["P_bar_W"], "300 steps do not cover the W window; value must stay undefined")
         self.assertIs(rec["observer"]["consistency"]["P_bar_W_bit_equal"], True)
         self.assertEqual(rec["observer"]["calls_by_phase"], {"PINCH": 300})
+
+    def test_30_injected_blade_energy_is_seen_identically_by_observer_and_core(self) -> None:
+        """Test-only energy injection after the blade projection (no contact: blade above the cluster), so every
+        step has w_blade > 0 and the observer's sum must equal the locked core's sum_pos_blade bit for bit."""
+        drv = _drv()
+        real = s3b.pilot.project_top_blade_unilateral
+
+        def injector(xy, mass, gv, *a, **k):
+            ret = real(xy, mass, gv, *a, **k)
+            idx = int(np.argmax(mass))
+            sgn = 1.0 if gv[idx, 0] >= 0.0 else -1.0
+            gv[idx, 0] += sgn * 1e-4
+            return ret
+
+        dt = cm.dt_cfl(12)
+        with mock.patch.object(s3b.pilot, "project_top_blade_unilateral", injector):
+            rec = drv.run_smoke(self.engine, cells=12, seed=202, phases=[("PINCH", 30, dt, 0.0, -cm.V_B)],
+                                y_blade0=r2.Y_BLADE0_R2, y_b_end_snap=None)
+        self.assertIs(s3b.pilot.project_top_blade_unilateral, real)
+        core_sum = rec["ledger_pinch_dwell"]["sum_pos_blade"]
+        self.assertGreater(core_sum, 0.0)
+        obs = rec["observer"]
+        self.assertEqual(float(obs["sum_pos_blade_observed"]).hex(), float(core_sum).hex())
+        self.assertIs(obs["consistency"]["sum_pos_blade_bit_equal"], True)
+        bpw = obs["blade_positive_work_by_phase"]["PINCH"]
+        self.assertEqual(bpw["n_w_blade_positive"], 30)
+        self.assertGreater(bpw["max_w_blade_positive"], 0.0)
+        self.assertGreater(bpw["n_mass_nodes_at_max"], 0)
+
+    def test_31_truncation_and_observer_do_not_change_pinch_dwell_values(self) -> None:
+        """Premise of the D0 replay (same environment): PINCH + DWELL only, with the observer, gives bit-identical
+        PINCH / DWELL values to a plain r2 call whose schedule continues into RELEASE (smoke, 12c)."""
+        drv = _drv()
+        dt = cm.dt_cfl(12)
+        n_p = int(math.ceil(s3b.W_C309 / dt)) + 8
+        pinch = ("PINCH", n_p, dt, 0.0, -cm.V_B)
+        dwell = ("DWELL", 30, dt, 0.0, 0.0)
+        release = ("RELEASE", 20, dt, 0.0, cm.V_B)
+        gm = r2.build_stage3b_r2_cluster_geometry(seed=202, cells=12)
+        y0 = float(gm["y_top0"])
+        spec = {"arm_id": "SMOKE_PLAIN_C12", "cells": 12, "seed": 202, "mu": 0.5, "w_ad": 0.0, "sigma_c": cm.SIGMA_C_DEFAULT,
+                "contact_mode": "legacy_node", "dt_nominal": dt, "limit_s": 3600.0}
+        plain = r2.run_stage3b_r2_cluster_arm(self.engine, spec, custom_phases=[pinch, dwell, release], y_blade0_override=y0)
+        diag = drv.run_smoke(self.engine, cells=12, seed=202, phases=[pinch, dwell], y_blade0=y0, y_b_end_snap=None)
+        self.assertEqual(plain["steps_done"], n_p + 30 + 20)
+        self.assertEqual(diag["steps_done"], n_p + 30)
+        for k in ("P_bar_W", "P_bar_W_half", "P_dwell", "I_pinch", "L_c_jn_corrected_total"):
+            self.assertIsNotNone(diag[k], k)
+            self.assertEqual(float(diag[k]).hex(), float(plain[k]).hex(), k)
+        self.assertEqual(diag["pinched_disk_ids_dwell_end"], plain["pinched_disk_ids_dwell_end"])
+        for ph in ("PINCH", "DWELL"):
+            self.assertEqual(diag["blade_projection_diag"][ph], plain["blade_projection_diag"][ph], ph)
+        self.assertEqual(diag["dwell_second_half_diag"], plain["dwell_second_half_diag"])
 
     def test_10_48c_smoke_runs(self) -> None:
         drv = _drv()
@@ -855,7 +910,8 @@ class TestC0DiagRunner(unittest.TestCase):
         r_out = drv.dry_bench_rule(ok36, p48(ms_edge * (1.0 + 1e-6)), workers=8, slurm_mem_gb=32.0, steps=200)
         self.assertEqual(r_out["decision"], "OK_D4_OUT", r_out)
         self.assertIn("TIME", r_out["d4_reason"])
-        r_mem = drv.dry_bench_rule(ok36, p48(700.0, rss=4.0), workers=8, slurm_mem_gb=32.0, steps=200)
+        # memory rule: rss48 + (workers - 1) * rss36 <= 0.8 * mem  ->  30 + 7 * 0.2 = 31.4 > 25.6
+        r_mem = drv.dry_bench_rule(ok36, p48(700.0, rss=30.0), workers=8, slurm_mem_gb=32.0, steps=200)
         self.assertEqual(r_mem["decision"], "OK_D4_OUT")
         self.assertIn("MEMORY", r_mem["d4_reason"])
         for bad in (p48(700.0, status="TIME_LIMIT"), p48(700.0, steps_done=199), p48(700.0, I_pinch=0.0),
