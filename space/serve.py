@@ -44,6 +44,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 # SF 화면 (HUD 관제 · 사용자 2026-12-15 'A 맘에 든다'): 같은 조각 위에 themes/hud.* 만 덧씌운다.
                 # 원본 <style> 이 조각 안에 있어서 덧칠은 그 뒤에 와야 같은 우선순위에서 이긴다.
                 page += '\n<link rel="stylesheet" href="/themes/hud.css"><script src="/themes/hud.js"></script>'
+            else:
+                # 기본 화면 → SF 화면 링크 (사용자 12-15 '원래로 돌아오면 그 모드로 가는게 없어'). index.html 은 claude.ai 공유
+                # 페이지와 같은 원본이라 거기엔 /sf 가 없다 — 그래서 링크는 이 서버가 내줄 때만 붙인다.
+                page += ('\n<script>(()=>{const l=document.getElementById("links");if(!l)return;const a=document.createElement("a");'
+                         'a.textContent="SF 화면";a.href="/sf";a.style.color="#7dd3fc";'
+                         'a.addEventListener("click",(e)=>{e.preventDefault();location.href="/sf"+location.hash;});l.appendChild(a);})()</script>')
             body = SHELL.replace("{body}", page).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -95,6 +101,7 @@ def selftest() -> int:
     st, sf = get("/sf")
     check("/sf 200 · 같은 조각 + HUD 덧칠", st == 200 and "<title>우주배터리</title>".encode() in sf and b"/themes/hud.css" in sf)
     check("/ 에는 HUD 덧칠이 없다", b"/themes/hud.css" not in body)
+    check("/ 에 SF 화면 링크 · /sf 에는 없다", b'a.href="/sf"' in body and b'a.href="/sf"' not in sf)
     check("HUD css · js 200", get("/themes/hud.css")[0] == 200 and get("/themes/hud.js")[0] == 200)
     st, body = get("/data/atlas.json")
     try:
