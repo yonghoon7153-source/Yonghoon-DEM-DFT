@@ -1,0 +1,414 @@
+{
+  "ink_rgba": [
+    28,
+    25,
+    23,
+    255
+  ],
+  "bubbles": [
+    {
+      "seed": [
+        129,
+        200
+      ],
+      "text": "18조 방파제\n오늘 끝난대…",
+      "font_size": 23,
+      "min_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        323,
+        202
+      ],
+      "text": "1월 말까지\n아니었어?",
+      "font_size": 23,
+      "min_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        538,
+        200
+      ],
+      "text": "반도체 빠져도\nG20만 잘 되면!",
+      "font_size": 20,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4,
+      "dy": 1
+    },
+    {
+      "seed": [
+        736,
+        202
+      ],
+      "text": "아직도 반도체?\n난 진작 갈아탔지",
+      "font_size": 20,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4,
+      "dy": 1
+    },
+    {
+      "seed": [
+        129,
+        530
+      ],
+      "text": "뭘로 갈아탔어?\n나만 몰랐네!",
+      "font_size": 20,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4,
+      "dy": 1
+    },
+    {
+      "seed": [
+        323,
+        532
+      ],
+      "text": "로봇·지주 다음은\nAI 보안주지!",
+      "font_size": 20,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4,
+      "dy": 2
+    },
+    {
+      "seed": [
+        540,
+        530
+      ],
+      "text": "와, 너 진작\n샀구나?!",
+      "font_size": 23,
+      "min_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        734,
+        532
+      ],
+      "text": "이모, 순대 추가!\n오늘 내가 쏜다!",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        129,
+        860
+      ],
+      "text": "다 오른 뒤에\n방금 샀잖아?!",
+      "font_size": 23,
+      "min_size": 20,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        323,
+        862
+      ],
+      "text": "국밥 나오기 전!\n그럼 진작이지!",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        539,
+        860
+      ],
+      "text": "이모, 순대 추가\n취소할게요…",
+      "font_size": 22,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    },
+    {
+      "seed": [
+        734,
+        862
+      ],
+      "text": "야… 아까 G20\n합의 잘 되겠지?",
+      "font_size": 21,
+      "min_size": 19,
+      "width_ratio": 0.88,
+      "height_ratio": 0.84,
+      "spacing": 4
+    }
+  ],
+  "screens": [
+    {
+      "seed": [
+        73,
+        330
+      ],
+      "rectangular_walls": true,
+      "pad_x": 5,
+      "pad_y": 5,
+      "gap": 5,
+      "badge": {
+        "text": "오늘 종료 전망",
+        "size": 9.2,
+        "px": 5,
+        "py": 2.5,
+        "bg": [
+          44,
+          90,
+          142,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "radius": 4
+      },
+      "title": {
+        "text": "하이닉스 자사주",
+        "size": 9.2,
+        "weight": "bold",
+        "fill": [
+          30,
+          36,
+          43,
+          255
+        ]
+      },
+      "value": {
+        "text": "99.2%",
+        "size": 21,
+        "weight": "bold",
+        "fill": [
+          44,
+          90,
+          142,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "18.3조 (12/14)",
+        "size": 8.8,
+        "weight": "bold",
+        "fill": [
+          78,
+          88,
+          100,
+          255
+        ]
+      }
+    },
+    {
+      "seed": [
+        379,
+        622
+      ],
+      "rectangular_walls": true,
+      "pad_x": 5,
+      "pad_y": 4,
+      "gap": 2,
+      "badge": {
+        "text": "12/1~14 누적",
+        "size": 9.2,
+        "px": 5,
+        "py": 2,
+        "bg": [
+          200,
+          75,
+          49,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "radius": 4
+      },
+      "title": {
+        "text": "안랩 +50.4%",
+        "size": 11.2,
+        "weight": "bold",
+        "fill": [
+          200,
+          75,
+          49,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "삼성SDS +33.9%",
+        "size": 8.4,
+        "weight": "bold",
+        "fill": [
+          30,
+          36,
+          43,
+          255
+        ]
+      },
+      "chart": {
+        "type": "line",
+        "points": [
+          0.05,
+          0.18,
+          0.3,
+          0.2,
+          0.52,
+          0.76,
+          0.98
+        ],
+        "color": [
+          200,
+          75,
+          49,
+          255
+        ],
+        "height": 27,
+        "axes": false,
+        "line_width": 2.6,
+        "arrow": true
+      }
+    },
+    {
+      "seed": [
+        225,
+        1016
+      ],
+      "rectangular_walls": true,
+      "pad_x": 5,
+      "pad_y": 5,
+      "gap": 4,
+      "badge": {
+        "text": "매수 체결",
+        "size": 10,
+        "px": 7,
+        "py": 2.5,
+        "bg": [
+          200,
+          75,
+          49,
+          255
+        ],
+        "fill": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "radius": 4
+      },
+      "title": {
+        "text": "AI 보안주",
+        "size": 11,
+        "weight": "bold",
+        "fill": [
+          30,
+          36,
+          43,
+          255
+        ]
+      },
+      "value": {
+        "text": "09:05",
+        "size": 22,
+        "weight": "bold",
+        "fill": [
+          200,
+          75,
+          49,
+          255
+        ]
+      },
+      "subtitle": {
+        "text": "시장가 매수",
+        "size": 11,
+        "weight": "bold",
+        "fill": [
+          30,
+          36,
+          43,
+          255
+        ]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "rect": [
+        26,
+        76,
+        380,
+        95
+      ],
+      "bg_rgba": [
+        250,
+        224,
+        132,
+        255
+      ],
+      "feather_px": 1.0,
+      "texts": [
+        {
+          "text": "18조 방파제가 오늘 끝난대",
+          "center": [
+            201.0,
+            74
+          ],
+          "size": 33,
+          "weight": "comic",
+          "fill": [
+            26,
+            28,
+            34,
+            255
+          ]
+        },
+        {
+          "text": "2026.12.15 화요일 · 6컷 시황 웹툰",
+          "center": [
+            721.0,
+            82
+          ],
+          "size": 15,
+          "weight": "bold",
+          "fill": [
+            104,
+            110,
+            120,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "footer": "2026-12-15 09:07 기준 · 투자 권유가 아닙니다.",
+  "footer_size": 13.5,
+  "footer_rgba": [
+    92,
+    96,
+    104,
+    255
+  ]
+}

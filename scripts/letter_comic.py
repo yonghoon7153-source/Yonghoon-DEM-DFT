@@ -327,7 +327,7 @@ def _render_vector_screen_canvas(scr: dict[str, Any], logical_w: int, logical_h:
             it = scr[field]
             fp = resolve_font(it.get("weight", def_w))
             req_sz = int(round(float(it.get("size", def_sz)) * S))
-            f, _ = _fit_font_size(str(it["text"]), fp, cw - pad_x * 2, ch, req_sz, min_size=10 * S, spacing=4 * S)
+            f, _ = _fit_font_size(str(it["text"]), fp, cw - pad_x * 2, ch, req_sz, min_size=min(req_sz, 7 * S), spacing=4 * S)
             bb = d.multiline_textbbox((0, 0), str(it["text"]), font=f, align="center", spacing=4 * S)
             tw, th = bb[2] - bb[0], bb[3] - bb[1]
             items.append(("text", (it, f, tw, th, bb), th))
