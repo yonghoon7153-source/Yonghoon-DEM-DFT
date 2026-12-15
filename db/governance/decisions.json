@@ -18152,6 +18152,82 @@
         "근거_발화": "사용자 2026-12-15 KST '권고대로' — 질문: 010 을 (가) 카드 길 그대로 다시 돌리기 먼저 → 111 → 110 · 제출 시간 6→7 일 (실행기 코드 그대로 · 제출 줄에서만) / (나) BFGS 이력 restart 길을 새로 만들고 그동안 111 먼저",
         "decision_digest": "sha256:c9157cd764abdaf723c4b41d9361889376ac761f656e0a7959b783f72aa5730f"
       }
+    },
+    {
+      "id": "D-2026-12-15-dem-req03-gbrlx010-rerun-r1-amend1-order",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_separation",
+      "slot": "dem_req03_gbrlx010_rerun_r1_amend1_order",
+      "amends": [
+        "D-2026-12-15-dem-req03-gbrlx010-rerun-r1"
+      ],
+      "applies_to": {
+        "systems": [
+          "Li6PS5Cl 쌍정 입계 2 단계 본 잡 차례 — 111_0.45 (gbrlx111) · 010_0.25 (gbrlx010r1) · 110_0.47 (gbrlx110)"
+        ],
+        "tasks": [
+          "relaxed_separation_work"
+        ],
+        "methods": [
+          "QE 7.4.1 GPU PBE (vdW 없음) USPP 52/520 Ry · 열린 상태 dipfield · BFGS relax"
+        ],
+        "use_cases": [
+          "dem_fem_input (기준선)",
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 (2) 2 단계 — 결정 ④ 의 차례만 바꿈: gbrlx111 → gbrlx010r1 → gbrlx110 (한 번에 하나 그대로)",
+      "statement": "D-2026-12-15-dem-req03-gbrlx010-rerun-r1 ④ 의 차례만 바꾼다 — 2 단계 본 잡 차례 = gbrlx111 → gbrlx010r1 → gbrlx110. '한 번에 하나' 와 '110 은 R0 과소 실측 +4.6 GB/장 을 제출 전에 다시 본다' 는 그대로다. ① 111 은 지금 v2 제출 블록 (kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md §gbrlx111 · 실행기 run_gb_relax_ibb.sbatch a2c302fd · 입력 봉인 111_0.45/SHA256SUMS 42f4aa1e · -t 7-00:00:00) 으로 낸다. ② 010r1 은 010 잇기 고침 (옛 실행기로 돈 402147 잇기 · 가림 증명 · 지금 실행기 회수 블록 · v2 제출 블록) 이 리뷰 (Codex · agy 같은 프롬프트) 를 마치고, 111 이 큐에서 빠진 뒤 낸다 — 제출 블록은 큐에 gbrlx · r0p 잡이 있으면 worktree 를 건드리기 전에 멈춘다 (두 잡이 같은 ~/work/wt_gbsep 을 쓴다). ③ ①②③⑤ 의 나머지 (R1 다시 돌리기 길 · 7 일 제출 줄 · 010r1 도 R1 에 걸리면 결과 전 개정 여부를 묻는다) 는 그대로다 — 그 개정이 열린 이완 절차를 바꾸게 되면 그때 111 의 04_open_relax 가 수렴 전인지와 함께 묻는다.",
+      "rationale": "010r1 은 지금 못 낸다 (010 잇기 고침이 아직 끝나지 않았고 리뷰 왕복이 하루 이상) · 그동안 5 장이 논다 (010r1 · 111 = 3 장씩 동시 불가) · ibb 는 01-02 까지 18 일 · 잡 셋이 최대 7 일씩 = 21 일이라 110 이 이미 빠듯해 노는 날이 그대로 110 몫에서 빠진다. 111 은 고치는 코드 (010 잇기 길 · θ UMA 결박 검사기) 를 쓰지 않는다 (QE pw.x · 처음부터 새로) · 실행기 · 입력은 Codex GI 최종 GO 본이고 실행기가 시작할 때 입력 봉인을 다시 본다 (RC 3) · 제출 블록은 내기 전 문턱이다. A 에만 있는 손해 = 010r1 도 실패해 열린 이완 절차를 결과 전에 바꾸게 되면 그때 111 의 04 가 수렴 전일 경우 그 부분만 다시 (01–03 은 그대로) · 값 = 010 결과가 111 뒤로 밀린다.",
+      "decision_state": "active",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "2 단계 W 0 건 · 402147 회수 판독은 단계 · 대조 잡 · G2 · R0 통과 여부만 봤다 (W_sep_relax 없음) · 차례 바꾸기는 W 값과 무관",
+      "card": "db/properties/dem_req03_lpscl_gb_separation_estimand_2026_12_07.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md",
+        "tools/wad/run_gb_relax_ibb.sbatch",
+        "kb/reviews/codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-15",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-15",
+          "state": "proposed",
+          "by": "claude",
+          "note": "(A) 111 먼저 (권고 · 카드 노는 날 없앰) / (B) 비준 차례 그대로 — 010 잇기 고침 · 리뷰 동안 카드 대기"
+        },
+        {
+          "at": "2026-12-15",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-15 KST 'a로 해' — 질문: (A) 111 을 지금 v2 제출 블록으로 먼저 내고 리뷰 뒤 010r1 → 110 (권고) / (B) 비준 차례 그대로 — F 고침 · 리뷰 (하루 이상) 동안 카드를 놀리고 010r1 → 111 → 110"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-15T11:55:52Z",
+        "commit": "f4b822524dff598d6ddc6bd963c79d3053379eae",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-15 KST 'a로 해' — 질문: (A) 111 을 지금 v2 제출 블록으로 먼저 내고 리뷰 뒤 010r1 → 110 (권고) / (B) 비준 차례 그대로 — F 고침 · 리뷰 (하루 이상) 동안 카드를 놀리고 010r1 → 111 → 110",
+        "decision_digest": "sha256:1d188d7d5a8c21b4927e810867d9ebbb4bf5bf568d2877930ccef0aa044489e8"
+      }
     }
   ]
 }
