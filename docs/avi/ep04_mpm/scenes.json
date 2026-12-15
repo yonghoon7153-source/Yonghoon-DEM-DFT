@@ -10,7 +10,9 @@
   "base_rate": 6.8,
   "comma_pause": 0.16,
   "lead_in": 0.7,
-  "caption_lead": 0.2
+  "caption_lead": 0.2,
+  "breath_db": -10.0,
+  "breath_min_s": 0.18
  },
  "caption_max_chars": 22,
  "end_card_s": 5.0,
@@ -14040,11 +14042,11 @@
    "lines": [
     {
      "id": "s16_l01",
-     "text": "앞에서 표시해 둔 알갱이를, 다시 꺼내 볼게요.",
-     "say": "앞에서 표시해 둔 알갱이를, 다시 꺼내 볼게요.",
+     "text": "앞에서 표시해 둔 알갱이를, 다시 꺼내 보겠습니다.",
+     "say": "앞에서 표시해 둔 알갱이를, 다시 꺼내 보겠습니다.",
      "captions": [
       "앞에서 표시해 둔 알갱이를",
-      "다시 꺼내 볼게요"
+      "다시 꺼내 보겠습니다"
      ],
      "pause_after": 0.4,
      "speed": 1.0,

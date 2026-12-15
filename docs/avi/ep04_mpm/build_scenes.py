@@ -36,7 +36,8 @@ EP = dict(episode="ep04_mpm",
           series="전고체 배터리 연구 노트",
           fps=30, width=1920, height=1080,
           # base_rate 6.8 = Typecast 문정 · 빠르기 1.0 의 잰 말 빠르기 (docs/video_reference/README.md · ep01 v3.4) — 미리보기 길이용
-          voice_model=dict(base_rate=6.8, comma_pause=0.16, lead_in=0.7, caption_lead=0.2),
+          # breath_db · breath_min_s = 문장 안 숨 줄이기 (avi_audio · ep01 값 −10 dB · 0.18 s · 1저자 12-15 "권고대로 수정해봐" 2)
+          voice_model=dict(base_rate=6.8, comma_pause=0.16, lead_in=0.7, caption_lead=0.2, breath_db=-10.0, breath_min_s=0.18),
           caption_max_chars=22,
           end_card_s=5.0,
           thumb=dict(lines=["판을 올린 뒤,", "무엇이 남을까"], highlight="남을까", size=90, y=[308, 440], obj_w=540,
@@ -1250,7 +1251,7 @@ SHOT("s15b", o4, [
 # S16  결 — 앞에서 표시한 알갱이로 + 끝맺음 + 끝 화면
 # ============================================================================
 scene("s16", "표시한 알갱이로 돌아와서")
-p1 = L("앞에서 표시해 둔 알갱이를, 다시 꺼내 볼게요.", caps=["앞에서 표시해 둔 알갱이를", "다시 꺼내 볼게요"], pause=0.4)
+p1 = L("앞에서 표시해 둔 알갱이를, 다시 꺼내 보겠습니다.", caps=["앞에서 표시해 둔 알갱이를", "다시 꺼내 보겠습니다"], pause=0.4)
 p2 = L("판을 올린 뒤 이 알갱이에 남는 건, 옮겨진 자리와 납작해진 모양이에요.",
        caps=["판을 올린 뒤 이 알갱이에 남는 건", "옮겨진 자리와 납작해진 모양이에요"], pause=0.4)
 p3 = L("밀도 숫자 하나로는, 이 두 몫을 가를 수 없습니다.", caps=["밀도 숫자 하나로는", "이 두 몫을 가를 수 없습니다"],
@@ -1326,6 +1327,11 @@ INTERNAL = re.compile(r"Wave|K02|K10|S/F|\bU[478]\b|κ|\bJ1\b|\bG1\b|\bP1\b|시�
                       r"SELF|RCA|W1E|W1D|Stage|본런|슬림|C2|F②|F00|F05|\bA-2|조수|DECISIONS|voice-auto")
 
 
+# '같은 끝 꼴 세 연속' 예외 — 이 한 자리만 (줄 id 세 개가 정확히 이 순서일 때만 · 규칙 자체는 그대로)
+# 1저자 12-15 (가): s16_l01 "꺼내 볼게요 → 꺼내 보겠습니다" · 장 경계 (s15 끝 → s16 첫 줄 · 1.5 s 쉼) 를 걸친 세 연속은 규칙 예외로 받는다
+ENDING_RUN_OK = {("s15_l06", "s15_l07", "s16_l01")}
+
+
 def _ending(s):
     s = s.rstrip(". ")
     if s.endswith("?"):
@@ -1371,7 +1377,8 @@ for sc in EP["scenes"]:
             problems.append(f"banned word in {ln['id']}")
         end = _ending(ln["text"])
         prev.append((ln["id"], end))
-        if len(prev) >= 3 and prev[-1][1] == prev[-2][1] == prev[-3][1] and end != "기타":
+        if (len(prev) >= 3 and prev[-1][1] == prev[-2][1] == prev[-3][1] and end != "기타"
+                and tuple(p[0] for p in prev[-3:]) not in ENDING_RUN_OK):
             problems.append(f"same ending '{end}' three in a row ending at {ln['id']}")
 for eid, t in _all_texts():
     m = INTERNAL.search(t)

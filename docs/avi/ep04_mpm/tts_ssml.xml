@@ -175,7 +175,7 @@
   </p>
   <!-- S16 · 표시한 알갱이로 돌아와서 -->
   <p>
-    <s><prosody rate="100%">앞에서 표시해 둔 알갱이를, 다시 꺼내 볼게요.</prosody></s><break time="400ms"/>
+    <s><prosody rate="100%">앞에서 표시해 둔 알갱이를, 다시 꺼내 보겠습니다.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">판을 올린 뒤 이 알갱이에 남는 건, 옮겨진 자리와 납작해진 모양이에요.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">밀도 숫자 하나로는, 이 두 몫을 <emphasis level="moderate">가를 수 없습니다</emphasis>.</prosody></s><break time="450ms"/>
     <s><prosody rate="100%">그래서 저희는, 모양을 들고 가는 계산을 한 단계씩 믿을 수 있게 다듬는 중이에요.</prosody></s><break time="900ms"/>
