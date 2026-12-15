@@ -1,5 +1,6 @@
 # W_ad 요청 4 ③ 펠릿 등록 초안 → v2 · 고침 계획 (REQ04P-PREREG-1214 두 창 반박 처분 · 12-15)
 
+> ✅ **1저자 12-15 권고대로 비준** (*"권고대로 해줘"* · 고침 Q1–Q12 모두 권고대로 · Q12 = 판정 내용은 그대로 받고 다음 재확인 요청서의 '열지 말 것' 에 그 배경 문서 이름을 넣는다 · 제한 범위 여부는 1저자 몫으로 남는다) — 아래 '계획만 · 1저자 비준 전' 은 쓸 때의 상태다.
 > **계획만 · 1저자 비준 전.**  초안 본문은 고치지 않았다 · 실행 0 · 결과 0 건 · 새 값 계산 0.  아래 [우리 확인] = 이 트리의 코드 · 문서 · 카드 줄을 읽은 것뿐이다.
 > 대상 = `docs/reviews/w_ad_req04_pellet_prereg_draft_20261208.md` (아래 § · L = 이 초안).  두 창의 리뷰 핀 = 커밋 `c97008b49`.  초안 · 펠릿 러너 · 두 입자 시험 · 면적 도구는 그 핀과 이 트리에서 바이트가 같다 [우리 확인 · git diff 0 줄].
 > 근거 = 대조표 `docs/reviews/rebuttal_compare_req04p_20261214.md` · Codex 판정문 `docs/reviews/codex_review_req04p_prereg_20261214.md` (HOLD · P1 6 · P2 2 · P3 1) · agy 판정문 `docs/reviews/agy_review_req04_pellet_prereg_20261214.md` (HOLD · P1 5 · P2 4 · P3 3 · Antigravity 표지 · Codex verified 아님) · 원장 `docs/reviews/findings.json` 의 `R04PC-*` 9 건 · `R04PA-*` 12 건 (모두 open).
