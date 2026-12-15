@@ -1,0 +1,84 @@
+bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5
+bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8
+bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08
+bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+bms-balancing/scripts/reil_c4_env_reseal_check.py sha256 b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787
+bms-balancing/scripts/reil_c6_profile.py sha256 408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d
+bms-balancing/scripts/reil_c4a_env_gate.py sha256 ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9
+degradation-degeneracy/tools/env_profile.py sha256 83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563
+python 3.11.18 · isolated 1 · dont_write_bytecode True · salt -
+PASS T1a precheck → rc 0 · 문제 0 · 실행기 쓰기 0 (기록 폴더 · 작업 뿌리 없음) · SP₀ 에는 하네스 출력 하나뿐
+PASS T1b run → rc 0 · 새 커밋 1 · 그 커밋에는 E2 기록만 (봉인 폴더 쓰기 0 · 옛 봉인 tree · 작업트리 그대로 · 재구축 §3-5 의 4)
+PASS T1c 10_end.json = PRE_COMMIT · S10 PENDING (커밋 결과를 담지 않음 · ENV18-N2)
+PASS T1d 11_after_commit.json (커밋 밖) = 커밋 rc 0 · 새 커밋 · HEAD 일치 · S10 · 전체 · 디스크 한도 안 · protected_changed [] · ok
+PASS T1e 바깥 반환 outer_return.json = rc 0 · 상한 안 · stdout / stderr sha · kind
+PASS T1f 자식 env — CA 변수 넷 · PIP_CERT 밖 PIP_* · 비밀 형태 이름 · PYTHONPATH · PYTHONSTARTUP 빠짐 · PIP_CERT · PIP_CONFIG_FILE=/dev/null 있음 (ENV18-N1)
+PASS T1g S0 기록 — PIP_CERT 파일의 크기 · sha (경로는 안 적음) · precheck 원문 사본 · 실행기 사본 · v3 실행기 대비 diff · 승인 블록 사본 (새 kind)
+PASS T1h S9 기록 — S9a 바이트 (3 + 1 같음 · 다름 0) · RECORD 밖 0 · 0 · S9c 11 / 11 · 옵션 장치 문제 0 · S9d 대상 8 · 07_probe_diff 없음 · PR 은 저장소 밖 (봉인 아님)
+PASS T14 같은 출력 폴더로 하네스 다시 → rc 2 (덮어쓰기 · 재시도 없음)
+PASS T2a precheck 없이 run → 하네스가 rc 2 · 쓰기 0 (SP₀ · 출력 폴더를 만들지 않음 · 재구축 §4-3 16)
+PASS T2 precheck 의 바깥 반환 없이 run (출력 폴더만 있음) → 실행기 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 · 거부 사유를 stdout 에 · traceback 0
+PASS T3 승인 블록 없음 → precheck rc 2
+PASS T5 승인 블록 둘 → precheck rc 2
+PASS T4 승인 블록의 실행기 sha 틀림 → precheck rc 2
+PASS T15 승인 블록이 다른 요청서 (경로 · sha 는 서로 맞음 · 예: v1) 를 가리킴 → precheck rc 2
+PASS T6 PIP_CERT 없음 → precheck rc 2 (유효 CA 미고정 · ENV18-N1)
+PASS T7 자식 timeout → 프로세스 그룹째 끊음 (손주 sleep 도) · 첫 원인 = S5 timeout · 정지 기록 커밋 · ok 아님
+PASS T8 rc 0 인데 같은 그룹에 남은 자식 → 끊고 멈춤 (첫 원인 = S3)
+PASS T9 첫 원인 보존 — S5 rc 3 뒤 S10 비밀값 검사 실패 → STOP.json 은 S5 그대로 · 뒤 오류는 followups · 커밋 안 함
+PASS T9b 커밋 실패 (pre-commit hook) → 11_after_commit 에 rc 1 · 새 커밋 없음 · ok 아님 · 실행기 rc 1 · STOP.json 첫 원인 S10 (Codex V2-C2)
+PASS T10 전체 1,800 s 의 축소판 (6 s) 소진 → 자식을 시작하지 않거나 timeout · S10 은 5 s 미만이면 커밋 시작 안 함 · ok 아님
+PASS T11 바깥 하네스의 절대 상한 → 그룹째 끊음 · rc 124 · killed_at_limit · 손주 없음
+PASS T12 S10 배정 1 s → git add · commit 을 시작하지 않음 (index.lock 위험 · 스테이지 0) · 기록은 작업트리에 · ok 아님
+PASS T25 실행 전 index 에 범위 밖 파일이 스테이지됨 → precheck rc 2 · 사용자 스테이지는 그대로 (Codex V2-N1 · agy B5)
+PASS T25b 실행 중 범위 밖 파일이 스테이지됨 → S10 이 git add 전에 멈춤 (index 를 건드리지 않음 · 사용자 스테이지만 그대로) · 커밋 안 함 · 첫 원인 S10
+PASS T11b runner 가 멈춘 (SIGSTOP) 채 별도 세션의 단계 · 손주가 살아 있음 → 하네스 상한 → 정리가 모두 끝냄 · rc 124 · 남은 프로세스 0 (Codex V2-N2 · agy B4)
+PASS T11c runner 는 rc 0 으로 끝났는데 별도 세션의 자손이 남음 → 정리가 끝내고 rc 126 · 남은 자손을 기록 (정상 종료로 표시 안 함)
+PASS T16 승인 블록 도입 뒤 같은 경로 요청서와 블록 안 sha 를 같이 바꿈 → precheck rc 2 (Codex V2-N3 · agy B3 (1))
+PASS T17 승인 뒤 원장에 승인과 무관한 절을 덧붙임 → precheck 통과 (rc 0 · 문제 0) — 정상 대조
+PASS T18 승인 블록의 request 가 dict 가 아님 → precheck rc 2 · 통제된 거부 (traceback 0) (agy B3 (3))
+PASS T19 요청 커밋 뒤 요청서를 고치고 블록에 새 sha → precheck rc 2 (요청 커밋의 요청서 ≠ 블록)
+PASS T20 실행 중 보호 트리의 작업트리가 바뀜 → S10 이 잡음 (protected_changed) · 정지 기록 커밋 · ok 아님 · rc 1 (agy B2)
+PASS T21 S10-pre-commit 에서 디스크 한도 초과로 멈춤 → STOP.json · 정지 기록 제목 · 11_after_commit 의 stopped 기록 · ok 아님 (agy B6)
+PASS T23 단계 출력에 PIP_CERT 경로 · 프록시 값이 찍힘 → S10 비밀값 검사가 잡음 (이름만 기록) · 커밋 안 함 (agy N3)
+PASS T24 precheck 기록이 깨짐 → run rc 2 · 통제된 거부 (traceback 0) · 기록 폴더 없음 (agy N5)
+PASS T18b 승인 블록 JSON 이 객체가 아님 (배열) → precheck rc 2 · 통제된 거부 (traceback 0)
+PASS T26 pre-commit hook 이 범위 밖 파일을 끼워 넣음 → 새 커밋의 변경 집합 ≠ 기록 파일 → 첫 원인 S10 · ok 아님 · rc 1 (커밋은 남음 — 그대로 기록)
+PASS T27 운영 계획 고정 — 경로 (SP₀ · R · PR · c4env18r_outer · E2 · NS · NE) · 요청서 · 단계 argv 전부 · 배정 합 1,800 · 네트워크 S2 · S3 만 · 보호 tree · 파일 (v3 목록 + §3-5 의 3) · guarded · 옵션 장치 (§4-4) · 게이트 대상 8 · 새 울타리 · kind · 블록 칸 · interpreter 등 v3 값 그대로
+PASS T27b 하네스 운영 고정 — SP₀ · 출력 c4env18r_outer · 실행기 경로 · 상한 90 / 1,860 s · 유예 10 s
+PASS T29 시험용 계획 · 경로 바꾸기는 main(…, plan= / cfg=) 뿐 — 명령줄 여분 인자는 rc 2 (아무것도 읽지 않음) · 두 파일 끝 = `sys.exit(main())` (환경 변수 스위치 없음)
+PASS T28 TERM 도 KILL 도 듣지 않는 자식 (흉내) → 실행기가 KILL 뒤 5 s 만 더 기다리고 '종료 미확인' 으로 멈춤 · S10 기록까지 남김 · 하네스가 남은 자손을 정리 · rc 126 (v3 자체 검토)
+PASS T30 원장에 11 월 울타리 (```c4env-reseal-approval) + 새 울타리 하나 → 새 것만 셈 · precheck rc 0 · 문제 0 · 읽은 블록 = 새 kind
+PASS T31 원장에 11 월 울타리만 (새 울타리 0 · 값은 맞음) → precheck rc 2 · 정확히 하나가 아님 (0)
+PASS T32 새 울타리인데 kind 가 11 월 것 (C4ENV_RESEAL_EXECUTION) → precheck rc 2
+PASS T33 승인 블록에 고정 도구 sha 칸 (gate_sha256) 이 없음 → precheck rc 2
+PASS T34 승인 블록의 프로필 스크립트 sha (profile_sha256) 틀림 → precheck rc 2
+PASS T40 SP₀ 의 부모가 없음 → 하네스 precheck rc 2 · 쓰기 0 (부모를 만들지 않음 · 다른 경로 fallback 없음 · §4-3 16)
+PASS T41 SP₀ 가 이미 있음 (빈 폴더) → 하네스 precheck rc 2 · 쓰기 0 (있던 것을 쓰지 않음)
+PASS T42 SP₀ 가 링크 (다른 폴더로) → 하네스 precheck rc 2 · 쓰기 0 (링크 안 기각 · §3-2)
+PASS T44 precheck 뒤 SP₀ 아래에 하네스 출력 밖의 것 (c4e1) → S0 에서 rc 2 · 작업 뿌리 · 기록 폴더 만들지 않음
+PASS T45 (하네스 없이) 실행기 precheck 에서도 SP₀ 의 부모가 없으면 rc 2 · sp_parent_missing · 쓰기 0
+PASS T50 실행 중 프로필 스크립트 (Pf) 가 바뀜 → S7 시작 전 옵션 변경 0 장치가 멈춤 (07_emit 시작 0 · PR 없음) · 정지 기록 커밋 = E2 만 · protected_changed 에 Pf (§4-4)
+PASS T51 precheck 전에 Pf 가 바뀜 (sha 다름) → precheck rc 2 · 보호 파일 · 승인 블록 (profile_sha256) 대조가 잡음
+PASS T52 비교용 COBYQA_OPTIONS.json 의 initial_tr_radius planned 가 '0.1' → S9c 옵션 변경 0 장치가 멈춤 (§4-4 · §4-3 20)
+PASS T53 비교용 COBYQA_OPTIONS.json 의 구현 파일에 models.py 가 더해짐 (다섯 = 3 단계의 것) → S9c 멈춤 (§4-4)
+PASS T54 비교용 COBYQA_OPTIONS.json 의 바이트만 다름 (설명 한 줄 · planned · 구현 파일 그대로) → S9c 의 sha 대조가 멈춤 (§4-4)
+PASS T60 S8 이 check OK 가 아님 (rc 1) → 첫 원인 08_check · PR 의 다른 파일 사본 → E2/07_probe_diff/ (README 봉인 아님) · S9 시작 0 · 정지 기록 커밋 (E2 만) · 옛 봉인 그대로 (§4-3 17)
+PASS T61 S8 rc 0 이지만 'check OK' 출력 없음 → 첫 원인 08_check · 07_probe_diff 표 (같은 11 · 사본 0)
+PASS T62 S9a 의 RECORD 원문 하나가 11 월 보존 원문과 바이트가 다름 → 첫 원인 09a_records · S9b 시작 0 (§4-3 18)
+PASS T63 RECORD 밖 파일 1 (실행 경로와 무관 · 채택 보류 표지 없음) → 멈춤 (D5 · §4-3 21) · 첫 원인 09a_records
+PASS T64 (v3 T13 대체) RECORD 밖 실행 경로 관련 파일 (채택 보류 표지) → 11 월과 달리 멈춤 (D5) · 정지 기록 제목 · 10_end 에 표지 그대로
+PASS T65 비교용 emit 의 .npy 하나가 옛 봉인과 바이트가 다름 → S9c 멈춤 (11 파일 바이트 · §4-3 18)
+PASS T66 비교용 emit 에 옛 봉인에 없는 파일이 하나 더 → S9c 멈춤 (이름 집합)
+PASS T67 S9d 게이트 rc 1 → 첫 원인 09d_env_gate · ok 아님 (§4-3 19)
+PASS T68 S9d 게이트 rc 0 이지만 보고의 대상 하나가 다름 (unlisted) → 멈춤 (rc 와 보고가 어긋남 · 대상 8 모두 같음이 아님)
+PASS T69 S9d 게이트 rc 0 · ok 이지만 대상이 7 (seal 빠짐) → 멈춤 (대상 8 의 이름 집합)
+PASS R-N1 단계가 먼저 쓴 E/10_porcelain_end.txt → 덮지 않음 (x 모드) · 첫 원인 S10 FileExistsError · 커밋 없음 · ok 아님 (V3-N1)
+PASS R-N2a S10 이 커밋 전에 멈춤 (비밀값 검사) + 보호 경로 변경 → 11_after_commit 에 protected_changed 칸 = 10_end 의 값 (V3-N2)
+PASS R-N2b precheck 에서 index 를 읽을 수 없음 → rc 2 · `git diff --cached` 실패와 `git status` 실패를 문제로 ('스테이지 0 · 변경 0' 으로 보지 않음 · V3-N2)
+PASS R-N2c 깨끗한 precheck 뒤 index 를 읽을 수 없게 됨 → S0 에서 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 (V3-N2)
+PASS R-N2d 실행 중 index 를 읽을 수 없게 됨 → S10 첫 원인 = `git diff --cached` 실패 (git add 전) · protected_changed 에 `git status` 실패 (V3-N2)
+PASS R-N3a 정리 유예 중 같은 pid 를 새 프로세스 (다른 시작 시각) 가 씀 → 새 프로세스에도 TERM ((pid, 시작 시각) 키 · V3-N3 · 단위 시험)
+PASS R-N3b prctl 을 argtypes (int · unsigned long ×4) 를 밝혀 부름 · 인자 (36, 1, 0, 0, 0) · 반환 0 → True (V3-N3 · 단위 시험)
+PASS R-W1 precheck → rc 0 · 저장소 안 (.git 포함) 바뀐 경로 0 (git status 의 index stat 캐시 다시 쓰기 없음 · '쓰기 0')
+74 / 74 PASS

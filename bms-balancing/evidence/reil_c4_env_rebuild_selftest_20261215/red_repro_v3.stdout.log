@@ -1,0 +1,10 @@
+target v3 · runner bms-balancing/scripts/reil_c4_env_reseal_run.py sha256 5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08 · harness bms-balancing/scripts/reil_c4_env_reseal_harness.py sha256 4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb
+python 3.11.18 · isolated 1 · dont_write_bytecode True
+FAIL R-N1 단계가 먼저 쓴 E/10_porcelain_end.txt → 덮지 않음 (x 모드) · 첫 원인 S10 FileExistsError · 커밋 없음 · ok 아님 (V3-N1) — rc=0 stop={} content='?? bms-balancing/evidence/reil_c4_env_SANDBOX/00_approval.js' new_commit=True
+FAIL R-N2a S10 이 커밋 전에 멈춤 (비밀값 검사) + 보호 경로 변경 → 11_after_commit 에 protected_changed 칸 = 10_end 의 값 (V3-N2) — rc=1 protected_changed=<칸 없음> end.protected_changed=['작업트리:  M bms-balancing/protA/a.txt'] stop={'reason': 'RuntimeError: 비밀값 검사 실패 — 커밋하지 않는다', 'step': 'S10', 't_rel': 0.487, 'utc': '2026-12-15T12:10:47.025Z'}
+FAIL R-N2b precheck 에서 index 를 읽을 수 없음 → rc 2 · `git diff --cached` 실패와 `git status` 실패를 문제로 ('스테이지 0 · 변경 0' 으로 보지 않음 · V3-N2) — rc=0 problems=
+FAIL R-N2c 깨끗한 precheck 뒤 index 를 읽을 수 없게 됨 → S0 에서 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 (V3-N2) — rc_p=0 rc=1 E=True R=True
+FAIL R-N2d 실행 중 index 를 읽을 수 없게 됨 → S10 첫 원인 = `git diff --cached` 실패 (git add 전) · protected_changed 에 `git status` 실패 (V3-N2) — rc=1 stop={'reason': 'RuntimeError: git add rc 128', 'step': 'S10', 't_rel': 0.515, 'utc': '2026-12-15T12:10:48.845Z'} protected_changed=[]
+FAIL R-N3a 정리 유예 중 같은 pid 를 새 프로세스 (다른 시작 시각) 가 씀 → 새 프로세스에도 TERM ((pid, 시작 시각) 키 · V3-N3 · 단위 시험) — calls=[(100, 1000, 15)] term_sent=[100]
+FAIL R-N3b prctl 을 argtypes (int · unsigned long ×4) 를 밝혀 부름 · 인자 (36, 1, 0, 0, 0) · 반환 0 → True (V3-N3 · 단위 시험) — ok=True seen={'argtypes': None, 'restype': <class 'ctypes.c_int'>, 'args': (36, 1, 0, 0, 0)}
+0 / 7 PASS

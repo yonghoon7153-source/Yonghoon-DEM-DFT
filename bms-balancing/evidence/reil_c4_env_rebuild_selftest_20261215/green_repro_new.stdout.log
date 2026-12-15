@@ -1,0 +1,11 @@
+target new · runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8
+python 3.11.18 · isolated 1 · dont_write_bytecode True
+PASS R-N1 단계가 먼저 쓴 E/10_porcelain_end.txt → 덮지 않음 (x 모드) · 첫 원인 S10 FileExistsError · 커밋 없음 · ok 아님 (V3-N1)
+PASS R-N2a S10 이 커밋 전에 멈춤 (비밀값 검사) + 보호 경로 변경 → 11_after_commit 에 protected_changed 칸 = 10_end 의 값 (V3-N2)
+PASS R-N2b precheck 에서 index 를 읽을 수 없음 → rc 2 · `git diff --cached` 실패와 `git status` 실패를 문제로 ('스테이지 0 · 변경 0' 으로 보지 않음 · V3-N2)
+PASS R-N2c 깨끗한 precheck 뒤 index 를 읽을 수 없게 됨 → S0 에서 rc 2 · 기록 폴더 · 작업 뿌리 만들지 않음 (V3-N2)
+PASS R-N2d 실행 중 index 를 읽을 수 없게 됨 → S10 첫 원인 = `git diff --cached` 실패 (git add 전) · protected_changed 에 `git status` 실패 (V3-N2)
+PASS R-N3a 정리 유예 중 같은 pid 를 새 프로세스 (다른 시작 시각) 가 씀 → 새 프로세스에도 TERM ((pid, 시작 시각) 키 · V3-N3 · 단위 시험)
+PASS R-N3b prctl 을 argtypes (int · unsigned long ×4) 를 밝혀 부름 · 인자 (36, 1, 0, 0, 0) · 반환 0 → True (V3-N3 · 단위 시험)
+PASS R-W1 precheck → rc 0 · 저장소 안 (.git 포함) 바뀐 경로 0 (git status 의 index stat 캐시 다시 쓰기 없음 · '쓰기 0')
+8 / 8 PASS
