@@ -145,7 +145,7 @@ run_runner() {  # run_runner <JOBID> <실행기> KEY=VAL… — 실제 실행기
   printf '#!/bin/bash\necho "0, 1234"\n' > "$CUR/qbin/nvidia-smi"
   printf '#!/bin/bash\necho gpu02\n' > "$CUR/qbin/hostname"
   chmod +x "$CUR/qbin/"*
-  ( cd "$CUR/home" && env -i PATH="$CUR/qbin:/usr/bin:/bin" HOME="$CUR/home" SLURM_JOB_NAME=gbthv1 SLURM_JOB_ID="$id" SLURM_CPUS_PER_TASK=4 "$@" \
+  ( cd "$CUR/home" && env -i PATH="$CUR/qbin:/usr/bin:/bin" SLURM_JOB_NAME=gbthv1 SLURM_JOB_ID="$id" SLURM_CPUS_PER_TASK=4 "$@" \
       bash "$rn" ) > "$CUR/qrun_$id.log" 2>&1
 }
 run_watch() {  # run_watch <감시 명령 (watch 따옴표 안)> <출력> [KEY=VAL…] — watch 가 하듯 sh -c 로
@@ -156,7 +156,7 @@ has() { grep -aqF -- "$1" "$CUR/out.txt"; }
 nsb() { wc -l < "$CUR/mock/sbatch_calls" | tr -d ' '; }
 last_stage() { [ "$(grep -a '^== ' "$CUR/out.txt" | tail -1 | cut -c1-6)" = "== $1" ]; }
 wline() { printf "watch -n 30 'bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb.sh %s'" "$1"; }
-exp_args() { local W=$CUR/home/work/wt_gbth; echo "--parsable -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC=$W/$INP,REPO=$W,PY=$CUR/home/apps/miniforge3/envs/uma/bin/python $W/tools/wad/run_gb_theta_uma_ibb.sbatch"; }
+exp_args() { local W=$CUR/home/work/wt_gbth; echo "--parsable -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC=$W/$INP,REPO=$W,PY=$CUR/home/apps/miniforge3/envs/uma/bin/python,HOME=$CUR/home $W/tools/wad/run_gb_theta_uma_ibb.sbatch"; }
 expect_one() { [ "$(nsb)" = 1 ] && [ "$(cat "$CUR/mock/sbatch_calls")" = "$(exp_args)" ]; }
 wt_at() { [ "$("$GITR" -C "$CUR/home/work/wt_gbth" rev-parse HEAD 2>/dev/null)" = "$1" ]; }
 gbsep_intact() {
@@ -173,7 +173,7 @@ jud_stop() { [ "$LAST_RC" -ne 0 ] && has "⛔ 멈췄다" && last_stage "$1" && [
 mk_template() {
   mk_case tmpl wt || return 1
   local W=$CUR/home/work/wt_gbth J=$CUR/home/work/ibb_jobs/gbthv1_$JID
-  run_runner "$JID" "$W/tools/wad/run_gb_theta_uma_ibb.sbatch" MODE=v1-run SRC="$W/$INP" REPO="$W" PY="$CUR/home/apps/miniforge3/envs/uma/bin/python" \
+  run_runner "$JID" "$W/tools/wad/run_gb_theta_uma_ibb.sbatch" MODE=v1-run SRC="$W/$INP" REPO="$W" PY="$CUR/home/apps/miniforge3/envs/uma/bin/python" HOME="$CUR/home" \
     || { tail -20 "$CUR/qrun_$JID.log"; tail -20 "$J/run.log" 2>/dev/null; return 1; }
   [ -s "$J/out/v1_uma_energies.json" ] && [ -s "$J/gpumem.csv" ] && [ -s "$J/out/progress.json" ] || return 1
   rm -rf "$T/tmpl_job"; cp -a "$J" "$T/tmpl_job"
@@ -259,7 +259,7 @@ OJ=${DSTR}_judge_$JDATE
 # ───────────────────────────── 제출 블록 (§2)
 s01() { mk_case s01; push_origin adv o_adv; run_block "$SUB"
   chk "s01 양성 (wt_gbth 새로 · 402147 큐에 있음 · origin 이 메인 클론보다 앞섬) — 냈다 · rc 0" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbthv1 $JID)" && ! has "⛔"'
-  chk "s01 sbatch 1 건 · 인자 그대로 (-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 · 1 장 · 2 시간 · --export=MODE,SRC,REPO,PY)" expect_one
+  chk "s01 sbatch 1 건 · 인자 그대로 (-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 · 1 장 · 2 시간 · --export=MODE,SRC,REPO,PY,HOME)" expect_one
   chk "s01 감시 줄 (JOBID 채움) · wt_gbth = origin 끝 · ~/work/ibb_jobs 생김" eval 'has "$(wline $JID)" && wt_at "$(origin_sha)" && [ -d "$CUR/home/work/ibb_jobs" ]'
   chk "s01 wt_gbsep (표지 · HEAD) · 메인 체크아웃 그대로" gbsep_intact; }
 s02() { mk_case s02 wt; push_origin adv o_adv; run_block "$SUB"
@@ -304,6 +304,13 @@ s19() { mk_case s19; run_block "$SUB" "MOCK_SB_OUT=$JID;cluster"
   chk "s19 양성 (--parsable 클러스터 이름 붙음) — JOBID 만 · 감시 줄 JOBID" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbthv1 $JID)" && has "$(wline $JID)" && ! has "$JID;cluster"'; }
 s20() { mk_case s20; rm "$CUR/home/.cache/fairchem/models--facebook--UMA/blobs/b0"; run_block "$SUB"
   chk "s20 음성 (체크포인트 링크 깨짐) — ④ 멈춤 · sbatch 0" eval 'sub_stop "④" && [ "$(nsb)" = 0 ] && has "깨졌거나"'; }
+
+e02() { mk_case e02; run_block "$SUB"   # 블록이 넘기는 목록에서 HOME 만 뺀 꼴 = ALL 없이 HOME 을 안 넘기는 Slurm (12-15 더함)
+  local call csv rn kvs k keep=() qrc
+  call=$(head -1 "$CUR/mock/sbatch_calls"); csv=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' <<< "$call"); rn=${call##* }
+  IFS=, read -ra kvs <<< "$csv"; for k in "${kvs[@]}"; do case "$k" in HOME=*) ;; *) keep+=("$k");; esac; done
+  run_runner "$JID" "$rn" "${keep[@]}"; qrc=$?
+  chk "e02 음성 (HOME 없이 넘긴 꼴) — 실행기가 set -u 에서 바로 멈춤 · 잡 폴더 없음 (그래서 블록이 HOME 을 넘긴다)" eval '[ "$qrc" -ne 0 ] && grep -q "HOME: unbound variable" "$CUR/qrun_$JID.log" && [ -z "$(ls -d "$CUR"/home/work/ibb_jobs/gbthv1_* 2>/dev/null)" ]'; }
 
 # ───────────────────────────── 끝-끝: 제출 → 실제 실행기 (LJ) → 감시 (끝 · 도는 중) → 회수 → 판정 (진짜 v1-judge)
 e01() { mk_case e01; run_block "$SUB"
@@ -415,7 +422,7 @@ j09() { mk_case j09; mk_cloud both; mk_judge_stub; echo x >> "$CUR/cloud/$DSTR/d
 j10() { mk_case j10; mk_cloud both; mk_judge_stub; run_cloud "$JUD" J=$JID SHA=abc
   chk "j10 음성 (SHA 가 64 자 아님) — ① 멈춤" eval 'jud_stop "①" && has "64 자 sha256 이 아니다"'; }
 
-CASES="s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s13b s14 s15 s16 s17 s18 s19 s20 e01 f01 f02 f02b f03 f04 f05 f06 f07 f08 f09 f09b f09c f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 j01 j02 j03 j03b j04 j05 j06 j07 j08 j09 j10"
+CASES="s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s13b s14 s15 s16 s17 s18 s19 s20 e01 e02 f01 f02 f02b f03 f04 f05 f06 f07 f08 f09 f09b f09c f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 j01 j02 j03 j03b j04 j05 j06 j07 j08 j09 j10"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MV=(); MO=(); MN=()
@@ -425,6 +432,8 @@ if [ "$MODE" = --mutate ]; then
   mut s01 SUB '-t 02:00:00' '-t 6-00:00:00'
   mut s01 SUB ',PY="$PY"' ''
   mut e01 SUB ',PY="$PY"' ''
+  mut s01 SUB ',HOME="$HOME"' ''
+  mut e01 SUB ',HOME="$HOME"' ''
   mut s01 SUB 'W=$HOME/work/wt_gbth;' 'W=$HOME/work/wt_gbsep;'
   mut s02 SUB 'then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout' 'then git -C "$MAIN" fetch -q origin "$B" && git -C "$W" checkout'
   mut s03 SUB '|| [ -z "$(git -C "$W" status --porcelain)" ] ||' '|| true ||'
@@ -570,7 +579,7 @@ chk "구조: 판 = claude/friendly-meitner-lldvar (agy/evac 아님)" eval 'grep 
 chk "구조: 제출 블록 핀 8 · 회수 블록 핀 (입력 둘 · 드라이버) = 지금 저장소 sha256" pins_ok
 chk "구조: 입력 핀 = 드라이버 STAGE1_* · 코드 핀 넷 + SHA256SUMS = GK pins.json" gk_ok
 chk "구조: push 는 회수 블록 마지막 줄에만 (인증 줄 뒤 없음) · 제출 · 판정 블록엔 push 없음" eval '[ "$(grep -cF "git -C \"\$W\" push" <<< "$FET0")" = 1 ] && tail -1 <<< "$FET0" | grep -qE "&& git -C \"\\\$W\" push origin HEAD:refs/heads/\\\$B$" && ! grep -qE "git[^|;&]* push" <<< "$SUB0$JUD0"'
-chk "구조: sbatch 줄 그대로 (-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 · --export 명시 목록 · ALL/NONE 없음)" eval 'grep -qF -- "sbatch --parsable \${ACCT:+-A \$ACCT} -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC=\"\$S\",REPO=\"\$W\",PY=\"\$PY\" \"\$W/tools/wad/run_gb_theta_uma_ibb.sbatch\"" <<< "$SUB0" && ! grep -qE -- "--export=(ALL|NONE)" <<< "$SUB0"'
+chk "구조: sbatch 줄 그대로 (-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 · --export 명시 목록 · ALL/NONE 없음)" eval 'grep -qF -- "sbatch --parsable \${ACCT:+-A \$ACCT} -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC=\"\$S\",REPO=\"\$W\",PY=\"\$PY\",HOME=\"\$HOME\" \"\$W/tools/wad/run_gb_theta_uma_ibb.sbatch\"" <<< "$SUB0" && ! grep -qE -- "--export=(ALL|NONE)" <<< "$SUB0"'
 chk "구조: 감시 줄 — 문서 §3 = 제출 블록 끝 줄 (JOBID 자리만) · 감시 스크립트 인자 = JOBID 하나" eval 'grep -qxF -- "$WDOC" "$DOC" && grep -qF -- "$WSUB" <<< "$SUB0" && grep -qF "watch_gb_theta_uma_ibb.sh <JOBID>'"'"'" "$REPO/tools/wad/watch_gb_theta_uma_ibb.sh"'
 chk "구조: 블록 셋에 wt_gbsep 없음 · 메인 저장소는 fetch · worktree add 만" eval '! grep -q "wt_gbsep" <<< "$SUB0$FET0$JUD0" && ! grep -qE "git -C \"\\\$MAIN\" (checkout|switch|reset|pull|merge|rebase)" <<< "$SUB0$FET0"'
 chk "구조: 문서에 주소 · 계정 꼴 · 홈 절대 경로 · 소수 셋째 자리 숫자 없음" doc_clean

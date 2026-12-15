@@ -596,3 +596,7 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
 
 - 문서 `kb/projects/dem_req03_theta_v1_ibb_blocks_2026_12_15.md` — 제출 (1 장 · CPU 4 · 한도 2 시간 · worktree `~/work/wt_gbth`) · 감시 · 회수 · 클라우드 판정 (`v1-judge` · 판정 전 봉인 sha256 을 open_items · 카드에 먼저 적기 = 카드 §9 ③). 가짜 HOME 시험 `tools/wad/test_theta_v1_block.sh` **82/82 · 변이 59/59 빨강** (메인 세션 재실행 82/82).
 - 에이전트가 남긴 어긋남 (안 고침): 카드 §9 ③ 은 실행기 · v1-judge 가 강제하지 않는다 (판정 블록만 HEAD 에서 본다) · GK 핀에 manifest · 모듈 둘 · 감시 스크립트가 없다 · 봉인 sha256 을 카드에 적으면 카드의 GK 핀이 바뀐다 · GK 는 붙여넣기 블록을 리뷰하지 않았다.
+- **12-15 18:30 — 제출 줄에 `HOME` 더함 (θ V1)**: 12-11 · 12-13 리뷰 (FF · FL · FP) 로 `--export` 가 `ALL` 없는 명시 목록이 됐는데, 그 꼴은 ibb 에서 한 번도 안 돌았다 (402147 · R0 탐침은 `ALL`).
+  ALL 이 없으면 Slurm 판에 따라 잡에 `HOME` 이 안 넘어오고 (여기 bash 실측: `env -i bash -c 'set -u; echo $HOME'` → unbound), θ 실행기 37 줄 · relax 실행기 48 줄이 `set -u` 에서 바로 멈춘다.
+  θ V1 블록 목록에 `HOME="$HOME"` 을 더했다 (ALL 은 다시 안 넣는다 — FP 1 의 까닭 = 셸에 남은 MODE · SRC 가 이긴다). 시험은 실행기에 블록이 넘긴 목록만 준다 (전엔 시험이 HOME 을 따로 줘서 가려졌다) · 83/83 (새 음성 e02 = HOME 뺀 꼴 → 실행기 멈춤) · HOME 뺀 변이 둘 빨강.
+  ⚠ §19 111 · 110 블록 · r1 블록도 같다 — 고친 판에서 `HOME` 을 더하고, pw.x 잡은 `LD_LIBRARY_PATH` 없이 `ldd` 가 풀리는지 (ALL 로는 사용자 셸 값이 넘어갔다) 제출 전에 본다. 큐 정규식 `gbrlx(010|111|110)` 이 `gbrlx010r1` 을 못 잡는 것 · `-t 7-00:00:00` · 파티션 한도 확인도 그 판에서 (r1 에이전트 보고).

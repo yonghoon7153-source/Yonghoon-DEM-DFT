@@ -65,7 +65,7 @@ Codex GK (12-15) 가 **GO** 를 줬어요 — *"ibb GPU 1장의 θ V1 단독 v1-
   - ② `~/work/wt_gbth` 가 깨끗한지 보고 `claude/friendly-meitner-lldvar` 끝으로 (없으면 메인에서 받아 새 worktree).
   - ③ **봉인 대조** — 1 단계 정본 입력 폴더 `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25` 의 `manifest.json` · `SHA256SUMS` sha256 = 핀 + `sha256sum -c` (17 `.in`) · 실행기 · 드라이버 · 드라이버가 읽는 모듈 넷 sha256 = 핀.
   - ④ uma python 있음 · UMA 체크포인트 `uma-s-1p1.pt` 가 `~/.cache/fairchem` 에 있고 실제 경로가 홈 안 · `~/work/ibb_jobs` 의 실제 경로 = `$HOME/work/ibb_jobs` (아래 '왜').
-  - ⑤ `sbatch --parsable` (`-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00` · `--export=MODE=v1-run,SRC,REPO,PY` 만 — `ALL` 금지는 실행기 FP P1-1) → JOBID · 감시 줄.
+  - ⑤ `sbatch --parsable` (`-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00` · `--export=MODE=v1-run,SRC,REPO,PY,HOME` 만 — `ALL` 금지는 실행기 FP P1-1 · HOME 은 12-15 더함: ALL 없이 내면 Slurm 판에 따라 잡에 HOME 이 안 넘어와 실행기 37 줄 (`set -u`) 에서 바로 멈춘다 · 402147 · R0 탐침은 ALL 로 내서 이 꼴은 ibb 에서 아직 안 돌았다) → JOBID · 감시 줄.
 - 핀 — 모두 지금 저장소 실측이에요. GK 목록에 있는 것은 GK 핀과 같고, 없는 둘 (드라이버가 `import` 하는 모듈) 은 지금 저장소 값이에요 (`a01e4a64d` 뒤 바뀜 0).
 
 | 파일 | sha256 (앞 16 자) | 출처 |
@@ -107,7 +107,7 @@ B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work
  && mkdir -p "$HOME/work/ibb_jobs" && { [ "$(cd "$HOME/work/ibb_jobs" && pwd -P)" = "$HOME/work/ibb_jobs" ] || { echo "⛔ ~/work/ibb_jobs 의 실제 경로가 \$HOME/work/ibb_jobs 가 아니다 (링크) — 봉인에 계정 경로가 남는다"; false; }; } \
  && echo "  ✓ uma python · 체크포인트 · 계산 폴더 경로" \
  && echo "== ⑤ 제출 — gbthv1 (V1 단일점 15 · RTX 3090 1 장 · CPU 4 · 한도 2 시간)" \
- && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC="$S",REPO="$W",PY="$PY" "$W/tools/wad/run_gb_theta_uma_ibb.sbatch") \
+ && J_RAW=$(sbatch --parsable ${ACCT:+-A $ACCT} -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC="$S",REPO="$W",PY="$PY",HOME="$HOME" "$W/tools/wad/run_gb_theta_uma_ibb.sbatch") \
  && J=${J_RAW%%;*} && { JRE='^[0-9]+(;[A-Za-z0-9_.-]+)?$'; [[ "$J_RAW" =~ $JRE ]] || { echo "⛔ sbatch 응답 비정상 ($J_RAW) — 접수 여부 미확인 · squeue 로 먼저 본다 (큐에 있으면 다시 내지 않는다)"; exit 11; }; } && echo "  JOBID gbthv1 $J" \
  && echo "✅ 냈다 (gbthv1 $J) — 감시: watch -n 30 'bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb.sh $J'" \
 ) || { RC=$?; if [ "$RC" = 11 ]; then echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (접수 여부 미확인 · 큐 확인 뒤 판단)"; else echo "⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)"; fi; false; }
