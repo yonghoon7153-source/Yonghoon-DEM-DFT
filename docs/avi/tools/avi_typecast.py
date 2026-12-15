@@ -662,6 +662,10 @@ def selftest():
         _selftest_take_gate(d, ok, check, fake_wav, calls)
     except Exception as ex:                                       # noqa: BLE001 — a crash is a FAIL (and the temp folder still goes)
         ok.append((f"★ 판 고르기 관문 시험 [{type(ex).__name__}: {ex}]", False))
+    try:
+        _selftest_part_ids(d, ok, fake_wav)
+    except Exception as ex:                                       # noqa: BLE001 — a crash is a FAIL (and the temp folder still goes)
+        ok.append((f"★ 끼운 문장 id 시험 [{type(ex).__name__}: {ex}]", False))
     for name_, good in ok:
         print(("PASS " if good else "FAIL ") + name_)
     shutil.rmtree(d, ignore_errors=True)
@@ -755,6 +759,82 @@ def _selftest_take_gate(d, ok, check, fake_wav, calls):
                                                sleep=lambda s: None)) or True)
           and st["r2"][0]["kept_current"] is True and measure(os.path.join(d, "audio_in", "ep98_s01_l02.wav")) == 215.0
           and "통과한 판 없음" in (st["r2"][0].get("note") or ""))
+
+
+def _selftest_part_ids(d, ok, fake_wav):
+    """12-15 (ep04 · 시험 먼저) — build_scenes.py 는 승인 대본에 문장을 끼울 때 다른 번호를 밀지 않으려고 '…_l01b' 꼴 id 를 쓴다.
+    시트 (avi_tts.export_typecast) 의 '문장 번호' 칸은 장면 안 자리 차례 (01 · 02 · …) 다 → 시트 행을 (장면, 자리) 로 scenes.json 의 실제
+    id 에 이어야 한다 (ep04: 133 ↔ 133 줄 · 글 같음 · 줄 이름만 달라 plan 이 멈췄다).  끼운 문장이 없는 편 (ep01 등) = 옛 읽기와 같은 행."""
+    import avi_tts
+
+    def check(name_, fn):
+        try:
+            ok.append((name_, bool(fn())))
+        except BaseException as ex:                               # noqa: BLE001 — SystemExit (plan 의 어긋남) 도 FAIL 로 적는다
+            ok.append((f"{name_}  [{type(ex).__name__}: {ex}]", False))
+
+    def ln(i, t):
+        return dict(id=i, say=t, text=t, pause_after=0.45, speed=1.0, emotion="차분")
+
+    def write_ep(folder, ep_, sheet_from=None):
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "scenes.json"), "w", encoding="utf-8") as f:
+            json.dump(ep_, f, ensure_ascii=False)
+        avi_tts.export_typecast(sheet_from or ep_, os.path.join(folder, "tts_typecast.tsv"))
+
+    def old_read(ep_dir):                                         # 12-15 전 read_sheet = '{장면}_l{자리 번호:02d}'
+        rows = []
+        with open(os.path.join(ep_dir, "tts_typecast.tsv"), encoding="utf-8") as f:
+            head = f.readline().rstrip("\n").split("\t")
+            for line in f:
+                if not line.strip():
+                    continue
+                c = line.rstrip("\n").split("\t")
+                c += [""] * (len(head) - len(c))
+                rows.append(dict(id=f"{c[0].lower()}_l{int(c[1]):02d}", text=c[2], pause=float(c[3]), speed=float(c[4] or 1.0),
+                                 emotion=c[5] or "차분"))
+        return rows
+    A_, B_, C_, D_, E_ = ("가 문장입니다.", "끼운 나 문장이에요.", "다 문장이죠.", "라 문장입니다.", "끼운 마 문장이에요.")
+    pd = os.path.join(d, "part_ids")
+    ep_b = dict(episode="ep98_test", title="시험", scenes=[
+        dict(id="s01", lines=[ln("s01_l01", A_), ln("s01_l01b", B_), ln("s01_l02", C_)]),
+        dict(id="s02", lines=[ln("s02_l01", D_), ln("s02_l01b", E_)])])
+    want = ["s01_l01", "s01_l01b", "s01_l02", "s02_l01", "s02_l01b"]
+    write_ep(pd, ep_b)
+    st = {}
+    check("★ 끼운 문장 id ('…_l01b' · 12-15 ep04): plan = scenes.json 의 실제 id 차례 · 글 · smart 앞뒤 문장 그대로",
+          lambda: (st.__setitem__("p", plan(pd, ep_b)) or True) and [r["id"] for r in st["p"]] == want
+          and [r["text"] for r in st["p"]] == [A_, B_, C_, D_, E_]
+          and st["p"][1]["previous_text"] == A_ and st["p"][1]["next_text"] == C_
+          and st["p"][3]["previous_text"] == C_ and st["p"][4]["next_text"] is None)
+    check("★ 끼운 문장 id: read_sheet (ep 없이) 도 편 폴더의 scenes.json 으로 잇는다",
+          lambda: [r["id"] for r in read_sheet(pd)] == want)
+    check("★ 끼운 문장 id: dry run = 만들 줄 다섯 · --lines s01_l01b 로 좁힘 (그 id 그대로)",
+          lambda: run(pd, ep_b, dry=True)[0]["to_make"] == 5
+          and [r["id"] for r in run(pd, ep_b, ids=["s01_l01b"], dry=True)[1]] == ["s01_l01b"])
+    check("★ 끼운 문장 id: 만든 파일 · 원장 열쇠 = 실제 id (ep98_s01_l01b.wav · 'b' 줄의 앞 문장 = 바로 앞 줄)",
+          lambda: run(pd, ep_b, ids=["s01_l01b"], dry=False, caller=lambda r: (200, "audio/wav", fake_wav()),
+                      sleep=lambda s: None)[0]["made"] == ["s01_l01b"]
+          and os.path.isfile(os.path.join(pd, "audio_in", "ep98_s01_l01b.wav"))
+          and json.load(open(os.path.join(pd, "audio_in", "typecast_ledger.json"), encoding="utf-8"))["lines"]["s01_l01b"]["text"] == B_)
+    # 시트가 낡으면 (scenes.json 에 문장을 끼웠는데 시트를 다시 안 만듦) 여전히 멈춘다 — 잇기가 어긋남을 숨기지 않는다
+    ep_old = dict(ep_b, scenes=[dict(id="s01", lines=[ln("s01_l01", A_), ln("s01_l02", C_)]), ep_b["scenes"][1]])
+    write_ep(pd, ep_b, sheet_from=ep_old)
+
+    def stale_stops():
+        try:
+            plan(pd, ep_b)
+        except SystemExit as ex:
+            return "어긋남" in str(ex)
+        return False
+    check("★ 끼운 문장 id: 시트가 낡으면 (끼우기 전 시트) 여전히 멈춘다 — 잇기가 어긋남을 숨기지 않는다", stale_stops)
+    pp = os.path.join(d, "part_ids_none")
+    ep_p = dict(episode="ep98_test", title="시험", scenes=[
+        dict(id="s01", lines=[ln("s01_l01", A_), ln("s01_l02", C_)]), dict(id="s02", lines=[ln("s02_l01", D_)])])
+    write_ep(pp, ep_p)
+    check("끼운 문장이 없는 편 = 옛 읽기와 같은 행 (id · 글 · 쉼 · 빠르기 · 감정) — read_sheet · plan 둘 다",
+          lambda: read_sheet(pp) == old_read(pp)
+          and [{k: r[k] for k in ("id", "text", "pause", "speed", "emotion")} for r in plan(pp, ep_p)] == old_read(pp))
 
 
 def main(argv=None):

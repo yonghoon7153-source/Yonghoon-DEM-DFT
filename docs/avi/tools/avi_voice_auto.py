@@ -902,6 +902,32 @@ def _selftest_body(root, shutil, struct, A):
           lambda: (st.__setitem__("m1", tg.va(run=True, rounds=1, check=tg.check)) or True)
           and tg.measure(tg.path("s01_l04")) == 288.0
           and any("제외" in (d_["what"] + d_["nums"]) and "쉼표 없는 자리" in (d_["what"] + d_["nums"]) for d_ in st["m1"]["decisions"]))
+
+    # 12-15 (ep04 · 시험 먼저): 끼운 문장 id ('…_l01b' · build_scenes.py 가 다른 번호를 밀지 않으려고 쓰는 꼴) — 시트의 '문장 번호' 칸은
+    # 장면 안 자리 차례라서, 미리 보기가 '시트 ↔ scenes.json 어긋남' 으로 멈추지 않고 실제 id 로 만들 줄을 세야 한다
+    def part_ids_preview():
+        import avi_tts
+        pd = os.path.join(root, "n_part_ids")
+        os.makedirs(pd)
+        tx = (("s01", "s01_l01", "가 문장입니다."), ("s01", "s01_l01b", "끼운 문장이에요."), ("s01", "s01_l02", "다 문장이죠."),
+              ("s02", "s02_l01", "라 문장입니다."))
+        ep_ = dict(episode="ep97_test", title="시험", scenes=[dict(id=sid, lines=[
+            dict(id=i, say=t, text=t, pause_after=0.45) for s_, i, t in tx if s_ == sid]) for sid in ("s01", "s02")])
+        with open(os.path.join(pd, "scenes.json"), "w", encoding="utf-8") as f:
+            json.dump(ep_, f, ensure_ascii=False)
+        avi_tts.export_typecast(ep_, os.path.join(pd, "tts_typecast.tsv"))
+
+        def files():                                  # 파일만 (빈 audio_in 폴더는 run(dry=True) 의 옛 동작 · 위 'a.files()' 와 같은 뜻)
+            return sorted((os.path.relpath(os.path.join(dp, f), pd), T._sha(os.path.join(dp, f)))
+                          for dp, _, fs in os.walk(pd) for f in fs)
+        before = files()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main([pd])
+        st_ = voice_auto(pd, ep_)
+        return (rc == 0 and st_["stop"] == "preview" and st_["to_make"] == 4 and files() == before
+                and "s01_l01b" in st_["report_md"])
+    check("★ 끼운 문장 id ('…_l01b' · 12-15 ep04): 미리 보기 rc 0 · 만들 줄 4 (실제 id) · 파일 안 씀", part_ids_preview)
     for name_, good in ok:
         print(("PASS " if good else "FAIL ") + name_)
     return all(g for _, g in ok)

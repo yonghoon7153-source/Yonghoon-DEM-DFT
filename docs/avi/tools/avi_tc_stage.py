@@ -459,6 +459,22 @@ def selftest():
             except SystemExit:
                 return not os.path.exists(os.path.join(root, "stage5"))
         check("내부 자료 편 (폴더 이름 internal) = 무대를 만들지 않는다", internal)
+
+        # 12-15 (ep04 · 시험 먼저): 끼운 문장 id ('…_l01b' · build_scenes.py 가 다른 번호를 밀지 않으려고 쓰는 꼴) — 시트의 '문장 번호'
+        # 칸은 장면 안 자리 차례라서, 무대 plan 이 '시트 ↔ scenes.json 어긋남' 으로 멈추지 않고 실제 id 로 새 줄을 세야 한다
+        def part_ids():
+            import avi_tts
+            e6 = os.path.join(root, "ep6")
+            os.makedirs(e6)
+            tx = (("s01", "s01_l01", A), ("s01", "s01_l01b", X), ("s01", "s01_l02", B), ("s02", "s02_l01", D))
+            ep6 = dict(episode="ep94_stage", title="무대 시험", scenes=[dict(id=sid, title=sid, shots=[], lines=[
+                dict(id=i, text=t, say=t, pause_after=0.45, speed=1.0, emotion="차분") for s_, i, t in tx if s_ == sid])
+                for sid in ("s01", "s02")])
+            with open(os.path.join(e6, "scenes.json"), "w", encoding="utf-8") as f:
+                json.dump(ep6, f, ensure_ascii=False)
+            avi_tts.export_typecast(ep6, os.path.join(e6, "tts_typecast.tsv"))
+            return plan(e6)["new"] == ["s01_l01", "s01_l01b", "s01_l02", "s02_l01"]
+        check("★ 끼운 문장 id ('…_l01b' · 12-15 ep04): 무대 plan = 실제 id 로 새 줄 넷 (시트 ↔ scenes.json 어긋남으로 멈추지 않음)", part_ids)
     finally:
         shutil.rmtree(root, ignore_errors=True)
     for name_, good_ in ok:
