@@ -153,6 +153,11 @@ _RE_SHA = re.compile(r'`([0-9a-f]{7,40})`')
 _RE_CONTENT_HASH = re.compile(r'digest|sha\(|[Ss][Hh][Aa]-?256|patch-id|scaffold|\bblob\s*`')
 #: 커밋을 뜻한다고 볼 문맥 (같은 줄에 있어야 한다).
 _RE_COMMIT_CTX = re.compile(r'커밋|commit|SHA|sha|@\s*[0-9a-f]{7}|리비전|revision')
+#: ★ 손으로 옮긴 sha256 길이 (SELF-228).  56–72 자인데 64 자가 아닌 16진 토큰 = 잘못 옮긴 해시로 본다 (오류).
+#:   숫자만인 토큰 (10진수) 은 빼고, `…` 로 줄인 접두는 짧아서 걸리지 않는다.  대문자 16진 글자에 붙은 토큰
+#:   (`SHA2026…`) 은 경계가 서지 않아 보지 않는다 (오탐 없음 · 대신 그 꼴의 오기도 못 잡는다).
+#:   12-15 실측: 문서 전수에서 1 건 = intake23 지도 246 행 (65 자 · 앞 16 자만 실제 파일 해시와 같았다 → 같은 커밋에서 고침).
+_RE_NEAR64 = re.compile(r'(?<![0-9A-Fa-f])[0-9a-f]{56,72}(?![0-9A-Fa-f])')
 
 
 def _repo_root(start: str | None = None) -> str:
@@ -227,11 +232,11 @@ def load_sha_exceptions(root: str, resolve=None):
 
 def scan_text(text: str, root: str, shas: set, shorts: set,
               resolve=None, exceptions=None, rel: str = ''):
-    """한 문서의 참조를 분류한다.  → dict(missing, cross, bad_sha, unsure)."""
+    """한 문서의 참조를 분류한다.  → dict(missing, cross, bad_sha, unsure, bad_hash)."""
     if resolve is None:
         resolve = Resolver(shas)
     exceptions = exceptions or {}
-    out = dict(missing=[], cross=[], bad_sha=[], unsure=[])
+    out = dict(missing=[], cross=[], bad_sha=[], unsure=[], bad_hash=[])
     for raw in _RE_PATH.findall(text):
         p = raw.lstrip('./')
         if p.startswith(CROSS_BRANCH):
@@ -274,6 +279,9 @@ def scan_text(text: str, root: str, shas: set, shorts: set,
                 out['bad_sha'].append(s)
             else:
                 out['unsure'].append(s)
+    for h in _RE_NEAR64.findall(text):
+        if len(h) != 64 and not h.isdigit():
+            out['bad_hash'].append(f'{h[:16]}… ({len(h)} 자)')
     return out
 
 
@@ -304,7 +312,7 @@ def run(root: str, verbose: bool = True):
         return 1, {}
     resolve = Resolver(shas)
     exceptions, stale_exc = load_sha_exceptions(root, resolve)
-    tot = dict(missing=[], cross=[], bad_sha=[], unsure=[], allowed=[])
+    tot = dict(missing=[], cross=[], bad_sha=[], unsure=[], allowed=[], bad_hash=[])
     n = 0
     for rel in sorted(walk_docs(root)):
         n += 1
@@ -338,6 +346,7 @@ def run(root: str, verbose: bool = True):
                 print(f'  {a}')
         print(f'  ⛔ 없는 경로   {len(tot["missing"])}')
         print(f'  ⛔ 없는 커밋   {len(tot["bad_sha"])}')
+        print(f'  ⛔ 64 자 아닌 해시 {len(tot["bad_hash"])}  (SELF-228)')
         print(f'  · 다른 브랜치 {len(tot["cross"])}  (litdb/·kb/ — 정상)')
         print(f'  · 판단 보류   {len(tot["unsure"])}  (오류로 세지 않는다)')
         print(f'  · 등재 예외   {len(tot.get("allowed", []))}  ({ALLOWLIST})')
@@ -368,12 +377,12 @@ def run(root: str, verbose: bool = True):
             for a in stale:
                 print(f'  {a}')
             tot['missing'].append(('(allowlist)', f'낡은 등재 {len(stale)}건'))
-        for k, label in (('missing', '없는 경로'), ('bad_sha', '없는 커밋')):
+        for k, label in (('missing', '없는 경로'), ('bad_sha', '없는 커밋'), ('bad_hash', '64 자 아닌 해시')):
             if tot[k]:
                 print(f'\n── {label} ──')
                 for rel, x in tot[k]:
                     print(f'  {rel}  →  {x}')
-    return (1 if (tot['missing'] or tot['bad_sha']) else 0), tot
+    return (1 if (tot['missing'] or tot['bad_sha'] or tot['bad_hash']) else 0), tot
 
 
 def _selftest():
@@ -409,6 +418,16 @@ def _selftest():
     chk('③ 짧은 SHA 도 매칭', g['bad_sha'] == [])
     g = scan_text('커밋 `deadbeef` 를 참조한다', root, shas, shorts)
     chk('★③ 없는 커밋을 잡는다', g['bad_sha'] == ['deadbeef'], str(g))
+    #  ══ SELF-228 (12-15) — 손으로 옮긴 sha256 길이 ══════════════════════════════
+    #  56–72 자인데 64 자가 아닌 16진 토큰 = 잘못 옮긴 해시.  실사고: 63 자 (SELF-228) · 65 자 (intake23 지도 246 행).
+    g = scan_text('sha256 `' + 'ab' * 31 + 'c` · `' + 'ab' * 32 + '` · ' + '1' * 63, root, shas, shorts)
+    chk('★ SELF-228 63 자 해시는 잡고 64 자 · 숫자만은 통과', len(g.get('bad_hash', [])) == 1, str(g.get('bad_hash')))
+    _toks = ['a1' * 27 + 'a', 'b2' * 28, 'c3' * 31 + 'c', 'd4' * 32, 'e5' * 32 + 'e', 'f6' * 36,
+             '0a' * 36 + '0', '9b' * 64, 'SHA' + 'd4' * 32, '7' * 63]
+    g = scan_text(' · '.join(_toks), root, shas, shorts)
+    _lens = sorted(int(n) for x in g.get('bad_hash', []) for n in re.findall(r'\((\d+) 자\)', x))
+    chk('★ SELF-228 경계: 56 · 63 · 65 · 72 자만 잡는다 (55 · 64 · 73 · 128 자 · 숫자만 · `SHA` 에 붙은 64 자는 통과)',
+        _lens == [56, 63, 65, 72], str(g.get('bad_hash')))
 
     #  ══ R19 P1-02 — 전체 토큰을 봐야 한다 ═════════════════════════════
     #  실재 `aaaaaaaa…` 옆에서 **틀린** 토큰이 앞자리만 같으면 옛 판은 통과시켰다.
