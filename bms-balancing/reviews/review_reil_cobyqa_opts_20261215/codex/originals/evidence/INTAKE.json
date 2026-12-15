@@ -1,0 +1,112 @@
+{
+  "kind": "LOCAL_TARGET_INTAKE_STOP",
+  "date_kst": "2026-12-15",
+  "request_id": "REIL-COBYQA-OPTS-v1",
+  "expected_commit": "cebca656cdbd1d32a9fef6ae3638f6211028de4c",
+  "expected_branch_from_prompt": "claude/14-gate-code-review-9qkx05",
+  "expected_request_from_prompt": {
+    "path": "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md",
+    "bytes": 14386,
+    "sha256": "59bf657e54de450d8f687e2885f1bab83180cd26810ca76e8757c2f3755382c3",
+    "verified": false
+  },
+  "prompt": {
+    "name": "REIL_COBYQA_OPTS_PASTE.txt",
+    "bytes": 6735,
+    "sha256": "9c9023b2b66c75028c3fe33c9502c6e8af893ae89ca654dd4f68009f29aafc36"
+  },
+  "local_git": {
+    "root": "C:/Users/Administrator/Documents/Codex",
+    "mode": "git --no-lazy-fetch --no-replace-objects cat-file --batch-check, with optional locks disabled and Git transports disabled. No fetch. Only the named object was queried.",
+    "tool_chunk": "4a7c43",
+    "observations": [
+      {
+        "repo": "w1g_decomp_1215/review",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "mxb2sum_1214/review",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "req04p_1214/review",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "coat3b0r2_1214/review",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "2026-11-29/dem-1-dem-codex-threads-01a1b9f0/work/dem-ops-1202",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "coating_dem_cross_1126/repo",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "review-cross-1202",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "w1gs1_1214/review",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g80_20260928",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g78_20260927",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g77_20260927",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g76_20260927",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g75_20260927",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      },
+      {
+        "repo": "g74_20260926",
+        "object": "cebca656cdbd1d32a9fef6ae3638f6211028de4c missing",
+        "rc": 0
+      }
+    ],
+    "interpretation": "rc 0 refers to the batch query itself. Each object-specific response was missing.",
+    "additional_local_index_check": {
+      "count": 18,
+      "hits": [],
+      "unsupportedIndexCount": 0
+    },
+    "coverage": "Only the locations checked. No machine-wide absence claim. Additional index locations may overlap other searches."
+  },
+  "scope": {
+    "network": 0,
+    "supplied_program_execution": 0,
+    "supplied_program_import": 0,
+    "tests": 0,
+    "real_data_opened": 0,
+    "COMSOL": 0,
+    "repository_changes": 0
+  },
+  "limitations": "The original working directory was unavailable. Explicit local paths were used. Initial repository ownership checks were not counted as evidence of missing objects. The reported batch checks used per-invocation safe.directory settings for the named copies only."
+}

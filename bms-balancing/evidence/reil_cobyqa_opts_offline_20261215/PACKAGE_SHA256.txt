@@ -1,0 +1,2 @@
+REIL-COBYQA-OPTS-v1_offline_cebca65.zip  2512265 B  sha256 2a685ca9b345f11b5f7201feb454895f67af674b8220439de7100a600193a45d
+재생성: python3 -I build_offline.py OUT.zip (이 저장소 · 대상 커밋 cebca656… 이 있을 때) → 같은 바이트 (2026-12-15 두 번 만들어 대조 · 리뷰어 절차 1–5 통과 — 원장 §178)

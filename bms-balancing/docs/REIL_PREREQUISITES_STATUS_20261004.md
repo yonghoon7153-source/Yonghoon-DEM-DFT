@@ -4714,3 +4714,27 @@ rc 0 → **옛 봉인 대조 (§2-4) 에서 허용 밖 차이** → 정지. 원�
   §6 다음 순서 · §7 대안표 · §8 1저자 결정 W1–W5 (권고 표시) · §9 질문 Q1–Q8 · §10 승인하지 않는 것.
 - **발송:** 반박창 공통 본문 1 판 (`/gate-request` 틀) · 스크래치패드에 두고 회차가 끝나면 `docs/` · 받는 창은 1저자가 정한다 (규율 8 기본 = 두 창) · 대상 = 이 § 가 든 커밋.
 - **지금 상태:** 실행 0 · 등록 변경 0 (§2 는 제안) · C4-B 보류 · COMSOL 보류 그대로.
+
+## §178 `REIL-COBYQA-OPTS-v1` — Codex 회신 반입 (`NOT_EVALUATED` · 대상 커밋이 검토 기기에 없어 접수 단계 중지 · 집계하지 않음) · Codex 가 청한 오프라인 검토 자료 (git 객체 해시 사슬) 를 만들어 리뷰어 절차로 확인 · Codex 창 접근 보충 (본문 그대로) · agy 회신 대기 (문서만 · 실행 0)
+
+- **회신 (1저자가 올림 · 2026-12-15):** `CODEX_REIL-COBYQA-OPTS-v1_review.zip` (8,431 B · sha256 `4e5d67a270e5336e2506f376b3d3c5b0927a4d350489b18752c4d37a9aacd23c` = 회신 본문) · 5 파일
+  (REVIEW.md · VERDICT.json · PROMPT_RECEIVED.txt · CLAUDE_HANDOFF_KO.txt · evidence/INTAKE.json) · testzip 통과 · 경로 · 링크 · 암호 · 코드 0 · 비밀 hits 0 · `PROMPT_RECEIVED.txt` = 본문
+  (6,735 B · `9c9023b2…`) 과 바이트 같음 · 보존 `reviews/review_reil_cobyqa_opts_20261215/codex/` (보존 규칙 커밋 `987aa599` 먼저) · 검토 기기의 로컬 경로는 바이트 그대로.
+- **내용:** 검토 기기의 로컬 저장소 사본 14 곳에서 대상 커밋 `cebca656…` 이 없어 (git `cat-file --batch-check` · 네트워크 0) 본문의 중지 조건대로 멈춤 · Q1–Q8 `NOT_EVALUATED` · 지적 0 ·
+  "찬성 · 반대 · 일치로 집계하지 말 것" · 재개에 필요한 것 = 대상 커밋이 든 로컬 사본의 경로, 또는 실자료 · util 없이 대상 커밋 ↔ 검토 파일의 연결을 확인할 수 있는 오프라인 자료 ·
+  이번 회차 agy 판정문 미열람.
+- **처분:** 집계 0 (규율 8 의 두 판정 비교에서 이 회신은 빠진다). 오프라인 자료를 만들어 Codex 창에 다시 준다 (1저자 전달).
+- **오프라인 자료:** `REIL-COBYQA-OPTS-v1_offline_cebca65.zip` (2,512,265 B · sha256 `2a685ca9b345f11b5f7201feb454895f67af674b8220439de7100a600193a45d`) — 대상 커밋의 검토용 파일 32
+  (요청서 · 원장 · 부속 A · 앞 회차 발송문 · STORE_A · END_RECORD · C5 ROWS · P0_RESULT · 0b1 INDEX · C6 COBYQA_OPTIONS · MANIFEST · 스크립트 9 · `evidence/reil_c4b_runn1_20261208/` 12) ·
+  git 원 객체 (대상 커밋 · 기준 커밋 `e17047d` · 경로의 트리 16) · MANIFEST · TREES · README_OFFLINE. 뺀 것: 실자료 · `util_LFP.py` 와 모든 사본 (저장소의 사본은 모두 `reviews/` 아래) ·
+  `reviews/` 전부 (앞 회차 회신 포함) · 그 밖의 저장소 파일 · 이력.
+  - 빌더 `evidence/reil_cobyqa_opts_offline_20261215/build_offline.py` — 모든 객체를 sha1 로 다시 셈해 단정 · 결정적 ZIP (두 번 만들어 같은 바이트) · README · MANIFEST · TREES · ZIP sha 도
+    그 폴더에 (ZIP 자체는 저장소 파일의 사본이라 커밋하지 않는다).
+  - **리뷰어 절차로 확인 (새 빈 폴더 · git 2.43):** 커밋 해시 일치 · 트리 16 / 16 · 파일 32 / 32 (git blob sha1 · sha256 · 크기) · 새 임시 저장소의 `ls-tree` 로 루트 → 파일 사슬 어긋남 0 ·
+    scripts · tests 트리가 기준 커밋과 같음. 처음 판은 `.gitattributes` 를 품은 트리 2 개 (루트 · `bms-balancing`) 에서 `git hash-object -t tree` 가 git 의 객체 검사
+    (`gitattributesMissing`) 로 멈춰, README 를 `--literally` (해시 같음 · 검사만 건너뜀) 로 고쳐 다시 만들었다 (위 sha 가 고친 판).
+- **Codex 창 접근 보충:** 검토 본문은 그대로 (두 창 같은 본문 — 규율 8) · 보충은 접근 방법뿐 (1,668 B · sha256 `f0186f9218fd5e6b2040ba621938db429083c1506702fe53d632a34a16fc54dc`) —
+  오프라인 자료의 확인 1–5 를 본문의 "대상 커밋이 로컬에 없으면 멈춤" 의 갈음으로 · 확인이 안 되면 다시 멈춤 · 회신 이름 `_r2` · `SUPPLEMENT_RECEIVED.txt` 를 함께. 다른 길 = 1저자가 대상
+  커밋이 든 로컬 사본의 경로를 알려 줌 (검토 기기에서 읽을 수 있을 때).
+- **agy:** 같은 본문을 받았다 (1저자) · 회신 대기.
+- **지금 상태:** 실행 0 · 등록 변경 0 · C4-B 보류 · COMSOL 보류 그대로.
