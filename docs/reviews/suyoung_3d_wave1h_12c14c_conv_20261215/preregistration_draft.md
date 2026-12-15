@@ -1,6 +1,6 @@
 # 수영 3D Wave 1H — `Model 3 (full_mpm)` `12c ↔ 14c` 두 시드 정련 확인 결과 전 등록 초안 v0.1 (`w1f_route_ii_bc_v2` · `lab20261014` · `Mach 0.0025`)
 
-- **작성일**: 2026-12-15 · **작성**: 조수 (작업 트리 가지 · 바탕 `ac275ebe6`) · **지위**: **결과 전 초안 — 결과 0 건 · GPU 투입 0 · 서버 실행 0 · 1저자 비준 전 · 두 창 반박 전 · 발사 GO 전**
+- **작성일**: 2026-12-15 · **작성**: 조수 (작업 트리 가지 · 바탕 `ac275ebe6`) · **지위**: **결과 전 등록 v0.1 — 결과 0 건 · 1저자 비준 · 발사 GO 12-15 (§8) · 두 창 반박은 발사와 나란히 (요청 W1H-PREREG-1215)**
 - **고정 범위 라벨**: `DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `z_alignment_tested: false` · `contact_area_role: "diagnostic_only"` (`contact_area_gated: false`) · 회수 숫자 표지 = **"개발 자료 · `12c ↔ 14c` 수송 · 기계 정련 확인 (동일 잠긴 생산자 `w1f_route_ii_bc_v2`)"**
 - **계기 (1저자 2026-12-15 결정)**: Wave 1G Stage 1 = 기계 · 수송 모두 `SCIENTIFIC_HOLD` (원인 = 시드 `s202`: `10c ↔ 12c` `rel_τ²_geom16 = 12.339 %` · `|ΔΦ| = 0.0108` · `s101` 은 `8.734 %` · `0.00781` 로 두 관문 통과 · `docs/data/suyoung_3d_wave1g_stage1_20261214/README.md` §2).  Wave 1G 등록은 `14c` · `16c` 자동 확장을 금지했다 (같은 등록 §0 · §3-3) → **새 등록으로 `12c ↔ 14c` 를 같은 두 시드 (`s101` · `s202`) 에서 확인한다.  문턱 · 추정량 · 정의는 바꾸지 않는다.**
 - **사후 설계 표지 (정직한 기록)**: 이 등록은 Wave 1G Stage 1 공식 결과 (위) 와 등록 §3-3 CPU 분해 진단 숫자 (`docs/data/suyoung_3d_wave1g_decomp_isect_20261214/README.md` · 두 창 반박 GO · `docs/reviews/rebuttal_compare_w1gdecomp_20261215.md`) 를 **본 뒤** 설계했다.  결과를 보고 정한 것 = 격자 짝 (`12c ↔ 14c`) · 시드 (같은 둘) · 공통 창을 쓰지 않는다는 규칙 (§3-2) · 입력 지문 절차 (§4-2).  결과를 보고 바꾸지 않은 것 = 문턱 · `τ²_geom16` 정의 · 판정표 · 우선순위 (`TECH_ERROR > SCIENTIFIC_HOLD > GO`).
@@ -270,3 +270,16 @@
 
 - 등록 초안 (이 문서) · 도구 `scripts/suyoung_3d_wave1h.py` · 시험 `scripts/test_suyoung_3d_wave1h.py`.
 - 계산 서버 제출 블록 = 리포 밖 (서버 경로가 들어가므로 · 조수 작업 폴더) — 발사 GO 뒤 그 판 도구 지문으로 다시 만든다.
+
+---
+
+## 8. 비준 · 발사 기록 (12-15 · 결과 0 건)
+
+- **1저자 12-15 *"다 권고대로"*** = 이 초안 v0.1 비준 · §6 Q1 · Q2 · Q3 · Q4 · Q6 · Q7 권고대로.  **Q5 는 바뀜** — 본 세션 권고 (발사와 두 창 반박을 나란히) 를 따른다: 발사 GO 와 반박 요청 (Codex · agy 같은 요청서 `docs/reviews/rebuttal_w1h_prereg_request_20261215.md` · 요청 ID W1H-PREREG-1215) 을 같이 낸다.  근거 = 11-16 실행 우선 (개발 자료 표지 · 이 웨이브의 모든 숫자 = `DEVELOPMENT_DATA_ONLY`) · 비싼 GPU 단계는 잠긴 생산자만 돌리고 새 도구는 그 앞뒤 점검 · 후처리 · 평가에만 쓰인다.
+- **발사 판**: 도구 `scripts/suyoung_3d_wave1h.py` sha256 `c19de0441508b16da6b5bc1195f15b48fd89c43590754fa814056d24b95c2b9d` (커밋 `621c4ae14` 에서 들어온 판 · 이 기록 커밋까지 무변경) · 제출 블록 manifest 7 줄 = 머리의 잠긴 생산자 3 · 동결 Wave 1G 도구 · 이 도구 · §1-1 의 봉인 `t16` 둘 (블록 · 묶음 = 리포 밖 · 묶음 sha256 = 진행 기록).
+- **반박이 발사 뒤에 결함을 짚을 때 (결과 전 고정)**:
+  1. 등록 문장을 고치는 것은 서버의 결과 파일 (post/eval_w1h.json) 을 열기 전에만 · '발사 뒤 · 결과 전 개정' 표지로 이 절에 적는다.  문턱 · `τ²_geom16` 정의 · 판정표 · 우선순위는 바꾸지 않는다 (§3 그대로).
+  2. GPU 팔 (잠긴 생산자 · 인자 = `PRINT_ARM_ARGS`) 은 그대로 둔다.  짚은 결함이 생산자 인자 · GPU 잡 사전 점검 · 수신 검증에 걸릴 때만 그 팔을 `TECH_ERROR` 로 보고 1저자에게 올린다 (다시 내기 = §2-4 · 1저자 GO).
+  3. CPU 후처리 · 평가 (`RUN_TAU2_16` · `VERIFY_REUSE` · `EVAL_W1H`) 의 결함이면 도구를 고치고 (시험 먼저) manifest 를 그 판으로 다시 만든다 → 아직 시작 안 한 CPU 잡은 취소하고 새 판으로 다시 낸다 · 이미 끝난 CPU 단계도 새 판으로 다시 돈다 (입력 = 같은 GPU 수신 · 상태 파일).  평가는 마지막 판 도구 하나로만 한다 (그때 블록 = 새로).
+  4. 결과를 본 뒤에는 이 절차로 규칙을 바꾸지 않는다 (§3-3 의 `TECH_ERROR` 줄 그대로).
+- **서버로 가는 길**: 블록 셋 · README · 코드 5 · 입력 `t16` 2 를 한 묶음으로 1저자에게 드린다 → 계산 서버 실행 폴더에 풂 → 블록 1 (`W1H_FILES_OK`) → 블록 2 (`W1H_CHECK_OK`) → `w1h_submit.sh --first-author-go` (점검을 다시 돈 뒤 잡 7 개).
