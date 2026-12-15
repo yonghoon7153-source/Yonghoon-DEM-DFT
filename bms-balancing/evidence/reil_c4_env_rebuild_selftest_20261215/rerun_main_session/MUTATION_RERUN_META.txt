@@ -1,0 +1,7 @@
+주 세션 변이 증명 재실행 (2026-12-15 · 하위 에이전트의 실행과 별도 · 같은 시험 파일)
+- 명령 (스크래치패드의 시험 폴더에서 · 그 폴더의 .py 8 개는 이 근거 폴더의 같은 이름 파일과 sha256 이 같다 — 주 세션이 대조):
+  /usr/bin/python3.11 -I -B mutation_proof_runner.py --repo /home/user/Yonghoon-DEM-DFT --jobs 2 > mutation.out 2> mutation.err; echo "mutation rc=$?" >> mutation.out
+- mutation_proof_runner.stdout.log = mutation.out 그대로 (sha256 앞 16 자 93f03f6acae92dd5 · 19,103 B). 마지막 줄 "mutation rc=0" 은 시험 파일이 아니라 감싼 셸의 echo 가 덧붙였다.
+- mutation_proof_runner.stderr.log = mutation.err 그대로 (0 B).
+- 결과: rc 0 · 66 / 66 기대대로 (대조군 1 = 합성 시험 74 / 74 · 변이 65 / 65 잡힘 · 살아남음 0) · stderr 0 B.
+- 끝난 뒤: 저장소 git status 빈 출력 · 옛 경로 SP0 없음. 재실행 도중 주 세션의 커밋 (보존용 c1ff11de) 이 있어 .git/index 해시 전후 비교는 이 재실행의 근거로 쓰지 않는다.

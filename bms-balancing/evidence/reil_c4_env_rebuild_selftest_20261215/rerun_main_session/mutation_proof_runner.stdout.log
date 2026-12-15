@@ -1,0 +1,137 @@
+selftest_runner sha256 6ccb00315b553b1a999da75508979cb32105b98f22e702dc75967160c42c6321 · sandbox_lib sha256 22de9866101f78c1c755edafbf649b9c89034552d4e6d8861d8351f2a4d2d788 · repro_v3_findings sha256 232c3c672301855de5a883021347460e4e4276755d5ec257df8cdcdb8eba9688
+runner bms-balancing/scripts/reil_c4_env_rebuild_run.py sha256 8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5 · harness bms-balancing/scripts/reil_c4_env_rebuild_harness.py sha256 19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8 · jobs 2
+PASS RM0 변이 없음 (대조군) — selftest_runner rc 0 · 74 / 74 PASS · FAIL 사례 [] · 기대 [] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M01 -B 를 뺌 (하네스 argv · 실행기 확인) — v3 RM1 — selftest_runner rc 1 · 30 / 71 PASS · FAIL 사례 ['T1a', 'T1b', 'T1c', 'T1d', 'T1e', 'T1a', 'T1b', 'T1c', 'T1d', 'T1e', 'T1f', 'T1g', 'T1h', 'T14', 'T7', 'T8', 'T9', 'T9b', 'T10', 'T12', 'T25b', 'T11b', 'T17', 'T20', 'T21', 'T23', 'T26', 'T28', 'T30', 'T44', 'T50', 'T52', 'T53', 'T54', 'T60', 'T61', 'T62', 'T63', 'T64', 'T65', 'T66', 'T67', 'T68', 'T69', 'R-N1', 'R-N2a', 'R-N2c', 'R-N2d', 'R-W1'] · 기대 ['T1a'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M03 그룹이 아니라 본 자식만 끊음 — RM3 — selftest_runner rc 1 · 71 / 74 PASS · FAIL 사례 ['T7', 'T8', 'T28'] · 기대 ['T7'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M02 자식 env 에서 CA 변수를 빼지 않음 — RM2 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T1f'] · 기대 ['T1f'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M04 S10 의 뒤 오류가 첫 원인 자리를 차지함 — RM4 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T9'] · 기대 ['T9'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M05 S10 의 5 s 미만 보호 끔 — RM5 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T12'] · 기대 ['T12'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M06 precheck 선행 확인 중 존재 검사만 뺌 — RM6 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T2'] · 기대 ['T2'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M07 승인 블록의 실행기 · 하네스 · 도구 sha 대조 끔 — RM7 — selftest_runner rc 1 · 71 / 74 PASS · FAIL 사례 ['T4', 'T34', 'T51'] · 기대 ['T4', 'T34'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M08 남은 자식 검사 끔 — RM8 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T8'] · 기대 ['T8'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M09 승인 블록의 요청서 경로 대조 끔 — RM9 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T15'] · 기대 ['T15'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M11 child subreaper 를 두지 않음 — RM11 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T11c', 'T28'] · 기대 ['T11c'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M10 하네스 정리가 실행기 하나만 침 — RM10 — selftest_runner rc 1 · 69 / 74 PASS · FAIL 사례 ['T11', 'T11b', 'T11c', 'T28', 'R-N3a'] · 기대 ['T11', 'T11b', 'T11c'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M12 실행기가 끝난 뒤 남은 자손을 실행기 rc 로 덮음 — RM12 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T11c', 'T28'] · 기대 ['T11c'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M13 도입 커밋 블록 ↔ HEAD 블록 본문 대조 끔 — RM13 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T16'] · 기대 ['T16'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M14 요청 커밋의 요청서 sha 대조 끔 — RM14 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T19'] · 기대 ['T19'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M15 request 가 객체인지 확인을 v2 로 되돌림 — RM15 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T18'] · 기대 ['T18'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M15b 블록 JSON 이 객체인지 확인 끔 — RM15b — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T18b'] · 기대 ['T18b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M16 S10 의 보호 경로 작업트리 재대조 끔 — RM16 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T20', 'R-N2a'] · 기대 ['T20'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M17 커밋 제목 판정에서 run.stopped 를 뺌 — RM17 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T21'] · 기대 ['T21'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M18 11_after_commit 의 stopped · followups 갱신 끔 — RM18 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T9b', 'T21'] · 기대 ['T21'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M19 git commit 실패를 첫 원인으로 올리지 않음 — RM19 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T9b'] · 기대 ['T9b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M20 자식 env 에서 PYTHON* 을 빼지 않음 — RM20 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T1f'] · 기대 ['T1f'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M21 비밀값 검사에서 PIP_CERT · 프록시 값을 뺌 — RM21 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T23'] · 기대 ['T23'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M22 precheck 의 스테이지 검사 끔 — RM22 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T25'] · 기대 ['T25'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M23 S10 의 git add 전 스테이지 검사 끔 — RM23 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T25b'] · 기대 ['T25b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M24 깨진 precheck 기록을 통제된 거부로 바꾸지 않음 — RM24 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T24'] · 기대 ['T24'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M25 새 커밋의 변경 집합 대조 끔 — RM25 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T26'] · 기대 ['T26'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS M27 자식 정리의 KILL 뒤 대기를 timeout 없이 되돌림 — RM27 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T28'] · 기대 ['T28'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N01 승인 울타리를 11 월 것으로 되돌림 (§3-5 의 2) — selftest_runner rc 1 · 17 / 71 PASS · FAIL 사례 ['T1a', 'T1b', 'T1c', 'T1d', 'T1e', 'T1a', 'T1b', 'T1c', 'T1d', 'T1e', 'T1f', 'T1g', 'T1h', 'T14', 'T5', 'T4', 'T15', 'T7', 'T8', 'T9', 'T9b', 'T10', 'T12', 'T25b', 'T11b', 'T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T23', 'T18b', 'T26', 'T27', 'T28', 'T30', 'T31', 'T32', 'T33', 'T34', 'T44', 'T50', 'T51', 'T52', 'T53', 'T54', 'T60', 'T61', 'T62', 'T63', 'T64', 'T65', 'T66', 'T67', 'T68', 'T69', 'R-N1', 'R-N2a', 'R-N2c', 'R-N2d', 'R-W1'] · 기대 ['T30', 'T1a'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N02 kind 대조 끔 (§3-5 의 2) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T32'] · 기대 ['T32'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N03 승인 블록의 고정 도구 칸을 필수에서 뺌 (§3-5 의 2) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T27', 'T33'] · 기대 ['T33'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N04 승인 블록 ↔ 고정 도구 넷 sha 대조를 뺌 (실행기 · 하네스만 · §3-5 의 2) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T34', 'T51'] · 기대 ['T34'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N05 하네스: SP₀ 부모 확인을 끄고 부모까지 만듦 (§4-3 16) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T40'] · 기대 ['T40'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N06 하네스: SP₀ 있음 확인을 끄고 있던 것을 씀 (§4-3 16) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T41', 'T42'] · 기대 ['T41', 'T42'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N07 하네스: run 의 출력 폴더 확인을 v3 로 되돌림 (없으면 만듦) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T2a'] · 기대 ['T2a'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N08 실행기: SP₀ 안이 하네스 출력 하나뿐인지 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T44'] · 기대 ['T44'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N09 실행기: SP₀ 부모 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T45'] · 기대 ['T45'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N10 옵션 장치: S7 · S8 시작 전 Pf sha 대조 끔 (§4-4) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T50'] · 기대 ['T50'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N11 옵션 장치: initial_tr_radius planned 대조 끔 (§4-4) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T52'] · 기대 ['T52'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N12 옵션 장치: 구현 파일 목록 대조 끔 (§4-4) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T53'] · 기대 ['T53'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N13 옵션 장치: 비교용 COBYQA_OPTIONS.json 바이트 sha 대조 끔 (§4-4) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T54'] · 기대 ['T54'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N14 S9c: 비교용 ↔ 옛 봉인 11 파일 대조 끔 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T65', 'T66'] · 기대 ['T65', 'T66'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N15 S9a: RECORD 34 ↔ 11 월 원문 바이트 대조 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T62'] · 기대 ['T62'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N16 D5: RECORD 밖 파일 0 · 0 확인 끔 (11 월처럼 표지만) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T63', 'T64'] · 기대 ['T63', 'T64'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N17 S8 실패 때 07_probe_diff 를 쓰지 않음 (§4-3 17) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T60', 'T61'] · 기대 ['T60', 'T61'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N18 S9d: 게이트 보고 (ok · 대상 8) 대조 끔 (rc 만) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T68', 'T69'] · 기대 ['T68', 'T69'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N19 S10 add 대상을 v3 처럼 봉인 폴더 + 기록으로 (§3-5 의 4) — selftest_runner rc 1 · 63 / 74 PASS · FAIL 사례 ['T1b', 'T1d', 'T1e', 'T7', 'T9b', 'T20', 'T21', 'T26', 'T50', 'T60', 'T64'] · 기대 ['T1b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N20 V3-N2: protected_changed 를 v3 처럼 커밋 뒤에 대입 — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['R-N2a', 'R-N2d'] · 기대 ['R-N2a'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N21 V3-N2: precheck · S0 의 git diff --cached rc 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N2b'] · 기대 ['R-N2b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N22 V3-N2 (같은 꼴): precheck · S0 의 보호 경로 git status rc 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N2b'] · 기대 ['R-N2b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N23 V3-N2: S10 의 git add 전 git diff --cached rc 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N2d'] · 기대 ['R-N2d'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N24 V3-N2 (같은 꼴): S10 의 보호 경로 git status rc 확인 끔 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N2d'] · 기대 ['R-N2d'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N25 V3-N3: 정리의 '이미 보냄' 키를 pid 로 되돌림 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N3a'] · 기대 ['R-N3a'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N26 V3-N3: prctl argtypes 를 밝히지 않음 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N3b'] · 기대 ['R-N3b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N27 V3-N1: 10_porcelain_end 를 v3 처럼 일반 쓰기 (덮어씀) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['R-N1'] · 기대 ['R-N1'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N28 W1: git 의 --no-optional-locks 를 뺌 (v3 처럼) — selftest_runner rc 1 · 72 / 74 PASS · FAIL 사례 ['T45', 'R-W1'] · 기대 ['R-W1', 'T45'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N29 고정값: 요청서 경로를 v1 로 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N30 고정값: 기록 폴더 E2 를 11 월 NE 로 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N31 고정값: 옛 봉인 NS 의 보호 tree 값 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N32 고정값: 옵션 장치의 planned 를 0.1 로 (옵션 v2 값) — selftest_runner rc 1 · 55 / 74 PASS · FAIL 사례 ['T1b', 'T1d', 'T1e', 'T1h', 'T9b', 'T25b', 'T21', 'T26', 'T27', 'T52', 'T53', 'T54', 'T65', 'T66', 'T67', 'T68', 'T69', 'R-N1', 'R-N2d'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N33 고정값: S7 emit 대상을 v3 처럼 봉인 폴더로 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N35 S0 의 diff 바탕을 10 월 실행기로 되돌림 — selftest_runner rc 1 · 37 / 71 PASS · FAIL 사례 ['T1b', 'T1d', 'T1e', 'T1a', 'T1b', 'T1c', 'T1d', 'T1e', 'T1f', 'T1g', 'T1h', 'T14', 'T7', 'T8', 'T9', 'T9b', 'T10', 'T25b', 'T11b', 'T20', 'T21', 'T23', 'T26', 'T27', 'T28', 'T50', 'T52', 'T53', 'T54', 'T60', 'T61', 'T62', 'T63', 'T64', 'T65', 'T66', 'T67', 'T68', 'T69', 'R-N1', 'R-N2a', 'R-N2d'] · 기대 ['T27', 'T1g'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N34 하네스 고정값: 출력 폴더를 11 월 이름 (c4env18_outer) 으로 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27b'] · 기대 ['T27b'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N36 비밀값 검사 대상에서 E2 를 뺌 — selftest_runner rc 1 · 71 / 74 PASS · FAIL 사례 ['T9', 'T23', 'R-N2a'] · 기대 ['T9', 'T23'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N37 고정값: 보호 파일에서 환경 게이트 G 를 뺌 (§3-5 의 3) — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+PASS N38 고정값: guarded 에서 이 세대 근거 폴더를 뺌 — selftest_runner rc 1 · 73 / 74 PASS · FAIL 사례 ['T27'] · 기대 ['T27'] · 정리한 표지 (앞 [] · 뒤 [])
+── 정리 (변이 번호 순) ──
+✔ PASS RM0 변이 없음 (대조군)
+✔ PASS M01 -B 를 뺌 (하네스 argv · 실행기 확인)
+✔ PASS M02 자식 env 에서 CA 변수를 빼지 않음
+✔ PASS M03 그룹이 아니라 본 자식만 끊음
+✔ PASS M04 S10 의 뒤 오류가 첫 원인 자리를 차지함
+✔ PASS M05 S10 의 5 s 미만 보호 끔
+✔ PASS M06 precheck 선행 확인 중 존재 검사만 뺌
+✔ PASS M07 승인 블록의 실행기 · 하네스 · 도구 sha 대조 끔
+✔ PASS M08 남은 자식 검사 끔
+✔ PASS M09 승인 블록의 요청서 경로 대조 끔
+✔ PASS M10 하네스 정리가 실행기 하나만 침
+✔ PASS M11 child subreaper 를 두지 않음
+✔ PASS M12 실행기가 끝난 뒤 남은 자손을 실행기 rc 로 덮음
+✔ PASS M13 도입 커밋 블록 ↔ HEAD 블록 본문 대조 끔
+✔ PASS M14 요청 커밋의 요청서 sha 대조 끔
+✔ PASS M15 request 가 객체인지 확인을 v2 로 되돌림
+✔ PASS M15b 블록 JSON 이 객체인지 확인 끔
+✔ PASS M16 S10 의 보호 경로 작업트리 재대조 끔
+✔ PASS M17 커밋 제목 판정에서 run.stopped 를 뺌
+✔ PASS M18 11_after_commit 의 stopped · followups 갱신 끔
+✔ PASS M19 git commit 실패를 첫 원인으로 올리지 않음
+✔ PASS M20 자식 env 에서 PYTHON* 을 빼지 않음
+✔ PASS M21 비밀값 검사에서 PIP_CERT · 프록시 값을 뺌
+✔ PASS M22 precheck 의 스테이지 검사 끔
+✔ PASS M23 S10 의 git add 전 스테이지 검사 끔
+✔ PASS M24 깨진 precheck 기록을 통제된 거부로 바꾸지 않음
+✔ PASS M25 새 커밋의 변경 집합 대조 끔
+✔ PASS M27 자식 정리의 KILL 뒤 대기를 timeout 없이 되돌림
+✔ PASS N01 승인 울타리를 11 월 것으로 되돌림 (§3-5 의 2)
+✔ PASS N02 kind 대조 끔 (§3-5 의 2)
+✔ PASS N03 승인 블록의 고정 도구 칸을 필수에서 뺌 (§3-5 의 2)
+✔ PASS N04 승인 블록 ↔ 고정 도구 넷 sha 대조를 뺌 (실행기 · 하네스만 · §3-5 의 2)
+✔ PASS N05 하네스: SP₀ 부모 확인을 끄고 부모까지 만듦 (§4-3 16)
+✔ PASS N06 하네스: SP₀ 있음 확인을 끄고 있던 것을 씀 (§4-3 16)
+✔ PASS N07 하네스: run 의 출력 폴더 확인을 v3 로 되돌림 (없으면 만듦)
+✔ PASS N08 실행기: SP₀ 안이 하네스 출력 하나뿐인지 확인 끔
+✔ PASS N09 실행기: SP₀ 부모 확인 끔
+✔ PASS N10 옵션 장치: S7 · S8 시작 전 Pf sha 대조 끔 (§4-4)
+✔ PASS N11 옵션 장치: initial_tr_radius planned 대조 끔 (§4-4)
+✔ PASS N12 옵션 장치: 구현 파일 목록 대조 끔 (§4-4)
+✔ PASS N13 옵션 장치: 비교용 COBYQA_OPTIONS.json 바이트 sha 대조 끔 (§4-4)
+✔ PASS N14 S9c: 비교용 ↔ 옛 봉인 11 파일 대조 끔
+✔ PASS N15 S9a: RECORD 34 ↔ 11 월 원문 바이트 대조 끔
+✔ PASS N16 D5: RECORD 밖 파일 0 · 0 확인 끔 (11 월처럼 표지만)
+✔ PASS N17 S8 실패 때 07_probe_diff 를 쓰지 않음 (§4-3 17)
+✔ PASS N18 S9d: 게이트 보고 (ok · 대상 8) 대조 끔 (rc 만)
+✔ PASS N19 S10 add 대상을 v3 처럼 봉인 폴더 + 기록으로 (§3-5 의 4)
+✔ PASS N20 V3-N2: protected_changed 를 v3 처럼 커밋 뒤에 대입
+✔ PASS N21 V3-N2: precheck · S0 의 git diff --cached rc 확인 끔
+✔ PASS N22 V3-N2 (같은 꼴): precheck · S0 의 보호 경로 git status rc 확인 끔
+✔ PASS N23 V3-N2: S10 의 git add 전 git diff --cached rc 확인 끔
+✔ PASS N24 V3-N2 (같은 꼴): S10 의 보호 경로 git status rc 확인 끔
+✔ PASS N25 V3-N3: 정리의 '이미 보냄' 키를 pid 로 되돌림
+✔ PASS N26 V3-N3: prctl argtypes 를 밝히지 않음
+✔ PASS N27 V3-N1: 10_porcelain_end 를 v3 처럼 일반 쓰기 (덮어씀)
+✔ PASS N28 W1: git 의 --no-optional-locks 를 뺌 (v3 처럼)
+✔ PASS N29 고정값: 요청서 경로를 v1 로
+✔ PASS N30 고정값: 기록 폴더 E2 를 11 월 NE 로
+✔ PASS N31 고정값: 옛 봉인 NS 의 보호 tree 값
+✔ PASS N32 고정값: 옵션 장치의 planned 를 0.1 로 (옵션 v2 값)
+✔ PASS N33 고정값: S7 emit 대상을 v3 처럼 봉인 폴더로
+✔ PASS N34 하네스 고정값: 출력 폴더를 11 월 이름 (c4env18_outer) 으로
+✔ PASS N35 S0 의 diff 바탕을 10 월 실행기로 되돌림
+✔ PASS N36 비밀값 검사 대상에서 E2 를 뺌
+✔ PASS N37 고정값: 보호 파일에서 환경 게이트 G 를 뺌 (§3-5 의 3)
+✔ PASS N38 고정값: guarded 에서 이 세대 근거 폴더를 뺌
+재구축 실행기 · 하네스 변이 증명: 66 / 66 기대대로 (대조군 1 + 변이 65 · 변이 잡힘 65 / 65)
+mutation rc=0

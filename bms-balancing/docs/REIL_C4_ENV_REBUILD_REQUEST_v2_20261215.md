@@ -35,7 +35,7 @@
 | 근거 폴더 | `evidence/reil_c4_env_rebuild_selftest_20261215/` — 하위 에이전트의 시험 파일 · 로그 · meta + `rerun_main_session/` (주 세션 재실행) |
 | 재현 시험 (RED → GREEN) | v3 0 / 8 (이유마다 이름 · 예외 0) → 새 코드 8 / 8 — R-N1 · R-N2a–d · R-N3a · R-N3b · R-W1 (주 세션 재실행도 같음: v3 rc 1 · 0 / 8 · 새 rc 0 · 8 / 8) |
 | 합성 시험 | 74 / 74 (주 세션 재실행 rc 0 · stderr 0 B · 93 s · 실행 전후 실제 저장소 `.git/index` · HEAD · 상태 불변 · `SP₀` 없음) |
-| 변이 증명 | 하위 에이전트 66 / 66 (통제 74 / 74 · 변이 65 / 65 잡힘 · 살아남음 0) · 주 세션 재실행: `<변이 증명 재실행 결과>` |
+| 변이 증명 | 하위 에이전트 66 / 66 (통제 74 / 74 · 변이 65 / 65 잡힘 · 살아남음 0) · 주 세션 재실행: rc 0 · 66 / 66 기대대로 (대조군 74 / 74 · 변이 65 / 65 잡힘 · stderr 0 B · 2 작업자 — `rerun_main_session/mutation_proof_runner.*`) |
 | 변이가 덮지 않는 것 (근거 README) | v3 원래 목록 밖 · `add` 뒤 `diff --cached` rc 검사 · S8 probe diff 의 "check OK 뒤 시간 초과" 갈래 · NE / NS 없음 방어 갈래 · `restype` |
 | 시험하지 못한 것 | S9a–S9d 에서 실제 도구 (`K` · `Pf` · `G`) 의 동작 (합성만 · 실행 뒤에야 관측) · 실제 PyPI · 네트워크 · 실제 `SP₀` 생성 · 실제 venv |
 
