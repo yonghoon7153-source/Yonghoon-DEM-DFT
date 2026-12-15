@@ -1,5 +1,6 @@
 # 코팅 Stage 3B-0 r2 README 문구 · 고침 계획 (COAT3B0R2-HOLD-1214 두 창 반박 처분 · 12-15)
 
+> ✅ **1저자 12-15 권고대로 비준** (*"권고대로 해줘"* · Q1–Q4 모두 권고대로) — 아래 '계획만 · 1저자 비준 전' 은 쓸 때의 상태다.
 > **계획만 · 1저자 비준 전.**  README 는 아직 고치지 않았다.  숫자 · 판정 · 문턱 · 정의 · 동결 자산은 그대로다.  공식 `3B0_R2_HOLD` 그대로 · `3B-1 r2` 자동 차단 그대로.
 > 대상 = `docs/data/coating_stage3b0_r2_20261214/README.md` (아래 L = 이 파일).  두 창의 리뷰 핀 = 커밋 `c97008b49` · README 는 그 핀과 이 트리에서 바이트가 같다 [우리 확인].
 > 근거 = 대조표 `docs/reviews/rebuttal_compare_coat3b0r2_20261214.md` · Codex 판정문 `docs/reviews/codex_review_coat3b0r2_hold_20261214.md` (판독 GO · P1 0 · P2 3 · P3 2) · agy 판정문 `docs/reviews/agy_review_coating3b0r2_hold_20261214.md` (판독 GO · P1 0 · P2 4 · P3 3 · Antigravity 표지 · Codex verified 아님) · 원장 `docs/reviews/findings.json` 의 `C3R2C-*` 5 건 · `C3R2A-*` 7 건 (모두 open).
