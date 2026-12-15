@@ -1,0 +1,736 @@
+{
+  "method": "Reviewer arithmetic on committed JSON only. No supplied program execution or import. C6 boxes from reil_c6_profile.py:35-36. Sort within unit by seed/run_id per reil_c4_h.py:699-705. Compare binary64 x0 values, reconstruct .npy 1.0 <f8 C-order (64,4), data offset 128. No array file written or provided. For u=(x-midpoint)/halfwidth use |u| >= 1-r/2 -> sign, else |u| >= 1-r -> sign*(1-r), else u. Exact comparisons after normalization. Original units reprojected on bounds. No numerical solver.",
+  "reviewer_note": "An initial internal assertion treated row as the seed slot. row identifies the cell. The corrected check uses run_id=64*seed+slot, verifies the row against its unit and checks all four seals. No input changes.",
+  "seal": {
+    "manifest_sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e",
+    "options_sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14",
+    "options_hash_matches": true,
+    "arrays": {
+      "sobol_A0_their_box_seed0.npy": {
+        "bytes": 2176,
+        "reconstructed_sha256": "916ac3733713bc49618ccfdee0aa1090372d05b4cc01fabcfe89b7f40a6cd4f9",
+        "manifest_matches": true
+      },
+      "sobol_A0_their_box_seed1.npy": {
+        "bytes": 2176,
+        "reconstructed_sha256": "0e8daccaf05476af5324fb3f4d227b3a1781fc980f19576af8f6132f0ebef445",
+        "manifest_matches": true
+      },
+      "sobol_A1_A2_wide_box_seed0.npy": {
+        "bytes": 2176,
+        "reconstructed_sha256": "2e7ba141ddf09bac178bed803bfd82049116ede2691a5758b1055c1e730708d4",
+        "manifest_matches": true
+      },
+      "sobol_A1_A2_wide_box_seed1.npy": {
+        "bytes": 2176,
+        "reconstructed_sha256": "72a3372631a51496e452a26cae3a96ad65582d8c4385bae99a749900fb88b872",
+        "manifest_matches": true
+      }
+    }
+  },
+  "store_A": {
+    "sha256": "9d05499ea3c5bf807ded09703c8bf058dae3c28e89d06db14fd987783e231b4d",
+    "matches_END_RECORD": true,
+    "provisional_handoff_count": 55,
+    "A1_and_A2_same_x0": true,
+    "all_units_x0_equal_within_region": true,
+    "C5_x0_matches_A0": true,
+    "repeat_group_compared_fields": [
+      "x",
+      "fun",
+      "n_eval",
+      "termination",
+      "status",
+      "witness",
+      "value (where present)"
+    ],
+    "rows": 7040,
+    "n_eval_sum": 998046,
+    "terminations": {
+      "converged": 5141,
+      "solver_error": 1899
+    },
+    "options_v1_all_equal": true,
+    "options": {
+      "disp": "False",
+      "f_target": "-inf",
+      "feasibility_tol": "1e-12",
+      "final_tr_radius": "1e-06",
+      "initial_tr_radius": "1.0",
+      "maxfev": "2000",
+      "maxiter": "4000",
+      "scale": "True"
+    },
+    "x_first_present": 0,
+    "x_base_present": 0,
+    "x0_coverage_units": {
+      "A0": 33,
+      "A1": 11,
+      "A2": 11
+    },
+    "A1_A2_JV": {
+      "runs": 2816,
+      "solver_error_n_eval_hist": {
+        "1": 352,
+        "4": 352,
+        "5": 264,
+        "6": 418,
+        "7": 308,
+        "8": 132,
+        "9": 66,
+        "11": 4,
+        "12": 1,
+        "15": 2
+      },
+      "le_9": 1892,
+      "at_1": 352,
+      "unshifted_x0_first_only_static_proxy": 88
+    },
+    "group_sums_v1": {
+      "distinct": 3245,
+      "duplicate_groups": 1925,
+      "additional_rows": 3795,
+      "duplicate_groups_with_equal_fields": 1925
+    },
+    "C5": {
+      "distinct": 59,
+      "duplicate_groups": 35,
+      "additional_rows": 69,
+      "duplicate_groups_with_equal_fields": 35
+    }
+  },
+  "geometry_per_box_128": {
+    "A0": [
+      {
+        "radius": 1.0,
+        "distinct_normalized": 59,
+        "distinct_original_units": 59,
+        "unchanged_normalized": 0,
+        "distinct_by_seed": [
+          33,
+          49
+        ],
+        "seed_intersection": 23,
+        "multiplicity_histogram": {
+          "1": 24,
+          "2": 14,
+          "3": 16,
+          "4": 4,
+          "12": 1
+        },
+        "max_abs_step_normalized": 0.49966109730303276
+      },
+      {
+        "radius": 0.2,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 52,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.0985066227614878
+      },
+      {
+        "radius": 0.1,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 88,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.04988968968391427
+      },
+      {
+        "radius": 0.05,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 104,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.023697588592767493
+      }
+    ],
+    "A1": [
+      {
+        "radius": 1.0,
+        "distinct_normalized": 59,
+        "distinct_original_units": 59,
+        "unchanged_normalized": 0,
+        "distinct_by_seed": [
+          33,
+          49
+        ],
+        "seed_intersection": 23,
+        "multiplicity_histogram": {
+          "1": 24,
+          "2": 14,
+          "3": 16,
+          "4": 4,
+          "12": 1
+        },
+        "max_abs_step_normalized": 0.49966109730303265
+      },
+      {
+        "radius": 0.2,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 52,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.0985066227614878
+      },
+      {
+        "radius": 0.1,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 88,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.04988968968391427
+      },
+      {
+        "radius": 0.05,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 104,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.023697588592767604
+      }
+    ],
+    "A2": [
+      {
+        "radius": 1.0,
+        "distinct_normalized": 59,
+        "distinct_original_units": 59,
+        "unchanged_normalized": 0,
+        "distinct_by_seed": [
+          33,
+          49
+        ],
+        "seed_intersection": 23,
+        "multiplicity_histogram": {
+          "1": 24,
+          "2": 14,
+          "3": 16,
+          "4": 4,
+          "12": 1
+        },
+        "max_abs_step_normalized": 0.49966109730303265
+      },
+      {
+        "radius": 0.2,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 52,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.0985066227614878
+      },
+      {
+        "radius": 0.1,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 88,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.04988968968391427
+      },
+      {
+        "radius": 0.05,
+        "distinct_normalized": 128,
+        "distinct_original_units": 128,
+        "unchanged_normalized": 104,
+        "distinct_by_seed": [
+          64,
+          64
+        ],
+        "seed_intersection": 0,
+        "multiplicity_histogram": {
+          "1": 128
+        },
+        "max_abs_step_normalized": 0.023697588592767604
+      }
+    ]
+  },
+  "existing_diagnostic_only": {
+    "rule": "J_V A1/A2. P0 PE m*q <= d then NE m*q <= d, same order as recorded labels 184 and 185. Compare v1 predicted slot and recorded error frame or n_eval >=10. Static proxy only. No util access. Not a selection metric.",
+    "v1_record_matches": 2816,
+    "compared": 2816,
+    "predicted_first_and_within_nine_per_128": {
+      "A0": [
+        {
+          "radius": 1.0,
+          "first_only": 0,
+          "within_first_9": 0
+        },
+        {
+          "radius": 0.2,
+          "first_only": 0,
+          "within_first_9": 0
+        },
+        {
+          "radius": 0.1,
+          "first_only": 0,
+          "within_first_9": 0
+        }
+      ],
+      "A1": [
+        {
+          "radius": 1.0,
+          "first_only": 16,
+          "within_first_9": 86
+        },
+        {
+          "radius": 0.2,
+          "first_only": 3,
+          "within_first_9": 10
+        },
+        {
+          "radius": 0.1,
+          "first_only": 4,
+          "within_first_9": 7
+        }
+      ],
+      "A2": [
+        {
+          "radius": 1.0,
+          "first_only": 16,
+          "within_first_9": 86
+        },
+        {
+          "radius": 0.2,
+          "first_only": 3,
+          "within_first_9": 10
+        },
+        {
+          "radius": 0.1,
+          "first_only": 4,
+          "within_first_9": 7
+        }
+      ]
+    }
+  },
+  "phase_B_existing_range_audit": {
+    "n_tau0_compatible": 23,
+    "by_region": {
+      "A2": 11,
+      "A0": 5,
+      "A1": 7
+    },
+    "minimum": {
+      "region": "A0",
+      "row": 10,
+      "width": 0.09062821020483117,
+      "width_exact": "2550957335673329/28147497671065600",
+      "as_float_width": 0.09062821020483117,
+      "grid_distinct": 201
+    },
+    "min_distinct_grid": 201,
+    "index_boxes": {
+      "profile": {
+        "entries": 10332,
+        "min_float_axis_width": 0.495,
+        "nonpositive": 0
+      },
+      "simultaneous": {
+        "entries": 134,
+        "min_float_axis_width": 0.039999999999999925,
+        "nonpositive": 0
+      }
+    }
+  },
+  "phase_B_rule_examples": {
+    "normalized_r": 0.1,
+    "3D": [
+      {
+        "input": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.99,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.96,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.95,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.93,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.9,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.37,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.37,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.23,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.23,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.9,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.93,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.9,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.95,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.99,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "4D": [
+      {
+        "input": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.99,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.96,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.95,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.93,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          -0.37,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          -0.37,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.23,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.23,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.93,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          0.9,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.95,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          0.99,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "input": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "output": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "rational_grid_201_distinct_images_idealized": 183,
+    "scope": "Illustrations, not a call schedule, solver test, or result. No v2 adaptive witnesses exist."
+  }
+}

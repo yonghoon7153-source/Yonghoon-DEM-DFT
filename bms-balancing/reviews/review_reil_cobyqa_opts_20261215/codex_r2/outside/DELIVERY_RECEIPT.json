@@ -1,0 +1,53 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-v1",
+  "reviewer": "CODEX",
+  "target_commit": "cebca656cdbd1d32a9fef6ae3638f6211028de4c",
+  "verdict": "ACCEPT_IF",
+  "archive": {
+    "path": "C:/Users/Administrator/Documents/Codex/review_outputs/REIL-COBYQA-OPTS-v1_offline_20261215/CODEX_REIL-COBYQA-OPTS-v1_review_r2.zip",
+    "bytes": 27817,
+    "sha256": "1406b7e849c8373da924825e8772080efc769b971fe9047f34ac5fb615125a4c"
+  },
+  "entries": 7,
+  "members": {
+    "REVIEW.md": {
+      "bytes": 24559,
+      "sha256": "1cc8ada70985944de4c0a980788100242357171ac9c301d09e3b168894da88cd"
+    },
+    "VERDICT.json": {
+      "bytes": 9342,
+      "sha256": "61b4fff3f42c6fbd4208435288749ad8b278347c2d2b256b482a2169a58837d3"
+    },
+    "PROMPT_RECEIVED.txt": {
+      "bytes": 6735,
+      "sha256": "9c9023b2b66c75028c3fe33c9502c6e8af893ae89ca654dd4f68009f29aafc36"
+    },
+    "SUPPLEMENT_RECEIVED.txt": {
+      "bytes": 1668,
+      "sha256": "f0186f9218fd5e6b2040ba621938db429083c1506702fe53d632a34a16fc54dc"
+    },
+    "evidence/OFFLINE_LINKS.json": {
+      "bytes": 11811,
+      "sha256": "c9032efc56cccc43bc0e385843cf0ed8d4e91ab281e8ecbdf8a9dd0aa3decf7e"
+    },
+    "evidence/GEOMETRY.json": {
+      "bytes": 15296,
+      "sha256": "c5df621f07d995746306625a5c21086f540f1627f5d6cc783a16cce15fb37164"
+    },
+    "evidence/SOURCE_TEXT.json": {
+      "bytes": 3203,
+      "sha256": "a18d88a959d6904e1fea74c5a88464d66b4fd4429359fc480d1a4ec88ef2a4cb"
+    }
+  },
+  "verification": "Reopened, exact paths, non-links, case uniqueness, bytes, sizes, SHA256 and independent CRC32 matched. Both received texts are unchanged. Three inputs and 32 verified copies rehashed.",
+  "answers": 8,
+  "conditions": 3,
+  "notes": 2,
+  "blockers": 0,
+  "provided_programs_run": 0,
+  "new_tests_run": 0,
+  "registration_effect": false,
+  "execution_authorized": false,
+  "sent_externally": false,
+  "boundary": "After review archive readback, before this receipt. Static review only."
+}

@@ -1,0 +1,74 @@
+{
+  "method": "Read-only installed source text. No imports. Only CRLF pairs converted to LF in memory for text comparison. No waiver for future raw seals. _external path differs from _lib. The unpinned helper is illustrative only.",
+  "local_package_metadata": "Version: 1.18.1",
+  "local_subpath": "scipy/_external/cobyqa",
+  "target_attribution": "SciPy 1.17.1 per COBYQA_INIT_NOTE.md:3-11. models.py from note:9 and four others from reil_c6_rebuild_20261124/COBYQA_OPTIONS.json. No target runtime present in the evidence.",
+  "files": [
+    {
+      "name": "models.py",
+      "reference": "33-68,70-84,174-192,655-677",
+      "bytes": 52225,
+      "raw_sha256": "ba644ec323fa7c2c2103e21aa0961040c4baafc97f5af6d164b6b0a9015022e4",
+      "crlf_count": 1531,
+      "lf_sha256": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "expected": "2c63e4d2d7a8541b1edb96e421e3e494580e507a3add59db28b5e1e20c598520",
+      "match_raw": false,
+      "match_replace_crlf_lf": true
+    },
+    {
+      "name": "problem.py",
+      "reference": "689-710,728-760,806-807,1130-1148,1210-1215",
+      "bytes": 41499,
+      "raw_sha256": "ad9c9426a20972cb8091e8d02bfc493043df90c8ce13cb879355ff941ea66fc0",
+      "crlf_count": 1296,
+      "lf_sha256": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "expected": "4a23e09a2153c625b9c89fc555fdfb67d1901a8e86c7f7c9dd15ccce1b2b9f8d",
+      "match_raw": false,
+      "match_replace_crlf_lf": true
+    },
+    {
+      "name": "main.py",
+      "reference": "490-514,1446",
+      "bytes": 59033,
+      "raw_sha256": "1d78a1cdf176bc2446507b018310493b363b17b79c166ac3a98b361f0cda12b4",
+      "crlf_count": 1506,
+      "lf_sha256": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "expected": "c33d0cda2a857f379369952afe3d53905ffd57f489d6def703ed1f747d1e4ace",
+      "match_raw": false,
+      "match_replace_crlf_lf": true
+    },
+    {
+      "name": "framework.py",
+      "reference": "initial model construction",
+      "bytes": 40140,
+      "raw_sha256": "9c8cec29e94a2fcfb16bf40cbfc40a4eb6ddbd2b24e5f2d198238ec7a6328578",
+      "crlf_count": 1240,
+      "lf_sha256": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "expected": "94878a0a40cbc476cc9924e231cc9ab2f55eefb8d5be1fd84ce617d079cae109",
+      "match_raw": false,
+      "match_replace_crlf_lf": true
+    },
+    {
+      "name": "settings.py",
+      "reference": "79",
+      "bytes": 3958,
+      "raw_sha256": "7d6bb434fc8588113ef0da3847d078a542928c46ee4a569ad005ad1c8cc76e50",
+      "crlf_count": 132,
+      "lf_sha256": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "expected": "a207e24a1c6e3c7b0c7d6d7a3864b007dfa620f462b9665219704e08ed870efc",
+      "match_raw": false,
+      "match_replace_crlf_lf": true
+    },
+    {
+      "name": "utils/math.py",
+      "reference": "4-34",
+      "bytes": 1688,
+      "raw_sha256": "421b1fcce6002672ed562b8c01728d430a5177964a30db3f7da789dd3290767c",
+      "crlf_count": 77,
+      "lf_sha256": "6de4fe4e26f8d5325665e7239ca8527eee1fa0e2cb6879568f909cc9185d4a5e",
+      "expected": null,
+      "match_raw": null,
+      "match_replace_crlf_lf": null
+    }
+  ]
+}
