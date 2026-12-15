@@ -485,6 +485,8 @@ EXP_SUMS=efee2118a967ad469458b16ddb2471f75319c78e24861f177ad49c0f100afe8a; EXP_P
 
 ### 19-2. 2단계 둘째 잡 제출 블록 (`gbrlx111` · `111_0.45` · 3장 · CPU 12)
 
+- ⛔ **12-15 — 아래 블록은 옛 판이라 쓰지 않아요.** 고친 판 = `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` (§23 · `HOME` · `PATH` · `LD_LIBRARY_PATH` 넘김 · `-t 7-00:00:00` · 큐 앞머리 `gbrlx` · `r0p` · 파티션 한도 · `ldd`). 봉인 줄 여섯은 그대로예요 (v2 시험이 이 절과 대조해요).
+
 - **사전 조건:** `gbrlx010` 완료 · 회수 · 1저자 확인 뒤 실행 (한 번에 하나). 대기 뒤 `EXPECTED_SUMS_SHA256` (`42f4aa1e…`) · `EXPECTED_PP_SUMS_SHA256` (`c307ced3…`) 불일치 시 `rc=3` · `pw.x` 0회. 가짜 HOME + `--mutate` 시험: `tools/wad/test_stage2_gbrlx111_110_block.sh`.
 
 ```bash
@@ -513,6 +515,8 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
 ```
 
 ### 19-3. 2단계 셋째 잡 제출 블록 (`gbrlx110` · `110_0.47` · 4장 · CPU 16)
+
+- ⛔ **12-15 — 아래 블록은 옛 판이라 쓰지 않아요.** 고친 판 = `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` (§23 · `HOME` · `PATH` · `LD_LIBRARY_PATH` 넘김 · `-t 7-00:00:00` · 큐 앞머리 `gbrlx` · `r0p` · 파티션 한도 · `ldd`). 봉인 줄 여섯은 그대로예요 (v2 시험이 이 절과 대조해요).
 
 - **사전 조건:** `gbrlx111` 완료 · 회수 · 1저자 확인 뒤 실행 (한 번에 하나). 3장 초과(`25.78 GB`) → **4장(`19.76 GB ≤ 23 GB`) 고정**. 대기 뒤 `EXPECTED_SUMS_SHA256` (`8a90c717…`) · `EXPECTED_PP_SUMS_SHA256` (`c307ced3…`) 불일치 시 `rc=3` · `pw.x` 0회. 가짜 HOME + `--mutate` 시험: `tools/wad/test_stage2_gbrlx111_110_block.sh`.
 
@@ -600,3 +604,13 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   ALL 이 없으면 Slurm 판에 따라 잡에 `HOME` 이 안 넘어오고 (여기 bash 실측: `env -i bash -c 'set -u; echo $HOME'` → unbound), θ 실행기 37 줄 · relax 실행기 48 줄이 `set -u` 에서 바로 멈춘다.
   θ V1 블록 목록에 `HOME="$HOME"` 을 더했다 (ALL 은 다시 안 넣는다 — FP 1 의 까닭 = 셸에 남은 MODE · SRC 가 이긴다). 시험은 실행기에 블록이 넘긴 목록만 준다 (전엔 시험이 HOME 을 따로 줘서 가려졌다) · 83/83 (새 음성 e02 = HOME 뺀 꼴 → 실행기 멈춤) · HOME 뺀 변이 둘 빨강.
   ⚠ §19 111 · 110 블록 · r1 블록도 같다 — 고친 판에서 `HOME` 을 더하고, pw.x 잡은 `LD_LIBRARY_PATH` 없이 `ldd` 가 풀리는지 (ALL 로는 사용자 셸 값이 넘어갔다) 제출 전에 본다. 큐 정규식 `gbrlx(010|111|110)` 이 `gbrlx010r1` 을 못 잡는 것 · `-t 7-00:00:00` · 파티션 한도 확인도 그 판에서 (r1 에이전트 보고).
+
+## 23. 2단계 제출 블록 v2 (`gbrlx111` · `gbrlx110` · 12-15)
+
+- 문서 `kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md` — §19-2 · §19-3 을 바꾼 판. 바뀐 것: 잡 목록에 `HOME` · `PATH` · `LD_LIBRARY_PATH` (쉼표 검사) · `-t 7-00:00:00` (결정 `D-2026-12-15-dem-req03-gbrlx010-rerun-r1`) ·
+  파티션 `rtx3090` 한도 ≥ 7 일 확인 (`sinfo`) · 큐 검사는 앞머리 `gbrlx` · `r0p` (`gbrlx010r1` 도 잡아요) · 잡이 받을 셋만으로 `env -i … ldd pw.x` (`not found` · `libmpi` 절대 경로) · 110 은 `OK110=1` 을 쳐야 내요 (메모리 위험 줄을 먼저 찍어요).
+- 12-15 19:12 — 로그인 노드에 GPU 드라이버가 없으면 `ldd` 가 `libcuda.so.1 => not found` 를 내서 블록이 늘 멈출 수 있었다 → **`libcuda.so.1` 하나만 빼고** 봐요 (드라이버는 잡 환경 값이 아니라 노드 시스템 경로에서 온다 · GPU 노드에는 있다 = 402147 · R0 탐침).
+  빼면 ✓ 줄에 '`(libcuda.so.1 빼고 — …)`' 가 붙어요. 시험은 드라이버에도 링크된 진짜 ELF 로 흉내 (testkit s16 · s17 · 경우 c26g 양성 · c26h 음성 = cudart 도 없으면 cudart 만 찍고 멈춤 · c26i = 드라이버가 풀리면 '빼고' 없음).
+- 시험: `tools/wad/test_stage2_submit_blocks_v2.sh` 146/146 · `--mutate` 95/95 빨강 · 공용 부품 `tools/wad/stage2_submit_testkit.sh --selftest` 17/17.
+- 못 본 것 (ibb 에서만): 목록 꼴 `--export` 의 실제 잡 환경 · `sinfo` 출력 꼴 · qos 시간 한도 · ibb pw.x 의 실제 링크 목록 · gnu12 · RPATH.
+- 차례는 결정 ④ (`gbrlx010r1` → `111` → `110`) 그대로예요 — 바꿀지 (111 을 리뷰 전에 먼저) 는 사용자 결정 대기. r1 블록은 에이전트 F (옛 실행기 부모 분기 · 가림 증명) 가 끝난 뒤 맞춰요.
