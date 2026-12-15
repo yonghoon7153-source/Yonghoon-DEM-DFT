@@ -1,0 +1,96 @@
+{
+  "request_id": "REIL-COBYQA-OPTS-v1",
+  "reviewer": "AGY",
+  "target_commit": "cebca656cdbd1d32a9fef6ae3638f6211028de4c",
+  "verdict": "ACCEPT_IF",
+  "independence_note": "대상 커밋 cebca656cdbd1d32a9fef6ae3638f6211028de4c 는 1저자가 로컬 저장소에 미리 준비한 커밋 객체로, 검토자는 네트워크(git fetch/pull) 0 · 작업 트리 변경(checkout/pull) 0 상태에서 git archive로 읽기 전용 스냅샷만 추출해 대조했다. 저장소 스크립트(evidence/*/tools/ 포함) · 실행기 · 시험 · SciPy 실행/import 0, 실자료(LFP_Data.xlsx · util_LFP.py 및 사본) 개봉 0, COMSOL 실행 0, 대상 커밋 이후 커밋 · 다른 검토자 회신 · 종합안 열람 0을 지켰다. 로컬 SciPy cobyqa/*.py 5파일은 텍스트 읽기 전용으로만 확인했고 봉인 SciPy 1.17.1 SHA-256과 5/5 바이트 일치를 확인했다.",
+  "answers": {
+    "Q1": "방어된다 (차단 기준 (a) 충족). C6 봉인 COBYQA_OPTIONS.json에 사전 기록된 문서 권장('one tenth of greatest expected change') · 자료 무관 기하(4차원 안 옮김 65.6%, 최대 옮김 원 폭의 2.5%) · 봉인 Sobol 셈(128/128 고유, 88/128 무이동) · 다중 시작 설계에 근거하며 실자료 튜닝이 아니다. r=0.2는 상자 전체 폭 2의 1/10 해석으로 초기 확장 스텝이 약 2회 적을 수 있으나 무이동이 52/128(40.6%)로 떨어지고 최대 옮김이 5%로 두 배가 되어 봉인 시작점 보존 관점에서 r=0.1이 더 낫다.",
+    "Q2": "큰 틀은 필요 · 충분하나 구현 전 4가지를 고정해야 차단 기준 (b)가 완전히 닫힌다 (CO-IF2): (1) fun(x)에서 _evaluate 호출 전에 x_first를 포착해 n_eval==1 solver_error도 대조하고 n_eval==0과 구분, (2) x_base는 problem.py:690-710,729-760,1144-1148(_fixed_idx 포함) + models.py:33-68로 계산하고 start_moved는 정규화 좌표(x_base_norm != s0_proj)로 판정(원 단위 비교 시 무이동 좌표도 1.4e-17~5.6e-17 왕복 오차로 오탐), (3) 허용 오차는 정규화 좌표 무차원 ULP 여유(예: max_i |x_first[i]-x_base[i]|/half_width[i] <= 1e-12), (4) run-a(row_integrity_a)와 00_judge.py(독립 x_base 재계산) 양쪽에서 fail-closed.",
+    "Q3": "대체로 충분하나 v2 실패 · 미완 · 인계 축소 · J^(0) 악화 시에도 v1으로 절대 되돌아가지 않는다는 무-폴백(no-fallback) 조항과 C4-B 입력 게이트의 v1 STORE_A(9d05499e...) 명시적 fail-closed 거부를 §4 및 v2 실행 승인 블록에 추가해야 차단 기준 (c)가 빈틈없이 닫힌다 (CO-IF3). 또한 v2 증거 폴더는 기존 EVIDENCE_NAME 규칙(^reil_c4a_20[0-9]{6}$)에 맞는 20261208 이외의 날짜 폴더로 분리해야 v1 원문이 보존된다.",
+    "Q4": "'옵션 v2 추가 · 옛 봉인 불변(W2)' 원칙은 맞지만, §5의 정적 결속 사슬 정리가 불완전해 그대로 구현하면 깨지거나 (d)가 비는 5개 지점이 누락되어 있다 (CO-IF1): (1) reil_c4a_run.py:1730 -> e3a.identity -> c5.env_identity가 options=c5.OPTIONS(1.0)을 기본 사용해 v2 봉인에서 즉시 실패, (2) reil_c6_profile.py emit/check에 버전 선택 인자가 없고 수정 시 launcher_a EXTRA_EXECUTED(408afc4b...)가 깨짐, (3) run-a · launcher_a · outer · env_gate의 구 SEAL/MANIFEST/LOCK/SP 핀 전수 갱신 필요, (4) STORE_A.json 최상위 옵션 봉인 메타와 judge의 옵션 대조 항목 부재, (5) §6 Step 2(봉인 venv 시험)가 Step 3(C4-ENV 재구축)보다 앞에 놓인 순서 모순(CO-IF4). W1(재봉인 묶기)의 위험은 컨테이너 교체 변화와 옵션 변경이 섞이는 것이므로 구->새 파일별 2단 차이표로 SciPy 1.17.1/Sobol/기존 4파일 불변을 분리 증명할 때만 허용된다.",
+    "Q5": "Phase B 때문에 r=0.1을 바꾸거나 단계별 예외 반경을 둘 필요는 없다 (CO-N3). P0 기준 PRIOR_COMPATIBLE 명목 구간 23개(최소 폭 0.090628, #10 A0) · 동시 상자 60개(최소 폭 0.04, 최대 종횡비 50) · 프로파일 9개 자유 상자(최소 폭 0.495) 전부 0-폭/고정 변수 문턱과 무관하며, 경계 위 증인(명목 격자 0 · 200번 및 P/N 절단 증인 포함)은 start_moved=False로 보존된다. 다만 C4-B 구현 전 공통 x_base 함수에 problem.py:690-701(_fixed_idx) 0-나눗셈 방어와 동일 행/판정기 대조 계약만 고정하면 된다.",
+    "Q6": "maxfev=2000(v1 budget 종료 0/7,040) · maxiter=4000 · final_tr_radius=1e-6 · StopRule_A 식 자체는 사전 변경할 근거가 없다(0.1->1.0은 ~7회 확장, 0.1->1e-6은 오히려 1 decade 적음). 다만 J_V A1/A2 생존 run이 ~42->~121/128(2.9배)로 늘어 전체 작업자 시간 ~1.31배+(측정 벽시계 ~1,343 s+, J_V A1/A2 최대 unit ~327-340 s+, stderr ~12.4 MB+)가 예상되므로(CO-N1), §4의 v1 실측 1,454 s 인용에 증가 폭을 병기하고 Phase B 비용 모형은 반드시 C4-A v2 실측치로 재산정해야 한다.",
+    "Q7": "T1-T5는 핵심 경로를 잘 덮지만 다음 3개 시험과 기존 회귀 갱신이 빠졌다 (CO-N2): T6(v1/v2 옵션-봉인 불일치 및 models.py 변조에 대한 e3a.identity · run-a · judge · c6_profile check fail-closed), T7(n_eval==1 solver_error에서의 x_first 포착/대조, n_eval==0 구분, lo==hi 고정 변수 0-나눗셈 방어), T8(정확 경계 x0==lo/hi의 start_moved=False, 1-ULP 왕복 오차의 무이동 유지, G-위반 x0 불변성, x_base+x_first 동시 변조에 대한 judge 독립 재계산 탐지), 그리고 _run_local 행 키 추가에 따른 test_reil_c4_0b2.py:201-231(test_b0_1) 및 test_reil_c4a.py:75-88 갱신.",
+    "Q8": "예. 핵심 설계(사전 근거 r=0.1, x_base/x_first 기록 및 fail-closed, v1 보존/v2 유일 인계, W2 비파괴 추가)가 타당하고 남는 결함 4건(CO-IF1~CO-IF4)은 요청서 v2 또는 2단계 구현 요청서에서 명확히 닫을 수 있는 계약 · 결속 · 순서 조건이므로 조건부 수용(ACCEPT_IF)으로 판정한다."
+  },
+  "findings": [
+    {
+      "id": "CO-IF1",
+      "severity": "conditional",
+      "blocking": false,
+      "summary": "§5 정적 결속 사슬 누락(e3a.identity/c5.env_identity의 r=1.0 기본값, c6_profile 버전 선택 및 EXTRA_EXECUTED 핀, STORE_A/judge 옵션 세대 결속) 및 W1 재봉인 차이 분리 조건",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:77-85; scripts/reil_c4_e3a.py:427-431; scripts/reil_c5_pilot.py:54,658,690; scripts/reil_c6_profile.py:32-33,156,167,222-250; scripts/reil_c4a_run.py:83-84,113,1490,1700,1730,1768; scripts/reil_c4a_launch.py:46,51-58; scripts/reil_c4a_env_gate.py:31,34-37,53,59; docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt:35; docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:55-68,472-616",
+      "basis": "원자료 대조 — W2(옛 상수 1.0 불변 + v2 추가) 적용 시 reil_c4a_run.py:1730이 호출하는 e3a.identity -> c5.env_identity가 options=c5.OPTIONS(1.0)을 기본값으로 대조해 v2 봉인을 거부한다. 또 reil_c6_profile.py에 emit/check 버전 선택과 models.py sha를 더하면 launcher_a:57-58 EXTRA_EXECUTED(408afc4b..., 15,915 B)가 불일치하고, run-a · launcher_a · outer · env_gate에 구 SEAL/MANIFEST/LOCK/SP가 하드코딩되어 있다. STORE_A.json 최상위와 judge에 옵션 세대/봉인 sha 대조가 없어 기준 (d)가 비어 있다.",
+      "fix": "요청서 v2 또는 구현 요청서에 (1) 전체 결속 갱신 표(c6_profile v1/v2 선택 + models.py sha, e3a.identity/c5.env_identity options 인자, run-a/launcher_a/outer/env_gate 전 핀 갱신 및 SOURCES_A/FRAME 재봉인), (2) STORE_A.json · END_RECORD.json 최상위 옵션 세대 · COBYQA_OPTIONS.json sha256 기록과 00_judge.py의 독립 옵션 대조 항목(HEADER.options + 전 행 options_received), (3) W1 선택 시 구->새 봉인 2단 차이표(SciPy 1.17.1/Sobol/기존 4파일 불변과 컨테이너 재구축 차이를 COBYQA_OPTIONS.json 변경과 분리 증명)를 명시한다.",
+      "verification": "구현 요청서의 파일별 결속 표에 위 9개 파일이 모두 반영되고, 무자료 시험 T6에서 v1/v2 옵션-봉인 교차 불일치 및 models.py 변조가 e3a.identity · run-a · judge · c6_profile check에서 모두 fail-closed로 거부되며, C4-ENV 차이표에서 기존 4파일 · Sobol npy 해시 일치와 models.py sha(2c63e4d2...)가 확인된다."
+    },
+    {
+      "id": "CO-IF2",
+      "severity": "conditional",
+      "blocking": false,
+      "summary": "§3 x_base · x_first · start_moved 계약의 4가지 경계 조건(n_eval==1 포착 순서, 정규화 기준 start_moved 및 _fixed_idx 방어, 무차원 허용 오차 원칙, run-a + judge 이중 fail-closed) 고정",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:54-65; scripts/reil_c4_h.py:824-878; scripts/reil_c4a_run.py:1327-1364,1520-1545; docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:55-68; scipy/_lib/cobyqa/problem.py:690-710,729-760,1144-1148; scipy/_lib/cobyqa/models.py:33-68,659-677; tests/test_reil_c4_0b2.py:201-231",
+      "basis": "원자료 대조 — (1) reil_c4_h.py:824-831에서 _evaluate 뒤에 x_first를 잡으면 n_eval==1 solver_error(A1/A2 4/128)가 x_first=None으로 누락된다. (2) 봉인 Phase A 256점 stdlib 계산 결과 무이동 좌표도 scale->unscale 왕복만으로 A0 16좌표(최대 1.39e-17) · A1/A2 5좌표(최대 5.55e-17)에서 원 단위 x_built != x0가 발생하므로 start_moved는 정규화 공간(x_base_norm != s0_proj)으로 정의해야 한다. (3) lo==hi 시 problem.py:690-701(_fixed_idx) 미반영은 0-나눗셈 위험이 있다. (4) judge가 저장된 row['x_base']만 믿으면 생성기 버그나 동시 변조를 못 잡는다.",
+      "fix": "요청서 v2 또는 구현 요청서에 (1) count['n']==1 직후 _evaluate 호출 전에 x_first(자유 변수 원 단위) 포착 및 n_eval>=1인데 x_first None이면 fail-closed(n_eval==0 solver_error만 None 허용), (2) problem.py:690-710,729-760,1144-1148(_fixed_idx 포함) + models.py:33-68 기반 x_base 예측 및 정규화 좌표 기반 start_moved/start_moved_any, (3) 허용 오차 원칙 = 정규화 좌표 무차원 ULP 여유(예: max_i |x_first[i]-x_base[i]|/half_width[i] <= 1e-12; 고정 좌표는 abs <= 1e-12), (4) run-a row_integrity_a(END_RECORD.validity.valid=False, handoff=[])와 00_judge.py의 독립 x_base 재계산 항목(phase_a.start_match) 양쪽 fail-closed 및 test_b0_1 갱신 계획을 고정한다.",
+      "verification": "T2 · T5 · T7 · T8 통과: 256 봉인 점 및 경계 합성 점의 x_first↔x_base 일치, n_eval==1 solver_error의 x_first 기록/대조, 1-ULP 왕복 오차 점의 start_moved=False, x_first 단독 변조 및 x_base+x_first 동시 변조에 대한 run-a/judge fail-closed가 검증된다."
+    },
+    {
+      "id": "CO-IF3",
+      "severity": "conditional",
+      "blocking": false,
+      "summary": "§4 v1 · v2 결속에 v2 실패/미완/악화 시 v1 무-폴백(no-fallback) 조항과 C4-B 입력 게이트의 v1 STORE_A 거부 및 v2 증거 폴더 분리 규칙 추가",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:69-72; scripts/reil_c4a_launch.py:150; docs/REIL_C4A_OUTER_DRAFT_v3_20261208.py.txt:50; docs/REIL_C4A_JUDGE_DRAFT_v3_20261208.py.txt:85",
+      "basis": "원자료 대조 — §4는 v2를 C4-B 유일 입력으로 실행 전 결속한다고 적었으나, v2가 execution_validity=False · 미완 · 인계 수 감소 · J^(0) 상승으로 끝났을 때 v1로 되돌아가지 않는다는 명문 조항이 빠져 있어 차단 기준 (c)의 사각이 남는다. 또 launcher_a · outer · judge의 EVIDENCE_NAME은 ^reil_c4a_20[0-9]{6}$이므로 20261208과 다른 날짜 폴더를 지정해야 v1 원문이 충돌 없이 보존된다.",
+      "fix": "§4와 추후 v2 실행 요청서 승인/결속 블록에 (1) v2가 무효 · 미완이거나 v1보다 인계 unit 수가 적거나 J^(0)이 나빠도 v1을 C4-B 입력으로 대체하지 않고 중단 후 1저자에게 보고한다는 무-폴백 규칙, (2) C4-B 입력 게이트가 v2 STORE_A sha256과 옵션 세대 v2(initial_tr_radius=0.1)를 대조해 v1 STORE_A(9d05499e...)를 fail-closed 거부한다는 규칙, (3) v2 증거 폴더는 evidence/reil_c4a_YYYYMMDD(≠ 20261208)로 분리함을 명시한다.",
+      "verification": "요청서 v2 §4와 v2 실행 요청서 결속 블록에 무-폴백 문구와 v2 증거 폴더 이름이 수록되고, C4-B 입력 게이트 단위 시험에서 v1 STORE_A 주입 시 fail-closed 거부가 확인된다."
+    },
+    {
+      "id": "CO-IF4",
+      "severity": "conditional",
+      "blocking": false,
+      "summary": "§6 절차 순서 모순 해소 — 컨테이너 교체로 봉인 venv가 없는 상태에서 Step 2(봉인 venv 무자료 시험)가 Step 3(C4-ENV 재구축)보다 앞서 배치됨",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:60,83-85,89-93; docs/REIL_PREREQUISITES_STATUS_20261004.md:4707-4709",
+      "basis": "원자료 대조 — §5 L83-84 및 원장 §177은 2026-12-15 컨테이너 교체로 봉인 venv(SP/reil_env18/venv)가 사라졌다고 밝히고, §3 L60은 T1-T5를 '봉인 venv 에서' 실행한다고 적었다. 그러나 §6은 Step 2(구현 · 무자료 시험 T1-T5)를 Step 3(C4-ENV 재구축 · 재봉인 + W1) 앞에 두어 실행 불가능한 순환 의존(시험은 venv 필요, W1 봉인은 c6_profile 수정 필요, 최종 핀/seal-sources-a는 C4-ENV 해시 필요)이 생긴다.",
+      "fix": "§6을 비순환 순서로 재정렬한다: (1) 이 요청서 수용 + 1저자 확인 -> (2a) C4-ENV venv 재구축 및 구 C6 봉인(reil_c6_rebuild_20261124) 대비 SciPy 1.17.1/Sobol 무변화 확인 -> (2b) 구현 요청 승인 -> 코드 구현(c6_profile v2 + models.py sha, _run_local, run-a/launcher_a/judge) + 옵션 v2 봉인 emit/check + 최종 핀 고정 + 재구축 venv 내 RED->GREEN 무자료 시험(T1-T8) -> (3) C4-ENV 최종 봉인 확정 · seal-sources-a · 결과 검토 -> (4) Phase A v2 실행 -> (5) C4-B 구현 요청.",
+      "verification": "개정된 §6의 각 단계가 선행 단계의 산출물(venv, 수정 코드, 봉인 해시 핀)만 입력으로 사용하며 순환 의존이 0임이 정적으로 확인된다."
+    },
+    {
+      "id": "CO-N1",
+      "severity": "non_blocking",
+      "blocking": false,
+      "summary": "Phase A v2 실행 시간 · J_V A1/A2 단위 900 s 여유 · stderr 증가 및 Phase B 비용 모형의 v2 실측 재산정 필요 (Q6)",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:50,70,73; evidence/reil_c4a_20261208/run/STORE_A.json",
+      "basis": "원자료 대조 + 정적 추론 — v1 실측(budget 종료 0/7,040, 총 998,046 평가, 작업자 누적 3,776 s, 측정 벽시계 1,025 s, 전체 1,454 s)에서 J_V A1/A2는 1,892/2,816(67.2%)가 init-9에서 조기 중단되었다. r=0.1에서 생존 run이 unit당 ~42->~121/128(2.9배)로 늘면 n_eval 불변 가정에서도 총 작업자 시간 ~1.31배(4,945 s, 측정 벽시계 ~1,343 s), J_V A1/A2 최대 unit ~327-340 s(n_eval 증가 시 ~500-650 s 가능), stderr ~12.4 MB+로 늘어난다. maxfev=2000 · StopRule_A 식 변경은 불필요하나 C5/v1(r=1.0) 비용표를 Phase B에 그대로 쓰면 과소 추정된다.",
+      "fix": "§4의 v1 1,454 s 인용 옆에 J_V A1/A2 생존 증가(~2.9배)로 v2 실행 시간이 v1보다 길어짐을 병기하고, C4-B 예산표는 반드시 C4-A v2 실측치로 재산정함을 명시한다.",
+      "verification": "요청서 v2 §4 또는 Phase A v2 실행 요청서/C4-B 구현 요청서에 v2 실측 기반 Phase B 비용 재산정 조항이 포함된다."
+    },
+    {
+      "id": "CO-N2",
+      "severity": "non_blocking",
+      "blocking": false,
+      "summary": "무자료 시험 T1-T5 보강(T6 옵션/봉인 교차 불일치 · models.py 변조, T7 n_eval==0/1 · 고정 변수, T8 경계/1-ULP/G-위반/독립 재계산) 및 기존 회귀 시험 test_b0_1 갱신 (Q7)",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:60-65; tests/test_reil_c4_0b2.py:201-231; tests/test_reil_c4a.py:75-88",
+      "basis": "원자료 대조 — T1-T5는 기본 x_base/x_first 검증을 덮지만 옵션-봉인 불일치(d), n_eval==1 solver_error 포착 순서(b), 1-ULP 왕복 무이동 판정, judge의 독립 x_base 재계산이 빠져 있다. 또한 test_reil_c4_0b2.py:201-231(test_b0_1)은 _run_local 반환 dict와 partial의 정확한 키 집합 일치를 단언하므로 행 필드 4개 추가 시 갱신이 필요하다.",
+      "fix": "2단계 구현 요청서의 대상 시험 목록에 T6 · T7 · T8을 추가하고 test_b0_1 및 test_reil_c4a.py:_done의 행 스키마 기대치 갱신을 명시한다.",
+      "verification": "2단계 구현 요청서와 GREEN 시험 로그에 T1-T8 및 갱신된 기존 회귀 시험 전부 통과가 기록된다."
+    },
+    {
+      "id": "CO-N3",
+      "severity": "non_blocking",
+      "blocking": false,
+      "summary": "Phase B 전수 상자/구간 정적 확인 완료(0-폭 없음, 경계 증인 무이동) — 단계별 반경 예외 불필요, 공통 x_base 방어만 C4-B에 계승 (Q5)",
+      "location": "docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v1_20261215.md:121; scripts/reil_c4_hb.py:149-248,520-628; scripts/reil_c4_h.py:210-230; evidence/reil_p0_20261006/P0_RESULT.json",
+      "basis": "원자료 대조 — P0 기준 PRIOR_COMPATIBLE 명목 구간 23개(최소 폭 0.090628, #10 A0) · 동시 상자 60개(최소 폭 0.04, 최대 종횡비 50) · 프로파일 9개 자유 상자(최소 폭 0.495) 모두 0-폭이 0건이며 경계 위 증인(명목 격자 0 · 200번 및 P/N 절단 증인)은 start_moved=False로 보존된다. 명목 다듬기는 18/201(9.0%)만 ≤5칸 이동하며 reil_c4_hb.py:622-625가 min(grid, refine)을 유지한다.",
+      "fix": "Phase B에 별도 반경 예외를 두지 않고 r=0.1을 그대로 쓰되, 공통 x_base 함수의 _fixed_idx 방어(CO-IF2)와 동일 행/판정기 대조를 C4-B 구현 요청서에 그대로 계승한다.",
+      "verification": "C4-B 구현 요청서에서 Phase B 전 단계가 동일 r=0.1과 공통 x_base/x_first/start_moved 대조를 사용하는 것이 확인된다."
+    }
+  ],
+  "not_verified": [
+    "r=0.1에서의 실제 REIL 목적함수 평가 수 · 수렴률 · J^(0) · UNFIT 변화 · 단위별 실측 벽시계 시간 (Phase A v2 실행 전 — NOT_RUN)",
+    "무자료 시험 T1-T5(및 권고 T6-T8)의 실제 봉인 venv 내 RED/GREEN 실행 결과 (코드 미구현 및 컨테이너 교체로 venv 부재 — NOT_RUN)",
+    "컨테이너 교체(2026-12-15) 이후 새 환경의 OS/deb/libc/Python 3.11/SciPy 1.17.1 재구축 바이트 일치 여부 (C4-ENV 재구축 전 — NOT_RUN)",
+    "실자료(LFP_Data.xlsx) 및 util_LFP.py(사본 포함) 원문 내용 (개봉 금지 준수 — NOT_EVALUATED)",
+    "COMSOL 계산 및 외부 검증 C4-B 실행 (보류/미승인 — NOT_EVALUATED)"
+  ]
+}
