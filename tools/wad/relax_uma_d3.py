@@ -228,8 +228,8 @@ def _tensor_spec(obj, torch_mod=None):
     if isinstance(obj, np.ndarray):
         if not np.issubdtype(obj.dtype, np.number):
             return None
+        shape = tuple(int(d) for d in obj.shape)
         a = np.ascontiguousarray(obj)
-        shape = tuple(int(d) for d in a.shape)
         dt = str(a.dtype)
         return (shape, dt, hashlib.sha256(a.tobytes()).hexdigest())
     return None
@@ -247,6 +247,16 @@ def _canonical_weights_digest(param_map):
 def _is_extra_state_key(k):
     """Explicit PyTorch module _extra_state key (root or dotted submodule)."""
     return isinstance(k, str) and (k == "_extra_state" or k.endswith("._extra_state"))
+
+
+def _is_version_only_extra(k, v):
+    """True ONLY for a plain dict {"version": <exact int>} on an explicit _extra_state key."""
+    return (
+        _is_extra_state_key(k)
+        and type(v) in _PLAIN_DICT_TYPES
+        and set(v) == {"version"}
+        and type(v["version"]) is int
+    )
 
 
 def _is_state_dict_metadata_key(k):
@@ -383,34 +393,40 @@ class _TrackedWeightsMixin:
     def keys(self):
         return super().keys()
 
+    def _is_non_weight_meta_read(self, key, val):
+        return key == "_metadata" or _is_version_only_extra(key, val)
+
     def __getitem__(self, key):
         val = super().__getitem__(key)
-        self._record_read()
+        if not self._is_non_weight_meta_read(key, val):
+            self._record_read()
         return val
 
     def get(self, key, default=None):
         if key in self:
             val = super().__getitem__(key)
-            self._record_read()
+            if not self._is_non_weight_meta_read(key, val):
+                self._record_read()
             return val
         return default
 
     def pop(self, key, *args):
         existed = key in self
         val = super().pop(key, *args)
-        if existed:
+        if existed and not self._is_non_weight_meta_read(key, val):
             self._record_read()
         return val
 
     def popitem(self, *args, **kwargs):
         kv = super().popitem(*args, **kwargs)
-        self._record_read()
+        if not self._is_non_weight_meta_read(kv[0], kv[1]):
+            self._record_read()
         return kv
 
     def setdefault(self, key, default=None):
         existed = key in self
         val = super().setdefault(key, default)
-        if existed:
+        if existed and not self._is_non_weight_meta_read(key, val):
             self._record_read()
         return val
 
@@ -547,7 +563,10 @@ def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow
                     return None
                 seen_meta_keys.add(nk)
                 if pure_extra_out is not None:
-                    pure_extra_out[nk] = _canonical_pure_metadata_digest(v)
+                    pe_dig = _canonical_pure_metadata_digest(v)
+                    if _is_version_only_extra(k, v):
+                        pe_dig = "version_only:" + pe_dig
+                    pure_extra_out[nk] = pe_dig
                 continue
             return None
         if nk in out or nk in seen_meta_keys:
@@ -1178,10 +1197,13 @@ def _align_pure_extra_meta(pe_map, strip_model_prefix):
         return {}
     if not strip_model_prefix:
         return dict(pe_map)
-    return {
-        (k[6:] if k.startswith("model.") and len(k) > 6 else k): v
-        for k, v in pe_map.items()
-    }
+    aligned = {}
+    for k, v in pe_map.items():
+        nk = k[6:] if k.startswith("model.") and len(k) > 6 else k
+        if nk in aligned:
+            return None
+        aligned[nk] = v
+    return aligned
 
 
 def _match_weights_binding(
@@ -1275,8 +1297,12 @@ def _match_weights_binding(
                         eligible.append((snap_name, sch))
             if eligible:
                 distinct_contents = {
-                    (_canonical_weights_digest(sch[1]), tuple(sorted(sch[1])))
-                    for _, sch in eligible
+                    (
+                        _canonical_weights_digest(sch[1]),
+                        tuple(sorted(sch[1])),
+                        tuple(sorted(((ckpt_pure_extra or {}).get(sn) or {}).items())),
+                    )
+                    for sn, sch in eligible
                 }
                 if len(distinct_contents) > 1:
                     ambiguous = True
@@ -1299,7 +1325,13 @@ def _match_weights_binding(
                         active_info.get("pure_extra_meta"),
                         base_rule == "strip_active_prefix(model.)+strip(module.,_orig_mod.)",
                     )
-                    pure_extra_ok = all(c_pe[k] == a_pe[k] for k in c_pe if k in a_pe)
+                    if c_pe is None or a_pe is None:
+                        return empty
+                    c_pe_eff = {
+                        k: v for k, v in c_pe.items()
+                        if k in a_pe or not v.startswith("version_only:")
+                    }
+                    pure_extra_ok = (c_pe_eff == a_pe)
                     c_dig = _canonical_weights_digest(cm)
                     a_dig = _canonical_weights_digest(am)
                     if cm == am and c_dig == a_dig and pure_extra_ok:
@@ -1333,7 +1365,9 @@ def _match_weights_binding(
                     aspec = active_info["single_spec"]
                     c_dig = _canonical_weights_digest({k0: spec0})
                     a_dig = _canonical_weights_digest({k0: aspec})
-                    if spec0 == aspec and c_dig == a_dig:
+                    c_pe_s = (ckpt_pure_extra or {}).get(chosen_name) or {}
+                    pure_extra_single_ok = all(v.startswith("version_only:") for v in c_pe_s.values())
+                    if spec0 == aspec and c_dig == a_dig and pure_extra_single_ok:
                         return {
                             "weights_match": True,
                             "checkpoint_weights_sha256": c_dig,
@@ -2914,7 +2948,6 @@ def _selftest():
                                         "unparseable_accessed_with_ema"):
                                 st_["runtime_buf"] = np.ones(1, dtype=np.float32)
                             if mode in ("rich_nested_control", "rich_nested_mismatch"):
-                                st_["_extra_state"] = {"live_root": True}
                                 st_["norm._extra_state"] = {"version": 2}
                             return st_
                         def named_parameters(self, remove_duplicate=True):
@@ -3547,6 +3580,73 @@ def _selftest():
             })
             ck(f"⛔음성 GH P0-1 validate_weight_transform_evidence extra_live_buffer_keys={bad_es_extra} 거부",
                p_es is None, p_es)
+        # GJ P0-1 & P2-1/P2-2: pure _extra_state 1:1 key/collision guard, ndarray () vs (1,) shape, _metadata read exclusion
+        def _probe_gj_unit():
+            a_sc = np.array(1.25, dtype="<f4")
+            a_1d = np.array([1.25], dtype="<f4")
+            sp_sc = _tensor_spec(a_sc, None)
+            sp_1d = _tensor_spec(a_1d, None)
+            ck("GJ P2-1 ndarray () vs (1,) 원시 형상 분리 지문",
+               sp_sc is not None and sp_1d is not None and sp_sc[0] == () and sp_1d[0] == (1,) and sp_sc != sp_1d,
+               (sp_sc, sp_1d))
+            reads_m = set()
+            tw = _TrackedWeightsDict({"_metadata": {"version": 1}, "_extra_state": {"version": 1}, "w": a_1d}, "state_dict", reads_m)
+            _ = tw.get("_metadata")
+            _ = tw["_metadata"]
+            _ = tw.get("_extra_state")
+            only_meta_empty = (len(reads_m) == 0)
+            _ = tw["w"]
+            ck("GJ P2-2 _TrackedWeightsDict _metadata/version_only 조회 미집계 · 가중치 조회 집계",
+               only_meta_empty and reads_m == {"state_dict"}, (only_meta_empty, reads_m))
+            # P0-1a/b/c: collision (both orders), renamed, bufferalias, live-only, version mismatch, single_param, valid match
+            w_arr = np.array([1.0], dtype="<f4")
+            pe_col1, pe_col2, pe_base, pe_act_ok, pe_act_ren, pe_act_buf = {}, {}, {}, {}, {}, {}
+            pe_live_only, pe_ver, pe_ver2 = {}, {}, {}
+            s_col1 = _snapshot_weight_mapping(
+                {"model.w": w_arr, "model.norm._extra_state": [2.0], "norm._extra_state": [1.0]},
+                None, pure_extra_out=pe_col1,
+            )
+            s_col2 = _snapshot_weight_mapping(
+                {"norm._extra_state": [1.0], "model.w": w_arr, "model.norm._extra_state": [2.0]},
+                None, pure_extra_out=pe_col2,
+            )
+            s_base = _snapshot_weight_mapping(
+                {"model.w": w_arr, "model.norm._extra_state": [2.0]},
+                None, pure_extra_out=pe_base,
+            )
+            a_ok = _snapshot_weight_mapping({"w": w_arr, "norm._extra_state": [2.0]}, None, pure_extra_out=pe_act_ok)
+            a_ren = _snapshot_weight_mapping({"w": w_arr, "other._extra_state": [2.0]}, None, pure_extra_out=pe_act_ren)
+            a_buf = _snapshot_weight_mapping({"w": w_arr, "norm.running_mean": np.array([2.0], dtype="<f4")}, None, pure_extra_out=pe_act_buf)
+            a_live_only = _snapshot_weight_mapping({"w": w_arr, "_extra_state": {"live_root": True}}, None, pure_extra_out=pe_live_only)
+            def _mk_ai(amap, pe_m, pkeys=("w",)):
+                return {"kind": "module", "state_dict": amap, "param_keys": frozenset(pkeys), "pure_extra_meta": pe_m}
+            m_ok = _match_weights_binding({"state_dict": s_base}, _mk_ai(a_ok, pe_act_ok), ckpt_pure_extra={"state_dict": pe_base})
+            m_col1 = _match_weights_binding({"state_dict": s_col1}, _mk_ai(a_ok, pe_act_ok), ckpt_pure_extra={"state_dict": pe_col1})
+            m_col2 = _match_weights_binding({"state_dict": s_col2}, _mk_ai(a_ok, pe_act_ok), ckpt_pure_extra={"state_dict": pe_col2})
+            m_ren = _match_weights_binding({"state_dict": s_base}, _mk_ai(a_ren, pe_act_ren), ckpt_pure_extra={"state_dict": pe_base})
+            m_buf = _match_weights_binding({"state_dict": s_base}, _mk_ai(a_buf, pe_act_buf), ckpt_pure_extra={"state_dict": pe_base})
+            s_ver = _snapshot_weight_mapping({"w": w_arr, "norm._extra_state": {"version": 1}}, None, pure_extra_out=pe_ver)
+            a_ver2 = _snapshot_weight_mapping({"w": w_arr, "norm._extra_state": {"version": 2}}, None, pure_extra_out=pe_ver2)
+            a_bare = _snapshot_weight_mapping({"w": w_arr}, None, pure_extra_out={})
+            m_ver = _match_weights_binding({"state_dict": s_ver}, _mk_ai(a_bare, {}), ckpt_pure_extra={"state_dict": pe_ver})
+            m_ver_bad = _match_weights_binding({"state_dict": s_ver}, _mk_ai(a_ver2, pe_ver2), ckpt_pure_extra={"state_dict": pe_ver})
+            m_live_bad = _match_weights_binding({"state_dict": s_ver}, _mk_ai(a_live_only, pe_live_only), ckpt_pure_extra={"state_dict": pe_ver})
+            m_single_bad = _match_weights_binding(
+                {"state_dict": s_base},
+                {"kind": "single_weights_attr", "single_spec": s_base["model.w"]},
+                ckpt_pure_extra={"state_dict": pe_base},
+            )
+            ck("GJ P0-1 순수 _extra_state 정상 일치(model. 접두어) + version_only 예외 통과",
+               m_ok["weights_match"] is True and m_ver["weights_match"] is True, (m_ok, m_ver))
+            ck("⛔음성 GJ P0-1 충돌(양순서) · 이름변경 · 버퍼변환 · 버전불일치 · 활성단독 · 단일속성은닉 7건 전부 차단",
+               not m_col1["weights_match"] and not m_col2["weights_match"]
+               and not m_ren["weights_match"] and not m_buf["weights_match"]
+               and not m_ver_bad["weights_match"] and not m_live_bad["weights_match"]
+               and not m_single_bad["weights_match"],
+               (m_col1["weights_match"], m_col2["weights_match"], m_ren["weights_match"],
+                m_buf["weights_match"], m_ver_bad["weights_match"], m_live_bad["weights_match"],
+                m_single_bad["weights_match"]))
+        _probe_gj_unit()
         # FY P1-3: _progress 고유 임시 파일 (기존 .progress.json.tmp 심볼릭/하드링크 대상 보존)
         for p_kind in ("symlink", "hardlink"):
             p_dir = os.path.join(T, f"fy_prog_{p_kind}")
