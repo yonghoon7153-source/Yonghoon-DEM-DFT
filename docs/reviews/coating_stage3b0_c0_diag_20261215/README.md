@@ -112,3 +112,12 @@ r2 관문 C 는 두 갈래로 실패했다.  격자 사다리가 dt 를 dt_CFL(3
 - 블록 · 코드 묶음 생성기 `scripts/make_coating_stage3b0_c0_diag_block.py` (`--check` · `--make-code-tgz`)
 - 실행기 `docs/reviews/coating_stage3b0_c0_diag_20261215/c0_diag_run.sh` · 블록 `docs/reviews/coating_stage3b0_c0_diag_20261215/c0_diag_block.txt` (본문 `!` 0 · 탭 0 · CR 0)
 - 시험 `scripts/test_coating_mpm_stage3b0_c0_diag.py` (unittest · 시험 먼저 · 짧은 MPM 실행 = 연기 시험 표지) — `python3 scripts/test_coating_mpm_stage3b0_c0_diag.py`
+
+## 10. 발사 기록 (12-15 · 개발 자료 · 판정 없음)
+
+- 1저자 12-15 *"권고대로해"* = 사전 측정 바로 · 진단은 README 좁은 재확인 (FIX3-RECHECK) · r2 봉인을 기다리지 않고 사전 측정 통과 뒤 바로 · `--confirm-dft-notified` = 따로 알리지 않고 제출 직전 cpu-60 사용량 확인으로 대신 (12-07 결정 · 이 진단은 CPU 만).
+- 설치 + 점검 (계산 서버 · 1저자 화면): `CHECK_OK` · Python · NumPy = 3.10.20 · 1.26.4 (r2 와 같음) · 코드 해시 16/16 · cpu-60 사용 20 (붙잡아 둔 Wave 1H 잡 포함) + 요청 8 ≤ 60.
+- 사전 측정: `DRY_BENCH decision=OK_D4_IN pred_hours_d4=14.777112424121894 ratio_48_over_36=1.8043518115214503` → 8 팔 (48칸 D4 포함 · 14.78 h × 1.5 = 22.2 h ≤ 36 h).
+- 발사: 잡 412184 (`s3b0c0dg` · 12-15 21:01 KST 무렵 · `arm_set=with_d4` · 워커 8).
+- 코드 묶음: 보낸 판 sha256 `cd5e7847fd2818705cdef7b4665c3d464920f53a82f211e366a52b8d527ba532` (229,042 B) — 같은 생성기로 다시 만들면 gzip 머리의 만든 시각만 달라 해시가 바뀐다 (내용 16 파일은 같음 · 서버 핀 16/16 · `SELF-239`).
+
