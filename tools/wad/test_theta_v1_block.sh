@@ -14,7 +14,7 @@
 # 진짜: bash · coreutils · git · sha256sum · 실행기 run_gb_theta_uma_ibb.sbatch · 드라이버 gb_theta_uma.py (v1-run · v1-judge) ·
 #   감시 watch_gb_theta_uma_ibb.sh — 저장소 파일 그대로 가짜 origin 에 넣는다
 # 못 하는 것: 진짜 Slurm (--export 전달 · 큐 · 시간 한도 · 장 배정) · 진짜 UMA · GPU · fairchem 체크포인트 로드 · ibb 인증 · push 자격 증명 ·
-#   ibb 홈이 실제로 링크인지 (그럴 때 블록이 멈추는지만 본다) · 진짜 UMA 봉인의 v1-judge 통과 / 못 넘음 — 가짜 LJ 봉인은 v1-judge 가
+#   진짜 체크포인트 경로가 봉인에서 ~ 로 줄어드는지 (LJ 라 안 읽음 · 링크 홈은 s21 · e03 · e03p 가 실제 경로 셸 길만 본다) · 진짜 UMA 봉인의 v1-judge 통과 / 못 넘음 — 가짜 LJ 봉인은 v1-judge 가
 #   거부한다 (끝-끝은 그 거부까지 · 종료 0 / 1 길은 가짜 python3 로 블록 흐름만 본다)
 # =============================================================================
 set -u
@@ -312,6 +312,31 @@ e02() { mk_case e02; run_block "$SUB"   # 블록이 넘기는 목록에서 HOME 
   run_runner "$JID" "$rn" "${keep[@]}"; qrc=$?
   chk "e02 음성 (HOME 없이 넘긴 꼴) — 실행기가 set -u 에서 바로 멈춤 · 잡 폴더 없음 (그래서 블록이 HOME 을 넘긴다)" eval '[ "$qrc" -ne 0 ] && grep -q "HOME: unbound variable" "$CUR/qrun_$JID.log" && [ -z "$(ls -d "$CUR"/home/work/ibb_jobs/gbthv1_* 2>/dev/null)" ]'; }
 
+# ───────────────────────────── 홈이 링크인 기계 (ibb 12-15 실측: 실제 경로 ≠ $HOME 글자 · 블록 ④ 멈춤) — 같은 블록을 실제 경로 HOME 셸에서 낸다
+s21() { mk_case s21 wt; relink_home; run_block "$SUB"
+  chk "s21 음성 (홈이 링크 · 원래 셸 = 논리 HOME — ibb 12-15 그대로) — ④ 멈춤 · sbatch 0" eval 'sub_stop "④" && [ "$(nsb)" = 0 ] && has "깨졌거나 실제 경로가 홈 밖"'; }
+phys_run() {  # phys_run <이름> — 링크 홈 · 블록 (안 고침) 을 HOME=실제 경로로 → 넘긴 --export 그대로 실제 실행기 · 봉인
+  mk_case "$1" wt; relink_home; run_block "$SUB" HOME="$CUR/realhome"
+  chk "$1 ① 제출 블록 (그대로) 을 실제 경로 HOME 셸에서 — 냈다 · --export 의 SRC · REPO · PY · HOME 이 실제 경로" eval '[ "$LAST_RC" = 0 ] && has "✅ 냈다 (gbthv1 $JID)" && [ "$(nsb)" = 1 ] &&
+    grep -qF ",HOME=$CUR/realhome $CUR/realhome/work/wt_gbth/tools/wad/run_gb_theta_uma_ibb.sbatch" "$CUR/mock/sbatch_calls" && grep -qF "SRC=$CUR/realhome/work/wt_gbth/$INP," "$CUR/mock/sbatch_calls" &&
+    grep -qF ",PY=$CUR/realhome/apps/miniforge3/envs/uma/bin/python," "$CUR/mock/sbatch_calls"'
+  local call csv rn kvs qrc J
+  call=$(head -1 "$CUR/mock/sbatch_calls"); csv=$(sed -nE 's/.*--export=([^ ]+).*/\1/p' <<< "$call"); rn=${call##* }
+  IFS=, read -ra kvs <<< "$csv"
+  run_runner "$JID" "$rn" "${kvs[@]}"; qrc=$?; J=$(JDIR)
+  chk "$1 ② 실행기 (넘긴 --export 그대로) — RC 0 · 봉인 · 봉인 안 경로는 ~ 만 (계산 폴더 ~/work/… · 실제 · 논리 홈 글자 0 · LJ 라 체크포인트 경로는 안 적힘)" eval '[ "$qrc" = 0 ] && grep -q "^RC=0 " "$J/done.txt" && [ -s "$J/out/v1_uma_energies.json" ] &&
+    ! grep -qF "$T" "$J/out/v1_uma_energies.json" && grep -qF "\"~/work/ibb_jobs/gbthv1_$JID/" "$J/out/v1_uma_energies.json"'
+  printf '402147 gbrlx010 RUNNING\n' > "$CUR/mock/queue"
+  run_watch "bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb.sh $JID" "$CUR/watch_l.txt"
+  run_watch "bash \$HOME/work/wt_gbth/tools/wad/watch_gb_theta_uma_ibb.sh $JID" "$CUR/watch_p.txt" HOME="$CUR/realhome"
+  chk "$1 ③ 감시 (원래 셸 · 실제 경로 셸 둘 다) — 폴더 ~ · 판정 ✓ · 홈 글자 0" eval 'for w in "$CUR/watch_l.txt" "$CUR/watch_p.txt"; do
+    grep -qx "폴더   ~/work/ibb_jobs/gbthv1_$JID" "$w" && grep -q "^판정   V1 봉인 ✓ · 단일점 15/15" "$w" && ! grep -qF "$T" "$w" || exit 1; done'
+}
+e03() { phys_run e03; run_block "$FET"
+  chk "e03 ④ 회수 블록 (원래 셸 · 논리 HOME) — push · 파일 11 · 봉인 바이트 그대로 · 실제 경로도 ~ · 누출 0" eval '[ "$LAST_RC" = 0 ] && verify_pushed && ! grep -rqF realhome "$CUR/verify/$DSTR" && ! has "$CUR/home" && ! has "$CUR/realhome"'; }
+e03p() { phys_run e03p; run_block "$FET" HOME="$CUR/realhome"
+  chk "e03p ④ 회수 블록 (실제 경로 셸에 남아서) — push · 파일 11 · 누출 0" eval '[ "$LAST_RC" = 0 ] && verify_pushed && ! grep -rqF realhome "$CUR/verify/$DSTR" && ! has "$CUR/home" && ! has "$CUR/realhome"'; }
+
 # ───────────────────────────── 끝-끝: 제출 → 실제 실행기 (LJ) → 감시 (끝 · 도는 중) → 회수 → 판정 (진짜 v1-judge)
 e01() { mk_case e01; run_block "$SUB"
   chk "e01 ① 제출 블록 — 냈다" eval '[ "$LAST_RC" = 0 ] && expect_one'
@@ -422,7 +447,7 @@ j09() { mk_case j09; mk_cloud both; mk_judge_stub; echo x >> "$CUR/cloud/$DSTR/d
 j10() { mk_case j10; mk_cloud both; mk_judge_stub; run_cloud "$JUD" J=$JID SHA=abc
   chk "j10 음성 (SHA 가 64 자 아님) — ① 멈춤" eval 'jud_stop "①" && has "64 자 sha256 이 아니다"'; }
 
-CASES="s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s13b s14 s15 s16 s17 s18 s19 s20 e01 e02 f01 f02 f02b f03 f04 f05 f06 f07 f08 f09 f09b f09c f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 j01 j02 j03 j03b j04 j05 j06 j07 j08 j09 j10"
+CASES="s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s13b s14 s15 s16 s17 s18 s19 s20 s21 e01 e02 e03 e03p f01 f02 f02b f03 f04 f05 f06 f07 f08 f09 f09b f09c f10 f11 f12 f13 f14 f15 f16 f17 f18 f19 f20 f21 j01 j02 j03 j03b j04 j05 j06 j07 j08 j09 j10"
 
 if [ "$MODE" = --mutate ]; then
   MT=(); MV=(); MO=(); MN=()
