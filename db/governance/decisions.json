@@ -18457,6 +18457,69 @@
         "근거_발화": "사용자 2026-12-16 KST '권고대로' — 질문: dict 겉포장 — 결정 (a) 는 '체크포인트 겉포장은 MLIPInferenceCheckpoint 한 종류만 받고 다른 형은 거부' 인데 구현은 일반 dict 겉포장도 옛 길로 받음 · 운영 영향 없음 (진짜 fairchem 2.21.0 은 dict 겉포장을 읽다가 결박 전에 멈춤 · 다른 판은 판 고정에서 막힘) · 이 길은 fairchem 없는 python 의 가짜 UMA 시험이 씀 (원문대로 막으면 relax · θ 시험 대부분을 다시 써야 하고 GL 리뷰 전에 코드가 더 바뀜) · 권고: 지금 꼴로 두고 결정 개정으로 적은 뒤 GL 리뷰에서 '운영에서는 이 길에 닿지 않는다' 를 Codex · agy 둘 다 확인 · 둘 중 하나라도 아니라고 하면 다시 여쭘",
         "decision_digest": "sha256:a667b346f1cec1525c02e044de84f93e98d5522e1db2518ecf66d8ca38dbb677"
       }
+    },
+    {
+      "id": "D-2026-12-16-s6-dopant-pool-audit",
+      "schema_version": 2,
+      "kind": "estimand",
+      "record_kind": "prereg",
+      "scope": "space_battery.htcs.s6_dopant_pool_audit",
+      "slot": "s6_dopant_pool_audit_mp_binaries",
+      "applies_to": {
+        "systems": [
+          "cascade 도펀트 전구체 명단 (91 계획 · 47 완주) 대 MP 안정 이원 화합물 (계열 O · F · Cl · Br · I · N · S)"
+        ],
+        "tasks": [
+          "candidate_pool_audit"
+        ],
+        "methods": [
+          "mp-api summary search (MP 기본 hull · 기록한 DB 판)"
+        ],
+        "use_cases": [
+          "audit"
+        ]
+      },
+      "title": "S6 후보 나열 재현성 감사 (우주배터리 · HTCS 하위 가지 · 1저자 = 사용자) — cascade 명단 대 MP 규칙 기반 안정 이원 화합물 · 결과 전 규칙",
+      "statement": "카드 db/properties/dopant_pool_audit_card_2026_12_16.json 이 내용이다 — 규칙 R1–R7 (이원 {M, X} · 계열 일곱 기본 / 셋 변형 · M = 금속 · 준금속 67 에서 Li · Tc · Pm · 독성 여섯 뺀 58 · MP 기본 hull 위 ≤ 1e-6 eV/atom (값 없음은 안정 아님) · deprecated 뺌 · 단계 = 화합물 · 쌍 · 원소) · 비교 명단 91 (기본) / 47 · 보고량 ①–④ (로드맵 S6) · 판정 = 기본 설정 쌍 단계 ③ ≤ 9 '실질 동치' / ≥ 10 '누락 열 이상' (라벨 · 넓히기는 사용자가 따로) · 규모 100–1000 확인 · 민감도 (0.025 · 0.05 · ICSD 대응만 · 독성 끔 · 셋 계열 · 47) 는 보고만 · 판독 도구 tools/cascade/dopant_pool_audit.py audit 는 이 결정이 active 이고 card_sha256 이 같을 때만 돈다.",
+      "rationale": "사용자 2026-12-16 's6을 먼저해보고' (HTCS 요소 1 = 규칙 기반 후보 목록을 재는 일 · 로드맵 S6) · 'htcs를 우주배터리 하위로 용훈 포메이션 조정해줘'. 규칙을 결과 전에 박는다 (CLAUDE.md 계산 규율 · 마감 규율). 명단은 파일 확인으로 47 이 아니라 91 계획 명단이 큐레이션이다 (47 = 06-29 완주 부분집합).",
+      "decision_state": "proposed",
+      "results_seen": false,
+      "results_seen_note": "MP 조회 0 건 · 우리 명단 두 파일과 로드맵 문구만 봤다 · 결과 전 예상 (판정은 거의 확실히 '③ ≥ 10') 을 카드 §4 에 적었다",
+      "card": "db/properties/dopant_pool_audit_card_2026_12_16.json",
+      "card_sha256": "e7a9937875e416c12c739bf1275e2bcfce97f4a2c31f2a120a339acd1392431c",
+      "evidence": [
+        "kb/projects/screening_roadmap_2026_07.md",
+        "kb/concepts/htcs.md",
+        "db/properties/cascade_pool_accounting.csv",
+        "kb/projects/space_battery_track_2026_11_29.md"
+      ],
+      "reopen_criteria": [
+        "MP DB 판이 바뀌고 우주 HTCS 카드가 새 판 목록을 요구할 때 (같은 규칙 · 새 기록)",
+        "이 카드의 무효 조건이 결과 뒤에 드러날 때",
+        "규칙 (계열 · 독성 · 단계 · 문턱) 을 바꿔 다시 세는 것은 재개 사유가 아니다 — 새 카드"
+      ],
+      "track": {
+        "name": "우주배터리 · HTCS 하위 가지 (S6)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-16",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "proposed",
+      "status_history": [
+        {
+          "at": "2026-12-16",
+          "state": "proposed",
+          "by": "claude",
+          "note": "초안 · MP 조회 0 건 · 사용자 결정 다섯 칸 (카드 §10 · 음이온 계열 · 비교 명단 · 판정 단계 · 독성 목록 · 안정) 비준 대기 · 받기 (gabia) 는 규칙과 무관해 비준 전에 돌려도 된다 · 판독은 비준 뒤"
+        }
+      ],
+      "_note": "proposed — 비준 대기. 비준하면 decision_state → active · ratification 을 단다. 카드를 고치면 card_sha256 도 같이 바꾼다 (판독 도구가 대조한다)."
     }
   ]
 }

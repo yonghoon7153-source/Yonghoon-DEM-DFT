@@ -1,0 +1,171 @@
+{
+  "schema": "estimand_card/v1",
+  "kind": "estimand",
+  "record_kind": "prereg",
+  "date": "2026-12-16",
+  "status": "proposed — 규칙 초안 (사용자 결정 다섯 칸 §10 · 비준 전 판독 금지 · MP 조회 0 건)",
+  "track": {
+    "name": "우주배터리 · HTCS 하위 가지 · S6 도펀트 풀 감사",
+    "first_author": "사용자",
+    "why_here": "사용자 2026-12-16 's6을 먼저해보고' · 'htcs를 우주배터리 하위로 용훈 포메이션 조정해줘' — 허브 kb/projects/space_battery_track_2026_11_29.md §4 · §6"
+  },
+  "decision": "D-2026-12-16-s6-dopant-pool-audit",
+  "results_seen": false,
+  "results_seen_note": "MP 조회 0 건 (스냅숏 없음). 본 것은 우리 명단 두 파일 (91 · 47) 과 로드맵 S6 문구뿐이다.",
+  "citable": false,
+  "제목": "S6 후보 나열 재현성 감사 — cascade 명단 (91 계획 · 47 완주) 대 MP 규칙 기반 이원 화합물 나열",
+
+  "0_배경": [
+    "로드맵 S6 (kb/projects/screening_roadmap_2026_07.md §3 S6 · §2b 판정 2 · §2c(b)) — '큐레이션 47 vs 규칙 기반 자동 나열'. 7 월에 적었고 실행하지 않았다.",
+    "HTCS 정의 (kb/concepts/htcs.md §1) 의 요소 1 (규칙 기반 후보 목록) 이 cascade 에서 약하다 — S6 가 그 칸을 잰다.",
+    "⚠ 명단 정정 (결과 전 · 파일로 확인): cascade 의 큐레이션은 47 이 아니라 **91 계획 명단**이다 — 산화물 37 · 불화물 10 · 염화물 19 · 황화물 11 · 브로민화물 5 · 질화물 5 · 아이오딘화물 4 (db/properties/cascade_pool_accounting.csv · master_batch_273.sh PHASE_1A/1B · 91 개 다 이완 끝 = db/properties/cascade_all_302_2026_08_25.csv). 47 은 06-29 에 축을 다 채운 산화물 + 불화물 부분집합이다 (db/properties/cascade_v23_all_20260629_47species.csv · 37 + 10). 로드맵이 '47' 이라 쓴 것은 그때 보던 표의 크기다."
+  ],
+
+  "1_무엇을_원하는가": "cascade 가 고른 도펀트 전구체 명단이 'MP 에서 규칙으로 뽑은 안정 이원 화합물 나열' 을 얼마나 덮는지 — 겹침 · 우리가 안 본 것 · 규칙에 안 잡히는데 우리가 넣은 것과 그 크기.",
+
+  "1b_설계_선언": {
+    "substitution_mode": "해당 없음 — 계산 없는 목록 감사다. 명단의 한 줄 = 도펀트 전구체 화합물 하나 (cascade 의 단위).",
+    "host": "Li₆PS₅Cl (LPSCl) — 원소 Li · P · S · Cl",
+    "비교_명단": {
+      "91": "db/properties/cascade_all_302_2026_08_25.csv 의 dopant 열 → tools/cascade/cascade_ids.py base_species (+Clrich 변형은 그 화학종 하나로 접는다) · 91 화학종",
+      "47": "db/properties/cascade_v23_all_20260629_47species.csv 의 dopant 열 → 같은 접기 · 47 화학종"
+    },
+    "명단_해시 (결과 전 봉인)": {
+      "db/properties/cascade_all_302_2026_08_25.csv": "0d9a839e2dc208d8b020ab73087f068bf91a4c1d6fefa81090b762667f265c30",
+      "db/properties/cascade_v23_all_20260629_47species.csv": "15be321fb779e0629b96dda60bc2686ed9a8ee85c2fcdd7547c20f76253d04f8",
+      "tools/cascade/cascade_ids.py": "81bc81e6b6c1312f77cdb2f7793c1994c781154e8056e31938b806354b26a45c"
+    }
+  },
+
+  "1c_이_감사가_답하지_않는_것": [
+    "도펀트가 좋은지 · 들어가는지 · 성능 — 목록이 덮는 범위의 사실만 낸다.",
+    "음이온 자리 도펀트를 Li 염으로 넣는 길 (Li₂Se · LiBr · LiI 로 S · Cl 자리를 바꾸는 것) — 규칙의 M 이 양이온 원소라 이 축은 못 본다. 명단의 Li 화합물 일곱 (Li₂O · LiF · LiCl · LiBr · LiI · Li₃N · Li₂S) 은 그래서 ④ 로 간다.",
+    "삼원 이상 전구체 · 혼합 음이온 전구체 · 비화학량 · 표면 화학 — 이원만 센다.",
+    "MP 에 없는 화합물 · MP hull 이 틀린 경우 — MP 기본 hull (기록한 DB 판) 을 그대로 믿는다."
+  ],
+
+  "2_규칙 (자동 나열 · 정의)": {
+    "R1_이원": "MP summary 문서 중 원소가 정확히 둘 {M, X} 이고 X 가 아래 음이온 계열에 든 것.",
+    "R2_음이온_계열": {
+      "기본 (권고 · §10 Q1)": ["O", "F", "Cl", "Br", "I", "N", "S"],
+      "로드맵 문구 그대로 (변형 · 보고만)": ["O", "F", "Cl"],
+      "이유": "91 명단이 일곱 계열이다 — 같은 계열 안에서 견줘야 ④ 가 '계열이 달라서' 로 부풀지 않는다. 로드맵은 47 (O · F) 을 보던 7 월 문구다."
+    },
+    "R3_M_원소_집합": {
+      "금속_및_준금속 (Z ≤ 83 · 명시 목록)": ["Li", "Be", "B", "Na", "Mg", "Al", "Si", "K", "Ca", "Sc", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zn", "Ga", "Ge", "As", "Rb", "Sr", "Y", "Zr", "Nb", "Mo", "Tc", "Ru", "Rh", "Pd", "Ag", "Cd", "In", "Sn", "Sb", "Te", "Cs", "Ba", "La", "Ce", "Pr", "Nd", "Pm", "Sm", "Eu", "Gd", "Tb", "Dy", "Ho", "Er", "Tm", "Yb", "Lu", "Hf", "Ta", "W", "Re", "Os", "Ir", "Pt", "Au", "Hg", "Tl", "Pb", "Bi"],
+      "준금속으로_넣은_것": ["B", "Si", "Ge", "As", "Sb", "Te"],
+      "M_이_못_되는_것": "비금속 H · C · N · O · F · P · S · Cl · Se · Br · I 와 비활성 기체 — 이원 상대가 비금속이면 분자 화합물 (SO₂ · NF₃ · IF₅ …) 이라 양이온 도펀트 전구체가 아니다.",
+      "호스트_제외": "로드맵 '호스트 6원소' 는 정의가 없다 — {Li, P, S, Cl, O, F} (LPSCl 넷 + 음이온 O · F) 로 읽는다. 금속 · 준금속 조건 뒤에 실제로 걸리는 것은 **Li 하나**다 (P · S · Cl · O · F 는 이미 M 이 못 된다). 그래서 어느 읽기든 결과가 같다.",
+      "방사성_제외": ["Tc", "Pm", "Z ≥ 84 전부 (목록 밖)"],
+      "독성_제외 (권고 · §10 Q4)": ["Be", "Cd", "Hg", "Tl", "Pb", "As"],
+      "독성_변형 (보고만)": "독성 제외 없음 — 목록이 판정을 숨기지 않게 같이 센다",
+      "결과": "기본 집합 = 67 − Li − Tc − Pm − 독성 6 = 58 원소"
+    },
+    "R4_안정": {
+      "기본": "MP 기본 hull 의 energy_above_hull ≤ 1e-6 eV/atom (hull 위) · 기록한 DB 판",
+      "없는_값": "energy_above_hull 이 없으면 (None) 'hull 없음' — 안정으로 세지 않는다 (0 으로 읽지 않는다 · 따로 센다)",
+      "민감도 (보고만 · 판정 안 함)": ["≤ 0.025 eV/atom", "≤ 0.05 eV/atom", "hull 위 + theoretical == false (ICSD 대응 있는 것만)"]
+    },
+    "R5_빼는_문서": "deprecated == true 는 뺀다 · 값이 없으면 (deprecated · elements · composition_reduced · material_id) 판독이 멈춘다 (빈칸을 기본값으로 메우지 않는다) · energy_above_hull 없음은 R4 대로 따로 센다 · theoretical 없음은 ICSD 변형에서만 빼고 그 수를 센다.",
+    "R6_세는_단계": {
+      "화합물": "환원 조성 (M 수 · X 수 · 최대공약수로 나눔) — Fe₂O₃ 와 Fe₃O₄ 는 둘",
+      "쌍 (권고 판정 단계 · §10 Q3)": "(M, X) — Fe₂O₃ 와 Fe₃O₄ 는 (Fe, O) 하나 · Cr₂O₃ 와 CrO₃ 도 하나",
+      "원소": "M — 계열을 안 본다",
+      "왜_쌍": "도펀트의 화학 = 양이온 M + 같이 들어가는 음이온 X 다. 화합물 단계는 같은 쌍의 산화수 · 아산화물 (Cs₁₁O₃ 류) 로 부풀고, 원소 단계는 음이온 선택 (염화물 19 개) 을 통째로 안 본다."
+    },
+    "R7_명단_맞추기": "명단 화학식을 원소 · 개수로 풀어 같은 환원 조성 키로 견준다 (문자열이 아니라 조성). +Clrich 는 base_species 로 접는다."
+  },
+
+  "3_이_계에서_잘_정의되는가": [
+    "MP 판에 묶인다 — 같은 규칙도 DB 판이 바뀌면 수가 바뀐다. 판 문자열 (get_database_version) 이 없으면 무효.",
+    "MP 기본 hull 은 GGA/GGA+U/r²SCAN 혼합 규약을 판마다 바꿔 왔다 — 그 판의 기본값을 그대로 쓰고, 규약을 우리가 고르지 않는다.",
+    "GNoME 묶음: summary 검색에 include_gnome 매개변수가 있으면 false 로 둔다 (MP 본 데이터만) · 매개변수가 없으면 기록만.",
+    "같은 문서가 두 계열에서 올 수 있다 (예: Cl₂O 는 O 와 Cl 둘 다) — material_id 로 하나로 친다. 그런 문서는 M 이 비금속이라 어차피 빠진다.",
+    "규칙만으로 정해지는 양이다 — 선택 · 집계 규칙이 여럿인 곳 (단계 · 계열 · 독성) 은 §10 에서 하나를 고르고 나머지는 보고만 한다."
+  ],
+
+  "4_판정_문턱 (결과 전 · 로드맵 S6 그대로)": {
+    "보고량": "① N_auto (단계별) ② 겹침 (명단 ∩ 자동) ③ 자동에 있는데 명단에 없는 것 ④ 명단에 있는데 규칙에 안 잡히는 것 — 이유와 함께 (호스트 Li · 독성 · 계열 밖 · MP 에 그 조성이 hull 위가 아님 (그 문서의 E_hull) · MP 스냅숏에 같은 조성 없음)",
+    "판정 (기본 설정 = 일곱 계열 · 91 명단 · 쌍 · hull 위 · 독성 여섯)": {
+      "③ ≤ 9": "'큐레이션은 규칙 기반 나열과 실질 동치 (쌍 단계)' 라 쓸 수 있다",
+      "③ ≥ 10": "'누락이 열 이상 — §2c(b) 를 1 순위로 올릴 근거' — 라벨일 뿐이다. 풀을 실제로 넓히는 것 (계산) 은 사용자가 따로 정한다 (자동 아님).",
+      "로드맵_문구": "로드맵은 '한 자릿수 / 수십' 으로 적었다 — 10–19 의 틈이 있어서 경계를 9 / 10 으로 박는다."
+    },
+    "규모_확인": "기본 설정의 N_auto (쌍) 가 100 ≤ N ≤ 1000 이면 '10²–10³ 확인' (로드맵 §2b 판정 2 의 근거) · 밖이면 그 수를 그대로 적는다 (실패 아님).",
+    "결과_전_예상 (명단만 보고 적는다)": "91 명단의 양이온 원소는 Li 를 빼면 36 (As 포함) 이고 기본 집합은 58 원소다 — 원소 단계 ③ 만으로도 20 을 넘기 쉽다 (알칼리 K · Rb · Cs · 란타넘족 여럿 · 백금족 · Au · Bi · Te 가 명단에 없다). 쌍 단계 ③ 은 그보다 훨씬 크다 (명단 쌍은 Li · As 빼고 82). ⇒ 판정은 거의 확실히 '③ ≥ 10' 이다. 이 감사의 쓸모는 판정보다 **목록과 크기**다 — 우주 HTCS 카드의 후보 목록 (HTCS 요소 1) 재료가 된다."
+  },
+
+  "5a_나오면_말할_수_있는_것": [
+    "'규칙 R1–R7 (MP <판>) 로 뽑은 안정 이원 화합물은 쌍 N 개 · 그중 cascade 91 명단이 덮는 것 K 개' — 판 · 규칙 이름을 붙여서",
+    "'cascade 명단에 없는 쌍 · 원소 목록' — 덮은 범위의 사실로"
+  ],
+  "5b_나와도_말하지_않을_것": [
+    "N_auto 를 '우리가 스크리닝한 후보 수' 로 쓰지 않는다 (로드맵 S6 금지 — 감사 결과이지 실행 결과가 아니다).",
+    "③ 을 '좋은 도펀트를 놓쳤다' 로 쓰지 않는다 — 성능 주장이 아니다.",
+    "MP hull 위 = 합성 가능 · 살 수 있음 · 무독성으로 쓰지 않는다.",
+    "MP DB 판 없이 수를 인용하지 않는다.",
+    "91 계획 명단을 '큐레이션 47' 로 부르지 않는다 (47 은 06-29 완주 부분집합).",
+    "이 감사를 발견 · 신물질 주장으로 쓰지 않는다."
+  ],
+
+  "6_무효_조건": [
+    "MP DB 판 문자열이 없다",
+    "UA 고정 요청이 0 건이다 (브라우저 UA 를 끼운 길로 요청이 갔는지 확인 못 함 — CLAUDE.md MP 절)",
+    "일곱 계열 중 하나라도 결과가 비었거나 조회가 실패했다",
+    "R5 에서 멈추는 값 (deprecated · elements · composition_reduced · material_id) 이 한 문서라도 없다",
+    "스냅숏 SHA256SUMS 가 맞지 않는다",
+    "카드 sha256 이 결정 원장의 card_sha256 과 다르거나 결정이 active 가 아니다 (판독 도구가 멈춘다)"
+  ],
+
+  "7_규약_대조_30초": {
+    "찾아본_곳": "kb/projects/screening_roadmap_2026_07.md S6 · tools/cascade/build_screening_funnel.py (pool_provenance · '47 은 큐레이션') · db/properties/cascade_pool_accounting.csv (91 계획) · db/properties/cascade_pool_audit_v2.json (축 완성도 감사 — 다른 질문) · tools/cascade/cascade_ids.py (+Clrich 접기) · CLAUDE.md MP 절 (UA · uma env)",
+    "결과": "같은 보고량의 카드 · 결정 없음 · db/properties/dopant_pool_audit.json 없음 (12-16)."
+  },
+
+  "8_비용과_순서": {
+    "받기": "gabia CPU · MP 조회 일곱 번 (계열마다 한 번 · 몇 분) · 규칙과 무관한 상위집합 (원소 둘 · 계열 원소 포함 · 필드 아홉) → db/raw/dopant_pool_audit_2026_12_16/gabia/ + SHA256SUMS · 계산 0",
+    "판독": "여기 (클라우드) · 표준 라이브러리 · 초 단위 · **결정이 active 가 된 뒤에만** (도구가 결정 상태 · 카드 해시를 본다)",
+    "도구": "tools/cascade/dopant_pool_audit.py (fetch · verify · audit · --selftest 음성 포함)",
+    "순서": "카드 · 결정 (proposed) · 도구 커밋 → gabia 받기 블록 (규칙과 무관 · 비준 전에 돌려도 된다 · verify 는 계열별 문서 수만 찍고 규칙을 안 건다) → 사용자 비준 → audit → 결과 기록"
+  },
+
+  "9_닫는_조건 (결과 전)": {
+    "닫힘": "기본 설정의 audit 결과 (db/properties/dopant_pool_audit.json · 판정 라벨 · 목록 · 민감도 · 금지 문장) 가 커밋되면 S6 은 닫힌다.",
+    "재개_조건": "① MP DB 판이 바뀌고 우주 HTCS 카드가 새 판의 목록을 요구할 때 (같은 규칙 · 새 판 · 새 기록) ② 이 카드의 무효 조건이 결과 뒤에 드러날 때.",
+    "재개_사유가_아닌_것": "규칙 (계열 · 독성 · 단계 · 문턱) 을 바꿔 다시 세는 것 — 그건 새 카드다 (우주 HTCS 카드가 자기 규칙을 정한다)."
+  },
+
+  "machine (도구가 읽는 칸 · 위 §2 와 같아야 한다 — 도구가 대조한다)": {
+    "anions_primary": ["O", "F", "Cl", "Br", "I", "N", "S"],
+    "anions_variant": ["O", "F", "Cl"],
+    "rosters": {"91": "db/properties/cascade_all_302_2026_08_25.csv", "47": "db/properties/cascade_v23_all_20260629_47species.csv"},
+    "roster_primary": "91",
+    "level_primary": "pair",
+    "host": ["Li", "P", "S", "Cl", "O", "F"],
+    "radioactive": ["Tc", "Pm"],
+    "toxic": ["Be", "Cd", "Hg", "Tl", "Pb", "As"],
+    "ehull_tol": 1e-06,
+    "ehull_sensitivity": [0.025, 0.05],
+    "verdict_equiv_max": 9,
+    "scale_range": [100, 1000]
+  },
+
+  "10_사용자_결정_칸 (비준 때)": {
+    "Q1_음이온_계열": "일곱 {O, F, Cl, Br, I, N, S} (권고 — 91 명단과 같은 계열) / 셋 {O, F, Cl} (로드맵 문구) — 고르지 않은 쪽은 보고만",
+    "Q2_비교_명단": "91 계획 명단 (권고 — 실제 큐레이션) / 47 완주 부분집합 — 고르지 않은 쪽은 보고만",
+    "Q3_판정_단계": "쌍 (M, X) (권고) / 화합물 / 원소 — 셋 다 보고",
+    "Q4_독성_목록": "Be · Cd · Hg · Tl · Pb · As (권고) / 다른 목록 — '독성 제외 없음' 은 늘 같이 보고",
+    "Q5_안정": "MP 기본 hull 위 (≤ 1e-6 eV/atom) (권고) — 0.025 · 0.05 · ICSD 대응만 은 보고만"
+  },
+
+  "출처": [
+    "kb/projects/screening_roadmap_2026_07.md §2b · §2c · §3 S6",
+    "kb/concepts/htcs.md §1 · §6",
+    "kb/methodology/cascade_pipeline_anatomy_2026_08_13.md (PHASE_1A 37 · PHASE_1B 54)",
+    "db/properties/cascade_pool_accounting.csv (91 계획 → 89 점수 → 91 이완)"
+  ],
+
+  "status_history": [
+    {"at": "2026-12-16", "state": "proposed", "by": "agent", "note": "초안 — 사용자 's6을 먼저해보고' · 비교 명단을 91 로 바로잡음 (파일 확인) · 결과 전 예상 적음 · MP 조회 0 건 · 결정 다섯 칸 (§10) 비준 대기"}
+  ]
+}
