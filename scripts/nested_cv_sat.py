@@ -43,7 +43,7 @@ DELTA_GRID = np.round(np.linspace(0.0, 0.10, 6), 4)
 
 
 # Per-seed simulation anomalies — actual σ inconsistent with same-design
-# siblings.  Justified case-by-case in CLAUDE.md (2026-05-28 audit):
+# siblings.  Justified case-by-case (2026-05-28 audit) in docs/claude_md_archive/sigma_ionic_sat_blend_20260528.md and sigma_ionic_outlier_landscape_20260528.md:
 #   input_particulate_12_S3: σ_act=0.020 vs 5 siblings 0.030–0.045 at same
 #       (φ,CN,r_SE) → σ_act ≈ half of sibling median, isolated anomaly.
 #       FILE KEPT on disk → must remain in _EXCLUDED_NAMES.

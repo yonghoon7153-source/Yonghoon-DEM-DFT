@@ -6,7 +6,7 @@ single-species packing density) and the 3D-calibrated interaction coefficients.
 A naive "3D" run with LOOSE rigid AM (3D-RCP 0.64) + UNSHIELDED plastic SE (Minnmann
 0.90) put the dip at the SE-rich end -- but that AM/SE density MISMATCH is unphysical:
 in a real composite the SE is LOAD-SHIELDED by the percolating AM skeleton at AM-rich
-(CLAUDE.md: composite SE overlap 1.75% vs pure-SE 11-12%), so the composite SE packs
+(docs/claude_md_archive/ese_calibration_real9_20260606.md: composite SE overlap 1.75% vs pure-SE 11-12%), so the composite SE packs
 RIGID-LIKE (~beta_AM), not plastic-dense.  With shielding, AM and SE pack SIMILARLY at
 AM-rich -> the Furnas dip returns to AM-rich (as it does for UNIFORM rigid 3D-RCP too).
 This script shows: (1) uniform rigid 3D-RCP -> AM-rich dip; (2) load-shielded composite

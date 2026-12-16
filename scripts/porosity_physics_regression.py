@@ -100,7 +100,7 @@ def features(r):
 
     # (2) Bazzoun SE-fill: SE seats in AM interstices; rises with lam_SE & SE vol.
     #     The project DEM data shows the SE-size effect FLIPS sign with
-    #     composition (CLAUDE.md size-effect note): SE-rich -> bigger SE packs
+    #     composition (size-effect note, docs/claude_md_archive/dem_porosity_outliers_20260609.md): SE-rich -> bigger SE packs
     #     denser (load-bearing, less jamming); AM-rich -> smaller SE fills the
     #     skeleton voids better (Bazzoun).  The pair {se_fill, lam_SE_sat}
     #     reproduces the crossover: net size term = sat*(b1*se_solid + b2),

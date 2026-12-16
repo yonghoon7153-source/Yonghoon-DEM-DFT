@@ -1,7 +1,7 @@
 ---
 title: RQ — 앵커 대기 목록 (§F1: 앵커 없으면 훅만, 날조 금지)
 created: 2026-08-11
-updated: 2026-08-11
+updated: 2026-12-16
 type: research-question
 tags: [review, electrochem, additive]
 sources: [CLAUDE.md, docs/digest_model_application_backlog.md, docs/nca_material_preset.md]
@@ -25,7 +25,7 @@ feedsInto: 각 항목의 배선 재개 (앵커 확보 시 해당 훅 활성화)
 §F1 (날조 금지) 는 값 없는 배선을 **훅**으로만 두게 한다.  대기 항목을 잃어버리면
 앵커가 나타나도 배선이 재개되지 않는다 — 이 카드가 그 큐다.
 
-## 대기 항목 (불변 목록, CLAUDE.md 2026-07-23/08-06 절)
+## 대기 항목 (불변 목록, CLAUDE.md 2026-07-23/08-06 절 → 07-23 두 절 전문 = `docs/claude_md_archive/session_15_features_20260723.md` · `docs/claude_md_archive/overnight_field_frame_additive_audit_v3ml_20260723.md`)
 - **Joule ΔT 앵커** — hot-spot v2 는 Eₐ-free 로 설계 (LPSCl 분해-율 Eₐ 문헌 부재를
   리서치로 확인, 날조 회피).  실측 ΔT 가 오면 맵→온도 결합.
 - **코팅 √N shape 배수** — coating_presets(LNO/LZO…) 는 셀렉터만; LZO/Li₃PO₄ 배수 대기.

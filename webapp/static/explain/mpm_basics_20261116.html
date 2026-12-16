@@ -230,7 +230,7 @@ details.qa{break-inside:avoid}
 <h3 id="qa-a">가. 원리 · 우리 틀</h3>
 <details class="qa" id="q1"><summary><span class="qno">Q1</span><span class="qt">물질점 하나가 실제 분말 입자 하나인가요?</span><span class="qd">06-17</span></summary><div class="ans">
 <p>아니다.  물질점은 연속된 재료의 작은 영역을 대표하는 계산점이다.  우리 3D MPM 은 SE 입자 하나를 여러 물질점으로 채운다 — 512 격자 런에서 물질점이 약 1.15 × 10⁸ 개였다.  점 사이의 빈 공간도 기공이 아니다: 기공률은 판 높이와 고체 부피로 센다.</p>
-<p class="src">근거: CLAUDE.md "512 GRID-CONVERGENCE (2026-06-17)" · <code>scripts/mpm3d_compaction.py</code></p>
+<p class="src">근거: <code>docs/claude_md_archive/dem_mpm_scaffold_20260616.md</code> "512 GRID-CONVERGENCE (2026-06-17)" · <code>scripts/mpm3d_compaction.py</code></p>
 </div></details>
 <details class="qa" id="q2"><summary><span class="qno">Q2</span><span class="qt">우리 MPM 에서는 입자 모양이 정말 바뀌나요?</span><span class="qd">06-08 · 06-22</span></summary><div class="ans">
 <p>바뀐다.  SE 를 von Mises (J2) 소성 연속체로 풀어, 입자가 납작해지고 빈 곳으로 흘러 들어간다.  2D 결과의 형상 (중심은 남고 경계가 평평해짐) 이 SEM 단면과 맞았다 (정성 비교).</p>
@@ -251,7 +251,7 @@ details.qa{break-inside:avoid}
 <details class="qa" id="q5"><summary><span class="qno">Q5</span><span class="qt">SE 영률을 실제 값 대신 1.53 GPa 로 낮춘 이유는?</span><span class="qd">06-06</span></summary><div class="ans">
 <p>실제 SE 영률은 우리 DFT 22.06 GPa (문헌 22–24 GPa) 다.  그런데 연속체 MPM 은 분말 압밀의 입자 재배열 · 입계 미끄럼 · 미세 파괴를 담지 못한다.  실제 E (24 GPa) 로 두면 순수 SE 가 300 MPa 에서 기공 33–38 % 에 멈췄다 (너무 뻣뻣함).  낮춘 E 가 그 빠진 기전을 대신한다 — DEM 도 같은 이유로 18 배 낮춘다 (1.35 GPa).</p>
 <p>낮춘 E 는 물성이 아니라 보정값이다.  이 연화가 접촉 표현의 한계와 얼마나 관련되는지는 가설로 두고, 재설계 트랙이 2D 시험으로 가른다 (<a href="#q20">Q20</a>).  실제 E 에 부피 캡을 더하는 길은 실패했다 (<a href="#q17">Q17</a>).</p>
-<p class="src">근거: CLAUDE.md frame [2] · "E_eff CROSS-VALIDATED by independent true-plastic MPM (2026-06-06)" · <code>docs/reviews/dem_redesign_direction_20261109/briefing_ko.md</code> §1</p>
+<p class="src">근거: CLAUDE.md frame [2] · <code>docs/claude_md_archive/ese_calibration_real9_20260606.md</code> "E_eff CROSS-VALIDATED by independent true-plastic MPM (2026-06-06)" · <code>docs/reviews/dem_redesign_direction_20261109/briefing_ko.md</code> §1</p>
 </div></details>
 <details class="qa" id="q6"><summary><span class="qno">Q6</span><span class="qt">포아송비 ν 를 0.49 로 둔 이유는?</span><span class="qd">06-16</span></summary><div class="ans">
 <p>E 를 낮추면 부피 탄성률 K 까지 낮아진다 (ν 0.30 이면 K 1.27 GPa).  그러면 SE 가 부피로 짓눌려 기공률 0 % 까지 과압축됐다.  ν 0.49 이면 K = E / (3(1 − 2ν)) = 25.5 GPa 로 우리 DFT 체적탄성률 B₀ 26.23 GPa 와 −2.8 % 차이이고, 전단 탄성률만 무르다 (μ 0.51 GPa).  즉 연화는 전단에만 두고 부피는 실제에 가깝게 둔다 = 부피를 지키며 흐르는 소성 흐름.</p>
