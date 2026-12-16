@@ -366,3 +366,47 @@ def test_codex63_partial_enrich_negative_cache_and_loopback_guard(monkeypatch, t
     assert r_429.status_code == 429 and r_429.get_json().get("throttled") is True
     with web_app._rate_limit_lock:
         web_app._rate_limit_hits.clear()
+
+
+def test_codex63_r2_macro_single_flight_and_non_overlapping_cache_headers(monkeypatch):
+    """gpt-6.3-astra R2 P1-7 & P1-10: /api/live-macro 동시 요청 단일화(8요청 -> 1호출) 및 _headers 중복 Cache-Control 제거."""
+    import threading
+    import time as _t
+    import freeze as F
+    from krx_desk import collector
+
+    # 1) Non-overlapping Cache-Control rules in Cloudflare Pages _headers
+    hdr = F.headers_file("default-src 'self'")
+    assert "/static/*\n" not in hdr
+    assert "/static/js/*\n  Cache-Control: public, max-age=300, must-revalidate" in hdr
+    assert "/static/css/*\n  Cache-Control: public, max-age=300, must-revalidate" in hdr
+
+    # 2) Single-flight lock coalesces 8 concurrent /api/live-macro cache-miss requests into 1 upstream call
+    calls = []
+
+    def _slow_macro():
+        calls.append(1)
+        _t.sleep(0.12)
+        return {"updated_at": "2026-12-16 13:50", "indices": [], "breadth": {}}
+
+    monkeypatch.setattr(collector, "fetch_macro_and_breadth", _slow_macro)
+    web_app._live_macro_cache["ts"] = 0.0
+    web_app._live_macro_cache["data"] = None
+
+    statuses = []
+    barrier = threading.Barrier(8)
+
+    def _worker():
+        c = web_app.app.test_client()
+        barrier.wait()
+        r = c.get("/api/live-macro")
+        statuses.append(r.status_code)
+
+    threads = [threading.Thread(target=_worker) for _ in range(8)]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+
+    assert statuses == [200] * 8
+    assert len(calls) == 1  # Coalesced cleanly into a single upstream fetch!

@@ -275,11 +275,28 @@ def upsert_ohlcv_batch(rows: Iterable[tuple[str, str, int, int, int, int, int]],
     return len(data)
 
 
-def replace_ohlcv_for_code(code: str, rows: Iterable[tuple[str, str, int, int, int, int, int]], db_path: Path = DB_PATH) -> int:
-    """수정주가·액면분할·병합 등으로 과거 종가 기준이 바뀐 종목의 일봉을 5년치 전체로 원자 교체."""
-    data = list(rows)
-    if not data:
-        return 0
+def replace_ohlcv_for_code(
+    code: str,
+    rows: Iterable[tuple[str, str, int, int, int, int, int]],
+    db_path: Path = DB_PATH,
+    min_rows: int = 25,
+) -> int:
+    """수정주가·액면분할·병합 등으로 과거 종가 기준이 바뀐 종목의 일봉을 검증 후 원자 교체.
+
+    Codex 6.3 R2 P0-3: 부분 응답·타 종목 혼입·중복 일자로 기존 5년 이력이 삭제되지 않도록
+    DELETE 실행 전에 종목코드·유효 가격·중복 제거·최소 건수(min_rows)를 엄격 검증합니다.
+    """
+    dedup: dict[str, tuple[str, str, int, int, int, int, int]] = {}
+    for row in rows:
+        if not row or len(row) < 7:
+            continue
+        r_code, td, o, h, l, c, v = row[0], str(row[1]), int(row[2]), int(row[3]), int(row[4]), int(row[5]), int(row[6])
+        if r_code != code or len(td) != 10 or c <= 0:
+            continue
+        dedup[td] = (r_code, td, o, h, l, c, v)
+    clean = [dedup[k] for k in sorted(dedup.keys())]
+    if len(clean) < max(1, int(min_rows)):
+        raise ValueError(f"Incomplete rebase OHLCV for {code}: got {len(clean)} < required {min_rows}")
     with get_conn(db_path) as conn:
         conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
         conn.executemany(
@@ -288,9 +305,9 @@ def replace_ohlcv_for_code(code: str, rows: Iterable[tuple[str, str, int, int, i
             (code, trade_date, open, high, low, close, volume)
             VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
-            data,
+            clean,
         )
-    return len(data)
+    return len(clean)
 
 
 def get_recent_ohlcv_closes(before_date: str, lookback_days: int = 25, db_path: Path = DB_PATH) -> dict[str, dict[str, int]]:

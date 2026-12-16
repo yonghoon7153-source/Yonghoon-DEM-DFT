@@ -6,7 +6,7 @@
     <p class="page-sub">시장 체온·수급 → 업종 강약 → 재무·기술 상위 종목 → 오늘의 국장 만화까지 한 흐름으로 읽습니다. <span class="muted">(교육·참고용 · 투자 권유 아님)</span></p>
   </div>
   <div class="mono muted" style="font-size:var(--fs-2xs);">
-    거래일 기준 {{ S.meta.as_of_date }} · 갱신 {{ S.meta.generated_at }}
+    거래일 기준 {{ S.meta.as_of_date }}{% if S.meta.quotes_updated_at %} · 종목 시세 {{ S.meta.quotes_updated_at }}{% endif %} · 분석 {{ S.meta.generated_at }}
   </div>
 </div>
 

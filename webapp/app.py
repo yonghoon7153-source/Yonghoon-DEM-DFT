@@ -277,7 +277,8 @@ def home():
 @app.route("/screener")
 def screener():
     snap = C.load_snapshot()
-    sectors = [s["sector"] for s in snap.get("sectors", [])]
+    sec_by_mkt = (snap.get("meta") or {}).get("sectors_by_market") or {}
+    sectors = sec_by_mkt.get("ALL") or [s["sector"] for s in snap.get("sectors", [])]
     return render_template(
         "screener.html",
         active="screener",
@@ -558,21 +559,34 @@ def api_palette():
     return jsonify({"items": C.palette_items(C.load_snapshot(), C.load_stocks_index())})
 
 
+_live_macro_lock = threading.Lock()
+
+
 @app.route("/api/live-macro")
 def api_live_macro():
-    """1분(60초 TTL) 실시간 지수·환율·수급 API (Cloudflare Pages Function과 동일 스키마)."""
+    """1분(60초 TTL) 실시간 지수·환율·수급 API (단일 비행 락으로 캐시 만료 시 중복 외부 호출 방지)."""
     if app.config.get("STATIC_FREEZE"):
         return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}})
-    import time as _t
-    now = _t.time()
+    now = time.time()
     if _live_macro_cache["data"] is not None and (now - _live_macro_cache["ts"]) < 60.0:
         return jsonify(_live_macro_cache["data"])
-    from krx_desk import collector  # Lazy import
-    data = collector.fetch_macro_and_breadth()
-    data["cache_ttl_sec"] = 60
-    _live_macro_cache["ts"] = now
-    _live_macro_cache["data"] = data
-    return jsonify(data)
+    with _live_macro_lock:
+        now = time.time()
+        if _live_macro_cache["data"] is not None and (now - _live_macro_cache["ts"]) < 60.0:
+            return jsonify(_live_macro_cache["data"])
+        from krx_desk import collector  # Lazy import
+        if not _EXTERNAL_FETCH_SEM.acquire(timeout=6.0):
+            if _live_macro_cache["data"] is not None:
+                return jsonify(_live_macro_cache["data"])
+            return jsonify({"updated_at": "", "cache_ttl_sec": 60, "indices": [], "breadth": {}, "throttled": True}), 429
+        try:
+            data = collector.fetch_macro_and_breadth()
+        finally:
+            _EXTERNAL_FETCH_SEM.release()
+        data["cache_ttl_sec"] = 60
+        _live_macro_cache["ts"] = time.time()
+        _live_macro_cache["data"] = data
+        return jsonify(data)
 
 
 _enrich_locks_guard = threading.Lock()

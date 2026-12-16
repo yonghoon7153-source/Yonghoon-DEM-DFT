@@ -332,6 +332,7 @@
         m20: b.m20,
         m60: b.m60,
         r: b.r,
+        chg: b.chg,
       });
     }
 
@@ -376,7 +377,10 @@
     var d = series[absIdx];
     if (!d) return { ohlc: "", ind: "" };
     var prev = absIdx > 0 ? series[absIdx - 1].c : d.o;
-    var chgPct = prev ? ((d.c - prev) / prev) * 100 : 0;
+    // Codex 6.3 R2 P0-1: Use embedded reconciled official KRX daily % on latest bar so chart readout matches header
+    var chgPct = (d.chg !== undefined && d.chg !== null && isFinite(Number(d.chg)))
+      ? Number(d.chg)
+      : (prev ? ((d.c - prev) / prev) * 100 : 0);
     var sign = chgPct > 0 ? "+" : "";
     var ohlc =
       d.d + "  시 " + fmtInt(d.o) + " · 고 " + fmtInt(d.h) + " · 저 " + fmtInt(d.l) +

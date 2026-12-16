@@ -2293,21 +2293,6 @@ table.stbl tbody td {
   :root[data-font="large"] .icon-btn { height: 38px; padding: 0 9px; font-size: 13px; }
   :root[data-font="large"] .font-btn { padding: 0 10px; font-size: 13px; font-weight: 750; }
   :root[data-font="large"] .faq-bell-btn { padding: 0 8px; font-size: 12.5px; }
-}
-@media (max-width: 359px) {
-  .topbar-inner,
-  :root[data-font="large"] .topbar-inner { padding: 0 6px; gap: 4px; }
-  .brand,
-  :root[data-font="large"] .brand { font-size: .86rem; gap: 4px; letter-spacing: -.035em; min-width: 0; }
-  .brand-dot { display: none; }
-  .top-actions,
-  :root[data-font="large"] .top-actions { gap: 3px; flex-shrink: 0; }
-  .icon-btn,
-  :root[data-font="large"] .icon-btn { height: 34px; padding: 0 6px; font-size: 11.5px; }
-  :root[data-font="large"] .font-btn { padding: 0 6px; font-size: 11.5px; }
-  :root[data-font="large"] .faq-bell-btn { padding: 0 5px; font-size: 11px; }
-}
-@media (max-width: 768px) {
 
   :root[data-font="large"] .page { padding: 14px 12px 104px; }
   :root[data-font="large"] .page-title { font-size: 1.55rem; line-height: 1.3; }
@@ -2372,6 +2357,20 @@ table.stbl tbody td {
   .font-btn { padding: 0 8px; font-size: 12px; }
   :root[data-font="large"] .brand { font-size: .92rem; }
   :root[data-font="large"] .font-btn { padding: 0 8px; font-size: 12.5px; }
+}
+/* Codex 6.3 R2 P1-12: Keep <=359px compact header rule AFTER <=390px so it never gets overridden */
+@media (max-width: 359px) {
+  .topbar-inner,
+  :root[data-font="large"] .topbar-inner { padding: 0 6px; gap: 4px; }
+  .brand,
+  :root[data-font="large"] .brand { font-size: .86rem; gap: 4px; letter-spacing: -.035em; min-width: 0; }
+  .brand-dot { display: none; }
+  .top-actions,
+  :root[data-font="large"] .top-actions { gap: 3px; flex-shrink: 0; }
+  .icon-btn,
+  :root[data-font="large"] .icon-btn { height: 34px; padding: 0 6px; font-size: 11.5px; }
+  :root[data-font="large"] .font-btn { padding: 0 6px; font-size: 11.5px; }
+  :root[data-font="large"] .faq-bell-btn { padding: 0 5px; font-size: 11px; }
 }
 
 /* ── 트레이딩뷰형 동기화 멀티패널 기술적 차트 UI (데스크톱·스마트폰·큰글자 호환) ── */
@@ -3449,6 +3448,9 @@ table.fin-stmt-tbl tbody td.fin-strong {
   font-size: inherit;
   font-family: inherit;
 }
+:root[data-font="large"] .rsi-tip-pop { font-size: 13.5px; width: min(310px, calc(100vw - 32px)); }
+:root[data-font="large"] .rsi-tip-pop > b:first-child { font-size: 14px; }
+:root[data-font="large"] .rsi-inline-hint { font-size: 13px; }
 .rsi-tip-drawer {
   right: -14px;
   left: auto;
@@ -3494,9 +3496,6 @@ table.fin-stmt-tbl tbody td.fin-strong {
   line-height: 1.48;
   word-break: keep-all;
 }
-:root[data-font="large"] .rsi-tip-pop { font-size: 13.5px; width: min(310px, calc(100vw - 32px)); }
-:root[data-font="large"] .rsi-tip-pop > b:first-child { font-size: 14px; }
-:root[data-font="large"] .rsi-inline-hint { font-size: 13px; }
 
 /* ── 요약 재무제표 항목별 즉시 설명 배너 & ? 용어 뜻 패널 ── */
 .fin-head-ctrls {

@@ -63,8 +63,6 @@ def headers_file(csp: str) -> str:
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n"
         "  Cross-Origin-Opener-Policy: same-origin\n"
         f"  Content-Security-Policy: {public_csp}\n"
-        "/static/*\n"
-        "  Cache-Control: public, max-age=86400\n"
         "/static/js/*\n"
         "  Cache-Control: public, max-age=300, must-revalidate\n"
         "  Cross-Origin-Resource-Policy: same-origin\n"

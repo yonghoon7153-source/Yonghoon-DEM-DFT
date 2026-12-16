@@ -139,6 +139,9 @@
   }
 
   function rebBadgeHtml(item) {
+    if (item && item.has_price_discontinuity) {
+      return '<span class="score-pill sc-low" title="기준가 급변동으로 기술 점수 산출 보류">보류</span>';
+    }
     var r = Number(item.rebound_score || 0);
     var cls = r === 5 ? "sc-gold" : (r >= 4 ? "sc-high" : (r >= 3 ? "sc-mid" : "sc-low"));
     return '<span class="score-pill ' + cls + '">' + r + "/5</span>";
@@ -416,24 +419,26 @@
       setTimeout(focusClose, 60);
     }
 
-    // P0-7: Full 4,392-stock detail lookup (live API -> featured -> 64 sharded detail JSON -> stocks index)
+    // P0-7 & Codex 6.3 R2 P2-1: Fetch lightweight ~80KB shard directly in static mode instead of loading 2.74MB featured_details.json
     var detailPromise = IS_STATIC
-      ? ensureFeaturedDetails().then(function (feat) {
-          if (feat[code]) return feat[code];
+      ? ((state.featuredDetails && state.featuredDetails[code])
+          ? Promise.resolve(state.featuredDetails[code])
+          : loadShardedDetail(code).then(function (sh) {
+              if (sh) return sh;
+              return ensureFeaturedDetails().then(function (feat) {
+                if (feat[code]) return feat[code];
+                return ensureAllStocks().then(function (all) {
+                  var found = all.find(function (x) { return x.code === code; });
+                  if (!found) throw new Error("Not found");
+                  return found;
+                });
+              });
+            }))
+      : fetchJson("/api/stock/" + encodeURIComponent(code)).catch(function () {
           return loadShardedDetail(code).then(function (sh) {
             if (sh) return sh;
-            return ensureAllStocks().then(function (all) {
-              var found = all.find(function (x) { return x.code === code; });
-              if (!found) throw new Error("Not found");
-              return found;
-            });
-          });
-        })
-      : fetchJson("/api/stock/" + encodeURIComponent(code)).catch(function () {
-          return ensureFeaturedDetails().then(function (feat) {
-            if (feat[code]) return feat[code];
-            return loadShardedDetail(code).then(function (sh) {
-              if (sh) return sh;
+            return ensureFeaturedDetails().then(function (feat) {
+              if (feat[code]) return feat[code];
               return ensureAllStocks().then(function (all) {
                 var found = all.find(function (x) { return x.code === code; });
                 if (!found) throw new Error("Not found");
@@ -467,9 +472,12 @@
 
         var html = "";
         html += '<div class="drawer-price-row">';
+        var isHeld1w = Boolean(d.has_price_discontinuity || d.ret_1w === null || d.ret_1w === undefined);
         html += '<span class="drawer-price">' + fmtInt(d.close) + "원</span>";
         html += '<span class="mono ' + chg1dCls + '" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
-        html += '<span class="mono ' + ret1wCls + '" style="font-weight:650;">1주 ' + fmtPct(d.ret_1w, true, 1) + "</span>";
+        html += isHeld1w
+          ? '<span class="mono muted" style="font-weight:650;" title="기준가 급변동으로 주간 수익률 산출 보류">1주 보류</span>'
+          : '<span class="mono ' + ret1wCls + '" style="font-weight:650;">1주 ' + fmtPct(d.ret_1w, true, 1) + "</span>";
         html += "</div>";
         html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · 당일 등락 KRX 공식 · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
 
@@ -511,7 +519,9 @@
         html += "</div>";
 
         var showSurgeDiag = Boolean(
-          d.is_surge || Number(d.ret_1w || 0) >= 15 || (d.is_etf && Number(d.ret_1w || 0) >= 8)
+          !d.has_price_discontinuity && (
+            d.is_surge || (d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 15) || (d.is_etf && d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 8)
+          )
         );
         if (showSurgeDiag) {
           var ma20Num = Number(d.ma20 || 0);
@@ -727,17 +737,38 @@
         if (drawerRsiTile) {
           function toggleDrawerRsi(e) {
             e.stopPropagation();
-            var opened = drawerRsiTile.classList.toggle("tip-open");
-            drawerRsiTile.setAttribute("aria-expanded", opened ? "true" : "false");
+            var isVisuallyOpen = drawerRsiTile.classList.contains("tip-open");
+            if (isVisuallyOpen) {
+              drawerRsiTile.classList.remove("tip-open");
+              drawerRsiTile.classList.add("tip-closed");
+              drawerRsiTile.setAttribute("aria-expanded", "false");
+            } else {
+              drawerRsiTile.classList.remove("tip-closed");
+              drawerRsiTile.classList.add("tip-open");
+              drawerRsiTile.setAttribute("aria-expanded", "true");
+            }
           }
           drawerRsiTile.addEventListener("click", toggleDrawerRsi);
+          drawerRsiTile.addEventListener("pointerenter", function () {
+            drawerRsiTile.classList.remove("tip-closed");
+          });
+          drawerRsiTile.addEventListener("blur", function () {
+            drawerRsiTile.classList.remove("tip-closed");
+            drawerRsiTile.classList.remove("tip-open");
+            drawerRsiTile.setAttribute("aria-expanded", "false");
+          });
           drawerRsiTile.addEventListener("keydown", function (e) {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               toggleDrawerRsi(e);
             } else if (e.key === "Escape") {
-              drawerRsiTile.classList.remove("tip-open");
-              drawerRsiTile.setAttribute("aria-expanded", "false");
+              if (drawerRsiTile.classList.contains("tip-open") || !drawerRsiTile.classList.contains("tip-closed")) {
+                e.preventDefault();
+                e.stopPropagation();
+                drawerRsiTile.classList.remove("tip-open");
+                drawerRsiTile.classList.add("tip-closed");
+                drawerRsiTile.setAttribute("aria-expanded", "false");
+              }
             }
           });
         }
@@ -747,6 +778,7 @@
             var tipEl = body.querySelector(".surge-diag-tip.tip-open");
             if (tipEl && !tipEl.contains(e.target)) {
               tipEl.classList.remove("tip-open");
+              tipEl.classList.remove("tip-closed");
               tipEl.setAttribute("aria-expanded", "false");
             }
           });
@@ -765,9 +797,9 @@
             "부채비율": { title: "부채비율 (총부채 ÷ 자기자본)", desc: "자기자본 대비 차입금·매입채무 등 총부채의 비율(%)입니다.", tip: "업종 평균 대비 과도한지 확인하세요. 200% 초과는 부담 주의, 음수(-)는 자본잠식 신호입니다." },
             "PER": { title: "PER (주가수익비율)", desc: "현재 주가가 주당순이익(EPS)의 몇 배인지 나타내는 대표적인 상대가치 지표입니다.", tip: "업종 평균·과거 추이와 비교해 주가 수준을 가늠하며, 최근 적자(EPS 음수) 기업은 미산출입니다." },
             "PBR": { title: "PBR (주가순자산비율)", desc: "현재 주가가 주당 장부상 순자산(BPS)의 몇 배인지 나타냅니다.", tip: "장부 가치는 실제 청산가치와 다를 수 있으므로, 1배 미만이라도 ROE·수익성과 함께 판단하세요." },
-            "EPS": { title: "EPS (주당순이익)", desc: "최근 결산(또는 직전 4분기 합산) 순이익을 가중평균주식수로 나눈 1주당 이익(원)입니다.", tip: "음수(-)면 최근 적자 상태이며, 꾸준히 증가할수록 이익 체력이 개선됨을 뜻합니다." },
-            "BPS": { title: "BPS (주당순자산)", desc: "기업의 순자산을 발행주식수로 나눈 1주당 장부상 자산 가치(원)입니다.", tip: "현재 주가와 비교해 자산 대비 주가 수준(PBR = 주가 ÷ BPS)을 판단하는 기준이 됩니다." },
-            "배당률": { title: "시가배당률", desc: "현재 주가 대비 연간 주당 현금배당금 비율(%)입니다.", tip: "0.00%는 무배당이거나 소수점 반올림으로 0%에 가까운 경우이며, 배당 지속성을 함께 보세요." },
+            "EPS": { title: "EPS (주당순이익)", desc: "최근 결산(또는 직전 4분기 합산) 지배주주 귀속 순이익을 가중평균주식수로 나눈 1주당 이익(원)입니다.", tip: "음수(-)면 최근 적자 상태이며, 꾸준히 증가할수록 이익 체력이 개선됨을 뜻합니다." },
+            "BPS": { title: "BPS (주당순자산)", desc: "지배주주 지분 순자산을 자기주식 제외 유통주식수로 나눈 1주당 장부상 자산 가치(원)입니다.", tip: "현재 주가와 비교해 자산 대비 주가 수준(PBR = 주가 ÷ BPS)을 판단하는 기준이 됩니다." },
+            "배당률": { title: "배당수익률", desc: "현재 주가 기준 예상 시가배당률(현재 밸류) 또는 결산기 말 주가 기준 배당수익률(연간 지표)입니다.", tip: "0.00%는 무배당이거나 소수점 반올림으로 0%에 가까운 경우이며, 배당 지속성을 함께 보세요." },
             "외인비율": { title: "외국인 지분율", desc: "전체 상장주식 중 외국인 투자자가 보유한 비중(%)입니다.", tip: "외국인 수급이 중요한 대형·주도주에서 보유 비중 추이를 참고합니다." },
           };
 
@@ -820,7 +852,7 @@
             ["당기순이익", "당기순이익", "int", true],
             ["영업이익률", "영업이익률", "pct", true],
             ["ROE", "ROE", "pct", true],
-            ["부채비율", "부채비율", "pct", false],
+            ["부채비율", "부채비율", "pct", true],
             ["PER", "PER", "mul", false],
             ["PBR", "PBR", "mul", false],
           ];
@@ -1417,9 +1449,9 @@
   function sortRows(rows) {
     var k = state.sortKey;
     var dir = state.sortDir === "asc" ? 1 : -1;
-    var staleLast = (k === "ret_1w" || k === "change_1d" || k === "rsi14" || k === "median_tval20_eok" || k === "close");
     return rows.slice().sort(function (a, b) {
-      if (staleLast && Boolean(a.is_stale) !== Boolean(b.is_stale)) {
+      // Codex 6.3 R2 P1-2: Always isolate stale (non-latest-trading-day) symbols at the bottom across ALL sorts
+      if (Boolean(a.is_stale) !== Boolean(b.is_stale)) {
         return a.is_stale ? 1 : -1;
       }
       var va = a[k], vb = b[k];
@@ -1428,6 +1460,11 @@
         vb = (b.median_tval20_eok !== undefined && b.median_tval20_eok !== null) ? Number(b.median_tval20_eok) : ((Number(b.median_tval20) || 0) / 1e8);
         return (va - vb) * dir;
       }
+      // Push held/missing numeric metrics (e.g. ret_1w=null on price-discontinuity stocks) cleanly to the bottom
+      var aNull = (va === null || va === undefined);
+      var bNull = (vb === null || vb === undefined);
+      if (aNull !== bNull) return aNull ? 1 : -1;
+      if (aNull && bNull) return 0;
       if (typeof va === "string" || typeof vb === "string") {
         return String(va || "").localeCompare(String(vb || ""), "ko") * dir;
       }
@@ -1645,7 +1682,9 @@
         tbody.innerHTML = slice.map(function (x, i) {
           var wCls = isWatched(x.code) ? " saved" : "";
           var wChar = isWatched(x.code) ? "★" : "☆";
-          var r1wCls = x.ret_1w > 0 ? "up" : (x.ret_1w < 0 ? "down" : "muted");
+          var isHeldRow = Boolean(x.has_price_discontinuity || x.ret_1w === null || x.ret_1w === undefined);
+          var r1wCls = isHeldRow ? "muted" : (x.ret_1w > 0 ? "up" : (x.ret_1w < 0 ? "down" : "muted"));
+          var r1wDisp = isHeldRow ? "보류" : fmtPct(x.ret_1w, true, 0);
           var surgeExtra = "";
           if (state.tab === "surge") {
             var tvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
@@ -1679,7 +1718,7 @@
               '<td class="num ' + ddClass(x.dd_6m) + '">' + fmtPct(x.dd_6m, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_3m) + '">' + fmtPct(x.dd_3m, false, 0) + "</td>" +
               '<td class="num ' + ddClass(x.dd_1m) + '">' + fmtPct(x.dd_1m, false, 0) + "</td>" +
-              '<td class="num ' + r1wCls + '" style="font-weight:620;">' + fmtPct(x.ret_1w, true, 0) + "</td>" +
+              '<td class="num ' + r1wCls + '" style="font-weight:620;">' + r1wDisp + "</td>" +
             "</tr>"
           );
         }).join("");
@@ -1689,7 +1728,9 @@
         cardBox.innerHTML = slice.map(function (x, i) {
           var wCls = isWatched(x.code) ? " saved" : "";
           var wChar = isWatched(x.code) ? "★" : "☆";
-          var r1wCls = x.ret_1w > 0 ? "up" : (x.ret_1w < 0 ? "down" : "muted");
+          var cardHeld = Boolean(x.has_price_discontinuity || x.ret_1w === null || x.ret_1w === undefined);
+          var r1wCls = cardHeld ? "muted" : (x.ret_1w > 0 ? "up" : (x.ret_1w < 0 ? "down" : "muted"));
+          var cardR1wDisp = cardHeld ? "보류" : fmtPct(x.ret_1w, true, 1);
           var cardSurgeExtra = "";
           if (state.tab === "surge") {
             var cTvE = x.median_tval20_eok !== undefined ? Number(x.median_tval20_eok) : ((Number(x.median_tval20) || 0) / 1e8);
@@ -1717,7 +1758,7 @@
                 "</div>" +
                 '<div class="sc-price-box">' +
                   '<div class="sc-close">' + fmtInt(x.close) + "원</div>" +
-                  '<div class="mono ' + r1wCls + '" style="font-size:12px;font-weight:650;">1주 ' + fmtPct(x.ret_1w, true, 1) + "</div>" +
+                  '<div class="mono ' + r1wCls + '" style="font-size:12px;font-weight:650;">1주 ' + cardR1wDisp + "</div>" +
                 "</div>" +
               "</div>" +
               '<div class="sc-scores">재무 ' + finBadgeHtml(x) + " · 기술 " + rebBadgeHtml(x) + ((state.tab === "weekly" && x.delta_badge && x.delta_badge !== "—") ? (" " + deltaBadgeHtml(x)) : "") + "</div>" +
@@ -1937,6 +1978,23 @@
 
     function syncSectorOptions() {
       if (!selSec) return;
+      var sbm = (state.snapshot && state.snapshot.meta && state.snapshot.meta.sectors_by_market) || null;
+      var allowedList = (sbm && Array.isArray(sbm[state.market])) ? sbm[state.market] : null;
+      if (allowedList) {
+        var curVal = state.sector || "ALL";
+        var htmlOpts = '<option value="ALL">전체 업종</option>';
+        allowedList.forEach(function (secName) {
+          htmlOpts += '<option value="' + escapeHtml(secName) + '">' + escapeHtml(secName) + "</option>";
+        });
+        selSec.innerHTML = htmlOpts;
+        if (curVal !== "ALL" && allowedList.indexOf(curVal) < 0) {
+          state.sector = "ALL";
+          selSec.value = "ALL";
+        } else {
+          selSec.value = curVal;
+        }
+        return;
+      }
       Array.prototype.forEach.call(selSec.options || [], function (opt) {
         var v = opt.value || "";
         if (v === "ALL") { opt.disabled = false; opt.hidden = false; return; }
@@ -1952,13 +2010,8 @@
     if (selMkt) selMkt.addEventListener("change", function () {
       state.market = selMkt.value;
       syncSectorOptions();
-      // Codex P1-5: Clear incompatible corporate/ETF sector when switching market filter
-      if (state.market === "ETF" && state.sector !== "ALL" && state.sector.indexOf("ETF") !== 0) {
-        state.sector = "ALL";
-        if (selSec) selSec.value = "ALL";
-      } else if (state.market !== "ALL" && state.market !== "ETF" && state.sector.indexOf("ETF") === 0) {
-        state.sector = "ALL";
-        if (selSec) selSec.value = "ALL";
+      if (selSec && selSec.value !== state.sector) {
+        state.sector = selSec.value || "ALL";
       }
       state.page = 1;
       if (state.tab === "surge" && state.market === "ETF") {
@@ -2011,6 +2064,7 @@
     });
 
     ensureSnapshot().then(function () {
+      syncSectorOptions();
       document.querySelectorAll("[data-tab]").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-tab") === state.tab);
       });

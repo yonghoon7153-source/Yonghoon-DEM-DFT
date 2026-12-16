@@ -387,15 +387,17 @@ def test_codex63_p0_p1_regressions(tmp_path):
     from krx_desk import db
     from krx_desk.analyzer import get_stock_detail_from_db, run_full_analysis
 
-    # P1: 음수 부채비율(자본잠식, EDGC -295.39%)은 안정·밸류 불합격 및 경고 문구 포함
+    # P1: 음수 부채비율(자본잠식, EDGC -295.39%)은 안정·밸류 및 ROE(자본잠식 착시) 모두 불합격
     sc_imp, chks_imp = score_financials(
         {"op_income": 10, "op_income_prev": 5, "net_income": 10, "revenue_yoy": 10.0, "roe": 12.0, "debt_ratio": -295.39, "per": 0.61, "pbr": 1.2},
         is_etf=False,
     )
     health_imp = [c for c in chks_imp if c["key"] == "health"][0]
+    roe_imp = [c for c in chks_imp if c["key"] == "roe"][0]
     assert health_imp["passed"] is False
+    assert roe_imp["passed"] is False
     assert "자본잠식" in health_imp["detail"]
-    assert sc_imp == 3
+    assert sc_imp == 2
 
     db_file = tmp_path / "codex63.db"
     db.init_db(db_file)
@@ -420,8 +422,8 @@ def test_codex63_p0_p1_regressions(tmp_path):
     assert sc_loss == 1  # only debt_ratio/pbr passes; NEVER promoted PER/ROE!
 
     with db.get_conn(db_file) as conn:
-        # 1) RFHIC case: fchart prev close higher than today (-1.13%), but official KRX change_pct is +0.25%
-        c_rf = c.copy()
+        # 1) RFHIC case: continuous price history where fchart prev close higher than today (-1.13%), but official KRX change_pct is +0.25%
+        c_rf = c * (79700.0 / float(c[-2]))
         c_rf[-2] = 79700.0
         c_rf[-1] = 78800.0
         conn.execute(
@@ -470,16 +472,26 @@ def test_codex63_p0_p1_regressions(tmp_path):
     idx_items = {x["code"]: x for x in json.loads((out_dir / "stocks_index.json").read_text(encoding="utf-8"))["items"]}
     assert idx_items["218410"]["change_1d"] == 0.25
     assert idx_items["038060"]["change_1d"] == 29.88
-    assert idx_items["038060"]["ret_1w"] == 29.9
+    # Codex 6.3 R2 P0-2: Price-discontinuity stocks hold period returns/RSI/rebound score cleanly (None / 0)
+    assert idx_items["038060"]["ret_1w"] is None
+    assert idx_items["038060"]["has_price_discontinuity"] is True
+    assert idx_items["038060"]["rebound_score"] == 0
+    assert idx_items["038060"]["rsi14"] is None
+    assert "038060" not in {x["code"] for x in snap["tabs"]["top100"]}
     assert idx_items["413300"]["is_stale"] is True
     assert idx_items["218410"]["is_stale"] is False
 
     det_rf = get_stock_detail_from_db("218410", db_path=db_file)
     assert det_rf is not None and det_rf["change_1d"] == 0.25
+    # P0-1: Reconciled official daily % embedded on latest chart bar so chart readout matches header
+    assert det_rf["chart"][-1]["chg"] == 0.25
     # Chart embedded full-history Wilder RSI(14) must match diagnosis rsi14 identically
     assert det_rf["chart"][-1]["r"] == det_rf["rsi14"]
     det_jump = get_stock_detail_from_db("038060", db_path=db_file)
-    assert det_jump is not None and det_jump["ret_1w"] == 29.9 and det_jump["has_price_discontinuity"] is True
+    assert det_jump is not None and det_jump["ret_1w"] is None and det_jump["ret_3d"] is None
+    assert det_jump["has_price_discontinuity"] is True and det_jump["rebound_score"] == 0
+    assert det_jump["chart"][-1]["chg"] == 29.88
+    assert all(chk["passed"] is None for chk in det_jump["rebound_checks"])
 
 
 def test_codex63_rss_boundary_rebase_and_clean_migration(tmp_path, monkeypatch):
@@ -511,31 +523,113 @@ def test_codex63_rss_boundary_rebase_and_clean_migration(tmp_path, monkeypatch):
         prow = dict(conn.execute("SELECT overview_updated_at, val_updated_at FROM company_profiles WHERE code='005930'").fetchone())
     assert prow["overview_updated_at"] == "" and prow["val_updated_at"] == ""
 
-    # 3) Corporate-action rebase (>12% shift on overlapping historical bar) triggers full 5-year refetch & atomic replace
+    # 3) Corporate-action rebase (>=12% shift) triggers validated 5-year refetch; dates anchored relative to today (P2-3)
+    from datetime import date, timedelta
     re_db = tmp_path / "rebase.db"
     db.init_db(re_db)
-    # Seed 220 bars of pre-split price 50,000 up to 2026-12-10
-    from datetime import date, timedelta
-    base_d = date(2026, 4, 1)
+    end_d = date.today() - timedelta(days=2)
+    base_d = end_d - timedelta(days=219)
     old_rows = []
     for i in range(220):
         d_s = (base_d + timedelta(days=i)).strftime("%Y-%m-%d")
         old_rows.append(("123456", d_s, 50000, 50500, 49500, 50000, 100000))
     db.upsert_ohlcv_batch(old_rows, db_path=re_db)
 
+    # 3a) P0-3 Failure path: partial 20-bar response on full refetch MUST preserve existing 220 bars & record failed=1!
+    def _fake_partial(code, count=1260):
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows[-20:]]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_partial)
+    res_part = collector.collect_ohlcv_incremental(["123456"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert res_part["succeeded"] == 0 and res_part["failed"] == 1 and "123456" in res_part["rebase_failed"]
+    with db.get_conn(re_db) as conn:
+        cnt_after_part, min_c_part = conn.execute("SELECT COUNT(*), MIN(close) FROM daily_ohlcv WHERE code='123456'").fetchone()
+    assert cnt_after_part == 220 and min_c_part == 50000  # Existing 220-bar history untouched!
+
+    # 3b) P0-3 Failure path: empty response on full refetch preserves history & records failed=1
+    def _fake_empty_full(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows[-20:]]
+        return []
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_empty_full)
+    res_emp = collector.collect_ohlcv_incremental(["123456"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert res_emp["succeeded"] == 0 and res_emp["failed"] == 1
+
+    # 3c) Happy path: full 220-bar adjusted response replaces atomically and counts succeeded=1, failed=0
     fetch_calls = []
 
     def _fake_fchart(code, count=1260):
         fetch_calls.append((code, count))
-        # Simulate 5:1 stock split: adjusted historical close is now 10,000 (-80% vs stored 50,000)
         if count < 500:
             return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows[-20:]]
         return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows]
 
     monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_fchart)
-    collector.collect_ohlcv_incremental(["123456"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
-    assert ("123456", 20) in fetch_calls
-    assert ("123456", 1260) in fetch_calls
+    res_ok = collector.collect_ohlcv_incremental(["123456"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert res_ok["succeeded"] == 1 and res_ok["failed"] == 0 and res_ok["rebase_failed"] == []
+    assert ("123456", 20) in fetch_calls and ("123456", 1260) in fetch_calls
     with db.get_conn(re_db) as conn:
         earliest_close = conn.execute("SELECT close FROM daily_ohlcv WHERE code='123456' ORDER BY trade_date ASC LIMIT 1").fetchone()[0]
     assert earliest_close == 10000  # Entire 5-year history atomically rebased to post-split price!
+
+
+def test_codex63_r2_official_r4_zero_vol_stx_roe_and_first_rsi(tmp_path):
+    """gpt-6.3-astra R2 회귀: 공식 등락률 r4 반영 · 거래량 0주 TOP100 제외 · 자본잠식 적자 ROE 착시 차단 · 첫 RSI[14] 계산 · 시장별 업종."""
+    from krx_desk import db
+    from krx_desk.analyzer import _rsi, run_full_analysis
+
+    # P1-9: _rsi(closes, 14)[14] must compute actual initial Wilder RSI (not hardcoded 50.0)
+    down_arr = np.linspace(10000.0, 8500.0, 20)
+    r_arr = _rsi(down_arr, 14)
+    assert r_arr[14] < 10.0  # pure downtrend -> ~0.0, NEVER 50.0!
+
+    # P1-4: STX negative-equity + net-loss illusory positive ROE (+549%) must FAIL both ROE & health!
+    sc_stx, chks_stx = score_financials(
+        {"op_income": -619, "op_income_prev": -100, "net_income": -1664, "revenue_yoy": -10.0, "roe": 549.24, "debt_ratio": -1032.6, "per": None, "pbr": None},
+        is_etf=False,
+    )
+    roe_chk = [c for c in chks_stx if c["key"] == "roe"][0]
+    hlth_chk = [c for c in chks_stx if c["key"] == "health"][0]
+    assert roe_chk["passed"] is False and "착시" in roe_chk["detail"]
+    assert hlth_chk["passed"] is False and "자본잠식" in hlth_chk["detail"]
+    assert sc_stx == 0
+
+    # P0-1: Official KRX chg_1d (+0.45%) drives r4 even when raw fchart bar is -0.56% and ret_1w < 0
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    c_itc = c.copy()
+    c_itc[-6] = 25000.0
+    c_itc[-2] = 24200.0
+    c_itc[-1] = 24065.0  # raw fchart chg = -0.56%, ret_1w < 0
+    res_raw = analyze_ohlcv_series(dates, o, h, l, c_itc, v, official_chg_1d=None)
+    res_off = analyze_ohlcv_series(dates, o, h, l, c_itc, v, official_chg_1d=0.45)
+    assert [x for x in res_raw["rebound_checks"] if x["key"] == "vol"][0]["passed"] is False
+    assert [x for x in res_off["rebound_checks"] if x["key"] == "vol"][0]["passed"] is True
+    assert res_off["chart"][-1]["chg"] == 0.45
+
+    # P1-3 & P1-5: Zero-volume today (비츠로시스) excluded from top100; ETF sectors preserved in sectors_by_market
+    db_file = tmp_path / "r2.db"
+    db.init_db(db_file)
+    v_zero = v.copy()
+    v_zero[-1] = 0.0
+    with db.get_conn(db_file) as conn:
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("054220", "비츠로시스", "KOSDAQ", "기계·전력장비", int(c[-1]), 0.0, 50_000_000_000, 0, "2026-12-16T09:27:47"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("054220", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v_zero[i])) for i in range(len(dates))],
+        )
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("069500", "KODEX 200", "ETF", "ETF·국내지수", int(c[-1]), 1.2, 5_000_000_000_000, 1, "2026-12-16T09:27:47"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("069500", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))],
+        )
+    snap = run_full_analysis(db_path=db_file, write_outputs=False, commit_rankings=False)
+    assert "054220" not in {x["code"] for x in snap["tabs"]["top100"]}
+    assert "ETF·국내지수" in snap["meta"]["sectors_by_market"]["ETF"]
+    assert snap["meta"]["quotes_updated_at"] == "2026-12-16 09:27"

@@ -472,10 +472,12 @@ def collect_ohlcv_incremental(
     failed = 0
     buf: list[tuple[str, str, int, int, int, int, int]] = []
 
-    # Codex 6.3 P0-A: Snapshot prior stored closes so corporate-action / adjusted-price rebases (>12% shift on
-    # an overlapping historical date before today) automatically trigger a full 5-year history refresh!
+    # Codex 6.3 R2 P0-3: Snapshot prior stored closes so corporate-action / adjusted-price rebases (>=12% shift on
+    # an overlapping historical date before today, or >=12% jump across a non-overlapping halt gap) trigger a validated
+    # full 5-year history refresh. Never count rebase symbols as succeeded until full replacement passes verification!
     prior_closes = db.get_recent_ohlcv_closes(today_iso, lookback_days=inc_count + 5, db_path=db_path)
-    rebase_codes: list[str] = []
+    rebase_codes: list[tuple[str, int]] = []
+    rebase_failed: list[str] = []
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = {ex.submit(fetch_fchart_ohlcv, code, cnt): (code, cnt) for code, cnt in tasks}
@@ -486,21 +488,30 @@ def collect_ohlcv_incremental(
                 rows = fut.result()
                 if rows:
                     rebased = False
+                    old_cnt, old_max_d = existing.get(code_k, (0, ""))
                     if req_cnt < full_count:
                         prev_map = prior_closes.get(code_k)
                         if prev_map:
+                            overlap_found = False
                             for r_tup in rows:
                                 td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
                                 old_cl = prev_map.get(td_r, 0)
                                 if old_cl > 0 and cl_r > 0 and td_r < today_iso:
-                                    if abs(cl_r - old_cl) / old_cl > 0.12:
+                                    overlap_found = True
+                                    if abs(cl_r - old_cl) / old_cl >= 0.12:
                                         rebased = True
                                         break
+                            # Non-overlapping gap (e.g. prolonged halt/resumption exceeding inc_count) -> check boundary jump
+                            if not overlap_found and old_max_d and old_max_d in prev_map:
+                                boundary_old = prev_map[old_max_d]
+                                first_new = int(rows[0][5] or 0)
+                                if boundary_old > 0 and first_new > 0 and abs(first_new - boundary_old) / boundary_old >= 0.12:
+                                    rebased = True
                     if rebased:
-                        rebase_codes.append(code_k)
+                        rebase_codes.append((code_k, old_cnt))
                     else:
                         buf.extend(rows)
-                    succeeded += 1
+                        succeeded += 1
                 else:
                     failed += 1
             except Exception:
@@ -518,19 +529,32 @@ def collect_ohlcv_incremental(
         buf.clear()
 
     if rebase_codes:
-        logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 재수집", len(rebase_codes))
+        logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 검증 재수집", len(rebase_codes))
         with ThreadPoolExecutor(max_workers=min(workers, 8)) as ex_r:
-            rfuts = {ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): c_r for c_r in rebase_codes}
+            rfuts = {ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): (c_r, old_cnt) for c_r, old_cnt in rebase_codes}
             for rfut in as_completed(rfuts):
-                c_r = rfuts[rfut]
+                c_r, old_cnt = rfuts[rfut]
                 try:
                     full_rows = rfut.result()
-                    if full_rows:
-                        total_rows += db.replace_ohlcv_for_code(c_r, full_rows, db_path)
-                except Exception:
-                    pass
+                    if not full_rows:
+                        logger.warning("리베이스 재수집 빈 응답 (%s) — 기존 이력 보존", c_r)
+                        failed += 1
+                        rebase_failed.append(c_r)
+                        continue
+                    # Require at least 80% of previously stored bars (capped at full_count*0.8) & >=25 bars to prevent truncation
+                    min_req = max(25, int(min(old_cnt, full_count) * 0.8)) if old_cnt >= 25 else 25
+                    replaced = db.replace_ohlcv_for_code(c_r, full_rows, db_path=db_path, min_rows=min_req)
+                    total_rows += replaced
+                    succeeded += 1
+                except Exception as exc:
+                    logger.warning("리베이스 재수집 검증/저장 실패 (%s): %s — 기존 이력 보존", c_r, exc)
+                    failed += 1
+                    rebase_failed.append(c_r)
 
-    logger.info("OHLCV 수집 완료: 시도 %d / 성공 %d / 실패 %d / 저장 %d행", done_codes, succeeded, failed, total_rows)
+    logger.info(
+        "OHLCV 수집 완료: 시도 %d / 성공 %d / 실패 %d (리베이스 실패 %d) / 저장 %d행",
+        done_codes, succeeded, failed, len(rebase_failed), total_rows,
+    )
     return {
         "attempted": done_codes,
         "processed": done_codes,
@@ -538,6 +562,7 @@ def collect_ohlcv_incremental(
         "rows": total_rows,
         "skipped": skipped,
         "failed": failed,
+        "rebase_failed": rebase_failed,
     }
 
 
@@ -1217,10 +1242,48 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
             bars.append({"d": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "o": o, "h": h, "l": l, "c": c, "v": v})
         return _with_ma(bars[-65:])
 
-    # Default: day
+    # Default: day — Codex 6.3 R2 P1-8: seed full-history Wilder RSI(14) & official daily % from SQLite so local refresh never drifts
     hist = fetch_fchart_ohlcv(code, count=90)
-    bars = [{"d": row[1], "o": row[2], "h": row[3], "l": row[4], "c": row[5], "v": row[6]} for row in hist[-75:]]
-    return _with_ma(bars)
+    if not hist:
+        return []
+    merged_map: dict[str, tuple[int, int, int, int, int]] = {}
+    official_chg: float | None = None
+    try:
+        if DB_PATH.exists():
+            with db.get_conn(DB_PATH) as conn:
+                for td_db, o_db, h_db, l_db, c_db, v_db in conn.execute(
+                    "SELECT trade_date, open, high, low, close, volume FROM daily_ohlcv WHERE code = ? ORDER BY trade_date",
+                    (code,),
+                ).fetchall():
+                    merged_map[str(td_db)] = (int(o_db), int(h_db), int(l_db), int(c_db), int(v_db))
+                sym_r = conn.execute("SELECT close, change_pct FROM symbols WHERE code = ?", (code,)).fetchone()
+                if sym_r and sym_r["close"] and sym_r["change_pct"] is not None:
+                    last_c = int(hist[-1][5] or 0)
+                    if last_c > 0 and abs(int(sym_r["close"]) - last_c) / max(1, last_c) <= 0.02:
+                        official_chg = round(float(sym_r["change_pct"]), 2)
+    except Exception:
+        pass
+    for row in hist:
+        merged_map[row[1]] = (int(row[2]), int(row[3]), int(row[4]), int(row[5]), int(row[6]))
+    all_dates = sorted(merged_map.keys())
+    all_bars = [
+        {"d": dt_k, "o": merged_map[dt_k][0], "h": merged_map[dt_k][1], "l": merged_map[dt_k][2], "c": merged_map[dt_k][3], "v": merged_map[dt_k][4]}
+        for dt_k in all_dates
+    ]
+    enriched = _with_ma(all_bars)
+    try:
+        import numpy as _np
+        from krx_desk.analyzer import _rsi as _calc_full_rsi
+        closes_arr = _np.array([float(b["c"]) for b in enriched], dtype=_np.float64)
+        rsi_arr = _calc_full_rsi(closes_arr, 14)
+        for i in range(14, len(enriched)):
+            enriched[i]["r"] = round(float(rsi_arr[i]), 1)
+    except Exception:
+        pass
+    out_bars = enriched[-75:]
+    if out_bars and official_chg is not None:
+        out_bars[-1]["chg"] = official_chg
+    return out_bars
 
 
 _KO_PARTICLE_TAIL = re.compile(
@@ -1298,7 +1361,8 @@ def fetch_stock_recent_news(code: str, limit: int = 5, name: str = "") -> list[d
         root = ET.fromstring(rr.text)
         now_kst = datetime.now(KST)
         cutoff = now_kst - timedelta(days=45)
-        future_cap = now_kst + timedelta(hours=6)
+        # Codex 6.3 R2 P1-6: Block future-dated RSS articles (allow only <= 5 min clock skew)
+        future_cap = now_kst + timedelta(minutes=5)
         for el in root.findall(".//item")[: limit * 3]:
             raw_t = html.unescape((el.findtext("title") or "").strip())
             press = html.unescape((el.findtext("source") or "Google 뉴스").strip())
