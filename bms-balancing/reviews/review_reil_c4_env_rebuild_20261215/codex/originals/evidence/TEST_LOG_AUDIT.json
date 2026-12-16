@@ -1,0 +1,544 @@
+{
+  "source": "evidence/reil_c4_env_rebuild_selftest_20261215/",
+  "method": "Count unique case IDs, scan PASS/FAIL tags and exit codes, compare input references and submitted output digests. No programs executed. The 8 regressions are included in 74. RM0 is control, not a mutation.",
+  "reviewer_notes": [
+    "Distinguished earlier 7-case RED from 8-case RED. ID inventory from mutation_proof_runner.py includes M15b, skips M26.",
+    "M01,N01,N35 have denominator 71. The T1 group exception can expand to all IDs. N35 includes a separate T27 detection but no independent evidence that T1g was reached."
+  ],
+  "development": {
+    "initial_red": "red_repro_v3 0/7",
+    "later_red": "red_repro_v3_b 0/8",
+    "dev1": "72/73 T45 FAIL, earlier runner",
+    "dev1_runner_sha256": "87cb3a890ad449c417664bc23844956af511571caaa05b6ab3b3cf4d4fcee8f1"
+  },
+  "initial_evidence": {
+    "red_repro_v3": {
+      "prefix": "red_repro_v3_b",
+      "stdout": {
+        "bytes": 2360,
+        "sha256": "228a86672a1869a1484f34803bc9867e7a7c938fa24677b05a8a255d71158302"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "meta_rc": 1,
+      "meta_output_hashes": true,
+      "counts": {
+        "FAIL": 8
+      },
+      "ids": [
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ]
+    },
+    "green_repro_new": {
+      "prefix": "green_repro_new",
+      "stdout": {
+        "bytes": 1628,
+        "sha256": "110055a751a4b1909c05cad0d227135ec34ba968e68862fbe2d573a230a35a94"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "meta_rc": 0,
+      "meta_output_hashes": true,
+      "meta_input_sha256_matches": 13,
+      "counts": {
+        "PASS": 8
+      },
+      "ids": [
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ]
+    },
+    "selftest_runner": {
+      "prefix": "selftest_runner",
+      "stdout": {
+        "bytes": 11696,
+        "sha256": "94d7ddd0a29734ca7df0ae3ad0e1df3b9860e9f94cf59ed1e89d4f3171d12ae7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "meta_rc": 0,
+      "meta_output_hashes": true,
+      "meta_input_sha256_matches": 13,
+      "counts": {
+        "PASS": 74
+      },
+      "ids": [
+        "T1a",
+        "T1b",
+        "T1c",
+        "T1d",
+        "T1e",
+        "T1f",
+        "T1g",
+        "T1h",
+        "T14",
+        "T2a",
+        "T2",
+        "T3",
+        "T5",
+        "T4",
+        "T15",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T9b",
+        "T10",
+        "T11",
+        "T12",
+        "T25",
+        "T25b",
+        "T11b",
+        "T11c",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T23",
+        "T24",
+        "T18b",
+        "T26",
+        "T27",
+        "T27b",
+        "T29",
+        "T28",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T40",
+        "T41",
+        "T42",
+        "T44",
+        "T45",
+        "T50",
+        "T51",
+        "T52",
+        "T53",
+        "T54",
+        "T60",
+        "T61",
+        "T62",
+        "T63",
+        "T64",
+        "T65",
+        "T66",
+        "T67",
+        "T68",
+        "T69",
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ],
+      "header_source_sha256_matches": 8
+    },
+    "mutation_proof_runner": {
+      "prefix": "mutation_proof_runner",
+      "stdout": {
+        "bytes": 19089,
+        "sha256": "8777b07e6221556ed31320509abff59519c239bd85b441a79813c1f95d62af0c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "meta_rc": 0,
+      "meta_output_hashes": true,
+      "meta_input_sha256_matches": 13,
+      "control_74_of_74": true,
+      "mutants_with_rc1_and_expected_failure_ids": 65,
+      "nonstandard_denominators": [
+        {
+          "id": "M01",
+          "line": 4,
+          "n_pass": 30,
+          "total": 71,
+          "expected": [
+            "T1a"
+          ],
+          "listed_more_than_once": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        },
+        {
+          "id": "N01",
+          "line": 31,
+          "n_pass": 17,
+          "total": 71,
+          "expected": [
+            "T30",
+            "T1a"
+          ],
+          "listed_more_than_once": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        },
+        {
+          "id": "N35",
+          "line": 64,
+          "n_pass": 37,
+          "total": 71,
+          "expected": [
+            "T27",
+            "T1g"
+          ],
+          "listed_more_than_once": [
+            "T1b",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1b",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        }
+      ],
+      "mutant_case_denominators": {
+        "71": 3,
+        "74": 62
+      }
+    }
+  },
+  "rerun_main_session": {
+    "red_repro_v3": {
+      "prefix": "red_repro_v3",
+      "stdout": {
+        "bytes": 2362,
+        "sha256": "dba4b2291b3684f294f317625784b49058719ca15a6d8677a6fb3eed2fefcb35"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "counts": {
+        "FAIL": 8
+      },
+      "ids": [
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ]
+    },
+    "green_repro_new": {
+      "prefix": "green_repro_new",
+      "stdout": {
+        "bytes": 1628,
+        "sha256": "110055a751a4b1909c05cad0d227135ec34ba968e68862fbe2d573a230a35a94"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "counts": {
+        "PASS": 8
+      },
+      "ids": [
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ]
+    },
+    "selftest_runner": {
+      "prefix": "selftest_runner",
+      "stdout": {
+        "bytes": 11696,
+        "sha256": "94d7ddd0a29734ca7df0ae3ad0e1df3b9860e9f94cf59ed1e89d4f3171d12ae7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "counts": {
+        "PASS": 74
+      },
+      "ids": [
+        "T1a",
+        "T1b",
+        "T1c",
+        "T1d",
+        "T1e",
+        "T1f",
+        "T1g",
+        "T1h",
+        "T14",
+        "T2a",
+        "T2",
+        "T3",
+        "T5",
+        "T4",
+        "T15",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T9b",
+        "T10",
+        "T11",
+        "T12",
+        "T25",
+        "T25b",
+        "T11b",
+        "T11c",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T20",
+        "T21",
+        "T23",
+        "T24",
+        "T18b",
+        "T26",
+        "T27",
+        "T27b",
+        "T29",
+        "T28",
+        "T30",
+        "T31",
+        "T32",
+        "T33",
+        "T34",
+        "T40",
+        "T41",
+        "T42",
+        "T44",
+        "T45",
+        "T50",
+        "T51",
+        "T52",
+        "T53",
+        "T54",
+        "T60",
+        "T61",
+        "T62",
+        "T63",
+        "T64",
+        "T65",
+        "T66",
+        "T67",
+        "T68",
+        "T69",
+        "R-N1",
+        "R-N2a",
+        "R-N2b",
+        "R-N2c",
+        "R-N2d",
+        "R-N3a",
+        "R-N3b",
+        "R-W1"
+      ],
+      "header_source_sha256_matches": 8
+    },
+    "mutation_proof_runner": {
+      "prefix": "mutation_proof_runner",
+      "stdout": {
+        "bytes": 19103,
+        "sha256": "93f03f6acae92dd578796798e0b6eb0a64c4449139def12eb93c5c22eb36f235"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "control_74_of_74": true,
+      "mutants_with_rc1_and_expected_failure_ids": 65,
+      "nonstandard_denominators": [
+        {
+          "id": "M01",
+          "line": 4,
+          "n_pass": 30,
+          "total": 71,
+          "expected": [
+            "T1a"
+          ],
+          "listed_more_than_once": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        },
+        {
+          "id": "N01",
+          "line": 31,
+          "n_pass": 17,
+          "total": 71,
+          "expected": [
+            "T30",
+            "T1a"
+          ],
+          "listed_more_than_once": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        },
+        {
+          "id": "N35",
+          "line": 64,
+          "n_pass": 37,
+          "total": 71,
+          "expected": [
+            "T27",
+            "T1g"
+          ],
+          "listed_more_than_once": [
+            "T1b",
+            "T1d",
+            "T1e"
+          ],
+          "t1_fail_sequence": [
+            "T1b",
+            "T1d",
+            "T1e",
+            "T1a",
+            "T1b",
+            "T1c",
+            "T1d",
+            "T1e",
+            "T1f",
+            "T1g",
+            "T1h"
+          ]
+        }
+      ],
+      "mutant_case_denominators": {
+        "71": 3,
+        "74": 62
+      }
+    }
+  },
+  "main_meta": {
+    "RERUN_META.txt": {
+      "bytes": 791,
+      "sha256": "1f4553e55ec3331f391e87ba92516b70204d6558f174e94df382515b99acaba3"
+    },
+    "MUTATION_RERUN_META.txt": {
+      "bytes": 1086,
+      "sha256": "5e0ed07dd94dab85b262328ca6e142f10b275ab329a07cbbc1fdd285933624ed"
+    }
+  },
+  "main_rc_reported": {
+    "selftest": 0,
+    "red_v3": 1,
+    "green_new": 0,
+    "mutation": 0
+  },
+  "limits": "Index prefix 85191c9275a6f05e reported for the main ordinary test session only. Concurrent commit c1ff11de noted for mutation run. No historical process or index audit."
+}

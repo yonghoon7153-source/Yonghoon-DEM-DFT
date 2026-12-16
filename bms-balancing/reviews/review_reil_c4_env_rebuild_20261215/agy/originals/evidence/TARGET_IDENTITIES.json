@@ -1,0 +1,123 @@
+{
+  "request_id": "REIL-C4ENV-REBUILD-v2",
+  "reviewer": "AGY",
+  "branch": "claude/14-gate-code-review-9qkx05",
+  "target_commit": "f66aa5dd28cc65ffd2f33aa764bcca3f01771bf9",
+  "parent_commit": "c1ff11dece9caa2f64c8b787b228500f4affef1f",
+  "prev_review_commit": "cebca656cdbd1d32a9fef6ae3638f6211028de4c",
+  "protected_paths_diff_since_prev_review_empty": true,
+  "verified_git_trees": {
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215": "3f7383888fdde6132754febbadf4aac8c9db73dc",
+    "bms-balancing/evidence/reil_c4_env_rebuild_request_20261215": "f62f7bb1517db3504138c8d20d246eb978ad204d",
+    "bms-balancing/reil_c6_rebuild_20261124": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+    "bms-balancing/evidence/reil_c4_env_20261124": "c3360890de50ab257e081bbc31256e87fef33b18"
+  },
+  "runner_hardcoded_checks": {
+    "protected_trees_checked": 19,
+    "protected_trees_all_match": true,
+    "protected_files_checked": 15,
+    "protected_files_all_match": true,
+    "cobyqa_options_sha_match": true,
+    "a13_fence_in_ledger": 0,
+    "a13_git_log_S_commits": [],
+    "diff_run_exact_match": true,
+    "diff_harness_exact_match": true,
+    "selftest_tracked_files": 41
+  },
+  "prompt_received": {
+    "bytes": 5478,
+    "sha256": "121eb480941e9509bb3bb4a241d64f037a75d727d49248d519d5ac970bfdcb6d"
+  },
+  "files_at_target_commit": {
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md": {
+      "bytes": 8072,
+      "sha256": "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "bytes": 61931,
+      "sha256": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    },
+    "bms-balancing/docs/REIL_PREREQUISITES_STATUS_20261004.md": {
+      "bytes": 724428,
+      "sha256": "b13cb12d51c82ff6d872b111f28983d1e6b7ebae94c2bcf95706b53ce54a5e0b"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_run.py": {
+      "bytes": 69412,
+      "sha256": "8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5"
+    },
+    "bms-balancing/scripts/reil_c4_env_rebuild_harness.py": {
+      "bytes": 13951,
+      "sha256": "19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": {
+      "bytes": 48398,
+      "sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": {
+      "bytes": 10391,
+      "sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "bytes": 35438,
+      "sha256": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787"
+    },
+    "bms-balancing/scripts/reil_c4a_env_gate.py": {
+      "bytes": 21268,
+      "sha256": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9"
+    },
+    "bms-balancing/scripts/reil_c6_profile.py": {
+      "bytes": 15915,
+      "sha256": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_request_20261215/DRAFT_NOTES.md": {
+      "bytes": 23052,
+      "sha256": "41a1e018a547a4679d311e24872fc1805ac712da1371135ef694900b4a3f092c"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/README.txt": {
+      "bytes": 15492,
+      "sha256": "8cf69d73668034b85af941fb23146287079d66860b6bebd833895e4572f52dee"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/rebuild_run_vs_v3.diff": {
+      "bytes": 55131,
+      "sha256": "35182663ff66100a6a5004d46a2ad09f04e0c0750f91ee9be408f80d2a22f923"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/rebuild_harness_vs_v3.diff": {
+      "bytes": 11200,
+      "sha256": "4b9a13adaaa6a200f8a94c258ee6e88bf2a08991168d1d22e051c8e1c29c5a44"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/rerun_main_session/RERUN_META.txt": {
+      "bytes": 791,
+      "sha256": "1f4553e55ec3331f391e87ba92516b70204d6558f174e94df382515b99acaba3"
+    },
+    "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/rerun_main_session/MUTATION_RERUN_META.txt": {
+      "bytes": 1086,
+      "sha256": "5e0ed07dd94dab85b262328ca6e142f10b275ab329a07cbbc1fdd285933624ed"
+    },
+    "bms-balancing/reil_c6_rebuild_20261124/MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "44e7900e5ab280b9a1b2002f3c5c981c7c0e3141e92047bbdbcfdaae2ebcf39e"
+    },
+    "bms-balancing/reil_c6_rebuild_20261124/COBYQA_OPTIONS.json": {
+      "bytes": 2823,
+      "sha256": "0317d11b240a948f86b75f049a75cef59a6673a7585fb32f8257901d99b9ee14"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124/00_s0_precheck.json": {
+      "bytes": 5595,
+      "sha256": "c213840f2abe09f2d63c7453b8d07847fcb8a9478a82715ec74cd695997cc05c"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124/09a_records.json": {
+      "bytes": 25352,
+      "sha256": "73fad19d03d8129cc7fd603461e1812e7c06977e575a8a369cc9dcaa468548c0"
+    }
+  },
+  "independence_and_prohibitions": {
+    "network_calls": 0,
+    "git_fetch_pull_checkout": 0,
+    "working_tree_modified": false,
+    "repo_scripts_or_tests_executed_or_imported": 0,
+    "venv_or_pip_executed": 0,
+    "real_data_or_util_opened": 0,
+    "comsol_executed": 0,
+    "post_target_commits_or_peer_reviews_inspected": 0
+  }
+}

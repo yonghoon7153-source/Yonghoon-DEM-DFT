@@ -1,0 +1,273 @@
+{
+  "checks_1_to_4": "MATCH",
+  "commit": "f66aa5dd28cc65ffd2f33aa764bcca3f01771bf9",
+  "root_tree": "3c1807a14bd0e0a69907ad5006e4cb65299b9404",
+  "trees": 22,
+  "files": 242,
+  "zip_members": 268,
+  "selected": [
+    [
+      "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md",
+      "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7"
+    ],
+    [
+      "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v2_20261215.md",
+      "5ac9a109141053bfcaa6fc480edce322328d6f030cfba6592a58e0119d894640"
+    ],
+    [
+      "bms-balancing/evidence/reil_c4_env_rebuild_selftest_20261215/dev1_reil_c4_env_rebuild_run.py",
+      "87cb3a890ad449c417664bc23844956af511571caaa05b6ab3b3cf4d4fcee8f1"
+    ],
+    [
+      "bms-balancing/scripts/reil_c4_env_rebuild_harness.py",
+      "19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8"
+    ],
+    [
+      "bms-balancing/scripts/reil_c4_env_rebuild_run.py",
+      "8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5"
+    ]
+  ],
+  "archive_bytes": 1580524,
+  "archive_sha256": "4c89f0670844574b8739549bd7d578d4213d3e3b04d53aa911d2502f6e464208",
+  "prompt_sha256": "121eb480941e9509bb3bb4a241d64f037a75d727d49248d519d5ac970bfdcb6d",
+  "supplement_sha256": "91aa6f464a1e3687c770a6f776d528a454c2d53d5d5574d4456e8ac0a3bb6325",
+  "methods": [
+    "Git hash-object --no-filters via stdin, no -w. Also checked SHA1 with Git header. Each included blob walked from root via raw trees.",
+    "ZIP member set, unique relative non-link paths, CRC32, size, SHA256. Tree pins use parent entries even when children are absent. No history proof."
+  ],
+  "protected_pin_counts": {
+    "tree MATCH": 19,
+    "SHA256 MATCH": 14,
+    "SHA256 unverified (object ID only)": 1
+  },
+  "protected_pins": {
+    "bms-balancing/reil_c6_rebuild_20261013": {
+      "line": 103,
+      "git_oid": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+      "pin": "f4384bb265ccd73ffc39cd4a43d7507014234bde",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261013": {
+      "line": 104,
+      "git_oid": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+      "pin": "df74b0e340c2c17fec440fa01c790d1c190fdc8e",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261013_outer_return": {
+      "line": 105,
+      "git_oid": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+      "pin": "3e6808af5c902d882f133fd8d910cd12be3a8291",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_compare_selftest_20261013": {
+      "line": 106,
+      "git_oid": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+      "pin": "e8dbb40efd11176c8a7f33201cbfa0eb8d5b1759",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/reil_c6_20261005": {
+      "line": 107,
+      "git_oid": "3ec46373da366265242e92df9c6e112e5ff100e0",
+      "pin": "3ec46373da366265242e92df9c6e112e5ff100e0",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/reil_c6_rebuild_20261006": {
+      "line": 108,
+      "git_oid": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+      "pin": "b55f3a439e23bd41626d64bbb40b8221571f8690",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_p0_20261006": {
+      "line": 109,
+      "git_oid": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+      "pin": "82a74d69c3f3cad363d6f120fe0e88658af0a496",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c6_n1_20261006": {
+      "line": 110,
+      "git_oid": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+      "pin": "fdd12a5f30dc52242e0553b6b616c463a264fe54",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c5_impl_20261006": {
+      "line": 111,
+      "git_oid": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+      "pin": "cfea813242c2d47f559a3807c5bab1bb63f3e183",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c5_pilot_20261006": {
+      "line": 112,
+      "git_oid": "514e4dcd284f831a92e158ad4542136cc455f018",
+      "pin": "514e4dcd284f831a92e158ad4542136cc455f018",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c5_pilot_20261006_wrapper": {
+      "line": 113,
+      "git_oid": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+      "pin": "6238fff9ff7bc6a54747f28653eca4e3f1b20a2d",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_pre_20261124": {
+      "line": 114,
+      "git_oid": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+      "pin": "1e759c6a5d0e38fb7c84f20fe7233f8b15276cc7",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_selftest_20261124": {
+      "line": 115,
+      "git_oid": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+      "pin": "6cedd7828d7a0949e70836efacb4b60f1aca3998",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_v2_selftest_20261124": {
+      "line": 116,
+      "git_oid": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+      "pin": "6b29febe0afa950ec6ddd9d53a24dfdffc63fdda",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/reil_c6_rebuild_20261124": {
+      "line": 118,
+      "git_oid": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+      "pin": "26ddf79ad449eb0906cb38fd42e157d812d578df",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124": {
+      "line": 119,
+      "git_oid": "c3360890de50ab257e081bbc31256e87fef33b18",
+      "pin": "c3360890de50ab257e081bbc31256e87fef33b18",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_20261124_after": {
+      "line": 120,
+      "git_oid": "a549bace0d813492b44518aecd20962fa6ffa193",
+      "pin": "a549bace0d813492b44518aecd20962fa6ffa193",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4_env_reseal_v3_selftest_20261130": {
+      "line": 121,
+      "git_oid": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+      "pin": "dfa1a21a6b1d7541fd850e9c12cac6790ce2d064",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/evidence/reil_c4a_20261208": {
+      "line": 122,
+      "git_oid": "a0e845ce621397e4a1073fa90a7c117325673942",
+      "pin": "a0e845ce621397e4a1073fa90a7c117325673942",
+      "match": "tree MATCH"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_20261124.md": {
+      "line": 125,
+      "git_oid": "4d844532f0a30a7becb1223f6b6301bdef53fdbf",
+      "pin": "ae25f895051ec28f06aebf0bf43f07a9e58b77cb24e3a7abb6448572ed0e0791",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v2_20261124.md": {
+      "line": 126,
+      "git_oid": "fcb549fa489cf9e48c03555bc4a7da81540dea8a",
+      "pin": "a0b539a88a52173c8f80782f33c353b3e40818e2683420665987832ed753caf0",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c6_profile.py": {
+      "line": 127,
+      "git_oid": "c32ecdc3c4cdb456514e3abc14975103f412f32d",
+      "pin": "408afc4bb5eb1069583b955e0eb6215bf48dd9259ad474c230549d1b3642df5d",
+      "match": "SHA256 MATCH"
+    },
+    "degradation-degeneracy/tools/env_profile.py": {
+      "line": 128,
+      "git_oid": "ea21b76f32050e07b9619ac6b8546a39d5c99b2a",
+      "pin": "83b0d8365d039d75050d087fe980ad7b64818686b699e5d06da1c0ad63148563",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c4_env_compare.py": {
+      "line": 129,
+      "git_oid": "99471920caea03446a3dace5820814ab8fc567a4",
+      "pin": "eff94d3dfd4b3d31c7a19e440dfb968734dab1afb16b584c2fdee354100695e0",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c5_pilot.py": {
+      "line": 130,
+      "git_oid": "0e5a9f3a83ca419d311f27e0a63d9f0f7ade0d6b",
+      "pin": "73bee8dc412b39863afb64b70bc128cbecee2075a3a17914fc7288f353ef11a6",
+      "match": "SHA256 unverified (object ID only)"
+    },
+    "bms-balancing/evidence/reil_p0_20261006/01_venv_constraints.txt": {
+      "line": 131,
+      "git_oid": "ebdbc1c92b91f69fc4434c709c774c570bdecbdf",
+      "pin": "db63333bdaf1835444a86187215ed7faf06897eb8a247c667ed167a5ee1dc772",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_RESEAL_REQUEST_v3_20261130.md": {
+      "line": 133,
+      "git_oid": "03c93a8ca2d8764444e9840c6b00b6aa145173a5",
+      "pin": "d5e2c18b5c04f7a415c9469f660097d9c39d25179b1c2dc26fe821480dc2de7e",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_run.py": {
+      "line": 134,
+      "git_oid": "859b0ab86e2b9194dacd0942eee70d70cff0a3a4",
+      "pin": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_harness.py": {
+      "line": 135,
+      "git_oid": "feec64fe674f46f90c9a08cf424750c006f7bce3",
+      "pin": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c4_env_reseal_check.py": {
+      "line": 136,
+      "git_oid": "7e37ec37d2a044384c5abde4f3c049370e126c8f",
+      "pin": "b7458055261fe0f67df9a95957dc30c85264abe73465f7bb027f57e59735e787",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/scripts/reil_c4a_env_gate.py": {
+      "line": 137,
+      "git_oid": "067a604f8f775b168713e6d54f1119ba267e1655",
+      "pin": "ad0e38d5678067f71c7f3d9db4347ed9ecdc626483e4ba6a3686f3f1d4caa4f9",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/docs/REIL_C4A_V4_ENV_BINDING_CORRECTION_20261201.md": {
+      "line": 138,
+      "git_oid": "e037b8e5e7c182767fe9a023d70bedac75bc4200",
+      "pin": "ecd18aeddb108f38aac22246bc7361f0c245a947e2640c54b28ebc12b8661f99",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/docs/REIL_COBYQA_OPTIONS_AMENDMENT_REQUEST_v2_20261215.md": {
+      "line": 139,
+      "git_oid": "527f79c810aa69530729f328f65913bd5cd6f2e0",
+      "pin": "4c87812c1e69af6b9e6a27c0db954ac4f451793f0b658854fa3485bd5fbff5f8",
+      "match": "SHA256 MATCH"
+    },
+    "bms-balancing/docs/REIL_C4_ENV_REBUILD_REQUEST_v1_20261215.md": {
+      "line": 140,
+      "git_oid": "54fc7d42067d5b1cd942a951c8417d7e8621c970",
+      "pin": "eff01804d9f069e62e3e5e476f47e45bceb1e0439efb8b39ade548cd3a477de7",
+      "match": "SHA256 MATCH"
+    }
+  },
+  "submitted_diff_byte_comparisons": {
+    "run": {
+      "v3_sha256": "5641fb00249256a7391a85f0c34d0c3d4b9930835fe1c85e2888b52871c5aa08",
+      "target_sha256": "8f8262b7e928a092dbcd3410970cd231f1fa23150418f82249a671fde615e8f5",
+      "diff_sha256": "35182663ff66100a6a5004d46a2ad09f04e0c0750f91ee9be408f80d2a22f923",
+      "diff_matches": true
+    },
+    "harness": {
+      "v3_sha256": "4093622047c85b9480bf0c7a2852c1408397a383d94eaf531ebd8e4a75ac2efb",
+      "target_sha256": "19c3e75233fdeec8ffbfa124dbde3c34e892339af3f662dd24b9d0147f868ee8",
+      "diff_sha256": "4b9a13adaaa6a200f8a94c258ee6e88bf2a08991168d1d22e051c8e1c29c5a44",
+      "diff_matches": true
+    }
+  },
+  "november_runner_matches_v3": true,
+  "ledger_new_fence_substrings": 0,
+  "selftest_tree": "3f7383888fdde6132754febbadf4aac8c9db73dc",
+  "selftest_files": 41,
+  "attributes": [
+    "evidence/reil_c4_env_rebuild_request_20261215/** -text",
+    "evidence/reil_c4_env_rebuild_selftest_20261215/** -text",
+    "evidence/reil_c4_env_rebuild_20261215/** -text",
+    "evidence/reil_c4_env_rebuild_20261215_after/** -text"
+  ]
+}
