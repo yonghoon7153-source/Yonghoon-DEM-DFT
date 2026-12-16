@@ -4,17 +4,18 @@
 - **대상** (리뷰 핀 그대로 · 반입 바탕에서도 같은 바이트): 도구 `scripts/coating_mpm_stage3b0_r3.py` (sha256 `561f5b621bec…`) · 시험 `scripts/test_coating_mpm_stage3b0_r3.py` (52 개 · sha256 `32ce4f2485cc…`) · 실행기 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh` (sha256 `7153523f3559…` · 블록 md5 게이트 `512f04d5…`) · 블록 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt` (sha256 `e1194d917aac…`) · 생성기 `--check` = `CHECK_OK` (핀 18) · 등록 v0.4 `docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md` (비준 · sha256 `e75a0ef7306e…` · 무변경).
 - **판정문**: Codex `docs/reviews/codex_review_coat3b0r3_tool_recheck_20261216.md` (HOLD · 새 P1 11 · P2 3 · P3 1) · 증거 `docs/reviews/codex_coat3b0r3_tool_recheck_evidence_20261216/` (44 파일) / agy `docs/reviews/agy_review_coat3b0r3_tool_recheck_20261216.md` (HOLD · 새 P1 4 · P2 6 · P3 2 · **Antigravity 표지 · Codex verified 아님**) · 증거 `docs/reviews/agy_coat3b0r3_tool_recheck_evidence_20261216/` (스크립트 + 출력).
 - **표지 그대로**: `DEVELOPMENT_DATA_ONLY` · `physics_result: false` · `stage3_go: false` · `three_dimensional_go: false` · `posthoc_amendment: true` · `amendment_id: G3B0-R3-LA-C2` · 등록 `coating_stage3b0_r3_7disk_baseline_20261216_v1` · study scope `STAGE3B0_R3_7DISK_BASELINE_NU_FIXED_C2` · "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정" · "r2 · 진단 결과를 본 뒤의 설계 결정 (사후 개정)".
-- **쓴 사람** = 조수 (본 세션 검토 전 · 1저자 비준 전).  원장 `docs/reviews/findings.json` · 진행 기록 · CLAUDE.md 는 고치지 않았다 (§3 = 본 세션이 적을 제안).  이 대조에서 바꾼 것 = 우리 기록의 정정 표지 셋 (T111 · 커밋 `3373f44cb` · §2-2) 뿐 — 도구 · 시험 · 등록 · 실행기 · 블록 · 동결 자산 · 원자료 0 바이트 · 등록 런 0 · 계산 서버 접속 0 · 잡 0.
+- **쓴 사람** = 조수 (본 세션 검토 전 · 1저자 비준 전).  원장 `docs/reviews/findings.json` · 진행 기록 · CLAUDE.md 는 고치지 않았다 (§3 = 본 세션이 적을 제안).  이 대조에서 바꾼 것 = 우리 기록의 정정 표지 셋 (T111 · 커밋 `f8b5a0483` · §2-2) 뿐 — 도구 · 시험 · 등록 · 실행기 · 블록 · 동결 자산 · 원자료 0 바이트 · 등록 런 0 · 계산 서버 접속 0 · 잡 0.
 - **앞으로의 편성**: agy 는 이 회차 뒤 토큰이 없다 (1저자 12-16 *"agy 토큰이 없어서 다음부터는 codex만 반박할거야"*) → v2 재확인 = Codex 한 창 (§4 · 계획 §7).
 
 ## 0. 두 창 반입 · 재현 (조수 · 12-16)
 
 | 창 | 판정 | ZIP sha256 | 해시 목록 | stable patch-id | 반입 커밋 | 파일 바이트 |
 |---|---|---|---|---|---|---|
-| Codex | HOLD (R3WC-P201 부분 · 새 P1 11 · P2 3 · P3 1) | `fc876890f753…` (본 세션 확인) | 48/48 | `9a894b76808a…` = 쪽지 = 반입 커밋에서 다시 셈 | `a6bc464d9` (본 가지 끝 `00e9dd19b` 위 `git am --3way`) | files/ 44/44 같음 · REVIEW.md = 판정문 |
-| agy | HOLD (지난 agy 다섯: 부분 1 · 닫힘 4 · 새 P1 4 · P2 6 · P3 2) | `f67bd722b6d9…` (본 세션 확인) | 7/7 | `df49e13ed4cc…` = 쪽지 = 반입 커밋에서 다시 셈 | `9c52bb988` (T111 정정 커밋 `3373f44cb` 위 · 도착 순서 때문 · 새 파일 셋만이라 충돌 없음) | files/ 3/3 같음 · REVIEW.md = 판정문 |
+| Codex | HOLD (R3WC-P201 부분 · 새 P1 11 · P2 3 · P3 1) | `fc876890f753…` (본 세션 확인) | 48/48 | `9a894b76808a…` = 쪽지 = 반입 커밋에서 다시 셈 | `468c4ab36` (본 가지 끝 `00e9dd19b` 위 `git am --3way`) | files/ 44/44 같음 · REVIEW.md = 판정문 |
+| agy | HOLD (지난 agy 다섯: 부분 1 · 닫힘 4 · 새 P1 4 · P2 6 · P3 2) | `f67bd722b6d9…` (본 세션 확인) | 7/7 | `df49e13ed4cc…` = 쪽지 = 반입 커밋에서 다시 셈 | `110465cf7` (T111 정정 커밋 `f8b5a0483` 위 · 도착 순서 때문 · 새 파일 셋만이라 충돌 없음) | files/ 3/3 같음 · REVIEW.md = 판정문 |
 
 - **바탕 차이** [직접 재현]: 리뷰 핀 `ce67ef778` → 반입 바탕 `00e9dd19b` 사이 본 가지 커밋은 코팅 r3 도구 · 생성기 · 시험 · 실행 폴더를 바꾸지 않았다 (`git diff --stat ce67ef778 00e9dd19b -- scripts/coating_mpm_stage3b0_r3.py scripts/make_coating_stage3b0_r3_block.py scripts/test_coating_mpm_stage3b0_r3.py docs/reviews/coating_stage3b0_r3_run_20261216` = 빈 출력 · 그 사이 바뀐 52 파일은 모두 코팅 r3 밖).
+- **본 세션 반입 메모**: 조수는 `00e9dd19b` 위에서 일했다 — 본 세션이 네 커밋을 본 가지 끝 `4934665d8` 위로 cherry-pick 했다 (`468c4ab36` Codex 반입 · `f8b5a0483` T111 표지 · `110465cf7` agy 반입 · `c8e20bb4f` 이 문서 · 계획). 사이 커밋 (W1H-V06 반입 · 반박 편성 기록) 은 코팅 r3 도구 · 시험 · 등록과 무관 · 두 반입 커밋의 stable patch-id 는 cherry-pick 뒤에도 쪽지와 같다 (`9a894b76808a…` · `df49e13ed4cc…`).
 - **우리 환경** = 이 컨테이너 Python 3.11.18 · NumPy 2.4.6 (Codex = 3.12.3 · 2.5.5 · agy = 3.14.10 · 2.5.4) · 수치 스레드 1.  서버 접속 · 실제 제출 0 — 이 컨테이너에는 `sbatch` · `squeue` · `sacct` · `sinfo` · `scancel` · `srun` 이 없다 (`command -v` 빈 출력) · 실행기 시험 · 두 창 프로브는 임시 폴더의 가짜 명령만 쓴다 (`q5_runner.py` 가 `shutil.which` 로 가짜 bin 을 단언 · 시험 · agy 스크립트의 `_FakeSlurm`) [원자료 대조].  받은 스크립트는 돌리기 전에 모두 읽었다 (네트워크 · 리포 밖 삭제 · 실제 제출 없음).
 
 **Codex 증거 재현** (판정문 '실행과 증거' 명령록대로 · 작업 폴더 (리포 밖) 의 `scope.txt` 사본 (tree) · 적색 사본 (red) · `pins.py` 만 리포 루트 · `PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 USER=reviewer`):
@@ -96,7 +97,7 @@
 
 | 파일 · 행 | 원문 (요지) | 처분 |
 |---|---|---|
-| `docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md` L6 | "관문 시드 s404 MPM 걸음 0." | **정정 표지 붙임** (커밋 `3373f44cb` · 원문 그대로 · 바로 뒤에 "⚠ 정정 12-16 (Codex T111 · 원문은 그대로 둠) — 등록 9 팔 본 런 0 건. 공식 시험 `test_51` 은 s404 7 팔에도 팔당 5 걸음의 축소 단계를 실행했다 (시험 1 회당 합 35 걸음 · 결과 판정에 쓰지 않음). 발사용 사전 측정 시드 = s202.") |
+| `docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md` L6 | "관문 시드 s404 MPM 걸음 0." | **정정 표지 붙임** (커밋 `f8b5a0483` · 원문 그대로 · 바로 뒤에 "⚠ 정정 12-16 (Codex T111 · 원문은 그대로 둠) — 등록 9 팔 본 런 0 건. 공식 시험 `test_51` 은 s404 7 팔에도 팔당 5 걸음의 축소 단계를 실행했다 (시험 1 회당 합 35 걸음 · 결과 판정에 쓰지 않음). 발사용 사전 측정 시드 = s202.") |
 | `docs/reviews/coating_stage3b0_r3_run_20261216/README.md` L6 ('지위') | "이 컨테이너에서 돈 MPM 은 연기 시험 (…) 뿐 … 관문 시드 s404 는 기하 검사만 (MPM 걸음 0)." | **정정 표지 붙임** (같은 커밋 · 연기 목록에서 test_51 의 등록 팔 축소 단계가 빠졌던 것도 적음) |
 | 같은 README L58 (§4 probe) | "시드 s202 (s404 는 발사 전 MPM 0)" | **정정 표지 붙임** (같은 커밋) |
 | `scripts/test_coating_mpm_stage3b0_r3.py` L10–L11 (머리 docstring) | "the s404 arms are never stepped" | **이번에 안 고침** — 시험은 v2 시험 먼저 커밋에서만 바꾼다 (그때 같은 꼴 정정 표지 + test_51 고침) |
@@ -126,7 +127,7 @@
 | `R3T-P108` | P1 | T108 (Codex) · COAT3B0R3-TOOL-P2-01 (agy) | 사전 측정 기록을 다른 발사 조건에 재사용 · rerun 검사 생략 | open |
 | `R3T-P109` | P1 | T109 (Codex) | 실패한 회계 조회의 부분 출력으로 TECH_RESOURCE · 재시도 제출 | open |
 | `R3T-P110` | P1 | T110 (Codex) · COAT3B0R3-TOOL-P2-03 (agy) | 정식 묶음 · 요약 검증이 미등록 폴더 · TECH 칸 경계를 보존 안 함 | open |
-| `R3T-P111` | P1 | T111 (Codex) | 공식 시험 test_51 이 s404 7 팔을 팔당 5 걸음 적분 — '발사 전 s404 MPM 0' 기록과 어긋남 | open (기록 정정 표지 = `3373f44cb` · 시험 · 등록 처분 = v2 · Q1) |
+| `R3T-P111` | P1 | T111 (Codex) | 공식 시험 test_51 이 s404 7 팔을 팔당 5 걸음 적분 — '발사 전 s404 MPM 0' 기록과 어긋남 | open (기록 정정 표지 = `f8b5a0483` · 시험 · 등록 처분 = v2 · Q1) |
 | `R3T-P112` | P1 | COAT3B0R3-TOOL-P1-01 (agy) | 필수 키 누락 (`min_j_bn` · `min_am_jn_node*`) 이 공허한 참으로 FAIL | open |
 | `R3T-P113` | P1 | COAT3B0R3-TOOL-P1-02 (agy) · COAT3B0R3-TOOL-P3-02 뒤쪽 (agy) | 조기 이탈 · 결정론적 L FAIL 뒤 NEG · C 거짓 실패 사유 · `gate_L` 모순 · S7 '계산 불능' 아님 | open |
 | `R3T-P201` | P2 | T201 (Codex) | 배포본 ↔ 리포 재생 참조 차이로 리포 `--verify-out` rc 2 | open |
@@ -159,3 +160,5 @@
 | **Q4** | '잠긴 코어' 를 동결 런타임 15 개 (등록 열거 넷 + 그 넷이 부르는 동결 모듈) 로 읽는 것을 결과 전에 확정하나 (R3T-P203) | 예 — Codex '합리적' · agy '합당' · 걸음 도중 동결 재료 갱신 ValueError = TECH_ARM · README 와 독립 목록 시험에 적음 | 넷만으로 읽어야 했다면 재료 모듈의 걸음 도중 예외는 TECH_TOOL (도구 고침 · FAIL 로 안 감) 이어야 하고, 결과 뒤 바꾸면 사후 개정이 된다 |
 | **Q5** | 아홉 팔 환경 교체 판정 (R3T-P107) 을 v2 에서 구현하나 | 최소 구현 — 아홉 팔 모두 같은 새 완전 열쇠 · 같은 사유 · 같은 핀의 시도 2 일 때만 새 판으로 판정 (첫 판 sha256 보존) · 한 팔만 = TECH_TOOL · 승인은 실행기 확인 인자 꼴 (승인 자체는 코드가 못 봄) | 구현하면 표면이 늘어 재확인 반례가 더 나올 수 있고, 막아 두면 서버 판이 바뀐 때 r3 가 도구 고침 회차 (새 핀 · 재확인) 를 한 번 더 거친다 |
 | **Q6** | 지난 항목 처리와 재확인 꼴 | `R3VA-P302` = verified (두 창 직접 재현) · `R3VA-P301` · `R3WA-P301` · `R3WA-P302` = `claimed_fixed` 유지 + agy 닫힘 표지 → v2 Codex 재확인에서 닫기 · `R3WC-P201` · `R3VA-P201` 재개방 · 재확인 = Codex 한 창 좁은 범위 (같은 요청서 꼴 · 두 창 증거 프로브의 '기대 = 실제' 가 1 차 기준) · 보내기 전 내부 사전 공격 한 번 (독립 조수 · diff 만) | agy 가 없는데 agy 닫힘 셋을 아무도 다시 안 보면 `claimed_fixed` 로 남은 채 발사하고, 재확인을 건너뛰면 이번 꼴 (판정 · 부류 · 재시도 권한 · 발사 · 열람 경계가 바뀜) 의 반례가 남은 채 등록 런 판정이 난다 |
+
+- **본 세션 원장 처리 (12-16)** — 새 R3T 20 = open (R3T-P205 = P2 로 적고 P1 올림은 Q2 결정 뒤) · `R3WC-P201` · `R3VA-P201` = 재개방 · `R3VA-P302` 는 Q6 권고 (verified) 와 달리 **claimed_fixed 유지** (원장 규칙: agy 닫힘 = claimed_fixed · Codex Q2 의 같은 동작 재현은 메모로만 · v2 Codex 재확인에서 verified 로) · `R3VA-P301` · `R3WA-P301` · `R3WA-P302` = claimed_fixed 유지 + agy 닫힘 메모 · `SELF-241` open 유지 + T109 메모 · 새 `SELF-246` (T111 기록 결함 · P2 · open).
