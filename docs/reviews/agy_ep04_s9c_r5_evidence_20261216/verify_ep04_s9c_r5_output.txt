@@ -1,0 +1,37 @@
+=== [1] REPO ARTIFACT SHA-256 (PREFIX 16) ===
+  OK   docs/avi/ep04_mpm/script.md sha256[:16]=67192775a1b6d1c9
+  OK   docs/avi/ep04_mpm/scenes.json sha256[:16]=27ee38d8876692e1
+  OK   docs/avi/ep04_mpm/sources.md sha256[:16]=991fbe553fe3dad8
+  OK   docs/avi/ep04_mpm/review/rubric_ep04_v5.md sha256[:16]=8ed74a1b6a663131
+  OK   docs/avi/ep04_mpm/review/final_check_r5.md sha256[:16]=cde1c3c06c79c6e6
+  OK   docs/avi/ep04_mpm/review/final_flow_review_r5.md sha256[:16]=ddbfabb53b1b3ec9
+
+=== [2] LITDB 11 CARDS @7044ddf6c ===
+  litdb_cards_matched=11/11
+
+=== [3] REPO RECORDS (25 PATHS) BLOB HASH ===
+  repo_records_matched=25/25
+
+=== [4] C1 INDEPENDENT ARITHMETIC & SCENES.JSON CHART GEOMETRY ===
+  s01 Miß 2026 Table S2: SE=1.6156% (disp 1.6%), NMC=7.9007% (disp 7.9%), bar_ratio=0.202532 (1.6/7.9=0.202532)
+  s03 Doux 2020 bars: px/pct=4.6000, 4.6000 (exact 4.6000)
+  s08 bars (18 px/%): a1=14.89%, a2=18.00%, b1=4.11%, b2=2.97%
+  s10 bars: S/F=0.797700 (-20.23% vs -20.23% 16c)
+  s11 ratios: n=18, all>1=True, range=1.179142..1.628248, s11b_bar_max_diff=0.00000000
+  s11 g20 F00 phi_d=[0.947357, 0.953512, 0.954117], s11c_dots=[0.9474, 0.9535, 0.9541], max_dot_diff=0.000043
+  s12 K02UL s303 g16: A05=11.1237% (diff=0.0e+00), F05=14.8126% (diff=0.0e+00), disks=51AM+13SE, liftoff=1e-3/0.4=0.25%
+  s13 3D wave1d: box=[20.0, 20.0, 18.0], n_am=16, n_se=2555, target_gpa=0.3, eps_load=27.830%, eps_unload=34.663%, dx_um=0.125
+  s14 shift_rel=5.9709% (bar=5.97%), shares=(win=47.70%, vox=-16.52%, dyn=68.82%, sum=100.00%)
+  s14c bars (4 px/%): w=47.7%, v=-16.5%, d=68.8% (sum=100.0%)
+  s14 tau2 producer: L1459: tau2_bulk = round(phi_se_c / fv_res["sigma_rel"], 4) if fv_res["percolating"] else None
+
+=== [5] REPRODUCTION OF P2 / P3 FINDINGS IN SCENES.JSON ===
+  EP04R5-P2-01 s08b: s08_5 y=680.0, s08_nb2(3.0%) y_base=694.54 size=40 (y_top~666.5, line intersects=True), s08_nb1(4.1%) y_base=674.02 gap_to_line=5.98px
+  EP04R5-P2-02 s14b: s14_src1 at='s14_l04~조금' len=49 chars
+  EP04R5-P3-02 acronym LPSCl: screen=['s08a:s08_src'], speech=[]
+
+=== [6] C6 PUBLIC-SAFETY SWEEP ON REPO VIEWER FILES ===
+  ban_sweep_files rc=0: ban sweep: 42 patterns · 4 files · hits 0
+  scenes_json_custom_c6_hits=0
+
+RESULT: PASS (failures=0)
