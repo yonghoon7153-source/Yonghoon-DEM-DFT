@@ -25545,6 +25545,226 @@
    "opened_in": "docs/reviews/agy_review_w1h_fix2_recheck_20261216.md",
    "title": "check_window_chain_w1h 가 w1h_window[\"rule\"] == \"own_window_each_arm\" 을 검사하지 않음 (창 양 끝 원정밀도는 엄격 일치 · 수치 · 판정 영향 없음)",
    "note": "판정문 §W1HFX2-P3-01 · 대조표 docs/reviews/rebuttal_compare_w1hfix2_20261216.md"
+  },
+  {
+   "id": "R3P-101",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R3P-101 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "전원 이탈 뒤 정상 완주 (COMPLETE_ALL_EXITED) 가 관측 호출 수 < 단계 걸음 수로 §6-1 L259 교차 검사에 걸려 TECH-도구가 됨",
+   "note": "판정문 §R3P-101 · 합성 영수증 7 개 105,318 번째 이탈 = 시계 105,319 · 호출 105,318 · 권고 = 단계 기대 투영 수 max(0, min(hi, last_exit_step) − lo + 1) · 같은 결함 = agy R3A-102 ① · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-102",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R3P-102 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "시간 만료 · PINCH/DWELL 조기 이탈의 파생 결측 (걸음 미달 · 꼬리 미관측 · 후속 칸 부재) 이 원래 처분 (TECH-자원 · L FAIL) 보다 앞서 TECH-도구가 됨",
+   "note": "판정문 §R3P-102 · §6-2 L267 · §6-4 L288–295 · §11 L422 · 권고 = 원인 · 마지막 완료 걸음 먼저 · 파생 결측에 완주 검사 안 함 · 독립 기록 훼손 · 출처 불명 = TECH-도구 우선 · 같은 결함 = agy R3A-102 ② · R3A-101 뒷부분 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-103",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "R3P-103 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "NaN · ±inf 가 동결 정제기에서 모두 null 로 저장돼 같은 칸 두 시도의 같은/다른 실패를 구별할 수 없음 (반복 FAIL 확정 규칙 불능)",
+   "note": "판정문 §R3P-103 · §6-4 L289–294 · §11 L420–422 · L457 · 권고 = 정제 전 읽기 전용 기록 (칸 · 사유 · 단계 · 걸음 · 종류 · 유한값 hex) · 비유한 = TECH-팔 먼저 · 정상 null · 키 누락 · 증거 소실은 반복 일치 아님 · 같은 결함 = agy R3A-101 앞부분 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R3P-201 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "같은 단계 첫 두 값을 맞바꾸고 셋째를 두면 합 · 횟수 · 최대 · 최대 위치가 같아 순서 검증이 맞바꿈을 못 잡음",
+   "note": "판정문 표 R3P-201 · §8-10 · §11 · 같은 부류 = agy R3A-202 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R3P-202 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "W_b = 0 · K = 2⁻¹⁸ 에서 서로 다른 (b) 주입 둘이 측정상 같은 값으로 통과 (주입 목표 ↔ 측정 순증분 미기록)",
+   "note": "판정문 표 R3P-202 · §11 · 권고 = 주입 목표와 측정 순증분을 함께 적고 문턱 양쪽 시험 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R3P-203 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "48c 예측 표의 ms 예시 (532.0 · 356.6 ms 까지 통과) 가 공식 식 (예측 × 1.5 ≤ 35.75 h · 35.750858 · 35.752016 h 탈락) 과 다름",
+   "note": "판정문 표 R3P-203 · §4-3 · §9 · §11 · 권고 = ms 는 근삿값 · 판정은 공식 식만 · 겹침 = agy R3A-205 (48c 시간쌍) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-204",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R3P-204 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "y_top0 대조 허용폭이 엄격 상대 10⁻¹² 와 C-0 test_07 의 max(1, |ref|) 로 갈림 (8e-13 더하면 한쪽만 참)",
+   "note": "판정문 표 R3P-204 · §4-0 · §11 · 같은 부류 = agy R3A-303 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-205",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "R3P-205 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "가상 판정표 S9 의 1 대 1.052 가 분모에 따라 5.20 % · 4.94 % · 기존 두 팔이 재현되면 두 쌍 동시 통과가 불가능",
+   "note": "판정문 표 R3P-205 · §6-7 · 권고 = s404 분모 · 두 양 × 두 쌍 각각 보고 후 AND · 같은 절 = agy R3A-205 · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "R3P-301 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "0.375·dt36 괄호 배수 표기 끝자리 (f12) 와 D2 · D4 (f13) · R2 1 ULP 차 (걸음 수는 같음)",
+   "note": "판정문 표 R3P-301 · §4-1 · 권고 = 명목 dt 정본은 격자별 CFL × ν 와 영수증 hex · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3P-302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "R3P-302 (Codex)",
+   "owner": "claude",
+   "found_by": "Codex 반박 창 (COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · ZIP 426e94e8 · stable patch-id 9ece6142 · 반입 f46e1869c)",
+   "opened_in": "docs/reviews/codex_review_coat3b0r3_prereg_20261216.md",
+   "title": "완화 구간 표기 (L247 \"1.6775 미만\") 가 좁음 · R8 전체를 이미 본 것으로 읽으면 L353 과 갈림",
+   "note": "판정문 표 R3P-302 · §5(f) · §6-8 · §8-12 · 권고 = 완화 구간 [1.677, 1.67751855755…) · 이미 본 것 = R7 공통 칸 · R8 PINCH · DWELL · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-101",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "COAT3B0R3-P1-01 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "_sanitize_json 이 NaN/±inf 를 None 으로 바꾸고 _verify_finite_gl 이 누락 · NaN · None 을 한 사유로 묶음 · 한 걸음 w_blade NaN 이면 합 비트 대조 실패 (TECH-도구) 가 TECH-팔을 덮어 결정론적 FAIL 경로가 무너짐",
+   "note": "판정문 §COAT3B0R3-P1-01 · 동결 3B L1956 · r2 L629 · L2208–2213 · §6-4 L294 · 같은 결함 = Codex R3P-103 · R3P-102 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-102",
+   "severity": "P1",
+   "status": "open",
+   "external_id": "COAT3B0R3-P1-02 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "동결 커널의 정상 이탈 두 경로 (COMPLETE_ALL_EXITED 정상 PASS · DOMAIN_EXIT_PINCH/DWELL 정상 FAIL) 가 §6-1 · §6-4 규칙에서 TECH-도구로 뒤집힘",
+   "note": "판정문 §COAT3B0R3-P1-02 · 3B L1234–1249 · L1570–1579 · L1674 · L1729–1736 · §6-1 L259 · §6-4 L290 · L294 · 같은 결함 = Codex R3P-101 · R3P-102 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-201",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3B0R3-P2-01 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "TECH 혼합 전이의 총 재실행 상한 · \"환경 변경 9 팔 재실행\" 발동 조건 · MemoryError · 후처리 예외 귀속이 문면에 없음",
+   "note": "판정문 §COAT3B0R3-P2-01 · §6-4 L300 · Codex Q3 근거 (R9 자원 실패 두 번 = TECH_HOLD) 와 뜻 같음 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-202",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3B0R3-P2-02 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "L-A 교차 검사가 C-0 10 개에서 3 개로 줄고 걸음 맞바꿈 반례를 못 막음",
+   "note": "판정문 §COAT3B0R3-P2-02 · 같은 부류 = Codex R3P-201 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-203",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3B0R3-P2-03 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "18–48c 200 걸음 감싸개 있음 ↔ 없음 시험에 DWELL · RELEASE · HOLD_FREE 사각 (4 단계 분할 권고)",
+   "note": "판정문 §COAT3B0R3-P2-03 · §11 L428 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-204",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3B0R3-P2-04 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "동결 _eval_gc1_scale_invariant 의 R = inf → None 치환 · _rel_pair_strict(NaN, 0.0) 사유 역전",
+   "note": "판정문 §COAT3B0R3-P2-04 · §6-3 L276 · 같은 부류 = Codex R3P-103 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-205",
+   "severity": "P2",
+   "status": "open",
+   "external_id": "COAT3B0R3-P2-05 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "고정 ν 사다리의 물리 dt 교란 양방향 반례 · 가상 판정표 S10 (24→36→48c d2_rel ≤ 3.33 %) · 48c 시간쌍 L345 보강",
+   "note": "판정문 §COAT3B0R3-P2-05 · §6-7 L330–345 · 겹침 = Codex R3P-203 · R3P-205 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-301",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3B0R3-P3-01 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "§4-0 L95 s101 압착 깊이 이중 반올림 0.1340 → 0.1339 (원값 0.1339483047)",
+   "note": "판정문 §COAT3B0R3-P3-01 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-302",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3B0R3-P3-02 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "C-0 README §2-1 \"63 칸\" 기준 · §5 한계 누락 셋 (_probe_ok 의 observer_consistent 미검사 · env_host 48 코어 ↔ 계산 노드 152 코어 · D3/D4 둘째 건 미기록)",
+   "note": "판정문 §COAT3B0R3-P3-02 · 대상 = docs/data/coating_stage3b0_c0_diag_20261215/README.md (고침 = 끝에 보충 절 안) · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "R3A-303",
+   "severity": "P3",
+   "status": "open",
+   "external_id": "COAT3B0R3-P3-03 (agy)",
+   "owner": "claude",
+   "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
+   "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
+   "title": "min_am_jn_node == min_am_jn_node_raw 허용폭 1e-12 · r2 부울 헬퍼 3 곳 분리",
+   "note": "판정문 §COAT3B0R3-P3-03 · 같은 부류 = Codex R3P-204 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
   }
  ]
 }
