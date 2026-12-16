@@ -5,13 +5,16 @@
 #   bash tools/wad/test_stage2_submit_blocks_v2.sh           # 구조 + 두 블록 양성 · 음성 + 실제 실행기 종단 (잡 환경 = --export 목록 + SLURM_* 만) · 감시 화면
 #   bash tools/wad/test_stage2_submit_blocks_v2.sh --mutate  # 블록 검사를 하나씩 끄고 그 검사를 겨눈 경우가 빨개지는지 → '변이 k/K 빨강'
 #   KEEP=1 · ONLY="t111_c01 t110_c27" · VERBOSE=1 · SHOW=1 (t111 c14 감시 화면 두 장을 찍는다)
+#   S2V2_DOC=<블록 문서> 면 그 문서의 블록을 돈다 (고치기 전 판으로 빨강 전 확인 · 구조 · 경우 · 변이 다)
 #
 # 블록 원문 = kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md 의 '## gbrlx111 블록' · '## gbrlx110 블록' 아래 첫 ```bash 울타리.
 # 공용 부품 = tools/wad/stage2_submit_testkit.sh (진짜 ELF 가짜 pw.x · Slurm --export 흉내 · root 면 setpriv 로 DAC 우회 권한 뺌).
 #
 # 가짜: HOME · bare origin (claude/friendly-meitner-lldvar · 옛 판 (2단계 입력 없음) → 입력 판) · squeue · sinfo · sbatch · sacct ·
 #       pw.x (진짜 ELF · 짧은 QE 출력 · c26g–i 는 드라이버 libcuda.so.1 에도 링크된 ELF) ·
-#       링크 HOME (c28 · c28b · c28c — HOME 은 실제 폴더 (data/zz_acct_…) 를 가리키는 링크 · ibb 12-15 꼴 · c28 의 ldd = 진짜 ldd 출력의 논리 HOME 을 실제 경로로 바꾸는 가짜) · libmpi.so.40 · libcudart.so.12 · libcuda.so.1 (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) · mpirun · nvidia-smi (--gres 장 수) · hostname · P/Cl UPF (li/s 는 진짜 UPF)
+#       링크 HOME (c28 · c28b · c28c — HOME 은 실제 폴더 (data/zz_acct_…) 를 가리키는 링크 · ibb 12-15 꼴 · c28 의 ldd = 시험 ldd 출력의 논리 HOME 을 실제 경로로 바꾸는 가짜 ·
+#       c28d = 그 링크 HOME 끝에 / · c28e = HOME 은 보통 폴더이고 ~/apps 가 다른 곳 (data/zz_acct_…) 을 가리키는 중간 링크 — 리뷰 GL R15) ·
+#       \$TK_MPI_SO · \$TK_CUDART_SO (호스트에 없을 soname — 리뷰 GL R20) · libcuda.so.1 (TK_LD 밖 nodedrv — 로그인 노드엔 없음 흉내) · mpirun · nvidia-smi (--gres 장 수) · hostname · P/Cl UPF (li/s 는 진짜 UPF)
 # 진짜: bash · coreutils · git · ldd · 동적 링커 · sha256sum · awk · 실행기 run_gb_relax_ibb.sbatch · 런타임 lib · 감시 도구 ·
 #       입력 세 폴더 (저장소 그대로 · PSEUDO_SHA256 의 P/Cl 두 줄만 가짜 지문 → 블록의 정본 PP 목록 sha256 도 시험 안에서만 바꿔 끼운다)
 #
@@ -23,7 +26,7 @@
 set -u
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-DOC=$REPO/kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md
+DOC=${S2V2_DOC:-$REPO/kb/projects/dem_req03_stage2_submit_blocks_v2_2026_12_15.md}
 HUB=$REPO/kb/projects/dem_request03_lpscl_gb_2026_12_07.md
 INP=db/inputs/dem_req03_gb_relax_2026_12_08
 PPSRC=$REPO/db/inputs/li2s_neb_cellconv_2026_10_09/pseudo
@@ -168,12 +171,13 @@ run_watch() {  # $1 = JOBID · $2 = 출력 파일 · MOCK_WQ = squeue -j 줄 (�
 }
 wh() { grep -aqF -- "$2" "$1"; }
 ranv() { tr '\n' ' ' < "$CUR/qran.txt"; }
+one_ok() { printf '  ✓ %s큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi %s' "$([ "$TID" = t110 ] && echo 'OK110=1 · ')" "$TK_MPI_SO"; }   # ① ✓ 줄 — libmpi 는 파일 이름만 (리뷰 GL R15)
 
 # ── 경우 (지금 대상 = set_target) ─────────────────────────────────────────────────────────────────────────
 c01() { mk_case "${TID}_c01"; run_block "${1:-$BLOCK}"
   chk "$TID c01 양성 (worktree 새로) — 냈다 · rc=0 · ⛔ 없음 · sbatch 인자 그대로 (-t 7 일 · HOME · PATH · LD_LIBRARY_PATH) · worktree = 끝 판" submitted
   chk "$TID c01 감시 줄 = watch -n 30 '…' · KIND=입계 이완 · VERDICT=gates · \$HOME · JOBID" has "— 감시: watch -n 30 'KIND=\"입계 이완\" VERDICT=gates bash \$HOME/work/wt_gbsep/tools/electronic/watch_qe_chain_ibb.sh 510001'"
-  chk "$TID c01 squeue · sinfo 인자 · ✓ 줄 (ldd not found 0 · libmpi 는 ~ 로 줄임)" eval '[ "$(cat "$CUR/mock/squeue_calls")" = "-u tester -h -o %j" ] && [ "$(cat "$CUR/mock/sinfo_calls")" = "-h -p rtx3090 -o %l" ] && has "· 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40" && ! has "$CH/apps"'
+  chk "$TID c01 squeue · sinfo 인자 · ✓ 줄 그대로 (ldd not found 0 · libmpi 는 파일 이름만 $TK_MPI_SO — 리뷰 GL R15)" eval '[ "$(cat "$CUR/mock/squeue_calls")" = "-u tester -h -o %j" ] && [ "$(cat "$CUR/mock/sinfo_calls")" = "-h -p rtx3090 -o %l" ] && grep -aqxF -- "$(one_ok)" "$CUR/out.txt" && ! has "$CH/apps"'
   [ "$TID" = t110 ] && chk "$TID c01 메모리 위험 줄을 찍는다 (19.76 · 21.5 · 16.94 · +4.6 · ≈ 24.3)" has "  ⚠ 메모리 위험 — 110 R0 어림 19.76 GB/장 (4 장) · 010 (402147) 은 실측 21.5 GB/장으로 R0 어림 16.94 보다 +4.6 GB 컸다 · 같은 차이면 110 은 ≈ 24.3 GB/장"; }
 c02() { mk_case "${TID}_c02" wt; run_block "${1:-$BLOCK}"
   chk "$TID c02 양성 (옛 판의 깨끗한 worktree) — 끝 판으로 옮기고 냈다" submitted; }
@@ -227,7 +231,7 @@ c14() { mk_case "${TID}_c14"; run_block "${1:-$BLOCK}"
   chk "$TID c14 읽기 전용 pseudo_local (폴더 0500 · 파일 0444)" \
     eval '[ "$(stat -c %a "$JD/pseudo_local")" = 500 ] && [ "$(stat -c %a "$JD/pseudo_local/P.pbe-n-rrkjus_psl.1.0.0.UPF")" = 444 ]'
   chk "$TID c14 실행기 런타임 = 잡이 받은 LD_LIBRARY_PATH 로 ldd → libmpi (fakempi) · mpirun 그 옆" \
-    eval 'grep -qF "[qe_gpu] MPI 를 바이너리에서 읽었다: $CH/apps/fakempi/lib/libmpi.so.40" "$CUR/qrun_62000.log" && grep -qF "mpirun=$CH/apps/fakempi/bin/mpirun" "$CUR/qrun_62000.log"'
+    eval 'grep -qF "[qe_gpu] MPI 를 바이너리에서 읽었다: $CH/apps/fakempi/lib/$TK_MPI_SO" "$CUR/qrun_62000.log" && grep -qF "mpirun=$CH/apps/fakempi/bin/mpirun" "$CUR/qrun_62000.log"'
   run_watch 62000 "$CUR/watch_end.txt"
   chk "$TID c14 감시 (끝) — 머리 KIND · 단계 넷 [끝] · R0 통과 · 판정 4/4 ✅" \
     eval 'wh "$CUR/watch_end.txt" "══ 입계 이완 · 잡 62000 · " && wh "$CUR/watch_end.txt" "01_rigid_d08p00[끝]  02_rigid_d10p00[끝]  03_gb_relax[끝]  04_open_relax[끝]" && wh "$CUR/watch_end.txt" "R0     NGPU=$NG PER_CARD_GB=$R0V LIMIT_GB=23 RESULT=통과" && wh "$CUR/watch_end.txt" "판정   단계 수렴 (카드 R1 꼴) 4/4 ✅ · R0 통과"'
@@ -292,24 +296,24 @@ c25b() { mk_case "${TID}_c25b"; CLD="$CLD:/opt/x,y"; run_block "${1:-$BLOCK}"
 c25c() { mk_case "${TID}_c25c" "" "ho,me"; CLD=$TK_DIR/lib; run_block "${1:-$BLOCK}"   # LD 는 쉼표 없는 곳 (빌드 폴더) — HOME 하나만 쉼표
   chk "$TID c25c 음성 (HOME 에만 쉼표) — ① 멈춤 · HOME 만 찍음 · sbatch 0 · worktree 안 만듦" eval 'stopped_at "①" && has "쉼표가 있다 ( HOME )" && [ "$(nsb)" = 0 ] && no_wt'; }
 c26() { mk_case "${TID}_c26" wt; CLD=$CH/apps/fakempi/lib; run_block "${1:-$BLOCK}"
-  chk "$TID c26 음성 (LD 에 cudart 폴더 없음 · 진짜 ldd 'not found') — ① 멈춤 · 라이브러리 이름 libcudart.so.12 · sbatch 0 · worktree 안 건드림" \
-    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+  chk "$TID c26 음성 (LD 에 cudart 폴더 없음 · 진짜 ldd 'not found') — ① 멈춤 · 라이브러리 이름 $TK_CUDART_SO · sbatch 0 · worktree 안 건드림" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: $TK_CUDART_SO —" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
 c26b() { mk_case "${TID}_c26b"; CLD=unset; run_block "${1:-$BLOCK}"
-  chk "$TID c26b 음성 (LD_LIBRARY_PATH 없음) — ① 멈춤 · libmpi.so.40 libcudart.so.12 둘 다 · sbatch 0" \
-    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libmpi.so.40 libcudart.so.12 —" && [ "$(nsb)" = 0 ]'; }
+  chk "$TID c26b 음성 (LD_LIBRARY_PATH 없음) — ① 멈춤 · $TK_MPI_SO $TK_CUDART_SO 둘 다 · sbatch 0" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: $TK_MPI_SO $TK_CUDART_SO —" && [ "$(nsb)" = 0 ]'; }
 c26c() { mk_case "${TID}_c26c"; rm -f "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
   chk "$TID c26c 음성 (pw.x 없음) — ① 멈춤 · ldd 가 못 읽는다 · sbatch 0" eval 'stopped_at "①" && has "ldd 가 pw.x 를 못 읽는다" && [ "$(nsb)" = 0 ]'; }
 c26d() { mk_case "${TID}_c26d"; cp "$TK_DIR/pw_nompi.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
   chk "$TID c26d 음성 (libmpi 에 링크 안 된 pw.x) — ① 멈춤 · libmpi 가 안 풀린다 · sbatch 0" eval 'stopped_at "①" && has "ldd 에 libmpi 가 안 풀린다" && [ "$(nsb)" = 0 ]'; }
-c26f() { mk_case "${TID}_c26f"; CLD=$CH/apps/fakempi/lib; XENV="LD_PRELOAD=$CH/apps/fakecuda/lib/libcudart.so.12" run_block "${1:-$BLOCK}"
+c26f() { mk_case "${TID}_c26f"; CLD=$CH/apps/fakempi/lib; XENV="LD_PRELOAD=$CH/apps/fakecuda/lib/$TK_CUDART_SO" run_block "${1:-$BLOCK}"
   chk "$TID c26f 음성 (블록 셸에만 있는 LD_PRELOAD 가 cudart 를 채워 줌 — 잡에는 안 넘어감) — env -i 라서 ① 멈춤 · sbatch 0" \
-    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && [ "$(nsb)" = 0 ]'; }
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: $TK_CUDART_SO —" && [ "$(nsb)" = 0 ]'; }
 c26g() { mk_case "${TID}_c26g"; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; run_block "${1:-$BLOCK}"
   chk "$TID c26g 양성 (드라이버에도 링크된 pw.x · 로그인 노드에 libcuda.so.1 없음 — 진짜 ldd 의 not found 는 그것 하나) — 냈다 · ✓ 줄에 'libcuda.so.1 빼고'" \
     eval 'submitted && has "ldd not found 0 (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다"'; }
 c26h() { mk_case "${TID}_c26h" wt; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; CLD=$CH/apps/fakempi/lib; run_block "${1:-$BLOCK}"
-  chk "$TID c26h 음성 (드라이버 pw.x · LD 에 cudart 폴더도 없음) — ① 멈춤 · 멈춤 줄엔 libcudart.so.12 만 (libcuda.so.1 안 찍음) · sbatch 0 · worktree 안 건드림" \
-    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: libcudart.so.12 —" && ! has "libcuda.so.1" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
+  chk "$TID c26h 음성 (드라이버 pw.x · LD 에 cudart 폴더도 없음) — ① 멈춤 · 멈춤 줄엔 $TK_CUDART_SO 만 (libcuda.so.1 안 찍음) · sbatch 0 · worktree 안 건드림" \
+    eval 'stopped_at "①" && has "pw.x 라이브러리를 못 찾는다: $TK_CUDART_SO —" && ! has "libcuda.so.1" && [ "$(nsb)" = 0 ] && head_is "$OLD"'; }
 c26i() { mk_case "${TID}_c26i"; cp "$TK_DIR/pw_drv.x" "$CH/apps/qe-7.4.1-gpu/bin/pw.x"; CLD="$TK_LD:$TK_DRV_LD"; run_block "${1:-$BLOCK}"
   chk "$TID c26i 양성 (드라이버 pw.x · 드라이버가 풀리는 셸) — 냈다 · ✓ 줄에 '빼고' 없음 (not found 0 그대로)" \
     eval 'submitted && has "ldd not found 0 · libmpi" && ! has "빼고"'; }
@@ -321,34 +325,45 @@ c27b() { mk_case "${TID}_c27b"; OKX=yes; run_block "${1:-$BLOCK}"
 c27c() { mk_case "${TID}_c27c"; run_block "${1:-$BLOCK}"$'\n''echo "OK110_AFTER=[${OK110-unset}]"'
   chk "$TID c27c 양성 (OK110=1) — 냈다 · 붙인 뒤 OK110 이 지워져 있다 (다음 붙이기는 새로 쳐야 함)" eval 'submitted && has "OK110_AFTER=[unset]"'; }
 
-# 링크 HOME (ibb 12-15: HOME 이 링크라 111 블록 ① 이 libmpi 를 계정 이름이 든 실제 경로로 찍었다) — ① ✓ 줄은 $HOME 과 실제 경로 (cd ~ && pwd -P) 를 둘 다 ~ 로 줄인다
-#   r1 블록 시험 (test_stage2_gbrlx010r1_block.sh c27 · c27b · c27c) 과 같은 경우 — 이 시험의 c27* 는 110 OK110 경우라 이름을 c28* 로 둔다
+# 링크 HOME (ibb 12-15: HOME 이 링크라 111 블록 ① 이 libmpi 를 계정 이름이 든 실제 경로로 찍었다) — ① ✓ 줄은 libmpi 를 파일 이름만 찍는다 (리뷰 GL R15 · A-P3-2:
+#   12-15 밤 판은 $HOME 과 실제 경로 (cd ~ && pwd -P) 를 ~ 로 줄였는데, HOME 끝 / (c28d) · 중간 폴더 링크 (c28e) 에서 그대로 찍었다)
+#   r1 블록 시험 (test_stage2_gbrlx010r1_block.sh c27 – c27e) 과 같은 경우 — 이 시험의 c27* 는 110 OK110 경우라 이름을 c28* 로 둔다
 #   mk_case 는 실제 폴더 (data/zz_acct_…) 에 HOME 을 차리고, 여기서 그 폴더를 가리키는 링크 $CUR/home 을 HOME 으로 쓴다 (블록 · sbatch 인자 · worktree 는 다 논리 경로)
-REAL_LDD=$(PATH=/usr/bin:/bin command -v ldd) && [ -x "$REAL_LDD" ] || { echo "⛔ 진짜 ldd 를 못 찾는다 (/usr/bin · /bin)"; exit 2; }
 link_home() { PHY=$(cd "$CH" && pwd -P) && ln -s "$PHY" "$CUR/home" && CH=$CUR/home && [ -L "$CH" ] && [ "$(cd "$CH" && pwd -P)" = "$PHY" ] && [ "$CH" != "$PHY" ]; }
-one_ok() { printf '  ✓ %s큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40' "$([ "$TID" = t110 ] && echo 'OK110=1 · ')"; }
-no_leak() {  # ① ✓ 줄 전체가 그대로 (libmpi ~/… 로 끝남) · 실제 경로 · 그 폴더 이름 · 논리 HOME 이 출력 어디에도 없다
-  grep -aqxF -- "$(one_ok)" "$CUR/out.txt" && ! grep -aqF -- "$PHY" "$CUR/out.txt" && ! grep -aqF -- zz_acct "$CUR/out.txt" && ! grep -aqF -- "$CH/" "$CUR/out.txt"; }
+no_leak() {  # ① ✓ 줄 전체가 그대로 (libmpi 파일 이름으로 끝남) · 실제 경로 · 그 폴더 이름 · 논리 HOME (끝 / 빼고) · 시험 임시 폴더 경로가 출력 어디에도 없다
+  grep -aqxF -- "$(one_ok)" "$CUR/out.txt" && ! grep -aqF -- "$PHY" "$CUR/out.txt" && ! grep -aqF -- zz_acct "$CUR/out.txt" && ! grep -aqF -- "${CH%/}/" "$CUR/out.txt" && ! grep -aqF -- "$T/" "$CUR/out.txt"; }
 c28() { mk_case "${TID}_c28" "" data/zz_acct_c28; link_home || { chk "$TID c28 링크 HOME 차림" false; return; }
-  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 는 논리 경로 — 가짜 ldd 가 출력의 논리 HOME 을 실제 경로로 바꾼다
-  printf '#!/bin/bash\no=$(%q "$@" 2>&1); r=$?\nprintf "%%s\\n" "$o" | sed "s#%s/#%s/#g"\nexit $r\n' "$REAL_LDD" "$CH" "$PHY" > "$CUR/bin/ldd" && chmod +x "$CUR/bin/ldd"
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 는 논리 경로 — 가짜 ldd 가 (시험 ldd 출력의) 논리 HOME 을 실제 경로로 바꾼다
+  printf '#!/bin/bash\no=$(%q "$@" 2>&1); r=$?\nprintf "%%s\\n" "$o" | sed "s#%s/#%s/#g"\nexit $r\n' "$TK_LDD" "$CH" "$PHY" > "$CUR/bin/ldd" && chmod +x "$CUR/bin/ldd"
   chk "$TID c28 시험 자체 — 블록 셸 (env -i 셋) 의 ldd 가 libmpi 를 실제 경로로 준다 (가림 전 값 · 논리 경로 없음)" eval '
-    o=$(env -i HOME="$CH" PATH="$CPATH" LD_LIBRARY_PATH="$CLD" ldd "$CH/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1) && grep -qF "libmpi.so.40 => $PHY/apps/fakempi/lib/libmpi.so.40" <<< "$o" && ! grep -qF "$CH/" <<< "$o"'
+    o=$(env -i HOME="$CH" PATH="$CPATH" LD_LIBRARY_PATH="$CLD" ldd "$CH/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1) && grep -qF "$TK_MPI_SO => $PHY/apps/fakempi/lib/$TK_MPI_SO" <<< "$o" && ! grep -qF "$CH/" <<< "$o"'
   run_block "${1:-$BLOCK}"
-  chk "$TID c28 양성 (링크 HOME · 가짜 ldd 가 libmpi 를 실제 경로로 · ibb 12-15 꼴) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+  chk "$TID c28 양성 (링크 HOME · 가짜 ldd 가 libmpi 를 실제 경로로 · ibb 12-15 꼴) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
     eval 'submitted && no_leak'; }
 c28b() { mk_case "${TID}_c28b" "" data/zz_acct_c28b; link_home || { chk "$TID c28b 링크 HOME 차림" false; return; }
-  CLD="$PHY/apps/fakempi/lib:$PHY/apps/fakecuda/lib"   # 셸의 LD 가 실제 경로 (모듈 · 빌드 폴더에서 적은 꼴) — 진짜 ldd 가 그 경로를 그대로 찍는다
+  CLD="$PHY/apps/fakempi/lib:$PHY/apps/fakecuda/lib"   # 셸의 LD 가 실제 경로 (모듈 · 빌드 폴더에서 적은 꼴) — 시험 ldd 가 그 경로를 그대로 찍는다
   run_block "${1:-$BLOCK}"
-  chk "$TID c28b 양성 (링크 HOME · LD 가 실제 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
+  chk "$TID c28b 양성 (링크 HOME · LD 가 실제 경로 · 시험 ldd) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 없음" \
     eval 'submitted && no_leak'; }
 c28c() { mk_case "${TID}_c28c" "" data/zz_acct_c28c; link_home || { chk "$TID c28c 링크 HOME 차림" false; return; }
-  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 가 논리 경로 — 진짜 ldd 가 논리 경로를 찍는다 ($HOME 가림이 맡는다)
+  CLD="$CH/apps/fakempi/lib:$CH/apps/fakecuda/lib"   # 셸의 LD 가 논리 경로 — 시험 ldd 가 논리 경로를 찍는다
   run_block "${1:-$BLOCK}"
-  chk "$TID c28c 양성 (링크 HOME · LD 가 논리 경로 · 진짜 ldd) — 냈다 · ① ✓ 줄 libmpi ~/apps/fakempi/lib/libmpi.so.40 · 출력 어디에도 논리 HOME · 실제 경로 없음" \
+  chk "$TID c28c 양성 (링크 HOME · LD 가 논리 경로 · 시험 ldd) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 논리 HOME · 실제 경로 없음" \
+    eval 'submitted && no_leak'; }
+c28d() { mk_case "${TID}_c28d" "" data/zz_acct_c28d; link_home || { chk "$TID c28d 링크 HOME 차림" false; return; }
+  CH=$CH/   # HOME 끝에 / (리뷰 GL R15 · A-P3-2) — 셸의 LD 는 / 없는 논리 경로 (모듈 · 프로필이 적은 꼴) · 12-15 밤 판은 "$HOME"/* 가 안 맞아 논리 경로를 그대로 찍었다
+  CLD="${CH%/}/apps/fakempi/lib:${CH%/}/apps/fakecuda/lib"
+  run_block "${1:-$BLOCK}"
+  chk "$TID c28d 양성 (링크 HOME 끝에 / · LD 는 / 없는 논리 경로 · 시험 ldd) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 논리 HOME · 실제 경로 없음" \
+    eval 'submitted && no_leak'; }
+c28e() { mk_case "${TID}_c28e"; mkdir -p "$CUR/data/zz_acct_c28e" && PHY=$(cd "$CUR/data/zz_acct_c28e" && pwd -P) && mv "$CH/apps" "$PHY/apps" && ln -s "$PHY/apps" "$CH/apps" \
+    && [ -L "$CH/apps" ] && [ "$(cd "$CH/apps" && pwd -P)" = "$PHY/apps" ] || { chk "$TID c28e 중간 링크 차림" false; return; }
+  CLD="$PHY/apps/fakempi/lib:$PHY/apps/fakecuda/lib"   # HOME 은 보통 폴더 · ~/apps 가 다른 곳 (data/zz_acct_…) 을 가리키는 링크 · 셸의 LD 는 실제 경로 — 12-15 밤 판의 가림 ($HOME · pwd -P) 둘 다 안 맞던 꼴 (리뷰 GL R15)
+  run_block "${1:-$BLOCK}"
+  chk "$TID c28e 양성 (중간 폴더 링크 · LD 가 실제 경로 · 시험 ldd) — 냈다 · ① ✓ 줄 libmpi $TK_MPI_SO · 출력 어디에도 실제 경로 · 그 폴더 이름 · HOME 없음" \
     eval 'submitted && no_leak'; }
 
-CASES_COMMON="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c21b c22 c22b c23 c23b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c28 c28b c28c"
+CASES_COMMON="c01 c02 c03 c04 c05 c05b c06 c07 c08 c08b c08c c08d c08e c08f c08g c09 c10 c11 c12 c13 c14 c15 c16 c18 c19 c20 c21 c21b c22 c22b c23 c23b c25 c25b c25c c26 c26b c26c c26d c26f c26g c26h c26i c28 c28b c28c c28d c28e"
 cases_of() { if [ "$1" = 110 ]; then echo "$CASES_COMMON c27 c27b c27c"; else echo "$CASES_COMMON"; fi; }
 
 if [ "$MODE" = --mutate ]; then
@@ -382,10 +397,11 @@ if [ "$MODE" = --mutate ]; then
     mut c26h 'if (n != "libcuda.so.1") print n' 'if (n !~ /^libcuda/) print n'
     mut c26g "! printf '%s\\n' \"\$LDO\" | grep -qE '^[[:space:]]*libcuda\\.so\\.1 => not found' ||" 'true ||'
     mut c26i "libcuda\\.so\\.1 => not found' ||" "libcuda\\.so\\.1 =>' ||"
-    mut c28 ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
-    mut c28b ' "$HP"/*) LM="~/${LM#"$HP"/}";;' ''
-    mut c28b 'pwd -P) || HP=$HOME' 'pwd) || HP=$HOME'
-    mut c28c ' "$HOME"/*) LM="~/${LM#"$HOME"/}";;' ''
+    for c in c28 c28b c28c c28d c28e; do mut "$c" ' LM=${LM##*/};' ''; done   # 파일 이름만 찍기를 빼면 (리뷰 GL R15) 링크 홈 경우가 다 빨개진다
+    mut c01 'LM=${LM##*/}' 'LM=${LM#*/}'
+    OLD_HP=' HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac;'
+    mut c28d ' LM=${LM##*/};' "$OLD_HP"   # 12-15 밤 판 그대로 되돌림 — 끝 / 에서 논리 경로를 찍는다
+    mut c28e ' LM=${LM##*/};' "$OLD_HP"   # 12-15 밤 판 그대로 되돌림 — 중간 링크에서 실제 경로를 찍는다
     mut c03 '[ -z "$(git -C "$W" status --porcelain)" ] ||' 'true ||'
     mut c02 'git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD' 'true'
     mut c05 '| sha256sum -c --quiet - )' '| true )'
@@ -444,6 +460,13 @@ EOF
 IFS= read -r LINE3 <<'EOF'
 B=claude/friendly-meitner-lldvar; MAIN=$HOME/work/Yonghoon-DEM-DFT; W=$HOME/work/wt_gbsep; I=$W/db/inputs/dem_req03_gb_relax_2026_12_08; P=$HOME/work/pseudo; PWX=$HOME/apps/qe-7.4.1-gpu/bin/pw.x
 EOF
+DISP_HEAD=' && { LM=${LM##*/}; echo "  ✓ '
+DISP_TAIL='· libmpi $LM"; } \'
+disp_ok() {  # $1 = 블록 — ① ✓ 줄 하나 (머리 LM=${LM##*/} · 끝 libmpi $LM) · libmpi 를 찍는 곳은 거기 하나 · HOME · pwd -P 가림 없음 (리뷰 GL R15)
+  local n=0 l
+  while IFS= read -r l; do [[ "$l" == "$DISP_HEAD"* && "$l" == *"$DISP_TAIL" ]] && n=$((n+1)); done <<< "$1"
+  [ "$n" = 1 ] && [ "$(grep -c 'libmpi \$LM' <<< "$1")" = 1 ] && ! grep -qE 'HP=|pwd -P' <<< "$1"
+}
 seal_lines() {  # $1 = 면 · $2 = NGPU · $3 = R0 (점 그대로) — 허브 §19-2 · §19-3 의 봉인 줄 (12-15 판 · 바꾸지 않는다)
   local f=$1 n=$2 r=$3 re=${3/./\\.}
   printf '%s\n' \
@@ -485,6 +508,7 @@ for tg in 111 110; do
     g=$(first_line "$B0" "git -C \"\$W\""); [ -n "$g" ] && for p in "squeue -u" "sinfo -h" "case \"\$PATH\" in" "ldd \"\$PWX\"" "[ -n \"\$LM\" ]"; do
       l=$(first_line "$B0" "$p"); [ -n "$l" ] && [ "$l" -lt "$g" ] || exit 1; done'
   chk "구조 $TID: 끝 줄 = 감시 명령 (watch -n 30 · KIND · VERDICT=gates · \$HOME · watch_qe_chain_ibb.sh)" eval 'grep -qxF -- "$WATCH_LINE" <<< "$B0"'
+  chk "구조 $TID: ① ✓ 줄은 하나 · libmpi 는 파일 이름만 (LM=\${LM##*/} · HOME · pwd -P 가림 없음 — 리뷰 GL R15)" disp_ok "$B0"
   chk "구조 $TID: git --no-pager · 실패하면 비-0 (false) · 접수 미확인 따로 (exit 11)" eval 'grep -qF "git --no-pager" <<< "$B0" && grep -qF "; false; }" <<< "$B0" && grep -qF "exit 11" <<< "$B0"'
   if [ "$tg" = 110 ]; then
     chk "구조 t110: OK110 은 넷째 줄에서 읽고 바로 지움 · 검사는 squeue 보다 먼저 · 위험 줄 (19.76 · 21.5 · 16.94 · +4.6 · 24.3 · 24 GB)" eval '

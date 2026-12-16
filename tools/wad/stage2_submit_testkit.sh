@@ -4,9 +4,9 @@
 #
 #   . tools/wad/stage2_submit_testkit.sh
 #   tk_init <작업 폴더>                    # 가짜 QE 를 한 번 빌드 (cc) · root 면 TK_PRIV = setpriv (DAC 우회 권한 뺌)
-#   tk_install_qe <HOME> <bin> [nompi]     # HOME/apps/qe-7.4.1-gpu/bin/pw.x = 진짜 ELF (libmpi.so.40 · libcudart.so.12 에 링크 · RPATH 없음) ·
-#                                          #   HOME/apps/fakempi/{lib/libmpi.so.40,bin/mpirun} · HOME/apps/fakecuda/lib/libcudart.so.12 ·
-#                                          #   <bin>/nvidia-smi (SLURM_JOB_GPUS 수만큼 장) · <bin>/hostname · TK_LD = 두 lib 폴더 (LD_LIBRARY_PATH 꼴)
+#   tk_install_qe <HOME> <bin> [nompi]     # HOME/apps/qe-7.4.1-gpu/bin/pw.x = 진짜 ELF ($TK_MPI_SO · $TK_CUDART_SO 에 링크 · RPATH 없음) ·
+#                                          #   HOME/apps/fakempi/{lib/$TK_MPI_SO,bin/mpirun} · HOME/apps/fakecuda/lib/$TK_CUDART_SO ·
+#                                          #   <bin>/nvidia-smi (SLURM_JOB_GPUS 수만큼 장) · <bin>/hostname · <bin>/ldd (= $TK_LDD · 아래) · TK_LD = 두 lib 폴더 (LD_LIBRARY_PATH 꼴)
 #                                          #   pw.x 가 할 일은 그 옆 pw.x.sh 에 시험이 쓴다 (ELF 가 인자 그대로 bash 로 돈다 · 기본 = rc 1)
 #   tk_mock_slurm <bin> <기록 폴더>         # squeue · sinfo · sbatch 가짜 — sbatch 는 인자를 sbatch_calls (빈칸 이음) 와
 #                                          #   sbatch_argv.<n> (NUL 구분 · tk_run_job 이 읽는다) 에 남긴다 · MOCK_* 로 실패 꼴
@@ -17,15 +17,25 @@
 #
 # 왜 진짜 ELF 인가: 제출 블록은 로그인 노드에서 `env -i HOME PATH LD_LIBRARY_PATH ldd pw.x` 로 'not found' 를 본다.
 #   가짜 ldd (echo) 로는 그 검사가 헛것을 잰다 — 진짜 ldd · 진짜 동적 링커가 답하게 한다 (라이브러리를 못 찾으면 rc 127).
+# 호스트 격리 (2026-12-16 리뷰 GL R20 · agy A-P2-4 — WSL 에 시스템 libmpi.so.40 · libcuda.so.1 이 있어 '없음' 시험이 빨갰다):
+#   · 가짜 MPI · cudart 의 soname 은 호스트에 없을 이름 ($TK_MPI_SO · $TK_CUDART_SO) 이다 — 블록 · 실행기는 'libmpi.so*' 꼴로만 읽는다.
+#   · 드라이버 흉내는 블록의 예외 이름 그대로 libcuda.so.1 이라, 시험의 ldd ($TK_LDD · tk_install_qe 가 <bin>/ldd 로 둔다) 는
+#     진짜 ldd 와 같은 길 (진짜 동적 링커 · LD_TRACE_LOADED_OBJECTS · 같은 출력 · 같은 끝 코드) 에 --inhibit-cache 만 더해 호스트
+#     /etc/ld.so.cache 의 같은 이름 (WSL /usr/lib/wsl/lib/libcuda.so.1 등) 을 안 본다.
 #
 # ⛔ 이 키트가 못 하는 것
 #   · 진짜 Slurm 의 --export 처리 전부가 아니다: 따옴표 안의 쉼표 · 값 없는 이름 (제출 환경에서 복사) · ALL 의 우선순위 ·
 #     사이트 설정 · prolog/TaskProlog 가 넣는 변수 · slurmstepd 가 HOME 등을 채우는지 — '목록 + SLURM_* 만' 이라는 가장 좁은 꼴만 흉내낸다.
 #   · 진짜 GPU · CUDA 드라이버 (libcuda.so.1) · Lmod module 함수 (ALL 없이는 잡에 안 넘어온다) · ibb 로그인 노드 · GPU 노드의 라이브러리 구성.
 #   · 가짜 libmpi 는 빈 함수 하나다 — mpirun 은 '--oversubscribe -np N' 을 버리고 pw.x 를 한 번 돈다 (랭크 · 평면파 나눔 없음).
+#   · 동적 링커의 기본 폴더 (/lib/x86_64-linux-gnu · /usr/lib/x86_64-linux-gnu 등 — 캐시를 꺼도 본다) 에 libcuda.so.1 이 있는 호스트
+#     (리눅스에 NVIDIA 드라이버를 깐 기계) 에서는 '로그인 노드에 드라이버 없음' 흉내 (c26g · s16) 가 안 된다 — 그런 호스트는 s16 이 빨갛다
+#     (가리지 않는다 · 셀프테스트 s19 가 캐시 흉내로 WSL 꼴만 본다).
 # =============================================================================
 
 TK_SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")
+TK_MPI_SO=libmpi.so.9999       # 호스트에 없을 이름 (GL R20) — 블록 · 실행기는 'libmpi.so' 머리만 본다
+TK_CUDART_SO=libcudart.so.9999
 
 tk_init() {  # $1 = 작업 폴더 (TK_DIR = $1/tk)
   TK_DIR=$1/tk; TK_PRIV=()
@@ -35,6 +45,25 @@ tk_init() {  # $1 = 작업 폴더 (TK_DIR = $1/tk)
     TK_PRIV=("$TK_SETPRIV" --bounding-set -dac_override,-dac_read_search,-fowner)
   fi
   TK_CC=$(command -v cc || command -v gcc) || { echo "⛔ C 컴파일러 (cc · gcc) 가 없다 — 진짜 ELF 가짜 pw.x 를 못 만든다"; return 2; }
+  TK_REAL_LDD=$(PATH=/usr/bin:/bin command -v ldd) || { echo "⛔ ldd 가 없다 (/usr/bin · /bin)"; return 2; }
+  local rtlds; rtlds=$(sed -n 's/^RTLDLIST=//p' "$TK_REAL_LDD" | tr -d '"')
+  [ -n "$rtlds" ] || { echo "⛔ $TK_REAL_LDD 에서 RTLDLIST 를 못 읽는다 (glibc ldd 가 아니다) — 호스트 캐시를 끈 시험 ldd 를 못 만든다"; return 2; }
+  TK_LDD=$TK_DIR/ldd
+  cat > "$TK_LDD" <<EOF
+#!/bin/bash
+# 시험 ldd (stage2_submit_testkit · 2026-12-16 리뷰 GL R20) — glibc ldd 와 같은 길 (RTLD --verify → LD_TRACE_LOADED_OBJECTS=1 RTLD 파일)
+# 에 --inhibit-cache 만 더한다: 호스트 /etc/ld.so.cache 의 같은 이름 라이브러리를 안 본다. 파일 하나가 아니거나 동적 ELF 가 아니면 진짜 ldd.
+if [ \$# -eq 1 ] && [ -f "\$1" ]; then
+  f=\$1; case \$f in */*) ;; *) f=./\$f;; esac
+  for r in $rtlds; do
+    [ -x "\$r" ] || continue
+    "\$r" --verify "\$f" > /dev/null 2>&1
+    case \$? in 0|2) exec env LD_TRACE_LOADED_OBJECTS=1 "\$r" --inhibit-cache "\$f";; esac
+  done
+fi
+exec $TK_REAL_LDD "\$@"
+EOF
+  chmod +x "$TK_LDD" || return 2
   printf 'int tk_fake_mpi(void) { return 40; }\n' > "$TK_DIR/src/mpi.c"
   printf 'int tk_fake_cudart(void) { return 12; }\n' > "$TK_DIR/src/cudart.c"
   printf 'int tk_fake_cuda(void) { return 1; }\n' > "$TK_DIR/src/cuda.c"   # GPU 드라이버 (libcuda.so.1) 흉내 — 로그인 노드에는 없다
@@ -74,13 +103,13 @@ int main(int argc, char **argv) {
 }
 EOF
   # RPATH · RUNPATH 없이 — LD_RUN_PATH 가 있으면 링커가 RUNPATH 를 박는다
-  env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,libmpi.so.40 -o "$TK_DIR/lib/libmpi.so.40" "$TK_DIR/src/mpi.c" \
-    && env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,libcudart.so.12 -o "$TK_DIR/lib/libcudart.so.12" "$TK_DIR/src/cudart.c" \
-    && env -u LD_RUN_PATH "$TK_CC" -o "$TK_DIR/pw.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -l:libmpi.so.40 -l:libcudart.so.12 \
-    && env -u LD_RUN_PATH "$TK_CC" -DTK_NOMPI -o "$TK_DIR/pw_nompi.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -l:libcudart.so.12 \
+  env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,$TK_MPI_SO -o "$TK_DIR/lib/$TK_MPI_SO" "$TK_DIR/src/mpi.c" \
+    && env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,$TK_CUDART_SO -o "$TK_DIR/lib/$TK_CUDART_SO" "$TK_DIR/src/cudart.c" \
+    && env -u LD_RUN_PATH "$TK_CC" -o "$TK_DIR/pw.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -l:$TK_MPI_SO -l:$TK_CUDART_SO \
+    && env -u LD_RUN_PATH "$TK_CC" -DTK_NOMPI -o "$TK_DIR/pw_nompi.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -l:$TK_CUDART_SO \
     && mkdir -p "$TK_DIR/drv" \
     && env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,libcuda.so.1 -o "$TK_DIR/drv/libcuda.so.1" "$TK_DIR/src/cuda.c" \
-    && env -u LD_RUN_PATH "$TK_CC" -DTK_DRV -o "$TK_DIR/pw_drv.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -L"$TK_DIR/drv" -l:libmpi.so.40 -l:libcudart.so.12 -l:libcuda.so.1 \
+    && env -u LD_RUN_PATH "$TK_CC" -DTK_DRV -o "$TK_DIR/pw_drv.x" "$TK_DIR/src/pw.c" -L"$TK_DIR/lib" -L"$TK_DIR/drv" -l:$TK_MPI_SO -l:$TK_CUDART_SO -l:libcuda.so.1 \
     || { echo "⛔ tk_init: 가짜 pw.x · 라이브러리 컴파일 실패 ($TK_CC)"; return 2; }
 }
 
@@ -89,7 +118,8 @@ tk_install_qe() {  # $1 = HOME · $2 = PATH 앞에 둘 bin · $3 = nompi (libmpi
   [ "${3:-}" = nompi ] && elf=pw_nompi.x
   [ "${3:-}" = drv ] && elf=pw_drv.x
   mkdir -p "$Q" "$H/apps/fakempi/lib" "$H/apps/fakempi/bin" "$H/apps/fakecuda/lib" "$B" || return 1
-  cp "$TK_DIR/$elf" "$Q/pw.x" && cp "$TK_DIR/lib/libmpi.so.40" "$H/apps/fakempi/lib/" && cp "$TK_DIR/lib/libcudart.so.12" "$H/apps/fakecuda/lib/" || return 1
+  cp "$TK_DIR/$elf" "$Q/pw.x" && cp "$TK_DIR/lib/$TK_MPI_SO" "$H/apps/fakempi/lib/" && cp "$TK_DIR/lib/$TK_CUDART_SO" "$H/apps/fakecuda/lib/" \
+    && cp "$TK_LDD" "$B/ldd" || return 1
   printf '#!/bin/bash\necho "가짜 pw.x: pw.x.sh 를 시험이 아직 안 썼다" >&2\nexit 1\n' > "$Q/pw.x.sh"
   printf '#!/bin/bash\nshift 3\nexec "$@"\n' > "$H/apps/fakempi/bin/mpirun"   # --oversubscribe -np N 을 버리고 pw.x 를 그대로
   cat > "$B/nvidia-smi" <<'EOF'
@@ -102,7 +132,7 @@ case "$*" in
 esac
 EOF
   printf '#!/bin/bash\necho fakenode\n' > "$B/hostname"
-  chmod +x "$Q/pw.x" "$H/apps/fakempi/bin/mpirun" "$B/nvidia-smi" "$B/hostname" || return 1
+  chmod +x "$Q/pw.x" "$H/apps/fakempi/bin/mpirun" "$B/nvidia-smi" "$B/hostname" "$B/ldd" || return 1
   TK_LD="$H/apps/fakempi/lib:$H/apps/fakecuda/lib"
   # 드라이버는 GPU 노드의 시스템 경로에 있다 (잡 환경 값과 무관) — 흉내: TK_LD 에 안 넣는 따로 폴더 TK_DRV_LD
   TK_DRV_LD="$H/nodedrv/lib"; mkdir -p "$TK_DRV_LD" && cp "$TK_DIR/drv/libcuda.so.1" "$TK_DRV_LD/" || return 1
@@ -186,28 +216,62 @@ _tk_selftest() {
   H=$W/home; M=$W/mock; mkdir -p "$H"
   tk_install_qe "$H" "$W/bin" && tk_mock_slurm "$W/bin" "$M" || { echo "⛔ 설치 실패"; return 2; }
   local Q=$H/apps/qe-7.4.1-gpu/bin
+  local BP="$W/bin:/usr/bin:/bin"   # 블록처럼 <bin> 이 앞 — ldd = 시험 ldd (호스트 캐시 끔)
   _c "s01 pw.x 는 ELF 다 (가짜 ldd 아님 · 진짜 ldd 가 읽는다)" '[ "$(head -c 4 "$Q/pw.x" | od -An -c | tr -d " ")" = "177ELF" ]'
-  out=$(env -i PATH=/usr/bin:/bin ldd "$Q/pw.x" 2>&1)
-  _c "s02 ⛔음성 LD 없이 ldd — libmpi.so.40 · libcudart.so.12 둘 다 not found (RPATH 없음 · 블록 검사가 헛것을 안 잰다)" \
-     'grep -qE "libmpi\.so\.40 => not found" <<< "$out" && grep -qE "libcudart\.so\.12 => not found" <<< "$out"'
-  out=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$TK_LD" ldd "$Q/pw.x" 2>&1)
+  out=$(env -i PATH="$BP" ldd "$Q/pw.x" 2>&1)
+  _c "s02 ⛔음성 LD 없이 ldd — $TK_MPI_SO · $TK_CUDART_SO 둘 다 not found (RPATH 없음 · 블록 검사가 헛것을 안 잰다)" \
+     'grep -qF "$TK_MPI_SO => not found" <<< "$out" && grep -qF "$TK_CUDART_SO => not found" <<< "$out"'
+  out=$(env -i PATH="$BP" LD_LIBRARY_PATH="$TK_LD" ldd "$Q/pw.x" 2>&1)
   _c "s03 LD = TK_LD 면 not found 0 · libmpi 가 fakempi/lib 절대 경로로 풀린다" \
-     '! grep -q "not found" <<< "$out" && grep -qE "libmpi\.so\.40 => $H/apps/fakempi/lib/libmpi\.so\.40 " <<< "$out"'
+     '! grep -q "not found" <<< "$out" && grep -qF "$TK_MPI_SO => $H/apps/fakempi/lib/$TK_MPI_SO " <<< "$out"'
+  _c "s18 시험 ldd = <bin>/ldd · 진짜 ldd 와 같은 줄 (주소만 빼고 · LD 있음 · 없음 · 동적 아님 · 없는 파일 끝 코드까지)" '
+    [ "$(env -i PATH="$BP" bash -c "command -v ldd")" = "$W/bin/ldd" ] && cmp -s "$W/bin/ldd" "$TK_LDD" &&
+    for ld in "$TK_LD" ""; do
+      a=$(env -i PATH="$BP" LD_LIBRARY_PATH="$ld" ldd "$Q/pw.x" 2>&1; echo "rc=$?"); b=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$ld" "$TK_REAL_LDD" "$Q/pw.x" 2>&1; echo "rc=$?")
+      [ "$(sed "s/ (0x[0-9a-f]*)//" <<< "$a")" = "$(sed "s/ (0x[0-9a-f]*)//" <<< "$b")" ] || exit 1
+    done &&
+    for f in "$Q/pw.x.sh" "$W/nope"; do
+      a=$(env -i PATH="$BP" ldd "$f" 2>&1; echo "rc=$?"); b=$(env -i PATH=/usr/bin:/bin "$TK_REAL_LDD" "$f" 2>&1; echo "rc=$?")
+      [ "$a" = "$b" ] && [ "${a##*rc=}" != 0 ] || exit 1
+    done'
   printf '#!/bin/bash\necho "ARGS:$*"\n' > "$Q/pw.x.sh"
   out=$(env -i PATH=/usr/bin:/bin "$Q/pw.x" -nk 1 -in x.in 2>&1); r=$?
   _c "s04 ⛔음성 LD 없이 pw.x 실행 — 진짜 동적 링커가 rc 127 로 멈춘다" '[ "$r" = 127 ] && grep -q "error while loading shared libraries" <<< "$out"'
   out=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$TK_LD" "$Q/pw.x" -nk 1 -in x.in 2>&1); r=$?
   _c "s05 LD 있으면 pw.x 가 옆 pw.x.sh 를 인자 그대로 돈다" '[ "$r" = 0 ] && [ "$out" = "ARGS:-nk 1 -in x.in" ]'
   tk_install_qe "$W/h2" "$W/bin2" nompi
-  out=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$TK_LD" ldd "$W/h2/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
-  _c "s06 ⛔음성 nompi ELF — ldd 에 libmpi 줄이 없다 · libcudart 는 풀린다" '! grep -q "libmpi" <<< "$out" && grep -q "libcudart.so.12 => /" <<< "$out"'
+  out=$(env -i PATH="$BP" LD_LIBRARY_PATH="$TK_LD" ldd "$W/h2/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
+  _c "s06 ⛔음성 nompi ELF — ldd 에 libmpi 줄이 없다 · libcudart 는 풀린다" '! grep -q "libmpi" <<< "$out" && grep -qF "$TK_CUDART_SO => /" <<< "$out"'
   tk_install_qe "$W/h3" "$W/bin3" drv
-  out=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$TK_LD" ldd "$W/h3/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
-  _c "s16 ⛔음성 drv ELF · 로그인 노드 흉내 (LD = TK_LD) — 진짜 ldd 에 'libcuda.so.1 => not found' 하나뿐 · libmpi · libcudart 는 풀린다" \
-     '[ "$(grep -c "not found" <<< "$out")" = 1 ] && grep -qE "^[[:space:]]*libcuda\.so\.1 => not found" <<< "$out" && grep -q "libmpi.so.40 => /" <<< "$out" && grep -q "libcudart.so.12 => /" <<< "$out"'
-  out=$(env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$TK_LD:$TK_DRV_LD" ldd "$W/h3/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
+  out=$(env -i PATH="$BP" LD_LIBRARY_PATH="$TK_LD" ldd "$W/h3/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
+  _c "s16 ⛔음성 drv ELF · 로그인 노드 흉내 (LD = TK_LD) — 시험 ldd 에 'libcuda.so.1 => not found' 하나뿐 · libmpi · libcudart 는 풀린다" \
+     '[ "$(grep -c "not found" <<< "$out")" = 1 ] && grep -qE "^[[:space:]]*libcuda\.so\.1 => not found" <<< "$out" && grep -qF "$TK_MPI_SO => /" <<< "$out" && grep -qF "$TK_CUDART_SO => /" <<< "$out"'
+  out=$(env -i PATH="$BP" LD_LIBRARY_PATH="$TK_LD:$TK_DRV_LD" ldd "$W/h3/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
   _c "s17 drv ELF · GPU 노드 흉내 (드라이버 폴더 있음) — not found 0 · libcuda.so.1 이 nodedrv 로 풀린다" \
      '! grep -q "not found" <<< "$out" && grep -qE "libcuda\.so\.1 => $W/h3/nodedrv/lib/libcuda\.so\.1 " <<< "$out"'
+  # s19 호스트 흉내 (GL R20 · WSL 꼴) — 이 마운트 이름공간 안에서만 /etc/ld.so.cache 를 '시스템 libmpi.so.40 · libcudart.so.12 · libcuda.so.1 이 있는'
+  #   캐시로 바꿔 끼우고 s02 · s16 꼴을 다시 본다 (root · unshare · ldconfig 가 있어야 — 없으면 건너뜀을 찍는다 · 호스트 파일은 안 건드린다)
+  if [ "$(id -u)" = 0 ] && unshare -m --propagation private true 2>/dev/null && command -v ldconfig > /dev/null; then
+    mkdir -p "$W/hostlib" && for so in mpi:libmpi.so.40 cudart:libcudart.so.12 cuda:libcuda.so.1; do
+      env -u LD_RUN_PATH "$TK_CC" -shared -fPIC -Wl,-soname,${so#*:} -o "$W/hostlib/${so#*:}" "$TK_DIR/src/${so%%:*}.c" || return 2; done
+    env -u LD_RUN_PATH "$TK_CC" -o "$W/hostprobe" "$TK_DIR/src/pw.c" -DTK_DRV -L"$W/hostlib" -l:libmpi.so.40 -l:libcudart.so.12 -l:libcuda.so.1 2> /dev/null \
+      || { echo "⛔ s19 탐침 ELF 를 못 만든다"; return 2; }
+    { echo "$W/hostlib"; cat /etc/ld.so.conf.d/*.conf 2>/dev/null | grep '^/'; } > "$W/host.conf" && ldconfig -X -C "$W/host.cache" -f "$W/host.conf" 2> /dev/null \
+      || { echo "⛔ s19 흉내 캐시를 못 만든다 (ldconfig -C)"; return 2; }
+    out=$(unshare -m --propagation private bash -c 'mount --bind "$1" /etc/ld.so.cache || exit 9
+      echo "== probe"; env -i PATH=/usr/bin:/bin ldd "$2"
+      echo "== pw"; env -i PATH="$3" ldd "$4"
+      echo "== drv"; env -i PATH="$3" LD_LIBRARY_PATH="$5" ldd "$6"
+      echo "== drv_real"; env -i PATH=/usr/bin:/bin LD_LIBRARY_PATH="$5" ldd "$6"' _ "$W/host.cache" "$W/hostprobe" "$BP" "$Q/pw.x" "$TK_LD" "$W/h3/apps/qe-7.4.1-gpu/bin/pw.x" 2>&1)
+    sec() { awk -v s="== $1" '''$0 == s { p = 1; next } /^== / { p = 0 } p''' <<< "$out"; }
+    _c "s19 시험 자체 (호스트 흉내 캐시) — 진짜 ldd 가 libmpi.so.40 · libcudart.so.12 · libcuda.so.1 을 흉내 호스트 폴더로 푼다 · 드라이버 ELF 의 libcuda.so.1 도 (옛 키트의 s02 · s16 이 여기서 빨갛다)" \
+       '[ "$(sec probe | grep -c "=> $W/hostlib/")" = 3 ] && sec drv_real | grep -qF "libcuda.so.1 => $W/hostlib/libcuda.so.1"'
+    _c "s19 ⛔음성 호스트 흉내 캐시 안에서도 — LD 없이 $TK_MPI_SO · $TK_CUDART_SO not found · 드라이버 ELF 는 시험 ldd 에 libcuda.so.1 => not found 하나뿐" \
+       'sec pw | grep -qF "$TK_MPI_SO => not found" && sec pw | grep -qF "$TK_CUDART_SO => not found" &&
+        [ "$(sec drv | grep -c "not found")" = 1 ] && sec drv | grep -qE "^[[:space:]]*libcuda\.so\.1 => not found"'
+  else
+    echo "  · s19 건너뜀 (root · unshare -m · ldconfig 중 없음 — 호스트 흉내 캐시를 못 끼운다)"
+  fi
   # 잡 환경 — 목록 + SLURM_* 만
   printf '#!/bin/bash\nenv | LC_ALL=C sort > "$OUTF"\necho "GPUS=$(nvidia-smi --query-gpu=index --format=csv,noheader 2>/dev/null | grep -c .)" >> "$OUTF"\n' > "$W/job.sh"
   mkdir -p "$W/sub"

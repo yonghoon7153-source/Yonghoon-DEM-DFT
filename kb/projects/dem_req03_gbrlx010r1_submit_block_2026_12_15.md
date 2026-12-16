@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 2 단계 gbrlx010r1 제출 블록 — 010 카드 R1 다시 돌리기 (3 장 · 7 일) · 2026-12-15"
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [dem, w_ad, grain-boundary, ibb, block, rerun]
-status: ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · EXP_SUMS 자리표시 둘이 먼저 · 잡 환경 셋 (HOME · PATH · LD_LIBRARY_PATH) 은 12-15 고침 · ① libmpi 표시 가림 링크 홈 · libcuda.so.1 예외 (111 · 110 블록 v2 와 같게) 12-15 고침 · 가짜 HOME 시험 88/88 · 변이 57/57 (지금 판)
+status: ⛔ 아직 못 씀 — 옛 실행기 부모 분기 (허브 §21 ①) · EXP_SUMS 자리표시 둘이 먼저 · 잡 환경 셋 (HOME · PATH · LD_LIBRARY_PATH) 은 12-15 고침 · libcuda.so.1 예외 (111 · 110 블록 v2 와 같게) 12-15 고침 · ① ✓ 줄 libmpi 는 파일 이름만 (리뷰 GL R15 · 12-16) · 가짜 HOME 시험 91/91 · 변이 61/61 (지금 판)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -40,6 +40,12 @@ evidenceScope: multi-source-primary
   블록 넷째 줄 `EXP_SUMS=FILL_AFTER_PREPARE_RERUN;` 의 자리표시를 그 64 자로 바꿔요. 다른 줄은 안 바꿔요.
 - `010_0.25_r1` (입력 · manifest · R0.txt · PSEUDO_SHA256 · SHA256SUMS) 과 회수 폴더가 `claude/friendly-meitner-lldvar` 에 push 된 뒤에 사용자에게 줘요 (블록이 그 브랜치 끝을 받아요).
 - 채운 뒤 시험을 다시 돌려요 — 구조 검사가 '채운 값 = 저장소 `010_0.25_r1` SHA256SUMS 의 sha256' 인지, 그 폴더의 PSEUDO_SHA256 이 `EXP_PP` 인지 봐요.
+- (12-16 · 리뷰 GL R9) 다시 돌리기 발급 한도는 장부 둘이 지켜요 — 부모 폴더의 `rerun_ledger.json` (발급할 때 새로 만들어요 · 이미 있으면 거부) 과 저장소 뿌리의 공용 장부 `.gb_relax_ledger.json` (같은 부모 지문이면 거부).
+  둘 다 지워지면 도구로는 두 번째 발급을 못 막아요. 그래서 `prepare --rerun` 은 **한 세션 (메인 세션) 만** 내고, `GB_RELAX_LEDGER` 를 주지 않아 공용 장부 하나만 쓰고,
+  새 `010_0.25_r1` 과 부모 폴더 (`gbrlx010_402147`) 의 `rerun_ledger.json` · 공용 장부를 **같은 커밋**에 넣어요.
+  (12-16 다시 낸 값 — 고친 도구로 0be078d00 의 402147 실물에서: 부모 증명 `1b51c8cd…` · `010_0.25_r1/SHA256SUMS` `035ad112…` · `02_open_relax_r1.in` `0c00d163…` · 12-15 값과 바이트 같아요.)
+- TODO (메인 세션 · 결정 ID 를 여기서 짓지 않았어요): 결과 전 개정 ① (예외는 402147 의 02 좌표만 · 01 은 지금 증거 수준으로 표시 · 사용자 12-16 '권고대로') 을 원장에 적은 뒤,
+  그 결정 ID 를 블록 둘째 줄 주석 (`결정 D-2026-12-15-dem-req03-gbrlx010-rerun-r1 …`) 에 더해요. 블록이 그 개정을 글로 가리켜야 할 곳은 거기 하나예요 (블록의 검사 · 제출 줄은 안 바뀌어요).
 
 ## 블록이 하는 일
 
@@ -57,8 +63,8 @@ Codex GI (b) · FU P1-4 운영 조건이 걸리는 곳: 잡 전용 폴더 = 실�
 ## 사용자가 보는 것
 
 - 붙이면 `== ①` … `== ④` 네 줄 머리와 `✓` 줄, 끝에 `✅ 냈다 (gbrlx010r1 <JOBID>) — 감시: watch -n 30 '…'` 가 나와요. 그 감시 줄을 그대로 복사해 붙이면 돼요.
-- ① 이 통과하면 `  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 … · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/…` 한 줄이 나와요 (libmpi 는 pw.x 가 링크된 것 · `$HOME` 과 실제 경로 (`cd ~ && pwd -P`) 를 둘 다 `~` 로 줄여요 — ibb 의 HOME 은 링크라 ldd 가 실제 경로를 줄 수 있고,
-  12-15 111 블록 (v2 · `$HOME` 만 줄이던 판) 은 계정 이름이 든 실제 경로를 그대로 찍었어요 · 시험 c27 · c27b · c27c).
+- ① 이 통과하면 `  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 … · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi libmpi.so.40` 꼴 한 줄이 나와요 (libmpi 는 pw.x 가 링크된 것의 파일 이름만 찍어요 — 경로 · 별칭은 안 찍어요.
+  12-15 111 블록 (v2 · `$HOME` 만 줄이던 판) 은 계정 이름이 든 실제 경로를 찍었고, 12-15 밤 판 (`$HOME` · `cd ~ && pwd -P` 를 `~` 로) 도 HOME 끝 `/` · 중간 폴더 링크에서는 그대로 찍었어요 (12-16 리뷰 GL R15) · 시험 c27 – c27e).
   `libcuda.so.1` (GPU 드라이버) 하나만 `not found` 면 넘어가고 ✓ 줄 끝에 `(libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · …)` 가 붙어요 (111 · 110 블록 v2 와 같은 줄 · 시험 c26g–i).
 - 멈추면 `⛔ …` 한 줄 (까닭) 과 `⛔ 멈췄다 — 마지막 '==' 줄이 멈춘 단계 (제출 안 함)` 가 나와요. sbatch 응답이 이상하면 '접수 여부 미확인' 으로 따로 말해요 (그때는 `squeue` 로 먼저 봐요).
   ① 의 멈춤 (worktree 는 그대로): 자리표시 · `⛔ 2단계 잡이 큐에 있다 (… )` · 파티션 한도 · `⛔ 잡에 넘길 변수에 쉼표가 있다 ( PATH )` (이름만 찍어요) ·
@@ -102,14 +108,15 @@ GPU    3 장 · 최대 … GB / 24 (장마다) · R0 문턱 23 GB
 
 ## 시험
 
-`bash tools/wad/test_stage2_gbrlx010r1_block.sh` → **88/88** (시험 폴더 확인 4 · 구조 17 · 51 경우 점검 67 — 양성 11 경우 + 실제 실행기 종단 · 감시 화면 · 음성 39 경우) ·
-`--mutate` → **변이 57/57 빨강** (블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 — libcuda.so.1 예외 4 · 링크 홈 가림 4 (실제 경로 가림 빼기 ×2 · `$HOME` 가림 빼기 · `pwd -P` → `pwd`) 포함 · 큐 정규식을 §19 꼴이나 이 블록의 옛 꼴 `gbrlx(010|010r1|111|110)` 로 되돌리면 `gbrlx010r1` · `gbrlx111r1` 이 있어도 냈다로 바뀌는 것 포함) ·
-공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **15/15** (111 · 110 블록 v2 시험과 같은 부품).
+`bash tools/wad/test_stage2_gbrlx010r1_block.sh` → **91/91** (시험 폴더 확인 4 · 구조 18 · 53 경우 점검 69 — 양성 13 경우 + 실제 실행기 종단 · 감시 화면 · 음성 39 경우) ·
+`--mutate` → **변이 61/61 빨강** (블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 — libcuda.so.1 예외 4 · 리뷰 GL R15 8 (파일 이름만 찍기 빼기 ×5 · `${LM#*/}` · 12-15 밤 판 가림으로 되돌리기 ×2) 포함 · 큐 정규식을 §19 꼴이나 이 블록의 옛 꼴 `gbrlx(010|010r1|111|110)` 로 되돌리면 `gbrlx010r1` · `gbrlx111r1` 이 있어도 냈다로 바뀌는 것 포함) ·
+공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **20/20** (111 · 110 블록 v2 시험과 같은 부품).
 시험 폴더는 임시 저장소 사본에서 실제 실행기 (가짜 pw.x · 01 수렴 · 02 EXIT 정지 꼴) → 회수 꼴 복사 → 실제 `prepare --rerun` 으로 만들어요 (실제 `db/inputs` 에는 안 써요).
 `EXP_SUMS` 는 시험 안에서만 시험 폴더 값으로 바꿔 끼워요. root 로 돌리면 실행기는 setpriv 로 DAC 우회 권한을 뺀 채 돌아요 (그래야 읽기 전용 `pseudo_local` 검사가 root 에게도 걸려요).
-블록 경우의 pw.x 는 진짜 ELF (가짜 `libmpi.so.40` · `libcudart.so.12` 에 링크 · RPATH 없음) 라서 블록의 `ldd` 검사를 진짜 ldd · 동적 링커가 답해요.
-링크 홈 경우 (c27 · c27b · c27c) 는 HOME 을 실제 폴더 (`data/zz_acct_…`) 를 가리키는 링크로 두고, ldd 가 libmpi 를 실제 경로로 (c27 = 진짜 ldd 출력을 바꾸는 가짜 ldd · c27b = LD 가 실제 경로인 진짜 ldd) 나
-논리 경로로 (c27c · 진짜 ldd) 줄 때 ✓ 줄이 `libmpi ~/apps/fakempi/lib/libmpi.so.40` 이고 블록 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME 이 없는지 봐요 (한 단 링크만 · 중간 폴더 링크 · HOME 밖 경로는 안 봐요).
+블록 경우의 pw.x 는 진짜 ELF (가짜 `libmpi.so.9999` · `libcudart.so.9999` 에 링크 · RPATH 없음 — 호스트에 없을 이름 · 리뷰 GL R20) 라서 블록의 `ldd` 검사를 진짜 동적 링커가 답해요 (시험 ldd 는 호스트 캐시만 꺼요).
+링크 홈 경우 (c27 – c27e) 는 HOME 을 실제 폴더 (`data/zz_acct_…`) 를 가리키는 링크로 두거나 (c27 = 시험 ldd 출력을 바꾸는 가짜 ldd · c27b = LD 가 실제 경로 · c27c = LD 가 논리 경로 · c27d = HOME 끝에 `/`) ·
+`~/apps` 를 다른 곳 (`data/zz_acct_…`) 을 가리키는 중간 링크로 두고 (c27e), ✓ 줄이 `libmpi libmpi.so.9999` 이고 블록 출력 어디에도 실제 경로 · 그 폴더 이름 · 논리 HOME · 시험 임시 폴더 경로가 없는지 봐요.
+12-15 밤 판 블록으로 돌리면 c27d · c27e 가 계정 폴더가 든 경로를 찍어 빨개요 (12-16 확인). 호스트 캐시에 `libmpi.so.40` · `libcudart.so.12` · `libcuda.so.1` 이 있는 기계를 흉내 내면 12-15 판 시험은 88 중 83 (c26 · c26b · c26f · c26g · c26h 거짓 빨강) · 지금 판은 91/91 이에요.
 
 종단에서 확인한 것: 블록이 낸 sbatch 인자를 그대로 받아 Slurm 처럼 `--export` 를 쉼표로 잘라 그 변수 + `SLURM_*` 만 넘겨 실제 실행기를 돌려요 (하네스의 다른 변수는 안 새요 · `PW` 도 안 넘겨서 실행기 기본 길의 ELF 가 돌아요) ·
 실행기는 `010_0.25_r1` 봉인에서 단계 `02_open_relax_r1` 하나만 잡 폴더로 옮기고 그것만 돌려요 (01 입력 · 출력은 잡 폴더에 안 들어와요) ·
@@ -141,7 +148,7 @@ EXP_SUMS=FILL_AFTER_PREPARE_RERUN; EXP_PP=c307ced30291011baded7efc01075c71e22826
  && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
- && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
+ && { LM=${LM##*/}; echo "  ✓ 핀 채움 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \

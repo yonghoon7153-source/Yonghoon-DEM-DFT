@@ -1,9 +1,9 @@
 ---
 title: "DEM 03 2 단계 gbrlx111 · gbrlx110 제출 블록 v2 — 7 일 줄 · 잡 환경 셋 · 큐 먼저 · 2026-12-15"
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 tags: [dem, w_ad, grain-boundary, ibb, block]
-status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 154/154 · 변이 103/103 · ① ✓ 줄 libmpi 표시 가림 링크 홈 (pwd -P) 12-15 고침 · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
+status: 붙일 수 있는 판 (차례가 오면) — 가짜 HOME 시험 160/160 · 변이 111/111 · ① ✓ 줄 libmpi 는 파일 이름만 (리뷰 GL R15 · 12-16) · 110 은 OK110=1 이 있어야 내요 · ibb 의 진짜 Slurm · 로그인 노드 ldd 는 아직 못 봤어요
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -29,6 +29,8 @@ evidenceScope: multi-source-primary
 4. **브랜치를 `claude/friendly-meitner-lldvar` 로 바꿨어요** — `agy/evac-2026-12-09` 는 12-15 에 friendly 로 합쳐졌고, 입력 세 폴더의 `SHA256SUMS` sha256 은 friendly 에서도 같아요 (`efee2118…` · `42f4aa1e…` · `8a90c717…`).
 5. **110 은 메모리 위험 줄을 찍고 `OK110=1` 이 있어야 내요** — 아래 110 절.
 6. 감시 줄에 `KIND="입계 이완"` 을 붙였어요 (화면 머리가 'QE 사슬' 대신 '입계 이완').
+7. **(12-16 · 리뷰 GL R15) ① ✓ 줄의 libmpi 는 파일 이름만 찍어요** (`libmpi libmpi.so.40` 꼴). 12-15 밤 판은 `$HOME` 과 실제 경로 (`cd ~ && pwd -P`) 를 `~` 로 줄였는데,
+   HOME 끝에 `/` 가 붙거나 (`HOME=/…/acct/`) 중간 폴더가 링크 (`~/apps` → 다른 곳) 면 계정 이름이 든 경로를 그대로 찍었어요 (시험 c28d · c28e 가 옛 판에서 빨개요).
 
 봉인 검사 (세 폴더 `SHA256SUMS` · 그 폴더 입력 · R0 줄 · 정본 PP 목록 `c307ced3…` · `~/work/pseudo` · 실행기 `a2c302fd…`) 는 §19 와 한 글자도 안 바꿨어요 (시험이 §19 의 줄 그대로인지 봐요).
 
@@ -72,7 +74,7 @@ EXP_SUMS=42f4aa1e56ef222b345bfd722c134055554ad23b773718bbd98621d7d7f1f4c2; EXP_P
  && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
- && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
+ && { LM=${LM##*/}; echo "  ✓ 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
@@ -115,7 +117,7 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
  && { NF=$(printf '%s\n' "$LDO" | awk '/not found/ { sub(/^[ \t]+/, ""); n = ($2 == "=>" ? $1 : $0); if (n != "libcuda.so.1") print n }' | tr '\n' ' '); [ -z "$NF" ] || { echo "⛔ 잡에 넘길 환경 (HOME · PATH · LD_LIBRARY_PATH) 으로는 pw.x 라이브러리를 못 찾는다: $NF— 그 라이브러리 폴더를 LD_LIBRARY_PATH 에 넣은 셸에서 다시 붙인다"; false; }; } \
  && { CU=""; ! printf '%s\n' "$LDO" | grep -qE '^[[:space:]]*libcuda\.so\.1 => not found' || CU=" (libcuda.so.1 빼고 — 로그인 노드에 GPU 드라이버가 없다 · 잡은 GPU 노드의 드라이버를 쓴다)"; } \
  && { LM=$(printf '%s\n' "$LDO" | awk '$1 ~ /^libmpi\.so/ && $2 == "=>" && $3 ~ /^\// { print $3; exit }'); [ -n "$LM" ] || { echo "⛔ 잡에 넘길 환경으로는 ldd 에 libmpi 가 안 풀린다 — 실행기 런타임 (qe_gpu_setup) 이 MPI 를 못 정해 시작하지 않는다"; false; }; } \
- && { HP=$(cd "$HOME" 2>/dev/null && pwd -P) || HP=$HOME; case "$LM" in "$HOME"/*) LM="~/${LM#"$HOME"/}";; "$HP"/*) LM="~/${LM#"$HP"/}";; esac; echo "  ✓ OK110=1 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
+ && { LM=${LM##*/}; echo "  ✓ OK110=1 · 큐에 2단계 잡 없음 · 파티션 한도 $(printf '%s\n' "$TL" | sort -u | tr '\n' ' ')· 잡 환경 쉼표 없음 · ldd not found 0$CU · libmpi $LM"; } \
  && echo "== ② 판 받기 — worktree ~/work/wt_gbsep 깨끗함 확인 · $B 끝으로 (메인 저장소 체크아웃은 안 바꾼다)" \
  && { ! git -C "$W" rev-parse --git-dir >/dev/null 2>&1 || [ -z "$(git -C "$W" status --porcelain)" ] || { echo "⛔ ~/work/wt_gbsep 에 커밋 안 된 변경이 있다"; false; }; } \
  && { if git -C "$W" rev-parse --git-dir >/dev/null 2>&1; then git -C "$W" fetch -q origin "$B" && git -C "$W" checkout -q --detach FETCH_HEAD; else git -C "$MAIN" fetch -q origin "$B" && git -C "$MAIN" worktree add -q --detach "$W" FETCH_HEAD; fi; } \
@@ -137,14 +139,14 @@ EXP_SUMS=8a90c7170420e9c811849c350144acf2e34e7b9fbc27b61069a05cb27f867ac5; EXP_P
 ## 사용자가 보는 것
 
 - 붙이면 `== ①` … `== ④` 네 줄 머리와 `✓` 줄, 끝에 `✅ 냈다 (gbrlx111 <JOBID>) — 감시: watch -n 30 '…'` 가 나와요 (110 은 `gbrlx110`). 그 감시 줄을 그대로 복사해 붙이면 돼요.
-- ① 이 통과하면 이렇게 나와요 (시험 출력 · 가짜 HOME 이라 libmpi 경로는 가짜예요 — ibb 에서는 pw.x 가 링크된 libmpi 가 `~` 로 줄여 찍히고, 한도는 ibb 의 실제 값이 찍혀요):
+- ① 이 통과하면 이렇게 나와요 (시험 출력 · libmpi 는 경로 없이 파일 이름만 찍혀요 — 시험은 호스트에 없을 가짜 이름 `libmpi.so.9999` 이고 ibb 에서는 pw.x 가 링크된 이름 (예: `libmpi.so.40`) 이 찍혀요 · 한도는 ibb 의 실제 값이 찍혀요):
 
 ```text
 == ① 손대기 전 확인 (worktree 는 아직 안 건드림) — 큐에 2단계 잡 없음 (gbrlx* · r0p*) · 파티션 rtx3090 한도 ≥ 7 일 · 잡에 넘길 HOME · PATH · LD_LIBRARY_PATH (쉼표 · ldd)
-  ✓ 큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi ~/apps/fakempi/lib/libmpi.so.40
+  ✓ 큐에 2단계 잡 없음 · 파티션 한도 14-00:00:00 · 잡 환경 쉼표 없음 · ldd not found 0 · libmpi libmpi.so.9999
 ```
 
-- ① 에서 멈추면 worktree 는 그대로예요 (받지도 옮기지도 않아요). 멈춤 줄은 시험에서 본 그대로 이런 꼴이에요:
+- ① 에서 멈추면 worktree 는 그대로예요 (받지도 옮기지도 않아요). 멈춤 줄은 시험에서 본 그대로 이런 꼴이에요 (라이브러리 이름은 ibb 꼴로 적었어요 — 시험은 호스트에 없을 가짜 이름 `….so.9999` 를 써요):
   - `⛔ 2단계 잡이 큐에 있다 (gbrlx010r1 ) — 한 번에 하나 · 그 잡이 빠진 뒤 다시 붙인다`
   - `⛔ 파티션 rtx3090 시간 한도 '6-00:00:00 ' 가 7-00:00:00 보다 짧거나 못 읽는다 — -t 7-00:00:00 제출 불가` (`n/a` 처럼 못 읽는 꼴도 같은 줄)
   - `⛔ 잡에 넘길 변수에 쉼표가 있다 ( PATH ) — Slurm 은 --export 를 쉼표로 자른다 · …` (변수 이름만 찍고 값은 안 찍어요)
@@ -187,12 +189,15 @@ GPU    3 장 · 최대 … GB / 24 (장마다) · R0 문턱 23 GB
 
 ## 시험
 
-`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **154/154** (구조 28 · gbrlx111 46 경우 · gbrlx110 49 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i · 12-15 밤 링크 홈 경우 셋 c28 · c28b · c28c 더함) ·
-`--mutate` → **변이 103/103 빨강** (111 50 · 110 53 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 · 링크 홈 가림 넷 = 실제 경로 가림 빼기 ×2 · `$HOME` 가림 빼기 · `pwd -P` → `pwd`) ·
-공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **17/17** (s16 · s17 = 드라이버에도 링크된 진짜 ELF · 로그인 노드엔 없음 / GPU 노드엔 있음) (음성 포함 · 부품을 일부러 깬 꼴마다 빨강 확인).
+`bash tools/wad/test_stage2_submit_blocks_v2.sh` → **160/160** (구조 30 · gbrlx111 48 경우 · gbrlx110 51 경우 — 12-15 19:12 `libcuda.so.1` 예외 경우 셋 c26g · c26h · c26i · 12-15 밤 링크 홈 경우 셋 c28 · c28b · c28c ·
+12-16 리뷰 GL R15 경우 둘 c28d (링크 HOME 끝에 `/`) · c28e (중간 폴더 링크) 와 구조 '✓ 줄은 libmpi 파일 이름만' 더함 — 12-15 밤 판 블록으로 돌리면 c28d · c28e 가 계정 폴더가 든 경로를 찍어 빨개요) ·
+`--mutate` → **변이 111/111 빨강** (111 54 · 110 57 — 블록 검사를 하나씩 끄거나 바꾸면 그 검사를 겨눈 경우가 다 빨개져요 · 파일 이름만 찍기 빼기 ×5 (c28 – c28e) · `${LM#*/}` 로 바꾸기 · 12-15 밤 판 가림으로 되돌리기 ×2 (c28d · c28e)) ·
+공용 부품 `bash tools/wad/stage2_submit_testkit.sh --selftest` → **20/20** (s16 · s17 = 드라이버에도 링크된 진짜 ELF · 로그인 노드엔 없음 / GPU 노드엔 있음 · s18 = 시험 ldd 가 진짜 ldd 와 같은 출력 · s19 = 호스트 흉내 캐시 안에서도 가짜 이름이 안 풀림) (음성 포함 · 부품을 일부러 깬 꼴마다 빨강 확인).
+리뷰 GL R20 (A-P2-4) 확인: 시스템 캐시에 `libmpi.so.40` · `libcudart.so.12` · `libcuda.so.1` 이 있는 호스트를 흉내 (`unshare -m` 안에서 ld.so.cache 바꿔 끼움) 내면 12-15 판 시험은 154 중 144 (c26 · c26b · c26f · c26g · c26h 가 두 면 다 거짓 빨강) 이고, 지금 판은 160/160 이에요.
 
 - 가짜 HOME · 가짜 origin (friendly 브랜치 · 옛 판 → 입력 판) · 가짜 squeue · sinfo · sbatch 에서 블록 원문을 그대로 돌려요. 입력 세 폴더는 저장소 그대로이고, PP 목록의 P/Cl 두 줄만 가짜 지문이라 정본 PP 목록 sha256 도 시험 안에서만 바꿔 끼워요.
-- pw.x 는 진짜 ELF 예요 (가짜 `libmpi.so.40` · `libcudart.so.12` 에 링크 · RPATH 없음) — 블록의 `ldd` 검사를 진짜 ldd · 진짜 동적 링커가 답해요 (가짜 ldd 로는 그 검사가 헛것을 재요).
+- pw.x 는 진짜 ELF 예요 (가짜 `libmpi.so.9999` · `libcudart.so.9999` 에 링크 · RPATH 없음 — 호스트에 없을 이름이라 시험 기계의 시스템 라이브러리가 대신 풀지 못해요 · 리뷰 GL R20) — 블록의 `ldd` 검사를 진짜 동적 링커가 답해요
+  (시험 ldd = 진짜 ldd 와 같은 출력 · 호스트 캐시 (`/etc/ld.so.cache`) 만 끔 · 가짜 ldd 로는 그 검사가 헛것을 재요).
 - 종단: 블록이 낸 sbatch 인자를 그대로 받아 Slurm 처럼 `--export` 를 쉼표로 잘라 그 변수 + `SLURM_*` 만 넘겨 실제 실행기 (`a2c302fd…`) 를 돌려요 — 하네스의 다른 변수는 안 새요.
   111 · 110 둘 다 4 단계 rc 0 · pw.x 4 회 · R0 통과 · `pseudo_local` 0500/0444 · 실행기 런타임이 잡이 받은 `LD_LIBRARY_PATH` 로 libmpi 를 풀었고, 실제 감시 도구가 위 두 화면을 그렸어요.
 - 셋 중 하나를 뺀 꼴은 실행기가 pw.x 를 한 번도 안 돌리고 멈춰요: `HOME` → 48 줄 `HOME: unbound variable` (잡 폴더도 안 만듦) · `PATH` → 이 하네스에서는 가짜 `nvidia-smi` 를 못 찾아 'GPU 0 장' rc 2 · `LD_LIBRARY_PATH` → 런타임 (ldd) 이 libmpi 를 못 풀어 rc 2.
