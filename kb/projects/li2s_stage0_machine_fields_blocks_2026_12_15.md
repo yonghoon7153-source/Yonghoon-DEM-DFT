@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙�
 date: 2026-12-15
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, manifest, paste-blocks, gabia, kgy, uma, mp-snapshot]
-status: B (kgy) 끝 12-16 (92b440808) · A (gabia) 끝 12-16 (푸시 951d6ceae · 해시 1865 + PP 6 · 누출 0) · 도구 괄호 화학식 고침 49cc63fa (eeb5c9d46 · 실제 원자료 사본 = 옛 판 막힘 · 새 판 통과) · L1 끝 12-16 (봉인 가능 · 매니페스트 740b249a… · 봉인 전) · ⏭ L2 = L1 화면을 사용자에게 보인 뒤
+status: B (kgy) 끝 12-16 (92b440808) · A (gabia) 끝 12-16 (푸시 951d6ceae · 해시 1865 + PP 6 · 누출 0) · 도구 괄호 화학식 고침 49cc63fa (eeb5c9d46 · 실제 원자료 사본 = 옛 판 막힘 · 새 판 통과) · L1 끝 12-16 (봉인 가능 · 매니페스트 740b249a…) · ✅ L2 봉인 12-16 (봉인 0ddb3b2d… · 파일 6c2a0c33… · 사용자 '권고대로 봉인해') · ⏭ 0 단계 대조 잡
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -621,6 +621,14 @@ echo "== L2 ③ 봉인 검증"
 python3 tools/doping/li2s_screen.py manifest-check --manifest $M --official --shell-manifest $SH --pseudo-dir $P
 echo "== L2 끝 — 커밋: 매니페스트 · (원자료는 A · B 가 이미 올렸다) → 0 단계 대조 잡"
 ```
+
+### L2 실행 기록 (12-16)
+
+- 사용자 12-16 *'ㅇㅇ 권고대로 봉인해'* — L1 화면을 본 뒤 · 좁은 반박은 따로 내지 않았다 (권고: 괄호 고침의 변이 + 실제 원자료 사본 재현으로 갈음).
+- 봉인 전 길목: 변이 MP 관련 41/41 빨강 (예상 단언 실패 41 · 예외 종료 0 · 12-16 괄호 변이 넷 = 배수 곱 · 선행 0 · 빈 괄호 · 짝 안 맞는 괄호 포함 · 고른 식 `MP|mp-fill|mp_|스냅숏|화학식|shell|껍질|괄호|FZ P0-1`).
+- L2 블록 rc 0 — ① '봉인 가능' ② 봉인 `0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe` (sealed_at 2026-12-16) ③ '봉인 검증 통과' · 매니페스트 파일 `740b249a…` → `6c2a0c33…` (바뀐 것은 `seal` 칸 하나) · 카드 `5d3209d3…` 그대로 · 도구 `49cc63fa…`.
+- 나머지 변이 309 (고른 식의 여집합) 는 봉인 뒤에 돈다. 초록이 나오면 그 시험부터 고치고, 그 지킴이 봉인 검사 길 (`manifest_missing` · `verify_sealed`) 에 있으면 고친 도구로 `manifest-check --official` 을 다시 돌려 봉인을 검증한다 (결과 전 규칙 · 12-16).
+- 봉인 뒤에는 도구가 매니페스트를 고치지 않는다 (두 번째 봉인 거부 · 판독은 결과의 `manifest_sha256` 이 봉인 해시와 같을 때만). 카드 파일을 고치면 봉인 검증이 깨진다 — 진행 기록은 허브 · open_items 에만.
 
 ## 시험 — 이 세션 (가짜 HOME · 가짜 대역 · 진짜 도구)
 

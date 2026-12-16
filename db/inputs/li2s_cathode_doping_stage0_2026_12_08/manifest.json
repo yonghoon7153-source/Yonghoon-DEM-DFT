@@ -30621,5 +30621,9 @@
    "recommendation": "cstar",
    "chosen": "cstar"
   }
- ]
+ ],
+ "seal": {
+  "sha256": "0ddb3b2d082617f65425d173951ce8c6ef6261108b0e1bf46ed8776ebd260dfe",
+  "sealed_at": "2026-12-16"
+ }
 }
