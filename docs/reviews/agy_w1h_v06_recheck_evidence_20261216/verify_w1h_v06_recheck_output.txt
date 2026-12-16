@@ -1,0 +1,30 @@
+W1H-V06-RECHECK-1216 INDEPENDENT VERIFICATION EVIDENCE (Antigravity)
+
+[S0. PINS_AND_CHECK_W1H]
+PINS: matched=6/6 check_status=CHECK_W1H_OK version=v0.6 plan_prefix=77b8bf06b609ae90 scopes=17 codes=723
+DIFF_SCOPE: docs_data_bytes=0 prereg_A9=+2/-0 w1h_scripts=['scripts/suyoung_3d_wave1h.py', 'scripts/test_suyoung_3d_wave1h.py']
+
+[S1. CLOSED_AGY_ITEMS]
+W1HV05_P2_01_CLOSED_STRINGIO force_color=False: rc=2 step=CHECK_W1H codes=['output_write_failed:ValueError']
+W1HV05_P2_01_CLOSED_STRINGIO force_color=True: rc=2 step=CHECK_W1H codes=['output_write_failed:ValueError']
+W1HV05_P2_01_HELP_FORCE_COLOR: rc=0 has_ansi=False
+TARGETED_OFFICIAL_TESTS(test_52,test_58,test_65): ran=3 ok=True
+W1HV05_P3_01_BROKEN_STDOUT_HELP: cases=12/12 rc=2 step=CLI codes=['output_write_failed:BrokenPipeError'] ignored=False
+
+[S2. FIX1_FIX2_FIX3_CHECKS]
+FIX1_NUMBER_RULE: cases=15/15 exact sealed_producer_jsons=133 refused=0
+FIX2_API_TYPES: refused=12/12 legacy113_refused=True np_f64_controls=4/4
+FIX3_OUTPUT_NAMES: refused=10/10 controls=3/3
+
+[S3. NEW_NONBLOCKING_FINDINGS]
+W1HV06-P2-01 (P2 broken-stderr rc=120): cases=6/6 all_process_rc=120 all_json_rc=2
+W1HV06-P2-02 (P2 closed-fd 1>&-/2>&-): 1>&-_help_rcs=[0,0,0,1] 1>&-_usage_on_stderr=True 1>&-_check_rc=2 2>&-_usage_error_rc=2 2>&-_stdout_mixed_nonjson=True
+W1HV06-P3-01 (P3 API status=ndarray): uncaught_exception=ValueError
+
+[S4. BASELINE_EVIDENCE_CHECKS]
+BASELINE count_boundaries: rc=0 stderr=0B lines=15 diff_lines=1
+BASELINE trace_gate_reads: rc=0 stderr=0B lines=231 diff_lines=1
+BASELINE codex_v03_verify: rc=0 stderr=0B lines=27 diff_lines=0
+FROZEN_1G_SUITE: rc=0 ran=20 ok=True
+
+SUMMARY: VERDICT=GO NEW_P1=0 NEW_P2=2 NEW_P3=1 ALL_ASSERTIONS_PASSED=True
