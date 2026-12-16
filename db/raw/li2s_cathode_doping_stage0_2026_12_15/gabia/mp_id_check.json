@@ -1,0 +1,21 @@
+{
+ "what": "MP id migration check (block A)",
+ "date": "2026-12-16 14:47:23",
+ "asked": "mp-1153",
+ "returned": [
+  [
+   "mp-1153",
+   "Li2S"
+  ]
+ ],
+ "li2s_ids_in_shell_docs": [
+  "mp-1125",
+  "mp-1153",
+  "mp-32899",
+  "mp-557142",
+  "mp-723352"
+ ],
+ "n_selected_ids": 930,
+ "new_style_selected": [],
+ "ua_fixed_requests": 3
+}
