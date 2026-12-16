@@ -33,12 +33,15 @@ W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg
   보조 파일 두 개는 2.21.0 고정 sha256 과 다르면 거부하고, 설치된 fairchem-core 가 2.21.0 이 아니면 UMA 결박 자체를 거부한다
   (판 = `fairchem.core.__version__` 문자열 · 배포 메타데이터 · 휠 RECORD 는 안 본다 — 판 문자열만 2.21.0 으로 고친 다른 코드는 못 가린다).
   체크포인트 최상위가 객체면 패키지의 `units/mlip_unit/api/inference.py` 에서 온 MLIPInferenceCheckpoint 클래스 그 자체만 받는다
-  (같은 이름 · 같은 칸의 다른 클래스 · 칸이 더 붙은 인스턴스는 거부) · 일반 dict 최상위는 지금까지와 같은 dict 경로로 받는다 (Jd 값 규칙 없음).
+  (같은 이름 · 같은 칸의 다른 클래스 · 칸이 더 붙은 인스턴스는 거부) · 일반 dict 최상위는 지금까지와 같은 dict 경로로 받는다 (Jd 값 규칙 없음 ·
+  결정 개정 D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule-amend1-dict-top — 진짜 2.21.0 로더는 dict 최상위에서 결박 전에 멈춘다 ·
+  이 길은 fairchem 없는 가짜 UMA 자가시험이 쓴다).
   설정 칸 (model_config · tasks_config) 은 대조하지 않는다 — 결정적 sha256 만 기록한다. fairchem 의 학습 → 추론 체크포인트 변환
   (dcp_to_torch_save) 이 남기는 OmegaConf DictConfig · ListConfig 노드는 OmegaConf.to_container(resolve=False · 보간 · '???' 글자 그대로 ·
   enum 은 이름) 로 일반 dict · list 로 편 뒤 지문을 낸다 (편 노드 수만 기록) · 편 뒤에도 순수 메타데이터 (None · bool · int · float · str ·
-  bytes · 일반 dict · list · tuple) 가 아니면 거부한다. 실제 uma-s-1p1 의 설정 칸 꼴은 아직 안 쟀다 — 그 변환 경로를 그대로 밟은 합성
-  체크포인트로만 확인했다 (다른 객체가 들어 있으면 결박이 멈춘다).
+  bytes · 일반 dict · list · tuple) 가 아니면 거부한다. 실제 uma-s-1p1 의 설정 칸은 형만 쟀다 (kgy 2026-12-16 검사용 프로브 ·
+  model_config = 일반 dict 안 OmegaConf 노드 2 · tasks_config = ListConfig 노드 1 · 편 뒤 모두 순수) — 지금 코드로 실물 체크포인트를
+  결박한 적은 아직 없다 (펴기 · 지문 · 결박은 그 변환 경로를 그대로 밟은 합성 체크포인트로만 확인했다 · 다른 객체가 들어 있으면 결박이 멈춘다).
   Jd 값 규칙은 backbone.Jd_0 · Jd_1 · Jd_2 세 키 · float64↔float32 · 같은 모양에만 적용한다 (Jd_3 이상 · float16 · bfloat16 은 바이트 일치 ·
   '같다' = float32 로 맞춘 바이트가 같다 — −0/+0 · NaN 페이로드 차이도 거부). GPU 에서 float64→float32 로 내린 값이 CPU 와 같은지는
   CPU 실제 로더로만 확인했다. --selftest 의 torch 갈래 (Jd 지문의 float32 맞춤) 와 진짜 OmegaConf 펴기 검사는 torch · omegaconf 가 있는

@@ -18381,6 +18381,82 @@
         "근거_발화": "사용자 2026-12-16 KST 'a,b 권고대로 하세요' — 질문: (a) 체크포인트 겉포장 MLIPInferenceCheckpoint 를 받을지 — 권고: 이 한 종류만 받고 가중치 칸 둘 (모델 · EMA) 만 대조 · 두 칸에 읽기 추적 · 설정 칸은 지문만 / (b) Jd 세 버퍼 규칙 — 권고: 이 세 키만 둘 중 낮은 정밀도로 맞춰 값이 똑같은지 · 두 dtype 기록 · 나머지 가중치는 바이트 그대로 · 보조 파일 둘은 2.21.0 sha256 고정",
         "decision_digest": "sha256:23ba017281d66159f7dda9804aafaa02d10784628b2e1f8942ed00faf0dd894c"
       }
+    },
+    {
+      "id": "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule-amend1-dict-top",
+      "schema_version": 2,
+      "kind": "policy",
+      "scope": "wad.dem_request03.lpscl_gb_theta",
+      "slot": "dem_req03_gb_theta_uma_weight_proof_rule_amend1_dict_top",
+      "amends": [
+        "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule"
+      ],
+      "applies_to": {
+        "systems": [
+          "θ UMA 단일점 전부 (V1 단독 · V3 · V3b) — tools/wad/relax_uma_d3.py 결박 (make_calc_bound) · 봉인 전 검사 (verify_calc_active_weights)"
+        ],
+        "tasks": [
+          "uma_dft_validation_gate",
+          "gb_separation_work_by_misorientation"
+        ],
+        "methods": [
+          "UMA uma-s-1p1 (fairchem-core 2.21.0) + D3 — 실제 로드된 체크포인트 하나의 가중치 지문 대조"
+        ],
+        "use_cases": [
+          "internal"
+        ]
+      },
+      "title": "DEM 요청문 03 θ — 가중치 증명 규칙 개정 1: 일반 dict 겉포장은 지금까지의 dict 길로 받는다 (운영에서는 닿지 않음 · GL 리뷰 둘 다 확인이 유지 조건)",
+      "statement": "D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule ② (a) 의 '다른 형은 거부' 에 예외 하나를 둔다 — 체크포인트 최상위가 일반 dict · OrderedDict 면 지금까지의 dict 길 (가중치 칸 ema_state_dict · model_state_dict · state_dict · model 또는 평평한 state_dict · 읽기 추적 · 바이트 대조 · 허용 메타 칸만 · 어긋나면 거부) 로 받는다. ① 이 길에도 보조 파일 두 sha256 고정과 fairchem-core 판 고정 (2.21.0 · 다르면 결박 자체 거부) 은 그대로 걸린다. ② 이 길에는 ③ (b) Jd 값 규칙 (완화) 이 걸리지 않는다 — Jd 도 바이트 그대로 비교한다 (dtype 이 바뀌면 거부 · 원 결정보다 엄격) · 설정 칸 지문 (checkpoint_container) 은 이 길에서 기록하지 않는다. ③ 근거 사실 (진짜 로더 하네스 plain_dict_top · CPU · fairchem-core 2.21.0): 진짜 로더는 dict 최상위 체크포인트에서 결박 전에 스스로 멈춘다 (AttributeError model_config) — 운영 (실물 체크포인트 최상위 = MLIPInferenceCheckpoint · 원 결정 ⑤) 에서는 이 길에 닿지 않고, 이 길은 fairchem 없는 python 의 가짜 UMA 자가시험 (relax_uma_d3 · gb_theta_uma) 이 쓴다. ④ 유지 조건 — GL 리뷰 (Codex · agy 같은 프롬프트) 에서 '운영에서는 이 길에 닿지 않는다' 를 둘 다 확인해야 이 예외를 유지한다. 하나라도 아니라고 하거나 확인하지 못했다고 하면 사용자에게 다시 묻는다 (그때 대안 = 원문대로 dict 거부 + 가짜 UMA 자가시험 다시 씀) · 그 전에 V1 을 내지 않는다 (GL 둘 다 GO 가 이미 제출 조건이다). ⑤ 원 결정의 나머지 (① 보조 파일 · ② (a) 의 MLIPInferenceCheckpoint 규칙 · ③ (b) · ④ · ⑤ 실물 기준) 는 그대로다.",
+      "rationale": "구현 (4d21ab6bb · 허브 §28-2) 이 일반 dict 최상위를 지금까지의 dict 길로 받아 원 결정 ② (a) 문구와 어긋났다. 원문대로 막으면 fairchem 없는 python 에서 가짜 UMA 로 도는 relax · θ 자가시험 대부분을 다시 써야 하고, GL 리뷰 전에 리뷰 대상 코드가 더 바뀐다. 운영 영향은 없다 — 진짜 2.21.0 로더는 dict 최상위에서 결박 전에 멈추고 (하네스 plain_dict_top) 다른 판은 판 고정에서 막히며, 실물 체크포인트 최상위는 MLIPInferenceCheckpoint 다 (원 결정 ⑤ · kgy 12-16). dict 길이 더 약하지도 않다 — 완화 (Jd 값 규칙) 가 없고 나머지 문턱은 같다. '운영에서는 닿지 않는다' 는 우리 하네스 한 곳 근거라 GL 둘 다 확인을 유지 조건으로 건다.",
+      "decision_state": "active",
+      "record_kind": "prospective",
+      "results_seen": false,
+      "results_seen_note": "θ UMA V1 · V3 · V3b 0 건 (412113 은 결박 거부 · 값 없음) · kgy 설정 칸 프로브 (12-16 · 검사용) 는 설정 칸의 형만 읽음 (값 안 찍음)",
+      "card": "db/properties/dem_req03_lpscl_gb_theta_uma_estimand_2026_12_08.json",
+      "evidence": [
+        "kb/projects/dem_request03_lpscl_gb_2026_12_07.md",
+        "kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md",
+        "tools/wad/relax_uma_d3.py",
+        "tools/wad/gb_theta_uma.py"
+      ],
+      "track": {
+        "name": "W_ad (DEM 협업)",
+        "first_author": "사용자"
+      },
+      "proposed_by": [
+        {
+          "actor_type": "agent",
+          "actor_id": "claude",
+          "date": "2026-12-16",
+          "session": "본 세션 claude/friendly-meitner-lldvar"
+        }
+      ],
+      "status": "active",
+      "status_history": [
+        {
+          "at": "2026-12-16",
+          "state": "proposed",
+          "by": "claude",
+          "note": "허브 §28-2 — 권고: 지금 꼴 (dict 겉포장 = 지금까지의 dict 길 · Jd 완화 없음) 로 두고 개정 + GL 둘 다 '운영에서는 닿지 않는다' 확인 / 대안: 원문대로 dict 거부 + relax · θ 가짜 UMA 자가시험 다시 씀"
+        },
+        {
+          "at": "2026-12-16",
+          "state": "active",
+          "by": "사용자 (1저자 = 사용자)",
+          "note": "사용자 2026-12-16 KST '권고대로' — 질문: dict 겉포장 — 결정 (a) 는 '체크포인트 겉포장은 MLIPInferenceCheckpoint 한 종류만 받고 다른 형은 거부' 인데 구현은 일반 dict 겉포장도 옛 길로 받음 · 운영 영향 없음 (진짜 fairchem 2.21.0 은 dict 겉포장을 읽다가 결박 전에 멈춤 · 다른 판은 판 고정에서 막힘) · 이 길은 fairchem 없는 python 의 가짜 UMA 시험이 씀 (원문대로 막으면 relax · θ 시험 대부분을 다시 써야 하고 GL 리뷰 전에 코드가 더 바뀜) · 권고: 지금 꼴로 두고 결정 개정으로 적은 뒤 GL 리뷰에서 '운영에서는 이 길에 닿지 않는다' 를 Codex · agy 둘 다 확인 · 둘 중 하나라도 아니라고 하면 다시 여쭘"
+        }
+      ],
+      "ratification": {
+        "state": "ratified",
+        "role": "scientific_owner",
+        "actor_id": "yonghoon",
+        "timestamp": "2026-12-16T04:24:54Z",
+        "commit": "447fcae76cce72e71b9515d21410320b04eeb399",
+        "⚠_digest_의_뜻": "`ratification` 을 뺀 결정 내용의 sha256 이다.",
+        "근거_발화": "사용자 2026-12-16 KST '권고대로' — 질문: dict 겉포장 — 결정 (a) 는 '체크포인트 겉포장은 MLIPInferenceCheckpoint 한 종류만 받고 다른 형은 거부' 인데 구현은 일반 dict 겉포장도 옛 길로 받음 · 운영 영향 없음 (진짜 fairchem 2.21.0 은 dict 겉포장을 읽다가 결박 전에 멈춤 · 다른 판은 판 고정에서 막힘) · 이 길은 fairchem 없는 python 의 가짜 UMA 시험이 씀 (원문대로 막으면 relax · θ 시험 대부분을 다시 써야 하고 GL 리뷰 전에 코드가 더 바뀜) · 권고: 지금 꼴로 두고 결정 개정으로 적은 뒤 GL 리뷰에서 '운영에서는 이 길에 닿지 않는다' 를 Codex · agy 둘 다 확인 · 둘 중 하나라도 아니라고 하면 다시 여쭘",
+        "decision_digest": "sha256:a667b346f1cec1525c02e044de84f93e98d5522e1db2518ecf66d8ca38dbb677"
+      }
     }
   ]
 }

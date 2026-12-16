@@ -106,7 +106,7 @@ PIN_CODE='b395fb3fe2ef152eb04ee34d12200137e41c229153ca67f847fc97fac71f7cc7  tool
 b7230a7bccc92cbbd9a8aa0075990d8f7b0c046075c7da21dda72c51d4f060a2  tools/wad/gb_theta_uma.py
 0977c51d98bb7858d55d461d89786e0a14b5054ffbc809b0f96b1cf756841b5a  tools/wad/gb_csl_bicrystal.py
 472621e6d43b3abb40c98b2b527ebc08d2da93dbc2dfdcf13b692b08865015f9  tools/wad/gb_rigid_separation.py
-a34b7dbc31d06b42ca9f5121e9fd093f0cf9518581563ae8bf73e2353d13ca41  tools/wad/relax_uma_d3.py
+f7b53dc627d049203b318902ac4dd95e1a3ce313a379fadbd136f80f3167b0b6  tools/wad/relax_uma_d3.py
 bff4e0d423950593612bf708b9010fccdb589a8fcb23f8a54541e458ddf96e8d  tools/wad/se_sym_slab.py'
 # ⟪핀 끝⟫
 ( echo "== ① 사본 — tmux gbthv1 없음 · 봉인된 · 끝나지 않은 gbthv1 폴더 없음 (판을 옮기기 전에 본다 · 봉인은 한 번)" \
@@ -296,7 +296,7 @@ ID=${ID:?런 ID (YYYYmmdd_HHMMSS)}; SHA=${SHA:?open_items · 카드에 적은 �
 | `tools/wad/gb_theta_uma.py` | `b7230a7bccc92cbb…` | GK 그대로 |
 | `tools/wad/gb_csl_bicrystal.py` | `0977c51d98bb7858…` | GK 그대로 |
 | `tools/wad/gb_rigid_separation.py` | `472621e6d43b3abb…` | GK 목록 밖 (지금 저장소 값) |
-| `tools/wad/relax_uma_d3.py` | `a34b7dbc31d06b42…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
+| `tools/wad/relax_uma_d3.py` | `f7b53dc627d04920…` | 새 핀 (GK 뒤 바뀜 · GK `f78340899915846d…`) |
 | `tools/wad/se_sym_slab.py` | `bff4e0d423950593…` | GK 목록 밖 (지금 저장소 값) |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/manifest.json` | `adbcd1dd95dcb63e…` | 드라이버 상수 STAGE1_MANIFEST_SHA256 = 지금 |
 | `db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25/SHA256SUMS` | `f67ae6e23c71dd9f…` | GK 그대로 · 드라이버 상수 STAGE1_SUMS_SHA256 = 지금 |
