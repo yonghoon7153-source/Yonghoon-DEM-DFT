@@ -25,6 +25,7 @@
     <button type="button" class="tab-scroll-btn left" id="sc-tab-prev" aria-label="이전 탭 보기" hidden>‹</button>
     <div class="tab-strip" id="sc-tab-strip" role="tablist" aria-label="스크리너 탭">
       <button type="button" class="tab-btn active" data-tab="top30">TOP 30 <span class="tab-cnt">{{ S.tabs.top30 | length }}</span></button>
+      <button type="button" class="tab-btn" data-tab="surge">🔥 1주 급등 <span class="tab-cnt">{{ S.tabs.get('weekly_surge', []) | length }}</span></button>
       <button type="button" class="tab-btn" data-tab="all">전체 <span class="tab-cnt">{{ S.meta.analyzed_count | fmt_int }}</span></button>
       <button type="button" class="tab-btn" data-tab="weekly">⭐ 1주 변동 <span class="tab-cnt">{{ S.tabs.weekly_changes | length }}</span></button>
       <button type="button" class="tab-btn" data-tab="top100">TOP 100 <span class="tab-cnt">{{ S.tabs.top100 | length }}</span></button>
@@ -34,7 +35,7 @@
     </div>
     <button type="button" class="tab-scroll-btn right" id="sc-tab-next" aria-label="오른쪽 탭 더 보기" hidden>›</button>
   </div>
-  <div class="tab-scroll-hint" id="sc-tab-hint" hidden>← 좌우로 밀면 TOP 100 · 관찰 후보 · ETF · 관심 탭이 더 있어요 →</div>
+  <div class="tab-scroll-hint" id="sc-tab-hint" hidden>← 좌우로 밀면 1주 변동 · TOP 100 · 관찰 후보 · ETF · 관심 탭이 더 있어요 →</div>
 
   {# ── 검색 + 모바일 필터 토글 + 표/카드 전환 (UI 3: 모바일 1줄 컴팩트) ── #}
   <div class="filter-bar" id="filter-bar">
@@ -85,6 +86,9 @@
 
   {# ── 주간 비교 대기 안내 배너 (weekly 탭에서 자동 표시) ── #}
   <div id="sc-weekly-note" class="weekly-note-box" hidden></div>
+
+  {# ── 1주 급등주 모멘텀·정렬·업종 필터 바 (surge 탭에서 자동 표시) ── #}
+  <div id="sc-surge-bar" class="surge-bar" hidden></div>
 
   {# ── 데스크톱/가로 스크롤 테이블 ── #}
   <div class="table-wrap" id="sc-table-wrap">

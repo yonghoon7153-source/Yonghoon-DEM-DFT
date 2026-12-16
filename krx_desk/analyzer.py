@@ -634,6 +634,47 @@ def run_full_analysis(
         reverse=True,
     )[:20]
 
+    # ── TAB 5: 최근 1주 급등주 (20일 중앙 거래대금 5억↑·주가 1,000원↑ 유동성 통과 법인주 중 1주 +15%↑, 10개 미만 시 +10% 완화) ──
+    top30_delta = {x["code"]: x.get("delta_badge", "—") for x in top30}
+    liquid_surge_base = [x for x in corp_stocks if not x["is_low_liquidity"]]
+    surge_pool = [x for x in liquid_surge_base if x["ret_1w"] >= SURGE_1W_PCT]
+    surge_threshold = SURGE_1W_PCT
+    if len(surge_pool) < 10:
+        surge_pool = [x for x in liquid_surge_base if x["ret_1w"] >= 10.0]
+        surge_threshold = 10.0
+    surge_pool.sort(
+        key=lambda x: (x["ret_1w"], x["median_tval20"], x["avg_tval20"]),
+        reverse=True,
+    )
+    weekly_surge: list[dict[str, Any]] = []
+    for idx, x in enumerate(surge_pool[:60], start=1):
+        row = {k: v for k, v in x.items() if k != "chart"}
+        row["rank"] = idx
+        row["median_tval20_eok"] = round(x["median_tval20"] / 100_000_000, 1)
+        row["ma20_gap_pct"] = round(((x["close"] / x["ma20"]) - 1.0) * 100.0, 1) if x.get("ma20") else 0.0
+        row["delta_badge"] = top30_delta.get(x["code"], "—")
+        weekly_surge.append(row)
+
+    surge_sec_map: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for x in surge_pool:
+        sec_n = x.get("sector") or ""
+        if sec_n and sec_n != "기타":
+            surge_sec_map[sec_n].append(x)
+    surge_sectors = sorted(
+        [
+            {
+                "sector": sec,
+                "count": len(mems),
+                "avg_1w": round(float(np.mean([m["ret_1w"] for m in mems])), 1),
+                "leader_code": max(mems, key=lambda m: (m["median_tval20"], m["ret_1w"]))["code"],
+                "leader_name": max(mems, key=lambda m: (m["median_tval20"], m["ret_1w"]))["name"],
+            }
+            for sec, mems in surge_sec_map.items()
+        ],
+        key=lambda s: (s["count"], s["avg_1w"]),
+        reverse=True,
+    )[:6]
+
     # Build lightweight search & explorer index for ALL 4,300+ symbols (served via /api/stocks.json)
     all_compact = []
     analyzed_sorted = sorted(
@@ -646,7 +687,6 @@ def run_full_analysis(
         ),
         reverse=True,
     )
-    top30_delta = {x["code"]: x.get("delta_badge", "—") for x in top30}
     for idx, x in enumerate(analyzed_sorted, start=1):
         all_compact.append({
             "rank": idx,
@@ -683,7 +723,7 @@ def run_full_analysis(
     # Pre-save detailed payloads for featured stocks AND 100 sharded buckets covering ALL 4,392 stocks!
     featured_codes = {
         x["code"]
-        for group in (top30, top100, watch_candidates, weekly_changes, etf_rebound)
+        for group in (top30, top100, watch_candidates, weekly_changes, etf_rebound, weekly_surge)
         for x in group
     }
     featured_details = {
@@ -707,11 +747,15 @@ def run_full_analysis(
             "fin_and_rebound_count": fin3_rebound5,
             "fin4_and_rebound5_exact": fin4_rebound5_exact,
             "surge_warn_count": surge_total,
+            "weekly_surge_count": len(surge_pool),
+            "weekly_surge_threshold": surge_threshold,
+            "surge_sectors": surge_sectors,
         },
         "macro": macro_data or {"updated_at": "", "indices": [], "breadth": {}},
         "sectors": sectors,
         "tabs": {
             "top30": top30,
+            "weekly_surge": weekly_surge,
             "weekly_changes": weekly_changes,
             "top100": top100,
             "watch_candidates": watch_candidates,

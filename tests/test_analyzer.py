@@ -162,3 +162,50 @@ def test_honest_weekly_rankings_day1_vs_day6(tmp_path):
     assert prev_d6 == "2026-11-27"
     assert back6 == 5
     assert prev_map6["005930"]["name"] == "삼성전자"
+
+
+def test_weekly_surge_tab_and_sectors(tmp_path):
+    """tabs.weekly_surge 는 유동성 통과 법인주 중 1주 +15%↑(미달 시 10%↑)를 수익률순 정렬하고 주도 업종을 집계한다."""
+    from krx_desk import db
+    from krx_desk.analyzer import run_full_analysis
+
+    db_file = tmp_path / "surge.db"
+    db.init_db(db_file)
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+
+    def _insert(code: str, name: str, sector: str, mult_last5: float, vol_scale: float = 1.0, is_etf: int = 0):
+        c2 = c.copy()
+        c2[-5:] = c2[-6] * np.linspace(1.0 + (mult_last5 - 1.0) * 0.25, mult_last5, 5)
+        o2 = c2 * 0.995
+        h2 = c2 * 1.015
+        l2 = c2 * 0.985
+        v2 = v * vol_scale
+        with db.get_conn(db_file) as conn:
+            conn.execute(
+                "INSERT INTO symbols(code, name, market, sector, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?)",
+                (code, name, "ETF" if is_etf else "KOSDAQ", sector, 500_000_000_000, is_etf, "2026-12-16T09:00:00"),
+            )
+            conn.executemany(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                [(code, dates[i], float(o2[i]), float(h2[i]), float(l2[i]), float(c2[i]), int(v2[i])) for i in range(len(dates))],
+            )
+
+    _insert("053800", "안랩", "소프트웨어·AI", 1.49, vol_scale=4.0)
+    _insert("000001", "에이아이원", "소프트웨어·AI", 1.28, vol_scale=2.0)
+    _insert("000002", "보합주", "소프트웨어·AI", 1.03, vol_scale=2.0)  # < 10%, excluded
+    _insert("000003", "저유동급등", "기타", 1.40, vol_scale=0.001)  # low liquidity, excluded
+    _insert("069500", "KODEX 200", "ETF", 1.35, vol_scale=5.0, is_etf=1)  # ETF, excluded from corp weekly_surge
+
+    snap = run_full_analysis(db_path=db_file, write_outputs=False, commit_rankings=False)
+    surge = snap["tabs"]["weekly_surge"]
+    codes = [x["code"] for x in surge]
+    assert codes == ["053800", "000001"]
+    assert surge[0]["rank"] == 1
+    assert surge[0]["ret_1w"] > surge[1]["ret_1w"]
+    assert surge[0]["median_tval20_eok"] > 0
+    assert surge[0]["ma20_gap_pct"] > 0
+    assert snap["meta"]["weekly_surge_count"] == 2
+    assert snap["meta"]["weekly_surge_threshold"] == 10.0  # < 10 names -> 10% fallback
+    assert snap["meta"]["surge_sectors"][0]["sector"] == "소프트웨어·AI"
+    assert snap["meta"]["surge_sectors"][0]["count"] == 2
+    assert snap["meta"]["surge_sectors"][0]["leader_code"] == "053800"

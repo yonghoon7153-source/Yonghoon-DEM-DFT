@@ -210,3 +210,30 @@ def test_tradingview_style_chart_assets_wired():
     assert "https://kr.tradingview.com/chart/?symbol=KRX:" in app_js
     # Open-zero Pretendard tabular numerals (no dotted-zero JetBrains Mono confusing 0 with 8)
     assert '--mono: "Pretendard"' in tokens_css
+
+
+def test_weekly_surge_ui_and_csp_clean():
+    client = web_app.app.test_client()
+    r_sc = client.get("/screener")
+    assert r_sc.status_code == 200
+    sc_html = r_sc.get_data(as_text=True)
+    assert 'data-tab="surge"' in sc_html
+    assert 'id="sc-surge-bar"' in sc_html
+    assert "onclick=" not in sc_html.lower()
+
+    r_home = client.get("/")
+    assert r_home.status_code == 200
+    home_html = r_home.get_data(as_text=True)
+    assert "/screener?tab=surge" in home_html
+    assert "onclick=" not in home_html.lower()
+
+    app_js = (Path(web_app.app.static_folder) / "js" / "app.js").read_text(encoding="utf-8")
+    for token in (
+        "initHomeSurgePanel",
+        "drawer-surge-diag",
+        "drawer-briefing-match",
+        "sc-surge-bar",
+        "https://finance.naver.com/item/news.naver?code=",
+        "median_tval20_eok",
+    ):
+        assert token in app_js

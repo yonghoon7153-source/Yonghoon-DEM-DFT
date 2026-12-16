@@ -113,6 +113,7 @@ def load_snapshot() -> dict[str, Any]:
             "sectors": [],
             "tabs": {
                 "top30": [],
+                "weekly_surge": [],
                 "weekly_changes": [],
                 "top100": [],
                 "watch_candidates": [],

@@ -155,6 +155,66 @@
   </div>
 </section>
 
+{# ── 2.5) 최근 1주 급등주 TOP 10 (시장 주도 모멘텀 · 수익률순/거래대금순 전환 · 모바일/큰글자 최적화) ── #}
+{% set surge_list = S.tabs.get('weekly_surge', []) %}
+{% set surge_secs = S.meta.get('surge_sectors', []) %}
+{% if surge_list %}
+<section class="panel surge-home-panel" id="home-surge-panel" style="margin-bottom:18px;">
+  <div class="panel-head surge-panel-head">
+    <div style="min-width:0;">
+      <h2 class="panel-title">🔥 최근 1주 급등주 TOP 10 <span class="surge-cnt-pill">{{ S.meta.get('weekly_surge_count', surge_list | length) | fmt_int }}종목</span></h2>
+      <div class="muted" style="font-size:var(--fs-3xs);margin-top:2px;">중앙 거래대금 5억↑ 코스피·코스닥 중 1주 +{{ S.meta.get('weekly_surge_threshold', 15) | int }}%↑ · 클릭 시 과열 진단·차트·뉴스</div>
+    </div>
+    <div class="surge-head-actions">
+      <div class="surge-sort-grp" role="group" aria-label="1주 급등 정렬">
+        <button type="button" class="surge-sort-btn active" data-home-surge-sort="ret_1w">수익률순</button>
+        <button type="button" class="surge-sort-btn" data-home-surge-sort="tval">거래대금순</button>
+      </div>
+      <a href="/screener?tab=surge" class="panel-more">전체 보기 →</a>
+    </div>
+  </div>
+
+  {% if surge_secs %}
+  <div class="surge-sec-strip" aria-label="최근 1주 급등 주도 업종">
+    <span class="surge-sec-lbl">급등 주도 업종</span>
+    {% for ss in surge_secs[:5] %}
+    <a href="/screener?tab=surge&amp;sector={{ ss.sector | urlencode }}" class="surge-sec-chip">
+      <span>{{ ss.sector }}</span>
+      <b class="mono up">{{ ss.count }}</b>
+      <span class="surge-sec-avg mono">+{{ "%.0f"|format(ss.avg_1w) }}%</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="surge-grid" id="home-surge-grid">
+    {% for x in surge_list[:10] %}
+    {% set tv_eok = x.get('median_tval20_eok') if x.get('median_tval20_eok') is not none else ((x.get('median_tval20') or 0) / 100000000) %}
+    <article class="surge-card" data-surge-code="{{ x.code }}">
+      <div class="surge-card-left">
+        <span class="surge-rank mono">{{ x.rank }}</span>
+        <div class="surge-info">
+          <div class="st-main">
+            <button type="button" class="st-open-btn st-name" data-stock-btn="{{ x.code }}">{{ x.name }}</button>
+            {% if x.is_confirmed %}<span title="기술 조건 5/5 충족">⭐</span>{% endif %}
+            {% if x.rsi14 is not none and x.rsi14 >= 70 %}<span class="surge-hot-tag" title="일봉 RSI 70 이상 단기 과열">과열</span>{% endif %}
+          </div>
+          <div class="st-sub">{{ x.market }} · {{ x.sector }} · 대금 {{ "{:,.0f}".format(tv_eok) }}억</div>
+        </div>
+      </div>
+      <div class="surge-card-right">
+        <span class="surge-ret-pill mono up">{{ x.ret_1w | fmt_pct(true, 1) }}</span>
+        <div class="surge-sub-num mono">
+          <span>{{ x.close | fmt_int }}원</span>
+          <span class="{% if x.change_1d > 0 %}up{% elif x.change_1d < 0 %}down{% else %}muted{% endif %}">{{ x.change_1d | fmt_pct(true, 1) }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {# ── 전종목 스크리너 집계 토글 (기본 접힘 · 클릭 시 4타일 상세 및 바로가기 펼침) ── #}
 <details class="kpi-fold" aria-label="전종목 스크리너 집계 요약">
   <summary class="kpi-fold-bar">
@@ -187,7 +247,7 @@
       <div class="kpi-val ok-ink">{{ S.meta.fin_and_rebound_count | fmt_int }}</div>
       <div class="kpi-note">재무 4/4 · 기술 5/5 동시 {{ S.meta.fin4_and_rebound5_exact | default(0) | fmt_int }}종목</div>
     </a>
-    <a href="/screener?tab=all&amp;sort=ret_1w" class="kpi-card kpi-link">
+    <a href="/screener?tab=surge" class="kpi-card kpi-link">
       <div class="kpi-label">🔥 단기 급등 주의</div>
       <div class="kpi-val up">{{ S.meta.surge_warn_count | fmt_int }}</div>
       <div class="kpi-note">1주 +15% 이상 급등 — 추격 매수 주의</div>
