@@ -2479,19 +2479,19 @@ METHOD_LINEAGE = {
             "steps": [
                 {"paper": "ong2013_lgps_family_substitution", "year": "2013", "who": "Ong",
                  "what": "LGPS 골격 M×X 치환 11 조성 — 조성족 스캔의 원형",
-                 "ours": "우리 47종 도펀트 로스터가 정확히 이 체급·이 성격(발견 깔때기 아님)"},
+                 "ours": "우리 큐레이션 로스터(계획 91종 · 옛 47종 = 06-29 O·F 판)가 정확히 이 체급·이 성격(발견 깔때기 아님)"},
                 {"paper": "zhu2015_esw_grand_potential_origin", "year": "2015", "who": "Zhu",
                  "what": "μ_Li(φ) grand-potential 전기화학 창 — ESW 계산의 원전",
                  "ours": "우리 ESW(ox_V·red_V·window_V)의 직계 조상 — 방법 그대로, 좌표계만 host 상대"},
                 {"paper": "richards2016_interface_stability_pseudobinary", "year": "2016", "who": "Richards",
                  "what": "pseudo-binary ΔE_rxt 계면 반응성",
-                 "ours": "⛔ **우리 게이트에 없음** — 47종 전수 ΔE_rxt 미보유 (추가 1순위)"},
+                 "ours": "⛔ **우리 게이트에 없음** — 47종 전수 ΔE_rxt 미보유 (추가 1순위) · ⚠ 47종판 시절 문구 — 계면 축은 08-19 에 90종에 붙였다"},
                 {"paper": "xiao2019_cathode_coating_screening", "year": "2019", "who": "Xiao",
                  "what": "104,082 → 3종 HT 코팅 깔때기 (F1 gap → F2 hull → F3 ESW → F4 반응성 → F6 NEB)",
                  "ours": "게이트 **순서**를 물려받아 우리 G1–G4 를 배치. 풀 크기·발견 성격은 물려받지 않음"},
             ],
             "end": {"title": "우리 cascade v23 (G1–G5)",
-                    "what": "47종 큐레이션 로스터 · UMA 상대 Δe/탄성 + MP grand-potential ESW + BVSE proxy"},
+                    "what": "큐레이션 로스터 (계획 91종 · 옛 47종 = 06-29 O·F 판) · UMA 상대 Δe/탄성 + MP grand-potential ESW + BVSE proxy"},
         },
         {
             "id": "ml",
@@ -2537,11 +2537,11 @@ METHOD_LINEAGE = {
     ],
     "axes_missing": [
         {"axis": "양극 반응성 게이트 (ΔE_rxt)", "lit": "Richards 2016 · Xiao F4 (|ΔE_rxt| < 100 meV/atom)",
-         "status": "우리 interface_reactivity 는 vs LCO 만 — 47종 전수 없음. 추가 1순위."},
+         "status": "우리 interface_reactivity 는 vs LCO 만 — 47종 전수 없음. 추가 1순위. ⚠ 47종판 시절 문구 — 계면 축은 08-19 에 90종에 붙였다."},
         {"axis": "전자 절연 게이트 (band gap)", "lit": "Xiao F1 (>0.5 eV) · Sendek (≥1 eV)",
          "status": "canonical gap 은 fixed-occ nscf 로 host/챔피언 소수만. 진단으로만 표기, 게이트 미채택."},
         {"axis": "대규모 발견 풀", "lit": "Xiao 104,082 · Sendek 12,831 · Kahle 15,855",
-         "status": "우리는 큐레이션 47종. 체급이 다른 물건이며 앞으로도 이 repo 범위 밖."},
+         "status": "우리는 큐레이션 계획 91종 (옛 47종 = 06-29 O·F 판). 체급이 다른 물건이며 앞으로도 이 repo 범위 밖."},
     ],
 }
 
@@ -5183,14 +5183,14 @@ def dashboard_highlights() -> list:
                     "상세: kb/projects/sei_products_2026_08_06.md"})
     # 파이프라인 체급 — 발표에서 제일 자주 받는 질문("문헌은 10만종인데 우리는 47종?")의 답.
     hi.append({"d": "2026-08-13", "t": "우리 체급 — **문헌의 10만 종은 계산이 아니라 조회다**",
-               "v": "비싼 계산이 돈 대상: Xiao **6/104,082** · 우리 **47/47**",
+               "v": "비싼 계산이 돈 대상: Xiao **6/104,082** · 우리 **47/47** (옛 06-29 판 · 지금 풀 91)",
                "n": "Sendek(12,831→317→21)도 Xiao(104,082→…→66→3)도 출발 풀의 물성은 "
                     "**MP·ICSD 에서 소환**한 값이라 한 종을 더 보는 한계비용이 ≈0 이다. "
                     "깔때기는 비용 피라미드라 비싼 계산(CI-NEB)은 맨 끝 소수에만 돌았다 — "
                     "Xiao 6종, Sendek 자체 DFT-MD 1종·자체 실험 0종. "
                     "우리는 조회할 DB 가 없어서(도핑 아지로다이트 x=0.05 의 E_hull·V_ox·탄성은 "
                     "어느 DB 에도 없다) **47종 × 3축을 전부 직접 쟀다** — 피라미드가 아니라 직사각형이다. "
-                    "★ 발표 문장: '그들의 **훈련셋 40종**과 우리 47종이 같은 체급' + "
+                    "★ 발표 문장 (⚠ 옛 06-29 판 문장 · 지금 풀 91): '그들의 **훈련셋 40종**과 우리 47종이 같은 체급' + "
                     "'Sendek 의 12,831 전수에 **argyrodite 가 하나도 없다**(2016 MP 스냅샷 밖) "
                     "— DB 스크리닝의 상한은 DB 커버리지다'. "
                     "상세: docs/cascade_pipeline_guide.md §3"})

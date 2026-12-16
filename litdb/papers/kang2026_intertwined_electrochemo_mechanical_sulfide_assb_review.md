@@ -193,7 +193,7 @@ Li metal(3860 mAh/g, −3.04 V vs SHE)은 에너지밀도 최강이나 황화물
 > 🔑🔑 **이 §5.1(a)(b)(c)가 우리 그룹 DFT 작업의 정확한 표적이다**:
 > - **(b) O²⁻ 옥시설파이드 (Li₆.₂₅PS₄.₂₅Cl₀.₇₅, 전자누출↓·ECW 확대·O–P>S–P)** = **우리 Nd2O3-doping/O-doping cascade의 리뷰 내 정당화**. 우리 sei_products.json이 정확히 이걸 정량화: O-derived Li₃PO₄(gap 5.73 eV)·Li₂O(5.24)·NdPO₄(5.55)가 conductive Li₃P(0.70)를 대체해 e⁻ leak 차단. 리뷰의 "reduced electron leakage + O–P 결합 강화"가 곧 우리 결론.
 > - **(c) Li₃PO₄ buffer (산소방출 억제·sulfate 방지)** = 우리 Nd cascade에서 Li₃PO₄가 bulk-GB·cathode passivation으로 persist(0.69–3.06 V)하는 것과 동일 역할.
-> - **(a) BH₄ tri-layer SEI / (b) doping이 ECW 확대** = 우리 grand-potential ESW·constrained ESW·doping cascade(47 dopant 스크리닝)의 직접 동기.
+> - **(a) BH₄ tri-layer SEI / (b) doping이 ECW 확대** = 우리 grand-potential ESW·constrained ESW·doping cascade(47 dopant (옛 06-29 판 · 지금 풀 91) 스크리닝)의 직접 동기.
 
 ### 7.2 ② 양극 CAM 표면 코팅 (§5.2, Fig 14)
 - Ni-rich 산화물 표면 코팅 = 산화 분해 억제 + diffusion-유발 응력 완화의 **가장 직접적·효과적** 전략.
@@ -349,7 +349,7 @@ Li metal(3860 mAh/g, −3.04 V vs SHE)은 에너지밀도 최강이나 황화물
 | **SEI 산물 band gap** (`db/properties/sei_products.json`: LiCl 6.65, Li₃PO₄ 5.73, Li₂O 5.24, NdPO₄ 5.55 vs Li₃P 0.70, Li₂S 3.90) | §2.2.1 Fig 5c Type 분류 + §5.1(b) O-doping "reduced electron leakage" + §5.3 인공SEI(Li₃N/LiF) | **✓ 정량판**. 리뷰의 "전자절연 interphase가 passivation 관건"을 우리가 gap 수치로 분류(insulator≥4/conductor<2) |
 | **Nd2O3 / O-doping 옥시설파이드** (`db/properties/sei_products.json`, oxidation_stability.json nd_doped, eos modelc_nd_doped B0=18.9) | **§5.1(b) Fig 13c,d** (Li₆.₂₅PS₄.₂₅Cl₀.₇₅ 옥시설파이드, 전자누출↓·ECW 확대·O–P>S–P) + **§5.1(c)** Li₃PO₄ buffer | **✓✓ 직접 표적**. 우리 Nd cascade = 리뷰가 추천한 O-doping 전략의 atomistic 구현. O-derived Li₃PO₄/Li₂O/NdPO₄가 conductive Li₃P 대체 = 리뷰 "reduced electron leakage" |
 | **XPS SEI reference** (`db/properties/xps_reference_sei.csv`) | §2.1 Fig 2a + §2.2.1 Fig 5a,b (S 2p/P 2p XPS 분해산물) | **✓ 검증축**. 리뷰가 인용한 XPS 분해종(PS₄ 161.6 / Li₂S 160.2 / Li₃PO₄ 133.3 / LiCl 198.6)의 BE 기준 — 우리 ORCA dSCF 검증 앵커 |
-| **doping cascade v23** (`cascade_v23_*.csv`, 47 dopant 기계+안정성 스크리닝) | §5.1 (SE 도핑이 ECW·기계·SEI 동시 튜닝) + §6 트렌드3("한 변수 바꾸면 다른 변수 바뀜") | **✓✓ 방법 일치**. 우리 cascade의 "stability↔Li-mobility blocking trade-off"가 곧 리뷰의 "modifying one parameter alters others" |
+| **doping cascade v23** (`cascade_v23_*.csv`, 47 dopant (옛 06-29 판 · 지금 풀 91) 기계+안정성 스크리닝) | §5.1 (SE 도핑이 ECW·기계·SEI 동시 튜닝) + §6 트렌드3("한 변수 바꾸면 다른 변수 바뀜") | **✓✓ 방법 일치**. 우리 cascade의 "stability↔Li-mobility blocking trade-off"가 곧 리뷰의 "modifying one parameter alters others" |
 | **elastic / EOS** (`elastic.json` E_VRH·B/G·vacancy paradox, `eos.json` B0 comp1 26.2/modelc 21.7) | §3.1.1 (sulfide E 20–30 GPa, 연성으로 소성변형 수용) + §3.1.3 (SE가 CAM 응력 수용) | **✓ landscape 정렬**. 우리 E_VRH·B/G = 리뷰의 "soft, plastically deformable SE" 줄. 단 절대값 functional/정의 의존 |
 
 ### 13.2 우리 DFT가 리뷰 내러티브에 **더하는 것 (our contribution beyond the review)**

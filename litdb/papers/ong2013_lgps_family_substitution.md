@@ -15,7 +15,7 @@
 ## 0. 이 digest를 읽는 법 (우리 캠페인에서의 위치) ★
 **조성족(組成族) 치환 스크리닝의 원형 — 우리 47-도펀트 cascade의 2013년 조상이다.** Kamaya 2011이 LGPS(Li₁₀GeP₂S₁₂, σ=12 mS/cm)를 보고한 지 1년 만에, Ceder 그룹+Samsung이 **같은 구조 골격에서 양이온 M(Ge→Si/Sn/Al/P)×음이온 X(S→O/Se)를 계산으로 전수 교환**해 "무엇을 바꾸면 무엇이 변하나"를 상안정·전기화학안정·σ 3축으로 처음 표준화했다. 유명한 결론 두 줄 — **"σ는 골격 양이온에 둔감하고(스크리닝), 음이온에 민감하다(채널 기하)"**, **"S²⁻ 크기가 이 골격에서 근최적"** — 이 여기서 나왔고, Zeo++ 채널크기·격자 스케일링 스캔은 우리 BVSE 채널%·migration_volume 논리의 직계 조상이다.
 
-**Ceder 열역학 4부작의 제1편**: 이 논문(2013, *조성족 스캔* — 2-포인트 grand potential) → **[Zhu15]**(2015, *창 정량* — μ_Li(φ) 전 구간 스캔; UMD Mo가 이 논문 공저자) → **[Rich16]**(2016, *전극 계면* pseudo-binary; Richards도 이 논문 공저자) → **[Xiao19]**(2019, *HT 코팅 깔때기*) → **우리 cascade**(2026, host-도펀트 47종 가중 score). 즉 우리 파이프라인의 세 축(상안정 hull / grand-potential ESW / 수송 프록시→MD 검증) 전부가 이 논문의 3축 구성(E_decomp / band gap+grand potential 2-point / AIMD)을 현대화한 것이다.
+**Ceder 열역학 4부작의 제1편**: 이 논문(2013, *조성족 스캔* — 2-포인트 grand potential) → **[Zhu15]**(2015, *창 정량* — μ_Li(φ) 전 구간 스캔; UMD Mo가 이 논문 공저자) → **[Rich16]**(2016, *전극 계면* pseudo-binary; Richards도 이 논문 공저자) → **[Xiao19]**(2019, *HT 코팅 깔때기*) → **우리 cascade**(2026, host-도펀트 47종 (옛 06-29 판 · 지금 풀 91) 가중 score). 즉 우리 파이프라인의 세 축(상안정 hull / grand-potential ESW / 수송 프록시→MD 검증) 전부가 이 논문의 3축 구성(E_decomp / band gap+grand potential 2-point / AIMD)을 현대화한 것이다.
 
 ## 1. 한 줄 요약
 LGPS 골격에서 M=Ge/Si/Sn(+aliovalent Al/P)×X=O/S/Se를 DFT(상안정·HSE DOS·Li grand potential 2-포인트)+AIMD로 전수 평가 — **등가 양이온 치환은 상안정·전기화학·σ 모두 거의 못 바꾸고(Li₁₀SiP₂S₁₂ 23·Li₁₀SnP₂S₁₂ 6 vs LGPS 13 mS/cm, 오차 내 동일), 음이온 치환이 지배 변수**(O: E_decomp>90 meV/atom 불안정+σ 0.03 mS/cm 3자릿수↓ / Se: σ 소폭↑·안정성↓)이며, 격자 스케일링 스캔(−4~+4%)의 **비대칭 반응**(수축 −1%에 σ 1/10, 팽창 +4%에 6×뿐)으로 **"S²⁻가 이 골격의 근최적 크기, 임계 채널크기 존재"**를 결론 — Ge의 비용 문제는 Si/Sn으로 풀리지만 황화물의 공기민감성은 산화물 치환으로 못 푼다.

@@ -117,7 +117,7 @@ host 와 비교된다. **종 수준 효과 귀속**이 안 닫힌 것이다.
 
 - **최종 생존자 WO₃** 는 pool ox_V 가 **plain 챔피언 값(2.140)** 이다 — 오염 아님.
 - Y₂O₃ 는 두 족의 onset 이 **같아서**(2.282) 라벨이 아무 혼동을 만들지 않는다 (`degenerate`).
-- 47종 pool 중 오염은 **B₂O₃ 단 1건** (`ox_family_confounded=1`). 43 plain · 3 degenerate.
+- 47종 (옛 06-29 판 · 지금 풀 91) pool 중 오염은 **B₂O₃ 단 1건** (`ox_family_confounded=1`). 43 plain · 3 degenerate.
 - 깔때기 기계적 count 는 그대로다 (`47 → 47 → 43 → 25 → 11 → 1`) — 바뀐 건 **해석**이다.
 - **G3 phase-set 비교 270/270 은 유효하다.** 이번 정정은 그 위층(효과 귀속)에 대한 것이지
   `phase_set_id` 폐쇄를 되돌리지 않는다.

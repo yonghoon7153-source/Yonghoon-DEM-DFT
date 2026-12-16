@@ -123,7 +123,7 @@ SECTIONS: list[dict] = [
         {"url": "/sdcp/self-doping", "label": "자가도핑 해설", "icon": "📖", "nsub": True,
          "sub": "배경지식 0 독자용 SDCP 해설", "kw": "self-doping 자가도핑 해설"},
         {"url": "/cascade", "label": "Cascade (Screening·ML)", "icon": "🤖", "active": "cascade",
-         "sub": "47종 도핑 스크리닝 감사 — 승인 랭킹 0종",
+         "sub": "도핑 스크리닝 감사 (계획 91종) — 승인 랭킹 0종",
          "camp": "cascade", "kw": "cascade screening ml 도핑 스크리닝"},
         {"url": "/cascade/rebuild", "label": "Cascade 재건 일지", "icon": "🧭", "active": "cascade",
          "sub": "보고량 카드 v4 · 리뷰 BN→BO→BP · 정적대조 완료 · 파일럿 실행 전",

@@ -1,23 +1,24 @@
 # kb 카탈로그 (생성물 — 손으로 고치지 말 것)
 
-> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 819
+> `python3 tools/kb_wiki.py index` 가 만든다 · 2026-12-16 · managed-files: 820
 
 규칙: kb/SCHEMA.md · 코드 체계: kb/CODES.md · 열린 질문: kb/questions/ · 논지 카드: kb/syntheses/ · 원장: kb/open_items.md · 문헌: litdb/INDEX.md
 
 값 = `db/properties/canonical_registry.json` · 금지 = `db/properties/citation_hazards.json` · 판정 = `db/governance/decisions.json` · 리뷰 = `kb/reviews/INDEX.md`
 
-## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 610건)
+## 최근 갱신 상위 20 (frontmatter `updated` 기준 · 전체 611건)
 - 2026-12-16 · `kb/concepts/htcs.md` — HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대조 · 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 …
 - 2026-12-16 · `kb/reviews/INDEX.md` — 리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성) · 자동생성
 - 2026-12-16 · `kb/reviews/agy_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 회신 (agy · ⚑보조) — DEM 요청문 03 묶음 (4a037a534) — A13 ①②③ 조건부 GO · B6 도달 불가 (읽기 전용) · C6 조건부 GO · P0 0 · P1 6 · P2 10 · P3 9 · 수령 2026-12-16 — 조건부 GO (P1 6 건 고친 뒤) ·…
 - 2026-12-16 · `kb/reviews/claude_GL_reconcile_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 처분표 — DEM 요청문 03 묶음 (4a037a534) · Codex · agy (⚑보조) 두 회신 항목별 대조 — 일치 · 엇갈림 · 우리 재현 · 처분 · 대조 끝 (2026-12-16) — 둘 다 '고치기 전 사용 금지' …
 - 2026-12-16 · `kb/reviews/codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` — GL 프롬프트 — DEM 요청문 03 묶음 반박: (A) 2 단계 010 잇기 고침 (구 러너 부모 증명 · 가린 회수 증명 · PP 출처 검사) + 110 · 010r1 제출 · 회수 v2 블록 (B) θ UMA 결박 가중치 증명 (보조 파일 · (a) 겉포장 · (b) Jd · OmegaConf 펴기 · dict 겉포장 개정 1) (C) θ V1 kgy 단독 블록 — 반박 두 곳 (Codex · agy 같은 글) · 발송됨 2026-12-16 (사용자 · Codex 반박창 · agy …
 - 2026-12-16 · `kb/reviews/codex_GL_reply_dem03_gb_rerun_theta_kgy_2026_12_16.md` — Codex GL 회신 — DEM 요청문 03 묶음 (4a037a534 · 하네스 403cc8838) — A13 ① 010r1 입력 조건부 GO · ② 가린 회수 증명 자동 판독 NO-GO · ③ 110 · 010r1 제출 조건부 GO / 회수 v2 NO-GO · B6 도달 불가 · C6 V1 검사 · 실행 조건부 GO / 자동 회수 → 판정 NO-GO · 수령 2026-12-16 (P0 1 · P1 3 · P2 7 · P3…
+- 2026-12-16 · `kb/projects/cascade_pool_47_marker_2026_12_16.md` — cascade 풀 '47 종' 표시 — 지금 풀은 계획 91 종 (2026-12-16) · 확정 — 표시 끝 (12-16) · 봉인 기록은 그대로
 - 2026-12-16 · `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — DEM 03 θ 카드 V1 단독 — kgy 블록 (제출 · 감시 · 회수) 과 클라우드 판정 · 2026-12-16 · 리뷰 전 — θ 개정 4 '리뷰' 대로 결박 고침 (relax_uma…
 - 2026-12-16 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md` — Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민) · 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 …
 - 2026-12-16 · `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` — Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 → S0-2 QE scf 11 · watch · 회수) · 블록 준비 · ▶ S0-1 12-16 시작 (U 19:11) · 사용…
 - 2026-12-16 · `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` — Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙여넣기 블록 (gabia A · kgy B · 여기 L1 · L2) · B (kgy) 끝 12-16 (92b440808) · A (gabia…
-- 2026-12-16 · `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` — S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HTCS 하위 가지) · 블록 준비 · 가짜 홈 시험 끝 · 사용자 실행 대기 · 판독은 결정…
+- 2026-12-16 · `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` — S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HTCS 하위 가지) · gabia 받기 끝 (12-16 · 016c90db5) · 판독은 결…
 - 2026-12-16 · `kb/projects/space_battery_track_2026_11_29.md` — 우주배터리 트랙 허브 — LEO 우주 데이터센터 · 극한 열환경 황화물 전고체전지 (1저자 = 사용자) · 개설 · R1 R2 R3 끝 · 사이트 첫 판 · R3b 대기 · H…
 - 2026-12-15 · `kb/reviews/claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` — GI 처분표 — DEM 요청문 03 2단계 Σ1 이완 GG 11차 재확인 (Codex GI · 105308532 / 8eefa098d) — ✅ 전 경로 최종 GO 마감 · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
 - 2026-12-15 · `kb/reviews/claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` — GJ 처분표 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (Codex GJ · 105308532 / 8eefa098d) — V1 단독 NO-GO (relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · agy 정리 2026-12-15 (⚑ Claude 본 브랜치 반입 시…
@@ -26,7 +27,6 @@
 - 2026-12-15 · `kb/reviews/codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` — Codex GJ 회신 — DEM 요청문 03 θ V1 단독 GH 11차 재확인 (105308532 · 8eefa098d) — V1 단독 NO-GO (기존 209건 오봉인 0건 · Q2 통과 · relax_uma_d3 _extra_state P0-1 1묶음 + 비차단 P2 2건) · 수령 2026-12-15 (V1 단독 NO-GO · 기존 209건 오…
 - 2026-12-15 · `kb/reviews/codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` — GK 프롬프트 — DEM 요청문 03 θ V1 단독 (ibb GPU 1장 · Codex GJ 수정 v12) 최종 좁은 재확인 — relax_uma_d3.py 1파일 _extra_state P0-1(유일 차단) + P2 2건 해소 V1 단독 GO 여부 · 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔…
 - 2026-12-15 · `kb/reviews/codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` — Codex GK 회신 — DEM 요청문 03 θ V1 단독 GJ 12차 재확인 (a01e4a64d · a199865ad) — ✅ V1 단독 최종 GO (잔여 P0–P3 0건 · 추가 재승인 불필요) · 수령 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P…
-- 2026-12-15 · `kb/projects/dem_req03_gb_relax_legacy_redaction_fix_2026_12_15.md` — DEM 03 2 단계 이완 판독 고침 — 구 러너 부모 (402147) 증명 · 가린 회수 증명 · PP 출처 검사 · 2026-12-15 · 고침 · 시험 끝 · 커밋 전 (메인 세션 검토) · 반박 두 곳 요…
 
 ⚠ frontmatter 없는 레거시 문서는 이 목록에 안 뜬다 (날짜를 기계로 읽을 수 없다 — SCHEMA 상 소급하지 않는다).
 
@@ -665,7 +665,7 @@
 - `kb/reports/weekly_2026_11_08.md` — 주간 정리 2026-11-02 ~ 11-08 (주간보고 초안)  (2026-11-09 · 초안 (2026-11-09 · 도는 계산은 마지막 실측 기준 — kg…)
 - `kb/reports/weekly_2026_11_22.md` — 주간 정리 2026-11-16 ~ 11-22 (주간보고 초안)  (2026-11-23 · 초안 (2026-11-23 · 도는 계산은 마지막 보고 기준 — ga…)
 
-## projects/ (100)
+## projects/ (101)
 - `kb/projects/HANDOFF_2026_08_31_session.md` — 인수인계 — 2026-08-31 세션 (외주 C-12 AR→AV · 폴라론 S0 · nscf 사고)  (2026-09-03 · 활성)
 - `kb/projects/MULTI_CATEGORY_BATCH_PLAN_v22.md` — Multi-Category Multi-Compound Batch Plan — Paper #2 (v4.5.18)
 - `kb/projects/MUST_READ_digital_twin_north_star.md` — 🚨🚨🚨 MUST READ — AI 계산 스크리닝 플랫폼 North Star (구: Digital Twin)
@@ -675,6 +675,7 @@
 - `kb/projects/b2o3_gabia_chain_relax2_es_2026_12_01.md` — b2o3 B·O 배치 — gabia 사슬 하나 (2 번 후보 이완 셋 → 12a/12b 셋) · 도구 · 붙여넣기 블록 (결과 전)  (2026-12-01 · 도구 · 블록 준비 (결과 전 · 2 번 후보 이완 · 12 단계 결…)
 - `kb/projects/cascade_bundle3c_axis7_blocks_2026_12_01.md` — cascade 묶음 3C 축 ⑦ — 결과 전 도구 · 봉인 1 단계 · 붙여넣기 블록 (gabia 구조 받기 → bvlain CPU)  (2026-12-01 · 기준 물질 단계 1 차 시도 G6 멈춤 (12-01 저녁 · 산물 0…)
 - `kb/projects/cascade_pipeline_fixes_2026_08_19.md` — cascade 파이프라인 수정 목록 — codex 교차리뷰용 (2026-08-19 전수 정독 산물)  (2026-08-19 · 진행 — 진단 확정, 수정 미착수 (내일 codex 교차리뷰 예정))
+- `kb/projects/cascade_pool_47_marker_2026_12_16.md` — cascade 풀 '47 종' 표시 — 지금 풀은 계획 91 종 (2026-12-16)  (2026-12-16 · 확정 — 표시 끝 (12-16) · 봉인 기록은 그대로)
 - `kb/projects/cascade_rebuild_log_2026_09.md` — cascade 재건 일지 — 2026-09 (누적)  (2026-10-04 · open)
 - `kb/projects/cascade_v23_review_2026_07_11.md` — Cascade v23 전체 리뷰 — 의도 지도 · 빠진 것 점검 · 후보군 구축 (2026-07-11)
 - `kb/projects/cei_explainer_prompt_2026_09_30.md` — CEI 설명·인계 AI 프롬프트 — 처음 보는 대학원생 눈높이 우선 (2026-09-30)  (2026-09-30 · 발송 대기 — 인계 묶음(zip)에 들어간다)
@@ -746,7 +747,7 @@
 - `kb/projects/nd_q2_message_send_2026_10_26.md` — nd_q2_message_send_2026_10_26
 - `kb/projects/nd_site_q1_message_send_2026_10_23.md` — nd_site_q1_message_send_2026_10_23
 - `kb/projects/restart_runbook_2026_09_07.md` — 재기동 절차서 — 2026-09-07 재부팅 (gabia · desktop)  (2026-09-07 · 진행)
-- `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` — S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HTCS 하위 가지)  (2026-12-16 · 블록 준비 · 가짜 홈 시험 끝 · 사용자 실행 대기 · 판독은 결정…)
+- `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md` — S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HTCS 하위 가지)  (2026-12-16 · gabia 받기 끝 (12-16 · 016c90db5) · 판독은 결…)
 - `kb/projects/screening_roadmap_2026_07.md` — AI 계산 스크리닝 로드맵 — 문헌 7편(2013–2020) 대비 우리 좌표와 실행 항목  (2026-07-28 · roadmap)
 - `kb/projects/sdcp_linio2_binding.md` — SDCP–LiNiO₂ Binding Anchoring Scan
 - `kb/projects/sdcp_master_v2_2026_07_11.md` — Self-Doped Conducting Polymer 전도성 바인더 — 물질·계면화학·매뉴스크립트·모델·로드맵 단일 레퍼런스 **v2**
@@ -882,4 +883,4 @@
 ## elements/ — 118개 (생성물/템플릿, 목록 생략)
 ## templates/ — 3개 (생성물/템플릿, 목록 생략)
 
-## litdb/ — digest 799개 (정본 목록: litdb/INDEX.md)
+## litdb/ — digest 800개 (정본 목록: litdb/INDEX.md)

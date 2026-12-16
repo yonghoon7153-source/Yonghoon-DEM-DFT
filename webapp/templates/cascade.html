@@ -418,7 +418,7 @@
       <tr><td><b>우리 Li₃PS₄ 힘 벤치</b></td>
           <td>MAE 30.0 meV/Å <span class="muted">(전용 모델보다 좋다)</span></td>
           <td><b style="color:#be123c">최악 0.477 eV/Å = 평균의 16배</b></td></tr>
-      <tr><td><b>우리 47종 챔피언 점수</b></td>
+      <tr><td><b>우리 47종 챔피언 점수</b> <span class="muted">(옛 06-29 판)</span></td>
           <td>—</td>
           <td><b style="color:#be123c">후보 수 ↔ 챔피언 점수 r = +0.321</b> = best-of-N 인공물</td></tr>
     </tbody></table></div>
@@ -1493,12 +1493,12 @@
     </tbody></table></div>
 
     {% if VM.funnel_v2 %}{% set F2 = VM.funnel_v2 %}
-    <h4 style="margin:16px 0 6px">깔때기 — 90종 vs 정본 47종</h4>
+    <h4 style="margin:16px 0 6px">깔때기 — 90종 vs 옛 정본 47종 (06-29 판)</h4>
     <div class="tbl-scroll"><table class="data-table"><thead><tr>
       <th>풀</th><th>pool</th><th>G1 구조</th><th>G2 창</th><th>G3 산화</th>
       <th>G4 Li경로</th><th>G5 역학*</th></tr></thead><tbody>
       <tr><td><b>90종 회수분</b></td>{% for n in F2.waterfall %}<td class="mono"><b>{{ n }}</b></td>{% endfor %}</tr>
-      <tr class="muted"><td>정본 47종</td>{% for n in F2.canonical %}<td class="mono">{{ n }}</td>{% endfor %}</tr>
+      <tr class="muted"><td>옛 47종판</td>{% for n in F2.canonical %}<td class="mono">{{ n }}</td>{% endfor %}</tr>
     </tbody></table></div>
     <div class="muted" style="font-size:.78rem;margin-top:6px">
       * G5 는 roster 상대 순위라 물리 탈락 게이트가 아니다 — 최종 1종을 결론으로 인용하지 말 것.
@@ -1508,7 +1508,7 @@
     {# ⛔ 2026-08-14 (Codex 재감사) — 승인 랭킹이 0종인데 후보 **이름**을 기본 화면에
        늘어놓으면 그게 곧 shortlist 로 읽힌다. 수는 보이되 명단은 opt-in 으로 연다. #}
     <h4 style="margin:16px 0 6px">G4 endpoint — {{ F2.endpoint_n }}종
-      <span class="muted" style="font-weight:400;font-size:.8rem">(정본 47종판은 11종)</span></h4>
+      <span class="muted" style="font-weight:400;font-size:.8rem">(옛 정본 47종판은 11종)</span></h4>
     <div class="callout cal-danger" style="margin:0 0 8px;font-size:.82rem">
       <b>이 {{ F2.endpoint_n }}종은 shortlist 가 아니다.</b> G4 는 blocking 이 BVS 를 덮어쓰는
       순환 합성값이고, min–max 정규화라 풀이 바뀌면 통과선이 같이 움직인다

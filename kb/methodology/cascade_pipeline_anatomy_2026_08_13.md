@@ -15,6 +15,8 @@ claimType: empirical
 evidenceScope: multi-source-primary
 ---
 
+> ⚠ **12-16 표시** — 지금 cascade 큐레이션은 **계획 91 종** (O 37 · Cl 19 · S 11 · F 10 · Br 5 · N 5 · I 4 · `db/properties/cascade_pool_accounting.csv` · 08-25 에 91 종 다 이완 · 게이트 평가 89) 이에요. 이 문서는 47 이 왜 생겼는지 (06-29 취합 경계) 를 해부한 기록이라 47 이 그대로 나와요 — 목록 `kb/projects/cascade_pool_47_marker_2026_12_16.md`.
+
 ## 요약
 
 풀이 47인 이유는 **물리 게이트가 아니라 repo 취합 단계 한 곳**이다.

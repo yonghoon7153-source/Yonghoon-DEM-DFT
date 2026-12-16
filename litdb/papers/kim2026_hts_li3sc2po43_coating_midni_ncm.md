@@ -130,7 +130,7 @@ for electrochemical and interfacial stability also possess desirable electronic 
 
 ---
 
-## 4. 최종 8종 (Table S2·S3) ★ 우리 47종과 대조 가능
+## 4. 최종 8종 (Table S2·S3) ★ 우리 47종 (옛 06-29 판 · 지금 풀 91)과 대조 가능
 
 | 조성 | mp-ID | [V_red, V_ox] | ECW (V) | ΔE_rxn **NCM523** | ΔE_rxn **LPSCl** | E_g (eV) | Li net |
 |---|---|---|---:|---:|---:|---:|---:|
@@ -260,7 +260,7 @@ structural distinctiveness of the experimentally synthesized phase."*
 | 계면 반응성 | ΔE_mix 닫힌계 pseudo-binary, **양극 AND SE 양쪽** | **양극만** (M6) | ⚠ **§9 — 우리 축이 절반이었다** |
 | 계면 컷 | −100 meV(1차) → −50 meV(엄격) | −100 meV | ✓ 동일 문턱 |
 | 수송 대리지표 | **Li–Li 네트워크 ≤ 3.5 Å** (구조 기반) | **BVSE Li proxy** (전위장 기반) | 같은 목적·다른 물리. 둘 다 AIMD 회피용 |
-| 전자절연 | band gap ≥ 2 eV (MP 값) | 우리 47종 전수 gap 부재 → 진단만 | 그들도 **2.6%만 제거 = 사실상 vacuous** — 우리 판정과 일치 |
+| 전자절연 | band gap ≥ 2 eV (MP 값) | 우리 47종 (옛 06-29 판 · 지금 풀 91) 전수 gap 부재 → 진단만 | 그들도 **2.6%만 제거 = 사실상 vacuous** — 우리 판정과 일치 |
 | 기계 물성 | **없음** | E, G/B, 전 C_ij | **우리 우위** (그들 깔때기에 역학 축 자체가 없다) |
 | 무질서 처리 | 없음(결정 구조 그대로) | disorder ensemble | 문제설정 다름 |
 | MLIP | SevenNet 7net-0 **사전학습 그대로** | UMA **사전학습 그대로** | ✓ 같은 전략 — **"자체학습만 한다"는 인상은 틀렸다** |
@@ -270,7 +270,7 @@ structural distinctiveness of the experimentally synthesized phase."*
 
 ## 9. ⚠ 이 논문이 우리 M6를 뒤집는다 ★★★
 
-오늘(2026-07-28) 우리는 M6에서 **코팅 47종 × 양극(LiCoO₂/Li₀.₅CoO₂)** 만 계산하고
+오늘(2026-07-28) 우리는 M6에서 **코팅 47종 (옛 06-29 판 · 지금 풀 91) × 양극(LiCoO₂/Li₀.₅CoO₂)** 만 계산하고
 "89/94 통과, unique_kill 0 → **vacuous 게이트**"라고 판정했다.
 
 **Table S1이 그 판정을 무효화한다.** 88종의 두 ΔE_rxn 열을 보면:

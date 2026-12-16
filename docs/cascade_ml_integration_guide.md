@@ -419,7 +419,7 @@ H2 → H3 승격 조건:
 아래 문구는 promotion contract를 통과하기 전에는 쓰지 않아.
 
 1. **“ML이 최적 도펀트/공동치환을 발견했어.”**
-   - 현재는 큐레이션된 47종 안의 hypothesis ranking이야.
+   - 현재는 큐레이션된 47종 (옛 06-29 판 · 지금 풀 91) 안의 hypothesis ranking이야.
 2. **“1,081개 공동치환을 계산·검증했어.”**
    - 열거와 점수화만 했고 실제 공동치환 label은 없어.
 3. **“LOOCV R² = 0.9998이므로 물성 예측력이 높아.”**
@@ -613,7 +613,7 @@ surrogate/active learner야. 입력·target·검증 계약이 달라서 둘을 �
 **A.** 같은 host 안에서 단순 모델로 후보 순서를 보조하는 건 가능해. 하지만 범용
 discovery model이나 새 화학족 일반화를 주장하기엔 작아. 그래서 복잡한 모델보다
 group-CV, random/X-randomization baseline, uncertainty calibration, prospective round가
-더 중요해. 현재 47종은 대규모 발견 풀이 아니라 사람이 고른 조성족이야.
+더 중요해. 현재 47종 (옛 06-29 판 · 지금 풀 91)은 대규모 발견 풀이 아니라 사람이 고른 조성족이야.
 
 근거: `docs/cascade_pipeline_guide.md:91-129`,
 `db/properties/codoping_ml_v2_meta.json:268-286`.

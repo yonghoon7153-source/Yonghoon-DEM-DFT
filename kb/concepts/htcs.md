@@ -56,7 +56,7 @@ HTCS (high-throughput computational screening) = 후보를 **규칙으로 많이
 | Sendek et al., *Energy Environ. Sci.*, 10, 306 (2017) | 12,831 → 317 → 21 (AIMD 1 종) | 7 월 로드맵 §2b · litdb |
 | Xiao et al., *Joule*, 3, 1252 (2019) | 104,082 → … → 184 → 3 (NEB 6 종) | litdb `xiao2019_cathode_coating_screening` · 로드맵 |
 | Kahle et al., *Energy Environ. Sci.*, 13, 928 (2020) | 15,855 → 4,963 (중복 제거) → … → FPMD 132 → 이온전도체 45 | litdb `kahle2020_ht_aimd_screening` |
-| Thakur et al., *Energy Environ. Sci.*, 19, 3214 (2026) · doi 10.1039/D5EE07336G | 3 만 구조 이상 (검색 발췌) | ⏭ litdb digest 작성 중 (원문 arXiv 2601.03151v1) — 들어오면 이 줄을 원문 값으로 바꾼다 |
+| Thakur et al., *Energy Environ. Sci.*, 19, 3214 (2026) · doi 10.1039/D5EE07336G | 30,229 (COD 8,007 + ICSD 8,917 + MPDS 13,305) → 정수 점유 12,198 → 중복 제거 5,239 → 1,499 → 띠틈 > 1 eV 982 → pinball MD 851 → σ(1000 K) 문턱 132 → 문헌 기지 77 빼고 FPMD 55 → 저온까지 확산 9 | litdb `thakur2026_ht_fast_li_conductors_first_principles` (원문 arXiv v1 · 출판본과 다를 수 있음 · 그림 3 · 본문과 대조 12-16) |
 | Jain et al., *Mater. Horiz.*, 13, 15 (2026) · doi 10.1039/D5MH01525A | DFT 만으로 하는 스크리닝은 보통 수백 후보에서 막혀 MLIP 가 들어왔다 | 검색 요약 |
 
 ## 4. 헷갈리는 말
@@ -78,9 +78,9 @@ HTCS (high-throughput computational screening) = 후보를 **규칙으로 많이
 ## 6. 우리 cascade 를 이 정의에 대 보면
 
 - 요소 2–5 는 갖췄다 — 같은 규약의 UMA · DFT 자동 계산 · 축마다 지표 · 싼 축 먼저 · 데이터는 `db/properties/`.
-- **요소 1 이 약하다** — 47 도펀트는 규칙으로 나열한 게 아니라 골라 둔 목록이다. 7 월 로드맵 (`kb/projects/screening_roadmap_2026_07.md` §2b) 이
+- **요소 1 이 약하다** — 큐레이션 (계획 91 종 · 옛 47 = 06-29 O·F 판) 은 규칙으로 나열한 게 아니라 골라 둔 목록이다. 7 월 로드맵 (`kb/projects/screening_roadmap_2026_07.md` §2b) 이
   cascade 를 '같은 계열 안에서 조성을 훑는 스캔' (host 고정 격자 개질) 으로 부른 것이 정의로 봐도 맞다.
-  로드맵은 10⁴ 풀을 '안 한 게 아니라 없다' 고 판정했고, 그 근거를 S6 감사로 남겨 두었다.
+  로드맵은 10⁴ 풀을 '안 한 게 아니라 없다' 고 판정했고, 그 근거를 S6 감사로 남겨 두었다 (12-16 MP 이원 화합물 받기 끝 · 판독은 카드 비준 뒤 · `kb/projects/s6_dopant_pool_audit_blocks_2026_12_16.md`).
 - **S6 감사** (MP 에서 규칙으로 도펀트 후보를 자동 나열 → 47 과 겹침 · 누락) 를 하면 요소 1 이 채워져 정의상 HTCS 가 된다.
   계산 없이 MP 쿼리 반나절이다 (산출물 `db/properties/dopant_pool_audit.json` 예정 · 12-16 현재 없음). <!-- lint-skip-path -->
   ⛔ 로드맵 S6 금지 그대로 — N_auto 를 '우리가 스크리닝한 후보 수' 로 쓰지 않는다 (감사 결과이지 실행 결과가 아니다).

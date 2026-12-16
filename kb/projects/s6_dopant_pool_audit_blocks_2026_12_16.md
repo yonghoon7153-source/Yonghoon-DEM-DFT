@@ -3,7 +3,7 @@ title: S6 도펀트 풀 감사 — gabia MP 받기 블록 (우주배터리 · HT
 date: 2026-12-16
 updated: 2026-12-16
 tags: [우주배터리, htcs, s6, dopant-pool, materials-project, gabia, block]
-status: 블록 준비 · 가짜 홈 시험 끝 · 사용자 실행 대기 · 판독은 결정 비준 뒤
+status: gabia 받기 끝 (12-16 · 016c90db5) · 판독은 결정 비준 뒤
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -83,3 +83,9 @@ B=claude/friendly-meitner-lldvar; MAIN=/data/work/repo; W=/data/work/wt_s6; PY=/
 - ⚠ **여기서 못 본 것** — 진짜 MP (계열마다 문서 수 · `num_elements` 인자 · Cloudflare 가 이 UA 를 받는지 · 걸리는 시간) 와 gabia uma env 의 `mp_api` 판.
   블록이 ③ 에서 판을 찍고 ④ 에서 인자 · UA 셈을 확인하니, 사용자가 돌린 화면으로 판정해요.
   ⚠ 첫 음성 묶음은 시험 함수가 키를 안 넘겨 셋이 ③ 에서 멈췄어요 (표적이 아닌 곳) — 키를 넘겨 다시 돌린 결과가 위 표예요.
+
+## 실행 기록 — gabia 12-16 (사용자 실행)
+
+- 런 폴더 `s6_mp_1216_201345` (gabia 시계) · 단계 ①–⑦ 다 통과 · 커밋 `016c90db5` (블록이 만든 커밋 · 꼬리말 있음).
+- **MP 2026.09.28** · 계열별 문서 O 2548 · F 546 · Cl 430 · Br 319 · I 456 · N 917 · S 1044 · 합 (id 중복 제거) **6110** · UA 고정 요청 13 건 · 필드 9 다 있음 · 값 없는 필드 없음.
+- 여기서 다시 봤어요 (12-16): `verify` 같은 수 · SHA256SUMS 맞음 · 경로 · 주소 꼴 0. 규칙을 거는 판독 (`audit`) 은 아직 안 돌렸어요 — 결정이 proposed 라 도구가 막아요.

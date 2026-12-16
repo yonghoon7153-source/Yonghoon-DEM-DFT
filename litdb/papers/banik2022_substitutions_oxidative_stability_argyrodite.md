@@ -98,7 +98,7 @@
 
 | 항목 | Banik (이 논문) | 우리 (comp1/modelc; cascade) | 일치/차이 + 이유 |
 |---|---|---|---|
-| **중심 결론(축 1)** | 치환(P→Si/Ge, Cl→I)으로 **산화 분해 안 바뀜** | comp1·modelc 산화 onset **동일 2.14 V**(LiS4 제외 2.256); cascade 47 dopant 대부분 ox=**2.14 V에 pin** | **✓✓✓ 정확 일치** — 우리 `axis_1_intrinsic_0pressure_window = DRAW`의 *외부·동방법 정답지*. 둘 다 "치환은 산화 onset을 안 옮긴다". |
+| **중심 결론(축 1)** | 치환(P→Si/Ge, Cl→I)으로 **산화 분해 안 바뀜** | comp1·modelc 산화 onset **동일 2.14 V**(LiS4 제외 2.256); cascade 47 dopant (옛 06-29 판 · 지금 풀 91) 대부분 ox=**2.14 V에 pin** | **✓✓✓ 정확 일치** — 우리 `axis_1_intrinsic_0pressure_window = DRAW`의 *외부·동방법 정답지*. 둘 다 "치환은 산화 onset을 안 옮긴다". |
 | **메커니즘(왜 안 변하나)** | **VBM = 자유 S²⁻ + PS₄³⁻ 비결합 S 3p**가 산화 onset을 pin (pDOS+COHP) | VBM = S 3p (comp1 ~96%, modelc ~97%); 산화 = **S²⁻→폴리설파이드 S²⁻-limited** | **✓✓✓ 동일 메커니즘** — "S가 VBM·산화 한계를 pin". 우리 ICOHP(P–S) −5.94/−6.0, ELF(P–S) 0.946/0.944 = Banik COHP "P–S 결합 상태 깊이, 비결합 S가 VBM" 정량판. |
 | **방법(계산)** | **grand-potential / phase-stability**(Li-evolution vs V, 분해산물 Table S2) | **grand-potential**(`get_element_profile`, Mo–Ong–Ceder 2012) | **✓✓ 동일 방법** — *게다가 Yifei Mo = 우리가 인용하는 Mo 2012의 저자*. 분야 표준을 본가가 같은 계에 적용. |
 | **밴드엣지 vs 분해창 구분** | band-edge(HAXPES)=*상한/주도원소*, phase-stability=*분해 전압*을 **명시 분리**(intro·Fig 1b) + 이론창<실험창 | 우리 report 핵심: **VBM(밴드엣지)=과대상한, grand-potential=실제 onset** (comp1/modelc VBM +0.32 eV 다른데 onset 동일) | **✓✓✓ 동일 프레임** — Banik이 *실험(HAXPES)+계산*으로 우리 `VBM_vs_grandpotential_report`를 그대로 구현. "VBM 안 변함(HAXPES) → onset 안 변함(CV)"이 우리 "VBM 달라도 onset 동일"의 상보 증거. |
