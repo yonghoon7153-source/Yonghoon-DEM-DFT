@@ -130,21 +130,36 @@ def _empty_snapshot() -> dict[str, Any]:
     }
 
 
+def _effective_latest_dir() -> Path:
+    """Resolve active latest dir cleanly even when tests monkeypatch DATA_DIR without overriding LATEST_DIR."""
+    try:
+        if LATEST_DIR.resolve().parent == DATA_DIR.resolve():
+            return LATEST_DIR
+    except Exception:
+        pass
+    return DATA_DIR / "latest"
+
+
 def has_release_artifacts() -> bool:
     """True when any release pointer/snapshot/manifest file exists on disk (as opposed to an uninitialized checkout)."""
+    eff_lat = _effective_latest_dir()
     return any(
         p.exists()
         for p in (
             DATA_DIR / "current_release.json",
-            LATEST_DIR / "snapshot.json",
-            LATEST_DIR / "release.json",
-            LATEST_DIR / "current.json",
+            eff_lat / "snapshot.json",
+            eff_lat / "release.json",
+            eff_lat / "current.json",
         )
     )
 
 
+_REQUIRED_CORE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
+
+
 def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tuple[bool, int | None, str]:
-    """Codex 6.3 R11 P0-1: Validate current.json, release.json, and (optionally) all 68 SHA-256 checksums."""
+    """Codex 6.3 R11/R12 P0-1 & P0-2: Validate current.json, release.json, mandatory checksum map completeness,
+    and (optionally) all 68 SHA-256 checksums."""
     cur_path = rel_dir / "current.json"
     rel_path = rel_dir / "release.json"
     cur_obj: dict[str, Any] | None = None
@@ -187,7 +202,19 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
         m_rd = _REL_DIR_RE.match(rel_dir_name)
         if m_rd and int(m_rd.group(1)) != rel_rid:
             return False, None, f"release.json run_id({rel_rid}) != release_dir({rel_dir_name})"
-    elif check_hashes:
+        # Codex 6.3 R12 P0-2: Whenever release.json exists, ALL 68 checksum entries MUST be present (removing an entry fails closed!)
+        checksums = rel_obj.get("checksums")
+        shard_checksums = rel_obj.get("shard_checksums")
+        if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
+            return False, None, "release.json checksums/shard_checksums 누락"
+        for fname in _REQUIRED_CORE_FILES:
+            if not re.match(r"^[0-9a-fA-F]{64}$", str(checksums.get(fname) or "").strip()):
+                return False, None, f"release.json 핵심 체크섬 누락/형식 오류: {fname}"
+        for b_idx in range(64):
+            bname = f"{b_idx:02d}.json"
+            if not re.match(r"^[0-9a-fA-F]{64}$", str(shard_checksums.get(bname) or "").strip()):
+                return False, None, f"release.json 샤드 체크섬 누락/형식 오류: details/{bname}"
+    elif check_hashes or cur_obj is not None:
         return False, None, "release.json 누락"
 
     if cur_obj is not None and rel_obj is not None:
@@ -199,32 +226,57 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
             return False, None, "current.json != release.json analyzed_count"
 
     if check_hashes and rel_obj is not None:
-        checksums = rel_obj.get("checksums")
-        shard_checksums = rel_obj.get("shard_checksums")
-        if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
-            return False, None, "release.json checksums/shard_checksums 누락"
-        required_core = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
-        for fname in required_core:
-            exp_sha = str(checksums.get(fname) or "").strip().lower()
+        checksums = rel_obj["checksums"]
+        shard_checksums = rel_obj["shard_checksums"]
+        for fname in _REQUIRED_CORE_FILES:
+            exp_sha = str(checksums[fname]).strip().lower()
             fpath = rel_dir / fname
-            if not exp_sha or not fpath.exists():
-                return False, None, f"핵심 파일/체크섬 누락: {fname}"
+            if not fpath.exists():
+                return False, None, f"핵심 파일 누락: {fname}"
             act_sha, _ = _file_hashes(fpath)
             if act_sha != exp_sha:
                 return False, None, f"SHA-256 불일치: {fname}"
         details_dir = rel_dir / "details"
         for b_idx in range(64):
             bname = f"{b_idx:02d}.json"
-            exp_sha = str(shard_checksums.get(bname) or "").strip().lower()
+            exp_sha = str(shard_checksums[bname]).strip().lower()
             fpath = details_dir / bname
-            if not exp_sha or not fpath.exists():
-                return False, None, f"샤드 파일/체크섬 누락: details/{bname}"
+            if not fpath.exists():
+                return False, None, f"샤드 파일 누락: details/{bname}"
             act_sha, _ = _file_hashes(fpath)
             if act_sha != exp_sha:
                 return False, None, f"SHA-256 불일치: details/{bname}"
 
     expected_rid = rel_rid if rel_rid is not None else cur_rid
     return True, expected_rid, "ok"
+
+
+def verify_release_file_hash(rel_dir: Path, rel_key: str, *, is_shard: bool = False) -> bool:
+    """Codex 6.3 R12 P0-2: Mandatory per-file SHA-256 check against release.json for ALL 68 artifacts (fail-closed on missing entry)."""
+    rel_json_path = rel_dir / "release.json"
+    if not rel_json_path.exists():
+        # Minimal unit-test fixture without release.json (unless current.json exists, which mandates release.json)
+        if (rel_dir / "current.json").exists():
+            return False
+        fpath = (rel_dir / "details" / rel_key) if is_shard else (rel_dir / rel_key)
+        return fpath.exists()
+    ok_man, _, _ = verify_release_manifest(rel_dir, check_hashes=False)
+    if not ok_man:
+        return False
+    rel_obj = _load_json(rel_json_path, None)
+    if not isinstance(rel_obj, dict):
+        return False
+    tbl = rel_obj.get("shard_checksums") if is_shard else rel_obj.get("checksums")
+    if not isinstance(tbl, dict):
+        return False
+    exp_sha = str(tbl.get(rel_key) or "").strip().lower()
+    if not re.match(r"^[0-9a-f]{64}$", exp_sha):
+        return False
+    fpath = (rel_dir / "details" / rel_key) if is_shard else (rel_dir / rel_key)
+    if not fpath.exists():
+        return False
+    act_sha, _ = _file_hashes(fpath)
+    return act_sha == exp_sha
 
 
 def load_snapshot_strict() -> dict[str, Any] | None:
@@ -258,7 +310,15 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         if rel_dir.parent != releases_root or not (rel_dir / "snapshot.json").exists():
             return None
     else:
+        # Codex 6.3 R12 P0-1: Without external pointer, verify latest dir's current.json & release.json FIRST
+        # before ever selecting an immutable release dir!
+        eff_lat = _effective_latest_dir()
+        ok_lat, lat_rid, _ = verify_release_manifest(eff_lat, check_hashes=False)
+        if not ok_lat:
+            return None
         rel_dir = active_release_dir()
+        if lat_rid is not None:
+            ptr_run_id = lat_rid
 
     ok_man, manifest_rid, _ = verify_release_manifest(rel_dir, check_hashes=False)
     if not ok_man:
@@ -281,6 +341,8 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     )
 
     snap_path = rel_dir / "snapshot.json"
+    if not verify_release_file_hash(rel_dir, "snapshot.json"):
+        return None
     raw = _load_json(snap_path, None)
     if not isinstance(raw, dict):
         return None
@@ -319,12 +381,6 @@ def load_snapshot_strict() -> dict[str, Any] | None:
             return None
         if str(rel_obj.get("as_of_date") or "").strip() != as_of:
             return None
-        checksums = rel_obj.get("checksums")
-        if isinstance(checksums, dict) and checksums.get("snapshot.json"):
-            exp_snap_sha = str(checksums["snapshot.json"]).strip().lower()
-            act_snap_sha, _ = _file_hashes(snap_path)
-            if act_snap_sha != exp_snap_sha:
-                return None
 
     return raw
 
@@ -363,12 +419,81 @@ def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
     return active_release_dir()
 
 
+def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
+    """Codex 6.3 R12 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying manifest & snapshot hash."""
+    tag = str(release_tag or "").strip()
+    if tag:
+        m = _REL_TAG_RE.match(tag)
+        if m:
+            rid = int(m.group(1))
+            releases_root = (DATA_DIR / "releases").resolve()
+            if releases_root.is_dir():
+                prefix = f"run_{rid}_"
+                exact = f"run_{rid}"
+                candidates = [
+                    p for p in sorted(releases_root.iterdir(), key=lambda x: x.name, reverse=True)
+                    if p.is_dir() and (p.name == exact or p.name.startswith(prefix))
+                ]
+                for cand_raw in candidates:
+                    cand = cand_raw.resolve()
+                    if cand.parent != releases_root or not (cand / "snapshot.json").exists():
+                        continue
+                    if not verify_release_file_hash(cand, "snapshot.json"):
+                        return None
+                    snap = _load_json(cand / "snapshot.json", None)
+                    meta = (snap or {}).get("meta") if isinstance(snap, dict) else None
+                    meta_tag = str((meta or {}).get("release_tag") or "").strip()
+                    if not meta_tag or meta_tag == tag or not m.group(2):
+                        return cand
+    if load_snapshot_strict() is None:
+        return None
+    return active_release_dir()
+
+
+def load_stocks_index_strict(release_tag: str | None = None) -> dict[str, Any] | None:
+    rel_dir = resolve_verified_release_dir(release_tag)
+    if rel_dir is None:
+        return None
+    if not verify_release_file_hash(rel_dir, "stocks_index.json"):
+        return None
+    raw = _load_json(rel_dir / "stocks_index.json", None)
+    return raw if isinstance(raw, dict) else None
+
+
+def load_featured_details_strict(release_tag: str | None = None) -> dict[str, Any] | None:
+    rel_dir = resolve_verified_release_dir(release_tag)
+    if rel_dir is None:
+        return None
+    if not verify_release_file_hash(rel_dir, "featured_details.json"):
+        return None
+    raw = _load_json(rel_dir / "featured_details.json", None)
+    return raw if isinstance(raw, dict) else None
+
+
+def load_detail_shard_strict(bucket: str, release_tag: str | None = None) -> dict[str, Any] | None:
+    if not bucket or len(bucket) != 2 or not bucket.isdigit():
+        return None
+    rel_dir = resolve_verified_release_dir(release_tag)
+    if rel_dir is None:
+        return None
+    if not verify_release_file_hash(rel_dir, f"{bucket}.json", is_shard=True):
+        return None
+    raw = _load_json(rel_dir / "details" / f"{bucket}.json", None)
+    return raw if isinstance(raw, dict) else None
+
+
 def load_stocks_index(release_tag: str | None = None) -> dict[str, Any]:
-    return _load_json(resolve_release_dir_for_tag(release_tag) / "stocks_index.json", {"as_of_date": "-", "count": 0, "items": []})
+    strict = load_stocks_index_strict(release_tag)
+    if strict is not None:
+        return strict
+    return {"as_of_date": "-", "count": 0, "items": []}
 
 
 def load_featured_details(release_tag: str | None = None) -> dict[str, Any]:
-    return _load_json(resolve_release_dir_for_tag(release_tag) / "featured_details.json", {})
+    strict = load_featured_details_strict(release_tag)
+    if strict is not None:
+        return strict
+    return {}
 
 
 def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
@@ -522,9 +647,10 @@ def load_briefing(target_date: str | None = None) -> dict[str, Any] | None:
 
 
 def load_detail_shard(bucket: str, release_tag: str | None = None) -> dict[str, Any]:
-    if not bucket or len(bucket) != 2 or not bucket.isdigit():
-        return {}
-    return _load_json(resolve_release_dir_for_tag(release_tag) / "details" / f"{bucket}.json", {})
+    strict = load_detail_shard_strict(bucket, release_tag)
+    if strict is not None:
+        return strict
+    return {}
 
 
 def sparkline_svg_points(values: list[float], width: int = 120, height: int = 34, pad: int = 3) -> str:

@@ -111,11 +111,20 @@ def _git_head_sha() -> str:
 def build_dist() -> Path:
     A.app.config["STATIC_FREEZE"] = True
     try:
-        # Codex 6.3 R11 P0-1: Verify active release manifest + ALL 68 SHA-256 hashes + strict generation match BEFORE freezing!
+        # Codex 6.3 R11/R12 P0-1: When external pointer is absent, validate LATEST_DIR manifest & hashes FIRST
+        # so an outdated latest/current.json can NEVER dereference an older immutable release dir!
+        if not (C.DATA_DIR / "current_release.json").exists():
+            ok_lat, lat_rid, lat_msg = C.verify_release_manifest(C.LATEST_DIR, check_hashes=True)
+            if not ok_lat:
+                raise SystemExit(f"정적 빌드 실패: latest 매니페스트/SHA-256 무결성 검증 실패 ({lat_msg})")
+        else:
+            lat_rid = None
         rel_dir = C.active_release_dir()
         ok_man, man_rid, man_msg = C.verify_release_manifest(rel_dir, check_hashes=True)
         if not ok_man:
             raise SystemExit(f"정적 빌드 실패: 릴리스 매니페스트/SHA-256 무결성 검증 실패 ({man_msg})")
+        if lat_rid is not None and man_rid is not None and lat_rid != man_rid:
+            raise SystemExit(f"정적 빌드 실패: latest 세대({lat_rid}) != 활성 릴리스 세대({man_rid})")
         snap_strict = C.load_snapshot_strict()
         if snap_strict is None:
             raise SystemExit("정적 빌드 실패: 활성 스냅샷 엄격 세대·메타 검증 실패")

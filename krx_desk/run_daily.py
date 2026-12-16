@@ -214,10 +214,12 @@ def _promote_release(
                     f"릴리스 검증 실패: featured_details({f_code}) 세대 태그 불일치/누락 (got={f_tag!r} expected={expected_rel_tag!r})"
                 )
 
-    # Verify ALL 64 deterministic detail shards (00..63), code-set equality, bucket placement, AND release_tag!
+    # Verify ALL 64 deterministic detail shards (00..63), code-set equality, bucket placement, release_tag,
+    # AND collect details_by_code for R12 P1-1 cross-artifact price/volume/score verification!
     stage_details = stage_dir / "details"
     shard_codes: set[str] = set()
     shard_checksums: dict[str, str] = {}
+    details_by_code: dict[str, dict[str, Any]] = {}
     for b_idx in range(64):
         bkey = f"{b_idx:02d}"
         bname = f"{bkey}.json"
@@ -245,6 +247,33 @@ def _promote_release(
                     raise RuntimeError(
                         f"릴리스 검증 실패: 상세 샤드({bname}/{code}) 세대 태그 불일치/누락 (got={d_tag!r} expected={expected_rel_tag!r})"
                     )
+            if isinstance(detail_obj, dict):
+                details_by_code[str(code)] = detail_obj
+                # Check detail <-> chart[-1] price/volume/date equality whenever chart exists (both intraday & closing!)
+                d_chart = detail_obj.get("chart")
+                if isinstance(d_chart, list) and len(d_chart) > 0 and isinstance(d_chart[-1], dict):
+                    ch_last = d_chart[-1]
+                    if "last_vol" in detail_obj and ch_last.get("v") is not None:
+                        dv_chk = int(detail_obj["last_vol"])
+                        cv_chk = int(ch_last["v"])
+                        if dv_chk == 2_147_483_647 or cv_chk == 2_147_483_647:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {code}(unresolved_int32_vol {dv_chk}/{cv_chk})"
+                            )
+                        if cv_chk != dv_chk:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {code}(chart_vol_mismatch {cv_chk}!={dv_chk})"
+                            )
+                    if "as_of" in detail_obj and ch_last.get("d") is not None:
+                        if str(ch_last["d"]).strip() != str(detail_obj["as_of"]).strip():
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {code}(chart_date_mismatch {ch_last['d']}!={detail_obj['as_of']})"
+                            )
+                    if "close" in detail_obj and ch_last.get("c") is not None:
+                        if int(round(float(ch_last["c"]))) != int(round(float(detail_obj["close"]))):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {code}(chart_close_mismatch {ch_last['c']}!={detail_obj['close']})"
+                            )
         dup = shard_codes.intersection(sdata.keys())
         if dup:
             raise RuntimeError(f"릴리스 검증 실패: 샤드 코드 중복 {sorted(dup)[:5]}")
@@ -254,6 +283,54 @@ def _promote_release(
         missing = sorted(index_codes - shard_codes)[:5]
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
+
+    # Codex 6.3 R12 P1-1: Cross-validate code-level price/volume/as_of/scores across snapshot tabs <-> stocks_index <-> featured_details <-> details!
+    for idx_it in items_list:
+        cd_i = str(idx_it["code"]).strip()
+        d_obj = details_by_code.get(cd_i)
+        if not isinstance(d_obj, dict):
+            raise RuntimeError(f"릴리스 검증 실패: 색인 종목 상세 누락 code={cd_i}")
+        for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
+            if fld in idx_it and fld in d_obj and idx_it.get(fld) != d_obj.get(fld):
+                raise RuntimeError(
+                    f"릴리스 검증 실패: 색인↔상세 {fld} 불일치 code={cd_i} (idx={idx_it.get(fld)!r} != detail={d_obj.get(fld)!r})"
+                )
+
+    featured_raw = parsed["featured_details.json"]
+    if isinstance(featured_raw, dict):
+        for f_code, f_obj in featured_raw.items():
+            d_obj = details_by_code.get(str(f_code))
+            if not isinstance(d_obj, dict):
+                raise RuntimeError(f"릴리스 검증 실패: featured_details 미등록 코드 ({f_code})")
+            if isinstance(f_obj, dict):
+                is_full_feat = len(f_obj) > 2
+                for fld in ("close", "last_vol", "as_of", "fin_score", "rebound_score", "chart"):
+                    if (fld in f_obj or (is_full_feat and fld in d_obj)) and f_obj.get(fld) != d_obj.get(fld):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: featured↔상세 {fld} 불일치 code={f_code}"
+                        )
+
+    if isinstance(snap_tabs, dict):
+        for tname, trows in snap_tabs.items():
+            if not isinstance(trows, list):
+                continue
+            for row in trows:
+                if not isinstance(row, dict):
+                    continue
+                r_cd = str(row.get("code") or "").strip()
+                if not r_cd:
+                    continue
+                d_obj = details_by_code.get(r_cd)
+                if d_obj is None:
+                    if tname in ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound"):
+                        raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 미등록 코드 ({r_cd})")
+                    continue
+                for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score"):
+                    if fld in row and fld in d_obj and row.get(fld) != d_obj.get(fld):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷({tname})↔상세 {fld} 불일치 code={r_cd} "
+                            f"(tab={row.get(fld)!r} != detail={d_obj.get(fld)!r})"
+                        )
 
     # Codex 6.3 R8/R9/R10/R11 P0-B, P1-B & P1-2: Fail-closed closing & intraday-consistency verification!
     # Strictly require exact bool for is_intraday_snapshot, reject contradictions with quotes_updated_at OR post-15:35 DB observations,

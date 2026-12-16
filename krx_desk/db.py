@@ -999,13 +999,13 @@ def _read_external_release_pointer(db_path: Path, data_dir: Path | None = None) 
 
 def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path | None = None) -> Path:
     """단일 활성 포인터(data/current_release.json)를 최우선으로 따라 불변 릴리스 디렉터리를 반환합니다.
-    웹·정적 빌드·만화/브리핑 소비자 모두 이 함수를 통해 동일 판본을 읽습니다."""
+    외부 포인터가 없을 때는 latest/current.json과 latest/release.json의 세대가 일치할 때만 불변 디렉터리로 이동하며,
+    불일치 시 구세대 선택을 차단하고 latest 디렉터리를 반환해 상위 매니페스트 검증이 즉시 실패 처리하도록 합니다."""
     lat = latest_dir if latest_dir is not None else (data_dir / "latest")
-    for ptr_path in (data_dir / "current_release.json", lat / "current.json"):
-        if not ptr_path.exists():
-            continue
+    ext_ptr = data_dir / "current_release.json"
+    if ext_ptr.exists():
         try:
-            ptr = json.loads(ptr_path.read_text(encoding="utf-8"))
+            ptr = json.loads(ext_ptr.read_text(encoding="utf-8"))
         except Exception:
             ptr = None
         if isinstance(ptr, dict) and ptr.get("release_dir"):
@@ -1014,6 +1014,33 @@ def resolve_active_release_dir(data_dir: Path = DATA_DIR, latest_dir: Path | Non
                 cand = data_dir / "releases" / rel_name
                 if cand.is_dir() and (cand / "snapshot.json").exists():
                     return cand
+        return lat
+
+    # Codex 6.3 R12 P0-1: Without external pointer, cross-check latest/current.json against latest/release.json
+    # BEFORE ever dereferencing latest/current.json into releases/<old_gen>!
+    lat_cur = lat / "current.json"
+    lat_rel = lat / "release.json"
+    if lat_cur.exists():
+        try:
+            cur = json.loads(lat_cur.read_text(encoding="utf-8"))
+        except Exception:
+            return lat
+        if not isinstance(cur, dict) or not cur.get("release_dir"):
+            return lat
+        if lat_rel.exists():
+            try:
+                rel = json.loads(lat_rel.read_text(encoding="utf-8"))
+            except Exception:
+                return lat
+            if not isinstance(rel, dict):
+                return lat
+            if cur.get("run_id") != rel.get("run_id") or str(cur.get("release_dir") or "").strip() != str(rel.get("release_dir") or "").strip():
+                return lat
+        rel_name = str(cur["release_dir"]).strip()
+        if re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+            cand = data_dir / "releases" / rel_name
+            if cand.is_dir() and (cand / "snapshot.json").exists():
+                return cand
     return lat
 
 

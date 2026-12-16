@@ -162,6 +162,7 @@
   }
 
   var refreshEpoch = 0;
+  var manualRefreshInFlight = 0;
   var allStocksReqSeq = 0;
   var allStocksInFlightCount = 0;
   var allStocksPromise = null;
@@ -169,6 +170,22 @@
   var allStocksPromiseEpoch = -1;
   var snapshotPromise = null;
   var rerenderOpenCmdk = null;
+
+  function recoverStuckAllStocksLoading() {
+    // Codex 6.3 R12 P1-2: Never leave screener stuck in "loading" when a manual refresh bumps refreshEpoch and fails!
+    if (
+      manualRefreshInFlight === 0 &&
+      allStocksInFlightCount === 0 &&
+      !allStocksPromise &&
+      state.allStocksStatus === "loading" &&
+      (!state.allStocks || state.allStocksTag !== state.releaseTag)
+    ) {
+      state.allStocksStatus = "error";
+      if (document.getElementById("screener-root") && screenerTabNeedsAllStocks()) {
+        renderScreener();
+      }
+    }
+  }
 
   function isVisibleDom(el) {
     if (!el || !document.body || !document.body.contains(el)) return false;
@@ -353,9 +370,11 @@
       allStocksInFlightCount = Math.max(0, allStocksInFlightCount - 1);
       if (allStocksPromise === p) allStocksPromise = null;
       if (mySeq !== allStocksReqSeq || myEpoch !== refreshEpoch) {
+        recoverStuckAllStocksLoading();
         return state.allStocks || [];
       }
       if (reqTag && state.releaseTag && reqTag !== state.releaseTag) {
+        recoverStuckAllStocksLoading();
         return state.allStocks || [];
       }
       if (!isValidStocksPayload(d, state.snapshot, state.releaseTag)) {
@@ -372,6 +391,8 @@
       if (allStocksPromise === p) allStocksPromise = null;
       if (mySeq === allStocksReqSeq && myEpoch === refreshEpoch) {
         state.allStocksStatus = (state.allStocks && state.allStocksTag === state.releaseTag) ? "ready" : "error";
+      } else {
+        recoverStuckAllStocksLoading();
       }
       // Codex 6.3 R4 P1-6: Preserve existing allStocks on 503/network failure instead of wiping to 0
       return state.allStocks || [];
@@ -1346,6 +1367,7 @@
             // Codex 6.3 R5/R6/R7 P0-C/P0-2/P1: Stage snapshot + detail shard + stocks (when loaded, in-flight, or cmdk open)
             // atomically BEFORE committing or reporting success, and re-render open search results in the same generation.
             var myEpoch = ++refreshEpoch;
+            manualRefreshInFlight += 1;
             var bkt = detailBucket(d.code);
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
             var pFresh = fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
@@ -1415,6 +1437,14 @@
               })
               .catch(function () { return null; });
             return pFresh.then(function (bars) {
+              manualRefreshInFlight = Math.max(0, manualRefreshInFlight - 1);
+              if (!bars && myEpoch === refreshEpoch && (!state.allStocks || state.allStocksTag !== state.releaseTag)) {
+                allStocksPromise = null;
+                state.allStocksStatus = "error";
+                if (document.getElementById("screener-root") && screenerTabNeedsAllStocks()) {
+                  renderScreener();
+                }
+              }
               finishBtn(Boolean(bars && bars.length));
               return bars;
             });
@@ -3089,6 +3119,7 @@
     var pSnap = manual
       ? (function () {
           var myEpoch = ++refreshEpoch;
+          manualRefreshInFlight += 1;
           return fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
             .then(function (snap) {
               if (!hasValidSnapshotTag(snap)) throw new Error("invalid snapshot");
@@ -3169,7 +3200,20 @@
                 });
               });
             })
-            .catch(function () { return null; });
+            .catch(function () { return null; })
+            .then(function (resSnap) {
+              manualRefreshInFlight = Math.max(0, manualRefreshInFlight - 1);
+              // Codex 6.3 R12 P1-2: If manual refresh bumped refreshEpoch (invalidating any pending initial stocks fetch) and failed,
+              // transition allStocksStatus cleanly to "error" and render retry UI instead of staying stuck in "loading" forever!
+              if (!resSnap && myEpoch === refreshEpoch && (!state.allStocks || state.allStocksTag !== state.releaseTag)) {
+                allStocksPromise = null;
+                state.allStocksStatus = "error";
+                if (document.getElementById("screener-root") && screenerTabNeedsAllStocks()) {
+                  renderScreener();
+                }
+              }
+              return resSnap;
+            });
         })()
       : Promise.resolve(null);
 

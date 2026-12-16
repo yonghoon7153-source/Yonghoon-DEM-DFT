@@ -259,32 +259,43 @@ def _inject():
     }
 
 
-def _load_page_snapshot_or_503():
-    """Codex 6.3 R11 P0-1: Apply identical strict generation/manifest validation to SSR HTML routes.
-    If release artifacts exist on disk yet fail strict validation, return HTTP 503 (no-store) without leaking any snapshot price.
-    """
+def _unavailable_html_503() -> Response:
+    resp = Response(
+        "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">"
+        "<title>데이터 일시 점검 — 국장 반등 데스크</title></head>"
+        "<body style=\"font-family:sans-serif;padding:48px 24px;text-align:center;\">"
+        "<h1>최신 시세 데이터를 점검 중입니다</h1>"
+        "<p>일시적인 세대 정합성 점검 중입니다. 잠시 후 새로고침해 주세요.</p>"
+        "</body></html>",
+        status=503,
+        mimetype="text/html",
+    )
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+def _unavailable_json_503(err_code: str = "release-unavailable"):
+    resp = jsonify({"error": err_code})
+    resp.status_code = 503
+    resp.headers["Cache-Control"] = "no-store"
+    return resp
+
+
+def _load_page_snapshot_or_503(*, verify_briefing: bool = False):
+    """Codex 6.3 R11/R12 P0-1 & P0-2: Apply identical strict generation/manifest/hash validation to SSR HTML routes."""
     snap = C.load_snapshot_strict()
     if snap is not None:
+        if verify_briefing and not C.verify_release_file_hash(C.active_release_dir(), "briefing.json"):
+            return None, _unavailable_html_503()
         return snap, None
     if C.has_release_artifacts():
-        resp = Response(
-            "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">"
-            "<title>데이터 일시 점검 — 국장 반등 데스크</title></head>"
-            "<body style=\"font-family:sans-serif;padding:48px 24px;text-align:center;\">"
-            "<h1>최신 시세 데이터를 점검 중입니다</h1>"
-            "<p>일시적인 세대 정합성 점검 중입니다. 잠시 후 새로고침해 주세요.</p>"
-            "</body></html>",
-            status=503,
-            mimetype="text/html",
-        )
-        resp.headers["Cache-Control"] = "no-store"
-        return None, resp
+        return None, _unavailable_html_503()
     return C._empty_snapshot(), None
 
 
 @app.route("/")
 def home():
-    snap, err_resp = _load_page_snapshot_or_503()
+    snap, err_resp = _load_page_snapshot_or_503(verify_briefing=True)
     if err_resp is not None:
         return err_resp
     briefing = _sanitize_public_briefing(C.load_briefing())
@@ -318,7 +329,7 @@ def screener():
 
 
 def _render_comic_for_date(req_date: str | None):
-    snap, err_resp = _load_page_snapshot_or_503()
+    snap, err_resp = _load_page_snapshot_or_503(verify_briefing=(req_date is None))
     if err_resp is not None:
         return err_resp
     if req_date and not _DATE_RE.match(req_date):
@@ -556,33 +567,26 @@ def api_snapshot():
     return jsonify(snap)
 
 
-def _guard_active_release_api(rel_tag: str | None = None):
-    """Codex 6.3 R11 P0-1: Reject unpinned active-release API reads with HTTP 503 (no-store) when active artifacts fail strict verification."""
-    if not (rel_tag and str(rel_tag).strip()):
-        if C.load_snapshot_strict() is None and C.has_release_artifacts():
-            resp = jsonify({"error": "release-unavailable"})
-            resp.status_code = 503
-            resp.headers["Cache-Control"] = "no-store"
-            return resp
-    return None
-
-
 @app.route("/api/stocks.json")
 def api_stocks():
     rel_tag = request.args.get("r")
-    blocked = _guard_active_release_api(rel_tag)
-    if blocked is not None:
-        return blocked
-    return jsonify(C.load_stocks_index(release_tag=rel_tag))
+    data = C.load_stocks_index_strict(release_tag=rel_tag)
+    if data is None:
+        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+            return _unavailable_json_503("stocks-unavailable")
+        return jsonify({"as_of_date": "-", "count": 0, "items": []})
+    return jsonify(data)
 
 
 @app.route("/api/featured_details.json")
 def api_featured_details():
     rel_tag = request.args.get("r")
-    blocked = _guard_active_release_api(rel_tag)
-    if blocked is not None:
-        return blocked
-    return jsonify(C.load_featured_details(release_tag=rel_tag))
+    data = C.load_featured_details_strict(release_tag=rel_tag)
+    if data is None:
+        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+            return _unavailable_json_503("featured-unavailable")
+        return jsonify({})
+    return jsonify(data)
 
 
 @app.route("/api/details/<bucket>.json")
@@ -590,14 +594,19 @@ def api_detail_shard(bucket: str):
     if not re.match(r"^\d{2}$", bucket):
         abort(404)
     rel_tag = request.args.get("r")
-    blocked = _guard_active_release_api(rel_tag)
-    if blocked is not None:
-        return blocked
-    return jsonify(C.load_detail_shard(bucket, release_tag=rel_tag))
+    data = C.load_detail_shard_strict(bucket, release_tag=rel_tag)
+    if data is None:
+        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+            return _unavailable_json_503("shard-unavailable")
+        return jsonify({})
+    return jsonify(data)
 
 
 @app.route("/api/briefing.json")
 def api_briefing():
+    if C.has_release_artifacts():
+        if C.load_snapshot_strict() is None or not C.verify_release_file_hash(C.active_release_dir(), "briefing.json"):
+            return _unavailable_json_503("briefing-unavailable")
     return jsonify(_sanitize_public_briefing(C.load_briefing()))
 
 
@@ -613,17 +622,19 @@ def api_briefing_by_date(date_str: str):
 
 @app.route("/api/release.json")
 def api_release():
-    blocked = _guard_active_release_api(None)
-    if blocked is not None:
-        return blocked
+    if C.load_snapshot_strict() is None and C.has_release_artifacts():
+        return _unavailable_json_503("release-unavailable")
     return jsonify(C.load_release_meta())
 
 
 @app.route("/api/palette.json")
 def api_palette():
-    blocked = _guard_active_release_api(None)
-    if blocked is not None:
-        return blocked
+    if C.has_release_artifacts():
+        snap = C.load_snapshot_strict()
+        idx = C.load_stocks_index_strict()
+        if snap is None or idx is None:
+            return _unavailable_json_503("palette-unavailable")
+        return jsonify({"items": C.palette_items(snap, idx)})
     return jsonify({"items": C.palette_items(C.load_snapshot(), C.load_stocks_index())})
 
 
@@ -841,36 +852,52 @@ def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[s
 
 @app.route("/api/stock/<code>")
 def api_stock_detail(code: str):
-    """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트·기업개요·요약재무제표 반환."""
+    """전종목(4,300+) 어느 종목이든 클릭 즉시 상세 분석·60일 차트·기업개요·요약재무제표 반환 (R12 P0-2 SHA-256 검증 적용)."""
     code = code.strip()
     if not code or not re.match(r"^[0-9A-Za-z]{4,12}$", code):
         abort(400)
     is_loopback = (request.remote_addr or "") in ("127.0.0.1", "::1", "")
     r_tag = request.args.get("r")
-    featured = C.load_featured_details(release_tag=r_tag)
-    if code in featured:
-        return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]) if is_loopback else featured[code])
-    # Fast sharded lookup before SQLite
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
-    shard = C.load_detail_shard(f"{acc:02d}", release_tag=r_tag)
+    bkt = f"{acc:02d}"
+
+    # Codex 6.3 R12 P0-2: Always verify active or requested release integrity + shard/featured SHA-256 before returning any stock detail!
+    rel_dir = C.resolve_verified_release_dir(r_tag)
+    if rel_dir is None:
+        if C.has_release_artifacts() or (r_tag and str(r_tag).strip()):
+            return _unavailable_json_503("release-unavailable")
+        if DB_PATH.exists():
+            from krx_desk import analyzer  # Lazy import
+            detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
+            if detail:
+                return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
+        abort(404)
+
+    shard = C.load_detail_shard_strict(bkt, release_tag=r_tag)
+    if shard is None:
+        return _unavailable_json_503("release-shard-unavailable")
+
+    featured = C.load_featured_details_strict(release_tag=r_tag)
+    if featured is None and (rel_dir / "featured_details.json").exists():
+        return _unavailable_json_503("featured-unavailable")
+    if isinstance(featured, dict) and code in featured:
+        return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]) if is_loopback else featured[code])
+
     if code in shard:
         return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]) if is_loopback else shard[code])
-    # Codex 6.3 R7 P0-2: Never serve unpromoted live SQLite prices disguised under a promoted release!
-    # If the stock exists in the active/requested release's stocks_index (meaning its detail shard is missing or corrupt),
-    # return HTTP 503 instead of mixing unpromoted DB prices into the promoted generation.
-    idx_payload = C.load_stocks_index(release_tag=r_tag)
+
+    # Codex 6.3 R7/R12 P0-2: Never serve unpromoted live SQLite prices disguised under a promoted release!
+    idx_payload = C.load_stocks_index_strict(release_tag=r_tag)
+    if idx_payload is None:
+        return _unavailable_json_503("stocks-unavailable")
     idx_codes = {
         str(it.get("code", ""))
         for it in (idx_payload.get("items") or [])
         if isinstance(it, dict) and it.get("code")
     }
     if code in idx_codes:
-        return jsonify({"error": "release-shard-unavailable", "code": code}), 503
+        return _unavailable_json_503("release-shard-unavailable")
     if r_tag:
-        # Explicit release tag requested for a code absent from that release's index
-        rel_dir = C.resolve_release_dir_for_tag(r_tag)
-        if not (rel_dir / "details" / f"{acc:02d}.json").exists():
-            return jsonify({"error": "release-shard-unavailable", "code": code}), 503
         abort(404)
     if DB_PATH.exists():
         from krx_desk import analyzer  # Lazy import

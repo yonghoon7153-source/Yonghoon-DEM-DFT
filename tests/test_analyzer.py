@@ -1743,3 +1743,96 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
     with db.get_conn(tdb) as conn:
         top_close = conn.execute("SELECT close FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND code=?", (codes[0],)).fetchone()[0]
     assert top_close == 10000
+
+
+def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
+    """gpt-6.3-astra R12 P1-1: 동일 세대 스테이징 내부 스냅샷↔색인↔featured↔상세↔차트 가격·거래량 불일치 전면 차단."""
+    import json
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    codes = [f"{400000 + i:06d}" for i in range(505)]
+    tdb = tmp_path / "r12.db"
+    db.init_db(tdb)
+    with db.get_conn(tdb) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
+        )
+
+    def _mk_r12_stage(sdir, *, tab_close=10000, idx_close=10000, feat_close=10000, detail_close=10000):
+        sdir.mkdir(parents=True, exist_ok=True)
+        ddir = sdir / "details"
+        ddir.mkdir(exist_ok=True)
+        tag = "run108_20261216174000"
+        snap = {
+            "meta": {
+                "run_id": 108, "as_of_date": "2026-12-16", "quotes_updated_at": "2026-12-16 15:46",
+                "release_tag": tag, "analyzed_count": len(codes), "corp_liquid_count": len(codes),
+                "is_intraday_snapshot": False,
+            },
+            "tabs": {
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": tab_close if i == 0 else 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+            },
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (sdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "close": idx_close if i == 0 else 10000} for i, c in enumerate(codes)]}),
+            encoding="utf-8",
+        )
+        feat_d = {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "last_vol": 1500, "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}]}
+        (sdir / "featured_details.json").write_text(json.dumps({codes[0]: feat_d}), encoding="utf-8")
+        (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        for i, c in enumerate(codes):
+            dc = detail_close if i == 0 else 10000
+            shards[detail_bucket(c)][c] = {
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "last_vol": 1500,
+                "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
+            }
+        for bk, mp in shards.items():
+            (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap
+
+    # 1) Stage top30 mutated with snapshot=None -> BLOCKED!
+    s1 = tmp_path / "st_tab_none"
+    _mk_r12_stage(s1, tab_close=1234567)
+    try:
+        run_daily._promote_release(s1, tmp_path / "l1" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=None, db_path=tdb)
+        assert False, "Expected RuntimeError on staged top30 close mismatch!"
+    except RuntimeError as exc:
+        assert "스냅샷(top30)↔상세 close 불일치" in str(exc)
+
+    # 2) Both arg AND stage top30 mutated identically -> BLOCKED!
+    s2 = tmp_path / "st_tab_both"
+    sn2 = _mk_r12_stage(s2, tab_close=1234567)
+    try:
+        run_daily._promote_release(s2, tmp_path / "l2" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn2, db_path=tdb)
+        assert False, "Expected RuntimeError when both arg & stage top30 close diverge from detail!"
+    except RuntimeError as exc:
+        assert "스냅샷(top30)↔상세 close 불일치" in str(exc)
+
+    # 3) Index-only close mutated -> BLOCKED!
+    s3 = tmp_path / "st_idx_mut"
+    sn3 = _mk_r12_stage(s3, idx_close=1234567)
+    try:
+        run_daily._promote_release(s3, tmp_path / "l3" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn3, db_path=tdb)
+        assert False, "Expected RuntimeError on stocks_index close mismatch!"
+    except RuntimeError as exc:
+        assert "색인↔상세 close 불일치" in str(exc)
+
+    # 4) Featured-only close mutated -> BLOCKED!
+    s4 = tmp_path / "st_feat_mut"
+    sn4 = _mk_r12_stage(s4, feat_close=1234567)
+    try:
+        run_daily._promote_release(s4, tmp_path / "l4" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn4, db_path=tdb)
+        assert False, "Expected RuntimeError on featured_details close mismatch!"
+    except RuntimeError as exc:
+        assert "featured↔상세 close 불일치" in str(exc)
+
+    # 5) Clean consistent stage -> PROMOTES CLEANLY!
+    s5 = tmp_path / "st_clean"
+    sn5 = _mk_r12_stage(s5)
+    man = run_daily._promote_release(s5, tmp_path / "l5" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn5, db_path=tdb)
+    assert man["run_id"] == 108
