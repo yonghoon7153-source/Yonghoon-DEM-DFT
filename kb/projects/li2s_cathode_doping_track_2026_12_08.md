@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지�
 date: 2026-12-08
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
-status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ✅ 매니페스트 기계 칸 30 · 봉인 (12-16 · 0ddb3b2d…) · ⏭ 0 단계 대조 잡
+status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ✅ 매니페스트 기계 칸 30 · 봉인 (12-16 · 0ddb3b2d…) · ⏭ 0 단계 대조 잡 — kgy 블록 S0-1 (UMA) → S0-2 (QE scf 11) 준비 (12-16 · 사용자가 붙인다)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -160,9 +160,20 @@ evidenceScope: single-source
   · ⚠ 매니페스트가 카드 파일 해시를 들고 있다 — **봉인 전에 카드 파일을 고치면 봉인이 거부된다** (진행 기록은 봉인 전까지 허브 · open_items 에만 · 고쳤으면 매니페스트를 다시 만들고 `decide` 16 번).
   · ⏭ 기계 칸: `probe-software` · `pp-fill` (돌릴 기계의 pseudo 폴더) · `shell-fetch` → `mp-fill` (gabia · MP 키 · uma env) · UMA 프리미티브 이완 → `host-fill` · UMA 7 점 → `b0-fit` → `manifest-seal` → 0 단계 대조 잡.
 
-- ✅ **매니페스트 기계 칸 30 · 봉인 (12-15 ~ 12-16)** — 블록 노트 `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` · B (kgy) 끝 `92b440808` · A (gabia) 끝 `951d6ceae` · **L1 끝 12-16** ('봉인 가능' · 매니페스트 `740b249a…`) · ✅ **L2 봉인 12-16** (사용자 *'권고대로 봉인해'* · 좁은 반박은 따로 안 냄 — 변이 MP 관련 41/41 빨강 + 실제 gabia 사본 재현으로 갈음 · 봉인 `0ddb3b2d…` · 파일 `6c2a0c33…` · 카드 `5d3209d3…` 그대로) · ⏭ 0 단계 대조 잡.
+- ✅ **매니페스트 기계 칸 30 · 봉인 (12-15 ~ 12-16)** — 블록 노트 `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` · B (kgy) 끝 `92b440808` · A (gabia) 끝 `951d6ceae` · **L1 끝 12-16** ('봉인 가능' · 매니페스트 `740b249a…`) · ✅ **L2 봉인 12-16** (사용자 *'권고대로 봉인해'* · 좁은 반박은 따로 안 냄 — 변이 MP 관련 41/41 빨강 + 실제 gabia 사본 재현으로 갈음 · 봉인 `0ddb3b2d…` · 파일 `6c2a0c33…` · 카드 `5d3209d3…` 그대로) · ⏭ 0 단계 대조 잡 (아래 kgy 첫 블록).
   · ✅ **12-16 도구 고침 — MP 괄호 화학식** (`li2s_screen.py` `9fd9ca0d…` → `49cc63fa…` · `eeb5c9d46`): gabia 스냅숏의 `formula_pretty` 여섯 (`Li(TaS2)2` · `Li(TiS2)2` · `Li(ZrS2)2` · `Li7(Cu6S5)2` · `Li5(NbS2)7` · `Li7(SbS)2`) 에서 mp-fill 시험이 막혔다.
     원인 = FZ P0-1 엄격 파서는 괄호 배수를 바로 세는데, 괄호를 무시하는 공용 `dissolution_energy.formula_counts` (`Li(TaS2)2` → Li1 Ta1 S2) 와 같은 답일 때만 받아서 괄호 배수를 다 거부했다.
     고침 = 엄격 파서만 쓴다 (소수 · 0 · 선행 0 · 지수 · 공백 · 빈 괄호 · 짝 안 맞는 괄호 거부는 그대로 · 공용 파서는 안 고침 = FZ 처분 '공용 불변' 유지). 여섯 상을 빼는 길은 안 갔다 (껍질이 달라진다 — `Li(ZrS2)2` = LiZr₂S₄ 는 Zr 도핑과 경쟁하는 상).
   · 시험: selftest 158/158 (실제 여섯 · 괄호 음성 일곱 · 공용 파서가 괄호를 못 읽는다는 사실 · mp-fill 끝까지 `Li2(LiS3)2` 통과 · `Li2(LiS)2` 는 원자 수지로 거부) · 블록 하네스 36/36 (가짜 MP 에 `Li(ZrS2)2` · 같은 입력에서 옛 판은 막힘) · 변이 MP 관련 41/41 빨강 (봉인 전 · 괄호 넷 포함) · 나머지 309 는 봉인 뒤 (초록이면 시험부터 고치고, 봉인 검사 길이면 고친 도구로 `manifest-check --official` 다시) — 12-16 첫 묶음 45: 빨강 43 · 초록 2 (`G0 ① 문턱` · `FH P0-2 G0 힘 좌표` — 둘 다 G0 판독 문 · 봉인 검사 길 아님 · 봉인 그대로) → 시험 두 개 더함 (도구 `49cc63fa…` → `d0292a02…` · 시험만 바뀜 · selftest 160/160 · 두 변이 빨강 재확인) · 실제 gabia 사본 재현 = 옛 판 rc 2 (괄호 여섯 · 사본 그대로) · 새 판 rc 0.
   · ⚠ **1 단계 구동기를 쓸 때** — 껍질 상의 원자 수 (`shell_lp` 의 `counts`) 는 `_mp_strict_formula_counts` 로만 센다. 공용 `formula_counts` 로 세면 괄호 상 여섯이 조용히 틀린다 (지금 코드엔 그런 호출이 없다 · 12-16 확인).
+- ⏭ **0 단계 대조 잡 — kgy 첫 블록 (S0-1 · S0-2 · 12-16 준비 · 아직 안 돌림)** — 사용자 12-16 *'권고대로 kgy로 0단계 블록 만들어줘'* · 블록 노트 `kb/projects/li2s_stage0_kgy_blocks_2026_12_16.md` ·
+  새 도구 셋 = 구동기 `tools/doping/li2s_stage0_run.py` · 러너 `tools/doping/run_li2s_stage0_kgy.sh` · 감시 `tools/doping/watch_li2s_stage0.sh` (에이전트가 만들고 메인 세션이 검토 · 합침 `d6b5dd648`) ·
+  러너 단계 CHECK (pw.x 링크 · 봉인 · fairchem/ase 판 · 체크포인트 해시 · 단일점 1) → U (UMA 2,201 + Se · 무도핑 · 조각 2) → P (C* · 둘째 · 풀어낸 8 · E2 · 앞방향 11 · QE 입력) → D (pw.x scf 11 · GPU · 하나씩) → C (회수 정리) → END ·
+  결과 전 기준은 노트 '결과 전 기준' 절 (빠짐 · 실패 하나라도 → 고르기에서 멈춤 · 사용자 결정 / 자리바뀜 · E2 > 0 '검색 불완전' 은 기록만 / scf 11/11 + 첫 단일점 벽시계) · 이 단계에는 G0 판정이 없다 (역방향 8 뒤).
+  · 검토 (12-16 · 메인): S0-1 지문 열셋 중 `li2s_screen.py` 를 `49cc63fa…` → `d0292a02…` (같은 날 시험만 더한 판) 로 바꿈 · 나머지 열둘 = 지금 파일 · 블록 지문 S0-1 `efbc841e81df4e1c` · 회수 `9a59166642f538f1` ·
+    시험 다시: 구동기 96/96 · 러너 8/8 · 감시 29/29 · 변이 정적 25/25 · 블록 시험 묶음 34/34 (가짜 HOME · 대역 위 · 진짜 UMA · QE 는 아님) · 구동기 변이 (`--only run`) 67/67 빨강 (메인 재현 · 단언 66 + 예상 예외 1 'ase 판도 본다').
+  · 에이전트가 물은 넷 — 그대로 둠 (사용자 결정 아님): ① far_site 가 제자리 (is_self) 면 풀어낸 상태 = C* 그대로 — 카드 정의 (v_far(w) = 남은 결함까지 max-min 인 Li 자리) 를 따르면 같은 구조라 같은 값 ·
+    ② kgy pymatgen 판 확인 안 더함 — S0-1 · S0-2 길에서 pymatgen 을 부르는 곳이 없고 판독 (`require_readout`) 은 봉인 해시만 본다 · ③ scf 미수렴이면 그 역할에서 멈춤 — 카드에 scf 다시 돌리기 규칙이 없어서 사용자 결정 ·
+    ④ 고르기까지 끝나고 D 에서 멈추면 판정 줄에 'S0-1 기준 채움' + 'S0-2 멈춤' — 두 기준이 따로라 맞다.
+  · 못 본 것 (CHECK 가 kgy 에서 막는다): 진짜 UMA · QE 수치 · 시간 · GPU 메모리 · kgy pw.x `ldd` 의 CUDA 이름 · fairchem 2.21.0 이 체크포인트를 `hf_hub_download` 로 여는지 · 진짜 scf.out 에 홈 경로가 찍히는지 (pseudo_dir · outdir 는 상대 경로).
+  · ⚠ kgy GPU 를 하루 반쯤 쓴다 (어림 — UMA 수 시간 + scf 11 × 0.5–3 h) — θ V1 (DEM 03 · GL 질문 ③ 답 대기) 과 순서는 사용자.

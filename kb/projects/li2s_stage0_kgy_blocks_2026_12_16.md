@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — kgy 첫 계산 블록 (S0-1 UMA 이완 
 date: 2026-12-16
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, paste-blocks, kgy, uma, qe-gpu, g0]
-status: 블록 준비 (아직 안 돌림) · 사용자 '권고대로 kgy로 0단계 블록 만들어줘' (12-16) · 봉인 0ddb3b2d… 위에서만 돈다 · ⏭ 사용자가 S0-1 블록을 kgy 에 붙인다
+status: 블록 준비 (아직 안 돌림) · 사용자 '권고대로 kgy로 0단계 블록 만들어줘' (12-16) · 메인 세션 검토 12-16 (li2s_screen 지문 → d0292a02 · 시험만 더한 판) · 봉인 0ddb3b2d… 위에서만 돈다 · ⏭ 사용자가 S0-1 블록을 kgy 에 붙인다
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -87,7 +87,7 @@ gpu_free(){ GQ=$(nvidia-smi --query-gpu=memory.used,memory.total --format=csv,no
    "c3e417ca1b73ecfee697b787d257cc1b68d4d3123722c3becc3d78e785f15647  tools/doping/li2s_stage0_run.py" \
    "f46a1910f2deccd0e650da73f0685512daeb0a16cd31616cf5a0adb652d0529f  tools/doping/run_li2s_stage0_kgy.sh" \
    "76416ee9d28aa182b00992ccccdffd4a5977851b63247ca6faaedd1c4cf67d15  tools/doping/watch_li2s_stage0.sh" \
-   "49cc63fa8e8fe3d447fd7eb934569b6469ef1ffb994837aba27d900433273914  tools/doping/li2s_screen.py" \
+   "d0292a02ea38ba14ea4f1dbf600af3b336a53145790babbbc572dcc098d1522a  tools/doping/li2s_screen.py" \
    "9a574b8114f185fd217be6aaf574318379cb0ea220f527d54e580a129a536095  tools/doping/li2s_orbits.py" \
    "7f6d083256aeff1c20549a2a926b9ac3d93eea68fe938d4295098d0c2de2a78a  tools/doping/run_uma_screening.py" \
    "f7ccf0edf3572e62b318e8b6166cec2365337e23fef10eeecb1940bd0fbb9e05  tools/doping/_provenance.py" \
