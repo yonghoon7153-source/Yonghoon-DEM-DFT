@@ -55,6 +55,17 @@ API, argparse help text left in the stdout buffer of a pipe whose reader has gon
 after the tests-first commit too (test_57: stdout and stderr on one pipe whose reader has gone, exit status 2), and one
 regression sub-case (test_56: a gate field holding a list or dict kept its required_field code - re-running Codex's
 W1H-FIX-RECHECK-1215 verify.py on the first v0.5 draft found the stored-digit rule reading non-numbers).
+
+v0.6 (two-window narrow recheck W1H-V05-RECHECK-1216, tests written before the tool fix): classes TestV06* turn Codex
+H5-P101 / H5-P102 / H5-P201 / H5-P202 and agy W1HV05-P2-01 / P3-01 (ledger proposals W1HIC-P101, W1HIC-P102,
+W1HIC-P201, W1HIC-P202, W1HIA-P201, W1HIA-P301) into failing tests: one rule for a JSON integer and its decimal and
+exponent spellings (CLI and API, the same verdicts), named value types for the Python API (an extended-precision
+NumPy float, a 0-d or n-d array, another NumPy scalar or a subclass whose text is another number is refused before any
+float is made of it), an output name read from the command-line text before it becomes a path ('marker/.'), a help or
+usage text that cannot be written (fixed-code record, exit status 2, buffered or not), and a Python 3.14 help formatter
+whose own colour default asks the console (imitated on any Python).  One earlier test is changed: test_58's imitation
+of the 3.14 ArgumentParser now hands the colour switch on to an argparse that takes it (on a real 3.14 it swallowed the
+switch, so the imitation failed there for its own reason - agy W1HV05-P2-01); its expectations are unchanged.
 """
 from __future__ import annotations
 
@@ -2955,11 +2966,17 @@ class TestV05OutputsParserRecords(unittest.TestCase):
         switch (read when the parser is built), and a failure while the parser is built or reads the arguments still
         ends in one fixed-code record (rc 2) - nothing escapes main()."""
         import argparse  # noqa: PLC0415
+        import inspect  # noqa: PLC0415
         w1h = _import_w1h()
         orig_init, orig_fmt = argparse.ArgumentParser.__init__, argparse.ArgumentParser._get_formatter
+        orig_takes_color = "color" in inspect.signature(orig_init).parameters
 
         def init_314(self, *args, color=True, **kw):
             self.color = color
+            # v0.6 (agy W1HV05-P2-01): hand the switch on to an argparse that takes it (a real 3.14) - swallowing it
+            # left the real parser's colour on and the imitation failed there for its own reason
+            if orig_takes_color:
+                kw["color"] = color
             orig_init(self, *args, **kw)
 
         def fmt_314(self):
@@ -3040,6 +3057,424 @@ class TestV05OutputsParserRecords(unittest.TestCase):
             r = w1h.check_reuse_binding_w1h(sealed, y, arm_name=G1)
             self.assertEqual(r["status"], "TECH_ERROR", rule)
             self.assertIn("recomputed_w1h_window_rule_not_own", r["reasons"], rule)
+
+
+#: v0.6 (Codex H5-P101): one value written as a JSON integer, a decimal and an exponent spelling, with the verdict the
+#: registration's rule gives all three (section 8-A A-8: the source value must be the shortest float64 text of the
+#: float it becomes).  1000000000000000100 and 1e23 are such texts; 1000000000000000128 is the float's exact binary
+#: value but not its shortest text; 2^53 + 1 is no float64 at all.
+SPELLING_TRIPLES = (
+    (("1000000000000000100", "1000000000000000100.0", "10000000000000001e2"), "GO"),
+    (("1000000000000000128", "1000000000000000128.0", "1000000000000000128e0"), "TECH"),
+    (("100000000000000000000000", "1e23", "1.0E+23"), "GO"),
+    (("9007199254740993", "9007199254740993.0", "9.007199254740993e15"), "TECH"),
+    (("9007199254740992", "9007199254740992.0", "9.007199254740992E15"), "GO"),
+    (("1", "1.00", "1e0"), "GO"),
+)
+
+
+def _api_value(tok: str):
+    """The Python API form of a JSON token: an integer token as int, any other as Decimal (its own digits)."""
+    return int(tok) if re.fullmatch(r"-?[0-9]+", tok) else Decimal(tok)
+
+
+class _TextFloat(float):
+    """A float whose text is another number (the frozen transport arithmetic reads row values through str())."""
+
+    def __str__(self) -> str:
+        return "4.5900000000000001"
+
+
+class _TextDecimal(Decimal):
+    """A Decimal whose text is another number."""
+
+    def __str__(self) -> str:
+        return "4.5900000000000001"
+
+
+class _TextKe(float):
+    def __str__(self) -> str:
+        return "-0.000249"
+
+
+class TestV06NumberRule(unittest.TestCase):
+    def test_60_cli_integer_decimal_and_exponent_spellings_read_one_rule(self):
+        """Codex H5-P101 (P1, ledger proposal W1HIC-P101): v0.5 read a JSON integer by the float's exact binary value
+        (f == i) and a decimal or exponent token by the float's shortest text (Decimal(repr(f)) == value), so one value
+        split by its spelling: w_ext_load 1000000000000000100 was TECH as an integer and GO as '.0' / exponent, and
+        1000000000000000128 the other way round (10^23 and 1e23 likewise).  v0.6: an integer takes the same rule as the
+        other spellings (the registration's rule, section 8-A A-8), on any field - an extra field included; the integer
+        format checks of identity / count fields (grid, state-file bytes) stay as they were."""
+        w1h = _import_w1h()
+        with tempfile.TemporaryDirectory() as td:
+            tdp = Path(td)
+            argv, patched, paths = _cli_full_setup(w1h, tdp)
+            files = {"h1_rec": tdp / "h1_rec.json", "h1_t16": paths["h1_t16"]}
+            orig = {k: p.read_bytes() for k, p in files.items()}
+
+            def run(which=None, text=None):
+                for k, p in files.items():
+                    p.write_bytes(orig[k])
+                if which is not None:
+                    files[which].write_text(text, encoding="utf-8")
+                rc, out = _run_main(w1h, argv)
+                ev = json.loads((tdp / "eval.json").read_text(encoding="utf-8"))
+                detail = json.loads((tdp / "eval.detail.json").read_text(encoding="utf-8"))
+                return rc, out, ev, detail
+
+            def check(which, text, want, needles, where, number_free=True):
+                rc, out, ev, detail = run(which, text)
+                if want == "GO":
+                    self.assertEqual((rc, ev["both_go"], ev["tech_reasons"], ev["check_scope"]), (0, True, [], "FULL"),
+                                     where)
+                    return
+                _assert_tech(self, ev)
+                self.assertEqual(rc, 2, where)
+                for n in needles:
+                    self.assertIn(n, ev["tech_reasons"], where)
+                _scan_public(self, w1h, ev, where=f"eval:{where}")
+                _scan_public(self, w1h, json.loads(out), where=f"console:{where}", text=out)
+                if number_free:
+                    _no_number_from(self, detail, "s101", where)
+
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM):
+                rc, _out, ev, _detail = run()
+                self.assertEqual((rc, ev["both_go"]), (0, True), ev["tech_reasons"])
+                rec = json.loads(orig["h1_rec"])
+                for spellings, want in SPELLING_TRIPLES:
+                    for tok in spellings:
+                        check("h1_rec", _json_with_token(rec, ("w_ext_load",), tok), want,
+                              ("s101_14c:receipt:raw_number_not_float64",), ("w_ext_load", tok))
+                # the rule is the same on any number of the file (an extra field the evaluation never reads)
+                for tok, want in (("1000000000000000100", "GO"), ("1000000000000000128", "TECH"),
+                                  ("[10000000000000001e2]", "GO"), ("[1000000000000000128.0]", "TECH")):
+                    r = copy.deepcopy(rec)
+                    r["CANARY_extra"] = {"n": "__W1H_TOKEN__"}
+                    check("h1_rec", json.dumps(r).replace('"__W1H_TOKEN__"', tok), want,
+                          ("s101_14c:receipt:raw_number_not_float64",), ("extra", tok))
+                # integer format checks of identity / count fields stay: a decimal spelling of a grid size or of the
+                # state-file byte count is refused by those checks, as before (the number rule passes it)
+                for tok, want in (("280", "GO"), ("280.0", "TECH"), ("2.8e2", "TECH")):
+                    check("h1_rec", _json_with_token(rec, ("grid", 0), tok), want,
+                          ("s101_14c:registered_grid:receipt_grid",), ("grid", tok), number_free=False)
+                t16 = json.loads(orig["h1_t16"])
+                nb = t16["w1h_provenance"]["input_npz"]["bytes"]
+                for tok, want in ((str(nb), "GO"), (f"{nb}.0", "TECH"), (f"{nb}e0", "TECH")):
+                    rc, _out, ev, _detail = run("h1_t16", _json_with_token(t16, ("w1h_provenance", "input_npz", "bytes"),
+                                                                           tok))
+                    if want == "GO":
+                        self.assertEqual((rc, ev["both_go"]), (0, True), (tok, ev["tech_reasons"]))
+                    else:
+                        _assert_tech(self, ev, "s101_14c:t16_input_npz_bytes_invalid")
+                        self.assertFalse(any("raw_number" in t for t in ev["tech_reasons"]), (tok, ev["tech_reasons"]))
+                rc, _out, ev, _detail = run()
+                self.assertEqual((rc, ev["both_go"]), (0, True), ev["tech_reasons"])
+
+    def test_61_api_integer_decimal_and_exponent_values_read_one_rule(self):
+        """Codex H5-P101 for the Python API: an int, a Decimal written with '.0' and one with an exponent are one value
+        and take one rule - the verdicts of test_60, value for value; a float carries no source text and is read by its
+        shortest repr.  The 12c binding reads an integer the same way."""
+        w1h = _import_w1h()
+        b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+
+        def ev(val, key="w_ext_load"):
+            r101, h1, r202, h2 = _four_receipts(w1h, run_id=TEST_RUN_ID)
+            h1[key] = val
+            sink: dict = {}
+            res = w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                   run_id=TEST_RUN_ID, detail_sink=sink)
+            return res, sink
+
+        for spellings, want in SPELLING_TRIPLES:
+            for tok in spellings:
+                val = _api_value(tok)
+                res, sink = ev(val)
+                where = (tok, type(val).__name__)
+                if want == "GO":
+                    self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]),
+                                     ([], "GO", "GO"), where)
+                else:
+                    _assert_tech(self, res, "s101_14c:raw_number_not_float64")
+                    _no_number_from(self, sink, "s101", where)
+                    _scan_public(self, w1h, res, where=f"api:{where}")
+        res, _sink = ev(float("1000000000000000128"))          # the float both first spellings become: GO
+        self.assertEqual((res["tech_reasons"], res["both_go"]), ([], True))
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+        for val, want in ((1000000000000000100, "OK"), (Decimal("10000000000000001e2"), "OK"),
+                          (1000000000000000128, "TECH_ERROR"), (Decimal("1000000000000000128.0"), "TECH_ERROR")):
+            y = copy.deepcopy(sealed)
+            y["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+            y["w1h_test_only"] = False
+            y["CANARY_extra"] = [val]
+            r = w1h.check_reuse_binding_w1h(sealed, y, arm_name=G1)
+            self.assertEqual(r["status"], want, (val, r["reasons"]))
+            if want != "OK":
+                self.assertTrue(any(x.startswith("recomputed:raw_number_not_float64") for x in r["reasons"]), r["reasons"])
+
+    def test_62_api_takes_named_value_types_only(self):
+        """Codex H5-P102 (P1, ledger proposal W1HIC-P102): the API's value types were open.  np.longdouble('-1e-400')
+        and a 0-d array of Decimal('-1e-400') skipped the number rule (a NumPy float was taken as its own value, an
+        array is no number) and became -0.0 in the frozen checks: KE inclusive bound passed, GO / GO and the next step.
+        On the exact transport tie 5.10 : 4.59 (10 %, HOLD) one 14c row given as np.longdouble / a 0-d array of
+        '4.5900000000000001' was read as 4.59 by the stored-digit check and as ...0001 by the frozen exact product
+        (str()): GO.  The same class: np.bool_(False) and bytearray(b'-1e-400') read as 0 / -0.0 by float(), a
+        float or Decimal subclass whose text is another number.  v0.6: an API record holds dict / list / tuple, str,
+        bool, None and the numbers Decimal, int, float (NumPy float64 is a float); a subclass of these only when its
+        text is the same number; any other value is refused before any float is made of it (raw_number_type) and the
+        pair goes no further.  Its completion class for the returned record is still read (the request's wording,
+        Codex H5-P301)."""
+        w1h = _import_w1h()
+        b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
+
+        def ev(path, val, sink=None, **over):
+            r101, h1, r202, h2 = _four_receipts(w1h, run_id=TEST_RUN_ID, **over)
+            cur = h1
+            for k in path[:-1]:
+                cur = cur[k]
+            cur[path[-1]] = val
+            return w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                   run_id=TEST_RUN_ID, detail_sink=sink)
+
+        ke = ("ke_am_over_wext_target",)
+        refused = [np.array(Decimal("-1e-400")), np.array(-0.0), np.array([0.000249]), np.float32(0.0), np.int64(0),
+                   np.bool_(False), bytearray(b"-1e-400"), complex(0, 0), Fraction(1, 4000), _TextKe(0.000249),
+                   {1, 2}]
+        if np.finfo(np.longdouble).nmant > 52:                 # extended precision on this platform
+            refused += [np.longdouble("-1e-400"), np.longdouble("0.0099999999999999999")]
+        else:
+            refused += [np.longdouble("0.000249")]
+        for val in refused:
+            sink: dict = {}
+            res = ev(ke, val, sink)
+            where = (type(val).__name__, repr(val))
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            _no_number_from(self, sink, "s101", where)
+            _scan_public(self, w1h, res, where=f"api:{where}")
+        go, mech_hold, trans_hold = ("GO", "GO"), ("SCIENTIFIC_HOLD", "GO"), ("GO", "SCIENTIFIC_HOLD")
+        for val, want in ((0.000249, go), (np.float64(0.000249), go), (Decimal("0.000249"), go),
+                          (np.float64(0.01), mech_hold), (Decimal("-0"), go)):
+            res = ev(ke, val)
+            self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]), ([], *want),
+                             (type(val).__name__, val))
+        # the exact transport tie (s101 5.10 : 4.59 = 10 %, HOLD) with one 14c row in another type
+        row = ("tau2_geom16", "offsets", 1, "tau2_bulk_fv")
+        for val in (4.59, np.float64(4.59), Decimal("4.5900")):
+            res = ev(row, val, t_h1=4.59)
+            self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]), ([], *trans_hold),
+                             (type(val).__name__, val))
+        tie_refused = [np.array(Decimal("4.5900000000000001")), _TextFloat(4.59), _TextDecimal("4.59")]
+        if np.finfo(np.longdouble).nmant > 52:
+            tie_refused.append(np.longdouble("4.5900000000000001"))
+        for val in tie_refused:
+            sink = {}
+            res = ev(row, val, sink, t_h1=4.59)
+            where = ("tie", type(val).__name__)
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            _no_number_from(self, sink, "s101", where)
+        # the 12c binding takes the same types (a NumPy scalar in the recompute is refused before the comparison)
+        sealed = json.loads((STAGE1_DIR / "post_stage1" / f"t16_{G1}.json").read_text(encoding="utf-8"))
+        pin = w1h.WAVE1H_REUSE_12C[G1]
+        y = copy.deepcopy(sealed)
+        y["w1h_provenance"] = _full_provenance(f"{G1}.npz", pin["npz_sha256"], pin["npz_bytes"])
+        y["w1h_test_only"] = False
+        y["c1r_roll"].update(status="EXACT_FULL_F64", rel_tau2_raw=np.array(Decimal("1E-400")), abs_phi_raw=0.0)
+        r = w1h.check_reuse_binding_w1h(sealed, y, arm_name=G1)
+        self.assertEqual(r["status"], "TECH_ERROR", r["reasons"])
+        self.assertTrue(any(x.startswith("recomputed:raw_number_type") for x in r["reasons"]), r["reasons"])
+        # Codex H5-P301 (the request's wording): a refused pair gets no scientific comparison and no state-file check,
+        # and its completion class for the returned record is still read
+        with mock.patch.object(w1g, "_check_arm_mechanical", wraps=w1g._check_arm_mechanical) as mech, \
+                mock.patch.object(w1g, "classify_w1g_arm_completion", wraps=w1g.classify_w1g_arm_completion) as comp:
+            r101, h1, r202, h2 = _four_receipts(w1h, run_id=TEST_RUN_ID)
+            h1["ke_am_over_wext_target"] = Decimal("-1e-400")
+            res = w1h.evaluate_w1h_refine_12c_14c(r101, h1, r202, h2, reuse_binding=b, reuse_inputs={G1: [], G3: []},
+                                                   run_id=TEST_RUN_ID)
+        _assert_tech(self, res, "s101_14c:raw_number_underflow")
+        self.assertFalse(any(c.args and c.args[0] is h1 for c in mech.call_args_list))
+        self.assertTrue(any(len(c.args) > 1 and c.args[1] is h1 for c in comp.call_args_list))
+        self.assertEqual(res["check_scope"], "PARTIAL_NPZ_NOT_CHECKED")
+
+
+class TestV06OutputsAndParser(unittest.TestCase):
+    def test_63_output_name_is_read_from_the_command_line_text(self):
+        """Codex H5-P201 (P2, ledger proposal W1HIC-P201): '--out marker/.' and '--out marker/' were turned into the
+        path 'marker' by the argument parser (type=Path) before the name check saw them: VERIFY_REUSE wrote its TECH
+        record over the file 'marker', RUN_TAU2_16 wrote two neighbours ('marker.refused.json' and its detail).  v0.6:
+        the output name is read from the command-line text - a text that ends in a path separator or whose last part
+        is '', '.' or '..' is refused before any path is made of it (output_write_failed:output_path_without_name,
+        rc 2, nothing written)."""
+        import subprocess  # noqa: PLC0415
+        w1h = _import_w1h()
+        tool = SCRIPTS / "suyoung_3d_wave1h.py"
+        flags = w1h._flags()
+        eval_args = []
+        for role in ("r101", "r202", "h1", "h2"):
+            for flag in (("receipt", "npz", "t16", "recomputed-t16") if role[0] == "r" else ("receipt", "npz", "t16")):
+                eval_args += [f"--{role}-{flag}", "absent"]
+        cases = (("RUN_TAU2_16", ["--arm", H1, "--npz", "absent.npz"]),
+                 ("EVAL_W1H", eval_args + ["--run-id", TEST_RUN_ID]),
+                 ("VERIFY_REUSE", ["--arm", G1, "--receipt", "absent", "--t16", "absent"]))
+
+        def snapshot(root):
+            return {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
+
+        for cmd, args in cases:
+            for dest in ("marker/.", "marker/", "marker//", "marker/./", "sub/marker/.", "marker/x/.."):
+                with tempfile.TemporaryDirectory() as td:
+                    root = Path(td)
+                    (root / "sub").mkdir()
+                    for p in (root / "marker", root / "sub" / "marker"):
+                        p.write_bytes(b"synthetic marker file\n")
+                    before = snapshot(root)
+                    r = subprocess.run([sys.executable, "-B", str(tool), cmd, *args, "--out", dest], cwd=root,
+                                       capture_output=True, text=True, check=False)
+                    where = f"{cmd}:{dest!r}"
+                    self.assertEqual((r.returncode, r.stderr), (2, ""), where)
+                    self.assertNotIn("Traceback", r.stdout, where)
+                    self.assertEqual(json.loads(r.stdout),
+                                     {"step": cmd, "rc": 2, "status": "OUTPUT_WRITE_FAILED",
+                                      "reason_codes": ["output_write_failed:output_path_without_name"],
+                                      "tool_version": w1h.WAVE1H_TOOL_VERSION, **flags}, where)
+                    self.assertEqual(snapshot(root), before, where)            # nothing written, nothing overwritten
+        # controls: a name given in full still names its file
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            r = subprocess.run([sys.executable, "-B", str(tool), "VERIFY_REUSE", "--arm", G1, "--receipt", "absent",
+                                "--t16", "absent", "--out", "./marker"], cwd=root, capture_output=True, text=True,
+                               check=False)
+            self.assertEqual(r.returncode, 2)
+            self.assertEqual(json.loads((root / "marker").read_text(encoding="utf-8"))["status"], "TECH_ERROR")
+            r = subprocess.run([sys.executable, "-B", str(tool), "RUN_TAU2_16", "--arm", H1, "--npz", "absent.npz",
+                                "--out", "sub_t16.json"], cwd=root, capture_output=True, text=True, check=False)
+            self.assertEqual(r.returncode, 2)
+            self.assertTrue((root / "sub_t16.json.refused.json").is_file())
+        for text in ("marker/.", "marker/", "", ".", "..", "/", "a/.."):
+            with self.assertRaises(w1h._OutputWriteFailed):
+                w1h._require_output_name_w1h(text)
+        for text in ("marker", "./marker", "dir/marker.json", Path("marker")):
+            w1h._require_output_name_w1h(text)
+
+    def test_64_parser_output_failure_is_a_fixed_code(self):
+        """Codex H5-P202 (P2) / agy W1HV05-P3-01 (P3) (ledger proposals W1HIC-P202, W1HIA-P301): with the reader of
+        stdout gone, '--help' and 'EVAL_W1H -h' ended with exit status 120 and 'Exception ignored' when stdout was
+        block-buffered (argparse's own SystemExit skipped main()'s last flush) and with status 0 when it was not
+        (argparse swallows the write error); no command printed its help and ended with status 1 there.  v0.6: the
+        parser writes its texts and flushes at once, and a failure is the fixed-code record (step CLI, rc 2) - buffered
+        or not, for the main parser and the sub-command parsers.  A help text that can be written exits 0 and a usage
+        error keeps argparse's own text and status 2."""
+        import subprocess  # noqa: PLC0415
+        _import_w1h()
+        tool = SCRIPTS / "suyoung_3d_wave1h.py"
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONUNBUFFERED"}
+        with tempfile.TemporaryDirectory() as td:
+            for argv2 in (["--help"], ["-h"], ["EVAL_W1H", "-h"], ["RUN_TAU2_16", "--help"], []):
+                for label, extra in (("buffered", {}), ("unbuffered", {"PYTHONUNBUFFERED": "1"})):
+                    rd, wr = os.pipe()
+                    os.close(rd)
+                    try:
+                        r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, stdout=wr,
+                                           stderr=subprocess.PIPE, env={**env, **extra}, check=False)
+                    finally:
+                        os.close(wr)
+                    err = r.stderr.decode("utf-8")
+                    where = (argv2, label)
+                    self.assertEqual(r.returncode, 2, (where, err))
+                    self.assertNotIn("Exception ignored", err, where)
+                    self.assertNotIn("Traceback", err, where)
+                    obj = json.loads(err)
+                    self.assertEqual((obj["step"], obj["status"], obj["reason_codes"]),
+                                     ("CLI", "OUTPUT_WRITE_FAILED", ["output_write_failed:BrokenPipeError"]), where)
+                # stdout and stderr on one pipe whose reader has gone: nothing can be reported, the status stays 2
+                rd, wr = os.pipe()
+                os.close(rd)
+                try:
+                    r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, stdout=wr, stderr=wr,
+                                       env=env, check=False)
+                finally:
+                    os.close(wr)
+                self.assertEqual(r.returncode, 2, argv2)
+            # controls: help on a working pipe, and a usage error (argparse's own text and status)
+            r = subprocess.run([sys.executable, "-B", str(tool), "--help"], cwd=td, capture_output=True, text=True,
+                               env=env, check=False)
+            self.assertEqual((r.returncode, r.stderr), (0, ""))
+            self.assertIn("usage:", r.stdout)
+            self.assertIn("EVAL_W1H", r.stdout)
+            r = subprocess.run([sys.executable, "-B", str(tool), "EVAL_W1H", "--no-such-option"], cwd=td,
+                               capture_output=True, text=True, env=env, check=False)
+            self.assertEqual((r.returncode, r.stdout), (2, ""))
+            self.assertIn("usage:", r.stderr)
+            self.assertNotIn("Traceback", r.stderr)
+
+    def test_65_help_formatter_never_asks_the_console_about_colour(self):
+        """agy W1HV05-P2-01 (P2, ledger proposal W1HIA-P201): on the real Python 3.14 the v0.5 parser still asked a
+        closed console about colour - argparse builds each help formatter as formatter_class(prog=...) without the
+        parser's switch, and the formatter's own colour default (on) asks the console in its __init__; so
+        ArgumentParser(color=False) was not enough, _build_parser_w1h() failed and test_52 / test_58 failed there
+        (step CLI instead of EVAL_W1H; reproduced here on a real 3.14.5).  The 3.14 formatter is imitated on any
+        Python: HelpFormatter takes color (default on) and asks sys.stdout.isatty() when it is on, _get_formatter builds
+        it without the switch, then asks again if the parser's colour is on.  v0.6: the tool's formatter class takes
+        colour off itself wherever the running formatter has the switch, so a closed console is touched only by the
+        evaluation's own console line (step EVAL_W1H, the records written)."""
+        import argparse  # noqa: PLC0415
+        import inspect  # noqa: PLC0415
+        w1h = _import_w1h()
+        orig_p_init, orig_f_init = argparse.ArgumentParser.__init__, argparse.HelpFormatter.__init__
+        p_takes = "color" in inspect.signature(orig_p_init).parameters
+        f_takes = "color" in inspect.signature(orig_f_init).parameters
+
+        def p_init_314(self, *args, color=True, **kw):
+            self.color = color                    # 3.14 sets it before the help argument is added
+            if p_takes:
+                kw["color"] = color
+            orig_p_init(self, *args, **kw)
+
+        def f_init_314(self, prog, indent_increment=2, max_help_position=24, width=None, color=True):
+            if color:
+                sys.stdout.isatty()               # 3.14 HelpFormatter.__init__ -> _set_color -> can_colorize()
+            orig_f_init(self, prog, indent_increment, max_help_position, width, **({"color": color} if f_takes else {}))
+
+        def get_formatter_314(self):
+            formatter = self.formatter_class(prog=self.prog)     # 3.14: built without the parser's colour switch
+            if getattr(self, "color", True):
+                sys.stdout.isatty()               # then formatter._set_color(self.color)
+            return formatter
+
+        def patches():
+            return (mock.patch.object(argparse.ArgumentParser, "__init__", p_init_314),
+                    mock.patch.object(argparse.HelpFormatter, "__init__", f_init_314),
+                    mock.patch.object(argparse.ArgumentParser, "_get_formatter", get_formatter_314))
+
+        closed = io.StringIO()
+        closed.close()
+        p1, p2, p3 = patches()
+        with p1, p2, p3, contextlib.redirect_stdout(closed):
+            ap = w1h._build_parser_w1h()                       # nothing asks the closed console
+            text = ap.format_help()
+        self.assertIn("EVAL_W1H", text)
+        with tempfile.TemporaryDirectory() as td:
+            full = Path(td) / "full"
+            full.mkdir()
+            argv, patched, _paths = _cli_full_setup(w1h, full)
+            closed, err_buf = io.StringIO(), io.StringIO()
+            closed.close()
+            escaped = None
+            p1, p2, p3 = patches()
+            with mock.patch.object(w1h, "WAVE1H_REUSE_12C", patched), \
+                    mock.patch.object(w1g, "probe_live_ram_budget", return_value=RAM), p1, p2, p3, \
+                    contextlib.redirect_stdout(closed), contextlib.redirect_stderr(err_buf):
+                try:
+                    rc = w1h.main([str(x) for x in argv])
+                except Exception as exc:  # noqa: BLE001 - the finding would be that it escaped
+                    rc, escaped = None, type(exc).__name__
+            self.assertIsNone(escaped)
+            self.assertEqual(rc, 2)
+            obj = json.loads(err_buf.getvalue())
+            self.assertEqual((obj["step"], obj["status"], obj["reason_codes"]),
+                             ("EVAL_W1H", "OUTPUT_WRITE_FAILED", ["output_write_failed:ValueError"]))
+            ev = json.loads((full / "eval.json").read_text(encoding="utf-8"))
+            self.assertTrue(ev["both_go"], ev["tech_reasons"])
 
 
 @unittest.skipUnless(os.environ.get("W1H_HEAVY") == "1", "heavy: real 14c init state (~4.5 GB RAM); set W1H_HEAVY=1")
