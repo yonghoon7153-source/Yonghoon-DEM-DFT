@@ -1,0 +1,13 @@
+pin b0cc396bd7c748f9ac20b864c930e886a5fa813c last change to request 1e7a1a86c515ad9249a03967ec1cafe6faf0fffb
+parent -> pin, target + request: unchanged
+47	22	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+208	0	docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md
+reference 3338 3f3b5ad4525209f2e3918a95d0e5a504ee8c7624031984a8e1e1237a77b1bc94
+historical input 3338 3f3b5ad4525209f2e3918a95d0e5a504ee8c7624031984a8e1e1237a77b1bc94
+current input 3338 324eb6edfb105d409a03d0d414ed7da8d75a09dd4e6b2774f30d217acaeba4b4
+different lines [13]
+7e31387a6 TARGET_HYGIENE_OK docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md cr=0 bom=0 bytes=130409
+b0cc396bd TARGET_HYGIENE_OK docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md cr=0 bom=0 bytes=150178
+=== S1_ through EOF identical 2526 b6e0ebf3bfb25a205995e871e2225f56c404effa4cf32dad755a3d08fc7244a2
+=== S2_ through EOF identical 1067 f96957fa69d70eb39e112a49f096e53f5f02fc827cabeba567ef487b1335833e
+frozen file pins matched 5

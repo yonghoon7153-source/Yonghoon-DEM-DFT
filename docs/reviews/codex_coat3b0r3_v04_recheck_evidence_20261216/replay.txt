@@ -1,0 +1,53 @@
+
+=== S0_SCOPE_AND_FROZEN_PINS ===
+FROZEN_OK scripts/coating_mpm_stage3a.py 4a06dcd79bce bytes=153733
+FROZEN_OK scripts/coating_mpm_stage3b.py b31cb64b7c20 bytes=155972
+FROZEN_OK scripts/coating_mpm_impact_pilot.py 793931b45c6b bytes=34092
+FROZEN_OK scripts/coating_mpm_stage3b_r2.py ab689901ba36 bytes=113358
+FROZEN_OK scripts/coating_mpm_stage3b0_c0_diag.py d3bd6cedc796 bytes=87112
+DIFF_SCOPE_LINES: 2
+  15	0	docs/data/coating_stage3b0_c0_diag_20261215/README.md
+  122	74	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+S404_GREP count=13 all_docs_or_geom_or_reviews=True
+CHECK_DOC_REFS rc=0
+TARGET_HYGIENE_OK docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md cr=0 bom=0 bytes=150178
+TARGET_HYGIENE_OK docs/data/coating_stage3b0_c0_diag_20261215/README.md cr=0 bom=0 bytes=23305
+
+=== S1_REQUEST_ARITHMETIC_AND_CLOSURE ===
+Q1_S_LAST s_last=105318 per_phase=[54962, 6678, 30324, 13354] total=105318
+Q1_S_LAST s_last=105319 per_phase=[54962, 6678, 30324, 13355] total=105319
+Q1_S_LAST s_last=91964 per_phase=[54962, 6678, 30324, 0] total=91964
+Q1_S_LAST s_last=500 per_phase=[500, 0, 0, 0] total=500
+Q1_S_LAST s_last=0 per_phase=[0, 0, 0, 0] total=0
+FROZEN_BEHAVIOR_VERIFIED sanitize_null=True conflation=True rel_pair_nan=ZERO_DENOMINATOR gc1_R_none=True
+PROBE_BOUND R9 lim=531.98723ms ratio=1.17204 at_532.0=35.750858h
+PROBE_BOUND R6 lim=356.57989ms ratio=1.41748 at_356.6=35.752016h
+PROBE_BOUND R3 lim=643.99065ms ratio=2.56001 at_644.0=35.750519h
+S9_MIN P_bar_W pct=6.5954%
+S9_MIN P_dwell pct=18.2300%
+R_HALF_EXACT 1.677518557547885
+DT_HEX_1ULP_VERIFIED c24=True c48=True
+QUANT_VERIFIED k2m18_equal_lt_lim=True k0_splits=True
+DEPTH s101 y_top0=0.5739483047 depth=0.1339483047 round4=0.1339
+DEPTH s202 y_top0=0.5756334926 depth=0.1356334926 round4=0.1356
+DEPTH s404 y_top0=0.5735647495 depth=0.1335647495 round4=0.1336
+S10_S202 d2_pct=1.7657% pass_333=True
+AGY_DT_CE_A pairs=[4.4, 1.34, 0.58] R=1.879 d2_pct=3.19% f2=True
+AGY_DT_CE_B pairs=[4.11, 1.94, 1.13] R=1.606 d2_pct=2.58% f2=False
+C0_README_SUPP_OK r2_ref=77/63 bad=0 env_cpu=48 arm_cpus=[152] probe_has_env=False sec=[('D3', 2, '1.591e-23'), ('D4', 2, '1.528e-23')]
+MARGIN_A r2 tightest=141377 arm=S3B0R2_C24_MU50_DT24_S202
+MARGIN_A C-0 tightest=109936 arm=C0D_D4_C48_DT48H_S202
+
+=== S2_NEW_FINDINGS_COUNTEREXAMPLES ===
+V03_P1_01_R2_CRASH field=u_el_release_start_per_disk pre_san=('u_el_release_start_per_disk[1]', 'nan') exc=TypeError at=coating_mpm_stage3b_r2.py:L593
+V03_P1_01_R2_CRASH field=L_c_theta_total pre_san=('L_c_theta_total', 'nan') exc=TypeError at=coating_mpm_stage3b_r2.py:L594
+V03_P1_01_R2_CRASH field=L_c_jn_per_disk pre_san=('L_c_jn_per_disk[0]', 'inf') exc=TypeError at=coating_mpm_stage3b_r2.py:L611
+V03_P1_01_R2_CRASH field=L_c_jn_total pre_san=('L_c_jn_total', '-inf') exc=TypeError at=coating_mpm_stage3b_r2.py:L612
+V03_P1_01_1A_LC_CORR_NAN cm_compute_lc_jn=0.0 r2_exc=ValueError('non-finite jn') at=coating_mpm_stage3b_r2.py:L215
+V03_P1_01_1C_PINCHED_KE_NAN r2_exc=ValueError('invalid per-disk input at disk 1') at=coating_mpm_stage3b_r2.py:L347
+V03_P1_01_2_KE_CONS_NAN ke_sum=nan flag=False type=bool
+V03_P2_01_PINCH_STATS_NAN P_bar_W=-1.0 tail=nan
+V03_P3_01_SANITIZE_RECURSION single_nan_naive_hits=3
+V03_P3_02_GC1_ORD_R_NONE_UNREACHABLE min_x3=0.434783 ulp=5.551e-17 gt_1e-30=True
+
+VERIFY_COAT3B0R3_V03_RECHECK_ALL_OK

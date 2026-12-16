@@ -1,0 +1,61 @@
+Python 3.12.3 NumPy 2.5.5
+Q1. Actual frozen expressions, no engine
+593 u_el_release_start_per_disk finite/nan/inf/-inf ok TypeError TypeError TypeError
+594 L_c_theta_total finite/nan/inf/-inf ok TypeError TypeError TypeError
+611 L_c_jn_per_disk finite/nan/inf/-inf ok TypeError TypeError TypeError
+612 L_c_jn_total finite/nan/inf/-inf ok TypeError TypeError TypeError
+DWELL x, J 0.52 nan (215, 'non-finite jn')
+DWELL x, J nan 0.01 (215, 'non-finite xy')
+DWELL x, J 0.52 -0.01 (275, 'negative normal impulse jn rejected')
+DWELL x, J 0.521 0.01 (297, 'non-lattice node coordinate (0.521, 0.22) for g=50')
+RELEASE KE nan (347, 'invalid per-disk input at disk 0')
+RELEASE KE -1.0 (347, 'invalid per-disk input at disk 0')
+517 1.0 1.0 True sanitized kp 1.0
+517 1.0 2.0 False sanitized kp 2.0
+517 nan 1.0 False sanitized kp 1.0
+517 inf 1.0 False sanitized kp 1.0
+517 1.0 inf True sanitized kp None
+517 1.0 -inf True sanitized kp None
+517 inf inf False sanitized kp None
+Q2. Eligibility by arithmetic only. All other prerequisites assumed true.
+attempt vectors 19683 admit 512 deny 19171
+would reach 3 eligible False
+same error, different environments False
+same inputs, different error markers False
+additional MemoryError C0 internal errors 1
+projection MemoryError propagated, internal errors 0
+lock wrapper TECH_HOLD locked upstream hash mismatch: ['lock_check_exception:MemoryError'] cause None context None
+additional ArithmeticError C0 internal errors 1
+projection ArithmeticError propagated, internal errors 0
+lock wrapper TECH_HOLD locked upstream hash mismatch: ['lock_check_exception:ArithmeticError'] cause None context None
+Q3. Same-phase swaps, frozen C0 observer
+unit 0x1.0000000000000p-74 Jn 0x1.c61df1bae5643p-69 W 0x1.0000000000000p-74 count/sum/(max,step)/violations (3, '0x1.c000000000000p-72', ('0x1.0000000000000p-72', 3), 0)
+control [1.0, 2.0, 4.0] identity/order/aggregate (True, True, True)
+w only [2.0, 1.0, 4.0] identity/order/aggregate (False, True, True)
+whole rows [2.0, 1.0, 4.0] identity/order/aggregate (True, False, True)
+Kafter+w [2.0, 1.0, 4.0] identity/order/aggregate (True, True, True)
+C0 synthetic positive records: all observer attributes equal
+permutations 6 sequential totals ['0x1.c000000000000p-72'] violations [0]
+permutations 3 sequential totals ['0x1.0000000000000p-56', '0x1.0000000000001p-56'] violations [0]
+limit 0x1.2414307795a50p-55 original 0x1.2414307795a50p-55 permuted 0x1.2414307795a51p-55 same max step 4 violations 0 unchanged phase ledger matches False
+Q4. Scale and sign controls
+(1.01, 1.0, 1.0) R ord sat ga exact printed None False True True True True
+(1.03, 1.0, 1.0) R ord sat ga exact printed None False False True True True
+(1.10332, 1.03332, 1.0) R ord sat ga exact printed 2.1008403361344548 True False True True False
+S9 0.0 ZERO_DENOMINATOR None
+S9 -0.0 ZERO_DENOMINATOR None
+S9 1.0 None 0.5099
+S9 5e-324 None inf
+L1399 finite outlier: guard passes
+L1399 nonfinite: ArithmeticError before exit check
+Q5. Is the load itself nonfinite?
+p [0.1, nan, 0.2] best -1.0 tail nan
+p [0.1, 0.1, 0.1, 0.1, nan] best 0.10000000000000005 tail nan
+p [0.1, nan, 0.2, 0.2, 0.2] best -1.0 tail nan
+nan J: calls,positive 5 4
+nan Kafter only: sum nan normal loads unchanged True W/2,W,2W 0.10000000000000005 0.10000000000000002 0.1
+saved 0x1.999999999999bp-4 bit_equal True
+saved 0x1.999999999999cp-4 bit_equal False
+subtrees containing NaN [(0, True), (1, True), (2, True)]
+min spacing for near-zero d2 and order guard 5.551115123125783e-17 synthetic dict only True None
+ALL ASSERTIONS PASSED; simulation steps = 0

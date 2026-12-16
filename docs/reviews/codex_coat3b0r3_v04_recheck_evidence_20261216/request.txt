@@ -1,0 +1,8 @@
+(1) S10 d2_rel 0.033320 | 0.05/1.5 True | 0.0333 False
+    S9 s404=0 denominator ZERO_DENOMINATOR
+(2) (1.01, 1.0, 1.0) R None ord_ok False sat_ok True ga_ok True
+(2) (1.03, 1.0, 1.0) R None ord_ok False sat_ok False ga_ok True
+(3) [0.1, nan, 0.2] P_bar_W -1.0 tail nan
+(3) [0.1, 0.1, 0.1, 0.1, nan] P_bar_W 0.10000000000000005 tail nan
+(4) L517-form False bool
+(5) MemoryError is Exception True | ArithmeticError is Exception True

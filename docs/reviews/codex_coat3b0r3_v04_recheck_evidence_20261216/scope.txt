@@ -1,0 +1,8 @@
+old 7e31387a6182e237e2b3d037970704b3dd774055 new b0cc396bd7c748f9ac20b864c930e886a5fa813c parent 1e7a1a86c515ad9249a03967ec1cafe6faf0fffb
+frozen scope unchanged (section 6 exclusions)
+47	22	docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+208	0	docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md
+registration 7e31387a6 130409 d5ac6c065dc63b1692b5007d090b5617ac1082836b77489e7427756a3319ca1d
+registration b0cc396bd 150178 8c687d1a693a1ae7349cc4d8f3a9be5afe8928db6c06d61b56de2296c97957b6
+request.py = L80-103; request, target, C0 README, previous verifier and baseline output match pin
+scan_text added lines 47 missing [] bad_sha [] bad_hash []
