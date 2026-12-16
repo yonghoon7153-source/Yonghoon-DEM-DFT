@@ -16,7 +16,7 @@
   python3 tools/wad/gb_relax_parent_proofs.py legacy --dir <회수 폴더> --check    # 쓰지 않고 다시 내서 파일과 같은지만
   python3 tools/wad/gb_relax_parent_proofs.py redaction --dir <회수 폴더>         # 영수증 · 사후 검사의 OUT 결속을 하나씩 (직접 일치 · 가림 증명 · 거부)
   python3 tools/wad/gb_relax_parent_proofs.py --selftest                          # 양성 + 음성 (허용 목록 하나씩 어기기)
-  끝 코드: 0 = 통과 · 2 = 거부 (쓴 것 없음)
+  끝 코드: 0 = 통과 · 2 = 거부 (쓴 것 없음) · 3 = redaction --dir 에 볼 영수증 · 사후 검사가 0 개 (판정 아님 · 2026-12-16 리뷰 GL R10)
 
 허용 목록 (① · 하나라도 어기면 증명을 안 낸다):
   · 폴더 = 저장소 안 · 맨 위 보통 파일만 · 이름 = 필수 15 (01 · 02 의 .in · .out · manifest.json · R0.txt · SHA256SUMS · PSEUDO_SHA256 · done.txt ·
@@ -27,14 +27,15 @@
   · manifest = relax · 이름 010_0.25 · 상태 01_gb_relax (gb · relax) → 02_open_relax (open · relax) 둘 다 여기서 · 다시 돌리기 아님.
   · SHA256SUMS sha256 = efee2118… (승인 검수본) + 그 안의 입력 · manifest · R0.txt 가 지금 바이트와 일치 (02 .in = 봉인 입력).
   · PSEUDO_SHA256 = 정본 바이트 (sha256 c307ced3… = gb_rigid_separation.CANONICAL_PSEUDO_SHA256).
-  · done.txt = 'RC=N WALL_S=S' 한 줄 (N > 0) · STOPPED.txt = 'STOP 02_open_relax rc=N (…)' 한 줄 · 같은 N · _verify_parent_stopped 통과.
+  · done.txt = 'RC=4 WALL_S=S' 한 줄 (4 = 실행기 카드 R1 정지 · 다른 끝 코드 거부 · 리뷰 GL R10) · STOPPED.txt = 'STOP 02_open_relax rc=N (…)' 한 줄 · 같은 N · _verify_parent_stopped 통과.
   · collect_402147.txt = 회수 블록의 8 줄 그대로: JOB=402147 gbrlx010 · 010_0.25 · VERDICT=EXIT_STOP · DONE · STOPPED = 두 파일 줄 ·
-    SEAL = efee2118… · PSEUDO_NOW=ok · EXIT_LEFT · SKIPPED 꼴 (pseudo_local 없음).
-  · sacct_402147.txt 필수 (없으면 거부 — 잡 폴더 밖 유일한 증인): 머리 줄 · 402147|gbrlx010|FAILED|N:0 한 줄 · 402147.batch FAILED N:0 한 줄 ·
-    나머지 하위 단계는 COMPLETED 0:0 만 · 다른 잡 번호 없음.
+    SEAL = efee2118… · PSEUDO_NOW=ok · EXIT_LEFT=없음 (QE 가 EXIT 를 먹고 지운다) · SKIPPED 꼴 (pseudo_local · 링크 (l) · 영수증 · 사후 검사 · 오염 표지 없음).
+  · sacct_402147.txt 필수 (없으면 거부 — 잡 폴더 밖 유일한 증인): 머리 줄 · 402147|gbrlx010|FAILED|N:0 한 줄 · 402147.batch|batch|FAILED|N:0 한 줄 ·
+    그 밖은 402147.extern|extern|COMPLETED|0:0 하나까지 · JobID 중복 없음 · Elapsed · Start · End 빈칸 없음 (2026-12-16 리뷰 GL R10).
   · chain.log = 시작 01 → 끝 01 (relax) → 시작 02 → 멈춤 02 rc=N 네 줄 (이어 돌리기 · 탐침 · 건너뜀 없음 · 시각 역순 없음).
-  · 02 .out 에 'Program stopped by user request' + 'JOB DONE' (EXIT 정지).
-  · 01 · 02 .out 의 PP 줄 = 넷 · 이름 = PSEUDO_SHA256 · 폴더 = ~/work/pseudo (옛 실행기 · 가림 뒤) · MD5 = 정본 MD5 표 (아래).
+  · 01 .out 에 'JOB DONE' (멈춤 줄 없음) · 02 .out 에 'Program stopped by user request' 한 번 → 그 뒤 'JOB DONE' 한 번 (EXIT 정지).
+  · 01 · 02 .out 의 PP 줄 = 넷 · 이름 = PSEUDO_SHA256 · 원소 ↔ UPF = 봉인 입력의 ATOMIC_SPECIES · 폴더 = ~/work/pseudo (옛 실행기 · 가림 뒤) ·
+    MD5 = 정본 MD5 표 (아래) · 'PseudoPot. #' 머리는 빈칸 너그럽게 세어 다 읽혀야 한다.
   · R0 (gb_rigid_separation._r0_state) 통과.
 
 정본 PP MD5 표 (QE 가 실행 때 .out 에 찍는 MD5 — 실행 중 PP 의 증인): 저장소 db/raw/b2o3_bo_stage9_dft_2026_11_20/dft_plan.json 이
@@ -50,11 +51,15 @@
   · 회수 폴더가 ibb 에서 push 된 그 커밋과 같은지는 git 이 본다 — 이 도구는 폴더 바이트 · RAW_SHA256SUMS 만 본다 (사본 폴더를 RAW 까지
     다시 만들어 넣는 위조는 못 막는다 · 커밋 검토 몫).
   · ② 는 회수 블록 v2 가 그 자리에서 대조했다는 기록을 믿는다 (원본은 ibb 에만 있다) · 가림이 홈 경로 바꾸기뿐이었는지는 다시 못 본다 ·
-    받는 키는 OUT_SHA256 하나뿐이다 (IN · PP · RUNTIME 은 가림이 안 바꾼다 — 다르면 오늘처럼 거부).
+    받는 키는 OUT_SHA256 하나뿐이다 (IN · PP · RUNTIME 은 가림이 안 바꾼다 — 다르면 오늘처럼 거부) · JOB 줄은 폴더 이름 (<이름>_<번호>) 과만 견준다.
+  · 다시 돌리기 발급 한도는 장부 (부모 폴더 rerun_ledger.json · 저장소 공용 장부) 가 지킨다 — 둘 다 지우면 이 도구도 못 막는다
+    (리뷰 GL R9: 공용 장부 하나 · 한 사람이 발급 · 새 입력과 rerun_ledger.json 을 같은 커밋에).
   · 402147 밖의 옛 실행기 잡은 받지 않는다 (허용 목록이 잡 번호 · 봉인 · 상태를 박았다).
 """
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -69,6 +74,7 @@ REDACTION_PROOF_FILE = "redaction_proof.txt"
 LEGACY_SCHEMA = "gb_relax legacy-parent proof v1"
 REDACTION_SCHEMA = "gb_relax redaction-proof v1"
 LEGACY_FAILED_TAG = "02_open_relax"
+LEGACY_RC = 4   # 실행기 카드 R1 정지 끝 코드 (402147 done RC=4 · sacct FAILED 4:0) — 다른 끝 코드 (137 = 죽임 등) 는 받지 않는다 (리뷰 GL R10)
 LEGACY_CARRIED_TAGS = ("01_gb_relax",)
 LEGACY_PP_DIR = "~/work/pseudo"   # 옛 실행기 ESPRESSO_PSEUDO=$HOME/work/pseudo · 회수 블록이 $HOME → ~
 OLD_RUNNER_SHA256 = "f39bac4b637808da5c663826e1ce1f3c327d90a8587b194a8de956dd2cf79f79"   # 기록만 (폴더에서 확인 못 함)
@@ -84,7 +90,10 @@ LEGACY_REQUIRED = ("01_gb_relax.in", "01_gb_relax.out", "02_open_relax.in", "02_
                    "RAW_SHA256SUMS")
 LEGACY_OPTIONAL = ("01_gb_relax.err", "02_open_relax.err", "gpumem.csv", "node.txt", "exit_stop.log", "running.txt")
 LATER_WRITTEN = (LEGACY_PROOF_FILE, "rerun_ledger.json", "stress_ledger.json")   # 회수 뒤 도구가 그 폴더에 쓰는 파일 (RAW_SHA256SUMS 밖)
+CURRENT_LATER_WRITTEN = ("rerun_ledger.json", "stress_ledger.json")   # 현행 실행기 회수 폴더 — 구 러너 증명은 회수 뒤에도 생기지 않는다 (리뷰 GL R9)
 PP_BLOCK_RE = re.compile(r"PseudoPot\. #\s*(\d+) for (\S+)\s+read from file:\n\s*(\S+)\n\s*MD5 check sum: (\S+)")
+PP_HEAD_RE = re.compile(r"PseudoPot\.\s*#")   # 머리는 빈칸 너그럽게 센다 — 다 읽혀야 한다 (리뷰 GL R7 · R10)
+SPECIES_RE = re.compile(r"[ \t]*([A-Z][a-z]?)[ \t]+[0-9.]+[ \t]+(\S+)[ \t]*")
 BOUND_RE = re.compile(r"BOUND ([A-Za-z0-9_.-]+\.(?:receipt|postcheck)) (OUT_SHA256) ([A-Za-z0-9_.-]+\.out) raw=([0-9a-f]{64}) red=([0-9a-f]{64})")
 CANNOT_PROVE = [
     "어느 실행기가 돌았는지 — 폴더에 실행기 sha256 이 없다 (제출 블록 고정값 f39bac4b… 는 기록 · PP 경로 ~/work/pseudo 와 영수증 없음이 옛 실행기 꼴과 맞을 뿐)",
@@ -115,9 +124,9 @@ def _dumps(proof):
     return (json.dumps(proof, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode("utf-8")
 
 
-def raw_sums(d):
-    """RAW_SHA256SUMS 전수 대조 → ({이름: sha256}, None) 또는 (None, 까닭) — 맨 위 보통 파일만 · 회수 뒤 도구가 쓰는 3 을 뺀 파일 전부가 목록에 있고
-    전부 지금 바이트와 같아야 한다 (회수 뒤 더하거나 바꾼 파일 거부)."""
+def raw_sums(d, later=LATER_WRITTEN):
+    """RAW_SHA256SUMS 전수 대조 → ({이름: sha256}, None) 또는 (None, 까닭) — 맨 위 보통 파일만 · 회수 뒤 도구가 쓰는 파일 (later) 을 뺀 파일 전부가
+    목록에 있고 전부 지금 바이트와 같아야 한다 (회수 뒤 더하거나 바꾼 파일 거부). 현행 실행기 회수 폴더는 later = CURRENT_LATER_WRITTEN (구 러너 증명 빼지 않음)."""
     names = sorted(os.listdir(d))
     for n in names:
         p = os.path.join(d, n)
@@ -134,7 +143,7 @@ def raw_sums(d):
         listed[m.group(2)] = m.group(1)
     if list(listed) != sorted(listed):  # RS-04
         return None, "RAW_SHA256SUMS 가 이름 순 (C) 이 아니다 (회수 블록 꼴 아님)"
-    want = set(names) - {"RAW_SHA256SUMS"} - set(LATER_WRITTEN)
+    want = set(names) - {"RAW_SHA256SUMS"} - set(later)
     if set(listed) != want:  # RS-05
         return None, (f"RAW_SHA256SUMS 목록 ≠ 폴더 파일 (목록에 없음 {sorted(want - set(listed))} · 폴더에 없음 {sorted(set(listed) - want)}) — "
                       "회수 뒤 더하거나 뺀 파일")
@@ -145,11 +154,27 @@ def raw_sums(d):
 
 
 def pp_blocks(txt):
-    """QE 출력의 PP 줄 → [(파일 이름, 폴더, md5)] · 'PseudoPot. #' 수와 다 읽은 블록 수가 다르면 None."""
+    """QE 출력의 PP 줄 → [(파일 이름, 폴더, md5, 원소)] · 'PseudoPot. #' 머리 수 (빈칸 너그럽게) 와 다 읽은 블록 수가 다르면 None."""
     bl = PP_BLOCK_RE.findall(txt)
-    if txt.count("PseudoPot. #") != len(bl):
+    if len(PP_HEAD_RE.findall(txt)) != len(bl):
         return None
-    return [(os.path.basename(p), os.path.dirname(p), m) for _, _, p, m in bl]
+    return [(os.path.basename(p), os.path.dirname(p), m, e) for _, e, p, m in bl]
+
+
+def species_map(in_txt):
+    """입력 ATOMIC_SPECIES → {원소: UPF 파일} (다음 줄부터 꼴이 맞는 줄까지) · 없거나 원소가 겹치면 None."""
+    ls = in_txt.split("\n")
+    if [x.strip() for x in ls].count("ATOMIC_SPECIES") != 1:
+        return None
+    sp = {}
+    for ln in ls[[x.strip() for x in ls].index("ATOMIC_SPECIES") + 1:]:
+        m = SPECIES_RE.fullmatch(ln)
+        if not m:
+            break
+        if m.group(1) in sp:
+            return None
+        sp[m.group(1)] = m.group(2)
+    return sp or None
 
 
 def derive_legacy(g, d):
@@ -191,6 +216,8 @@ def derive_legacy(g, d):
     if not m_d:  # LG-09
         return None, "done.txt 가 'RC=N WALL_S=S' 한 줄 (N > 0) 이 아니다"
     rc = int(m_d.group(1))
+    if rc != LEGACY_RC:  # LG-47
+        return None, f"done RC={rc} ≠ RC={LEGACY_RC} (402147 은 실행기 카드 R1 정지 rc={LEGACY_RC} 로 끝났다 — 다른 끝 코드는 EXIT 정지 증명으로 안 받는다)"
     sl = _lines(os.path.join(d, "STOPPED.txt"))
     m_s = re.fullmatch(rf"STOP {LEGACY_FAILED_TAG} rc=([1-9][0-9]*) \((.+)\)", sl[0]) if sl and len(sl) == 1 else None
     if not m_s or int(m_s.group(1)) != rc:  # LG-10
@@ -217,20 +244,29 @@ def derive_legacy(g, d):
     m_k = re.fullmatch(r"SKIPPED=(없음|(?:[A-Za-z0-9_.-]+\([a-zA-Z]\) )+)", cl[7])
     if not m_x or not m_k or "pseudo_local(" in cl[7]:  # LG-18
         return None, "collect EXIT_LEFT · SKIPPED 줄 꼴 오류 (또는 pseudo_local 이 있었다 = 옛 실행기 폴더 아님)"
+    if m_x.group(1) != "없음":  # LG-40
+        return None, f"collect {cl[6][:60]} ≠ EXIT_LEFT=없음 (QE 는 EXIT 를 먹고 지운다 — 남은 EXIT 는 받지 않는다)"
+    sk = re.findall(r"([A-Za-z0-9_.-]+)\(([a-zA-Z])\) ", m_k.group(1)) if m_k.group(1) != "없음" else []
+    if any(t == "l" or n.endswith((".tainted", ".receipt", ".postcheck")) for n, t in sk):  # LG-41
+        return None, f"collect SKIPPED 에 링크 (l) · 영수증 · 사후 검사 · 오염 표지 ({cl[7][:80]}) — 옛 실행기 폴더 꼴이 아니다"
     sa = _lines(os.path.join(d, "sacct_402147.txt"))
     rows = [r.split("|") for r in sa[1:]] if sa and sa[0] == SACCT_HEADER else None
     if rows is None or any(len(r) != 7 for r in rows):  # LG-19
         return None, "sacct_402147.txt 머리 줄 · 칸 수 꼴 오류"
+    if len({r[0] for r in rows}) != len(rows):  # LG-42
+        return None, "sacct JobID 중복 (같은 잡 · 하위 단계 줄이 둘)"
+    if any(not r[4] or not r[5] or not r[6] for r in rows):  # LG-43
+        return None, "sacct Elapsed · Start · End 빈칸 (끝난 잡 기록이 아니다)"
     jid = g.LEGACY_010_JOB_ID
     job = [r for r in rows if r[0] == jid]
     batch = [r for r in rows if r[0] == jid + ".batch"]
     other = [r for r in rows if r[0] not in (jid, jid + ".batch")]
     if len(job) != 1 or job[0][1:4] != [g.LEGACY_010_JOB_NAME, "FAILED", f"{rc}:0"]:  # LG-20
         return None, f"sacct 잡 줄 ≠ {jid}|{g.LEGACY_010_JOB_NAME}|FAILED|{rc}:0 (done RC={rc} 와 맞는 Slurm 기록이 아니다)"
-    if len(batch) != 1 or batch[0][2:4] != ["FAILED", f"{rc}:0"]:  # LG-21
-        return None, f"sacct {jid}.batch 줄 ≠ FAILED {rc}:0"
-    if any(not re.fullmatch(rf"{jid}\.[A-Za-z0-9_]+", r[0]) or r[2:4] != ["COMPLETED", "0:0"] for r in other):  # LG-22
-        return None, "sacct 에 다른 잡 번호 또는 COMPLETED 0:0 아닌 하위 단계가 있다"
+    if len(batch) != 1 or batch[0][1:4] != ["batch", "FAILED", f"{rc}:0"]:  # LG-21
+        return None, f"sacct {jid}.batch 줄 ≠ batch|FAILED|{rc}:0"
+    if any(r[:4] != [f"{jid}.extern", "extern", "COMPLETED", "0:0"] for r in other):  # LG-22
+        return None, f"sacct 에 다른 잡 번호 또는 {jid}.extern|extern|COMPLETED|0:0 아닌 하위 단계가 있다 (옛 실행기는 srun 단계가 없다)"
     ch = _lines(os.path.join(d, "chain.log"))
     ts_ = r"\[(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\] "
     pats = [ts_ + r"시작 01_gb_relax \(gpumem 줄 \d+\)", ts_ + r"끝 01_gb_relax \(relax · gpumem 줄 \d+\)",
@@ -243,12 +279,20 @@ def derive_legacy(g, d):
     o2 = open(os.path.join(d, "02_open_relax.out"), encoding="utf-8", errors="replace").read()
     if "Program stopped by user request" not in o2 or "JOB DONE" not in o2:  # LG-25
         return None, "02_open_relax.out 에 'Program stopped by user request' + 'JOB DONE' (EXIT 정지) 이 없다"
+    if o2.count("Program stopped by user request") != 1 or o2.count("JOB DONE") != 1 or o2.index("Program stopped by user request") > o2.index("JOB DONE"):  # LG-45
+        return None, "02_open_relax.out 의 'Program stopped by user request' → 'JOB DONE' 이 한 번씩 그 차례가 아니다"
+    o1 = open(os.path.join(d, "01_gb_relax.out"), encoding="utf-8", errors="replace").read()
+    if o1.count("JOB DONE") != 1 or "Program stopped by user request" in o1:  # LG-46
+        return None, "01_gb_relax.out 이 'JOB DONE' 한 번으로 끝난 출력이 아니다 (멈춤 줄 · 끝 줄 없음)"
     for t in ("01_gb_relax", "02_open_relax"):
         bl = pp_blocks(open(os.path.join(d, t + ".out"), encoding="utf-8", errors="replace").read())
         if bl is None or sorted(b[0] for b in bl) != sorted(g.PSEUDO_SHA256) or {b[1] for b in bl} != {LEGACY_PP_DIR}:  # LG-26
             return None, f"{t}.out PP 줄 ≠ 정본 네 파일 · 폴더 {LEGACY_PP_DIR} (옛 실행기 꼴 아님)"
         if {b[0]: b[2] for b in bl} != CANONICAL_PP_MD5:  # LG-27
             return None, f"{t}.out PP MD5 ≠ 정본 MD5 표 (실행 때 읽은 PP 가 정본이 아니다)"
+        sp = species_map(open(os.path.join(d, t + ".in"), encoding="utf-8", errors="replace").read())
+        if sp is None or {b[3]: b[0] for b in bl} != sp:  # LG-44
+            return None, f"{t}.out PP 원소 ↔ UPF ≠ 봉인 입력 ATOMIC_SPECIES (원소마다 그 UPF 를 읽었어야 한다)"
     r0 = g._r0_state(d, man)
     if r0.get("pass") is not True:  # LG-28
         return None, f"R0 게이트 미통과 ({r0.get('note') or r0.get('result')})"
@@ -346,9 +390,12 @@ def read_redaction(d):
         if not m or (m.group(1), m.group(3)) in bound:  # RD-03
             return None, f"redaction_proof.txt 줄 꼴 오류 또는 중복 ({ln[:60]})"
         bound[(m.group(1), m.group(3))] = (m.group(4), m.group(5))
-    listed, why = raw_sums(d)
+    listed, why = raw_sums(d, later=CURRENT_LATER_WRITTEN)
     if listed is None:  # RD-04
         return None, why
+    jid, jname = ls[1][4:].split(" ", 1)
+    if f"{jname}_{jid}" != os.path.basename(os.path.abspath(d)):  # RD-10
+        return None, f"redaction_proof.txt {ls[1]} ≠ 폴더 이름 {os.path.basename(os.path.abspath(d))} (회수 블록은 <이름>_<번호> 폴더에 그 잡 증명을 쓴다)"
     return bound, None
 
 
@@ -363,6 +410,8 @@ def redaction_accepts(g, d, rec, key, target, recorded):
     if (rec, target) not in bound or not os.path.isfile(os.path.join(d, rec)) or not os.path.isfile(tp):  # RD-07
         return False, f"{rec} → {target} 결속 줄 없음"
     raw, red = bound[(rec, target)]
+    if raw == red:  # RD-11
+        return False, f"증명 원본 sha256 = 가린 본 sha256 ({rec} → {target}) — 가림이 바꾼 게 없는 결속 줄은 받지 않는다"
     if raw != recorded:  # RD-08
         return False, f"증명 원본 sha256 ≠ {rec} 의 {key}"
     if red != g._sha_file(tp):  # RD-09
@@ -380,14 +429,21 @@ def _rec_kv(path):
 
 
 def check_redaction_folder(g, d):
-    """폴더의 영수증 · 사후 검사마다 OUT 결속 → [(영수증, '직접 일치' | '가림 증명' | '거부: …')]."""
+    """폴더의 영수증 · 사후 검사마다 OUT 결속 → [(영수증, '직접 일치' | '가림 증명' | '거부: …')] — STEP = 파일 이름 줄기 ·
+    대상 .out 의 실제 경로가 이 폴더 안일 때만 본다 (리뷰 GL R10 · 경로 탈출 거부)."""
     out = []
     for fn in sorted(os.listdir(d)):
         if not (fn.endswith(".receipt") or fn.endswith(".postcheck")):
             continue
         kv = _rec_kv(os.path.join(d, fn))
-        tgt = f"{kv.get('STEP', '')}.out"
+        if kv.get("STEP") != fn.rsplit(".", 1)[0]:  # RD-12
+            out.append((fn, f"거부: STEP={kv.get('STEP', '')[:40]} ≠ 파일 이름 {fn.rsplit('.', 1)[0]}"))
+            continue
+        tgt = f"{kv['STEP']}.out"
         tp = os.path.join(d, tgt)
+        if os.path.lexists(tp) and os.path.dirname(os.path.realpath(tp)) != os.path.realpath(d):  # RD-13
+            out.append((fn, f"거부: {tgt} 의 실제 경로가 폴더 밖"))
+            continue
         if os.path.isfile(tp) and kv.get("OUT_SHA256") == g._sha_file(tp):
             out.append((fn, "직접 일치"))
             continue
@@ -511,6 +567,18 @@ def selftest():
     chk("실물 QE 출력 (R0 탐침 401922 · 옛 실행기) PP 줄 = 넷 · ~/work/pseudo · 정본 MD5", bl is not None and len(bl) == 4
         and {b[1] for b in bl} == {LEGACY_PP_DIR} and {b[0]: b[2] for b in bl} == CANONICAL_PP_MD5)
 
+    real_in = open(os.path.join(real_root, "db", "inputs", "dem_req03_gb_relax_2026_12_08", "010_0.25", "02_open_relax.in"), encoding="utf-8").read()
+    chk("species_map 실물 봉인 입력 = 네 원소 ↔ 정본 UPF", species_map(real_in) == {"Cl": "cl_pbe_v1.4.uspp.F.UPF", "Li": "li_pbe_v1.4.uspp.F.UPF",
+                                                                          "P": "P.pbe-n-rrkjus_psl.1.0.0.UPF", "S": "s_pbe_v1.4.uspp.F.UPF"})
+    chk("species_map 음성 — 블록 없음 · 둘 · 원소 겹침 · 빈 블록 → None",
+        species_map(real_in.replace("ATOMIC_SPECIES", "ATOMIC_SPECIEZ")) is None
+        and species_map(real_in + "ATOMIC_SPECIES\n  Li 6.94 li.UPF\n") is None
+        and species_map(real_in.replace("  Li ", "  Cl ", 1)) is None
+        and species_map("ATOMIC_SPECIES\nATOMIC_POSITIONS crystal\n") is None)
+    chk("pp_blocks 음성 — 머리 빈칸 둘 (PseudoPot.  #) 블록은 셈에 들고 읽히지 않으면 None",
+        pp_blocks("     PseudoPot.  # 1 for Li read from file:\n     /x/li.UPF\n     MD5 check sum: ab\n") is None
+        and pp_blocks("     PseudoPot. # 1 for Li read from file:\n     /x/li.UPF\n     MD5 check sum: ab\n") == [("li.UPF", "/x", "ab", "Li")])
+
     T = tempfile.mkdtemp(prefix="gbproofs_st_")
     orig_root = g._repo_root
     try:
@@ -598,6 +666,42 @@ def selftest():
             ("LG-26 PP 하나 빠짐", lambda x: _edit(os.path.join(x, "02_open_relax.out"), "MD5 check sum: 88d86576ff6df21479756cfb9bdac1df", "MD5 check sum Not computed"), True, "PP 줄"),
             ("LG-27 MD5 다름", lambda x: _edit(os.path.join(x, "02_open_relax.out"), "fc6f6913ecf08c9257cb748ef0700058", "0123456789abcdef0123456789abcdef"), True, "MD5"),
             ("LG-28 R0 걸림", lambda x: _write(os.path.join(x, "r0_gate.txt"), "NGPU=3 PER_CARD_GB=16.94 LIMIT_GB=23 RESULT=넘음 BASIS=x\n"), True, "R0"),
+            # 2026-12-16 리뷰 GL R10 — 구 러너 증명 조이기
+            ("LG-40 EXIT 남음", lambda x: _edit(os.path.join(x, "collect_402147.txt"), "EXIT_LEFT=없음", "EXIT_LEFT=02_open_relax.EXIT "), True, "EXIT_LEFT=없음"),
+            ("LG-41 SKIPPED 링크 (l)", lambda x: _edit(os.path.join(x, "collect_402147.txt"), "SKIPPED=tmp_02_open_relax(d) ", "SKIPPED=pseudo(l) tmp_02_open_relax(d) "), True, "SKIPPED 에 링크"),
+            ("LG-41 SKIPPED 영수증", lambda x: _edit(os.path.join(x, "collect_402147.txt"), "SKIPPED=tmp_02_open_relax(d) ", "SKIPPED=01_gb_relax.receipt(f) tmp_02_open_relax(d) "), True, "SKIPPED 에 링크"),
+            ("LG-41 SKIPPED 사후 검사", lambda x: _edit(os.path.join(x, "collect_402147.txt"), "SKIPPED=tmp_02_open_relax(d) ", "SKIPPED=tmp_02_open_relax(d) 02_open_relax.postcheck(f) "), True, "SKIPPED 에 링크"),
+            ("LG-41 SKIPPED 오염 표지", lambda x: _edit(os.path.join(x, "collect_402147.txt"), "SKIPPED=tmp_02_open_relax(d) ", "SKIPPED=02_open_relax.tainted(f) tmp_02_open_relax(d) "), True, "SKIPPED 에 링크"),
+            ("LG-42 extern 줄 둘", lambda x: _write(os.path.join(x, "sacct_402147.txt"), open(os.path.join(x, "sacct_402147.txt")).read()
+                                                     + "402147.extern|extern|COMPLETED|0:0|5-23:46:11|2026-12-09T19:55:22|2026-12-15T19:41:33\n"), True, "중복"),
+            ("LG-43 잡 줄 End 빈칸", lambda x: _edit(os.path.join(x, "sacct_402147.txt"), "402147|gbrlx010|FAILED|4:0|5-23:46:11|2026-12-09T19:55:22|2026-12-15T19:41:33",
+                                                    "402147|gbrlx010|FAILED|4:0|5-23:46:11|2026-12-09T19:55:22|"), True, "빈칸"),
+            ("LG-43 batch 줄 Start 빈칸", lambda x: _edit(os.path.join(x, "sacct_402147.txt"), "402147.batch|batch|FAILED|4:0|5-23:46:11|2026-12-09T19:55:22|",
+                                                        "402147.batch|batch|FAILED|4:0|5-23:46:11||"), True, "빈칸"),
+            ("LG-43 extern 줄 Elapsed 빈칸", lambda x: _edit(os.path.join(x, "sacct_402147.txt"), "402147.extern|extern|COMPLETED|0:0|5-23:46:11|",
+                                                           "402147.extern|extern|COMPLETED|0:0||"), True, "빈칸"),
+            ("LG-21 batch 이름 다름", lambda x: _edit(os.path.join(x, "sacct_402147.txt"), "402147.batch|batch|", "402147.batch|bash|"), True, "batch"),
+            ("LG-22 srun 단계 (402147.0)", lambda x: _write(os.path.join(x, "sacct_402147.txt"), open(os.path.join(x, "sacct_402147.txt")).read()
+                                                            + "402147.0|pw.x|COMPLETED|0:0|1-00:00:00|2026-12-09T19:55:30|2026-12-10T19:55:30\n"), True, "하위 단계"),
+            ("LG-22 extern 이름 다름", lambda x: _edit(os.path.join(x, "sacct_402147.txt"), "402147.extern|extern|", "402147.extern|ext|"), True, "하위 단계"),
+            ("LG-44 원소 이름 다름 (Li → Na)", lambda x: _edit(os.path.join(x, "01_gb_relax.out"), "for Li read", "for Na read"), True, "원소 ↔ UPF"),
+            ("LG-44 두 원소 UPF 맞바꿈 (이름 · MD5 표 그대로)", lambda x: (_edit(os.path.join(x, "02_open_relax.out"), "for Li read", "for XX read"),
+                                                                    _edit(os.path.join(x, "02_open_relax.out"), "for S  read", "for Li read"),
+                                                                    _edit(os.path.join(x, "02_open_relax.out"), "for XX read", "for S  read")), True, "원소 ↔ UPF"),
+            ("LG-45 멈춤 줄이 JOB DONE 뒤", lambda x: _edit(os.path.join(x, "02_open_relax.out"), "     Program stopped by user request\n\n   JOB DONE.\n",
+                                                          "   JOB DONE.\n     Program stopped by user request\n"), True, "차례"),
+            ("LG-45 JOB DONE 둘", lambda x: _write(os.path.join(x, "02_open_relax.out"), open(os.path.join(x, "02_open_relax.out")).read() + "   JOB DONE.\n"), True, "차례"),
+            ("LG-45 멈춤 줄 둘", lambda x: _edit(os.path.join(x, "02_open_relax.out"), "     Program stopped by user request\n",
+                                                 "     Program stopped by user request\n     Program stopped by user request\n"), True, "차례"),
+            ("LG-47 RC=137 (done · STOPPED · collect · sacct · chain 다 맞춤)", lambda x: (
+                _edit(os.path.join(x, "done.txt"), "RC=4 ", "RC=137 "), _edit(os.path.join(x, "STOPPED.txt"), "rc=4 (", "rc=137 ("),
+                _edit(os.path.join(x, "collect_402147.txt"), "RC=4 ", "RC=137 "), _edit(os.path.join(x, "collect_402147.txt"), "rc=4 (", "rc=137 ("),
+                _edit(os.path.join(x, "sacct_402147.txt"), "FAILED|4:0", "FAILED|137:0"), _edit(os.path.join(x, "chain.log"), "rc=4\n", "rc=137\n")), True, "RC=4"),
+            ("LG-46 01 끝 줄 없음", lambda x: _edit(os.path.join(x, "01_gb_relax.out"), "JOB DONE", "JOB  DONE"), True, "01_gb_relax.out 이"),
+            ("LG-46 01 멈춤 줄", lambda x: _edit(os.path.join(x, "01_gb_relax.out"), "     bfgs converged", "     Program stopped by user request\n     bfgs converged"), True, "01_gb_relax.out 이"),
+            ("LG-26 PP 머리 빈칸 둘 (다섯째 블록)", lambda x: _edit(os.path.join(x, "01_gb_relax.out"), "     bfgs converged",
+                                                                   "     PseudoPot.  # 5 for Li read from file:\n     ~/work/elsewhere/li_pbe_v1.4.uspp.F.UPF\n"
+                                                                   "     MD5 check sum: 0123456789abcdef0123456789abcdef\n     bfgs converged"), True, "PP 줄"),
         ]
         for i, (name, fn, rer, key) in enumerate(negs):
             x = os.path.join(T, "db", "raw", "st", f"neg{i:02d}")
@@ -644,13 +748,42 @@ def selftest():
             ("RS-01 폴더 (tmp_* · 회수 블록은 맨 위 보통 파일만)", lambda x: os.makedirs(os.path.join(x, "tmp_03_gb_relax")), "보통 파일이 아닌"),
             ("RS-06 회수 뒤 .out 바뀜 (증명 · RAW 그대로)", lambda x: _edit(os.path.join(x, "03_gb_relax.out"), "JOB DONE", "JOB DONE!"), "RAW_SHA256SUMS 불일치"),
             ("RD-01 증명 없음", lambda x: (os.unlink(os.path.join(x, REDACTION_PROOF_FILE)), _reraw(x)), "없음"),
+            # 2026-12-16 리뷰 GL R9 · R10
+            ("RD-10 JOB 번호 ≠ 폴더 이름", lambda x: (_edit(os.path.join(x, REDACTION_PROOF_FILE), "JOB=77 gbrlx111", "JOB=78 gbrlx111"), _reraw(x)), "폴더 이름"),
+            ("RD-10 JOB 이름 ≠ 폴더 이름", lambda x: (_edit(os.path.join(x, REDACTION_PROOF_FILE), "JOB=77 gbrlx111", "JOB=77 gbrlx110"), _reraw(x)), "폴더 이름"),
+            ("RS-05 현행 폴더에 구 러너 증명 (RAW 밖 · R9)", lambda x: (_write(os.path.join(x, LEGACY_PROOF_FILE), "{}\n"), _reraw(x)), "목록에 없음"),
         ]
         for i, (name, fn, key) in enumerate(rneg):
-            x = os.path.join(T, "db", "raw", "st", f"rneg{i:02d}")
+            x = os.path.join(T, "db", "raw", "st", f"rneg{i:02d}", "gbrlx111_77")
             shutil.copytree(r, x)
             fn(x)
             ok_r, why_r = redaction_accepts(g, x, "03_gb_relax.receipt", "OUT_SHA256", "03_gb_relax.out", raw_sha)
             chk(f"② 음성 {name} — 거부 · 까닭에 '{key}' ({why_r})", ok_r is False and key in (why_r or ""))
+        x = os.path.join(T, "db", "raw", "st", "rd11", "gbrlx111_77")
+        shutil.copytree(r, x)
+        _edit(os.path.join(x, REDACTION_PROOF_FILE), f"raw={raw_sha}", f"raw={red_sha}")
+        _reraw(x)
+        ok_r, why_r = redaction_accepts(g, x, "03_gb_relax.receipt", "OUT_SHA256", "03_gb_relax.out", red_sha)
+        chk(f"② 음성 RD-11 raw = red (가림이 바꾼 게 없는 결속 줄) — 거부 ({why_r})", ok_r is False and "가린 본 sha256" in (why_r or ""))
+        x = os.path.join(T, "db", "raw", "st", "rd12", "gbrlx111_77")
+        shutil.copytree(r, x)
+        _write(os.path.join(x, "04_other.out"), raw_txt)
+        _edit(os.path.join(x, "03_gb_relax.receipt"), "STEP=03_gb_relax", "STEP=04_other")
+        res12 = check_redaction_folder(g, x)
+        chk(f"② 음성 RD-12 STEP ≠ 파일 이름 (다른 .out 과 직접 일치해도) — 거부 ({res12})", res12 == [("03_gb_relax.receipt", "거부: STEP=04_other ≠ 파일 이름 03_gb_relax")])
+        x = os.path.join(T, "db", "raw", "st", "rd13", "gbrlx111_77")
+        shutil.copytree(r, x)
+        _write(os.path.join(T, "outside_03.out"), raw_txt)
+        os.unlink(os.path.join(x, "03_gb_relax.out"))
+        os.symlink(os.path.join(T, "outside_03.out"), os.path.join(x, "03_gb_relax.out"))
+        res13 = check_redaction_folder(g, x)
+        chk(f"② 음성 RD-13 .out 이 폴더 밖 파일 링크 (영수증과 직접 일치) — 거부 ({res13})", res13 == [("03_gb_relax.receipt", "거부: 03_gb_relax.out 의 실제 경로가 폴더 밖")])
+        x = os.path.join(T, "db", "raw", "st", "rd14", "gbrlx111_77")
+        os.makedirs(x)
+        sink = io.StringIO()
+        with contextlib.redirect_stdout(sink):
+            rc14, rc_ok, rc_bad = main(["redaction", "--dir", x]), main(["redaction", "--dir", r]), main(["redaction", "--dir", os.path.dirname(os.path.dirname(x)) + "/rd12/gbrlx111_77"])
+        chk(f"② RD-14 redaction --dir 끝 코드 — 볼 것 0 개 = 3 · 다 받음 = 0 · 거부 = 2 ({rc14} · {rc_ok} · {rc_bad})", (rc14, rc_ok, rc_bad) == (3, 0, 2))
     finally:
         g._repo_root = orig_root
         shutil.rmtree(T, ignore_errors=True)
@@ -679,6 +812,9 @@ def main(argv=None):
         res = check_redaction_folder(g, a.dir)
         for fn, st in res:
             print(f"  {fn}: {st}")
+        if not res:  # RD-14
+            print("⚠ 영수증 · 사후 검사 0 개 — 볼 것이 없다 (판정 아님 · 끝 코드 3)")
+            return 3
         bad = [fn for fn, st in res if st.startswith("거부")]
         print(f"{'⛔' if bad else '✅'} 영수증 · 사후 검사 {len(res)} 개 · 거부 {len(bad)}")
         return 2 if bad else 0

@@ -14,7 +14,8 @@
                                                                   # 변이 전부 → '깨기 N/N 빨강' + 초록으로 남은 것 목록
 
 변이마다 임시 나무 (TMPDIR 아래) 에 다섯 파일 (대상 셋 · test_run_gb_relax_ibb.sh · tools/lib/qe_gpu_runtime.sh) 을 옮기고 db 는 저장소 db 로
-링크한 뒤 대상 하나만 바꿔 그 대상의 시험을 차례로 돌리고 처음 빨강에서 멈춘다:
+링크한 뒤 대상 하나만 바꿔 그 대상의 시험을 차례로 돌리고 처음 빨강에서 멈춘다 (시험의 TMPDIR = 그 나무 안 .tmp — 변이가 끝나면 나무와 같이 지운다 ·
+2026-12-16: selftest 가 남기는 임시 폴더 (돌 때마다 다섯 · ≈ 8 MB) 가 바깥 TMPDIR 에 쌓여 전수 변이 한 번에 수 GB 를 채웠다):
   py     → gb_rigid_separation.py --selftest (이 python · 'selftest · selftest_relax · selftest_relax5' 세 줄이 다 N/N) → 봉인 입력 재현
            (db/inputs/dem_req03_gb_relax_2026_12_08 세 폴더 · 바이트 대조 · 명령 인자는 각 폴더 manifest 에서 · r0-fill 이 채운 R0.txt 의 NGPU 줄
            (표지 'r0-fill:') 은 장 수 · 'PER_CARD_GB=' 머리만 보고 SHA256SUMS 의 R0.txt 줄은 건너뛴다 — 다른 줄 · 파일은 바이트로)
@@ -22,6 +23,9 @@
   runner → test_run_gb_relax_ibb.sh
   watch  → watch_qe_chain_ibb.sh --selftest → test_run_gb_relax_ibb.sh (실행기 ↔ 감시 R1 맞대기)
 빨강 = 시험 하나라도 'N/N' 이 아님 · 끝 코드 ≠ 0 · 시간 초과 (crash 포함). 줄마다 어느 시험이 빨갛게 했는지와 처음 실패 줄을 찍는다.
+변이 전에 변이 없는 나무로 같은 시험 차례를 한 번 돌린다 — 초록이 아니면 '⛔ 변이 없는 기준이 초록이 아니다' 로 끝 코드 2 (2026-12-16:
+root 계정에서는 실행기 시험이 pseudo_local 읽기 전용 검사에 걸려 107/312 — 모든 변이가 가짜 빨강이 된다 · root 면
+'setpriv --bounding-set -dac_override,-dac_read_search,-fowner python3 tools/wad/gb_relax_mutations.py …' 로 돌린다).
 
 변이 (py) = 손 목록 (상수 · W 식 · D3 기하 · CLI) + 자동 목록 (ast — NEW_FUNCS 안의 조건마다 하나씩):
   guard   raise 로 끝나는 if 를 끈다 (False)        neg     다른 if · 조건식 (x if c else y) 을 뒤집는다
@@ -90,7 +94,9 @@ NEW_FUNCS = ("load_structure", "_frac_inplane", "_min_image", "reduce_by_transla
              # FI R2 수정 (2026-12-11) — 영수증 · 구 러너 검증 · 같은 구조 가지 · 공용 지문 장부
              "_ps_bond_graph", "_stage2_ledger_path", "_read_stage2_ledger", "_write_stage2_ledger",
              "_parent_fingerprint", "_record_stress_failure", "_parse_receipt", "_verify_legacy_proof",
-             "_check_runner_status", "_cscan_branch_check")
+             "_check_runner_status", "_cscan_branch_check",
+             # GL R7 · R8 (2026-12-16) — PP 줄 꼴 · 출처 · 구 러너 회수 폴더 손 영수증
+             "_pp_path_label", "_pp_source_reasons", "_legacy_parent_carried")
 FILL_MARK = "r0-fill:"   # gb_rigid_separation.R0_FILL_MARK — r0-fill 이 채운 NGPU 줄 (봉인 재현 대조가 그 줄만 건너뛴다)
 SKIP_CALLS = {"print", "ValueError", "RuntimeError", "SystemExit", "KeyError", "TypeError"}
 PY_PATS = ("selftest", "selftest_relax", "selftest_relax5")   # gb_rigid_separation.py --selftest 의 'N/M' 줄 셋
@@ -451,6 +457,97 @@ M_PY = [
     ("GG P2 parse_relax_out: bfail bfgs_steps <= nstep_lim 상한 검사 끄기",
      '                         and (nstep_lim is None or bf_s_i <= nstep_lim))',
      '                         and True)'),
+    # ── GL R7 · R8 (2026-12-16) — PP 줄 꼴 · 출처 · 구 러너 회수 폴더 손 영수증 ──
+    ("GL R7 _PP_SRC_RE: 머리 빈칸을 한 칸으로 (전 판 꼴)",
+     r'_PP_SRC_RE = re.compile(r"PseudoPot\.[ \t]*#[ \t]*\d+',
+     r'_PP_SRC_RE = re.compile(r"PseudoPot\. # \d+'),
+    ("GL R7 _PP_SRC_RE: 머리 줄 끝 CR 못 읽음",
+     r'read from file:[ \t]*\r?\n[ \t]*(\S+)',
+     r'read from file:[ \t]*\n[ \t]*(\S+)'),
+    ("GL R7 _PP_SRC_RE: 빈 경로 허용 (\\S*)",
+     r'[ \t]*(\S+)[ \t]*(?:\r?\n|$)")',
+     r'[ \t]*(\S*)[ \t]*(?:\r?\n|$)")'),
+    ("GL R7 _PP_SRC_RE: 경로 뒤 줄 끝 안 봄",
+     r'[ \t]*(\S+)[ \t]*(?:\r?\n|$)")',
+     r'[ \t]*(\S+)[ \t]*")'),
+    ("GL R7 _PP_HEAD_RE: 머리 빈칸 한 칸만 셈",
+     r'_PP_HEAD_RE = re.compile(r"PseudoPot\.\s*#")',
+     r'_PP_HEAD_RE = re.compile(r"PseudoPot\. #")'),
+    ("GL R7 _NTYP_OUT_RE: 출력 원소 수 줄 못 읽음",
+     r'_NTYP_OUT_RE = re.compile(r"(?m)^[ \t]*number of atomic types',
+     r'_NTYP_OUT_RE = re.compile(r"(?m)^[ \t]*number of atomic typez'),
+    ("GL R7 _NTYP_IN_RE: 주석 '!' 뒤도 읽음",
+     r'_NTYP_IN_RE = re.compile(r"(?im)^[^!\n]*?',
+     r'_NTYP_IN_RE = re.compile(r"(?im)^.*?'),
+    ("GL R7 _NTYP_IN_RE: 앞 글자 경계 빼기 (xntyp 도 읽음)",
+     r'(?<![A-Za-z0-9_])ntyp[ \t]*=',
+     r'ntyp[ \t]*='),
+    ("GL R7 _QE_SUMMARY_RE: 원소 수 줄 하나로 줄임 (전자 수 · 컷오프 줄로 QE 출력을 못 가림)",
+     r'(?:number of atomic types|number of electrons|number of Kohn-Sham states|kinetic-energy cutoff|"',
+     r'(?:number of atomic types)|(?:never-matches|"'),
+    ("GL R7 _pp_source_reasons: 머리 수 ≠ 읽은 수 검사 끄기",
+     '    if n_head != len(paths):',
+     '    if False:'),
+    ("GL R7 _pp_source_reasons: QE 출력 가림을 PP 머리로만",
+     '    if n_head or _QE_SUMMARY_RE.search(txt):',
+     '    if n_head:'),
+    ("GL R7 _pp_source_reasons: 원소 수 없는데 PP 0 거부 끄기 (or not paths)",
+     '        if len(want) > 1 or (want and len(paths) not in want) or not paths:',
+     '        if len(want) > 1 or (want and len(paths) not in want):'),
+    ("GL R7 _pp_source_reasons: 원소 수 갈림 거부 끄기",
+     '        if len(want) > 1 or (want and len(paths) not in want) or not paths:',
+     '        if (want and len(paths) not in want) or not paths:'),
+    ("GL R7 _pp_source_reasons: PP 수 ≠ 원소 수 거부 끄기",
+     '        if len(want) > 1 or (want and len(paths) not in want) or not paths:',
+     '        if len(want) > 1 or not paths:'),
+    ("GL R7 _pp_source_reasons: 입력 ntyp 안 읽음",
+     '                want.update(int(x) for x in _NTYP_IN_RE.findall(',
+     '                want.update(int(x) for x in [] or _NTYP_IN_RE.findall("") or _NTYP_IN_RE.findall('),
+    ("GL R7 _pp_source_reasons: 잡 이름에서 실제 경로 이름 빼기 (이어 돌리기 링크)",
+     '    names = {os.path.basename(os.path.normpath(os.path.abspath(job_dir))), os.path.basename(os.path.realpath(job_dir))}',
+     '    names = {os.path.basename(os.path.normpath(os.path.abspath(job_dir)))}'),
+    ("GL R7 _pp_source_reasons: 잡 이름에서 주어진 경로 이름 빼기",
+     '    names = {os.path.basename(os.path.normpath(os.path.abspath(job_dir))), os.path.basename(os.path.realpath(job_dir))}',
+     '    names = {os.path.basename(os.path.realpath(job_dir))}'),
+    ("GL R7 _pp_path_label: ~user/ 도 받음",
+     '    if not (p.startswith("/") or p.startswith("~/")):',
+     '    if not (p.startswith("/") or p.startswith("~")):'),
+    ("GL R7 _pp_path_label: '.' 칸 받음",
+     '    if any(x in ("", ".", "..") for x in parts):',
+     '    if any(x in ("", "..") for x in parts):'),
+    ("GL R7 _pp_path_label: 빈 칸 ('//') 받음",
+     '    if any(x in ("", ".", "..") for x in parts):',
+     '    if any(x in (".", "..") for x in parts):'),
+    ("GL R7 사후 검사: PP 까닭 끄기",
+     '    if why_ps:\n        head = ',
+     '    if False:\n        head = '),
+    ("GL R7 사후 검사: 머리말 늘 'pseudo_local 밖' (꼴 깨짐과 안 가름)",
+     ' if all(w.startswith("PP출처") for w in why_ps) else',
+     ' if True else'),
+    ("GL R7 사후 검사: 입력 ntyp 안 넘김",
+     '    why_ps = _pp_source_reasons(out_path, dirpath, in_path)',
+     '    why_ps = _pp_source_reasons(out_path, dirpath)'),
+    ("GL R7 영수증 (여기): 입력 ntyp 안 넘김",
+     '_pp_source_reasons(op, dirpath, ip)',
+     '_pp_source_reasons(op, dirpath)'),
+    ("GL R8 _legacy_parent_carried: 전 판 순서 (--legacy_proof 면 먼저 None)",
+     '    if not _legacy_mode(cdir):\n        return None\n    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):',
+     '    if legacy_proof or not _legacy_mode(cdir):\n        return None\n    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):'),
+    ("GL R8 _legacy_parent_carried: 구 러너 폴더 손 영수증 거부 끄기",
+     '    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):\n        return "legacy_hand_receipt"',
+     '    if False:\n        return "legacy_hand_receipt"'),
+    ("GL R8 _legacy_parent_carried: --legacy_proof 면 증명 길 안 감 끄기",
+     '    if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):',
+     '    if not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):'),
+    ("GL R8 _check_runner_status: 구 러너 폴더 손 영수증 거부 끄기",
+     '    if hand:   # 2026-12-16 리뷰 GL R8',
+     '    if False:   # 2026-12-16 리뷰 GL R8'),
+    ("GL R8 _check_runner_status: 손 사후 검사 (.postcheck) 는 안 셈",
+     'fn.endswith((".receipt", ".postcheck"))',
+     'fn.endswith(".receipt")'),
+    ("GL R8 _check_runner_status: 현행 폴더 영수증도 손 영수증으로",
+     'if _legacy_mode(dirpath) else []',
+     'if True else []'),
 ]
 
 M_RUNNER = [
@@ -908,7 +1005,7 @@ def t_golden(tree: Path, py=sys.executable, cmds=None, gold=GOLD):
     for name, a in cmds:
         out = tree / "_gold" / name
         r = subprocess.run([py, str(tree / FILES["py"]), "prepare", "--relax", *a, "--out", str(out)], cwd=tree,
-                           capture_output=True, text=True, timeout=TIMEOUT)
+                           capture_output=True, text=True, timeout=TIMEOUT, env=tree_env(tree))
         if r.returncode != 0:
             return False, f"재현 {name} rc={r.returncode} {(r.stderr.strip().splitlines() or [''])[-1][:100]}"
         d = same_tree(ROOT / gold / name, out)
@@ -957,17 +1054,41 @@ def run_cmd(argv, cwd, pats, env=None) -> tuple:
     return False, f"{summ} rc={r.returncode} {tail}"
 
 
+def tree_env(t: Path, base=None) -> dict:
+    """시험 환경 — 스레드 하나 · TMPDIR = 나무 안 .tmp (selftest 가 남기는 임시 폴더를 나무와 같이 지운다 · 2026-12-16)."""
+    d = t / ".tmp"
+    d.mkdir(exist_ok=True)
+    return dict(os.environ if base is None else base, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1", TMPDIR=str(d))
+
+
 def tests_for(target: str, py2=None) -> list:
     """대상마다 시험 차례 — [(이름, 함수(나무) → (통과, 글))]."""
-    env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MKL_NUM_THREADS="1")
-    pyt = ("파이썬 selftest", lambda t: run_cmd([sys.executable, str(t / FILES["py"]), "--selftest"], t, PY_PATS, env))
+    pyt = ("파이썬 selftest", lambda t: run_cmd([sys.executable, str(t / FILES["py"]), "--selftest"], t, PY_PATS, tree_env(t)))
     gold = ("봉인 재현", lambda t: t_golden(t))
-    rt = ("실행기 시험", lambda t: run_cmd(["bash", str(t / "tools/wad/test_run_gb_relax_ibb.sh")], t, ("시험",), env))
-    wt = ("감시 selftest", lambda t: run_cmd(["bash", str(t / FILES["watch"]), "--selftest"], t, ("selftest",), env))
+    rt = ("실행기 시험", lambda t: run_cmd(["bash", str(t / "tools/wad/test_run_gb_relax_ibb.sh")], t, ("시험",), tree_env(t)))
+    wt = ("감시 selftest", lambda t: run_cmd(["bash", str(t / FILES["watch"]), "--selftest"], t, ("selftest",), tree_env(t)))
     seq = {"py": [pyt, gold, rt], "runner": [rt], "watch": [wt, rt]}[target]
     if target == "py" and py2:
-        seq.append(("파이썬 selftest (--py2 · D3)", lambda t: run_cmd([py2, str(t / FILES["py"]), "--selftest"], t, PY_PATS, env)))
+        seq.append(("파이썬 selftest (--py2 · D3)", lambda t: run_cmd([py2, str(t / FILES["py"]), "--selftest"], t, PY_PATS, tree_env(t))))
     return seq
+
+
+def baseline_fail(targets, py2=None, seq=tests_for) -> list:
+    """변이 없는 나무에서 대상마다 시험 차례가 다 초록인가 — [(대상, 시험 이름, 글)] (빈 목록 = 기준 초록).
+    기준이 빨가면 모든 변이가 가짜 빨강이 된다 (2026-12-16: root 계정에서 실행기 시험 107/312 — root 는 pseudo_local 읽기 전용 검사를
+    못 받는다 · 그대로 돌렸으면 '깨기 N/N' 이 아무것도 안 잰다)."""
+    bad = []
+    for k in targets:
+        tree = make_tree()
+        try:
+            for tname, fn in seq(k, py2):
+                ok, msg = fn(tree)
+                if not ok:
+                    bad.append((k, tname, msg))
+                    break
+        finally:
+            shutil.rmtree(tree, ignore_errors=True)
+    return bad
 
 
 def run_one(i, target, name, text, py2=None):
@@ -993,6 +1114,27 @@ def _selftest() -> int:
         ok[1] += bool(c)
         print(("  ✓ " if c else "  ✗ ") + m)
     srcs = {k: (ROOT / v).read_text(encoding="utf-8") for k, v in FILES.items()}
+    # 시험의 임시 폴더가 나무 안으로 가고 나무와 같이 지워지는가 (2026-12-16 — 바깥 TMPDIR 에 selftest 임시 폴더가 쌓이던 것)
+    probe = [sys.executable, "-c", "import tempfile; print(tempfile.mkdtemp())"]
+    tt = make_tree()
+    try:
+        made = subprocess.run(probe, capture_output=True, text=True, env=tree_env(tt)).stdout.strip()
+        old_env = dict(os.environ, OMP_NUM_THREADS="1")
+        made_old = subprocess.run(probe, capture_output=True, text=True, env=old_env).stdout.strip()
+        chk(bool(made) and Path(made).is_dir() and Path(made).parent == tt / ".tmp", f"[양성] 시험 환경의 임시 폴더는 나무 안 .tmp ({Path(made).parent.name})")
+        chk(bool(made_old) and tt not in Path(made_old).parents, "[음성] TMPDIR 을 안 바꾼 환경 (옛 꼴) 이면 임시 폴더가 나무 밖에 생긴다 (그래서 쌓였다)")
+        if made_old and tt not in Path(made_old).parents:
+            shutil.rmtree(made_old, ignore_errors=True)
+    finally:
+        shutil.rmtree(tt, ignore_errors=True)
+    chk(not Path(made).exists(), "[양성] 나무를 지우면 시험의 임시 폴더도 없다")
+    # 기준 검사 (변이 없는 나무가 초록이 아니면 돌리지 않는다 · 2026-12-16 root 실행기 시험 107/312) — 시험 차례를 가짜로 바꿔 본다
+    seen = []
+    fake_ok = lambda k, py2: [("가짜 초록", lambda t: (seen.append(t) or True, "1/1"))]
+    fake_bad = lambda k, py2: [("가짜 초록", lambda t: (True, "1/1")), ("가짜 빨강", lambda t: (False, "0/1 rc=1"))]
+    chk(baseline_fail(["py", "runner"], seq=fake_ok) == [], "[양성] 기준이 다 초록이면 빈 목록")
+    chk(baseline_fail(["py"], seq=fake_bad) == [("py", "가짜 빨강", "0/1 rc=1")], "[음성] 기준의 시험 하나가 빨가면 그 대상 · 시험 이름 · 글을 돌려준다")
+    chk(len(seen) == 2 and not any(Path(t).exists() for t in seen), "[양성] 기준 나무는 대상마다 하나 · 끝나면 지운다")
     for k, muts in HAND.items():
         kind = "py" if k == "py" else "bash"
         pr = problems(srcs[k], muts, kind)
@@ -1116,6 +1258,13 @@ def main() -> int:
         return 0
     if not a.py2 and "py" in targets:
         print("ℹ --py2 없음 — D3 실제 호출 시험은 빠진다 (파이썬 변이)")
+    bf = baseline_fail(targets, a.py2)
+    if bf:
+        for k, tname, msg in bf:
+            print(f"⛔ 변이 없는 기준이 초록이 아니다 — 돌리지 않는다 [{k}] {tname} · {msg[:160]}")
+        print("   (root 계정이면 'setpriv --bounding-set -dac_override,-dac_read_search,-fowner' 로 돌린다 — 실행기 pseudo_local 읽기 전용 검사)")
+        return 2
+    print(f"✓ 변이 없는 기준 초록 ({' · '.join(targets)})", flush=True)
     red, green, crashed = 0, [], []
     with cf.ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
         futs = [ex.submit(run_one, i, tg, name, text, a.py2) for i, tg, name, text in todo]

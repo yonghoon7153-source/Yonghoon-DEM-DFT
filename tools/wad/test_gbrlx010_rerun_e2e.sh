@@ -8,6 +8,7 @@
 #                                                         #   M1 = gb_relax_parent_proofs.py 의 가드 (# LG · RD · RS 표지가 붙은 if) → 모듈 selftest
 #                                                         #   M2 = gb_rigid_separation.py 의 2026-12-15 고리 → 이 시험의 판독 칸 ③'–⑧ (시험 폴더는 한 번만 만든다)
 #   KEEP=1 이면 임시 폴더를 남긴다 · VERBOSE=1 이면 실패 칸의 출력 끝을 보인다
+#   E2E_GT=<판독 도구 파일> · E2E_PM=<증명 모듈 파일> 이면 판독 칸 ③'–⑧ 을 그 판으로 돌린다 (시험 폴더는 이 판 도구로 만든다 — 고치기 전 판으로 빨강 전 확인)
 #
 # 흐름 (돈 · GPU · 네트워크 없음):
 #   ① 402147 이 실제로 돈 실행기 = 74c1bb9c2 판 tools/wad/run_gb_relax_ibb.sbatch (sha256 f39bac4b… · 제출 블록이 고정한 판) 를
@@ -21,6 +22,8 @@
 #   ④ 손 증명 (임시 사본 · 실물에 쓰지 않는다): 구 러너 회수 폴더 (collect_402147.txt 또는 증명 파일이 있다) 의 손 .postcheck → 거부 ·
 #      collect 를 빼서 현행 실행기 폴더인 척해도 PP 를 pseudo_local 밖에서 읽은 출력의 사후 검사 · 영수증 · 옮겨 온 영수증은 거부 ·
 #      OUT_SHA256 이 틀리거나 가림 전 값 (현행 실행기 꼴) 이면 가린 회수 증명 없이는 거부.
+#   ④' PP 줄 꼴 (2026-12-16 리뷰 GL R7 · 재현 꼴): 실물 사본 (collect 뺌) 의 02 출력을 바꾸고 손 사후 검사 — PP 블록 지움 · 한 줄 PP ·
+#      'PseudoPot.#' · 'PseudoPot.  #' · ~/work/pseudo_local · '..' · 상대 경로 · 남의 잡 pseudo_local · 원소 수 줄까지 지움 · 블록 하나 지움 → 그 까닭 · rc 2 · 쓴 것 없음.
 #   ⑤ 구 러너 부모 증명: 실물 꼴 회수 폴더는 PSEUDO_NOW=bad (가짜 UPF — 저장소에 Cl · P UPF 가 없다) 라 증명 거부 →
 #      collect 의 PSEUDO_NOW 한 줄만 ok 로 바꾸고 RAW_SHA256SUMS 를 다시 만든 흉내 폴더 (시험 안에서만) 에서 legacy --dir → prepare --rerun rc 0 ·
 #      새 입력 = 카드 R1 (02_open_relax_r1 하나 · mixing_beta 0.1 · 좌표 = 다 쓰인 마지막 블록 p3 · prefix/outdir 02_open_relax_r1 · 01 옮겨 옴 · 1/1) ·
@@ -28,7 +31,8 @@
 #      모듈 파일 없음 → 증명 거부 · prepare rc 2 · 쓴 것 없음.
 #   ⑥ 사슬 A (오늘 밤 길): ⑤ 의 r1 을 push → 현행 실행기 (지금 판) 가 gbrlx010r1 을 가짜 홈에서 → 회수 블록 v2 (문서 원문 · r1 봉인 칸만 채움) →
 #      read --relax: 영수증 (가린 회수 증명) · 옮겨 온 01 (구 러너 부모 증명) · first_scf_from 통과 ·
-#      음성: 부모 증명 없음 · 고친 증명 · 부모에 손 영수증 · 자식 가린 회수 증명 없음 · raw · red 틀림 · 손 영수증 (PP ~/work/pseudo) · 부모를 현행 실행기인 척.
+#      음성: 부모 증명 없음 · 고친 증명 · 부모에 손 영수증 (--legacy_proof /dev/null 을 줘도 · 2026-12-16 R8) · 자식 가린 회수 증명 없음 · raw · red 틀림 ·
+#      손 영수증 (PP ~/work/pseudo) · 부모를 현행 실행기인 척 · ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 (STOPPED 빼고 RC=0 · 2026-12-16 R8).
 #   ⑦ 사슬 B (현행 실행기 부모): 010_0.25 를 현행 실행기로 (02 EXIT 정지 → 사후 검사) → 회수 블록 v2 (시험만 gbrlx010 칸을 더한다) →
 #      prepare --rerun 이 가린 회수 증명으로 받음 · 음성: 증명 없음 (오늘 거부 문구 원문) · raw · red 틀림 · 증명이 RAW 와 안 맞음 · 출력이 심볼릭 링크 →
 #      rc 2 · 쓴 것 없음 · 자식 (gbrlx010r1 · 회수 블록 v2) read --relax: 옮겨 온 01 영수증 · first_scf_from 이 부모의 가린 회수 증명으로 통과 ·
@@ -396,14 +400,14 @@ cp -a "$T/snap/REAL" "$RT/$DST" && cp "$T/gt_old.py" "$RT/tools/wad/gb_rigid_sep
 
 # ── 판독 칸 (③'–⑧) — 시험 폴더에서 다시 돌릴 수 있게 (변이 M2 가 도구만 바꿔 다시 부른다) ──
 restore() { git -C "$C" checkout -q "$FIX" -- "$1" 2>/dev/null; git -C "$C" clean -qfd -- "$1"; }
-cpd() { rm -rf "${C:?}/$2"; cp -a "$1" "$C/$2"; }   # $1 스냅숏 (절대) → $2 저장소 상대 새 자리
+cpd() { rm -rf "${C:?}/$2"; mkdir -p "$(dirname "$C/$2")" && cp -a "$1" "$C/$2"; }   # $1 스냅숏 (절대) → $2 저장소 상대 새 자리 (윗 폴더는 만든다)
 prep() {  # $1 부모 · $2 새 폴더 · $3 이름표 → $T/k/$3.{out,err} · 장부 $T/k/$3.ledger · 끝 코드
   ( cd "$C" && GB_RELAX_LEDGER="$T/k/$3.ledger" python3 "$GT" prepare --rerun --from "$1" --tag 02_open_relax --out "$2" > "$T/k/$3.out" 2> "$T/k/$3.err" )
 }
 nowrite() { [ ! -e "$C/$2" ] && [ ! -e "$C/$1/rerun_ledger.json" ] && [ ! -e "$T/k/$3.ledger" ]; }
 legacy() { ( cd "$C" && python3 "$PM" legacy --dir "$1" ${3:+"$3"} > "$T/k/$2.leg" 2>&1 ); }   # $1 폴더 · $2 이름표 · [$3 --check]
-rd() {  # $1 폴더 · $2 이름표 → $T/k/$2.sum (RUNNER · REC · FSF · BAD)
-  ( cd "$C" && GB_RELAX_LEDGER="$T/k/$2.ledger" python3 "$GT" read --relax --dir "$1" --json "$T/k/$2.json" > "$T/k/$2.out" 2> "$T/k/$2.err" )
+rd() {  # $1 폴더 · $2 이름표 · [$3… 덧 인자 (예 --legacy_proof)] → $T/k/$2.sum (RUNNER · REC · FSF · BAD)
+  ( cd "$C" && GB_RELAX_LEDGER="$T/k/$2.ledger" python3 "$GT" read --relax --dir "$1" --json "$T/k/$2.json" "${@:3}" > "$T/k/$2.out" 2> "$T/k/$2.err" )
   python3 - "$T/k/$2.json" > "$T/k/$2.sum" 2>&1 <<'PY'
 import json, sys
 try:
@@ -480,17 +484,26 @@ lneg() {  # $1 이름표 · $2 증명 거부 까닭 조각 · $3 바꾸기 (eval
   { [ "$r" = 2 ] && has "$T/k/$1.err" "구 러너 부모 증명 무효" && nowrite "$X" "${OUTR1}_$1" "$1"; } || { echo "      ($1 prepare rc=$r)"; return 1; }
 }
 bneg() {  # $1 이름표 · $2 거부 원문 (full) 또는 조각 · $3 바꾸기 (eval · $X = 사본) · [$4 = noraw] · [$5 = full]
-  local X=${PB}_$1 r
+  local X=$RAWP/pb_$1/${PB##*/} r   # 사본도 잡 폴더 이름 그대로 (PP 줄 = ~/work/ibb_jobs/<이 이름>/pseudo_local · 2026-12-16 R7)
   cpd "$T/snap/PB" "$X"; eval "$3" || { echo "      ($1 바꾸기 실패)"; return 1; }
   [ "${4:-}" = noraw ] || reraw "$X"
   prep "$X" "${R1B}_$1" "$1"; r=$?
   { [ "$r" = 2 ] && nowrite "$X" "${R1B}_$1" "$1"; } || { echo "      ($1 prepare rc=$r)"; return 1; }
   if [ "${5:-}" = full ]; then [ "$(cat "$T/k/$1.err")" = "$2" ]; else has "$T/k/$1.err" "$2"; fi
 }
+pneg() {  # $1 이름표 · $2 사후 검사 거부의 [ ] 안 (까닭 원문 전부) · $3 02 출력 바꾸기 (eval · $F = 사본 02 출력) — 실물 사본 (collect 뺌 = 현행 실행기 폴더인 척) + 손 사후 검사
+  local X=${DST}_$1 F r
+  cpd "$T/snap/REAL" "$X"; rm -f "$C/$X/collect_402147.txt"; F=$C/$X/02_open_relax.out
+  { eval "$3" && ! cmp -s "$F" "$T/snap/REAL/02_open_relax.out"; } || { echo "      ($1 바꾸기 실패)"; return 1; }
+  mkpc "$X"; prep "$X" "${OUTR1}_$1" "$1"; r=$?
+  { [ "$r" = 2 ] && has "$T/k/$1.err" "02_open_relax.postcheck — " && has "$T/k/$1.err" "(실행기 사후 검사가 아니다 · 손으로 만든 증명 거부) [$2]) —" &&
+    nowrite "$X" "${OUTR1}_$1" "$1"; } || { echo "      ($1 prepare rc=$r)"; return 1; }
+}
 
 run_checks() {
   { git -C "$C" reset -q --hard "$FIX" && git -C "$C" clean -qfdx; } || { echo "  ✗ 시험 폴더로 못 돌린다"; bad=$((bad+1)); return; }
   [ -n "${1:-}" ] && cp "$1" "$GT"   # 변이 M2 — 판독 도구만 바꿔 끼운다
+  [ -n "${E2E_PM:-}" ] && cp "$E2E_PM" "$PM"   # 증명 모듈 바꿔 끼우기 (빨강 전 확인)
   rm -rf "$T/k"; mkdir -p "$T/k"
   local L=$DST x rc
 
@@ -516,6 +529,28 @@ run_checks() {
   prep "${L}_d4" "${OUTR1}_d4" d4; rc=$?; LAST=$T/k/d4.err
   chk "④ 가림 전 원 출력 sha (현행 실행기가 적는 값) 의 사후 검사 · 가린 회수 증명 없음 — rc 2 · 'OUT_SHA256 불일치' (발견 ② 재현) · 쓴 것 없음" \
     eval '[ "$rc" = 2 ] && has "$T/k/d4.err" "(02_open_relax.postcheck OUT_SHA256 불일치) —" && ! cmp -s "$JD/02_open_relax.out" "$C/${L}_d4/02_open_relax.out" && nowrite "${L}_d4" "${OUTR1}_d4" d4'
+
+  # ④' PP 줄 꼴 — 실물 사본 (collect 뺌) + 02 출력 바꿈 + 손 사후 검사 (값은 다 맞음) · 2026-12-16 리뷰 GL R7 (agy A-P1-1 · Codex 재현 꼴)
+  chk "④' 음성 PP 블록 넷을 지움 (원소 수 줄은 남음) — rc 2 · '[PP줄수0≠원소수4]' · 쓴 것 없음" \
+    pneg p1 "PP줄수0≠원소수4" 'sed -i "/PseudoPot\. #/,+1d" "$F"'
+  chk "④' 음성 한 줄 PP (경로를 머리 줄에 붙임) — '[PP줄꼴깨짐(머리4·읽음0),PP줄수0≠원소수4]'" \
+    pneg p2 "PP줄꼴깨짐(머리4·읽음0),PP줄수0≠원소수4" 'sed -i "/PseudoPot\. #/{N;s/\n[ \t]*/ /}" "$F"'
+  chk "④' 음성 'PseudoPot.#' (빈칸 없음 · 경로 ~/work/pseudo 그대로) — '[PP출처≠pseudo_local(pseudo)]' (전 판은 통과)" \
+    pneg p3 "PP출처≠pseudo_local(pseudo)" 'sed -i "s/PseudoPot\. #/PseudoPot.#/" "$F"'
+  chk "④' 음성 'PseudoPot.  #' (빈칸 둘) — '[PP출처≠pseudo_local(pseudo)]' (전 판은 통과)" \
+    pneg p4 "PP출처≠pseudo_local(pseudo)" 'sed -i "s/PseudoPot\. #/PseudoPot.  #/" "$F"'
+  chk "④' 음성 경로 ~/work/pseudo_local/… — '[PP출처≠pseudo_local(다른잡:work)]' (전 판은 통과)" \
+    pneg p5 "PP출처≠pseudo_local(다른잡:work)" 'sed -i "s#~/work/pseudo/#~/work/pseudo_local/#" "$F"'
+  chk "④' 음성 경로 ~/work/ibb_jobs/x/../<이 폴더>/pseudo_local/… (펼치면 맞는 자리) — '[PP출처≠pseudo_local(점·빈칸경로)]'" \
+    pneg p6 "PP출처≠pseudo_local(점·빈칸경로)" 'sed -i "s#~/work/pseudo/#~/work/ibb_jobs/x/../${X##*/}/pseudo_local/#" "$F"'
+  chk "④' 음성 상대 경로 work/ibb_jobs/<이 폴더>/pseudo_local/… — '[PP출처≠pseudo_local(상대경로)]'" \
+    pneg p7 "PP출처≠pseudo_local(상대경로)" 'sed -i "s#~/work/pseudo/#work/ibb_jobs/${X##*/}/pseudo_local/#" "$F"'
+  chk "④' 음성 남의 잡 pseudo_local (~/work/ibb_jobs/other_1/pseudo_local/…) — '[PP출처≠pseudo_local(다른잡:other_1)]'" \
+    pneg p8 "PP출처≠pseudo_local(다른잡:other_1)" 'sed -i "s#~/work/pseudo/#~/work/ibb_jobs/other_1/pseudo_local/#" "$F"'
+  chk "④' 음성 PP 블록 + 'number of atomic types' 줄까지 지움 — 입력 ntyp 로 '[PP줄수0≠원소수4]'" \
+    pneg p9 "PP줄수0≠원소수4" 'sed -i -e "/PseudoPot\. #/,+1d" -e "/number of atomic types/d" "$F"'
+  chk "④' 음성 이 폴더 꼴 경로 + PP 블록 하나 (S) 지움 — '[PP줄수3≠원소수4]' 하나" \
+    pneg p10 "PP줄수3≠원소수4" 'sed -i -e "s#~/work/pseudo/#~/work/ibb_jobs/${X##*/}/pseudo_local/#" -e "/PseudoPot\. # 4 for S/,+1d" "$F"'
 
   # ⑤ 구 러너 부모 증명
   legacy "${L}_l0" l0; rc=$?; LAST=$T/k/l0.leg
@@ -571,17 +606,35 @@ run_checks() {
   sed -i "s/ red=[0-9a-f]\{64\}$/ red=$D64/" "$C/$CA/redaction_proof.txt"; reraw "$CA"; rd "$CA" a6; restore "$CA"; LAST=$T/k/a6.sum
   chk "⑥ 음성 자식 증명 red 틀림 — '가린회수증명거부:증명 가린 본 sha256 ≠ 저장소 …' · 실행기 불통" \
     eval 'grep -qxF "REC 02_open_relax_r1 OUT_SHA256불일치(가린회수증명거부:증명 가린 본 sha256 ≠ 저장소 02_open_relax_r1.out)" "$T/k/a6.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a6.sum"'
+  sed -i "s/^JOB=510001 gbrlx010r1$/JOB=510009 gbrlx010r1/" "$C/$CA/redaction_proof.txt"; reraw "$CA"; rd "$CA" a10; restore "$CA"; LAST=$T/k/a10.sum
+  chk "⑥ 음성 자식 증명 JOB 줄 ≠ 폴더 이름 (2026-12-16 GL R10) — '가린회수증명거부:redaction_proof.txt JOB=510009 … ≠ 폴더 이름 gbrlx010r1_510001' · 실행기 불통" \
+    eval 'grep -qF "REC 02_open_relax_r1 OUT_SHA256불일치(가린회수증명거부:redaction_proof.txt JOB=510009 gbrlx010r1 ≠ 폴더 이름 gbrlx010r1_510001 " "$T/k/a10.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a10.sum"'
+  printf '{}\n' > "$C/$CA/legacy_parent_proof.json"; rd "$CA" a11; ( cd "$C" && python3 "$PM" redaction --dir "$CA" ) > "$T/k/a11.red" 2>&1; echo "rc=$?" >> "$T/k/a11.red"; restore "$CA"; LAST=$T/k/a11.red
+  chk "⑥ 음성 현행 실행기 자식 폴더에 구 러너 증명 파일 (RAW 밖 · 2026-12-16 GL R9 · R8) — redaction --dir 거부 (RAW 목록에 없음 · 끝 코드 2) · read --relax 구 러너 폴더 손 영수증 거부" \
+    eval 'grep -q "^  02_open_relax_r1.receipt: 거부: .*legacy_parent_proof.json" "$T/k/a11.red" && grep -qx "rc=2" "$T/k/a11.red" && grep -qx "RUNNER legacy_hand_receipt False" "$T/k/a11.sum"'
+  ( cd "$C" && python3 "$PM" redaction --dir "$DST" ) > "$T/k/a12.red" 2>&1; echo "rc=$?" >> "$T/k/a12.red"; LAST=$T/k/a12.red
+  chk "⑥ redaction --dir 볼 영수증 0 개 (구 러너 부모 · 2026-12-16 GL R10) — 끝 코드 3 · 판정 아님" \
+    eval 'grep -q "영수증 · 사후 검사 0 개 — 볼 것이 없다" "$T/k/a12.red" && grep -qx "rc=3" "$T/k/a12.red"'
   sed -i 's#/work/ibb_jobs/gbrlx010r1_510001/pseudo_local/#/work/pseudo/#' "$C/$CA/02_open_relax_r1.out"; mkrc "$CA" 02_open_relax_r1; rd "$CA" a8; restore "$CA"; LAST=$T/k/a8.sum
   chk "⑥ 음성 손 영수증 (자식 · 출력의 PP 를 ~/work/pseudo 로 · 값은 다 맞음) — 'PP출처≠pseudo_local(pseudo)' · 실행기 불통" \
     eval 'grep -qxF "REC 02_open_relax_r1 PP출처≠pseudo_local(pseudo)" "$T/k/a8.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a8.sum"'
   rm -f "$C/$DST/legacy_parent_proof.json" "$C/$DST/collect_402147.txt"; mkrc "$DST" 01_gb_relax; rd "$CA" a7; restore "$DST"; LAST=$T/k/a7.sum
   chk "⑥ 음성 부모를 현행 실행기 폴더인 척 (collect · 증명 빼고 손 영수증 01) — 옮겨 온 01 'PP출처≠pseudo_local(pseudo)' · 실행기 불통" \
     eval 'grep -qxF "REC carried:01_gb_relax PP출처≠pseudo_local(pseudo)" "$T/k/a7.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a7.sum"'
+  mkrc "$DST" 01_gb_relax; rd "$CA" a9 --legacy_proof /dev/null; restore "$DST"; LAST=$T/k/a9.sum
+  chk "⑥ 음성 구 러너 부모에 손 영수증 + --legacy_proof /dev/null — 그래도 legacy_hand_receipt · 실행기 불통 (2026-12-16 리뷰 GL R8 · 전 판은 손 영수증 길로 넘어감)" \
+    eval 'grep -qx "REC carried:01_gb_relax legacy_hand_receipt" "$T/k/a9.sum" && grep -qx "RUNNER receipt_failed False" "$T/k/a9.sum"'
+  # ⑥' 구 러너 회수 폴더 자체에 손 영수증 둘 — STOPPED 빼고 RC=0 (agy A-P1-2 (a) 꼴 · 2026-12-16 R8)
+  x=${L}_h8; cpd "$T/snap/REAL" "$x"; rm -f "$C/$x/STOPPED.txt"; sed -i 's/^RC=4 /RC=0 /' "$C/$x/done.txt"; mkrc "$x" 01_gb_relax; mkrc "$x" 02_open_relax
+  rd "$x" h8; rd "$x" h8b --legacy_proof /dev/null; LAST=$T/k/h8.sum
+  chk "⑥' 음성 구 러너 회수 폴더 (실물 사본 · collect) 에 손 영수증 둘 · STOPPED 빼고 RC=0 — legacy_hand_receipt 둘 · 실행기 불통 (--legacy_proof /dev/null 을 줘도)" \
+    eval '( for k in h8 h8b; do grep -qx "RUNNER legacy_hand_receipt False" "$T/k/$k.sum" && grep -qx "REC 01_gb_relax legacy_hand_receipt" "$T/k/$k.sum" &&
+      grep -qx "REC 02_open_relax legacy_hand_receipt" "$T/k/$k.sum" && grep -qx "BAD 01_gb_relax.receipt:구러너폴더영수증(손으로만든증명거부) 02_open_relax.receipt:구러너폴더영수증(손으로만든증명거부)" "$T/k/$k.sum" || exit 1; done )'
 
   # ⑦ 사슬 B — 현행 실행기 부모 (가린 회수)
-  cpd "$T/snap/PB" "${PB}_pos"; prep "${PB}_pos" "${R1B}_pos" bpos; rc=$?; LAST=$T/k/bpos.err
+  x=$RAWP/pb_pos/${PB##*/}; cpd "$T/snap/PB" "$x"; prep "$x" "${R1B}_pos" bpos; rc=$?; LAST=$T/k/bpos.err
   chk "⑦ 사슬 B — 가린 회수 증명 있음 → prepare --rerun rc 0" test "$rc" = 0
-  r1sum "${R1B}_pos" "${PB}_pos" > "$T/k/bpos.sum" 2>&1; LAST=$T/k/bpos.sum
+  r1sum "${R1B}_pos" "$x" > "$T/k/bpos.sum" 2>&1; LAST=$T/k/bpos.sum
   chk "⑦ 사슬 B 새 입력 = 카드 R1 꼴 (⑤ 와 같은 줄들)" r1ok "$T/k/bpos.sum" "${R1B}_pos"
   LAST=""
   chk "⑦ 음성 가린 회수 증명 없음 — rc 2 · 오늘과 같은 원문 ('02_open_relax.postcheck OUT_SHA256 불일치') · 쓴 것 없음" \
@@ -597,7 +650,7 @@ run_checks() {
     'sed -i "/^BOUND 02_open_relax.postcheck /s/ red=[0-9a-f]\{64\}$/ red=$D64/" "$C/$X/redaction_proof.txt"' noraw
   chk "⑦ 음성 02 출력이 폴더 밖 파일의 심볼릭 링크 — '(가린 회수 증명 거부: 출력이 증명 폴더 밖)'" \
     bneg b5 "(가린 회수 증명 거부: 출력이 증명 폴더 밖)" \
-    'mkdir -p "$C/$RAWP/b5_outside" && mv "$C/$X/02_open_relax.out" "$C/$RAWP/b5_outside/" && ln -s "../b5_outside/02_open_relax.out" "$C/$X/02_open_relax.out"' noraw
+    'mkdir -p "$C/$RAWP/b5_outside" && mv "$C/$X/02_open_relax.out" "$C/$RAWP/b5_outside/" && ln -s "../../b5_outside/02_open_relax.out" "$C/$X/02_open_relax.out"' noraw
   rd "$CB" c0; LAST=$T/k/c0.sum
   chk "⑦ 사슬 B 자식 read --relax — 실행기 통과 · 영수증 ok · 옮겨 온 01 영수증 ok (부모 가린 회수 증명) · first_scf_from 통과" \
     eval 'grep -qx "RUNNER receipt True" "$T/k/c0.sum" && grep -qx "REC 02_open_relax_r1 ok" "$T/k/c0.sum" && grep -qx "REC carried:01_gb_relax ok" "$T/k/c0.sum" && grep -q "^FSF first_scf_from_02_open_relax_r1 True " "$T/k/c0.sum"'
@@ -699,19 +752,30 @@ PY
   m2 "출력이 증명 폴더 밖 검사 끔" '    if os.path.dirname(os.path.realpath(out_path)) != os.path.realpath(dirpath):' '    if False:'
   m2 "영수증 OUT 불일치 다 받음" '    return [] if ok_r else ["OUT_SHA256불일치"' '    return [] if True else ["OUT_SHA256불일치"'
   m2 "영수증 거부 덧말 뺌" '["OUT_SHA256불일치" + (f"(가린회수증명거부:{why_r})" if why_r else "")]' '["OUT_SHA256불일치"]'
-  m2 "PP 출처 검사 끔" $'    return [f"PP출처≠pseudo_local({\',\'.join(bad)})"] if bad else []' '    return []'
-  m2 "옮겨 온 단계 구 러너 길 끔" $'    if legacy_proof or not _legacy_mode(cdir):\n        return None' $'    if True:\n        return None'
+  m2 "PP 출처 검사 끔" $'        why.append(f"PP출처≠pseudo_local({\',\'.join(bad)})")' '        pass'
+  m2 "PP 머리 수 ≠ 읽은 수 검사 끔 (R7)" '    if n_head != len(paths):' '    if False:'
+  m2 "PP 수 = 원소 수 검사 끔 (R7)" '        if len(want) > 1 or (want and len(paths) not in want) or not paths:' '        if False:'
+  m2 "QE 출력 판정을 PP 머리로만 (R7)" '    if n_head or _QE_SUMMARY_RE.search(txt):' '    if n_head:'
+  m2 "입력 ntyp 안 봄 (R7)" '                want.update(int(x) for x in _NTYP_IN_RE.findall(open(in_path, encoding="utf-8", errors="replace").read()))' '                pass'
+  m2 "PP 머리 빈칸 너그러움 끔 — 읽기 (R7)" '_PP_SRC_RE = re.compile(r"PseudoPot\.[ \t]*#[ \t]*\d+' '_PP_SRC_RE = re.compile(r"PseudoPot\. #[ \t]*\d+'
+  m2 "PP 머리 빈칸 너그러움 끔 — 머리 셈 (R7)" '_PP_HEAD_RE = re.compile(r"PseudoPot\.\s*#")' '_PP_HEAD_RE = re.compile(r"PseudoPot\. #")'
+  m2 "상대 경로 검사 끔 (R7)" $'    if not (p.startswith("/") or p.startswith("~/")):\n        return "상대경로"' $'    if False:\n        return "상대경로"'
+  m2 "점 · 빈 칸 경로 검사 끔 (R7)" '    if any(x in ("", ".", "..") for x in parts):' '    if False:'
+  m2 "남의 잡 pseudo_local 검사 끔 (R7)" '    if len(parts) < 3 or parts[-3] not in names:' '    if False:'
+  m2 "옮겨 온 단계 구 러너 길 끔" $'    if not _legacy_mode(cdir):\n        return None' $'    if True:\n        return None'
+  m2 "옮겨 온 단계 — --legacy_proof 를 주면 손 영수증 거부 앞에서 None (R8 되돌림)" $'    if not _legacy_mode(cdir):\n        return None' $'    if legacy_proof or not _legacy_mode(cdir):\n        return None'
   m2 "구 러너 부모 손 영수증 거부 끔" $'    if os.path.lexists(os.path.join(cdir, ct + ".receipt")):\n        return "legacy_hand_receipt"' $'    if False:\n        return "legacy_hand_receipt"'
-  m2 "구 러너 부모 증명 없으면 오늘 길 — 끔" $'    if not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):\n        return None' $'    if False:\n        return None'
+  m2 "구 러너 부모 증명 없으면 오늘 길 — 끔" $'    if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):\n        return None' $'    if False:\n        return None'
+  m2 "구 러너 회수 폴더 자체의 손 영수증 거부 끔 (R8)" '    if hand:   # 2026-12-16 리뷰 GL R8' '    if False:   # 2026-12-16 리뷰 GL R8'
   m2 "옮겨 온 단계 증명 결과 무시" '    return ("legacy_parent_proof", []) if ok_c else' '    return ("legacy_parent_proof", []) if True else'
   m2 "옮겨 온 단계 구 러너 거부를 bad 에 안 넣음" $'            bad.extend(lg[1])\n            continue' $'            continue'
   m2 "영수증 (여기) OUT 을 옛 꼴로" '            reasons.extend(_out_reasons(dirpath, t + ".receipt", op, rcp.get("OUT_SHA256")))' '            reasons.append("OUT_SHA256불일치")'
-  m2 "영수증 (여기) PP 출처 끔" '        reasons.extend(_pp_source_reasons(op))' '        pass'
+  m2 "영수증 (여기) PP 출처 끔" '        reasons.extend(_pp_source_reasons(op, dirpath, ip))' '        pass'
   m2 "영수증 (옮겨 옴) OUT 을 옛 꼴로" '            reasons.extend(_out_reasons(cdir, ct + ".receipt", cout, rcp.get("OUT_SHA256")))' '            reasons.append("OUT_SHA256불일치")'
-  m2 "영수증 (옮겨 옴) PP 출처 끔" '        reasons.extend(_pp_source_reasons(cout))' '        pass'
+  m2 "영수증 (옮겨 옴) PP 출처 끔" '        reasons.extend(_pp_source_reasons(cout, cdir, cin))' '        pass'
   m2 "사후 검사 OUT 을 옛 꼴로" '        ok_r, why_r = _redaction_ok(dirpath, f"{tag}.postcheck", out_path, kv["OUT_SHA256"])' '        ok_r, why_r = False, None'
   m2 "사후 검사 거부 덧말 뺌" '            return False, f"{tag}.postcheck OUT_SHA256 불일치" + (f" (가린 회수 증명 거부: {why_r})" if why_r else "")' '            return False, f"{tag}.postcheck OUT_SHA256 불일치"'
-  m2 "사후 검사 PP 출처 끔" $'    if _pp_source_reasons(out_path):\n        return False, f"{tag}.postcheck — 출력의 PP' $'    if False:\n        return False, f"{tag}.postcheck — 출력의 PP'
+  m2 "사후 검사 PP 출처 끔" $'    if why_ps:\n        head = ' $'    if False:\n        head = '
   m2 "증명 모듈 못 읽으면 받음" '        return False, f"gb_relax_parent_proofs.py 를 못 읽는다 ({e})"' '        return True, None'
   ORIG=$T/gt.orig; cp "$GT" "$ORIG"
   b0=$bad; run_checks > "$T/m2_base.log" 2>&1
@@ -736,7 +800,7 @@ PY
   [ "$r1" = "$t1" ] && [ -z "$g1" ] && [ "$r2" = "$t2" ]; exit $?
 fi
 
-run_checks
+run_checks "${E2E_GT:-}"
 cd "$T" || true
 echo "── 실물 꼴 (옛 실행기 폴더 · 증명 없음) prepare --rerun 결과 (rc $PRC):"; sed 's/^/   /' "$T/prep.err"
 echo "── 실물 꼴 legacy --dir (PSEUDO_NOW=bad):"; sed 's/^/   /' "$T/k/l0.leg"

@@ -324,7 +324,10 @@ pushed_ok() {  # $1 = 결속 수 (영수증 + 사후 검사) — 양성 공통
     [ -z "$(awk 'p { if ($1 !~ /^~\/work\/ibb_jobs\/[^\/]+\/pseudo_local\/[^\/]+$/) print FILENAME; p = 0 } /PseudoPot\. #.*read from file:/ { p = 1 }' "$x")" ] || { echo "      PP 줄 가림 꼴 다름 ($x)"; return 1; }
   done
   grep -q "^     ~/work/ibb_jobs/${CN}_$CJ/pseudo_local/cl_pbe_v1.4.uspp.F.UPF$" "$V/$DST/03_gb_relax.out" || { echo "      PP 줄이 ~/work/ibb_jobs/${CN}_$CJ/pseudo_local 이 아니다"; return 1; }
-  python3 -B "$REPO/tools/wad/gb_relax_parent_proofs.py" redaction --dir "$V/$DST" > "$CUR/redaction.txt" 2>&1 || { echo "      판독 (redaction --dir) 이 거부"; cat "$CUR/redaction.txt"; return 1; }
+  python3 -B "$REPO/tools/wad/gb_relax_parent_proofs.py" redaction --dir "$V/$DST" > "$CUR/redaction.txt" 2>&1; local rrc=$? nrc
+  nrc=$(cd "$V/$DST" && ls -A | grep -cE '\.(receipt|postcheck)$')   # 볼 영수증 · 사후 검사 0 개면 끝 코드 3 (판정 아님 · 2026-12-16 리뷰 GL R10)
+  if [ "$nrc" = 0 ]; then [ "$rrc" = 3 ] || { echo "      판독 (redaction --dir) — 볼 영수증 0 개인데 끝 코드 $rrc ≠ 3"; cat "$CUR/redaction.txt"; return 1; }
+  else [ "$rrc" = 0 ] || { echo "      판독 (redaction --dir) 이 거부 (끝 코드 $rrc)"; cat "$CUR/redaction.txt"; return 1; }; fi
   [ "$(grep -c ': 가림 증명$' "$CUR/redaction.txt")" = "$nb" ] || { echo "      가림 증명 수 ≠ $nb"; cat "$CUR/redaction.txt"; return 1; }
   if [ "$nb" -gt 0 ]; then
     [ "$(sed -n 1p "$V/$DST/redaction_proof.txt")" = "SCHEMA=gb_relax redaction-proof v1" ] && [ "$(sed -n 2p "$V/$DST/redaction_proof.txt")" = "JOB=$CJ $CN" ] \

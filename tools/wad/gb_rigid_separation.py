@@ -1701,28 +1701,72 @@ def _out_reasons(dirpath, rec, out_path, recorded):
     return [] if ok_r else ["OUT_SHA256불일치" + (f"(가린회수증명거부:{why_r})" if why_r else "")]
 
 
-_PP_SRC_RE = re.compile(r"PseudoPot\. #\s*\d+ for \S+\s+read from file:[ \t]*\n\s*(\S+)")
+_PP_SRC_RE = re.compile(r"PseudoPot\.[ \t]*#[ \t]*\d+[ \t]+for[ \t]+\S+[ \t]+read from file:[ \t]*\r?\n[ \t]*(\S+)[ \t]*(?:\r?\n|$)")
+_PP_HEAD_RE = re.compile(r"PseudoPot\.\s*#")                                       # PP 머리 (빈칸 너그럽게 · 위 블록으로 다 읽혀야 한다)
+_NTYP_OUT_RE = re.compile(r"(?m)^[ \t]*number of atomic types[ \t]*=[ \t]*(\d+)[ \t]*\r?$")   # QE summary 의 원소 수
+_NTYP_IN_RE = re.compile(r"(?im)^[^!\n]*?(?<![A-Za-z0-9_])ntyp[ \t]*=[ \t]*(\d+)")                # 입력 &SYSTEM 의 ntyp (주석 '!' 뒤는 안 본다)
+_QE_SUMMARY_RE = re.compile(r"(?m)^[ \t]*(?:number of atomic types|number of electrons|number of Kohn-Sham states|kinetic-energy cutoff|"
+                            r"charge density cutoff|Exchange-correlation)[ \t]*=")                 # QE summary.f90 머리 줄 (가짜 시험 출력에는 없다)
 
 
-def _pp_source_reasons(out_path):
-    """영수증 · 사후 검사가 덮는 출력의 PP 줄이 pseudo_local 밖에서 읽었으면 거부 까닭 — 현행 실행기는 늘 <잡 폴더>/pseudo_local 로 돈다 (ESPRESSO_PSEUDO) ·
-    옛 실행기 (~/work/pseudo) 출력에 손으로 만든 영수증 · 사후 검사를 막는다. PP 줄이 없는 출력 (가짜 · 잘린 출력) 은 보지 않는다 (2026-12-15)."""
+def _pp_path_label(p, names):
+    """PP 경로 하나 → None (절대 경로 또는 ~/… 의 …/<이 잡 폴더 이름>/pseudo_local/<파일>) 또는 거부 이름표 (2026-12-16 리뷰 GL R7)."""
+    if not (p.startswith("/") or p.startswith("~/")):
+        return "상대경로"
+    parts = p.split("/")[1:]
+    if any(x in ("", ".", "..") for x in parts):
+        return "점·빈칸경로"
+    if len(parts) < 2 or parts[-2] != "pseudo_local":
+        return parts[-2] if len(parts) >= 2 else "?"
+    if len(parts) < 3 or parts[-3] not in names:
+        return "다른잡:" + (parts[-3] if len(parts) >= 3 else "?")
+    return None
+
+
+def _pp_source_reasons(out_path, job_dir, in_path=None):
+    """영수증 · 사후 검사가 덮는 출력의 PP 줄 → 거부 까닭 목록 ([] = 받음) — 현행 실행기는 늘 <잡 폴더 실제 경로>/pseudo_local 로 돈다 (ESPRESSO_PSEUDO) ·
+    옛 실행기 (~/work/pseudo) 출력에 손으로 만든 영수증 · 사후 검사를 막는다 (2026-12-15). 2026-12-16 리뷰 GL R7:
+      · 'PseudoPot. #' 는 빈칸 너그럽게 읽는다 ('PseudoPot.  #' · 'PseudoPot.#') — 머리 수 ≠ 읽은 PP 블록 수면 거부 (한 줄 PP · 빈 줄 끼움 등)
+      · QE 출력 (PP 머리나 summary 머리 줄 — 원소 수 · 전자 수 · KS 상태 수 · 컷오프 둘 · Exchange-correlation — 이 있다) 이면
+        PP 블록 수 = 원소 수 (출력의 'number of atomic types' · 입력 ntyp · 값이 갈리면 거부 · 둘 다 없으면 PP 블록이 하나는 있어야) — PP 줄을 지운 출력 거부
+      · 경로 = 절대 경로 또는 ~/… · '.' '..' 빈 칸 없음 · …/<이 잡 폴더 이름>/pseudo_local/<파일> 만 (이름 = job_dir 의 이름 또는 실제 경로 이름 ·
+        회수본은 회수 블록이 ~/work/ibb_jobs/<이름>_<번호> 로 가린다) — 다른 잡의 pseudo_local · ~/work/pseudo_local · 상대 경로 거부
+    ⛔ 못 하는 것: PP 머리와 summary 머리 줄이 다 없는 출력 (가짜 시험 출력 · 잘린 출력 · 그 줄들까지 다 지운 출력) 은 가르지 못해 수를 안 본다 ·
+      잡 폴더 이름만 보고 그 위 경로는 안 본다 (같은 이름의 다른 자리는 못 가른다) · 서명이 아니다 (출력 · 영수증을 다 손으로 맞추면 못 막는다)."""
     try:
         txt = open(out_path, encoding="utf-8", errors="replace").read()
     except OSError:
         return []
-    bad = sorted({os.path.basename(os.path.dirname(p)) or "?" for p in _PP_SRC_RE.findall(txt) if os.path.basename(os.path.dirname(p)) != "pseudo_local"})
-    return [f"PP출처≠pseudo_local({','.join(bad)})"] if bad else []
+    paths = _PP_SRC_RE.findall(txt)
+    n_head = len(_PP_HEAD_RE.findall(txt))
+    why = []
+    if n_head != len(paths):
+        why.append(f"PP줄꼴깨짐(머리{n_head}·읽음{len(paths)})")
+    if n_head or _QE_SUMMARY_RE.search(txt):
+        want = {int(x) for x in _NTYP_OUT_RE.findall(txt)}
+        if in_path is not None:
+            try:
+                want.update(int(x) for x in _NTYP_IN_RE.findall(open(in_path, encoding="utf-8", errors="replace").read()))
+            except OSError:
+                pass
+        if len(want) > 1 or (want and len(paths) not in want) or not paths:
+            why.append(f"PP줄수{len(paths)}≠원소수{'/'.join(str(x) for x in sorted(want)) or '?'}")
+    names = {os.path.basename(os.path.normpath(os.path.abspath(job_dir))), os.path.basename(os.path.realpath(job_dir))}
+    bad = sorted({lab for lab in (_pp_path_label(p, names) for p in paths) if lab is not None})
+    if bad:
+        why.append(f"PP출처≠pseudo_local({','.join(bad)})")
+    return why
 
 
 def _legacy_parent_carried(ct, cdir, cin, cout, pp_sha, man, legacy_proof):
     """옮겨 온 상태의 부모가 구 러너 회수 폴더면 영수증 대신 구 러너 부모 증명 → (표지, bad 목록) · 아니면 None (오늘 길) —
-    --legacy_proof (손 증명 · FO P0-2) 를 줬거나 구 러너 회수 폴더가 아니거나 증명 파일이 없으면 None (오늘과 같다) · 그 폴더의 영수증은 거부."""
-    if legacy_proof or not _legacy_mode(cdir):
+    구 러너 회수 폴더가 아니면 None · 그 폴더의 영수증은 --legacy_proof 와 상관없이 거부 (2026-12-16 리뷰 GL R8 — 전 판은 --legacy_proof 를 주면 먼저 None) ·
+    --legacy_proof (손 증명 · FO P0-2) 를 줬거나 증명 파일이 없으면 None (오늘과 같다)."""
+    if not _legacy_mode(cdir):
         return None
     if os.path.lexists(os.path.join(cdir, ct + ".receipt")):
         return "legacy_hand_receipt", [f"carried:{ct}:구러너폴더영수증(손으로만든증명거부)"]
-    if not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):
+    if legacy_proof or not os.path.lexists(os.path.join(cdir, LEGACY_PROOF_FILE)):
         return None
     ok_c, why_c = _parent_proof_call("legacy_carried_step_ok", cdir, ct, cin, cout, pp_sha, man)
     return ("legacy_parent_proof", []) if ok_c else (f"legacy_parent_proof_failed({why_c})", [f"carried:{ct}:구러너부모증명실패"])
@@ -1784,8 +1828,10 @@ def _verify_step_postcheck(dirpath, tag, in_path, out_path, done_rc=None, expect
         return False, f"{tag}.postcheck PP_SHA256 불일치"
     if kv["RUNTIME_SHA256"] != RUNTIME_LIB_SHA256:
         return False, f"{tag}.postcheck RUNTIME_SHA256 불일치"
-    if _pp_source_reasons(out_path):
-        return False, f"{tag}.postcheck — 출력의 PP 를 pseudo_local 밖에서 읽었다 (실행기 사후 검사가 아니다 · 손으로 만든 증명 거부)"
+    why_ps = _pp_source_reasons(out_path, dirpath, in_path)
+    if why_ps:
+        head = "출력의 PP 를 pseudo_local 밖에서 읽었다" if all(w.startswith("PP출처") for w in why_ps) else "출력의 PP 줄이 이 잡 실행기 꼴이 아니다"
+        return False, f"{tag}.postcheck — {head} (실행기 사후 검사가 아니다 · 손으로 만든 증명 거부) [{','.join(why_ps)}]"
     return True, None
 
 
@@ -3850,6 +3896,14 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
     pp_path = os.path.join(dirpath, "PSEUDO_SHA256")
     pp_sha = _sha_file(pp_path) if os.path.exists(pp_path) else None
     present_rcp = [t for t in here_tags if os.path.exists(os.path.join(dirpath, t + ".receipt"))]
+    hand = sorted(fn for fn in os.listdir(dirpath) if fn.endswith((".receipt", ".postcheck"))) if _legacy_mode(dirpath) else []
+    if hand:   # 2026-12-16 리뷰 GL R8 — 구 러너 회수 폴더의 영수증 · 사후 검사는 손으로 만든 것 (옛 실행기는 안 쓴다 · --legacy_proof 와 상관없이)
+        out["mode"] = "legacy_hand_receipt"
+        out["receipts"] = {fn.rsplit(".", 1)[0]: "legacy_hand_receipt" for fn in hand}
+        out["bad"] = [f"{fn}:구러너폴더영수증(손으로만든증명거부)" for fn in hand]
+        out["note"] = (f"구 러너 회수 폴더 ({LEGACY_COLLECT_FILE} · {LEGACY_PROOF_FILE}) 의 {', '.join(hand)} — 옛 실행기는 영수증 · 사후 검사를 쓰지 않는다 "
+                       "(손으로 만든 증명 거부 · --legacy_proof 와 상관없이)")
+        return out
     if here_tags and not present_rcp:
         if legacy_proof:
             ok_l, why_l = _verify_legacy_proof(dirpath, here_tags, legacy_proof, carried_checks=carried_checks, man=man)
@@ -3895,7 +3949,7 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
             reasons.append("IN_SHA256불일치")
         if not os.path.exists(op) or rcp.get("OUT_SHA256") != _sha_file(op):
             reasons.extend(_out_reasons(dirpath, t + ".receipt", op, rcp.get("OUT_SHA256")))
-        reasons.extend(_pp_source_reasons(op))
+        reasons.extend(_pp_source_reasons(op, dirpath, ip))
         if pp_sha is None or rcp.get("PP_SHA256") != pp_sha:
             reasons.append("PP_SHA256불일치")
         if rcp.get("RUNTIME_SHA256") != RUNTIME_LIB_SHA256:
@@ -3995,7 +4049,7 @@ def _check_runner_status(dirpath, here_tags, legacy_proof=None, carried_checks=(
             reasons.append("IN_SHA256불일치")
         if not os.path.exists(cout) or rcp.get("OUT_SHA256") != _sha_file(cout):
             reasons.extend(_out_reasons(cdir, ct + ".receipt", cout, rcp.get("OUT_SHA256")))
-        reasons.extend(_pp_source_reasons(cout))
+        reasons.extend(_pp_source_reasons(cout, cdir, cin))
         if cpp_sha is None or rcp.get("PP_SHA256") != cpp_sha or (pp_sha is not None and cpp_sha != pp_sha):
             reasons.append("PP_SHA256불일치")
         if rcp.get("RUNTIME_SHA256") != RUNTIME_LIB_SHA256:
@@ -9044,6 +9098,173 @@ def selftest_relax5():
                 all(m is not None for m in gg_p2_msgs) and msg_p2_bfns is not None)
         finally:
             sys.argv = argv0
+
+        # ── 2026-12-16 리뷰 GL R7 — PP 줄 꼴 · 출처 (_pp_source_reasons · _pp_path_label · 사후 검사 · 영수증) ──
+        T7 = tempfile.mkdtemp(prefix="gl_r7_")
+        try:
+            jd7 = os.path.join(T7, "ibb_jobs", "gbrlx111_510111")
+            os.makedirs(jd7)
+            ups7 = [("Cl", "cl.UPF"), ("Li", "li.UPF"), ("P", "p.UPF"), ("S", "s.UPF")]
+            op7, ip7 = os.path.join(jd7, "03_gb_relax.out"), os.path.join(jd7, "03_gb_relax.in")
+            in7 = "&SYSTEM\n    ibrav       = 0\n    nat         = 4\n    ntyp        = 4\n/\n"
+
+            def qe7(paths, heads=None, summ="full", nl="\n"):
+                """진짜 QE 7.4 꼴 (summary.f90 머리 줄 · PP 블록) — summ: full · no_ntyp (원소 수 줄만 뺌) · none (머리 줄 없음 = 가짜 시험 출력 꼴)."""
+                hs = heads if heads is not None else [f"     PseudoPot. # {i + 1} for {e:<2s} read from file:" for i, (e, _) in enumerate(ups7)]
+                t = ["", "     Program PWSCF v.7.4.1 starts on 16Dec2026", "", "     number of atoms/cell      =            4"]
+                if summ == "full":
+                    t.append("     number of atomic types    =            4")
+                if summ in ("full", "no_ntyp"):
+                    t += ["     number of electrons       =        32.00", "     kinetic-energy cutoff     =      52.0000  Ry"]
+                for h, pth in zip(hs, paths):
+                    t += ["", h, f"     {pth}", "     MD5 check sum: 0123456789abcdef0123456789abcdef", "     Pseudo is Ultrasoft, Zval =  7.0"]
+                return nl.join(t + ["", "   JOB DONE.", ""])
+
+            def pp7(text, jdir=jd7, inp=in7):
+                with open(op7, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(text)
+                with open(ip7, "w", encoding="utf-8") as fh:
+                    fh.write(inp)
+                return _pp_source_reasons(op7, jdir, ip7)
+
+            good7 = [f"~/work/ibb_jobs/gbrlx111_510111/pseudo_local/{u}" for _, u in ups7]
+            phys7 = [f"{jd7}/pseudo_local/{u}" for _, u in ups7]
+            chk("GL R7 양성 가린 꼴 (~/work/ibb_jobs/<이 잡>/pseudo_local) · 실제 경로 꼴 · CRLF · 경로 뒤 빈칸 — 까닭 없음",
+                pp7(qe7(good7)) == [] and pp7(qe7(phys7)) == [] and pp7(qe7(good7, nl="\r\n")) == [] and pp7(qe7([x + "  " for x in good7])) == [])
+            sp7 = [[f"     PseudoPot.  # {i + 1} for {e:<2s} read from file:" for i, (e, _) in enumerate(ups7)],
+                   [f"     PseudoPot.#{i + 1} for {e:<2s} read from file:" for i, (e, _) in enumerate(ups7)],
+                   [f"     PseudoPot. #{i + 10} for {e:<2s}  read from file:  " for i, (e, _) in enumerate(ups7)]]
+            chk("GL R7 양성 'PseudoPot.  #' · 'PseudoPot.#1' · '#10' (nt ≥ 10 꼴) · 끝 빈칸 — 빈칸 너그럽게 읽고 까닭 없음",
+                all(pp7(qe7(good7, heads=h)) == [] for h in sp7))
+            old7 = [f"~/work/pseudo/{u}" for _, u in ups7]
+            chk("GL R7 음성 빈칸 바뀐 머리 셋 + 옛 실행기 경로 (~/work/pseudo) — 셋 다 'PP출처≠pseudo_local(pseudo)' (전 판은 셋 다 통과)",
+                all(pp7(qe7(old7, heads=h)) == ["PP출처≠pseudo_local(pseudo)"] for h in sp7))
+            chk("GL R7 음성 한 줄 PP (경로를 머리 줄에 붙임) — 'PP줄꼴깨짐(머리4·읽음0)' · 'PP줄수0≠원소수4'",
+                pp7(qe7(good7).replace(" read from file:\n     ~", " read from file: ~")) == ["PP줄꼴깨짐(머리4·읽음0)", "PP줄수0≠원소수4"])
+            chk("GL R7 음성 PP 하나의 경로가 빈 줄 뒤 — 'PP줄꼴깨짐(머리4·읽음3)' · 'PP줄수3≠원소수4'",
+                pp7(qe7(good7).replace(" read from file:\n", " read from file:\n\n", 1)) == ["PP줄꼴깨짐(머리4·읽음3)", "PP줄수3≠원소수4"])
+            chk("GL R7 음성 경로 뒤에 다른 글 — 'PP줄꼴깨짐(머리4·읽음3)' · 'PP줄수3≠원소수4'",
+                pp7(qe7(good7[:3] + [good7[3] + " x"])) == ["PP줄꼴깨짐(머리4·읽음3)", "PP줄수3≠원소수4"])
+            chk("GL R7 음성 PP 블록을 다 지움 (머리 줄은 남음) — 'PP줄수0≠원소수4'", pp7(qe7([])) == ["PP줄수0≠원소수4"])
+            chk("GL R7 음성 PP 블록 + 'number of atomic types' 줄을 지움 (다른 머리 줄은 남음) — 입력 ntyp 로 'PP줄수0≠원소수4'",
+                pp7(qe7([], summ="no_ntyp")) == ["PP줄수0≠원소수4"])
+            chk("GL R7 음성 그 위에 입력에도 ntyp 가 없으면 — 'PP줄수0≠원소수?' (PP 블록이 하나는 있어야)",
+                pp7(qe7([], summ="no_ntyp"), inp="&SYSTEM\n    nat = 4\n/\n") == ["PP줄수0≠원소수?"])
+            chk("GL R7 못 하는 것 (못박음) — PP 머리 · summary 머리 줄이 다 없는 출력 (가짜 시험 출력 꼴) 은 수를 안 본다 · 까닭 없음",
+                pp7(qe7([], summ="none")) == [])
+            chk("GL R7 음성 PP 블록 셋 (원소 넷) — 'PP줄수3≠원소수4'", pp7(qe7(good7[:3])) == ["PP줄수3≠원소수4"])
+            chk("GL R7 음성 출력 원소 수 4 · 입력 ntyp 3 (갈림) — 'PP줄수4≠원소수3/4'",
+                pp7(qe7(good7), inp=in7.replace("ntyp        = 4", "ntyp        = 3")) == ["PP줄수4≠원소수3/4"])
+            chk("GL R7 양성 입력 주석 '! ntyp = 3' · 다른 이름 'xntyp = 3' 은 안 본다 · 'nat=4, ntyp=4,' 한 줄 꼴도 읽는다",
+                pp7(qe7(good7), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n") == []
+                and pp7(qe7([], summ="no_ntyp"), inp="&SYSTEM\n! ntyp = 3\n    xntyp = 3\n    nat=4, ntyp=4,\n/\n") == ["PP줄수0≠원소수4"])
+            lab7 = [("~/work/pseudo_local/{u}", "다른잡:work"),
+                    ("~/work/ibb_jobs/gbrlx111_510999/pseudo_local/{u}", "다른잡:gbrlx111_510999"),
+                    ("~/work/ibb_jobs/x/../gbrlx111_510111/pseudo_local/{u}", "점·빈칸경로"),
+                    ("~/work/ibb_jobs/gbrlx111_510111/./pseudo_local/{u}", "점·빈칸경로"),
+                    ("~/work/ibb_jobs//gbrlx111_510111/pseudo_local/{u}", "점·빈칸경로"),
+                    ("work/ibb_jobs/gbrlx111_510111/pseudo_local/{u}", "상대경로"),
+                    ("~user/work/ibb_jobs/gbrlx111_510111/pseudo_local/{u}", "상대경로"),
+                    ("~/work/ibb_jobs/gbrlx111_510111/pseudo/{u}", "pseudo"),
+                    ("/pseudo_local/{u}", "다른잡:?"),
+                    ("/{u}", "?")]
+            res_lab7 = [(lab, pp7(qe7([f.format(u=u) for _, u in ups7]))) for f, lab in lab7]
+            chk("GL R7 음성 경로 꼴 열 (~/work/pseudo_local · 다른 잡 · '..' · '.' · '//' · 상대 · ~user · pseudo · 너무 짧음 둘) — 꼴마다 이름표 하나 "
+                + str([r for lab, r in res_lab7 if r != [f"PP출처≠pseudo_local({lab})"]]),
+                all(r == [f"PP출처≠pseudo_local({lab})"] for lab, r in res_lab7))
+            chk("GL R7 음성 넷 중 하나만 다른 잡 — 그 이름표 하나",
+                pp7(qe7(good7[:3] + ["~/work/ibb_jobs/gbrlx111_510999/pseudo_local/s.UPF"])) == ["PP출처≠pseudo_local(다른잡:gbrlx111_510999)"])
+            jl7 = os.path.join(T7, "ibb_jobs", "gbrlx111_510222")
+            os.symlink(jd7, jl7)   # 이어 돌리기 (RUN_DIR) — 새 잡 이름 → 옛 폴더
+            new7 = [f"~/work/ibb_jobs/gbrlx111_510222/pseudo_local/{u}" for _, u in ups7]
+            chk("GL R7 양성 이어 돌리기 (새 이름 → 옛 폴더 링크) — 실행기가 찍는 실제 이름 · 링크 이름 꼴 둘 다 링크 경로로 받음 · 끝 '/' 도",
+                pp7(qe7(phys7), jdir=jl7) == [] and pp7(qe7(new7), jdir=jl7) == [] and pp7(qe7(new7), jdir=jl7 + "/") == [])
+            chk("GL R7 음성 링크 아닌 폴더에 남의 이름 (gbrlx111_510222) PP 줄 — '다른잡:gbrlx111_510222'",
+                pp7(qe7(new7)) == ["PP출처≠pseudo_local(다른잡:gbrlx111_510222)"])
+            chk("GL R7 양성 출력 없음 — 까닭 없음 (영수증 OUT 대조가 따로 거른다)", _pp_source_reasons(os.path.join(jd7, "없음.out"), jd7, ip7) == [])
+            # 사후 검사 · 영수증 — 거부 원문
+            open(os.path.join(jd7, "PSEUDO_SHA256"), "w", encoding="utf-8").write(_pseudo_text())
+            open(os.path.join(jd7, "done.txt"), "w", encoding="utf-8").write("RC=4 WALL_S=1\n")
+            pc7 = {}
+            for nm7, tx7 in (("good", qe7(good7)), ("old", qe7(old7)), ("cut", qe7([], summ="no_ntyp"))):   # cut = 원소 수 줄도 지움 → 입력 ntyp 로
+                pp7(tx7)
+                _stamp_test_postcheck(jd7, "03_gb_relax", rc=4)
+                pc7[nm7] = _verify_step_postcheck(jd7, "03_gb_relax", ip7, op7, done_rc=4)
+            pfx7 = "03_gb_relax.postcheck — "
+            chk("GL R7 사후 검사 — 이 잡 꼴 PP 통과 · 옛 경로는 옛 머리말 + [PP출처≠pseudo_local(pseudo)] · PP 블록 + 원소 수 줄 지움은 '꼴이 아니다' + 입력 ntyp 로 [PP줄수0≠원소수4] "
+                + str(pc7),
+                pc7["good"] == (True, None)
+                and pc7["old"] == (False, pfx7 + "출력의 PP 를 pseudo_local 밖에서 읽었다 (실행기 사후 검사가 아니다 · 손으로 만든 증명 거부) [PP출처≠pseudo_local(pseudo)]")
+                and pc7["cut"] == (False, pfx7 + "출력의 PP 줄이 이 잡 실행기 꼴이 아니다 (실행기 사후 검사가 아니다 · 손으로 만든 증명 거부) [PP줄수0≠원소수4]"))
+            os.remove(os.path.join(jd7, "03_gb_relax.postcheck"))
+            open(os.path.join(jd7, "done.txt"), "w", encoding="utf-8").write("RC=0 WALL_S=1\n")
+            rc7 = {}
+            for nm7, tx7, inp7 in (("good", qe7(good7), in7), ("old", qe7(old7), in7), ("cut_noin", qe7([], summ="no_ntyp"), in7)):
+                pp7(tx7, inp=inp7)
+                _stamp_test_receipt(jd7, "03_gb_relax")
+                r7 = _check_runner_status(jd7, ["03_gb_relax"])
+                rc7[nm7] = (r7["pass"], r7["mode"], r7["receipts"].get("03_gb_relax"))
+            chk("GL R7 영수증 (여기) — 이 잡 꼴 PP 통과 · 옛 경로 'PP출처≠pseudo_local(pseudo)' · PP 블록 + 원소 수 줄 지움은 입력 ntyp 로 'PP줄수0≠원소수4' " + str(rc7),
+                rc7 == {"good": (True, "receipt", "ok"), "old": (False, "receipt_failed", "PP출처≠pseudo_local(pseudo)"),
+                        "cut_noin": (False, "receipt_failed", "PP줄수0≠원소수4")})
+
+            # ── 2026-12-16 리뷰 GL R8 — 구 러너 회수 폴더의 손 영수증 · 사후 검사 (--legacy_proof 와 상관없이) ──
+            def leg8(nm, marker=LEGACY_COLLECT_FILE, files=("01_gb_relax.receipt",), stop=False):
+                d8 = os.path.join(T7, "leg_" + nm)
+                os.makedirs(d8)
+                open(os.path.join(d8, "done.txt"), "w", encoding="utf-8").write("RC=0 WALL_S=1\n")
+                open(os.path.join(d8, "PSEUDO_SHA256"), "w", encoding="utf-8").write(_pseudo_text())
+                if marker:
+                    open(os.path.join(d8, marker), "w", encoding="utf-8").write("x\n")
+                for fn8 in files:
+                    open(os.path.join(d8, fn8), "w", encoding="utf-8").write("STEP=01_gb_relax\nRC=0\n")
+                if stop:
+                    open(os.path.join(d8, "STOPPED.txt"), "w", encoding="utf-8").write("STOP 01_gb_relax rc=4\n")
+                return d8
+
+            r8 = {}
+            for nm8, kw8, lp8 in (("collect", {}, None), ("collect_lp", {}, "/dev/null"), ("proof", {"marker": LEGACY_PROOF_FILE}, None),
+                                  ("pc_only", {"files": ("02_open_relax.postcheck",)}, None), ("two", {"files": ("01_gb_relax.receipt", "02_open_relax.postcheck")}, "/dev/null")):
+                rr8 = _check_runner_status(leg8(nm8, **kw8), ["01_gb_relax", "02_open_relax"], legacy_proof=lp8)
+                r8[nm8] = (rr8["pass"], rr8["mode"], sorted(rr8["receipts"].items()), rr8["bad"])
+            hb8 = "구러너폴더영수증(손으로만든증명거부)"
+            chk("GL R8 음성 구 러너 회수 폴더 (collect · 증명 표지) 의 손 영수증 · 사후 검사 — legacy_hand_receipt · pass False (--legacy_proof /dev/null 을 줘도) " + str(r8),
+                r8["collect"] == (False, "legacy_hand_receipt", [("01_gb_relax", "legacy_hand_receipt")], ["01_gb_relax.receipt:" + hb8])
+                and r8["collect_lp"] == r8["collect"] and r8["proof"] == r8["collect"]
+                and r8["pc_only"] == (False, "legacy_hand_receipt", [("02_open_relax", "legacy_hand_receipt")], ["02_open_relax.postcheck:" + hb8])
+                and r8["two"] == (False, "legacy_hand_receipt", [("01_gb_relax", "legacy_hand_receipt"), ("02_open_relax", "legacy_hand_receipt")],
+                                  ["01_gb_relax.receipt:" + hb8, "02_open_relax.postcheck:" + hb8]))
+            n8 = {nm8: _check_runner_status(leg8(nm8, **kw8), ["01_gb_relax"])["mode"]
+                  for nm8, kw8 in (("plain", {"marker": None}), ("empty", {"files": ()}), ("stop", {"stop": True}))}
+            chk("GL R8 대조 — 표지 없는 폴더의 영수증은 영수증 길 · 구 러너 폴더에 영수증이 없으면 오늘과 같다 · STOPPED 가 먼저 " + str(n8),
+                n8 == {"plain": "receipt_failed", "empty": "missing_receipt_legacy", "stop": "stopped"})
+            c8 = os.path.join(T7, "leg_carry")
+            os.makedirs(c8)
+            open(os.path.join(c8, LEGACY_COLLECT_FILE), "w", encoding="utf-8").write("x\n")
+            ci8, co8 = os.path.join(c8, "01_gb_relax.in"), os.path.join(c8, "01_gb_relax.out")
+            lc8 = {}
+            lc8["no_rcp"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, None)
+            lc8["no_rcp_lp"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, "/dev/null")
+            open(os.path.join(c8, "01_gb_relax.receipt"), "w", encoding="utf-8").write("STEP=01_gb_relax\nRC=0\n")
+            lc8["rcp"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, None)
+            lc8["rcp_lp"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, "/dev/null")
+            os.remove(os.path.join(c8, "01_gb_relax.receipt"))
+            open(os.path.join(c8, LEGACY_PROOF_FILE), "w", encoding="utf-8").write("{}\n")
+            lc8["proof"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, None)
+            lc8["proof_lp"] = _legacy_parent_carried("01_gb_relax", c8, ci8, co8, None, None, "/dev/null")
+            p8 = os.path.join(T7, "plain_carry")
+            os.makedirs(p8)
+            open(os.path.join(p8, "01_gb_relax.receipt"), "w", encoding="utf-8").write("STEP=01_gb_relax\nRC=0\n")
+            lc8["plain"] = _legacy_parent_carried("01_gb_relax", p8, ci8, co8, None, None, None)
+            lc8["plain_lp"] = _legacy_parent_carried("01_gb_relax", p8, ci8, co8, None, None, "/dev/null")
+            hr8 = ("legacy_hand_receipt", ["carried:01_gb_relax:" + hb8])
+            chk("GL R8 옮겨 온 부모 — 구 러너 폴더 손 영수증은 --legacy_proof 와 상관없이 거부 · 영수증 없으면 오늘과 같다 (증명 파일 있으면 증명 길 · --legacy_proof 면 None) "
+                + str(lc8),
+                lc8["rcp"] == hr8 and lc8["rcp_lp"] == hr8 and lc8["no_rcp"] is None and lc8["no_rcp_lp"] is None
+                and isinstance(lc8["proof"], tuple) and lc8["proof"][0].startswith("legacy_parent_proof_failed(") and lc8["proof_lp"] is None
+                and lc8["plain"] is None and lc8["plain_lp"] is None)
+        finally:
+            shutil.rmtree(T7, ignore_errors=True)
     finally:
         globals()["_repo_root"] = real_root
     print(f"selftest_relax5 {ok}/{ok + bad}")

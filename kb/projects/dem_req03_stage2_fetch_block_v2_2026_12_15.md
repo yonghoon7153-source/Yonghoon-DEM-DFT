@@ -104,7 +104,7 @@ BOUND <단계>.postcheck OUT_SHA256 <단계>.out raw=<…> red=<…>
 
 ## 회수 뒤 (클라우드)
 
-- `python3 tools/wad/gb_relax_parent_proofs.py redaction --dir <회수 폴더>` — 영수증 · 사후 검사마다 '직접 일치 · 가림 증명 · 거부' 를 찍어요 (끝 코드 0 = 다 받음).
+- `python3 tools/wad/gb_relax_parent_proofs.py redaction --dir <회수 폴더>` — 영수증 · 사후 검사마다 '직접 일치 · 가림 증명 · 거부' 를 찍어요 (끝 코드 0 = 다 받음 · 2 = 거부가 있음 · 3 = 볼 영수증 · 사후 검사가 0 개 — 판정이 아니에요 · 2026-12-16 리뷰 GL R10). 증명의 `JOB=` 줄이 폴더 이름 (`<이름>_<번호>`) 과 다르거나 · `raw = red` 인 결속 줄 · 영수증 `STEP` 이 파일 이름과 다르거나 · `.out` 이 폴더 밖을 가리키는 링크면 거부해요.
 - 그다음 판독 (`read --relax` · 필요하면 `prepare --rerun`) 은 평소대로예요. 증명 파일이 없거나 틀리면 오늘과 같은 `OUT_SHA256 불일치` 로 거부해요.
 
 ## 못 하는 것
