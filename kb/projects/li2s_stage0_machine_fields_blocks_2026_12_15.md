@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙�
 date: 2026-12-15
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, manifest, paste-blocks, gabia, kgy, uma, mp-snapshot]
-status: B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 92b440808) · A (gabia) 12-16 tmux 재실행 == 끝 · 푸시만 다시 (자격 증명) · mp-fill 시험이 괄호 화학식에서 막힘 (도구 고침 필요) → L1 (30 칸) 대기 (결과 전 · 봉인 전)
+status: B (kgy) 끝 12-16 (92b440808) · A (gabia) 끝 12-16 (푸시 951d6ceae · 해시 1865 + PP 6 · 누출 0) · 도구 괄호 화학식 고침 49cc63fa (eeb5c9d46 · 실제 원자료 사본 = 옛 판 막힘 · 새 판 통과) · L1 끝 12-16 (봉인 가능 · 매니페스트 740b249a… · 봉인 전) · ⏭ L2 = L1 화면을 사용자에게 보인 뒤
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -598,6 +598,13 @@ cp $TD/manifest.json $M
 echo "== L1 끝 — 30 칸을 원본 매니페스트에 썼다 (봉인 전) · sha256 $(sha256sum $M | cut -c1-16)…"
 ```
 
+### L1 실행 기록 (12-16)
+
+- 원자료: gabia `951d6ceae` (SHA256SUMS 1865 줄 · PP 6 · `sha256sum -c` 통과) · kgy `92b440808` · 누출 검사 (홈 경로 · 주소 · 키 모양 문자열) 0 — 절대경로는 `pp_pick.json` 의 출처 표기 `gabia /data/work/pseudo` 하나 (작업 폴더 · 홈 아님).
+- 실제 껍질 사본 재현: 옛 판 `9fd9ca0d…` mp-fill rc 2 (괄호 화학식 여섯 `Li(TaS2)2` · `Li(TiS2)2` · `Li(ZrS2)2` · `Li5(NbS2)7` · `Li7(Cu6S5)2` · `Li7(SbS)2` · 사본 그대로) · 새 판 `49cc63fa…` rc 0.
+- L1 블록 (62 줄) rc 0 — ① 지문 · ② 칸 값 (판 넷 · 체크포인트 · id 메모) · ③ 사본 채움 · ④ 공식 검사 정확히 '봉인 가능' → 원본 매니페스트 `814bde23…` → `740b249a…` (봉인 전).
+- 화면의 값 (판 · B₀ · V₀ 줄) 은 기계 칸이라 여기 옮기지 않아요 — 매니페스트에 있어요.
+
 ## L2 — 여기 (Claude) · 공식 봉인
 
 L1 의 화면 (판 · 체크포인트 · id 메모 · `UMA Li₂S B₀ … · V₀ …` 줄) 을 사용자에게 보여 준 다음 돌려요. 봉인한 매니페스트는 도구가 더 고치지 못해요.
@@ -628,6 +635,7 @@ echo "== L2 끝 — 커밋: 매니페스트 · (원자료는 A · B 가 이미 �
   L1 — 카드 바뀜 · 원자료 지문 다름 · 이완 미수렴 · PP 하나 빠짐 (원본 매니페스트가 그대로인지도 봐요).
 - 변이 (`--mutate`): 블록의 지킴 줄을 하나씩 지우면 짝 음성 (또는 양성) 이 빨강이 되는지.
 - 숫자 (통과 · 빨강 수) 는 시험 출력이 정본이에요 — 이 노트에 박지 않아요.
+- ⚠ 이 시험은 **A 가 원자료를 올리기 전 바탕** (`853d159e9` 까지 · 매니페스트 `814bde23`) 을 전제로 해요. A 원자료 (`951d6ceae`) · L1 (매니페스트 `740b249a`) 뒤의 HEAD 에서는 A 의 ③ (올릴 폴더가 이미 있음) · 매니페스트 지문에서 설계대로 빨강이 나요 — 다시 돌리려면 그 커밋의 임시 worktree 에서 돌려요 (`git worktree add --detach <임시> 853d159e9` → `bash <임시>/tools/doping/test_stage0_machine_blocks.sh` · 12-16 확인).
 
 ## 못 본 것 · 확인 못 한 것
 
