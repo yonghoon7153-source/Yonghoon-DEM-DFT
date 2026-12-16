@@ -1,7 +1,7 @@
 ---
 title: Li₂S 양극 도핑 트랙 허브 — 전고체 Li–S 무음극 전지의 Li₂S bulk 도핑 후보를 UMA 로 거르고 DFT 로 확인 (1저자 = 재민)
 date: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, uma-screening, cascade-style, antifluorite, track-hub]
 status: 개설 · 카드 개정 2 비준 (active · 12-08 · 사용자 '다 권고대로 할게' · 739cede4) · 계산 0 건 · ✅ 코드 (§11) 0 단계 도구 (12-08) · ✅ 개정 1 D01–D16 권고대로 (12-08) · ⏭ 매니페스트 기계 칸 → 봉인 → 0 단계
 confidence: medium
@@ -159,3 +159,10 @@ evidenceScope: single-source
   · 매니페스트 `db/inputs/li2s_cathode_doping_stage0_2026_12_08/manifest.json` (봉인 전) — 선택 16 개를 원장에서 읽어 `decide` 로 적었다 · `manifest-check` = 남은 것은 기계 칸 30 뿐 (소프트웨어 판 6 · PP 12 · MP 스냅숏 5 · 호스트 UMA 2 · UMA B₀ 5).
   · ⚠ 매니페스트가 카드 파일 해시를 들고 있다 — **봉인 전에 카드 파일을 고치면 봉인이 거부된다** (진행 기록은 봉인 전까지 허브 · open_items 에만 · 고쳤으면 매니페스트를 다시 만들고 `decide` 16 번).
   · ⏭ 기계 칸: `probe-software` · `pp-fill` (돌릴 기계의 pseudo 폴더) · `shell-fetch` → `mp-fill` (gabia · MP 키 · uma env) · UMA 프리미티브 이완 → `host-fill` · UMA 7 점 → `b0-fit` → `manifest-seal` → 0 단계 대조 잡.
+
+- ⏳ **매니페스트 기계 칸 30 (12-15 ~)** — 블록 노트 `kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md` · B (kgy) 끝 `92b440808` · A (gabia) `== 끝` · 푸시 대기.
+  · ✅ **12-16 도구 고침 — MP 괄호 화학식** (`li2s_screen.py` `9fd9ca0d…` → `49cc63fa…` · `eeb5c9d46`): gabia 스냅숏의 `formula_pretty` 여섯 (`Li(TaS2)2` · `Li(TiS2)2` · `Li(ZrS2)2` · `Li7(Cu6S5)2` · `Li5(NbS2)7` · `Li7(SbS)2`) 에서 mp-fill 시험이 막혔다.
+    원인 = FZ P0-1 엄격 파서는 괄호 배수를 바로 세는데, 괄호를 무시하는 공용 `dissolution_energy.formula_counts` (`Li(TaS2)2` → Li1 Ta1 S2) 와 같은 답일 때만 받아서 괄호 배수를 다 거부했다.
+    고침 = 엄격 파서만 쓴다 (소수 · 0 · 선행 0 · 지수 · 공백 · 빈 괄호 · 짝 안 맞는 괄호 거부는 그대로 · 공용 파서는 안 고침 = FZ 처분 '공용 불변' 유지). 여섯 상을 빼는 길은 안 갔다 (껍질이 달라진다 — `Li(ZrS2)2` = LiZr₂S₄ 는 Zr 도핑과 경쟁하는 상).
+  · 시험: selftest 158/158 (실제 여섯 · 괄호 음성 일곱 · 공용 파서가 괄호를 못 읽는다는 사실 · mp-fill 끝까지 `Li2(LiS3)2` 통과 · `Li2(LiS)2` 는 원자 수지로 거부) · 블록 하네스 36/36 (가짜 MP 에 `Li(ZrS2)2` · 같은 입력에서 옛 판은 막힘) · 변이 도는 중 · 실제 gabia 사본 재현은 푸시가 오면.
+  · ⚠ **1 단계 구동기를 쓸 때** — 껍질 상의 원자 수 (`shell_lp` 의 `counts`) 는 `_mp_strict_formula_counts` 로만 센다. 공용 `formula_counts` 로 세면 괄호 상 여섯이 조용히 틀린다 (지금 코드엔 그런 호출이 없다 · 12-16 확인).
