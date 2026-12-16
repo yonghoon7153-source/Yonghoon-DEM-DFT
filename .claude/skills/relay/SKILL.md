@@ -29,7 +29,7 @@ description: 1저자가 "relay" · "릴레이" · "손 왕복" · "에이전트 
   - **본 세션** = 가지 `claude/stoic-knuth-NObVQ` (stoic)
   - **서브 세션** = 가지 `claude/sdcp-dem-manuscript-si-pqwtv8` (B · 본 세션 토큰이 떨어졌을 때 이어받는 쪽)
   - 한 때에 한쪽만 쓴다.  다른 쪽은 SHA 를 고정해 **동결** (push 금지 · push 직전마다 그 SHA 그대로인지 확인).
-- **지금 누가 쥐었나** = CLAUDE.md 맨 위 ★ 줄 가운데 가장 최근의 *"본 세션 → 서브 세션 인계"* 또는 *"서브 세션 → 본 세션 복귀"* 줄과, 그 줄이 가리키는 인계 문서의 '가지' 절.  기억으로 정하지 않는다.
+- **지금 누가 쥐었나** = CLAUDE.md 맨 위 ★ 줄 (12-16 정리 뒤에 생긴 것 · 없으면 연대기 보관 `docs/claude_md_archive/chronicle_20260929_20261215.md` 의 줄) 가운데 가장 최근의 *"본 세션 → 서브 세션 인계"* 또는 *"서브 세션 → 본 세션 복귀"* 줄과, 그 줄이 가리키는 인계 문서의 '가지' 절.  기억으로 정하지 않는다.
   - 예 (11-26) = **서브 세션** · 작업 가지 B · stoic = `49f60159a` 동결 · 인계 `docs/handoff_to_subsession_20261125.md`.
 - **복귀** = 1저자 "메인 복귀" → 작업 가지의 마지막 커밋 `docs/handoff_return_to_stoic_knuth_<날짜>.md` → 본 세션이 stoic 을 B 끝으로 fast-forward.  그 뒤로는 Codex · Antigravity 가지의 바탕도 stoic 이다.
 - 그 밖의 가지: 봉인 가지 `claude/rint2-seal-20261118` (push 금지) · litdb 정본 `claude/friendly-meitner-lldvar` (litdb 카드만 · CLAUDE.md litdb 절).
