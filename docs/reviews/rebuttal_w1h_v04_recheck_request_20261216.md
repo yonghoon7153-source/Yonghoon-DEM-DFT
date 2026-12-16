@@ -50,7 +50,7 @@
   - Codex `integer_check.py`: 사본 (입력 경로 · v0.3 결함을 단언하던 끝 줄만 고침) · rc 0 · 정수 같음 · `…9998` 보고 판정 `GO` → `TECH_ERROR`.
   - agy `verify_w1h_fix2_recheck.py`: 사본 (리포 경로 · 지문 두 줄 · 판 낱말 · 계획 sha · 허용 목록 크기 654 → 702 · v0.3 결함을 단언하던 S3 두 줄 → 출력) · rc 0 · `VERIFY_W1H_FIX2_RECHECK_ALL_OK` · 두 번 같음 · S3 W1HFX2-P2-01 · P3-01 = `GO/GO` → `TECH/TECH` · S0 · S1 은 판 값만 바뀜 (지문 · `v0.4` · 계획 sha · 빠른 시험 59 · 코드 702) · S2 · S4 같음.
   - 지난 회차 Codex `verify.py` (고치지 않고 그대로): rc 0 · 27 행 모두 Codex 의 v0.3 출력 (`posix/legacy.stdout`) 과 같음.
-- 요청 밖 확인 (리포 밖 스크립트 · 증거 README §5): 봉인 1F 128 · 1G 54 행을 원문 십진으로 = 어긋남 0 · 원문 `123456789012345678.1234` (4 자리 · float 가 자릿수를 잃음) = `TECH/TECH` (구간 규칙) · 말단 0 5,000 개 = `GO/GO` · 기계 관문 경계 44 곳 주변 원문 토큰 179,916 개 = float `GO` · 원문 `HOLD` 0 · 닫힌 stdout = rc 2 · 기록은 stderr.
+- 요청 밖 확인 (리포 밖 스크립트 · 증거 README §5): 봉인 1F 128 · 1G 54 행을 원문 십진으로 = 어긋남 0 · 원문 `123456789012345678.1234` (4 자리 · float 가 자릿수를 잃음) = `TECH/TECH` (구간 규칙) · 말단 0 5,000 개 = `GO/GO` · 기계 관문 경계 44 곳 주변 원문 토큰 179,916 개 = float `GO` · 원문 `HOLD` 0 [⛔ 정정 12-16 — 엄격 `<` 경계만 · 포괄 하한 `0 ≤ KE` 누락 · 두 창 반례 `-1e-324` · `-1e-400` = `GO/GO` · `SELF-244` · 대조표 `docs/reviews/rebuttal_compare_w1hv04_20261216.md`] · 닫힌 stdout = rc 2 · 기록은 stderr.
 - 잠긴 생산자 3 · 동결 1G · Wave 1F / 1G 봉인 자료 바이트 변경 0.  지난 핀 `5c14c273d` 부터 `scripts/` 변경 = 도구 · 시험뿐 · `docs/data/` 변경 0.  그 앞 핀 `ab735a239` 부터 `docs/data/` 변경 = 다른 트랙 (코팅 C-0 회수 `docs/data/coating_stage3b0_c0_diag_20261215/` 13 파일 더함) 뿐이고 이 요청 밖이다.
 
 ## 4. 돌릴 명령 (서버 없이 · 읽기만)

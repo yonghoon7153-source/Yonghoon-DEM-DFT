@@ -94,6 +94,7 @@
 - 봉인 자료를 원문 십진으로: Wave 1G Stage 1 수신 셋 · `t16` 셋 (10c 하나 · 12c 둘씩) 과 Wave 1F `tau2_geom16_all8.json` 을 `load_json_strict_twin_w1h` 로 읽어 관통 · 수렴 행 전부 (1F 128 · 1G 54) 에 v0.4 자릿수 규칙 = 어긋남 0 · `raw_rows_off_precision_w1h` 가 읽는 행 (수신 `voxel_load` 3 + `t16` offsets 48 = 51) = 원문 검사 오류 0.
 - 큰 값: 원문 `123456789012345678.1234` (4 자리 · float 가 자릿수를 잃음) → `TECH/TECH` (`row_storage_inconsistent:t16_offset` — 구간 규칙이 `φ ≤ 1` · `σ` 저장 자릿수로 `τ²` 크기를 묶는다) · `4.59E+0` · `0.000459E4` · `45900e-4` · 말단 0 5,000 개 = `GO/GO` · 그 뒤 1 = `TECH/TECH`.
 - 기계 관문 (Q2 근거): 봉인 12c 두 시드의 `Φ` · `f_AM` · 압력 짝 넷 · 목표 압력 넷 · `KE` 경계 44 곳 주변 원문 토큰 179,916 개 — float 로 읽어 `GO` 인데 원문 십진값으로는 `HOLD` 인 경우 0.
+  - ⛔ 정정 12-16 (두 창 반박 W1H-V04-RECHECK-1216 · `SELF-244`) — 위 44 곳은 엄격 `<` 경계뿐이다.  포괄 하한 `0 ≤ KE/W_ext` 를 빠뜨렸고, 원문 `-1e-324` (Codex) · `-1e-400` (agy) 이 float 로 `-0.0` 이 되어 `GO/GO` 가 난다 → 기계 칸도 원문 검사가 필요하다 (원장 `W1HHC-P101` · `W1HHA-P201` · 대조표 `docs/reviews/rebuttal_compare_w1hv04_20261216.md`).  이 줄의 0 은 Q2 근거로 쓰지 않는다.
 - 닫힌 콘솔 (`>&-`): rc 2 · 고정 코드 기록이 stderr 로 · traceback 없음.
 
 ## 6. 잠긴 파일 · 바뀐 파일
