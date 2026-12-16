@@ -1,0 +1,84 @@
+test_19_all_exited_expected_calls_and_neg (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_19_all_exited_expected_calls_and_neg) ... ok
+test_20_early_stops_first_separation (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_20_early_stops_first_separation) ... ok
+test_21_exception_attribution_table (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_21_exception_attribution_table) ... ok
+test_22_attempt_limit_and_environment_change (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_22_attempt_limit_and_environment_change) ... ok
+test_01_arm_table_names_and_dt_bits (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_01_arm_table_names_and_dt_bits) ... ok
+test_02_steps_phases_and_bounds (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_02_steps_phases_and_bounds) ... ok
+test_03_labels_and_notes (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_03_labels_and_notes) ... ok
+test_13_each_crosscheck_tamper_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_13_each_crosscheck_tamper_is_tech_tool) ... ok
+test_14_swaps_aggregates_versus_row_checks (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_14_swaps_aggregates_versus_row_checks)
+R3P-201 / R3VC-P203: aggregates cannot see an order-only swap; row checks see the w-only swap and the ... ok
+test_50_frozen_assets_unchanged_and_pinned (scripts.test_coating_mpm_stage3b0_r3.TestR3Frozen.test_50_frozen_assets_unchanged_and_pinned) ... ok
+test_04_s404_record_strict_reproduction (scripts.test_coating_mpm_stage3b0_r3.TestR3Geometry.test_04_s404_record_strict_reproduction) ... ok
+test_48_static_hygiene_and_no_selftest_flag (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_48_static_hygiene_and_no_selftest_flag) ... ok
+test_49_smoke_outputs_have_no_runtime_identity (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_49_smoke_outputs_have_no_runtime_identity) ... ok
+test_05_la_b_quantization_measured_increment (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_05_la_b_quantization_measured_increment)
+R3P-202: the expected verdict follows the measured net increment, not the injection target. ... ok
+test_06_la_b_judged_by_direct_comparison_not_ratio (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_06_la_b_judged_by_direct_comparison_not_ratio)
+R3A-202: (b) = n_viol_b from the in-call comparison; the ratio is a record aid only (1-ULP edge). ... ok
+test_07_la_a_sum_partials_and_order (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_07_la_a_sum_partials_and_order) ... ok
+test_08_la_injection_seen_identically_and_judged_by_measurement (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_08_la_injection_seen_identically_and_judged_by_measurement) ... ok
+test_09_contact_step_injection_below_dissipation_is_invisible (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_09_contact_step_injection_below_dissipation_is_invisible)
+Section 8-9 blind spot (PA-P208): an injection larger than the (b) limit hidden by the same projection's ... ok
+test_10_se_se_subprojection_injection_fails_a_only (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_10_se_se_subprojection_injection_fails_a_only) ... ok
+test_11_one_step_nan_is_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_11_one_step_nan_is_tech_arm_and_repeat_is_fail) ... ok
+test_12_full_crosscheck_on_four_phase_contact_smoke (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_12_full_crosscheck_on_four_phase_contact_smoke) ... ok
+test_40_prelaunch_rule_formula_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Probe.test_40_prelaunch_rule_formula_only) ... ok
+test_52_readme_states_rules_labels_and_scope (scripts.test_coating_mpm_stage3b0_r3.TestR3Readme.test_52_readme_states_rules_labels_and_scope) ... ok
+test_37_replay_keys_and_record_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Replay.test_37_replay_keys_and_record_only) ... ok
+test_51_run_path_plumbing_with_tiny_phases (scripts.test_coating_mpm_stage3b0_r3.TestR3RunPath.test_51_run_path_plumbing_with_tiny_phases)
+--run end to end with a worker pool and tiny patched schedules (smoke only: 2 + 1 + 1 + 1 steps per arm). ... ok
+test_41_block_sync_md5_and_pins (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_41_block_sync_md5_and_pins) ... ok
+test_42_code_tgz_complete_neutral_and_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_42_code_tgz_complete_neutral_and_reproducible) ... /usr/lib/python3.12/tarfile.py:2303: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.
+  warnings.warn(
+ok
+test_43_runner_marker_generic_env_and_start_guards (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_43_runner_marker_generic_env_and_start_guards) ... ok
+test_44_status_self_241_and_no_gate_values (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_44_status_self_241_and_no_gate_values) ... ok
+test_45_probe_tiny_real_and_once_per_folder (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_45_probe_tiny_real_and_once_per_folder) ... ok
+test_46_bundle_full_partial_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_46_bundle_full_partial_reproducible) ... ok
+test_47_rerun_single_arm_guarded_by_evaluator (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_47_rerun_single_arm_guarded_by_evaluator) ... ok
+test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table) ... ok
+test_34_priority_tech_output_and_no_leak (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_34_priority_tech_output_and_no_leak) ... ok
+test_35_summary_is_overwritten_atomically (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_35_summary_is_overwritten_atomically) ... ok
+test_36_input_rejection (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_36_input_rejection) ... ok
+test_15_bool_flags_false_versus_type_errors (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_15_bool_flags_false_versus_type_errors) ... ok
+test_16_nan_inf_neginf_normal_null_and_missing_are_separated (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_16_nan_inf_neginf_normal_null_and_missing_are_separated) ... ok
+test_17_repeat_same_bits_is_fail_otherwise_second_judged (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_17_repeat_same_bits_is_fail_otherwise_second_judged) ... ok
+test_18_one_step_w_blade_nan_is_tech_arm_not_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_18_one_step_w_blade_nan_is_tech_arm_not_tool) ... ok
+test_30_pinch_nan_loads_are_derived_not_fail_or_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_30_pinch_nan_loads_are_derived_not_fail_or_tool)
+R3VA-P201 + R3WC-P201. ... ok
+test_31_sanitize_records_at_depth_zero_only (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_31_sanitize_records_at_depth_zero_only)
+R3VA-P301: the frozen sanitizer recurses through its module name; one NaN = one record. ... ok
+test_32_gc1_overlay_null_and_reason_outputs (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_32_gc1_overlay_null_and_reason_outputs)
+R3A-204 / R3VA-P302 / R3WA-P302 (GC-1 unit) + section 6-3. ... ok
+test_27_extra_call_memory_error_is_resource_arithmetic_is_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_27_extra_call_memory_error_is_resource_arithmetic_is_tool) ... ok
+test_28_real_projection_error_propagates_as_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_28_real_projection_error_propagates_as_tech_arm) ... ok
+test_29_lock_check_wrapped_cause_is_kept (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_29_lock_check_wrapped_cause_is_kept) ... ok
+test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail) ... ok
+test_24_ke_flag_operands_decide_arm_versus_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_24_ke_flag_operands_decide_arm_versus_tool) ... ok
+test_25_fsum_overflow_in_frozen_postloop_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_25_fsum_overflow_in_frozen_postloop_is_tech_tool)
+R3WA-P302: frozen r2 L626 math.fsum raises OverflowError on huge finite values -> finite input -> TECH-tool. ... ok
+test_26_finite_exit_plus_same_step_nan_w_is_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_26_finite_exit_plus_same_step_nan_w_is_tech_arm)
+R3VC-P302: a finite-coordinate PINCH exit with a non-finite w_blade at the same step is TECH-arm first. ... ok
+test_38_wrapper_bit_equal_12c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_38_wrapper_bit_equal_12c) ... ok
+test_39_wrapper_bit_equal_18_24_36_48c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_39_wrapper_bit_equal_18_24_36_48c) ... skipped 'heavy grid smoke skipped (S3R3_SKIP_HEAVY=1)'
+
+----------------------------------------------------------------------
+Ran 52 tests in 39.230s
+
+OK (skipped=1)
+{
+  "pass": false,
+  "errors": [
+    "S3B0R3_C18_MU50_DT36_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C18_MU50_DT36H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C24_MU50_DT24Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36Q_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S202:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C36_MU50_DT36H_S101:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "S3B0R3_C48_MU50_DT48H_S404:attempt_1:ARM_BLOCK:planned_steps,ARM_BLOCK:T_tot,ARM_BLOCK:phases",
+    "summary_field:arms"
+  ]
+}

@@ -1,0 +1,3 @@
+202 12 1 EXCEPTION:ValueError scripts/dem_suyoung_sf2d_dev.py IN_STEP PINCH
+202 12 2 EXCEPTION:ValueError scripts/dem_suyoung_sf2d_dev.py IN_STEP PINCH
+test_11 OK

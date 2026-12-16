@@ -1,0 +1,8 @@
+red rc 1 count ['52'] outcome ['FAILED (failures=1, errors=51)'] warnings []
+coating_mpm_stage3b0_r3 48
+make_coating_stage3b0_r3_block 2
+README missing 1
+runner missing 1
+light rc 0 count ['52'] outcome ['OK (skipped=1)'] warnings ['DeprecationWarning']
+tiny verification rejected s404 shortened schedules 7
+heavy rc 0 count ['1'] outcome ['OK'] warnings []

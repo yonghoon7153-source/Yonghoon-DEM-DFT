@@ -1,0 +1,954 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEFEEEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_19_all_exited_expected_calls_and_neg (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_19_all_exited_expected_calls_and_neg)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 947, in test_19_all_exited_expected_calls_and_neg
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_20_early_stops_first_separation (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_20_early_stops_first_separation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 972, in test_20_early_stops_first_separation
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_21_exception_attribution_table (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_21_exception_attribution_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1025, in test_21_exception_attribution_table
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_22_attempt_limit_and_environment_change (scripts.test_coating_mpm_stage3b0_r3.TestR3AllExitedAndEarlyStop.test_22_attempt_limit_and_environment_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1055, in test_22_attempt_limit_and_environment_change
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_01_arm_table_names_and_dt_bits (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_01_arm_table_names_and_dt_bits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 356, in test_01_arm_table_names_and_dt_bits
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_02_steps_phases_and_bounds (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_02_steps_phases_and_bounds)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 387, in test_02_steps_phases_and_bounds
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_03_labels_and_notes (scripts.test_coating_mpm_stage3b0_r3.TestR3Arms.test_03_labels_and_notes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 402, in test_03_labels_and_notes
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_13_each_crosscheck_tamper_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_13_each_crosscheck_tamper_is_tech_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 708, in test_13_each_crosscheck_tamper_is_tech_tool
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_14_swaps_aggregates_versus_row_checks (scripts.test_coating_mpm_stage3b0_r3.TestR3CrossChecks.test_14_swaps_aggregates_versus_row_checks)
+R3P-201 / R3VC-P203: aggregates cannot see an order-only swap; row checks see the w-only swap and the
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 744, in test_14_swaps_aggregates_versus_row_checks
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_50_frozen_assets_unchanged_and_pinned (scripts.test_coating_mpm_stage3b0_r3.TestR3Frozen.test_50_frozen_assets_unchanged_and_pinned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 2068, in test_50_frozen_assets_unchanged_and_pinned
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_04_s404_record_strict_reproduction (scripts.test_coating_mpm_stage3b0_r3.TestR3Geometry.test_04_s404_record_strict_reproduction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 420, in test_04_s404_record_strict_reproduction
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_48_static_hygiene_and_no_selftest_flag (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_48_static_hygiene_and_no_selftest_flag)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 2025, in test_48_static_hygiene_and_no_selftest_flag
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_49_smoke_outputs_have_no_runtime_identity (scripts.test_coating_mpm_stage3b0_r3.TestR3Hygiene.test_49_smoke_outputs_have_no_runtime_identity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 2048, in test_49_smoke_outputs_have_no_runtime_identity
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_05_la_b_quantization_measured_increment (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_05_la_b_quantization_measured_increment)
+R3P-202: the expected verdict follows the measured net increment, not the injection target.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 450, in test_05_la_b_quantization_measured_increment
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_06_la_b_judged_by_direct_comparison_not_ratio (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_06_la_b_judged_by_direct_comparison_not_ratio)
+R3A-202: (b) = n_viol_b from the in-call comparison; the ratio is a record aid only (1-ULP edge).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 475, in test_06_la_b_judged_by_direct_comparison_not_ratio
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_07_la_a_sum_partials_and_order (scripts.test_coating_mpm_stage3b0_r3.TestR3LAUnit.test_07_la_a_sum_partials_and_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 490, in test_07_la_a_sum_partials_and_order
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_08_la_injection_seen_identically_and_judged_by_measurement (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_08_la_injection_seen_identically_and_judged_by_measurement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 563, in test_08_la_injection_seen_identically_and_judged_by_measurement
+    drv, rec, log = self._inject({3: 3.0 * lim})
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 553, in _inject
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_09_contact_step_injection_below_dissipation_is_invisible (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_09_contact_step_injection_below_dissipation_is_invisible)
+Section 8-9 blind spot (PA-P208): an injection larger than the (b) limit hidden by the same projection's
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 596, in test_09_contact_step_injection_below_dissipation_is_invisible
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_10_se_se_subprojection_injection_fails_a_only (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_10_se_se_subprojection_injection_fails_a_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 624, in test_10_se_se_subprojection_injection_fails_a_only
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_11_one_step_nan_is_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_11_one_step_nan_is_tech_arm_and_repeat_is_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 650, in test_11_one_step_nan_is_tech_arm_and_repeat_is_fail
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_12_full_crosscheck_on_four_phase_contact_smoke (scripts.test_coating_mpm_stage3b0_r3.TestR3ObserverSmoke.test_12_full_crosscheck_on_four_phase_contact_smoke)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 679, in test_12_full_crosscheck_on_four_phase_contact_smoke
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_40_prelaunch_rule_formula_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Probe.test_40_prelaunch_rule_formula_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1662, in test_40_prelaunch_rule_formula_only
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_52_readme_states_rules_labels_and_scope (scripts.test_coating_mpm_stage3b0_r3.TestR3Readme.test_52_readme_states_rules_labels_and_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 2125, in test_52_readme_states_rules_labels_and_scope
+    txt = README.read_text(encoding="utf-8")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/cr3.4wx36ZTb/red/docs/reviews/coating_stage3b0_r3_run_20261216/README.md'
+
+======================================================================
+ERROR: test_37_replay_keys_and_record_only (scripts.test_coating_mpm_stage3b0_r3.TestR3Replay.test_37_replay_keys_and_record_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1569, in test_37_replay_keys_and_record_only
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_51_run_path_plumbing_with_tiny_phases (scripts.test_coating_mpm_stage3b0_r3.TestR3RunPath.test_51_run_path_plumbing_with_tiny_phases)
+--run end to end with a worker pool and tiny patched schedules (smoke only: 2 + 1 + 1 + 1 steps per arm).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 2089, in test_51_run_path_plumbing_with_tiny_phases
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_41_block_sync_md5_and_pins (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_41_block_sync_md5_and_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1774, in test_41_block_sync_md5_and_pins
+    mk = _maker()
+         ^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 124, in _maker
+    return importlib.import_module("make_coating_stage3b0_r3_block")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'make_coating_stage3b0_r3_block'
+
+======================================================================
+ERROR: test_42_code_tgz_complete_neutral_and_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_42_code_tgz_complete_neutral_and_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1795, in test_42_code_tgz_complete_neutral_and_reproducible
+    mk = _maker()
+         ^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 124, in _maker
+    return importlib.import_module("make_coating_stage3b0_r3_block")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'make_coating_stage3b0_r3_block'
+
+======================================================================
+ERROR: test_43_runner_marker_generic_env_and_start_guards (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_43_runner_marker_generic_env_and_start_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1821, in test_43_runner_marker_generic_env_and_start_guards
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_44_status_self_241_and_no_gate_values (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_44_status_self_241_and_no_gate_values)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1881, in test_44_status_self_241_and_no_gate_values
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_46_bundle_full_partial_reproducible (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_46_bundle_full_partial_reproducible)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1940, in test_46_bundle_full_partial_reproducible
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_47_rerun_single_arm_guarded_by_evaluator (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_47_rerun_single_arm_guarded_by_evaluator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1986, in test_47_rerun_single_arm_guarded_by_evaluator
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1454, in test_33_s202_cells_reproduce_section_5_0_and_hypothetical_table
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_34_priority_tech_output_and_no_leak (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_34_priority_tech_output_and_no_leak)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1488, in test_34_priority_tech_output_and_no_leak
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_35_summary_is_overwritten_atomically (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_35_summary_is_overwritten_atomically)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1521, in test_35_summary_is_overwritten_atomically
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_36_input_rejection (scripts.test_coating_mpm_stage3b0_r3.TestR3Suite.test_36_input_rejection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1545, in test_36_input_rejection
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_15_bool_flags_false_versus_type_errors (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_15_bool_flags_false_versus_type_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 780, in test_15_bool_flags_false_versus_type_errors
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_16_nan_inf_neginf_normal_null_and_missing_are_separated (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_16_nan_inf_neginf_normal_null_and_missing_are_separated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 813, in test_16_nan_inf_neginf_normal_null_and_missing_are_separated
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_17_repeat_same_bits_is_fail_otherwise_second_judged (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_17_repeat_same_bits_is_fail_otherwise_second_judged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 841, in test_17_repeat_same_bits_is_fail_otherwise_second_judged
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_18_one_step_w_blade_nan_is_tech_arm_not_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3TechFail.test_18_one_step_w_blade_nan_is_tech_arm_not_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 864, in test_18_one_step_w_blade_nan_is_tech_arm_not_tool
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_30_pinch_nan_loads_are_derived_not_fail_or_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_30_pinch_nan_loads_are_derived_not_fail_or_tool)
+R3VA-P201 + R3WC-P201.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1328, in test_30_pinch_nan_loads_are_derived_not_fail_or_tool
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_31_sanitize_records_at_depth_zero_only (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_31_sanitize_records_at_depth_zero_only)
+R3VA-P301: the frozen sanitizer recurses through its module name; one NaN = one record.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1369, in test_31_sanitize_records_at_depth_zero_only
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_32_gc1_overlay_null_and_reason_outputs (scripts.test_coating_mpm_stage3b0_r3.TestR3V04Loads.test_32_gc1_overlay_null_and_reason_outputs)
+R3A-204 / R3VA-P302 / R3WA-P302 (GC-1 unit) + section 6-3.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1400, in test_32_gc1_overlay_null_and_reason_outputs
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_27_extra_call_memory_error_is_resource_arithmetic_is_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_27_extra_call_memory_error_is_resource_arithmetic_is_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1263, in test_27_extra_call_memory_error_is_resource_arithmetic_is_tool
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_28_real_projection_error_propagates_as_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_28_real_projection_error_propagates_as_tech_arm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1280, in test_28_real_projection_error_propagates_as_tech_arm
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_29_lock_check_wrapped_cause_is_kept (scripts.test_coating_mpm_stage3b0_r3.TestR3V04ObserverAndCauses.test_29_lock_check_wrapped_cause_is_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1300, in test_29_lock_check_wrapped_cause_is_kept
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1169, in test_23_r2_postloop_branches_are_tech_arm_and_repeat_is_fail
+    drv, rec = self._run(_fake_core_factory(nan_field=field))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1146, in _run
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_24_ke_flag_operands_decide_arm_versus_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_24_ke_flag_operands_decide_arm_versus_tool)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1200, in test_24_ke_flag_operands_decide_arm_versus_tool
+    drv, rec = self._run(_fake_core_factory(kp_cur=float("nan")))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1146, in _run
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_25_fsum_overflow_in_frozen_postloop_is_tech_tool (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_25_fsum_overflow_in_frozen_postloop_is_tech_tool)
+R3WA-P302: frozen r2 L626 math.fsum raises OverflowError on huge finite values -> finite input -> TECH-tool.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1217, in test_25_fsum_overflow_in_frozen_postloop_is_tech_tool
+    drv, rec = self._run(_fake_core_factory(dwell_jbn_huge=True), blade=huge)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1146, in _run
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_26_finite_exit_plus_same_step_nan_w_is_tech_arm (scripts.test_coating_mpm_stage3b0_r3.TestR3V04PostLoop.test_26_finite_exit_plus_same_step_nan_w_is_tech_arm)
+R3VC-P302: a finite-coordinate PINCH exit with a non-finite w_blade at the same step is TECH-arm first.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1229, in test_26_finite_exit_plus_same_step_nan_w_is_tech_arm
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_38_wrapper_bit_equal_12c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_38_wrapper_bit_equal_12c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1652, in test_38_wrapper_bit_equal_12c
+    self._check(12)
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1634, in _check
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+ERROR: test_39_wrapper_bit_equal_18_24_36_48c (scripts.test_coating_mpm_stage3b0_r3.TestR3WrapperBitEqual.test_39_wrapper_bit_equal_18_24_36_48c)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1657, in test_39_wrapper_bit_equal_18_24_36_48c
+    self._check(cells)
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1634, in _check
+    drv = _drv()
+          ^^^^^^
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 120, in _drv
+    return importlib.import_module("coating_mpm_stage3b0_r3")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'coating_mpm_stage3b0_r3'
+
+======================================================================
+FAIL: test_45_probe_tiny_real_and_once_per_folder (scripts.test_coating_mpm_stage3b0_r3.TestR3Runner.test_45_probe_tiny_real_and_once_per_folder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/cr3.4wx36ZTb/red/scripts/test_coating_mpm_stage3b0_r3.py", line 1923, in test_45_probe_tiny_real_and_once_per_folder
+    self.assertEqual(self._sh(env, "check").returncode, 0)
+AssertionError: 127 != 0
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.097s
+
+FAILED (failures=1, errors=51)

@@ -1,0 +1,28 @@
+R1 18 404 52660 0x1.3a109b750f4b7p-12 1.81437155 3304.434754987
+R2 24 404 70213 0x1.d718e92f96f13p-13 4.05105744 1479.977136921
+R3 36 404 105319 0x1.3a109b750f4b7p-13 9.30987487 643.990652778
+R4 18 404 105319 0x1.3a109b750f4b7p-13 4.04761897 1481.23438384
+R5 24 404 140425 0x1.d718e92f96f13p-14 6.90148674 868.721859755
+R6 36 404 210635 0x1.3a109b750f4b7p-14 16.81382654 356.579888627
+R7 36 202 105319 0x1.3a109b750f4b7p-13 9.30987487 643.990652778
+R8 36 101 105319 0x1.3a109b750f4b7p-13 9.30987487 643.990652778
+R9 48 404 140425 0x1.d718e92f96f13p-14 20.33496456 531.987230369
+plan 1035634 short test_51 schedule only; s404 arm count 7
+forecast 251.55828224960715 453.89964228030294 LAUNCH_OK True True
+forecast 356.57 531.98 LAUNCH_OK True True
+forecast 356.6 453.89964228030294 LAUNCH_BLOCKED False True
+forecast 251.55828224960715 532.0 LAUNCH_BLOCKED False True
+read_probe probe_seed 202 LAUNCH_OK
+read_probe probe_seed 404 LAUNCH_OK
+read_probe registration different LAUNCH_OK
+read_probe decision LAUNCH_BLOCKED FAIL
+right left 0x1.cd2b297d889bep-54 0x1.cd2b297d889bep-54
+right left 0x1.0000000000001p-70 0x1.0000000000000p-70
+LA limits matched 9/9 each
+GC grid matched 594
+time 0x1.0ccccccccde64p+0 True
+time 0x1.0ccccccccde65p+0 False
+time 0x1.0ccccccccde66p+0 False
+nonfinite_then_zero {'computable': False, 'pass': None, 'reason': 'NONFINITE', 'tech_class': 'TECH_ARM'}
+finite_zero {'computable': False, 'pass': False, 'rel_diff': None, 'reason': 'ZERO_DENOMINATOR', 'base': 1.0, 'fine': 0.0, 'tech_class': None}
+S10 True

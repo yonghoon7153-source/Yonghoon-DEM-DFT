@@ -1,0 +1,11 @@
+R1 404 5 (2, 1, 1, 1)
+R2 404 5 (2, 1, 1, 1)
+R3 404 5 (2, 1, 1, 1)
+R4 404 5 (2, 1, 1, 1)
+R5 404 5 (2, 1, 1, 1)
+R6 404 5 (2, 1, 1, 1)
+R7 202 5 (2, 1, 1, 1)
+R8 101 5 (2, 1, 1, 1)
+R9 404 5 (2, 1, 1, 1)
+test_51 per-call scheduled steps by seed {101: 5, 202: 5, 404: 35}
+intercepted before workers; this trace runs no simulation

@@ -1,0 +1,7 @@
+files 18 replay_refs {'R7': False, 'R8': False}
+bundle_rc 0 verified_complete
+package_verify (0, {'pass': True, 'errors': []})
+repo_verify (2, {'pass': False, 'errors': ['summary_field:replay']})
+R7 RECORD_ONLY REFERENCE_UNAVAILABLE_OR_PIN_MISMATCH => RECORD_ONLY n_compared 350
+R8 RECORD_ONLY REFERENCE_UNAVAILABLE_OR_PIN_MISMATCH => RECORD_ONLY n_compared 20
+verdict 3B0_R3_PASS => 3B0_R3_PASS

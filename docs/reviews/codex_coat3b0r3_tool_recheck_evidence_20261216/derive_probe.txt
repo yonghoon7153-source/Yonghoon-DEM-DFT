@@ -1,0 +1,6 @@
+{"u0_negative":true,"ke6_nan":false,"nonfinite":[],"message":"invalid per-disk input at disk 0","line":347,"derived":false,"expected":"TECH_TOOL","actual":"TECH_TOOL"}
+{"u0_negative":false,"ke6_nan":true,"nonfinite":[{"field":"ke_per_disk","index":6,"kind":"nan"}],"message":"invalid per-disk input at disk 6","line":347,"derived":true,"expected":"TECH_ARM","actual":"TECH_ARM"}
+{"u0_negative":true,"ke6_nan":true,"nonfinite":[{"field":"ke_per_disk","index":6,"kind":"nan"}],"message":"invalid per-disk input at disk 0","line":347,"derived":true,"expected":"TECH_TOOL","actual":"TECH_ARM"}
+{"case":"control","reason":["NONFINITE:core_return:u_el_release_start_per_disk[1]","EXCEPTION:TypeError:POST_LOOP"],"expected":"FAIL","actual":"FAIL","repeat":true}
+{"case":"pre_record_removed","reason":["EXCEPTION:TypeError:POST_LOOP"],"expected":"TECH_TOOL","actual":"FAIL","repeat":true}
+{"case":"run_exception_differs","reason":["NONFINITE:core_return:u_el_release_start_per_disk[1]","EXCEPTION:TypeError:POST_LOOP"],"expected":"TECH_TOOL","actual":"FAIL","repeat":true}

@@ -1,0 +1,9 @@
+probe steps=200 workers=9 mem=32G LAUNCH_OK requested=9/32G recomputed=LAUNCH_OK rc=0 fake_calls=1 script_mem=32G
+probe steps=200 workers=9 mem=1G LAUNCH_BLOCKED requested=9/1G recomputed=LAUNCH_BLOCKED rc=2 fake_calls=0 script_mem=-
+probe steps=200 workers=9 mem=32G LAUNCH_OK requested=9/1G recomputed=LAUNCH_BLOCKED rc=0 fake_calls=1 script_mem=1G
+probe steps=200 workers=1 mem=1G LAUNCH_OK requested=9/1G recomputed=LAUNCH_BLOCKED rc=0 fake_calls=1 script_mem=1G
+probe steps=2 workers=9 mem=32G LAUNCH_OK requested=9/32G recomputed=FAIL rc=0 fake_calls=1 script_mem=32G
+squeue_rc=1 sacct_rc=1 text=- status=SQUEUE_ERROR_RC_1 saved=- TECH_TOOL rerun=False
+squeue_rc=1 sacct_rc=0 text=OUT_OF_MEMORY status=LEFT_QUEUE_ACCOUNTING_OUT_OF_MEMORY saved=OUT_OF_MEMORY TECH_RESOURCE rerun=True
+squeue_rc=1 sacct_rc=1 text=TIMEOUT status=LEFT_QUEUE_ACCOUNTING_TIMEOUT saved=TIMEOUT TECH_RESOURCE rerun=True
+failed_acct_rerun rc=0 fake_calls=1

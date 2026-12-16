@@ -1,0 +1,46 @@
+471b20c22 7f5d20522
+A	scripts/test_coating_mpm_stage3b0_r3.py
+2134	0	scripts/test_coating_mpm_stage3b0_r3.py
+7f5d20522 ce10d3286
+A	docs/reviews/coating_stage3b0_r3_run_20261216/README.md
+A	docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round1_20261216.jsonl
+A	docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round2_20261216.jsonl
+A	docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py
+A	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+A	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+A	scripts/coating_mpm_stage3b0_r3.py
+A	scripts/make_coating_stage3b0_r3_block.py
+M	scripts/test_coating_mpm_stage3b0_r3.py
+69	16	scripts/test_coating_mpm_stage3b0_r3.py
+ce10d3286 ce67ef778cf8bb62aaa5182b05c06c1e5309f308
+M	docs/reviews/coating_stage3b0_r3_run_20261216/README.md
+A	docs/reviews/coating_stage3b0_r3_run_20261216/mutation/mutation_results_round3_20261216.jsonl
+M	docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+M	docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+A	docs/reviews/rebuttal_coat3b0r3_tool_recheck_request_20261216.md
+M	scripts/test_coating_mpm_stage3b0_r3.py
+11	2	scripts/test_coating_mpm_stage3b0_r3.py
+SHA256 4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2 scripts/coating_mpm_stage3a.py
+SHA256 b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31 scripts/coating_mpm_stage3b.py
+SHA256 793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8 scripts/coating_mpm_impact_pilot.py
+SHA256 ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33 scripts/coating_mpm_stage3b_r2.py
+SHA256 d3bd6cedc796262d6ee365cca4f9ed2395be06b94a62eb4ff159510a667a83df scripts/coating_mpm_stage3b0_c0_diag.py
+SHA256 561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab scripts/coating_mpm_stage3b0_r3.py
+SHA256 e75a0ef7306ec8a6aaafc5c7b96d23af5feb494959925a87ef2a9bfadeba0039 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+SHA256 32ce4f2485cc053718975106bcdfb21bb6e2973a6c227b50c7f6e7b60b950144 scripts/test_coating_mpm_stage3b0_r3.py
+SHA256 7153523f35591fa3c8ae367e0bc30b19b056c6223ad1c4e63fab43b1fb24e20d docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh
+SHA256 e1194d917aacef60e75cb6b0bec82c4d1269cb546cb200fdbc5b51a5dfdb3cd6 docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt
+same object docs/data
+same object docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md
+same object docs/reviews/coating_stage3b0_c0_diag_20261215
+same object docs/reviews/coating_stage3b0_r2_run_20261213
+same object scripts/coating_mpm_stage3a.py
+same object scripts/coating_mpm_stage3b.py
+same object scripts/coating_mpm_impact_pilot.py
+same object scripts/coating_mpm_stage3b_r2.py
+same object scripts/coating_mpm_stage3b0_c0_diag.py
+old test blob ba7329c69df6aae616c8e2ff53b0865326563794fcda9b61346e8aa0738338ad
+stored round 1 {'summary': {'mutations': 48, 'killed': 42, 'survived': ['M03', 'M04', 'M31', 'M39', 'M40', 'R02'], 'not_applied': []}}
+stored round 2 {'summary': {'mutations': 48, 'killed': 48, 'survived': [], 'not_applied': []}}
+stored round 3 {'summary': {'mutations': 49, 'killed': 49, 'survived': [], 'not_applied': []}}
