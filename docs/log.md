@@ -307,3 +307,10 @@ append-only. 형식: `## [YYYY-MM-DD] action | subject` — 커밋 제목 `actio
 ## [2026-12-16] chore | 공개 일본어 카드 갱신
 
 일본어 학습 표현 101장을 추가하고 기존 문법 카드 3장의 읽기를 보완했다. 31일치 복습 목록과 기존 공개 카드 ID를 대조했다.
+
+
+## [2026-12-16] chore | 개인 단어장 암호화 사본 갱신
+
+학습 사본 변경분을 암호화된 카드 피드에 반영했다. 개인 원문과 연결 키는 저장소에 넣지 않았다.
+
+검증: 암호문 envelope 구조, 지정 경로, nihon check. Revision: `0dd91d15989a29bbfae1d0ee4e8d7b89ebab5bfd6e6b71d4fbdbf27fb2bd5e57`.
