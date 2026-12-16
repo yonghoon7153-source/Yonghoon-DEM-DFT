@@ -428,20 +428,20 @@ def test_codex63_p0_p1_regressions(tmp_path):
         c_rf[-1] = 78800.0
         conn.execute(
             "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
-            ("218410", "RFHIC", "KOSDAQ", "통신·미디어·엔터", 78800, 0.25, 2_000_000_000_000, 0, "2026-12-16T10:00:00"),
+            ("218410", "RFHIC", "KOSDAQ", "통신·미디어·엔터", 78800, 0.25, 2_000_000_000_000, 0, f"{dates[-1]}T10:00:00"),
         )
         conn.executemany(
             "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
             [("218410", dates[i], float(c_rf[i]), float(c_rf[i] * 1.01), float(c_rf[i] * 0.99), float(c_rf[i]), 500_000) for i in range(len(dates))],
         )
 
-        # 2) 루멘스바이오스 case: unadjusted +683.8% single-day jump in recent 5 bars -> excluded from weekly_surge, ret_1w capped to official %
+        # 2) 루멘스바이오스 case: unadjusted +683.8% single-day jump in recent 5 bars -> excluded from weekly_surge, ret_1w held
         c_jump = c.copy()
         c_jump[-2] = 600.0
         c_jump[-1] = 4700.0  # +683.33% unadjusted jump
         conn.execute(
             "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
-            ("038060", "루멘스바이오스", "KOSDAQ", "반도체", 4700, 29.88, 150_000_000_000, 0, "2026-12-16T10:00:00"),
+            ("038060", "루멘스바이오스", "KOSDAQ", "반도체", 4700, 29.88, 150_000_000_000, 0, f"{dates[-1]}T10:00:00"),
         )
         conn.executemany(
             "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
@@ -749,3 +749,134 @@ def test_codex63_r3_strict_rebase_60bar_hold_etn_and_boundary_precision(tmp_path
     idx_etn = json.loads((out_d / "stocks_index.json").read_text(encoding="utf-8"))["items"][0]
     assert idx_etn["market"] == "ETN" and idx_etn["is_etn"] is True and idx_etn["is_etf"] is False
     assert idx_etn["change_source"] == "official" and idx_etn["is_corp_eligible"] is False
+
+
+def test_codex63_r4_future_bar_isolation_composite_rebase_and_post60_rsi(tmp_path, monkeypatch):
+    """gpt-6.3-astra R4 회귀: 미래 날짜 1건 전멸 방어 · 복합 리베이스 장애 4종 차단 · 혼합 정지 감지 · 순이익 0 구분 · 60봉 이후 RSI 재시드."""
+    from datetime import date, timedelta
+    from krx_desk import collector, db
+    from krx_desk.analyzer import run_full_analysis
+
+    # 1) P0-4: 1 rogue symbol with future date must NOT hijack as_of_date or wipe out normal corp_stocks
+    fut_db = tmp_path / "r4_future.db"
+    db.init_db(fut_db)
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    future_td = (date.today() + timedelta(days=2)).strftime("%Y-%m-%d")
+    with db.get_conn(fut_db) as conn:
+        for i_s in range(5):
+            code = f"10000{i_s}"
+            conn.execute(
+                "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                (code, f"정상법인{i_s}", "KOSPI", "반도체", int(c[-1]), 1.5, 500_000_000_000, 0, f"{dates[-1]}T15:40:00"),
+            )
+            conn.executemany(
+                "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+                [(code, dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))],
+            )
+        # Inject 1 rogue ETF with a future bar (+2 days)
+        conn.execute(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?)",
+            ("476760", "ACE 미래오염ETF", "ETF", "ETF·채권/금리", int(c[-1]), 0.1, 300_000_000_000, 1, f"{dates[-1]}T15:40:00"),
+        )
+        conn.executemany(
+            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            [("476760", dates[i], float(o[i]), float(h[i]), float(l[i]), float(c[i]), int(v[i])) for i in range(len(dates))]
+            + [("476760", future_td, float(o[-1]), float(h[-1]), float(l[-1]), float(c[-1]), int(v[-1]))],
+        )
+    snap_f = run_full_analysis(db_path=fut_db, write_outputs=False, commit_rankings=False)
+    assert snap_f["meta"]["as_of_date"] == dates[-1]
+    assert snap_f["meta"]["corp_liquid_count"] == 5
+    assert len(snap_f["tabs"]["top30"]) == 5
+
+    # 2) P0-1: Composite rebase faults (both inc+full lag 10d, 5 middle bars dropped, 2-bar-only spoofed ratio) all REJECTED
+    re_db = tmp_path / "r4_rebase.db"
+    db.init_db(re_db)
+    end_d = date.today() - timedelta(days=2)
+    base_d = end_d - timedelta(days=1259)
+    hist_1260 = [
+        ("218410", (base_d + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(1260)
+    ]
+    db.upsert_ohlcv_batch(hist_1260, db_path=re_db)
+
+    # 2a) Both inc and full lag by 10 days -> MUST fail & keep latest 10 days
+    def _fake_both_lag10(code, count=1260):
+        base_seg = hist_1260[:-10]
+        seg = base_seg[-20:] if count < 500 else base_seg
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in seg]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_both_lag10)
+    r_lag = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_lag["succeeded"] == 0 and r_lag["failed"] == 1
+
+    # 2b) Middle 5 bars dropped (1,255 bars) -> MUST fail & keep all 1,260
+    def _fake_drop5_mid(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[-20:]]
+        dropped = hist_1260[:500] + hist_1260[505:]
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in dropped]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_drop5_mid)
+    r_mid = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_mid["succeeded"] == 0 and r_mid["failed"] == 1
+
+    # 2c) Only verify points adjusted (1,258 historical bars still old 50,000) -> MUST fail ratio consistency check!
+    def _fake_2bar_spoof(code, count=1260):
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_1260[-20:]]
+        spoof = list(hist_1260)
+        for idx_s in range(len(spoof) - 20, len(spoof)):
+            r = spoof[idx_s]
+            spoof[idx_s] = (code, r[1], 10000, 10100, 9900, 10000, 500000)
+        return spoof
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_2bar_spoof)
+    r_sp = collector.collect_ohlcv_incremental(["218410"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert r_sp["succeeded"] == 0 and r_sp["failed"] == 1
+    with db.get_conn(re_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MAX(trade_date), MIN(close) FROM daily_ohlcv WHERE code='218410'").fetchone()) == (1260, hist_1260[-1][1], 50000)
+
+    # 3) P1-3: Mixed 19 pre-halt bars (10,000) + 1 post-halt bar (2,000) triggers full 1260 refetch
+    mix_db = tmp_path / "r4_mix.db"
+    db.init_db(mix_db)
+    halt_end = date.today() - timedelta(days=95)
+    halt_start = halt_end - timedelta(days=219)
+    pre_halt = [("444444", (halt_start + timedelta(days=i)).strftime("%Y-%m-%d"), 10000, 10100, 9900, 10000, 50000) for i in range(220)]
+    db.upsert_ohlcv_batch(pre_halt, db_path=mix_db)
+    resume_td = (date.today() - timedelta(days=1)).strftime("%Y-%m-%d")
+    mix_calls = []
+
+    def _fake_mixed_halt(code, count=1260):
+        mix_calls.append(count)
+        if count < 500:
+            return pre_halt[-19:] + [("444444", resume_td, 2000, 2050, 1950, 2000, 90000)]
+        return [(code, r[1], 2000, 2050, 1950, 2000, 50000) for r in pre_halt] + [("444444", resume_td, 2000, 2050, 1950, 2000, 90000)]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_mixed_halt)
+    r_mix = collector.collect_ohlcv_incremental(["444444"], workers=1, full_count=1260, inc_count=20, db_path=mix_db)
+    assert r_mix["succeeded"] == 1 and 1260 in mix_calls
+
+    # 4) P1-4: net_income == 0 displays "순이익 0억·비흑자로 제외" (NOT "당기순손실")
+    _, chks_zero = score_financials(
+        {"op_income": 5, "op_income_prev": 3, "net_income": 0, "revenue_yoy": 10.0, "roe": 0.2, "debt_ratio": 80.0, "per": None, "pbr": 1.2},
+        is_etf=False,
+    )
+    roe_zero = [c for c in chks_zero if c["key"] == "roe"][0]
+    assert roe_zero["passed"] is False and "순이익 0억" in roe_zero["detail"] and "당기순손실" not in roe_zero["detail"]
+
+    # 5) P1-8: Adding 60 completely flat bars after a +683% jump cleanly re-seeds RSI to 50.0 (NEVER 97.7!)
+    n_p = 150
+    d_p = [(date(2026, 1, 1) + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(n_p)]
+    c_p = np.concatenate([np.full(89, 599.0), np.full(61, 4695.0)])
+    v_p = np.full(n_p, 200_000.0)
+    res_p60 = analyze_ohlcv_series(d_p, c_p, c_p, c_p, c_p, v_p, official_chg_1d=0.0)
+    assert res_p60 is not None and res_p60["has_price_discontinuity"] is False
+    assert res_p60["rsi14"] == 50.0  # Re-seeded cleanly post-jump!
+
+    # 6) P1-1: upsert_symbols preserves change_pct=None instead of fabricating 0.00%
+    db.upsert_symbols([{
+        "code": "888888", "name": "등락누락주", "market": "KOSDAQ", "sector": "기타",
+        "close": 10100, "change_pct": None, "market_cap": 100_000_000_000, "volume": 1000, "trading_value": 10_000_000, "is_etf": False,
+    }], db_path=fut_db)
+    with db.get_conn(fut_db) as conn:
+        assert conn.execute("SELECT change_pct FROM symbols WHERE code='888888'").fetchone()[0] is None

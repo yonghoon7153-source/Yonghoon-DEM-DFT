@@ -263,7 +263,9 @@
   }
 
   function hasPriceDiscontinuity(series) {
-    for (var i = 1; i < (series || []).length; i++) {
+    var n = (series || []).length;
+    var startI = Math.max(1, n - 60);
+    for (var i = startI; i < n; i++) {
       var pc = Number(series[i - 1].c), cc = Number(series[i].c);
       if (pc > 0 && cc > 0) {
         var r = ((cc - pc) / pc) * 100;
@@ -405,14 +407,21 @@
     var d = series[absIdx];
     if (!d) return { ohlc: "", ind: "" };
     var prev = absIdx > 0 ? series[absIdx - 1].c : d.o;
-    // Codex 6.3 R2 P0-1: Use embedded reconciled official KRX daily % on latest bar so chart readout matches header
-    var chgPct = (d.chg !== undefined && d.chg !== null && isFinite(Number(d.chg)))
-      ? Number(d.chg)
-      : (prev ? ((d.c - prev) / prev) * 100 : 0);
-    var sign = chgPct > 0 ? "+" : "";
+    // Codex 6.3 R4 P0-2: Use official KRX daily % when present; hold unadjusted >±35% jumps instead of printing +683.81%
+    var hasOfficialChg = (d.chg !== undefined && d.chg !== null && isFinite(Number(d.chg)));
+    var rawPct = prev ? ((d.c - prev) / prev) * 100 : 0;
+    var isUnadjJump = (!hasOfficialChg && prev > 0 && Math.abs(rawPct) > 35);
+    var chgStr;
+    if (isUnadjJump) {
+      chgStr = "(기준가 급변동 · 보류)";
+    } else {
+      var chgPct = hasOfficialChg ? Number(d.chg) : rawPct;
+      var sign = chgPct > 0 ? "+" : "";
+      chgStr = "(" + sign + chgPct.toFixed(2) + "%)";
+    }
     var ohlc =
       d.d + "  시 " + fmtInt(d.o) + " · 고 " + fmtInt(d.h) + " · 저 " + fmtInt(d.l) +
-      " · 종 " + fmtInt(d.c) + " (" + sign + chgPct.toFixed(2) + "%) · 량 " + fmtVol(d.v);
+      " · 종 " + fmtInt(d.c) + " " + chgStr + " · 량 " + fmtVol(d.v);
 
     var parts = [];
     if (opts.ma) {
@@ -571,7 +580,19 @@
       var p1 = series[hi] ? series[hi].c : 0;
       var pctText = "";
       badgeEl.classList.remove("is-up", "is-down");
-      if (p0 > 0 && isFinite(p0) && isFinite(p1)) {
+      // Codex 6.3 R4 P0-2: Suppress distorted span % when drag selection crosses an unadjusted >±35% discontinuity
+      var crossesDisc = false;
+      for (var dk = lo + 1; dk <= hi; dk++) {
+        var dp0 = series[dk - 1] ? Number(series[dk - 1].c) : 0;
+        var dp1 = series[dk] ? Number(series[dk].c) : 0;
+        if (dp0 > 0 && dp1 > 0 && Math.abs(((dp1 - dp0) / dp0) * 100) > 35) {
+          crossesDisc = true;
+          break;
+        }
+      }
+      if (crossesDisc) {
+        pctText = " (급변동 구간 · 수익률 보류)";
+      } else if (p0 > 0 && isFinite(p0) && isFinite(p1)) {
         var pct = ((p1 - p0) / p0) * 100;
         pctText = " (" + (pct > 0 ? "+" : "") + pct.toFixed(2) + "%)";
         if (pct > 0.005) badgeEl.classList.add("is-up");

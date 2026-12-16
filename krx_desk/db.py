@@ -224,7 +224,7 @@ def upsert_symbols(rows: Iterable[dict[str, Any]], db_path: Path = DB_PATH) -> i
             r["market"],
             r.get("sector", ""),
             int(r.get("close", 0) or 0),
-            float(r.get("change_pct", 0.0) or 0.0),
+            float(r["change_pct"]) if r.get("change_pct") is not None else None,
             int(r.get("market_cap", 0) or 0),
             int(r.get("volume", 0) or 0),
             int(r.get("trading_value", 0) or 0),
@@ -282,11 +282,14 @@ def replace_ohlcv_for_code(
     min_rows: int = 25,
     required_latest_date: str = "",
     verify_points: dict[str, int] | None = None,
+    verify_ratio: float | None = None,
+    verify_ratio_before: str = "",
+    full_count: int = 1260,
 ) -> int:
     """수정주가·액면분할·병합 등으로 과거 종가 기준이 바뀐 종목의 일봉을 검증 후 원자 교체.
 
-    Codex 6.3 R3 P0-A: 부분 응답·최신 거래일 후퇴·구가격(미조정) 응답·타 종목 혼입으로 기존 5년 이력이
-    손실되지 않도록 DELETE 실행 전에 건수·최신일·중첩 신가격 일치 여부를 엄격 검증합니다.
+    Codex 6.3 R4 P0-1: 기존 DB 최신일·보존 거래일 집합·전체 중첩 구간의 조정 비율 일관성까지
+    DELETE 실행 전에 엄격 검증해 동반 후퇴·중간 누락·부분 조정 응답으로 인한 이력 손실을 원천 차단합니다.
     """
     dedup: dict[str, tuple[str, str, int, int, int, int, int]] = {}
     for row in rows:
@@ -315,6 +318,52 @@ def replace_ohlcv_for_code(
                     f"Rebase price mismatch on {v_td} for {code}: got {hit[5]} vs expected {v_close}"
                 )
     with get_conn(db_path) as conn:
+        existing_rows = conn.execute(
+            "SELECT trade_date, close FROM daily_ohlcv WHERE code = ? ORDER BY trade_date",
+            (code,),
+        ).fetchall()
+        if existing_rows:
+            existing_max_td = str(existing_rows[-1][0])
+            req_floor = max(existing_max_td, required_latest_date) if required_latest_date else existing_max_td
+            if clean[-1][1] < req_floor:
+                raise ValueError(
+                    f"Rebase regresses latest trade_date for {code}: got {clean[-1][1]} < floor {req_floor}"
+                )
+            # Enforce zero silent bar drops across the retained history window
+            expected_min = min(len(existing_rows), max(1, int(full_count)))
+            if len(clean) < expected_min:
+                raise ValueError(
+                    f"Rebase shrinks bar count for {code}: got {len(clean)} < existing {expected_min}"
+                )
+            first_new_td = clean[0][1]
+            missing_dates = [str(td) for td, _ in existing_rows if str(td) >= first_new_td and str(td) not in dedup]
+            if missing_dates:
+                raise ValueError(
+                    f"Rebase drops {len(missing_dates)} existing trade dates for {code} (e.g. {missing_dates[:3]})"
+                )
+            # Verify entire prior history reflects the detected adjustment ratio (blocks 2-bar-only spoofed responses)
+            if verify_ratio is not None and verify_ratio > 0:
+                cutoff_td = verify_ratio_before or existing_max_td
+                pre_pairs = [
+                    (str(td), int(old_c), dedup[str(td)][5])
+                    for td, old_c in existing_rows
+                    if str(td) <= cutoff_td and str(td) in dedup and int(old_c or 0) > 0
+                ]
+                if pre_pairs:
+                    # Sample across full span (earliest, quartiles, latest) + check median ratio
+                    ratios = [new_c / old_c for _, old_c, new_c in pre_pairs]
+                    ratios_sorted = sorted(ratios)
+                    med_ratio = ratios_sorted[len(ratios_sorted) // 2]
+                    if abs(med_ratio - verify_ratio) / max(1e-6, verify_ratio) > 0.15:
+                        raise ValueError(
+                            f"Rebase historical ratio mismatch for {code}: median={med_ratio:.4f} vs expected={verify_ratio:.4f}"
+                        )
+                    # Also ensure earliest overlapping bar itself is adjusted (not left unadjusted at ~1.0)
+                    early_r = ratios[0]
+                    if abs(verify_ratio - 1.0) >= 0.12 and abs(early_r - 1.0) < 0.05:
+                        raise ValueError(
+                            f"Rebase earliest bar still unadjusted for {code}: ratio={early_r:.4f} vs expected={verify_ratio:.4f}"
+                        )
         conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
         conn.executemany(
             """

@@ -348,7 +348,8 @@ def fetch_universe() -> list[dict[str, Any]]:
                 "market": mkt_label,
                 "sector": sector,
                 "close": close,
-                "change_pct": _parse_num(item.get("fluctuationsRatio")) or 0.0,
+                # Codex 6.3 R4 P1-1: Preserve None when fluctuationsRatio is missing (never fabricate 0.00%!)
+                "change_pct": _parse_num(item.get("fluctuationsRatio")),
                 "market_cap": mcap_krw,
                 "volume": _parse_int(item.get("accumulatedTradingVolumeRaw") or item.get("accumulatedTradingVolume")),
                 "trading_value": tval_krw,
@@ -373,7 +374,7 @@ def fetch_universe() -> list[dict[str, Any]]:
                 "market": "KONEX",
                 "sector": info["sector"],
                 "close": 0,
-                "change_pct": 0.0,
+                "change_pct": None,
                 "market_cap": 0,
                 "volume": 0,
                 "trading_value": 0,
@@ -388,6 +389,7 @@ def fetch_universe() -> list[dict[str, Any]]:
 def fetch_fchart_ohlcv(code: str, count: int = 1260) -> list[tuple[str, str, int, int, int, int, int]]:
     """네이버 fchart XML에서 종목별 일봉 OHLCV 수집 (최대 5년치 1,260 거래일)."""
     url = f"https://fchart.stock.naver.com/sise.nhn?symbol={code}&timeframe=day&count={count}&requestType=0"
+    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
     for attempt in range(3):
         try:
             r = _session().get(url, timeout=12)
@@ -403,6 +405,13 @@ def fetch_fchart_ohlcv(code: str, count: int = 1260) -> list[tuple[str, str, int
                 if len(d) != 8 or not d.isdigit():
                     continue
                 iso = f"{d[:4]}-{d[4:6]}-{d[6:8]}"
+                # Codex 6.3 R4 P0-4: Reject invalid calendar dates and future trade dates at ingestion
+                try:
+                    datetime.strptime(iso, "%Y-%m-%d")
+                except ValueError:
+                    continue
+                if iso > today_kst:
+                    continue
                 o = _parse_int(parts[1])
                 h = _parse_int(parts[2])
                 l = _parse_int(parts[3])
@@ -474,11 +483,12 @@ def collect_ohlcv_incremental(
     failed = 0
     buf: list[tuple[str, str, int, int, int, int, int]] = []
 
-    # Codex 6.3 R3 P0-A & P0-B: Snapshot both recent overlapping closes AND unconditional per-code last stored close
-    # (so 51+ day trading halt gaps are still caught!) and require strict count + latest date + rebased price match.
+    # Codex 6.3 R4 P0-1 & P1-3: Snapshot recent overlapping closes + unconditional per-code last stored close;
+    # detect overlapping >=12% shift, non-overlapping halt gap >=12%, OR mixed pre-halt/post-halt >=35% internal jump;
+    # enforce existing DB latest-date floor, zero dropped dates, and full historical ratio verification before replacing!
     prior_closes = db.get_recent_ohlcv_closes(today_iso, lookback_days=inc_count + 5, db_path=db_path)
     latest_prior_closes = db.get_latest_ohlcv_closes(today_iso, db_path=db_path)
-    rebase_specs: list[tuple[str, int, str, dict[str, int]]] = []
+    rebase_specs: list[tuple[str, int, str, dict[str, int], float | None, str]] = []
     rebase_failed: list[str] = []
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -488,10 +498,14 @@ def collect_ohlcv_incremental(
             done_codes += 1
             try:
                 rows = fut.result()
+                # Filter out any future-dated rows defensively even from mocked/cached fchart feeds (P0-4)
+                rows = [r_t for r_t in (rows or []) if r_t and len(r_t) >= 7 and str(r_t[1]) <= today_iso]
                 if rows:
                     rebased = False
                     verify_pts: dict[str, int] = {}
-                    old_cnt, _ = existing.get(code_k, (0, ""))
+                    det_ratio: float | None = None
+                    ratio_before = ""
+                    old_cnt, old_max_d = existing.get(code_k, (0, ""))
                     if req_cnt < full_count:
                         prev_map = prior_closes.get(code_k) or {}
                         overlap_found = False
@@ -503,18 +517,31 @@ def collect_ohlcv_incremental(
                                 if abs(cl_r - old_cl) / old_cl >= 0.12:
                                     rebased = True
                                     verify_pts[td_r] = cl_r
-                                    break
+                                    if det_ratio is None:
+                                        det_ratio = cl_r / old_cl
+                                        ratio_before = td_r
                         # Unconditional gap check (handles 51+, 90+, 365+ day trading halts without 50-day window blindspot)
-                        if not overlap_found and code_k in latest_prior_closes:
-                            _, boundary_old = latest_prior_closes[code_k]
+                        if not rebased and not overlap_found and code_k in latest_prior_closes:
+                            prev_td_last, boundary_old = latest_prior_closes[code_k]
                             first_td, first_new = rows[0][1], int(rows[0][5] or 0)
                             if boundary_old > 0 and first_new > 0 and abs(first_new - boundary_old) / boundary_old >= 0.12:
                                 rebased = True
                                 verify_pts[first_td] = first_new
+                                det_ratio = first_new / boundary_old
+                                ratio_before = prev_td_last
+                        # P1-3: Mixed response after long halt (e.g. 19 pre-halt bars + 1 post-halt bar with >=35% jump inside rows)
+                        if not rebased and len(rows) >= 2:
+                            for idx_m in range(1, len(rows)):
+                                c_prev_m = int(rows[idx_m - 1][5] or 0)
+                                c_curr_m = int(rows[idx_m][5] or 0)
+                                if c_prev_m > 0 and c_curr_m > 0 and abs(c_curr_m - c_prev_m) / c_prev_m >= 0.35:
+                                    rebased = True
+                                    verify_pts[rows[idx_m][1]] = c_curr_m
+                                    break
                     if rebased:
-                        req_latest = rows[-1][1]
-                        verify_pts[req_latest] = int(rows[-1][5] or 0)
-                        rebase_specs.append((code_k, old_cnt, req_latest, verify_pts))
+                        req_latest = max(old_max_d or "", rows[-1][1])
+                        verify_pts[rows[-1][1]] = int(rows[-1][5] or 0)
+                        rebase_specs.append((code_k, old_cnt, req_latest, verify_pts, det_ratio, ratio_before))
                     else:
                         buf.extend(rows)
                         succeeded += 1
@@ -538,20 +565,20 @@ def collect_ohlcv_incremental(
         logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 검증 재수집", len(rebase_specs))
         with ThreadPoolExecutor(max_workers=min(workers, 8)) as ex_r:
             rfuts = {
-                ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): (c_r, old_cnt, req_latest, v_pts)
-                for c_r, old_cnt, req_latest, v_pts in rebase_specs
+                ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): (c_r, old_cnt, req_latest, v_pts, d_ratio, r_before)
+                for c_r, old_cnt, req_latest, v_pts, d_ratio, r_before in rebase_specs
             }
             for rfut in as_completed(rfuts):
-                c_r, old_cnt, req_latest, v_pts = rfuts[rfut]
+                c_r, old_cnt, req_latest, v_pts, d_ratio, r_before = rfuts[rfut]
                 try:
                     full_rows = rfut.result()
+                    full_rows = [r_t for r_t in (full_rows or []) if r_t and len(r_t) >= 7 and str(r_t[1]) <= today_iso]
                     if not full_rows:
                         logger.warning("리베이스 재수집 빈 응답 (%s) — 기존 이력 보존", c_r)
                         failed += 1
                         rebase_failed.append(c_r)
                         continue
-                    # Strict count guard: preserve existing history depth (no silent 20% / 252-bar truncation!)
-                    min_req = max(25, min(old_cnt, full_count) - 5) if old_cnt >= 25 else 25
+                    min_req = max(25, min(old_cnt, full_count)) if old_cnt >= 25 else 25
                     replaced = db.replace_ohlcv_for_code(
                         c_r,
                         full_rows,
@@ -559,6 +586,9 @@ def collect_ohlcv_incremental(
                         min_rows=min_req,
                         required_latest_date=req_latest,
                         verify_points=v_pts,
+                        verify_ratio=d_ratio,
+                        verify_ratio_before=r_before,
+                        full_count=full_count,
                     )
                     total_rows += replaced
                     succeeded += 1
@@ -1258,28 +1288,30 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
             bars.append({"d": f"{d[:4]}-{d[4:6]}-{d[6:8]}", "o": o, "h": h, "l": l, "c": c, "v": v})
         return _with_ma(bars[-65:])
 
-    # Default: day — Codex 6.3 R2 P1-8: seed full-history Wilder RSI(14) & official daily % from SQLite so local refresh never drifts
+    # Default: day — Codex 6.3 R4 P1-2 & P0-2: seed full-history Wilder RSI(14) without DB date inversion,
+    # re-seed RSI after >60-bar-old discontinuities, suppress distorted indicators on recent 60-bar discontinuities,
+    # and attach official daily % ONLY when final bar date matches symbols.updated_at[:10].
     hist = fetch_fchart_ohlcv(code, count=90)
     if not hist:
         return []
+    today_kst = datetime.now(KST).strftime("%Y-%m-%d")
+    hist = [r for r in hist if str(r[1]) <= today_kst]
+    if not hist:
+        return []
+    hist_max_td = str(hist[-1][1])
     merged_map: dict[str, tuple[int, int, int, int, int]] = {}
-    official_chg: float | None = None
+    sym_info: dict[str, Any] | None = None
     try:
         if DB_PATH.exists():
             with db.get_conn(DB_PATH) as conn:
                 for td_db, o_db, h_db, l_db, c_db, v_db in conn.execute(
-                    "SELECT trade_date, open, high, low, close, volume FROM daily_ohlcv WHERE code = ? ORDER BY trade_date",
-                    (code,),
+                    "SELECT trade_date, open, high, low, close, volume FROM daily_ohlcv WHERE code = ? AND trade_date <= ? ORDER BY trade_date",
+                    (code, hist_max_td),
                 ).fetchall():
                     merged_map[str(td_db)] = (int(o_db), int(h_db), int(l_db), int(c_db), int(v_db))
-                sym_r = conn.execute("SELECT close, change_pct, updated_at FROM symbols WHERE code = ?", (code,)).fetchone()
-                if sym_r and sym_r["close"] and sym_r["change_pct"] is not None:
-                    last_td = str(hist[-1][1] or "")
-                    sym_td = str(sym_r["updated_at"] or "").strip()[:10]
-                    last_c = int(hist[-1][5] or 0)
-                    # Codex 6.3 R3 P0-D: Only apply cached symbols.change_pct when trading date matches (never reuse prior day's %)
-                    if last_c > 0 and sym_td == last_td and abs(int(sym_r["close"]) - last_c) / max(1, last_c) <= 0.02:
-                        official_chg = round(float(sym_r["change_pct"]), 2)
+                sym_r = conn.execute("SELECT close, change_pct, volume, updated_at FROM symbols WHERE code = ?", (code,)).fetchone()
+                if sym_r:
+                    sym_info = dict(sym_r)
     except Exception:
         pass
     for row in hist:
@@ -1289,19 +1321,52 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
         {"d": dt_k, "o": merged_map[dt_k][0], "h": merged_map[dt_k][1], "l": merged_map[dt_k][2], "c": merged_map[dt_k][3], "v": merged_map[dt_k][4]}
         for dt_k in all_dates
     ]
-    enriched = _with_ma(all_bars)
-    try:
-        import numpy as _np
-        from krx_desk.analyzer import _rsi as _calc_full_rsi
-        closes_arr = _np.array([float(b["c"]) for b in enriched], dtype=_np.float64)
-        rsi_arr = _calc_full_rsi(closes_arr, 14)
-        for i in range(14, len(enriched)):
-            enriched[i]["r"] = round(float(rsi_arr[i]), 1)
-    except Exception:
-        pass
-    out_bars = enriched[-75:]
-    if out_bars and official_chg is not None:
-        out_bars[-1]["chg"] = official_chg
+    n_all = len(all_bars)
+    last_disc_idx = -1
+    for i_d in range(1, n_all):
+        pc_d, cc_d = all_bars[i_d - 1]["c"], all_bars[i_d]["c"]
+        if pc_d > 0 and cc_d > 0 and abs((cc_d - pc_d) / pc_d) * 100.0 > 35.0:
+            last_disc_idx = i_d
+    recent_disc = bool(last_disc_idx >= max(1, n_all - 60))
+
+    if recent_disc:
+        out_bars = all_bars[-75:]
+    else:
+        enriched = _with_ma(all_bars)
+        try:
+            import numpy as _np
+            from krx_desk.analyzer import _rsi as _calc_full_rsi
+            # Re-seed Wilder RSI cleanly after any historical discontinuity older than 60 bars
+            seed_start = last_disc_idx if last_disc_idx > 0 else 0
+            closes_seg = _np.array([float(b["c"]) for b in enriched[seed_start:]], dtype=_np.float64)
+            rsi_seg = _calc_full_rsi(closes_seg, 14)
+            for j_r in range(14, len(closes_seg)):
+                enriched[seed_start + j_r]["r"] = round(float(rsi_seg[j_r]), 1)
+        except Exception:
+            pass
+        out_bars = enriched[-75:]
+
+    if out_bars and sym_info and sym_info.get("close") and sym_info.get("change_pct") is not None:
+        final_td = str(out_bars[-1]["d"])
+        sym_td = str(sym_info.get("updated_at") or "").strip()[:10]
+        final_c = int(out_bars[-1]["c"] or 0)
+        sym_c = int(sym_info.get("close") or 0)
+        sym_v = int(sym_info.get("volume") or 0)
+        sym_chg_f = float(sym_info["change_pct"])
+        date_ok = False
+        if sym_td and final_td:
+            try:
+                dg = (datetime.strptime(sym_td, "%Y-%m-%d") - datetime.strptime(final_td, "%Y-%m-%d")).days
+                date_ok = (0 <= dg <= 4)
+            except ValueError:
+                date_ok = False
+        if (
+            final_c > 0
+            and date_ok
+            and abs(sym_c - final_c) / max(1, final_c) <= 0.02
+            and not (sym_v == 0 and sym_chg_f == 0.0 and sym_c != final_c)
+        ):
+            out_bars[-1]["chg"] = round(sym_chg_f, 2)
     return out_bars
 
 

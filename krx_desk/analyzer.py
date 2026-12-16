@@ -117,9 +117,10 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
         parts2.append("⚠ 매출 증가·영업이익 감소")
     c2_detail = " · ".join(parts2) if parts2 else "전년 비교 실적 부족"
 
-    # 3. 자본 효율 (ROE >= 5% — 자본잠식(음수 부채비율) · 일반 순손실 · 저수익 사유를 정확히 분리)
+    # 3. 자본 효율 (ROE >= 5% — 자본잠식 · 순손실 · 순이익 0억 · 저수익 사유를 정확히 분리)
     debt_negative = bool(debt is not None and debt < 0)
-    net_loss = bool(net is not None and net <= 0)
+    net_loss = bool(net is not None and net < 0)
+    net_zero = bool(net is not None and net == 0)
     if roe is None:
         c3 = False
         c3_detail = "ROE 정보 부족"
@@ -129,6 +130,9 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     elif net_loss:
         c3 = False
         c3_detail = f"ROE {roe:.1f}% (당기순손실로 제외){period_tag}"
+    elif net_zero:
+        c3 = False
+        c3_detail = f"ROE {roe:.1f}% (순이익 0억·비흑자로 제외){period_tag}"
     else:
         c3 = roe >= 5.0
         c3_detail = f"ROE {roe:.1f}% (기준 ≥ 5%){period_tag}"
@@ -169,17 +173,35 @@ def score_financials(fin: dict[str, Any] | None, is_etf: bool = False) -> tuple[
     return sum(1 for c in checks if c["passed"]), checks
 
 
-def _resolve_official_chg_1d(sym: dict[str, Any] | Any, close_now: float) -> float | None:
-    """symbols.change_pct(KRX 정규장 전일 종가 기준 등락률)가 일봉 최종가와 2% 이내 일치 시 공식 기준값 반환."""
+def _resolve_official_chg_1d(sym: dict[str, Any] | Any, close_now: float, bar_date: str = "") -> float | None:
+    """symbols.change_pct(KRX 정규장 전일 종가 기준)가 일봉 최종가·거래일과 정합 시 공식 기준값 반환.
+
+    Codex 6.3 R4 P1-1: 누락(None), 거래일 불일치, 장 시작 직후 거래량 0주 0.00% 오시세를 차단합니다.
+    """
     try:
         sym_close = int(sym["close"] or 0)
         sym_chg = sym["change_pct"]
+        sym_vol = int(sym["volume"] or 0) if "volume" in sym.keys() else 1
+        sym_upd = str(sym["updated_at"] or "").strip()[:10] if "updated_at" in sym.keys() else ""
     except Exception:
         return None
-    if sym_close > 0 and sym_chg is not None and close_now > 0:
-        if abs(sym_close - close_now) / max(1.0, close_now) <= 0.02:
-            return round(float(sym_chg), 2)
-    return None
+    if sym_close <= 0 or sym_chg is None or close_now <= 0:
+        return None
+    if bar_date and sym_upd:
+        try:
+            day_gap = (datetime.strptime(sym_upd, "%Y-%m-%d") - datetime.strptime(bar_date, "%Y-%m-%d")).days
+            # Allow 0..4 days (same day or weekend/holiday), reject prior-day symbol (<0) or stale >4d gap
+            if day_gap < 0 or day_gap > 4:
+                return None
+        except ValueError:
+            return None
+    if abs(sym_close - close_now) / max(1.0, close_now) > 0.02:
+        return None
+    chg_f = float(sym_chg)
+    # Guard 09:01 zero-volume stale 0.00% quote when daily OHLCV already traded at a different price
+    if sym_vol == 0 and chg_f == 0.0 and sym_close != int(round(close_now)):
+        return None
+    return round(chg_f, 2)
 
 
 def analyze_ohlcv_series(
@@ -190,6 +212,7 @@ def analyze_ohlcv_series(
     closes: np.ndarray,
     volumes: np.ndarray,
     official_chg_1d: float | None = None,
+    price_label: str = "종가",
 ) -> dict[str, Any] | None:
     """단일 종목의 일봉 시계열에서 낙폭 · 1주 수익률 · 반등신호 5/5 · 차트 스냅샷 계산.
 
@@ -220,17 +243,18 @@ def analyze_ohlcv_series(
     ret_3d_raw = ((close_now - c_3d) / c_3d) * 100.0 if c_3d > 0 else 0.0
     ret_3d = round(ret_3d_raw, 1)
 
-    # Codex 6.3 R3 P0-C: Detect unadjusted corporate-action / post-halt price discontinuity across the FULL 60-bar
-    # indicator window (not just 5 bars!) so a stock cannot snap back to distorted 4/5 after 5 flat sessions.
-    has_price_discontinuity = False
-    for k_i in range(max(1, n - 60), n):
+    # Codex 6.3 R4 P0-C & P1-8: Scan entire history for the latest unadjusted jump (>±35%).
+    # - Within recent 60 bars -> hold period returns/RSI/score & suppress chart indicators.
+    # - Older than 60 bars -> re-seed Wilder RSI & MACD cleanly from post-jump segment so ancient jumps never pollute RSI=97.7!
+    last_disc_idx = -1
+    for k_i in range(1, n):
         pc = float(closes[k_i - 1])
         cc = float(closes[k_i])
         if pc > 0:
             day_r = ((cc - pc) / pc) * 100.0
             if day_r > 35.0 or day_r < -35.0:
-                has_price_discontinuity = True
-                break
+                last_disc_idx = k_i
+    has_price_discontinuity = bool(last_disc_idx >= max(1, n - 60))
 
     # High drawdowns (5Y, 1Y, 6M, 3M, 1M)
     dd_5y = _drawdown_pct(close_now, highs, 1250)
@@ -245,17 +269,20 @@ def analyze_ohlcv_series(
     ma60 = float(np.mean(closes[-60:])) if n >= 60 else ma20
     ma20_prev5 = float(np.mean(closes[-25:-5])) if n >= 25 else ma20
 
-    # MACD (12, 26, 9)
-    ema12 = _ema(closes, 12)
-    ema26 = _ema(closes, 26)
+    # MACD (12, 26, 9) & RSI(14) — re-seed cleanly after any historical discontinuity > 60 bars ago
+    seed_idx = last_disc_idx if (0 < last_disc_idx < n - 60) else 0
+    closes_clean = closes[seed_idx:]
+    ema12 = _ema(closes_clean, 12)
+    ema26 = _ema(closes_clean, 26)
     macd_line = ema12 - ema26
     signal_line = _ema(macd_line, 9)
     hist = macd_line - signal_line
     hist_now = float(hist[-1])
-    hist_prev = float(hist[-4]) if n >= 5 else float(hist[0])
+    hist_prev = float(hist[-4]) if len(hist) >= 5 else float(hist[0])
 
     # RSI 14
-    rsi_arr = _rsi(closes, 14)
+    rsi_arr = np.full(n, 50.0, dtype=np.float64)
+    rsi_arr[seed_idx:] = _rsi(closes_clean, 14)
     rsi_now = float(rsi_arr[-1])
     rsi_prev5 = float(rsi_arr[-6]) if n >= 6 else rsi_now
 
@@ -280,9 +307,9 @@ def analyze_ohlcv_series(
     near_1m_high_ok = bool(dd_1m >= -5.0 and ret_1w > 0)
 
     # ── 5가지 기술적 조건 체크 (수익률 보장이 아닌 스크리닝 기준) ────────────
-    # 1) 단기 추세 회복: 종가 > MA20 AND (MA5 >= MA20*0.995 OR MA20 상승 전환)
+    # 1) 단기 추세 회복: 종가(장중 시 장중가) > MA20 AND (MA5 >= MA20*0.995 OR MA20 상승 전환)
     r1 = (close_now > ma20) and (ma5 >= ma20 * 0.995 or ma20 >= ma20_prev5)
-    r1_detail = f"종가 {int(close_now):,}원 · 5일선 {int(ma5):,}원 · 20일선 {int(ma20):,}원"
+    r1_detail = f"{price_label} {int(close_now):,}원 · 5일선 {int(ma5):,}원 · 20일선 {int(ma20):,}원"
 
     # 2) MACD 모멘텀: 히스토그램 > 0 OR 3거래일 전 대비 개선되며 MACD선 상승
     r2 = (hist_now > 0) or (hist_now > hist_prev and macd_line[-1] > macd_line[-5])
@@ -526,13 +553,27 @@ def run_full_analysis(
 
     logger.info("분석 시작: 심볼 %d개, OHLCV 보유 %d개, 재무 보유 %d개", len(sym_rows), len(ohlcv_by_code), len(fin_rows))
 
+    # Determine quote observation timestamp & intraday status upfront so technical labels stay consistent (P1-7)
+    quote_ts_counts: dict[str, int] = defaultdict(int)
+    for s in sym_rows:
+        u = str(s.get("updated_at") or "").strip().replace("T", " ")[:16]
+        if len(u) >= 10:
+            quote_ts_counts[u] += 1
+    quotes_updated_at = max(quote_ts_counts.items(), key=lambda kv: (kv[1], kv[0]))[0] if quote_ts_counts else ""
+    today_kst = datetime.now().strftime("%Y-%m-%d")
+    quote_date_part = quotes_updated_at[:10] if len(quotes_updated_at) >= 10 else ""
+    prelim_intraday = bool(len(quotes_updated_at) >= 16 and quotes_updated_at[11:16] < "15:35")
+    price_lbl = "장중가" if prelim_intraday else "종가"
+
     analyzed_all: list[dict[str, Any]] = []
-    latest_trade_date = ""
+    as_of_date_counts: dict[str, int] = defaultdict(int)
 
     for sym in sym_rows:
         code = sym["code"]
-        bars = ohlcv_by_code.get(code)
-        if not bars or len(bars) < 25:
+        raw_bars = ohlcv_by_code.get(code)
+        # Codex 6.3 R4 P0-4: Drop any bogus future-dated OHLCV rows (> today KST) before analysis
+        bars = [b for b in raw_bars if str(b[0]) <= today_kst] if raw_bars else []
+        if len(bars) < 25:
             continue
 
         dates = [b[0] for b in bars]
@@ -542,13 +583,16 @@ def run_full_analysis(
         closes = np.array([b[4] for b in bars], dtype=np.float64)
         volumes = np.array([b[5] for b in bars], dtype=np.float64)
 
-        official_chg = _resolve_official_chg_1d(sym, float(closes[-1]) if len(closes) else 0.0)
-        tech = analyze_ohlcv_series(dates, opens, highs, lows, closes, volumes, official_chg_1d=official_chg)
+        official_chg = _resolve_official_chg_1d(sym, float(closes[-1]) if len(closes) else 0.0, bar_date=dates[-1])
+        tech = analyze_ohlcv_series(
+            dates, opens, highs, lows, closes, volumes,
+            official_chg_1d=official_chg,
+            price_label=(price_lbl if (not quote_date_part or dates[-1] == quote_date_part) else "종가"),
+        )
         if tech is None:
             continue
 
-        if tech["as_of"] > latest_trade_date:
-            latest_trade_date = tech["as_of"]
+        as_of_date_counts[tech["as_of"]] += 1
 
         # Codex 6.3 R3 P1-C: Separate ETN from ETF cleanly even on existing SQLite rows
         sym_name_u = str(sym["name"] or "").upper()
@@ -658,9 +702,20 @@ def run_full_analysis(
         }
         analyzed_all.append(item)
 
-    as_of_date = latest_trade_date or datetime.now().strftime("%Y-%m-%d")
+    # Codex 6.3 R4 P0-4: Select market reference date robustly by observed distribution (latest date covering >= 10%
+    # of analyzed universe, fallback to modal date) so 1 corrupted/future-dated symbol can NEVER wipe out all rankings!
+    n_analyzed = len(analyzed_all)
+    if as_of_date_counts:
+        min_support = max(1, int(n_analyzed * 0.10))
+        supported_dates = [d for d, cnt in as_of_date_counts.items() if cnt >= min_support]
+        if supported_dates:
+            as_of_date = max(supported_dates)
+        else:
+            as_of_date = max(as_of_date_counts.items(), key=lambda kv: (kv[1], kv[0]))[0]
+    else:
+        as_of_date = today_kst
 
-    # Codex 6.3 P0-B: Flag stale symbols whose last OHLCV date lags behind latest_trade_date (e.g. delisted/halted)
+    # Codex 6.3 P0-B: Flag stale symbols whose last OHLCV date differs from market reference as_of_date
     for x in analyzed_all:
         x["is_stale"] = bool(as_of_date and x.get("as_of") != as_of_date)
 
@@ -974,14 +1029,6 @@ def run_full_analysis(
         if code in by_code_all
     }
 
-    # Codex 6.3 R2 P1-1 & P1-5: Separate actual stock quote timestamp from snapshot generation time,
-    # and build per-market valid sector lists from ALL analyzed symbols (including ETF 7 sectors & KONEX)
-    quote_ts_counts: dict[str, int] = defaultdict(int)
-    for s in sym_rows:
-        u = str(s.get("updated_at") or "").strip().replace("T", " ")[:16]
-        if len(u) >= 10:
-            quote_ts_counts[u] += 1
-    quotes_updated_at = max(quote_ts_counts.items(), key=lambda kv: (kv[1], kv[0]))[0] if quote_ts_counts else ""
     # Codex 6.3 R3 P1-F: Mark snapshots collected before 15:35 KST market close as intraday provisional bars
     is_intraday_snapshot = bool(
         quotes_updated_at
@@ -1086,6 +1133,8 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
             (code,),
         ).fetchall()
 
+    today_kst = datetime.now().strftime("%Y-%m-%d")
+    bars = [b for b in bars if str(b[0]) <= today_kst]
     if not bars or len(bars) < 5:
         return None
     dates = [b[0] for b in bars]
@@ -1095,8 +1144,14 @@ def get_stock_detail_from_db(code: str, db_path: Path = DB_PATH) -> dict[str, An
     closes = np.array([b[4] for b in bars], dtype=np.float64)
     volumes = np.array([b[5] for b in bars], dtype=np.float64)
 
-    official_chg = _resolve_official_chg_1d(sym, float(closes[-1]) if len(closes) else 0.0)
-    tech = analyze_ohlcv_series(dates, opens, highs, lows, closes, volumes, official_chg_1d=official_chg)
+    sym_upd_full = str(sym["updated_at"] or "").strip().replace("T", " ")
+    det_intraday = bool(len(sym_upd_full) >= 16 and sym_upd_full[:10] == dates[-1] and sym_upd_full[11:16] < "15:35")
+    official_chg = _resolve_official_chg_1d(sym, float(closes[-1]) if len(closes) else 0.0, bar_date=dates[-1])
+    tech = analyze_ohlcv_series(
+        dates, opens, highs, lows, closes, volumes,
+        official_chg_1d=official_chg,
+        price_label="장중가" if det_intraday else "종가",
+    )
     if tech is None:
         return None
 

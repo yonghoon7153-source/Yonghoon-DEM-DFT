@@ -76,9 +76,19 @@ def _promote_release(
 
     # Strict schema checks for snapshot & briefing
     snap_check = parsed["snapshot.json"]
-    analyzed_cnt = int((snap_check.get("meta") or {}).get("analyzed_count", 0))
+    snap_meta = snap_check.get("meta") or {}
+    snap_tabs = snap_check.get("tabs") or {}
+    analyzed_cnt = int(snap_meta.get("analyzed_count", 0))
     if analyzed_cnt <= 0:
         raise RuntimeError("릴리스 검증 실패: analyzed_count == 0")
+    # Codex 6.3 R4 P0-4: Block promotion if core corporate rankings collapse on a full market run
+    if analyzed_cnt >= 500:
+        corp_liq = int(snap_meta.get("corp_liquid_count", 0))
+        if corp_liq <= 0 or not snap_tabs.get("top30") or not snap_tabs.get("top100"):
+            raise RuntimeError(
+                f"릴리스 검증 실패: 핵심 법인주 모집단/순위 소실 (corp_liquid={corp_liq}, "
+                f"top30={len(snap_tabs.get('top30') or [])}, top100={len(snap_tabs.get('top100') or [])})"
+            )
 
     brief_check = parsed["briefing.json"]
     if not str(brief_check.get("date") or "").strip():
@@ -322,7 +332,10 @@ def run_pipeline(
             corp_codes_by_mcap = [
                 u["code"]
                 for u in sorted(
-                    [u for u in universe if not u["is_etf"]],
+                    [
+                        u for u in universe
+                        if not u.get("is_etf") and u.get("market") != "ETN" and "ETN" not in str(u.get("name") or "").upper()
+                    ],
                     key=lambda x: x.get("market_cap", 0),
                     reverse=True,
                 )

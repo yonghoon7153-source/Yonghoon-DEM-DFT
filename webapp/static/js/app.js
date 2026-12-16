@@ -6,7 +6,9 @@
   var WATCH_KEY = "krx_watchlist_v1";
   var state = {
     snapshot: null,
+    releaseTag: "",
     allStocks: null,
+    allStocksTag: "",
     featuredDetails: null,
     detailShards: {},
     palette: null,
@@ -157,35 +159,62 @@
     });
   }
 
+  function syncReleaseTag(snap) {
+    if (snap && snap.meta) {
+      var rawTag = String(snap.meta.generated_at || snap.meta.as_of_date || "").replace(/[^0-9A-Za-z]/g, "");
+      if (rawTag) state.releaseTag = rawTag;
+    }
+  }
+
+  function releaseQuery(forceTs) {
+    var parts = [];
+    if (state.releaseTag) parts.push("r=" + encodeURIComponent(state.releaseTag));
+    if (forceTs) parts.push("t=" + encodeURIComponent(String(forceTs)));
+    return parts.length ? ("?" + parts.join("&")) : "";
+  }
+
   function ensureSnapshot() {
     if (state.snapshot) return Promise.resolve(state.snapshot);
     return fetchJson("/api/snapshot.json").then(function (d) {
       state.snapshot = d;
+      syncReleaseTag(d);
       return d;
     });
   }
 
-  function ensureAllStocks() {
-    if (state.allStocks) return Promise.resolve(state.allStocks);
-    return fetchJson("/api/stocks.json").then(function (d) {
-      state.allStocks = d.items || [];
-      return state.allStocks;
+  function ensureAllStocks(forceRefresh) {
+    if (state.allStocks && !forceRefresh && state.allStocksTag === state.releaseTag) {
+      return Promise.resolve(state.allStocks);
+    }
+    var opts = forceRefresh ? { cache: "no-store" } : undefined;
+    var url = "/api/stocks.json" + releaseQuery(forceRefresh ? Date.now() : 0);
+    return fetchJson(url, opts).then(function (d) {
+      if (d && Array.isArray(d.items)) {
+        state.allStocks = d.items;
+        state.allStocksTag = state.releaseTag;
+      }
+      return state.allStocks || [];
+    }).catch(function () {
+      // Codex 6.3 R4 P1-6: Preserve existing allStocks on 503/network failure instead of wiping to 0
+      return state.allStocks || [];
     });
   }
 
   function ensureFeaturedDetails() {
     if (state.featuredDetails) return Promise.resolve(state.featuredDetails);
-    return fetchJson("/api/featured_details.json")
+    return fetchJson("/api/featured_details.json" + releaseQuery(0))
       .then(function (d) { state.featuredDetails = d || {}; return state.featuredDetails; })
       .catch(function () { state.featuredDetails = {}; return {}; });
   }
 
-  function loadShardedDetail(code) {
+  function loadShardedDetail(code, forceRefresh) {
     var bucket = detailBucket(code);
-    if (state.detailShards[bucket]) {
+    if (state.detailShards[bucket] && !forceRefresh) {
       return Promise.resolve(state.detailShards[bucket][code] || null);
     }
-    return fetchJson("/api/details/" + bucket + ".json")
+    var opts = forceRefresh ? { cache: "no-store" } : undefined;
+    var url = "/api/details/" + bucket + ".json" + releaseQuery(forceRefresh ? Date.now() : 0);
+    return fetchJson(url, opts)
       .then(function (map) {
         state.detailShards[bucket] = map || {};
         return state.detailShards[bucket][code] || null;
@@ -408,11 +437,11 @@
     subEl.textContent = code;
     body.innerHTML = '<div class="muted" style="padding:36px 0;text-align:center;">시세 · 재무 · 기술 조건 · 유동성 위험을 조회하고 있습니다…</div>';
     var closeBtn = document.getElementById("drawer-close");
-    if (closeBtn) {
+    if (closeBtn && !document.getElementById("tv-modal")) {
       // Flush layout so visibility:visible is active synchronously before focus()
       void drawerEl.offsetWidth;
       var focusClose = function () {
-        if (drawerEl.classList.contains("open") && (!document.activeElement || !drawerEl.contains(document.activeElement))) {
+        if (!document.getElementById("tv-modal") && drawerEl.classList.contains("open") && (!document.activeElement || !drawerEl.contains(document.activeElement))) {
           try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
         }
       };
@@ -484,7 +513,7 @@
         var chgSrcTxt = d.change_source === "official" ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산";
         var isIntraSnap = Boolean(state.snapshot && state.snapshot.meta && state.snapshot.meta.is_intraday_snapshot);
         var intraTxt = isIntraSnap ? "장중 잠정 일봉 · " : "";
-        html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
+        html += '<div class="muted mono" id="drawer-price-meta" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · " + intraTxt + chgSrcTxt + " · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
 
         // P2 보강 ①·②: 유동성·거래 위험 & 전제 체크 패널 (가격 바로 아래)
         var riskNotes = [];
@@ -525,7 +554,7 @@
 
         var showSurgeDiag = Boolean(
           !d.has_price_discontinuity && (
-            d.is_surge || (d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 15) || (d.is_etf && d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 8)
+            d.is_surge || (d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 15) || ((d.is_etf || d.is_etn) && d.ret_1w !== null && d.ret_1w !== undefined && Number(d.ret_1w) >= 8)
           )
         );
         if (showSurgeDiag) {
@@ -542,9 +571,11 @@
             : "거래량 미집계";
           var surgeHeadTxt = Number(d.ret_1w || 0) >= 15
             ? "🔥 1주 급등 · 과열 진단"
-            : (d.is_etf
-                ? "🔥 ETF·ETN 1주 강세 · 과열 진단"
-                : ("🔥 단기 급변동(3일 " + fmtPct(d.ret_3d, true, 1) + ") · 과열 체크"));
+            : (d.is_etn
+                ? "🔥 ETN 1주 강세 · 과열 진단"
+                : (d.is_etf
+                    ? "🔥 ETF 1주 강세 · 과열 진단"
+                    : ("🔥 단기 급변동(3일 " + fmtPct(d.ret_3d, true, 1) + ") · 과열 체크")));
           html += '<div class="surge-diag-box" id="drawer-surge-diag">';
           html += '<div class="surge-diag-head"><span>' + escapeHtml(surgeHeadTxt) + '</span><span class="mono muted" style="font-size:11px;font-weight:500;">이격·RSI·유동성 체크</span></div>';
           html += '<div class="surge-diag-grid">';
@@ -973,19 +1004,30 @@
               var bars = cr && cr.bars ? cr.bars : [];
               if (bars.length) {
                 chartCache[tf] = bars;
-                // Codex 6.3 R3 P0-D: Sync drawer header price & daily % with refreshed daily bar so header & chart stay consistent
+                // Codex 6.3 R4 P0-2 & P0-3: Sync drawer header price, daily % (holding >35% unadjusted jumps), and honest live timestamp/source
                 if (tf === "day") {
                   var lb = bars[bars.length - 1];
                   var pb = bars.length >= 2 ? bars[bars.length - 2] : null;
-                  var freshChg = (lb.chg !== undefined && lb.chg !== null && isFinite(Number(lb.chg)))
-                    ? Number(lb.chg)
-                    : (pb && pb.c ? ((lb.c - pb.c) / pb.c) * 100 : null);
+                  var hasOff = (lb.chg !== undefined && lb.chg !== null && isFinite(Number(lb.chg)));
+                  var rawFreshChg = (pb && pb.c) ? ((lb.c - pb.c) / pb.c) * 100 : null;
+                  var isJumpHold = (!hasOff && rawFreshChg !== null && Math.abs(rawFreshChg) > 35);
+                  var freshChg = hasOff ? Number(lb.chg) : rawFreshChg;
                   var pEl = document.getElementById("drawer-price-val");
                   var cEl = document.getElementById("drawer-chg1d-val");
+                  var mEl = document.getElementById("drawer-price-meta");
                   if (pEl && lb.c) pEl.textContent = fmtInt(lb.c) + "원";
-                  if (cEl && freshChg !== null) {
-                    cEl.textContent = "1일 " + fmtPct(freshChg, true, 2);
-                    cEl.className = "mono " + (freshChg > 0 ? "up" : (freshChg < 0 ? "down" : "muted"));
+                  if (cEl) {
+                    if (isJumpHold) {
+                      cEl.textContent = "1일 보류";
+                      cEl.className = "mono muted";
+                    } else if (freshChg !== null) {
+                      cEl.textContent = "1일 " + fmtPct(freshChg, true, 2);
+                      cEl.className = "mono " + (freshChg > 0 ? "up" : (freshChg < 0 ? "down" : "muted"));
+                    }
+                  }
+                  if (mEl) {
+                    var srcNow = isJumpHold ? "당일 등락 보류(급변동)" : (hasOff ? "당일 등락 KRX 공식" : "당일 등락 일봉 계산");
+                    mEl.textContent = "실시간 일봉 " + escapeHtml(lb.d || d.as_of || "-") + " " + fmtNowHms() + " · " + srcNow + " · 기술 점수는 원장 기준(" + escapeHtml(d.as_of || "-") + ")";
                   }
                 }
                 mountDrawerChart(bars, tf, "갱신 " + fmtNowHms());
@@ -1026,19 +1068,16 @@
             var bkt = detailBucket(d.code);
             delete state.detailShards[bkt];
             if (typeof runPublicRefresh === "function") runPublicRefresh(false);
-            var pFresh = fetchJson("/api/details/" + bkt + ".json?t=" + ts, { cache: "no-store" })
+            var pFresh = fetchJson("/api/details/" + bkt + ".json" + releaseQuery(ts), { cache: "no-store" })
               .then(function (map) {
                 state.detailShards[bkt] = map || {};
                 var fresh = map && map[d.code];
                 if (fresh && fresh.chart && fresh.chart.length && activeDrawerCode === d.code) {
-                  // Codex 6.3 R3 P0-D: Re-render full drawer atomically from fresh release so price, score, checks & chart all match
+                  // Codex 6.3 R4 P0-3: Atomically re-render parent drawer from fresh release BOTH on drawer refresh AND expanded-modal refresh!
                   if (typeof onBarsUpdated === "function") {
-                    chartCache.day = fresh.chart;
-                    mountDrawerChart(fresh.chart, "day", "확인 " + fmtNowHms());
                     onBarsUpdated(fresh.chart);
-                  } else {
-                    openStockDrawer(d.code);
                   }
+                  openStockDrawer(d.code);
                   return fresh.chart;
                 }
                 return null;
@@ -1537,14 +1576,23 @@
     var surgeBarEl = document.getElementById("sc-surge-bar");
     var hideSurgeChip = document.getElementById("chip-hide-surge");
     if (hideSurgeChip) {
+      var hsOn = Boolean(state.hideSurge && state.tab !== "surge");
       hideSurgeChip.disabled = state.tab === "surge";
-      hideSurgeChip.classList.toggle("on", state.hideSurge && state.tab !== "surge");
+      hideSurgeChip.classList.toggle("on", hsOn);
+      hideSurgeChip.setAttribute("aria-pressed", hsOn ? "true" : "false");
       hideSurgeChip.title = state.tab === "surge" ? "1주 급등 탭에서는 급등 제외 필터가 자동 해제됩니다" : "";
+    }
+    var confChip = document.getElementById("chip-confirmed");
+    if (confChip) {
+      confChip.classList.toggle("on", state.onlyConfirmed);
+      confChip.setAttribute("aria-pressed", state.onlyConfirmed ? "true" : "false");
     }
     var eligChip = document.getElementById("chip-eligible");
     if (eligChip) {
+      var elOn = Boolean(state.onlyEligible && state.tab === "all");
       eligChip.hidden = !state.onlyEligible && state.tab !== "all";
-      eligChip.classList.toggle("on", state.onlyEligible && state.tab === "all");
+      eligChip.classList.toggle("on", elOn);
+      eligChip.setAttribute("aria-pressed", elOn ? "true" : "false");
     }
 
     // Honest weekly compare status note (P0-4)
@@ -1999,9 +2047,11 @@
     var btnConf = document.getElementById("chip-confirmed");
     if (btnConf) {
       btnConf.classList.toggle("on", state.onlyConfirmed);
+      btnConf.setAttribute("aria-pressed", state.onlyConfirmed ? "true" : "false");
       btnConf.addEventListener("click", function () {
         state.onlyConfirmed = !state.onlyConfirmed;
         btnConf.classList.toggle("on", state.onlyConfirmed);
+        btnConf.setAttribute("aria-pressed", state.onlyConfirmed ? "true" : "false");
         state.page = 1;
         renderScreener();
       });
@@ -2010,18 +2060,22 @@
     if (btnElig) {
       btnElig.hidden = !state.onlyEligible && state.tab !== "all";
       btnElig.classList.toggle("on", state.onlyEligible);
+      btnElig.setAttribute("aria-pressed", state.onlyEligible ? "true" : "false");
       btnElig.addEventListener("click", function () {
         state.onlyEligible = !state.onlyEligible;
         btnElig.classList.toggle("on", state.onlyEligible);
+        btnElig.setAttribute("aria-pressed", state.onlyEligible ? "true" : "false");
         state.page = 1;
         renderScreener();
       });
     }
     var btnHideSurge = document.getElementById("chip-hide-surge");
     if (btnHideSurge) {
+      btnHideSurge.setAttribute("aria-pressed", state.hideSurge ? "true" : "false");
       btnHideSurge.addEventListener("click", function () {
         state.hideSurge = !state.hideSurge;
         btnHideSurge.classList.toggle("on", state.hideSurge);
+        btnHideSurge.setAttribute("aria-pressed", state.hideSurge ? "true" : "false");
         state.page = 1;
         renderScreener();
       });
@@ -2537,11 +2591,12 @@
       })
       .catch(function () { return null; });
 
-    // 2) Reload latest published snapshot/stocks & invalidate cached detail shards so drawer + table always match the same release!
+    // 2) Reload latest published snapshot/stocks & bind releaseTag so snapshot, index & shards always match atomically!
     var pSnap = manual
       ? fetchJson("/api/snapshot.json?t=" + ts, { cache: "no-store" })
           .then(function (snap) {
             state.snapshot = snap;
+            syncReleaseTag(snap);
             state.detailShards = {};
             state.featuredDetails = null;
             var needAll = state.tab === "all" || state.tab === "watchlist" || (state.tab === "surge" && (state.market === "ETF" || state.market === "ETN"));
@@ -2551,9 +2606,9 @@
               }
             };
             if (document.getElementById("screener-root")) {
-              state.allStocks = null;
               if (needAll) {
-                return ensureAllStocks().then(function () {
+                // Codex 6.3 R4 P1-6: Refresh stocks.json with no-store WITHOUT wiping existing allStocks on 503 failure!
+                return ensureAllStocks(true).then(function () {
                   renderScreener();
                   reopenDrawerIfOpen();
                   return snap;

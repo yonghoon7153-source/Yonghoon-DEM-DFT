@@ -3293,6 +3293,8 @@ table.stbl tbody td {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.fin-kpi-chip b.down { color: var(--down); }
+.fin-kpi-chip b.muted { color: var(--ink-3); }
 .fin-stmt-wrap {
   width: 100%;
   max-width: 100%;
