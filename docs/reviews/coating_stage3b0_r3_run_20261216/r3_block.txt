@@ -1,0 +1,652 @@
+set +H
+# 코팅 3B-0 r3 실행기 설치 + 점검 (발사 안 함 · DEVELOPMENT_DATA_ONLY · 발사 = 1저자 승인 · r2 HOLD 봉인 뒤)
+# 먼저 코드 묶음 r3_code.tgz 를 ~/coating_r3_20261216/code 에 푼다 (README 3 절)
+# 사용법: S3R3_PY=<venv_python> bash ~/r3_block.txt
+mkdir -p ~/coating_r3_20261216
+printf '#\041/bin/bash\n' > ~/coating_r3_20261216/r3_run.sh
+cat >> ~/coating_r3_20261216/r3_run.sh <<'S3R3_RUN_EOF'
+# Coating 2D MPM Stage 3B-0 r3 runner (cluster CPU partition, Slurm).  DEVELOPMENT_DATA_ONLY - registered runs.
+# Registration: docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md v0.4 (section 4 arms / probe, section 6-4).
+# Launch = first author only, after the r2 HOLD seal (Q13).  Reads ONLY S3R3_* variables: generic RUN_DIR / OUT_DIR /
+# CODE_ROOT / PY_VENV and other stages' C0D_* left in the shell are ignored (C3R2A-P202).  Every command except check
+# refuses a folder without the exact stage marker; status prints the active paths (C3R2C-P203) and never a gate value.
+# status separates 'left the queue' from a squeue error through the error text and accounting (SELF-241).
+# Never embeds host aliases, host names, addresses, accounts or private home paths.
+# Usage (after the block installed this file and the code bundle was unpacked into the code folder):
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh check
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh probe
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed
+#   bash ~/coating_r3_20261216/r3_run.sh status
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <ARM_ID> --confirm-first-author-go --confirm-dft-notified
+#   S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh bundle            (or bundle-partial)
+
+set -u
+
+STAGE_MARKER_TEXT="coating_stage3b0_r3_7disk_baseline_20261216_v1"
+RUN="${S3R3_RUN_DIR:-$HOME/coating_r3_20261216}"
+CODE="${S3R3_CODE_DIR:-$RUN/code}"
+OUT="${S3R3_OUT_DIR:-$RUN/out}"
+PY="${S3R3_PY:-}"
+LIMIT_S="${S3R3_LIMIT_S:-128700}"
+SLURM_PARTITION="${S3R3_SLURM_PARTITION:-cpu}"
+SLURM_QOS="${S3R3_SLURM_QOS:-cpu-60}"
+SLURM_TIME="${S3R3_SLURM_TIME:-36:00:00}"
+SLURM_CPU_CAP="${S3R3_SLURM_CPU_CAP:-60}"
+SLURM_RESERVE="${S3R3_SLURM_RESERVE:-20}"
+SLURM_MEM_GB="${S3R3_SLURM_MEM_GB:-32}"
+JOB_NAME="${S3R3_JOB_NAME:-s3b0r3}"
+PROBE_STEPS="${S3R3_PROBE_STEPS:-200}"
+DENYLIST="${S3R3_DENYLIST_FILE:-}"
+WORKERS="${S3R3_WORKERS:-9}"
+CPUS="${S3R3_SLURM_CPUS:-$WORKERS}"
+USER_NAME="${USER:-$(id -un 2>/dev/null)}"
+DRIVER="$CODE/scripts/coating_mpm_stage3b0_r3.py"
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+
+ARMS="S3B0R3_C48_MU50_DT48H_S404 S3B0R3_C36_MU50_DT36Q_S404 S3B0R3_C36_MU50_DT36H_S404 S3B0R3_C36_MU50_DT36H_S202 S3B0R3_C36_MU50_DT36H_S101 S3B0R3_C24_MU50_DT24Q_S404 S3B0R3_C24_MU50_DT24H_S404 S3B0R3_C18_MU50_DT36H_S404 S3B0R3_C18_MU50_DT36_S404"
+
+PINNED_SHA256="
+561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab  scripts/coating_mpm_stage3b0_r3.py
+4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2  scripts/coating_mpm_stage3a.py
+b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31  scripts/coating_mpm_stage3b.py
+ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33  scripts/coating_mpm_stage3b_r2.py
+793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8  scripts/coating_mpm_impact_pilot.py
+b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09  scripts/coating_mpm_cluster_pilot.py
+55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591  scripts/coating_mpm_cluster_stage2b.py
+d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742  scripts/coating_mpm_cluster_stage2c.py
+5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5  scripts/suyoung_u6_first_dev.py
+6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4  scripts/dem_suyoung_sf2d_dev.py
+acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645  scripts/suyoung_multicontact_dev.py
+50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762  scripts/suyoung_u6b_dev.py
+d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179  docs/reviews/suyoung_next_registrations_20261125/driver/driver.py
+4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b  docs/reviews/suyoung_floor_contact_20261123/material_floor.py
+95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297  docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py
+8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08  docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py
+d3bd6cedc796262d6ee365cca4f9ed2395be06b94a62eb4ff159510a667a83df  scripts/coating_mpm_stage3b0_c0_diag.py
+ec23b080cfdfc30c67b8e1953dc7e6e6c5c59df31918ae4d9064befac0aaa6a2  docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json
+"
+
+is_safe_uint() {
+    local v="$1"
+    local max_v="$2"
+    printf '%sX' "$v" | awk -v mx="$max_v" '
+        NR == 1 && /^(0|[1-9][0-9]*)X$/ && length($0) <= 9 { sub(/X$/, ""); if (($0 + 0) <= mx) { ok = 1 } }
+        NR > 1 { ok = 0; exit 1 }
+        END { exit (ok ? 0 : 1) }
+    '
+}
+
+note_ignored_generic() {
+    local v
+    for v in RUN_DIR OUT_DIR CODE_ROOT PY_VENV RUN_MODE HOST_ROLE LIMIT_S C0D_RUN_DIR C0D_OUT_DIR C0D_CODE_DIR C0D_PY; do
+        if [ -n "$(printenv "$v" 2>/dev/null)" ]; then
+            echo "  NOTE variable ${v} is set in this shell - ignored (this runner reads only S3R3_* variables)"
+        fi
+    done
+}
+
+marker_state() {
+    local mk="$RUN/.s3r3_stage_marker"
+    if [ -f "$mk" ]; then
+        local want_bytes got_bytes
+        want_bytes=$(( ${#STAGE_MARKER_TEXT} + 1 ))
+        got_bytes="$(wc -c < "$mk" 2>/dev/null | tr -d '[:space:]')"
+        if [ "$got_bytes" = "$want_bytes" ] && awk -v m="$STAGE_MARKER_TEXT" 'NR == 1 && $0 == m { ok = 1; next } { ok = 0; exit 1 } END { exit (ok ? 0 : 1) }' "$mk" 2>/dev/null; then
+            echo "OK"
+        else
+            echo "BAD"
+        fi
+    else
+        echo "MISSING"
+    fi
+}
+
+require_marker() {
+    local st
+    st="$(marker_state)"
+    if [ "$st" = "OK" ]; then
+        return 0
+    fi
+    echo "STOP stage marker ${st} in active run_dir=${RUN} - not an r3 folder (run check in a fresh folder first)"
+    return 2
+}
+
+require_py() {
+    if [ -z "$PY" ]; then
+        echo "STOP S3R3_PY unset - pass the venv python path explicitly"
+        return 2
+    fi
+    if [ -x "$PY" ]; then
+        return 0
+    fi
+    echo "STOP S3R3_PY is not executable"
+    return 2
+}
+
+verify_code_pins() {
+    local bad=0 total=0
+    local expect_sha rel_path got_sha
+    if [ -d "$CODE" ]; then
+        :
+    else
+        echo "  FAIL code folder missing (unpack r3_code.tgz into the code folder first)"
+        return 1
+    fi
+    while read -r expect_sha rel_path; do
+        [ -z "$expect_sha" ] && continue
+        total=$((total + 1))
+        if [ -f "$CODE/$rel_path" ]; then
+            got_sha="$(sha256sum "$CODE/$rel_path" 2>/dev/null | awk '{print $1}')"
+            if [ "$got_sha" = "$expect_sha" ]; then
+                :
+            else
+                echo "  FAIL sha256 mismatch: $rel_path"
+                bad=$((bad + 1))
+            fi
+        else
+            echo "  FAIL missing pinned file: $rel_path"
+            bad=$((bad + 1))
+        fi
+    done <<SHA_LIST
+$PINNED_SHA256
+SHA_LIST
+    if [ "$bad" -eq 0 ]; then
+        echo "  OK code sha256 pins: ${total}/${total} matched (locked 3A 4a06dcd7... 3B b31cb64b... r2 ab689901... C-0 d3bd6ced...)"
+        return 0
+    fi
+    return 1
+}
+
+in_arms() {
+    local a
+    for a in $ARMS; do
+        if [ "$a" = "$1" ]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+slurm_checks() {
+    local fail=0
+    if command -v sinfo >/dev/null 2>&1 && command -v squeue >/dev/null 2>&1 && command -v sbatch >/dev/null 2>&1; then
+        :
+    else
+        echo "  FAIL slurm commands (sinfo/squeue/sbatch) not available"
+        return 1
+    fi
+    local sinfo_out sinfo_rc sinfo_line
+    sinfo_out="$(sinfo -h -p "$SLURM_PARTITION" -o '%P|%a|%l|%D|%t|%C' 2>/dev/null)"
+    sinfo_rc=$?
+    sinfo_line="$(printf '%s\n' "$sinfo_out" | head -n 1)"
+    if [ "$sinfo_rc" -eq 0 ] && [ -n "$sinfo_line" ]; then
+        echo "  OK sinfo (${SLURM_PARTITION}): ${sinfo_line}"
+    else
+        echo "  FAIL sinfo failed (rc=${sinfo_rc}) or empty for partition ${SLURM_PARTITION}"
+        fail=$((fail + 1))
+    fi
+    local sq_name_out sq_name_rc same_cnt
+    sq_name_out="$(squeue -h -u "$USER_NAME" -n "$JOB_NAME" 2>/dev/null)"
+    sq_name_rc=$?
+    if [ "$sq_name_rc" -ne 0 ]; then
+        echo "  FAIL squeue same-name query failed (rc=${sq_name_rc})"
+        fail=$((fail + 1))
+    else
+        same_cnt="$(printf '%s\n' "$sq_name_out" | awk 'NF {c++} END {print c+0}')"
+        if [ "${same_cnt:-0}" -eq 0 ]; then
+            echo "  OK queue: no job named ${JOB_NAME}"
+        else
+            echo "  FAIL queue: ${same_cnt} job(s) named ${JOB_NAME} already queued or running"
+            fail=$((fail + 1))
+        fi
+    fi
+    local sq_qos_out sq_qos_rc used
+    sq_qos_out="$(squeue -h -u "$USER_NAME" -o '%q %C' 2>/dev/null)"
+    sq_qos_rc=$?
+    if [ "$sq_qos_rc" -ne 0 ]; then
+        echo "  FAIL squeue qos usage query failed (rc=${sq_qos_rc})"
+        fail=$((fail + 1))
+    else
+        used="$(printf '%s\n' "$sq_qos_out" | awk -v q="$SLURM_QOS" '
+            NF == 0 { next }
+            NF == 2 && $2 ~ /^(0|[1-9][0-9]*)$/ && length($2) <= 7 { if ($1 == q) s += $2; next }
+            { bad = 1; exit }
+            END { if (bad || s > 1000000) print "INVALID"; else print s + 0 }
+        ')"
+        if is_safe_uint "$used" 1000000 && is_safe_uint "$CPUS" 1000 && is_safe_uint "$SLURM_CPU_CAP" 1000 && is_safe_uint "$SLURM_RESERVE" 1000 && [ "$CPUS" -gt 0 ]; then
+            if [ "$CPUS" -lt "$WORKERS" ]; then
+                echo "  FAIL cpus=${CPUS} < workers=${WORKERS}"
+                fail=$((fail + 1))
+            elif [ $((10#$used + 10#$CPUS)) -gt "$SLURM_CPU_CAP" ]; then
+                echo "  FAIL qos ${SLURM_QOS}: used=${used} + req=${CPUS} > cap=${SLURM_CPU_CAP}"
+                fail=$((fail + 1))
+            elif [ $((10#$CPUS + 10#$SLURM_RESERVE)) -gt "$SLURM_CPU_CAP" ]; then
+                echo "  FAIL qos ${SLURM_QOS}: req=${CPUS} + reserved share of the other wave=${SLURM_RESERVE} > cap=${SLURM_CPU_CAP}"
+                fail=$((fail + 1))
+            else
+                echo "  OK qos ${SLURM_QOS}: used=${used} + req=${CPUS} <= cap=${SLURM_CPU_CAP} (req + reserve ${SLURM_RESERVE} <= cap)"
+            fi
+        else
+            echo "  FAIL invalid numeric cpu values: used=${used} req=${CPUS} cap=${SLURM_CPU_CAP} reserve=${SLURM_RESERVE}"
+            fail=$((fail + 1))
+        fi
+    fi
+    return "$fail"
+}
+
+do_check() {
+    local mode="${1:-normal}"
+    local fail=0
+    echo "=== Coating 3B-0 r3 runner check (DEVELOPMENT_DATA_ONLY, launch = first author) ==="
+    note_ignored_generic
+    echo "  ACTIVE run_dir=${RUN} code_dir=${CODE} out_dir=${OUT}"
+    if [ -d "$RUN" ]; then
+        :
+    else
+        if mkdir -p "$RUN"; then
+            :
+        else
+            echo "STOP cannot create run_dir"
+            return 2
+        fi
+    fi
+    local st
+    st="$(marker_state)"
+    case "$st" in
+        OK)
+            echo "  OK stage marker"
+            ;;
+        MISSING)
+            local others
+            others="$(ls -A "$RUN" 2>/dev/null | awk '$0 == "r3_run.sh" || $0 == "code" {next} {c++} END {print c+0}')"
+            if [ "$mode" = "normal" ] && [ "${others:-1}" -eq 0 ]; then
+                printf '%s\n' "$STAGE_MARKER_TEXT" > "$RUN/.s3r3_stage_marker"
+                echo "  OK stage marker created in a fresh folder"
+            else
+                echo "STOP run_dir is not empty and has no stage marker - refusing to use another track's folder"
+                return 2
+            fi
+            ;;
+        *)
+            echo "STOP stage marker content differs - refusing"
+            return 2
+            ;;
+    esac
+    case "$OUT" in
+        "$RUN"/*) echo "  OK out_dir is inside run_dir" ;;
+        *) echo "  FAIL out_dir must be inside run_dir"; fail=$((fail + 1)) ;;
+    esac
+    case "$OUT" in
+        "$CODE"|"$CODE"/*) echo "  FAIL out_dir must be outside code_dir"; fail=$((fail + 1)) ;;
+        *) : ;;
+    esac
+    if is_safe_uint "$LIMIT_S" 129600 && [ "$LIMIT_S" -gt 0 ]; then
+        echo "  OK per-arm limit_s=${LIMIT_S} (36 h job: each arm stops itself at 35.75 h and writes a TIME_LIMIT receipt)"
+    else
+        echo "  FAIL limit_s=${LIMIT_S} must be a positive integer <= 129600"
+        fail=$((fail + 1))
+    fi
+    if is_safe_uint "$WORKERS" 16 && [ "$WORKERS" -gt 0 ] && is_safe_uint "$SLURM_MEM_GB" 4096 && [ "$SLURM_MEM_GB" -gt 0 ] && is_safe_uint "$PROBE_STEPS" 100000 && [ "$PROBE_STEPS" -gt 0 ]; then
+        echo "  OK workers=${WORKERS} cpus=${CPUS} mem=${SLURM_MEM_GB}G probe_steps=${PROBE_STEPS}"
+    else
+        echo "  FAIL workers / mem / probe steps out of range"
+        fail=$((fail + 1))
+    fi
+    if require_py; then
+        local py_info
+        py_info="$("$PY" -c 'import platform, numpy; print(platform.python_version(), numpy.__version__)' 2>/dev/null || true)"
+        if [ -n "$py_info" ]; then
+            echo "  OK python/numpy = ${py_info}"
+        else
+            echo "  FAIL S3R3_PY cannot import numpy"
+            fail=$((fail + 1))
+        fi
+    else
+        fail=$((fail + 1))
+    fi
+    if verify_code_pins; then
+        :
+    else
+        fail=$((fail + 1))
+    fi
+    if slurm_checks; then
+        :
+    else
+        fail=$((fail + 1))
+    fi
+    if [ "$fail" -eq 0 ]; then
+        local chk_out chk_rc chk_ok
+        chk_out="$("$PY" "$DRIVER" --check 2>&1)"
+        chk_rc=$?
+        chk_ok="$("$PY" -c 'import json, sys; d=json.loads(sys.stdin.read()); g=d.get("geometry_s404") or {}; print("OK" if d.get("status")=="CHECK_R3_OK" and d.get("physics_result") is False and d.get("n_arms")==9 and g.get("pass") is True else "BAD")' <<< "$chk_out" 2>/dev/null || echo "BAD")"
+        if [ "$chk_rc" -eq 0 ] && [ "$chk_ok" = "OK" ]; then
+            echo "  OK driver --check: CHECK_R3_OK (pins, engine sources, nine-arm table, s404 geometry 4/4 equal to the record)"
+        else
+            echo "  FAIL driver --check (rc=${chk_rc})"
+            fail=$((fail + 1))
+        fi
+    fi
+    if [ "$fail" -eq 0 ]; then
+        echo "CHECK_OK run_dir_marker=OK workers=${WORKERS} cpus=${CPUS} limit_s=${LIMIT_S}"
+        return 0
+    fi
+    echo "CHECK_STOP failures=${fail} - nothing launched"
+    return 2
+}
+
+do_probe() {
+    require_marker || return 2
+    require_py || return 2
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    if [ -f "$RUN/r3_probe.json" ]; then
+        echo "STOP a probe is already recorded in this folder - the probe runs once (no re-running for a better value)"
+        return 2
+    fi
+    echo "=== probe: 36c and 48c contact-active probes (${PROBE_STEPS} steps each, s202, observer included), then the fixed rule ==="
+    local db_rc dec
+    "$PY" "$DRIVER" --dry-bench --dry-bench-steps "$PROBE_STEPS" --workers "$WORKERS" --slurm-mem-gb "$SLURM_MEM_GB" --out "$RUN/r3_probe.json"
+    db_rc=$?
+    dec="$("$PY" "$DRIVER" --read-probe "$RUN/r3_probe.json" 2>/dev/null | head -n 1)"
+    case "$dec" in
+        LAUNCH_OK|LAUNCH_BLOCKED)
+            printf '%s\n' "$dec" > "$RUN/.s3r3_probe_status"
+            echo "PROBE_DONE decision=${dec} (rc=${db_rc}) - LAUNCH_BLOCKED means: do not launch, report to the first author"
+            return 0
+            ;;
+        *)
+            printf 'FAIL\n' > "$RUN/.s3r3_probe_status"
+            echo "PROBE_FAIL - start stays blocked (rc=${db_rc}); report the reason to the first author"
+            return 2
+            ;;
+    esac
+}
+
+write_sbatch() {
+    local sb="$1" cpus="$2" workers="$3" arms_arg="$4" attempt="$5" jname="$6"
+    printf '#\041/bin/bash\n' > "$sb"
+    cat >> "$sb" <<SBATCH_EOF
+#SBATCH --job-name=${jname}
+#SBATCH --partition=${SLURM_PARTITION}
+#SBATCH --qos=${SLURM_QOS}
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=${cpus}
+#SBATCH --mem=${SLURM_MEM_GB}G
+#SBATCH --time=${SLURM_TIME}
+#SBATCH --output=${OUT}/slurm_%j.out
+#SBATCH --error=${OUT}/slurm_%j.err
+
+set -u
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+
+"${PY}" "${DRIVER}" --run --out "${OUT}" --workers ${workers} --limit-s ${LIMIT_S} --attempt ${attempt} --arms ${arms_arg}
+SBATCH_EOF
+}
+
+do_start() {
+    local go_flag=0 dft_flag=0 seal_flag=0
+    shift || true
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --confirm-first-author-go) go_flag=1 ;;
+            --confirm-dft-notified) dft_flag=1 ;;
+            --confirm-r2-hold-sealed) seal_flag=1 ;;
+            *)
+                echo "STOP unknown start option: $1"
+                return 2
+                ;;
+        esac
+        shift
+    done
+    if [ "$go_flag" -ne 1 ] || [ "$dft_flag" -ne 1 ] || [ "$seal_flag" -ne 1 ]; then
+        echo "STOP launch refused: requires --confirm-first-author-go AND --confirm-dft-notified AND --confirm-r2-hold-sealed"
+        return 2
+    fi
+    require_marker || return 2
+    require_py || return 2
+    if [ -f "$RUN/jobid.txt" ]; then
+        echo "STOP a job id is already recorded in this folder (one launch per folder) - use status / rerun"
+        return 2
+    fi
+    local mk dec
+    if [ -f "$RUN/.s3r3_probe_status" ]; then
+        mk="$(head -n 1 "$RUN/.s3r3_probe_status" 2>/dev/null)"
+    else
+        echo "STOP probe result missing - run probe first (pre-launch rule, section 4-3)"
+        return 2
+    fi
+    dec="$("$PY" "$DRIVER" --read-probe "$RUN/r3_probe.json" 2>/dev/null | head -n 1)"
+    if [ "$mk" = "$dec" ]; then
+        :
+    else
+        echo "STOP probe marker (${mk}) does not match the reproduced probe decision (${dec})"
+        return 2
+    fi
+    if [ "$dec" = "LAUNCH_OK" ]; then
+        :
+    else
+        echo "STOP probe decision ${dec} - launch refused (report to the first author; no automatic C-1)"
+        return 2
+    fi
+    do_check "start" || return 2
+    mkdir -p "$OUT"
+    local sb="$RUN/r3_slurm.sbatch"
+    write_sbatch "$sb" "$CPUS" "$WORKERS" "all" 1 "$JOB_NAME"
+    local jid sb_rc
+    jid="$(sbatch --parsable "$sb")"
+    sb_rc=$?
+    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
+        printf '%s\n' "$jid" > "$RUN/jobid.txt"
+        printf 'all\n' > "$RUN/launched.txt"
+        echo "SUBMITTED job_id=${jid} arms=9 workers=${WORKERS} cpus=${CPUS} time=${SLURM_TIME} qos=${SLURM_QOS} (largest arms first)"
+        echo "watch: watch -n 30 'squeue -u \"\$USER\"; bash ${RUN}/r3_run.sh status'"
+        return 0
+    fi
+    echo "STOP sbatch submission failed (rc=${sb_rc})"
+    return 2
+}
+
+do_rerun() {
+    local go_flag=0 dft_flag=0 arm=""
+    shift || true
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --confirm-first-author-go) go_flag=1 ;;
+            --confirm-dft-notified) dft_flag=1 ;;
+            --arm)
+                shift
+                arm="${1:-}"
+                ;;
+            *)
+                echo "STOP unknown rerun option: $1"
+                return 2
+                ;;
+        esac
+        shift
+    done
+    require_marker || return 2
+    if [ "$go_flag" -ne 1 ] || [ "$dft_flag" -ne 1 ]; then
+        echo "STOP rerun refused: requires --confirm-first-author-go AND --confirm-dft-notified"
+        return 2
+    fi
+    require_py || return 2
+    if in_arms "$arm"; then
+        :
+    else
+        echo "STOP --arm is not one of the nine registered arm ids"
+        return 2
+    fi
+    if [ -f "$RUN/jobid.txt" ]; then
+        :
+    else
+        echo "STOP nothing was launched from this folder"
+        return 2
+    fi
+    if [ -f "$RUN/rerun_${arm}.jobid" ]; then
+        echo "STOP this arm was already rerun once (attempt limit per pin = 2)"
+        return 2
+    fi
+    local chk chk_rc att
+    chk="$("$PY" "$DRIVER" --rerun-check --arm "$arm" --out "$OUT" 2>/dev/null | head -n 1)"
+    chk_rc=$?
+    case "$chk" in
+        RERUN_ALLOWED*) att="$(printf '%s\n' "$chk" | sed 's/.*attempt=//' | tr -cd '0-9')" ;;
+        *)
+            echo "STOP evaluator refused the rerun: ${chk} (rc=${chk_rc})"
+            return 2
+            ;;
+    esac
+    if [ "$att" = "2" ]; then
+        :
+    else
+        echo "STOP unexpected attempt number from the evaluator"
+        return 2
+    fi
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    local sb="$RUN/r3_rerun_${arm}.sbatch"
+    write_sbatch "$sb" 1 1 "$arm" "$att" "${JOB_NAME}r"
+    local jid sb_rc
+    jid="$(sbatch --parsable "$sb")"
+    sb_rc=$?
+    if [ "$sb_rc" -eq 0 ] && [ -n "$jid" ]; then
+        printf '%s\n' "$jid" > "$RUN/rerun_${arm}.jobid"
+        echo "SUBMITTED_RERUN job_id=${jid} arm=${arm} attempt=${att} (same input, same environment, this arm only)"
+        return 0
+    fi
+    echo "STOP sbatch submission failed (rc=${sb_rc})"
+    return 2
+}
+
+job_state() {
+    local jid="$1" q_out q_rc q err acc
+    q_out="$(squeue -h -j "$jid" -o '%T' 2>"$RUN/.s3r3_squeue_err")"
+    q_rc=$?
+    q="$(printf '%s\n' "$q_out" | head -n 1 | tr -cd 'A-Z_')"
+    if [ "$q_rc" -eq 0 ] && [ -n "$q" ]; then
+        echo "state=${q}"
+        return 0
+    fi
+    err="$(head -n 1 "$RUN/.s3r3_squeue_err" 2>/dev/null | sed 's/.*error: //' | tr -cd 'A-Za-z0-9 ._-' | cut -c1-80)"
+    acc=""
+    if command -v sacct >/dev/null 2>&1; then
+        acc="$(sacct -n -X -j "$jid" -o State 2>/dev/null | awk 'NF {print $1; exit}' | tr -cd 'A-Z_')"
+    fi
+    if [ -n "$acc" ]; then
+        mkdir -p "$OUT"
+        printf '%s %s\n' "$jid" "$acc" >> "$OUT/job_accounting.txt.new"
+        if [ "$q_rc" -ne 0 ]; then
+            echo "state=LEFT_QUEUE_ACCOUNTING_${acc} squeue_error=${err}"
+        else
+            echo "state=LEFT_QUEUE_ACCOUNTING_${acc}"
+        fi
+        return 0
+    fi
+    if [ "$q_rc" -ne 0 ]; then
+        echo "state=SQUEUE_ERROR_RC_${q_rc} squeue_error=${err}"
+    else
+        echo "state=FINISHED_OR_LEFT_QUEUE_NO_ACCOUNTING"
+    fi
+    return 0
+}
+
+do_status() {
+    local st
+    st="$(marker_state)"
+    if [ "$st" = "OK" ]; then
+        :
+    else
+        echo "STATUS marker=${st} run_dir=${RUN} - not an r3 folder"
+        return 2
+    fi
+    echo "ACTIVE run_dir=${RUN} code_dir=${CODE} out_dir=${OUT} marker=OK"
+    local state="state=NOT_STARTED" id_tag="job=none" jid f
+    rm -f "$OUT/job_accounting.txt.new" 2>/dev/null
+    if [ -f "$RUN/jobid.txt" ]; then
+        jid="$(head -n 1 "$RUN/jobid.txt" 2>/dev/null | tr -cd '0-9')"
+        id_tag="job=${jid}"
+        if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
+            state="$(job_state "$jid")"
+        fi
+    fi
+    local reruns=0 rr_states=""
+    for f in "$RUN"/rerun_*.jobid; do
+        if [ -f "$f" ]; then
+            reruns=$((reruns + 1))
+            jid="$(head -n 1 "$f" 2>/dev/null | tr -cd '0-9')"
+            if [ -n "$jid" ] && command -v squeue >/dev/null 2>&1; then
+                rr_states="${rr_states} rerun_$(job_state "$jid" | awk '{print $1}')"
+            fi
+        fi
+    done
+    if [ -f "$OUT/job_accounting.txt.new" ]; then
+        mv -f "$OUT/job_accounting.txt.new" "$OUT/job_accounting.txt"
+    fi
+    local done_cnt=0 a
+    for a in $ARMS; do
+        if ls "$OUT/$a"/attempt_*/arm_receipt.json >/dev/null 2>&1; then
+            done_cnt=$((done_cnt + 1))
+        fi
+    done
+    local summ="no" pr="none"
+    if [ -f "$OUT/r3_summary.json" ]; then
+        summ="yes"
+    fi
+    if [ -f "$RUN/.s3r3_probe_status" ]; then
+        pr="$(head -n 1 "$RUN/.s3r3_probe_status" 2>/dev/null | tr -cd 'A-Z_')"
+    fi
+    echo "STATUS ${state} ${id_tag} arms_done=${done_cnt}/9 reruns=${reruns}${rr_states} summary=${summ} probe=${pr}"
+    return 0
+}
+
+do_bundle() {
+    local kind="$1"
+    require_marker || return 2
+    require_py || return 2
+    verify_code_pins || { echo "STOP code pins"; return 2; }
+    if [ -f "$RUN/launched.txt" ]; then
+        :
+    else
+        echo "STOP nothing was launched from this folder"
+        return 2
+    fi
+    local dest="$RUN/r3_receipt.tgz"
+    local extra=""
+    if [ "$kind" = "partial" ]; then
+        dest="$RUN/r3_partial_receipt.tgz"
+        extra="--partial"
+    fi
+    if [ -n "$DENYLIST" ]; then
+        "$PY" "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE" --denylist "$DENYLIST"
+        return $?
+    fi
+    "$PY" "$DRIVER" --make-bundle $extra --out "$OUT" --run-dir "$RUN" --dest "$dest" --extra-path "$CODE"
+    return $?
+}
+
+cmd="${1:-check}"
+case "$cmd" in
+    check) do_check "normal" ;;
+    probe) do_probe ;;
+    start) do_start "$@" ;;
+    rerun) do_rerun "$@" ;;
+    status) do_status ;;
+    bundle) do_bundle "full" ;;
+    bundle-partial) do_bundle "partial" ;;
+    *)
+        echo "Usage: r3_run.sh <check|probe|start|rerun|status|bundle|bundle-partial>"
+        exit 2
+        ;;
+esac
+S3R3_RUN_EOF
+if [ "$(md5sum < ~/coating_r3_20261216/r3_run.sh | cut -c1-32)" = 5497b8f44f5660cc3df7046cb8ab0b0f ]; then chmod +x ~/coating_r3_20261216/r3_run.sh && bash ~/coating_r3_20261216/r3_run.sh check; else echo "STOP md5 mismatch - aborted without running"; exit 2; fi

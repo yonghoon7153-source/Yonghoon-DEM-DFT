@@ -502,15 +502,32 @@ class TestR3LAUnit(unittest.TestCase):
         l3 = copy.deepcopy(led)
         l3["sum_pos_st1"] = -1e-30
         self.assertEqual(drv.la_a_check(l3)["class"], drv.CLASS_TECH_TOOL)
+        # ... also when the stored sum is consistent with the negative partial (only the sign check can see it)
+        l3b = copy.deepcopy(led)
+        l3b["sum_pos_st1"] = -1e-30
+        l3b["sum_pos_subproj"] = ((l3b["sum_pos_se_se"] + l3b["sum_pos_st1"]) + l3b["sum_pos_blade"]) + l3b["sum_pos_st2"]
+        r3b = drv.la_a_check(l3b)
+        self.assertEqual(r3b["class"], drv.CLASS_TECH_TOOL)
+        self.assertEqual(r3b["tech_reasons"], ["LA_A_PARTIAL_NEGATIVE:sum_pos_st1"])
+        # small max_w_b: the 7 U_REF floor sets e_ref (the repo r2 cell has max_w_b > 7 U_REF and cannot show it)
+        floor = 1e-12 * drv.SEVEN_U_REF
+        for frac, want in ((0.5, drv.CLASS_OK), (2.0, drv.CLASS_FAIL)):
+            l9 = copy.deepcopy(led)
+            l9.update(max_w_b=0.0, sum_pos_se_se=0.0, sum_pos_st1=0.0, sum_pos_blade=frac * floor, sum_pos_st2=0.0)
+            l9["sum_pos_subproj"] = ((0.0 + 0.0) + frac * floor) + 0.0
+            r9 = drv.la_a_check(l9)
+            self.assertEqual(r9["limit"], floor)
+            self.assertEqual(r9["class"], want, frac)
         # stored sum != ((se + st1) + blade) + st2 (all finite) -> TECH-tool
         l4 = copy.deepcopy(led)
         l4["sum_pos_subproj"] = math.nextafter(l4["sum_pos_subproj"], 1.0)
         self.assertEqual(drv.la_a_check(l4)["class"], drv.CLASS_TECH_TOOL)
         # kernel association order matters: a stored right-associated sum is a mismatch
         l5 = copy.deepcopy(led)
-        l5.update(sum_pos_se_se=1e-16, sum_pos_st1=1e-32, sum_pos_blade=1e-32, sum_pos_st2=0.0)
-        l5["sum_pos_subproj"] = 1e-16 + (1e-32 + 1e-32)
-        self.assertNotEqual(l5["sum_pos_subproj"], (1e-16 + 1e-32) + 1e-32)
+        s = 2.0 ** -70  # each small term is below half an ULP of s, their sum is above it
+        l5.update(sum_pos_se_se=s, sum_pos_st1=1e-16 * s, sum_pos_blade=1e-16 * s, sum_pos_st2=0.0)
+        l5["sum_pos_subproj"] = s + (1e-16 * s + 1e-16 * s)
+        self.assertNotEqual(l5["sum_pos_subproj"], (s + 1e-16 * s) + 1e-16 * s)
         self.assertEqual(drv.la_a_check(l5)["class"], drv.CLASS_TECH_TOOL)
         # missing key -> TECH-tool; non-finite partial (pre-sanitize record) -> TECH-arm without the bit comparison
         l6 = copy.deepcopy(led)
@@ -655,10 +672,12 @@ class TestR3ObserverSmoke(unittest.TestCase):
             rec = drv.run_smoke(self.engine, cells=12, seed=202, phases=[("PINCH", 6, dt, 0.0, -cm.V_B)],
                                 y_blade0=r2.Y_BLADE0_R2, y_b_end_snap=None, attempt=att,
                                 test_hook=_hook_inject_energy({3: "nan"}, log))
-            self.assertEqual(rec["status"], "EXCEPTION:ArithmeticError")
+            # NaN grid velocity reaches the frozen material update first (plastic_project raises ValueError on a
+            # non-finite trial deformation) before the core's own x-finite check at 3B L1400 (ArithmeticError).
+            self.assertIn(rec["status"], ("EXCEPTION:ValueError", "EXCEPTION:ArithmeticError"))
             ex = rec["exception"]
-            self.assertEqual(ex["type"], "ArithmeticError")
-            self.assertEqual(ex["first_repo_module"], "scripts/coating_mpm_stage3b.py")
+            self.assertIn(ex["first_repo_module"], drv.LOCKED_CORE_FILES)
+            self.assertIs(ex["locked_core"], True)
             self.assertEqual(ex["timing"], "IN_STEP")
             self.assertEqual(ex["phase"], "PINCH")
             kinds = {(r["path"], r["kind"]) for r in rec["nonfinite_records"] if r["site"] == "step"}
@@ -772,7 +791,11 @@ class TestR3CrossChecks(unittest.TestCase):
             pj[0][key], pj[1][key] = pj[1][key], pj[0][key]
         res_j = classify(drv, "R7", joint)
         self.assertEqual(res_j["class"], drv.CLASS_OK, "consistent bundle swap is not detected (R3VC-P203 limit)")
-        self.assertEqual(drv.judge_la(joint), drv.judge_la(base))
+
+        def la_verdict(j):  # the L-A judgment only; measured_rows is a per-row record and carries the swapped w by construction
+            return j["a"], j["b"]["pass"], j["b"]["n_viol_b"]
+
+        self.assertEqual(la_verdict(drv.judge_la(joint)), la_verdict(drv.judge_la(base)))
 
 
 class TestR3TechFail(unittest.TestCase):
@@ -1142,7 +1165,7 @@ def _fake_core_factory(*, nan_field=None, nan_value=float("nan"), dwell_jn=None,
 class TestR3V04PostLoop(unittest.TestCase):
     """R3VA-P101 / R3A-101 (four branches) + R3VC-P302: the frozen r2 post-loop exceptions and the KE flag."""
 
-    def _run(self, fake, *, blade=None):
+    def _run(self, fake, *, blade=None, attempt=1):
         drv = _drv()
         spec = drv.spec_by_tag()["R7"]
         eng = mock.Mock()
@@ -1153,7 +1176,7 @@ class TestR3V04PostLoop(unittest.TestCase):
         with contextlib.ExitStack() as st:
             for p in patches:
                 st.enter_context(p)
-            rec = drv.run_r3_arm(eng, spec, attempt=1)
+            rec = drv.run_r3_arm(eng, spec, attempt=attempt)
         return drv, rec
 
     def _classify(self, drv, rec, att=1):
@@ -1166,7 +1189,7 @@ class TestR3V04PostLoop(unittest.TestCase):
                             ("L_c_jn_total", 612)):
             idents = []
             for att in (1, 2):
-                drv, rec = self._run(_fake_core_factory(nan_field=field))
+                drv, rec = self._run(_fake_core_factory(nan_field=field), attempt=att)
                 ex = rec["exception"]
                 self.assertEqual((ex["type"], ex["first_repo_module"], ex["first_repo_line"], ex["timing"]),
                                  ("TypeError", "scripts/coating_mpm_stage3b_r2.py", line, "POST_LOOP"), field)
@@ -1205,6 +1228,18 @@ class TestR3V04PostLoop(unittest.TestCase):
         drv, rec2 = self._run(_fake_core_factory(kp_cur=1.0, ke_finite_mismatch=True))
         self.assertIs(rec2["core_result_raw"]["ke_release_start_sum_consistent"], False)
         self.assertFalse(drv.ke_flag_operands_nonfinite(rec2))
+        # classification on registered-form receipts: False with finite operands = TECH-tool, with a non-finite one = TECH-arm
+        res_f = classify(drv, "R7", make_receipt(drv, "R7", core_mut=lambda c: c.__setitem__("ke_release_start_sum_consistent", False)))
+        self.assertEqual(res_f["class"], drv.CLASS_TECH_TOOL, res_f)
+        self.assertIn("KE_FLAG_FALSE_FINITE_OPERANDS", res_f["tech_reasons"])
+
+        def ke_nan(c):
+            c["ke_release_start_sum_consistent"] = False
+            c["ke_release_start_cluster"] = float("nan")
+
+        res_n = classify(drv, "R7", make_receipt(drv, "R7", core_mut=ke_nan))
+        self.assertEqual(res_n["class"], drv.CLASS_TECH_ARM, res_n)
+        self.assertNotIn("KE_FLAG_FALSE_FINITE_OPERANDS", res_n["tech_reasons"])
 
     def test_25_fsum_overflow_in_frozen_postloop_is_tech_tool(self) -> None:
         """R3WA-P302: frozen r2 L626 math.fsum raises OverflowError on huge finite values -> finite input -> TECH-tool."""
@@ -1302,10 +1337,8 @@ class TestR3V04ObserverAndCauses(unittest.TestCase):
 
         class _BadHash:
             def __init__(self, exc_type):
-                self.exc_type = exc_type
-
-            def sha256(self, *_a, **_k):
-                raise self.exc_type("synthetic lock-check failure")
+                # raised from unittest.mock frames (outside the repository), like the real hashlib call would be
+                self.sha256 = mock.Mock(side_effect=exc_type("synthetic lock-check failure"))
 
         for exc_type, want in ((MemoryError, drv.CLASS_TECH_RESOURCE), (ValueError, drv.CLASS_TECH_TOOL)):
             with mock.patch.object(r2, "hashlib", _BadHash(exc_type)):
@@ -1477,7 +1510,14 @@ class TestR3Suite(unittest.TestCase):
         self.assertAlmostEqual(gl["d2_rel"], 0.0177, delta=5e-5)
         self.assertAlmostEqual(gl["R"], 6.97, delta=5e-3)
         # S9 with a zero s404 denominator = not computable (the nonzero-pinch main verdict is FAIL then)
-        summ0 = self._s202_suite(drv, {"R3": {"P_bar_W": 0.0, "P_bar_W_half": 0.0, "P_bar_W_double": 0.0}})
+        vals0 = s202_values()
+        vals0["R3"].update(P_bar_W=0.0, P_bar_W_half=0.0, P_bar_W_double=0.0, I_pinch=0.0)
+
+        def zero_pinch(c):
+            c["blade_projection_diag"]["PINCH"].update(n_jbn_positive=0, max_jbn=0.0)
+
+        recs0 = {tag: make_receipt(drv, tag, vals=vals0[tag], core_mut=zero_pinch if tag == "R3" else None) for tag in TAGS}
+        summ0 = drv.evaluate_r3(suite_input(drv, recs0))
         self.assertEqual(summ0["verdict"], drv.VERDICT_HOLD)
         self.assertIn("GATE_FAIL_C", summ0["reasons"])
         rows0 = {r["id"]: r for r in summ0["hypothetical_table"]}
@@ -1562,6 +1602,11 @@ class TestR3Suite(unittest.TestCase):
         smoke_like = make_receipt(drv, "R3")
         smoke_like["smoke_test"] = True
         self.assertEqual(classify(drv, "R3", smoke_like)["class"], drv.CLASS_TECH_TOOL)
+        other_reg = make_receipt(drv, "R3")
+        other_reg["registration"] = REGISTRATION.replace("_v1", "_v2")
+        res_reg = classify(drv, "R3", other_reg)
+        self.assertEqual(res_reg["class"], drv.CLASS_TECH_TOOL)
+        self.assertIn("REGISTRATION", res_reg["tech_reasons"])
 
 
 class TestR3Replay(unittest.TestCase):
@@ -1640,7 +1685,8 @@ class TestR3WrapperBitEqual(unittest.TestCase):
                 "registration": drv.SMOKE_REGISTRATION, "study_scope": drv.SMOKE_STUDY_SCOPE}
         plain = r2.run_stage3b_r2_cluster_arm(self.engine, spec, custom_phases=phases, y_blade0_override=y0,
                                               y_b_end_snap_override=None)
-        wrapped = drv.run_smoke(self.engine, cells=cells, seed=202, phases=phases, y_blade0=y0, y_b_end_snap=None)
+        wrapped = drv.run_smoke(self.engine, cells=cells, seed=202, phases=phases, y_blade0=y0, y_b_end_snap=None,
+                                dt_nominal=dt)
         core = wrapped["core_result_raw"]
         skip = {"elapsed_s", "ms_per_step", "arm_id"}
         diffs = _bit_diff({k: v for k, v in plain.items() if k not in skip}, {k: v for k, v in core.items() if k not in skip})
@@ -1682,6 +1728,10 @@ class TestR3Probe(unittest.TestCase):
 
         ok = drv.prelaunch_rule(probe(36, drv.C0_PROBE_MS[36]), probe(48, drv.C0_PROBE_MS[48]), workers=9, slurm_mem_gb=32.0, steps=200)
         self.assertEqual(ok["decision"], "LAUNCH_OK", ok)
+        r1 = drv.spec_by_tag()["R1"]
+        self.assertGreater(drv.C0_ARM_MS["D5"], drv.C0_ARM_MS["D0"])
+        self.assertAlmostEqual(ok["pred_hours"][r1["arm_id"]], drv.C0_ARM_MS["D5"] * r1["planned_steps"] / 3.6e6, delta=1e-9,
+                               msg="R1 = the larger of the two C-0 18c nu 1/2 arms")
         self.assertAlmostEqual(ok["pred_hours"]["S3B0R3_C48_MU50_DT48H_S404"], 20.33, delta=0.01)
         self.assertAlmostEqual(ok["pred_hours"]["S3B0R3_C36_MU50_DT36Q_S404"], 16.81, delta=0.01)
         self.assertAlmostEqual(ok["pred_hours"]["S3B0R3_C36_MU50_DT36H_S404"], 9.31, delta=0.01)
@@ -1865,6 +1915,9 @@ class TestR3Runner(unittest.TestCase):
                 fake.set("qos", bad)
                 self.assertEqual(self._sh(env, *go).returncode, 2, bad)
             fake.set("qos", "cpu-60 20")
+            for missing in range(3):
+                partial = tuple(f for i, f in enumerate(go[1:]) if i != missing)
+                self.assertEqual(self._sh(env, "start", *partial).returncode, 2, partial)
             self.assertEqual(fake.calls(), 0)
             p_ok = self._sh(env, *go)
             self.assertEqual(p_ok.returncode, 0, p_ok.stdout + p_ok.stderr)
