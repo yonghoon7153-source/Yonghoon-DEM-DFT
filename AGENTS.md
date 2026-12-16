@@ -1,57 +1,21 @@
-# AGENTS.md — Codex DEM/MPM worktree contract
+# AGENTS.md — Codex · Antigravity (agy) 작업 계약
 
-이 파일은 Windows Codex와 WSL Ubuntu Claude가 같은 저장소를 병렬로 사용할 때의 고정 계약이다.
+이 리포는 Claude 클라우드 세션이 작업 가지를 쥔다. Codex · agy 는 1저자가 따로 켠 앱에서 손 왕복으로 일한다 (정본 = `.claude/skills/relay/SKILL.md` · `CLAUDE.md` 의 relay 편성 줄).
 
-## Fixed identity
+## 가지 · push
 
-- Claude source branch: `claude/stoic-knuth-NObVQ`
-- Codex work branch: `Codex/dem-mpm-crosscheck`
-- Claude WSL checkout: `/home/yonghoon/Yonghoon-DEM-DFT-claude`
-- Codex Windows worktree: `C:/Users/안용훈/Yonghoon-DEM-DFT-codex-dem-mpm`
-- Codex WSL path: `/mnt/c/Users/안용훈/Yonghoon-DEM-DFT-codex-dem-mpm`
+- 원격 (GitHub) 은 받기만 한다. push 하지 않는다 (리포 공개 · 쓰기 권한 불필요). 원격 가지를 force-push · rebase · merge 로 바꾸지 않는다.
+- 일은 자기 로컬 가지에서만 한다: 실무 `codex/<트랙>-<MMDD>` · `agy/<트랙>-<MMDD>` · 반박 창 `agy/review-<주제>-<MMDD>`.
+- 바탕은 일을 받을 때 쪽지 · 요청서에 적힌 가지 이름 + 커밋 (리뷰 핀) 이다.
+- 기존 미추적 · 수정 파일은 이동 · 삭제 · stash · reset 하지 않는다.
+- PR 은 사용자가 요청할 때만 만든다.
 
-## Worktree safety
+## 결과 넘기기
 
-- 공용 checkout `C:/Users/안용훈/Yonghoon-DEM-DFT`에서 checkout/switch하지 않는다. 다른 채팅이 사용 중일 수 있다.
-- Codex는 반드시 위 Codex worktree에서만 수정한다.
-- 작업 전 `git status -sb`, `git worktree list`, 현재 브랜치와 HEAD를 확인한다.
-- 기존 미추적·수정 파일은 이동, 삭제, stash, reset하지 않는다.
-- `.git` worktree 연결은 Windows와 WSL이 모두 읽는 상대경로를 유지한다.
-- PR은 사용자가 요청할 때만 만든다.
-- force-push가 꼭 필요하고 사용자가 승인한 경우에도 `--force-with-lease`만 쓴다.
-
-## When the user says “클로드 작업하고 왔어”
-
-Codex worktree에서 다음 순서를 지킨다.
-
-1. `git status -sb`를 확인한다.
-2. 미커밋 변경이 있으면 rebase하지 않고 사용자에게 변경 파일을 먼저 알린다.
-3. 깨끗하면 `git fetch origin`을 실행한다.
-4. 아래로 Claude source branch의 신규 커밋과 변경 파일을 확인한다.
-
-   ```bash
-   git log --oneline HEAD..origin/claude/stoic-knuth-NObVQ
-   git diff --name-status HEAD...origin/claude/stoic-knuth-NObVQ
-   ```
-
-5. `git rebase origin/claude/stoic-knuth-NObVQ`를 실행한다.
-6. 충돌이 나면 임의로 버리거나 덮지 않는다. 충돌 파일, 양쪽 변경 의도, 충돌 원인을 사용자에게 보고한다.
-7. 성공 후 현재 브랜치, HEAD, upstream, ahead/behind를 보고한다.
-8. 그다음 사용자 요청 작업을 진행한다.
-
-## Push contract
-
-Codex branch를 처음 원격에 올릴 때만:
-
-```bash
-git push -u origin Codex/dem-mpm-crosscheck
-```
-
-upstream 설정 후에는:
-
-```bash
-git push
-```
+- 결과 = Claude 인계 ZIP (`patches/` · `PATCH_IDS.txt` · `files/` 바뀐 파일 사본 · `SHA256SUMS.txt` · `NOTE.txt` · `REVIEW.md`) → 1저자가 Claude 세션에 올리면 Claude 가 `git am --3way` · patch-id · 바이트 대조로 반입한다. 꼴은 relay 스킬을 따른다.
+- 공유 기록 (`CLAUDE.md` · 원장 `docs/reviews/findings.json` · 진행 기록) 은 Claude 만 고친다 — 고칠 것은 쪽지에 적는다.
+- agy 판정 = Antigravity 표지 (Codex verified 아님).
+- 주소 · 포트 · 계정 · 홈 경로는 리포 · 쪽지 · ZIP 에 쓰지 않는다 (리포 공개).
 
 ## DEM/MPM cross-review
 

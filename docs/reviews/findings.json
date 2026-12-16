@@ -25765,6 +25765,16 @@
    "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
    "title": "min_am_jn_node == min_am_jn_node_raw 허용폭 1e-12 · r2 부울 헬퍼 3 곳 분리",
    "note": "판정문 §COAT3B0R3-P3-03 · 같은 부류 = Codex R3P-204 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md"
+  },
+  {
+   "id": "SELF-243",
+   "severity": "P3",
+   "status": "open",
+   "owner": "claude",
+   "found_by": "본 세션 (12-16 prompt-audit · 1저자 /doctor) + 06 점검 조수 (rule_audit_20261216)",
+   "opened_in": "docs/reviews/rule_audit_20261216.md",
+   "title": "편성 · 트랙 순서가 바뀔 때 같이 고칠 자리를 안 고침 — CLAUDE.md relay 줄 \"지금 나눔 (12-02)\" 과 relay 스킬 \"지금 나눔 (12-06 저녁)\" 이 12-14 편성 (두 창 반박) 뒤에도 남음 · 포메이션 ① 이 12-06 닫힌 Rint ② 를 1순위로 둠 · relay 스킬이 \"CLAUDE.md 가 앞선다\" 라 낡은 줄이 이김",
+   "note": "1저자 12-16 \"권고대로\" = CLAUDE.md relay 줄 · relay 스킬 61 행 = 12-14 꼴로 · 포메이션 ① Rint ② = 닫힘 표지 (같은 커밋) · 남은 것 = 인계 연대기의 \"새 SELF = 236 부터\" (실제 최대 SELF-242) = H07 옮기기 결정 때 · 보고 = /tmp 스크래치 prompt-audit REPORT (리포 밖) · 06 점검 docs/reviews/rule_audit_20261216.md"
   }
  ]
 }
