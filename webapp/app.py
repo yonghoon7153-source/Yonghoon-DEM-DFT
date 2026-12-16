@@ -169,9 +169,9 @@ def _asset_version() -> str:
 
 
 def _sanitize_public_briefing(b: dict | None) -> dict | None:
-    """정적 공개 배포 시 허용목록(allowlist) 필드만 노출해 내부 검수/생성기/리비전 메타를 완전 차단."""
-    if b is None or not app.config.get("STATIC_FREEZE"):
-        return b
+    """허용목록(allowlist) 필드만 노출해 내부 검수/생성기/리비전 메타를 정적 배포와 동적 Flask API 모두에서 완전 차단."""
+    if b is None:
+        return None
     raw_comic = b.get("comic")
     safe_comic = None
     if isinstance(raw_comic, dict):
@@ -572,7 +572,7 @@ def api_stocks():
     rel_tag = request.args.get("r")
     data = C.load_stocks_index_strict(release_tag=rel_tag)
     if data is None:
-        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+        if C.has_release_artifacts() or rel_tag is not None:
             return _unavailable_json_503("stocks-unavailable")
         return jsonify({"as_of_date": "-", "count": 0, "items": []})
     return jsonify(data)
@@ -583,7 +583,7 @@ def api_featured_details():
     rel_tag = request.args.get("r")
     data = C.load_featured_details_strict(release_tag=rel_tag)
     if data is None:
-        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+        if C.has_release_artifacts() or rel_tag is not None:
             return _unavailable_json_503("featured-unavailable")
         return jsonify({})
     return jsonify(data)
@@ -596,7 +596,7 @@ def api_detail_shard(bucket: str):
     rel_tag = request.args.get("r")
     data = C.load_detail_shard_strict(bucket, release_tag=rel_tag)
     if data is None:
-        if C.has_release_artifacts() or (rel_tag and str(rel_tag).strip()):
+        if C.has_release_artifacts() or rel_tag is not None:
             return _unavailable_json_503("shard-unavailable")
         return jsonify({})
     return jsonify(data)
@@ -864,7 +864,7 @@ def api_stock_detail(code: str):
     # Codex 6.3 R12/R13 P0-2: Verify ALL 4 core release files + requested shard SHA-256 (68/68 coverage) before returning any stock detail!
     rel_dir = C.resolve_verified_release_dir(r_tag)
     if rel_dir is None:
-        if C.has_release_artifacts() or (r_tag and str(r_tag).strip()):
+        if C.has_release_artifacts() or r_tag is not None:
             return _unavailable_json_503("release-unavailable")
         if DB_PATH.exists():
             from krx_desk import analyzer  # Lazy import

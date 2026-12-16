@@ -1,11 +1,11 @@
 {
   "date": "2026-12-16",
   "generated_at": "2026-12-16 09:28 KST",
-  "market_line": "코스피 5,039.69 (+0.59%) · 코스닥 732.52 (-1.08%) · 원/달러 1,356.6원 · 기술 조건 5/5 충족 282종목",
+  "market_line": "코스피 5,039.69 (+0.59%) · 코스닥 732.52 (-1.08%) · 원/달러 1,357.1원 · 기술 조건 5/5 충족 282종목",
   "market_flow": {
     "source": "네이버 금융 경유 KRX 시장 데이터 (m.stock.naver.com/api/index/*/integration)",
     "as_of_date": "2026-12-16",
-    "updated_at": "2026-12-16 18:37 KST",
+    "updated_at": "2026-12-16 19:07 KST",
     "indices": [
       {
         "id": "KOSPI",
@@ -28,10 +28,10 @@
       {
         "id": "USDKRW",
         "name": "원/달러",
-        "close": 1356.6,
-        "change_pct": 1.16,
+        "close": 1357.1,
+        "change_pct": 1.2,
         "trade_date": "2026-12-16",
-        "observed_at": "12-16 18:36 KST",
+        "observed_at": "12-16 19:05 KST",
         "session": "실시간/지연"
       },
       {
@@ -68,9 +68,9 @@
         "observed_at": "12-16 16:15 KST",
         "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": -2055,
-        "foreign_eok": -9331,
-        "institution_eok": 2154,
+        "personal_eok": -2044,
+        "foreign_eok": -9336,
+        "institution_eok": 2145,
         "upper": 1,
         "rise": 299,
         "steady": 48,
@@ -82,8 +82,8 @@
         "observed_at": "12-16 16:15 KST",
         "session": "마감",
         "source": "네이버금융/KRX",
-        "personal_eok": 3611,
-        "foreign_eok": -3155,
+        "personal_eok": 3610,
+        "foreign_eok": -3154,
         "institution_eok": -535,
         "upper": 6,
         "rise": 613,

@@ -41,6 +41,18 @@ def _rename_retry(src: Path, dst: Path) -> None:
             time.sleep(0.25 * (i + 1))
 
 
+def _unlink_retry(path: Path) -> None:
+    for i in range(6):
+        try:
+            if path.exists():
+                path.unlink()
+            return
+        except PermissionError:
+            if i == 5:
+                raise
+            time.sleep(0.15 * (i + 1))
+
+
 def _promote_release(
     stage_dir: Path,
     latest_dir: Path,
@@ -161,7 +173,7 @@ def _promote_release(
             )
     if expected_rel_tag:
         import re as _re_tag
-        _m_rel = _re_tag.match(r"^run(\d+)(?:_[0-9A-Za-z]+)?$", expected_rel_tag)
+        _m_rel = _re_tag.match(r"^run([1-9]\d*)(?:_[0-9A-Za-z]+)?$", expected_rel_tag)
         if _m_rel:
             if int(_m_rel.group(1)) != run_id:
                 raise RuntimeError(
@@ -194,20 +206,32 @@ def _promote_release(
         raise RuntimeError(
             f"릴리스 검증 실패: stocks_index items 길이({len(items_list)}) != analyzed_count({analyzed_cnt})"
         )
+    import math as _math_chk
+
+    def _is_finite_num(val: object) -> bool:
+        return type(val) is not bool and isinstance(val, (int, float)) and _math_chk.isfinite(val)
+
     index_codes: set[str] = set()
     for it in items_list:
-        if not isinstance(it, dict) or not str(it.get("code") or "").strip():
-            raise RuntimeError("릴리스 검증 실패: stocks_index 항목 code 누락/형식 오류")
-        cd_i = str(it["code"]).strip()
+        if not isinstance(it, dict):
+            raise RuntimeError("릴리스 검증 실패: stocks_index 항목 형식 오류")
+        raw_idx_cd = it.get("code")
+        if not isinstance(raw_idx_cd, str) or not raw_idx_cd or raw_idx_cd != raw_idx_cd.strip():
+            raise RuntimeError(f"릴리스 검증 실패: stocks_index 항목 code 형식/공백 오류 ({raw_idx_cd!r})")
+        cd_i = raw_idx_cd
         if cd_i in index_codes:
             raise RuntimeError(f"릴리스 검증 실패: stocks_index 중복 코드 검출 ({cd_i})")
         index_codes.add(cd_i)
     if len(index_codes) != analyzed_cnt:
         raise RuntimeError(f"릴리스 검증 실패: stocks_index({len(index_codes)}) != analyzed_count({analyzed_cnt})")
 
-    if expected_rel_tag:
-        featured_check = parsed["featured_details.json"]
-        for f_code, f_obj in featured_check.items():
+    featured_check = parsed["featured_details.json"]
+    for f_code, f_obj in featured_check.items():
+        if not isinstance(f_code, str) or not f_code or f_code != f_code.strip():
+            raise RuntimeError(f"릴리스 검증 실패: featured_details 키 공백/형식 오류 ({f_code!r})")
+        if isinstance(f_obj, dict) and f_obj.get("code") is not None and f_obj.get("code") != f_code:
+            raise RuntimeError(f"릴리스 검증 실패: featured_details 내부 코드 불일치 key={f_code!r} body={f_obj.get('code')!r}")
+        if expected_rel_tag:
             f_tag = str(f_obj.get("release_tag") or "").strip() if isinstance(f_obj, dict) else ""
             if f_tag != expected_rel_tag:
                 raise RuntimeError(
@@ -215,7 +239,7 @@ def _promote_release(
                 )
 
     # Verify ALL 64 deterministic detail shards (00..63), code-set equality, bucket placement, release_tag,
-    # AND collect details_by_code for R12 P1-1 cross-artifact price/volume/score verification!
+    # AND collect details_by_code for R12/R16 P1-1/P1-2/P1-3 cross-artifact verification!
     stage_details = stage_dir / "details"
     shard_codes: set[str] = set()
     shard_checksums: dict[str, str] = {}
@@ -234,13 +258,15 @@ def _promote_release(
         if not isinstance(sdata, dict):
             raise RuntimeError(f"릴리스 검증 실패: 상세 샤드 형식 오류 details/{bname}")
         for code, detail_obj in sdata.items():
-            expected_bkt = analyzer.detail_bucket(str(code))
+            if not isinstance(code, str) or not code or code != code.strip():
+                raise RuntimeError(f"릴리스 검증 실패: 상세 샤드({bname}) 키 공백/형식 오류 ({code!r})")
+            expected_bkt = analyzer.detail_bucket(code)
             if expected_bkt != bkey:
                 raise RuntimeError(
                     f"릴리스 검증 실패: 샤드 버킷 불일치 code={code} actual={bkey} expected={expected_bkt}"
                 )
-            if isinstance(detail_obj, dict) and detail_obj.get("code") and str(detail_obj["code"]) != str(code):
-                raise RuntimeError(f"릴리스 검증 실패: 샤드 내부 코드 불일치 key={code} body={detail_obj.get('code')}")
+            if isinstance(detail_obj, dict) and detail_obj.get("code") is not None and detail_obj.get("code") != code:
+                raise RuntimeError(f"릴리스 검증 실패: 샤드 내부 코드 불일치 key={code!r} body={detail_obj.get('code')!r}")
             if expected_rel_tag:
                 d_tag = str(detail_obj.get("release_tag") or "").strip() if isinstance(detail_obj, dict) else ""
                 if d_tag != expected_rel_tag:
@@ -248,12 +274,32 @@ def _promote_release(
                         f"릴리스 검증 실패: 상세 샤드({bname}/{code}) 세대 태그 불일치/누락 (got={d_tag!r} expected={expected_rel_tag!r})"
                     )
             if isinstance(detail_obj, dict):
-                details_by_code[str(code)] = detail_obj
+                details_by_code[code] = detail_obj
                 if is_full_market_context:
                     for req_d_fld in ("code", "release_tag", "as_of", "close", "last_vol", "chart"):
                         if req_d_fld not in detail_obj or detail_obj.get(req_d_fld) is None:
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 상세 필수 필드 누락 code={code} field={req_d_fld}"
+                            )
+                    for req_ret_fld in ("ret_1w", "ret_1w_raw", "change_1d"):
+                        if req_ret_fld not in detail_obj:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 상세 수익률 필드 누락 code={code} field={req_ret_fld}"
+                            )
+                    if not _is_finite_num(detail_obj.get("change_1d")):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 상세 change_1d 유한 숫자 오류 code={code} ({detail_obj.get('change_1d')!r})"
+                        )
+                    if not detail_obj.get("has_price_discontinuity"):
+                        if not _is_finite_num(detail_obj.get("ret_1w")) or not _is_finite_num(detail_obj.get("ret_1w_raw")):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 상세 주간수익률 유한 숫자 오류 code={code} "
+                                f"(ret_1w={detail_obj.get('ret_1w')!r} raw={detail_obj.get('ret_1w_raw')!r})"
+                            )
+                        if abs(round(float(detail_obj["ret_1w_raw"]), 1) - float(detail_obj["ret_1w"])) > 1e-9:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 상세 ret_1w↔ret_1w_raw 반올림 불일치 code={code} "
+                                f"(ret_1w={detail_obj['ret_1w']!r} raw={detail_obj['ret_1w_raw']!r})"
                             )
                     if not isinstance(detail_obj.get("chart"), list) or len(detail_obj["chart"]) == 0:
                         raise RuntimeError(f"릴리스 검증 실패: 상세 차트 배열 누락 code={code}")
@@ -282,6 +328,21 @@ def _promote_release(
                             raise RuntimeError(
                                 f"릴리스 검증 실패: {code}(chart_close_mismatch {ch_last['c']}!={detail_obj['close']})"
                             )
+                    # Codex 6.3 R16 P1-3: Independently cross-check ret_1w_raw against actual chart OHLCV closes!
+                    if (
+                        is_full_market_context
+                        and not detail_obj.get("has_price_discontinuity")
+                        and len(d_chart) >= 6
+                        and isinstance(d_chart[-6], dict)
+                        and _is_finite_num(ch_last.get("c"))
+                        and _is_finite_num(d_chart[-6].get("c"))
+                        and float(d_chart[-6]["c"]) > 0
+                    ):
+                        exp_ret_raw = ((float(ch_last["c"]) / float(d_chart[-6]["c"])) - 1.0) * 100.0
+                        if abs(exp_ret_raw - float(detail_obj["ret_1w_raw"])) > 0.05:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: {code}(chart_ret_1w_mismatch exp={exp_ret_raw:.4f} got={detail_obj['ret_1w_raw']!r})"
+                            )
         dup = shard_codes.intersection(sdata.keys())
         if dup:
             raise RuntimeError(f"릴리스 검증 실패: 샤드 코드 중복 {sorted(dup)[:5]}")
@@ -292,15 +353,15 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
-    # Codex 6.3 R12/R13 P1-1: Enforce required full-market schema (NO missing close / NO stripped featured_details!)
-    # AND cross-validate code-level price/volume/as_of/scores across snapshot tabs <-> stocks_index <-> featured_details <-> details!
+    # Codex 6.3 R12/R13/R16 P1-1/P1-2: Enforce full-market schema & exact cross-artifact consistency across
+    # snapshot tabs <-> stocks_index <-> featured_details <-> details shards!
     for idx_it in items_list:
-        cd_i = str(idx_it["code"]).strip()
+        cd_i = idx_it["code"]
         d_obj = details_by_code.get(cd_i)
         if not isinstance(d_obj, dict):
             raise RuntimeError(f"릴리스 검증 실패: 색인 종목 상세 누락 code={cd_i}")
         if is_full_market_context:
-            for req_idx_fld in ("close", "as_of", "fin_score", "rebound_score"):
+            for req_idx_fld in ("close", "as_of", "fin_score", "rebound_score", "change_1d"):
                 if req_idx_fld not in idx_it or idx_it.get(req_idx_fld) is None:
                     raise RuntimeError(
                         f"릴리스 검증 실패: 색인 필수 필드 누락 code={cd_i} field={req_idx_fld}"
@@ -310,46 +371,127 @@ def _promote_release(
                         f"릴리스 검증 실패: 색인↔상세 {req_idx_fld} 불일치 code={cd_i} "
                         f"(idx={idx_it.get(req_idx_fld)!r} != detail={d_obj.get(req_idx_fld)!r})"
                     )
-        for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
-            if fld in idx_it and fld in d_obj and idx_it.get(fld) != d_obj.get(fld):
+            if "ret_1w" not in idx_it or idx_it.get("ret_1w") != d_obj.get("ret_1w"):
                 raise RuntimeError(
-                    f"릴리스 검증 실패: 색인↔상세 {fld} 불일치 code={cd_i} (idx={idx_it.get(fld)!r} != detail={d_obj.get(fld)!r})"
+                    f"릴리스 검증 실패: 색인↔상세 ret_1w 누락/불일치 code={cd_i} "
+                    f"(idx={idx_it.get('ret_1w')!r} != detail={d_obj.get('ret_1w')!r})"
                 )
+        for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "change_1d", "ret_1w"):
+            if fld in idx_it:
+                if fld not in d_obj or idx_it.get(fld) != d_obj.get(fld):
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 색인↔상세 {fld} 누락/불일치 code={cd_i} "
+                        f"(idx={idx_it.get(fld)!r} != detail={d_obj.get(fld)!r})"
+                    )
 
     featured_raw = parsed["featured_details.json"]
     if isinstance(featured_raw, dict):
         for f_code, f_obj in featured_raw.items():
-            d_obj = details_by_code.get(str(f_code))
+            d_obj = details_by_code.get(f_code)
             if not isinstance(d_obj, dict):
                 raise RuntimeError(f"릴리스 검증 실패: featured_details 미등록 코드 ({f_code})")
             if not isinstance(f_obj, dict):
                 raise RuntimeError(f"릴리스 검증 실패: featured_details 항목 형식 오류 ({f_code})")
             if is_full_market_context:
-                for req_f_fld in ("code", "release_tag", "as_of", "close", "last_vol", "fin_score", "rebound_score", "chart"):
-                    if req_f_fld not in f_obj or f_obj.get(req_f_fld) is None:
-                        raise RuntimeError(
-                            f"릴리스 검증 실패: featured 필수 필드 누락 code={f_code} field={req_f_fld}"
-                        )
-                    if f_obj.get(req_f_fld) != d_obj.get(req_f_fld):
-                        raise RuntimeError(
-                            f"릴리스 검증 실패: featured↔상세 {req_f_fld} 불일치 code={f_code}"
-                        )
+                # Codex 6.3 R16 P1-2: Representative featured_details MUST match its detail shard 100% verbatim
+                # (blocks tampering ret_1w/ret_1w_raw/change_1d/fin_metrics in featured_details alone!)
+                if f_obj != d_obj:
+                    diff_keys = sorted(
+                        k for k in (set(f_obj.keys()) | set(d_obj.keys()))
+                        if f_obj.get(k) != d_obj.get(k) or (k in f_obj) != (k in d_obj)
+                    )[:5]
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: featured↔상세 불일치 code={f_code} fields={diff_keys}"
+                    )
             else:
-                for fld in ("close", "last_vol", "as_of", "fin_score", "rebound_score", "chart"):
-                    if fld in f_obj and fld in d_obj and f_obj.get(fld) != d_obj.get(fld):
-                        raise RuntimeError(
-                            f"릴리스 검증 실패: featured↔상세 {fld} 불일치 code={f_code}"
-                        )
+                for fld in ("close", "last_vol", "as_of", "fin_score", "rebound_score", "ret_1w", "ret_1w_raw", "change_1d", "chart"):
+                    if (fld in f_obj) or (fld in d_obj):
+                        if (fld not in f_obj) or (fld not in d_obj) or f_obj.get(fld) != d_obj.get(fld):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: featured↔상세 {fld} 누락/불일치 code={f_code}"
+                            )
 
-    # Codex 6.3 R14/R15 P1-1 & P1-2: Strict code whitespace, all-tab uniqueness (incl. weekly_changes),
-    # contiguous 1..N TOP ranks, finite numeric ret_1w/change_1d detail equality, AND weekly_surge threshold + descending order!
-    import math as _math_chk
+    # Codex 6.3 R14/R15/R16 P1-1, P1-2 & P1-3: Strict code whitespace, all-tab uniqueness,
+    # contiguous 1..N ranks, mandatory return-field presence & detail equality, AND independent recomputation
+    # of weekly_surge threshold (15% / 10% fallback), raw returns, meta count, & exact ordered population!
     if "tabs" in snap_check and not isinstance(snap_check.get("tabs"), dict):
         raise RuntimeError("릴리스 검증 실패: snapshot.tabs 형식 오류")
     if isinstance(snap_tabs, dict):
         active_member_tabs = ("top30", "top100", "weekly_surge", "watch_candidates", "etf_rebound")
-        surge_thr_raw = snap_meta.get("weekly_surge_threshold")
-        surge_thr = float(surge_thr_raw) if isinstance(surge_thr_raw, (int, float)) and type(surge_thr_raw) is not bool and _math_chk.isfinite(surge_thr_raw) else 15.0
+        ranked_tabs = ("top30", "top100", "weekly_surge", "watch_candidates")
+        expected_surge_thr: float = float(analyzer.SURGE_1W_PCT)
+        expected_surge_codes: list[str] | None = None
+
+        if is_full_market_context:
+            # Independently recompute eligible weekly_surge pool & threshold from verified shard details!
+            corp_eligible_details = [
+                d for d in details_by_code.values()
+                if (
+                    not d.get("is_etf")
+                    and not d.get("is_etn")
+                    and not d.get("is_spac")
+                    and not d.get("is_stale")
+                    and not d.get("has_price_discontinuity")
+                    and int(d.get("last_vol") or 0) > 0
+                    and _is_finite_num(d.get("avg_tval20"))
+                    and float(d["avg_tval20"]) >= analyzer.MIN_AVG_TRADING_VALUE_KRW
+                )
+            ]
+            liq_surge_base = [
+                d for d in corp_eligible_details
+                if (
+                    not d.get("is_low_liquidity")
+                    and not d.get("has_price_discontinuity")
+                    and _is_finite_num(d.get("ret_1w"))
+                    and _is_finite_num(d.get("ret_1w_raw"))
+                    and _is_finite_num(d.get("median_tval20"))
+                )
+            ]
+            exp_pool = [d for d in liq_surge_base if float(d["ret_1w_raw"]) >= float(analyzer.SURGE_1W_PCT)]
+            expected_surge_thr = float(analyzer.SURGE_1W_PCT)
+            if len(exp_pool) < 10:
+                exp_pool = [d for d in liq_surge_base if float(d["ret_1w_raw"]) >= 10.0]
+                expected_surge_thr = 10.0
+            exp_pool.sort(
+                key=lambda d: (float(d["ret_1w_raw"]), float(d["median_tval20"]), float(d["avg_tval20"])),
+                reverse=True,
+            )
+            expected_surge_codes = [d["code"] for d in exp_pool]
+
+            surge_thr_raw = snap_meta.get("weekly_surge_threshold")
+            if not _is_finite_num(surge_thr_raw) or abs(float(surge_thr_raw) - expected_surge_thr) > 1e-9:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: weekly_surge_threshold 변조/불일치 "
+                    f"(got={surge_thr_raw!r} expected={expected_surge_thr!r})"
+                )
+            surge_cnt_meta = snap_meta.get("weekly_surge_count")
+            ws_rows_chk = snap_tabs.get("weekly_surge")
+            if not isinstance(ws_rows_chk, list):
+                raise RuntimeError("릴리스 검증 실패: snapshot.tabs.weekly_surge 배열 누락")
+            if type(surge_cnt_meta) is not int or surge_cnt_meta != len(ws_rows_chk) or surge_cnt_meta != len(expected_surge_codes):
+                raise RuntimeError(
+                    f"릴리스 검증 실패: weekly_surge_count 불일치 "
+                    f"(meta={surge_cnt_meta!r} tab={len(ws_rows_chk)} expected={len(expected_surge_codes)})"
+                )
+            surge_thr = expected_surge_thr
+        else:
+            surge_thr_raw = snap_meta.get("weekly_surge_threshold")
+            if surge_thr_raw is not None:
+                if not _is_finite_num(surge_thr_raw) or float(surge_thr_raw) not in (float(analyzer.SURGE_1W_PCT), 10.0):
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: weekly_surge_threshold 허용 범위 위반 ({surge_thr_raw!r})"
+                    )
+                surge_thr = float(surge_thr_raw)
+            else:
+                surge_thr = float(analyzer.SURGE_1W_PCT)
+            if "weekly_surge_count" in snap_meta:
+                ws_cnt_raw = snap_meta.get("weekly_surge_count")
+                ws_list_raw = snap_tabs.get("weekly_surge") or []
+                if type(ws_cnt_raw) is not int or ws_cnt_raw != len(ws_list_raw):
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: weekly_surge_count 불일치 (meta={ws_cnt_raw!r} tab={len(ws_list_raw)})"
+                    )
+
         for tname, trows in snap_tabs.items():
             if not isinstance(trows, list):
                 raise RuntimeError(f"릴리스 검증 실패: 스냅샷 탭({tname}) 배열 형식 오류")
@@ -377,48 +519,87 @@ def _promote_release(
                                 )
                     continue
                 if is_full_market_context:
-                    req_fields: tuple[str, ...] = ("name", "market", "close", "fin_score", "rebound_score")
-                    if tname in ("top30", "top100"):
-                        req_fields = ("rank", "name", "market", "close", "fin_score", "rebound_score")
+                    req_fields: tuple[str, ...] = ("name", "market", "close", "change_1d", "fin_score", "rebound_score")
+                    if tname in ("top30", "top100", "watch_candidates"):
+                        req_fields = ("rank", "name", "market", "close", "change_1d", "fin_score", "rebound_score")
                     elif tname == "weekly_surge":
-                        req_fields = ("name", "market", "close", "ret_1w", "fin_score", "rebound_score")
+                        req_fields = ("rank", "name", "market", "close", "change_1d", "ret_1w", "fin_score", "rebound_score")
                     elif tname == "weekly_changes":
-                        req_fields = ("name", "close")
+                        req_fields = ("name", "close", "change_1d")
                     for req_t_fld in req_fields:
                         val_t = row.get(req_t_fld)
                         if req_t_fld not in row or val_t is None or (isinstance(val_t, str) and not val_t.strip()):
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 스냅샷({tname}) 필수 필드 누락 code={r_cd} field={req_t_fld}"
                             )
-                    if tname in ("top30", "top100"):
+                    if "ret_1w" not in row:
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷({tname}) ret_1w 키 누락 code={r_cd}"
+                        )
+                    if tname in ranked_tabs:
                         expected_rank = r_idx + 1
                         if type(row.get("rank")) is not int or row["rank"] != expected_rank:
                             raise RuntimeError(
                                 f"릴리스 검증 실패: 스냅샷({tname}) rank 연속성/유일성 오류 code={r_cd} "
                                 f"rank={row.get('rank')!r} expected={expected_rank}"
                             )
-                    if tname == "weekly_surge":
-                        rv = row.get("ret_1w")
-                        if type(rv) is bool or not isinstance(rv, (int, float)) or not _math_chk.isfinite(rv):
+                if tname == "weekly_surge":
+                    if "rank" in row or is_full_market_context:
+                        expected_rank = r_idx + 1
+                        if type(row.get("rank")) is not int or row["rank"] != expected_rank:
                             raise RuntimeError(
-                                f"릴리스 검증 실패: 스냅샷(weekly_surge) ret_1w 유한 숫자 오류 code={r_cd} ({rv!r})"
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) rank 연속성/유일성 오류 code={r_cd} "
+                                f"rank={row.get('rank')!r} expected={expected_rank}"
                             )
-                        rv_f = float(rv)
-                        if rv_f < surge_thr:
+                    if "ret_1w" not in row or "ret_1w" not in d_obj:
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷(weekly_surge)↔상세 ret_1w 누락 code={r_cd}"
+                        )
+                    rv = row.get("ret_1w")
+                    if not _is_finite_num(rv):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷(weekly_surge) ret_1w 유한 숫자 오류 code={r_cd} ({rv!r})"
+                        )
+                    rv_f = float(rv)
+                    if rv_f < surge_thr:
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷(weekly_surge) 편입 기준 미달 code={r_cd} ({rv_f} < {surge_thr})"
+                        )
+                    if "ret_1w_raw" in d_obj:
+                        raw_v = d_obj.get("ret_1w_raw")
+                        if not _is_finite_num(raw_v) or float(raw_v) < surge_thr:
                             raise RuntimeError(
-                                f"릴리스 검증 실패: 스냅샷(weekly_surge) 편입 기준 미달 code={r_cd} ({rv_f} < {surge_thr})"
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) ret_1w_raw 기준 미달/오류 code={r_cd} ({raw_v!r} < {surge_thr})"
                             )
-                        if prev_surge_ret is not None and rv_f > prev_surge_ret + 1e-9:
+                        if abs(round(float(raw_v), 1) - rv_f) > 1e-9:
                             raise RuntimeError(
-                                f"릴리스 검증 실패: 스냅샷(weekly_surge) 수익률 내림차순 위반 code={r_cd} ({rv_f} > {prev_surge_ret})"
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) ret_1w↔ret_1w_raw 불일치 code={r_cd} ({rv_f!r} vs {raw_v!r})"
                             )
-                        prev_surge_ret = rv_f
+                    if ("change_1d" in row) or ("change_1d" in d_obj) or is_full_market_context:
+                        if ("change_1d" not in row) or ("change_1d" not in d_obj) or not _is_finite_num(row.get("change_1d")):
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷(weekly_surge) change_1d 누락/형식 오류 code={r_cd}"
+                            )
+                    if prev_surge_ret is not None and rv_f > prev_surge_ret + 1e-9:
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 스냅샷(weekly_surge) 수익률 내림차순 위반 code={r_cd} ({rv_f} > {prev_surge_ret})"
+                        )
+                    prev_surge_ret = rv_f
+
                 for fld in ("close", "as_of", "last_vol", "fin_score", "rebound_score", "ret_1w", "change_1d"):
+                    must_match = is_full_market_context and fld in ("close", "fin_score", "rebound_score", "ret_1w", "change_1d") and (
+                        tname != "weekly_changes" or fld in ("close", "ret_1w", "change_1d")
+                    )
+                    if must_match:
+                        if fld not in row or fld not in d_obj:
+                            raise RuntimeError(
+                                f"릴리스 검증 실패: 스냅샷({tname})↔상세 {fld} 누락 code={r_cd}"
+                            )
                     if fld in row and fld in d_obj:
                         rv_c = row.get(fld)
                         dv_c = d_obj.get(fld)
                         if fld in ("close", "last_vol", "ret_1w", "change_1d") and rv_c is not None:
-                            if type(rv_c) is bool or not isinstance(rv_c, (int, float)) or not _math_chk.isfinite(rv_c):
+                            if not _is_finite_num(rv_c):
                                 raise RuntimeError(
                                     f"릴리스 검증 실패: 스냅샷({tname}) {fld} 유한 숫자 오류 code={r_cd} ({rv_c!r})"
                                 )
@@ -427,6 +608,21 @@ def _promote_release(
                                 f"릴리스 검증 실패: 스냅샷({tname})↔상세 {fld} 불일치 code={r_cd} "
                                 f"(tab={rv_c!r} != detail={dv_c!r})"
                             )
+                    elif fld in ("ret_1w", "change_1d") and (fld in row) and (fld not in d_obj):
+                        raise RuntimeError(
+                            f"릴리스 검증 실패: 상세 샤드 {fld} 누락 code={r_cd} (tab={tname})"
+                        )
+
+        if expected_surge_codes is not None:
+            actual_surge_codes = [row["code"] for row in (snap_tabs.get("weekly_surge") or [])]
+            if actual_surge_codes != expected_surge_codes:
+                missing_s = sorted(set(expected_surge_codes) - set(actual_surge_codes))[:5]
+                extra_s = sorted(set(actual_surge_codes) - set(expected_surge_codes))[:5]
+                raise RuntimeError(
+                    f"릴리스 검증 실패: weekly_surge 독립 재계산 명단/정렬 불일치 "
+                    f"(actual={len(actual_surge_codes)} expected={len(expected_surge_codes)} "
+                    f"missing={missing_s} extra={extra_s})"
+                )
 
     # Codex 6.3 R8/R9/R10/R11 P0-B, P1-B & P1-2: Fail-closed closing & intraday-consistency verification!
     # Strictly require exact bool for is_intraday_snapshot, reject contradictions with quotes_updated_at OR post-15:35 DB observations,
@@ -595,7 +791,7 @@ def _promote_release(
     # creating any guard pointer, and restore original absent pointer state on rollback!
     created_guard_ptr = False
     guard_is_legacy_snapshot = False
-    if latest_dir.exists() and not ext_pointer_path.exists():
+    if latest_dir.exists() and not (latest_dir / ".uncommitted").exists() and not ext_pointer_path.exists():
         db_active_rid: int | None = None
         if db_path.exists():
             try:
@@ -722,46 +918,74 @@ def _promote_release(
         except Exception:
             pass
 
-    # Phase 1 (DB Staging — ZERO live mutation): ALWAYS read verified snap_tabs from staged snapshot.json (P1-3 single source of truth!)
+    # Phase 1..3 + Unified Pre-Commit Rollback/Cleanup (Codex 6.3 R15/R16 P0-1, P0-2, P2-1):
+    # - Mirror keeps .uncommitted (and NO current.json) until AFTER Phase 2 pointer commit!
+    # - ANY pre-commit exception (DB staging, copytree, marker write, 1st/2nd rename, pointer replace,
+    #   even if rollback itself encounters a Windows lock!) ALWAYS deletes staged DB rows AND quarantines stage_dir!
+    # - promote_marker is NEVER removed on failed rollback (rollback_ok == False)!
+    # - Post-commit DB commit runs first; any marker/metadata unlink PermissionError raises explicitly (never silently ignored).
     has_tabs = bool(isinstance(snap_tabs, dict) and ("top30" in snap_tabs or "top100" in snap_tabs))
-    if has_tabs:
-        tabs_bundle = {
+    tabs_bundle = (
+        {
             "top30": list(snap_tabs.get("top30", [])),
             "top100": list(snap_tabs.get("top100", [])),
         }
-        try:
-            db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
-        except Exception:
-            _quarantine_failed_stage()
-            raise
+        if has_tabs
+        else {}
+    )
 
     tmp_ptr = parent / f".current_release_{run_id}.tmp"
     rollback_tmp = parent / f".{latest_dir.name}_rollback_{run_id}"
     promote_marker = parent / ".release_promoting"
     pointer_flipped = False
+    rollback_ok = False
+    post_commit_finalized = False
+    post_commit_errs: list[str] = []
+    had_prev = latest_dir.exists()
 
-    def _rollback_latest_dir() -> None:
-        if had_prev and backup_dir.exists():
-            if latest_dir.exists():
+    def _rollback_latest_dir() -> bool:
+        if had_prev:
+            if backup_dir.exists():
+                if latest_dir.exists():
+                    if rollback_tmp.exists():
+                        shutil.rmtree(rollback_tmp, ignore_errors=True)
+                    _rename_retry(latest_dir, rollback_tmp)
+                _rename_retry(backup_dir, latest_dir)
                 if rollback_tmp.exists():
                     shutil.rmtree(rollback_tmp, ignore_errors=True)
-                _rename_retry(latest_dir, rollback_tmp)
-            _rename_retry(backup_dir, latest_dir)
+                return latest_dir.exists() and not backup_dir.exists() and not (latest_dir / ".uncommitted").exists()
+            return latest_dir.exists() and not (latest_dir / ".uncommitted").exists()
+        if not latest_dir.exists():
+            return True
+        # had_prev is False and mirror was already moved into latest_dir: prefer atomic rename-out first!
+        try:
             if rollback_tmp.exists():
                 shutil.rmtree(rollback_tmp, ignore_errors=True)
-        elif not had_prev and latest_dir.exists():
+            _rename_retry(latest_dir, rollback_tmp)
+            shutil.rmtree(rollback_tmp, ignore_errors=True)
+        except Exception:
             shutil.rmtree(latest_dir, ignore_errors=True)
+        if latest_dir.exists():
+            # Locked on Windows: strip release.json & current.json while keeping .uncommitted so readers NEVER trust it!
+            for mfn in ("release.json", "current.json"):
+                mp = latest_dir / mfn
+                if mp.exists():
+                    try:
+                        _unlink_retry(mp)
+                    except OSError:
+                        pass
+            return False
+        return True
 
-    had_prev = latest_dir.exists()
     try:
-        shutil.copytree(stage_dir, mirror_dir)
-        # Mirror gets clean current.json without .uncommitted; stage_dir keeps .uncommitted until Phase 2 pointer commit!
-        mir_uncomm = mirror_dir / ".uncommitted"
-        if mir_uncomm.exists():
-            mir_uncomm.unlink()
-        (mirror_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        # Phase 1 (DB Staging — ZERO live mutation): ALWAYS read verified snap_tabs from staged snapshot.json
+        if has_tabs:
+            db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
 
-        # Codex 6.3 R14/R15 P0-1: Explicitly mark swap window BEFORE 1st rename so BOTH latest-absent AND
+        # Build mirror WITH .uncommitted intact and WITHOUT current.json so uncommitted mirror can NEVER verify before Phase 2!
+        shutil.copytree(stage_dir, mirror_dir)
+
+        # Codex 6.3 R14/R15/R16 P0-1: Mark swap window BEFORE 1st rename so BOTH latest-absent AND
         # post-2nd-rename-pre-pointer states block uncommitted reads/freezes!
         promote_marker.write_text(
             json.dumps({"run_id": run_id, "as_of_date": as_of_date, "release_dir": stage_dir.name}, ensure_ascii=False) + "\n",
@@ -770,50 +994,29 @@ def _promote_release(
 
         if had_prev:
             _rename_retry(latest_dir, backup_dir)
-        try:
-            _rename_retry(mirror_dir, latest_dir)
-        except Exception:
-            if had_prev and backup_dir.exists() and not latest_dir.exists():
-                _rename_retry(backup_dir, latest_dir)
-            if created_guard_ptr and not guard_is_legacy_snapshot and ext_pointer_path.exists():
-                try:
-                    ext_pointer_path.unlink()
-                except OSError:
-                    pass
-            if has_tabs:
-                db.delete_staged_release_rankings(run_id, db_path=db_path)
-            _quarantine_failed_stage()
-            raise
+        _rename_retry(mirror_dir, latest_dir)
 
-        # Phase 2 (SINGLE ATOMIC COMMIT POINT): flip external active pointer first!
-        # If this replace fails, rollback BOTH latest_dir, staged ranking_versions, AND quarantine stage_dir!
-        try:
-            tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            tmp_ptr.replace(ext_pointer_path)
-            pointer_flipped = True
-        except Exception:
-            _rollback_latest_dir()
-            if created_guard_ptr and not guard_is_legacy_snapshot and ext_pointer_path.exists():
-                try:
-                    ext_pointer_path.unlink()
-                except OSError:
-                    pass
-            if has_tabs:
-                db.delete_staged_release_rankings(run_id, db_path=db_path)
-            _quarantine_failed_stage()
-            raise
-
-        # Committed! Now finalize stage_dir metadata (write current.json and clear .uncommitted marker)
-        (stage_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if uncommitted_marker.exists():
+        # Phase 2 (SINGLE ATOMIC COMMIT POINT): flip external active pointer!
+        tmp_ptr.write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        tmp_ptr.replace(ext_pointer_path)
+        pointer_flipped = True
+    except Exception:
+        if not pointer_flipped:
             try:
-                uncommitted_marker.unlink()
-            except OSError:
-                pass
-
+                rollback_ok = _rollback_latest_dir()
+            except Exception:
+                rollback_ok = False
+            if created_guard_ptr and not guard_is_legacy_snapshot and ext_pointer_path.exists():
+                try:
+                    ext_pointer_path.unlink()
+                except OSError:
+                    pass
+            if has_tabs:
+                db.delete_staged_release_rankings(run_id, db_path=db_path)
+            _quarantine_failed_stage()
+        raise
+    else:
         # Phase 3 (Materialize committed run_id rankings into daily_rankings & active_releases in ONE transaction).
-        # Even if a crash happened between Phase 2 and Phase 3, db.reconcile_active_release() converges
-        # active_releases & daily_rankings automatically from current_release.json + ranking_versions(run_id).
         if has_tabs:
             db.commit_release_rankings(
                 run_id,
@@ -822,6 +1025,29 @@ def _promote_release(
                 promoted_at=manifest["promoted_at"],
                 db_path=db_path,
             )
+
+        # Committed! Now atomically finalize stage_dir & latest_dir metadata (write current.json & remove .uncommitted).
+        # Never swallow OSError silently: record into post_commit_errs so caller knows reconcile_runtime_state() is needed.
+        ptr_json = json.dumps(pointer, ensure_ascii=False, indent=2) + "\n"
+        for target_label, target_dir in (("stage", stage_dir), ("latest", latest_dir)):
+            tmp_cur = target_dir / f".current_{run_id}.tmp"
+            try:
+                tmp_cur.write_text(ptr_json, encoding="utf-8")
+                tmp_cur.replace(target_dir / "current.json")
+            except OSError as exc:
+                if tmp_cur.exists():
+                    try:
+                        tmp_cur.unlink()
+                    except OSError:
+                        pass
+                post_commit_errs.append(f"{target_label}/current.json: {exc}")
+            unc_p = target_dir / ".uncommitted"
+            if unc_p.exists():
+                try:
+                    _unlink_retry(unc_p)
+                except OSError as exc:
+                    post_commit_errs.append(f"{target_label}/.uncommitted: {exc}")
+        post_commit_finalized = len(post_commit_errs) == 0
     finally:
         if tmp_ptr.exists():
             try:
@@ -834,12 +1060,19 @@ def _promote_release(
             shutil.rmtree(rollback_tmp, ignore_errors=True)
         if pointer_flipped and backup_dir.exists() and latest_dir.exists():
             shutil.rmtree(backup_dir, ignore_errors=True)
-        # Clear promote_marker ONLY once filesystem is cleanly committed or cleanly rolled back
-        if promote_marker.exists() and (pointer_flipped or latest_dir.exists() or ext_pointer_path.exists()):
+        # Clear promote_marker ONLY when pointer is committed & metadata finalized OR pre-commit rollback explicitly succeeded!
+        if promote_marker.exists() and ((pointer_flipped and post_commit_finalized) or (not pointer_flipped and rollback_ok)):
             try:
-                promote_marker.unlink()
-            except OSError:
-                pass
+                _unlink_retry(promote_marker)
+            except OSError as exc:
+                if pointer_flipped:
+                    post_commit_errs.append(f".release_promoting: {exc}")
+
+    if post_commit_errs:
+        raise RuntimeError(
+            "포인터 커밋 후 릴리스 메타/마커 정리 미완료 (reconcile_runtime_state 재실행 필요): "
+            + "; ".join(post_commit_errs)
+        )
 
     return manifest
 

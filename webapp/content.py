@@ -92,8 +92,8 @@ def load_release_meta() -> dict[str, Any]:
     }
 
 
-_REL_TAG_RE = re.compile(r"^run(\d+)(?:_([0-9A-Za-z]+))?$")
-_REL_DIR_RE = re.compile(r"^run_(\d+)(?:_|$)")
+_REL_TAG_RE = re.compile(r"^run([1-9]\d*)(?:_([0-9A-Za-z]+))?\Z")
+_REL_DIR_RE = re.compile(r"^run_([1-9]\d*)(?:_|\Z)")
 
 
 def _strict_pos_int(v: Any) -> int | None:
@@ -184,10 +184,61 @@ def has_release_artifacts() -> bool:
 _REQUIRED_CORE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
 
 
+def _read_external_commit_pointer() -> tuple[int, str] | None:
+    """Read & strictly validate DATA_DIR/current_release.json as the single atomic commit record."""
+    ext_ptr_path = DATA_DIR / "current_release.json"
+    if not ext_ptr_path.exists():
+        return None
+    ptr = _load_json(ext_ptr_path, None)
+    if not isinstance(ptr, dict):
+        return None
+    rel_name = str(ptr.get("release_dir") or "").strip()
+    if not rel_name or not re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
+        return None
+    rid = _strict_pos_int(ptr.get("run_id"))
+    m_dir = _REL_DIR_RE.match(rel_name)
+    if m_dir:
+        dir_rid = int(m_dir.group(1))
+        if rid is not None and rid != dir_rid:
+            return None
+        if rid is None:
+            rid = dir_rid
+    if rid is None:
+        return None
+    return rid, rel_name
+
+
+def _is_committed_by_external_pointer(rel_dir: Path) -> bool:
+    """Codex 6.3 R16 P0-2: True ONLY when current_release.json ALREADY commits this exact release dir
+    (prevents a post-commit crash or Windows AV file lock on .uncommitted from bricking a committed release,
+    while keeping ALL pre-commit/uncommitted stages and locked rollbacks 100% blocked)."""
+    ext = _read_external_commit_pointer()
+    if ext is None:
+        return False
+    ptr_rid, ptr_rel_name = ext
+    try:
+        releases_root = (DATA_DIR / "releases").resolve()
+        target_rel = (releases_root / ptr_rel_name).resolve()
+        cand_resolved = rel_dir.resolve()
+        if cand_resolved != target_rel and cand_resolved != _effective_latest_dir().resolve():
+            return False
+    except Exception:
+        return False
+    rel_obj = _load_json(rel_dir / "release.json", None)
+    if not isinstance(rel_obj, dict):
+        return False
+    if _strict_pos_int(rel_obj.get("run_id")) != ptr_rid:
+        return False
+    if str(rel_obj.get("release_dir") or "").strip() != ptr_rel_name:
+        return False
+    return True
+
+
 def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tuple[bool, int | None, str]:
-    """Codex 6.3 R11/R12/R15 P0-1 & P0-2: Validate committed release (never .uncommitted), current.json, release.json,
-    mandatory checksum map completeness, and (optionally) all 68 SHA-256 checksums."""
-    if (rel_dir / ".uncommitted").exists():
+    """Codex 6.3 R11/R12/R15/R16 P0-1 & P0-2: Validate committed release (never uncommitted unless already committed
+    by external current_release.json), current.json, release.json, mandatory checksum map completeness, and
+    (optionally) all 68 SHA-256 checksums."""
+    if (rel_dir / ".uncommitted").exists() and not _is_committed_by_external_pointer(rel_dir):
         return False, None, "미승격(.uncommitted) 릴리스"
     cur_path = rel_dir / "current.json"
     rel_path = rel_dir / "release.json"
@@ -449,54 +500,67 @@ def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
 
 
 def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
-    """Codex 6.3 R12/R13/R15 P0-1 & P0-2: Resolve active or explicitly tagged release directory ONLY after verifying
-    committed status (no .uncommitted / not in-flight .release_promoting), manifest, & snapshot hash.
-    If an explicit generation tag (?r=run<N>_...) cannot be resolved to that exact verified committed generation,
-    return None (HTTP 503) — NEVER fall back to a different active generation!"""
-    tag = str(release_tag or "").strip()
-    if tag:
-        m = _REL_TAG_RE.match(tag)
-        if m:
-            rid = int(m.group(1))
-            # Block explicit tagged reads for any release currently being promoted (uncommitted!)
-            for pm_path in (DATA_DIR / ".release_promoting", _effective_latest_dir().parent / ".release_promoting"):
-                if pm_path.exists():
-                    pm_obj = _load_json(pm_path, None)
-                    if isinstance(pm_obj, dict) and pm_obj.get("run_id") == rid:
-                        return None
-            releases_root = (DATA_DIR / "releases").resolve()
-            if releases_root.is_dir():
-                prefix = f"run_{rid}_"
-                exact = f"run_{rid}"
-                candidates = [
-                    p for p in sorted(releases_root.iterdir(), key=lambda x: x.name, reverse=True)
-                    if p.is_dir() and (p.name == exact or p.name.startswith(prefix))
-                ]
-                for cand_raw in candidates:
-                    cand = cand_raw.resolve()
-                    if cand.parent != releases_root or not (cand / "snapshot.json").exists():
-                        continue
-                    if (cand / ".uncommitted").exists():
-                        return None
-                    if not verify_release_file_hash(cand, "snapshot.json"):
-                        return None
-                    snap = _load_json(cand / "snapshot.json", None)
-                    meta = (snap or {}).get("meta") if isinstance(snap, dict) else None
-                    if not isinstance(meta, dict):
-                        continue
-                    meta_rid = _strict_pos_int(meta.get("run_id"))
-                    meta_tag = str(meta.get("release_tag") or "").strip()
-                    if meta_rid == rid and (meta_tag == tag or (not m.group(2) and meta_tag.startswith(f"run{rid}"))):
-                        return cand
-            # Fallback ONLY if active release ITSELF matches the requested exact generation (e.g., latest-only checkout without releases/)
-            snap_act = load_snapshot_strict()
-            if isinstance(snap_act, dict):
-                act_meta = snap_act.get("meta") or {}
-                act_rid = _strict_pos_int(act_meta.get("run_id"))
-                act_tag = str(act_meta.get("release_tag") or "").strip()
-                if act_rid == rid and (act_tag == tag or (not m.group(2) and act_tag.startswith(f"run{rid}"))):
-                    return active_release_dir()
+    """Codex 6.3 R12/R13/R15/R16 P0-1, P0-2 & P1-4: Resolve active or explicitly tagged release directory ONLY after
+    verifying committed status (no uncommitted / not pre-commit .release_promoting), manifest, & snapshot hash.
+    If ANY explicit generation tag (?r=...) is malformed, padded, unknown, or uncommitted, return None (HTTP 503) —
+    NEVER fall back to a different active generation!"""
+    if release_tag is not None:
+        tag = str(release_tag)
+        if not tag or tag != tag.strip():
             return None
+        m = _REL_TAG_RE.match(tag)
+        if not m:
+            return None
+        rid = int(m.group(1))
+        ext_committed = _read_external_commit_pointer()
+        # Block explicit tagged reads for any release currently being promoted UNLESS external pointer already committed it!
+        for pm_path in (DATA_DIR / ".release_promoting", _effective_latest_dir().parent / ".release_promoting"):
+            if pm_path.exists():
+                pm_obj = _load_json(pm_path, None)
+                if isinstance(pm_obj, dict) and pm_obj.get("run_id") == rid:
+                    pm_dir = str(pm_obj.get("release_dir") or "").strip()
+                    already_committed = (
+                        ext_committed is not None
+                        and ext_committed[0] == rid
+                        and (not pm_dir or ext_committed[1] == pm_dir)
+                    )
+                    if not already_committed:
+                        return None
+        releases_root = (DATA_DIR / "releases").resolve()
+        if releases_root.is_dir():
+            prefix = f"run_{rid}_"
+            exact = f"run_{rid}"
+            candidates = [
+                p for p in sorted(releases_root.iterdir(), key=lambda x: x.name, reverse=True)
+                if p.is_dir() and (p.name == exact or p.name.startswith(prefix))
+            ]
+            for cand_raw in candidates:
+                cand = cand_raw.resolve()
+                if cand.parent != releases_root or not (cand / "snapshot.json").exists():
+                    continue
+                if (cand / ".uncommitted").exists() and not _is_committed_by_external_pointer(cand):
+                    return None
+                if not verify_release_file_hash(cand, "snapshot.json"):
+                    return None
+                snap = _load_json(cand / "snapshot.json", None)
+                meta = (snap or {}).get("meta") if isinstance(snap, dict) else None
+                if not isinstance(meta, dict):
+                    continue
+                meta_rid = _strict_pos_int(meta.get("run_id"))
+                meta_tag = str(meta.get("release_tag") or "").strip()
+                short_ok = (not m.group(2)) and (meta_tag == f"run{rid}" or meta_tag.startswith(f"run{rid}_"))
+                if meta_rid == rid and (meta_tag == tag or short_ok):
+                    return cand
+        # Fallback ONLY if active release ITSELF matches the requested exact generation (e.g., latest-only checkout without releases/)
+        snap_act = load_snapshot_strict()
+        if isinstance(snap_act, dict):
+            act_meta = snap_act.get("meta") or {}
+            act_rid = _strict_pos_int(act_meta.get("run_id"))
+            act_tag = str(act_meta.get("release_tag") or "").strip()
+            short_ok = (not m.group(2)) and (act_tag == f"run{rid}" or act_tag.startswith(f"run{rid}_"))
+            if act_rid == rid and (act_tag == tag or short_ok):
+                return active_release_dir()
+        return None
     if load_snapshot_strict() is None:
         return None
     return active_release_dir()

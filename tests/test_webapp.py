@@ -461,10 +461,11 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     client = web_app.app.test_client()
     res_98 = client.get("/api/stocks.json?r=run98_20261216141000").get_json()
     res_99 = client.get("/api/stocks.json?r=run99_20261216143500").get_json()
-    res_trav = client.get("/api/stocks.json?r=../../etc/passwd").get_json()
+    res_trav_resp = client.get("/api/stocks.json?r=../../etc/passwd")
     assert res_98["release_tag"] == "run98_20261216141000" and res_98["items"][0]["rebound_score"] == 0
     assert res_99["release_tag"] == "run99_20261216143500" and res_99["items"][0]["rebound_score"] == 1
-    assert res_trav["release_tag"] == "run99_20261216143500"  # Unsafe tag falls back safely to active release
+    assert res_trav_resp.status_code == 503  # R16 P1-4: Malformed/unsafe explicit ?r= MUST reject (NEVER fall back to active!)
+    assert "no-store" in (res_trav_resp.headers.get("Cache-Control") or "")
     sh_98 = client.get("/api/details/00.json?r=run98_20261216141000").get_json()
     assert sh_98["009310"]["rebound_score"] == 0
 
@@ -845,7 +846,7 @@ def test_codex63_r14_swap_window_http_503_across_all_routes_and_retries(monkeypa
             "sectors": [],
             "tabs": {"top30": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}], "top100": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "fin_score": 4, "rebound_score": 5}], "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": []},
         }
-        det = {"code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16", "close": close_px, "last_vol": 1000, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}]}
+        det = {"code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "last_vol": 1000, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}]}
         (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (rdir / "stocks_index.json").write_text(json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": 1, "items": [{"code": "005930", "as_of": "2026-12-16", "close": close_px, "fin_score": 4, "rebound_score": 5}]}), encoding="utf-8")
         (rdir / "featured_details.json").write_text(json.dumps({"005930": det}), encoding="utf-8")
@@ -975,3 +976,279 @@ def test_codex63_r14_swap_window_http_503_across_all_routes_and_retries(monkeypa
     # R15 P2-1: Glossary observed-bar counts MUST match analyzer/app.js (1,250봉 / 250봉)
     g_txt = " ".join(item["desc"] for item in C.BEGINNER_GLOSSARY)
     assert "1,250봉" in g_txt and "250봉" in g_txt and "1,000봉" not in g_txt and "200봉" not in g_txt
+
+
+def test_codex63_r16_p0_1_p0_2_p1_4_p2_1_p2_2_promotion_recovery_tags_and_briefing(tmp_path, monkeypatch):
+    """gpt-6.3-astra R16 P0-1, P0-2, P1-4, P2-1, P2-2 종합 회귀 검증:
+    1) P0-1: latest 부재 + 포인터 교체 실패 + latest 삭제 잠금 시 미승격 112 전 경로 503 & freeze 중단
+    2) P0-2: 포인터 교체 직후 크래시 / current.json 실패 / .uncommitted·.release_promoting 삭제 권한 오류 후
+       reconcile_runtime_state() 68/68 해시 재검증 복구 -> 77/77 200, ?r= 200, freeze 성공
+    3) P1-4: 잘못된 명시적 ?r= 태그(run0111, run111_, not-a-tag, ../run111, 빈값) 모두 503 차단 (활성 세대 폴백 금지)
+    4) P2-1: 승격 초기 실패(copytree/마커/1차 rename/백업 복원 실패) 시 스테이징 랭킹 0행 & 스테이지 격리
+    5) P2-2: 동적 Flask(비루프백) /api/briefing.json 및 날짜별 브리핑 API 내부 메타 노출 0건."""
+    import hashlib
+    import json
+    import shutil
+    from pathlib import Path
+    import freeze as F
+    import content as C
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    tdb = tmp_path / "r16_web.db"
+    db.init_db(tdb)
+
+    def _sha(p: Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    def _mk_rel(rdir: Path, rid: int, tag: str, close_px: int):
+        (rdir / "details").mkdir(parents=True, exist_ok=True)
+        bkt = detail_bucket("005930")
+        snap = {
+            "meta": {
+                "run_id": rid, "release_tag": tag, "as_of_date": "2026-12-16",
+                "analyzed_count": 1, "corp_liquid_count": 1,
+                "confirmed_5_5_count": 1, "fin_and_rebound_count": 1,
+                "market_counts": {"KOSPI": 1},
+            },
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {
+                "top30": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "fin_score": 4, "rebound_score": 5}],
+                "top100": [{"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}],
+                "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": [],
+            },
+        }
+        det = {
+            "code": "005930", "name": "삼성전자", "release_tag": tag, "as_of": "2026-12-16",
+            "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "last_vol": 1000,
+            "fin_score": 4, "rebound_score": 5,
+            "chart": [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1000}],
+        }
+        (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": 1, "items": [{"code": "005930", "as_of": "2026-12-16", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}]}),
+            encoding="utf-8",
+        )
+        (rdir / "featured_details.json").write_text(json.dumps({"005930": det}), encoding="utf-8")
+        (rdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        for bi in range(64):
+            (rdir / "details" / f"{bi:02d}.json").write_text(
+                json.dumps({"005930": det} if f"{bi:02d}" == bkt else {}),
+                encoding="utf-8",
+            )
+        return snap
+
+    all_77_routes = [
+        "/", "/screener", "/comic", "/guide", "/faq",
+        "/api/snapshot.json", "/api/release.json", "/api/stocks.json",
+        "/api/featured_details.json", "/api/briefing.json", "/api/palette.json",
+        "/api/stock/005930", "/api/stock/252670",
+    ] + [f"/api/details/{bi:02d}.json" for bi in range(64)]
+
+    # ── 1) P0-1: had_prev=False + no ext pointer + pointer replace fails + latest locked during rollback! ──
+    p01_dir = tmp_path / "p01"
+    p01_rel = p01_dir / "releases"
+    p01_lat = p01_dir / "latest"
+    r112 = p01_rel / "run_112_20261216_190000"
+    sn112 = _mk_rel(r112, 112, "run112_20261216190000", 72000)
+
+    monkeypatch.setattr(C, "DATA_DIR", p01_dir)
+    monkeypatch.setattr(C, "LATEST_DIR", p01_lat)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb)
+    monkeypatch.setattr(F, "STAGING", p01_dir / "dist_st")
+    monkeypatch.setattr(F, "DIST", p01_dir / "dist_out")
+    client = web_app.app.test_client()
+
+    orig_replace = Path.replace
+    orig_rn = run_daily._rename_retry
+    orig_rmtree = shutil.rmtree
+    lock_active = {"on": True}
+
+    def _p01_replace(self: Path, target: Path):
+        if Path(target).name == "current_release.json":
+            raise PermissionError("Simulated ext pointer replace failure")
+        return orig_replace(self, target)
+
+    def _p01_rename(src: Path, dst: Path):
+        if lock_active["on"] and Path(src).resolve() == p01_lat.resolve():
+            raise PermissionError("Simulated Windows lock preventing latest rename-out")
+        return orig_rn(src, dst)
+
+    def _p01_rmtree(path, *a, **kw):
+        if lock_active["on"] and Path(path).resolve() == p01_lat.resolve():
+            if kw.get("ignore_errors"):
+                return None  # Simulates locked files left behind under ignore_errors=True!
+            raise PermissionError("Simulated Windows lock on latest rmtree")
+        return orig_rmtree(path, *a, **kw)
+
+    monkeypatch.setattr(Path, "replace", _p01_replace)
+    monkeypatch.setattr(run_daily, "_rename_retry", _p01_rename)
+    monkeypatch.setattr(shutil, "rmtree", _p01_rmtree)
+    try:
+        run_daily._promote_release(r112, p01_lat, run_id=112, as_of_date="2026-12-16", snapshot=sn112, db_path=tdb)
+        assert False, "Expected PermissionError!"
+    except PermissionError:
+        pass
+    monkeypatch.setattr(Path, "replace", orig_replace)
+    monkeypatch.setattr(run_daily, "_rename_retry", orig_rn)
+    monkeypatch.setattr(shutil, "rmtree", orig_rmtree)
+
+    assert not (p01_dir / "current_release.json").exists()
+    assert (p01_dir / ".release_promoting").exists()  # MUST NOT clear promote_marker on failed rollback!
+    assert (p01_lat / ".uncommitted").exists()  # Mirror KEPT .uncommitted!
+    assert not r112.exists()  # Stage quarantined to .failed_releases/
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 112").fetchone()[0] == 0
+        assert conn.execute("SELECT COUNT(*) FROM ranking_version_tabs WHERE run_id = 112").fetchone()[0] == 0
+    for route in all_77_routes:
+        resp = client.get(route)
+        assert resp.status_code == 503, f"[P0-1] expected 503 on {route}, got {resp.status_code}"
+        assert "no-store" in (resp.headers.get("Cache-Control") or "")
+    for tq in ("run112_20261216190000", "run112"):
+        assert client.get(f"/api/stocks.json?r={tq}").status_code == 503
+        assert client.get(f"/api/stock/005930?r={tq}").status_code == 503
+    try:
+        F.build_dist()
+        assert False, "Expected SystemExit in freeze.build_dist()!"
+    except SystemExit:
+        pass
+    assert not (p01_dir / "dist_out").exists()
+
+    # Once lock releases, reconcile_runtime_state() cleans uncommitted latest & .release_promoting!
+    lock_active["on"] = False
+    db.reconcile_runtime_state(db_path=tdb, data_dir=p01_dir, latest_dir=p01_lat, hold_lock=True)
+    assert not p01_lat.exists()
+    assert not (p01_dir / ".release_promoting").exists()
+
+    # ── 2) P0-2: Post-commit crash & PermissionError recovery across all 4 failure points ──
+    p02_dir = tmp_path / "p02"
+    p02_rel = p02_dir / "releases"
+    p02_lat = p02_dir / "latest"
+    monkeypatch.setattr(C, "DATA_DIR", p02_dir)
+    monkeypatch.setattr(C, "LATEST_DIR", p02_lat)
+    monkeypatch.setattr(F, "STAGING", p02_dir / "dist_st")
+    monkeypatch.setattr(F, "DIST", p02_dir / "dist_out")
+
+    # Baseline committed run 111
+    r111 = p02_rel / "run_111_20261216_183800"
+    sn111 = _mk_rel(r111, 111, "run111_20261216183800", 71000)
+    run_daily._promote_release(r111, p02_lat, run_id=111, as_of_date="2026-12-16", snapshot=sn111, db_path=tdb)
+
+    # (a) Crash right after pointer flip (before DB commit / current.json / .uncommitted / .release_promoting cleanup)
+    r112a = p02_rel / "run_112_20261216_190100"
+    sn112a = _mk_rel(r112a, 112, "run112_20261216190100", 72000)
+    orig_commit = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("Simulated post-ptr crash")))
+    try:
+        run_daily._promote_release(r112a, p02_lat, run_id=112, as_of_date="2026-12-16", snapshot=sn112a, db_path=tdb)
+        assert False, "Expected simulated crash!"
+    except RuntimeError:
+        pass
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit)
+    assert (p02_dir / "current_release.json").exists()
+    assert (r112a / ".uncommitted").exists() and (p02_lat / ".uncommitted").exists() and (p02_dir / ".release_promoting").exists()
+    db.reconcile_runtime_state(db_path=tdb, data_dir=p02_dir, latest_dir=p02_lat, hold_lock=True)
+    assert not (r112a / ".uncommitted").exists() and (r112a / "current.json").exists()
+    assert not (p02_lat / ".uncommitted").exists() and (p02_lat / "current.json").exists()
+    assert not (p02_dir / ".release_promoting").exists()
+    for route in all_77_routes:
+        if route != "/api/stock/252670":
+            assert client.get(route).status_code == 200, f"[P0-2a] {route}"
+    assert client.get("/api/stocks.json?r=run112_20261216190100").status_code == 200
+    assert client.get("/api/stocks.json?r=run112").status_code == 200
+    assert F.build_dist().exists()
+
+    # (b) .uncommitted unlink PermissionError -> MUST raise RuntimeError (never silent success), and recover cleanly!
+    r113 = p02_rel / "run_113_20261216_190200"
+    sn113 = _mk_rel(r113, 113, "run113_20261216190200", 73000)
+    orig_unlink = run_daily._unlink_retry
+    monkeypatch.setattr(run_daily, "_unlink_retry", lambda p: (_ for _ in ()).throw(PermissionError("locked")) if Path(p).name == ".uncommitted" else orig_unlink(p))
+    try:
+        run_daily._promote_release(r113, p02_lat, run_id=113, as_of_date="2026-12-16", snapshot=sn113, db_path=tdb)
+        assert False, "Expected RuntimeError when .uncommitted unlink fails!"
+    except RuntimeError as exc:
+        assert ".uncommitted" in str(exc)
+    monkeypatch.setattr(run_daily, "_unlink_retry", orig_unlink)
+    assert (r113 / ".uncommitted").exists()
+    # Even before recovery, committed pointer keeps live routes 200 (zero 503 bricking!)
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert client.get("/api/stocks.json?r=run113_20261216190200").status_code == 200
+    db.reconcile_runtime_state(db_path=tdb, data_dir=p02_dir, latest_dir=p02_lat, hold_lock=True)
+    assert not (r113 / ".uncommitted").exists() and not (p02_lat / ".uncommitted").exists() and not (p02_dir / ".release_promoting").exists()
+
+    # (c) .release_promoting unlink PermissionError -> MUST raise RuntimeError, ?r= stays 200, reconcile cleans marker!
+    r114 = p02_rel / "run_114_20261216_190300"
+    sn114 = _mk_rel(r114, 114, "run114_20261216190300", 74000)
+    monkeypatch.setattr(run_daily, "_unlink_retry", lambda p: (_ for _ in ()).throw(PermissionError("locked")) if Path(p).name == ".release_promoting" else orig_unlink(p))
+    try:
+        run_daily._promote_release(r114, p02_lat, run_id=114, as_of_date="2026-12-16", snapshot=sn114, db_path=tdb)
+        assert False, "Expected RuntimeError when .release_promoting unlink fails!"
+    except RuntimeError as exc:
+        assert ".release_promoting" in str(exc)
+    monkeypatch.setattr(run_daily, "_unlink_retry", orig_unlink)
+    assert (p02_dir / ".release_promoting").exists()
+    assert client.get("/api/stocks.json?r=run114_20261216190300").status_code == 200
+    assert client.get("/api/stock/005930?r=run114_20261216190300").status_code == 200
+    db.reconcile_runtime_state(db_path=tdb, data_dir=p02_dir, latest_dir=p02_lat, hold_lock=True)
+    assert not (p02_dir / ".release_promoting").exists()
+
+    # ── 3) P1-4: Malformed explicit ?r= tags MUST return HTTP 503 (NEVER fall back to active release!) ──
+    for bad_tag in ("run0114", "run114_", "not-a-tag", "../run114", "run115/../run999", "run11", "run114_wrong", "", "   "):
+        for ep in ("/api/stocks.json", "/api/featured_details.json", "/api/details/00.json", "/api/stock/005930"):
+            resp = client.get(f"{ep}?r={bad_tag}")
+            assert resp.status_code == 503, f"[P1-4] expected 503 for {ep}?r={bad_tag!r}, got {resp.status_code}"
+            assert "no-store" in (resp.headers.get("Cache-Control") or "")
+
+    # ── 4) P2-1: Pre-commit failures (copytree, 1st rename, backup restore failure) clean DB rows & quarantine stage ──
+    for fail_mode, rid_f in (("copytree", 115), ("first_rename", 116), ("backup_restore_fail", 117)):
+        rf = p02_rel / f"run_{rid_f}_20261216_191000"
+        snf = _mk_rel(rf, rid_f, f"run{rid_f}_20261216191000", 75000)
+        if fail_mode == "copytree":
+            orig_ct = shutil.copytree
+            monkeypatch.setattr(shutil, "copytree", lambda *a, **kw: (_ for _ in ()).throw(OSError("copytree fail")))
+        elif fail_mode == "first_rename":
+            monkeypatch.setattr(run_daily, "_rename_retry", lambda s, d: (_ for _ in ()).throw(PermissionError("1st rename fail")) if Path(s).resolve() == p02_lat.resolve() else orig_rn(s, d))
+        else:
+            # Pointer replace fails AND restoring backup -> latest also fails!
+            monkeypatch.setattr(Path, "replace", lambda self, t: (_ for _ in ()).throw(PermissionError("ptr fail")) if Path(t).name == "current_release.json" else orig_replace(self, t))
+            monkeypatch.setattr(run_daily, "_rename_retry", lambda s, d: (_ for _ in ()).throw(PermissionError("backup restore fail")) if "_backup_" in Path(s).name else orig_rn(s, d))
+        try:
+            run_daily._promote_release(rf, p02_lat, run_id=rid_f, as_of_date="2026-12-16", snapshot=snf, db_path=tdb)
+            assert False, f"Expected failure for {fail_mode}"
+        except OSError:
+            pass
+        if fail_mode == "copytree":
+            monkeypatch.setattr(shutil, "copytree", orig_ct)
+        elif fail_mode == "first_rename":
+            monkeypatch.setattr(run_daily, "_rename_retry", orig_rn)
+        else:
+            monkeypatch.setattr(Path, "replace", orig_replace)
+            monkeypatch.setattr(run_daily, "_rename_retry", orig_rn)
+        assert not rf.exists(), f"[P2-1] {fail_mode} failed to quarantine stage"
+        with db.get_conn(tdb) as conn:
+            assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = ?", (rid_f,)).fetchone()[0] == 0
+            assert conn.execute("SELECT COUNT(*) FROM ranking_version_tabs WHERE run_id = ?", (rid_f,)).fetchone()[0] == 0
+    # Restore p02_lat cleanly via reconcile_runtime_state after backup_restore_fail
+    db.reconcile_runtime_state(db_path=tdb, data_dir=p02_dir, latest_dir=p02_lat, hold_lock=True)
+    assert not (p02_dir / ".release_promoting").exists()
+
+    # ── 5) P2-2: Dynamic Flask non-loopback briefing APIs MUST strip internal metadata ──
+    fake_raw_brief = {
+        "date": "2026-12-16",
+        "generated_at": "2026-12-16 09:00",
+        "market_line": "테스트 시황",
+        "hot_topics": [], "news": [], "youtube": [],
+        "comic": {"date": "2026-12-16", "title": "제목", "subtitle": "부제", "topic": "주제", "panel_count": 6, "sheet_image": "/comics/2026-12-16/sheet.jpg", "generator": "nano_banana", "revision": 5},
+        "archive": [{"date": "2026-12-16", "title": "제목", "sheet_image": "/comics/2026-12-16/sheet.jpg", "generator": "nano_banana", "revision": 5}],
+        "codex_review": {"verdict": "PASS", "score": 95},
+        "date_consistent": True,
+    }
+    monkeypatch.setattr(C, "load_briefing", lambda target_date=None: fake_raw_brief)
+    web_app.app.config["STATIC_FREEZE"] = False
+    for ep in ("/api/briefing.json", "/api/briefing/2026-12-16.json"):
+        resp_b = client.get(ep, environ_base={"REMOTE_ADDR": "203.0.113.10"})
+        assert resp_b.status_code == 200
+        raw_txt = resp_b.get_data(as_text=True)
+        for forbidden in ('"generator"', '"revision"', '"codex_review"', "nano_banana"):
+            assert forbidden not in raw_txt, f"[P2-2] leaked {forbidden} on dynamic {ep}"

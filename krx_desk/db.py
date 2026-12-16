@@ -834,18 +834,18 @@ def stage_release_rankings(
 ) -> None:
     """P0-3 Phase 1: 라이브 daily_rankings를 건드리지 않고 run_id별 ranking_versions 및
     ranking_version_tabs(빈 탭 0건 포함!)에 단일 트랜잭션으로 준비합니다."""
-    if int(run_id) <= 0:
-        raise ValueError(f"유효하지 않은 run_id: {run_id}")
+    if type(run_id) is not int or run_id <= 0:
+        raise ValueError(f"유효하지 않은 run_id: {run_id!r}")
     with get_conn(db_path) as conn:
-        conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (int(run_id),))
-        conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = ?", (int(run_id),))
+        conn.execute("DELETE FROM ranking_versions WHERE run_id = ?", (run_id,))
+        conn.execute("DELETE FROM ranking_version_tabs WHERE run_id = ?", (run_id,))
         for tab, items in tab_items.items():
             conn.execute(
                 """
                 INSERT INTO ranking_version_tabs (run_id, as_of_date, tab, row_count)
                 VALUES (?, ?, ?, ?)
                 """,
-                (int(run_id), as_of_date, tab, len(items)),
+                (run_id, as_of_date, tab, len(items)),
             )
             v_payload = []
             seen_codes_db: set[str] = set()
@@ -856,18 +856,27 @@ def stage_release_rankings(
                 if cd_raw in seen_codes_db:
                     raise ValueError(f"중복 랭킹 종목코드 ({tab}: {cd_raw})")
                 seen_codes_db.add(cd_raw)
-                rk_val = int(item["rank"])
-                if rk_val != idx_r + 1:
-                    raise ValueError(f"불연속/중복 랭킹 순위 ({tab}[{idx_r}] rank={rk_val} != {idx_r + 1})")
+                rk_raw = item["rank"]
+                if type(rk_raw) is not int or rk_raw != idx_r + 1:
+                    raise ValueError(
+                        f"불연속/중복/비정수 랭킹 순위 ({tab}[{idx_r}] rank={rk_raw!r} != {idx_r + 1})"
+                    )
+                fin_raw = item["fin_score"]
+                reb_raw = item["rebound_score"]
+                cls_raw = item["close"]
+                if type(fin_raw) is not int or type(reb_raw) is not int:
+                    raise ValueError(f"비정수 점수 ({tab}[{idx_r}] fin={fin_raw!r} reb={reb_raw!r})")
+                if type(cls_raw) is bool or not isinstance(cls_raw, (int, float)):
+                    raise ValueError(f"유효하지 않은 종가 ({tab}[{idx_r}] close={cls_raw!r})")
                 v_payload.append((
-                    int(run_id),
+                    run_id,
                     as_of_date,
                     tab,
                     cd_raw,
-                    rk_val,
-                    int(item["fin_score"]),
-                    int(item["rebound_score"]),
-                    int(item["close"]),
+                    rk_raw,
+                    fin_raw,
+                    reb_raw,
+                    int(cls_raw),
                     str(item.get("name", "")),
                     str(item.get("market", "")),
                     str(item.get("sector", "")),
@@ -1103,15 +1112,154 @@ def reconcile_active_release(db_path: Path = DB_PATH, data_dir: Path | None = No
         return None
 
 
+_REQUIRED_CORE_RELEASE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
+_REL_DIR_RID_RE = re.compile(r"^run_([1-9]\d*)(?:_|$)")
+
+
+def _sha256_file_local(path: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _unlink_retry_local(path: Path) -> None:
+    for i in range(6):
+        try:
+            if path.exists():
+                path.unlink()
+            return
+        except PermissionError:
+            if i == 5:
+                raise
+            time.sleep(0.15 * (i + 1))
+
+
+def _verify_release_dir_full_hashes(
+    rel_dir: Path,
+    *,
+    expected_run_id: int | None = None,
+    expected_rel_dir: str = "",
+) -> bool:
+    """Codex 6.3 R16 P0-2: Verify release.json metadata and ALL 68 SHA-256 hashes before recovery finalization."""
+    rel_json = rel_dir / "release.json"
+    if not rel_json.exists():
+        return False
+    try:
+        robj = json.loads(rel_json.read_text(encoding="utf-8"))
+    except Exception:
+        return False
+    if not isinstance(robj, dict):
+        return False
+    rid = robj.get("run_id")
+    if type(rid) is not int or rid <= 0:
+        return False
+    if expected_run_id is not None and rid != expected_run_id:
+        return False
+    rdir_name = str(robj.get("release_dir") or "").strip()
+    if not rdir_name or (expected_rel_dir and rdir_name != expected_rel_dir):
+        return False
+    acnt = robj.get("analyzed_count")
+    if type(acnt) is not int or acnt <= 0:
+        return False
+    if not str(robj.get("as_of_date") or "").strip():
+        return False
+    checksums = robj.get("checksums")
+    shard_checksums = robj.get("shard_checksums")
+    if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
+        return False
+    for fname in _REQUIRED_CORE_RELEASE_FILES:
+        exp_sha = str(checksums.get(fname) or "").strip().lower()
+        if not re.match(r"^[0-9a-f]{64}$", exp_sha):
+            return False
+        fpath = rel_dir / fname
+        if not fpath.exists() or _sha256_file_local(fpath) != exp_sha:
+            return False
+    details_dir = rel_dir / "details"
+    for b_idx in range(64):
+        bname = f"{b_idx:02d}.json"
+        exp_sha = str(shard_checksums.get(bname) or "").strip().lower()
+        if not re.match(r"^[0-9a-f]{64}$", exp_sha):
+            return False
+        fpath = details_dir / bname
+        if not fpath.exists() or _sha256_file_local(fpath) != exp_sha:
+            return False
+    return True
+
+
+def _quarantine_uncommitted_stage(
+    data_dir: Path,
+    stage_dir: Path,
+    *,
+    run_id_hint: int | None = None,
+    db_path: Path | None = None,
+) -> bool:
+    """Strip release.json/current.json, move uncommitted stage out of releases/, and delete staged DB rows."""
+    for mfn in ("release.json", "current.json"):
+        mp = stage_dir / mfn
+        if mp.exists():
+            try:
+                _unlink_retry_local(mp)
+            except OSError:
+                pass
+    rid = run_id_hint
+    if rid is None:
+        m = _REL_DIR_RID_RE.match(stage_dir.name)
+        if m:
+            rid = int(m.group(1))
+    if db_path is not None and isinstance(rid, int) and rid > 0:
+        delete_staged_release_rankings(rid, db_path=db_path)
+    try:
+        releases_root = (data_dir / "releases").resolve()
+        if stage_dir.exists() and stage_dir.resolve().parent == releases_root:
+            failed_root = data_dir / ".failed_releases"
+            failed_root.mkdir(parents=True, exist_ok=True)
+            q_dst = failed_root / f"{stage_dir.name}_{int(time.time() * 1000)}"
+            if q_dst.exists():
+                shutil.rmtree(q_dst, ignore_errors=True)
+            _rename_retry_local(stage_dir, q_dst)
+            return True
+    except Exception:
+        return False
+    return not stage_dir.exists()
+
+
+def _ensure_current_json(target_dir: Path, ptr: dict[str, Any]) -> bool:
+    """Atomically write current.json in target_dir if missing or mismatched against committed ptr."""
+    cur_path = target_dir / "current.json"
+    needs_write = True
+    if cur_path.exists():
+        try:
+            cobj = json.loads(cur_path.read_text(encoding="utf-8"))
+            if (
+                isinstance(cobj, dict)
+                and cobj.get("run_id") == ptr.get("run_id")
+                and str(cobj.get("release_dir") or "").strip() == str(ptr.get("release_dir") or "").strip()
+                and str(cobj.get("as_of_date") or "").strip() == str(ptr.get("as_of_date") or "").strip()
+                and cobj.get("analyzed_count") == ptr.get("analyzed_count")
+            ):
+                needs_write = False
+        except Exception:
+            needs_write = True
+    if not needs_write:
+        return False
+    tmp_cur = target_dir / f".current_repair_{os.getpid()}.tmp"
+    tmp_cur.write_text(json.dumps(ptr, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_cur.replace(cur_path)
+    return True
+
+
 def reconcile_latest_mirror(
     data_dir: Path = DATA_DIR,
     latest_dir: Path | None = None,
     lock_path: Path | None = None,
     hold_lock: bool = True,
 ) -> bool:
-    """P0-3: 프로세스 강제 종료 후 재시작 시 활성 포인터(current_release.json)의 불변 릴리스와
-    data/latest/ 미러를 대조하고, 누락·불일치(두 rename 사이 종료 또는 포인터 직전 종료)를
-    발행 락 아래에서 자동 복구합니다."""
+    """P0-3 / Codex 6.3 R16 P0-2: 프로세스 강제 종료 후 재시작 시 활성 포인터(current_release.json)의
+    불변 릴리스(68/68 SHA-256 검증)를 기준으로 stage_dir 메타데이터(.uncommitted/current.json),
+    data/latest/ 미러, 잔존 승격 마커(.release_promoting)를 발행 락 아래에서 자동 복구합니다."""
     lat = latest_dir if latest_dir is not None else (data_dir / "latest")
     ptr_path = data_dir / "current_release.json"
     if not ptr_path.exists():
@@ -1129,6 +1277,8 @@ def reconcile_latest_mirror(
     if not active_dir.is_dir() or not (active_dir / "snapshot.json").exists():
         return False
     want_run_id = ptr.get("run_id")
+    if want_run_id is not None and (type(want_run_id) is not int or want_run_id <= 0):
+        return False
 
     lk = None
     if hold_lock:
@@ -1148,9 +1298,32 @@ def reconcile_latest_mirror(
             return False
         if not active_dir.is_dir() or not (active_dir / "snapshot.json").exists():
             return False
+        # Codex 6.3 R16 P0-2: Re-verify ALL 68 SHA-256 hashes of committed active_dir before finalizing markers or repairing latest!
+        if not _verify_release_dir_full_hashes(active_dir, expected_run_id=want_run_id, expected_rel_dir=rel_name):
+            return False
+
+        repaired_any = False
+        # Finalize active_dir metadata if post-commit crash/PermissionError left current.json missing or .uncommitted intact
+        try:
+            if _ensure_current_json(active_dir, ptr):
+                repaired_any = True
+        except OSError:
+            pass
+        act_uncomm = active_dir / ".uncommitted"
+        if act_uncomm.exists():
+            try:
+                _unlink_retry_local(act_uncomm)
+                repaired_any = True
+            except OSError:
+                pass
 
         needs_repair = False
-        if not lat.is_dir() or not (lat / "snapshot.json").exists() or not (lat / "release.json").exists():
+        if (
+            not lat.is_dir()
+            or not (lat / "snapshot.json").exists()
+            or not (lat / "release.json").exists()
+            or (lat / ".uncommitted").exists()
+        ):
             needs_repair = True
         else:
             cur_rel_name = ""
@@ -1173,9 +1346,13 @@ def reconcile_latest_mirror(
                     needs_repair = True
             if cur_rel_name != rel_name or (want_run_id is not None and cur_run_id != want_run_id):
                 needs_repair = True
+            if not needs_repair and not _verify_release_dir_full_hashes(
+                lat, expected_run_id=want_run_id, expected_rel_dir=rel_name
+            ):
+                needs_repair = True
 
         if not needs_repair:
-            return False
+            return repaired_any
 
         parent = lat.parent
         pid = os.getpid()
@@ -1188,6 +1365,9 @@ def reconcile_latest_mirror(
 
         try:
             shutil.copytree(active_dir, repair_stage)
+            rep_uncomm = repair_stage / ".uncommitted"
+            if rep_uncomm.exists():
+                _unlink_retry_local(rep_uncomm)
             (repair_stage / "current.json").write_text(
                 json.dumps(ptr, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
@@ -1222,12 +1402,189 @@ def reconcile_runtime_state(
     latest_dir: Path | None = None,
     hold_lock: bool = True,
 ) -> dict[str, Any]:
-    """기동·배치 시작 시 활성 포인터(current_release.json)를 기준으로 DB 이력과 latest/ 미러를 함께 수렴."""
+    """기동·배치 시작 시 활성 포인터(current_release.json)와 68/68 SHA-256 무결성을 기준으로
+    DB 이력, latest/ 미러, 잔존 .uncommitted/.release_promoting 마커, 미승격 스테이지를 함께 수렴."""
     ddir = data_dir if data_dir is not None else db_path.parent
     lat = latest_dir if latest_dir is not None else (ddir / "latest")
-    rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
-    repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=hold_lock)
-    return {"reconciled_run_id": rid, "mirror_repaired": repaired}
+
+    lk = None
+    if hold_lock:
+        lk = acquire_batch_lock(lock_path=ddir / "run_daily.lock")
+        if lk is None:
+            rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
+            return {"reconciled_run_id": rid, "mirror_repaired": False, "markers_cleaned": False}
+
+    markers_cleaned = False
+    try:
+        ptr_path = ddir / "current_release.json"
+        ptr_valid = False
+        ptr_obj: dict[str, Any] | None = None
+        ptr_rid: int | None = None
+        ptr_rel_name = ""
+        active_dir: Path | None = None
+
+        if ptr_path.exists():
+            try:
+                cand_ptr = json.loads(ptr_path.read_text(encoding="utf-8"))
+                if isinstance(cand_ptr, dict):
+                    cand_rel = str(cand_ptr.get("release_dir") or "").strip()
+                    cand_rid = cand_ptr.get("run_id")
+                    if (
+                        cand_rel
+                        and re.match(r"^[A-Za-z0-9_.-]+$", cand_rel)
+                        and (cand_rid is None or (type(cand_rid) is int and cand_rid > 0))
+                    ):
+                        cand_dir = ddir / "releases" / cand_rel
+                        if cand_dir.is_dir() and _verify_release_dir_full_hashes(
+                            cand_dir, expected_run_id=cand_rid, expected_rel_dir=cand_rel
+                        ):
+                            ptr_valid = True
+                            ptr_obj = cand_ptr
+                            ptr_rel_name = cand_rel
+                            ptr_rid = cand_rid
+                            active_dir = cand_dir
+            except Exception:
+                ptr_valid = False
+
+        rid = reconcile_active_release(db_path=db_path, data_dir=ddir)
+        repaired = reconcile_latest_mirror(data_dir=ddir, latest_dir=lat, hold_lock=False)
+
+        # Quarantine any uncommitted orphan stages in releases/ (NEVER touch committed active_dir!)
+        releases_root = ddir / "releases"
+        if releases_root.is_dir():
+            act_resolved = active_dir.resolve() if active_dir is not None else None
+            for sub in list(releases_root.iterdir()):
+                if not sub.is_dir():
+                    continue
+                if act_resolved is not None and sub.resolve() == act_resolved:
+                    continue
+                if (sub / ".uncommitted").exists():
+                    if _quarantine_uncommitted_stage(ddir, sub, db_path=db_path):
+                        markers_cleaned = True
+
+        # Reconcile .release_promoting marker(s) based on external commit pointer & verified integrity
+        pm_paths = list({(ddir / ".release_promoting").resolve(), (lat.parent / ".release_promoting").resolve()})
+        for pm_path in pm_paths:
+            if not pm_path.exists():
+                continue
+            pm_obj: dict[str, Any] = {}
+            try:
+                raw_pm = json.loads(pm_path.read_text(encoding="utf-8"))
+                if isinstance(raw_pm, dict):
+                    pm_obj = raw_pm
+            except Exception:
+                pm_obj = {}
+            pm_rid = pm_obj.get("run_id") if type(pm_obj.get("run_id")) is int and pm_obj.get("run_id") > 0 else None
+            pm_rel_dir = str(pm_obj.get("release_dir") or "").strip()
+
+            if ptr_valid and active_dir is not None and ptr_obj is not None:
+                # If promote_marker belonged to a DIFFERENT uncommitted run, quarantine it & its DB staging rows first
+                if pm_rid is not None and pm_rid != ptr_rid:
+                    if pm_rel_dir and re.match(r"^[A-Za-z0-9_.-]+$", pm_rel_dir):
+                        cand_fail = ddir / "releases" / pm_rel_dir
+                        if cand_fail.is_dir() and cand_fail.resolve() != active_dir.resolve():
+                            _quarantine_uncommitted_stage(ddir, cand_fail, run_id_hint=pm_rid, db_path=db_path)
+                    else:
+                        delete_staged_release_rankings(pm_rid, db_path=db_path)
+                # Clear promote_marker ONLY once active_dir & latest are clean and hash-verified!
+                active_clean = (
+                    not (active_dir / ".uncommitted").exists()
+                    and (active_dir / "current.json").exists()
+                    and _verify_release_dir_full_hashes(active_dir, expected_run_id=ptr_rid, expected_rel_dir=ptr_rel_name)
+                )
+                latest_clean = (
+                    lat.is_dir()
+                    and not (lat / ".uncommitted").exists()
+                    and (lat / "current.json").exists()
+                    and _verify_release_dir_full_hashes(lat, expected_run_id=ptr_rid, expected_rel_dir=ptr_rel_name)
+                )
+                if active_clean and latest_clean:
+                    try:
+                        _unlink_retry_local(pm_path)
+                        markers_cleaned = True
+                    except OSError:
+                        pass
+                    for orphan in lat.parent.glob(f".{lat.name}_*"):
+                        if orphan.is_dir():
+                            shutil.rmtree(orphan, ignore_errors=True)
+                    for tmp_c in list(active_dir.glob(".current_*.tmp")) + list(lat.glob(".current_*.tmp")):
+                        try:
+                            tmp_c.unlink()
+                        except OSError:
+                            pass
+            elif not ptr_path.exists():
+                # No external commit pointer: pre-commit crash or locked rollback recovery!
+                if pm_rid is not None:
+                    if pm_rel_dir and re.match(r"^[A-Za-z0-9_.-]+$", pm_rel_dir):
+                        cand_fail = ddir / "releases" / pm_rel_dir
+                        if cand_fail.is_dir():
+                            _quarantine_uncommitted_stage(ddir, cand_fail, run_id_hint=pm_rid, db_path=db_path)
+                    else:
+                        delete_staged_release_rankings(pm_rid, db_path=db_path)
+
+                # If latest holds uncommitted artifacts, restore backup if available, else remove uncommitted latest!
+                lat_is_uncommitted = lat.exists() and (
+                    (lat / ".uncommitted").exists()
+                    or not (lat / "current.json").exists()
+                    or not _verify_release_dir_full_hashes(lat)
+                )
+                if lat_is_uncommitted:
+                    backup_cand = lat.parent / f".{lat.name}_backup_{pm_rid}" if pm_rid is not None else None
+                    tmp_rm = lat.parent / f".{lat.name}_recover_rm_{os.getpid()}"
+                    if backup_cand is not None and backup_cand.is_dir() and not (backup_cand / ".uncommitted").exists():
+                        try:
+                            if tmp_rm.exists():
+                                shutil.rmtree(tmp_rm, ignore_errors=True)
+                            _rename_retry_local(lat, tmp_rm)
+                            _rename_retry_local(backup_cand, lat)
+                            shutil.rmtree(tmp_rm, ignore_errors=True)
+                            repaired = True
+                        except Exception:
+                            pass
+                    else:
+                        try:
+                            if tmp_rm.exists():
+                                shutil.rmtree(tmp_rm, ignore_errors=True)
+                            _rename_retry_local(lat, tmp_rm)
+                            shutil.rmtree(tmp_rm, ignore_errors=True)
+                        except Exception:
+                            shutil.rmtree(lat, ignore_errors=True)
+                        if lat.exists():
+                            # Still locked: strip release.json/current.json so it can NEVER verify cleanly
+                            for mfn in ("release.json", "current.json"):
+                                mp = lat / mfn
+                                if mp.exists():
+                                    try:
+                                        _unlink_retry_local(mp)
+                                    except OSError:
+                                        pass
+                        else:
+                            repaired = True
+
+                # Clear promote_marker ONLY when uncommitted latest is completely removed or validly restored!
+                lat_safe_now = (not lat.exists()) or (
+                    not (lat / ".uncommitted").exists()
+                    and (lat / "current.json").exists()
+                    and _verify_release_dir_full_hashes(lat)
+                )
+                if lat_safe_now:
+                    try:
+                        _unlink_retry_local(pm_path)
+                        markers_cleaned = True
+                    except OSError:
+                        pass
+
+        # Clean stale temporary pointer files
+        for tmp_p in ddir.glob(".current_release_*.tmp"):
+            try:
+                tmp_p.unlink()
+            except OSError:
+                pass
+
+        return {"reconciled_run_id": rid, "mirror_repaired": repaired, "markers_cleaned": markers_cleaned}
+    finally:
+        if lk is not None:
+            release_batch_lock(lk)
 
 
 def get_active_rankings(

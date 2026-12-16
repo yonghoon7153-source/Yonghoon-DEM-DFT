@@ -1394,15 +1394,18 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
                 "analyzed_count": len(codes),
                 "corp_liquid_count": len(codes),
                 "is_intraday_snapshot": False,
+                "weekly_surge_threshold": 10.0,
+                "weekly_surge_count": 0,
             },
             "tabs": {
-                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
-                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "weekly_surge": [],
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": as_of_override if (i == 0 and as_of_override) else "2026-12-16", "close": 10000, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": as_of_override if (i == 0 and as_of_override) else "2026-12-16", "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
@@ -1412,7 +1415,7 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
             lv = last_vol if idx_c == 0 else 1000
             cv = chart_v if idx_c == 0 else 1000
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
+                "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "ret_1w_raw": 2.0, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": ao, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
             }
         (sdir / "featured_details.json").write_text(
@@ -1500,15 +1503,18 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
                 "analyzed_count": len(codes),
                 "corp_liquid_count": len(codes),
                 "is_intraday_snapshot": intraday_flag,
+                "weekly_surge_threshold": 10.0,
+                "weekly_surge_count": 0,
             },
             "tabs": {
-                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
-                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "weekly_surge": [],
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
         (sdir / "stocks_index.json").write_text(
-            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": "2026-12-16", "close": 10000, "fin_score": 4, "rebound_score": 5} for c in codes]}),
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": [{"code": c, "as_of": "2026-12-16", "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5} for c in codes]}),
             encoding="utf-8",
         )
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
@@ -1518,7 +1524,7 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
             lv = last_vol_override if (idx_c == 0 and last_vol_override is not None) else 1500
             cv = chart_v_override if (idx_c == 0 and chart_v_override is not None) else 1500
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "ret_1w_raw": 2.0, "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": cd, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv}],
             }
         (sdir / "featured_details.json").write_text(
@@ -1650,20 +1656,23 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
             "analyzed_count": len(codes) if analyzed_val is None else analyzed_val,
             "corp_liquid_count": len(codes),
             "is_intraday_snapshot": intraday_flag,
+            "weekly_surge_threshold": 10.0,
+            "weekly_surge_count": 0,
         }
         if include_run_id:
             meta["run_id"] = meta_run_id
         snap = {
             "meta": meta,
             "tabs": {
-                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
-                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "weekly_surge": [],
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        items = [{"code": c, "as_of": as_of, "close": 10000, "fin_score": 4, "rebound_score": 5} for c in codes]
+        items = [{"code": c, "as_of": as_of, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5} for c in codes]
         if add_dup_item:
-            items.append({"code": codes[0], "as_of": as_of, "close": 10000, "fin_score": 4, "rebound_score": 5})
+            items.append({"code": codes[0], "as_of": as_of, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5})
         idx_cnt = len(items) if idx_count_override is None else idx_count_override
         (sdir / "stocks_index.json").write_text(
             json.dumps({"as_of_date": as_of, "release_tag": tag, "count": idx_cnt, "items": items}),
@@ -1673,7 +1682,7 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
         shards = {f"{bi:02d}": {} for bi in range(64)}
         for c in codes:
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
+                "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "ret_1w_raw": 2.0, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": as_of, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
             }
         (sdir / "featured_details.json").write_text(
@@ -1770,28 +1779,31 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
                 "run_id": 108, "as_of_date": "2026-12-16", "quotes_updated_at": "2026-12-16 15:46",
                 "release_tag": tag, "analyzed_count": len(codes), "corp_liquid_count": len(codes),
                 "is_intraday_snapshot": False,
+                "weekly_surge_threshold": 10.0,
+                "weekly_surge_count": 0,
             },
             "tabs": {
-                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": tab_close if i == 0 else 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
-                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": tab_close if i == 0 else 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "change_1d": 1.0, "ret_1w": 2.0, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+                "weekly_surge": [],
             },
         }
         (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        idx_items = [{"code": c, "as_of": "2026-12-16", "close": idx_close if i == 0 else 10000, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]
+        idx_items = [{"code": c, "as_of": "2026-12-16", "close": idx_close if i == 0 else 10000, "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes)]
         if drop_idx_close:
             del idx_items[0]["close"]
         (sdir / "stocks_index.json").write_text(
             json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": idx_items}),
             encoding="utf-8",
         )
-        feat_d = {"code": codes[0], "release_tag": tag} if strip_feat else {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "last_vol": 1500, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}]}
+        feat_d = {"code": codes[0], "release_tag": tag} if strip_feat else {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "change_1d": 1.0, "ret_1w": 2.0, "ret_1w_raw": 2.0, "last_vol": 1500, "fin_score": 4, "rebound_score": 5, "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}]}
         (sdir / "featured_details.json").write_text(json.dumps({codes[0]: feat_d}), encoding="utf-8")
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
         shards = {f"{bi:02d}": {} for bi in range(64)}
         for i, c in enumerate(codes):
             dc = detail_close if i == 0 else 10000
             shards[detail_bucket(c)][c] = {
-                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
+                "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "change_1d": 1.0, "ret_1w": 2.0, "ret_1w_raw": 2.0, "last_vol": 1500, "fin_score": 4, "rebound_score": 5,
                 "chart": [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
             }
         for bk, mp in shards.items():
@@ -1832,7 +1844,7 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
         run_daily._promote_release(s4, tmp_path / "l4" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn4, db_path=tdb)
         assert False, "Expected RuntimeError on featured_details close mismatch!"
     except RuntimeError as exc:
-        assert "featured↔상세 close 불일치" in str(exc)
+        assert "featured↔상세" in str(exc) and "close" in str(exc)
 
     # 4b) R13 P1-1: Missing close in stocks_index -> BLOCKED!
     s4b = tmp_path / "st_idx_drop_close"
@@ -1850,7 +1862,7 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
         run_daily._promote_release(s4c, tmp_path / "l4c" / "latest", run_id=108, as_of_date="2026-12-16", snapshot=sn4c, db_path=tdb)
         assert False, "Expected RuntimeError when featured_details is stripped!"
     except RuntimeError as exc:
-        assert "featured 필수 필드 누락" in str(exc)
+        assert "featured↔상세 불일치" in str(exc)
 
     # 5) Clean consistent stage -> PROMOTES CLEANLY!
     s5 = tmp_path / "st_clean"
@@ -1942,3 +1954,187 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
             assert False, f"Expected RuntimeError for R14/R15 case {label}!"
         except RuntimeError:
             pass
+
+
+def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_guards(tmp_path):
+    """gpt-6.3-astra R16 P1-1/P1-2/P1-3:
+    - DB stage_release_rankings() 엄격 int rank(True/1.9/'1' 거부) & stocks_index 공백 코드 거부
+    - 샤드 ret_1w 삭제, featured_details 단독 ret_1w 변조, weekly_surge change_1d 삭제 차단
+    - weekly_surge_threshold(-100) 조작, ret_1w_raw<임계치 변조, 중복 rank, 급등주 마지막 행 누락 차단."""
+    import json
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    codes = [f"{500000 + i:06d}" for i in range(505)]
+    tdb = tmp_path / "r16.db"
+    db.init_db(tdb)
+    with db.get_conn(tdb) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(c, f"종목{i}", "KOSPI", "반도체", 12000 if i < 12 else 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
+        )
+
+    # P1-1(a): Direct db.stage_release_rankings() MUST reject bool/float/str rank!
+    for bad_rk in (True, 1.9, "1"):
+        try:
+            db.stage_release_rankings(
+                112,
+                "2026-12-16",
+                {
+                    "top30": [{"code": codes[0], "rank": bad_rk, "fin_score": 4, "rebound_score": 5, "close": 12000}],
+                    "top100": [{"code": codes[0], "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 12000}],
+                },
+                db_path=tdb,
+            )
+            assert False, f"Expected ValueError for non-int DB rank={bad_rk!r}"
+        except ValueError:
+            pass
+    # Also reject non-int rank on top100 and bool run_id
+    for bad_call in (
+        lambda: db.stage_release_rankings(112, "2026-12-16", {"top30": [{"code": codes[0], "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 12000}], "top100": [{"code": codes[0], "rank": True, "fin_score": 4, "rebound_score": 5, "close": 12000}]}, db_path=tdb),
+        lambda: db.stage_release_rankings(True, "2026-12-16", {"top30": [], "top100": []}, db_path=tdb),
+    ):
+        try:
+            bad_call()
+            assert False, "Expected ValueError"
+        except ValueError:
+            pass
+    with db.get_conn(tdb) as conn:
+        assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 112").fetchone()[0] == 0
+
+    def _mk_r16_stage(sdir):
+        """Valid full-market stage with 12 eligible weekly_surge stocks (ret_1w >= 15%, threshold=15.0)."""
+        sdir.mkdir(parents=True, exist_ok=True)
+        ddir = sdir / "details"
+        ddir.mkdir(exist_ok=True)
+        tag = "run112_20261216190000"
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        idx_items = []
+        surge_rows = []
+        for i, c in enumerate(codes):
+            is_s = i < 12
+            ret_raw = round(35.0 - i * 1.5, 4) if is_s else (-20.3 if i == 12 else 2.0)
+            ret_1w = round(ret_raw, 1)
+            close_px = 12000 if is_s else 10000
+            prev5_px = round(close_px / (1.0 + ret_raw / 100.0), 4)
+            chart = [
+                {"d": f"2026-12-{10 + k:02d}", "o": prev5_px, "h": prev5_px, "l": prev5_px, "c": prev5_px, "v": 1500}
+                for k in range(5)
+            ] + [{"d": "2026-12-16", "o": close_px, "h": close_px, "l": close_px, "c": close_px, "v": 1500}]
+            det = {
+                "code": c, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체",
+                "release_tag": tag, "as_of": "2026-12-16",
+                "close": close_px, "change_1d": 1.0, "ret_1w": ret_1w, "ret_1w_raw": ret_raw,
+                "last_vol": 1500, "avg_tval20": 2_000_000_000, "median_tval20": 1_500_000_000,
+                "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False,
+                "is_low_liquidity": False, "has_price_discontinuity": False,
+                "fin_score": 4, "rebound_score": 5, "chart": chart,
+            }
+            shards[detail_bucket(c)][c] = det
+            idx_items.append({
+                "code": c, "as_of": "2026-12-16", "close": close_px,
+                "change_1d": 1.0, "ret_1w": ret_1w, "fin_score": 4, "rebound_score": 5,
+            })
+            if is_s:
+                surge_rows.append({
+                    "code": c, "rank": i + 1, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체",
+                    "close": close_px, "change_1d": 1.0, "ret_1w": ret_1w, "fin_score": 4, "rebound_score": 5,
+                })
+        snap = {
+            "meta": {
+                "run_id": 112, "as_of_date": "2026-12-16", "quotes_updated_at": "2026-12-16 15:46",
+                "release_tag": tag, "analyzed_count": len(codes), "corp_liquid_count": len(codes),
+                "is_intraday_snapshot": False,
+                "weekly_surge_threshold": 15.0, "weekly_surge_count": len(surge_rows),
+            },
+            "tabs": {
+                "top30": [{"code": c, "rank": i + 1, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체", "close": 12000 if i < 12 else 10000, "change_1d": 1.0, "ret_1w": round(35.0 - i * 1.5, 1) if i < 12 else (-20.3 if i == 12 else 2.0), "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체", "close": 12000 if i < 12 else 10000, "change_1d": 1.0, "ret_1w": round(35.0 - i * 1.5, 1) if i < 12 else (-20.3 if i == 12 else 2.0), "fin_score": 4, "rebound_score": 5} for i, c in enumerate(codes[:100])],
+                "weekly_surge": surge_rows,
+            },
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (sdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": "2026-12-16", "release_tag": tag, "count": len(codes), "items": idx_items}),
+            encoding="utf-8",
+        )
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
+            encoding="utf-8",
+        )
+        (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
+        for bk, mp in shards.items():
+            (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap
+
+    # Clean control promotes cleanly!
+    s_ctrl = tmp_path / "st_ctrl"
+    sn_ctrl = _mk_r16_stage(s_ctrl)
+    man = run_daily._promote_release(s_ctrl, tmp_path / "l_ctrl" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn_ctrl, db_path=tdb)
+    assert man["run_id"] == 112
+
+    # All 8 R16 P1-1 / P1-2 / P1-3 adversarial corruptions MUST be blocked!
+    def _corrupt_and_assert_blocked(name: str, mutator):
+        sd = tmp_path / f"st_r16_{name}"
+        sn = _mk_r16_stage(sd)
+        mutator(sd, sn)
+        (sd / "snapshot.json").write_text(json.dumps(sn), encoding="utf-8")
+        try:
+            run_daily._promote_release(sd, tmp_path / f"l_r16_{name}" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn, db_path=tdb)
+            assert False, f"Expected RuntimeError for R16 corruption {name}!"
+        except RuntimeError:
+            pass
+
+    def _m_idx_padded(sd, sn):
+        idx = json.loads((sd / "stocks_index.json").read_text(encoding="utf-8"))
+        idx["items"][0]["code"] = f" {codes[0]} "
+        (sd / "stocks_index.json").write_text(json.dumps(idx), encoding="utf-8")
+
+    def _m_shard_del_ret1w(sd, sn):
+        sp = sd / "details" / f"{detail_bucket(codes[0])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        del mp[codes[0]]["ret_1w"]
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+        sn["tabs"]["weekly_surge"][0]["ret_1w"] = 99.9
+
+    def _m_feat_only_ret1w(sd, sn):
+        ft = json.loads((sd / "featured_details.json").read_text(encoding="utf-8"))
+        ft[codes[0]]["ret_1w"] = -99.9
+        (sd / "featured_details.json").write_text(json.dumps(ft), encoding="utf-8")
+
+    def _m_surge_del_chg1d(sd, sn):
+        del sn["tabs"]["weekly_surge"][0]["change_1d"]
+
+    def _m_thr_neg100(sd, sn):
+        sn["meta"]["weekly_surge_threshold"] = -100.0
+        sn["tabs"]["weekly_surge"].append({
+            "code": codes[12], "rank": 13, "name": "종목12", "market": "KOSPI", "sector": "반도체",
+            "close": 10000, "change_1d": 1.0, "ret_1w": -20.3, "fin_score": 4, "rebound_score": 5,
+        })
+        sn["meta"]["weekly_surge_count"] = 13
+
+    def _m_ret_raw_1499(sd, sn):
+        sp = sd / "details" / f"{detail_bucket(codes[11])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        mp[codes[11]]["ret_1w_raw"] = 14.99
+        mp[codes[11]]["ret_1w"] = 15.0
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+        sn["tabs"]["weekly_surge"][11]["ret_1w"] = 15.0
+
+    def _m_surge_dup_rank(sd, sn):
+        sn["tabs"]["weekly_surge"][1]["rank"] = 1
+
+    def _m_surge_drop_last(sd, sn):
+        sn["tabs"]["weekly_surge"].pop()
+
+    for cname, mfn in (
+        ("idx_padded_code", _m_idx_padded),
+        ("shard_del_ret1w", _m_shard_del_ret1w),
+        ("feat_only_ret1w", _m_feat_only_ret1w),
+        ("surge_del_chg1d", _m_surge_del_chg1d),
+        ("thr_neg100_loser", _m_thr_neg100),
+        ("ret_raw_1499", _m_ret_raw_1499),
+        ("surge_dup_rank", _m_surge_dup_rank),
+        ("surge_drop_last", _m_surge_drop_last),
+    ):
+        _corrupt_and_assert_blocked(cname, mfn)

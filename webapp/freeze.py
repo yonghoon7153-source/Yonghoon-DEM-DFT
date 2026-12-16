@@ -113,10 +113,11 @@ def build_dist() -> Path:
     try:
         # Codex 6.3 R11/R12/R15 P0-1: When external pointer is absent, block build during active promotion
         # (.release_promoting) AND validate LATEST_DIR manifest & hashes FIRST!
+        eff_lat = C._effective_latest_dir()
         if not (C.DATA_DIR / "current_release.json").exists():
-            if (C.DATA_DIR / ".release_promoting").exists() or (C.LATEST_DIR.parent / ".release_promoting").exists():
+            if (C.DATA_DIR / ".release_promoting").exists() or (eff_lat.parent / ".release_promoting").exists():
                 raise SystemExit("정적 빌드 실패: 릴리스 승격 진행 중(.release_promoting)으로 빌드 중단")
-            ok_lat, lat_rid, lat_msg = C.verify_release_manifest(C.LATEST_DIR, check_hashes=True)
+            ok_lat, lat_rid, lat_msg = C.verify_release_manifest(eff_lat, check_hashes=True)
             if not ok_lat:
                 raise SystemExit(f"정적 빌드 실패: latest 매니페스트/SHA-256 무결성 검증 실패 ({lat_msg})")
         else:
