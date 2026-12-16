@@ -699,3 +699,24 @@ A="--job $J --dir $D --stage 02_open_relax --at 2026-12-15T19:15 --late 2026-12-
   ema_state_dict 153 키 (+ n_averaged int64 · `module.` 뗀 같은 키 152) · 패키지 Jd.pt `b4059c45…` (list 12 · float64) · wigner `f431b4f9…` (하네스 venv 와 같음) · 판 python 3.11.15 · torch 2.8.0 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6.
   ⇒ 체크포인트 Jd 가 float64 → (b) 없이는 '결박 통과 · 봉인 전 거부' 꼴 (§28 ⓒ) · 합성 체크포인트 구조와 같다.
 - 다음: 고침 구현 (H 패치 위) → 진짜 로더 하네스 (실물과 같은 꼴의 합성 체크포인트) · selftest · 변이 → kgy V1 블록 (tmux · GPU 문턱 · 판 · 체크포인트 해시 고정 · 가짜 홈 시험) → GL 요청서 (Codex · agy 같은 프롬프트 · F 고침 + 이 고침 + kgy 블록).
+
+### 28-2. 가중치 증명 규칙 구현 · kgy V1 블록 (에이전트 둘 · 12-16 · 메인 세션 검토 · ⛔ GL 반박 전)
+
+- **`tools/wad/relax_uma_d3.py`** (H 패치 위 · sha256 `a34b7dbc31d06b42…`) — 결정 `D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule` 구현:
+  ① 보조 파일 둘 2.21.0 sha256 고정 (다르면 파일마다 거부 · 문구는 상대 경로만) · fairchem 판 ≠ 2.21.0 이면 결박 거부 /
+  ② (a) 최상위 = `MLIPInferenceCheckpoint` (모듈 · 이름 · dataclass 칸 넷 · 모듈 파일 = 패키지 안 `units/mlip_unit/api/inference.py`) · 닮은꼴 클래스 · 칸이 더 붙은 인스턴스 거부 · 가중치 칸 둘만 읽기 추적 /
+  ③ (b) `backbone.Jd_0..2` (ema `module.` 접두) 만 float32 로 맞춘 바이트가 같아야 통과 · 두 dtype 과 비교 dtype 기록 · 결박과 봉인 전 검사 둘 다 · 게이트가 읽는 칸 = `jd_value_rule` (기록만 하는 칸 = `checkpoint_container` · `jd_value_rule_checks`).
+- ⚠ **구현 중 찾은 P0 (고침)**: fairchem 2.21.0 의 학습 → 추론 체크포인트 변환 (`dcp_to_torch_save`) 은 설정 칸의 list 를 OmegaConf `ListConfig` · `DictConfig` 로 남긴다 —
+  첫 구현은 설정 칸이 순수 메타데이터가 아니면 거부해서, 실물이 이 길로 만들어졌다면 **다시 결박 거부**였다. 고침: 정확히 그 두 클래스만 `OmegaConf.to_container(resolve=False · enum 이름)` 로 편 뒤 지문 · 편 노드 수 기록 · 편 뒤에도 순수가 아니거나 펴기가 실패하면 거부 (진짜 변환 함수로 만든 합성 체크포인트로 결박 → 예측 → 봉인 전 통과 · 펴기를 끈 변이는 거부).
+- **kgy V1 블록** `kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md` — 실행기 `tools/wad/run_gb_theta_uma_kgy.sh` (`--check` · `--run` · Slurm 없음 · tmux `gbthv1` · 한도 2 시간) · 핀 생성기 `tools/wad/theta_v1_kgy_pins.py` (`--write` → `--check` 0) · 감시 `watch_gb_theta_uma_ibb.sh --kgy <ID>` · 시험 `tools/wad/test_theta_v1_kgy_block.sh`.
+  판 다섯 (python 3.11.15 · torch 2.8.0 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6) · 체크포인트 정확히 하나 · sha256 `07068e9c…` · GPU 문턱 (보이는 카드 한 장 · 이름 3090 · 합계 ≤ 8,000 MiB · 계산 프로세스마다 < 1,024 MiB · N/A 면 거부) 을 `--check` · 시작 · 드라이버 직전 세 번 본다.
+  은퇴한 ibb 블록 시험은 지우지 않고 **핀한 판을 git blob 에서 꺼내 재생** (관계없는 relax 변경으로 빨개지지 않음 · blob 없으면 exit 2).
+- **메인 재실행** (12-16 · 메인 트리 · 핀 다시 씀 뒤): relax selftest 253/253 (시스템 python · torch · omegaconf 갈래 미검 표시) · 255/255 (venv · fairchem 2.21.0) · gb_theta_uma selftest 355/355 · 핀 생성기 30/30 · 핀 `--check` 0 · 실행기 54/54 · 감시 159/159 · kgy 블록 시험 127/127 · 은퇴 ibb 블록 시험 92/92 (핀한 판 재생) · **진짜 로더 하네스 27/27** (fairchem 2.21.0 venv · 메인 트리 도구 · 끝난 뒤 패키지 보조 파일 sha = 고정값) · kb lint 0 errors
+  · 변이는 에이전트 기록 (같은 파일 sha): 새 가드 selftest 57/57 · 진짜 로더 27/27 빨강 · 블록 72/72 · 실행기 54/54 · 생성기 18/18 빨강 · gb_theta_uma 182/190 (초록 8 = 옛 그대로 m67 · m68 · m107 · m113 · m114 · m116 · m117 · m118) — 메인은 변이를 다시 돌리지 않았다 (같은 sha · 시간 · 반박에서 다시 본다).
+- **결정 원문과 다른 곳 — ⏳ 사용자 결정**: 일반 dict 최상위를 옛 dict 경로로 받는다 (결정 ② *'한 종류만 받는다 · 다른 형 … 거부'* 와 다름 · 판 · 보조 파일 고정은 걸림 · Jd 규칙은 안 걸림).
+  진짜 2.21.0 로더는 dict 최상위에서 결박 전에 멈춘다 (`AttributeError model_config` · 하네스 `plain_dict_top`) → 운영에서는 닿지 않음 · fairchem 없는 python 의 가짜 UMA 시험이 이 길을 쓴다.
+  권고: 지금 꼴로 두고 결정 개정으로 적기 + GL 에 '운영에서 닿지 않음' 주장 확인 요청 (원문대로 막으면 가짜 UMA 시험 대부분을 클래스 꼴로 옮겨야 함 · relax · θ 둘 다).
+- **결정보다 엄격하게 한 것**: 설정 칸을 펴지 못하거나 편 뒤 순수가 아니면 거부 (지문을 낼 수 없어서) · Jd 규칙은 활성 원 키 = 체크포인트 원 키일 때만 · 판 검사는 dict 최상위에도.
+- **증명 못 한 것**: CUDA 전용 경로 (다른 파일을 torch.load 하면 지금처럼 거부) · GPU 에서 float64 → float32 가 CPU 와 같은지 (다르면 봉인 전 거부 — 조용히 통과 안 함) · **실물 uma-s-1p1 설정 칸 꼴** (→ kgy 검사용 프로브 · CPU · 형만 · 값 안 찍음 · 600 초 자동 종료) · 실물 1.17 GB 로 결박.
+- 회수 커밋 작성자 = 자리표시 `gbthv1 <gbthv1@localhost>` (ibb θ V1 블록과 같은 꼴 · 기계 신원을 쓰지 않음 · 메인 세션 결정).
+- 다음: kgy 설정 칸 프로브 (사용자 · 검사용) → dict 최상위 결정 (사용자) → **GL 요청서** (Codex · agy 같은 글 · F 고침 11 문 · 이 고침 · kgy 블록) → 둘 다 GO → kgy 제출 블록 (§2) · 412113 은 다시 내지 않는다.

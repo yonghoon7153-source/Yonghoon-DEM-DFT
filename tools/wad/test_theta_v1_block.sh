@@ -12,7 +12,8 @@
 # 가짜: HOME · bare origin (claude/friendly-meitner-lldvar) · squeue · sacct · sbatch · uma python (= 시스템 python3 + ase LJ · CPU) ·
 #   nvidia-smi · hostname · UMA 체크포인트 (HF 캐시 꼴 링크) · 판정 흐름 시험 (j*) 의 python3 (v1-judge 종료 코드만 흉내)
 # 진짜: bash · coreutils · git · sha256sum · 실행기 run_gb_theta_uma_ibb.sbatch · 드라이버 gb_theta_uma.py (v1-run · v1-judge) ·
-#   감시 watch_gb_theta_uma_ibb.sh — 저장소 파일 그대로 가짜 origin 에 넣는다
+#   감시 watch_gb_theta_uma_ibb.sh — 저장소 파일 그대로 가짜 origin 에 넣는다. ⏹ 2026-12-16 은퇴 블록 (V1 은 kgy 블록 · θ 개정 4):
+#   코드 여섯 (실행기 · 드라이버 · 모듈 넷) 은 제출 블록이 핀한 판 — 지금 파일이 핀과 다르면 git blob 으로 재생 (아래 PINNED_BLOBS · 얕은 클론이면 exit 2)
 # 못 하는 것: 진짜 Slurm (--export 전달 · 큐 · 시간 한도 · 장 배정) · 진짜 UMA · GPU · fairchem 체크포인트 로드 · ibb 인증 · push 자격 증명 ·
 #   진짜 체크포인트 경로가 봉인에서 ~ 로 줄어드는지 (LJ 라 안 읽음 · 링크 홈은 s21 · e03 · e03p 가 실제 경로 셸 길만 본다) · 진짜 UMA 봉인의 v1-judge 통과 / 못 넘음 — 가짜 LJ 봉인은 v1-judge 가
 #   거부한다 (끝-끝은 그 거부까지 · 종료 0 / 1 길은 가짜 python3 로 블록 흐름만 본다)
@@ -40,16 +41,38 @@ T=$(cd "$(mktemp -d "${TMPDIR:-/tmp}/thv1.XXXXXX")" && pwd -P)
 trap '[ "${KEEP:-0}" = 1 ] && echo "  (임시 폴더 남김: $T)" || { chmod -R u+w "$T" 2>/dev/null; rm -rf "$T"; }' EXIT
 G() { "$GITR" -c user.name=t -c user.email=t@t "$@"; }
 
-# ── 가짜 origin: 블록 · 실행기 · 드라이버 · 감시 · v1-judge 가 읽는 저장소 파일만 (그대로 복사)
+# ── 은퇴 블록 재생 (2026-12-16 · θ 개정 4 — V1 은 kgy 블록 kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md 가 맡는다):
+#   이 블록 셋은 더 안 고친다. 코드 여섯은 '제출 블록이 핀한 판' 으로 가짜 origin 에 넣는다 — 지금 파일 sha256 = 핀이면 그 파일 ·
+#   다르면 (결박 고침 등으로 바뀜) 아래 git blob (12-16 에 핀 sha256 과 대조한 개체) · blob 이 없으면 (얕은 클론) 멈춘다 (exit 2 · fetch --deepen).
+#   그래서 이 시험은 '은퇴 블록이 자기가 핀한 코드로 도는가' 를 본다 — 지금 코드가 바뀌어도 빨개지지 않고, 블록 · 핀이 바뀌면 빨개진다.
+#   감시 스크립트는 핀 밖이라 지금 판 (ibb 화면은 그대로 — --kgy 를 넓혀도 같은지 이 시험이 본다).
+PINNED="run_gb_theta_uma_ibb.sbatch gb_theta_uma.py relax_uma_d3.py gb_csl_bicrystal.py gb_rigid_separation.py se_sym_slab.py"
+PINNED_BLOBS="run_gb_theta_uma_ibb.sbatch:4564cbe259f33d4ece0a0da59c0148038e9a3be0 gb_theta_uma.py:6f90a9589e15c2b3e68806432f417fd2c6e814bb
+relax_uma_d3.py:1ef5bf338f392d33de6232280df6a9b63c61fdc3 gb_csl_bicrystal.py:e1299f403688f3f3020e8aaa759706ef05f8d91c
+gb_rigid_separation.py:c4353e889a250ab238e9658202f42e66913d858f se_sym_slab.py:31576c70aa6c35673252d79f748a0ee934a10dc3"
+REPLAYED=""
+pin_of() { grep -oE "[0-9a-f]{64}  tools/wad/${1//./\\.}\"" <<< "$SUB0" | head -1 | cut -c1-64; }   # 블록 ③ 의 "<sha>  tools/wad/<파일>" 한 칸
+pinned_copy() {  # pinned_copy <파일> <목적> — 핀 판을 쓴다 (지금 파일 = 핀이면 그것 · 아니면 blob) · blob 에서 온 파일은 REPLAYED 에
+  local f=$1 dst=$2 pin b
+  pin=$(pin_of "$f"); [[ $pin =~ ^[0-9a-f]{64}$ ]] || { echo "⛔ 제출 블록에 tools/wad/$f 핀이 없다"; return 1; }
+  if [ "$(sha256sum < "$REPO/tools/wad/$f" | cut -c1-64)" = "$pin" ]; then cp "$REPO/tools/wad/$f" "$dst"; return; fi
+  b=$(tr ' ' '\n' <<< "$PINNED_BLOBS" | sed -n "s/^$f://p")
+  "$GITR" -C "$REPO" cat-file -e "${b:-x}" 2>/dev/null ||
+    { echo "⛔ tools/wad/$f 가 핀과 다르고 핀 판 blob (${b:-표에 없음}) 을 못 찾는다 — git -C <저장소> fetch --deepen=500 (또는 --unshallow) 뒤 다시"; return 2; }
+  "$GITR" -C "$REPO" cat-file blob "$b" > "$dst" && [ "$(sha256sum < "$dst" | cut -c1-64)" = "$pin" ] ||
+    { echo "⛔ tools/wad/$f blob ${b:0:12} 의 sha256 ≠ 블록 핀"; return 1; }
+  REPLAYED="$REPLAYED $f"
+}
+
+# ── 가짜 origin: 블록 · 실행기 · 드라이버 · 감시 · v1-judge 가 읽는 저장소 파일만 (코드 여섯은 핀 판 · 나머지는 그대로 복사)
 mkorigin() {
   local S=$T/src f
   rm -rf "$S"; mkdir -p "$S/tools/wad" "$S/$INP" "$S/$RAW" "$S/db/properties" "$S/kb"
   cp "$REPO/.gitignore" "$S/" && cp "$REPO/$INP"/* "$S/$INP/" || return 1
   cp "$REPO/$RAW"/[0-9][0-9]_*.in "$REPO/$RAW/manifest.json" "$REPO/$RAW/SHA256SUMS" "$S/$RAW/" || return 1
   cp "$REPO/$CARD" "$REPO/$RES.json" "$REPO/${RES}_points.csv" "$S/db/properties/" || return 1
-  for f in run_gb_theta_uma_ibb.sbatch gb_theta_uma.py relax_uma_d3.py gb_csl_bicrystal.py gb_rigid_separation.py se_sym_slab.py watch_gb_theta_uma_ibb.sh; do
-    cp "$REPO/tools/wad/$f" "$S/tools/wad/" || return 1
-  done
+  for f in $PINNED; do pinned_copy "$f" "$S/tools/wad/$f" || return 1; done
+  cp "$REPO/tools/wad/watch_gb_theta_uma_ibb.sh" "$S/tools/wad/" || return 1
   printf '# open_items (가짜 · 시험)\n' > "$S/kb/open_items.md"
   "$GITR" -C "$S" init -q -b "$BR" && "$GITR" -C "$S" add -A && G -C "$S" commit -q -m "fake base" && "$GITR" clone -q --bare "$S" "$T/origin.git"
 }
@@ -535,20 +558,20 @@ fi
 # ───────────────────────────── 구조 (블록 글 · 문서)
 CUR=""
 pin_in() { local h; h=$(sha256sum < "$REPO/$1" | cut -c1-64); grep -qF "$h  $2" <<< "$3"; }
-pins_ok() {
-  local f
+pins_ok() {  # 입력 핀 = 지금 저장소 (봉인된 1 단계 입력 — 안 바뀐다) · 코드 핀 여섯 = 가짜 origin 의 판 (지금 파일 또는 핀 blob — 은퇴 블록 재생) · 회수 블록 드라이버 핀 = 제출 블록 것
+  local f p
   pin_in "$INP/manifest.json" manifest.json "$SUB0" && pin_in "$INP/SHA256SUMS" SHA256SUMS "$SUB0" &&
   pin_in "$INP/manifest.json" manifest.json "$FET0" && pin_in "$INP/SHA256SUMS" SHA256SUMS "$FET0" || return 1
-  for f in run_gb_theta_uma_ibb.sbatch gb_theta_uma.py relax_uma_d3.py gb_csl_bicrystal.py gb_rigid_separation.py se_sym_slab.py; do
-    pin_in "tools/wad/$f" "tools/wad/$f" "$SUB0" || return 1
+  for f in $PINNED; do
+    p=$(pin_of "$f"); [[ $p =~ ^[0-9a-f]{64}$ ]] && [ "$(sha256sum < "$T/src/tools/wad/$f" | cut -c1-64)" = "$p" ] || return 1
   done
-  f=$(sha256sum < "$REPO/tools/wad/gb_theta_uma.py" | cut -c1-64)
+  f=$(pin_of gb_theta_uma.py)
   grep -qF " · 드라이버 sha256 $f'" <<< "$FET0" && grep -qF "\"driver_sha256\": \"$f\"" <<< "$FET0"
 }
-gk_ok() {  # 입력 핀 = 드라이버 STAGE1_* · 코드 핀 넷 + SHA256SUMS = GK pins.json
+gk_ok() {  # 입력 핀 = (핀 판) 드라이버 STAGE1_* · 코드 핀 넷 + SHA256SUMS = GK pins.json
   local m s
-  m=$(grep -oE 'STAGE1_MANIFEST_SHA256 = "[0-9a-f]{64}"' "$REPO/tools/wad/gb_theta_uma.py" | grep -oE '[0-9a-f]{64}')
-  s=$(grep -oE 'STAGE1_SUMS_SHA256 = "[0-9a-f]{64}"' "$REPO/tools/wad/gb_theta_uma.py" | grep -oE '[0-9a-f]{64}')
+  m=$(grep -oE 'STAGE1_MANIFEST_SHA256 = "[0-9a-f]{64}"' "$T/src/tools/wad/gb_theta_uma.py" | grep -oE '[0-9a-f]{64}')
+  s=$(grep -oE 'STAGE1_SUMS_SHA256 = "[0-9a-f]{64}"' "$T/src/tools/wad/gb_theta_uma.py" | grep -oE '[0-9a-f]{64}')
   [ -n "$m" ] && [ -n "$s" ] && grep -qF "$m  manifest.json" <<< "$SUB0" && grep -qF "$s  SHA256SUMS" <<< "$SUB0" &&
   "$PY3" -I - "$REPO/$GK" "$SUB0" <<'PY'
 import json, sys
@@ -601,7 +624,7 @@ chk "구조: 세 블록 첫 줄 set +H" eval '[ "$(head -1 <<< "$SUB0")" = "set 
 chk "구조: 세 블록 bash -n" eval 'bash -n <(printf "%s\n" "$SUB0") && bash -n <(printf "%s\n" "$FET0") && bash -n <(printf "%s\n" "$JUD0")'
 chk "구조: 회수 블록 둘째 줄 '검사용 · run 아님' · 판정 블록 둘째 줄 '클라우드'" eval 'sed -n 2p <<< "$FET0" | grep -q "검사용 · run 아님" && sed -n 2p <<< "$JUD0" | grep -q "클라우드"'
 chk "구조: 판 = claude/friendly-meitner-lldvar (agy/evac 아님)" eval 'grep -q "^B=claude/friendly-meitner-lldvar;" <<< "$SUB0" && grep -q "^B=claude/friendly-meitner-lldvar;" <<< "$FET0" && ! grep -q "agy/evac" <<< "$SUB0$FET0$JUD0"'
-chk "구조: 제출 블록 핀 8 · 회수 블록 핀 (입력 둘 · 드라이버) = 지금 저장소 sha256" pins_ok
+chk "구조: 제출 블록 핀 8 · 회수 블록 핀 (입력 둘 · 드라이버) — 입력 = 지금 저장소 · 코드 여섯 = 재생한 핀 판 (지금 파일 또는 blob) · 두 블록 드라이버 핀 같음" pins_ok
 chk "구조: 입력 핀 = 드라이버 STAGE1_* · 코드 핀 넷 + SHA256SUMS = GK pins.json" gk_ok
 chk "구조: push 는 회수 블록 마지막 줄에만 (인증 줄 뒤 없음) · 제출 · 판정 블록엔 push 없음" eval '[ "$(grep -cF "git -C \"\$W\" push" <<< "$FET0")" = 1 ] && tail -1 <<< "$FET0" | grep -qE "&& git -C \"\\\$W\" push origin HEAD:refs/heads/\\\$B$" && ! grep -qE "git[^|;&]* push" <<< "$SUB0$JUD0"'
 chk "구조: sbatch 줄 그대로 (-p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 · --export 명시 목록 · ALL/NONE 없음)" eval 'grep -qF -- "sbatch --parsable \${ACCT:+-A \$ACCT} -J gbthv1 -p rtx3090 --qos=rtx3090-5 -N 1 -n 1 -c 4 --gres=gpu:rtx3090:1 -t 02:00:00 --export=MODE=v1-run,SRC=\"\$S\",REPO=\"\$W\",PY=\"\$PY\",HOME=\"\$HOME\" \"\$W/tools/wad/run_gb_theta_uma_ibb.sbatch\"" <<< "$SUB0" && ! grep -qE -- "--export=(ALL|NONE)" <<< "$SUB0"'
@@ -614,5 +637,6 @@ chk "구조: 회수 블록 — 봉인 둘은 cp (가림 고리 밖) · 가림 �
 chk "구조: 제출 블록 — 큐 확인 (①) 이 판 받기 (②) 보다 먼저" eval '[ "$(grep -n "squeue" <<< "$SUB0" | head -1 | cut -d: -f1)" -lt "$(grep -n "fetch -q origin" <<< "$SUB0" | head -1 | cut -d: -f1)" ]'
 
 for c in $CASES; do want "$c" && "$c"; done
+[ -n "$REPLAYED" ] && echo "  (은퇴 블록 재생 — 지금 파일이 핀과 달라 핀 blob 으로 돌린 것:$REPLAYED)"
 echo "θ V1 블록 시험 $ok/$((ok+bad))"
 [ "$bad" = 0 ]

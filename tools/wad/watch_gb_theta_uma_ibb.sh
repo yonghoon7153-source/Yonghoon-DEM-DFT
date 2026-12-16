@@ -2,6 +2,8 @@
 # watch_gb_theta_uma_ibb.sh — θ UMA 잡 (run_gb_theta_uma_ibb.sbatch · V1 단일점 | 훑기) 맞춤 감시 ('서버매니저' ⑤ 화면) · 값 (W · 에너지 · 힘) 을 안 찍는다.
 #   watch -n 30 'bash $HOME/<worktree>/tools/wad/watch_gb_theta_uma_ibb.sh <JOBID>'
 #   계산 폴더 = RUN (주면 그것) · 아니면 ~/work/ibb_jobs/*_<JOBID>. 머리 = '══ θ UMA <V1 단일점 | 훑기 면> · 잡 <JOBID> · <시각> ══'
+#   --kgy <ID> = 공유 기계 kgy 의 V1 단독 (run_gb_theta_uma_kgy.sh · tmux gbthv1 · Slurm 없음 · θ 개정 4) — 폴더 ~/work/runs/gbthv1_<ID> ·
+#   머리 '══ θ V1 (kgy) · <시각> ══' · Slurm 줄 대신 tmux 줄 (세션 · run.pid 의 실행기가 살아 있나 — /proc 인자로) · GPU 줄에 우리 프로세스 몫 · 판정 줄에 V1 문턱 (드라이버 상수).
 # 보는 것: Slurm · 폴더 · 단계 표 [대기|진행|끝|멈춤] (드라이버 progress.txt 의 stage_order 대로) · 진행 (단계 · 개수 지금/전체 · 지금 잡 ·
 #   FIRE 스텝 또는 단일점 수 (그 잡 폴더의 progress.json) · 벽시계) · 개수 (겹침 건너뜀 · ④ 기록 (게이트 아님 · θ 개정 2) · 미수렴 · 섞임 표지 · 표지) ·
 #   GPU 메모리 지금/최대 (24 GB) ·
@@ -14,9 +16,20 @@
 #   bash watch_gb_theta_uma_ibb.sh --selftest   # 가짜 squeue · sacct · 계산 폴더로 화면 길 확인 (음성 포함)
 #   bash watch_gb_theta_uma_ibb.sh --mutants    # 화면 한 자리씩 깨서 selftest 가 빨간불인지
 set +H
+HOSTMODE=ibb   # --kgy 가 바꾼다 (환경 변수로 안 받는다)
 
 cutu() { cut -c1-"$1" | LC_ALL=C sed -E 's/([\xC0-\xDF]|[\xE0-\xEF][\x80-\xBF]?|[\xF0-\xF7][\x80-\xBF]{0,2})$//'; }   # 바이트로 자른 뒤 끝의 반쪽 UTF-8 글자를 뺀다
 hms() { awk -v s="${1:-0}" 'BEGIN { s = int(s); printf "%d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60 }'; }
+gpu_max() { awk -F, '{ v = $2 + 0; if (v > m) m = v } END { printf "%.1f", m / 1024 }' "$1"; }   # GB · csv 둘째 칸 MiB
+gpu_last() { tail -1 "$1" | awk -F, '{ printf "%.1f", ($2 + 0) / 1024 }'; }
+runner_alive() {  # kgy: $1 = run.pid 의 PID · $2 = ID — 그 PID 가 이 런의 실행기 (bash …/run_gb_theta_uma_kgy.sh --run <ID>) 일 때만 0 (PID 재사용 · 남의 프로세스 거름)
+  local a
+  [[ ${1:-} =~ ^[0-9]+$ ]] && kill -0 "$1" 2>/dev/null || return 1
+  mapfile -t a < <(tr '\0' '\n' 2>/dev/null < /proc/"$1"/cmdline)
+  case ${a[1]:-} in */run_gb_theta_uma_kgy.sh) ;; *) return 1;; esac
+  [ "${a[2]:-}" = --run ] && [ "${a[3]:-}" = "$2" ]
+}
+thr() { sed -nE "s/^$1 *= *([0-9.]+).*/\1/p" "${WATCH_DRV:-$(dirname "$0")/gb_theta_uma.py}" 2>/dev/null | head -1 | grep . || echo "?"; }   # 드라이버 문턱 상수 (없으면 ?)
 sealed_ok() {  # $1 봉인 JSON — 옆 .sha256 과 같으면 0
   [ -s "$1" ] && [ -s "$1.sha256" ] && [ "$(cut -d' ' -f1 "$1.sha256")" = "$(sha256sum "$1" | cut -d' ' -f1)" ]
 }
@@ -130,19 +143,34 @@ PY
 }
 
 main() {
-  local J=$1 q alive R P mode plane kind
-  q=$(squeue -j "$J" -h -o "%j %T · 경과 %M / 한도 %l · %R" 2>/dev/null)
-  case $q in *RUNNING*) alive=1;; *) alive=0;; esac
-  R=${RUN:-$(ls -d "$HOME"/work/ibb_jobs/*_"$J" 2>/dev/null | head -1)}
+  local J=$1 q="" alive=0 R P mode plane kind rp=""
+  if [ "$HOSTMODE" = kgy ]; then
+    [[ $J =~ ^[0-9]{8}_[0-9]{6}$ ]] || { echo "⛔ 런 ID 꼴이 아니다 (YYYYmmdd_HHMMSS · 블록 ⑤ 가 찍은 것)"; return 2; }
+    R=${RUN:-$HOME/work/runs/gbthv1_$J}
+    rp=$(head -1 "$R/run.pid" 2>/dev/null); runner_alive "$rp" "$J" && alive=1
+  else
+    q=$(squeue -j "$J" -h -o "%j %T · 경과 %M / 한도 %l · %R" 2>/dev/null)
+    case $q in *RUNNING*) alive=1;; *) alive=0;; esac
+    R=${RUN:-$(ls -d "$HOME"/work/ibb_jobs/*_"$J" 2>/dev/null | head -1)}
+  fi
   P=$R/out/progress.txt
   kv() { [ -f "$P" ] && grep -a "^$1=" "$P" | tail -1 | cut -d= -f2-; }
   kd() { local v; v=$(kv "$1"); echo "${v:-${2:-—}}"; }   # 값이 없으면 (열쇠 없는 옛 progress 포함) 대신 — 또는 $2
   mode=$(kv mode); plane=$(kv plane)
   case $mode in v1-run) kind="V1 단일점";; sweep) kind="훑기 ${plane:-?}";; *) kind="잡";; esac
+  if [ "$HOSTMODE" = kgy ]; then
+    echo "══ θ V1 (kgy) · $(date '+%m-%d %H:%M:%S') ══"
+    local tm="없음" rl="실행기 없음"
+    tmux has-session -t =gbthv1 2>/dev/null && tm="있음"
+    [ $alive = 1 ] && rl="실행기 살아 있음 (PID $rp · 경과 $(hms $(( $(date +%s) - $(stat -c %Y "$R/run.pid") ))))"
+    echo "tmux   gbthv1 $tm · 런 $J · $rl"
+    [ -d "$R" ] || { echo "폴더   아직 없음 — 블록 ⑤ 가 띄우면 생긴다 (~/work/runs/gbthv1_$J · ID 확인)"; return 0; }
+  else
   echo "══ θ UMA $kind · 잡 $J · $(date '+%m-%d %H:%M:%S') ══"
   if [ -n "$q" ]; then echo "Slurm  $q"
   else echo "Slurm  큐에 없음 · sacct: $(sacct -j "$J" -X -n -o State,Elapsed,ExitCode 2>/dev/null | head -1 | xargs)"; fi
   [ -n "$R" ] && [ -d "$R" ] || { echo "폴더   아직 없음 — 잡이 시작하면 생긴다 (~/work/ibb_jobs/*_$J)"; return 0; }
+  fi
   case $R in "$HOME"/*) echo "폴더   ~${R#$HOME}";; *) echo "폴더   $R";; esac
   cd "$R" || return 0
   if [ ! -f "$P" ]; then
@@ -180,14 +208,19 @@ main() {
     local nu; nu=$(kv n_unconv); [ -n "$nu" ] && [ "$nu" != 0 ] && echo "⚠ 경고 미수렴 이완 $nu (고르기에서 뺀다 · 봉인에 적힌다)"
   fi
   if [ -s gpumem.csv ]; then
-    local mx now=""
-    mx=$(awk -F, '{ v = $2 + 0; if (v > m) m = v } END { printf "%.1f", m / 1024 }' gpumem.csv)
-    [ -s done.txt ] || now="지금 $(tail -1 gpumem.csv | awk -F, '{ printf "%.1f", ($2 + 0) / 1024 }') GB · "
-    echo "GPU    ${now}최대 $mx GB / 24"
+    local mx now="" lab="" ours=""
+    mx=$(gpu_max gpumem.csv)
+    [ -s done.txt ] || now="지금 $(gpu_last gpumem.csv) GB · "
+    if [ -s gpu_ours.csv ]; then   # kgy 실행기만 쓴다 — 카드 합계에는 남의 몫 (화면 앱 등) 도 들어 있다
+      lab="카드 "; ours=" · 우리 $([ -s done.txt ] || echo "지금 $(gpu_last gpu_ours.csv) GB · ")최대 $(gpu_max gpu_ours.csv) GB"
+    fi
+    echo "GPU    ${lab}${now}최대 $mx GB / 24$ours"
   fi
   log_status_codes run.log
   [ -s STOPPED.txt ] && echo "⚠ 멈춤 $(head -1 STOPPED.txt | cutu 160)"
-  if [ ! -s done.txt ] && [ $alive = 0 ] && [ -z "$q" ] && [ -f "$P" ]; then
+  if [ "$HOSTMODE" = kgy ]; then
+    [ -s done.txt ] || [ $alive = 1 ] || echo "⚠ 경고 실행기가 없는데 done.txt 없음 (끊겼을 수 있다 — 다시 내지 않는다 · 이 화면을 보내 주세요)"
+  elif [ ! -s done.txt ] && [ $alive = 0 ] && [ -z "$q" ] && [ -f "$P" ]; then
     echo "⚠ 경고 큐에 없는데 done.txt 없음 (시간 한도 · 노드 문제로 잘렸을 수 있다 — 훑기는 RUN_DIR 로 이어 돌리기)"
   fi
   [ -s done.txt ] || return 0
@@ -197,6 +230,7 @@ main() {
     sj=out/v1_uma_energies.json
     if sealed_ok "$sj"; then
       local g="게이트 (V1 ① · ②) 는 v1-judge 로 (sha256 을 open_items · 카드에 먼저 적은 뒤)"
+      [ "$HOSTMODE" = kgy ] && g="게이트 (V1 ① |ΔW(δ 10)| ≤ $(thr V1_TOL) · ② RMSE 15 점 ≤ $(thr V1_RMSE_MAX) J/m²) 는 v1-judge 로 (회수 뒤 클라우드 · sha256 을 open_items · 카드에 먼저 적은 뒤)"
       if [ -s out/v1_gates.json ]; then
         local cur_sha gres
         cur_sha=$(sha256sum "$sj" | cut -d' ' -f1)
@@ -416,6 +450,54 @@ selftest() {
   out=$(FAKE_Q="" HOME=$T/home main 15); chk K "폴더   ~/work/ibb_jobs/gbth111_15"; nchk K "$T/home"
   # L 화면 전체에 값 꼴 숫자 (소수 셋째 자리) 없음 — 봉인 JSON · 게이트 표의 값이 새지 않는다 (음성: 일부러 넣은 0.4123456 · 0.0612)
   for d in A B B4 B5 B6 C E F G; do out=$(FAKE_Q="" RUN=$T/$d main 16); nchk "L$d" "[0-9]\.[0-9][0-9][0-9]"; done
+  # ── kgy (--kgy <ID>) — tmux 줄 · run.pid 의 실행기 (/proc 인자) · 폴더 ~/work/runs/gbthv1_<ID> · 우리 GPU 몫 · 판정 줄 문턱 (드라이버 상수)
+  tmux() { [ "$1" = has-session ] && [ "$2" = -t ] && [ "$3" = "=${FAKE_TMUX:-없음}" ]; }
+  local KI=20261216_101500 KH=$T/kh KR KP KQ
+  KR=$KH/work/runs/gbthv1_$KI; mkdir -p "$KR/out" "$T/kbin"
+  printf 'sleep 60; :\n' > "$T/kbin/run_gb_theta_uma_kgy.sh"; printf 'sleep 60; :\n' > "$T/kbin/other.sh"
+  bash "$T/kbin/run_gb_theta_uma_kgy.sh" --run "$KI" 2>/dev/null & KP=$!
+  echo "$KP" > "$KR/run.pid"
+  printf 'mode=v1-run\nstage_order=s6:V1 단일점,seal:봉인\nstage.s6=진행\nstage.seal=대기\nstage=V1 단일점\ndone=7\ntotal=15\nprobes=2/2\ncurrent=08_d03p00\ncurrent_dir=.\nwall_s=95\n' > "$KR/out/progress.txt"
+  echo '{"job": "v1", "step": 7, "wall_s": 80, "state": "single_points", "at": "x"}' > "$KR/out/progress.json"
+  printf '0, 5000\n0, 6100\n0, 5900\n' > "$KR/gpumem.csv"; printf 'ours, 1400\nours, 2300\nours, 2100\n' > "$KR/gpu_ours.csv"
+  printf '%s\n' 'V1_TOL = 0.05                      # J/m²' 'V1_RMSE_MAX = 0.05' > "$T/drv.py"
+  # KA 도는 중 — 머리 · tmux 줄 · 폴더 ~ · 단계 · 진행 · 카드/우리 GPU · 경고 없음 · Slurm 없음
+  out=$(HOSTMODE=kgy HOME=$KH FAKE_TMUX=gbthv1 WATCH_DRV=$T/drv.py main "$KI")
+  chk KA "══ θ V1 (kgy) · "; chk KA "tmux   gbthv1 있음 · 런 $KI · 실행기 살아 있음 (PID $KP · 경과 0:00:"
+  chk KA "폴더   ~/work/runs/gbthv1_$KI"; chk KA "단계   V1 단일점\[진행\] 봉인\[대기\]"
+  chk KA "진행   V1 단일점 · 7/15 · 지금 08_d03p00 · 단일점 7 (이 잡 0:01:20) · 벽시계 0:01:35"
+  chk KA "GPU    카드 지금 5.8 GB · 최대 6.0 GB / 24 · 우리 지금 2.1 GB · 최대 2.2 GB"
+  nchk KA "⚠"; nchk KA "Slurm"; nchk KA "판정"; nchk KA "$KH"
+  # KF · KF2 · KF3 run.pid 가 살아 있지만 이 런의 실행기가 아님 (PID 재사용 · 다른 ID · 다른 스크립트) → 실행기 없음 + 끊김 경고
+  sleep 60 & KQ=$!; echo "$KQ" > "$KR/run.pid"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); { kill "$KQ"; wait "$KQ"; } 2>/dev/null
+  chk KF "· 실행기 없음"; chk KF "⚠ 경고 실행기가 없는데 done.txt 없음"; nchk KF "살아 있음"
+  bash "$T/kbin/run_gb_theta_uma_kgy.sh" --run 20261216_999999 2>/dev/null & KQ=$!; echo "$KQ" > "$KR/run.pid"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); { pkill -P "$KQ"; kill "$KQ"; wait "$KQ"; } 2>/dev/null
+  chk KF2 "· 실행기 없음"; nchk KF2 "살아 있음"
+  bash "$T/kbin/other.sh" --run "$KI" 2>/dev/null & KQ=$!; echo "$KQ" > "$KR/run.pid"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); { pkill -P "$KQ"; kill "$KQ"; wait "$KQ"; } 2>/dev/null
+  chk KF3 "· 실행기 없음"; nchk KF3 "살아 있음"
+  { pkill -P "$KP"; kill "$KP"; wait "$KP"; } 2>/dev/null; echo "$KP" > "$KR/run.pid"
+  # KB 끝 · 봉인 ✓ — 문턱은 드라이버 상수 · 우리 GPU 최대 · 지금 없음 · 값 없음 / KB2 드라이버 못 찾음 → ?
+  printf 'mode=v1-run\nstage_order=s6:V1 단일점,seal:봉인\nstage.s6=끝\nstage.seal=끝\nstage=봉인\ndone=15\ntotal=15\nprobes=2/2\ncurrent_dir=.\nwall_s=300\nverdict=봉인 끝\n' > "$KR/out/progress.txt"
+  seal "$KR/out/v1_uma_energies.json"; echo "RC=0 WALL_S=320 START=2026-12-16T10:15:00+0900 END=2026-12-16T10:20:20+0900 PREFLIGHT_RC=0 DRIVER_RC=0" > "$KR/done.txt"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KB "tmux   gbthv1 없음 · 런 $KI · 실행기 없음"; chk KB "판정   V1 봉인 ✓ · 단일점 15/15 · sha256 "
+  chk KB "게이트 (V1 ① |ΔW(δ 10)| ≤ 0.05 · ② RMSE 15 점 ≤ 0.05 J/m²) 는 v1-judge 로 (회수 뒤 클라우드"
+  chk KB "GPU    카드 최대 6.0 GB / 24 · 우리 최대 2.2 GB"; chk KB "끝     RC=0 WALL_S=320"
+  nchk KB "⚠"; nchk KB "큐에 없는데"; nchk KB "0.4123"; nchk KB "지금 5.8"; nchk KB "[0-9]\.[0-9][0-9][0-9]"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/none main "$KI"); chk KB2 "게이트 (V1 ① |ΔW(δ 10)| ≤ ? · ② RMSE 15 점 ≤ ? J/m²)"
+  # KC 실행기 없음 · done.txt 없음 → 끊김 경고 (큐 문구 아님)
+  rm -f "$KR/done.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KC "⚠ 경고 실행기가 없는데 done.txt 없음 (끊겼을 수 있다 — 다시 내지 않는다"; nchk KC "큐에 없는데"; nchk KC "판정"
+  # KD 폴더 없음 · KE 드라이버 전 멈춤 (GPU 문턱) · KI 런 ID 꼴 아님
+  out=$(HOSTMODE=kgy HOME=$KH main 20261216_000000); chk KD "폴더   아직 없음 — 블록 ⑤ 가 띄우면 생긴다 (~/work/runs/gbthv1_20261216_000000"; nchk KD "$KH"
+  mkdir -p "$KH/work/runs/gbthv1_20261216_000001"; echo "STOP: 검사 거부 — ⛔ 다른 계산이 이 GPU 를 쓰고 있다" > "$KH/work/runs/gbthv1_20261216_000001/STOPPED.txt"
+  echo "RC=2 WALL_S=9" > "$KH/work/runs/gbthv1_20261216_000001/done.txt"
+  out=$(HOSTMODE=kgy HOME=$KH main 20261216_000001)
+  chk KE "드라이버 시작 전"; chk KE "⚠ 멈춤 STOP: 검사 거부 — ⛔ 다른 계산이"; chk KE "판정   봉인 없음 — 드라이버가 시작 전에 멈췄다"; nchk KE "실행기가 없는데"
+  out=$(HOSTMODE=kgy HOME=$KH main ../x); chk KI "⛔ 런 ID 꼴이 아니다"; nchk KI "폴더"
+  out=$(bash "$0" --kgy 2>&1); chk KI2 "⛔ 런 ID 꼴이 아니다"
   rm -rf "$T"; echo "selftest ${ok}/$((ok+bad))"; [ $bad = 0 ]
 }
 
@@ -462,6 +544,17 @@ w09 큐에 없는데 done.txt 없음 경고 끔	[ $alive = 0 ] && [ -z "$q" ]	fa
 w10 멈춤 줄 끔	[ -s STOPPED.txt ] && echo "⚠ 멈춤	[ -s STOPPED.x ] && echo "⚠ 멈춤
 w11 끝난 잡에도 진행 줄	if [ ! -s done.txt ]; then	if true; then
 w12 V1 과 훑기 판정 바꿈	if [ "$mode" = v1-run ]; then	if [ "$mode" = sweep ]; then
+w26 kgy 실행기 판독이 ID 를 안 봄	[ "${a[2]:-}" = --run ] && [ "${a[3]:-}" = "$2" ]	[ "${a[2]:-}" = --run ]
+w27 kgy 실행기 판독이 스크립트 이름을 안 봄	case ${a[1]:-} in */run_gb_theta_uma_kgy.sh) ;; *) return 1;; esac	:
+w28 kgy 끊김 경고 끔	|| [ $alive = 1 ] ||	|| true ||
+w29 kgy 판정 문턱을 못 읽음	s/^$1 *= *([0-9.]+).*/\1/p	s/^$1 *= *([0-9.]+).*/?/p
+w30 kgy 우리 GPU 몫 빠짐	if [ -s gpu_ours.csv ]; then	if false; then
+w31 kgy 머리가 ibb 꼴	echo "══ θ V1 (kgy) · $(date	echo "══ θ UMA V1 · $(date
+w32 kgy 폴더 기본 경로 틀림	R=${RUN:-$HOME/work/runs/gbthv1_$J}	R=${RUN:-$HOME/work/runs/$J}
+w33 kgy tmux 세션 앞자리 맞춤 (= 빠짐)	has-session -t =gbthv1	has-session -t gbthv1
+w34 kgy 런 ID 꼴 검사 끔	[[ $J =~ ^[0-9]{8}_[0-9]{6}$ ]] ||	true ||
+w35 kgy 판정 줄이 ibb 문구	[ "$HOSTMODE" = kgy ] && g=	[ "$HOSTMODE" = xx ] && g=
+w36 kgy 실행기 살아 있어도 없음	runner_alive "$rp" "$J" && alive=1	runner_alive "$rp" "$J" && alive=0
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]
 }
@@ -469,6 +562,7 @@ TAB
 case ${1:-} in
   --selftest) selftest;;
   --mutants) mutants;;
-  ''|-h|--help) sed -n '2,13p' "$0";;
+  --kgy) HOSTMODE=kgy; main "${2:-}";;
+  ''|-h|--help) sed -n '2,15p' "$0";;
   *) main "$1";;
 esac

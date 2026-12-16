@@ -28,10 +28,26 @@ W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg
 
 ⛔ 못 하는 것: **이완 모드는** W 를 내지 않는다 (W 는 --w_from · 이완 에너지는 원출력 로그에만 — 결과표·W·후보 선택·게이트 조정에 쓰지 않는다 · 카드 v5 S3 전 예외 규칙) ·
   turbo 모드는 받지 않는다 (카드 결박 = default) · 3체 D3 를 켜지 않는다 · 셀을 풀지 않는다.
+  UMA 결박의 패키지 보조 파일 예외 (models/uma/Jd.pt · …/quaternion/wigner_d_coefficients.pt · realpath 상대 경로 일치) 는 CPU 실제 로더
+  (fairchem-core 2.21.0) 로만 확인했다 — CUDA 전용 경로 (GPU custom kernel · umas_fast_gpu) 가 다른 파일을 torch.load 하면 지금처럼 거부한다.
+  보조 파일 두 개는 2.21.0 고정 sha256 과 다르면 거부하고, 설치된 fairchem-core 가 2.21.0 이 아니면 UMA 결박 자체를 거부한다
+  (판 = `fairchem.core.__version__` 문자열 · 배포 메타데이터 · 휠 RECORD 는 안 본다 — 판 문자열만 2.21.0 으로 고친 다른 코드는 못 가린다).
+  체크포인트 최상위가 객체면 패키지의 `units/mlip_unit/api/inference.py` 에서 온 MLIPInferenceCheckpoint 클래스 그 자체만 받는다
+  (같은 이름 · 같은 칸의 다른 클래스 · 칸이 더 붙은 인스턴스는 거부) · 일반 dict 최상위는 지금까지와 같은 dict 경로로 받는다 (Jd 값 규칙 없음).
+  설정 칸 (model_config · tasks_config) 은 대조하지 않는다 — 결정적 sha256 만 기록한다. fairchem 의 학습 → 추론 체크포인트 변환
+  (dcp_to_torch_save) 이 남기는 OmegaConf DictConfig · ListConfig 노드는 OmegaConf.to_container(resolve=False · 보간 · '???' 글자 그대로 ·
+  enum 은 이름) 로 일반 dict · list 로 편 뒤 지문을 낸다 (편 노드 수만 기록) · 편 뒤에도 순수 메타데이터 (None · bool · int · float · str ·
+  bytes · 일반 dict · list · tuple) 가 아니면 거부한다. 실제 uma-s-1p1 의 설정 칸 꼴은 아직 안 쟀다 — 그 변환 경로를 그대로 밟은 합성
+  체크포인트로만 확인했다 (다른 객체가 들어 있으면 결박이 멈춘다).
+  Jd 값 규칙은 backbone.Jd_0 · Jd_1 · Jd_2 세 키 · float64↔float32 · 같은 모양에만 적용한다 (Jd_3 이상 · float16 · bfloat16 은 바이트 일치 ·
+  '같다' = float32 로 맞춘 바이트가 같다 — −0/+0 · NaN 페이로드 차이도 거부). GPU 에서 float64→float32 로 내린 값이 CPU 와 같은지는
+  CPU 실제 로더로만 확인했다. --selftest 의 torch 갈래 (Jd 지문의 float32 맞춤) 와 진짜 OmegaConf 펴기 검사는 torch · omegaconf 가 있는
+  python 에서만 돈다 — 없으면 세지 않고 끝 줄에 '미검' 을 붙인다 (그 python 의 ✅ 는 그 두 갈래를 보증하지 않는다).
 """
 import argparse
 import collections
 import copy
+import dataclasses
 import glob
 import hashlib
 import inspect
@@ -190,6 +206,90 @@ _ALLOWED_BASE_WEIGHT_RULES = frozenset((
     "strip_active_prefix(model.)+strip(module.,_orig_mod.)",
 ))
 _LIVE_RUNTIME_BUFFERS_SUFFIX = "+live_runtime_buffers"
+# fairchem 패키지 보조 파일 — 모델을 지을 때 읽는 회전 상수 표 (escn_md · quaternion · custom kernel · 체크포인트 아님 · 2026-12-15 잡 412113 거부 원인).
+# realpath 가 realpath(dirname(fairchem.core.__file__)) 아래 이 상대 경로와 정확히 같을 때만 보조로 센다 (이름만 같은 파일 · 다른 폴더 · 밖으로 가는 링크 = 보조 아님).
+_UMA_AUX_PKG_RELPATHS = ("models/uma/Jd.pt", "models/uma/common/quaternion/wigner_d_coefficients.pt")
+# D-2026-12-16-dem-req03-gb-theta-uma-weight-proof-rule (사용자 비준 12-16 · 결박 · 봉인 전 검사 둘 다에 건다):
+# ① 보조 파일 둘의 바이트는 fairchem-core 2.21.0 의 sha256 으로 고정 (다르면 거부) · 판이 2.21.0 이 아니면 UMA 결박 거부
+_UMA_PROVEN_FAIRCHEM_VERSION = "2.21.0"
+_UMA_AUX_PKG_SHA256 = {
+    "models/uma/Jd.pt": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+    "models/uma/common/quaternion/wigner_d_coefficients.pt": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7",
+}
+# ② (a) 체크포인트 겉포장 — 패키지 안 이 모듈 파일의 이 클래스 객체 하나만 (이름 · 칸만 같은 다른 클래스 거부)
+_MLIP_CKPT_MODULE = "fairchem.core.units.mlip_unit.api.inference"
+_MLIP_CKPT_QUALNAME = "MLIPInferenceCheckpoint"
+_MLIP_CKPT_MODULE_RELPATH = "units/mlip_unit/api/inference.py"
+_MLIP_CKPT_FIELDS = ("model_config", "model_state_dict", "ema_state_dict", "tasks_config")
+_MLIP_CKPT_WEIGHT_FIELDS = ("model_state_dict", "ema_state_dict")      # 가중치 대조 표 = 이 두 칸뿐 (읽기 추적)
+_MLIP_CKPT_CONFIG_FIELDS = ("model_config", "tasks_config")            # 대조하지 않는다 — 지문만 기록
+_MLIP_CONFIG_DIGEST_METHOD = ("_canonical_pure_metadata_digest: 형 표지 부호화 (N; B0/B1; I<정수>; F<IEEE-754 big-endian 8 바이트>; "
+                              "S<바이트 수>:<utf-8>; Y<바이트 수>:<바이트>; list L[..] · tuple T(..) 순서대로; OrderedDict 순서대로; "
+                              "dict 키 정렬 (정수 키 먼저 · 문자열 키)) 의 sha256 · OmegaConf DictConfig/ListConfig 노드는 먼저 "
+                              "OmegaConf.to_container(resolve=False, enum_to_str=True) 로 일반 dict/list 로 편다 · 편 뒤 순수 메타데이터만 (아니면 거부)")
+# ③ (b) 회전 상수 버퍼 — 정확히 이 세 키만 (EMA 칸 원 키는 'module.' 접두) · float64↔float32 쌍만 낮은 정밀도 (float32) 바이트로 값 비교
+_JD_VALUE_RULE_KEYS = ("backbone.Jd_0", "backbone.Jd_1", "backbone.Jd_2")
+_JD_VALUE_RULE_RAW_PREFIX = {"model_state_dict": "", "ema_state_dict": "module."}
+_JD_VALUE_RULE_DTYPES = ("float32", "float64")
+_JD_VALUE_RULE_ENTRY_KEYS = frozenset(("key", "raw_key", "shape", "checkpoint_dtype", "checkpoint_sha256",
+                                       "checkpoint_float32_sha256", "live_dtype", "compared_dtype", "equal"))
+
+
+def _safe_ident(s, limit=80):
+    """거부 문구용 식별자 — 영숫자 · '_' · '.' · '-' 만 남긴다 (경로 · 홈 디렉터리가 문구에 실리지 않게)."""
+    out = "".join(ch for ch in str(s) if ch.isalnum() or ch in "_.-")
+    return (out[:limit] + "…") if len(out) > limit else (out or "?")
+
+
+def _resolve_mlip_ckpt_class(pkg_root):
+    """fairchem 패키지 (pkg_root = realpath(dirname(fairchem.core.__file__))) 안 units/mlip_unit/api/inference.py 의
+    MLIPInferenceCheckpoint 클래스 객체 · 못 가르면 None. 새로 import 하지 않는다 (이미 올라온 sys.modules 만 본다 —
+    torch.load 가 그 클래스를 풀었다면 모듈은 이미 올라와 있다). 조건: 모듈 이름 · 클래스 이름 · dataclass 칸 넷 (순서까지) ·
+    모듈 파일 realpath 가 pkg_root 아래 정확히 그 상대 경로."""
+    mod = sys.modules.get(_MLIP_CKPT_MODULE)
+    if mod is None or not (isinstance(pkg_root, str) and pkg_root):
+        return None
+    try:
+        cls = vars(mod).get(_MLIP_CKPT_QUALNAME)
+    except TypeError:
+        return None
+    if not isinstance(cls, type) or cls.__module__ != _MLIP_CKPT_MODULE or cls.__qualname__ != _MLIP_CKPT_QUALNAME:
+        return None
+    if not dataclasses.is_dataclass(cls) or tuple(f.name for f in dataclasses.fields(cls)) != _MLIP_CKPT_FIELDS:
+        return None
+    mf = getattr(mod, "__file__", None)
+    if not (isinstance(mf, str) and mf) or _pkg_relpath(os.path.realpath(mf), pkg_root) != _MLIP_CKPT_MODULE_RELPATH:
+        return None
+    return cls
+
+
+def _looks_like_mlip_ckpt(obj):
+    """이름이 MLIPInferenceCheckpoint 이거나 칸 넷이 같은 dataclass 인스턴스 — 진짜 클래스가 아니면 거부 문구를 따로 단다."""
+    t = type(obj)
+    if getattr(t, "__name__", None) == _MLIP_CKPT_QUALNAME or str(getattr(t, "__qualname__", "")).rsplit(".", 1)[-1] == _MLIP_CKPT_QUALNAME:
+        return True
+    try:
+        return (not isinstance(obj, type)) and dataclasses.is_dataclass(obj) and {f.name for f in dataclasses.fields(obj)} == set(_MLIP_CKPT_FIELDS)
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def _pkg_root_of(mod):
+    """realpath(dirname(mod.__file__)) · __file__ 이 없으면 (가짜 모듈) None = 보조 예외 없음."""
+    f = getattr(mod, "__file__", None)
+    return os.path.realpath(os.path.dirname(f)) if isinstance(f, str) and f else None
+
+
+def _pkg_relpath(rp, pkg_root):
+    """rp (realpath) 가 pkg_root 안이면 '/' 로 이은 상대 경로 · 밖이거나 못 가르면 None."""
+    if not (isinstance(rp, str) and rp and isinstance(pkg_root, str) and pkg_root):
+        return None
+    try:
+        if os.path.commonpath([rp, pkg_root]) != pkg_root:
+            return None
+    except ValueError:
+        return None
+    return os.path.relpath(rp, pkg_root).replace(os.sep, "/")
 
 
 def _norm_weight_key(key, extra_strip=()):
@@ -233,6 +333,32 @@ def _tensor_spec(obj, torch_mod=None):
         dt = str(a.dtype)
         return (shape, dt, hashlib.sha256(a.tobytes()).hexdigest())
     return None
+
+
+def _float32_cast_sha(obj, torch_mod=None):
+    """Jd 값 규칙용 — float64 · float32 텐서/배열을 float32 로 맞춘 (round-to-nearest-even) C 순서 바이트의 sha256.
+    float32 는 그대로 · 다른 dtype (float16 · bfloat16 · 정수 …) 이나 다른 형이면 None (규칙 밖 → 바이트 그대로 비교)."""
+    if torch_mod is not None:
+        t_cls = getattr(torch_mod, "Tensor", None)
+        if isinstance(t_cls, type) and isinstance(obj, t_cls):
+            t = obj.detach().cpu()
+            if t.dtype not in (getattr(torch_mod, "float32", None), getattr(torch_mod, "float64", None)):
+                return None
+            t = t.to(torch_mod.float32).contiguous()
+            return hashlib.sha256(t.numpy().tobytes() if t.numel() else b"").hexdigest()
+    if isinstance(obj, np.ndarray) and obj.dtype in (np.dtype(np.float32), np.dtype(np.float64)):
+        return hashlib.sha256(np.ascontiguousarray(obj.astype(np.float32)).tobytes()).hexdigest()
+    return None
+
+
+def _jd_value_rule_compare(c_spec, c_f32, a_spec, a_f32):
+    """Jd 세 키 하나의 값 비교 → (같음, 비교 dtype) · 규칙 밖 (모양이 다름 · float32/float64 가 아닌 dtype) 이면 None.
+    dtype 이 같으면 그 정밀도의 원 바이트 · float64↔float32 면 둘 다 float32 로 맞춘 바이트 (±0 · NaN payload 가 달라도 다름)."""
+    if tuple(c_spec[0]) != tuple(a_spec[0]) or c_spec[1] not in _JD_VALUE_RULE_DTYPES or a_spec[1] not in _JD_VALUE_RULE_DTYPES:
+        return None
+    if c_spec[1] == a_spec[1]:
+        return c_spec[2] == a_spec[2], c_spec[1]
+    return (isinstance(c_f32, str) and len(c_f32) == 64 and c_f32 == a_f32), "float32"
 
 
 def _canonical_weights_digest(param_map):
@@ -350,6 +476,53 @@ def _canonical_pure_metadata_digest(val):
 
     _feed(val)
     return h.hexdigest()
+
+
+def _omegaconf_api():
+    """이미 올라온 omegaconf 의 (DictConfig, ListConfig, OmegaConf) · 없거나 모듈 · 이름이 다르면 None.
+    새로 import 하지 않는다 — 체크포인트를 풀며 OmegaConf 노드를 만들었다면 omegaconf 는 이미 sys.modules 에 있다."""
+    mod = sys.modules.get("omegaconf")
+    if mod is None:
+        return None
+    want = (("DictConfig", "omegaconf.dictconfig"), ("ListConfig", "omegaconf.listconfig"), ("OmegaConf", "omegaconf.omegaconf"))
+    got = []
+    for name, modname in want:
+        c = getattr(mod, name, None)
+        if not isinstance(c, type) or c.__module__ != modname or c.__qualname__ != name:
+            return None
+        got.append(c)
+    return tuple(got)
+
+
+class _ConfigFlattenError(ValueError):
+    """_flatten_config_value 가 스스로 멈춘 까닭 — 문구는 고정 글자 (값 · 경로를 싣지 않는다) 라 거부 문구에 그대로 싣는다."""
+
+
+def _flatten_config_value(val, oc_api, n_nodes, _depth=0, _seen=None):
+    """설정 칸 지문용 — 값 안의 OmegaConf DictConfig · ListConfig 노드 (정확히 그 두 클래스) 를 OmegaConf.to_container
+    (resolve=False · 보간 글자 그대로 · 해석기 안 부름 · enum 은 이름 글자) 로 일반 dict · list 로 편다. 펴진 노드 수를 n_nodes[0] 에 더한다.
+    그 밖의 값은 그대로 둔다 (순수성은 다음 _is_pure_metadata_value 가 본다 — allow_objects 로 넣은 객체 · 텐서는 거기서 걸린다).
+    원본은 바꾸지 않는다 (새 컨테이너). fairchem 2.21.0 의 학습 체크포인트 → 추론 체크포인트 변환 (dcp_to_torch_save) 은
+    설정의 list 를 ListConfig 로 남긴다 (tasks_config = ListConfig · model_config 안 list 도) — 그래서 편다."""
+    if _depth > 16:
+        raise _ConfigFlattenError("깊이 16 넘음")
+    tv = type(val)
+    if oc_api is not None and tv in (oc_api[0], oc_api[1]):
+        n_nodes[0] += 1
+        out = oc_api[2].to_container(val, resolve=False, throw_on_missing=False, enum_to_str=True)
+        return _flatten_config_value(out, oc_api, n_nodes, _depth + 1, _seen)
+    if tv in (list, tuple) or (tv in _PLAIN_DICT_TYPES and not (tv is collections.OrderedDict and vars(val))):
+        seen = set() if _seen is None else _seen
+        if id(val) in seen:
+            raise _ConfigFlattenError("순환 참조")
+        seen.add(id(val))
+        try:
+            if tv in _PLAIN_DICT_TYPES:
+                return tv((k, _flatten_config_value(v, oc_api, n_nodes, _depth + 1, seen)) for k, v in val.items())
+            return tv(_flatten_config_value(x, oc_api, n_nodes, _depth + 1, seen) for x in val)
+        finally:
+            seen.discard(id(val))
+    return val
 
 
 def _has_declared_attr(obj, attr):
@@ -513,7 +686,8 @@ def _harvest_mapping_tensor_keys(mapping, torch_mod=None):
     return keys
 
 
-def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow_tracked=False, pure_extra_out=None):
+def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow_tracked=False, pure_extra_out=None, jd_meta_out=None):
+    """jd_meta_out (dict) 을 주면 정규화 키가 _JD_VALUE_RULE_KEYS 인 텐서마다 {raw_key, f32_sha} 를 채운다 (Jd 값 규칙의 원 키 · float32 바이트 지문)."""
     allowed_types = _ACTIVE_DICT_TYPES if allow_tracked else _PLAIN_DICT_TYPES
     if type(mapping) not in allowed_types or len(mapping) == 0:
         return None
@@ -574,6 +748,8 @@ def _snapshot_weight_mapping(mapping, torch_mod=None, collision_flag=None, allow
                 collision_flag[0] = True
             return None
         out[nk] = spec
+        if jd_meta_out is not None and nk in _JD_VALUE_RULE_KEYS:
+            jd_meta_out[nk] = {"raw_key": k, "f32_sha": _float32_cast_sha(v, torch_mod)}
     if not out or not any(math.prod(shp) > 0 for shp, _, _ in out.values()):
         return None
     return out
@@ -696,10 +872,89 @@ class _TrackedCkptOrderedDict(_TrackedCkptDictMixin, collections.OrderedDict):
         self._bulk_flag = bulk_flag if bulk_flag is not None else [False]
 
 
-def _inspect_checkpoint_load_result(res, torch_mod=None):
+def _inspect_mlip_checkpoint(res, torch_mod, empty):
+    """MLIPInferenceCheckpoint (호출자가 type(res) is 진짜 클래스 를 확인한 것) — D-2026-12-16 ② (a).
+    - 인스턴스 속성 = dataclass 칸 넷 정확히 (더 붙거나 빠지면 거부).
+    - 설정 칸 둘 (model_config · tasks_config) 은 OmegaConf 노드를 편 뒤 (_flatten_config_value) 순수 메타데이터여야 하고
+      _canonical_pure_metadata_digest sha256 · 편 노드 수만 기록 (대조 안 함 · 못 펴거나 편 뒤에도 순수가 아니면 거부).
+    - 가중치 칸 둘 (model_state_dict · ema_state_dict) 만 대조 표 — dict 최상위의 가중치 칸과 같은 스냅샷 규칙 (일반 dict/OrderedDict ·
+      텐서 · 순수 _metadata/_extra_state 만 · 정규화 키 충돌 거부) + Jd 세 키의 원 키 · float32 바이트 지문 (jd_meta_by_snap)."""
+    try:
+        inst = dict(vars(res))
+    except TypeError:
+        return {**empty, "rejected_top_level": True, "container_reject": "MLIPInferenceCheckpoint 인스턴스 속성을 읽을 수 없음 (__dict__ 없음)"}
+    if set(inst) != set(_MLIP_CKPT_FIELDS):
+        diff = sorted(str(x) for x in set(inst) ^ set(_MLIP_CKPT_FIELDS))
+        return {**empty, "rejected_top_level": True,
+                "container_reject": "MLIPInferenceCheckpoint 인스턴스 속성이 dataclass 칸 넷과 다름 (" + ", ".join(_safe_ident(x) for x in diff) + ")"}
+    oc_api = _omegaconf_api()
+    cfg_plain, cfg_nodes = {}, {}
+    for f in _MLIP_CKPT_CONFIG_FIELDS:
+        n_ = [0]
+        try:
+            cfg_plain[f] = _flatten_config_value(inst[f], oc_api, n_)
+        except Exception as e:  # noqa: BLE001
+            why_ = str(e) if isinstance(e, _ConfigFlattenError) else type(e).__name__     # 남의 예외 문구는 싣지 않는다 (형 이름만)
+            return {**empty, "rejected_top_level": True,
+                    "container_reject": f"MLIPInferenceCheckpoint 설정 칸 {f} 을 일반 dict · list 로 펴지 못함 ({why_}) — 결정적 sha256 을 낼 수 없어 거부"}
+        cfg_nodes[f] = n_[0]
+    bad_cfg = [f for f in _MLIP_CKPT_CONFIG_FIELDS if not _is_pure_metadata_value(cfg_plain[f])]
+    if bad_cfg:
+        return {**empty, "rejected_top_level": True,
+                "container_reject": "MLIPInferenceCheckpoint 설정 칸 " + ", ".join(bad_cfg)
+                                    + " 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터 (None · bool · int · float · str · bytes · 일반 dict · list · tuple) 가 아님"
+                                    + " — 결정적 sha256 을 낼 수 없어 거부"}
+    snaps, pure_extra_by_snap, raw_container_map, jd_meta_by_snap = {}, {}, {}, {}
+    unparsed_containers, raw_tensor_keys = set(), set()
+    collided = [False]
+    for f in _MLIP_CKPT_WEIGHT_FIELDS:
+        val = inst[f]
+        if val is None:
+            continue
+        if type(val) in _PLAIN_DICT_TYPES and len(val) == 0:
+            if type(val) is collections.OrderedDict and vars(val):
+                unparsed_containers.add(f)
+                raw_container_map[f] = f
+            continue
+        raw_container_map[f] = f
+        if type(val) not in _PLAIN_DICT_TYPES:
+            unparsed_containers.add(f)
+            continue
+        raw_tensor_keys.update(_harvest_mapping_tensor_keys(val, torch_mod))
+        pe_map, jd_map = {}, {}
+        snap = _snapshot_weight_mapping(val, torch_mod, collision_flag=collided, allow_tracked=False,
+                                        pure_extra_out=pe_map, jd_meta_out=jd_map)
+        if snap:
+            snaps[f] = snap
+            if pe_map:
+                pure_extra_by_snap[f] = pe_map
+            if jd_map:
+                jd_meta_by_snap[f] = jd_map
+        else:
+            unparsed_containers.add(f)
+    container = {
+        "type": f"{_MLIP_CKPT_MODULE}.{_MLIP_CKPT_QUALNAME}",
+        "weight_fields": sorted(snaps),
+        "config_sha256": {f: _canonical_pure_metadata_digest(cfg_plain[f]) for f in _MLIP_CKPT_CONFIG_FIELDS},
+        "config_digest_method": _MLIP_CONFIG_DIGEST_METHOD,
+        "config_omegaconf_nodes": cfg_nodes,        # 기록만 — 편 OmegaConf 노드 수 (0 = 일반 컨테이너뿐) · 읽는 게이트 없음
+    }
+    if collided[0]:
+        return {**empty, "raw_container_map": raw_container_map,
+                "unparsed_containers": unparsed_containers | set(raw_container_map.values()),
+                "raw_tensor_keys": raw_tensor_keys, "collided": True, "checkpoint_container": container}
+    return {**empty, "snapshots": snaps, "pure_extra_by_snap": pure_extra_by_snap, "raw_container_map": raw_container_map,
+            "unparsed_containers": unparsed_containers, "raw_tensor_keys": raw_tensor_keys,
+            "checkpoint_container": container, "jd_meta_by_snap": jd_meta_by_snap}
+
+
+def _inspect_checkpoint_load_result(res, torch_mod=None, mlip_ckpt_cls=None):
     """Immediately snapshot structured model weight mappings returned by torch.load (before caller mutation).
     Explicit allow-list ONLY:
-    - Top-level payload MUST be a plain dict or OrderedDict (arbitrary objects / custom Mappings fail closed).
+    - Top-level payload MUST be a plain dict or OrderedDict (arbitrary objects / custom Mappings fail closed),
+      OR exactly the class object mlip_ckpt_cls (fairchem 2.21.0 MLIPInferenceCheckpoint · resolved by the caller with
+      _resolve_mlip_ckpt_class) → _inspect_mlip_checkpoint. A same-named / same-field dataclass that is not that class
+      object fails closed with container_reject.
     - When top-level contains any canonical weight container key (ema_state_dict/model_state_dict/state_dict/model),
       top-level OrderedDict MUST carry zero instance attrs, every populated candidate weight container MUST be a
       plain dict or OrderedDict containing ONLY valid tensors/arrays (including direct tensor under _extra_state
@@ -708,7 +963,9 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
     - When top-level has NO canonical weight container key, accepts ONLY a flat root state_dict of torch.Tensor
       or numeric np.ndarray values (plus optional pure _metadata / _extra_state).
     - Any unparseable/nested/custom-Mapping container, disallowed top-level field, OrderedDict instance attr
-      smuggling, or normalized key collision fails closed immediately."""
+      smuggling, or normalized key collision fails closed immediately.
+    Extra keys: checkpoint_container (MLIP only · record-only: config sha256 · config_omegaconf_nodes · no gate reads it) · jd_meta_by_snap (MLIP only ·
+    read by _match_weights_binding's Jd value rule) · container_reject (reason text · make_calc turns it into a conflict)."""
     empty = {
         "snapshots": {},
         "pure_extra_by_snap": {},
@@ -717,7 +974,17 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
         "raw_tensor_keys": set(),
         "collided": False,
         "rejected_top_level": False,
+        "checkpoint_container": None,
+        "jd_meta_by_snap": {},
+        "container_reject": None,
     }
+    if mlip_ckpt_cls is not None and type(res) is mlip_ckpt_cls:
+        return _inspect_mlip_checkpoint(res, torch_mod, empty)
+    if _looks_like_mlip_ckpt(res):
+        t = type(res)
+        return {**empty, "rejected_top_level": True,
+                "container_reject": f"최상위 형 {_safe_ident(getattr(t, '__module__', '?'))}.{_safe_ident(getattr(t, '__qualname__', '?'))} 이 "
+                                    f"fairchem 패키지 ({_MLIP_CKPT_MODULE_RELPATH}) 의 {_MLIP_CKPT_QUALNAME} 클래스 자체가 아님 — 이름 · 칸만 같은 다른 클래스 거부"}
     if type(res) not in _PLAIN_DICT_TYPES:
         return {**empty, "rejected_top_level": True}
     snaps = {}
@@ -775,6 +1042,7 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
                 return {**empty, "rejected_top_level": True}
     if collided[0]:
         return {
+            **empty,
             "snapshots": {},
             "pure_extra_by_snap": {},
             "raw_container_map": raw_container_map,
@@ -802,6 +1070,7 @@ def _inspect_checkpoint_load_result(res, torch_mod=None):
                 if pe_root:
                     pure_extra_by_snap["root_state_dict"] = pe_root
     return {
+        **empty,
         "snapshots": snaps,
         "pure_extra_by_snap": pure_extra_by_snap,
         "raw_container_map": raw_container_map,
@@ -894,8 +1163,8 @@ def _extract_active_model_weights(calc, torch_mod=None):
             sd = sd_fn()
         except Exception:  # noqa: BLE001
             return None
-        active_pe = {}
-        active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
+        active_pe, active_jd = {}, {}
+        active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe, jd_meta_out=active_jd)
         if not active_sd:
             return None
         return {
@@ -906,6 +1175,7 @@ def _extract_active_model_weights(calc, torch_mod=None):
             "holder_objs": (pred, unit),
             "state_dict": active_sd,
             "pure_extra_meta": active_pe,
+            "jd_meta": active_jd,
             "param_keys": _extract_module_param_keys(m),
         }
 
@@ -935,8 +1205,8 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     sd = sd_attr()
                 except Exception:  # noqa: BLE001
                     return None
-                active_pe = {}
-                active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe)
+                active_pe, active_jd = {}, {}
+                active_sd = _snapshot_weight_mapping(sd, torch_mod, allow_tracked=True, pure_extra_out=active_pe, jd_meta_out=active_jd)
                 if not active_sd:
                     return None
                 fallback_cands.append({
@@ -947,6 +1217,7 @@ def _extract_active_model_weights(calc, torch_mod=None):
                     "holder_objs": (pred, unit),
                     "state_dict": active_sd,
                     "pure_extra_meta": active_pe,
+                    "jd_meta": active_jd,
                     "param_keys": _extract_module_param_keys(holder),
                 })
             elif type(sd_attr) in _ACTIVE_DICT_TYPES:
@@ -1078,10 +1349,52 @@ def _match_full_state_dict(cmap, amap, param_keys=None, allow_runtime_buffers=Fa
     return (rule, cm, am, extra) if cm == am else None
 
 
+def _is_hex64(val):
+    return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val)
+
+
+def _validate_jd_value_rule(entries, snap_name):
+    """loaded_checkpoint_evidence.jd_value_rule (D-2026-12-16 ③) 형식 — 봉인 전 검사가 이 항목으로 Jd 세 키를 맞추므로 문지기다.
+    키는 Jd 세 키 안 · 중복 없음 · 원 키 = 그 칸의 정해진 꼴 (EMA 'module.' 접두) · dtype float32/float64 · 비교 dtype = 둘 중 낮은 정밀도 ·
+    지문 64 자리 (float32 체크포인트면 두 지문이 같아야) · equal 은 True 만 (같지 않은 항목은 결박 증거가 아니다)."""
+    if not isinstance(entries, list):
+        return None, "jd_value_rule 형식 오류 (목록만 허용)"
+    pref = _JD_VALUE_RULE_RAW_PREFIX.get(snap_name)
+    out, seen = [], set()
+    for e in entries:
+        if not isinstance(e, dict) or set(e) != _JD_VALUE_RULE_ENTRY_KEYS:
+            return None, "jd_value_rule 항목 칸 형식 오류"
+        k = e["key"]
+        if not isinstance(k, str) or k not in _JD_VALUE_RULE_KEYS or k in seen:
+            return None, f"jd_value_rule 키가 Jd 세 키 밖이거나 중복 ({_safe_ident(k)})"
+        seen.add(k)
+        if pref is None or e["raw_key"] != pref + k:
+            return None, f"jd_value_rule 원 키가 {_safe_ident(snap_name)} 칸의 정해진 꼴이 아님 ({_safe_ident(e['raw_key'])})"
+        shp = e["shape"]
+        if not isinstance(shp, list) or not all(type(d) is int and d >= 0 for d in shp):
+            return None, "jd_value_rule 모양 형식 오류"
+        c_dt, a_dt, cmp_dt = e["checkpoint_dtype"], e["live_dtype"], e["compared_dtype"]
+        if c_dt not in _JD_VALUE_RULE_DTYPES or a_dt not in _JD_VALUE_RULE_DTYPES:
+            return None, "jd_value_rule dtype 이 float32 · float64 밖"
+        if cmp_dt != (c_dt if c_dt == a_dt else "float32"):
+            return None, "jd_value_rule 비교 dtype 이 둘 중 낮은 정밀도가 아님"
+        if not (_is_hex64(e["checkpoint_sha256"]) and _is_hex64(e["checkpoint_float32_sha256"])):
+            return None, "jd_value_rule 지문 형식 오류"
+        if c_dt == "float32" and e["checkpoint_float32_sha256"] != e["checkpoint_sha256"]:
+            return None, "jd_value_rule float32 체크포인트의 두 지문이 다름"
+        if e["equal"] is not True:
+            return None, "jd_value_rule 에 같지 않은 항목 — 결박 증거가 될 수 없다"
+        out.append(dict(e, shape=list(shp)))
+    return out, None
+
+
 def validate_weight_transform_evidence(ev_rec):
     """Strict whitelist & transform-to-count invariant validation for loaded_checkpoint_evidence.
     Rejects unregistered transforms, legacy named_parameters subsets, single_param count!=1,
-    missing checkpoint keys, and undeclared/inconsistent extra_live_buffer_keys."""
+    missing checkpoint keys, and undeclared/inconsistent extra_live_buffer_keys.
+    jd_value_rule (absent/None = no entries) is allowed ONLY with snap model_state_dict/ema_state_dict ->
+    module.state_dict:exact(...) and is validated entry by entry (_validate_jd_value_rule); parsed["jd_value_rule"]
+    is what verify_calc_active_weights applies."""
     if not isinstance(ev_rec, dict):
         return None, "loaded_checkpoint_evidence 누락"
     xform = ev_rec.get("weight_transform")
@@ -1106,6 +1419,9 @@ def validate_weight_transform_evidence(ev_rec):
         return None, "extra_live_buffer_keys 형식 오류 (정렬된 고유 문자열 목록만 허용)"
     if any(_is_extra_state_key(k) for k in extra_bufs):
         return None, "extra_live_buffer_keys 에 _extra_state 키는 허용되지 않는다"
+    jd_raw = ev_rec.get("jd_value_rule")
+    if jd_raw is not None and not isinstance(jd_raw, list):
+        return None, "jd_value_rule 형식 오류 (목록만 허용)"
     snap_name, sep, rest = xform.partition("->")
     if not sep or snap_name not in _ALLOWED_CKPT_SNAP_NAMES:
         return None, f"허용 목록 밖의 체크포인트 스냅샷 출처 ({xform!r})"
@@ -1123,6 +1439,8 @@ def validate_weight_transform_evidence(ev_rec):
             return None, f"single_param 변환은 weight_param_count==1 만 허용 ({w_cnt})"
         if extra_bufs:
             return None, "single_param 변환에서 extra_live_buffer_keys 는 비어 있어야 한다"
+        if jd_raw:
+            return None, "single_param 변환에서 jd_value_rule 은 비어 있어야 한다"
         return {
             "mode": "single_param",
             "snap_name": snap_name,
@@ -1130,6 +1448,7 @@ def validate_weight_transform_evidence(ev_rec):
             "key": k0,
             "strip_active_model_prefix": False,
             "allow_extra_live_buffers": False,
+            "jd_value_rule": [],
         }, None
     if target in _ALLOWED_STATE_DICT_TARGETS:
         allow_extra = rule.endswith(_LIVE_RUNTIME_BUFFERS_SUFFIX)
@@ -1145,6 +1464,14 @@ def validate_weight_transform_evidence(ev_rec):
                 return None, "extra_live_buffer_keys 존재 시 +live_runtime_buffers 변환 기록이 필수"
         if base_rule not in _ALLOWED_BASE_WEIGHT_RULES:
             return None, f"허용 목록 밖의 state_dict weight_transform 규칙 ({rule!r})"
+        jd_rule = []
+        if jd_raw:
+            if (target != "module.state_dict" or base_rule != "exact(strip=module.,_orig_mod.)"
+                    or snap_name not in _JD_VALUE_RULE_RAW_PREFIX):
+                return None, "jd_value_rule 은 model_state_dict/ema_state_dict → module.state_dict:exact 결박에서만 허용"
+            jd_rule, jd_why = _validate_jd_value_rule(jd_raw, snap_name)
+            if jd_rule is None:
+                return None, jd_why
         return {
             "mode": "state_dict",
             "snap_name": snap_name,
@@ -1152,6 +1479,7 @@ def validate_weight_transform_evidence(ev_rec):
             "base_rule": base_rule,
             "strip_active_model_prefix": (base_rule == "strip_active_prefix(model.)+strip(module.,_orig_mod.)"),
             "allow_extra_live_buffers": allow_extra,
+            "jd_value_rule": jd_rule,
         }, None
     return None, f"허용 목록 밖의 weight_transform 대상/부분집합 변환 거부 ({xform!r})"
 
@@ -1160,7 +1488,9 @@ _ACTIVE_MODEL_BINDINGS = collections.OrderedDict()
 _MAX_ACTIVE_BINDINGS = 128
 
 
-def _record_active_binding(calc, active_info, snap_name, weight_transform, active_sha):
+def _record_active_binding(calc, active_info, snap_name, weight_transform, active_sha, jd_value_rule=None, expected_specs=None):
+    """jd_value_rule = 결박 때 정한 Jd 항목 (verify 가 증거와 같은지 본다 · 지우거나 바꾸면 거부) ·
+    expected_specs = 결박 때 지문을 낸 키별 (모양 · dtype · sha) — 거부 문구에 다른 키를 적는 데만 쓴다 (판정은 지문)."""
     base_calc = _unwrap_base_calc(calc)
     if base_calc is None or not active_info:
         return
@@ -1176,6 +1506,8 @@ def _record_active_binding(calc, active_info, snap_name, weight_transform, activ
         "weight_transform": weight_transform,
         "active_weights_sha256": active_sha,
         "pure_extra_meta": dict(active_info.get("pure_extra_meta") or {}),
+        "jd_value_rule": copy.deepcopy(list(jd_value_rule or [])),
+        "expected_specs": dict(expected_specs) if expected_specs else None,
     }
     _ACTIVE_MODEL_BINDINGS.move_to_end(cid)
     while len(_ACTIVE_MODEL_BINDINGS) > _MAX_ACTIVE_BINDINGS:
@@ -1217,12 +1549,15 @@ def _match_weights_binding(
     rejected_container_structure=False,
     tracking_active=False,
     ckpt_pure_extra=None,
+    ckpt_jd_meta=None,
 ):
     """Lock authoritative checkpoint weight source BEFORE value comparison and compare 100% of its keys.
     Fails closed immediately if ANY candidate container in the checkpoint is unparseable/unsupported,
     uses inner weight-entry reads to prove exact container selection (surviving peek/copy()/dict(ck)),
     NEVER falls back to a smaller subset dict (e.g. param-only EMA), NEVER hides keys from ANY checkpoint
-    dict in extra_live_buffer_keys, and refuses ambiguous or unproven container selections."""
+    dict in extra_live_buffer_keys, and refuses ambiguous or unproven container selections.
+    ckpt_jd_meta (MLIPInferenceCheckpoint only · {snap: {Jd key: {raw_key, f32_sha}}}) turns on the Jd value rule
+    (D-2026-12-16 ③ · _apply_jd_value_rule_bind) for the locked snap; every other key stays byte-exact."""
     empty = {
         "weights_match": False,
         "checkpoint_weights_sha256": None,
@@ -1235,7 +1570,10 @@ def _match_weights_binding(
         "snap_name": None,
         "ambiguous_source": False,
         "unparsed_accessed": False,
+        "jd_value_rule": [],
+        "jd_value_rule_failures": [],
     }
+    jd_failures = []
     if not ckpt_snapshots or not active_info:
         return empty
     unparsed_set = set(unparsed_containers) if unparsed_containers else set()
@@ -1332,9 +1670,14 @@ def _match_weights_binding(
                         if k in a_pe or not v.startswith("version_only:")
                     }
                     pure_extra_ok = (c_pe_eff == a_pe)
+                    jd_entries = []
+                    if (ckpt_jd_meta and kind == "module" and base_rule == "exact(strip=module.,_orig_mod.)"
+                            and chosen_name in _JD_VALUE_RULE_RAW_PREFIX):
+                        am, jd_entries, jd_failures = _apply_jd_value_rule_bind(
+                            chosen_name, cm, am, ckpt_jd_meta.get(chosen_name) or {}, active_info.get("jd_meta") or {})
                     c_dig = _canonical_weights_digest(cm)
                     a_dig = _canonical_weights_digest(am)
-                    if cm == am and c_dig == a_dig and pure_extra_ok:
+                    if cm == am and c_dig == a_dig and pure_extra_ok and not jd_failures:
                         return {
                             "weights_match": True,
                             "checkpoint_weights_sha256": c_dig,
@@ -1346,6 +1689,9 @@ def _match_weights_binding(
                             "weight_transform": f"{chosen_name}->{kind}.state_dict:{xform}",
                             "snap_name": chosen_name,
                             "ambiguous_source": False,
+                            "jd_value_rule": jd_entries,
+                            "jd_value_rule_failures": [],
+                            "_matched_specs": dict(am),
                         }
     elif kind == "single_weights_attr":
         if len(all_ckpt_norm_keys) == 1:
@@ -1379,6 +1725,9 @@ def _match_weights_binding(
                             "weight_transform": f"{chosen_name}->predictor.weights:single_param({k0})",
                             "snap_name": chosen_name,
                             "ambiguous_source": False,
+                            "jd_value_rule": [],
+                            "jd_value_rule_failures": [],
+                            "_matched_specs": {k0: aspec},
                         }
     first_snap = next(iter(cand_snaps.values()))
     c_dig = _canonical_weights_digest(first_snap)
@@ -1408,13 +1757,91 @@ def _match_weights_binding(
         "weight_transform": None,
         "snap_name": None,
         "ambiguous_source": ambiguous,
+        "jd_value_rule": [],
+        "jd_value_rule_failures": list(jd_failures),
     }
+
+
+def _apply_jd_value_rule_bind(snap_name, cm, am, c_meta, a_meta):
+    """결박 때 Jd 값 규칙 (D-2026-12-16 ③) — 정확히 _JD_VALUE_RULE_KEYS 세 키만 · 원 키가 그 칸의 정해진 꼴 ('module.' 접두 = EMA) 이고
+    활성 원 키가 같을 때만 · float64↔float32 쌍은 둘 다 float32 로 맞춘 바이트가 같으면 활성 쪽 (모양 · dtype · sha) 을 체크포인트 것으로 바꿔
+    지문을 낸다 (그래서 활성 지문 = 체크포인트 지문). 나머지 키 · 다른 dtype · 원 키가 다른 Jd 는 손대지 않는다 (바이트 그대로 비교).
+    → (am', 항목 목록 (증거 jd_value_rule), 같지 않은 항목 목록)."""
+    am2 = dict(am)
+    entries, failures = [], []
+    pref = _JD_VALUE_RULE_RAW_PREFIX[snap_name]
+    for nk in _JD_VALUE_RULE_KEYS:
+        if nk not in cm or nk not in am2:
+            continue
+        c_m, a_m = c_meta.get(nk), a_meta.get(nk)
+        if not (isinstance(c_m, dict) and isinstance(a_m, dict)):
+            continue
+        if c_m.get("raw_key") != pref + nk or a_m.get("raw_key") != c_m.get("raw_key"):
+            continue
+        cmp_ = _jd_value_rule_compare(cm[nk], c_m.get("f32_sha"), am2[nk], a_m.get("f32_sha"))
+        if cmp_ is None or not _is_hex64(c_m.get("f32_sha")):
+            continue
+        equal, cmp_dt = cmp_
+        entry = {"key": nk, "raw_key": c_m["raw_key"], "shape": [int(d) for d in cm[nk][0]],
+                 "checkpoint_dtype": cm[nk][1], "checkpoint_sha256": cm[nk][2], "checkpoint_float32_sha256": c_m["f32_sha"],
+                 "live_dtype": am2[nk][1], "compared_dtype": cmp_dt, "equal": bool(equal)}
+        if equal:
+            am2[nk] = cm[nk]
+            entries.append(entry)
+        else:
+            failures.append(entry)
+    return am2, entries, failures
+
+
+def _jd_value_rule_live_check(entry, live_spec, live_meta):
+    """봉인 전 · 다시 검사 때 Jd 항목 하나 → (ok, 거부 까닭, 맞춘 spec 또는 None, 기록 항목)."""
+    nk = entry["key"]
+    c_spec = (tuple(entry["shape"]), entry["checkpoint_dtype"], entry["checkpoint_sha256"])
+    if live_spec is None or not isinstance(live_meta, dict):
+        return False, f"Jd 값 규칙: {nk} 가 활성 state_dict 에 없다", None, None
+    if live_meta.get("raw_key") != entry["raw_key"]:
+        return False, f"Jd 값 규칙: {nk} 활성 원 키 ({_safe_ident(live_meta.get('raw_key'))}) ≠ 결박 ({entry['raw_key']})", None, None
+    cmp_ = _jd_value_rule_compare(c_spec, entry["checkpoint_float32_sha256"], live_spec, live_meta.get("f32_sha"))
+    if cmp_ is None:
+        return False, (f"Jd 값 규칙: {nk} 가 규칙 밖 (체크포인트 {entry['checkpoint_dtype']} {list(c_spec[0])} · 활성 "
+                       f"{_safe_ident(live_spec[1])} {list(live_spec[0])} — float64↔float32 같은 모양만)"), None, None
+    equal, cmp_dt = cmp_
+    if not equal:
+        return False, (f"Jd 값 규칙: {nk} 이 둘 중 낮은 정밀도 ({cmp_dt}) 로 맞춰도 값이 다름 "
+                       f"(체크포인트 {entry['checkpoint_dtype']} · 활성 {live_spec[1]})"), None, None
+    rec = {"key": nk, "checkpoint_dtype": entry["checkpoint_dtype"], "live_dtype": live_spec[1], "compared_dtype": cmp_dt, "equal": True}
+    return True, None, c_spec, rec
+
+
+def _diff_key_note(got_map, want_map, limit=3):
+    """거부 문구용 — 결박 때와 (모양 · dtype · sha) 가 다른 키 (최대 limit 개 · dtype 바뀜 표시) · 비교 근거가 없으면 빈 문자열."""
+    if not want_map:
+        return ""
+    keys = sorted(k for k in set(got_map) | set(want_map) if got_map.get(k) != want_map.get(k))
+    if not keys:
+        return ""
+    parts = []
+    for k in keys[:limit]:
+        g, w = got_map.get(k), want_map.get(k)
+        if g is None or w is None:
+            parts.append(f"{_safe_ident(k)} ({'없어짐' if g is None else '새로 생김'})")
+        elif g[1] != w[1]:
+            parts.append(f"{_safe_ident(k)} ({w[1]}→{g[1]})")
+        else:
+            parts.append(f"{_safe_ident(k)} (값)")
+    more = f" 외 {len(keys) - limit} 개" if len(keys) > limit else ""
+    return f" — 다른 키 {len(keys)} 개: " + ", ".join(parts) + more
 
 
 def verify_calc_active_weights(calc, ev_rec):
     """Re-verify live active state_dict (all checkpoint keys, including buffers & aliases) of calc
     directly against loaded_checkpoint_evidence (pre-eval and pre-seal), enforcing identical owner object,
-    lookup path, target kind, and checkpoint dict source."""
+    lookup path, target kind, and checkpoint dict source.
+    Jd value rule (D-2026-12-16 ③ · evidence jd_value_rule, which must equal the binding's): ONLY those entries
+    (backbone.Jd_0..2) are compared at the lower precision of checkpoint/live (float64↔float32) and, when equal,
+    stand in with the checkpoint spec before the digest — every other key stays byte-exact. On success it APPENDS
+    one record (live dtypes · compared dtypes) to ev_rec["jd_value_rule_checks"] (record-only: no gate reads it ·
+    decision ③ 'record both dtypes'); evidence without entries is not touched."""
     if not isinstance(ev_rec, dict):
         return False, "loaded_checkpoint_evidence 누락"
     want_sha = ev_rec.get("active_model_weights_sha256")
@@ -1454,6 +1881,8 @@ def verify_calc_active_weights(calc, ev_rec):
             and dict(active_info.get("pure_extra_meta") or {}) != binding["pure_extra_meta"]
         ):
             return False, "활성 모델 _extra_state 메타데이터가 초기 결박과 달라졌다 — 교체 거부"
+        if parsed["jd_value_rule"] != binding.get("jd_value_rule", []):
+            return False, "Jd 값 규칙 기록 (jd_value_rule) 이 초기 결박과 달라졌다 — 교체 거부"
     kind = active_info["kind"]
     if parsed["mode"] == "single_param":
         if kind != "single_weights_attr":
@@ -1462,7 +1891,8 @@ def verify_calc_active_weights(calc, ev_rec):
         if got_sha != want_sha:
             return False, "활성 계산기(calc.predictor.weights) 실시간 파라미터 지문이 봉인 증거와 불일치"
         if binding is None:
-            _record_active_binding(calc, active_info, parsed["snap_name"], ev_rec["weight_transform"], want_sha)
+            _record_active_binding(calc, active_info, parsed["snap_name"], ev_rec["weight_transform"], want_sha,
+                                   jd_value_rule=[], expected_specs={parsed["key"]: active_info["single_spec"]})
         return True, None
     if f"{kind}.state_dict" != parsed["target"]:
         return False, f"활성 계산기 모델 형태({kind}.state_dict) ≠ 증거({parsed['target']})"
@@ -1488,11 +1918,26 @@ def verify_calc_active_weights(calc, ev_rec):
         verified_am = am
     if len(verified_am) != want_cnt:
         return False, f"활성 계산기 검증 대상 텐서 수({len(verified_am)}) ≠ 증거({want_cnt})"
+    jd_checks = []
+    if parsed["jd_value_rule"]:
+        verified_am = dict(verified_am)
+        live_jd = active_info.get("jd_meta") or {}
+        for e in parsed["jd_value_rule"]:
+            ok_e, why_e, c_spec, rec_e = _jd_value_rule_live_check(e, verified_am.get(e["key"]), live_jd.get(e["key"]))
+            if not ok_e:
+                return False, why_e
+            verified_am[e["key"]] = c_spec
+            jd_checks.append(rec_e)
     got_sha = _canonical_weights_digest(verified_am)
     if got_sha != want_sha:
-        return False, "활성 계산기 실시간 파라미터·버퍼 지문이 체크포인트 가중치 지문과 불일치"
+        note = _diff_key_note(verified_am, (binding or {}).get("expected_specs"))
+        return False, "활성 계산기 실시간 파라미터·버퍼 지문이 체크포인트 가중치 지문과 불일치" + note
     if binding is None:
-        _record_active_binding(calc, active_info, parsed["snap_name"], ev_rec["weight_transform"], want_sha)
+        _record_active_binding(calc, active_info, parsed["snap_name"], ev_rec["weight_transform"], want_sha,
+                               jd_value_rule=parsed["jd_value_rule"], expected_specs=verified_am)
+    if jd_checks:
+        prev = ev_rec.get("jd_value_rule_checks")
+        ev_rec["jd_value_rule_checks"] = (list(prev) if isinstance(prev, list) else []) + [jd_checks]
     return True, None
 
 
@@ -1530,12 +1975,23 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         _in_hash = [False]
         load_unit_ok, torch_load_ok, failed_loads = [], [], []
         io_ckpt_reads, io_bin_reads, io_ckpt_writes, io_writes = [], [], [], []
+        aux_loads = []                     # 패키지 보조 파일 torch.load (체크포인트 증명 · 가중치 스냅샷 밖 · 변조 검사는 같다)
+        _pkg_root = _pkg_root_of(fc)
 
         def _is_ckpt_name(path_str):
             return path_str.lower().endswith(_CKPT_EXTS)
 
         def _is_hex_sha(val):
             return isinstance(val, str) and len(val) == 64 and all(c in "0123456789abcdef" for c in val)
+
+        def _names(paths):
+            """거부 문구용 이름 (홈 경로 없음): 패키지 안 = fairchem.core/<상대 경로> · 밖 = 파일 이름 (64 자리 blob 이름은 앞 12 자리)."""
+            out = []
+            for p in paths:
+                rel = _pkg_relpath(p, _pkg_root)
+                b = os.path.basename(p) if isinstance(p, str) else "?"
+                out.append(f"fairchem.core/{rel}" if rel is not None else (b[:12] + "…" if _is_hex_sha(b) else b))
+            return ", ".join(out)
 
         def _is_non_ckpt_aux(rp, sfile):
             low = sfile.lower()
@@ -1720,14 +2176,24 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             or (consumed_sha is None)
                             or (post_sha != consumed_sha)
                         )
+                        aux_rel = _pkg_relpath(rp, _pkg_root) if tag_ == "load" else None
+                        if aux_rel in _UMA_AUX_PKG_RELPATHS:
+                            # 허용 목록 보조 파일 = 체크포인트 아님 — 따로 기록하고 결과를 그대로 돌려준다 (검사 · 감싸기 없음)
+                            aux_loads.append({"relpath": aux_rel, "consumed_sha256": consumed_sha, "tampered": bool(tampered)})
+                            return res
+                        mlip_cls = None
                         if tag_ == "load":
-                            ckpt_info = _inspect_checkpoint_load_result(res, torch)
+                            mlip_cls = _resolve_mlip_ckpt_class(_pkg_root)      # 이 판 패키지의 클래스 객체 (없으면 None → 겉포장 거부)
+                            ckpt_info = _inspect_checkpoint_load_result(res, torch, mlip_ckpt_cls=mlip_cls)
                             weight_snaps = ckpt_info["snapshots"]
                             pure_extra_by_snap = ckpt_info.get("pure_extra_by_snap", {})
                             raw_container_map = ckpt_info["raw_container_map"]
                             unparsed_containers = ckpt_info["unparsed_containers"]
                             raw_tensor_keys = ckpt_info["raw_tensor_keys"]
                             rejected_top_level = bool(ckpt_info.get("rejected_top_level"))
+                            ckpt_container = ckpt_info.get("checkpoint_container")
+                            jd_meta_by_snap = ckpt_info.get("jd_meta_by_snap") or {}
+                            container_reject = ckpt_info.get("container_reject")
                         else:
                             weight_snaps = {}
                             pure_extra_by_snap = {}
@@ -1735,11 +2201,24 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             unparsed_containers = set()
                             raw_tensor_keys = set()
                             rejected_top_level = False
+                            ckpt_container = None
+                            jd_meta_by_snap = {}
+                            container_reject = None
                         accessed_snaps = set()
                         inner_read_snaps = set()
                         bulk_top_accessed = [False]
                         ret_res = res
-                        if tag_ == "load" and type(res) in _PLAIN_DICT_TYPES:
+                        if tag_ == "load" and mlip_cls is not None and type(res) is mlip_cls and ckpt_container is not None:
+                            # D-2026-12-16 ② (a): 가중치 칸 둘을 dict 와 같은 읽기 추적 사전으로 바꿔 넘긴다 (설정 칸 · 클래스는 그대로)
+                            repl_ = {}
+                            for f_ in _MLIP_CKPT_WEIGHT_FIELDS:
+                                fv_ = getattr(res, f_)
+                                if f_ in weight_snaps and type(fv_) in _PLAIN_DICT_TYPES:
+                                    repl_[f_] = (_TrackedWeightsOrderedDict if type(fv_) is collections.OrderedDict
+                                                 else _TrackedWeightsDict)(fv_, f_, inner_read_snaps)
+                            if repl_:
+                                ret_res = dataclasses.replace(res, **repl_)
+                        elif tag_ == "load" and type(res) in _PLAIN_DICT_TYPES:
                             if raw_container_map:
                                 wrapped_items = []
                                 for rk, rv in res.items():
@@ -1776,6 +2255,10 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             "unparsed_containers": unparsed_containers,
                             "raw_tensor_keys": raw_tensor_keys,
                             "rejected_top_level": rejected_top_level,
+                            "top_type": type(res).__name__,
+                            "checkpoint_container": ckpt_container,      # 기록만 (설정 칸 sha256) — 증거 checkpoint_container
+                            "jd_meta_by_snap": jd_meta_by_snap,          # _match_weights_binding 의 Jd 값 규칙이 읽는다
+                            "container_reject": container_reject,        # 아래 충돌 '체크포인트 겉포장 거부 — …'
                         })
                         return ret_res
                     return _wrap
@@ -1813,7 +2296,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             attr_bad.append(sv)
         unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok if r.get("path")))
         torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok if r.get("path")))
-        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))
+        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in _UMA_AUX_PKG_RELPATHS))
         torch_weight_ok = [
             r for r in torch_load_ok
             if r.get("weight_snapshots") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))
@@ -1821,8 +2304,17 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         verified_paths = list(dict.fromkeys(r["path"] for r in torch_weight_ok))
         all_proven = list(dict.fromkeys(verified_paths + unit_paths + torch_paths + attr_paths))
         conflicts = []
+        fc_ver = getattr(fc, "__version__", None)
+        if fc_ver != _UMA_PROVEN_FAIRCHEM_VERSION:     # D-2026-12-16 ①: 보조 고정 sha · 겉포장 클래스 · Jd 규칙은 이 판에서만 입증
+            conflicts.append(f"fairchem-core 판 {_safe_ident(fc_ver)} ≠ {_UMA_PROVEN_FAIRCHEM_VERSION} — 보조 파일 고정 sha256 · "
+                             f"MLIPInferenceCheckpoint 겉포장 · Jd 값 규칙은 이 판에서만 입증됨 (거부)")
+        for r in torch_load_ok:
+            if r.get("container_reject"):
+                msg_ = "체크포인트 겉포장 거부 — " + r["container_reject"]
+                if msg_ not in conflicts:
+                    conflicts.append(msg_)
         if failed_loads:
-            conflicts.append(f"체크포인트 로드 실패 이력 {len(failed_loads)} 건 존재 (부분 실패 · 캐시/폴백 거부)")
+            conflicts.append(f"체크포인트 로드 실패 이력 {len(failed_loads)} 건 존재 (부분 실패 · 캐시/폴백 거부 · {_names([r.get('path') for r in failed_loads])})")
         if any(r.get("tampered") for r in load_unit_ok + torch_load_ok):
             conflicts.append("모델 로딩 중 체크포인트 파일 내용이 바뀌었거나 열린 핸들과 경로가 불일치")
         if any(r.get("path") is None for r in load_unit_ok + torch_load_ok):
@@ -1832,16 +2324,42 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         if len(unit_paths) > 1:
             conflicts.append(f"load_predict_unit 이 여러 파일 ({len(unit_paths)} 개) 을 읽음")
         if len(torch_paths) > 1:
-            conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함")
+            conflicts.append(f"torch.load 가 여러 파일 ({len(torch_paths)} 개) 을 성공 로드함 ({_names(torch_paths)})")
         if len(torch_weight_ok) == 0:
             if torch_load_ok:
-                conflicts.append("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 (보조 설정/원시 바이트 거부)")
+                if not any(r.get("container_reject") for r in torch_load_ok):   # 겉포장 거부는 위에 까닭을 따로 적었다 (그것도 충돌이다)
+                    top_types = ", ".join(sorted({str(r.get("top_type")) for r in torch_load_ok}))
+                    conflicts.append("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 (보조 설정/원시 바이트 거부 · 최상위 형 " + top_types + ")")
             elif load_unit_ok:
                 conflicts.append("load_predict_unit 호출 중 실제 torch.load 가중치 역직렬화가 0건 (인프로세스 캐시/미검증 재사용 거부)")
             else:
                 conflicts.append("성공한 torch.load 가중치 역직렬화 0건 (경로 속성 단독 · 원시 읽기 거부)")
         if len(all_proven) > 1:
             conflicts.append(f"실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 ({len(all_proven)} 개)")
+        in_pkg = [p for p in all_proven if _pkg_relpath(p, _pkg_root) is not None]
+        if in_pkg:
+            conflicts.append(f"체크포인트로 읽힌 파일이 fairchem 패키지 폴더 안에 있음 ({_names(in_pkg)}) — 보조 예외는 허용 목록 상대 경로뿐")
+        aux_by_rel = {}
+        for r in aux_loads:
+            a_ = aux_by_rel.setdefault(r["relpath"], {"shas": set(), "count": 0, "tampered": False})
+            a_["shas"].add(r["consumed_sha256"])
+            a_["count"] += 1
+            a_["tampered"] = a_["tampered"] or r["tampered"]
+        for r in io_ckpt_reads:               # open() 으로 읽힌 바이트도 같은 sha 여야 한다 (읽기 시점 ≠ 소비 바이트 거부)
+            rel_ = _pkg_relpath(r["path"], _pkg_root)
+            if rel_ in aux_by_rel:
+                aux_by_rel[rel_]["shas"].add(r["sha256"])
+        aux_package_loads = []
+        for rel_, a_ in aux_by_rel.items():
+            one = next(iter(a_["shas"])) if len(a_["shas"]) == 1 else None
+            pin_ = _UMA_AUX_PKG_SHA256.get(rel_)
+            if a_["tampered"]:
+                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 이 로딩 중 바뀌었거나 열린 핸들과 경로가 불일치")
+            elif not _is_hex_sha(one):
+                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 을 읽을 때마다 바이트 sha256 이 다름 ({len(a_['shas'])} 가지)")
+            elif one != pin_:                 # D-2026-12-16 ①: 2.21.0 바이트로 고정
+                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} sha256 {one[:16]}… ≠ {_UMA_PROVEN_FAIRCHEM_VERSION} 고정값 {str(pin_)[:16]}… (거부)")
+            aux_package_loads.append({"relpath": rel_, "sha256": one if (_is_hex_sha(one) and not a_["tampered"]) else None, "count": a_["count"]})
         merged_snaps = {}
         merged_pure_extra = {}
         merged_accessed = set()
@@ -1850,6 +2368,8 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         merged_unparsed = set()
         merged_raw_keys = set()
         merged_rejected_top = False
+        merged_jd_meta = {}
+        mlip_containers = []
         snap_conflict = False
         for r in torch_load_ok:
             if r.get("accessed_snaps"):
@@ -1877,8 +2397,17 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                     snap_conflict = True
                 else:
                     merged_pure_extra[sk] = pemap
+            for sk, jdmap in (r.get("jd_meta_by_snap") or {}).items():
+                if sk in merged_jd_meta and merged_jd_meta[sk] != jdmap:
+                    snap_conflict = True
+                else:
+                    merged_jd_meta[sk] = jdmap
+            if r.get("checkpoint_container") is not None and r["checkpoint_container"] not in mlip_containers:
+                mlip_containers.append(r["checkpoint_container"])
         if snap_conflict:
             conflicts.append("같은 체크포인트 로드의 여러 torch.load 가중치 스냅샷이 서로 모순됨")
+        if len(mlip_containers) > 1:
+            conflicts.append(f"같은 체크포인트 로드의 MLIPInferenceCheckpoint 설정 칸 지문이 서로 다름 ({len(mlip_containers)} 가지)")
         active_info = _extract_active_model_weights(base, torch)
         weight_proof = _match_weights_binding(
             merged_snaps,
@@ -1891,6 +2420,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             rejected_container_structure=merged_rejected_top,
             tracking_active=True,
             ckpt_pure_extra=merged_pure_extra,
+            ckpt_jd_meta=merged_jd_meta if mlip_containers else None,   # Jd 값 규칙은 MLIPInferenceCheckpoint 에서만
         )
         if active_info is None:
             conflicts.append("활성 계산기(calc.predictor/predict_unit)에서 단일 활성 모델 파라미터를 추출할 수 없다")
@@ -1900,6 +2430,9 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             elif weight_proof.get("ambiguous_source"):
                 conflicts.append("체크포인트에 서로 다른 여러 가중치 사전이 있고 로더가 적용한 출처를 확정할 수 없음 (모호한 출처 거부)")
             else:
+                for e_ in weight_proof.get("jd_value_rule_failures") or []:
+                    conflicts.append(f"Jd 값 규칙: {e_['key']} 이 둘 중 낮은 정밀도 ({e_['compared_dtype']}) 로 맞춰도 값이 다름 "
+                                     f"(체크포인트 {e_['checkpoint_dtype']} · 활성 {e_['live_dtype']}) — 거부")
                 conflicts.append("체크포인트 역직렬화 가중치 지문과 활성 계산기(calc.predictor/predict_unit) 실시간 파라미터 지문이 불일치 (폐기/복사/교체 거부)")
         disk_sha = None
         verified_kind = ("load_predict_unit+torch_load" if (torch_weight_ok and load_unit_ok) else ("torch_load" if torch_weight_ok else None))
@@ -1933,6 +2466,8 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
             _record_active_binding(
                 base, active_info, weight_proof["snap_name"],
                 weight_proof["weight_transform"], weight_proof["active_model_weights_sha256"],
+                jd_value_rule=weight_proof.get("jd_value_rule") or [],
+                expected_specs=weight_proof.get("_matched_specs"),
             )
         proven = [verified_paths[0]] if ok_proven else []
         info.update({"fairchem.core": getattr(fc, "__version__", "?"), "torch": torch.__version__, "cuda": torch.version.cuda,
@@ -1943,6 +2478,7 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                      "loaded_checkpoint_conflicts": conflicts,
                      "loaded_checkpoint_evidence": {"load_unit": unit_paths, "torch_load": torch_paths, "attr": attr_paths,
                                                     "io_ckpt_reads": io_read_paths, "failed_loads": len(failed_loads),
+                                                    "aux_package_loads": aux_package_loads,
                                                     "successful_loads": len(torch_weight_ok) if ok_proven else 0,
                                                     "verified_load_kind": verified_kind if ok_proven else None,
                                                     "verified_read_sha256": disk_sha if ok_proven else None,
@@ -1953,7 +2489,11 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                                                     "checkpoint_weight_key_count": weight_proof["checkpoint_weight_key_count"] if ok_proven else 0,
                                                     "missing_checkpoint_key_count": weight_proof["missing_checkpoint_key_count"],
                                                     "extra_live_buffer_keys": list(weight_proof["extra_live_buffer_keys"]) if ok_proven else [],
-                                                    "weight_transform": weight_proof["weight_transform"] if ok_proven else None}})
+                                                    "weight_transform": weight_proof["weight_transform"] if ok_proven else None,
+                                                    # 기록 전용 (판정이 안 읽는다): 겉포장 형 · 설정 칸 결정적 sha256.
+                                                    "checkpoint_container": copy.deepcopy(mlip_containers[0]) if (ok_proven and len(mlip_containers) == 1) else None,
+                                                    # validate_weight_transform_evidence · verify_calc_active_weights 가 읽는다 (Jd 값 규칙).
+                                                    "jd_value_rule": copy.deepcopy(list(weight_proof.get("jd_value_rule") or [])) if ok_proven else []}})
         if len(proven) == 1:
             c0 = proven[0]
             info["checkpoint"] = [{"path": c0, "sha256": disk_sha, "MB": round(os.path.getsize(c0) / 2 ** 20), "source": "loaded_calc"}]
@@ -2718,10 +3258,18 @@ def _selftest():
            rcm_nf == 2 and raw_nf["converged_fmax"] is False and raw_nf["nonfinite"] is True
            and raw_nf["E_final_eV"] is None and "NaN" not in raw_nf_txt and "Infinity" not in raw_nf_txt, raw_nf)
 
-        def _probe_uma_loader(mode):
-            ld = os.path.join(T, f"uma_ld_{mode}")
+        def _probe_uma_loader(mode, real_pins=False):
+            ld = os.path.join(T, f"uma_ld_{mode}" + ("_realpin" if real_pins else ""))
             os.makedirs(ld, exist_ok=True)
-            fa = os.path.join(ld, "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_state_dict") else "a.pt")
+            pk = os.path.join(ld, "site", "fairchem", "core") if mode.startswith("pkg_") else None   # 412113: 가짜 패키지 폴더 + 보조 파일 둘
+            for rel_, raw_ in ((zip(_UMA_AUX_PKG_RELPATHS, (b"jd-table-v1", b"wigner-table-v1"))) if pk else ()):
+                os.makedirs(os.path.dirname(os.path.join(pk, rel_)), exist_ok=True)
+                open(os.path.join(pk, rel_), "wb").write(raw_)
+            if mode == "pkg_aux_symroot":                       # 링크된 경로로 import 한 패키지 (클러스터 링크 홈 꼴) — realpath 로 가른다
+                os.symlink(os.path.join(ld, "site"), os.path.join(ld, "site_link"))
+                pk = os.path.join(ld, "site_link", "fairchem", "core")
+            fa = os.path.join(pk if mode == "pkg_ckpt_inside" else ld,
+                              "content-addressed-blob" if mode in ("wrong_attr_blob", "blob_replace", "stream_state_dict") else "a.pt")
             fb = os.path.join(ld, "b.pt")
             raw_a = b"new-state-A"
             raw_b = b"old-state-B"
@@ -2734,11 +3282,18 @@ def _selftest():
                 if "." in n_:
                     par_, ch_ = n_.rsplit(".", 1)
                     setattr(mods[par_], ch_, mods[n_])
-            mods["fairchem.core"].__version__ = "test"
+            mods["fairchem.core"].__version__ = "2.21.0"   # D-2026-12-16: 판이 2.21.0 이 아니면 UMA 결박 거부
+            if pk and mode != "pkg_nofile":
+                mods["fairchem.core"].__file__ = os.path.join(pk, "__init__.py")
             mods["torch"].__version__ = "test"
             mods["torch"].version = _types.SimpleNamespace(cuda=None)
             def _tload(fp_):
                 data = fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
+                if pk and str(fp_).endswith(("Jd.pt", "wigner_d_coefficients.pt", "other.pt", "_link.pt")):
+                    if mode == "pkg_aux_tamper" and str(fp_).endswith("Jd.pt"):
+                        open(fp_, "ab").write(b"!")             # 읽은 뒤 · 사후 해시 전에 바뀜
+                    arr_ = np.frombuffer(data, dtype=np.uint8).copy()
+                    return {"C_l2_palette": arr_} if "wigner" in str(fp_) else [arr_]   # 실제 꼴: wigner = 텐서 사전 · Jd = 목록
                 if mode in ("failed", "failed_fallback_attr", "unit_inner_failed"):
                     raise ValueError("load failed")
                 if mode in ("config_only", "unit_inner_config_only"):
@@ -2816,6 +3371,27 @@ def _selftest():
                 return _types.SimpleNamespace(checkpoint_path=str(p_), weights=w_)
             mods["fairchem.core.pretrained_mlip"].load_predict_unit = _lpu
             def _gpu(name, **kw):
+                if pk:                                          # 모델 짓기 = Jd.pt ×2 · wigner ×1 (fairchem 2.21.0 실측 꼴) + 경우별 한 가지
+                    jd_, wg_ = (os.path.join(pk, r_) for r_ in _UMA_AUX_PKG_RELPATHS)
+                    oth_ = os.path.join(pk, "models", "uma", "other.pt")
+                    if mode == "pkg_jd_link_out":                # 패키지 Jd.pt → 밖 파일 링크 (realpath = 밖)
+                        os.replace(jd_, os.path.join(ld, "Jd_real.pt"))
+                        os.symlink(os.path.join(ld, "Jd_real.pt"), jd_)
+                    mods["torch"].load(jd_)
+                    if mode == "pkg_aux_swap":                   # 두 번 읽는 사이에 바이트가 바뀜 (각 읽기는 앞뒤 해시 일치)
+                        open(jd_, "wb").write(b"jd-table-v2")
+                    mods["torch"].load(jd_)
+                    mods["torch"].load(wg_)
+                    if mode in ("pkg_other", "pkg_link_in_other"):
+                        open(oth_, "wb").write(open(wg_, "rb").read())
+                    extra_ = {"pkg_jd_outside": os.path.join(ld, "Jd.pt"), "pkg_other": oth_,
+                              "pkg_link_in_other": os.path.join(ld, "other_link.pt"), "pkg_link_in_jd": os.path.join(ld, "jd_link.pt")}.get(mode)
+                    if mode == "pkg_jd_outside":
+                        open(extra_, "wb").write(open(jd_, "rb").read())
+                    elif mode in ("pkg_link_in_other", "pkg_link_in_jd"):
+                        os.symlink(oth_ if mode == "pkg_link_in_other" else jd_, extra_)
+                    if extra_:
+                        mods["torch"].load(extra_)
                 if mode in ("unit_nested_state_dict", "cached_unit_no_load", "unit_inner_failed", "unit_inner_config_only"):
                     return mods["fairchem.core.pretrained_mlip"].load_predict_unit(fa)
                 if mode == "failed":
@@ -3003,7 +3579,10 @@ def _selftest():
                                 raise AttributeError("active state not exposed")
                         self.predictor = _LazyUnit()
             mods["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = _FC
-            with _patch.dict(sys.modules, mods):
+            # 가짜 보조 파일 바이트의 sha 로 고정값을 바꿔 끼운다 (real_pins=True 면 진짜 2.21.0 고정값 그대로 → 고정값 불일치 음성)
+            pins_ = {} if real_pins else {_UMA_AUX_PKG_RELPATHS[0]: hashlib.sha256(b"jd-table-v1").hexdigest(),
+                                          _UMA_AUX_PKG_RELPATHS[1]: hashlib.sha256(b"wigner-table-v1").hexdigest()}
+            with _patch.dict(sys.modules, mods), _patch.dict(_UMA_AUX_PKG_SHA256, pins_):
                 calc_, inf_ = make_calc("uma", "cpu", "none")
             return calc_, inf_, _sha(fa)
 
@@ -3058,6 +3637,464 @@ def _selftest():
                bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None
                and ev_b["successful_loads"] == 0 and ev_b["weights_match"] is False,
                inf_b.get("loaded_checkpoint_conflicts"))
+        # 412113 (2026-12-15): fairchem 패키지 보조 파일 — realpath 가 허용 목록 상대 경로일 때만 체크포인트 증명 밖 (변조 검사는 같다)
+        want_aux = [{"relpath": _UMA_AUX_PKG_RELPATHS[0], "sha256": hashlib.sha256(b"jd-table-v1").hexdigest(), "count": 2},
+                    {"relpath": _UMA_AUX_PKG_RELPATHS[1], "sha256": hashlib.sha256(b"wigner-table-v1").hexdigest(), "count": 1}]
+        for ok_px in ("pkg_aux_ok", "pkg_aux_symroot"):
+            calc_px, inf_px, sha_px = _probe_uma_loader(ok_px)
+            ev_px = inf_px["loaded_checkpoint_evidence"]
+            ck(f"412113 make_calc UMA ({ok_px} · 패키지 보조 Jd.pt ×2 · wigner ×1 + 체크포인트) → 충돌 0 · 결박 · aux_package_loads = relpath · sha256 · count",
+               inf_px["loaded_checkpoint_conflicts"] == [] and inf_px["loaded_checkpoint_sha256"] == sha_px and ev_px["weights_match"] is True
+               and ev_px["aux_package_loads"] == want_aux and ev_px["torch_load"] == [inf_px["loaded_checkpoint_path"]]
+               and ev_px["io_ckpt_reads"] == [inf_px["loaded_checkpoint_path"]], (inf_px["loaded_checkpoint_conflicts"], ev_px.get("aux_package_loads")))
+        _, inf_pl, _ = _probe_uma_loader("pkg_link_in_jd")
+        ck("412113 밖 링크 → 패키지 Jd.pt: realpath = 허용 파일 자체 → 보조 (count 3 · 거부 아님)",
+           inf_pl["loaded_checkpoint_conflicts"] == [] and inf_pl["loaded_checkpoint_evidence"]["aux_package_loads"][0]["count"] == 3,
+           (inf_pl["loaded_checkpoint_conflicts"], inf_pl["loaded_checkpoint_evidence"].get("aux_package_loads")))
+        for bad_px, want_px, only_px in (
+            ("pkg_nofile", "torch.load 가 여러 파일 (3 개)", False),        # __file__ 없음 = 예외 근거 없음 → 412113 거부 그대로
+            ("pkg_jd_outside", "torch.load 가 여러 파일 (2 개)", False),    # 이름만 같은 밖 Jd.pt
+            ("pkg_other", "fairchem 패키지 폴더 안에 있음 (fairchem.core/models/uma/other.pt)", False),
+            ("pkg_link_in_other", "fairchem 패키지 폴더 안에 있음 (fairchem.core/models/uma/other.pt)", False),
+            ("pkg_jd_link_out", "torch.load 가 여러 파일 (2 개)", False),   # 패키지 Jd.pt → 밖 링크 (realpath = 밖)
+            ("pkg_ckpt_inside", "fairchem 패키지 폴더 안에 있음 (fairchem.core/a.pt)", True),
+            ("pkg_aux_tamper", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 이 로딩 중 바뀌었거나", True),
+            ("pkg_aux_swap", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 을 읽을 때마다 바이트 sha256 이 다름", True),
+        ):
+            _, inf_bx, _ = _probe_uma_loader(bad_px)
+            cs_bx = inf_bx["loaded_checkpoint_conflicts"]
+            ck(f"⛔음성 412113 make_calc UMA ({bad_px}) → '{want_px[:40]}' {'(단독 충돌)' if only_px else ''} · loaded_checkpoint_path=None",
+               any(want_px in c for c in cs_bx) and (len(cs_bx) == 1 or not only_px) and inf_bx["loaded_checkpoint_path"] is None
+               and not any(T in c for c in cs_bx), cs_bx)                # 거부 문구에 절대 경로 없음 (패키지 상대 경로 · 파일 이름만)
+        # D-2026-12-16 ① 보조 파일 고정 sha256 (진짜 2.21.0 값 그대로 → 가짜 바이트와 다름 = 거부)
+        _, inf_rp, _ = _probe_uma_loader("pkg_aux_ok", real_pins=True)
+        cs_rp = inf_rp["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ① 보조 파일 두 개의 바이트 ≠ 2.21.0 고정 sha256 → 파일마다 거부 문구 · 결박 없음 · 문구에 절대 경로 없음",
+           sum(1 for c in cs_rp if f"≠ {_UMA_PROVEN_FAIRCHEM_VERSION} 고정값" in c) == 2
+           and any(f"보조 파일 {_UMA_AUX_PKG_RELPATHS[1]} sha256" in c for c in cs_rp)
+           and inf_rp["loaded_checkpoint_path"] is None and inf_rp["loaded_checkpoint_evidence"]["weights_match"] is False
+           and not any(T in c for c in cs_rp), cs_rp)
+
+        _mlip_n = [0]
+
+        def _probe_mlip_loader(mode, fc_version=_UMA_PROVEN_FAIRCHEM_VERSION):
+            """D-2026-12-16 가짜 fairchem 패키지 — units/mlip_unit/api/inference.py 의 MLIPInferenceCheckpoint (dataclass 칸 넷) +
+            보조 파일 둘 · 로더 꼴 = 2.21.0 load_inference_model (ema_state_dict 칸 읽기 · AveragedModel 'module.' 접두 · n_averaged ·
+            load_state_dict 는 활성 버퍼 · 파라미터 dtype 을 지킨다)."""
+            _mlip_n[0] += 1
+            ld = os.path.join(T, f"mlip_ld_{_mlip_n[0]}_{mode}")
+            pk = os.path.join(ld, "site", "fairchem", "core")
+            for rel_, raw_ in zip(_UMA_AUX_PKG_RELPATHS, (b"jd-table-v1", b"wigner-table-v1")):
+                os.makedirs(os.path.dirname(os.path.join(pk, rel_)), exist_ok=True)
+                open(os.path.join(pk, rel_), "wb").write(raw_)
+            inf_py = os.path.join(pk, *_MLIP_CKPT_MODULE_RELPATH.split("/"))
+            os.makedirs(os.path.dirname(inf_py), exist_ok=True)
+            open(inf_py, "w").write("# fake\n")
+            fa = os.path.join(ld, "uma-s-1p1.pt")
+            open(fa, "wb").write(("mlip-ckpt-" + mode).encode())
+            names_ = ("fairchem", "fairchem.core", "fairchem.core.pretrained_mlip", "fairchem.core.calculate",
+                      "fairchem.core.calculate.ase_calculator", "fairchem.core.units", "fairchem.core.units.mlip_unit",
+                      "fairchem.core.units.mlip_unit.api", _MLIP_CKPT_MODULE, "torch")
+            mods = {n_: _types.ModuleType(n_) for n_ in names_}
+            for n_ in mods:
+                if "." in n_:
+                    par_, ch_ = n_.rsplit(".", 1)
+                    setattr(mods[par_], ch_, mods[n_])
+            mods["fairchem.core"].__version__ = fc_version
+            mods["fairchem.core"].__file__ = os.path.join(pk, "__init__.py")
+            mods["torch"].__version__ = "test"
+            mods["torch"].version = _types.SimpleNamespace(cuda=None)
+            if mode == "mlip_unresolved":                      # 클래스 모듈 파일이 패키지 밖 → 진짜 클래스로 못 가른다
+                open(os.path.join(ld, "inference.py"), "w").write("# fake elsewhere\n")
+                mods[_MLIP_CKPT_MODULE].__file__ = os.path.join(ld, "inference.py")
+            else:
+                mods[_MLIP_CKPT_MODULE].__file__ = inf_py
+
+            def _mk_cls(name_, module_, fields_=_MLIP_CKPT_FIELDS):
+                c_ = dataclasses.make_dataclass(name_, [(f_, object, dataclasses.field(default=None)) for f_ in fields_])
+                c_.__module__ = module_
+                c_.__qualname__ = name_
+                return c_
+            real_cls = _mk_cls(_MLIP_CKPT_QUALNAME, _MLIP_CKPT_MODULE)
+            if mode == "mlip_fields5":                         # 패키지 모듈 · 이름은 맞는데 칸이 다섯 (다른 판의 클래스 꼴)
+                real_cls = _mk_cls(_MLIP_CKPT_QUALNAME, _MLIP_CKPT_MODULE, _MLIP_CKPT_FIELDS + ("extra_field",))
+            if mode == "mlip_rebound_attr":                    # 패키지 모듈의 이름 자리에 남의 클래스를 끼워 넣음
+                real_cls = _mk_cls(_MLIP_CKPT_QUALNAME, "fake_pkg.inference")
+            mods[_MLIP_CKPT_MODULE].MLIPInferenceCheckpoint = real_cls
+            use_cls = {"mlip_lookalike": _mk_cls(_MLIP_CKPT_QUALNAME, "fake_pkg.inference"),
+                       "mlip_samefields": _mk_cls("InferenceCkptCopy", "fake_pkg.inference")}.get(mode, real_cls)
+            rng_ = np.random.default_rng(20261216)
+            lmax_ = 3 if mode == "mlip_jd3" else 2
+            jd_ = {f"backbone.Jd_{l_}": rng_.standard_normal((2 * l_ + 1, 2 * l_ + 1)) for l_ in range(lmax_ + 1)}   # float64 (Jd.pt 꼴)
+            if mode in ("mlip_jd32", "mlip_jd_ulp_bind"):
+                jd_ = {k_: v_.astype(np.float32) for k_, v_ in jd_.items()}      # float32 로 저장된 체크포인트
+            if mode == "mlip_jd16":
+                jd_ = {k_: v_.astype(np.float16) for k_, v_ in jd_.items()}      # 규칙 밖 dtype
+            msd_ = {"backbone.layer.weight": rng_.standard_normal((3, 2)).astype(np.float32),
+                    "backbone.layer.bias": rng_.standard_normal(4).astype(np.float32), **jd_}
+            if mode in ("mlip_nonjd64", "mlip_nonjd64_live64"):
+                msd_["backbone.layer.bias"] = msd_["backbone.layer.bias"].astype(np.float64)
+            esd_ = {"module." + k_: v_.copy() for k_, v_ in msd_.items()}
+            if mode == "mlip_model_read_ema_applied":
+                esd_["module.backbone.layer.weight"] = esd_["module.backbone.layer.weight"] + np.float32(1.0)
+            if mode != "mlip_rawkey_live_bare":
+                esd_["n_averaged"] = np.asarray(5, dtype=np.int64)
+            cfg_ = {"backbone": {"model": "escn_md", "lmax": lmax_, "cutoff": 6.0, "dims": [64, 128]}, "pass_through_head_outputs": True}
+            tasks_ = [{"name": "omat_energy", "level": "system", "datasets": ["omat"], "loss_fn": None}]
+            if mode == "mlip_impure_cfg":
+                cfg_["backbone"]["table"] = np.zeros(2)        # 배열 = 순수 메타데이터 아님
+            oc_calls_ = []
+            if mode.startswith("mlip_oc_"):
+                # dcp_to_torch_save 꼴 — model_config 는 일반 dict 인데 그 안 list 가 ListConfig · tasks_config = ListConfig[DictConfig].
+                # 가짜 OmegaConf.to_container 는 _d 를 가진 것이면 무엇이든 편다 (닮은꼴 클래스를 편 뒤 받아 버리는 도구를 잡으려고).
+                def _mk_node(name_, module_):
+                    c_ = type(name_, (), {"__init__": lambda self, d: setattr(self, "_d", d)})
+                    c_.__module__, c_.__qualname__ = module_, name_
+                    return c_
+                DC_, LC_ = _mk_node("DictConfig", "omegaconf.dictconfig"), _mk_node("ListConfig", "omegaconf.listconfig")
+                if mode == "mlip_oc_badapi":                   # sys.modules 의 omegaconf 가 남의 모듈 클래스를 내놓는다 → api 없음 → 펴지 않는다
+                    DC_, LC_ = _mk_node("DictConfig", "evil.dictconfig"), _mk_node("ListConfig", "evil.listconfig")
+
+                class _OC:
+                    @staticmethod
+                    def to_container(c, resolve=None, throw_on_missing=None, enum_to_str=None, structured_config_mode=None):
+                        oc_calls_.append({"resolve": resolve, "enum_to_str": enum_to_str})
+                        if mode == "mlip_oc_raise":
+                            raise RuntimeError("to_container 실패 (가짜)")
+
+                        def _cv(x):
+                            d_ = getattr(x, "_d", None)
+                            if isinstance(d_, dict):
+                                return {k: _cv(v) for k, v in d_.items()}
+                            if isinstance(d_, list):
+                                return [_cv(v) for v in d_]
+                            return x
+                        return _cv(c)
+                _OC.__module__, _OC.__qualname__, _OC.__name__ = "omegaconf.omegaconf", "OmegaConf", "OmegaConf"
+                if mode != "mlip_oc_noapi":                    # noapi: 노드는 있는데 omegaconf 모듈이 안 올라와 있다 → 펴지 않는다 (거부)
+                    ocm_ = _types.ModuleType("omegaconf")
+                    ocm_.DictConfig, ocm_.ListConfig, ocm_.OmegaConf = DC_, LC_, _OC
+                    mods["omegaconf"] = ocm_
+                if mode == "mlip_oc_lookalike":                # 이름 · 꼴은 같은데 omegaconf 클래스가 아님
+                    DC_, LC_ = _mk_node("DictConfig", "evil.dictconfig"), _mk_node("ListConfig", "evil.listconfig")
+                cfg_["backbone"]["dims"] = LC_([64, 128])
+                t0_ = {"name": "omat_energy", "level": "system", "datasets": LC_(["omat"]), "loss_fn": None}
+                if mode == "mlip_oc_obj":                      # allow_objects 꼴 — 편 뒤에도 배열이 남는다
+                    t0_["table"] = np.zeros(2)
+                tasks_ = LC_([DC_(t0_)])
+                if mode == "mlip_oc_cycle":                    # 순환 list (편기 · 순수성 둘 다 끝나야 한다)
+                    loop_ = [1]
+                    loop_.append(loop_)
+                    cfg_["backbone"]["loop"] = loop_
+                if mode == "mlip_oc_deep":                     # 순환은 아닌데 20 겹 list
+                    deep_ = [0]
+                    for _ in range(20):
+                        deep_ = [deep_]
+                    cfg_["backbone"]["deep"] = deep_
+            n_load = [0]
+
+            def _tload(fp_, *a_, **kw_):
+                data_ = fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
+                if str(fp_).endswith(("Jd.pt", "wigner_d_coefficients.pt")):
+                    arr_ = np.frombuffer(data_, dtype=np.uint8).copy()
+                    return {"C_l2_palette": arr_} if "wigner" in str(fp_) else [arr_]
+                n_load[0] += 1
+                cfg_x = copy.deepcopy(cfg_)
+                if mode == "mlip_two_loads_cfg_differ" and n_load[0] == 2:
+                    cfg_x["backbone"]["cutoff"] = 5.0
+                parts_ = dict(model_config=cfg_x, model_state_dict={k_: v_.copy() for k_, v_ in msd_.items()},
+                              ema_state_dict={k_: v_.copy() for k_, v_ in esd_.items()}, tasks_config=copy.deepcopy(tasks_))
+                if mode == "mlip_plain_dict":
+                    return parts_
+                obj_ = use_cls(**parts_)
+                if mode == "mlip_extra_attr":
+                    obj_.smuggled_state_dict = {"backbone.layer.weight": msd_["backbone.layer.weight"].copy()}
+                return obj_
+            mods["torch"].load = _tload
+
+            class _LiveMod:                                    # AveragedModel 꼴 — state_dict() = 'module.' 접두 + n_averaged
+                def __init__(self, sd_):
+                    self.sd = sd_
+
+                def state_dict(self):
+                    return dict(self.sd)
+
+                def named_parameters(self, remove_duplicate=True):
+                    for k_, v_ in self.sd.items():
+                        if ".Jd_" not in k_ and k_ != "n_averaged":
+                            yield k_, v_
+
+            def _gpu(name, **kw):
+                jd_p, wg_p = (os.path.join(pk, r_) for r_ in _UMA_AUX_PKG_RELPATHS)
+                ck_ = mods["torch"].load(fa)
+                if mode == "mlip_two_loads_cfg_differ":
+                    mods["torch"].load(fa)
+                mods["torch"].load(jd_p)
+                mods["torch"].load(jd_p)
+                mods["torch"].load(wg_p)
+                get_ = (lambda f_: ck_[f_]) if isinstance(ck_, dict) else (lambda f_: getattr(ck_, f_))
+                _ = get_("model_config").get("backbone")             # 설정 칸 읽기 (_build_overrides_from_settings 꼴)
+                if mode == "mlip_read_both":
+                    _ = get_("model_state_dict")["backbone.Jd_0"]
+                if mode == "mlip_copy_untracked":                     # dict.items 뷰 직접 순회 — 읽기 추적이 못 본다 (dict.copy · dict(…) 는 잡힌다)
+                    live_ = {k_: v_.copy() for k_, v_ in dict.items(get_("ema_state_dict"))}
+                elif mode in ("mlip_model_src_ok", "mlip_model_read_ema_applied"):
+                    msrc_ = get_("model_state_dict")
+                    live_ = {k_: msrc_[k_].copy() for k_ in list(msrc_.keys())}          # model_state_dict 를 읽는다 (추적)
+                    if mode == "mlip_model_read_ema_applied":                            # …넣는 값은 EMA (추적 밖)
+                        live_ = {k_[len("module."):]: v_.copy() for k_, v_ in dict.items(get_("ema_state_dict")) if k_.startswith("module.")}
+                else:
+                    esrc_ = get_("ema_state_dict")
+                    live_ = {k_: esrc_[k_].copy() for k_ in list(esrc_.keys())}
+                    if mode == "mlip_rawkey_live_bare":                                  # 활성 원 키에 'module.' 이 없다
+                        live_ = {(k_[len("module."):] if k_.startswith("module.") else k_): v_ for k_, v_ in live_.items()}
+                if mode in ("mlip_jd32", "mlip_jd_ulp_bind", "mlip_jd16"):              # 활성 Jd 버퍼 = float64 (Jd.pt) / float32 (jd16)
+                    for k_ in list(live_):
+                        if ".Jd_" in k_:
+                            live_[k_] = live_[k_].astype(np.float32 if mode == "mlip_jd16" else np.float64)
+                    if mode == "mlip_jd_ulp_bind":
+                        k1_ = next(k_ for k_ in live_ if k_.endswith("backbone.Jd_1"))
+                        v1_ = live_[k1_].astype(np.float32)
+                        v1_.flat[0] = np.nextafter(v1_.flat[0], np.float32(np.inf))
+                        live_[k1_] = v1_.astype(np.float64)
+                if mode == "mlip_jd64_diff_bind":                                        # 같은 dtype (float64) 한 ulp → 바이트 대조
+                    k2_ = next(k_ for k_ in live_ if k_.endswith("backbone.Jd_2"))
+                    v2_ = live_[k2_].copy()
+                    v2_.flat[0] = np.nextafter(v2_.flat[0], np.inf)
+                    live_[k2_] = v2_
+                if mode == "mlip_nonjd64":                                               # 활성 파라미터 = float32 → 내려간다
+                    for k_ in list(live_):
+                        if k_.endswith("backbone.layer.bias"):
+                            live_[k_] = live_[k_].astype(np.float32)
+                return _types.SimpleNamespace(model=_LiveMod(live_), checkpoint_path=fa)
+            mods["fairchem.core.pretrained_mlip"].get_predict_unit = _gpu
+
+            class _FCm:
+                def __init__(self, pu, **kw):
+                    self.predictor = pu
+            mods["fairchem.core.calculate.ase_calculator"].FAIRChemCalculator = _FCm
+            pins_ = {_UMA_AUX_PKG_RELPATHS[0]: hashlib.sha256(b"jd-table-v1").hexdigest(),
+                     _UMA_AUX_PKG_RELPATHS[1]: hashlib.sha256(b"wigner-table-v1").hexdigest()}
+            with _patch.dict(sys.modules, mods), _patch.dict(_UMA_AUX_PKG_SHA256, pins_):
+                calc_, inf_ = make_calc("uma", "cpu", "none")
+            return calc_, inf_, {"cfg": cfg_, "tasks": tasks_, "msd": msd_, "esd": esd_, "oc_calls": oc_calls_}
+
+        def _live_cast(calc_, pred_, dt_=np.float32):
+            m_ = calc_.predictor.model
+            for k_ in list(m_.sd):
+                if pred_(k_):
+                    m_.sd[k_] = m_.sd[k_].astype(dt_)
+
+        def _is_jd(k_):
+            return ".Jd_" in k_
+
+        # 양성: 진짜 클래스 · EMA 칸 읽기 → 결박 (Jd float64 = float64 바이트) → 예측 뒤 꼴 (Jd float32) 로 봉인 전 검사 통과
+        calc_m, inf_m, raw_m = _probe_mlip_loader("mlip_ok")
+        ev_m = inf_m["loaded_checkpoint_evidence"]
+        jd_m = ev_m.get("jd_value_rule") or []
+        cont_m = ev_m.get("checkpoint_container") or {}
+        want_cfg_sha = {"model_config": _canonical_pure_metadata_digest(raw_m["cfg"]),
+                        "tasks_config": _canonical_pure_metadata_digest(raw_m["tasks"])}
+        ck("D-2026-12-16 ②(a) make_calc UMA (진짜 MLIPInferenceCheckpoint · EMA 칸) → 충돌 0 · 결박 · 겉포장 기록 (설정 칸 sha256 = 정본 부호화) · Jd 항목 셋 (float64=float64)",
+           inf_m["loaded_checkpoint_conflicts"] == [] and ev_m["weights_match"] is True
+           and str(ev_m["weight_transform"]).startswith("ema_state_dict->module.state_dict:exact(")
+           and ev_m["weight_param_count"] == len(raw_m["esd"])
+           and cont_m.get("type") == f"{_MLIP_CKPT_MODULE}.{_MLIP_CKPT_QUALNAME}"
+           and cont_m.get("weight_fields") == ["ema_state_dict", "model_state_dict"]
+           and cont_m.get("config_sha256") == want_cfg_sha and cont_m.get("config_digest_method") == _MLIP_CONFIG_DIGEST_METHOD
+           and cont_m.get("config_omegaconf_nodes") == {"model_config": 0, "tasks_config": 0}
+           and [e["key"] for e in jd_m] == list(_JD_VALUE_RULE_KEYS) and all(e["raw_key"] == "module." + e["key"] for e in jd_m)
+           and all(e["checkpoint_dtype"] == e["live_dtype"] == e["compared_dtype"] == "float64" and e["equal"] is True for e in jd_m)
+           and ev_m["aux_package_loads"] == want_aux,
+           (inf_m["loaded_checkpoint_conflicts"], ev_m.get("weight_transform"), cont_m, jd_m))
+        v_m0, w_m0 = verify_calc_active_weights(calc_m, ev_m)
+        _live_cast(calc_m, _is_jd)
+        v_m1, w_m1 = verify_calc_active_weights(calc_m, ev_m)
+        chk_m = ev_m.get("jd_value_rule_checks") or []
+        ck("D-2026-12-16 ②(b)④ 봉인 전 검사: 평가 전 (Jd float64) 통과 → 예측 뒤 (Jd float32) 통과 · 검사 기록 2 회 (뒤 = 체크포인트 float64 · 활성 float32 · 비교 float32)",
+           v_m0 and w_m0 is None and v_m1 and w_m1 is None and len(chk_m) == 2
+           and [r["live_dtype"] for r in chk_m[0]] == ["float64"] * 3 and [r["compared_dtype"] for r in chk_m[0]] == ["float64"] * 3
+           and [r["live_dtype"] for r in chk_m[1]] == ["float32"] * 3 and [r["compared_dtype"] for r in chk_m[1]] == ["float32"] * 3
+           and [r["checkpoint_dtype"] for r in chk_m[1]] == ["float64"] * 3, (w_m0, w_m1, chk_m))
+        p_m, w_pm = validate_weight_transform_evidence(ev_m)
+        ck("D-2026-12-16 validate_weight_transform_evidence: jd_value_rule 항목 셋을 그대로 넘긴다",
+           p_m is not None and p_m["jd_value_rule"] == jd_m, (p_m, w_pm))
+        nk1 = "module.backbone.Jd_1"
+        v1_ = calc_m.predictor.model.sd[nk1].copy()
+        v1_.flat[0] = np.nextafter(v1_.flat[0], np.float32(np.inf))
+        calc_m.predictor.model.sd[nk1] = v1_
+        v_m2, w_m2 = verify_calc_active_weights(calc_m, ev_m)
+        ck("⛔음성 D-2026-12-16 ②(b) 예측 뒤 Jd_1 한 원소 float32 한 ulp → 'Jd 값 규칙: backbone.Jd_1 … (float32) 로 맞춰도 값이 다름 (체크포인트 float64 · 활성 float32)' 거부",
+           (not v_m2) and "Jd 값 규칙: backbone.Jd_1 이 둘 중 낮은 정밀도 (float32) 로 맞춰도 값이 다름 (체크포인트 float64 · 활성 float32)" in str(w_m2)
+           and len(ev_m.get("jd_value_rule_checks") or []) == 2, w_m2)
+        calc_f6, inf_f6, _ = _probe_mlip_loader("mlip_ok")
+        k0_ = "module.backbone.Jd_0"
+        v0_ = calc_f6.predictor.model.sd[k0_].copy()
+        v0_.flat[0] = np.nextafter(v0_.flat[0], np.inf)                    # float64 그대로 한 ulp (예측 전)
+        calc_f6.predictor.model.sd[k0_] = v0_
+        v_f6, w_f6 = verify_calc_active_weights(calc_f6, inf_f6["loaded_checkpoint_evidence"])
+        ck("⛔음성 D-2026-12-16 ②(b) 평가 전 Jd_0 float64 한 ulp (같은 dtype → 바이트) → 'Jd 값 규칙: backbone.Jd_0 … (float64) 로 맞춰도 값이 다름' 거부",
+           inf_f6["loaded_checkpoint_conflicts"] == [] and (not v_f6)
+           and "Jd 값 규칙: backbone.Jd_0 이 둘 중 낮은 정밀도 (float64) 로 맞춰도 값이 다름 (체크포인트 float64 · 활성 float64)" in str(w_f6), w_f6)
+        calc_h6, inf_h6, _ = _probe_mlip_loader("mlip_ok")
+        _live_cast(calc_h6, lambda k_: k_.endswith("backbone.Jd_0"), np.float16)   # 결박 뒤 활성 Jd_0 이 float16 (규칙의 dtype 밖)
+        v_h6, w_h6 = verify_calc_active_weights(calc_h6, inf_h6["loaded_checkpoint_evidence"])
+        ck("⛔음성 D-2026-12-16 ②(b) 결박 뒤 활성 Jd_0 이 float16 → 'Jd 값 규칙: backbone.Jd_0 가 규칙 밖 (… 활성 float16 …)' 거부 (값 비교로 넘기지 않음)",
+           inf_h6["loaded_checkpoint_conflicts"] == [] and (not v_h6)
+           and "Jd 값 규칙: backbone.Jd_0 가 규칙 밖 (체크포인트 float64 " in str(w_h6) and "활성 float16 " in str(w_h6)
+           and "맞춰도 값이 다름" not in str(w_h6), w_h6)
+        # 결박 뒤 증거의 Jd 항목을 바꾸면 (빼거나 다 지우면) 결박과 대조해 거부
+        calc_e, inf_e, _ = _probe_mlip_loader("mlip_ok")
+        ev_e = inf_e["loaded_checkpoint_evidence"]
+        for tag_, jd_alt_ in (("한 항목 뺌", ev_e["jd_value_rule"][:2]), ("모두 뺌", [])):
+            v_alt, w_alt = verify_calc_active_weights(calc_e, {**ev_e, "jd_value_rule": copy.deepcopy(jd_alt_)})
+            ck(f"⛔음성 D-2026-12-16 ④ 결박 뒤 증거 jd_value_rule {tag_} → '초기 결박과 달라졌다' 거부",
+               (not v_alt) and "Jd 값 규칙 기록 (jd_value_rule) 이 초기 결박과 달라졌다" in str(w_alt), w_alt)
+        # 양성: model_state_dict 칸을 읽은 로더 (원 키 접두 없음)
+        calc_ms, inf_ms, _ = _probe_mlip_loader("mlip_model_src_ok")
+        ev_ms = inf_ms["loaded_checkpoint_evidence"]
+        _live_cast(calc_ms, _is_jd)
+        v_ms, w_ms = verify_calc_active_weights(calc_ms, ev_ms)
+        ck("D-2026-12-16 ②(a)(b) model_state_dict 칸을 읽은 로더 → 결박 (Jd 원 키 접두 없음) · 예측 뒤 Jd float32 봉인 전 통과",
+           inf_ms["loaded_checkpoint_conflicts"] == [] and str(ev_ms["weight_transform"]).startswith("model_state_dict->module.state_dict:exact(")
+           and [e["raw_key"] for e in ev_ms["jd_value_rule"]] == list(_JD_VALUE_RULE_KEYS) and v_ms and w_ms is None,
+           (inf_ms["loaded_checkpoint_conflicts"], ev_ms.get("weight_transform"), w_ms))
+        # 양성: float32 로 저장된 Jd · 활성 float64 버퍼 (load_state_dict 값 복사 꼴)
+        calc_32, inf_32, _ = _probe_mlip_loader("mlip_jd32")
+        ev_32 = inf_32["loaded_checkpoint_evidence"]
+        v_32a, w_32a = verify_calc_active_weights(calc_32, ev_32)
+        _live_cast(calc_32, _is_jd)
+        v_32b, w_32b = verify_calc_active_weights(calc_32, ev_32)
+        ck("D-2026-12-16 ②(b) float32 로 저장된 Jd · 활성 float64 → 결박 (비교 float32 · 두 dtype 기록) · 평가 전 · 예측 뒤 둘 다 통과",
+           inf_32["loaded_checkpoint_conflicts"] == [] and len(ev_32["jd_value_rule"]) == 3
+           and all(e["checkpoint_dtype"] == "float32" and e["live_dtype"] == "float64" and e["compared_dtype"] == "float32"
+                   and e["checkpoint_float32_sha256"] == e["checkpoint_sha256"] for e in ev_32["jd_value_rule"])
+           and v_32a and v_32b, (inf_32["loaded_checkpoint_conflicts"], ev_32.get("jd_value_rule"), w_32a, w_32b))
+        # 음성들
+        _, inf_ub, _ = _probe_mlip_loader("mlip_jd_ulp_bind")
+        cs_ub = inf_ub["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ②(b) 결박 때 Jd_1 이 float32 한 ulp 다름 (체크포인트 float32 · 활성 float64) → Jd 문구 · 결박 거부",
+           any("Jd 값 규칙: backbone.Jd_1 이 둘 중 낮은 정밀도 (float32) 로 맞춰도 값이 다름 (체크포인트 float32 · 활성 float64) — 거부" in c for c in cs_ub)
+           and inf_ub["loaded_checkpoint_evidence"]["weights_match"] is False and inf_ub["loaded_checkpoint_path"] is None, cs_ub)
+        _, inf_d64, _ = _probe_mlip_loader("mlip_jd64_diff_bind")
+        cs_d64 = inf_d64["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ②(b) 결박 때 Jd_2 가 float64 한 ulp 다름 (같은 dtype) → Jd 문구 (float64) · 결박 거부",
+           any("Jd 값 규칙: backbone.Jd_2 이 둘 중 낮은 정밀도 (float64) 로 맞춰도 값이 다름 (체크포인트 float64 · 활성 float64) — 거부" in c for c in cs_d64)
+           and inf_d64["loaded_checkpoint_evidence"]["weights_match"] is False, cs_d64)
+        _, inf_16, _ = _probe_mlip_loader("mlip_jd16")
+        cs_16 = inf_16["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ②(b) float16 으로 저장된 Jd (규칙 밖 dtype) · 활성 float32 → 바이트 대조 · 일반 지문 불일치 거부 (Jd 문구 없음)",
+           any("지문이 불일치" in c for c in cs_16) and not any("Jd 값 규칙" in c for c in cs_16)
+           and inf_16["loaded_checkpoint_evidence"]["weights_match"] is False, cs_16)
+        _, inf_n64, _ = _probe_mlip_loader("mlip_nonjd64")
+        cs_n64 = inf_n64["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ②(b) Jd 밖 float64 가중치가 활성에서 float32 로 내려감 → 일반 지문 불일치 거부 (Jd 규칙 안 탐)",
+           any("지문이 불일치" in c for c in cs_n64) and not any("Jd 값 규칙" in c for c in cs_n64)
+           and inf_n64["loaded_checkpoint_evidence"]["weights_match"] is False, cs_n64)
+        calc_n6, inf_n6, _ = _probe_mlip_loader("mlip_nonjd64_live64")
+        ev_n6 = inf_n6["loaded_checkpoint_evidence"]
+        _live_cast(calc_n6, lambda k_: _is_jd(k_) or k_.endswith("backbone.layer.bias"))
+        v_n6, w_n6 = verify_calc_active_weights(calc_n6, ev_n6)
+        ck("⛔음성 D-2026-12-16 ②(b) 결박 뒤 Jd 밖 float64 가중치를 float32 로 내림 → 봉인 전 거부 ('다른 키 1 개: backbone.layer.bias (float64→float32)')",
+           inf_n6["loaded_checkpoint_conflicts"] == [] and (not v_n6) and "다른 키 1 개: backbone.layer.bias (float64→float32)" in str(w_n6)
+           and "Jd 값 규칙" not in str(w_n6), (inf_n6["loaded_checkpoint_conflicts"], w_n6))
+        calc_j3, inf_j3, _ = _probe_mlip_loader("mlip_jd3")
+        ev_j3 = inf_j3["loaded_checkpoint_evidence"]
+        _live_cast(calc_j3, _is_jd)
+        v_j3, w_j3 = verify_calc_active_weights(calc_j3, ev_j3)
+        ck("⛔음성 D-2026-12-16 ②(b) backbone.Jd_3 (lmax 3) 은 규칙 밖 — 결박은 바이트 일치 · Jd 항목 셋뿐 · 예측 뒤 → 거부 ('다른 키 1 개: backbone.Jd_3 (float64→float32)')",
+           inf_j3["loaded_checkpoint_conflicts"] == [] and [e["key"] for e in ev_j3["jd_value_rule"]] == list(_JD_VALUE_RULE_KEYS)
+           and (not v_j3) and "다른 키 1 개: backbone.Jd_3 (float64→float32)" in str(w_j3), (inf_j3["loaded_checkpoint_conflicts"], w_j3))
+        calc_rk, inf_rk, _ = _probe_mlip_loader("mlip_rawkey_live_bare")
+        ev_rk = inf_rk["loaded_checkpoint_evidence"]
+        _live_cast(calc_rk, _is_jd)
+        v_rk, w_rk = verify_calc_active_weights(calc_rk, ev_rk)
+        ck("⛔음성 D-2026-12-16 ②(b) 활성 원 키가 체크포인트 원 키 ('module.' 접두) 와 다름 → Jd 규칙 안 탐 (항목 0) · 예측 뒤 → 거부 (다른 키 3 개)",
+           inf_rk["loaded_checkpoint_conflicts"] == [] and ev_rk["jd_value_rule"] == [] and (not v_rk) and "다른 키 3 개" in str(w_rk),
+           (inf_rk["loaded_checkpoint_conflicts"], ev_rk.get("jd_value_rule"), w_rk))
+        for bad_mm, want_mm, wrapper_mm in (
+            ("mlip_lookalike", f"최상위 형 fake_pkg.inference.{_MLIP_CKPT_QUALNAME} 이 fairchem 패키지 ({_MLIP_CKPT_MODULE_RELPATH}) 의 "
+                               f"{_MLIP_CKPT_QUALNAME} 클래스 자체가 아님", True),
+            ("mlip_samefields", "최상위 형 fake_pkg.inference.InferenceCkptCopy 이 fairchem 패키지", True),
+            ("mlip_unresolved", f"최상위 형 {_MLIP_CKPT_MODULE}.{_MLIP_CKPT_QUALNAME} 이 fairchem 패키지", True),
+            ("mlip_rebound_attr", f"최상위 형 fake_pkg.inference.{_MLIP_CKPT_QUALNAME} 이 fairchem 패키지", True),
+            ("mlip_fields5", f"최상위 형 {_MLIP_CKPT_MODULE}.{_MLIP_CKPT_QUALNAME} 이 fairchem 패키지", True),
+            ("mlip_extra_attr", "MLIPInferenceCheckpoint 인스턴스 속성이 dataclass 칸 넷과 다름 (smuggled_state_dict)", True),
+            ("mlip_impure_cfg", "MLIPInferenceCheckpoint 설정 칸 model_config 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터", True),
+            ("mlip_oc_obj", "MLIPInferenceCheckpoint 설정 칸 tasks_config 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터", True),
+            ("mlip_oc_lookalike", "MLIPInferenceCheckpoint 설정 칸 model_config, tasks_config 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터", True),
+            ("mlip_oc_noapi", "MLIPInferenceCheckpoint 설정 칸 model_config, tasks_config 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터", True),
+            ("mlip_oc_badapi", "MLIPInferenceCheckpoint 설정 칸 model_config, tasks_config 이 (OmegaConf 노드를 편 뒤에도) 순수 메타데이터", True),
+            ("mlip_oc_raise", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (RuntimeError)", True),
+            ("mlip_oc_cycle", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (순환 참조)", True),
+            ("mlip_oc_deep", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (깊이 16 넘음)", True),
+            ("mlip_read_both", "모호한 출처 거부", False),
+            ("mlip_copy_untracked", "모호한 출처 거부", False),
+            ("mlip_model_read_ema_applied", "지문이 불일치", False),
+            ("mlip_two_loads_cfg_differ", "MLIPInferenceCheckpoint 설정 칸 지문이 서로 다름 (2 가지)", False),
+        ):
+            _, inf_mm, _ = _probe_mlip_loader(bad_mm)
+            cs_mm = inf_mm["loaded_checkpoint_conflicts"]
+            ck(f"⛔음성 D-2026-12-16 ②(a) make_calc UMA ({bad_mm}) → '{want_mm[:44]}' · 결박 없음 · 경로 없음",
+               any(want_mm in c for c in cs_mm) and inf_mm["loaded_checkpoint_path"] is None
+               and inf_mm["loaded_checkpoint_evidence"]["weights_match"] is False and not any(T in c for c in cs_mm)
+               and (not wrapper_mm or (any(c.startswith("체크포인트 겉포장 거부 — ") for c in cs_mm)
+                                        and not any("역직렬화하지 못함" in c for c in cs_mm))), cs_mm)
+        calc_oc, inf_oc, raw_oc = _probe_mlip_loader("mlip_oc_ok")
+        ev_oc = inf_oc["loaded_checkpoint_evidence"]
+        cont_oc = ev_oc.get("checkpoint_container") or {}
+        _live_cast(calc_oc, _is_jd)
+        v_oc, w_oc = verify_calc_active_weights(calc_oc, ev_oc)
+        ck("D-2026-12-16 ②(a) 설정 칸이 OmegaConf 노드 (dcp_to_torch_save 꼴 · model_config 안 ListConfig · tasks_config = ListConfig[DictConfig]) → "
+           "펴서 지문 (= 같은 내용 일반 dict/list 지문) · 편 노드 수 기록 · to_container(resolve=False) · 결박 · 예측 뒤 봉인 전 통과",
+           inf_oc["loaded_checkpoint_conflicts"] == [] and ev_oc["weights_match"] is True
+           and cont_oc.get("config_sha256") == want_cfg_sha and cont_oc.get("config_omegaconf_nodes") == {"model_config": 1, "tasks_config": 1}
+           and bool(raw_oc["oc_calls"]) and all(c_["resolve"] is False and c_["enum_to_str"] is True for c_ in raw_oc["oc_calls"])
+           and v_oc and w_oc is None, (inf_oc["loaded_checkpoint_conflicts"], cont_oc, raw_oc["oc_calls"], w_oc))
+        _, inf_v, _ = _probe_mlip_loader("mlip_ok", fc_version="2.20.0")
+        cs_v = inf_v["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ① fairchem-core 판 2.20.0 → '판 2.20.0 ≠ 2.21.0' 단독 충돌 · 결박 없음",
+           len(cs_v) == 1 and cs_v[0].startswith("fairchem-core 판 2.20.0 ≠ 2.21.0") and inf_v["loaded_checkpoint_path"] is None
+           and inf_v["loaded_checkpoint_evidence"]["weights_match"] is False, cs_v)
+        _, inf_vp, _ = _probe_mlip_loader("mlip_ok", fc_version=os.path.join(T, "evil", "2.21.0"))
+        cs_vp = inf_vp["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ① 판 문자열이 경로 꼴 → 거부 · 문구에 절대 경로 없음 (식별자만)",
+           len(cs_vp) == 1 and "≠ 2.21.0" in cs_vp[0] and not any(T in c for c in cs_vp) and "/" not in cs_vp[0].split(" ≠ ")[0], cs_vp)
+        calc_pd, inf_pd, _ = _probe_mlip_loader("mlip_plain_dict")
+        ev_pd = inf_pd["loaded_checkpoint_evidence"]
+        _live_cast(calc_pd, _is_jd)
+        v_pd, w_pd = verify_calc_active_weights(calc_pd, ev_pd)
+        ck("D-2026-12-16 일반 dict 최상위 (같은 칸 이름) → 지금까지 dict 경로로 결박 (겉포장 기록 없음 · Jd 항목 0) · 예측 뒤 Jd float32 → 바이트 대조 거부 (다른 키 3 개)",
+           inf_pd["loaded_checkpoint_conflicts"] == [] and ev_pd["weights_match"] is True and ev_pd["checkpoint_container"] is None
+           and ev_pd["jd_value_rule"] == [] and (not v_pd) and "다른 키 3 개" in str(w_pd), (inf_pd["loaded_checkpoint_conflicts"], w_pd))
+        _, inf_pdv, _ = _probe_mlip_loader("mlip_plain_dict", fc_version="test")
+        cs_pdv = inf_pdv["loaded_checkpoint_conflicts"]
+        ck("⛔음성 D-2026-12-16 ① 일반 dict 최상위도 판 ≠ 2.21.0 이면 거부 (단독 충돌)",
+           len(cs_pdv) == 1 and cs_pdv[0].startswith("fairchem-core 판 test ≠ 2.21.0") and inf_pdv["loaded_checkpoint_path"] is None, cs_pdv)
+        # validate_weight_transform_evidence: jd_value_rule 형식 음성 (봉인 전 검사의 문지기)
+        e0 = jd_m[0]
+        ev_sp_ok = _probe_uma_loader("state_dict_weights")[1]["loaded_checkpoint_evidence"]
+        for tag_, ev_bad, want_bad in (
+            ("Jd_3 키", {**ev_m, "jd_value_rule": [dict(e0, key="backbone.Jd_3", raw_key="module.backbone.Jd_3")]}, "Jd 세 키 밖이거나 중복"),
+            ("중복 키", {**ev_m, "jd_value_rule": [e0, dict(e0)]}, "Jd 세 키 밖이거나 중복"),
+            ("원 키 접두 틀림", {**ev_m, "jd_value_rule": [dict(e0, raw_key="backbone.Jd_0")]}, "칸의 정해진 꼴이 아님"),
+            ("float16", {**ev_m, "jd_value_rule": [dict(e0, live_dtype="float16", compared_dtype="float16")]}, "float32 · float64 밖"),
+            ("비교 dtype 이 높은 정밀도", {**ev_m, "jd_value_rule": [dict(e0, live_dtype="float32", compared_dtype="float64")]}, "낮은 정밀도가 아님"),
+            ("equal False", {**ev_m, "jd_value_rule": [dict(e0, equal=False)]}, "같지 않은 항목"),
+            ("칸 더 붙음", {**ev_m, "jd_value_rule": [dict(e0, note="x")]}, "항목 칸 형식 오류"),
+            ("모양 bool", {**ev_m, "jd_value_rule": [dict(e0, shape=[True, 1])]}, "모양 형식 오류"),
+            ("지문 형식", {**ev_m, "jd_value_rule": [dict(e0, checkpoint_sha256="Z" * 64)]}, "지문 형식 오류"),
+            ("float32 체크포인트 두 지문 다름", {**ev_m, "jd_value_rule": [dict(e0, checkpoint_dtype="float32", live_dtype="float32", compared_dtype="float32")]},
+             "두 지문이 다름"),
+            ("목록 아님", {**ev_m, "jd_value_rule": {"backbone.Jd_0": e0}}, "목록만 허용"),
+            ("state_dict 칸", {**ev_m, "weight_transform": ev_m["weight_transform"].replace("ema_state_dict->", "state_dict->", 1)},
+             "model_state_dict/ema_state_dict → module.state_dict:exact 결박에서만"),
+            ("strip 규칙", {**ev_m, "weight_transform": "ema_state_dict->module.state_dict:strip_ckpt_prefix(model.)+strip(module.,_orig_mod.)"},
+             "model_state_dict/ema_state_dict → module.state_dict:exact 결박에서만"),
+            ("single_param", {**ev_sp_ok, "jd_value_rule": [e0]}, "single_param 변환에서 jd_value_rule 은 비어 있어야 한다"),
+        ):
+            p_b, w_b = validate_weight_transform_evidence(ev_bad)
+            ck(f"⛔음성 D-2026-12-16 validate jd_value_rule ({tag_}) → 거부", p_b is None and want_bad in str(w_b), (p_b, w_b))
         # FY P0-1 양성: dual_control · dual_bare_control · full_pair_control 모두 state_dict 2키 매칭 (norm.running_mean 제외 금지)
         for fy_ok_m, want_extra in (
             ("dual_control", ["runtime_buf"]),
@@ -3209,7 +4246,7 @@ def _selftest():
                 if "." in n_:
                     par_, ch_ = n_.rsplit(".", 1)
                     setattr(gmods[par_], ch_, gmods[n_])
-            gmods["fairchem.core"].__version__ = "test"
+            gmods["fairchem.core"].__version__ = "2.21.0"   # D-2026-12-16: 판이 2.21.0 이 아니면 UMA 결박 거부
             gmods["torch"].__version__ = "test"
             gmods["torch"].version = _gt.SimpleNamespace(cuda=None)
             g_fb = []
@@ -3396,7 +4433,7 @@ def _selftest():
                 if "." in n_:
                     par_, ch_ = n_.rsplit(".", 1)
                     setattr(hmods[par_], ch_, hmods[n_])
-            hmods["fairchem.core"].__version__ = "test"
+            hmods["fairchem.core"].__version__ = "2.21.0"   # D-2026-12-16: 판이 2.21.0 이 아니면 UMA 결박 거부
             hmods["torch"].__version__ = "test"
             hmods["torch"].version = _ht.SimpleNamespace(cuda=None)
             k_a, k_b, k_es = "head_a.weight", "norm.running_mean", "norm._extra_state"
@@ -3662,7 +4699,77 @@ def _selftest():
             _progress(p_dir, "fy_job", 1, time.time(), "single_points")
             ck(f"FY P1-3 _progress 기존 .progress.json.tmp ({p_kind}) 원본 미변경 · progress.json 생성",
                _sha(sentinel) == sent_sha and os.path.isfile(os.path.join(p_dir, "progress.json")), p_kind)
-    print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과")
+    # D-2026-12-16 ③ _float32_cast_sha 의 torch 갈래 — 진짜 torch 로 (위 가짜 torch 모듈과 안 섞이게 별도 프로세스) · torch 가 없으면 세지 않고 끝 줄에 적는다
+    _tcode = (
+        "import sys, json\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "try:\n"
+        "    import torch\n"
+        "except ImportError:\n"
+        "    print(json.dumps({'torch': None})); sys.exit(0)\n"
+        "import numpy as np, relax_uma_d3 as R\n"
+        "x = np.random.default_rng(7).standard_normal((5, 7)) * 3.0\n"
+        "x[0, 0] = -0.0; x[0, 1] = 1e-40; x[0, 2] = 1.0 + 2.0 ** -24; x[0, 3] = 1.0 + 3 * 2.0 ** -24   # 부호 0 · float32 준정규 · 반올림 동점 둘\n"
+        "x32 = x.astype(np.float32); y32 = x32.copy(); y32[2, 3] = np.nextafter(y32[2, 3], np.float32(np.inf))\n"
+        "s = R._float32_cast_sha\n"
+        "ref = s(x32)\n"
+        "r = {'torch': torch.__version__, 'ref_hex': isinstance(ref, str) and len(ref) == 64,\n"
+        "     'f64': s(torch.from_numpy(x), torch) == ref, 'f32': s(torch.from_numpy(x32), torch) == ref, 'np64': s(x) == ref,\n"
+        "     'ulp': s(torch.from_numpy(y32), torch) not in (None, ref),\n"
+        "     'noncontig': s(torch.from_numpy(x).T, torch) == s(np.ascontiguousarray(x.T)) != ref,\n"
+        "     'f16': s(torch.from_numpy(x).to(torch.float16), torch) is None, 'bf16': s(torch.from_numpy(x).to(torch.bfloat16), torch) is None,\n"
+        "     'i64': s(torch.arange(6), torch) is None, 'np16': s(x.astype(np.float16)) is None}\n"
+        "print(json.dumps(r))\n")
+    torch_skip = ""
+    try:
+        _tp = subprocess.run([sys.executable, "-c", _tcode, HERE], capture_output=True, text=True, timeout=600)
+        _tj = json.loads(_tp.stdout.strip().splitlines()[-1]) if _tp.returncode == 0 and _tp.stdout.strip() else {"rc": _tp.returncode, "err": _tp.stderr[-300:]}
+    except Exception as e:  # noqa: BLE001
+        _tj = {"err": f"{type(e).__name__}: {e}"}
+    if _tj.get("torch", "") is None:
+        torch_skip = " (torch 없음 — _float32_cast_sha torch 갈래 1 건 미검 · 세지 않음)"
+        print(f"  ⚠{torch_skip}")
+    else:
+        ck("D-2026-12-16 ③ _float32_cast_sha torch 갈래 = numpy 갈래 (float64→float32 바이트 · float32 그대로 · 비연속은 C 순서) · 한 ulp 다름 · float16/bfloat16/정수 → None (규칙 밖)",
+           "err" not in _tj and all(_tj.get(k) is True for k in ("ref_hex", "f64", "f32", "np64", "ulp", "noncontig", "f16", "bf16", "i64", "np16")), _tj)
+    # D-2026-12-16 ②(a) 설정 칸 펴기 — 진짜 omegaconf 로 (별도 프로세스) · 없으면 세지 않고 끝 줄에 적는다
+    _occode = (
+        "import sys, json, enum\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "try:\n"
+        "    from omegaconf import OmegaConf\n"
+        "except ImportError:\n"
+        "    print(json.dumps({'omegaconf': None})); sys.exit(0)\n"
+        "import numpy as np, relax_uma_d3 as R\n"
+        "api = R._omegaconf_api(); fl = R._flatten_config_value; pure = R._is_pure_metadata_value; dg = R._canonical_pure_metadata_digest\n"
+        "pm = {'backbone': {'dims': [64, 128], 'nested': [{'a': 1}, {'b': [1, 2]}], 's': 'x'}, 'n': None}\n"
+        "dm = {'backbone': {'dims': OmegaConf.create([64, 128]), 'nested': OmegaConf.create([{'a': 1}, {'b': [1, 2]}]), 's': 'x'}, 'n': None}\n"
+        "pt = [{'name': 'omat_energy', 'datasets': ['omat'], 'refs': {'vals': [0.1, 0.2]}, 'interp': '${name}', 'miss': '???'}]\n"
+        "dt = OmegaConf.create(pt)\n"
+        "n1 = [0]; fm = fl(dm, api, n1); n2 = [0]; ft = fl(dt, api, n2)\n"
+        "class E(enum.Enum):\n"
+        "    A = 1\n"
+        "fe = fl(OmegaConf.create({'e': E.A}), api, [0])\n"
+        "oo = OmegaConf.create({'t': None}, flags={'allow_objects': True}); oo.t = np.zeros(2); fo = fl(oo, api, [0])\n"
+        "print(json.dumps({'omegaconf': True, 'api': api is not None,\n"
+        "    'm': pure(fm) and dg(fm) == dg(pm) and n1 == [2], 't': pure(ft) and dg(ft) == dg(pt) and n2 == [1],\n"
+        "    'interp_missing_kept': ft[0]['interp'] == '${name}' and ft[0]['miss'] == '???', 'enum_name': fe == {'e': 'A'},\n"
+        "    'objects_impure': (not pure(fo)) and isinstance(fo.get('t'), np.ndarray),\n"
+        "    'original_untouched': type(dm['backbone']['dims']).__name__ == 'ListConfig' and type(dt).__name__ == 'ListConfig'}))\n")
+    oc_skip = ""
+    try:
+        _op = subprocess.run([sys.executable, "-c", _occode, HERE], capture_output=True, text=True, timeout=600)
+        _oj = json.loads(_op.stdout.strip().splitlines()[-1]) if _op.returncode == 0 and _op.stdout.strip() else {"rc": _op.returncode, "err": _op.stderr[-300:]}
+    except Exception as e:  # noqa: BLE001
+        _oj = {"err": f"{type(e).__name__}: {e}"}
+    if _oj.get("omegaconf", "") is None:
+        oc_skip = " (omegaconf 없음 — 설정 칸 OmegaConf 펴기 실물 1 건 미검 · 세지 않음)"
+        print(f"  ⚠{oc_skip}")
+    else:
+        ck("D-2026-12-16 ②(a) 진짜 OmegaConf 설정 칸 (dcp_to_torch_save 꼴) → 펴서 지문 = 같은 내용 일반 dict/list 지문 · 편 노드 수 · 보간 · '???' 글자 그대로 · "
+           "enum 은 이름 · allow_objects 배열은 편 뒤에도 순수 아님 · 원본 그대로",
+           "err" not in _oj and all(_oj.get(k) is True for k in ("api", "m", "t", "interp_missing_kept", "enum_name", "objects_impure", "original_untouched")), _oj)
+    print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과{torch_skip}{oc_skip}")
     return 0 if n_bad == 0 else 1
 
 
