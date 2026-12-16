@@ -3,7 +3,7 @@ title: "HTCS — 고처리량 계산 스크리닝: 정의와 우리 cascade 대�
 date: 2026-12-16
 updated: 2026-12-16
 tags: [htcs, high-throughput, screening, funnel, descriptor, cascade, li2s-cathode, concept]
-status: 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 정의하고 와봐' → 정의 정리 → '이어서 얘기해보자 ㅇㅇ' 로 카드화
+status: 설명문 · 사용자 12-16 'Htcs 관련해서 웹서치하고 확실하게 정의하고 와봐' → 정의 정리 → '이어서 얘기해보자 ㅇㅇ' 로 카드화 · 우주배터리 하위 가지로 (12-16)
 kind: concept
 confidence: medium
 verificationStatus: unverified
@@ -84,6 +84,7 @@ HTCS (high-throughput computational screening) = 후보를 **규칙으로 많이
 - **S6 감사** (MP 에서 규칙으로 도펀트 후보를 자동 나열 → 47 과 겹침 · 누락) 를 하면 요소 1 이 채워져 정의상 HTCS 가 된다.
   계산 없이 MP 쿼리 반나절이다 (산출물 `db/properties/dopant_pool_audit.json` 예정 · 12-16 현재 없음). <!-- lint-skip-path -->
   ⛔ 로드맵 S6 금지 그대로 — N_auto 를 '우리가 스크리닝한 후보 수' 로 쓰지 않는다 (감사 결과이지 실행 결과가 아니다).
+- **어디에 속하나** — S6 감사 → 우주 HTCS 카드는 **우주배터리 트랙의 하위 가지**다 (사용자 12-16 · 1저자 = 사용자) — 허브 `kb/projects/space_battery_track_2026_11_29.md` §4 · §6.
 - **Li₂S 양극 도핑 0 단계** (12-16 kgy 진행 · `kb/projects/li2s_cathode_doping_track_2026_12_08.md`) 는 자리 · 배열 축의 작은 깔때기다
   (UMA 이완 2,201 배치 → C* · 둘째 → DFT scf 11). 후보 도펀트는 실험 쪽 표에서 왔으므로 요소 1 은 여기도 큐레이션이다.
 - "우리 깔때기에서 N 개가 살아남았다" 를 새 물질 발견 성적처럼 쓰면 과장이다 — 문제 설정이 발견이 아니라 개질이다.
