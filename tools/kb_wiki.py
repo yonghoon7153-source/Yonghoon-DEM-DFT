@@ -74,6 +74,91 @@ SKIP_TOKEN = re.compile(r"[*{}<>]")
 STALE_STATUS = re.compile(r"대기|HOLD|진행|보류|pending", re.I)
 STALE_DAYS = 14
 
+# ── cascade 풀 '47 종' 표지 검사 (사용자 2026-12-16 *'근데 헷갈리지 않게 알지?'*) ──────────────
+#   47 = 옛 06-29 O·F 판 · 지금 풀 = 계획 91 (정본 kb/projects/cascade_pool_47_marker_2026_12_16.md).
+#   문서의 47 은 지우지 않고 (사용자 12-16 '권고대로') 표지로 가른다 ⇒ 표지 · 배너 · 예외 어디에도
+#   안 걸린 '47 종' 줄은 lint **오류**다. 같은 날 표시 스크립트가 open_items T10 · T14 두 줄을 놓쳤다
+#   (이 검사를 처음 돌려서 찾았다) — 손 표시는 빠진다, 그래서 검사로 막는다.
+POOL47_RE = re.compile(r"(?<![\d.,])47\s*(?:종|-?species|도펀트|dopants?)", re.I)
+POOL47_MARK = "옛 06-29 판"
+#: 머리 배너 — 첫 40 줄 안에 '12-16 표시 … 91' 이 있으면 그 문서의 47 은 전부 덮인다 (본문 대부분이 47 인 문서 넷)
+POOL47_BANNER_RE = re.compile(r"12-16 표시.*91")
+POOL47_BANNER_LINES = 40
+POOL47_SCOPE = ("kb", "litdb", "docs")
+POOL47_EXEMPT_DIRS = {     # 봉인 · 이미 낸 자료 — 그 시점 기록이라 고치지 않는다
+    "kb/reviews": "리뷰 프롬프트 · 회신 원문 (봉인)",
+    "docs/reviews": "감사 · 리뷰 원문 (봉인)",
+    "kb/seminars": "이미 낸 발표 자료",
+}
+POOL47_EXEMPT_FILES = {
+    "kb/index.md": "생성물 (문서 제목 목록)",
+    "kb/projects/cascade_pool_47_marker_2026_12_16.md": "47 표지 정본 메모 자체",
+    "kb/methodology/cascade_rerank_runbook_2026_08_25.md": "'풀의 실제 크기 — 47종이 아니다' 절이 설명한다",
+}
+#: (파일, 줄 글자 일부, 까닭) — 줄 번호가 아니라 글자로 찾는다. 글자가 문서에서 사라지면 '낡은 예외' 경고.
+POOL47_EXEMPT_LINES = [
+    ("kb/open_items.md", "8월 47 종 → 91 로 확장 필요", "같은 줄이 91 로의 확장을 말한다"),
+    ("kb/open_items.md", "47종 역사 스냅샷", "같은 줄이 역사 스냅샷이라고 적었다"),
+    ("kb/open_items.md", "가수분해 ΔE** 47종 표에서", "다른 47 — Zhu 2020 이성분 황화물 표"),
+    ("kb/open_items.md", "47종 중 뒤에서 두 번째", "다른 47 — Zhu 2020 표"),
+    ("kb/methodology/microstructure_ml_transfer_to_cascade_2026_08_25.md", "47종 중 뒤에서 2번째",
+     "다른 47 — Zhu 2020 표"),
+    ("kb/results/interface_axes_90_2026_08_19.md", "**Sundar 식 지도가 이미 있었다** — 47종",
+     "07-28 파일의 행 수 (날짜 붙음)"),
+    ("litdb/comparison_vs_ours.md", "흔히 쓰던 \"47종\"은 **2026-06-29 취합 경계**",
+     "같은 줄이 91 계획 · 06-29 취합 경계라고 설명"),
+    ("litdb/comparison_vs_ours.md", "우리 ML 학습 표본 47종", "같은 줄이 ML 학습 표본 (06-29) 이지 풀이 아니라고 설명"),
+    ("litdb/papers/sendek2017_ml_screening_12k_conductors.md", "ML 학습 표본 47종은 2026-06-29 취합 스냅샷",
+     "같은 줄이 설명"),
+    ("litdb/papers/xiao2019_cathode_coating_screening.md", "47종 시대의 1위", "같은 줄이 superseded 스냅샷이라고 설명"),
+    ("docs/cascade_ml_integration_guide.md", "현재 47종은 사람이 고른 91종 roster",
+     "같은 줄이 91 roster 의 O/F 스냅숏이라고 설명"),
+]
+
+
+def pool47_scan(root=None, exempt_lines=None, exempt_files=None, exempt_dirs=None):
+    """표지 없는 cascade 풀 '47 종' 줄 → ([(rel, 줄번호, 글자)], [낡은 예외]).
+
+    걸리는 꼴: '47 종' · '47종' · '47 species' · '47-species' · '47 도펀트' · '47 dopant(s)'.
+    통과: 같은 줄에 '옛 06-29 판' · 첫 40 줄 안 배너 '12-16 표시 … 91' · 예외 (폴더 · 파일 · 줄 글자).
+
+    ⛔ 이 검사가 못 하는 것:
+      · 단위 없는 맨숫자 47 (*47/47* · *47 개*) — 다른 47 (공간군 47 개 · SCF 12–47 개) 과 못 가른다.
+      · 배너가 있는 문서 넷은 새 줄을 표지 없이 써도 통과한다 (배너가 문서 전체를 덮는다고 본다).
+      · 봉인 폴더 (kb/reviews · docs/reviews · kb/seminars) 와 웹앱 · 코드 · db 는 안 본다 (웹앱은 webapp/tests 가 본다).
+      · 문장이 47 을 '지금 풀' 로 썼는지 '옛 판' 으로 썼는지는 모른다 — 표지가 있느냐만 본다.
+    """
+    root = Path(root) if root else REPO
+    exempt_lines = POOL47_EXEMPT_LINES if exempt_lines is None else exempt_lines
+    exempt_files = POOL47_EXEMPT_FILES if exempt_files is None else exempt_files
+    exempt_dirs = POOL47_EXEMPT_DIRS if exempt_dirs is None else exempt_dirs
+    by_file = {}
+    for f, sub, _why in exempt_lines:
+        by_file.setdefault(f, []).append(sub)
+    used, found = set(), []
+    for top in POOL47_SCOPE:
+        base = root / top
+        if not base.is_dir():
+            continue
+        for p in sorted(base.rglob("*.md")):
+            rel = p.relative_to(root).as_posix()
+            if rel in exempt_files or any(rel == d or rel.startswith(d + "/") for d in exempt_dirs):
+                continue
+            lines = p.read_text(errors="ignore").splitlines()
+            if any(POOL47_BANNER_RE.search(x) for x in lines[:POOL47_BANNER_LINES]):
+                continue
+            subs = by_file.get(rel, [])
+            for i, line in enumerate(lines, 1):
+                if not POOL47_RE.search(line) or POOL47_MARK in line:
+                    continue
+                hit = [s for s in subs if s in line]
+                if hit:
+                    used.update((rel, s) for s in hit)
+                    continue
+                found.append((rel, i, line.strip()))
+    stale = [(f, s) for f, s, _w in exempt_lines if (f, s) not in used]
+    return found, stale
+
 
 def parse_fm(text):
     m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
@@ -217,6 +302,17 @@ def cmd_lint():
                     warnings.append(f"반박 두 곳 규칙: {n} — {r['two_site']}")
         except Exception as e:                       # 색인 검사가 lint 를 죽이지 않게
             warnings.append(f"kb/reviews/INDEX.md 신선도 검사 실패: {e}")
+
+    # cascade 풀 '47 종' 표지 (사용자 2026-12-16) — 표지 없는 줄은 오류 · 사라진 예외 글자는 경고.
+    try:
+        _p47, _p47_stale = pool47_scan()
+        for _rel, _i, _line in _p47:
+            errors.append(f"{_rel}:{_i}: '47 종' 에 표지 없음 — '(옛 06-29 판 · 지금 풀 91)' 을 붙이거나 "
+                          f"다른 47 이면 tools/kb_wiki.py POOL47_EXEMPT_LINES 에 까닭과 함께 — {_line[:70]}")
+        for _f, _s in _p47_stale:
+            warnings.append(f"47 표지 예외가 낡음 — {_f} 에 '{_s}' 줄이 없다 (POOL47_EXEMPT_LINES 에서 빼요)")
+    except Exception as _e:                                      # noqa: BLE001
+        errors.append("47 표지 검사 실패: %r" % _e)
 
     # litdb INDEX 커버리지 (경고 — litdb 는 자체 관리).
     # INDEX 가 여럿이다 (INDEX.md=DFT/전지 · INDEX_DEM.md=DEM …) — 전부 합쳐서 본다.
@@ -1028,9 +1124,59 @@ def selftest_paths(pat=None):
     return 0 if ok[0] else 1
 
 
+def selftest_pool47():
+    """pool47_scan — 양성 (표지 · 배너 · 예외는 통과) 과 음성 (표지 없는 47 · 낡은 예외 · 늦은 배너) 둘 다."""
+    import tempfile
+    ok = [True]
+
+    def chk(c, m):
+        print(("  ✓ " if c else "  ✗ ") + m)
+        ok[0] &= bool(c)
+
+    with tempfile.TemporaryDirectory() as td:
+        r = Path(td)
+
+        def w(rel, text):
+            (r / rel).parent.mkdir(parents=True, exist_ok=True)
+            (r / rel).write_text(text, encoding="utf-8")
+
+        w("kb/a.md", "\n".join([
+            "우리 47종 (옛 06-29 판 · 지금 풀 91) 스크리닝",     # 1 표지 → 통과
+            "우리 47종 도펀트 스크리닝",                          # 2 ✗
+            "the 47 species pool",                               # 3 ✗
+            "a 47-species table",                                # 4 ✗
+            "우리 47 도펀트 큐레이션",                            # 5 ✗
+            "47 dopants were screened",                          # 6 ✗
+            "합계 147종 · 0.47 종 · 1,047종",                     # 7 다른 숫자 → 통과
+            "SCF 12–47 개 · 공간군 47 개",                        # 8 단위 다름 → 통과 (한계)
+            "다른 표 47종 표에서",                                # 9 예외 글자 → 통과
+        ]) + "\n")
+        w("kb/reviews/r.md", "47종 그대로\n")                     # 봉인 폴더 → 통과
+        w("kb/b.md", "> ⚠ **12-16 표시** — 계획 91 종\n본문 47종\n")  # 배너 → 통과
+        w("docs/late.md", "\n".join(["x"] * 45 + ["> 12-16 표시 — 91", "본문 47종"]) + "\n")  # 늦은 배너 ✗
+        w("litdb/p.md", "47 species pool\r\n")                   # CRLF ✗
+        w("kb/skip.md", "47종 메모\n")                            # 파일 예외 → 통과
+        ex_lines = [("kb/a.md", "47종 표에서", "다른 47"), ("kb/a.md", "없는 글자", "낡음")]
+        found, stale = pool47_scan(r, exempt_lines=ex_lines, exempt_files={"kb/skip.md": "t"},
+                                   exempt_dirs={"kb/reviews": "t"})
+        got = sorted((f, i) for f, i, _ in found)
+        want = [("docs/late.md", 47), ("kb/a.md", 2), ("kb/a.md", 3), ("kb/a.md", 4), ("kb/a.md", 5),
+                ("kb/a.md", 6), ("litdb/p.md", 1)]
+        chk(got == want, "표지 없는 47 줄만 걸림 (기대 %d · 실제 %s)" % (len(want), got))
+        chk(stale == [("kb/a.md", "없는 글자")], "사라진 예외 글자는 낡은 예외로 보고 (%s)" % stale)
+        # 음성: 예외 표를 비우면 9 번 줄도 걸린다 (예외가 실제로 일을 하는지)
+        f2, _ = pool47_scan(r, exempt_lines=[], exempt_files={"kb/skip.md": "t"}, exempt_dirs={"kb/reviews": "t"})
+        chk(("kb/a.md", 9) in [(f, i) for f, i, _ in f2], "예외를 빼면 '다른 47' 줄도 걸림")
+        f3, _ = pool47_scan(r, exempt_lines=ex_lines, exempt_files={}, exempt_dirs={})
+        g3 = [(f, i) for f, i, _ in f3]
+        chk(("kb/reviews/r.md", 1) in g3 and ("kb/skip.md", 1) in g3, "폴더 · 파일 예외를 빼면 걸림")
+    print("pool47 selftest %s" % ("PASS" if ok[0] else "FAIL"))
+    return 0 if ok[0] else 1
+
+
 def main():
     if "--selftest" in sys.argv:
-        return selftest_env() or selftest_reviews() or selftest_paths()
+        return selftest_env() or selftest_reviews() or selftest_paths() or selftest_pool47()
     if len(sys.argv) < 2 or sys.argv[1] not in ("lint", "index", "new", "env",
                                                 "reviews"):
         print(__doc__)
