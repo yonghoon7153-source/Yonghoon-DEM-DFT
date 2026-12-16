@@ -117,14 +117,14 @@
   </p>
   <!-- S12 · 단단한 활물질이 많으면 — 가를 수 없었다 -->
   <p>
-    <s><prosody rate="100%">실제 양극에 가깝게, 넓이의 팔십 퍼센트가 단단한 활물질인 알갱이 층도 눌렀다 뗐어요.</prosody></s><break time="400ms"/>
+    <s><prosody rate="100%">실제 양극에 가깝게, 단단한 활물질 넓이를 팔십 퍼센트 목표로 잡은 알갱이 층도 눌렀다 뗐어요.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">판을 올리면, 두 계산 모두 조금씩 되돌아오는데요.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">이 출발 배치 하나만 보면, 두 방식의 되돌아옴이 달라 보입니다.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">하지만 출발 배치 셋으로 보면, 방향을 <emphasis level="moderate">가를 수 없었어요</emphasis>.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">둘은 오차 범위 안이었고, 하나는 판정을 미뤘거든요.</prosody></s><break time="400ms"/>
     <s><prosody rate="100%">같다는 뜻이 아니라, 이 크기의 계산으로는 갈리지 않았다는 뜻입니다.</prosody></s><break time="550ms"/>
     <s><prosody rate="100%">이차원은 <emphasis level="moderate">정해 둔 대로</emphasis>, 이 층 계산까지 하고 마쳤습니다.</prosody></s><break time="450ms"/>
-    <s><prosody rate="100%">그리고 삼차원은, 알갱이마다 속도장을 두는 방식으로 계산하고 있어요.</prosody></s><break time="1200ms"/>
+    <s><prosody rate="100%">그리고 삼차원은, 처음에 가까이 있던 알갱이끼리 속도장을 구분하는 방식으로 계산하고 있어요.</prosody></s><break time="1200ms"/>
   </p>
   <!-- S13 · 지금 3차원 — 전해질은 아직 동그라미 -->
   <p>
