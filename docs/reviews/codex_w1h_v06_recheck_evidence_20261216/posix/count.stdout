@@ -1,0 +1,15 @@
+tool v0.6 gate_storage_digits {"f_am_top_hold_end": 4, "ke_am_over_wext_target": 6, "ke_se_over_wext_target": 6, "p_bot_at_target_gpa": 5, "p_bot_hold_last25_gpa": 5, "p_top_at_target_gpa": 5, "p_top_hold_last25_gpa": 5, "phi_deformed_j_load": 5, "w_ext_load": 8}
+A machine boundaries 48 per_seed 24 strict 44 inclusive 4
+A tokens {"accepted": 64, "flips": 43240, "flips_accepted": 0, "flips_inclusive": 12, "flips_source_go_float_hold": 43228, "flips_source_hold_float_go": 12, "flips_strict": 43228, "refused": 196260, "tokens": 196324}
+B producer-format tokens {"accepted": 1008, "flips": 0, "tokens": 1008, "tokens_inclusive": 84, "tokens_strict": 924}
+C technical inclusive bounds 7 {"accepted": 28648, "flips": 22, "flips_accepted": 0, "refused": 44, "tokens": 28692}
+D ke_am_over_wext_target -1e-324 refused
+D ke_am_over_wext_target -1e-400 refused
+D ke_se_over_wext_target -1e-400 refused
+D ke_am_over_wext_target 0.0099999999999999999 refused
+D phi_deformed_j_load 0.7586099999999999999 refused
+D phi_deformed_j_load 0.75860999999999999 refused
+D r_gb 1e-400 refused
+D rel_tau2_raw 1e-400 refused
+D rel_tau2_raw 0.00000100000000000000005 refused
+COUNT_BOUNDARIES_V05_OK
