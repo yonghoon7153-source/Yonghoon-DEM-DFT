@@ -1,0 +1,278 @@
+{
+  "ab735a2394df58dc0169d24860b2b9183f6e50c6": {
+    "rev": "ab735a2394df58dc0169d24860b2b9183f6e50c6",
+    "tool": "6da7bd138141117c24c1752ad7d36500244c0d981463a25d6e2b36236d0a852e",
+    "test": "8d6c7839cf99ba733c1f41b706f82e0e3a69bceaa481c30deb55d45e568ed8ab",
+    "registration_blob": "8ffb5031aec72cafc845f3ef614cad4b0fc195c6"
+  },
+  "a76bb545": {
+    "rev": "a76bb54515b6114efcb6741605b6d422d68e643c",
+    "tool": "6da7bd138141117c24c1752ad7d36500244c0d981463a25d6e2b36236d0a852e",
+    "test": "14aed867b74dc00b9a28ccdddcc5090ce381a3b298405b1592a52a839c862e91",
+    "registration_blob": "8ffb5031aec72cafc845f3ef614cad4b0fc195c6",
+    "delta": [
+      "M\tscripts/test_suyoung_3d_wave1h.py"
+    ]
+  },
+  "bd483b59": {
+    "rev": "bd483b59ea0a050729bea9da5c9dcec02b75ddfb",
+    "tool": "800eca66d93dac7647714bf0bf67044c26e901d236c222b6e11df73ebc926352",
+    "test": "14aed867b74dc00b9a28ccdddcc5090ce381a3b298405b1592a52a839c862e91",
+    "registration_blob": "8ffb5031aec72cafc845f3ef614cad4b0fc195c6",
+    "delta": [
+      "M\tscripts/suyoung_3d_wave1h.py"
+    ]
+  },
+  "0558dcb4": {
+    "rev": "0558dcb49bbaa77ee30e90dbab2898e93595194f",
+    "tool": "800eca66d93dac7647714bf0bf67044c26e901d236c222b6e11df73ebc926352",
+    "test": "14aed867b74dc00b9a28ccdddcc5090ce381a3b298405b1592a52a839c862e91",
+    "registration_blob": "9d1d75e783660701f10e68c38f4ad550259bce13",
+    "delta": [
+      "M\tdocs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
+    ]
+  },
+  "5c14c273d606ed040047ab451c7d3336bd6ee376": {
+    "rev": "5c14c273d606ed040047ab451c7d3336bd6ee376",
+    "tool": "800eca66d93dac7647714bf0bf67044c26e901d236c222b6e11df73ebc926352",
+    "test": "14aed867b74dc00b9a28ccdddcc5090ce381a3b298405b1592a52a839c862e91",
+    "registration_blob": "9d1d75e783660701f10e68c38f4ad550259bce13",
+    "delta": [
+      "M\tdocs/reviews/rebuttal_w1h_fix2_recheck_request_20261216.md"
+    ]
+  },
+  "scripts_and_registration": [
+    "8\t0\tdocs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md",
+    "715\t79\tscripts/suyoung_3d_wave1h.py",
+    "812\t9\tscripts/test_suyoung_3d_wave1h.py"
+  ],
+  "data_changed_count": 13,
+  "other_data_except_unrelated_coating": [],
+  "red_identity": {
+    "scripts/suyoung_3d_wave1h.py": true,
+    "scripts/test_suyoung_3d_wave1h.py": true
+  },
+  "delegation_eq": true,
+  "delegation_count": 7,
+  "delegation_sha256": "b1d4afb6209dc4994fcf442b7be567fa2814d76021d7b3f12810e17ae9137f0b",
+  "legacy_match": {
+    "sha256": "643546713f0bf9380f1f42af19f9c9557ce757e5142de5ee66dbe37cae85ff02",
+    "n": 27
+  },
+  "boundary_match": {
+    "sha256": "6ba336b233b41ff50163f6414898354a760a93232119abc76c4c80ad4bd86510",
+    "n": 51
+  },
+  "prior_script_sha": "35cd8bbc3f9054db5b997c3afb1224db2ed1982d806bb778095b5768e0b26e69",
+  "prior_script_match": true,
+  "legacy_delta": [
+    {
+      "line": 12,
+      "case": "constant_mu_se_se",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ]
+      }
+    },
+    {
+      "line": 13,
+      "case": "constant_mu_am_am",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ]
+      }
+    },
+    {
+      "line": 14,
+      "case": "constant_arch",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ]
+      }
+    },
+    {
+      "line": 15,
+      "case": "constant_damp_load_dev_zeta",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ]
+      }
+    },
+    {
+      "line": 16,
+      "case": "technical_metadata",
+      "changes": {
+        "delta_in_reasons": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "line": 17,
+      "case": "refusal",
+      "changes": {
+        "canary_in_reasons": [
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "line": 19,
+      "case": "precision",
+      "changes": {
+        "M": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "T": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "both_go": [
+          true,
+          false
+        ],
+        "rel": [
+          0.09999999991281094,
+          null
+        ],
+        "row_check": [
+          true,
+          false
+        ],
+        "tech": [
+          [],
+          [
+            "s101_14c:row_storage_off_precision:t16_offset"
+          ]
+        ]
+      }
+    },
+    {
+      "line": 22,
+      "case": "precision_refreshed",
+      "changes": {
+        "M": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "T": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "both_go": [
+          true,
+          false
+        ],
+        "rel": [
+          0.09999998225665242,
+          null
+        ],
+        "tech": [
+          [],
+          [
+            "s101_14c:row_storage_off_precision:t16_offset"
+          ]
+        ]
+      }
+    },
+    {
+      "line": 24,
+      "case": "floor",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ],
+        "tech": [
+          [
+            "s101_14c:window_rule:window_box_not_own:[0.026, 0.5535714285714286]!=[0.025,0.553571]"
+          ],
+          [
+            "s101_14c:window_rule:window_box_not_own"
+          ]
+        ]
+      }
+    },
+    {
+      "line": 25,
+      "case": "floor",
+      "changes": {
+        "M": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "T": [
+          "GO",
+          "TECH_ERROR"
+        ],
+        "both_go": [
+          true,
+          false
+        ],
+        "rel": [
+          0.039218545426099434,
+          null
+        ],
+        "tech": [
+          [],
+          [
+            "s101_14c:window_chain:w1h_window_not_t16_window",
+            "s101_14c:window_chain:npz_window_not_t16_window"
+          ]
+        ]
+      }
+    },
+    {
+      "line": 26,
+      "case": "floor",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ],
+        "tech": [
+          [
+            "s101_14c:window_rule:window_box_not_own:[0.027, 0.5535714285714286]!=[0.025,0.553571]",
+            "s101_14c:layers_mismatch:npz_full_precision=147,receipt_load_target_nz_expected=148,t16_w1h_window=147,t16_window=147,voxel_load_tau_grid=148,voxel_load_vox_grid=148"
+          ],
+          [
+            "s101_14c:window_rule:window_box_not_own",
+            "s101_14c:layers_mismatch"
+          ]
+        ]
+      }
+    },
+    {
+      "line": 27,
+      "case": "floor",
+      "changes": {
+        "rel": [
+          0.039218545426099434,
+          null
+        ],
+        "tech": [
+          [
+            "s101_14c:layers_mismatch:npz_full_precision=147,receipt_load_target_nz_expected=148,t16_w1h_window=147,t16_window=148,voxel_load_tau_grid=148,voxel_load_vox_grid=148"
+          ],
+          [
+            "s101_14c:window_chain:w1h_window_not_t16_window",
+            "s101_14c:window_chain:npz_window_not_t16_window",
+            "s101_14c:layers_mismatch"
+          ]
+        ]
+      }
+    }
+  ],
+  "summary_record": "red_summary.txt: only ERROR, FAIL, Ran and FAILED lines from the test-first stderr"
+}

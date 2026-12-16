@@ -1,0 +1,7 @@
+red rc=1
+h rc=0
+g rc=0
+check rc=0
+legacy rc=0
+legacy_repeat rc=0
+heavy rc=0
