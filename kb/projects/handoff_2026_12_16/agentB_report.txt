@@ -1,0 +1,127 @@
+에이전트 B 최종 보고 원문 (θ V1 kgy 쪽 · 커밋 b6fc89dfd · 2026-12-16 반입 · 고치지 않음)
+⚠ 아래 로그 경로 (/tmp/claude-0/s/…/glv1/) 는 대피 전 컨테이너에만 있었다 — 서브 세션에는 없다 (20 MB · 저장소에 안 넣음). 시험 · 변이는 서브 세션이 다시 돌린다 (카드 §1-2).
+
+## θ V1 half of the GL fix bundle: done, committed, not pushed
+
+Every R-item in my scope is fixed except the few record-only items listed further down. All suites are green on the committed files, and the kgy blocks are ready to hand over.
+
+**Branch and commit:** `worktree-agent-abcc919ad222582b8`, one commit `b6fc89dfd` on base `e5128252f`. It touches 8 files and ends with the two required trailer lines.
+
+### Per R-item
+"Red before" means the new test failed against the old code or block. Where that wasn't practical, the fix was reverted as a mutant and the test went red.
+
+- **R2 (P1, V1 §4):** fixed. The collection block copies the run folder once into a private `mktemp` snapshot.
+  - Every later check, the masking, the seal copy and the commit checks read only that snapshot.
+  - S1 and progress are taken from the snapshot. They are compared again with the staged blobs and with the committed tree (diff-tree plus a per-file hash-object check).
+  - Tests: f26, f30, f41, f41b–f41e, f45, f45b, plus structural `fet_struct_ok`.
+- **R3 (P1, V1 side):** fixed.
+  - A `python3 -I` helper masks every home alias as literal text, longest first, with boundary checks: logical HOME, `pwd -P`, each symlink step, and the `getent` home.
+  - The leak scan uses a boundary regex in which `_` counts as a boundary. It covers home paths, the account (`USER` or `id -un`, any case), host short name and FQDN, IPv4 shape, `hostname -I` addresses including IPv6, and file names.
+  - The allowlist removes only the literal `run_gb_theta_uma_kgy.sh`. Only exit 1 means "found"; exit 2 stops the block.
+  - The seal is scanned unmasked.
+  - Commit and rebase run under `env -u GIT_AUTHOR_*/GIT_COMMITTER_*` with name `gbthv1` for user, author and committer. Identity, subject and the 3-line message are re-checked after commit and again after rebase.
+  - Tests: f32, f32b, f33, f34, f34b, f35, f36, f37, f37b, f37c, f38, f38b–f38f, f39b, f44, f44b, x01 (5 checks).
+- **R4 (P1):** fixed. `TD=$(mktemp -d) && readonly TD && trap … EXIT` is now the subshell's first line, so nothing is left in the user's shell. Tests: f31, f31b, plus structural.
+- **R6 (P1, `relax_uma_d3.py`):** fixed. `aux_by_rel` is built before `io_read_paths`, and the raw-open exclusion applies only to aux files pinned via `torch.load`. Tests: fake-loader modes `pkg_aux_raw_wg` and `pkg_aux_raw_jd`; mutant G01 (pre-fix form) is red.
+- **R11:** fixed.
+  - relax: an aux file opened for write inside the traced window is refused, and so is a mismatch when the aux file is re-hashed at return (`pkg_aux_overwrite`; G02 and G03 red). The tracer window is now stated in the docstring.
+  - Runner `--check`: added a CPU bind probe. It does one real `make_calc_bound`, runs from `$HOME` with `CUDA_VISIBLE_DEVICES` empty, and stops after 600 s. Its report is checked by the new `gb_theta_uma.v1_bind_probe_report`: checkpoint equals the ledger, fairchem version, `weights_match` is True, and the aux pins match.
+  - Tests: runner c01b, c37, c38, c41, c44, c46, c47; block k01, k41, k42; driver m199–m204; runner mutants m58–m65 and m69.
+- **R12:** fixed. Enum keys are refused before flattening. Tests: `mlip_oc_enumkey` and a `_has_enum_key` unit check; G04–G06 red.
+- **R13:** fixed. `_float32_cast_sha` returns None for non-finite values, in both the numpy and torch branches. Tests: numpy check (1e39, inf, NaN) and the torch-parity check; G08 and G09 red.
+- **R14:** fixed. `v1_judge` re-checks the sealed fairchem version and the aux pins (`_sealed_aux_pins_why`). m191–m198 red.
+- **R16:** fixed. `git add -f`, and the staged list must equal the snapshot list. Tests: f40 (global gitignore), f41d, f41e.
+- **R17 (also agy C-P3-1):** fixed in the runner.
+  - Every GPU query line must be two integers.
+  - Every `nvidia-smi` call runs under `timeout $SMI_T`.
+  - `CUDA_VISIBLE_DEVICES` is unset.
+  - Tests: r25 and r26 (a hung `nvidia-smi`); mutants m21, m22, m55, m56, m57, m70–m72.
+- **R18:** fixed in the watch. A seal with `RC≠0` or `STOPPED.txt` now shows "⚠ 봉인은 있지만 실행기가 멈췄다" instead of green. Selftest 164/173 before, 173/173 now; mutants w37–w39.
+- **R19:** fixed. `readlink -m "$RUNS"`. Test c35; mutants m02 and m02b.
+- **R20 (C-P2-3 only):** fixed in both block tests. The block, cloud and watch PATH now keeps the calling python's folder; a new structural check `r20_ok` covers it. With a venv first on PATH: kgy 17/18 before → 18/18, ibb 15/16 before → 16/16.
+- **Cheap R23 items:**
+  - Fixed: B-P3-1 (`_utf8_ok`; G10, G11), B-P3-2 (link-target checkpoint name; `raw_link_noext`, G12), C-P3-2 (TERM then KILL, no orphan `sleep`; r22–r24, m48, m49, m66), C-P3-3 (`find -L` with dedupe; m67, m68).
+  - From C-P3-4, fixed: §4 `show-toplevel` (f21b) and `done.txt -s` (k13b, runner m31b).
+- **Pins generator:** its selftest P8 assumed the driver pin equals the GK pin and went red (29/30) once the driver changed. It now computes the expected value from the GK json and has a new P8b; 31/31.
+
+### Block red-before and green-after
+- I ran the current test against the old §2/§4 with fresh pins: **131/170**. The 39 failures are 2 structural checks plus every new case listed above (with 4 of the 5 x01 checks).
+- Final run on the committed files: **170/170**.
+- Runner: the new selftest against the old runner gave 54/79. The final runner selftest is **83/83**.
+
+### Mutation totals
+All runs were on the final files. Nothing was cut by the 2-hour background limit.
+
+| Set | Result |
+|---|---|
+| Block (submit 26, collection 71, judge 15) | 112/112 red |
+| Runner | 75/75 red |
+| Generator | 18/18 red |
+| `relax_uma_d3` | 68/68 red in selftest; the 27 mutants that have real-loader cases are red there too |
+| Driver `gb_theta_uma` | 196/204 red |
+| Watch | 39/39 red |
+| Retired ibb test | 61/61 red |
+
+- **Driver's 8 greens:** m67, m68, m107, m113, m114, m116, m117, m118 are the same 8 already recorded at HEAD (182/190) in `kb/projects/dem_request03_lpscl_gb_2026_12_07.md:691`. They cover V3b, sweep and relax_job checks and are unrelated to this change.
+- **Driver run split:** I stopped my own full driver run at m136 so the block test could run alone. I then ran m137–m190 separately, adding two parallel shards for part of that range. That was my choice, not a time-limit cut.
+- **Block survivors fixed:** f37c `if not x:` survived first; that mutant now belongs to x01 and f37c uses `if False:`. The f04 push-handler mutant also survived and was retargeted to f41c. Both are red now.
+- **Relax mutants dropped as equivalent:**
+  - G07: the depth-16 flatten guard dominates.
+  - G13: `io_writes` is a superset of `io_ckpt_writes`.
+- k15 and k41 apply the same submit mutation (`bash "$RN" --check` → `true`) to different cases. That's a harmless duplicate.
+- **Other suites:** relax selftest 264/264 (system python) and 266/266 (fcenv); real loader 27/27; driver selftest 380/380; ibb test 93/93.
+
+### sha256 and pins (first 16 hex)
+
+| File | Before | After |
+|---|---|---|
+| `relax_uma_d3.py` (pinned) | `f7b53dc627d04920` | `cad9235689432372` |
+| `gb_theta_uma.py` (pinned) | `b7230a7bccc92cbb` | `7f41224640d61210` |
+| `run_gb_theta_uma_kgy.sh` (pinned) | `b395fb3fe2ef152e` | `5d9118a4e0a85b2c` |
+| `theta_v1_kgy_pins.py` | `8def122f67fc9e36` | `505d0934d35e653b` |
+| `test_theta_v1_kgy_block.sh` | `18b85552bcae17a5` | `cc4944daed7b7c14` |
+| `test_theta_v1_block.sh` | `74afc19e813d4c7a` | `8dbd48313b827678` |
+| `watch_gb_theta_uma_ibb.sh` | `c39fd4d5e7dd15e3` | `6658039b0e6c438a` |
+
+- **Pins diff:** the three pinned rows above changed in `PIN_CODE`, in the collection pins (`DRV_SHA`, `RUN_SHA`) and in the pin table. The driver row now reads "새 핀 (GK 뒤 바뀜 · GK `b7230a7bccc92cbb…`)".
+- **Unchanged pins:** `gb_csl_bicrystal` `0977c51d…`, `gb_rigid_separation` `472621e6…`, `se_sym_slab` `bff4e0d4…`, manifest `adbcd1dd…`, SHA256SUMS `f67ae6e2…`, the 17 `.in` files, and the checkpoint `07068e9c…`.
+- I ran `--write`; `--check` reports the pins fresh.
+
+### kgy blocks doc (`kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md`)
+- **Changed:**
+  - Front-matter status and §0 flow.
+  - §2 submit block: line 2 says the CPU probe is "검사용 · run 아님 · 600 초 뒤 자동 종료", and a structural check ties the 600 to the runner's `BIND_T`. It also has the `-s done.txt` check, the probe in step ④, and the new pins.
+  - §3: the R18 watch line.
+  - §4: collection block and its prose rewritten.
+  - §6: pins table.
+  - §7: test results.
+  - §8: new unverified items, the false stops on the safe side, the unkilled-but-covered checks, the KST flake, and a record-only list.
+- **Unchanged:** §1, §2-1 and §5.
+- **Harness:** the fake-HOME run is end-to-end, including the case where the account name sits inside the tool name (f39 positive, f39b and x01 negative).
+- `kb_wiki.py lint` gives 0 errors. I did not regenerate `kb/index.md`; that's your call.
+
+### Not done or recorded only (written in §8)
+- **B-P3-3:** relax edges (`asdict` TypeError, mixed-type double `torch.load`, `.pyc`-only package). All three end in a refusal.
+- **C-P3-4, pins check:** `pins --check` doesn't catch edits outside the markers.
+- **C-P3-4, checkpoint match:** §4/§5 match `checkpoint_sha256` by text, not by parsing JSON. The runner does parse the seal JSON after sealing and stops with code 4, and `v1-judge` checks the three checkpoint fields agree.
+- **ibb doc:** not edited, as instructed. It embeds the driver pin `b7230a7bccc92cbb` in 3 places, which is now stale. Its relax pin `f78340899915846d` was already different from HEAD before this change. The retired test replays both from git blobs and passes 93/93.
+
+### Out of scope
+1. **KST-midnight flake:** j01, j05 and j07 go red if the block test crosses 15:00 UTC. The judge folder is named with the KST date, but the test computes the date once at the start. It is pre-existing; it happened once and passed on rerun.
+2. **`TUSER=kgy` fixture:** this existing line in the kgy test equals the real account name on that machine. It is needed to test the allowlist case (account name inside the tool name). You decide whether that is acceptable.
+3. **Loopback false stop:** if the real logs contain a loopback-style IPv4 address, for example from distributed init, the collection stops. That is the safe side and is noted in §8.
+4. **Probe time on kgy:** the bind probe took about 41 s on the cloud CPU. The kgy time is unknown; the limit is 600 s.
+
+Logs are in `/tmp/claude-0/s/614597831876/scratchpad/glv1/`. The main ones:
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/blk_final3.log` (170/170)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/blk_redbefore2.log` (131/170)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/mut_blk_final.log` (block mutants)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/mut_all1.log` (runner and generator mutants)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/rmut_run1.log` (relax mutants)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/theta_mut_full.log` (driver m01–m136)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/theta_mut_rest.log` (driver m137–m190)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/theta_mut_final.log` (driver m191–m204)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/watch_mut1.log` (watch mutants)
+- `/tmp/claude-0/s/614597831876/scratchpad/glv1/ibb_mut1.log` (ibb mutants)
+
+No `glv1*` folders are left under `umafix2/runs`, and my `/dev/shm` temp folder is removed.
