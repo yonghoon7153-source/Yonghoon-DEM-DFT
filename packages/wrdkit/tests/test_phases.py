@@ -131,6 +131,32 @@ def test_a_record_that_opens_at_the_loop_current_is_not_believed():
     assert (plan.main_start, plan.reason) == (3, "default")
 
 
+def test_a_record_at_neither_current_is_not_read_as_still_forming():
+    """스케줄은 0.25·1.23 mA 인데 기록은 1.0 mA -- 둘이 엇갈린다.
+
+    "아직 화성 중" 으로 읽으면 메인 1번이 기록 끝 너머로 밀려 셀 전체의
+    유지율이 사라진다.  모르면 관례로 간다.
+    """
+    plan = plan_phases(_cycles(1.0, 1.0, 1.0, 1.0), formation="yes",
+                       formation_current_a=0.25 * MA, cycling_current_a=1.23 * MA)
+    assert (plan.main_start, plan.reason) == (3, "default")
+
+
+def test_a_formation_that_steps_up_through_slower_rates_is_still_formation():
+    """스케줄의 루프 앞 전류는 그중 가장 센 것이다 -- 그보다 느린 사이클도 화성."""
+    plan = plan_phases(_cycles(0.05, 0.1, 0.1, *[0.5] * 4), formation="yes",
+                       formation_current_a=0.1 * MA, cycling_current_a=0.5 * MA)
+    assert (plan.main_start, plan.reason) == (4, "currents")
+    assert plan.formation == (1, 2, 3)
+
+
+def test_a_pre_loop_faster_than_the_loop_is_not_read_as_formation():
+    """루프 앞에 루프보다 센 충전이 있으면 화성만 있는 것이 아니다 (율속 시험 등)."""
+    plan = plan_phases(_cycles(0.1, 1.0, 0.5, *[0.5] * 4), formation="yes",
+                       formation_current_a=1.0 * MA, cycling_current_a=0.5 * MA)
+    assert (plan.main_start, plan.reason) == (3, "default")
+
+
 def test_a_missing_current_on_an_early_cycle_leaves_the_convention():
     facts = _cycles(0.1, *[0.5] * 6)
     facts[0] = dataclasses.replace(facts[0], charge_current_a=None)

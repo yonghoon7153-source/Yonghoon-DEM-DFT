@@ -15,10 +15,13 @@ Order of evidence, first that speaks wins:
    the schedule declares no formation.
 3. **The schedule declares no formation** (ADR 0018) -> the first cycle that
    charges or discharges.
-4. **The schedule's loop and pre-loop charge currents differ** by more than
-   ``CURRENTS_DIFFER`` -> the first cycle whose *recorded* charge current is
-   within ``CURRENT_MATCHES`` of the loop's.  This is the instrument saying
-   which cycles were formation (CLAUDE.md §0.3).
+4. **The schedule's pre-loop charge current is lower than the loop's** by
+   more than ``CURRENTS_DIFFER`` -> the first cycle whose *recorded* charge
+   current is within ``CURRENT_MATCHES`` of the loop's.  This is the
+   instrument saying which cycles were formation (CLAUDE.md §0.3).  Every
+   cycle before it must have charged at or below the pre-loop current; one
+   that charged at neither rate means the schedule and the record disagree,
+   and then the currents say nothing.
 5. **Otherwise** the third cycle that charges or discharges: two formation
    cycles, the convention of ADR 0004.
 
@@ -181,14 +184,25 @@ def _by_currents(branch: Sequence[CycleFacts], formation: str,
                  cycling_current_a: float | None) -> tuple[str, int] | None:
     """Rule 4.  ``("start", n)``, ``("forming", last)`` or ``None`` to pass.
 
-    ``forming`` means every cycle so far ran away from the loop current: the
+    A cycle is formation when it charged **at or below** the schedule's
+    pre-loop current -- a formation may step up through slower rates first,
+    and the schedule reports the fastest of them.  It is main when it charged
+    within ``CURRENT_MATCHES`` of the loop's.  A cycle that is neither means
+    the record and the schedule disagree (a misread step, or data that did
+    not come from this schedule), and then the currents decide nothing:
+    reading such a record as "still forming" would push main cycle 1 past
+    every cycle there is, and the cell would have no retention at all.
+
+    ``forming`` means every cycle so far charged at the formation rate: the
     cell is still in formation and the first main cycle has not been logged.
     """
     if formation != "yes" or not formation_current_a or not cycling_current_a:
         return None
     loop = abs(cycling_current_a)
     pre = abs(formation_current_a)
-    if abs(loop - pre) <= CURRENTS_DIFFER * max(loop, pre):
+    if pre >= loop or loop - pre <= CURRENTS_DIFFER * loop:
+        # 같은 전류면 전류가 가를 것이 없다.  루프 앞이 더 세면 그 앞에 있는
+        # 것은 화성만이 아니다 (율속 시험 같은 것) -- 화성은 느리게 한다.
         return None
     forming: list[int] = []
     for facts in branch:
@@ -200,6 +214,9 @@ def _by_currents(branch: Sequence[CycleFacts], formation: str,
             # 스케줄은 화성이 있다는데 기록은 루프 전류로 시작한다 -- 둘이
             # 엇갈리면 어느 쪽도 믿지 않는다.
             return ("start", facts.cycle) if forming else None
+        if current > pre * (1 + CURRENT_MATCHES):
+            # 화성 전류도 루프 전류도 아니다 -- 기록과 스케줄이 엇갈린다.
+            return None
         forming.append(facts.cycle)
         if len(forming) > MAX_FORMATION_CYCLES:
             return None
