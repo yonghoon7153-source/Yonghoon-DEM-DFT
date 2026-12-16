@@ -97,4 +97,7 @@ export interface SessionRecord {
   review?: ExpertReview;
   selfRating?: number; // "질문이 그 분야 사람이 할 법했다" 0-10
   affinityGained?: number;
+  video?: { key: string; bytes: number; mime: string }; // 기기(IndexedDB)에만 · 다리 서버로 보내면 sentAt
+  videoSentAt?: string;
+  deep?: import("./loop.ts").DeepFeedback; // 다음날 Codex 피드백
 }

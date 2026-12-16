@@ -48,6 +48,7 @@ export interface SenseOptions {
   useStt: boolean;
   keywords: string[];
   onTick: (s: Snapshot) => void;
+  record?: boolean; // 연습 영상 녹화 (기기 저장용 · 낮은 비트레이트)
 }
 
 type SR = {
@@ -70,6 +71,9 @@ export class Sensor {
   private opts: SenseOptions;
   private t0 = 0;
   private stream: MediaStream | null = null;
+  private recorder: MediaRecorder | null = null;
+  private chunks: Blob[] = [];
+  private videoDone: Promise<Blob | null> = Promise.resolve(null);
   private ctx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private buf = new Float32Array(2048);
@@ -131,6 +135,21 @@ export class Sensor {
       }
     }
     this.t0 = performance.now();
+    if (this.opts.record && this.stream && typeof MediaRecorder !== "undefined") {
+      try {
+        const mime = ["video/webm;codecs=vp9,opus", "video/webm", "video/mp4"].find((m) => MediaRecorder.isTypeSupported?.(m));
+        const rec = new MediaRecorder(this.stream, { mimeType: mime, videoBitsPerSecond: 600_000, audioBitsPerSecond: 48_000 });
+        this.videoDone = new Promise((res) => {
+          rec.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
+          rec.onstop = () => res(this.chunks.length ? new Blob(this.chunks, { type: rec.mimeType || mime || "video/webm" }) : null);
+          rec.onerror = () => res(null);
+        });
+        rec.start(5000);
+        this.recorder = rec;
+      } catch {
+        warnings.push("이 브라우저에서는 영상을 저장할 수 없어요. 측정은 그대로 해요.");
+      }
+    }
     if (this.stream?.getAudioTracks().length) {
       this.micOk = true;
       this.ctx = new AudioContext();
@@ -325,8 +344,14 @@ export class Sensor {
 
   private result: MetricSummary | null = null;
 
+  /** 녹화한 영상 (녹화 안 했거나 실패면 null) — stop() 뒤에 부른다 */
+  video(): Promise<Blob | null> {
+    return this.videoDone;
+  }
+
   stop(excludeFrom?: { from: number; to: number }[]): MetricSummary {
     if (this.result) return this.result; // 두 번 불려도 한 번만 닫는다
+    if (this.recorder && this.recorder.state !== "inactive") this.recorder.stop();
     if (this.timer) clearInterval(this.timer);
     if (this.raf) cancelAnimationFrame(this.raf);
     this.srWanted = false;

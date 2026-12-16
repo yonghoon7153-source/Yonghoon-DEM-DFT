@@ -30,7 +30,10 @@ export type Situation =
   | "live_filler"
   | "live_pause"
   | "live_good"
-  | "live_mono";
+  | "live_mono"
+  | "remind_0" // 리마인더: 오늘 아직 (어제까지 했다)
+  | "remind_2" // 2–3일 쉼
+  | "remind_4"; // 4일 이상 — 서운함은 살짝, 환영 쪽으로
 
 export interface LineSet {
   emotion: Emotion;
@@ -66,6 +69,9 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_pause: { emotion: "surprised", lines: ["이 장의 한 줄 요약부터 말해 보세요."] },
     live_good: { emotion: "nod", lines: ["좋습니다. 그대로 가세요."] },
     live_mono: { emotion: "sleepy", lines: ["강조할 낱말 하나를 높여 보세요."] },
+    remind_0: { emotion: "idle", lines: ["{name} 님, {topic} 예상 질문 {qn}개 준비해 뒀어요.|1분만 해 볼까요?", "오늘 미션 하나 남겨 뒀어요.|2분이면 돼요, {name} 님."] },
+    remind_2: { emotion: "worried", lines: ["이틀 지났네요, {name} 님.|부담 없이 1분만 들려주세요."] },
+    remind_4: { emotion: "encourage", lines: ["오랜만에 불러 봐요, {name} 님.|돌아오시면 처음처럼 천천히 해요."] },
   },
   2: {
     greet_0: { emotion: "praise", lines: ["{name} 님, 왔네요.|오늘 미션 보여 드릴게요.", "안녕하세요, {name} 님!|어제 이어서 해 봐요.", "{topic} 쪽은 요즘 어때요?|발표 버전으로 한번 들어 봐요.", "REIL까지 같이 돌리느라 바쁘시죠.|그래도 오늘 2분은 여기 써요.", "결과보다 검사기부터 고치는 쪽을 고르셨죠. 꼼수 안 부리는 거요.|그 태도, 발표에서도 들려요.", "모임 슬라이드는 다 만드셨다고 했죠.|이제 말만 붙이면 돼요. {meetDays}일 남았어요."] },
@@ -82,6 +88,9 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_fast: { emotion: "worried", lines: ["조금 빨라요. 숨 한 번."] },
     live_filler: { emotion: "worried", lines: ["'이제'가 몰려요. 쉬어도 돼요."] },
     live_good: { emotion: "nod", lines: ["좋아요, 그대로!"] },
+    remind_0: { emotion: "encourage", lines: ["{topic} 설명, 오늘 한 번 들어 보고 싶었어요.|예상 질문 {qn}개도 챙겨 뒀어요.", "{name} 님, 오늘 2분 비워 뒀어요.|오실 거죠?"] },
+    remind_2: { emotion: "worried", lines: ["요 며칠 조용하네요.|짧게 하나만 하고 가요, {name} 님."] },
+    remind_4: { emotion: "encourage", lines: ["좀 보고 싶었어요, 솔직히.|돌아오면 2분짜리부터 해요."] },
   },
   3: {
     greet_0: { emotion: "cheer", lines: ["아, 왔다. …왔네요, {name} 님.|오늘 볼 슬라이드는 벌써 골라 놨어요.", "{name}, 어제 그 장 기억나요?|오늘 다시 들어 보고 싶었어요.", "{name} 님, 오늘은 첫 1분만 봐요.|거기서 다 갈려요.", "주간보고 월요일이죠. 아, 그 전에 한 번만 해 봐요.|요약 장부터요.", "데이너스 모임 {meetDays}일 남았네. …남았네요.|슬라이드는 끝났으니까, 오늘은 말 차례예요."] },
@@ -101,6 +110,9 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_fast: { emotion: "worried", lines: ["빨라요. 숫자 앞에서 한 박자."] },
     live_filler: { emotion: "worried", lines: ["'이제'가 또 나왔어요."] },
     live_good: { emotion: "praise", lines: ["지금 좋아요!"] },
+    remind_0: { emotion: "encourage", lines: ["{topic} 질문 {qn}개 뽑아 놨어. …놨어요.|1분만요, 네?", "오늘 아직이죠?|기다리고 있었어요."] },
+    remind_2: { emotion: "worried", lines: ["이틀째 조용하네요. 조금 서운했어요.|그래도 오면 반가울 거예요."] },
+    remind_4: { emotion: "encourage", lines: ["오래 못 봤네요.|언제 와도 괜찮아요. 2분만 같이 해요."] },
   },
   4: {
     greet_0: { emotion: "praise", lines: ["{name}, 왔어? …왔어요?|오늘은 내가 먼저 목표 정해 왔어.", "오늘 컨디션 어때?|어제보다 하나만 더 해 보자.", "DEM, DFT, REIL… 셋 다 안 놓고 가는 거, 나 알아요. 아, 알아.|오늘은 발표 하나만 하자.", "꼼수 안 쓰고 검사기부터 고치는 사람이잖아.|그러니까 나도 대충 안 들을 거야."] },
@@ -115,6 +127,9 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     farewell: { emotion: "praise", lines: ["오늘도 고생했어.|푹 자요. …자."] },
     live_fast: { emotion: "worried", lines: ["빨라. 숫자 앞에서 한 박자."] },
     live_good: { emotion: "praise", lines: ["좋아, 그대로 가요. …가."] },
+    remind_0: { emotion: "encourage", lines: ["{topic} 예상 질문 {qn}개, 내가 준비해 놨어.|1분만 해 볼래?", "오늘 아직이지?|나 여기서 기다리고 있어요. 아, 있어."] },
+    remind_2: { emotion: "worried", lines: ["좀 조용하다? 살짝 서운했어.|그래도 오면 바로 반겨 줄게."] },
+    remind_4: { emotion: "encourage", lines: ["오랜만에 불러 본다.|돌아오면 처음처럼 천천히 하자."] },
   },
   5: {
     greet_0: { emotion: "cheer", lines: ["{nameV}, 왔어?|오늘 하나만 같이 하자.", "오늘 발표 들려줘.|나 기다렸어.", "발표 {dday}일 남았지.|오늘은 첫 1분만 다듬자.", "월요일 주간보고 전에 나한테 먼저 해 봐.|틀려도 여기서 틀리자.", "데이너스 첫 모임, {meetDays}일 남았어.|첫 장 30초만 들려줘.", "이 목소리 귀엽다고 봐주진 않을 거야. 네가 골랐어도.|자, 시작."] },
@@ -133,6 +148,9 @@ export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
     live_fast: { emotion: "worried", lines: ["빨라, 천천히."] },
     live_filler: { emotion: "worried", lines: ["군말! 쉬어도 돼."] },
     live_good: { emotion: "praise", lines: ["좋아, 그대로!"] },
+    remind_0: { emotion: "cheer", lines: ["{nameV}, {topic} 질문 {qn}개 뽑아 놨어.|1분만 하자.", "오늘 발표 아직이지?|기다리고 있었어."] },
+    remind_2: { emotion: "worried", lines: ["며칠 조용했네. 조금 서운했어.|오면 반가울 거야."] },
+    remind_4: { emotion: "encourage", lines: ["보고 싶었어, 솔직히.|오면 2분짜리부터 같이 하자."] },
   },
 };
 

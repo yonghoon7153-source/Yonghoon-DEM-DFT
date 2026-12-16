@@ -12,6 +12,8 @@ import { contextVars } from "../src/lib/dialogue.ts";
 import { toEmotion, assetKeys, EXTERNAL_TO_V4 } from "../src/lib/mascotKeys.ts";
 import { mediaErrorMessage } from "../src/lib/sense.ts";
 import { EMOTIONS } from "../src/lib/types.ts";
+import { liveJudge, localPrep, pickPrep, recheckDelta, videosToEvict } from "../src/lib/loop.ts";
+import { reminderDue } from "../src/lib/reminder.ts";
 import { validateEvent, pickEvents, type EventScript, type EventContext } from "../src/lib/events.ts";
 import type { SessionRecord, MetricSummary } from "../src/lib/types.ts";
 
@@ -273,4 +275,75 @@ test("설정 마이그레이션: 빈 값으로 저장된 topic·발표일은 기
   assert.equal(mine.talkDate, "2027-01-15");
   assert.equal(mergeSettings(null).researchTopic, DEFAULT_SETTINGS.researchTopic);
   for (const e of Object.values(EXTERNAL_TO_V4)) assert.ok((EMOTIONS as readonly string[]).includes(e), `별칭 대상이 v4 키가 아님: ${e}`);
+});
+
+const SNAP = { t: 30, rmsDb: -30, speaking: true, level: 0.5, pace20s: 300, fillersLastMin: 2, facing: true, facePresent: true, silenceSec: 0, interim: "", sttOk: true };
+
+test("루프 ② 발표 중 가벼운 판단: 태도·끊김·흐름 · 못 잰 건 na", () => {
+  assert.deepEqual(liveJudge(SNAP, { min: 260, max: 340 }), { attitude: "ok", breaks: "ok", flow: "ok" });
+  assert.deepEqual(liveJudge({ ...SNAP, facing: false, silenceSec: 8, pace20s: 420 }, { min: 260, max: 340 }), { attitude: "warn", breaks: "warn", flow: "warn" });
+  assert.deepEqual(liveJudge({ ...SNAP, facing: null, pace20s: null }, { min: 260, max: 340 }), { attitude: "na", breaks: "ok", flow: "na" });
+  assert.deepEqual(liveJudge(null, { min: 260, max: 340 }), { attitude: "na", breaks: "na", flow: "na" });
+});
+
+test("루프 ①④ 준비: 질문 3개 · 어제 피드백이 재점검·질문에 반영 · 주제 없으면 지어내지 않음 · 어제 밤 준비는 오늘 것으로 안 씀", () => {
+  const base = { id: "s1", date: "2026-12-16", startedAt: "", talkId: "t", personaId: "advisor", summary: {} as any, findings: [{ id: "C-NOVELTY", severity: "P1", value: null, note: "" }], axes: [], timeline: [], transcript: "", qa: [] } as any;
+  const p0 = localPrep({ today: "2026-12-17", topic: "", sessions: [] });
+  assert.equal(p0.questions.length, 3);
+  assert.equal(p0.topic, null);
+  assert.equal(p0.recheck, null);
+  const p1 = localPrep({ today: "2026-12-17", topic: "MPM", sessions: [base], feedback: { sessionId: "s1", engine: "mock", at: "", content: [], script: [], attitude: [], nextFocus: "C-WHY-THIS", scope: "" } });
+  assert.ok(p1.recheck && p1.recheck.includes("왜") || p1.recheck!.length > 0);
+  assert.ok(p1.questions[0].includes("왜 하필"), "어제 피드백의 다음 초점에 걸린 질문이 먼저");
+  assert.ok(p1.summaryMission.startsWith("'MPM'을"));
+  const night = { date: "2026-12-16", source: "nightly" as const, topic: "DEM", why: "x", questions: ["q"], summaryMission: "m", recheck: null };
+  assert.equal(pickPrep(night, p1, "2026-12-17").source, "local");
+  const used = pickPrep({ ...night, date: "2026-12-17" }, p1, "2026-12-17");
+  assert.equal(used.topic, "DEM");
+  assert.equal(used.questions.length, 3, "모자란 질문은 기기 질문으로 채움");
+  assert.equal(used.questions[0], "q");
+});
+
+test("루프 ④ 재점검 비교 · ③ 영상 한도: 오래된 것부터 지움", () => {
+  const mk = (score: number) => ({ axes: [{ axis: "delivery", score, items: [{ id: "D-PACE", value: 1, score }] }] }) as any;
+  assert.deepEqual(recheckDelta([mk(60), mk(90)], "D-PACE"), { before: 60, after: 90 });
+  assert.equal(recheckDelta([mk(60)], "D-PACE"), null);
+  const items = [{ key: "a", bytes: 300, at: "2026-12-01" }, { key: "b", bytes: 300, at: "2026-12-02" }, { key: "c", bytes: 300, at: "2026-12-03" }];
+  assert.deepEqual(videosToEvict(items, 200, 1000), ["a"]);
+  assert.deepEqual(videosToEvict(items, 0, 1000), []);
+});
+
+test("리마인더: 하루 1회 · 정한 시각 이후 · 오늘 했으면 안 부름 · 끄면 안 부름 · 쉰 날 따라 말이 바뀜", () => {
+  const r = { now: new Date("2026-12-17T21:00:00"), today: "2026-12-17", on: true, hour: 20, practicedToday: false, lastPracticeDate: "2026-12-16", lastRemindDate: null };
+  assert.deepEqual(reminderDue(r), { due: true, situation: "remind_0" });
+  assert.equal(reminderDue({ ...r, now: new Date("2026-12-17T19:00:00") }).due, false);
+  assert.equal(reminderDue({ ...r, practicedToday: true }).due, false);
+  assert.equal(reminderDue({ ...r, on: false }).due, false);
+  assert.equal(reminderDue({ ...r, lastRemindDate: "2026-12-17" }).due, false);
+  assert.equal(reminderDue({ ...r, lastPracticeDate: "2026-12-14" }).situation, "remind_2");
+  assert.equal(reminderDue({ ...r, lastPracticeDate: "2026-12-01" }).situation, "remind_4");
+  for (let stage = 1; stage <= 5; stage++)
+    for (const sit of ["remind_0", "remind_2", "remind_4"] as any[]) {
+      const with_ = say(sit, { stage, name: "용훈", banmal: true, vars: { topic: "MPM", qn: 3 } });
+      const without = say(sit, { stage, name: "용훈", banmal: true });
+      assert.ok(with_ && without, `${sit} ${stage}: 준비가 없어도 부를 줄이 있다`);
+      assert.ok(!/\{/.test(without!.bubbles.join(" ")));
+      for (const w of ["왜 안", "또 안", "벌써", "실망", "후회"]) assert.ok(!with_!.bubbles.join(" ").includes(w), w);
+    }
+});
+
+test("몰입: 시스템 문장 없음 · 같은 묶음 안 중복 줄 없음 · 모든 상황이 1단계에 있음(뒤로 물러날 자리) · 최근 줄 반복 피하기", () => {
+  const SYS = ["오류", "에러", "사용자님", "시스템", "데이터를", "로딩", "알림:", "처리되었", "완료되었"];
+  for (const [lv, t] of Object.entries(DIALOGUE))
+    for (const [sit, set] of Object.entries(t)) {
+      for (const l of set!.lines) for (const w of SYS) assert.ok(!l.includes(w), `${lv} ${sit}: ${l}`);
+      assert.equal(new Set(set!.lines).size, set!.lines.length, `${lv} ${sit} 중복`);
+    }
+  for (const sit of SITS) assert.ok(DIALOGUE[1][sit as keyof (typeof DIALOGUE)[1]], `1단계에 ${sit} 없음`);
+  const recent: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    const u = say("greet_0", { stage: 3, name: "용훈", recent: recent.slice(-5) })!;
+    assert.ok(!recent.slice(-1).includes(u.key), "바로 앞 줄 반복");
+    recent.push(u.key);
+  }
 });

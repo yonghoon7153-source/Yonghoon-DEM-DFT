@@ -1,3 +1,5 @@
+import { localPrep, pickPrep } from "../lib/loop.ts";
+import { reminderDue } from "../lib/reminder.ts";
 import { useEffect, useMemo, useState } from "react";
 import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
@@ -21,13 +23,17 @@ export default function Home({ app }: { app: AppApi }) {
   const mission = pickMission(data.sessions, today, data.habit.pendingComeback);
   const doneToday = days.has(today);
   const [talking, setTalking] = useState(false);
+  const lastDeep = [...data.sessions].reverse().find((x) => x.deep)?.deep ?? null;
+  const prep = pickPrep(data.prep ?? null, localPrep({ today, topic: s.researchTopic, sessions: data.sessions, feedback: lastDeep }), today);
 
   const [utt] = useState<Utterance | null>(() => {
     const away = daysSinceLast(data.habit, today);
     const firstToday = data.lastGreetDate !== today;
     const drift = stage.level < data.habit.peakLevel && (away ?? 0) <= 1; // 식은 뒤 돌아와 연습 중 — 서운함만
-    const sit = data.habit.pendingComeback ? "comeback_intro" : firstToday ? (drift ? "greet_drift" : greetSituation(data.sessions.length ? away : null)) : "mission_intro";
-    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
+    const rem = reminderDue({ now: new Date(), today, on: s.remindOn, hour: s.remindHour, practicedToday: doneToday, lastPracticeDate: data.habit.lastPracticeDate, lastRemindDate: data.lastRemindDate ?? null });
+    // 저녁에 아직 안 했으면 리마인더 대사가 인사를 대신한다 (앱 안 배너 = 무대 말풍선)
+    const sit = data.habit.pendingComeback ? "comeback_intro" : rem.due && data.sessions.length ? rem.situation : firstToday ? (drift ? "greet_drift" : greetSituation(data.sessions.length ? away : null)) : "mission_intro";
+    const ctx = { stage: stage.level, blendPrev: speechBlend(data.habit.affinity), temperature: temp, name: s.name, banmal: s.banmal, recent: data.recentLines, vars: { ...contextVars({ topic: prep.topic ?? s.researchTopic, talkDate: s.talkDate, today, lastIssue: critiqueById(data.sessions.at(-1)?.findings[0]?.id ?? "")?.title }), qn: prep.questions.length || "", mission: mission.title.replace(/^오늘은 /, "").replace(/ 하나만$/, ""), stage: stage.name, streak } };
     const a = say(sit, ctx);
     if (firstToday && sit !== "comeback_intro") {
       const b = say("mission_intro", ctx);
@@ -43,7 +49,7 @@ export default function Home({ app }: { app: AppApi }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!utt) return;
-    update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5) }));
+    update((d) => ({ ...d, lastGreetDate: today, recentLines: [...d.recentLines, utt.key].slice(-5), lastRemindDate: utt.key.startsWith("remind_") ? today : d.lastRemindDate }));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
@@ -112,6 +118,19 @@ export default function Home({ app }: { app: AppApi }) {
         <button className="btn ghost" onClick={() => go({ name: "live" })}>
           자유 연습
         </button>
+      </section>
+
+      <section className="card prep" aria-label="오늘 준비">
+        <h2>{prep.topic ? `오늘은 ${prep.topic} 설명 어때요` : "오늘 준비"}</h2>
+        {prep.why && <p className="muted small">{prep.why}</p>}
+        <p>{prep.summaryMission}</p>
+        <ol className="prep-q">
+          {prep.questions.map((q) => (
+            <li key={q}>{q}</li>
+          ))}
+        </ol>
+        {prep.recheck && <p className="recheck">{prep.recheck}</p>}
+        <p className="muted small">{prep.source === "nightly" ? "어젯밤 PC 에서 준비했어요." : "PC 의 밤 준비가 없어서 이 기기 기록으로 준비했어요."}</p>
       </section>
 
       <section className="plain">
