@@ -1,0 +1,69 @@
+COAT3B0R3-PREREG-1216 INDEPENDENT VERIFICATION SUITE (AGY)
+env: python=3.14.10 numpy=2.5.4
+review_pin: a360abd40d009f1641c008b53633dc2d60e81ecd
+
+[1] C-0 RETURN_412184 INTEGRITY & RE-EVALUATION
+  sha256sum_rc=0 ok=11/11 symlinks=0 extra=['SHA256SUMS.txt'] missing=[]
+  evaluate_only_rc=0 matched_keys=29/29 diffs=[] summary_only=['code_sha256', 'env', 'wall_s']
+  verify_out_rc=0 pass=True read_dry_bench_rc=0 decision=OK_D4_IN
+  q4_rule: outcome=C2_CONDITION_MET rel_diff_P_bar_W=0.0176571371985662 rel_diff_P_dwell_info=0.0377801084231404
+  d0_replay: primary_bit_equal=True secondary_bit_equal=True r2_cells_mixable=True
+
+[2] FROZEN CODE PINS, GIT DIFF SCOPE, PLAN TIMESTAMPS, R2_REF CHECK
+  code_sha256_pins_matched=16/16 frozen_pins_ok=True mismatches=[]
+  sha256_prefix scripts/coating_mpm_stage3a.py=4a06dcd79bce
+  sha256_prefix scripts/coating_mpm_stage3b.py=b31cb64b7c20
+  sha256_prefix scripts/coating_mpm_impact_pilot.py=793931b45c6b
+  sha256_prefix scripts/coating_mpm_stage3b_r2.py=ab689901ba36
+  sha256_prefix scripts/coating_mpm_stage3b0_c0_diag.py=d3bd6cedc796
+  diff_scripts_data(6fc4be09c)=EMPTY
+  diff_scripts_data(a360abd40)=EMPTY
+  pre_c0_plan_658818e74_key_lines=['L44', 'L175', 'L176', 'L180']
+  R2_REF_bit_check: total=77 nonmeta=63 mismatches=[] sha_mismatches=[]
+
+[3] GEOMETRY s404 & s303 + COATING TRACE CHECK
+  geom seed=404: byte_equal=True rule_pass=True sha12=ec23b080cfdf
+  geom seed=303: byte_equal=True rule_pass=True sha12=902560d805b7
+  seed=101: y_top0=0.5739483047 (5dp=0.57395) pinch_depth=0.1339483047 (4dp=0.1339)
+  seed=202: y_top0=0.5756334926 (5dp=0.57563) pinch_depth=0.1356334926 (4dp=0.1356)
+  seed=303: y_top0=0.5772628666 (5dp=0.57726) pinch_depth=0.1372628666 (4dp=0.1373)
+  seed=404: y_top0=0.5735647495 (5dp=0.57356) pinch_depth=0.1335647495 (4dp=0.1336)
+  git_grep_s404_coating_files=['docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json', 'docs/reviews/coating_stage3b0_r3_preattack_20261216.md', 'docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md', 'docs/reviews/rebuttal_coat3b0r3_prereg_request_20261216.md']
+
+[4] C-0 8 ARMS, ULP - W_b (4/4), ENV DISCREPANCY, L-A MARGINS
+  D2: n_pos=1 max_dp=4.337934e-22 ulp_minus_Wb_bit_eq=True margin_b=7.30e+04 margin_a=2.89e+05 rem_other_events=0.000e+00
+  D3: n_pos=2 max_dp=4.110838e-22 ulp_minus_Wb_bit_eq=True margin_b=7.70e+04 margin_a=2.40e+05 rem_other_events=1.591e-23
+  D4: n_pos=2 max_dp=5.918004e-22 ulp_minus_Wb_bit_eq=True margin_b=5.35e+04 margin_a=1.10e+05 rem_other_events=1.528e-23
+  D6: n_pos=1 max_dp=2.899027e-22 ulp_minus_Wb_bit_eq=True margin_b=1.09e+05 margin_a=3.12e+05 rem_other_events=0.000e+00
+  cross_checks=80/80 ulp_minus_Wb_bit_equal=4/4
+  env_compare: env_host_cpus=48 compute_d0_cpus=152 d0_has_cpu_model=False d0_blas_keys=['name', 'version_parts'] r2_receipt_has_env=False
+  r2_tightest_LA_margin: arm=S3B0R2_C24_MU50_DT24_S202 margin=1.414e+05 r2_R7_wall_h=7.5087
+
+[5] ARITHMETIC REPRODUCTION: STEPS, DT HEX, R(p), PROBE FORMULA, §5-0 TABLE
+  steps_8_configs=[52660, 70213, 105319, 105319, 140425, 210635, 140425, 280848] dt_hex_all_7_match=True
+  R(18, 24, 36): R(0.5)=0.843039 R(3)=1.947368 R(0+)=0.709511
+  R(24, 36, 48): R(0.5)=1.677519 R(3)=4.108108 R(0+)=1.409421
+  p_inverses: p(24-36-48,1.677)=0.499117 p(18-24-36,0.843)=0.499865 p(24-36-48,0.843)=-1.505128 p(24-36-48,6.97)=4.427073
+  richardson_36to48_over_24to36: p=0.5->1.452774 p=1.0->1.500000
+  probe_R3: h=9.3099 x1.5=13.9648 max_probe36=643.99ms (2.5600x)
+  probe_R6: h=16.8138 x1.5=25.2207 max_probe36=356.58ms (1.4175x)
+  probe_R9: h=20.3350 x1.5=30.5024 max_probe48=531.99ms (1.1720x)
+  sum_core_h=81.8930 C0_anchor_R9_x1.5=37.8728h rss_9w=1.2862GB
+  s50_verdicts=gate_PbarW_24_36_48_f2:True, f3_PbarW_24_36_48_cap:False, gate_Pdwell_18_24_36:True, a3_Pdwell_24_36_48:False, c2_2W_24_36_48:False, c3_Whalf_24_36_48:True, C1_PbarW_18_24_36:False, pair_18c_PbarW:False, pair_24c_PbarW:True, pair_36c_PbarW:True, nu14_PbarW_18_24_36:False, nu14_Pdwell_18_24_36:False, s101_Pdwell_18_24_36:False
+
+[6] ADVERSARIAL COUNTEREXAMPLES
+  P1-01: max(nan,0.0)=nan sanitize_all_none=True bit_eq(nan,nan)=False bit_eq(nan,None)=False gl_err_identical=True err=['NONFINITE_OR_MISSING_sum_pos_subproj']
+  P1-02A(COMPLETE_ALL_EXITED@step=80000): planned=105319 obs_calls=80000 obs_REL=18360/30324 obs_HF=0/13355 -> violates_sec6_1_L259=True
+  P1-02B(DOMAIN_EXIT_PINCH@step=500): steps_done=500/105319 n_unobserved=6 P_dwell=None obs_PINCH=500/54962 -> triggers_TECH_tool_over_FAIL=True
+  Q1_LA: lim_b=3.167e-17 lim_a=1.000e-16 4x2.6e-17_caught_by_a=True SE_SE_5e-17_passes=True swap_5e-17_onto_Wb1e-4_passes=True
+  P2-04: gc1(0.5,0.45,0.45).R=None rel_pair(nan,0.0).reason='ZERO_DENOMINATOR'
+  Q4_GC1: step_plateau(R=600.0) f2=True f3=False | honest_p045(R=1.6484) f2=False | honest_p25(d1=15.40%,R=3.42) f2=False | trunc_p04995(R=1.677225) R>=1.677:True R>=R(0.5):False
+  P2-05A(false_pass): sp_f2=False(R=1.000) tp_all=True nu05_f2=True(R=1.879,d2=3.19%)
+  P2-05B(false_fail): sp_f2=True(R=2.000) tp_all=True nu05_f2=False(R=1.606,d2=2.58%)
+
+[7] TARGET FILE HYGIENE
+  docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md: bytes=87836 cr=0 bom=False leaks=0
+  docs/reviews/coating_stage3b0_c0_diag_20261215/geom_s404_20261216.json: bytes=2892 cr=0 bom=False leaks=0
+  docs/data/coating_stage3b0_c0_diag_20261215/README.md: bytes=19248 cr=0 bom=False leaks=0
+
+ALL_CHECKS_COMPLETED
