@@ -81,30 +81,40 @@ def _promote_release(
     analyzed_cnt = int(snap_meta.get("analyzed_count", 0))
     if analyzed_cnt <= 0:
         raise RuntimeError("릴리스 검증 실패: analyzed_count == 0")
-    # Codex 6.3 R5 P0-D: Block promotion on partial-collection collapse (require healthy corporate coverage & ranking depth,
-    # and reject >=50% sudden drop vs previously promoted release!)
-    if analyzed_cnt >= 500:
-        corp_liq = int(snap_meta.get("corp_liquid_count", 0))
-        top30_n = len(snap_tabs.get("top30") or [])
-        top100_n = len(snap_tabs.get("top100") or [])
-        if corp_liq < 500 or top30_n < 10 or top100_n < 30:
-            raise RuntimeError(
-                f"릴리스 검증 실패: 핵심 법인주 모집단/순위 급감 (corp_liquid={corp_liq}, "
-                f"top30={top30_n}, top100={top100_n})"
-            )
-        prev_snap_path = latest_dir / "snapshot.json"
+
+    # Codex 6.3 R6 P0-3: Inspect previous active release UNCONDITIONALLY so a 4,418 -> 499 collapse CANNOT bypass promotion guards!
+    prev_analyzed = 0
+    prev_corp_liq = 0
+    for prev_snap_path in (
+        db.resolve_active_release_dir(latest_dir.parent, latest_dir) / "snapshot.json",
+        latest_dir / "snapshot.json",
+    ):
         if prev_snap_path.exists():
             try:
                 prev_meta = (json.loads(prev_snap_path.read_text(encoding="utf-8")).get("meta") or {})
-                prev_corp_liq = int(prev_meta.get("corp_liquid_count", 0))
-                if prev_corp_liq >= 500 and corp_liq < int(prev_corp_liq * 0.5):
-                    raise RuntimeError(
-                        f"릴리스 검증 실패: 직전 릴리스 대비 적격 법인주 급감 ({corp_liq} < {prev_corp_liq}의 50%)"
-                    )
-            except RuntimeError:
-                raise
+                prev_analyzed = max(prev_analyzed, int(prev_meta.get("analyzed_count", 0) or 0))
+                prev_corp_liq = max(prev_corp_liq, int(prev_meta.get("corp_liquid_count", 0) or 0))
             except Exception:
                 pass
+
+    is_full_market_context = analyzed_cnt >= 500 or prev_analyzed >= 500 or prev_corp_liq >= 500
+    if is_full_market_context:
+        corp_liq = int(snap_meta.get("corp_liquid_count", 0))
+        top30_n = len(snap_tabs.get("top30") or [])
+        top100_n = len(snap_tabs.get("top100") or [])
+        if analyzed_cnt < 500 or corp_liq < 500 or top30_n < 10 or top100_n < 30:
+            raise RuntimeError(
+                f"릴리스 검증 실패: 핵심 법인주 모집단/순위 급감 (analyzed={analyzed_cnt}, "
+                f"corp_liquid={corp_liq}, top30={top30_n}, top100={top100_n})"
+            )
+        if prev_analyzed >= 500 and analyzed_cnt < int(prev_analyzed * 0.5):
+            raise RuntimeError(
+                f"릴리스 검증 실패: 직전 릴리스 대비 분석 종목 급감 ({analyzed_cnt} < {prev_analyzed}의 50%)"
+            )
+        if prev_corp_liq >= 500 and corp_liq < int(prev_corp_liq * 0.5):
+            raise RuntimeError(
+                f"릴리스 검증 실패: 직전 릴리스 대비 적격 법인주 급감 ({corp_liq} < {prev_corp_liq}의 50%)"
+            )
 
     brief_check = parsed["briefing.json"]
     if not str(brief_check.get("date") or "").strip():
@@ -113,15 +123,35 @@ def _promote_release(
         if list_key in brief_check and not isinstance(brief_check[list_key], list):
             raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
 
+    # Codex 6.3 R6 P0-2: Enforce release_tag equality across snapshot, stocks_index, featured_details, AND all 64 detail shards!
+    expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
+    if is_full_market_context and not expected_rel_tag:
+        raise RuntimeError("릴리스 검증 실패: snapshot.meta.release_tag 누락")
+
     stocks_check = parsed["stocks_index.json"]
     items_list = stocks_check.get("items")
     if not isinstance(items_list, list):
         raise RuntimeError("릴리스 검증 실패: stocks_index.json items 누락")
+    if expected_rel_tag:
+        idx_rel_tag = str(stocks_check.get("release_tag") or "").strip()
+        if idx_rel_tag != expected_rel_tag:
+            raise RuntimeError(
+                f"릴리스 검증 실패: stocks_index 세대 태그 불일치/누락 (got={idx_rel_tag!r} expected={expected_rel_tag!r})"
+            )
     index_codes = {str(it.get("code", "")) for it in items_list if isinstance(it, dict) and it.get("code")}
     if len(index_codes) != analyzed_cnt:
         raise RuntimeError(f"릴리스 검증 실패: stocks_index({len(index_codes)}) != analyzed_count({analyzed_cnt})")
 
-    # Verify ALL 64 deterministic detail shards (00..63), code-set equality, AND exact bucket placement!
+    if expected_rel_tag:
+        featured_check = parsed["featured_details.json"]
+        for f_code, f_obj in featured_check.items():
+            f_tag = str(f_obj.get("release_tag") or "").strip() if isinstance(f_obj, dict) else ""
+            if f_tag != expected_rel_tag:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: featured_details({f_code}) 세대 태그 불일치/누락 (got={f_tag!r} expected={expected_rel_tag!r})"
+                )
+
+    # Verify ALL 64 deterministic detail shards (00..63), code-set equality, bucket placement, AND release_tag!
     stage_details = stage_dir / "details"
     shard_codes: set[str] = set()
     shard_checksums: dict[str, str] = {}
@@ -146,6 +176,12 @@ def _promote_release(
                 )
             if isinstance(detail_obj, dict) and detail_obj.get("code") and str(detail_obj["code"]) != str(code):
                 raise RuntimeError(f"릴리스 검증 실패: 샤드 내부 코드 불일치 key={code} body={detail_obj.get('code')}")
+            if expected_rel_tag:
+                d_tag = str(detail_obj.get("release_tag") or "").strip() if isinstance(detail_obj, dict) else ""
+                if d_tag != expected_rel_tag:
+                    raise RuntimeError(
+                        f"릴리스 검증 실패: 상세 샤드({bname}/{code}) 세대 태그 불일치/누락 (got={d_tag!r} expected={expected_rel_tag!r})"
+                    )
         dup = shard_codes.intersection(sdata.keys())
         if dup:
             raise RuntimeError(f"릴리스 검증 실패: 샤드 코드 중복 {sorted(dup)[:5]}")

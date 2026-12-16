@@ -432,6 +432,33 @@ def get_recent_ohlcv_closes(before_date: str, lookback_days: int = 25, db_path: 
     return out
 
 
+def get_ohlcv_closes_for_codes(
+    codes: list[str],
+    before_date: str,
+    db_path: Path = DB_PATH,
+) -> dict[str, dict[str, int]]:
+    """Codex 6.3 R6 P0-1: 기존 200봉 미만 종목의 전체 기존 (trade_date -> close) 이력을 조회해 부분 조정 오염 차단."""
+    out: dict[str, dict[str, int]] = {}
+    if not codes or not db_path.exists():
+        return out
+    chunk_sz = 400
+    with get_conn(db_path) as conn:
+        for i in range(0, len(codes), chunk_sz):
+            sub = codes[i: i + chunk_sz]
+            qmarks = ",".join("?" for _ in sub)
+            cur = conn.execute(
+                f"SELECT code, trade_date, close FROM daily_ohlcv WHERE code IN ({qmarks}) AND trade_date < ?",
+                (*sub, before_date),
+            )
+            for code, td, cl in cur:
+                dmap = out.get(code)
+                if dmap is None:
+                    dmap = {}
+                    out[code] = dmap
+                dmap[str(td)] = int(cl or 0)
+    return out
+
+
 def _merge_statement_json(existing_raw: str, incoming_raw: str) -> str:
     """연간/분기 블록 중 하나만 부분 실패해 누락된 경우 기존 유효 블록을 보존하며 병합."""
     inc_s = str(incoming_raw or "").strip()

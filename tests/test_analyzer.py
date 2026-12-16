@@ -1035,3 +1035,179 @@ def test_codex63_r5_partial_rebase_held_1d_etf_null_majority_asof_and_promote_gu
     assert _resolve_official_chg_1d(sym_wed, 8785.0, bar_date="2026-12-16") == 0.75  # Exact date & close accepted!
     sym_sat = {"close": 8785, "change_pct": 0.75, "volume": 1000, "updated_at": "2026-12-19T10:00:00"}
     assert _resolve_official_chg_1d(sym_sat, 8785.0, bar_date="2026-12-18") == 0.75  # Fri bar + Sat weekend allowed!
+
+
+def test_codex63_r6_short_history_rebase_tagless_promotion_499_guard_and_ma_seed(tmp_path, monkeypatch):
+    """gpt-6.3-astra R6 회귀: 199/200봉 경계 부분 리베이스 차단(P0-1), 무태그 세대 승격 차단(P0-2),
+    499종목 급감 승격 차단(P0-3), ±35.0049% 반올림 전 보류(P1-1), 불연속 이후 MA5/20/60 격리(P1-2)."""
+    import json
+    from datetime import date, timedelta
+    from krx_desk import collector, db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    # 1) P0-1: 199-bar existing history (req_count == full_count) MUST reject partial middle-100 unadjusted pollution
+    #    AND accept legitimate full adjustment; 200-bar boundary also rejects partial pollution.
+    sh_db = tmp_path / "r6_short.db"
+    db.init_db(sh_db)
+    end_d = date.today() - timedelta(days=2)
+    base_199 = end_d - timedelta(days=198)
+    hist_199 = [
+        ("279570", (base_199 + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(199)
+    ]
+    base_200 = end_d - timedelta(days=199)
+    hist_200 = [
+        ("279571", (base_200 + timedelta(days=i)).strftime("%Y-%m-%d"), 50000, 50500, 49500, 50000, 100000)
+        for i in range(200)
+    ]
+    db.upsert_ohlcv_batch(hist_199 + hist_200, db_path=sh_db)
+
+    def _fake_short_mixed(code, count=1260):
+        src = hist_199 if code == "279570" else hist_200
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in src[-20:]]
+        out = []
+        for idx_r, r in enumerate(src):
+            if 50 <= idx_r < 150:
+                out.append(r)  # middle 100 bars unadjusted 50,000!
+            else:
+                out.append((code, r[1], 10000, 10100, 9900, 10000, 500000))
+        return out
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_short_mixed)
+    r_mix = collector.collect_ohlcv_incremental(["279570", "279571"], workers=1, full_count=1260, inc_count=20, db_path=sh_db)
+    assert r_mix["succeeded"] == 0 and r_mix["failed"] == 2
+    assert set(r_mix["rebase_failed"]) == {"279570", "279571"}
+    with db.get_conn(sh_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MIN(close), MAX(close) FROM daily_ohlcv WHERE code='279570'").fetchone()) == (199, 50000, 50000)
+        assert tuple(conn.execute("SELECT COUNT(*), MIN(close), MAX(close) FROM daily_ohlcv WHERE code='279571'").fetchone()) == (200, 50000, 50000)
+
+    # 1b) Legitimate full adjustment on 199-bar stock MUST succeed cleanly
+    new_bar_td = (end_d + timedelta(days=1)).strftime("%Y-%m-%d")
+
+    def _fake_short_clean(code, count=1260):
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in hist_199] + [
+            (code, new_bar_td, 10000, 10100, 9900, 10000, 500000)
+        ]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_short_clean)
+    r_ok = collector.collect_ohlcv_incremental(["279570"], workers=1, full_count=1260, inc_count=20, db_path=sh_db)
+    assert r_ok["succeeded"] == 1 and r_ok["failed"] == 0
+    with db.get_conn(sh_db) as conn:
+        assert tuple(conn.execute("SELECT COUNT(*), MIN(close), MAX(close) FROM daily_ohlcv WHERE code='279570'").fetchone()) == (200, 10000, 10000)
+
+    # 2) P0-3: 499-stock collapse MUST be blocked when previous release was full-market (4,418 stocks)
+    latest_dir = tmp_path / "data_p03" / "latest"
+    latest_dir.mkdir(parents=True)
+    (latest_dir / "snapshot.json").write_text(
+        json.dumps({"meta": {"analyzed_count": 4418, "corp_liquid_count": 1731}}),
+        encoding="utf-8",
+    )
+    st_499 = tmp_path / "data_p03" / "stage_499"
+    st_499.mkdir(parents=True)
+    snap_499 = {
+        "meta": {"as_of_date": "2026-12-17", "release_tag": "run102_20261217090000", "analyzed_count": 499, "corp_liquid_count": 1},
+        "tabs": {"top30": [{"code": "005930"}], "top100": [{"code": "005930"}]},
+    }
+    (st_499 / "snapshot.json").write_text(json.dumps(snap_499), encoding="utf-8")
+    (st_499 / "stocks_index.json").write_text(json.dumps({"release_tag": "run102_20261217090000", "items": [{"code": "005930"}]}), encoding="utf-8")
+    (st_499 / "featured_details.json").write_text(json.dumps({"005930": {"code": "005930", "release_tag": "run102_20261217090000"}}), encoding="utf-8")
+    (st_499 / "briefing.json").write_text(json.dumps({"date": "2026-12-17"}), encoding="utf-8")
+    try:
+        run_daily._promote_release(st_499, latest_dir, run_id=102, as_of_date="2026-12-17", snapshot=snap_499, db_path=sh_db)
+        assert False, "Expected RuntimeError blocking 499-stock collapse!"
+    except RuntimeError as exc:
+        assert "모집단/순위 급감" in str(exc)
+
+    # 3) P0-2: Tagless old-gen stocks_index / featured_details / detail shard MUST be rejected by _promote_release
+    def _build_tagged_stage(sdir, *, idx_tag, feat_tag, shard_tag):
+        sdir.mkdir(parents=True, exist_ok=True)
+        det_dir = sdir / "details"
+        det_dir.mkdir(exist_ok=True)
+        bkt = detail_bucket("005930")
+        snap_ok = {
+            "meta": {"as_of_date": "2026-12-16", "release_tag": "run101_t", "analyzed_count": 1, "corp_liquid_count": 1},
+            "tabs": {"top30": [], "top100": []},
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap_ok), encoding="utf-8")
+        idx_obj = {"as_of_date": "2026-12-16", "items": [{"code": "005930"}]}
+        if idx_tag is not None:
+            idx_obj["release_tag"] = idx_tag
+        (sdir / "stocks_index.json").write_text(json.dumps(idx_obj), encoding="utf-8")
+        feat_item = {"code": "005930"}
+        if feat_tag is not None:
+            feat_item["release_tag"] = feat_tag
+        (sdir / "featured_details.json").write_text(json.dumps({"005930": feat_item}), encoding="utf-8")
+        (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
+        for bi in range(64):
+            bk = f"{bi:02d}"
+            if bk == bkt:
+                sh_item = {"code": "005930"}
+                if shard_tag is not None:
+                    sh_item["release_tag"] = shard_tag
+                (det_dir / f"{bk}.json").write_text(json.dumps({"005930": sh_item}), encoding="utf-8")
+            else:
+                (det_dir / f"{bk}.json").write_text("{}", encoding="utf-8")
+        return snap_ok
+
+    for label, kw in (
+        ("idx_missing", {"idx_tag": None, "feat_tag": "run101_t", "shard_tag": "run101_t"}),
+        ("feat_missing", {"idx_tag": "run101_t", "feat_tag": None, "shard_tag": "run101_t"}),
+        ("shard_missing", {"idx_tag": "run101_t", "feat_tag": "run101_t", "shard_tag": None}),
+    ):
+        s_bad = tmp_path / f"st_{label}"
+        sn_b = _build_tagged_stage(s_bad, **kw)
+        try:
+            run_daily._promote_release(s_bad, tmp_path / f"lat_{label}" / "latest", run_id=101, as_of_date="2026-12-16", snapshot=sn_b, db_path=sh_db)
+            assert False, f"Expected tag mismatch RuntimeError for {label}"
+        except RuntimeError as exc:
+            assert "세대 태그" in str(exc)
+
+    # 4) P1-1: Exact unrounded ±35.004916% MUST be held, while exact +35.000000% remains valid
+    dates, o, h, l, c, v = _synthetic_rebound_series()
+    for p0, p1, exp_src in ((10170.0, 13730.0, "held"), (10170.0, 6610.0, "held"), (10000.0, 13500.0, "ohlcv")):
+        c_t = c.copy()
+        c_t[-2] = p0
+        c_t[-1] = p1
+        res_t = analyze_ohlcv_series(dates, c_t, c_t, c_t, c_t, v, official_chg_1d=None)
+        assert res_t is not None and res_t["change_source"] == exp_src
+        if exp_src == "held":
+            assert res_t["change_1d"] is None
+        else:
+            assert res_t["change_1d"] == 35.0
+
+    # 5) P1-2: Zero cross-discontinuity MA5/MA20/MA60 in BOTH analyze_ohlcv_series AND collector._with_ma
+    n_ma = 150
+    d_ma = [(date(2026, 1, 1) + timedelta(days=i)).strftime("%Y-%m-%d") for i in range(n_ma)]
+    # Jump at index 80 (70 clean bars 80..149 -> last 60 chart bars are 90..149)
+    c_ma = np.concatenate([np.full(80, 599.0), np.full(70, 4695.0)])
+    v_ma = np.full(n_ma, 200_000.0)
+    res_ma = analyze_ohlcv_series(d_ma, c_ma, c_ma, c_ma, c_ma, v_ma, official_chg_1d=0.0)
+    assert res_ma is not None and res_ma["has_price_discontinuity"] is False
+    for idx_rel, pt in enumerate(res_ma["chart"]):
+        abs_i = (n_ma - len(res_ma["chart"])) + idx_rel
+        if abs_i < 80 + 59:
+            assert "m60" not in pt, f"Unexpected cross-jump m60 at abs_i={abs_i}: {pt.get('m60')}"
+        else:
+            assert pt["m60"] == 4695.0
+        if "m20" in pt:
+            assert pt["m20"] == 4695.0
+        if "m5" in pt:
+            assert pt["m5"] == 4695.0
+
+    bars_75 = [{"d": d_ma[i], "o": int(c_ma[i]), "h": int(c_ma[i]), "l": int(c_ma[i]), "c": int(c_ma[i]), "v": 1000} for i in range(66, 141)]
+    # Jump inside bars_75 is at local index 14 (80 - 66 = 14)
+    wma = collector._with_ma(bars_75, seed_start=14)
+    for j_w, bw in enumerate(wma):
+        if j_w < 14 + 4:
+            assert "m5" not in bw
+        else:
+            assert bw["m5"] == 4695.0
+        if j_w < 14 + 19:
+            assert "m20" not in bw
+        else:
+            assert bw["m20"] == 4695.0
+        if j_w < 14 + 59:
+            assert "m60" not in bw
+        else:
+            assert bw["m60"] == 4695.0

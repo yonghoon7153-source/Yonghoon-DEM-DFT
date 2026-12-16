@@ -319,13 +319,24 @@
     var sma5 = padLeadingNulls(calcSMA(cClean, 5), seedIdx);
     var sma20 = padLeadingNulls(calcSMA(cClean, 20), seedIdx);
     var sma60 = padLeadingNulls(calcSMA(cClean, 60), seedIdx);
-    var ma5 = series.map(function (b, i) { return (i >= seedIdx && b.m5 !== undefined && b.m5 !== null) ? Number(b.m5) : sma5[i]; });
-    var ma20 = series.map(function (b, i) { return (i >= seedIdx && b.m20 !== undefined && b.m20 !== null) ? Number(b.m20) : sma20[i]; });
-    var ma60 = series.map(function (b, i) { return (i >= seedIdx && b.m60 !== undefined && b.m60 !== null) ? Number(b.m60) : sma60[i]; });
+    // Codex 6.3 R6 P1-2: Never pull embedded MA/RSI values whose rolling window crosses a historical discontinuity!
+    var ma5 = series.map(function (b, i) {
+      if (seedIdx > 0 && i < seedIdx + 4) return null;
+      return (b.m5 !== undefined && b.m5 !== null) ? Number(b.m5) : sma5[i];
+    });
+    var ma20 = series.map(function (b, i) {
+      if (seedIdx > 0 && i < seedIdx + 19) return null;
+      return (b.m20 !== undefined && b.m20 !== null) ? Number(b.m20) : sma20[i];
+    });
+    var ma60 = series.map(function (b, i) {
+      if (seedIdx > 0 && i < seedIdx + 59) return null;
+      return (b.m60 !== undefined && b.m60 !== null) ? Number(b.m60) : sma60[i];
+    });
     var rsiRaw = padLeadingNulls(calcRSI(cClean, 14), seedIdx);
     // Codex 6.3 UI: Prefer full-history Wilder RSI(14) embedded on daily bars so chart RSI matches diagnosis tile exactly
     var rsi = series.map(function (b, i) {
-      return (i >= seedIdx && b.r !== undefined && b.r !== null && isFinite(Number(b.r))) ? Number(b.r) : rsiRaw[i];
+      if (seedIdx > 0 && i < seedIdx + 14) return null;
+      return (b.r !== undefined && b.r !== null && isFinite(Number(b.r))) ? Number(b.r) : rsiRaw[i];
     });
     var bbClean = calcBB(cClean, 20, 2);
     var macdClean = calcMACD(cClean);

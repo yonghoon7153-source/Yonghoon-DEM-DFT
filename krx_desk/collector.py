@@ -420,13 +420,17 @@ def fetch_fchart_ohlcv(code: str, count: int = 1260) -> list[tuple[str, str, int
                 v = _parse_int(parts[5])
                 if c <= 0:
                     continue
-                # Guard occasional 0 OHLC on halted days
+                # Guard occasional 0 OHLC on halted days & normalize minor historical rounding drift (low <= o,c <= high)
                 if o <= 0:
                     o = c
                 if h <= 0:
                     h = max(o, c)
+                else:
+                    h = max(o, h, c)
                 if l <= 0:
                     l = min(o, c)
+                else:
+                    l = min(o, l, c)
                 rows.append((code, iso, o, h, l, c, v))
             return rows
         except Exception:
@@ -484,12 +488,15 @@ def collect_ohlcv_incremental(
     failed = 0
     buf: list[tuple[str, str, int, int, int, int, int]] = []
 
-    # Codex 6.3 R4 P0-1 & P1-3: Snapshot recent overlapping closes + unconditional per-code last stored close;
-    # detect overlapping >=12% shift, non-overlapping halt gap >=12%, OR mixed pre-halt/post-halt >=35% internal jump;
-    # enforce existing DB latest-date floor, zero dropped dates, and full historical ratio verification before replacing!
+    # Codex 6.3 R4/R6 P0-1 & P1-3: Snapshot recent overlapping closes + full history for existing <200-bar stocks
+    # + unconditional per-code last stored close; run identical rebase/partial-adjust/mixed-halt validation on BOTH
+    # incremental (<full_count) AND existing short-history (<200 bars, full_count) paths!
     prior_closes = db.get_recent_ohlcv_closes(today_iso, lookback_days=inc_count + 5, db_path=db_path)
+    short_existing_codes = [c_t for c_t, rc_t in tasks if rc_t >= full_count and existing.get(c_t, (0, ""))[0] > 0]
+    short_prior_closes = db.get_ohlcv_closes_for_codes(short_existing_codes, today_iso, db_path=db_path)
     latest_prior_closes = db.get_latest_ohlcv_closes(today_iso, db_path=db_path)
     rebase_specs: list[tuple[str, int, str, dict[str, int], float | None, str]] = []
+    direct_rebase_rows: list[tuple[str, list[tuple[str, str, int, int, int, int, int]], int, str, dict[str, int], float | None, str]] = []
     rebase_failed: list[str] = []
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -507,8 +514,8 @@ def collect_ohlcv_incremental(
                     det_ratio: float | None = None
                     ratio_before = ""
                     old_cnt, old_max_d = existing.get(code_k, (0, ""))
-                    if req_cnt < full_count:
-                        prev_map = prior_closes.get(code_k) or {}
+                    if old_cnt > 0:
+                        prev_map = short_prior_closes.get(code_k) or prior_closes.get(code_k) or {}
                         overlap_found = False
                         for r_tup in rows:
                             td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
@@ -520,6 +527,7 @@ def collect_ohlcv_incremental(
                                     verify_pts[td_r] = cl_r
                                     if det_ratio is None:
                                         det_ratio = cl_r / old_cl
+                                    if not ratio_before or td_r > ratio_before:
                                         ratio_before = td_r
                         # Unconditional gap check (handles 51+, 90+, 365+ day trading halts without 50-day window blindspot)
                         if not rebased and not overlap_found and code_k in latest_prior_closes:
@@ -530,21 +538,33 @@ def collect_ohlcv_incremental(
                                 verify_pts[first_td] = first_new
                                 det_ratio = first_new / boundary_old
                                 ratio_before = prev_td_last
-                        # P1-3 & P0-A: Mixed response after long halt (e.g. 19 pre-halt bars + 1 post-halt bar with >=35% jump inside rows)
+                        # P1-3 & P0-A/P0-1: Mixed response after long halt or newly introduced >=35% internal jump
                         if not rebased and len(rows) >= 2:
                             for idx_m in range(1, len(rows)):
-                                c_prev_m = int(rows[idx_m - 1][5] or 0)
-                                c_curr_m = int(rows[idx_m][5] or 0)
+                                td_prev_m, c_prev_m = rows[idx_m - 1][1], int(rows[idx_m - 1][5] or 0)
+                                td_curr_m, c_curr_m = rows[idx_m][1], int(rows[idx_m][5] or 0)
                                 if c_prev_m > 0 and c_curr_m > 0 and abs(c_curr_m - c_prev_m) / c_prev_m >= 0.35:
+                                    # On full_count refresh of <200-bar stocks, skip jumps already stored identically in DB
+                                    if (
+                                        req_cnt >= full_count
+                                        and td_prev_m in prev_map
+                                        and td_curr_m in prev_map
+                                        and prev_map[td_prev_m] == c_prev_m
+                                        and prev_map[td_curr_m] == c_curr_m
+                                    ):
+                                        continue
                                     rebased = True
-                                    verify_pts[rows[idx_m][1]] = c_curr_m
+                                    verify_pts[td_curr_m] = c_curr_m
                                     det_ratio = c_curr_m / c_prev_m
-                                    ratio_before = rows[idx_m - 1][1]
+                                    ratio_before = td_prev_m
                                     break
                     if rebased:
                         req_latest = max(old_max_d or "", rows[-1][1])
                         verify_pts[rows[-1][1]] = int(rows[-1][5] or 0)
-                        rebase_specs.append((code_k, old_cnt, req_latest, verify_pts, det_ratio, ratio_before))
+                        if req_cnt < full_count:
+                            rebase_specs.append((code_k, old_cnt, req_latest, verify_pts, det_ratio, ratio_before))
+                        else:
+                            direct_rebase_rows.append((code_k, rows, old_cnt, req_latest, verify_pts, det_ratio, ratio_before))
                     else:
                         buf.extend(rows)
                         succeeded += 1
@@ -563,6 +583,28 @@ def collect_ohlcv_incremental(
     if buf:
         total_rows += db.upsert_ohlcv_batch(buf, db_path)
         buf.clear()
+
+    # Codex 6.3 R6 P0-1: Validate & replace existing <200-bar full_count responses through the exact same strict guard!
+    for c_d, full_rows_d, old_cnt_d, req_latest_d, v_pts_d, d_ratio_d, r_before_d in direct_rebase_rows:
+        try:
+            min_req_d = max(1, min(old_cnt_d, full_count))
+            replaced_d = db.replace_ohlcv_for_code(
+                c_d,
+                full_rows_d,
+                db_path=db_path,
+                min_rows=min_req_d,
+                required_latest_date=req_latest_d,
+                verify_points=v_pts_d,
+                verify_ratio=d_ratio_d,
+                verify_ratio_before=r_before_d,
+                full_count=full_count,
+            )
+            total_rows += replaced_d
+            succeeded += 1
+        except Exception as exc:
+            logger.warning("리베이스 검증/저장 실패 (%s, <200봉): %s — 기존 이력 보존", c_d, exc)
+            failed += 1
+            rebase_failed.append(c_d)
 
     if rebase_specs:
         logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 검증 재수집", len(rebase_specs))
@@ -1163,16 +1205,22 @@ def fetch_macro_and_breadth() -> dict[str, Any]:
     }
 
 
-def _with_ma(bars: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _with_ma(bars: list[dict[str, Any]], seed_start: int = 0) -> list[dict[str, Any]]:
     closes = [b["c"] for b in bars]
+    s0 = max(0, int(seed_start))
     for i, b in enumerate(bars):
-        seg5 = closes[max(0, i - 4): i + 1]
-        seg20 = closes[max(0, i - 19): i + 1]
-        b["m5"] = round(sum(seg5) / len(seg5), 1)
-        b["m20"] = round(sum(seg20) / len(seg20), 1)
-        if i >= 59:
-            seg60 = closes[i - 59: i + 1]
-            b["m60"] = round(sum(seg60) / len(seg60), 1)
+        if i >= s0 + 4:
+            b["m5"] = round(sum(closes[i - 4: i + 1]) / 5, 1)
+        elif s0 == 0:
+            seg5 = closes[0: i + 1]
+            b["m5"] = round(sum(seg5) / len(seg5), 1)
+        if i >= s0 + 19:
+            b["m20"] = round(sum(closes[i - 19: i + 1]) / 20, 1)
+        elif s0 == 0:
+            seg20 = closes[0: i + 1]
+            b["m20"] = round(sum(seg20) / len(seg20), 1)
+        if i >= s0 + 59:
+            b["m60"] = round(sum(closes[i - 59: i + 1]) / 60, 1)
     return bars
 
 
@@ -1335,12 +1383,12 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
     if recent_disc:
         out_bars = all_bars[-75:]
     else:
-        enriched = _with_ma(all_bars)
+        seed_start = last_disc_idx if last_disc_idx > 0 else 0
+        enriched = _with_ma(all_bars, seed_start=seed_start)
         try:
             import numpy as _np
             from krx_desk.analyzer import _rsi as _calc_full_rsi
             # Re-seed Wilder RSI cleanly after any historical discontinuity older than 60 bars
-            seed_start = last_disc_idx if last_disc_idx > 0 else 0
             closes_seg = _np.array([float(b["c"]) for b in enriched[seed_start:]], dtype=_np.float64)
             rsi_seg = _calc_full_rsi(closes_seg, 14)
             for j_r in range(14, len(closes_seg)):

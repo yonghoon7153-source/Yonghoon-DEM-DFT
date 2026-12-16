@@ -778,18 +778,22 @@ def api_stock_detail(code: str):
     if not code or not re.match(r"^[0-9A-Za-z]{4,12}$", code):
         abort(400)
     is_loopback = (request.remote_addr or "") in ("127.0.0.1", "::1", "")
-    featured = C.load_featured_details()
+    r_tag = request.args.get("r")
+    featured = C.load_featured_details(release_tag=r_tag)
     if code in featured:
         return jsonify(_maybe_enrich_stock_detail_live(code, featured[code]) if is_loopback else featured[code])
     # Fast sharded lookup before SQLite
     acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
-    shard = C.load_detail_shard(f"{acc:02d}")
+    shard = C.load_detail_shard(f"{acc:02d}", release_tag=r_tag)
     if code in shard:
         return jsonify(_maybe_enrich_stock_detail_live(code, shard[code]) if is_loopback else shard[code])
     if DB_PATH.exists():
         from krx_desk import analyzer  # Lazy import
         detail = analyzer.get_stock_detail_from_db(code, db_path=DB_PATH)
         if detail:
+            active_tag = str((C.load_snapshot().get("meta") or {}).get("release_tag") or "").strip()
+            if active_tag and not detail.get("release_tag"):
+                detail["release_tag"] = active_tag
             return jsonify(_maybe_enrich_stock_detail_live(code, detail) if is_loopback else detail)
     abort(404)
 

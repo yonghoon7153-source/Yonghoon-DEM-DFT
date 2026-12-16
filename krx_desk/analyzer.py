@@ -235,13 +235,14 @@ def analyze_ohlcv_series(
     if close_now <= 0:
         return None
 
-    # Daily change (prefer official KRX change_pct; Codex 6.3 R5 P0-B: hold unadjusted >±35% raw daily jump when official % is absent!)
+    # Daily change (prefer official KRX change_pct; Codex 6.3 R5/R6 P0-B & P1-1: check exact unrounded >±35% BEFORE rounding!)
     prev_close = float(closes[-2])
-    raw_chg_1d = round(((close_now - prev_close) / prev_close) * 100.0, 2) if prev_close > 0 else 0.0
+    raw_chg_1d_exact = ((close_now - prev_close) / prev_close) * 100.0 if prev_close > 0 else 0.0
+    raw_chg_1d = round(raw_chg_1d_exact, 2)
     if official_chg_1d is not None:
         chg_1d: float | None = round(float(official_chg_1d), 2)
         change_source = "official"
-    elif prev_close > 0 and abs(raw_chg_1d) > 35.0:
+    elif prev_close > 0 and abs(raw_chg_1d_exact) > 35.0:
         chg_1d = None
         change_source = "held"
     else:
@@ -409,15 +410,20 @@ def analyze_ohlcv_series(
             "c": int(closes[i]),
             "v": int(volumes[i]),
         }
-        # Codex 6.3 R3 P0-C: Suppress distorted MA/RSI series on price-discontinuity stocks
+        # Codex 6.3 R3/R6 P0-C & P1-2: Suppress distorted MA/RSI series on recent discontinuities AND never average across historical discontinuities!
+        ma_seed = last_disc_idx if last_disc_idx > 0 else 0
         if not has_price_discontinuity:
-            m5 = float(np.mean(closes[max(0, i - 4): i + 1]))
-            m20 = float(np.mean(closes[max(0, i - 19): i + 1]))
-            pt["m5"] = round(m5, 1)
-            pt["m20"] = round(m20, 1)
-            if i >= 59:
+            if i >= ma_seed + 4:
+                pt["m5"] = round(float(np.mean(closes[i - 4: i + 1])), 1)
+            elif ma_seed == 0:
+                pt["m5"] = round(float(np.mean(closes[0: i + 1])), 1)
+            if i >= ma_seed + 19:
+                pt["m20"] = round(float(np.mean(closes[i - 19: i + 1])), 1)
+            elif ma_seed == 0:
+                pt["m20"] = round(float(np.mean(closes[0: i + 1])), 1)
+            if i >= ma_seed + 59:
                 pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), 1)
-            if i >= 14:
+            if i >= ma_seed + 14:
                 pt["r"] = round(float(rsi_arr[i]), 1)
         chart_series.append(pt)
     # Codex 6.3 R2 P0-1: Embed reconciled official KRX daily % on the latest bar so chart readout matches header exactly
