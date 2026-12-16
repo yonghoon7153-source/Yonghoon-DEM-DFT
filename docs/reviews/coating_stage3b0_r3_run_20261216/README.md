@@ -62,13 +62,13 @@
 
 ## 5. 실행 순서 (서버 이름 · 주소 없이 · 붙여 넣을 줄)
 
-1. (리포) 코드 묶음: `python3 scripts/make_coating_stage3b0_r3_block.py --make-code-tgz r3_code.tgz` → 18 파일 (r3 드라이버 + C-0 의 동결 런타임 15 + C-0 드라이버 + s404 기하 기록 · 시험 파일은 싣지 않음) · 중립 소유자 · gzip 머리 시각 고정 (같은 파일이면 같은 바이트 · `SELF-239`).  블록 = `docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt` (첫 줄 `set +H` · md5 확인 뒤에만 실행기 설치 · 본문 `!` 0 · 탭 0 · CR 0).
+1. (리포) 코드 묶음: `python3 scripts/make_coating_stage3b0_r3_block.py --make-code-tgz r3_code.tgz` → 18 파일 (r3 드라이버 + C-0 의 동결 런타임 15 + C-0 드라이버 + s404 기하 기록 · 시험 파일은 싣지 않음) [⚠ v2 (12-16): **20 파일** = + 재생 기준 둘 (R7 ↔ r2 · R8 ↔ C-0 영수증 · R3T-P201) · §12] · 중립 소유자 · gzip 머리 시각 고정 (같은 파일이면 같은 바이트 · `SELF-239`).  블록 = `docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt` (첫 줄 `set +H` · md5 확인 뒤에만 실행기 설치 · 본문 `!` 0 · 탭 0 · CR 0).
 2. (계산 서버) 코드 풀기: `mkdir -p ~/coating_r3_20261216/code && tar -xzf ~/r3_code.tgz -C ~/coating_r3_20261216/code`
-3. 설치 + 점검 (발사 안 함): `S3R3_PY=<venv_python> bash ~/r3_block.txt` → `CHECK_OK` (코드 핀 18/18 · 드라이버 `--check` = `CHECK_R3_OK` · s404 기하 4/4 + 기록과 칸마다 엄격 상대식 1e-12 · 0 은 정확 일치).
-4. 사전 측정: `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh probe` → `PROBE_DONE decision=LAUNCH_OK` 또는 `LAUNCH_BLOCKED` (그때는 발사하지 않고 1저자).
-5. **두 창 구현 재확인 GO · r2 HOLD 봉인 · 1저자 발사 승인 뒤**: `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed` (세 인자가 다 있어야 · 같은 폴더 두 번째 제출 거부 · `--cpus-per-task=9` · `--time=36:00:00` · 팔당 `--limit-s 128700`).
+3. 설치 + 점검 (발사 안 함): `S3R3_PY=<venv_python> bash ~/r3_block.txt` → `CHECK_OK` (코드 핀 18/18 [⚠ v2: 20/20] · 드라이버 `--check` = `CHECK_R3_OK` · s404 기하 4/4 + 기록과 칸마다 엄격 상대식 1e-12 · 0 은 정확 일치).
+4. 사전 측정: `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh probe` → `PROBE_DONE decision=LAUNCH_OK` 또는 `LAUNCH_BLOCKED` (그때는 발사하지 않고 1저자).  [⚠ v2: 결정 줄은 기록의 워커 · 잡 메모리 · 걸음이 이 폴더 값과 같을 때만 (R3T-P108)]
+5. **두 창 구현 재확인 GO · r2 HOLD 봉인 · 1저자 발사 승인 뒤**: `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh start --confirm-first-author-go --confirm-dft-notified --confirm-r2-hold-sealed` (세 인자가 다 있어야 · 같은 폴더 두 번째 제출 거부 · [⚠ v2: 기록이 이 등록 · s202 · 200 걸음 · 워커 9 일 때만 · 사전 측정식을 이 발사의 잡 메모리로 다시 셈 · 잡 번호 = `;` 앞 숫자만 (R3T-P108 · P302)] · `--cpus-per-task=9` · `--time=36:00:00` · 팔당 `--limit-s 128700`).
 6. 지켜보기: `watch -n 30 'squeue -u "$USER"; bash ~/coating_r3_20261216/r3_run.sh status'` — `status` 는 관문 값을 찍지 않는다 (`arms_done=n/9` · 상태 · probe 결정만).
-7. TECH-자원 다시 돌리기 (그 팔만 · 평가기가 허락할 때만 · 팔마다 한 번): `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <팔 ID> --confirm-first-author-go --confirm-dft-notified`
+7. TECH-자원 다시 돌리기 (그 팔만 · 평가기가 허락할 때만 · 팔마다 한 번 [⚠ v2: 평가기 규칙 그대로 — 핀마다 두 번까지 · 다음 시도 = 폴더 최댓값 + 1 · 제출 전 코드 핀 · 큐 검사 (1 코어) · 드라이버 `--check` · 아홉 팔 환경 교체 = `rerun-env` · §12]): `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh rerun --arm <팔 ID> --confirm-first-author-go --confirm-dft-notified`
 8. 회수: `S3R3_PY=<venv_python> bash ~/coating_r3_20261216/r3_run.sh bundle` (완전 검증 · 실패 시 `bundle-partial`) → 요약 · 팔 영수증 · 실행 기록 · probe 결과 · 회계 줄 · `env_host.json` · `SHA256SUMS.txt`.  묶기 전 위생 검사 (그 기계의 호스트 이름 · 계정 · 홈 · 실행 폴더 + 리포 밖 금지 목록 `S3R3_DENYLIST_FILE`) 에 걸리면 거부.
 9. (리포) 1저자가 올린 묶음을 원자료 폴더에 풀고 `python3 scripts/coating_mpm_stage3b0_r3.py --verify-out --out <폴더>` → `--evaluate-only --out <폴더>`.
 
@@ -79,11 +79,11 @@
 | `SELF-241` | `status` 가 `squeue -j` 종료 코드 ≠ 0 이면 오류 문구 (`error: ` 뒤를 글자만 남겨) 와 회계 (`sacct -P` State · 파싱용 출력이라 `OUT_OF_MEMORY` 처럼 긴 상태가 10 칸에서 잘리지 않는다) 로 가른다: 회계가 있으면 `state=LEFT_QUEUE_ACCOUNTING_<STATE>` + 출력 폴더의 `job_accounting.txt` (`<잡 번호> <STATE>`) · 없으면 `state=SQUEUE_ERROR_RC_<rc>` · 종료 코드 0 인데 빈 줄이면 `FINISHED_OR_LEFT_QUEUE_NO_ACCOUNTING` |
 | C3R2A-P202 꼴 | `S3R3_*` 변수만 읽는다 · 범용 `RUN_DIR` · `OUT_DIR` · `CODE_ROOT` · `PY_VENV` 와 C-0 의 `C0D_*` 가 셸에 있으면 '무시' 한 줄 · 생성기 lint 가 그런 변수 읽기를 막는다 |
 | C3R2C-P203 꼴 | `check` · `status` 첫 줄 = `ACTIVE run_dir=… code_dir=… out_dir=…` · 단계 표지 `.s3r3_stage_marker` (등록 이름 한 줄) 가 정확히 맞아야 `check` 밖의 명령이 움직인다 · 표지 없는 비어 있지 않은 폴더 = 거부 |
-| 새로 | `start` 세 확인 인자 (1저자 GO · DFT 쪽 알림 · r2 HOLD 봉인) · probe 결정 재현 대조 · `rerun --arm` (평가기 `--rerun-check` 가 허락할 때만 · 팔마다 한 번 · `--attempt 2`) |
+| 새로 | `start` 세 확인 인자 (1저자 GO · DFT 쪽 알림 · r2 HOLD 봉인) · probe 결정 재현 대조 · `rerun --arm` (평가기 `--rerun-check` 가 허락할 때만 · 팔마다 한 번 · `--attempt 2`) [⚠ v2: 시도 번호 = 평가기가 준 값 (2–9) · 시도마다 한 번 · `rerun-env` 새로 · 회계는 rc 0 + 알려진 상태 한 줄일 때만 기록 · §12] |
 
 - 제출 전 검사 (C-0 꼴): `sinfo` · 같은 이름 잡 없음 · qos 사용 코어 + 요청 ≤ 60 · 요청 + 다른 웨이브 몫 20 ≤ 60 · 코드 핀 · 드라이버 `--check`.
 
-## 7. 시험 (`scripts/test_coating_mpm_stage3b0_r3.py` · unittest · 52 개)
+## 7. 시험 (`scripts/test_coating_mpm_stage3b0_r3.py` · unittest · 52 개) [⚠ v2: 71 개 · §12-5]
 
 - **고치기 전 (시험 먼저 커밋 `7f5d20522`)**: 52 개 모두 실패 — 오류 51 (도구 모듈 없음 48 · 생성기 모듈 없음 2 · README 없음 1) · 실패 1 (실행기 없음 · bash 종료 코드 127).  모두 '그 파일이 아직 없다' 는 옳은 이유.
 - **도구 뒤 (이 컨테이너 · Python 3.11.18 · NumPy 2.4.6)**: **52 / 52 통과** — 가벼운 51 (`S3R3_SKIP_HEAVY=1` · 약 75–85 s) + 무거운 `test_39` (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음 · 594.8 s).  지금 시험 파일을 도구 파일 (드라이버 · 생성기 · 실행기 · README) 없는 사본에 다시 돌려도 52 / 52 가 같은 이유로 실패한다 (오류 51 · 실패 1).
@@ -149,9 +149,110 @@
 
 ## 11. 파일
 
-- 지문 (이 판): 도구 sha256 `561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab` · 생성기 `298fa65ab30b25e0…` · 실행기 sha256 `7153523f35591fa3…` · md5 `512f04d59e1923e3da0bd9e083f71df2` (블록의 md5 게이트) · 블록 sha256 `e1194d917aacef60…` · 코드 핀 18 (`python3 scripts/make_coating_stage3b0_r3_block.py --check` = `CHECK_OK`).
+- 지문 (이 판 = v1 · ⚠ v2 지문 = §12-9): 도구 sha256 `561f5b621bec01edde64e018dee9e8c403d175804fabc40bbb19ba889cf560ab` · 생성기 `298fa65ab30b25e0…` · 실행기 sha256 `7153523f35591fa3…` · md5 `512f04d59e1923e3da0bd9e083f71df2` (블록의 md5 게이트) · 블록 sha256 `e1194d917aacef60…` · 코드 핀 18 (`python3 scripts/make_coating_stage3b0_r3_block.py --check` = `CHECK_OK`).
 - 도구 `scripts/coating_mpm_stage3b0_r3.py` (`--plan` · `--check` · `--geom-check` · `--dry-bench` · `--read-probe` · `--run` · `--evaluate-only` · `--verify-out` · `--rerun-check` · `--env-change-check` · `--make-bundle` · `--hygiene-scan` · 자기검사 플래그 없음)
 - 생성기 `scripts/make_coating_stage3b0_r3_block.py` (`--check` · `--make-code-tgz`)
 - 실행기 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_run.sh` · 블록 `docs/reviews/coating_stage3b0_r3_run_20261216/r3_block.txt`
 - 시험 `scripts/test_coating_mpm_stage3b0_r3.py` — `python3 -m unittest scripts.test_coating_mpm_stage3b0_r3` (무거운 `test_39` 를 빼려면 `S3R3_SKIP_HEAVY=1`)
 - 변이 시험 `docs/reviews/coating_stage3b0_r3_run_20261216/mutation/run_mutations.py` · 결과 `mutation/mutation_results_round1_20261216.jsonl` · `mutation/mutation_results_round2_20261216.jsonl` · `mutation/mutation_results_round3_20261216.jsonl` (§7 · 최종 = 3 회차)
+
+## 12. 도구 v2 (12-16 · 두 창 재확인 `COAT3B0R3-TOOL-RECHECK-1216` 처분 · 개발 자료 · 판정 아님)
+
+> **근거**: 두 창 대조표 `docs/reviews/rebuttal_compare_coat3b0r3_tool_20261216.md` (묶음 ID `R3T-…`) · 고침 계획 `docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md` (§8 Q1–Q6 = 1저자 12-16 *"권고대로"*) · 시험 먼저 기록 `docs/reviews/coating_stage3b0_r3_run_20261216/v2/tests_first_red_20261216.md` · 두 창 증거 다시 돌리기 `docs/reviews/coating_stage3b0_r3_run_20261216/v2/evidence_rerun_20261216/README.md`.
+> **커밋**: 시험 먼저 1 `91f2995ae` (test_53–68 · test_51 둘로 · s404 지킴 · 고친 옛 시험 넷) → 시험 먼저 2 `e23334627` (test_69 · test_70 = v2 가 더하는 검사 표면) → 도구 v2 `dfdd2cb79` (드라이버 · 실행기 · 생성기 · 블록) → 변이 4 · 5 회차 + 시험 보강 둘 `5a22a3a10` → 이 절.
+> **지위**: 등록 런 0 · 서버 접속 0 · 실제 제출 0 (가짜 Slurm 만) · 이 컨테이너 MPM = 연기 시험 (s202 · s101) 만 · **s404 적분 0** (§12-4).  위 §0–§11 은 v1 기록 — v2 에서 바뀐 줄에는 '⚠ v2' 표지.
+> **바뀌지 않은 것**: 등록 문면 (sha256 `e75a0ef7…` · `test_50`) · 문턱 · 정의 · 팔 9 · 시드 (관문 s404 · probe s202) · dt 비트 · 걸음 · 판정 우선순위 · 이름 — `--plan` 출력이 v1 출력 (Codex `plan.log`) 과 **바이트 같음** · 등록 쪽 상수 58 개 (문턱 · 팔 · 걸음 · 사전 측정 · 재생 기준 · 표지 · 사유 코드 …) 가 v1 과 같은 식 (AST 대조) · 동결 자산 (잠긴 3A · 3B · pilot · r2 · C-0 드라이버 · C-0 · r2 실행 묶음 폴더 · 기하 기록 둘 · r2 · C-0 회수 원자료 · 등록) 의 v1 대비 차이 0 줄.
+
+### 12-1 고친 것 ↔ 자리 ↔ 닫은 시험 (원장 항목마다)
+
+| 원장 | 고친 것 | 자리 | 닫은 시험 |
+|---|---|---|---|
+| `R3T-P101` (+ 재개방 `R3WC-P201` · `R3VA-P201`) | 파생 면제를 원인의 창 · 단계 · 하위 경로로 좁힘 — DWELL 충격량 비유한은 후반 평균 창 (단계 걸음 > n_DWELL // 2) 안일 때만 P_dwell 파생 · r2 검증 코드 ↔ **하위 경로** 표 (`adhesion.enabled` · `blade_projection_diag.<단계>` · 원판 번호 …) · 표 밖 코드는 면제 없음 · 걸음 비유한은 자기 줄 · ±inf 인 자기 단계 합계 · 전체 합만 면제 (NaN 은 양수 합에 못 들어감) · 파생 하중 칸은 '있고 수' 또는 '기록이 받치는 null' 일 때만 | `classify_attempt` · `dwell_window_first_step` · `R2_CODE_TABLE` · `_map_r2_code` · `step_record_scope` · `row_problems` · `_load_value_ok` | test_53 (+ test_30 대조 그대로) |
+| `R3T-P102` | 카운터 범위 검사 (정수 · 부울 아님 · 0 ≤ 값 · `n_viol_b` ≤ 실제 투영 호출 · 오류 수 ≤ 보조 + 실제 호출 + 2) · L-A (b) 상태 함수 하나를 분류기와 `judge_la` 가 같이 씀 · 줄 잘림은 상한에서만 · 보존 + 잘림 = 단계 양수 횟수 · 양수 단계는 최대 위치 필수 | `la_b_status` · `_counter` · `row_problems` | test_54 · test_70 |
+| `R3T-P103` · `R3T-P205` | KE 프레임 읽기 · 보조 KE 호출 실패를 계수 (MemoryError = TECH-자원 · 그 밖 = 관측 내부 오류 = TECH-도구) · 보조 호출 실패를 걸음 · 단계 · 앞뒤 · 종류로 기록 (`extra_call_failures`) → 그 경우 관측 전체 합만 파생 · 기록 꼴 · 수 대조 · 0 걸음 확인된 조기 중단의 읽지 못한 e_scale = 파생 | `R3Observer._extra` · `_read_ke_from_core_frame` · `extra_failures_check` | test_55 · test_70 |
+| `R3T-P104` | 후처리 예외 = **실패한 자리**의 입력이 비유한일 때만 파생 (r2 L347 원판 d · L215 / L187 / L204 의 `xy` · `jn` · L593 · 594 · 611 · 612 기존 규칙 그대로 · 표 밖 = 파생 아님) · 영수증의 저장된 파생 표지는 영수증의 기록으로 다시 셈한 값과 같아야 함 | `postloop_derived` · `attribute_exception` · `classify_attempt` | test_56 · test_58 (+ test_23 · test_25 그대로) |
+| `R3T-P105` | 실행 기록 검사 (영수증 유무 무관): 칸 집합 · 스키마 · 표지 · 팔 · 시도 = 폴더 · 64 자리 핀 · 원인 ↔ 예외 · 열쇠 꼴 · 잡 번호 · 사유 · 영수증 ↔ 실행 기록 (팔 · 시도 · 핀 · 열쇠 · 예외 · 원인) · 영수증 핀 = 자기 파일 지문의 핀 · 영수증 열쇠 = 자기 환경 기록의 열쇠 | `run_record_problems` · `run_record_receipt_problems` · `_check_identity` · `pin_of_files` | test_57 · test_70 |
+| `R3T-P106` | 반복 FAIL = 식별 칸이 모두 있고 (기록: 사유 · 자리 · 경로 · 종류 · 단계 · 걸음 / 예외: 종류 · 모듈 · 줄 · 시점 · 걸음 안이면 단계 · 걸음) 두 시도 열쇠가 **완전하고 같을** 때만 · 아니면 TECH-도구 (`REPEAT_EVIDENCE_INCOMPLETE`) · 영수증 없는 시도 = 실행 기록 예외가 식별 · 비유한 기록 꼴 검사 | `identity_complete` · `run_record_identity` · `nonfinite_record_ok` · `_resolve_pin_block` | test_58 · test_70 |
+| `R3T-P107` | 묶음 단위 시도 · 핀 · 환경: 시도 번호 1…N 빈틈 없음 · 핀 알려짐 · 핀 블록 연속 (되돌아가기 없음) · 새 핀 = 영수증이 증명하는 옛 핀 블록이 TECH-도구로 닫힌 뒤에만 · 옛 FAIL 은 서 있음 · 판정 시도들의 소프트웨어 열쇠 (Python · NumPy · BLAS 이름 · 판) 하나 (한 팔만 다르면 그 팔 TECH-도구 · 단 FAIL 은 서 있음) · **아홉 팔 환경 교체 (Q5 최소)** = 아홉 팔 모두 시도 1 · 2 · 한 핀 · 시도 2 마다 같은 사유 · 새 완전 소프트웨어 열쇠 → 시도 2 로 판정 (첫 판 sha256 보존 · 첫 판 FAIL 은 서 있음) · `rerun_allowed` · `--run` · 실행기가 같은 규칙 (다음 시도 = 폴더 최댓값 + 1) | `resolve_arm` · `resolve_suite` · `env_change_plan` · `rerun_allowed` · `env_change_allowed_now` · `run_attempt_problems` · 실행기 `rerun` · `rerun-env` | test_59 · test_69 · test_70 |
+| `R3T-P108` | `read_probe` = 이 등록 · s202 · 호출 값 (워커 · 걸음 · 메모리) 결속 · `--for-launch` = 200 걸음 · 워커 9 · 이 발사의 잡 메모리로 식을 다시 셈 · `rerun` = 코드 핀 + 큐 검사 (1 코어) + 드라이버 `--check` + 평가기 | `read_probe` · 실행기 `do_start` · `do_probe` · `do_rerun` | test_60 · test_70 |
+| `R3T-P109` | 회계 = `sacct` 종료 코드 0 ∧ 줄 정확히 하나 ∧ 알려진 상태일 때만 기록 (아니면 `ACCOUNTING_QUERY_FAILED_RC_<rc>` · `ACCOUNTING_AMBIGUOUS_LINES_<n>` · `ACCOUNTING_UNKNOWN_STATE`) · 같은 잡의 다른 상태 줄 = `CONFLICT` (자원 상태 아님) | 실행기 `job_state` · `load_accounting` | test_61 · test_70 |
+| `R3T-P110` · `R3T-P204` | `verify_summary` = 다시 낸 칸과 같고 **다른 칸 없음** · 정식 묶음 = 마지막 시도 영수증 + 실행 기록 · 앞 시도 실행 기록 · 스테이징 사본을 다시 평가해 같을 때만 묶음 · `--verify-out` = 마지막 핀 블록의 시도 + 미등록 폴더 = 오류 | `verify_summary` · `make_bundle` · `main --verify-out` | test_62 · test_67 · test_70 |
+| `R3T-P111` | 시험만 (§12-4) | 시험 모듈 | test_63 · test_51 · test_51b |
+| `R3T-P112` | `_FAIL_L_IF_FINITE` = 모든 칸이 **있고** 유한일 때만 FAIL L · 키 없음 = TECH-도구 | `classify_attempt` | test_64 |
+| `R3T-P113` | 확인된 원인 (조기 이탈 · 결정론적 FAIL) 으로 비운 팔의 칸 = `NOT_COMPUTABLE` + 원인 · 관문 = 참 / 거짓 / 계산 불능 (`None`) · 사유 = 거짓인 관문만 · `details.L.gate_L` 거짓 · S7 계산 불능 | `NotComputable` · `evaluate_r3` · `c_rules_eval` · `hypothetical_table` | test_65 |
+| `R3T-P201` | 코드 묶음에 재생 기준 둘 (핀 18 → 20) — 배포본과 리포가 같은 재생 기록 | 생성기 `_code_pins` | test_67 |
+| `R3T-P202` | 시험 · 변이 (§12-6) | — | test_68 · 변이 4 · 5 회차 |
+| `R3T-P203` | '잠긴 코어' = 동결 런타임 15 (§12-3) · 도구에 목록을 글로 적고 `--check` 가 C-0 핀의 파이썬 파일과 대조 | `LOCKED_CORE_FILES` · `cmd_check` | test_66 · test_70 |
+| `R3T-P301` | 시험의 `extractall(filter="data")` | 시험 | test_42 |
+| `R3T-P302` | 실행기 → 드라이버 호출 모두 `-I` · `--parsable` 답의 `;` 앞 숫자만 잡 번호 (숫자 아니면 거부) · 생성기 lint 가 `-I` 없는 호출 거부 | 실행기 · 생성기 `lint` | test_60 · test_70 |
+
+- 지난 항목: agy 닫힘 셋 (`R3VA-P301` 정제 기록 깊이 0 · `R3WA-P301` 잠금 검사 원인 보존 · `R3WA-P302` 동결 L626 `fsum` 넘침 = TECH-도구) 은 v2 에서 코드 자리가 바뀌지 않았고 그 시험 (test_31 · test_29 · test_25) 이 그대로 통과 — 닫기는 Codex 재확인 몫 (계획 §8 Q6).
+
+### 12-2 판정 경로가 바뀌는 곳 (v1 → v2 · 계획 §6 표의 실현)
+
+| 경우 | v1 | v2 |
+|---|---|---|
+| DWELL 평균 창 밖 NaN + P_dwell 편집 · 한 단계 NaN + 다른 단계 합 편집 · PINCH NaN + 하중 칸 없음 / 문자열 / 부울 · 다른 하위 경로 훼손 | TECH_ARM (반복 = FAIL) | TECH_TOOL |
+| `n_viol_b` < 0 · > 호출 수 · 오류 계수 < 0 · 잘림 수 불가능 · 최대 위치 null | OK · FAIL · TECH_RESOURCE | TECH_TOOL |
+| 필수 키 없음 (`min_j_bn` · `min_am_jn_node*`) | FAIL (HOLD) | TECH_TOOL |
+| KE 프레임 읽기 MemoryError / 그 밖 | OK | TECH_RESOURCE / TECH_TOOL |
+| 보조 KE MemoryError (양수 걸음) · 0 걸음 조기 중단 | TECH_TOOL | TECH_RESOURCE (한 번 다시) |
+| 후처리 예외: 유한 원인 + 다른 원판 비유한 | TECH_ARM | TECH_TOOL |
+| 실행 기록 신원 · 표지 · 열쇠 · 원인 · 핀 모순 | OK · TECH_RESOURCE | TECH_TOOL |
+| 증거가 빠진 반복 | FAIL (HOLD) | TECH_TOOL |
+| 영수증 없는 완전한 같은 코어 예외 두 번 | TECH_ARM (TECH_HOLD) | FAIL (HOLD) |
+| 한 팔만 소프트웨어 환경 교체 · 시도 2 단독 · 시도 3 · 기록 없는 시도 1 + 시도 2 | PASS | TECH_TOOL |
+| 옛 핀 FAIL 뒤 새 핀 OK | PASS | FAIL |
+| 승인된 아홉 팔 환경 교체 | TECH (8 팔 `RERUN_WITHOUT_TECH`) | 시도 2 로 판정 (첫 판 sha256 보존) |
+| 조기 이탈 · 결정론적 L FAIL 팔이 있는 묶음 | 사유에 `GATE_FAIL_NEG` · `GATE_FAIL_C` 추가 · C 칸 `MISSING` / `TECH_TOOL` | 사유 = `GATE_FAIL_L` 만 · NEG · C = 계산 불능 · 칸 = `NOT_COMPUTABLE` + 원인 |
+| 시작 조건 ≠ probe 기록 (메모리 · 워커 · 걸음 · 시드 · 등록명) | 제출 | 거부 · 제출 0 |
+| 회계 조회 실패 + 부분 출력 · 모호한 답 · 모순 줄 | TECH_RESOURCE · 재시도 제출 | 기록 안 함 · TECH_TOOL · 거부 |
+| 미등록 폴더 · TECH 요약 + 비교 칸 | 묶음 verified · 복원 뒤 PASS · 칸 보존 | 묶음 거부 · 검증 거짓 |
+| OOM 무영수증 시도 1 + 시도 2 OK 묶음 | 정식 묶음 거부 | 정식 묶음 (복원 뒤 PASS) |
+| 배포본 ↔ 리포 재생 기록 | 리포 검증 rc 2 | 같은 답 |
+| (v2 가 더한 것) 핀이 엇갈린 블록 · 영수증이 증명 못 하는 옛 핀 · OK 뒤 새 핀 · 다른 소프트웨어 환경의 단독 FAIL · 첫 판 FAIL 뒤 환경 교체 | (규칙 없음) | TECH_TOOL · TECH_TOOL · TECH_TOOL · FAIL 유지 · FAIL 유지 |
+
+### 12-3 '잠긴 코어' = 동결 런타임 15 (1저자 Q4)
+
+등록이 적은 넷 (`scripts/coating_mpm_stage3a.py` · `scripts/coating_mpm_stage3b.py` · `scripts/coating_mpm_impact_pilot.py` · `scripts/coating_mpm_stage3b_r2.py`) + 그 넷이 부르는 동결 모듈 열하나 (`scripts/coating_mpm_cluster_pilot.py` · `scripts/coating_mpm_cluster_stage2b.py` · `scripts/coating_mpm_cluster_stage2c.py` · `scripts/suyoung_u6_first_dev.py` · `scripts/dem_suyoung_sf2d_dev.py` · `scripts/suyoung_multicontact_dev.py` · `scripts/suyoung_u6b_dev.py` · `docs/reviews/suyoung_next_registrations_20261125/driver/driver.py` · `docs/reviews/suyoung_floor_contact_20261123/material_floor.py` · `docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py` · `docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py`).  걸음 도중 이 15 개 안에서 난 예외 = TECH-팔 (예: 동결 재료 갱신의 `ValueError` = `scripts/dem_suyoung_sf2d_dev.py` · test_11).  도구 상수 = 이 목록 (글로) · 시험 = 도구와 독립인 같은 목록 (test_66) · `--check` = C-0 핀의 파이썬 파일과 같음 (다르면 `locked_core_list`).
+
+### 12-4 s404 적분 0 (1저자 Q1)
+
+- 등록 '발사 전 s404 MPM 0 걸음' = 등록 본 런 · probe 기준 (등록 문면은 안 고침).  **v2 부터 어떤 시험도 s404 를 적분하지 않는다**: test_51 = 아홉 등록 ID 의 `--run` 배선을 동결 코어 대역 (`_fake_core_factory`) · 워커 1 로 (MPM 0 걸음) · test_51b = 대조 시드 R7 (s202) · R8 (s101) 만 실제 짧은 적분 (5 걸음씩) · test_63 = 모듈 지킴 (`setUpModule` — `run_r3_arm` · `run_smoke` 앞에서 시드 404 ∧ 진짜 코어면 즉시 실패) + 정적 검사 (다른 시험에 `seed=404` 호출 없음).
+- v2 작업의 모든 실행 (시험 먼저 적색 둘 · 가벼운 · 무거운 · 변이 4 · 5 회차 · 두 창 증거 다시 돌리기) 도 s404 적분 0 — 적색 실행에서 `--run` 을 부르는 하위 시험은 대역 코어 + 워커 1 · 고치기 전 test_51 은 돌리지 않았다.  지난 이력 (v1 test_51 회당 s404 7 팔 × 5 걸음 · 적어도 12 회) 은 대조표 §2-3 그대로 (0 으로 만들지 않음).
+
+### 12-5 시험 · 회귀 (이 컨테이너 · Python 3.11.18 · NumPy 2.4.6 · 수치 스레드 1)
+
+- 가벼운 **71 개 = 70 통과 + 무거운 test_39 건너뜀** (`S3R3_SKIP_HEAVY=1` · 약 76–105 s) · 무거운 test_39 (18 · 24 · 36 · 48c × 200 걸음 감싸개 비트 같음 · s202) **통과 312.8 s** · 동결 r2 회귀 `USER=root python3 -m unittest scripts.test_coating_mpm_stage3b_r2` **11 / 11 (210 s)**.
+- 시험 먼저 적색 (v1 도구): 1 차 = 67 돌림 · 실패 함수 13 (하위 76) · 2 차 = 2 돌림 · 하위 27 (실패 26 + 오류 1) — 모두 옳은 이유 (기록 파일).
+- 바꾼 옛 시험 (1 차 시험 먼저 커밋 · v1 에서도 통과): test_11 (측정된 예외 종류 · 첫 모듈 고정 + 독립 목록 대조) · test_22 (합성 시도에 완전한 식별 · 열쇠 — 반복 FAIL 증거 요건 · 기대값 그대로) · test_42 (`filter="data"`) · test_51 → test_51 + test_51b.  2 차 커밋 안: test_70 실행기 하위 둘을 하위마다 새 폴더로.  변이 4 회차 뒤 보강 (`5a22a3a10` · 도구 무변경): test_60 (실행기 핀만 보는 변조 = 실린 재생 기준) · test_70 (TECH-도구로 닫힌 핀으로 되돌아가기).
+- 도구 `--plan` = v1 출력과 바이트 같음 · `--check` = `CHECK_R3_OK` (새 정보 칸 `env_key_complete` · `locked_core_files` 15) · 생성기 `--check` = `CHECK_OK` 핀 20.
+
+### 12-6 변이 (`mutation/run_mutations.py` · 4 · 5 회차)
+
+- 목록 128 = 옛 49 (v2 글로 옮긴 M09 · M19 · M21 · M23 · R01 · R04 · R09) + Codex S9 + agy N01–N07 (v2 글) + R3T 항목별 V01–V42 + v2 검사별 W01–W29.  한 변이 = 한 파일 안 여러 바꿈 가능 · 생성기도 변이 대상 · 나열한 시험은 s404 를 적분하지 않는다 (`--run` 지킴은 대역 코어 시험으로만 본다).
+- 4 회차 (`mutation/mutation_results_round4_20261216.jsonl`) = **125 / 128** · 살아남음 N07 · V06 · W19 — 셋 다 두 번째 층이 같은 입력을 잡아 시험이 그 검사 하나를 가르지 못한 것 (도구 결함 아님) → 시험 보강 둘 + V06 = 두 층을 함께 끄는 변이.
+- 5 회차 (`mutation/mutation_results_round5_20261216.jsonl` · 최종) = **128 / 128 잡힘** · 적용 안 됨 0 · 약 5 분.
+
+### 12-7 두 창 증거 다시 돌리기 (요약 — 줄마다 표 = `v2/evidence_rerun_20261216/README.md`)
+
+- Codex 프로브 13 + mutant: 결함을 보이던 줄은 모두 기대 부류 · 판정으로 바뀌었고 대조 · 정상 줄은 바이트 같음 (`restore` · `controls` · `smoke` 전부 같음 · `edges` 26/28 · `observer` 17/21 · `phase` 7/9 · `derive_probe` 3/6 · `resolve_probe` 6/21 · `gates` 12/21 · `q5_runner` 3/9 · `q5_bundle` 1/2 · `q5_relay` 3/7 같음).  rc 1 셋 = 고친 동작 때문 — `gates` (거부된 묶음의 없는 압축 파일을 엶) · `trace51` (v2 test_51 은 워커 풀을 안 거침 · 적분 0) · `mutant` (S9 변이가 이제 잡힘).
+- agy 스크립트: 그대로면 P1-01 묶음이 기대대로 TECH_HOLD 라 관문 칸이 없어 `KeyError` → 리포 밖 사본에서 출력 안전만 고쳐 (입력 · 논리 0 줄) 끝까지: 61 줄 중 같은 32 · 바뀐 29 (지문 셋 · P1 열아홉 · P2 다섯 · v1 글 변이 둘 = 적용 안 됨).
+
+### 12-8 남긴 것 · 한계 · [미확인]
+
+1. **환경 열쇠 완전성은 시도마다 요구하지 않는다** (계획 §2 E 의 '열쇠 완전' 문장보다 좁게 구현) — 열쇠 꼴 (여섯 칸) 만 시도마다 보고, 완전성은 반복 FAIL · 환경 교체에서만 요구한다.  이유: 불완전한 열쇠는 등록이 이미 적은 기록 상태 (재생 = 기록만) 이고, 시도마다 요구하면 BLAS 코어를 못 읽는 서버에서 아홉 팔이 모두 TECH-도구가 된다.  C-0 서버 영수증의 환경 기록에는 BLAS 코어 · CPU 모델 칸 자체가 없다 (그 도구가 기록하지 않음 [원자료 대조]) → r3 서버에서 열쇠가 완전한지는 **[미확인]** · 발사 전 `--check` 의 `env_key_complete` 로 본다 · 불완전하면 같은 비트 두 번도 FAIL 이 아니라 TECH-도구 (`REPEAT_EVIDENCE_INCOMPLETE`).
+2. 새 핀은 그 팔의 옛 핀 블록이 **영수증이 증명하는** TECH-도구로 닫힌 뒤에만 — 다른 팔의 같은 핀 재시도 (TECH-자원 · TECH-팔) 는 도구를 고쳐 새 핀을 배포하기 **전에** 마쳐야 한다 (아니면 그 팔 `NEW_PIN_WITHOUT_TECH_TOOL`).  영수증 없는 옛 핀 시도 (예: 회계로만 확인된 종료) 로는 새 핀을 열 수 없다 (`OLDER_PIN_NOT_VERIFIED` · 보수 쪽).
+3. 환경 교체에서 첫 판 FAIL · 다른 소프트웨어 환경의 단독 FAIL 은 서 있다 — 등록 '결과를 덮지 않음' 의 보수 읽기 [추론] · Q5 문면 '새 판으로 판정' 보다 좁다 (판정을 PASS 쪽으로 옮기지 않는 방향만).  환경 교체 꼴은 아홉 팔 모두 시도 1 · 2 일 때만 (재시도 뒤 교체는 TECH-도구 · 보수).  승인 자체는 실행기 확인 인자 꼴 (`--confirm-env-change`) 이고 코드는 승인을 못 본다.
+4. 한 팔 소프트웨어 열쇠 다름은 묶음 단위 규칙 (`resolve_suite`) — `resolve_arm` 혼자는 보지 않는다 (Codex `resolve_probe` 19 줄의 첫 칸 = OK · 판정 = TECH_HOLD).  같은 소프트웨어 + 다른 CPU (노드 차이) 는 허용.
+5. 후처리 예외 귀속 표 = 동결 r2 의 고정 문장 꼴뿐 (표 밖 = TECH-도구) · `'invalid lc_theta_total or w_ad'` 는 두 칸 중 하나가 비유한이면 파생으로 읽는다 (짝 칸의 유한 무효는 못 가름 · 등록 w_ad = 0).
+6. 두 층이 겹치는 곳 (변이 4 회차가 드러냄): 실행기 `rerun` 의 드라이버 `--check` 는 코드 핀 검사와 대부분 겹친다 (핀만 보는 변조 = 실린 재생 기준) · 조기 이탈 팔의 분류기 `gates.L` 거짓은 묶음 판정의 실패 사유와 겹친다 (그 줄만의 변이 없음) · 음수 오류 계수는 카운터 검사와 보조 호출 기록 검사가 둘 다 잡는다.
+7. NaN 걸음이 자기 단계 합계를 면제하지 않는 것 (±inf 만 면제) 은 계획 문장 ('비유한 걸음이 난 단계') 보다 엄격하다 — NaN 은 `w > 0` 이 거짓이라 양수 합 · 횟수에 들어가지 않는다 (관측기 · 커널 같은 식).
+8. v1 한계 (§10 1–6) 그대로 · 실행기 `rerun-env` 는 가짜 Slurm 으로만 시험.
+9. **남은 것 (본 세션 몫)**: 내부 사전 공격 (독립 조수 · diff 만) → Codex 한 창 재확인 (계획 §7) → GO 뒤 r2 HOLD 봉인 확인 · 발사 전 점검 (서버 s404 기하 재현 · 사전 측정 · `env_key_complete`) → 1저자 발사 승인.
+
+### 12-9 지문 (v2)
+
+- 도구 `scripts/coating_mpm_stage3b0_r3.py` sha256 `839367a18b3ea136cb7c440ad3766c38511a29b0074d883672712b05546c8268` (영수증 스키마 `coating_stage3b0_r3_arm_receipt_v2` · 요약 `coating_stage3b0_r3_summary_v2` · 실행 기록 · probe 스키마 그대로) · 생성기 `0899f7bcb2d55c10ec965d4200e44d9a90f2998ba8950499bfc16031ebb955fe` · 실행기 sha256 `9839c217c96053a15ec2f3b2261b6d56c14afb3cf376c18fd99b666aca389b1f` · md5 `72a75c3baffb37a88a51cf2bb9ef7912` (블록의 md5 게이트) · 블록 sha256 `f0b7eb98d9ef37cbd12caee031f5e8266c5f945eb00e508ddff52b81c4bfdab4` · 코드 핀 20.
+- 시험 `scripts/test_coating_mpm_stage3b0_r3.py` sha256 `963f10ff8890195aaa90f2671c14a42e83ef7c96e5659b63df0a40166b6b25e4` (71 개) · 변이 하네스 `ab94e8e7aab8b65f3cb21f6c18c3deb68e83a4cf8a44c3ea5a8d924850a3b821`.
+- 실행기 명령: `check` · `probe` · `start` · `status` · `rerun` · **`rerun-env --reason <한 단어> --confirm-first-author-go --confirm-dft-notified --confirm-env-change`** (새로 · 폴더당 한 번 · 평가기 `--env-change-check` 가 허락할 때만) · `bundle` · `bundle-partial`.  도구 CLI 새 인자: `--read-probe … --workers --slurm-mem-gb --dry-bench-steps --for-launch`.

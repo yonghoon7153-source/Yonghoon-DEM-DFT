@@ -1,0 +1,4 @@
+{"case": "control", "extra": 2, "fake_status": "COMPLETE", "internal": 0, "memory": 0, "projection": 1, "restored": 6, "slots": 6}
+{"case": "postloop_exception", "extra": 2, "fake_status": "EXCEPTION:TypeError", "internal": 0, "memory": 0, "projection": 1, "restored": 6, "slots": 6}
+{"case": "extra_ke_memory", "extra": 2, "fake_status": "COMPLETE", "internal": 0, "memory": 2, "projection": 1, "restored": 6, "slots": 6}
+{"case": "extra_ke_arithmetic", "extra": 2, "fake_status": "COMPLETE", "internal": 2, "memory": 0, "projection": 1, "restored": 6, "slots": 6}

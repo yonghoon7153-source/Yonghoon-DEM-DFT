@@ -1,0 +1,3 @@
+S9 reference [True, True, False, True] False 3B0_R3_HOLD
+S9 remove s202 from AND [True, True, False, True] True 3B0_R3_PASS
+light only, rc 1 cases ['71'] status ['FAILED (failures=2, skipped=1)']

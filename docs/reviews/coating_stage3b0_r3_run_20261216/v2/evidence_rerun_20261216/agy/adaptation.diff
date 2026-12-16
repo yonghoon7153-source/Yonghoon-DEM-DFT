@@ -1,0 +1,74 @@
+--- docs/reviews/agy_coat3b0r3_tool_recheck_evidence_20261216/verify_coat3b0r3_tool_recheck.py	2026-12-16 11:36:21.278521779 +0000
++++ <scratch>/verify_adapted.py	2026-12-16 13:22:38.440968034 +0000
+@@ -22,7 +22,7 @@
+ from pathlib import Path
+ from unittest import mock
+ 
+-REPO = Path(__file__).resolve().parents[3]
++REPO = Path("<repo>")
+ SCRIPTS = REPO / "scripts"
+ MUT_DIR = REPO / "docs" / "reviews" / "coating_stage3b0_r3_run_20261216" / "mutation"
+ for p in (str(SCRIPTS), str(MUT_DIR)):
+@@ -146,18 +146,18 @@
+         print(f"P1-01 {label}: expected=TECH_TOOL actual={r1['class']} fail={r1['fail_reasons']} tech={r1['tech_reasons']}")
+     recs_p101 = {t: tmod.make_receipt(drv, t, vals=vals[t], core_mut=(lambda c: c.pop("min_j_bn")) if t == "R3" else None) for t in tmod.TAGS}
+     s_p101 = drv.evaluate_r3(tmod.suite_input(drv, recs_p101))
+-    print(f"P1-01 suite_R3_pop_min_j_bn: expected=3B0_R3_TECH_HOLD actual={s_p101['verdict']} reasons={s_p101['reasons']} gates={s_p101['gates']}")
++    print(f"P1-01 suite_R3_pop_min_j_bn: expected=3B0_R3_TECH_HOLD actual={s_p101['verdict']} reasons={s_p101['reasons']} gates={s_p101.get('gates')}")
+ 
+     # P1-02: evaluate_r3 cross-gate contamination on DOMAIN_EXIT_PINCH & deterministic L fail
+     mut_r7 = tmod.early_stop_mut(drv, spec_r7, "DOMAIN_EXIT_PINCH", 500, {"exit_phase": "PINCH", "exit_step": 500, "exit_disks": [2]})
+     s_p102a = drv.evaluate_r3(tmod.suite_input(drv, {t: tmod.make_receipt(drv, t, vals=vals[t], core_mut=mut_r7 if t == "R7" else None) for t in tmod.TAGS}))
+-    print(f"P1-02a R7_DOMAIN_EXIT_PINCH: verdict={s_p102a['verdict']} reasons={s_p102a['reasons']} gates={s_p102a['gates']} "
+-          f"details.L.R7={s_p102a['details']['L']['R7']} details.NEG={s_p102a['details']['NEG']}")
++    print(f"P1-02a R7_DOMAIN_EXIT_PINCH: verdict={s_p102a['verdict']} reasons={s_p102a['reasons']} gates={s_p102a.get('gates')} "
++          f"details.L.R7={(s_p102a.get('details') or {}).get('L', {}).get('R7')} details.NEG={(s_p102a.get('details') or {}).get('NEG')}")
+ 
+     mut_r3 = tmod.early_stop_mut(drv, spec_r3, "DOMAIN_EXIT_PINCH", 500, {"exit_phase": "PINCH", "exit_step": 500, "exit_disks": [2]})
+     s_p102b = drv.evaluate_r3(tmod.suite_input(drv, {t: tmod.make_receipt(drv, t, vals=vals[t], core_mut=mut_r3 if t == "R3" else None) for t in tmod.TAGS}))
+-    print(f"P1-02b R3_DOMAIN_EXIT_PINCH: verdict={s_p102b['verdict']} reasons={s_p102b['reasons']} gates={s_p102b['gates']} "
+-          f"details.L.R3={s_p102b['details']['L']['R3']} P_dwell_ladder={s_p102b['details']['C']['ladders']['P_dwell']}")
++    print(f"P1-02b R3_DOMAIN_EXIT_PINCH: verdict={s_p102b['verdict']} reasons={s_p102b['reasons']} gates={s_p102b.get('gates')} "
++          f"details.L.R3={(s_p102b.get('details') or {}).get('L', {}).get('R3')} P_dwell_ladder={((s_p102b.get('details') or {}).get('C') or {}).get('ladders', {}).get('P_dwell')}")
+ 
+     exc_rec = {
+         "type": "ArithmeticError", "message": "nonfinite SE state",
+@@ -176,15 +176,15 @@
+         for att in (1, 2)
+     ]
+     s_p102c = drv.evaluate_r3(inp_102c)
+-    print(f"P1-02c R3_2x_IN_STEP_exc_det_fail: verdict={s_p102c['verdict']} reasons={s_p102c['reasons']} gates={s_p102c['gates']} "
+-          f"P_bar_W_ladder={s_p102c['details']['C']['ladders']['P_bar_W']}")
++    print(f"P1-02c R3_2x_IN_STEP_exc_det_fail: verdict={s_p102c['verdict']} reasons={s_p102c['reasons']} gates={s_p102c.get('gates')} "
++          f"P_bar_W_ladder={((s_p102c.get('details') or {}).get('C') or {}).get('ladders', {}).get('P_bar_W')}")
+ 
+     # P1-03: Negative observer counters & bogus positive_rows_dropped
+     rec_nvb = tmod.make_receipt(drv, "R1", vals=vals["R1"], obs_mut=lambda o: o.__setitem__("n_viol_b", -1))
+     s_p103a = drv.evaluate_r3(tmod.suite_input(drv, {t: (rec_nvb if t == "R1" else tmod.make_receipt(drv, t, vals=vals[t])) for t in tmod.TAGS}))
+     print(f"P1-03a n_viol_b=-1: expected=3B0_R3_TECH_HOLD actual_verdict={s_p103a['verdict']} "
+           f"arm_class={s_p103a['arms'][drv.spec_by_tag()['R1']['arm_id']]['class']} "
+-          f"report_la_b_pass={s_p103a['report_only']['per_arm']['R1']['la']['b']['pass']}")
++          f"report_la_b_pass={(((s_p103a.get('report_only') or {}).get('per_arm') or {}).get('R1') or {}).get('la', {}).get('b', {}).get('pass') if s_p103a.get('report_only') else 'NO_REPORT_ONLY_IN_TECH_SUMMARY'}")
+     r_p103b = tmod.classify(drv, "R1", tmod.make_receipt(drv, "R1", vals=vals["R1"], obs_mut=lambda o: o.__setitem__("memory_errors", -1)))
+     print(f"P1-03b memory_errors=-1: expected=TECH_TOOL actual={r_p103b['class']} res={r_p103b['tech_reasons_resource']} tool={r_p103b['tech_reasons_tool']}")
+     for dval in (-1, 1):
+@@ -346,7 +346,7 @@
+         {"attempt": 1, "receipt": rec_t1, "run_record": rr_t1, "receipt_sha256": "h1"},
+         {"attempt": 2, "receipt": rec_tl2, "run_record": rr_tl2, "receipt_sha256": "h2"},
+     ]}, spec_r7["arm_id"])
+-    print(f"P2-05 resolve_rerun_edges: empty_att1+ok_att2={c_7a} old_fail+new_ok={c_7b} env_none_2x={c_7d} next_att_after_pin_fix={ra_7c['next_attempt']}")
++    print(f"P2-05 resolve_rerun_edges: empty_att1+ok_att2={c_7a} old_fail+new_ok={c_7b} env_none_2x={c_7d} next_att_after_pin_fix={ra_7c.get('next_attempt')} rerun_reason={ra_7c.get('reason')}")
+ 
+     # ------------------------------------------------------------------
+     # 5. Custom mutations outside the 49-mutation list (Q6) - targeted suite check
+@@ -389,7 +389,9 @@
+         for mid, rel, old, new, tests in custom_muts:
+             tgt = dest / rel
+             orig = tgt.read_text(encoding="utf-8")
+-            assert orig.count(old) == 1, mid
++            if orig.count(old) != 1:
++                print(f"CUSTOM_MUT {mid}: NOT_APPLIED (the v1 text is not in v2)")
++                continue
+             tgt.write_text(orig.replace(old, new, 1), encoding="utf-8")
+             rm._clear_pyc(dest)
+             mrc = rm._maker(dest)

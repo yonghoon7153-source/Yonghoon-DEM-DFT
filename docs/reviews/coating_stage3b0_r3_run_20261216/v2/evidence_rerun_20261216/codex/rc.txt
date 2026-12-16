@@ -1,0 +1,14 @@
+edges rc=0
+observer rc=0
+phase rc=0
+restore rc=0
+derive_probe rc=0
+resolve_probe rc=0
+gates rc=1 (FileNotFoundError: the refused bundle left no archive to open)
+controls rc=0 (python3 -B, as the Codex command log)
+q5_runner rc=0
+q5_bundle rc=0 (python3 -B)
+q5_relay rc=0 (python3 -B)
+smoke rc=0
+trace51 rc=1 (AssertionError: len(before)==9 - v2 test_51 runs in-process on the stand-in core, no worker pool)
+mutant rc=1 (AssertionError: the S9 mutant copy's light suite fails = the mutant is killed)
