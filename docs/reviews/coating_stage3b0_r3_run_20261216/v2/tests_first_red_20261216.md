@@ -32,3 +32,34 @@ S3R3_SKIP_HEAVY=1 python3 -W default -m unittest -v -k test_0 -k test_1 -k test_
 
 - **v1 에서 통과한 새 시험 셋** (도구 결함 시험이 아님): test_63 (s404 지킴 — 이 커밋에서 test_51 을 함께 바꿔 시험 묶음 성질이 바로 섬) · test_66 (잠긴 코어 독립 목록 = 도구의 15 개와 같음) · test_68 (변이 잡기 — S9 네 쌍 · S10 · 재생 승격 · NEG · 비영 경로).
 - **바꾼 옛 시험** (모두 v1 에서 통과): test_11 (측정된 예외 `ValueError` · 첫 모듈 `scripts/dem_suyoung_sf2d_dev.py` 를 고정하고 독립 목록으로 대조 — 기대를 좁힘) · test_22 (합성 시도에 완전한 identity · 환경 열쇠를 줌 — v2 의 반복 FAIL 증거 요건 · 기대값 그대로) · test_42 (`extractall(filter="data")` 명시 · R3T-P301) · test_51 → 무적분 대역 9 팔 + test_51b (s202 · s101 만 실제 짧은 적분) · 시험 머리 docstring 정정 표지 (R3T-P111 · SELF-246 · 원문 유지).
+
+## 2 차 시험 먼저 — v2 가 더하는 검사 표면 (test_69 · test_70)
+
+- 이유: 1 차 시험 (test_53 – test_68) 은 두 창의 반례를 시험으로 옮긴 것이다.  v2 구현이 더하는 검사 (아홉 팔 환경 교체 실행기 명령 `rerun-env` · 평가기 지킴 · 영수증 · 실행 기록 꼴 · 핀 순서 · `--verify-out` · `--run` 시도 번호 · probe 결속 · 회계 미지 상태 · 잡 번호 · 생성기 `-I` lint) 마다 그 검사를 지우는 변이가 잡히도록 (R3T-P202 · 변이 4 회차) 구현 커밋보다 먼저 시험을 더했다.
+- 이 커밋도 **시험 파일만** 바꾼다 (도구 · 생성기 · 실행기 · 블록 0 줄).  실행 = v1 도구 (`561f5b621bec…`) 로 test_69 · test_70 만 · 실제 적분 0 (`--run` 을 부르는 하위 시험 둘은 동결 코어 대역 `_fake_core_factory` + 워커 1 · s404 지킴 설치됨) · 가짜 Slurm 만.
+
+명령: `S3R3_SKIP_HEAVY=1 python3 -W default -m unittest -v -k test_69 -k test_70 scripts.test_coating_mpm_stage3b0_r3`
+
+결과: **2 개 돌림 · 하위 실패 26 + 오류 1 = 27** · 4.8 s.  옳은 이유:
+
+| 시험 · 하위 | v1 실제 | 기대 (v2) |
+|---|---|---|
+| 69 `rerun-env` 허용 | 실행기에 명령 없음 (Usage · rc 2) | rc 0 · 제출 1 · `--arms all --attempt 2 --env-change-reason …` |
+| 69 `--env-change-check` PASS 묶음 · 같은 소프트웨어 열쇠 | rc 0 (핀 안 횟수만 봄) | rc 2 |
+| 69 `--run --env-change-reason` PASS 묶음 | rc 0 · 시도 2 폴더 생성 (대역 코어) | rc 2 · 폴더 0 |
+| 69 첫 판 FAIL 뒤 환경 교체 | TECH_TOOL · TECH_HOLD (`RERUN_WITHOUT_TECH`) | FAIL · HOLD (첫 판 FAIL 유지) |
+| 70 영수증 파일 목록에 도구 없음 · 영수증 열쇠 ≠ 자기 환경 기록 · 잘림 수 −1 · 보조 호출 실패 기록 (오류 수 0) · 실행 기록 잉여 칸 · 잡 번호 `12a` · 사유 `two words` · 핀이 엇갈린 블록 | OK | TECH_TOOL |
+| 70 단계 걸음 0 기록 · 코어 하중 NaN + 관측 문자열 · 영수증 없는 후처리 파생 주장 | TECH_ARM | TECH_TOOL |
+| 70 오류 수 10⁹ | TECH_RESOURCE | TECH_TOOL |
+| 70 영수증이 증명 못 하는 옛 핀 · OK 뒤 새 핀 | OK · PASS | TECH_TOOL · TECH_HOLD |
+| 70 증명된 옛 핀 TECH_TOOL 뒤 고친 핀 첫 실행 | 재시도 거부 | 허용 · 시도 2 |
+| 70 `--verify-out` 옛 핀 TOOL → 고친 핀 OK | rc 2 (옛 시도도 검사) | rc 0 (옛 핀 = 이력) |
+| 70 `--run --attempt 2` (첫 폴더 없음) | rc 0 · 폴더 생성 (대역 코어) | rc 2 · 폴더 0 |
+| 70 `read_probe(workers=…)` | TypeError (결속 인자 없음) | 기록 ≠ 호출 값 → FAIL |
+| 70 `--check` 잠긴 코어 목록 변조 | rc 0 | rc 2 · `locked_core_list` |
+| 70 생성기 lint `-I` 없는 호출 | 오류 없음 | "isolated" 오류 |
+| 70 회계 `WEIRD_STATE` | 기록됨 | 기록 안 함 |
+| 70 `sbatch` 비숫자 답 | rc 0 · `jobid.txt` = `Submitted` | rc 2 · 파일 없음 |
+
+- **v1 에서 통과한 하위 (지킴 · 반례 아님)**: 69 확인 인자 셋 · 한 단어 사유 (v1 = Usage rc 2) · 폴더당 한 번 · TECH 묶음 허용 · 두 번째 실행이 이미 있으면 거부 · 다른 핀의 시도 2 · 같은 소프트웨어 열쇠 두 번 (v1 도 TECH) / 70 다른 소프트웨어 환경의 단독 FAIL 유지 (v1 도 FAIL · HOLD).
+- 시험 고침 하나: 70 의 실행기 하위 둘을 처음엔 한 임시 폴더에서 이어 돌려, v1 에서 앞 하위가 실패하면 남은 `jobid.txt` 때문에 뒤 하위가 다른 이유 (한 폴더 한 발사) 로 실패했다 → 하위마다 새 폴더 (위 표 = 고친 뒤 다시 돌린 결과).
