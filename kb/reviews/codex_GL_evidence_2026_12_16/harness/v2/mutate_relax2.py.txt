@@ -1,0 +1,200 @@
+"""Mutants for the D-2026-12-16 guards in tools/wad/relax_uma_d3.py (scratch · the tool has no mutant list of its own).
+
+Each mutant: copy <repo>/tools/wad into a temp tree (tools/lib · db symlinked), replace one spot (must occur exactly once),
+ast-parse, then (1) relax_uma_d3.py --selftest must exit non-zero — the first failing check names are kept to show WHY it is red,
+(2) the listed real-loader harness cases (run_all2.sh + check_cases2.py, real fairchem 2.21.0) must FAIL.
+usage: python3 mutate_relax2.py <repo> [--dry] [name-prefix ...]
+"""
+import ast
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+U2 = os.path.dirname(os.path.abspath(__file__))
+UMAFIX = os.path.join(os.path.dirname(U2), "umafix")
+
+N = (
+    ("N01 겉포장: 클래스 객체 대신 이름으로 받음",
+     "    if mlip_ckpt_cls is not None and type(res) is mlip_ckpt_cls:\n",
+     "    if mlip_ckpt_cls is not None and type(res).__name__ == mlip_ckpt_cls.__name__:\n", ["lookalike"]),
+    ("N02 클래스 결정: 모듈 파일 상대 경로 검사 끔",
+     "    if not (isinstance(mf, str) and mf) or _pkg_relpath(os.path.realpath(mf), pkg_root) != _MLIP_CKPT_MODULE_RELPATH:\n        return None\n",
+     "    if False:\n        return None\n", []),
+    ("N03 클래스 결정: __module__ · __qualname__ 검사 끔",
+     "    if not isinstance(cls, type) or cls.__module__ != _MLIP_CKPT_MODULE or cls.__qualname__ != _MLIP_CKPT_QUALNAME:\n",
+     "    if not isinstance(cls, type):\n", []),
+    ("N04 클래스 결정: dataclass 칸 넷 검사 끔",
+     "    if not dataclasses.is_dataclass(cls) or tuple(f.name for f in dataclasses.fields(cls)) != _MLIP_CKPT_FIELDS:\n        return None\n",
+     "    if False:\n        return None\n", []),
+    ("N05 인스턴스 속성 = 칸 넷 검사 끔", "    if set(inst) != set(_MLIP_CKPT_FIELDS):\n", "    if False:\n", []),
+    ("N06 설정 칸 순수성 검사 끔",
+     "    bad_cfg = [f for f in _MLIP_CKPT_CONFIG_FIELDS if not _is_pure_metadata_value(cfg_plain[f])]\n", "    bad_cfg = []\n", []),
+    ("N07 가중치 칸 읽기 추적 사전으로 안 바꿈", "                            if repl_:\n                                ret_res = dataclasses.replace(res, **repl_)\n",
+     "                            if False:\n                                ret_res = dataclasses.replace(res, **repl_)\n", ["positive", "positive_preseal"]),
+    ("N08 Jd 키에 Jd_3 추가",
+     '_JD_VALUE_RULE_KEYS = ("backbone.Jd_0", "backbone.Jd_1", "backbone.Jd_2")',
+     '_JD_VALUE_RULE_KEYS = ("backbone.Jd_0", "backbone.Jd_1", "backbone.Jd_2", "backbone.Jd_3")', ["jd3"]),
+    ("N09 결박 Jd 원 키 검사 끔",
+     '        if c_m.get("raw_key") != pref + nk or a_m.get("raw_key") != c_m.get("raw_key"):\n            continue\n',
+     "        if False:\n            continue\n", []),
+    ("N10 float64↔float32 비교를 늘 같음으로",
+     '    return (isinstance(c_f32, str) and len(c_f32) == 64 and c_f32 == a_f32), "float32"',
+     '    return True, "float32"', ["jd_ulp_bind", "jd_ulp_preseal"]),
+    ("N11a numpy float32 캐스트를 float16 으로",
+     "        return hashlib.sha256(np.ascontiguousarray(obj.astype(np.float32)).tobytes()).hexdigest()",
+     "        return hashlib.sha256(np.ascontiguousarray(obj.astype(np.float16)).tobytes()).hexdigest()", []),
+    ("N11b torch float32 캐스트를 float16 으로", "            t = t.to(torch_mod.float32).contiguous()", "            t = t.to(torch_mod.float16).contiguous()",
+     ["jd_ulp_bind", "jd_ulp_preseal", "positive_preseal"]),
+    ("N12 같은 dtype 비교를 늘 같음으로", "        return c_spec[2] == a_spec[2], c_spec[1]", "        return True, c_spec[1]", []),
+    ("N13 결박 Jd 맞춤 (체크포인트 spec 대입) 끔", "            am2[nk] = cm[nk]\n            entries.append(entry)\n",
+     "            entries.append(entry)\n", ["jd_bind_jd32"]),
+    ("N14 판 고정 끔", "        if fc_ver != _UMA_PROVEN_FAIRCHEM_VERSION:", "        if False:", ["version_other"]),
+    ("N15 보조 고정 sha 끔", "            elif one != pin_:", "            elif False:", ["aux_sha_mismatch"]),
+    ("N16 겉포장 거부 때 '역직렬화 못함' 문구 숨김 끔",
+     '                if not any(r.get("container_reject") for r in torch_load_ok):', "                if True:", ["lookalike"]),
+    ("N17 겉포장 거부를 충돌로 안 올림", '            if r.get("container_reject"):\n', "            if False:\n", ["lookalike"]),
+    ("N18 봉인 전 검사: 증거 Jd 항목 ↔ 결박 대조 끔", '        if parsed["jd_value_rule"] != binding.get("jd_value_rule", []):\n',
+     "        if False:\n", []),
+    ("N19a validate: equal True 검사 끔", '        if e["equal"] is not True:\n', "        if False:\n", []),
+    ("N19b validate: 비교 dtype 검사 끔", '        if cmp_dt != (c_dt if c_dt == a_dt else "float32"):\n', "        if False:\n", []),
+    ("N19c validate: dtype 범위 검사 끔", "        if c_dt not in _JD_VALUE_RULE_DTYPES or a_dt not in _JD_VALUE_RULE_DTYPES:\n", "        if False:\n", []),
+    ("N19d validate: 원 키 꼴 검사 끔", '        if pref is None or e["raw_key"] != pref + k:\n', "        if False:\n", []),
+    ("N19e validate: Jd 세 키 · 중복 검사 끔",
+     '        if not isinstance(k, str) or k not in _JD_VALUE_RULE_KEYS or k in seen:\n', "        if not isinstance(k, str):\n", []),
+    ("N19f validate: exact · module.state_dict · 칸 제한 끔",
+     "            if (target != \"module.state_dict\" or base_rule != \"exact(strip=module.,_orig_mod.)\"\n                    or snap_name not in _JD_VALUE_RULE_RAW_PREFIX):\n",
+     "            if False:\n", []),
+    ("N19g validate: single_param 에 Jd 금지 끔", "        if jd_raw:\n            return None, \"single_param 변환에서 jd_value_rule 은 비어 있어야 한다\"\n",
+     "        if False:\n            return None, \"single_param 변환에서 jd_value_rule 은 비어 있어야 한다\"\n", []),
+    ("N19h validate: float32 체크포인트 두 지문 같음 검사 끔",
+     '        if c_dt == "float32" and e["checkpoint_float32_sha256"] != e["checkpoint_sha256"]:\n', "        if False:\n", []),
+    ("N20 봉인 전 검사: Jd 맞춤 (체크포인트 spec 대입) 끔", '            verified_am[e["key"]] = c_spec\n', "            pass\n",
+     ["positive_preseal"]),
+    ("N21 봉인 전 검사: Jd 다름을 무시", "            if not ok_e:\n                return False, why_e\n",
+     "            if not ok_e:\n                c_spec = verified_am.get(e[\"key\"])\n", ["jd_ulp_preseal"]),
+    ("N22 _looks_like_mlip_ckpt 분기 끔", "    if _looks_like_mlip_ckpt(res):\n", "    if False:\n", ["lookalike"]),
+    ("N23 같은 칸 dataclass 를 닮은꼴로 안 봄",
+     "        return (not isinstance(obj, type)) and dataclasses.is_dataclass(obj) and {f.name for f in dataclasses.fields(obj)} == set(_MLIP_CKPT_FIELDS)",
+     "        return False", []),
+    ("N24 판 문구 식별자 거르기 끔", "            conflicts.append(f\"fairchem-core 판 {_safe_ident(fc_ver)} ≠", "            conflicts.append(f\"fairchem-core 판 {fc_ver} ≠", []),
+    ("N25 증거 jd_value_rule 비움",
+     '"jd_value_rule": copy.deepcopy(list(weight_proof.get("jd_value_rule") or [])) if ok_proven else []}})',
+     '"jd_value_rule": []}})', ["positive_preseal"]),
+    ("N26 결박 기록 jd_value_rule 비움", '                jd_value_rule=weight_proof.get("jd_value_rule") or [],\n', "                jd_value_rule=[],\n",
+     ["positive_preseal"]),
+    ("N27 Jd dtype 제한 (float32/64) 끔",
+     "    if tuple(c_spec[0]) != tuple(a_spec[0]) or c_spec[1] not in _JD_VALUE_RULE_DTYPES or a_spec[1] not in _JD_VALUE_RULE_DTYPES:\n",
+     "    if tuple(c_spec[0]) != tuple(a_spec[0]):\n", []),
+    ("N28 설정 칸 지문 여럿 충돌 끔", "        if len(mlip_containers) > 1:\n", "        if False:\n", []),
+    ("N29 다른 키 문구 끔", '    return f" — 다른 키 {len(keys)} 개: " + ", ".join(parts) + more', '    return ""', ["nonjd_upcast_preseal", "jd3"]),
+    ("N30 검사 기록 (jd_value_rule_checks) 안 남김", "    if jd_checks:\n        prev = ev_rec.get(\"jd_value_rule_checks\")\n",
+     "    if False:\n        prev = ev_rec.get(\"jd_value_rule_checks\")\n", ["positive_preseal"]),
+    ("N31 증거 checkpoint_container 안 남김",
+     '"checkpoint_container": copy.deepcopy(mlip_containers[0]) if (ok_proven and len(mlip_containers) == 1) else None,',
+     '"checkpoint_container": None,', ["positive"]),
+    ("N32 설정 칸 지문 = repr sha", '        "config_sha256": {f: _canonical_pure_metadata_digest(cfg_plain[f]) for f in _MLIP_CKPT_CONFIG_FIELDS},',
+     '        "config_sha256": {f: hashlib.sha256(repr(cfg_plain[f]).encode()).hexdigest() for f in _MLIP_CKPT_CONFIG_FIELDS},', []),
+    # ── 설정 칸 OmegaConf 펴기 (dcp_to_torch_save 꼴) ──
+    ("N33 omegaconf api 없음으로 (펴기 끔 = 고치기 전 꼴)", '    mod = sys.modules.get("omegaconf")\n    if mod is None:\n        return None\n',
+     '    mod = None\n    if mod is None:\n        return None\n', ["omegacfg_preseal"]),
+    ("N34 노드 클래스를 이름으로 받음", "    if oc_api is not None and tv in (oc_api[0], oc_api[1]):\n",
+     '    if oc_api is not None and getattr(tv, "__name__", "") in ("DictConfig", "ListConfig"):\n', []),
+    ("N35 to_container resolve=True", "to_container(val, resolve=False, throw_on_missing=False, enum_to_str=True)",
+     "to_container(val, resolve=True, throw_on_missing=False, enum_to_str=True)", []),
+    ("N36 to_container enum_to_str=False", "to_container(val, resolve=False, throw_on_missing=False, enum_to_str=True)",
+     "to_container(val, resolve=False, throw_on_missing=False, enum_to_str=False)", []),
+    ("N37 순수성을 편 값 대신 원본에", "    bad_cfg = [f for f in _MLIP_CKPT_CONFIG_FIELDS if not _is_pure_metadata_value(cfg_plain[f])]\n",
+     "    bad_cfg = [f for f in _MLIP_CKPT_CONFIG_FIELDS if not _is_pure_metadata_value(inst[f])]\n", ["omegacfg_preseal"]),
+    ("N38 지문을 편 값 대신 원본에", '        "config_sha256": {f: _canonical_pure_metadata_digest(cfg_plain[f]) for f in _MLIP_CKPT_CONFIG_FIELDS},',
+     '        "config_sha256": {f: _canonical_pure_metadata_digest(inst[f]) for f in _MLIP_CKPT_CONFIG_FIELDS},', ["omegacfg_preseal"]),
+    ("N39 편 노드 수 기록 안 함", '        "config_omegaconf_nodes": cfg_nodes,', '        "config_omegaconf_nodes": {},', ["omegacfg_preseal"]),
+    ("N40 펴기 실패를 원본으로 넘김 (조용한 대체)",
+     '        except Exception as e:  # noqa: BLE001\n            why_ = str(e) if isinstance(e, _ConfigFlattenError) else type(e).__name__     # 남의 예외 문구는 싣지 않는다 (형 이름만)\n'
+     '            return {**empty, "rejected_top_level": True,\n'
+     '                    "container_reject": f"MLIPInferenceCheckpoint 설정 칸 {f} 을 일반 dict · list 로 펴지 못함 ({why_}) — 결정적 sha256 을 낼 수 없어 거부"}\n',
+     '        except Exception as e:  # noqa: BLE001\n            cfg_plain[f] = inst[f]\n', []),
+    ("N41 순환 검사 끔", '        if id(val) in seen:\n            raise _ConfigFlattenError("순환 참조")\n',
+     '        if False:\n            raise _ConfigFlattenError("순환 참조")\n', []),
+    ("N42 깊이 한도 끔", '    if _depth > 16:\n        raise _ConfigFlattenError("깊이 16 넘음")\n',
+     '    if False:\n        raise _ConfigFlattenError("깊이 16 넘음")\n', []),
+    ("N44 펴기 멈춤 까닭 문구 버림 (형 이름만)", "            why_ = str(e) if isinstance(e, _ConfigFlattenError) else type(e).__name__",
+     "            why_ = type(e).__name__", []),
+    ("N43 api 모듈 · 이름 검사 끔", "        if not isinstance(c, type) or c.__module__ != modname or c.__qualname__ != name:\n",
+     "        if not isinstance(c, type):\n", []),
+)
+
+R = (   # 412113 (H) guards — regression with the v2 expectations
+    ("R01 보조 예외 분기 끔", "                        if aux_rel in _UMA_AUX_PKG_RELPATHS:\n", "                        if False:\n", ["positive"]),
+    ("R04 보조 sha 일치 검사 끔", "            elif not _is_hex_sha(one):", "            elif False:", ["d2_aux_swap_between"]),
+    ("R05 보조 open() 읽기 제외 뺌",
+     'io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in _UMA_AUX_PKG_RELPATHS))',
+     'io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))', ["positive"]),
+    ("R06 패키지 폴더 안 체크포인트 검사 끔", "        if in_pkg:\n", "        if False:\n", ["c_ckpt_in_pkg", "b_pkg_other"]),
+    ("R12 보조 변조 깃발 버림", '"tampered": bool(tampered)})', '"tampered": False})', ["d_aux_tamper", "d3_wigner_tamper"]),
+)
+
+
+def main():
+    args = sys.argv[1:]
+    repo = os.path.realpath(args[0])
+    dry = "--dry" in args
+    names = [x for x in args[1:] if x != "--dry"]
+    rows = []
+    src0 = open(os.path.join(repo, "tools", "wad", "relax_uma_d3.py"), encoding="utf-8").read()
+    for name, old, new, cases in N + R:
+        if names and not any(name.startswith(x) for x in names):
+            continue
+        n = src0.count(old)
+        if dry or n != 1:
+            print(f"  자리 {n} 번  {name}", flush=True)
+            if n != 1:
+                rows.append((name, f"무효 (자리 {n} 번)", None, None, []))
+            continue
+        T = tempfile.mkdtemp(prefix="mutN_", dir=os.path.join(U2, "tmp"))
+        os.makedirs(os.path.join(T, "tools"))
+        shutil.copytree(os.path.join(repo, "tools", "wad"), os.path.join(T, "tools", "wad"), ignore=shutil.ignore_patterns("__pycache__"))
+        if os.path.isdir(os.path.join(repo, "tools", "lib")):
+            os.symlink(os.path.join(repo, "tools", "lib"), os.path.join(T, "tools", "lib"))
+        os.symlink(os.path.join(repo, "db"), os.path.join(T, "db"))
+        p = os.path.join(T, "tools", "wad", "relax_uma_d3.py")
+        mutated = src0.replace(old, new)
+        ast.parse(mutated)
+        open(p, "w", encoding="utf-8").write(mutated)
+        r = subprocess.run([sys.executable, "-I", p, "--selftest"], capture_output=True, text=True, timeout=1800)
+        st_red = r.returncode != 0
+        out_lines = (r.stdout + "\n" + r.stderr).strip().splitlines()
+        st_tail = next((ln for ln in reversed(out_lines) if "selftest" in ln), (out_lines or ["?"])[-1])
+        fails = [ln.strip()[:110] for ln in out_lines if ln.strip().startswith("✗")][:3]
+        if not fails and st_red:
+            fails = [next((ln.strip()[:110] for ln in reversed(out_lines) if "Error" in ln), "(예외 · ✗ 줄 없음)")]
+        h_red = None
+        h_txt = ""
+        if cases:
+            label = "mut_" + name.split()[0]
+            subprocess.run(["bash", os.path.join(U2, "run_all2.sh"), label, os.path.join(T, "tools", "wad"), ",".join(cases)],
+                           capture_output=True, text=True, timeout=1800)
+            hc = subprocess.run([sys.executable, "-I", os.path.join(U2, "check_cases2.py"), os.path.join(U2, "runs", label)] + cases,
+                                capture_output=True, text=True)
+            h_red = hc.returncode != 0
+            h_txt = " | ".join(ln[:140] for ln in hc.stdout.splitlines() if ln.startswith("FAIL"))
+        rows.append((name, st_tail, st_red, h_red, fails))
+        print(f"  selftest {'빨강 ✓' if st_red else '초록 ✗'} · 실제 로더 {'-' if h_red is None else ('빨강 ✓' if h_red else '초록 ✗')}"
+              f"  {name}  [{st_tail[:50]}]", flush=True)
+        for f_ in fails:
+            print(f"      {f_}", flush=True)
+        if h_txt:
+            print(f"      로더: {h_txt[:300]}", flush=True)
+        shutil.rmtree(T, ignore_errors=True)
+    if dry:
+        return 0
+    st_ok = sum(1 for r in rows if r[2])
+    h_rows = [r for r in rows if r[3] is not None]
+    h_ok = sum(1 for r in h_rows if r[3])
+    print(f"돌연변이 {len(rows)} · selftest 빨강 {st_ok}/{len(rows)} · 실제 로더 빨강 {h_ok}/{len(h_rows)}")
+    return 0 if (st_ok == len(rows) and h_ok == len(h_rows)) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

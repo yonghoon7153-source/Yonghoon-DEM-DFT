@@ -1,0 +1,42 @@
+"""Re-make a synthetic UMA checkpoint the way fairchem 2.21.0 makes inference checkpoints from training (scratch tool).
+usage: build_dcp_ckpt.py <src MLIPInferenceCheckpoint .pt> <out .pt>
+Path: dcp.save({"unit_state": {"model", "ema"}, "config": OmegaConf DictConfig}) -> convert_train_checkpoint_to_inference_checkpoint
+(the real fairchem function: dcp_to_torch_save + MLIPInferenceCheckpoint(model_config=..., tasks_config=...)).
+Checks: both weight tables byte-identical to the source (keys · dtype · shape · bytes); prints the config node types.
+Cannot: prove the released uma-s-1p1.pt was made this way (it only shows what this fairchem path produces)."""
+import hashlib, json, os, shutil, sys, tempfile, warnings
+warnings.filterwarnings("ignore")
+import torch
+import torch.distributed.checkpoint as dcp
+from omegaconf import OmegaConf
+from fairchem.core.units.mlip_unit.mlip_unit import convert_train_checkpoint_to_inference_checkpoint
+src, out = sys.argv[1], sys.argv[2]
+ck = torch.load(src, map_location="cpu", weights_only=False)
+cfg = OmegaConf.create({"job": {"run_name": "synthetic"}, "runner": {"train_eval_unit": {"model": ck.model_config, "tasks": ck.tasks_config}}})
+state = {"unit_state": {"model": dict(ck.model_state_dict), "ema": dict(ck.ema_state_dict)}, "config": cfg}
+d = tempfile.mkdtemp(prefix="dcp_", dir=os.path.dirname(os.path.abspath(out)))
+dcp.save(state, checkpoint_id=d)
+convert_train_checkpoint_to_inference_checkpoint(d, out)
+shutil.rmtree(d)
+ck2 = torch.load(out, map_location="cpu", weights_only=False)
+def tb(x):
+    return hashlib.sha256(x.detach().cpu().contiguous().reshape(-1).view(torch.uint8).numpy().tobytes() if x.numel() else b"").hexdigest()
+same = {}
+for f in ("model_state_dict", "ema_state_dict"):
+    a, b = getattr(ck, f), getattr(ck2, f)
+    same[f] = (set(a) == set(b) and all(a[k].dtype == b[k].dtype and tuple(a[k].shape) == tuple(b[k].shape) and tb(a[k]) == tb(b[k]) for k in a))
+def count(x, acc):
+    n = type(x).__module__ + "." + type(x).__qualname__
+    acc[n] = acc.get(n, 0) + 1
+    if hasattr(x, "items") and not isinstance(x, (str, bytes)):
+        for _, v in x.items():
+            count(v, acc)
+    elif isinstance(x, (list, tuple)) or n.endswith("ListConfig"):
+        for v in x:
+            count(v, acc)
+    return acc
+print(json.dumps({"out": os.path.basename(out), "sha256": hashlib.sha256(open(out, "rb").read()).hexdigest(), "top": type(ck2).__module__ + "." + type(ck2).__qualname__,
+                  "weights_identical": same, "model_config_top": type(ck2.model_config).__name__, "tasks_config_top": type(ck2.tasks_config).__name__,
+                  "model_config_types": {k: v for k, v in count(ck2.model_config, {}).items() if "omegaconf" in k or k.startswith("builtins.dict") or k.startswith("builtins.list")},
+                  "tasks_config_types": {k: v for k, v in count(ck2.tasks_config, {}).items() if "omegaconf" in k or k.startswith("builtins.dict") or k.startswith("builtins.list")},
+                  "jd_dtypes": {k: str(v.dtype) for k, v in ck2.ema_state_dict.items() if ".Jd_" in k}}, indent=1))

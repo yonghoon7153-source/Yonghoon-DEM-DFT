@@ -1,0 +1,82 @@
+"""Expectations for the real-loader harness cases (scratch). usage: check_cases.py <runs/label> [case ...] → exit 0 when all listed pass.
+
+Every negative asserts the SPECIFIC guard's conflict text, not merely "refused": with the real loader every case also carries the
+weight-proof conflict (checkpoint top level = MLIPInferenceCheckpoint dataclass), so "refused" alone would prove nothing.
+"""
+import json
+import os
+import sys
+
+JD = "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2"
+WG = "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7"
+R_JD, R_WG = "models/uma/Jd.pt", "models/uma/common/quaternion/wigner_d_coefficients.pt"
+WP = ("torch.load 가 모델 가중치 구조(state_dict/model_state_dict/ema_state_dict/model)를 역직렬화하지 못함 "
+      "(보조 설정/원시 바이트 거부 · 최상위 형 MLIPInferenceCheckpoint)")
+AUX_OK = [{"relpath": R_JD, "sha256": JD, "count": 2}, {"relpath": R_WG, "sha256": WG, "count": 1}]
+IN_PKG = "체크포인트로 읽힌 파일이 fairchem 패키지 폴더 안에 있음 ("
+
+
+def has(cs, *subs):
+    return any(all(s in c for s in subs) for c in cs)
+
+
+def expect(case, r):
+    cs = r.get("conflicts") or []
+    ev = r.get("evidence") or {}
+    aux = ev.get("aux_package_loads")
+    if case == "positive":
+        return cs == [WP] and aux == AUX_OK and len(ev.get("torch_load") or []) == 1 and len(ev.get("io_ckpt_reads") or []) == 1
+    if case == "noquat":
+        return cs == [WP] and aux == [{"relpath": R_JD, "sha256": JD, "count": 1}]
+    if case == "a_jd_outside":
+        return has(cs, "torch.load 가 여러 파일 (2 개) 을 성공 로드함 (", "Jd.pt") and not has(cs, IN_PKG) and aux == AUX_OK
+    if case == "b_pkg_other":
+        return has(cs, IN_PKG + "fairchem.core/models/uma/other.pt)") and has(cs, "여러 파일 (2 개)") and aux == AUX_OK
+    if case == "c_ckpt_in_pkg":
+        return has(cs, IN_PKG + "fairchem.core/ckpt_in_pkg_uma-s-1p1.pt)") and aux == AUX_OK
+    if case == "d_aux_tamper":
+        return has(cs, f"fairchem 패키지 보조 파일 {R_JD} 이 로딩 중 바뀌었거나") or (r.get("made") is False and "Jd" in (r.get("error") or ""))
+    if case == "d3_wigner_tamper":       # single load: only the tamper flag can catch it (no second read to disagree with)
+        return has(cs, f"fairchem 패키지 보조 파일 {R_WG} 이 로딩 중 바뀌었거나")
+    if case == "d2_aux_swap_between":
+        return has(cs, f"fairchem 패키지 보조 파일 {R_JD} 을 읽을 때마다 바이트 sha256 이 다름")
+    if case == "e_second_ckpt":
+        return has(cs, "torch.load 가 여러 파일 (2 개) 을 성공 로드함 (", "second.pt")
+    if case == "f1_sym_out_to_pkg_other":
+        return has(cs, IN_PKG + "fairchem.core/models/uma/other.pt)") and has(cs, "여러 파일 (2 개)")
+    if case == "f1b_sym_out_to_pkg_jd":   # documented, NOT a refusal: realpath = the allow-listed file itself → aux count 2 + 2
+        # (the injection hook get_reference_energies runs twice: atom_refs + form_elem_refs)
+        return cs == [WP] and aux == [{"relpath": R_JD, "sha256": JD, "count": 4}, {"relpath": R_WG, "sha256": WG, "count": 1}]
+    if case == "f2_pkg_jd_to_out":
+        return has(cs, "torch.load 가 여러 파일 (", "Jd_real.pt") and not has(cs, IN_PKG)
+    if case == "g_raw_open_other_pt":     # informational: io-read check needs a verified checkpoint → unreachable while WP stands
+        return cs == [WP]
+    if case == "repro":
+        return cs == ["torch.load 가 여러 파일 (3 개) 을 성공 로드함",
+                      "실제 읽은 체크포인트 파일과 계산기/로더 경로 속성이 서로 충돌함 (3 개)",
+                      "체크포인트에 검증 불가/비허용 가중치 컨테이너가 존재하여 봉인을 거부 (다른 사전 폴백 금지)"]
+    raise SystemExit(f"no expectation for {case}")
+
+
+def main():
+    base = sys.argv[1]
+    cases = sys.argv[2:] or sorted(os.listdir(base))
+    bad = 0
+    for c in cases:
+        p = os.path.join(base, c, "result.json")
+        try:
+            r = json.load(open(p, encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            print(f"FAIL {c}: no result ({type(e).__name__})")
+            bad += 1
+            continue
+        leak = [x for x in (r.get("conflicts") or []) if any(t in x for t in ("<work>", "<fairchem.core>", "<venv>", "~/"))]
+        ok = bool(r.get("pkg_restored")) and expect(c, r) and not leak   # refusal text never carries an absolute path
+        bad += 0 if ok else 1
+        print(f"{'PASS' if ok else 'FAIL'} {c}" + ("" if ok else f"  conflicts={r.get('conflicts')} aux={(r.get('evidence') or {}).get('aux_package_loads')} err={r.get('error')}"))
+    print(f"{len(cases) - bad}/{len(cases)} pass")
+    return 0 if bad == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

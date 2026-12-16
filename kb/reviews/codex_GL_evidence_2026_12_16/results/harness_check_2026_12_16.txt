@@ -1,0 +1,31 @@
+PASS a_jd_outside
+PASS aux_sha_mismatch
+PASS b_pkg_other
+PASS bound_positive_preseal
+PASS c_ckpt_in_pkg
+PASS d2_aux_swap_between
+PASS d3_wigner_tamper
+PASS d_aux_tamper
+PASS e_second_ckpt
+PASS ema_model_ambiguity
+PASS f1_sym_out_to_pkg_other
+PASS f1b_sym_out_to_pkg_jd
+PASS f2_pkg_jd_to_out
+PASS g_raw_open_other_pt
+PASS jd3
+PASS jd_bind_jd32
+PASS jd_ulp_bind
+PASS jd_ulp_preseal
+PASS lookalike
+PASS nonjd64
+PASS nonjd_upcast_preseal
+PASS noquat
+PASS omegacfg_preseal
+PASS plain_dict_top
+PASS positive
+PASS positive_preseal
+PASS version_other
+27/27 pass
+rc=0
+b4059c45be246dcb
+f431b4f95162bdc6

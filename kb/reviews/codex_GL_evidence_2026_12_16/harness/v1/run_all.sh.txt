@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Real-loader harness driver (scratch · not in the repo).
+# usage: run_all.sh <label> <tools_dir> <case>[,<case>...] [--trace] [--diag]
+#   each case: fresh work dir + fake HOME (+ fake HF cache) · env -i · python -I · result JSON in <work>/result.json
+set -u
+UMAFIX=@U1@
+PY=@VENV@/bin/python
+PKG=@VENV@/lib/python3.11/site-packages/fairchem/core
+CKPT=${CKPT:-$UMAFIX/ckpt/small/uma-s-1p1.pt}
+CKPT2=${CKPT2:-$UMAFIX/ckpt/small2/uma-s-1p1.pt}
+label=$1; tools=$2; cases=$3; shift 3
+extra=("$@")
+IFS=',' read -r -a CS <<< "$cases"
+for c in "${CS[@]}"; do
+  W=$UMAFIX/runs/$label/$c
+  rm -rf "$W"; mkdir -p "$W/home" "$W/tmp"
+  blob_args=()
+  inpkg=""
+  if [ "$c" = "c_ckpt_in_pkg" ]; then
+    inpkg=$PKG/ckpt_in_pkg_uma-s-1p1.pt
+    blob_args=(--blob_at "$inpkg")
+  fi
+  /usr/bin/python3 -I $UMAFIX/make_fake_cache.py --home "$W/home" --ckpt "$CKPT" "${blob_args[@]}" > "$W/cache_link.txt" || { echo "$c: cache build failed"; continue; }
+  ck2=()
+  [ -f "$CKPT2" ] && ck2=(--ckpt2 "$CKPT2")
+  env -i PATH=/usr/bin:/bin HOME="$W/home" HF_HUB_OFFLINE=1 TMPDIR="$W/tmp" OMP_NUM_THREADS=2 \
+    "$PY" -I $UMAFIX/run_case.py --tools "$tools" --case "$c" --work "$W" "${ck2[@]}" "${extra[@]}" \
+    > "$W/result.json" 2> "$W/stderr.log"
+  rc=$?
+  if [ -n "$inpkg" ]; then rm -f "$inpkg"; [ -e "$inpkg" ] && echo "$c: ⚠ in-package blob not removed"; fi
+  printf '%s rc=%s ' "$c" "$rc"
+  "$PY" -I -c 'import json,sys; r=json.load(open(sys.argv[1])); print("made=",r.get("made"),"restored=",r.get("pkg_restored"),"n_conf=",len(r.get("conflicts") or []), r.get("error",""))' "$W/result.json" 2>/dev/null || echo "(no result json)"
+done

@@ -1,0 +1,153 @@
+"""Expectations v2 for the real-loader harness (D-2026-12-16 rule · scratch). usage: check_cases2.py <runs/label> [case ...]
+
+Old 13 cases (H): the weight-proof conflict for the MLIPInferenceCheckpoint top level is gone (the class is now accepted),
+so positive/noquat/f1b expect ZERO conflicts and g_raw_open_other_pt now reaches the io-read guard. Every negative asserts its
+own refusal text. Refusal texts (conflicts · pre-seal reason) must not carry an absolute path.
+"""
+import json
+import os
+import sys
+
+JD = "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2"
+WG = "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7"
+R_JD, R_WG = "models/uma/Jd.pt", "models/uma/common/quaternion/wigner_d_coefficients.pt"
+AUX_OK = [{"relpath": R_JD, "sha256": JD, "count": 2}, {"relpath": R_WG, "sha256": WG, "count": 1}]
+IN_PKG = "체크포인트로 읽힌 파일이 fairchem 패키지 폴더 안에 있음 ("
+WP_OLD = "역직렬화하지 못함"
+JDK = ["backbone.Jd_0", "backbone.Jd_1", "backbone.Jd_2"]
+MLIP_T = "fairchem.core.units.mlip_unit.api.inference.MLIPInferenceCheckpoint"
+# config digest of the plain-container small checkpoint (umafix/ckpt/small · positive case h2) — the DCP-form copy has the same content
+PLAIN_SMALL_CFG_SHA = {"model_config": "e458e03d2a4c928b560478d02bfb7234e316a2a9027f2df0fb358b90ba8be929",
+                       "tasks_config": "b0981a3dc50985f78ca6eed771974ebead18438b0edeba6c6f861eacb908e7c4"}
+
+
+def has(cs, *subs):
+    return any(all(s in c for s in subs) for c in cs)
+
+
+def jd_entries_ok(ev, c_dt, a_dt, cmp_dt):
+    jd = ev.get("jd_value_rule") or []
+    return ([e.get("key") for e in jd] == JDK and all(e.get("raw_key") == "module." + e["key"] for e in jd)
+            and all(e.get("checkpoint_dtype") == c_dt and e.get("live_dtype") == a_dt and e.get("compared_dtype") == cmp_dt
+                    and e.get("equal") is True for e in jd))
+
+
+def bound_ok(r, ev, c_dt="float64", a_dt="float64", cmp_dt="float64"):
+    cont = ev.get("checkpoint_container") or {}
+    return (r.get("made") is True and (r.get("conflicts") == []) and ev.get("weights_match") is True
+            and str(ev.get("weight_transform")).startswith("ema_state_dict->module.state_dict:exact(")
+            and cont.get("type") == MLIP_T and cont.get("weight_fields") == ["ema_state_dict", "model_state_dict"]
+            and all(len(str(v)) == 64 for v in (cont.get("config_sha256") or {"x": ""}).values())
+            and jd_entries_ok(ev, c_dt, a_dt, cmp_dt))
+
+
+def preseal_pass(p, c_dt):
+    chk = (p.get("jd_value_rule_checks") or [[]])[-1]
+    return (p.get("verify_ok") is True and p.get("verify_why") is None and p.get("energy_is_finite") is True
+            and set((p.get("live_jd_dtypes_after_predict") or {}).values()) == {"torch.float32"}
+            and [x.get("key") for x in chk] == JDK and all(x.get("live_dtype") == "float32" and x.get("compared_dtype") == "float32"
+                                                           and x.get("checkpoint_dtype") == c_dt for x in chk))
+
+
+def expect(case, r):
+    cs = r.get("conflicts") or []
+    ev = r.get("evidence") or {}
+    aux = ev.get("aux_package_loads")
+    p = r.get("preseal") or {}
+    why = str(p.get("verify_why"))
+    if case == "positive":
+        return bound_ok(r, ev) and aux == AUX_OK and len(ev.get("torch_load") or []) == 1 and len(ev.get("io_ckpt_reads") or []) == 1
+    if case == "noquat":
+        return bound_ok(r, ev) and aux == [{"relpath": R_JD, "sha256": JD, "count": 1}]
+    if case == "a_jd_outside":
+        return has(cs, "torch.load 가 여러 파일 (2 개) 을 성공 로드함 (", "Jd.pt") and not has(cs, IN_PKG) and aux == AUX_OK
+    if case == "b_pkg_other":
+        return has(cs, IN_PKG + "fairchem.core/models/uma/other.pt)") and has(cs, "여러 파일 (2 개)") and aux == AUX_OK
+    if case == "c_ckpt_in_pkg":
+        return has(cs, IN_PKG + "fairchem.core/ckpt_in_pkg_uma-s-1p1.pt)") and aux == AUX_OK
+    if case == "d_aux_tamper":
+        return has(cs, f"fairchem 패키지 보조 파일 {R_JD} 이 로딩 중 바뀌었거나") or (r.get("made") is False and "Jd" in (r.get("error") or ""))
+    if case == "d3_wigner_tamper":
+        return has(cs, f"fairchem 패키지 보조 파일 {R_WG} 이 로딩 중 바뀌었거나")
+    if case == "d2_aux_swap_between":
+        return has(cs, f"fairchem 패키지 보조 파일 {R_JD} 을 읽을 때마다 바이트 sha256 이 다름")
+    if case == "e_second_ckpt":
+        return has(cs, "torch.load 가 여러 파일 (2 개) 을 성공 로드함 (", "second.pt")
+    if case == "f1_sym_out_to_pkg_other":
+        return has(cs, IN_PKG + "fairchem.core/models/uma/other.pt)") and has(cs, "여러 파일 (2 개)")
+    if case == "f1b_sym_out_to_pkg_jd":   # documented, NOT a refusal: realpath = the allow-listed file itself
+        return bound_ok(r, ev) and aux == [{"relpath": R_JD, "sha256": JD, "count": 4}, {"relpath": R_WG, "sha256": WG, "count": 1}]
+    if case == "f2_pkg_jd_to_out":
+        return has(cs, "torch.load 가 여러 파일 (", "Jd_real.pt") and not has(cs, IN_PKG)
+    if case == "g_raw_open_other_pt":     # now reachable: the checkpoint is verified, so the io-read guard speaks
+        return cs == ["모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림"]
+    # ── D-2026-12-16 ──
+    if case == "positive_preseal":
+        return bound_ok(r, ev) and preseal_pass(p, "float64") and len(p.get("jd_value_rule_checks") or []) == 1
+    if case == "bound_positive_preseal":
+        bev = r.get("bound_evidence") or {}
+        return (r.get("bound") == "no refusal" and bev.get("pre_eval_weights_verified") is True and jd_entries_ok(bev, "float64", "float64", "float64")
+                and preseal_pass(p, "float64") and len(p.get("jd_value_rule_checks") or []) == 2
+                and [x.get("live_dtype") for x in p["jd_value_rule_checks"][0]] == ["float64"] * 3)
+    if case == "jd_ulp_preseal":
+        return (bound_ok(r, ev) and p.get("verify_ok") is False and p.get("post", "").startswith("Jd_1[0] + 1 ulp (torch.float32)")
+                and "Jd 값 규칙: backbone.Jd_1 이 둘 중 낮은 정밀도 (float32) 로 맞춰도 값이 다름 (체크포인트 float64 · 활성 float32)" in why)
+    if case == "nonjd_upcast_preseal":
+        return (bound_ok(r, ev) and p.get("verify_ok") is False and "float32→float64" in why
+                and "지문이 체크포인트 가중치 지문과 불일치 — 다른 키 1 개" in why and "Jd 값 규칙" not in why)
+    if case == "jd_bind_jd32":
+        return bound_ok(r, ev, "float32", "float64", "float32") and preseal_pass(p, "float32")
+    if case == "jd_ulp_bind":
+        return (has(cs, "Jd 값 규칙: backbone.Jd_1 이 둘 중 낮은 정밀도 (float32) 로 맞춰도 값이 다름 (체크포인트 float32 · 활성 float64) — 거부")
+                and ev.get("weights_match") is False and r.get("loaded_checkpoint_path") is None)
+    if case == "nonjd64":
+        return has(cs, "지문이 불일치") and not has(cs, "Jd 값 규칙") and ev.get("weights_match") is False
+    if case == "jd3":
+        return (r.get("made") is True and cs == [] and [e.get("key") for e in ev.get("jd_value_rule") or []] == JDK
+                and (r.get("live_jd_dtypes_at_bind") or {}).get("module.backbone.Jd_3") == "torch.float64"
+                and p.get("verify_ok") is False and "다른 키 1 개: backbone.Jd_3 (float64→float32)" in why)
+    if case == "lookalike":
+        return (has(cs, "체크포인트 겉포장 거부 — 최상위 형 fake_inference.MLIPInferenceCheckpoint 이 fairchem 패키지 "
+                        "(units/mlip_unit/api/inference.py) 의 MLIPInferenceCheckpoint 클래스 자체가 아님")
+                and not has(cs, WP_OLD) and ev.get("weights_match") is False)
+    if case == "plain_dict_top":          # informational: the real loader cannot consume a dict top level at all
+        return r.get("made") is False and "AttributeError" in (r.get("error") or "") and "model_config" in (r.get("error") or "")
+    if case == "aux_sha_mismatch":
+        return (has(cs, f"fairchem 패키지 보조 파일 {R_JD} sha256 ", f"≠ 2.21.0 고정값 {JD[:16]}… (거부)")
+                and not has(cs, f"보조 파일 {R_WG} sha256") and ev.get("weights_match") is False)
+    if case == "version_other":
+        return len(cs) == 1 and cs[0].startswith("fairchem-core 판 2.20.0 ≠ 2.21.0") and ev.get("weights_match") is False
+    if case == "ema_model_ambiguity":
+        return has(cs, "모호한 출처 거부") and ev.get("weights_match") is False
+    if case == "omegacfg_preseal":        # fairchem's own train->inference conversion form: model_config lists = ListConfig · tasks_config = ListConfig
+        cont = ev.get("checkpoint_container") or {}
+        return (bound_ok(r, ev) and preseal_pass(p, "float64") and aux == AUX_OK
+                and cont.get("config_omegaconf_nodes") == {"model_config": 2, "tasks_config": 1}
+                and cont.get("config_sha256") == PLAIN_SMALL_CFG_SHA)
+    raise SystemExit(f"no expectation for {case}")
+
+
+def main():
+    base = sys.argv[1]
+    cases = sys.argv[2:] or sorted(os.listdir(base))
+    bad = 0
+    for c in cases:
+        pth = os.path.join(base, c, "result.json")
+        try:
+            r = json.load(open(pth, encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            print(f"FAIL {c}: no result ({type(e).__name__})")
+            bad += 1
+            continue
+        texts = list(r.get("conflicts") or []) + [str((r.get("preseal") or {}).get("verify_why") or ""), str(r.get("bound") or "")]
+        leak = [x for x in texts if any(t in x for t in ("<work>", "<fairchem.core>", "<venv>", "~/"))]
+        ok = bool(r.get("pkg_restored")) and expect(c, r) and not leak
+        bad += 0 if ok else 1
+        p = r.get("preseal") or {}
+        print(f"{'PASS' if ok else 'FAIL'} {c}" + ("" if ok else f"  conflicts={r.get('conflicts')} preseal_ok={p.get('verify_ok')} why={p.get('verify_why')} bound={r.get('bound')} err={r.get('error')} leak={leak}"))
+    print(f"{len(cases) - bad}/{len(cases)} pass")
+    return 0 if bad == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

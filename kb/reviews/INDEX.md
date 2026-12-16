@@ -1,13 +1,13 @@
 ---
 title: "리뷰 사슬 색인 — 프롬프트↔회신 (자동 생성)"
-date: 2026-12-15
-updated: 2026-12-15
+date: 2026-12-16
+updated: 2026-12-16
 tags: [index, review, codex]
 status: 자동생성
 kind: index
 confidence: high
 verificationStatus: verified
-verifiedAt: 2026-12-15
+verifiedAt: 2026-12-16
 verifiedBy: tools/kb_wiki.py reviews --write (산출물에서 재구성)
 explored: false
 authoredBy: agent
@@ -219,6 +219,7 @@ evidenceScope: multi-source-primary
 | GI | 2026-12-14 | `codex_GI_prompt_dem03_gb_stage2_tools_r11_2026_12_14.md` | `codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md` · 대조표 `claude_GI_reconcile_dem03_gb_stage2_tools_r11_2026_12_15.md` | 회신 수령 완료 2026-12-15 (✅ 전 경로 최종 GO — 010 GO · 111→110 조건부 GO · 승계 GO · 재심 불필요 · codex_GI_reply_dem03_gb_stage2_tools_r11_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GJ | 2026-12-14 | `codex_GJ_prompt_dem03_gb_theta_v1_r11_2026_12_14.md` | `codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md` · 대조표 `claude_GJ_reconcile_dem03_gb_theta_v1_r11_2026_12_15.md` | 회신 수령 완료 2026-12-15 (V1 단독 NO-GO · 기존 209건 오봉인 0건 · relax_uma_d3 _extra_state P0-1 1묶음만 · codex_GJ_reply_dem03_gb_theta_v1_r11_2026_12_14.md 보존) | 회신 본문의 `요청:` 역링크 |
 | GK | 2026-12-15 | `codex_GK_prompt_dem03_gb_theta_v1_r12_2026_12_15.md` | `codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md` · 대조표 `claude_GK_reconcile_dem03_gb_theta_v1_r12_2026_12_15.md` | 회신 수령 완료 2026-12-15 (✅ V1 단독 최종 GO — 잔여 P0–P3 0건 · 355건 오봉인 0건 · 추가 재승인 불필요 · codex_GK_reply_dem03_gb_theta_v1_r12_2026_12_15.md 보존) | 회신 본문의 `요청:` 역링크 |
+| GL | 2026-12-16 | `codex_GL_prompt_dem03_gb_rerun_theta_kgy_2026_12_16.md` | — | 발송 대기 — 사용자가 같은 글을 Codex 반박창 · agy 반박창 두 곳에 보낸다 (서로의 회신은 붙이지 않는다) | — |
 
 ## 🔴 모순 (status 는 대기인데 증거는 회신 수령)
 

@@ -1,0 +1,6 @@
+== 판 · torch 2.8.0 · fairchem-core 2.21.0 · omegaconf 2.3.1
+== model_config: 최상위 dict · 편 OmegaConf 노드 2 · 편 뒤 형 {'builtins.dict': 5, 'builtins.str': 20, 'builtins.int': 11, 'builtins.bool': 11, 'builtins.float': 2, 'builtins.list': 2}
+   편 뒤 순수가 아닌 것: 없음 (relax_uma_d3 가 받는다)
+== tasks_config: 최상위 ListConfig · 편 OmegaConf 노드 1 · 편 뒤 형 {'builtins.list': 56, 'builtins.dict': 85, 'builtins.str': 185, 'builtins.int': 35, 'builtins.float': 530, 'builtins.bool': 10}
+   편 뒤 순수가 아닌 것: 없음 (relax_uma_d3 가 받는다)
+== 끝 (값은 찍지 않았다)

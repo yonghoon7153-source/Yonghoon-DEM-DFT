@@ -1,0 +1,48 @@
+# 검사용 (CPU · UMA 체크포인트 설정 칸의 형만 읽음 · 계산 아님 · 아무것도 안 씀 · 값은 안 찍음 · 길어야 10 분 뒤 자동 종료)
+set +H; PY=$HOME/apps/miniforge3/envs/uma/bin/python; HP=$(cd "$HOME" && pwd -P); CUDA_VISIBLE_DEVICES= timeout 600 "$PY" -I -B - <<'EOF' 2>&1 | sed -e "s#$HP#~#g" -e "s#$HOME#~#g"
+import os, sys, glob, collections, importlib.metadata as md
+def v(p):
+    try: return md.version(p)
+    except Exception: return "없음"
+print("== 판 · torch", v("torch"), "· fairchem-core", v("fairchem-core"), "· omegaconf", v("omegaconf"))
+H = os.path.expanduser("~"); pats = [H + "/.cache/fairchem", H + "/.cache/huggingface/hub"] + [os.environ[k] for k in ("HF_HUB_CACHE", "HF_HOME") if os.environ.get(k)]
+ck = sorted({os.path.abspath(p) for d in pats for p in glob.glob(d + "/**/models--facebook--UMA/**/uma-s-1p1.pt", recursive=True)})
+if not ck: sys.exit("⛔ 체크포인트를 못 찾음")
+import torch
+from omegaconf import OmegaConf, DictConfig, ListConfig
+o = torch.load(ck[0], map_location="cpu", weights_only=False)
+# relax_uma_d3._flatten_config_value 와 같은 규칙: DictConfig · ListConfig (정확히 그 클래스) 만 to_container(resolve=False · enum 이름) 로 편다
+def flat(x, nodes, depth=0):
+    if depth > 16: raise ValueError("깊이 16 넘음")
+    t = type(x)
+    if t in (DictConfig, ListConfig):
+        nodes[0] += 1
+        return flat(OmegaConf.to_container(x, resolve=False, throw_on_missing=False, enum_to_str=True), nodes, depth + 1)
+    if t in (list, tuple): return t(flat(y, nodes, depth + 1) for y in x)
+    if t in (dict, collections.OrderedDict): return t((k, flat(y, nodes, depth + 1)) for k, y in x.items())
+    return x
+SCALAR = (type(None), bool, int, float, str, bytes)
+def census(x, acc, bad, depth=0):
+    t = type(x); acc[t.__module__ + "." + t.__qualname__] += 1
+    if t in (dict, collections.OrderedDict):
+        if t is collections.OrderedDict and vars(x): bad.add("OrderedDict 속성")
+        for k, y in x.items():
+            if type(k) not in (str, int): bad.add("키 " + type(k).__qualname__)
+            census(y, acc, bad, depth + 1)
+    elif t in (list, tuple):
+        for y in x: census(y, acc, bad, depth + 1)
+    elif t not in SCALAR:
+        bad.add(t.__module__ + "." + t.__qualname__)
+    if depth > 16: bad.add("깊이 16 넘음 (순수성 검사 한도)")
+for f in ("model_config", "tasks_config"):
+    x = getattr(o, f, None); n = [0]
+    try:
+        y = flat(x, n)
+    except Exception as e:
+        print(f"== {f}: 최상위 {type(x).__qualname__} · ⛔ 펴지 못함 ({type(e).__name__})"); continue
+    acc, bad = collections.Counter(), set()
+    census(y, acc, bad)
+    print(f"== {f}: 최상위 {type(x).__qualname__} · 편 OmegaConf 노드 {n[0]} · 편 뒤 형 {dict(acc)}")
+    print(f"   편 뒤 순수가 아닌 것: {sorted(bad) or '없음 (relax_uma_d3 가 받는다)'}")
+print("== 끝 (값은 찍지 않았다)")
+EOF

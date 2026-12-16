@@ -1,0 +1,71 @@
+"""Fake Hugging Face cache for facebook/UMA under a fake HOME (stdlib only · scratch tool).
+
+Layout (as huggingface_hub writes it):
+  <home>/.cache/fairchem/models--facebook--UMA/refs/main                 = <rev>
+  .../blobs/<sha256 of ckpt>                                             = checkpoint bytes
+  .../snapshots/<rev>/checkpoints/uma-s-1p1.pt -> ../../../blobs/<sha>   (relative symlink, like hf)
+  .../snapshots/<rev>/references/{iso_atom_elem_refs,form_elem_refs}.yaml -> ../../../blobs/<sha>
+--blob_at <path>: put the checkpoint bytes at <path> instead of blobs/ and point the snapshot link there (absolute link).
+"""
+import argparse
+import hashlib
+import os
+import shutil
+import sys
+
+REV = "0123456789abcdef0123456789abcdef01234567"
+ISO = "omat_elem_refs: [" + ", ".join(["-1.0"] * 100) + "]\nomol_elem_refs: [" + ", ".join(["-2.0"] * 100) + "]\n"
+FORM = "refs:\n  H: -3.0\n  Li: -1.9\n  P: -5.4\n  S: -4.1\n  Cl: -1.8\n"
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for ch in iter(lambda: f.read(1 << 20), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def put_blob(root, data_path=None, text=None):
+    os.makedirs(os.path.join(root, "blobs"), exist_ok=True)
+    if text is not None:
+        h = hashlib.sha256(text.encode()).hexdigest()
+        dst = os.path.join(root, "blobs", h)
+        with open(dst, "w") as f:
+            f.write(text)
+        return h
+    h = sha(data_path)
+    dst = os.path.join(root, "blobs", h)
+    shutil.copyfile(data_path, dst)
+    return h
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--home", required=True)
+    ap.add_argument("--ckpt", required=True)
+    ap.add_argument("--blob_at")
+    a = ap.parse_args()
+    root = os.path.join(a.home, ".cache", "fairchem", "models--facebook--UMA")
+    os.makedirs(os.path.join(root, "refs"), exist_ok=True)
+    with open(os.path.join(root, "refs", "main"), "w") as f:
+        f.write(REV)
+    snap = os.path.join(root, "snapshots", REV)
+    os.makedirs(os.path.join(snap, "checkpoints"), exist_ok=True)
+    os.makedirs(os.path.join(snap, "references"), exist_ok=True)
+    link = os.path.join(snap, "checkpoints", "uma-s-1p1.pt")
+    if a.blob_at:
+        os.makedirs(os.path.dirname(os.path.abspath(a.blob_at)), exist_ok=True)
+        shutil.copyfile(a.ckpt, a.blob_at)
+        os.symlink(os.path.abspath(a.blob_at), link)
+    else:
+        h = put_blob(root, data_path=a.ckpt)
+        os.symlink(os.path.join("..", "..", "..", "blobs", h), link)
+    for name, txt in (("iso_atom_elem_refs.yaml", ISO), ("form_elem_refs.yaml", FORM)):
+        h = put_blob(root, text=txt)
+        os.symlink(os.path.join("..", "..", "..", "blobs", h), os.path.join(snap, "references", name))
+    print(os.path.realpath(link))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

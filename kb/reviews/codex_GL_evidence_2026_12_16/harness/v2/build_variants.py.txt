@@ -1,0 +1,67 @@
+"""Checkpoint variants for the D-2026-12-16 real-loader harness (scratch · not in the repo).
+
+  lmax3   : same builder as umafix/build_synth_ckpt.py (small) but backbone lmax=3 → backbone.Jd_3 is registered and saved
+  nonjd64 : copy of the small checkpoint with ONE non-Jd float32 parameter stored as float64 in BOTH weight fields
+What it cannot do: say anything about the real uma-s-1p1 file (dtype of its buffers is only known from the kgy probe).
+"""
+import argparse
+import copy
+import hashlib
+import json
+import os
+import sys
+
+import torch
+
+sys.path.insert(0, "@U1@")
+import build_synth_ckpt as B  # noqa: E402
+
+
+def lmax3(cfgdir, out, seed=7):
+    import hydra
+    from fairchem.core.units.mlip_unit.api.inference import MLIPInferenceCheckpoint
+    torch.manual_seed(seed)
+    mc = B.model_config(cfgdir, "small")
+    mc["backbone"]["lmax"] = 3
+    model = hydra.utils.instantiate(copy.deepcopy(mc))
+    raw_sd = {k: v.detach().clone() for k, v in model.state_dict().items()}
+    ema = torch.optim.swa_utils.AveragedModel(model)
+    with torch.no_grad():
+        for p in ema.module.parameters():
+            p.add_(0.01 * torch.randn_like(p))
+        ema.n_averaged.fill_(1234)
+    ema_sd = {k: v.detach().clone() for k, v in ema.state_dict().items()}
+    ck = MLIPInferenceCheckpoint(model_config=mc, model_state_dict=raw_sd, ema_state_dict=ema_sd, tasks_config=B.resolve_tasks(cfgdir))
+    torch.save(ck, out)
+    return {"jd": {k: [str(v.dtype), list(v.shape)] for k, v in ema_sd.items() if ".Jd_" in k}}
+
+
+def nonjd64(src, out):
+    ck = torch.load(src, map_location="cpu", weights_only=False)
+    pick = None
+    for k, v in ck.model_state_dict.items():
+        if ".Jd_" not in k and v.dtype == torch.float32 and v.numel() > 1:
+            pick = k
+            break
+    ck.model_state_dict[pick] = ck.model_state_dict[pick].to(torch.float64)
+    ck.ema_state_dict["module." + pick] = ck.ema_state_dict["module." + pick].to(torch.float64)
+    torch.save(ck, out)
+    return {"picked": pick}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("kind", choices=("lmax3", "nonjd64"))
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--src")
+    ap.add_argument("--cfgdir", default="@CFGDIR@")
+    a = ap.parse_args()
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    info = lmax3(a.cfgdir, a.out) if a.kind == "lmax3" else nonjd64(a.src, a.out)
+    info["sha256"] = hashlib.sha256(open(a.out, "rb").read()).hexdigest()
+    json.dump(info, open(a.out + ".json", "w"), indent=1)
+    print(json.dumps(info))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,96 @@
+"""Mutants for the 412113 package-aux guards in tools/wad/relax_uma_d3.py (scratch · relax_uma_d3.py has no mutant list of its own).
+
+Each mutant: copy <repo>/tools/wad into a temp tree (tools/lib · db symlinked, like gb_theta_uma._mutants), replace one spot (must
+occur exactly once), ast-parse, then
+  (1) relax_uma_d3.py --selftest  → must exit non-zero (red)
+  (2) the listed real-loader harness cases (run_all.sh + check_cases.py, real fairchem 2.21.0) → must FAIL (red)
+usage: python3 mutate_relax.py <repo> [name-prefix ...]
+"""
+import ast
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+UMAFIX = os.path.dirname(os.path.abspath(__file__))
+
+MUTANTS = (
+    ("R01 보조 예외 분기 끔", "                        if aux_rel in _UMA_AUX_PKG_RELPATHS:\n", "                        if False:\n", ["positive"]),
+    ("R02 상대 경로 대신 파일 이름 일치",
+     'aux_rel = _pkg_relpath(rp, _pkg_root) if tag_ == "load" else None',
+     'aux_rel = next((r_ for r_ in _UMA_AUX_PKG_RELPATHS if os.path.basename(r_) == os.path.basename(rp or "")), None) if tag_ == "load" else None',
+     ["a_jd_outside", "f2_pkg_jd_to_out"]),
+    ("R03 보조 변조 충돌 끔",
+     '            if a_["tampered"]:\n                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 이 로딩 중 바뀌었거나',
+     '            if False:\n                conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 이 로딩 중 바뀌었거나', ["d_aux_tamper", "d3_wigner_tamper"]),
+    ("R04 보조 sha 일치 검사 끔", "            elif not _is_hex_sha(one):", "            elif False:", ["d2_aux_swap_between"]),
+    ("R05 보조 open() 읽기 제외 뺌",
+     'io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in _UMA_AUX_PKG_RELPATHS))',
+     'io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads))', ["positive"]),
+    ("R06 패키지 폴더 안 체크포인트 검사 끔", "        if in_pkg:\n", "        if False:\n", ["c_ckpt_in_pkg", "b_pkg_other"]),
+    ("R07 보조 결과도 체크포인트 버킷으로",
+     '                            aux_loads.append({"relpath": aux_rel, "consumed_sha256": consumed_sha, "tampered": bool(tampered)})\n                            return res\n',
+     '                            aux_loads.append({"relpath": aux_rel, "consumed_sha256": consumed_sha, "tampered": bool(tampered)})\n', ["positive"]),
+    ("R08 보조 count 1 고정", '"count": a_["count"]})', '"count": 1})', ["positive"]),
+    ("R09 패키지 뿌리 realpath 뺌",
+     "    return os.path.realpath(os.path.dirname(f)) if isinstance(f, str) and f else None",
+     "    return os.path.dirname(f) if isinstance(f, str) and f else None", []),
+    ("R10 패키지 안 판정 commonpath 끔",
+     "        if os.path.commonpath([rp, pkg_root]) != pkg_root:\n            return None",
+     "        if False:\n            return None", ["positive"]),
+    ("R11 거부 문구에 절대 경로",
+     '                out.append(f"fairchem.core/{rel}" if rel is not None else (b[:12] + "…" if _is_hex_sha(b) else b))',
+     "                out.append(p)", ["a_jd_outside"]),
+    ("R12 보조 변조 깃발 버림", '"tampered": bool(tampered)})', '"tampered": False})', ["d_aux_tamper", "d3_wigner_tamper"]),
+)
+
+
+def main():
+    repo = os.path.realpath(sys.argv[1])
+    names = sys.argv[2:]
+    rows = []
+    for name, old, new, cases in MUTANTS:
+        if names and not any(name.startswith(x) for x in names):
+            continue
+        T = tempfile.mkdtemp(prefix="mutR_", dir=os.path.join(UMAFIX, "tmp"))
+        os.makedirs(os.path.join(T, "tools"))
+        shutil.copytree(os.path.join(repo, "tools", "wad"), os.path.join(T, "tools", "wad"), ignore=shutil.ignore_patterns("__pycache__"))
+        if os.path.isdir(os.path.join(repo, "tools", "lib")):
+            os.symlink(os.path.join(repo, "tools", "lib"), os.path.join(T, "tools", "lib"))
+        os.symlink(os.path.join(repo, "db"), os.path.join(T, "db"))
+        p = os.path.join(T, "tools", "wad", "relax_uma_d3.py")
+        src = open(p, encoding="utf-8").read()
+        n = src.count(old)
+        if n != 1:
+            rows.append((name, f"무효 (자리 {n} 번)", None, None))
+            print(f"  {rows[-1][1]:<16s} {name}", flush=True)
+            shutil.rmtree(T, ignore_errors=True)
+            continue
+        mutated = src.replace(old, new)
+        ast.parse(mutated)
+        open(p, "w", encoding="utf-8").write(mutated)
+        r = subprocess.run([sys.executable, "-I", p, "--selftest"], capture_output=True, text=True, timeout=1800)
+        st_red = r.returncode != 0
+        st_tail = (r.stdout.strip().splitlines() or ["?"])[-1]
+        h_red = None
+        if cases:
+            label = "mut_" + name.split()[0]
+            subprocess.run(["bash", os.path.join(UMAFIX, "run_all.sh"), label, os.path.join(T, "tools", "wad"), ",".join(cases)],
+                           capture_output=True, text=True, timeout=1800)
+            hc = subprocess.run([sys.executable, "-I", os.path.join(UMAFIX, "check_cases.py"), os.path.join(UMAFIX, "runs", label)] + cases,
+                                capture_output=True, text=True)
+            h_red = hc.returncode != 0
+        rows.append((name, st_tail, st_red, h_red))
+        print(f"  selftest {'빨강 ✓' if st_red else '초록 ✗'} · 실제 로더 {'-' if h_red is None else ('빨강 ✓' if h_red else '초록 ✗')}"
+              f"  {name}  [{st_tail[:60]}]", flush=True)
+        shutil.rmtree(T, ignore_errors=True)
+    st_ok = sum(1 for r in rows if r[2])
+    h_rows = [r for r in rows if r[3] is not None]
+    h_ok = sum(1 for r in h_rows if r[3])
+    print(f"돌연변이 {len(rows)} · selftest 빨강 {st_ok}/{len(rows)} · 실제 로더 빨강 {h_ok}/{len(h_rows)}")
+    return 0 if (st_ok == len(rows) and h_ok == len(h_rows)) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

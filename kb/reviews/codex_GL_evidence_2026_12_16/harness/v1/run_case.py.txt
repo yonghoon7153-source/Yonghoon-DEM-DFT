@@ -1,0 +1,248 @@
+"""Real-loader binding harness case runner (scratch tool · not in the repo).
+
+Runs relax_uma_d3.make_calc("uma", "cpu", "none") from --tools against the REAL fairchem-core 2.21.0 loader
+(pretrained_mlip.get_predict_unit("uma-s-1p1") · HF_HUB_OFFLINE=1 · fake HOME cache built by make_fake_cache.py)
+and prints one JSON line: conflicts · evidence (paths scrubbed) · torch.load trace.
+Cases inject one deviation each (see CASES). Every package-dir change is undone in finally and re-verified.
+
+What it cannot do: CUDA paths (custom wigner kernels on GPU, umas_fast_gpu backend), the real uma-s-1p1 bytes.
+"""
+import argparse
+import builtins
+import dataclasses
+import hashlib
+import importlib.util
+import inspect
+import json
+import os
+import shutil
+import sys
+import traceback
+
+PRISTINE = {"models/uma/Jd.pt": "b4059c45be246dcb6c49c545670b65c56550eb0c2e7a9c92b4b50a92d370dbe2",
+            "models/uma/common/quaternion/wigner_d_coefficients.pt": "f431b4f95162bdc6f69460db46ae9c386103c9289adcc348016918921dfdacf7"}
+
+
+class _Skip(Exception):
+    pass
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for ch in iter(lambda: f.read(1 << 20), b""):
+            h.update(ch)
+    return h.hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tools", required=True)
+    ap.add_argument("--case", required=True)
+    ap.add_argument("--work", required=True)
+    ap.add_argument("--ckpt2", help="second checkpoint file (case second_ckpt)")
+    ap.add_argument("--trace", action="store_true")
+    ap.add_argument("--diag", action="store_true", help="read-only what-if weight-proof diagnostic after make_calc")
+    ap.add_argument("--bound", action="store_true", help="call gb_theta_uma.make_calc_bound instead (records the refusal text)")
+    a = ap.parse_args()
+
+    pkg = os.path.realpath(os.path.dirname(importlib.util.find_spec("fairchem.core").origin))
+    home = os.path.realpath(os.path.expanduser("~"))
+    venv = os.path.realpath(sys.prefix)
+    work = os.path.realpath(a.work)
+
+    def scrub(o):
+        if isinstance(o, str):
+            for k, v in ((pkg, "<fairchem.core>"), (work, "<work>"), (home, "~"), (venv, "<venv>")):
+                o = o.replace(k, v)
+            return o
+        if isinstance(o, dict):
+            return {scrub(k): scrub(v) for k, v in o.items()}
+        if isinstance(o, (list, tuple, set, frozenset)):
+            return [scrub(x) for x in o]
+        return o
+
+    undo = []
+    jd = os.path.join(pkg, "models", "uma", "Jd.pt")
+    out_dir = os.path.join(work, "out")
+    os.makedirs(out_dir, exist_ok=True)
+    trace = []
+
+    import torch  # noqa: E402  (torch is imported before make_calc on the cluster too)
+
+    def install_trace():
+        real = torch.load
+
+        def _trace_load(f, *args, **kw):
+            fr = None
+            for st in inspect.stack()[1:]:
+                fn = os.path.realpath(st.filename)
+                if fn.startswith(pkg) or (os.path.basename(fn) == "run_case.py"):
+                    fr = f"{scrub(fn)}:{st.lineno}"
+                    break
+            res = real(f, *args, **kw)
+            p = f if isinstance(f, (str, os.PathLike)) else getattr(f, "name", None)
+            trace.append({"path": scrub(os.path.realpath(os.fspath(p))) if p else None, "caller": fr, "result_type": type(res).__name__})
+            return res
+        torch.load = _trace_load
+        undo.append(lambda: setattr(torch, "load", real))
+
+    def inject_before_load_unit(action):
+        from fairchem.core.calculate import pretrained_mlip as PM
+        orig = PM.get_reference_energies
+
+        def _gre(*args, **kw):
+            action()
+            return orig(*args, **kw)
+        PM.get_reference_energies = _gre
+        undo.append(lambda: setattr(PM, "get_reference_energies", orig))
+
+    def pkg_copy(rel_src, rel_dst):
+        d = os.path.join(pkg, rel_dst)
+        shutil.copyfile(os.path.join(pkg, rel_src), d)
+        undo.append(lambda: os.remove(d))
+        return d
+
+    def backup_jd(target=None):
+        target = target or jd
+        b = os.path.join(work, os.path.basename(target) + ".bak")
+        shutil.copyfile(target, b)
+
+        def _restore():
+            if os.path.islink(target):
+                os.remove(target)
+            shutil.copyfile(b, target)
+        undo.append(_restore)
+
+    c = a.case
+    if a.trace:
+        install_trace()
+    if c in ("positive", "repro"):
+        pass
+    elif c == "noquat":
+        from fairchem.core.units.mlip_unit.api import inference as INF
+        orig = INF.NAME_TO_INFERENCE_SETTING["default"]
+        INF.NAME_TO_INFERENCE_SETTING["default"] = dataclasses.replace(orig, use_quaternion_wigner=False)
+        undo.append(lambda: INF.NAME_TO_INFERENCE_SETTING.__setitem__("default", orig))
+    elif c == "a_jd_outside":
+        p = os.path.join(out_dir, "Jd.pt")
+        shutil.copyfile(jd, p)
+        inject_before_load_unit(lambda: torch.load(p, weights_only=True))
+    elif c == "b_pkg_other":
+        p = pkg_copy("models/uma/Jd.pt", "models/uma/other.pt")
+        inject_before_load_unit(lambda: torch.load(p, weights_only=True))
+    elif c == "c_ckpt_in_pkg":
+        pass  # the cache was built with --blob_at inside the package (see run_all.sh) — cleanup there
+    elif c in ("d_aux_tamper", "d3_wigner_tamper"):
+        tgt = jd if c == "d_aux_tamper" else os.path.join(pkg, "models", "uma", "common", "quaternion", "wigner_d_coefficients.pt")
+        backup_jd(tgt)
+        real = torch.load
+        state = {"n": 0}
+
+        def _tamper_load(f, *args, **kw):
+            res = real(f, *args, **kw)
+            if isinstance(f, (str, os.PathLike)) and os.path.realpath(os.fspath(f)) == tgt and state["n"] == 0:
+                state["n"] += 1
+                with open(tgt, "ab") as fh:    # bytes change while the load is in flight (after read, before post-hash)
+                    fh.write(b"\0")
+            return res
+        torch.load = _tamper_load
+        undo.append(lambda: setattr(torch, "load", real))
+    elif c == "d2_aux_swap_between":
+        backup_jd()
+        from fairchem.core.models.uma import escn_md as EM
+        orig = EM.create_wigner_data_module
+
+        import io
+        src = list(torch.load(jd, weights_only=True)) + [torch.zeros(1)]   # read before make_calc (outside the window)
+        buf = io.BytesIO()
+        torch.save(src, buf)                   # valid list, different bytes (extra trailing element is never indexed)
+        new_bytes = buf.getvalue()
+
+        def _cwdm(*args, **kw):
+            with open(jd, "wb") as fh:         # between the escn_md Jd load and the quaternion Jd load
+                fh.write(new_bytes)
+            return orig(*args, **kw)
+        EM.create_wigner_data_module = _cwdm
+        undo.append(lambda: setattr(EM, "create_wigner_data_module", orig))
+    elif c == "e_second_ckpt":
+        p = os.path.join(out_dir, "second.pt")
+        shutil.copyfile(a.ckpt2, p)
+        inject_before_load_unit(lambda: torch.load(p, map_location="cpu", weights_only=False))
+    elif c == "f1_sym_out_to_pkg_other":
+        tgt = pkg_copy("models/uma/Jd.pt", "models/uma/other.pt")
+        p = os.path.join(out_dir, "Jd.pt")
+        os.symlink(tgt, p)
+        inject_before_load_unit(lambda: torch.load(p, weights_only=True))
+    elif c == "f1b_sym_out_to_pkg_jd":
+        p = os.path.join(out_dir, "Jd_link.pt")
+        os.symlink(jd, p)
+        inject_before_load_unit(lambda: torch.load(p, weights_only=True))
+    elif c == "f2_pkg_jd_to_out":
+        backup_jd()
+        outside = os.path.join(out_dir, "Jd_real.pt")
+        shutil.copyfile(jd, outside)
+        os.remove(jd)
+        os.symlink(outside, jd)
+    elif c == "g_raw_open_other_pt":
+        p = os.path.join(out_dir, "x.pt")
+        shutil.copyfile(jd, p)
+
+        def _raw():
+            with open(p, "rb") as fh:
+                fh.read()
+        inject_before_load_unit(_raw)
+    else:
+        raise SystemExit(f"unknown case {c}")
+
+    sys.path.insert(0, os.path.realpath(a.tools))
+    res = {"case": c, "tools": scrub(os.path.realpath(a.tools))}
+    try:
+        import relax_uma_d3 as U
+        res["relax_uma_d3_sha256"] = sha(os.path.join(os.path.realpath(a.tools), "relax_uma_d3.py"))
+        if a.bound:   # what the GPU job runs: gb_theta_uma.make_calc_bound → Refuse message (the 412113 log line)
+            import gb_theta_uma as G
+            res["gb_theta_uma_sha256"] = sha(os.path.join(os.path.realpath(a.tools), "gb_theta_uma.py"))
+            try:
+                G.make_calc_bound("uma", "cpu")
+                res["bound"] = "no refusal"
+            except G.Refuse as e:
+                res["bound"] = scrub(f"⛔ 거부: {e}")
+        try:
+            if a.bound:
+                raise _Skip()
+            calc, info = U.make_calc("uma", "cpu", "none")
+            res["made"] = True
+            ev = info.get("loaded_checkpoint_evidence") or {}
+            res["conflicts"] = scrub(info.get("loaded_checkpoint_conflicts"))
+            res["loaded_checkpoint_path"] = scrub(info.get("loaded_checkpoint_path"))
+            res["loaded_checkpoint_paths"] = scrub(info.get("loaded_checkpoint_paths"))
+            res["evidence"] = scrub({k: v for k, v in ev.items()})
+            if a.diag:
+                sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+                import diag_weight_proof as D
+                res["diag"] = scrub(D.run(U, calc, info, pkg, work))
+        except _Skip:
+            pass
+        except Exception as e:  # noqa: BLE001
+            res["made"] = False
+            res["error"] = scrub(f"{type(e).__name__}: {e}")
+            res["tb"] = scrub(traceback.format_exc()[-1500:])
+    finally:
+        for f in reversed(undo):
+            try:
+                f()
+            except Exception as e:  # noqa: BLE001
+                res.setdefault("undo_errors", []).append(f"{type(e).__name__}: {e}")
+        bad = {r: sha(os.path.join(pkg, r)) for r in PRISTINE if (os.path.islink(os.path.join(pkg, r)) or sha(os.path.join(pkg, r)) != PRISTINE[r])}
+        extra = sorted(x for x in os.listdir(os.path.join(pkg, "models", "uma")) if x not in ("Jd.pt", "__init__.py", "__pycache__", "common", "escn_md.py", "escn_md_block.py", "escn_moe.py", "nn", "outputs.py", "triton"))
+        res["pkg_restored"] = (not bad and not extra)
+        if bad or extra:
+            res["pkg_dirty"] = {"bad": bad, "extra": extra}
+    if a.trace:
+        res["trace"] = trace
+    print(json.dumps(res, ensure_ascii=False, default=str))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

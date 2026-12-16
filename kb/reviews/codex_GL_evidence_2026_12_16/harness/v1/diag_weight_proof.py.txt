@@ -1,0 +1,114 @@
+"""Read-only what-if diagnostic of the UMA weight proof through the real fairchem 2.21.0 loader (scratch · not in the repo).
+
+Called by run_case.py --diag after relax_uma_d3.make_calc returned. It changes nothing in the tool:
+it calls the tool's own inspection / extraction / matching functions on objects it builds itself.
+  1. fresh torch.load of the checkpoint the loader read (outside the binding window) → top-level type · fields
+  2. _inspect_checkpoint_load_result(as-is) vs (dataclass fields copied into a plain dict)   [what-if only]
+  3. _extract_active_model_weights(calc) → live state_dict specs (shape · dtype · sha)
+  4. _match_weights_binding: tracking off · tracking on without reads · locked to each container
+  5. n_averaged · Jd_* dtype ckpt vs live · tasks vs tasks_config (default untrained tasks) · backend · dtype
+  6. one predict (energy) → re-extract → which live keys changed (pre-seal re-verification would see this)
+What it cannot do: the real uma-s-1p1 bytes (gated) · CUDA paths.
+"""
+import dataclasses
+
+
+def _spec_summary(sd, keys):
+    return {k: (list(sd[k][0]), sd[k][1]) for k in keys if k in sd}
+
+
+def run(U, calc, info, pkg, work):
+    import numpy as np
+    import torch
+    from ase import Atoms
+
+    out = {}
+    ev = info.get("loaded_checkpoint_evidence") or {}
+    paths = ev.get("torch_load") or []
+    out["ckpt_paths_seen"] = len(paths)
+    ck_path = paths[0]
+    ck = torch.load(ck_path, map_location="cpu", weights_only=False)
+    out["top_type"] = f"{type(ck).__module__}.{type(ck).__qualname__}"
+    out["is_dataclass"] = dataclasses.is_dataclass(ck)
+    fields = [f.name for f in dataclasses.fields(ck)] if dataclasses.is_dataclass(ck) else []
+    out["fields"] = {f: type(getattr(ck, f)).__name__ for f in fields}
+
+    r0 = U._inspect_checkpoint_load_result(ck, torch)
+    out["inspect_as_is"] = {"rejected_top_level": r0["rejected_top_level"], "snapshots": sorted(r0["snapshots"])}
+
+    d = {f: getattr(ck, f) for f in fields}
+    r1 = U._inspect_checkpoint_load_result(d, torch)
+    snaps = r1["snapshots"]
+    out["inspect_fields_as_plain_dict"] = {
+        "rejected_top_level": r1["rejected_top_level"], "collided": r1.get("collided"),
+        "snapshots": {k: len(v) for k, v in snaps.items()}, "unparsed": sorted(map(str, r1["unparsed_containers"])),
+        "raw_container_map": r1["raw_container_map"],
+    }
+
+    active = U._extract_active_model_weights(calc, torch)
+    if active is None:
+        out["active"] = None
+        return out
+    sd = active.get("state_dict") or {}
+    out["active"] = {"kind": active.get("kind"), "owner_path": active.get("owner_path"), "n_state": len(sd),
+                     "n_params": len(active.get("param_keys") or ())}
+
+    common = dict(extra_ckpt_norm_keys=r1["raw_tensor_keys"], unparsed_containers=r1["unparsed_containers"],
+                  rejected_container_structure=r1["rejected_top_level"], ckpt_pure_extra=r1.get("pure_extra_by_snap"))
+
+    def _wp(res):
+        return {k: res.get(k) for k in ("weights_match", "weight_transform", "snap_name", "weight_param_count",
+                                         "checkpoint_weight_key_count", "missing_checkpoint_key_count",
+                                         "extra_live_buffer_keys", "ambiguous_source", "unparsed_accessed")}
+
+    out["match_tracking_off"] = _wp(U._match_weights_binding(snaps, active, tracking_active=False, **common))
+    out["match_tracking_on_no_reads"] = _wp(U._match_weights_binding(snaps, active, tracking_active=True, **common))
+    for name in snaps:
+        out[f"match_locked_{name}"] = _wp(U._match_weights_binding(snaps, active, inner_read_snaps=frozenset([name]),
+                                                                  tracking_active=True, **common))
+
+    # n_averaged and Jd dtypes (checkpoint snapshot keys are normalised by the tool; find them by suffix)
+    def _find(m, suffix):
+        return sorted(k for k in m if str(k).endswith(suffix))
+    for name, m in snaps.items():
+        out[f"ckpt_{name}_n_averaged"] = [(k, m[k][1]) for k in _find(m, "n_averaged")]
+        out[f"ckpt_{name}_Jd"] = [(k, m[k][1]) for k in _find(m, "Jd_0") + _find(m, "Jd_1") + _find(m, "Jd_2")]
+    out["live_n_averaged"] = [(k, sd[k][1]) for k in _find(sd, "n_averaged")]
+    out["live_Jd"] = [(k, sd[k][1]) for k in _find(sd, "Jd_0") + _find(sd, "Jd_1") + _find(sd, "Jd_2")]
+    out["live_dtypes"] = sorted({v[1] for v in sd.values()})
+
+    pu = getattr(calc, "predictor", None)
+    mod = getattr(getattr(pu, "model", None), "module", None)
+    tasks = sorted(getattr(mod, "tasks", {}) or {})
+    cfg_tasks = sorted(t.get("name") for t in (getattr(ck, "tasks_config", None) or []) if isinstance(t, dict))
+    out["tasks_live_not_in_ckpt"] = [t for t in tasks if t not in cfg_tasks]
+    st = getattr(pu, "inference_settings", None)
+    out["settings"] = {"execution_mode": str(getattr(st, "execution_mode", None)), "merge_mole": getattr(st, "merge_mole", None),
+                       "use_quaternion_wigner": getattr(st, "use_quaternion_wigner", None),
+                       "base_precision_dtype": str(getattr(st, "base_precision_dtype", None))}
+    out["model_type"] = type(getattr(pu, "model", None)).__name__
+
+    # one predict → lazy init (prepare_for_inference · model.to(base_precision_dtype) · move_to_device)
+    atoms = Atoms("Li2S", scaled_positions=[[0.25, 0.25, 0.25], [0.75, 0.75, 0.75], [0, 0, 0]],
+                  cell=np.eye(3) * 5.7, pbc=True)
+    atoms.calc = calc
+    try:
+        e = float(atoms.get_potential_energy())
+        out["predict"] = {"ok": True, "finite": bool(np.isfinite(e))}
+    except Exception as exc:  # noqa: BLE001
+        out["predict"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"[:300]}
+        return out
+    active2 = U._extract_active_model_weights(calc, torch)
+    sd2 = (active2 or {}).get("state_dict") or {}
+    changed = sorted(k for k in set(sd) | set(sd2) if sd.get(k) != sd2.get(k))
+    out["after_predict"] = {
+        "n_changed": len(changed),
+        "changed_dtype": sorted({f"{sd[k][1]}->{sd2[k][1]}" for k in changed if k in sd and k in sd2}),
+        "changed_sample": changed[:8],
+        "digest_same": U._canonical_weights_digest(sd) == U._canonical_weights_digest(sd2),
+        "owner_same": (active2 or {}).get("owner_obj") is active.get("owner_obj"),
+    }
+    for name in snaps:
+        out[f"after_predict_match_locked_{name}"] = _wp(U._match_weights_binding(
+            snaps, active2, inner_read_snaps=frozenset([name]), tracking_active=True, **common))
+    return out

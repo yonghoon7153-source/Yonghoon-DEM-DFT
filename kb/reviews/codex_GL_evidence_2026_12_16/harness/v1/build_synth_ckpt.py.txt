@@ -1,0 +1,90 @@
+"""Synthetic UMA checkpoint builder for the real-loader binding harness (scratch tool · not in the repo).
+
+Builds an MLIPInferenceCheckpoint the REAL fairchem-core 2.21.0 loader accepts:
+  model_config = HydraModel + eSCNMDMoeBackbone (K4L2 at tag fairchem_core-2.21.0, finetune overrides of
+                 uma_sm_conserve_finetune.yaml: max_neighbors 300 · regress_stress · conserving · moe pytorch)
+                 + heads energyandforcehead (DatasetSpecificSingleHeadWrapper · MLP_EFS_Head · wrap_property False)
+  ema_state_dict = AveragedModel(model).state_dict() (keys 'module.*' + 'n_averaged'), params perturbed so EMA != raw
+  model_state_dict = raw model.state_dict()
+  tasks_config = uma_conserving_stress.yaml resolved (12 tasks · omat energy/forces/stress among them)
+--size small shrinks channels/experts/layers (same classes · same lmax=mmax=2 · same container layout);
+--size full keeps K4L2 numbers (32 experts · 128 channels · 4 layers).
+
+What it cannot do: reproduce the real uma-s-1p1 weights, the real ema key prefixes (DDP/FSDP?), or the real
+dtype of persistent buffers in the released file (it records what a plain float32 build gives).
+"""
+import argparse
+import copy
+import hashlib
+import json
+import os
+import sys
+
+import torch
+import yaml
+
+
+def resolve_tasks(cfgdir):
+    from omegaconf import OmegaConf
+    tasks = yaml.safe_load(open(os.path.join(cfgdir, "uma_conserving_stress.yaml")))
+    refs = yaml.safe_load(open(os.path.join(cfgdir, "uma_v1_hof_lin_refs.yaml")))
+    root = OmegaConf.create({"energy_coef": 20, "force_coef": 2, "stress_coef": 1, "normalizer_rmsd": 1.423,
+                             "element_refs": refs, "tasks": tasks})
+    return OmegaConf.to_container(root, resolve=True)["tasks"]
+
+
+def model_config(cfgdir, size):
+    bb = yaml.safe_load(open(os.path.join(cfgdir, "K4L2.yaml")))
+    subst = {"${moe_layer_type}": "pytorch", "${num_moe_experts}": 32, "${otf_graph}": True, "${max_neighbors}": 300,
+             "${cutoff_radius}": 6.0, "${regress_stress}": True, "${direct_forces}": False,
+             "${dataset_list}": ["oc20", "omol", "omat", "odac", "omc"]}
+    bb = {k: (subst[v] if isinstance(v, str) and v in subst else v) for k, v in bb.items()}
+    left = [k for k, v in bb.items() if isinstance(v, str) and "${" in v]
+    if left:
+        raise SystemExit(f"unresolved backbone keys {left}")
+    if size == "small":
+        bb.update({"num_experts": 4, "sphere_channels": 32, "hidden_channels": 32, "edge_channels": 32,
+                   "num_distance_basis": 16, "num_layers": 2})
+    heads = {"energyandforcehead": {"module": "fairchem.core.models.uma.escn_moe.DatasetSpecificSingleHeadWrapper",
+                                    "head_cls": "fairchem.core.models.uma.escn_md.MLP_EFS_Head",
+                                    "head_kwargs": {"wrap_property": False},
+                                    "dataset_names": ["omol", "omat", "oc20", "omc", "odac"]}}
+    return {"_target_": "fairchem.core.models.base.HydraModel", "backbone": bb, "heads": heads,
+            "pass_through_head_outputs": True, "otf_graph": True}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cfgdir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--size", choices=("small", "full"), default="small")
+    ap.add_argument("--seed", type=int, default=7)
+    a = ap.parse_args()
+    import hydra
+    from fairchem.core.units.mlip_unit.api.inference import MLIPInferenceCheckpoint
+    torch.manual_seed(a.seed)
+    mc = model_config(a.cfgdir, a.size)
+    model = hydra.utils.instantiate(copy.deepcopy(mc))
+    raw_sd = {k: v.detach().clone() for k, v in model.state_dict().items()}
+    ema = torch.optim.swa_utils.AveragedModel(model)
+    with torch.no_grad():
+        for p in ema.module.parameters():
+            p.add_(0.01 * torch.randn_like(p))
+        ema.n_averaged.fill_(1234)
+    ema_sd = {k: v.detach().clone() for k, v in ema.state_dict().items()}
+    tasks = resolve_tasks(a.cfgdir)
+    ck = MLIPInferenceCheckpoint(model_config=mc, model_state_dict=raw_sd, ema_state_dict=ema_sd, tasks_config=tasks)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    torch.save(ck, a.out)
+    h = hashlib.sha256(open(a.out, "rb").read()).hexdigest()
+    jd = {k: str(v.dtype) for k, v in ema_sd.items() if ".Jd_" in k}
+    info = {"out_sha256": h, "size": a.size, "n_params": sum(p.numel() for p in model.parameters()),
+            "ema_keys": len(ema_sd), "raw_keys": len(raw_sd), "ema_has_n_averaged": "n_averaged" in ema_sd,
+            "first_ema_keys": list(ema_sd)[:3], "jd_dtypes": jd, "n_tasks": len(tasks),
+            "torch": torch.__version__, "default_dtype": str(torch.get_default_dtype())}
+    json.dump(info, open(a.out + ".json", "w"), indent=1)
+    print(json.dumps(info, indent=1))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

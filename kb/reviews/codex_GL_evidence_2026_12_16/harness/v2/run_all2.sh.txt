@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Real-loader harness driver v2 (scratch · not in the repo) — D-2026-12-16 cases.
+# usage: run_all2.sh <label> <tools_dir> <case>[,<case>...]
+#   each case: fresh work dir + fake HOME (+ fake HF cache with that case's checkpoint) · env -i · python -I
+#   per-case checkpoint and flags: case_ckpt / case_flags below. ONE run at a time (some cases touch the package dir).
+set -u
+UMAFIX=@U1@
+U2=@U2@
+PY=@VENV@/bin/python
+PKG=@VENV@/lib/python3.11/site-packages/fairchem/core
+CKPT2=$UMAFIX/ckpt/small_jd32/uma-s-1p1.pt
+case_ckpt() { case "$1" in
+  jd_bind_jd32|jd_ulp_bind) echo "$UMAFIX/ckpt/small_jd32/uma-s-1p1.pt";;
+  nonjd64) echo "$U2/ckpt/nonjd64/uma-s-1p1.pt";;
+  jd3) echo "$U2/ckpt/lmax3/uma-s-1p1.pt";;
+  omegacfg_preseal) echo "$U2/ckpt/omegacfg/uma-s-1p1.pt";;
+  *) echo "$UMAFIX/ckpt/small/uma-s-1p1.pt";; esac; }
+case_flags() { case "$1" in
+  positive_preseal|jd_bind_jd32|jd3|omegacfg_preseal) echo "--preseal";;
+  jd_ulp_preseal) echo "--preseal --post jd_ulp";;
+  nonjd_upcast_preseal) echo "--preseal --post nonjd_upcast";;
+  bound_positive_preseal) echo "--bound --preseal";;
+  *) echo "";; esac; }
+label=$1; tools=$2; cases=$3; shift 3
+extra=("$@")
+IFS=',' read -r -a CS <<< "$cases"
+for c in "${CS[@]}"; do
+  W=$U2/runs/$label/$c
+  rm -rf "$W"; mkdir -p "$W/home" "$W/tmp"
+  blob_args=()
+  inpkg=""
+  if [ "$c" = "c_ckpt_in_pkg" ]; then
+    inpkg=$PKG/ckpt_in_pkg_uma-s-1p1.pt
+    blob_args=(--blob_at "$inpkg")
+  fi
+  CK=$(case_ckpt "$c")
+  /usr/bin/python3 -I $UMAFIX/make_fake_cache.py --home "$W/home" --ckpt "$CK" "${blob_args[@]}" > "$W/cache_link.txt" || { echo "$c: cache build failed"; continue; }
+  read -r -a FL <<< "$(case_flags "$c")"
+  env -i PATH=/usr/bin:/bin HOME="$W/home" HF_HUB_OFFLINE=1 TMPDIR="$W/tmp" OMP_NUM_THREADS=2 \
+    "$PY" -I $U2/run_case2.py --tools "$tools" --case "$c" --work "$W" --ckpt2 "$CKPT2" "${FL[@]}" "${extra[@]}" \
+    > "$W/result.json" 2> "$W/stderr.log"
+  rc=$?
+  if [ -n "$inpkg" ]; then rm -f "$inpkg"; [ -e "$inpkg" ] && echo "$c: ⚠ in-package blob not removed"; fi
+  printf '%s rc=%s ' "$c" "$rc"
+  "$PY" -I -c 'import json,sys; r=json.load(open(sys.argv[1])); p=r.get("preseal") or {}; print("made=",r.get("made"),"restored=",r.get("pkg_restored"),"n_conf=",len(r.get("conflicts") or []), "bound=", (r.get("bound") or "")[:60], "preseal=", p.get("verify_ok"), r.get("error",""))' "$W/result.json" 2>/dev/null || echo "(no result json)"
+done
