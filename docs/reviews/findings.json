@@ -25799,17 +25799,17 @@
   {
    "id": "R3A-101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-P1-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-PREREG-1216 · 리뷰 핀 a360abd40 · 원커밋 ec12250e3a25 · stable patch-id a5c919a3bdb8 · 반입 1639be6d7 · Codex verified 아님)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_prereg_20261216.md",
    "title": "_sanitize_json 이 NaN/±inf 를 None 으로 바꾸고 _verify_finite_gl 이 누락 · NaN · None 을 한 사유로 묶음 · 한 걸음 w_blade NaN 이면 합 비트 대조 실패 (TECH-도구) 가 TECH-팔을 덮어 결정론적 FAIL 경로가 무너짐",
-   "note": "판정문 §COAT3B0R3-P1-01 · 동결 3B L1956 · r2 L629 · L2208–2213 · §6-4 L294 · 같은 결함 = Codex R3P-103 · R3P-102 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md · 12-16 고침 (agy 지적 · Antigravity 표지) = 등록 초안 v0.3 §6-4 정제 전 기록 · null 가르기 (앞부분) · 먼저 가르기 (뒷부분) (조수 커밋 cherry-pick -x → 본 가지 bd4729032 · 문면만 · 결과 0 · r3 코드 0) · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V03-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v03_recheck_request_20261216.md) · 12-16 agy 좁은 재확인 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md §1) = 부분 → 재개방 · 정제 전 기록 · null 가르기는 닫힘 · 잔여 = v0.3 §6-4 의 두 새 규칙이 동결 r2 와 충돌 (새 P1 R3VA-P101 · 같은 자리) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v03_20261216.md",
-   "claimed_fixed_sha": "bd4729032",
+   "note": "판정문 §COAT3B0R3-P1-01 · 동결 3B L1956 · r2 L629 · L2208–2213 · §6-4 L294 · 같은 결함 = Codex R3P-103 · R3P-102 · 증거 docs/reviews/agy_coat3b0r3_prereg_evidence_20261216/ (우리 트리 재현 = 환경 줄만 다름) · 등록 초안 v0.2 docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_20261216.md · 12-16 고침 (agy 지적 · Antigravity 표지) = 등록 초안 v0.3 §6-4 정제 전 기록 · null 가르기 (앞부분) · 먼저 가르기 (뒷부분) (조수 커밋 cherry-pick -x → 본 가지 bd4729032 · 문면만 · 결과 0 · r3 코드 0) · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V03-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v03_recheck_request_20261216.md) · 12-16 agy 좁은 재확인 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md §1) = 부분 → 재개방 · 정제 전 기록 · null 가르기는 닫힘 · 잔여 = v0.3 §6-4 의 두 새 규칙이 동결 r2 와 충돌 (새 P1 R3VA-P101 · 같은 자리) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v03_20261216.md · 12-16 고침 = 등록 초안 v0.4 잔여 = R3VA-P101 과 같은 자리 (§6-4 · §11) (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
    "evidence_tests": [
     "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
-    "docs/reviews/rebuttal_coat3b0r3_v03_recheck_request_20261216.md"
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
    ]
   },
   {
@@ -26069,13 +26069,18 @@
   {
    "id": "R3VA-P101",
    "severity": "P1",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "COAT3B0R3-V03-P1-01 (agy)",
    "owner": "claude",
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "v0.3 §6-4 의 \"잠긴 코어의 걸음 루프 뒤 후처리 예외 = TECH-도구\" 와 \"ke_release_start_sum_consistent 의 False = TECH-도구\" 가 동결 r2 와 충돌 — 걸음 도중 비유한에서 파생된 TypeError (r2 L593 · L594 · L611 · L612) · ValueError (L215 · L347) · L517 False 가 결정론적 TECH-팔 → FAIL 을 TECH-도구로 뒤집음",
-   "note": "판정문 §2 · 증거 verify_coat3b0r3_v03_recheck.py (우리 재현 같음) · 고칠 문장 = 판정문 §2 의 §6-4 보충 두 문장 · R3A-101 잔여 (같은 자리) · 처분 = v0.4 FIX-1 (1저자 결정 전) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v03_20261216.md §2 A"
+   "note": "판정문 §2 · 증거 verify_coat3b0r3_v03_recheck.py (우리 재현 같음) · 고칠 문장 = 판정문 §2 의 §6-4 보충 두 문장 · R3A-101 잔여 (같은 자리) · 처분 = v0.4 FIX-1 (1저자 결정 전) · 대조표 docs/reviews/rebuttal_compare_coat3b0r3_v03_20261216.md §2 A · 12-16 고침 = 등록 초안 v0.4 §6-4 TECH-도구 행 괄호 · 먼저 가르기 3 · 예외 귀속 (agy 문장 1) · 정제 전 기록의 읽는 자리 · ke_release_start_sum_consistent 구절 (agy 문장 2) · §11 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   },
   {
    "id": "R3VA-P201",
@@ -26086,7 +26091,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "PINCH 중 NaN 이면 동결 _exact_pinch_window_stats 가 P_bar_W = -1.0 (유한 음수) 를 내고 blade_projection_diag 집계가 빠짐",
-   "note": "판정문 §2 · 도구 단계 요구 (감싸개가 파생 결측으로 읽기) · v0.4 FIX-5 (§11)"
+   "note": "판정문 §2 · 도구 단계 요구 (감싸개가 파생 결측으로 읽기) · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지)"
   },
   {
    "id": "R3VA-P301",
@@ -26097,7 +26102,7 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "동결 s3b._sanitize_json 자기 재귀 (L156 · L158 · L160) 를 단순히 감싸면 NaN 하나가 세 번 기록됨",
-   "note": "판정문 §2 · 재귀 깊이 0 에서만 기록 · 도구 단계 · v0.4 FIX-5 (§11)"
+   "note": "판정문 §2 · 재귀 깊이 0 에서만 기록 · 도구 단계 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지)"
   },
   {
    "id": "R3VA-P302",
@@ -26108,62 +26113,87 @@
    "found_by": "agy 반박 창 (Antigravity · COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 8fd72bab · stable patch-id 337d508f96b7 · 반입 434acafa0)",
    "opened_in": "docs/reviews/agy_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "ldexp 정규화 뒤 ord_ok == True ∧ R is None 은 float64 에서 도달 불가 (방어 규칙은 무해)",
-   "note": "판정문 §2 · 단위 시험 = 합성 출력 · v0.4 FIX-5 (§11)"
+   "note": "판정문 §2 · 단위 시험 = 합성 출력 · v0.4 FIX-5 (§11) · 12-16 등록 v0.4 §11 (두 창 재확인에서 더한 시험 · 도구 단계 요구) 에 넣음 — 닫힘 = r3 도구 구현과 그 재확인 (open 유지)"
   },
   {
    "id": "R3VC-P201",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V03-201 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "환경 바꿔 9 팔 규칙과 시도 상한이 따로 적용되면, 이미 2 회인 팔이 환경 교체로 3 회가 됨",
-   "note": "판정문 새 지적 표 V03-201 (B25) · 고칠 문장 = \"환경 교체도 같은 핀의 횟수에 넣는다 · 이미 2 회인 팔이 있으면 전부 교체할 수 없다 · 다른 환경의 오류끼리는 동일 반복 FAIL 로 묶지 않는다\" · v0.4 FIX-2"
+   "note": "판정문 새 지적 표 V03-201 (B25) · 고칠 문장 = \"환경 교체도 같은 핀의 횟수에 넣는다 · 이미 2 회인 팔이 있으면 전부 교체할 수 없다 · 다른 환경의 오류끼리는 동일 반복 FAIL 로 묶지 않는다\" · v0.4 FIX-2 · 12-16 고침 = 등록 초안 v0.4 §6-4 시도 한도 끝 · 열람 경계 환경을 바꿔 아홉 팔 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   },
   {
    "id": "R3VC-P202",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V03-202 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "동결 C-0 관측기가 MemoryError · ArithmeticError 를 모두 내부 오류 1 로 세고 r2 잠금 검사가 예외를 RuntimeError 로 감싸 자원 ↔ 도구 가르기가 원인을 잃음",
-   "note": "판정문 새 지적 표 V03-202 (B22–24) · 고칠 문장 = \"관측 내부 오류로 세기 전에 MemoryError 를 구별하고, 포장된 예외의 원인도 실행 기록에 보존한다 · 실제 투영 호출과 추가 관측 호출을 분리한다\" · r3 구현 [미확인] · v0.4 FIX-2"
+   "note": "판정문 새 지적 표 V03-202 (B22–24) · 고칠 문장 = \"관측 내부 오류로 세기 전에 MemoryError 를 구별하고, 포장된 예외의 원인도 실행 기록에 보존한다 · 실제 투영 호출과 추가 관측 호출을 분리한다\" · r3 구현 [미확인] · v0.4 FIX-2 · 12-16 고침 = 등록 초안 v0.4 §6-4 예외 귀속 (MemoryError 먼저 · 포장된 예외 원인 보존 · 실제 투영 ↔ 추가 관측 분리) · §11 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   },
   {
    "id": "R3VC-P203",
    "severity": "P2",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "R3P-201 잔여 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "양수 건 기록에서 걸음 번호를 보존한 채 K_after 와 w 를 함께 맞바꾸면 줄 산술 · 순서 · 집계 대조가 모두 통과 (주판정의 합 · 위반 수는 그대로)",
-   "note": "판정문 R3P-201 반례 (B26–32) · Codex 가 R3P-201 아래 한 번만 셈 · 고칠 문장 = 한정 (\"번호를 보존한 채 서로 일관된 값 묶음을 교환한 경우의 검출은 보장하지 않는다\") 또는 호출 시점 순서 해시 대조 · v0.4 FIX-3 (1저자 Q2)"
+   "note": "판정문 R3P-201 반례 (B26–32) · Codex 가 R3P-201 아래 한 번만 셈 · 고칠 문장 = 한정 (\"번호를 보존한 채 서로 일관된 값 묶음을 교환한 경우의 검출은 보장하지 않는다\") 또는 호출 시점 순서 해시 대조 · v0.4 FIX-3 (1저자 Q2) · 12-16 고침 = 등록 초안 v0.4 §6-1 이 교차 검사가 잡는 것 (Codex 한정 두 문장 · 순서 해시 넣지 않음 · 1저자 Q2) · §8-10 한 줄 (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   },
   {
    "id": "R3VC-P301",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V03-301 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "S10 문턱 0.05/1.5 ↔ 인쇄값 0.0333 이 갈리는 입력 (1.10332, 1.03332, 1) · S9 분모 0 을 \"어느 값\" 문장이 덮지 못함",
-   "note": "판정문 새 지적 표 V03-301 (B39 · B41) · v0.4 FIX-4"
+   "note": "판정문 새 지적 표 V03-301 (B39 · B41) · v0.4 FIX-4 · 12-16 고침 = 등록 초안 v0.4 §5-0 S10 두 자리 · §6-7 S9 · S10 (S10 = 0.05/1.5 · S9 분모 0 = 계산 불능) (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   },
   {
    "id": "R3VC-P302",
    "severity": "P3",
-   "status": "open",
+   "status": "claimed_fixed",
    "external_id": "V03-302 (Codex)",
    "owner": "claude",
    "found_by": "Codex 반박 창 (COAT3B0R3-V03-RECHECK-1216 · 리뷰 핀 7e31387a6 · ZIP 5d910e9a · stable patch-id 216594e7d45c · 반입 5ad1990bc)",
    "opened_in": "docs/reviews/codex_review_coat3b0r3_v03_recheck_20261216.md",
    "title": "§6-4 L330 의 괄호가 같은 걸음 비유한 좌표로 이탈을 판단할 가능성을 들지만, 걸음 뒤 경로에서는 비유한 좌표가 이탈 검사보다 먼저 ArithmeticError 를 냄",
-   "note": "판정문 새 지적 표 V03-302 · 고칠 문장 = \"합성 기록에 유한 좌표의 이탈과 같은 걸음의 비유한 w_blade 가 함께 있으면 TECH-팔이다\" · v0.4 FIX-1"
+   "note": "판정문 새 지적 표 V03-302 · 고칠 문장 = \"합성 기록에 유한 좌표의 이탈과 같은 걸음의 비유한 w_blade 가 함께 있으면 TECH-팔이다\" · v0.4 FIX-1 · 12-16 고침 = 등록 초안 v0.4 §6-4 먼저 가르기 5 의 괄호 (근거를 코드대로 · 3B L1399–1400 의 ArithmeticError 가 L1567–1579 이탈 검사보다 먼저) (문면만 · 결과 0 · r3 코드 0 · 1저자 12-16 \"다 권고대로\") · 닫힘 확인 = 두 창 좁은 재확인 COAT3B0R3-V04-RECHECK-1216 (docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md)",
+   "claimed_fixed_sha": "1e7a1a86c",
+   "evidence_tests": [
+    "docs/reviews/coating_stage3b0_r3_registration_draft_20261216.md",
+    "docs/reviews/rebuttal_coat3b0r3_v04_recheck_request_20261216.md"
+   ]
   }
  ]
 }
