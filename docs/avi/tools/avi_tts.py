@@ -195,7 +195,10 @@ def export_script_md(ep, tl, path, extra=None):
             texts = [e["text"].replace("\n", " ") for e in sh["elements"] if e.get("type") == "text"]
             objs = [s for s in (_elem_summary(e) for e in sh["elements"] if not e.get("keep")) if s]
             keeps = [e["id"] for e in sh["elements"] if e.get("keep")]
-            lines.append(f"- **{sh['id']}** (문장 {sh['from'].split('_l')[1]}부터): "
+            # 샷이 시작하는 문장 = 기본은 줄 이름의 번호 ('문장 03') · 편이 script_shot_from = "line_id" 이면 줄 이름 그대로
+            # ('s08_l03b') — 지운 번호 · 'b' 줄이 있으면 번호가 내레이션 목록 번호와 어긋나서 (ep04 S4 r4c · 기본 = 바뀌지 않음)
+            frm = sh["from"] if ep.get("script_shot_from") == "line_id" else f"문장 {sh['from'].split('_l')[1]}"
+            lines.append(f"- **{sh['id']}** ({frm}부터): "
                          + (f"이어 옴: {', '.join(keeps)} · " if keeps else "")
                          + (f"개체: {', '.join(objs)}" if objs else "")
                          + (f" · 글: {' / '.join(texts)}" if texts else ""))
