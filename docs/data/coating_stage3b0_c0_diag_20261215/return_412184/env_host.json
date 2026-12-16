@@ -1,0 +1,15 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "diagnostic_only": true,
+  "bundle_class": "verified_complete",
+  "arm_set": "with_d4",
+  "arms_found": 8,
+  "arms_expected": 8,
+  "python_version": "3.10.20",
+  "numpy_version": "1.26.4",
+  "same_python_numpy_as_r2": true,
+  "machine": "x86_64",
+  "os_cpu_count": 48,
+  "mem_total_gb": 62
+}

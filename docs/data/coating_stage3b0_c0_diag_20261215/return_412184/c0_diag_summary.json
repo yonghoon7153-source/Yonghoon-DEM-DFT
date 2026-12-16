@@ -1,0 +1,1216 @@
+{
+  "label": "DEVELOPMENT_DATA_ONLY",
+  "physics_result": false,
+  "stage3_go": false,
+  "three_dimensional_go": false,
+  "posthoc_amendment": true,
+  "diagnostic_only": true,
+  "verdict": null,
+  "posthoc_note": "r2 (3B0_R2_HOLD) 결과를 본 뒤의 진단 (판정 아님) · 개발 자료 · r2 칸과 섞는 것은 D0 재생이 r2 와 비트 같을 때만",
+  "design_decision_note": "S 퇴역 · F 본선 = Stage 2C 결과를 본 뒤의 설계 결정",
+  "plan_ref": "docs/reviews/coating_3b0r2_hold_disposition_plan_20261215.md",
+  "schema": "coating_stage3b0_c0_diag_summary_v1",
+  "diag_id": "COAT3B0-C0-DIAG-1215",
+  "registration": "coating_stage3b0_c0_diag_20261215",
+  "study_scope": "STAGE3B0_C0_DIAG_PINCH_DWELL_GRID_X_NU",
+  "arm_set": "with_d4",
+  "expected_arms": [
+    "C0D_D0_C18_DT36_S202",
+    "C0D_D1_C18_DT36H_S202",
+    "C0D_D2_C24_DT24Q_S202",
+    "C0D_D3_C36_DT36Q_S202",
+    "C0D_D4_C48_DT48H_S202",
+    "C0D_D5_C18_DT36_S101",
+    "C0D_D6_C24_DT24H_S101",
+    "C0D_D7_C36_DT36H_S101"
+  ],
+  "arm_status": {
+    "C0D_D0_C18_DT36_S202": {
+      "tag": "D0",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D1_C18_DT36H_S202": {
+      "tag": "D1",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D2_C24_DT24Q_S202": {
+      "tag": "D2",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D3_C36_DT36Q_S202": {
+      "tag": "D3",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D4_C48_DT48H_S202": {
+      "tag": "D4",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D5_C18_DT36_S101": {
+      "tag": "D5",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D6_C24_DT24H_S101": {
+      "tag": "D6",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    },
+    "C0D_D7_C36_DT36H_S101": {
+      "tag": "D7",
+      "present": true,
+      "status": "COMPLETE",
+      "usable": true,
+      "errors": []
+    }
+  },
+  "n_usable": 8,
+  "n_expected": 8,
+  "unexpected_receipts": [],
+  "d0_replay": {
+    "r2_arm": "S3B0R2_C18_MU50_DT36_S202",
+    "r2_receipt_sha256": "38110df30b23fc8dceda6510b2141491d77e9fabb364f403b8f1c65ae6e4fad6",
+    "evaluated": true,
+    "primary_bit_equal": true,
+    "fields": {
+      "P_bar_W": {
+        "got": 0.5394280182738233,
+        "want": 0.5394280182738233,
+        "bit_equal": true
+      },
+      "P_dwell": {
+        "got": 0.4946359482578486,
+        "want": 0.4946359482578486,
+        "bit_equal": true
+      }
+    },
+    "secondary_bit_equal": true,
+    "secondary": {
+      "I_pinch": true,
+      "P_bar_W_half": true,
+      "P_bar_W_double": true,
+      "L_c_jn_corrected_total": true,
+      "pinched_disk_ids_dwell_end": true,
+      "theta_react_dwell_end_deg_eps": true,
+      "blade_PINCH": true,
+      "blade_DWELL": true,
+      "dwell_second_half": true
+    },
+    "note": "P_bar_W · P_dwell 둘 다 r2 영수증과 비트 같아야 진단 칸을 r2 칸과 섞는다 (계획 §10 단계 1 · §11-1)"
+  },
+  "r2_cells_mixable": true,
+  "table_s202": [
+    {
+      "seed": 202,
+      "cells": 18,
+      "nu_exact": "1/2",
+      "source": "diag",
+      "id": "C0D_D0_C18_DT36_S202",
+      "tag": "D0",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5394280182738233,
+      "P_dwell": 0.4946359482578486,
+      "I_pinch": 0.7984770207551057,
+      "P_bar_W_half": 0.6006877661574205,
+      "P_bar_W_double": 0.45983957764779193,
+      "pinched_disk_ids_dwell_end": [
+        1,
+        3,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.41594474186422853
+    },
+    {
+      "seed": 202,
+      "cells": 18,
+      "nu_exact": "1/2",
+      "source": "r2",
+      "id": "S3B0R2_C18_MU50_DT36_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5394280182738233,
+      "P_dwell": 0.4946359482578486,
+      "I_pinch": 0.7984770207551057,
+      "P_bar_W_half": 0.6006877661574205,
+      "P_bar_W_double": 0.45983957764779193,
+      "pinched_disk_ids_dwell_end": [
+        1,
+        3,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.41592993564871694
+    },
+    {
+      "seed": 202,
+      "cells": 18,
+      "nu_exact": "1/4",
+      "source": "diag",
+      "id": "C0D_D1_C18_DT36H_S202",
+      "tag": "D1",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5758114303578563,
+      "P_dwell": 0.5056105540242986,
+      "I_pinch": 1.0260785296168344,
+      "P_bar_W_half": 0.6251806990973434,
+      "P_bar_W_double": 0.47215964749312306,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        5,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.44727939659900334
+    },
+    {
+      "seed": 202,
+      "cells": 24,
+      "nu_exact": "1",
+      "source": "r2",
+      "id": "S3B0R2_C24_MU50_DT24_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5326424168877422,
+      "P_dwell": 0.47769197770847915,
+      "I_pinch": 0.7622980771524965,
+      "P_bar_W_half": 0.588404273068044,
+      "P_bar_W_double": 0.45311138977831794,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        5,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.49858368399305175
+    },
+    {
+      "seed": 202,
+      "cells": 24,
+      "nu_exact": "2/3",
+      "source": "r2",
+      "id": "S3B0R2_C24_MU50_DT36_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5190849797615203,
+      "P_dwell": 0.48848087594506606,
+      "I_pinch": 0.8089827581174849,
+      "P_bar_W_half": 0.5626377508101285,
+      "P_bar_W_double": 0.44364035945713404,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.5111461173963904
+    },
+    {
+      "seed": 202,
+      "cells": 24,
+      "nu_exact": "1/2",
+      "source": "r2",
+      "id": "S3B0R2_C24_MU50_DT24H_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5494049977639727,
+      "P_dwell": 0.4954745271324448,
+      "I_pinch": 0.8465250323852367,
+      "P_bar_W_half": 0.5934213078355604,
+      "P_bar_W_double": 0.4615587659820078,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.5032222558380592
+    },
+    {
+      "seed": 202,
+      "cells": 24,
+      "nu_exact": "1/4",
+      "source": "diag",
+      "id": "C0D_D2_C24_DT24Q_S202",
+      "tag": "D2",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.5557842272594652,
+      "P_dwell": 0.48730106792011935,
+      "I_pinch": 0.9889246840284689,
+      "P_bar_W_half": 0.5923098487010361,
+      "P_bar_W_double": 0.4298160176928325,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.4720813485357108
+    },
+    {
+      "seed": 202,
+      "cells": 36,
+      "nu_exact": "1",
+      "source": "r2",
+      "id": "S3B0R2_C36_MU50_DT36_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.47021530484464547,
+      "P_dwell": 0.466284669745449,
+      "I_pinch": 0.5322316615512014,
+      "P_bar_W_half": 0.5055782859134725,
+      "P_bar_W_double": 0.37880754078044826,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.5167069792928256
+    },
+    {
+      "seed": 202,
+      "cells": 36,
+      "nu_exact": "1/2",
+      "source": "r2",
+      "id": "S3B0R2_C36_MU50_DT36H_S202",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.4900950242573405,
+      "P_dwell": 0.49188564679795876,
+      "I_pinch": 0.6297041298786084,
+      "P_bar_W_half": 0.524961309224286,
+      "P_bar_W_double": 0.40851286929065933,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.4994289418018375
+    },
+    {
+      "seed": 202,
+      "cells": 36,
+      "nu_exact": "1/4",
+      "source": "diag",
+      "id": "C0D_D3_C36_DT36Q_S202",
+      "tag": "D3",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.4880197395049144,
+      "P_dwell": 0.5066585829253972,
+      "I_pinch": 0.8082274636433058,
+      "P_bar_W_half": 0.5261412203624395,
+      "P_bar_W_double": 0.4009890254530846,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.5545086963522863
+    },
+    {
+      "seed": 202,
+      "cells": 48,
+      "nu_exact": "1/2",
+      "source": "diag",
+      "id": "C0D_D4_C48_DT48H_S202",
+      "tag": "D4",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.4815914971190466,
+      "P_dwell": 0.4739786808453639,
+      "I_pinch": 0.5261779546807799,
+      "P_bar_W_half": 0.5168050798944781,
+      "P_bar_W_double": 0.372956554134155,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.5087494386820831
+    }
+  ],
+  "table_s101": [
+    {
+      "seed": 101,
+      "cells": 18,
+      "nu_exact": "1/2",
+      "source": "diag",
+      "id": "C0D_D5_C18_DT36_S101",
+      "tag": "D5",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.4920070312796085,
+      "P_dwell": 0.4203572028829266,
+      "I_pinch": 0.8979208737094372,
+      "P_bar_W_half": 0.5757064881513623,
+      "P_bar_W_double": 0.351221084926854,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        5,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.4259594139080618
+    },
+    {
+      "seed": 101,
+      "cells": 24,
+      "nu_exact": "1/2",
+      "source": "diag",
+      "id": "C0D_D6_C24_DT24H_S101",
+      "tag": "D6",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.2930742022826835,
+      "P_dwell": 0.29738252866340503,
+      "I_pinch": 0.7123349567779526,
+      "P_bar_W_half": 0.31144694699129016,
+      "P_bar_W_double": 0.2525395916449386,
+      "pinched_disk_ids_dwell_end": [
+        3
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.5623642839983504
+    },
+    {
+      "seed": 101,
+      "cells": 36,
+      "nu_exact": "1/2",
+      "source": "diag",
+      "id": "C0D_D7_C36_DT36H_S101",
+      "tag": "D7",
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.42944720483780424,
+      "P_dwell": 0.3401968899174667,
+      "I_pinch": 0.678583513528989,
+      "P_bar_W_half": 0.45210333430381483,
+      "P_bar_W_double": 0.32067953698585594,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        5,
+        6
+      ],
+      "ke_over_e_tot_dwell_last_step_start": 0.58487857499405
+    },
+    {
+      "seed": 101,
+      "cells": 36,
+      "nu_exact": "1",
+      "source": "r2",
+      "id": "S3B0R2_C36_MU50_DT36_S101",
+      "tag": null,
+      "usable": true,
+      "mixable_with_diag": true,
+      "P_bar_W": 0.39283117841499515,
+      "P_dwell": 0.29314441720255785,
+      "I_pinch": 0.5464286273278465,
+      "P_bar_W_half": 0.4109804036986763,
+      "P_bar_W_double": 0.30216577370662906,
+      "pinched_disk_ids_dwell_end": [
+        3,
+        5,
+        6
+      ],
+      "ke_over_e_tot_release_start_r2": 0.5400123276871249
+    }
+  ],
+  "time_pairs_s202_nu050_to_nu025": {
+    "P_bar_W": {
+      "18": {
+        "base": 0.5394280182738233,
+        "fine": 0.5758114303578563,
+        "rel_diff": 0.06318633178473278,
+        "reason": null,
+        "source_tags": {
+          "base": "D0",
+          "fine": "D1"
+        }
+      },
+      "24": {
+        "base": 0.5494049977639727,
+        "fine": 0.5557842272594652,
+        "rel_diff": 0.011477888688831771,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C24_MU50_DT24H_S202",
+          "fine": "D2"
+        }
+      },
+      "36": {
+        "base": 0.4900950242573405,
+        "fine": 0.4880197395049144,
+        "rel_diff": 0.004252460678191846,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C36_MU50_DT36H_S202",
+          "fine": "D3"
+        }
+      }
+    },
+    "P_dwell": {
+      "18": {
+        "base": 0.4946359482578486,
+        "fine": 0.5056105540242986,
+        "rel_diff": 0.0217056500879974,
+        "reason": null,
+        "source_tags": {
+          "base": "D0",
+          "fine": "D1"
+        }
+      },
+      "24": {
+        "base": 0.4954745271324448,
+        "fine": 0.48730106792011935,
+        "rel_diff": 0.016772914632038647,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C24_MU50_DT24H_S202",
+          "fine": "D2"
+        }
+      },
+      "36": {
+        "base": 0.49188564679795876,
+        "fine": 0.5066585829253972,
+        "rel_diff": 0.02915757597974749,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C36_MU50_DT36H_S202",
+          "fine": "D3"
+        }
+      }
+    },
+    "I_pinch": {
+      "18": {
+        "base": 0.7984770207551057,
+        "fine": 1.0260785296168344,
+        "rel_diff": 0.22181685152960104,
+        "reason": null,
+        "source_tags": {
+          "base": "D0",
+          "fine": "D1"
+        }
+      },
+      "24": {
+        "base": 0.8465250323852367,
+        "fine": 0.9889246840284689,
+        "rel_diff": 0.14399443551469976,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C24_MU50_DT24H_S202",
+          "fine": "D2"
+        }
+      },
+      "36": {
+        "base": 0.6297041298786084,
+        "fine": 0.8082274636433058,
+        "rel_diff": 0.2208825383883329,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C36_MU50_DT36H_S202",
+          "fine": "D3"
+        }
+      }
+    },
+    "P_bar_W_half": {
+      "18": {
+        "base": 0.6006877661574205,
+        "fine": 0.6251806990973434,
+        "rel_diff": 0.03917736580045841,
+        "reason": null,
+        "source_tags": {
+          "base": "D0",
+          "fine": "D1"
+        }
+      },
+      "24": {
+        "base": 0.5934213078355604,
+        "fine": 0.5923098487010361,
+        "rel_diff": 0.0018764826162552338,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C24_MU50_DT24H_S202",
+          "fine": "D2"
+        }
+      },
+      "36": {
+        "base": 0.524961309224286,
+        "fine": 0.5261412203624395,
+        "rel_diff": 0.002242574982702789,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C36_MU50_DT36H_S202",
+          "fine": "D3"
+        }
+      }
+    },
+    "P_bar_W_double": {
+      "18": {
+        "base": 0.45983957764779193,
+        "fine": 0.47215964749312306,
+        "rel_diff": 0.026093017289264577,
+        "reason": null,
+        "source_tags": {
+          "base": "D0",
+          "fine": "D1"
+        }
+      },
+      "24": {
+        "base": 0.4615587659820078,
+        "fine": 0.4298160176928325,
+        "rel_diff": 0.07385194358173082,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C24_MU50_DT24H_S202",
+          "fine": "D2"
+        }
+      },
+      "36": {
+        "base": 0.40851286929065933,
+        "fine": 0.4009890254530846,
+        "rel_diff": 0.01876321634756308,
+        "reason": null,
+        "source_tags": {
+          "base": "S3B0R2_C36_MU50_DT36H_S202",
+          "fine": "D3"
+        }
+      }
+    }
+  },
+  "grid_ladders": {
+    "s202_nu1_4_18_24_36": {
+      "P_bar_W": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.5758114303578563,
+          0.5557842272594652,
+          0.4880197395049144
+        ],
+        "d1": -0.020027203098391122,
+        "d2": -0.0677644877545508,
+        "d1_rel": 0.041037690644866724,
+        "d2_rel": 0.13885603853503226,
+        "R": 0.295541274818331,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_dwell": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.5056105540242986,
+          0.48730106792011935,
+          0.5066585829253972
+        ],
+        "d1": -0.018309486104179207,
+        "d2": 0.01935751500527788,
+        "d1_rel": 0.036137720195051314,
+        "d2_rel": 0.038206231291907616,
+        "R": 0.9458593264263039,
+        "ga_ok": true,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "I_pinch": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          1.0260785296168344,
+          0.9889246840284689,
+          0.8082274636433058
+        ],
+        "d1": -0.03715384558836554,
+        "d2": -0.18069722038516312,
+        "d1_rel": 0.04596954107558341,
+        "d2_rel": 0.2235722349381956,
+        "R": 0.2056138191233417,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_half": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.6251806990973434,
+          0.5923098487010361,
+          0.5261412203624395
+        ],
+        "d1": -0.03287085039630733,
+        "d2": -0.0661686283385966,
+        "d1_rel": 0.06247533765490527,
+        "d2_rel": 0.12576210678383162,
+        "R": 0.49677394290389937,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_double": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.47215964749312306,
+          0.4298160176928325,
+          0.4009890254530846
+        ],
+        "d1": -0.04234362980029055,
+        "d2": -0.028826992239747884,
+        "d1_rel": 0.10559797678364322,
+        "d2_rel": 0.07188972867069306,
+        "R": 1.4688882366959308,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": true,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      }
+    },
+    "s101_nu1_2_18_24_36": {
+      "P_bar_W": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.4920070312796085,
+          0.2930742022826835,
+          0.42944720483780424
+        ],
+        "d1": -0.198932828996925,
+        "d2": 0.13637300255512075,
+        "d1_rel": 0.46323000069836046,
+        "d2_rel": 0.3175547564842733,
+        "R": 1.4587405517929997,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_dwell": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.4203572028829266,
+          0.29738252866340503,
+          0.3401968899174667
+        ],
+        "d1": -0.12297467421952157,
+        "d2": 0.042814361254061684,
+        "d1_rel": 0.3614808890503255,
+        "d2_rel": 0.12585171270803985,
+        "R": 2.8722762787417575,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "I_pinch": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.8979208737094372,
+          0.7123349567779526,
+          0.678583513528989
+        ],
+        "d1": -0.18558591693148463,
+        "d2": -0.03375144324896351,
+        "d1_rel": 0.2734901647791896,
+        "d2_rel": 0.04973808319249956,
+        "R": 5.498606846603038,
+        "ga_ok": true,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_half": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.5757064881513623,
+          0.31144694699129016,
+          0.45210333430381483
+        ],
+        "d1": -0.2642595411600721,
+        "d2": 0.14065638731252467,
+        "d1_rel": 0.5845113740799993,
+        "d2_rel": 0.3111155716847758,
+        "R": 1.8787596227174055,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_double": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.351221084926854,
+          0.2525395916449386,
+          0.32067953698585594
+        ],
+        "d1": -0.09868149328191539,
+        "d2": 0.06813994534091733,
+        "d1_rel": 0.3077261935995245,
+        "d2_rel": 0.21248610367029047,
+        "R": 1.448217969477269,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": false,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      }
+    },
+    "s202_nu1_2_18_24_36_r2_reference": {
+      "P_bar_W": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.5394280182738233,
+          0.5494049977639727,
+          0.4900950242573405
+        ],
+        "d1": 0.009976979490149418,
+        "d2": -0.059309973506632196,
+        "d1_rel": 0.020357234814346283,
+        "d2_rel": 0.1210172937309593,
+        "R": 0.16821756780980127,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_dwell": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.4946359482578486,
+          0.4954745271324448,
+          0.49188564679795876
+        ],
+        "d1": 0.000838578874596152,
+        "d2": -0.003588880334486011,
+        "d1_rel": 0.001704824851172364,
+        "d2_rel": 0.007296168037934512,
+        "R": 0.23366030528745696,
+        "ga_ok": true,
+        "sat_ok": true,
+        "ord_ok": false,
+        "sat_only_no_order_proof": true,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": true,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "I_pinch": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.7984770207551057,
+          0.8465250323852367,
+          0.6297041298786084
+        ],
+        "d1": 0.04804801163013095,
+        "d2": -0.21682090250662833,
+        "d1_rel": 0.07630251946956969,
+        "d2_rel": 0.34432186834859435,
+        "R": 0.22160230436575226,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_half": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.6006877661574205,
+          0.5934213078355604,
+          0.524961309224286
+        ],
+        "d1": -0.007266458321860125,
+        "d2": -0.06845999861127439,
+        "d1_rel": 0.013841893096078786,
+        "d2_rel": 0.13040960811461505,
+        "R": 0.10614166621767128,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      },
+      "P_bar_W_double": {
+        "posthoc_amendment": true,
+        "amendment_id": "GC-1",
+        "x": [
+          0.45983957764779193,
+          0.4615587659820078,
+          0.40851286929065933
+        ],
+        "d1": 0.0017191883342158598,
+        "d2": -0.05304589669134846,
+        "d1_rel": 0.004208406793159427,
+        "d2_rel": 0.12985122545455474,
+        "R": 0.032409449956498734,
+        "ga_ok": false,
+        "sat_ok": false,
+        "ord_ok": false,
+        "sat_only_no_order_proof": false,
+        "r_below_one_diag": true,
+        "sat": 0.02,
+        "ladder": "grid",
+        "gc1_form_condition_met": false,
+        "note": "GC-1 식을 진단 칸에 적용한 값 · 관문 아님"
+      }
+    },
+    "s202_nu1_2_36_to_48": {
+      "P_bar_W": {
+        "base": 0.4900950242573405,
+        "fine": 0.4815914971190466,
+        "rel_diff": 0.017657137198566163,
+        "reason": null,
+        "base_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "fine_source": "D4"
+      },
+      "P_dwell": {
+        "base": 0.49188564679795876,
+        "fine": 0.4739786808453639,
+        "rel_diff": 0.03778010842314036,
+        "reason": null,
+        "base_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "fine_source": "D4"
+      },
+      "I_pinch": {
+        "base": 0.6297041298786084,
+        "fine": 0.5261779546807799,
+        "rel_diff": 0.19675125929712398,
+        "reason": null,
+        "base_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "fine_source": "D4"
+      },
+      "P_bar_W_half": {
+        "base": 0.524961309224286,
+        "fine": 0.5168050798944781,
+        "rel_diff": 0.01578202236609828,
+        "reason": null,
+        "base_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "fine_source": "D4"
+      },
+      "P_bar_W_double": {
+        "base": 0.40851286929065933,
+        "fine": 0.372956554134155,
+        "rel_diff": 0.09533634618394309,
+        "reason": null,
+        "base_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "fine_source": "D4"
+      }
+    }
+  },
+  "seed_contrast_nu1_2": {
+    "P_bar_W": {
+      "18": {
+        "base": 0.4920070312796085,
+        "fine": 0.5394280182738233,
+        "rel_diff": 0.08790975883299972,
+        "reason": null,
+        "base_source": "D5",
+        "fine_source": "D0",
+        "denominator": "s202"
+      },
+      "24": {
+        "base": 0.2930742022826835,
+        "fine": 0.5494049977639727,
+        "rel_diff": 0.46656072755896233,
+        "reason": null,
+        "base_source": "D6",
+        "fine_source": "S3B0R2_C24_MU50_DT24H_S202",
+        "denominator": "s202"
+      },
+      "36": {
+        "base": 0.42944720483780424,
+        "fine": 0.4900950242573405,
+        "rel_diff": 0.12374706213644622,
+        "reason": null,
+        "base_source": "D7",
+        "fine_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "denominator": "s202"
+      }
+    },
+    "P_dwell": {
+      "18": {
+        "base": 0.4203572028829266,
+        "fine": 0.4946359482578486,
+        "rel_diff": 0.1501685141092925,
+        "reason": null,
+        "base_source": "D5",
+        "fine_source": "D0",
+        "denominator": "s202"
+      },
+      "24": {
+        "base": 0.29738252866340503,
+        "fine": 0.4954745271324448,
+        "rel_diff": 0.399802588471088,
+        "reason": null,
+        "base_source": "D6",
+        "fine_source": "S3B0R2_C24_MU50_DT24H_S202",
+        "denominator": "s202"
+      },
+      "36": {
+        "base": 0.3401968899174667,
+        "fine": 0.49188564679795876,
+        "rel_diff": 0.3083821572512726,
+        "reason": null,
+        "base_source": "D7",
+        "fine_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "denominator": "s202"
+      }
+    },
+    "I_pinch": {
+      "18": {
+        "base": 0.8979208737094372,
+        "fine": 0.7984770207551057,
+        "rel_diff": 0.12454190962225706,
+        "reason": null,
+        "base_source": "D5",
+        "fine_source": "D0",
+        "denominator": "s202"
+      },
+      "24": {
+        "base": 0.7123349567779526,
+        "fine": 0.8465250323852367,
+        "rel_diff": 0.15851873302456213,
+        "reason": null,
+        "base_source": "D6",
+        "fine_source": "S3B0R2_C24_MU50_DT24H_S202",
+        "denominator": "s202"
+      },
+      "36": {
+        "base": 0.678583513528989,
+        "fine": 0.6297041298786084,
+        "rel_diff": 0.07762277763654409,
+        "reason": null,
+        "base_source": "D7",
+        "fine_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "denominator": "s202"
+      }
+    },
+    "P_bar_W_half": {
+      "18": {
+        "base": 0.5757064881513623,
+        "fine": 0.6006877661574205,
+        "rel_diff": 0.04158779221668289,
+        "reason": null,
+        "base_source": "D5",
+        "fine_source": "D0",
+        "denominator": "s202"
+      },
+      "24": {
+        "base": 0.31144694699129016,
+        "fine": 0.5934213078355604,
+        "rel_diff": 0.4751672329946172,
+        "reason": null,
+        "base_source": "D6",
+        "fine_source": "S3B0R2_C24_MU50_DT24H_S202",
+        "denominator": "s202"
+      },
+      "36": {
+        "base": 0.45210333430381483,
+        "fine": 0.524961309224286,
+        "rel_diff": 0.13878732325650897,
+        "reason": null,
+        "base_source": "D7",
+        "fine_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "denominator": "s202"
+      }
+    },
+    "P_bar_W_double": {
+      "18": {
+        "base": 0.351221084926854,
+        "fine": 0.45983957764779193,
+        "rel_diff": 0.23620953480462015,
+        "reason": null,
+        "base_source": "D5",
+        "fine_source": "D0",
+        "denominator": "s202"
+      },
+      "24": {
+        "base": 0.2525395916449386,
+        "fine": 0.4615587659820078,
+        "rel_diff": 0.45285495529992176,
+        "reason": null,
+        "base_source": "D6",
+        "fine_source": "S3B0R2_C24_MU50_DT24H_S202",
+        "denominator": "s202"
+      },
+      "36": {
+        "base": 0.32067953698585594,
+        "fine": 0.40851286929065933,
+        "rel_diff": 0.21500750382066777,
+        "reason": null,
+        "base_source": "D7",
+        "fine_source": "S3B0R2_C36_MU50_DT36H_S202",
+        "denominator": "s202"
+      }
+    }
+  },
+  "q4_rule": {
+    "rule": "D4 (48c s202 ν=1/2) P_bar_W 와 r2 36c s202 ν=1/2 (S3B0R2_C36_MU50_DT36H_S202) P_bar_W 의 상대 차 |P48 − P36| / |P48| ≤ 0.05 (+1e-12) 면 C-2 조건 충족 · 넘으면 C-3 을 1저자에게 다시 올림 · P_dwell 은 C-1 그대로 (정보만) · 진단 전에 고정 (1저자 12-15 Q4)",
+    "threshold": 0.05,
+    "tolerance": 1e-12,
+    "denominator": "48c",
+    "p36_source": "S3B0R2_C36_MU50_DT36H_S202",
+    "p36": 0.4900950242573405,
+    "p48": 0.4815914971190466,
+    "rel_diff_P_bar_W_36_to_48": 0.017657137198566163,
+    "outcome": "C2_CONDITION_MET",
+    "reason": null,
+    "rel_diff_P_dwell_36_to_48_info": 0.03778010842314036
+  },
+  "notes": [
+    "판정 아님 · 개발 자료 · 관문 · verdict 없음",
+    "시간쌍 = ν 1/2 → 1/4 · 세밀 (ν=1/4) 분모 (r2 시간쌍과 같은 꼴)",
+    "ν 를 맞춘 칸은 물리 dt 가 서로 다르다 (계획 §5-2 ⚠) — ν=1/4 칸이 '시간 오차는 주로 ν 로 정해진다' 가정을 본다",
+    "r2 칸과 섞는 비교는 D0 재생이 비트 같을 때만 (r2_cells_mixable)",
+    "s101 은 C 판정 밖 (계획 §6) · 여기서는 같은 모양인지만 본다"
+  ],
+  "wall_s": 42847.66,
+  "env": {
+    "python_version": "3.10.20",
+    "python_implementation": "CPython",
+    "numpy_version": "1.26.4",
+    "machine": "x86_64",
+    "system": "Linux",
+    "os_cpu_count": 152,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "BLIS_NUM_THREADS": "1"
+    },
+    "blas_lapack": {
+      "blas": {
+        "name": "openblas64",
+        "version_parts": [
+          "0",
+          "3",
+          "23",
+          "dev"
+        ]
+      },
+      "lapack": {
+        "name": "dep139863411681952",
+        "version_parts": [
+          "1",
+          "26",
+          "4"
+        ]
+      }
+    },
+    "r2_reference_env": {
+      "python_version": "3.10.20",
+      "numpy_version": "1.26.4"
+    },
+    "same_python_numpy_as_r2": true
+  },
+  "code_sha256": {
+    "files": {
+      "docs/reviews/suyoung_floor_contact_20261123/material_floor.py": "4b64bcfe6d0975e3bb18d450cfab77c8c3db750dc06f17965c21c5057f3dd72b",
+      "docs/reviews/suyoung_next_registrations_20261125/driver/driver.py": "d45c53f5d8dd43e629fa97eb322cb97446ba894d96c900c4e8976514217d3179",
+      "docs/reviews/suyoung_u6a_gates_20261123/gap_kernel.py": "95036c52c76fd468ec6f72f586f86fa7a4b4b1bdf2f5c49d55faa56d8c3a4297",
+      "docs/reviews/suyoung_u6b_setting2_20261123/setting2_u6b.py": "8b25718d07a8e3dd676cee286a14fac4312ab74e1514ea29f73ea853f7268e08",
+      "scripts/coating_mpm_cluster_pilot.py": "b11b4d57306b8f59a35e4e2dbe990f0389c38f03d2a308d349845af87bd38a09",
+      "scripts/coating_mpm_cluster_stage2b.py": "55a8a084b67f3cc7e2c52cf9ef89d0009f3f678dad46acf037b5adde11b3e591",
+      "scripts/coating_mpm_cluster_stage2c.py": "d2824f1260900082f7482e7460023ec747e0d155341259f306c9cb60bd8e6742",
+      "scripts/coating_mpm_impact_pilot.py": "793931b45c6ba1d7ec987e4b3ce44228186cd9fed32815ad7b85062ec440a4e8",
+      "scripts/coating_mpm_stage3a.py": "4a06dcd79bce0d3c9e1cf6478b5929fcf4e512a493df30660eb155001446e6e2",
+      "scripts/coating_mpm_stage3b.py": "b31cb64b7c203875c8120d7838481b19e4878428aa1748cbe194aebffec44a31",
+      "scripts/coating_mpm_stage3b0_c0_diag.py": "d3bd6cedc796262d6ee365cca4f9ed2395be06b94a62eb4ff159510a667a83df",
+      "scripts/coating_mpm_stage3b_r2.py": "ab689901ba368029b46a0361c4f23953e4b2e87e43859efc3e6432331de84c33",
+      "scripts/dem_suyoung_sf2d_dev.py": "6e8073230f14142f3f802e1fed316bea22610502a98292e2ef794a123ea7e5f4",
+      "scripts/suyoung_multicontact_dev.py": "acf5c061032672adb8301fc6b45750c188f8fdc2892350cb7956b64c433f2645",
+      "scripts/suyoung_u6_first_dev.py": "5db0f1bda90c824a23479401b7744cf8d31fc64f373441abca692dce6717bda5",
+      "scripts/suyoung_u6b_dev.py": "50f1a3aec71b750105852dfec281fc7ca9b84f5d4a594ee8fcc10073d4dba762"
+    },
+    "frozen_pins_ok": true
+  }
+}
