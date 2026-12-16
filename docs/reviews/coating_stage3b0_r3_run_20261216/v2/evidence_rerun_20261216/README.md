@@ -1,7 +1,7 @@
 # 코팅 3B-0 r3 도구 v2 — 두 창 증거 다시 돌리기 (2026-12-16 · DEVELOPMENT_DATA_ONLY · 판정 아님)
 
 - 무엇: 두 창 재확인 (COAT3B0R3-TOOL-RECHECK-1216) 의 증거 스크립트를 **v2 도구**로 다시 돌려, 결함 줄이 기대 부류 · 판정으로 바뀌고 나머지 줄은 그대로인지 줄마다 대조한다 (계획 `docs/reviews/coating_stage3b0_r3_tool_v2_plan_20261216.md` §5-5 · §7).
-- 대상 지문: 도구 v2 `dfdd2cb79` (도구 sha256 `839367a18b3e…` · 실행기 md5 `72a75c3b…` · 생성기 `0899f7bcb2d5…`) + 시험 `e23334627` (시험 sha256 `dbc880d2d502…` · 뒤 커밋 `5a22a3a10` 의 시험 보강 둘 이전 판 — 보강은 하위 시험 두 개를 더할 뿐 아래 출력과 무관).
+- 대상 지문: 도구 v2 `5e49b91a4` (도구 sha256 `839367a18b3e…` · 실행기 md5 `72a75c3b…` · 생성기 `0899f7bcb2d5…`) + 시험 `8c52c88a8` (시험 sha256 `dbc880d2d502…` · 뒤 커밋 `dc7c6889d` 의 시험 보강 둘 이전 판 — 보강은 하위 시험 두 개를 더할 뿐 아래 출력과 무관).
 - 환경: 이 컨테이너 Python 3.11.18 · NumPy 2.4.6 · 수치 스레드 1 · `PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 USER=reviewer` · 서버 접속 0 · 실제 제출 0 (가짜 Slurm 만) · **s404 적분 0** (trace51 · mutant 의 가벼운 시험은 v2 의 test_51 = 동결 코어 대역 · test_51b = s202 · s101 만).
 - 실행: Codex 명령록 (판정문 `docs/reviews/codex_review_coat3b0r3_tool_recheck_20261216.md` '실행과 증거') 그대로 — `scope.txt` 사본 (리포 밖 작업 폴더) 에서 `python3 -I -B <증거>/<이름>.py`.  `controls` · `q5_bundle` · `q5_relay` 는 같은 폴더의 `q5_runner.py` 를 불러 와서 `-I` 로는 `ModuleNotFoundError` → Codex 명령록대로 `python3 -B` 로 다시 돌린 값이 아래 표다 (증거 스크립트는 반입 때 모두 읽었다).  mutant 는 v1 변이 목록 (`HEAD` 의 3 회차 판) 을 둔 사본에서 돌렸다 — 4 회차 목록에는 S9 변이가 들어 있어 mutant 의 첫 단언 (`not any(cut == row[2])`) 에서 멈추기 때문.
 - 출력: `codex/<이름>.txt` (표준 출력 그대로) · `codex/rc.txt` · `agy/verify_output_v2_adapted.txt` · `agy/adaptation.diff`.
@@ -53,5 +53,5 @@
 ## 3. 변이 하네스 (참고 · 같은 v2 판)
 
 - 4 회차 (`mutation/mutation_results_round4_20261216.jsonl`): 128 개 = 옛 49 (v2 글로 옮긴 일곱 포함) + Codex S9 + agy N01–N07 + R3T 항목별 V01–V42 + v2 검사별 W01–W29 → 잡힘 125 · 살아남음 3 (N07 · V06 · W19 — 각각 두 번째 층이 같은 입력을 잡아 시험이 그 검사 하나를 가르지 못함).
-- 시험 보강 (`5a22a3a10` · 도구 무변경): test_60 에 실행기 핀만 보는 변조 (실린 재생 기준) · test_70 에 TECH-도구로 닫힌 핀으로 되돌아가기 (엇갈림 규칙만 봄) · V06 을 두 층 모두 끄는 변이로.
+- 시험 보강 (`dc7c6889d` · 도구 무변경): test_60 에 실행기 핀만 보는 변조 (실린 재생 기준) · test_70 에 TECH-도구로 닫힌 핀으로 되돌아가기 (엇갈림 규칙만 봄) · V06 을 두 층 모두 끄는 변이로.
 - 5 회차 (`mutation/mutation_results_round5_20261216.jsonl` · 최종): **128 / 128 잡힘** · 적용 안 됨 0.
