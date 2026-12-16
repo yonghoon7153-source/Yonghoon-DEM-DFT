@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from flask import Flask, abort, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, abort, jsonify, render_template, request, send_from_directory
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
@@ -259,9 +259,34 @@ def _inject():
     }
 
 
+def _load_page_snapshot_or_503():
+    """Codex 6.3 R11 P0-1: Apply identical strict generation/manifest validation to SSR HTML routes.
+    If release artifacts exist on disk yet fail strict validation, return HTTP 503 (no-store) without leaking any snapshot price.
+    """
+    snap = C.load_snapshot_strict()
+    if snap is not None:
+        return snap, None
+    if C.has_release_artifacts():
+        resp = Response(
+            "<!doctype html><html lang=\"ko\"><head><meta charset=\"utf-8\">"
+            "<title>데이터 일시 점검 — 국장 반등 데스크</title></head>"
+            "<body style=\"font-family:sans-serif;padding:48px 24px;text-align:center;\">"
+            "<h1>최신 시세 데이터를 점검 중입니다</h1>"
+            "<p>일시적인 세대 정합성 점검 중입니다. 잠시 후 새로고침해 주세요.</p>"
+            "</body></html>",
+            status=503,
+            mimetype="text/html",
+        )
+        resp.headers["Cache-Control"] = "no-store"
+        return None, resp
+    return C._empty_snapshot(), None
+
+
 @app.route("/")
 def home():
-    snap = C.load_snapshot()
+    snap, err_resp = _load_page_snapshot_or_503()
+    if err_resp is not None:
+        return err_resp
     briefing = _sanitize_public_briefing(C.load_briefing())
     return render_template(
         "home.html",
@@ -276,7 +301,9 @@ def home():
 
 @app.route("/screener")
 def screener():
-    snap = C.load_snapshot()
+    snap, err_resp = _load_page_snapshot_or_503()
+    if err_resp is not None:
+        return err_resp
     sec_by_mkt = (snap.get("meta") or {}).get("sectors_by_market") or {}
     sectors = sec_by_mkt.get("ALL") or [s["sector"] for s in snap.get("sectors", [])]
     return render_template(
@@ -291,7 +318,9 @@ def screener():
 
 
 def _render_comic_for_date(req_date: str | None):
-    snap = C.load_snapshot()
+    snap, err_resp = _load_page_snapshot_or_503()
+    if err_resp is not None:
+        return err_resp
     if req_date and not _DATE_RE.match(req_date):
         abort(400)
     raw_briefing = C.load_briefing(target_date=req_date)
@@ -333,7 +362,9 @@ def comic_by_date(date_str: str):
 
 @app.route("/guide")
 def guide():
-    snap = C.load_snapshot()
+    snap, err_resp = _load_page_snapshot_or_503()
+    if err_resp is not None:
+        return err_resp
     runs = [] if app.config.get("STATIC_FREEZE") else C.recent_run_logs()
     return render_template(
         "guide.html",
@@ -348,7 +379,9 @@ def guide():
 
 @app.route("/faq")
 def faq():
-    snap = C.load_snapshot()
+    snap, err_resp = _load_page_snapshot_or_503()
+    if err_resp is not None:
+        return err_resp
     return render_template(
         "faq.html",
         active="faq",
@@ -523,21 +556,44 @@ def api_snapshot():
     return jsonify(snap)
 
 
+def _guard_active_release_api(rel_tag: str | None = None):
+    """Codex 6.3 R11 P0-1: Reject unpinned active-release API reads with HTTP 503 (no-store) when active artifacts fail strict verification."""
+    if not (rel_tag and str(rel_tag).strip()):
+        if C.load_snapshot_strict() is None and C.has_release_artifacts():
+            resp = jsonify({"error": "release-unavailable"})
+            resp.status_code = 503
+            resp.headers["Cache-Control"] = "no-store"
+            return resp
+    return None
+
+
 @app.route("/api/stocks.json")
 def api_stocks():
-    return jsonify(C.load_stocks_index(release_tag=request.args.get("r")))
+    rel_tag = request.args.get("r")
+    blocked = _guard_active_release_api(rel_tag)
+    if blocked is not None:
+        return blocked
+    return jsonify(C.load_stocks_index(release_tag=rel_tag))
 
 
 @app.route("/api/featured_details.json")
 def api_featured_details():
-    return jsonify(C.load_featured_details(release_tag=request.args.get("r")))
+    rel_tag = request.args.get("r")
+    blocked = _guard_active_release_api(rel_tag)
+    if blocked is not None:
+        return blocked
+    return jsonify(C.load_featured_details(release_tag=rel_tag))
 
 
 @app.route("/api/details/<bucket>.json")
 def api_detail_shard(bucket: str):
     if not re.match(r"^\d{2}$", bucket):
         abort(404)
-    return jsonify(C.load_detail_shard(bucket, release_tag=request.args.get("r")))
+    rel_tag = request.args.get("r")
+    blocked = _guard_active_release_api(rel_tag)
+    if blocked is not None:
+        return blocked
+    return jsonify(C.load_detail_shard(bucket, release_tag=rel_tag))
 
 
 @app.route("/api/briefing.json")
@@ -557,11 +613,17 @@ def api_briefing_by_date(date_str: str):
 
 @app.route("/api/release.json")
 def api_release():
+    blocked = _guard_active_release_api(None)
+    if blocked is not None:
+        return blocked
     return jsonify(C.load_release_meta())
 
 
 @app.route("/api/palette.json")
 def api_palette():
+    blocked = _guard_active_release_api(None)
+    if blocked is not None:
+        return blocked
     return jsonify({"items": C.palette_items(C.load_snapshot(), C.load_stocks_index())})
 
 

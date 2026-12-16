@@ -76,11 +76,28 @@ def _promote_release(
 
     # Strict schema checks for snapshot & briefing
     snap_check = parsed["snapshot.json"]
+    # Codex 6.3 R11 P1-3: Single source of truth — reject any divergence between caller snapshot arg and staged snapshot.json!
+    if snapshot is not None:
+        try:
+            norm_snapshot_arg = json.loads(json.dumps(snapshot, ensure_ascii=False))
+        except Exception as exc:
+            raise RuntimeError(f"릴리스 검증 실패: snapshot 인자 직렬화 오류: {exc}") from exc
+        if norm_snapshot_arg != snap_check:
+            raise RuntimeError("릴리스 검증 실패: 전달된 snapshot 인자와 스테이징 snapshot.json 불일치")
     snap_meta = snap_check.get("meta") or {}
     snap_tabs = snap_check.get("tabs") or {}
-    analyzed_cnt = int(snap_meta.get("analyzed_count", 0))
-    if analyzed_cnt <= 0:
-        raise RuntimeError("릴리스 검증 실패: analyzed_count == 0")
+    # Codex 6.3 R11 P1-1: Enforce identical strict positive-int typing at promotion as Flask & client!
+    raw_analyzed = snap_meta.get("analyzed_count")
+    if type(raw_analyzed) is not int or raw_analyzed <= 0:
+        raise RuntimeError(
+            f"릴리스 검증 실패: snapshot.meta.analyzed_count 엄격 양의 정수 오류 ({raw_analyzed!r})"
+        )
+    analyzed_cnt = raw_analyzed
+    snap_as_of = str(snap_meta.get("as_of_date") or "").strip()
+    if not snap_as_of or snap_as_of != as_of_date:
+        raise RuntimeError(
+            f"릴리스 검증 실패: snapshot.meta.as_of_date 불일치 (got={snap_as_of!r} expected={as_of_date!r})"
+        )
 
     # Codex 6.3 R6 P0-3: Inspect previous active release UNCONDITIONALLY so a 4,418 -> 499 collapse CANNOT bypass promotion guards!
     prev_analyzed = 0
@@ -99,7 +116,12 @@ def _promote_release(
 
     is_full_market_context = analyzed_cnt >= 500 or prev_analyzed >= 500 or prev_corp_liq >= 500
     if is_full_market_context:
-        corp_liq = int(snap_meta.get("corp_liquid_count", 0))
+        raw_corp_liq = snap_meta.get("corp_liquid_count")
+        if type(raw_corp_liq) is not int or raw_corp_liq < 0:
+            raise RuntimeError(
+                f"릴리스 검증 실패: snapshot.meta.corp_liquid_count 엄격 정수 오류 ({raw_corp_liq!r})"
+            )
+        corp_liq = raw_corp_liq
         top30_n = len(snap_tabs.get("top30") or [])
         top100_n = len(snap_tabs.get("top100") or [])
         if analyzed_cnt < 500 or corp_liq < 500 or top30_n < 10 or top100_n < 30:
@@ -123,11 +145,16 @@ def _promote_release(
         if list_key in brief_check and not isinstance(brief_check[list_key], list):
             raise RuntimeError(f"릴리스 검증 실패: briefing.json {list_key} 형식 오류")
 
-    # Codex 6.3 R6/R10 P0-2/P0-A: Enforce release_tag format & run_id equality across snapshot, stocks_index, featured_details, AND all 64 detail shards!
+    # Codex 6.3 R6/R10/R11 P0-2/P0-A/P1-1: Strictly require meta.run_id == run_id & run<N>_... release_tag across all artifacts!
     expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
-    if is_full_market_context and not expected_rel_tag:
-        raise RuntimeError("릴리스 검증 실패: snapshot.meta.release_tag 누락")
-    if "run_id" in snap_meta and snap_meta.get("run_id") is not None:
+    if is_full_market_context:
+        if "run_id" not in snap_meta or type(snap_meta.get("run_id")) is not int or snap_meta.get("run_id") != run_id:
+            raise RuntimeError(
+                f"릴리스 검증 실패: snapshot.meta.run_id 누락/불일치 (got={snap_meta.get('run_id')!r} expected={run_id})"
+            )
+        if not expected_rel_tag:
+            raise RuntimeError("릴리스 검증 실패: snapshot.meta.release_tag 누락")
+    elif "run_id" in snap_meta:
         if type(snap_meta.get("run_id")) is not int or snap_meta.get("run_id") != run_id:
             raise RuntimeError(
                 f"릴리스 검증 실패: snapshot.meta.run_id 불일치 (got={snap_meta.get('run_id')!r} expected={run_id})"
@@ -153,7 +180,28 @@ def _promote_release(
             raise RuntimeError(
                 f"릴리스 검증 실패: stocks_index 세대 태그 불일치/누락 (got={idx_rel_tag!r} expected={expected_rel_tag!r})"
             )
-    index_codes = {str(it.get("code", "")) for it in items_list if isinstance(it, dict) and it.get("code")}
+    if is_full_market_context or ("count" in stocks_check):
+        raw_idx_cnt = stocks_check.get("count")
+        if type(raw_idx_cnt) is not int or raw_idx_cnt != len(items_list):
+            raise RuntimeError(
+                f"릴리스 검증 실패: stocks_index.count 엄격 정수/길이 불일치 (count={raw_idx_cnt!r} len={len(items_list)})"
+            )
+    if stocks_check.get("as_of_date") and str(stocks_check.get("as_of_date")).strip() != as_of_date:
+        raise RuntimeError(
+            f"릴리스 검증 실패: stocks_index.as_of_date 불일치 ({stocks_check.get('as_of_date')!r} != {as_of_date!r})"
+        )
+    if len(items_list) != analyzed_cnt:
+        raise RuntimeError(
+            f"릴리스 검증 실패: stocks_index items 길이({len(items_list)}) != analyzed_count({analyzed_cnt})"
+        )
+    index_codes: set[str] = set()
+    for it in items_list:
+        if not isinstance(it, dict) or not str(it.get("code") or "").strip():
+            raise RuntimeError("릴리스 검증 실패: stocks_index 항목 code 누락/형식 오류")
+        cd_i = str(it["code"]).strip()
+        if cd_i in index_codes:
+            raise RuntimeError(f"릴리스 검증 실패: stocks_index 중복 코드 검출 ({cd_i})")
+        index_codes.add(cd_i)
     if len(index_codes) != analyzed_cnt:
         raise RuntimeError(f"릴리스 검증 실패: stocks_index({len(index_codes)}) != analyzed_count({analyzed_cnt})")
 
@@ -207,8 +255,8 @@ def _promote_release(
         extra = sorted(shard_codes - index_codes)[:5]
         raise RuntimeError(f"릴리스 검증 실패: 샤드↔색인 코드 불일치 missing={missing} extra={extra}")
 
-    # Codex 6.3 R8/R9/R10 P0-B & P1-B: Fail-closed closing verification!
-    # Strictly require exact bool for is_intraday_snapshot (blocking string "false" bypass),
+    # Codex 6.3 R8/R9/R10/R11 P0-B, P1-B & P1-2: Fail-closed closing & intraday-consistency verification!
+    # Strictly require exact bool for is_intraday_snapshot, reject contradictions with quotes_updated_at OR post-15:35 DB observations,
     # verify >=500 ANALYZED-INTERSECTION closing observations, cross-check chart[-1] date/volume/close,
     # AND detect unresolved INT32_MAX (2,147,483,647) volume caps across ALL symbols (including <25-bar symbols),
     # daily_ohlcv, last_vol, and chart[-1].v!
@@ -219,6 +267,40 @@ def _promote_release(
             raise RuntimeError(
                 f"릴리스 검증 실패: is_intraday_snapshot 불리언 타입 오류 ({raw_intraday!r})"
             )
+        q_upd = str(snap_meta.get("quotes_updated_at") or "").strip()
+        if q_upd and len(q_upd) >= 16:
+            expected_intraday = (q_upd[:10] == as_of_date and q_upd[11:16] < "15:35")
+            if raw_intraday is not expected_intraday:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: quotes_updated_at({q_upd})와 is_intraday_snapshot({raw_intraday}) 모순"
+                )
+        if raw_intraday is True:
+            if not q_upd or len(q_upd) < 16 or q_upd[:10] != as_of_date or q_upd[11:16] >= "15:35":
+                raise RuntimeError(
+                    f"릴리스 검증 실패: 장중 플래그(is_intraday_snapshot=True)에 유효한 장중 관측 시각 누락/모순 ({q_upd!r})"
+                )
+            if not db_path.exists():
+                raise RuntimeError(f"릴리스 검증 실패: 장중/마감 일관성 검증용 SQLite DB 부재 ({db_path})")
+            try:
+                with db.get_conn(db_path) as conn:
+                    post_close_cnt = int(
+                        conn.execute(
+                            """
+                            SELECT COUNT(*) FROM symbols
+                            WHERE substr(updated_at, 1, 10) = ?
+                              AND substr(updated_at, 12, 5) >= '15:35'
+                              AND close > 0 AND volume > 0
+                            """,
+                            (as_of_date,),
+                        ).fetchone()[0]
+                    )
+            except Exception as exc:
+                raise RuntimeError(f"릴리스 검증 실패: 장중/마감 관측 시세 조회 실패: {exc}") from exc
+            if post_close_cnt >= 500:
+                raise RuntimeError(
+                    f"릴리스 검증 실패: DB에 {as_of_date} 15:35 이후 마감 관측 시세({post_close_cnt}건)가 존재하나 "
+                    f"is_intraday_snapshot=True로 모순 표기됨"
+                )
     if is_full_market_context and raw_intraday is False:
         if not db_path.exists():
             raise RuntimeError(f"릴리스 검증 실패: 마감 검증용 SQLite DB 부재 ({db_path})")
@@ -388,12 +470,12 @@ def _promote_release(
     }
     (stage_dir / "current.json").write_text(json.dumps(pointer, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Phase 1 (DB Staging — ZERO live mutation): stage BOTH top30 & top100 for run_id in ONE single SQLite transaction!
-    has_tabs = bool(snapshot and snapshot.get("tabs"))
+    # Phase 1 (DB Staging — ZERO live mutation): ALWAYS read verified snap_tabs from staged snapshot.json (P1-3 single source of truth!)
+    has_tabs = bool(isinstance(snap_tabs, dict) and ("top30" in snap_tabs or "top100" in snap_tabs))
     if has_tabs:
         tabs_bundle = {
-            "top30": list(snapshot["tabs"].get("top30", [])),
-            "top100": list(snapshot["tabs"].get("top100", [])),
+            "top30": list(snap_tabs.get("top30", [])),
+            "top100": list(snap_tabs.get("top100", [])),
         }
         db.stage_release_rankings(run_id, as_of_date, tabs_bundle, db_path=db_path)
 

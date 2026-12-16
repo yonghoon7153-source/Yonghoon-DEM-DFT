@@ -508,3 +508,107 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     ):
         (tmp_path / "current_release.json").write_text(bad_ptr, encoding="utf-8")
         assert client.get("/api/snapshot.json").status_code == 503
+
+
+def test_codex63_r11_manifest_sha256_ssr_and_freeze_generation_guards(monkeypatch, tmp_path):
+    """gpt-6.3-astra R11 P0-1: 외부 포인터 부재 시 latest/current.json·release.json·SHA-256 교차 검증,
+    정적 빌드(freeze.build_dist) 사전 68/68 SHA-256 차단, SSR 홈/스크리너 손상 스냅샷 가격 비노출(503)."""
+    import hashlib
+    import json
+    import content as C
+    import freeze as F
+
+    latest = tmp_path / "latest"
+    (latest / "details").mkdir(parents=True)
+    snap_106 = {
+        "meta": {
+            "run_id": 106, "release_tag": "run106_20261216170000", "as_of_date": "2026-12-16",
+            "analyzed_count": 1, "corp_liquid_count": 1, "confirmed_5_5_count": 1, "fin_and_rebound_count": 1,
+            "market_counts": {"KOSPI": 1, "KOSDAQ": 0, "ETF": 0},
+        },
+        "macro": {"updated_at": "", "indices": [], "breadth": {}},
+        "sectors": [],
+        "tabs": {"top30": [{"code": "005930", "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": 70000, "change_1d": 1.2, "dd_5y": -25.0, "dd_1y": -10.0, "dd_6m": -8.0, "dd_3m": -5.0, "dd_1m": -2.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5}], "weekly_surge": [], "weekly_changes": [], "top100": [], "watch_candidates": [], "etf_rebound": []},
+    }
+    snap_103 = {
+        "meta": {
+            "run_id": 103, "release_tag": "run103_20261216154807", "as_of_date": "2026-12-16",
+            "analyzed_count": 1, "corp_liquid_count": 1, "confirmed_5_5_count": 0, "fin_and_rebound_count": 0,
+            "market_counts": {"KOSPI": 0, "KOSDAQ": 1, "ETF": 0},
+        },
+        "macro": {"updated_at": "", "indices": [], "breadth": {}},
+        "sectors": [],
+        "tabs": {"top30": [{"code": "261780", "name": "아리바이오랩", "market": "KOSDAQ", "sector": "바이오", "close": 4510, "change_1d": 0.5, "dd_5y": -30.0, "dd_1y": -20.0, "dd_6m": -12.0, "dd_3m": -8.0, "dd_1m": -4.0, "ret_1w": 1.0, "fin_score": 2, "rebound_score": 3}], "weekly_surge": [], "weekly_changes": [], "top100": [], "watch_candidates": [], "etf_rebound": []},
+    }
+
+    def _sha(p):
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    # Write clean run_106 files first to compute genuine 68/68 SHA-256 hashes
+    (latest / "snapshot.json").write_text(json.dumps(snap_106), encoding="utf-8")
+    (latest / "stocks_index.json").write_text(json.dumps({"as_of_date": "2026-12-16", "release_tag": "run106_20261216170000", "count": 1, "items": [{"code": "005930"}]}), encoding="utf-8")
+    (latest / "featured_details.json").write_text(json.dumps({"005930": {"code": "005930", "release_tag": "run106_20261216170000"}}), encoding="utf-8")
+    (latest / "briefing.json").write_text(json.dumps({"date": "2026-12-16", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+    shard_hashes = {}
+    for bi in range(64):
+        bname = f"{bi:02d}.json"
+        sp = latest / "details" / bname
+        sp.write_text("{}", encoding="utf-8")
+        shard_hashes[bname] = _sha(sp)
+    rel_manifest = {
+        "run_id": 106,
+        "release_dir": "run_106_20261216_170000",
+        "as_of_date": "2026-12-16",
+        "promoted_at": "2026-12-16 17:00:00",
+        "analyzed_count": 1,
+        "shard_count": 64,
+        "checksums": {fn: _sha(latest / fn) for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")},
+        "shard_checksums": shard_hashes,
+    }
+    (latest / "release.json").write_text(json.dumps(rel_manifest), encoding="utf-8")
+    (latest / "current.json").write_text(
+        json.dumps({"run_id": 106, "release_dir": "run_106_20261216_170000", "as_of_date": "2026-12-16", "analyzed_count": 1}),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(C, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(C, "LATEST_DIR", latest)
+    monkeypatch.setattr(F, "STAGING", tmp_path / "dist_staging")
+    monkeypatch.setattr(F, "DIST", tmp_path / "dist_out")
+
+    client = web_app.app.test_client()
+    # Baseline valid run_106 without external pointer -> 200!
+    assert client.get("/api/snapshot.json").status_code == 200
+    assert client.get("/").status_code == 200
+
+    # Fault A (R11 P0-1): Overwrite snapshot.json with old-gen run_103 while current.json & release.json declare 106!
+    (latest / "snapshot.json").write_text(json.dumps(snap_103), encoding="utf-8")
+    r_api = client.get("/api/snapshot.json")
+    assert r_api.status_code == 503 and "no-store" in (r_api.headers.get("Cache-Control") or "")
+    assert client.get("/api/release.json").status_code == 503
+    r_home = client.get("/")
+    assert r_home.status_code == 503 and "no-store" in (r_home.headers.get("Cache-Control") or "")
+    assert "4,510" not in r_home.get_data(as_text=True)
+    try:
+        F.build_dist()
+        assert False, "Expected freeze.build_dist() to abort on mismatched manifest/SHA-256!"
+    except SystemExit:
+        pass
+
+    # Fault B (R11 P0-1 SSR leak): Tamper snapshot.json with fake price 987,654,321 (even keeping run_id=106!) -> SHA-256 catches it and SSR returns 503 with ZERO leak!
+    snap_tampered = json.loads(json.dumps(snap_106))
+    snap_tampered["tabs"]["top30"][0]["close"] = 987654321
+    (latest / "snapshot.json").write_text(json.dumps(snap_tampered), encoding="utf-8")
+    assert client.get("/api/snapshot.json").status_code == 503
+    r_home2 = client.get("/")
+    assert r_home2.status_code == 503 and "987,654,321" not in r_home2.get_data(as_text=True) and "987654321" not in r_home2.get_data(as_text=True)
+    assert client.get("/screener").status_code == 503
+
+    # Fault C (R11 P0-1): Missing meta.run_id without external pointer -> 503!
+    (latest / "release.json").unlink()
+    (latest / "current.json").unlink()
+    snap_no_rid = json.loads(json.dumps(snap_106))
+    del snap_no_rid["meta"]["run_id"]
+    (latest / "snapshot.json").write_text(json.dumps(snap_no_rid), encoding="utf-8")
+    assert client.get("/api/snapshot.json").status_code == 503
+    assert client.get("/").status_code == 503

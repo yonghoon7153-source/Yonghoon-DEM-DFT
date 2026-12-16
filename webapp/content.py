@@ -103,12 +103,135 @@ def _strict_pos_int(v: Any) -> int | None:
     return None
 
 
+def _empty_snapshot() -> dict[str, Any]:
+    return {
+        "meta": {
+            "generated_at": "아직 수집 전",
+            "as_of_date": "-",
+            "prev_compare_date": "-",
+            "total_symbols_db": 0,
+            "analyzed_count": 0,
+            "corp_liquid_count": 0,
+            "market_counts": {},
+            "confirmed_5_5_count": 0,
+            "fin_and_rebound_count": 0,
+            "surge_warn_count": 0,
+        },
+        "macro": {"updated_at": "", "indices": [], "breadth": {}},
+        "sectors": [],
+        "tabs": {
+            "top30": [],
+            "weekly_surge": [],
+            "weekly_changes": [],
+            "top100": [],
+            "watch_candidates": [],
+            "etf_rebound": [],
+        },
+    }
+
+
+def has_release_artifacts() -> bool:
+    """True when any release pointer/snapshot/manifest file exists on disk (as opposed to an uninitialized checkout)."""
+    return any(
+        p.exists()
+        for p in (
+            DATA_DIR / "current_release.json",
+            LATEST_DIR / "snapshot.json",
+            LATEST_DIR / "release.json",
+            LATEST_DIR / "current.json",
+        )
+    )
+
+
+def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tuple[bool, int | None, str]:
+    """Codex 6.3 R11 P0-1: Validate current.json, release.json, and (optionally) all 68 SHA-256 checksums."""
+    cur_path = rel_dir / "current.json"
+    rel_path = rel_dir / "release.json"
+    cur_obj: dict[str, Any] | None = None
+    rel_obj: dict[str, Any] | None = None
+    cur_rid: int | None = None
+    rel_rid: int | None = None
+    cur_dir_name = ""
+    rel_dir_name = ""
+
+    if cur_path.exists():
+        loaded_cur = _load_json(cur_path, None)
+        if not isinstance(loaded_cur, dict):
+            return False, None, "current.json 손상"
+        cur_obj = loaded_cur
+        cur_rid = _strict_pos_int(cur_obj.get("run_id"))
+        if cur_rid is None:
+            return False, None, "current.json run_id 오류"
+        cur_dir_name = str(cur_obj.get("release_dir") or "").strip()
+        if not cur_dir_name:
+            return False, None, "current.json release_dir 누락"
+        m_cd = _REL_DIR_RE.match(cur_dir_name)
+        if m_cd and int(m_cd.group(1)) != cur_rid:
+            return False, None, f"current.json run_id({cur_rid}) != release_dir({cur_dir_name})"
+
+    if rel_path.exists():
+        loaded_rel = _load_json(rel_path, None)
+        if not isinstance(loaded_rel, dict):
+            return False, None, "release.json 손상"
+        rel_obj = loaded_rel
+        rel_rid = _strict_pos_int(rel_obj.get("run_id"))
+        if rel_rid is None:
+            return False, None, "release.json run_id 오류"
+        if _strict_pos_int(rel_obj.get("analyzed_count")) is None:
+            return False, None, "release.json analyzed_count 오류"
+        if not str(rel_obj.get("as_of_date") or "").strip():
+            return False, None, "release.json as_of_date 누락"
+        rel_dir_name = str(rel_obj.get("release_dir") or "").strip()
+        if not rel_dir_name:
+            return False, None, "release.json release_dir 누락"
+        m_rd = _REL_DIR_RE.match(rel_dir_name)
+        if m_rd and int(m_rd.group(1)) != rel_rid:
+            return False, None, f"release.json run_id({rel_rid}) != release_dir({rel_dir_name})"
+    elif check_hashes:
+        return False, None, "release.json 누락"
+
+    if cur_obj is not None and rel_obj is not None:
+        if cur_rid != rel_rid or cur_dir_name != rel_dir_name:
+            return False, None, f"current.json({cur_rid}/{cur_dir_name}) != release.json({rel_rid}/{rel_dir_name})"
+        if str(cur_obj.get("as_of_date") or "") != str(rel_obj.get("as_of_date") or ""):
+            return False, None, "current.json != release.json as_of_date"
+        if cur_obj.get("analyzed_count") != rel_obj.get("analyzed_count"):
+            return False, None, "current.json != release.json analyzed_count"
+
+    if check_hashes and rel_obj is not None:
+        checksums = rel_obj.get("checksums")
+        shard_checksums = rel_obj.get("shard_checksums")
+        if not isinstance(checksums, dict) or not isinstance(shard_checksums, dict):
+            return False, None, "release.json checksums/shard_checksums 누락"
+        required_core = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
+        for fname in required_core:
+            exp_sha = str(checksums.get(fname) or "").strip().lower()
+            fpath = rel_dir / fname
+            if not exp_sha or not fpath.exists():
+                return False, None, f"핵심 파일/체크섬 누락: {fname}"
+            act_sha, _ = _file_hashes(fpath)
+            if act_sha != exp_sha:
+                return False, None, f"SHA-256 불일치: {fname}"
+        details_dir = rel_dir / "details"
+        for b_idx in range(64):
+            bname = f"{b_idx:02d}.json"
+            exp_sha = str(shard_checksums.get(bname) or "").strip().lower()
+            fpath = details_dir / bname
+            if not exp_sha or not fpath.exists():
+                return False, None, f"샤드 파일/체크섬 누락: details/{bname}"
+            act_sha, _ = _file_hashes(fpath)
+            if act_sha != exp_sha:
+                return False, None, f"SHA-256 불일치: details/{bname}"
+
+    expected_rid = rel_rid if rel_rid is not None else cur_rid
+    return True, expected_rid, "ok"
+
+
 def load_snapshot_strict() -> dict[str, Any] | None:
-    """Codex 6.3 R8/R9/R10 P0-A & P1-C: /api/snapshot.json 전용 엄격 로더.
-    외부 활성 포인터(current_release.json)가 존재하면 해당 불변 릴리스의 snapshot.json을 직접 검증하며,
-    활성본 누락 시 이전 세대 latest/로 조용히 폴백하지 않고 None(HTTP 503)을 반환한다.
-    비정수(float/bool/inf/str) analyzed_count·run_id, 명시적 release_tag 누락,
-    그리고 포인터 run_id·스냅샷 meta.run_id·release_tag 세대 번호 간 불일치를 모두 None(503)으로 차단한다.
+    """Codex 6.3 R8/R9/R10/R11 P0-1 & P1-C: /api/snapshot.json 및 서버 렌더링 공통 엄격 로더.
+    - 외부 활성 포인터(current_release.json)가 존재하면 해당 불변 릴리스의 snapshot.json을 직접 검증(폴백 금지).
+    - 외부 포인터 부재 시에도 active_release_dir 내부의 current.json·release.json(SHA-256 포함)과 스냅샷 세대를 교차 검증.
+    - 비정수(float/bool/inf/str) analyzed_count·run_id, meta.run_id 누락, release_tag 불일치를 모두 None(HTTP 503) 처리.
     """
     ext_ptr_path = DATA_DIR / "current_release.json"
     ptr_run_id: int | None = None
@@ -137,7 +260,28 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     else:
         rel_dir = active_release_dir()
 
-    raw = _load_json(rel_dir / "snapshot.json", None)
+    ok_man, manifest_rid, _ = verify_release_manifest(rel_dir, check_hashes=False)
+    if not ok_man:
+        return None
+    if ptr_run_id is not None and manifest_rid is not None and ptr_run_id != manifest_rid:
+        return None
+
+    m_active_dir = _REL_DIR_RE.match(rel_dir.name)
+    active_dir_rid = int(m_active_dir.group(1)) if m_active_dir else None
+    if active_dir_rid is not None:
+        if ptr_run_id is not None and ptr_run_id != active_dir_rid:
+            return None
+        if manifest_rid is not None and manifest_rid != active_dir_rid:
+            return None
+
+    expected_run_id = (
+        ptr_run_id
+        if ptr_run_id is not None
+        else (manifest_rid if manifest_rid is not None else active_dir_rid)
+    )
+
+    snap_path = rel_dir / "snapshot.json"
+    raw = _load_json(snap_path, None)
     if not isinstance(raw, dict):
         return None
     meta = raw.get("meta")
@@ -154,63 +298,43 @@ def load_snapshot_strict() -> dict[str, Any] | None:
         return None
 
     m_tag = _REL_TAG_RE.match(rel_tag)
-    tag_run_id = int(m_tag.group(1)) if m_tag else None
+    if not m_tag:
+        return None
+    tag_run_id = int(m_tag.group(1))
 
-    meta_run_id: int | None = None
-    if "run_id" in meta and meta.get("run_id") is not None:
-        meta_run_id = _strict_pos_int(meta.get("run_id"))
-        if meta_run_id is None:
-            return None
+    meta_run_id = _strict_pos_int(meta.get("run_id"))
+    if meta_run_id is None:
+        return None
+    if tag_run_id != meta_run_id:
+        return None
+    if expected_run_id is not None and meta_run_id != expected_run_id:
+        return None
 
-    if ptr_run_id is not None:
-        if meta_run_id is None or meta_run_id != ptr_run_id:
+    rel_json_path = rel_dir / "release.json"
+    if rel_json_path.exists():
+        rel_obj = _load_json(rel_json_path, None)
+        if not isinstance(rel_obj, dict):
             return None
-        if tag_run_id is None or tag_run_id != ptr_run_id:
+        if rel_obj.get("analyzed_count") != analyzed_cnt:
             return None
-    else:
-        m_active_dir = _REL_DIR_RE.match(rel_dir.name)
-        if m_active_dir:
-            active_dir_rid = int(m_active_dir.group(1))
-            if meta_run_id is not None and meta_run_id != active_dir_rid:
-                return None
-            if tag_run_id is None or tag_run_id != active_dir_rid:
-                return None
-        if meta_run_id is not None:
-            if tag_run_id is None or tag_run_id != meta_run_id:
+        if str(rel_obj.get("as_of_date") or "").strip() != as_of:
+            return None
+        checksums = rel_obj.get("checksums")
+        if isinstance(checksums, dict) and checksums.get("snapshot.json"):
+            exp_snap_sha = str(checksums["snapshot.json"]).strip().lower()
+            act_snap_sha, _ = _file_hashes(snap_path)
+            if act_snap_sha != exp_snap_sha:
                 return None
 
     return raw
 
 
 def load_snapshot() -> dict[str, Any]:
-    rel_dir = active_release_dir()
-    return _load_json(
-        rel_dir / "snapshot.json",
-        {
-            "meta": {
-                "generated_at": "아직 수집 전",
-                "as_of_date": "-",
-                "prev_compare_date": "-",
-                "total_symbols_db": 0,
-                "analyzed_count": 0,
-                "corp_liquid_count": 0,
-                "market_counts": {},
-                "confirmed_5_5_count": 0,
-                "fin_and_rebound_count": 0,
-                "surge_warn_count": 0,
-            },
-            "macro": {"updated_at": "", "indices": [], "breadth": {}},
-            "sectors": [],
-            "tabs": {
-                "top30": [],
-                "weekly_surge": [],
-                "weekly_changes": [],
-                "top100": [],
-                "watch_candidates": [],
-                "etf_rebound": [],
-            },
-        },
-    )
+    """Codex 6.3 R11 P0-1: Always enforce strict generation/manifest validation; never return unvalidated snapshot data."""
+    strict = load_snapshot_strict()
+    if strict is not None:
+        return strict
+    return _empty_snapshot()
 
 
 def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:

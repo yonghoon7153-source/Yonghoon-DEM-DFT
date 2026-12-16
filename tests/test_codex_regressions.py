@@ -137,6 +137,8 @@ def test_p0_3_atomic_promote_rejects_broken_json_misplaced_shard_and_preserves_d
 
     # 4) Simulated 2nd rename failure -> BOTH files AND SQLite daily_rankings MUST stay on OLD_GEN (005930)!
     st_ok = _make_stage("r_fail_rename")
+    snap_ok_tabs = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": new_top, "top100": new_top}}
+    (st_ok / "snapshot.json").write_text(json.dumps(snap_ok_tabs), encoding="utf-8")
     orig_rename = run_daily._rename_retry
     calls = {"n": 0}
 
@@ -150,7 +152,7 @@ def test_p0_3_atomic_promote_rejects_broken_json_misplaced_shard_and_preserves_d
     with pytest.raises(PermissionError):
         run_daily._promote_release(
             st_ok, latest, run_id=5, as_of_date="2026-12-04",
-            snapshot={"tabs": {"top30": new_top, "top100": new_top}},
+            snapshot=snap_ok_tabs,
             db_path=tdb,
         )
     assert latest.exists() and (latest / "marker.txt").read_text(encoding="utf-8") == "OLD_GEN"
@@ -344,21 +346,22 @@ def test_p0_3_single_transaction_rankings_and_pointer_failure_zero_split_brain(t
     old_top = [{"code": "005930", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
     new_top = [{"code": "000660", "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 200000, "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체"}]
 
-    def _build_stage(name: str, code: str, tabs: dict):
+    def _build_stage(name: str, code: str, tabs: dict, rid: int = 1):
         st = tmp_path / "releases" / name
         st.mkdir(parents=True, exist_ok=True)
         (st / "details").mkdir(exist_ok=True)
         bkt = analyzer.detail_bucket(code)
+        tag = f"run{rid}_20261204090000"
         for i in range(64):
             bkey = f"{i:02d}"
             (st / "details" / f"{bkey}.json").write_text(
-                json.dumps({code: {"code": code}} if bkey == bkt else {}),
+                json.dumps({code: {"code": code, "release_tag": tag}} if bkey == bkt else {}),
                 encoding="utf-8",
             )
-        snap = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": tabs}
+        snap = {"meta": {"run_id": rid, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": tabs}
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
-        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
         (st / "briefing.json").write_text(json.dumps({"date": "2026-12-04", "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
         return st, snap
 
@@ -377,13 +380,13 @@ def test_p0_3_single_transaction_rankings_and_pointer_failure_zero_split_brain(t
         return web_top30, latest_top30, db_t30, db_t100, act_t30, act_t100
 
     # Promote baseline run_id=1 (005930)
-    st1, snap1 = _build_stage("run_1", "005930", {"top30": old_top, "top100": old_top})
+    st1, snap1 = _build_stage("run_1", "005930", {"top30": old_top, "top100": old_top}, rid=1)
     run_daily._promote_release(st1, latest, run_id=1, as_of_date="2026-12-04", snapshot=snap1, db_path=tdb)
     assert _read_all_observers() == ("005930", "005930", ["005930"], ["005930"], ["005930"], ["005930"])
 
     # Fault 1: Crash mid-TOP100 inside staging transaction (invalid rank on top100 after valid top30!)
     bad_top100 = [{"code": "000660", "rank": "NOT_AN_INT", "fin_score": 4, "rebound_score": 5, "close": 200000}]
-    st2, snap2_bad = _build_stage("run_2_bad100", "000660", {"top30": new_top, "top100": bad_top100})
+    st2, snap2_bad = _build_stage("run_2_bad100", "000660", {"top30": new_top, "top100": bad_top100}, rid=2)
     with pytest.raises(ValueError):
         run_daily._promote_release(st2, latest, run_id=2, as_of_date="2026-12-04", snapshot=snap2_bad, db_path=tdb)
     # EVERY observer (Web, latest/, DB TOP30, DB TOP100, active_rankings) MUST remain 005930!
@@ -392,7 +395,7 @@ def test_p0_3_single_transaction_rankings_and_pointer_failure_zero_split_brain(t
         assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 2").fetchone()[0] == 0
 
     # Fault 2: Fail final external pointer replace (tmp_ptr.replace(ext_pointer_path))
-    st3, snap3 = _build_stage("run_3_failptr", "000660", {"top30": new_top, "top100": new_top})
+    st3, snap3 = _build_stage("run_3_failptr", "000660", {"top30": new_top, "top100": new_top}, rid=3)
     orig_replace = Path.replace
 
     def _fail_ext_ptr(self: Path, target: Path):
@@ -408,7 +411,7 @@ def test_p0_3_single_transaction_rankings_and_pointer_failure_zero_split_brain(t
     assert _read_all_observers() == ("005930", "005930", ["005930"], ["005930"], ["005930"], ["005930"])
 
     # Fault 3: Simulated crash AFTER pointer flip BEFORE commit_release_rankings runs -> restart auto-converges!
-    st4, snap4 = _build_stage("run_4_crash_post_ptr", "000660", {"top30": new_top, "top100": new_top})
+    st4, snap4 = _build_stage("run_4_crash_post_ptr", "000660", {"top30": new_top, "top100": new_top}, rid=4)
     orig_commit = db.commit_release_rankings
 
     def _crash_after_ptr(*args, **kwargs):

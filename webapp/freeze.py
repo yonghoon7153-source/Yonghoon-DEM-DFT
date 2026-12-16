@@ -111,6 +111,23 @@ def _git_head_sha() -> str:
 def build_dist() -> Path:
     A.app.config["STATIC_FREEZE"] = True
     try:
+        # Codex 6.3 R11 P0-1: Verify active release manifest + ALL 68 SHA-256 hashes + strict generation match BEFORE freezing!
+        rel_dir = C.active_release_dir()
+        ok_man, man_rid, man_msg = C.verify_release_manifest(rel_dir, check_hashes=True)
+        if not ok_man:
+            raise SystemExit(f"정적 빌드 실패: 릴리스 매니페스트/SHA-256 무결성 검증 실패 ({man_msg})")
+        snap_strict = C.load_snapshot_strict()
+        if snap_strict is None:
+            raise SystemExit("정적 빌드 실패: 활성 스냅샷 엄격 세대·메타 검증 실패")
+        snap_meta = snap_strict.get("meta") or {}
+        expected_run_id = snap_meta.get("run_id")
+        expected_rel_tag = str(snap_meta.get("release_tag") or "").strip()
+        expected_analyzed = int(snap_meta.get("analyzed_count") or 0)
+        if man_rid is not None and expected_run_id != man_rid:
+            raise SystemExit(
+                f"정적 빌드 실패: 매니페스트 세대({man_rid}) != 스냅샷 세대({expected_run_id})"
+            )
+
         client = A.app.test_client()
         if STAGING.exists():
             shutil.rmtree(STAGING)
@@ -138,6 +155,10 @@ def build_dist() -> Path:
                 raise SystemExit(f"/api/{name} -> HTTP {r.status_code}")
             if name == "release.json":
                 rel_obj = json.loads(r.data.decode("utf-8"))
+                if rel_obj.get("run_id") != expected_run_id:
+                    raise SystemExit(
+                        f"정적 빌드 실패: release.json run_id({rel_obj.get('run_id')}) != snapshot run_id({expected_run_id})"
+                    )
                 base_sha = _git_head_sha()
                 if base_sha:
                     rel_obj["base_commit"] = base_sha
@@ -148,15 +169,42 @@ def build_dist() -> Path:
             else:
                 (api_dir / name).write_bytes(r.data)
 
-        # P0-7: Export & STRICTLY validate ALL 64 stock detail shards (00..63), exact code-set, AND exact bucket placement!
-        rel_dir = C.active_release_dir()
+        # P0-7 & R11 P0-1: Export & STRICTLY validate ALL 64 stock detail shards (00..63), exact code-set, bucket placement, AND release_tag!
         src_details = rel_dir / "details"
         if not src_details.is_dir():
             raise SystemExit(f"정적 빌드 실패: 상세 샤드 디렉터리 없음 ({src_details})")
         dst_details = api_dir / "details"
         dst_details.mkdir()
         stocks_payload = json.loads((api_dir / "stocks.json").read_text(encoding="utf-8"))
-        expected_codes = {str(it.get("code", "")) for it in stocks_payload.get("items", []) if it.get("code")}
+        if str(stocks_payload.get("release_tag") or "").strip() != expected_rel_tag:
+            raise SystemExit(
+                f"정적 빌드 실패: stocks.json 세대 태그 불일치 ({stocks_payload.get('release_tag')!r} != {expected_rel_tag!r})"
+            )
+        stocks_items = stocks_payload.get("items")
+        if not isinstance(stocks_items, list) or len(stocks_items) != expected_analyzed:
+            raise SystemExit(
+                f"정적 빌드 실패: stocks.json 항목 수({len(stocks_items) if isinstance(stocks_items, list) else -1}) != analyzed_count({expected_analyzed})"
+            )
+        if type(stocks_payload.get("count")) is not int or stocks_payload.get("count") != expected_analyzed:
+            raise SystemExit(
+                f"정적 빌드 실패: stocks.json count({stocks_payload.get('count')!r}) != analyzed_count({expected_analyzed})"
+            )
+        expected_codes: set[str] = set()
+        for it in stocks_items:
+            cd_it = str(it.get("code", "")).strip() if isinstance(it, dict) else ""
+            if not cd_it or cd_it in expected_codes:
+                raise SystemExit(f"정적 빌드 실패: stocks.json 코드 누락/중복 ({cd_it!r})")
+            expected_codes.add(cd_it)
+
+        featured_payload = json.loads((api_dir / "featured_details.json").read_text(encoding="utf-8"))
+        if isinstance(featured_payload, dict):
+            for f_code, f_obj in featured_payload.items():
+                f_tag = str(f_obj.get("release_tag") or "").strip() if isinstance(f_obj, dict) else ""
+                if f_tag != expected_rel_tag:
+                    raise SystemExit(
+                        f"정적 빌드 실패: featured_details({f_code}) 세대 태그 불일치 ({f_tag!r} != {expected_rel_tag!r})"
+                    )
+
         shard_codes: set[str] = set()
 
         def _detail_bucket(code_str: str) -> str:
@@ -179,6 +227,11 @@ def build_dist() -> Path:
                     raise SystemExit(f"정적 빌드 실패: 샤드 버킷 위치 불일치 code={code_k} actual={bkey} expected={exp_bkt}")
                 if isinstance(detail_v, dict) and detail_v.get("code") and str(detail_v["code"]) != str(code_k):
                     raise SystemExit(f"정적 빌드 실패: 샤드 내부 코드 불일치 key={code_k} body={detail_v.get('code')}")
+                d_tag = str(detail_v.get("release_tag") or "").strip() if isinstance(detail_v, dict) else ""
+                if d_tag != expected_rel_tag:
+                    raise SystemExit(
+                        f"정적 빌드 실패: 상세 샤드({bname}/{code_k}) 세대 태그 불일치 ({d_tag!r} != {expected_rel_tag!r})"
+                    )
             dup = shard_codes.intersection(sdata.keys())
             if dup:
                 raise SystemExit(f"정적 빌드 실패: 상세 샤드 코드 중복 {sorted(dup)[:5]}")

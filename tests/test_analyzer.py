@@ -1378,6 +1378,7 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
     from krx_desk import db, run_daily
     from krx_desk.analyzer import detail_bucket
 
+    # Update R9 fixture with strict meta.run_id + quotes_updated_at matching production contract
     def _make_full_closing_stage(sdir, *, chart_v=1000, last_vol=1000, as_of_override=None):
         sdir.mkdir(parents=True, exist_ok=True)
         ddir = sdir / "details"
@@ -1386,7 +1387,9 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
         codes = [f"{100000 + i:06d}" for i in range(505)]
         snap = {
             "meta": {
+                "run_id": 105,
                 "as_of_date": "2026-12-16",
+                "quotes_updated_at": "2026-12-16 15:46",
                 "release_tag": tag,
                 "analyzed_count": len(codes),
                 "corp_liquid_count": len(codes),
@@ -1611,3 +1614,132 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
         conn.execute("DELETE FROM symbols WHERE code = '0091L0'")
     manifest_ok = run_daily._promote_release(s_ok, tmp_path / "l_clean_ok" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=valid_db)
     assert manifest_ok["run_id"] == 106 and manifest_ok["analyzed_count"] == 505
+
+
+def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_arg_match(tmp_path):
+    """gpt-6.3-astra R11 P1-1, P1-2, P1-3: 승격 단계 엄격 타입/고유성(run_id 누락·null, float/str analyzed_count, 중복 색인, str count),
+    장중 플래그와 마감 관측 시각/DB 모순 차단, snapshot 인자↔스테이징 파일 불일치 차단."""
+    import copy
+    import json
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    codes = [f"{300000 + i:06d}" for i in range(505)]
+
+    def _mk_stage(
+        sdir,
+        *,
+        as_of="2026-12-16",
+        run_id=107,
+        include_run_id=True,
+        meta_run_id=107,
+        analyzed_val=None,
+        intraday_flag=False,
+        quotes_updated_at="2026-12-16 15:46",
+        idx_count_override=None,
+        add_dup_item=False,
+    ):
+        sdir.mkdir(parents=True, exist_ok=True)
+        ddir = sdir / "details"
+        ddir.mkdir(exist_ok=True)
+        tag = f"run{run_id}_20261216170000"
+        meta = {
+            "as_of_date": as_of,
+            "quotes_updated_at": quotes_updated_at,
+            "release_tag": tag,
+            "analyzed_count": len(codes) if analyzed_val is None else analyzed_val,
+            "corp_liquid_count": len(codes),
+            "is_intraday_snapshot": intraday_flag,
+        }
+        if include_run_id:
+            meta["run_id"] = meta_run_id
+        snap = {
+            "meta": meta,
+            "tabs": {
+                "top30": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:30])],
+                "top100": [{"code": c, "rank": i + 1, "fin_score": 4, "rebound_score": 5, "close": 10000, "name": f"종목{i}", "market": "KOSPI", "sector": "반도체"} for i, c in enumerate(codes[:100])],
+            },
+        }
+        (sdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        items = [{"code": c} for c in codes]
+        if add_dup_item:
+            items.append({"code": codes[0]})
+        idx_cnt = len(items) if idx_count_override is None else idx_count_override
+        (sdir / "stocks_index.json").write_text(
+            json.dumps({"as_of_date": as_of, "release_tag": tag, "count": idx_cnt, "items": items}),
+            encoding="utf-8",
+        )
+        (sdir / "featured_details.json").write_text(
+            json.dumps({codes[0]: {"code": codes[0], "release_tag": tag}}),
+            encoding="utf-8",
+        )
+        (sdir / "briefing.json").write_text(json.dumps({"date": as_of}), encoding="utf-8")
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        for c in codes:
+            shards[detail_bucket(c)][c] = {
+                "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "last_vol": 1500,
+                "chart": [{"d": as_of, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 1500}],
+            }
+        for bk, mp in shards.items():
+            (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap
+
+    tdb = tmp_path / "r11.db"
+    db.init_db(tdb)
+    with db.get_conn(tdb) as conn:
+        conn.executemany(
+            "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 1500, 15_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
+        )
+
+    # P1-1: All 6 promotion-vs-consumer mismatches MUST fail promotion!
+    p1_1_cases = [
+        ("missing_run_id", {"include_run_id": False}),
+        ("null_run_id", {"meta_run_id": None}),
+        ("float_analyzed", {"analyzed_val": 505.5}),
+        ("str_analyzed", {"analyzed_val": "505"}),
+        ("dup_index_row", {"add_dup_item": True}),
+        ("str_idx_count", {"idx_count_override": "505"}),
+    ]
+    for cname, kw in p1_1_cases:
+        sd = tmp_path / f"st_{cname}"
+        sn = _mk_stage(sd, **kw)
+        try:
+            run_daily._promote_release(sd, tmp_path / f"lat_{cname}" / "latest", run_id=107, as_of_date="2026-12-16", snapshot=sn, db_path=tdb)
+            assert False, f"Expected RuntimeError for P1-1 case {cname}"
+        except RuntimeError:
+            pass
+
+    # P1-2: Contradictory intraday=True when quotes_updated_at is 15:46 OR when forged to 10:00 while DB has >=500 post-15:35 rows -> MUST block!
+    for cname, q_upd in (("post_close_ts", "2026-12-16 15:46"), ("forged_morning_ts_vs_db", "2026-12-16 10:00")):
+        sd = tmp_path / f"st_contra_{cname}"
+        sn = _mk_stage(sd, intraday_flag=True, quotes_updated_at=q_upd)
+        try:
+            run_daily._promote_release(sd, tmp_path / f"lat_contra_{cname}" / "latest", run_id=107, as_of_date="2026-12-16", snapshot=sn, db_path=tdb)
+            assert False, f"Expected RuntimeError for P1-2 case {cname}"
+        except RuntimeError:
+            pass
+
+    # Legitimate morning intraday on next day (0 post-15:35 rows for 2026-12-17) -> MUST succeed!
+    sd_intra = tmp_path / "st_legit_intra"
+    sn_intra = _mk_stage(sd_intra, as_of="2026-12-17", intraday_flag=True, quotes_updated_at="2026-12-17 09:05")
+    m_intra = run_daily._promote_release(sd_intra, tmp_path / "lat_intra" / "latest", run_id=107, as_of_date="2026-12-17", snapshot=sn_intra, db_path=tdb)
+    assert m_intra["run_id"] == 107
+
+    # P1-3: Divergent caller snapshot arg vs staged snapshot.json MUST be blocked both ways!
+    sd_p13 = tmp_path / "st_p13"
+    sn_p13 = _mk_stage(sd_p13)
+    sn_arg_mut = copy.deepcopy(sn_p13)
+    sn_arg_mut["tabs"]["top30"][0]["close"] = 1234567
+    try:
+        run_daily._promote_release(sd_p13, tmp_path / "lat_p13_a" / "latest", run_id=107, as_of_date="2026-12-16", snapshot=sn_arg_mut, db_path=tdb)
+        assert False, "Expected RuntimeError when caller snapshot arg diverges from staged snapshot.json!"
+    except RuntimeError as exc:
+        assert "불일치" in str(exc)
+
+    # Also verify snapshot=None still commits verified staged snap_tabs cleanly!
+    m_none = run_daily._promote_release(sd_p13, tmp_path / "lat_p13_none" / "latest", run_id=107, as_of_date="2026-12-16", snapshot=None, db_path=tdb)
+    assert m_none["run_id"] == 107
+    with db.get_conn(tdb) as conn:
+        top_close = conn.execute("SELECT close FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30' AND code=?", (codes[0],)).fetchone()[0]
+    assert top_close == 10000
