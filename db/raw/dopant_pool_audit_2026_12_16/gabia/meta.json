@@ -1,0 +1,47 @@
+{
+ "tool": "tools/cascade/dopant_pool_audit.py fetch",
+ "tool_sha256": "2566b067f54eeba7f5c2ffad6563f1c624668a741941acb120f7b7c0e2aecca6",
+ "date": "2026-12-16T11:14:34Z",
+ "anions": [
+  "O",
+  "F",
+  "Cl",
+  "Br",
+  "I",
+  "N",
+  "S"
+ ],
+ "fields": [
+  "material_id",
+  "formula_pretty",
+  "elements",
+  "nelements",
+  "composition_reduced",
+  "energy_above_hull",
+  "is_stable",
+  "deprecated",
+  "theoretical"
+ ],
+ "counts": {
+  "O": 2548,
+  "F": 546,
+  "Cl": 430,
+  "Br": 319,
+  "I": 456,
+  "N": 917,
+  "S": 1044
+ },
+ "missing_values": {},
+ "mp_api_version": "0.46.1",
+ "mp_database_version": "2026.09.28",
+ "search": {
+  "elements": "[X]",
+  "num_elements": [
+   2,
+   2
+  ],
+  "include_gnome": false,
+  "deprecated_default": "None"
+ },
+ "ua_fixed_requests": 13
+}

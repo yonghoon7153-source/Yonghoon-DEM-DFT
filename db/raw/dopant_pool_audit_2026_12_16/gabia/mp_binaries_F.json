@@ -1,0 +1,9288 @@
+{
+"anion": "F",
+"n": 546,
+"docs": [
+{
+"material_id": "mp-aaaaaajh",
+"formula_pretty": "CdF2",
+"elements": [
+"Cd",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cd": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaajm",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.011658795000000666,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaaju",
+"formula_pretty": "NdF3",
+"elements": [
+"F",
+"Nd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaakw",
+"formula_pretty": "TiF2",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.2588317507407414,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaalb",
+"formula_pretty": "UF4",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaamd",
+"formula_pretty": "PbF2",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaaml",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1720472433333331,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaaamw",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0009009479166666168,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaand",
+"formula_pretty": "PbF4",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaarv",
+"formula_pretty": "KF",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaary",
+"formula_pretty": "Nb2F5",
+"elements": [
+"F",
+"Nb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nb": 2.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaasa",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaawq",
+"formula_pretty": "GaF3",
+"elements": [
+"F",
+"Ga"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ga": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabag",
+"formula_pretty": "NaF",
+"elements": [
+"F",
+"Na"
+],
+"nelements": 2,
+"composition_reduced": {
+"Na": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabbe",
+"formula_pretty": "HgF",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabbs",
+"formula_pretty": "TlF",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabiv",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabkg",
+"formula_pretty": "AuF3",
+"elements": [
+"Au",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Au": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaabln",
+"formula_pretty": "SF6",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaablt",
+"formula_pretty": "SrF2",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabnp",
+"formula_pretty": "BaF2",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabos",
+"formula_pretty": "PdF2",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.04022960999999903,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabru",
+"formula_pretty": "LiF",
+"elements": [
+"F",
+"Li"
+],
+"nelements": 2,
+"composition_reduced": {
+"Li": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabsx",
+"formula_pretty": "CF4",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabvh",
+"formula_pretty": "CuF2",
+"elements": [
+"Cu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cu": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabwb",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaabyx",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.013772237656250574,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacbn",
+"formula_pretty": "Ag2F",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 2.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaccm",
+"formula_pretty": "NbF4",
+"elements": [
+"F",
+"Nb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nb": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.06794872786666595,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacdn",
+"formula_pretty": "Sn3F8",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 3.0,
+"F": 8.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacjc",
+"formula_pretty": "C11F7",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 11.0,
+"F": 7.0
+},
+"energy_above_hull": 0.3678243888194448,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacpe",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.06607834583333361,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacpr",
+"formula_pretty": "UF5",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.07214455958333144,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacps",
+"formula_pretty": "UF5",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.045090782083330616,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacqq",
+"formula_pretty": "CsF",
+"elements": [
+"Cs",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cs": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacrb",
+"formula_pretty": "NbF3",
+"elements": [
+"F",
+"Nb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.16711030966666662,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacry",
+"formula_pretty": "SiF4",
+"elements": [
+"F",
+"Si"
+],
+"nelements": 2,
+"composition_reduced": {
+"Si": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaactg",
+"formula_pretty": "UF5",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacub",
+"formula_pretty": "ZnF2",
+"elements": [
+"F",
+"Zn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacud",
+"formula_pretty": "TeF6",
+"elements": [
+"F",
+"Te"
+],
+"nelements": 2,
+"composition_reduced": {
+"Te": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaacui",
+"formula_pretty": "SbF3",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadbk",
+"formula_pretty": "RbF",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.05158332500000107,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadbo",
+"formula_pretty": "RhF3",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadfr",
+"formula_pretty": "TlF",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.057131171250002666,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaadjn",
+"formula_pretty": "UF6",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadjw",
+"formula_pretty": "AgF2",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadoy",
+"formula_pretty": "YF3",
+"elements": [
+"F",
+"Y"
+],
+"nelements": 2,
+"composition_reduced": {
+"Y": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadpt",
+"formula_pretty": "IrF3",
+"elements": [
+"F",
+"Ir"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ir": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadsp",
+"formula_pretty": "PbF2",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0009281241666672102,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadxg",
+"formula_pretty": "TlF3",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaadxz",
+"formula_pretty": "PrF3",
+"elements": [
+"F",
+"Pr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaeac",
+"formula_pretty": "SnF4",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaebl",
+"formula_pretty": "CaF2",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaefj",
+"formula_pretty": "SnF2",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaakhh",
+"formula_pretty": "InF3",
+"elements": [
+"F",
+"In"
+],
+"nelements": 2,
+"composition_reduced": {
+"In": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaakya",
+"formula_pretty": "SmF3",
+"elements": [
+"F",
+"Sm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sm": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalau",
+"formula_pretty": "SnF2",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.005286595416667872,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalav",
+"formula_pretty": "SnF2",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.005851616250001079,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalfe",
+"formula_pretty": "RuF3",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalga",
+"formula_pretty": "AgF",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalgd",
+"formula_pretty": "GeF2",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalkn",
+"formula_pretty": "ZnF2",
+"elements": [
+"F",
+"Zn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0023652708333337102,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalkt",
+"formula_pretty": "AgF2",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.034467127499999695,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalwz",
+"formula_pretty": "PuF3",
+"elements": [
+"F",
+"Pu"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pu": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaalxf",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.009358996249999585,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamcn",
+"formula_pretty": "HgF2",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamgv",
+"formula_pretty": "SnF3",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamis",
+"formula_pretty": "TaF3",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.4459734147666685,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamji",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.018805870833334737,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamne",
+"formula_pretty": "KF",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.1030206800000002,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamnf",
+"formula_pretty": "CsF",
+"elements": [
+"Cs",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cs": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.10877166999999943,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaampj",
+"formula_pretty": "PF5",
+"elements": [
+"F",
+"P"
+],
+"nelements": 2,
+"composition_reduced": {
+"P": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamrg",
+"formula_pretty": "SF6",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.008920994761905554,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamum",
+"formula_pretty": "BaF2",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.13628535166666822,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamuu",
+"formula_pretty": "SF6",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0002681704761906545,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaamxn",
+"formula_pretty": "AsF5",
+"elements": [
+"As",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"As": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaanfz",
+"formula_pretty": "PtF4",
+"elements": [
+"F",
+"Pt"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pt": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaanwl",
+"formula_pretty": "ErF3",
+"elements": [
+"Er",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Er": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaono",
+"formula_pretty": "GeF4",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaapmm",
+"formula_pretty": "CaF2",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.03464170166666669,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaapta",
+"formula_pretty": "CuF",
+"elements": [
+"Cu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cu": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.34135678500000033,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaapvi",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.00025103375000057326,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaqul",
+"formula_pretty": "TbF3",
+"elements": [
+"F",
+"Tb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaris",
+"formula_pretty": "RbF",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaatmz",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.18141721833333335,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaaugd",
+"formula_pretty": "PdF3",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.01470371875000076,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaumj",
+"formula_pretty": "IrF4",
+"elements": [
+"F",
+"Ir"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ir": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaunk",
+"formula_pretty": "PdF4",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaauwp",
+"formula_pretty": "NpF3",
+"elements": [
+"F",
+"Np"
+],
+"nelements": 2,
+"composition_reduced": {
+"Np": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaauwu",
+"formula_pretty": "PdF3",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.06329279625000073,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaaxpn",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaaazkl",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.14430337041666608,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaaaztn",
+"formula_pretty": "Au3F8",
+"elements": [
+"Au",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Au": 3.0,
+"F": 8.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabams",
+"formula_pretty": "PrF3",
+"elements": [
+"F",
+"Pr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1638652179166682,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabate",
+"formula_pretty": "NdF3",
+"elements": [
+"F",
+"Nd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.24111851666666873,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabbbv",
+"formula_pretty": "UF3",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabbjz",
+"formula_pretty": "NdF3",
+"elements": [
+"F",
+"Nd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0014849800000007463,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabbky",
+"formula_pretty": "AgF3",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabbqt",
+"formula_pretty": "NbF5",
+"elements": [
+"F",
+"Nb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabbqw",
+"formula_pretty": "SmF3",
+"elements": [
+"F",
+"Sm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sm": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.20885603708333278,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabdls",
+"formula_pretty": "EuF3",
+"elements": [
+"Eu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Eu": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabdzw",
+"formula_pretty": "U2F9",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 2.0,
+"F": 9.0
+},
+"energy_above_hull": 0.014859617424241023,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabeae",
+"formula_pretty": "PdF2",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.053994472500000334,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabeia",
+"formula_pretty": "CrF4",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.006119065500000964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabeoi",
+"formula_pretty": "PbF3",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabfjs",
+"formula_pretty": "RhF3",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.10562395291666604,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabgqw",
+"formula_pretty": "CeF3",
+"elements": [
+"Ce",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ce": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1316753308333345,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabgqy",
+"formula_pretty": "YbF3",
+"elements": [
+"F",
+"Yb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Yb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabhdm",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabhmg",
+"formula_pretty": "OsF6",
+"elements": [
+"F",
+"Os"
+],
+"nelements": 2,
+"composition_reduced": {
+"Os": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabhwf",
+"formula_pretty": "XeF2",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabiht",
+"formula_pretty": "XeF4",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabijt",
+"formula_pretty": "BiF3",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabikn",
+"formula_pretty": "IF5",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabimb",
+"formula_pretty": "BrF3",
+"elements": [
+"Br",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Br": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabimf",
+"formula_pretty": "BiF3",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2708216324999997,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabokj",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabolq",
+"formula_pretty": "Ge5F12",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 5.0,
+"F": 12.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpbb",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpfs",
+"formula_pretty": "BF2",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.12230387842592538,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpgy",
+"formula_pretty": "BF3",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpkl",
+"formula_pretty": "BrF5",
+"elements": [
+"Br",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Br": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpkm",
+"formula_pretty": "IF7",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 7.0
+},
+"energy_above_hull": 0.006252095624999399,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabplz",
+"formula_pretty": "AsF3",
+"elements": [
+"As",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"As": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpni",
+"formula_pretty": "Sb2F7",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabprw",
+"formula_pretty": "Sb4F15",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 4.0,
+"F": 15.0
+},
+"energy_above_hull": 0.0011907342763253226,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabpwg",
+"formula_pretty": "Sb11F43",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 11.0,
+"F": 43.0
+},
+"energy_above_hull": 0.00046474858798895013,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabqwk",
+"formula_pretty": "TiF4",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabrea",
+"formula_pretty": "SeF4",
+"elements": [
+"F",
+"Se"
+],
+"nelements": 2,
+"composition_reduced": {
+"Se": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabrlp",
+"formula_pretty": "Sb7F29",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 7.0,
+"F": 29.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabrqq",
+"formula_pretty": "Ge7F16",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 7.0,
+"F": 16.0
+},
+"energy_above_hull": 0.0028657656521735575,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabrqu",
+"formula_pretty": "ClF",
+"elements": [
+"Cl",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cl": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.06119798354166672,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabsea",
+"formula_pretty": "IF3",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.09148656429999891,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabskf",
+"formula_pretty": "KrF2",
+"elements": [
+"F",
+"Kr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Kr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabsnv",
+"formula_pretty": "AuF5",
+"elements": [
+"Au",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Au": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabttv",
+"formula_pretty": "B17F27",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 17.0,
+"F": 27.0
+},
+"energy_above_hull": 0.15286819645833472,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabttw",
+"formula_pretty": "B5F6",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 5.0,
+"F": 6.0
+},
+"energy_above_hull": 0.16991509136363536,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabtxp",
+"formula_pretty": "HfF4",
+"elements": [
+"F",
+"Hf"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hf": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabtxq",
+"formula_pretty": "ThF4",
+"elements": [
+"F",
+"Th"
+],
+"nelements": 2,
+"composition_reduced": {
+"Th": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaaabwtq",
+"formula_pretty": "Sm2F",
+"elements": [
+"F",
+"Sm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sm": 2.0,
+"F": 1.0
+},
+"energy_above_hull": 0.19906764244444375,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabwzj",
+"formula_pretty": "SF4",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.4390802917500012,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaabyrs",
+"formula_pretty": "ZrF4",
+"elements": [
+"F",
+"Zr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.13342584850000083,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabcsqt",
+"formula_pretty": "EuF2",
+"elements": [
+"Eu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Eu": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabcsrv",
+"formula_pretty": "MoF5",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabcssx",
+"formula_pretty": "NpF4",
+"elements": [
+"F",
+"Np"
+],
+"nelements": 2,
+"composition_reduced": {
+"Np": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabctnj",
+"formula_pretty": "PtF6",
+"elements": [
+"F",
+"Pt"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pt": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabdbgy",
+"formula_pretty": "CeF3",
+"elements": [
+"Ce",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ce": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabegnn",
+"formula_pretty": "Nd6F17",
+"elements": [
+"F",
+"Nd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nd": 6.0,
+"F": 17.0
+},
+"energy_above_hull": 0.10282461068840743,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabette",
+"formula_pretty": "RhF5",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabeubd",
+"formula_pretty": "RuF5",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabeube",
+"formula_pretty": "OsF5",
+"elements": [
+"F",
+"Os"
+],
+"nelements": 2,
+"composition_reduced": {
+"Os": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabeulr",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabeuuv",
+"formula_pretty": "PtF5",
+"elements": [
+"F",
+"Pt"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pt": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabeuwm",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.025623609999998465,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabevuf",
+"formula_pretty": "CeF4",
+"elements": [
+"Ce",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ce": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabewfq",
+"formula_pretty": "Ag2F5",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 2.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfnvl",
+"formula_pretty": "MoF3",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.05094273125000015,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfoau",
+"formula_pretty": "CrF2",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfobj",
+"formula_pretty": "CaF2",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.24025145999999964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfosl",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfoup",
+"formula_pretty": "CrF4",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfpah",
+"formula_pretty": "WF6",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfpbe",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.015193115750000707,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfpwr",
+"formula_pretty": "BaF2",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.01871512666666586,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfqjc",
+"formula_pretty": "CoF2",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfqkc",
+"formula_pretty": "VF2",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfqkq",
+"formula_pretty": "C37F21",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 37.0,
+"F": 21.0
+},
+"energy_above_hull": 0.23570894976293033,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfqvy",
+"formula_pretty": "YF3",
+"elements": [
+"F",
+"Y"
+],
+"nelements": 2,
+"composition_reduced": {
+"Y": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2004715252083331,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfqzc",
+"formula_pretty": "NiF2",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0007630533333333744,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfrcz",
+"formula_pretty": "SbF4",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfrie",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfrjd",
+"formula_pretty": "MnF2",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfrqd",
+"formula_pretty": "ClF3",
+"elements": [
+"Cl",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cl": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0029946146875001745,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfrvr",
+"formula_pretty": "FeF2",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfsjb",
+"formula_pretty": "MoF6",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfsra",
+"formula_pretty": "BiF3",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2677356268749991,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfstv",
+"formula_pretty": "MoF3",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabftau",
+"formula_pretty": "CeF3",
+"elements": [
+"Ce",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ce": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.027210783333334376,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabftff",
+"formula_pretty": "TlF",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0030339337500002728,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabftgo",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1747383127083335,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabftqc",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.00969114888888889,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabftqs",
+"formula_pretty": "TlF",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.00606492624999877,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabftrh",
+"formula_pretty": "BF3",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0013903446875005443,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfuae",
+"formula_pretty": "Cr2F5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 2.0,
+"F": 5.0
+},
+"energy_above_hull": 0.002589992142858044,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfurs",
+"formula_pretty": "MoF6",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.03041740178571395,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfusi",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.020977064583333593,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfuvg",
+"formula_pretty": "KrF2",
+"elements": [
+"F",
+"Kr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Kr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.010422669999999412,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfvbo",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.002206863750000565,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfvnk",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.01861634944444379,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfvoq",
+"formula_pretty": "CF2",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.24597658638889008,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfvot",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.004603241874998609,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfvpi",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.02045475875000058,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfvqf",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.05231041562499961,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfwcs",
+"formula_pretty": "NiF2",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfwfn",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.010633537083332811,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfwhv",
+"formula_pretty": "VF3",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfwlq",
+"formula_pretty": "CaF2",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.1823304349999999,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfwto",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.10763880333333375,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfwxm",
+"formula_pretty": "CrF3",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfwyo",
+"formula_pretty": "XeF6",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfxft",
+"formula_pretty": "IrF6",
+"elements": [
+"F",
+"Ir"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ir": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfxte",
+"formula_pretty": "MnF2",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0002185575000011042,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfycv",
+"formula_pretty": "XeF3",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfyen",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfyls",
+"formula_pretty": "ZrF4",
+"elements": [
+"F",
+"Zr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0005878947499997622,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfynk",
+"formula_pretty": "NiF3",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.00705652750000052,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfyrv",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.014050317222221054,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabfywm",
+"formula_pretty": "TeF4",
+"elements": [
+"F",
+"Te"
+],
+"nelements": 2,
+"composition_reduced": {
+"Te": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfzer",
+"formula_pretty": "HoF3",
+"elements": [
+"F",
+"Ho"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ho": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabfzzg",
+"formula_pretty": "Ag3F8",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 3.0,
+"F": 8.0
+},
+"energy_above_hull": 0.007122469621208882,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabgabk",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabizlh",
+"formula_pretty": "NiF3",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabizze",
+"formula_pretty": "MnF2",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.05465878083333475,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabjgnv",
+"formula_pretty": "ClF3",
+"elements": [
+"Cl",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cl": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabjnak",
+"formula_pretty": "IF7",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 7.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabjzjc",
+"formula_pretty": "HF",
+"elements": [
+"F",
+"H"
+],
+"nelements": 2,
+"composition_reduced": {
+"H": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.030579284999999956,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkdbp",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.874982471250001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabkddz",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 1.2784354925000008,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabkdzl",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2717491325000001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabkkgk",
+"formula_pretty": "CrF5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabknfh",
+"formula_pretty": "XeF6",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.007340873392857272,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabknfy",
+"formula_pretty": "XeF6",
+"elements": [
+"F",
+"Xe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Xe": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.011555347678571248,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkoya",
+"formula_pretty": "SF6",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0019028238095240013,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkpoz",
+"formula_pretty": "ReF7",
+"elements": [
+"F",
+"Re"
+],
+"nelements": 2,
+"composition_reduced": {
+"Re": 1.0,
+"F": 7.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkrwc",
+"formula_pretty": "C17F5",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 17.0,
+"F": 5.0
+},
+"energy_above_hull": 0.3016482422159088,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkspw",
+"formula_pretty": "C7F3",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 7.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2611739297750004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabkvjd",
+"formula_pretty": "C10F3",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 10.0,
+"F": 3.0
+},
+"energy_above_hull": 0.3252490282371774,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaablpfm",
+"formula_pretty": "PtF4",
+"elements": [
+"F",
+"Pt"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pt": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.03470763699999946,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabltfo",
+"formula_pretty": "PdF4",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.026732311999999148,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmgph",
+"formula_pretty": "UF6",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.002770663571427079,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmxuj",
+"formula_pretty": "C2F",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 2.0,
+"F": 1.0
+},
+"energy_above_hull": 0.24539406384259355,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabmyuu",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.23705550777777784,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmzdy",
+"formula_pretty": "Tb4F15",
+"elements": [
+"F",
+"Tb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tb": 4.0,
+"F": 15.0
+},
+"energy_above_hull": 0.03748617763157913,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabmzgf",
+"formula_pretty": "Ca2F",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 2.0,
+"F": 1.0
+},
+"energy_above_hull": 0.12832112933333262,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmzkb",
+"formula_pretty": "IF7",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 7.0
+},
+"energy_above_hull": 0.04717282499999964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmznk",
+"formula_pretty": "BiF3",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.07140110374999953,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmzny",
+"formula_pretty": "PbF2",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.002958663333332723,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmzof",
+"formula_pretty": "IF7",
+"elements": [
+"F",
+"I"
+],
+"nelements": 2,
+"composition_reduced": {
+"I": 1.0,
+"F": 7.0
+},
+"energy_above_hull": 0.21733186624999945,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabmzoq",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.12886755027777852,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabnpif",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.8641494287500002,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabodpw",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.06729950416666775,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabpdvn",
+"formula_pretty": "NF",
+"elements": [
+"F",
+"N"
+],
+"nelements": 2,
+"composition_reduced": {
+"N": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.633907398749999,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabpidq",
+"formula_pretty": "NF2",
+"elements": [
+"F",
+"N"
+],
+"nelements": 2,
+"composition_reduced": {
+"N": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabpifq",
+"formula_pretty": "RbF3",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabpiyk",
+"formula_pretty": "NF",
+"elements": [
+"F",
+"N"
+],
+"nelements": 2,
+"composition_reduced": {
+"N": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 1.140219018749999,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabpjxn",
+"formula_pretty": "SrF3",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabpvah",
+"formula_pretty": "SbF6",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.06470690297619086,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqbng",
+"formula_pretty": "Sb2F13",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 2.0,
+"F": 13.0
+},
+"energy_above_hull": 3.1680511199999994,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqvie",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.057544122083332816,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqviu",
+"formula_pretty": "Mn3F8",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 3.0,
+"F": 8.0
+},
+"energy_above_hull": 0.07829278022727149,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqvtf",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.05216529900000033,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqvtz",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.007112644166666904,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqvue",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.08169629958333413,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqweb",
+"formula_pretty": "Mn2F5",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 5.0
+},
+"energy_above_hull": 0.07374349250000112,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwfv",
+"formula_pretty": "Mn2F5",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 5.0
+},
+"energy_above_hull": 0.07338494821428565,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwht",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.031561396666666575,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwix",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0268066862499996,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwog",
+"formula_pretty": "Mn3F10",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 3.0,
+"F": 10.0
+},
+"energy_above_hull": 0.07523551249999993,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwoh",
+"formula_pretty": "Mn2F7",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.055144058055555334,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwov",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.013159975000000657,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwtq",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.060740339999999726,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqwux",
+"formula_pretty": "Mn7F18",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 7.0,
+"F": 18.0
+},
+"energy_above_hull": 0.04132986870000188,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabqxat",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0527523409999997,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrbho",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.03385517625000034,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrbxq",
+"formula_pretty": "Mn2F7",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.06471062805555672,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrcai",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.04410467541666652,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrcco",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.042534918749998596,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrcek",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.01238562900000062,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrcle",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.05822530200000031,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrdcg",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.08386159083333311,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrdqc",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.014725641250000088,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabreez",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.09177825624999869,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabreyb",
+"formula_pretty": "VF3",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0013429462500003098,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrfhk",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.019531001000000714,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrfhn",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.09442332000000064,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrfon",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.027228006999998833,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgbr",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.015846661999999512,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgej",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.054853660000000026,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgfd",
+"formula_pretty": "V2F7",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.00210613666666859,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgfs",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.04457343200000086,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrggh",
+"formula_pretty": "Mn2F7",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.06402446277777862,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrghy",
+"formula_pretty": "V5F11",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 5.0,
+"F": 11.0
+},
+"energy_above_hull": 0.0754681857812507,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgng",
+"formula_pretty": "V6F13",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 6.0,
+"F": 13.0
+},
+"energy_above_hull": 0.07660523078947357,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgpe",
+"formula_pretty": "V2F7",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.08927111527777853,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgqj",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.01979552524999928,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgqk",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.006889189583333177,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgsr",
+"formula_pretty": "Mn2F7",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 2.0,
+"F": 7.0
+},
+"energy_above_hull": 0.01513946805555566,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgsu",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.005471208541666606,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrgtc",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.012864522916665955,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrnpd",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.005755607499999371,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrnpn",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.00748707791666714,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrooe",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.013976630416666858,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrooz",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0071541133333346,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabropc",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.033779343749999136,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabropl",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.051257738749998616,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabropp",
+"formula_pretty": "V3F10",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 3.0,
+"F": 10.0
+},
+"energy_above_hull": 0.09424074499999957,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabropy",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.08184211791666574,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabroqp",
+"formula_pretty": "VF3",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.05142429500000034,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrosy",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.04621914266666671,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrqhx",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.03162759375000057,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabrsmo",
+"formula_pretty": "V3F10",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 3.0,
+"F": 10.0
+},
+"energy_above_hull": 0.10799539692307736,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabwkuj",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.01636209349999973,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabwyzp",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.24969988354166617,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaabxbbt",
+"formula_pretty": "Ag2F3",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 2.0,
+"F": 3.0
+},
+"energy_above_hull": 0.04897835349999857,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxcdr",
+"formula_pretty": "ThF4",
+"elements": [
+"F",
+"Th"
+],
+"nelements": 2,
+"composition_reduced": {
+"Th": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.09458646899999756,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxcmn",
+"formula_pretty": "PmF3",
+"elements": [
+"F",
+"Pm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pm": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxcqy",
+"formula_pretty": "RbF2",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.05161430500000064,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxdfs",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.033686780000000915,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxfws",
+"formula_pretty": "TmF3",
+"elements": [
+"F",
+"Tm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tm": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxfyl",
+"formula_pretty": "UF3",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.14293435125000098,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxgze",
+"formula_pretty": "YbF2",
+"elements": [
+"F",
+"Yb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Yb": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.5209619011111144,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxjcj",
+"formula_pretty": "TcF3",
+"elements": [
+"F",
+"Tc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.45278484289062604,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxjkh",
+"formula_pretty": "Mn7F16",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 7.0,
+"F": 16.0
+},
+"energy_above_hull": 0.039919634456522246,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaabxjyc",
+"formula_pretty": "KF3",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacdjad",
+"formula_pretty": "Si3F",
+"elements": [
+"F",
+"Si"
+],
+"nelements": 2,
+"composition_reduced": {
+"Si": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.7861975843749995,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdjht",
+"formula_pretty": "GdF3",
+"elements": [
+"F",
+"Gd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Gd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdkmz",
+"formula_pretty": "Hg3F",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.1716946924999958,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdkna",
+"formula_pretty": "Hg3F",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.16532509999999578,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdkvq",
+"formula_pretty": "OF3",
+"elements": [
+"F",
+"O"
+],
+"nelements": 2,
+"composition_reduced": {
+"O": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.21492409062499984,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdlkk",
+"formula_pretty": "Rh3F",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.7174765679166679,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdlmg",
+"formula_pretty": "RuF4",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacdlne",
+"formula_pretty": "Re3F",
+"elements": [
+"F",
+"Re"
+],
+"nelements": 2,
+"composition_reduced": {
+"Re": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.9952954003124965,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdlst",
+"formula_pretty": "HgF2",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0591570950000011,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdmua",
+"formula_pretty": "RbF3",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.34563201749999983,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdmuz",
+"formula_pretty": "RbF3",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.3577400275000002,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdmyg",
+"formula_pretty": "RbF3",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.14504918499999953,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdngu",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 2.532195694444445,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdoka",
+"formula_pretty": "NaF3",
+"elements": [
+"F",
+"Na"
+],
+"nelements": 2,
+"composition_reduced": {
+"Na": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.002231377499999798,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdoyp",
+"formula_pretty": "Ge3F",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.42494081562499986,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdozi",
+"formula_pretty": "KF2",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdpuu",
+"formula_pretty": "AcF3",
+"elements": [
+"Ac",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ac": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.004654172500000442,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdspy",
+"formula_pretty": "Tl3F",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.2808218402083291,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdwro",
+"formula_pretty": "Hg3F",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.1634645149999958,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacdyrl",
+"formula_pretty": "H3F2",
+"elements": [
+"F",
+"H"
+],
+"nelements": 2,
+"composition_reduced": {
+"H": 3.0,
+"F": 2.0
+},
+"energy_above_hull": 0.023431433000000723,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacebni",
+"formula_pretty": "AcF3",
+"elements": [
+"Ac",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ac": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacfkqb",
+"formula_pretty": "LiF",
+"elements": [
+"F",
+"Li"
+],
+"nelements": 2,
+"composition_reduced": {
+"Li": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.2875420599999998,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacfzug",
+"formula_pretty": "SrF2",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.17096475333333316,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacgifx",
+"formula_pretty": "NpF5",
+"elements": [
+"F",
+"Np"
+],
+"nelements": 2,
+"composition_reduced": {
+"Np": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacgino",
+"formula_pretty": "RuF6",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.036564484642857664,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacgiqs",
+"formula_pretty": "RhF6",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.02449642499999971,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacgivl",
+"formula_pretty": "TcF6",
+"elements": [
+"F",
+"Tc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tc": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.02892184357142824,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacgivm",
+"formula_pretty": "ReF6",
+"elements": [
+"F",
+"Re"
+],
+"nelements": 2,
+"composition_reduced": {
+"Re": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachgvu",
+"formula_pretty": "CrF5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.3027273700000004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachodq",
+"formula_pretty": "SbF5",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.26184576708333296,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachpiy",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.2611349966666685,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachpka",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.12665266083333382,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachpsp",
+"formula_pretty": "MoF5",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.2877956675000002,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachpsx",
+"formula_pretty": "WF5",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.22055115124999958,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaachpzv",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.4411169245833335,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacimgo",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.26364889999999974,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacjbfo",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0024727899999996694,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacjjdc",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacjmwb",
+"formula_pretty": "BaF3",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackgln",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.10873024250000096,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackidz",
+"formula_pretty": "OF2",
+"elements": [
+"F",
+"O"
+],
+"nelements": 2,
+"composition_reduced": {
+"O": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackigq",
+"formula_pretty": "GeF2",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.007958687500000394,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackipl",
+"formula_pretty": "KF5",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.10264835645833337,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackktb",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.011904239583333975,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackmci",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.49495109777777824,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackqjb",
+"formula_pretty": "Pt3F",
+"elements": [
+"F",
+"Pt"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pt": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.5213663996875004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackqva",
+"formula_pretty": "LaF3",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.11996147583333361,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackqzl",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.057393259583332856,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackqzm",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.045181423999999915,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackqzn",
+"formula_pretty": "V3F10",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 3.0,
+"F": 10.0
+},
+"energy_above_hull": 0.07227247346153831,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackqzp",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.05865326250000091,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackrag",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.04895440666666673,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackray",
+"formula_pretty": "V2F9",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 2.0,
+"F": 9.0
+},
+"energy_above_hull": 0.06501592704545356,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackraz",
+"formula_pretty": "V2F9",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 2.0,
+"F": 9.0
+},
+"energy_above_hull": 0.06948538295454476,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacksdo",
+"formula_pretty": "CdF2",
+"elements": [
+"Cd",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cd": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.02922906250000068,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacksnw",
+"formula_pretty": "SrF2",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.06457278833333291,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacksrk",
+"formula_pretty": "HgF2",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.01374071083333428,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacksvh",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.2069932149999998,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacktnr",
+"formula_pretty": "SrF2",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.02665916666666579,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaackucl",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.002904201249999794,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackvnj",
+"formula_pretty": "Sb2F13",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 2.0,
+"F": 13.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaackwyp",
+"formula_pretty": "ZrF4",
+"elements": [
+"F",
+"Zr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacnhte",
+"formula_pretty": "CuF2",
+"elements": [
+"Cu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cu": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.10477139999999974,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacnhtg",
+"formula_pretty": "CuF2",
+"elements": [
+"Cu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cu": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.10848685666666658,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacobgb",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.006085494583333961,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacoubj",
+"formula_pretty": "Pb5F8",
+"elements": [
+"F",
+"Pb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pb": 5.0,
+"F": 8.0
+},
+"energy_above_hull": 0.18050357346153856,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacoyhl",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.050799068749999066,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacoyhp",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0018928274999989725,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacoyhq",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.02226314500000015,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpbgb",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.08430329687499949,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpbyl",
+"formula_pretty": "VF3",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.002986252500001285,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpcat",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.6077842000000011,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpcqp",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.24050854250000153,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpcvk",
+"formula_pretty": "ScF3",
+"elements": [
+"F",
+"Sc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sc": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2421218762500006,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpdcy",
+"formula_pretty": "RuF3",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2596049850000002,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpddw",
+"formula_pretty": "RhF3",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.35911164250000027,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpdee",
+"formula_pretty": "RbF3",
+"elements": [
+"F",
+"Rb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.002559858749999755,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpdmq",
+"formula_pretty": "PdF3",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 1.11371777,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpdzj",
+"formula_pretty": "MgF2",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.10024060666666657,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpenu",
+"formula_pretty": "NiF3",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0828585287500001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpfqc",
+"formula_pretty": "GaF3",
+"elements": [
+"F",
+"Ga"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ga": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 2.0456162074999993,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpfqk",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.049932257500000965,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacpgff",
+"formula_pretty": "FeF3",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.019842060416667806,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpgkx",
+"formula_pretty": "CrF3",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.17478033250000014,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacphdo",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.13041462812500004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacphwg",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.041549064999999885,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpiah",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.009294764999999927,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpijk",
+"formula_pretty": "Ag3F",
+"elements": [
+"Ag",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ag": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.22154384833333518,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpilr",
+"formula_pretty": "BaF3",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.061207927499999926,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpiuz",
+"formula_pretty": "CaF",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.3654533474999999,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpiwr",
+"formula_pretty": "CaF3",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1488350900000004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpiws",
+"formula_pretty": "CaF3",
+"elements": [
+"Ca",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ca": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.14284861875000043,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpjmi",
+"formula_pretty": "Cu3F",
+"elements": [
+"Cu",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cu": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.4578891225000006,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpjxf",
+"formula_pretty": "Fe3F",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 1.658708930625001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpklr",
+"formula_pretty": "HgF3",
+"elements": [
+"F",
+"Hg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Hg": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1581412637499997,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpkpg",
+"formula_pretty": "Ir3F",
+"elements": [
+"F",
+"Ir"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ir": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.7708455133333336,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpkrc",
+"formula_pretty": "H3F2",
+"elements": [
+"F",
+"H"
+],
+"nelements": 2,
+"composition_reduced": {
+"H": 3.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpkyu",
+"formula_pretty": "LaF",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.344283267222222,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacplkn",
+"formula_pretty": "LiF",
+"elements": [
+"F",
+"Li"
+],
+"nelements": 2,
+"composition_reduced": {
+"Li": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.024405554999999524,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacplmi",
+"formula_pretty": "LiF3",
+"elements": [
+"F",
+"Li"
+],
+"nelements": 2,
+"composition_reduced": {
+"Li": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.15142948374999943,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacplrr",
+"formula_pretty": "LuF3",
+"elements": [
+"F",
+"Lu"
+],
+"nelements": 2,
+"composition_reduced": {
+"Lu": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.39359718208333394,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpmgc",
+"formula_pretty": "MgF3",
+"elements": [
+"F",
+"Mg"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mg": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.4857661237500004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpmuy",
+"formula_pretty": "NbF5",
+"elements": [
+"F",
+"Nb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.05058428083333322,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpmza",
+"formula_pretty": "Os3F",
+"elements": [
+"F",
+"Os"
+],
+"nelements": 2,
+"composition_reduced": {
+"Os": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.9675753723124991,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpnbs",
+"formula_pretty": "Pd3F",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.4479607050000016,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpnuj",
+"formula_pretty": "Ru3F",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 0.871311863333335,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpoec",
+"formula_pretty": "SrF",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.32049183250000013,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpoer",
+"formula_pretty": "SrF3",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.082504021250001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpoti",
+"formula_pretty": "TmF3",
+"elements": [
+"F",
+"Tm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tm": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.01820531749999965,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpous",
+"formula_pretty": "YbF3",
+"elements": [
+"F",
+"Yb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Yb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.3740101231250019,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacpowj",
+"formula_pretty": "YbF3",
+"elements": [
+"F",
+"Yb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Yb": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.3526004031250025,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacppap",
+"formula_pretty": "UF3",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.15149179125000156,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacppbf",
+"formula_pretty": "UF",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.8538443275000045,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacppcd",
+"formula_pretty": "V3F",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 3.0,
+"F": 1.0
+},
+"energy_above_hull": 1.7308627287499991,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacptid",
+"formula_pretty": "Ge3F8",
+"elements": [
+"F",
+"Ge"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ge": 3.0,
+"F": 8.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacptmt",
+"formula_pretty": "PrF3",
+"elements": [
+"F",
+"Pr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.16551720250000113,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacpubt",
+"formula_pretty": "NdF3",
+"elements": [
+"F",
+"Nd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Nd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.23905898875000098,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacpuya",
+"formula_pretty": "YF3",
+"elements": [
+"F",
+"Y"
+],
+"nelements": 2,
+"composition_reduced": {
+"Y": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.026961792291666953,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacpyro",
+"formula_pretty": "ZrF4",
+"elements": [
+"F",
+"Zr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Zr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0037675211666661212,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqalf",
+"formula_pretty": "C3F5",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 3.0,
+"F": 5.0
+},
+"energy_above_hull": 0.23182122843750008,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqapc",
+"formula_pretty": "C3F5",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 3.0,
+"F": 5.0
+},
+"energy_above_hull": 0.23362013609374976,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqbxt",
+"formula_pretty": "C13F7",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 13.0,
+"F": 7.0
+},
+"energy_above_hull": 0.2697722276041663,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqggw",
+"formula_pretty": "C9F5",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 9.0,
+"F": 5.0
+},
+"energy_above_hull": 0.22247800038690446,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqhkc",
+"formula_pretty": "C41F14",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 41.0,
+"F": 14.0
+},
+"energy_above_hull": 0.2814284720909086,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqlrp",
+"formula_pretty": "TcF4",
+"elements": [
+"F",
+"Tc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tc": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqmum",
+"formula_pretty": "SF4",
+"elements": [
+"F",
+"S"
+],
+"nelements": 2,
+"composition_reduced": {
+"S": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqowi",
+"formula_pretty": "B2F3",
+"elements": [
+"B",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"B": 2.0,
+"F": 3.0
+},
+"energy_above_hull": 0.16950354622916652,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaacqqqo",
+"formula_pretty": "Tl2F3",
+"elements": [
+"F",
+"Tl"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tl": 2.0,
+"F": 3.0
+},
+"energy_above_hull": 0.01858305649999803,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqrbz",
+"formula_pretty": "SmF2",
+"elements": [
+"F",
+"Sm"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sm": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.344215767222221,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqrql",
+"formula_pretty": "LaF2",
+"elements": [
+"F",
+"La"
+],
+"nelements": 2,
+"composition_reduced": {
+"La": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.21884863462962922,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqruy",
+"formula_pretty": "LuF3",
+"elements": [
+"F",
+"Lu"
+],
+"nelements": 2,
+"composition_reduced": {
+"Lu": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0026699470833344563,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqtme",
+"formula_pretty": "TcF6",
+"elements": [
+"F",
+"Tc"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tc": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqtql",
+"formula_pretty": "TbF4",
+"elements": [
+"F",
+"Tb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tb": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.016522676333332598,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacquqf",
+"formula_pretty": "RhF6",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacquqr",
+"formula_pretty": "RuF6",
+"elements": [
+"F",
+"Ru"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ru": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacquvs",
+"formula_pretty": "ReF6",
+"elements": [
+"F",
+"Re"
+],
+"nelements": 2,
+"composition_reduced": {
+"Re": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0012449760714279279,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqvkb",
+"formula_pretty": "PuF4",
+"elements": [
+"F",
+"Pu"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pu": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqvnp",
+"formula_pretty": "TiF6",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.25390109285714413,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqvpd",
+"formula_pretty": "RhF6",
+"elements": [
+"F",
+"Rh"
+],
+"nelements": 2,
+"composition_reduced": {
+"Rh": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.4211924378571421,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqvrk",
+"formula_pretty": "NpF6",
+"elements": [
+"F",
+"Np"
+],
+"nelements": 2,
+"composition_reduced": {
+"Np": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqxbw",
+"formula_pretty": "N2F",
+"elements": [
+"F",
+"N"
+],
+"nelements": 2,
+"composition_reduced": {
+"N": 2.0,
+"F": 1.0
+},
+"energy_above_hull": 0.33442795208333376,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacqxdy",
+"formula_pretty": "LuF3",
+"elements": [
+"F",
+"Lu"
+],
+"nelements": 2,
+"composition_reduced": {
+"Lu": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacradv",
+"formula_pretty": "DyF3",
+"elements": [
+"Dy",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Dy": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrafp",
+"formula_pretty": "DyF3",
+"elements": [
+"Dy",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Dy": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.025540893749998794,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrbhu",
+"formula_pretty": "FeF6",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrbnf",
+"formula_pretty": "ClF5",
+"elements": [
+"Cl",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cl": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrcck",
+"formula_pretty": "CF",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.30832893187499977,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrccx",
+"formula_pretty": "C6F5",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 6.0,
+"F": 5.0
+},
+"energy_above_hull": 0.2900721912499993,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrccy",
+"formula_pretty": "CF",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.38893293046875055,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrcfo",
+"formula_pretty": "BeF4",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.2673828966666649,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrcgk",
+"formula_pretty": "C5F6",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 5.0,
+"F": 6.0
+},
+"energy_above_hull": 0.21695540784090905,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrchw",
+"formula_pretty": "C3F2",
+"elements": [
+"C",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"C": 3.0,
+"F": 2.0
+},
+"energy_above_hull": 0.2879127944999995,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrfwg",
+"formula_pretty": "UF3",
+"elements": [
+"F",
+"U"
+],
+"nelements": 2,
+"composition_reduced": {
+"U": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.10534959333333482,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrhot",
+"formula_pretty": "Tb2F15",
+"elements": [
+"F",
+"Tb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tb": 2.0,
+"F": 15.0
+},
+"energy_above_hull": 0.06728243852941151,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacrngf",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.12096094066666652,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacsmnw",
+"formula_pretty": "OF",
+"elements": [
+"F",
+"O"
+],
+"nelements": 2,
+"composition_reduced": {
+"O": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.912948766875,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacsmut",
+"formula_pretty": "Tb2F15",
+"elements": [
+"F",
+"Tb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Tb": 2.0,
+"F": 15.0
+},
+"energy_above_hull": 0.11836978264705866,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacsvrc",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.1830923368500006,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacsvyf",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.17258414385000087,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacsvys",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.19570838905,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaactevc",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.03615084750000008,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacthfg",
+"formula_pretty": "AlF3",
+"elements": [
+"Al",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Al": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.05417488999999964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacuihr",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacuijh",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.010794163124999478,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacuikz",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.014427379999999879,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacuila",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.03668889812499998,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacygcy",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.07543845291666784,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacyjcx",
+"formula_pretty": "SbF5",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaacyvyb",
+"formula_pretty": "BeF2",
+"elements": [
+"Be",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Be": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.12881979611111216,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaczvjd",
+"formula_pretty": "WF5",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.01552909458333307,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaczxmh",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.014831697083333317,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadaetb",
+"formula_pretty": "CrF5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.04603763833333385,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadagjl",
+"formula_pretty": "SnF3",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.09761448999999978,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadamrh",
+"formula_pretty": "MoF5",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.05805211958333345,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadasdz",
+"formula_pretty": "TiF4",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.07489259699999984,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadawgv",
+"formula_pretty": "MnF4",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.3321203015000016,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadawpi",
+"formula_pretty": "WF5",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.01975957041666465,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadazeh",
+"formula_pretty": "CrF4",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.4808871650000004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadazwc",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.3505334290000004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadazwp",
+"formula_pretty": "CrF5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.05515638000000145,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbccb",
+"formula_pretty": "SbF5",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.3579218120833332,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbdbf",
+"formula_pretty": "WF5",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.376082450416666,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbeyq",
+"formula_pretty": "CrF6",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbhhq",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 1.7594168175000027,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbjva",
+"formula_pretty": "MoF4",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.04774984849999875,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadblyo",
+"formula_pretty": "TeF6",
+"elements": [
+"F",
+"Te"
+],
+"nelements": 2,
+"composition_reduced": {
+"Te": 1.0,
+"F": 6.0
+},
+"energy_above_hull": 0.0004578617857138312,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbmck",
+"formula_pretty": "FeF4",
+"elements": [
+"F",
+"Fe"
+],
+"nelements": 2,
+"composition_reduced": {
+"Fe": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.2008795428888881,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbmoa",
+"formula_pretty": "BiF4",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.07587075099999918,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbmqx",
+"formula_pretty": "CoF4",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.007879793499999899,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbmrm",
+"formula_pretty": "CrF5",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.3065567541666674,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbqsv",
+"formula_pretty": "SbF5",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 1.3188828604166667,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbrwu",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.35715508166666865,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbtws",
+"formula_pretty": "SnF4",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.13522559999999917,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbvfk",
+"formula_pretty": "WF4",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadbxvy",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.8647534741666671,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadcabr",
+"formula_pretty": "NiF4",
+"elements": [
+"F",
+"Ni"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ni": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.17936372099999964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadcawd",
+"formula_pretty": "MoF5",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.05933785541666747,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadcicl",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.19026725000000067,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaddosc",
+"formula_pretty": "Sb2F13",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 2.0,
+"F": 13.0
+},
+"energy_above_hull": 1.3485691773333333,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadedha",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0653662995833324,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadedjt",
+"formula_pretty": "SbF4",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.18302279225007112,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadegwz",
+"formula_pretty": "MoF5",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.42718917499999964,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadisha",
+"formula_pretty": "BaF3",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0007897275000008364,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaditco",
+"formula_pretty": "PdF3",
+"elements": [
+"F",
+"Pd"
+],
+"nelements": 2,
+"composition_reduced": {
+"Pd": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadjlob",
+"formula_pretty": "HF",
+"elements": [
+"F",
+"H"
+],
+"nelements": 2,
+"composition_reduced": {
+"H": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaadjwwb",
+"formula_pretty": "KF3",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.01249103906249971,
+"is_stable": false,
+"deprecated": false,
+"theoretical": false
+},
+{
+"material_id": "mp-aaadxqgq",
+"formula_pretty": "SnF4",
+"elements": [
+"F",
+"Sn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sn": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.13144520699999962,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaeaduw",
+"formula_pretty": "TaF5",
+"elements": [
+"F",
+"Ta"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ta": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.07692538500000179,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaeaezl",
+"formula_pretty": "SbF5",
+"elements": [
+"F",
+"Sb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sb": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.0008603462499996439,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaecqdr",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.3497281129999994,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaedaug",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.005903810000000398,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaefnjk",
+"formula_pretty": "CrF4",
+"elements": [
+"Cr",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Cr": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.3495484040000001,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaekljr",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.02910753583333303,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaeknmt",
+"formula_pretty": "MnF2",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.02042847416666671,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaekuwu",
+"formula_pretty": "VF5",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.023180450000000796,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaekvtm",
+"formula_pretty": "H3F2",
+"elements": [
+"F",
+"H"
+],
+"nelements": 2,
+"composition_reduced": {
+"H": 3.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaekxtv",
+"formula_pretty": "NF2",
+"elements": [
+"F",
+"N"
+],
+"nelements": 2,
+"composition_reduced": {
+"N": 1.0,
+"F": 2.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaelcsn",
+"formula_pretty": "BiF5",
+"elements": [
+"Bi",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Bi": 1.0,
+"F": 5.0
+},
+"energy_above_hull": 0.014838849999999404,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaeloac",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.0531900925000004,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaeltpu",
+"formula_pretty": "MnF3",
+"elements": [
+"F",
+"Mn"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mn": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0018090506250008076,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaelzqx",
+"formula_pretty": "CeF3",
+"elements": [
+"Ce",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ce": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0,
+"is_stable": true,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaembgu",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.05545393999999959,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaemecl",
+"formula_pretty": "MoF4",
+"elements": [
+"F",
+"Mo"
+],
+"nelements": 2,
+"composition_reduced": {
+"Mo": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.030873788749998354,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaaemqxl",
+"formula_pretty": "SrF3",
+"elements": [
+"F",
+"Sr"
+],
+"nelements": 2,
+"composition_reduced": {
+"Sr": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.03137782499999986,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagalul",
+"formula_pretty": "KF3",
+"elements": [
+"F",
+"K"
+],
+"nelements": 2,
+"composition_reduced": {
+"K": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.011928009062500244,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagaoym",
+"formula_pretty": "WF4",
+"elements": [
+"F",
+"W"
+],
+"nelements": 2,
+"composition_reduced": {
+"W": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.20217028399999393,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagbcqw",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.03577430937500026,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagbjef",
+"formula_pretty": "VF4",
+"elements": [
+"F",
+"V"
+],
+"nelements": 2,
+"composition_reduced": {
+"V": 1.0,
+"F": 4.0
+},
+"energy_above_hull": 0.02493923574999979,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagbmhk",
+"formula_pretty": "CoF3",
+"elements": [
+"Co",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Co": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.040820670625000055,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagjcsu",
+"formula_pretty": "TiF3",
+"elements": [
+"F",
+"Ti"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ti": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.2458534312499996,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaagjrnz",
+"formula_pretty": "BaF3",
+"elements": [
+"Ba",
+"F"
+],
+"nelements": 2,
+"composition_reduced": {
+"Ba": 1.0,
+"F": 3.0
+},
+"energy_above_hull": 0.0008835812499992102,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+},
+{
+"material_id": "mp-aaahbbcv",
+"formula_pretty": "YbF",
+"elements": [
+"F",
+"Yb"
+],
+"nelements": 2,
+"composition_reduced": {
+"Yb": 1.0,
+"F": 1.0
+},
+"energy_above_hull": 0.5657965945833361,
+"is_stable": false,
+"deprecated": false,
+"theoretical": true
+}
+]
+}
