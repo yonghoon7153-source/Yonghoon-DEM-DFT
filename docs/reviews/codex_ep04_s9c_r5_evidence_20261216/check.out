@@ -1,0 +1,41 @@
+zip 31115955 c83b20f15efc268d8de55fcbcba20b7f0ce5a951c6212678cd538162279dee10
+manifest 36ea13f0465baf80e29132801ab46615efc4b5340577544e27fb3228169e10b0 1251 all bytes agree. MP4 reference only
+git script.md 67192775a1b6d1c9042eaa7168018a65bda8d03650e07c18f23e50bf758905e7
+git scenes.json 27ee38d8876692e152feebca8013c1a59c151b92b5f01d89baf4ab18c5658ea2
+git sources.md 991fbe553fe3dad8c4031fc612076933e883c173dd687b4f1544ecfe2455e099
+card identifiers and SHA prefixes 11/11 across three revisions. Record blobs 25/25
+SRT vs timeline endpoint delta >0.5 ms 22 captions 21 distinct boundaries 11 max ms 1.0
+SRT vs timeline, unique boundaries [(12.947, 12.948), (53.471, 53.47), (327.231, 327.23), (331.171, 331.17), (337.471, 337.47), (343.461, 343.46), (344.111, 344.11), (355.921, 355.92), (362.445, 362.446), (373.711, 373.71), (383.661, 383.66)]
+30fps first eligible frame changes []
+scene text, audio timing, scene table 120/120, caption and SRT wording 295/295
+1199 rows using left-closed right-open serialized timeline; exceptions [(223, 'caption_on_screen')]
+t0111.5 previous line exactly on rounded boundary; check JPEG visually
+shot intervals and image endpoints 41/41
+251 screen strings differences 0 []
+251 inferred on/off times (spoken Hangul offsets; displayed hundredths) differences 0 []
+s09 highlight swap inferred s 316.7254
+digit indexes 89/89, 39/39 and clip anchors 5/5. Spelled counts not indexed: ['s11_l04', 's12_l04', 's12_l05', 's14_l05']
+qualifier column differences 0 []
+brief section 4 match
+L06 recovery %, SE, AM full and shortened AM inputs: 1.615646 7.900677 7.908992
+s07_ds dots 54
+s10 percentages -20.2 -18.9 -29.4
+s11 bars match 18 range 1.179142 1.628248 order 9 points [0.9474, 0.9535, 0.9541]
+R02 AM target, solid actual, initial box actual, recovery % 80.0 79.22347 55.456429 11.123702
+R03 AM target, solid actual, initial box actual, recovery % 80.0 79.22347 55.456429 14.812622
+R05 full_mpm grains/fields [(16, 4), (2555, 8)]
+s13 voxel void % 27.8 34.7
+s14 compared to unshifted % 5.9709 4.41245
+s14 components / delta % 47.7008 -16.518 68.8172
+s14 components / delta % 15.8087 15.3741 68.8172
+s08_nb2 4:46.10 4:47.69 3 samples in interval
+s10_src2 5:48.39 5:55.72 15 samples in interval
+s10_n1 5:52.55 5:55.72 6 samples in interval
+s10_n2 5:53.25 5:55.72 5 samples in interval
+s12_next 7:17.49 7:22.00 9 samples in interval
+s14_n 8:14.65 8:19.82 10 samples in interval
+s14_src1 8:18.66 8:19.82 2 samples in interval
+s09 timing s09_l05~닿을 s09_l05~닿을 [(313.44, 314.64), (314.64, 316.525), (316.525, 318.411), (318.411, 320.06)]
+ASR alignment groups 35 rate from edit counts 47 3170 1.48
+public text broad signature hits 0
+ban sweep: 42 patterns · 8 files · hits 0
