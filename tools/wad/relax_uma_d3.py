@@ -38,19 +38,30 @@ W_ad Ag–C|Li U 단계 (2026-12-01 · 사전등록 wad_agc_li_interfaces_prereg
   이 길은 fairchem 없는 가짜 UMA 자가시험이 쓴다).
   설정 칸 (model_config · tasks_config) 은 대조하지 않는다 — 결정적 sha256 만 기록한다. fairchem 의 학습 → 추론 체크포인트 변환
   (dcp_to_torch_save) 이 남기는 OmegaConf DictConfig · ListConfig 노드는 OmegaConf.to_container(resolve=False · 보간 · '???' 글자 그대로 ·
-  enum 은 이름) 로 일반 dict · list 로 편 뒤 지문을 낸다 (편 노드 수만 기록) · 편 뒤에도 순수 메타데이터 (None · bool · int · float · str ·
+  enum 값은 이름) 로 일반 dict · list 로 편 뒤 지문을 낸다 (편 노드 수만 기록) · Enum 키는 펴기 전에 거부한다 (이름 글자로 펴면 같은 이름
+  문자열 키와 합쳐져 값 하나가 조용히 사라진다 · GL R12) · 편 뒤에도 순수 메타데이터 (None · bool · int · float · str (utf-8 로 부호화되는 것만) ·
   bytes · 일반 dict · list · tuple) 가 아니면 거부한다. 실제 uma-s-1p1 의 설정 칸은 형만 쟀다 (kgy 2026-12-16 검사용 프로브 ·
   model_config = 일반 dict 안 OmegaConf 노드 2 · tasks_config = ListConfig 노드 1 · 편 뒤 모두 순수) — 지금 코드로 실물 체크포인트를
   결박한 적은 아직 없다 (펴기 · 지문 · 결박은 그 변환 경로를 그대로 밟은 합성 체크포인트로만 확인했다 · 다른 객체가 들어 있으면 결박이 멈춘다).
   Jd 값 규칙은 backbone.Jd_0 · Jd_1 · Jd_2 세 키 · float64↔float32 · 같은 모양에만 적용한다 (Jd_3 이상 · float16 · bfloat16 은 바이트 일치 ·
-  '같다' = float32 로 맞춘 바이트가 같다 — −0/+0 · NaN 페이로드 차이도 거부). GPU 에서 float64→float32 로 내린 값이 CPU 와 같은지는
-  CPU 실제 로더로만 확인했다. --selftest 의 torch 갈래 (Jd 지문의 float32 맞춤) 와 진짜 OmegaConf 펴기 검사는 torch · omegaconf 가 있는
+  '같다' = float32 로 맞춘 바이트가 같고 맞춘 값이 다 유한하다 — −0/+0 차이는 거부 · 맞춘 값에 ±inf · NaN 이 하나라도 있으면 (float32 로
+  넘치는 유한 float64 1e39 포함) '같다' 를 주지 않는다 · NaN payload 를 견주는 것이 아니라 NaN 이면 늘 아니다 · GL R13). GPU 에서 float64→float32 로 내린 값이 CPU 와 같은지는
+  CPU 실제 로더로만 확인했다.
+  가중치 증명의 추적 구간 (GL R11): open() · torch.load · load_predict_unit 추적은 pretrained_mlip.get_predict_unit 호출 동안만 걸린다 —
+  FAIRChemCalculator 생성자 · 평가 (첫 예측의 지연 초기화 포함) 중의 추가 로드 · 반환 뒤의 파일 덮어쓰기는 못 본다 (반환 시점에 체크포인트 ·
+  로드한 보조 파일을 다시 해시하고 · 구간 안에서 보조 파일을 쓰기로 열면 거부하고 · 봉인 전 verify_calc_active_weights 가 활성 가중치를 다시
+  대조할 뿐이다). 체크포인트 칸의 '읽음' 기록은 접근 기록이다 (items() 뷰를 만드는 것만으로도 읽음 · dict.items(x) 로 직접 돌면 기록이 안 남는다) —
+  그 값이 실제로 활성 모델로 갔는지는 지문 대조가 가린다. 보조 파일 로드가 0 개여도 결박 단계는 거부하지 않는다 — v1-judge 가 봉인의
+  aux_package_loads 를 2.21.0 고정값과 다시 대조하고 (두 파일 · 각 1 회 이상 · GL R14), kgy --check 가 같은 env 의 CPU 에서 실물
+  make_calc_bound 를 한 번 돌려 본다 (run_gb_theta_uma_kgy.sh · 에너지 평가 없음).
+  --selftest 의 torch 갈래 (Jd 지문의 float32 맞춤) 와 진짜 OmegaConf 펴기 검사는 torch · omegaconf 가 있는
   python 에서만 돈다 — 없으면 세지 않고 끝 줄에 '미검' 을 붙인다 (그 python 의 ✅ 는 그 두 갈래를 보증하지 않는다).
 """
 import argparse
 import collections
 import copy
 import dataclasses
+import enum
 import glob
 import hashlib
 import inspect
@@ -340,7 +351,9 @@ def _tensor_spec(obj, torch_mod=None):
 
 def _float32_cast_sha(obj, torch_mod=None):
     """Jd 값 규칙용 — float64 · float32 텐서/배열을 float32 로 맞춘 (round-to-nearest-even) C 순서 바이트의 sha256.
-    float32 는 그대로 · 다른 dtype (float16 · bfloat16 · 정수 …) 이나 다른 형이면 None (규칙 밖 → 바이트 그대로 비교)."""
+    float32 는 그대로 · 다른 dtype (float16 · bfloat16 · 정수 …) 이나 다른 형이면 None (규칙 밖 → 바이트 그대로 비교).
+    GL B-P2-2: float32 로 맞춘 값에 유한하지 않은 것 (±inf · NaN — 유한 float64 가 float32 로 넘친 1e39 → +inf 포함) 이 하나라도 있으면 None
+    (inf 끼리 · payload 가 뭉개진 NaN 끼리 바이트가 같아져도 '같음' 으로 읽지 않는다 → 규칙 항목이 안 생기거나 '다름' · fail-closed)."""
     if torch_mod is not None:
         t_cls = getattr(torch_mod, "Tensor", None)
         if isinstance(t_cls, type) and isinstance(obj, t_cls):
@@ -348,15 +361,23 @@ def _float32_cast_sha(obj, torch_mod=None):
             if t.dtype not in (getattr(torch_mod, "float32", None), getattr(torch_mod, "float64", None)):
                 return None
             t = t.to(torch_mod.float32).contiguous()
+            fin = getattr(torch_mod, "isfinite", None)
+            if not callable(fin) or (t.numel() and not bool(fin(t).all())):
+                return None
             return hashlib.sha256(t.numpy().tobytes() if t.numel() else b"").hexdigest()
     if isinstance(obj, np.ndarray) and obj.dtype in (np.dtype(np.float32), np.dtype(np.float64)):
-        return hashlib.sha256(np.ascontiguousarray(obj.astype(np.float32)).tobytes()).hexdigest()
+        with np.errstate(over="ignore", invalid="ignore"):
+            a32 = np.ascontiguousarray(obj.astype(np.float32))
+        if a32.size and not bool(np.isfinite(a32).all()):
+            return None
+        return hashlib.sha256(a32.tobytes()).hexdigest()
     return None
 
 
 def _jd_value_rule_compare(c_spec, c_f32, a_spec, a_f32):
     """Jd 세 키 하나의 값 비교 → (같음, 비교 dtype) · 규칙 밖 (모양이 다름 · float32/float64 가 아닌 dtype) 이면 None.
-    dtype 이 같으면 그 정밀도의 원 바이트 · float64↔float32 면 둘 다 float32 로 맞춘 바이트 (±0 · NaN payload 가 달라도 다름)."""
+    dtype 이 같으면 그 정밀도의 원 바이트 (±0 · NaN payload 가 달라도 다름) · float64↔float32 면 둘 다 float32 로 맞춘 바이트
+    (±0 이 달라도 다름 · 맞춘 값에 ±inf · NaN 이 있으면 지문이 None 이라 언제나 다름 — 넘친 1e39 와 +inf 를 같다고 하지 않는다)."""
     if tuple(c_spec[0]) != tuple(a_spec[0]) or c_spec[1] not in _JD_VALUE_RULE_DTYPES or a_spec[1] not in _JD_VALUE_RULE_DTYPES:
         return None
     if c_spec[1] == a_spec[1]:
@@ -401,7 +422,7 @@ def _is_pure_metadata_value(val, _depth=0, _seen=None):
         return False
     tv = type(val)
     if tv in _PURE_METADATA_SCALAR_TYPES:
-        return True
+        return tv is not str or _utf8_ok(val)          # agy B-P3-1: 짝 없는 서로게이트는 지문 (utf-8) 을 못 낸다 → 순수 아님
     if tv in (list, tuple):
         seen = set() if _seen is None else _seen
         vid = id(val)
@@ -422,7 +443,7 @@ def _is_pure_metadata_value(val, _depth=0, _seen=None):
         seen.add(vid)
         try:
             for k, v in val.items():
-                if type(k) not in _PURE_METADATA_KEY_TYPES:
+                if type(k) not in _PURE_METADATA_KEY_TYPES or (type(k) is str and not _utf8_ok(k)):
                     return False
                 if not _is_pure_metadata_value(v, _depth + 1, seen):
                     return False
@@ -430,6 +451,15 @@ def _is_pure_metadata_value(val, _depth=0, _seen=None):
         finally:
             seen.remove(vid)
     return False
+
+
+def _utf8_ok(s):
+    """str 이 utf-8 로 부호화되나 (짝 없는 UTF-16 서로게이트면 False)."""
+    try:
+        s.encode("utf-8")
+        return True
+    except UnicodeEncodeError:
+        return False
 
 
 def _canonical_pure_metadata_digest(val):
@@ -501,6 +531,17 @@ class _ConfigFlattenError(ValueError):
     """_flatten_config_value 가 스스로 멈춘 까닭 — 문구는 고정 글자 (값 · 경로를 싣지 않는다) 라 거부 문구에 그대로 싣는다."""
 
 
+def _has_enum_key(val, _depth=0):
+    """dict · list · tuple 안 어디든 Enum 키가 있으면 True (to_container(enum_to_str=False) 의 결과를 본다 · 깊이 64 넘으면 True = 거부 쪽)."""
+    if _depth > 64:
+        return True
+    if isinstance(val, dict):
+        return any(isinstance(k, enum.Enum) for k in val) or any(_has_enum_key(v, _depth + 1) for v in val.values())
+    if isinstance(val, (list, tuple)):
+        return any(_has_enum_key(x, _depth + 1) for x in val)
+    return False
+
+
 def _flatten_config_value(val, oc_api, n_nodes, _depth=0, _seen=None):
     """설정 칸 지문용 — 값 안의 OmegaConf DictConfig · ListConfig 노드 (정확히 그 두 클래스) 를 OmegaConf.to_container
     (resolve=False · 보간 글자 그대로 · 해석기 안 부름 · enum 은 이름 글자) 로 일반 dict · list 로 편다. 펴진 노드 수를 n_nodes[0] 에 더한다.
@@ -512,6 +553,10 @@ def _flatten_config_value(val, oc_api, n_nodes, _depth=0, _seen=None):
     tv = type(val)
     if oc_api is not None and tv in (oc_api[0], oc_api[1]):
         n_nodes[0] += 1
+        # GL R12: Enum 키는 펴기 전에 거부 — enum_to_str 가 키도 이름 글자로 바꿔 같은 이름 문자열 키와 합쳐진다 (값 하나가 조용히 사라진다)
+        raw = oc_api[2].to_container(val, resolve=False, throw_on_missing=False, enum_to_str=False)
+        if _has_enum_key(raw):
+            raise _ConfigFlattenError("Enum 키 (이름 글자로 펴면 같은 이름 문자열 키와 합쳐진다)")
         out = oc_api[2].to_container(val, resolve=False, throw_on_missing=False, enum_to_str=True)
         return _flatten_config_value(out, oc_api, n_nodes, _depth + 1, _seen)
     if tv in (list, tuple) or (tv in _PLAIN_DICT_TYPES and not (tv is collections.OrderedDict and vars(val))):
@@ -2047,10 +2092,10 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                         if any(ch in mode_s for ch in ("w", "a", "x", "+")):
                             if rp not in io_writes:
                                 io_writes.append(rp)
-                            if _is_ckpt_name(sfile) and rp not in io_ckpt_writes:
+                            if (_is_ckpt_name(sfile) or _is_ckpt_name(rp)) and rp not in io_ckpt_writes:
                                 io_ckpt_writes.append(rp)
                         elif os.path.isfile(rp):
-                            if _is_ckpt_name(sfile):
+                            if _is_ckpt_name(sfile) or _is_ckpt_name(rp):     # agy B-P3-2: 확장자 없는 링크 → .pt 도 체크포인트 읽기로
                                 io_ckpt_reads.append({"path": rp, "sha256": _sha_direct(rp)})
                             elif "b" in mode_s and not _is_non_ckpt_aux(rp, sfile):
                                 io_bin_reads.append({"path": rp, "sha256": _sha_direct(rp)})
@@ -2299,7 +2344,14 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                             attr_bad.append(sv)
         unit_paths = list(dict.fromkeys(r["path"] for r in load_unit_ok if r.get("path")))
         torch_paths = list(dict.fromkeys(r["path"] for r in torch_load_ok if r.get("path")))
-        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in _UMA_AUX_PKG_RELPATHS))
+        aux_by_rel = {}                       # torch.load 로 소비된 보조 파일만 (고정 sha 대조 대상) — 아래 원시 열기 제외의 근거
+        for r in aux_loads:
+            a_ = aux_by_rel.setdefault(r["relpath"], {"shas": set(), "count": 0, "tampered": False})
+            a_["shas"].add(r["consumed_sha256"])
+            a_["count"] += 1
+            a_["tampered"] = a_["tampered"] or r["tampered"]
+        # GL B-P1-1: 허용 목록 이름이라도 torch.load 로 소비 · 고정값 대조되지 않은 보조 .pt 를 open() 으로만 읽으면 원시 열기 거부 그대로
+        io_read_paths = list(dict.fromkeys(r["path"] for r in io_ckpt_reads if _pkg_relpath(r["path"], _pkg_root) not in aux_by_rel))
         torch_weight_ok = [
             r for r in torch_load_ok
             if r.get("weight_snapshots") and not r.get("tampered") and r.get("path") and _is_hex_sha(r.get("consumed_sha256"))
@@ -2342,17 +2394,14 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
         in_pkg = [p for p in all_proven if _pkg_relpath(p, _pkg_root) is not None]
         if in_pkg:
             conflicts.append(f"체크포인트로 읽힌 파일이 fairchem 패키지 폴더 안에 있음 ({_names(in_pkg)}) — 보조 예외는 허용 목록 상대 경로뿐")
-        aux_by_rel = {}
-        for r in aux_loads:
-            a_ = aux_by_rel.setdefault(r["relpath"], {"shas": set(), "count": 0, "tampered": False})
-            a_["shas"].add(r["consumed_sha256"])
-            a_["count"] += 1
-            a_["tampered"] = a_["tampered"] or r["tampered"]
         for r in io_ckpt_reads:               # open() 으로 읽힌 바이트도 같은 sha 여야 한다 (읽기 시점 ≠ 소비 바이트 거부)
             rel_ = _pkg_relpath(r["path"], _pkg_root)
             if rel_ in aux_by_rel:
                 aux_by_rel[rel_]["shas"].add(r["sha256"])
         aux_package_loads = []
+        aux_written = sorted({r_ for r_ in (_pkg_relpath(p_, _pkg_root) for p_ in io_writes) if r_ in _UMA_AUX_PKG_RELPATHS})
+        for rel_ in aux_written:              # agy B-P2-1 (R11): 추적 구간 (get_predict_unit) 안에서 보조 파일을 쓰기로 열면 거부 (로드 전 · 뒤 모두)
+            conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 이 모델 로딩 중 쓰기로 열림 (거부)")
         for rel_, a_ in aux_by_rel.items():
             one = next(iter(a_["shas"])) if len(a_["shas"]) == 1 else None
             pin_ = _UMA_AUX_PKG_SHA256.get(rel_)
@@ -2362,6 +2411,11 @@ def make_calc(kind, device, d3_kind, vram_cap_mib=None):
                 conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 을 읽을 때마다 바이트 sha256 이 다름 ({len(a_['shas'])} 가지)")
             elif one != pin_:                 # D-2026-12-16 ①: 2.21.0 바이트로 고정
                 conflicts.append(f"fairchem 패키지 보조 파일 {rel_} sha256 {one[:16]}… ≠ {_UMA_PROVEN_FAIRCHEM_VERSION} 고정값 {str(pin_)[:16]}… (거부)")
+            else:                             # agy B-P2-1 (R11): 반환 시점 디스크 바이트 다시 해시 (os 수준 덮어쓰기 · open() 추적 밖 쓰기도) — 그 뒤 덮어쓰기는 못 본다
+                ap_ = os.path.join(_pkg_root, *rel_.split("/"))
+                now_ = _sha_direct(ap_) if os.path.isfile(ap_) else None
+                if now_ != one:
+                    conflicts.append(f"fairchem 패키지 보조 파일 {rel_} 의 반환 시점 디스크 바이트 sha256 이 소비 바이트와 다름 (거부)")
             aux_package_loads.append({"relpath": rel_, "sha256": one if (_is_hex_sha(one) and not a_["tampered"]) else None, "count": a_["count"]})
         merged_snaps = {}
         merged_pure_extra = {}
@@ -2970,7 +3024,7 @@ def collect(run_dir, fmax_target=0.02, max_steps=3000):
 
 
 def _selftest():
-    import tempfile, subprocess
+    import tempfile, subprocess, enum as _enum
     sys.path.insert(0, HERE)
     import build_aprime_interfaces as B
     n_ok = n_bad = 0
@@ -3265,7 +3319,9 @@ def _selftest():
             ld = os.path.join(T, f"uma_ld_{mode}" + ("_realpin" if real_pins else ""))
             os.makedirs(ld, exist_ok=True)
             pk = os.path.join(ld, "site", "fairchem", "core") if mode.startswith("pkg_") else None   # 412113: 가짜 패키지 폴더 + 보조 파일 둘
-            for rel_, raw_ in ((zip(_UMA_AUX_PKG_RELPATHS, (b"jd-table-v1", b"wigner-table-v1"))) if pk else ()):
+            aux_raw_ = (b"jd-table-EVIL" if mode == "pkg_aux_raw_jd" else b"jd-table-v1",          # R6: 디스크에서 바뀐 보조 파일 (고정값 ≠)
+                        b"wigner-table-EVIL" if mode == "pkg_aux_raw_wg" else b"wigner-table-v1")
+            for rel_, raw_ in ((zip(_UMA_AUX_PKG_RELPATHS, aux_raw_)) if pk else ()):
                 os.makedirs(os.path.dirname(os.path.join(pk, rel_)), exist_ok=True)
                 open(os.path.join(pk, rel_), "wb").write(raw_)
             if mode == "pkg_aux_symroot":                       # 링크된 경로로 import 한 패키지 (클러스터 링크 홈 꼴) — realpath 로 가른다
@@ -3294,7 +3350,9 @@ def _selftest():
                 data = fp_.read() if hasattr(fp_, "read") else open(fp_, "rb").read()
                 if pk and str(fp_).endswith(("Jd.pt", "wigner_d_coefficients.pt", "other.pt", "_link.pt")):
                     if mode == "pkg_aux_tamper" and str(fp_).endswith("Jd.pt"):
-                        open(fp_, "ab").write(b"!")             # 읽은 뒤 · 사후 해시 전에 바뀜
+                        _fd = os.open(fp_, os.O_WRONLY | os.O_APPEND)   # 읽은 뒤 · 사후 해시 전에 바뀜 (os 수준 쓰기 = open() 추적 밖 · 해시로만 잡힌다)
+                        os.write(_fd, b"!")
+                        os.close(_fd)
                     arr_ = np.frombuffer(data, dtype=np.uint8).copy()
                     return {"C_l2_palette": arr_} if "wigner" in str(fp_) else [arr_]   # 실제 꼴: wigner = 텐서 사전 · Jd = 목록
                 if mode in ("failed", "failed_fallback_attr", "unit_inner_failed"):
@@ -3380,11 +3438,25 @@ def _selftest():
                     if mode == "pkg_jd_link_out":                # 패키지 Jd.pt → 밖 파일 링크 (realpath = 밖)
                         os.replace(jd_, os.path.join(ld, "Jd_real.pt"))
                         os.symlink(os.path.join(ld, "Jd_real.pt"), jd_)
-                    mods["torch"].load(jd_)
-                    if mode == "pkg_aux_swap":                   # 두 번 읽는 사이에 바이트가 바뀜 (각 읽기는 앞뒤 해시 일치)
-                        open(jd_, "wb").write(b"jd-table-v2")
-                    mods["torch"].load(jd_)
-                    mods["torch"].load(wg_)
+                    if mode == "pkg_aux_raw_jd":                 # R6: 보조 파일을 torch.load 없이 open() 으로만 읽음 → 원시 열기 거부 (고정값 대조 밖)
+                        open(jd_, "rb").read()
+                    else:
+                        mods["torch"].load(jd_)
+                        if mode == "pkg_aux_swap":               # 두 번 읽는 사이에 바이트가 바뀜 (각 읽기는 앞뒤 해시 일치 · os 수준 쓰기 = open() 추적 밖)
+                            _fd = os.open(jd_, os.O_WRONLY | os.O_TRUNC)
+                            os.write(_fd, b"jd-table-v2")
+                            os.close(_fd)
+                        mods["torch"].load(jd_)
+                    if mode == "pkg_aux_raw_wg":
+                        open(wg_, "rb").read()
+                    else:
+                        mods["torch"].load(wg_)
+                    if mode == "pkg_aux_overwrite":              # agy B-P2-1 (R11): 로드 뒤 보조 파일을 open("wb") 로 덮어씀 (추적 구간 안)
+                        open(wg_, "wb").write(b"wigner-table-EVIL")
+                    if mode == "pkg_aux_overwrite_os":           # 같은 덮어쓰기를 os 수준으로 (open() 추적 밖) → 반환 시점 다시 해시로 잡는다
+                        _fd = os.open(wg_, os.O_WRONLY | os.O_TRUNC)
+                        os.write(_fd, b"wigner-table-EVIL")
+                        os.close(_fd)
                     if mode in ("pkg_other", "pkg_link_in_other"):
                         open(oth_, "wb").write(open(wg_, "rb").read())
                     extra_ = {"pkg_jd_outside": os.path.join(ld, "Jd.pt"), "pkg_other": oth_,
@@ -3552,6 +3624,11 @@ def _selftest():
                 if mode == "aux":
                     mods["torch"].load(fb)
                     return _types.SimpleNamespace(weights=np.frombuffer(open(fa, "rb").read(), dtype=np.uint8).copy())
+                if mode == "raw_link_noext":                    # agy B-P3-2: 확장자 없는 링크 → 다른 .pt 를 원시로 읽음 (realpath 이름도 체크포인트 확장자로 본다)
+                    lk_ = os.path.join(ld, "ckpt_link_noext")
+                    if not os.path.lexists(lk_):
+                        os.symlink(fb, lk_)
+                    open(lk_, "rb").read()
                 obj_ = mods["torch"].load(fa)
                 w_ = obj_["state_dict"]["layer.weight"]
                 if mode == "replaced":
@@ -3640,6 +3717,10 @@ def _selftest():
                bool(inf_b["loaded_checkpoint_conflicts"]) and inf_b["loaded_checkpoint_path"] is None
                and ev_b["successful_loads"] == 0 and ev_b["weights_match"] is False,
                inf_b.get("loaded_checkpoint_conflicts"))
+        _, inf_ln, _ = _probe_uma_loader("raw_link_noext")
+        cs_ln = inf_ln["loaded_checkpoint_conflicts"]
+        ck("⛔음성 agy B-P3-2 make_calc UMA (raw_link_noext · 확장자 없는 링크 → 다른 .pt 원시 읽기) → '다른 체크포인트 확장자 파일이 함께 열림' 단독 · 결박 없음",
+           cs_ln == ["모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림"] and inf_ln["loaded_checkpoint_path"] is None, cs_ln)
         # 412113 (2026-12-15): fairchem 패키지 보조 파일 — realpath 가 허용 목록 상대 경로일 때만 체크포인트 증명 밖 (변조 검사는 같다)
         want_aux = [{"relpath": _UMA_AUX_PKG_RELPATHS[0], "sha256": hashlib.sha256(b"jd-table-v1").hexdigest(), "count": 2},
                     {"relpath": _UMA_AUX_PKG_RELPATHS[1], "sha256": hashlib.sha256(b"wigner-table-v1").hexdigest(), "count": 1}]
@@ -3663,6 +3744,10 @@ def _selftest():
             ("pkg_ckpt_inside", "fairchem 패키지 폴더 안에 있음 (fairchem.core/a.pt)", True),
             ("pkg_aux_tamper", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 이 로딩 중 바뀌었거나", True),
             ("pkg_aux_swap", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[0]} 을 읽을 때마다 바이트 sha256 이 다름", True),
+            ("pkg_aux_raw_wg", "모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림", True),   # R6 (GL B-P1-1): torch.load 안 된 보조 .pt 원시 읽기
+            ("pkg_aux_raw_jd", "모델 로딩 중 다른 체크포인트 확장자 파일이 함께 열림", True),
+            ("pkg_aux_overwrite", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[1]} 이 모델 로딩 중 쓰기로 열림", False),   # agy B-P2-1 (R11)
+            ("pkg_aux_overwrite_os", f"fairchem 패키지 보조 파일 {_UMA_AUX_PKG_RELPATHS[1]} 의 반환 시점 디스크 바이트 sha256 이 소비 바이트와 다름", True),
         ):
             _, inf_bx, _ = _probe_uma_loader(bad_px)
             cs_bx = inf_bx["loaded_checkpoint_conflicts"]
@@ -3733,6 +3818,10 @@ def _selftest():
                 jd_ = {k_: v_.astype(np.float32) for k_, v_ in jd_.items()}      # float32 로 저장된 체크포인트
             if mode == "mlip_jd16":
                 jd_ = {k_: v_.astype(np.float16) for k_, v_ in jd_.items()}      # 규칙 밖 dtype
+            if mode == "mlip_jd_inf":                          # GL B-P2-2: 유한 float64 1e39 (float32 로 넘쳐 +inf) 를 담은 체크포인트 Jd_1
+                jd_["backbone.Jd_1"].flat[0] = 1e39
+            if mode == "mlip_jd_nan":                          # GL B-P2-2: NaN payload 0x7ff8000000000001 (float32 로 맞추면 payload 가 뭉개진다)
+                jd_["backbone.Jd_1"].flat[0] = np.frombuffer(np.array([0x7FF8000000000001], dtype=np.uint64).tobytes(), dtype=np.float64)[0]
             msd_ = {"backbone.layer.weight": rng_.standard_normal((3, 2)).astype(np.float32),
                     "backbone.layer.bias": rng_.standard_normal(4).astype(np.float32), **jd_}
             if mode in ("mlip_nonjd64", "mlip_nonjd64_live64"):
@@ -3767,8 +3856,8 @@ def _selftest():
 
                         def _cv(x):
                             d_ = getattr(x, "_d", None)
-                            if isinstance(d_, dict):
-                                return {k: _cv(v) for k, v in d_.items()}
+                            if isinstance(d_, dict):          # enum_to_str 는 Enum 키도 이름 글자로 (진짜 OmegaConf 2.3 꼴 — 같은 이름 키와 합쳐진다)
+                                return {(k.name if (enum_to_str and isinstance(k, _enum.Enum)) else k): _cv(v) for k, v in d_.items()}
                             if isinstance(d_, list):
                                 return [_cv(v) for v in d_]
                             return x
@@ -3784,6 +3873,10 @@ def _selftest():
                 t0_ = {"name": "omat_energy", "level": "system", "datasets": LC_(["omat"]), "loss_fn": None}
                 if mode == "mlip_oc_obj":                      # allow_objects 꼴 — 편 뒤에도 배열이 남는다
                     t0_["table"] = np.zeros(2)
+                if mode == "mlip_oc_enumkey":                  # GL R12: Enum 키 (배열 값) + 같은 이름 문자열 키 — 이름 글자로 펴면 합쳐져 배열이 사라진다
+                    class _EK(_enum.Enum):
+                        loss_fn = 1
+                    t0_ = {_EK.loss_fn: np.zeros(2), **t0_}
                 tasks_ = LC_([DC_(t0_)])
                 if mode == "mlip_oc_cycle":                    # 순환 list (편기 · 순수성 둘 다 끝나야 한다)
                     loop_ = [1]
@@ -3946,6 +4039,34 @@ def _selftest():
            inf_h6["loaded_checkpoint_conflicts"] == [] and (not v_h6)
            and "Jd 값 규칙: backbone.Jd_0 가 규칙 밖 (체크포인트 float64 " in str(w_h6) and "활성 float16 " in str(w_h6)
            and "맞춰도 값이 다름" not in str(w_h6), w_h6)
+        ck("⛔음성 agy B-P3-1 _is_pure_metadata_value: 짝 없는 UTF-16 서로게이트 (값 · 키) → 순수 아님 (지문 낼 때 UnicodeEncodeError 로 새지 않게) · 보통 글자는 그대로",
+           _is_pure_metadata_value({"a": "\ud800"}) is False and _is_pure_metadata_value({"\udc00": 1}) is False
+           and _is_pure_metadata_value(["x", ("\ud83d",)]) is False and _is_pure_metadata_value({"a": ["x", "ü", "\U0001f600"]}) is True)
+        class _EKu(_enum.Enum):
+            a = 1
+        ck("⛔음성 GL R12 _has_enum_key: 맨 위 · dict 값 안 · list · tuple 안 dict 의 Enum 키 → True · Enum 은 값으로만 · 문자열 키만 → False",
+           _has_enum_key({_EKu.a: 1}) is True and _has_enum_key({"x": {"y": {_EKu.a: 1}}}) is True
+           and _has_enum_key({"x": [1, {"y": [{_EKu.a: 2}]}]}) is True and _has_enum_key([({_EKu.a: 0},)]) is True
+           and _has_enum_key({"x": [_EKu.a, {"y": _EKu.a}], "a": 1}) is False and _has_enum_key([]) is False)
+        # GL B-P2-2 (R13): float32 로 맞출 때 유한하지 않은 값 — float64 1e39 → +inf · NaN payload 뭉개짐 → float32 지문이 같아져도 '같음' 아님
+        _nan64 = np.frombuffer(np.array([0x7FF8000000000001], dtype=np.uint64).tobytes(), dtype=np.float64)
+        _nan32 = np.frombuffer(np.array([0x7FC00000], dtype=np.uint32).tobytes(), dtype=np.float32)
+        _fin64 = np.array([[0.5, -0.0], [1e-40, 3.0]], dtype=np.float64)
+        ck("⛔음성 GL B-P2-2 _float32_cast_sha (numpy): float64 1e39 (float32 로 넘침) · float32 +inf · NaN (float64 payload · float32) → None · "
+           "_jd_value_rule_compare(1e39 float64, +inf float32) = 다름 · 유한 값은 float32 바이트 지문 그대로",
+           _float32_cast_sha(np.array([[1e39]])) is None and _float32_cast_sha(np.array([[np.inf]], dtype=np.float32)) is None
+           and _float32_cast_sha(_nan64) is None and _float32_cast_sha(_nan32) is None
+           and _float32_cast_sha(_fin64) == hashlib.sha256(_fin64.astype(np.float32).tobytes()).hexdigest()
+           and _jd_value_rule_compare(((1, 1), "float64", "x" * 64), _float32_cast_sha(np.array([[1e39]])),
+                                      ((1, 1), "float32", "y" * 64), _float32_cast_sha(np.array([[np.inf]], dtype=np.float32))) == (False, "float32"),
+           [_float32_cast_sha(np.array([[1e39]])), _float32_cast_sha(_nan64)])
+        for jmode_ in ("mlip_jd_inf", "mlip_jd_nan"):
+            calc_jn, inf_jn, _ = _probe_mlip_loader(jmode_)
+            with np.errstate(over="ignore", invalid="ignore"):
+                _live_cast(calc_jn, _is_jd)                                    # 예측 뒤 꼴 (활성 Jd float32 → +inf · NaN)
+            v_jn, w_jn = verify_calc_active_weights(calc_jn, inf_jn["loaded_checkpoint_evidence"])
+            ck(f"⛔음성 GL B-P2-2 ({jmode_}) 체크포인트 Jd_1 에 float32 로 못 맞추는 값 → 예측 뒤 봉인 전 검사 거부 (float32 지문이 +inf/NaN 으로 같아져도 통과 아님)",
+               (not v_jn) and bool(w_jn), (inf_jn["loaded_checkpoint_conflicts"], w_jn))
         # 결박 뒤 증거의 Jd 항목을 바꾸면 (빼거나 다 지우면) 결박과 대조해 거부
         calc_e, inf_e, _ = _probe_mlip_loader("mlip_ok")
         ev_e = inf_e["loaded_checkpoint_evidence"]
@@ -4031,6 +4152,7 @@ def _selftest():
             ("mlip_oc_raise", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (RuntimeError)", True),
             ("mlip_oc_cycle", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (순환 참조)", True),
             ("mlip_oc_deep", "MLIPInferenceCheckpoint 설정 칸 model_config 을 일반 dict · list 로 펴지 못함 (깊이 16 넘음)", True),
+            ("mlip_oc_enumkey", "MLIPInferenceCheckpoint 설정 칸 tasks_config 을 일반 dict · list 로 펴지 못함 (Enum 키", True),   # GL R12
             ("mlip_read_both", "모호한 출처 거부", False),
             ("mlip_copy_untracked", "모호한 출처 거부", False),
             ("mlip_model_read_ema_applied", "지문이 불일치", False),
@@ -4052,7 +4174,8 @@ def _selftest():
            "펴서 지문 (= 같은 내용 일반 dict/list 지문) · 편 노드 수 기록 · to_container(resolve=False) · 결박 · 예측 뒤 봉인 전 통과",
            inf_oc["loaded_checkpoint_conflicts"] == [] and ev_oc["weights_match"] is True
            and cont_oc.get("config_sha256") == want_cfg_sha and cont_oc.get("config_omegaconf_nodes") == {"model_config": 1, "tasks_config": 1}
-           and bool(raw_oc["oc_calls"]) and all(c_["resolve"] is False and c_["enum_to_str"] is True for c_ in raw_oc["oc_calls"])
+           and bool(raw_oc["oc_calls"]) and all(c_["resolve"] is False for c_ in raw_oc["oc_calls"])
+           and [c_["enum_to_str"] for c_ in raw_oc["oc_calls"]] == [False, True] * (len(raw_oc["oc_calls"]) // 2)   # GL R12: Enum 키 확인 (False) → 펴기 (True)
            and v_oc and w_oc is None, (inf_oc["loaded_checkpoint_conflicts"], cont_oc, raw_oc["oc_calls"], w_oc))
         _, inf_v, _ = _probe_mlip_loader("mlip_ok", fc_version="2.20.0")
         cs_v = inf_v["loaded_checkpoint_conflicts"]
@@ -4722,6 +4845,11 @@ def _selftest():
         "     'noncontig': s(torch.from_numpy(x).T, torch) == s(np.ascontiguousarray(x.T)) != ref,\n"
         "     'f16': s(torch.from_numpy(x).to(torch.float16), torch) is None, 'bf16': s(torch.from_numpy(x).to(torch.bfloat16), torch) is None,\n"
         "     'i64': s(torch.arange(6), torch) is None, 'np16': s(x.astype(np.float16)) is None}\n"
+        "nan64 = np.frombuffer(np.array([0x7FF8000000000001], dtype=np.uint64).tobytes(), dtype=np.float64).reshape(1, 1).copy()\n"
+        "r.update({'inf64': s(torch.from_numpy(np.array([[1e39, 0.5]])), torch) is None,   # GL B-P2-2: float32 로 넘침\n"
+        "          'inf32': s(torch.tensor([[float('inf'), 0.5]], dtype=torch.float32), torch) is None,\n"
+        "          'nan64': s(torch.from_numpy(nan64), torch) is None, 'nan32': s(torch.tensor([[float('nan')]], dtype=torch.float32), torch) is None,\n"
+        "          'empty': s(torch.zeros((0,), dtype=torch.float64), torch) == s(np.zeros((0,))) == __import__('hashlib').sha256(b'').hexdigest()})\n"
         "print(json.dumps(r))\n")
     torch_skip = ""
     try:
@@ -4733,8 +4861,10 @@ def _selftest():
         torch_skip = " (torch 없음 — _float32_cast_sha torch 갈래 1 건 미검 · 세지 않음)"
         print(f"  ⚠{torch_skip}")
     else:
-        ck("D-2026-12-16 ③ _float32_cast_sha torch 갈래 = numpy 갈래 (float64→float32 바이트 · float32 그대로 · 비연속은 C 순서) · 한 ulp 다름 · float16/bfloat16/정수 → None (규칙 밖)",
-           "err" not in _tj and all(_tj.get(k) is True for k in ("ref_hex", "f64", "f32", "np64", "ulp", "noncontig", "f16", "bf16", "i64", "np16")), _tj)
+        ck("D-2026-12-16 ③ _float32_cast_sha torch 갈래 = numpy 갈래 (float64→float32 바이트 · float32 그대로 · 비연속은 C 순서) · 한 ulp 다름 · float16/bfloat16/정수 → None (규칙 밖) · "
+           "GL B-P2-2 넘침 1e39 · inf · NaN (float64 payload · float32) → None · 빈 텐서 = 빈 바이트",
+           "err" not in _tj and all(_tj.get(k) is True for k in ("ref_hex", "f64", "f32", "np64", "ulp", "noncontig", "f16", "bf16", "i64", "np16",
+                                                                "inf64", "inf32", "nan64", "nan32", "empty")), _tj)
     # D-2026-12-16 ②(a) 설정 칸 펴기 — 진짜 omegaconf 로 (별도 프로세스) · 없으면 세지 않고 끝 줄에 적는다
     _occode = (
         "import sys, json, enum\n"
@@ -4753,10 +4883,18 @@ def _selftest():
         "class E(enum.Enum):\n"
         "    A = 1\n"
         "fe = fl(OmegaConf.create({'e': E.A}), api, [0])\n"
+        "def refused(c):\n"
+        "    try:\n"
+        "        fl(c, api, [0]); return False\n"
+        "    except R._ConfigFlattenError as e:\n"
+        "        return str(e).startswith('Enum 키')\n"
+        "ek = refused(OmegaConf.create({E.A: np.zeros(2), 'A': True}, flags={'allow_objects': True}))   # GL R12: 합쳐지면 배열이 사라진다\n"
+        "ek2 = refused(OmegaConf.create({'x': [{'y': {E.A: 1}}]}))\n"
         "oo = OmegaConf.create({'t': None}, flags={'allow_objects': True}); oo.t = np.zeros(2); fo = fl(oo, api, [0])\n"
         "print(json.dumps({'omegaconf': True, 'api': api is not None,\n"
         "    'm': pure(fm) and dg(fm) == dg(pm) and n1 == [2], 't': pure(ft) and dg(ft) == dg(pt) and n2 == [1],\n"
         "    'interp_missing_kept': ft[0]['interp'] == '${name}' and ft[0]['miss'] == '???', 'enum_name': fe == {'e': 'A'},\n"
+        "    'enum_key_refused': ek and ek2,\n"
         "    'objects_impure': (not pure(fo)) and isinstance(fo.get('t'), np.ndarray),\n"
         "    'original_untouched': type(dm['backbone']['dims']).__name__ == 'ListConfig' and type(dt).__name__ == 'ListConfig'}))\n")
     oc_skip = ""
@@ -4770,8 +4908,9 @@ def _selftest():
         print(f"  ⚠{oc_skip}")
     else:
         ck("D-2026-12-16 ②(a) 진짜 OmegaConf 설정 칸 (dcp_to_torch_save 꼴) → 펴서 지문 = 같은 내용 일반 dict/list 지문 · 편 노드 수 · 보간 · '???' 글자 그대로 · "
-           "enum 은 이름 · allow_objects 배열은 편 뒤에도 순수 아님 · 원본 그대로",
-           "err" not in _oj and all(_oj.get(k) is True for k in ("api", "m", "t", "interp_missing_kept", "enum_name", "objects_impure", "original_untouched")), _oj)
+           "enum 값은 이름 · Enum 키는 펴기 전 거부 (GL R12 · 겉 · 안쪽) · allow_objects 배열은 편 뒤에도 순수 아님 · 원본 그대로",
+           "err" not in _oj and all(_oj.get(k) is True for k in ("api", "m", "t", "interp_missing_kept", "enum_name", "enum_key_refused",
+                                                                "objects_impure", "original_untouched")), _oj)
     print(f"{'✅' if n_bad == 0 else '⛔'} relax_uma_d3 selftest {n_ok}/{n_ok + n_bad} 통과{torch_skip}{oc_skip}")
     return 0 if n_bad == 0 else 1
 

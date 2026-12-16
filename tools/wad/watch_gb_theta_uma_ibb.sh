@@ -228,7 +228,8 @@ main() {
   local sj ver
   if [ "$mode" = v1-run ]; then
     sj=out/v1_uma_energies.json
-    if sealed_ok "$sj"; then
+    # GL R18 (agy C-P2-1): 봉인 파일이 있어도 실행기가 거부했으면 (STOPPED.txt · done.txt RC ≠ 0 — 예: 봉인의 체크포인트 ≠ 원장 = RC 4) ✓ 를 안 찍는다
+    if [ ! -e STOPPED.txt ] && grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then
       local g="게이트 (V1 ① · ②) 는 v1-judge 로 (sha256 을 open_items · 카드에 먼저 적은 뒤)"
       [ "$HOSTMODE" = kgy ] && g="게이트 (V1 ① |ΔW(δ 10)| ≤ $(thr V1_TOL) · ② RMSE 15 점 ≤ $(thr V1_RMSE_MAX) J/m²) 는 v1-judge 로 (회수 뒤 클라우드 · sha256 을 open_items · 카드에 먼저 적은 뒤)"
       if [ -s out/v1_gates.json ]; then
@@ -247,6 +248,8 @@ main() {
         esac
       fi
       echo "판정   V1 봉인 ✓ · 단일점 $(kv done)/$(kv total) · sha256 $(cut -c1-16 "$sj.sha256")… · $g"
+    elif [ -s "$sj" ] && { [ -e STOPPED.txt ] || ! grep -q '^RC=0 ' done.txt; }; then
+      echo "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 ($(grep -o '^RC=[0-9]*' done.txt | head -1)$([ -e STOPPED.txt ] && echo ' · STOPPED.txt') — 쓰지 않는다 · 회수 블록을 내지 않는다 · 이 화면을 보내 주세요)"
     elif [ -s "$sj" ]; then echo "판정   ⚠ 봉인 ✗ — v1_uma_energies.json sha256 이 옆 .sha256 과 다르다 (쓰지 않는다)"
     else echo "판정   봉인 없음 — 멈춤 (위 ⚠ · run.log)"; fi
   elif [ "$mode" = sweep ]; then
@@ -415,6 +418,10 @@ selftest() {
   out=$(FAKE_Q="" RUN=$T/C main 9); chk C6 "판정 미확인"; chk C6 "INCONSISTENT_VERDICT"; nchk C6 "→ V1 통과"
   echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": \"true\"}, \"V1②\": {\"pass\": true}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
   out=$(FAKE_Q="" RUN=$T/C main 9); chk C6b "판정 미확인"; chk C6b "INVALID_BOOL"; nchk C6b "→ V1 통과"
+  # C7 GL R18 — ibb 꼴도 같다: 봉인 + RC 4 · STOPPED.txt → ✓ 아님 (게이트 표가 있어도)
+  echo "STOP: 봉인의 체크포인트 ≠ 원장" > "$T/C/STOPPED.txt"; echo "RC=4 WALL_S=320" > "$T/C/done.txt"
+  out=$(FAKE_Q="" RUN=$T/C main 9); chk C7 "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 (RC=4 · STOPPED.txt"; nchk C7 "V1 봉인 ✓"; nchk C7 "→ V1"
+  rm -f "$T/C/STOPPED.txt"; echo "RC=0 WALL_S=320" > "$T/C/done.txt"
   # C3 원복 (아래 L 검사용)
   echo "{\"inputs_sha256\": {\"sealed\": \"$csha\"}, \"gates\": {\"V1①\": {\"pass\": true}, \"V1②\": {\"pass\": true}}, \"V1_pass\": true}" > "$T/C/out/v1_gates.json"
   # E 멈춤 (STOPPED · RC 4 · 단계 멈춤 · 로그 ⛔) → 봉인 없음 (음성)
@@ -487,6 +494,18 @@ selftest() {
   chk KB "GPU    카드 최대 6.0 GB / 24 · 우리 최대 2.2 GB"; chk KB "끝     RC=0 WALL_S=320"
   nchk KB "⚠"; nchk KB "큐에 없는데"; nchk KB "0.4123"; nchk KB "지금 5.8"; nchk KB "[0-9]\.[0-9][0-9][0-9]"
   out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/none main "$KI"); chk KB2 "게이트 (V1 ① |ΔW(δ 10)| ≤ ? · ② RMSE 15 점 ≤ ? J/m²)"
+  # KJ GL R18 — 봉인 파일은 맞는데 실행기가 거부 (봉인 체크포인트 ≠ 원장 → RC 4 · STOPPED.txt) → ✓ 아님 · 회수 신호 아님 (KJ2 RC 4 만 · KJ3 STOPPED.txt 만)
+  echo "STOP: 봉인의 체크포인트 sha256 (calc.checkpoint_sha256 · calc.checkpoint) ≠ 원장 07068e9c76702ca1… — 봉인은 그대로 두고 쓰지 않는다" > "$KR/STOPPED.txt"
+  echo "RC=4 WALL_S=320 START=2026-12-16T10:15:00+0900 END=2026-12-16T10:20:20+0900 PREFLIGHT_RC=0 DRIVER_RC=0" > "$KR/done.txt"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KJ "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 (RC=4 · STOPPED.txt — 쓰지 않는다 · 회수 블록을 내지 않는다"; chk KJ "⚠ 멈춤 STOP: 봉인의 체크포인트"
+  nchk KJ "V1 봉인 ✓"; nchk KJ "v1-judge 로"; nchk KJ "봉인 ✗"
+  rm -f "$KR/STOPPED.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KJ2 "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 (RC=4 — 쓰지 않는다"; nchk KJ2 "V1 봉인 ✓"
+  echo "RC=0 WALL_S=320 START=2026-12-16T10:15:00+0900 END=2026-12-16T10:20:20+0900 PREFLIGHT_RC=0 DRIVER_RC=0" > "$KR/done.txt"; : > "$KR/STOPPED.txt"
+  out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
+  chk KJ3 "판정   ⚠ 봉인은 있지만 실행기가 멈췄다 (RC=0 · STOPPED.txt"; nchk KJ3 "V1 봉인 ✓"
+  rm -f "$KR/STOPPED.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI"); chk KJ4 "판정   V1 봉인 ✓ · 단일점 15/15"; nchk KJ4 "실행기가 멈췄다"
   # KC 실행기 없음 · done.txt 없음 → 끊김 경고 (큐 문구 아님)
   rm -f "$KR/done.txt"; out=$(HOSTMODE=kgy HOME=$KH WATCH_DRV=$T/drv.py main "$KI")
   chk KC "⚠ 경고 실행기가 없는데 done.txt 없음 (끊겼을 수 있다 — 다시 내지 않는다"; nchk KC "큐에 없는데"; nchk KC "판정"
@@ -555,6 +574,9 @@ w33 kgy tmux 세션 앞자리 맞춤 (= 빠짐)	has-session -t =gbthv1	has-sessi
 w34 kgy 런 ID 꼴 검사 끔	[[ $J =~ ^[0-9]{8}_[0-9]{6}$ ]] ||	true ||
 w35 kgy 판정 줄이 ibb 문구	[ "$HOSTMODE" = kgy ] && g=	[ "$HOSTMODE" = xx ] && g=
 w36 kgy 실행기 살아 있어도 없음	runner_alive "$rp" "$J" && alive=1	runner_alive "$rp" "$J" && alive=0
+w37 GL R18 STOPPED.txt 가 있어도 V1 봉인 ✓	if [ ! -e STOPPED.txt ] && grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then	if grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then
+w38 GL R18 done.txt RC ≠ 0 이어도 V1 봉인 ✓	if [ ! -e STOPPED.txt ] && grep -q '^RC=0 ' done.txt && sealed_ok "$sj"; then	if [ ! -e STOPPED.txt ] && sealed_ok "$sj"; then
+w39 GL R18 거부된 봉인 줄 대신 봉인 ✗ 줄	elif [ -s "$sj" ] && { [ -e STOPPED.txt ] || ! grep -q '^RC=0 ' done.txt; }; then	elif false; then
 TAB
   rm -rf "$M"; echo "$([ $caught = $tot ] && echo ✅ || echo ⛔) 돌연변이 $caught/$tot 잡음"; [ $caught = $tot ]
 }

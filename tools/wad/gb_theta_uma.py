@@ -408,6 +408,65 @@ def _loaded_ckpt_path(calc):
     return ps[0] if len(ps) == 1 else None
 
 
+def _sealed_aux_pins_why(aux):
+    """GL R14 (agy B-P2-3): 봉인의 aux_package_loads 가 fairchem 보조 파일 두 개 (U._UMA_AUX_PKG_RELPATHS) 를 2.21.0 고정 sha256 으로
+    한 번씩 담았나 — 어긋나면 까닭 글자 · 맞으면 None. 항목 칸 = relpath · sha256 · count 셋만 · count = 1 이상 정수 · 순서는 안 본다.
+    못 하는 것: 실행 때 정말 그 파일을 읽었는지는 다시 못 본다 (봉인 기록만 본다 — 기록은 결박 추적이 썼다)."""
+    if not isinstance(aux, list):
+        return "가 목록이 아니다"
+    want = set(U._UMA_AUX_PKG_RELPATHS)
+    seen = set()
+    for a in aux:
+        if not isinstance(a, dict) or set(a) != {"relpath", "sha256", "count"}:
+            return "항목 칸 형식 오류 (relpath · sha256 · count 셋만)"
+        r = a["relpath"]
+        if not isinstance(r, str) or r not in want or r in seen:
+            return f"에 허용 목록 밖이거나 중복인 보조 파일 ({str(r)[:60]!r})"
+        if a["sha256"] != U._UMA_AUX_PKG_SHA256.get(r):
+            return f"의 {r} sha256 ≠ {U._UMA_PROVEN_FAIRCHEM_VERSION} 고정값"
+        c = a["count"]
+        if isinstance(c, bool) or not isinstance(c, int) or c < 1:
+            return f"의 {r} count 가 1 이상 정수가 아니다"
+        seen.add(r)
+    if seen != want:
+        return f"에 보조 파일 {len(want - seen)} 개가 없다 ({U._UMA_PROVEN_FAIRCHEM_VERSION} 로더는 둘 다 읽는다)"
+    return None
+
+
+def _one_line(x, n=200):
+    """화면 · key=value 줄에 넣을 글자 — 줄바꿈 · 제어 문자를 빈칸으로 · n 자까지."""
+    return "".join(c if c.isprintable() else " " for c in str(x))[:n]
+
+
+def v1_bind_probe_report(info, want_ckpt_sha):
+    """GL R11 (Codex B7): kgy 실행기 --check 의 결박 탐침 (같은 env 의 CPU 에서 실물 make_calc_bound 1 회 · 에너지 평가 없음) 이
+    화면에 낼 줄과 통과 여부 → (ok, lines). info = make_calc_bound 의 둘째 반환.
+    잣대 = v1-judge (_v1_judge_impl · GL R14) 와 같다: fairchem 판 = 입증된 판 · 보조 두 파일 핀 (_sealed_aux_pins_why) + 체크포인트 sha256 = 원장 ·
+    weights_match 가 True. 줄: bind_ckpt · bind_fairchem · bind_weights_match · bind_aux (파일 ×횟수 sha 앞 8) · 어긋나면 bind_problem 줄 (하나 이상).
+    못 하는 것: 첫 평가 (지연 초기화) · GPU 로 옮긴 뒤의 로드 · 실행기가 쓸 드라이버 경로는 못 본다 (그건 --run 의 드라이버 결박이 다시 본다)."""
+    calc_rec = info if isinstance(info, dict) else {}
+    ev = calc_rec.get("loaded_checkpoint_evidence")
+    ev = ev if isinstance(ev, dict) else {}
+    ck, fc, wm, aux = calc_rec.get("checkpoint_sha256"), calc_rec.get("fairchem.core"), ev.get("weights_match"), ev.get("aux_package_loads")
+    probs = []
+    if not isinstance(info, dict):
+        probs.append("make_calc_bound 기록이 dict 가 아니다")
+    if not (_is_sha256(ck) and ck == want_ckpt_sha):
+        probs.append("체크포인트 sha256 ≠ 원장")
+    if fc != U._UMA_PROVEN_FAIRCHEM_VERSION:
+        probs.append(f"fairchem.core 판 {_one_line(fc, 40)} ≠ {U._UMA_PROVEN_FAIRCHEM_VERSION}")
+    if wm is not True:
+        probs.append("weights_match 가 True 가 아니다")
+    aux_why = _sealed_aux_pins_why(aux)
+    if aux_why:
+        probs.append("aux_package_loads " + aux_why)
+    aux_txt = " · ".join(f"{os.path.basename(str(a.get('relpath')))} ×{a.get('count')} {str(a.get('sha256'))[:8]}…"
+                         for a in (aux if isinstance(aux, list) else []) if isinstance(a, dict))
+    lines = [f"bind_ckpt={_one_line(ck, 80)}", f"bind_fairchem={_one_line(fc, 40)}", f"bind_weights_match={_one_line(wm, 10)}",
+             f"bind_aux={_one_line(aux_txt or '없음', 160)}"] + [f"bind_problem={_one_line(p)}" for p in probs]
+    return (not probs), lines
+
+
 def _validate_single_ckpt(ck_obj, require_exists=False, want_sha=None):
     """UMA 체크포인트 단일 파일 결박 검증 — 다중 목록 · 누락 · 비정상 sha256 · 파일 sha256 불일치 거부."""
     if isinstance(ck_obj, list):
@@ -1085,6 +1144,13 @@ def _v1_judge_impl(sealed, sha, dft_csv=DFT_CSV_DEFAULT, dft_result=DFT_RESULT_D
         for k_, want_ in (("model", "uma-s-1p1"), ("task", "omat"), ("inference_settings", "default")):
             if calc_rec.get(k_) != want_:
                 raise Refuse(f"V1 봉인 UMA {k_} = {calc_rec.get(k_)!r} ≠ {want_}")
+        # GL R14 (agy B-P2-3): 실행 때 결박이 본 fairchem 판 · 보조 파일 핀을 판정이 오프라인으로 다시 본다
+        if calc_rec.get("fairchem.core") != U._UMA_PROVEN_FAIRCHEM_VERSION:
+            raise Refuse(f"V1 봉인 calc['fairchem.core'] = {str(calc_rec.get('fairchem.core'))[:40]!r} ≠ {U._UMA_PROVEN_FAIRCHEM_VERSION} "
+                         f"— 가중치 증명이 입증된 판의 봉인만 판정한다")
+        aux_why = _sealed_aux_pins_why(ev_rec.get("aux_package_loads"))
+        if aux_why:
+            raise Refuse(f"V1 봉인 loaded_checkpoint_evidence.aux_package_loads {aux_why} — 거부")
         ckpt_sha = ck_ok["sha256"]
     ref_shas, ref_man = stage1_ref_shas(v1_src)
     in_shas = S.get("inputs_sha256")
@@ -3539,8 +3605,10 @@ def _selftest():
                      "missing_checkpoint_key_count": 0, "extra_live_buffer_keys": [],
                      "weight_transform": "state_dict->predictor.weights:single_param(layer.weight)",
                      "pre_eval_weights_verified": True, "pre_eval_active_model_weights_sha256": "c" * 64,
-                     "pre_seal_weights_verified": True, "pre_seal_active_model_weights_sha256": "c" * 64}
-        uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default",
+                     "pre_seal_weights_verified": True, "pre_seal_active_model_weights_sha256": "c" * 64,
+                     "aux_package_loads": [{"relpath": r_, "sha256": U._UMA_AUX_PKG_SHA256[r_], "count": c_}      # 2.21.0 실측 꼴 (Jd ×2 · wigner ×1)
+                                           for r_, c_ in zip(U._UMA_AUX_PKG_RELPATHS, (2, 1))]}
+        uma_calc_ok = {"calc": "uma", "model": "uma-s-1p1", "task": "omat", "inference_settings": "default", "fairchem.core": U._UMA_PROVEN_FAIRCHEM_VERSION,
                        "checkpoint": {"path": "~/m/uma-s-1p1.pt", "sha256": "a" * 64, "source": "loaded_calc"},
                        "checkpoint_sha256": "a" * 64, "loaded_checkpoint_sha256": "a" * 64, "loaded_checkpoint_evidence": uma_ev_ok}
         sv = {"schema": V1_SCHEMA, "area_A2": A1, "inputs_sha256": dict(ref_v1_shas), "calc": uma_calc_ok,
@@ -3761,6 +3829,56 @@ def _selftest():
             sp_fv = os.path.join(T, f"sealed_fv_{fv_tag_}.json")
             h_fv = _seal(sp_fv, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": fv_ev_}})
             ck(f"N5 FV P0-1/P2 v1-judge ({fv_tag_}) → 거부", raises(lambda: v1_judge(sp_fv, h_fv, cp, rp_, quiet=True)))
+        # GL R14 (agy B-P2-3): 봉인의 fairchem 판 · 보조 파일 핀을 판정이 오프라인으로 다시 (실행 때 결박이 본 것을 그대로 믿지 않는다)
+        aux_ok_ = uma_ev_ok["aux_package_loads"]
+        for r14_tag_, r14_calc_ in (
+            ("fairchem_2_20_0", {**uma_calc_ok, "fairchem.core": "2.20.0"}),
+            ("fairchem_missing", {k_: v_ for k_, v_ in uma_calc_ok.items() if k_ != "fairchem.core"}),
+            ("aux_sha_zero", [dict(aux_ok_[0], sha256="0" * 64), aux_ok_[1]]),
+            ("aux_empty", []),
+            ("aux_key_missing", None),
+            ("aux_one_only", [aux_ok_[0]]),
+            ("aux_dup", [aux_ok_[0], dict(aux_ok_[0])]),
+            ("aux_three", [aux_ok_[0], aux_ok_[1], dict(aux_ok_[1])]),
+            ("aux_count_zero", [dict(aux_ok_[0], count=0), aux_ok_[1]]),
+            ("aux_count_bool", [dict(aux_ok_[0], count=True), aux_ok_[1]]),
+            ("aux_extra_field", [dict(aux_ok_[0], note="x"), aux_ok_[1]]),
+            ("aux_wrong_rel", [dict(aux_ok_[0], relpath="models/uma/other.pt"), aux_ok_[1]]),
+            ("aux_not_list", {a_["relpath"]: a_ for a_ in aux_ok_}),
+        ):
+            if isinstance(r14_calc_, dict) and "calc" in r14_calc_:
+                r14_c = r14_calc_
+            elif r14_calc_ is None:
+                r14_c = {**uma_calc_ok, "loaded_checkpoint_evidence": {k_: v_ for k_, v_ in uma_ev_ok.items() if k_ != "aux_package_loads"}}
+            else:
+                r14_c = {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "aux_package_loads": r14_calc_}}
+            sp_r14 = os.path.join(T, f"sealed_r14_{r14_tag_}.json")
+            h_r14 = _seal(sp_r14, {**sv, "calc": r14_c})
+            ck(f"N5 GL R14 v1-judge ({r14_tag_}) → 거부", raises(lambda: v1_judge(sp_r14, h_r14, cp, rp_, quiet=True)))
+        sp_r14ok = os.path.join(T, "sealed_r14_aux_order.json")
+        h_r14ok = _seal(sp_r14ok, {**sv, "calc": {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "aux_package_loads": aux_ok_[::-1]}}})
+        ck("P5 GL R14 v1-judge 보조 두 파일 순서만 바뀜 → 통과 (집합으로 본다)", v1_judge(sp_r14ok, h_r14ok, cp, rp_, quiet=True)["V1_pass"])
+        # GL R11 (Codex B7): kgy --check 결박 탐침의 판정 — v1-judge 와 같은 잣대 (fairchem 판 · 보조 핀) + 체크포인트 = 원장 · weights_match
+        ok_b, lines_b = v1_bind_probe_report(uma_calc_ok, "a" * 64)
+        ck("P5 GL R11 결박 탐침 보고 → 통과 · 줄 넷 (ckpt · fairchem · weights_match · aux) · 문제 0",
+           ok_b and lines_b == [f"bind_ckpt={'a' * 64}", f"bind_fairchem={U._UMA_PROVEN_FAIRCHEM_VERSION}", "bind_weights_match=True",
+                                "bind_aux=Jd.pt ×2 b4059c45… · wigner_d_coefficients.pt ×1 f431b4f9…"])
+        for b_tag_, b_info_, b_want_ in (
+            ("ckpt_other", uma_calc_ok, "b" * 64),
+            ("ckpt_missing", {k_: v_ for k_, v_ in uma_calc_ok.items() if k_ != "checkpoint_sha256"}, None),
+            ("fairchem_2_20_0", {**uma_calc_ok, "fairchem.core": "2.20.0"}, "a" * 64),
+            ("weights_false", {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "weights_match": False}}, "a" * 64),
+            ("weights_str_true", {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "weights_match": "True"}}, "a" * 64),
+            ("aux_one_only", {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "aux_package_loads": [aux_ok_[0]]}}, "a" * 64),
+            ("aux_sha_zero", {**uma_calc_ok, "loaded_checkpoint_evidence": {**uma_ev_ok, "aux_package_loads": [dict(aux_ok_[0], sha256="0" * 64), aux_ok_[1]]}}, "a" * 64),
+            ("ev_missing", {k_: v_ for k_, v_ in uma_calc_ok.items() if k_ != "loaded_checkpoint_evidence"}, "a" * 64),
+            ("info_not_dict", None, "a" * 64),
+        ):
+            ok_n, lines_n = v1_bind_probe_report(b_info_, b_want_)
+            ck(f"N5 GL R11 결박 탐침 보고 ({b_tag_}) → 못 넘음 (bind_problem 줄)", (not ok_n) and any(l_.startswith("bind_problem=") for l_ in lines_n))
+        ok_nl, lines_nl = v1_bind_probe_report({**uma_calc_ok, "fairchem.core": "2.21.0\nbind_problem=\x1b[0m"}, "a" * 64)
+        ck("N5 GL R11 결박 탐침 보고 — 값 속 줄바꿈 · 제어 문자는 한 줄로 (줄 위조 없음 · 판 다름으로 못 넘음)",
+           (not ok_nl) and all(("\n" not in l_) and ("\x1b" not in l_) for l_ in lines_nl) and sum(1 for l_ in lines_nl if l_.startswith("bind_problem=")) == 1)
         # FV P0-1 양성: full state_dict + live_runtime_buffers 봉인 허용
         ev_buf_ok = {**uma_ev_ok, "weight_param_count": 2, "checkpoint_weight_key_count": 2,
                      "extra_live_buffer_keys": ["runtime_buf"],
@@ -5495,6 +5613,20 @@ MUTANTS = (
     ('m188 FY P1-2 _v1_judge_impl sealed 단일 읽기 대신 재오픈 TOCTOU 회귀', '    S = json.loads(sealed_bytes.decode("utf-8"))', '    S = json.load(open(sealed, encoding="utf-8"))'),
     ('m189 FY P1-2 _v1_judge_impl dft_result 단일 읽기 대신 재오픈 회귀', '    res = json.loads(dft_result_bytes.decode("utf-8"))', '    res = json.load(open(dft_result, encoding="utf-8"))'),
     ('m190 FY P1-2 _v1_judge_impl dft_csv 단일 읽기 대신 재오픈 회귀', '    rows = list(csv.DictReader(io.StringIO(dft_csv_bytes.decode("utf-8"), newline="")))', '    rows = list(csv.DictReader(open(dft_csv, encoding="utf-8")))'),
+    ('m191 GL R14 v1_judge 봉인 fairchem 판 대조 끔', '        if calc_rec.get("fairchem.core") != U._UMA_PROVEN_FAIRCHEM_VERSION:', '        if False:'),
+    ('m192 GL R14 v1_judge 보조 파일 핀 대조 끔', '        if aux_why:', '        if False:'),
+    ('m193 GL R14 보조 파일 빠짐 허용 (부분집합)', '    if seen != want:', '    if not seen <= want:'),
+    ('m194 GL R14 보조 count 0 허용', '        if isinstance(c, bool) or not isinstance(c, int) or c < 1:', '        if isinstance(c, bool) or not isinstance(c, int) or c < 0:'),
+    ('m195 GL R14 보조 count bool 허용', '        if isinstance(c, bool) or not isinstance(c, int) or c < 1:', '        if not isinstance(c, int) or c < 1:'),
+    ('m196 GL R14 보조 항목 덧칸 허용', '        if not isinstance(a, dict) or set(a) != {"relpath", "sha256", "count"}:', '        if not isinstance(a, dict) or not {"relpath", "sha256", "count"} <= set(a):'),
+    ('m197 GL R14 보조 sha256 고정값 대조 끔', '        if a["sha256"] != U._UMA_AUX_PKG_SHA256.get(r):', '        if False:'),
+    ('m198 GL R14 보조 중복 항목 허용', '        if not isinstance(r, str) or r not in want or r in seen:', '        if not isinstance(r, str) or r not in want:'),
+    ('m199 GL R11 결박 탐침 보고 체크포인트 = 원장 대조 끔', '    if not (_is_sha256(ck) and ck == want_ckpt_sha):', '    if not _is_sha256(ck):'),
+    ('m200 GL R11 결박 탐침 보고 fairchem 판 대조 끔', '    if fc != U._UMA_PROVEN_FAIRCHEM_VERSION:', '    if False:'),
+    ('m201 GL R11 결박 탐침 보고 weights_match 진리값 대신 거짓만 거부', '    if wm is not True:', '    if wm is False:'),
+    ('m202 GL R11 결박 탐침 보고 보조 핀 대조 끔', '    if aux_why:\n        probs.append("aux_package_loads " + aux_why)', '    if False:\n        probs.append("aux_package_loads " + aux_why)'),
+    ('m203 GL R11 결박 탐침 줄 한 줄 만들기 끔 (줄바꿈 · 제어 문자 통과)', '    return "".join(c if c.isprintable() else " " for c in str(x))[:n]', '    return str(x)[:n]'),
+    ('m204 GL R11 결박 탐침 보고 늘 통과', '    return (not probs), lines', '    return True, lines'),
 )
 
 if __name__ == "__main__":

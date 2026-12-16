@@ -1,7 +1,9 @@
 #!/bin/bash
 # run_gb_theta_uma_kgy.sh — θ UMA 카드 V1 단독 (v1-run · UMA 단일점 15) 을 공유 기계 kgy 의 RTX 3090 한 장에서 (Slurm 없음 · tmux 안 · θ 개정 4
 #   D-2026-12-15-dem-req03-gb-theta-uma-amend4-v1-kgy). 붙여넣기 블록 = kb/projects/dem_req03_theta_v1_kgy_blocks_2026_12_16.md (§2 가 이 파일을 부른다).
-#   bash tools/wad/run_gb_theta_uma_kgy.sh --check       # 검사만 (판 다섯 · 체크포인트 · 홈 경로 · GPU 문턱 · 도는 사본) — 아무것도 안 만든다 · 0 = 다 통과 · 1 = 멈춤
+#   bash tools/wad/run_gb_theta_uma_kgy.sh --check       # 검사만 (판 다섯 · 체크포인트 · 홈 경로 · GPU 문턱 · 도는 사본 · 결박 탐침) — 계산 폴더 · 기록을 안 만든다 · 0 = 다 통과 · 1 = 멈춤
+#                                                        #   결박 탐침 (GL R11 · Codex B7) = 앞 검사가 다 넘으면 같은 env 의 CPU 에서 실물 make_calc_bound 1 회 (모델만 세운다 ·
+#                                                        #   에너지 평가 없음 · CUDA 안 보이게 · 한도 BIND_T 초) → 체크포인트 = 원장 · fairchem 판 · 보조 두 파일 핀 · weights_match (v1-judge 와 같은 잣대)
 #   bash tools/wad/run_gb_theta_uma_kgy.sh --run <ID>    # tmux gbthv1 안에서 (블록 ⑤ 가 띄운다 · ID = YYYYmmdd_HHMMSS): 다시 검사 → ~/work/runs/gbthv1_<ID> →
 #                                                        #   입력 사본 대조 → preflight → GPU 문턱 다시 (시작 직전) → v1-run (cuda) → 봉인 대조 · 체크포인트 = 원장
 #   bash tools/wad/run_gb_theta_uma_kgy.sh --selftest    # 가짜 python · nvidia-smi · tmux · sha256sum (체크포인트만) 로 검사 · 실행 길 (음성 포함)
@@ -18,21 +20,29 @@
 #     torch 만 로컬 꼬리 (+cu128) 를 허용하고 그대로 기록 · CUDA 가 보여야 · 하나라도 다르면 시작하지 않는다.
 #   체크포인트 = 원장 db/properties/uma_checkpoint_provenance_2026_09_13.json 기준_체크포인트 — uma-s-1p1.pt 가 ~/.cache/fairchem · ~/.cache/huggingface 에 꼭 하나 ·
 #     실제 경로가 홈 안의 일반 파일 · 1,173,759,575 B · sha256 07068e9c… (relax_uma_d3 가 찾는 두 곳과 같다).
-#   GPU = 보이는 장 1 · 이름에 3090 · 카드 합계 ≤ 8,000 MiB · 계산 프로세스마다 < 1,024 MiB · 메모리 모름 (N/A) 이면 멈춤 — 화면 앱은 계산 프로세스가 아니라 지나간다
+#   GPU = 보이는 장 1 · 이름에 3090 · 카드 합계 ≤ 8,000 MiB · 계산 프로세스마다 < 1,024 MiB · 계산 프로세스 줄은 다 '정수, 정수' — 메모리 모름 (N/A) · 권한 · 오류 줄이
+#     하나라도 있으면 멈춤 (GL R17) · nvidia-smi 는 SMI_T 초 한도 · CUDA_VISIBLE_DEVICES 는 지운다 (nvidia-smi 가 본 그 장을 torch 가 쓰게) — 화면 앱은 계산 프로세스가 아니라 지나간다
 #     (li2s 12-15 kgy 블록과 같은 값 · V1 은 156 원자 단일점이라 ≈ 2–3 GB — kgy 398 원자 UMA 탐침 최대 2,666 MiB 예약 · 남는 몫 ≥ 16 GB).
-#   홈 · ~/work/runs 의 실제 경로 = $HOME 글자 (드라이버가 봉인 안 경로를 $HOME 글자로만 ~ 로 줄인다 · 다르면 실제 경로 셸에서 — 블록 문서 §2-1).
-#   두 번째 사본 없음 — tmux gbthv1 (검사 때) · ~/work/runs/gbthv1_*/out 으로 도는 드라이버 · 다른 --run 실행기 · 봉인된 gbthv1 폴더 · done.txt 없는 gbthv1 폴더.
+#   홈 · ~/work/runs 의 실제 경로 = $HOME 글자 (드라이버가 봉인 안 경로를 $HOME 글자로만 ~ 로 줄인다 · 다르면 실제 경로 셸에서 — 블록 문서 §2-1) ·
+#     ~/work/runs 가 아직 없어도 readlink -m 으로 본다 (~/work 가 링크면 멈춤 · GL R19).
+#   두 번째 사본 없음 — tmux gbthv1 (검사 때) · ~/work/runs/gbthv1_*/out 으로 도는 드라이버 · 다른 --run 실행기 · 봉인된 gbthv1 폴더 · done.txt 가 없거나 빈 gbthv1 폴더.
 # 멈춤 (done.txt RC · STOPPED.txt): 2 = 거부 (검사 · preflight · UMA 결박 · GPU 문턱) · 3 = 입력 사본 sha256 불일치 · 4 = 드라이버 멈춤 · 봉인 누락 · 봉인 체크포인트 ≠ 원장 ·
-#   5 = 같은 폴더 잠금 · 143 = 끊김 (한도 2 시간 · 신호) · 그 밖 = 비정상 종료. 6 은 훑기 전용 (V1 에서는 멈춤).
+#   5 = 같은 폴더 잠금 · 143 = 끊김 (한도 2 시간 · 신호) · 137 = 끊김 뒤 KILL_GRACE_S 초에도 안 죽어 KILL · 그 밖 = 비정상 종료. 6 은 훑기 전용 (V1 에서는 멈춤).
+#   표본 · 한도 감시 하위 셸은 sleep 을 자식으로 두고 wait 한다 — 끝날 때 남는 sleep 없음 (agy C-P3-2).
 # 못 하는 것: V1 을 판정하지 않는다 (v1-judge 는 회수 뒤 클라우드 — 카드 §9 ③ 봉인 sha256 을 open_items · 카드에 먼저 적은 뒤) · W · 에너지를 화면 · 기록 요약에 안 낸다 ·
 #   시작 뒤 다른 사람이 GPU 를 쓰기 시작하면 막지 않는다 (5 초 표본 기록만) · 체크포인트를 받지 않는다 · tmux 를 띄우지 않는다 (블록 몫) ·
-#   다른 사용자 프로세스의 이름은 모른다 (nvidia-smi 의 PID · 메모리만) · 홈이 링크면 멈춘다 · 진짜 UMA 로드 · GPU 는 selftest 가 못 본다 (가짜 python · LJ · CPU).
+#   다른 사용자 프로세스의 이름은 모른다 (nvidia-smi 의 PID · 메모리만) · 홈이 링크면 멈춘다 · 진짜 UMA 로드 · GPU 는 selftest 가 못 본다 (가짜 python · LJ · CPU) ·
+#   결박 탐침은 CPU 에서 모델을 세우는 데까지다 — GPU 로 옮긴 뒤 · 첫 평가 (지연 초기화) 중의 추가 로드는 못 본다 (그건 --run 의 드라이버 결박이 · 가중치 증명 추적 구간은 relax_uma_d3 머리) ·
+#   --run 은 결박 탐침을 다시 돌리지 않는다 (드라이버가 GPU 에서 실물 결박을 한다).
 set -u
 CK=07068e9c76702ca173d13155095f2117c1b327ec228557e64cd2709c777b824a   # 원장 기준_체크포인트 sha256
 CK_BYTES=1173759575                                                      # 원장 기준_체크포인트 bytes
 WANT_PYTHON=3.11.15; WANT_TORCH=2.8.0; WANT_FAIRCHEM=2.21.0; WANT_ASE=3.29.0; WANT_NUMPY=2.4.6   # 결정 ⑤ 판
 GPU_TOTAL_MAX=8000; GPU_PROC_MAX=1024; GPU_NAME=3090                    # θ 개정 4 GPU 문턱 (MiB)
 LIMIT_S=7200                                                             # 드라이버 한도 2 시간 (ibb 블록 -t 02:00:00 과 같다)
+KILL_GRACE_S=30                                                          # 한도 · 신호 뒤 TERM 을 보내고 이만큼 기다려도 드라이버가 살아 있으면 KILL (agy C-P3-2)
+SMI_T=20; SMI_EVERY=5                                                    # nvidia-smi 한 번의 한도 (초 · GL R17) · GPU 표본 간격 (초)
+BIND_T=600                                                               # 결박 탐침 (CPU 실물 make_calc_bound 1 회) 한도 (초 · GL R11)
 SESSION=gbthv1
 SELF=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")
 REPO=$(cd "$(dirname "$SELF")/../.." && pwd)
@@ -40,7 +50,7 @@ DRV=$REPO/tools/wad/gb_theta_uma.py
 SRC=$REPO/db/inputs/dem_req03_gb_sep_2026_12_07/010_0.25
 PY=$HOME/apps/miniforge3/envs/uma/bin/python
 RUNS=$HOME/work/runs
-unset FAIRCHEM_CACHE_DIR HF_HOME HF_HUB_CACHE HUGGINGFACE_HUB_CACHE XDG_CACHE_HOME
+unset FAIRCHEM_CACHE_DIR HF_HOME HF_HUB_CACHE HUGGINGFACE_HUB_CACHE XDG_CACHE_HOME CUDA_VISIBLE_DEVICES
 export HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4
 PROBE='# θV1-판-탐침 (run_gb_theta_uma_kgy.sh) — 판 다섯 · CUDA 보임만 (계산 없음)
 import sys, importlib.metadata as m
@@ -57,6 +67,25 @@ c = d.get("calc") if isinstance(d, dict) else None
 ck = c.get("checkpoint") if isinstance(c, dict) else None
 ok = isinstance(ck, dict) and c.get("checkpoint_sha256") == sys.argv[2] and ck.get("sha256") == sys.argv[2] and ck.get("source") == "loaded_calc"
 sys.exit(0 if ok else 1)'
+BINDPROBE='# θV1-결박-탐침 (run_gb_theta_uma_kgy.sh · GL R11 · Codex B7) — 같은 env 의 CPU 에서 실물 make_calc_bound 1 회 (모델만 세운다 · 에너지 평가 없음)
+import contextlib, os, sys, time
+t0 = time.time()
+try:
+    sys.path.insert(0, sys.argv[1])
+    with contextlib.redirect_stdout(sys.stderr):
+        import gb_theta_uma as T
+        calc, info = T.make_calc_bound("uma", "cpu", want_ckpt_sha=sys.argv[2])
+    ok, lines = T.v1_bind_probe_report(info, sys.argv[2])
+except Exception as e:
+    h = os.path.expanduser("~")
+    why = " ".join((type(e).__name__ + ": " + str(e)).split())
+    for a in sorted({h, os.path.realpath(h)}, key=len, reverse=True):
+        why = why.replace(a, "~")
+    print("bind_why=" + why[:300])
+    sys.exit(3)
+print("\n".join(lines))
+print("bind_secs=%d" % (time.time() - t0))
+sys.exit(0 if ok else 1)'
 VERS_LINE=""; GPU_LINE=""; CK_REL=""
 
 say() { printf '%s\n' "$*"; }
@@ -66,8 +95,8 @@ home_ok() {  # 홈 · ~/work/runs 의 실제 경로 = $HOME 글자 — 실제 �
   local hp
   hp=$(cd "$HOME" 2>/dev/null && pwd -P) || { say "⛔ 홈 폴더로 못 들어간다"; return 1; }
   [ "$hp" = "$HOME" ] || { say "⛔ 홈이 링크다 (실제 경로 ≠ \$HOME 글자) — 봉인 안 경로가 ~ 로 안 줄어든다 · 실제 경로 셸 (HOME=\"\$(cd ~ && pwd -P)\" bash) 에서 같은 블록을 (블록 문서 §2-1)"; return 1; }
-  if [ -e "$RUNS" ] && [ "$(cd "$RUNS" 2>/dev/null && pwd -P)" != "$RUNS" ]; then
-    say "⛔ ~/work/runs 의 실제 경로가 \$HOME/work/runs 가 아니다 (링크) — 봉인에 계정 경로가 남는다"; return 1
+  if [ "$(readlink -m "$RUNS")" != "$RUNS" ]; then   # GL R19: 아직 없어도 본다 (~/work 가 링크면 --run 이 만들 폴더가 홈 밖)
+    say "⛔ ~/work/runs 의 실제 경로가 \$HOME/work/runs 가 아니다 (~/work 또는 ~/work/runs 가 링크) — 봉인에 계정 경로가 남는다"; return 1
   fi
   say "  홈     실제 경로 = \$HOME 글자 · ~/work/runs $([ -e "$RUNS" ] && echo 있음 || echo '없음 (실행 때 만든다)') ✓"
 }
@@ -94,10 +123,12 @@ versions_ok() {  # 판 다섯 (결정 ⑤ 정확히 · torch 만 +로컬 꼬리)
 }
 
 ckpt_ok() {  # uma-s-1p1.pt 꼭 하나 · 실제 경로 홈 안 일반 파일 · 크기 · sha256 = 원장
+  #   agy C-P3-3: find -L (링크된 캐시 하위 폴더 안의 둘째 파일도 센다) · 같은 실제 파일을 두 길로 만나면 하나로 센다 (실제 경로로 겹침 제거)
   local c n real sz h d hp
   hp=$(cd "$HOME" 2>/dev/null && pwd -P)
-  c=$(for d in "$HOME/.cache/fairchem" "$HOME/.cache/huggingface"; do [ -e "$d" ] && find -H "$d" -name uma-s-1p1.pt 2>/dev/null; done)
-  n=$(printf '%s' "$c" | grep -c .)
+  c=$(for d in "$HOME/.cache/fairchem" "$HOME/.cache/huggingface"; do [ -e "$d" ] && find -L "$d" -name uma-s-1p1.pt 2>/dev/null; done)
+  n=$(printf '%s\n' "$c" | grep . | while IFS= read -r d; do readlink -f "$d" || printf '%s\n' "$d"; done | sort -u | grep -c .)
+  c=$(printf '%s\n' "$c" | grep -m1 .)
   [ "$n" = 1 ] || { say "⛔ 체크포인트 uma-s-1p1.pt 가 ~/.cache/fairchem · ~/.cache/huggingface 에 $n 개 (꼭 하나여야 — 어느 것을 열지 모른다 · 받지 않는다)"; return 1; }
   real=$(readlink -f "$c")
   [ -n "$real" ] && [ -f "$real" ] || { say "⛔ 체크포인트가 깨진 링크이거나 일반 파일이 아니다"; return 1; }
@@ -110,24 +141,45 @@ ckpt_ok() {  # uma-s-1p1.pt 꼭 하나 · 실제 경로 홈 안 일반 파일 ·
   say "  체크포인트 uma-s-1p1.pt 1 개 · $sz B · sha256 ${CK:0:16}… = 원장 ✓"
 }
 
-gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프로세스마다 < 문턱 · 메모리 모름 0
+gpu_ok() {  # 보이는 장 1 · 3090 · 카드 합계 ≤ 문턱 · 계산 프로세스마다 < 문턱 · 계산 프로세스 줄은 다 '정수, 정수' (그 밖 = 메모리 모름 · GL R17) · nvidia-smi 마다 한도 SMI_T 초
   local q n idx name used total apps np big unk
-  q=$(nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null) || { say "⛔ nvidia-smi 실패 — GPU 를 못 본다"; return 1; }
+  q=$(timeout "$SMI_T" nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader,nounits 2>/dev/null) || { say "⛔ nvidia-smi 실패 (오류 또는 ${SMI_T} 초 넘김) — GPU 를 못 본다"; return 1; }
   n=$(printf '%s\n' "$q" | grep -c .)
   [ "$n" = 1 ] || { say "⛔ 보이는 GPU $n 장 ≠ 1"; return 1; }
   IFS=, read -r idx name used total <<< "$q"
   name=$(printf '%s' "$name" | sed 's/^ *//; s/ *$//'); used=$(printf '%s' "$used" | tr -d ' '); total=$(printf '%s' "$total" | tr -d ' ')
   case $name in *"$GPU_NAME"*) ;; *) say "⛔ GPU 가 RTX 3090 이 아니다 ($name)"; return 1;; esac
-  apps=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null) || { say "⛔ nvidia-smi 계산 프로세스 조회 실패"; return 1; }
-  np=$(printf '%s\n' "$apps" | grep -c ',')
-  big=$(printf '%s\n' "$apps" | awk -F', *' -v m="$GPU_PROC_MAX" 'NF >= 2 && $2 ~ /^[0-9]+$/ && $2 + 0 >= m {c++} END {print c + 0}')
-  unk=$(printf '%s\n' "$apps" | awk -F', *' 'NF >= 2 && $2 !~ /^[0-9]+$/ {c++} END {print c + 0}')
+  apps=$(timeout "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null) || { say "⛔ nvidia-smi 계산 프로세스 조회 실패 (오류 또는 ${SMI_T} 초 넘김)"; return 1; }
+  # GL R17 (agy C-P3-1): 빈 줄이 아닌 줄은 다 '정수, 정수' 여야 한다 — 쉼표 없는 [N/A] · 'Insufficient Permissions' 같은 줄을 빈 목록으로 읽지 않는다
+  np=$(printf '%s\n' "$apps" | awk 'NF > 0 {c++} END {print c + 0}')
+  big=$(printf '%s\n' "$apps" | awk -v m="$GPU_PROC_MAX" '/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ { split($0, f, ","); if (f[2] + 0 >= m) c++ } END {print c + 0}')
+  unk=$(printf '%s\n' "$apps" | awk 'NF > 0 && !/^[ \t]*[0-9]+,[ \t]*[0-9]+[ \t]*$/ {c++} END {print c + 0}')
   GPU_LINE="$name · 합계 $used / $total MiB · 계산 프로세스 $np 개"
-  if ! [[ $used =~ ^[0-9]+$ ]] || [ "$used" -gt "$GPU_TOTAL_MAX" ] || [ "$big" != 0 ] || [ "$unk" != 0 ]; then
-    say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 넘는 프로세스 $big · 메모리 모름 $unk) — 빌 때 다시"
+  if [ "$unk" != 0 ]; then
+    say "⛔ GPU 계산 프로세스 줄 $unk 개가 '정수, 정수' 가 아니다 (메모리 모름 $unk — [N/A] · 권한 · 오류 줄이면 남의 계산을 못 가린다) — 빌 때 다시 · 계속이면 이 화면을 보내 주세요"
+    return 1
+  fi
+  if ! [[ $used =~ ^[0-9]+$ ]] || [ "$used" -gt "$GPU_TOTAL_MAX" ] || [ "$big" != 0 ]; then
+    say "⛔ 다른 계산이 이 GPU 를 쓰고 있다 ($GPU_LINE · 문턱: 합계 ≤ $GPU_TOTAL_MAX MiB · 계산 프로세스마다 < $GPU_PROC_MAX MiB · 넘는 프로세스 $big) — 빌 때 다시"
     return 1
   fi
   say "  GPU    $GPU_LINE ✓ (문턱 합계 ≤ $GPU_TOTAL_MAX · 프로세스마다 < $GPU_PROC_MAX MiB)"
+}
+
+bind_ok() {  # GL R11 (Codex B7): 같은 env 의 CPU 에서 실물 make_calc_bound 1 회 → 체크포인트 = 원장 · fairchem 판 · 보조 두 파일 핀 · weights_match
+  #   판정 (드라이버 v1_bind_probe_report = v1-judge 와 같은 잣대) 은 탐침의 종료 0 과 bind_problem 줄 0 개 · 여기서 ckpt · fairchem · weights_match 줄을 한 번 더 맞댄다
+  local out rc why probs aux secs
+  out=$(cd "$HOME" && CUDA_VISIBLE_DEVICES= timeout "$BIND_T" "$PY" -I -c "$BINDPROBE" "$REPO/tools/wad" "$CK" 2>/dev/null); rc=$?
+  [ "$rc" != 124 ] || { say "⛔ 결박 탐침이 $BIND_T 초 안에 안 끝났다 (CPU 실물 make_calc_bound) — 이 화면을 보내 주세요"; return 1; }
+  why=$(printf '%s\n' "$out" | grep -m1 '^bind_why=' | cut -d= -f2- | cut -c1-300)
+  probs=$(printf '%s\n' "$out" | grep '^bind_problem=' | cut -d= -f2- | paste -sd';' - | cut -c1-300)
+  aux=$(printf '%s\n' "$out" | grep -m1 '^bind_aux=' | cut -d= -f2- | cut -c1-160)
+  secs=$(printf '%s\n' "$out" | grep -m1 '^bind_secs=' | cut -d= -f2- | cut -c1-12)
+  if [ "$rc" != 0 ] || [ -n "$why" ] || [ -n "$probs" ] || [ "$(printf '%s\n' "$out" | grep -cxF "bind_ckpt=$CK")" != 1 ] ||
+     [ "$(printf '%s\n' "$out" | grep -cxF "bind_fairchem=$WANT_FAIRCHEM")" != 1 ] || [ "$(printf '%s\n' "$out" | grep -cxF 'bind_weights_match=True')" != 1 ]; then
+    say "⛔ 결박 탐침 못 넘음 (종료 $rc) — ${why:-${probs:-체크포인트 · fairchem 판 · weights_match 줄이 기대와 다르다}} — 시작하지 않는다 (이 화면을 보내 주세요)"; return 1
+  fi
+  say "  결박   CPU 실물 make_calc_bound 1 회 (모델만 · 에너지 평가 없음 · ${secs:-?} 초) · 체크포인트 ${CK:0:16}… = 원장 · fairchem $WANT_FAIRCHEM · 보조 ${aux:-?} = 고정값 · weights_match ✓"
 }
 
 argv_is() {  # argv_is <pid> <argv[1] 끝> <argv[2]> [argv[3]] — /proc 의 인자 줄로 그 프로세스가 맞는지 (pgrep 글자 셈 대신)
@@ -157,7 +209,7 @@ dup_ok() {  # $1 = check | run — 두 번째 사본 · 이전 런
   for d in "$RUNS"/"${SESSION}"_*/; do
     [ -d "$d" ] || continue
     [ "$1" = run ] && [ "${d%/}" = "${R:-}" ] && continue
-    [ -e "$d/done.txt" ] || { say "⛔ 끝나지 않은 $SESSION 폴더가 있다 (~/work/runs/$(basename "$d")) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)"; return 1; }
+    [ -s "$d/done.txt" ] || { say "⛔ 끝나지 않은 $SESSION 폴더가 있다 (~/work/runs/$(basename "$d")) — 도는 중이거나 끊겼다 · 다시 내지 않는다 (감시 화면을 보내 주세요)"; return 1; }
   done
   say "  사본   tmux $SESSION · 도는 θ V1 드라이버 · 실행기 · 봉인된 폴더 · 끝나지 않은 폴더 없음 ✓"
 }
@@ -169,7 +221,9 @@ check() {
   versions_ok || bad=1
   ckpt_ok || bad=1
   gpu_ok || bad=1
-  [ "$bad" = 0 ] && say "  ✓ 검사 다 통과 (판 · 체크포인트 · 홈 · GPU · 사본)"
+  if [ "$bad" = 0 ]; then bind_ok || bad=1   # GL R11: 앞이 다 넘었을 때만 (CPU 로 모델을 세우는 데 몇십 초 · 거부가 있으면 안 돌린다)
+  else say "  결박   건너뜀 — 앞 검사가 다 넘어야 CPU 탐침을 돌린다"; fi
+  [ "$bad" = 0 ] && say "  ✓ 검사 다 통과 (판 · 체크포인트 · 홈 · GPU · 사본 · 결박)"
   [ "$bad" = 0 ]
 }
 
@@ -186,9 +240,22 @@ run() {
   printf 'PID=%s AT=%s\n' "$$" "$(date '+%F %T')" > .run.lock/owner.txt
   fin() { printf 'RC=%s WALL_S=%s START=%s END=%s PREFLIGHT_RC=%s DRIVER_RC=%s\n' "$1" "$(( $(date +%s) - T0 ))" "$START" "$(date '+%Y-%m-%dT%H:%M:%S%z')" "$prc" "$drc" > done.txt; }
   stop() { echo "STOP: $2" > STOPPED.txt; echo "[$(date '+%F %T')] 멈춤 rc=$1 · $2" >> chain.log; fin "$1"; exit "$1"; }
+  drv_alive() {  # $1 PID — 이 런의 드라이버 (인자에 $R/out) 가 아직 살아 있나 (좀비 · PID 재사용 · 남의 프로세스는 아니라고 본다)
+    local st; st=$(sed -E 's/^[0-9]+ \(.*\) ([A-Z]).*/\1/' "/proc/$1/stat" 2>/dev/null) && [ -n "$st" ] && [ "$st" != Z ] &&
+      tr '\0' '\n' < "/proc/$1/cmdline" 2>/dev/null | grep -qxF -- "$R/out"
+  }
+  term_kill() {  # $1 PID — TERM 을 보내고 KILL_GRACE_S 초 안에 안 죽으면 KILL (agy C-P3-2 · 한도 감시 · 신호 길이 같이 쓴다)
+    local i
+    drv_alive "${1:-0}" || return 0
+    kill -TERM "$1" 2>/dev/null
+    for i in $(seq "$KILL_GRACE_S"); do drv_alive "$1" || return 0; sleep 1; done
+    drv_alive "$1" || return 0
+    echo "[$(date '+%F %T')] TERM 뒤 $KILL_GRACE_S 초에도 드라이버가 살아 있다 — KILL" >> chain.log
+    kill -KILL "$1" 2>/dev/null; return 0
+  }
   cleanup() { [ -n "$SMI" ] && kill "$SMI" 2>/dev/null; [ -n "$WD" ] && kill "$WD" 2>/dev/null; rm -rf "$R/.run.lock"; }
   trap cleanup EXIT
-  trap '[ -n "$DPID" ] && kill "$DPID" 2>/dev/null; stop 143 "끊김 (신호)"' TERM INT HUP
+  trap 'term_kill "$DPID"; stop 143 "끊김 (신호)"' TERM INT HUP
   echo "[$(date '+%F %T')] 시작 — 검사 (판 · 체크포인트 · 홈 · GPU · 사본)" >> chain.log
   { home_ok && dup_ok run && versions_ok && ckpt_ok && gpu_ok; } > gates.txt 2>&1 || stop 2 "검사 거부 — $(grep -m1 '⛔' gates.txt)"
   [ -f "$DRV" ] || stop 2 "드라이버 없음 (tools/wad/gb_theta_uma.py)"
@@ -199,7 +266,7 @@ run() {
   done
   (cd in && sha256sum -c --quiet SHA256SUMS) > /dev/null 2>&1 || stop 3 "입력 sha256 불일치 (SHA256SUMS 와 사본이 다르다)"
   { echo "기계   공유 RTX 3090 한 장 (Slurm 없음 · tmux $SESSION)"
-    nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
+    timeout "$SMI_T" nvidia-smi --query-gpu=index,name,driver_version,memory.total --format=csv,noheader
     echo "MODE=v1-run PLANE=- CPU=$OMP_NUM_THREADS HF_HUB_OFFLINE=$HF_HUB_OFFLINE"
     echo "$VERS_LINE"
     echo "commit $(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo 없음) · 드라이버 sha256 $(sha256sum "$DRV" | cut -d' ' -f1)"
@@ -213,12 +280,17 @@ run() {
   echo "[$(date '+%F %T')] 시작 v1-run (GPU · 한도 $((LIMIT_S / 3600)) 시간)" >> chain.log
   "$PY" -I -u "$DRV" v1-run --src "$R/in" --out "$R/out" --device cuda >> run.log 2>&1 < /dev/null & DPID=$!
   echo "$DPID" > driver.pid
-  ( while :; do
-      nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null
-      nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null | awk -F', *' -v p="$DPID" '$1 == p { print "ours, " $2 }' >> gpu_ours.csv
-      sleep 5
+  # 표본 · 한도 감시 — sleep 을 자식으로 두고 wait (TERM 이 오면 바로 깨어 그 sleep 을 지우고 끝 · 남는 sleep 없음 · agy C-P3-2)
+  ( sp=""; trap '[ -n "$sp" ] && kill "$sp" 2>/dev/null; exit 0' TERM
+    while :; do
+      timeout "$SMI_T" nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits >> gpumem.csv 2>/dev/null
+      timeout "$SMI_T" nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits 2>/dev/null | awk -F', *' -v p="$DPID" '$1 == p { print "ours, " $2 }' >> gpu_ours.csv
+      sleep "$SMI_EVERY" & sp=$!; wait "$sp"; sp=""
     done ) & SMI=$!
-  ( sleep "$LIMIT_S"; echo "[$(date '+%F %T')] 한도 $((LIMIT_S / 3600)) 시간 — 드라이버를 멈춘다" >> chain.log; kill -TERM "$DPID" 2>/dev/null ) & WD=$!
+  ( sp=""; trap '[ -n "$sp" ] && kill "$sp" 2>/dev/null; exit 0' TERM
+    sleep "$LIMIT_S" & sp=$!; wait "$sp"; sp=""
+    echo "[$(date '+%F %T')] 한도 $((LIMIT_S / 3600)) 시간 — 드라이버를 멈춘다" >> chain.log
+    term_kill "$DPID" ) & WD=$!
   wait "$DPID"; drc=$?; rc=$drc; DPID=""
   kill "$SMI" "$WD" 2>/dev/null; SMI=""; WD=""
   if [ "$rc" = 0 ]; then
@@ -233,7 +305,8 @@ run() {
   elif [ "$rc" = 6 ]; then
     stop 6 "V1 모드에서 허용되지 않은 종료 코드 (후보 0 은 훑기 전용 · 봉인 없음 · run.log)"
   else
-    case $rc in 2) got="거부 (입력 · UMA 결박)";; 3) got="판정 못 함";; 4) got="드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류)";; 143) got="끊김 (한도 · 신호)";; *) got="비정상 종료";; esac
+    case $rc in 2) got="거부 (입력 · UMA 결박)";; 3) got="판정 못 함";; 4) got="드라이버 멈춤 (유한하지 않은 에너지 · 구조 오류)";; 143) got="끊김 (한도 · 신호)";;
+      137) got="끊김 (한도 · TERM 뒤에도 살아 있어 KILL)";; *) got="비정상 종료";; esac
     stop "$rc" "rc=$rc · $got (run.log)"
   fi
   fin 0
@@ -259,11 +332,14 @@ selftest() {  # 가짜 HOME · python · nvidia-smi · tmux · sha256sum + 이 �
 case "\$*" in
   *--query-gpu=index,name,memory.used,memory.total*)
     [ -e "$M/smi_fail" ] && exit 9
+    [ -e "$M/smi_hang" ] && sleep 30
     n=\$(( \$(cat "$M/qcount" 2>/dev/null || echo 0) + 1 )); echo "\$n" > "$M/qcount"
     if [ -s "$M/busy_after" ] && [ "\$n" -gt "\$(cat "$M/busy_after")" ]; then echo "0, NVIDIA GeForce RTX 3090, 9000, 24576"; else cat "$M/gpu"; fi;;
-  *--query-gpu=index,name,driver_version,memory.total*) awk -F', ' '{print \$1 ", " \$2 ", 550.00, " \$4 " MiB"}' "$M/gpu";;
-  *--query-gpu=index,memory.used*) awk -F', ' '{print \$1 ", " \$3}' "$M/gpu";;
-  *--query-compute-apps*) [ -e "$M/apps_fail" ] && exit 9; cat "$M/apps"; for f in "$H"/work/runs/gbthv1_*/driver.pid; do [ -s "\$f" ] && kill -0 "\$(cat "\$f")" 2>/dev/null && echo "\$(cat "\$f"), 1530"; done; true;;
+  *--query-gpu=index,name,driver_version,memory.total*) [ -s "$M/node_hang" ] && sleep "\$(cat "$M/node_hang")"; awk -F', ' '{print \$1 ", " \$2 ", 550.00, " \$4 " MiB"}' "$M/gpu";;
+  *--query-gpu=index,memory.used*) [ -s "$M/samp_hang" ] && sleep "\$(cat "$M/samp_hang")"; awk -F', ' '{print \$1 ", " \$3}' "$M/gpu";;
+  *--query-compute-apps*) [ -e "$M/apps_fail" ] && exit 9; [ -e "$M/apps_hang" ] && sleep 30
+    [ -s "$M/samp_hang" ] && ls "$H"/work/runs/gbthv1_*/driver.pid > /dev/null 2>&1 && sleep "\$(cat "$M/samp_hang")"   # 표본 줄만 (driver.pid 뒤)
+    cat "$M/apps"; for f in "$H"/work/runs/gbthv1_*/driver.pid; do [ -s "\$f" ] && kill -0 "\$(cat "\$f")" 2>/dev/null && echo "\$(cat "\$f"), 1530"; done; true;;
   *) exit 1;;
 esac
 EOF
@@ -281,15 +357,22 @@ exec "$sha_real" "\$@"
 EOF
   cat > "$H/apps/miniforge3/envs/uma/bin/python" <<EOF
 #!/bin/bash
-# 가짜 uma python — 판 탐침 = $M/versions (종료 \$MOCK_PROBE_RC) · 드라이버 = 시스템 python3 + LJ · CPU 뒤 봉인에 가짜 체크포인트 (sha256 = CK)
+# 가짜 uma python — 판 탐침 = $M/versions (종료 \$MOCK_PROBE_RC) · 결박 탐침 = $M/bind (종료 \$MOCK_BIND_RC · \$MOCK_BIND_SLEEP 초 뒤 · 부른 인자는 $M/bind_calls) ·
+#   드라이버 = 시스템 python3 + LJ · CPU 뒤 봉인에 가짜 체크포인트 (sha256 = CK)
 #   MOCK_SEAL_CK_TOP · MOCK_SEAL_CK_DICT · MOCK_SEAL_SRC (봉인의 calc.checkpoint_sha256 · calc.checkpoint.sha256 · source 하나만 바꿈) ·
-#   MOCK_DRV_RC=n (드라이버가 바로 n) · MOCK_DRV_SLEEP=s (드라이버 대신 sleep) · MOCK_BAD_SIDE=1 (옆 .sha256 틀림) · MOCK_BAD_PROGRESS=1 (progress 가 딴 sha256)
-if [ "\$1" = -I ] && [ "\$2" = -c ]; then case \$3 in *θV1-판-탐침*) cat "$M/versions"; exit "\${MOCK_PROBE_RC:-0}";; esac; exec "$py3" "\$@"; fi
-echo "\$1 \${FAIRCHEM_CACHE_DIR-unset} \${HF_HOME-unset} \${HF_HUB_CACHE-unset} \${HUGGINGFACE_HUB_CACHE-unset} \${XDG_CACHE_HOME-unset} \${HF_HUB_OFFLINE-unset}/\${OMP_NUM_THREADS-unset}" >> "$M/drv_env"
+#   MOCK_DRV_RC=n (드라이버가 바로 n) · MOCK_DRV_SLEEP=s (드라이버 대신 s 초 잠 · 인자 그대로) · MOCK_DRV_TERMIGN=s (TERM 을 무시하고 s 초 잠) ·
+#   MOCK_BAD_SIDE=1 (옆 .sha256 틀림) · MOCK_BAD_PROGRESS=1 (progress 가 딴 sha256)
+if [ "\$1" = -I ] && [ "\$2" = -c ]; then case \$3 in
+  *θV1-판-탐침*) cat "$M/versions"; exit "\${MOCK_PROBE_RC:-0}";;
+  *θV1-결박-탐침*) printf '%s|%s|%s|%s|%s\n' "\$4" "\$5" "\${CUDA_VISIBLE_DEVICES-unset}" "\$PWD" "\$#" >> "$M/bind_calls"
+    [ -n "\${MOCK_BIND_SLEEP:-}" ] && sleep "\$MOCK_BIND_SLEEP"; cat "$M/bind"; exit "\${MOCK_BIND_RC:-0}";;
+esac; exec "$py3" "\$@"; fi
+echo "\$1 \${FAIRCHEM_CACHE_DIR-unset} \${HF_HOME-unset} \${HF_HUB_CACHE-unset} \${HUGGINGFACE_HUB_CACHE-unset} \${XDG_CACHE_HOME-unset} \${HF_HUB_OFFLINE-unset}/\${OMP_NUM_THREADS-unset} \${CUDA_VISIBLE_DEVICES-unset}" >> "$M/drv_env"
 pre=0; out=""; prev=""; for a in "\$@"; do [ "\$a" = --preflight ] && pre=1; [ "\$prev" = --out ] && out=\$a; prev=\$a; done
 if [ \$pre = 0 ]; then
   [ -n "\${MOCK_DRV_RC:-}" ] && exit "\$MOCK_DRV_RC"
-  [ -n "\${MOCK_DRV_SLEEP:-}" ] && exec sleep "\$MOCK_DRV_SLEEP"
+  [ -n "\${MOCK_DRV_SLEEP:-}" ] && exec "$py3" -c 'import sys, time; time.sleep(float(sys.argv[1]))' "\$MOCK_DRV_SLEEP" "\$@"
+  [ -n "\${MOCK_DRV_TERMIGN:-}" ] && exec "$py3" -c 'import signal, sys, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); time.sleep(float(sys.argv[1]))' "\$MOCK_DRV_TERMIGN" "\$@"
 fi
 "$py3" "\$@" --calc lj --device cpu; rc=\$?
 if [ \$rc = 0 ] && [ \$pre = 0 ]; then "$py3" -I - "\$out" "\${MOCK_SEAL_CK_TOP:-$CK}" "\${MOCK_SEAL_CK_DICT:-$CK}" "\${MOCK_SEAL_SRC:-loaded_calc}" "\${MOCK_BAD_SIDE:-0}" "\${MOCK_BAD_PROGRESS:-0}" <<'PY' || exit 9
@@ -319,13 +402,16 @@ EOF
   }
   reset() {
     cp "$M/versions.ok" "$M/versions"; echo "0, NVIDIA GeForce RTX 3090, 3812, 24576" > "$M/gpu"; : > "$M/apps"; echo "$CK" > "$M/ck_sha"
-    rm -f "$M/tmux_on" "$M/smi_fail" "$M/apps_fail" "$M/busy_after" "$M/qcount"
+    printf 'bind_ckpt=%s\nbind_fairchem=2.21.0\nbind_weights_match=True\nbind_aux=Jd.pt ×2 b4059c45… · wigner_d_coefficients.pt ×1 f431b4f9…\nbind_secs=41\n' "$CK" > "$M/bind"
+    rm -f "$M/tmux_on" "$M/smi_fail" "$M/apps_fail" "$M/busy_after" "$M/qcount" "$M/smi_hang" "$M/apps_hang" "$M/bind_calls" "$M/node_hang" "$M/samp_hang"
   }
   dummy() { "$@" > /dev/null 2>&1 & echo $! >> "$M/dummies"; }   # 두 번째 사본 흉내 (EXIT 에서 PID 로 정리)
   undummy() { local p; for p in $(cat "$M/dummies" 2>/dev/null); do pkill -P "$p" 2>/dev/null; kill "$p" 2>/dev/null; wait "$p" 2>/dev/null; done; : > "$M/dummies"; }
   reset
   # 검사 양성 (화면 앱 3.8 GB 는 지나간다 · torch +cu128 허용)
   sx bash "$RN" --check; ck c01 '[ $rc = 0 ] && grep -q "판     python 3.11.15 · torch 2.8.0+cu128 · fairchem-core 2.21.0" "$T/out" && grep -q "검사 다 통과" "$T/out" && ! grep -q "⛔" "$T/out"'
+  ck c01b 'grep -q "결박   CPU 실물 make_calc_bound 1 회 (모델만 · 에너지 평가 없음 · 41 초) · 체크포인트 ${CK:0:16}… = 원장 · fairchem 2.21.0 · 보조 Jd.pt ×2 b4059c45… · wigner_d_coefficients.pt ×1 f431b4f9… = 고정값 · weights_match ✓" "$T/out" &&
+    [ "$(cat "$M/bind_calls")" = "$RT/tools/wad|$CK||$H|5" ]'
   # 판 음성
   sed -i 's/^fairchem-core=.*/fairchem-core=2.21.1/' "$M/versions"; sx bash "$RN" --check; ck c02 '[ $rc = 1 ] && grep -q "⛔ fairchem-core 2.21.1 ≠ 2.21.0" "$T/out"'; reset
   sed -i 's/^torch=.*/torch=2.8.1+cu128/' "$M/versions"; sx bash "$RN" --check; ck c03 '[ $rc = 1 ] && grep -q "⛔ torch 2.8.1+cu128 ≠ 2.8.0" "$T/out"'; reset
@@ -347,6 +433,11 @@ EOF
   ln -sfn "$T/big" "$H/.cache/fairchem/models--facebook--UMA/snapshots/s0/checkpoints/uma-s-1p1.pt"; sx bash "$RN" --check; ck c09 '[ $rc = 1 ] && grep -q "홈 밖" "$T/out"'
   ln -sfn "$H/.cache/fairchem/gone.pt" "$H/.cache/fairchem/models--facebook--UMA/snapshots/s0/checkpoints/uma-s-1p1.pt"; sx bash "$RN" --check; ck c21 '[ $rc = 1 ] && grep -q "깨진 링크이거나" "$T/out"'
   rm "$H/.cache/fairchem/models--facebook--UMA/snapshots/s0/checkpoints/uma-s-1p1.pt"; mv "$T/big" "$H/.cache/fairchem/models--facebook--UMA/snapshots/s0/checkpoints/uma-s-1p1.pt"
+  # agy C-P3-3: 링크된 캐시 하위 폴더 안의 둘째 파일도 센다 (c36) · 같은 실제 파일을 두 길로 만나면 하나 (c36b)
+  mkdir -p "$H/other/snap" "$H/.cache/huggingface/hub"; truncate -s "$CK_BYTES" "$H/other/snap/uma-s-1p1.pt"; ln -s "$H/other/snap" "$H/.cache/huggingface/hub/linked"
+  sx bash "$RN" --check; ck c36 '[ $rc = 1 ] && grep -q "에 2 개" "$T/out"'; rm -rf "$H/.cache/huggingface" "$H/other"
+  mkdir -p "$H/.cache/huggingface/hub"; ln -s "$H/.cache/fairchem/models--facebook--UMA/snapshots/s0/checkpoints" "$H/.cache/huggingface/hub/same"
+  sx bash "$RN" --check; ck c36b '[ $rc = 0 ] && grep -q "체크포인트 uma-s-1p1.pt 1 개" "$T/out"'; rm -rf "$H/.cache/huggingface"
   # GPU 음성
   echo "0, NVIDIA GeForce RTX 3090, 9000, 24576" > "$M/gpu"; sx bash "$RN" --check; ck c10 '[ $rc = 1 ] && grep -q "⛔ 다른 계산이 이 GPU" "$T/out"'; reset
   echo "4242, 1024" > "$M/apps"; sx bash "$RN" --check; ck c11 '[ $rc = 1 ] && grep -q "넘는 프로세스 1" "$T/out"'; reset
@@ -357,10 +448,42 @@ EOF
   touch "$M/smi_fail"; sx bash "$RN" --check; ck c22 '[ $rc = 1 ] && grep -q "nvidia-smi 실패" "$T/out"'; reset
   touch "$M/apps_fail"; sx bash "$RN" --check; ck c27 '[ $rc = 1 ] && grep -q "계산 프로세스 조회 실패" "$T/out"'; reset
   echo "4242, 1023" > "$M/apps"; echo "0, NVIDIA GeForce RTX 3090, 8000, 24576" > "$M/gpu"; sx bash "$RN" --check; ck c28 '[ $rc = 0 ] && grep -q "검사 다 통과" "$T/out"'; reset
+  # GL R17 (agy C-P3-1): 계산 프로세스 줄은 다 '정수, 정수' — 쉼표 없는 [N/A] · 권한 줄 · 섞인 줄 (c31–c32b) · nvidia-smi 가 안 돌아오면 SMI_T 초에 멈춤 (c33 · c34)
+  echo "[N/A]" > "$M/apps"; sx bash "$RN" --check; ck c31 '[ $rc = 1 ] && grep -q "메모리 모름 1" "$T/out"'; reset
+  echo "Insufficient Permissions" > "$M/apps"; sx bash "$RN" --check; ck c32 '[ $rc = 1 ] && grep -q "계산 프로세스 줄 1 개가" "$T/out"'; reset
+  printf '4242, 12\nNo data\n' > "$M/apps"; sx bash "$RN" --check; ck c32b '[ $rc = 1 ] && grep -q "메모리 모름 1" "$T/out"'; reset
+  sed 's/^SMI_T=20; /SMI_T=2; /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_smit.sh"
+  touch "$M/smi_hang"; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_smit.sh" --check; ck c33 '[ $rc = 1 ] && grep -q "nvidia-smi 실패 (오류 또는 2 초 넘김)" "$T/out"'; reset
+  touch "$M/apps_hang"; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_smit.sh" --check; ck c34 '[ $rc = 1 ] && grep -q "계산 프로세스 조회 실패 (오류 또는 2 초 넘김)" "$T/out"'; reset
+  # GL R11 (Codex B7): 결박 탐침 — 거부 까닭 (c37) · 줄이 원장 · 판 · weights_match 와 다름 (c38–c40 · c45) · 문제 줄 (c41 · c46) · 빈 출력 (c42) ·
+  #   한도 넘김 (c43 · BIND_T=2 사본) · 앞 검사가 못 넘으면 탐침 안 돎 (c44 · c44b)
+  printf 'bind_why=Refuse: UMA 체크포인트 실제 로드 검증 충돌 — 보조 파일\n' > "$M/bind"; sx env MOCK_BIND_RC=3 bash "$RN" --check
+  ck c37 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 3) — Refuse: UMA 체크포인트 실제 로드 검증 충돌 — 보조 파일" "$T/out" && ! grep -q "검사 다 통과" "$T/out"'; reset
+  sed -i "s/^bind_ckpt=.*/bind_ckpt=${CK%?}0/" "$M/bind"; [ "${CK: -1}" != 0 ] || sed -i "s/^bind_ckpt=.*/bind_ckpt=${CK%?}1/" "$M/bind"; sx bash "$RN" --check
+  ck c38 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 0) — 체크포인트 · fairchem 판 · weights_match 줄이 기대와 다르다" "$T/out"'; reset
+  sed -i 's/^bind_weights_match=.*/bind_weights_match=False/' "$M/bind"; sx bash "$RN" --check; ck c39 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음" "$T/out"'; reset
+  sed -i 's/^bind_fairchem=.*/bind_fairchem=2.21.1/' "$M/bind"; sx bash "$RN" --check; ck c40 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음" "$T/out"'; reset
+  sed -i 's/^bind_fairchem=.*/bind_fairchem=2x21y0/' "$M/bind"; sx bash "$RN" --check; ck c40b '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음" "$T/out"'; reset
+  echo "bind_problem=aux_package_loads 에 보조 파일 1 개가 없다" >> "$M/bind"; sx bash "$RN" --check
+  ck c41 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 0) — aux_package_loads 에 보조 파일 1 개가 없다" "$T/out"'; reset
+  echo "bind_problem=weights_match 가 True 가 아니다" >> "$M/bind"; sx env MOCK_BIND_RC=1 bash "$RN" --check
+  ck c46 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 1) — weights_match 가 True 가 아니다" "$T/out"'; reset
+  sed '/^bind_problem=/d' "$M/bind" > "$M/bind.x"; mv "$M/bind.x" "$M/bind"; sx env MOCK_BIND_RC=1 bash "$RN" --check; ck c46b '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 1)" "$T/out"'; reset
+  : > "$M/bind"; sx bash "$RN" --check; ck c42 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음 (종료 0)" "$T/out"'; reset
+  echo "bind_ckpt=$CK" >> "$M/bind"; sx bash "$RN" --check; ck c45 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침 못 넘음" "$T/out"'; reset
+  sed 's/^BIND_T=600 /BIND_T=2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_bt.sh"
+  ( cd "$T" && env -i HOME="$H" USER=selftestacct PATH="$T/bin:/usr/bin:/bin" LANG=C.UTF-8 bash "$RN" --check ) > "$T/out" 2>&1; rc=$?
+  ck c47 '[ $rc = 0 ] && [ "$(cat "$M/bind_calls")" = "$RT/tools/wad|$CK||$H|5" ]'; reset   # 부른 곳이 홈 밖이어도 탐침은 홈에서 (판 탐침과 같이)
+  sx env MOCK_BIND_SLEEP=20 bash "$RT/tools/wad/run_gb_theta_uma_kgy_bt.sh" --check; ck c43 '[ $rc = 1 ] && grep -q "⛔ 결박 탐침이 2 초 안에 안 끝났다" "$T/out"'; reset
+  sed -i 's/^fairchem-core=.*/fairchem-core=2.21.1/' "$M/versions"; sx bash "$RN" --check
+  ck c44 '[ $rc = 1 ] && grep -q "결박   건너뜀" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
+  echo "0, NVIDIA GeForce RTX 3090, 9000, 24576" > "$M/gpu"; sx bash "$RN" --check; ck c44b '[ $rc = 1 ] && grep -q "결박   건너뜀" "$T/out" && [ ! -s "$M/bind_calls" ]'; reset
   # 사본 · 홈 음성
   echo gbthv1 > "$M/tmux_on"; sx bash "$RN" --check; ck c15 '[ $rc = 1 ] && grep -q "tmux 세션 gbthv1 이 이미 있다" "$T/out"'; reset
   echo gbthv1x > "$M/tmux_on"; sx bash "$RN" --check; ck c15b '[ $rc = 0 ] && grep -q "검사 다 통과" "$T/out"'; reset
   mkdir -p "$H/work/runs/gbthv1_20000101_000000"; sx bash "$RN" --check; ck c16 '[ $rc = 1 ] && grep -q "끝나지 않은 gbthv1 폴더" "$T/out"'; rm -rf "$H/work/runs"
+  # GL R23 (agy C-P3-4): 빈 done.txt (fin 이 쓰다 끊김) 는 끝난 게 아니다 — 감시 (-s) 와 같은 잣대
+  mkdir -p "$H/work/runs/gbthv1_20000101_000000"; : > "$H/work/runs/gbthv1_20000101_000000/done.txt"; sx bash "$RN" --check; ck c16b '[ $rc = 1 ] && grep -q "끝나지 않은 gbthv1 폴더" "$T/out"'; rm -rf "$H/work/runs"
   mkdir -p "$H/work/runs/gbthv1_20000101_000001/out"; echo '{}' > "$H/work/runs/gbthv1_20000101_000001/out/v1_uma_energies.json"; echo "RC=0 " > "$H/work/runs/gbthv1_20000101_000001/done.txt"
   sx bash "$RN" --check; ck c26 '[ $rc = 1 ] && grep -q "봉인된 gbthv1 폴더가 이미 있다" "$T/out"'; rm -rf "$H/work/runs"
   mkdir -p "$H/work/runs/gbthv1_19990101_000000" && echo "RC=2 " > "$H/work/runs/gbthv1_19990101_000000/done.txt"
@@ -372,17 +495,20 @@ EOF
   dummy bash -c 'sleep 60; :' x "$RT/tools/wad/gb_theta_uma.py" v1-run --out "$H/work/runs/gbthv1_19990101_000003/out"; sleep 0.3
   sx bash "$RN" --check; ck c29 '[ $rc = 0 ] && grep -q "검사 다 통과" "$T/out"'; undummy
   mkdir -p "$T/elsewhere/runs" "$H/work" && ln -s "$T/elsewhere/runs" "$H/work/runs"; sx bash "$RN" --check; ck c23 '[ $rc = 1 ] && grep -q "~/work/runs 의 실제 경로" "$T/out"'; rm "$H/work/runs"
+  # GL R19 (agy C-P2-2): ~/work 가 링크이고 runs 는 아직 없음 → --run 이 만들 폴더가 홈 밖 → 검사가 멈춘다 (readlink -m)
+  rm -rf "$H/work"; mkdir -p "$T/elsewhere2"; ln -s "$T/elsewhere2" "$H/work"; sx bash "$RN" --check
+  ck c35 '[ $rc = 1 ] && grep -q "~/work/runs 의 실제 경로" "$T/out" && [ ! -e "$T/elsewhere2/runs" ]'; rm "$H/work"
   mv "$H" "$T/realhome"; ln -s realhome "$H"; sx bash "$RN" --check; ck c17 '[ $rc = 1 ] && grep -q "홈이 링크다" "$T/out" && ! grep -qF "$T/realhome" "$T/out"'
   rm "$H"; mv "$T/realhome" "$H"
   # 실행 양성 (LJ · CPU) — 기록 · 봉인 · 체크포인트 = 원장 · 계정 이름 없음
   id=20261216_000001; r=$H/work/runs/gbthv1_$id
   rm -f "$M/drv_env"
-  sx env FAIRCHEM_CACHE_DIR="$T/fc" HF_HOME="$T/hf" HF_HUB_CACHE="$T/hc" HUGGINGFACE_HUB_CACHE="$T/hh" XDG_CACHE_HOME="$T/xc" bash "$RN" --run "$id"
+  sx env FAIRCHEM_CACHE_DIR="$T/fc" HF_HOME="$T/hf" HF_HUB_CACHE="$T/hc" HUGGINGFACE_HUB_CACHE="$T/hh" XDG_CACHE_HOME="$T/xc" CUDA_VISIBLE_DEVICES=3 bash "$RN" --run "$id"
   ck r01 '[ $rc = 0 ] && grep -q "^RC=0 WALL_S=[0-9]* START=.* END=.* PREFLIGHT_RC=0 DRIVER_RC=0$" "$r/done.txt" && [ ! -e "$r/STOPPED.txt" ] && [ -s "$r/out/v1_uma_energies.json" ]'
   ck r02 '( for f in node.txt gates.txt chain.log run.log preflight.log run.pid driver.pid gpumem.csv in/SHA256SUMS out/progress.txt; do [ -s "$r/$f" ] || exit 1; done ) && [ ! -e "$r/.run.lock" ]'
   ck r03 'grep -q "^python 3.11.15 · torch 2.8.0+cu128 · fairchem-core 2.21.0 · ase 3.29.0 · numpy 2.4.6$" "$r/node.txt" && grep -q "^MODE=v1-run " "$r/node.txt" && grep -q " · 드라이버 sha256 [0-9a-f]\{64\}$" "$r/node.txt" && grep -q "— 시작 직전 GPU 다시" "$r/gates.txt" && grep -qx "실행기 sha256 $(sha256sum "$RN" | cut -c1-64)" "$r/node.txt"'
   ck r04 '! grep -rqwF selftestacct "$r" && ! grep -rqw kgy "$r" --exclude-dir=in --exclude-dir=out && ! grep -qw kgy "$r/out/progress.txt"'
-  ck r21 '[ "$(grep -c . "$M/drv_env")" = 2 ] && [ "$(sort -u "$M/drv_env")" = "-I unset unset unset unset unset 1/4" ]'
+  ck r21 '[ "$(grep -c . "$M/drv_env")" = 2 ] && [ "$(sort -u "$M/drv_env")" = "-I unset unset unset unset unset 1/4 unset" ]'
   # 실행 음성 — 같은 ID 다시 (봉인은 한 번) · 봉인 체크포인트 ≠ 원장 · GPU 문턱 (검사 때 · 시작 직전) · 입력 사본 · preflight · 드라이버 종료 · 봉인 · progress · 한도 · 신호
   sx bash "$RN" --run "$id"; ck r05 '[ $rc = 2 ] && grep -q "이미 있다" "$T/out" && grep -q "^RC=0 " "$r/done.txt"'
   rm -rf "$H/work/runs"; id=20261216_000002; r=$H/work/runs/gbthv1_$id
@@ -418,6 +544,33 @@ EOF
   kill -TERM "$bg"; wait "$bg"; rc=$?
   ck r16 '[ $rc = 143 ] && grep -q "끊김 (신호)" "$r/STOPPED.txt" && [ ! -e "$r/.run.lock" ] && dp=$(cat "$r/driver.pid") &&
     { [ ! -e "/proc/$dp" ] || [ "$(sed -E "s/^[0-9]+ \(.*\) ([A-Z]).*/\1/" "/proc/$dp/stat" 2>/dev/null)" = Z ]; }'
+  rm -rf "$H/work/runs"
+  # agy C-P3-2: 끝난 뒤 남는 sleep 없음 (r22 · 이 selftest 만의 한도 · 간격 값으로 찾는다) · 한도 TERM 을 무시하면 KILL (r23) · 신호 길도 KILL (r24)
+  ul=$((7000 + $$ % 997)); ue="3.$(( $$ % 89 + 10 ))"
+  sed -e "s/^LIMIT_S=7200 /LIMIT_S=$ul /" -e "s/; SMI_EVERY=5 /; SMI_EVERY=$ue /" "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_orph.sh"
+  id=20261216_000015; r=$H/work/runs/gbthv1_$id; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_orph.sh" --run "$id"; sleep 0.5
+  ck r22 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && ! pgrep -fx "sleep $ul" > /dev/null && ! pgrep -fx "sleep $ue" > /dev/null'
+  pkill -fx "sleep $ul" 2>/dev/null; pkill -fx "sleep $ue" 2>/dev/null; rm -rf "$H/work/runs"
+  # GL R17: 실행 중 nvidia-smi (node.txt 한 번 · 표본) 도 SMI_T 초 한도 — 안 돌아오면 node.txt 에 GPU 줄 없이 지나가고 (r25) 표본 쪽 매달린 프로세스가 안 남는다 (r26)
+  uh="3$(( $$ % 9 )).$(( $$ % 89 + 10 ))"; echo "$uh" > "$M/node_hang"; echo "$uh" > "$M/samp_hang"   # 30–38 초 · 이 selftest 만의 값
+  sed 's/^SMI_T=20; /SMI_T=2; /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_smit.sh"
+  id=20261216_000018; r=$H/work/runs/gbthv1_$id; sx bash "$RT/tools/wad/run_gb_theta_uma_kgy_smit.sh" --run "$id"; sleep 3
+  ck r25 '[ $rc = 0 ] && grep -q "^RC=0 " "$r/done.txt" && ! grep -q "550.00" "$r/node.txt" && grep -q "^MODE=v1-run " "$r/node.txt"'
+  ck r26 '! pgrep -fx "sleep $uh" > /dev/null'
+  pkill -fx "sleep $uh" 2>/dev/null; reset; rm -rf "$H/work/runs"
+  sed -e 's/^LIMIT_S=7200 /LIMIT_S=2 /' -e 's/^KILL_GRACE_S=30 /KILL_GRACE_S=2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_kill.sh"
+  id=20261216_000016; r=$H/work/runs/gbthv1_$id; sx env MOCK_DRV_TERMIGN=40 bash "$RT/tools/wad/run_gb_theta_uma_kgy_kill.sh" --run "$id"
+  ck r23 '[ $rc = 137 ] && grep -q "rc=137 · 끊김 (한도 · TERM 뒤에도 살아 있어 KILL)" "$r/STOPPED.txt" && grep -q "TERM 뒤 2 초에도 드라이버가 살아 있다 — KILL" "$r/chain.log" &&
+    grep -q "^RC=137 .* DRIVER_RC=137$" "$r/done.txt"'
+  dp=$(cat "$r/driver.pid" 2>/dev/null); [ -n "$dp" ] && kill -KILL "$dp" 2>/dev/null; rm -rf "$H/work/runs"
+  sed -e 's/^KILL_GRACE_S=30 /KILL_GRACE_S=2 /' "$RN" > "$RT/tools/wad/run_gb_theta_uma_kgy_kill2.sh"
+  id=20261216_000017; r=$H/work/runs/gbthv1_$id
+  ( cd "$H" && exec env -i HOME="$H" USER=selftestacct PATH="$T/bin:/usr/bin:/bin" LANG=C.UTF-8 MOCK_DRV_TERMIGN=40 bash "$RT/tools/wad/run_gb_theta_uma_kgy_kill2.sh" --run "$id" ) > "$T/out" 2>&1 & bg=$!
+  for i in $(seq 100); do [ -s "$r/driver.pid" ] && break; sleep 0.1; done; sleep 0.5
+  kill -TERM "$bg"; wait "$bg"; rc=$?; sleep 0.3; dp=$(cat "$r/driver.pid" 2>/dev/null)
+  ck r24 '[ $rc = 143 ] && grep -q "끊김 (신호)" "$r/STOPPED.txt" && grep -q "TERM 뒤 2 초에도 드라이버가 살아 있다 — KILL" "$r/chain.log" && [ -n "$dp" ] &&
+    { [ ! -e "/proc/$dp" ] || [ "$(sed -E "s/^[0-9]+ \(.*\) ([A-Z]).*/\1/" "/proc/$dp/stat" 2>/dev/null)" = Z ]; }'
+  [ -n "$dp" ] && kill -KILL "$dp" 2>/dev/null; rm -rf "$H/work/runs"
   echo "selftest ${ok}/$((ok+bad))"; [ "$bad" = 0 ]
 }
 

@@ -282,7 +282,17 @@ def selftest():
         ck("P6 PIN_IN 19 줄 (manifest · SUMS · .in 17)", doc.count("  manifest.json\n") == 2 and doc.count(".in\n") + doc.count(".in'") == 34)
         ck("P7 회수 핀에 DRV_SHA · RUN_SHA · CK", f"DRV_SHA={sha(os.path.join(R, DRIVER_REL))}" in doc and f"CK={b['ck']}" in doc
            and f"RUN_SHA={sha(os.path.join(R, RUNNER_REL))}" in doc)
-        ck("P8 핀표 실행기 = 새 파일 · 드라이버 = GK 그대로", "| 새 파일 (GK 뒤 생김" in doc and f"`{DRIVER_REL}` | `{b['code_sha'][DRIVER_REL][:16]}…` | GK 그대로" in doc)
+        # P8 · P8b: 드라이버 줄은 GK 핀과 대조한 그대로 — 기대값은 GK 파일에서 따로 낸다 (classify 를 안 빌린다 · 드라이버가 GK 뒤 바뀌어도 이 시험이 맞다)
+        gk_drv = json.load(open(os.path.join(R, GK_PINS_REL), encoding="utf-8"))["sha256"][DRIVER_REL]
+        want_drv = "GK 그대로" if gk_drv == b["code_sha"][DRIVER_REL] else f"새 핀 (GK 뒤 바뀜 · GK `{gk_drv[:16]}…`)"
+        ck("P8 핀표 실행기 = 새 파일 · 드라이버 = GK 대조 그대로 (같으면 GK 그대로 · 다르면 새 핀 + GK 값)",
+           "| 새 파일 (GK 뒤 생김" in doc and f"`{DRIVER_REL}` | `{b['code_sha'][DRIVER_REL][:16]}…` | {want_drv} |" in doc)
+        gkj = json.load(open(os.path.join(R, GK_PINS_REL), encoding="utf-8"))
+        gkj["sha256"][DRIVER_REL] = b["code_sha"][DRIVER_REL]                # GK 핀 = 지금 드라이버 → 'GK 그대로' 길
+        json.dump(gkj, open(os.path.join(R, GK_PINS_REL), "w", encoding="utf-8"), ensure_ascii=False)
+        check(R, write=True, quiet=True)
+        doc_b = open(os.path.join(R, DOC_REL), encoding="utf-8").read()
+        ck("P8b GK 핀 = 지금 드라이버 → 드라이버 줄 'GK 그대로'", f"`{DRIVER_REL}` | `{b['code_sha'][DRIVER_REL][:16]}…` | GK 그대로 |" in doc_b)
         ck("P9 지연 가져오기가 핀표에 이름만", "핀 밖" in doc and "`build_aprime_interfaces`" in doc and "`gb_relax_parent_proofs`" in doc)
         # N relax_uma_d3 바뀜 → 낡음 · 다시 쓰면 '새 핀 (GK 뒤 바뀜 · GK f7834…)'
         with open(os.path.join(R, WAD_REL, "relax_uma_d3.py"), "a", encoding="utf-8") as fh:   # 끝에 한 줄 (결박 고침이 파일을 바꿔도 같은 시험)

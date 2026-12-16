@@ -151,14 +151,14 @@ o_dst() { mkdir -p "$1/$DSTR" && echo pre > "$1/$DSTR/x"; }
 LAST_RC=0
 run_block() {  # run_block <블록 글> [KEY=VAL…] — 가짜 HOME 에서 (cd ~)
   local b=$1; shift
-  ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=ibbtestuser PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
+  ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=ibbtestuser PATH="$CUR/bin:$(dirname "$PY3"):/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 "$@" bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
   LAST_RC=$?; return $LAST_RC
 }
 run_cloud() {  # run_cloud <블록 글> [KEY=VAL…] — 클라우드 클론 뿌리에서
   local b=$1; shift
   mkdir -p "$CUR/cloudhome"
-  ( cd "$CUR/cloud" && env -i HOME="$CUR/cloudhome" USER=cloud PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
+  ( cd "$CUR/cloud" && env -i HOME="$CUR/cloudhome" USER=cloud PATH="$CUR/bin:$(dirname "$PY3"):/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 \
       GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 "$@" bash --norc --noprofile -c "$b" ) > "$CUR/out.txt" 2>&1
   LAST_RC=$?; return $LAST_RC
 }
@@ -173,7 +173,7 @@ run_runner() {  # run_runner <JOBID> <실행기> KEY=VAL… — 실제 실행기
 }
 run_watch() {  # run_watch <감시 명령 (watch 따옴표 안)> <출력> [KEY=VAL…] — watch 가 하듯 sh -c 로
   local c=$1 o=$2; shift 2
-  ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=ibbtestuser PATH="$CUR/bin:/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 "$@" sh -c "$c" ) > "$o" 2>&1
+  ( cd "$CUR/home" && env -i HOME="$CUR/home" USER=ibbtestuser PATH="$CUR/bin:$(dirname "$PY3"):/usr/local/bin:/usr/bin:/bin" LANG=C.UTF-8 "$@" sh -c "$c" ) > "$o" 2>&1
 }
 has() { grep -aqF -- "$1" "$CUR/out.txt"; }
 nsb() { wc -l < "$CUR/mock/sbatch_calls" | tr -d ' '; }
@@ -633,6 +633,15 @@ chk "구조: 블록 셋에 wt_gbsep 없음 · 메인 저장소는 fetch · workt
 chk "구조: 문서에 주소 · 계정 꼴 · 홈 절대 경로 · 소수 셋째 자리 숫자 없음" doc_clean
 chk "구조: §1 카드 인용 = 카드 글자 그대로 (조각 12 개 이상)" quotes_ok
 chk "구조: 판정 블록 — HEAD 의 open_items · 카드 git grep · v1-judge --sealed · --sha256 · --json" eval 'grep -qF "git grep -qF \"\$SHA\" HEAD -- kb/open_items.md && git grep -qF \"\$SHA\" HEAD -- \"\$CARD\"" <<< "$JUD0" && grep -qF "v1-judge --sealed \"\$D/v1_uma_energies.json\" --sha256 \"\$SHA\" --json \"\$O/v1_gates.json\"" <<< "$JUD0" && grep -qF "CARD=$CARD;" <<< "$JUD0"'
+r20_ok() {  # GL R20 (C-P2-3): 블록 · 클라우드 · 감시를 부르는 PATH 에서 python3 = 이 시험을 부른 python3 (venv 를 떨구면 판정 블록이 numpy 없는 시스템 python 으로 간다)
+  local CUR=$T/r20 o
+  mkdir -p "$CUR/home" "$CUR/cloud" "$CUR/bin"
+  run_block 'command -v python3' && o=$(cat "$CUR/out.txt") && [ "$(dirname "$o")" = "$(dirname "$PY3")" ] &&
+    run_cloud 'command -v python3' && o=$(cat "$CUR/out.txt") && [ "$(dirname "$o")" = "$(dirname "$PY3")" ] &&
+    run_watch 'command -v python3' "$CUR/w.out" && [ "$(dirname "$(cat "$CUR/w.out")")" = "$(dirname "$PY3")" ] ||
+    { echo "블록 · 클라우드 · 감시 PATH 의 python3 ≠ $PY3"; return 1; }
+}
+chk "구조: 시험 PATH (GL R20 · C-P2-3) — 블록 · 클라우드 · 감시 환경의 python3 = 시험을 부른 python3" r20_ok
 chk "구조: 회수 블록 — 봉인 둘은 cp (가림 고리 밖) · 가림 고리에 봉인 없음" eval 'grep -qF "cp \"\$JD/out/v1_uma_energies.json\" \"\$JD/out/v1_uma_energies.json.sha256\" \"\$TMP/\"" <<< "$FET0" && ! grep -qE "^ && for f in .*v1_uma_energies" <<< "$FET0"'
 chk "구조: 제출 블록 — 큐 확인 (①) 이 판 받기 (②) 보다 먼저" eval '[ "$(grep -n "squeue" <<< "$SUB0" | head -1 | cut -d: -f1)" -lt "$(grep -n "fetch -q origin" <<< "$SUB0" | head -1 | cut -d: -f1)" ]'
 
