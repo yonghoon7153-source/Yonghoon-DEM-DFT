@@ -635,21 +635,22 @@ def test_p0_empty_rankings_committed_as_authoritative_zero_rows(tmp_path, monkey
         for d in cal_dates:
             conn.execute("INSERT INTO daily_ohlcv VALUES ('005930', ?, 1, 1, 1, 1, 1)", (d,))
 
-    def _stage(name: str, code: str, tabs: dict, as_of: str = "2026-11-27"):
+    def _stage(name: str, code: str, tabs: dict, run_id: int = 1, as_of: str = "2026-11-27"):
         st = tmp_path / "releases" / name
         st.mkdir(parents=True, exist_ok=True)
         (st / "details").mkdir(exist_ok=True)
+        tag = f"run{run_id}_20261127100000"
         bkt = analyzer.detail_bucket(code)
         for i in range(64):
             bkey = f"{i:02d}"
             (st / "details" / f"{bkey}.json").write_text(
-                json.dumps({code: {"code": code}} if bkey == bkt else {}),
+                json.dumps({code: {"code": code, "release_tag": tag}} if bkey == bkt else {}),
                 encoding="utf-8",
             )
-        snap = {"meta": {"analyzed_count": 1, "as_of_date": as_of}, "tabs": tabs}
+        snap = {"meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": as_of}, "tabs": tabs}
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
-        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
         (st / "briefing.json").write_text(json.dumps({"date": as_of, "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
         return st, snap
 
@@ -657,12 +658,12 @@ def test_p0_empty_rankings_committed_as_authoritative_zero_rows(tmp_path, monkey
     monkeypatch.setattr(C, "LATEST_DIR", latest)
 
     # 1) Baseline run 1 on 2026-11-27 with 005930 in both tabs
-    st1, snap1 = _stage("r1", "005930", {"top30": old_top, "top100": old_top})
+    st1, snap1 = _stage("r1", "005930", {"top30": old_top, "top100": old_top}, run_id=1)
     run_daily._promote_release(st1, latest, run_id=1, as_of_date="2026-11-27", snapshot=snap1, db_path=tdb)
     assert list(db.get_active_rankings("2026-11-27", "top30", db_path=tdb, data_dir=tmp_path).keys()) == ["005930"]
 
     # 2) Normal publish run 2 on 2026-11-27 with EMPTY top30=[] and top100=[000660]
-    st2, snap2 = _stage("r2_empty30", "000660", {"top30": [], "top100": new_100})
+    st2, snap2 = _stage("r2_empty30", "000660", {"top30": [], "top100": new_100}, run_id=2)
     run_daily._promote_release(st2, latest, run_id=2, as_of_date="2026-11-27", snapshot=snap2, db_path=tdb)
     assert C.load_snapshot()["tabs"]["top30"] == []
     assert db.get_active_rankings("2026-11-27", "top30", db_path=tdb, data_dir=tmp_path) == {}
@@ -676,7 +677,7 @@ def test_p0_empty_rankings_committed_as_authoritative_zero_rows(tmp_path, monkey
     assert prev_d == "2026-11-27" and prev_map == {} and back == 5
 
     # 3) Normal publish run 3 with BOTH tabs empty [] + simulated crash before commit -> reconcile MUST clear both tabs!
-    st3, snap3 = _stage("r3_both_empty", "000660", {"top30": [], "top100": []})
+    st3, snap3 = _stage("r3_both_empty", "000660", {"top30": [], "top100": []}, run_id=3)
     orig_commit = db.commit_release_rankings
     monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash")))
     with pytest.raises(RuntimeError):
@@ -703,17 +704,18 @@ def test_p0_mirror_recovery_between_renames_and_before_pointer_flip(tmp_path, mo
         st.mkdir(parents=True, exist_ok=True)
         (st / "details").mkdir(exist_ok=True)
         code = "005930"
+        tag = f"run{run_id}_20261204100000"
         bkt = analyzer.detail_bucket(code)
         for i in range(64):
             (st / "details" / f"{i:02d}.json").write_text(
-                json.dumps({code: {"code": code}} if f"{i:02d}" == bkt else {}),
+                json.dumps({code: {"code": code, "release_tag": tag}} if f"{i:02d}" == bkt else {}),
                 encoding="utf-8",
             )
         top = [{"code": code, "rank": 1, "fin_score": 4, "rebound_score": 5, "close": 100000, "name": "삼성전자", "market": "KOSPI", "sector": "반도체"}]
-        snap = {"meta": {"analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
+        snap = {"meta": {"run_id": run_id, "release_tag": tag, "analyzed_count": 1, "as_of_date": "2026-12-04"}, "tabs": {"top30": top, "top100": top}}
         (st / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
-        (st / "stocks_index.json").write_text(json.dumps({"items": [{"code": code}]}), encoding="utf-8")
-        (st / "featured_details.json").write_text(json.dumps({code: {"code": code}}), encoding="utf-8")
+        (st / "stocks_index.json").write_text(json.dumps({"release_tag": tag, "count": 1, "items": [{"code": code}]}), encoding="utf-8")
+        (st / "featured_details.json").write_text(json.dumps({code: {"code": code, "release_tag": tag}}), encoding="utf-8")
         (st / "briefing.json").write_text(
             json.dumps({"date": "2026-12-04", "market_line": market_line, "hot_topics": [], "news": [], "youtube": []}),
             encoding="utf-8",

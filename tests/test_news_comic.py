@@ -64,12 +64,37 @@ def test_validate_briefing_timestamps_and_sync_sources():
     assert len(anomalies) == 1
     assert anomalies[0]["url"] == "https://example.com/2"
 
+    # Codex 6.3 R20 P2-2: Strict 0-minute future tolerance rejects +1 min and +10 min while accepting exact == generated_at!
+    b_strict = {
+        "date": "2026-12-04",
+        "generated_at": "2026-12-04 13:10 KST",
+        "news": [
+            {"title": "정시 기사", "url": "https://example.com/exact", "published": "2026-12-04 13:10", "topic": "반도체·AI"},
+            {"title": "1분 미래", "url": "https://example.com/p1", "published": "2026-12-04 13:11", "topic": "반도체·AI"},
+            {"title": "10분 미래", "url": "https://example.com/p10", "published": "2026-12-04 13:20", "topic": "반도체·AI"},
+        ],
+        "youtube": [],
+    }
+    strict_anom = news_youtube.validate_briefing_timestamps(b_strict)
+    assert [a["url"] for a in strict_anom] == ["https://example.com/p1", "https://example.com/p10"]
+
     news_youtube.sync_hot_topic_sources(briefing)
     tp = briefing["hot_topics"][0]
     assert tp["news_urls"] == ["https://example.com/1"]
     assert tp["news_count"] == 1
     assert tp["video_ids"] == ["vid1"]
     assert tp["video_count"] == 1
+
+    # Codex 6.3 R20 P2-3: Legacy card missing news_urls/video_ids deterministically derives them by topic!
+    b_legacy = {
+        "date": "2026-12-03",
+        "news": [{"title": "A", "url": "https://example.com/a", "topic": "반도체·AI"}],
+        "youtube": [{"title": "V", "video_id": "vidA", "topic": "반도체·AI"}],
+        "hot_topics": [{"topic": "반도체·AI", "news_count": 1, "video_count": 1}],
+    }
+    news_youtube.sync_hot_topic_sources(b_legacy)
+    assert b_legacy["hot_topics"][0]["news_urls"] == ["https://example.com/a"]
+    assert b_legacy["hot_topics"][0]["video_ids"] == ["vidA"]
 
 
 def test_clean_ci_stdlib_only_imports_without_feedparser_or_requests():

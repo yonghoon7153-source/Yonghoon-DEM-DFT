@@ -318,20 +318,20 @@ def build_dist() -> Path:
                 if forbidden in btxt:
                     raise SystemExit(f"공개 브리핑 JSON({bjson.relative_to(STAGING)})에 내부 메타({forbidden})가 포함되었습니다")
             bobj = json.loads(btxt)
-            ts_bad = news_youtube.validate_briefing_timestamps(bobj)
+            ts_bad = news_youtube.validate_briefing_timestamps(bobj, tolerance_minutes=0)
             if ts_bad:
                 raise SystemExit(f"공개 브리핑 JSON({bjson.relative_to(STAGING)})에 생성 시각 이후 미래 기사/영상 {len(ts_bad)}건 발견: {ts_bad[0]}")
             news_set = {str(n.get("url") or "").strip() for n in (bobj.get("news") or []) if n.get("url")}
             yt_set = {str(v.get("video_id") or "").strip() for v in (bobj.get("youtube") or []) if v.get("video_id")}
             for tp in bobj.get("hot_topics") or []:
-                if isinstance(tp.get("news_urls"), list):
-                    missing_u = [u for u in tp["news_urls"] if str(u).strip() not in news_set]
-                    if missing_u or int(tp.get("news_count", -1)) != len(tp["news_urls"]):
-                        raise SystemExit(f"카드({tp.get('topic')}) 뉴스 출처 불일치: count={tp.get('news_count')} urls={len(tp['news_urls'])} missing={missing_u[:2]}")
-                if isinstance(tp.get("video_ids"), list):
-                    missing_v = [v for v in tp["video_ids"] if str(v).strip() not in yt_set]
-                    if missing_v or int(tp.get("video_count", -1)) != len(tp["video_ids"]):
-                        raise SystemExit(f"카드({tp.get('topic')}) 영상 출처 불일치: count={tp.get('video_count')} vids={len(tp['video_ids'])} missing={missing_v[:2]}")
+                if not isinstance(tp.get("news_urls"), list) or not isinstance(tp.get("video_ids"), list):
+                    raise SystemExit(f"카드({tp.get('topic')}) 출처 배열(news_urls/video_ids) 누락 ({bjson.relative_to(STAGING)})")
+                missing_u = [u for u in tp["news_urls"] if str(u).strip() not in news_set]
+                if missing_u or int(tp.get("news_count", -1)) != len(tp["news_urls"]):
+                    raise SystemExit(f"카드({tp.get('topic')}) 뉴스 출처 불일치: count={tp.get('news_count')} urls={len(tp['news_urls'])} missing={missing_u[:2]}")
+                missing_v = [v for v in tp["video_ids"] if str(v).strip() not in yt_set]
+                if missing_v or int(tp.get("video_count", -1)) != len(tp["video_ids"]):
+                    raise SystemExit(f"카드({tp.get('topic')}) 영상 출처 불일치: count={tp.get('video_count')} vids={len(tp['video_ids'])} missing={missing_v[:2]}")
 
         # Atomic directory swap with Windows Defender retry guard AND guaranteed rollback on failure
         def _rename_retry(src: Path, dst: Path) -> None:

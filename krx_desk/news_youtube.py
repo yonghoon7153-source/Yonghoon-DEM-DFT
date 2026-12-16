@@ -149,8 +149,8 @@ def _fmt_parsed_time(entry: Any, *, now_kst: datetime | None = None) -> str:
     return dt_kst.strftime("%Y-%m-%d %H:%M")
 
 
-def validate_briefing_timestamps(briefing: dict[str, Any], *, tolerance_minutes: int = 10) -> list[dict[str, Any]]:
-    """브리핑 생성 시각(generated_at)보다 미래로 표기된 뉴스/유튜브 항목을 찾아 반환합니다."""
+def validate_briefing_timestamps(briefing: dict[str, Any], *, tolerance_minutes: int = 0) -> list[dict[str, Any]]:
+    """브리핑 생성 시각(generated_at)보다 미래로 표기된 뉴스/유튜브 항목을 찾아 반환합니다 (기본 허용 오차 0분)."""
     gen_dt = _parse_kst_minute(str(briefing.get("generated_at") or ""))
     if gen_dt is None:
         return []
@@ -173,14 +173,18 @@ def validate_briefing_timestamps(briefing: dict[str, Any], *, tolerance_minutes:
 
 
 def sync_hot_topic_sources(briefing: dict[str, Any]) -> dict[str, Any]:
-    """각 핫이슈 카드의 news_urls/video_ids와 예고 건수(news_count/video_count)를 수록 원문과 1:1 동기화합니다."""
+    """각 핫이슈 카드의 news_urls/video_ids와 예고 건수(news_count/video_count)를 수록 원문과 1:1 동기화합니다.
+    레거시 브리핑 카드에 news_urls/video_ids 배열이 누락된 경우에도 동일 topic의 수록 원문에서 결정적으로 채워 넣습니다."""
     if not isinstance(briefing, dict):
         return briefing
-    news_urls_set = {str(n.get("url") or "").strip() for n in (briefing.get("news") or []) if n.get("url")}
-    vid_ids_set = {str(v.get("video_id") or "").strip() for v in (briefing.get("youtube") or []) if v.get("video_id")}
+    news_list = [n for n in (briefing.get("news") or []) if isinstance(n, dict) and n.get("url")]
+    yt_list = [v for v in (briefing.get("youtube") or []) if isinstance(v, dict) and v.get("video_id")]
+    news_urls_set = {str(n.get("url") or "").strip() for n in news_list}
+    vid_ids_set = {str(v.get("video_id") or "").strip() for v in yt_list}
     for tp in briefing.get("hot_topics") or []:
         if not isinstance(tp, dict):
             continue
+        topic_name = str(tp.get("topic") or "").strip()
         if isinstance(tp.get("news_urls"), list):
             clean_urls: list[str] = []
             seen_u: set[str] = set()
@@ -191,6 +195,17 @@ def sync_hot_topic_sources(briefing: dict[str, Any]) -> dict[str, Any]:
                     clean_urls.append(us)
             tp["news_urls"] = clean_urls
             tp["news_count"] = len(clean_urls)
+        else:
+            derived_urls: list[str] = []
+            seen_du: set[str] = set()
+            for n in news_list:
+                if str(n.get("topic") or "").strip() == topic_name:
+                    us = str(n.get("url") or "").strip()
+                    if us and us not in seen_du:
+                        seen_du.add(us)
+                        derived_urls.append(us)
+            tp["news_urls"] = derived_urls
+            tp["news_count"] = len(derived_urls)
         if isinstance(tp.get("video_ids"), list):
             clean_vids: list[str] = []
             seen_v: set[str] = set()
@@ -201,6 +216,17 @@ def sync_hot_topic_sources(briefing: dict[str, Any]) -> dict[str, Any]:
                     clean_vids.append(vs)
             tp["video_ids"] = clean_vids
             tp["video_count"] = len(clean_vids)
+        else:
+            derived_vids: list[str] = []
+            seen_dv: set[str] = set()
+            for v in yt_list:
+                if str(v.get("topic") or "").strip() == topic_name:
+                    vs = str(v.get("video_id") or "").strip()
+                    if vs and vs not in seen_dv:
+                        seen_dv.add(vs)
+                        derived_vids.append(vs)
+            tp["video_ids"] = derived_vids
+            tp["video_count"] = len(derived_vids)
     return briefing
 
 

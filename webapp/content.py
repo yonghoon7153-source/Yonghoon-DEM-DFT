@@ -182,30 +182,53 @@ def has_release_artifacts() -> bool:
 
 
 _REQUIRED_CORE_FILES = ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json")
+_ISO_DATE_RE_CONTENT = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
 
 
-def _read_external_commit_pointer() -> tuple[int, str] | None:
-    """Read & strictly validate DATA_DIR/current_release.json as the single atomic commit record."""
+def _read_external_pointer_full() -> dict[str, Any] | None:
+    """Codex 6.3 R20 P0-1: Single unified 4-field strict external pointer reader (exact parity with db.py)."""
     ext_ptr_path = DATA_DIR / "current_release.json"
     if not ext_ptr_path.exists():
         return None
     ptr = _load_json(ext_ptr_path, None)
     if not isinstance(ptr, dict):
         return None
-    rel_name = str(ptr.get("release_dir") or "").strip()
-    if not rel_name or not re.match(r"^[A-Za-z0-9_.-]+$", rel_name):
-        return None
     rid = _strict_pos_int(ptr.get("run_id"))
-    m_dir = _REL_DIR_RE.match(rel_name)
-    if m_dir:
-        dir_rid = int(m_dir.group(1))
-        if rid is not None and rid != dir_rid:
-            return None
-        if rid is None:
-            rid = dir_rid
     if rid is None:
         return None
-    return rid, rel_name
+    raw_rel = ptr.get("release_dir")
+    raw_as_of = ptr.get("as_of_date")
+    if (
+        not isinstance(raw_rel, str)
+        or not raw_rel
+        or raw_rel != raw_rel.strip()
+        or not re.match(r"^[A-Za-z0-9_.-]+\Z", raw_rel)
+        or not isinstance(raw_as_of, str)
+        or not raw_as_of
+        or raw_as_of != raw_as_of.strip()
+        or not _ISO_DATE_RE_CONTENT.match(raw_as_of)
+    ):
+        return None
+    m_dir = _REL_DIR_RE.match(raw_rel)
+    if m_dir and int(m_dir.group(1)) != rid:
+        return None
+    acnt = _strict_pos_int(ptr.get("analyzed_count"))
+    if acnt is None:
+        return None
+    return {
+        "run_id": rid,
+        "release_dir": raw_rel,
+        "as_of_date": raw_as_of,
+        "analyzed_count": acnt,
+    }
+
+
+def _read_external_commit_pointer() -> tuple[int, str] | None:
+    """Read & strictly validate DATA_DIR/current_release.json as the single atomic commit record."""
+    full = _read_external_pointer_full()
+    if full is None:
+        return None
+    return full["run_id"], full["release_dir"]
 
 
 def _is_committed_by_external_pointer(rel_dir: Path) -> bool:
@@ -257,9 +280,15 @@ def verify_release_manifest(rel_dir: Path, *, check_hashes: bool = False) -> tup
         cur_rid = _strict_pos_int(cur_obj.get("run_id"))
         if cur_rid is None:
             return False, None, "current.json run_id 오류"
-        cur_dir_name = str(cur_obj.get("release_dir") or "").strip()
-        if not cur_dir_name:
+        if _strict_pos_int(cur_obj.get("analyzed_count")) is None:
+            return False, None, "current.json analyzed_count 오류"
+        raw_cur_as_of = cur_obj.get("as_of_date")
+        if not isinstance(raw_cur_as_of, str) or not raw_cur_as_of or raw_cur_as_of != raw_cur_as_of.strip():
+            return False, None, "current.json as_of_date 오류"
+        raw_cur_dir = cur_obj.get("release_dir")
+        if not isinstance(raw_cur_dir, str) or not raw_cur_dir or raw_cur_dir != raw_cur_dir.strip():
             return False, None, "current.json release_dir 누락"
+        cur_dir_name = raw_cur_dir
         m_cd = _REL_DIR_RE.match(cur_dir_name)
         if m_cd and int(m_cd.group(1)) != cur_rid:
             return False, None, f"current.json run_id({cur_rid}) != release_dir({cur_dir_name})"
@@ -368,31 +397,13 @@ def load_snapshot_strict() -> dict[str, Any] | None:
     ext_ptr_as_of = ""
     ext_ptr_acnt: int | None = None
     if ext_ptr_path.exists():
-        ptr = _load_json(ext_ptr_path, None)
-        if not isinstance(ptr, dict):
+        ptr_full = _read_external_pointer_full()
+        if ptr_full is None:
             return None
-        rel_name = str(ptr.get("release_dir") or "").strip()
-        if not rel_name:
-            return None
-        if ptr.get("as_of_date") is not None:
-            ext_ptr_as_of = str(ptr.get("as_of_date") or "").strip()
-            if not ext_ptr_as_of:
-                return None
-        if ptr.get("analyzed_count") is not None:
-            ext_ptr_acnt = _strict_pos_int(ptr.get("analyzed_count"))
-            if ext_ptr_acnt is None:
-                return None
-        if ptr.get("run_id") is not None:
-            ptr_run_id = _strict_pos_int(ptr.get("run_id"))
-            if ptr_run_id is None:
-                return None
-        m_ptr_dir = _REL_DIR_RE.match(rel_name)
-        if m_ptr_dir:
-            dir_rid = int(m_ptr_dir.group(1))
-            if ptr_run_id is not None and ptr_run_id != dir_rid:
-                return None
-            if ptr_run_id is None:
-                ptr_run_id = dir_rid
+        rel_name = ptr_full["release_dir"]
+        ptr_run_id = ptr_full["run_id"]
+        ext_ptr_as_of = ptr_full["as_of_date"]
+        ext_ptr_acnt = ptr_full["analyzed_count"]
         releases_root = (DATA_DIR / "releases").resolve()
         rel_dir = (releases_root / rel_name).resolve()
         if rel_dir.parent != releases_root or not (rel_dir / "snapshot.json").exists():
@@ -514,11 +525,10 @@ def resolve_release_dir_for_tag(release_tag: str | None = None) -> Path:
     return active_release_dir()
 
 
-def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
-    """Codex 6.3 R12/R13/R15/R16 P0-1, P0-2 & P1-4: Resolve active or explicitly tagged release directory ONLY after
-    verifying committed status (no uncommitted / not pre-commit .release_promoting), manifest, & snapshot hash.
-    If ANY explicit generation tag (?r=...) is malformed, padded, unknown, or uncommitted, return None (HTTP 503) —
-    NEVER fall back to a different active generation!"""
+def _resolve_verified_release_context(release_tag: str | None = None) -> tuple[Path, str] | None:
+    """Codex 6.3 R12–R20 P0-1, P0-2, P1-1 & P1-4: Resolve (rel_dir, verified_raw_release_tag) from a SINGLE
+    verified snapshot.json read! ZERO second-read vulnerability and ZERO None-tag bypass: any missing, padded,
+    unreadable, or uncommitted tag returns None (HTTP 503)."""
     if release_tag is not None:
         tag = str(release_tag)
         if not tag or tag != tag.strip():
@@ -563,101 +573,92 @@ def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
                     continue
                 meta_rid = _strict_pos_int(meta.get("run_id"))
                 raw_meta_tag = meta.get("release_tag")
-                if not isinstance(raw_meta_tag, str) or not raw_meta_tag or raw_meta_tag != raw_meta_tag.strip():
+                if not isinstance(raw_meta_tag, str) or not raw_meta_tag or raw_meta_tag != raw_meta_tag.strip() or not _REL_TAG_RE.match(raw_meta_tag):
                     continue
                 meta_tag = raw_meta_tag
                 short_ok = (not m.group(2)) and (meta_tag == f"run{rid}" or meta_tag.startswith(f"run{rid}_"))
                 if meta_rid == rid and (meta_tag == tag or short_ok):
-                    return cand
+                    return cand, meta_tag
         # Fallback ONLY if active release ITSELF matches the requested exact generation (e.g., latest-only checkout without releases/)
         snap_act = load_snapshot_strict()
         if isinstance(snap_act, dict):
             act_meta = snap_act.get("meta") or {}
             act_rid = _strict_pos_int(act_meta.get("run_id"))
             raw_act_tag = act_meta.get("release_tag")
-            if isinstance(raw_act_tag, str) and raw_act_tag and raw_act_tag == raw_act_tag.strip():
+            if isinstance(raw_act_tag, str) and raw_act_tag and raw_act_tag == raw_act_tag.strip() and _REL_TAG_RE.match(raw_act_tag):
                 act_tag = raw_act_tag
                 short_ok = (not m.group(2)) and (act_tag == f"run{rid}" or act_tag.startswith(f"run{rid}_"))
                 if act_rid == rid and (act_tag == tag or short_ok):
-                    return active_release_dir()
+                    return active_release_dir(), act_tag
         return None
-    if load_snapshot_strict() is None:
+    snap_cur = load_snapshot_strict()
+    if not isinstance(snap_cur, dict):
         return None
-    return active_release_dir()
+    cur_meta = snap_cur.get("meta") or {}
+    cur_tag = cur_meta.get("release_tag")
+    if not isinstance(cur_tag, str) or not cur_tag or cur_tag != cur_tag.strip() or not _REL_TAG_RE.match(cur_tag):
+        return None
+    return active_release_dir(), cur_tag
 
 
-def _expected_release_tag_for_dir(rel_dir: Path) -> str | None:
-    """Codex 6.3 R19 P1-1: Extract strict raw release_tag from verified snapshot.json for cross-artifact parity."""
-    snap = _load_json(rel_dir / "snapshot.json", None)
-    meta = snap.get("meta") if isinstance(snap, dict) else None
-    if not isinstance(meta, dict):
-        return None
-    raw_tag = meta.get("release_tag")
-    if not isinstance(raw_tag, str) or not raw_tag or raw_tag != raw_tag.strip() or not _REL_TAG_RE.match(raw_tag):
-        return None
-    return raw_tag
+def resolve_verified_release_dir(release_tag: str | None = None) -> Path | None:
+    ctx = _resolve_verified_release_context(release_tag)
+    return ctx[0] if ctx is not None else None
 
 
 def load_stocks_index_strict(release_tag: str | None = None) -> dict[str, Any] | None:
-    rel_dir = resolve_verified_release_dir(release_tag)
-    if rel_dir is None:
+    ctx = _resolve_verified_release_context(release_tag)
+    if ctx is None:
         return None
+    rel_dir, exp_tag = ctx
     if not verify_release_file_hash(rel_dir, "stocks_index.json"):
         return None
     raw = _load_json(rel_dir / "stocks_index.json", None)
     if not isinstance(raw, dict):
         return None
-    exp_tag = _expected_release_tag_for_dir(rel_dir)
-    if exp_tag is not None:
-        idx_tag = raw.get("release_tag")
-        if not isinstance(idx_tag, str) or idx_tag != exp_tag:
-            return None
-    elif "release_tag" in raw and raw["release_tag"] is not None:
-        idx_tag = raw["release_tag"]
-        if not isinstance(idx_tag, str) or not idx_tag or idx_tag != idx_tag.strip() or not _REL_TAG_RE.match(idx_tag):
-            return None
+    idx_tag = raw.get("release_tag")
+    if not isinstance(idx_tag, str) or idx_tag != exp_tag:
+        return None
     return raw
 
 
 def load_featured_details_strict(release_tag: str | None = None) -> dict[str, Any] | None:
-    rel_dir = resolve_verified_release_dir(release_tag)
-    if rel_dir is None:
+    ctx = _resolve_verified_release_context(release_tag)
+    if ctx is None:
         return None
+    rel_dir, exp_tag = ctx
     if not verify_release_file_hash(rel_dir, "featured_details.json"):
         return None
     raw = _load_json(rel_dir / "featured_details.json", None)
     if not isinstance(raw, dict):
         return None
-    exp_tag = _expected_release_tag_for_dir(rel_dir)
-    if exp_tag is not None:
-        for f_obj in raw.values():
-            if not isinstance(f_obj, dict):
-                return None
-            f_tag = f_obj.get("release_tag")
-            if not isinstance(f_tag, str) or f_tag != exp_tag:
-                return None
+    for f_obj in raw.values():
+        if not isinstance(f_obj, dict):
+            return None
+        f_tag = f_obj.get("release_tag")
+        if not isinstance(f_tag, str) or f_tag != exp_tag:
+            return None
     return raw
 
 
 def load_detail_shard_strict(bucket: str, release_tag: str | None = None) -> dict[str, Any] | None:
     if not bucket or len(bucket) != 2 or not bucket.isdigit():
         return None
-    rel_dir = resolve_verified_release_dir(release_tag)
-    if rel_dir is None:
+    ctx = _resolve_verified_release_context(release_tag)
+    if ctx is None:
         return None
+    rel_dir, exp_tag = ctx
     if not verify_release_file_hash(rel_dir, f"{bucket}.json", is_shard=True):
         return None
     raw = _load_json(rel_dir / "details" / f"{bucket}.json", None)
     if not isinstance(raw, dict):
         return None
-    exp_tag = _expected_release_tag_for_dir(rel_dir)
-    if exp_tag is not None:
-        for d_obj in raw.values():
-            if not isinstance(d_obj, dict):
-                return None
-            d_tag = d_obj.get("release_tag")
-            if not isinstance(d_tag, str) or d_tag != exp_tag:
-                return None
+    for d_obj in raw.values():
+        if not isinstance(d_obj, dict):
+            return None
+        d_tag = d_obj.get("release_tag")
+        if not isinstance(d_tag, str) or d_tag != exp_tag:
+            return None
     return raw
 
 

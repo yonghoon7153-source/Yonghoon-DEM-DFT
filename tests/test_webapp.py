@@ -453,7 +453,7 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
         (d / "details" / "00.json").write_text(json.dumps({"009310": {"code": "009310", "release_tag": tag, "rebound_score": score}}), encoding="utf-8")
         _write_rel_manifest(d, rid)
 
-    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 99, "release_dir": r99.name}), encoding="utf-8")
+    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 99, "release_dir": r99.name, "as_of_date": "2026-12-16", "analyzed_count": 1}), encoding="utf-8")
     monkeypatch.setattr(C, "DATA_DIR", tmp_path)
     monkeypatch.setattr(C, "LATEST_DIR", tmp_path / "latest")
     monkeypatch.setattr(C, "active_release_dir", lambda: r99)
@@ -494,7 +494,7 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     (tmp_path / "latest").mkdir(exist_ok=True)
     (tmp_path / "latest" / "snapshot.json").write_text((r99 / "snapshot.json").read_text(encoding="utf-8"), encoding="utf-8")
     (rel_root / "run_104_20261216_161037").mkdir(parents=True, exist_ok=True)
-    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 104, "release_dir": "run_104_20261216_161037"}), encoding="utf-8")
+    (tmp_path / "current_release.json").write_text(json.dumps({"run_id": 104, "release_dir": "run_104_20261216_161037", "as_of_date": "2026-12-16", "analyzed_count": 4418}), encoding="utf-8")
     r_missing_active = client.get("/api/snapshot.json")
     assert r_missing_active.status_code == 503
     assert "no-store" in (r_missing_active.headers.get("Cache-Control") or "")
@@ -505,7 +505,7 @@ def test_codex63_r5_immutable_release_tag_routing(monkeypatch, tmp_path):
     r105.mkdir(parents=True, exist_ok=True)
     (r105 / "stocks_index.json").write_text(json.dumps({"release_tag": "run105_20261216163000", "as_of_date": "2026-12-16", "count": 4418, "items": []}), encoding="utf-8")
     (tmp_path / "current_release.json").write_text(
-        json.dumps({"run_id": 105, "release_dir": "run_105_20261216_163000"}),
+        json.dumps({"run_id": 105, "release_dir": "run_105_20261216_163000", "as_of_date": "2026-12-16", "analyzed_count": 4418}),
         encoding="utf-8",
     )
     bad_snap_payloads = [
@@ -1844,3 +1844,246 @@ def test_codex63_r19_p0_1_p0_2_p1_1_pointer_date_mismatch_corrupt_backup_and_fla
     idx_p.write_text(orig_idx, encoding="utf-8")
     _rehash_all_68(r114)
     _assert_all_77_ok(client, 114, tag114)
+
+
+def test_codex63_r20_p0_1_p0_2_p1_1_p1_5_unified_pointer_backup_single_read_and_staging_parity(tmp_path, monkeypatch):
+    """gpt-6.3-astra R20 P0-1, P0-2, P1-1, P1-5 근본 통일 회귀 검증:
+    1) P0-1: 외부 포인터에서 analyzed_count 누락/null 또는 run_id 누락 시 복구 거부, 불변 current.json 미손상, Flask 503.
+    2) P0-2: 백업 내부 snapshot.meta.run_id 또는 release_tag 삭제 + 68해시 재계산 백업 거부 및 정상 백업 보존·복원 후 77/77 HTTP 200 & freeze 성공.
+    3) P1-1: 단일 snapshot 읽기로 태그 확정 + 타세대 featured/shard/index 요청 및 읽기 장애 시 모두 HTTP 503.
+    4) P1-5: DB 스테이징 ranking_versions에서 TOP30 1위 행 누락 시 복구·직접 커밋 모두 거부, 기존 활성 세대 보존."""
+    import hashlib
+    import json
+    import shutil
+    from pathlib import Path
+    import freeze as F
+    import content as C
+    from krx_desk import db, run_daily
+    from krx_desk.analyzer import detail_bucket
+
+    bkt = detail_bucket("005930")
+
+    def _mk_rel(rdir: Path, rid: int, tag: str, as_of: str, close_px: int):
+        (rdir / "details").mkdir(parents=True, exist_ok=True)
+        top_rows = [
+            {"code": "005930", "rank": 1, "name": "삼성전자", "market": "KOSPI", "sector": "반도체", "close": close_px, "change_1d": 1.0, "ret_1w": 2.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "fin_score": 4, "rebound_score": 5},
+            {"code": "000660", "rank": 2, "name": "SK하이닉스", "market": "KOSPI", "sector": "반도체", "close": close_px + 1000, "change_1d": 1.0, "ret_1w": 2.0, "dd_5y": -10.0, "dd_1y": -5.0, "dd_6m": -4.0, "dd_3m": -3.0, "dd_1m": -1.0, "fin_score": 4, "rebound_score": 5},
+        ]
+        snap = {
+            "meta": {
+                "run_id": rid, "release_tag": tag, "as_of_date": as_of,
+                "analyzed_count": 2, "corp_liquid_count": 2,
+                "confirmed_5_5_count": 2, "fin_and_rebound_count": 2,
+                "market_counts": {"KOSPI": 2},
+            },
+            "macro": {"updated_at": "", "indices": [], "breadth": {}},
+            "sectors": [],
+            "tabs": {
+                "top30": top_rows, "top100": top_rows,
+                "weekly_surge": [], "weekly_changes": [], "watch_candidates": [], "etf_rebound": [],
+            },
+        }
+        dets = {}
+        for r in top_rows:
+            dets[r["code"]] = {
+                "code": r["code"], "name": r["name"], "release_tag": tag, "as_of": as_of,
+                "close": r["close"], "change_1d": 1.0, "ret_1w": 2.0, "last_vol": 1000,
+                "fin_score": 4, "rebound_score": 5,
+                "chart": [{"d": as_of, "o": r["close"], "h": r["close"], "l": r["close"], "c": r["close"], "v": 1000}],
+            }
+        (rdir / "snapshot.json").write_text(json.dumps(snap), encoding="utf-8")
+        (rdir / "stocks_index.json").write_text(
+            json.dumps({
+                "as_of_date": as_of, "release_tag": tag, "count": 2,
+                "items": [{"code": r["code"], "as_of": as_of, "close": r["close"], "change_1d": 1.0, "ret_1w": 2.0, "fin_score": 4, "rebound_score": 5} for r in top_rows],
+            }),
+            encoding="utf-8",
+        )
+        (rdir / "featured_details.json").write_text(json.dumps(dets), encoding="utf-8")
+        (rdir / "briefing.json").write_text(json.dumps({"date": as_of, "hot_topics": [], "news": [], "youtube": []}), encoding="utf-8")
+        shards = {f"{bi:02d}": {} for bi in range(64)}
+        for cd, dobj in dets.items():
+            shards[detail_bucket(cd)][cd] = dobj
+        for bk, mp in shards.items():
+            (rdir / "details" / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
+        return snap
+
+    def _rehash_all_68(rdir: Path):
+        rel = json.loads((rdir / "release.json").read_text(encoding="utf-8"))
+        for fn in ("snapshot.json", "stocks_index.json", "featured_details.json", "briefing.json"):
+            rel["checksums"][fn] = hashlib.sha256((rdir / fn).read_bytes()).hexdigest()
+        for bi in range(64):
+            bn = f"{bi:02d}.json"
+            rel["shard_checksums"][bn] = hashlib.sha256((rdir / "details" / bn).read_bytes()).hexdigest()
+        (rdir / "release.json").write_text(json.dumps(rel), encoding="utf-8")
+
+    def _assert_all_77_ok(cli, exp_rid: int, exp_tag: str):
+        routes = [
+            "/", "/screener", "/comic", "/guide", "/faq",
+            "/api/snapshot.json", "/api/stocks.json", f"/api/stocks.json?r={exp_tag}",
+            "/api/featured_details.json", "/api/briefing.json", "/api/release.json",
+            "/api/palette.json", "/api/stock/005930",
+        ] + [f"/api/details/{bi:02d}.json" for bi in range(64)]
+        assert len(routes) == 77
+        for rpath in routes:
+            resp = cli.get(rpath)
+            assert resp.status_code == 200, f"Expected 200 for {rpath}, got {resp.status_code}"
+        assert cli.get("/api/snapshot.json").get_json()["meta"]["run_id"] == exp_rid
+
+    # ── 1) R20 P0-1: Missing/null analyzed_count OR missing run_id in current_release.json MUST NOT corrupt immutable current.json! ──
+    d1 = tmp_path / "r20_p01"
+    lat1 = d1 / "latest"
+    tdb1 = tmp_path / "r20_p01.db"
+    db.init_db(tdb1)
+    r115 = d1 / "releases" / "run_115_20261216_204000"
+    sn115 = _mk_rel(r115, 115, "run115_20261216204021", "2026-12-16", 75000)
+    run_daily._promote_release(r115, lat1, run_id=115, as_of_date="2026-12-16", snapshot=sn115, db_path=tdb1)
+
+    ptr1_path = d1 / "current_release.json"
+    orig_ptr1 = ptr1_path.read_text(encoding="utf-8")
+    orig_cur1 = (r115 / "current.json").read_text(encoding="utf-8")
+
+    monkeypatch.setattr(C, "DATA_DIR", d1)
+    monkeypatch.setattr(C, "LATEST_DIR", lat1)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb1)
+    monkeypatch.setattr(F, "STAGING", d1 / "dist_st")
+    monkeypatch.setattr(F, "DIST", d1 / "dist_out")
+    client = web_app.app.test_client()
+
+    for bad_mode in ("del_acnt", "null_acnt", "del_rid"):
+        bad_p = json.loads(orig_ptr1)
+        if bad_mode == "del_acnt":
+            del bad_p["analyzed_count"]
+        elif bad_mode == "null_acnt":
+            bad_p["analyzed_count"] = None
+        else:
+            del bad_p["run_id"]
+        ptr1_path.write_text(json.dumps(bad_p), encoding="utf-8")
+        assert db.reconcile_active_release(db_path=tdb1, data_dir=d1) is None
+        assert db.reconcile_latest_mirror(data_dir=d1, latest_dir=lat1, hold_lock=True) is False
+        assert db.reconcile_runtime_state(db_path=tdb1, data_dir=d1, latest_dir=lat1, hold_lock=True) == {
+            "reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False,
+        }
+        # Immutable current.json MUST remain untouched!
+        assert (r115 / "current.json").read_text(encoding="utf-8") == orig_cur1
+        assert client.get("/api/snapshot.json").status_code == 503
+
+    # Restoring ONLY external pointer immediately restores 77/77 HTTP 200 & freeze!
+    ptr1_path.write_text(orig_ptr1, encoding="utf-8")
+    _assert_all_77_ok(client, 115, "run115_20261216204021")
+    assert F.build_dist().exists()
+
+    # ── 2) R20 P0-2: Backup missing snapshot.meta.run_id or release_tag (68/68 rehashed) MUST be rejected & intact backup restored! ──
+    for missing_meta_field in ("run_id", "release_tag"):
+        d2 = tmp_path / f"r20_p02_{missing_meta_field}"
+        lat2 = d2 / "latest"
+        tdb2 = tmp_path / f"r20_p02_{missing_meta_field}.db"
+        db.init_db(tdb2)
+        r2_113 = d2 / "releases" / "run_113_20261216_194700"
+        sn2_113 = _mk_rel(r2_113, 113, "run113_20261216194700", "2026-12-16", 73000)
+        run_daily._promote_release(r2_113, lat2, run_id=113, as_of_date="2026-12-16", snapshot=sn2_113, db_path=tdb2)
+        r2_114 = d2 / "releases" / "run_114_20261216_201115"
+        sn2_114 = _mk_rel(r2_114, 114, "run114_20261216201143", "2026-12-16", 74000)
+        run_daily._promote_release(r2_114, lat2, run_id=114, as_of_date="2026-12-16", snapshot=sn2_114, db_path=tdb2)
+        (d2 / "current_release.json").unlink()
+        shutil.move(str(lat2), str(d2 / ".latest_backup_115"))
+        # Strip snapshot.meta.<field> in backup 115 & rehash all 68 SHA-256!
+        s_bad_p = d2 / ".latest_backup_115" / "snapshot.json"
+        s_bad_o = json.loads(s_bad_p.read_text(encoding="utf-8"))
+        del s_bad_o["meta"][missing_meta_field]
+        s_bad_p.write_text(json.dumps(s_bad_o), encoding="utf-8")
+        _rehash_all_68(d2 / ".latest_backup_115")
+        # Place intact backup 114 (run 113) alongside it, remove releases/ so latest/ stands alone
+        shutil.copytree(r2_113, d2 / ".latest_backup_114")
+        shutil.rmtree(d2 / "releases")
+        (d2 / ".release_promoting").write_text(json.dumps({"run_id": 115, "release_dir": "run_115_x"}), encoding="utf-8")
+
+        monkeypatch.setattr(C, "DATA_DIR", d2)
+        monkeypatch.setattr(C, "LATEST_DIR", lat2)
+        monkeypatch.setattr(web_app, "DB_PATH", tdb2)
+        monkeypatch.setattr(F, "STAGING", d2 / "dist_st")
+        monkeypatch.setattr(F, "DIST", d2 / "dist_out")
+
+        res_p02 = db.reconcile_runtime_state(db_path=tdb2, data_dir=d2, latest_dir=lat2, hold_lock=True)
+        assert res_p02["mirror_repaired"] is True and res_p02["markers_cleaned"] is True
+        assert json.loads((lat2 / "release.json").read_text(encoding="utf-8"))["run_id"] == 113
+        _assert_all_77_ok(client, 113, "run113_20261216194700")
+        assert F.build_dist().exists()
+
+    # ── 3) R20 P1-1: Single-read snapshot context -> cross-gen featured/shard/index MUST return 503 even if 2nd read fails! ──
+    monkeypatch.setattr(C, "DATA_DIR", d1)
+    monkeypatch.setattr(C, "LATEST_DIR", lat1)
+    monkeypatch.setattr(web_app, "DB_PATH", tdb1)
+    tag115 = "run115_20261216204021"
+    other_tag = "run114_20261216201143"
+
+    orig_feat = (r115 / "featured_details.json").read_text(encoding="utf-8")
+    orig_sh = (r115 / "details" / f"{bkt}.json").read_text(encoding="utf-8")
+    orig_idx = (r115 / "stocks_index.json").read_text(encoding="utf-8")
+    # Put cross-gen tag in featured, shard, and stocks_index + rehash 68/68
+    (r115 / "featured_details.json").write_text(orig_feat.replace(tag115, other_tag), encoding="utf-8")
+    (r115 / "details" / f"{bkt}.json").write_text(orig_sh.replace(tag115, other_tag), encoding="utf-8")
+    (r115 / "stocks_index.json").write_text(orig_idx.replace(tag115, other_tag), encoding="utf-8")
+    _rehash_all_68(r115)
+
+    orig_load_json = C._load_json
+    for endpoint in (
+        "/api/featured_details.json", f"/api/featured_details.json?r={tag115}",
+        f"/api/details/{bkt}.json", f"/api/details/{bkt}.json?r={tag115}",
+        "/api/stocks.json", f"/api/stocks.json?r={tag115}",
+    ):
+        snap_reads = {"n": 0}
+        def _fail_2nd_snap(p, default=None):
+            if Path(p).name == "snapshot.json":
+                snap_reads["n"] += 1
+                if snap_reads["n"] >= 2:
+                    raise PermissionError("simulated 2nd snapshot read fail")
+            return orig_load_json(p, default)
+        monkeypatch.setattr(C, "_load_json", _fail_2nd_snap)
+        resp = client.get(endpoint)
+        monkeypatch.setattr(C, "_load_json", orig_load_json)
+        assert resp.status_code == 503, f"Expected 503 on {endpoint}, got {resp.status_code}"
+        assert snap_reads["n"] == 1, f"Expected single snapshot.json read on {endpoint}, got {snap_reads['n']}"
+
+    # Restore clean artifacts & verify 77/77 HTTP 200
+    (r115 / "featured_details.json").write_text(orig_feat, encoding="utf-8")
+    (r115 / "details" / f"{bkt}.json").write_text(orig_sh, encoding="utf-8")
+    (r115 / "stocks_index.json").write_text(orig_idx, encoding="utf-8")
+    _rehash_all_68(r115)
+    _assert_all_77_ok(client, 115, tag115)
+
+    # ── 4) R20 P1-5: Partial DB ranking_versions (rank #1 deleted from TOP30) MUST NEVER commit! ──
+    d4 = tmp_path / "r20_p15"
+    lat4 = d4 / "latest"
+    tdb4 = tmp_path / "r20_p15.db"
+    db.init_db(tdb4)
+    r4_114 = d4 / "releases" / "run_114_20261216_201115"
+    sn4_114 = _mk_rel(r4_114, 114, "run114_20261216201143", "2026-12-16", 74000)
+    run_daily._promote_release(r4_114, lat4, run_id=114, as_of_date="2026-12-16", snapshot=sn4_114, db_path=tdb4)
+
+    r4_115 = d4 / "releases" / "run_115_20261216_204000"
+    sn4_115 = _mk_rel(r4_115, 115, "run115_20261216204021", "2026-12-16", 75000)
+    orig_commit_fn = db.commit_release_rankings
+    monkeypatch.setattr(db, "commit_release_rankings", lambda *a, **kw: (_ for _ in ()).throw(RuntimeError("crash before commit")))
+    try:
+        run_daily._promote_release(r4_115, lat4, run_id=115, as_of_date="2026-12-16", snapshot=sn4_115, db_path=tdb4)
+        assert False
+    except RuntimeError:
+        pass
+    monkeypatch.setattr(db, "commit_release_rankings", orig_commit_fn)
+
+    # Delete TOP30 rank #1 from ranking_versions (leaving only rank #2!)
+    with db.get_conn(tdb4) as conn:
+        conn.execute("DELETE FROM ranking_versions WHERE run_id = 115 AND tab = 'top30' AND rank_pos = 1")
+
+    assert db.reconcile_active_release(db_path=tdb4, data_dir=d4) is None
+    res_p15 = db.reconcile_runtime_state(db_path=tdb4, data_dir=d4, latest_dir=lat4, hold_lock=True)
+    assert res_p15 == {"reconciled_run_id": None, "mirror_repaired": False, "markers_cleaned": False}
+    with db.get_conn(tdb4) as conn:
+        assert conn.execute("SELECT run_id FROM active_releases WHERE as_of_date='2026-12-16'").fetchone()[0] == 114
+        assert conn.execute("SELECT COUNT(*) FROM daily_rankings WHERE as_of_date='2026-12-16' AND tab='top30'").fetchone()[0] == 2
+    try:
+        db.commit_release_rankings(115, "2026-12-16", db_path=tdb4)
+        assert False, "Expected ValueError on partial ranking_versions!"
+    except ValueError:
+        pass

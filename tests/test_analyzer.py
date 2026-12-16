@@ -1372,6 +1372,26 @@ def test_codex63_r8_single_unadjusted_bar_penny_rounding_int32_vol_and_short_ma6
     assert res_57 is not None and res_57["ma20"] is not None and res_57["ma60"] is None
 
 
+def _seed_ohlcv_from_stage(db_path, sdir):
+    """Seed daily_ohlcv rows matching every detail chart bar in a synthetic test stage."""
+    import json
+    from krx_desk import db
+    rows = []
+    for bi in range(64):
+        sp = sdir / "details" / f"{bi:02d}.json"
+        if not sp.exists():
+            continue
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        for cd, dobj in mp.items():
+            for b in dobj.get("chart") or []:
+                rows.append((cd, b["d"], b["o"], b["h"], b["l"], b["c"], b["v"]))
+    with db.get_conn(db_path) as conn:
+        conn.executemany(
+            "INSERT OR REPLACE INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
+            rows,
+        )
+
+
 def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
     """gpt-6.3-astra R9 P0-B: 마감 승격 검증에서 DB 조회 실패·15:35+ 관측 부재·전일 후퇴·int32 거래량 상한을 모두 fail-closed 차단."""
     import json
@@ -1419,14 +1439,14 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
             is_stale_c = (ao != "2026-12-16")
             chg_src_c = "ohlcv" if is_stale_c else "official"
             chg_val_c = 2.0 if is_stale_c else 1.0
-            ch20 = [
-                {"d": f"2026-11-{10 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
-                for k in range(19)
+            ch25 = [
+                {"d": f"2026-11-{1 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
+                for k in range(24)
             ] + [{"d": ao, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv, "chg": chg_val_c}]
             shards[detail_bucket(c)][c] = {
                 "code": c, "release_tag": tag, "as_of": ao, "close": 10000, "change_1d": chg_val_c, "change_source": chg_src_c, "ret_1w": 2.0, "ret_1w_raw": round(((10000 - prev_c) / prev_c) * 100.0, 6), "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": is_stale_c, "is_low_liquidity": False, "has_price_discontinuity": False,
-                "chart": ch20,
+                "chart": ch25,
             }
         if as_of_override:
             # Keep stocks_index & snapshot tabs aligned with stale codes[0] OHLCV change_1d
@@ -1463,7 +1483,7 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
     except RuntimeError as exc:
         assert "관측 시세 부족" in str(exc)
 
-    # Populate 505 valid 15:46 closing symbols in full_db
+    # Populate 505 valid 15:46 closing symbols + 25-bar daily_ohlcv in full_db
     full_db = tmp_path / "full_syms.db"
     db.init_db(full_db)
     with db.get_conn(full_db) as conn:
@@ -1471,12 +1491,19 @@ def test_codex63_r9_fail_closed_closing_promotion_guards(tmp_path):
             "INSERT INTO symbols(code, name, market, sector, close, change_pct, market_cap, volume, trading_value, is_etf, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
             [(c, f"종목{i}", "KOSPI", "반도체", 10000, 1.0, 100_000_000_000, 150_000, 1_500_000_000, 0, "2026-12-16T15:46:00") for i, c in enumerate(codes)],
         )
+    _seed_ohlcv_from_stage(full_db, s1)
 
     # 3) Regressed prior-day bar on a symbol with valid 15:46 closing observation -> MUST block!
+    import shutil as _sh_r9
     s3 = tmp_path / "st_stale_date"
     sn3, _ = _make_full_closing_stage(s3, as_of_override="2026-12-15")
+    stale_db = tmp_path / "stale_syms.db"
+    _sh_r9.copy2(full_db, stale_db)
+    with db.get_conn(stale_db) as conn:
+        conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (codes[0],))
+    _seed_ohlcv_from_stage(stale_db, s3)
     try:
-        run_daily._promote_release(s3, tmp_path / "l3" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn3, db_path=full_db)
+        run_daily._promote_release(s3, tmp_path / "l3" / "latest", run_id=105, as_of_date="2026-12-16", snapshot=sn3, db_path=stale_db)
         assert False, "Expected RuntimeError on regressed prior-day bar!"
     except RuntimeError as exc:
         assert "stale_date" in str(exc)
@@ -1543,14 +1570,14 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
             lv = last_vol_override if (idx_c == 0 and last_vol_override is not None) else 150_000
             cv = chart_v_override if (idx_c == 0 and chart_v_override is not None) else 150_000
             prev_c = round(10000 / 1.02, 4)
-            ch20 = [
-                {"d": f"2026-11-{10 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
-                for k in range(19)
+            ch25 = [
+                {"d": f"2026-11-{1 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
+                for k in range(24)
             ] + [{"d": cd, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": cv, "chg": 1.0}]
             shards[detail_bucket(c)][c] = {
                 "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": 10000, "change_1d": 1.0, "change_source": "official", "ret_1w": 2.0, "ret_1w_raw": round(((10000 - prev_c) / prev_c) * 100.0, 6), "last_vol": lv, "fin_score": 4, "rebound_score": 5,
                 "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False, "is_low_liquidity": False, "has_price_discontinuity": False,
-                "chart": ch20,
+                "chart": ch25,
             }
         (sdir / "featured_details.json").write_text(
             json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
@@ -1588,6 +1615,7 @@ def test_codex63_r10_closing_flag_type_intersection_chart_and_unlisted_int32(tmp
         )
     s_ok = tmp_path / "st_ok_base"
     sn_ok = _build_stage(s_ok)
+    _seed_ohlcv_from_stage(valid_db, s_ok)
     try:
         run_daily._promote_release(s_ok, tmp_path / "l_disjoint" / "latest", run_id=106, as_of_date="2026-12-16", snapshot=sn_ok, db_path=disjoint_db)
         assert False, "Expected RuntimeError for 0 analyzed intersection!"
@@ -1709,15 +1737,15 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
         shards = {f"{bi:02d}": {} for bi in range(64)}
         prev_c = round(10000 / 1.02, 4)
         ret_raw_ok = round(((10000 - prev_c) / prev_c) * 100.0, 6)
-        ch20_r11 = [
-            {"d": f"2026-11-{10 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
-            for k in range(19)
+        ch25_r11 = [
+            {"d": f"2026-11-{1 + k:02d}", "o": prev_c, "h": prev_c, "l": prev_c, "c": prev_c, "v": 150_000}
+            for k in range(24)
         ] + [{"d": as_of, "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 150_000, "chg": chg_val_11}]
         for c in codes:
             shards[detail_bucket(c)][c] = {
                 "code": c, "release_tag": tag, "as_of": as_of, "close": 10000, "change_1d": chg_val_11, "change_source": chg_src_11, "ret_1w": 2.0, "ret_1w_raw": ret_raw_ok, "last_vol": 150_000, "fin_score": 4, "rebound_score": 5,
                 "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False, "is_low_liquidity": False, "has_price_discontinuity": False,
-                "chart": ch20_r11,
+                "chart": ch25_r11,
             }
         (sdir / "featured_details.json").write_text(
             json.dumps({codes[0]: shards[detail_bucket(codes[0])][codes[0]]}),
@@ -1764,14 +1792,19 @@ def test_codex63_r11_promote_strict_types_intraday_contradiction_and_snapshot_ar
             pass
 
     # Legitimate morning intraday on next day (0 post-15:35 rows for 2026-12-17) -> MUST succeed!
+    import shutil as _sh_r11
     sd_intra = tmp_path / "st_legit_intra"
     sn_intra = _mk_stage(sd_intra, as_of="2026-12-17", intraday_flag=True, quotes_updated_at="2026-12-17 09:05")
-    m_intra = run_daily._promote_release(sd_intra, tmp_path / "lat_intra" / "latest", run_id=107, as_of_date="2026-12-17", snapshot=sn_intra, db_path=tdb)
+    tdb_intra = tmp_path / "r11_intra.db"
+    _sh_r11.copy2(tdb, tdb_intra)
+    _seed_ohlcv_from_stage(tdb_intra, sd_intra)
+    m_intra = run_daily._promote_release(sd_intra, tmp_path / "lat_intra" / "latest", run_id=107, as_of_date="2026-12-17", snapshot=sn_intra, db_path=tdb_intra)
     assert m_intra["run_id"] == 107
 
     # P1-3: Divergent caller snapshot arg vs staged snapshot.json MUST be blocked both ways!
     sd_p13 = tmp_path / "st_p13"
     sn_p13 = _mk_stage(sd_p13)
+    _seed_ohlcv_from_stage(tdb, sd_p13)
     sn_arg_mut = copy.deepcopy(sn_p13)
     sn_arg_mut["tabs"]["top30"][0]["close"] = 1234567
     try:
@@ -1832,11 +1865,11 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
         )
         prev_c12 = round(10000 / 1.02, 4)
         ret_raw12 = round(((10000 - prev_c12) / prev_c12) * 100.0, 6)
-        ch20_r12 = [
-            {"d": f"2026-11-{10 + k:02d}", "o": prev_c12, "h": prev_c12, "l": prev_c12, "c": prev_c12, "v": 150_000}
-            for k in range(19)
+        ch25_r12 = [
+            {"d": f"2026-11-{1 + k:02d}", "o": prev_c12, "h": prev_c12, "l": prev_c12, "c": prev_c12, "v": 150_000}
+            for k in range(24)
         ] + [{"d": "2026-12-16", "o": 10000, "h": 10100, "l": 9900, "c": 10000, "v": 150_000, "chg": 1.0}]
-        feat_d = {"code": codes[0], "release_tag": tag} if strip_feat else {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "change_1d": 1.0, "change_source": "official", "ret_1w": 2.0, "ret_1w_raw": ret_raw12, "last_vol": 150_000, "fin_score": 4, "rebound_score": 5, "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False, "is_low_liquidity": False, "has_price_discontinuity": False, "chart": ch20_r12}
+        feat_d = {"code": codes[0], "release_tag": tag} if strip_feat else {"code": codes[0], "release_tag": tag, "as_of": "2026-12-16", "close": feat_close, "change_1d": 1.0, "change_source": "official", "ret_1w": 2.0, "ret_1w_raw": ret_raw12, "last_vol": 150_000, "fin_score": 4, "rebound_score": 5, "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False, "is_low_liquidity": False, "has_price_discontinuity": False, "chart": ch25_r12}
         (sdir / "featured_details.json").write_text(json.dumps({codes[0]: feat_d}), encoding="utf-8")
         (sdir / "briefing.json").write_text(json.dumps({"date": "2026-12-16"}), encoding="utf-8")
         shards = {f"{bi:02d}": {} for bi in range(64)}
@@ -1845,11 +1878,16 @@ def test_codex63_r12_cross_artifact_price_volume_consistency_guard(tmp_path):
             shards[detail_bucket(c)][c] = {
                 "code": c, "release_tag": tag, "as_of": "2026-12-16", "close": dc, "change_1d": 1.0, "change_source": "official", "ret_1w": 2.0, "ret_1w_raw": ret_raw12, "last_vol": 150_000, "fin_score": 4, "rebound_score": 5,
                 "is_etf": False, "is_etn": False, "is_spac": False, "is_stale": False, "is_low_liquidity": False, "has_price_discontinuity": False,
-                "chart": ch20_r12,
+                "chart": ch25_r12,
             }
         for bk, mp in shards.items():
             (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
         return snap
+
+    # Seed matching 25-bar daily_ohlcv ledger for R12
+    s_seed12 = tmp_path / "st_r12_seed"
+    _mk_r12_stage(s_seed12)
+    _seed_ohlcv_from_stage(tdb, s_seed12)
 
     # 1) Stage top30 mutated with snapshot=None -> BLOCKED!
     s1 = tmp_path / "st_tab_none"
@@ -2044,7 +2082,7 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
         assert conn.execute("SELECT COUNT(*) FROM ranking_versions WHERE run_id = 112").fetchone()[0] == 0
 
     def _mk_r16_stage(sdir):
-        """Valid full-market stage with 12 eligible weekly_surge stocks (ret_1w >= 15%, threshold=15.0) and 20-bar liquid charts."""
+        """Valid full-market stage with 12 eligible weekly_surge stocks (ret_1w >= 15%, threshold=15.0) and 60-bar liquid charts."""
         sdir.mkdir(parents=True, exist_ok=True)
         ddir = sdir / "details"
         ddir.mkdir(exist_ok=True)
@@ -2124,9 +2162,10 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
             (ddir / f"{bk}.json").write_text(json.dumps(mp), encoding="utf-8")
         return snap
 
-    # Clean control promotes cleanly!
+    # Clean control promotes cleanly (seed full 60-bar daily_ohlcv ledger for all 505 stocks)!
     s_ctrl = tmp_path / "st_ctrl"
     sn_ctrl = _mk_r16_stage(s_ctrl)
+    _seed_ohlcv_from_stage(tdb, s_ctrl)
     man = run_daily._promote_release(s_ctrl, tmp_path / "l_ctrl" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn_ctrl, db_path=tdb)
     assert man["run_id"] == 112
 
@@ -2413,15 +2452,9 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
     _corrupt_and_assert_blocked("r18_missed_edge61_disc", lambda sd, sn: None, "edge61=True", use_db=edge_db)
 
     # R19 P1-3: Full 61-bar daily_ohlcv for codes[11] (with exact +87.5% jump on bar 61):
-    # deleting 1 middle bar from detail["chart"] (59 bars) OR swapping a chart date MUST be blocked!
+    # deleting 1 middle bar from detail["chart"] (59 bars), swapping a chart date, OR altering chart[0].c MUST be blocked!
     full61_db = tmp_path / "r19_full61.db"
     shutil.copy2(edge_db, full61_db)
-    ctrl_d11 = json.loads((s_ctrl / "details" / f"{detail_bucket(codes[11])}.json").read_text(encoding="utf-8"))[codes[11]]
-    with db.get_conn(full61_db) as conn:
-        conn.executemany(
-            "INSERT INTO daily_ohlcv(code, trade_date, open, high, low, close, volume) VALUES (?,?,?,?,?,?,?)",
-            [(codes[11], b["d"], b["o"], b["h"], b["l"], b["c"], b["v"]) for b in ctrl_d11["chart"]],
-        )
 
     def _m_r19_drop_middle_bar_59(sd, sn):
         sp = sd / "details" / f"{detail_bucket(codes[11])}.json"
@@ -2435,10 +2468,31 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
         mp[codes[11]]["chart"][0]["d"] = "2026-10-02"
         sp.write_text(json.dumps(mp), encoding="utf-8")
 
+    def _m_r20_tamper_first_bar_close(sd, sn):
+        # R20 P1-3(b): Lowering chart[0].c to mask +87.5% edge61 jump MUST hit chart_ohlc_ledger_mismatch!
+        sp = sd / "details" / f"{detail_bucket(codes[11])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        mp[codes[11]]["chart"][0]["o"] = 6000.0
+        mp[codes[11]]["chart"][0]["h"] = 6000.0
+        mp[codes[11]]["chart"][0]["l"] = 6000.0
+        mp[codes[11]]["chart"][0]["c"] = 6000.0
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+
     _corrupt_and_assert_blocked("r19_drop_middle_bar_59", _m_r19_drop_middle_bar_59, "chart_len_mismatch", use_db=full61_db)
     _corrupt_and_assert_blocked("r19_tamper_chart_date_60", _m_r19_tamper_chart_date_60, "chart_dates_mismatch", use_db=full61_db)
+    _corrupt_and_assert_blocked("r20_tamper_first_bar_close", _m_r20_tamper_first_bar_close, "chart_ohlc_ledger_mismatch", use_db=full61_db)
 
-    # R19 P1-4: Real ETF (is_etf=1 in DB) smuggling into corp_liquid_count / is_corp_eligible via missing or False is_etf MUST block!
+    # R20 P1-3(a): Partial DB (<25 rows, e.g. 24 rows) + 59-bar chart MUST block with ohlcv_ledger_lt_25!
+    partial24_db = tmp_path / "r20_partial24.db"
+    shutil.copy2(tdb, partial24_db)
+    with db.get_conn(partial24_db) as conn:
+        conn.execute(
+            "DELETE FROM daily_ohlcv WHERE code = ? AND trade_date NOT IN (SELECT trade_date FROM daily_ohlcv WHERE code = ? ORDER BY trade_date DESC LIMIT 24)",
+            (codes[11], codes[11]),
+        )
+    _corrupt_and_assert_blocked("r20_partial24_db", _m_r19_drop_middle_bar_59, "ohlcv_ledger_lt_25", use_db=partial24_db)
+
+    # R19/R20 P1-4: Real ETF smuggling via missing/False is_etf OR deleting symbols ledger row MUST block!
     etf_db = tmp_path / "r19_etf.db"
     shutil.copy2(tdb, etf_db)
     with db.get_conn(etf_db) as conn:
@@ -2456,3 +2510,86 @@ def test_codex63_r16_p1_1_p1_2_p1_3_db_rank_types_index_ws_featured_and_surge_gu
 
     _corrupt_and_assert_blocked("r19_etf_del_is_etf", _m_r19_etf_del_is_etf, "상세 분류/적격 필드 누락/불리언 오류", use_db=etf_db)
     _corrupt_and_assert_blocked("r19_etf_false_smuggle", _m_r19_etf_false_smuggle, "is_etf_mismatch", use_db=etf_db)
+
+    missing_sym_db = tmp_path / "r20_missing_sym.db"
+    shutil.copy2(etf_db, missing_sym_db)
+    with db.get_conn(missing_sym_db) as conn:
+        conn.execute("DELETE FROM symbols WHERE code = ?", (codes[15],))
+    _corrupt_and_assert_blocked("r20_missing_symbol_ledger", _m_r19_etf_false_smuggle, "missing_symbol_ledger", use_db=missing_sym_db)
+
+    # R20 P1-2(b): OHLCV change_1d tampered via chart[-2].c while DB daily_ohlcv holds original close -> MUST block!
+    ohlcv_db = tmp_path / "r20_ohlcv_chg.db"
+    shutil.copy2(tdb, ohlcv_db)
+    with db.get_conn(ohlcv_db) as conn:
+        # Remove official quote date match on codes[16] so change_source == 'ohlcv'
+        conn.execute("UPDATE symbols SET updated_at = '2026-12-15T15:46:00' WHERE code = ?", (codes[16],))
+
+    def _m_r20_ohlcv_prev_close_tamper(sd, sn):
+        sp = sd / "details" / f"{detail_bucket(codes[16])}.json"
+        mp = json.loads(sp.read_text(encoding="utf-8"))
+        d16 = mp[codes[16]]
+        d16["change_source"] = "ohlcv"
+        d16["chart"][-2]["o"] = 8000.0
+        d16["chart"][-2]["h"] = 8000.0
+        d16["chart"][-2]["l"] = 8000.0
+        d16["chart"][-2]["c"] = 8000.0
+        d16["change_1d"] = 25.0
+        d16["chart"][-1].pop("chg", None)
+        tv16 = [float(b["c"]) * float(b["v"]) for b in d16["chart"][-20:]]
+        d16["avg_tval20"] = sum(tv16) / len(tv16)
+        st16 = sorted(tv16)
+        d16["median_tval20"] = (st16[9] + st16[10]) / 2.0
+        sp.write_text(json.dumps(mp), encoding="utf-8")
+        idx = json.loads((sd / "stocks_index.json").read_text(encoding="utf-8"))
+        idx["items"][16]["change_1d"] = 25.0
+        (sd / "stocks_index.json").write_text(json.dumps(idx), encoding="utf-8")
+        for tk in ("top30", "top100"):
+            for r in sn["tabs"][tk]:
+                if r["code"] == codes[16]:
+                    r["change_1d"] = 25.0
+
+    _corrupt_and_assert_blocked("r20_ohlcv_prev_close_tamper", _m_r20_ohlcv_prev_close_tamper, "chart_ohlc_ledger_mismatch", use_db=ohlcv_db)
+
+    # R20 P1-2(a): Legitimate change_source='held' + change_1d=None (no official quote + >35% jump on latest bar) MUST PROMOTE CLEANLY!
+    held_db = tmp_path / "r20_legit_held.db"
+    shutil.copy2(tdb, held_db)
+    s_held = tmp_path / "st_r20_legit_held"
+    sn_held = _mk_r16_stage(s_held)
+    c_held = codes[105]  # Not in top30/top100/weekly_surge (excluded from corp_stocks due to discontinuity)
+    sp_h = s_held / "details" / f"{detail_bucket(c_held)}.json"
+    mp_h = json.loads(sp_h.read_text(encoding="utf-8"))
+    dh = mp_h[c_held]
+    dh["chart"][-2]["o"] = 6200.0
+    dh["chart"][-2]["h"] = 6200.0
+    dh["chart"][-2]["l"] = 6200.0
+    dh["chart"][-2]["c"] = 6200.0
+    dh["chart"][-1]["o"] = 10000.0
+    dh["chart"][-1]["h"] = 10000.0
+    dh["chart"][-1]["l"] = 10000.0
+    dh["chart"][-1]["c"] = 10000.0
+    dh["chart"][-1].pop("chg", None)
+    dh["change_source"] = "held"
+    dh["change_1d"] = None
+    dh["has_price_discontinuity"] = True
+    dh["ret_1w"] = None
+    dh["ret_1w_raw"] = None
+    # Recompute avg/median tval20 after bar change
+    tv_h = [float(b["c"]) * float(b["v"]) for b in dh["chart"][-20:]]
+    dh["avg_tval20"] = sum(tv_h) / len(tv_h)
+    st_h = sorted(tv_h)
+    dh["median_tval20"] = (st_h[9] + st_h[10]) / 2.0
+    sp_h.write_text(json.dumps(mp_h), encoding="utf-8")
+    idx_h = json.loads((s_held / "stocks_index.json").read_text(encoding="utf-8"))
+    idx_h["items"][105]["change_1d"] = None
+    idx_h["items"][105]["change_source"] = "held"
+    idx_h["items"][105]["has_price_discontinuity"] = True
+    idx_h["items"][105]["ret_1w"] = None
+    idx_h["items"][105]["is_corp_eligible"] = False
+    (s_held / "stocks_index.json").write_text(json.dumps(idx_h), encoding="utf-8")
+    sn_held["meta"]["corp_liquid_count"] = len(codes) - 1
+    (s_held / "snapshot.json").write_text(json.dumps(sn_held), encoding="utf-8")
+    with db.get_conn(held_db) as conn:
+        conn.execute("UPDATE symbols SET updated_at = '2026-12-15T15:46:00' WHERE code = ?", (c_held,))
+        conn.execute("UPDATE daily_ohlcv SET open=6200, high=6200, low=6200, close=6200 WHERE code = ? AND trade_date = ?", (c_held, dh["chart"][-2]["d"]))
+    man_held = run_daily._promote_release(s_held, tmp_path / "l_r20_held" / "latest", run_id=112, as_of_date="2026-12-16", snapshot=sn_held, db_path=held_db)
+    assert man_held["run_id"] == 112 and man_held["analyzed_count"] == len(codes)
