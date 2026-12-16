@@ -3,7 +3,7 @@ title: Li₂S 양극 도핑 0 단계 — 매니페스트 기계 칸 30 개 붙�
 date: 2026-12-15
 updated: 2026-12-16
 tags: [li2s-cathode, li2s-doping, stage0, manifest, paste-blocks, gabia, kgy, uma, mp-snapshot]
-status: B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 92b440808) · A (gabia) ⑤ MP 껍질 받는 중 → L1 (30 칸) 대기 (결과 전 · 봉인 전)
+status: B (kgy) 끝 12-16 (⑤ 고친 뒤 통과 · 원자료 4 개 92b440808) · A (gabia) 12-16 ⑤ 에서 SSH 끊김 (푸시 없음) → tmux 안에서 다시 → L1 (30 칸) 대기 (결과 전 · 봉인 전)
 confidence: medium
 verificationStatus: unverified
 explored: false
@@ -303,6 +303,19 @@ PY
 - ⑤ 의 브라우저 UA 는 CLAUDE.md MP 절 (Cloudflare 가 기본 UA 를 막는다) 때문이에요. mp_api 가 쓰는 `requests` 세션의 요청마다 UA 를 바꿔 끼우고 그 요청 수를 세요 — 0 건이면 (mp_api 가 다른 길로 요청했으면) UA 를 확인 못 한 것이라 멈춰요.
 - ⑤ 는 MP 응답 속도에 따라 몇 분에서 수십 분이에요 (232 번 조회 · 구조 파일 쓰기). 그동안 화면이 조용한 게 정상이에요 — 진행은 `tail -f` 로 `$R/shell_fetch.log` 를 보면 돼요.
 - GBRV 묶음 받기는 gabia 폴더에 GBRV 꼴이 없는 원소가 있을 때만 일어나요. 받은 묶음은 `$R` 에만 두고 `/data/work/pseudo` 에는 아무것도 쓰지 않아요.
+
+### 끊겼을 때 (12-16 gabia 실측)
+
+- ⑤ 는 화면이 오래 조용해서 SSH 가 끊길 수 있어요 (12-16 13:52 런 · `Broken pipe` · 푸시 없음). 끊기면 블록 나머지 (⑥–⑧ · 푸시) 는 안 돌고,
+  ⑤ 의 파이썬은 `timeout` 이 따로 프로세스 그룹을 만들어서 **고아로 남아 끝까지 돌 수 있어요** (길어야 2,400 초).
+- 정리는 **그 런 폴더 이름으로만** 해요 (`pkill -f "<그 런 폴더>/s0_gabia.py"` · 공용 이름 금지). 옛 런 폴더는 저장소 밖이라 그대로 둬도 돼요.
+- 다시 돌릴 때는 **tmux 안에서**: `tmux new -A -s li2s_a` (처음이면 만들고 있으면 붙는다 · 끊긴 뒤 다시 들어올 때도 같은 줄) → (③ 에서 키가 없다고 멈추면) `export MP_API_KEY=…` 따로 한 줄 → 블록.
+  블록은 ① 에서 있는 worktree 를 받아 쓰고 ③ 이 올릴 폴더가 비었는지 보니까 다시 돌려도 덮어쓰지 않아요 (끊긴 런은 ⑧ 전이라 폴더가 없다).
+- 블록을 채팅에서 다시 붙이지 않고 저장소에서 꺼내 돌리는 한 줄 — 꺼낸 글자의 sha256 앞 16 자리가 `7252fcd03e95e6fe` (= 위 블록 · 225 줄) 일 때만 돌려요 (여기서 awk · mawk 둘 다 같은 바이트 확인 · 위 블록을 고치면 이 지문도 같이 고친다):
+
+```bash
+F=/data/work/runs/blockA_rerun.sh; rm -f $F; git -C /data/work/repo fetch -q origin claude/friendly-meitner-lldvar && git -C /data/work/repo show FETCH_HEAD:kb/projects/li2s_stage0_machine_fields_blocks_2026_12_15.md | awk 'BEGIN{t="``" "`"} /^## 블록 A — gabia/{a=1} a&&$0==t"bash"{f=1;next} f&&$0==t{exit} f' > $F; if [ "$(sha256sum < $F | cut -c1-16)" = 7252fcd03e95e6fe ]; then echo "  블록 A $(wc -l < $F) 줄 · 지문 맞음 — 시작"; bash $F; else echo "⛔ 꺼낸 블록 지문이 다르다 — 돌리지 않았다"; fi
+```
 
 ## 블록 B — kgy (UMA 호스트 이완 · 7 점 E(V) · 체크포인트 · QE 판 · GPU · 푸시까지)
 
