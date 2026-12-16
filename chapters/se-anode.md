@@ -1,12 +1,12 @@
 # 음극 · 리튬 금속 계면
 
-전해질 · 계면 · 장 `se-anode` · 논문 64편 · 읽기 카드 64편
+전해질 · 계면 · 장 `se-anode` · 논문 64편 · 읽기 카드 63편
 
 > Li 금속과 전해질 사이의 계면층, 덴드라이트, 중간층 설계.
 
 ## 장 서문 — Li 금속 계면의 수명은 환원층과 박리 공극이 가른다
 
-*읽기 카드 64편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-08*
+*읽기 카드 64편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-08 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 Li 금속과 맞닿은 Li₆PS₅Cl이 Li 석출 전부터 환원되어 Li₂S가 중심인 계면상을 만든다는 데까지는 실험과 계산이 모였지만, 계면상이 스스로 멈추는지는 아직 갈린다. [근거: Aktekin et al. 2024 (`aktekin2024_operando_xps_lpscl_decomposition`); Luo et al. 2022 (`luo2022_cryotem_li_dendrite_sulfide_interphase`); Chaney et al. 2024 (`chaney2024_two_step_sei_growth_argyrodite_li_metal`); Baer et al. 2026 (`baer2026_li_metal_argyrodite_interface_stability_transport`); Ji Seon Kim 2025 (`kim2026_li_argyrodite_sei_reactive_md`)]
 
@@ -107,7 +107,7 @@ Ag–C 중간층을 둔 무음극 셀에서 Li가 집전체 쪽에 쌓이는지�
 | `hiraoka2025_operando_raman_carbon_structure_anode_free_sulfide` | Hiraoka et al. 2025 | Operando and ex situ Raman spectroscopies for evaluating carbon structural changes in anode-free-type sulfide-based all-solid-state Li-ion batteries | 무음극 황화물 셀의 Ag/C 층 카본블랙은 충전 중 Raman 띠가 바뀌고 방전 뒤 대부분 돌아오지만, Li 양은 재지 않았다. |
 | `ke2025_orbital_hybridization_mgclo` | Ke et al. 2025 | S-p and p-p orbital hybridization induced electronic structure reconfiguration toward manipulating redox behavior of Li-Argyrodite electrolyte for enhanced lithium-compatibility | Mg(ClO₄)₂ 2 wt% 공도핑이 궤도 혼성으로 Li/LPSC1.5 계면을 금속성에서 갭이 있는 상태로 바꿔 Li 호환성을 높인다. |
 | `kim2025_si_sulfide_ssb_energy_density` | Kim et al. 2025 | Pushing the Limits: Maximizing Energy Density in Silicon Sulfide Solid‐State Batteries | 50 °C 설계의 specific energy는 재료 기준 400.69 Wh kg⁻¹, 포장까지 포함한 가상 단층 셀 기준 228.3 Wh kg⁻¹로 계산됐다. |
-| `kim2026_li_argyrodite_sei_reactive_md` | Ji Seon Kim 2025 | Deciphering Li₂S-like SEI Formation Mechanism at Li/Argyrodite Anodic Interfaces via Large-Scale Machine-Learned Reactive Dynamics | MTP 반응 MD에서 PS₄ 분해로 생긴 S-rich 비정질층 안에 Li₂S 결정이 자라며 전해질 분해가 멈춘다. |
+| `kim2026_li_argyrodite_sei_reactive_md` | Ji Seon Kim 2025 | Deciphering Li₂S-like SEI Formation Mechanism at Li/Argyrodite Anodic Interfaces via Large-Scale Machine-Learned Reactive Dynamics | (카드 없음) |
 | `ko2025_metal_interlayer_anode_less_li_plating_stripping_mechanism` | Ko et al. 2025 | Mechanism of stable lithium plating and stripping in a metal-interlayer-inserted anode-less solid-state lithium metal battery | 가넷 위 Ag 층은 Li-rich 합금으로 바뀌고 Li를 전해질 반대쪽에 쌓아 접촉과 CE를 지킨다. |
 | `kotakadi2025_metallic_interlayers_li_li6ps5cl_operando_sem` | Kotakadi et al. 2025 | Impact of metallic interlayers at the lithium-Li6PS5Cl solid electrolyte interface | Li₆PS₅Cl 위 금속층은 상도에 따라 깨짐과 도금 형태가 갈리고, 접촉이 넓어진 만큼 SEI도 커진다. |
 | `lai2025_haml_li_metal_lpscl_interface_doping_seFO` | Lai et al. 2025 | Machine-learning-accelerated mechanistic exploration of interface modification in lithium metal anode | γ 게이트 하이브리드로 Li\|Li₆PS₅Cl 계면을 1 ns까지 돌렸고, 방법과 비용은 단단하지만 도핑 가속 주장은 자기 SI와 어긋난다. |

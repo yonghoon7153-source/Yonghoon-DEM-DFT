@@ -1,12 +1,12 @@
 # 다른 전해질 계열
 
-전해질 · 계면 · 장 `se-family` · 논문 21편 · 읽기 카드 21편
+전해질 · 계면 · 장 `se-family` · 논문 23편 · 읽기 카드 19편
 
 > 할라이드, 가넷 산화물, LGPS 계, 안티페로브스카이트, Na 계.
 
 ## 장 서문 — 높은 전도도와 넓은 안정창은 한 물질에서 잘 겹치지 않는다
 
-*읽기 카드 21편을 엮어 쓴 글 · 항목 34개 중 34개 검증 통과 · 2026-12-07*
+*읽기 카드 21편을 엮어 쓴 글 · 항목 34개 중 34개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 할라이드, 가넷 산화물, LGPS 계, 안티페로브스카이트, Na 계에서 무엇이 이온 전도도를 정하는지 묻는다. 그 전도도를 전극과 맞닿은 상태에서 지킬 수 있는지도 함께 묻는다. [근거: Ong et al. 2013 (`ong2013_lgps_family_substitution`); Kim et al. 2025 (`kim2025_li3ycl6_new_crystal_structure`); Lin Li, …, Siwu Li\*, Chuang Yu\* 2026 (`li2026_na_sulfide_halide_interface_review`)]
 
@@ -80,21 +80,23 @@ AIMD 외삽 전도도는 실험보다 크게 나오는 일이 잦지만, 원문�
 4. Schlem et al. 2020 (`schlem2020_li3mcl6_cation_site_disorder`) — 합성 경로로 무질서를 조절해 전도도와 연결한 할라이드 사례로, 뒤의 antisite 논쟁의 기준이 된다.
 5. Lin Li, …, Siwu Li\*, Chuang Yu\* 2026 (`li2026_na_sulfide_halide_interface_review`) — 황화물과 할라이드가 반대편 전극에서 무너진다는 기능 분할 논리를 정리한다.
 
-## 이 장의 논문 (21편)
+## 이 장의 논문 (23편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
 | `kamaya2011_lgps_lithium_superionic_conductor` | Kamaya et al. 2011 | A lithium superionic conductor | Li₁₀GeP₂S₁₂는 27 °C에서 12 mS cm⁻¹를 내지만, 원문의 '>5 V' 창은 측정 조건에 따른 겉보기 창이다. |
-| `ong2013_lgps_family_substitution` | Ong et al. 2013 | Phase stability, electrochemical stability and ionic conductivity of the Li 10±1 MP₂X₁₂ (M = Ge, Si, Sn, Al or P, and X = O, S or Se) family of superionic conductors | LGPS 골격에서 양이온 치환은 안정성과 전도도를 거의 바꾸지 못하고, 음이온 치환이 지배 변수다. |
+| `ong2013_lgps_family_substitution` | Ong et al. 2013 | Phase stability, electrochemical stability and ionic conductivity of the Li 10±1 MP₂X₁₂ (M = Ge, Si, Sn, Al or P, and X = O, S or Se) family of superionic conductors | (카드 없음) |
 | `miara2015_llzo_cation_dopants_cathode_interphases` | Miara et al. 2015 | First-Principles Studies on Cation Dopants and Electrolyte\|Cathode Interphases for Lithium Garnets | PBE 결함에너지로 128개 이온종의 LLZO 자리 선호를 가렸고, 3 V 계면 계산에서는 LCO가 가넷과 가장 덜 반응한다고 결론 냈다. |
 | `kato2016_high_power_assb_lsipscl_superionic` | Kato et al. 2016 | High-power all-solid-state batteries using sulfide superionic conductors | LSiPSCl의 높은 전도와 LPS의 Li 쪽 안정을 역할별로 써서 전고체 셀이 액체 셀보다 높은 출력을 냈다고 보고했다. |
 | `schlem2020_li3mcl6_cation_site_disorder` | Schlem et al. 2020 | Mechanochemical Synthesis: A Tool to Tune Cation Site Disorder and Ionic Transport Properties of Li₃MCl₆ (M = Y, Er) Superionic Conductors | 볼밀로 키운 M2–M3 양이온 자리무질서는 Li₃ErCl₆의 전도도를 올리고 활성화 에너지를 낮춘다. |
 | `peng2023_ebeam_charging_li_growth` | Peng et al. 2023 | Unraveling Li growth kinetics in solid electrolytes due to electron beam charging | 원문은 전자빔을 받은 가닛 표면이 국소적으로 양전하를 띠면서 모체 격자를 유지한 채 Li를 내놓는다고 해석했다. |
-| `anderson2024_llzo_comprehensive_dopant_screening` | Anderson et al. 2024 | Comprehensive Dopant Screening in Li₇La₃Zr₂O₁₂ Garnet Solid Electrolyte | LLZO에 59종을 세 자리씩 넣어 같은 조건으로 재자 입방상과 전도도는 올랐으나 안정성과 CCD는 따로 움직여 원문은 codoping을 제안했다. |
+| `anderson2024_llzo_comprehensive_dopant_screening` | Anderson et al. 2024 | Comprehensive Dopant Screening in Li₇La₃Zr₂O₁₂ Garnet Solid Electrolyte | (카드 없음) |
 | `hong2025_assb_extreme_cold` | Hong et al. 2025 | All-solid-state batteries designed for operation under extreme cold conditions | 양극 쪽에 비정질 전해질을, 음극 쪽에 황화물 전해질을 댄 펠릿 셀은 −60 °C 챔버에서 낮은 전류로 200 h 넘게 충방전했다. |
+| `kim2025_csp_metastable_edge_sharing_sse` | Kim et al. 2025 | Machine Learning-Assisted Crystal Structure Prediction of Solid-State Electrolytes Reveals Superior Ionic Conductivity in Metastable Edge-Sharing Phases | (카드 없음) |
 | `kim2025_li3ycl6_new_crystal_structure` | Kim et al. 2025 | New crystal structure of Li₃YCl₆ : structural relationship and ionic conductivity for solid‐state electrolytes | Li₃YCl₆ 조성을 고정하고 다섯 골격을 AIMD로 비교하니 ccp가 최하위였고, CSP로 찾은 C2 골격이 2D 확산으로 가장 높은 σ를 냈다. |
 | `ahmed2026_co_substituted_llzto_sintering_atmosphere` | Ahmed et al. 2026 | The Impact of Cobalt Substitution on the Electrochemical Properties of Cubic Li 6.6 La₃Zr 1.6 Ta 0.4 O₁₂ Solid Electrolyte for All‐Solid‐State Li‐Ion Batteries | Ar 소결은 Co를 LLZTO 입자 안에 녹여 이온전도를 떨어뜨리고, 공기 소결은 Co를 LiCoO₂로 석출시켜 전자전도를 올린다. |
 | `gao2026_sib_electrolyte_ai_review` | Gao et al. 2026 | Accelerating Electrolyte Discovery for Sodium-Ion Battery Through Property-Based Frameworks and Artificial Intelligence | Na-ion 전해질을 물성 다섯 축으로 재배치하고 ML을 핵심 동력으로 놓은 로드맵 리뷰이며, 계산 내용은 모두 인용 연구에서 왔다. |
+| `jung2026_scalable_ai_dual_doped_lgps` | Jung et al. 2026 | Scalable AI-accelerated design of dual-doped LGPS electrolytes for next-generation solid-state batteries | (카드 없음) |
 | `li2026_na_sulfide_halide_interface_review` | Lin Li, …, Siwu Li\*, Chuang Yu\* 2026 | Interfacial Chemistry of Sulfide and Halide Solid Electrolytes in All Solid-State Sodium Batteries: From Single Electrolytes to Functionally Partitioned Architectures | 나트륨 전고체전지에서 황화물은 양극에서, 할라이드는 음극에서 분해되므로 기능을 서로 다른 상에 나눠 배치하자는 리뷰다. |
 | `liu2026_in_substituted_li10snp2s12_electronic_structure` | Liu et al. 2026 | Modulating Electronic Structure of Li 10.2 SnP 1.9 In 0.1 S₁₂ Electrolyte via Partial In³⁺ Substitution Enables Long Cycling All‐Solid‐State Batteries | P 자리 일부를 In³⁺로 바꾼 Li₁₀SnP₂S₁₂는 Li 금속 계면 분해가 줄고 Li 대칭셀 수명이 132 h에서 1100 h 이상으로 늘었다. |
 | `meng2026_pvdf_li2zrf6_phase_ordering` | Meng et al. 2026 | Phase ordering and interfacial stabilization enabling high-performance PVDF-based solid-state lithium metal batteries | m-Li₂ZrF₆ 2 wt%가 격자정합으로 β-PVDF를 늘리고 셀 수명을 높이지만, 계면 상변환 기전은 증명되지 않았다. |

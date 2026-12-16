@@ -1,6 +1,6 @@
 # 이온 수송 기구와 확산 해석
 
-전해질 · 계면 · 장 `se-transport` · 논문 20편 · 읽기 카드 20편
+전해질 · 계면 · 장 `se-transport` · 논문 21편 · 읽기 카드 20편
 
 > Li 이동 경로와 협동 운동, 그리고 MD에서 확산계수와 전도도를 믿을 수 있게 구하는 방법.
 
@@ -72,7 +72,7 @@ MSD 직선 적합이 주는 오차막대는 믿을 수 없고, 오차는 독립 
 4. Morgan 2021 (`morgan2021_anion_disorder_superionic_mechanism_li6ps5x`) — 음이온 무질서가 경로를 잇는 기전과 협동 운동의 판별 기준을 자리 전이 수준에서 보여 준다.
 5. Ohno et al. 2020 (`ohno2020_interlab_ionic_conductivity_argyrodite`) — 같은 시료의 실험 전도도가 얼마나 흩어지는지 알아야 계산값과 실험값의 비교를 조심스럽게 읽을 수 있다.
 
-## 이 장의 논문 (20편)
+## 이 장의 논문 (21편)
 
 | digest | 저자 · 연도 | 제목 | 한 줄 결론 |
 |---|---|---|---|
@@ -87,6 +87,7 @@ MSD 직선 적합이 주는 오차막대는 믿을 수 없고, 오차는 독립 
 | `morgan2021_anion_disorder_superionic_mechanism_li6ps5x` | Morgan 2021 | Mechanistic Origin of Superionic Lithium Diffusion in Anion-Disordered Li₆PS₅X Argyrodites | Li₆PS₅X의 빠른 Li 확산은 할로겐 종류가 아니라 4a·4c 자리의 S/X 무질서에서 온다고 원문은 적었다. |
 | `fang2022_argyrodite_transport_beyond_paddlewheel` | Fang · Jena 2022 | Argyrodite-type advanced lithium conductors and transport mechanisms beyond paddle-wheel effect | SH⁻·BH₄⁻를 할로겐 자리에 넣은 argyrodite의 고전도는 paddle-wheel이 아니라 Li–Li 릴레이와 클러스터의 반응 이완에서 온다고 원문은 주장한다. |
 | `huang2022_li2sis3_anomalous_conductivity_bvse` | Huang et al. 2022 | Anomalously High Ionic Conductivity of Li₂SiS₃ -Type Conductors | 고립 edge-shared 이량체로 된 n-Li₂SiS₃는 298 K에서 2.4 mS/cm로, 사슬형 e 상보다 3자릿수 높다. |
+| `jun2022_argyrodite_ion_cage_size_descriptor` | Jun · Lee 2022 | Designing a descriptor for the computational screening of argyrodite-based solid-state superionic conductors: uniformity of ion-cage size | (카드 없음) |
 | `kim2024_mtp_argyrodite_disorder_gb` | Kim et al. 2024 | Highly reliable and large-scale simulations of promising argyrodite solid-state electrolytes using a machine-learned moment tensor potential | optB88-vdw로 학습한 MTP가 자리 무질서에 따른 전도도를 재현했고, 입계에서는 Li이 정전기적으로 쌓여 확산이 느려진다. |
 | `ishikawa2025_site_percolation_cooperative_ion_conduction` | Ishikawa et al. 2025 | Cooperative ion conduction enabled by site percolation in random substitutional crystals | 무질서 치환 결정의 장거리 이온전도는 운반이온 자리 침투망 위의 협동 밀어내기가 맡고, 그 문턱은 격자의 site-percolation 임계와 같다. |
 | `liang2025_quasilayered_argyrodite_li_migration` | Liang et al. 2025 | Unraveling Lithium‐Ion Migration Mechanisms in Novel Quasi‐Layered Argyrodite Solid Electrolyte for All‐Solid‐State Battery | 4a/4c 음이온 자리 50% 무질서가 만든 준층상 골격에서 약하게 결합한 4c 할라이드가 Li를 놓아주어 층별로 다른 전도가 생긴다. |

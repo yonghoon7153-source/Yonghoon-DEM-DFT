@@ -1,12 +1,12 @@
 # 분야 지도와 리뷰
 
-전해질 · 계면 · 장 `se-review` · 논문 25편 · 읽기 카드 25편
+전해질 · 계면 · 장 `se-review` · 논문 25편 · 읽기 카드 24편
 
 > 분야 전체를 한 번에 잡는 리뷰와 필독 문헌.
 
 ## 장 서문 — 고체전해질의 병목은 전도도에서 계면으로 옮겨 갔다
 
-*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07*
+*읽기 카드 25편을 엮어 쓴 글 · 항목 30개 중 30개 검증 통과 · 2026-12-07 · 낡음: 그 뒤 이 장의 카드가 바뀌었다 (센서가 자정 뒤 다시 쓴다)*
 
 무기 고체전해질 리뷰들은 상온 전도도가 액체 전해질과 대등해졌고, 남은 병목은 계면과 역학이라는 데 대체로 모인다. [근거: Famprikis et al. 2019 (`famprikis2019_fundamentals_inorganic_sse`); Banerjee et al. 2020 (`banerjee2020_interfaces_interphases_assb_review`); Xiao et al. 2020 (`xiao2020_interface_stability_ssb_review`); Kim et al. 2021 (`kim2021_review_oxide_sulfide_se_interfaces`); Liang et al. 2026 (`liang2026_interface_bottleneck_solid_state_batteries`)]
 
@@ -86,7 +86,7 @@
 | `xiao2020_interface_stability_ssb_review` | Xiao et al. 2020 | Understanding interface stability in solid-state batteries | 계면 안정성은 네 층의 계산 모델로 상한과 하한을 괄호쳐야 하며, 2015–2019년 실험이 그 예측을 상 수준에서 거의 따라잡았다. |
 | `kim2021_review_oxide_sulfide_se_interfaces` | Kim et al. 2021 | Solid‐State Li–Metal Batteries: Challenges and Horizons of Oxide and Sulfide Solid Electrolytes and Their Interfaces | 고체전해질 자체 성능은 충분히 올라왔고, 전고체 Li 금속 전지의 성패는 양극과 음극 계면의 분해와 dendrite 제어에 달려 있다. |
 | `he2023_halogen_chemistry_solid_electrolytes` | He et al. 2023 | Halogen chemistry of solid electrolytes in all-solid-state batteries | 할로겐 고체전해질 100년 계보를 정리하고, argyrodite의 빠른 전도를 4a/4d 자리 S²⁻/X⁻ 무질서로 설명한 개관 리뷰다. |
-| `miao2023_role_of_interfaces_solid_state_batteries` | Miao et al. 2023 | Role of Interfaces in Solid‐State Batteries | 계면을 세 층위로 나누고 접촉, 안정성, 부피변화 문제를 코팅, 버퍼층, 압력 해법과 짝지은 비계산 리뷰다. |
+| `miao2023_role_of_interfaces_solid_state_batteries` | Miao et al. 2023 | Role of Interfaces in Solid‐State Batteries | (카드 없음) |
 | `dutra2025_atomistic_modelling_ml_se_review` | Dutra et al. 2025 | Understanding solid-state battery electrolytes using atomistic modelling and machine learning | 고체전해질 원자단위 계산 문헌을 세 축으로 정리했고, 분해산물 기반 전기화학 창이 관측을 과소평가할 수 있다고 명시했다. |
 | `wang2025_ai_ecosystems_electrolyte_interface_ssb` | Wang et al. 2025 | Toward AI ecosystems for electrolyte and interface engineering in solid-state batteries | SSB 전해질·계면 설계의 AI 활용을 세 양식으로 정리했지만, AI 생태계는 제안 단계이고 CEI 조건 대부분에는 측정량이 없다. |
 | `alharbi2026_coupled_design_ultrathin_composite_se_review` | Alharbi 2026 | Coupled Design Principles for Ultrathin Composite Solid Electrolytes: Reconciling Transport, Mechanics, and Interfacial Chemistry in All-Solid-State Lithium Batteries | 초박형 복합 전해질은 수송, 역학, 계면, 제조가 서로 묶여 따로 최적화할 수 없다는 틀을 세운 미심사 리뷰다. |
