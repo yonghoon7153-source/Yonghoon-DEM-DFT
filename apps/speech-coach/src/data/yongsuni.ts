@@ -34,7 +34,7 @@ export type Situation =
 export interface LineSet {
   emotion: Emotion;
   lines: string[]; // 후보 (반복 피하기로 하나 고름)
-  /** 음성용 글 (lines 와 같은 순서 · 없으면 말풍선을 [[pause 0.35]] 로 이어 읽는다).
+  /** 음성용 글 (lines 와 같은 순서 · 없으면 말풍선을 [[pause 0.2]] 로 이어 읽는다).
    *  표기는 bridge/voice.mjs 머리말 — [[pause 초]] · [[whisper]]…[[/]] · [[tonedown]]…[[/]] · [[toneup]]…[[/]] 만. */
   voice?: (string | null)[];
 }
@@ -44,9 +44,9 @@ type Table = Partial<Record<Situation, LineSet>>;
 /** 단계별 대사. 없는 상황은 낮은 단계 것을 물려받는다. */
 export const DIALOGUE: Record<1 | 2 | 3 | 4 | 5, Table> = {
   1: {
-    greet_first: { emotion: "idle", lines: ["처음 뵙겠습니다. 발표 코칭 맡은 용순이에요.|{name} 님 발표, 리뷰어 눈으로 들어 볼게요."], voice: ["처음 뵙겠습니다. [[pause 0.3]] 발표 코칭 맡은 용순이에요. [[pause 0.5]] {name} 님 발표, 리뷰어 눈으로 들어 볼게요."] },
-    greet_0: { emotion: "idle", lines: ["오늘도 오셨네요, {name} 님.|결론 한 문장부터 시작해 볼까요?", "안녕하세요, {name} 님.|오늘 미션은 짧아요. 대신 정확하게 봅니다.", "지난번엔 {lastIssue}에서 걸렸었죠.|오늘은 거기부터 들어 볼게요.", "{name} 님, 발표까지 {dday}일 남았네요.|오늘 분량은 짧게 갑니다."], voice: ["오늘도 오셨네요, {name} 님. [[pause 0.4]] 결론 한 문장부터, [[pause 0.2]] 시작해 볼까요?", null, null, null] },
-    greet_2: { emotion: "sleepy", lines: ["이틀 만이네요.|짧게 하나만 해 볼까요?"], voice: ["이틀 만이네요. [[pause 0.5]] [[tonedown]]짧게 하나만 해 볼까요?[[/]]"] },
+    greet_first: { emotion: "idle", lines: ["처음 뵙겠습니다. 발표 코칭 맡은 용순이에요.|{name} 님 발표, 리뷰어 눈으로 들어 볼게요."], voice: ["처음 뵙겠습니다. [[pause 0.15]] 발표 코칭 맡은 용순이에요. [[pause 0.2]] {name} 님 발표, 리뷰어 눈으로 들어 볼게요."] },
+    greet_0: { emotion: "idle", lines: ["오늘도 오셨네요, {name} 님.|결론 한 문장부터 시작해 볼까요?", "안녕하세요, {name} 님.|오늘 미션은 짧아요. 대신 정확하게 봅니다.", "지난번엔 {lastIssue}에서 걸렸었죠.|오늘은 거기부터 들어 볼게요.", "{name} 님, 발표까지 {dday}일 남았네요.|오늘 분량은 짧게 갑니다."], voice: ["오늘도 오셨네요, {name} 님. [[pause 0.2]] 결론 한 문장부터, 시작해 볼까요?", null, null, null] },
+    greet_2: { emotion: "sleepy", lines: ["이틀 만이네요.|짧게 하나만 해 볼까요?"], voice: ["이틀 만이네요. [[pause 0.2]] [[tonedown]]짧게 하나만 해 볼까요?[[/]]"] },
     greet_4: { emotion: "worried", lines: ["오랜만이에요, {name} 님.|무리 없이 2분만 해요."] },
     greet_8: { emotion: "idle", lines: ["다시 와 주셔서 반가워요.|처음처럼 천천히 해요."] },
     mission_intro: { emotion: "nod", lines: ["오늘 미션은 '{mission}'입니다.|이것 하나만 보겠습니다."] },

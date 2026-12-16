@@ -5,7 +5,7 @@ import type { AppApi } from "../App.tsx";
 import Mascot from "../components/Mascot.tsx";
 import Bubbles from "../components/Bubbles.tsx";
 import { useVoiceLine } from "../components/useVoiceLine.ts";
-import { say, contextVars, type Utterance } from "../lib/dialogue.ts";
+import { say, contextVars, PAUSE, type Utterance } from "../lib/dialogue.ts";
 import { AXIS_LABEL, critiqueById } from "../data/kb.ts";
 import { fmt, itemScore, itemValues } from "../lib/score.ts";
 import { MISSIONS, COMEBACK_MISSION, stageFor, temperature, practiceDays } from "../lib/habit.ts";
@@ -58,7 +58,7 @@ function reaction(rec: SessionRecord, prev: SessionRecord[], ctx: Parameters<typ
   if (!parts.length) return null;
   const emotion = leveled ? parts[parts.length - 1].emotion : parts[0].emotion;
   const bubbles = parts.flatMap((p) => p.bubbles).slice(0, 5);
-  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(" [[pause 0.5]] ") };
+  return { emotion, bubbles, key: parts.map((p) => p.key).join("+"), voice: parts.map((p) => p.voice).join(` [[pause ${PAUSE.block}]] `) };
 }
 
 export default function Report({ app, id, fresh }: { app: AppApi; id: string; fresh: boolean }) {

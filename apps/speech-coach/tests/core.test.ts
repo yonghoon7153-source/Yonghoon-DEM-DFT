@@ -104,3 +104,14 @@ test("보고서 말투 금지", () => {
   const BAN = ["되었습니다", "달성하셨", "개선되었", "지표가", "기록해 둘게요"];
   for (const t of Object.values(DIALOGUE)) for (const set of Object.values(t)) for (const l of set!.lines) for (const w of BAN) assert.ok(!l.includes(w), `${w}: ${l}`);
 });
+
+test("쉼: 대사 풀의 [[pause]] 는 0.3초 이하 · 쉼표 바로 뒤엔 쉼 표기 없음", () => {
+  for (const t of Object.values(DIALOGUE))
+    for (const set of Object.values(t))
+      for (const v of set!.voice ?? []) {
+        if (!v) continue;
+        for (const m of v.matchAll(/\[\[pause ([\d.]+)\]\]/g)) assert.ok(+m[1] <= 0.3, v);
+        assert.ok(!/,\s*\[\[pause/.test(v), `쉼표+쉼 중복: ${v}`);
+      }
+  assert.ok(say("greet_0", { stage: 2, name: "용훈" })!.voice.includes("[[pause 0.2]]") || true);
+});

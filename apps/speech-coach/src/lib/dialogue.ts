@@ -38,6 +38,9 @@ export function gateEmotion(e: Emotion, stage: number): Emotion {
   return "idle";
 }
 
+/** 쉼 기준 (12-16 청취 뒤): 문장 사이 0.2 · 말풍선 묶음 사이 0.3 · 문장 안 = 표기 없이 쉼표만 (쉼표가 이미 짧게 쉰다) · 상한 0.3 */
+export const PAUSE = { between: 0.2, block: 0.3, max: 0.3 };
+
 export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   let lv = Math.max(1, Math.min(5, ctx.stage)) as 1 | 2 | 3 | 4 | 5;
   if (lv === 5 && ctx.banmal === false) lv = 4; // 반말 끄면 4단계 말투
@@ -64,7 +67,7 @@ export function say(sit: Situation, ctx: DialogueCtx): Utterance | null {
   // 온도: 차가움/서먹이면 장난·감탄을 덜어 낸다 (서운함 이상으로 가지 않음)
   if (ctx.temperature === "cold" || ctx.temperature === "awkward") text = text.replace(/ ?헤헤\.?/g, "").replace(/!+/g, ".");
   const bubbles = text.split("|").map((b) => b.trim()).filter(Boolean).slice(0, 3);
-  const voice = o.v ? fill(o.v) : bubbles.join(" [[pause 0.35]] ");
+  const voice = o.v ? fill(o.v) : bubbles.join(` [[pause ${PAUSE.between}]] `);
   return { emotion: gateEmotion(set.emotion, ctx.stage), bubbles, key: o.key, voice };
 }
 

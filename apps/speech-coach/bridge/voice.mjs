@@ -47,7 +47,8 @@ const EMO = {
   sleepy: ["whisper", 0.8],
 };
 /** 단계가 오를수록 감정 폭이 조금 커지고 말이 조금 빨라진다 (1단계 = 조심스러운 존댓말) */
-export const TEMPO_BASE = 0.99; // 12-16 전: 0.94
+export const TEMPO_BASE = 1.05; // 12-16: 0.94 → 0.99 → 1.05 (청취 두 번)
+export const TEMPO_STEP = 0.025; // 상한 1.15 를 지키려 0.03 → 0.025
 export const TEMPO_MAX = 1.15;
 export function voiceParams(emotion = "idle", stage = 1) {
   const lv = Math.max(1, Math.min(5, stage | 0 || 1));
@@ -55,7 +56,7 @@ export function voiceParams(emotion = "idle", stage = 1) {
   return {
     preset,
     intensity: +Math.min(1.5, base * (0.8 + 0.1 * lv)).toFixed(2), // 1단계 ×0.9 … 5단계 ×1.3 · 귀여운 목소리라 상한 1.5 (과장 방지)
-    tempo: +Math.min(TEMPO_MAX, TEMPO_BASE + 0.03 * lv).toFixed(2), // 1.02 … 1.14 (12-16 청취 뒤 +0.05 · 단계 간격 0.03 유지)
+    tempo: +Math.min(TEMPO_MAX, TEMPO_BASE + TEMPO_STEP * (lv - 1)).toFixed(3), // 1.05 · 1.075 · 1.10 · 1.125 · 1.15
     pitch: emotion === "sleepy" ? -1 : 0,
   };
 }
