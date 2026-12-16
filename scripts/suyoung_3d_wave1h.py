@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Suyoung 3D Wave 1H tooling (v0.6): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
+"""Suyoung 3D Wave 1H tooling (v0.7): Model 3 12c <-> 14c refinement on two seeds (s101, s202).
 
 Registration draft: docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md
 
@@ -115,6 +115,28 @@ TECH_ERROR or output form only):
   - FIX-5 the help formatter takes colour off itself where the running argparse formatter has the switch: Python 3.14
     builds formatters as formatter_class(prog=...) and the formatter's own default (colour on) asks the console in its
     __init__, which ArgumentParser(color=False) does not reach (agy W1HV05-P2-01)
+
+v0.7 (after launch, before any 14c result; narrow recheck W1H-V06-RECHECK-1216 - Codex HOLD, agy GO - registration
+section 8-A A-10): thresholds, the tau2_geom16 definition, the verdict table and the priority are still unchanged.
+Added (all TECH_ERROR or output form only):
+  - FIX-1 every value of an API record is read by type() before any container is walked: dict / list / tuple of exactly
+    those types are walked, None / bool / str (a str subclass included) are text, Decimal / int / float of exactly those
+    types and NumPy float64 whose text is its value are numbers; anything else - a tuple, list or dict subclass (a
+    NamedTuple that gives float() a number), an object whose own __class__ claims a named type - is raw_number_type and
+    the pair goes no further (v0.6 walked a tuple subclass as a container and the frozen checks read it as a number:
+    GO / GO on a negative KE, the exact transport tie turned) (Codex H6-P101)
+  - FIX-2 a refused value is read no further: the stored-digit checks read the kind by type() first (no float() of a
+    refused value - v0.6 called float() on it and raised OverflowError on an object array), the completion class reads
+    an arm only where the fields it reads are of the named types (else TECH_ERROR without the classifier; a failing
+    classifier is TECH_ERROR), the report-only unload status and the cross-seed checks skip refused values, a dict key
+    that is not exactly a str and a container inside itself are raw_number_type, and a pair whose frozen checks raise
+    anyway (a text subclass's own __eq__) is TECH_ERROR (unhandled_eval_exception), so the API returns a record for a
+    record of any shape (Codex H6-P201, agy W1HV06-P3-01)
+  - FIX-3 the standard stream whose write failed first travels with the failure and is silenced as well: a usage error
+    whose stderr pipe has lost its reader ends with exit status 2, not 120 (Codex H6-P202, agy W1HV06-P2-01)
+  - FIX-5 a standard stream closed before the start (sys.stdout / sys.stderr None) takes no text: help, usage and
+    error texts go to their own stream only, and when it is closed the result is the fixed-code record (step CLI, rc 2)
+    on the other stream, alone; argparse's usage line no longer goes to stdout when stderr is closed (agy W1HV06-P2-02)
 """
 from __future__ import annotations
 
@@ -126,7 +148,6 @@ import hashlib
 import inspect
 import json
 import math
-import numbers
 import os
 from pathlib import Path, PurePosixPath
 import platform
@@ -153,8 +174,8 @@ GIB = 1024 ** 3
 MIB = 1024 ** 2
 
 WAVE1H_LABEL = "DEVELOPMENT_DATA_ONLY / WAVE1H_M3_12C14C_CONV_LAB20261014"
-WAVE1H_TOOL_VERSION = "v0.6"
-WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_6"
+WAVE1H_TOOL_VERSION = "v0.7"
+WAVE1H_PLAN_SCHEMA = "suyoung3d_wave1h_plan_v0_7"
 WAVE1H_PREREG_PATH = "docs/reviews/suyoung_3d_wave1h_12c14c_conv_20261215/preregistration_draft.md"
 WAVE1G_TOOL_SHA256_PIN = "2ed364ecbaee3732373e64ae283130e6281e882570ca55ecbe4faeeacee8ba4a"
 WAVE1H_PRODUCER_SHA256: dict[str, str] = dict(w1g.WAVE1G_PRODUCER_SHA256)
@@ -704,31 +725,74 @@ def _decimal_places_w1h(d: Decimal) -> int | None:
     return max(0, -(int(exp) + n_zero))
 
 
+def _plain_dict_w1h(x: Any) -> bool:
+    """v0.7 FIX-2: a dict of exactly that type whose keys are all exactly str (what a JSON object becomes).  Looking a
+    key up in it runs no code of the record's own - a dict subclass can bring its own get / __getitem__, and a key of
+    another type its own __eq__ / __hash__, which a lookup calls."""
+    return type(x) is dict and all(type(k) is str for k in x)
+
+
+def _value_kind_w1h(val: Any) -> str:
+    """v0.7 FIX-1 (Codex H6-P101; ledger W1HJC-P101): the named value types of a record, read by type() alone -
+    isinstance() asks the object's own __class__, which any object can set (an object whose __class__ says tuple was
+    walked as an empty container and then read by float()).  Kinds:
+      'container'  dict / list / tuple of exactly those types (raw_number_errors_w1h walks them)
+      'text'       None, bool, str and a str subclass (a NumPy str_ ...) - the A-9 text types
+      'decimal' / 'int' / 'float'  Decimal, int, float of exactly those types; NumPy float64 is 'float' when its text
+                   (str) is its value (A-9)
+      'refused'    any other value: a tuple / list / dict subclass (a NamedTuple with __float__ included), another NumPy
+                   scalar or an array, Fraction, complex, bytes, a set, a subclass of Decimal / int / float, ...
+    For NumPy float64 the only calls are float() and str() of that exact type (NumPy's own); nothing else is called."""
+    t = type(val)
+    if t is dict or t is list or t is tuple:
+        return "container"
+    if val is None or t is bool or issubclass(t, str):
+        return "text"
+    if t is Decimal:
+        return "decimal"
+    if t is int:            # bool is not int by type; a NumPy integer is not an int
+        return "int"
+    if t is float:
+        return "float"
+    if t is np.float64:     # the same 64-bit value; its text by NumPy's rules must be that value too (v0.6 FIX-2)
+        f = float(val)
+        if not math.isfinite(f) or _text_is_value_w1h(val, Decimal(repr(f))):
+            return "float"
+    return "refused"
+
+
 def _stored_digits_ok_w1h(val: Any, digits: int) -> bool:
     """v0.4 (Codex H2F-P101): is the value, as given, written with at most `digits` digits after the point?  A Decimal
     (a JSON source token read with parse_float=Decimal, or a value given to the API) is read by its own digits, before
     any float conversion; a binary float is read by its shortest repr (the v0.3 reading, Fraction(str(v))).  A str,
     Fraction, bool or None is not a stored number (JSON never yields a Fraction, and the frozen transport arithmetic
-    reads row values through str(), which a Fraction does not survive)."""
-    if isinstance(val, Decimal):
+    reads row values through str(), which a Fraction does not survive).
+    v0.7 FIX-2 (Codex H6-P201; ledger W1HJC-P201): the kind is read by type() first (_value_kind_w1h) - a value of any
+    other kind (text, a container, a refused value) is not a stored number and nothing is read from it (v0.6 made a
+    float of a refused value here: float() calls on a float subclass, OverflowError on an object array)."""
+    kind = _value_kind_w1h(val)
+    if kind == "decimal":
         places = _decimal_places_w1h(val)
         return places is not None and places <= digits
-    if isinstance(val, Fraction):
-        return False
-    if isinstance(val, (int, np.integer)) and not isinstance(val, bool):
+    if kind == "int":
         return True          # v0.5: an integer has no digit after the point (its float64 range is the general rule)
+    if kind != "float":
+        return False
     f = _frac(val)
     return f is not None and (f * (10 ** digits)).denominator == 1
 
 
-def row_storage_off_precision_w1h(row: Any) -> list[str] | None:
+def row_storage_off_precision_w1h(row: Any, *, plain_only: bool = False) -> list[str] | None:
     """Codex HF-P101 (v0.3): the fields of a percolating converged row that are not written exactly at the producer's
     stored digits (Fraction(str(v)) * 10^d integral for tau2 d=4, phi d=5, sigma d=6).  None = rule not applicable;
     [] = all three exact.  Trailing zeros and exponent spellings parse to the same number; nothing is rounded here.
     v0.4 (Codex H2F-P101): a Decimal value is read by its own digits before any float conversion, a str or Fraction is
     not a stored number (_stored_digits_ok_w1h); the CLI applies this to the decimal twin of each JSON input
-    (raw_rows_off_precision_w1h)."""
-    if not isinstance(row, dict) or not (row.get("se_percolating") is True and row.get("fv_converged") is True):
+    (raw_rows_off_precision_w1h).  v0.7 FIX-2: plain_only=True (a record the type rule refused) looks into a plain dict
+    only (_plain_dict_w1h: no get() of a dict subclass runs); a record that passed the type rule holds plain dicts
+    only."""
+    if not (_plain_dict_w1h(row) if plain_only else isinstance(row, dict)) \
+            or not (row.get("se_percolating") is True and row.get("fv_converged") is True):
         return None
     bad: list[str] = []
     for key, digits in _STORAGE_DIGITS.items():
@@ -811,37 +875,55 @@ def raw_number_code_w1h(val: Any) -> str | None:
     when its text is its value.  Any other value is raw_number_type: an extended-precision or other NumPy scalar
     (np.longdouble('-1e-400') became -0.0 in the frozen checks), a NumPy bool or integer, an array of any shape (0-d
     included), Fraction, complex, bytes, a set, a subclass of Decimal / int / float (its str() or float() may be another
-    number) or any other object - float(), str() or indexing would read it as a number this rule never saw."""
-    if isinstance(val, (dict, list, tuple)):
-        return None  # containers: raw_number_errors_w1h walks them
-    if val is None or isinstance(val, (bool, str)):
-        return None
-    if type(val) is Decimal:
+    number) or any other object - float(), str() or indexing would read it as a number this rule never saw.
+    v0.7 FIX-1 (Codex H6-P101; ledger W1HJC-P101): the kinds are read by type() alone (_value_kind_w1h) - containers are
+    dict / list / tuple of exactly those types too (v0.6 took a tuple subclass, a NamedTuple with __float__, by
+    isinstance() and walked it as a container; the frozen checks then read it as a number) - so a value at a numeric
+    place is a number of a named type before any container is walked; a plain tuple or list there keeps its
+    required-field / stored-digit codes."""
+    kind = _value_kind_w1h(val)
+    if kind in ("container", "text", "float"):
+        return None          # containers: raw_number_errors_w1h walks them; a float is its own value
+    if kind == "decimal":
         if not val.is_finite():
             return "raw_number_nonfinite"
         return _shortest_float64_code_w1h(val)
-    if type(val) is int:  # bool is not int by type; a NumPy integer is not an int
+    if kind == "int":
         return _shortest_float64_code_w1h(val)
-    if type(val) is float:
-        return None
-    if type(val) is np.float64:  # the same 64-bit value; its text by NumPy's rules must be that value too
-        f = float(val)
-        if not math.isfinite(f) or _text_is_value_w1h(val, Decimal(repr(f))):
-            return None
     return "raw_number_type"
 
 
 def _gate_digits_ok_w1h(val: Any, digits: int) -> bool:
     """Stored digits of a registered gate field: a Decimal by its own digits, a float by its shortest repr, an integer
     has none.  A value that is not a finite number (None, bool, text, a list or dict, NaN / Infinity) is left to the
-    existing checks (required gate field = TECH, code required_field:<field>)."""
-    if isinstance(val, (bool, np.bool_)) or not isinstance(val, numbers.Number):
-        return True
-    if isinstance(val, Decimal):
+    existing checks (required gate field = TECH, code required_field:<field>).
+    v0.7 FIX-2 (Codex H6-P201): the kind is read by type() first; a refused value is left to its type code
+    (raw_number_type) and nothing is read from it (v0.6 made a float of it here: three float() calls on a float
+    subclass at KE)."""
+    kind = _value_kind_w1h(val)
+    if kind == "decimal":
         return (not val.is_finite()) or _stored_digits_ok_w1h(val, digits)
-    if isinstance(val, (float, np.floating)) and not math.isfinite(float(val)):
-        return True
-    return _stored_digits_ok_w1h(val, digits)
+    if kind == "float":
+        return (not math.isfinite(float(val))) or _stored_digits_ok_w1h(val, digits)
+    return True              # an integer (no digit after the point), no number at all, or a refused value
+
+
+#: v0.7: the walk's marker for a dict key that is not exactly a str (the key itself is refused, its value still walked).
+_KEY_NOT_TEXT_W1H = object()
+
+
+def _path_text_w1h(node: Any) -> str:
+    """The text of a walk path node chain: the keys from the top joined by '.', as v0.5 / v0.6 wrote them (a key below
+    an empty path starts the text, so leading '' keys are dropped)."""
+    keys: list[str] = []
+    while node is not None:
+        node, key = node
+        keys.append(key)
+    keys.reverse()
+    j = 0
+    while j < len(keys) and keys[j] == "":
+        j += 1
+    return ".".join(keys[j:])
 
 
 def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
@@ -851,24 +933,60 @@ def raw_number_errors_w1h(obj: Any, *, kind: str) -> list[str]:
     '<code>:<path>' (published as the fixed code without the path) and 'raw_storage_off_precision:<field>'.  The
     transport rows keep their own v0.4 rule as well (raw_rows_off_precision_w1h / check_rows_storage_w1h).
     v0.6: every value that is not a dict / list / tuple goes through raw_number_code_w1h, so a value of a type a record
-    does not hold (FIX-2) is listed too (raw_number_type:<path>)."""
+    does not hold (FIX-2) is listed too (raw_number_type:<path>).
+    v0.7 FIX-1 / FIX-2 (Codex H6-P101 / H6-P201): only dict / list / tuple of exactly those types are walked (any other
+    value, a subclass of them included, is read by raw_number_code_w1h, i.e. by type()); a dict key that is not exactly
+    a str is raw_number_type:<path>.<key> (a JSON key is always text; another key brings its own __eq__ / __hash__ /
+    __str__, and v0.6 made the path text with str() of it); a container met again inside itself is raw_number_type
+    (v0.6 walked a record that holds itself without end).  The walk calls no method of a record's values; the gate
+    digits are read only from a plain dict (_plain_dict_w1h)."""
     errs: list[str] = []
-    stack: list[tuple[str, Any]] = [("", obj)]
+    open_ids: set[int] = set()              # containers on the path from the top to the value being walked
+    # a path is a chain of (parent, key text) nodes, written out only for a listed value (_path_text_w1h): the walk
+    # stays linear in the record's size however deep it is nested
+    stack: list[tuple[Any, Any, bool]] = [(None, obj, False)]
     while stack:
-        path, x = stack.pop()
-        if isinstance(x, dict):
-            stack.extend(reversed([(f"{path}.{k}" if path else str(k), v) for k, v in x.items()]))
-        elif isinstance(x, (list, tuple)):
-            stack.extend(reversed([(f"{path}.{i}" if path else str(i), v) for i, v in enumerate(x)]))
-        else:
-            code = raw_number_code_w1h(x)
-            if code is not None:
-                errs.append(f"{code}:{path}")
-    if kind == "receipt" and isinstance(obj, dict):
+        node, x, leaving = stack.pop()
+        if leaving:
+            open_ids.discard(id(x))
+            continue
+        if x is _KEY_NOT_TEXT_W1H:
+            errs.append(f"raw_number_type:{_path_text_w1h(node)}")
+            continue
+        t = type(x)
+        if t is dict or t is list or t is tuple:
+            if id(x) in open_ids:
+                errs.append(f"raw_number_type:{_path_text_w1h(node)}")
+                continue
+            open_ids.add(id(x))
+            stack.append((None, x, True))
+            kids: list[tuple[Any, Any]] = []
+            if t is dict:
+                for k, v in x.items():
+                    if type(k) is str:
+                        kids.append(((node, k), v))
+                    else:
+                        kn = (node, "<key>")
+                        kids += [(kn, _KEY_NOT_TEXT_W1H), (kn, v)]
+            else:
+                kids = [((node, str(i)), v) for i, v in enumerate(x)]
+            stack.extend((n, v, False) for n, v in reversed(kids))
+            continue
+        code = raw_number_code_w1h(x)
+        if code is not None:
+            errs.append(f"{code}:{_path_text_w1h(node)}")
+    if kind == "receipt" and _plain_dict_w1h(obj):
         for key, digits in WAVE1H_GATE_STORAGE_DIGITS.items():
             if key in obj and not _gate_digits_ok_w1h(obj[key], digits):
                 errs.append(f"raw_storage_off_precision:{key}")
     return errs
+
+
+def record_types_ok_w1h(obj: Any) -> bool:
+    """v0.7 FIX-2: obj and everything inside it are of the named types (the walk lists no raw_number_type); a value
+    that passes is read by the frozen checks without running code of its own (text subclasses aside: their methods are
+    their own - registration section 8-A A-10)."""
+    return not any(e.startswith("raw_number_type:") for e in raw_number_errors_w1h(obj, kind="types"))
 
 
 def row_storage_consistent_w1h(row: Any) -> bool | None:
@@ -1839,18 +1957,27 @@ def check_rows_storage_w1h(rec: Any, *, tag: str, interval: bool = True) -> list
     """Codex H-P101 on every percolating converged row: t16 offsets and the receipt's GPU origin row (voxel_load).
     v0.3 (Codex HF-P101): the stored-digit exactness comes first (code row_storage_off_precision); the interval rule
     runs only on exact rows (code row_storage_inconsistent).  Offset index and field names stay in the detail record.
-    v0.5: interval=False = the stored-digit part only (no float conversion; used when the record is refused anyway)."""
-    if not isinstance(rec, dict):
+    v0.5: interval=False = the stored-digit part only (no float conversion; used when the record is refused anyway).
+    v0.7 FIX-2 (Codex H6-P201): with interval=False (a record the type rule refused) the record is looked into through
+    plain dicts and lists only (a refused container is listed by its type code and not looked into), and a refused row
+    value is 'not a stored number' without being read (_stored_digits_ok_w1h: no float() of it - v0.6 raised
+    OverflowError on an object array here).  A record that passed the type rule holds plain containers only."""
+    plain = not interval
+
+    def is_map(x: Any) -> bool:
+        return _plain_dict_w1h(x) if plain else isinstance(x, dict)
+
+    if not is_map(rec):
         return []
     errs: list[str] = []
     tb = rec.get("tau2_geom16")
-    offs = tb.get("offsets") if isinstance(tb, dict) else None
+    offs = tb.get("offsets") if is_map(tb) else None
     rows: list[tuple[str, Any]] = []
-    if isinstance(offs, list):
+    if (type(offs) is list) if plain else isinstance(offs, list):
         rows += [(f"t16_offset:offset_{i}", row) for i, row in enumerate(offs)]
     rows.append(("voxel_load", rec.get("voxel_load")))
     for where, row in rows:
-        off = row_storage_off_precision_w1h(row)
+        off = row_storage_off_precision_w1h(row, plain_only=plain)
         if off:
             errs.append(f"{tag}:row_storage_off_precision:{where}:" + ",".join(off))
         elif interval and row_storage_consistent_w1h(row) is False:
@@ -2244,11 +2371,15 @@ def _json_safe(x: Any) -> Any:
 
 class _OutputWriteFailed(Exception):
     """v0.4 (Codex H2F-P201): an output (record file or console) could not be written.  Carries the exception type
-    name only - an OS error message names the path; main() turns it into one fixed-code record and rc 2."""
+    name only - an OS error message names the path; main() turns it into one fixed-code record and rc 2.
+    v0.7 FIX-3 (Codex H6-P202, agy W1HV06-P2-01): and the standard stream whose write failed (None for a record file or
+    a stream that was closed before the start), so that main() neither writes to it again nor leaves its buffer for the
+    interpreter's exit-time flush."""
 
-    def __init__(self, exc_name: str) -> None:
+    def __init__(self, exc_name: str, stream: Any = None) -> None:
         super().__init__(exc_name)
         self.exc_name = exc_name
+        self.stream = stream
 
 
 #: v0.5 (Codex H4-P201, agy W1HV04-P2-02): last path parts that are no file name ('.' and '' both read '' in pathlib).
@@ -2291,11 +2422,12 @@ def _print_console_w1h(obj: Any, **dumps_kw: Any) -> None:
     """One console line (the same text print(json.dumps(obj, **dumps_kw)) wrote); a closed or broken stdout ->
     _OutputWriteFailed."""
     text = json.dumps(obj, **dumps_kw)
+    out = sys.stdout
     try:
-        sys.stdout.write(text + "\n")
-        sys.stdout.flush()
+        out.write(text + "\n")
+        out.flush()
     except Exception as exc:  # closed / broken standard output
-        raise _OutputWriteFailed(type(exc).__name__) from None
+        raise _OutputWriteFailed(type(exc).__name__, out) from None
 
 
 def _write_detail_json(path: Path, obj: Any) -> None:
@@ -2607,6 +2739,80 @@ def _eval_pair_w1h(
 _SEED_NUMBER_KEYS: tuple[str, ...] = ("d_phi_deformed_j_load", "d_f_am_top_hold_end", "rel_tau2_geom16",
                                       "tau2_geom16_12c", "tau2_geom16_14c")
 _COMPLETION_WORDS = frozenset({w1g.COMPLETION_PASS, w1g.COMPLETION_RECONTACT_ONLY, w1g.COMPLETION_TECH})
+#: v0.7 FIX-2: the arm fields the frozen completion classifier (w1g.classify_w1g_arm_completion) reads.
+_COMPLETION_READ_KEYS: tuple[str, ...] = ("status", "verdict", "reached_target", "recontact_after_detach", "detached",
+                                          "detach_stabilization_complete", "recontact_event_count", "nonfinite_count")
+
+
+def _completion_class_w1h(tag: str, arm: Any) -> str:
+    """v0.7 FIX-2 (Codex H6-P201, agy W1HV06-P3-01; ledger W1HJC-P201, W1HJA-P301): the returned record's completion
+    class (A-9: computed for every arm) reads only values of the named types.  An arm that is not a plain dict, or whose
+    fields read by the classifier hold a refused value, is TECH_ERROR without the classifier (v0.6: a status given as an
+    array raised ValueError in the frozen classifier); a classifier that fails anyway is TECH_ERROR too.  A refused
+    value elsewhere in the arm leaves the class to the classifier, as before."""
+    if not _plain_dict_w1h(arm):
+        return w1g.COMPLETION_TECH       # v0.6: the classifier's own invalid_receipt -> TECH_ERROR as well
+    if not all(record_types_ok_w1h(arm[k]) for k in _COMPLETION_READ_KEYS if k in arm):
+        return w1g.COMPLETION_TECH
+    try:
+        word = w1g.classify_w1g_arm_completion(tag, arm)["completion_class"]
+    except Exception:  # noqa: BLE001 - e.g. a text subclass whose own comparison fails
+        return w1g.COMPLETION_TECH
+    return word if type(word) is str and word in _COMPLETION_WORDS else w1g.COMPLETION_TECH
+
+
+def _unload_fv_status_w1h(arm: Any) -> str:
+    """v0.7 FIX-2: the report-only unload status (frozen w1g.classify_unload_fv_status, identity checks on
+    voxel_unload.fv_converged / se_percolating) is given voxel_unload only when the frozen function can read it without
+    running code of the record's own: a plain dict, or a value of the named types that is no dict.  A refused value
+    reads UNLOAD_FV_UNKNOWN_REPORT_ONLY (the frozen word for 'neither converged nor not'); an arm that is no plain dict
+    reads as a missing record, as before."""
+    if not _plain_dict_w1h(arm):
+        return w1g.classify_unload_fv_status(None)
+    vu = arm.get("voxel_unload")
+    if _plain_dict_w1h(vu) or (type(vu) is not dict and _value_kind_w1h(vu) != "refused"):
+        return w1g.classify_unload_fv_status(vu)
+    return w1g.classify_unload_fv_status({})
+
+
+def _pair_failure_record_w1h(seed_tag: str, n12: str, n14: str, exc_name: str, binding: Any) -> dict[str, Any]:
+    """v0.7 FIX-2: the pair record when the pair's checks raised anyway - a value of the named types whose own methods
+    fail inside the frozen checks (a text subclass's __eq__): TECH_ERROR on both gates, no comparison number, the
+    exception type name only (as the CLI's unhandled_eval_exception), no state file counted as checked."""
+    st = binding.get("status") if _plain_dict_w1h(binding) else None
+    return {"seed_tag": seed_tag, "arm_12c": n12, "arm_14c": n14,
+            "mechanical_verdict": "TECH_ERROR", "transport_verdict": "TECH_ERROR",
+            "tech_reasons": [f"{seed_tag}:unhandled_eval_exception:{exc_name}"], "mech_reasons": [],
+            "transport_reasons": [], "d_phi_deformed_j_load": None, "d_f_am_top_hold_end": None,
+            "rel_tau2_geom16": None, "tau2_geom16_12c": None, "tau2_geom16_14c": None, "pair_pressure_parity": {},
+            "reuse_binding_status": st if type(st) is str else None,
+            "qc": {}, "window": {}, "npz_checked": {"12c": False, "14c": False}}
+
+
+def _seed_cross_checks_w1h(r101: Any, h1: Any, r202: Any, h2: Any) -> list[str]:
+    """The two seeds' packing hashes must differ and the four state fingerprints must be distinct (Codex H-P104 / agy
+    CE-6).  v0.7 FIX-2 (Codex H6-P201): compared only where the values are of the named types - a packing hash given as
+    an array raised ValueError in v0.6 (that arm is TECH_ERROR through its type code); a comparison that fails anyway
+    (a text subclass's own __eq__) reads 'not distinct' (fail closed); valid fingerprints are compared as exact str."""
+    errs: list[str] = []
+    if _plain_dict_w1h(r101) and _plain_dict_w1h(r202):
+        p1, p2 = r101.get("pack_sha256"), r202.get("pack_sha256")
+        if record_types_ok_w1h(p1) and record_types_ok_w1h(p2):
+            try:
+                same = bool(p1 == p2)
+            except Exception:  # noqa: BLE001 - not shown distinct
+                same = True
+            if same:
+                errs.append("seeds_pack_sha256_not_distinct")
+    valid_shas: list[str] = []
+    for a in (r101, h1, r202, h2):
+        if _plain_dict_w1h(a):
+            sha = a.get("state_npz_sha256")
+            if _value_kind_w1h(sha) == "text" and w1g._is_hex64(sha):
+                valid_shas.append(str.__str__(sha))      # an exact str (a str subclass's own hash is not called)
+    if len(valid_shas) != len(set(valid_shas)):
+        errs.append("state_npz_sha256_not_distinct")  # Codex H-P104 / agy CE-6: one state file used twice
+    return errs
 
 
 def _status_word_w1h(st: Any) -> str:
@@ -2705,6 +2911,14 @@ def evaluate_w1h_refine_12c_14c(
     NOT_CHECKED - the CLI always passes one); the verdicts are computed from the raw reasons, then the returned record is
     the published one (fixed reason codes; on TECH_ERROR no comparison number and no mech / transport reason) and the
     raw record (texts with numbers) is put into detail_sink when one is given (the CLI writes it to <out>.detail.json).
+
+    v0.7 FIX-2 (Codex H6-P201, agy W1HV06-P3-01): the four records are read only through values of the named types -
+    the completion class, the report-only unload status and the cross-seed checks skip refused values
+    (_completion_class_w1h, _unload_fv_status_w1h, _seed_cross_checks_w1h), so a record of any shape gives a returned
+    record instead of an exception; a pair whose checks raise anyway (a value of the named types whose own methods
+    fail inside a frozen check - a text subclass's __eq__) is TECH_ERROR with the exception type name only
+    (unhandled_eval_exception, as the CLI).  The other arguments (reuse_binding, reuse_inputs, input_errors,
+    adopted_tools, paths, overrides, detail_sink) are the caller's own objects (the CLI builds them), not records.
     """
     rb = reuse_binding if isinstance(reuse_binding, dict) else {}
     ri = reuse_inputs if isinstance(reuse_inputs, dict) else {}
@@ -2727,19 +2941,17 @@ def evaluate_w1h_refine_12c_14c(
     if reuse_inputs is None:
         tech_all.append("reuse_inputs_missing")
     for (seed_tag, n12, n14), a12, a14, p12, p14 in zip(WAVE1H_SEED_PAIRS, (r101, r202), (h1, h2), (npz_r101, npz_r202), (npz_h1, npz_h2)):
-        seeds[seed_tag] = _eval_pair_w1h(
-            a12, a14, seed_tag=seed_tag, name_12c=n12, name_14c=n14,
-            reuse_input_errors=ri.get(n12) if reuse_inputs is not None else None,
-            binding=rb.get(n12), npz_12c=p12, npz_14c=p14, ram_preflight_override=ram_preflight_override,
-            adopted_tools=adopted_d, run_id=run_id,
-        )
+        try:
+            seeds[seed_tag] = _eval_pair_w1h(
+                a12, a14, seed_tag=seed_tag, name_12c=n12, name_14c=n14,
+                reuse_input_errors=ri.get(n12) if reuse_inputs is not None else None,
+                binding=rb.get(n12), npz_12c=p12, npz_14c=p14, ram_preflight_override=ram_preflight_override,
+                adopted_tools=adopted_d, run_id=run_id,
+            )
+        except Exception as exc:  # noqa: BLE001 - v0.7 FIX-2: a record value's own method failed in a frozen check
+            seeds[seed_tag] = _pair_failure_record_w1h(seed_tag, n12, n14, type(exc).__name__, rb.get(n12))
         tech_all += seeds[seed_tag]["tech_reasons"]
-    if isinstance(r101, dict) and isinstance(r202, dict) and r101.get("pack_sha256") == r202.get("pack_sha256"):
-        tech_all.append("seeds_pack_sha256_not_distinct")
-    state_shas = [a.get("state_npz_sha256") for a in (r101, h1, r202, h2) if isinstance(a, dict)]
-    valid_shas = [s for s in state_shas if w1g._is_hex64(s)]
-    if len(valid_shas) != len(set(valid_shas)):
-        tech_all.append("state_npz_sha256_not_distinct")  # Codex H-P104 / agy CE-6: one state file used twice
+    tech_all += _seed_cross_checks_w1h(r101, h1, r202, h2)    # v0.7 FIX-2: named-type values only
     npz_checked = {
         "r101": bool(seeds["s101"].get("npz_checked", {}).get("12c")),
         "h1": bool(seeds["s101"].get("npz_checked", {}).get("14c")),
@@ -2770,8 +2982,8 @@ def evaluate_w1h_refine_12c_14c(
         "seeds": seeds,
         "reuse_binding": rb,
         "reuse_inputs": ri,
-        "unload_fv_status": {k: w1g.classify_unload_fv_status(v.get("voxel_unload") if isinstance(v, dict) else None) for k, v in arms.items()},
-        "completion_class": {k: w1g.classify_w1g_arm_completion(k, v)["completion_class"] for k, v in arms.items()},
+        "unload_fv_status": {k: _unload_fv_status_w1h(v) for k, v in arms.items()},          # v0.7 FIX-2
+        "completion_class": {k: _completion_class_w1h(k, v) for k, v in arms.items()},       # v0.7 FIX-2
         "plan_sha256": wave1h_plan_sha256(),
         "tool_version": WAVE1H_TOOL_VERSION,
         "tool_pins_ok": bool(pins_ok),
@@ -2830,12 +3042,20 @@ def _silence_stream_w1h(stream: Any) -> None:
         pass
 
 
-def _report_output_write_failure_w1h(step: str, exc_name: str) -> int:
+def _report_output_write_failure_w1h(step: str, exc_name: str, failed_stream: Any = None) -> int:
     """Print the failure record on stdout (stderr only when stdout itself is what failed); never raise; rc 2.
-    v0.5: every stream whose write failed is silenced afterwards (_silence_stream_w1h) so the exit status stays 2."""
+    v0.5: every stream whose write failed is silenced afterwards (_silence_stream_w1h) so the exit status stays 2.
+    v0.7 FIX-3 (Codex H6-P202, agy W1HV06-P2-01; ledger W1HJC-P202, W1HJA-P201): failed_stream = the standard stream
+    whose write failed first (from _OutputWriteFailed.stream) - it is not written again and it is silenced as well (v0.6
+    silenced only the streams that failed while the record was written: a usage error whose stderr pipe had lost its
+    reader left the usage text in stderr's buffer, the record went to stdout, and the interpreter's exit-time flush of
+    stderr failed - exit status 120).  v0.7 FIX-5 (agy W1HV06-P2-02): a stream closed before the start (None) is
+    skipped; with both closed nothing is written and the status is 2."""
     text = json.dumps(_output_write_failure_record_w1h(step, exc_name), indent=2, ensure_ascii=False, allow_nan=False)
-    failed: list[Any] = []
+    failed: list[Any] = [] if failed_stream is None else [failed_stream]
     for stream in (sys.stdout, sys.stderr):
+        if stream is None or any(stream is f for f in failed):
+            continue
         try:
             stream.write(text + "\n")
             stream.flush()
@@ -2996,14 +3216,29 @@ class _ArgumentParserW1H(argparse.ArgumentParser):
     CLI, rc 2).  The sub-command parsers are of this class too (add_subparsers takes the parent's class)."""
 
     def _print_message(self, message: str, file: Any = None) -> None:
+        """v0.7 FIX-5 (agy W1HV06-P2-02; ledger W1HJA-P202): argparse hands this the stream a text is for - stdout for
+        help (print_help / print_usage read a missing file as sys.stdout), stderr for usage errors - so None here means
+        that stream was closed before the start (1>&- / 2>&-: sys.stdout / sys.stderr is None).  The text then goes
+        nowhere (v0.6 wrote it to stderr: help on stderr with status 0) and the result is the fixed-code record on the
+        other stream (step CLI, rc 2).  v0.7 FIX-3: a failed write names its stream (_OutputWriteFailed.stream)."""
         if not message:
             return
-        stream = file or sys.stderr
+        if file is None:
+            raise _OutputWriteFailed("AttributeError")
         try:
-            stream.write(message)
-            stream.flush()
-        except Exception as exc:  # noqa: BLE001 - a closed, broken or missing console
-            raise _OutputWriteFailed(type(exc).__name__) from None
+            file.write(message)
+            file.flush()
+        except Exception as exc:  # noqa: BLE001 - a closed or broken console
+            raise _OutputWriteFailed(type(exc).__name__, file) from None
+
+    def error(self, message: str) -> Any:
+        """v0.7 FIX-5 (agy W1HV06-P2-02): argparse's error() writes the usage line with print_usage(sys.stderr), which
+        reads a missing stderr (2>&-) as stdout - the usage line then stood in front of the fixed-code record and stdout
+        was no JSON.  With stderr closed the usage error is the fixed-code record alone (step CLI, rc 2); otherwise
+        argparse's own error() runs unchanged (its usage text and status 2)."""
+        if sys.stderr is None:
+            raise _OutputWriteFailed("AttributeError")
+        return super().error(message)
 
 
 def _argparse_kw_w1h() -> dict[str, Any]:
@@ -3021,7 +3256,7 @@ def _argparse_kw_w1h() -> dict[str, Any]:
 
 def _build_parser_w1h() -> argparse.ArgumentParser:
     kw = _argparse_kw_w1h()
-    ap = _ArgumentParserW1H(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.6", **kw)
+    ap = _ArgumentParserW1H(description="Suyoung 3D Wave 1H (12c <-> 14c) tool — v0.7", **kw)
     ap.add_argument("--check-w1h", action="store_true", help="registry + producer / frozen Wave 1G pins self-check")
     sub = ap.add_subparsers(dest="cmd")
 
@@ -3166,24 +3401,28 @@ def main(argv: list[str] | None = None) -> int:
     (rc 2) instead of by the interpreter at exit.
     v0.6 (Codex H5-P202, agy W1HV05-P3-01): the parser's own texts (help, usage, errors) are written and flushed at once
     by _ArgumentParserW1H, so a help text that cannot be written ends here as the fixed-code record (step CLI, rc 2)
-    before argparse's SystemExit - buffered or not; a written help still exits 0 and a usage error 2 (argparse)."""
+    before argparse's SystemExit - buffered or not; a written help still exits 0 and a usage error 2 (argparse).
+    v0.7 (Codex H6-P202, agy W1HV06-P2-01 / P2-02): the failed stream travels with the failure (FIX-3: not written
+    again, silenced - exit status 2, not 120, when a usage error meets a broken stderr pipe), and a stream closed before
+    the start takes no text and no record (FIX-5)."""
     try:
         ap = _build_parser_w1h()
         a = ap.parse_args(argv)
     except _OutputWriteFailed as exc:
-        return _report_output_write_failure_w1h("CLI", exc.exc_name)
+        return _report_output_write_failure_w1h("CLI", exc.exc_name, exc.stream)
     except Exception as exc:  # noqa: BLE001 - e.g. Python 3.14 argparse asking a closed console about colour
         return _report_output_write_failure_w1h("CLI", type(exc).__name__)
     step = "CHECK_W1H" if a.check_w1h else (str(a.cmd) if a.cmd else "CLI")
     try:
         rc = _run_command_w1h(ap, a)
     except _OutputWriteFailed as exc:
-        return _report_output_write_failure_w1h(step, exc.exc_name)
-    if sys.stdout is not None:
+        return _report_output_write_failure_w1h(step, exc.exc_name, exc.stream)
+    out = sys.stdout
+    if out is not None:
         try:
-            sys.stdout.flush()
+            out.flush()
         except Exception as exc:  # noqa: BLE001 - a console failure still in the buffer (print_help on a broken pipe)
-            return _report_output_write_failure_w1h(step, type(exc).__name__)
+            return _report_output_write_failure_w1h(step, type(exc).__name__, out)
     return rc
 
 

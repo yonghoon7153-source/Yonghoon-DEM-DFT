@@ -83,6 +83,17 @@ array whose value overflows a float, a status or packing hash given as an array 
 returning a record); a usage error whose stderr pipe has lost its reader (exit status 120 when stderr was buffered); a
 standard stream closed before the start (1>&-: the help text went to stderr with status 0 or 1; 2>&-: argparse's usage
 line went to stdout in front of the fixed-code record).  No earlier test or fixture is changed.
+Honest record: one same-class sub-case was added with the tool fix (test_67: a text subclass - text by the A-9 types -
+whose own comparison fails inside the frozen checks makes its pair TECH_ERROR, a record is returned).  After the tool
+fix a mutation run (each new check switched off once, 28 mutations) left 8 without a test of their own; sub-cases
+marked "mutation-test addition" were added then (test_67: a dict subclass whose lookups fail as the report-only unload
+record, as one transport row and as the whole record; a refused packing hash not compared across the seeds; a state
+fingerprint given as a text subclass whose own hash fails; test_68: a console whose write, or main()'s last flush,
+fails once and then works).  With the tool fix, the row checks of a record that passed the type rule read it as v0.6
+did (only a refused record is read through plain dicts alone), so the v0.5 trace of the numbers the verdict functions
+read is unchanged.  The second run (the final tool, 28 mutations) caught 27; the one left (a closed standard stream
+tried in the failure report instead of skipped) fails the same way and is reported the same way - an equivalent
+mutation.
 """
 from __future__ import annotations
 
@@ -3569,6 +3580,45 @@ class _ClassText:
         raise RuntimeError("compare")
 
 
+class _EqFailsText(str):
+    """A str subclass (text by the A-9 / A-10 types) whose own comparison fails inside the frozen checks."""
+    __hash__ = str.__hash__
+
+    def __eq__(self, other):
+        raise RuntimeError("compare")
+
+    def __ne__(self, other):
+        raise RuntimeError("compare")
+
+
+class _HashFailsText(str):
+    """A str subclass (text) whose own hash fails."""
+
+    def __hash__(self) -> int:
+        raise RuntimeError("hash")
+
+
+class _FlakyConsole(io.StringIO):
+    """A console whose write (fail_on='write') or second flush (fail_on='flush2') fails once, then works."""
+
+    def __init__(self, fail_on: str) -> None:
+        super().__init__()
+        self.fail_on, self.failed, self.flushes = fail_on, False, 0
+
+    def write(self, s):
+        if self.fail_on == "write" and not self.failed:
+            self.failed = True
+            raise BlockingIOError("busy")
+        return super().write(s)
+
+    def flush(self):
+        self.flushes += 1
+        if self.fail_on == "flush2" and self.flushes == 2 and not self.failed:
+            self.failed = True
+            raise BlockingIOError("busy")
+        return super().flush()
+
+
 class _NumberList(list):
     """A list subclass that gives float() a number."""
 
@@ -3785,16 +3835,21 @@ class TestV07NumbersAndRecords(unittest.TestCase):
         reads) is refused is TECH_ERROR there without the classifier - and a classifier that fails anyway is
         TECH_ERROR too.  Where the fields it reads are of the named types the completion class is still read (A-9).
         Same class, refused without being read: a value that tells isinstance() it is text, a dict subclass whose
-        lookups fail, a key that is not text, a record that holds itself."""
+        lookups fail, a key that is not text, a record that holds itself.  (Added with the tool fix: a text
+        subclass whose own comparison fails inside the frozen checks makes its pair TECH_ERROR; a record is
+        returned.)"""
         w1h = _import_w1h()
         b = {G1: {"status": "OK", "run_id": TEST_RUN_ID}, G3: {"status": "OK", "run_id": TEST_RUN_ID}}
 
         def ev(arm, path, val, sink=None, **over):
             recs = dict(zip(("r101", "h1", "r202", "h2"), _four_receipts(w1h, run_id=TEST_RUN_ID, **over)))
-            cur = recs[arm]
-            for k in path[:-1]:
-                cur = cur[k]
-            cur[path[-1]] = val(cur[path[-1]]) if isinstance(val, types.FunctionType) else val
+            if not path:                                  # the whole record (mutation-test addition)
+                recs[arm] = val(recs[arm])
+            else:
+                cur = recs[arm]
+                for k in path[:-1]:
+                    cur = cur[k]
+                cur[path[-1]] = val(cur[path[-1]]) if isinstance(val, types.FunctionType) else val
             with mock.patch.object(w1g, "classify_w1g_arm_completion", wraps=w1g.classify_w1g_arm_completion) as comp:
                 res = w1h.evaluate_w1h_refine_12c_14c(recs["r101"], recs["h1"], recs["r202"], recs["h2"],
                                                        reuse_binding=b, reuse_inputs={G1: [], G3: []},
@@ -3832,6 +3887,8 @@ class TestV07NumbersAndRecords(unittest.TestCase):
                 self.assertNotIn(arm, classified, where)
             else:
                 self.assertEqual(res["completion_class"][arm], w1g.COMPLETION_PASS, where)
+            # mutation-test addition (v0.7 mutation run): a refused packing hash is not compared across the seeds
+            self.assertNotIn("seeds_pack_sha256_not_distinct", res["tech_reasons"], where)
         # the completion class is still read where the fields it reads are of the named types (A-9): a refused value
         # elsewhere in the record, and a value refused by its digits
         for val in (np.array(0.000249), Decimal("-1e-400")):
@@ -3848,6 +3905,31 @@ class TestV07NumbersAndRecords(unittest.TestCase):
             _scan_public(self, w1h, res, where=f"api:{where}")
             self.assertEqual(res["completion_class"][arm],
                              w1g.COMPLETION_TECH if isinstance(path[-1], _BadKey) else w1g.COMPLETION_PASS, where)
+        # mutation-test additions (v0.7 mutation run): a dict subclass whose lookups fail as the report-only unload
+        # record, as one transport row and as the whole record - refused without a lookup, a record is returned
+        for arm, path, comp_word in (("h1", ("voxel_unload",), w1g.COMPLETION_PASS),
+                                     ("h1", ("tau2_geom16", "offsets", 1), w1g.COMPLETION_PASS),
+                                     ("h1", (), w1g.COMPLETION_TECH)):
+            res, _classified = ev(arm, path, lambda old: _GetRaises(old))
+            _assert_tech(self, res, "s101_14c:raw_number_type")
+            self.assertEqual(res["completion_class"][arm], comp_word, path)
+        # ... and a state fingerprint given as a text subclass whose own hash fails: compared as its text (the plain
+        # record's verdicts), no hash of it is taken
+        plain_res, _classified = ev("h2", ("state_npz_sha256",), lambda old: old)
+        res, _classified = ev("h2", ("state_npz_sha256",), lambda old: _HashFailsText(old))
+        self.assertEqual((res["tech_reasons"], res["mechanical_verdict"], res["transport_verdict"]),
+                         (plain_res["tech_reasons"], plain_res["mechanical_verdict"], plain_res["transport_verdict"]))
+        h1_sha = _four_receipts(w1h, run_id=TEST_RUN_ID)[1]["state_npz_sha256"]
+        res, _classified = ev("r202", ("state_npz_sha256",), lambda old: _HashFailsText(h1_sha))
+        self.assertIn("state_npz_sha256_not_distinct", res["tech_reasons"])
+        # same-class addition with the tool fix (v0.7): a text subclass is text (A-9), and where its own comparison
+        # fails inside the frozen checks the pair is TECH_ERROR (unhandled_eval_exception) - a record is returned
+        for arm, key, needle in (("h1", "status", "s101:unhandled_eval_exception:RuntimeError"),
+                                 ("r202", "pack_sha256", "s202:unhandled_eval_exception:RuntimeError")):
+            res, _classified = ev(arm, (key,), lambda old: _EqFailsText(old))
+            _assert_tech(self, res, needle)
+            _scan_public(self, w1h, res, where=f"api:{arm}:{key}:text-subclass")
+        self.assertEqual(res["completion_class"]["h1"], w1g.COMPLETION_PASS)
         import signal  # noqa: PLC0415
         if hasattr(signal, "setitimer"):
             loop: list = []
@@ -3899,6 +3981,19 @@ class TestV07Streams(unittest.TestCase):
                     for _rd, wr in ends:
                         os.close(wr)
                 self.assertEqual(r.returncode, 2, argv2)
+            # mutation-test addition (v0.7 mutation run): the stream that failed is not written again - a console whose
+            # write fails once (then works) gets nothing more, the record goes to stderr; likewise when the console
+            # line is written but main()'s last flush fails once
+            w1h = _import_w1h()
+            for fail_on, out_has_check in (("write", False), ("flush2", True)):
+                out, err = _FlakyConsole(fail_on), io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                    rc = w1h.main(["--check-w1h"])
+                obj = json.loads(err.getvalue())
+                self.assertEqual((rc, obj["step"], obj["reason_codes"]),
+                                 (2, "CHECK_W1H", ["output_write_failed:BlockingIOError"]), fail_on)
+                self.assertNotIn("OUTPUT_WRITE_FAILED", out.getvalue(), fail_on)
+                self.assertEqual("CHECK_W1H_OK" in out.getvalue(), out_has_check, fail_on)
             # controls: the same usage errors on working pipes - argparse's own text on stderr, status 2, stdout empty
             for argv2 in (["--bad"], ["EVAL_W1H", "--bad"], ["VERIFY_REUSE"]):
                 r = subprocess.run([sys.executable, "-B", str(tool), *argv2], cwd=td, capture_output=True, text=True,
