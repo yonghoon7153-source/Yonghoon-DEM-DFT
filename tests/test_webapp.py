@@ -347,11 +347,22 @@ def test_codex63_partial_enrich_negative_cache_and_loopback_guard(monkeypatch, t
     assert second["profile"]["live_val"]["per"] == "25.0배"
     assert len(ov_calls) == 1 and len(fin_calls) == 1
 
-    # Invalid code rejected with 400; non-loopback news request never triggers external fetch
+    # Invalid code rejected with 400; unknown code rejected with 404; non-loopback news/chart blocked; rate limit returns 429
     news_calls = []
     monkeypatch.setattr(collector, "fetch_stock_recent_news", lambda *a, **kw: news_calls.append(a) or [{"title": "x"}])
     client = web_app.app.test_client()
     assert client.get("/api/stock/BAD!/news").status_code == 400
+    assert client.get("/api/stock/999999/news").status_code == 404
+    assert client.get("/api/stock/999999/chart?tf=day").status_code == 404
+    assert client.get("/api/stock/005930/chart?tf=day", environ_base={"REMOTE_ADDR": "192.168.0.99"}).status_code == 403
     r_lan = client.get("/api/stock/012200/news", environ_base={"REMOTE_ADDR": "192.168.0.99"})
     assert r_lan.status_code == 200 and r_lan.get_json()["items"] == []
     assert news_calls == []
+
+    # Rate limiter cleanly throttles excessive news requests with HTTP 429
+    with web_app._rate_limit_lock:
+        web_app._rate_limit_hits["news"] = [web_app.time.time()] * 35
+    r_429 = client.get("/api/stock/012200/news")
+    assert r_429.status_code == 429 and r_429.get_json().get("throttled") is True
+    with web_app._rate_limit_lock:
+        web_app._rate_limit_hits.clear()

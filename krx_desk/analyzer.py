@@ -306,6 +306,8 @@ def analyze_ohlcv_series(
         }
         if i >= 59:
             pt["m60"] = round(float(np.mean(closes[i - 59: i + 1])), 1)
+        if i >= 14:
+            pt["r"] = round(float(rsi_arr[i]), 1)
         chart_series.append(pt)
 
     return {

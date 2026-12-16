@@ -471,12 +471,15 @@
         html += '<span class="mono ' + chg1dCls + '" style="font-weight:650;">1일 ' + fmtPct(d.change_1d, true, 2) + "</span>";
         html += '<span class="mono ' + ret1wCls + '" style="font-weight:650;">1주 ' + fmtPct(d.ret_1w, true, 1) + "</span>";
         html += "</div>";
-        html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · 네이버 경유 KRX 지연 시세 · 교육·참고용</div>";
+        html += '<div class="muted mono" style="font-size:11px;margin:-10px 0 12px;">기준일 ' + escapeHtml(d.as_of || "-") + " · 당일 등락 KRX 공식 · 일봉 차트 네이버 통합시세(KRX+NXT) · 교육·참고용</div>";
 
         // P2 보강 ①·②: 유동성·거래 위험 & 전제 체크 패널 (가격 바로 아래)
         var riskNotes = [];
         if (d.is_stale && d.as_of) {
           riskNotes.push("⚠ 최종 거래일(" + d.as_of + ")이 최신 거래일과 다릅니다. 거래정지·상장폐지 여부를 확인하세요.");
+        }
+        if (d.has_price_discontinuity) {
+          riskNotes.push("⚠ 최근 5거래일 내 기준가 급변동(감자·병합·권리락·거래재개 등)이 감지되어 주간 급등 순위에서 제외됐습니다.");
         }
         if (d.is_surge) {
           if (d.surge_reason === "3d" && Number(d.ret_1w || 0) < 15) {
@@ -494,12 +497,12 @@
         } else if (d.op_profit_declined) {
           riskNotes.push("⚠ 연간 영업이익 전년 대비 감소: 실적 추이·분기 공시 확인 필요");
         }
-        if (d.is_low_liquidity) riskNotes.push("⚠ 저유동성/저가 주의: 최근 20일 중앙 거래대금 " + fmtInt(Math.round((d.median_tval20 || 0) / 1e8)) + "억 · 거래량 0일 " + (d.zero_vol_days_20d || 0) + "일");
+        if (d.is_low_liquidity) riskNotes.push("⚠ 저유동성/저가 주의: 최근 20일 추정 거래대금 중앙값 " + fmtInt(Math.round((d.median_tval20 || 0) / 1e8)) + "억 · 거래량 0일 " + (d.zero_vol_days_20d || 0) + "일");
         if (d.fin_status === "uncollected") riskNotes.push("ℹ 재무 데이터 미수집 종목 (0점 불합격이 아님)");
         var hasRiskWarn = riskNotes.length > 0;
         var medTv = d.median_tval20 !== undefined ? fmtInt(Math.round(d.median_tval20 / 1e8)) + "억" : "미집계";
         html += '<div class="risk-panel' + (hasRiskWarn ? " risk-warn" : "") + '">';
-        html += "<div><b>유동성 · 위험 체크</b> · 20일 중앙 거래대금 <span class=\"mono\">" + medTv + "</span> · 최종 거래량 <span class=\"mono\">" + fmtInt(d.last_vol) + "</span>주</div>";
+        html += "<div><b>유동성 · 위험 체크</b> · 20일 추정 거래대금 중앙값 <span class=\"mono\">" + medTv + "</span> · 최종 거래량 <span class=\"mono\">" + fmtInt(d.last_vol) + "</span>주</div>";
         if (hasRiskWarn) {
           html += '<div style="margin-top:4px;">' + riskNotes.map(escapeHtml).join("<br>") + "</div>";
         } else {

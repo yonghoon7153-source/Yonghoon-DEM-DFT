@@ -181,16 +181,11 @@ def init_db(db_path: Path = DB_PATH) -> None:
         if "statement_json" not in fin_cols:
             conn.execute("ALTER TABLE financials ADD COLUMN statement_json TEXT DEFAULT ''")
         prof_cols = {r[1] for r in conn.execute("PRAGMA table_info(company_profiles)").fetchall()}
+        # Codex 6.3 P1-4: Leave migrated overview/val timestamps blank instead of copying potentially KIND-touched updated_at
         if "overview_updated_at" not in prof_cols:
             conn.execute("ALTER TABLE company_profiles ADD COLUMN overview_updated_at TEXT DEFAULT ''")
-            conn.execute(
-                "UPDATE company_profiles SET overview_updated_at = updated_at WHERE TRIM(COALESCE(overview_json, '')) NOT IN ('', '[]')"
-            )
         if "val_updated_at" not in prof_cols:
             conn.execute("ALTER TABLE company_profiles ADD COLUMN val_updated_at TEXT DEFAULT ''")
-            conn.execute(
-                "UPDATE company_profiles SET val_updated_at = updated_at WHERE TRIM(COALESCE(live_val_json, '')) NOT IN ('', '{}')"
-            )
         # P1-7: Never claim '확정' on legacy rows whose fin_period is blank
         conn.execute(
             "UPDATE financials SET fin_basis = '기간 미확인' WHERE TRIM(COALESCE(fin_period, '')) = '' AND fin_basis = '확정'"
@@ -278,6 +273,48 @@ def upsert_ohlcv_batch(rows: Iterable[tuple[str, str, int, int, int, int, int]],
             data,
         )
     return len(data)
+
+
+def replace_ohlcv_for_code(code: str, rows: Iterable[tuple[str, str, int, int, int, int, int]], db_path: Path = DB_PATH) -> int:
+    """수정주가·액면분할·병합 등으로 과거 종가 기준이 바뀐 종목의 일봉을 5년치 전체로 원자 교체."""
+    data = list(rows)
+    if not data:
+        return 0
+    with get_conn(db_path) as conn:
+        conn.execute("DELETE FROM daily_ohlcv WHERE code = ?", (code,))
+        conn.executemany(
+            """
+            INSERT OR REPLACE INTO daily_ohlcv
+            (code, trade_date, open, high, low, close, volume)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            data,
+        )
+    return len(data)
+
+
+def get_recent_ohlcv_closes(before_date: str, lookback_days: int = 25, db_path: Path = DB_PATH) -> dict[str, dict[str, int]]:
+    """증분 일봉 갱신 시 수정주가·기준가 변동을 대조할 기존 종목별 (trade_date -> close) 맵 반환."""
+    out: dict[str, dict[str, int]] = {}
+    if not db_path.exists():
+        return out
+    try:
+        from datetime import timedelta as _td
+        cut_dt = (datetime.strptime(before_date[:10], "%Y-%m-%d") - _td(days=lookback_days * 2)).strftime("%Y-%m-%d")
+    except Exception:
+        cut_dt = "2000-01-01"
+    with get_conn(db_path) as conn:
+        cur = conn.execute(
+            "SELECT code, trade_date, close FROM daily_ohlcv WHERE trade_date >= ? AND trade_date < ?",
+            (cut_dt, before_date),
+        )
+        for code, td, cl in cur:
+            dmap = out.get(code)
+            if dmap is None:
+                dmap = {}
+                out[code] = dmap
+            dmap[td] = int(cl or 0)
+    return out
 
 
 def _merge_statement_json(existing_raw: str, incoming_raw: str) -> str:

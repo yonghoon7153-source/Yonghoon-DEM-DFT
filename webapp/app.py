@@ -11,8 +11,10 @@ import hmac
 import json
 import logging
 import re
+import sqlite3
 import sys
 import threading
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -576,6 +578,48 @@ def api_live_macro():
 _enrich_locks_guard = threading.Lock()
 _enrich_locks: dict[str, threading.Lock] = {}
 _enrich_neg_cache: dict[tuple[str, str], float] = {}
+# Codex 6.3 P1-11: Global concurrency semaphore & per-minute sliding-window rate limiter for outbound fetches
+_EXTERNAL_FETCH_SEM = threading.BoundedSemaphore(4)
+_rate_limit_lock = threading.Lock()
+_rate_limit_hits: dict[str, list[float]] = {}
+
+
+def _allow_external_fetch(bucket: str, max_per_min: int = 30) -> bool:
+    now = time.time()
+    cutoff = now - 60.0
+    with _rate_limit_lock:
+        hits = [t for t in _rate_limit_hits.get(bucket, []) if t > cutoff]
+        if len(hits) >= max_per_min:
+            _rate_limit_hits[bucket] = hits
+            return False
+        hits.append(now)
+        _rate_limit_hits[bucket] = hits
+        return True
+
+
+def _resolve_known_symbol_name(code: str) -> str | None:
+    """종목 코드가 실제 수집 유니버스(대표·샤드·인덱스·DB)에 존재하는지 검증하고 종목명 반환."""
+    featured = C.load_featured_details()
+    if code in featured:
+        return str(featured[code].get("name") or "")
+    acc = sum((i + 1) * ord(ch) for i, ch in enumerate(code)) % 64
+    shard = C.load_detail_shard(f"{acc:02d}")
+    if code in shard:
+        return str(shard[code].get("name") or "")
+    idx_payload = C.load_stocks_index()
+    idx_items = idx_payload.get("items", []) if isinstance(idx_payload, dict) else (idx_payload or [])
+    for it in idx_items:
+        if isinstance(it, dict) and it.get("code") == code:
+            return str(it.get("name") or "")
+    if DB_PATH.exists():
+        try:
+            with sqlite3.connect(DB_PATH, timeout=5.0) as conn:
+                row = conn.execute("SELECT name FROM symbols WHERE code = ?", (code,)).fetchone()
+                if row:
+                    return str(row[0] or "")
+        except Exception:
+            pass
+    return None
 
 
 def _get_enrich_lock(code: str) -> threading.Lock:
@@ -676,20 +720,28 @@ def _maybe_enrich_stock_detail_live(code: str, detail: dict[str, Any]) -> dict[s
             updated_prof = False
 
             if still_need_stmt and (now_t - _enrich_neg_cache.get((code, "fin"), 0.0)) > 600.0:
-                fin_res = collector.fetch_stock_financials_naver(code)
-                if fin_res:
-                    db.upsert_financials([fin_res], db_path=DB_PATH)
-                    updated_fin = True
-                if not (fin_res and fin_res.get("statement_json")):
-                    _enrich_neg_cache[(code, "fin")] = now_t
+                if _allow_external_fetch("enrich_fin", max_per_min=30) and _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+                    try:
+                        fin_res = collector.fetch_stock_financials_naver(code)
+                    finally:
+                        _EXTERNAL_FETCH_SEM.release()
+                    if fin_res:
+                        db.upsert_financials([fin_res], db_path=DB_PATH)
+                        updated_fin = True
+                    if not (fin_res and fin_res.get("statement_json")):
+                        _enrich_neg_cache[(code, "fin")] = now_t
 
             if still_need_ov and (now_t - _enrich_neg_cache.get((code, "ov"), 0.0)) > 600.0:
-                ov_res = collector.fetch_company_overview_and_valuation(code)
-                if ov_res:
-                    db.upsert_company_profiles([ov_res], db_path=DB_PATH)
-                    updated_prof = True
-                if not (ov_res and ov_res.get("overview")):
-                    _enrich_neg_cache[(code, "ov")] = now_t
+                if _allow_external_fetch("enrich_ov", max_per_min=30) and _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+                    try:
+                        ov_res = collector.fetch_company_overview_and_valuation(code)
+                    finally:
+                        _EXTERNAL_FETCH_SEM.release()
+                    if ov_res:
+                        db.upsert_company_profiles([ov_res], db_path=DB_PATH)
+                        updated_prof = True
+                    if not (ov_res and ov_res.get("overview")):
+                        _enrich_neg_cache[(code, "ov")] = now_t
 
             if updated_fin or updated_prof:
                 with db.get_conn(DB_PATH) as conn:
@@ -731,19 +783,33 @@ def api_stock_detail(code: str):
 @app.route("/api/stock/<code>/chart")
 def api_stock_chart(code: str):
     """최신 분봉(1m · 5m · 15m · 60m) · 일봉(day) · 주봉(week) 실시간 차트 API."""
+    c = code.strip()
+    if not c or not re.match(r"^[0-9A-Za-z]{4,12}$", c):
+        abort(400)
     tf = request.args.get("tf", "day").strip().lower()
     if tf not in ("1m", "5m", "15m", "60m", "day", "week"):
         abort(400)
     if app.config.get("STATIC_FREEZE"):
-        return jsonify({"code": code, "timeframe": tf, "bars": []})
+        return jsonify({"code": c, "timeframe": tf, "bars": []})
+    if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
+        abort(403)
+    if _resolve_known_symbol_name(c) is None:
+        abort(404)
+    if not _allow_external_fetch("chart", max_per_min=45):
+        return jsonify({"code": c, "timeframe": tf, "bars": [], "throttled": True}), 429
     try:
         from krx_desk import collector  # Lazy import
-        bars = collector.fetch_stock_chart(code.strip(), timeframe=tf)
+        if not _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+            return jsonify({"code": c, "timeframe": tf, "bars": [], "throttled": True}), 429
+        try:
+            bars = collector.fetch_stock_chart(c, timeframe=tf)
+        finally:
+            _EXTERNAL_FETCH_SEM.release()
     except Exception as exc:
-        logger.warning("차트 조회 실패 (%s %s): %s", code, tf, exc)
+        logger.warning("차트 조회 실패 (%s %s): %s", c, tf, exc)
         bars = []
     return jsonify({
-        "code": code.strip(),
+        "code": c,
         "timeframe": tf,
         "bars": bars,
         "updated_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -759,24 +825,19 @@ def api_stock_news(code: str):
         abort(400)
     if (request.remote_addr or "") not in ("127.0.0.1", "::1", ""):
         return jsonify({"items": []})
+    stock_name = _resolve_known_symbol_name(c)
+    if stock_name is None:
+        abort(404)
+    if not _allow_external_fetch("news", max_per_min=30):
+        return jsonify({"items": [], "throttled": True}), 429
     from krx_desk import collector  # Lazy import
-    stock_name = ""
-    featured = C.load_featured_details()
-    if c in featured:
-        stock_name = str(featured[c].get("name") or "")
-    if not stock_name:
-        acc = sum((i + 1) * ord(ch) for i, ch in enumerate(c)) % 64
-        shard = C.load_detail_shard(f"{acc:02d}")
-        if c in shard:
-            stock_name = str(shard[c].get("name") or "")
-    if not stock_name:
-        idx_payload = C.load_stocks_index()
-        idx_items = idx_payload.get("items", []) if isinstance(idx_payload, dict) else (idx_payload or [])
-        for it in idx_items:
-            if isinstance(it, dict) and it.get("code") == c:
-                stock_name = str(it.get("name") or "")
-                break
-    return jsonify({"items": collector.fetch_stock_recent_news(c, limit=5, name=stock_name)})
+    if not _EXTERNAL_FETCH_SEM.acquire(timeout=4.0):
+        return jsonify({"items": [], "throttled": True}), 429
+    try:
+        items = collector.fetch_stock_recent_news(c, limit=5, name=stock_name)
+    finally:
+        _EXTERNAL_FETCH_SEM.release()
+    return jsonify({"items": items})
 
 
 @app.route("/api/status")

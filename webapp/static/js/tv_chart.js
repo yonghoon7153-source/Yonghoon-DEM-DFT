@@ -274,6 +274,11 @@
     var ma5 = series.map(function (b, i) { return (b.m5 !== undefined && b.m5 !== null) ? Number(b.m5) : sma5[i]; });
     var ma20 = series.map(function (b, i) { return (b.m20 !== undefined && b.m20 !== null) ? Number(b.m20) : sma20[i]; });
     var ma60 = series.map(function (b, i) { return (b.m60 !== undefined && b.m60 !== null) ? Number(b.m60) : sma60[i]; });
+    var rsiRaw = calcRSI(closes, 14);
+    // Codex 6.3 UI: Prefer full-history Wilder RSI(14) embedded on daily bars so chart RSI matches diagnosis tile exactly
+    var rsi = series.map(function (b, i) {
+      return (b.r !== undefined && b.r !== null && isFinite(Number(b.r))) ? Number(b.r) : rsiRaw[i];
+    });
 
     return {
       ma5: ma5,
@@ -281,7 +286,7 @@
       ma60: ma60,
       bb: calcBB(closes, 20, 2),
       volMa20: calcSMA(vols, 20),
-      rsi: calcRSI(closes, 14),
+      rsi: rsi,
       macd: calcMACD(closes),
       stoch: calcStoch(highs, lows, closes, 14, 3, 3),
     };
@@ -326,6 +331,7 @@
         m5: b.m5,
         m20: b.m20,
         m60: b.m60,
+        r: b.r,
       });
     }
 

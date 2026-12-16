@@ -472,14 +472,34 @@ def collect_ohlcv_incremental(
     failed = 0
     buf: list[tuple[str, str, int, int, int, int, int]] = []
 
+    # Codex 6.3 P0-A: Snapshot prior stored closes so corporate-action / adjusted-price rebases (>12% shift on
+    # an overlapping historical date before today) automatically trigger a full 5-year history refresh!
+    prior_closes = db.get_recent_ohlcv_closes(today_iso, lookback_days=inc_count + 5, db_path=db_path)
+    rebase_codes: list[str] = []
+
     with ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(fetch_fchart_ohlcv, code, cnt): code for code, cnt in tasks}
+        futs = {ex.submit(fetch_fchart_ohlcv, code, cnt): (code, cnt) for code, cnt in tasks}
         for fut in as_completed(futs):
+            code_k, req_cnt = futs[fut]
             done_codes += 1
             try:
                 rows = fut.result()
                 if rows:
-                    buf.extend(rows)
+                    rebased = False
+                    if req_cnt < full_count:
+                        prev_map = prior_closes.get(code_k)
+                        if prev_map:
+                            for r_tup in rows:
+                                td_r, cl_r = r_tup[1], int(r_tup[5] or 0)
+                                old_cl = prev_map.get(td_r, 0)
+                                if old_cl > 0 and cl_r > 0 and td_r < today_iso:
+                                    if abs(cl_r - old_cl) / old_cl > 0.12:
+                                        rebased = True
+                                        break
+                    if rebased:
+                        rebase_codes.append(code_k)
+                    else:
+                        buf.extend(rows)
                     succeeded += 1
                 else:
                     failed += 1
@@ -496,6 +516,19 @@ def collect_ohlcv_incremental(
     if buf:
         total_rows += db.upsert_ohlcv_batch(buf, db_path)
         buf.clear()
+
+    if rebase_codes:
+        logger.info("수정주가·권리락 기준가 변동 감지 %d종목 → 5년 전체 일봉 재수집", len(rebase_codes))
+        with ThreadPoolExecutor(max_workers=min(workers, 8)) as ex_r:
+            rfuts = {ex_r.submit(fetch_fchart_ohlcv, c_r, full_count): c_r for c_r in rebase_codes}
+            for rfut in as_completed(rfuts):
+                c_r = rfuts[rfut]
+                try:
+                    full_rows = rfut.result()
+                    if full_rows:
+                        total_rows += db.replace_ohlcv_for_code(c_r, full_rows, db_path)
+                except Exception:
+                    pass
 
     logger.info("OHLCV 수집 완료: 시도 %d / 성공 %d / 실패 %d / 저장 %d행", done_codes, succeeded, failed, total_rows)
     return {
@@ -728,10 +761,11 @@ def fetch_company_overview_and_valuation(code: str) -> dict[str, Any] | None:
             }
             for ti in j.get("totalInfos") or []:
                 k = keep_keys.get(str(ti.get("code") or ""))
-                val = str(ti.get("value") or "").strip()
-                if not k or not val or val in ("-", "N/A"):
+                raw_v = ti.get("value")
+                val = "" if raw_v is None else str(raw_v).strip()
+                if not k or val == "" or val in ("-", "N/A"):
                     continue
-                if k in ("per", "pbr") and val in ("0.00배", "0배"):
+                if k in ("per", "pbr") and val in ("0.00배", "0배", "0", "0.0"):
                     continue
                 live_val[k] = val
     except Exception:
@@ -1189,6 +1223,36 @@ def fetch_stock_chart(code: str, timeframe: str = "5m") -> list[dict[str, Any]]:
     return _with_ma(bars)
 
 
+_KO_PARTICLE_TAIL = re.compile(
+    r"^(?:은|는|이|가|을|를|의|에|와|과|도|만|로|으로|서|에서|까지|부터|등|측|발|행|주)(?:$|[\s,.:;!?·()\[\]\"'’”%+\-])"
+)
+
+
+def rss_title_matches_stock(title: str, name: str) -> bool:
+    """Codex 6.3 P1-10: RSS 제목에서 SK→SK하이닉스·LG→LG에너지솔루션·한화→한화오션 같은 자회사 오매칭 차단."""
+    nm = (name or "").strip()
+    t = (title or "").strip()
+    if not nm or not t:
+        return False
+    nm_low = nm.lower()
+    t_low = t.lower()
+    idx = t_low.find(nm_low)
+    while idx != -1:
+        prev_ch = t_low[idx - 1] if idx > 0 else ""
+        tail = t_low[idx + len(nm_low):]
+        next_ch = tail[0] if tail else ""
+        prev_ok = (not prev_ch) or (not re.match(r"[0-9a-z가-힣]", prev_ch))
+        next_ok = (
+            (not next_ch)
+            or (not re.match(r"[0-9a-z가-힣]", next_ch))
+            or bool(_KO_PARTICLE_TAIL.match(tail))
+        )
+        if prev_ok and next_ok:
+            return True
+        idx = t_low.find(nm_low, idx + 1)
+    return False
+
+
 def fetch_stock_recent_news(code: str, limit: int = 5, name: str = "") -> list[dict[str, str]]:
     """종목 상세 드로어에서 실시간으로 해당 종목 최신 뉴스 5건을 조회 (로컬 호스트 서버 전용).
 
@@ -1254,7 +1318,7 @@ def fetch_stock_recent_news(code: str, limit: int = 5, name: str = "") -> list[d
                 pub_fmt = dt_kst.strftime("%Y-%m-%d %H:%M")
             except Exception:
                 continue
-            if raw_t and link.startswith(("http://", "https://")):
+            if raw_t and link.startswith(("http://", "https://")) and rss_title_matches_stock(raw_t, name):
                 items.append({"title": raw_t, "press": press, "published": pub_fmt, "url": link})
             if len(items) >= limit:
                 break

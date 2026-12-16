@@ -476,5 +476,66 @@ def test_codex63_p0_p1_regressions(tmp_path):
 
     det_rf = get_stock_detail_from_db("218410", db_path=db_file)
     assert det_rf is not None and det_rf["change_1d"] == 0.25
+    # Chart embedded full-history Wilder RSI(14) must match diagnosis rsi14 identically
+    assert det_rf["chart"][-1]["r"] == det_rf["rsi14"]
     det_jump = get_stock_detail_from_db("038060", db_path=db_file)
     assert det_jump is not None and det_jump["ret_1w"] == 29.9 and det_jump["has_price_discontinuity"] is True
+
+
+def test_codex63_rss_boundary_rebase_and_clean_migration(tmp_path, monkeypatch):
+    """gpt-6.3-astra 잔여 P0/P1 회귀: RSS 자회사 차단 · 수정주가 리베이스 5년 재수집 · 레거시 마이그레이션 오염 차단."""
+    import sqlite3
+    from krx_desk import collector, db
+
+    # 1) RSS subsidiary filter blocks SK하이닉스/LG에너지솔루션/한화오션 while allowing parent + particles
+    assert collector.rss_title_matches_stock("SK, 자사주 소각 결정", "SK") is True
+    assert collector.rss_title_matches_stock("SK는 지주사 할인 축소 기대", "SK") is True
+    assert collector.rss_title_matches_stock("SK하이닉스 HBM4 수주 급증", "SK") is False
+    assert collector.rss_title_matches_stock("LG에너지솔루션 배터리 출하 확대", "LG") is False
+    assert collector.rss_title_matches_stock("LG가 신성장 투자 확대", "LG") is True
+    assert collector.rss_title_matches_stock("한화오션 특수선 계약", "한화") is False
+    assert collector.rss_title_matches_stock("한화, 방산 부문 실적 호조", "한화") is True
+
+    # 2) Legacy DB migration must leave overview_updated_at/val_updated_at blank instead of copying KIND updated_at
+    legacy_db = tmp_path / "legacy.db"
+    with sqlite3.connect(legacy_db) as conn:
+        conn.execute(
+            "CREATE TABLE company_profiles (code TEXT PRIMARY KEY, raw_industry TEXT, products TEXT, "
+            "listing_date TEXT, ceo TEXT, homepage TEXT, region TEXT, overview_json TEXT, live_val_json TEXT, updated_at TEXT)"
+        )
+        conn.execute(
+            "INSERT INTO company_profiles VALUES ('005930','','반도체','','','','','[\"삼성전자 개요\"]','{\"per\":\"10배\"}','2026-12-16T09:00:00')"
+        )
+    db.init_db(legacy_db)
+    with db.get_conn(legacy_db) as conn:
+        prow = dict(conn.execute("SELECT overview_updated_at, val_updated_at FROM company_profiles WHERE code='005930'").fetchone())
+    assert prow["overview_updated_at"] == "" and prow["val_updated_at"] == ""
+
+    # 3) Corporate-action rebase (>12% shift on overlapping historical bar) triggers full 5-year refetch & atomic replace
+    re_db = tmp_path / "rebase.db"
+    db.init_db(re_db)
+    # Seed 220 bars of pre-split price 50,000 up to 2026-12-10
+    from datetime import date, timedelta
+    base_d = date(2026, 4, 1)
+    old_rows = []
+    for i in range(220):
+        d_s = (base_d + timedelta(days=i)).strftime("%Y-%m-%d")
+        old_rows.append(("123456", d_s, 50000, 50500, 49500, 50000, 100000))
+    db.upsert_ohlcv_batch(old_rows, db_path=re_db)
+
+    fetch_calls = []
+
+    def _fake_fchart(code, count=1260):
+        fetch_calls.append((code, count))
+        # Simulate 5:1 stock split: adjusted historical close is now 10,000 (-80% vs stored 50,000)
+        if count < 500:
+            return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows[-20:]]
+        return [(code, r[1], 10000, 10100, 9900, 10000, 500000) for r in old_rows]
+
+    monkeypatch.setattr(collector, "fetch_fchart_ohlcv", _fake_fchart)
+    collector.collect_ohlcv_incremental(["123456"], workers=1, full_count=1260, inc_count=20, db_path=re_db)
+    assert ("123456", 20) in fetch_calls
+    assert ("123456", 1260) in fetch_calls
+    with db.get_conn(re_db) as conn:
+        earliest_close = conn.execute("SELECT close FROM daily_ohlcv WHERE code='123456' ORDER BY trade_date ASC LIMIT 1").fetchone()[0]
+    assert earliest_close == 10000  # Entire 5-year history atomically rebased to post-split price!
